@@ -70,10 +70,13 @@ quadratic result or a first-pair pilot balance.
 
 ## Returning to the brief
 
-The accepted results [X152 S](../X152/REVIEW.md) and
-[X160](../X160/REVIEW.md) give the field hypotheses at a real
+The accepted results [X152 S](../X152/REVIEW.md#L68) and
+[X160](../X160/REVIEW.md#L7) give the field hypotheses at a real
 level-six Taylor germ with a nonzero first pair. The replacement
-$\xi=u^{|w|}$ is a finite change of clock. Therefore the stronger
+$\xi=u^{|w|}$ is a finite change of clock and $I=i\operatorname{sgn}(w)$.
+Indeed the dimension bound and independence make every field element
+algebraic over $\mathbb C(k,\xi)$, and $x,p,Y$ are in that field
+extension by definition. Therefore the stronger
 formulation would exclude the whole first-pair case, in particular
 the stipulated pole. This conclusion is conditional on review of
 the present proof. Later harmonics including $(4,2),(4,4)$ are

@@ -19,7 +19,7 @@ Suppose $P$ has a pole. Take Puiseux series in $r=1/k$ over
 $L=\overline{\mathbb C(\xi)}$. We work in a single ramification $r^{1/e}$
 containing the functions needed. Initially
 $$
- D=-P r\partial_r+I n\xi\partial_\xi,\qquad I=i\operatorname{sgn}(w).
+ D=-P r\partial_r+I n\xi\partial_\xi,\qquad I^2=-1 .
 $$
 There is a copy of $L$ in the completed field killed by $D$, inducing
 the identity on residues. Indeed $-D/P$ is $r\partial_r$ plus a
@@ -33,10 +33,11 @@ ordinary one-variable tests with the *initial* clock value transcendental
 over $\mathbb C$. The actual clock still satisfies its transport equation.
 This argument uses no algebraicity in a local time.
 
-The [direct growth calculation](slopes.md) repeats the needed part
+The [direct growth calculation](slopes.md) gives the initial list
 of [X152 M](../X152/firstplaces.md) for the present coefficient
-field, using the forced polynomials throughout. It only uses
-Puiseux jets and bounded oscillators with their derivatives.
+field, using the forced polynomials throughout. It uses Puiseux
+jets, bounded oscillator derivatives and, for the steep case, the
+transcendence of the initial cosine.
 There is no comparison with a logarithmic pole. The possibilities,
 with $y=\lim P/k$, are
 $$

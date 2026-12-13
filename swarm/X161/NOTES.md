@@ -1,4 +1,4 @@
-STATUS 07:43 | now: final audit | since last: four rows Q2 C32 Q3 C43 suffice, full proof and two engines pass. Earlier five-row proof still at 6fbead5 | next: transcript replay, result
+STATUS 07:47 | now: complete, CLAIM pending referee | since last: all 11 exact checks reproduced byte for byte, result.md ready | next: independent review, no runs or cluster requests
 
 Started 06:39 EST on 13 Dec 2026. Finish by 11:39 EST. Work only in this
 directory. No cluster requests. No inbox at start.
@@ -141,3 +141,16 @@ after dividing by n squared. No additional place is used. All
 evidence here remains internal. Next a separate replay from root
 with bash swarm/X161/check.sh to compare outputs byte for byte,
 then result and sync.
+
+07:47. Read the inbox again through 07:32. Complete. See
+[result.md](result.md), [theorem.md](theorem.md), the formal
+[corner](matrix.md), the [raw audit](audit.md) and the clean
+[replay](check.txt). All eleven checks matched the saved outputs
+byte for byte, including the direct recomputation from both disk
+engines. No unfinished runs and no cluster requests. No independent
+grade assigned by this lane. Future review should use the four-row
+proof at a05946a and the minor textual clarifications after it.
+
+Process note. At startup before I read LANE I inspected the branch
+and status with read-only Git commands. I used no further direct Git
+commands after reading the rule. Every commit used swarm/sw sync.
