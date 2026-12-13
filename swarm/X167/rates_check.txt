@@ -1,0 +1,22 @@
+n=2048 width=0.036 tip=3.7822760258 b=0.08126818881 P=10.47622736
+F1=-1.998e-15 F3=-8.0703598 F5=+100.77693 C0=6020.40097 C2=361.499101
+abs D=3.47e-17 abs E-HD=7.53e-15 abs Dprime=7.95e-12
+  k=0 |nu|=2.83e-13 surface=-416.5541769 prediction=-416.554177 rel.err=6.1e-11
+  k=1 |nu|=2.83e-13 surface=-441.5664579 prediction=-441.5664579 rel.err=5.7e-11
+  k=3 |nu|=2.83e-13 surface=-641.6647054 prediction=-641.6647055 rel.err=3.9e-11
+  k=12 |nu|=2.83e-13 surface=-4018.322633 prediction=-4018.322633 rel.err=6.3e-12
+n=4096 width=0.036 tip=3.7822760258 b=0.08126818881 P=10.47622736
+F1=+1.11e-15 F3=-8.0703598 F5=+100.77693 C0=6020.40097 C2=361.499101
+abs D=2.08e-17 abs E-HD=3.17e-14 abs Dprime=3.61e-15
+  k=0 |nu|=4.89e-15 surface=-416.554177 prediction=-416.554177 rel.err=9.6e-12
+  k=1 |nu|=4.89e-15 surface=-441.5664579 prediction=-441.5664579 rel.err=9e-12
+  k=3 |nu|=4.89e-15 surface=-641.6647055 prediction=-641.6647055 rel.err=6.2e-12
+  k=12 |nu|=4.89e-15 surface=-4018.322633 prediction=-4018.322633 rel.err=9.9e-13
+n=8192 width=0.036 tip=3.7822760258 b=0.08126818881 P=10.47622736
+F1=-8.882e-16 F3=-8.0703598 F5=+100.77693 C0=6020.40097 C2=361.499101
+abs D=2.08e-17 abs E-HD=1.45e-14 abs Dprime=1.37e-14
+  k=0 |nu|=1.33e-14 surface=-416.554177 prediction=-416.554177 rel.err=1.5e-11
+  k=1 |nu|=1.33e-14 surface=-441.5664579 prediction=-441.5664579 rel.err=1.4e-11
+  k=3 |nu|=1.33e-14 surface=-641.6647055 prediction=-641.6647055 rel.err=1e-11
+  k=12 |nu|=1.33e-14 surface=-4018.322633 prediction=-4018.322633 rel.err=1.6e-12
+all comparisons passed

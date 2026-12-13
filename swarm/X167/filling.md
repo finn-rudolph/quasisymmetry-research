@@ -37,9 +37,9 @@ Choose smooth nondecreasing $\beta(v)$, $0\le v\le1$, equal to $\arcsin e^{-1/v}
 $$
  f(v)=\sin\beta(v),\qquad i(v)=\cos\beta(v),\qquad v=r/\epsilon .
 $$
-Thus $f>0$ for $v>0$ and $f$ is flat at zero. Use a smooth cutoff $\chi(v)$ equal to zero through $v=2/3$ and to one near $1$. Fix a smooth nonnegative bump $Q(v)$ supported in a compact subinterval of $0<v<1/2$ where $\beta'>0$ and $0<\beta<\pi/2$, and strictly positive on a smaller interval. Put
+Thus $f>0$ for $v>0$ and $f$ is flat at zero. Use a smooth cutoff $0\le\chi(v)\le1$ equal to zero through $v=2/3$ and to one near $1$. Put
 $$
- p_r=Q(v)+\chi(v)\big(P_0+P_1(r-\epsilon)+P_2(r-\epsilon)^2/2\big).
+ p_r=(1-\chi(v))f(v)^2+\chi(v)\big(P_0+P_1(r-\epsilon)+P_2(r-\epsilon)^2/2\big).
 $$
 Define the rotational field on the layer by
 $$
@@ -60,7 +60,7 @@ $$
              \qquad x(0)=1 .
  \end{split}                                                 \tag{4}
 $$
-The pressure quotient is smooth since $p_r=0$ near $v=0$. At small $v$ the coefficient $f_v/f$ is singular with the **damping** sign. The solution is smooth up to zero, as verified next.
+The pressure quotient is smooth since $p_r/f^2=1$ near $v=0$. In fact $p_r>0$ throughout $0<r\le\epsilon$ for small thickness and parameters close to the limiting ones. At small $v$ the coefficient $f_v/f$ is singular with the **damping** sign. The solution is smooth up to zero, as verified next.
 
 ## 3. Uniform existence of the layer
 
@@ -94,7 +94,7 @@ If $h$ is $C^j$ up to zero, the quotient $(\mathcal K h)/v^2$ is $C^j$ there by 
 
 At $r=\epsilon$, $f=1$ and $i=0$ on a neighbourhood from the left. Thus $s=r-\epsilon$ is the pure poloidal flux label up to a constant, $u=1/\sqrt{x}$, and $P$ has the exact three indicated jets. Use the actual end shape and $u$ in (1), evaluating its derivatives by the normal equations (2)–(3) of [rates.md](rates.md). These are smooth functions of the four parameters and $\epsilon$, up to zero thickness by §3. No division by the thickness is needed in these formulas. At zero the values are precisely those of §1. The ordinary implicit function theorem therefore adjusts the four parameters for every sufficiently small positive $\epsilon$ to meet the four equalities. The strict signs, nonconstant strength and analyticity in the meridian angle persist. In particular $D=b^2 D_E$ has a cubic zero with negative leading coefficient.
 
-Extend the reference rotational solution a little past the join by (5) of [closed.md](closed.md), using the analytic end curve and normal derivative $\sqrt{x}$ and extending $P$ by its prescribed quadratic polynomial. Analytic Cauchy–Kowalevski in the signed distance coordinate applies, and the jets agree on the whole end torus because the equation recursively determines all normal derivatives from the two Cauchy data. In fact the previous pure poloidal analytic-in-angle solution also agrees on an overlap by local Cauchy uniqueness in analytic strips, but equality of the jets suffices. Thus we may instead attach the exact nonsymmetric outer solution of [closed.md](closed.md) with its infinite-order match. The label and field in physical space have identical jets since the embedding remains a diffeomorphism. The pressure profile is the same.
+Extend the reference rotational solution a little past the join by (5) of [closed.md](closed.md), using the analytic end curve and normal derivative $\sqrt{x}$ and extending $P$ by its prescribed quadratic polynomial. Analytic Cauchy–Kowalevski in the signed distance coordinate applies. The coefficient of the pure normal second derivative is one. Local analytic solutions agree on overlaps by uniqueness of their Cauchy germs and give a common neighbourhood by compactness. The jets agree with the layer on the whole end torus because the equation recursively determines all normal derivatives from the two Cauchy data. Thus we may instead attach the exact nonsymmetric outer solution of [closed.md](closed.md) with its infinite-order match. The label and field in physical space have identical jets since the embedding remains a diffeomorphism. The pressure profile is the same.
 
 On the inner disk of $\Gamma_a$ put $B=\nabla\alpha$ and $p$ constant at its value on the initial edge. This is smooth and nonvanishing since $\rho>0$ throughout. Equation (3) matches it to every order by flatness of $f,i-1$. The toroidal vacuum preserves any rotational foliation. For clarity, a smooth global label can be obtained as follows. Use the smooth planar Schoenflies theorem for the embedded smooth meridian to identify the enclosed closed disk smoothly with the unit disk. Pull back the squared radial function, normalized to be 0 at its boundary and negative inside. Its regular level curves are nested and shrink to its sole critical point. Extend the layer label $r$ smoothly a short distance into the disk (ordinary smooth extension in a collar), keeping its outward derivative positive. In the disk coordinates near the boundary let $t\le0$ be the normalized squared radial label. The extension $r$ vanishes at $t=0$ and has $\partial_t r$ bounded below by a positive constant. On a shorter collar interpolate from $t$ to $r$ by $(1-\eta(t))t+\eta(t)r$. Choose the cutoff from zero to one with $|t\eta'(t)|$ as small as desired by spreading the transition in $\log(-t)$. Since $|r-t|\le C|t|$ this keeps the derivative positive. Use the squared radial label deeper inside. Revolving gives the prescribed smooth nested magnetic tori and a circular magnetic axis, where $B$ remains nonzero.
 
@@ -102,7 +102,7 @@ A common additive shift of the label can set the axis value to zero. The pressur
 
 ## 5. A sheared QA shell with both field components present
 
-One can select the shell strictly within the transition (3), where the usual finite toroidal-flux chart is nonsingular. On a compact interval where $Q(v)>0$, $\beta'(v)>0$ and $0<\beta<\pi/2$ define
+One can select the shell strictly within the transition (3), where the usual finite toroidal-flux chart is nonsingular. On a compact interval where $\beta'(v)>0$ and $0<\beta<\pi/2$ define
 $$
  M(v)=\oint\frac{d\ell}{\rho\sqrt x}.
 $$
