@@ -64,7 +64,7 @@ are unnecessary, giving the first two alternatives. Otherwise
 write $\xi=\rho^\eta$. Then $\eta<1+\gamma$ and
 $2\eta=3+\gamma$, so $\gamma>1$ and $H=0$.
 For convenience here is the short argument of
-[X159 B](../X159/bounded.md#including-the-exceptional-shift)
+[X159 B](../X159/bounded.md#including-the-exceptional-shifted-tilt)
 in this case. Put $m=\deg_k P$ at infinity.
 For $m>0$ a nonzero constant $L$ alone would dominate
 $\mathcal C$ and $L=0$ is impossible since $g\ne0$.

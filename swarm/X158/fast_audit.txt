@@ -1,0 +1,35 @@
+Complex disk finished degree 2
+Complex disk finished degree 3
+Complex disk finished degree 4
+Q2 identical, terms 48
+Q3 identical, terms 1319
+C32 identical, terms 402
+Q4 identical, terms 17527
+C42 identical, terms 7693
+C43 identical, terms 3576
+M remainder zero after multiplication by Y^ 1
+N remainder zero after multiplication by Y^ 2
+free Q [0, 0, 12, 19, 53, 79, 140]
+free C [0, 0, 2, 56, 102, 267, 427]
+free M [0, 0, 0, 37, 83, 313, 580]
+free N [0, 1, 48, 173, 455, 1094, 2087]
+pivot N 1 V1 -32 terms 0
+pivot R 2 X2 -1 terms 2
+pivot C 2 U2 2 terms 0
+Q2=-8P/3, N2=-32(2A^2+n^2)/5+P times 832/45*n*I2 + 64/15*pp + 448/15*b20 - 64/3*b02 + 4/45
+pivot R 3 X3 -2 terms 1
+pivot Q 3 V3 16/3 terms 6
+pivot M 3 c30 -30*n^2 terms 5
+third-order profile -7/5*A*h*c21 - 6/5*E^2 - 13/5*E + c12 - 47/60
+pivot C 3 U1 1/2*n^2 terms 5
+pivot N 3 V2 32/3*A terms 38
+pivot R 4 X4 -3 terms 38
+pivot Q 4 V4 16 terms 454
+pivot R 5 X5 -4 terms 38
+pivot Q 5 V5 32 terms 459
+pivot C 5 U5 8 terms 118
+pivot R 6 X6 -5 terms 454
+pivot Q 6 V6 160/3 terms 3170
+pivot C 6 U6 30 terms 1144
+free coefficients cancel, moving part 1/100*A*n^2*I2*b - 38/125*A*n*b*E^2 + 59/500*A*n*b*E + 3/100*A*n*b*b20 + 1/25*A*n*b*c12 + 116/375*A*n*b - 1/50*A*n*d + 1/200*n^3*I2*a - 19/125*n^2*a*E^2 + 89/1000*n^2*a*E + 3/200*n^2*a*b20 + 1/50*n^2*a*c12 + 161/2000*n^2*a - 1/50*n^2*c
+Fast comparison checked from the free Taylor coefficients

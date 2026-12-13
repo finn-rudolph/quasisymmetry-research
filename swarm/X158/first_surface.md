@@ -49,8 +49,7 @@ Weight one stays semisimple. Apply the
 [positive grading of X153 F](../X153/fast.md#grading-at-the-fast-point)
 on this completed branch. Thus for
 $z=r\sqrt{-4/(Y(1-t^2))}$ with $z/r=1$ at the point we have
-$\Delta=-\delta/(1-x)$, $\Delta z=z$,
-$z^2=-4\ell$ as before. Let $L$ be the nilpotent part on the
+$\Delta z=z$ and $z^2=-4\ell$. Let $L$ be the nilpotent part on the
 graded ring. The leading weight-three coefficient of
 $\ell C_+$ divided by that of $\ell rY A_+$ gives the leading
 clock $\xi_0$. It is nonzero by the product with the other sign
@@ -130,3 +129,37 @@ $$
 $$
 has value $398483/27$ there. This contradicts $C_4=0$ and
 proves the fast assertion, regardless of the later pairs.
+
+## Direct free-coefficient check
+
+[fast_audit.py](fast_audit.py) checks the whole calculation with
+[X160's disk](../X160/review/disk.py). See [output](fast_audit.txt).
+Use free coefficients of $\mathsf X,V-1,T_*$ at orders one
+through six, and normalize each velocity jet recursively by
+$f_{i+1}=V(i+1-z\,d/dz)f_i$. For the oscillators put
+$\theta=n\int_0^z V^{-1}dz$. The first complex amplitude has
+factor $\exp(-i\theta)$ and the second $\exp(-2i\theta)$.
+This follows from $D=-V\,d/dz$ on the projected series.
+Generate *all* the coefficient polynomials before solving.
+The scaled rows have no negative explicit powers of $z$, and
+the derivatives $z\,d/dz$ do not lower order.
+
+With $V_1=0$, $\mathsf X_2=-n^2-A^2$ and $T_{*,2}=0$, put
+$$
+ P=n^2(d_0/2-3E-3/4)+3nA b_{11}+(d_0/2+2)A^2 .
+$$
+The exact order-two equations are
+$$
+ Q_2=-8P/3,\qquad
+ N_2=-32(2A^2+n^2)/5+
+ \frac{832nI_2+192\mathrm{pp}+1344 b_{20}-960 b_{02}+4}{45}P.
+$$
+Here subscripts are scaled orders. These give the two conditions
+above without a logarithmic calculation. At order three $M$
+gives $c_{30}$ as above with the extra term $-7Ac_{21}/(5n)$,
+so $c_{21}=0$ by reality. The later substitutions check the
+two displayed combinations with $U_3,U_4$ independent and
+$n^{-1}$ formal. At every pivot the inverse is verified in
+the quotient ring. Run from the repository root with
+
+    PYTHONDONTWRITEBYTECODE=1 SW_MEM_GB=2 SW_THREADS=1 swarm/sw run X158 swarm/X158/fast_audit.py

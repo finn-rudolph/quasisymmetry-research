@@ -46,8 +46,10 @@ uses until independently reviewed.
 Take $D\log\xi=In$ with $I^2=-1$ chosen for the growing clock,
 $h=1/\xi$. At the other endpoint invert $\xi$ and change $I$.
 The powers of $\xi$ and the clock in S give the same finite
-extension problem. By reality the growing first amplitude is
-nonzero at either end. Use
+extension problem. Equivalently the real Taylor structure
+conjugates $u=\exp(i l/g)$ to its inverse, fixes the real data
+and carries each place at zero to one at infinity. By reality
+the growing first amplitude is nonzero at either end. Use
 $$
 \begin{gathered}
  X=-n\sigma,\quad K=k^2,\quad p=D\log k+X,\quad T=\tau-I_2+n/K,
@@ -130,15 +132,30 @@ The [joint Laurent substitution](shift_audit.py) is a short
 second check of the two most sensitive changes of variables.
 It verifies the reduced representatives against X160's complex
 disk, both signed projections and the 68 first-correction
-coefficients. [Output](shift_audit.txt). This is an internal
-check. For the small test of the repaired pole run
+coefficients. [Output](shift_audit.txt). At the fast point the
+[free Taylor check](first_surface.md#direct-free-coefficient-check)
+uses the same exporter and verifies the whole comparison at
+once. [angle_audit.py](angle_audit.py) verifies the pole matrix
+again by a different substitution. These are internal checks.
+For just the repaired pole run
 
 ~~~sh
 PYTHONDONTWRITEBYTECODE=1 SW_MEM_GB=2 SW_THREADS=1 swarm/sw run X158 swarm/X158/shift_pole.py
+PYTHONDONTWRITEBYTECODE=1 SW_MEM_GB=2 SW_THREADS=1 swarm/sw run X158 swarm/X158/angle_audit.py
 ~~~
 
-The full serial replay is the list in
+The [full serial replay](replay.sh) compares the list in
 [I](early.md#proof-organization-and-replay), then
-[first_clock.py](first_clock.py), then [Z](zero_shift.md#replay).
+[first_clock.py](first_clock.py), [Z](zero_shift.md#replay) and
+the checks fast_audit and angle_audit with
+[the 24 checked-in transcripts](replay_bounded.txt).
+The [comparison](replay.py) retains every polynomial and
+solver input digest and drops run times and peak memory.
+Run from the repository root.
+
+~~~sh
+bash swarm/X158/replay.sh bounded
+~~~
+
 The rational rank tests use modular arithmetic only to choose
 columns. All membership decisions use characteristic zero.

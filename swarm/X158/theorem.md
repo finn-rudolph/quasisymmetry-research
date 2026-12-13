@@ -33,7 +33,11 @@ depend on the work on first or second degree in this lane.
 |Which of the two candidates reach P6?|[C](conics.md)|[elimination](conic_cert.txt), [disk curl](curl_check.txt)|
 |Is P5 enough for a closed axis?|[S](sharpness.md)|[Sturm and real intervals](survivor.txt), [all 70 coefficients](point_check.txt), [frame](closure.txt)|
 
-To replay just these computations, run from the repository root.
+For all ten checks and a comparison with the archived output,
+run `bash swarm/X158/replay.sh cubic` from the repository root.
+The [replay record](replay_cubic.txt) gives SHA-256 digests
+after removing elapsed times and peak memory. To run the
+checks individually use the following commands.
 
 ~~~sh
 export SW_MEM_GB=2 SW_THREADS=1 PYTHONDONTWRITEBYTECODE=1
@@ -173,7 +177,10 @@ one it applies if the first two degrees are particular. More generally
 it applies whenever those two degrees are particular on a constant
 nonzero rational plateau. Combined with X151 this leaves only
 denominators one and two with a lower activation on this definite
-nonzero-speed branch.
+nonzero-speed branch. [X159's separate accepted
+result](../X159/REVIEW.md) rules out first activation at degree
+two as well. Thus only the degree-one pair at denominator one
+requires any further obstruction in this branch.
 
 For constant $k,\tau$ the vector $\tau\mathbf t+k\mathbf b$,
 with unit tangent $\mathbf t$ and Frenet binormal $\mathbf b$,

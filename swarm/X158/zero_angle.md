@@ -92,7 +92,7 @@ by $t$. Write $x=1/t^2,\ c=D_0/t$ in those substitutions.
    $N\to-4096/243$ independently of that limit, including zero.
    See [shift_angle.txt](shift_angle.txt).
 
-2. Suppose $W=0$ and $H_0=0$ or $W=0$ and $M<-2$.
+2. Suppose $W=0$ and either $H_0=0$ or $M<-2$.
    For $M=0$ the Euler derivative has a nonzero constant.
    A dominant constant in $g$ for $M>0$ is excluded as above.
    Thus $g\sim-A/(4M)$, $Y\to0,\ B\to-4M,\ a_0=-M/2$.
@@ -121,7 +121,7 @@ by $t$. Write $x=1/t^2,\ c=D_0/t$ in those substitutions.
    [forbidden fast point](early.md#the-fast-restriction-extends-to-degree-one)
    at $X=-In$.
 
-4. If $M=0$ or $M=-2,W=0$ in the remaining cases, first suppose
+4. In the remaining cases $M=0$ or $M=-2,W=0$, first suppose
    $g$ has order $K$. Then $a_0=1$ and $t$ has a pole. At $M=0$
    one has $B\to0$ and $\delta s/t\to-9Y_0/4\ne0$. At $M=-2$
    one has $B=2Y+8a,\ q\to3,\ t$ of order $k^3$,
@@ -164,6 +164,15 @@ $112,-3600,-36288$ at $1,3,6$. Thus no first difference is
 possible. [Matrix calculation](shift_pole.py),
 [exact transcript](shift_pole.txt).
 
+For another check [angle_audit.py](angle_audit.py) replaces
+the powers of $t,b,s,F$ directly in each monomial of the
+projected field and rows. At this point it computes the first
+variation by translation. It checks the first determinant at
+six integer arguments, sufficient by its degree bound five,
+and the other at the three roots. It also verifies the
+stationary points and the large-$Y$ comparisons below.
+See [results](angle_audit.txt).
+
 ## The cancellations with $g=o(K)$
 
 These require $H_0=K$, $|Y|\to\infty$, and either $M=0,W\ne0$
@@ -175,6 +184,12 @@ $$
 Use this to collect the terms quadratic in $Y,B$ in the $s$
 equation. Divide by $tY/4$ and take limits. All omitted lower
 terms tend to zero, also at $t=0$ since then $b,s=O(t)$.
+In fact for $S=\delta s/t$ and
+$S_0=2b^2+2bs-(10ab+6as+2s)/t$ the exact identity is
+$$
+ 4(S-S_0)=Y\{a^2+(v-2)a+Ea-4v-8-b^2+(2b-s)/t\}
+                +B(3a-b/t).
+$$
 The result, with symbols on the right denoting limits, is
 $$
  0=a_0^2+(M-2)a_0-4M-8-b^2+(2b-s)/t+(3a_0-b/t)d_0 .           \tag{2}

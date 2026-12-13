@@ -39,7 +39,7 @@ $S\beta$ through degree four. Thus both the degree-four binormal
 solve and degree-five shape see the cubic change, including its
 product with $S_1$. No strength coefficient is set to zero and
 $c_{03}$ is retained throughout. A distinct meridian method for
-these conics is in [X152](../X152/axis.md#41-different-frequencies).
+these conics is in [X152 §4.1](../X152/axis.md#4-the-forced-harmonic-filters).
 We use no results of that calculation.
 
 After reduction by $w^2$ the notation $Y[j,l]$ means the coefficient

@@ -1,4 +1,4 @@
-STATUS 06:54 | now: replay and second audit | since last: bounded.md gives shortest complete proof chain for both shifts, includes 2110b4d repair, CLAIM pending review | next: verify exact replay and finalize results
+STATUS 07:08 | now: complete, result.md | since last: 10 cubic and 24 bounded checks replayed, fast and repaired pole rederived, CLAIM | next: independent review via theorem.md and bounded.md
 
 ## Work plan and conventions
 
@@ -265,3 +265,33 @@ results remain CLAIM pending independent review.
 X161 and X163 have the other first-pair routes, no new blocker
 reported by X161 as of 06:52. Leaving those routes to them as
 instructed. No pending cluster requests.
+
+## 07:08 · Complete
+
+Read [inbox](INBOX.md) through 07:00. See [result.md](result.md)
+for scope, failures, dependencies and next steps. The main
+review guides are [T](theorem.md#review-guide) and
+[bounded tilt](bounded.md). [X161](../X161/theorem.md)
+now has a separate CLAIM for all first-pair surfaces by the
+curvature projection. My bounded-tilt proof does not use it.
+
+The [direct Taylor calculation](fast_audit.txt) starts with
+X160's complex exporter and reduced-row certificates. It
+constructs the polynomials before eliminating the Taylor data.
+It confirms the two ordinary order-two identities, profile
+comparisons, disappearance of both free slots, and the incompatible
+conditions on $E$. A second [angular check](angle_audit.txt)
+verifies the nine rest points, the large-$Y$ identity and
+coefficient limits, and the repaired pole using evaluations at
+rational arguments. In the cubic problem the certified spatial
+separation implies a displacement exceeding $0.766\,m$ after
+$m$ periods.
+
+The [replay](replay.sh) completed both lists from the repository
+root. During replay two Singular metadata lines initially differed
+in time and peak memory only. The [comparison](replay.py) now
+removes those fields and matrix times, preserving the Singular
+input hashes. All [ten cubic](replay_cubic.txt) and
+[24 bounded](replay_bounded.txt) transcripts agree. Checked
+local links and file sizes. No jobs running and no pending
+cluster requests. All my proof claims await independent review.

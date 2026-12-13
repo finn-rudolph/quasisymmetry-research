@@ -155,8 +155,17 @@ $$
  Y(\pi/2)\cdot\big(U(0)\times(-V(\pi/2))\big)
  <0.0856 .
 $$
-This excludes all spatial returns of the P5 point. Consequently the
-question of embeddedness does not arise for this candidate.
+The product of half turns fixes the vector in the cross product
+and translates the projection by twice this number divided by
+$W$. Since the vector has norm at most one, after $m\ge1$
+intrinsic periods the actual displacement in the normalized
+length units satisfies
+$$
+ \|\gamma(m\pi/|W|)-\gamma(0)\|
+ > m\,\frac{2(0.0855)}{0.2232}>0.766\,m .
+$$
+Reflection gives the same bound for $W<0$. Thus no repeat can
+close, and embeddedness does not arise for this candidate.
 
 ## Reproduction
 

@@ -1,0 +1,14 @@
+W, D0, common clock and a rates agree
+stationary P outgoing rate 2
+stationary E outgoing rate 8
+stationary D outgoing rate 2
+stationary B1 outgoing rate 2
+stationary B2 outgoing rate 4
+stationary B3 outgoing rate 6
+stationary Q outgoing rate 10/3
+stationary D4 outgoing rate 3
+stationary D8 outgoing rate 6
+large Y comparison is an exact identity before taking limits
+large Y quartic and quintic coefficients agree
+pole matrix by rational evaluations, second scaled minor [112, -3600, -36288]
+Angular comparisons passed

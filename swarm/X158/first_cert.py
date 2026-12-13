@@ -18,7 +18,7 @@ def membership(T,rows,env,targets):
     code+=sg.emit('dim','dim(gg)')+sg.emit('size','size(gg)')
     for i,v in enumerate(tests):
         code+=sg.emit(str(i),'reduce(poly(('+str(v)+')),gg)')
-    res=sg.run(code,timeout=90,max_rss_gb=1.4)
+    res=sg.run(code,timeout=240,max_rss_gb=1.4)
     if not res.ok:
         print('Singular check unfinished',res.reason,res.output[-240:],flush=True)
         raise SystemExit(3)
