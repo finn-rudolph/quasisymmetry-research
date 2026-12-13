@@ -1,4 +1,4 @@
-STATUS 23:15 | now: varying T_q, starting with affine torsion in k^-2 | since last: constant T_q implies Killing locally at level 6, new real moving level-4 arc fails level 5 | next: unify both known classes and constant torsion via zero-place expansions
+STATUS 23:44 | now: global norm and pole restrictions | since last: all finite places of G regular and only first tilt residue survives at k=0, new cone criterion | next: exclude variable-spin cone and use infinity faces
 # X151 research log
 
 Start 2026-12-12 22:52 EST. Use the earlier brief deadline, 03:51 EST on the 13th.
@@ -58,3 +58,43 @@ a stale substitution of j2, fixed by back-substitution into all earlier
 pivots in the final triangular solve. Commands and files are in the proof.
 No runs or jobs pending. Next try varying affine T using the same
 complex divisor and the two possible residues at k=0.
+
+## 23:44 — Global norm bound for unrestricted algebraic orbits
+
+Read both ORCH messages. No projection based on 13b and no closure
+checker used. The earlier brief deadline still applies.
+
+[Finite poles](finite_poles.md) proves that G=P_q^2+T_q^2 is regular
+over every finite nonzero curvature on an algebraic orbit. A pair
+of cancelling component poles is still possible. [Theorem D](zero_places.md)
+proves at **every** zero of k through level 5 that x=J nu/k^2+O(1),
+J^2=-1, the second X87 factor cannot occur alone, G is regular, and
+if k^2 T_q tends to zero then both components are bounded and G=O(k^2).
+Higher-order constraints exclude the second leading speed even for
+variable spin. A surviving pole of order one in the small-residue case
+dies in C42 with coefficient -72 R_0 nu^5. Combining with X87 at
+infinity proves G=g k^2 whenever T_q=o(k^-2) at all zeros. Exact
+internally checked scripts, proofs and transcripts in the two files.
+
+The affine expansion approach was broadened to arbitrary T_q since
+the raw signed rows contain both signed jets at their two highest
+weights. A first slow SymPy recursion timed out after 900s and is
+superseded by affine_series.py with FLINT arithmetic. A general
+linearization of all three variables had zero 3 by 3 minors because
+the leading rows depend on a single signed component. The sign chart
+resolves this rank issue. A trial small-residue factorization hit a
+45s timeout, resolved by factoring with an indeterminate imaginary
+unit. Its preliminary test mistakenly used derivative multipliers for
+a+3 instead of 4, corrected to fixed 4 in the final zero_b0.py.
+Earlier attempts to feed Fraction weights to FLINT required casting
+the exponent to int in jet.group. The final certificates all passed.
+No outstanding runs or requests.
+
+Next try the variable-spin cone by polar coordinates in polar.py.
+Also test general unbounded-tilt infinity faces (pole.py is a draft)
+and elimination of cancelling finite poles in signed coordinates.
+For T_q affine the two zero cases now reduce to the first sign only,
+so x-P_q/b is regular at zeros when b is the nonzero coefficient
+of nu/k^2 in T_q, and regular over finite nonzero k by Theorem B's
+same argument. Seek enough restrictions on its values to apply the
+global divisor argument again.

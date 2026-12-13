@@ -1,0 +1,16 @@
+e,gamma 0 0 Q2 2 9 reduced C32 0 59
+e,gamma 2 0 Q2 4 27 reduced C32 6 81
+e,gamma 2 4 Q2 8 34 reduced C32 10 138
+e,gamma 1 1 Q2 4 2 reduced C32 4 1
+4/3*J*ki^2*nu*s*V0 - 4*J*ki^2*nu*V1 46/3*J*s^3*V0
+e,gamma 1 2 Q2 5 2 reduced C32 5 2
+4/3*J*ki^2*nu*s*V0 - 4*J*ki^2*nu*V1 46/3*J*s^3*V0 + 31/2*J*s*V0^2
+e,gamma 1 0 Q2 3 4 reduced C32 3 3
+4/3*J*ki^2*nu*s*V0 + 4/3*J*ki^2*nu*s*I2^2 - 4*J*ki^2*nu*V1 + 4*ki^2*nu*s*b11 46/3*J*s^3*V0 + 4/3*J*s^3*I2^2 + 4*s^3*b11
+Q2 into C32 on gamma=2e, dividing by J V L^3 -522*a**3
+e,gamma 0 0 Q2 2 6 reduced C32 0 30 reduced Q3 2 35
+e,gamma 2 -2 Q2 2 39 reduced C32 4 120 reduced Q3 8 307
+e,gamma 1 -1 Q2 2 6 reduced C32 2 5 reduced Q3 5 5
+4/3*J*ki^2*nu*s*V0 - 4*J*ki^2*nu*V1 + 16/3*ki^2*nu^2*b20 - 8/3*ki^2*nu^2*b02 + 4/3*ki^2*nu^2*pp - 2*ki^2*nu^2 46/3*J*s^3*V0 + 16/3*nu*s^2*b20 - 8/3*nu*s^2*b02 + 4/3*nu*s^2*pp - 15/4*nu*s^2 248/9*J*ki^2*nu*s^3*b20 - 124/9*J*ki^2*nu*s^3*b02 + 62/9*J*ki^2*nu*s^3*pp - 43/3*J*ki^2*nu*s^3 - 572/9*ki^2*s^4*V0
+determinant 4968
+EXACT_SLOW_ZERO_CHECK_PASS

@@ -62,7 +62,7 @@ def rescale(r,f,w1,w2):
 def group(r,f,**weights):
     d={}
     for mon,val in f.to_dict().items():
-        w=sum(mon[r.idx[name]]*v for name,v in weights.items())
+        w=sum(int(mon[r.idx[name]])*v for name,v in weights.items())
         d.setdefault(w,{})[mon]=val
     return {w:r.ctx.from_dict(d[w]) for w in sorted(d,reverse=True)}
 

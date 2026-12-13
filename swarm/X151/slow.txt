@@ -1,0 +1,27 @@
+Q2 82
+[(2, 9), (0, 29), (-2, 34), (-4, 10)]
+4/3*J*ki^2*nu*s*V0 + 4/3*J*ki^2*nu*s*I2^2 - 4*J*ki^2*nu*V1 + 16/3*ki^2*nu^2*b20 - 8/3*ki^2*nu^2*b02 + 4/3*ki^2*nu^2*pp - 2*ki^2*nu^2 + 4*ki^2*nu*s*b11 - 8/3*ki^2*nu*V0*I2
+diagonal 0 2 9
+diagonal 1 5 2
+4/3*J*ki^2*nu*s*V0 - 4*J*ki^2*nu*V1
+diagonal 2 8 34
+C32 671
+[(2, 48), (0, 149), (-2, 220), (-4, 202), (-6, 52)]
+8*J*ki^2*nu^3*b11 - 44/3*J*ki^2*nu^2*s*b20 + 22/3*J*ki^2*nu^2*s*b02 - 11/3*J*ki^2*nu^2*s*pp + 11/2*J*ki^2*nu^2*s - 64/3*J*ki^2*nu^2*L0*b20 + 32/3*J*ki^2*nu^2*L0*b02 - 16/3*J*ki^2*nu^2*L0*pp + 8*J*ki^2*nu^2*L0 - 3*J*ki^2*nu*s^2*b11 - 16*J*ki^2*nu*s*L0*b11 + 25/3*J*ki^2*nu*s*V0*I2 + J*ki^2*nu*s*I2^3 + 32/3*J*ki^2*nu*L0*V0*I2 + 8*J*ki^2*nu*V0*b11 - 25/3*J*ki^2*nu*V1*I2 + J*ki^2*s*V0*b02 + 1/2*J*ki^2*s*V0*pp + J*ki^2*s*b02*I2^2 + 1/2*J*ki^2*s*I2^2*pp - 3*J*ki^2*V1*b02 - 3/2*J*ki^2*V1*pp - 8/3*ki^2*nu^3*V0 - 8/3*ki^2*nu^3*I2^2 + 4*ki^2*nu^2*b20*I2 - 2*ki^2*nu^2*b02*I2 + ki^2*nu^2*I2*pp - 3/2*ki^2*nu^2*I2 + ki^2*nu*s^2*V0 + ki^2*nu*s^2*I2^2 + 16/3*ki^2*nu*s*L0*V0 + 16/3*ki^2*nu*s*L0*I2^2 - 41/3*ki^2*nu*s*V1 + 3*ki^2*nu*s*b11*I2 - 16*ki^2*nu*L0*V1 - 8/3*ki^2*nu*V0^2 - 14/3*ki^2*nu*V0*I2^2 + 8*ki^2*nu*V2 + 4*ki^2*nu*b20*b02 + 2*ki^2*nu*b20*pp - 2*ki^2*nu*b02^2 - 3/2*ki^2*nu*b02 + 1/2*ki^2*nu*pp^2 - 3/4*ki^2*nu*pp + 3*ki^2*s*b11*b02 + 3/2*ki^2*s*b11*pp - 2*ki^2*V0*b02*I2 - ki^2*V0*I2*pp
+diagonal 0 2 48
+diagonal 1 6 6
+ki^2*nu*s^2*V0 + 16/3*ki^2*nu*s*L0*V0 - 41/3*ki^2*nu*s*V1 - 16*ki^2*nu*L0*V1 - 8/3*ki^2*nu*V0^2 + 8*ki^2*nu*V2
+diagonal 2 10 161
+Q3 2194
+[(4, 93), (2, 238), (0, 488), (-2, 644), (-4, 571), (-6, 160)]
+diagonal 0 4 93
+diagonal 1 9 14
+28/3*J*ki^4*nu*s^3*V0 - 32/3*J*ki^4*nu*s^2*L0*V0 - 20/3*J*ki^4*nu*s^2*V1 - 80/3*J*ki^4*nu*s*L0^2*V0 + 416/3*J*ki^4*nu*s*L0*V1 + 40/3*J*ki^4*nu*s*L1*V0 + 40/3*J*ki^4*nu*s*V0^2 - 188/3*J*ki^4*nu*s*V2 + 80*J*ki^4*nu*L0^2*V1 + 80/3*J*ki^4*nu*L0*V0^2 - 80*J*ki^4*nu*L0*V2 - 40*J*ki^4*nu*L1*V1 - 44*J*ki^4*nu*V0*V1 + 20*J*ki^4*nu*V3
+diagonal 2 14 486
+H 2607
+[(6, 48), (4, 151), (2, 366), (0, 640), (-2, 750), (-4, 519), (-6, 133)]
+32*J*ki^6*nu^4*b11 - 176/3*J*ki^6*nu^3*s*b20 + 88/3*J*ki^6*nu^3*s*b02 - 44/3*J*ki^6*nu^3*s*pp + 22*J*ki^6*nu^3*s - 256/3*J*ki^6*nu^3*L0*b20 + 128/3*J*ki^6*nu^3*L0*b02 - 64/3*J*ki^6*nu^3*L0*pp + 32*J*ki^6*nu^3*L0 - 12*J*ki^6*nu^2*s^2*b11 - 64*J*ki^6*nu^2*s*L0*b11 + 100/3*J*ki^6*nu^2*s*V0*I2 + 4*J*ki^6*nu^2*s*I2^3 + 128/3*J*ki^6*nu^2*L0*V0*I2 + 32*J*ki^6*nu^2*V0*b11 - 100/3*J*ki^6*nu^2*V1*I2 + 4*J*ki^6*nu*s*V0*b02 + 2*J*ki^6*nu*s*V0*pp + 4*J*ki^6*nu*s*b02*I2^2 + 2*J*ki^6*nu*s*I2^2*pp - 12*J*ki^6*nu*V1*b02 - 6*J*ki^6*nu*V1*pp - 32/3*ki^6*nu^4*V0 - 32/3*ki^6*nu^4*I2^2 + 16*ki^6*nu^3*b20*I2 - 8*ki^6*nu^3*b02*I2 + 4*ki^6*nu^3*I2*pp - 6*ki^6*nu^3*I2 + 4*ki^6*nu^2*s^2*V0 + 4*ki^6*nu^2*s^2*I2^2 + 64/3*ki^6*nu^2*s*L0*V0 + 64/3*ki^6*nu^2*s*L0*I2^2 - 164/3*ki^6*nu^2*s*V1 + 12*ki^6*nu^2*s*b11*I2 - 64*ki^6*nu^2*L0*V1 - 32/3*ki^6*nu^2*V0^2 - 56/3*ki^6*nu^2*V0*I2^2 + 32*ki^6*nu^2*V2 + 16*ki^6*nu^2*b20*b02 + 8*ki^6*nu^2*b20*pp - 8*ki^6*nu^2*b02^2 - 6*ki^6*nu^2*b02 + 2*ki^6*nu^2*pp^2 - 3*ki^6*nu^2*pp + 12*ki^6*nu*s*b11*b02 + 6*ki^6*nu*s*b11*pp - 8*ki^6*nu*V0*b02*I2 - 4*ki^6*nu*V0*I2*pp
+diagonal 0 6 48
+diagonal 1 10 6
+4*ki^6*nu^2*s^2*V0 + 64/3*ki^6*nu^2*s*L0*V0 - 164/3*ki^6*nu^2*s*V1 - 64*ki^6*nu^2*L0*V1 - 32/3*ki^6*nu^2*V0^2 + 32*ki^6*nu^2*V2
+diagonal 2 14 432
