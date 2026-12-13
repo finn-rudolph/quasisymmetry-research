@@ -1,0 +1,29 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+degree case 2 4
+A 2 8 1/4*T*gi*k^2*b + 1/2*gi*k^2*x^2*b20 - 1/4*gi*k^2*x^2*b02 + 1/8*gi*k^2*x^2*pp - 1/4*gi*k^2*x^2 + 1/2*ki^2*nu*b + 1/2*x*a - 2*a^2
+A 1 7 -3/2*T*gi*x*b11 - 3/4*gi*k^2*nu*x*b11 + 3/4*gi*k^2*x*p - 1/4*gi*k^2*p*a - 1/2*gi*x*p*I2^2 + 1/2*x*p + 2*p*a
+B 5 2 -5/2*x*b1 - 4*a*b1
+B 4 11 -1/4*T*gi*k^2*b^2 + 2*T*b^2 - gi*k^2*x^2*b*b20 + 1/2*gi*k^2*x^2*b*b02 - 1/4*gi*k^2*x^2*b*pp + 1/2*gi*k^2*x^2*b - 1/4*gi*k^2*p*b1 - 2*ki^2*nu*b^2 - 5/2*x^2*b - 6*x*a*b - 2*p*b1
+R 8 1 4*ki^2*G*b1^2
+R 7 1 -4*ki^2*G*x*b*b1
+degree case 2 3
+A 2 8 1/4*T*gi*k^2*b + 1/2*gi*k^2*x^2*b20 - 1/4*gi*k^2*x^2*b02 + 1/8*gi*k^2*x^2*pp - 1/4*gi*k^2*x^2 + 1/2*ki^2*nu*b + 1/2*x*a - 2*a^2
+A 1 7 -3/2*T*gi*x*b11 - 3/4*gi*k^2*nu*x*b11 + 3/4*gi*k^2*x*p - 1/4*gi*k^2*p*a - 1/2*gi*x*p*I2^2 + 1/2*x*p + 2*p*a
+B 4 11 -1/4*T*gi*k^2*b^2 + 2*T*b^2 - gi*k^2*x^2*b*b20 + 1/2*gi*k^2*x^2*b*b02 - 1/4*gi*k^2*x^2*b*pp + 1/2*gi*k^2*x^2*b - 2*ki^2*nu*b^2 - 5/2*x^2*b - 6*x*a*b - 5/2*x*b1 - 4*a*b1
+B 3 8 -3/2*T*gi*x*b*b11 + 3/2*gi*k^2*nu*x*b*b11 - 7/4*gi*k^2*x*p*b - 1/4*gi*k^2*p*b1 - 1/2*gi*x*p*b*I2^2 - 9/2*x*p*b - 10*p*a*b - 2*p*b1
+R 6 10 4*T*ki^2*G*b^3 - 8*ki^4*G*nu*b^3 - 7*ki^2*G*x^2*b^2 - 16*ki^2*G*x*a*b^2 - 4*ki^2*G*x*b*b1 + 4*ki^2*G*b1^2 - 2*x^2*b^2*b20 + x^2*b^2*b02 - 1/2*x^2*b^2*pp + x^2*b^2
+R 5 8 -18*T*ki^2*x*b^2*b11 - 10*ki^2*G*x*p*b^2 + 4*ki^2*G*p*a*b^2 - 4*ki^2*G*p*b*b1 - 6*ki^2*x*p*b^2*I2^2 + 3*nu*x*b^2*b11 - 3/2*x*p*b^2 - p*b*b1
+degree case 1 2
+A 2 6 1/2*gi*k^2*x^2*b20 - 1/4*gi*k^2*x^2*b02 + 1/8*gi*k^2*x^2*pp - 1/4*gi*k^2*x^2 + 1/2*x*a - 2*a^2
+A 1 9 1/4*T*gi*k^2*b - 3/2*T*gi*x*b11 - 3/4*gi*k^2*nu*x*b11 + 3/4*gi*k^2*x*p - 1/4*gi*k^2*p*a - 1/2*gi*x*p*I2^2 + 1/2*ki^2*nu*b + 1/2*x*p + 2*p*a
+B 3 8 -gi*k^2*x^2*b*b20 + 1/2*gi*k^2*x^2*b*b02 - 1/4*gi*k^2*x^2*b*pp + 1/2*gi*k^2*x^2*b - 5/2*x^2*b - 6*x*a*b - 5/2*x*b1 - 4*a*b1
+B 2 49 -
+R 4 34 -
+R 3 105 -
+rows [('Q', 46), ('C', 260), ('M', 813), ('N', 2241)]
+N sha256 7736c8f00a04f60ff79e9247c2889038c168e9bb1a7cbc107f7e4a450401a52d
+max Q 2
+max C 3
+max M 4
+max N 5

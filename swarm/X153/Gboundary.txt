@@ -1,0 +1,14 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+x a 3 diff 0 -2*a^2 - 1/2*a - 1/8*y*d
+x b 2 diff 0 -b + s
+x s 5 diff 0 -6*a*b - 4*a*s + 1/4*b*y*d - 5/2*b - 9/2*s
+x y 2 diff 0 -2*a*y - 2*y
+x R 13 diff 0 16*a^4 - 16*a^3 + 5/2*a^2*y*d + 10*a^2 - 16*a*b^2 - 3/2*a*y*d - 45/2*a + 1/2*b^2*y*d - 7*b^2 - 4*b*s + 4*s^2 + 1/16*y^2*d^2 + 15/8*y*d
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+u a 5 diff 0 -J*a*b - 1/4*J*b*y - 3*a^2 - 1/4*a*y + 2*a
+u b 3 diff 0 -J*b^2 - a*b + s
+u s 13 diff 0 -1/4*J*a^2*y - 1/16*J*a*y^2 - J*a*y + 1/4*J*b^2*y - 2*J*b^2 - 2*J*b*s - 2*J*y - 10*a*b - 6*a*s + 1/16*b*y^2 + 3/2*b*y - 1/4*s*y - 2*s
+u y 2 diff 0 -2*a*y + 2*y
+u R 26 diff 0 2*J*a^2*b*y - 44*J*a^2*b + 1/2*J*a*b*y^2 - 4*J*a*b*y + 104*J*a*b - J*a*s*y - 28*J*a*s - 4*J*b^3 + 80*J*b + 64*J*s + 16*a^4 + 6*a^3*y - 4*a^3 + 1/2*a^2*y^2 - 3*a^2*y - 64*a^2 + 4*a*b^2 + 8*a*y + 144*a + 5*b^2*y - 24*b^2 - b*s*y - 4*b*s + 4*s^2 - 32*y - 64

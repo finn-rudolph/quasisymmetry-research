@@ -1,4 +1,4 @@
-STATUS 01:35 | now: G algebraic, then last stationary direction | since last: generic-k G pole forces dim 2 and unique signed direction, directions.md | next: algebraicity at finite G
+STATUS 01:49 | now: final stationary direction | since last: G algebraic implies all algebraic, dim at most 2 uniformly | next: boundary of surface (P)
 # X153 work log
 Started 00:27 EST on Dec 13. Deadline 05:27 EST. Use
 `SW_MEM_GB=2 PYTHONDONTWRITEBYTECODE=1 swarm/sw run X153` from root.
@@ -163,3 +163,28 @@ Y nonzero. The latter reach y=-4 with -jb=1 or 3, or an exceptional
 t=1 solution with B=-1/2 in end_basis.py. Need address w-axis
 since R only sees x³w, possibly compactify with x³w instead.
 Do not forget other charts and proofs in the earlier sections.
+
+## 01:49 — Proposition G
+
+Inbox checked through 01:37. No paths in txt logs. No pending runs or cluster jobs.
+[Proposition G](G_algebraic.md) (CLAIM, exact internal checks) settles
+the algebraic-G case, using X151's Theorem A only for algebraic p.
+Reproduce from root via
+`SW_MEM_GB=2 swarm/sw run X153 swarm/X153/verify_G.py`.
+[Transcript](verify_G.txt), [signed polynomials](Gscaled.txt).
+Dependencies signed_top.py, Gscaled.py, n_face.py, iso_end.py,
+end_fast.py plus Lemma H dependencies and X151/pole7.py.
+Gboundary.txt has supplemental output of Gboundary.py.
+Other G*.py are explorations, incorporated in verify_G.py.
+The independent tilt would contradict the X^6 term of the quartic.
+With X algebraic over k,p, taking all p-poles finds the only possible
+norm G=H−k²/4. Then X has no poles over generic k, impossible.
+This proves dim at most two uniformly, without higher rows.
+
+Only remaining case for the question is the surface of (P) with G
+transcendental. X151 Theorem L in the inbox makes this our priority.
+Try restricting admissible rates of growth of X,G as functions of p
+over generic k *first*, by the Puiseux recurrence as in Proposition G.
+Could reduce the possible boundary curves at k=infinity. Alternatively
+classify all divisors with X-poles to prove X is bounded on generic
+fibre. See earlier exploratory notes for approach via the fast point.
