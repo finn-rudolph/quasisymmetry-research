@@ -1,4 +1,4 @@
-STATUS 06:52 | now: verifying full route via k infinity | since last: slow residues classified, three ratios fail forced determinants | next: R=1 formal series with free leading coefficient
+STATUS 06:59 | now: writing full exclusion (CLAIM) | since last: free curvature coefficient contradicts last resonance, exact 31/30 | next: proofs, independent implementation checks
 
 Started 06:39 EST on 13 Dec 2026. Finish by 11:39 EST. Work only in this
 directory. No cluster requests. No inbox at start.
@@ -59,3 +59,19 @@ Puiseux solution at a clock pole with k coefficient free, impossible
 by the local calculations of X152 B1, J, P including g=-1. Replace
 exploratory scripts with reproducible checks. No runs active. No
 independent check or full proof yet.
+
+06:59. Read ORCH 06:53, avoiding the direct tilt pole. The curvature
+route appears to close all cases including the last resonance. The
+[slow proof](slow.md), [slow check](slow.py), [matrix check](matrix.py)
+and [final jets](diagonal.py) have the needed identities. In the
+rescaled series all nonpositive t powers after subtracting the constants
+are impossible for R=1, with only g=0 needing the extra Q,C comparison.
+The W^2 t^1 test excludes g other than -1 and 1/2. Along a characteristic
+with initial W transcendental, the first two scaled orders give a
+nonzero fixed second harmonic at g=1/2 (impossible by free W), or a
+quadratic with highest coefficient 31/30 in the scaled first harmonic
+at g=-1. No other frequency can change this coefficient. This is
+internal and not a referee result. Need write the details of the series
+comparison and check all transfers. All runs complete. Only exploratory
+files heads,limits,constant,moving,indicial,forcing,inspect_rows are
+superseded by slow, matrix, diagonal. No cluster work needed.

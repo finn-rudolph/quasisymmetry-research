@@ -1,0 +1,18 @@
+growing x, joint maximum 3Q: -4*X*P0*T0^2 - 12*T0^3*L^2*n
+high Q -4*U*X/3 - 16*U*h/3 - 4*X*h/3 + 16*h**2/3 + 8*h1/3 - 4*z - 2/3
+high C -2*U*X - 8*U*h - 5*X**2/2 - 17*X*h/2 + 8*h**2 + 4*h1 - 11*z - 1/2
+high M 32*U**2 - 82*U*X - 296*U*h - 8*Up - 21*X**2 - 88*X*h + 312*h**2 + 124*h1 - 186*z - 29
+field {X: X**2 + 2*z - 1, h: U*X/2 + 2*U*h + X*h/2 - 2*h**2 + 3*z/2 + 1/4, U: 4*U**2 - 5*U*X/2 - 6*U*h - 21*X**2/8 - 13*X*h/4 + 8*h**2 + 1/4, z: z*(-2*U + 2*X + h)} obstruction 5*X**2 + 13*X*h + 10*z - 1
+through fourth derivative [4, 10, 23, 41, 70] [1]
+slow Q 13 -2*B*X + 2*E - 4*U*X*g/3 - 2*U*X - 16*U*g*h/3 + 2*Up/3 + X**2*d/3 - 4*X*g*h/3 - d/3 + 16*g*h**2/3 + 8*g*h1/3 - 2*g/3 + 1
+slow C 19 -9*B*X/2 + 9*E/2 + 2*U**2 - 2*U*X*g - 11*U*X/2 - 8*U*g*h + U*h/2 + 2*Up + 3*X**2*d/4 - 5*X**2*g/2 - 17*X*g*h/2 - X*h/4 - 3*d/4 + 8*g*h**2 + 4*g*h1 - g/2 - h**2/4 - h1/4 + 9/4
+slow M 52 
+slow N 158 
+large normalized p, U^2 in C 9/4
+large normalized p, U^2 in M 3*(g + 1)*(16*g + 1)
+E B - 4*R*g - R + g + 1/2 C0 -F + 16*R**2*g**2 + 41*R**2*g/4 + R**2 - 15*R*g**2/2 - 151*R*g/12 - 4*R/3 + 7*g**2/6 + 11*g/3 + 1/2
+C N (R - 1)*(9*R + 2*g - 4)/4 2*(R - 1)*(95*R**2*g - 4*R**2 + 14*R*g**2 - 109*R*g + 6*R - 6*g**2 + 34*g - 2)/15
+at g=0 -4*(R - 1)**2*(2*R - 1)/15
+other line 2 - 9*R/2 -2*(R - 1)**2*(3*R - 2)*(16*R - 7)/5
+zero eigenvalue, Q and C-9Q/4: -2*U + 6*g -5*U/4 + r/4
+PASS

@@ -1,0 +1,18 @@
+g= 1/2
+Q pivot -8/3 U1 T*d*h + 21/4*T*h + 1/4*A
+Q 0
+C -1/2*B - 1/8*h
+M -12*T*B + 99/4*T*d*h + 27*T*W*h + 18*T*h*b20 + 411/4*T*h
+N 12/5*T*B - 33/5*T*d*h - 36/5*T*W*h - 24/5*T*h*b20 - 277/10*T*h - 3/5*F
+g= -1
+Q pivot 4/3 U1 -2*T*d*h + 18*T*h - 1/2*A
+Q 0
+C -1/2*B + 3/4*d*h - 13/2*h
+M -12*T*B + 9*T*d*h + 18*T*h*b20 - 75*T*h
+N 12/5*T*B - 3/5*T*d*h - 24/5*T*h*b20 + 22/5*T*h - 3/5*F
+second order Q coefficients X2,U2,T2,R,A^2 -20/9 2 -4/3*T 0 1
+second order C coefficients X2,U2,T2,R,A^2 -13/2*T 33/4*T 11/2 0 43/8*T
+second order M coefficients X2,U2,T2,R,A^2 T*A*n + 148 -180 120*T 2*T*n -114
+second order N coefficients X2,U2,T2,R,A^2 -2/15*T*A*n + 3152/135 -356/15 712/45*T -4/15*T*n -123/10
+combination 3/5*J*h^2*e31 - 7/5*J*h^2*e13 + 22/15*T*A*W*h + 2/45*T*A*h + 31/30*A^2 - 2/3*W^2*h^2 + 22/45*W*h^2 - 88/15*h^2*c12 - 16/15*h^2*e22 + 8/5*h^2*e04 - 2/15*h^2*pp2 - 1196/135*h^2
+PASS
