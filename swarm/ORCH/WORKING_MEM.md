@@ -56,7 +56,7 @@ on 8e95003, the R21 close. R21's files are frozen.
 - X156 running on S6 §7.6, nonzero quartic with zero Hessian. Cores 8–11, 2 GB,
   5 h Astra Persistent. Brief pilot proposes a second moment. Verify with the research result.
 - X157 running on rank-one axes, including flat residual minima. Cores 12–15, 2 GB, 5 h Astra Persistent.
-- X158 brief writer on denominator three and degree-three activation in coordination
+- X158 running on denominator three and degree-three activation in coordination
   with X152. Cores 4–7, 2 GB, 5 h Astra Persistent.
 - M178's referee found false positives for the automatic closure flags. Check the two
   errors independently and read `swarm/M178/REVIEW.md` before using the tool. M179,

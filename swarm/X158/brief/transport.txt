@@ -1,0 +1,41 @@
+Q2 delta 0
+Q3 delta 0
+C32 delta 0
+Q4 delta -2/5*S*a3*n - 18/5*S*c3*n + 2/5*P*a3 + 18/5*P*c3 + 4/5*b3*n + 36/5*d3*n
+C42 delta 1/5*b3 - 9/5*d3
+C43 delta -1/5*a3 + 3/5*c3
+transport identities pass
+type 1 case 0 transport multiplier 3*x + 2
+QCM agrees with QCMN True
+QCM, transport agrees with QCMN True
+basis [1]
+type 1 case 1 transport multiplier 3*x + 2
+QCM agrees with QCMN False
+QCM, transport agrees with QCMN True
+basis [(4*g + 1)**2/16, (8*g + 3*x + 2)/3]
+type 1 case 2 transport multiplier h*(1 - x) + 5*x
+QCM agrees with QCMN True
+QCM, transport agrees with QCMN True
+basis [x + 2, (3*h - 2)/3]
+type 2 case 0 transport multiplier 5*w + 2
+QCM agrees with QCMN True
+QCM, transport agrees with QCMN True
+basis [1]
+type 2 case 1 transport multiplier 5*w + 2
+QCM agrees with QCMN True
+QCM, transport agrees with QCMN True
+basis [16*g + w**3 + 3*w**2 + 2*w + 4, w*(4*g + 1)/4, (4*g + 1)**2/16]
+type 2 case 2 transport multiplier h + 5*w
+QCM agrees with QCMN True
+QCM, transport agrees with QCMN True
+basis [w + 2, h]
+type 3 case 1 transport multiplier 3
+QCM agrees with QCMN True
+QCM, transport agrees with QCMN True
+basis [g*w*(w + 2), d + 12*g]
+type 3 case 2 transport multiplier 5 - h
+QCM agrees with QCMN True
+QCM, transport agrees with QCMN True
+basis [w, h]
+type 3, finite g*x at g=0, transport multiplier w+2 gives unit ideal
+endpoint comparison complete
