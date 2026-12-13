@@ -1,4 +1,4 @@
-STATUS 15:45 | now: hand checks of §1, §2, §3 all pass; symbolic checks done (identities.txt, kernel.txt) | since last: read all inputs, rederived | next: citations, symmetry-field remark, write result.md
+STATUS 15:44 | now: DONE, result.md written | since last: all four items of definite.md ACCEPTED (P5 at C⁵; P6, circle, local rotation, continuation on A≠0 at C⁶); witness remark CLAIM | next: none (end)
 
 # M184 notes
 
@@ -24,3 +24,10 @@ Accepted baseline (X165 REVIEW): P5 at C⁸, P6 + local rotation at C⁹, contin
 - Continuation on A≠0 at C⁶: S6 local Cauchy needs ≤3 derivatives of U, Δ²s; resonant interval ≤5 of B.
 - checks/identities.py (27 identities; general operator identities + ABC and Solov'ev equilibria): all OK.
 - checks/kernel.py: frozen system (10)-(11) rank 60 generically, 59 at β=0.
+
+
+## End (15:44)
+- result.md: verdicts per item, derivative ledgers, survival table (§6), witness-formulation remark (§5, CLAIM).
+- Imprecise citation in definite.md §3 ("time lemma induction" at C^{5,α}) replaced by direct div/curl formulas
+  for c and Dc plus GT Thm 6.17. No error found.
+- No runs pending, no cluster requests.
