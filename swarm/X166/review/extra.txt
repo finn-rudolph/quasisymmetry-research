@@ -1,0 +1,11 @@
+Linked paths 329 untracked []
+Untracked top-level files []
+band_margin.py 5.515 s identical band_margin.txt
+band_survey.py --hsx --fine --out band_hsx_fine.json 33.556 s max scaled diff 0.0 in 476 values
+tip.py --nq 192 --half 960 --grid fine --tol 2e-12 --out tip_steps_fine.json 39.009 s max scaled diff 0.0 in 4710 values
+reversal_design.py --restore tip_steps_fine --names tip tipcap --grid fine --labels 2048 --out tip_restored.json 18.404 s max scaled diff 0.0 in 4694 values
+step_audit.py tip_steps tip_steps_fine --restore tip_restored 0.115 s identical tip_steps_summary.txt
+range_design.py --grid fine --nq 144 --half 896 --tol 2e-12 --out range_steps_fine.json 66.566 s max scaled diff 0.0 in 2798 values
+reversal_design.py --restore range_steps_fine --grid fine --labels 2048 --names range --out range_restored.json 14.085 s max scaled diff 0.0 in 2364 values
+step_audit.py range_steps range_steps_fine --restore range_restored 0.11 s identical range_steps_summary.txt
+Failures []

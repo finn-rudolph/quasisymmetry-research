@@ -1,0 +1,56 @@
+Linked paths 329 untracked []
+Untracked top-level files []
+check.py 4.124 s identical check.txt
+drift_check.py 0.37 s identical drift_check.txt
+conditioning.py --fine 3.524 s identical conditioning_fine.txt
+controls.py --fine 2.853 s identical controls_fine.txt
+well_check.py 0.898 s identical well_check.txt
+band_check.py 0.445 s identical band_check.txt
+cusp.py 0.325 s identical cusp.txt
+band_compare.py 0.084 s identical band_compare.txt
+audit.py decisions 0.087 s identical decision_summary.txt
+audit.py fits 0.078 s identical lsfit_summary.txt
+audit.py paths 0.081 s identical lsfit_paths_summary.txt
+compare.py prescreen prescreen_fine prescreen_check 0.102 s identical prescreen_grid.txt
+action.py --summary --out action_check.json 0.285 s identical action_check_summary.txt
+moment.py --summary 0.282 s identical moment_summary.txt
+waveform.py --summary waveform_six waveform_six_fine 0.288 s identical waveform_six_summary.txt
+drift_audit.py bounce bounce_fine bounce_check 0.116 s identical bounce_check_summary.txt
+response_audit.py 0.12 s identical response_check_summary.txt
+redesign_audit.py 0.155 s identical redesign_check_summary.txt
+precession_audit.py precession_primary_fine precession_new_fine --base precession_primary precession_new 0.111 s identical precession_total_summary.txt
+precession_audit.py precession_restore_fine --restore --origin precession_primary_fine --base precession_restore --old precession_primary_fine precession_new_fine 0.103 s identical precession_restore_summary.txt
+step_audit.py reversal_steps reversal_steps_fine --restore restored_steps 0.114 s identical reversal_steps_summary.txt
+step_audit.py tip_steps tip_steps_fine --restore tip_restored 0.111 s identical tip_steps_summary.txt
+step_audit.py range_steps range_steps_fine --restore range_restored 0.125 s identical range_steps_summary.txt
+orbit_audit.py orbit_base orbit_fine --tip tip_steps_fine 0.106 s identical orbit_check_summary.txt
+stress_audit.py stress stress_fine 0.328 s identical stress_check_summary.txt
+euclidean_audit.py euclidean_base euclidean_fine 0.1 s identical euclidean_summary.txt
+phase_audit.py 0.133 s identical phase_summary.txt
+phase_range_audit.py 0.339 s identical phase_range_summary.txt
+hsx.py 28.241 s identical hsx_check.txt
+metric.py example.json --refine --gradient 0.442 s identical example.txt
+mirror.py annulus.json --refine --gradient 1.644 s identical annulus.txt
+advance.py annulus.json --refine --gradient 0.406 s identical advance_example.txt
+radial_phase.py --fine 8.083 s identical radial_phase_fine.txt
+metric_check.py 6.97 s identical metric_check.txt
+advance_check.py 6.429 s OK 11 lines ['D 0.031053728404879858 design result 0.031053728404879435 cost relative difference 2.708944180085382e-14 advance [np.float64(-0.04278541774300402), np.float64(0.012795932525828444)] max endpoint change 3.95516952522712e-16', 'DONE']
+mirror_check.py 30.584 s OK 18 lines ['QH0 N 4 positive-k keys 35 s range [0.46197276170057355, 0.5388638339085596] costs 0.0003899624256671212 0.00038996242566548115 relative error 4.205746861885018e-12', 'DONE']
+horizon_check.py 27.439 s identical horizon_check.txt
+tip_check.py 27.954 s OK 30 lines ['eps 0.001953125 relative discrepancy with and without baseline subtraction, three-point 0.00011665041739813698 0.00011665352256214214 0.000122561109960683 RMS over linear 0.9999961788064735', 'DONE']
+phase.py --grid fine --nq 192 --out phase_steps_fine.json 13.497 s max scaled diff 0.0 in 4672 values
+phase_range.py --grid fine --nq 192 --out phase_range_fine.json 22.718 s max scaled diff 0.0 in 2630 values
+reversal_design.py --restore phase_range_fine --grid fine --names local_range --labels 2048 --out phase_range_restored.json 14.055 s max scaled diff 0.0 in 2364 values
+stress.py --file phase_range_restored --names local_range --grid fine --fine --lines 12 --pitches 56 --out phase_stress_fine.json 74.529 s max scaled diff 0.0 in 354 values
+phase_range_audit.py 0.346 s identical phase_range_summary.txt
+orbit.py --grid base --turns 32 --names origin E response joint root capped tip tipcap --lines 12 --pitches 48 --out orbit_base.json 126.848 s Traceback (most recent call last):
+  File "swarm/X166/review/replay.py", line 99, in <module>
+    err=list(diff(json.loads(out.read_text()),json.loads((src/out.name).read_text())))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "swarm/X166/review/replay.py", line 62, in diff
+    for x,y in zip(a,b,strict=True): yield from diff(x,y)
+                                     ^^^^^^^^^^^^^^^^^^^^
+  File "swarm/X166/review/replay.py", line 57, in diff
+    assert a.keys()==b.keys()
+           ^^^^^^^^^^^^^^^^^^
+AssertionError

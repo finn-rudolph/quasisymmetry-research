@@ -24,9 +24,10 @@ Round files through R22 are frozen.
   for a universal finite order (no numerical threshold), C⁸ for P5 and C⁹ for
   definite local rotation. C¹ fields remain open. The referee's C⁵/C⁶ proposal
   is CLAIM. Keep the first result and REVIEW_1.md separate at close.
-- X166 (Astra persistent, cores 4-7, 3 GB, 5 h) assesses relevance to stellarator
-  design and possible research directions, including new optimization metrics (user request in INBOX).
-  Under review since 15:06. Check core.md for order bounds.
+- X166 accepted for conditional order bounds in a fixed regular disk and uniform
+  vacuum estimates under additional hypotheses. See REVIEW.md for quantifiers,
+  corrected scope and proposed entries. Keep 358b7994 open. The circular QA case
+  with zero transform allows arbitrarily late breaking in actual vacuum fields.
   M182 reviewed the frozen score at 71e6ad3. Its referee independently confirmed
   the X166 HSX correction. Use 16 of 38 fresh surfaces (14 pass the calculator guard).
   Drop the threshold. No held-out benefit established. All numerical evidence is CLAIM.
@@ -49,8 +50,8 @@ Round files through R22 are frozen.
   Both replacement cylinder examples accepted. Keep M180's originals rejected.
   X168 (8-11, 2 GB, Astra persistent, 5 h) for the zero-Hessian proof, Opus xhigh brief.
   M184 (0-3, 2 GB, Opus xhigh, 3 h) checks the proposed C⁵/C⁶ definite estimates.
-  Then P5 closure and infinite-order isodynamic
-  continuation, subject to reviews. No duplicate work.
+  M185 (4-7, 2 GB, Fable 5.2 xhigh, 4 h) for P5 closure with Opus xhigh brief.
+  Then infinite-order isodynamic continuation, subject to reviews. No duplicate work.
 - M181 accepted for finite-order isodynamic continuation. The referee proposed
   proofs for infinite order too. Prioritize an independent check of line.md,
   shells.md and return.md for the sixth item. No graph change until close.
@@ -163,4 +164,4 @@ Round files through R22 are frozen.
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X169 (Astra), M185 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X169 (Astra), M186 (Claude), S7 (strategy agents), Q6 (checking agents).

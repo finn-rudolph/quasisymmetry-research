@@ -1,4 +1,4 @@
-Last updated 2026-12-13 15:19 by the orchestrator
+Last updated 2026-12-13 15:30 by the orchestrator
 
 # Round 23: lanes
 
@@ -20,6 +20,12 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 - **X168 · Zero-Hessian simplification.** Reserved cores 8–11 for Astra persistent.
   Seek a low-order replacement for the [long frequency argument](../../swarm/X165/REVIEW.md#next-steps),
   including flat primitives.
+
+- **M185 · Spatial closure at P5.** Reserved cores 4–7 for Fable 5.2 xhigh.
+  Check both frame and position for the real families at nonzero pressure slope.
+  See [X164](../../swarm/X164/REVIEW.md#open-questions-and-next-steps),
+  [M178](../../swarm/M178/REVIEW.md#next-steps) and
+  [the helix proposal](../../swarm/X165/REVIEW_1.md#open-questions-and-next-steps).
 
 ### Follow-ups from R23
 
@@ -43,20 +49,16 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 - **Can a drift score improve designs after re-solving the equilibrium?**
   [M182’s referee](../../swarm/M182/REVIEW.md#open-questions-and-next-steps)
   recommends testing broader pitch bands and radial edges on unseen geometry.
-  Check for split wells first. Drop the proposed hard threshold.
+  [X166’s referee](../../swarm/X166/REVIEW.md#next-steps) recommends comparing
+  capped phase at several operating points. Check split wells and drop the hard threshold.
 
-### From R22
-
-- **Closure at level five.** For the real moving families at nonzero pressure slope,
-  can a spatially closed axis survive? See [X164](../../swarm/X164/REVIEW.md#open-questions-and-next-steps).
-  Require both the frame and the position to return. Verify numerical errors
-  independently as [M178's referee](../../swarm/M178/REVIEW.md#next-steps) recommends.
-  [X165’s referee](../../swarm/X165/REVIEW_1.md#open-questions-and-next-steps) suggests
-  testing first whether the P5 branches pass through a suitable helix.
+- **Can two vacuum tori give a uniform fourth-order bound?** Check whether
+  the vacuum equations permit the [two-ellipse residual](../../swarm/X166/REVIEW.md#next-steps).
+  This quantitative question differs from M183.
 
 ## Lanes
 
-Next free IDs: M185 (Claude), X169 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M186 (Claude), X169 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -64,7 +66,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
 | X165 | Simplify X161 and assess C¹ regularity | repository, Astra xhigh, 0-3, 2 GB, cluster | 2026-12-13 10:08, 4 h total. Resumed 2026-12-13 11:19, 190 min left | ENDED. [Simplification and P4 examples](../../swarm/X165/REVIEW_1.md) and [finite regularity](../../swarm/X165/REVIEW.md) ACCEPTED. C¹ fields open. Lane 38,647,453 tokens across both sessions, referees 11,886,407 and 7,747,061. |
-| X166 | What follows for stellarator design? | repository, Astra persistent, 4-7, 3 GB, cluster | 2026-12-13 10:08, 5 h (+16 min sleep, until 15:24) | REVIEWING. [Order bounds and design metrics](../../swarm/X166/result.md) including HSX correction. Lane 140,433,813 tokens. Astra xhigh from 15:06. |
+| X166 | What follows for stellarator design? | repository, Astra persistent, 4-7, 3 GB, cluster | 2026-12-13 10:08, 5 h (+16 min sleep, until 15:24) | ENDED. [Order bounds accepted, design evidence numerical](../../swarm/X166/REVIEW.md). Corrected HSX domain. Lane 140,433,813 tokens, referee 13,850,586. |
 | M180 | Question 2.a on an interior QS shell with current | repository, Fable 5.2 xhigh, 8-11, 2 GB, cluster | 2026-12-13 10:56, 4 h | ENDED. [Analytic shell theorem and finiteness accepted](../../swarm/M180/REVIEW.md). Both global cylinder examples rejected. Lane 88 turns, 5,966,793 ms, $34.85 reported. Referee 5,805,662 tokens. |
 | M181 | Continuation of a rotation through one isodynamic torus | repository, Fable 5.2 xhigh, 12-15, 2 GB, cluster | 2026-12-13 11:09, 4 h | ENDED. [Finite-order continuation accepted](../../swarm/M181/REVIEW.md), including zero pairing. Referee’s infinite-order proofs pending independent check. Lane 119 turns, 6,320,371 ms, $42.35 reported. Referee 11,838,606 tokens. |
 | M182 | Independent validation and optimization with the X166 drift metric | repository, Opus xhigh, 0-3, 2 GB, cluster | 2026-12-13 12:54, 4 h (+16 min sleep, until 17:10) | ENDED. [Numerical review](../../swarm/M182/REVIEW.md) confirms 16 of 38 fresh surfaces qualify, no held-out improvement established. Lane 149 turns, 6,790,705 ms, $10.91 reported. Referee 10,864,125 tokens. |

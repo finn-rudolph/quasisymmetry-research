@@ -1,0 +1,11 @@
+Linked paths 329 untracked []
+Untracked top-level files []
+orbit.py --grid base --turns 32 --names origin E response joint root capped tip tipcap --lines 12 --pitches 48 --out orbit_base.json 126.29 s extra {'range_file': 'range_restored'} missing set()
+extra {'range_file': 'range_restored'} missing set()
+max scaled diff 0.0 in 9868 values
+orbit_audit.py orbit_base orbit_fine --tip tip_steps_fine 0.111 s OK 235 lines ["32 max rel differences {'tip': 0.0006945, 'all_tip': 0.0008454, 'middle': 0.0262476, 'all_tip_middle': 0.0221424, 'p90': 0.0240813, 'maximum': 0.0617756, 'final': 0.0007002, 'outward': 0.0005415}", 'DONE']
+euclidean.py --turns 32 --labels 4 --pitches 5 --names joint tip range --grid base --out euclidean_base.json 136.548 s max scaled diff 0.0 in 15534 values
+euclidean_audit.py euclidean_base euclidean_fine 0.103 s identical euclidean_summary.txt
+band_survey.py --out band_survey.json 33.421 s max scaled diff 0.0 in 1258 values
+band_compare.py 0.084 s identical band_compare.txt
+Failures []
