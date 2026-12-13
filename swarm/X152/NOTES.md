@@ -1,4 +1,4 @@
-STATUS 23:56 | now: bounded-spin Fourier axes | since last: exact level-six exclusion for finite Fourier k^2 and tau=t0+t1/k^2, t1 nonzero, all phases | next: constant torsion and pole tests
+STATUS 00:06 | now: remove degree bound on torsion | since last: exact exclusion for moving finite Fourier Bishop axes, all denominators | next: growing spin at logarithmic poles
 
 Started 2026-12-12 23:34 EST. Use the earlier brief deadline, 04:33 EST. Cores 0–3, 3 GB. INBOX notes on closure read. The initial orientation command ran a read-only branch status before I read LANE. Use only swarm/sw from now on.
 
@@ -13,3 +13,11 @@ See axis.md for the proof and the meaning of each variable. Exact computer algeb
 * Also recorded the finite nonzero curvature tilt-pole exclusion (Q2,Q3,Q4) with all oscillators. Compare X151's G-regularity on the particular branch. A smooth Boozer disk and positive axial curvature are assumed. No general exclusion yet.
 
 Exploratory route for constant torsion: if tau1=0 all z zeros must be repeated. With T=tau-I2 bounded, J^2=-1, put sigma=J/z+U/n, P=k'/k. Riccati gives U=P+JT+Jz*(D U+U^2+n^2)/(2n). At a repeated zero of order 2m, P=m/t+b+..., formal iteration into Q2 gave leading z^-1 times -4J n m(m-1)(m-6)/(3t^3), so m=1 or 6. For m=1 next coefficient requires Jb=T and for m=6 gives Jb=T+10I2/11 (recheck). At m=1, G=(P-n sigma)^2+(T+n/z)^2 should be regular, so if no m=6 one expects constant G then a rational-map obstruction. Superseded trial scripts removed. Early slow symbolic factorization interrupted, recomputed by leading parts in check.py. A better route may classify all finite Fourier z with rational torsion bounded at infinity, via forced indicial tests using the highest Fourier terms of z and the oscillators.
+
+## 00:06 EST. Theorem B and the logarithmic pole
+
+The constant-torsion idea above is superseded for finite Fourier z. See fourier.md, infinity.py, infinity.txt. SW_THREADS=1 swarm/sw run X152 swarm/X152/infinity.py has finished. No cluster. Exact identities, internally checked.
+
+* Through level 5, at any Puiseux pole z~z0 u^m (u=exp(i l/g), m positive rational) with bounded tau, the growth of all oscillators is constrained. Even though beta1 appears in Q2, through level 5 it must be ZERO. The only ratios R=Omega/n (Dv=2J Omega v, v=u^m, J=sigma(infinity), n=nu) are R=1,3/4,1/2. At 3/4 the index-three part in beta3 is forced nonzero. No intermediate Fourier powers occur in z or z tau above order zero. New forcing changes the leading and indicial tests of X87.
+* Thus through level 6 all nonconstant finite Fourier z with z tau also finite Fourier of degree <= deg z are excluded, incl. any finite spectrum of complex curvature modulo a uniform spin. By reality the intermediate-frequency exclusion leaves only one sinusoid, simple-zero residue then forces inverse-affine torsion, and Theorem A gives the obstruction. Single-mode Bishop curvature gives a circle and formal symmetry by S6. Actual smooth flat departures in the circular case remain.
+* Next investigate arbitrary growth of T=tau-I2 at a logarithmic z pole (hence remove the degree bound), and if possible more general algebraic axial data or a full smooth argument. The scalar obstruction to angular defects and the geometrical class restrictions are distinct.
