@@ -1,0 +1,15 @@
+induction T first OK
+induction R first OK
+initial divergence OK
+initial tangency OK
+initial pairing OK
+initial normal OK
+initial T second OK
+initial R second OK
+induction divergence OK
+induction tangency OK
+induction pairing OK
+induction normal OK
+induction T second OK
+induction R second OK
+all single-leaf coefficient checks passed

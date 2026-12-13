@@ -54,7 +54,7 @@ $$
 $$
 For example the $h$ coefficient in $Pe$ is $(\alpha\delta-T\delta)/c=H$, the $A s_0$ coefficient is $\chi/c=H$, and the $e$ coefficient is $(\alpha c-Tc-j_d)/c=\alpha$. This exact equality of the two coefficients of $h$ and $A s_0$ will matter one derivative later.
 
-**Low-mode specialization.** At $A=0$ one has $m=A'I'$, $V_u=-2A'I'$. In $Pe$ the coefficient of $u$ in $[Y]$ vanishes there. Indeed the possible undifferentiated terms from $X(Py)$ are $\alpha j_u+\beta(j_*)_u+X(A\chi)$, and those from $P(jY)$ are $T j_u+j_y A\chi+j_u p_u$. The remaining term is $\ell k A\chi$. At the join $X(A\chi)=-A'g/b=Tj_u$. In $Ps_0$ the coefficient of $u$ in $[Y]$ is $X p_u+p_y j_u+p_d(j_*)_u-\ell k p_u$, which also vanishes. Multiplying the $Ps_0$ equation by $A$, or integrating its original form as in the main proof, gives precisely (7)–(8).
+**Low-mode specialization.** At $A=0$ one has $m=A'I'$, $V_u=-2A'I'$. In $Pe$ the coefficient of $u$ in $[Y]$ vanishes there. Indeed in $cPe$ the contribution from $X(Py)$ is $\alpha j_u+\beta(j_*)_u+X(A\chi)$, that from $-P(jY)$ is $-(T j_u+j_y A\chi+j_u p_u)$, and the remaining term is $-\ell k A\chi$. At the join $X(A\chi)=-A'g/b=Tj_u$. In $Ps_0$ the coefficient of $u$ in $[Y]$ is $X p_u+p_y j_u+p_d(j_*)_u-\ell k p_u$, which also vanishes. Multiplying the $Ps_0$ equation by $A$, or integrating its original form as in the main proof, gives precisely (7)–(8).
 
 **Remove a derivative coupling.** Define the new variables
 $$
@@ -92,7 +92,7 @@ Substitute $D=\lambda^2$ and scale the eight columns by $\lambda$ to the weights
 $$
  (0,1,1,2,3,5,1,3).
 $$
-That is, if $W_\lambda$ is this diagonal matrix, use $W_\lambda^{-1}\mathsf M W_\lambda$ and $\lambda^{-5}\mathsf C W_\lambda$. Write $Y_1,d_1,u_1,e_1,s_1,w_1,h_1,r_1$ for the scaled variables. Below the same letters without subscript inside **matrix actions on scaled columns** are used for brevity. The highest parts of the matrix and row are
+Thus $W_\lambda=\operatorname{diag}(1,\lambda,\lambda,\lambda^2,\lambda^3,\lambda^5,\lambda,\lambda^3)$. Use $W_\lambda^{-1}\mathsf M W_\lambda$ and $\lambda^{-5}\mathsf C W_\lambda$. In the following matrix calculations $Z$ denotes the column of scaled variables. The highest parts of the matrix and row are
 $$
  \lambda M_1+M_0+O(\lambda^{-1}),\qquad
  C_5+\lambda^{-1}C_4+O(\lambda^{-2}).
@@ -131,7 +131,7 @@ In these coordinates the last block of each scaled row is $O(1)$ and its constan
 $\lambda^{j-1}L_f M_f^{j-1}+O(\lambda^{j-2})$.
 In the scaled determinant the largest possible exponent is therefore $3+4+5+6=18$, using the first block in the last four rows. The coefficient at this order is the product of the indicated determinants up to sign. Undoing the scaling adds $8\cdot5-16=24$ to the exponent. Since $D=\lambda^2$, the degree is at most 21, with $a_{21}$ equal to this product up to sign.
 
-This bound extends to a whole collar. On the join $\beta=k$ is analytic along the meridian and not identically zero as explained in [geometry.md](geometry.md). At each joining point some $T^j\beta$ is nonzero, so $\beta\ne0$ is dense on a sufficiently small collar by compactness. All coefficients of (16), including any of degree above 21, are smooth across its zeros. The argument for (10) is complete.
+This bound extends to a whole collar. On the join $\beta=k$ is analytic along the meridian and not identically zero as explained in [geometry.md](geometry.md). At each joining point some $T^j\beta$ is nonzero, so $\beta\ne0$ is dense on a sufficiently small collar by compactness. All coefficients of (16), including any of degree above 21, are smooth across its zeros. This proves the differential identity (10). It remains to show $a_{21}$ has locally finite order.
 
 ## 3. The first factor
 
@@ -157,11 +157,11 @@ with no real eigenvalue since $\beta J>0$, $B_0<0$. The row and its second itera
 
 On this same patch put
 $$
- F_0^*=\frac HJ,\qquad
+ F_*=\frac HJ,\qquad
  a_s=p_u+C_d d_*+V_u u_*,\qquad
  b_s=A(V_u c B_0 d_*+C_d f u_*+V_u-m).
 $$
-In the rest of this calculation write $F_*=F_0^*$ for this smooth ratio, unrelated to the norm $F$ of the main proof. The system defining the second determinant is
+The smooth ratio $F_*$ is unrelated to the norm $F$ of the main proof. The system defining the second determinant is
 $$
  Ts=a_s s+I'h,\qquad Tw=b_s s+p_u w+I'r,\qquad
  Th=0,\qquad Tr=-A m h.

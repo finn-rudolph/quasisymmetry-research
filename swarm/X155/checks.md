@@ -1,6 +1,6 @@
 # Internal algebra controls
 
-These are supporting **exact** tests. The [proof](continuation.md) uses written calculations for arbitrary smooth data. Neither script is outside review.
+These are supporting **exact** tests. The [proof](continuation.md) uses written calculations for arbitrary smooth data. All checks here are internal.
 
 ## Free coefficient identities
 
@@ -26,10 +26,15 @@ Write $v=(d/\ell,f/a,u)$ in this coordinate basis, $y=f+Au/b$. The second implem
 
 The highest flux coefficient read is order four. Geometry enters with one derivative in the initial rows, at most two further transverse differentiations before the final constraint, and only tangential differentiations thereafter. The generator uses one meridional derivative per radial step. The runs keep transverse orders through 8 and 10 and meridional orders through 20 and 24, respectively. The second run checks stability of every coefficient read under increasing both caps. These finite tests have no independent referee status.
 
+## Single-leaf calculation
+
+[check_leaf.py](check_leaf.py) tests the orders in [one_leaf.md §§2–3](one_leaf.md#2-the-speed-of-the-generator-on-this-torus) from the coordinate formula for the Lie derivative. It treats the initial speed separately. For the induction it replaces $x^j$ by $Z$, differentiates using $Z_x=jZ/x$, divides out each stated leading monomial and checks that the denominator is independent of $x,Z$. Thus reading the constant terms is legitimate for every $j\ge1$, including the first nonlinear step. [The output](check_leaf.txt) covers the tangencies and pairing terms used in the calculation as well as the strain components.
+
 ## Reproduction from the root
 
 ~~~sh
 SW_MEM_GB=2 swarm/sw run X155 swarm/X155/check_rows.py > swarm/X155/check_rows.txt
+SW_MEM_GB=2 swarm/sw run X155 swarm/X155/check_leaf.py > swarm/X155/check_leaf.txt
 (
   SW_MEM_GB=2 swarm/sw run X155 swarm/X155/check_det.py &&
   SW_MEM_GB=2 swarm/sw run X155 swarm/X155/check_det.py --extra 2

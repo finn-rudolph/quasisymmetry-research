@@ -57,7 +57,7 @@ $$
  F_*=\frac{\rho(g-\eta t)}{(1+\eta)(k-\eta z)}
      =\frac{\rho g}{k}+O(\xi^2).
 $$
-Let $F_0=F_*|_{\psi_0}$ and $F_1=XF_*|_{\psi_0}$, both periodic meromorphic functions of arclength. We first show:
+Let $F_0=F_*|_{\psi_0}$ and $F_1=XF_*|_{\psi_0}$, both periodic meromorphic functions of arclength.
 
 **If $F_0$ is constant, then $F_1$ is nonconstant.** Suppose $F_0=C_0$, $F_1=C_1$ are constants. Here $C_0\ne0$, since otherwise $g=0$ everywhere on the join contrary to varying strength. Put $D_0=C_0/\rho$. On the join
 $$
@@ -79,11 +79,11 @@ $$
 $$
 Every zero of $k$ with $t\ne0$ is a simple crossing of the same sign. A simultaneous zero $k=t=0$ is impossible. Equations (24) and $Tt=k z-t^2$ form a smooth ODE for $(k,t)$, taking the other known coefficient functions of arclength as given, for which the zero pair is a solution. Uniqueness would give a straight curve. A periodic function cannot have all its zeros simple crossings of the same sign, so $k$ has no zero. Then $g=C_0 k/\rho$ has strict fixed sign, impossible for the derivative of the periodic $\log b$. This proves the assertion, including for meridians with inflections.
 
-For $\mathcal G$ in (20) take the first of the following cases that applies:
+For $\mathcal G$ in (20) define $j,G$ according to the behavior of $F_0$.
 $$
  \begin{array}{lll}
- F_0\text{ nonconstant}:& j=0,& G=\dot F_0,\\
- F_0\text{ constant}:& j=1,& G=\dot F_1+A'(\psi_0)^2 F_0^2 .
+ F_0\text{ nonconstant}& j=0,& G=\dot F_0,\\
+ F_0\text{ constant}& j=1,& G=\dot F_1+A'(\psi_0)^2 F_0^2 .
  \end{array}
 $$
 Then $\mathcal G=\xi^j G+O(\xi^{j+1})$ on arcs with $k\ne0$. In the second line use $m|_{\psi_0}=A'(\psi_0)I'$ and $[X,T]F_*=\ell k T F_*$, zero at this order on the join. In both cases $G$ is a **nonconstant periodic meromorphic** function of $I$. A constant derivative of a periodic meromorphic function would preclude poles and force the derivative to vanish.
