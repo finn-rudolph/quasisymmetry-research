@@ -16,7 +16,13 @@ on 8e95003, the R21 close. R21's files are frozen.
 - Aim in the user's words (12 Dec): `rounds/R22/aim.md`.
 - All X140–X150 research and reviews finished in R21. See `rounds/R21/RESULTS.md`, its review,
   `STATUS.md` and `statements/KNOWN_THEOREMS.md`. All 36 proposals carried to R22 LANES with sources.
-  The S5 authorization was exhausted. No R22 lanes or strategy agent agreed yet.
+  The S5 authorization was exhausted. No R22 research lanes agreed yet.
+- S6 is running at the user's request. See `rounds/R22/strategy/PROMPT.md` and LANES. Astra max with
+  search, cores 0–3, 4 GB, 12 Dec 20:52:38 to 13 Dec 00:52:38 EST, hard stop 01:07:38.
+  Read the first line of `rounds/R22/strategy/notes.md` every 30 minutes for status and URGENT
+  messages. The regular watcher misses this path. Under `swarm/.state/` see `launch_strategy_S6.sh`,
+  `S6.pid`, `S6.time`, `S6.thread`, `codex_S6.{log,jsonl,err}` and `S6.last.md`. At completion record
+  usage in LANES, check the report's assumptions and present the proposals to the user for selection.
 - The user is preparing a publication of (N). Separate the independent resonant-axis result
   [c6388bb6] from the vacuum shell and accumulation theorem [ff4c5d30]. The latter's short proof
   uses (N). See X140 REVIEW for the longer proof's corrections. Neither R21 result is a Lean proof.
@@ -100,4 +106,4 @@ on 8e95003, the R21 close. R21's files are frozen.
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X151, S6 (strategy agents), Q5 (checking agents).
+- Next free IDs: X151, S7 (strategy agents), Q5 (checking agents).

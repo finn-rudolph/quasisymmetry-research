@@ -1,4 +1,4 @@
-Last updated 2026-12-12 20:43 by the orchestrator
+Last updated 2026-12-12 20:54 by the orchestrator
 
 # Round 22: lanes
 
@@ -6,6 +6,14 @@ Last merge commit: `8e95003173e555ac499205dc2ec18cb3103c8931` (2026-12-12 20:27,
 
 Opened 12 Dec 2026 at 20:42 after round 21's close. The user's [aim](aim.md) is to
 "Answer Question 1 from OPEN_QUESTIONS.md in the case with pressure".
+
+## Agents that are not lanes
+
+**[S6](strategy/PROMPT.md) is running.** The user requested an independent assessment of the pressure
+case and a ranked list of proposed research lanes. S6 started on 12 Dec at 20:52:38 EST on Astra
+(`gpt-6.3-astra`, max effort) with web search, cores 0–3 and 4 GB. The four-hour budget runs to
+13 Dec at 00:52:38 EST, with a further 15 minutes to finish. See `strategy/notes.md` for progress.
+The report will be in `strategy/strategy.tex` with a local PDF. Lane selection awaits the user.
 
 ## Open items carried over
 
