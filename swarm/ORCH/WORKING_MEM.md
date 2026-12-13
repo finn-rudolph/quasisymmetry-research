@@ -40,7 +40,7 @@ Round files through R22 are frozen.
   Next the zero-Hessian proof, lower regularity check, P5 closure and infinite-order
   isodynamic continuation, subject to reviews. No duplicate work.
 - M181 (Fable 5.2 xhigh, cores 12-15, 2 GB, 4 h) studies continuation through one
-  isodynamic torus. The finite-order continuation claim awaits review. Infinite order remains open.
+  isodynamic torus. Its referee started 12:54. Check the scope of the later high-mode results.
 - These two Fable launches use the explicit claude-fable-5-2 pin and fresh Astra xhigh referees.
   Sandbox Python fallback installed in swarm/.state/claude-python. See HOWTO.
 - Keep proposals in rounds/R23/LANES.md. X165 resolved the fourth R22 proposal. Revisit closure at P5.
