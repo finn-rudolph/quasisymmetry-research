@@ -121,12 +121,21 @@ subagent: no SendMessage and no completion notice from the Agent tool.
 
 ## Watcher
 
-A background Bash task, restarted after every exit:
-`WATCH_IGNORE='<patterns of old jobs>' bash swarm/ORCH/watch_cluster_local.sh` (current patterns in
-`WORKING_MEM.md`). It wakes on our jobs leaving the queue, new `REQ` rows in `JOBS.md`, lanes pausing or ending, a
-status line older than about 90 minutes (`WATCH_STALE_MIN`), and a status line containing `URGENT:`. Before
-restarting it after a change to the script, stop the old one. `swarm/sw status` shows all
-status lines.
+Run `swarm/ORCH/watch_round.sh start` once per checkout. The transient user service runs on the ORCH
+cores. It checks local events every minute and polls Slurm about every five minutes. It re-arms
+`watch_cluster_local.sh` after each wake and queues the report under `swarm/.state/watcher/R<n>/`.
+Events include launcher exits, cluster requests and departures, urgent notes and stale status lines.
+
+1. Check `swarm/ORCH/watch_round.sh status`, `swarm/sw status`, referee logs and `JOBS.md`.
+2. While monitoring, **keep the orchestrator turn open**. Block on `swarm/ORCH/watch_round.sh wait 1800`.
+   Wait for the command to exit, including across tool timeouts. A local service alone cannot start a
+   conversation turn. It continues to queue events while the orchestrator is away.
+3. Process the event, then `swarm/ORCH/watch_round.sh ack event-<digits>` with the printed name.
+   Repeat. A timed check-in has no event to acknowledge. On a failed health check inspect the service,
+   the two snapshot timestamps and the cluster connection. Check launcher logs for all current IDs.
+4. Use `swarm/ORCH/watch_round.sh stop` before a round change or watcher replacement, then start again.
+   Test with `bash swarm/ORCH/test_watch_round.sh` on the workstation. This uses a disposable checkout,
+   a fake queue and synthetic events. No model runs.
 
 ## Rounds
 

@@ -91,6 +91,9 @@ while true; do
     exit 0
   fi
   if ! s=$(lines); then printf '%s\n' "$s"; exit 0; fi
+  # The supervised watcher checks local events more often than it calls Slurm.
+  if [[ -s "$SQ" && ${WATCH_QUEUE_POLL:-0} -gt 0 ]] &&
+     (( $(date +%s) - $(stat -c %Y "$SQ") < WATCH_QUEUE_POLL )); then continue; fi
   cur=$(q) || continue
   gone=$(comm -23 <(echo "$prev" | awk 'NF{print $1" "$2}' | sort) <(echo "$cur" | awk 'NF{print $1" "$2}' | sort))
   prev=$cur; printf '%s\n' "$cur" > "$SQ"

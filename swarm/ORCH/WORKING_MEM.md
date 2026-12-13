@@ -6,8 +6,8 @@ on 8e95003, the R21 close. R21's files are frozen.
 ## Start of a session
 
 1. `git log --oneline -30`, this file, `rounds/R22/LANES.md`, the tail of `rounds/R22/JOBS.md`.
-2. Watcher: `pgrep -a -f watch_cluster_local` (listing only). Replace a stale watcher by PID, start yours
-   as below. Check the comparator and the status line of each active lane.
+2. Run `swarm/ORCH/watch_round.sh status` and start it if inactive. See HOWTO, Watcher.
+   Check the comparator, pending events, launcher logs and the status of each active lane.
 3. Cluster: `timeout 60 ssh -o BatchMode=yes engaging 'squeue --me'`. If access is denied, ask the user
    for `! ssh engaging true` (Duo).
 
@@ -95,13 +95,16 @@ on 8e95003, the R21 close. R21's files are frozen.
   node4802, node4803, node4100-c1, node5702-c1, node5800-c1, node2629, node2016) for every submission.
   `mit_normal` queues to 24 Dec; `mit_preemptable` allows 2 days but jobs there can be preempted and requeued. Delete there only with `swarm/ORCH/cluster_rm.sh` (`--dry-run` first; its ssh can
   drop on long deletions: then check what is left).
-- Watcher, restarted after every exit (run_in_background):
-  `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
+- The user service `swarm/ORCH/watch_round.sh` queues local and cluster events and restarts the
+  worker. Use its blocking `wait 1800` and `ack` commands per HOWTO. No competing standalone watcher.
 
 ## Decisions of the user (standing)
 
 - At most four concurrent lanes (user and `rules/ORCH.md`). Cores 0-3, 4-7, 8-11, 12-15
   for lanes, 16-19 for ORCH.
+- Overnight 13 Dec the user explicitly requested active monitoring and continued launches of
+  promising lanes toward R22's aim. Keep the turn open while monitoring. Block on local events
+  so waiting uses no model calls. Avoid routine messages when nothing has changed.
 - Astra orchestrator (the user, 12 Dec). Use Astra (Codex, `gpt-6.3-astra`) with xhigh by default, including
   reviewers. The user requested a tested `swarm/ORCH/claude_lane.sh` for M lanes. Use Claude when requested.
   X140 used Persistent as a trial. Direct Codex subagents are fine. Research and tooling lanes get a brief
