@@ -12,7 +12,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from closure import (circuit_motion, closure, gauss_legendre, phi_convention,  # noqa: E402
-                     rotation_angle_axis, sample_curve, screw_residuals, trig_interp, _skew)
+                     closure_jacobian, rotation_angle_axis, sample_curve, screw_residuals, trig_interp, _skew)
 
 ROOT = Path(__file__).resolve().parents[2]
 X31 = json.loads((ROOT / 'swarm/X31/runs/closure_mp.json').read_text())
@@ -289,6 +289,32 @@ def test_screw_residuals():
     res = screw_residuals(lambda p: curve(p)[2], lambda p: curve(p)[3], 2 * np.pi / 3, 1, 3,
                           speed=lambda p: curve(p)[4], N=1024)
     assert max(map(abs, res)) < 1e-12
+
+
+def test_jacobian_and_rank_two():
+    """closure_jacobian agrees with central differences; at the closed X31 circuit, period-L0 perturbations move the
+    six closure conditions only in a 2-dimensional space (rank 2), period-3L0 perturbations in all six."""
+    k, tau, nu = x31_data(X31[1])
+    L0 = math.pi / nu
+    f = lambda s: np.cos(2 * np.pi * 2 * s / (3 * L0) + 0.3)
+    J = closure_jacobian(k, tau, L0, [f], [f])
+    eps, cols = 1e-6, []
+    for which in ('k', 'tau'):
+        r = []
+        for sg in (1, -1):
+            kk = (lambda s: k(s) + sg * eps * f(s)) if which == 'k' else k
+            tt = (lambda s: tau(s) + sg * eps * f(s)) if which == 'tau' else tau
+            r.append(circuit_motion(kk, tt, L0, N=512)[:2])
+        D = (r[0][0] - r[1][0]) / (2 * eps) @ circuit_motion(k, tau, L0, N=512)[0].T
+        cols.append(np.concatenate([0.5 * np.array([D[2, 1] - D[1, 2], D[0, 2] - D[2, 0], D[1, 0] - D[0, 1]]),
+                                    (r[0][1] - r[1][1]) / (2 * eps)]))
+    assert np.linalg.norm(J - np.array(cols).T) < 1e-8 * np.linalg.norm(J)
+    basis = lambda P: [lambda s: np.ones_like(s)] + [g(m) for m in range(1, 5) for g in (
+        lambda m: (lambda s: np.cos(2 * np.pi * m * s / P)), lambda m: (lambda s: np.sin(2 * np.pi * m * s / P)))]
+    sv = np.linalg.svd(closure_jacobian(k, tau, 3 * L0, basis(L0), basis(L0)), compute_uv=False)
+    assert sv[1] > 1 and sv[2] < 1e-12 * sv[0]
+    sv = np.linalg.svd(closure_jacobian(k, tau, 3 * L0, basis(3 * L0), basis(3 * L0)), compute_uv=False)
+    assert sv[5] > 1e-2 * sv[0]
 
 
 def test_non_frenet_input_flagged():

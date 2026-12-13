@@ -9,10 +9,11 @@ PASS test_half_turn_detection 0.00s
 PASS test_x31_one_period_and_circuit 0.16s
 PASS test_input_precision_separates_mismatch 0.08s
 PASS test_phi_convention 0.07s
-PASS test_sampled_input 0.26s
+PASS test_sampled_input 0.25s
 PASS test_refinement_tables 0.05s
-PASS test_generic_closed_curve_no_symmetry 4.25s
+PASS test_generic_closed_curve_no_symmetry 4.29s
 PASS test_z3_curve_without_reflection_symmetry 2.49s
 PASS test_screw_residuals 0.02s
+PASS test_jacobian_and_rank_two 0.08s
 PASS test_non_frenet_input_flagged 0.01s
 ALL PASSED

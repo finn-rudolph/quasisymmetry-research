@@ -35,9 +35,22 @@ Errors (each return separately, both dimensionless):
             Set input_rel_err to the data's true pointwise accuracy (default 2e-15: a few ulps). The circuit length
             is an input too: an error dT adds up to g|omega| dT (frame) and g dT (position) at the end point.
   budget = err_int + err_cross + err_input. Verdict per return: 'returns' if value <= 10 budget, 'MISMATCH' if
-  value >= 100 budget, else 'undecided' (refine the input or use closure_mp). In float64 the budget is conservative
+  value >= 100 budget, else 'undecided' (refine the input or use closure_mp). 'returns' means "closed to within 10
+  budget", never exact closure: runs/gray_zone.txt shows a true miss of 8e-14 (X31 with A shifted by 1e-13) reported
+  'returns' in float64 and resolved as MISMATCH by closure_mp at 40 digits. In float64 the budget is conservative
   (X31, 3 periods: budget ~1.5e-13, while the float64 values differ from closure_mp's 40-digit ones by ~2e-15): a near
   miss below ~1e-12 needs closure_mp to be resolved.
+
+API
+---
+  closure(k, tau, T, speed=1, input_rel_err=..)  ClosureReport: dX, M, theta, axis, errors, verdicts, screw, levels,
+                                                 summary(), repetitions_to_close(), pitch_error()
+  closure_mp(k, tau, T, speed, dps, N, stages)   the same motion in mpmath at two step counts (precision tracking)
+  screw_residuals(k, tau, T, p, q)               (pitch/L, theta - 2 pi p/q): two conditions on ONE period for a q-fold
+                                                 closed curve (q >= 2); they imply the six conditions on q periods
+  closure_jacobian(k, tau, T, basis_k, basis_tau) exact first variation (dphi, dX) of the circuit motion
+  sample_curve(k, tau, T, speed, n)              positions and frames on a grid (embedding checks, plots)
+  phi_convention(kphi, tauphi, L0, n), trig_interp(samples, period)   input helpers
 
 Usage
 -----
@@ -213,6 +226,62 @@ def circuit_motion(k, tau, T, speed=1.0, t0=0.0, N=256, stages=6):
     P, q, Theta, L = step_motions(k, tau, speed, t0, T, N, stages)
     M, dX = compose(P, q)
     return M, dX, Theta, L
+
+
+def _gauss_motion(k, tau, speed, starts, lengths, s):
+    """One Gauss step of length lengths[n] from starts[n], from the identity, for each n (vectorised): (P, q)."""
+    c, b, A = gauss_legendre(s)
+    starts, h = np.asarray(starts, float), np.asarray(lengths, float)
+    tt = starts[:, None] + h[:, None] * c[None, :]
+    K, Tau, G = _eval(k, tt), _eval(tau, tt), _eval(speed, tt)
+    W = G[..., None, None] * _skew(K, Tau)
+    N = len(starts)
+    Mb = np.zeros((N, 3 * s, 3 * s))
+    for i in range(s):
+        for j in range(s):
+            blk = -h[:, None, None] * A[i, j] * W[:, j]
+            if i == j:
+                blk = blk + np.eye(3)
+            Mb[:, 3 * j:3 * j + 3, 3 * i:3 * i + 3] = blk
+    E = np.tile(np.eye(3), (1, s))
+    YT = np.linalg.solve(np.swapaxes(Mb, 1, 2), np.broadcast_to(E.T, (N, 3 * s, 3)))
+    Pst = np.swapaxes(YT, 1, 2).reshape(N, 3, s, 3).transpose(0, 2, 1, 3)
+    P = np.eye(3) + h[:, None, None] * np.einsum('i,nijk,nikl->njl', b, Pst, W)
+    q = h[:, None] * np.einsum('i,ni,nij->nj', b, G, Pst[..., :, 0])
+    return P, q
+
+
+def closure_jacobian(k, tau, T, basis_k=(), basis_tau=(), speed=1.0, t0=0.0, N=512, stages=6):
+    """Exact first variation of the circuit motion under k -> k + sum_j c_j f_j, tau -> tau + sum_j d_j h_j
+    (f_j in basis_k, h_j in basis_tau: vectorised callables of t). With omega = (tau, 0, k) in the body frame:
+        M -> (I + [dphi]_x) M,  dphi = int g R domega dt = int (dtau T + dk B) ds,
+        dX = int (dtau T + dk B) x (X(L) - X(s)) ds
+    (a curvature change at s turns the rest of the curve about the binormal line through X(s), a torsion change about
+    the tangent line). Returns J of shape (6, len(basis_k) + len(basis_tau)): rows dphi (3, world frame) then dX (3).
+    Quadrature: s Gauss nodes in each of N cells, frames at the nodes from the cell start by one Gauss step."""
+    c, b, _ = gauss_legendre(stages)
+    h = T / N
+    P, q = _gauss_motion(k, tau, speed, t0 + h * np.arange(N), np.full(N, h), stages)
+    Rs, Xs = np.empty((N + 1, 3, 3)), np.empty((N + 1, 3))
+    Rs[0], Xs[0] = np.eye(3), 0.0
+    for n in range(N):                                        # sequential composition: frames at cell starts
+        Xs[n + 1] = Xs[n] + Rs[n] @ q[n]
+        Rs[n + 1] = Rs[n] @ P[n]
+    starts = np.repeat(t0 + h * np.arange(N), stages)
+    Pn, qn = _gauss_motion(k, tau, speed, starts, np.tile(h * c, N), stages)
+    Rn = np.einsum('nij,njk->nik', np.repeat(Rs[:-1], stages, axis=0), Pn)          # frames at the nodes
+    Xn = np.repeat(Xs[:-1], stages, axis=0) + np.einsum('nij,nj->ni', np.repeat(Rs[:-1], stages, axis=0), qn)
+    tn = starts + np.tile(h * c, N)
+    w = np.tile(h * b, N) * _eval(speed, tn)                  # ds weights
+    arm = Xs[-1][None, :] - Xn
+    cols = []
+    for f in basis_k:
+        v = _eval(f, tn)[:, None] * Rn[:, :, 2]               # dk B
+        cols.append(np.concatenate([w @ v, w @ np.cross(v, arm)]))
+    for f in basis_tau:
+        v = _eval(f, tn)[:, None] * Rn[:, :, 0]               # dtau T
+        cols.append(np.concatenate([w @ v, w @ np.cross(v, arm)]))
+    return np.array(cols).T
 
 
 def sample_curve(k, tau, T, speed=1.0, t0=0.0, n=512, sub=4, stages=6):
@@ -469,4 +538,9 @@ def closure_mp(k, tau, T, speed=1, *, t0=0, dps=40, N=64, stages=12):
         out = dict(dps=dps, N=2 * N, stages=stages, L=L, dX=[X2[i] for i in range(3)], pos=mp.norm(X2) / L,
                    theta=angle(M2), change_pos=mp.norm(X2 - X1) / L, change_theta=angle(M1.T * M2),
                    orthogonality=mp.mnorm(M2 * M2.T - mp.eye(3), 'F'), M=M2)
+        # budget: level change (overestimates the finer level's error) + rounding at the working precision
+        floor = mp.mpf(10) ** (-dps + 3)
+        for key, ch in (('position', 'change_pos'), ('frame', 'change_theta')):
+            val, bud = out['pos' if key == 'position' else 'theta'], out[ch] + floor + out['orthogonality']
+            out['verdict_' + key] = _verdict(val, bud)
     return out

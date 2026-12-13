@@ -1,4 +1,4 @@
-STATUS 23:14 | now: writing result.md | since last: 17 tests pass (plain + pytest 9.2), X31 axes at 40 digits close to 1e-31, controls track precision | next: result.md, final sync
+STATUS 23:19 | now: result.md written; optional extras | since last: closure_jacobian (rank 2 for period-L0 perturbations on X31, rank 6 for 3L0), gray-zone demo, 18 tests pass (plain + pytest) | next: embedding indicator if time, final sync
 
 # M178 notes
 
@@ -38,6 +38,13 @@ STATUS 23:14 | now: writing result.md | since last: 17 tests pass (plain + pytes
   1e-22..1e-27 -> 1e-36..1e-44; |dX| - pi and theta - pi likewise.
 - projection_probe.py: projecting step propagators onto SO(3) does not reduce errors; the product's orthogonality
   defect ~ N u overestimates the true error 10-100x (kept in err_int: conservative).
+
+- jacobian_rank.py (runs/jacobian_rank.json): closure_jacobian vs central differences 3-9e-10; at the closed 3L0
+  circuit of all three X31 axes: period-L0 perturbations (13 Fourier modes each for k, tau) give singular values
+  ~12, ~10, then <2e-14 (rank 2); period-3L0 perturbations rank 6 (smallest sv 2.6). Image = twist about / slide along
+  the one-period screw axis to 4e-15.
+- gray_zone.py (runs/gray_zone.json): A shifted by 1e-12 / 1e-13: float64 says returns/undecided resp. closed;
+  closure_mp at 40 digits: MISMATCH 7.84413e-13 / 7.84413e-14 (and 2.4e-32 for no shift). 'returns' = within budget.
 
 ## Pitfall found
 - mpmath: T = 3*mpmath.pi/nu evaluated at the default 15 digits leaves a 4e-16..1e-15 closure residual at 40 digits

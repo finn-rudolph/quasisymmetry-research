@@ -1,0 +1,86 @@
+[
+ {
+  "delta": "0",
+  "float_pos": 2.00270345684568e-15,
+  "float_theta": 2.2744118295900498e-15,
+  "float_budget_pos": 1.55898303420869e-13,
+  "float_budget_theta": 1.5756574902970152e-13,
+  "float_verdict": {
+   "position": "returns",
+   "frame": "returns",
+   "closed": true
+  },
+  "mp_pos": "2.41277e-32",
+  "mp_theta": "1.76733e-31",
+  "mp_change_pos": "9.04e-24",
+  "mp_change_theta": "6.92e-23",
+  "mp_verdict": {
+   "position": "returns",
+   "frame": "returns"
+  },
+  "mp_seconds": 43.8
+ },
+ {
+  "delta": "1e-10",
+  "float_pos": 7.84415616219136e-11,
+  "float_theta": 2.2950663322571978e-10,
+  "float_budget_pos": 1.585043236292743e-13,
+  "float_budget_theta": 1.571126438028457e-13,
+  "float_verdict": {
+   "position": "MISMATCH",
+   "frame": "MISMATCH",
+   "closed": false
+  },
+  "mp_pos": "7.84413e-11",
+  "mp_theta": "2.29506e-10",
+  "mp_change_pos": "9.04e-24",
+  "mp_change_theta": "6.92e-23",
+  "mp_verdict": {
+   "position": "MISMATCH",
+   "frame": "MISMATCH"
+  },
+  "mp_seconds": 43.9
+ },
+ {
+  "delta": "1e-12",
+  "float_pos": 7.844378313994829e-13,
+  "float_theta": 2.2942984166612883e-12,
+  "float_budget_pos": 1.568543007373112e-13,
+  "float_budget_theta": 1.5774415184451044e-13,
+  "float_verdict": {
+   "position": "returns",
+   "frame": "undecided",
+   "closed": false
+  },
+  "mp_pos": "7.84413e-13",
+  "mp_theta": "2.29506e-12",
+  "mp_change_pos": "9.04e-24",
+  "mp_change_theta": "6.92e-23",
+  "mp_verdict": {
+   "position": "MISMATCH",
+   "frame": "MISMATCH"
+  },
+  "mp_seconds": 43.8
+ },
+ {
+  "delta": "1e-13",
+  "float_pos": 7.85381431101886e-14,
+  "float_theta": 2.286590872225339e-13,
+  "float_budget_pos": 1.563362828957572e-13,
+  "float_budget_theta": 1.5734566352845652e-13,
+  "float_verdict": {
+   "position": "returns",
+   "frame": "returns",
+   "closed": true
+  },
+  "mp_pos": "7.84413e-14",
+  "mp_theta": "2.29506e-13",
+  "mp_change_pos": "9.04e-24",
+  "mp_change_theta": "6.92e-23",
+  "mp_verdict": {
+   "position": "MISMATCH",
+   "frame": "MISMATCH"
+  },
+  "mp_seconds": 43.7
+ }
+]
