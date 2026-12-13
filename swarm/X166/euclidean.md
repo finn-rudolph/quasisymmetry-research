@@ -45,3 +45,14 @@ To measure flux at each subsequent mirror, follow the field from there to the cl
 | Flux trajectory grid | base | fine |
 
 The steps parameter uses the same nominal period as [orbit](orbit.md#orbit-implementation). The flux comparison in this test always uses fine tori in evaluating the two grids. The section rings have cosine spacing in $\sqrt s$ on $\sqrt{.5}\pm.045$. The adjacent-section controls apply at events 1, 2 and 64 per orbit. The second geometric section is a full period away from the first. The angular seed for section inversion uses 256 grid points. The diagnostic array in the log lists the maximum absolute initial energy and longitude mismatches before Newton adjustment, change of launch longitude from its estimate, trajectory and mirror energy residuals, parallel velocity magnitude at detected mirrors and maximum step count.
+
+### Reproduction
+
+Run after [the stored field changes](transfer.md#new-steps) are available.
+
+~~~sh
+SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/euclidean.py
+SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/euclidean.py --turns 32 --labels 4 --pitches 5 --names joint tip range --grid base --out euclidean_base.json
+SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/euclidean.py --turns 32 --labels 4 --pitches 5 --names joint tip range --grid fine --qa 432 --qh 216 --line-steps 80 --rings 7 --out euclidean_fine.json
+SW_THREADS=1 swarm/sw run X166 -u swarm/X166/euclidean_audit.py euclidean_base euclidean_fine
+~~~

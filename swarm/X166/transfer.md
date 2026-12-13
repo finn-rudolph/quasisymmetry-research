@@ -23,3 +23,42 @@ SW_THREADS=4 swarm/sw run X166 -u swarm/X166/reversal_design.py --restore range_
 SW_THREADS=1 swarm/sw run X166 -u swarm/X166/step_audit.py range_steps range_steps_fine --restore range_restored
 SW_THREADS=1 swarm/sw run X166 -u swarm/X166/merge_steps.py
 ~~~
+
+### Tracking commands
+
+[Tracker](stress.py) and [audit](stress_audit.py). This uses 8 lines and 32 midpoint heights per combination on the [base mesh](orbit.md#orbit-implementation), 12 lines and 56 heights on the fine mesh. Choose the same angular shifts and time steps as the corresponding main runs. Each integration through 32 bounces also gives the shorter eight-bounce result.
+
+~~~sh
+SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/stress.py
+SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/stress.py --grid fine --fine --lines 12 --pitches 56 --out stress_fine.json
+SW_THREADS=1 swarm/sw run X166 -u swarm/X166/stress_audit.py stress stress_fine
+~~~
+
+## Outcomes away from the nominal launch
+
+**Numerical CLAIM**. [Base](stress.json), [fine](stress_fine.json), [base summary](stress_summary.txt), [joint audit](stress_check_summary.txt). The fine run covered 43,008 launches, 672 for each of 64 distinct choices of field and initial conditions before sampling pitch and phase. Both durations on each launch are read from the same trajectory. The two starting families are the same as in training. These are controlled comparisons, not 16 independent designs.
+
+The table gives **geometric mean / worst** of the eight relative RMS values within each field. All denominators refer to the joint proposal *at the same radius, width and duration*. Max refers to the largest absolute displacement at the sampled mirror points of each launch, followed by RMS across launches. The worst column statistic instead takes the worst of the eight RMS ratios.
+
+| Proposal | QA0 all tips | QA0 max | QH0 all tips | QH0 max |
+|---|---:|---:|---:|---:|
+| Two-term | 1.084 / 1.128 | 1.082 / 1.125 | 1.341 / 1.433 | 1.343 / 1.438 |
+| Local response | .990 / 1.062 | .993 / 1.066 | 1.092 / 1.152 | 1.103 / 1.169 |
+| Joint | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 |
+| Reversal | 1.913 / 2.558 | 1.928 / 2.489 | 2.163 / 2.251 | 2.145 / 2.238 |
+| Capped reversal | 1.101 / 1.177 | 1.099 / 1.174 | 1.070 / 1.094 | 1.068 / 1.095 |
+| Tip | .897 / 1.223 | .921 / 1.175 | 1.094 / 1.485 | 1.089 / 1.472 |
+| Capped tip | .902 / 1.024 | .905 / 1.011 | .962 / 1.134 | .957 / 1.129 |
+| Capped range | **.893 / .989** | **.896 / .975** | **.945 / .9994** | **.943 / .998** |
+
+The 32-bounce tip choice transferred unevenly. Split the all-tip ratios by horizon. Their geometric means for QA0 at 8 and 32 were 1.067 and .753, for QH0 1.353 and .884. Capped range instead had .951 and .840 for QA0, .974 and .916 for QH0. At 32 alone the single-setting criterion has a real advantage on this mean. For uncertain horizons or a shorter duration it is risky. I would test a range of inputs in a new design and guard the training symmetry error. The use of a geometric mean here is just a reporting convention. Training range minimized a different, explicitly given arithmetic mean of relative **squares**.
+
+The lowest proposal per setting stayed unchanged on both grids for each statistic. Capped range attained 7 of 16 such minima on either statistic. It was below joint on both grids in every setting, with the **smallest difference much smaller than the grid changes**. This is not evidence for strict dominance. In QA0, between-grid changes in relative terms for the raw all-tip and maximum-excursion RMS reached 0.51% and 1.25%. In QH0 they reached 6.95% and 6.81%, in the reversal-only step. The median changes were below 0.19% for either statistic in each family. All fine-grid energy and momentum residuals were below $1.7\,10^{-10}$ and $3.4\,10^{-11}$ respectively. All trials reached 32 bounces.
+
+### Narrowest margin
+
+The closest range–joint comparison for the all-tip RMS was QH0 at $s_0=.65$, half width and eight bounces. Range divided by joint changed from .99621 to .99940. I chose this one comparison **after** seeing the table for further resolution. Use 10 radial nodes, $96\times448$ spline knots, steps parameter 448, and vary both the number of labels and their offset, as well as the number of midpoint heights. Keep field, charge, spectrum cuts and width fixed. This test cannot affect the chosen steps.
+
+~~~sh
+SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/close.py
+~~~

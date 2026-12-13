@@ -31,3 +31,20 @@ Weight the residual by $\sin^2(\pi s/S)$ on the interval $0\le s\le S$ before sq
 
 No search reached its frequency boundary. Maximum shifts were below 0.00711, with largest harmonic basis condition number below 1300 in the short QA traces and below 1.42 on D. Across resolutions the B and Y core picks were unchanged, D changed once, and D_flat never changed. For B, Y and D one edge choice each changed. Largest changes in the core scores were about 7.00%, 5.56%, 5.68% and 1.46% in the order of the four multi-line methods. Tapering alone changes the weighting materially. The comparison shows an advantage of the two-turn test **here**, for the cost of integrating variations. It is not evidence against the longer methods in M5 and M13.
 
+
+## Longer comparison
+
+Use exactly the same launch scheme, objective functions and frequency-search interval with **six** geometric turns instead of two. Use eight lines per ring and 192 panels per field period in the base mesh and 16 lines and 320 panels per period in the refined one, as passed to the [field-line tracer](prescreen.py). The weight entering each normal equation is the **square** of the residual window. The free frequency is fitted using B, then inherited by Y. Thus Y has not had an independent frequency optimization. These comparisons do not address a version in which every method has its own optimized time window or radial sampling plan.
+
+### Reproduction
+
+Use the field paths of [decision](decision.md), and [waveform.py](waveform.py). All six commands use the repository root.
+
+~~~sh
+SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/waveform.py
+SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/waveform.py --fine --out waveform_fine.json
+SW_THREADS=1 swarm/sw run X166 -u swarm/X166/waveform.py --summary waveform waveform_fine
+SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/waveform.py --turns 6 --out waveform_six.json
+SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/waveform.py --turns 6 --fine --out waveform_six_fine.json
+SW_THREADS=1 swarm/sw run X166 -u swarm/X166/waveform.py --summary waveform_six waveform_six_fine
+~~~

@@ -1,0 +1,71 @@
+FILE euclidean_base
+QA0 {'turns': 32, 'grid': 'base', 'labels': 4, 'pitches': 5, 'keys': ['QA0', 'QH0'], 'names': ['joint', 'tip', 'range'], 'qa': 288, 'qh': 144, 'line_steps': 48, 'rings': 5, 'out': 'euclidean_base.json'}
+joint RMS relative to joint 1.0 1.0 max RMS ratio 1.0 RMS in s 0.0008378173834764494 max signed absolute difference 3.6856948604224726e-09 rel L2 9.860071075607758e-07 max excursion 0.0027820516531600337
+tip RMS relative to joint 0.5490844740109387 0.549084388425993 max RMS ratio 0.5938338568921767 RMS in s 0.00046003251732338723 max signed absolute difference 3.79525288973781e-09 rel L2 1.808215308776931e-06 max excursion 0.0015481814168331054
+range RMS relative to joint 0.8175978610023833 0.8175978878598862 max RMS ratio 0.8289573489959705 RMS in s 0.0006849977006409586 max signed absolute difference 3.787469005089861e-09 rel L2 1.2178171709519353e-06 max excursion 0.0019925788275568235
+max rel 1.808215308776931e-06
+max time 1.412635810993379e-05
+max angle 9.436817327568292e-09
+max phi 1.4101603973415422e-07
+max max_shift_error 3.79525288973781e-09
+max section_gap 1.1216583217787957e-11
+checks maxima [3.50131035e-12 1.21236354e-13 3.54036800e-10 2.19962049e-10
+ 2.14999574e-10 2.57200858e-13 1.37810000e+04]
+QH0 {'turns': 32, 'grid': 'base', 'labels': 4, 'pitches': 5, 'keys': ['QA0', 'QH0'], 'names': ['joint', 'tip', 'range'], 'qa': 288, 'qh': 144, 'line_steps': 48, 'rings': 5, 'out': 'euclidean_base.json'}
+joint RMS relative to joint 1.0 1.0 max RMS ratio 1.0 RMS in s 0.001730603165737034 max signed absolute difference 7.088815090483536e-10 rel L2 7.849796137478772e-08 max excursion 0.00602607076855155
+tip RMS relative to joint 0.6819868329803453 0.6819868349506016 max RMS ratio 0.7268828571647656 RMS in s 0.0011802485721467595 max signed absolute difference 9.694954283823165e-10 rel L2 1.1120556595777132e-07 max excursion 0.004026819383921798
+range RMS relative to joint 0.8429539611354268 0.8429539580833981 max RMS ratio 0.8393438703837843 RMS in s 0.0014588187937115422 max signed absolute difference 9.533928091443045e-10 rel L2 9.443984940456341e-08 max excursion 0.005123190791591736
+max rel 1.1120556595777132e-07
+max time 1.6019864915506332e-05
+max angle 7.124516645597186e-08
+max phi 8.227366521396107e-08
+max max_shift_error 9.694954283823165e-10
+max section_gap 2.581401759016444e-11
+checks maxima [2.62012634e-14 1.13242749e-14 8.49320614e-13 4.64073224e-13
+ 4.55191440e-13 4.08301818e-14 6.88400000e+03]
+launches 120 direct steps 1028033
+FILE euclidean_fine
+QA0 {'turns': 32, 'grid': 'fine', 'labels': 4, 'pitches': 5, 'keys': ['QA0', 'QH0'], 'names': ['joint', 'tip', 'range'], 'qa': 432, 'qh': 216, 'line_steps': 80, 'rings': 7, 'out': 'euclidean_fine.json'}
+joint RMS relative to joint 1.0 1.0 max RMS ratio 1.0 RMS in s 0.0008378173787575056 max signed absolute difference 2.1130257543688913e-09 rel L2 5.294902199169405e-07 max excursion 0.002782051557515486
+tip RMS relative to joint 0.5490844761389118 0.5490844848429985 max RMS ratio 0.5938338630814675 RMS in s 0.00046003251651514123 max signed absolute difference 2.236451690507124e-09 rel L2 1.0056083074012962e-06 max excursion 0.0015481813985532278
+range RMS relative to joint 0.8175978630468143 0.8175979004284073 max RMS ratio 0.828957353992542 RMS in s 0.00068499769849562 max signed absolute difference 2.1746481282391983e-09 rel L2 6.678500732738869e-07 max excursion 0.001992578776302656
+max rel 1.0056083074012962e-06
+max time 6.39561221760232e-06
+max angle 1.9603498595391292e-09
+max phi 1.2634090662544395e-08
+max max_shift_error 2.236451690507124e-09
+max section_gap 7.453926365030838e-12
+checks maxima [3.48421292e-12 1.19015908e-13 3.52421647e-10 7.39641681e-12
+ 6.49680310e-12 1.62877696e-13 2.06720000e+04]
+QH0 {'turns': 32, 'grid': 'fine', 'labels': 4, 'pitches': 5, 'keys': ['QA0', 'QH0'], 'names': ['joint', 'tip', 'range'], 'qa': 432, 'qh': 216, 'line_steps': 80, 'rings': 7, 'out': 'euclidean_fine.json'}
+joint RMS relative to joint 1.0 1.0 max RMS ratio 1.0 RMS in s 0.001730603166571554 max signed absolute difference 8.197131862175411e-11 rel L2 1.0840893473781566e-08 max excursion 0.006026070784006965
+tip RMS relative to joint 0.6819868327932704 0.6819868339266192 max RMS ratio 0.7268828575178354 RMS in s 0.0011802485723921387 max signed absolute difference 1.2212053590587857e-10 rel L2 1.6108981169818677e-08 max excursion 0.004026819383592617
+range RMS relative to joint 0.8429539609725926 0.8429539608533202 max RMS ratio 0.8393438706418247 RMS in s 0.0014588187941332027 max signed absolute difference 1.0502199110362653e-10 rel L2 1.262036533034219e-08 max excursion 0.005123190805066735
+max rel 1.6108981169818677e-08
+max time 1.9480885384837165e-06
+max angle 9.389419264996539e-09
+max phi 1.1224900564599238e-08
+max max_shift_error 1.2212053590587857e-10
+max section_gap 1.0061951272177794e-12
+checks maxima [7.77156117e-15 1.55431223e-15 1.55431223e-15 4.90718577e-14
+ 4.79616347e-14 9.25898235e-15 1.03250000e+04]
+launches 120 direct steps 1542023
+resolution ('QA0', 'joint')
+direct signed rel L2 4.5101429889919545e-08 max abs 2.0012835832972087e-10 RMS rel change 5.63242519291407e-09
+flux signed rel L2 5.914624451006297e-07 max abs 2.353711447966589e-09 RMS rel change 4.208286079609991e-07
+resolution ('QA0', 'tip')
+direct signed rel L2 7.111083490516232e-08 max abs 1.1274936539962255e-10 RMS rel change 1.7569323773614087e-09
+flux signed rel L2 1.091419627247962e-06 max abs 2.52734883021688e-09 RMS rel change 5.964244726985868e-07
+resolution ('QA0', 'range')
+direct signed rel L2 4.013764540935163e-08 max abs 1.1067780025797447e-10 RMS rel change 3.1318916349221126e-09
+flux signed rel L2 7.263456092294292e-07 max abs 2.4320589986359664e-09 RMS rel change 4.362010982417175e-07
+resolution ('QH0', 'joint')
+direct signed rel L2 4.417428240095437e-09 max abs 2.65603650184687e-11 RMS rel change 4.822133803372708e-10
+flux signed rel L2 6.888309979119003e-08 max abs 6.386495776666834e-10 RMS rel change 3.1034633307669424e-08
+resolution ('QH0', 'tip')
+direct signed rel L2 6.413822567227255e-09 max abs 2.7891911003052883e-11 RMS rel change 2.0790469346110285e-10
+flux signed rel L2 9.573946241465195e-08 max abs 8.492306857732501e-10 RMS rel change 2.9533163803385776e-08
+resolution ('QH0', 'range')
+direct signed rel L2 5.26247489477217e-09 max abs 2.766842310819584e-11 RMS rel change 2.890424566359684e-10
+flux signed rel L2 8.299352682157637e-08 max abs 8.471239265617214e-10 RMS rel change 3.4320603914395065e-08
+DONE

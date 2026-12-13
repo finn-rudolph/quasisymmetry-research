@@ -28,6 +28,8 @@ def main():
                 print("existing",[(k,v["32"]) for k,v in c["existing"].items()])
             elif "frozen" in c:
                 print(path,"reversal start",c["initial"],"on primary",c["frozen"])
+            elif "advance" in c:
+                print(path,"advance range",c["advance"],"joint",c["existing"]["joint"])
             else:
                 print(path,"range extremes",min(t["smin"] for t in c["checks"]),
                       max(t["smax"] for t in c["checks"]),"max energy residual",
@@ -46,6 +48,8 @@ def main():
                 d=np.linalg.norm(np.subtract(row["source"],b["source"]))/np.linalg.norm(row["source"])
                 x=np.linalg.norm(np.subtract(row["coeff"],b["coeff"]))/np.linalg.norm(row["coeff"])
                 def out(r):
+                    if "local" in r:
+                        return r["local"][r["score"]]
                     if "range_objective" in r:
                         return r["range_objective"]
                     return r["tip"]["32"] if "tip" in r else r["pred"]["reversal"]

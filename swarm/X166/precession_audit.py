@@ -112,7 +112,8 @@ def decisions(data):
             print("selection excess in G2",dict(zip(values,
                   [round(float(t),7) for t in xs[np.argmin(xs,axis=0),0]/min(xs[:,0])-1],strict=True)))
             for p,q in [("response","E"),("joint","E"),("root","joint"),
-                        ("capped","joint"),("capped","E"),("capped","response")]:
+                        ("capped","joint"),("capped","E"),("capped","response"),
+                        ("tip","joint"),("tipcap","joint"),("range","joint")]:
                 if p in group and q in group:
                     print(p,"over",q,lim,*(f"{v:.8g}" for v in col(group[p])/col(group[q])))
             if len(group)>1:
@@ -138,6 +139,12 @@ def main():
     else:
         # Restored fields do not have the same physical design changes.
         print("Post-restoration comparisons only")
+        rings=[v for r in data.values() for v in r["rings"]]
+        print("withheld surfaces",len(rings))
+        for tag in ("Jerr","weightErr","parity","tail","root_err","D_mismatch"):
+            print(tag,"max",max(abs(x[tag]) for x in rings))
+        print("squared angle fractional sensitivity to lift",
+              max(abs(x["alt"]/x["G2"]-1) for x in rings))
         for label in sorted({k for k,l,m in data}):
             f=lambda d: np.array([r["params"] for k,r in d.items() if k[0]==label])
             orig=get([args.origin])[label,0.,"origin"]

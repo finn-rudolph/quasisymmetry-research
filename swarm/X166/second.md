@@ -73,3 +73,16 @@ SW_THREADS=4 SW_TIMEOUT=3400 swarm/sw run X166 -u swarm/X166/precession.py --gri
 SW_THREADS=4 SW_TIMEOUT=3400 swarm/sw run X166 -u swarm/X166/precession.py --grid fine --fine --names E strength half diag response joint --out precession_primary_fine.json
 SW_THREADS=1 swarm/sw run X166 -u swarm/X166/precession_audit.py precession_primary_fine --base precession_primary
 ~~~
+
+## Further comparisons
+
+Use the same protocol first for the two extra large-budget reversal steps, then for the nonlinear restorations of eight steps per field, including [tip](tip.md) and [range](transfer.md). To reproduce the post-restoration tests first make [the combined file](transfer.md#new-steps).
+
+~~~sh
+SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/precession.py --grid base --steps reversal_steps_fine --skip-zero --budget 2 --names root capped --out precession_new.json
+SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/precession.py --grid fine --fine --steps reversal_steps_fine --skip-zero --budget 2 --names root capped --out precession_new_fine.json
+SW_THREADS=1 swarm/sw run X166 -u swarm/X166/precession_audit.py precession_primary_fine precession_new_fine --base precession_primary precession_new
+SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/precession.py --grid base --steps all_restored --skip-zero --budget 2 --names E response joint root capped tip tipcap range --out precession_restore.json
+SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/precession.py --grid fine --fine --steps all_restored --skip-zero --budget 2 --names E response joint root capped tip tipcap range --out precession_restore_fine.json
+SW_THREADS=1 swarm/sw run X166 -u swarm/X166/precession_audit.py precession_restore_fine --restore --origin precession_primary_fine --base precession_restore --old precession_primary_fine precession_new_fine
+~~~
