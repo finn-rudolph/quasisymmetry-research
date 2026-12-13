@@ -824,8 +824,8 @@ $\nabla\phi$ (X142), the reference tori carry constant $\lvert B\rvert$ and the 
    there is no winding ($M=0$) the Liouville equation excludes even one torus. When the data are rational in
    $z=e^{2\pi F/T_0}$, the conformal factor is itself rational in $e^{2\pi i\chi/T_0}$; two tori express it through
    their profiles, so every singular point of a profile in the complex potential is a pole and no hypothesis on the
-   profiles is needed (Theorem R). What survives all of this is a pair with entire, transcendental profiles, which
-   needs non-rational data.
+   profiles is needed (Theorem R). What survives all of this needs non-rational data: a pair of non-resonant tori
+   with $M_1M_2\ne0$ and transcendental profiles that are entire, or whose singular points are not poles.
 3. At a seed with constant $\lvert B\rvert$ on its tori the first-order problem is clean: constant modulus of a
    harmonic function on two circles. The bending term fixes the holomorphic derivative at the axis. The only known
    QS torus in that regime (X144) sits on a branch ($d=1$, $w=-1$) on which a second circle is impossible for
