@@ -232,7 +232,7 @@ $$
 where $R=Y(D^2 H)+O(|a|+|p_2|)$. In fact $Q_L=2c b\tau$,
 the $M$ term on $w_j$ adds $2c M_{NL}$, and the component
 $d_j$ from $E_j$ is zero. All the other $E_j$ terms contain
-$a$ or $p_2$ besides $G_L$. When $DH=0$ the stronger expression is
+$a$ or $p_2$ besides $G_L$. When $DH=0$ the stronger estimate
 $R=Y(D^2H)+O(s)|k|$ holds because the coefficients multiplying $a$ use
 $Q_N$ or transverse entries of $M$, which are $O(s)$, and $p_2=0$.
 For example $Q_N=2(Dc+(TH)b\kappa)=O(s)$ by the background estimates.

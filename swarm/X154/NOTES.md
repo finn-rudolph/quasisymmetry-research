@@ -1,4 +1,4 @@
-STATUS 03:31 | now: CLAIM circle gives actual rotation in all ranks | since last: finite slow primitive forces a definite disk, sharp analytic controls, 73 exact checks | next: final handoff
+STATUS 03:35 | now: DONE • CLAIM circular axis suffices for actual rotation in all ranks | since last: result.md and final checks | next: independent review, especially flat.md
 
 ## Starting point
 
@@ -57,3 +57,7 @@ New internal check [check_coefficients.py](check_coefficients.py), final [stdout
 The [finite-label corollary](finite_label.md) and [rotational controls](finite_control.md) are additional written CLAIMs. In the zero-Hessian case with nonflat primitive and circular core, comparison of the profiles on opposite rays forces the leading homogeneous term to be a power of a round form or a linear form. The latter is impossible by the minimum argument. The equation in the formal power-series ring shows the positive root of order half the degree is smooth with positive definite Hessian. Hence the relative phase speed is strictly monotone near zero, and the order of its zero is known. This branch has actual analytic examples with varying pressure for every such order. The normalized equation on the root has a strictly positive diagonal on each homogeneous degree above two. Convergence by a majorant series and smooth uniqueness at fixed profiles give a check on this new restriction. These examples are rotational.
 
 Reviewed the three-direction splitting and projection in (60), the jet counts and the value/derivative estimates. The [script](check_coefficients.py) now checks (83), cylindrical signs and disk controls as well. Final [output](check_coefficients.txt) reports 73 exact equalities and four small rank controls with exit 0. Reproduce with SW_MEM_GB=2 swarm/sw run X154 swarm/X154/check_coefficients.py from the root. No active runs or cluster requests. The core and continuation claims need independent review, especially (47a), (60), (67), (69) and (78).
+
+## 03:35 • end
+
+[result.md](result.md) is the final guide, with assumptions, evidence, limitations and review priorities. The finite-width argument in (60) now gives explicit sufficient orders. Checked all 125 relative document links in the work and all 90 equation labels (1 through 89 with 47a). No pending run or job. Both inbox messages are addressed in the guide. There is no reliance on X151–153. Ending under the LANE solved condition with all new mathematics graded CLAIM pending referee review.

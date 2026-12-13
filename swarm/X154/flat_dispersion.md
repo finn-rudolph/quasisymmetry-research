@@ -116,6 +116,19 @@ at each step. On the unused degrees their choice affects only lower
 terms. This proves decoupling to the stated finite depth, with no
 asymptotic diagonalization assumption.
 
+One explicit choice is $B=5(l+2)$ and $m=10000$ for $l=500$.
+Indeed in an equation of order $r$ taken in degree $j-r$, a term with
+$d'\le r$ derivatives on an input of degree $h$ uses a coefficient
+of degree $j-r+d'-h\le j-h$. The increments $j-h$ telescope along
+each term of the successive substitutions, with total at most $l$.
+At most four polynomial inversions per degree in (51) each add at
+most one to the width. Homogeneous solutions have width zero before
+the subsequent substitutions. The final application of (52), (53)
+or $K$ has the same coefficient bound and needs no polynomial
+inversion. With the indicated $m$, even $m-l-2$ exceeds
+$3(B+1)-1$. The argument uses only finite-dimensional linear maps,
+without constructing matrices of this size computationally.
+
 For precision take $V_m^+$ to be the coefficient of $\zeta^m$ in the
 first projection of the full transverse polynomial of $v$ at degree
 $m$, and likewise for the other sign. At order $m$ this agrees with
