@@ -1,4 +1,4 @@
-STATUS 12:33 | now: wrap-up (result.md final, all runs finished) | since last: toroidal count recorded (first-order flat gluing overdetermined in a torus, heuristic); closed-line no-foliation remark; result.md headline for the smooth case | next: final sync and message
+STATUS 12:35 | now: done; result.md final, all runs finished, nothing pending | since last: harmonic2.py (second harmonic not marginal at P*, numerical); toroidal count; closed-line no-foliation remark | next: referee Theorem A (see result.md, next lanes)
 
 # M180 notes
 
@@ -63,6 +63,7 @@ Notation: F=|B|^2, Bt=B/F (Boozer-time field), Ft_0=F, Ft_{k+1}=Bt(Ft_k), D=span
 - 12:25 checks/flat_match.py (rule fixed before the first run): flat branch integrated away from r_s (dominant in that
   direction, two starts) against the axis-regular solution at P*. Agreement of xi'/xi: pressure 1e-13 (t = 0.10),
   4e-11 (0.05); force-free 7e-11, 5e-9. PASS, exit 0.
+- 12:35 checks/harmonic2.py (numerical, rule fixed before the run): second harmonic not marginal at P* in both examples. Exit 0.
 - smooth.md 4.1: Proposition X1 (no flat one-sided first variation through simple resonances; with shear none at all;
   at order >= 2 with p0' != 0 iff p0' > 0), example, Proposition X2 (one helicity: cylindrical down to the first resonance).
 

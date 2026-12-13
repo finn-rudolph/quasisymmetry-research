@@ -1,0 +1,17 @@
+== case pressure: second harmonic (2, -2) at P* = -1.863748697283
+     t        w_axis          w_flat
+    0.30     +14.210486      +3.026078
+    0.20     +12.252581      -1.157025
+    0.10     +37.499628     -21.112323
+    0.05    +153.380130    -115.575413
+    0.03    +419.377722    -354.333183
+   second harmonic not marginal: True
+== case force-free: second harmonic (2, -1) at P* = -14.828180753081
+     t        w_axis          w_flat
+    0.30     +13.957892      -0.163563
+    0.20     +60.023049      -0.606378
+    0.10     +65.022118      -7.170085
+    0.05    +121.115457     -27.493799
+    0.03    +215.312672     -67.028688
+   second harmonic not marginal: True
+RESULT: second harmonics are not marginal at P* in both cases

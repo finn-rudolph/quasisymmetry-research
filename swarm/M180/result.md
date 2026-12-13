@@ -128,6 +128,7 @@ None. No cluster request was made.
 - `swarm/sw run M180 swarm/M180/checks/newcomb.py` (seconds; exact, sympy rational functions): [checks/newcomb.txt](checks/newcomb.txt).
 - `swarm/sw run M180 swarm/M180/checks/helical_gs.py` (seconds; exact): [checks/helical_gs.txt](checks/helical_gs.txt).
 - `swarm/sw run M180 swarm/M180/checks/flat_match.py` (under a minute; scipy DOP853, rtol 1e-12): [checks/flat_match.txt](checks/flat_match.txt). This is the test behind result 10.
+- `swarm/sw run M180 swarm/M180/checks/harmonic2.py` (seconds): the second harmonic is not marginal at $P^*$ in both examples (numerical; supports the heuristic for a helical continuation, nothing more): [checks/harmonic2.txt](checks/harmonic2.txt).
 - `flat_mode.py`, `flat_mode_ff.py`, `explore_ff.py` (same command form; under a minute each): earlier comparisons and the exploration, with outputs next to them. `flat_mode_ff.py` exits 1 by its pre-set rule.
 
 ## Recommended next lanes

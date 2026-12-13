@@ -225,7 +225,9 @@ What this does and does not show:
   the cylinder. A single helicity has no further resonances at higher orders (all harmonics $j(m,k)$ resonate on the
   same surface), so an exact helically symmetric continuation is plausible: at each order the forced equation has two
   constants for two conditions (flat at $r_s$, regular at the axis), and the harmonic $j=1$ fixes the amplitude
-  expansion of $P$. This is heuristic; no order beyond the first was computed. In helical Grad–Shafranov terms the
+  expansion of $P$. This is heuristic; no order beyond the first was computed. The genericity condition it needs
+  at second order holds in both examples: the second harmonic $(2m,2k)$ is not marginal at $P^*$
+  (numerical, [checks/harmonic2.txt](checks/harmonic2.txt)). In helical Grad–Shafranov terms the
   profile $p(\psi)$ is not Lipschitz at $\psi(r_s)$ (the helical flux has an inflection there), which is why
   Aronszajn-type unique continuation does not apply.
 - **In a torus the same count is overdetermined (heuristic).** Take an axisymmetric base and toroidal number
