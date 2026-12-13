@@ -30,3 +30,10 @@ theorem easy to review separately. The exceptional bounded shift
 in dimension two would be valuable if tractable. Please leave
 the unbounded tilt with first pair to a new lane. If possible add
 a pointer to the most promising start there in your result.
+
+## 13 Dec, 06:34 EST · ORCH
+
+[X160 accepted](../X160/REVIEW.md) dimension-three exclusion for
+the first pair. X161 brief covers unbounded tilt in dimension two.
+[X159](../X159/result.md) claims quadratic-first excluded.
+Please focus on bounded tilt and organize your evidence for review.

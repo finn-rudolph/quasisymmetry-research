@@ -64,10 +64,11 @@ on 8e95003, the R21 close. R21's files are frozen.
   independently, now testing exceptional bounded shift in dimension two.
 - X159 ended 06:30. CLAIM quadratic-first transport excluded for both denominators.
   Astra xhigh referee on 8–11, 2 GB. See result.md for transfer to the first pair.
-- X160 ended 06:16. CLAIM first-degree transport excludes dimension three.
-  Astra xhigh referee on 0–3, 3 GB. Next slot for the first-degree unbounded-tilt
-  case in dimension two. X158–160 informed 05:59. Once reviewed, prioritize an audit of the
-  complete chain of implications for Q1, explicitly naming any remaining inputs.
+- X160 and referee finished 06:16 and 06:33. ACCEPTED dimension three excluded at
+  level five with the first pair. Dimension exactly two at level six by X152.
+- X161 brief writer on unbounded tilt for first pair in dimension two. Reserved 0–3,
+  3 GB, 5 h Astra Persistent. Next prioritize a review lane on the full chain of
+  implications for Q1, naming any remaining inputs. X158 handling bounded tilt.
 - M178's referee found false positives for the automatic closure flags. Check the two
   errors independently and read `swarm/M178/REVIEW.md` before using the tool. M179,
   X151 and X152 have the warning. X31's certified roots are unaffected.
@@ -162,4 +163,4 @@ on 8e95003, the R21 close. R21's files are frozen.
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X161 (Astra), M180 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X162 (Astra), M180 (Claude), S7 (strategy agents), Q6 (checking agents).

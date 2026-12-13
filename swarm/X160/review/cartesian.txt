@@ -1,0 +1,13 @@
+Cartesian disk degree 2 complete
+Cartesian disk degree 3 complete
+Cartesian disk degree 4 complete
+Q2 verified, monomials 48
+Q3 verified, monomials 1319
+C32 verified, monomials 402
+Q4 verified, monomials 17527
+C42 verified, monomials 7693
+C43 verified, monomials 3576
+all input equations verified
+reducing C terms 273 remainder 0, p powers cleared 0
+reducing M terms 1341 remainder 0, p powers cleared 0
+reducing N terms 2897 remainder 0, p powers cleared 0

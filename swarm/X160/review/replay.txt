@@ -1,0 +1,13 @@
+Running critical
+Passed critical and matched critical.txt
+Running structure
+Passed structure and matched structure.txt
+Running classify
+Passed classify and matched classify.txt
+Running certificate
+Passed certificate and matched certificate.txt
+Running fast
+Passed fast and matched fast.txt
+Running audit
+Passed audit and matched audit.txt
+All six X160 checks passed.
