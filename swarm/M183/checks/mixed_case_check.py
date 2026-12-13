@@ -22,6 +22,9 @@
      g = sum_j c_j zeta^j (j = -1, 0, 2, 3, complex symbolic c_j):
      kappa = 2 lam (1+lam)^-2 Re sum_{j != 1} c_j zeta^(j-1)/(j-1),  lam = |zeta|^2  (C7 section 4).
      Checked: d_chi kappa = -2 Re(g d_chi(conj zeta))/(1+lam)^2,  and  d_chi (Re E - 2 kappa) = - d_u Im E.
+(11) Lemma B2 (Theorem B''): for a = sum_{|m| <= N} a_m(u) e^(i m chi), N = 1, 2, 3, the coefficient of
+     e^(3 i N chi) in  a Laplace(a) - |grad a|^2 + 2 a^3  is  2 a_N^3  (and  Laplace log a = -2 a  is equivalent to
+     the vanishing of that expression).
 """
 import sympy as sp
 ok = True
@@ -103,4 +106,19 @@ ReE = sp.re(sp.expand(Ez, complex=True)); ImE = sp.im(sp.expand(Ez, complex=True
 t1 = sp.simplify(sp.diff(kap, ch) + 2*sp.re(sp.expand(gz*sp.diff(zetab, ch), complex=True))/(1+lam_)**2)
 t2 = sp.simplify(sp.diff(ReE - 2*kap, ch) + sp.diff(ImE, ur))
 rep("(10) F = log(zeta): C7's kappa has the stated differential, and d_chi A = - d_u c", t1 == 0 and t2 == 0)
+# (11)
+c11 = True
+af_ = sp.Function('af')(u, chi)
+c11 &= sp.simplify((sp.diff(sp.log(af_), u, 2) + sp.diff(sp.log(af_), chi, 2) + 2*af_)*af_**2
+                   - (af_*(sp.diff(af_, u, 2) + sp.diff(af_, chi, 2)) - sp.diff(af_, u)**2 - sp.diff(af_, chi)**2 + 2*af_**3)) == 0
+ww = sp.Symbol('w')   # w = e^(i chi)
+for Ntop in (1, 2, 3):
+    am = {m: sp.Function(f'a{m+Ntop}')(u) for m in range(-Ntop, Ntop+1)}
+    aa = sum(am[m]*ww**m for m in am)
+    dchi = lambda f: sp.I*ww*sp.diff(f, ww)
+    ex = sp.expand(aa*(sp.diff(aa, u, 2) + dchi(dchi(aa))) - sp.diff(aa, u)**2 - dchi(aa)**2 + 2*aa**3)
+    top = sp.simplify(ex.coeff(ww, 3*Ntop) - 2*am[Ntop]**3)
+    higher = [sp.simplify(ex.coeff(ww, j)) for j in range(3*Ntop+1, 3*Ntop+3)]
+    c11 &= (top == 0) and all(h == 0 for h in higher)
+rep("(11) top Fourier coefficient of the Liouville expression is 2 a_N^3 (N = 1, 2, 3)", c11)
 print("PASS" if ok else "FAIL")

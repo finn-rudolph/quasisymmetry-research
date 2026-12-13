@@ -1,4 +1,4 @@
-STATUS 16:26 | now: Theorem B' re-read step by step and written in result.md s3.1 with ten exact checks; remaining time on the last open pair type in that class (two non-resonant tori, M1 M2 != 0) | since last: added check (10) of (3.3) against C7's kappa, the equation Laplace c = -2 a c, a normal form of the class in the coordinate u + i chi (result.md s9.4) | next: final sync by 17:40 at the latest
+STATUS 16:33 | now: Theorem B'' (finite spectra excluded in the harmonic-morphism class) written into result.md s3.1 with an exact check; re-reading, then the last open case (two non-resonant tori with infinite spectra) | since last: Lemma B2 (a trigonometric-polynomial conformal factor is independent of chi), reduction to X145's accepted fact c88d7cfc | next: final sync by 17:40 at the latest
 
 # M183 notes
 
@@ -19,6 +19,7 @@ Everything is in result.md. All statements are CLAIM (own proofs, not refereed).
 - 15:13 first sync (bbb4f71). 15:15-15:45 rational two-circle theorem, checks, fixed-radius searches. 15:47 sync (878b165).
 - 15:45-15:58 result.md.  15:58 sync (c2b2099).
 - 16:01 checks/lemma_checks (PASS).  16:02-16:20 Theorem B' (below), checks/mixed_case_check (PASS), result.md s3.1.
+  16:19, 16:24 syncs.  16:28-16:33 Theorem B'' (finite spectra), looked up facts c88d7cfc and fed719ab.
 
 ## Results (all CLAIM; file result.md, section in brackets)
 1. [s1] Prop A: in a one-turn closed-line constant-pressure field, phi_B = 2 pi (tau + f)/T0, theta_B = iota phi_B + alpha,
@@ -41,7 +42,14 @@ Everything is in result.md. All statements are CLAIM (own proofs, not refereed).
    Fourier frequency present on one torus only forces k+ - k- constant in u, but its u-derivative is
    k'(s+)/u_s(s+) - k'(s-)/u_s(s-) != 0.  So the spectra coincide.
    (c) hence no (R,T) pair at all; with Theorem B: in a nonsymmetric field of the class a QS pair is two T-type tori
-   with M1 M2 != 0 and equal spectra.  That case is OPEN (system at the end of s3.1).
+   with M1 M2 != 0 and equal spectra.
+3c. [s3.1] Theorem B'' (finite spectra).  Two tori give a(u,chi) by Lagrange interpolation in the label as a
+   combination of three profile translates.  If the profiles of |B|^-2 are trigonometric polynomials, so is a(u,.);
+   Lemma B2: the Liouville equation a Lap a - |grad a|^2 + 2 a^3 = 0 has top coefficient 2 a_N^3, so a = a(u); then
+   F = log(zeta)/k after a rotation (C7 s3) and fact c88d7cfc (X145, ACCEPTED, rank test, d = 1) gives the azimuthal
+   field.  So what is OPEN in this class: two T-type tori, M1 M2 != 0, equal INFINITE spectra (e.g. |B| itself with
+   finitely many harmonics is not covered).  Heuristic lead in result.md s9.4 (concentric labels, affinely related
+   profiles); not proved.
 4. [s4] First-order reduction at the rapid-spin seed: QS torus at first order <=> |F_1| constant nonzero on a circle,
    F_1 = P + conj(N) harmonic, P'(0) = sigma/(2 nu) != 0; winding w <-> helicity (w, m(w-1))/gcd(w,m).
 5. [s5] Two-circle problem.  Theorem D (rational data): d != 0; sign w = sign d; same winding on both circles;
@@ -54,8 +62,9 @@ Everything is in result.md. All statements are CLAIM (own proofs, not refereed).
 ## Runs (all via swarm/sw run; float64 unless stated)
 - checks/rational_reduction_check.py -> .txt : mpmath 40 digits, 12 random rational data, identity checks behind
   Theorem D.  PASS.
-- checks/mixed_case_check.py -> .txt : sympy, exact: ten identities used in Theorem B' (and in the alternative
-  K1 = 0 route for one R-type torus), including (3.3) against C7's closed kappa for F = log zeta.  PASS.
+- checks/mixed_case_check.py -> .txt : sympy, exact: eleven identities used in Theorems B', B'' (and in the
+  alternative K1 = 0 route for one R-type torus), including (3.3) against C7's closed kappa for F = log zeta and the
+  top coefficient of Lemma B2 for N = 1, 2, 3.  PASS.
   Identities only; the geometric Lemma B1 is by hand.
 - checks/lemma_checks.py -> .txt : (3,2) coefficients exact (sympy) PASS; Lemma F means on the X144 waveform 1e-15;
   Lemma E multiplier by finite differences, relative error <= 2.3e-9.
