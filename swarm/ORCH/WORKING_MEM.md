@@ -31,9 +31,10 @@ Only the current state, rewritten at every change (`rules/ORCH.md`). Round R21 (
   at sufficiently large odd m, transform m in both. Separate resonant (1,3) cable. All have zero shear.
   Keep the scopes in REVIEW lines 223–230 at close. The two referee proposals in review/isolation.md
   are CLAIM. The sheared fields in flat.md are approximate MHD.
-- **X150 under review** from 19:30 EST, fresh Astra xhigh on 4-7 with 3 GB. Five matched negative
-  shears at second order and arbitrary prescribed finite orders with adjustable pressure are CLAIM.
-  Exact nonzero shear remains open. All approved lanes finished, this is the last R21 review pending.
+- **X150 reviewed**. ACCEPTED five matched negative shears at second order and arbitrary prescribed
+  finite orders with adjustable pressure. Shear may depend on the order. The exact small-bend exclusions
+  have restricted hypotheses. Use REVIEW lines 129–139 for corrections. Three referee extensions are CLAIM.
+  Exact nonzero shear remains open. X150-a is the priority for the first different rational slope.
 - **X145 reviewed**. Strengthen [2e5d241d] and [796115d9] for the specified regular tori at close.
   The broader rational normal-map argument is a separate CLAIM.
 - **X147 reviewed**. Apply the derivative sign corrections in REVIEW lines 33–35 to proof.md and e1.md
@@ -50,16 +51,16 @@ Only the current state, rewritten at every change (`rules/ORCH.md`). Round R21 (
   isolation in thin examples. X142's two printed derivative errors in `second.md` lines 69–74 have replacements
   in its review. Use those before reusing the estimates. X143's pressure exclusions require the stated analytic
   bounds. Questions 2.a and 2.b remain open in general. The X141 and X143 referee extensions are CLAIM.
-- Check `swarm/.state/codex_referee_<ID>.log` for each handoff and completion. The referee writes no commits.
-  At completion check scope, read verdicts, record usage in LANES, commit named files, push, tell the user.
-  See HOWTO.md for the launcher and logs. Continue watching JOBS.md and the comparator.
+- **All X140–X150 lanes finished and reviewed**, with usage and future candidates in R21 LANES. No
+  research jobs outstanding. Continue watching the comparator. No new lanes or round close agreed.
+  For future launches see HOWTO.md. Check each handoff in `swarm/.state/codex_referee_<ID>.log`.
 - Graph item for R21's close: M158's entry in [58f63063] lacks "delta" in its `covers` (R20's record referee).
 
 ## The comparator on QS.N (running)
 
 - The user (12 Dec): one `lake comparator --paranoid` job on the cluster: **32790516**, `mit_preemptable`, 48 h, 8
   cores, 300G, fast nodes only. Started 12 Dec 10:58 on node3612; preempted about 12:29 and requeued by Slurm
-  (Restarts=1); running again from scratch since 12:35 on node2437 (14:30: in the first kernel). A preemption restarts
+  (Restarts=1); running again from scratch since 12:35 on node2437 (19:46: in the first kernel). A preemption restarts
   all six kernels and the 48 h. If it keeps being preempted, ask the user (another partition, or parallel jobs, one
   kernel each, below). Exit 0 = all six kernels (Lean paranoid, lean4lean,
   nanoda, con-leche, con-ron, Lean default, one after another) accept `QS.N.proof` against the frozen statement with

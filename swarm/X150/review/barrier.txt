@@ -1,0 +1,8 @@
+Barrier inner 2
+Barrier outer 1
+Trace numerator 1
+PASS
+
+real	0m1.886s
+user	0m1.842s
+sys	0m0.039s

@@ -1,0 +1,11 @@
+Hessian: angular pivot, scalar operator, strength, mean and bend identities agree
+Cubic energy: after two integrations by parts, independent of p and X
+Constant-pitch derivative including the J=W=0 correction gives (7)
+Matched radial jet from cubic energy gives (92) identically in r,e,w
+Exact relation between (92) and the pitch-locking quotient
+Exact rational identity for (52) in independent r,b,e,H,Y,B
+PASS
+
+real	0m1.549s
+user	0m1.511s
+sys	0m0.033s
