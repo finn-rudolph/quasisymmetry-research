@@ -1,4 +1,4 @@
-STATUS 18:41 | now: cross-checks and final integration | since last: CLAIM normalized dG=0 noncircular axis determines field, G quadratic nonzero on binormal, rank one requires cusp | next: replay and document review map
+STATUS 19:00 | now: final review | since last: CLAIM short proof of 2.a, regular and axis accumulation with definite label in result.md, longer exclusion of strict extrema, all 29 checks replayed | next: audit links and dependencies, wrap before 19:09
 # X140 working notes
 
 Start 15:09 EST, deadline 19:09 EST on 12 Dec. Work only in this lane. No runs outstanding.
@@ -393,3 +393,31 @@ Start 15:09 EST, deadline 19:09 EST on 12 Dec. Work only in this lane. No runs o
   Frenet calculation independently of each other. Tightened the
   assertion in infinite_pole.py to check three residuals separately.
   No inbox, outstanding jobs or S5 failure.
+
+## 19:00
+
+- Read ORCH's 18:57 message. Wrote result.md with the short proof first,
+  its exact assumptions for interval, regular and core limits and the
+  integer theorem, then the extensions and risks. To clarify the 18:41
+  shorthand, the actual [b43e3abd] asks about a strict extremum. The
+  long proof claims the class in that record is empty. The more general
+  problem with no extremum assumption is open.
+- CLAIM in rates.md. For a noncircular oriented axis, dG=h dF on
+  the axis with h constant. For h nonzero a weighted integral rules out
+  constant weighted torsion, so in particular all planar pairs have
+  round rotational axes. The first trace gives a polynomial test (91)
+  with at most 30 rates. A nonzero root fixing three quadratic
+  coefficients fixes the pair. A metric dependence leaves at most one
+  exceptional root. At that root the divided-difference binormal
+  moment with transport (92) gives at most two germs. Together with
+  uniqueness.md this gives the bound 32. Exact internal checks rates.py.
+- CLAIM in resonance4.md. Improved the single resonant-torus criterion
+  to vanishing of T through degree three, even with shear. On the
+  limiting critical line the moments still apply through the cubic.
+  In the last oscillating branch use the Killing derivative (95) and
+  the first four coefficients (96), bypassing a time-dependent
+  fourth coefficient. This uses the longer exclusion, separate from
+  the shorter proof (orders four or five) in resonance.md.
+- Replayed all 29 checks with bash swarm/X140/replay.sh and updated
+  checks.md and replay.txt. All matched. No outstanding process or
+  cluster request. Final reference and scope audit before 19:09.

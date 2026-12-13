@@ -44,8 +44,16 @@ Running infinite_pole
 PASS infinite_pole
 Running no_sign
 PASS no_sign
+Running zero_shear
+PASS zero_shear
+Running high_time
+PASS high_time
+Running axis_moments
+PASS axis_moments
+Running rates
+PASS rates
 Running brief/moment_check
 PASS brief/moment_check
 Running brief/moment_check_planar
 PASS brief/moment_check_planar
-All 25 transcripts reproduced.
+All 29 transcripts reproduced.

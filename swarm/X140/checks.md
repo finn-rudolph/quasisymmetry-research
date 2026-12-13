@@ -16,7 +16,7 @@ Singular run has its own 150 s cap and goes through
 next to each script. The driver requires the same transcripts, ignoring
 only runtime and peak memory at the end of the two Singular status lines.
 A failure or difference is reported with exit 3. The
-[full replay output](replay.txt) records 25 passes. No random sampling,
+[full replay output](replay.txt) records 29 passes. No random sampling,
 finite-field evidence or floating-point root decisions enter these checks.
 
 The proofs of A and B for definite labels and the standalone integer
@@ -42,6 +42,9 @@ calculations of that contradiction. Their common input is (30)–(31).
 | [angle](angle.md) §5 | [square_audit](square_audit.py), [high_audit](high_audit.py) | Direct arclength residuals of (30)–(31), including all lower weights for the square-root balance and both affine choices. These use a different calculation from the preceding row. |
 | [constant energy](constant_energy.md), [energy](energy.md), [angle](angle.md) | [transforms](transforms.py) | Changes of coordinates in (22)–(25), (41), (42), (46) and the particular solution and pole coefficients in (48). |
 | [without an extremum](sign.md) | [infinite_pole](infinite_pole.py), [no_sign](no_sign.py) | The order-eight recurrence and contradiction over a quadratic number field, the last two-dimensional end and the leading quadratic resultant. The full resultant and the extra chart coefficient are in [bounded](bounded.py) and [chart_edge](chart_edge.py). |
+| [zero shear](zero_shear.md) | [zero_shear](zero_shear.py), [high_time](high_time.py) | The simple infinite-time expansion through order five, the remaining quadratic branch and the order-two obstruction at higher pole order. The real closing argument for the formal survivor is in the proof. |
+| [general moments](axis_moments.md) | [axis_moments](axis_moments.py) | Scalar Frenet expansion with all three quadratic coefficients, area, transport and the two differentiated Laplacian identities. |
+| [hyperbolic rates](rates.md) | [rates](rates.py) | The two leading polynomial tests from (90) and completion of the square in the weighted integral. |
 
 The exploratory [chart.py](chart.py) hit the workstation time limit.
 It is excluded from replay and supplies no evidence. The structural

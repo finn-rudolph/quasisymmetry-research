@@ -1,0 +1,4 @@
+W5 -8*s*u1*(2*s**2 - u1**2)
+W(h,v/h) limit, u constant -16*g0*g1*v*(-3*g1 + 2*v)*(-g1 + v)/u0
+PASS rate symbols
+PASS weight completion

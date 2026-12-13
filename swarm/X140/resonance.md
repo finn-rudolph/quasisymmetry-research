@@ -6,6 +6,9 @@ applies to the resonant version of Question 2.b. In this file a torus
 need have no prescribed filling, no surrounding invariant tori and no
 choice of label.
 
+The [stronger test with arbitrary shear](resonance4.md) gives order
+four in condition 3 below, using the long mixed-quadratic exclusion.
+
 Let $B$ be a smooth nonvanishing Euclidean vacuum field on a connected
 open neighbourhood of a smooth compact embedded invariant torus $S$.
 Put

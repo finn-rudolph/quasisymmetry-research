@@ -42,7 +42,8 @@ replay_x140_check pole --limit 9 --print-to 3
 replay_x140_check pole_check --limit 8 --timeout 150
 for name in pole_time pole_tri surface_audit complex_chart chart_edge bounded scale_cubic \
         affine affine_check affine_full affine_solve square_audit high_audit \
-        infinite_pole no_sign brief/moment_check brief/moment_check_planar; do
+        infinite_pole no_sign zero_shear high_time axis_moments rates \
+        brief/moment_check brief/moment_check_planar; do
     replay_x140_check "$name"
 done
 printf 'All %s transcripts reproduced.\n' "$count"
