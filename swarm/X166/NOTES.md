@@ -1,4 +1,4 @@
-STATUS 10:09 | now: matching R22 assumptions to design objectives | since last: read brief, rules, R22, X161, X162 and R21 | next: check primary papers and derive limits on any quantitative inference
+STATUS 10:14 | now: testing a finite-order consequence and design diagnostics | since last: read ORCH metric request and primary objectives | next: verify shear terms, radial sampling and current tradeoff
 
 # X166 · design review
 
@@ -9,3 +9,11 @@ Started 10:08 EST, wrap before 15:08 EST. Read [brief](BRIEF.md) and [note](BRIE
 - [R22](../../rounds/R22/RESULTS.md), [synthesis](../X162/proof.md) and [supplement](../X162/force_free.md) concern exact angular Boozer symmetry on every regular torus of a smooth scalar-pressure MHD solid, including vacuum and general force free. Use the accepted reviews to grade them. [X161](../X161/theorem.md) closes an exceptional transported mode, with a nonzero formal obstruction coefficient. No design tolerance has yet been derived from it.
 - [R21](../../rounds/R21/RESULTS.md) gives a useful test of the distinction between exact angular symmetry, two-term diagnostics, and performance. All displayed examples have closed lines and no shear. Check the resonant and transverse cases separately. Also check how much follows for an interior shell and for two targeted radii.
 - First compare actual functionals and performance claims with their published equations. Then test for rigorous intermediate statements linking exact results to continuous or sampled residuals, and identify what would be needed for a usable bound.
+
+## 10:14
+
+Read [10:12 request](INBOX.md). Answer explicitly whether these results motivate any new optimization metrics, how to compute and test them versus existing objectives. Use three pieces, sorted by engineering value after checking.
+
+1. The unsplit Landreman–Paul (2022) Eq. (1) is exactly minus the helical derivative of log strength before squaring. With true flux-surface weight the squared norm is the angular Parseval energy of K(1/B) divided by the energy of 1/B. This includes phase resonance. A divided coefficient test is different there. Compare Rodríguez–Paul–Bhattacharjee (2022) Eqs. (2.7–8), (3.1–2) and their empirical study. Check LP results Figs. 4/6, finite pressure, coil and transport literature.
+2. Proposed finite-order CLAIM from X151, X158, X159, X162, X164. On a fixed smooth toroidal-flux Boozer disk with nonzero axial speed, symmetry of strength through degree 5 should force a circle, constant tilt, QA, and current. Degree 4 suffices in vacuum or away from low denominators. A finite jet cannot force a plateau. If a quadratic addition is active, j2 vanishes by transport but j4 might not. The P5 matched geometry makes its first metric a rotation of a constant matrix. Absorb j4 via I6 and a transported mode-2 quartic, then use X159. Check these changes and the exact scope of P5. Test radial power with three Gauss points in normalized flux and nested cores. Energy sees parity, no need to transport angle origins between tori. Determine usefulness for finding unresolved cancellation.
+3. Independently, the pressure equation ties each Fourier component of inverse-squared strength to parallel current variation. Derive a conditional LP bound and a check for excessive current or missed resonant Fourier content. Compare existing Pfirsch–Schlüter theory. The design assumption of a current budget is extra. Try a genuine close-to-symmetric vacuum sequence to rule out a universal error floor.
