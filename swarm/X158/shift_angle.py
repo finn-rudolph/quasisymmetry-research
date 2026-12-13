@@ -22,10 +22,10 @@ def check():
     S,V=setup()
     a,b,l,t,y,c,m,H,x=V
     e=sp.Symbol('e')
-    big={a:1,b:3,l:-6,y:-8,m:-8,c:-2,x:0}
+    big={a:1,b:3,l:-15,y:-8,m:-8,c:-2,x:0}
     print('large',[(k,sp.factor(h.subs(big))) for k,h in S.items()])
     assert sp.expand(S['R'].subs(big)-16*(4*H-1))==0
-    assert sp.expand(S['N'].subs(big)+16*(32*H-53)/15)==0
+    assert sp.expand(S['N'].subs(big)+128*(4*H-1)/15)==0
     for k,h in S.items():
         print('m=2/3',k,sp.factor(h.subs({a:sp.Rational(2,3),b:0,l:0,m:0,y:0})))
         cc=sp.Symbol('F')

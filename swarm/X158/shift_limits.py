@@ -8,7 +8,7 @@ def check():
     m=sp.Symbol('M')
     b=a-m
     def value(k,a0,beta,Y,cc,xx=0):
-        return sp.factor(S[k].subs({q:b,l:m*b,x:xx,y:Y,c:cc,B:beta}).subs(a,a0))
+        return sp.factor(S[k].subs({q:b,l:(m-b*(1-xx))*b,x:xx,y:Y,c:cc,B:beta}).subs(a,a0))
     for k in S:
         print(k,'pole t small Y',value(k,1-m/2,0,0,0))
         print(k,'pole t Y=-4',value(k,1,0,-4,0))

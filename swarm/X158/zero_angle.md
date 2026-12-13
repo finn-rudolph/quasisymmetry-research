@@ -63,7 +63,13 @@ If $t$ has a zero with leading power $k^d$ then
 $b/t\to-d,\ s/t\to-d(d+M)$. A leading power $d=2$ of $t$ is
 impossible by $(E-2)D_0=-2t$. In general $D_0=O(K)+O(t)$
 by the same equation. In particular at any finite nonzero $t$
-limit, a bounded $D_0$ has that same limit.
+limit, a bounded $D_0$ has that same limit. In all comparisons
+with $x=1/t^2$ bounded we use
+$$
+ r_t=E\log t=q(1-x),\qquad l=Eq+(v-r_t)q .
+$$
+In particular at a pole of degree $d$ one has
+$l\to(M-d)(a_0-M)$.
 
 Here are the comparisons when the top terms in (1) do not
 cancel. For the elementary polynomial evaluations see
@@ -119,10 +125,44 @@ by $t$. Write $x=1/t^2,\ c=D_0/t$ in those substitutions.
    $g$ has order $K$. Then $a_0=1$ and $t$ has a pole. At $M=0$
    one has $B\to0$ and $\delta s/t\to-9Y_0/4\ne0$. At $M=-2$
    one has $B=2Y+8a,\ q\to3,\ t$ of order $k^3$,
-   $D_0/t\to-2$. The $s$ equation forces $Y_0=-8$. The two
-   limits of $R/t^2,N/t^2$ are then
-   $16(4\Gamma-1),-16(32\Gamma-53)/15$ respectively, incompatible.
-   Here $\Gamma$ is the profile combination in the projected row.
+   $D_0/t\to-2$ and $l\to-15$. The $s$ equation forces
+   $Y_0=-8$. The two limits of $R/t^2,N/t^2$ are then
+   $16(4\Gamma-1),-128(4\Gamma-1)/15$ respectively. Thus
+   $\Gamma=1/4$, requiring the following additional test.
+
+### A pole of degree three
+
+In the last case the coordinates $(a,q,Y,c,x,l)$ approach
+$(1,3,-8,-2,0,-15)$ and $B=2Y+8a$ identically. Let $S$
+denote the expression for $\delta s/t$ given by the field.
+Use in order the equations of $E$ on the first five coordinates
+and then the three rows
+$$
+ S+x r_t l-x El=0,\qquad R/t^2=0,\qquad N/t^2=0.
+$$
+These are polynomial after substitution. In particular
+$Eq=l-(a-q)q+q r_t,\ Ec=2c-2-cr_t,\ Ex=-2r_t x$.
+There is a first difference from the limiting tuple of order
+$k^{-h}$ with $h>0$, since $x$ varies. Its nonzero coefficient
+vector is killed by the matrix
+$$
+\begin{pmatrix}
+h-1&-1&0&0&0&0\\
+-3&h+11&0&0&-9&1\\
+16&0&h&0&0&0\\
+0&2&0&h-1&-6&0\\
+0&0&0&0&h-6&0\\
+12&-4&3/4&0&-45&0\\
+168&40&33&-24&-108&0\\
+-448/15&32/3&-14&16&1224/5&16/3
+\end{pmatrix}.
+$$
+Here $x El$ contributes nothing to first order. The first six
+rows have determinant $4(h-6)(h-3)(h-1)^2$. The determinant
+of the first four and last two rows times $-5/192$ has values
+$112,-3600,-36288$ at $1,3,6$. Thus no first difference is
+possible. [Matrix calculation](shift_pole.py),
+[exact transcript](shift_pole.txt).
 
 ## The cancellations with $g=o(K)$
 

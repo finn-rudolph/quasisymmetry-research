@@ -57,9 +57,6 @@ five notes and a single replay sequence for this question alone.
 
 ## Additional work on earlier transport
 
-**Hold the exceptional shift for audit.** One moving-angle pole
-at $M=-2,Y=-8,\Gamma=1/4$ needs another comparison.
-
 **With an active first pair, the tilt must have a pole above
 generic curvature at every place over either clock endpoint.**
 This new dimension-two conclusion is a CLAIM with internal checks.
@@ -107,6 +104,11 @@ needed for the cubic result.
   [projection check](shift.txt), [first source zero](shift_p0.txt),
   [quadratic source nonzero](shift_v.txt), [Euler transfer](shift_euler.txt),
   [all phases](shift_scale.txt) and [linearization](shift_linear.txt).
+  **Review note.** An earlier error in the limit of $st$ has
+  been corrected. At $M=-2,Y=-8,\Gamma=1/4$ the
+  [additional pole test](zero_angle.md#a-pole-of-degree-three)
+  uses [two coprime minors](shift_pole.txt). This exceptional case
+  remains open for any downstream use pending independent review.
 
 The linked proofs give reproduction commands. All calculations here
 are single-process workstation checks under the 2 GB lane limit.

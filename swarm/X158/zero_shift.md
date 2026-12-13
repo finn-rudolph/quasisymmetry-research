@@ -1,8 +1,5 @@
 # The constant exceptional shift with a first pair
 
-**Hold for audit.** The $M=-2,Y=-8$ pole in the moving-angle
-argument needs a further comparison at $\Gamma=1/4$.
-
 **Proposition Z, CLAIM with exact internal checks.** Under
 the [surface hypotheses](first_surface.md) with nonzero first
 transport, a bounded tilt is impossible even at the exceptional
@@ -200,7 +197,7 @@ so that the original disk only has to be lifted once.
 
 ~~~sh
 export SW_MEM_GB=2 SW_THREADS=1 PYTHONDONTWRITEBYTECODE=1
-for f in shift_rate shift shift_full shift_p0 shift_v shift_angle shift_limits shift_cancel shift_euler shift_scale shift_linear
+for f in shift_rate shift shift_full shift_p0 shift_v shift_angle shift_limits shift_pole shift_cancel shift_euler shift_scale shift_linear shift_audit
 do
     swarm/sw run X158 swarm/X158/$f.py || exit 3
 done
