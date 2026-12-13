@@ -35,7 +35,8 @@ Round files through R22 are frozen.
 - The user authorized filling the four slots as available from the six recommendations
   on 13 Dec. Use Astra persistent for long hard questions, Fable 5.2 xhigh for hard
   research and Opus xhigh for routine work. Queue fresh Astra xhigh referees.
-  First M182 on independent metric validation and X167 on smooth shell gluing.
+  M182 (Opus xhigh, 0-3, 2 GB, 4 h) validates the X166 metric held fixed at 71e6ad3.
+  X167 (Astra persistent, 8-11, 2 GB, 5 h) continues M180 on smooth shell gluing.
   Next the zero-Hessian proof, lower regularity check, P5 closure and infinite-order
   isodynamic continuation, subject to reviews. No duplicate work.
 - M181 (Fable 5.2 xhigh, cores 12-15, 2 GB, 4 h) studies continuation through one

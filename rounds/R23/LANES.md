@@ -35,10 +35,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
   before testing the remaining resonances. The unrestricted P4 existence and
   closed-axis questions in X164’s second proposal are resolved.
 
-- **Can a smooth equilibrium lose rotational symmetry outside a rotational shell?**
-  [M180’s referee](../../swarm/M180/REVIEW.md#important) rejected the two cylinder examples.
-  Verify the proposed replacements before the toroidal test.
-
 ### From R22
 
 - **Closure at level five.** For the real moving families at nonzero pressure slope,
@@ -61,3 +57,5 @@ this table: the ID in the first column, the State in the last, starting with END
 | X166 | What follows for stellarator design? | repository, Astra persistent, 4-7, 3 GB, cluster | 2026-12-13 10:08, 5 h | RUNNING. [Brief](../../swarm/X166/BRIEF.md) Assess practical implications and identify testable research directions if warranted. |
 | M180 | Question 2.a on an interior QS shell with current | repository, Fable 5.2 xhigh, 8-11, 2 GB, cluster | 2026-12-13 10:56, 4 h | ENDED. [Analytic shell theorem and finiteness accepted](../../swarm/M180/REVIEW.md). Both global cylinder examples rejected. Lane 88 turns, 5,966,793 ms, $34.85 reported. Referee 5,805,662 tokens. |
 | M181 | Continuation of a rotation through one isodynamic torus | repository, Fable 5.2 xhigh, 12-15, 2 GB, cluster | 2026-12-13 11:09, 4 h | RUNNING. [Brief](../../swarm/M181/BRIEF.md) Separate frequency and rotation, testing finite and infinite orders of vanishing. |
+| M182 | Independent validation and optimization with the X166 drift metric | repository, Opus xhigh, 0-3, 2 GB, cluster | 2026-12-13 12:54, 4 h | RUNNING. [Brief](../../swarm/M182/BRIEF.md) Freeze protocol before testing fresh configurations and broader pitch ranges. |
+| X167 | Smooth symmetry breaking across a rotational shell | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 12:54, 5 h | RUNNING. [Brief](../../swarm/X167/BRIEF.md) Check replacement cylinder examples and seek a toroidal construction or rigidity theorem. |
