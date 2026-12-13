@@ -1,4 +1,4 @@
-STATUS 02:31 | now: full (Tp) CLAIM audited | since last: Q5/X87 agree, all eight checks passed | next: final report and referee handoff
+STATUS 02:33 | now: complete (Tp) CLAIM in result.md | since last: all eight checks and evidence links verified | next: independent review
 # X153 work log
 Started 00:27 EST on Dec 13. Deadline 05:27 EST. Use
 `SW_MEM_GB=2 PYTHONDONTWRITEBYTECODE=1 swarm/sw run X153` from root.
@@ -277,3 +277,12 @@ Laurent jet ring. All six rows through level five agree coefficient
 by coefficient. Substitution into uneliminated Q2,C32,Q3 also checks
 the polar elimination. No remaining runs or cluster requests.
 Everything here is still internal, including this input cross-check.
+
+## 02:33 — Final handoff
+
+Inbox checked through 02:08. [result.md](result.md) gives the answer,
+scope, evidence, failed routes and proposed referee checks.
+[theorem.md](theorem.md) is the proof entry point. All eight
+verification transcripts end in success. Checked the referenced
+local files and size limits. No unfinished runs, pending requests,
+or exceptional real cases left in the assigned question.

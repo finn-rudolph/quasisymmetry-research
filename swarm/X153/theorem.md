@@ -2,7 +2,8 @@
 
 **Theorem $(T_p)$ (CLAIM, written proof and exact internal checks).**
 Use the [particular branch of X28 Theorem B](../X28/theorem.md)
-as in [the brief](BRIEF.md), arclength $s$, $B_0=\eta=1$, $I_0=0$,
+with toroidally independent zero-mean $\beta$ as in
+[the brief](BRIEF.md), arclength $s$, $B_0=\eta=1$, $I_0=0$,
 $k=\kappa>0$, and fixed real profile constants including $n=\nu\ne0$.
 On any real analytic moving-curvature germ satisfying the base and
 the pressure rows through level five, all eight lower state components
