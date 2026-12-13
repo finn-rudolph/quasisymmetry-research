@@ -1,0 +1,16 @@
+upper False (2, 0) [Fraction(0, 1), Fraction(1, 2), Fraction(1, 1)] 2 6 4*b20*c*u - 8*b20*u - 12*b20 + c*u**2 - 2*c*u - 2*u**2 - 2*u + 2
+upper False (3, 0) [Fraction(0, 1), Fraction(1, 2), Fraction(1, 1)] 2 11 -(144*b20**2*c*u - 288*b20**2*u - 576*b20**2 + 36*b20*c*u**2 - 68*b20*c*u - 72*b20*u**2 - 152*b20*u + 132*b20 - 11*c*u**2 - 2*c*u - 14*u**2 + 22*u + 2)/6
+upper False (3, 2) [Fraction(2, 1), Fraction(2, 1), Fraction(2, 1)] 0 2 -2*(b20 - 3*c30)
+upper False (4, 0) [Fraction(0, 1), Fraction(1, 2), Fraction(1, 1)] 2 18 (48*H32*c*u - 96*H32*u - 240*H32 + 1536*b20**3*c*u - 3072*b20**3*u - 7680*b20**3 + 384*b20**2*c*u**2 - 912*b20**2*c*u - 768*b20**2*u**2 - 2016*b20**2*u + 2880*b20**2 - 164*b20*c*u**2 + 108*b20*c*u - 152*b20*u**2 + 584*b20*u - 252*b20 + 5*c*u**2 - 18*c*u + 10*u**2 - 10*u + 18)/12
+upper False (4, 2) [Fraction(2, 1), Fraction(2, 1), Fraction(2, 1)] 0 1 6*H32
+small
+basis 4 c*(81*c**5 - 11*c**4 + 301*c**3 + 225*c**2 + 52*c + 4)/81
+upper True (2, 0) [Fraction(0, 1), Fraction(1, 2), Fraction(1, 1)] 2 12 -(4*W*u**4 + 37*W*u**3 + 98*W*u**2 + 76*W*u - 8*W + 64*b20*u + 192*b20 + 16*u**2 + 64*u - 32)/16
+upper True (3, 0) [Fraction(0, 1), Fraction(1, 2), Fraction(1, 1)] 2 89 degree 9
+upper True (3, 2) [Fraction(2, 1), Fraction(2, 1), Fraction(2, 1)] 0 53 -(4*W**2*u**6 + 5*W**2*u**5 - 317*W**2*u**4 - 1604*W**2*u**3 - 2744*W**2*u**2 - 1504*W**2*u + 112*W**2 + 64*W*b20*u**3 - 368*W*b20*u**2 - 2816*W*b20*u - 3264*W*b20 + 16*W*u**4 + 296*W*u**3 + 264*W*u**2 + 128*W*u + 736*W + 384*b20 - 1152*c30)/192
+upper True (4, 0) [Fraction(0, 1), Fraction(1, 2), Fraction(1, 1)] 2 540 degree 13
+upper True (4, 2) [Fraction(2, 1), Fraction(2, 1), Fraction(2, 1)] 0 350 degree 12
+upper True (4, 3) [Fraction(2, 1), Fraction(2, 1), Fraction(5, 2)] 3 188 degree 10
+large
+basis 1 1
+MATCHED_PASS
