@@ -1,0 +1,5 @@
+force-free base, mode (m, k) = (1, -1), r_s = 1.0, mu = 1 - 1 (r_s - r)^3 + P r^2 G(r; 0.5, 0.12)
+scan P       : -60.0 -56.0 -52.0 -48.0 -44.0 -40.0 -36.0 -32.0 -28.0 -24.0 -20.0 -16.0 -12.0 -8.0 -4.0 -3.0 -2.8 -2.6 -2.4 -2.2 -2.0 -1.8 -1.6 -1.4 -1.2 -1.0 -0.8 -0.6 -0.4 -0.2 -0.0 +0.2 +0.4
+sign xi(end) :     +     +     +     +     +     +     +     +     +     +     +     +     +    +    +    +    +    +    +    +    +    +    +    +    +    +    +    +    +    +    +    x    x
+               (x: another resonance inside, Bz^2 <= 0, or integration failure)
+VERDICT: FAIL (no marginal value in the scanned family; not evidence against existence elsewhere)

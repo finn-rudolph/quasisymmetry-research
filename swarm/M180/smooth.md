@@ -138,6 +138,10 @@ $(m,k)\neq(0,0)$.
    $(\rho-\epsilon,\rho)$ that is flat at $\rho$ exists iff $p_0'(\rho)>0$ (the Suydam-stable sign at zero shear). It
    is unique up to a factor, $\xi\sim(fg)^{-1/4}\exp(-\int\sqrt{g/f})\approx\exp(-c/(\rho-r)^{\,n-1})$. For
    $p_0'(\rho)<0$ all solutions oscillate with unbounded derivatives.
+4. Force-free base, or $p_0'=0$ near $\rho$, $k\neq0$: near the resonance $g/f\approx4k^3/(K(m\mu+k))$,
+   $K=m^2+k^2\rho^2$. For $n=2$ the point is regular singular and item 1 applies: nothing starts at a double zero.
+   For $n\ge3$ ($\mu'=\mu''=0$ at $\rho$) a flat solution exists exactly on the side where $k(m\mu+k)>0$, unique up
+   to a factor, $\xi\approx\exp(-c/|r-\rho|^{\,n/2-1})$.
 
 *Proof.* On an interval without zeros of $F$ the equation is a regular linear ODE and determines the mode, so a
 mode that vanishes to first order at one point vanishes on the interval. Let $\rho$ be a zero of $F$ and the mode
@@ -148,23 +152,42 @@ $(r-\rho)^2g/f$ are bounded: that is the case for $n=1$, for $k=0$, and for $n=2
 Gronwall gives $|\eta(r)|\ge|\eta(r_2)|\,(|r-\rho|/|r_2-\rho|)^C$, so a flat $\eta$ is zero. This proves 1 and 2. For 3
 put $\zeta=\int dr/f$; then $\xi_{\zeta\zeta}=fg\,\xi$ with $fg\sim C\zeta^{-2n/(2n-1)}$, $C$ of the sign of
 $p_0'(\rho)$, and the Liouville–Green theorem applies (the error-control integral converges because
-$2n/(2n-1)<2$). $\square$
+$2n/(2n-1)<2$). For 4 the same with $fg\sim C\zeta^{-3n/(2n-1)}$ and $3n/(2n-1)<2$ iff $n\ge3$. $\square$
 
-**Example (numerical, [checks/flat_mode.txt](checks/flat_mode.txt)).** $m=1$, $k=-1$, $\mu=1+(1-r)^2$ (a double zero
-of $F$ at $r_s=1$, none inside), $p_0'=r[0.02\,G(r;1,0.25)+P\,G(r;0.5,0.12)]$ with Gaussians $G$, so
-$p_0'(r_s)>0$. The solution regular at the axis changes the sign of its growing part at $P^*=-1.863748697$ (and
-once more between $P=0$ and $0.5$). At $P^*$ it has one zero and decays into $r_s$: $|\xi|$ falls by
-$1.3\times10^4$ between $r_s-r=0.16$ and $0.025$, and $\xi'/\xi$ converges to the flat Liouville–Green branch at
-second order (deviation $\approx8.1\,(r_s-r)^2$, $0.5\%$ at $0.025$). A fixed $3\%$ threshold that I had set first
-failed at the outermost point ($3.47\%$ at $0.065$) and was replaced by this convergence test. The base profiles
-are real-analytic, and $B_z^2\ge0.32$ on $r\le r_s$.
+**Examples (numerical).** In both, $m=1$, $r_s=1$, the base is real-analytic, $G$ is a Gaussian, and $P$ is the
+amplitude of a bump of the profile at $r=0.5$.
 
-So in this model there is a base equilibrium, cylindrically symmetric and even analytic, with a nonzero smooth
-first variation of helicity $(1,-1)$ that is regular at the axis, vanishes identically outside $r_s$ and is flat
-there. **At first order the extension step fails at an isolated shearless resonance with $p_0'>0$.** Among
-resonances with $p_0'\neq0$ it fails only there. Degenerate resonances where $p_0'$ also vanishes (for example
-force-free bases) have an irregular singular point only for $n\ge3$ or when $p_0'$ has a first-order zero; I did
-not work these out.
+| | pressure | force-free, variable $\lambda$ |
+|---|---|---|
+| mode, twist | $k=-1$, $\mu=1+(1-r)^2$ (double zero of $F$) | $k=-\tfrac12$, $\mu=\tfrac12-(1-r)^3+P\,r^2G(r;0.5,0.12)$ (triple zero) |
+| pressure | $p_0'=r[0.02\,G(r;1,0.25)+P\,G(r;0.5,0.12)]$, so $p_0'(r_s)>0$ | $p_0'=0$ |
+| marginal amplitude | $P^*=-1.863748697$ (one zero of $\xi$) | $P^*=-14.828180753$ (no zero; $\mu$ ranges over $[-3.52,0.5]$) |
+| base | $B_z^2\ge0.32$ | $B_z^2\ge0.15$ |
+
+At $P^*$ the growing part of the solution regular at the axis changes sign. **Matching test**
+([checks/flat_match.txt](checks/flat_match.txt)): the flat branch is computed independently by integrating away from
+$r_s$, where it is the dominant solution (two different starts agree to $10^{-10}$ or better at $r_s-r\ge0.05$).
+The log-derivative $\xi'/\xi$ of the axis-regular solution agrees with it to $1\times10^{-13}$ (pressure) and
+$7\times10^{-11}$ (force-free) at $r_s-r=0.10$, and to $4\times10^{-11}$ and $5\times10^{-9}$ at $0.05$. The flat
+branch falls by $3.6\times10^{-11}$ (pressure, to $r_s-r=0.012$) and $3.1\times10^{-4}$ (force-free, to $0.004$)
+from its value at $r_s-r=0.30$. The rule of this test was fixed before its first run and was met.
+
+Earlier comparisons with the first-order Liouville–Green form, kept as records:
+[flat_mode.txt](checks/flat_mode.txt) (pressure; deviation of $\xi'/\xi$ about $8.1\,(r_s-r)^2$, $0.5\%$ at $0.025$;
+my first fixed $3\%$ threshold failed at the outermost point and I replaced it by a convergence test after seeing
+the output); [flat_mode_ff_first.txt](checks/flat_mode_ff_first.txt) (force-free, $k=-1$, $P\ge-60$: no marginal value
+in that family); [explore_ff.txt](checks/explore_ff.txt) (zero counts over other families); and
+[flat_mode_ff.txt](checks/flat_mode_ff.txt) (force-free, $k=-\tfrac12$: the pre-set rule "below $2\%$ at
+$r_s-r=0.01$" was **not** met, the deviation is $9.9\%$ there and decreases monotonically; the first-order form
+converges only like $\sqrt{r_s-r}$ in this case, which is why I moved to the matching test).
+
+So in this model there are base equilibria, cylindrically symmetric and even analytic, one with pressure and one
+force-free with variable current, each with a nonzero smooth first variation of one helicity that is regular at
+the axis, vanishes identically outside $r_s$ and is flat there. **At first order the extension step fails at an
+isolated shearless resonance with $p_0'>0$, and for force-free bases at a resonance where the twist is stationary
+to second order, on the side where $k(m\mu+k)>0$.** At simple resonances, on bands of closed lines (brief), and at
+double zeros of force-free bases it holds. Mixed cases (a zero of $p_0'$ of finite order at a degenerate resonance)
+were not worked out.
 
 **Proposition X2 (exact equilibria with a second symmetry; CLAIM).** Let $B\ne0$ be a smooth equilibrium in the
 periodic cylinder that is invariant under one helical (or translation) field $V=k\partial_\theta-m\partial_z$,

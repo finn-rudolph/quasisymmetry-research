@@ -1,4 +1,4 @@
-STATUS 12:20 | now: final consistency pass over result.md, proof.md remarks | since last: second pass found no new gap; smooth.md 4.1 added (Newcomb reduction exact, Prop X1/X2, flat one-sided mode found numerically at a shearless resonance) | next: wrap up, sync
+STATUS 12:27 | now: final consistency pass, then wrap up | since last: force-free flat mode found (P* = -14.828, k = -1/2, triple zero); matching test flat_match.py passes in both cases; two earlier verdict rules failed and are recorded | next: sync, final message
 
 # M180 notes
 
@@ -54,6 +54,15 @@ Notation: F=|B|^2, Bt=B/F (Boozer-time field), Ft_0=F, Ft_{k+1}=Bt(Ft_k), D=span
   (deviation of xi'/xi about 8.1 t^2, 0.49 % at t = 0.025). First verdict rule (3 % on a fixed window) failed at the
   outermost point (3.47 %); replaced by a convergence test after seeing the output; both printed. Exit 0 with the new rule.
 - 12:19 checks/helical_gs.py (exact): helical Grad-Shafranov form for Proposition X2. Exit 0.
+- 12:23 checks/flat_mode_ff.py, first family (force-free, k = -1, P >= -60): no sign change, FAIL (kept as
+  flat_mode_ff_first.txt). checks/explore_ff.py: zero counts over families; sign changes for k = -0.2, -0.5 and k = -1
+  (P between -80 and -160), only with the narrow bump (0.5, 0.12).
+- 12:24 flat_mode_ff.py, k = -1/2: P* = -14.828180753; solution decays into r_s, but the pre-set rule (deviation from
+  first-order Liouville-Green below 2 % at t = 0.01) is NOT met: 9.9 %, decreasing (26, 17, 10 % at t = 0.02, 0.015, 0.01).
+  First-order LG converges like sqrt(t) here. Exit 1.
+- 12:25 checks/flat_match.py (rule fixed before the first run): flat branch integrated away from r_s (dominant in that
+  direction, two starts) against the axis-regular solution at P*. Agreement of xi'/xi: pressure 1e-13 (t = 0.10),
+  4e-11 (0.05); force-free 7e-11, 5e-9. PASS, exit 0.
 - smooth.md 4.1: Proposition X1 (no flat one-sided first variation through simple resonances; with shear none at all;
   at order >= 2 with p0' != 0 iff p0' > 0), example, Proposition X2 (one helicity: cylindrical down to the first resonance).
 
@@ -67,6 +76,10 @@ Notation: F=|B|^2, Bt=B/F (Boozer-time field), Ft_0=F, Ft_{k+1}=Bt(Ft_k), D=span
 - The cylinder results are first order (X1, example) or need a second symmetry (X2). They say nothing exact about R^3.
   The flat first variation keeps a helical symmetry; do not call it a counterexample.
 - A numerical nonlinear solve cannot distinguish flat from tiny; only asymptotics at the singular point count.
+- Comparing with the first-order Liouville-Green form is a weak test at a triple zero (expansion parameter about
+  3.6 sqrt(t)); integrate the recessive branch away from the singular point and match instead.
+- Force-free families with mu between 0 and mu_s (no twist reversal) are Newcomb-stable for m = 1 in the scans: g > 0
+  there (g = r^3 Bz^2 (1-mu)(3 + mu + r^2 (1-mu))/K^2 for k = -1). A marginal mode needed strong twist reversal.
 
 ## Next steps if time remains
 

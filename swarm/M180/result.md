@@ -26,8 +26,8 @@ $\operatorname{curl}B=\lambda_0B$ and analytic equilibria with pressure. A count
 | 6 | **A rank-one shell is impossible in an analytic filling** ($|B|^2=\phi(\theta)$, strength independent of the label). At constant pressure: the form $\gamma=B^\flat-d\theta$ has no zero (a zero gives a straight field line), and its restriction to a section disk has constant pairing with the boundary, against the index theorem. This replaces Hopf's lemma and works with current. | CLAIM | [proof.md §4](proof.md#4-rank-one-cannot-occur) |
 | 7 | Vacuum check: the filled case of [ff4c5d30] follows from Theorem A and the Neumann argument of X164. | CLAIM | [proof.md §7](proof.md#7-checks) |
 | 8 | Smooth case: statements of the open seed problem S and extension problem X; table of where analyticity is used; exact bundle description of a transverse rational band, where nothing forces $h=0$. | statements; CLAIM for the description | [smooth.md](smooth.md) |
-| 9 | **Extension step at first order (periodic cylinder), Proposition X1.** A $C^\infty$ first variation of a cylindrical equilibrium that vanishes outside $r_1$ vanishes in every mode through every simple resonance; with shear there is no flat one-sided non-symmetric first variation at all. At a resonance of order $n\ge2$ with $p_0'\ne0$ a flat one-sided solution exists iff $p_0'>0$ there. | reduction to Newcomb's equation: exact; proposition: CLAIM | [smooth.md §4.1](smooth.md#41-first-order-in-the-periodic-cylinder-where-a-flat-one-sided-variation-can-start); [checks/newcomb.txt](checks/newcomb.txt) |
-| 10 | **A flat one-sided first variation exists.** Analytic cylindrical base with a shearless resonance of the mode $(1,-1)$ at $r_s=1$ and $p_0'(r_s)>0$: at the pressure amplitude $P^*=-1.8637487$ the solution regular at the axis is the flat branch at $r_s$ (log-derivative converges to the Liouville–Green value at second order, $0.5\%$ at $r_s-r=0.025$). First order only; one helical symmetry remains; not an example for 2.a. | numerical | [checks/flat_mode.txt](checks/flat_mode.txt) |
+| 9 | **Extension step at first order (periodic cylinder), Proposition X1.** A $C^\infty$ first variation of a cylindrical equilibrium that vanishes outside $r_1$ vanishes in every mode through every simple resonance; with shear there is no flat one-sided non-symmetric first variation at all. At a resonance of order $n\ge2$ with $p_0'\ne0$ a flat one-sided solution exists iff $p_0'>0$ there. For a force-free base nothing starts at a double zero; at a zero of order $n\ge3$ a flat solution exists on the side where $k(m\mu+k)>0$. | reduction to Newcomb's equation: exact; proposition: CLAIM | [smooth.md §4.1](smooth.md#41-first-order-in-the-periodic-cylinder-where-a-flat-one-sided-variation-can-start); [checks/newcomb.txt](checks/newcomb.txt) |
+| 10 | **Flat one-sided first variations exist, with pressure and force-free.** Analytic cylindrical bases with a degenerate resonance at $r_s=1$: (a) pressure, mode $(1,-1)$, double zero, $p_0'(r_s)>0$, $P^*=-1.8637487$; (b) force-free with variable $\lambda$, mode $(1,-\tfrac12)$, triple zero, $P^*=-14.8281808$. At $P^*$ the solution regular at the axis coincides with the flat branch computed independently from $r_s$: log-derivatives agree to $10^{-13}$ and $7\times10^{-11}$ at $r_s-r=0.1$. First order only; one helical symmetry remains; not an example for 2.a. | numerical | [checks/flat_match.txt](checks/flat_match.txt) |
 | 11 | **Proposition X2 (exact equilibria, one helicity).** A smooth equilibrium of the periodic cylinder with one helical or translation symmetry that is cylindrical outside $r_1$ is cylindrical down to the first resonance of that helicity (unique continuation for the helical Grad–Shafranov equation, whose profiles are smooth in $\psi$ off resonances). | CLAIM; the equation: exact | [smooth.md §4.1](smooth.md#41-first-order-in-the-periodic-cylinder-where-a-flat-one-sided-variation-can-start); [checks/helical_gs.txt](checks/helical_gs.txt) |
 
 The brief's three hand checks hold: rank invariance (Lemma 2.1), tangency all-or-nothing on irrational tori
@@ -87,8 +87,12 @@ through $x$ in Boozer time; $\mathcal D=\operatorname{span}\{d\tilde F_k\}$, $N=
   symmetric continuation of result 10 is only argued heuristically.
 - The first symbolic version of the check script did not finish in ten minutes and was replaced by exact jet
   arithmetic at sample points. The check is exact at those points only, not a symbolic identity.
-- In `flat_mode.py` the first verdict rule (deviation below 3 % on a fixed window) was not met at the outermost
-  point (3.47 %); I replaced it by a convergence test after seeing the output. Both are printed.
+- **Verdict rules that failed** (all kept in `checks/`). `flat_mode.py`: the first rule (deviation from the
+  first-order Liouville–Green form below 3 % on a fixed window) was not met at the outermost point (3.47 %); I
+  replaced it by a convergence test after seeing the output; both are printed. `flat_mode_ff.py`, first family
+  ($k=-1$, $P\ge-60$): no marginal value (FAIL; negative for that family only). `flat_mode_ff.py`, second family
+  ($k=-\tfrac12$): marginal value found, but the pre-set rule "below 2 % at $r_s-r=0.01$" was not met (9.9 %,
+  decreasing monotonically). The decisive test is `flat_match.py`, whose rule was fixed before its first run and met.
 
 ## Unfinished runs, cluster
 
@@ -99,7 +103,8 @@ None. No cluster request was made.
 - `swarm/sw run M180 swarm/M180/checks/check_E.py` (seconds; exact rational jets): [checks/check_E.txt](checks/check_E.txt).
 - `swarm/sw run M180 swarm/M180/checks/newcomb.py` (seconds; exact, sympy rational functions): [checks/newcomb.txt](checks/newcomb.txt).
 - `swarm/sw run M180 swarm/M180/checks/helical_gs.py` (seconds; exact): [checks/helical_gs.txt](checks/helical_gs.txt).
-- `swarm/sw run M180 swarm/M180/checks/flat_mode.py` (under a minute; scipy DOP853, rtol 1e-11): [checks/flat_mode.txt](checks/flat_mode.txt).
+- `swarm/sw run M180 swarm/M180/checks/flat_match.py` (under a minute; scipy DOP853, rtol 1e-12): [checks/flat_match.txt](checks/flat_match.txt). This is the test behind result 10.
+- `flat_mode.py`, `flat_mode_ff.py`, `explore_ff.py` (same command form; under a minute each): earlier comparisons and the exploration, with outputs next to them. `flat_mode_ff.py` exits 1 by its pre-set rule.
 
 ## Recommended next lanes
 
@@ -108,9 +113,9 @@ None. No cluster request was made.
    within its hypotheses around $\Gamma'$ (closed-line tori, constant pressure). If accepted: `OPEN_QUESTIONS.md` 2.a
    becomes "No for real-analytic fillings, any pressure and current. Open for smooth non-analytic fields", and 2.b
    gets "at most finitely many tori for a real-analytic filling with a non-closed line".
-2. **Problem X, flat gluing at a shearless resonance** (4 h, cluster not needed). Results 9 and 10 locate the only
-   first-order mechanism (for $p_0'\ne0$): an isolated shearless resonance with the stable sign of the pressure
-   gradient. Next: (a) second and third order of the helical continuation of result 10 in the cylinder (forced
+2. **Problem X, flat gluing at a degenerate resonance** (4 h, cluster not needed). Results 9 and 10 locate the
+   first-order mechanism: an isolated shearless resonance with the stable sign of the pressure gradient, or, force-free,
+   a resonance where the twist is stationary to second order. Next: (a) second and third order of the helical continuation of result 10 in the cylinder (forced
    Newcomb equations, flat at $r_s$, regular at the axis), to see whether an exact helically symmetric equilibrium
    glued flatly to a cylindrical one exists; (b) the toroidal first-order problem at a shearless $q=m/n$ surface
    with sideband coupling. A positive (b) is the first candidate mechanism for a smooth positive answer to 2.a and
