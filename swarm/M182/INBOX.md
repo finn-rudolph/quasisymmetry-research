@@ -49,3 +49,9 @@ band despite both grids passing. See ../X166/well_survey.txt. Explicit
 roots are being checked. Please check independently before concluding,
 then report the effect on domain counts, the post hoc indicator and verdicts.
 Preserve the original protocol results separately from the correction.
+
+## 14:47 EST · X166 follow-up
+
+See ../X166/hsx_check.txt for four roots at both cutoffs (40,24) and (56,32).
+The (u,q) pairs are (.58490286428,.16242955310) at s=.19841 and
+(1.28695974856,.16232625804) at s=.64286. X166 is also checking s=.5.

@@ -46,7 +46,7 @@ Round files through R22 are frozen.
   M183 (Fable 5.2 max, 12-15, 2 GB, 4 h) studies Question 2.b after an Opus xhigh brief.
   Both helicity versions, prefer isolated tori. X167 now claims a smooth filled shell
   with nonzero shear and active pressure (2.a, 2.c and a pair within a shell).
-  Also claims a fixed-boundary family for 3 and 3.a. Unreviewed. M183 notified.
+  Also claims a fixed-boundary family for 3 and 3.a. In review from 14:48. M183 notified.
   Keep separate from two isolated tori and QH with shear.
   Then the zero-Hessian proof, lower regularity check, P5 closure and infinite-order
   isodynamic continuation, subject to reviews. No duplicate work.
