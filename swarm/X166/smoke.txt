@@ -1,0 +1,13 @@
+B2 base M=16 nphi=80 axis=1.25449612626 iota0=0.41984334863 edge flux/2pi=0.0011591561129
+x=1.2000000 launch=0.3634368 iota=0.4186898394 B00=0.906410378 E=4.36558e-06 rmsB=1.0446e-06 parity=2e-10 Jerr=1.1e-08 weightErr=1.9e-15 tail=0.000168 specErr=1.6e-07
+x=1.0000000 launch=0.3000000 iota=0.4190351131 B00=0.906687433 E=1.28895e-06 rmsB=2.4181e-07 parity=1.4e-11 Jerr=8.9e-10 weightErr=1e-15 tail=0.000886 specErr=4.4e-07
+x=0.5000000 launch=0.1465224 iota=0.4196383124 B00=0.907158218 E=4.38541e-07 rmsB=9.6166e-08 parity=2.1e-12 Jerr=1.3e-10 weightErr=4.4e-16 tail=0.00143 specErr=9e-07
+W15 base M=16 nphi=80 axis=1.25450549786 iota0=0.41984232142 edge flux/2pi=0.00030232994179
+x=1.2000000 launch=0.1808617 iota=0.4195337026 B00=0.907007325 E=3.19099e-07 rmsB=7.1125e-08 parity=1.4e-12 Jerr=9.5e-11 weightErr=2.2e-16 tail=0.00534 specErr=1.4e-06
+x=1.0000000 launch=0.1500000 iota=0.4196275349 B00=0.90708011 E=1.25401e-07 rmsB=1.8111e-08 parity=1.8e-12 Jerr=1.6e-10 weightErr=7.8e-16 tail=0.0253 specErr=3e-06
+x=0.5000000 launch=0.0741155 iota=0.4197884260 B00=0.907204107 E=4.82736e-08 rmsB=7.2526e-09 parity=2e-12 Jerr=2.3e-10 weightErr=2.2e-15 tail=0.0897 specErr=8.5e-06
+QW base M=16 nphi=80 axis=1.21771125602 iota0=1.25849729728 edge flux/2pi=6.9314303233e-05
+x=1.2000000 launch=0.1503270 iota=1.2584095104 B00=0.79696899 E=7.07502e-06 rmsB=1.2154e-06 parity=1.6e-14 Jerr=2.6e-12 weightErr=2.2e-16 tail=2.54e-06 specErr=7.6e-08
+x=1.0000000 launch=0.1250000 iota=1.2584350046 B00=0.796896198 E=3.18001e-06 rmsB=4.764e-07 parity=1.8e-14 Jerr=1.8e-12 weightErr=5.6e-16 tail=9.52e-06 specErr=1.4e-07
+x=0.5000000 launch=0.0621614 iota=1.2584811353 B00=0.7967721 E=1.51374e-06 rmsB=2.5217e-07 parity=1.8e-14 Jerr=3.7e-12 weightErr=1.3e-15 tail=2.37e-05 specErr=2.2e-07
+DONE 3 case(s) 3 radii each

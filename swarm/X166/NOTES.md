@@ -1,4 +1,4 @@
-STATUS 10:20 | now: pilot radial metrics | since last: core.md CLAIM first QS error by degree 4 in vacuum at nonzero phase speed, 5 in general outside circle exception | next: held-out QA/QH tests
+STATUS 10:44 | now: comparing radial sampling choices | since last: winding and current bounds, Gauss and Radau checks, 8-field pilot finds every sampled peak at an endpoint | next: design selection test
 
 # X166 · design review
 
@@ -23,3 +23,11 @@ Read [10:12 request](INBOX.md). Answer explicitly whether these results motivate
 Inbox unchanged. [core.md](core.md) has the finite-order deduction, including nonzero shear, a zero-speed case using X156 at physical degree three, and an explicit harmonic counterexample to a gap or a uniform onset order on the circular zero-transform QA exception. **CLAIM** pending referee. The two changes of hypothesis most worth checking are (i) X164 P5 gives the matched quadratic geometry allowing a replacement of the free j4 at P6 and (ii) the cubic of Tf suffices for both X156 moments. The conic correction, metric identities and Gauss constants pass [exact checks](check.txt) from [check.py](check.py) via the command in core.md. No unfinished run.
 
 Found [M13](../M13/result.md) spectra and harmonic source data from the precise QA and QH neighborhood. The reported powers mix reoptimization and changing size. Plan a numerical pilot on fixed fields with an explicit distinction between a true flux radius and a geometric launch coordinate. Check radial derivative or interpolation against evaluations held out of the diagnostic and report limitations. No claim of an error threshold or of confinement control.
+
+## 10:44
+
+Inbox unchanged. [diagnostics.md](diagnostics.md) derives the exact interpretation of the Landreman–Paul surface RMS, a three-point disk fit and scalar Gauss or right Radau tests, and an imposed-current-budget bound near resonance. [helicity.md](helicity.md) gives a finite-radius winding lower bound and a conditional leading bound depending only on axis, elongation cap and target. CLAIM with [exact identities](check.txt). The winding and pressure tests complement R22. Neither needs its high-order argument.
+
+[Pilot](pilot.md), completed [paired runs](pilot.txt) and [winding controls](winding.txt), float64 numerical CLAIM. Eight related vacuum fields, two resolutions, true section flux. The disk fit at three indicated Gauss nodes improves six inner profiles over a scalar quadratic. The worst sample peak estimate is low by 6.47%. Every tested peak is at an endpoint, so direct endpoint checks win on simplicity here. High modes of a tiny residual can dominate its derivative norm. Two small preliminary files retained to document this truncation issue after a routine cleanup command was denied. All jobs finished. No cluster request.
+
+Next compare design decisions in a small fixed-flux set of exact source-field mixtures. The radial RMS, peak and integrated spectrum ask different questions. A useful conclusion may be that direct sampling suffices. Then write result.md with the designer's decision first, precise literature citations, status of R21/R22, rankings and remaining limits. Review in particular the validity of the order transfer and the zero-speed moment inputs.

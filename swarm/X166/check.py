@@ -79,6 +79,24 @@ def sampling():
         print(f"Degree {d} Gram bound 1/tr(H^-1) = {1/Q.trace()}, inverse diagonal = {list(Q.diagonal())}")
     print("PASS 3-point normalized flux rule and positivity")
 
+    # Including the outer edge forces the right Radau rule when exact to degree 4.
+    s = sp.symbols("s")
+    t = [(4 - sp.sqrt(6))/10, (4 + sp.sqrt(6))/10, sp.Integer(1)]
+    w = [(16 - sp.sqrt(6))/36, (16 + sp.sqrt(6))/36, sp.Rational(1,9)]
+    for k in range(6):
+        diff = sum(a * x**k for x,a in zip(t,w)) - sp.Rational(1,k+1)
+        zero(diff - (sp.Rational(1,600) if k==5 else 0))
+    monic = s*s-sp.Rational(6,5)*s+sp.Rational(3,10)
+    for k in (1,2):
+        zero(sp.integrate(s**k * monic,(s,0,1)))
+    zero(sp.integrate(s*monic**2,(s,0,1))-sp.Rational(1,600))
+    cardinal = [sp.prod((s-y)/(x-y) for y in t if y!=x) for x in t]
+    even = sum(b*b/a for b,a in zip(cardinal,w))
+    odd = sum(s*b*b/(a*x) for b,a,x in zip(cardinal,w,t))
+    zero(sp.simplify(9-even-36*s*(1-s)*(5*s*s-5*s+2)))
+    zero(sp.simplify(9-odd-3*(1-s)*((10*s*s-7*s)**2+27*(s-sp.Rational(2,9))**2+sp.Rational(5,3))))
+    print("PASS right Radau excess 1/600, RMS factor sqrt(2), peak factor 3")
+
 
 def resonant_vacuum():
     # Explicit harmonic polynomial construction. Z-even initial data at Z=0.

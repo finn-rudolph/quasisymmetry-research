@@ -4,4 +4,5 @@ Degree 3 Gram bound 1/tr(H^-1) = 1/70, inverse diagonal = [4, 18, 12, 36]
 Degree 4 Gram bound 1/tr(H^-1) = 1/435, inverse diagonal = [9, 18, 192, 36, 180]
 Degree 5 Gram bound 1/tr(H^-1) = 1/1953, inverse diagonal = [9, 72, 192, 900, 180, 600]
 PASS 3-point normalized flux rule and positivity
+PASS right Radau excess 1/600, RMS factor sqrt(2), peak factor 3
 PASS harmonic and leading jets for k=3,...,12 (general argument in core.md)
