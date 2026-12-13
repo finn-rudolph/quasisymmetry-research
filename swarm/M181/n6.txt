@@ -1,0 +1,12 @@
+1a. orders: P-rows <= 1 + weight, C <= 5: OK (asserted)
+OK   1b. C5 = J s + H w
+OK   1b. C5 M1 = 0
+OK   1c. rows s, w, h, r of M1 vanish
+OK   1c. column h of M1 vanishes
+OK   1c. h entry of R1 = J I'
+OK   1c. M0[w, h] = 0
+1b. hence degree of D6 in D <= (5 + 5+6+7+8+9 - 8)/2 = 16
+[S] degree of D6 = 16; a16 = -1.628462e+06; det(top)/a16 = 1; closed form/a16 = 1; Krylov = -2.2524e+05, J = -1.7843, I' = 0.8000, det(fast) = 2.8385
+[I] degree of D6 = 16; a16 = -1.325103e+05; det(top)/a16 = 1; closed form/a16 = 1; Krylov = -1.1383e+04, J = 3.2552, I' = 0.4500, det(fast) = 2.4414
+[I3] degree of D6 = 16; a16 = -2.458894e+05; det(top)/a16 = 1; closed form/a16 = 1; Krylov = -1.6654e+04, J = 3.4545, I' = 0.4500, det(fast) = 2.7495
+all checks passed

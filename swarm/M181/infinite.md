@@ -71,15 +71,25 @@ $$
 $$
 So both columns are combinations of $H,TH,\dots,T^iH$ along the meridian. Expanding the determinant along them, **$\mathcal D(D)$ is exactly a bilinear expression in the tangential jets of $H$ of order at most 7, whose coefficients are the $6\times6$ minors of the six-column block.** This explains the vanishing on isodynamic jets and the order $2j$ of Proposition A.
 
-**Degree of $\mathcal D_6$ off isodynamic jets (exact at points, [d6_general.py](d6_general.py)).** Degree 16 against the formal bound 18 also on the Solov'ev equilibrium of poly_jets.py, with $\mathcal D_6(0)=\mathcal D_6(\pm i)=0$, and on the test reference J. (J is not an integrable frame, so Killing fields do not solve its rows and $\mathcal D_6(i)\ne0$ there.) I have no proof that the degree is at most 16 for every reference.
+**Lemma 6 (degree and top coefficient of $\mathcal D_6$; proved from X155's exact rows, checked exactly in [n6.py](n6.py)).** For every rotational reference, $\mathcal D_6$ has degree at most 16 in $D$, and
+$$
+ a^{(6)}_{16}=J^2\,I'\,\det(\mathrm{fast})\;\mathsf K ,
+$$
+where $\mathrm{fast}$ is the $4\times4$ block of determinant §2, $\det(\mathrm{fast})=(\beta J-A^2\chi^2B_0)/\rho^2$, and $\mathsf K$ is the Krylov determinant of the fast row, that is the **first factor of $a_{21}$** in determinant §3.
+
+*Proof.* Use $D=\lambda^2$ and the column weights $(0,1,1,2,3,5,1,3)$. Every $P$-row has order at most one plus its weight and the constraint row has order at most 5 (asserted in check_rows.py and again in n6.py). Its part of order 5 is $\mathsf C^5=Js+Hw$, and $\mathsf C^5M_1=0$ because the rows $s,w$ of the principal matrix $M_1$ vanish. So $\mathsf C_1=T\mathsf C_0+\mathsf C_0M$ has order at most 5 and $\mathsf C_i$ has order at most $4+i$ for $i\ge1$. The six columns have total weight 8. Hence the degree in $\lambda$ of $\mathcal D_6$ is at most $5+(5+6+7+8+9)-8=32$.
+
+The coefficient of $\lambda^{32}$ is the determinant of the top parts: $\mathsf C^5$, $\mathsf R_1=T\mathsf C^5+\mathsf C^5M_0+\mathsf C^4M_1$, and $\mathsf R_1M_1^k$, $k=1,\dots,4$, on the six columns. The column $h$ of $M_1$ vanishes, so only $\mathsf R_1$ has an entry there, and it is $J\,I'$. The row $\mathsf C^5$ has the single entry $J$ in the column $s$. What remains is $\det\big(\mathsf L\,\mathrm{fast}^k\big)_{k=1..4}=\det(\mathrm{fast})\,\mathsf K$ with $\mathsf L$ the fast part of $\mathsf R_1$, which is the row of determinant §3. $\square$
+
+n6.py confirms the symbolic statements, and at three base points (Solov'ev, two isodynamic) the top coefficient found by interpolation equals both $\det(\text{top parts})$ and the closed form, with ratio exactly 1. [d6_general.py](d6_general.py) finds degree 16 also on the test reference J and with a flux factor $\lambda(\psi)$, $\lambda'\ne0$ (block L: $\mathcal D\equiv0$ again, $\mathcal D_6$ unchanged).
+
+**Consequence: (N6) holds.** By determinant §3 the first factor is nonzero where $\beta\ne0$ and $(m,\widehat S)\ne(0,0)$. On an isodynamic join $\widehat S=-2t(1+\eta)$ (proof.md §3), $\det(\mathrm{fast})=\beta J/\rho^2$ and $J=(1+\eta)\beta$. So on the join $a^{(6)}_{16}$ is analytic and nonzero wherever $\beta\ne0$ and $t=T\log\rho\ne0$. For $j\ge2$, $\beta\ne0$ on the whole join. Hence:
+
+> **(N6)** On a collar of the join $\mathcal D_6$ has degree at most 16 in $D$, and on the join its coefficient $a^{(6)}_{16}$ has finite order at every point.
 
 ### Proposition C: a departure from the rotation is beyond all orders in the strength variation
 
-**Hypothesis (N6).** On a collar of the join $\mathcal D_6$ has degree at most 16 in $D$, and its coefficient $a^{(6)}_{16}$ is not identically zero on the join. On the join $a^{(6)}_{16}$ is analytic, so under (N6) it has finite order at every point.
-
-Evidence for (N6), all exact and all at single points: degree 16 on every reference tried, isodynamic or not; $a^{(6)}_{16}\ne0$ at two points of the isodynamic family with $\lambda\equiv1$; and for a flux factor with $\lambda'\ne0$ (block L of d6_general.py) $\mathcal D\equiv0$ again and $\mathcal D_6$ has the same coefficients as for $\lambda\equiv1$, so the factor $\lambda(\psi)$ of §2 does not matter there. Since $a^{(6)}_{16}$ is an analytic function of the point and of the three parameters of the family, it is nonzero on a dense open set of meridians. Not proved: the degree bound for every reference, and $a^{(6)}_{16}\not\equiv0$ on *every* closed meridian of §1.
-
-**Proposition C (CLAIM, conditional on (N6); internally checked as far as written).** Let the line be common and $A(\psi_0)\ne0$; $j$ is arbitrary. Put $\mathfrak h_\epsilon=\sup_{D_\epsilon}|H|$, where $H=\rho\,T|B_*|^2/(2b^2)$ measures the variation of the strength of the rotational reference along its tori. Then for every $N$ there is $C_N$ with
+**Proposition C (CLAIM, internally checked).** Let the line be common and $A(\psi_0)\ne0$; $j$ is arbitrary. Put $\mathfrak h_\epsilon=\sup_{D_\epsilon}|H|$, where $H=\rho\,T|B_*|^2/(2b^2)$ measures the variation of the strength of the rotational reference along its tori. Then for every $N$ there is $C_N$ with
 $$
  \sup_{D_\epsilon}|K-R|\le C_N\,\mathfrak h_\epsilon^{\,N}\qquad\text{for all small }\epsilon .
 $$
@@ -107,7 +117,7 @@ By Proposition C a counterexample to (R) at $j=\infty$ must have $F_\epsilon\le 
 
 > **(RFT), relative finite type.** There are integers $J,M$ and $n_0$ such that for all small $\epsilon$, every point $x$ of the meridian $\xi=\epsilon$ and every $|n|\ge n_0$, some tangential derivative $T^kp_n(x)$, $k\le J$, of $p_n=(in)^{-21}\mathcal D(in)$ has modulus at least $\mathfrak h_\epsilon^M$.
 
-*(N6) and (RFT) give $K=R$ (CLAIM, same status as Proposition C).* Suppose not, and let $\epsilon$ be such that $F_\epsilon$ is attained on the meridian $\xi=\epsilon$. Steps of length $d_*=F^\delta\le\mathfrak h_\epsilon^{N\delta}$ along the meridian from a maximum point reach a point with $|p_n|\ge c\,\mathfrak h_\epsilon^Md_*^J\ge cF^{M/N+\delta J}$. There $|f_n|\le C|n|^{-2}F^{2-\tau-M/N-\delta J}$, and moving back costs $F^{1-\tau+\delta}$. Both exponents exceed one for small $\delta$, $\tau<\delta$ and large $N$. With the zero mode and Proposition B this contradicts the choice of the point.
+*(RFT) gives $K=R$ (CLAIM, same status as Proposition C).* Suppose not, and let $\epsilon$ be such that $F_\epsilon$ is attained on the meridian $\xi=\epsilon$. Steps of length $d_*=F^\delta\le\mathfrak h_\epsilon^{N\delta}$ along the meridian from a maximum point reach a point with $|p_n|\ge c\,\mathfrak h_\epsilon^Md_*^J\ge cF^{M/N+\delta J}$. There $|f_n|\le C|n|^{-2}F^{2-\tau-M/N-\delta J}$, and moving back costs $F^{1-\tau+\delta}$. Both exponents exceed one for small $\delta$, $\tau<\delta$ and large $N$. With the zero mode and Proposition B this contradicts the choice of the point.
 
 What is known about (RFT):
 
@@ -129,7 +139,7 @@ It applies to $\mathcal G=\dot F_*+\mu F_*^2$ on every meridian near the join on
 
 Proposition B needs no finite type because it never uses a derivative at a point: the constants of the transported pair $(u,s_0)$ are fixed by one row at the maximum and at the minimum of $H$. The high modes have the same structure one level up. In the scaled variables of determinant §2 ($D=\lambda^2$, weights $0,1,1,2,3,5,1,3$) everything below is bounded uniformly in $n$.
 
-1. *Slaving.* Under (N6), for $|n|\ge n_0$ the six fields are given pointwise by $(w,r)$: $Z^{(6)}=-\big(\mathsf C^{(6)}\big)^{-1}\big((\mathsf C)_ww+(\mathsf C)_rr\big)+\mathcal E$, with coefficients linear in the jets of $H$.
+1. *Slaving.* By (N6), for $|n|\ge n_0$ and away from the zeros of $a^{(6)}_{16}$, the six fields are given pointwise by $(w,r)$: $Z^{(6)}=-\big(\mathsf C^{(6)}\big)^{-1}\big((\mathsf C)_ww+(\mathsf C)_rr\big)+\mathcal E$, with coefficients linear in the jets of $H$.
 2. *Transport.* $Pw=p_uw+DI'r+\dots$, $Pr=-AmDh$: the pair $(w,r)$ is transported along the meridian at bounded rate, up to a coupling $O(\mathfrak h^{1-\tau})$. So each mode on each meridian is described by two constants $(w_0,r_0)$: to leading order $r=r_0$, $w=b^2(w_0+r_0\tau)$, $\tau=\int b^{-2}dI$.
 3. *Two more relations.* The rows $\mathsf C_6,\mathsf C_7$ give two further linear relations at every point. To leading order in $n$ the first is $(\mathcal Gb^2)^{\textstyle\cdot}\,w/b^2+2\mathcal G\,r=0$ (from (20) of determinant §4 with the output set to zero). At the maximum and the minimum of $\mathcal Gb^2$ it reads $2\mathcal G\,r_0=0$; at the maximum of $|(\mathcal Gb^2)^{\textstyle\cdot}|$ it then gives $w_0$. Both divisions are by $\sup|\mathcal G|$ up to a constant, because $\mathcal G$ changes sign. No profile on a closed meridian is unobservable, with no condition of finite type. (The profiles that are unobservable at a point, $\mathcal G=Cb^{-2}(w_0+r_0\tau)^{-2}$, are those of Proposition A; they have a fixed sign.)
 4. *Affordable losses.* By Proposition C, $F\le C_N\mathfrak h^N$, so a loss of any fixed power of $\mathfrak h$ is affordable. The modes $|n|>F^{-\sigma}$ are negligible by smoothness, so a loss of any fixed power of $n$ is affordable too.
@@ -138,7 +148,7 @@ Steps 1–4 would give all modes with $|n|\ge\mathfrak h^{-\sigma}$, for any fix
 
 > **(RS)** $\sup_\ell|T^kH(\xi,\ell)|\le C\sup_\ell|H(\xi,\ell)|$ for $k\le7$ and all small $\xi>0$.
 
-So the expected statement is: **(N6) and (RS) give $K=R$ at $j=\infty$** (heuristic; steps 2 and 3 are not written with estimates, and the crossing of the zeros of $a^{(6)}_{16}$ in step 2 is not treated). (RS) holds when $H=\Delta(\xi)(\chi(\ell)+o(1))$ in $C^7$. It can fail on a meridian where the profile has a tangential scale $n^{-1/2}$, the scale of the fast exponents $\sqrt n\,(\beta J/\rho^2)^{1/4}\{\pm1,\pm i\}$ of the $P$-system. A counterexample to (R) at $j=\infty$, if there is one, has to live there: a mode $n$ in the band, on tori whose strength profile oscillates at the scale $n^{-1/2}$, with $K-R$ smaller than every power of that profile.
+So the expected statement is: **(RS) gives $K=R$ at $j=\infty$** (heuristic; steps 2 and 3 are not written with estimates, and the crossing of the zeros of $a^{(6)}_{16}$ in step 2 is not treated). (RS) holds when $H=\Delta(\xi)(\chi(\ell)+o(1))$ in $C^7$. It can fail on a meridian where the profile has a tangential scale $n^{-1/2}$, the scale of the fast exponents $\sqrt n\,(\beta J/\rho^2)^{1/4}\{\pm1,\pm i\}$ of the $P$-system. A counterexample to (R) at $j=\infty$, if there is one, has to live there: a mode $n$ in the band, on tori whose strength profile oscillates at the scale $n^{-1/2}$, with $K-R$ smaller than every power of that profile.
 
 Two things do not help in the band. The transverse rows: on the fast variables $X$ acts like $(c/\beta)P^2$, a heat operator whose sign is opposite on the two pairs of fast exponents, so neither direction in $\xi$ is stable and the Gronwall factor of Proposition B is real. And resonance: where $n$ times the rotation number of the meridian is not close to an integer, periodicity alone kills $(w_0,r_0)$, but the excluded windows have a width that is a power of $\mathfrak h$, while a point can be moved only by $F^\delta\le\mathfrak h^{N\delta}$.
 

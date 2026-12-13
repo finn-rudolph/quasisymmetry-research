@@ -2,7 +2,7 @@
 
 **Main result (CLAIM, internally checked): at an isodynamic torus of finite transverse order the rotation continues, for zero and for nonzero pairing.** This answers [19da6db2](../../knowledge/graph/19da6db2.md) with yes. It needs a referee before it changes the graph. Proof: [proof.md](proof.md).
 
-**At infinite order** (L) is open. (R) is reduced to the high azimuthal modes: every fixed mode is controlled for every order (Proposition B), and a departure from the rotation must be beyond all orders in the variation of the strength (Proposition C, conditional). Details: [infinite.md](infinite.md).
+**At infinite order** (L) is open. (R) is reduced to the high azimuthal modes: every fixed mode is controlled for every order (Proposition B), and a departure from the rotation must be beyond all orders in the variation of the strength along the tori (Proposition C). Both are CLAIMs, internally checked. Details: [infinite.md](infinite.md).
 
 ## Results
 
@@ -17,30 +17,29 @@
 | X155's determinant $\mathcal D(n)$ on exact jets: degree 21 and the Killing kernel on a Solov'ev equilibrium; $a_{21}$ of order $2j$ on a test reference of order $j=1,2$. | exact (rational arithmetic), independent of the leading-term analysis | [poly_jets.py](poly_jets.py), [poly_jets.txt](poly_jets.txt) |
 | On isodynamic jets $\mathcal D(n)\equiv0$: rank 6, kernel the $(w,r)$ plane. Also with a flux factor $\lambda(\psi)$, $\lambda'\ne0$. | exact at three points of the isodynamic family, at one of them also with the flux factor | poly_jets.txt, [d6_general.txt](d6_general.txt) |
 | The columns of $w$ and $r$ in the rows $\mathsf C_i$ are $(T+p_u)^iH$ and a combination of $H,\dots,T^{i-1}H$, for every reference. So $\mathcal D$ is bilinear in the tangential jets of $H=\rho\,T\lvert B_*\rvert^2/(2b^2)$. | exact (symbolic) for the entries of the recursion; the bilinear statement follows by expansion along two columns | [wr_columns.py](wr_columns.py), [wr_columns.txt](wr_columns.txt) |
-| The six-variable determinant $\mathcal D_6$ has degree 16 (formal bound 18) on every reference tried: isodynamic, isodynamic with flux factor, Solov'ev, test reference. Top coefficient nonzero at each point. | exact at single points; no proof of the degree bound | [d6_general.py](d6_general.py), d6_general.txt |
-| **Proposition C.** $j$ arbitrary, common line, $A(0)\ne0$, and hypothesis (N6) on $\mathcal D_6$: $\sup_{D_\epsilon}\lvert K-R\rvert\le C_N(\sup_{D_\epsilon}\lvert H\rvert)^N$ for every $N$. | CLAIM, conditional on (N6); (N6) has only the pointwise evidence of the row above | [infinite.md §4](infinite.md) |
-| (N6) and relative finite type (RFT) of the reference give (R) at $j=\infty$. | CLAIM, conditional; (RFT) is not known | infinite.md §4 |
+| **Lemma 6.** For every reference $\mathcal D_6$ (rows $\mathsf C_0..\mathsf C_5$ on $y,d,u,e,s,h$) has degree at most 16 and top coefficient $J^2I'\det(\mathrm{fast})\,\mathsf K$, $\mathsf K$ the first factor of X155's $a_{21}$. So it has finite order at every point of an isodynamic join. | proved from X155's exact rows (weights, $\mathsf C^5M_1=0$); formula exact at three points, ratio 1 ([n6.py](n6.py)); degree 16 also on two more references ([d6_general.py](d6_general.py)) | [n6.txt](n6.txt), [d6_general.txt](d6_general.txt), [infinite.md §4](infinite.md) |
+| **Proposition C.** $j$ arbitrary, common line, $A(0)\ne0$: $\sup_{D_\epsilon}\lvert K-R\rvert\le C_N(\sup_{D_\epsilon}\lvert H\rvert)^N$ for every $N$. In particular $K=R$ where the rotational reference is isodynamic. | CLAIM, internally checked (uses Lemma 6, Proposition B and X155 continuation §4) | infinite.md §4 |
+| Relative finite type (RFT) of the reference gives (R) at $j=\infty$. | CLAIM, conditional; (RFT) is not known | infinite.md §4 |
 | **Lemma 5.** A periodic $\mathcal G$ that is not of one sign has $\sup\lvert3\dot{\mathcal G}^2-2\mathcal G\ddot{\mathcal G}-q\mathcal G^2\rvert\ge c_0\sup\lvert\mathcal G\rvert^2$. So the second factor of $a_{21}$ has a good point on every meridian, without finite type. | proved (elementary) | infinite.md §4 |
-| (N6) and a regular tangential profile (RS) should give (R) at $j=\infty$; the open band is $n_0\le\lvert n\rvert\le\mathfrak h^{-\sigma}$. | heuristic | infinite.md §4 |
+| A regular tangential profile (RS) should give (R) at $j=\infty$; without it the modes $n_0\le\lvert n\rvert\le\mathfrak h^{-\sigma}$ are open. | heuristic | infinite.md §4 |
 | Isodynamic fields: $B\mapsto\lambda(\psi)B$ maps equilibria to equilibria. The brief's free profile is this symmetry. | exact (elementary; [defect.py](defect.py) part 3 for the profile ODEs) | [infinite.md §1](infinite.md) |
 | Local axisymmetric isodynamic shells exist once one meridian closes. | CLAIM (Cauchy–Kovalevskaya; the closed meridian is numerical, from the brief's script) | infinite.md §1 |
 | A rotational side isodynamic to all orders at $T_0$ exists. Its strength varies on every inner torus. | existence CLAIM (Nirenberg–Nishida, scale not written); variation heuristic (leading response exact, [defect.py](defect.py), remainder not estimated) | infinite.md §3 |
 
-Checks run with `swarm/sw run M181 swarm/M181/<script>.py`. Each script exits 3 if a check fails; all seven ended with status 0 and their `.txt` outputs are committed.
+Checks run with `swarm/sw run M181 swarm/M181/<script>.py`. Each script exits 3 if a check fails; all eight (`second_factor`, `rows`, `slope`, `defect`, `poly_jets`, `wr_columns`, `d6_general`, `n6`) ended with status 0 and their `.txt` outputs are committed.
 
 ## What this says about the structure (heuristic unless marked)
 
 * The obstruction to S6's Carleman estimate and the quantity that drives X155's polynomial are the same function, the slope $F_*$ of $\mathcal H$ against the flux surfaces (Lemma 1, exact). The estimate needs it nonzero. The polynomial needs only a finite order of vanishing, because flatness of $K-R$ pays any fixed power of the distance to the torus.
 * The slope cannot degenerate at leading order on a closed meridian (Lemma 2). This is one line of periodicity, and it replaces the case analysis of X155 geometry §3.
 * A fixed mode needs no order at all. On each meridian $u$ and $h$ are slaved to $(y,d,e,Pe)$ by one row taken at the maximum and at the minimum of $H$, and these four fields solve a closed linear system across the tori (Proposition B). Resonance of the join plays no role.
-* X155's polynomial is exactly bilinear in the tangential jets of $H$. This is why it vanishes on isodynamic jets and has order $2j$ at finite order.
+* X155's polynomial is exactly bilinear in the tangential jets of $H$. This is why it vanishes on isodynamic jets and has order $2j$ at finite order. Its first factor is the top coefficient of the six-variable determinant (Lemma 6, exact), which does not see $H$; the second factor carries the two unobserved fields $w,r$.
 * With X162's theorem: isolated isodynamic tori of finite order do not stop a rotation. A non-rotational continuation must start at a torus whose jets are those of $\lambda(\psi)\times$ a unit-strength Palumbo field, at accumulating isodynamic tori, or on an isodynamic interval.
 
 ## What failed or was not done
 
 * **(L) at $j=\infty$:** no method. Every combination of the joint Boozer angle fields satisfies the angular identities to infinite order on $T_0$.
 * **(R) at $j=\infty$:** not proved. Shown to fail for the high modes: the Carleman transversality (flat); X155's polynomial, since $\mathcal D(n)\equiv0$ on isodynamic jets (exact); summing Proposition B over $n$ (its transverse Gronwall factor is $\exp(Cn^a\xi)$ and is real: the transverse rows act on the fast variables like a heat operator with both signs). My hope to use the top even coefficient $a_{20}$ is refuted by the same computation.
-* Proposition C is conditional on (N6): the degree bound 16 for $\mathcal D_6$ on every reference and $a^{(6)}_{16}\not\equiv0$ on every closed isodynamic meridian. Both are checked at points only.
 * The reduction of the high modes in infinite.md §4 (slaving, transport of $(w,r)$, two more relations at the extrema of $\mathcal Gb^2$) is a sketch without estimates. The band $n_0\le|n|\le\mathfrak h^{-\sigma}$ is open even in the sketch, unless the profile is regular (RS).
 * Proposition B is for $A(0)\ne0$ only; at $A(0)=0$ X155's own fixed-mode argument is used.
 * An earlier version of Proposition B (commit `525f449`, a bootstrap in powers of $\xi$ with an interpolation inequality) needed $j<\infty$. It is replaced, not repaired; I did not find an error in it.

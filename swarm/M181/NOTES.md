@@ -1,4 +1,4 @@
-STATUS 12:32 | now: last read of proof.md and infinite.md for consistency | since last: infinite.md §4 complete (Proposition C, (RFT), Lemma 5, heuristic reduction of the high modes); d6_general.py block L (flux factor, exact); result.md rewritten | next: final sync and return
+STATUS 12:34 | now: last read of proof.md and infinite.md for consistency | since last: Lemma 6 (degree and top coefficient of D6, exact check n6.py), so Proposition C is unconditional; infinite.md §4 complete; result.md rewritten | next: final sync and return
 
 # M181 notes
 
@@ -24,10 +24,11 @@ Started 11:09. Deadline 15:09.
   * Isodynamic shells are `lambda(psi) B_1` (scaling symmetry, exact); local shells exist by
     Cauchy-Kovalevskaya from one closed meridian (CLAIM); a rotational side isodynamic to all orders at T_0 with
     varying strength inside exists (CLAIM / heuristic); `defect.py` exact identities.
-  * (R): fixed modes done (Proposition B). High modes open. Proposition C (conditional on (N6)):
-    `sup |K-R| <= C_N (sup |H|)^N`. Lemma 5 (proved): a good point for the second factor on every meridian.
-    Heuristic reduction: (N6) + regular profile (RS) should give K = R; the open band is
-    `n_0 <= |n| <= h^(-sigma)`.
+  * (R): fixed modes done (Proposition B). High modes open. Lemma 6 (12:30): `deg D6 <= 16` by weights and
+    `a16 = J^2 I' det(fast) K`, `K` = X155's first factor; exact at three points (`n6.py`, ratio 1). So
+    Proposition C is unconditional: `sup |K-R| <= C_N (sup |H|)^N`. Lemma 5 (proved): a good point for the
+    second factor on every meridian. Heuristic reduction: a regular profile (RS) should give K = R; the open
+    band is `n_0 <= |n| <= h^(-sigma)`.
   * (L): open, no method.
 
 ## Exact computations
@@ -62,10 +63,7 @@ Started 11:09. Deadline 15:09.
 
 ## Next steps
 
-* Referee for proof.md §4 (new, second version) and §3.
-* (N6): prove `deg D6 <= 16` by the weight argument of X155 determinant §2 restricted to six columns, and
-  `a16 != 0` on the join by a leading-symbol computation (the fast block is invertible; the slow pair (s, h)
-  is observed through `J s`).
+* Referee for proof.md §4 (new, second version) and §3, and for Lemma 6 and Proposition C of infinite.md §4.
 * j = infinity, high modes: write steps 1-3 of infinite.md §4 with estimates for `|n| >= h^(-sigma)`; then the
   band `n_0 <= |n| <= h^(-sigma)`. There the question is a linear one on the join alone: for which n does the
   exact relation of step 3 (a linear differential operator in `H` of order at most 7, coefficients from the
