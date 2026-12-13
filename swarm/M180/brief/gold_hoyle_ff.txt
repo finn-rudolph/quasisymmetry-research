@@ -1,0 +1,5 @@
+b(a) = I*(beta**2*r**3*Derivative(a(r), r) - beta**2*r**2*a(r) + r*Derivative(a(r), r) + a(r))/(m*(beta**2*r**2 + 1)**2)
+radial row after elimination = 4*I*beta**3*r**2*a(r)/(m*(beta**2*r**2 + 1))
+lambda_0' = -4*beta**3*r/(beta**2*r**2 + 1)**2
+derivatives of a left in the radial row: []
+CONFIRMED: radial row is (nonzero factor) * a, so a = b = c = 0

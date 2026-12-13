@@ -19,10 +19,12 @@ Round files through R22 are frozen.
 - X166 (Astra persistent, cores 4-7, 3 GB, 5 h) assesses relevance to stellarator
   design and possible research directions, including new optimization metrics (user request in INBOX).
   A finding of no direct practical implications is welcome.
-- The user authorized M180 (interior QS shell with current, cores 8-11) and M181 (an
-  isodynamic torus, cores 12-15) on Fable 5.2 xhigh, 2 GB and 4 h each. Opus xhigh
-  brief writers started 10:24. See swarm/.state/brief_M180.jsonl and brief_M181.jsonl.
-  Check each recommendation before launch. Use the exact model in the lane row.
+- M180 (Fable 5.2 xhigh, cores 8-11, 2 GB, 4 h) tackles Question 2.a with current.
+  Its Opus xhigh writer recommended analytic B first. The full smooth question remains in scope.
+- M181 (isodynamic torus, cores 12-15) authorized for Fable 5.2 xhigh, 2 GB, 4 h.
+  Opus xhigh writer started 10:24. Check swarm/.state/brief_M181.jsonl before launch.
+- These two Fable launches use the explicit claude-fable-5-2 pin and fresh Astra xhigh referees.
+  Sandbox Python fallback installed in swarm/.state/claude-python. See HOWTO.
 - Keep proposals in rounds/R23/LANES.md. The two remaining R22 proposals are on hold.
   The comparator remains on the watch list.
 

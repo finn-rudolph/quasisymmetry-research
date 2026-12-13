@@ -1,0 +1,5 @@
+1. C=0: T simplified = 0
+   N components (x,z) simplified: 0 0
+2. full ABC (2,3,5): T(pi/3,pi/4,pi/6) = -12197025*sqrt(3)/8 - 842325*sqrt(6)/16 = -2769687.5281228382271
+3. dT/deps at eps=0, same point = -11835*sqrt(6)/4 = -7247.4277764597281980
+ALL CHECKS PASSED

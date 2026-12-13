@@ -1,0 +1,25 @@
+== general uniform-twist MHS (pressure from radial balance)
+  force . B0           : (beta**2*r**2*Derivative(Bz(r), r) + 2*beta**2*r*Bz(r) + Derivative(Bz(r), r))*Bz(r)*a(r)
+  force . (0,Bz,-Bt)   : -I*(beta**3*m*r**3*Bz(r)*b(r) + beta**2*m*r**2*Bz(r)*c(r) + beta**2*m*r**2*q(r) + beta*m*r*Bz(r)*b(r) + 2*I*beta*r*Bz(r)*a(r) + m*Bz(r)*c(r) + m*q(r))*Bz(r)/r
+  radial force         : -beta*r*Bz(r)*Derivative(b(r), r) - beta*r*b(r)*Derivative(Bz(r), r) - 3*beta*Bz(r)*b(r) - Bz(r)*Derivative(c(r), r) - c(r)*Derivative(Bz(r), r) - Derivative(q(r), r)
+  divergence           : -I*(beta*m*r*c(r) - m*b(r) + I*r*Derivative(a(r), r) + I*a(r))/r
+  c from divergence    : [(m*b(r) - I*r*Derivative(a(r), r) - I*a(r))/(beta*m*r)]
+  with a = 0           : [0, -I*m*(beta**2*r**2 + 1)*(beta**2*r**2*Bz(r)*b(r) + beta*r*q(r) + Bz(r)*b(r))*Bz(r)/(beta*r**2), -(beta**2*r**3*Bz(r)*Derivative(b(r), r) + beta**2*r**3*b(r)*Derivative(Bz(r), r) + 3*beta**2*r**2*Bz(r)*b(r) + beta*r**2*Derivative(q(r), r) + r*Bz(r)*Derivative(b(r), r) + r*b(r)*Derivative(Bz(r), r) - Bz(r)*b(r))/(beta*r**2)]
+  b*Bz - c*Bt at a = 0 : 0
+== Gold-Hoyle force-free, p0 = 0
+  force . B0           : 0
+  force . (0,Bz,-Bt)   : -I*(beta**4*m*r**4*q(r) + beta**3*m*r**3*b(r) + beta**2*m*r**2*c(r) + 2*beta**2*m*r**2*q(r) + beta*m*r*b(r) + 2*I*beta*r*a(r) + m*c(r) + m*q(r))/(r*(beta**2*r**2 + 1)**2)
+  radial force         : -(beta**4*r**4*Derivative(q(r), r) + beta**3*r**3*Derivative(b(r), r) + beta**3*r**2*b(r) + beta**2*r**2*Derivative(c(r), r) + 2*beta**2*r**2*Derivative(q(r), r) - 2*beta**2*r*c(r) + beta*r*Derivative(b(r), r) + 3*beta*b(r) + Derivative(c(r), r) + Derivative(q(r), r))/(beta**2*r**2 + 1)**2
+  divergence           : -I*(beta*m*r*c(r) - m*b(r) + I*r*Derivative(a(r), r) + I*a(r))/r
+  c from divergence    : [(m*b(r) - I*r*Derivative(a(r), r) - I*a(r))/(beta*m*r)]
+  with a = 0           : [0, -I*m*(beta*r*q(r) + b(r))/(beta*r**2), -(beta**3*r**4*Derivative(q(r), r) + beta**2*r**3*Derivative(b(r), r) + beta**2*r**2*b(r) + beta*r**2*Derivative(q(r), r) + r*Derivative(b(r), r) - b(r))/(beta*r**2*(beta**2*r**2 + 1))]
+  b*Bz - c*Bt at a = 0 : 0
+== general case, elimination
+  force . B0           : (beta**2*r**2*Derivative(Bz(r), r) + 2*beta**2*r*Bz(r) + Derivative(Bz(r), r))*Bz(r)*a(r)
+  force . (0,Bz,-Bt)   : -I*(beta**3*m*r**3*Bz(r)*b(r) + beta**2*m*r**2*Bz(r)*c(r) + beta**2*m*r**2*q(r) + beta*m*r*Bz(r)*b(r) + 2*I*beta*r*Bz(r)*a(r) + m*Bz(r)*c(r) + m*q(r))*Bz(r)/r
+  radial force         : -beta*r*Bz(r)*Derivative(b(r), r) - beta*r*b(r)*Derivative(Bz(r), r) - 3*beta*Bz(r)*b(r) - Bz(r)*Derivative(c(r), r) - c(r)*Derivative(Bz(r), r) - Derivative(q(r), r)
+  divergence           : -I*(beta*m*r*c(r) - m*b(r) + I*r*Derivative(a(r), r) + I*a(r))/r
+  elimination: q = -(beta**2*r**2 + 1)*Bz(r)*b(r)/(beta*r)
+  radial row at a = 0 after eliminating c, q: -2*beta*Bz(r)*b(r)
+  (p0 + |B0|^2/2)' = -beta**2*r*Bz(r)**2
+CONFIRMED: force.B0 = -p0' a, and at a = 0 the radial row is (nonzero) * b

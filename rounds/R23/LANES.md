@@ -1,4 +1,4 @@
-Last updated 2026-12-13 10:25 by the orchestrator
+Last updated 2026-12-13 10:56 by the orchestrator
 
 # Round 23: lanes
 
@@ -17,14 +17,16 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ### In preparation with Opus xhigh brief writers
 
-- **M180 · An interior QS shell with current.** [Question 2.a](../../OPEN_QUESTIONS.md#L37).
-  [X164](../../swarm/X164/REVIEW.md#open-questions-and-next-steps) suggests starting
-  with nonvacuum force-free shells. Can one force a rotational subinterval on a
-  transverse rational band without QS at the core? Check the precise continuation
-  hypotheses of [X155](../../swarm/X155/REVIEW.md).
 - **M181 · An isodynamic torus.** [X162](../../swarm/X162/REVIEW.md#open-questions)
   asks whether a rotation can continue through one constant-strength torus separating
   two angular regions. Compare finite and infinite orders of Fourier vanishing.
+
+### Follow-ups from R23
+
+- **Can a smooth equilibrium lose rotational symmetry outside a rotational shell?**
+  [M180’s brief writer](../../swarm/M180/BRIEF_NOTES.md#for-the-orchestrator-outside-this-lane)
+  suggests testing a perturbation flat at a shearless rational torus with pressure,
+  including the coupling of modes in toroidal geometry. Reassess after M180.
 
 ### From R22, held for consideration
 
@@ -35,6 +37,7 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 - **Level four with transport.** [X164](../../swarm/X164/REVIEW.md#open-questions-and-next-steps)
   asks about a real germ with degree-one transport and a spatially closed
   quadratic example at zero pressure. These are questions about finite tests.
+  [X165’s construction](../../swarm/X165/helix.md) awaits review before deciding on this proposal.
 
 ## Lanes
 
@@ -47,3 +50,4 @@ this table: the ID in the first column, the State in the last, starting with END
 |---|---|---|---|---|
 | X165 | Simpler arguments and general principles for X161 | repository, Astra xhigh, 0-3, 2 GB, cluster | 2026-12-13 10:08, 4 h | RUNNING. [Brief](../../swarm/X165/BRIEF.md) Rank simplifications and explain how to test them. |
 | X166 | What follows for stellarator design? | repository, Astra persistent, 4-7, 3 GB, cluster | 2026-12-13 10:08, 5 h | RUNNING. [Brief](../../swarm/X166/BRIEF.md) Assess practical implications and identify testable research directions if warranted. |
+| M180 | Question 2.a on an interior QS shell with current | repository, Fable 5.2 xhigh, 8-11, 2 GB, cluster | 2026-12-13 10:56, 4 h | RUNNING. [Brief](../../swarm/M180/BRIEF.md) Start with analytic fields and distinguish shell rigidity from extension. |
