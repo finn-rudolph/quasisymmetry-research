@@ -1,0 +1,18 @@
+referee's sample: rho0=3/4, psi=1 rho^2/2+Z, A=1, p'=0, gamma=1
+   constraint degrees in D on (y,d,u,e,s0,h,sigma,Xsigma,X^2sigma): [2, 2, 1, 1, 1, 1, 2, 0, 0]
+   constraint top V part (Q/c) X^2sigma + (Q/c) g_c D^2 sigma: True; (6) reproduced: True
+   degree six-column 16, degree nine-column 37
+   a37 / [2 a16 (Q/c)^3 C^18 W_c] = 1
+   X155 unsimplified fast row == (18): True | a16(reduced) / [J^2 I' det(L_red M_f^i)_{i=1..4}] = 1 | H at the point = -128/125
+second sample: rho0=3/8, psi=2 rho^2/2+Z, A=2/3, p'=1/2, gamma=-3/5
+   constraint degrees in D on (y,d,u,e,s0,h,sigma,Xsigma,X^2sigma): [2, 2, 1, 1, 1, 1, 2, 0, 0]
+   constraint top V part (Q/c) X^2sigma + (Q/c) g_c D^2 sigma: True; (6) reproduced: True
+   degree six-column 16, degree nine-column 37
+   a37 / [2 a16 (Q/c)^3 C^18 W_c] = 1
+   X155 unsimplified fast row == (18): True | a16(reduced) / [J^2 I' det(L_red M_f^i)_{i=1..4}] = 1 | H at the point = -832/1125
+third sample: rho0=5/12, psi=1 rho^2/2+Z, A=-7/4, p'=-1/3, gamma=5/2
+   constraint degrees in D on (y,d,u,e,s0,h,sigma,Xsigma,X^2sigma): [2, 2, 1, 1, 1, 1, 2, 0, 0]
+   constraint top V part (Q/c) X^2sigma + (Q/c) g_c D^2 sigma: True; (6) reproduced: True
+   degree six-column 16, degree nine-column 37
+   a37 / [2 a16 (Q/c)^3 C^18 W_c] = 1
+   X155 unsimplified fast row == (18): True | a16(reduced) / [J^2 I' det(L_red M_f^i)_{i=1..4}] = 1 | H at the point = -540/169

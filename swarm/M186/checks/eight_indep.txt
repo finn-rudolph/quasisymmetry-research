@@ -1,0 +1,12 @@
+sample 1: rho0=3/4, psi=1 rho^2/2+Z, A=1
+   degree eight-column 0 | degree six-column (full) 16 | a16(full)/[J^2 I' det(L_f M_f^i), L_f=(18)] = 369/625
+   w column = (T+p_u)^i H: True | r column recursion: True
+   a21 / [a16 det(M_f)^2 J^2 I'^5 d] = None | exact slow factor d at the point = 0, H = -128/125 | det8 at D=2,3: [Fraction(0, 1), Fraction(0, 1)]
+sample 2: rho0=3/8, psi=2 rho^2/2+Z, A=2/3
+   degree eight-column 0 | degree six-column (full) 16 | a16(full)/[J^2 I' det(L_f M_f^i), L_f=(18)] = 2601/3625
+   w column = (T+p_u)^i H: True | r column recursion: True
+   a21 / [a16 det(M_f)^2 J^2 I'^5 d] = None | exact slow factor d at the point = 0, H = -832/1125 | det8 at D=2,3: [Fraction(0, 1), Fraction(0, 1)]
+sample 3: rho0=5/12, psi=1 rho^2/2+Z, A=-7/4
+   degree eight-column 0 | degree six-column (full) 16 | a16(full)/[J^2 I' det(L_f M_f^i), L_f=(18)] = 7625/39377
+   w column = (T+p_u)^i H: True | r column recursion: True
+   a21 / [a16 det(M_f)^2 J^2 I'^5 d] = None | exact slow factor d at the point = 0, H = -540/169 | det8 at D=2,3: [Fraction(0, 1), Fraction(0, 1)]
