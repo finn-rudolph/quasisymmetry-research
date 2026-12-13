@@ -95,3 +95,4 @@ this table: the ID in the first column, the State in the last, starting with END
 |---|---|---|---|---|
 | M178 | Spatial closure for periodic curvature and torsion | repository, Opus xhigh, 4-7, 1 GB, cluster | 2026-12-12 22:51, 2 h | RUNNING. [Brief](../../swarm/M178/BRIEF.md) Test position and frame separately on X31 and controls. |
 | M179 | Resonances and degree-seven table at fast curvature poles | repository, Opus xhigh, 8-11, 2 GB, cluster | 2026-12-12 22:51, 3 h | RUNNING. [Brief](../../swarm/M179/BRIEF.md) Derive the equations independently for both signs before elimination. |
+| X151 | S6 §7.2. Must a real closed axis satisfying the ten pressure rows be circular? | repository, Astra persistent, 12-15, 2 GB, cluster | 2026-12-12 22:51, 5 h | RUNNING. [Brief](../../swarm/X151/BRIEF.md) Seek an integral obstruction or a closed moving solution on the particular branch. |
