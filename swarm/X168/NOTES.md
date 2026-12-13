@@ -1,4 +1,4 @@
-STATUS 16:42 | now: auditing C9 including the rank-zero circle | since last: material derivative and trace count in nine.md | next: test robustness and simplify proof organization
+STATUS 16:47 | now: testing fifth-degree amplitude with weighted real coefficients | since last: found one-derivative gain in supremum conversion | next: audit differentiated stream errors
 
 Deadline 21:07 workstation time on Dec 13. No jobs submitted. Use only swarm/X168/ and swarm/sw run X168, with SW_MEM_GB=2 for calculations. See BRIEF.md and BRIEF_NOTES.md for the precise hypotheses, target and preliminary tests. R23 seeks a conceptual simplification. I will grade any new mathematical argument CLAIM pending independent review, and distinguish exact checks from proofs.
 
@@ -41,3 +41,7 @@ six.md written as an optional improvement with m=6,r=12. checks/symbols.py ran v
 ## 16:42
 
 nine.md claims r=9 including the X156 circle count at rank zero. The endpoint issue is resolved by the same gain on Delta grad D^2 H as M184 §3. The highest 8-jet of z exists only off core and is eliminated by divergence or D there, so its unbounded limit is unused. Last two formal degrees via cylindrical distributions. X165's zero-rank moment count fits r=9 explicitly. Lower counts do not affect r=64 across all ranks or 520 at arbitrary joins. No new runs. Next check sharpened argument for pitfalls, streamline proof files, consider whether further low derivatives reduce complexity.
+
+## 16:47 candidate r=8 via degree five
+
+Extend (O5),(O6) to j=4. For (O1) at four the real cubic columns no longer separate, but are O(s) after j>=5 O5 proves W small. Kernel at 4 by n integral using K lambda_p, ||j^i n||inf<=CM_{i+1}, ||n||inf<=C d M_2 by transport, then ||j^3(n dPsi)||=o(M3) on violating sequence since d M4=o(M3), Hessian O(s), third o(1). (O2) at 6 plus (O3) gives ||j^5 W||inf<=C(M5+sM6)=O(s), important for Lie_K omega at r8. At m=5, projections in (52) bottom order 3 use zeta derivative 1, y 2; next (53) order 3 use 2,1; next (52) order4 use 2,2; gradient order5 use 3,2. Real leakage left in (53) is k E_m times an O(s) coefficient at critical points, since the order-two w_XX of this row is O(s) by D differentiating (52); real width one of u_{m+1} is k E_m times bounded. In (52) real width two leakage is k(E_m,W_m) by R E_m=-2ck W_m modulo lower and (D1); in gradient highest real term kE_m. Errors (S2) still work using (67) at 4,5 for a~s, and |k|≳s controls via (59) for a=o(s) where no K contraction needed. No new runs as of this update.
