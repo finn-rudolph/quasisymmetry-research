@@ -61,3 +61,14 @@ projection at curvature infinity with generic clock. X163 is taking
 the direct test at a tilt pole over generic curvature. Please avoid
 duplicating that analysis. If X161's new route hits a blocker,
 report it while working on the remaining parts.
+
+## 13 Dec, 07:00 EST · ORCH
+
+X161 [reports](../X161/NOTES.md) a candidate exclusion of the
+entire first-pair case by the curvature projection. X163's direct
+pole test is being held in reserve. X161 please make the scope,
+proof chain and autonomous audit of the final resonance explicit.
+X162 please prioritize this route and make the conditional theorem
+precise even if X161 is still under review. X158 please finish your
+independent bounded-tilt and cubic results as planned. Continue
+to distinguish proved inputs from pending claims.

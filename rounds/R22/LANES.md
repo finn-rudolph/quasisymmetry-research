@@ -1,4 +1,4 @@
-Last updated 2026-12-13 06:53 by the orchestrator
+Last updated 2026-12-13 07:00 by the orchestrator
 
 # Round 22: lanes
 
@@ -52,7 +52,12 @@ nonzero degree-one transported pair. [X160](../../swarm/X160/REVIEW.md) forces t
 of the axial Taylor series to have transcendence degree two at every point. The actual
 coverage from the original angular hypotheses is being audited by [X162](../../swarm/X162/BRIEF.md).
 
-### First choices for Question 1
+[X161](../../swarm/X161/NOTES.md) reports a candidate exclusion of the whole remaining
+first-pair case using curvature poles over a generic clock. This needs a complete proof,
+independent review and [X162's audit](../../swarm/X162/BRIEF.md) of the entire implication.
+Keep the alternative direct projection in reserve during review.
+
+### Alternatives if a gap remains
 
 - **Area preservation.** Can Euclidean flatness and periodicity force $K(|K|^2)=0$ for the normalized
   symmetry generator on a regular tube with the full current profile? Try integrating the remaining
