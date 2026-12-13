@@ -1,4 +1,4 @@
-STATUS 04:52 | now: transverse kernel, algebraicity transfer | since last: exact disk rows, new fast and bounded pole tests, compact closure for linear poles | next: validate X151/153 transfer, binormal moments
+STATUS 05:03 | now: binormal kernel, drift and shear | since last: CLAIM circle in full transverse-kernel case, see transverse.md | next: derive and classify binormal higher compatibilities
 
 Workstation time EST, started 04:13, end by 09:13 on 13 Dec 2026. No previous notes or inbox. Use only this lane, SW_MEM_GB=2 and swarm/sw run X157. No requests pending.
 
@@ -47,3 +47,21 @@ commands and outputs are in the linked notes.
   now handles that face directly and completed. A cleanup command for
   superseded work files was denied by workstation policy, so these
   files remain as history. No cluster requests.
+
+## 05:03 EST
+
+Inbox through 04:50. No runs or requests pending. **CLAIM circle for
+the transverse kernel**, both signs, smooth including flat. Read
+[transverse.md](transverse.md) as the front door. New pieces
+[algebraic.md](algebraic.md) and [poles.md](poles.md) verify and
+explain the extensions needed from X153 and X151. The scaled old
+polar flow extends exactly with a residual difference of $6KD_4$,
+which drops from the critical sections and ranks. The fast log
+calculation is different. At fixed $k$, P's directions reduce by
+the extra $p=X$ and the finite signed contradiction. At the
+curvature zeros, no transfer of the old final $C_{42}$ exception
+check is necessary. The exception already precludes fast or
+linear poles, so the global norm is bounded and its zero gives
+a contradiction. Scripts cited in those proofs all passed, transcripts
+local. Need reread all before final return. I am moving to L now,
+with about 4 hours 10 minutes left.

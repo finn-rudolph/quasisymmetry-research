@@ -1,0 +1,10 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+A [(2, 23), (6, 8), (10, 1)]
+difference 0 0
+B [(3, 118), (7, 47), (11, 6)]
+difference 0 0
+R [(4, 560), (8, 274), (12, 68), (16, 9), (20, 1)]
+difference 1 6*k^2*j4
+Independent tilt leading form matches.
+POLAR_PASS

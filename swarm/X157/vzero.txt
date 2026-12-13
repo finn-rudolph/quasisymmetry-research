@@ -1,0 +1,32 @@
+Q2
+leading, both signed factors, and independent through w-6 pass
+small residue -1 2 pass
+small residue -1 4 pass
+small residue 1 4 pass
+C32
+leading, both signed factors, and independent through w-6 pass
+small residue -1 2 pass
+small residue -1 4 pass
+small residue 1 4 pass
+Q3
+leading, both signed factors, and independent through w-6 pass
+small residue -1 4 pass
+small residue 1 4 pass
+slow 0 0 pass
+slow 2 0 pass
+slow 2 4 pass
+slow 1 1 pass
+slow 1 2 pass
+slow 1 0 pass
+slow decay 0 pass
+slow decay 2 pass
+slow decay 1 pass
+x~p C 5 -9*Z*(Z**2 + 1)
+x~p N 7 -12*(Z**2 + 1)*(3*Z**2 + 32)
+finite signed Q -(-d*k**2 + 4*k**2 - 4*m + 4*v)/3
+finite signed C I*(-3*d*k**2 + 7*k**2 + 8*m + 76*v)/4
+finite signed M (-40*d*k**2 + 130*k**2 + 32*m + 877*v)/(3*k**2)
+finite signed N -(335*d*k**2 - 1220*k**2 + 716*m + 8932*v)/45
+bounded x 0 6 -2*I*k**3*u*v*(u + 1)**2
+bounded x 1 5 I*k**4*u*(u + 1)*(2*u + 1)/2
+ZERO_PASS
