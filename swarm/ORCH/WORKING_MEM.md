@@ -52,11 +52,11 @@ Round files through R22 are frozen.
   Both replacement cylinder examples accepted. Keep M180's originals rejected.
   X168 (8-11, 2 GB, Astra persistent, 5 h) seeks a simpler low-order zero-Hessian proof.
   M185 (4-7, 2 GB, Fable 5.2 xhigh, 4 h) for P5 closure with Opus xhigh brief.
-  M186 supports infinite-order continuation without the extra growth bounds. In review
-  from 17:01 on 0-3. Check the auxiliary control issue separately.
-- M181 accepted for finite-order isodynamic continuation. The referee proposed
-  proofs for infinite order too. M186 checks line.md, shells.md and return.md.
-  No graph change until close.
+- M186 accepted both primitive-line and rotation continuation at isolated
+  infinite-order joins. Combine with M181 for the strengthened angular filling
+  theorem allowing isolated isodynamic tori. See M186/REVIEW.md for the exact
+  scope, reduced degree-37 coefficient and translation-invariance correction.
+  Accumulating isodynamic levels remain open. No graph change until close.
 - M180 and M181 used the explicit claude-fable-5-2 pin and fresh Astra xhigh referees.
   Sandbox Python fallback installed in swarm/.state/claude-python. See HOWTO.
 - Keep proposals in rounds/R23/LANES.md. X165 resolved the fourth R22 proposal. Revisit closure at P5.

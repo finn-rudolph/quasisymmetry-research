@@ -1,0 +1,30 @@
+jc_geometry 0.537 s
+jc_geometry output file identical
+vblock_minor 281.767 s
+vblock_minor output file identical
+rows_direct 2.919 s
+rows_direct output file identical
+fixed_mode_degrees 3.331 s
+fixed_mode_degrees output file identical
+nine_indep 6.969 s
+nine_indep output file identical
+eight_indep 4.633 s
+eight_indep output file identical
+nine_variant 9.598 s
+nine_variant output file identical
+example_linear 3.874 s
+example_linear output file identical
+shell_family 15.066 s
+shell_family output file identical
+closure_flow 1.829 s
+closure_flow output file identical
+swarm/M186/review/replay.sh: line 29: unexpected EOF while looking for matching `''
+Resuming after editing the comparison wrapper for timing fields during execution. First ten output comparisons above completed before the shell error.
+generic2d_p0 17.315 s
+generic2d_p0 output identical apart from timing fields
+generic2d_p1 17.048 s
+generic2d_p1 output identical apart from timing fields
+iso2d_p0 10.501 s
+iso2d_p0 output file identical
+iso2d_p1 10.491 s
+iso2d_p1 output file identical
