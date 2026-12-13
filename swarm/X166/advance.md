@@ -79,3 +79,16 @@ $$
 This includes both signs of $k$ and both tips. Average uniformly in fractional height. The code uses the [same projected integral and guard](use.md#what-the-program-checks) as for the drift, with the changed phase and pitch weights. It compresses the columns in each frequency block by QR. The gradients use $dD_{\rm advance}^2=\Re\sum \bar g\,dc$ for the **off-target** complex amplitudes with $k>0$. The file outputs the corresponding real derivatives at every input radius, including the interpolation weights. As for the other scores, this holds at fixed projection, transform, projected derivatives and physical inputs. Refresh them after changing the equilibrium.
 
 A large $k\eta$ or inaccurate $Z_0$ can spoil this approximation. The local test does not check the width of the actual orbit, persistence of the well in the annulus or orbit loss. Resolve rapidly varying phases with additional pitch nodes. Check a proposed design by recalculating both the projected and the full trajectories.
+
+## Checks
+
+**Numerical CLAIM, float64.** [Example output](advance_example.txt). The local result at 192 pitches, 896 nodes per leg and 16 bounces is $0.00134328209$ against the [finite-width result](annulus.txt) $0.00133979466$. Doubling both quadrature counts to those values moved the local result by less than $10^{-16}$, with no change to radial sampling.
+
+[Script](advance_check.py), [base](advance_check.txt), [fine](advance_check_fine.txt). Across the two checks, the relative norm difference in 18 real gradient entries against centered differences was below $4.8\,10^{-14}$. An angle translation with unit and poloidal basis change preserved the cost to $6.6\,10^{-14}$ relatively. For zero projected radial derivatives and shear, the computed phase was exactly zero and the expected squared response ratio $(2n+1)(4n+1)/15$ to the one-bounce response at $n=16$ was reproduced to $5\,10^{-16}$ relatively. At fixed exposure, dividing width by 1, 8 and 64 while multiplying bounce count by the same factor gave relative local-to-finite-width RMS discrepancies of .002603, .00003976 and .00000069. This is consistent with (2).
+
+Using the central surface of each starting field with its full finite spectrum and projected derivative, the standalone calculator and [the design kernel](phase.py) with those same inputs agreed to $1.2\,10^{-13}$ relatively or better in squared score, with phase-range endpoints within $8\,10^{-14}$ radians. This uses 96 and 192 heights, both with 640 integration nodes. It checks a constant-input comparison. The actual optimization additionally interpolates off-target sensitivities and amplitudes from three different radii. On the finer grid the standalone assembly took about 1.1 s QA0 and 1.2 s QH0 for 2,088 and 2,494 independent complex entries. Median times of twelve calls including the frozen gradient were .69 ms and .86 ms. These timings exclude field solves and are machine dependent.
+
+~~~sh
+SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/advance_check.py
+SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/advance_check.py --fine
+~~~

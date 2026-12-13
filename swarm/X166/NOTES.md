@@ -1,4 +1,4 @@
-STATUS 14:42 | URGENT: tell M182 HSX s=.19841 and .64286 appear split in band despite both grids passing, see X166/well_survey.txt, verifying explicit roots now | since last: local phase matches capped range outcomes within .030% | next: HSX witnesses and finish
+STATUS 14:47 | URGENT: HSX extra wells verified at both Boozer cutoffs (40,24),(56,32) with 4 roots inside M182 moving cell | since last: see hsx_check.txt s=.19841 (u,q)=(.58490286428,.16242955310), s=.64286 (1.28695974856,.16232625804) | next: resolve .5 then finish
 
 # X166 · design review
 
@@ -130,3 +130,7 @@ Restoration comparisons complete, [audit](precession_restore_summary.txt). Cappe
 Inbox unchanged since 14:30. **Potential pitfall for M182.** [Count formula](topology.md) and [post hoc survey](well_survey.txt) completed. On M182's own angular data, same fractional-height band and with the actual projected minimum at cell center, a wrong-way slope inside the turning band appears at HSX s=.19841 and .64286 although both M182 direct grids have zero failures. Positive lower bounds on the angular count on both surfaces at 1024×512, with good cut margins. M182 uses a different adaptive cut. Checking explicit roots in the actual field line now. No impact claimed on QHb5 or LS54 optimization conclusions.
 
 [Phase comparison](phase.md) completed, numerical CLAIM. Matched local with phase advance came within .007% of finite-width nominal 32-bounce all-tip RMS and within .030% in both RMS outcomes on 16 transfer settings, with substantially cheaper kernels. I now favor starting with the capped multi-setting local phase objective and checking width on finalists. In progress at this update, the sequential calculator tests from last plan (logs are evidence only on completion). Next HSX witnesses, mirror tests, longer waveform check, finish review, audit, update and sync.
+
+## 14:47
+
+Inbox unchanged. [HSX roots](hsx_check.txt) from [script](hsx.py), numerical CLAIM. At both cutoffs four distinct simple crossings with at least 2.18 radians margin within the cell centered on the two roots enclosing the main minimum. The original [failed bracket](hsx.txt) placed a witness exactly on a grid point and floating vector/scalar residuals changed sign. The corrected run uses 8191 intervals and checks small endpoints in scalar arithmetic. HSX s=.5 count zero but interval upper about 7e-8 at 4096×2048. Plan adaptive refinement after six-turn waveform_fine and before final link audit. Calculators finished and passed all tests, no cluster requests. No live runs at sync.

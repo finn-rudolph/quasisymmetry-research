@@ -1,0 +1,18 @@
+parameters {'full': True, 'grid': 'base', 'pitch': 96, 'leg': 512, 'turns': 32, 'tol': 1e-10}
+example 3 positive-k modes, D squared 1.795049741111237e-06
+gradient entries 18 rel L2 4.831515761534696e-14 Euler error 3.3306690738754696e-16
+origins relative cost difference 9.658940314238862e-15
+shear relative cost difference 1.0880185641326534e-13
+units relative cost difference 8.104628079763643e-14
+projected-only score 0.0 number of derivatives 0
+rejected Non-real strength at (0, 2)
+rejected Possible transform resonance in the supplied interval
+rejected Check width, normalization, time and resolution
+rejected Projected bounce went outside the fitted cell
+scratch design_QA0_fine.npz sha256 115d31684e7122c4c5d14f4f73ee2447e672cccd4191c1d736058be638d39bf8
+QA0 construction s 2.615008324966766 median value and gradient s 0.007316219998756424 complex variables 14616 D 0.002952335261913529
+QA0 N 0 positive-k keys 2088 s range [0.46173563924255734, 0.539164681468314] costs 8.716283498738026e-06 8.716283493862184e-06 relative error 5.593945306969772e-10
+scratch design_QH0_fine.npz sha256 e42b6e14e395c9721c39ab49008d1948bfec9b42129ccc05ae4a2284f0e47287
+QH0 construction s 2.9189495620084926 median value and gradient s 0.009205489011947066 complex variables 17458 D 0.031042487752409434
+QH0 N 4 positive-k keys 2494 s range [0.46193547014026604, 0.5389038389789814] costs 0.0009636360458584898 0.0009636360456667422 relative error 1.9898327430212248e-10
+DONE

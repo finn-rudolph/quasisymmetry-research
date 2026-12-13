@@ -1,3 +1,4 @@
+parameters {'full': False, 'grid': 'base', 'pitch': 24, 'leg': 320, 'turns': 16, 'tol': 1e-11}
 example 3 positive-k modes, D squared 1.795049741111237e-06
 gradient entries 18 rel L2 4.831515761534696e-14 Euler error 3.3306690738754696e-16
 origins relative cost difference 9.658940314238862e-15
@@ -9,7 +10,9 @@ rejected Possible transform resonance in the supplied interval
 rejected Check width, normalization, time and resolution
 rejected Projected bounce went outside the fitted cell
 scratch design_QA0_fine.npz sha256 115d31684e7122c4c5d14f4f73ee2447e672cccd4191c1d736058be638d39bf8
+QA0 construction s 0.34221133904065937 median value and gradient s 4.886102396994829e-05 complex variables 245 D 0.0020806049722700785
 QA0 N 0 positive-k keys 35 s range [0.4617750025146665, 0.5391251773618027] costs 4.328917050634974e-06 4.3289170506614124e-06 relative error 6.107447880765449e-12
 scratch design_QH0_fine.npz sha256 e42b6e14e395c9721c39ab49008d1948bfec9b42129ccc05ae4a2284f0e47287
+QH0 construction s 0.4244441200280562 median value and gradient s 5.971599603071809e-05 complex variables 245 D 0.019747466310064216
 QH0 N 4 positive-k keys 35 s range [0.46197276170057355, 0.5388638339085596] costs 0.0003899624256671212 0.00038996242566548115 relative error 4.205746861885018e-12
 DONE

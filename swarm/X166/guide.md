@@ -8,7 +8,7 @@ Start with [the design assessment](result.md). Each note gives its assumptions a
 |---|---|---|
 | Suitability of a single well over a pitch band | Transform and signed Boozer strength on a surface | [Crossing-count test](topology.md), [well_count.py](well_count.py) plus metric.py, [example](example.json) |
 | Drift in a chosen pitch band, $D_{\rm lin}$ | Transform and signed Boozer strength on one surface, regular projected well | [Instructions](use.md), [metric.py](metric.py), [example input](example.json), [output](example.txt) |
-| Mirror shifts with local phase advance, $D_{\mathrm{advance}}$ | Same local data, projected radial derivatives, shear and vacuum particle inputs | [Instructions and error claim](advance.md), [advance.py](advance.py) plus metric.py, [example input](annulus.json) |
+| Mirror shifts with local phase advance, $D_{\mathrm{advance}}$ | Same local data, projected radial derivatives, shear and vacuum particle inputs | [Instructions and error claim](advance.md), [advance.py](advance.py) plus metric.py, [example input](annulus.json), [output](advance_example.txt) |
 | Mirror shifts, $D_{\rm tip}$ | Vacuum longitude, spectra and transform across an annulus, particle and launch data, number of bounces | [Instructions](mirror.md), [mirror.py](mirror.py) plus metric.py, [example input](annulus.json), [output](annulus.txt) |
 
 All take full toroidal indices. Their gradients keep the backgrounds fixed. Each user must provide their own equilibrium and its sensitivities for design optimization. The synthetic examples require no M13 data, source cache, compiled kernels or orbit files.

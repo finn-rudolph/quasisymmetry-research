@@ -56,3 +56,19 @@ The following includes the source-field tests and hence requires the [regenerabl
 ~~~sh
 SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/mirror_check.py
 ~~~
+
+### Full finite spectra
+
+**Numerical CLAIM.** [Base](mirror_full.txt) and [refinement](mirror_full_fine.txt). Apply the same comparison to **all** retained amplitudes including zeros in the rectangular $(m,k)$ table at every radius. Use 32 bounces at the nominal radius and width. At seven radii, 96 heights and 512 nodes per leg, the largest relative difference in squared cost between the two calculations was $5.60\,10^{-10}$. At nine radii, 192 heights and 960 nodes per leg it was $4.37\,10^{-12}$. The RMS estimates themselves changed by less than $5.3\,10^{-9}$ relatively. This leaves the source spectra and model assumptions fixed.
+
+| Starting field | $D_{\rm tip}$, fine | Independent complex variables | Kernel time | Median cost and gradient |
+|---|---:|---:|---:|---:|
+| QA0 | .00295233528 | 18,792 | 11.3 s | 13.6 ms |
+| QH0 | .03104248775 | 22,446 | 12.3 s | 16.2 ms |
+
+The median is over twelve calls to the dense frozen operator. The variable count includes every input radius. These timings exclude obtaining the torus fits and raw coefficients. The [local phase operator](advance.md#checks) eliminates the radial input columns from this part of the calculation and is substantially cheaper here.
+
+~~~sh
+SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/mirror_check.py --full --pitch 96 --leg 512 --turns 32 --tol 1e-10
+SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/mirror_check.py --full --grid fine --pitch 192 --leg 960 --turns 32 --tol 2e-12
+~~~

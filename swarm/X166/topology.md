@@ -52,3 +52,18 @@ SW_THREADS=1 swarm/sw run X166 -u swarm/X166/well_count.py swarm/X166/example.js
 SW_THREADS=1 swarm/sw run X166 -u swarm/X166/well_check.py
 SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/well_survey.py
 ~~~
+
+## Checks on synthetic data and public equilibria
+
+**Numerical CLAIM, float64.** The [small example](well_example.txt) passes the strict cell check. In [synthetic tests](well_check.txt) with $w=1/\sqrt5$, $k=1,\ h=.1$ and $M=128$, the low-frequency variant gave zero at both resolutions. The high-frequency variant gave 12.42739 on the fine grid against 12.42736 by the line method. In a case chosen to exercise the cut terms, their contribution was .08309 of a total 4.56276, versus 4.56248 for the total by the line calculation. The upper and lower bounds printed there can be much farther apart on the coarse mesh, as expected for high poloidal frequency.
+
+[Public-field data](well_survey.json) and [log](well_survey.txt). Apply (1) in $b$ units to the middle 70% of each projected well. Use the minimum of that projection as center, the same surfaces and Fourier cutoffs as [M182's initial survey](../M182/survey.json). Measure $t,P\phi$ on $512\times256$ then $1024\times512$ points. For comparison mark any nonzero number of bad orbits on either of M182's two grids for that band. Important differences are the fixed angular cell here, their moving interval centered on the selected pair of roots, and their **unweighted number of Gauss nodes** vs integration with uniform turning height here. Their sampled fractions cannot be compared directly to the bound in (1).
+
+| Initial M182 flags | Pass slope and cut checks | Witness of failure | Unresolved |
+|---|---:|---:|---:|
+| Neither grid found a failure | 22 | 2 | 1 |
+| At least one grid found a failure | 0 | 20 | 0 |
+
+The table was identical at both FFT resolutions. The maximum absolute count change was .000746. Relative change reached 4.49% for small positive counts. All three surfaces with an explicit cut penalty were in LSP53. The median time for **both** meshes was .113 s per surface, excluding equilibrium processing. These are numerical checks on finite Fourier series. In particular no statement here establishes the topology of an experimental field.
+
+The two extra flags were both HSX, $s=.19841,.64286$. The respective fine counts were $5.81\,10^{-5}$ and $2.56\,10^{-5}$. The positive lower estimates $3.06\,10^{-5}$ and $5.29\,10^{-6}$ and strict cut margins suggested a real issue on a small range of angles and pitch. The unresolved surface was HSX at $s=.50$, where the upper estimate was $2.62\,10^{-6}$.
