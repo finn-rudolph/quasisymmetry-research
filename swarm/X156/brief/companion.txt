@@ -1,0 +1,15 @@
+WE with E derivatives retained OK
+VE with E derivatives retained OK
+trace vv OK
+trace uv OK
+Frenet trace vv OK
+simple zero OK
+X154 (87), k=2 in that paper OK
+cubic combination OK
+energy OK
+moving S OK
+moving H OK
+moving S derivative OK
+moving companion OK
+quadratic tilt OK
+PASS

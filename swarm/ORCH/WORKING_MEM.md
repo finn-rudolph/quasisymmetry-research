@@ -50,8 +50,8 @@ on 8e95003, the R21 close. R21's files are frozen.
 - X155 finished 03:51. CLAIM propagation across all regular A=0 tori, including flat
   transitions, and a one-leaf criterion under angular QS throughout. Astra xhigh referee
   started 03:51 on 4–7, 2 GB. Check the exact one-leaf hypotheses.
-- X156 brief writer on S6 §7.6, nonzero quartic with zero Hessian. Reserved 8–11, 2 GB,
-  5 h Astra Persistent.
+- X156 running on S6 §7.6, nonzero quartic with zero Hessian. Cores 8–11, 2 GB,
+  5 h Astra Persistent. Brief pilot proposes a second moment. Verify with the research result.
 - M178's referee found false positives for the automatic closure flags. Check the two
   errors independently and read `swarm/M178/REVIEW.md` before using the tool. M179,
   X151 and X152 have the warning. X31's certified roots are unaffected.
