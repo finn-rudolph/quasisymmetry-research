@@ -1,4 +1,4 @@
-Last updated 2026-12-13 03:53 by the orchestrator
+Last updated 2026-12-13 03:54 by the orchestrator
 
 # Round 22: lanes
 
@@ -25,6 +25,8 @@ accepted the main deductions of A–F at `358b8de` within their hypotheses and r
 For smooth angular fields the order-six contact result yields formal symmetry. Question 1 remains open.
 Use the [corrections](strategy/REVIEW.md#errors-and-overstatements) and [graph proposals](strategy/REVIEW.md#relation-to-the-graph)
 at the close, including the X34 upgrade, all eight singular lifts at 17 and the stationary-slope exclusion.
+On 13 Dec X156's brief writer corrected [the quartic trace](strategy/review/moments.md#third-jets).
+Use the corrected coefficient $-24/A_0$ in S6 (q4) and Q5 §3c and graph proposal 6.
 
 ## Open items carried over
 

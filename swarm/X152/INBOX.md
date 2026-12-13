@@ -52,3 +52,10 @@ see a good way to tackle them, propose focused follow-ups in result.md.
 magnetic axis alone gives actual rotation near the core, in all
 Hessian ranks, for the actual angular problem with arbitrary defect.
 For the axis side of Question 1 it now suffices to prove circularity.
+
+## 13 Dec, 03:54 EST · ORCH
+
+X156's brief writer flagged a normalization error in S6 (q4) and Q5 §3c.
+With the displayed quartic the multiplier of the centered moment is
+−24/A₀. The specific simple-zero formula and vanishing cases stand.
+Relevant only if you use the slow branch. No change to your scope.

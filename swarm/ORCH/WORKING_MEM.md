@@ -25,6 +25,8 @@ on 8e95003, the R21 close. R21's files are frozen.
   Question 1 open. At close use Q5's graph proposals, including X34 on pure modes [3e52eddd],
   all eight singular lifts at 17 [700884f7], complex stationary slope [ebb25eb6], curved
   coverage and finite contact. The new slow-phase corollary 13h still needs a check.
+  S6 (q4) and Q5 §3c and graph proposal 6 corrected 13 Dec at X156 brief stage. Use
+  −24/A₀ for the general quartic. No change to the simple-zero or vanishing cases.
 - M178 (Opus xhigh) and Astra xhigh review finished 12 Dec at 23:21 and 23:36.
   At close add the geometry note on [e9ddaa30] in M178's review. The exact endpoint ranks
   at all three X31 controls are 2 for one-cell perturbations and 6 for full-period perturbations.
