@@ -15,7 +15,8 @@ Round files through R22 are frozen.
 
 - See rounds/R23/aim.md. The user asked for two parallel review lanes with short
   briefs written by ORCH. Both have automatic fresh Astra xhigh referees.
-- X165 (Astra xhigh, cores 0-3, 2 GB, 4 h) reviews X161 for simplifications and more general arguments.
+- X165 completed at 10:58 with a four-row simplification and closed P4 examples (CLAIM).
+  Its Astra xhigh referee is running on cores 0-3, 2 GB. See swarm/X165/result.md.
 - X166 (Astra persistent, cores 4-7, 3 GB, 5 h) assesses relevance to stellarator
   design and possible research directions, including new optimization metrics (user request in INBOX).
   A finding of no direct practical implications is welcome.
