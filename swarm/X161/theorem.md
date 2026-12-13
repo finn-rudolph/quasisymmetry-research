@@ -51,7 +51,10 @@ $\overline{\mathbb C(\xi)}$. Suppose the first pair is nonzero.
    a formal trajectory with $1/k\sim w_0 t$ for transcendental $w_0$.
 4. [Lemma 4](diagonal.md) excludes both values. At the last one a
    quadratic with nonzero leading coefficient $31/30$ would have
-   to hold in the first amplitude multiplied by $w_0$.
+   to hold in the first amplitude multiplied by $w_0$. A separate
+   [audit from the norm equations](audit.md) gives the same
+   quadratic and a second contradiction with leading coefficient
+   $5/32$ at the third order in the clock.
 
 This is a proof by contradiction on the algebraic surface, without
 continuing a physical axis. The [growing-speed test](growing.py)

@@ -1,4 +1,4 @@
-STATUS 07:02 | now: auditing final resonance directly from Cartesian equations | since last: full CLAIM in theorem.md excludes dimension-two first pair | next: separate checks of growth transfer, formal comparison
+STATUS 07:16 | now: checking growing-speed transfer | since last: raw norm audit reproduces full quadratic plus separate cubic obstruction (audit.md, internal CLAIM) | next: direct verification of growth list, proof audit
 
 Started 06:39 EST on 13 Dec 2026. Finish by 11:39 EST. Work only in this
 directory. No cluster requests. No inbox at start.
@@ -82,3 +82,18 @@ level five suffice under the field hypotheses. Application uses X152 S
 and X160 at level six. I will reconstruct the last resonance separately
 from Cartesian disk equations and then audit the preliminary transfer
 and precision. Evidence remains internal pending referee review.
+
+07:16. Read inbox through 07:00. [Raw resonance audit](audit.md)
+finished. A new [complex disk](complex_disk.py) with the norm
+equation in place of the longitudinal one reconstructs the raw
+rows. [Comparison](compare_disk.txt) of each axial choice gives
+zero polynomial mismatches with X152. Starting only with the
+two residues and the trajectory, [raw_rate.py](raw_rate.py) and
+[raw_check.py](raw_check.py) use the norm rows without the X152
+reduction. The order 3/5 possibility at g=-1 fails a test at 16/5,
+with obstruction -224 n^2/625 times a square. Then raw Q2 at order
+three gives a separate cubic with highest coefficient 5/32.
+The full quadratic of Lemma 4 is reproduced at order four. All
+runs complete. Evidence is internal, including this second engine.
+Next check the opening growth list directly to reduce reliance
+on the applicability of earlier one-dimensional statements.

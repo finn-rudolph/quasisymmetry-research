@@ -8,6 +8,11 @@ one can infer at the first two orders. No global comparison between
 clock endpoints or assumption of algebraicity of the trajectory is
 used here.
 
+For a proof starting at the same two residues but using different
+disk coordinates, axial equation, variable and elimination, see
+the [raw audit](audit.md). Its third-order obstruction suffices
+even without the following quadratic.
+
 Use $H$ itself as the Puiseux coordinate on (4). Its leading coefficient
 $w_0$ is nonzero, so formal inversion is valid, extending the coefficient
 field by roots if needed. We have
