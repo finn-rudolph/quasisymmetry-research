@@ -1,0 +1,6 @@
+DA and D^2 W pivots 8G/3 and -G. Q3 has W1^2 coefficient 4G/k^2.
+Natural weights bounded. Degree-three oscillators isolated in C43,C42.
+Leading flow and both angular directions passed.
+Slow first-pair normalization passed. Weight ten at V=X=0 has rank 21 of 21.
+Signed expansions and exceptional-pivot eliminations passed.
+PASS. Weighted identities and signed parameter checks.
