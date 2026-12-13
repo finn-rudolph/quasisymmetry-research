@@ -781,7 +781,17 @@ $\nabla\phi$ (X142), the reference tori carry constant $\lvert B\rvert$ and the 
    also open.
 4. **Two non-resonant tori with $M_1M_2\ne0$ and transcendental profiles in that class**: the system at the end
    of §3.2. For profiles with a pole the matching described below as a heuristic is carried out rigorously in
-   Theorem B‴; what is missing is the same for entire profiles and for other singularities. A natural first step:
+   Theorem B‴; what is missing is the same for entire profiles and for other singularities.
+   *Sketch for other isolated singularities, not written out and not checked:* let $f$ be analytic in
+   $\lvert\operatorname{Im}\chi\rvert<s_f$ with a discrete set of singular points on the boundary line, and likewise
+   $h$. Steps 1–5 of B‴ should go through with "singular point" in place of "pole" (Step 2: if the ratio
+   $\lambda_2^s/\lambda_1^+$ took two values, $h$ and then $f$ would extend analytically across the point). Then
+   $a=\mu[A(\chi+k^+)+A(\chi+k^-)]$ is singular at $\chi_*-k^+(u)$, a point that moves horizontally with $u$. In
+   the general solution $a=4\zeta'(w_1)\bar\zeta'(w_2)/(1+\zeta(w_1)\bar\zeta(w_2))^2$, $w_{1,2}=u\pm i\chi$, the
+   singularities at fixed real $u$ are double poles (antipodal pairs) or come from singular points of $\zeta$, and
+   the latter sit at $\chi=\chi'+i(u-u')$, moving vertically with $u$. So unless $\zeta$ has a whole curve of
+   singular points, the singularity is a pole and B‴ applies. If this is right, what remains open in the class is:
+   entire transcendental profiles, and profiles or maps $\zeta$ with non-isolated singularities. A natural first step:
    $a=4\lvert\zeta'\rvert^2/(1+\lvert\zeta\rvert^2)^2$ with $\zeta$ holomorphic and periodic in $u+i\chi$, so
    the question is whether the spherical derivative of a periodic holomorphic map can be a sum of three travelling
    profiles with the phase differences of Lemma B1. A normal form of the whole class in the coordinate

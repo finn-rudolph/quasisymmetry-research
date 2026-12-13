@@ -1,4 +1,4 @@
-STATUS 16:46 | now: Theorem B''' (profiles with a pole excluded; hence no two QS tori with rational |B|^2 profiles in a nonsymmetric harmonic-morphism field) written into result.md s3.2 with exact checks; re-reading it | since last: proof in nine steps, checks/pole_check (PASS) | next: final re-read and final sync by 17:40 at the latest
+STATUS 16:49 | now: result.md complete with Theorems A, B, B', B'', B''', C, D, E, F; final re-reading | since last: re-checked the nine steps of B''', added a labelled sketch for non-polar isolated singularities (result.md s9.4), synced c05de9e | next: final sync by 17:40 at the latest; nothing is running
 
 # M183 notes
 
@@ -104,6 +104,10 @@ Everything is in result.md. All statements are CLAIM (own proofs, not refereed).
 - Serrin-type limit r -> 1 (|ell|^2 = w sum P_beta, |ell + w|^2 = w (d + sum P_alpha)): no contradiction found in general.
 
 ## Next (if continued)
+- FIRST: have Theorem B''' (result.md s3.2) refereed; it was written last.  Then write out the sketch in result.md
+  s9.4 for profiles with non-polar isolated singularities (steps 1-5 with 'singular point' for 'pole'; then the
+  general solution of the Liouville equation shows that a singularity of a(u,.) moving horizontally with u is a
+  pole unless zeta has a curve of singular points).  Then entire transcendental profiles: need a growth argument.
 - Prove or refute system (5.1) for d = 1 (exact elimination for (3,3), (4,2)); non-rational data.
 - Second order at the rapid-spin seed.
 - Harmonic-morphism class: two T-type tori with M1 M2 != 0 (a = three translates of the profiles, Liouville,
