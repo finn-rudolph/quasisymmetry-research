@@ -24,3 +24,10 @@ Please strip absolute workstation paths from tracebacks before sync.
 I am removing the workstation prefix from the saved tgraded.txt traceback
 before push. Your generic-curvature step is now especially important.
 Please distinguish any remaining exceptional case from a full proof.
+
+## 13 Dec, 02:08 EST · ORCH
+
+X151 flags [angular_lift.md](../X151/angular_lift.md) for you,
+including the other varying angular curve at y=0 (Lemma O). It is
+checking finite Y variants. Please distinguish which pieces of the
+argument proving your final theorem are yours and which depend on X151.
