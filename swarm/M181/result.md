@@ -2,7 +2,7 @@
 
 **Main result (CLAIM, internally checked): at an isodynamic torus of finite transverse order the rotation continues, for zero and for nonzero pairing.** This answers [19da6db2](../../knowledge/graph/19da6db2.md) with yes. It needs a referee before it changes the graph. Proof: [proof.md](proof.md).
 
-**At infinite order** (L) is open. (R) is reduced to the high azimuthal modes: every fixed mode is controlled for every order (Proposition B), and a departure from the rotation must be beyond all orders in the variation of the strength along the tori (Proposition C). Both are CLAIMs, internally checked. Details: [infinite.md](infinite.md).
+**At infinite order** (L) is open. (R) is reduced to a band of azimuthal modes: every fixed mode is controlled for every order (Proposition B), a departure from the rotation must be beyond all orders in the variation of the strength along the tori (Proposition C), and (R) holds when the strength profile of the nearby tori is not too oscillatory along the meridian (Theorem D, in outline). All CLAIMs, internally checked only. Details: [infinite.md](infinite.md).
 
 ## Results
 
@@ -21,7 +21,7 @@
 | **Proposition C.** $j$ arbitrary, common line, $A(0)\ne0$: $\sup_{D_\epsilon}\lvert K-R\rvert\le C_N(\sup_{D_\epsilon}\lvert H\rvert)^N$ for every $N$. In particular $K=R$ where the rotational reference is isodynamic. | CLAIM, internally checked (uses Lemma 6, Proposition B and X155 continuation §4) | infinite.md §4 |
 | Relative finite type (RFT) of the reference gives (R) at $j=\infty$. | CLAIM, conditional; (RFT) is not known | infinite.md §4 |
 | **Lemma 5.** A periodic $\mathcal G$ that is not of one sign has $\sup\lvert3\dot{\mathcal G}^2-2\mathcal G\ddot{\mathcal G}-q\mathcal G^2\rvert\ge c_0\sup\lvert\mathcal G\rvert^2$. So the second factor of $a_{21}$ has a good point on every meridian, without finite type. | proved (elementary) | infinite.md §4 |
-| A regular tangential profile (RS) should give (R) at $j=\infty$; without it the modes $n_0\le\lvert n\rvert\le\mathfrak h^{-\sigma}$ are open. | heuristic | infinite.md §4 |
+| **Proposition D, Theorem D.** $j=\infty$, common line, assumption (G) ($a^{(6)}_{16}$ without zero on the join). With $\mathsf R(\xi)$ the ratio of $\sum_{k\le7}\sup\lvert T^kH\rvert$ to $\sup\lvert H\rvert$ on the meridian $\xi$: the modes $\lvert n\rvert\ge C_1\mathsf R^2$ are negligible, and $\mathsf R(\xi)\le C\xi^{-1/6+\kappa}$ gives $K=R$. Open: the band $c\,\epsilon^{-1/3}\le\lvert n\rvert\le C_1\mathsf R(\epsilon)^2$. | CLAIM in outline (Lemmas 7, 8; estimates stated, not written line by line) | infinite.md §4 |
 | Isodynamic fields: $B\mapsto\lambda(\psi)B$ maps equilibria to equilibria. The brief's free profile is this symmetry. | exact (elementary; [defect.py](defect.py) part 3 for the profile ODEs) | [infinite.md §1](infinite.md) |
 | Local axisymmetric isodynamic shells exist once one meridian closes. | CLAIM (Cauchy–Kovalevskaya; the closed meridian is numerical, from the brief's script) | infinite.md §1 |
 | A rotational side isodynamic to all orders at $T_0$ exists. Its strength varies on every inner torus. | existence CLAIM (Nirenberg–Nishida, scale not written); variation heuristic (leading response exact, [defect.py](defect.py), remainder not estimated) | infinite.md §3 |
@@ -39,8 +39,8 @@ Checks run with `swarm/sw run M181 swarm/M181/<script>.py`. Each script exits 3 
 ## What failed or was not done
 
 * **(L) at $j=\infty$:** no method. Every combination of the joint Boozer angle fields satisfies the angular identities to infinite order on $T_0$.
-* **(R) at $j=\infty$:** not proved. Shown to fail for the high modes: the Carleman transversality (flat); X155's polynomial, since $\mathcal D(n)\equiv0$ on isodynamic jets (exact); summing Proposition B over $n$ (its transverse Gronwall factor is $\exp(Cn^a\xi)$ and is real: the transverse rows act on the fast variables like a heat operator with both signs). My hope to use the top even coefficient $a_{20}$ is refuted by the same computation.
-* The reduction of the high modes in infinite.md §4 (slaving, transport of $(w,r)$, two more relations at the extrema of $\mathcal Gb^2$) is a sketch without estimates. The band $n_0\le|n|\le\mathfrak h^{-\sigma}$ is open even in the sketch, unless the profile is regular (RS).
+* **(R) at $j=\infty$:** not proved in general. Shown to fail for the high modes in general: the Carleman transversality (flat); X155's polynomial, since $\mathcal D(n)\equiv0$ on isodynamic jets (exact); summing Proposition B over $n$ (its transverse Gronwall factor is $\exp(Cn^a\xi)$ and is real: the transverse rows act on the fast variables like a heat operator with both signs). My hope to use the top even coefficient $a_{20}$ is refuted by the same computation.
+* Theorem D is an outline. Its inputs that I did not re-derive: X155's factorization of $a_{21}$ into two determinants up to units (determinant §§2–4), used in Lemma 8, and the form of Lemma 5 for the exact second determinant (checked by hand only). Assumption (G) is not removed. The band $c\,\epsilon^{-1/3}\le|n|\le C_1\mathsf R(\epsilon)^2$ is open: neither the transverse Gronwall estimate nor the polynomial reaches it.
 * Proposition B is for $A(0)\ne0$ only; at $A(0)=0$ X155's own fixed-mode argument is used.
 * An earlier version of Proposition B (commit `525f449`, a bootstrap in powers of $\xi$ with an interpolation inequality) needed $j<\infty$. It is replaced, not repaired; I did not find an error in it.
 * The remainder estimate for the variation of the strength in infinite.md §3 is not written.

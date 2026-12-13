@@ -1,4 +1,4 @@
-STATUS 12:34 | now: last read of proof.md and infinite.md for consistency | since last: Lemma 6 (degree and top coefficient of D6, exact check n6.py), so Proposition C is unconditional; infinite.md §4 complete; result.md rewritten | next: final sync and return
+STATUS 12:38 | now: checking Theorem D of infinite.md §4 against X155 determinant §§2-4, then last read | since last: Lemma 6 proved and checked exactly (n6.py), Proposition C unconditional; Theorem D (j=infinity, (R) under a bound on the tangential frequency of the strength profile) written in outline | next: final sync and return by 14:30
 
 # M181 notes
 
@@ -27,8 +27,11 @@ Started 11:09. Deadline 15:09.
   * (R): fixed modes done (Proposition B). High modes open. Lemma 6 (12:30): `deg D6 <= 16` by weights and
     `a16 = J^2 I' det(fast) K`, `K` = X155's first factor; exact at three points (`n6.py`, ratio 1). So
     Proposition C is unconditional: `sup |K-R| <= C_N (sup |H|)^N`. Lemma 5 (proved): a good point for the
-    second factor on every meridian. Heuristic reduction: a regular profile (RS) should give K = R; the open
-    band is `n_0 <= |n| <= h^(-sigma)`.
+    second factor on every meridian. Theorem D (CLAIM in outline, 12:36): with `Rf(xi) = sum_k sup|T^k H| /
+    sup|H|` on the meridian, modes `|n| >= C Rf^2` are killed by one good point of the polynomial (Lemma 8) and
+    transport of the scaled pair (w, r) along the meridian (Lemma 7, needs (G): a16 without zero on the join);
+    modes `|n| <= c xi^(-1/3)` by Proposition B with polynomial n-dependence (Gronwall factor exp(C n^3 xi)).
+    So K = R if `Rf <= C xi^(-1/6+kappa)`. Open band: `c eps^(-1/3) <= |n| <= C Rf(eps)^2`.
   * (L): open, no method.
 
 ## Exact computations
@@ -64,10 +67,11 @@ Started 11:09. Deadline 15:09.
 ## Next steps
 
 * Referee for proof.md §4 (new, second version) and §3, and for Lemma 6 and Proposition C of infinite.md §4.
-* j = infinity, high modes: write steps 1-3 of infinite.md §4 with estimates for `|n| >= h^(-sigma)`; then the
-  band `n_0 <= |n| <= h^(-sigma)`. There the question is a linear one on the join alone: for which n does the
-  exact relation of step 3 (a linear differential operator in `H` of order at most 7, coefficients from the
-  join) have a real periodic solution of zero mean. A weak form (integrate the relations against test
-  functions along the meridian) removes the derivative loss and turns (RS) into such a spectral condition.
+* j = infinity: write Theorem D of infinite.md §4 line by line (Lemmas 7, 8, the n-dependence of (M1)-(M4));
+  remove (G). Then the band `c eps^(-1/3) <= |n| <= C Rf^2`. There the question is a linear one on the join
+  alone: for which n do the two relations that the rows C_6, C_7 impose on the transported pair (w, r) (linear
+  differential operators in `H` of order at most 7, coefficients from the join) have a real periodic solution
+  of zero mean. A weak form (integrate the relations against test functions along the meridian) removes the
+  derivative loss.
 * Write the Nirenberg-Nishida scale and the Duhamel remainder for infinite.md §3.
 * Interval-arithmetic proof of the sign change of the closing integral (infinite.md §1).
