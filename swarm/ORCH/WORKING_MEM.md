@@ -1,15 +1,25 @@
 # Orchestrator working memory
 
-Only the current state, rewritten at every change (`rules/ORCH.md`). R22 closed 13 Dec 2026.
-Round files through R22 are frozen. No round is open.
+Only the current state, rewritten at every change (`rules/ORCH.md`). R23 opened 13 Dec 2026 at 39eeb1f.
+Round files through R22 are frozen.
 
 ## Start of a session
 
-1. `git log --oneline -30`, this file, `rounds/R22/LANES.md`, the tail of `rounds/R22/JOBS.md`.
+1. `git log --oneline -30`, this file, `rounds/R23/LANES.md`, the tail of `rounds/R23/JOBS.md`.
 2. Run `swarm/ORCH/watch_round.sh status` and start it if inactive. See HOWTO, Watcher.
    Check the comparator, pending events, launcher logs and the status of each active lane.
 3. Cluster: `timeout 60 ssh -o BatchMode=yes engaging 'squeue --me'`. If access is denied, ask the user
    for `! ssh engaging true` (Duo).
+
+## Round 23
+
+- See rounds/R23/aim.md. The user asked for two parallel review lanes with short
+  briefs written by ORCH. Both have automatic fresh Astra xhigh referees.
+- X165 (Astra xhigh, cores 0-3, 2 GB, 4 h) reviews X161 for simplifications and more general arguments.
+- X166 (Astra persistent, cores 4-7, 3 GB, 5 h) assesses relevance to stellarator
+  design and possible research directions. A finding of no direct practical implications is welcome.
+- Keep proposals in rounds/R23/LANES.md. The four inherited R22 proposals are on hold.
+  The comparator remains on the watch list.
 
 ## Round 22
 
@@ -25,7 +35,6 @@ Round files through R22 are frozen. No round is open.
   This is distinct from the Lean proof of (N).
 - Reviewed results in rounds/R22/RESULTS.md, RESULTS_REVIEW.md and STATUS.md.
   The graph records the angular theorem [9bf982ee] and project goal [8ecf4f4c] as proved.
-  Ask for the user's aim before opening R23. Keep the comparator on the watch list.
 - See rounds/R22/LANES.md for proposals. Interior QS shells with current remain open
   (Question 2.a). Keep separate from full angular fillings and vacuum shells.
 - Singular 4.4.1 saturation caution in HOWTO and X152 review. M178 review warns
@@ -41,12 +50,12 @@ Round files through R22 are frozen. No round is open.
 
 - The user (12 Dec): one `lake comparator --paranoid` job on the cluster: **32790516**, `mit_preemptable`, 48 h, 8
   cores, 300G, fast nodes only. Started 12 Dec 10:58 on node3612; preempted about 12:29 and requeued by Slurm
-  (Restarts=1); running again from scratch since 12:35 on node2437 (13 Dec 09:09, lean4lean). A preemption restarts
+  (Restarts=1); running again from scratch since 12:35 on node2437 (13 Dec 10:06, lean4lean). A preemption restarts
   all six kernels and the 48 h. If it keeps being preempted, ask the user (another partition, or parallel jobs, one
   kernel each, below). Exit 0 = all six kernels (Lean paranoid, lean4lean,
   nanoda, con-leche, con-ron, Lean default, one after another) accept `QS.N.proof` against the frozen statement with
   only propext, Quot.sound, Classical.choice. Result: `~/orcd/scratch/orch/out/ORCH/final/slurm-32790516-paranoid.out`
-  (summary) and `~/lean/final_dc8f180/comparator.txt` (full log). See `rounds/R22/JOBS.md` and LANES.
+  (summary) and `~/lean/final_dc8f180/comparator.txt` (full log). See `rounds/R23/JOBS.md` and LANES.
 - On acceptance tell the user and record the outcome in the active round's LANES and JOBS, its record
   and QS.N's note on [a221f893] at the next close. Keep frozen rounds unchanged. Lean proofs need not be graded evidence (the user, 12 Dec).
   On a 48 h timeout, split the kernels into parallel jobs (one extra kernel
@@ -116,4 +125,4 @@ Round files through R22 are frozen. No round is open.
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X165 (Astra), M180 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X167 (Astra), M180 (Claude), S7 (strategy agents), Q6 (checking agents).
