@@ -2,12 +2,15 @@
 
 **Outcome: (3) of the brief.** No construction of two angular-QS tori in a nonsymmetric field, and no general
 rigidity theorem. What is here: one structural proposition that turns 2.b into a field-only question for closed-line
-constant-pressure fields, rigidity theorems in two classes not covered by X142 (B, B′, B″ in the harmonic-morphism
-vacuum class, where only pairs of two non-resonant tori with $M_1M_2\ne0$ and equal infinite spectra remain; D at
-first order at the rapid-spin seed), and the exact points where each route stops. Nothing below is independently checked; "checked" means by this lane. By the evidence rules every statement
+constant-pressure fields, rigidity theorems in two classes not covered by X142 (B, B′, B″, B‴ in the
+harmonic-morphism vacuum class: **a nonsymmetric field of that class has no two QS tori whose $\lvert B\rvert^2$ is a
+rational function of the symmetry angle**, e.g. $\lvert B\rvert$ with finitely many harmonics; what remains there
+are pairs of non-resonant tori with $M_1M_2\ne0$ and transcendental profiles; D at first order at the rapid-spin
+seed), and the exact points where each route stops. In the harmonic-morphism class this is close to outcome (2) of
+the brief, but with a hypothesis on the profiles, so I still file it under (3). Nothing below is independently checked; "checked" means by this lane. By the evidence rules every statement
 of mine is a **CLAIM** until a referee has read it, also where a complete proof is written out; the table says which
-ones have a complete written proof. For a referee the items most worth reading are Theorems B′ and B″ (§3.1,
-written last, after 16:00) and Theorem D (§5.1).
+ones have a complete written proof. For a referee the items most worth reading are Theorems B′, B″ (§3.1) and
+B‴ (§3.2), all written after 16:00 and B‴ after 16:40, and Theorem D (§5.1).
 
 | # | Statement | Class | Versions | Scope | Evidence | Where |
 |---|---|---|---|---|---|---|
@@ -15,10 +18,11 @@ written last, after 16:00) and Theorem D (§5.1).
 | B | Two nested resonant QS tori force the azimuthal field | vacuum fields of the harmonic-morphism (Baird–Wood, C7) class | (I) and (C), resonant pairs only | exact, global, torus | CLAIM, complete proof §3; uses C7's strength formula (checked there to $10^{-40}$; its referee grade not looked up) and fact edee85c6 (ACCEPTED) | §3 |
 | B′ | (a) No torus has $\lvert B\rvert$ a nonconstant function of the potential: no QS torus with $M=0$. (b) Two nested QS tori that are resonant or have $M\ne0$ have the same Fourier spectrum of $\lvert B\rvert^{-2}$ in the potential. (c) So no pair of one resonant and one non-resonant torus; in a nonsymmetric field a QS pair consists of two non-resonant tori with $M_1M_2\ne0$ and equal spectra | same class | (I) and (C); (a) is a single-torus statement | exact, global, torus | CLAIM, complete proof §3.1; algebra checked exactly (sympy); uses C7's formula and C7's closed-line statement | §3.1 |
 | B″ | Two nested QS tori on which $\lvert B\rvert^{-2}$ is a trigonometric polynomial of the symmetry angle force the azimuthal field. So in a nonsymmetric field both profiles $b_s^{-2}$ have infinitely many harmonics | same class | (I) and (C) | exact, global, torus | CLAIM, complete proof §3.1; uses C7 §3 and fact c88d7cfc (ACCEPTED); top-coefficient identity checked exactly for degree $\le3$ | §3.1 |
+| B‴ | Two nested non-resonant QS tori ($M_1M_2\ne0$) whose profiles $\lvert B\rvert^{-2}$ are meromorphic in the complex potential near the real axis, with at least one pole, do not exist. With B, B′, B″: **no two QS tori with $\lvert B\rvert^2$ rational in $e^{i\eta}$ in a nonsymmetric field of the class** | same class | (I) and (C) | exact, global, torus | CLAIM, complete proof §3.2 (nine steps; written last, most in need of a referee); algebra of five steps checked exactly (sympy) | §3.2 |
 | C | Winding of the time-harmonics of $\lvert B\rvert^2$ on line space; reflection-closed fields have no transverse candidates with $M\ne0$; `first_test.md` §4 holds with one added hypothesis | as in A | — | exact | CLAIM, short complete proofs | §2 |
 | D | First-order two-torus problem at the rapid-spin seed = constant modulus of a harmonic function on two circles. For rational data: the order $d$ of the boundary function at the origin is nonzero, the winding $w$ has the sign of $d$, both circles carry the same $w$, $k=r^{\lvert w\rvert}$; the X144 waveform has no second circle; monomials are locally rigid; a moment identity forces modes of $N$ above $w$ | X144 chart, first order in $\nu$, force-free closed-line | first order only; (C) forced for rational data | first order, local in the family, torus | reduction: CLAIM, formal first order, from X144 (9)–(10); Theorem D, Lemmas E, F: CLAIM, complete proofs §5; algebra internally checked at 40 digits | §4–5 |
 | — | Whether a non-monomial two-circle solution exists (rational $d=\pm1$, or non-rational) | — | — | — | **open**; float64 searches in the real rational class found none (exploration, proves nothing) | §5.5 |
-| — | Two non-resonant tori with $M_1M_2\ne0$ and equal infinite spectra in the harmonic-morphism class | — | — | — | **open** | §3.1 |
+| — | Two non-resonant tori with $M_1M_2\ne0$ in the harmonic-morphism class whose profiles are transcendental (entire but not trigonometric polynomials, or with non-polar singularities) | — | — | — | **open** | §3.2 |
 
 Conventions: fact [5a3f3149] / X145 [caa0259d]. On a flux torus, $B^\flat\rvert_S=G\,d\varphi_B+I\,d\vartheta_B$ and
 $B=\nabla\psi\times\nabla(\vartheta_B-\iota\varphi_B)$. Angular QS with helicity $(M,N)$, coprime:
@@ -144,7 +148,7 @@ the reference tori the first-order problem is *formally balanced* (§5: one real
 but the linearised map is smoothing of infinite order, so the count gives no existence. Because the seed is rotation
 invariant, the count is balanced only when the second radius is itself counted as an unknown (§5.5).
 
-## 3. The harmonic-morphism vacuum class: resonant pairs force symmetry, mixed pairs do not exist
+## 3. The harmonic-morphism vacuum class: no two QS tori with rational profiles
 
 **Class (C7, `swarm/C7/harmonic_morphism_class.md`).** On a connected open $W\subset\mathbb R^3$ let $\zeta$ be defined
 by $N(\zeta)\cdot x=g(\zeta)$, $N=(1-\zeta^2,i(1+\zeta^2),2\zeta)$, $g$ holomorphic, and $B=\nabla\operatorname{Im}F(\zeta)\ne0$
@@ -200,7 +204,7 @@ torus gives two. *A single resonant torus is excluded as soon as an open set of 
 $W$* (a line through the hole of the torus does, if $W$ contains that chord). (ii) The López subclass was already
 closed by X145 for one torus; Theorem B is for general $(F,g)$.
 
-### 3.1 Pairs that are not both resonant (Theorem B′)
+### 3.1 Pairs that are not both resonant (Theorems B′, B″)
 
 **Types.** Let $V\subset W$ be a compact solid torus with $B$ tangent to $\partial V$. All lines in $V$ are closed,
 each projects once onto a closed level curve, and the potential $\chi=\operatorname{Im}F(\zeta)$ gains the same $T_0$
@@ -353,7 +357,115 @@ the Lagrange formula is part (3). **Scope.** Exact, global, any $(F,g)$, version
 $\lvert B\rvert^{-2}$, not on $\lvert B\rvert$: a profile such as $\lvert B\rvert=B_0(1+\epsilon\cos\eta)$ has
 infinitely many harmonics in $\lvert B\rvert^{-2}$ and is **not** covered.
 
-**Where this route stops.** Two T-type tori with $M_1M_2\ne0$ whose profiles have infinitely many harmonics. For every $m$ in the common spectrum and every $u\in J$,
+### 3.2 Profiles with a pole (Theorem B‴)
+
+**Theorem B‴ (meromorphic profiles).** Let $S_1,S_2$ be as in Theorem B, both T-type with $M_1M_2\ne0$, with
+profiles $f=\hat\beta_1$, $h=\hat\beta_2$ ($\lvert B\rvert^{-2}$ as functions of the potential). Suppose $f$ and $h$
+extend to meromorphic functions on a strip $\lvert\operatorname{Im}\chi\rvert<s$ and at least one of them has a pole
+there. Then such a pair does not exist.
+
+**Corollary (rational profiles).** Let $B$ be in the class and not $a\nabla\phi$. Then no filling has two angular-QS
+levels on each of which $\lvert B\rvert^2$ is a rational function of $e^{i\eta}$, $\eta=M\vartheta_B-N\varphi_B$. In
+particular there are no two QS levels on which $\lvert B\rvert$ (or $\lvert B\rvert^2$, or $\lvert B\rvert^{-2}$) is
+a trigonometric polynomial of the symmetry angle. (Proof: pairs with an R-type torus or with $M=0$: Theorems B, B′.
+Otherwise $\hat\beta_j$ is rational in $e^{i\omega\chi}$, hence meromorphic on $\mathbb C$; if one has a pole, B‴; if
+none has, both are Laurent polynomials in $e^{i\omega\chi}$, B″.)
+
+**Proof of Theorem B‴.** Suppose the pair exists and $f$ has a pole $\chi_*$ (not real).
+
+*Step 0: four lines at every regular value.* Call $u_0$ a common regular value if it is a regular value of
+$u\rvert_{C_1}$ and of $u\rvert_{C_2}$. Let $u_0$ be one, and $x$ a point of a line $\sigma_0$ of $S_1$ with
+$u(\sigma_0)=u_0$. Since $u_\sigma(\sigma_0)\ne0$ the fibre through $x$ crosses $S_1$ transversally (Step 2 of
+Theorem B). The component of (fibre $\cap\,T_1$) through $x$ is a nondegenerate segment whose other endpoint lies on
+a line of $S_1$ with the same $u$, and the component of (fibre $\cap\,T_2$) containing it ends on two lines of $S_2$
+with the same $u$; all four crossings are transversal because $u_0$ is a regular value. So the conclusions of
+Lemma B1 hold for $u$ in a neighbourhood $J$ of $u_0$, with $\sigma_0$ one of the two lines of $S_1$. Notation: labels
+$\beta_2^-<\beta_1^-<\beta_1^+<\beta_2^+$ (the points of $S_2$ are the ends of the segment), $x=\beta-\frac12(\beta_1^++\beta_1^-)$,
+so the lines are at $x=-X_-,-\delta,\delta,X_+$ with $X_\pm>\delta>0$; phases $k_j^\pm(u)$;
+$\Delta_j=k_j^+-k_j^-$, strictly monotone with $\Delta_j'\neq0$ (proof of B′(b)). Below, $J$ is shrunk finitely often.
+
+*Step 1: poles match across the tori.* (3.2) holds for all complex $\chi$ in the strip, as an identity of meromorphic
+functions, for each $u\in J$. The term $f(\chi+k_1^+(u))$ has a pole at $\chi_0(u)=\chi_*-k_1^+(u)$. The term
+$f(\chi+k_1^-(u))$ has a pole there only if $\chi_*-\Delta_1(u)$ is a pole of $f$, which happens for a discrete set
+of $u$. So for all other $u$ one of $\chi_*-k_1^++k_2^\pm$ is a pole of $h$. The two sets
+$W_\pm=\{u\in J:\chi_*-k_1^+(u)+k_2^\pm(u)\in\mathrm{Poles}(h)\}$ are closed and their union is dense, hence all of
+$J$, so one of them contains an interval; on it the continuous function $\chi_*-k_1^++k_2^s$ takes values in a
+discrete set and is constant. So, on a smaller $J$, $k_2^s=k_1^++e_+$ for one sign $s$. The same argument for the pole
+of $f(\chi+k_1^-)$ gives $k_2^{s'}=k_1^-+e_-$, and $s'=-s$ because $\Delta_1$ is not constant.
+
+*Step 2: constant ratios.* For all $u\in J$ outside a discrete set, exactly the two terms $1^+$ and $2^s$ of (3.2)
+are singular at $\chi_0(u)$ (the term $2^{-s}$ would need $\chi_*+e_+\mp\Delta_2(u)\in\mathrm{Poles}(h)$). Their
+principal parts cancel, so the poles have the same order and $\lambda_1^+/\lambda_2^s$ is a constant; likewise
+$\lambda_1^-/\lambda_2^{-s}$.
+
+*Step 3: the four labels are rigid.* With the labels above,
+$$\frac{\lambda_1^+}{\lambda_2^+}=-\frac{(X_++X_-)(X_++\delta)}{2\delta(X_-+\delta)},\quad
+\frac{\lambda_1^-}{\lambda_2^-}=-\frac{(X_++X_-)(X_-+\delta)}{2\delta(X_++\delta)},\quad
+\frac{\lambda_1^+}{\lambda_2^-}=\frac{(X_++X_-)(X_--\delta)}{2\delta(X_+-\delta)},\quad
+\frac{\lambda_1^-}{\lambda_2^+}=\frac{(X_++X_-)(X_+-\delta)}{2\delta(X_--\delta)} .$$
+In either case ($s=+$: the first two are constant; $s=-$: the last two) the product and the quotient of the two
+constants give $X_++X_-=2R_0\delta$ and a linear relation between $X_\pm\pm\delta$, so $X_\pm/\delta$ are constants
+and all ratios $\lambda_i/\lambda_l$ are constant on $J$.
+
+*Step 4: the profiles are affinely related and the labels are concentric.* Group (3.2) as
+$\lambda_1^+\Phi_+(\chi+k_1^+)+\lambda_1^-\Phi_-(\chi+k_1^-)=0$ with
+$\Phi_+(\xi)=f(\xi)+\frac{\lambda_2^s}{\lambda_1^+}h(\xi+e_+)$, $\Phi_-(\xi)=f(\xi)+\frac{\lambda_2^{-s}}{\lambda_1^-}h(\xi+e_-)$,
+functions of one variable with constant coefficients. Then $\Phi_-(\xi)=\mu\,\Phi_+(\xi+\Delta_1(u))$ with the constant
+$\mu=-\lambda_1^+/\lambda_1^->0$, for all $u\in J$; so $\Phi_+$ has an interval of periods and is constant. Hence
+$h(\xi+e_+)=c_+(f(\xi)-\varphi_+)$ and $h(\xi+e_-)=c_-(f(\xi)-\varphi_-)$ with $c_\pm$ the constant ratios of Step 2
+up to sign, of equal sign. Comparing, $f(\eta-e_+)=\frac{c_-}{c_+}f(\eta-e_-)+\text{const}$ with $c_-/c_+>0$; a
+nonconstant periodic function allows this only for $c_-=c_+$. By the formulas of Step 3 this is $X_+=X_-=:R_0\delta$,
+$R_0>1$, and then $\mu=1$:
+$$h(\xi+e)=\epsilon R_0\,f(\xi)+\text{const},\qquad \epsilon=+1\ (s=+),\ \ \epsilon=-1\ (s=-).$$
+
+*Step 5: the conformal factor.* The quadratic (3.1) takes the values $v^\pm=f(\chi+k_1^\pm)$ at $x=\pm\delta$ and, by
+Step 4, $\epsilon R_0v^{\pm}+\text{const}$ at $x=\pm R_0\delta$ (for $\epsilon=-1$ with the two values exchanged). Its
+leading coefficient is the difference of the two half-sums divided by $(R_0^2-1)\delta^2$:
+$$a(u,\chi)=\mu(u)\,\bigl[A(\chi+k_1^+(u))+A(\chi+k_1^-(u))\bigr],\qquad \mu=\frac{1}{(R_0+\epsilon)\,\delta(u)^2},\qquad
+A=\tfrac\epsilon2f+\text{const}.$$
+
+*Step 6: the Liouville equation at a pole.* For fixed real $u$ the equation
+$a\Delta a-\lvert\nabla a\rvert^2+2a^3=0$ holds for complex $\chi$. Near the pole of $A(\chi+k_1^+(u))$, with
+$t=\chi+k_1^+(u)-\chi_*$ and $a=\mu c\,t^{-p}+\dots$: the first two terms give
+$\mu^2c^2p\,(1+k_1^{+\prime2})\,t^{-2p-2}$ and the third $2\mu^3c^3t^{-3p}$. So $p=2$ and
+$\mu c=-(1+k_1^{+\prime}(u)^2)$. The pole of $A(\chi+k_1^-(u))$ has the same $c$, so $k_1^{+\prime2}=k_1^{-\prime2}$,
+and since $\Delta_1'\ne0$: $k_1^\pm=\bar k\pm K(u)$ with $\bar k$ constant, $K'\neq0$, and
+$\mu(u)=(1+K'(u)^2)/\Lambda_0$, $\Lambda_0=-c>0$.
+
+*Step 7: residues.* Write $A=-\Lambda_0t^{-2}+r\,t^{-1}+\dots$ at the pole. With
+$\Sigma=A(\chi+K)+A(\chi-K)$ the equation is
+$(\log\mu)''\Sigma^2+\Sigma\Delta\Sigma-\lvert\nabla\Sigma\rvert^2+2\mu\Sigma^3=0$. At the pole of $A(\chi+K)$ its
+$t^{-6}$ coefficient vanishes and its $t^{-5}$ coefficient is $2(1+K'^2)\Lambda_0r-2K''\Lambda_0^2$; at the pole of
+$A(\chi-K)$ it is $2(1+K'^2)\Lambda_0r+2K''\Lambda_0^2$. Both vanish, so $K''=0$: $K=\kappa u+K_0$, and $\mu$ is constant.
+
+*Step 8: $\kappa^2=1$.* Now $a=\bar A(\xi)+\bar A(\eta)$ with $\bar A=\mu A$, $\xi=\chi+\kappa u$, $\eta=\chi-\kappa u$,
+and the equation reads
+$(1+\kappa^2)(\bar A_\xi+\bar A_\eta)(\bar A''_\xi+\bar A''_\eta)-(1+\kappa^2)(\bar A_\xi'^2+\bar A_\eta'^2)
+-2(1-\kappa^2)\bar A'_\xi\bar A'_\eta+2(\bar A_\xi+\bar A_\eta)^3=0$
+(subscripts: the argument). Apply $\partial_\xi\partial_\eta$, divide by $\bar A'_\xi\bar A'_\eta$, apply
+$\partial_\xi\partial_\eta$ again: $(1-\kappa^2)\,(\bar A''/\bar A')'(\xi)\,(\bar A''/\bar A')'(\eta)=0$. If
+$\kappa^2\ne1$ then $\bar A'$ is an exponential, impossible for a nonconstant real periodic function. So $\kappa=\pm1$.
+
+*Step 9: contradiction at a turning point.* Steps 1–8 give, on some subinterval of every neighbourhood $J$ of every
+common regular value $u_0$ and for the branch of $C_1$ through any line $\sigma_0$ over $u_0$:
+$dk_1/du=\pm1$, i.e. $k_{1,\sigma}^2=u_\sigma^2$. By continuity this holds at $\sigma_0$. Critical values have
+measure zero (Sard), so such $\sigma_0$ are dense in the open set $\{u_\sigma\ne0\}\subset C_1$, and
+$k_{1,\sigma}^2=u_\sigma^2$ on its closure. That set is not empty (Step 1 of Theorem B) and not all of $C_1$ ($u$ has
+a maximum on $C_1$), so it has a boundary point, where $u_\sigma=0$ and therefore $k_{1,\sigma}=0$. But $k_1'$ is
+nowhere zero because $M_1\neq0$. $\square$
+
+**Evidence.** CLAIM, complete proof above (written in the last hour of the lane; it needs a referee more than
+anything else here). The algebra of Steps 3, 5, 6, 7, 8 is checked exactly with sympy:
+`checks/pole_check.py` → `pole_check.txt`, six parts, PASS. Steps 0–2, 4 and 9 are by hand. **Scope.** Exact, global,
+any $(F,g)$, versions (I) and (C); both profiles must be meromorphic near the real axis with at least one pole.
+**Remark.** Steps 5–8 single out one local structure: $a=\bar A(\chi+u)+\bar A(\chi-u)$ with
+$\bar A'^2=-2\bar A^3+2c_2\bar A$ (a lemniscatic $\wp$-function), i.e. $\chi\pm u$ are sphero-conical (Liouville)
+coordinates of the sphere of directions. The Liouville equation alone allows it; it is the turning points of the
+base curve that exclude it. I did not check whether $A,c$ can be completed for that $a$; the proof does not need it.
+
+**Where this route stops.** Two T-type tori with $M_1M_2\ne0$ whose profiles have infinitely many harmonics and are not
+both meromorphic with a pole: entire profiles that are not trigonometric polynomials (for instance
+$\lvert B\rvert^{-2}=e^{\cos\eta}$), and profiles with branch points or essential singularities. For every $m$ in the common spectrum and every $u\in J$,
 (3.2) gives
 $$\hat\beta_{1,m}\bigl[\lambda_1^+e^{i\omega k_1^+}+\lambda_1^-e^{i\omega k_1^-}\bigr]
 +\hat\beta_{2,m}\bigl[\lambda_2^+e^{i\omega k_2^+}+\lambda_2^-e^{i\omega k_2^-}\bigr]=0 ,$$
@@ -590,7 +702,13 @@ $\nabla\phi$ (X142), the reference tori carry constant $\lvert B\rvert$ and the 
    share. So a resonant torus cannot coexist with a non-resonant one, and what is left in that class is a
    same-spectrum pair of non-resonant tori. Two tori also determine the conformal factor $a$ of the direction
    sphere as a combination of three translates of the profiles; the Liouville equation is cubic in $a$, so
-   profiles with finitely many harmonics are impossible (Theorem B″), and what is left has infinite spectra. The winding of the phase ($M\ne0$) is what the argument uses; when
+   profiles with finitely many harmonics are impossible (Theorem B″), and what is left has infinite spectra.
+   For profiles with a pole in the complex potential the same equation is decisive in another way (Theorem B‴):
+   poles of the four translates must cancel across the two tori, which makes the four labels concentric and the
+   two profiles affinely related; the Liouville equation at the poles then forces the phases to move at unit speed
+   in the conjugate potential $u$ ($dk/du=\pm1$, sphero-conical coordinates on the sphere of directions), and
+   that is incompatible with the turning points of a closed base curve, where $dk/du$ must blow up. So the
+   obstruction in this class is not a count but the geometry of a closed curve in line space. The winding of the phase ($M\ne0$) is what the argument uses; when
    there is no winding ($M=0$) the Liouville equation excludes even one torus.
 3. At a seed with constant $\lvert B\rvert$ on its tori the first-order problem is clean: constant modulus of a
    harmonic function on two circles. The bending term fixes the holomorphic derivative at the axis. The only known
@@ -620,11 +738,12 @@ $\nabla\phi$ (X142), the reference tori carry constant $\lvert B\rvert$ and the 
 - **Proof of the two-circle conjecture**: residue and counting arguments settle $d=0$ only; for $d=1$ every such
   identity I tried is consistent (it yields $s_1=0$ instead of a contradiction). Positivity in the reproducing-kernel
   form $\sum_n\frac{1-r^{2n}}n\lvert s_n\rvert^2=2we\log\frac1r$ gives only $e\ge1$, $w\ge1$.
-- **Two non-resonant tori with $M_1M_2\ne0$ in the harmonic-morphism class**: (3.2) gives only equality of the
-  spectra (Theorem B′(b)), and the Liouville equation excludes finite spectra (Theorem B″). For infinite spectra
-  the remaining system (three translates of the profiles solving the Liouville equation, §3.1) was not decided:
-  the degree count of Lemma B2 has no analogue, and for profiles with poles in the complex potential the Liouville
-  equation only fixes the pole order (two) and the leading coefficient $-(1+k'^2)$ (hand computation).
+- **Two non-resonant tori with $M_1M_2\ne0$ in the harmonic-morphism class, transcendental profiles**: (3.2)
+  gives equality of the spectra (Theorem B′(b)), the Liouville equation excludes finite spectra (Theorem B″) and
+  profiles with a pole (Theorem B‴). For entire profiles that are not trigonometric polynomials the degree count of
+  Lemma B2 has no analogue (a growth argument of Wiman–Valiron type looks plausible but the $u$-derivatives are not
+  controlled by the maximum modulus in $\chi$), and for branch points or essential singularities the cancellation
+  of Step 2 of B‴ is not available in that form. Not decided.
 - **Searches**: a truncated-Fourier Levenberg–Marquardt search and two bounded least-squares searches in the complex
   rational class were badly posed (see §8 and NOTES); they are not evidence and their scripts were removed.
 
@@ -654,7 +773,9 @@ $\nabla\phi$ (X142), the reference tori carry constant $\lvert B\rvert$ and the 
    or $a$ independent of $\chi$, which is the subclass $F=k^{-1}\log\zeta$ of C7 §3 treated by X145 (hand; algebra
    in `checks/mixed_case_check.txt`, part (7)). The case $K_1\not\equiv0$ is open. One T-type torus with $M\ne0$ is
    also open.
-4. **Two non-resonant tori with $M_1M_2\ne0$ and infinite spectra in that class**: the system at the end of §3.1. A natural first step:
+4. **Two non-resonant tori with $M_1M_2\ne0$ and transcendental profiles in that class**: the system at the end
+   of §3.2. For profiles with a pole the matching described below as a heuristic is carried out rigorously in
+   Theorem B‴; what is missing is the same for entire profiles and for other singularities. A natural first step:
    $a=4\lvert\zeta'\rvert^2/(1+\lvert\zeta\rvert^2)^2$ with $\zeta$ holomorphic and periodic in $u+i\chi$, so
    the question is whether the spherical derivative of a periodic holomorphic map can be a sum of three travelling
    profiles with the phase differences of Lemma B1. A normal form of the whole class in the coordinate
@@ -691,6 +812,7 @@ $\nabla\phi$ (X142), the reference tori carry constant $\lvert B\rvert$ and the 
 - `result.md` (this file), `NOTES.md`.
 - `checks/mixed_case_check.py`, `.txt`: exact sympy checks of the algebra of Theorems B′ and B″ (§3.1), eleven
   parts, PASS.
+- `checks/pole_check.py`, `.txt`: exact sympy checks of the expansions in Theorem B‴ (§3.2), six parts, PASS.
 - `checks/lemma_checks.py`, `.txt`: exact check of the $(3,2)$ coefficients; Lemma F on the X144 waveform; Lemma E
   multiplier by finite differences. PASS.
 - `checks/rational_reduction_check.py`, `.txt`: identity checks for Theorem D, 40 digits, PASS.

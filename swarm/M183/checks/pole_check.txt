@@ -1,0 +1,7 @@
+(1) divided-difference weights and their ratios: PASS
+(2) leading pole coefficient for order p: PASS
+(3) pole of A(chi+K): t^-6 -> 0, t^-5 -> 2(1+kap^2) Lam0 r - 2 kap1 Lam0^2: PASS
+(4) pole of A(chi-K): t^-6 -> 0, t^-5 -> 2(1+kap^2) Lam0 r + 2 kap1 Lam0^2: PASS
+(5) separated form: N, d_xi d_eta N, and the second mixed derivative: PASS
+(6) leading coefficient of a quadratic from two symmetric pairs: PASS
+PASS
