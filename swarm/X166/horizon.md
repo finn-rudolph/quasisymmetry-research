@@ -107,3 +107,21 @@ $$
  \qquad \operatorname{sinc} x=\sin(x)/x .
 $$
 The scalar filter is the mean over $0\le v\le T$ of the squared modulus of the integral up to $v$, and takes value $T^2/3$ at $kd=0$. This statement needs no simplicity condition on the zeros. The [local comparator](phase.md) keeps the discrete sampling and first-order small-width inputs before taking the time-continuum limit.
+
+## 7. Checks at fixed exposure
+
+**Numerical CLAIM**, float64. [Script](horizon_check.py), [base](horizon_check.txt), [fine](horizon_check_fine.txt). On the starting fields at $s=.50$, use seven heights including the projected precession reversal and both sides of it. Use the full off-target polynomials in $\sqrt s$ for $f$. Compare the one-bounce integrals with formula (3), and the finite-count all-tip mean square at each pitch with the prediction in §6. Divide $\eta$ by $l=1,8,64,512$ and use $n=16l$, hence the fixed exposures $T=1.20525$ and $10.22315$ in QA0 and QH0. The phase comparison uses **signed** $\Delta/\eta$ including negative $w$ in QH0. The full response compares the complex coefficient vector $b_k/\eta$ including the initial phase. The table gives relative norms over the seven pitches, also over positive harmonics in the middle two columns.
+
+| Fine | Advance | Full coefficient | Twice half coefficient against full limit | All-tip squared score |
+|---|---:|---:|---:|---:|
+| QA0, $l=1$ | $5.18\,10^{-4}$ | .339 | .276 | .0417 |
+| QA0, $l=512$ | $1.94\,10^{-8}$ | .000773 | .000550 | .0000824 |
+| QH0, $l=1$ | $5.38\,10^{-4}$ | .0724 | .0524 | .0414 |
+| QH0, $l=512$ | $2.94\,10^{-8}$ | .000142 | .000103 | .0000819 |
+
+On both grids and both fields the four discrepancies decreased on each subdivision. These are checks of the width expansion and finite-duration limit at selected pitches. They are not estimates of the slope in the **large** exposure limit, or a test that a finite perturbation can be followed linearly through 8,192 bounces. They use the cached inputs of [redesign](redesign.md#replay).
+
+~~~sh
+SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/horizon_check.py
+SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/horizon_check.py --grid fine --half 960
+~~~

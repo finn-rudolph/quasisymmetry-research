@@ -50,3 +50,14 @@ $$
  \end{aligned}
 $$
 The first is constant in $n$ while the second grows quadratically, uniformly on the band up to positive comparison constants. Given any prescribed finite factor, take a sufficiently large **fixed** $n$, then sufficiently small positive $\epsilon$. By [tip (2)](tip.md#1-formula-and-proof), the actual RMS ratio in this model exceeds that factor. This conclusion uses limits in that order. The projected advance is identically zero, so the *simple* resonance hypothesis in [horizon](horizon.md) does not hold. This example cannot be used to infer unbounded actual excursions over time at fixed perturbation.
+
+## Numerical check
+
+**Numerical CLAIM.** In [radial_phase.py](radial_phase.py) use $h=.04,\ w=\sqrt5,\ s_0=.5,\ \eta=.4,\ D=12$, with uniform fractional height on $[.15,.85]$. Integrate the moment formulas with a sine substitution, and separately use the general [mirror operator](mirror.py) with seven radial nodes. See [first](radial_phase.txt) and [refined](radial_phase_fine.txt) results. The RMS ratio $T/C$ was 1.63056 at one bounce and 34.41462 at 32. The squared scores from the two methods agreed to relative discrepancy below $10^{-11}$ on both grids.
+
+For a sign and phase check integrate the unprojected equations directly for four bounces at three pitches and six launch phases. Compare the vector of all signed shifts divided by $\epsilon$ to the predicted first variation, using relative Euclidean norm. Decreasing $\epsilon$ from .001 to .000125 decreased the discrepancy from .0071085 to .00088855 in $C$, and from .0012444 to .00015554 in $T$. This includes the opposite mirrors. It does not test a small relative error on the individually vanishing return coefficients.
+
+~~~sh
+SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/radial_phase.py
+SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/radial_phase.py --fine
+~~~

@@ -126,6 +126,7 @@ def build(flux,tables,iota,N,s0,eta,b_ref,turns=32,band=(.09,.91),
     period=2*TAU/(abs(w0)*np.sqrt(depth*low))
     # The launch guard ensures the two crossing brackets at +/- pi,0.
     m=np.array([key[0] for key in keys],int)
+    poloidal,columns=np.unique(m,return_inverse=True)
     unique=np.unique(freqs)
     slots=[np.flatnonzero(freqs==k) for k in unique]
     cells=2*nq*len(keys)*nr
@@ -178,10 +179,11 @@ def build(flux,tables,iota,N,s0,eta,b_ref,turns=32,band=(.09,.91),
         adv.append(delta)
         times.append(float(events[2]))
         dl=(.5*dt[:,None]*weights_b).ravel()*(xi*xi/B+.5/y)/b_ref
+        waves=np.exp(1j*np.outer(t+chi,poloidal))
         for i,idx in enumerate(slots):
             k=unique[i]
             integral=L*(dl*np.exp(1j*k*phi))[:,None]
-            basis=np.exp(1j*np.outer(t+chi,m[idx]))
+            basis=waves[:,columns[idx]]
             factor=(1j*k*eta/w0)
             first=(integral[:nb].T@basis[:nb]).ravel()*factor
             both=(integral.T@basis).ravel()*factor

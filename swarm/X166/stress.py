@@ -25,6 +25,7 @@ def main():
     p.add_argument("--pitches",type=int,default=32)
     p.add_argument("--fine",action="store_true")
     p.add_argument("--file",default="all_restored")
+    p.add_argument("--names",nargs="+",default=TAGS)
     p.add_argument("--out",default="stress.json")
     a=p.parse_args()
     path=tr.HERE/a.out
@@ -41,7 +42,7 @@ def main():
         eta=.04*abs(ref.w)/np.sqrt(ref.depth)
         print(key,"reference B",normal,"eta",eta,"edge",bound[1],flush=True)
         rows=[]
-        for tag in TAGS:
+        for tag in a.names:
             start=time.perf_counter()
             f,outer,central=proposal(key,tag,field,bound,a.file)
             data=radial_data(f,outer,central,g,normal)

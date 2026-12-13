@@ -39,6 +39,10 @@ def main():
             f.bp=ref.bp.copy()
             f.c[:,off]*=eps
             f.bp[:,off]*=eps
+            # The direct path consumes the same signed spectrum via the
+            # packed tuple. Changing f.c alone leaves that tuple unscaled.
+            f.spec=(f.P,f.w,f.m,f.k,f.c,f.spec[-1])
+            f.samples=None
             # Use the actual mean inverse square of the scaled finite series.
             f.inv2=np.mean((1.+bounce.angular(f.c,f.m,f.k,(384,384)))**(-2))
             if i==0 and abs(f.inv2/ref.inv2-1)>1.e-8:
@@ -50,6 +54,10 @@ def main():
             # G1/eps has asymptotic slope R/(2 ln 2 eps) in ln(1/eps).
             slope=None if previous is None else (t["G1"]-eps*previous)/U
             print(eps,G,G/R,G/U,t["G1"],slope,t["G2_"+str(g.ref)]/G,G/t["P"],t["root_err"],flush=True)
+            if i==0:
+                D0=t["D"]
+            if not .8<t["D"]/(eps*D0)<1.2:
+                raise ValueError("Direct radial drift did not scale with the test perturbation")
             previous=t["G1"]/eps
     print("DONE")
 

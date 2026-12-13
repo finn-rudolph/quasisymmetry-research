@@ -125,13 +125,8 @@ class Kernel:
         return result
 
 
-def build(table,iota,N,band=(.15,.85),pitch_nodes=128,bounce_nodes=512):
-    """Build response (7) of response.md, for a dominant first harmonic.
-
-    The well guard is intentionally sufficient rather than necessary.
-    Constructs only the off-target blocks present in the table. Include
-    zero-valued pairs explicitly if those directions may be varied later.
-    """
+def _basis(table,iota,N,band,pitch_nodes,bounce_nodes,observe=None):
+    """Unweighted W, well checks and pitch data shared with advance.py."""
     N=integer(N)
     b0=validate(table)
     w=float(iota)-N
@@ -209,6 +204,8 @@ def build(table,iota,N,band=(.15,.85),pitch_nodes=128,bounce_nodes=512):
             raise ValueError("Unresolved turning point quadrature")
         time=dt/((1+target)*np.sqrt(speed2))
         T0[sel]=time.sum(axis=1)
+        if observe is not None:
+            observe(sel,t+center,time,speed2,target)
         if not keys:
             continue
         drive=time*.5*(1+speed2)/(1+target)
@@ -218,12 +215,29 @@ def build(table,iota,N,band=(.15,.85),pitch_nodes=128,bounce_nodes=512):
     answer.probability=float(weights@T0/(4*np.pi*v2))
     if not 0<answer.probability<1:
         raise ValueError("Invalid projected band probability")
-    # Include the conjugate (k<0) energy and convert back to raw coefficients.
-    W*=np.sqrt(2*weights/(4*np.pi*w*w*v2*T0))[:,None]*(freq/b0)[None,:]
-    for k in kk:
+    return answer,W,weights,T0,v2
+
+
+def _factor(answer,W):
+    freq=answer.frequency
+    for k in np.unique(freq):
         ids=np.flatnonzero(freq==k)
         answer.groups.append((ids,np.linalg.qr(W[:,ids],mode="r")))
     return answer
+
+
+def build(table,iota,N,band=(.15,.85),pitch_nodes=128,bounce_nodes=512):
+    """Build response (7) of response.md, for a dominant first harmonic.
+
+    The well guard is intentionally sufficient rather than necessary.
+    Constructs only the off-target blocks present in the table. Include
+    zero-valued pairs explicitly if those directions may be varied later.
+    """
+    answer,W,weights,T0,v2=_basis(table,iota,N,band,pitch_nodes,bounce_nodes)
+    w,b0,freq=answer.w,answer.b0,answer.frequency
+    # Include the conjugate (k<0) energy and convert back to raw coefficients.
+    W*=np.sqrt(2*weights/(4*np.pi*w*w*v2*T0))[:,None]*(freq/b0)[None,:]
+    return _factor(answer,W)
 
 
 def summarize(data,nq,nb,gradient=False):

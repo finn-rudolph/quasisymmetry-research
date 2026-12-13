@@ -62,3 +62,5 @@ The closest range–joint comparison for the all-tip RMS was QH0 at $s_0=.65$, h
 ~~~sh
 SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/close.py
 ~~~
+
+**Numerical CLAIM.** [Log](close.txt) and [numbers](close.json). The higher-resolution all-tip ratios were .999659, .999709 and .999710 for $16\times96$, $24\times192$ and $32\times384$ labels and heights. The corresponding maximum-excursion ratios were .997932, .998230 and .998128. The sign persisted in these checks. A .03% difference has very little weight in my recommendation. The tests share the field representation and the chosen set of pitches.

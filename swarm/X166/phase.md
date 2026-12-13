@@ -22,3 +22,21 @@ SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/orbit.py --grid bas
 SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/orbit.py --grid fine --fine --turns 32 --file phase_restored --names kick advance --lines 20 --pitches 96 --out phase_orbit_fine.json
 SW_THREADS=1 swarm/sw run X166 -u swarm/X166/phase_audit.py
 ~~~
+
+## Matched control for several launch settings
+
+A second control addresses the actual recommendation from [the transfer study](transfer.md). The following specification precedes both local-control optimizations. Match **all twelve** training settings, per-setting normalizations, caps at 110% of the original predicted joint scores, training sensitivity interpolation, budget, restoration, then **all eight** verification settings of that study in each family. Change only the single-bounce input in the score to **local with advance** above. Evaluate its projected strength and derivative from the actual launch surface of the starting fit. Hold $b_*$ and physical $\eta$ fixed across launch radii. The local routine internally normalizes by each launch surface's $B_{00}(s)$ so it must also use $\eta b_*/B_{00}(s)$ and divide the interpolated spectrum perturbation by that same local strength scale. The physical $s$ derivative is taken with this normalization held fixed. The width factor in each training setting multiplies $\eta$ as before.
+
+Compare all-tip and maximum-displacement RMS at each setting, plus geometric means and worst ratios. An extra term with little gain relative to this baseline has a weaker claim on computing time. The set of families, operating points and metrics is the one already examined. No new validation set is claimed.
+
+[Code for the proposal](phase_range.py), [tracking](stress.py), [comparison](phase_range_audit.py). The new track files only contain these extra proposals. Use the earlier [range and comparison files](transfer.md#new-steps) unchanged.
+
+~~~sh
+SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/phase_range.py
+SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/phase_range.py --grid fine --nq 192 --out phase_range_fine.json
+SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/reversal_design.py --restore phase_range_fine --grid fine --names local_range --labels 2048 --out phase_range_restored.json
+SW_THREADS=1 swarm/sw run X166 -u swarm/X166/step_audit.py phase_range phase_range_fine --restore phase_range_restored
+SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/stress.py --file phase_range_restored --names local_range --out phase_stress.json
+SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/stress.py --file phase_range_restored --names local_range --grid fine --fine --lines 12 --pitches 56 --out phase_stress_fine.json
+SW_THREADS=1 swarm/sw run X166 -u swarm/X166/phase_range_audit.py
+~~~

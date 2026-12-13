@@ -65,6 +65,13 @@ $$
 Integration by parts twice reduces this to the log-sine integral, evaluated by reflection and the double-angle formula. For the first power the integral on a fixed symmetric interval is $(4a/\pi)\log(1/a)+O(a)$, directly from the tail $1/x+O(x^{-3})$. Since $x\log x$ is bounded on any bounded positive interval, replacing the logarithm by $\log(1/\epsilon)$ costs $O(\epsilon)$. The case $a=0$ follows by continuity. Integrate over $u$ and add the zeros. This proves (2).
 
 
+**A finite-difference consequence.** For the absolute angle the remainder after division by $\epsilon$ in (2) has a finite limit. To see this, work on a fixed symmetric interval in $z$ about each crossing. In the integrand of $\mathcal G_1/\epsilon$ first replace the density with Jacobian and the numerator $A/\epsilon$ at this $z$ by their limiting functions. They change by $O(\epsilon)$. For the density the integrated error is $O(\epsilon\log(1/\epsilon))$. For the numerator use boundedness on $|z|\le\epsilon^2$ and an $O(\epsilon/|z|)$ error elsewhere. Next subtract the integrand formed with those two limiting functions frozen at $z=0$. After division by $\epsilon$ the difference is uniformly bounded, since each function varies by $O(|z|)$ and the arctangent is Lipschitz. It converges at each $z\ne0$. The frozen integral divided by $\epsilon$ minus the logarithmic term converges by direct integration, also after averaging in $u$ since $x\log x$ is bounded on bounded positive sets. The complementary intervals away from the zeros converge by ordinary dominated convergence. Therefore when $\mathcal R>0$,
+$$
+  \frac{\mathcal G_1(\epsilon)-\mathcal G_1(4\epsilon)/4}
+       {(8\log 2/\pi)\,\epsilon\,\mathcal R}\longrightarrow 1 .
+$$
+The same reasoning works on a fixed discrete set of phases with that set's own absolute mean. This tests the logarithmic slope without needing the unknown constant term.
+
 ### Radial derivative and label convention
 
 For vacuum $I=0$, $G$ is constant. Write $\alpha=\theta-\iota\phi=\chi_0-wu$ and $\phi=u+t/w$, both on a lift. Compute $\partial_s$ at fixed physical turning field, $\alpha$ and integration variable $\phi$ in the arclength integral. Endpoint terms vanish. With $p(B,y)=(1-B/(2y))/(B^2\sqrt{1-B/y})$ one gets
@@ -118,3 +125,16 @@ in $C^1$, where $t_q=2\arcsin\sqrt q$. Substitution $\sin(t/2)=\sqrt q\sin v$ pr
 
 The numerator in the angle, on the same scale, is $\delta (a+O(r))$. A sub-band away from the zero gives the strictly positive quadratic lower bound. Uniform expansion gives the asymptotic without a crossing. With a crossing use $z=rZ/(\psi_c T)$ near the simple zero and then $x=z/\delta$ in the conditional integral. The inverse Jacobians and conditional densities converge at each fixed $x$ and stay bounded. The squared angle is dominated by $C/(1+x^2)$, so dominated convergence and the same integral as in (2) give (5). This proof allows an $O(r)$ displacement in $q$ much larger than $\delta$. A zero coinciding with a band edge requires further information for an asymptotic. A repeated zero at finite radius need not have the scaling of (2).
 
+
+## 3. Internal scaling check
+
+**Numerical CLAIM**, [code](angle_scale.py), [small grid](angle_scaled.txt), [fine grid](angle_scaled_fine.txt). Use the QA0 and QH0 starting spectra and their physical radial derivatives at $s=.41$ on the fine tori. Multiply all off-target components of both tables by $\epsilon=4^{-j}$ for $0\le j\le5$, with the same $w$ and shear. Recompute the normalization $\overline{B^{-2}}$ and the asymmetric line integrals for each artificial spectrum. These are angular tests, without solving force balance at the scaled amplitudes. Use the grids and zero-resolving quadrature of [second](second.md#computation).
+
+Let $R_\epsilon=(8\log2/\pi)\epsilon\mathcal R$. The fine-grid $\mathcal G_2/R_\epsilon$ went from .98134 to 1.00004 in QA0 and .94170 to .99995 in QH0. With the same phase grid in numerator and denominator the last ratios were .999981 and .999944. The absolute-angle slope tests above with that same angular mesh gave 1.000072 and 1.000020 at the last step. The small-grid ratios at that step were within .00034 of unity for the squared angle and .00009 for the slope. The 192-node global unsplit Gauss rule gave only 0.57% of the resolved QH0 squared-angle integral at the smallest amplitude.
+
+The first implementation of **this scaling test only** failed to replace the strength in the packed input to the direct quadrature, while the linear estimate used the scaled spectrum. [Original output](angle_scale.txt) and [original fine output](angle_scale_fine.txt) are marked superseded. The corrected script resets that input and checks the concomitant scaling of the direct radial response. The [design comparisons](second.md) build a new spectrum object for each actual torus and do not copy and rescale one.
+
+~~~sh
+SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/angle_scale.py
+SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/angle_scale.py --grid fine
+~~~

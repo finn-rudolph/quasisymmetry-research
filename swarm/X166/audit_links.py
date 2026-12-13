@@ -31,7 +31,8 @@ def main():
     docs=list(HERE.glob("*.md"))
     for f in docs:
         for line,s in enumerate(f.read_text().splitlines(),1):
-            for match in re.finditer(r"\]\(([^()\s]+)\)",s):
+            # Avoid a TeX bracket followed by evaluation of a function, e.g. in area.md.
+            for match in re.finditer(r"(?<!\\big)\]\(([^()\s]+)\)",s):
                 url=urllib.parse.urlsplit(match[1])
                 if url.scheme:
                     continue

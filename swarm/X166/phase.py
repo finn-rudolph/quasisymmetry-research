@@ -30,25 +30,32 @@ def continuum(x):
     return ans
 
 
+def increments(surf,c,nq):
+    # Inputs c and B for this calculation both use the local B00.
+    x,wt=roots_legendre(nq)
+    q=WIDER[0]+.5*(WIDER[1]-WIDER[0])*(x+1.)
+    w=surf.w
+    for i,value in enumerate(q):
+        Z,_,_,W=surf.projected(value,True)
+        d=2.*Z/(w*abs(w))
+        A=1j*(W[:,:,None]*c).sum(axis=0)
+        yield wt[i],d,A
+
+
 def predict(surf,c,eta,nq):
     k=surf.P*surf.k[surf.k>0]
     w=surf.w
     count=c.shape[-1]
     mats={key:np.zeros((count,count)) for key in ["kick","advance","continuum"]}
-    x,wt=roots_legendre(nq)
-    q=WIDER[0]+.5*(WIDER[1]-WIDER[0])*(x+1.)
     delta=[]
-    for i,value in enumerate(q):
-        Z,_,_,W=surf.projected(value,True)
-        d=2.*Z/(w*abs(w))
-        A=1j*(W[:,:,None]*c).sum(axis=0)
+    for wt,d,A in increments(surf,c,nq):
         b=(2*eta/abs(w))*A
         delta.append(eta*d)
         for key,phase in [("kick",0.),("advance",eta*d)]:
-            mats[key]+=.5*wt[i]*quadratic(.5*b,b,phase,k,N)
+            mats[key]+=.5*wt*quadratic(.5*b,b,phase,k,N)
         # Continuum of event times at exposure N*eta.
         scale=N*N*continuum(k*d*N*eta)
-        mats["continuum"]+=wt[i]*np.real(b.conj().T@(b*scale[:,None]))
+        mats["continuum"]+=wt*np.real(b.conj().T@(b*scale[:,None]))
     return mats,[min(delta),max(delta)]
 
 

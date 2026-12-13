@@ -56,3 +56,20 @@ SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/euclidean.py --turn
 SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/euclidean.py --turns 32 --labels 4 --pitches 5 --names joint tip range --grid fine --qa 432 --qh 216 --line-steps 80 --rings 7 --out euclidean_fine.json
 SW_THREADS=1 swarm/sw run X166 -u swarm/X166/euclidean_audit.py euclidean_base euclidean_fine
 ~~~
+
+## Results on the six fields
+
+**Numerical CLAIM**, float64. [Base](euclidean_base.json), [fine](euclidean_fine.json), [paired audit](euclidean_summary.txt), [audit code](euclidean_audit.py). Both integrations returned all 64 events for each of the 120 launches at both resolutions. The table uses the fine grid and the signed vector $v$ of all launch-to-tip displacement values in $s$ for each of the six fields. Compare direct output $v_D$ with flux-model output $v_F$. The last column is included to show the effect of selecting just 20 launches. It is not a refined estimate of the launch average.
+
+| Field | Step | $\|v_F-v_D\|_2/\|v_D\|_2$ | Largest absolute difference in $s$ | Direct all-tip RMS relative to joint on this sample |
+|---|---|---:|---:|---:|
+| QA0 | Joint | $5.30\,10^{-7}$ | $2.12\,10^{-9}$ | 1 |
+| | Tip | $1.01\,10^{-6}$ | $2.24\,10^{-9}$ | .549 |
+| | Range | $6.68\,10^{-7}$ | $2.18\,10^{-9}$ | .818 |
+| QH0 | Joint | $1.09\,10^{-8}$ | $8.20\,10^{-11}$ | 1 |
+| | Tip | $1.62\,10^{-8}$ | $1.23\,10^{-10}$ | .682 |
+| | Range | $1.27\,10^{-8}$ | $1.06\,10^{-10}$ | .843 |
+
+Across all events in the refined comparison, the largest absolute differences in $\tau$, lifted $\phi$ and angle $t$ modulo $2\pi$ were below $6.40\,10^{-6},1.27\,10^{-8},9.4\,10^{-9}$. The largest alternate-section change in $s$ was below $7.46\,10^{-12}$. Maximum direct normalized energy defect was below $7.4\,10^{-12}$. Relative changes in the **signed vector** under refinement were below $7.12\,10^{-8}$ in the direct solves and $1.10\,10^{-6}$ in the flux-coordinate solves. This small matched test supports using the latter for these orbits. Numerical agreement does not establish small errors in all possible trajectories. The finite guiding-center ordering, source fields, launch states and geometric section solves are common assumptions. Flux assignment at mirrors still requires local field-line information.
+
+The difference between .549 here and .663 in the [denser launch test](orbit.md#thirty-two-bounce-comparison), both for the same QA0 tip-to-joint ratio, illustrates a much larger effect of **which orbits are sampled**. The small grid deliberately oversamples the neighborhood of a reversal by putting a fifth of the pitch weight at .828. Treat the dense results as the estimates of uniform-pitch means.

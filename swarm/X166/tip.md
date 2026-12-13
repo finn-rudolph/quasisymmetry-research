@@ -80,3 +80,20 @@ SW_THREADS=1 swarm/sw run X166 -u swarm/X166/step_audit.py tip_steps tip_steps_f
 A local model needs **absolute** error control to justify comparing two small scores. Suppose each feasible choice $i$ has actual RMS $L_i$ and forecast $\widehat L_i$ with $|L_i-\widehat L_i|\le e_i$. The forecast winner beats a competitor if $\widehat L_i+e_i<\widehat L_j-e_j$. With a common error $e$ an exact forecast minimizer is at worst $2e$ above the best $L$. This follows by the triangle inequality on the two scores. An additional objective optimization residual measured in RMS adds to that allowance. Bounds on *squared* costs require conversion. An optimizer gap for the frozen problem alone gives no such physical error bar.
 
 For a compact smooth family with uniform simple crossings, bounded derivatives and fixed horizon, the proof of (2) gives an $O(\epsilon^2)$ error in RMS for a uniformly $O(\epsilon)$ perturbation with the indicated derivative bounds. Applying this to a true optimization step also requires an equally good spectrum and response approximation, and uniform control of the symmetric inputs. For longer windows a [further argument](horizon.md#4-control-of-the-actual-displacements) controls the actual orbit error through a specified growing count. The constants have not been computed for the test fields. The figures in [orbit](orbit.md#thirty-two-bounce-comparison) and [transfer](transfer.md) use **recomputation**, not a certification by any of these estimates.
+
+## 5. Signed response, separately from design choice
+
+**Numerical CLAIM**, [base](tip_check.txt), [fine](tip_check_fine.txt), [code](tip_check.py). On each original field at the nominal width compare (2) with the [asymmetric trajectory solver](orbit.md) for 12 lines, 13 midpoint pitches and eight full bounces. Scale all off-target strengths by $\epsilon$, including their radial variation. This is a check on the equations for interpolated strength, without asserting a physical equilibrium after that scaling. Subtract the numerical zero-ripple displacement before dividing by $\epsilon$. Use the full 7- or 9-node radial polynomials and recompute the launches at each $\epsilon$.
+
+| Fine, relative RMS difference on signed shifts | QA0 | QH0 |
+|---|---:|---:|
+| $\epsilon=1$ | 0.01892 | 0.05876 |
+| $\epsilon=1/512$ | 0.00003766 | 0.0001166 |
+| Difference in predicted signed shifts from using three training radii instead of the full polynomial | 0.000750 | 0.0000591 |
+
+Rounded up. At $\epsilon=1$ the ratio of actual RMS to the predicted RMS was 1.00082 and 0.99973 even though the **individual signed signals** differed more. At $1/512$ the raw discrepancies without zero-ripple subtraction were also below $0.00003766$ and $0.0001166$. For each pitch the quadratic form (3) agreed relatively within $10^{-14}$ with explicitly summing the squared first-order shifts at 384 uniform phases. The last row is a different comparison, holding $\epsilon$-linear physics fixed while varying only the representation of the off-target data.
+
+~~~sh
+SW_THREADS=4 swarm/sw run X166 -u swarm/X166/tip_check.py
+SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/tip_check.py --grid fine --half 960
+~~~

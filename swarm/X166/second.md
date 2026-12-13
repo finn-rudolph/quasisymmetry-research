@@ -86,3 +86,16 @@ SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/precession.py --gri
 SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/precession.py --grid fine --fine --steps all_restored --skip-zero --budget 2 --names E response joint root capped tip tipcap range --out precession_restore_fine.json
 SW_THREADS=1 swarm/sw run X166 -u swarm/X166/precession_audit.py precession_restore_fine --restore --origin precession_primary_fine --base precession_restore --old precession_primary_fine precession_new_fine
 ~~~
+
+### What happened to the reversal-optimized steps?
+
+**Numerical CLAIM** before nonlinear restoration. [Base](precession_new.json), [fine](precession_new_fine.json), [audit of all 30 fields](precession_total_summary.txt). The four-ring means of $\mathcal G_2$ for these steps changed by at most .064% under the same refinement. The table gives ratios to the joint step at the large budget, using the resolved test at the four withheld radii.
+
+| Field and reversal step | $\mathcal G_2$ | $\mathcal G_1$ | $E$ | Middle radial RMS |
+|---|---:|---:|---:|---:|
+| QA0 alone | .1465 | 1.1518 | 3.136 | 2.812 |
+| QA0 with caps | .3838 | .6716 | 1.097 | 1.094 |
+| QH0 alone | .1850 | .9038 | 2.016 | 2.349 |
+| QH0 with caps | .2568 | .6076 | 1.106 | 1.117 |
+
+The estimate and direct squared-angle integral selected the same winner among the eight proposals here, reversal alone. Both fields favored capped reversal for the **absolute** angle. The distinction matters even for the angle proxy. The free QA0 step increased the absolute angle over joint. Also, the estimate itself was only .538 of the true four-surface squared angle on QA0 and .746 on QH0 for the free reversal steps, versus .983 and .929 with caps. The largest single-surface relative error in the estimate increased to 58.4% in the extended comparison. Optimizing a leading term can make previously small omissions important. The predicted caps did not strictly hold on the QH0 test radii.

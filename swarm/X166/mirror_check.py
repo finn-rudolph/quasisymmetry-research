@@ -1,8 +1,10 @@
 """Sensitivity, symmetry and cross-implementation tests for mirror.py."""
 from __future__ import annotations
 import copy
+import argparse
 import json
 import sys
+import time
 import traceback
 
 import numpy as np
@@ -82,16 +84,18 @@ def synthetic():
         raise ValueError("Unexpected acceptance")
 
 
-def origin(lib,case):
+def origin(lib,case,args):
     key=case["key"]
     field,bound=initial(key,lib,True)
     ref=sample(field,bound)
-    grid=GRIDS["base"]
-    nq,nb,turns,tol=24,320,16,1.e-11
+    grid=GRIDS[args.grid]
+    nq,nb,turns,tol=args.pitch,args.leg,args.turns,args.tol
     basis=Basis(ref,field,bound,matrices(case),grid,nb,tol)
     # Truncated off-line spectrum to keep the stand-alone map small.
     full=(np.abs(ref.m[:,None])<=3)&(np.abs(ref.k[None,:])<=5)
     full|=ref.k[None,:]==0
+    if args.full:
+        full[:]=True
     basis.co[:,~full]=0.
     ids=np.argwhere(full)
     x=-np.cos(np.linspace(0,np.pi,grid.nr))
@@ -101,8 +105,17 @@ def origin(lib,case):
     N=int(field.helicity)
     tables=[{(int(ref.m[i]),int(N*ref.m[i]-ref.P*ref.k[j])):row[i,j] for i,j in ids}
             for row in spec]
+    start=time.perf_counter()
     op=build(radii,tables,N+V@basis.w,N,.5,basis.eta,1.,turns,WIDER,nq,nb,tol)
+    dt=time.perf_counter()-start
+    timings=[]
+    for _ in range(12):
+        t=time.perf_counter()
+        cost,g=op.cost_gradient()
+        timings.append(time.perf_counter()-t)
     mirror=op.cost_gradient()[0]
+    print(key,"construction s",dt,"median value and gradient s",np.median(timings),
+          "complex variables",g.size,"D",np.sqrt(mirror),flush=True)
     x,weights=roots_legendre(nq)
     direct=0.
     for q,w in zip(WIDER[0]+.5*(WIDER[1]-WIDER[0])*(x+1),weights,strict=True):
@@ -116,10 +129,19 @@ def origin(lib,case):
 
 
 def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("--full",action="store_true")
+    p.add_argument("--grid",choices=["base","fine"],default="base")
+    p.add_argument("--pitch",type=int,default=24)
+    p.add_argument("--leg",type=int,default=320)
+    p.add_argument("--turns",type=int,default=16)
+    p.add_argument("--tol",type=float,default=1.e-11)
+    args=p.parse_args()
+    print("parameters",vars(args),flush=True)
     synthetic()
     lib=tr.library()
     for case in load("redesign_steps_fine"):
-        origin(lib,case)
+        origin(lib,case,args)
     print("DONE")
 
 
