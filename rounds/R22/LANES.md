@@ -1,4 +1,4 @@
-Last updated 2026-12-13 07:00 by the orchestrator
+Last updated 2026-12-13 07:01 by the orchestrator
 
 # Round 22: lanes
 
@@ -59,6 +59,10 @@ Keep the alternative direct projection in reserve during review.
 
 ### Alternatives if a gap remains
 
+- **X163 in reserve, never launched.** The [brief](../../swarm/X163/BRIEF.md)
+  tests a tilt pole over generic curvature at clock infinity. The [pilot](../../swarm/X163/brief/pilot.md)
+  regularizes the forced equations. Combine with [X158's bounded case](../../swarm/X158/bounded.md)
+  if X161's curvature projection leaves a gap. Both proofs await review.
 - **Area preservation.** Can Euclidean flatness and periodicity force $K(|K|^2)=0$ for the normalized
   symmetry generator on a regular tube with the full current profile? Try integrating the remaining
   curvature equations along the circle action. [X77](../../knowledge/graph/6628b8e7.md) then gives a

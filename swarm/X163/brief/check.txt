@@ -1,0 +1,14 @@
+DA and D^2 W pivots 8G/3 and -G. Q3 has W1^2 coefficient 4G/k^2.
+both polar increments verified with both pairs
+mcR 1300 signed terms by oscillator degrees [((0, 0, 0), 1156), ((0, 1, 0), 10), ((1, 0, 0), 133), ((2, 0, 0), 1)]
+  residual c/m terms 0
+E 5674 signed terms by oscillator degrees [((0, 0, 0), 5050), ((0, 0, 1), 2), ((0, 1, 0), 41), ((1, 0, 0), 574), ((2, 0, 0), 7)]
+  residual c/m terms 12
+E2 5263 signed terms by oscillator degrees [((0, 0, 0), 4722), ((0, 0, 1), 2), ((0, 1, 0), 34), ((1, 0, 0), 499), ((2, 0, 0), 6)]
+  residual c/m terms 0
+Q first-pair terms after subtraction 0 second-pair terms 0 strictly lower for L < 1
+C first-pair terms after subtraction 11 second-pair terms 0 strictly lower for L < 1
+M first-pair terms after subtraction 77 second-pair terms 7 strictly lower for L < 1
+E2 first-pair terms after subtraction 270 second-pair terms 21 strictly lower for L < 1
+coefficient on g after Q substitution v*(v + 2)*(8*v**3 + 68*v**2 + 120*v - 91)/15
+PASS
