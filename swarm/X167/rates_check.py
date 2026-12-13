@@ -58,10 +58,6 @@ def test(n, width, ks, nonuniform=False):
         return np.mean(x*weight)
     def dl(x):
         return np.fft.ifft(1j*omega*np.fft.fft(x)).real/speed
-    def dt(z):
-        if z.ndim==1:
-            return np.fft.ifft(1j*omega*np.fft.fft(z))/weight
-        return np.stack([dt(w) for w in z.T],axis=-1)
     def prim(z):
         coef=np.fft.fft(weight*(z-avg(z)))
         coef[omega==0]=0
@@ -72,7 +68,6 @@ def test(n, width, ks, nonuniform=False):
     nr=Xtheta[:,1]/speed
     a=(rho*u)**2
     P=-integrate(rho*(u*dl(u)**2+kap**2*u**3)-kap*nr*u**3/3)/F3
-    db_over_b=-P*avg(a)-2*b*F1
     if nonuniform:
         C0=integrate(rho*u*(2*P*a**2*kap*u
                      +2*u*(dl(dl(u*a))+(2*kap**2+kap*nr/rho)*u*a)))
@@ -81,10 +76,55 @@ def test(n, width, ks, nonuniform=False):
     xi=prim(-2*b*kap*u)
     C2=avg((xi-avg(xi/rho**2)/avg(1/rho**2))**2/rho**2)/b**5
     c0,c2=b*b*P*C0,b*b*P*C2
+    D, Dprime, balance, nu_pred, C_error, pair = surface_jets(
+        planar, Xtheta, speed, kap, u, P, 0.)
+    print(f'n={n} nonuniform={nonuniform} width={width:.3f} tip={tip:.11g} b={b:.10g} P={P:.10g}')
+    print(f'weighted F1={F1:+.4g} F3={F3:+.8g} F5={F5:+.8g} C0={C0:.9g} C2={C2.real:.9g}')
+    print(f'abs D={abs(D):.2e} abs E-HD={abs(balance):.2e} abs Dprime={abs(Dprime):.2e}')
+    ok=F3<0<F5 and P>0 and c0>0 and c2.real>0 and abs(D)<1e-10 and abs(balance)<1e-10
+    for k in ks:
+        nu,omega_calc=pair(k)
+        target=-c0-c2*k*k
+        rel=abs(omega_calc-target)/abs(target)
+        print(f'  k={k} |nu|={abs(nu):.2e} surface={omega_calc.real:+.10g} prediction={target.real:+.10g} rel.err={rel:.2g}')
+        ok=ok and rel<1e-8 and abs(nu)<1e-8 and abs(Dprime)<1e-8
+    return ok
+
+
+def surface_jets(planar, Xtheta, speed, kap, u, P, advance):
+    """Differentiate the surface maps, also for nonzero azimuthal advance."""
+    n=len(planar)
+    rho=planar[:,0]
+    H=np.mean(rho*u*speed)
+    b=1/H
+    weight=rho*u*speed/H
+    M=np.mean(u*speed/rho)
+    N=np.mean(u**3*speed/rho)
+    I=advance/M
+    phase_t=I*H/rho**2
+    nr=Xtheta[:,1]/speed
+    Ms=np.mean(u*speed/rho*(2*u*(kap-nr/rho)+P*(rho*u)**2))/(1+I**2*N/M)
+    Is=-I*Ms/M
+    db_over_b=-np.mean(weight*(2*kap*u+(P*rho**2+I*Is)*u**2))
+    omega=np.fft.fftfreq(n,1/n)
+    omega[n//2]=0
+    def avg(x):
+        return np.mean(x*weight)
+    def dt(z):
+        # Physical orthonormal frame rotates by the reference azimuth.
+        dy=np.fft.ifft(1j*omega[:,None]*np.fft.fft(z,axis=0),axis=0)
+        return dy/weight[:,None]+scale(phase_t,turn(z))
+    def prim(z):
+        coef=np.fft.fft(weight*(z-avg(z)))
+        coef[omega==0]=0
+        coef[omega!=0]/=(1j*omega[omega!=0])
+        y=np.fft.ifft(coef)
+        return y-avg(y)
     # Independent construction of evolution maps by surface tensor calculus.
     X=np.column_stack((planar,np.zeros(n)))
     p=np.column_stack((Xtheta,np.zeros(n)))/weight[:,None]
     q=turn(X)
+    p+=scale(phase_t,q)
     J=np.cross(p,q)
     area=np.sqrt(dot(J,J))
     normal=J/area[:,None]
@@ -101,6 +141,8 @@ def test(n, width, ks, nonuniform=False):
     L=inv[:,:,1]
     D=avg(K[:,0])-avg(L[:,0])*avg(K[:,1])/avg(L[:,1])
     E=avg(F[:,0])-avg(L[:,0])*avg(F[:,1])/avg(L[:,1])
+    current=(avg(F[:,1])-H*avg(K[:,1]))/avg(L[:,1])
+    Q=avg(inv[:,0,0])-avg(L[:,0])**2/avg(L[:,1])
     def lift(R):
         return scale(prim(R[:,0]),p)+scale(prim(R[:,1]),q)
     A=lift(F-avg(F[:,1])/avg(L[:,1])*L)
@@ -140,18 +182,10 @@ def test(n, width, ks, nonuniform=False):
         dG=(dn-scale(dar/area,normal))/area[:,None]-change_of_shift(K,dK)
         return dd,de-H*dd,dA+H*dG,dG
     Dprime,_,_,Gprime=tangent(Xs,0)
-    print(f'n={n} nonuniform={nonuniform} width={width:.3f} tip={tip:.11g} b={b:.10g} P={P:.10g}')
-    print(f'weighted F1={F1:+.4g} F3={F3:+.8g} F5={F5:+.8g} C0={C0:.9g} C2={C2.real:.9g}')
-    print(f'abs D={abs(D):.2e} abs E-HD={abs(E-H*D):.2e} abs Dprime={abs(Dprime):.2e}')
-    ok=F3<0<F5 and P>0 and c0>0 and c2.real>0 and abs(D)<1e-10 and abs(E-H*D)<1e-10
-    for k in ks:
+    def pair(k):
         _,nu,LG,_=tangent(G,k)
-        omega_calc=tangent(LG-Gprime,k)[1]
-        target=-c0-c2*k*k
-        rel=abs(omega_calc-target)/abs(target)
-        print(f'  k={k} |nu|={abs(nu):.2e} surface={omega_calc.real:+.10g} prediction={target.real:+.10g} rel.err={rel:.2g}')
-        ok=ok and rel<1e-8 and abs(nu)<1e-8 and abs(Dprime)<1e-8
-    return ok
+        return nu,tangent(LG-Gprime,k)[1]
+    return D,Dprime,E-H*D,-Dprime+P*Q*D/b**2,current+Is/b,pair
 
 if __name__=='__main__':
     ok=True

@@ -35,9 +35,9 @@ abs D=1.74e-17 abs E-HD=4.64e-14 abs Dprime=1.16e-14
   k=12 |nu|=2.75e-15 surface=-4103.951602 prediction=-4103.951602 rel.err=9.4e-15
 n=8192 nonuniform=True width=0.036 tip=3.766181689 b=0.08163393212 P=10.65585324
 weighted F1=+6.661e-16 F3=-7.9338177 F5=+103.05621 C0=6085.62445 C2=359.076529
-abs D=8.67e-18 abs E-HD=3.66e-15 abs Dprime=3.29e-14
-  k=0 |nu|=4.49e-15 surface=-432.1502917 prediction=-432.1502917 rel.err=5.5e-14
-  k=1 |nu|=4.49e-15 surface=-457.6489119 prediction=-457.6489119 rel.err=5.2e-14
-  k=3 |nu|=4.49e-15 surface=-661.6378736 prediction=-661.6378736 rel.err=3.6e-14
-  k=12 |nu|=4.49e-15 surface=-4103.951602 prediction=-4103.951602 rel.err=5.6e-15
+abs D=8.67e-18 abs E-HD=3.39e-14 abs Dprime=3.15e-14
+  k=0 |nu|=4.49e-15 surface=-432.1502917 prediction=-432.1502917 rel.err=5.7e-14
+  k=1 |nu|=4.49e-15 surface=-457.6489119 prediction=-457.6489119 rel.err=5.4e-14
+  k=3 |nu|=4.49e-15 surface=-661.6378736 prediction=-661.6378736 rel.err=3.8e-14
+  k=12 |nu|=4.49e-15 surface=-4103.951602 prediction=-4103.951602 rel.err=5.7e-15
 all comparisons passed

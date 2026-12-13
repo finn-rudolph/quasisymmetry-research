@@ -1,0 +1,31 @@
+n=2048 q=1/5 tip=3.768903491 P=15.21660465
+  shift=0.00 D=-7.156e-18 D'=+7.114e-14 |E-HD|=2.8e-14 |C+I'/b|=2.8e-14
+  nu(0)=-1.16648913e-11 max abs error=1.2e-11 c0=982.37943 c2=21.493087 max scaled quadratic error=1e-14
+  shift=0.06 D=-0.0007582 D'=-0.6678 |E-HD|=1.4e-14 |C+I'/b|=1.4e-14
+  nu(0)=+0.523567127 max abs error=9.1e-12 c0=746.47257 c2=22.029795 max scaled quadratic error=2e-14
+n=2048 q=2/27 tip=3.862032844 P=10.03999137
+  shift=0.00 D=-4.987e-18 D'=+4.786e-14 |E-HD|=9.2e-17 |C+I'/b|=1.1e-14
+  nu(0)=-5.02309305e-12 max abs error=5e-12 c0=388.94493 c2=22.8614 max scaled quadratic error=8.6e-15
+  shift=0.06 D=-0.000726 D'=-0.4477 |E-HD|=3.9e-14 |C+I'/b|=7.1e-15
+  nu(0)=+0.355385257 max abs error=2.2e-12 c0=282.39004 c2=22.917619 max scaled quadratic error=1e-14
+n=2048 q=1/64 tip=3.876368422 P=9.535421419
+  shift=0.00 D=-1.343e-17 D'=+3.063e-14 |E-HD|=1.4e-14 |C+I'/b|=8.9e-16
+  nu(0)=-4.13891144e-12 max abs error=4.1e-12 c0=345.59965 c2=22.452943 max scaled quadratic error=1.6e-14
+  shift=0.06 D=-0.0007211 D'=-0.4261 |E-HD|=3.3e-14 |C+I'/b|=8.9e-16
+  nu(0)=+0.338848958 max abs error=1.5e-12 c0=248.96585 c2=22.478488 max scaled quadratic error=4.8e-14
+n=4096 q=1/5 tip=3.768903491 P=15.21660465
+  shift=0.00 D=-9.541e-18 D'=-1.238e-14 |E-HD|=3.1e-14 |C+I'/b|=1.4e-14
+  nu(0)=+1.82076576e-14 max abs error=7.8e-14 c0=982.37943 c2=21.493087 max scaled quadratic error=1.8e-14
+  shift=0.06 D=-0.0007582 D'=-0.6678 |E-HD|=7.8e-14 |C+I'/b|=6.7e-17
+  nu(0)=+0.523567127 max abs error=6.1e-14 c0=746.47257 c2=22.029795 max scaled quadratic error=5.6e-15
+n=4096 q=2/27 tip=3.862032844 P=10.03999137
+  shift=0.00 D=-2.076e-17 D'=+1.662e-14 |E-HD|=1.2e-14 |C+I'/b|=7.1e-15
+  nu(0)=+2.70894418e-14 max abs error=8.8e-14 c0=388.94493 c2=22.8614 max scaled quadratic error=6.4e-14
+  shift=0.06 D=-0.000726 D'=-0.4477 |E-HD|=2.6e-14 |C+I'/b|=7.1e-15
+  nu(0)=+0.355385257 max abs error=7.9e-14 c0=282.39004 c2=22.917619 max scaled quadratic error=1.5e-14
+n=4096 q=1/64 tip=3.876368422 P=9.535421419
+  shift=0.00 D=-3.078e-17 D'=-4.039e-15 |E-HD|=6.9e-15 |C+I'/b|=8.9e-16
+  nu(0)=+3.99680289e-15 max abs error=6e-14 c0=345.59965 c2=22.452943 max scaled quadratic error=1.7e-14
+  shift=0.06 D=-0.0007211 D'=-0.4261 |E-HD|=1.6e-14 |C+I'/b|=3.3e-18
+  nu(0)=+0.338848958 max abs error=7.9e-14 c0=248.96585 c2=22.478488 max scaled quadratic error=2.3e-14
+all comparisons passed
