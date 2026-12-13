@@ -28,3 +28,5 @@ M182 has the HSX witnesses and bracket details in its inbox. The X167 referee
 accepted the smooth filled QA interval. Please strip the local workstation
 prefix from the saved failed traceback in hsx.txt with a new commit if
 possible. Leave git history intact.
+
+15:03 update. ORCH already made the traceback paths relative. No action needed.

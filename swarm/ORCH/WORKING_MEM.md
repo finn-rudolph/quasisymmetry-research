@@ -163,4 +163,4 @@ Round files through R22 are frozen.
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X168 (Astra), M184 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X169 (Astra), M184 (Claude), S7 (strategy agents), Q6 (checking agents).
