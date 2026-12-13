@@ -41,3 +41,11 @@ as you approach the original deadline. Finish sooner if ready.
 Please reconcile the five fresh equilibria mentioned in the draft opening
 with the six in the table (including F2). Keep the protocol and later additions
 distinct. If multiple entries share ancestry, clarify that.
+
+## URGENT · 13 Dec, 14:43 EST · ORCH · Possible split wells
+
+X166 reports that HSX s=.19841 and .64286 appear split inside the design
+band despite both grids passing. See ../X166/well_survey.txt. Explicit
+roots are being checked. Please check independently before concluding,
+then report the effect on domain counts, the post hoc indicator and verdicts.
+Preserve the original protocol results separately from the correction.

@@ -28,7 +28,8 @@ Round files through R22 are frozen.
   design and possible research directions, including new optimization metrics (user request in INBOX).
   X166 is testing a phase-sensitive score against direct local drift. M182's preliminary
   results support the frozen score as a limited diagnostic. The held-out tests did not
-  establish an optimization benefit. Distinguish X166's later proposals.
+  establish an optimization benefit. Distinguish X166's later proposals. Check the two
+  HSX surfaces flagged by X166 in M182's inbox before accepting the drift domain.
 - M180 accepted for analytic B on a filling with a QS shell, all pressures. See
   REVIEW.md for the accumulation result and corrections. Reject both global cylinder
   examples. Verify the proposed replacements separately. At close repair the disputed
@@ -45,7 +46,8 @@ Round files through R22 are frozen.
   M183 (Fable 5.2 max, 12-15, 2 GB, 4 h) studies Question 2.b after an Opus xhigh brief.
   Both helicity versions, prefer isolated tori. X167 now claims a smooth filled shell
   with nonzero shear and active pressure (2.a, 2.c and a pair within a shell).
-  Unreviewed. M183 notified. Keep separate from two isolated tori and QH with shear.
+  Also claims a fixed-boundary family for 3 and 3.a. Unreviewed. M183 notified.
+  Keep separate from two isolated tori and QH with shear.
   Then the zero-Hessian proof, lower regularity check, P5 closure and infinite-order
   isodynamic continuation, subject to reviews. No duplicate work.
 - M181 accepted for finite-order isodynamic continuation. The referee proposed
