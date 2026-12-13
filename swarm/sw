@@ -161,6 +161,10 @@ do_run() {
     nth=$SW_THREADS
   fi
   py="$ROOT/.venv/bin/python"
+  # Sandboxed Claude may see the project packages but not the uv interpreter in the home directory.
+  if [ ! -x "$py" ] && [ -x "$ROOT/$STATE/claude-python/venv/bin/python" ]; then
+    py="$ROOT/$STATE/claude-python/venv/bin/python"
+  fi
   avail=$(awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo)
   if [ "$avail" -lt 1000 ]; then
     echo "[sw] only ${avail} MB of RAM available on this machine: not starting. Wait a minute and retry, or shrink the job."

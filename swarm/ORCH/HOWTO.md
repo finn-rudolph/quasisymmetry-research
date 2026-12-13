@@ -37,6 +37,27 @@ free memory). The orchestrator's own runs: `swarm/sw run ORCH` (cores in `swarm/
   period and final write-up each default to 15 minutes (`CLAUDE_GRACE_MIN`, `CLAUDE_FINAL_MIN`).
   See `swarm/.state/claude_<ID>.{log,jsonl,err}`, `<ID>.pid`, `<ID>.thread` and `<ID>.last.md` in the
   launching checkout. Test offline with `bash swarm/ORCH/test_claude_lane.sh`.
+- **Python for Claude in this checkout.** When the sandbox hides the uv interpreter behind
+  `.venv/bin/python`, `swarm/sw run` uses a local copy with the same project packages. The
+  interpreter is untracked. To prepare it on a new checkout using a uv-managed CPython
+  installation, run the following once from the project root. Check the version and imports
+  again when the project Python changes.
+
+  ```bash
+  (
+    set -eu
+    p=$(realpath .venv/bin/python)
+    base=$(dirname "$(dirname "$p")")
+    [[ $base == "$HOME"/.local/share/uv/python/cpython-* ]]
+    dest="$PWD/swarm/.state/claude-python"
+    mkdir "$dest"
+    cp -a --reflink=auto "$base" "$dest/runtime"
+    mkdir -p "$dest/venv/bin"
+    ln -s "../../runtime/bin/$(basename "$p")" "$dest/venv/bin/python"
+    ln -s "$PWD/.venv/lib" "$dest/venv/lib"
+    sed "s|^home = .*|home = $dest/runtime/bin|" .venv/pyvenv.cfg > "$dest/venv/pyvenv.cfg"
+  )
+  ```
 - **Other Codex launches and resumes:** `setsid nohup swarm/ORCH/codex_lane.sh <ID> <a-b> >/dev/null 2>&1 & disown`.
   Time limit: `CODEX_HOURS=<h>` (stop at the limit plus 15 minutes, then a final turn). Logs:
   `swarm/.state/codex_<ID>.{log,jsonl}`, `<ID>.thread`, `<ID>.last.md`.
