@@ -26,10 +26,10 @@ Round files through R22 are frozen.
   is CLAIM. Keep the first result and REVIEW_1.md separate at close.
 - X166 (Astra persistent, cores 4-7, 3 GB, 5 h) assesses relevance to stellarator
   design and possible research directions, including new optimization metrics (user request in INBOX).
-  X166 is testing a phase-sensitive score against direct local drift. M182's preliminary
+  Under review since 15:06. Check core.md for order bounds. M182’s preliminary
   results support the frozen score as a limited diagnostic. The held-out tests did not
   establish an optimization benefit. Distinguish X166's later proposals. Check the two
-  HSX surfaces flagged by X166 in M182's inbox before accepting the drift domain.
+  HSX surfaces flagged by X166 (band_compare.txt, 16 vs 18) before accepting the drift domain.
 - M180 accepted for analytic B on a filling with a QS shell, all pressures. See
   REVIEW.md for the accumulation result and corrections. Reject both global cylinder
   examples. X167 verified the proposed replacements. At close repair the disputed
