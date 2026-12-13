@@ -1,4 +1,4 @@
-STATUS 01:08 | now: projective directions at a generic-k norm pole | since last: large tilt fully excluded at all complex profiles, lifts.md | next: stationary and isotropic cases
+STATUS 01:35 | now: G algebraic, then last stationary direction | since last: generic-k G pole forces dim 2 and unique signed direction, directions.md | next: algebraicity at finite G
 # X153 work log
 Started 00:27 EST on Dec 13. Deadline 05:27 EST. Use
 `SW_MEM_GB=2 PYTHONDONTWRITEBYTECODE=1 swarm/sw run X153` from root.
@@ -81,3 +81,85 @@ use the new singular-point method. If necessary vertical exceptional
 directions in X151/projective.md will need separate tests with
 isotropic T/p. If G is algebraic try to simplify Q2 and prove that
 p,T are algebraic as well.
+
+## 01:35 — Proposition P
+
+Checked inbox through 01:10 warning on Singular, no sat used here.
+[Proposition P](directions.md) is now written with
+[exact checks](verify_directions.txt), internally checked. Reproduce by
+`SW_MEM_GB=2 swarm/sw run X153 swarm/X153/verify_directions.py`.
+Relies on directions.py, angular.py, isopoint.py, tpole.py and
+X151 principal_rows.txt, principal_check.py in addition to the
+earlier checks, both rerun after generalizing compact and horizon
+to the p chart. No subagents. No pending cluster jobs or runs.
+The quartic alone gives the homogeneous degree bound even in
+isotropic directions. Isolated T dominance needs a second comparison
+with four terms, see the proof. In particular k,p,T are algebraically
+dependent. At a transcendental G=p²+T², every place over generic k
+with G unbounded must have p unbounded and
+(X,T,alpha,beta,D beta/p)/p -> (0,-j,0,2j,-4j), j²=-1,
+and the orbit closure is a surface. If G is algebraic, the bound is
+not yet known here. Next try signed leading equations of C,M,N
+from X151/pole7.py to settle that case.
+
+### The remaining pole of G (exploratory)
+
+At p=1 normalize by p and use the generalized Horizon('u').extend().
+The question is whether the surface can contain the k-axis at (P).
+At k approaching zero, write y=k², z=-j n c/y, x_new=x+z, m=1/G,
+v_new=jv-1, b_new=-jb-2(1+z), s_new=-js+4(1+z)². At y=0 there is
+a full family of fixed points with z,m arbitrary and all other
+coordinates zero. center.py, center_series.py and resonance.py
+explore the Taylor equations up to y². Their eigenvalues are
+integer multiples of delta y/y, and the resonances through order
+two appear to be compatible after the norm equation. An alternative
+formal justification is Puiseux series in m over algebraic functions
+of y (P gives dimension 2). In the coefficient equation
+(2y d/dy-L(0))f_n = lower, the right side is polynomial in y by
+induction, all eigenvalues of L(0) are 0,2,4, so f_n must be
+polynomial too, logs ruled out. One can reexpand at y=0.
+
+Main intended route for (P) uses k approaching infinity. Take
+ell=k^-2, Y=k²/G, w=Pi c Y/(n ell) as in Lemma H. At ell=0 and p
+normalization, the new point is x=a=Y=w=0, jv=1, -jb=2,-js=-4.
+iso_end.py, end_fast.py, end_basis.py explore the invariant section
+using full series as in Lemma H, with weights 1,1,1,2,2,2,3, no
+resonance defects. n_face.py and n_end.py lift X151's N from
+pole7.py via signed jets to this section. n_form.txt regenerated via
+`SW_MEM_GB=2 swarm/sw run X153 swarm/X153/n_end.py 10`.
+end_basis.py 10 0 1 2 3 4 5 gives exact bases for X=0 or Y=0;
+end_basis.py 10 65521 6 7 gives [1] when XY nonzero, one prime
+only, not evidence yet. Find a smaller exact basis by removing
+the h terms and using the R4 pivot for Yd. end_ideal.py was stopped
+by timeout at 45s, end_series.py interrupted and superseded by
+end_fast.py, h1_generic.py stopped and superseded by isopoint.py.
+
+The section for x=0 is interesting. At y=Y, t=jv, r=-jb-2t
+(unshifted normalized variables), a=-y/4, the main angular graph
+is 16r²=(3y²+16y+32)t²-2(y+4)²,
+-js=(y/4-2)(-jb)-t(y²/16+y), verified by ang_verify.py.
+Here delta y=(2+y/2)y, delta t=(r+2t)(t²-1). For an algebraic curve
+with y,t nonconstant, at y=-4, t cannot have a pole by the cubic
+growth and must tend to 0 (at ±1 eigenvalue is positive, wrong
+sign). At this point r=t=0, x=0, a=1 is the fast curvature pole of
+X151/affine.md. On the curve t has order half that of y+4 by
+the displayed r² and first variation eigenvalues -1,-3 for t,r.
+In this case Pi=0 by g=1-t² nonzero and thus w=0. For the whole
+surface at this fast equilibrium, c is an ordinary coordinate
+function and ell=c²/(y g). All eigenvalues are negative integers
+-1,-1,-1,-2,-3,-4 with semisimple -1. The completed local ring
+of an invariant branch is graded by generalized weights (project
+onto generalized eigenspaces modulo powers of maximal ideal).
+It is the completion of a finitely generated weighted algebra of
+dimension 2. On a branch containing the boundary curve, degree-one
+parts of c,t are independent, since c multiplicative, vanishes
+on the curve, and t has nonzero degree-one restriction. Hence the
+nilpotent part of delta vanishes by separability over the two
+weight-one coordinates. This rules out logarithms and X151 affine
+fast calculation requires T(0) fixed by profiles, contradicting
+independence. fast_log*.py explore why logs must be controlled.
+Still need exclude Y=0 angular boundary curves and t=1 curves at
+Y nonzero. The latter reach y=-4 with -jb=1 or 3, or an exceptional
+t=1 solution with B=-1/2 in end_basis.py. Need address w-axis
+since R only sees x³w, possibly compactify with x³w instead.
+Do not forget other charts and proofs in the earlier sections.

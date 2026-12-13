@@ -61,6 +61,7 @@ class Chart:
     rel=[y*z-n*c, m*(u*u+v*v)-c*c]
     scales=(2*(u-x)-lam+2*(x-u),-2*lam)
     for f,mu in zip(rel,scales):
+        f=self.map(f,**sub)
         assert not self.red(self.D(f)-self.map(mu,**sub)*f)
  def red(self,f):
     for r in self.rules:f=divmod(f,r)[1]

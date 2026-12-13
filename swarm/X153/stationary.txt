@@ -1,0 +1,21 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+quartic -45/2*x^3*p - 45/2*x^3*a + 16*x^2*p^2 - 49*x^2*p*a - 21*x^2*t^2 - 13*x^2*t*b + 10*x^2*a^2 - 7*x^2*b^2 + 20*x*p^3 + 36*x*p^2*a - 20*x*p*t^2 - 78*x*p*t*b - 40*x*p*a^2 - 10*x*p*b^2 - 26*x*t^2*a + 6*x*t*a*b - 12*x*t*s - 16*x*a^3 - 16*x*a*b^2 - 4*x*b*s - 32*p^4 + 88*p^3*a + 32*p^2*t^2 - 72*p^2*t*b - 8*p^2*b^2 - 56*p*t^2*a - 104*p*t*a*b - 64*p*t*s - 4*p*a^3 + 4*p*a*b^2 - 4*p*b*s + 8*t^3*b + 64*t^2*a^2 + 16*t^2*b^2 + 44*t*a^2*b + 28*t*a*s + 4*t*b^3 + 16*a^4 + 4*s^2
+{'p': 1}
+Singular True  0.06 83444 b73896bf9e7ccbe7bae39d4fe670e926a4f686d639837c8273bc3757af8999bf
+dim 0
+size 12
+basis 2*b+s,x*s+2*a*s,2*x*a-12*a^2+4*t*s-s^2+2*x+8*a,78*t^2-1380*a^2+185*t*s-56*s^2+276*x+1182*a-78,x^2-6*a^2+x+4*a,s^3+20*a*s+16*s,a*s^2+12*t*s-3*s^2,t*s^2+2*a*s+4*s,a^2*s-a*s,2*t*a*s+4*t*s-s^2,12*a^3-32*a^2+4*t*s-s^2+4*x+16*a,18*t*a^2-3*x*t-12*t*a-2*a*s
+2*b+s,x*s+2*a*s,2*x*a-12*a^2+4*t*s-s^2+2*x+8*a,78*t^2-1380*a^2+185*t*s-56*s^2+276*x+1182*a-78,x^2-6*a^2+x+4*a,s^3+20*a*s+16*s,a*s^2+12*t*s-3*s^2,t*s^2+2*a*s+4*s,a^2*s-a*s,2*t*a*s+4*t*s-s^2,12*a^3-32*a^2+4*t*s-s^2+4*x+16*a,18*t*a^2-3*x*t-12*t*a-2*a*s
+{'t': 1, 'p': 0}
+Singular True  0.07 83444 6ae12035a7883b0704eda625e2addc955d0830d09b6f83e528af42caccdd38e6
+dim 0
+size 5
+basis s,b,a^2,x*a,x^2
+s,b,a^2,x*a,x^2
+{'p': 0, 't': 0, 'x': 1}
+Singular True  0.05 83444 7e578823429f353da0295221ffda9240e704c6cf87ab47c4bae11694555b8cb1
+dim 0
+size 3
+basis s,b,a
+s,b,a

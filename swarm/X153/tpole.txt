@@ -1,0 +1,54 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+x at 2 target 2
+2 x^2 - x*a + 2*z
+4 -x*u*b + c^2*n^2 - z^2
+u at 2 target 2
+2 -b
+4 -u^2*b
+a at 2 target 2
+2 1/2*x*u + 1/2*x*a + 2*u*a - 3*a^2 + 3/2*z
+4 -1/4*c^2*n^2 + c*z*I2 - u*a*b + 1/2*b*z - z^2
+b at 3 target 3
+3 -a*b + s
+5 -u*b^2
+s at 2 target 4
+2 -5/2*x^2 - 13/2*x*a - 5*z
+4 -5*x^2*c*I2 - 5/2*x^2*b + 27*x^2*z - 8*x*c*a*I2 - 9/2*x*u*b - 103/4*x*u*z - 6*x*a*b + 137/4*x*a*z - 5/2*x*s - 1/2*c^2*n^2 - 10*c*z*I2 + 13*u^2*z - 10*u*a*b - 21/2*u*a*z - 2*u*s - a^2*z - 6*a*s + 2*b^2 - 9/2*b*z + 145/4*z^2
+c at 3 target 3
+3 -c*a
+5 -c*u*b
+z at 3 target 3
+3 2*x*z - 2*u*z - a*z
+5 -u*b*z
+y at 1 target 1
+1 -2*x*y + 2*u*y
+m at 5 target 5
+5 -2*a*m
+R at 2 target 1
+2 -21*x^2 - 20*x*u - 26*x*a + 32*u^2 - 56*u*a + 64*a^2 + 8*b
+4 40
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+0 3 -5/2*x^2 - 13/2*x*a - 5*z
+1 8 -
+2 16 -
+3 27 -
+4 42 -
+5 61 -
+6 85 -
+{'x': 1}
+Singular True  0.06 84600 257a4c2be3ab5e3fe0f84fd9bc1cfb699640384a0a38b17ecd199dc90a311c9d
+dim -1
+size 1
+basis 1
+{'x': 0, 'u': 1}
+Singular True  0.08 84600 807329ef32755eddbdd4b8564caf6d8f9217e41ba04f88ef1318f9e8988a4826
+dim 1
+size 1
+basis z
+{'x': 0, 'u': 0, 'a': 1}
+Singular True  0.05 84600 c91ea2ca35822935078dad8ed90c5e9047d854b47d6bcb3476b9ca1135abfe57
+dim 0
+size 1
+basis z

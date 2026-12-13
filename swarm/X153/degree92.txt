@@ -1,0 +1,7 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+N 9 char 65519 Singular True  9.02 85668 b2ed45c07635c919c1a1ea840e41b250409f0e9d5ad4a1110fe7ed4d6f586635
+dim 1
+size 698
+mult 16
+hilb 1, 4, 10, 20, 34, 51, 69, 85, 95, 95, 81, 50, 0, -69, -154, -249, -107, 0

@@ -1,0 +1,43 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+x degree 1
+  1 2*x
+u degree 1
+  1 J*v + 3*u
+v degree 1
+  1 -J*u + 3*v
+b degree 1
+  1 1/2*J*x - 1/4*J*u*m*y + 2*J*u + 1/4*v*m*y + 2*b + s + 1/2*z
+s degree 1
+  1 -J*x + 1/2*J*u*m*y - 2*J*u - 1/2*v*m*y - 2*v - z
+c degree 1
+  1 2*c
+z degree 1
+  1 2*z
+y degree 1
+  1 -2*x*y + 2*u*y
+m degree 0
+  0 -2*m
+R degree 1
+  1 4*J*v*m*y + 16*J*v + 16*J*s + 8*J*z - 8*x + 4*u*m*y - 16*u
+no pos 0
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+x degree 2
+u degree 1
+  1 -v
+v degree 1
+  1 u
+a degree 1
+  1 1/4*v*m*y + 1/2*z
+s degree 1
+  1 -1/4*v*m*y + 2*v - 2*z
+c degree 2
+z degree 2
+y degree 1
+  1 -2*x*y + 2*u*y
+m degree 1
+  1 -2*a*m
+R degree 1
+  1 4*v - 8*z
+no pos 16*a^4

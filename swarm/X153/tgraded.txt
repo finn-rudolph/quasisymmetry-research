@@ -1,0 +1,20 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+case 1 B -4*u^2 + 7*u*a - 8*a^2 F {'x': -x*a + 2*z, 'u': 4*u^2 - 7*u*a + 8*a^2, 'a': 2*u*a - 3*a^2, 'z': -2*u*z - a*z} S -32*u^3 + 94*u^2*a - 159*u*a^2 + 96*a^3 constraint -13/2*x*a + 480*u^4 - 1680*u^3*a + 3548*u^2*a^2 - 3529*u*a^3 + 1688*a^4 - 5*z
+section {'a': 1}
+Singular True  0.05 85624 7c877459b550729decbbfb03d5b2f09520225bc825aa45a91d09a4cdee8db138
+dim -1
+size 1
+basis 1
+section {'a': 0, 'u': 1}
+Singular True  0.05 85624 6178c629edcc18ff1f0456cc1e5fe56336960cb7ad77a566f9b9c4d93ba6339d
+dim -1
+size 1
+basis 1
+Traceback (most recent call last):
+  File "swarm/X153/tgraded.py", line 25, in <module>
+    q.initial(2)
+  File "swarm/X153/tgraded.py", line 12, in initial
+    F={k:self.map(self.parts(self.field[k])[wt[k]+1],b=B) for k in ['x','u','a','z']}
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+KeyError: 3
