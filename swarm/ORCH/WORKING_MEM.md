@@ -39,6 +39,8 @@ on 8e95003, the R21 close. R21's files are frozen.
 - M178's referee found false positives for the automatic closure flags. Check the two
   errors independently and read `swarm/M178/REVIEW.md` before using the tool. M179,
   X151 and X152 have the warning. X31's certified roots are unaffected.
+- X152 warned about Singular 4.4.1 `sat(I,J)[1]`. See HOWTO, Singular saturation, before
+  reusing older computations. No retraction identified. All four active lanes warned.
 - The user is preparing a publication of (N). Separate the independent resonant-axis result
   [c6388bb6] from the vacuum shell and accumulation theorem [ff4c5d30]. The latter's short proof
   uses (N). See X140 REVIEW for the longer proof's corrections. Neither R21 result is a Lean proof.

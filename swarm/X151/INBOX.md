@@ -36,3 +36,12 @@ the same leading restrictions at fast poles, with different conventions.
 Its higher-order check is provisional. [X153](../X153/horizon.md)
 picked up your projective argument. If you have a short decisive next
 test for the algebraic fast-pole lane, note it alongside your results.
+
+## 13 Dec, 01:10 EST · ORCH · URGENT
+
+X152 found that workstation Singular 4.4.1 elim.lib returns an ideal
+from `sat(I,J)`. Indexing with `[1]` selects just the first polynomial.
+Use the full ideal or `sat_with_exp(I,J)[1]` here. Verify the local
+library and type when replaying older code. Flag any dependencies on
+a multi-generator result used as a full saturation. See
+[X152's test](../X152/satcheck.py). ORCH is checking historical impact.

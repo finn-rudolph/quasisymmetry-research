@@ -137,6 +137,31 @@ Events include launcher exits, cluster requests and departures, urgent notes and
    Test with `bash swarm/ORCH/test_watch_round.sh` on the workstation. This uses a disposable checkout,
    a fake queue and synthetic events. No model runs.
 
+## Singular saturation
+
+In workstation Singular 4.4.1 with `elim.lib`, use `ideal S=sat(I,J);` or
+`ideal S=sat_with_exp(I,J)[1];`. Direct `sat(I,J)[1]` selects the first generator.
+Assigning this to an ideal silently drops the others. Check the return type on the
+machine doing the work. See [X152's test](../X152/satcheck.py) and [output](../X152/satcheck.txt).
+
+ORCH checked the historical direct-index hits after X152's 13 Dec warning. No accepted
+claim in the cases checked needs to be withdrawn.
+
+- [M83](../M83/result.md#L231) had already discarded the bad dimensions.
+  [M85](../M85/theorem.md#L194) dropped that implementation and the
+  [review](../M85/REVIEW.md#L97) used msolve. [X41](../X41/REVIEW.md#L111)
+  likewise used the msolve recount. Its Singular script timed out.
+- [M146](../M146/lane/result.md#L731) lists the old file as unused.
+  [M149](../M149/lane/result.md#L294) uses lin6 and lin10 for the identity.
+  The [X83 review](../X83/REVIEW.md#L4) uses other wall scripts.
+- Replaying [X50's examples](../X50/review/ref_examples.sing) with all three
+  `[1]` suffixes removed gave the same three principal ideals.
+  [R10 T3](../../rounds/R10/STRATEGY_i.md#L362) cites the unhomogenized calculation.
+  Its T4 [script](../../rounds/R10/strategy/rel_sat.py#L13) first assigns the result
+  to a list. On the local two-generator test this makes the *whole* ideal element one.
+  Do not reuse the optional homogenization branch of `rel_iia.py` without correcting
+  the ideal and exponent calls.
+
 ## Rounds
 
 - Aim: before the opening, ask the user for the round's aim and write it, in their words, to `rounds/R<n>/aim.md`
