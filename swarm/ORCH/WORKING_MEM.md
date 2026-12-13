@@ -49,7 +49,7 @@ Round files through R22 are frozen.
   OPEN_QUESTIONS at close. Keep QH with shear [6b43c62c] open. M183 notified.
   Both replacement cylinder examples accepted. Keep M180's originals rejected.
   X168 (8-11, 2 GB, Astra persistent, 5 h) for the zero-Hessian proof, Opus xhigh brief.
-  M184 (0-3, 2 GB, Opus xhigh, 3 h) checks the proposed C⁵/C⁶ definite estimates.
+  M184 supports the proposed C⁵/C⁶ definite estimates, in review from 15:42 on 0-3.
   M185 (4-7, 2 GB, Fable 5.2 xhigh, 4 h) for P5 closure with Opus xhigh brief.
   Then infinite-order isodynamic continuation, subject to reviews. No duplicate work.
 - M181 accepted for finite-order isodynamic continuation. The referee proposed
