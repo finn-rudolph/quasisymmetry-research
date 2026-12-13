@@ -1,4 +1,4 @@
-Last updated 2026-12-13 11:19 by the orchestrator
+Last updated 2026-12-13 12:30 by the orchestrator
 
 # Round 23: lanes
 
@@ -16,6 +16,14 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 (`rules/ORCH.md`, A lane's life). Source in brackets.
 
 ### Follow-ups from R23
+
+- **Lower the regularity for a definite core.** Independently check the
+  [referee’s C⁵ and C⁶ proposal](../../swarm/X165/review/definite.md).
+  The accepted counts are C⁸ for P5 and C⁹ for local rotation.
+- **What happens for C¹ fields?** [X165’s referee](../../swarm/X165/REVIEW.md#next-steps)
+  suggests testing fractional powers in one transported mode on a rational
+  interval. For the full finite theorem, look for a low-order replacement for
+  the zero-Hessian frequency calculation.
 
 - **Can P4 exclude transport when curvature and the clock are independent?**
   [X165’s referee](../../swarm/X165/REVIEW_1.md#open-questions-and-next-steps)
@@ -46,7 +54,7 @@ this table: the ID in the first column, the State in the last, starting with END
 
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
-| X165 | Simplify X161 and assess C¹ regularity | repository, Astra xhigh, 0-3, 2 GB, cluster | 2026-12-13 10:08, 4 h total. Resumed 2026-12-13 11:19, 190 min left | RUNNING. [C¹ assessment](../../swarm/X165/INBOX.md) after [accepted simplification and P4 examples](../../swarm/X165/REVIEW_1.md). First session 25,611,942 tokens, referee 11,886,407. |
+| X165 | Simplify X161 and assess C¹ regularity | repository, Astra xhigh, 0-3, 2 GB, cluster | 2026-12-13 10:08, 4 h total. Resumed 2026-12-13 11:19, 190 min left | ENDED. [Simplification and P4 examples](../../swarm/X165/REVIEW_1.md) and [finite regularity](../../swarm/X165/REVIEW.md) ACCEPTED. C¹ fields open. Lane 38,647,453 tokens across both sessions, referees 11,886,407 and 7,747,061. |
 | X166 | What follows for stellarator design? | repository, Astra persistent, 4-7, 3 GB, cluster | 2026-12-13 10:08, 5 h | RUNNING. [Brief](../../swarm/X166/BRIEF.md) Assess practical implications and identify testable research directions if warranted. |
 | M180 | Question 2.a on an interior QS shell with current | repository, Fable 5.2 xhigh, 8-11, 2 GB, cluster | 2026-12-13 10:56, 4 h | RUNNING. [Brief](../../swarm/M180/BRIEF.md) Start with analytic fields and distinguish shell rigidity from extension. |
 | M181 | Continuation of a rotation through one isodynamic torus | repository, Fable 5.2 xhigh, 12-15, 2 GB, cluster | 2026-12-13 11:09, 4 h | RUNNING. [Brief](../../swarm/M181/BRIEF.md) Separate frequency and rotation, testing finite and infinite orders of vanishing. |

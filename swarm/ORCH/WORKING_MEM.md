@@ -20,18 +20,17 @@ Round files through R22 are frozen.
   P5 spatial closure remain open. The referee’s extra P4 calculation is CLAIM.
   X161 review/test_poles.py uses duplicate symbols. X165's referee reproduced the
   original results after disambiguation. Do not use the helper unmodified for extensions.
-  Resumed the original X165 at 2026-12-13 11:19 on C¹ per swarm/X165/INBOX.md
-  (Astra xhigh, 0-3, 2 GB, 190 min left), with a fresh xhigh referee queued.
-  First session saved in result_1.md and REVIEW_1.md. Count Codex usage only once
-  across the session. Its first referee used 11,886,407 tokens.
+  X165's regularity follow-up ended and was accepted at 12:05. See REVIEW.md
+  for a universal finite order (no numerical threshold), C⁸ for P5 and C⁹ for
+  definite local rotation. C¹ fields remain open. The referee's C⁵/C⁶ proposal
+  is CLAIM. Keep the first result and REVIEW_1.md separate at close.
 - X166 (Astra persistent, cores 4-7, 3 GB, 5 h) assesses relevance to stellarator
   design and possible research directions, including new optimization metrics (user request in INBOX).
-  A finding of no direct practical implications is welcome.
+  X166 is testing a phase-sensitive score against direct local drift. The pilot is exploratory.
 - M180 (Fable 5.2 xhigh, cores 8-11, 2 GB, 4 h) tackles Question 2.a with current.
-  Its Opus xhigh writer recommended analytic B first. The full smooth question remains in scope.
+  The analytic-shell rigidity proof and degenerate-resonance cylinder tests await review.
 - M181 (Fable 5.2 xhigh, cores 12-15, 2 GB, 4 h) studies continuation through one
-  isodynamic torus. Its Opus xhigh writer's shell tests are numerical. At launch
-  ORCH clarified that exact local existence still needs proof.
+  isodynamic torus. The finite-order continuation claim awaits review. Infinite order remains open.
 - These two Fable launches use the explicit claude-fable-5-2 pin and fresh Astra xhigh referees.
   Sandbox Python fallback installed in swarm/.state/claude-python. See HOWTO.
 - Keep proposals in rounds/R23/LANES.md. X165 resolved the fourth R22 proposal. Revisit closure at P5.
