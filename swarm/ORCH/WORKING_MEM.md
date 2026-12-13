@@ -70,7 +70,7 @@ on 8e95003, the R21 close. R21's files are frozen.
 - X160 and referee finished 06:16 and 06:33. ACCEPTED dimension three excluded at
   level five with the first pair. Dimension exactly two at level six by X152.
 - X161 running on first pair via curvature poles at generic clock, 0–3, 3 GB,
-  5 h Astra Persistent. At 06:59 a candidate proof for the entire first-pair problem.
+  5 h Astra Persistent. See theorem.md for the entire first-pair problem.
   Check series and diagonal arguments. Await independent review and X162.
 - X162 running, review of the full implication, 12–15, 2 GB, 5 h Astra Persistent.
 - X163 brief ready on direct tilt poles over generic curvature after X159. Hold in reserve
