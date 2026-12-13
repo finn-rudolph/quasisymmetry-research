@@ -1,0 +1,13 @@
+X152 last change cd5ab96
+tracked lane files 124
+tracked files changed since cd5ab96
+tracked lane plus resolved evidence files 209
+absent from disk []
+compared to tracked sources
+runs 42 seconds 748.18 peak kB 467960
+unreplayed []
+recheck 8 lines equal after stripping elapsed time
+clockP 18 lines equal after stripping elapsed time
+quadraticReplay 8 lines equal after stripping elapsed time
+quadraticP 18 lines equal after stripping elapsed time
+0.47 s 23472 kB

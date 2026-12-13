@@ -1,0 +1,221 @@
+check 35.12 s 224652 kB
+identical
+transfer 7.35 s 189056 kB
+identical
+normcubic 1.26 s 69932 kB
+identical
+fastreplay 7.44 s 163932 kB
+identical
+resonance 2.90 s 86848 kB
+identical
+fastcubic 12.96 s 216408 kB
+identical
+recheck 73.11 s 467960 kB
+--- swarm/X152/recheck.txt	2026-12-13 04:18:54.626630658 -0500
++++ /tmp/X152-ref.vpWiku4q/out	2026-12-13 04:36:02.029572941 -0500
+@@ -8,15 +8,15 @@
+ b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+ b3 0 0
+ unshifted substitution 11 steps, all field and residual coefficients PASS
+-4.17 shape 546 770 nnz 107156 by row [(7, 111), (8, 81), (9, 57), (10, 38), (11, 24), (18, 148), (19, 111), (20, 81), (21, 57), (22, 38), (23, 24)]
+-4.2 mod matrix filled
+-4.31 basis 503 target inclusion True
+-4.37 pivots found 503
++4.75 shape 546 770 nnz 107156 by row [(7, 111), (8, 81), (9, 57), (10, 38), (11, 24), (18, 148), (19, 111), (20, 81), (21, 57), (22, 38), (23, 24)]
++4.78 mod matrix filled
++4.88 basis 503 target inclusion True
++4.94 pivots found 503
+ solving 503 over Q
+ verified exact identity Y^7*X^8 in original slots, case 1
+-7.87 shape 2445 2443 nnz 638912 by row [(7, 365), (8, 255), (9, 170), (10, 110), (11, 66), (18, 511), (19, 365), (20, 255), (21, 170), (22, 110), (23, 66)]
+-8.04 mod matrix filled
+-10.93 basis 2165 target inclusion True
+-13.51 pivots found 2165
++9.06 shape 2445 2443 nnz 638912 by row [(7, 365), (8, 255), (9, 170), (10, 110), (11, 66), (18, 511), (19, 365), (20, 255), (21, 170), (22, 110), (23, 66)]
++9.26 mod matrix filled
++13.1 basis 2165 target inclusion True
++16.38 pivots found 2165
+ solving 2165 over Q
+ verified exact identity Y^2*X^14 in original slots, case 2
+clockP 75.88 s 354380 kB
+--- swarm/X152/clockP.txt	2026-12-13 04:14:41.624153450 -0500
++++ /tmp/X152-ref.vpWiku4q/out	2026-12-13 04:37:17.963716656 -0500
+@@ -5,24 +5,24 @@
+ H,N coeff h -2*X^2*Y^2*V 0
+ C0 -3/8*X^2 + 1/2*X*Y + 3/8*X*B - 3/8*Y^2 - 1/8*Y*B + 4*V - 5*A
+ terms [0, 0, 0, 0, 30, 51, 0, 155, 238, 355, 515, 730, 0, 0, 0, 0, 30, 51, 93, 155, 238, 355, 515, 730]
+-2.28 shape 546 770 nnz 107156 by row [(7, 111), (8, 81), (9, 57), (10, 38), (11, 24), (18, 148), (19, 111), (20, 81), (21, 57), (22, 38), (23, 24)]
+-2.31 mod matrix filled
+-2.4 basis 503 target inclusion True
+-2.46 pivots found 503
+-2.47 solve start 503
+-3.19 solution size 503
+-3.2 den bits 5167
+-3.25 coefficient check PASS, multiplier sha256 08b7d46e6c8b342d44a50426b07c8b7b6190b42374040ae54a8388345c1888e4
+-3.26 full product identity PASS for (0, 0, 0, 7, 8) over QQ
+-6.05 shape 2445 2443 nnz 638912 by row [(7, 365), (8, 255), (9, 170), (10, 110), (11, 66), (18, 511), (19, 365), (20, 255), (21, 170), (22, 110), (23, 66)]
+-6.22 mod matrix filled
+-9.19 basis 2165 target inclusion True
+-11.84 pivots found 2165
+-12.02 solve start 2165
+-55.98 solution size 2165
+-56.0 den bits 20473
+-56.84 coefficient check PASS, multiplier sha256 eaa0effbdd674f38dbbe51f10c7ea095b15a54735def8c516cfdeba64fb1594e
+-57.22 full product identity PASS for (0, 0, 0, 0, 2, 14) over QQ
++2.54 shape 546 770 nnz 107156 by row [(7, 111), (8, 81), (9, 57), (10, 38), (11, 24), (18, 148), (19, 111), (20, 81), (21, 57), (22, 38), (23, 24)]
++2.57 mod matrix filled
++2.68 basis 503 target inclusion True
++2.75 pivots found 503
++2.77 solve start 503
++3.7 solution size 503
++3.7 den bits 5167
++3.76 coefficient check PASS, multiplier sha256 08b7d46e6c8b342d44a50426b07c8b7b6190b42374040ae54a8388345c1888e4
++3.79 full product identity PASS for (0, 0, 0, 7, 8) over QQ
++7.04 shape 2445 2443 nnz 638912 by row [(7, 365), (8, 255), (9, 170), (10, 110), (11, 66), (18, 511), (19, 365), (20, 255), (21, 170), (22, 110), (23, 66)]
++7.25 mod matrix filled
++10.95 basis 2165 target inclusion True
++14.29 pivots found 2165
++14.51 solve start 2165
++66.12 solution size 2165
++66.14 den bits 20473
++67.12 coefficient check PASS, multiplier sha256 eaa0effbdd674f38dbbe51f10c7ea095b15a54735def8c516cfdeba64fb1594e
++67.57 full product identity PASS for (0, 0, 0, 0, 2, 14) over QQ
+ point {'X': 1, 'Y': 0} basis [b, v, (16*a + 1)/16]
+ point {'X': 0, 'Y': 1} basis [(-39168*a**2 + 1088*a*b + 8448*a*v - 4080*a + 34*b**3 + 51*b**2 - 544*b*v + 85*b + 256*v - 102)/34, -v*(-48*a - b**2 - b + 16*v - 3), -(16*a + 1)*(-816*a - 17*b**2 - 17*b + 576*v - 51)/272, b*v*(16*a + 1)/16, v**2*(16*a + 1)/16, (16*a + 1)*(272*a*b + 17*b + 304*v)/4352, v*(16*a + 1)**2/256, -(16*a + 1)*(-13056*a**2 - 1632*a + 304*v - 51)/208896]
+ point {'X': 0, 'Y': 1, 'A': -1/16} basis [-(2*b + 1)*(-b**2 - b + 16*v)/2, -v*(-b**2 - b + 16*v)]
+algebraic 2.24 s 61452 kB
+identical
+infinity 11.11 s 191648 kB
+identical
+large 0.75 s 40016 kB
+identical
+edge 9.13 s 164204 kB
+identical
+vanish 0.86 s 44512 kB
+identical
+refine 8.31 s 166168 kB
+identical
+slowjet 13.19 s 193332 kB
+identical
+bounded 8.36 s 43616 kB
+identical
+full 6.11 s 190504 kB
+identical
+partners 0.71 s 64904 kB
+identical
+pull 4.35 s 42748 kB
+identical
+mixed 17.32 s 202568 kB
+identical
+signedbounds 1.07 s 62004 kB
+identical
+residues 11.45 s 193264 kB
+identical
+zslow 4.09 s 82672 kB
+identical
+fpoles 18.89 s 237748 kB
+identical
+ftilt 24.42 s 224372 kB
+identical
+hfast 42.32 s 46808 kB
+identical
+hlinear 94.41 s 190312 kB
+identical
+hfree 6.68 s 183508 kB
+identical
+angular 1.62 s 43560 kB
+identical
+real 28.19 s 51176 kB
+identical
+rates 2.05 s 66620 kB
+identical
+balance 12.47 s 178264 kB
+identical
+cones 10.17 s 178040 kB
+identical
+directions 9.59 s 174480 kB
+identical
+vertical 9.60 s 223256 kB
+identical
+signed 7.24 s 194744 kB
+identical
+quadraticChart 7.66 s 201188 kB
+identical
+quadraticSmall 12.38 s 94452 kB
+identical
+quadraticReplay 74.75 s 450628 kB
+--- swarm/X152/quadraticReplay.txt	2026-12-13 04:30:51.168984600 -0500
++++ /tmp/X152-ref.vpWiku4q/out	2026-12-13 04:44:59.792591432 -0500
+@@ -7,16 +7,16 @@
+ H,N coeff h -2*X^2*Y^2*V 0
+ C0 -3/8*X^2 + 1/2*X*Y + 3/8*X*B - 3/8*Y^2 - 1/8*Y*B + 4*V - 5*A
+ terms [0, 0, 0, 0, 0, 30, 0, 155, 238, 355, 515, 730, 0, 0, 0, 0, 0, 54, 93, 155, 238, 355, 515, 730]
+-2.48 shape 546 962 nnz 117356 by row [(7, 111), (8, 81), (9, 57), (10, 38), (11, 24), (17, 192), (18, 148), (19, 111), (20, 81), (21, 57), (22, 38), (23, 24)]
+-2.52 mod matrix filled
+-2.65 basis 511 target inclusion True
+-2.72 pivots found 511
++2.64 shape 546 962 nnz 117356 by row [(7, 111), (8, 81), (9, 57), (10, 38), (11, 24), (17, 192), (18, 148), (19, 111), (20, 81), (21, 57), (22, 38), (23, 24)]
++2.68 mod matrix filled
++2.83 basis 511 target inclusion True
++2.91 pivots found 511
+ solving 511 over Q
+ verified exact identity Y^7*X^8 in original slots, case 1
+-7.06 shape 2445 3136 nnz 692112 by row [(7, 365), (8, 255), (9, 170), (10, 110), (11, 66), (17, 693), (18, 511), (19, 365), (20, 255), (21, 170), (22, 110), (23, 66)]
+-7.28 mod matrix filled
+-12.9 basis 2221 target inclusion True
+-15.95 pivots found 2221
++7.6 shape 2445 3136 nnz 692112 by row [(7, 365), (8, 255), (9, 170), (10, 110), (11, 66), (17, 693), (18, 511), (19, 365), (20, 255), (21, 170), (22, 110), (23, 66)]
++7.83 mod matrix filled
++13.51 basis 2221 target inclusion True
++16.58 pivots found 2221
+ solving 2221 over Q
+ verified exact identity Y^2*X^14 in original slots, case 2
+ Degree-two mixed products PASS
+quadraticP 69.83 s 368968 kB
+--- swarm/X152/quadraticP.txt	2026-12-13 04:26:44.973518646 -0500
++++ /tmp/X152-ref.vpWiku4q/out	2026-12-13 04:46:09.620723842 -0500
+@@ -7,22 +7,22 @@
+ H,N coeff h -2*X^2*Y^2*V 0
+ C0 -3/8*X^2 + 1/2*X*Y + 3/8*X*B - 3/8*Y^2 - 1/8*Y*B + 4*V - 5*A
+ terms [0, 0, 0, 0, 0, 30, 0, 155, 238, 355, 515, 730, 0, 0, 0, 0, 0, 54, 93, 155, 238, 355, 515, 730]
+-2.38 shape 546 962 nnz 117356 by row [(7, 111), (8, 81), (9, 57), (10, 38), (11, 24), (17, 192), (18, 148), (19, 111), (20, 81), (21, 57), (22, 38), (23, 24)]
+-2.41 mod matrix filled
+-2.52 basis 511 target inclusion True
+-2.58 pivots found 511
+-2.59 solve start 511
+-3.33 solution size 511
+-3.33 den bits 4755
+-3.37 coefficient check PASS, multiplier sha256 2044c473bad34775a211607a8dde45afbf8c7d55c87d122c4bbe4731654a2f62
+-3.39 full product identity PASS for (0, 0, 0, 7, 8) over QQ
+-6.3 shape 2445 3136 nnz 692112 by row [(7, 365), (8, 255), (9, 170), (10, 110), (11, 66), (17, 693), (18, 511), (19, 365), (20, 255), (21, 170), (22, 110), (23, 66)]
+-6.49 mod matrix filled
+-11.3 basis 2221 target inclusion True
+-13.96 pivots found 2221
+-14.1 solve start 2221
+-60.0 solution size 2221
+-60.03 den bits 17996
+-60.66 coefficient check PASS, multiplier sha256 74092273c8cb4175da69c95867c72f736eaf26e0ed40b34d4288568c442b2e79
+-60.96 full product identity PASS for (0, 0, 0, 0, 2, 14) over QQ
++2.18 shape 546 962 nnz 117356 by row [(7, 111), (8, 81), (9, 57), (10, 38), (11, 24), (17, 192), (18, 148), (19, 111), (20, 81), (21, 57), (22, 38), (23, 24)]
++2.21 mod matrix filled
++2.33 basis 511 target inclusion True
++2.38 pivots found 511
++2.4 solve start 511
++3.24 solution size 511
++3.24 den bits 4755
++3.3 coefficient check PASS, multiplier sha256 2044c473bad34775a211607a8dde45afbf8c7d55c87d122c4bbe4731654a2f62
++3.32 full product identity PASS for (0, 0, 0, 7, 8) over QQ
++6.65 shape 2445 3136 nnz 692112 by row [(7, 365), (8, 255), (9, 170), (10, 110), (11, 66), (17, 693), (18, 511), (19, 365), (20, 255), (21, 170), (22, 110), (23, 66)]
++6.87 mod matrix filled
++12.47 basis 2221 target inclusion True
++15.59 pivots found 2221
++15.76 solve start 2221
++68.11 solution size 2221
++68.14 den bits 17996
++68.9 coefficient check PASS, multiplier sha256 74092273c8cb4175da69c95867c72f736eaf26e0ed40b34d4288568c442b2e79
++69.25 full product identity PASS for (0, 0, 0, 0, 2, 14) over QQ
+ finished
+satcheck 0.26 s 20124 kB
+identical
+brief/pilot 0.58 s 34632 kB
+identical

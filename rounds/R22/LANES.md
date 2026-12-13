@@ -1,4 +1,4 @@
-Last updated 2026-12-13 04:40 by the orchestrator
+Last updated 2026-12-13 04:50 by the orchestrator
 
 # Round 22: lanes
 
@@ -44,11 +44,13 @@ The [R16](../R16/LANES.md#L37) and [R17](../R17/LANES.md#L29) pressure proposals
 [parked during the vacuum work](../R18/LANES.md#L32).
 
 [X154](../../swarm/X154/REVIEW.md) and [X155](../../swarm/X155/REVIEW.md) reduce the question to
-circularity of the axis. With [X153](../../swarm/X153/REVIEW.md), [X151](../../swarm/X151/REVIEW.md#10-application--accepted-within-the-stated-coverage)
-gives this for a definite disk and nonzero relative phase speed unless one of the first three
-degrees of the angular defect appears. That requires a constant rational transform near
-the axis of reduced denominator 1, 2 or 3. [X156](../../swarm/X156/REVIEW.md) covers a zero
-Hessian of the action primitive, leaving rank one as the remaining degenerate case.
+circularity of the axis. [X156](../../swarm/X156/REVIEW.md) covers a zero Hessian of
+the action primitive. [X151](../../swarm/X151/REVIEW.md#10-application--accepted-within-the-stated-coverage),
+[X153](../../swarm/X153/REVIEW.md) and [X152](../../swarm/X152/REVIEW.md) leave two possibilities
+for failure on a definite disk with nonzero relative phase speed. Both require constant rational
+transform near the axis, with the first transported term in degree one (denominator one)
+or degree two (denominator one or two). In either case the Taylor series of curvature and
+its arclength derivative are algebraically independent at every point. Keep rank one separate.
 
 ### First choices for Question 1
 
@@ -78,7 +80,7 @@ Hessian of the action primitive, leaving rank one as the remaining degenerate ca
 
 ## Lanes
 
-Next free IDs: M180 (Claude) and X160 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M180 (Claude) and X161 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -88,7 +90,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | M178 | Spatial closure for periodic curvature and torsion | repository, Opus xhigh, 4-7, 1 GB, cluster | 2026-12-12 22:51, 2 h | ENDED 23:21, 136 turns, 1,833,490 ms, USD 7.19. ACCEPTED controls and ranks 2 and 6 at all X31 roots. Automatic flags can fail. [Astra xhigh referee](../../swarm/M178/REVIEW.md) 6,330,215 tokens. |
 | M179 | Resonances and degree-seven table at fast curvature poles | repository, Opus xhigh, 8-11, 2 GB, cluster | 2026-12-12 22:51, 3 h | ENDED 13 Dec 01:18, 198 turns, 8,830,572 ms, USD 13.27. ACCEPTED through eight with two normalization corrections and real profile restrictions. [Astra xhigh referee](../../swarm/M179/REVIEW.md) 7,567,105 tokens. |
 | X151 | S6 §7.2. Must a real closed axis satisfying the ten pressure rows be circular? | repository, Astra persistent, 12-15, 2 GB, cluster | 2026-12-12 22:52, 5 h | ENDED 13 Dec 03:46, 192,152,627 tokens. ACCEPTED real level-six rigidity with degrees one to three particular, level-five classification and real level-four counterexample. [Astra xhigh referee](../../swarm/X151/REVIEW.md) 13,134,871 tokens. |
-| X152 | S6 §7.3. Angular QS with a current defect on closed field lines | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-12 23:34, 5 h | ENDED 13 Dec 04:32, 189,741,391 tokens. [CLAIM](../../swarm/X152/result.md) cubic exclusion and restrictions on degree-one and degree-two activation. Astra xhigh referee running. |
+| X152 | S6 §7.3. Angular QS with a current defect on closed field lines | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-12 23:34, 5 h | ENDED 13 Dec 04:32, 189,741,391 tokens. ACCEPTED cubic and algebraic exclusions. Only linear and quadratic activation remain on the definite nonzero-speed branch. [Astra xhigh referee](../../swarm/X152/REVIEW.md) 11,199,535 tokens. |
 | X153 | S6 §7.5. Dimension of moving orbits at fixed compatible profiles | repository, Astra persistent, 4-7, 2 GB, cluster | 2026-12-13 00:27, 5 h | ENDED 02:34, 81,253,076 tokens. ACCEPTED algebraicity of real analytic germs from four particular rows through level five. [Astra xhigh referee](../../swarm/X153/REVIEW.md) 11,104,301 tokens. |
 | X154 | S6 §7.6. Does formal rotation force actual symmetry near the core? | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 01:36, 5 h | ENDED 03:35, 50,354,296 tokens. ACCEPTED a circle forces actual local symmetry in every Hessian rank, including flat primitives. [Astra xhigh referee](../../swarm/X154/REVIEW.md) 7,185,773 tokens. |
 | X155 | S6 §7.6. Continue a rotation across a regular purely poloidal torus | repository, Astra persistent, 4-7, 2 GB, cluster | 2026-12-13 03:01, 5 h | ENDED 03:51, 14,663,268 tokens. ACCEPTED propagation through any regular pairing zero and one-leaf criterion under angular QS throughout. [Astra xhigh referee](../../swarm/X155/REVIEW.md) 4,717,129 tokens. |

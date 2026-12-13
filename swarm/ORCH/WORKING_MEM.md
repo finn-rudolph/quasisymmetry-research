@@ -37,12 +37,13 @@ on 8e95003, the R21 close. R21's files are frozen.
   degrees one to three particular, arbitrary transported fourth degree. X151 review
   covers level-five classification, closes real [c94dfb8a], [e8042d77] with X153,
   answers [3fc450df] negatively and gives equivalences for [1c5c866f].
-  See §10 for coverage. The remaining definite-disk, nonzero-speed cases require
-  an initial constant rational transform interval of denominator 1, 2 or 3.
-- X152 ended 04:32, Astra xhigh referee on 0–3, 3 GB. CLAIM algebraic exclusion of
-  all tested defect modes, full cubic obstruction and partial quadratic section.
-  See result.md, especially focused next steps on degrees one and two. Mark which
-  of J, L, M–Q, R, S–U, V, W have independent review before using them.
+  See §10 for coverage and X152 for the cubic extension.
+- X152 and referee finished 04:32 and 04:50 on 13 Dec. ACCEPTED algebraic exclusion
+  of all tested defect modes and full cubic obstruction, with dimensions two and three
+  remaining for degree one or two. Includes U, V and W (W only as a section result).
+  See review lines 101–118 for minor corrections and graph proposals including the caution
+  on Singular sat. In the definite nonzero-speed case only a constant rational transform
+  near the axis of denominator one or two remains. Keep the parallel-current qualification.
 - X153 and referee finished 02:34 and 02:52 on 13 Dec. ACCEPTED real analytic (T_p)
   through level five. See review for [0b7ac780]. With X151's two-family theorem in
   level5.md this settles real (R6_p) on the particular branch.
@@ -57,10 +58,11 @@ on 8e95003, the R21 close. R21's files are frozen.
   A nonzero quartic is round in physical normal coordinates. Use corrected 24 and both
   means in graph text. Rank one is now the only unresolved degenerate case.
 - X157 running on rank-one axes, including flat residual minima. Cores 12–15, 2 GB, 5 h Astra Persistent.
-- X158 running on denominator three and degree-three activation in coordination
-  with X152. Cores 4–7, 2 GB, 5 h Astra Persistent. Both now have candidate
-  cubic obstructions using different tests. Inboxes updated at 04:22.
+- X158 running on independent cubic argument and level-five classification.
+  Cores 4–7, 2 GB, 5 h Astra Persistent.
 - X159 running on first quadratic activation, both denominators. Cores 8–11, 2 GB, 5 h Astra Persistent.
+- X160 brief writer on first-degree activation, transcendence degree three. Reserved 0–3,
+  3 GB, 5 h Astra Persistent. Next consider dimension two.
 - M178's referee found false positives for the automatic closure flags. Check the two
   errors independently and read `swarm/M178/REVIEW.md` before using the tool. M179,
   X151 and X152 have the warning. X31's certified roots are unaffected.
@@ -155,4 +157,4 @@ on 8e95003, the R21 close. R21's files are frozen.
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X160 (Astra), M180 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X161 (Astra), M180 (Claude), S7 (strategy agents), Q6 (checking agents).

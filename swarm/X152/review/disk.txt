@@ -1,0 +1,16 @@
+Q2 48 terms match
+Q3 1319 terms match
+C32 402 terms match
+Q4 17527 terms match
+C42 7693 terms match
+C43 3576 terms match
+Q 48 terms match
+C 269 terms match
+M 881 terms match
+N 2392 terms match
+A 5817 terms match
+B 16964 terms match
+cubic and first changes verified
+DA and D^2 W pivots 8G/3 and -G. Q3 has W1^2 coefficient 4G/k^2.
+forced DA, D^2W and Q3 match after free-jet substitution
+13.54 s 204028 kB
