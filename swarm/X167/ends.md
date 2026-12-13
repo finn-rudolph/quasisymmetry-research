@@ -16,7 +16,7 @@ then $[R,B]=0$ across the join. There is no current hypothesis for $n=1,2$. Equi
 
 **Proof.** The transform has derivative of fixed sign comparable in magnitude to $s^{n-1}$ on $0<s\le d$ for small $d$. Hence irrational tori are dense and $B\lambda=0$ gives the smooth profile, up to the endpoint by restriction to a transverse section. Write $b=[R,B]$, $u=R s$. All jets of $b$ vanish at $0$. In the straight angles (1) of [continuation.md](continuation.md), $D u=-b^s/g$. Every nonconstant Fourier coefficient of $u$ is flat at 0, since the divisor has either a nonzero limit or a finite-order zero for that fixed coefficient. This proves flatness of every nonconstant mode of each jet, without interchanging an infinite sum of divided functions with a limit. The constant mode is fixed by $\int H u\,d\theta=0$ so all jets vanish.
 
-Use the cutoff normalization (5) there on the positive side with $\Phi=\log s$. The fields $v,h$ after multiplication by $s^{-\tau}$ are still flat for each $\tau$, and any cutoff errors are exponentially small relative to the norm if $b$ is nonzero arbitrarily close to the join. In this case the div-curl estimate is
+Use the cutoff normalization (5) there on the positive side with $\Phi=\log s$, taking the cutoff equal to one near zero and zero in a neighbourhood of $d$. The fields $v,h$ after multiplication by $s^{-\tau}$ are still flat for each $\tau$, and any cutoff errors are exponentially small relative to the norm if $b$ is nonzero arbitrarily close to the join. In this case the div-curl estimate is
 $$
  \sqrt\tau\|v/s\|\le C\|L_\tau v\|,\qquad A=1/s.              \tag{2}
 $$
@@ -44,7 +44,7 @@ Since $W j=\lambda v+\lambda' h B$, (1) and (2) are contradictory for large $\ta
 
 ## 2. A plateau of azimuthal homology
 
-**Theorem 3.** Suppose $R=\partial_\phi$ is a Euclidean rotation, $[R,B]=0$ for $s<0$, and $B$ is everywhere parallel to $R$ on $S_0$, which is disjoint from its axis. Suppose on $0<s<d$ every field line closes. No pressure or force-free hypothesis is needed. Then $B=C\nabla\phi$ with constant $C\ne0$ on a smaller positive collar.
+**Theorem 3.** Suppose $R=\partial_\phi$ is a Euclidean rotation, $[R,B]=0$ for $s<0$, and $B$ is everywhere parallel to $R$ on $S_0$, which is disjoint from its axis. Suppose on $0<s<d$ every field line closes. The pressure profile is arbitrary. Then $B=C\nabla\phi$ with constant $C\ne0$ on a smaller positive collar.
 
 **Proof.** $S_0$ is a rotational torus. On it $B^\flat$ restricts to $C\,d\phi$ with constant $C$ by closedness, rotational invariance and connectedness. Thus the travel time for a turn under $B$ is $2\pi\rho^2/|C|$, nonconstant since the cylindrical radius $\rho$ varies on an embedded compact rotational torus.
 
@@ -62,4 +62,4 @@ $$
 $$
 so $\|W [R,J]\|\le C_2\|W b\|$. The regular-weight argument (4)–(5) of [continuation.md](continuation.md) applied to $b$ now gives $b=0$ on a smaller collar. It needs only the cutoff error involving $b$, with the negative side identically zero. The line estimate gives $U=0$ there as well. Finally a purely azimuthal rotational field has meridional curl. Force freedom gives zero curl, hence $B=C\nabla\phi$ as claimed.
 
-The conclusion in Theorem 3 is about the field. A choice of flux labels can break rotational symmetry on an all-closed force-free plateau. The proof does not pass from an isolated closed torus to a plateau.
+In Theorem 3 the resulting field is azimuthal, so $B s=0$ also forces $R s=0$ on the smaller positive collar. The proof does not pass from an isolated closed torus to a plateau.

@@ -18,9 +18,9 @@ def scale(a, b):
 def turn(y):
     return np.stack((-y[:,2], np.zeros(len(y)), y[:,0]), axis=-1)
 
-def parametric(n, width, tip):
+def parametric(n, width, tip, outer=4.5):
     # Convolve the polygon in filling.md with a periodic Gaussian.
-    x=np.array([[1,0],[4.5,0],[4.5,5],[1,5],
+    x=np.array([[1,0],[outer,0],[outer,5],[1,5],
                 [1,4],[tip,4],[tip,3],[1,3],
                 [1,2],[tip,2],[tip,1],[1,1]],float)
     j=np.arange(12)

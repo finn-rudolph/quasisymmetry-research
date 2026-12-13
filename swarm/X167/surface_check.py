@@ -1,4 +1,4 @@
-"""Exact local identities used in closed.md, rates.md and filling.md.
+"""Exact local identities used in closed.md, rates.md, filling.md and winding.md.
 
 Use jets at an arbitrary point.  This checks algebraic reductions, not the
 analytic estimates, the smoothing of the polygon, or existence of a solution.
@@ -95,7 +95,11 @@ def moments():
           raw_c - 4*r**3*k**2 - 2*P*r**5*k - dl(2*r**2*dr))
 
     # Derive the angle signs by taking oriented cross products on the polygon.
-    R, a = Fraction(9, 2), Fraction(15, 4)
+    polygon(Fraction(9, 2), Fraction(15, 4), False)
+    polygon(Fraction(9), Fraction(6), True)
+
+
+def polygon(R, a, decreasing):
     vertices = [(1, 0), (R, 0), (R, 5), (1, 5),
                 (1, 4), (a, 4), (a, 3), (1, 3),
                 (1, 2), (a, 2), (a, 1), (1, 1)]
@@ -106,13 +110,48 @@ def moments():
         quarter = Fraction(1 if turn > 0 else -1, 4)
         for index, power in enumerate((1, 3, 5)):
             moments[index] += quarter*x**power
-    if not (moments[0] == 0 and moments[1] < 0 < moments[2]):
+    good_signs = moments[1] == 150 if decreasing else moments[1] < 0 < moments[2]
+    if not (moments[0] == 0 and good_signs):
         print("polygon signs FAILED", moments)
         raise SystemExit(3)
-    print("limiting polygon moments F1, F3, F5 =", *moments)
+    print("right", R, "limiting polygon moments F1, F3, F5 =", *moments)
+
+
+def twist():
+    # winding.md (4), before taking the last average.  R is the scalar
+    # denoted by calligraphic R, not a rotation generator.
+    g, h, j, l, R, zeta, D, qbar = symbols("g h j l R zeta D Qbar")
+    et = Matrix([1, 0])
+    S = Matrix([[g, h], [h, j]])
+    L = S[:, 1]
+    lam = Matrix([1, l])
+    V = S*lam
+    Q = lam.dot(V)
+    K = Matrix(symbols("K1:3"))
+    Ka = Matrix(symbols("A1:3"))
+    U = K-R*L
+    deta = D*et-U
+    r = zeta*(qbar*et-V)
+    dQ = (-deta[0]*Q - 2*lam.dot(deta)*V[0]
+          - lam.dot(K)*V[0] - lam.dot(Ka)*V[1])
+    dD = lam.dot(-r[0]*U-U[0]*r+(Ka+R*S[:, 0])*r[1])
+    common = U[0]*Q+lam.dot(U)*V[0]-(lam.dot(Ka)+R*V[0])*V[1]
+    # Q and V^t both average to Qbar, lambda.U and U^t to D.
+    check("twist dQ integrand", dQ-common+D*(Q+2*V[0]))
+    check("twist dD integrand", dD-zeta*(common-qbar*(lam.dot(U)+U[0])))
+    check("twist correction minus zeta Qbar D",
+          zeta*(-2*qbar*D)-zeta*(-3*qbar*D)-zeta*qbar*D)
+    # Elimination in the layer (6), with j0 the derivative at fixed M.
+    i, f, M, N, j0, eta, q, V0 = symbols("i f M N j0 eta q V0")
+    a = i*eta*q/(f**2*M**2)
+    Mv = V0/(1+a*N)
+    iv = j0-eta*q*Mv/M**2
+    check("twist layer pressure correction", -i*iv/f**2 + i*j0/f**2 - a*Mv)
+    check("twist layer mean equation", Mv-V0+a*N*Mv)
 
 
 if __name__ == "__main__":
     surface()
     layer()
     moments()
+    twist()
