@@ -133,27 +133,3 @@ class Chart(Meridian):
             print(' K^',i,':',v)
 
 
-def demo():
-    a,rows=get_rows(sys.argv[1] if len(sys.argv)>1 else 'QCMN')
-    c=Chart()
-    faces=c.faces(a,rows)
-    for tag,F in sorted(faces.items()):
-        print(tag,{k:len(v) for k,v in F.items()})
-    out=c.linear(faces)
-    for label,(pert,osc,lin,quad) in out.items():
-        print(label,'variation')
-        c.dump(pert)
-        print('osc:')
-        c.dump(osc)
-        print('loss 1:')
-        c.dump(lin)
-        print('loss 2-gamma:')
-        c.dump(quad)
-    print('Passed.')
-
-if __name__=='__main__':
-    try:demo()
-    except Exception:
-        import traceback
-        traceback.print_exc()
-        sys.exit(3)

@@ -1,4 +1,4 @@
-STATUS 05:06 | now: subcritical families of U | since last: excluded critical first pair for all gamma, determinant -512/9 (critical.md) | next: follow the large-curvature scaling of the signed branches
+STATUS 05:42 | now: auditing two exceptional lifts | since last: candidate exclusion of all trdeg-three first-pair cases by four rows, scale matching and local elimination | next: certify, write, check for gaps
 
 Started 04:58 EST, finish by 09:58 EST. No inbox at startup. No runs yet.
 Use X152 U and the six rows through level five as in brief/pilot.md.
@@ -21,3 +21,26 @@ Initial B/K gives a first transition at the least of gamma (K term),
 comparable), and analogous thresholds for degree two or cubic. The
 transition equations can use algebraicity over the rescaled R.
 No outstanding runs or requests. Inbox absent.
+
+05:42. Candidate extension of Proposition 1 to every subcritical case.
+Not yet a claim of full exclusion. Matching proof in continuation.md,
+leading equations and integrals in scales.md, strategy path_work.md.
+Reason for route change: early relative losses alone see many exact
+families of the leading equations. Following the speed to large K
+transforms the remaining freedom into a few exceptional departures.
+
+Scripts faces/scale/structure/ends/classify extract and test all
+incoming decreasing speeds. Exact Q computations in development
+gave the predicted three families. fast.py gives the ordinary fast
+contradiction. normal/tangent/lift are for the two exceptional
+departures of the first family with H=0 and kappa=1. Frozen
+normalization sets P^2-T^2-H/4=-1. Use Q,C,M through differentiated
+orders 5,4,2 as pivots in jets and A at fixed T,H,S,d=T+dot T/(2P).
+Residuals M3,M4,N0,N1 have easily separated first variations at d=0
+and require second variations at d=1. Evaluate rank at P=3/4,T=5/4
+since T varies freely. The tie beta=m needs extra care. At d=0
+use an Euler residue at R=infinity. At d=1 check separately a possible
+cancellation of the N0 sensitivity to d^2-1. Then prove the plateau
+steps and recheck all weights including excess A. Development runs
+finished. Regenerate final transcripts after code cleanup. No cluster
+requests. Inbox absent.
