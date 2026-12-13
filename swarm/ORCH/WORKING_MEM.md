@@ -57,7 +57,8 @@ on 8e95003, the R21 close. R21's files are frozen.
 - X156 and referee finished 04:21 and 04:33. ACCEPTED global symmetry at zero Hessian.
   A nonzero quartic is round in physical normal coordinates. Use corrected 24 and both
   means in graph text. Rank one is now the only unresolved degenerate case.
-- X157 running on rank-one axes, including flat residual minima. Cores 12–15, 2 GB, 5 h Astra Persistent.
+- X157 ended 06:27. CLAIM circle in both rank-one orientations including flat residual
+  minima. Astra xhigh referee on 12–15, 2 GB. Use its result evidence map for the tests.
 - X158 running on independent cubic argument and level-five classification.
   Cores 4–7, 2 GB, 5 h Astra Persistent. Also claims first-pair dimension three
   independently, now testing exceptional bounded shift in dimension two.
