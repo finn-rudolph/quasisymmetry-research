@@ -1,0 +1,6 @@
+Q2 identity checked with all constants
+zero face Q2 8 n**4*(A**2 + 1)**2*(5*A**4 - 19*A**2 + 16)/(6*A**4)
+zero face C32 10 n**5*(A**2 + 1)**2*(95*A**8 + 36*A**6 + 267*A**4 - 762*A**2 + 320)/(48*A**6)
+zero face Q3 14 -n**6*(A**2 + 1)**2*(200*A**10 + 1385*A**8 - 5767*A**6 + 3841*A**4 + 3635*A**2 - 3318)/(24*A**6)
+gcd A**4 + 2*A**2 + 1
+Riccati and p' identities checked

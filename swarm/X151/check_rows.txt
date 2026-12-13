@@ -1,0 +1,7 @@
+Q2 58 M23 terms, 56 after change of jets, difference 0
+Q3 1563 M23 terms, 2013 after change of jets, difference 0
+C32 477 M23 terms, 580 after change of jets, difference 0
+Q4 19528 M23 terms, 31013 after change of jets, difference 0
+C42 8671 M23 terms, 13384 after change of jets, difference 0
+C43 4324 M23 terms, 5783 after change of jets, difference 0
+M23_M141_X87_FULL_ROWS_PASS
