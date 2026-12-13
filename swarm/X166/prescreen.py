@@ -62,7 +62,8 @@ def follow(fld,R0,Z0,panels,turns,save=None):
     if not np.all(np.isfinite(col_a+col_b+Yv+measure)) or det_error>1.e-7:
         raise ValueError("Check variational flow")
     if save is not None:
-        save.update(z=(R-1j*Z),phi=grid+pot/fld.G,grid=grid)
+        save.update(z=(R-1j*Z),phi=grid+pot/fld.G,grid=grid,
+                    return_jac=(a[:,-1],b[:,-1],c[:,-1],d[:,-1]))
     return (Yv,col_a,col_b,1/b2,measure,y[:,0]), dict(det_error=det_error,quad_error=quad_error,
            min_span=np.min(span),max_span=np.max(span),steps=int(sol.nfev))
 

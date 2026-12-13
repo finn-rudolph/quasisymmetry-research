@@ -217,7 +217,7 @@ class Field:
         weight[[0,-1]] *= 0.5
         return np.sqrt(np.average(dlog**2, weights=weight))
 
-    def analyze(self, p, psi, winding=False, projections=False):
+    def analyze(self, p, psi, winding=False, projections=False, strengths=False):
         """Re-evaluate midpoint parity, the section area and the target derivative."""
         th, _, r, z, rt, zt = self.dense
         iota = p[-1]
@@ -280,6 +280,11 @@ class Field:
                       parity=parity, Jerr=Jerr, weightErr=err, tail=tail,
                       specErr=spec_err, lowB=np.linalg.norm(geometric[low]),
                       lowU=np.linalg.norm(sines[low_u]), residual=np.max(np.abs(drum)), vector=sines.tolist())
+        if strengths:
+            # Full real spectrum of B/B00 - 1, ordered by m and n/nfp.
+            pos=((fp*(weight*(strength-B00)).ravel())@ft).real/B00
+            pos[0,TOR]=0.
+            values["strengths"]=np.concatenate([pos[:0:-1,::-1],pos])
         if winding:
             # The real Fourier coefficients v_(1,n) include the target mode.
             # Reconstruct f_1 over one field period. The second target is a control.

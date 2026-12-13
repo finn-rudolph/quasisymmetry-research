@@ -1,0 +1,5 @@
+grid (384, 192, 2048, 512, 48) fine tori False band (0.15, 0.85) radii [0.25, 0.6, 0.9]
+A 10 D=8.01264e-09 wide=5.392e-08 band=9.10929e-08 E=2.70098e-07 dJ discrepancy=8.9e-08 H discrepancy=5.8e-05 1.97s
+C 10 D=5.78031e-11 wide=6.51029e-10 band=7.72409e-10 E=2.96663e-09 dJ discrepancy=1.8e-06 H discrepancy=8.3e-05 1.97s
+D 10 D=6.91327e-07 wide=1.03498e-06 band=1.61404e-06 E=3.03853e-05 dJ discrepancy=4.1e-10 H discrepancy=9.2e-05 3.52s
+DONE 3 paths 1 candidates each
