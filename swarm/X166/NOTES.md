@@ -1,4 +1,4 @@
-STATUS 14:59 | URGENT: HSX s=.50 passes, s=.19841 and .64286 fail both cutoffs (band_survey.txt, band_hsx_fine.txt), no separating chi threshold | since last: adaptive brackets, 23/45 simple on actual series, 16 fresh | next: HSX common band and .50 sensitivity then close
+STATUS 15:05 | URGENT: M182 marked DONE still reporting 18 surfaces and chi separation at 15:05, see X166/band_compare.txt for corrected 16, 120/120 and overlap | since last: completed common band, cusp margin and accepted X167 update | next: final audit
 
 # X166 · design review
 
@@ -138,3 +138,9 @@ Inbox unchanged. [HSX roots](hsx_check.txt) from [script](hsx.py), numerical CLA
 ## 14:59
 
 Inbox unchanged. Numerical CLAIM from [adaptive survey](band_survey.txt) and [higher HSX cutoff](band_hsx_fine.txt). HSX $s=.50$ tight pass on the original pitch interval. The threshold suggested by M182 fails to separate $s=.19841$ (failure at chi .15694) from $s=.5$ (passes at .165566), both cutoffs in the finite angular series. Largest common regular interval about .5 over the seven HSX surfaces roughly (.4465,.776). No change to the two other QH configurations. See [analytic test](band_check.txt) of adaptive brackets and [candidate selection](waveform.md#longer-comparison) for the completed 6-turn control. Tests in progress, with logs incomplete at sync, are band_drift.py on the common [.47,.75] interval and band_edge.py at three HSX cutoffs checking sensitivity at $s=.50$, sequentially. Next complete the reports and audit and sync before 15:08. No cluster requests.
+
+## 15:05
+
+Read the 15:03 message. ORCH already stripped local path prefixes in hsx.txt, verified. [X167 referee](../X167/REVIEW.md#L87) now accepted on the filled interval, extent and fixed-boundary results, updated [assessment](result.md). As of 15:05, M182 updated status to DONE after the two messages, but their result still uses 18, the perfect separation assertion and a secondary HSX test using .64. [My filter](band_compare.txt) uses their original survey values with the adaptive criterion. It does not change their main T2–T3 comparison on other configurations. It does invalidate separation and retains 120 resolved pairs with 120, 116 and 115 agreements for response, E and off-line strength respectively.
+
+[Band sensitivity](topology.md#a-differentiable-limit-on-a-design-step), numerical CLAIM and new derivative and onset CLAIMs. A tiny .067% relative common amplitude change would lose the lower margin at s=.5 in the represented HSX series. A cusp crossing can contribute only order 5/2 to the integrated extra-crossing count. [Common-band steps](topology.md#an-application-to-selecting-a-common-interval) finished, including 65,536 phases near the core for the action check. Across HSX $[.47,.75]$ passed both meshes and both spectral cutoffs. Estimated drift within about 6.4% of direct RMS but only 38–41% of the original band's actual shell probability remains. No active runs or cluster requests. Next link and evidence audit, then close.

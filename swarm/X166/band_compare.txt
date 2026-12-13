@@ -1,0 +1,17 @@
+changed ('HSX', 0.1984126984126984) old True new False chi 0.15693958090418103
+changed ('HSX', 0.6428571428571429) old True new False chi 0.1832750652226134
+sampled keep 25 control 7 fresh 18 max pass chi 0.1832750652226134 min fail chi 0.1866464529409017
+base min max median error 0.9826476923441128 1.0024795407729334 0.0011782949071529325
+refined min max median error 0.9805496857934649 1.0026436116471127 0.0010364497602465828
+pairs 153 out of 153
+agreement lin 153
+agreement strength 148
+agreement E 149
+adaptive keep 23 control 7 fresh 16 max pass chi 0.1655664231076481 min fail chi 0.15693958090418103
+base min max median error 0.9930242109619383 1.0024795407729334 0.0008540154162271496
+refined min max median error 0.9965321975635497 1.0026436116471127 0.0006913109090120884
+pairs 120 out of 120
+agreement lin 120
+agreement strength 115
+agreement E 116
+DONE

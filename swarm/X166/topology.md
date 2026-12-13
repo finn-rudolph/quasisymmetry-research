@@ -105,6 +105,22 @@ SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/band_survey.py
 SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/band_survey.py --hsx --fine --out band_hsx_fine.json
 ~~~
 
+**Numerical CLAIM, float64.** [Standalone output](well_band_example.txt), [base data](band_survey.json), [base log](band_survey.txt), [higher-cutoff HSX data](band_hsx_fine.json), [higher-cutoff log](band_hsx_fine.txt). The columns below count surfaces with a regular interval containing .5 and with the whole $[.15,.85]$ inside it. The final column gives a conservative open interval usable on **every** sampled surface of that configuration, rounded inward. All 15 blocked cases had a cell with strictly wrong slope and heights on opposite sides of .5. No anchor was left unresolved. Median search time in the base run was .086 s, excluding input production and any extra rectangle check.
+
+| Data set | Interval about .5 | Whole middle 70% | Common inner interval |
+|---|---:|---:|---|
+| HSX | 7/7 | 2/7 | (.4465,.7760) |
+| QHb5 | 7/7 | 7/7 | (.0205,.9799) |
+| LS54 | 7/7 | 7/7 | (.0106,.9901) |
+| LPQA control | 7/7 | 7/7 | (.0014,.9990) |
+| NCSX | 2/7 | 0/7 | none about .5 |
+| QAasym | 0/7 | 0/7 | none about .5 |
+| LSP53 | 0/3 | 0/3 | none about .5 |
+
+The higher HSX cutoff gave the same decisions. For all seven surfaces the common maximal open interval has left endpoint between .446435 and .446460, right endpoint between .776067 and .776101 on this mesh. The near-axis sampled surface $s=.10317$ sets the left bound and $s=.94444$ sets the right. With the older single-grid test on each shrunken individual interval, four were simple, three unresolved, none failed, at both cutoffs.
+
+**What changed.** The initial unknown HSX surface $s=.50$ passed. Its lower endpoint is below .149941 at both cutoffs, very close to .15. The other HSX pass is $s=.35714$. Thus at the original cutoff 23/45 pass, including 7 LPQA controls and **16 fresh surfaces**. The [initial post hoc separator](../M182/domain.txt) $\chi=E/(|w|\times\text{projected depth in units of }B_{00})$ is still informative, but fails to perfectly separate these revised data. HSX $s=.19841$ failed at $\chi=.15694$, whereas $s=.50$ passed at .165566. Both numbers use the [original data](well_survey.txt). This changes an applicability statement. It gives no evidence against the primary comparison of spectral optimization steps on QHb5 and LS54.
+
 ### Analytic interval for a test family
 
 **CLAIM.** Let $B=1-h\cos t+r h\cos(mt+k\phi+\beta)$ with $k\ne0$, $h>0$, $0\le r<1$ and $h(1+r)<1$. The poloidal origin may be shifted. Write $a=r|m+k/w|$. For $a<1$ the maximal interval about .5 is $(l,1-l)$, where
@@ -122,6 +138,8 @@ In fact on the right half-cell, the wrong slope condition demands $\sin t\le a|\
 SW_THREADS=1 swarm/sw run X166 -u swarm/X166/band_check.py
 ~~~
 
+**Numerical CLAIM.** [Test output](band_check.txt). The five nonempty test intervals bracketed the analytic endpoints within the indicated tolerances, allowing $10^{-12}$ for floating-point comparison. The unperturbed example actually gives an outer left endpoint $4.44\,10^{-16}$ above the exact zero. This is why these calculations are not rigorous interval certificates. The remaining three tests recognized the obstruction, once by a cut and twice inside a cell.
+
 ### An application to selecting a common interval
 
 The following is a post hoc use of the public HSX data. I set the selection rule before seeing the adaptive intervals. If the seven HSX brackets at both cutoffs exist, intersect their inside intervals with $[.15,.85]$. Move both ends .02 farther in and round each farther inward to the next .01. Use this **one common interval** in each field, with its own projected height scale. Check the slope boxes of the projection and the full strength again. Compare $D_{\rm lin}$ and the full local $D_b$ on all seven surfaces, with a change in both Fourier cutoff and quadrature. Report the fraction of actual isotropic pitch weight on the original band that is retained. No multiwell bounce integration is needed to compute that weight. At angular strength $b$, the available absolute parallel speed fraction up to turning field $y$ is $\sqrt{[1-b/y]_+}$. Take the difference at the two band endpoints, averaging with weight $b^{-2}$.
@@ -132,4 +150,92 @@ This tests whether a narrow restriction can make the calculation possible, and w
 
 ~~~sh
 SW_THREADS=4 SW_TIMEOUT=600 swarm/sw run X166 -u swarm/X166/band_drift.py
+~~~
+
+**Numerical CLAIM, float64.** [Outputs](band_drift.json), [log](band_drift.txt). The common interval selected was **$[.47,.75]$**. Both projected and full slope checks passed on every surface. On the higher grid the direct probability from bounce times agreed within .0012% relatively with the angular probability on that band. The fraction retained below is relative to the angular probability on $[.15,.85]$, with **all** states in the original pitch band included in the denominator, even in split wells.
+
+| $s$ | Weight retained | $D_{\rm lin}/D_b$ | $10^3D_b$ |
+|---:|---:|---:|---:|
+| .10317 | 40.70% | .9360 | .38670 |
+| .19841 | 40.29% | .9808 | .51862 |
+| .35714 | 39.72% | .9941 | .73719 |
+| .50000 | 39.29% | .9993 | .92408 |
+| .64286 | 38.91% | 1.0031 | 1.11359 |
+| .80159 | 38.53% | 1.0057 | 1.33249 |
+| .94444 | 38.21% | 1.0049 | 1.51530 |
+
+The two grids' direct RMS values changed by at most .297% relatively and the ratios by .296%. The probability fractions changed by under .001% relatively. **More than half the original sampled population would be missed** by restricting the diagnostic in this way. The usefulness of the linear approximation on the restricted interval cannot justify extrapolating it.
+
+**A convergence warning.** The discrepancy $\|\partial_u J+C_b\|_2/\|C_b\|_2$ across sampled phases and pitch nodes, with spectral differentiation in phase, was still 13.6% at $s=.10317$ and 2.52% at $s=.94444$ on 512 phases. These were the only cases above 1%. The norm is unweighted in pitch nodes and checks a resolved derivative rather than its final contribution to an integrated square. [Additional runs](band_resolve.json), [log](band_resolve.txt), [code](band_resolve.py) interlace sets of 512 angular samples in the same higher-cutoff fields. The first pass has 192 pitch nodes, 448 samples per half bounce and 2048 line intervals. The second has 320, 512 and 3072. Both use new shifts of the phase grid. At $s=.94444$ the first pass with 4096 phases reduced the discrepancy to .00329%, with a .00060% change in direct RMS from the table. At $s=.10317$ with 16,384 phases the discrepancy fell to .949% with .051% change in RMS. The second pass there with 8192 phases agreed in RMS with that result within .00063%. Both give $D_{\rm lin}/D_b$ about .93647.
+
+~~~sh
+SW_THREADS=4 SW_TIMEOUT=350 swarm/sw run X166 -u swarm/X166/band_resolve.py
+SW_THREADS=4 SW_TIMEOUT=220 swarm/sw run X166 -u swarm/X166/band_resolve.py --deep
+~~~
+
+A [final high-resolution phase check](band_deep.json) at $s=.10317$ with [65,536 phases](band_deep.txt), 144 pitch nodes, 480 midpoint samples per half bounce and 2048 intervals per line reduced the signed action discrepancy to **.0922%**. The two RMS estimates differed relatively by less than $2\,10^{-8}$ on that rule, with $D_{\rm lin}/D_b=.93647$ again. I trust the bulk discrepancy of about 6.4% here. Those digits on one rule do not establish comparable pointwise accuracy or that the two underlying spectra are exact.
+
+## A differentiable limit on a design step
+
+**Claim.** Let $\alpha=P\phi$, $L=\partial_t+(P/w)\partial_\alpha$ and write $q(t,\alpha)$ for the normalized height field. One possible endpoint of the forbidden heights is an interior **cusp**, where along a line
+$$
+ Lq=L^2 q=0,\qquad L^3q\ne0,\qquad \partial_\alpha Lq\ne0 .
+$$
+In fact, at an interior extremum of $q$ subject to $Lq=0$, if $dq\ne0$ then $L^2q=0$. Otherwise $Lq=0$ is a regular curve transverse to $L$. A nonzero $dq$ annihilates $L$ there, and cannot annihilate that transverse curve's tangent as required. A critical point of $q$ or a cut may also control the limit.
+
+At a cusp, follow the two equalities as a design parameter changes. The spatial Jacobian in direction columns $L,\partial_\alpha$ has determinant $-(\partial_\alpha Lq)L^3q\ne0$, so the point persists smoothly. Let a dot mean change at **fixed** coordinates, including changes of projection, height normalization and transform. Denote the height at the moving point by $q_c$. Differentiating the first equality gives the motion transverse to $L$ in the $\partial_\alpha$ direction. Using $Lq=0$ then gives
+$$
+ \frac{d q_c}{d\lambda}
+   =\dot q-\frac{\partial_\alpha q}{\partial_\alpha Lq}
+               \left(L\dot q-\frac{P\dot w}{w^2}\partial_\alpha q\right).
+$$
+The angular origin can be kept fixed for the differentiation, since a common translation does not change the height. Assume the extrema used for normalization vary smoothly. This formula is a candidate **constraint derivative** to keep a fixed pitch band valid when such a point determines a limiting endpoint. A local derivative gives no guarantee another point will not become limiting or that no other well will appear. Recheck the whole angular field after changing it.
+
+**Numerical CLAIM.** [Endpoint study](band_edge.py), [data](band_edge.json), [log](band_edge.txt). At HSX $s=.50$ the adaptive bracket for the lower endpoint to tolerance $2\,10^{-6}$ contains a local cusp at every cutoff. I seeded the two-equation solve from a strict wrong-slope grid point with the highest height below .50. I also tested stationary points of height from this seed. At the highest cutoff $t=.98883035$, $\phi=.93990593$, $u=1.27462618$ rad, $L^3q=66.15$, $\partial_\alpha Lq=.8650$. These are angular data of the transformed numerical equilibrium. For a sensitivity check scale all **off-target** amplitudes by $1+\epsilon$ with the projected field and transform fixed. Entries are rounded outward for brackets.
+
+| Cutoff $(m_{\max},n_{\max}/P)$ | Lower end, original field | Located cusp | Lower end, $\epsilon=.001$ |
+|---|---|---:|---|
+| (40,24) | (.14992400,.14992456) | .14992455 | (.15005343,.15005360) |
+| (56,32) | (.14991260,.14991340) | .14991338 | (.15004191,.15004244) |
+| (72,40) | (.14991248,.14991309) | .14991308 | (.15004190,.15004213) |
+
+[Derivative check](band_margin.py), [output](band_margin.txt). At $(56,32)$ the predicted derivatives in $\epsilon$ and in $\iota$ are .12906360 and .07572198 respectively. The two coordinate checks and one nearly canceling combined direction varied by less than $1.6\,10^{-10}$ in absolute derivative from the analytic prediction for centered differences with steps $10^{-4}$ through $10^{-6}$. The linear estimate put the crossing of .15 at $\epsilon=.00067111$. Following the cusp gave .00067122. At this last value minus and plus .00002, separate global searches to tolerance $5\,10^{-7}$ gave lower endpoint brackets wholly below and wholly above .15 respectively. The band $[.15,.85]$ changes status under a **roughly .067% relative change in the off-target amplitudes** of this example.
+
+This is a fixed-spectrum sensitivity experiment. No such perturbed equilibrium was solved for. The input computation's own Boozer Jacobian discrepancy at this surface was about .39% in maximum relative norm even where its round-trip strength RMS discrepancy was under $6\,10^{-11}$. Those are different errors and neither bounds the slope error. No claim of a physical tolerance or robust pass on HSX follows. A well guard intended to survive a design change needs a margin.
+
+~~~sh
+SW_THREADS=4 SW_TIMEOUT=600 swarm/sw run X166 -u swarm/X166/band_edge.py
+SW_THREADS=4 SW_TIMEOUT=200 swarm/sw run X166 -u swarm/X166/band_margin.py
+~~~
+
+### Why crossing counts can be almost invisible at onset
+
+**Local CLAIM.** Take a cusp as above in a smooth field. Let $\sigma=-\operatorname{sgn}(t)$ be fixed in its neighborhood, $z=\sigma Lq$ the wrong slope, and define at the cusp
+$$
+ a=-\frac{q_\alpha}{\sigma\partial_\alpha Lq}>0,\qquad
+ d=\frac{q_\alpha L^3q}{2\partial_\alpha Lq}>0.
+$$
+These signs hold for the reported lower endpoint at positive $t$. They select a local **maximum** of forbidden heights. Use a lower pitch cutoff $q_c-\delta$ and an upper one fixed above $q_c$. As $\delta$ decreases to zero, the contribution of a small fixed neighborhood to (1) is
+$$
+ \frac{1}{2\pi\,\Delta q}\,
+ \frac{8\delta^{5/2}}{15\,|\partial_\alpha Lq|\,a^2\sqrt d}
+ +o(\delta^{5/2}),
+$$
+where $\Delta q$ denotes the band length. Other cusps, unrelated wells and cut failures have their own contributions.
+
+Indeed, use coordinates $x=t-t_c,z$. The Jacobian of $(x,z)\mapsto(t,\alpha)$ in absolute value is $1/|\partial_\alpha Lq|$ at the point. At fixed $z$ the tangent vector is $L-(L^2q/\partial_\alpha Lq)\partial_\alpha$. Applying it twice to $q$ at the cusp gives $-2d$. The first $x$ derivative vanishes, the $z$ derivative is $-a$. Hence for $z\ge0$,
+$$
+ q_c-q=a z+d x^2+o(z+x^2).
+$$
+After restricting the neighborhood, the active part has $z=O(\delta)$ and $x=O(\sqrt\delta)$. Set $Z=az/\delta$, $X=x\sqrt{d/\delta}$ and apply bounded convergence. The remaining integral of $Z$ over $Z>0,\ Z+X^2<1$ is $8/15$. This proves the formula and explains why a small average or a sparse sample is a weak safeguard. When a cusp controls a pitch limit, its height margin changes at first order in generic directions even when the new wrong-crossing count starts only at order $5/2$.
+
+**Numerical check.** In local straight-line coordinates $(x,v)$ with $L=\partial_x$ take $q=q_c-a v+x^3/3-vx$ on the right half. Then $z=v-x^2$, $d=a$, and the Jacobian is one. For $a=.437$ integrating $z$ first and then using scalar quadrature gives a ratio to the leading term of 1.11970 at $\delta=.01$ and 1.000001 at $10^{-7}$. [Local script](cusp.py), [output](cusp.txt). This polynomial is a local test function.
+
+### Comparison with the original sampled table
+
+[band_compare.py](band_compare.py) and [output](band_compare.txt) compare the initial samples with the new eligibility test, leaving **all** [M182 input values](../M182/survey.json) unchanged. Use the same criterion as [their analysis](../M182/analyze.py) for a resolved pair. The relative base-grid difference must exceed twice the larger base-to-refined relative change. All 153 original and 120 revised pairs were resolved by that rule. On the refined direct grid the revised ratios ranged from .99653 to 1.00265, rounded outward. Against the base-grid direct values, replacing the eligibility test removes two HSX surfaces and changes the counts of concordant pairs from 153 to 120 for the response, from 148 to 115 for strength, and from 149 to 116 for $E$. This challenge to the sampling assumption uses the same sample and no new held-out optimization choices.
+
+~~~sh
+SW_THREADS=1 swarm/sw run X166 -u swarm/X166/cusp.py
+SW_THREADS=1 swarm/sw run X166 -u swarm/X166/band_compare.py
 ~~~
