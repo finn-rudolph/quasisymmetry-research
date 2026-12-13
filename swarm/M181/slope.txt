@@ -1,0 +1,7 @@
+OK   Grad-Shafranov
+OK   b^2 (k - eta z) = N(calH)
+OK   rho (g - eta t) = rho T(calH)/b^2
+OK   N log b = k - Pi
+OK   force balance, rho component
+OK   force balance, Z component
+all checks passed

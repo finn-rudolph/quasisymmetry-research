@@ -1,0 +1,6 @@
+OK   N Theta = 2 (k+z) Theta + 2 Q on a Grad-Shafranov solution, any Phi
+OK   leading response coefficient = -(2 Phi K - a P)/(rho^2 Phi - a)^2
+OK   scaling maps E2 to lam^2 E2
+OK   scaling maps E1 to lam^2 E1
+OK   scaling maps E0 to lam^2 E0
+all checks passed
