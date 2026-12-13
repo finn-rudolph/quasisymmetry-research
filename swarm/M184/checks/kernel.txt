@@ -1,0 +1,9 @@
+symbolic rank (generic parameters): 60 of 60
+symbolic rank at beta = 0: 59 of 60 (kernel dimension 1 )
+random point 0: rank 60
+random point 1: rank 60
+random point 2: rank 60
+random point 3: rank 60
+random point 4: rank 60
+kernel of (10)-(11) is zero for beta != 0, c0 != 0; nonzero at beta = 0
+exit 0
