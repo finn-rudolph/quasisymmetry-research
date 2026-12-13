@@ -1,4 +1,4 @@
-STATUS 02:05 | now: only primitive with entirely cylindrical jets remains | since last: CLAIM any nonflat vertical derivative solved by force identity in angular_jet.md §7 | next: seek uniform argument at cylindrical jets
+STATUS 02:23 | now: CLAIM all primitives not flat solved under formal rotation | since last: excluded pure radial higher powers by orbit estimates and blowup in cylindrical.md | next: flat primitive
 
 ## Starting point
 
@@ -21,3 +21,7 @@ S6 Appendix A (Q5 §5c) gives the normalized equations for U, u and the shell co
 ## 02:05 • later dependence
 
 [angular_jet.md §7](angular_jet.md) extends the argument to all primitive jets with any vertical dependence. If h starts with x^d, its first vertical derivative w_j obeys x² Δ w_j=(d−1)(d−2) w_j by the force relation on a generic cone. This ensures the binormal pivot is one order larger in magnitude than the normal coefficient of K, precisely what is needed for the real stream term. Remaining case has h formally a function of x only (possibly flat). All arguments are internally checked CLAIM. A possible further route uses the cylinder equations at a height-stationary K orbit. For azimuthal modes l and vertical derivative j with direction (0,1,-q(rho)), let Q=rho q. The tangential operator on the vertical amplitude is (l-Q j)^4+(l-2Q j)^2+rho² j². Radial compatibility brings in its derivatives, but at a flat perturbation the high normal derivatives of the real stream might evade such a test. No computation running.
+
+## 02:23 • radial leading power
+
+[cylindrical.md](cylindrical.md) gives a written exclusion for the remaining finite-order leading radial power. Internally checked CLAIM. At each selected K circle fit a nearby rotation by eliminating first harmonics, then compare the small meridional strain with the direction drift via the limiting cylindrical equations. This controls the twist pointwise at moving scales satisfying (30), including possible angular defects. Blowing up at a transverse minimum of h then forces a power of the radial variable without any lower coefficient, impossible by normalization. This leaves only the primitive flat to all orders. I read ORCH 02:08. All these results assume formal rotation. State that explicitly in the final result and note the precise places where the existing slow-axis work supplies it.
