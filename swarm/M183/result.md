@@ -467,7 +467,8 @@ anything else here). The algebra of Steps 3, 5, 6, 7, 8 is checked exactly with 
 `checks/pole_check.py` → `pole_check.txt`, six parts, PASS. Steps 0–2, 4 and 9 are by hand. **Scope.** Exact, global,
 any $(F,g)$, versions (I) and (C); both profiles must be meromorphic near the real axis with at least one pole.
 **Remark.** Steps 5–8 single out one local structure: $a=\bar A(\chi+u)+\bar A(\chi-u)$ with
-$\bar A'^2=-2\bar A^3+2c_2\bar A$ (a lemniscatic $\wp$-function; hand computation from Step 8), so the round
+$\bar A'^2=-2\bar A^3+2c_2\bar A$ (a lemniscatic $\wp$-function; that this solves the Liouville equation is the
+polynomial identity in `checks/rational_data_check.txt`, part (3)), so the round
 metric has Liouville form $(\bar A(\xi)+\bar A(\eta))(d\xi^2+d\eta^2)/2$ in $\xi,\eta=\chi\pm u$ (I believe these are
 sphero-conical coordinates of the sphere of directions; not verified). The Liouville equation alone allows it; it is
 the turning points of the base curve that exclude it. I did not check whether $A,c$ can be completed for that $a$; the proof does not need it.
@@ -546,13 +547,24 @@ $h(\xi+e)=\epsilon R_0f(\xi)+\text{const}$ so is $h$. Both are periodic, so they
 $\lvert\operatorname{Im}\chi\rvert<s+\varepsilon$ with at least one pole, and Theorem B‴ applies: the pair does not
 exist. $\square$
 
-**Evidence.** CLAIM, complete proof by reduction to B″ and B‴; written in the last hour, by hand, with no machine
-check beyond those of B″ and B‴. **Scope.** Exact, global, versions (I) and (C), no assumption on
+**Evidence.** CLAIM, complete proof by reduction to B″ and B‴; written in the last hour, by hand. The only machine
+check that is new here: the expression in (α) agrees with the definition of $a$ and satisfies the Liouville equation
+for one sample rational $Z$ at sample points, real and complex $\chi$, to 40 digits
+(`checks/rational_data_check.txt`, parts (1), (2)); this checks the formula, not the argument. **Scope.** Exact, global, versions (I) and (C), no assumption on
 $\lvert B\rvert$; rational data only. It uses (3.1), C7 §1 and §3, the accepted fact [c88d7cfc] (in Case I), and
 Theorems B, B′, B″, B‴ of this file. It does not decide the single-torus question [fed719ab]; the X145 referee's
 proposal would.
 
-**Where this route stops.** Outside rational data: two T-type tori with $M_1M_2\ne0$ whose profiles have infinitely many harmonics and are not
+**Remark (data meromorphic on $\mathbb C\setminus\{0\}$).** Rationality is used twice: in (α), (β) only through
+"$Z,\tilde g$ are meromorphic on $\mathbb C\setminus\{0\}$", and in Case I through the bounded degree. So Case II
+holds verbatim for all data $(Z,\tilde g)$ meromorphic on the punctured plane: **for such data, the profiles of two
+nested QS tori of one filling in a field that is not $a\nabla\phi$ would have to be entire functions of the
+potential** (and, by B″, not trigonometric polynomials). In Case I the conformal factor is then holomorphic in
+$t\in\mathbb C\setminus\{0\}$ but need not be a Laurent polynomial, and Lemma B2 does not apply. CLAIM, same proof,
+same evidence.
+
+**Where this route stops.** Outside rational data (and, for data meromorphic on $\mathbb C\setminus\{0\}$, only
+with entire profiles): two T-type tori with $M_1M_2\ne0$ whose profiles have infinitely many harmonics and are not
 both meromorphic with a pole: entire profiles that are not trigonometric polynomials (for instance
 $\lvert B\rvert^{-2}=e^{\cos\eta}$), and profiles with branch points or essential singularities. For every $m$ in the common spectrum and every $u\in J$,
 (3.2) gives
@@ -917,6 +929,8 @@ $\nabla\phi$ (X142), the reference tori carry constant $\lvert B\rvert$ and the 
 - `checks/mixed_case_check.py`, `.txt`: exact sympy checks of the algebra of Theorems B′ and B″ (§3.1), eleven
   parts, PASS.
 - `checks/pole_check.py`, `.txt`: exact sympy checks of the expansions in Theorem B‴ (§3.2), six parts, PASS.
+- `checks/rational_data_check.py`, `.txt`: the conformal factor for rational data (Theorem R, step (α)) at sample
+  points to 40 digits, and the special solution of the Remark in §3.2 as a polynomial identity; PASS.
 - `checks/lemma_checks.py`, `.txt`: exact check of the $(3,2)$ coefficients; Lemma F on the X144 waveform; Lemma E
   multiplier by finite differences. PASS.
 - `checks/rational_reduction_check.py`, `.txt`: identity checks for Theorem D, 40 digits, PASS.

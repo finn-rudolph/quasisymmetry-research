@@ -105,6 +105,10 @@ Everything is in result.md. All statements are CLAIM (own proofs, not refereed).
   two_circle_d1.py 500 (real d=1 class with r unknown and the redundant equation s_1 = 0: 0 admissible roots in 12
   cases; superseded by the fixed-r version, never committed).
 
+- 17:02 checks/rational_data_check.py -> .txt (sympy, 50 digits at sample points; part 3 exact): formula (alpha) of
+  Theorem R for a sample rational Z, Liouville equation for it at real and complex chi, and the special solution
+  a = P(chi+u) + P(chi-u), P'^2 = -2 P^3 + 2 c2 P (identity gives -4 c3).  PASS.  Checks formulas, not the argument.
+
 ## Dead ends (reason)
 - Discrete symmetry mapping a torus to a nested one: isometries (volume), homotheties (length of the core class).
 - Congruent-sections ansatz in the line-time chart: forces a one-parameter group.
