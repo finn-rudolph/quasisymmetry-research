@@ -1,4 +1,4 @@
-STATUS 06:59 | now: writing full exclusion (CLAIM) | since last: free curvature coefficient contradicts last resonance, exact 31/30 | next: proofs, independent implementation checks
+STATUS 07:02 | now: auditing final resonance directly from Cartesian equations | since last: full CLAIM in theorem.md excludes dimension-two first pair | next: separate checks of growth transfer, formal comparison
 
 Started 06:39 EST on 13 Dec 2026. Finish by 11:39 EST. Work only in this
 directory. No cluster requests. No inbox at start.
@@ -75,3 +75,10 @@ internal and not a referee result. Need write the details of the series
 comparison and check all transfers. All runs complete. Only exploratory
 files heads,limits,constant,moving,indicial,forcing,inspect_rows are
 superseded by slow, matrix, diagonal. No cluster work needed.
+
+07:02. Read ORCH 07:00. [Theorem and proof chain](theorem.md) now
+written including all four lemmas. The six forced identities through
+level five suffice under the field hypotheses. Application uses X152 S
+and X160 at level six. I will reconstruct the last resonance separately
+from Cartesian disk equations and then audit the preliminary transfer
+and precision. Evidence remains internal pending referee review.
