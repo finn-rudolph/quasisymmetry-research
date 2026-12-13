@@ -28,9 +28,10 @@ on 8e95003, the R21 close. R21's files are frozen.
 - M178 (Opus xhigh) and Astra xhigh review finished 12 Dec at 23:21 and 23:36.
   At close add the geometry note on [e9ddaa30] in M178's review. The exact endpoint ranks
   at all three X31 controls are 2 for one-cell perturbations and 6 for full-period perturbations.
-- M179 Opus xhigh on the fast-pole equations through degree
-  seven (8–11, 2 GB, 3 h). X151 Astra Persistent on S6 §7.2, real periodic rigidity with
-  spatial closure (12–15, 2 GB, 5 h). Both have Q5 updates in their inboxes.
+- M179 Opus xhigh finished 13 Dec 01:18, fast-pole table through degree seven and
+  two primes at eight. Fresh Astra xhigh referee running since 01:18 on 8–11, 2 GB.
+  On completion compare X151's latest findings before attempting S6 §7.4 elimination.
+- X151 Astra Persistent on S6 §7.2, real periodic rigidity with spatial closure (12–15, 2 GB, 5 h).
 - X152 on S6 §7.3, closed lines with small denominators, q=1,2 first.
   Cores 0–3, 3 GB, 5 h, Astra Persistent. See R22 LANES for launches. Keep each block
   reserved through the automatic independent Astra xhigh review.

@@ -1,4 +1,4 @@
-Last updated 2026-12-13 00:27 by the orchestrator
+Last updated 2026-12-13 01:20 by the orchestrator
 
 # Round 22: lanes
 
@@ -89,7 +89,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
 | M178 | Spatial closure for periodic curvature and torsion | repository, Opus xhigh, 4-7, 1 GB, cluster | 2026-12-12 22:51, 2 h | ENDED 23:21, 136 turns, 1,833,490 ms, USD 7.19. ACCEPTED controls and ranks 2 and 6 at all X31 roots. Automatic flags can fail. [Astra xhigh referee](../../swarm/M178/REVIEW.md) 6,330,215 tokens. |
-| M179 | Resonances and degree-seven table at fast curvature poles | repository, Opus xhigh, 8-11, 2 GB, cluster | 2026-12-12 22:51, 3 h | RUNNING. [Brief](../../swarm/M179/BRIEF.md) Derive the equations independently for both signs before elimination. |
+| M179 | Resonances and degree-seven table at fast curvature poles | repository, Opus xhigh, 8-11, 2 GB, cluster | 2026-12-12 22:51, 3 h | ENDED 13 Dec 01:18, 198 turns, 8,830,572 ms, USD 13.27. [Pole restrictions through seven](../../swarm/M179/result.md) and two primes at eight. Astra xhigh referee running. |
 | X151 | S6 §7.2. Must a real closed axis satisfying the ten pressure rows be circular? | repository, Astra persistent, 12-15, 2 GB, cluster | 2026-12-12 22:52, 5 h | RUNNING. [Brief](../../swarm/X151/BRIEF.md) Seek an integral obstruction or a closed moving solution on the particular branch. |
 | X152 | S6 §7.3. Angular QS with a current defect on closed field lines | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-12 23:34, 5 h | RUNNING. [Brief](../../swarm/X152/BRIEF.md) Try a construction or obstruction at denominators one and two with zero shear. |
 | X153 | S6 §7.5. Dimension of moving orbits at fixed compatible profiles | repository, Astra persistent, 4-7, 2 GB, cluster | 2026-12-13 00:27, 5 h | RUNNING. [Brief](../../swarm/X153/BRIEF.md) Test the transcendental case through level six, including exceptional profiles. |
