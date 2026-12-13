@@ -1,0 +1,3 @@
+STATUS 07:59 | now: auditing force-free specialization | since last: read brief, target, candidate, Q5 and X162 reductions | next: check original inputs and seek an independent exclusion of linear transport
+
+Question 1 retains the whole smooth angular filling. The target is to drop only global nonconstancy of pressure. I will track zero pressure gradients separately from the resonant case and distinguish the transport of the radial covariant from that of the curl multiplier. Initial read suggests the only potentially pending step is linear transport on an initial nonzero integer plateau. No result yet.
