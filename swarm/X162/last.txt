@@ -1,0 +1,9 @@
+g 1/2
+V from first Q T*d0*ni + 21/4*T*ni + 1/4*A C after substitution -1/2*B - 1/8*ni
+g -1
+V from first Q -2*T*d0*ni + 18*T*ni - 1/2*A C after substitution -1/2*B + 3/4*d0*ni - 13/2*ni
+X2 before solving d0 -1/15*d0^2 + 62/45*d0 - 104/15
+cancelled coefficients Am A2 B B2 X1 X2 V U2 T1 T2
+surviving weights [0, 1, 2, 3, 4] weight two 31/30*A^2
+No restriction imposed on b20 or the cubic F in this check.
+PASS. First resonance excludes both remaining states.

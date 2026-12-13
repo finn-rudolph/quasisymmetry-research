@@ -41,3 +41,113 @@ Here [X151 I, first corrections](../X151/affine.md#first-corrections-at-infinity
 
 See [ordinary_check.txt](ordinary_check.txt). This covers all $P$ poles. It needs no hypothesis on the tilt as a function of the clock over generic $k$.
 
+
+## 2. Bounded speed and successive limits
+
+Now $P$ is bounded, even allowed to vanish. Put $t=\xi$ or $\xi^{-1}$, $Dt=jn t$ and
+$$
+ \partial=D/(jn)=t\partial_t+(X-U)H\partial_H,\quad H=1/k,\quad
+ X=x/(jn),\quad U=p/(jn),\quad T=HY .
+$$
+This resets $X,U$ from §1. Use $Q,C,M,N$ scaled exactly as in [X161 Lemma 2](../X161/slow.md#L15), denoted here by calligraphic letters. A prime denotes $t\partial_t$ on the coefficient field. Derivation preserves $H$ order since $X-U$ is bounded. Consequently if $x$ has a pole, $p\sim x$ and $Y\sim-k^2x^2/(2n)$ as in §1. The leading term $2x^2Y^2$ of $3Q$ is impossible. Thus $x,p$ are bounded and $Y=O(k^2)$.
+
+[bounded.py](bounded.py), [exact output](bounded.txt) check the weights, both types of limit, their linearizations and their forcing columns starting with [the independent disk](cartesian.py). The two endpoint inequalities for powers $k^rY^c$ count derivatives of $Y$ in $c$. They are $r+c\le d$, $r+2c\le d+s$ for $(d,s)=(2,2),(3,3),(2,4)$ on $Q,C,M$. For $1<\beta<2$ equality at the highest bound for spin exponent $\beta$ requires equality in **both** inequalities. At $\beta=2$ additional monomials have $c>s$, hence an additional power of $Y/k^2$. No oscillator survives at these orders. For $N$ only $r+c\le4$ is used in this step.
+
+### A direct alternative to the unit ideal
+
+If $Y$ has exponent $1<\beta\le2$, let $h,z$ be the residues of $\partial Y/Y,-H^2Y/n$. Use $X,U$ also for their residues. As in [Lemma 2](../X161/slow.md#bounding-the-two-components) the equations give
+$$
+\begin{aligned}
+ X'&=X^2-1+2z,& z'&=(h-2U+2X)z,& 0&=5X'+13Xh+4,\\
+ h'&=UX/2+2Uh+Xh/2-2h^2+3z/2+1/4,\\
+ U'&=4U^2-5UX/2-6Uh-21X^2/8-13Xh/4+8h^2+1/4 .
+\end{aligned}
+$$
+At a place over $t=0$ an Euler derivative never increases pole order. Every logarithmic Euler derivative of a nonzero element is bounded.
+
+* If $X$ has a pole then $z\sim-X^2/2$ and $h$ is bounded. Therefore $U=X+O(1)$ from $z'/z$, contradicting $U'\sim-9X^2/8$.
+* Thus $X,z$ are bounded. If $X\to0$, then $z\to1/2$ and $Xh\to-4/13$. This forces a pole of $h$ and $U=h/2+O(1)$, contradicting $h'\sim-h^2$. Hence $X$ is a unit and $h$ is bounded. A pole of $U$ would give $U'\sim4U^2$.
+* All limits are now finite and derivatives vanish in the limit. Write the same letters for the limits. Then $Xh=-4/13$, $z=(1-X^2)/2$. At $z=0$, $X^2=1$ and $h'=0$ gives $XU=-21/26$, leaving $3407/1352$ in $U'$. At $z\ne0$, $U=X+h/2$ and $U'+6h'=0$ gives $X^2=110/91$. But $h'=2/13-X^2/4-16/(169X^2)$ is nonzero there.
+
+This excludes all $1<\beta\le2$ without differentiating the polynomial relation or computing a Gröbner basis. It uses algebraic dependence over the clock in the **residue field only**.
+
+### The surviving clock limits
+
+Now $T=O(1)$. On the residue at $H=0$,
+$$
+ X_0'=X_0^2-1.
+$$
+Unless $X_0=-1$ identically, $(X_0-1)/(X_0+1)$ is a constant times $t^2$, with constant in $\mathbb C$ by Puiseux expansion. In the exceptional case reverse $t$ and $j$. Thus $X_0=1+O(t^2)$ at the chosen endpoint. For $T_0\ne0$ use $h=U_0-X_0+T_0'/T_0$, $G=T_0^2$. When $T_0=0$ identically, $\mathcal Q,\mathcal M,\mathcal N$ at $G=0$ are independent of $h$ and its jets. This is also seen before division by $T_0$ by setting all its jets zero.
+
+If $U_0$ has a pole, $h=U_0+O(1)$ when defined and derivatives have at most its pole order. The quadratic coefficients in $\mathcal C/T_0,\mathcal M$ are $9/4,\ 3(G+1)(16G+1)$ with $G$ degrees bounded by $1,2$. The first excludes bounded $G$ when $T_0\ne0$, the second a pole of $G$ and also $T_0=0$. With $U_0$ bounded, a pole of $G$ would give the highest powers of $G$ in $\mathcal Q,\mathcal C/T_0,\mathcal M$. These are the simultaneous equalities above, hence the high equations at a fixed point with $z=0$, already impossible.
+
+Set $(X_0,U_0,T_0)\to(1,1-R,T_*)$, $g=T_*^2$. At $g=0$ omit $\mathcal C$ and at $g\ne0$ use $\mathcal C/T_0$. Eliminate $E$ by $\mathcal Q$, $C_0$ by $\mathcal M$, with constant pivots. The result in [bounded.txt](bounded.txt) gives $(R-1)^2(2R-1)=0$ at $g=0$. Otherwise the spin condition is $(R-1)(9R+2g-4)=0$, and on the second line $\mathcal N$ forces $(R-1)^2(3R-2)(16R-7)=0$. The full list is $R=1$ with arbitrary $g$, or $(R,g)=(1/2,0),(2/3,-1),(7/16,1/32)$. These are **successive** limits. No diagonal expansion has yet been taken.
+
+
+## 3. Passing from successive limits to a common scale
+
+After the [common expansion](fields.md#2-existence-and-differentiation-of-places), put $Z=H/t^R$. With a common denominator enlarged to absorb $R/e$,
+$$
+ X,U,T\ \in\ \mathbb C((t^{1/b}))[[Z^{1/e}]],\qquad
+ \partial=t\partial_t+(X-U-R)Z\partial_Z,\qquad
+ \partial X=X^2-1+H^4-2HT/n .
+$$
+Substitution makes sense coefficientwise at each $Z$ degree. It would be premature to interchange the two expansions here.
+
+For comparison with [X161 Lemma 3](../X161/matrix.md#linear-tests) I used the independent normalized jets $V_i=H\partial^iY$. With $X$ variation zero, at rate $S$ write $v_i$ for their variations and $u$ for that of $U$. Since $V_{i+1}=(\partial+U-X)V_i$,
+$$
+ v_{i+1}=(S-R)v_i+u(-R)^i T_*,\qquad v_0=\Delta T .
+$$
+This gives both columns without division by $T_*$. Only for $g\ne0$ then use relative $\Delta T$ and divide $\mathcal C$ by $T_*$. For the first nonzero $t$ coefficient of a new positive $Z$ degree, lower degrees supply known sources. The term $X_0-U_0-R$ is $o(1)$, and $Z\partial_Z$ kills degree zero. Thus at that rate the homogeneous part really does use $S$, even for iterated derivatives. Riccati has pivot $S-2$ on $X$.
+
+Here are the ranks checked in [bounded.txt](bounded.txt) by [bounded.py](bounded.py). At the two $R<1,\ g\ne0$ states the gcd of the $QC,QM$ minors is $S-3$. For $g=0$ the $QC$ matrix is diagonal with pivots $2(S-3)/3$ and $-(2S-1)^2/16$ or $-S(S-1)/4$ according as $R=1/2$ or $1$. For $R=1,\ g\ne0$ the resultant in $g$ of the minors has only the possible rational roots $0,3/5,1,3/2,2,3,4$. At zero their gcd in $g$ is $g$. These are necessary conditions for a kernel, with no sufficiency assertion.
+
+The growing first coefficient is $jn A_+/t$, its sine $j$ times that, with $A_+\ne0$. The lower bounds in [Lemma 3's table](../X161/matrix.md#the-two-formal-variables) and the factors $X-1$ at powers $H,H^2$ for the first and second growing harmonics hold on the free jets. The check separates angular index one and three at cubic degree. In particular there is no mixed term. For the first source, let $L_i$ be the $H^i$ part linear in the pair evaluated at cosine $jn$ and sine $-n$. Since $L_1$ vanishes at $X=1$ for **all** other jets, the column at $Z^2t^{2R-1}$ per unit amplitude is
+$$
+ L_2+\frac{2T_*}{n(2-R)}\partial_X L_1
+$$
+at the constant data. Only the Riccati correction to $X$ can contribute to $L_1$ at that order. The following checks justify using this column.
+
+* **$R<1$.** Induct on positive $Z$ degree $a<2$. All coefficients there have $t$ order at least $R$, and $[Z^a]X$ has order at least 2 for $a<1$. Indeed for $a<1$ there is no explicit source, and products of two earlier positive degrees have order at least $2R$. The ranks exclude a first exponent below $R$. For the stronger $X$ bound each nonlinear Riccati term includes a previous positive-degree $X$ factor and the pivot fails only at 2. For $1\le a<2$ unforced terms with explicit $H$ have order at least $R$. The earliest growing term has order at least $R-1+2$ by the stronger bound and $X_0-1=O(t^2)$. Thus the same induction applies. At $a=1$ Riccati gives $[Zt^R]X=2T_*/(n(2-R))$. At $a=2$ products have order at least $2R$, and the possible earlier second source is $O(t^{2R-2+2})$. The rank tests exclude any term below $2R-1$, and Riccati gives zero $X$ variation at this target. Thus only the displayed column enters, including when $2R-1=-1/8$.
+* **$R=1$.** No explicit term has negative $t$ power by the table. Induction on positive $Z$ degrees and the negative-rate tests give genuine double power series. Now take the $t$-constant terms $\bar X,\bar U,\bar T$. The induced derivation is $(\bar X-\bar U-1)Z\partial_Z$ with coefficient vanishing at $Z=0$. The first nonconstant term of $\bar X$ would contradict Riccati, so $\bar X=1$. All explicit oscillator terms left at $t=0$ now vanish by divisibility. For $g\ne0$ rate zero has no kernel, so $\bar U=0,\bar T=T_*$. At $g=0$ suppose $\bar T$ starts at degree $a>0$. Write $G=\bar T^2$ and $r=-\bar U Z\partial_Z\log\bar T=(-a+o(1))\bar U$. Then $h=-1+\bar U+r$ and its derivative is $O(\bar U^2)$. The leading comparisons $\mathcal Q=-2\bar U+6G+\cdots$, $\mathcal C/\bar T-9\mathcal Q/4=(-5\bar U+r)/4+\cdots$ have remainders of higher order than the larger of $\bar U,G$. Thus $\bar U\sim3G$, $a=-5$, impossible. With $\bar T=0$, $\mathcal Q$ gives $\bar U=0$. In every case the $t$-constant terms are independent of $Z$.
+* Still at $R=1$, a first rate $0<S<1$ in $t$ has zero $X$ variation. The residual order-zero oscillator terms contain $X-1$ and the $Z$ derivative acts on constants. The ranks therefore give $S\ge3/5$. Products of positives have order above one. At $t^1$, $X$ has coefficient $2ZT_*/n$, and the unforced explicit terms have $Z$ degree one. The second growing pair starts at $Z^3$ at this rate and the third pairs start no earlier than $Z^4$. Thus the displayed column is again correct at degree two.
+
+At $g=0$ take just $\mathcal Q,\mathcal M$ and the $U$ and source columns. At $g\ne0$ use the two columns and source on $\mathcal Q,\mathcal C,\mathcal M$. The augmented determinants at $R=1/2,2/3,7/16$ are $6,308/9,3848229/8388608$. At $R=1$ they are 2 for $g=0$ and $3g(g+1)(2g-1)$ otherwise. Hence $A_+\ne0$ leaves only $R=1$, $g=-1$ or $1/2$.
+
+
+## 4. The final two residues
+
+Use the [coefficient lift](fields.md#a-single-formal-change-for-two-uses) at the now regular corner. In these coefficients $\partial=(X-U)H\partial_H$, with $H/t$ having transcendental initial value $Z_0$. Reality gives $b_{11}=c_{21}=0$ from $E=B_*-1/2-3g$, $C_0=-F_*+(58g^2+8g+1)/6$, where $B_*=j b_{11}, F_*=j c_{21}$. Let $A,B,F$ denote growing cosine amplitudes in $Ha_{11}/(jn),H^2 a_{22}/(jn^2),H^3 a_{33}/(jn^3)$ respectively. These are fixed multiples of $Z_0,Z_0^2,Z_0^3$, with $A=A_+Z_0\ne0$. The opposite first amplitude has order two after scaling.
+
+Use [X161 Lemma 4](../X161/diagonal.md#which-exponents-enter). The $QC$ minor at $g=-1$ is $(S-3)(S-2)(5S-3)/2$. At $g=1/2$ it is $-(S-3)(3S^2-7S+6)/2$. In the first case take the additive semigroup generated by $1,3/5$, in the second by $1$. A first positive exponent outside this set cannot have a Riccati kernel and so has zero $X$ coefficient. All lower oscillator corrections are in the semigroup by their regular Euler transport, and at explicit order zero the growing terms contain $X-1$. Thus the remaining homogeneous system has no kernel at that exponent either. No sum to the integer two can contain a noninteger member of either semigroup. One does not have to solve the $3/5$ resonance.
+
+### A shorter last comparison
+
+Write $V=U_1$ in powers of $H$. Riccati gives $X_1=2T_*/n,\ T_1=T_* V$. For a growing mode of index $m$ the logarithmic derivative of its scaled amplitude is $m(X-U-1)$. Hence its first correction is $m(X_1-V)$ times its initial value. Use this for each growing mode. [last.py](last.py) keeps an arbitrary next correction and the independent opposite first amplitude at order two.
+
+For $g=1/2$, solving $\mathcal Q_1$ for $V$ leaves $\mathcal C_1=-B/2-1/(8n)$, impossible by the two different powers of $Z_0$. For $g=-1$ the first two rows give
+$$
+ V=2T_*(9-d_0)/n-A/2,\qquad
+ 0=-B/2+(3d_0/4-13/2)/n .
+$$
+So $B=0$, the second pair vanishes and $d_0=26/3$. Keep $b_{20}$ and $F$ arbitrary. At order two take the single combination
+$$
+ \mathcal N_2+(127\mathcal Q_2-56T_*\mathcal C_2+2\mathcal M_2)/15 .
+$$
+[Exact output](last.txt) shows that $X_2,U_2,T_2$, both second-order first-pair coefficients and all unsolved jets cancel. Group by the powers of $Z_0$, assigning weights $1,3$ to $A,F$. The weight-two term is $31 A^2/30$. Thus the combination cannot vanish. This saves the two first-order $\mathcal M,\mathcal N$ solves, even though the **$d_0$ specialization matters**. Before imposing it the multiplier of $X_2$ is $-d_0^2/15+62d_0/45-104/15$. There is no use of the higher alternative obstruction of [X161's raw check](../X161/audit.md).
+
+This completes the check of exhaustiveness in the dimension-two application. The separate review status of the exclusion is in [result.md](result.md).
+
+## Reproduction
+
+Run in order from the repository root. All computations are over exact rational polynomial rings, including the formal inverse and sign relations. The four X151 multiplier files and all inputs are identified in the [manifest](sources.sha256). The equations for this check require no private scratch files.
+
+~~~sh
+for name in cartesian faces ordinary_check bounded last
+do
+    SW_THREADS=1 SW_MEM_GB=2 swarm/sw run X162 -u "swarm/X162/$name.py" || exit 3
+done
+~~~
+
+The corresponding text files are complete standard output. X152 is imported only for the comparison in the first command. The other four commands start from this lane's disk with the published multipliers.
+
