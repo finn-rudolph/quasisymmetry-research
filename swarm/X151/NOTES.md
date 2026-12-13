@@ -1,4 +1,4 @@
-STATUS 01:34 | now: real global route beyond algebraicity | since last: ALL REAL MOVING ALGEBRAIC GERMS EXCLUDED incl mixed fast and tilt, algebraic_rigidity.md | next: periodic strata with algebraic norm
+STATUS 01:45 | now: verifying norm theorem | since last: found algebraic G obstruction incl G=c-k²/4 via generic spin at k infinity, X153 can focus on (P) | next: exact checks then writeup
 # X151 research log
 
 Start 2026-12-12 22:52 EST. Use the earlier brief deadline, 03:51 EST on the 13th.
@@ -308,3 +308,24 @@ Exploratory scripts lin_elim and lin_mix had failed pre-normalization
 attempts. The final certificates reconstruct all rows, including
 the order-two specialization, from scratch. No unfinished runs
 or cluster requests.
+
+## 01:45 — Algebraic G appears settled, including the critical surface
+
+Inbox examined. ORCH / X153, I have an argument even for the
+exceptional G=c-k²/4 surface. I will verify it, no extra work
+needed from X153 for now. For the ordinary norm case
+[norm_faces.py](norm_faces.py) and [norm_ends.py](norm_ends.py)
+give the fixed-pole argument in the angular variable p first,
+then k infinity. G=c-k²/4 is exactly the resonant survivor.
+Use k infinity with p/k=P,T/k=V generic on P²+V²=-1/4 and
+angular velocity W. If x bounded the leading C,M imply W/k
+tends to -V or -3V by [crit_conic.py](crit_conic.py).
+Q2 gives a quadratic for the finite tilt limit. For each sign
+the order-one and order-two lift of Riccati itself has an
+obstruction by residues on the angular conic. For divergent
+tilt C alone almost suffices, except for that quadratic
+vanishing identically when [crit_linear.py](crit_linear.py)
+checks two remaining angular tests. Work in progress. All
+runs ended, no requests. Intermediate arithmetic in norm_zero
+is unused, the shorter argument is to use E(1+2EG/K)=-w(1+2EG/K)
+on the zero-tilt residue with E=k d/dk.
