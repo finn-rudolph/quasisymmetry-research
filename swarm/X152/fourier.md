@@ -185,17 +185,17 @@ $n^2 F=b_{02}+p_\psi(0)/2$ in the second pair.
 
 ### No intermediate frequency
 
-For any survivor write $Z(v)=z/(z_0 v)\to1$. Riccati gives
+For any survivor write $\mathcal Z(v)=z/(z_0 v)\to1$. Riccati gives
 $\sigma=J+O(1/v)$: a first correction $v^{-\delta}$
 with $0<\delta<1$ would need $2R\delta=2$ by linearization, impossible.
 At $R=1$, the coefficient of $v^{-1}$ is resonant and requires
 $T_0=0$ since the forcing is $-2T_0/(z_0 v)$.
 
-Consider the least positive exponent $\delta<1$ in $Z,T$ or the
+Consider the least positive exponent $\delta<1$ in $\mathcal Z,T$ or the
 nonconstant parts of the scaled pairs, if any. Put $E=v^{-\delta}$
 and $\ell=2R\delta$. Use
 $$
- Z=1+ZE+\cdots,\quad P=Jn(R-\ell ZE/2)+\cdots,\quad
+ \mathcal Z=1+ZE+\cdots,\quad P=Jn(R-\ell ZE/2)+\cdots,\quad
  T=T_0+WE+\cdots,\quad T^{(j)}=(-Jn\ell)^j W E+\cdots\quad(j\ge1)
 $$
 where the $Z$ on the right is the scalar correction coefficient.

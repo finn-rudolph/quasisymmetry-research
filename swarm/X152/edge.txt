@@ -1,0 +1,7 @@
+Leading slow-spin tests and the negative orientation passed.
+Leading remainders after Q2, C32 [0, -1/5*a3 + 3/5*c3, 1/5*b3 - 9/5*d3]
+No matching first or second pair. Spin condition (-1/4, [(T, 1), (R - 1, 1), (9*R + 2*T^2 - 4, 1), (n, 2)])
+Matching first pair impossible. Matching second pair requires T^2=-1/6.
+Leading remainders after Q2, C32 [0, -1/5*a3 + 3/5*c3, 1/5*b3 - 9/5*d3]
+No matching first or second pair. Spin condition (-1/4, [(T, 1), (R - 1, 1), (9*R + 2*T^2 - 4, 1), (n, 2)])
+PASS. All b in (0,1/2] restricted as in spin.md.
