@@ -272,6 +272,7 @@ def transverse(pr):
         first = [0,1,2,3,5]
         assert rank(first) == 5 and rank(first+[7,9]) == 5 and rank(first+[8]) == 6
     print('At t=1/7, X=0 both conic sheets give ranks 5,5,6 for first five, +x,I2 and +N.')
+    return rows
 
 
 def main():

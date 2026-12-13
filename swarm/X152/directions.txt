@@ -1,0 +1,11 @@
+DA and D^2 W pivots 8G/3 and -G. Q3 has W1^2 coefficient 4G/k^2.
+Radial weights and projected flows passed.
+Pair 1 zero-slope identity j^2 checked over Q. 811 products, 676 monomials, 610 pivots, 534 nonzero multipliers.
+Pair 2 zero-slope identity j^2 checked over Q. 305 products, 239 monomials, 230 pivots, 219 nonzero multipliers.
+At t=1/7, X=0 both conic sheets give ranks 5,5,6 for first five, +x,I2 and +N.
+Conic (x^2 + 4*x + 2, x^2 + (-2), (-4)*x^2 + (-4)*x) ranks [3, 3, 4, 4, 5, 5, 6, 6]
+Conic (1, 1, 0) ranks [3, 3, 3, 4, 4, 4, 5, 5]
+Conic (1, -1, 0) ranks [3, 3, 3, 4, 4, 4, 5, 5]
+Slope 1 quadratic determinants give j ~ 24 (y-t)^2.
+Slope -1 quadratic determinants give j ~ 24 (y-t)^2.
+PASS. Finite non-isotropic directions.
