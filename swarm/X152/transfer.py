@@ -24,7 +24,7 @@ def jets(r, names):
         r.block.append(s+'9')
 
 
-def raw():
+def raw(top=4):
     r = Meridian(pairs+' X J '+' '.join(s+str(i) for s in 'PT' for i in range(10)))
     x, p, y, n, k, L, I = r.get('X P0 T0 n k L I2')
     r.sigma = -x*r.h
@@ -32,7 +32,7 @@ def raw():
     r.d.update(k=k*(p-x), L=L*(x-p), X=x*x+n*n*(1-L**4)+2*n*L**2*y)
     jets(r,'PT')
     force(r)
-    rows = r.compute(4)
+    rows = r.compute(top)
     rows['H'] = r.red(rows['Q3']+2*x*r.h*(r.D(rows['C32'])-2*p*rows['C32']))
     return r, rows
 
@@ -85,9 +85,9 @@ def reduced(r,rows):
     return dict(Q=Q,C=C,M=M)
 
 
-def lower(r,F,raw):
+def lower(r,F,raw,tag='drop43'):
     # The exact multipliers used by X151, with names translated.
-    path = Path(__file__).resolve().parent.parent/'X151'/'drop43.txt'
+    path = Path(__file__).resolve().parent.parent/'X151'/(tag+'.txt')
     jets = dict(F)
     for line in path.read_text().splitlines():
         if line.startswith('jet '):

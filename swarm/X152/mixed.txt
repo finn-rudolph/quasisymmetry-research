@@ -1,0 +1,49 @@
+N 2392
+A 5817
+B 16964
+ordinary change weight Q -1
+ordinary change weight C 0
+ordinary change weight M 2
+ordinary change weight N 5
+ordinary change weight A 6
+ordinary change weight B 6
+ordinary case 1
+n times U1 -583/2163*E^2 + 583/5768*E + 4721/17304*W - 583/5768*b20 - 583/4326*c12 + 598343/1441176
+I4 change -1/2*d
+change 3 M -6*c
+change 3 N 9328/25*c
+change 3 A 111936/25*c*h
+ordinary case 2
+n times U1 458816/8933817*E^2 - 57352/2977939*E - 3727880/8933817*W + 57352/2977939*b20 + 229408/8933817*c12 - 190215077/35735268
+I4 change -1/2*d
+change 3 M -6*c
+change 3 N -926464/18555*c
+change 3 A -3705856/6185*c*h
+mixed-spin combination unchanged
+fast C at orders 3 and 4 checked
+case 3 quadratic 1228*g^2 - 172*g - 3 no fractional indicial root
+jet pivots verified [(2, 'Q'), (2, 'C'), (3, 'R'), (3, 'C'), (3, 'H'), (4, 'R'), (4, 'Q'), (4, 'C'), (5, 'R'), (5, 'Q'), (5, 'C')]
+M2 I -4
+Q3 R -1451879/82583*g - 69863/165166
+M3 F 3527524591/93880644*g + 165293441/187761288
+remaining rows and sizes [('M4', 14), ('H4', 20), ('M5', 24), ('H5', 24)]
+Singular 4.4.1 sha256 162ac1d76734798e9086869502e99b8c449902d78bede3765238db5c4a6ceb2d
+basis 1
+case 1 quadratic 8497225*g^2 + 14984849*g + 5666416 no fractional indicial root
+jet pivots verified [(2, 'Q'), (2, 'C'), (3, 'R'), (3, 'C'), (3, 'H'), (4, 'R'), (4, 'Q'), (4, 'C')]
+sign 1
+M2 I -4
+Q3 R -324330224776528/5359771453575*g - 19968393786105088/446392393919175
+n2 F -572160864/17575*g - 1828584832/87875
+i4 E 1992741881/212430625*g + 923778801232/123847054375
+remaining rows and sizes [('M3', 16), ('M4', 30), ('H4', 30)]
+Singular 4.4.1 sha256 469d79a06bb2b421e203a490924fc374309eef1b3efedeaef2a8394ca088afc3
+basis 1
+sign -1
+M2 I -4
+Q3 R -324330224776528/5359771453575*g - 19968393786105088/446392393919175
+n2 F -572160864/17575*g - 1828584832/87875
+i4 E -1992741881/212430625*g - 923778801232/123847054375
+remaining rows and sizes [('M3', 16), ('M4', 30), ('H4', 30)]
+Singular 4.4.1 sha256 f55e2baa441938ccc6d32c71b7f730f05250ef49f9f35cc9055c4634a6373a2d
+basis 1
