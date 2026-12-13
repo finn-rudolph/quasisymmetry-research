@@ -12,7 +12,7 @@ def blocks(r,f):
         u=mon[r.idx["k"]]-mon[r.idx["ki"]]
         v=mon[r.idx["x"]]+sum((i+1)*mon[r.idx[f"P{i}"]]+i*mon[r.idx[f"T{i}"]] for i in range(13))
         w=sum(mon[r.idx[f"T{i}"]] for i in range(13))
-        by[(u,v,w)][mon]=coef
+        by[(int(u),int(v),int(w))][mon]=coef
     return {triple:r.ctx.from_dict(part) for triple,part in by.items()}
 
 def val(r,f,ar=a,cr=c):

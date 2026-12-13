@@ -81,7 +81,7 @@ def basic_reduce(r,f,forms,cut,verbosity=0):
                 assert max(delta,default=j)<=j
                 at=delta.pop(j,r.zero)+empty
                 assert at.degrees()[r.idx[name]]<power
-                f+=sum((q for w,q in delta.items() if w>=cut),r.zero)
+                f+=sum((q for w,q in delta.items()),r.zero)
             f+=at
         if verbosity:print("degree",j,len(group(r,f,k=1,ki=-1).get(j,[])),len(f),flush=True)
     return f

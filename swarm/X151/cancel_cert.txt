@@ -1,0 +1,10 @@
+x pole polynomials [-4*G + 4*K + d*k**2 - 4*k**2, 76*G + 8*K - 3*d*k**2 + 7*k**2, 877*G + 32*K - 40*d*k**2 + 130*k**2]
+only residues {G: -10*k**2/57, K: 185*k**2/228, d: 1/19}
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+G zero, B-b'' -I*a*k**3*(a + 1)*(2*a + 1)
+G nonzero bound 1 0 3
+G nonzero bound 0 1 2
+G nonzero bound 1 1 5
+bounded components, polar velocity bound 2
+EXACT_CANCELLATION_CHECK_PASS

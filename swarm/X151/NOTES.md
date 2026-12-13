@@ -1,4 +1,4 @@
-STATUS 23:44 | now: global norm and pole restrictions | since last: all finite places of G regular and only first tilt residue survives at k=0, new cone criterion | next: exclude variable-spin cone and use infinity faces
+STATUS 00:03 | now: nonzero k^2 T residues | since last: excluded all periodic moving arcs with algebraic T=o(k^-2) at all zeros, no growth 1<a<2, cone algebraicity | next: exploit new pole identities toward full rigidity
 # X151 research log
 
 Start 2026-12-12 22:52 EST. Use the earlier brief deadline, 03:51 EST on the 13th.
@@ -98,3 +98,39 @@ so x-P_q/b is regular at zeros when b is the nonzero coefficient
 of nu/k^2 in T_q, and regular over finite nonzero k by Theorem B's
 same argument. Seek enough restrictions on its values to apply the
 global divisor argument again.
+
+## 00:03 — New periodic obstruction and stronger unrestricted pole table
+
+Read inbox again. [Lemma E](pole_edges.md) excludes component poles
+at any finite nonzero curvature except at an explicit simultaneous
+residue with G/k^2=-10/57 and d=1/19. At infinity the entire open
+exponent interval 1<a<2 for unbounded tilt is impossible. The a=2
+case requires fixed real speed Y, g=5/16 and d=39/4. For 0<a<1
+the spin must stay bounded or have a specified linear pole. This
+uses exact differential subtractions, not the S6 transpose.
+[Theorem F](norm_cone.md) proves that through level 5 smooth **periodic**
+data on any moving algebraic arc with k^2 T vanishing at every k=0 place
+must have P=T=0. In particular all prescriptions tau=I-nu/k^2+f(k)
+with f algebraic, less singular than k^-2 at every zero, are rigid
+through level 6. The idea is global pole cancellation in D P minus
+a quadratic in P, followed by scalar periodic uniqueness.
+[Theorem G](cone_algebraicity.md) removes any preliminary algebraicity
+assumption when G=g k^2, but F still requires the zero assumption.
+All proofs and scripts are exact and internally checked.
+
+The first H subtraction retained a leading multiple of Q2. Eliminating
+the k^2 powers with positive P jet exponents removed it and revealed the
+extra determinant after setting Pi=0. Two cone lead pilots (55s and 45s)
+and one 100s cone face trial timed out factoring over the Gaussian field.
+Expanding first and factoring with a formal imaginary unit made the exact
+certificate quick. A draft Theorem F had the condition k^2 T -> 0 implicit,
+and was corrected to explicitly require this condition, which the cone
+identity alone has yet to establish. No runs or requests pending.
+
+Next try: in G=g k^2 use the first surviving signed terms at k=0 with
+b=lim k^2 T/n nonzero. Also pursue the affine case with arbitrary b.
+There x-P/b is regular over finite k. Seek a scalar first-order
+equation for that combination by cancelling its poles. More broadly,
+the new M row in reduced.py has degree 4 in x and Euler derivatives
+and a simple polynomial angle equation, which could help prove
+algebraicity by projective techniques without any imposed relation.
