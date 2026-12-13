@@ -314,6 +314,10 @@ class Field:
             values["projection"] = dict(U=spectrum(U,True), dt=spectrum(dtheta,True),
                                         dp=spectrum(dpsi,False), shear=dp[-1],
                                         Yv=spectrum(-along/b2/scale,True), scale=scale)
+            if strengths:
+                # Derivative of the physical strength divided by the
+                # central B00, not the derivative of a normalized strength.
+                values["projection"]["Bp"]=spectrum(-dpsi*b2*scale/B00,False).real
         if not np.all(np.isfinite(sines)) or E<=0:
             raise ValueError("Nonfinite spectrum or unresolved target")
         return values

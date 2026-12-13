@@ -27,3 +27,17 @@ with $\nu=0$ if the step is in the ball and otherwise choose $\nu>0$ by scalar r
 
 [redesign_eval.py](redesign_eval.py) applies those increments to the actual fields, solves new tori at the same physical fluxes and rebuilds the response for a separate accuracy check. It also computes $D_b$ directly from the nonlinear wells independently of the training matrices. On the held radii split the extended pitch band into $[.09,.15],[.15,.85],[.85,.91]$ and integrate each with a separate Gauss rule. Contributions to the ensemble **mean square** add. The five [grid variables](bounce.md#direct-reference) take values $(384,192,2048,672,128)$ then $(768,256,4096,896,256)$, with 48 then 96 pitch nodes for each extra piece and half a label step shift on the refined grid. Use the [base and refined torus fits](pilot.md#checks-and-limits), respectively. The two repetitions vary both training and evaluation resolution. 
 
+
+## Replay
+
+Run in sequence from the repository root. Timeouts and four local threads are specified for the longer steps. The optional cache stores regenerable arrays for the separate test of drift angle. Its two hashes appear in the corresponding training log. The six primary criteria do not read those files.
+
+~~~sh
+SW_THREADS=4 SW_TIMEOUT=3400 swarm/sw run X166 -u swarm/X166/redesign.py
+SW_THREADS=4 SW_TIMEOUT=3400 swarm/sw run X166 -u swarm/X166/redesign_eval.py
+SW_THREADS=1 swarm/sw run X166 -u swarm/X166/redesign_audit.py redesign_eval
+SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/redesign.py --fine --cache --out redesign_steps_fine.json
+SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/redesign_eval.py redesign_steps_fine --fine --out redesign_eval_fine.json
+SW_THREADS=1 swarm/sw run X166 -u swarm/X166/redesign_audit.py
+~~~
+

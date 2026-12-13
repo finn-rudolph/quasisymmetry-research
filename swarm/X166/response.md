@@ -100,6 +100,8 @@ for small positive $d$. Hence the integral cannot vanish on the whole band. This
 
 ## 4. A quadratic score for finite-radius candidates
 
+[Calculator and gradient conventions](use.md) · [worked example](example.txt) · [direct comparison on field paths](bounce.md) · [constrained redesign test](redesign.md).
+
 Take the actual target waveform $b_s(t)$, transform and an interior band with simple wells as in (4). Choose the phase origin and seam so that one well per cell suffices and its endpoints stay away from the seam. Expand the off-target part with the same conventions as above,
 $$
  b-b_s=\sum_{k\ne0,m}c_{mk}e^{i(mt+k\phi)} .

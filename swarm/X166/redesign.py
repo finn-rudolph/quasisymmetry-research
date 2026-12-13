@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 import time
@@ -108,7 +109,7 @@ def solve_step(gram,Q,radius):
 
 
 
-def proposals(key,lib,dim,budgets,step,fine):
+def proposals(key,lib,dim,budgets,step,fine,cache=False):
     start=time.perf_counter()
     f,boundary=initial(key,lib,fine)
     V,info=basis(f,boundary,dim)
@@ -127,6 +128,14 @@ def proposals(key,lib,dim,budgets,step,fine):
     if Q.shape[1]!=dim-3:
         raise ValueError("Degenerate constraint Jacobian")
     grams=scores(jac,W,k)
+    if cache:
+        # Optional replay data for follow-on tests. The original steps
+        # use only grams above. Keep the derivative matrices outside git.
+        directory=tr.HERE/"scratch"
+        directory.mkdir(exist_ok=True)
+        path=directory/f"design_{key}_{'fine' if fine else 'base'}.npz"
+        np.savez(path,**jac,Q=Q,V=V,**{"gram_"+name:G for name,G in grams.items()})
+        print("scratch",path.name,"sha256",hashlib.sha256(path.read_bytes()).hexdigest())
     baseline={name:float(np.sqrt(G[0,0])) for name,G in grams.items()}
     print(key,"training scores",baseline,"start params",origin[0],flush=True)
     curves=[]
@@ -158,6 +167,7 @@ def main():
     p.add_argument("--budgets",type=float,nargs="+",default=[.5,2.])
     p.add_argument("--step",type=float)
     p.add_argument("--fine",action="store_true")
+    p.add_argument("--cache",action="store_true",help="Write regenerable follow-on matrices under scratch")
     p.add_argument("--out",default="redesign_steps.json")
     args=p.parse_args()
     out=tr.HERE/args.out
@@ -167,7 +177,7 @@ def main():
     fd=args.step or (5.e-7 if args.fine else 1.e-6)
     print("Training flux fractions",TRAIN,"band",bounce.BAND,"step",fd,
           "fine",args.fine,"dimension",args.dim,flush=True)
-    results=[proposals(key,lib,args.dim,args.budgets,fd,args.fine) for key in args.keys]
+    results=[proposals(key,lib,args.dim,args.budgets,fd,args.fine,args.cache) for key in args.keys]
     out.write_text(json.dumps(results,indent=1,allow_nan=False)+"\n")
     print("DONE",len(results),"initial designs,",sum(len(r["rows"]) for r in results),"steps")
 

@@ -1,4 +1,4 @@
-STATUS 12:35 | now: one constrained design step for six scores | since last: third grid confirms response choices, stability.md CLAIM three-radius drift floor allowing some axial and first-order ripple | next: direct validation of new fields, phase calculator and longer waveform test, complete result.md
+STATUS 12:50 | now: refine constrained design comparison | since last: on initial grid response wins held radii 4/4, extended band 0/4, signed spectrum calculator checked, precession.md CLAIM simple-zero asymptotic for drift angle | next: verify precession and longer baseline, complete result.md
 
 # X166 · design review
 
@@ -73,4 +73,11 @@ Next run bounce.py with --grid check --set 1024 224 4096 1152 384 --shift .5 --o
 Inbox unchanged. [Third grid and final path comparison](bounce.md#results), numerical CLAIM. All 204 matched-band errors of the linear score below 0.0087% relative to direct, with the caveats about very close QS and shared spectra. No changes of rank versus the previous grid at the minima. [stability](stability.md) **CLAIM** gives a finite-radius estimate for drift and a uniform compact-disk lower estimate without exact agreement on axis or through the first order, assuming small angular ripple relative to well depth including angular derivatives. The last three mixed-parity collisions are separated on three radii by an elementary generalized Vandermonde calculation. [conditioning](conditioning_fine.txt) exact determinants and float64 sensitivity, possibly very ill conditioned. [Input table](pilot.md#replaying-the-fields-without-the-original-optimizer-archives) supplies reproducible fields even though NPZ is ignored.
 
 Six-turn waveform base done. Need analogous --fine --turns 6 --out waveform_six_fine.json and --summary waveform_six waveform_six_fine. No active runs or cluster requests. [Redesign](redesign.md) QA0 and QH0 initial simple-well and basis checks passed, scripts written, training and evaluation yet to run. Plan redesign.py, redesign_eval.py, both again with fine grids and redesign_audit.py. Build small signed-complex spectrum calculator with sensitivity check, update draft result.md and check references, proofs and reproduction.
+
+
+## 12:50
+
+Inbox unchanged. [Calculator](use.md) with signed spectrum gradients passed internal tests. [Constrained one-step redesign](redesign.md) initial runs completed. [Audit](redesign_summary.txt), numerical CLAIM. Response steps improved held interior-band drift over E steps by about 14% QA0 and 37% QH0 at the larger field-change budget, while increasing the symmetry residual and missing some improvement on excluded pitches. Joint score slightly better on the extended band in these two cases. Need refined trial as specified there. No active runs or cluster requests.
+
+[Precession](precession.md) **CLAIM**. With simple interior precession zeros, leading squared-angle proxy of Velasco et al. (20) is linear in the off-line perturbation, determined by a pitch-local absolute response. Let the perturbation set the width of the layer and integrate across it. A fixed coarse pitch rule can miss this term. This poses a strong test of the redesign gains. Plan finite-difference validation of the derivative, direct integration resolving these layers, compare proposed fields and if supported use a new constrained design step with the same derivatives. Added optional --cache to redesign.py, use for fine steps, SHA recorded in log. Afterward complete the pending six-turn waveform comparison, audit scope, citations and reproduction and finish result.md.
 

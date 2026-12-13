@@ -1,0 +1,18 @@
+quadrature 128 512 128
+invariance translation cost relative change 3.774758283725532e-15
+invariance homology cost relative change 0.0
+invariance units cost relative change 4.440892098500626e-15
+all 12 cos/sin gradient entries, max discrepancy over complex norm 3.344466399434977e-15
+target only, zero cost on zero-dimensional input
+expected rejection Check finite entries and supply both signs of each wave
+expected rejection Requires nonzero finite iota-N
+expected rejection Could not verify one simple well over this band. Inspect the full field and bounce topology.
+score 3.6156937253849175e-05
+off factor 1.0 direct 3.614301200326768e-05 relative discrepancy 0.00038513357709835105
+off factor 0.125 direct 4.519394444892576e-06 relative discrepancy 4.927670438614751e-05
+off factor 0.015625 direct 5.64948654692434e-07 relative discrepancy 6.177335536872164e-06
+field QA0 D 1.1819403404009002e-05 relative response and probability discrepancies 5.773159728050814e-15 5.329070518200751e-15
+field QH0 D 3.191800774841263e-05 relative response and probability discrepancies 0.0 2.220446049250313e-16
+field B2 D 4.7990565574987934e-08 relative response and probability discrepancies 1.9761969838327786e-14 7.549516567451064e-15
+field QW D 8.21414045095805e-08 relative response and probability discrepancies 1.9984014443252818e-15 8.659739592076221e-15
+DONE
