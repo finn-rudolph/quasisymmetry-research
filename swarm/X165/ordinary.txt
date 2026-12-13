@@ -1,0 +1,12 @@
+steep d0 4*G + 4 + (16*G + 4)/slope G (5*slope**2 + 16*slope + 8)/(64*slope**2 - 16*slope - 32)
+N oscillator term -I*a*slope**2*(slope - 2)*(slope + 1)*(slope + 2)/(5*nu)
+residual -slope**2*(1640*slope**5 + 7059*slope**4 + 10264*slope**3 + 6932*slope**2 + 2208*slope + 256)/(20*(4*slope**2 - slope - 2))
+second change Q pieces 0 max -99
+second change C pieces 1 max 0
+-1/2*d
+second change M pieces 7 max 2
+7*ki^4*nu*d - 8*ki^2*T0*d - 2*ki^2*d*I2 + 2*nu*d + 2*ni*x*P0*d - 2*x*c + 2*P0*c
+second change N pieces 20 max 5
+S2 -119795/3711
+mixed 7238*S*(S + 2)*(S + 3)*(143492*S**3 - 2805516*S**2 + 16999595*S - 32205205)/13771521 {0: 1, -2: 1, -3: 1}
+PASS

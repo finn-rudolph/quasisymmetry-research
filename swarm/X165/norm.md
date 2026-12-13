@@ -131,3 +131,22 @@ Run from the root
     PYTHONDONTWRITEBYTECODE=1 SW_THREADS=1 SW_MEM_GB=2 swarm/sw run X165 -u swarm/X165/norm.py
 
 The comparison starts from [X152's polar exporter](../X152/rates.py), tests the changes and degree bounds and checks its unforced specialization against [X151](../X151/polar.py). It uses [X153's coordinates](../X153/hnormal.py) only for the old normal columns. The prior projective degree and rank tests cited above are used as accepted inputs. This is an internal extension of those checks. In particular this is **not** a proof of nonexistence at P4. It leaves all dimension-two and dimension-three tests beyond the bound to a separate argument.
+
+## 3. The third coordinate in a real germ
+
+**CLAIM, using accepted inputs.** For the same P4 equations and independent $k,\xi$ in the real Taylor setting, if the dimension is three, $x$ must be transcendental over $k,\xi$. This is the first-place part of [X152 G](../X152/directions.md#1-obtaining-the-two-places) with two short changes to the input. No algebraicity of the clock over a smaller differential field is needed.
+
+Suppose $x$ is algebraic over the base. Take the real coordinate $t=(\xi+1/\xi)/2$, and the finite algebraic extension obtained by adjoining $\xi,x$ to $\mathbb C(k,t)$. By Riccati,
+$$
+ 2NY=k(p-x)x_k+(Dt)x_t-x^2-n^2+N^2 .
+$$
+Thus $Y=t_0p+b_0$ with real $t_0,b_0$ in this extension. Indeed the two partials on it commute with conjugation by uniqueness of the separable extension. In particular $1+t_0^2\ne0$. If $p$ were algebraic over the base, so would $Y$ and all derivatives be by differentiating minimal polynomials. So take the place at $p=\infty$ over the base. The whole field has a finite Puiseux expansion field here since the dimension is three and there are finitely many generators. All oscillators are bounded.
+
+As in G §1, $A,W=O(p)$ and $L=O(p^2)$. In detail, if $m>1$ is the maximum growth of $A,W,\sqrt L$ in $p$, $D$ increases growth by at most $m$ using $Dp/p=A-WY/p$ and the two base derivatives. Then
+$W=D(t_0+b_0/p)/(1+(Y/p)^2)=o(p^m)$, so also $L=o(p^{2m})$. The principal quartic of §1 at pure $A$ is $16\alpha^4$ in normalized variables, impossible. With scale $p$ now the limiting $X$ is zero. Put $\alpha=\lim A/p$, $\beta=\lim W/p$, $s=\lim L/p^2$.
+
+If $t_0$ varies, the principal direction must belong to the conic A in §1 by the single-quartic curve bound, since $u=1$ and $1+t_0^2\ne0$. If $t_0$ is scalar then $\beta=s=0$ and the scalar comparisons of [G §3](../X152/directions.md#3-neither-pair-at-leading-size) give $\alpha=0$ or $2/3$. The latter leaves $4(117t_0^2+145)/81$ in the quartic, impossible by reality **without** the $C_{43}$ comparison. At zero one has $t_0=\pm1$, again on A.
+
+In both cases use [G §3's linear correction](../X152/directions.md#correction-with-a-variable-direction) for the three deviations $V$ from the conic and $e=1/p$. Only the quartic and derivatives through seven enter. The two forcing columns can be omitted, since both normalized amplitudes are $o(e)$, also clear from $c^i m^b=O(e^{i+2b})$ with $i+2b\ge2$ in §1 at $1+t_0^2\ne0$. The three columns of $L$ in that comparison and $R=xR_x+NR_N+I_2R_I$ have rank four, including at both constant directions. Indeed $R_N$ is independent of all the other listed columns, and $N\ne0$. Apply the rank after dividing by the largest of the four small entries in $(V,e)$, following the conic at the current $Y/p$ as in G. Contradiction.
+
+Thus at dimension three the field is finite over $\mathbb C(k,\xi,x)$, and at dimension two over $\mathbb C(k,\xi)$. For $G=0$ in a real germ the first integral in the introduction already suffices to place the field in dimension two. These are exactly the input choices of [projection](projection.md) and [the second-pair extension](second.md).
