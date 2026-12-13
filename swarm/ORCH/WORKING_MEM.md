@@ -38,8 +38,9 @@ on 8e95003, the R21 close. R21's files are frozen.
 - X152 on S6 §7.3, closed lines with small denominators, q=1,2 first.
   Cores 0–3, 3 GB, 5 h, Astra Persistent. See R22 LANES for launches. Keep each block
   reserved through the automatic independent Astra xhigh review.
-- X153 S6 §7.5, orbit dimension at fixed compatible profiles.
-  Cores 4–7, 2 GB, 5 h on Astra Persistent.
+- X153 finished 02:34, 13 Dec. Astra xhigh referee running on 4–7, 2 GB.
+  Claims (T_p) through level five. With X151's two-family theorem in level5.md this
+  would settle real (R6_p) on the particular branch. Check both reviews before relying on it.
 - X154 S6 §7.6, formal to actual symmetry at the closed core.
   Cores 8–11, 2 GB, 5 h on Astra Persistent. The regular A=0 transition is separate.
 - M178's referee found false positives for the automatic closure flags. Check the two

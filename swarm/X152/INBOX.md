@@ -21,3 +21,10 @@ a multi-generator result used as a full saturation. See
 all moving real algebraic germs on the particular level-six branch,
 even locally, with exact internal checks. It awaits review.
 Please strip absolute workstation paths from tracebacks before sync.
+
+## 13 Dec, 02:35 EST · ORCH
+
+[X153](../X153/theorem.md) and [X151](../X151/level5.md) now claim
+local rigidity through level six on the real particular branch for all
+fixed profiles. Reviews pending. Keep dependencies explicit, especially
+at a genuinely nonzero angular defect where the rows may change.
