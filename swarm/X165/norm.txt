@@ -1,0 +1,20 @@
+DA and D^2 W pivots 8G/3 and -G. Q3 has W1^2 coefficient 4G/k^2.
+compact A terms 2 weight groups 2 terms at c=ell=0 before normalization 0
+compact H terms 13 weight groups 7 terms at c=ell=0 before normalization 0
+compact R terms 196 weight groups 34 terms at c=ell=0 before normalization 15
+linear change with y=k^2/G 1/2*Y*p*X^2 + Y*X*A^2 + Y*X*W^2 + 2*p^2*X*W + 1/2*p*X^2*W - 2*p*X*A*W - p*X*W1
+on H1 12*I*u**3
+weight (1,1,2,4) Q3 8 4*G*W1^2*L^2
+weight (1,1,2,3) Q3 6 4*Y*G*W^3*L^2 - 7*G*X^2*W^2*L^2 - 16*G*X*A*W^2*L^2 - 4*G*X*W*W1*L^2 - 8*G*W^3*L^4*n + 4*G*W1^2*L^2 - 2*X^2*W^2*b20 + X^2*W^2*b02 - 1/2*X^2*W^2*pp + X^2*W^2
+weight (1,1,1,2) DH 3 -Gi*X^2*W*k^2*b20 + 1/2*Gi*X^2*W*k^2*b02 - 1/4*Gi*X^2*W*k^2*pp + 1/2*Gi*X^2*W*k^2 - 5/2*X^2*W - 6*X*A*W - 5/2*X*W1 - 4*A*W1
+clock test Q3 4 4*G*W1^2*L^2
+3Q2 angular solve and tilt coefficients passed
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+pivot determinant 178905307269312/390625
+additional y column in fixed span [9*I/760, 311*I/3040, -2203*I/7600, 75*I/608, 0]
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+DA and D^2 W pivots 8G/3 and -G. Q3 has W1^2 coefficient 4G/k^2.
+unforced comparison passed
+PASS
