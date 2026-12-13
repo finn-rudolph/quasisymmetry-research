@@ -1,0 +1,5 @@
+ok  Cartesian trace at degree 4 sign 1 including both real inputs
+ok  Cartesian trace at degree 4 sign -1 including both real inputs
+ok  Cartesian trace at degree 5 sign 1 including both real inputs
+ok  Cartesian trace at degree 5 sign -1 including both real inputs
+PASS 88 symbolic component checks

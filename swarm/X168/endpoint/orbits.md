@@ -108,7 +108,27 @@ Here are details of the two differentiations of this representative. In all lowe
   $$
   The last coefficient is $C^4$ even at $r=6$. In $\operatorname{tr}(\nabla B\nabla V)$ the harmonic pair of $V_5$ carries the shear of its sign, hence reduces to $u_5^\pm$ plus lower by (59). A longitudinal slot of $V$ gives just $u_5$ at the top. All remaining fifth slots of $U$ reduce by (55) to $u_5^\pm,E_5$ and lower. Thus the only terms besides the allowed lower ones and bounded multiples of $E_5,W_5$ are smooth coefficients on $u_5^\pm$.
 
-Subtract from $E^c_5$ a smooth row on the two harmonic coefficients of $u_4$ to cancel the last terms in its $Y$ derivative. Indeed $Y$ on the corresponding degree-four coefficient gives $\pm 5i\,u_5^\pm$ modulo lower, since $\Delta u_5$ is lower. A $D$ derivative of the correction is lower by (49). Its multipliers are principal coefficients in the preceding reductions and have bounded first derivatives. This defines $\widehat E_5$. As $K=qD+hY$, (E6) follows.
+Here is the correction explicitly, valid for $j=5$ and with the change in §6 for $j=4$. Use $e_\pm=N\pm iL$ and the harmonic multiplier $C_\pm$ of (59). For $u_{j-1}^\pm$ take the coefficient of the pure power in the rectangular Taylor polynomial. Set
+$$
+ \Gamma_\pm=\frac{2}{c}
+    \left(\frac{C_\pm}{4c}+\frac{\nabla^2 H(e_\pm,e_\pm)}{c}
+                         -2\frac{e_\pm b}{b}\right),\qquad
+ \widehat E_j=E^c_j-\sum_\pm\frac{\Gamma_\pm}{\pm i j}u_{j-1}^\pm ,
+ \qquad E^c_j=\frac{L\cdot\partial_N^{j-2}\Delta U}{j!}.
+$$
+All slots here are frozen at the point. In particular $\Gamma_\pm\to3$. To verify the signs, consider one harmonic $e=e_\pm$ with amplitudes $u_0=u_j^\pm$, $v_0=v_j^\pm$. Modulo lower terms and after dropping the lift by (57), the two matrices of order $j$ with $j-1$ fixed $N$ slots, divided by $j!$, are
+$$
+   \frac{u_0}{c} e\otimes e,\qquad
+   v_0 e\otimes e-\frac{(e b)u_0}{c}T\otimes e
+                         -\frac{u_0}{b}e\otimes T
+$$
+for $\nabla U,\nabla V$ respectively, by the pairing and transport in (2). In the second matrix the last term is essential. It contributes $-(e b)u_0/b$ to the trace with $\nabla B$, the same as the middle term because $e\cdot\nabla_T B=c/b$. The traced degree-$j$ slots themselves vanish on this pair. In the $T$ projection of the next degree, expanding the trace of $B\cdot U$ leaves only a multiple of $\lambda_\pm u_0$ or a longitudinal derivative slot on $U$, both lower. Thus the harmonic contribution to $Y E^c_j$ is
+$$
+    \frac{2}{c}\left(\lambda_\pm v_0+
+                  \left(\frac{\nabla^2 H(e,e)}{c}-2\frac{e b}{b}\right)u_0\right)
+                    \equiv\Gamma_\pm u_0
+$$
+modulo lower rows and the two real traces. This last substitution is (59) at five, and (E9) at four. Since $Y u_{j-1}^\pm=\pm i j\,u_j^\pm$ modulo lower terms, the displayed subtraction cancels it. A $D$ derivative of the correction is lower by (49). Its multipliers have bounded first derivatives. As $K=qD+hY$, this proves (E6). See the [Cartesian polynomial check](../checks/trace.py) and [output](../checks/trace.txt).
 
 For the weak derivative justification, the calculations give $D E^c_5,Y E^c_5$ as continuous functions on the punctured tube in distributions. All sixth derivatives have been removed using the displayed identities. One can restrict to the critical orbit as follows. On a small open set define the smooth direction $qD+hY$ using the actual coefficients there. It has the same direction and speed as $K$ on the whole critical orbit. A continuous scalar with continuous distributional derivative in a nonvanishing $C^1$ direction has that derivative classically along each trajectory, by a flow box and the one-variable fundamental theorem. This uses no trace of a general distribution on a curve.
 
