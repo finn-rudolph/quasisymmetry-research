@@ -1,0 +1,7 @@
+Jacobi PASS
+DE - S' = (-Vlambda + 2*b*x(s) + 8*x(s)*Derivative(x(s), s) + 8*y(s)*Derivative(y(s), s))*y(s)
+second constant with E'=0 PASS
+x equation PASS
+y equation PASS
+constant bH PASS
+normal trace of the cubic PASS

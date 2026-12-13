@@ -1,0 +1,10 @@
+case 1 highest coefficient 2/3*k^2*n^2
+C32 is cubic in v with top 2 J k^2 n^3. All coefficients O(k^2). PASS
+case -1 highest coefficient 2/3*k^2*n^2
+C32 is cubic in v with top 2 J k^2 n^3. All coefficients O(k^2). PASS
+case 0 highest coefficient -4/3*k^2*n^4*J*c^2 - 4/3*k^2*n^4*J
+nonzero c. Two k-faces of C32, Q3, v independent. PASS
+c=0. Two v-faces after translating u. PASS
+unbounded v. Weight faces PASS
+bounded v. Coprime after cv=2/13: 169*c**4 + 104*c**2 + 64 (c**2 + 1)**2*(1113879*c**10 - 4684004*c**8 - 6322966*c**6 + 5184413*c**4 + 6073184*c**2 + 606208)
+v = a k^2 + ... . First two corrections PASS

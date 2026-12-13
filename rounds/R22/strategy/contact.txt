@@ -1,0 +1,11 @@
+coefficients Q2, D Q2, reduced C32
+terms 46 top 8/3*P0 8/3*T0
+terms 91 top 8/3*P0 8/3*T0
+terms 333 top -1/3*k^2*S*P0 + T0 -1/3*k^2*S*T0 - P0
+determinant -8/3*P0^2 - 8/3*T0^2
+at k=1, S=P=T=0 and zero derivatives
+Q2 linear P1 T1 P2 T2 2/3 0 0 0
+reduced C32 linear P2 T2 P3 T3 0 -1/4 0 0
+PASS. All profiles symbolic on X87's particular beta branch.
+delta Q2 2/3*nu*hB + 2/3*P0*hA
+top reduced C32 unchanged. delta C32 when hA=hB=0 is -hD/2. PASS

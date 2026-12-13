@@ -1,4 +1,4 @@
-Last updated 2026-12-12 21:15 by the orchestrator
+Last updated 2026-12-12 22:28 by the orchestrator
 
 # Round 22: lanes
 
@@ -9,12 +9,15 @@ Opened 12 Dec 2026 at 20:42 after round 21's close. The user's [aim](aim.md) is 
 
 ## Agents that are not lanes
 
-**[S6](strategy/PROMPT.md) is running.** The user requested an independent assessment of the pressure
-case and a ranked list of proposed research lanes. S6 started on 12 Dec at 20:52:38 EST on Astra
-(`gpt-6.3-astra`, max effort) with web search, cores 0–3 and 4 GB. The four-hour budget runs to
-13 Dec at 00:52:38 EST, with a further 15 minutes to finish. See `strategy/notes.md` for progress.
-The report will be in `strategy/strategy.tex` with a local PDF. S6 acknowledged the user's
-[request to assess the R16 and R17 proposals](strategy/INBOX.md) at 21:08.
+**[S6](strategy/PROMPT.md) finished on 12 Dec, 20:52:38–22:10:15 EST.** Astra max with web search,
+cores 0–3, 4 GB, four hours available. Usage was 45,727,325 tokens including cached input.
+The [strategy](strategy/strategy.tex) and [notes](strategy/notes.md) include seven internal checks.
+The local PDF has 45 pages. The new arguments await independent review. Question 1 remains open.
+
+S6 [reassessed the R16/R17 proposals](strategy/strategy.tex#L143) as [requested](strategy/INBOX.md).
+It recommends [four independent checks](strategy/strategy.tex#L345) before or alongside two longer
+investigations. Test [real periodic solutions with spatial closure](strategy/strategy.tex#L354) and
+[angular QS on closed lines at small denominators](strategy/strategy.tex#L380), starting with 1 and 2.
 
 ## Open items carried over
 
@@ -23,7 +26,7 @@ The report will be in `strategy/strategy.tex` with a local PDF. S6 acknowledged 
 
 ## Next lanes
 
-The orchestrator's shortlist for [Question 1](../../OPEN_QUESTIONS.md#L25), pending S6 and the user's
+The orchestrator's original shortlist for [Question 1](../../OPEN_QUESTIONS.md#L25) awaits the user's
 choice. Require one fixed helicity on **every** regular torus. The pressure profile can have flat
 intervals. A proof must recover one rotation axis for the field and the given tori throughout the solid.
 The [R16](../R16/LANES.md#L37) and [R17](../R17/LANES.md#L29) pressure proposals were

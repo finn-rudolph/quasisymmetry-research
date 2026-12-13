@@ -1,0 +1,8 @@
+real R2 = 6*x**2*(-K*b - K*c - 2*cy)
+real PASS
+stream R2 = 24*K*(a*x**2 + 2*I*a*x*y - a*y**2 + I*b*x**2 - 2*b*x*y - I*b*y**2 + I*c*x**2 - 2*c*x*y - I*c*y**2 - d*x**2 - 2*I*d*x*y + d*y**2)
+stream PASS
+longitudinal Delta_X R2 = 96*(a + I*b + I*c - d)**2
+longitudinal R3 = 16*K*(-a*x - I*a*y - I*b*x + b*y - I*c*x + c*y + d*x + I*d*y)
+longitudinal PASS
+PASS. Coefficients are symbolic. Conjugate columns follow by reality.

@@ -1,0 +1,1179 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.94in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,enumitem,microtype,xcolor,fancyhdr}
+\definecolor{indigo}{RGB}{22,52,85}
+\definecolor{pine}{RGB}{0,97,88}
+\usepackage[colorlinks,linkcolor=indigo,citecolor=pine,urlcolor=pine,pdftitle={Quasisymmetry throughout a solid torus with pressure},pdfauthor={S6, round 22}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{indigo}Quasisymmetry throughout a solid torus}
+\fancyhead[R]{\small\color{indigo}Round 22 \quad S6 \quad Strategy}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt plus 1pt}
+\setlength{\emergencystretch}{2.5em}
+\setlist{leftmargin=*,itemsep=3pt,topsep=3pt}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{1.7em}}
+\makeatother
+\newcommand{\B}{\mathbf B}
+\newcommand{\J}{\mathbf J}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\D}{\mathrm d}
+\newcommand{\Lie}{\mathcal L}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\id}[1]{\texttt{[#1]}}
+\newcommand{\lead}[1]{\textbf{\color{indigo}#1}}
+\newcommand{\test}[1]{\textbf{\color{pine}#1}}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\tr}{\operatorname{tr}}
+\begin{document}
+\raggedbottom
+{\large\color{pine}\textsc{Research strategy}\enspace / \enspace 12 December 2026}\par
+{\LARGE\bfseries\color{indigo}Does quasisymmetry force axisymmetry\\[2pt] in a solid torus with pressure?}\par
+\lead{Question 1 is open.} I would first test rigidity at a curved magnetic axis and separately attack the closed-line exception to the current formula. The finite equations could settle the analytic case with a nondegenerate core and current profiles. An argument using only those equations could miss closed-line pressure equilibria. Round 21 constructed such fields with one quasisymmetric torus and proved isolation for its examples.
+
+\lead{Working prediction.} Rigidity is more plausible on the regular full-profile branch. The most useful positive search is on an interval of rational transform, allowing the radial coefficient of the magnetic one-form in Boozer coordinates to depend on the field line. The prime-19 experiment tests only a reflected, finite-order part of the first branch.
+
+\lead{Status of this report.} Bracketed codes locate \file{knowledge/graph/<id>.md} using \texttt{swarm/sw facts show <id>}. Lane names refer to \file{swarm/<lane>/}, with grades from \file{REVIEW.md} including addenda, or the indicated early review. The designation \emph{in outline} abbreviates accepted in outline. New arguments here are unrefereed proposals (CLAIM), including any exact internal checks. I claim no full counterexample or general rigidity theorem. The recommendations are in \S\ref{sec:decision}, and the detailed problems and budgets in \S\S\ref{sec:lanes}--\ref{sec:experiments}.
+\tableofcontents
+\clearpage
+
+\section{What would answer the question}\label{sec:target}
+On a Euclidean solid torus let $\B\ne0$ be smooth, $\divg\B=0$, $\J=\curl\B$ and $\J\times\B=\nabla p$. One closed magnetic axis $\Gamma$ is surrounded by a filling of regular tori $S_s$ of a smooth first integral $s$, with $p=P(s)$ and $P'\not\equiv0$. On \emph{every} regular torus require
+\[
+  |\B|=b_s(M\vartheta_B-N\varphi_B),\qquad
+  (M,N)\text{ primitive and fixed},\qquad b_s\text{ periodic and nonconstant}.
+\]
+Use a linking meridian and preferred zero-linking longitude throughout. A yes answer gives one line of rotations preserving field and tori throughout. A decisive no should break rotations of the field itself, with a verified filling, exact force and the actual angular test, even at closed lines. I use the $p=P(s)$ formulation in \file{OPEN_QUESTIONS.md}. I take pressure as label locally wherever $\nabla p\ne0$, as in \file{PROBLEM_STATEMENT.md}. This choice imposes no global monotonicity across pressure shoulders. See also \file{rounds/R21/RESULTS.md} and the baseline in \file{statements/KNOWN_THEOREMS.md} \S\S1--6. The foliation trick of the R21 strategy is outside that target. In a proof also check invariance of the given leaves if pressure ceases to distinguish them.
+
+None of analyticity, definite normal pressure Hessian, a nonzero pressure gradient on \emph{each} regular torus, dense irrational transform, a smooth action through the core, reflection symmetry, or small distance to a tokamak is an initial assumption. A flat pressure law, a degenerate label, a constant-pressure core or collar, and an interval of closed lines are distinct issues.
+
+\subsection{From angles to equations, with the lost hypothesis exposed}
+Write $F=|\B|^2$, $G=\B F$ and $\alpha=\B^\flat$, using vector fields also as derivatives. On a regular leaf set
+\[
+ b=\alpha|_{S_s},\qquad c=\iota_{\B}(dA_S/|\nabla s|),\qquad
+ Y=\B/F,\qquad Z=(\nabla s\times\B)/F .
+\]
+With the oriented area these are dual coframes and frames. Tangency of $\J$ and solenoidality give $\D_S b=\D_S c=0$. Integration and normalization by periods give the Boozer angles. The coframe has positive determinant and the period-normalized map has degree one. This works on rational tori too (X145 \file{surface.md}, v1--3, \id{caa0259d}, ACCEPTED). Periods on a regular interval vary smoothly. With fixed marking the primitive angular generator $K=N\partial_{\vartheta_B}+M\partial_{\varphi_B}$ has period $2\pi$ and
+\[
+ K F=0,\qquad A=b(K),\qquad w=c(K),\qquad
+ K=AY+wZ,\qquad \B\times K=w\nabla s .
+\]
+Both $A,w$ depend only on $s$. The leaf density of volume per unit $s$ is $b\wedge c/F$, hence $\divg K=0$ and $[K,\B]=0$. In particular $\D_S F\wedge\D_S G=0$.
+
+If $w=0$ (phase resonance $M\iota-N=0$) then $G=0$. On an active pressure torus this is impossible. The commuting $\B,\J$ span its tangent space, so closed lines have common magnetic period, and common circulation by closedness of $b$. Their ratio would be the constant $F$. The nonconstant linewise-constant case forces closed lines by straightness. This argument is local to the torus. If $w\ne0$ then
+\[
+ (\B\times\nabla s)\cdot\nabla F=(A/w)G,\qquad
+ \D\Psi=w\,\D s,\qquad p=\mathcal P(\Psi),\qquad
+ \J=-\mathcal P' K-D\B .
+\]
+Here and below a prime on a function of $\Psi$ uses $\Psi$. The sign follows from force balance. Taking divergence gives $\B D=0$. Cartan's formula gives the decisive distinction
+\begin{equation}\label{eq:defect}
+ \Lie_K\alpha=(A'-D)\,\D\Psi,\qquad
+ h=D-A',\qquad \B h=0,\qquad \langle h\rangle_K=0 .
+\end{equation}
+The last equality follows by pulling back for a period. A flux function $D$ therefore equals $A'$. On a shell with dense irrational leaves this holds by continuity. A nonzero $h$ needs an open rational plateau, by continuity and the straight foliation. Closed lines alone do not force $h=0$. Compare X76 \file{lane/result.md} \S4, v7 ACCEPTED and v8's closed-line qualification in outline. The weak triple-product equation can lose even the flux pairing. The one-system formulation of the project requires a profile $D$ when written in pressure units. Reading all the introductory equivalences as unconditional would lose a case of Question 1.
+
+Call $h=0$ the \emph{full-profile} case. There $\Lie_K\alpha=0$ and the strain $S=\tfrac12\Lie_K g$ has $S(\B,\cdot)=0$, $\tr S=0$. With the defect it has $2S(\B,\cdot)=-h\,\D\Psi$. On an active shell $u_o=\mathcal P' K$ satisfies $\B\times u_o=\nabla p$. For the one-system generator in the other direction, put $\tau=T/(2\pi)$ for its positive least period and orient $K=\tau u_o$. Then $\D\Psi=\tau\,\D p$, $A=\tau C$, $D=(\tau C)'_p/\tau$. It is $K$ whose Killing property matters. A flux-dependent rescaling of a rotation may have strain. X76 v1--3,7,10 and addendum v12 are ACCEPTED. With a smooth weak generator through a definite pressure core, X76 v2--4 \id{d062b43e} distinguishes its nonzero branch, with constant axial strength and nowhere-zero curvature, from the fixed branch with variable axial strength and curvature zeros at all its critical points. A profile pairing excludes the latter. Starting only from angular QS requires the extension step discussed in Appendix~\ref{sec:bridge}. A nontrivial Euclidean Killing flow with these compact free circular orbits is a rotation. On each varying-strength transverse torus a field-preserving rotation tangent to the tori has this same direction and, after choosing primitive periods and sign, this same generator.
+
+
+\subsection{The two geometric reductions}
+On a regular full-profile shell the following are equivalent (X77 \file{flux_tori.md}, v1--4, \id{6628b8e7}, ACCEPTED).
+\begin{itemize}
+\item $K$ is Killing.
+\item Its flow preserves induced area on every torus, or $K(|K|^2)=0$.
+\item Where $\mathcal P'\ne0$ one can use $K(|\J|^2)=0$ or $K(|\nabla p|^2)=0$.
+\end{itemize}
+Indeed the squared area of the commuting frame is $F|K|^2-A^2=|\nabla\Psi|^2$, and $K(|\J|^2)=(\mathcal P')^2 K(|K|^2)$. The hard implication uses both flux-normal Codazzi equations and periodicity. At $A=0$ the theorem also uses zero ambient sectional curvature of tangent planes, available in Euclidean space. Each mixed equation by itself has curved countermodels. Even an axis with matched connection and a shift flat to all orders can deceive a partial curvature test (X77 \file{smooth_core.md}). Averaging a metric over $K$ keeps magnetic data but need not keep its Euclidean flatness.
+
+On an \emph{analytic} connected flat tube assume smoothness upgraded to analyticity of $\B,K,\Psi$ through the core, with the full-profile equations, $A_0\ne0$ and a definite normal Hessian of $\Psi$. On a curved arc use the Frenet frame $T,N_f,L=T\times N_f$, torsion $\tau_f$, arclength $l$, and $\B=b_0T$, $K=a_0T$ on $\Gamma$. In Euclidean space the closed regular core in X82 forces the moving, curved case. There
+\begin{align}
+ \nabla F&=2b_0^2\kappa N_f,\qquad
+ \sigma_*=-\Hess\Psi(N_f,L)/A_0,\qquad
+ \nu_*=-\Hess\Psi(L,L)/A_0=\tau_f+\langle\nabla_L T,N_f\rangle\label{eq:nu}\\
+ S(N_f,N_f)&=-a_0\,\partial_l\log\kappa,\qquad
+ S(N_f,L)=-a_0\,\partial_l\sigma_* /(2\nu_*).\label{eq:strain}
+\end{align}
+In the transverse derivative extend $T=\B/|\B|$. In particular $\nu_*\ne0$. X82 \file{proof.md}, v2--6,8, \id{256043c4} (ACCEPTED) gives
+\[
+ K\text{ Killing on the tube}\quad\Longleftrightarrow\quad
+ \kappa,\ \Hess\Psi(N_f,L)\text{ constant on one open arc}.
+\]
+The same conclusion follows from the off-diagonal test $S(K,\nabla\Psi)=0$ near the arc (v1). The analytic continuation step matters. Appendix~\ref{sec:uc} proposes a way to remove it locally.
+
+\clearpage
+\section{Decision brief}\label{sec:decision}
+\lead{What is genuinely missing.} There are two logically separate issues even with a very regular magnetic axis. The first is to force two independent functions of arclength to be constant. The second is to justify which pressure equations govern those functions when all nearby lines close. A proof that overlooks the second issue can exclude full-profile solutions while leaving the angular problem open.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.27\linewidth}p{.665\linewidth}@{}}
+\toprule
+Input & What it would decide\\
+\midrule
+Real $(R6_p)$ and coverage & On the particular branch at a curved, elliptic, transverse core, every actual solution has constant curvature and tilt. With X82 this settles the analytic full-profile area question \id{5c4e1065} there. A proof using only spatially closed axes also suffices in the Euclidean problem.\\[3pt]
+Angular QS, analytic field & A definite pressure Hessian gives the regular disk and nonzero phase speed. If the nonconstant toroidal part of $\beta$ is flat at the core, or its first possible order is at least five, the same real theorem plus the formal argument in \S\ref{sec:beta} would give symmetry. The short denominators on rational intervals need their own equations.\\[3pt]
+Smooth full-profile field & With the proposed continuation proof, the same axis result gives an actual rotational neighborhood, then continuation while $A\ne0$ even if a defect appears. It is enough to prove symmetry on one such arc if the field is analytic throughout.\\[3pt]
+General smooth pressure & Also handle rational defects and flat departures at the core, unbounded phase periods, non-Morse cores, and transitions across $A=0$. Active pressure somewhere supplies no general exclusion of these difficulties.\\[3pt]
+$(AX_p)$ & The reflected analytic implication of M134. No such reflection is part of Question 1. A failure at one proposed finite stage would leave the field problem open.\\
+\bottomrule
+\end{tabular}
+\end{center}
+For an analytic physical field the rotational Lie derivative vanishing locally vanishes throughout the connected domain. Force balance then gives pressure invariance since the derivative of $p$ along the rotation is constant and zero near the axis or on a compact invariant leaf. When analytic pressure is nonconstant, the active leaves are dense. The rotation is tangent to the given leaves there and hence everywhere. Compactness of each regular torus integrates tangency to the global action. For a smooth field, even invariance to all orders on the axis leaves a unique continuation problem.
+
+\lead{How I weigh the evidence.} Exact X85 rigidity on the stationary branch, the incompatible next orders of both M23 and X31, and several independent doubled-harmonic obstructions all favor rigidity on the regular branch. Each fails as a general proof for a different reason. Open sets near symmetric solutions need not meet disconnected solution families. A very rigid nonresonant theory could coexist with special integer-transform equilibria. R21 demonstrates the feasibility of that mechanism at one radius, then proves isolation for the actual constructed examples. The number of free functions and the prime-19 result are weaker evidence than these tests. I would reduce my confidence in a local theorem sharply upon finding a real moving level-6 orbit, even an unclosed one. A positive realization deserves serious investment if such an orbit closes or if the homogeneous modes pass a doubled-harmonic test which the particular construction fails.
+
+\clearpage
+\lead{The largest potential simplification for smooth fields.} Appendix~\ref{sec:rank} proposes recovery of a smooth free angular action and $|M|=1$ directly from Question 1. The core may still be degenerate for its primitive. A sequence of bounded phase periods, or a definite pressure Hessian, would force a definite primitive. At slow phase the argument instead bounds the pressure and current coefficients and kills the angular defect to every Taylor order. The rank-zero calculation of \S\ref{sec:quartzero} then predicts a circular core and formal rotationality if the primitive vanishes past degree four. Separately \S\ref{sec:shell} proposes continuation of an \emph{actual} symmetric region through all regular tori with $A\ne0$, even when the defect can be nonzero. Each part needs independent review.
+
+\subsection{Disposition of earlier proposals}
+\begin{center}
+\small
+\begin{tabular}{@{}p{.29\linewidth}p{.64\linewidth}@{}}
+\toprule
+Parked or suggested line & Recommendation and reason\\
+\midrule
+R14 fable P3 & \test{Continue from X85 and X87.} The reduction and free columns are available. Real periodic exclusion and invariant dimension are the useful next questions.\\[4pt]
+R16 X82 coverage & \test{Check immediately.} The weighted-volume argument in \S\ref{sec:bridge} supplies a proposed proof on the moving elliptic branch. Include the marking and closed-line issue.\\[4pt]
+R16 X82 single point & \test{Check and use.} The proposed order is four in the full-profile case and six with the two additional harmonic pairs. Try the axial targets before another large Cartesian elimination.\\[4pt]
+R16 X87 stationary slope & \test{Check, then retire.} There is a candidate positive answer through level 5 in \S\ref{sec:slope}. No moving real germ has this defect, and the proposed exclusion at level 6 uses X87's later review.\\[4pt]
+R16 X87 joint levels & \test{Modify.} Measure fibres over compatible constants and their exceptional strata. A generic theorem on the ambient parameter space can be vacuous.\\[4pt]
+R16 X87 fast pole & \test{Pursue.} A short exact control now reaches the correct weight. Follow with divergent spin and unbounded tilt if the filtered eliminations are productive.\\[4pt]
+R17 M143 pressure area,\newline $(R6_p),(T_p)$ & \test{Pursue as a chain.} Pair curve exclusions with an invariant dimension bound. X82 is the geometric conclusion. An abstract flat tube with a geodesic axis needs separate treatment.\\[4pt]
+M141 after the addendum & \test{Use as calibration.} A split-prime replication and lifts are worthwhile. Widen to real, asymmetric and resonant tests before increasing the census size.\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are the items in \file{rounds/R16/LANES.md} lines 37 and 46--54 and \file{rounds/R17/LANES.md} lines 29--30, deferred in R18 while vacuum was central. For detailed handoffs see \S\S\ref{sec:lanes}--\ref{sec:experiments}. The proposed proofs in the appendices are independent review targets. In particular the new disk calculation in \S\ref{sec:disk} gives a second approach to P3 and two explicit rotational solutions with degenerate pressure cores. These are positive controls for rigidity tests.
+
+\clearpage
+\section{The pressure hierarchy and the evidence for rigidity}\label{sec:history}
+\lead{Which P3?} The pressure lead is \file{rounds/R14/strategy/fable.md}, P3. It asked for the first overdetermined level, free constants and algebraic recovery of the higher shape terms in the style of M126. X71's brief test found that the corresponding X28 machinery already existed. It stopped at that test. The flow at general pressure constants was still a heuristic there (X71 v5). R16's strategy P3 was the successful valuation analysis for vacuum orbit closures. The similarly named Lean proof nodes concern vacuum too. These uses should be separated.
+
+\lead{Dictionary.} The hierarchy is a necessary test at a curved core with a smooth polar disk. Appendix~\ref{sec:bridge} derives the following conventions and describes the exact extra assumptions. Take $M=1$, normalized toroidal flux $\psi$ (flux divided by $2\pi$), $r^2=2\psi$, $(\theta,\phi)=(\vartheta_B-N\varphi_B,\varphi_B)$, $w=\iota-N$ in this label, $g=\D l/\D\phi$ on the axis and $\nu=w(0)/g\ne0$. The primitive angular generator is $\partial_\phi$. Use
+\[
+  \alpha=I\,\D\theta+G_b\,\D\phi+\beta\,\D\psi,\qquad
+  I=I_2r^2+I_4r^4+\cdots,\qquad w/g=\nu+j_2r^2+j_4r^4+\cdots .
+\]
+The mean-zero, $\phi$-independent solution of \eqref{eq:beta} is called particular. At constant rational $w$ the equation can also have a nontrivial homogeneous solution constant along lines. Write $p_\psi=\mathrm{pp}+\mathrm{pp}_2 r^2+\cdots$. Normalize the axial strength to one, write $(u,v)=(\cos\theta,\sin\theta)$ and expand $|\B|=1+\eta r u+\cdots$. In X87 the monomial $u^iv^j r^{i+j}$ has coefficient $b_{ij},c_{ij},\ldots$ according to degree $2,3,\ldots$. With $a=\eta/\kappa$ the first normal displacement per $r$ is $a u N_f+a^{-1}(\sigma u+v)L$. The tilt satisfies $\sigma_*=\nu\sigma$ in \eqref{eq:nu} for this primitive normalization. Choose length units so $\eta=1$. Only the jets in question have to exist. No radial convergence is implied.
+
+\subsection{Orders and tests already run}
+In this section use the later numbering. X28/M23 physical order $n$ corresponds to level $n+1$. In particular $Q_2$ is level 3, $(C_{32},Q_3)$ level 4, $(C_{42},C_{43},Q_4)$ level 5, and $(C_{52},C_{53},C_{54},Q_5)$ level 6. These are functional identities on an arc. An order of differentiation \emph{along} the arc and a Cartesian crossing stage below are different numbers.
+
+\begin{enumerate}
+\item X28 \file{theorem.md} A--B, \file{pressure_terminal.md}, \file{higher_order_reduction.md} (round 3 review in \file{swarm/ORCH/referee_round3.md}, in outline, \id{5b666e97}). On the particular branch, the coefficient of $u^{n-2}v$ in the terminal equation determines the last shape function $f_n$ by division by $n(n-1)\nu d/(n+1)$, in arclength units. There remain $n-1$ scalar equations. Cumulative free function counts at levels 2--6 are $2,1,-1,-4,-8$, bookkeeping only. The pressure corrections at orders 2--3 leave the highest derivative coefficients unchanged, with eleven constants through level 4 (seven quadratic and cubic strength coefficients, a shear coefficient, $I_2,p_\psi(0),I_4$ in that engine), X71 v2 in outline, v3--4 ACCEPTED. A negative count gives no contradiction.
+
+\item Use the M23 pressure quadrupoles $P_q=\kappa'/\kappa-\nu\sigma$, $T_q=\tau_f-I_2+\nu/\kappa^2$ in units $\eta=1$. Here primes denote arclength derivatives. Riccati becomes
+\[
+ \kappa''=2P_q\kappa'-(P_q^2-P_q'+\nu^2)\kappa+
+                  \nu^2/\kappa^3-2\nu T_q/\kappa .
+\]
+A practical state is $(\kappa,\kappa',P_q,P_q',P_q'',T_q,T_q')$. On regular charts solve for higher derivatives from lower rows and retain a scalar constraint and all its derivatives. Check the pivots in each implementation. X71's check alone does not prove a globally regular seven-dimensional pressure system.
+
+\item \lead{Real counterevidence at low order.} M23 Theorem 6 and X31 \id{e9ddaa30}, ACCEPTED, give $P_q=T_q=0$, $\kappa^2=A_c+\sqrt{A_c^2-1}\cos(2\nu l)$ up to phase, $\tau_f=I_2-\nu/\kappa^2$. Third order is exact with suitable constants. Three certified embedded nonplanar closed axes at $I_2/\nu=0,1/5,2/5$ already fail fourth order. The class criterion $F_4=D_4=0$ for fourth order and X31's separate component described by $H=0$ are in outline. On the latter, fourth order forces $\nu=2\omega$, excludes the seven certified closed branches, and leaves a physical nonclosing varying-curvature germ. Thus \emph{level 5 does not force a Killing germ}. X31 \file{fifth_theorem.md} and \file{fourth_complete_theorem.md} exclude the nonconstant zero-quadrupole class and the remaining physical point at fifth order. The exclusions are ACCEPTED, checked again by X87 \file{REVIEW_1.md} v2 and \file{REVIEW_2.md} v4, including a local unit at each pole for the point. The composite entry \id{1c5c866f} stays in outline. Neither a closed non-Killing level-5 example nor a general level-5 theorem for \emph{closed} axes follows.
+
+\item \lead{The stationary case really is done.} M141 v1--2,8 \id{1685d63f} (ACCEPTED) gives a three-parameter family with constant curvature and torsion but varying tilt at level 4, killed at level 5. X85 \file{constant_curvature.md}, v1 \id{121e6f10}, ACCEPTED exact, proves that constant nonzero curvature on an arc forces constant torsion and tilt at level 5 over $\C$, including $T_q=0$ and $P_q^2+T_q^2=0$, without stellarator symmetry. This uses particular $\beta$, $I_0=0$, $B_0=\eta=1$, $\nu\ne0$. X85 v5's application to actual analytic tubes is conditional on coverage. The argument in \S\ref{sec:bridge} would supply that step on the stated branch.
+
+\item \lead{Upper constants can be eliminated.} X85 \file{level5_structure.md}, v2--4 \id{f485e47f}, X87 \file{level6.md}, \file{REVIEW_1.md} v1--4 \id{384b89d8} and \id{a6ca8763}, ACCEPTED. At level 5 six active combinations remain after the invisible $j_4$. At level 6 take the six quintic strengths, $j_4,I_6$, remove one angle gauge, and omit the zero column of the next pressure derivative. For real varying curvature the ranks as functions on the orbit are six and seven, versus three and four at one point. A constant complex slope $-\sigma\pm\ii/\kappa^2$ can reduce them by one. It cannot occur on a real moving-curvature arc. Existence over $\C$ is separate \id{ebb25eb6}. At level 6, with $x=-\sigma$, $H_k=\kappa^{-2}$, $y=x^2+H_k^2$, dot $=\partial_l/\nu$, one solves the affine rows with linear part
+\[
+ \begin{pmatrix}
+ a+3xb+yc-2H_k i\\
+ 3b+4xc+5yd\\
+ c+5xd+ye-6H_k i\\
+ (4x^2-y-2\dot x)a+3(xy-\dot y/2)b+f+6H_k i
+ \end{pmatrix}.
+\]
+Here $a,\ldots,f,i$ are X87's seven constant coordinates, $i=I_6/\nu$. The $(a,b,c,f)$ minor is 3. On full-rank subarcs of rational charts, imposing levels 5--6 is a constancy test for recovered rational functions of the lower data. Include the offsets and check remaining rows when using prescribed constants. This saves thirteen search coordinates. One must change minors at rank loss.
+\end{enumerate}
+
+\subsection{The missing argument at level six}
+The real version of $(R6_p)$ \id{c94dfb8a} asserts that every real germ satisfying levels through 6 under X85's hypotheses has constant curvature, torsion and tilt. It would suffice to rule out varying curvature. On a regular chart with fixed lower constants the Zariski closure of a moving orbit is invariant. A curve gives the algebraic case \id{e8042d77}. Dimension at least two is the transcendental case. The question $(T_p)$ \id{0b7ac780} asks whether such a germ exists. The desired answer for rigidity is no. Periodic analytic functions can have transcendental joint orbit, so imposing periodicity alone does not reduce to the first case. A proof has to cover exceptional charts as well.
+
+For a curve, nonconstant $\kappa$ has a pole on the compact normalization. Put $x=-\sigma$, $\ell_k=\kappa'/(\nu\kappa)$, $z=(\tau_f-I_2)/\nu$. At a pole where all three are bounded, level 5 leaves $x\to J$, $J^2=-1$, $\ell_k/J\to-1/2$ or $-1$. Level 6 excludes the first even for complex profiles (X87 \file{bounded.md}, review 2 v1--3 \id{7beb21a4}) and the second for real profiles (X87 \file{full_speed.md}, final review v1 \id{eff94faa}), ACCEPTED exact. Reality of the \emph{constants} applies even at non-real places. The generic complex exclusion in the latter case remains CLAIM. Real physics does not need it.
+
+The overall pole table (X87 review 1 v6) remains CLAIM. Test fast speed $\ell_k\sim\pm\ii\kappa/(2\nu)$ with bounded tilt and spin, divergent spin up to order $\kappa$ at bounded tilt and speed, and divergent tilt $x\sim X\kappa^\alpha$, $\ell_k\sim Y\kappa^\alpha$, $X=\alpha Y$, $0<\alpha\le2$, including ties. In the first case the arclength lemma is in outline (review 2 v5). For divergent spin the regular speed identity is CLAIM (review 2 v6). For divergent tilt review 2 v7 accepts the signed row comparison, upgrades the exclusion $\alpha>2$ to in outline and keeps the $\alpha=1$ split and $1<\alpha<2$ profile relation at CLAIM. The high-weight cancellations on the two signs of the quadrupole require separate checks. At zeros the level-4 constraint $(U^2+1)((U+2V)^2+1)=0$, $U=\lim\kappa^2x$, $V=\lim\kappa\kappa'/\nu$, restricts the leading coefficients and still admits solutions (X87 review 1 v5, \id{c2950829}, in outline). Nothing here disposes of a surface carrying a nonalgebraic trajectory.
+
+For comparison, the vacuum proof combined the stationary test, the algebraic pole theorem \id{c398917b} and the fixed-profile invariant-variety argument \id{a6f912ca} on the regular chart, with separate singular strata. See \file{rounds/R16/RESULTS.md} \S1.1, M142's composition, \id{a282cf5c} and M143 \id{59382f99}, \id{d1f7594a}. M143's flat vacuum composition is ACCEPTED under the guards there (in particular $h_F\ne0$ for the local argument). Its pressure paragraph was explicitly ungraded (review \S6). The characteristic-zero proof used exact local calculations and a dimension bound at \emph{every} needed profile. Pressure has extra constants and real elliptic Killing circles. In vacuum a Killing circle gives the wrong sign for ellipticity. That last contradiction cannot be imported into MHD.
+
+
+\subsection{What the prime-19 census means}\label{sec:census}
+Use M141 \file{result.md}, \file{lane/census.py} and \emph{especially} the 5 December 23:40 addendum to \file{REVIEW.md}, \id{3fc450df}, \id{700884f7}, and R17's correction to R16. The experimental statement is CLAIM per prime (exact arithmetic mod the prime). It concerns the stellarator-symmetric particular-$\beta$ chart at a symmetry point with $\kappa_0\nu T_{q,0}\ne0$, nine symmetric constants, \emph{level 4} differentiated along the reduced orbit through order 40. The grid enumerates nine coordinates after exploiting affinity and solving for further unknowns with all ranks allowed. Its size at 19 was $18^3\,19^6=274{,}371{,}577{,}992$ points. The complete counts at the two largest primes are as follows.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Prime&Killing controls&X31&Helical&Outside these classes\\
+\midrule
+17&272,612,544&3,088&3,944&944\\
+19&713,116,512&4,952&5,396&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+At 17 all 944 lie on $4\nu^2\kappa_0^2=-1$, split into 408 with constant $T_q$ and 536 with varying $T_q$. This locus has no real points and no $\F_{19}$ points. The addendum conjectures two extra complex families. Section~\ref{sec:quartic} gives an unreviewed characteristic-zero calculation for one of them. Of the first 276 cases at 17, 268 lifted to $17^4$ and the eight failures had deficient rank. At 13 the earlier blanket interpretation as artifacts is superseded. Of 704 extras, 608 are on the quartic. Of the 296 there with varying $T_q$, 248 lifted, 32 failed at step one at rank ten and 16 had inconclusive rank-nine failures. Eight sampled constant-$T_q$ points lifted. The 96 off the quartic failed at step one. The level-5 filter is in outline as a filter (v7), and the sampled failures, including 24 at 17 and eight at 29, are CLAIM only.
+
+There are two distinct hazards. For the Hurwitz derivatives $N_j=X^jf$ at a point where the characteristic-$p$ derivation satisfies $X^p=\lambda X$ in value, $N_{j+p}=\lambda N_{j+1}$. This follows by commuting $X^p-\lambda X$ past $X^j$ with the point value of $\lambda$ held fixed. On a reflected chart with $d$ even and $m$ odd coordinates the dimension lower bound on components of the corresponding parallelism locus with the first even equations is $d-(m-1)-(p+1)/2$. Here $(d,m)=(12,4)$ gives $(17-p)/2$ (v3, \id{df5cb0e8}, ACCEPTED). Thus 19 first escapes this expected-dimension warning. Algebraic orbits themselves can satisfy parallelism. Neither the original rank-stall rule (rejected v4) nor deleting this locus is valid.
+
+Second, a census sees only rational points over that finite field. Even a \emph{real} algebraic branch over $\mathbb Q(\sqrt{3})$ could be invisible in both prime fields, since $3$ is nonsquare at both 17 and 19. Lifts to finite precision test consistency. Convergence and realness need further evidence. The sample weakens the case for an additional large, easily split component meeting this chart. It says little about isolated real profiles, other charts, absence of reflection, homogeneous $\beta$, or a general theorem of rigidity. It does not test $(AX_p)$.
+
+
+\subsection{A missing family over characteristic zero, and a pole control}\label{sec:quartic}
+\lead{New symbolic test (CLAIM).} I get the constant-$T_q$ part of the late addendum exactly, including its level-5 obstruction. This supplies a small control for the next pole lane. In X87's conventions take $\nu\ne0$, $I_2$ arbitrary and the conic and derivation
+\[
+ P_q^2=-\frac{1}{16\nu^2}-\frac{k^2}{4},\qquad
+ P_q'=\nu^2-\frac{k^2}{4},\qquad
+ k'=P_q(k-4\nu^2/k),\qquad k=\kappa .
+\]
+Put $T_q=1/(4\nu)$, $\sigma=-4\nu P_q/k^2$, $\tau_f=I_2+1/(4\nu)-\nu/k^2$. The derivation preserves the conic and satisfies \eqref{eq:base}. At $P_q=0$ this gives $4\nu^2 k_0^2=-1$, $T_q=-\nu k_0^2$ and $P_q'=P_q^2-(1+k_0^4)/(4k_0^2)$. Exclude the stationary initial point when this last constant vanishes. The involution $P_q\mapsto-P_q$ reverses time. Thus this is a family on the reflected chart, entirely non-real.
+
+Here are details for replication. With $b_{11}=c_{21}=c_{03}=0$, set $d=b_{20}-b_{02}$ and $I=I_2$. Use the following choices in $Q_2$ and $C_{32}$,
+\begin{align*}
+ b_{02}&=-(6\nu^4+1/2)d-3\nu^4/2+3\nu^2 I^2/2-3\nu I/2+1/2,\\
+ p_\psi(0)&=2d-2b_{02}+1/2,\qquad
+ d=(-\nu^4+\nu^2 I^2-\nu I+1/2)/3 .
+\end{align*}
+The first two assignments make $Q_2$ zero. The third cancels $[k^{-2}]C_{32}$. Reduce in the basis $1,P_q$ over Laurent polynomials in $k,\nu$. In $(C_{32},Q_3)$ the remaining coefficients at powers $0,2$ of $k$ form four affine equations on $c_{30},c_{12},j_2,I_4$, with determinant $48\nu^6$. After solving, all lower rows vanish identically. At level 5, with \emph{all} new constants free, the coefficients are
+\[
+   [k^4]C_{42}=-6\nu^3/5,\qquad
+   [P_q k^4]C_{43}=-2\nu^2/5,\qquad [k^4]Q_4=-6\nu^4/5.
+\]
+The conic is irreducible and the orbit moves, so the first alone rules out completion. This verifies the proposed orbit and excludes the resulting family. It does not classify the varying-$T_q$ data or certify the finite-field enumeration. See \file{quartic.py}, \file{quartic.txt} for the exact identities and profiles, internally checked with X87. A referee should start with M23.
+
+At either pole at infinity $P_q/k\to\pm\ii/2$, $k'/(\nu k^2)\to\pm\ii/(2\nu)$ and $\sigma\to0$ with bounded spin. Consequently this is exactly a \emph{fast-speed} pressure pole passing the entire lower system. The raw weights $13,12,14$ of $C_{42},C_{43},Q_4$ in X87 \file{fast_pole.txt} put the $P_q k^4$ failure in $C_{43}$ at normalized order \emph{seven}. This is an immediate benchmark for the existing table. A calculation on that stratum which eliminates the family using the level-4 equations, or passes it through the seventh-order level-5 check, has a bug.
+
+\section{The independent crossing route}\label{sec:ax}
+\lead{What is conditional.} Read \file{statements/AXp.md} with its dictionary, M35 \file{theorem.md} \S\S4--5, X53 \file{backbone.md} \S4 and M134 \file{theorem_Ap.md}. The later audit supersedes the early footing in the dictionary. M134 v1--13 makes Theorem $A_p$ \id{190c9e49} ACCEPTED \emph{as an implication}. Its finite input \id{5120c321} is open.
+
+Assume a connected real-analytic one-system solution $\B,p,C(p),D(p)$, $F>0$, $C\ne0$ locally, and a half-turn about a line fixing pressure and reversing $\B$. At a point on that line assume $\nabla p=0$, $F_x\ne0$ along the line and $(\partial_y^2+\partial_z^2)p\ne0$ across the line. The latter is equivalent there to $W=\B\cdot(\nabla F\times\nabla G)\ne0$. Then the finite input gives $u_o=a(p)K$ with $K$ Killing and preserving $\B,p$, where $a=C\exp(-\int D\,dp/C)$ up to a constant (X76 addendum v12). An invariant embedded closed $C^2$ magnetic axis with definite transverse pressure Hessian supplies a crossing and makes $K$ a rotation. Analyticity carries field and pressure invariance across a connected analytic extension. Reflection, full profiles and the crossing hypotheses do real work. There is no reason a priori for a closed curve to have this half-turn.
+
+\lead{The finite problem in physical coordinates.} Use $\chi=\int dp/C$ (distinct from the toroidal flux used in the hierarchy), $u=u_o/C=(\B+\nabla\chi\times\B)/F$, $P_c(\chi)=C$, $l_c(\chi)=D$. Then $v=\exp(\int l_c\,d\chi)u$ has strain killing $\B$. Put the line along $x$, $\B(0)=e_y$, $\partial_x B_y=1$, $\chi(0)=0$, $\nabla\chi(0)=0$. Take parity-respecting $\B,\chi$ through degree $L-1$ and both profiles through $L$. With $H_c=\B+\nabla\chi\times\B$, require every coefficient through total degree $L-2$ to vanish in
+\[
+ F\curl\B+P_c H_c+l_c F\B,\quad
+ \divg\B,\quad \B\chi,\quad H_c\cdot\nabla F .
+\]
+Retain the last residual at top order. These are the Cartesian conventions of the statement. The original engine uses line equations with its own indices. Do not silently equate a fixed stage with a different truncation such as the optional jet variant at the end of M134's report.
+
+On the line write $S_u(e_x,\B\times e_x)=\sum s_jx^j$, $v_y+\ii v_z=\sum n_jx^j$. Define $h_0=-\partial_xB_z(0)$, $g_0=-2\chi_{zz}(0)$, $p_0=P_c(0)$, $l_0=l_c(0)$ and $\widehat h=h_0+(p_0+l_0)/2$. The graph target has $g_0\ne0$. The general crossing theorem uses that target. For the \emph{definite-axis corollary}, X53 v6 and M134 v13 \id{4b2a142b} restrict what is needed to real jets with $p_0\ne0$ and
+\[
+ \Hess_\perp\chi=\operatorname{diag}(-g_0/2+2\widehat h-2s_0,-g_0/2),
+ \qquad g_0(g_0-4\widehat h+4s_0)>0
+\]
+in the two normal directions to the magnetic axis. The three successive targets are
+\[
+ \text{(i) }s_0=0,\qquad
+ \text{(ii-a) }s_0=0\Rightarrow n_2=0,\qquad
+ \text{(ii-b) }s_0=n_2=0\Rightarrow s_1=n_3=0 .
+\]
+More explicitly, in (i) require emptiness for $s_0\ne0$. Use $g_0(g_0-4\widehat h)>0$ with $s_0=0$ for (ii-a,b). Require $L\ge5$. Each part can have its own finite stage depending on the parameter point. The solution satisfies all stages. Part (ii-a) splits into real part first, then imaginary part with real part zero (chart B). At this crossing X82 v6 gives $\sigma_*'=-g_0s_0$. A single stationary value does not establish constancy on an arc.
+
+The logical chain is necessity of the line equations at all levels (M134 v4 closes the $2n\ii K_{\rm line}$ pivot gap), the four vanishing data, Lemma $F_p$ (M35 v5, M134 v6) forcing the line strain quantity and $m_v''$ to vanish on a segment, then strain zero through first transverse order and M26's analytic propagation in the pressure setting (M134 v7--12). Taking $P_c=0$ without adding $\divg u=0$ breaks the initial derivation. X36's earlier rational stage-8 counterexample to the old base test and stage-14 counterexample to the vacuum-shaped $(R^*_p)$ (\id{3095d46a}, ACCEPTED) concern different implications. They do not refute this chain. M134 v14 leaves the optional engine-free correspondence of finite orders at CLAIM. The CART8 addendum confirms symbolic level-8 identities at a general point. It supplies no vanishing theorem for the data.
+
+\lead{How far the algebra went.} M35 v7 and addendum give stage-11 CLAIMs on five (i) and three (ii-a) slices at two primes, plus limited one-prime data. The stage-9 failures \id{6ba22aae} are modular CLAIMs. M47 v2,4,7--9 and the 21 November G4/G4G addendum cover selected stage-10 lines and planes, and the (ii-b) $s_1$ and trivial imaginary chart in four parameters off $g_0(16\widehat h+g_0)=0$ at 65521 and 32009 (\id{c3077840}, CLAIM). On $16\widehat h+g_0=0$ the stage-5 identity $(16\widehat h+g_0)b_1=-g_0\Im n_2$ settles chart B. The exceptional loci need separate treatment in the other targets. No general rational certificate results. The $n_3$ real chart and B did not finish in four parameters, and even stage-11 (i) lines hit 20,000 seconds with 103 and 36 GB (M133 v2--3, cost forecast heuristic). A time limit carries no ideal-membership information.
+
+M100's dimension margins (R11 \S2, item 5, \id{028c727c}) suggest stage 11 for (i) and the first (ii-a) target. X46 v1--5,12 found even profile tails, the vacuum shape of the odd sector in outline, and measured obstruction counts $5,4,0$ at stage 10 for vacuum, fixed pressure tails and free tails (\id{58720bc9}, CLAIM). The odd velocity identity \id{6770bf8b} is a referee's exact one-engine calculation without a referee grade. Failure of the proposed recentring shortcut is a planning judgment. There is no proved impossibility of a better reduction.
+
+In vacuum both (ii) parts were certified. Only the exceptional locus for (i) remained in the finite-stage route \id{71997388}, \id{f785685f}, \id{30948700} (R15 \S1.3). The project then resolved vacuum by other theorems. Thus the line calculation did stall on an important part, while the geometry of invariant jets and finite proofs on the axis succeeded. I would keep the crossing route as a fallback for the reflected subclass.
+
+\section{Other positive and negative results that change the search}\label{sec:r21}
+\subsection{Near symmetry and away from the axis}
+\lead{Pressure already has open sets of rigidity.}
+Read X18 \file{theorem.md} Theorem 1, X25 Theorem A, X26 \file{theorem.md} and the round 3 referee (\id{795c032a}, \id{bc834f11}, \id{2abeef12}, ACCEPTED). These apply to the full one-system. At a symmetric seed with
+\[
+ \D p\ne0,\quad C G\ne0,\quad \D F\wedge\D G\ne0,
+\]
+take the stage-$L$ derivative of the full Cartesian residual, including the strength equation. X18 uses $(\deg p,\deg\B,\deg C,\deg D)=(L,L-1,L-1,L-2)$ with $p(0)=0$ and tangency through $L-1$. Its regular rank is the number of unknowns less $5L+13$. This is possible starting at $L=9$. At this rank all sufficiently close solution jets through $L-2$ are symmetric, and even smooth and formal solution germs have affine Euclidean symmetry locally. For analytic fields on a connected domain one compact regular pressure surface leaves only rotation. The jet-neighborhood size depends on the seed.
+
+X26 gives such a point for a generic analytic Grad--Shafranov seed with definite circular axis, nonzero on-axis toroidal profile and nonzero pressure derivative, outside the explicit exceptional polynomial locus $E_{113}=0$. X79 v9 \id{b7775a90}, ACCEPTED exact, covers \emph{every} Solov'ev seed
+\[
+ \psi=a(R^2-R_0^2)^2+cR^2 z^2,\qquad a,c,R_0>0,\quad
+ I\text{ constant nonzero},\quad p_\psi=-(8a+2c).
+\]
+Here $R$ denotes cylindrical radius. Rank 673 at stage 9 is transported to guarded centers arbitrarily near the axis, using a moving center when $c=4a$. The rank computation at the axis alone is insufficient because of the guards. X79 and X81 also attack regularity by the linear strain space \eqref{eq:strainpde}. For example X81 v1--3 proves existence of the circular-axis family whose normalized flux is divisible by $(R-R_0)^2+z^2$ (ACCEPTED) and regularity in outline. The generic sector exclusions and finite shear fibres of X81 v9--11 (in outline overall) leave exceptional data. In the reflected class the exclusion of all but strict invariant shear still includes two-prime CLAIM steps (v14--15). The unrestricted shear calculations with memory reaching 1.28 TB did not finish. These results about the strain space at symmetric seeds do not classify fields far from symmetry.
+
+\lead{Finite-amplitude inference needs care.} X30 \file{result.md} and both entries in the round 3 referee give an exact doubled-mode obstruction on the formal $P5$ system about the unit circle, $\sigma_0=0$, reflection, real $\eta\nu\ne0$, particular $\beta$ through radial degree 3. At $|\eta|=1$ any nonzero first curvature and torsion pair in the cosine mode 2 fails at second order in amplitude, even with free second-order corrections and varying profiles. The result includes pure torsion. For every $\eta$ the pure-torsion modes 2--4 and the named mode-2 exceptional divisors $D_1,D_2,D_3,Z,E$ are excluded (ACCEPTED). The complementary generic nonzero-curvature problem in that lane is undecided. The upper-mode scans at $|\eta|=1$ for modes 3 and 4 are two-prime CLAIMs. This is a different question from solvability at a single point in parameter space or from finding a lower bound for the size of every nonsymmetric displacement.
+
+X24 \file{result.md} (\id{08c1c707}, \id{b43c8219}, round 3 in outline) proves analytic determination by degree five on a specific open patch in the regular pressure system. No solution is known to enter that patch. A free profile direction survives three generations at arbitrary high order, spoiling the direct vacuum two-generation argument. The M28/M45 single-torus calculation \id{4db99d57} imposes normal derivatives of two metric conditions and is relevant as a \emph{regional} linear test. M45's periodic system is accepted, its exceptional radius at frequency two numerical, and the scans and higher obstructions CLAIM. Neither a missing kernel on samples nor one successful linear resonance settles nonlinear continuation.
+
+X72 v5--6, \id{950a3d5f}, \id{de2cb6c8}, ACCEPTED, gives constant axial strength under the finite two-term condition on a punctured neighborhood and excludes $\J\cdot\B=0$ throughout a filling by regular pressure tori collapsing to a nonvanishing closed axis, even without QS in the latter result. X72 v3 \id{fff33442}, in outline, gives rotationality after rigid normalization on jointly analytic QS branches from $c\nabla\phi$ with the stated common neighborhood of a solid of revolution, moving boundary and regular boundary leaf. Smooth branches give symmetric parameter jets. A symmetry-breaking term flat in that parameter remains invisible.
+
+\subsection{What happened to the one-torus proposals}
+\lead{Actual pressure counterexamples to one-surface rigidity.}
+X148 \file{pressure.md}, \file{helical.md}, \file{pressure-inverse.md}, \file{pressure-collar.md}, \file{isolation.md}, \file{families.md}, v1--9,17 \id{d4dd018b}, ACCEPTED. For every sufficiently large positive integer $m$ there are separate smooth fields with a nondegenerate pressure maximum on the closed core, active pressure on every regular torus, full nesting, no continuous field symmetry and exactly one interior angular QS level after cutting down a collar. Preferred helicities are $(1,0)$ (QA) and $(1,2m)$ (QH). In both, $\iota\equiv m$ and all lines close. Phase frequencies are $m,-m$, respectively. Each admits arbitrarily high finite-dimensional smooth families through a fixed solution with moving boundary. There is no explicit threshold for $m$.
+
+The mechanism is instructive. In a disk of line labels $y$ take a periodic embedding $X(y,\tau)$, $V=X_\tau$, $h_b=|V|^2$, $t=m\tau$, $u=m^{-2/3}$. Let $\Pi$ be the fast time average, $S=\Pi((h_b-1)/(2u))$. Prescribe the action function $a(S)$ and set
+\[
+         \B=a(S)V/h_b,\qquad p_S=-a a_S/(1+2uS).
+\]
+Solenoidality and force become time-independence of a volume ratio and a corrected covector on the label disk. Period and pressure restrict the spacing, so boundary shape alone is not free. A radial variation of action creates a simple Robin crossing for a symmetry-breaking mode, $(-1,1)$ in QA and $(-3,1)$ in QH in line label and fast time. QH needs a different scale $\sqrt u$ for the stress pairing. The exact inverse and collar arguments are essential.
+
+In the actual angle coordinates $(\alpha,m\varphi_B)$ with $\alpha=\vartheta_B-m\varphi_B$, two independent frequencies coexist strictly inside the design leaf. For QA use $(1,1),(-1,1)$, for QH $(-2,2),(-3,1)$. In each pair the second coefficient has a simple zero at the design radius and the first stays nonzero. Control after division by the appropriate power of label radius makes isolation valid all the way to the core. Thus repeating the same action and crossing cannot solve Question 1. The formal all-order shear deformations (v10, ACCEPTED as formal, \id{7b714b57}) spend positive angular analyticity width and have no convergence theorem. X144's force-free constructions have $(1,2m)$ and $(4,5m)$, the latter for large odd $m$. For the latter a solenoidal approximation even has exact angular trace and force error flat on the torus and smaller than any power of the shear parameter throughout (\id{0abde6c6}, ACCEPTED within this scope). Exact force off that leaf remains open. X150 v3,11--13 \id{3a609811}, \id{7e159a37} (ACCEPTED) gives five second-order fits in disjoint intervals of the original family, and with adjusted profiles, for every finite $L$, filled solenoidal bent examples with force and a selected transverse trace through order $L$. The bend $\delta$ must close with $2/\delta$ integral, the helicity is $(1,2/\delta)$, and the allowed shear can depend on $L$. This illustrates why arbitrarily many fitted orders under changing data are insufficient. Questions 2.a and 2.b remain open with pressure.
+
+\lead{Restrictions that survived review.}
+\begin{itemize}
+\item X143 \file{germs.md}, v5 \id{c34a9df4}, ACCEPTED, proves a genuine analytic instance of Question 1. In magnetic time $\B(X)=X_t$ and $\det(X_{y_1},X_t,X_{y_2})=1$, take the unit circle $X_0=e_R$ and $X_1=(a_1,-a_2,a_2)$ in the rotating frame, $a_1+\ii a_2=e^{2\ii t}(y_1+\ii y_2)$, negative definite quadratic pressure. QS pressure leaves accumulating at the axis or at an interior regular level of the connected analytic branch force rotational symmetry, even allowing varying helicities, unrestricted higher analytic data and gauges. The stronger one-small-radius test has band and gauge conditions (v1--4). The first-jet hypothesis in the accumulation theorem fixes much more than the knot or transform.
+\item X145 \file{pressure.md}, v4--6 \id{a8cbc327}, ACCEPTED, uses $\D_S F\wedge\D_S G$ to exclude every regular torus of the specified Landreman and Issan branches, including rational slopes. For arbitrary-period families 1--3 take periods numbered $N\ge 1,2,3$ respectively, either sign, positive $\rho_0,\rho_a,\rho$, finite real $C_2$ and nonzero $D_\pm$ and Jacobian. For stretched branches take $0<\epsilon<1$, $|\tau_0|<1$ and $0<\sqrt\psi<(1-(1-\tau_0^2)\epsilon)/2$. For sheared branches take $\epsilon,S,\lambda>0$, real $\tau_1$, $0<k=\sqrt{2\psi}<1$, $\arcsin k<S$ on the stated branch through $\sigma=S,z=0$. These are family exclusions with explicit domains.
+\item X148 v11--16 (ACCEPTED) on the Enciso--Peñafiel-Tomás--Peralta-Salas construction \cite{ept} give both an exclusion and a warning. The corrected trial test uses a specified projection and extension in the exceptional sector. Other homogeneous corrections are open. At a fixed nonresonant longitudinal mode one can control \emph{any fixed finite block} of linear QA harmonics at an interior fraction for sufficiently small thickness. For a sufficiently thin fixed one-sheet reference, outside a countable exceptional set of slopes depending on it and the leaf, at irrational slope parameter $K>1$ the \emph{whole} linear trace leaves only axisymmetric variations and rigid motions. At fixed good source this forces symmetry for convergent amplitude branches and symmetric Taylor jets for smooth ones. No uniform result over source variation follows.
+\item X142 v1--5,8 (ACCEPTED, \id{a182afb1}, \id{2edd558b}, \id{fa467271}) extends the analytic-branch test from $\nabla\phi$ to two leaves tending in $C^1$ to strictly nested tori of revolution with circular sections, allowing current. The filled linear problem at frequency $n$ is $\Delta_{R,z} h+h_R/R-n^2h/R^2=0$, $Rh_R+n^2h=0$ on both curves. Noncircular pairs can have a common kernel at any chosen $n\ge2$, and on a subfamily the forced $2n$ obstruction kills the pure mode. Use the derivative corrections in the review. The assumptions on branch, limits and common domain cannot be dropped.
+\item X140 v9 and subsequent filling arguments \id{ff4c5d30}, ACCEPTED, upgrade vacuum rigidity to a shell and even interior accumulation of QS levels in the specified connected vacuum filling. They use harmonicity, return and continuation. They cannot be applied to a collar of pressure equilibrium just because $p$ happens to be constant there. Even $\curl\B=0$ on the collar does not supply the required vacuum extension. The R21 strategy's proposals for changing the foliation alone are excluded by the field test in \S\ref{sec:target}.
+\end{itemize}
+
+\section{Literature and the hypotheses that matter}\label{sec:lit}
+These are results as stated in the linked papers, including recent preprints. They have no project referee grade unless a separate repository result was identified above. I searched the literature and the web for regional exact QS, MHD rigidity, the Garren--Boozer conjecture, realizability and pressure counterexamples, and compared the relevant papers with \file{refs/}. I found no theorem settling the stated smooth problem.
+
+\lead{What the symmetries imply.} Rodríguez, Helander and Bhattacharjee \cite{rhb} give the symmetry-field and scalar formulations used for guiding centers. Keep the field-line qualification in \file{quasisymmetry_conditions.tex}, lines 176--239. Burby, Kallinikos and MacKay \cite{bkm} develop circle actions, flux functions and the QS Grad--Shafranov equation. In \file{quasisymmetry_mathematics.tex}, lines 650--680 and 830ff., the forward representation for a strong generator and the converse from straight strength contours have different assumptions. The latter uses density of irrational tori. Their generalized equation \cite{ggs} uses an averaged metric for nondegenerate equilibria and an action commuting with field and current (\file{generalized_grad_shafranov.tex}, lines 326 and 506ff.). That action need not preserve strength or be the angular generator. The admissibility criteria in \cite{adm}, local and global theorems (\file{admissible_quasisymmetries.tex}, lines 169--210), do not impose scalar-pressure force balance. The coordinate theorems \cite{bdm} supply the regular disk used in \S\ref{sec:bridge}, subject to the elliptic hypothesis.
+
+\lead{How much freedom remains.} Burby, Duignan, Klotz and Meiss \cite[Def.~1 and Thm.~2]{local} realize arbitrary positive analytic strength locally in Boozer coordinates with analytic admissible coefficients and positive determinant. Their equations give tangency of curl. They still need the radial force equation \eqref{eq:beta}, global periods, and an embedded core for this problem. In \cite{cdg} the construction near a rotational generator uses a small additional force and approximate symmetry (\file{quasisymmetry_small_force.tex}, lines 441--482). The weak examples of Sato \cite{sato} and the generalized force hierarchy of Rodríguez and Bhattacharjee \cite{rb} relax different constraints. They are good negative controls for tests of the exact equations. Approximate one-dimensional waveform laws motivated by periodic solitons \cite{kdv} are worth testing on surviving jets. There is no justification for imposing a polynomial waveform law on every exact pressure equilibrium in the hierarchy.
+
+\lead{Regional expansions.} The excess equations in Garren and Boozer \cite{gb}, especially near (33) of \file{garren-boozer.pdf}, motivate P3. Landreman and Sengupta \cite{ls} describe the higher-order construction and the residual strength variation (\file{near_axis_quasisymmetry.tex}). Jorge, Sengupta and Landreman \cite[\S4]{jsl} and the near-surface work \cite{spwb} address the freedom at a chosen radius, the latter in vacuum (\file{Exact_QS_surface.tex}). A vanishing Fourier coefficient at a positive radius can have a nonzero axial Taylor coefficient. Conversely, formal constancy through any specified finite order needs an obstruction argument or a convergence proof to decide existence.
+
+\lead{The most pertinent recent pressure obstruction.} Dai, Zhang and Wu \cite[Prop.~1 and Thms.~1,3]{dzw} assume a twice differentiable family on a common tube with the specified regular Boozer disk and profile dependence, a circular axisymmetric reference, QA, $w\ne0$ and particular $\beta$ on the pressure branch. In their variables Theorem 1 fixes $a=1,p_2=-1/7,I_2=1/3$, $I_4=p_4=s=j=l=0$, varies $c,t$ and uses (14) for three remaining constants. Nonrigid first-variation resonances at $|m|\ge2$ exist. The second variation at $2m$ rules out the corresponding tangent, also treating mixed tangents. Theorem 3 obtains this kind of obstruction simultaneously for all $m$ on one Zariski-open dense set in ten circular parameters, dense also on the indicated symmetric slice. This controls an axis displacement in a family. It does not cover exceptional parameters, arbitrary finite amplitudes, all ways of leaving a branch with vanishing first displacement, or homogeneous $\beta$. A productive use is to impose the doubled-frequency equations on candidate small-amplitude branches before looking for an exact extension.
+
+\lead{Counterexamples to Grad's conjecture test a different premise.}
+\begin{itemize}
+\item Landreman and Issan et al.\ \cite{land,iss1,iss2} construct exact nonsymmetric families, including ones without stellarator symmetry and with many field periods. See \file{analytic_3d_equilibrium.tex} for the original families, \file{equilibria_without_stellarator_symmetry.tex} for symmetry breaking and \file{equilibria_arbitrary_field_periods.tex} for the period construction. Apply X145 in the domains in \S\ref{sec:r21}. In Gómez-Serrano, Liehr and Taylor \cite{glt} the magnetic field itself vanishes on the core in the cyclic construction (\file{grad_conjecture_counterexamples.tex}, lines 548--572).
+\item De Lacy and Sato \cite[Thms.~1.2--1.3]{dls} give analytic equilibria with closed lines, transform two and trivial Euclidean symmetry at positive deformation. The X143 test applies to the specified initial jet. Enciso, Peñafiel-Tomás and Peralta-Salas \cite[Thm.~1.1]{ept} obtain smooth nonvanishing fields, nested regular pressure levels about a nondegenerate core of arbitrary knot type and straightened magnetic time flow $\omega(P)(\partial_\Theta+\kappa_{\rm e}\partial_\zeta)$ with prescribed positive slope $\kappa_{\rm e}$. Check marking before identifying this slope with $\iota$. Neither theorem prescribes the angular strength. Compare X148's fixed-source restrictions with its successful changed source.
+\item Peralta-Salas and Slobodeanu \cite[Thm.~1.1]{seif} give axisymmetric pressure equilibria realizing all coprime nonzero winding pairs on thin tori. They are useful controls for resonance and for any sign test which purports to exclude closed lines in general.
+\end{itemize}
+
+\section{What I would try next, in order}\label{sec:lanes}
+\lead{Decision rule.} If there are only two long investigations, I would fund the real periodic problem and the low-denominator angular problem. Add the pole and dimension attacks together for a sustained exact effort. Run the short mathematical checks first or alongside them. A cluster should try to separate mechanisms which predict different observable results. All resource figures below are proposed pilot budgets, except where an earlier measurement is identified. I submitted no jobs.
+
+\subsection{Short proofs to check before scaling}
+\lead{Question.} Which parts of the analytic proof remain valid for an actual smooth field? Which resonances remain? These are small independent checks with substantial downstream consequences.
+\begin{enumerate}[label=\alph*.]
+\item \test{Geometric check, independent from the equations, 3--5 hours, no cluster.} Reconstruct the disk in \S\ref{sec:bridge} with the precise signed flux and holonomy, using \cite{bdm} and the coframe. Check Appendix~\ref{sec:rank} on smooth nested tori allowed to have very poor section shape. First attack the transverse integration and finite-return proof. Try to violate the opposite-ray estimate when the phase period diverges. It uses no period derivative. Then check \eqref{eq:terminal} by independent Cartesian polar differentiation. Success puts actual full-profile elliptic cores, and many angular cores to the required order, under P3. Failure should identify a specific hidden jet or missing extension at the core. Test against a rotational equilibrium with a flat relabeling and against the X148 torus, which supplies no neighborhood of QS.
+\item \test{Binormal check, independent differential geometry, 3--5 hours, 1 GB.} Derive the two moment equations in \S\ref{sec:res} directly in a tubular chart, retaining the mixed metric shift and a variable parallel current. First check the sign of the $\lambda/2$ in the holonomy and $V\lambda=4E'$. The internal script \file{moments.py} checks only scalar algebra after the frame equations. Then derive \eqref{eq:shear} by another method. Check separately the nilpotent harmonic and quartic arguments in Appendices~\ref{sec:rank}--\ref{sec:bridge}. A proof removes genuinely nonsymmetric zero-phase-speed intervals and would cover the order-above-four primitive formally even without a regular polar disk. A failure of the common-period deduction or of the moments would instead leave a concrete construction problem for a family of closed binormal flows.
+\item \test{Jet audit, repository lane using M23, 3--6 hours, 2--4 GB.} Start from \file{engine_p.py}, adapting the beta source before elimination. Derive the two leading rows in \eqref{eq:det} and the two linear terms at the round zero-quadrupole point. Check the two forced harmonic corrections and the quartic pole of \S\ref{sec:quartic}. A second pass should check the example in \S\ref{sec:slope} and the short face identities independently. A pass gives the order-four axial test and direct controls for lifting, poles and rank. A failure could leave the eight-dimensional flow valid while changing the contact order. Separate those verdicts.
+\item \test{Smooth PDE check, independent, 4--8 hours, 1--2 GB.} Attack \S\ref{sec:uc} starting with a point where the transverse shear has an infinite-order zero, while $\gamma\ne0$. Recompute the trace on the lifted symbol, bound the right inverses, and check the localized div--curl and Carleman estimates. Also try a counterexample of the form $v$ supported on one side of a characteristic surface when $L$ is tangent. A pass would make the analytic axis theorem locally effective for smooth fields and would cross regular shells where $A\ne0$, even with a defect. Check especially the uniformity in $b$ of \eqref{eq:car}--\eqref{eq:bint}. A counterexample to the stronger shell statement would not affect the local estimate with $\gamma\ne0$.
+\end{enumerate}
+
+\subsection{A real, periodic obstruction from the shape equations}\label{sec:periodic}
+\lead{Question.} Can a \emph{closed} Frenet curve with varying curvature satisfy the ten pressure rows? Use both a new geometric derivation and a separate repository implementation of the filters. Budget one or two workstation days of mathematics, 4 GB for the pilot. This is my first long lane because it uses the signs and closure which a complex local obstruction discards.
+
+For fixed lower data on a real period form the level-5 rows as $M_5(l)c+f_5(l)$ with six active constants, and then use the seven-column level-6 system $M_6(l)c+f_6(l)$. At the second step insert the actual recovered lower constants. For either write
+\[
+    H=\langle M^\top M\rangle,\quad b_*=\langle M^\top f\rangle,\qquad
+    E_{\min}=\langle |f|^2\rangle-b_*^\top H^{-1}b_* .
+\]
+Averages are over arclength, with fixed positive row weights if desired. Full orbit rank gives $H>0$ even if a Wronskian at the symmetry point vanishes. Completion is equivalent to zero, by continuity and the least-squares identity. In a proof this projects away the free constants \emph{exactly}. In floating point solve by an orthogonal factorization and keep the singular values. Do not subtract two nearly equal numbers to detect a zero.
+
+Two concrete proof attempts follow.
+\begin{itemize}
+\item In the Frenet equations take the periodic dual vector to the last free coefficient. Its scalar integrating factor in X28 is proportional to $a^2\exp(2\nu\int\sigma\,\D l)$ in the conventions of \S\ref{sec:bridge}. It is periodic only if the tilt has zero mean. Distinguish the nonunit monodromy where the periodic scalar ODE is invertible. On the unit part combine the residual average with the pointwise constraints, and use $M_j^\top$ to annihilate the constants. First try the $P_q,T_q$-quadratic part of the pairing. The M23 and X31 controls demand true cancellation through low orders. A failure of the sign there is decisive against that proposed identity. A proof should either be valid for both monodromies or give the second case separately.
+\item On the rational flow of \S\ref{sec:contact}, put the unit tangent and two frame vectors into an orthogonal matrix $R_F$. Add $R_F'=R_F\Omega(k,\tau_f)$, $\Omega$ the skew Frenet matrix, with $R_F(L_0)=R_F(0)$ and $\int_0^{L_0} R_F e_1\,\D l=0$ for period $L_0$. Look for a scalar $U$ with
+\[
+                 D U+\sum_i a_i R_i+b\cdot R_F e_1
+                    \ \ge\ c_1\big((k'/k)^2+(\sigma')^2\big),
+ \qquad c_1>0 ,
+\]
+where $R_i$ are the necessary residuals, $a_i$ pointwise multipliers and $b$ constant. Integration forces the axis test. Search with low rational degrees and cleared positive denominators on a real chart, including the lifted linear upper constants. First check the reduced class $T_q=\text{constant}$, allowing $P_q$ to move. Test a candidate with exact real identities or certified real inequalities. A dual obstruction from a periodic orbit that fails spatial closure calls for the frame terms. A failed finite-degree search is inconclusive. By rotational averaging, a fixed vector $b$ alone buys nothing on a rotation-invariant local state space. To use closure seriously include the periodic position variable with $X'=R_F e_1$, or fix the frame against a distinguished point and include global constraints.
+\end{itemize}
+
+\test{Countercheck from vacuum.} M140 \file{REVIEW.md} v1--3 (ACCEPTED) finds both signs of the second curvature derivative at real stationary points of the finite tests $Z_3,Z_4$ of that lane. This blocks its weak pointwise sign test through four differentiations. It neither disproves a periodic integral nor tests pressure. In the pressure calculation I would first look for both signs on the analogous prolonged real locus before investing in an identity at a single extremum.
+
+\test{What would change my view.} A verified moving \emph{closed} level-6 solution ends this finite obstruction route and merits a level-7 test and a convergence investigation. A moving periodic intrinsic state with screw displacement only refutes a state-only sign identity. A coercive obstruction for all closed curves could settle the principal Euclidean branch even if $(R6_p)$ is false on nonclosing arcs. I expect failure of a single scalar pairing and would look for a sum using more than one row.
+
+\subsection{The independent construction attempt on closed lines}\label{sec:angular}
+\lead{Question.} Can an equilibrium with genuine angular QS use a nonzero $h$ to escape all full-profile tests? This deserves a separate investigation even if the pressure P3 route succeeds completely. Start independently with the Euclidean embedding equations, then compare against the repository. Budget a day on 2--4 GB before a numerical survey.
+
+\test{First target.} Work at constant $w=p_*/q$ in lowest terms, $q=1,2$ first. Set all derivatives of transform to zero. Add to the particular solution exactly the homogeneous modes of radial degree $j$ with poloidal index $m$ a nonzero multiple of $q$, $|m|\le j$ of matching parity. Their factors are $e^{\ii m(\theta-w\phi)}$. Fix the angular gauge once. A flux rotation of the phase can mix coefficients across orders. Start with the determinant and forced system in \S\ref{sec:forced}, preserving the nonzero modes in the radial equation one order before their terminal appearance. For $q=3,4$ the unforced lower flow survives to level 4. At the first resonance use the row at $u=0$ to recover a pure oscillator, then test its derivatives and every remaining row. A rational function $f$ on a lower orbit satisfying $(D^2+m^2\nu^2)f=0$ supplies an eigenfunction $D f+\ii m\nu f$. On an algebraic curve its logarithmic differential is $\ii m\nu\,\D l$ if nonzero. This imposes integral residues and at most simple poles on that differential, even with complex places. It does not by itself ensure global single-valuedness.
+
+\test{A falsifiable construction.} Linearize this augmented hierarchy at an actual axisymmetric closed-line pressure solution, for example \cite{seif} with the marking checked. Test a single helical homogeneous mode against both displacement polarizations and the free constant jets. If the undoubled equations have a kernel, impose the forced second harmonic including $\beta$ there, in the style of \cite{dzw} and X30. First reproduce the X30 benchmark in \S\ref{sec:r21} at $|\eta|=1$, mode two, $m\nu\notin\mathbb Z$ for $m=1,2,3$ in unit-circle units. Independent nonlinear tests should use all angular phases, including non-reflected mixtures. My expectation is that low-order kernels will be easier to find with the extra harmonics but that the doubling will be restrictive.
+
+\test{Actual realization.} In X148's disk formulation simultaneously require $Q\mu=Q\widetilde b=0$ in that lane's notation and a single angular Fourier line on \emph{each} circle of $S$. Keep the radial action and the time-independent disk covector free. In the rapid rotation limit, the first offending coefficient must vanish identically as a function of radius. For the known mode this would solve $(r\partial_r+3)H=0$ in QA or $(r\partial_r+15)H=0$ in QH, whose only regular solution is zero. Change the bulk mode or forcing before tuning the Robin endpoint. A useful first experiment is a forced radial system with two coupled angular sectors, asking whether the forbidden trace can vanish for all radii while the stress integral and a nonrigid amplitude survive. An injectivity theorem excludes that tangent family only. An actual kernel should be followed by a second-order compatibility calculation and, if it passes, a convergent inverse with simultaneous disk constraints. One-surface tuning, shear series and finite-band purity alone carry little weight after R21. An exact construction here would settle Question 1 negatively even with definite pressure Hessian and entirely regular pressure levels.
+
+
+
+\subsection{Fast-speed poles as the first exact algebraic target}\label{sec:poles}
+\lead{Pursue the parked X87 fast-pole proposal.}
+Use a repository lane with \file{fast_pole.py}, \file{other_poles.md}, X85 and X87's affine matrices, and the M23 recurrence for separate checks. Budget 4--8 hours for the first cut at 4 GB, then a filtered coefficient calculation on a larger node if necessary. Aim for a local unit over characteristic zero.
+
+Take $t=1/k$ and expand $x=-\sigma,L=t k'/(\nu k),z=(\tau_f-I_2)/\nu$. In this paragraph $J^2=-1$ refers to the sign of speed, $L(0)=J/(2\nu)$. First rederive the indicial rows for the speed resonances $1,2$ and spin resonances $2,3$, checking the signed denominators. Confirm the tilded Euler weights against the exact quartic in \S\ref{sec:quartic} through weight seven. Retain the free resonant jets. For example $K_0=b_{02}-2b_{20}-p_\psi(0)/2$, $X=x(0)$ and $L_1=[t]L$ already obey the proposed relation
+\[
+ (8-4X^2)K_0-12b_{11}X+12b_{20}-4L_1^2-18L_1X
+       +6p_\psi(0)-12X^2-1=0
+\]
+(X87 review 2 v5, this part CLAIM). It eliminates a linear combination without dividing by $X$ or $8-4X^2$.
+
+Use row differences after lower equations and their derivatives, keeping rational row multipliers. Try level 5 alone first, since its active constants enter late and the quartic fails there. Use elimination in a graded ring, checking that the grading respects derivatives. Add level 6 on the surviving strata. Prefer a direct nonzero scalar combination of leading rows to a global basis. Fit real-constant restrictions by adjoining the conjugate place with conjugate residues, without treating an individual pole as real. A unit removes this pole type only. A surviving branch demands a consistency test one resonance deeper, then a check for algebraic continuation and real periodic closure. Next attack divergent spin, then unbounded tilt with $\alpha=2$ and $0<\alpha<1$ first. Reprove the full valuation split, including all chart boundaries, before assembling an algebraic theorem. There is no reason that every curve must have a fast pole. Even a full algebraic theorem needs the argument of \S\ref{sec:dimension}.
+
+\subsection{A dimension theorem at compatible profiles}\label{sec:dimension}
+\lead{Modify the joint-level proposal, and pursue $(T_p)$.}
+Fix $\nu$ and \emph{all} constants first. On the eight-state chart of \S\ref{sec:contact} retain $Q,Q_3$ and the seven rows of levels 5 and 6, and differentiate along the flow. The derivative $DQ=0$ has already been built into the flow. Include the zeroth residuals. An invariant orbit closure on the guard lies in the common zero set. A useful test is to form the Jacobian of these equations in just the eight state variables. A moving germ has the velocity in its kernel. A component of dimension at least two forces rank at most six. Thus a full proof of rank at least seven at a dense point of \emph{every} moving component rules out transcendental closures. Rank eight there would also exclude curves. Rank deficiency alone can reflect multiplicities, and need not give an actual reduced component.
+
+\test{First test, repository, 4--8 hours, 2--4 GB.} Reconstruct the derivatives by recurrences in divided powers over a good prime, with exact automatic differentiation. At moving points of M23 and X31 through level 4, first recover the known orbit tangent, adding level 5 where applicable. Handle zero quadrupoles in their separate equations. Add the six and seven upper coordinates by affine equations, or eliminate each by a full stack of time derivatives and check constancy and the unused rows. Pointwise three plus four cannot replace orbit ranks six plus seven. A rational recovery minor valid on a subarc need not be nonzero at the symmetry point. For fixed profiles use rank-revealing minors to choose simultaneous leading terms for a smaller symbolic certificate.
+
+\test{Why generic constants can mislead.} On an eight-state space a thirteen-coordinate rational map may have empty generic fibre in the target. Even good behaviour over its image can simply describe incompatible lower orbits. Work on the incidence of the lower constraints and recovered constants, compute the image dimension first, and separate the locus with nonzero velocity. Study generic fibres on each image component, then exceptional fibres by the vanishing minors. To reach a uniform theorem I would try the position--velocity projection of X88 in the pressure variables. Over fixed $(k,\sigma,P_q,T_q)$ compactify the remaining jets, take highest-weight rows including differentiated constraints, and ask whether an entire line of admissible velocity directions can survive. A small number of directions restricts projected tangent planes. A component supported at infinity can corrupt an affine dimension count. Check saturation by its hyperplane separately. Use X83, X84 and M154 for the vacuum treatment of exceptional profiles.
+
+\test{A complementary geometric test.} At a divisor over $k=\infty$ of an invariant surface, examine the rational derivation in local coordinates $(t,z)$ with $t$ a uniformizer. If the order of $Dt/t$ is strictly below the orders of the residue-direction coefficients, rescaling gives $t\partial_t$ plus terms vanishing on the divisor. Try to lift the residue variables to invariant formal series by solving successively with the nonzero integer pivots of $t\partial_t$. With this hypothesis the curve calculation can be run over a field of residue parameters. A tie or a faster tangential derivative needs its own equations. It is unsafe to assume transversality. For example $Dk=yk,\ Dy=z,\ Dz=-y$ on $y^2+z^2=1$ has a positive periodic solution $k=\exp(-z)$ whose Zariski closure has dimension two. At the generic divisor $k=\infty$ the tangential motion remains of order one along with $Dk/k$. This model of the logical issue has no MHD interpretation.
+
+I expect a sharp dimension drop on an open set, with exceptional profiles the main cost. Finding a real two-dimensional invariant family satisfying all rows would disprove the proposed exclusion. A complex one would change the algebraic target. A low-rank sample only prioritizes the next symbolic analysis.
+
+\subsection{Smooth continuation and the slow-phase limit}\label{sec:slow}
+\lead{Two independent geometry problems, each 4--8 hours at first, no large computer.}
+A proof of the analytic pressure theorem would still leave the following high-value questions.
+\begin{enumerate}
+\item \test{Can a field depart smoothly from a rotation?} Start with the estimate in \S\ref{sec:shell}. It now covers the regular transition even at a closed-line plateau with a defect as long as $A$ stays nonzero, subject to independent review. At the core itself try to replace its Cauchy estimate by a strong unique continuation estimate for $U$ in \eqref{eq:normalized}. The model geometry has a nonzero $N_f$ component of $[\B,L]$, namely $-|\B|\gamma/\kappa$. Angular transport can thus reach the normal direction missing from the divergence equation. A first test is the constant-coefficient transverse oscillator with rotation speed $\nu_*$, logarithmic radial weights, and Fourier series along the closed core. Track losses where the derivative along $L$ is tangent to a level set of the weight. Compare with the independent full-profile estimate. A supported nonzero mode of the larger system would expose a missing condition to recover from the actual angles.
+
+Treat $A=0$ separately. On a rotational torus with purely poloidal field the binormal can be tangent everywhere. The transport estimate in \S\ref{sec:shell} then has no transverse weight. Test an exact torus of revolution and Fourier-decompose the degenerating system about it. The case $w=0$ is disjoint since $A,w$ cannot vanish together. A construction with a flat departure must meet all constraints including regular nesting at the join. Gluing generic force-free pieces or invoking ordinary analytic continuation across a smooth pressure cutoff would not establish this.
+\item \test{Does a small phase speed require a symmetric core?} Work with the smooth action proposed in Appendix~\ref{sec:rank}. It gives a disk even for the most degenerate flux label. The important Hessian is now that of the primitive for the action. For rank zero first independently derive \eqref{eq:shear} in a regular disk, and then \eqref{eq:q4} with an arbitrary semidefinite quartic. The calculation predicts formal symmetry when this quartic vanishes. For a nonzero quartic try to solve the resulting periodic equations with closure. A circle is a control, and the subtraction of the mean is essential. Search for a sign by integration against $y/k^2$ and against the periodic shear primitive $s_c$.
+
+For rank one, start with the new disk recurrence in \S\ref{sec:disk}, in a separate implementation independent of X28. The Grad--Shafranov solutions there give positive controls for both orientations of the kernel. Check the terminal coefficient \eqref{eq:cart} first. With $b\ne0$ test constant curvature using the level-5 method of X85, retaining the arbitrary disk coefficients of $H$. With $b=0$ check the integral conditions for the first two equations in $f_n/k$. Use the one-variable Morse lemma with parameter in the direction of nonzero Hessian, retaining the change in area density. The remaining potential has one variable. Test a quartic, any finite leading order, then a flat one. Separate whether the kernel of the Hessian is tangent to the strength levels or transverse to them. In the transverse case $\gamma$ can remain nonzero even at nilpotent return. Track the normal holonomy in the binormal calculation when $G$ has a linear term. Use X140 \file{degenerate.md} for comparison, keeping $\Lie_Y\alpha=\D p/F$, \eqref{eq:squeeze} and the nilpotent harmonic test from Appendix~\ref{sec:rank}. An exclusion would handle an actual residual case. A consistent noncircular axis at these orders should be tested in the full disk equations as a candidate beyond P3.
+
+\end{enumerate}
+
+\subsection{A limited crossing fallback}
+Retain $(AX_p)$ only if a new reduction saves a genuine parameter or a degree. Use M35, M47 and M134 in the repository, with 3--4 hours and 4 GB for a comparison on the already computed slices. Translate the four axial targets of \S\ref{sec:contact} to the Cartesian line engine and compare the ranks and degrees after the definite real guards. If the axial quantities force a triangular solve in the limits of known cheap tests, attempt a parameter-dependent rational certificate on that chart. If the same odd-sector obstruction survives, stop there. Success proves a reflected theorem with the stated hypotheses. A finite nonvanishing jet can only refute the particular bound or implication. It does not yield an equilibrium. I would not allocate another large dense stage-11 pressure run on the current formulation.
+
+\section{Cluster experiments with distinct predictions}\label{sec:experiments}
+\lead{First spend on real closure and off-reflection tests.} The estimates below are orders of magnitude for planning. Run small pilots, log memory and exact candidate counts before expanding. Do not run the large proposals as a prerequisite for a proof lane. The hypotheses being separated are
+\begin{enumerate}[label=\arabic*.]
+\item level 6 already rules out every moving real germ on the particular branch,
+\item moving germs remain but require nonclosing axes, complex data or special profiles,
+\item closed-line harmonics allow a moving axis which the particular equations exclude.
+\end{enumerate}
+They can coexist on different parameter sets. Record which equations are imposed for every output.
+
+\subsection{Paired real searches with and without spatial closure}\label{sec:realexp}
+\test{Implementation.} Independent geometry code on the axis, compared on jets with X87, without assuming reflection. Parameterize a period by $\phi=2\pi l/L_0$. Use Fourier coefficients of $\log k$ and $\sigma$, and solve the Riccati equation algebraically for $\tau_f$ at each point. Retain the distinction between $\nu$ and $\nu L_0/(2\pi)$. Impose the lower rows, using the Gram projection on the upper rows. Compare
+\begin{enumerate}[label=(\alph*)]
+\item no periodicity on a short arc, with motion normalized at its center and residual derivatives held out,
+\item periodic intrinsic coefficients with no frame constraint,
+\item full frame and position closure, both reflected and unrestricted,
+\item the same closed system with $g\nu=p_*/q$ fixed, $q=1,2,3,4$, zero shear, paired runs with the permitted homogeneous amplitudes free and zero.
+\end{enumerate}
+In (a) start with \eqref{eq:det} on several nonzero quadrupole charts, integrating both ways and retaining the other scalar rows. In (b)--(d) use 6, 12 and 24 harmonics as successive tests, initially at least eight times the maximum mode in collocation points. Increase the padding until coefficients and independent residuals stabilize. Recover the actual space curve by the Frenet ODE and check the end displacement and frame by independent integration. For a retained closed candidate test embedding, normal injectivity radius and the marking separately. For a physical helical classification compute the twist from the preferred longitude. A single-valued Frenet frame can have nonzero framing.
+
+\test{Avoid cheap false successes.} Stratify by nonzero motion, for example $\langle((\log k)')^2+(\sigma')^2\rangle^{1/2}$ in logarithmic bins, and by pressure gradient. Keep bounds on $k,\nu$, on the period and on the recovered constants, recording escapes as such. Report distance to the guard $P_q^2+T_q^2=0$ and the singular spectra of the Gram systems. Allow changes of chart and test the zero-quadrupole class in the original equations. Normalize the residuals once on a control, with both physical and scaled norms reported. A small relative number obtained by making a profile enormous is not a small absolute error.
+
+Use round controls, the M141 helix, the three M23 closed axes and X31's nonclosing fourth-order point. For X31 take the algebraic root in \file{swarm/X31/fourth_complete_theorem.md} to avoid rounding errors. Require the correct pass and first failure at each order before expanding. Recompute candidates with separate equations and a shifted dense grid, then with 80--150 decimal digit arithmetic and increasing truncation. Check discarded derivatives and a higher level before recommending proof work. These are proposed precisions, with no new numerical survey reported here.
+
+\test{Proposed budget and decisions.} Time 32 starts on one 16-core node at 2--4 GB per process, using serial linear algebra per start. If the controls work, allow roughly 2,000--10,000 core-hours for independent starts and parameter continuation, saving only summaries and promising states. If residuals collapse only as motion goes to zero, extract the first nonzero transverse direction and compute its doubled-harmonic obstruction. Success on arcs alone directs work toward pole exceptions and a periodic proof. Success only in (d) redirects resources to resonance. A stable closed state merits a posteriori bounds on the finite equations and, separately, an all-order construction. A plateau above a solver tolerance can identify a useful positive functional, never a proof of a lower bound.
+
+\subsection{Matched finite-field tests}
+\test{Choose discriminating primes.} Repeat inexpensive slices at primes with different splitting of $-1$ and $3$.
+\begin{center}
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+$p$&$-1$ square&$3$ square&Use\\
+\midrule
+19&no&no&reproduce an old slice\\
+23&no&yes&new real quadratic splitting\\
+29&yes&no&recover the quartic, seek varying $T_q$\\
+37&yes&yes&both controls and less early loss of rank\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use the M141 grid $(k_0,T_0,\nu,P_1,P_3,b_{20},b_{02},I_2,\mathrm{pp})$, retaining every rank of the affine solve for $(c_{30},c_{12},j_2,I_4,P_5)$. Validate modular products with integer accumulation bounds at the new primes. The previous fast arithmetic need not remain exact unchanged. For each survivor log residual rank by order, parallelism of $X^{[p]}$ to $X$, chart and orbit type. Lift overdetermined systems with row consistency checks through $p^4$, sorting regular lifts, certified incompatibility and unresolved singular points. Include X31, helical and quartic controls and a nonlifting old point at its original prime. Impose the full affine level-5 filter and then level 6 with all derivative rows available, explicitly distinguishing truncated solvability from a formal orbit. Use a second recurrence on representatives.
+
+\test{Scale.} R16 \file{JOBS.md} records six 32-core 128 GB allocations for C19, including restarts. The grid alone scales as $(p-1)^3p^6$. Relative to 19 a full 23 is nearly six times as large, a 29 around 48 times and a 37 over 400 times. First do the late referee's $p=29,k_0=2$ varying-$T_q$ slice (about $5.7\cdot10^8$ grid points in that proposal), then matched fixed $(k_0,\nu)$ slices at 23, 29, 37 with all other coordinates free. Choose roots of the quartic where applicable and matched points off it. Start with memory-tiled batches on 8--32 cores, 4 GB per process or less, resuming per tile. Cap the exploratory pass at a few hundred core-hours. Scale to all of 23 only if the control rates and the value of a \emph{complete reflected chart} justify several thousand further core-hours. I would skip full 29 and 37.
+
+\test{Spend a separate budget to break reflection.} An unrestricted state and profile scan wastes most evaluations. Instead fix portions of the lower compatible data, use $Q=0$ to remove one second derivative on the $P_q\ne0$ or $T_q\ne0$ chart, and form the first polynomials from $\{D^jQ_3\}$ and the affine upper stacks. Intersect with low-codimension slices through known solutions, varying odd data and the base point as well. Fit dimensions by computing finite fibres and how they change on deleting a slice. Start with two or three free odd coordinates, then free more. A generic point on the same reflected orbit at a shifted base point looks asymmetric. Test for that ambiguity by orbit invariants or explicit membership before counting new classes. A rank increase along a known family distinguishes pure translations from extra infinitesimal deformations only after accounting for the known tangent directions. For a pilot allow 50--200 small jobs of 1--4 cores, up to 8 GB and a wall hour each, terminating escalating bases early. In the characteristic-zero proof use exact combinations, representative fibres with proved specialization bounds or elimination over the parameters, never an extrapolation from primes.
+
+\test{Interpretation.} A reproducible component surviving lifts and both upper filters deserves rational reconstruction, a check of its real locus and the paired test of local and closed curves in \S\ref{sec:realexp}. Extra components that all fail at level 5 direct attention to a classification at lower order or an early obstruction. Only rank defects at Killing points call for a tangent-cone calculation. Repeatedly empty samples support an experimental preference at most. Extension fields, singular reductions, bad reduction, thin components and all missed charts remain possible.
+
+\subsection{Proof-oriented escalation}
+For \S\S\ref{sec:poles}--\ref{sec:dimension} first run a few fixed-profile, fixed-weight exact jobs, with depth increments and controls at each step. Retain just leading forms, pivots, branch guards, and a reproducible route back to the original equations. A possible escalation is 10--40 independent elimination jobs on 8--32 GB nodes for 1--3 hours apiece, separating branches before a full rational run. A second implementation should evaluate proposed rational identities over the original ring, with guard powers and syzygies recorded. A modular unit followed by coefficient reconstruction and verification can be decisive. A timeout or a unit verified only in finite characteristic cannot.
+
+\lead{What I would drop.} Do not repeat an isolated prime census solely to increase the number. Do not carry a complex rank deficiency into every real solve, or discard the entire complex stratum before specializing. Do not tune approximate QS surfaces as if they determined a bulk solution, import a weak or anisotropic witness, assume generic analytic regularity on all smooth shells, or restart the old dense crossing calculations without a smaller certificate. These projects have poor power to distinguish the stated alternatives.
+
+
+\clearpage\appendix
+\section{A proposed smooth continuation lemma}\label{sec:uc}
+\lead{New, for independent checking.}
+Let $v$ be a smooth solution of
+\begin{equation}\label{eq:strainpde}
+ \divg v=0,\qquad (Dv+Dv^\top)\B=0
+\end{equation}
+for \emph{any} smooth nonvanishing field $\B$ on a Euclidean open set. Along the field lines define curvature $\kappa$, normal $N_f$, binormal $L$ and torsion $\tau_f$ as above. Put
+\[
+ \gamma=\kappa(\tau_f+\langle\nabla_L T,N_f\rangle).
+\]
+On each connected component with $\kappa>0$, $\gamma\ne0$, a solution agreeing to infinite order with a Euclidean Killing field at one point equals it throughout. No transverse shear inequality is required.
+
+\lead{Consequence for the axis.} With the smooth version of the X82 hypotheses, the two constant functions of \eqref{eq:strain} on an arc would give a Killing generator on a neighborhood of the \emph{whole} closed core. In fact the arc gives zero strain there. X82's argument to every finite Taylor order uses only differentiations. In the first possible normal degree $m\ge1$ the transverse block is trace free, say $(U,V)$ in its first row. Saint-Venant compatibility with two tangent indices gives $U_x=U_y=U_x+2V_y=0$ in Frenet coordinates. This leaves $V=c(l)x^m$ and the mixed compatibility gives $m\nu_*c=0$. Thus $S$ vanishes to infinite order along the arc. In Cartesian coordinates
+$\partial_i\partial_j K_k=\partial_i S_{jk}+\partial_j S_{ik}-\partial_k S_{ij}$,
+so at any such point $K$ agrees to infinite order with its affine Killing jet. Subtract it in \eqref{eq:strainpde}. Equation \eqref{eq:nu} and curvature give the required open set around the core. This leaves both the constancy problem and continuation past possible zeros of $\gamma$ away from the core.
+
+\subsection{Proof of the proposed lemma}
+It suffices to show the locally uniform inequality
+\begin{equation}\label{eq:lap}
+ |\Delta D^2 v|\le C |j^3v|.
+\end{equation}
+Then $Y=j^2v$ satisfies $|\Delta Y|\le C'(|\nabla Y|+|Y|)$, with a scalar Laplacian acting componentwise. Apply Aronszajn's strong unique continuation theorem for systems \cite[Remark 3, p.~248]{aron} to the difference. The other components of $\Delta Y$ already have order at most three.
+
+Here is a derivation using X79 \file{type/two_step.md} (v2, ACCEPTED) and \file{type/round_ray.md}. The needed quantity is the trace of fourth derivatives. Work at any point in rectangular coordinates $(X,z)=(x,y,z)$ with $e_z=T$, $e_x=N_f$, $e_y=L$ at its center. Set $t=\B_\perp/B_z$, $v=(W,q)$, $E(W)=D_XW+D_XW^\top$. Write
+\[
+ t_1=P+zk,\quad P=MX,\quad k=(\kappa,0)^\top,\qquad
+ t_2=Q(X)+zNX+z^2 C .
+\]
+Here subscripts denote homogeneous Taylor degrees, and $M,N$ are local matrices unrelated to helicity. The transverse part of the derivative along $T$ of $\nabla_T T$ at this point is $2C+Mk$, so $\gamma=e_y\cdot(2C+(M+M^\top)k)$. With all unmarked differentiations on the right transverse, \eqref{eq:strainpde} becomes
+\[
+ W_z=-\nabla q-E(W)t,\qquad q_z=t^\top(D_XW)t,\qquad
+ \divg_X W+q_z=0 .
+\]
+
+First keep only degrees four through six of $v$, with all lower terms zero. At degree four the solution has $q_4=H(X)$, $W_4=U-z\nabla H$, $\Delta_X H=0$, $\divg_X U=0$. At degree five $q_5=H_1(X)$ and, writing $L_H=D_X^2 H$,
+\[
+ W_5=U_1-z(\nabla H_1+E(U)P)
+       +z^2(L_H P-E(U)k/2)+\tfrac23 z^3L_H k .
+\]
+Thus $\divg_X U_1=0$, $\Delta_X H_1=-\divg_X(E(U)P)$ and
+\begin{equation}\label{eq:first} k\cdot\Delta_X U=2M:L_H .\end{equation}
+At degree six eliminate the $z$ derivatives in the derivative of the divergence equation. The coefficients $R_j$ of $z^j$, $j=2,3$, must vanish in
+\[
+ -\Delta_X q_6-\divg_X(E(W_5)t_1+E(W_4)t_2)
+             +\partial_z(t_1^\top D_XW_4\,t_1),\qquad
+ \partial_z q_6=t_1^\top D_XW_4\,t_1 .
+\]
+These coefficients are independent of $q_6(X,0),U_1$ and of the harmonic part of $H_1$. Indeed $U_1$ enters at most linearly in $z$, and $H_1$ enters $R_2$ only via $2k\cdot\nabla\Delta_X H_1$.
+
+Put $\zeta=x+\ii y$, $e=(1,\ii)^\top$, $\lambda=e^\top M e$. A complex basis of the five directions in \eqref{eq:first} and their two needed coefficients is as follows. Include the conjugates of rows two and three.
+\[
+\begin{array}{ccll}
+ H&U&R_3&\Delta_X R_2\\ \hline
+ 0&e_y x^4 &0&-12\gamma\\
+ 0&e\zeta^4&0&0\\
+ \zeta^4&(f_y,-f_x)^\top&-16\kappa\lambda\zeta&96\lambda^2
+\end{array}
+\qquad
+ f=\frac{\lambda}{2\ii\kappa}\bar\zeta\zeta^4 .
+\]
+Here $e_y$ is taken in the transverse plane. For completeness $\Delta_X(\bar\zeta\zeta^4)=16\zeta^3$, giving the last particular solution. On the divergence-free stream functions of degree five, $\partial_y\Delta_X$ is onto quadratics, leaving the three indicated kernel vectors. The table follows by substitution in the displayed expression, with $R_2=-6\gamma x^2$ and $24\kappa\lambda\zeta^2$ in the first two rows. Only the vanishing of the last trace at $\lambda=0$ is needed. For conformal $M$ that column has $U=0$ and $R_2=(2N-3kk^\top):L_H$, harmonic. The short symbolic check \file{laplace.py} verifies the identities with free $M,N,C,\kappa$ (output \file{laplace.txt}, internal).
+
+\lead{Uniformity is the key point.} Restore the lower terms. Their contributions in each differentiated equation are bounded by $C_0|j^3v|$ on a small compact patch. The first two degrees can be put in the form above modulo errors of this size in coefficient norm. To see this, integrate the $z$ equations on homogeneous polynomials, project the divergence and harmonic constraints by fixed linear right inverses and then correct \eqref{eq:first} by a right inverse of $\kappa\partial_y\Delta_X$ on streams. Equivalently the block through degree five has constant rank for $\kappa\ne0$, since its homogeneous kernel has the five directions above, free divergence-free $U_1$ and free harmonic part of $H_1$. A bounded projection to the kernel suffices. For degree six use only the two stated coefficients, which eliminate all free higher terms identically. Hence $R_3,\Delta_X R_2$ of the projected jet are $O(|j^3v|)$.
+
+If $u$ is the coefficient of the last row, the $\zeta,\bar\zeta$ components of $R_3$ bound $|\lambda u|$ by $C_1|j^3v|$. Consequently the contribution $96\lambda^2u$ is bounded too and the real stream coefficient is bounded since $\gamma\ne0$. In $\Delta_{X,z}v_4$ the harmonic streams, $H$ and $z\nabla H$ drop out. The only remaining terms come from the real stream and from the particular stream proportional to $\lambda u$. This bounds the full quadratic $\Delta v_4$, proving \eqref{eq:lap} without dividing by $\lambda$. The argument uses real $\B$ and works when the shear vanishes to arbitrary order. A failed independent check of the coefficient elimination or uniform projection would invalidate this extension. X82's analytic result stands independently.
+
+
+\subsection{Continuing across a regular torus even with a current defect}\label{sec:shell}
+\lead{Stronger smooth proposal (CLAIM).} Suppose angular QS holds and $K$ already equals a rotation field $R$ on a shell. Then equality continues on the connected interval of regular tori with $A\ne0$ containing that shell. This would include rational plateaux with nonzero defect and transitions through $w=0$. For the interior of a zero interval use Appendix~\ref{sec:res} as well. The key is to remove one multiple of the angular generator before estimating derivatives. This does not settle a departure flat at the axis itself.
+
+\test{Avoid division by phase speed.} On the regular interval use the original $s$. Then
+\[
+ (\Lie_K g)(\B,\cdot)=\Lie_K\alpha=-h_s\,\D s,\qquad \B h_s=0 .
+\]
+Indeed $b$ is closed on leaves with $b(K)$ constant there. Commutation and $\Lie_\B\alpha=\D(p+F)$ give transport. Put $\mathcal H=p+F/2$. Take $v=K-R$, or any solenoidal $v$ with $(\Lie_v g)(\B,\cdot)=-h_v\,\D s$, $\B h_v=0$. No commutation of $v$ with $\B$ is needed.
+
+\test{A local Cauchy assertion.} At a point with $A\ne0$, $\kappa>0$ and $L$ transverse to the surface $s=\mathrm{const}$, suppose $v=0$ on one side. I claim that $v$ is a multiple of $K$ in a neighborhood. Set
+\[
+ f=\alpha(v)/A,\quad U=v-fK,\quad u=U\mathcal H,\quad
+ \xi=A\,\D f+(h_v-f h_s)\,\D s .
+\]
+Then $U\perp\B$, $\B f=u/A$ since $\B(\alpha(v))=v\mathcal H$, and
+\[
+ \xi(K)=-A\divg U,\qquad
+ (\Lie_U g)(\B,\cdot)=-\xi-(u/A)K^\flat,\qquad
+ \Lie_\B \xi=\D u-(u/A)(\D A+h_s\D s).
+\]
+The last identity uses both transport equations. Use $\B$ on components for the Cartesian directional derivative. Since $(\Lie_U g)(\B,\cdot)=(\B U)^\flat-(D\B)^\top U$ with the Euclidean identification, $\xi=-(\B U)^\flat+M U$ for a smooth matrix $M$. Thus with $Z_1=\B U$,
+\begin{align}
+ \divg U&=\ell_1 Z_1+\ell_0 U,&
+ \B^2 U&=-\nabla u+M_1 Z_1+M_0 U,\label{eq:normalized}\\
+ |\Delta u|&\le C(|j^1 U|+|j^1 Z_1|).&&\label{eq:ulap}
+\end{align}
+Here the rows and matrices are smooth fixed coefficients. For \eqref{eq:ulap} take divergence of the second equation. Its commutator with $\B^2$ has only the orders shown. The term $\B^2\divg U$ uses at most $\B^3 U$, controlled by differentiating the second equation and using $\B(\nabla u)=\nabla(\B u)-(D\B)^\top\nabla u$ and $u=U\mathcal H$.
+
+Put $z=L\cdot U$. Since $(\nabla\mathcal H)_{\B^\perp}=F\kappa N_f$,
+\[
+ U=(u/(F\kappa))N_f+zL,\qquad
+ |L(j^1 z)|\le C\bigl(|j^2u|+|j^1 U|+|j^1 Z_1|\bigr).
+\]
+Use the first equation of \eqref{eq:normalized} and its first derivatives. This is where transversality to $L$ will matter.
+
+\test{Weighted estimates.} Choose $r=\pm(s-s_0)$ with known zero side $r<0$, center the point at the origin and take
+$\varphi=-r+b r^2-\epsilon |x|^2$, $\epsilon>0$ fixed, $b$ sufficiently large, on a sufficiently small ball. Positive lower bounds for $|L\varphi|,|\nabla\varphi|$, an upper bound for $|\nabla\varphi|$ and lower bounds for $\Hess\varphi,\B^2\varphi$ can all be taken independent of $b$ by shrinking the ball. Also $\Hess\varphi(\nabla\varphi,\nabla\varphi)\ge c b$. Write $\|a\|_*=\|e^{t\varphi} a\|_2$ and $X_t(a)=\|D^2 a\|_*+t\|Da\|_*+t^2\|a\|_*$. For compact support in this ball, $t$ large depending on $b$, with constants independent of large $b$,
+\begin{align}
+ \sqrt{b/t}\,X_t(a)&\lesssim\|\Delta a\|_*,
+ &t\|a\|_*&\lesssim\|L a\|_* ,\label{eq:car}\\
+ \|\B a\|_*^2&\lesssim \|a\|_*\|\B^2 a\|_*+t\|a\|_*^2 .&&\label{eq:bint}
+\end{align}
+For transport along $L$ integrate the derivative of the weighted square. For the first estimate conjugate $\Delta$ by $e^{t\varphi}$. Its symmetric part is $P=\Delta+t^2|\nabla\varphi|^2$, its skew part $Q=-2t\nabla\varphi\cdot\nabla-t\Delta\varphi$. In the squared norm on a real test $a_*=e^{t\varphi}a$ the cross term by parts is
+\[
+ 4t\int\Hess\varphi(\nabla a_*,\nabla a_*)
+ +4t^3\int\Hess\varphi(\nabla\varphi,\nabla\varphi) a_*^2
+ -t\int(\Delta^2\varphi) a_*^2 .
+\]
+Absorb the negative part with $\|\nabla a_*\|^2\le C t^2\|a_*\|^2+\|Pa_*\|\|a_*\|$, keeping half of $\|Pa_*\|^2$ and a fixed multiple of $bt^3\|a_*\|^2$. Finally $\|D^2a_*\|_2=\|\Delta a_*\|_2$ gives the stated estimate after undoing the weight with $t\gg b$. For \eqref{eq:bint} use $D_t=\B-t\B\varphi$. By zero divergence,
+\[
+ \|D_t^* q\|_2^2=\|D_t q\|_2^2-2t\int(\B^2\varphi)|q|^2 .
+\]
+Take $q=D_t a_*$ in this identity and apply Cauchy--Schwarz to $\|q\|_2^2=\langle D_t^* q,a_*\rangle$. This avoids a loss of $t^2$ even though the weight varies along the magnetic lines.
+
+\test{Absorption.} Apply a common smooth cutoff equal to one on a smaller ball. Its derivative errors are $O(e^{-\delta t})$ up to fixed polynomial factors, since wherever the fields need not vanish in that annulus, $r\ge0$ and $\varphi\le-2\delta<0$. Below allow an additive $O(e^{-\delta t})$ at the level of norms, decreasing $\delta$ if necessary. Let $X=X_t(u),\,D_*=\|j^1 U\|_*,\,Y_*=\|j^1 Z_1\|_*$ after localization. The $L$ estimate and decomposition of $U$ give
+\[
+ D_*\lesssim t^{-1}(X+Y_*).
+\]
+Apply \eqref{eq:bint} to $j^1 U$. Commutation and \eqref{eq:normalized} bound $\|\B^2 j^1 U\|_*$ by $C(X+D_*+Y_*)$, and $\B j^1 U$ differs from $j^1 Z_1$ by controlled first derivatives of $U$. Therefore
+\[
+ Y_*^2\lesssim D_*(X+Y_*)+t D_*^2,\qquad
+ Y_*\lesssim t^{-1/2} X .
+\]
+The constants in these bounds are independent of large $b$. By \eqref{eq:ulap} and \eqref{eq:car}, $\sqrt{b/t}\,X\lesssim t^{-1/2}X$ plus the cutoff error. Choose $b$ large enough to absorb, then let $t$ increase. On a smaller neighborhood where $\varphi>-\delta/2$ this forces $U=0$, as claimed.
+
+\test{Why a patch suffices.} On a regular leaf choose a point with $\D_S F\ne0$ by angular variation. This holds on a whole $K$ circle. Since $\D_S F$ annihilates $K$ and $A\ne0$, the tangent direction perpendicular to $\B$ has nonzero derivative of $F$. Hence $\kappa>0$ and $L s\ne0$. At a first boundary of rotationality apply the assertion with $v=K-R$ all around the circle. Compactness gives an open neighborhood of whole $K$ circles on nearby leaves where $R=(1-f)K$. Divergence gives $K f=0$. Both circle generators have least period $2\pi$ there and the sign agrees by continuity. Thus $f=0$ there.
+
+On each such nearby leaf with $w\ne0$ every $\B$ line meets its chosen circle by straightness and transversality. Equality propagates on the line by time analyticity proved next. On an open interval with $w=0$, Appendix~\ref{sec:res} gives an azimuthal field and $K=A Y$ is a fixed rotation field. Equality on the patch identifies that rotation with $R$. All remaining zero leaves follow by continuity. This proves the proposed continuation by an interval argument. A failure of the zero-interval lemma would affect the corresponding part of this proof only.
+
+\subsection{Interior analyticity in magnetic time}\label{sec:time}
+This short argument is included to avoid a boundary regularity assumption when using Lagrangian analyticity (compare \cite{cvw}). For smooth equilibria the local flow $\Phi_t$ of $\B$ satisfies
+\[
+ \ddot\Phi_t=\nabla(p+F/2)\circ\Phi_t,\qquad
+ \det D\Phi_t=1,\qquad
+ \operatorname{skew}((D\Phi_t)^\top\partial_t D\Phi_t)
+           =\operatorname{skew}(D\B).
+\]
+The third identity follows by differentiating and using symmetry of the Hessian. Use only Taylor coefficients initially,
+$a_n=(\B\cdot\nabla)^{n-1}\B/n!$, $A_n=D a_n$, so that $D\Phi_t$ has series $I+\sum_{n\ge1}t^n A_n$. For $n\ge2$ the divergence and curl of $a_n$ are sums of products of two or three $A_j$ with positive indices adding to $n$ and uniformly bounded coefficients. In the skew equation the weights are $j/n$.
+
+Here is the local estimate with the radius loss specified. Fix a closed ball of radius $R_0\le1$ in the interior and $0<\alpha_0<1$. In the ordinary $C^{\alpha_0}$ norm on concentric balls,
+\[
+ \|Da\|_r\le C\big(\|\divg a\|_{r+\delta}+
+ \|\curl a\|_{r+\delta}+\delta^{-1}\|a\|_{r+\delta}\big)
+ \quad(0<\delta,\ r+\delta\le R_0).
+\]
+Indeed the unit-ball interior div--curl estimate follows from $\Delta a=\nabla\divg a-\curl\curl a$ by the interior divergence-form Schauder estimate. On each ball of radius $\delta$ first subtract the center value. Rescaling then gives a bound for the derivative seminorm with just the displayed loss, and a supremum bound using the same data with factors $\delta^{\alpha_0}$ on their Hölder seminorms. For pairs farther apart than $\delta/2$ the needed sharper supremum bound follows by using the subtracted value and only the data seminorms in the scaled estimate (constant source vectors disappear under divergence or curl). This gives $\|Da\|_\infty\lesssim \delta^{\alpha_0}([\divg a]_{\alpha_0}+[\curl a]_{\alpha_0})+\delta^{\alpha_0-1}[a]_{\alpha_0}$.
+
+Set $m_n=\sup_{r<R_0}(R_0-r)^{n-1}\|A_n\|_r$. Take $\delta=(R_0-r)/n$ and use $a_n=A_{n-1}\B/n$. Since $(1-1/n)^{-(n-2)}$ is bounded, the product estimate gives
+\[
+ m_n\le C\Big(m_{n-1}+\sum_{i+j=n}m_i m_j+
+                           \sum_{i+j+k=n}m_i m_j m_k\Big),\qquad n\ge2 .
+\]
+The majorant solving $m=m_1 t+C(tm+m^2+m^3)$ is analytic at zero. On a smaller ball the $a_n,A_n$ grow at most exponentially. Time derivatives of the trajectory of order $n$ are $n!a_n(\Phi_t)$ and their label derivatives are $n! A_n(\Phi_t)D\Phi_t$. Taylor's remainder now proves time analyticity for both $\Phi_t$ and $D\Phi_t$. Finally $K(\Phi_t x)=D\Phi_t(x)K(x)$ by commutation, and $R$ is affine. This gives the continuation used above, even for smooth pressure laws.
+
+\section{An obstruction on a resonant interval}\label{sec:res}
+\lead{New geometric proposal (CLAIM).} Suppose $M\iota=N$ on an open interval of regular tori in the question. Then on that interval
+\[
+                     \B=c\,\nabla\phi
+\]
+for a fixed line of azimuth and a nonzero constant $c$, and the tori are rotational. In particular even a force-free field with nonzero parallel current cannot fill this interval. The argument uses arclength and a commuting binormal variation of the closed lines. It is related to X140 \file{moment.md} and \file{periodic.md} in vacuum but allows variable parallel current at the start. An independent derivation is important here.
+
+\subsection{The geometry of closed lines}
+On this interval $G=0$, so $p$ is constant by X145 v2 and $\curl\B=\lambda\B$ with $\B\lambda=0$. The common-period property is particularly strong. We have $K=A Y$ and $\Lie_K\alpha=\D A$ because $\iota_\B\D\alpha=0$. Pull back and integrate for a full $K$ period. Since $K A=0$ this gives $\D A=0$. Thus the time-$2\pi |A|$ map of $Y$ is the identity throughout the interval, including its differential. We will use exactly that property. A single leaf of closed lines does not give it in the normal direction.
+
+Use
+\[
+ f=\log|\B|,\quad T=e^{-f}\B,\quad
+ \nabla_T T=\nabla f=kN,\quad L=T\times N,\qquad
+ V=kL,\quad W=N/k.
+\]
+Here $T f=0$, $\divg T=0$. The differential of $f$ transports along $T$, and its vanishing on one orbit would make that closed orbit straight. Thus $k>0$. Write $\tau$ for the Frenet torsion, a prime for $T$, and set
+\[
+       x=k'/k,\qquad y=\tau-\lambda/2,\qquad b=k^2,\qquad
+       E=x^2+y^2+b/4 .
+\]
+All are smooth on the interval. The key bracket identities are
+\begin{align}
+ [T,V]&=0, &
+ [T,W]&=-T+(2y/b)V,\label{eq:brackets}\\
+ [V,W]&=\lambda T+dV,& d&=-1+2(x'-2\tau y)/b.\label{eq:dbr}
+\end{align}
+Here is a derivation to make the signs checkable. Differentiating $Tf=0$ and using the Frenet equations gives the $N$ components of $\nabla_N T,\nabla_L T$ as $-x,-\tau$. The other transverse components are $\lambda-\tau,x$ from $\curl T\cdot T=\lambda$ and divergence. This gives \eqref{eq:brackets}. In particular
+\[
+ \nabla_V T=k'L-k\tau N,\qquad
+ \nabla_V N=k\tau T+(k''/k-\tau^2)L .
+\]
+The second formula follows by commuting $V,T$ derivatives of $T$. The same commutation for the Frenet frame gives
+\begin{equation}\label{eq:binormal}
+ V\log k=-2x\tau-\tau',\qquad
+ V\tau=(k''/k-\tau^2+b/2)' .
+\end{equation}
+For the first use the $N$ component of $\nabla_T\nabla_V T$. For the second differentiate $\tau=\langle\nabla_T N,L\rangle$ along $V$ and use the two frame derivatives. Next
+\[
+ Wk=\langle\nabla_T\nabla_W T+\nabla_{[W,T]}T,N\rangle
+     =k+(x^2-x'+3\tau^2-2\lambda\tau)/k .
+\]
+The $T$ component of $[V,W]$ is $\tau+(\lambda-\tau)$, the $N$ component zero by $W f=1,V f=0$, and the $L$ component $(k''/k-\tau^2)/k-Wk$. This proves \eqref{eq:dbr}.
+
+There is a useful zero integral already. Since $Y=e^{-f}T$,
+\[
+ [Y,W]=e^{-f}(2y/b)V,\qquad [Y,V]=0 .
+\]
+Integrate the derivative of the pullback of $W$ over a $Y$ period. Converting to arclength on the orbit yields
+\begin{equation}\label{eq:int}
+                          \oint y/b\,\D l=0 .
+\end{equation}
+It would be incorrect here to omit the current correction to $y$.
+
+\subsection{Two constants and closure}
+Jacobi in \eqref{eq:brackets}--\eqref{eq:dbr} gives $d'=V(2y/b)$. Substitution of \eqref{eq:binormal}, $b'=2xb$ and $\lambda'=0$ gives
+\[
+                   V\lambda=8xx'+8yy'+2xb=4E'.
+\]
+The left side is constant along the curve. Integrating shows $V\lambda=0$ and $E'=0$ everywhere. In $D=V+\lambda T$ the current drift drops out,
+\[
+ D\log k=-2xy-y',\qquad Dy=(x'+x^2-y^2+b/2)' .
+\]
+Since $[D,T]=0$, differentiating $E$ gives another total derivative,
+\[
+ DE=S',\qquad S=2(yx'-xy')-(4E-b/2)y .
+\]
+For example the terms left after $2(yx''-xy'')$ are $(-4E+b/2)y'+bxy$ using $E'=0$. Again $DE$ is constant along the curve, hence $S'=0$.
+
+On $r_*=x^2+y^2>0$ solve $E'=0$ and the definition of $S$ for the two derivatives,
+\[
+ x'=-b/4+H y,\qquad y'=-H x,\qquad
+ H=(S/2+2Ey)/r_* .
+\]
+Since $r_*'=-bx/2$, differentiation gives $H'=-2xH$. Thus $bH$ is constant. If this open set on a given curve is nonempty, the constant is the same all the way around. Indeed at an endpoint of an interval of positivity $H=c_*/b$ has bounded limit and $x'\to-b/4\ne0$. The zero is isolated and the adjoining constants agree by $y''=-H x'$ there. The continuation cannot accumulate at a further zero because $x'$ would again be nonzero there. Consequently integrating the equation for $x'$ gives
+\[
+                 0=-\tfrac14\oint b\,\D l + c_*\oint (y/b)\,\D l<0
+\]
+by \eqref{eq:int}. This rules out the open set.
+
+Thus $x=y=0$ everywhere. Each curve has constant curvature and constant torsion $\lambda/2$. A closed such curve is a circle, so $\tau=\lambda=0$. For a direct finish, the formulas above give $\nabla_T L=\nabla_V L=\nabla_W L=0$, the last by $\nabla_W T=0$ and $\nabla_W(kN)=kN$. Thus $L$ is fixed. The centers $X+N/k$ of the circles through position $X$ project to a single point perpendicular to $L$ (differentiate in the three frame directions). Finally $e^f/k$ is constant since $Tk=Vk=0$ and $Wk=k$. This proves the asserted azimuthal form. Each torus is a union of complete circular orbits. Alternatively once $\lambda=0$, C7 \id{edee85c6} and closure give the same conclusion.
+
+\lead{Limits of the result.} On a connected analytic nonconstant-pressure equilibrium there cannot be a constant-pressure open set in the first place. The argument matters for smooth pressure plateaux. It rules out one way of hiding a nonsymmetric field in a flat part of the pressure law. It needs the proposed argument of \S\ref{sec:shell} to propagate symmetry across a boundary zero of $w$. It does not establish the same statement at a single resonance, or treat a force-free interval with $G\not\equiv0$.
+
+\section{A smooth angular action even at a degenerate axis}\label{sec:rank}
+\lead{Proposed reduction in the actual smooth problem (CLAIM).}
+I get a smooth extension of the primitive angular generator $K$, $|M|=1$, and nowhere-zero core curvature \emph{without} assuming a Morse label, a nonzero pressure derivative at the core or any bound on phase periods. If even a sequence of shrinking tori has bounded times to go once around the angular phase under $Y=\B/F$, a smooth label with definite normal Hessian follows. In the remaining slow case there is still a smooth disk with a possibly degenerate Hamiltonian. The most sensitive points to audit are the use of a transverse ray and the passage to the least period.
+
+\subsection{A transverse integration}
+First $F=F_0$ on $\Gamma$. If $w\ne0$ sufficiently close to the axis use X72 v5 with the finite two-term condition. If zeros approach, $G=0$ on those tori gives $G=0$ on the core by continuity. Since the closed curve has a curved point $a$, force balance and $\D p=0$ on the axis give $\nabla F(a)=2F_0\kappa N_f\ne0$. The vector
+\[
+                Z_F=\B\times\nabla F
+\]
+is transverse to the axis there. On the punctured tube the undivided identity is
+\[
+                         A G+w Z_F s=0 .
+\]
+There are no tori close enough to the core with $A=0$. Otherwise $w\ne0$ there and $Z_F$ is tangent to each of these compact tori. Choose points on them tending to $a$. A fixed small positive time of the $Z_F$ flow moves $a$ off the axis, contradicting invariance and collapse of the tori. This also explains why $A=0$ farther out is a different problem.
+
+Take a primitive $\rho(s)$ with $\D\rho=(w/A)\,\D s$ on the punctured tube. There is no need to know its limit at zero in advance. It satisfies $\B\rho=0,\ Z_F\rho=-G$. In a small flow box near $a$ fix $t_0>0$ with the time-$t_0$ image of a smaller neighborhood wholly off the core. The whole flow segment stays inside the small tube. With $P_t$ the flow of $Z_F$, use
+\[
+           \rho(q)=\rho(P_{t_0}q)+\int_0^{t_0}G(P_t q)\,\D t .
+\]
+The right side is smooth. Equality holds on segments missing the core and hence at every off-axis point by density. The segments hitting the curve lie in a swept surface of empty interior. This extends $\rho$ smoothly at $a$, and transport by $\B$ does so around the axis. The extensions agree on overlaps. Its differential vanishes on the core. Indeed in a transverse disk the shrinking tori meet both rays of each line with the same value of $\rho$. A nonzero directional derivative is impossible. The proof permits $\rho$ to be constant on entire annuli.
+
+Consequently
+\[
+             V=Y+(\nabla\rho\times\B)/F
+\]
+is smooth. It equals $K/A$ off the core and $Y$ on it. In particular it preserves $F$, has zero divergence, and commutes with both $Y$ and $\B$. These properties extend by continuity. The argument solves a scalar transport equation off the axis before dividing by any radial gradient.
+
+\subsection{Winding and normalization}
+Choose a geometric longitude increasing along $V$ on the core and hence throughout a small tube. Its speed has positive bounds. The primitive $V$ orbits on nearby tori therefore have nonzero longitudinal winding $|M|$ and time period $2\pi|A|$. The first-return map on a small meridional section is smooth at the center by transversality. Its $|M|$th power is the identity by winding. The map preserves $F$ with nonzero differential at the center, and preserves orientation. Thus its finite-order derivative is the identity. Average a disk metric over the finite group on an invariant neighborhood, using the common domain of the finitely many iterates. Exponential coordinates for that metric make the return map the identity. It follows that $|M|=1$. Orient the generator so $M=1$ and $A>0$.
+
+The time to advance the longitude by $2\pi$ is now smooth in the starting point even on the core, by implicit differentiation. It equals $2\pi A$ off the core. This gives smooth $A$ and $K=A V$, a free action. Invariance of $\D F$ under the action transports its nonvanishing, hence $\kappa>0$ all around. The smooth closed form $\iota_K\iota_\B dV=A\,\D\rho$ has a smooth primitive $\Psi$, since its period on the core is zero. In particular the action and primitive used in X82 require no separate hypothesis of smooth extendibility in this Euclidean angular setting. Definiteness and the full-profile equation are separate.
+
+\subsection{The disk, its frequency and pressure}
+The free circle action has a smooth disk of orbits near the core, obtained for example with the section above. Put $\mu=F\,dV$, where $dV$ denotes Euclidean volume. Then $\iota_K\mu$ descends to a smooth area form $\omega$, and $Y$ descends to a vector field $U_d$ with
+\[
+                \iota_{U_d}\omega=-\D\Psi .
+\]
+It vanishes at the center. Each torus projects to a circle surrounding the center. Where $w\ne0$ the time $T_s$ of $Y$ for one turn of the primitive angular phase is the least period of this projected orbit, even if the waveform has a smaller period. Where $w=0$ set $T_s=\infty$. The phase speed is $|M\iota-N|$ times the constant Boozer longitudinal speed of $Y$ in absolute value near the core. That speed is bounded above and below, since it is the long-time average of geometric longitudinal speed. On each torus the two longitude lifts differ by a bounded function. No uniform bound on those differences is necessary.
+
+If $T_s$ is bounded along a shrinking sequence then $E=D U_d(0)$ is nonzero. Otherwise angular speed in any fixed smooth Cartesian disk chart tends uniformly to zero, by $|U_d(q)|/|q|\to0$. The same bound with finite supremum in general implies $T_s$ is bounded below. Pass to a limit $T_*>0$ on a subsequence. Expanding the time-$T_s$ maps along intersections of its circles with each ray gives $\exp(T_* E)=1$. A nonzero real trace-free $2$ by $2$ matrix with this property has positive determinant. Thus the normal Hessian of $\Psi$ is definite. In particular it supplies a new smooth label of the same tori locally. Conversely a definite Hamiltonian Hessian gives a nonzero bounded angular speed near the center in a suitable linear chart. This is an alternative to attempting to control the shape of meridional sections in the original label.
+
+\test{Bounds at slow phase.} Even when $T_s\to\infty$ one has near the axis
+\begin{equation}\label{eq:squeeze}
+ |\D p|+|\D A|\le C|\D\Psi|,\qquad |\B\lambda|\le C|G|,
+ \qquad \lambda=\J\cdot\B/F .
+\end{equation}
+Indeed $\bar\lambda$, the circle average of $\lambda$ under $K$, is smooth. Where $w\ne0$, \eqref{eq:defect} gives
+\[
+             \bar\lambda=-A\,\mathcal P'/F-A',\qquad
+             \B\lambda=A\,\mathcal P'G/F^2 .
+\]
+The primes are local $\Psi$ derivatives. On a short line through $a$ where $1/F$ is strictly monotone with derivative bounded away from zero, use the two opposite intersections with the \emph{same} small torus. The difference quotient of $\bar\lambda$ in $1/F$ is bounded uniformly. Hence so are $\mathcal P'$ and $A'$, since $A$ has a nonzero limit. At interior zero levels of $w$ the pressure is constant, $A$ is constant by the period argument of Appendix~\ref{sec:res}, and $\B\lambda=0$ by zero divergence of the current. Use continuity elsewhere. In particular a definite pressure Hessian already forces a definite $\Psi$ Hessian. An invertible derivative of $\nabla p$ in the two normal directions precludes any kernel of the corresponding Hessian of $\Psi$. A smooth scalar constant on each shrinking torus cannot have an indefinite Hessian at the center, by testing two rays with opposite signs.
+
+\test{A formal consequence at slow phase.} If $T_s\to\infty$ then $E$ is nilpotent by the same Hessian argument. I claim $\eta_c=\Lie_K\alpha$ is flat on the core. It is horizontal, annihilating $K,\B$, has zero circle average, and $\Lie_Y\eta_c=0$ by the calculation at the start of \S\ref{sec:shell}. Work in a smooth product trivialization with $K=\partial_\phi$. The coefficients of $Y$ are independent of $\phi$, its transverse part starts with $E q$, and $Y^\phi(0)=1/A_0$. In the first possible homogeneous degree of this horizontal one-form, $\Lie_Y$ on the $j$th circle harmonic is $\ii j/A_0$ plus the induced infinitesimal action of $E$ on polynomial covectors, which is nilpotent. The term differentiating $Y^\phi$ pairs with a zero component. Thus every nonzero circle harmonic vanishes, and the mean is zero. This proves the formal assertion. It leaves the possibility of a flat defect for smooth fields. This argument also works for a nonzero elliptic frequency in degrees whose poloidal weights have no corresponding nonzero integer resonance.
+
+The remaining possibilities for the Hamiltonian Hessian are rank one (a nilpotent shear, like the center of $x^2+y^4$) and rank zero. They concern $\Psi$ itself. Making an ordinary label flat by composition does not change this Hessian. Appendix~\ref{sec:bridge} treats the regular disk and proposes further uses of \eqref{eq:squeeze}.
+
+\section{Getting from an actual core to the pressure hierarchy}\label{sec:bridge}
+\lead{Proposed answer to the coverage check \id{00ab7b15} in the Euclidean case.}
+The following argument is for review. It uses a definite normal Hessian for \emph{some} smooth label $s$ of the same tori. A definite pressure Hessian suffices, using $p$ or $-p$. It also applies with $s=\pm\Psi$ under X82's elliptic hypotheses. It does not follow from nestedness alone.
+
+\subsection{Coordinates, helicity and the leading frequency}
+Use the near-axis Hamada theorem of Burby, Duignan and Meiss \cite[Thms.~2.2--2.3]{bdm} with volume $F\,dV$ and commuting pair $Y=\B/F$ and $-Z=(\B\times\nabla s)/F$. Indeed both preserve this volume, the second because $\J\cdot\nabla s=0$, and their Hamiltonian relation with this volume is the one for $s$. Equivalently $\iota_Y\iota_{-Z}(F\,dV)=\D s$ and commutation follows by exterior differentiation. This is their Boozer argument with a possibly different first integral. On a regular force-free leaf $\J\parallel\B$, so tangency still holds. The theorem gives smooth solid-torus coordinates with radial label, smooth polar Cartesian variables and angular coefficients of both fields constant on each torus. These are the angular coordinates of \S\ref{sec:target} up to marking and translations. Pass to normalized toroidal flux $\psi$ increasing outwards. This is a smooth regular reparametrization of the squared radius at zero because the axial field and disk density are nonzero. Choose compatible orientations and a preferred longitude by an integral twist.
+
+It follows that the primitive $K$ extends smoothly. If $M=0$ the core is pointwise fixed. The smooth radial function $\alpha(K)$ has zero differential there, so $\Lie_K\alpha=0$ there by Cartan's formula. The transverse isotropy rotates a plane complementary to the tangent, necessarily $\ker\alpha$ there. Invariance of $F$ kills its normal gradient and force balance would make the closed curve straight. If $M\ne0$ the core is transitive and $F$ constant there. A stabilizer of order $|M|>1$ again kills the transverse differential. Transport of $\D F$ by $K$ and $\nabla F=2F\kappa N_f$ now give $|M|=1$ and $\kappa>0$ everywhere. This is X76 v2--3's argument, with smooth extension supplied directly. For X82's given $K$ with pairing a profile nonzero on the axis, regular leaves close under $K$ since $F$ varies on them near the axis. In this coframe $K$ is a flux multiple of the primitive action. Equation \eqref{eq:defect} applied to the primitive action and averaged over it shows that the multiple is constant, since $\Lie_{fK}\alpha=f\Lie_K\alpha+\alpha(K)\D f$. Rescale accordingly.
+
+Take $M=1$, $\theta=\vartheta_B-N\varphi_B$, $\phi=\varphi_B$, $K=\partial_\phi$, $w=\iota-N$ in toroidal flux units. Denote the position by $X$, $D_b=\partial_\phi+w\partial_\theta$ and use $G_b$ for the helical covariant coefficient. Then
+\[
+ \alpha=I(\psi)\,\D\theta+G_b(\psi)\,\D\phi+\beta\,\D\psi,\qquad
+ \mathcal J=(G_b+wI)/F,\qquad \B=D_b X/\mathcal J .
+\]
+Smoothness gives $I(0)=0$. The residual radial coefficient $\beta$ is smooth in $(r\cos\theta,r\sin\theta,\phi)$ with $r^2=2\psi$. Indeed $I\,\D\theta$ is smooth and a smooth residual $a\,dx+b\,dy$ annihilating $-y\partial_x+x\partial_y$ has $a=x\beta,b=y\beta$ by division along each coordinate line. An angular translation $\phi\mapsto\phi+f(\psi)$ removes a flux-only mean of $\beta$ where $G_b\ne0$.
+
+Normalize the core strength to one. Then $g=G_b(0)>0$ is constant arclength speed. The helical strength is independent of $\phi$, and has nonzero linear term $\eta r\cos\theta$ after a phase shift because $\kappa>0$. Force balance reads
+\begin{equation}\label{eq:beta}
+ D_b\beta=G_{b,\psi}+w I_\psi+p_\psi\mathcal J .
+\end{equation}
+If $w(0)=0$, the degree-one equation would give $\partial_\phi\beta_1=-2g p_\psi(0)\eta\cos\theta$, impossible by periodicity when $p_\psi(0)\ne0$. Thus an elliptic \emph{pressure} core is transverse at leading order, including rational transform. A definite label alone allows $w(0)=0$ if $p_\psi(0)=0$. For a definite X82 primitive $\Psi$ transversality is automatic since $\D\Psi=w\,\D\psi$ up to a nonzero constant.
+
+\subsection{Which beta branch is forced?}
+On the full-profile branch $\Lie_K\alpha=0$ gives $\partial_\phi\beta=0$ identically. After removing the mean, \eqref{eq:beta} gives precisely X28's particular solution
+\[
+ \beta=\frac{p_\psi(G_b+wI)}{w}\,\partial_\theta^{-1}
+             (F^{-1}-\langle F^{-1}\rangle_\theta).
+\]
+The mean equation must also hold. In general the difference from this solution is a zero-mean function killed by $D_b$. In fact $\partial_\phi\beta=-w h$ with \eqref{eq:defect}'s conventions. This last term is a genuine additional unknown in an angular problem. If there is no rational interval reaching the core its axis Taylor series vanishes. For each nonzero Fourier mode the smooth radial coefficient is supported on a fixed level of $w$, and any coefficient nonflat at zero would force that level on a whole initial interval. At radial degree $j$ there are only finitely many poloidal modes, $|m|\le j$ of parity $j$, and the first homogeneous contribution obeys $m w(0)\in\mathbb Z$.
+
+Translation to X28 uses the four geometric equations
+\[
+ D_b X\cdot(X_r,X_\theta,X_\phi)=\mathcal J(r\beta,I,G_b),\qquad
+ X_r\cdot(X_\theta\times X_\phi)=r\mathcal J ,
+\]
+where the tuple on the left denotes three dot products. At first order the tangent component vanishes by the radial equation, the normal component follows from $\nabla|\B|=\kappa N_f$, and the determinant fixes the coefficient of $\sin\theta$ along $L$. With $(u,v)=(\cos\theta,\sin\theta)$ the coefficient of $r$ is
+\[
+ V_1=a u N_f+d(\sigma u+v)L,\qquad a=\eta/\kappa,\qquad d=1/a .
+\]
+Consequently $\Hess\psi(N_f,L)=-\sigma$, $\Hess\psi(L,L)=a^2$ and $\Hess\Psi(N_f,L)=-w(0)\sigma$ for the primitive generator. The first-order identity in arclength $l=g\phi$ is
+\[
+ \partial_l\sigma+\nu(1+\sigma^2+a^4)+2(\tau_f-I_2)a^2=0,\qquad
+ \nu=w(0)/g,\qquad I=I_2 r^2+\cdots .
+\]
+In particular $\nu_*=-\nu a^2$ in \eqref{eq:nu} with $F_0=1$. The local $\nu$ in the algebraic tests is a frequency per length. Integer resonance concerns $g\nu$. Choose length units making $\eta=1$. Thus an actual elliptic full-profile Euclidean tube has the requisite jets, including at rational transform. Only finite Taylor expansion is used. For smooth fields the functions on the core are analytic in arclength by \S\ref{sec:time}, since its speed is constant and the Hessian of a first integral at critical points transports by the inverse linearized flow. In particular analytic orbit tests make sense without assuming a convergent radial series.
+
+\lead{Scope on abstract flat tubes.} The volume theorem in \cite{bdm} is intrinsic. In the full-profile elliptic case with nonzero axial pairing and a curved arc, the moving $K$ transports $\D F$ and rules out curvature zeros. The preceding coframe argument gives a primitive periodic action. Any solid-torus longitude will do provided its shear of $\iota$ is also applied to $N$. The positive-curvature Frenet frame is periodic intrinsically. On the universal cover of an oriented flat tube a single circuit of a Euclidean development can change it by a fixed orientation-preserving Euclidean motion. All the dot products, determinants and Frenet-frame coefficients used above descend and the arclength identities hold on each developed arc. This is enough for the local hierarchy. Spatial closure as a curve in $\R^3$ is a stronger restriction and is used only when stated.
+
+One must keep the curvature assumption on a quotient. X82's final example takes $K=\partial_z$ on $\R^2\times S^1$, $\Psi=(d x^2+e y^2)/2$, $\B=(-e y,d x,b)$ and $p=-(d+e)\Psi$ with $d,e,b>0$ and $d\ne e$. Strength varies on every regular torus and the straight central line closes. This Killing example does not support division by $\kappa$. The curved argument alone would leave this scope of the general flat area question open.
+
+\subsection{A further test on closed lines}\label{sec:beta}
+\lead{Proposed formal rigidity even with homogeneous modes.} Suppose $\kappa,\sigma$ are constant around the core, $w(0)\ne0$, with the coordinates just obtained. The Riccati equation makes torsion constant. A closed circular helix must have zero torsion, so the axis is a circle. Use a rotating Frenet frame. The following first nonconstant Fourier coefficient test would give rotationality to every order, and hence actual rotationality for analytic physical fields, on the angular branch too.
+
+Assume the shape coefficients through degree $n-1$ and $\beta$ through $n-2$ are independent of $\phi$ in these coordinates, starting at $n=2$ (degree-zero $\beta$ is constant by \eqref{eq:beta}). X28's radial, longitudinal and Jacobian equations determine the degree-$n$ tangential, normal and binormal terms in that order up to $f(\phi)u^n L$ in the last one. Indeed the first two solve algebraically and the determinant gives $\partial_v$ of the binormal polynomial. A nonzero toroidal frequency in degree $m=n-1$ of $\beta$ must, by \eqref{eq:beta}, be proportional to $e^{\ii j\theta-\ii jw(0)\phi}$ on the angular circle for a single $j\ne0$, $|j|\le m$. In the terminal equation at degree $n+1$ that frequency requires
+\begin{equation}\label{eq:terminal}
+ n d\{(f'+2w(0)\sigma f)u^m-mw(0)f u^{m-1}v\}
+       +g\,\partial_\theta\beta_m^{\rm osc}=0 ,
+\end{equation}
+where $f'$ denotes $\partial_\phi$ and only the selected mode is retained. This is (H5) and its variation in X28 \file{higher_order_reduction.md}, with the extra term from $[\beta\mathcal J]_{n-1}$. To obtain it eliminate the degree-$n+1$ longitudinal coefficient by subtracting the angular derivative of the radial equation divided by $n+1$ from the angular equation at the matching orders. Only the pairs $(1,n),(n,1)$ can include $f$.
+
+For $m\ge2$ put $u=0$. A nonzero exponential cannot vanish there. For $m=1$, $j=\pm1$ and the $v$ to $u$ ratio in $\partial_\theta\beta_m^{\rm osc}$ is $\ii j$. Proportionality in \eqref{eq:terminal} would require $-1=\ii j(2\sigma-\ii j)$, impossible for real $\sigma$. Once this mode is zero the $v$ coefficient kills $f$, also for frequencies without a matching $\beta$ mode. This completes the induction. In Cartesian polar variables, matching the coefficients to all orders makes $K$ agree to infinite order with the circle rotation, and $[K,\B]=0$ gives the corresponding field jets. An analytic field is therefore rotational. For smooth angular QS a flat defect could still remain. On the full-profile branch \S\ref{sec:uc} addresses that loss.
+
+\test{Consequence to try to break.} If $w(0)$ has reduced denominator at least five, $\beta$ has no nonconstant toroidal term through degree four. This suffices for all ten compatibility rows through level six. Thus a real level-six curvature theorem plus the preceding test would cover analytic angular fields with definite pressure Hessian in this case, as well as irrational on-axis transform. For denominator at least four the analogous statement using only level five applies if curvature is already constant. No denominator restriction is needed when the defect is absent or flat at the core. The low denominators $1,2,3,4$ deserve a separate test when the axis data actually vary.
+
+
+
+\subsection{Zero phase speed at a definite core}\label{sec:zero}
+\lead{A second use of the binormal calculation (CLAIM).} Suppose there is a definite smooth label, with $w(0)=0$. Use the disk above and $A=G_b$. If $w$ is identically zero near the axis use \S\ref{sec:res}. Otherwise all the Taylor coefficients of $\beta$ are independent of $\phi$. Indeed for a fixed nonzero toroidal frequency any nonflat mode in the homogeneous solution requires a nonzero rational value of $w$ all the way to the axis. At $w=0$ the right side of \eqref{eq:beta} has zero toroidal frequency, which leads to the same conclusion. The following claim concerns $w(0)=w_\psi(0)=0$ first, then the remaining case of a simple zero.
+
+The ratio $a_p=p_\psi/w$ off the zero set has a smooth extension in $\psi$ at zero. Take the $\cos\theta$ coefficient of \eqref{eq:beta} averaged in $\phi$ and divide by $r$. The coefficient of $p_\psi$ is smooth in $\psi$ with nonzero limit $-2g\eta$, so in fact $p_\psi=w a_p$ as a smooth identity. Similarly the mean equation gives $A_\psi=wD_p$ with $D_p=-I_\psi-a_p\langle\mathcal J\rangle$ (mean over both angles). The following formulas through jets use
+\[
+ \lambda=\J\cdot\B/F,\qquad
+ \lambda=-D_p-a_p A/F\quad\text{to all Taylor orders on the core}.
+\]
+For this last statement compute the contravariant curl from $\D\alpha$. In the $(\partial_\theta,\partial_\phi)$ basis its $\partial_\phi$ coefficient times $\mathcal J$ is $I_\psi-\partial_\theta\beta$, and the other is $\partial_\phi\beta-A_\psi$. The mean-free part of $\partial_\theta\beta$ is $a_p(\mathcal J-\langle\mathcal J\rangle)$ to all orders. Indeed the averaged equation gives it on the open set $w\ne0$, which accumulates at zero. A smooth difference vanishing on that set has zero Taylor series. Thus the full-profile formula holds to that precision even when no quotient by $w$ is legitimate at the axis.
+
+With $w=O(\psi^2)$ we have $\nabla p=O(r^5)$, $G=O(r^5)$ by $\B=D_b X/\mathcal J$. Use the frame of \S\ref{sec:res} with $kN=\nabla_T T$, now equal to $\nabla f$ modulo $O(r^5)$. All the bracket identities and the evolution formulas \eqref{eq:binormal} hold with errors $O(r^4)$ or better. In fact $\divg T=-Tf=O(r^5)$, differentiating $Tf$ costs at most one order, and differentiating these errors along $T$ costs none. The Jacobi comparison gives $4E'=V\lambda+O(r^3)$ and $T\lambda=O(r^5)$ by the current formula. Thus $V\lambda$ is constant along the core, and $E'=0$ there by integration. On the core $DE=S'$ as before. Also
+\[
+                 4 S''=V^2\lambda\quad\text{on the core}.
+\]
+Indeed $[T,V]$ and its first derivatives vanish there. The right side is constant along the core by the same commutator and $T\lambda=O(r^5)$. Periodicity forces $S'=0$.
+
+For the zero integral \eqref{eq:int} we only need the transverse linear return. In the Frenet frame a normal variation $(a_1,b_1)$ satisfies $a_1'=-x a_1,\ b_1'=-2y a_1+x b_1$. Hence $k a_1$ is constant and $(b_1/k)'=-2(y/b)k a_1$. The return shear preserves a definite quadratic form and must vanish. The end of \S\ref{sec:res} now makes the axis a circle, with $y=0$. In particular the constant-coefficient Riccati equation at $\nu=0$ and periodicity make $\sigma$ constant, $I_2=0$. This argument uses a definite \emph{label}, even though the primitive for $K$ has zero Hessian.
+
+The induction in \S\ref{sec:beta} still works here. In (H5), before division by $\nu$, the only free oscillatory contribution at this stationary geometry is $n d f' u^{n-1}/(n+1)$, since $\beta$ has no such mode. This kills every nonzero frequency. Therefore the field agrees to all orders with a rotational field, which proves rotationality for analytic physical fields in this case. The conclusion for smooth fields at this degenerate primitive is only formal.
+
+\lead{A testable equation at simple zero.} Here is my proposed correction to that proof when $w_\psi(0)\ne0$. Write $\xi=Tf=O(r^3)$, and keep terms linear in normal distance in the Jacobi comparison. With $a_1^*=(N\xi)/k,\ b_1^*=(L\xi)/k$, the first bracket changes by $-b b_1^* W+a_1^* V$ and the second by $-a_1^* W-(b_1^*/b)V$ modulo $O(r^3)$. To see this use
+\[
+ kN=\nabla f-\xi T+\nabla p/F,\qquad
+ \nabla_T(kN)=-(\nabla T)^\top kN+\nabla\xi
+                 -(T\xi)T-\xi kN-2\xi\nabla p/F .
+\]
+The last identity follows by differentiating and using $Tp=0$. The $V$ coefficient of $[V,W]$ is still $d+O(r^2)$, since it uses the derivatives along $T$ of the first frame coefficients. Its $W$ coefficient is $O(r^2)$ by evaluation on $f$. The $V$ row of Jacobi becomes
+\[
+ d'=V(2y/b)-V(b_1^*/b)-W a_1^*+O(r^2),
+ \qquad 4E'=V\lambda+\Delta\xi+O(r^2).
+\]
+Indeed $b(V(b_1^*/b)+W a_1^*)$ is the normal trace up to that error. Again $T\lambda=O(r^3)$, $E'=0$ on the axis, and $4S''=V^2\lambda+V\Delta\xi$ there.
+
+Set $B_0=\eta=1$ and $Q$ equal to the homogeneous normal quadratic of $\psi$. In the $N,L$ coordinates $(a_1,b_1)$, $\xi_3=-(w_\psi(0)/A_0) k Q Q_{b_1}$ follows from $A G=-w(\B\times\nabla F)\psi$, where the cross product acts by differentiation. Since $V f=O(r^3)$, $V^2\lambda$ is a constant times $k^2 Q_{b_1 b_1}=1$ on the core. Taking the normal trace of the cubic gives
+\begin{equation}\label{eq:shear}
+ 4S''=-\frac{w_\psi(0)}{A_0}\bigl(M_*-\langle M_*\rangle_l\bigr),
+ \qquad M_*=(1+3\sigma^2)k^2+3/k^2 .
+\end{equation}
+The mean subtraction follows from periodicity. This explains why the direct vacuum sign test of X140 need not work. In vacuum there was no free $V^2\lambda$. Check \eqref{eq:shear} against independent Cartesian third jets before using it. It suggests a low-dimensional real periodic problem involving $E$ constant, $\sigma'=-2y/b$, \eqref{eq:shear} and spatial closure. No exclusion at simple zero is claimed.
+
+\subsection{Beyond a definite label when the Hamiltonian Hessian is zero}\label{sec:quartzero}
+\lead{Proposed extension (CLAIM).} With the action in Appendix~\ref{sec:rank} the same moment calculation should cover a much larger class. Normalize $|\B|_0=1$. Suppose the normal Hessian of $\Psi$ is zero. Its cubic vanishes by the two-ray sign argument, so $\Psi-\Psi_0$ starts in degree at least four. By \eqref{eq:squeeze} and $A G=-(\B\times\nabla F)\Psi$,
+\[
+ \nabla p,\ \nabla A,\ Tf,\ T\lambda=O(r^3)
+\]
+in normal distance $r$. Use $f=\log|\B|$ and Appendix~\ref{sec:res}'s frame. The normal linear return for the magnetic lines is the identity. Indeed $Y-K/A$ is $O(r^3)$ and $K$ is a free periodic action. Thus the return integral \eqref{eq:int} vanishes. In particular one can take a periodic $s_c$ with $s_c'=-2y/b$, using $b=k^2$. This notation is local to this subsection.
+
+In Frenet displacements $(a_1,b_1)$ the linearized transverse flow has the two conserved coordinates $u=k a_1,\ v=b_1/k-s_c u$. The quartic part of the primitive is therefore
+\[
+ Q_4^* = a_4 u^4+4b_4u^3v+6c_4 u^2v^2+4d_4 u v^3+e_4 v^4
+\]
+with constant coefficients, by $\B\Psi=0$. Allow the zero polynomial. In the first-order Jacobi calculation of \S\ref{sec:zero}, only the displayed error orders above were needed, and now $\xi_3=-(k/A_0)\partial_{b_1}Q_4^*$. Thus again $E'=0$ and $4S''=V^2\lambda+V\Delta\xi$ on the core, where here $V=kL$. The first summand is constant along the core since $T\lambda=O(r^3)$ and $[T,V]=O(r^2)$. Taking the trace and subtracting the mean gives
+\begin{equation}\label{eq:q4}
+ 4S''=-\frac{12}{A_0}(D_4^*-\langle D_4^*\rangle_l),\qquad
+ D_4^*=k^2(c_4-2d_4s_c+e_4s_c^2)+e_4/k^2 .
+\end{equation}
+Indeed $k^2\partial_{b_1}^2=\partial_v^2$ in the homogeneous part and $\partial_{a_1}=k(\partial_u-s_c\partial_v)$. Taking $Q_4^*=w_\psi(0)(u^2+v^2)^2/8$ gives \eqref{eq:shear} with $s_c=\sigma$. When $c_4=d_4=e_4=0$, $S'=0$ by periodicity. Appendix~\ref{sec:res} then gives $x=y=0$ and a circular core. This covers a primitive vanishing to order greater than four, including one flat there.
+
+\test{Why a circle suffices here even without polar flux coordinates.} In a smooth disk trivialization of $K=\partial_\phi$ use coordinates $(x_1,x_2)$ with $x_1=f-f_0$ and position $X(x_1,x_2,\phi)$. Now the circle is traversed at constant speed by $K$. Its Frenet frame rotates rigidly. Both $Y$ and $F$ have $\phi$-independent coefficients, the disk components of $Y$ start in degree three, and $Y^\phi=1/A_0+O(r^3)$ by $\alpha(Y)=1$ and \eqref{eq:squeeze}. The one-form $\alpha$ has $\phi$-independent jets by the nilpotence argument. Translate $\phi$ by a linear function of the disk variables to make both transverse displacements perpendicular to the axis at order one, using $\alpha$ at the center. Then at the center
+\[
+                  X_{1}=N_f/k+f_1(\phi)L,\qquad X_2=d L,\quad d\ne0,
+\]
+where subscripts denote disk derivatives. The Jacobian, independent of $\phi$ by $\divg K=0$, makes $d$ constant. Write $Y_X$ for $Y$ in physical components. The disk curl of its covector is
+\[
+ \partial_1(Y_X\cdot X_2)-\partial_2(Y_X\cdot X_1)
+         =\partial_1Y_X\cdot X_2-\partial_2Y_X\cdot X_1 .
+\]
+Its value at the center is $d f_1'/A_0$ since $L$ is fixed. The left side has constant coefficients in $\phi$, hence $f_1'=0$.
+
+Inductively at a first varying degree $n\ge2$ in the rotating frame, the two pairings $Y_X\cdot X_i=\alpha_i/F$ at degree $n-1$ kill the varying tangential component. The degree-$n$ coefficient of $|Y_X|^2=1/F$ kills the varying normal component, since the tangential component of the rotating derivative of $N_f$ is nonzero and $L$ is fixed. The Jacobian at degree $n-1$ kills the $x_2$ derivative of the remaining binormal part. Its only possibility is $f_n(\phi)x_1^n L$. The varying term of the displayed disk curl in degree $n-1$ is $n d f_n' x_1^{n-1}/A_0$. In particular $\partial_2Y_X$ at the center is zero. This kills the last variation by periodicity. Thus the same formal rotationality follows, yielding actual rotationality for analytic fields. For smooth fields the zero Hamiltonian Hessian makes $\gamma=0$ at the core, so the estimate of Appendix~\ref{sec:uc} does not give this last step.
+
+\subsection{An alternative hierarchy with strength as a coordinate}\label{sec:disk}
+\lead{Conceptual alternative for P3 and for singular axes (CLAIM).}
+There is a direct reduction which avoids polar coordinates. It retains an algebraic terminal solve at a rank-one Hessian if its binormal entry is nonzero. It may be the simplest independent check of both the regular and singular equations.
+
+Normalize $|\B|_0=1$, $K=g\partial_l$ with $g=A_0$ and period $2\pi g$ for $l$. The core has unit speed in $l$. Take
+\[
+ x=|\B|-1,\qquad F\,dV=\D x\wedge\D y\wedge\D l,\qquad
+ H=\Psi/g,\quad a=A/g .
+\]
+Here $x$ is a smooth disk coordinate since the core has positive curvature, and $y$ exists by integration of the positive quotient density, with both coordinates zero at the center. Write $\alpha=a\,\D l+\beta_d$, where $\beta_d$ is a disk covector. Use a bar for circle average. Then
+\begin{align*}
+ Y&=q\partial_l+U,\qquad U=-H_y\partial_x+H_x\partial_y,\qquad
+              q=(1-\bar\beta_d(U))/a,\\
+ \bar\beta_d&=\Lambda(-y\,\D x+x\,\D y),\qquad
+ c=(2+x\partial_x+y\partial_y)\Lambda,\\
+ c\,\D H+q\,\D a&=-\D p/F .
+\end{align*}
+Indeed $Y$ commutes with $K$ and the first formula follows by contraction of the volume and $\alpha(Y)=1$. Translate $l$ by a function of $(x,y)$ to kill the radial component of $\bar\beta_d$ by integrating $\bar\beta_d/a$ along disk rays. Smooth division gives the stated form. The last equation is $\iota_Y\D\bar\alpha=\D p/F$. In particular on a profile branch $p=p(H),a=a(H)$ it gives $c=-p_H/F-q a_H$. Since $\bar\beta_d(U)=\Lambda(x H_x+y H_y)$ this recovers $\Lambda$ recursively by division by the degree plus two. Even a rank-one normal Hessian makes $p,a$ smooth functions of $H$ locally. On a ray pair in a nondegenerate direction, $H-H_0$ is a signed square in a one-dimensional smooth coordinate. The derivative on each punctured half-ray is nonzero. Since every small torus meets it, $H$ is a strictly monotone function of the label there. Equal values on opposite branches make $a,p$ smooth even functions in the square-root coordinate. This reasoning requires no division by a profile at a flat primitive.
+
+The equations for $\bar\beta_d$ are exact also in the presence of an angular defect. Where $\D H\ne0$ the zero-mean part of $\beta_d$ annihilates $U$, so is $b_h\,\D H$. Subtracting the averaged force equation gives $Yb_h=0$. The quotient $b_h$ need not be regular at a singularity. Work with the actual smooth covector. The slow case in Appendix~\ref{sec:rank} has $\beta_d=\bar\beta_d$ to all orders.
+
+For the recurrence take this last equality through the orders used. Choose a shear $y\mapsto y+\mathrm{const}\,x$ so $H_2=(h x^2+b y^2)/2$ is diagonal. If $b=0$ the mixed term is already zero by semidefiniteness. The exact immersion equations, with $W=q X_l+U X$, are
+\[
+ W\cdot(X_x,X_y)=\beta_d/F,\quad |W|^2=1/F,\qquad
+             \det(X_x,X_y,X_l)=1/F .
+\]
+The first expression denotes the two covector components. It recovers the longitudinal pairing with the second equation since $q\ne0$ nearby. With $k=\kappa$ the linear displacement and first Riccati equation are
+\[
+ X_{[1]}=N_f x/k+ k L(\sigma_d x+y),\qquad
+ \sigma_d'+h+b(\sigma_d^2+k^{-4})+2(\tau_f-c(0)/2)/k^2=0 .
+\]
+In fact $X_x,X_y$ are normal at the center in the chosen gauge. Strength fixes the $N_f$ coefficients and the determinant fixes the $y$ coefficient of $L$. Take the disk curl of the first pair at the center. The moving frame gives $2\tau_f+k^2\sigma_d'$, the derivative of $U$ gives $h k^2+b(k^2\sigma_d^2+k^{-2})$, and their sum is $c(0)$.
+
+At degree $n\ge2$ use the radial combination of the first pair to fix the tangential displacement, the norm equation to fix the normal displacement (coefficient $-2k$), then the determinant in degree $n-1$ to fix the $y$ derivative of the binormal displacement. This leaves $f_n(l)x^n L$. The obstruction to integrating the next tangential term is the coefficient of degree $n-1$ in
+\[
+ \partial_x W\cdot X_y-\partial_y W\cdot X_x-\D(\beta_d/F)_{xy}.
+\]
+Here $\D(\beta_d/F)_{xy}$ means the disk curl. The next tangential derivative drops out. In this obstruction the contribution of $f_n$ is
+\begin{equation}\label{eq:cart}
+ n k\left[\left(f_n'+(2 b\sigma_d-k'/k) f_n\right)x^{n-1}
+               -(n-1)b f_n x^{n-2}y\right].
+\end{equation}
+To check, the degree-$n$ change in $W$ is
+$(f_n' x^n-n b f_n x^{n-1}y)L-\tau_f f_n x^n N_f$.
+Pair its derivatives with $X_{[1]}$ and include the term from $\partial_y W$ paired with the change in $X_x$. Its binormal coefficient at the center is $k'-b k\sigma_d$. These give \eqref{eq:cart}. A zero curl of the homogeneous disk pair is sufficient for its primitive by radial integration. Thus $b\ne0$ gives the same number of terminal identities as X28, without requiring $h\ne0$ or a definite Hamiltonian. At $b=0$ one instead has $n-1$ constraints and a scalar derivative of $f_n/k$, with a period condition and one constant.
+
+\test{First independent test.} Compare the regular case $h=b=\nu$ with X28 through degree three after the disk and gauge changes. Compare the singular case $h=0,b\ne0$ against degenerate rotational examples. Here are two explicit analytic Grad--Shafranov controls with the same pressure law. In cylindrical coordinates near $(R,z)=(1,0)$ set $t=R^2$ and use either
+\begin{align*}
+ \Psi_{\rm v}&=(t-1)^4+(t/2-24t(t-1)^2)z^2
+                    +(48t^2-32t)z^4-64tz^6/5,\\
+ \Psi_{\rm r}&=(t-1)^2/8+
+ \tfrac32\left[(t^2/2+t)\log t-5t^2/4+t+1/4\right]
+       -3(t\log t-t+1)z^2+z^4 .
+\end{align*}
+Both give $\Delta^*\Psi=4t\Psi_{tt}+\Psi_{zz}=t$. Put $K=\partial_\phi$, $\B=(K\times\nabla\Psi+K)/R^2$, $p=p_0-\Psi$. Thus $\divg\B=0$, $\J=K$ and $\J\times\B=\nabla p$. The first primitive is $(t-1)^4+z^2 c_*$ with $c_*(1,0)>0$ and the second $z^4+(t-1)^2\tilde c$ with $\tilde c(1,0)>0$. The smooth coordinate change multiplying the squared variable by the positive square root of its coefficient proves local nesting and regularity off the core. The field is nonzero, and its strength varies already between the two $z=0$ intersections since $F_R=-2$ at the core. Rotation preserves the coframe and is a primitive longitude, so strength has angular QA. The two normal Hessians in $(R,z)$ are respectively $\operatorname{diag}(0,1)$ and $\operatorname{diag}(1,0)$. Since $L$ is vertical, these realize $h=0,b\ne0$ and $b=0,h\ne0$ respectively. Neither rank-one chart can be discarded. See \file{disk.py} for internal checks of both solutions and of \eqref{eq:cart} at degrees 2--9.
+
+The target is constancy of the axial data followed by Killing propagation. If $k,\sigma_d$ are constant on the closed core, the Riccati equation gives constant torsion and hence a circle. For slow phase all sources are invariant to every order. The recurrence now forces all the shape coefficients constant by induction, using periodicity to kill a constant forcing of $f_n'$ when $b=0$. In this case formal rotationality would again suffice for analytic fields.
+
+\section{A candidate single-point test and flow with pressure}\label{sec:contact}
+\lead{New, for review.} There appears to be a short affirmative answer of order four to X82's question \id{f169f79b}, under the branch hypotheses established or proposed above. It also gives a way of setting up $(T_p)$ which works on either coordinate axis of the real quadrupole plane. The calculation uses just the first two levels with scalar residuals and ports the idea of X80 v5 \id{065f135c}. It assumes no reflection.
+
+Use $\eta=B_0=1$, $k=\kappa>0$, $D=\partial_l$, constant $\nu\ne0$ and write $P,T$ for $P_q,T_q$ only in this section. The base equations and a useful pair of residuals are
+\begin{align}
+ Dk&=k(P+\nu\sigma),&
+ D\sigma&=-\nu(1+\sigma^2-k^{-4})-2Tk^{-2},\label{eq:base}\\
+ Q&=Q_2,& H&=C_{32}-\frac{k^2}{8\nu}D^2 Q_2 .\label{eq:combo}
+\end{align}
+For reproducibility, take X87's normalization. In each degree $n$ solve the $r\partial_r$, longitudinal and Jacobian equations as in \S\ref{sec:beta}, and put back the free binormal coefficient $f_n u^n$. Let $E_1,E_2$ be the residuals of the first and second dot products, the first multiplied by $r$, in arclength units ($G_b/g$ for the longitudinal pairing). Homogenize the degree-$n+1$ polynomials in $u,v$ and take
+\[
+ \frac{[E_2-\partial_\theta E_1/(n+1)]_{n+1}}{u^2+v^2}
+     =\sum_{j=0}^{n-1}c_j u^{n-1-j}v^j .
+\]
+Set $c_1=0$ to get $f_n$. Evaluate $Q_n=(n-1)\nu c_0$ and $C_{nj}=c_j$ for $j\ge2$, differentiating the solved $f_n$. Radial flux means have already been removed using \eqref{eq:beta}.
+
+\test{Two polynomial identities.} With profiles free, $Q$ has order two in $P,T$ with top row $(8P/3,8T/3)$. Both $DQ,H$ are affine at order three with coefficient matrix on $(D^3 P,D^3 T)$
+\begin{equation}\label{eq:det}
+ \begin{pmatrix}
+   8P/3&8T/3\\
+   T-k^2\sigma P/3&-P-k^2\sigma T/3
+ \end{pmatrix},
+ \qquad \det=-\tfrac83(P^2+T^2).
+\end{equation}
+At $k=1,\sigma=0$ and zero jets of $P,T$, the linear term of $Q$ in $DP,DT$ is $2DP/3$, and the linear term of $H$ in $D^2P,D^2T$ is $-D^2T/4$. These identities have a small exact internal check in \file{contact.py}, output \file{contact.txt}. It uses X87 \file{boozer.py} directly, substituting $\tau_f=I_2+T-\nu k^{-2}$ and reducing by inverse relations. It checks the absence of higher orders as well. The cancellation of order four in \eqref{eq:combo} is essential.
+
+\test{Proposed proof.} Suppose $D k,D\sigma=O(l^4)$ at a point placed at zero, and the base equations and $Q=C_{32}=0$ hold on the real analytic arc. Then $P-P(0),T-T(0)=O(l^4)$ by \eqref{eq:base}. If $P^2+T^2\ne0$ there, solve $DQ=H=0$ as an autonomous analytic flow on
+\[
+        (k,\sigma,P,T,DP,DT,D^2P,D^2T).
+\]
+All eight velocities vanish at the point. Uniqueness forces constancy.
+
+If $P=T=0$ there, then $\sigma(0)=0$, $k(0)=1$ by \eqref{eq:base} and reality. The constant terms of $Q,H$ at the stationary jet vanish since the actual jet through the required order equals it. After substituting $P,T$ from \eqref{eq:base}, write $u_*=k-1$. The top linear terms in $Q,H$ are respectively
+\[
+                \tfrac23 D^2u_*,\qquad \tfrac18 D^3\sigma ,
+\]
+with other linear terms through orders one and two, respectively. If the minimum order of $u_*,\sigma$ is finite $m\ge5$, the nonlinear remainder in an equation of order $d=3,4$ is $O(l^{2m-2d+1})$ because the top derivatives occur affinely. These orders exceed $m-2,m-3$ respectively. The first possible coefficients therefore force both degree-$m$ terms to vanish, a contradiction. This proves the proposed order-four test.
+
+With coverage, \eqref{eq:strain} makes this a test on the axial strain itself, and X82 finishes the analytic argument. The time lemma and local continuation would give the corresponding smooth conclusion near the axis. At a symmetric crossing the sufficient list from this proof is
+\[
+                \sigma'(0),\quad \kappa''(0),\quad
+                \sigma'''(0),\quad \kappa^{(4)}(0).
+\]
+All four must vanish for this argument. The first three suggested in R16 miss the last derivative at this order. No minimality is claimed. The proposed flat-tube extension in Appendix~\ref{sec:bridge} requires a curved arc. Constant torsion need not vanish in a flat quotient.
+
+\lead{What this buys.} In a reflected search one can stop as soon as the four axial targets are forced. In an unrestricted search, away from $P=T=0$ the rational flow has only $k,\nu,P^2+T^2$ as essential denominators. The latter is harmless on a real moving orbit after passing to a smaller arc unless both quadrupoles vanish identically, a class already handled. One still has to impose $Q=0$ once and $Q_3=0$ and its derivatives, and the higher rows for the corresponding levels. The eight variables are convenient for computations on charts. They do not replace these constraints or establish an invariant dimension bound.
+
+
+
+
+\subsection{Two forced harmonics and an angular contact test}\label{sec:forced}
+A nonflat homogeneous term at the axis requires exactly constant rational transform on an initial interval. Use $D_b/g=\partial_l+\nu\partial_\theta$ there. Through degree two the extra modes after mean gauge are
+\[
+ \beta_1^{\rm osc}=a u+b v,\qquad
+ \beta_2^{\rm osc}=c(u^2-v^2)+2d\,uv,\qquad
+ (a',b',c',d')=(-\nu b,\nu a,-2\nu d,2\nu c).
+\]
+Here $u,v$ denote angular cosine and sine. Keep a pair only when periodic on the actual axis. The same calculation as \eqref{eq:terminal}, now allowing \emph{moving} geometry, gives
+\[
+ \delta Q_2=\tfrac23(P a+\nu b),\qquad
+ \delta C_{32}\big|_{a=b=0}=-d/2 .
+\]
+For the first, $\delta c_0=b/3,\delta c_1=-a/3$ before solving for the free shape term. For the second the earlier geometry is unchanged and $\partial_\theta\beta_2^{\rm osc}/4$ contributes the stated coefficient of $v^2$. Even with both pairs present the matrix \eqref{eq:det} is unchanged, checked in \file{contact.py}. So there is a natural extension of the regular flow by four harmonic variables. With a rational plateau, set all shear coefficients to zero as well. Adding free harmonic amplitudes while keeping arbitrary shear would produce spurious solutions.
+
+\lead{Candidate angular order-six test.} If $k',\sigma'=O(l^6)$ at one point on a definite-label core with $w(0)\ne0$, the particular part of $Q_2$ differs from a constant by $O(l^4)$, by its order in $P,T$. Its forced part agrees to that accuracy with a sinusoid at frequency $\nu$ on replacing $P$ by $P(0)$. Vanishing of the first and second derivatives forces the sinusoid to vanish and hence $a=b=0$, since $P(0)^2+\nu^2>0$. Now $H$ has a particular part constant to $O(l^3)$ and forced part $-d/2$. Its first two derivatives force $c=d=0$. The previous proof applies. With \S\ref{sec:beta} this yields rotationality to all orders for angular QS, even on rational plateaux. It does not give smooth continuation of a flat defect. Conversely on a moving orbit with $a,b$ present, fitting arbitrary independent Fourier coefficients in $Q_2$ is unnecessary. The residual must be a fixed linear combination of just the two indicated functions of the orbit and phase.
+
+\section{The stationary complex slope can occur}\label{sec:slope}
+\lead{New answer proposed for \id{ebb25eb6} (CLAIM).} The existence test as posed appears to have a simple positive answer, even through level 5. Work on $P_q=T_q=0$ over $\C$, put $J^2=-1$, $k=\kappa$ and choose a local branch with
+\[
+ k^2=1+C e^{-2J\nu l},\quad C\ne0,\quad
+ \sigma=J(k^{-2}-1),\qquad \tau_f=I_2-\nu k^{-2}.
+\]
+Avoid zeros of $k$. Then $-\sigma+J/k^2=J$ and the other slope moves. This is the degeneration $A_c=1$ of the conic of M23 Theorem 6. Simply putting $A_c=1$ in the \emph{real cosine parametrization} would have lost the moving complex component.
+
+Set $I_2=3\nu/8$, $b_{11}=c_{21}=c_{03}=0$ and
+\[
+ \begin{gathered}
+ b_{02}=1/4-25\nu^2/128,\qquad b_{20}=b_{02}+1/2,\qquad
+ p_\psi(0)=\nu^2/4,\qquad j_2=\nu/4-9\nu^3/128,\\
+ c_{12}=5/16+5\nu^2/64,\qquad c_{30}=c_{12}+1/6,\qquad
+ I_4=13\nu/32-123\nu^3/1024 .
+ \end{gathered}
+\]
+The level-4 rows vanish identically. Put $e_{31}=e_{13}=0$ and $t=\nu^2$. At level 5 choose
+\[
+ \begin{pmatrix}98304e_{40}\\16384e_{22}\\98304e_{04}\\2048\,\mathrm{pp2}\end{pmatrix}
+ =
+ \begin{pmatrix}
+ 1836t^3+45t^2+23424t+11264\\
+ 612t^3+15t^2+8256t+2048\\
+ 1836t^3+45t^2+26112t+5120\\
+ -t(153t^2+52t+1664)
+ \end{pmatrix}.
+\]
+Direct reduction gives $C_{42}=C_{43}=0$, $Q_4=t(459t^2-792t+8192)/2560$. Take either root of the quadratic and either square root for $\nu$. See \file{isotropic.py} and \file{isotropic.txt} for the check from X87, including direct substitution after the linear solve. Thus the deficient orbit ranks five and six of X85 and X87 are meaningful over $\C$. This example has no claim to reality, closure or regularity in the seven-variable chart. At infinity it has the full-speed residue and first tilt correction $-1$ in X87's convention. X87 final review v3 \id{aa7fb221}, in outline, already excludes that pole at level 6. The earlier special \file{stationary_cert.py} result alone was CLAIM and superseded.
+
+\subsection{Why I would retire this branch after a check}
+Here is a stronger proposed result, useful for eliminating a potential exception in complex dimension calculations. I find that \emph{any} such stationary-slope germ through level 4 has constant slope squaring to $-1$, and has algebraic lower orbit with bounded tilt, speed and spin at a curvature pole. Thus none reach level 6 by \id{7beb21a4} and \id{aa7fb221}. The proof below uses only a few coefficients, independently of the still unreviewed general pole table. The exact internal tests of those coefficients are in \file{slope.py}, \file{slope.txt}.
+
+Let $\dot{}=\partial_l/\nu$, $v=\dot k/k$, $u=\dot v$, $c=-\sigma+J/k^2$ constant and $b=1+c^2$. Riccati gives $(\tau_f-I_2)/\nu=J(v+c)-bk^2/2$. Use $Q,H$ of \eqref{eq:combo}. If $b=0$, $Q$ solves for $u$ with coefficient $2k^2\nu^2/3$. After substitution and differentiation, $H$ is cubic in $v$ with leading coefficient $2J k^2\nu^3$ and all coefficients $O(k^2)$ at infinity. Thus $v$ is algebraic over $k$ and bounded at each pole there. This gives the assertions in this case. At full speed the first correction to $x/c$ is $-J/c=\pm1$.
+
+Suppose $b\ne0$. Solve $Q$ for $\dot u=D_2$ with coefficient $-4J k^2\nu^4 b/3$ on $\dot u$. Replace all higher derivatives using this flow in $H,Q_3$, denoting the resulting quadratics in $u$ by $H_0,R_0$. Write
+\[
+ B_1=v^2+cv/4+c^2/16+u/2,\qquad
+ B_2=2v^2-11cv/4+c^2/8+1/2+u.
+\]
+First $v$ is algebraic over $k$. Otherwise the two polynomials would have a common root over an algebraic extension with $k,v$ independent. For $c\ne0$, at $k=\infty$ with $v$ indeterminate, the leading expressions for bounded $u$ are respectively
+$\nu^5 b^3 k^6 B_1$ and $\nu^6 Jc b^4 k^8 B_2$.
+These would force $cv=2/13$. For unbounded $u$ the quadratic coefficients have leading terms $2\nu^5 b k^2$, $8\nu^6 J c b^2 k^4$. Thus $u/k^4$ would tend to both $-b^2/4$ and $-b^2/8$. This exhausts the two roots. For $c=0$ keep $k$ indeterminate, set $U=u+2v^2$ and take $v\to\infty$. Then $H_0$ has total degree two in $v,U$, with $U^2$ coefficient $2k^2\nu^5$. Hence $U=O(v)$. The degree-four part of $R_0$ is $96\nu^6 J v^3 U-48\nu^4 v^4$, forcing $U/v\to-J/(2\nu^2)$. The degree-two part of $H_0$ at that ratio, divided by $v^2$, is $-k^4\nu^3\ne0$. This proves algebraicity.
+
+At any pole of $k$ we now have Puiseux expansions with $\dot{}=kv\,d/dk$. If $v$ is bounded, $u,\dot u,\ldots$ tend to zero. The top part of $D_2$ is $-J b k^2 B_2$. Thus $B_1=B_2=0$ at the limiting $(v,0)$, so $cv=2/13$ and $169c^4+104c^2+64=0$. The coefficient of $k^6$ in the \emph{unreduced} $Q_3$ at these jets, after $v=2/(13c)$, is coprime in $c$ after clearing denominators and removing a power of $\nu$ (see the two polynomials in the output).
+
+For $v\sim a k^\delta$, $\delta>0$, we have $u\sim\delta v^2$. Give $k,v,u$ weights $1,\delta,2\delta$. The top terms of $H_0$ for $0<\delta<2$ and $\delta>2$ are respectively
+\[
+ \nu^5 b^3 k^6(v^2+u/2),\qquad
+ 2\nu^5 b k^2(u+2v^2)^2 .
+\]
+The support bounds at $0,2$ and highest $v,u$ weight certify the whole range. Neither expression vanishes. At $\delta=2$ their sum is required. The top part of $D_2$ there is $-J b k^2(2v^2+u)-4vu$, so $\dot u\sim8v^3$ gives $a=-Jb/4$. A next term $d k^e$ with $0<e<2$ in $v$ enters $H_0$ at $k^{8+e}$ with coefficient $-\nu^5 b^3(6+e)ad/2$, impossible. The unperturbed residual starts at most at $k^8$. Write $v=a k^2+t_0+o(1)$. At $k^8$ in $H_0$ and $k^4$ in $D_2-\dot u$ the coefficients are
+\[
+         \tfrac34\nu^5 J b^4(t_0+c),\qquad
+         Jb/(16\nu^2)+b^2(c+t_0)/4 .
+\]
+They cannot both vanish. This excludes $b\ne0$. The lower-level example above and this upper-level exclusion address different questions. Real moving-curvature germs never require the stationary-slope hypothesis.
+
+\section*{Reproducing the small checks}
+\phantomsection\addcontentsline{toc}{section}{Reproducing the small checks}
+All seven scripts and text outputs are beside this source in \file{rounds/R22/strategy/}. Run singly in the project environment from the root, for example
+\begin{verbatim}
+SW_MEM_GB=1 SW_THREADS=1 swarm/sw run S6 rounds/R22/strategy/contact.py
+\end{verbatim}
+Substitute each basename below and compare program output with its matching \file{.txt}, ignoring the runner's periodic sync reminder. The four scripts using X87 are internal consistency checks on a shared set of equations. An independent rederivation from the geometry is important. The disk examples are rotational controls. No script certifies a nonsymmetric equilibrium.
+\begin{itemize}
+\item \file{disk.py} checks the Grad--Shafranov identities, Hessians, axial strength derivatives and selected disk curl identities in \S\ref{sec:disk}.
+\item \file{contact.py} checks the regular determinant, the stationary linear terms and the first two forced harmonics in Appendix~\ref{sec:contact}.
+\item \file{quartic.py} checks lower identities and the first pole obstruction for the constant-$T_q$ control in \S\ref{sec:quartic}.
+\item \file{isotropic.py} substitutes the moving complex example. \file{slope.py} checks the leading coefficients, degree bounds and faces in Appendix~\ref{sec:slope}.
+\item \file{laplace.py} checks the normal-polynomial calculation for the continuation estimate in Appendix~\ref{sec:uc}. \file{moments.py} checks scalar identities after the geometric reduction in Appendices~\ref{sec:res} and~\ref{sec:bridge}. Neither verifies the geometric or analytic arguments.
+\end{itemize}
+The calculations use exact arithmetic. I ran no cluster jobs. To rebuild the report use two passes of \texttt{pdflatex -halt-on-error strategy.tex} in this directory.
+
+\phantomsection\addcontentsline{toc}{section}{References}
+\begingroup\small\setlength{\parskip}{0pt}
+\begin{thebibliography}{99}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}
+\bibitem{bdm} J.~W. Burby, N. Duignan and J.~D. Meiss,
+\href{https://arxiv.org/pdf/2103.02888}{Integrability, normal forms, and magnetic axis coordinates}.
+See Theorems 2.2--2.3 on elliptic axes.
+\bibitem{aron} N. Aronszajn,
+\href{https://sites.math.washington.edu/~blwilson/Nodal/Aronszajn.pdf}{A unique continuation theorem for solutions of elliptic partial differential equations or inequalities of second order}, J. Math. Pures Appl. (9) \textbf{36} (1957), 235--249, especially p.~248.
+\bibitem{cvw} P. Constantin, V. Vicol and J. Wu,
+\href{https://arxiv.org/pdf/1403.5749}{Analyticity of Lagrangian trajectories for well posed inviscid incompressible fluid models}, arXiv:1403.5749. See Theorem 1.1 for their setting.
+\bibitem{rhb} E. Rodríguez, P. Helander and A. Bhattacharjee,
+\href{https://arxiv.org/abs/2004.11431}{Necessary and sufficient conditions for quasisymmetry}, arXiv:2004.11431.
+\bibitem{bkm} J.~W. Burby, N. Kallinikos and R.~S. MacKay,
+\href{https://arxiv.org/abs/1912.06468}{Some mathematics for quasi-symmetry}, arXiv:1912.06468.
+\bibitem{ggs} J.~W. Burby, N. Kallinikos and R.~S. MacKay,
+\href{https://arxiv.org/abs/2005.13664}{Generalized Grad--Shafranov equation for non-axisymmetric MHD equilibria}, arXiv:2005.13664.
+\bibitem{adm} J.~W. Burby, N. Kallinikos, R.~S. MacKay, D. Perrella and D. Pfefferlé,
+\href{https://doi.org/10.1017/S0022377824001478}{Characterization of admissible quasisymmetries}, \href{https://arxiv.org/abs/2403.03352}{arXiv:2403.03352}.
+\bibitem{local} J.~W. Burby, N. Duignan, T.~J. Klotz and J.~D. Meiss,
+\href{https://arxiv.org/pdf/2609.09517}{All field strengths are possible locally in Boozer coordinates}, arXiv:2609.09517 (author order in PDF).
+\bibitem{cdg} P. Constantin, T.~D. Drivas and D. Ginsberg,
+\href{https://arxiv.org/abs/2009.08860}{On quasisymmetric plasma equilibria sustained by small force}, arXiv:2009.08860.
+\bibitem{sato} N. Sato,
+\href{https://doi.org/10.1038/s41598-022-15594-9}{Existence of weakly quasisymmetric magnetic fields without rotational transform in asymmetric toroidal domains}, Sci. Rep. (2022).
+\bibitem{rb} E. Rodríguez and A. Bhattacharjee,
+\href{https://arxiv.org/abs/2008.04715}{Solving the problem of overdetermination of quasisymmetric equilibrium solutions by near-axis expansions. I. Generalised force balance}, arXiv:2008.04715.
+\bibitem{kdv} W. Sengupta et al.,
+\href{https://arxiv.org/pdf/2507.06480}{Periodic Korteweg--de Vries soliton potentials generate quasisymmetric magnetic field strength in a finite plasma-beta equilibrium}, arXiv:2507.06480.
+\bibitem{gb} D.~A. Garren and A.~H. Boozer,
+\href{https://doi.org/10.1063/1.859916}{Existence of quasihelically symmetric stellarators}, Phys. Fluids B \textbf{3} (1991), 2822--2834.
+\bibitem{ls} M. Landreman and W. Sengupta,
+\href{https://arxiv.org/abs/1908.10253}{Constructing stellarators with quasisymmetry to high order}, arXiv:1908.10253.
+\bibitem{jsl} R. Jorge, W. Sengupta and M. Landreman,
+\href{https://arxiv.org/abs/2003.06388}{Construction of quasisymmetric stellarators using a direct coordinate approach}, arXiv:2003.06388.
+\bibitem{spwb} W. Sengupta, E.~J. Paul, H. Weitzner and A. Bhattacharjee,
+\href{https://arxiv.org/abs/2011.08149}{Vacuum magnetic fields with exact quasisymmetry near a flux surface. Part 1. Solutions near an axisymmetric surface}, arXiv:2011.08149.
+\bibitem{dzw} X. Dai, H. Zhang and T. Wu,
+\href{https://arxiv.org/pdf/2612.03976}{Local nonlinear rigidity of quasi-axisymmetric magnetohydrostatic equilibria near a circular axis}, arXiv:2612.03976.
+\bibitem{land} M. Landreman,
+\href{https://arxiv.org/abs/2609.26742}{Analytic toroidal 3D MHD equilibria and steady Euler flows with invariant surfaces}, arXiv:2609.26742.
+\bibitem{iss1} O. Issan, J. Citrin, M. Landreman and B. Tracey,
+\href{https://arxiv.org/abs/2610.07304}{Analytic non-axisymmetric 3D MHD equilibria without stellarator symmetry}, arXiv:2610.07304.
+\bibitem{iss2} O. Issan, L. José, M. Landreman, J. Citrin and B. Tracey,
+\href{https://arxiv.org/abs/2611.07672}{Non-axisymmetric MHD equilibria with an arbitrary number of field periods}, arXiv:2611.07672.
+\bibitem{glt} J. Gómez-Serrano, L. Liehr and M.~A. Taylor,
+\href{https://arxiv.org/abs/2609.24739}{Counterexamples to Grad's conjecture}, arXiv:2609.24739.
+\bibitem{dls} K. de Lacy and N. Sato,
+\href{https://arxiv.org/pdf/2611.16688}{An analytic toroidal MHD equilibrium with trivial Euclidean symmetry group}, arXiv:2611.16688.
+\bibitem{ept} A. Enciso, J. Peñafiel-Tomás and D. Peralta-Salas,
+\href{https://arxiv.org/pdf/2611.21574}{Counterexamples to Grad's conjecture of any knot type}, arXiv:2611.21574.
+\bibitem{seif} D. Peralta-Salas and R. Slobodeanu,
+\href{https://arxiv.org/pdf/2610.08519}{Seifert type magnetohydrostatic equilibria in rotationally symmetric toroidal domains}, arXiv:2610.08519.
+
+
+\end{thebibliography}\endgroup
+\end{document}
