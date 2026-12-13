@@ -1,4 +1,4 @@
-STATUS 16:20 | now: Theorem B' (harmonic-morphism class: no QS torus with M=0, no resonant/non-resonant pair, equal spectra for the rest) is written into result.md s3.1 with exact checks; looking at the last open pair type (two non-resonant tori, M1 M2 != 0) | since last: proved B', added checks/mixed_case_check and checks/lemma_checks, cited them | next: final sync by 17:40 at the latest
+STATUS 16:26 | now: Theorem B' re-read step by step and written in result.md s3.1 with ten exact checks; remaining time on the last open pair type in that class (two non-resonant tori, M1 M2 != 0) | since last: added check (10) of (3.3) against C7's kappa, the equation Laplace c = -2 a c, a normal form of the class in the coordinate u + i chi (result.md s9.4) | next: final sync by 17:40 at the latest
 
 # M183 notes
 
@@ -54,8 +54,9 @@ Everything is in result.md. All statements are CLAIM (own proofs, not refereed).
 ## Runs (all via swarm/sw run; float64 unless stated)
 - checks/rational_reduction_check.py -> .txt : mpmath 40 digits, 12 random rational data, identity checks behind
   Theorem D.  PASS.
-- checks/mixed_case_check.py -> .txt : sympy, exact: the nine identities used in Theorem B' (and in the alternative
-  K1 = 0 route for one R-type torus).  PASS.  Identities only; the geometric Lemma B1 is by hand.
+- checks/mixed_case_check.py -> .txt : sympy, exact: ten identities used in Theorem B' (and in the alternative
+  K1 = 0 route for one R-type torus), including (3.3) against C7's closed kappa for F = log zeta.  PASS.
+  Identities only; the geometric Lemma B1 is by hand.
 - checks/lemma_checks.py -> .txt : (3,2) coefficients exact (sympy) PASS; Lemma F means on the X144 waveform 1e-15;
   Lemma E multiplier by finite differences, relative error <= 2.3e-9.
 - checks/two_circle_real.py 300 -> .txt : d = 0 real class, 10 (a,e), 4 radii: 0 admissible roots (as Theorem D.1 says).

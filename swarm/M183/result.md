@@ -301,9 +301,12 @@ because $k_j'$ has one sign ($M_j\neq0$) and $u_\sigma$ has opposite signs at $\
 containing a T-type torus with $M=0$: against (a). R with R: Theorem B. $\square$
 
 **Evidence.** CLAIM, complete proofs above. The algebra ((3.3) through $\partial_{\bar\zeta}E$, the reduction to
-$a=\hat\beta/(D+y)$, (3.4) and its coefficients, (3.2)) is checked exactly with sympy:
-`checks/mixed_case_check.py` → `mixed_case_check.txt`, PASS. This checks identities, not the geometric steps
-(Lemma B1), which are by hand. The proofs use C7's formula (3.1) and C7's statement that lines in a compact invariant
+$a=\hat\beta/(D+y)$, (3.4) and its coefficients, (3.2), the equation for $E$) is checked exactly with sympy:
+`checks/mixed_case_check.py` → `mixed_case_check.txt`, PASS. Part (10) of that file checks (3.3) once more against
+C7's closed formula for $\kappa$ in the subclass $F=\log\zeta$ with symbolic $g$. A second consistency test of
+(3.3) by hand: integrated over a level curve it says $\oint d\kappa=\frac12\partial_u\oint c\,d\chi$, and for
+$F=\log\zeta$, $g=c_1\zeta$ this vanishes iff $c_1$ is real, which is C7's closed-line condition. All this checks
+identities, not the geometric steps (Lemma B1), which are by hand. The proofs use C7's formula (3.1) and C7's statement that lines in a compact invariant
 set are closed over closed level curves.
 
 **Scope.** (a) is a statement about a single torus and closes the $M=0$ type of the open question [fed719ab]; one
@@ -318,8 +321,11 @@ and by Lagrange interpolation in the label the conformal factor is a combination
 $$a=\frac{\hat\beta_1(\chi+k_1^+)}{2\delta(\delta-x_2)}+\frac{\hat\beta_1(\chi+k_1^-)}{2\delta(\delta+x_2)}
 +\frac{\hat\beta_2(\chi+k_2^+)}{x_2^2-\delta^2}$$
 ($\pm\delta$, $x_2$: labels of the two lines of $S_1$ and of one line of $S_2$ measured from the midpoint of the first
-two), which must solve $\Delta\log a=-2a$ together with (3.3). For one-harmonic profiles (3.2) is one complex equation
-per $u$ and is not contradictory by itself. This case is **not decided**.
+two), which must solve $\Delta\log a=-2a$ together with (3.3). The mean over $\chi$ of (3.2) adds one alternative:
+since $\sum\lambda_i=0$ and $\lambda_1^++\lambda_1^-$ vanishes exactly when the two pairs of labels have the same
+midpoint, either the two profiles $\hat\beta_1,\hat\beta_2$ have the same mean, or
+$\beta_1^++\beta_1^-=\beta_2^++\beta_2^-$ for all $u\in J$. For one-harmonic profiles (3.2) is then one complex
+equation per $u$ and is not contradictory by itself. This case is **not decided**.
 
 ## 4. The rapid-spin seed (X144 chart): first-order reduction
 
@@ -607,7 +613,14 @@ $\nabla\phi$ (X142), the reference tori carry constant $\lvert B\rvert$ and the 
 4. **Two non-resonant tori with $M_1M_2\ne0$ in that class**: the system at the end of §3.1. A natural first step:
    $a=4\lvert\zeta'\rvert^2/(1+\lvert\zeta\rvert^2)^2$ with $\zeta$ holomorphic and periodic in $u+i\chi$, so
    the question is whether the spherical derivative of a periodic holomorphic map can be a sum of three travelling
-   profiles with the phase differences of Lemma B1. One more equation is available: $E=g'-2\bar\zeta g/(1+\lvert\zeta\rvert^2)$ satisfies
+   profiles with the phase differences of Lemma B1. A normal form of the whole class in the coordinate
+   $w=u+i\chi$ that should help (hand derivation; agrees with C7 §4 for $F=\log\zeta$, including the closed-line
+   condition): the data are $\varphi=\log a$ solving $\Delta\varphi=-2e^\varphi$ and a holomorphic $G=gF'$, both
+   $T_0$-periodic in $\chi$, with $\oint a\operatorname{Im}G\,d\chi=0$ on level curves; then
+   $E=G'+G\,\partial_w\varphi$, $\partial_\chi\kappa=-\frac a2\operatorname{Im}G$, and
+   $\lvert B\rvert^{-2}=\frac a4\lvert2\beta-2\kappa+E\rvert^2$ on the line $(u,\beta)$. A T-type torus is a
+   pair of line families $\beta^\pm(u)$ on which this is $\hat\beta(\chi+k^\pm(u))$ with $k^+-k^-$ strictly
+   monotone. One more equation is available: $E=g'-2\bar\zeta g/(1+\lvert\zeta\rvert^2)$ satisfies
    $(1+\lvert\zeta\rvert^2)^2\partial_\zeta\partial_{\bar\zeta}E=-2E$, i.e. $(\Delta_{S^2}+2)E=0$, so the twist
    $c=\operatorname{Im}E$ solves the linearised Liouville equation $\Delta c=-2ac$ in the coordinate $u+i\chi$
    (two-line computation; `checks/mixed_case_check.txt`, part (9)). I did not use it.

@@ -18,6 +18,10 @@
 (8) Liouville equation for the conformal factor in the simplest member F = log(zeta):  a = 4 e^(2u)/(1+e^(2u))^2.
 (9) (1+|z|^2)^2 d_z d_zb E = -2 E, i.e. (Laplace_S2 + 2) E = 0; hence Laplace c = -2 a c for c = Im E.
     (7) is an alternative route (one R-type torus with K1 = 0) and is not used in the proof of Theorem B'.
+(10) (3.3) against C7's closed formula for kappa in the subclass F = log(zeta), zeta = exp(u + i chi),
+     g = sum_j c_j zeta^j (j = -1, 0, 2, 3, complex symbolic c_j):
+     kappa = 2 lam (1+lam)^-2 Re sum_{j != 1} c_j zeta^(j-1)/(j-1),  lam = |zeta|^2  (C7 section 4).
+     Checked: d_chi kappa = -2 Re(g d_chi(conj zeta))/(1+lam)^2,  and  d_chi (Re E - 2 kappa) = - d_u Im E.
 """
 import sympy as sp
 ok = True
@@ -86,4 +90,17 @@ a0 = 4*sp.exp(2*u)/(1+sp.exp(2*u))**2
 rep("(8) Liouville for F = log(zeta)", sp.simplify(sp.diff(sp.log(a0), u, 2) + 2*a0) == 0)
 # (9)
 rep("(9) (1+|z|^2)^2 d_z d_zb E = -2 E", sp.simplify((1+z*zb)**2*sp.diff(E, z, zb) + 2*E) == 0)
+# (10)
+ur, ch = sp.symbols('u chi', real=True)
+zeta = sp.exp(ur + sp.I*ch); zetab = sp.exp(ur - sp.I*ch); lam_ = sp.exp(2*ur)
+js = [-1, 0, 2, 3]
+cs = {j: sp.Symbol(f'p{j+1}', real=True) + sp.I*sp.Symbol(f'q{j+1}', real=True) for j in js}
+gz = sum(cs[j]*zeta**j for j in js)
+gpz = sum(j*cs[j]*zeta**(j-1) for j in js)
+Ez = gpz - 2*zetab*gz/(1+lam_)
+kap = 2*lam_/(1+lam_)**2*sp.re(sp.expand(sum(cs[j]*zeta**(j-1)/(j-1) for j in js), complex=True))
+ReE = sp.re(sp.expand(Ez, complex=True)); ImE = sp.im(sp.expand(Ez, complex=True))
+t1 = sp.simplify(sp.diff(kap, ch) + 2*sp.re(sp.expand(gz*sp.diff(zetab, ch), complex=True))/(1+lam_)**2)
+t2 = sp.simplify(sp.diff(ReE - 2*kap, ch) + sp.diff(ImE, ur))
+rep("(10) F = log(zeta): C7's kappa has the stated differential, and d_chi A = - d_u c", t1 == 0 and t2 == 0)
 print("PASS" if ok else "FAIL")

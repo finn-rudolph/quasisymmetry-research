@@ -7,4 +7,5 @@
 (7) a = K2/(D+y): expression, coefficients, K2 = 0: PASS
 (8) Liouville for F = log(zeta): PASS
 (9) (1+|z|^2)^2 d_z d_zb E = -2 E: PASS
+(10) F = log(zeta): C7's kappa has the stated differential, and d_chi A = - d_u c: PASS
 PASS
