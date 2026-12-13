@@ -1,26 +1,22 @@
 # Orchestrator working memory
 
-Only the current state, rewritten at every change (`rules/ORCH.md`). R21 closed 12 Dec 2026 at the
-user's request. The round's files are frozen. No round is open. `rounds/CURRENT` still names R21 until
-the next opening.
+Only the current state, rewritten at every change (`rules/ORCH.md`). R22 opened 12 Dec 2026 at 20:42
+on 8e95003, the R21 close. R21's files are frozen.
 
 ## Start of a session
 
-1. `git log --oneline -30`, this file, `rounds/R21/LANES.md`, the tail of `rounds/R21/JOBS.md`.
+1. `git log --oneline -30`, this file, `rounds/R22/LANES.md`, the tail of `rounds/R22/JOBS.md`.
 2. Watcher: `pgrep -a -f watch_cluster_local` (listing only). Replace a stale watcher by PID, start yours
-   as below. While between rounds, keep watching the comparator.
+   as below. Check the comparator and the status line of each active lane.
 3. Cluster: `timeout 60 ssh -o BatchMode=yes engaging 'squeue --me'`. If access is denied, ask the user
    for `! ssh engaging true` (Duo).
 
-## After R21
+## Round 22
 
-- The user authorized the 12 Dec close with fresh Astra xhigh agents. The merge commit is the one
-  adding `rounds/R21/RESULTS.md`. Find it with `git log -1 --format=%H -- rounds/R21/RESULTS.md`.
-  See that record, its review, `STATUS.md` and `statements/KNOWN_THEOREMS.md`. The user approved the
-  concise status notes in `OPEN_QUESTIONS.md`. No X140–X150 research or review jobs are outstanding.
-- Before opening R22 agree its aim with the user. Use the R21 close commit for `open_round.sh` if
-  HEAD has advanced. Carry the outstanding comparator and proposals in R21 LANES. The authorization
-  of all viable S5 proposals was exhausted. No further lanes are agreed.
+- Aim in the user's words (12 Dec): `rounds/R22/aim.md`.
+- All X140–X150 research and reviews finished in R21. See `rounds/R21/RESULTS.md`, its review,
+  `STATUS.md` and `statements/KNOWN_THEOREMS.md`. All 36 proposals carried to R22 LANES with sources.
+  The S5 authorization was exhausted. No R22 lanes or strategy agent agreed yet.
 - The user is preparing a publication of (N). Separate the independent resonant-axis result
   [c6388bb6] from the vacuum shell and accumulation theorem [ff4c5d30]. The latter's short proof
   uses (N). See X140 REVIEW for the longer proof's corrections. Neither R21 result is a Lean proof.
@@ -38,10 +34,9 @@ the next opening.
   kernel each, below). Exit 0 = all six kernels (Lean paranoid, lean4lean,
   nanoda, con-leche, con-ron, Lean default, one after another) accept `QS.N.proof` against the frozen statement with
   only propext, Quot.sound, Classical.choice. Result: `~/orcd/scratch/orch/out/ORCH/final/slurm-32790516-paranoid.out`
-  (summary) and `~/lean/final_dc8f180/comparator.txt` (full log). JOBS row in `rounds/R21/JOBS.md`; open item in LANES.
-- On acceptance tell the user and record the outcome in the next active round's LANES and JOBS,
-  its record and QS.N's note on [a221f893] at that close. If it finishes between rounds, retain its
-  outcome here until the next opening. Lean proofs need not be graded evidence (the user, 12 Dec).
+  (summary) and `~/lean/final_dc8f180/comparator.txt` (full log). See `rounds/R22/JOBS.md` and LANES.
+- On acceptance tell the user and record the outcome in R22 LANES and JOBS, its record and QS.N's
+  note on [a221f893] at the close. Lean proofs need not be graded evidence (the user, 12 Dec).
   On a 48 h timeout, split the kernels into parallel jobs (one extra kernel
   per job via `external_kernels` with absolute toolchain paths; `swarm/ORCH/final/run.sh` at a2c85b2 had that mode).
 - Setup (all in the repository): `swarm/ORCH/final_tree.sh <commit> <dir>` makes the tree (lean/ without the three

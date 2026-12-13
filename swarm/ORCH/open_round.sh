@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Last updated 2026-12-07 11:45 by the orchestrator (Claude Opus 5.5)
+# Last updated 2026-12-12 20:42 by the orchestrator (Codex)
 # Open round R<n> (orchestrator only; why: rules/ORCH.md, A round's life; commands: swarm/ORCH/HOWTO.md, Rounds).
 # It commits nothing.
 #
@@ -73,10 +73,18 @@ TSV=$("$ROOT/swarm/sw" status --tsv "$CL") || die "swarm/sw status --tsv $CL fai
 NUMS=$(printf '%s\n' "$TSV" | awk -F'\t' '$5 != "" { print $5 }' | sort -un | tr '\n' ' ')
 ROWS=$(awk -v nums="$NUMS" 'BEGIN { n = split(nums, a, " "); for (i = 1; i <= n; i++) k[a[i]] = 1 } NR in k' "$CL")
 CARRIED=$(printf '%s\n' "$ROWS" | awk -F'|' 'NF >= 4 { id = $2; gsub(/[ *`]/, "", id); printf "%s%s", s, id; s = ", " }')
-# the items of the "Next lanes" section (a "- " line and the indented lines after it), not the template's placeholder
-NEXT=$(awk '/^#/ { sec = ($0 ~ /^## +Next lanes/); it = 0; next }
+# Keep each proposal with its continuation lines and subgroup. Only a peer or higher heading ends the section.
+NEXT=$(awk '/^##?[ \t]/ { sec = ($0 ~ /^## +Next lanes/); it = 0; group = ""; next }
             !sec { next }
-            /^- / { it = ($0 !~ /^- *<[^>]*> *$/); if (it) print; next }
+            /^###+[ \t]/ { group = $0; it = 0; next }
+            /^- / {
+              it = ($0 !~ /^- *<[^>]*> *$/)
+              if (it) {
+                if (group != "") { if (seen) print ""; print group; print ""; group = "" }
+                print; seen = 1
+              }
+              next
+            }
             /^[ \t]+[^ \t]/ { if (it) print; next }
             { it = 0 }' "$CL")
 NNEXT=$(printf '%s' "$NEXT" | grep -c '^- ')

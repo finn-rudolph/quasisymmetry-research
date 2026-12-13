@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Last updated 2026-12-07 11:45 by the orchestrator (Claude Opus 5.5)
+# Last updated 2026-12-12 20:42 by the orchestrator (Codex)
 # Tests of swarm/ORCH/watch_cluster_local.sh and swarm/ORCH/open_round.sh (and `swarm/sw status --tsv`) in a scratch
 # repository with a fake ssh and fake independent-lane launchers: no cluster, nothing in this repository changes.
 #   bash swarm/ORCH/test_watch_open_round.sh        (about a minute; exit 1 if a check fails)
@@ -65,6 +65,15 @@ At most three lines.
 
 - M7: a next lane; repository, Opus
   its second line
+
+### Referee proposals
+
+- X2-a. A grouped proposal
+  and its source
+
+### Earlier rounds
+
+- M5-a. Another grouped proposal
 - <problem; setup>
 
 ## Lanes
@@ -183,7 +192,7 @@ ls "$F/swarm/.state"/watch_*.txt > "$T/ws_before"
 openr --dry-run 100
 expect "open_round --dry-run: reports" 0 "would record the last merge commit .*$H" 'warning: no rounds/R100/aim.md' \
   'would carry from R99.s LANES.md the rows of the lanes not ended or dropped: M1, M2, M4, I1, I2$' \
-  'would carry 1 item' 'next free IDs: M9, X3' 'would write 4 NOTE row' 'no request found for: 32000000' \
+  'would carry 3 item' 'next free IDs: M9, X3' 'would write 4 NOTE row' 'no request found for: 32000000' \
   'would write rounds/CURRENT: R100 \(now R99\)' 'would delete .*watch_nreq.txt watch_queue.txt watch_status.txt' \
   "^Last merge commit: \`$H\`" '^\| M1 \| repo lane' '^\| I2 \|' '!^\| M3 \|' '!^\| X2 \|' '!^\| I3 \|' \
   '^- M7: a next lane' '^  its second line' '!<problem; setup>' '^Next free IDs: M9 \(Claude\), X3 \(Codex\)' \
@@ -192,6 +201,8 @@ expect "open_round --dry-run: reports" 0 "would record the last merge commit .*$
   '^\| [0-9-]+ [0-9:]+ \| M2/ARR \| NOTE \| 31000005 \| array tasks \(squeue lines\): PENDING 1, RUNNING 2' \
   '^\| [0-9-]+ [0-9:]+ \| \? \| NOTE \| 32000000 \| RUNNING .*name its request by hand' \
   'Round 100 log opened\. Jobs of earlier rounds still running: one NOTE row each below' 'Fill in by hand:'
+expect "open_round: grouped proposals in the preview" 0 '^### Referee proposals$' '^- X2-a\. A grouped' \
+  '^  and its source$' '^### Earlier rounds$' '^- M5-a\. Another grouped'
 [ "$(cat "$F/rounds/CURRENT")" = R99 ] && [ ! -e "$F/rounds/R100" ] && ls "$F/swarm/.state"/watch_*.txt | cmp -s - "$T/ws_before"
 RC=$?; expect "open_round --dry-run: changes nothing" 0
 openr 100 nonsense; expect "open_round: a bad commit is refused" 2 'not a commit'
@@ -208,7 +219,7 @@ expect "open_round: opens R100" 0 'filled the existing rounds/R100/ \(kept: aim.
 L=$F/rounds/R100/LANES.md J=$F/rounds/R100/JOBS.md
 OUT=$(cat "$L" "$J" "$F/rounds/CURRENT"; ls "$F/swarm/.state"); RC=0
 expect "open_round: the new files" 0 "^Last merge commit: \`$H1\` \(.*\"first\"\)" '^# Round 100: lanes' \
-  'opened .* after round 99.s close' '^\| M1 \| repo lane' '^- M7: a next lane' '^# Round 100: cluster' \
+  'opened .* after round 99.s close' '^\| M1 \| repo lane' '^- M7: a next lane' '^### Referee proposals$' '^- M5-a\.' '^# Round 100: cluster' \
   '^\| [0-9-]+ [0-9:]+ \| M1/REQA \| NOTE \| 30000002 \|' '^R100$' '!watch_' '!Round <n>' '!<n-1>' '!<date>' \
   '!<MM-DD HH:MM>' '!<YYYY' '!M<n>'
 iconv -f UTF-8 -t UTF-8 "$J" > /dev/null 2>&1; RC=$?; OUT=$(grep -F 'M2/ARR' "$J")
