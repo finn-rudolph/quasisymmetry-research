@@ -1,4 +1,4 @@
-STATUS 01:45 | now: verifying norm theorem | since last: found algebraic G obstruction incl G=c-k²/4 via generic spin at k infinity, X153 can focus on (P) | next: exact checks then writeup
+STATUS 01:51 | now: last surface via k=0 expansion | since last: algebraic G settled incl critical surface with alternate proof to X153 | next: normal expansion at (P) and curvature-zero rows
 # X151 research log
 
 Start 2026-12-12 22:52 EST. Use the earlier brief deadline, 03:51 EST on the 13th.
@@ -329,3 +329,30 @@ checks two remaining angular tests. Work in progress. All
 runs ended, no requests. Intermediate arithmetic in norm_zero
 is unused, the shorter argument is to use E(1+2EG/K)=-w(1+2EG/K)
 on the zero-tilt residue with E=k d/dk.
+
+## 01:51 — Theorem M complete
+
+Read inbox. [Theorem M](norm_algebraicity.md) and
+[its critical surface part](critical_amplitude.md) prove algebraic
+G forces an algebraic moving germ on a smaller subarc, through
+level five. [Checker one](norm_cert.py), [exact output](norm_cert.txt),
+[checker two](crit_cert.py), [exact output](crit_cert.txt).
+Internally checked. X153 arrived at this in parallel,
+[their Proposition G](../X153/G_algebraic.md), with a distinct
+last step for the critical surface. The arguments share much
+of the ordinary norm case, including the signed export of N.
+The short step Ee=-we in my proof avoids the finite-k pole check
+and order-ten expansion in the ordinary case. For G=c-K/4 I use
+k=infinity with normalized angular P and V generic. The two
+surviving angular velocities -V,-3V for bounded tilt are both
+excluded by resonant forcing in Riccati alone, after Q2 and C
+exclude intervening fractional powers. The angular chart might
+be useful elsewhere. No runs or requests pending.
+
+[X153 Proposition P](../X153/directions.md) leaves only a surface
+with transcendental G. I will examine the boundary at k=0 near
+(P), u=1/(Kp) small, with emphasis on the independent higher
+rows. X153 is investigating the generic fibre and k infinity.
+The evaluation at order K² by X153 appears compatible. A new
+question is whether the signed rows through level six force a
+higher-order obstruction when the residue of Kp is generic.
