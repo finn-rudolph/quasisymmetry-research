@@ -1,0 +1,3 @@
+STATUS 10:09 | now: reading X161 and both downstream arguments | since last: scoped the independent simplification review | next: isolate which pole tests really require four rows or algebraicity
+
+The brief asks for a ranked assessment with proofs or citations, tests and explicit gaps. R22 uses X161 only after curvature and clock are independent and all other states are algebraic over them. X164 already transfers this branch to P5. I will distinguish a short proof of that implication from shortcuts that change the input assumptions, including a possible direct argument using the remaining P5 rows. No cluster requests.
