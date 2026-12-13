@@ -11,7 +11,9 @@ by the pivot $\tfrac38\nu^{-1}(X_0^2+1)$. Here $L_1=0$ comes from C43[6], which 
 $1+2X_0^2=0$ comes from C43[7]$-\tfrac89J\nu\,$C42[7], which is $\equiv-\tfrac15J\nu^2(1+2X_0^2)$ after the pivot factor. The guard locus
 $X_0^2=-1$ is excluded at order 7, because $C_{43}[7]\pm\frac29\nu^2C_{42}[7]=\mp\nu^3/20$. So every exceptional residue the brief names is
 excluded through order 7: $X_0=0$ (this includes S6's quartic control, whose $C_{43}[7]=-J/5$ is reproduced) and $X_0^2=2$, as well as
-$X_0^2=-1$. Only $X_0=\pm J/\sqrt2$ survives. Files: `system.md`, `system.json`, `reduce7.txt`, `reduce7_own_modp.txt`.
+$X_0^2=-1$. Only $X_0=\pm J/\sqrt2$ survives. These are exact identities over $\mathbb Q$ on X87's table and on M179's
+independently computed table; the two transcripts are byte-identical. Files: `system.md`, `system.json`, `reduce7.txt`,
+`reduce7_own_exact.txt`.
 
 ## Results
 
@@ -29,12 +31,13 @@ $X_0^2=-1$. Only $X_0=\pm J/\sqrt2$ survives. Files: `system.md`, `system.json`,
      $-\frac6{\nu^2}[t^2](t^4Q_2)=(8-4X^2)K-12b_{11}X+12b_{20}-4L_1^2-18L_1X+6\mathrm{pp}-12X^2-1$.
 2. **X87's table is verified through order 7 for general data.** I rebuilt it from the equations: M23's recurrence on the general jet ring,
    my own weighted pullback, my own signed reduction by a differential ring map, and my own pivots. Results:
-   - **Exact over $\mathbb Q$, all 18 profile constants symbolic** (`exact_low.txt`, `exact_q3.txt`). Q2, C32, Q3, C32r and C32i
-     $[0..7]$, the residual constraints Q2_2 (11 terms), realC_2 (49) and realC_3 (103), and all 17 solved jets ($X_1..X_7$,
-     $L_3..L_7$, $Z_1,Z_4..Z_7$) are identical as polynomials to X87's. The pivot sequence is identical. Zero entries are included.
-   - **Mod three primes** ($2^{31}-1$, $10^9+7$, $998244353$), with independent random profile constants and $J$, $\nu$ and the jets
-     symbolic (`modp_1.txt`–`modp_3.txt`, `keep7.txt`). C42, C43 and Q4 $[0..7]$ are also identical, and so is everything else. Evidence for these three rows: CLAIM
-     (two or more primes, random points). See "Unfinished" for the exact run.
+   - **Exact over $\mathbb Q$, all 18 profile constants symbolic** (`exact_all.txt`; also `exact_low.txt`, `exact_q3.txt`).
+     All six raw rows (Q2, C32, Q3, C42, C43, Q4) and both signed rows (C32r, C32i) agree at $[0..7]$, zero entries included. So do the
+     residual constraints Q2_2 (11 terms), realC_2 (49) and realC_3 (103), and all 17 solved jets ($X_1..X_7$, $L_3..L_7$,
+     $Z_1,Z_4..Z_7$). All are **identical as polynomials** to X87's, and the pivot sequence is identical. Term counts at order 7: C32 565,
+     Q3 703, C42 738, C43 753, Q4 778, C32i 1238.
+   - Also mod three primes ($2^{31}-1$, $10^9+7$, $998244353$) at independent random profile constants
+     (`modp_1.txt`–`modp_3.txt`, `keep7.txt`). This is a consistency check of the second arithmetic path.
    - The table agrees as polynomials in the free variables after the common jet substitutions. No residual constraint
      was used in the comparison. Before the Ric pivots the two constructions differ by design: I use true series
      derivatives of $x$, X87 uses Riccati.
@@ -66,8 +69,7 @@ anyway ($L(0)$ is imaginary), so no reality argument closes the case.
 
 ## Unfinished runs, pending requests
 
-- Exact (char 0, all constants symbolic) run of the level-4 rows: see the end of `NOTES.md`.
-- No cluster requests.
+- None, apart from the order-8 run reported below (if it finished). No cluster requests.
 
 ## Next steps (not done)
 

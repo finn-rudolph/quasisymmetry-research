@@ -2,8 +2,8 @@
 
 **Exact source table:** X87's `swarm/X87/scratch/fast_7_4.json` (sha256 `c9035484...a1f`, regenerate with
 `swarm/sw run X87 swarm/X87/fast_pole.py 7 --order 4`). M179 reproduced it from the equations by a second route
-(`build.py`). The agreement is exact over $\mathbb Q$ for Q2, C32, Q3, C32r and C32i, for all three residual constraints and
-for all 17 solved jets. For C42, C43 and Q4 it holds mod three primes at independent random profile constants.
+(`build.py`, `exact_all.txt`). Every entry of all eight rows, all three residual constraints and all 17 solved jets agree exactly over
+$\mathbb Q$, with all profile constants symbolic. M179's own table is in its scratch (`exact_all.json`, sha256 `36a09acd...`).
 
 ## Variables and normalization
 
@@ -59,5 +59,6 @@ with coefficient $\nu^2(-\tfrac9{320}K+\tfrac{27}{320}X_0b_{11}-\tfrac{45}{512})
 
 All equations above are necessary on any such pole. Agreement with X87 holds **as polynomials** in the free variables after the
 common jet substitutions. No residual constraint was used in the comparisons. The reductions E1–E6 hold **modulo the earlier
-equations**, as stated. They were derived exactly on X87's table (`reduce7.txt`) and rederived mod $p$ on M179's own
-table, with $b_{20},b_{02},c_{30},c_{21},c_{03}$ symbolic and the other constants random (`reduce7_own_modp.txt`).
+equations**, as stated. They were derived exactly over $\mathbb Q$ on X87's table (`reduce7.txt`) and on M179's own exact
+table (`reduce7_own_exact.txt`; the two transcripts are byte-identical). They were also derived mod $p$ on an own table with
+$b_{20},b_{02},c_{30},c_{21},c_{03}$ symbolic (`reduce7_own_modp.txt`).
