@@ -33,9 +33,13 @@ particle losses, transport, finite orbit width, electric drift or stability.
 4. **Useful in practice?** As a cheap, accurate *diagnostic* of design-band local drift in fields inside its domain,
    yes: 0.3 ms per evaluation after a 0.4 s kernel build per surface, analytic gradient. As a stand-alone *design
    objective* at a few radii and one band, no improvement was shown, and it trades away unmeasured pitches and
-   radii. The combined objective (score + E, pre-registered in T3) was the most robust. Post hoc, the indicator
-   $\chi=(E/|w|)/\text{depth}$ separated the domain on all 45 surfaces. It is a cheap a-priori check of whether the
-   score applies at all.
+   radii. The combined objective (score + E, pre-registered in T3) was never far from the best step on any
+   criterion. Post hoc, the indicator $\chi=(E/|w|)/\text{depth}$ separated the domain on all 45 surfaces. It is a
+   cheap a-priori check of whether the score applies at all.
+5. **Post hoc (labelled):** the pitch loss disappears when the score is built on the wider band (E2). Sign-flip
+   pools, in which the usual QS norm is blind, test the coherence claim directly (E1). The sign information ranks
+   held-out drift almost perfectly in the radially uniform aspect-80 QH (+0.99). In the β=5% QH it is
+   anti-correlated (−0.41): phase cancellations are local in radius.
 
 ## 1. Data, ancestry, independence
 
@@ -124,12 +128,32 @@ reduce Q1 less than the other steps (Q1/Q1₀ = 0.60 vs 0.51 on QH β5%, ρ=.5):
 cancellation between modes at the training radii.
 
 ### Resolution and input checks
-[FILL rechecks.] Pre-registered base direct grid: error 2e-4 (QH β5%), 0.4–1% (HSX), <1e-5 (LS19) against
-converged grids (`conv.txt`). It under-resolves high-ν ripple, e.g. 22% on QA_asym; that was found and recorded
+Refined direct grid (128, 32, 96, 2048) on every T3 step and the T2 pool-0 decision candidates (`recheck_*`):
+QH β5% and LS19 A80 decisions are unchanged (max relative change 1e-4 and 1e-6). For HSX the max change is 0.55%,
+and the secondary-S T3 result is unchanged: score 0.692 / 0.463 vs Q1 0.797 / 0.627 at ρ = .25 / .5. HSX
+converged grid (64, 64, 256, 1024): max change 0.44%, secondary S T3 score 0.691 / 0.463 vs Q1 0.800 / 0.626
+(unchanged); HSX T2 stays undefined on both grids. Pre-registered base direct grid: error 2e-4 (QH β5%), 0.4–1% (HSX),
+<1e-5 (LS19) against converged grids (`conv.txt`). It under-resolves high-ν ripple, e.g. 22% on QA_asym; that was found and recorded
 before any T2/T3 output was read, and QA_asym is excluded by topology on every grid. Boozer truncation
 (40,24)→(56,32): ≤2e-5 on every quantity (`booz_res.txt`). Own transform: |B| roundtrip ≤2e-6. The Boozer
 Jacobian identity holds to 3e-5 (LP QA), 2e-4 (QH β5%) and 2e-3–1e-2 (HSX, a property of that low-resolution VMEC
 run; HSX values carry ~1% input uncertainty).
+
+### Post hoc exploration (not pre-registered; `explore.py`, labelled)
+- **E2, score trained on the wider band [.05,.95]** (same subspace and budgets as T3). The pitch tradeoff
+  disappears and most of the in-sample gain stays. QH β5% ρ=.5: training 0.447 (design-band score 0.440); held-out
+  excluded pitches 0.554 (design-band score 0.685, Q1 0.543); held-out design 0.552 (= Q1 0.552). LS19 A80 ρ=.5:
+  held-out design 0.487 (Q1 0.512, E 0.505), excluded 0.500 (design-band score 0.552). The pitch loss was a
+  property of the narrow frozen band. The radial-extrapolation loss on QH β5% remains.
+- **E1, sign-flip pools** (each off-line wave flips sign with probability ½ at all radii; Q1 is identical across
+  candidates). This isolates X166's coherence claim. QH β5%, 4 pools of 12: in-sample the score picks the best
+  (regret 0.02% vs random 14.8%, Spearman +0.99). On **held-out radii its ranking is anti-correlated with the
+  drift (Spearman −0.41)** and its pick is no better than random (11.1% vs 12.3%). E: 15.5%, Spearman +0.10.
+  In QH β5% the sign-coherent cancellations that the score sees are specific to the training radii. **LS19 A80, 4
+  pools: the opposite.** On held-out radii the score ranks at Spearman +0.99 with regret 0.00% (E 0.62%, Spearman
+  +0.66; random 2.20%). The candidates there differ by only 3.6% in drift, against 26% in QH β5%. So the coherence
+  information is real and transfers where the off-line spectrum keeps its shape across radii (aspect 80, near-axis
+  like). It is anti-informative where the shape changes with radius.
 
 ### Cost (per surface, 4 cores)
 Frozen kernel build 0.3–0.4 s, evaluation 0.2–0.4 ms; Q1+E 2–3 ms; direct $D_b$ (3 band pieces, base grid) ≈1 s.
@@ -148,9 +172,26 @@ Frozen kernel build 0.3–0.4 s, evaluation 0.2–0.4 ms; Q1+E 2–3 ms; direct 
   It predicts that training on more radii and the full simple band would remove most of the held-out losses. That
   is untested here.
 - When candidates differ by random amplitude changes, Q1 and E already rank held-out drift with rank correlation
-  ~0.95. The score's coherent phase information then has little left to add. Where X166 saw it matter (signed
-  interference within a k-block), the random-multiplier model rarely produces such cases. A pool built from
-  sign-changing or phase-rotating perturbations would test it directly (not done).
+  ~0.95. The score's coherent phase information then has little left to add. With sign flips (E1, post hoc) Q1 is
+  blind and the coherence term is all that matters. It then transfers to other radii **only when the off-line
+  spectrum keeps its shape with radius** (LS19 A80, +0.99). In QH β5% it reverses (−0.41). The interference
+  condition in a k-block, $c_{mk}/c_{m'k}\approx-W_{m'k}/W_{mk}$, involves the well shape and $w$, and the relative
+  amplitudes at each radius. A cancellation tuned at three radii is therefore not a property of the field. This is
+  the most direct evidence here on X166's central claim: **the claim holds locally (in radius and band) and
+  fails as a global design principle unless every radius and band of interest is trained**.
+
+**Confounders.**
+- (i) The in-sample advantage (T2a, T3 training) is built in: the score is the first variation of exactly that
+  truth.
+- (ii) The multiplier model keeps every wave's radial profile. That *favours* radial transfer of a score-trained
+  step, so real design changes, which reshape profiles, are unlikely to transfer better.
+- (iii) In T1 the direct drift carries $1/|w|$ and absolute flux units while Q1 and E do not. The transform-aware
+  baselines Q1/|w| and E/|w| did no better (146 and 149 of 153).
+- (iv) The candidate spread differs strongly between fields: 26% in QH β5%, 3.6% in LS19 A80 for sign flips. A
+  "win" on LS19 A80 is worth a few percent of drift.
+- (v) The base-grid numerical error (≤1% on HSX) is below every decisive difference reported, and the refined
+  rechecks confirm each decision.
+- (vi) The β5% QH shares its design school with LP2022. HSX, LS19 and the QA set do not.
 
 ## 4. Failures and exact scope
 
@@ -167,16 +208,18 @@ Frozen kernel build 0.3–0.4 s, evaluation 0.2–0.4 ms; Q1+E 2–3 ms; direct 
 
 ## 5. Unfinished runs, cluster
 
-[FILL.] No cluster requests.
+None: every run listed here finished. No cluster requests; the cluster was not needed, since all computations
+took minutes on four cores.
 
 ## 6. Ideas not pursued (next steps, with cost)
 
 1. Equilibrium-consistent T3: re-solve vacuum fields for boundary or coil changes (e.g. a Neumann source fit to the
    HSX or QH β5% boundary, as M13 did for LP) and redo T3 with the frozen score. About 1 day of workstation time;
    the decisive test the brief asks for.
-2. Train the score on all seven radii and the full simple band, or add the χ-based domain penalty. This tests the
-   overfitting explanation in §3. About 1 h with the present scripts.
-3. Phase-sensitive pools (sign flips and phase rotations within k-blocks), to isolate the coherence claim. About 30 min.
+2. Train the score on more radii (e.g. 5 training and 5 held-out, interleaved, including the edge). E2 already
+   shows that the wide band removes the pitch loss. About 1 h with the present scripts.
+3. Phase rotations (not only sign flips) and pools on further radially non-uniform fields, to map when the
+   coherence information transfers. About 30 min per configuration.
 4. Test the χ domain indicator prospectively on further public configurations (W7-X, ARIES-CS, QUASR samples). Minutes
    per configuration once the inputs are staged.
 
@@ -190,6 +233,7 @@ for c in QHb5 HSX LS54; do SW_THREADS=4 SW_TIMEOUT=3600 swarm/sw run M182 -u swa
 for c in QHb5 HSX LS54; do SW_THREADS=4 SW_TIMEOUT=3600 swarm/sw run M182 -u swarm/M182/t23.py t2 t2_$c.json $c base 4; done
 for c in QHb5 HSX LS54; do SW_THREADS=4 SW_TIMEOUT=3600 swarm/sw run M182 -u swarm/M182/recheck.py $c refined; done
 SW_THREADS=4 SW_TIMEOUT=3600 swarm/sw run M182 -u swarm/M182/recheck.py HSX conv
+for c in QHb5 LS54; do SW_THREADS=2 swarm/sw run M182 -u swarm/M182/explore.py e2 $c; SW_THREADS=2 swarm/sw run M182 -u swarm/M182/explore.py e1 $c; done   # post hoc
 python3 swarm/M182/analyze.py > swarm/M182/analysis.txt; python3 swarm/M182/domain.py; python3 swarm/M182/perseg.py QHb5 HSX LS54
 SW_THREADS=2 swarm/sw run M182 -u swarm/M182/test_res.py QAasym 0.5; SW_THREADS=2 swarm/sw run M182 -u swarm/M182/test_conv.py HSX:0.5 HSX:0.8 QHb5:0.5
 SW_THREADS=1 swarm/sw run M182 -u swarm/M182/test_booz_res.py QHb5 HSX LS54

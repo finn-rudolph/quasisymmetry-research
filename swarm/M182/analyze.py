@@ -226,6 +226,40 @@ def t3_table(t3s):
     return out
 
 
+def explore_e1():
+    """POST HOC: sign-flip pools (Q1 identical across candidates; Q1 choice = random)."""
+    from scipy.stats import spearmanr
+    print("\n== POST HOC E1: sign-flip pools (Q1 constant by construction) ==")
+    for cfg in FRESH:
+        e1 = load(f"explore_e1_{cfg}.json")
+        if not e1:
+            continue
+        for crit, role, idx in (("T_design", "T", [1]), ("H_design", "H", [1]), ("H_wide", "H", [0, 1, 2]),
+                                ("H_excl", "H", [0, 2])):
+            reg = {m: [] for m in ("R", "E", "random")}
+            rho = {m: [] for m in ("R", "E")}
+            spread = []
+            for pool in e1["pools"]:
+                cands = pool["cands"]
+                vals, nk, ns = common_values([c["raw"] for c in cands], role, idx)
+                if vals is None:
+                    continue
+                vals = np.array(vals)
+                best = vals.min()
+                spread.append(vals.max() / best - 1)
+                for m in ("R", "E"):
+                    i = int(np.argmin([c["metrics"][m] for c in cands]))
+                    reg[m].append(vals[i] / best - 1)
+                    rho[m].append(spearmanr([c["metrics"][m] for c in cands], vals)[0])
+                reg["random"].append(float(np.mean(vals / best - 1)))
+            if reg["R"]:
+                q1 = [c["metrics"]["Q1"] for p in e1["pools"] for c in p["cands"]]
+                print(f"  {cfg} {crit}: pools={len(reg['R'])} mean regret % score={np.mean(reg['R'])*100:.2f} "
+                      f"E={np.mean(reg['E'])*100:.2f} random(=Q1)={np.mean(reg['random'])*100:.2f}; pool spread max/min-1 "
+                      f"median {np.median(spread)*100:.1f}%; Spearman score {np.median(rho['R']):+.2f} E {np.median(rho['E']):+.2f}"
+                      f"  [Q1 rel spread {np.ptp(q1)/np.mean(q1):.1e}]")
+
+
 def rechecks():
     print("\n== Resolution rechecks (PROTOCOL_CHANGES 4 and 13:28) ==")
     for cfg in FRESH:
@@ -251,8 +285,15 @@ def rechecks():
                         print(f"    rho={rho}: H_design " + " ".join(f"{o}={r:.4f}" for o, r in rel.items()) +
                               f" -> R {'wins' if rel['R'] < min(rel['Q1'], rel['E']) else 'does not win'}")
                     else:
-                        print(f"    rho={rho}: H_design undefined on this grid (non-simple) " +
+                        print(f"    rho={rho}: H_design undefined on this grid (non-simple or not yet run) " +
                               " ".join(f"{o}={'def' if v is not None else 'n/a'}" for o, v in vals.items()))
+                    labs = ["start"] + [f"{rho}:{o}" for o in ("Q1", "E", "R", "joint")]
+                    if all(lab in rc["t3"] for lab in labs):
+                        raws = [rc["t3"][lab]["raw"] for lab in labs]
+                        v, nk, ns = common_values(raws, "H", [1])
+                        if v is not None:
+                            print(f"      secondary S H_design({nk}/{ns}): " +
+                                  " ".join(f"{o}={x / v[0]:.4f}" for o, x in zip(("Q1", "E", "R", "joint"), v[1:])))
             t2 = load(f"t2_{cfg}.json")
             if rc["t2"] and t2:
                 cands = [p for p in t2["pools"] if p["pool"] == 0][0]["cands"]
@@ -285,3 +326,4 @@ if __name__ == "__main__":
         t3_table(t3s)
         secondary_t3(t3s)
     rechecks()
+    explore_e1()

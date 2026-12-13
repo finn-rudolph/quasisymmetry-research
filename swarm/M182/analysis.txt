@@ -1,0 +1,185 @@
+== T0 fidelity (design band, base grid; refined in brackets) ==
+F     NCSX    s=0.177 roles=T   w=+0.465 Db=9.5102e-04 refchg=5.7e-03 simple=NO (28/123) Dlin/Db=0.9978 [0.9921] guard-bypassed Q1=3.048e-03 E=1.449e-02 Pb=0.1247 fft=1.0e+00
+F     NCSX    s=0.490 roles=T   w=+0.556 Db=2.7343e-03 refchg=3.7e-02 simple=NO (85/352) Dlin/Db=- [-] score n/a: Insufficient first-harmonic dominance fo Q1=8.519e-03 E=4.787e-02 Pb=0.1470 fft=2.0e+00
+F     NCSX    s=0.802 roles=T   w=+0.648 Db=4.6403e-03 refchg=4.4e-02 simple=NO (188/759) Dlin/Db=- [-] score n/a: Insufficient first-harmonic dominance fo Q1=1.726e-02 E=1.014e-01 Pb=0.1563 fft=2.4e+00
+F     NCSX    s=0.094 roles=H   w=+0.437 Db=4.9133e-04 refchg=2.1e-02 simple=NO (20/85) Dlin/Db=0.9692 [0.9898] guard-bypassed Q1=1.852e-03 E=8.343e-03 Pb=0.1095 fft=8.3e-01
+F     NCSX    s=0.385 roles=H   w=+0.525 Db=2.2543e-03 refchg=3.1e-02 simple=NO (66/262) Dlin/Db=- [-] score n/a: Insufficient first-harmonic dominance fo Q1=6.491e-03 E=3.479e-02 Pb=0.1425 fft=1.6e+00
+F     NCSX    s=0.698 roles=H   w=+0.621 Db=4.0050e-03 refchg=2.1e-02 simple=NO (125/517) Dlin/Db=- [-] score n/a: Insufficient first-harmonic dominance fo Q1=1.369e-02 E=8.049e-02 Pb=0.1535 fft=2.2e+00
+F     NCSX    s=0.990 roles=H   w=+0.656 Db=6.7937e-03 refchg=6.2e-02 simple=NO (356/1451) Dlin/Db=- [-] score n/a: Insufficient first-harmonic dominance fo Q1=2.558e-02 E=1.520e-01 Pb=0.1638 fft=3.2e+00
+F     LSP53   s=0.050 roles=TH  w=-0.300 Db=1.1167e-03 refchg=5.2e-01 simple=NO (1024/4096) Dlin/Db=1.4493 [2.9946] guard-bypassed Q1=4.962e-03 E=2.745e-02 Pb=0.0546 fft=5.5e+00
+F     LSP53   s=0.470 roles=TH  w=-0.309 Db=2.7622e-03 refchg=3.0e-01 simple=NO (554/2267) Dlin/Db=0.9878 [1.4111] guard-bypassed Q1=7.694e-03 E=3.970e-02 Pb=0.1560 fft=3.7e+00
+      eps-scaling: eps=0.2500: Db/(eps*Dlin)=1.16071 ns=10, eps=0.0625: Db/(eps*Dlin)=1.08246 ns=0
+F     LSP53   s=0.950 roles=TH  w=-0.319 Db=5.3594e-03 refchg=4.5e-01 simple=NO (678/2791) Dlin/Db=0.9136 [1.6679] guard-bypassed Q1=1.612e-02 E=9.302e-02 Pb=0.1895 fft=2.7e+00
+F     QAasym  s=0.194 roles=T   w=-0.207 Db=7.5679e-04 refchg=3.7e-01 simple=NO (481/1941) Dlin/Db=0.8348 [1.3213] guard-bypassed Q1=1.757e-03 E=7.843e-03 Pb=0.0843 fft=3.3e+00
+F     QAasym  s=0.500 roles=T   w=-0.313 Db=7.1783e-04 refchg=2.1e-01 simple=NO (121/513) Dlin/Db=0.9118 [1.1495] guard-bypassed Q1=2.095e-03 E=1.050e-02 Pb=0.1137 fft=1.8e+00
+      eps-scaling: eps=0.2500: Db/(eps*Dlin)=1.25528 ns=0, eps=0.0625: Db/(eps*Dlin)=1.22288 ns=0
+F     QAasym  s=0.806 roles=T   w=-0.347 Db=1.2208e-03 refchg=3.0e-01 simple=NO (186/758) Dlin/Db=0.7959 [1.1309] guard-bypassed Q1=3.393e-03 E=1.991e-02 Pb=0.1302 fft=1.3e+00
+F     QAasym  s=0.092 roles=H   w=-0.163 Db=5.1327e+69 refchg=1.0e+00 simple=NO (992/4005) Dlin/Db=0.0000 [1.3776] guard-bypassed Q1=1.781e-03 E=8.941e-03 Pb=358009128612822673648630991685968404857026440995012703550553359271010501894783420327919536926607170090816469048419982305849824113873328598417408.0000 fft=1.0e+00
+F     QAasym  s=0.357 roles=H   w=-0.271 Db=5.8875e-04 refchg=1.3e-01 simple=NO (166/667) Dlin/Db=0.9843 [1.1329] guard-bypassed Q1=1.783e-03 E=7.897e-03 Pb=0.1042 fft=2.2e+00
+F     QAasym  s=0.643 roles=H   w=-0.339 Db=9.2578e-04 refchg=2.5e-01 simple=NO (142/585) Dlin/Db=0.8485 [1.1255] guard-bypassed Q1=2.645e-03 E=1.453e-02 Pb=0.1218 fft=1.4e+00
+F     QAasym  s=0.949 roles=H   w=-0.334 Db=1.5641e-03 refchg=3.4e-01 simple=NO (243/996) Dlin/Db=0.7362 [1.1127] guard-bypassed Q1=4.075e-03 E=2.504e-02 Pb=0.1373 fft=1.6e+00
+F     HSX     s=0.198 roles=T   w=-2.974 Db=9.1151e-04 refchg=2.1e-03 simple=yes Dlin/Db=0.9826 [0.9805] guard-bypassed Q1=3.473e-03 E=5.857e-02 Pb=0.1492 fft=1.9e-01
+F     HSX     s=0.500 roles=T   w=-2.954 Db=1.6115e-03 refchg=3.5e-03 simple=yes Dlin/Db=0.9930 [0.9965] guard-bypassed Q1=5.908e-03 E=9.385e-02 Pb=0.1823 fft=2.3e-01
+      eps-scaling: eps=0.2500: Db/(eps*Dlin)=0.99601 ns=0, eps=0.0625: Db/(eps*Dlin)=0.99866 ns=0
+F     HSX     s=0.802 roles=T   w=-2.928 Db=2.4074e-03 refchg=1.4e-02 simple=NO (0/4) Dlin/Db=0.9796 [0.9938] guard-bypassed Q1=9.148e-03 E=1.443e-01 Pb=0.1985 fft=2.3e-01
+F     HSX     s=0.103 roles=H   w=-2.976 Db=6.9672e-04 refchg=1.9e-02 simple=NO (8/34) Dlin/Db=0.9491 [0.9318] guard-bypassed Q1=3.023e-03 E=5.092e-02 Pb=0.1278 fft=5.0e-01
+F     HSX     s=0.357 roles=H   w=-2.964 Db=1.2684e-03 refchg=2.0e-03 simple=yes Dlin/Db=1.0011 [0.9992] guard-bypassed Q1=4.661e-03 E=7.548e-02 Pb=0.1701 fft=1.3e-01
+F     HSX     s=0.643 roles=H   w=-2.943 Db=1.9638e-03 refchg=5.0e-03 simple=yes Dlin/Db=0.9893 [0.9943] guard-bypassed Q1=7.316e-03 E=1.154e-01 Pb=0.1912 fft=1.7e-01
+F     HSX     s=0.944 roles=H   w=-2.912 Db=2.7718e-03 refchg=1.3e-02 simple=NO (4/12) Dlin/Db=- [-] score n/a: Insufficient first-harmonic dominance fo Q1=1.107e-02 E=1.764e-01 Pb=0.2033 fft=2.9e-01
+F     QHb5    s=0.198 roles=T   w=+2.826 Db=4.4223e-04 refchg=6.9e-07 simple=yes Dlin/Db=1.0021 [1.0021] guard ok Q1=1.620e-03 E=6.933e-03 Pb=0.1773 fft=7.2e-05
+F     QHb5    s=0.502 roles=T   w=+2.902 Db=1.2460e-04 refchg=1.6e-04 simple=yes Dlin/Db=1.0025 [1.0026] guard ok Q1=9.855e-04 E=4.730e-03 Pb=0.2239 fft=4.0e-04
+      eps-scaling: eps=0.2500: Db/(eps*Dlin)=0.99947 ns=0, eps=0.0625: Db/(eps*Dlin)=0.99999 ns=0
+F     QHb5    s=0.802 roles=T   w=+2.967 Db=5.6380e-04 refchg=1.0e-05 simple=yes Dlin/Db=1.0002 [1.0002] guard ok Q1=1.613e-03 E=7.826e-03 Pb=0.2483 fft=3.5e-05
+F     QHb5    s=0.102 roles=H   w=+2.792 Db=4.0906e-04 refchg=6.6e-08 simple=yes Dlin/Db=1.0023 [1.0023] guard ok Q1=1.601e-03 E=6.958e-03 Pb=0.1496 fft=3.2e-05
+F     QHb5    s=0.347 roles=H   w=+2.864 Db=3.4895e-04 refchg=6.6e-06 simple=yes Dlin/Db=1.0016 [1.0016] guard ok Q1=1.419e-03 E=5.891e-03 Pb=0.2047 fft=1.3e-04
+F     QHb5    s=0.652 roles=H   w=+2.939 Db=2.8047e-04 refchg=5.9e-05 simple=yes Dlin/Db=1.0004 [1.0004] guard ok Q1=9.629e-04 E=5.794e-03 Pb=0.2376 fft=1.6e-04
+F     QHb5    s=0.948 roles=H   w=+2.958 Db=4.0647e-04 refchg=6.3e-05 simple=yes Dlin/Db=1.0012 [1.0013] guard ok Q1=1.725e-03 E=8.116e-03 Pb=0.2575 fft=3.5e-04
+A     LPQA    s=0.201 roles=T   w=-0.420 Db=9.1226e-06 refchg=3.4e-04 simple=yes Dlin/Db=1.0003 [1.0007] guard ok Q1=3.735e-05 E=1.286e-04 Pb=0.1338 fft=1.7e-04
+A     LPQA    s=0.500 roles=T   w=-0.420 Db=7.4011e-06 refchg=5.4e-04 simple=yes Dlin/Db=0.9990 [0.9996] guard ok Q1=2.405e-05 E=8.123e-05 Pb=0.1703 fft=8.6e-05
+      eps-scaling: eps=0.2500: Db/(eps*Dlin)=1.00067 ns=0, eps=0.0625: Db/(eps*Dlin)=1.00059 ns=0
+A     LPQA    s=0.799 roles=T   w=-0.420 Db=3.6871e-05 refchg=2.2e-04 simple=yes Dlin/Db=0.9986 [0.9988] guard ok Q1=1.114e-04 E=3.420e-04 Pb=0.1930 fft=1.1e-04
+A     LPQA    s=0.098 roles=H   w=-0.420 Db=1.1931e-05 refchg=3.3e-04 simple=yes Dlin/Db=1.0004 [1.0007] guard ok Q1=5.243e-05 E=1.886e-04 Pb=0.1111 fft=3.3e-04
+A     LPQA    s=0.350 roles=H   w=-0.420 Db=3.0230e-06 refchg=2.4e-03 simple=yes Dlin/Db=0.9978 [1.0001] guard ok Q1=1.219e-05 E=3.597e-05 Pb=0.1549 fft=9.8e-05
+A     LPQA    s=0.650 roles=H   w=-0.420 Db=2.0074e-05 refchg=2.5e-04 simple=yes Dlin/Db=0.9988 [0.9991] guard ok Q1=6.315e-05 E=2.013e-04 Pb=0.1826 fft=8.3e-05
+A     LPQA    s=0.949 roles=H   w=-0.420 Db=5.8610e-05 refchg=1.6e-04 simple=yes Dlin/Db=0.9987 [0.9989] guard ok Q1=1.713e-04 E=5.106e-04 Pb=0.2020 fft=1.4e-04
+F2    LS54    s=0.210 roles=T   w=-2.856 Db=1.0541e-05 refchg=1.2e-06 simple=yes Dlin/Db=0.9994 [0.9994] guard ok Q1=6.749e-05 E=1.395e-03 Pb=0.0569 fft=2.0e-05
+F2    LS54    s=0.500 roles=T   w=-2.856 Db=1.1864e-05 refchg=4.6e-07 simple=yes Dlin/Db=1.0000 [1.0000] guard ok Q1=6.843e-05 E=1.416e-03 Pb=0.0708 fft=9.5e-06
+      eps-scaling: eps=0.2500: Db/(eps*Dlin)=0.99993 ns=0, eps=0.0625: Db/(eps*Dlin)=0.99998 ns=0
+F2    LS54    s=0.790 roles=T   w=-2.856 Db=1.2687e-05 refchg=2.9e-07 simple=yes Dlin/Db=1.0004 [1.0004] guard ok Q1=6.963e-05 E=1.432e-03 Pb=0.0795 fft=7.5e-06
+F2    LS54    s=0.113 roles=H   w=-2.856 Db=9.7349e-06 refchg=2.7e-06 simple=yes Dlin/Db=0.9987 [0.9987] guard ok Q1=6.723e-05 E=1.387e-03 Pb=0.0487 fft=5.9e-05
+F2    LS54    s=0.339 roles=H   w=-2.856 Db=1.1240e-05 refchg=7.1e-07 simple=yes Dlin/Db=0.9998 [0.9998] guard ok Q1=6.789e-05 E=1.405e-03 Pb=0.0642 fft=1.2e-05
+F2    LS54    s=0.661 roles=H   w=-2.856 Db=1.2351e-05 refchg=3.5e-07 simple=yes Dlin/Db=1.0002 [1.0002] guard ok Q1=6.906e-05 E=1.425e-03 Pb=0.0760 fft=8.1e-06
+F2    LS54    s=0.952 roles=H   w=-2.856 Db=1.3055e-05 refchg=2.5e-07 simple=yes Dlin/Db=1.0005 [1.0005] guard ok Q1=7.046e-05 E=1.440e-03 Pb=0.0833 fft=6.7e-06
+T0: fresh items 38, simple 18, score applicable & simple 18, |ratio-1|>0.2: 0  -> pass (criterion: > 1/3 of applicable)
+    ratio range 0.9826 .. 1.0025, median |ratio-1| 1.18e-03
+
+== T1 pairwise order agreement with direct D_b (fresh, simple, score applicable; design band) ==
+  all n=18: R=153/153  Q1=148/153  E=149/153  Q1/|w|=146/153  E/|w|=149/153  S_half=150/153
+  T   n=8: R=28/28  Q1=27/28  E=28/28  Q1/|w|=27/28  E/|w|=28/28  S_half=28/28
+  H   n=10: R=45/45  Q1=44/45  E=44/45  Q1/|w|=44/45  E/|w|=44/45  S_half=44/45
+
+== T2 selection at matched budget (regret = pick/best - 1 in direct D_b) ==
+  HSX     pool 0: picks R=5 Q1=0 E=6  T_design:R=n/a,Q1=n/a,E=n/a  H_design:R=n/a,Q1=n/a,E=n/a  H_wide:R=n/a,Q1=n/a,E=n/a  H_excl:R=n/a,Q1=n/a,E=n/a
+  HSX     pool 1: picks R=1 Q1=1 E=8  T_design:R=n/a,Q1=n/a,E=n/a  H_design:R=n/a,Q1=n/a,E=n/a  H_wide:R=n/a,Q1=n/a,E=n/a  H_excl:R=n/a,Q1=n/a,E=n/a
+  HSX     pool 2: picks R=3 Q1=8 E=2  T_design:R=n/a,Q1=n/a,E=n/a  H_design:R=n/a,Q1=n/a,E=n/a  H_wide:R=n/a,Q1=n/a,E=n/a  H_excl:R=n/a,Q1=n/a,E=n/a
+  HSX     pool 3: picks R=8 Q1=5 E=5  T_design:R=n/a,Q1=n/a,E=n/a  H_design:R=n/a,Q1=n/a,E=n/a  H_wide:R=n/a,Q1=n/a,E=n/a  H_excl:R=n/a,Q1=n/a,E=n/a
+  QHb5    pool 0: picks R=8 Q1=3 E=3  T_design:R=0.0%,Q1=4.1%,E=4.1%  H_design:R=8.9%,Q1=0.0%,E=0.0%  H_wide:R=17.7%,Q1=0.0%,E=0.0%  H_excl:R=52.5%,Q1=0.0%,E=0.0%
+  QHb5    pool 1: picks R=6 Q1=6 E=1  T_design:R=0.0%,Q1=0.0%,E=12.5%  H_design:R=0.0%,Q1=0.0%,E=1.9%  H_wide:R=8.1%,Q1=8.1%,E=0.0%  H_excl:R=47.2%,Q1=47.2%,E=0.0%
+  QHb5    pool 2: picks R=9 Q1=11 E=11  T_design:R=0.0%,Q1=6.7%,E=6.7%  H_design:R=9.7%,Q1=0.0%,E=0.0%  H_wide:R=11.9%,Q1=0.0%,E=0.0%  H_excl:R=20.6%,Q1=0.0%,E=0.0%
+  QHb5    pool 3: picks R=7 Q1=10 E=10  T_design:R=0.0%,Q1=31.3%,E=31.3%  H_design:R=0.0%,Q1=16.4%,E=16.4%  H_wide:R=0.0%,Q1=13.3%,E=13.3%  H_excl:R=20.0%,Q1=27.2%,E=27.2%
+  LS54    pool 0: picks R=0 Q1=0 E=0  T_design:R=0.0%,Q1=0.0%,E=0.0%  H_design:R=0.0%,Q1=0.0%,E=0.0%  H_wide:R=0.0%,Q1=0.0%,E=0.0%  H_excl:R=0.0%,Q1=0.0%,E=0.0%
+  LS54    pool 1: picks R=9 Q1=9 E=9  T_design:R=0.0%,Q1=0.0%,E=0.0%  H_design:R=0.0%,Q1=0.0%,E=0.0%  H_wide:R=0.0%,Q1=0.0%,E=0.0%  H_excl:R=0.0%,Q1=0.0%,E=0.0%
+  LS54    pool 2: picks R=4 Q1=4 E=4  T_design:R=0.0%,Q1=0.0%,E=0.0%  H_design:R=0.0%,Q1=0.0%,E=0.0%  H_wide:R=0.0%,Q1=0.0%,E=0.0%  H_excl:R=0.0%,Q1=0.0%,E=0.0%
+  LS54    pool 3: picks R=5 Q1=5 E=5  T_design:R=0.0%,Q1=0.0%,E=0.0%  H_design:R=0.0%,Q1=0.0%,E=0.0%  H_wide:R=0.0%,Q1=0.0%,E=0.0%  H_excl:R=0.0%,Q1=0.0%,E=0.0%
+  a: S_T design: pools=8 median regret % R=0.00 Q1=0.00 E=2.07 random=71.87 | max R=0.00 Q1=31.30 E=31.30 | R vs better(Q1,E): better 3, tie 5, worse 0
+  b: S_H design (primary): pools=8 median regret % R=0.00 Q1=0.00 E=0.00 random=74.17 | max R=9.67 Q1=16.44 E=16.44 | R vs better(Q1,E): better 1, tie 5, worse 2
+  c: S_H wide: pools=8 median regret % R=0.00 Q1=0.00 E=0.00 random=72.24 | max R=17.69 Q1=13.33 E=13.33 | R vs better(Q1,E): better 1, tie 4, worse 3
+  d: S_H excluded pieces: pools=8 median regret % R=9.99 Q1=0.00 E=0.00 random=69.98 | max R=52.48 Q1=47.24 E=27.18 | R vs better(Q1,E): better 1, tie 4, worse 3
+  candidates x training surfaces with frozen guard rejected: 144/432
+
+== T2 secondary analysis S (surface-level exclusion; amendment 13:21) ==
+  T_design: pools=9 median regret % R=0.00 Q1=0.00 E=4.13 random=71.86; R vs better(Q1,E): better 3, tie 6, worse 0
+     surfaces used: HSX:1(1/3) QHb5:0(3/3) QHb5:1(3/3) QHb5:2(3/3) QHb5:3(3/3) LS54:0(3/3) LS54:1(3/3) LS54:2(3/3) LS54:3(3/3)
+  H_design: pools=8 median regret % R=0.00 Q1=0.00 E=0.00 random=74.17; R vs better(Q1,E): better 1, tie 5, worse 2
+     surfaces used: QHb5:0(4/4) QHb5:1(4/4) QHb5:2(4/4) QHb5:3(4/4) LS54:0(4/4) LS54:1(4/4) LS54:2(4/4) LS54:3(4/4)
+  H_wide: pools=8 median regret % R=0.00 Q1=0.00 E=0.00 random=72.24; R vs better(Q1,E): better 1, tie 4, worse 3
+     surfaces used: QHb5:0(4/4) QHb5:1(4/4) QHb5:2(4/4) QHb5:3(4/4) LS54:0(4/4) LS54:1(4/4) LS54:2(4/4) LS54:3(4/4)
+  H_excl: pools=8 median regret % R=9.99 Q1=0.00 E=0.00 random=69.98; R vs better(Q1,E): better 1, tie 4, worse 3
+     surfaces used: QHb5:0(4/4) QHb5:1(4/4) QHb5:2(4/4) QHb5:3(4/4) LS54:0(4/4) LS54:1(4/4) LS54:2(4/4) LS54:3(4/4)
+
+== T2 post hoc: Spearman rank correlation, metric on S_T vs direct (median over pools) ==
+  T_design (S rule, 9 pools): R: median +1.00 [min +0.97]  Q1: median +0.97 [min +0.43]  E: median +0.94 [min -0.22]
+  H_design (S rule, 8 pools): R: median +0.97 [min +0.83]  Q1: median +0.95 [min +0.88]  E: median +0.97 [min +0.85]
+  H_excl (S rule, 8 pools): R: median +0.94 [min +0.76]  Q1: median +0.96 [min +0.80]  E: median +0.97 [min +0.90]
+
+== T3 one constrained step at matched budget ==
+  HSX start: T_design=1.7534e-03
+    rho=0.25 Q1     budget=0.250 pred=0.778 T_design=0.8231 H_design=n/a H_wide=n/a H_excl=n/a  Q1/Q1_0=0.778 E/E0=0.821 R/R0=0.814
+    rho=0.25 E      budget=0.250 pred=0.671 T_design=0.8164 H_design=n/a H_wide=n/a H_excl=n/a  Q1/Q1_0=0.898 E/E0=0.670 R/R0=0.836
+    rho=0.25 R      budget=0.250 pred=0.705 T_design=0.6870 H_design=n/a H_wide=n/a H_excl=n/a  Q1/Q1_0=0.875 E/E0=0.776 R/R0=0.705
+    rho=0.25 joint  budget=0.250 pred=0.717 T_design=0.7098 H_design=n/a H_wide=n/a H_excl=n/a  Q1/Q1_0=0.870 E/E0=0.704 R/R0=0.729
+    rho=0.50 Q1     budget=0.500 pred=0.579 T_design=0.6401 H_design=n/a H_wide=n/a H_excl=n/a  Q1/Q1_0=0.579 E/E0=0.688 R/R0=0.656
+    rho=0.50 E      budget=0.500 pred=0.550 T_design=0.6379 H_design=n/a H_wide=n/a H_excl=n/a  Q1/Q1_0=0.760 E/E0=0.550 R/R0=0.654
+    rho=0.50 R      budget=0.500 pred=0.492 T_design=0.4770 H_design=n/a H_wide=n/a H_excl=n/a  Q1/Q1_0=0.779 E/E0=0.624 R/R0=0.492
+    rho=0.50 joint  budget=0.500 pred=0.545 T_design=0.4956 H_design=n/a H_wide=n/a H_excl=n/a  Q1/Q1_0=0.758 E/E0=0.577 R/R0=0.510
+  QHb5 start: T_design=4.1991e-04 T_wide=4.6743e-04 T_excl=2.0536e-04 H_design=3.6503e-04 H_wide=4.1297e-04 H_excl=1.9313e-04
+    rho=0.25 Q1     budget=0.250 pred=0.753 T_design=0.7546 H_design=0.7701 H_wide=0.7691 H_excl=0.7654  Q1/Q1_0=0.753 E/E0=0.776 R/R0=0.754
+    rho=0.25 E      budget=0.250 pred=0.737 T_design=0.7738 H_design=0.7929 H_wide=0.7771 H_excl=0.7177  Q1/Q1_0=0.779 E/E0=0.737 R/R0=0.773
+    rho=0.25 R      budget=0.250 pred=0.710 T_design=0.7102 H_design=0.7900 H_wide=0.8020 H_excl=0.8435  Q1/Q1_0=0.796 E/E0=0.822 R/R0=0.710
+    rho=0.25 joint  budget=0.250 pred=0.742 T_design=0.7314 H_design=0.7739 H_wide=0.7660 H_excl=0.7373  Q1/Q1_0=0.774 E/E0=0.752 R/R0=0.731
+    rho=0.50 Q1     budget=0.500 pred=0.508 T_design=0.5131 H_design=0.5521 H_wide=0.5500 H_excl=0.5426  Q1/Q1_0=0.508 E/E0=0.571 R/R0=0.513
+    rho=0.50 E      budget=0.500 pred=0.529 T_design=0.5237 H_design=0.5703 H_wide=0.5533 H_excl=0.4879  Q1/Q1_0=0.531 E/E0=0.529 R/R0=0.523
+    rho=0.50 R      budget=0.500 pred=0.440 T_design=0.4404 H_design=0.5693 H_wide=0.5964 H_excl=0.6848  Q1/Q1_0=0.597 E/E0=0.666 R/R0=0.440
+    rho=0.50 joint  budget=0.500 pred=0.511 T_design=0.4738 H_design=0.5457 H_wide=0.5369 H_excl=0.5041  Q1/Q1_0=0.539 E/E0=0.546 R/R0=0.473
+  LS54 start: T_design=1.1730e-05 T_wide=1.4233e-05 T_excl=8.0601e-06 H_design=1.1663e-05 H_wide=1.4156e-05 H_excl=8.0228e-06
+    rho=0.25 Q1     budget=0.250 pred=0.751 T_design=0.7548 H_design=0.7555 H_wide=0.7539 H_excl=0.7506  Q1/Q1_0=0.751 E/E0=0.751 R/R0=0.755
+    rho=0.25 E      budget=0.250 pred=0.740 T_design=0.7500 H_design=0.7507 H_wide=0.7493 H_excl=0.7465  Q1/Q1_0=0.760 E/E0=0.740 R/R0=0.750
+    rho=0.25 R      budget=0.250 pred=0.734 T_design=0.7334 H_design=0.7314 H_wide=0.7480 H_excl=0.7820  Q1/Q1_0=0.773 E/E0=0.758 R/R0=0.734
+    rho=0.25 joint  budget=0.250 pred=0.741 T_design=0.7378 H_design=0.7371 H_wide=0.7444 H_excl=0.7595  Q1/Q1_0=0.762 E/E0=0.744 R/R0=0.738
+    rho=0.50 Q1     budget=0.500 pred=0.503 T_design=0.5105 H_design=0.5121 H_wide=0.5089 H_excl=0.5023  Q1/Q1_0=0.503 E/E0=0.502 R/R0=0.511
+    rho=0.50 E      budget=0.500 pred=0.488 T_design=0.5030 H_design=0.5046 H_wide=0.5020 H_excl=0.4964  Q1/Q1_0=0.516 E/E0=0.488 R/R0=0.503
+    rho=0.50 R      budget=0.500 pred=0.478 T_design=0.4780 H_design=0.4771 H_wide=0.5023 H_excl=0.5518  Q1/Q1_0=0.541 E/E0=0.518 R/R0=0.478
+    rho=0.50 joint  budget=0.500 pred=0.490 T_design=0.4855 H_design=0.4855 H_wide=0.4951 H_excl=0.5148  Q1/Q1_0=0.520 E/E0=0.494 R/R0=0.486
+  decisions (held-out design band; wide-band guard):
+    HSX rho=0.25: undefined (non-simple)
+    HSX rho=0.5: undefined (non-simple)
+    LS54 rho=0.25: H_design R=0.7314 Q1=0.7555 E=0.7507 joint=0.7371 -> R wins; wide-band within 10%: True
+    LS54 rho=0.5: H_design R=0.4771 Q1=0.5121 E=0.5046 joint=0.4855 -> R wins; wide-band within 10%: True
+    QHb5 rho=0.25: H_design R=0.7900 Q1=0.7701 E=0.7929 joint=0.7739 -> R does not win; wide-band within 10%: True
+    QHb5 rho=0.5: H_design R=0.5693 Q1=0.5521 E=0.5703 joint=0.5457 -> R does not win; wide-band within 10%: True
+
+== T3 secondary analysis S (surface-level exclusion) ==
+  HSX rho=0.25: H_design(2/4): Q1=0.7904 E=0.8339 R=0.6904 joint=0.7190 | H_wide: undefined | T_design(3/3): Q1=0.8231 E=0.8164 R=0.6870 joint=0.7098
+  HSX rho=0.5: H_design(2/4): Q1=0.6239 E=0.6421 R=0.4618 joint=0.4861 | H_wide: undefined | T_design(3/3): Q1=0.6401 E=0.6379 R=0.4770 joint=0.4956
+  QHb5 rho=0.25: H_design(4/4): Q1=0.7701 E=0.7929 R=0.7900 joint=0.7739 | H_wide(4/4): Q1=0.7691 E=0.7771 R=0.8020 joint=0.7660 | T_design(3/3): Q1=0.7546 E=0.7738 R=0.7102 joint=0.7314
+  QHb5 rho=0.5: H_design(4/4): Q1=0.5521 E=0.5703 R=0.5693 joint=0.5457 | H_wide(4/4): Q1=0.5500 E=0.5533 R=0.5964 joint=0.5369 | T_design(3/3): Q1=0.5131 E=0.5237 R=0.4404 joint=0.4738
+  LS54 rho=0.25: H_design(4/4): Q1=0.7555 E=0.7507 R=0.7314 joint=0.7371 | H_wide(4/4): Q1=0.7539 E=0.7493 R=0.7480 joint=0.7444 | T_design(3/3): Q1=0.7548 E=0.7500 R=0.7334 joint=0.7378
+  LS54 rho=0.5: H_design(4/4): Q1=0.5121 E=0.5046 R=0.4771 joint=0.4855 | H_wide(4/4): Q1=0.5089 E=0.5020 R=0.5023 joint=0.4951 | T_design(3/3): Q1=0.5105 E=0.5030 R=0.4780 joint=0.4855
+
+== Resolution rechecks (PROTOCOL_CHANGES 4 and 13:28) ==
+  HSX refined T3: 9 fields, max |rel change| vs base 5.53e-03
+    rho=0.25: H_design undefined on this grid (non-simple or not yet run) Q1=n/a E=n/a R=n/a joint=n/a
+      secondary S H_design(2/4): Q1=0.7966 E=0.8364 R=0.6921 joint=0.7211
+    rho=0.5: H_design undefined on this grid (non-simple or not yet run) Q1=n/a E=def R=def joint=def
+      secondary S H_design(2/4): Q1=0.6273 E=0.6440 R=0.4628 joint=0.4873
+  HSX refined T2 pool0 T_design: undefined on this grid
+  HSX refined T2 pool0 H_design: undefined on this grid
+  HSX refined T2 pool0 H_wide: undefined on this grid
+  HSX refined T2 pool0 H_excl: undefined on this grid
+  HSX conv T3: 9 fields, max |rel change| vs base 4.38e-03
+    rho=0.25: H_design undefined on this grid (non-simple or not yet run) Q1=n/a E=n/a R=n/a joint=n/a
+      secondary S H_design(2/4): Q1=0.7995 E=0.8355 R=0.6911 joint=0.7203
+    rho=0.5: H_design undefined on this grid (non-simple or not yet run) Q1=n/a E=def R=def joint=def
+      secondary S H_design(2/4): Q1=0.6257 E=0.6433 R=0.4626 joint=0.4870
+  HSX conv T2 pool0 T_design: undefined on this grid
+  HSX conv T2 pool0 H_design: undefined on this grid
+  HSX conv T2 pool0 H_wide: undefined on this grid
+  HSX conv T2 pool0 H_excl: undefined on this grid
+  QHb5 refined T3: 9 fields, max |rel change| vs base 1.00e-04
+    rho=0.25: H_design Q1=0.7701 E=0.7929 R=0.7900 joint=0.7739 -> R does not win
+      secondary S H_design(4/4): Q1=0.7701 E=0.7929 R=0.7900 joint=0.7739
+    rho=0.5: H_design Q1=0.5521 E=0.5703 R=0.5692 joint=0.5457 -> R does not win
+      secondary S H_design(4/4): Q1=0.5521 E=0.5703 R=0.5692 joint=0.5457
+  QHb5 refined T2 pool0 T_design: regret R=0.00% Q1=4.13% E=4.13% (best among 4 re-evaluated; max |rel change| 3.3e-05)
+  QHb5 refined T2 pool0 H_design: regret R=8.91% Q1=0.00% E=0.00% (best among 4 re-evaluated; max |rel change| 7.9e-05)
+  QHb5 refined T2 pool0 H_wide: regret R=17.69% Q1=0.00% E=0.00% (best among 4 re-evaluated; max |rel change| 7.5e-05)
+  QHb5 refined T2 pool0 H_excl: regret R=52.49% Q1=0.00% E=0.00% (best among 4 re-evaluated; max |rel change| 9.1e-05)
+  LS54 refined T3: 9 fields, max |rel change| vs base 8.11e-07
+    rho=0.25: H_design Q1=0.7555 E=0.7507 R=0.7314 joint=0.7371 -> R wins
+      secondary S H_design(4/4): Q1=0.7555 E=0.7507 R=0.7314 joint=0.7371
+    rho=0.5: H_design Q1=0.5121 E=0.5046 R=0.4771 joint=0.4855 -> R wins
+      secondary S H_design(4/4): Q1=0.5121 E=0.5046 R=0.4771 joint=0.4855
+  LS54 refined T2 pool0 T_design: regret R=0.00% Q1=0.00% E=0.00% (best among 3 re-evaluated; max |rel change| 2.0e-06)
+  LS54 refined T2 pool0 H_design: regret R=0.00% Q1=0.00% E=0.00% (best among 3 re-evaluated; max |rel change| 2.6e-06)
+  LS54 refined T2 pool0 H_wide: regret R=0.00% Q1=0.00% E=0.00% (best among 3 re-evaluated; max |rel change| 1.9e-06)
+  LS54 refined T2 pool0 H_excl: regret R=0.00% Q1=0.00% E=0.00% (best among 3 re-evaluated; max |rel change| 3.5e-07)
+
+== POST HOC E1: sign-flip pools (Q1 constant by construction) ==
+  QHb5 T_design: pools=4 mean regret % score=0.02 E=2.54 random(=Q1)=14.79; pool spread max/min-1 median 25.7%; Spearman score +0.99 E +0.61  [Q1 rel spread 0.0e+00]
+  QHb5 H_design: pools=4 mean regret % score=11.12 E=15.48 random(=Q1)=12.26; pool spread max/min-1 median 25.7%; Spearman score -0.41 E +0.10  [Q1 rel spread 0.0e+00]
+  QHb5 H_wide: pools=4 mean regret % score=10.17 E=11.72 random(=Q1)=11.59; pool spread max/min-1 median 26.0%; Spearman score -0.44 E +0.19  [Q1 rel spread 0.0e+00]
+  QHb5 H_excl: pools=4 mean regret % score=13.46 E=6.85 random(=Q1)=16.18; pool spread max/min-1 median 40.5%; Spearman score -0.25 E +0.35  [Q1 rel spread 0.0e+00]
+  LS54 T_design: pools=4 mean regret % score=0.00 E=0.51 random(=Q1)=2.02; pool spread max/min-1 median 3.3%; Spearman score +0.99 E +0.66  [Q1 rel spread 0.0e+00]
+  LS54 H_design: pools=4 mean regret % score=0.00 E=0.62 random(=Q1)=2.20; pool spread max/min-1 median 3.6%; Spearman score +0.99 E +0.66  [Q1 rel spread 0.0e+00]
+  LS54 H_wide: pools=4 mean regret % score=0.18 E=0.28 random(=Q1)=2.30; pool spread max/min-1 median 4.6%; Spearman score +0.79 E +0.88  [Q1 rel spread 0.0e+00]
+  LS54 H_excl: pools=4 mean regret % score=2.40 E=1.25 random(=Q1)=4.37; pool spread max/min-1 median 8.1%; Spearman score +0.48 E +0.79  [Q1 rel spread 0.0e+00]

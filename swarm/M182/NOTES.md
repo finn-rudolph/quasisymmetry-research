@@ -1,4 +1,4 @@
-STATUS 14:19 | now: resolution rechecks (HSX refined/conv, LS54 refined) + post hoc E1/E2 running | since last: pre-registered verdicts — T0 pass, T1 score better (narrow), T2 FAIL (held-out median regret 0/0/0, score better 1 tie 5 worse 2), T3 FAIL (2/4 cases); domain indicator χ=(E/|w|)/depth separates all 45 surfaces (post hoc); result.md drafted | next: fill rechecks + explorations into result.md, final sync
+STATUS 15:04 | DONE | since last: all rechecks confirm decisions; post hoc E2 (wide-band score removes pitch loss) and E1 (sign-flip pools: coherence transfers on LS54 +0.99, anti-correlated on QHb5 −0.41); result.md final | next: none (see result.md §6 for follow-ups)
 
 # M182 · independent validation of X166's response score
 
@@ -54,6 +54,14 @@ public inputs in `scratch/public/`, not in git; sha256 + pinned URLs in `scratch
 - 14:17 Post hoc `domain.py`: χ=(E/|w|)/depth ≤ 0.183 on all simple, ≥ 0.187 on all non-simple surfaces (45);
   Q1/depth overlaps. Launched post hoc `explore.py`: E2 (wide-band score step, T3 subspace) and E1 (sign-flip pools,
   Q1 exactly constant → isolates the coherence claim).
+- 13:57 INBOX: workstation slept 16 min; finish moved to 17:10.
+- 14:20 E2: wide-band score step keeps in-sample gain, removes excluded-pitch loss (QHb5 ρ=.5 excl 0.554 vs 0.685);
+  QHb5 held-out design = Q1 (0.552); LS54 still beats baselines.
+- 14:57 E1 final: QHb5 held-out Spearman score −0.41 (regret 11.1% vs random 12.3%); LS54 +0.99 (0.00% vs 2.20%).
+- 15:03 Rechecks done: refined (QHb5 1e-4, LS54 1e-6, HSX 0.55%) and HSX conv (0.44%): no decision changes.
+  Evidence: `analysis.txt` (full tables), `perseg.txt`, `domain.txt`, `conv.txt`, `res_QAasym.txt`, `booz_res.txt`.
+- Note: two background chains both ran `recheck.py LS54 refined` (resumable JSON); final file has all 9 T3 fields
+  and the pool-0 picks; values agree with base to 1e-6, so a lost duplicate entry could not change anything.
 
 ## Derivation of the direct quantity (own, for independence)
 
