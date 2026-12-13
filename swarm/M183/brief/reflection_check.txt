@@ -1,0 +1,7 @@
+general field: sigma_* B = -B            : True
+general field: sigma_* curl B = +curl B  : True
+X141-type potential, n=2: single-valued part odd = True, sigma_* grad chi = -grad chi : True
+X141-type potential, n=3: single-valued part odd = True, sigma_* grad chi = -grad chi : True
+X141-type potential, n=4: single-valued part odd = True, sigma_* grad chi = -grad chi : True
+sigma_*(lam B) - lam B = -(lam(x, -y, z) + lam(x, y, z))*f2(x, y**2, z) (zero iff lam(x,-y,z) = -lam(x,y,z))
+ALL CHECKS PASSED

@@ -40,8 +40,8 @@ Round files through R22 are frozen.
   M182 (Opus xhigh, 0-3, 2 GB, 4 h) validates the X166 metric held fixed at 71e6ad3.
   X167 (Astra persistent, 8-11, 2 GB, 5 h) continues M180 on smooth shell gluing.
   X166, M182 and X167 got 16 minutes back for system sleep at 13:35. See LANES.md.
-  M183 on Question 2.b has cores 12-15 for Opus xhigh brief and Fable 5.2 max,
-  2 GB and 4 h. Keep fresh approaches open. See swarm/.state/brief_M183.jsonl.
+  M183 (Fable 5.2 max, 12-15, 2 GB, 4 h) studies Question 2.b after an Opus xhigh brief.
+  Both helicity versions, prefer isolated tori. X167 has a collar claim only so far.
   Then the zero-Hessian proof, lower regularity check, P5 closure and infinite-order
   isodynamic continuation, subject to reviews. No duplicate work.
 - M181 accepted for finite-order isodynamic continuation. The referee proposed

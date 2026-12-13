@@ -1,4 +1,4 @@
-Last updated 2026-12-13 13:57 by the orchestrator
+Last updated 2026-12-13 13:59 by the orchestrator
 
 # Round 23: lanes
 
@@ -14,13 +14,6 @@ Status: opened 13 Dec 10:07 after round 22's close. The [aim](aim.md) is to simp
 
 Lane candidates: proposals from referees, lanes or other agents, each removed when launched or dropped; kept clean
 (`rules/ORCH.md`, A lane's life). Source in brackets.
-
-### In preparation with an Opus xhigh brief writer
-
-- **M183 · Two QS tori in the same non-axisymmetric equilibrium.**
-  Reserved cores 12–15 for Fable 5.2 max on [Question 2.b](../../OPEN_QUESTIONS.md#L43).
-  [M180’s referee](../../swarm/M180/REVIEW.md#verdicts) confirms that finiteness in
-  the covered classes still allows two. Consider different and common helicities.
 
 ### Follow-ups from R23
 
@@ -66,3 +59,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M181 | Continuation of a rotation through one isodynamic torus | repository, Fable 5.2 xhigh, 12-15, 2 GB, cluster | 2026-12-13 11:09, 4 h | ENDED. [Finite-order continuation accepted](../../swarm/M181/REVIEW.md), including zero pairing. Referee’s infinite-order proofs pending independent check. Lane 119 turns, 6,320,371 ms, $42.35 reported. Referee 11,838,606 tokens. |
 | M182 | Independent validation and optimization with the X166 drift metric | repository, Opus xhigh, 0-3, 2 GB, cluster | 2026-12-13 12:54, 4 h (+16 min sleep, until 17:10) | RUNNING. [Brief](../../swarm/M182/BRIEF.md) Freeze protocol before testing fresh configurations and broader pitch ranges. |
 | X167 | Smooth symmetry breaking across a rotational shell | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 12:54, 5 h (+16 min sleep, until 18:10) | RUNNING. [Brief](../../swarm/X167/BRIEF.md) Check replacement cylinder examples and seek a toroidal construction or rigidity theorem. |
+| M183 | Two distinct angular QS tori in one non-axisymmetric filling | repository, Fable 5.2 max, 12-15, 2 GB, cluster | 2026-12-13 13:59, 4 h | RUNNING. [Brief](../../swarm/M183/BRIEF.md) Test both shared and distinct helicities. |
