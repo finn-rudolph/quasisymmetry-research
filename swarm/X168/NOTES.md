@@ -1,4 +1,4 @@
-STATUS 17:22 | now: C6 written, audit and exact checks | since last: cubic angular separation and corrected trace proof in endpoint/theorem.md | next: symbolic cylindrical expansion and endpoint derivative review
+STATUS 17:28 | now: final audit of C6 proof | since last: 79 exact kernel and 97 cubic symbolic checks pass | next: make main proof readable independently of variants and verify all references
 
 Deadline 21:07 workstation time on Dec 13. No jobs submitted. Use only swarm/X168/ and swarm/sw run X168, with SW_MEM_GB=2 for calculations. See BRIEF.md and BRIEF_NOTES.md for the precise hypotheses, target and preliminary tests. R23 seeks a conceptual simplification. I will grade any new mathematical argument CLAIM pending independent review, and distinguish exact checks from proofs.
 
@@ -79,3 +79,7 @@ The corrected E5 in endpoint/orbits.md applies to E4 via the first quadratic rel
 ## 17:22
 
 New primary CLAIM endpoint/theorem.md, endpoint/kernel.md, endpoint/orbits.md, endpoint/gradient.md. r=6 local at rank zero (includes circle with moment count in nine §5), hence r=64 all ranks near core, 520 global by X165. Core idea M3~a^2 M4, real components controlled by Cartesian corrected E5 and E4, angular Gram and exterior crossing of a single cubic amplitude followed by short.md corrected trace. No (39) or frequency cutoff. Audit planned with special attention to (P5)-(P9) low-mode pressure, highest M5 when K^5 not bounded, and (G4)-(G5) opposite coefficients. Earlier higher-count files are independent fallbacks for the count. No runs currently.
+
+## 17:28
+
+Both new exact symbolic scripts ran one at a time under PYTHONPATH=.venv/lib/python3.12/site-packages SW_MEM_GB=2 SW_TIMEOUT=120 swarm/sw run X168 swarm/X168/checks/<name>.py > swarm/X168/checks/<name>.txt 2>&1, exit 0 and output files checked after completion. kernel (source ee77ad7c…, output 02336fea…) verifies P5–P8 and the vertical multiplier algebra on general symbolic meridional cubics, quartics and quintics by an angular recursion from (4) and cylindrical (2). The unneeded fifth-order changes in B_phi are set to zero. 79 exact checks. cubic (source cf3b6688…, output 39ad46b2…) checks harmonic and real columns, lift and projector factors at 3–5, projected symbol variation, wedge cancellation and exterior signs. 97 exact checks. Neither is a certificate of the analytic estimates. The order statement of G8 on K R1 applies only at a comparable to s. This restriction is already in the proof. No ongoing processes or cluster requests. Need finish reference audit and guide. No urgent issues found.

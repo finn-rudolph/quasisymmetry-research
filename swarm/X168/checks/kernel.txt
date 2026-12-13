@@ -1,0 +1,6 @@
+ok  cylindrical transports P5 and P6 with general meridional cubic
+ok  P7 through degree two. Only magnetic variations v,w and their first jets enter the error
+ok  P8 full constant, radial, vertical outputs. Remaining cap 3
+vertical equation after f=1: -2*n*(n - 1)*(n + 1)*(2*I*S12 - 6*I*Z03 + n**3)
+real part: -2*n**4*(n - 1)*(n + 1)
+PASS 79 symbolic coefficient checks

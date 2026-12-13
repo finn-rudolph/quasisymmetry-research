@@ -1,0 +1,5 @@
+ok  harmonic and both real columns in degrees 3, 4, 5
+ok  cubic projector, both lifts, moving slots and Y correction
+ok  first variation of projected symbol and signed Wirtinger derivative
+ok  gradient elimination, exact double wedge factor and exterior derivative signs
+PASS 97 symbolic checks
