@@ -6,12 +6,13 @@ Start with [the design assessment](result.md). Each note gives its assumptions a
 
 | Quantity | Required data | Calculation |
 |---|---|---|
-| Suitability of a single well over a pitch band | Transform and signed Boozer strength on a surface | [Crossing-count test](topology.md), [well_count.py](well_count.py) plus metric.py, [example](example.json) |
+| Suitability of a single well over a pitch band | Transform and signed Boozer strength on a surface | [Crossing count](topology.md), [well_count.py](well_count.py) plus metric.py, [example](example.json) |
+| Which pitches to include | Same data and one desired central fractional height | [Adaptive interval](topology.md#which-heights-can-be-used-on-every-phase), [well_band.py](well_band.py) plus the preceding files |
 | Drift in a chosen pitch band, $D_{\rm lin}$ | Transform and signed Boozer strength on one surface, regular projected well | [Instructions](use.md), [metric.py](metric.py), [example input](example.json), [output](example.txt) |
 | Mirror shifts with local phase advance, $D_{\mathrm{advance}}$ | Same local data, projected radial derivatives, shear and vacuum particle inputs | [Instructions and error claim](advance.md), [advance.py](advance.py) plus metric.py, [example input](annulus.json), [output](advance_example.txt) |
 | Mirror shifts, $D_{\rm tip}$ | Vacuum longitude, spectra and transform across an annulus, particle and launch data, number of bounces | [Instructions](mirror.md), [mirror.py](mirror.py) plus metric.py, [example input](annulus.json), [output](annulus.txt) |
 
-All take full toroidal indices. Their gradients keep the backgrounds fixed. Each user must provide their own equilibrium and its sensitivities for design optimization. The synthetic examples require no M13 data, source cache, compiled kernels or orbit files.
+All take full toroidal indices. The last three return gradients that keep the backgrounds fixed. Each user must provide their own equilibrium and its sensitivities for design optimization. The synthetic examples require no M13 data, source cache, compiled kernels or orbit files.
 
 ## Theory by question
 
@@ -30,7 +31,7 @@ Use the commands in each linked note from the repository root, one job at a time
 3. [Angle and restoration](second.md) use the fine linear steps. The precession comparisons before restoration and the two reversal steps are available first. Then [tip](tip.md#3-training-and-checks) uses the same cached sensitivity basis. [Range](transfer.md#new-steps) reuses that basis on multiple launches. Merge the restored step files as specified there to obtain [the collection](all_restored.json) for later tests. The angle comparisons **after** restoration use this collection.
 4. [Orbits](orbit.md#reproduction) examine the nominal launch, [transfer](transfer.md) tests other settings, [physical space](euclidean.md) checks the model against direct source integration, and [local controls](phase.md) separate the effect of precession from orbit width. These compare finite trajectories. They do not use the final particle positions to choose the tested steps.
 
-[M182's separate test](../M182/result.md) concerns the [frozen local drift calculation](../M182/PROTOCOL.md) only. [X167](../X167/result.md) concerns smooth pressure equilibria on which only a subset of the tori are required to have exact QS. These are separate claims from other lanes.
+[M182's separate test](../M182/result.md) concerns the [frozen local drift calculation](../M182/PROTOCOL.md) only. The [crossing-count comparison](topology.md#checks-on-synthetic-data-and-public-equilibria) reuses M182's public inputs to challenge a sampling assumption, with [specific HSX witnesses](topology.md#direct-four-root-witnesses-in-hsx). [X167](../X167/result.md) concerns smooth pressure equilibria on which only a subset of the tori are required to have exact QS. These are separate claims from other lanes.
 
 ### Interpreting runs
 

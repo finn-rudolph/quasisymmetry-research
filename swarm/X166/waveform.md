@@ -36,6 +36,21 @@ No search reached its frequency boundary. Maximum shifts were below 0.00711, wit
 
 Use exactly the same launch scheme, objective functions and frequency-search interval with **six** geometric turns instead of two. Use eight lines per ring and 192 panels per field period in the base mesh and 16 lines and 320 panels per period in the refined one, as passed to the [field-line tracer](prescreen.py). The weight entering each normal equation is the **square** of the residual window. The free frequency is fitted using B, then inherited by Y. Thus Y has not had an independent frequency optimization. These comparisons do not address a version in which every method has its own optimized time window or radial sampling plan.
 
+**Numerical CLAIM, float64.** [Base](waveform_six.json), [fine](waveform_six_fine.json), [base log](waveform_six.txt), [fine log](waveform_six_fine.txt), [comparison](waveform_six_summary.txt). Same definitions as for the two-turn results.
+
+| Rank by | Core choices A–D, fine | Excess in RMS $E$ | Excess in RMS off-line strength | Edge choice excess in peak $E$ |
+|---|---|---:|---:|---:|
+| B | 10, 16, 14, 12 | 5.49% | 17.7% | 16.90% |
+| Y | 10, 14, 14, 13 | 2.65% | 44.6% | 2.30% |
+| D | 11, 15, 15, 13 | 0 | 18.7% | 0.256% |
+| D_flat | 11, 15, 15, 13 | 0 | 18.7% | 0.256% |
+| B, one start per ring | 12, 16, 14, 13 | 1.73% | 17.7% | 16.90% |
+| Y, one start per ring | 12, 15, 14, 14 | 2.06% | 18.7% | 0.857% |
+
+All choices were stable between grids. The largest relative change in any of these scores was below .446%. Every frequency shift was below .000486 in magnitude and the condition numbers were below 1.475. The smallest runner-up gap among the multi-line trajectory tests was only .079% on the outer ring. D and D_flat picked the same candidates here, though D_flat could overshoot the intended RMS by 12.74%. Guessed ellipses and start weights matter.
+
+Six turns help the simple harmonic comparisons substantially for the core means. Even a **single** line per radius did well on this small four-path test, beating the multi-line harmonic versions on worst RMS $E$ regret. That option is attractive if field evaluations are expensive. The taper, different norms, narrow path family and absence of an equal-cost benchmark prevent claiming an overall advantage for the trajectory test. In particular the latter was designed for $E$, and the six-turn B comparison now has a slightly smaller worst excess for off-line strength.
+
 ### Reproduction
 
 Use the field paths of [decision](decision.md), and [waveform.py](waveform.py). All six commands use the repository root.

@@ -1,0 +1,69 @@
+configuration HSX 512 256 0.0002
+HSX 0.1984126984126984 bracket inner (0.1754308,0.9328973) outer (0.1753918,0.9329523) depth 5 check simple s 0.11737736000213772
+HSX 0.5 bracket inner (0.1499405,0.9274214) outer (0.1498820,0.9275479) depth 5 check simple s 0.13564910204149783
+HSX 0.8015873015873016 bracket inner (0.2138276,0.8126058) outer (0.2137617,0.8127905) depth 5 check unknown s 0.1052337649744004
+HSX 0.10317460317460317 bracket inner (0.4464926,0.8225519) outer (0.4463621,0.8225815) depth 6 check unknown s 0.10540238599060103
+HSX 0.35714285714285715 bracket inner (0.1318404,0.9384349) outer (0.1316497,0.9385163) depth 4 check simple s 0.09490297397132963
+HSX 0.6428571428571429 bracket inner (0.1733218,0.9046123) outer (0.1732258,0.9048091) depth 5 check simple s 0.10207395500037819
+HSX 0.9444444444444444 bracket inner (0.2647307,0.7760395) outer (0.2646722,0.7761469) depth 5 check unknown s 0.10083342099096626
+configuration LPQA 512 256 0.0002
+LPQA 0.20078740157480315 bracket inner (0.0007795,0.9995190) outer (0.0007668,0.9995302) depth 1 check None s 0.07520713901612908
+LPQA 0.5 bracket inner (0.0002740,0.9998341) outer (0.0002608,0.9998474) depth 1 check None s 0.07584355300059542
+LPQA 0.7992125984251969 bracket inner (0.0007332,0.9994445) outer (0.0007160,0.9994586) depth 1 check None s 0.07620981999207288
+LPQA 0.0984251968503937 bracket inner (0.0013898,0.9990971) outer (0.0013753,0.9991124) depth 1 check None s 0.07642021699575707
+LPQA 0.35039370078740156 bracket inner (0.0002185,0.9997698) outer (0.0002070,0.9997811) depth 1 check None s 0.07583924295613542
+LPQA 0.6496062992125984 bracket inner (0.0005218,0.9995953) outer (0.0005063,0.9996081) depth 1 check None s 0.07582104601897299
+LPQA 0.9488188976377953 bracket inner (0.0009317,0.9993878) outer (0.0009127,0.9994041) depth 1 check None s 0.07572359597543254
+configuration LS54 512 256 0.0002
+LS54 0.20967741935483872 bracket inner (0.0075642,0.9928149) outer (0.0075208,0.9928596) depth 1 check None s 0.07720132102258503
+LS54 0.5 bracket inner (0.0046039,0.9954200) outer (0.0045694,0.9954553) depth 1 check None s 0.08596107800258324
+LS54 0.7903225806451613 bracket inner (0.0034159,0.9964688) outer (0.0033846,0.9965011) depth 1 check None s 0.08614883502013981
+LS54 0.11290322580645161 bracket inner (0.0105077,0.9901874) outer (0.0104418,0.9902454) depth 1 check None s 0.0863439179956913
+LS54 0.3387096774193548 bracket inner (0.0057927,0.9943761) outer (0.0057546,0.9944142) depth 1 check None s 0.08589338202727959
+LS54 0.6612903225806451 bracket inner (0.0038559,0.9960786) outer (0.0038235,0.9961118) depth 1 check None s 0.0859406380332075
+LS54 0.9516129032258065 bracket inner (0.0029866,0.9968548) outer (0.0029565,0.9968877) depth 1 check None s 0.0861443739850074
+configuration LSP53 512 256 0.0002
+LSP53 0.05 blocked in cell no regular centered interval containing q=0.5 depth 0 check None s 0.08865212800446898
+LSP53 0.47 blocked in cell no regular centered interval containing q=0.5 depth 0 check None s 0.08239256200613454
+LSP53 0.95 blocked in cell no regular centered interval containing q=0.5 depth 0 check None s 0.08231382397934794
+configuration NCSX 512 256 0.0002
+NCSX 0.17708333333333334 bracket inner (0.4209846,0.9295252) outer (0.4208887,0.9295827) depth 4 check None s 0.13990053202724084
+NCSX 0.4895833333333333 blocked in cell no regular centered interval containing q=0.5 depth 0 check None s 0.1595209880033508
+NCSX 0.8020833333333334 blocked in cell no regular centered interval containing q=0.5 depth 0 check None s 0.11839174100896344
+NCSX 0.09375 bracket inner (0.4133800,0.9373119) outer (0.4131860,0.9373395) depth 4 check None s 0.1498913110117428
+NCSX 0.3854166666666667 blocked in cell no regular centered interval containing q=0.5 depth 0 check None s 0.14510652801254764
+NCSX 0.6979166666666666 blocked in cell no regular centered interval containing q=0.5 depth 0 check None s 0.12459440203383565
+NCSX 0.9895833333333334 blocked in cell no regular centered interval containing q=0.5 depth 0 check None s 0.12133112305309623
+configuration QAasym 512 256 0.0002
+QAasym 0.19387755102040816 blocked in cell no regular centered interval containing q=0.5 depth 0 check None s 0.048908747965469956
+QAasym 0.5 blocked in cell no regular centered interval containing q=0.5 depth 0 check None s 0.053328877955209464
+QAasym 0.8061224489795918 blocked in cell no regular centered interval containing q=0.5 depth 0 check None s 0.05382421799004078
+QAasym 0.09183673469387756 blocked in cell no regular centered interval containing q=0.5 depth 0 check None s 0.053911029011942446
+QAasym 0.35714285714285715 blocked in cell no regular centered interval containing q=0.5 depth 0 check None s 0.05363664298783988
+QAasym 0.6428571428571429 blocked in cell no regular centered interval containing q=0.5 depth 0 check None s 0.05371042399201542
+QAasym 0.9489795918367347 blocked in cell no regular centered interval containing q=0.5 depth 0 check None s 0.05375298403669149
+configuration QHb5 512 256 0.0002
+QHb5 0.1975 bracket inner (0.0111013,0.9824383) outer (0.0110661,0.9824748) depth 1 check None s 0.07713075098581612
+QHb5 0.5025 bracket inner (0.0024417,0.9897803) outer (0.0024008,0.9898195) depth 1 check None s 0.08635133103234693
+QHb5 0.8025 bracket inner (0.0037104,0.9896696) outer (0.0036613,0.9897212) depth 1 check None s 0.08607752702664584
+QHb5 0.1025 bracket inner (0.0204418,0.9825879) outer (0.0204019,0.9826242) depth 1 check None s 0.08632435603067279
+QHb5 0.3475 bracket inner (0.0055914,0.9853130) outer (0.0055578,0.9853490) depth 1 check None s 0.0859754349803552
+QHb5 0.6525 bracket inner (0.0018633,0.9953725) outer (0.0018198,0.9954186) depth 1 check None s 0.0857093760278076
+QHb5 0.9475 bracket inner (0.0058211,0.9799676) outer (0.0057553,0.9800380) depth 1 check None s 0.0852893139817752
+HSX bracket 7 of 7 full test band 2
+outside common 0.44636210260038794 0.7761468652936129 width 0.32978476269322493
+inside common 0.44649261906310433 0.7760395494039026 width 0.3295469303407983
+LPQA bracket 7 of 7 full test band 7
+outside common 0.0013753318639422342 0.9991124314794111 width 0.9977370996154689
+inside common 0.001389778376760284 0.999097093723472 width 0.9977073153467118
+LS54 bracket 7 of 7 full test band 7
+outside common 0.01044184942433237 0.9902453567365624 width 0.9798035073122301
+inside common 0.010507668347883208 0.9901873537274924 width 0.9796796853796093
+LSP53 bracket 0 of 3 full test band 0
+NCSX bracket 2 of 7 full test band 0
+QAasym bracket 0 of 7 full test band 0
+QHb5 bracket 7 of 7 full test band 7
+outside common 0.020401939279043657 0.9800379713699384 width 0.9596360320908948
+inside common 0.020441842730339842 0.9799675887966869 width 0.959525746066347
+time in searches 4.062197276158258 max search 0.1595209880033508 median 0.08596107800258324
+DONE

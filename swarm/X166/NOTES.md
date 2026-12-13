@@ -1,4 +1,4 @@
-STATUS 14:47 | URGENT: HSX extra wells verified at both Boozer cutoffs (40,24),(56,32) with 4 roots inside M182 moving cell | since last: see hsx_check.txt s=.19841 (u,q)=(.58490286428,.16242955310), s=.64286 (1.28695974856,.16232625804) | next: resolve .5 then finish
+STATUS 14:59 | URGENT: HSX s=.50 passes, s=.19841 and .64286 fail both cutoffs (band_survey.txt, band_hsx_fine.txt), no separating chi threshold | since last: adaptive brackets, 23/45 simple on actual series, 16 fresh | next: HSX common band and .50 sensitivity then close
 
 # X166 · design review
 
@@ -134,3 +134,7 @@ Inbox unchanged since 14:30. **Potential pitfall for M182.** [Count formula](top
 ## 14:47
 
 Inbox unchanged. [HSX roots](hsx_check.txt) from [script](hsx.py), numerical CLAIM. At both cutoffs four distinct simple crossings with at least 2.18 radians margin within the cell centered on the two roots enclosing the main minimum. The original [failed bracket](hsx.txt) placed a witness exactly on a grid point and floating vector/scalar residuals changed sign. The corrected run uses 8191 intervals and checks small endpoints in scalar arithmetic. HSX s=.5 count zero but interval upper about 7e-8 at 4096×2048. Plan adaptive refinement after six-turn waveform_fine and before final link audit. Calculators finished and passed all tests, no cluster requests. No live runs at sync.
+
+## 14:59
+
+Inbox unchanged. Numerical CLAIM from [adaptive survey](band_survey.txt) and [higher HSX cutoff](band_hsx_fine.txt). HSX $s=.50$ tight pass on the original pitch interval. The threshold suggested by M182 fails to separate $s=.19841$ (failure at chi .15694) from $s=.5$ (passes at .165566), both cutoffs in the finite angular series. Largest common regular interval about .5 over the seven HSX surfaces roughly (.4465,.776). No change to the two other QH configurations. See [analytic test](band_check.txt) of adaptive brackets and [candidate selection](waveform.md#longer-comparison) for the completed 6-turn control. Tests in progress, with logs incomplete at sync, are band_drift.py on the common [.47,.75] interval and band_edge.py at three HSX cutoffs checking sensitivity at $s=.50$, sequentially. Next complete the reports and audit and sync before 15:08. No cluster requests.
