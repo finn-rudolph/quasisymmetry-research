@@ -1,4 +1,4 @@
-STATUS 14:44 | now: final audit of complete proof package | since last: CLAIM exact last QA torus, positive thickness checks, all seven scripts passed | next: verify hypotheses and consistency before handoff
+STATUS 14:48 | now: complete, CLAIM awaiting independent review | since last: finished audits, replay and handoff | next: referee rederivation per result.md
 
 # X167 working record
 
@@ -54,3 +54,5 @@ New opportunity outside initial brief, fixed boundary Question 3. Any fixed nonr
 New [layer check](layer_check.txt) computes at actual positive thickness and q=1/48 in both polygons, setting the initial curve tip and three pressure derivatives by solving triangular jets while iterating the new end data. Initial script failure: in a shortcut I had g^(alpha alpha)=rho^-2+I^2 u^2 instead of (1+I^2 u^2)/rho^2. The primary proof and the separate tensor calculation invert the full metric. I derived the correct shortcut from the tangent vectors in winding §1 and increased radial coefficient extraction from 16 to 32 samples plus a repeat at 48 samples and different radius to control aliasing. Final grids 1536 by 48 and 3072 by 96, residuals at normalized derivative orders 0,1,2,3 below 1e-12,1e-8,1e-6,1e-3. These are discretized base checks, not nonlinear verification. All seven scripts passed sequential replay with no pending runs.
 
 Audited auxiliary continuation, stationary, pressure and isolated-resonance arguments. Clarified scope of the azimuthal plateau result. The proof of 2.a need not rely on these auxiliary results, nor on zero-mode or bounded harmonic simplifications in a numerical discretization.
+
+14:48. Complete. [Result and proof map](result.md) gives the shortest review order. For 2.a and 2.c read closed, rates, the two-angle estimate (all_modes plus closed_convergence §1), and filling. The fixed-boundary result requires only one such exterior. The positive winding, decreasing pressure and exact last QA torus are further claims. Repeated the 16-point radial quadrature on unchanged adjusted data, reproducing a +0.826 discrepancy at order three in the increasing-pressure geometry. The 32-point and separate 48-point estimates meet the recorded tolerances. All runs complete. No cluster jobs, requests, or pending outputs. Recommend independent rederivation before any graph change.

@@ -3,23 +3,27 @@ right=4.5 v_steps=48 angle_points=1536 thickness=2e-05 q=1/48
   tip=3.7930807636 P0=7.2233537564 P1=5970.955136 P2=19229671.23
   D/b^2 jets +8.5694e-14 +1.60699e-10 +1.91533e-07 -0.999359
   second radius +8.575e-14 +1.61815e-10 +1.87088e-07 -0.999369
+  change at 16 samples +3.76e-10 +2.7e-07 +0.000386 +0.826
   surface |D|=5.7e-16 |D'|=1.2e-12 |nu|=8.6e-13 A0=-195.16326 A2=-17.165811 dW=-0.017834816
 right=4.5 v_steps=96 angle_points=3072 thickness=2e-05 q=1/48
   updates=8 layer_steps=4 last_layer_change=1.8e-14
   tip=3.7930807644 P0=7.2233537136 P1=5970.95501 P2=19229670.57
   D/b^2 jets +8.7214e-14 +1.57751e-10 +1.93907e-07 -0.999422
   second radius +8.73313e-14 +1.57528e-10 +1.90707e-07 -0.999506
+  change at 16 samples +3.76e-10 +2.7e-07 +0.000386 +0.826
   surface |D|=5.8e-16 |D'|=9.6e-13 |nu|=9e-13 A0=-195.16326 A2=-17.165811 dW=-0.017834816
 right=9.0 v_steps=48 angle_points=1536 thickness=2e-05 q=1/48
   updates=6 layer_steps=4 last_layer_change=1.7e-14
   tip=6.0371586031 P0=-0.6489939293 P1=-134.8504579 P2=-61545.58046
   D/b^2 jets +4.24973e-13 -2.0264e-09 +5.75971e-08 +0.999954
   second radius +4.24591e-13 -2.02987e-09 +5.27842e-08 +1.00008
+  change at 16 samples -7.39e-17 -7.98e-13 -3.99e-09 +6.16e-05
   surface |D|=3e-16 |D'|=2.6e-11 |nu|=4.2e-12 A0=-7.8653973 A2=+0.90150972 dW=-0.0024832345
 right=9.0 v_steps=96 angle_points=3072 thickness=2e-05 q=1/48
   updates=6 layer_steps=4 last_layer_change=1.8e-14
   tip=6.0371586039 P0=-0.64899392873 P1=-134.8504577 P2=-61545.5803
   D/b^2 jets +4.24628e-13 -2.02017e-09 +3.96142e-08 +1.00002
   second radius +4.24708e-13 -2.0191e-09 +2.96029e-08 +0.999892
+  change at 16 samples +6.48e-16 +1e-13 -1.51e-09 +3.02e-05
   surface |D|=4e-16 |D'|=1.9e-12 |nu|=1.9e-12 A0=-7.8653973 A2=+0.90150972 dW=-0.0024832345
 all comparisons passed

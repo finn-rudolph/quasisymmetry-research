@@ -161,6 +161,9 @@ def test(outer, sign, n, steps):
     # Repeat radial coefficient extraction on a different circle and
     # compute D,D' and the leading rate sign from the surface maps.
     other = jets(state, q, pressure, radius=0.00024, samples=48)
+    # Diagnostic only. Retain the original, coarser quadrature to show
+    # why its coefficient estimates were not used for the final solve.
+    coarse = jets(state, q, pressure, samples=16)
     X, x = state[:2], state[2]
     length, _, _, kap, Y = geom(X)
     D, Dp, balance, _, current, waveform, pair = surface_jets(
@@ -172,6 +175,7 @@ def test(outer, sign, n, steps):
     print(f"  tip={tip:.11g} P0={pressure[0]:.11g} P1={pressure[1]:.10g} P2={pressure[2]:.10g}")
     print("  D/b^2 jets", *(f"{v:+.6g}" for v in J))
     print("  second radius", *(f"{v:+.6g}" for v in other))
+    print("  change at 16 samples", *(f"{v:+.3g}" for v in coarse-J))
     print(f"  surface |D|={abs(D):.2g} |D'|={abs(Dp):.2g} |nu|={abs(nu):.2g} "
           f"A0={w0.real:+.8g} A2={A2.real:+.8g} dW={waveform.real:+.8g}")
     return (np.min(x) > 0 and sign*pressure[0] > 0 and -sign*A2.real > 0
