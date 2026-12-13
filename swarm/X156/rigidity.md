@@ -88,38 +88,54 @@ $$
  W_n(w)=w[t^n]P(t)-\mathbf 1_{n=1}\alpha .
 $$
 
-This is a nonzero affine polynomial since $w$ varies. In particular
+This is affine with nonzero slope. In particular
 the subtraction in the linear case is retained.
 
-### First bound of two
+### The state has transcendence degree at most two
 
 Put $p=x+iy$, so $x-iy=r/p$. From (2),
-$\Xi=(\nu G-Cy)'-m'a$ gives
+$\Xi=(\nu G-Cy)'-m'a$ gives the following, with $R$ a polynomial
+in $m$ by the right side of (3).
 
 $$
  \begin{aligned}
- D&=rh+Ey+\lambda r/2,\qquad R=w\Xi/2,\\
- D h'&=-x\{G+Cw(h-2y)/2\}-R .                                \tag{4}
+ D_*&=rh+Ey+\lambda r/2,\qquad R=w\Xi/2,\\
+ D_* h'&=L,\qquad L=-x\{G+Cw(h-2y)/2\}-R .                  \tag{4}
  \end{aligned}
 $$
 
-If $D$ vanishes identically, $h$ is rational in $w,p$ and (4)
+If $D_*$ vanishes identically, $h$ is rational in $w,p$ and (4)
 makes $m$ algebraic over $\mathbb C(w,p)$ by $W_n\ne0$.
 This gives transcendence degree at most two for the whole state,
-since $a=rh'$ then follows by differentiation. Otherwise write
-$h'=F$ by division in (4). On $w,p,m$ the arclength derivative
+since $a=rh'$ then follows by differentiation. Otherwise division by
+$D_*$ is valid in the germ field. On $w,p,m$ the arclength derivative
 is $X=X_0+hV$, where $V=ip\partial_p$, $Vx=-y$, $Vy=x$ and
 $X_0$ does not involve $h$. In fact $p'=i(h-2y)p-w/4$.
-Compatibility with $a'=\Phi$ requires
+Below $X$ acts at fixed $h$ and subscripts $h$ are partial derivatives,
+all taken before evaluation. Differentiating $a=rL/D_*$ with
+$h'=L/D_*$ and clearing $D_*^3$ gives
 
 $$
-                   XF+F_h F+(r'/r)F=\Phi/r .                 \tag{5}
+ 0=D_*^2 X(rL)-rL D_* XD_*+rL(L_h D_*-Lr)-\Phi D_*^3 .        \tag{5}
 $$
 
-These partial derivatives act on rational expressions before
-evaluation. Since $F=xh+O(1)$ at fixed $w,p,m$ as a rational
-function of $h$, the leading term of (5) on the left is $-yh^2$.
-Thus $h$ is algebraic over $\mathbb C(w,p,m)$.
+Give $h,m$ weights $2n,5$ respectively and treat $w,p$ as
+coefficients. The part of highest weight in (5) is exactly
+
+$$
+             -r^4 y h^5-r^2 R_n^2 m^{2n},
+              \qquad R_n=[m^n]R=w W_n(w)/2 .                 \tag{6}
+$$
+
+To see this, $L+R$ is independent of $m$ and quadratic in $h$
+with leading coefficient $rx$. Thus $L$ has weight $5n$. Both $D_*,XD_*$
+have weight at most $2n$ since $Vr=0$. Also $XR$ has weight
+at most $5n$ since $R$ is independent of $p$. The top term of
+$X(rL)$ is therefore $-r^2 y h^3$ from $hV$. The first and the
+$-r^2L^2$ terms of (5) give (6) of weight $10n$. The other terms
+have weight at most $\max(9n,5(n-1)+6n)<10n$.
+In particular the coefficient of $h^5$ is nonzero on the arc.
+This makes $h$ algebraic over $\mathbb C(w,p,m)$.
 
 We recall the degree convention for the two arguments at infinity.
 If variables are algebraically independent, work over the algebraic
@@ -133,37 +149,24 @@ one. These termwise operations on the series agree with implicit
 differentiation, since derivations extend uniquely to separable
 algebraic extensions. We use these rules for the actual differential
 field of germs, extending the indicated base derivations and then
-multiplying by the base velocities.
+multiplying by the base velocities. In particular the expansions are
+formal and require no continuation of a physical solution to infinity.
 
 Suppose $w,p,m$ are algebraically independent. Expand at $m=\infty$
-over $\overline{\mathbb C(w,p)}$. If $h$ were bounded, arclength
-differentiation would preserve boundedness, contradicting (4) since
-$\deg R=n$. Write $h\sim B m^b$ with $b>0$. The two possible highest
-terms of (5), moved to one side, are
+over $\overline{\mathbb C(w,p)}$. For $\deg h<2n/5$, $m^{2n}$
+alone would dominate (5), and for $\deg h>2n/5$, $h^5$ alone
+would dominate. Indeed every other monomial lies strictly below
+the line in (6) in the nonnegative exponent quadrant. Thus
+$h\sim Bm^b$ with
 
 $$
-        -y h^2-\frac{r R^2}{D^3},
- \qquad \text{with remainder of degree at most }
-        \max(b,n-b,n-1).                                      \tag{6}
+ b=2n/5,\qquad B^5=-\frac{R_n^2}{r^2 y}.
 $$
 
-Indeed division in $h$ writes $F=xh+L+(M-R)/D$ with $L,M$ rational
-in $w,p$. At fixed $h$, $XD$ has degree at most $b$ because $Vr=0$,
-and $XR$ has degree at most $n$ because $R$ is independent of $p$.
-The product of the two terms containing $R$ in $F_h F$ gives the
-second displayed term. The rest obey the stated bounds.
-
-For $1\le n\le3$, $\max(2b,2n-3b)$ strictly exceeds the remainder
-bound. In particular its minimum is $4n/5>n-1$.
-Both terms must balance, so
-
-$$
- b=2n/5,\qquad B^5=-\frac{([m^n]R)^2}{r^2 y}.
-$$
-
-Since $[m^n]R=w W_n/2$, this gives $VB/B=-x/(5y)\ne0$.
+Since $VR_n=Vr=0$, this gives $VB/B=-x/(5y)\ne0$.
 Differentiating $h$ along the arc now gives the term
-$B(VB)m^{2b}$ from $hV$. But $h'=F$ has degree at most
+$B(VB)m^{2b}$ from $hV$, while $X_0$ cannot raise degree.
+But $h'=L/D_*$ has degree at most
 $\max(b,n-b)<2b$. This contradiction proves the first bound.
 
 ## 3. Ruling out independent shear and curvature
@@ -173,7 +176,7 @@ over $\mathbb C(m,w)$ by §2. Put
 
 $$
  Y=2wy,\quad N=w',\quad N^2=4w^2 r-Y^2,\quad
- \zeta=m-i/w,\qquad \dot{\ }=\frac{d}{dr}=-\frac4N\frac{d}{dl},
+ \zeta=m-i/w,\qquad \dot f=\frac{df}{dr}=-\frac4N\frac{df}{dl},
  \qquad w=4(E-r)
 $$
 
@@ -188,8 +191,9 @@ $$
 At a place over $m=\infty$ with coefficient field
 $\overline{\mathbb C(r)}$, $Y$ must have positive degree. Otherwise
 $N,w',m'$ are bounded, so arclength differentiation preserves
-boundedness. Both $p$ and $r/p$ are bounded. The equation for $p'$
-bounds $h$, so $(\nu G-Cy)'-m'a$ is bounded against (3).
+boundedness. Both $p$ and $r/p$ are bounded, making $p$ a unit for
+this valuation. The equation for $p'$ bounds $h$, so
+$(\nu G-Cy)'-m'a$ is bounded, contradicting (3).
 Choose the sign of the square root $i$ of $-1$ in this chart so
 $N/Y\to i$. The change from $m$ to $\zeta$ shifts the expansion
 variable by an element of the coefficient field. Write
@@ -198,8 +202,8 @@ $$
                  Y\sim D(r)\zeta^\ell,\qquad \ell>0 .
 $$
 
-Here $D(r)$ is a nonzero algebraic function, reusing the letter
-from (4) only in this chart. Now $e\sim8ir/Y^2$, so the dot
+Here $D(r)$ is a nonzero algebraic function. From
+$N^2=4w^2r-Y^2$ we get $e\sim8ir/Y^2$, so the dot
 derivative preserves upper degree bounds and acts at the top
 degree by ordinary coefficient differentiation in $r$.
 
@@ -222,7 +226,7 @@ The letters $A,K$ are local to this ODE proof. We obtain
 $$
  \begin{aligned}
  \dot A&=64i\Phi/N,\\
- \left(\frac{J}{w}\right)^{\displaystyle\cdot}
+ \frac{d}{dr}\left(\frac{J}{w}\right)
    &=-\frac{64}{N}\mathcal W+i e A,\qquad
  \mathcal W=wP(\zeta)+\tfrac{2i}3P_t(\zeta)-\beta-\alpha\zeta .
  \end{aligned}                                                   \tag{8}
@@ -263,9 +267,9 @@ $$
                  (J_{2\ell}/w)_r=-64W_n(w)/(iD).              \tag{10}
 $$
 
-The right side is nonzero as a function and has at worst a simple
-pole at $r=E$. The left side either vanishes identically or has a
-double pole there. This is impossible. Thus $3\ell>n$ and (8) forces
+Compare these **coefficient functions** at $r=\infty$. The left
+side is $O(r^{-2})$, while $W_n(w)$ grows linearly and $D$ grows
+at most linearly. Thus $3\ell>n$ and (8) forces
 $J_{2\ell}=0$. The remaining possibilities are
 
 $$
@@ -288,7 +292,7 @@ $$
  \begin{aligned}
  \dot B&=(Y-2r\dot Y+\mu E-\sigma r)\ddot Y,\\
  J&=A+B-\mu(E-r)\dot Y,\\
- \left(\frac{A+B}{w}\right)^{\displaystyle\cdot}
+ \frac{d}{dr}\left(\frac{A+B}{w}\right)
       &=-\frac{64}{N}\mathcal W+i e A+\frac{\mu}{4}\ddot Y .
  \end{aligned}                                                   \tag{12}
 $$
@@ -307,7 +311,8 @@ is a nonzero constant and $A_s=0$.
 
 At this degree the left side of (12) is $B_s(1/w)_r$. Hence
 $s=n-\ell$ and it must equal $-64 W_n(w)/(iD)$.
-This is impossible at $r=E>0$ by the double pole on the left.
+As in (10) the left side tends to zero at $r=\infty$ and the right
+side does not.
 This argument allows every value of $K,\sigma,\mu$, including
 cancellations between them.
 
@@ -339,7 +344,7 @@ $$
  \mathcal L B_s=(r B_s+r^2(B_s)_r)_r-B_s/2 .
 $$
 
-Indeed $(Z^2)^{\displaystyle\cdot}=2B$, the $w^2/(1+j)$ term is
+Indeed $d(Z^2)/dr=2B$, the $w^2/(1+j)$ term is
 bounded, and $2s-2\ell<s$. The operator on $r^b$ multiplies by
 $(b+1)^2-1/2$. Neither zero of this multiplier is rational, so by a
 Puiseux expansion at zero $\mathcal L$ has no nonzero algebraic kernel.
@@ -352,11 +357,11 @@ $$
 Compare the two sides of the second equation of (8) at positive
 degrees. If $n-\ell>0$ the right side has that degree, strictly
 higher than the bound in (14). In $J$ only $(\sigma+\mu)Y/2$ could
-reach it. A nonzero such term contributes a nonzero multiple of
-$(\sqrt r/w)_r$ at degree $\ell$. This has a double pole at $E$,
-while the right side at that degree, if it is the leading degree
-$n-\ell$, is regular there. A higher or lower leading degree could
-not match either. If $n-\ell\le0$ the same $Y$ term would be the
+reach it. This would require a nonzero coefficient of $Y$ and
+$\ell=n-\ell$. But then $(\sqrt r/w)_r$ would be a nonzero constant
+multiple of $W_n(w)/\sqrt r$. The former tends to zero at
+$r=\infty$, while the latter grows like $\sqrt r$.
+If $n-\ell\le0$ the same $Y$ term would be the
 only positive degree on the left against a bounded right side.
 Consequently $\ell\ge n$, $\sigma+\mu=0$, and $B$ is bounded.
 
@@ -374,9 +379,9 @@ $$
  \end{aligned}                                                  \tag{15}
 $$
 
-If $J_0(E)\ne0$ the left side has an unmatched double pole. The
-current can make $J_0(E)=0$. In that case $2/7$ equals neither $2$
-nor $2$ plus a nonzero affine polynomial in $r$ divided by $\sqrt r$.
+The current can make $J_0(E)=0$, cancelling the double pole at $E$.
+At $r=\infty$ the left side always tends to $2/7$, while the right
+side either equals $2$ or grows like $\sqrt r$.
 This excludes the last case in (11). We have proved algebraic
 dependence of $m,w$.
 
@@ -389,9 +394,11 @@ $$
         (\nu')^2=\frac{4E\nu^2-\nu}{1+m_\nu^2}.
 $$
 
-The denominator is positive on the real arc. Thus $w,m,\nu'$ belong
+The denominator is positive on the real arc and $m_\nu$ belongs to
+$\mathbb C(\nu,m)$ by implicit differentiation. Thus $w,m,\nu'$ belong
 to a common algebraic function field of one variable. Work on its
-compact connected smooth complex curve, with meromorphic differential
+compact connected smooth complex curve (the normalization of a
+projective model), with meromorphic differential
 $\omega=d\nu/\nu'$. Arclength differentiation is $d/\omega$.
 All state variables are meromorphic there by $x=-\nu'/(2\nu)$,
 $y=m'/(2\nu)$, $h=2y+y'/x$ and (2). The identities of the arc hold

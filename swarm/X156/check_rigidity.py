@@ -92,10 +92,12 @@ def edge():
     numerator = ((Xw(r*L)*poly(D)-poly(r*L)*Xw(D))*poly(D)
                  + poly(w*r)*poly(L)*(poly(L.diff(h))*poly(D)-poly(L)*poly(r))
                  - poly(s.cancel(w*Phi))*poly(D)**3)
-    for n in (3, 2, 1):
-        if n < 3:
-            numerator = numerator.eval((p3, p2, p1)[2-n], 0)
-        lead_R = s.Poly(R.subs({p3: 0} if n < 3 else {}), m).nth(n)
+    reduced_R = R
+    for n, remove in ((3, None), (2, p3), (1, p2)):
+        if remove is not None:
+            numerator = numerator.eval(remove, 0)
+            reduced_R = reduced_R.subs(remove, 0)
+        lead_R = s.Poly(reduced_R, m).nth(n)
         # At weight 2n for h and 5 for m the only maximal monomials
         # in those variables must be h^5 and m^(2n).
         top = s.Poly.from_dict(
