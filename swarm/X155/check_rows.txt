@@ -1,0 +1,7 @@
+basic cylindrical rows: OK
+three commutators, propagation of w and last constraint: regular in A, linear in state
+Pe and the joining low-mode limit: OK
+scaled matrix M1, M0 slow rows, C5, C4: OK
+fast row, determinant and square: OK
+slow lift and projective cancellation: OK
+all exact checks passed
