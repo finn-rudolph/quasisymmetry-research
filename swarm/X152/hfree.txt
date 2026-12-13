@@ -1,0 +1,8 @@
+X pivots -16/3*g^2 - 2/3*g*h0 + 2/3*g -19/2*g^3 - 3/2*g^2*h0 + 7/4*g^2
+leading coefficients through one verified
+resonant quadratic 3/5*J*e31 - 7/5*J*e13 + 2/3*W^2 + 44/15*W*D - 22/5*W + 88/15*C + 62/15*D^2 - 164/15*D + 16/15*e22 - 8/5*e04 + 2/15*pp2 + 724/45
+C3 on same U3,V3 -18
+5/2 X,U,V -8 24/5*W + 5*D - 32/5*h0 + 317/30 24/5*W + 12*D - 12/5*h0 - 164/15
+5/2 condition M (-9/32, [(12*W + 10*D - 7*h0 - 2, 1)])
+5/2 condition N (1/1920, [(108*W + 6*D + 33*h0 + 80, 1), (J, 1)])
+G+K at 5/2 after M 37/20*h0 - 119/20

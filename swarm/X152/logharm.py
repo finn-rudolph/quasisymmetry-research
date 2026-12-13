@@ -106,47 +106,51 @@ class Harm(Meridian):
                 if p:blocks[key,u]=p
             self.maps[k]=blocks
 
+    stride=1
     def evaluate(self,j):
+        scale0=self.stride
+        step=Q(1,scale0)
         g,J,E,F=self.g0,self.J,self.E,self.F
         def mul(a,b):
             return [self.red(sum((a[i]*b[k-i] for i in range(k+1) if a[i] and b[k-i]),self.z)) for k in range(j+1)]
         def scale(c,a):
             return [self.red(c*u) for u in a]
         def osc(d,amp,s):
-            return [self.red(amp*(J if s else 1) if not i else amp*E**d*(-J if s else 1) if i==2*d else self.z) for i in range(j+1)]
+            return [self.red(amp*(J if s else 1) if not i else amp*E**d*(-J if s else 1) if i==2*d*scale0 else self.z) for i in range(j+1)]
         U,V,X=self.U[:j+1],self.V[:j+1],self.X[:j+1]
         W=[self.one]
         for h in range(1,j+1):
             W.append(self.red(-sum(U[i]*W[h-i] for i in range(1,h+1))))
         U2=mul(U,U);W2=mul(W,W)
-        P=mul([-i*v for i,v in enumerate(U)],W)
+        P=mul([-step*i*v for i,v in enumerate(U)],W)
         P=[u-v+int(i==0) for i,(u,v) in enumerate(zip(P,X))]
         env=dict(X=scale(-J,X),u=U2,w=W2,
                  a=osc(1,self.A,1),b=osc(1,self.A,0),
                  c=osc(2,self.B,1),d=osc(2,self.B,0),
                  c3=osc(3,2*g*self.B/3,1),d3=osc(3,2*g*self.B/3,0))
-        assert set(self.maps) <= set('QCM')
+        assert set(self.maps) <= set('QCMN')
+        if 'N' in self.maps:assert j < 3*scale0
         for i in range(10):
-            env['P'+str(i)]=[self.red(J*(-J*q)**i*v) for q,v in enumerate(P)]
-            env['T'+str(i)]=[self.red(g*(J*(1-q))**i*v) for q,v in enumerate(V)]
+            env['P'+str(i)]=[self.red(J*(-J*q*step)**i*v) for q,v in enumerate(P)]
+            env['T'+str(i)]=[self.red(g*(J*(1-q*step))**i*v) for q,v in enumerate(V)]
         @lru_cache(None)
         def product(key,z):
             if not key:return self.one if not z else self.z
             return self.red(sum((env[key[-1]][i]*product(key[:-1],z-i) for i in range(z+1) if env[key[-1]][i]),self.z))
         eq={}
         for k,tab in self.maps.items():
-            eq[k]=self.red(sum((v*product(key,j-u) for (key,u),v in tab.items() if u<=j),self.z))
-        Ric=j*X[j]-mul(X,X)[j]+int(j==0)
-        if j>=1:Ric+=2*mul(V,W2)[j-1]
-        if j>=4:Ric-=F*self.G**2*mul(W2,W2)[j-4]
+            eq[k]=self.red(sum((v*product(key,j-scale0*u) for (key,u),v in tab.items() if scale0*u<=j),self.z))
+        Ric=(j*step)*X[j]-mul(X,X)[j]+int(j==0)
+        if j>=scale0:Ric+=2*mul(V,W2)[j-scale0]
+        if j>=4*scale0:Ric-=F*self.G**2*mul(W2,W2)[j-4*scale0]
         eq['R']=self.red(Ric)
         a,c=self.hcoef
         shape=g*(U2[j]-mul(U2,mul(X,X))[j])
-        if j>=4:shape+=F*self.G*W2[j-4]
+        if j>=4*scale0:shape+=F*self.G*W2[j-4*scale0]
         H=g*g*mul(V,V)[j]-a*g*U2[j]-c*shape
-        if j>=2:H-=F*mul(P,P)[j-2]
+        if j>=2*scale0:H-=F*mul(P,P)[j-2*scale0]
         Z=g**2*mul(U2,V)[j]
-        if j>=1:Z-=g*self.Z*U2[j-1]
+        if j>=scale0:Z-=g*self.Z*U2[j-scale0]
         eq['H']=self.red(H)
         eq['Z']=self.red(Z)
         return eq
@@ -173,6 +177,3 @@ class Harm(Meridian):
             for a in (self.U,self.V,self.X):a[-1]=self.sub(a[-1],**{s:sol})
             f={k:self.sub(x,**{s:sol}) for k,x in f.items()}
         return f
-
-
-

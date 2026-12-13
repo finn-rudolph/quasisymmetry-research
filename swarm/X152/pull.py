@@ -93,6 +93,10 @@ class Pull:
 
 def rows(first=False):
     r,F=raw(3)
+    if first:
+        from transfer import reduced
+        V=reduced(r,F)
+        F=dict(Q2=V['Q'],C32=V['C'],Q3=V['M'])
     a=Pull(r,first)
     out={}
     for k in ('Q2','C32','Q3'):
@@ -127,12 +131,12 @@ def solve(a,f,eqn,var):
     return out
 
 
-def go(first=False):
+def go():
     from qslib import singular as sg
-    a,f=rows(first)
+    a,f=rows()
     f=solve(a,f,('C32',5),'c12')
     f=solve(a,f,('C32',4),'I')
-    names=['W','m','v','g']+(['D'] if first else [])
+    names=['W','m','v','g']
     for p in f.values():
         assert all(t in names or e<=0 for t,e in zip(a.names,p.degrees()))
     print('input',[(k,len(v)) for k,v in f.items()])
@@ -152,8 +156,7 @@ def go(first=False):
 
 if __name__=='__main__':
     try:
-        import sys
-        go('--first' in sys.argv)
+        go()
     except Exception:
         import traceback
         traceback.print_exc()
