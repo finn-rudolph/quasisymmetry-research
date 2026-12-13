@@ -79,11 +79,12 @@ Here $A_1=X(DH)/c+(TH)p_1$, $c a=Y(DH)+(TH)p_2$ and
 $B_i,C_i$ are smooth coefficients or rows. For the last equation use
 $T(p_1 u+p_2 z)$ and the first two equations. We have
 $$
- Y(DH)=c k+(TH)Yb,\qquad a=k+O(d^2),\quad
+Y(DH)=c k+(TH)Yb,\qquad a=k,\quad
  |A_1|+|a|+|B_1|+|B_2|=O(s).                                \tag{50}
 $$
 Indeed $Y(DH)=[L,B]H$ and the $N,T$ components of $[L,B]$ are
-$k,Yb$. Also $TH=O(d)$, $Yb=O(d)$ since $YH=0$ and $|dp|\le C d$.
+$k,Yb$. Use $p_2=-Yb$ to get $a=k$ exactly. Also $TH=O(d)$,
+$Yb=O(d)$ since $YH=0$ and $|dp|\le C d$.
 If $DH=0$ then $g=0$, $a=k$, and $p_2=0$. For the last assertion
 $d\Psi$ is then proportional to $dH$ when $d>0$, and for $d=0$
 use $dp=0$.
@@ -187,6 +188,12 @@ $$
 with $\lambda_+=\lambda$, $\lambda_-=\overline\lambda$.
 Here $H_{j,+}$ is a smooth vector combination of
 $\bar\zeta\zeta^{j-1},\zeta^j$, and similarly for $-$.
+Explicitly one can use
+$$
+      H_{j,+}=\frac{j}{c}
+      \left(\bar\zeta\zeta^{j-1},
+             i\bar\zeta\zeta^{j-1}+\frac{2i}{j}\zeta^j\right).
+$$
 Indeed invert $\Delta$ on $\zeta^{j-2}$ by
 $\bar\zeta\zeta^{j-1}/(4(j-1))$ and use the divergence equation
 to supply the second component. Bounded fixed right inverses on

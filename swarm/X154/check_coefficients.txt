@@ -1,0 +1,10 @@
+Moving-frame divergence: E4, E5, both E6 complex and real columns, E7 verified.
+Real W and E*(eta/xi) coefficients: 2*c*(beta + r) 2*c*(beta + r)**2*(j - 2)
+Circular divergence: Delta u and Delta v reductions verified.
+Circular E6 and E7 harmonic coefficients: 2*A**2/rho**4 2*A**4/rho**7
+Unit circular leading coefficients for i*n*lambda^2: -(P - 2*lambda)/4
+Cylinder: both mixed-derivative identities verified.
+Particular lift and fifth-order trace obstruction verified.
+Transverse cubic and quartic contractions verified.
+Three-direction interpolation matrices have full rank at widths 0 through 3.
+PASS: 29 exact equalities and four finite rank controls.

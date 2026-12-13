@@ -43,22 +43,19 @@ $p$ on its own circle, by §1 of that file and (49). On a connected
 piece of the lifted arc the rotations must be the same. In fact
 $\nabla K$ is constant there since the ambient second derivatives
 of $K$ vanish, and $K$ minus this linear part is constant as well.
-Use the Cauchy argument of [S6 Appendix A](../../rounds/R22/strategy/strategy.tex#L560)
-on the resulting smooth surface with this fixed rotation. The argument
-uses only transversality of $L$ to the surface, verified at the end
-of flat_record.md. More explicitly, the normalized fields in S6
-equations (normalized), (ulap) can be obtained from (2), (4) by
-taking $Z_1=DU$. Extend $U,Z_1,u$ by zero on one side of the
-surface. Their indicated derivatives have no jumps through the
-orders used in the estimates since all those jets vanished on the
-surface. They obey the same linear equations with the original
-smooth coefficients and the same weighted estimates, by ordinary
-compactly supported approximation through order two. This gives
-$U=0$ near the point on the other side. Use the other choice of
-side as well and compactness around the circle. Divergence and least
-periods now give $K=R_*$ on a patch of whole circles. This would
-give a rotational shell by magnetic transversality and magnetic-time
-analyticity as in Q5 §5c. The contradiction justifies the selection.
+The resulting smooth surface is transverse to $B$: its only
+leaf-tangent direction is $K$, and $d>0$. For this fixed rotation
+all jets of $U,V$ now vanish on the surface by induction using (2).
+If they vanish through order $j$, tangential differentiation supplies
+all derivatives at order $j+1$ with a tangential slot. Differentiating
+$DU$ in (2) through order $j$ first supplies the missing derivative of
+$U$, then $DV$ supplies that of $V$ since $u=UH$. Along each $B$ line
+through the surface the scalar $B\cdot R_*/A$ starts at one and has
+derivative $-u/A$, flat at the starting point. Thus $K-R_*$ vanishes
+to infinite order in magnetic time there. Both fields along the
+trajectory are analytic in that time by
+[Q5 §5d](../../rounds/R22/strategy/REVIEW.md#L111). Equality propagates
+along the lines and gives a rotational shell, a contradiction.
 
 We will also use nearby points satisfying case II of flat_modes.md.
 There $a,k,\lambda$ of flat_frame.md are nonzero, so (55), (57),
