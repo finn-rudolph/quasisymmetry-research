@@ -77,9 +77,9 @@ on 8e95003, the R21 close. R21's files are frozen.
   composition, new axial criterion and force-free extension. Astra xhigh referee
   on 12–15, 2 GB. See proof.md, criterion.md, force_free.md and result.md.
 - X163 pilot archived, no research launch needed after X161 acceptance.
-- X164 review lane in response to the user asking whether nonconstant pressure is
-  necessary. Astra xhigh, cores 8–11, 2 GB, 2 h, with automatic independent referee.
-  User also asked about (N) dependence, see INBOX and earlier replies.
+- X164 ended 08:28. CLAIM nonconstant pressure unnecessary, no dependence on
+  (N), direct implication to (N), P5 corollary and controls. See vacuum.md.
+  Astra xhigh referee on 8–11, 2 GB. X162 and X164 alone await review.
 - User 08:04 requested close after all agents and reviews finish. No more lanes
   planned. Use fresh Astra agents per rules/close, including Q5 and results of X164.
   Keep the numbered questions and add concise updated status and links as in R21.
