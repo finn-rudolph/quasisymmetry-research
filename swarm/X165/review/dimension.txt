@@ -1,0 +1,8 @@
+DA and D^2 W pivots 8G/3 and -G. Q3 has W1^2 coefficient 4G/k^2.
+Q,C,M polar flow identical to raw reconstruction 38 217 1326
+angular denominator, tilt and first oscillator coefficients agree
+A changes 2 linear in y before division by a*K/(nG) 0
+W1 changes 13 linear in y before division by a*K/(nG) 0
+R changes 196 linear in y before division by a*K/(nG) 1/2*Y*Gi*p*X^2*a*h*k^2 + Y*Gi*X*A^2*a*h*k^2 + Y*Gi*X*W^2*a*h*k^2 + 2*Gi*p^2*X*W*a*h*k^2 + 1/2*Gi*p*X^2*W*a*h*k^2 - 2*Gi*p*X*A*W*a*h*k^2 - Gi*p*X*W1*a*h*k^2
+H1 ranks 4 4 solution {(9*I/760, 311*I/3040, -2203*I/7600, 75*I/608)}
+PASS

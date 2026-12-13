@@ -1,0 +1,25 @@
+M leading first column (growing / opposite) 0 -2*R^2*T*n + 7*R*T*n - 3*T*n
+N leading first column (growing / opposite) 0 -4/15*R^3*T*n + 22/15*R^2*T*n - 34/15*R*T*n + 4/5*T*n
+second determinant at 2/3 -58*T
+second determinant at 7/16 -3749745*T/131072
+full speed second determinant -4*T*(2*T**2 - 1)*(3*T**2 + 2)
+g -1 QC determinant (S - 3)*(S - 2)*(5*S - 3)/2
+C,M after Q Matrix([[-T*(5*d0 - 54)/4, 0, 0]]) Matrix([[3*(7*d0 - 78), 0, 0]])
+tZ post Q (3*d0 - 26)/(4*n)
+g 1/2 QC determinant -(S - 3)*(3*S**2 - 7*S + 6)/2
+QCM, QCN at 2 [2*(14*d0 + 69), -2*(12*d0 + 59)/5]
+tZ post Q -1/(8*n)
+g -2/3 QC determinant (S - 3)*(29*S**2 - 77*S + 44)/18
+QCM, QCN at 2 [2*(567*d0 - 4016)/243, -2*(1377*d0 - 9832)/3645]
+QC / (S-3) (216*R**3 - 144*R**2*S - 393*R**2 + 24*R*S**2 + 148*R*S + 213*R - 11*S**2 - 37*S - 36)/2
+QM / T(S-3) 2*(648*R**3 + 216*R**2*S**2 - 1512*R**2*S - 315*R**2 - 168*R*S**2 + 1642*R*S - 313*R + 31*S**2 - 431*S + 148)
+resultant 12*(2*R - 1)**2*(216*R**3 - 969*R**2 + 1189*R - 360)*(209952*R**5 - 778572*R**4 + 1085400*R**3 - 721953*R**2 + 231136*R - 28672)
+at R=1/2 gcd S - 1/2
+linear combination 2*(23328*R**5 - 15552*R**4*S - 68364*R**4 + 46224*R**3*S + 66708*R**3 - 46680*R**2*S - 25848*R**2 + 19605*R*S + 2828*R - 2944*S + 256)
+factor degree 3 affine pairs {(0, 4)}
+factor degree 5 affine pairs EmptySet
+augmented at 2*R - 1 -(R - 2)*(2*R - 5)*(24192*R**6 - 128628*R**5 + 263139*R**4 - 266291*R**3 + 141262*R**2 - 37504*R + 3920)/4
+positive roots [((341/989, 10/29), 1), ((19/43, 23/52), 1), ((13/25, 25/48), 1), ((38/43, 23/26), 1), ((145/121, 151/126), 1), ((52/27, 79/41), 1), ((2, 2), 1), ((5/2, 5/2), 1)]
+augmented at 3*R - 2 6*T*(3*R - 5)*(324*R**4 - 1332*R**3 + 1847*R**2 - 1023*R + 195)
+positive roots [((6/13, 37/80), 1), ((47/80, 10/17), 1), ((34/29, 61/52), 1), ((5/3, 5/3), 1), ((270/143, 17/9), 1)]
+PASS

@@ -1,4 +1,4 @@
-Last updated 2026-12-13 11:09 by the orchestrator
+Last updated 2026-12-13 11:18 by the orchestrator
 
 # Round 23: lanes
 
@@ -18,8 +18,10 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 ### Follow-ups from R23
 
 - **Can P4 exclude transport when curvature and the clock are independent?**
-  [X165](../../swarm/X165/result.md#limitations-and-next-steps) suggests testing
-  resonances on the remaining line $2g=4-9R$. Its P4 examples use dependent variables.
+  [X165’s referee](../../swarm/X165/REVIEW.md#open-questions-and-next-steps)
+  suggests checking [the preliminary calculation](../../swarm/X165/review/p4.md)
+  before testing the remaining resonances. The unrestricted P4 existence and
+  closed-axis questions in X164’s second proposal are resolved.
 
 - **Can a smooth equilibrium lose rotational symmetry outside a rotational shell?**
   [M180’s brief writer](../../swarm/M180/BRIEF_NOTES.md#for-the-orchestrator-outside-this-lane)
@@ -32,10 +34,8 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
   can a spatially closed axis survive? See [X164](../../swarm/X164/REVIEW.md#open-questions-and-next-steps).
   Require both the frame and the position to return. Verify numerical errors
   independently as [M178's referee](../../swarm/M178/REVIEW.md#next-steps) recommends.
-- **Level four with transport.** [X164](../../swarm/X164/REVIEW.md#open-questions-and-next-steps)
-  asks about a real germ with degree-one transport and a spatially closed
-  quadratic example at zero pressure. These are questions about finite tests.
-  [X165’s construction](../../swarm/X165/helix.md) awaits review before deciding on this proposal.
+  [X165’s referee](../../swarm/X165/REVIEW.md#open-questions-and-next-steps) suggests
+  testing first whether the P5 branches pass through a suitable helix.
 
 ## Lanes
 
@@ -46,7 +46,7 @@ this table: the ID in the first column, the State in the last, starting with END
 
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
-| X165 | Simpler arguments and general principles for X161 | repository, Astra xhigh, 0-3, 2 GB, cluster | 2026-12-13 10:08, 4 h | REVIEWING. [Four-row simplification and closed P4 axes](../../swarm/X165/result.md) claimed. Referee started 10:58. [C¹ follow-up](../../swarm/X165/INBOX.md) requested after review. Lane 25,611,942 tokens. |
+| X165 | Simpler arguments and general principles for X161 | repository, Astra xhigh, 0-3, 2 GB, cluster | 2026-12-13 10:08, 4 h | ACCEPTED. [Four equations and closed P4 examples](../../swarm/X165/REVIEW.md). C¹ follow-up requested. Lane 25,611,942 tokens, referee 11,886,407. |
 | X166 | What follows for stellarator design? | repository, Astra persistent, 4-7, 3 GB, cluster | 2026-12-13 10:08, 5 h | RUNNING. [Brief](../../swarm/X166/BRIEF.md) Assess practical implications and identify testable research directions if warranted. |
 | M180 | Question 2.a on an interior QS shell with current | repository, Fable 5.2 xhigh, 8-11, 2 GB, cluster | 2026-12-13 10:56, 4 h | RUNNING. [Brief](../../swarm/M180/BRIEF.md) Start with analytic fields and distinguish shell rigidity from extension. |
 | M181 | Continuation of a rotation through one isodynamic torus | repository, Fable 5.2 xhigh, 12-15, 2 GB, cluster | 2026-12-13 11:09, 4 h | RUNNING. [Brief](../../swarm/M181/BRIEF.md) Separate frequency and rotation, testing finite and infinite orders of vanishing. |

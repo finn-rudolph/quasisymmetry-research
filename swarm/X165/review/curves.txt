@@ -1,0 +1,26 @@
+solving b20 from ('C32', 4, 0) pivot -1/2*n^3
+solving b02 from ('Q3', -2, 0) pivot -4*n^2
+solving pp from ('Q2', 0, 0) pivot -2/3
+solving c30 from ('C32', 2, 0) pivot 3/2*n
+solving c12 from ('C32', 0, 0) pivot 2*A*n
+solving f from ('Q3', 0, 0) pivot -4*n^2
+solving v from ('Q3', 2, 0) pivot 4*n^2
+matched pp, v A^2*n^4*r^2 - 1/2*A*n^2 - n^4*r^2 + 2*n^2*r -1/2*A*n^2*r^2 + 1/4
+solving b20 from ('C32', 4, 0) pivot -1/2*n^3
+solving b02 from ('C32', -4, 0) pivot 7*n^3
+solving pp from ('Q2', 0, 0) pivot -2/3
+solving c30 from ('Q3', 2, 0) pivot 3*n^2
+solving c12 from ('Q3', -2, 0) pivot 12*n^2
+solving f from ('C32', 0, 0) pivot -n
+reference -265/84 + 4*sqrt(247)/21
+reference 581/148 - 46*sqrt(247)/481
+reference -103/42 + 2*sqrt(247)/21
+first v (117181*A**2 - 136864)/(243*(219*A**2 + 28))
+b20 (7143267*A**4 + 920248*A**2 + 175616)/(26244*A**2*(219*A**2 + 28)) zero slope 21791/17298
+b02 (10781445*A**4 + 4118632*A**2 + 175616)/(26244*A**2*(219*A**2 + 28)) zero slope 115295/51894
+pp 28*(85*A**2 - 112)/(6561*A**2) zero slope 0
+c30 (1528031445239*A**6 - 27214160764*A**4 + 18435678464*A**2 + 99574272)/(17006112*A**2*(219*A**2 + 28)**2) zero slope 16658873113/10771948944
+c12 (447387672251*A**6 - 400512654220*A**4 - 11627115136*A**2 + 99574272)/(17006112*A**2*(219*A**2 + 28)**2) zero slope 1500947077/10771948944
+I4/(An) (100601079449*A**6 + 153553778*A**4 + 8909378744*A**2 - 127135008)/(708588*A**2*(219*A**2 + 28)**2) zero slope 18575556673/7181299296
+lift Va/(An^3) -58676507714214142240/580772104607475459 C42, Q4 leading -108/37 540/37
+PASS

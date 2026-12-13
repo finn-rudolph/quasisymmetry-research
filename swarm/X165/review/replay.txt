@@ -1,0 +1,15 @@
+direct.py       0.74 s, 104244 KiB peak  identical to X165
+modes.py        5.69 s, 179452 KiB peak  identical to X165
+residue.py      4.51 s, 185120 KiB peak  identical to X165
+high_spin.py    1.44 s, 173424 KiB peak  identical to X165
+ordinary.py     1.72 s, 170192 KiB peak  identical to X165
+norm.py         3.11 s, 120552 KiB peak  identical to X165
+examples.py     2.40 s, 185080 KiB peak  identical to X165
+helix.py        1.28 s, 75528 KiB peak  identical to X165
+test_poles.py   1.66 s, 156772 KiB peak  identical to X161 review with unique auxiliary names
+endpoint.py     2.41 s, 191452 KiB peak  identical to X161 review with unique auxiliary names
+curves.py       2.20 s, 190800 KiB peak  PASS
+dimension.py    3.35 s, 192824 KiB peak  PASS
+poles.py        1.89 s, 191792 KiB peak  PASS
+limits.py       2.18 s, 190704 KiB peak  PASS
+minors.py       2.42 s, 194460 KiB peak  PASS

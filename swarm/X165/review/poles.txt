@@ -1,0 +1,9 @@
+strict remainder Q 42
+strict remainder M 872
+strict remainder F 240
+normalized quartic 480*U**4 - 1680*U**3*V + 3548*U**2*V**2 - 3529*U*V**3 + 1688*V**4
+at V=0 minor -43200 at V=1 gcd 104
+second increments {'Q': 0, 'C': -1/2*d, 'M': 7*L^4*n*d - 2*L^2*I2*d - 8*L^2*d*T0 + 2*n*d + 2*h*X*d*P0 - 2*X*c + 2*c*P0}
+ordinary determinant 7238*S*(S + 2)*(S + 3)*(143492*S**3 - 2805516*S**2 + 16999595*S - 32205205)/13771521
+steep residual -alpha**2*(1640*alpha**5 + 7059*alpha**4 + 10264*alpha**3 + 6932*alpha**2 + 2208*alpha + 256)/(20*(4*alpha**2 - alpha - 2))
+PASS

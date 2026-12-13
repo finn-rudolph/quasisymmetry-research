@@ -15,11 +15,12 @@ Round files through R22 are frozen.
 
 - See rounds/R23/aim.md. The user asked for two parallel review lanes with short
   briefs written by ORCH. Both have automatic fresh Astra xhigh referees.
-- X165 completed at 10:58 with a four-row simplification and closed P4 examples (CLAIM).
-  Its Astra xhigh referee is running on cores 0-3, 2 GB. See swarm/X165/result.md.
-  After that review the user wants the same agent to assess weakening smoothness to C¹.
-  See swarm/X165/INBOX.md. Preserve session one in numbered result, review and logs,
-  resume the original X165 session with its remaining time and queue a fresh referee.
+- X165’s common four-row projection for independent curvature and clock and its P4
+  examples were accepted. Split [41f4b452] at close. The P4 independent case and
+  P5 spatial closure remain open. The referee’s extra P4 calculation is CLAIM.
+  X161 review/test_poles.py uses duplicate symbols. X165's referee reproduced the
+  original results after disambiguation. Do not use the helper unmodified for extensions.
+  The user wants the same X165 agent to assess C¹. See swarm/X165/INBOX.md.
 - X166 (Astra persistent, cores 4-7, 3 GB, 5 h) assesses relevance to stellarator
   design and possible research directions, including new optimization metrics (user request in INBOX).
   A finding of no direct practical implications is welcome.
@@ -30,7 +31,7 @@ Round files through R22 are frozen.
   ORCH clarified that exact local existence still needs proof.
 - These two Fable launches use the explicit claude-fable-5-2 pin and fresh Astra xhigh referees.
   Sandbox Python fallback installed in swarm/.state/claude-python. See HOWTO.
-- Keep proposals in rounds/R23/LANES.md. The two remaining R22 proposals are on hold.
+- Keep proposals in rounds/R23/LANES.md. X165 resolved the fourth R22 proposal. Revisit closure at P5.
   The comparator remains on the watch list.
 
 ## Round 22
