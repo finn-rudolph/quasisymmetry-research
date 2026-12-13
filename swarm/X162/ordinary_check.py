@@ -16,9 +16,7 @@ class Local(Ring):
     def __init__(self,tab,y2,stage):
         super().__init__("A S E W d0 V1 V2 U1 U3 U4 rx rv ru")
         self.y2=y2
-        self.stage=stage
-        g=self.g
-        A,S,E,W,d,nb,bl,cc=self.get("A S E W d0 b20 b11 c21")
+        A,S,E,W,d,nb,bl=self.get("A S E W d0 b20 b11")
         self.X=[self.o if stage in {"linear","mixed"} else self.z]
         self.U=[S if stage=="mixed" else self.z]
         self.V=[self.o]
@@ -107,7 +105,6 @@ def linear(tab,y2,mixed=False):
     c30=r.impose(eq,"M","c30")
     assert not any(eq.values())
     print("constant M yields c30",c30)
-    terms={}
     for j in range(1,4):
         r.append()
         eq=r.equations()
@@ -129,7 +126,7 @@ def linear(tab,y2,mixed=False):
 
 def early(tab):
     r=Local(tab,Q(-1,4),"early")
-    A,B,E,d,U,V,n,h=r.get("A b11 E d0 U1 V1 nu ni")
+    A,B,d,U,V,n,h=r.get("A b11 d0 U1 V1 nu ni")
     assert not any(r.equations().values())
     r.X.append(A)
     r.U.append(U)

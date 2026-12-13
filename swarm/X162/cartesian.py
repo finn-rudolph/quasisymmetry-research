@@ -3,13 +3,14 @@
 Evaluate the four pairings via W^2, the Euler projection, the angular
 projection and the area determinant using W in its last slot. Cartesian
 polynomials throughout. No lane imports for the derivation. X151's
-published differential combinations define the six reduced rows.
+published differential combinations define five reduced rows. Build
+the optional sixth only to compare engines.
 """
 from functools import lru_cache
 from pathlib import Path
 import re
 import traceback
-from flint import fmpq_mpoly_ctx, fmpq_mpoly, fmpq
+from flint import fmpq_mpoly_ctx, fmpq_mpoly
 
 osc = "a b c d a3 b3 c3 d3".split()
 profiles = ("b20 b11 b02 c30 c21 c12 e40 e31 e22 e13 e04 I2 I4 pp pp2").split()
@@ -45,6 +46,7 @@ def R(f):
 
 def coeff(f,m,j):
     # [u^(m-j)v^j] by dehomogenization only at final extraction.
+    assert 0 <= j <= m
     h = f.subs({"u":1})
     for i in range(1,j+1):
         h = h.derivative("v")/i
@@ -75,6 +77,8 @@ def data():
     mean2 = (coeff(s2,2,0)+coeff(s2,2,2))/2
     H[4] = -(pp*mean2+pp2)*q*q/4
     S = {j:convolution(inv,H,j) for j in range(5)}
+    assert H[2]*2 == -pp*q
+    assert H[4]*4 == -(pp*mean2+pp2)*q*q
     ker = {1:g['a']*u+g['b']*v,
            2:g['c']*(u*u-v*v)+2*g['d']*u*v,
            3:q*(g['a3']*u+g['b3']*v)+g['c3']*(u**3-3*u*v*v)+g['d3']*(3*u*u*v-v**3)}
@@ -154,9 +158,14 @@ def raw():
     return rows
 
 
-def reduced(source):
-    """Define differential consequences by multiplication only."""
+def reduced(source, *, include_42=False):
+    """Define differential consequences by multiplication only.
+
+    C42 is discarded in all growth, indicial and resonance tests.
+    """
     base = Path("swarm/X151")
+    if not include_42:
+        source = {s:source[s] for s in ("Q2","C32","Q3","C43","Q4")}
     tab = dict(source)
 
     @lru_cache(None)
@@ -174,6 +183,8 @@ def reduced(source):
     for name in "CM":
         tab[name] = red(tab[name])
     for name,row in zip("NAB",["C43","C42","Q4"]):
+        if row=="C42" and not include_42:
+            continue
         f = source[row]
         for line in (base/("drop"+row.lstrip("C")+".txt")).read_text().splitlines():
             h = re.fullmatch(r"([QCM])(1*) (.*)",line)
@@ -187,13 +198,15 @@ def reduced(source):
                 continue
             f -= fmpq_mpoly(mult,ring)*term
         tab[name] = red(f)
-    return {s:tab[s] for s in "QCMNAB"}
+    return {s:tab[s] for s in ("QCMNAB" if include_42 else "QCMNB")}
 
 
 def compare():
     # Comparison only. The derivation above has completed before this import.
     src = raw()
-    tab = reduced(src)
+    tab = reduced(src,include_42=True)
+    five = reduced(src)
+    assert set(five)==set("QCMNB") and all(tab[k]==v for k,v in five.items())
     print("Cartesian equations", {s:len(f) for s,f in src.items()})
     print("Multiplier consequences", {s:len(f) for s,f in tab.items()})
     import sys

@@ -5,6 +5,7 @@ degree-m variation of both Cartesian covariant residuals, including
 the new radial harmonic. Solve for the free term, then differentiate
 that solve. Compare with disk.md. All symbols are exact.
 """
+import traceback
 from sympy import Matrix, Poly, cancel, diff, expand, symbols
 
 x, y, n, k, L, sigma, tau, d_sigma, f, df = symbols(
@@ -69,7 +70,7 @@ def test(m, h, low_mode, high_mode, expected):
     print("j", m-1, "m", m, "verified Q then C by column", [expand(v) for v in rows])
 
 
-if __name__ == "__main__":
+def main():
     test(2, a*x+b*y, 1, 0, [2*(p*a+n*b)/3])
     test(3, a*(x*x-y*y)+2*b*x*y, 2, 0, [2*p*a+3*n*b, -b/2])
     test(4, q*(a*x+b*y)+c*(x**3-3*x*y*y)+d*(3*x*x*y-y**3), 1, 3,
@@ -77,4 +78,12 @@ if __name__ == "__main__":
     test(5, q*(a*(x*x-y*y)+2*b*x*y)+c*(x**4-6*x*x*y*y+y**4)+4*d*x*y*(x*x-y*y), 2, 4,
          [(4*p*(a+4*c)+8*n*(b+5*d))/3, -4*d, (-2*a+8*c)/3, (-b+2*d)/3])
     print("PASS. Riccati, transport, two terminal projections, pivot, all four degree increments.")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception:
+        traceback.print_exc()
+        raise SystemExit(3)
 

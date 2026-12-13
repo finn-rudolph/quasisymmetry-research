@@ -1,6 +1,6 @@
 # Checking the curvature projection
 
-This is an interface check for [X161](../X161/theorem.md) with a shorter route through its first growth list. Use [the finite field and the formal lift](fields.md). The stronger X161 theorem is a separate local input. I check the route needed here for a genuine real Taylor germ. In particular the two signed factors of the norm are nonzero in this field. No grade here upgrades a pending source.
+This is an interface check for [X161](../X161/theorem.md) with an alternative transfer through its first growth list. The author's [current direct proof](../X161/slopes.md) redoes the growth tests on forced rows. Here we can use the unforced endpoint calculations after checking the changed terms. Use [the finite field and the formal lift](fields.md). The stronger X161 theorem is a separate local input. I check the route needed here for a genuine real Taylor germ. In particular the two signed factors of the norm are nonzero in this field. No grade here upgrades a pending source.
 
 ## 1. Growing logarithmic speed
 
@@ -8,7 +8,7 @@ Suppose $P=p-x\sim y k^a$ with $a>0$ rational, $y\ne0$ in the lifted coefficient
 
 ### A short transfer using X151 endpoints
 
-Use $Y=Y_c$, and write $Q,C,M,N,\mathcal A,\mathcal B$ for the differential combinations in [X151 E](../X151/pole_edges.md#L39), evaluated on the forced rows. One may **multiply the original multipliers into the forced rows**. [cartesian.py](cartesian.py) builds the six raw polynomials from the real disk using $W\cdot W-nW\cdot RX$, $\det(X_u,X_v,W)$, the radial equation and the angular projection. It applies [row_lifts](../X151/row_lifts.txt) by addition, then [drop43](../X151/drop43.txt), [drop42](../X151/drop42.txt) and [dropQ4](../X151/dropQ4.txt) by subtraction. All twelve polynomials agree identically with the X152 exporter, including every forcing term ([exact check](cartesian.txt)). The fact that particular multipliers give the *same* forced reduction is checked here, beyond just showing they give necessary equations.
+Use $Y=Y_c$, and write $Q,C,M,N,\mathcal A,\mathcal B$ for the differential combinations in [X151 E](../X151/pole_edges.md#L39), evaluated on the forced rows. One may **multiply the original multipliers into the forced rows**. [cartesian.py](cartesian.py) builds the six raw polynomials from the real disk using $W\cdot W-nW\cdot RX$, $\det(X_u,X_v,W)$, the radial equation and the angular projection. It applies [row_lifts](../X151/row_lifts.txt) by addition, then [drop43](../X151/drop43.txt), [drop42](../X151/drop42.txt) and [dropQ4](../X151/dropQ4.txt) by subtraction. All twelve polynomials agree identically with the X152 exporter, including every forcing term ([exact check](cartesian.txt)). The fact that particular multipliers give the *same* forced reduction is checked here, beyond just showing they give necessary equations. The proof only uses $Q,C,M,N,\mathcal B$. The comparison builds $\mathcal A$ as a control. All subsequent tests discard $C_{42}$ before applying the multipliers and need only the [five input rows](../X161/rows.md).
 
 Write $\delta$ for the change due to all oscillator pairs, fixing the free $p,Y$ jets. [faces.py](faces.py), [exact output](faces.txt) give
 $$
@@ -23,7 +23,7 @@ whenever $p=O(k^b)$, $a\le b$, $Y=O(k^c)$, $b,c\ge0$. In fact each monomial of $
 $$
  \frac{6j}{5n^2}a^7(a+1)(3a+2)(5a+2)(7a+4)(11a^2+28a+8),
 $$
-which cannot vanish. This comparison allows the small component to be of strictly lower order.
+which cannot vanish. X161 has the negative because it puts the constant term on the right. This comparison allows the small component to be of strictly lower order.
 4. For divergent $x$ at $0<a\le1$, $0\le c\le1$ a spin bound, the changes in $M,N$ have respective weights at most $3a+c,2+4a+c$ by affine bounds at the four corners. Thus [X151 E, 149–162](../X151/pole_edges.md#L149) applies at weights $2+2a,2+2a+c,2+3a$ in $Q,C,M$. In particular $\Pi=0$. Then [X151 H](../X151/infinity.md#the-remaining-divergent-tilts) applies at $2+2a,4+3a$ in $M,N$ for $a<1$. Both tests are strictly above the changes. At $a=1,c=1$ in $z=1/(yk)$ with $S=\lim zY$ the changes of the leading terms of $z^4 M,z^7 N$ are $9Sa_{11}/(2n),-3Sa_{11}/(5ny^2)$. On returning to powers of $k$, these cancel in $[N]_7+2y[M]_4/15$. For $c<1$ they both vanish. Thus the slopes and exclusion of intermediate spin in H survive.
 
 This gives exactly [X161's table](../X161/growing.md#L32). In addition to the bounded pair in item 2, the remaining slopes have $x\sim y k$, either $Y=O(1)$ at $y^2=-1/9,5/583$, or $S\ne0$ at $y^2=-3711/57904$. In each case the leading constants $y$ and $S$ belong to $\mathbb C$ by the tabulated equations. This is needed for Laurent separation. The comparison did not use the global-field hypothesis of any of the one-dimensional theorems.
@@ -31,7 +31,7 @@ This gives exactly [X161's table](../X161/growing.md#L32). In addition to the bo
 
 ### The ordinary lifts
 
-Here [X151 I, first corrections](../X151/affine.md#first-corrections-at-infinity) supplies only the indicial determinants at the three $S=0$ states. For $z=1/(yk)$ set $(X,V,U)=z(x,P,Y)$. The Riccati equation and normalized $Q,C$ have precisely those first variations, since their changes have strictly positive $z$ order by the bounds above. The oscillators satisfy regular differential equations with denominator $V$, a unit. At any first noninteger exponent in the triple, their expansions are still integral through that exponent by coefficient recursion. A new fractional coefficient would have to lie in the kernel of the indicial matrix, impossible since the displayed determinants have no noninteger rational root. For $S\ne0$ only constant terms are used. No common pole location, degree or real initial value of any oscillator at the complex place is assumed.
+The three indicial determinants at $S=0$ in [X151 I, first corrections](../X151/affine.md#first-corrections-at-infinity) are also checked from the forced Cartesian jets at the end of [faces.txt](faces.txt). With $V_0=1$, each variation of a normalized jet at rate $s$ propagates by $\delta f_{i+1}=(i+1-s)\delta f_i+(i+1)(f_i)_0\delta V$. At linear tilt insert $d_0=8+80y^2$ from the weight-four $Q$ equation. At bounded tilt it is left free. For $z=1/(yk)$ set $(X,V,U)=z(x,P,Y)$. The Riccati equation and normalized $Q,C$ have precisely those first variations, since their changes have strictly positive $z$ order by the bounds above. The oscillators satisfy regular differential equations with denominator $V$, a unit. At any first noninteger exponent in the triple, their expansions are still integral through that exponent by coefficient recursion. A new fractional coefficient would have to lie in the kernel of the indicial matrix, impossible since the displayed determinants have no noninteger rational root. For $S\ne0$ only constant terms are used. No common pole location, degree or real initial value of any oscillator at the complex place is assumed.
 
 [ordinary_check.py](ordinary_check.py) starts again from the Cartesian equations and the multiplier identities. It computes all the following tests without importing the X161 lifts. [series.py](series.py) is a coefficient routine shared by the checks. For a normalized jet $f_i=z^{1+i}D^i f$ its next value is $V(i+1-z\partial_z)f_i$, and hence each coefficient uses only the same or lower orders. At order $d$ in a product the routine sums over exponents adding to $d$. It checks the absence of negative shifts after profile constraints and multiplies back every linear solve. Orders on the equations are those of [X161 Lemma 1](../X161/growing.md#remaining-jet-checks).
 
@@ -150,4 +150,3 @@ done
 ~~~
 
 The corresponding text files are complete standard output. X152 is imported only for the comparison in the first command. The other four commands start from this lane's disk with the published multipliers.
-

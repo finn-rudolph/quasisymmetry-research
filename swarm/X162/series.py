@@ -7,7 +7,7 @@ substitutions and includes every term with nonzero coefficient.
 """
 from collections import defaultdict
 from functools import lru_cache
-from flint import fmpq_mpoly_ctx, fmpq
+from flint import fmpq_mpoly_ctx
 import cartesian as src
 
 

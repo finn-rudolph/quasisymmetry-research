@@ -1,0 +1,13 @@
+Verifying terminal
+PASS terminal identical
+Verifying cartesian
+PASS cartesian identical
+Verifying faces
+PASS faces identical
+Verifying ordinary_check
+PASS ordinary_check identical
+Verifying bounded
+PASS bounded identical
+Verifying last
+PASS last identical
+PASS six exact transcripts
