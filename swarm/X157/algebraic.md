@@ -130,13 +130,19 @@ in passing to the limit.
   This vanishes on $c=0$. It also vanishes to second order in
   the normals used below.
 * At $\ell=c=0$ all field and residual polynomials are exactly
-  X153's boundary system with $d$ as here and its free coefficient
-  $h$ equal to the limit of [the printed combination](../X153/verify_horizon.txt).
-  This is finite, namely
-  $13d^2/16+9db_{20}/2-11d/8+18b_{20}^2-9b_{20}-9c_{30}+3/2$.
-  For the field this follows from profile independence on the
-  section except for $d$. For the residual use the combination
-  formula. In particular the special values of $d,h$ are covered.
+  X153's boundary system with $d$ as here. Its free coefficient
+  $h$ is the limit of the corresponding combination in
+  [horizon.py](../X153/horizon.py). Be careful that its reference
+  term is computed after setting the scale component to one. Thus it
+  uses two conventions. With $b_{20}=(2-d)/4$ they give
+  $$
+  h_X=13d^2/16-11d/8-9c_{30}+3/2,\qquad
+  h_p=13d^2/16-53d/16-9c_{30}+29/8 .
+  $$
+  Use the former on the tilt chart in H and L, the latter in both
+  residuals on the $p$ chart in S. Each argument covers every
+  value of its $h$. For the field the agreement follows from
+  profile independence on the section except for $d$.
   The axis points and the restrictions to $c=0$ used in
   Proposition G are also unchanged where asserted independent of
   $\ell$ for every old profile.
@@ -152,13 +158,30 @@ in passing to the limit.
   including equality of the whole weight-seven polynomial for
   the last test with X151 at $n=1$, $I_2=b_{11}=c_{12}=0$,
   $c_{21}=\Pi/4$, $b_{02}=c_{03}=j_2=\mathrm{pp}=0$.
-  Its $h$ is precisely the one above. In particular the two residual
+  Its $h$ is $h_p$ as above. In particular the two residual
   terms in (5) for $N$ vanish in this lift on the section, having
   factors $x c^2Y^2(1+v^2)$ and $x c^4Y$. The normalized signed
   jet rule uses only the already verified field. As in X153 the
   expression first extends where $1+jT/p\ne0$, and the section
   polynomial then extends on the relevant branch by polynomial
   identity.
+
+[vcharts.py](vcharts.py) checks the full field and residual comparisons.
+Starting with the new polar expressions it forms the compact
+polynomials directly by moving negative $K$ powers to $z$ and
+positive $G$ powers to $u^2+v^2$. It then forms the two horizon
+charts using the same representatives as X153. Separately it
+applies the deformation to X153's actual polynomials, subtracting
+the output coordinate weight for each vector-field entry. It
+checks absence of negative exponents and equality at degree zero,
+including the displayed correction to the residual. This is
+polynomial equality before quotienting by chart relations.
+It checks both $h$ formulas, the two restrictions used in G, the
+$W$ relations and the fast linearization. Finally it lifts the
+new signed row using [n_end.py](../X153/n_end.py) and compares
+its entire polynomial in $d,h_p$ and the state against the input
+[n_form.txt](../X153/n_form.txt) of Proposition S. This checks
+the shared convention on both rows of that chart.
 
 None of this takes a limit of an orbit. We apply valuation,
 invariance and dimension arguments to the actual new orbit closure.
@@ -396,9 +419,10 @@ jets, so excludes this pole as well. Therefore $p,T,X$ are constant.
 ~~~sh
 SW_MEM_GB=2 SW_THREADS=1 swarm/sw run X157 swarm/X157/family.py
 SW_MEM_GB=2 SW_THREADS=1 swarm/sw run X157 swarm/X157/vpolar.py
+SW_MEM_GB=2 SW_THREADS=1 swarm/sw run X157 swarm/X157/vcharts.py
 SW_MEM_GB=2 SW_THREADS=1 swarm/sw run X157 swarm/X157/vcompare.py
 ~~~
 
-[Deformation](family.txt) · [polar flow](vpolar.txt) ·
+[Deformation](family.txt) · [polar flow](vpolar.txt) · [charts](vcharts.txt) ·
 [initial polynomials](vcompare.txt). These checks are internal.
 They transfer the identities used from the cited accepted arguments.

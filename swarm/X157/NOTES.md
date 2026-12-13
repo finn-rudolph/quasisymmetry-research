@@ -1,4 +1,4 @@
-STATUS 06:01 | now: CLAIM circle for all rank-one cases including flat | since last: e nonzero poles and constant curvature excluded, reading order below | next: audit proofs and computations
+STATUS 06:09 | now: auditing binormal nonzero-e case | since last: checked X153 full charts and signed section, corrected free h convention, CLAIM unaffected | next: surface and curve audit
 
 Workstation time EST, started 04:13, end by 09:13 on 13 Dec 2026. No previous notes or inbox. Use only this lane, SW_MEM_GB=2 and swarm/sw run X157. No requests pending.
 
@@ -200,3 +200,25 @@ of H22, hence prints apparent R32 residuals. Superseded by the
 direct argument in arclength t. All supporting files are internal
 checks only. Next audit the reasoning, code and transfers for all
 branches, then write result.md and sync. About 3h12 left.
+## 06:09 EST
+
+Read inbox through 04:50. No active runs or cluster requests. Claim
+unchanged. First audit of [constant.md](constant.md) and the
+[transverse proof](transverse.md) passed, with a correction in
+[algebraic.md](algebraic.md). The free coefficient $h$ in X153's
+two horizon charts has a different offset in the $p$ chart, because
+the reference term in horizon.py is computed after setting the scale
+component to one. My first draft used $h_X$ for both. X153 uses
+the appropriate value in each and covers **all** values. This is no
+change to that lane. The correction and both formulas are now written.
+New [vcharts.py](vcharts.py) compares the full compact and horizon
+polynomials to direct new lifts, checks the two $h$ combinations
+and checks the entire signed section polynomial against the cache
+used in Proposition S with $h_p$ in both rows. Its initial script
+errors on weight normalization and the second chart value were fixed.
+The final version passed. Strengthened assertions in vfast, vcompare,
+vbound, vmatched passed, including M on the linear face, the second
+signed grading as a polynomial, and checking that the Gröbner
+rings have no implicit parameters. Next audit the nonzero-$e$ proof,
+check the raw disk recurrence by a different implementation if useful
+and write the result. Time left 3h03.

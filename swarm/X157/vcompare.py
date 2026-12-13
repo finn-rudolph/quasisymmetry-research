@@ -90,7 +90,7 @@ def other(U,S):
         return r,{k:sub(r,f,**env) for k,f in A.items()},B
     U0,S0=U,S
     U,S=adjusted(U),adjusted(S)
-    edge(U,0,1,'QCN',[(1,1,1,1)],label='linear')
+    edge(U,0,1,'QCMN',[(1,1,1,1)],label='linear')
     edge(U,0,1,'QCM',[(0,0,0,1),(1,1,1,1)],label='tilt a<1 c=1')
     edge(U,0,1,'QM',[(0,0,0,0),(1,1,1,0)],label='tilt a<1 c=0')
     edge(U,0,1,'QCM',[(i,i,i,j) for i,j in product([0,1],repeat=2)],label='tilt interior')
@@ -115,8 +115,7 @@ def other(U,S):
             z,f=extreme(r,A[n],t,1)
             q,h=extreme(r,B[n],t,1)
             print('generic',w,n,z,q,len(f-h))
-            if sig and w[-1]==0:assert q<=z
-            else:assert q==z and f==h,(n,str(f-h)[:350])
+            assert q==z and f==h,(n,str(f-h)[:350])
 if __name__=='__main__':
     U=twin()
     S=sign(U)

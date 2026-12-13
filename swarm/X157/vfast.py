@@ -20,6 +20,8 @@ class Log(PolyLog):
         for k,h in f.items():
             if h: print(len(self.X)-1,k,len(h),h if len(h)<75 else '...')
     def solve(self):
+        from verify_fast import indicial
+        indicial(self)
         g=self.g
         d,B,X,U,V,A,t,P,Z,R,H,W,Y,J=[g[k] for k in 'd b11 X U V A t P Z R H W Y J'.split()]
         self.norm()
@@ -32,12 +34,14 @@ class Log(PolyLog):
             val=self.pivot_at(second,k,v)
             print('solve',v,val)
         self.show_f(second)
+        assert not any(second[k] for k in ('Ric','Q','C'))
         assert self.V[2]==Z+W*(d+4)*A**2/2 and second['N']==d*A**2*16/5
         assert self.X[2]==-A*A and not self.U[2]
         f=self.current(X+P*W,V+Y*W,R+H*W+J*W**2)
         for k,v,l in [('Ric','P',1),('Ric','X',0),('Q','Y',1),('Q','V',0),('C','J',1),('C','H',0)]:
             self.pivot_at(f,k,v,l)
         self.show_f(f)
+        assert not any(f[k] for k in ('Ric','Q','C'))
         assert self.unlog(f['N'],1)==16*(d+4)*A**3/3 and not self.unlog(self.U[3],2)
         self.replace(dict(A=self.zero))
         f=self.evaluate(3)
@@ -47,8 +51,6 @@ class Log(PolyLog):
     def finish(self):
         # X153 fast-point obstruction with rank-one rows.
         from vrows import group
-        from zero_norm import coeff
-        from sympy import factor
         g=self.g
         d,B,X,U,V,A,t,P,Z,R,H,W,Y,J=[g[k] for k in 'd b11 X U V A t I6 Z R H W Y J'.split()]
         I=g['I2']
@@ -62,6 +64,7 @@ class Log(PolyLog):
             f=self.next(j,verbose=False) if j==4 else self.higher(j,verbose=False)
             assert f==self.evaluate(j)
             assert not f['Ric'] and not f['Q'] and not f['C']
+            assert all(a[j].degrees()[self.idx['W']]<=j//3 for a in (self.X,self.V,self.U))
             for k in 'MN':rows[k+str(j)]=f[k]
         # The reconstruction above uses W derivatives in the jet rule.
         # N4,M5 force the first log. The next scalar forces d.
@@ -93,7 +96,9 @@ class Log(PolyLog):
                 assert max(group(self,p,**w))<=maxw
                 assert all(z<=0 or k in ('t','Z','I6','I4','I2') for k,z in zip(self.names,p.degrees()))
             assert der(E(rows['M6']),'H')==12*(7*I-2*P+4*t)
-            assert not der(E(rows['M6']).subs(dict(H=0)),'t')
+            const=E(rows['M6']).subs(dict(H=0))
+            assert all(not der(const,s) for s in 't Z R W'.split())
+            print('M6 constant',const)
             print('d',h,'Z squared and R solved')
             leads=[]
             for k in ('N8','M9'):

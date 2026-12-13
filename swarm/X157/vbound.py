@@ -62,20 +62,33 @@ def check(r,F):
     n=edge({'N':F['N']},[oo],wt,lambda e,t:[4],env(Y,Z,0,0,0,0))[0]
     print('stationary N',n)
     b,H=s.symbols('b20 c30')
+    # Downward ray starts at e=-1,c=0. All jet weights can only decrease.
+    h,m=edge({k:F[k] for k in 'CM'},[mm],wt,lambda e,t:[2,2],env())
+    assert not s.expand(h-(3*H-b)/2) and m==6*s.Symbol('j4')
+    print('bounded spin and e<=-1',h,m)
     m0={k:F[k].subs(dict(j4=0)) for k in 'CM'}
     v=s.Symbol('v')
+    def normalized(rows,vs,fn,deg,spin=c):
+        # Keep X_* free, and check the only factors removed explicitly.
+        z=edge(rows,vs,wt,fn,env(X*(1+v),Z,1/v,1/v,spin,X,X*v))
+        norm=[s.factor(t/X**k) for t,k in zip(z,deg)]
+        assert all(X not in t.free_symbols for t in norm),norm
+        return norm
     for vs in [[mm,hm,oo],[mm,oo]]:
-        z=edge(m0,vs,wt,lambda e,t:[2,2+2*e],env(1+v,Z,1/v,1/v,c,1,v))
-        print('C,M',vs,z[0],s.factor(z[1].subs(H,b/3).subs(b,-v-s.S.Half)))
+        z=normalized(m0,vs,lambda e,t:[2,2+2*e],(0,2))
+        u=s.factor(z[1].subs(H,b/3).subs(b,-v-s.S.Half))
+        assert not s.expand(z[0]-(3*H-b)/2) and not s.expand(u-3*(v+1)*(3*v+2))
+        print('C,M',vs,z[0],u)
     for vs in [[hm,oo,om],[hm,oo]]:
-        m,n=edge({k:F[k].subs(dict(j4=0)) for k in 'MN'},vs,wt,lambda e,t:[2+2*e,4+3*e],
-                 env(1+v,Z,1/v,1/v,c,1,v))
-        print('M,N',vs,s.factor((n+2*m/15).subs(b,-v-s.S.Half)))
+        m,n=normalized({k:F[k].subs(dict(j4=0)) for k in 'MN'},vs,lambda e,t:[2+2*e,4+3*e],(2,3))
+        u=s.factor((n+2*m/15).subs(b,-v-s.S.Half))
+        assert not s.expand(u-2*(v+1)**2*(4*v+1)/15)
+        print('M,N',vs,u)
     C=edge({'C':F['C']},[mm,hm],wt,lambda e,t:[2],env())[0]
     print('C matched',C)
     # e in (-1/2,0), c=1
     v0={k:F[k].subs(dict(j4=0)) for k in 'QCMN'}
-    q,h,m,n=edge(v0,[hm,om],wt,lambda e,t:[2+2*e,3+2*e,2+2*e,4+3*e],env(1+v,Z,1/v,1/v,1,1,v))
+    q,h,m,n=normalized(v0,[hm,om],lambda e,t:[2+2*e,3+2*e,2+2*e,4+3*e],(2,2,2,3),1)
     print('terminal Q,C',q,h)
     b0=-s.S.Half-v-(1+4*v)*Z**2
     assert not s.expand(q.subs(b,b0))
@@ -84,6 +97,7 @@ def check(r,F):
     val=s.factor(s.expand((n+2*m/15).subs(b,b0)).subs(Z**2,g))
     print('terminal combination',val)
     assert not any(k!=v for k in val.free_symbols)
+    assert all(k>0 for k in s.Poly(-s.fraction(val)[0].subs(v,-2-v),v).all_coeffs()[:-1])
     h=edge({'C':F['C']},[hm,om],wt,lambda e,t:[3+2*e],env(Y,Z,a,a,1,0))[0]
     print('C, L dominant',h)
     print('BOUNDS_PASS')

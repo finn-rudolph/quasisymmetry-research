@@ -1,3 +1,5 @@
+indicial rows (J = exponent) [-X*J + X, 8/3*X*J^2 - 16/3*X*J + 8/3*X + 8/3*V*J^2 - 8*V*J + 16/3*V, U*J^3 - 8*U*J^2 + 19*U*J - 12*U]
+indicial pivots PASS
 constant [('Ric', 0), ('Q', 0), ('C', 0), ('M', 0), ('N', 0)]
 1 N 1 -32*P
 solve X -A^2
@@ -10,10 +12,12 @@ A=0, U3 -9/8*d*W + R - 3*W*c30 + 1/2*W
 3 M 1 -24*j4
 Log exclusion identities pass. 512/75*d^2 + 283/15*d + 336/25
 on zero-log locus 8/15*d^2 + 7/15*d
+M6 constant -69/8*b11 + 3/2*c21
 d 0 Z squared and R solved
 N8 top 5357774791/29030400*t^5 + 4945557847/14515200*t^3*Z
 M9 top 23776247/491520*t^5 + 21953159/245760*t^3*Z
 det 1410461/302400*t^8
+M6 constant -531/64*b11 + 3/2*c21
 d -7/8 Z squared and R solved
 N8 top 52351643153/322560000*t^5 + 35556561361/161280000*t^3*Z
 M9 top 2066017649/49152000*t^5 + 484605371/8192000*t^3*Z

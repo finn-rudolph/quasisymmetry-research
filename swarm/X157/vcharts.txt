@@ -1,0 +1,17 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+Compact absolute all entries agree. Residual terms 521
+Compact x all entries agree. Residual terms 521
+Horizon x all entries agree. Residual terms 529
+Section check, h = 13/16*d^2 - 11/8*d - 9*c30 + 3/2
+Proposition G restrictions checked
+Compact u all entries agree. Residual terms 521
+Horizon u all entries agree. Residual terms 529
+Section check, h = 13/16*d^2 - 53/16*d - 9*c30 + 29/8
+Proposition G restrictions checked
+W and fast matrix Matrix([[1, 0, 0, 0, 0, 0, 0], [0, 0, 0, -1, 0, 0, 0], [2, 0, 3, 0, 0, 1/4, 0], [0, 0, 0, 1, -1, 0, 0], [0, 12, 0, 12, 7, 0, 0], [-8, 0, -8, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1]])
+boundary group count 197 den exponent 5
+other profiles 0 0
+N size 242 vars [('x', 5), ('v', 3), ('a', 5), ('b', 4), ('s', 2), ('y', 3), ('d', 2), ('H', 1)]
+Full signed section N equals X153, with the p-chart h.
+CHARTS_PASS
