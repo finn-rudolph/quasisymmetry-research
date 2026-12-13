@@ -1,0 +1,16 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+DA and D^2 W pivots 8G/3 and -G. Q3 has W1^2 coefficient 4G/k^2.
+a addition 2 -1/4*c*z*m*n - 1/4*u*m
+a C infinite at c=0 0 -1/4*u*m
+rest at C infinity -1/4*u*m
+a t infinite 1 a*b + 2*a
+s addition 14 -1/4*J*c^2*u*m*b11 + 13/8*J*c^2*z*m^2*n^2 - 1/4*J*c^2*z*m*n*I2 - 1/8*J*c^2*z*m*d - 1/2*J*c^2*z*m*b20 + 1/2*J*c^2*z*m*b02 + 1/4*J*c^2*z*m + 21/8*J*c*u*m^2*n - 1/16*c*v*z*m*y*n - 1/4*c*v*z*m*n + 1/2*c*b*z*m*n + 3/4*u*v*a*m - 1/16*u*v*m*y - 1/4*u*b*m
+s C infinite at c=0 0 3/4*u*v*a*m - 1/16*u*v*m*y - 1/4*u*b*m
+rest at C infinity 0
+s t infinite 1 2*b^2 + 2*b*s + b*y - 2*s - 2*y
+R addition 187 
+R C infinite at c=0 -1 -1/4*J*u^2*v*m*ni*H + 1/4*J*u*v^2*b*y*ni*H - J*u*v*a^2*ni*H - 1/4*J*u*v*a*y*ni*H + J*u*v*b^2*ni*H + 1/4*J*u*v*z*m - 2*J*u*a*b*ni*H + 2*J*u*b*ni*H - J*u*s*ni*H - 1/4*J*v^2*b*z*y + J*v*a^2*z + 1/4*J*v*a*z*y - J*v*b^2*z + 2*J*a*b*z - 2*J*b*z + J*s*z
+rest at C infinity 1/4*u^2*m^2 + 10*u*m
+R t infinite -2 -1/2*J*c*u*ni*H^2 + 1/2*J*c*z*H - 1/4*J*u^2*m*ni*H - J*u*a^2*ni*H + J*u*b^2*ni*H + 1/4*J*u*b*y*ni*H + 2*J*u*b*ni*H - J*u*s*ni*H + 1/4*J*u*z*m + J*a^2*z - J*b^2*z - 1/4*J*b*z*y - 2*J*b*z + J*s*z - 8*b - 32
+both charts pass

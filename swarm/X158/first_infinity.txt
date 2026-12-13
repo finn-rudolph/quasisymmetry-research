@@ -1,0 +1,20 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+quadratic True
+gamma 2 allowed spectrum (lambda - 4)**2*(lambda - 3)*(lambda - 2)
+positive [(2, [[0, -1/8, 0, 1/4, 1, 0, 0]]), (3, [[0, -3/8, 0, 3/8, 2, 1, 0]]), (4, [[0, 0, 1, 0, 0, 0, 0], [1/2, -1/4, 0, 0, 1, 0, 0]])]
+sol 1 [0, 0, 0, 0, 0, 0, 0]
+sol 2 [0, X, 0, -2*X, -8*X, 0, 0]
+6 (1/16, [(Y, 2)])
+7 (-1/35, [(Y, 1), (8*X^2 - 5*V, 1)])
+8 (1/80, [(19*X*Y^2 - 640*W^2, 1)])
+order 6 and 8 pivots, invariant graph pass
+quadratic False
+gamma 2 allowed spectrum (lambda - 4)**2*(lambda - 3)*(lambda - 2)
+positive [(2, [[0, -1/8, 0, 1/4, 1, 0, 0]]), (3, [[0, 3/8, 0, -3/8, -2, 0, 1]]), (4, [[0, 0, 1, 0, 0, 0, 0], [1/2, -1/4, 0, 0, 1, 0, 0]])]
+sol 1 [0, 0, 0, 0, 0, 0, 0]
+sol 2 [0, X, 0, -2*X, -8*X, 0, 0]
+6 (1/16, [(Y, 2)])
+7 (1/35, [(Y, 1), (8*X^2 - 5*V, 1)])
+8 (1/80, [(19*X*Y^2 - 640*W^2, 1)])
+order 6 and 8 pivots, invariant graph pass

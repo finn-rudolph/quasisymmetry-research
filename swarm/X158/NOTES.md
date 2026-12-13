@@ -1,4 +1,4 @@
-STATUS 05:13 | now: final proof audit | since last: exact Q5 replay of the P5 point, CLAIM W+ excludes both dimension-three X152 W projections with simultaneous cubic and lifts H1 at P4 | next: verify scope and record first-activation targets
+STATUS 05:44 | now: writing additional first-degree proof | since last: candidate exclusion of ALL trdeg-three first-pair cases via X152 U, no matching, two reciprocal angular charts | next: complete proof and audit
 
 ## Work plan and conventions
 
@@ -120,3 +120,43 @@ extra column and the [projected rational quadratics](tilt.txt).
 No claim that the chart at $P_*$ is always attained. X159 has
 an independent strategy for bounded and unbounded tilt and X160
 works on first activation. No local runs or cluster jobs pending.
+
+## 05:44 milestone
+
+Read [inbox](INBOX.md). Independently of X160's proposed scale
+matching I found a signed-section route to the first pair, all
+three alternatives of X152 U. Draft [I](early.md) and records
+[polar](first.txt), [N](first_n.txt), [fast](first_fast.txt),
+[point series](first_cert.txt), [graphs](first_graph.txt),
+[changes](first_chart.txt), [finite angle](first_d.txt),
+[infinite angle](first_infinity.txt) pass exact checks. The
+critical alternative goes directly to $E_*$ with $F=48$ and no
+positive spectrum. At $P$ put $X$ finite generic, keep $F,U$
+and replace the scaled quintic by its derivative when $Y=0$.
+One unneeded lexicographic Sympy run at $V=0$ hit 900 seconds
+without an answer. Small rational Singular membership tests replace
+it. The top weights in the two other P5 rows were inspected but
+are not used. Superseded scripts and logs removed.
+
+The surviving series lie on two explicit graphs or the isolated
+curve to $B_2$. The exceptional angular family at $Y=0$ has
+$b=2t+\kappa\sqrt{t^2-1}$. At $b=0$ use the reciprocal of the
+growing $rY a_+$ and retain $\ell rY a_+$ and the ratio of the
+quadratic to the first. If $t_0=0$, the last possible positive
+curve in the reciprocal chart has $Y$ moving and $t=b=s=a=0$.
+Use the valuation along it at generic $X,Y$. Writing
+$\rho=\operatorname{ord}_h r$, the order $3\rho-1$ in the
+$a$ equation if $\rho<1/2$, or the first order of either
+reciprocal or ratio otherwise, demands an algebraic solution of
+an Euler equation with a forbidden residue.
+
+If $\kappa^2=4$ instead use $\zeta=1/t$, $q=bt,l=st$,
+$Z=t^2 Y,A=at,\Phi=\zeta^3F$, $e=\ell/\zeta^5,r_*=r/\zeta^2$.
+This point has $q=1,l=-2,\Phi=8$. At orders 6 and 8 the
+projected quartic forces $D=\zeta^2U=B=\ell rY a_+/\zeta^2=A=0$.
+Then $l+2q+Z=0$ and $\Phi(q+Z/4)=8$. Where $\Phi$ blows up
+apply the reciprocal chart as well. One reaches $q=-1,Z=4$
+directly or via $q=Z=0$. The only outgoing series at the former
+is $(Y+4)(1-\zeta^2)=4,\ b=-tY/4$ on the angular graph. This
+reaches the fast point at generic tilt, impossible. Writing out
+the details next. No pending processes or cluster requests.

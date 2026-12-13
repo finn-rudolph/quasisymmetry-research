@@ -1,0 +1,5 @@
+Q degree 1 1 2/3*a*P0
+C degree 1 5 a*P0*T0 + 1/2*a*P0*h*b02 + 1/4*a*P0*h*pp + 1/2*a*P0*I2 - 3/4*a*T1
+M degree 2 4 2*a*X*P0*T1*h - a*X*T2*h - 2*b*P0*T1 + b*T2
+N degree 5 8 -8/15*a*X*P0^2*T1*h*k^2 + 8/15*a*X*P0*T2*h*k^2 + 4/15*a*X*P1*T1*h*k^2 - 2/15*a*X*T3*h*k^2 + 8/15*b*P0^2*T1*k^2 - 8/15*b*P0*T2*k^2 - 4/15*b*P1*T1*k^2 + 2/15*b*T3*k^2
+Fast weight checks pass

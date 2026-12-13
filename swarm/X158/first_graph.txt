@@ -1,0 +1,27 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+angular graph, quartic, quintic pass
+second graph pass
+B2 line pass
+B3 graph pass
+B1 line with arbitrary first amplitude pass
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+zero at i matrix Matrix([[2, 0, 0, 0, 0, 0, 0], [0, 0, 0, -2, 0, 0, 0], [0, 0, 2, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0], [-2*I, 0, 0, 0, -2, 0, 0], [0, 0, 0, 0, 0, 2, 0], [0, 0, 0, 0, 0, 0, 2], [40, -64*I, 32, -64*I, -64*I, 2, 0], [64/3, 0, -256/5, -1024*I/15, -512*I/15, -16/15, 0]])
+spectrum lambda**2*(lambda - 2)**4*(lambda + 2)
+positive [(2, [Matrix([
+[ 2*I],
+[-1/2],
+[-I/2],
+[ 1/2],
+[   1],
+[   0],
+[   0]]), Matrix([
+[0],
+[0],
+[0],
+[0],
+[0],
+[0],
+[1]])])]
+R at rest 2*u + 3*y^2 + 4*y - 32
