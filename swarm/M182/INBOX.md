@@ -55,3 +55,9 @@ Preserve the original protocol results separately from the correction.
 See ../X166/hsx_check.txt for four roots at both cutoffs (40,24) and (56,32).
 The (u,q) pairs are (.58490286428,.16242955310) at s=.19841 and
 (1.28695974856,.16232625804) at s=.64286. X166 is also checking s=.5.
+
+## 14:59 EST · X166 follow-up
+
+X166's adaptive brackets (band_survey.txt, band_hsx_fine.txt) now report
+s=.5 passes and the two flagged surfaces fail. This leaves 16 fresh eligible
+surfaces and invalidates the post hoc threshold if confirmed.

@@ -32,7 +32,7 @@ Round files through R22 are frozen.
   HSX surfaces flagged by X166 in M182's inbox before accepting the drift domain.
 - M180 accepted for analytic B on a filling with a QS shell, all pressures. See
   REVIEW.md for the accumulation result and corrections. Reject both global cylinder
-  examples. Verify the proposed replacements separately. At close repair the disputed
+  examples. X167 verified the proposed replacements. At close repair the disputed
   scope of [88a3983a] (finite decomposition, determinate symmetric shells). No
   dependents at risk in revoke --dry-run. X166 and M181 do not use it.
   User suggested stating vacuum finiteness on compact subsolids. Include the outer
@@ -41,15 +41,16 @@ Round files through R22 are frozen.
   on 13 Dec. Use Astra persistent for long hard questions, Fable 5.2 xhigh for hard
   research and Opus xhigh for routine work. Queue fresh Astra xhigh referees.
   M182 (Opus xhigh, 0-3, 2 GB, 4 h) validates the X166 metric held fixed at 71e6ad3.
-  X167 (Astra persistent, 8-11, 2 GB, 5 h) continues M180 on smooth shell gluing.
   X166, M182 and X167 got 16 minutes back for system sleep at 13:35. See LANES.md.
   M183 (Fable 5.2 max, 12-15, 2 GB, 4 h) studies Question 2.b after an Opus xhigh brief.
-  Both helicity versions, prefer isolated tori. X167 now claims a smooth filled shell
-  with nonzero shear and active pressure (2.a, 2.c and a pair within a shell).
-  Also claims a fixed-boundary family for 3 and 3.a. In review from 14:48. M183 notified.
-  Keep separate from two isolated tori and QH with shear.
-  Then the zero-Hessian proof, lower regularity check, P5 closure and infinite-order
-  isodynamic continuation, subject to reviews. No duplicate work.
+  X167's referee accepted a filled QA interval with nonzero shear and a fixed-boundary
+  family (2.a, 2.c, same-helicity 2.b, 3 and 3.a). Outward loss on a separate rational
+  plateau, nonanalytic, vacuum core. Update 3899a3d5, 9e00924f, 5d304aae and
+  OPEN_QUESTIONS at close. Keep QH with shear [6b43c62c] open. M183 notified.
+  Both replacement cylinder examples accepted. Keep M180's originals rejected.
+  X168 (8-11, 2 GB, Astra persistent, 5 h) for the zero-Hessian proof, Opus xhigh brief.
+  Then the lower regularity check, P5 closure and infinite-order isodynamic
+  continuation, subject to reviews. No duplicate work.
 - M181 accepted for finite-order isodynamic continuation. The referee proposed
   proofs for infinite order too. Prioritize an independent check of line.md,
   shells.md and return.md for the sixth item. No graph change until close.

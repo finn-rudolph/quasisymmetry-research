@@ -1,0 +1,11 @@
+X167 sources at 44da8a6
+Serial copies. Seconds from bash time (wall, including launcher).
+PYTHONDONTWRITEBYTECODE=1 SW_ULIMIT=1 SW_MEM_GB=2 SW_THREADS=1 SW_CORES=8-11 swarm/sw run X167 <copied script>
+Script exit wall_s cmp(script) cmp(stdout) sha256(stdout)
+cylinder_check.py 0 0.813 equal equal fb4c91928057720d6c26415208d569f1936a284ed30588df9193bb4f324a9bc3
+fixed_check.py 0 0.379 equal equal ebcd08ad599c46f7c6f416304a33a30f725f102bf20c0cc0c1d797ae6363bd2e
+surface_check.py 0 0.455 equal equal 49511627e25560f02f84d7f18931e0e208a696502ca7870b872f60bddf76c71e
+torus_check.py 0 0.595 equal equal bccdee4d15feb5e5f3a2ebae5c8ee8f638c2b88631b27b8b5d7efd592b563717
+rates_check.py 0 0.784 equal equal d2ca80ae43188f03ac088c0fd33da1821029644d14850e8092077e68db7e0165
+winding_check.py 0 2.883 equal equal 1b4a5d8718a02fb69f31402c8ff5a474479f4874bc6b1165d238d483ffd81833
+layer_check.py 0 15.288 equal equal 88543972bcdc24115ef8382d517d972d0bf4dbebc248a168464355da5eb84d1a
