@@ -1,0 +1,11 @@
+DA and D^2 W pivots 8G/3 and -G. Q3 has W1^2 coefficient 4G/k^2.
+Radial weights and projected flows passed.
+char 65521 numerator [1, 0, 0, 0, -1, -1, -1, -1, -1, 0, 0, 2, 17, 5, -27, -5, 12, 0] eventual 4
+char 65519 numerator [1, 0, 0, 0, -1, -1, -1, -1, -1, 0, 0, 2, 17, 5, -27, -5, 12, 0] eventual 4
+char 65521 numerator [1, 0, 0, 0, -1, -2, -2, -2, -1, 2, 3, 9, 46, -35, -49, -15, 35, 43, -32, 0] eventual 2
+char 65519 numerator [1, 0, 0, 0, -1, -2, -2, -2, -1, 2, 3, 9, 46, -35, -49, -15, 35, 43, -32, 0] eventual 2
+First-pair auxiliary equations 42 and all lower bounds passed.
+char 65521 numerator [1, 0, 0, 0, -3, -2, -2, -1, -1, 1, 117, -148, -59, 151, -53, -1, 0] eventual 25
+char 65519 numerator [1, 0, 0, 0, -3, -2, -2, -1, -1, 1, 117, -148, -59, 151, -53, -1, 0] eventual 25
+At t=1/7, X=0 both conic sheets give ranks 5,5,6 for first five, +x,I2 and +N.
+PASS. Principal cone and first correction checks.
