@@ -1,0 +1,21 @@
+ok background solenoidal, commuting
+ok background MHD
+ok background total pressure and pairing
+ok critical orbit, cross-form
+ok b times shear
+ok b times shear, second diagonal
+ok b times shear, imaginary part
+ok strain system for arbitrary m(r)
+ok mode divergence equals i*dispersion/(k*rho^2)
+ok toroidal mode number
+ok theta transport
+ok gradient-current identity
+ok U,V algebraic rows
+ok U variation transport
+ok V force transport
+ok U divergence modulo dispersion
+ok V divergence modulo dispersion
+ok scaled polynomial at k=n^2
+ok implicit root, coefficient at r=1
+ok radial derivative from implicit rule
+PASS 20 exact identities.  No small-denominator limit was used.
