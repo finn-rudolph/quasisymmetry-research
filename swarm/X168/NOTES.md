@@ -1,4 +1,4 @@
-STATUS 16:37 | now: testing material regularity to lower the count | since last: sixth-degree proof written, C12 and exact projection checks | next: check the C10 or C9 ledger and independently recompute small-order symbol issues internally
+STATUS 16:42 | now: auditing C9 including the rank-zero circle | since last: material derivative and trace count in nine.md | next: test robustness and simplify proof organization
 
 Deadline 21:07 workstation time on Dec 13. No jobs submitted. Use only swarm/X168/ and swarm/sw run X168, with SW_MEM_GB=2 for calculations. See BRIEF.md and BRIEF_NOTES.md for the precise hypotheses, target and preliminary tests. R23 seeks a conceptual simplification. I will grade any new mathematical argument CLAIM pending independent review, and distinguish exact checks from proofs.
 
@@ -37,3 +37,7 @@ Can sharpen short.md. Need O5,O6 from j=5 upward. (51)–(59) work at j=5 by the
 ## 16:37
 
 six.md written as an optional improvement with m=6,r=12. checks/symbols.py ran via the exact command in six.md, exit 0, 223 symbolic tests (sha256 ac196e09… and output 65ad5ae5…). The checks verify specific identities, not the PDE proof. No runs outstanding. Potential further savings from X165 interior div–curl recursion giving D^k B in C^{r-1,alpha} by spatial differentiation of the polynomial source for each time derivative. For r=10 this gives coefficient regularity C6 or higher in all pressure rows (commute D through at most two spatial derivative slots, eliminate X Delta u once); m+1=7 reduced rows need at most 6 spatial slots incl. crossing. Directly use reduced pressure equations before prolongation, so variations through 8 suffice. In divergence of U eliminate all derivatives of K by Cartan: A div U=K.V-(curl B x K).U. For r=9 E3=(52) needs one more derivative on zeroth coefficients than direct magnetic-time counting. Exploring m=5 or another idea. Avoid presenting unsupported bounds.
+
+## 16:42
+
+nine.md claims r=9 including the X156 circle count at rank zero. The endpoint issue is resolved by the same gain on Delta grad D^2 H as M184 §3. The highest 8-jet of z exists only off core and is eliminated by divergence or D there, so its unbounded limit is unused. Last two formal degrees via cylindrical distributions. X165's zero-rank moment count fits r=9 explicitly. Lower counts do not affect r=64 across all ranks or 520 at arbitrary joins. No new runs. Next check sharpened argument for pitfalls, streamline proof files, consider whether further low derivatives reduce complexity.
