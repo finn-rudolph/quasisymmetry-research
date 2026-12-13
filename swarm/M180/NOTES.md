@@ -1,4 +1,4 @@
-STATUS 12:34 | now: last consistency read of result.md and smooth.md | since last: closed-line no-foliation remark (proof.md 11); toroidal count: first-order flat gluing is overdetermined in a torus (heuristic), brief's heuristic corrected | next: sync, final message
+STATUS 12:33 | now: wrap-up (result.md final, all runs finished) | since last: toroidal count recorded (first-order flat gluing overdetermined in a torus, heuristic); closed-line no-foliation remark; result.md headline for the smooth case | next: final sync and message
 
 # M180 notes
 

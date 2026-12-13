@@ -239,7 +239,9 @@ What this does and does not show:
   problem of Schiffer type, solvable in the cylinder by symmetry. With $M=\infty$ a flat one-sided first
   variation does not exist for a generic axisymmetric base, even at a shearless surface. It may exist for
   specially shaped bases: in an expansion in the inverse aspect ratio the sidebands $m_0\pm j$ appear at order
-  $j$, as do the shape harmonics $j$ of the surface. Not computed.
+  $j$, as do the shape harmonics $j$ of the surface. Not computed. The slaving of sidebands is the familiar
+  structure of the toroidal internal kink, where the $m=2$ sideband of the $m=1$ displacement extends beyond the
+  $q=1$ surface (Bussac, Pellat, Edery, Soulé 1975; quoted from memory, not re-derived here).
 - The same count shows why the helical continuation in the cylinder is not overdetermined: all harmonics
   $j(m,k)$ are resonant on the same surface and each has its own flat branch.
 - Higher orders in a torus bring, in addition, resonances of the harmonics $jn$ at sheared rational surfaces inside,
