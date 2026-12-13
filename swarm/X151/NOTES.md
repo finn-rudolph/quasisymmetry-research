@@ -1,4 +1,4 @@
-STATUS 00:28 | now: periodic rigidity when k^2 T has nonzero residues | since last: all but one projective velocity chart excluded for independent k,P,T, pointer for X153 | next: affine torsion and nonzero constant-norm residue
+STATUS 00:44 | now: rigidity at remaining poles | since last: excluded ALL finite nonzero component poles, ALL nonlinear divergent tilt and sublinear divergent spin, fixed 3 slope squares for linear tilt | next: use new C43 residual at fast and linear poles
 # X151 research log
 
 Start 2026-12-12 22:52 EST. Use the earlier brief deadline, 03:51 EST on the 13th.
@@ -159,3 +159,37 @@ Per ORCH 00:23 I am returning to periodic rigidity of the algebraic
 cases. For affine T=t+b n/k^2 with b≠0, w=p-bx and Dw are regular
 at all curvature zeros by Theorem D and the shifted Riccati equation.
 The main challenge is to cancel poles at all infinity types at once.
+
+## 00:44 — Pole obstruction from the reduced C43 equation
+
+Read inbox. [Theorem H](infinity.md) and [pole7.py](pole7.py) with
+[exact output](pole7.txt) and [multipliers](drop43.txt) rule out
+the last finite component pole of Lemma E, ALL unbounded tilt apart
+from linear, and ALL unbounded spin apart from linear at k=infinity.
+The list in the paper gives the three possible slope squares and
+two exceptional speed ratios besides -1 at bounded tilt and divergent
+spin. This proof works already at level 5, with arbitrary profile
+and no spatial closure assumption. Internally checked.
+The leading coefficient of C43 has degree 13, but after explicit
+subtractions of Q,C,M from Lemma E and their derivatives, the highest
+surviving degree is 7. Thus one can combine it with the residual M
+at each pole and cancel the remaining profile combination. A direct
+Euler series evaluation had shown the right obstruction only for very
+slow tilt. Ordinary leading-k jet substitution generated huge spurious
+terms at order k^2. The successful approach matches whole weighted
+pieces before recomputing their exact tails. The auxiliary C42 and
+Q4 residuals reproduce the same leading factors. I have kept the
+multipliers in drop42.txt and dropQ4.txt for subsequent work.
+The first symbolic zero indicial calculation timed out at 75s due to
+Gaussian factoring. The completed [second test](indicial.txt) finds
+a Q,C minor with only positive indicial roots 2 and 4 at zeros with
+nonzero speed and G(0) nonzero. The first C43 certificate attempt
+used structural polynomial equality where the minus sign was distributed
+differently. It passed after comparing the difference by cancellation.
+No runs or requests pending.
+
+Next determine Laurent uniqueness at linear tilt and extract free-jet
+restrictions on X87's fast poles using the reduced rows. For affine T
+these are now the only possible poles. The global divisor of w=p-bx
+and Dw is confined to k=infinity, and the finite and zero computations
+support a strong scalar cancellation strategy.
