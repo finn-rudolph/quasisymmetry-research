@@ -1,4 +1,4 @@
-STATUS 04:31 | now: complete | since last: W degree-two section and result.md with recommendations | next: independent review, then q=2 and q=1
+STATUS 04:32 | now: finished | since last: W dimension-three dichotomy | next: referee review and early activations
 
 Started 2026-12-12 23:34 EST. Use the earlier brief deadline, 04:33 EST. Cores 0–3, 3 GB. INBOX notes on closure read. The initial orientation command ran a read-only branch status before I read LANE. Use only swarm/sw from now on.
 
@@ -139,3 +139,7 @@ Read inbox through the 04:22 ORCH note. [result.md](result.md) is the synthesis,
 * [Lemma W](quadratic.md) is a partial result for second activation alone, applying at q=2. On a regular extension of the signed boundary the two new sources combine into U with eigenvalue eight. Solving R4 eliminates its free coefficient and the old N4 then vanishes identically. On leading tilt nonzero, R5 divided by that tilt provides a monic quadratic. This was the key repair to the failed initial direct R4 reduction. Exact mixed slot identities at degree 15 and 16 and exact small-sector bases give U=0 throughout the reduced section at P star. Two rational product checks, including original slots, pass. Programs and transcripts linked in W. A vertical oscillator at unscaled tilt ±in is still possible. This is a concrete point to resume.
 * No full q=1 or q=2 resolution. The surviving geometry for tested nonzero defects must be transcendental in the ways recorded in S, with T and U constraining the possible auxiliary places. The actual circle-to-global arguments of X154 and X155 are accepted in their scope. X158 now has a parallel algebraicity argument using the pole degrees. 
 * Final validation checked all local link paths in the papers, syntax of the 52 Python files, all 41 text outputs for stray absolute workstation paths and tracebacks, and file sizes. All output files were polled and finished. No numerical closure calls or cluster jobs needed.
+
+## 04:32 EST. Last refinement
+
+Read inbox through 04:22, no new instructions. The last paragraph of [W](quadratic.md) now spells out a dimension consequence at divergent norm in dimension three. The section is pure dimension two. A component with scaled tilt generically nonzero would have no extra oscillator and only one scaling parameter by the checked slots. Thus every component through the indicated point has scaled tilt zero. If the extra oscillator vanishes, the projection must fill the angular graph. Otherwise the unscaled tilt equals ±in on its generic section point. [result.md](result.md) updated. No jobs or requests outstanding.

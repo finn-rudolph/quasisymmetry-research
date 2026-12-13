@@ -151,12 +151,32 @@ $C_*,J_*,E_*$ vanish in the residue. The signed field has
 $a\to0,\lambda\to-2,\ t\to1,\ b\to2,\ s\to-4$ by the residue
 derivation of U. This supplies the whole $\ell$ axis with the
 other coordinates fixed, hence $P_*$. The proper section through
-it then has dimension two. What remains open is the lift. A
-nonzero $J_*$ on this section would require $x=0$ and
-$E_*=-C_*=\pm iJ_*$, giving $X=\pm in$ where recovered as
-$nE_*/J_*$. This is also the exceptional constant-tilt limit
-suggested by U. The original normal tests cannot simply be assumed
-to apply with this additional freedom.
+it then has pure dimension two by the principal ideal theorem,
+since $r^2=\ell Y(1-t^2)$ and the original image is irreducible.
+
+**A further restriction in dimension three.** In this divergent
+norm case every component of the section through the indicated
+point has $x=0$. Indeed if $x\ne0$ generically on a component,
+$C_*=J_*=E_*=0$ there by the relations and $U=0$. The projected
+slots for the original two equations then have $\mathsf X\ne0$
+because $\delta x=x(x-\lambda)$ and $-\lambda(P_*)=2$.
+By the [surviving slots of X153](../X153/boundary.md#surviving-slots),
+or directly the $\mathsf X=1,\mathsf Y=0$ basis above, this leaves
+only one scaling parameter. The field determines the entire
+series from the slots, contradicting dimension two. Formally the
+homogeneous cone just constructed would have a nonempty open
+piece of dimension at most one. Completion preserves the pure
+dimension for this local algebraic variety.
+
+If $J_*=0$ identically on a component, again all three additional
+coordinates vanish and the only possible dimension-two projection
+is the angular graph (A) of S. This follows from its slot list
+because (I) and the extra $W$ curve each carry only one scaling
+parameter. If $J_*\ne0$ generically then $E_*=-C_*=\pm iJ_*$,
+giving $X=\pm in$ where recovered as $nE_*/J_*$. This is a
+condition on the section at infinite curvature, distinct from the
+shifted residue over generic curvature in U. The lift of either
+alternative is open. The original normal tests have fewer variables.
 
 Reproduce sequentially from the repository root.
 

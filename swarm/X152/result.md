@@ -20,7 +20,8 @@ review, including the transfers from the particular equations.
   [norm](normcubic.txt), [fast](fastcubic.txt) and
   [fast replay](fastreplay.txt). The endpoints follow the
   [X158 pilot](../X158/BRIEF_NOTES.md). X158 has a
-  [parallel proof](../X158/algebraicity.md) with a different final fast test. V plus D and
+  [parallel proof](../X158/algebraicity.md) with a different final fast test.
+  V plus D and
   the no-early-pairs part of J excludes cubic transport at level
   six *without* an algebraicity assumption. This covers $q=3$.
 * **[R, algebraic exclusion with all phases](theorem.md).** At
@@ -179,8 +180,10 @@ calculation on a different installation.
    eigenvalue eight. Order four loses its monic relation but
    order five supplies a replacement where the leading tilt
    slot is nonzero. All reduced branches of the section germ
-   through $P_*$ have $U=0$. The additional unprojected direction
-   can still be nonzero at $x=X/p=0,\ X=\pm in$.
+   through $P_*$ have $U=0$. In the divergent norm case of
+   dimension three this forces $x=X/p=0$ on the section. Either
+   the component projects to the angular graph or the additional
+   oscillator direction is generically nonzero at $X=\pm in$.
    I would spend a 4–6 hour local lane on that direction and the
    lift of the angular graph. At generic nonzero $J_*$ use
    $X=nE_*/J_*$ and $C_*/J_*=\pm i+O(r^6Y^2/J_*^2)$, preserving
