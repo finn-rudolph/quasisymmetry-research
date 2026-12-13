@@ -69,7 +69,7 @@ on 8e95003, the R21 close. R21's files are frozen.
   level five with the first pair. Dimension exactly two at level six by X152.
 - X161 running on unbounded tilt for first pair in dimension two. Cores 0–3,
   3 GB, 5 h Astra Persistent. X158 handling bounded tilt.
-- X162 reserved for a review of the full implication, 12–15, 2 GB, 5 h Astra Persistent.
+- X162 running, review of the full implication, 12–15, 2 GB, 5 h Astra Persistent.
 - M178's referee found false positives for the automatic closure flags. Check the two
   errors independently and read `swarm/M178/REVIEW.md` before using the tool. M179,
   X151 and X152 have the warning. X31's certified roots are unaffected.
