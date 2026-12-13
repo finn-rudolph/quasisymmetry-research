@@ -1,0 +1,8 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+pivot prime 65521 weight 15 shape 489 668
+exact solve 455
+full original product PASS Y^3*V^4 + 54*V^5
+pivot prime 65519 weight 15 shape 489 668
+exact solve 455
+full original product PASS Y^3*V^4 + 54*V^5

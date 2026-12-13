@@ -1,0 +1,11 @@
+Q 0 terms in the coefficient forms
+C 19 terms in the coefficient forms
+M 37 terms in the coefficient forms
+N 69 terms in the coefficient forms
+C m=-1 0
+C m=-2/3 0
+M m=-1 -112*G
+M m=-2/3 0
+N m=-1 224/3*G
+N m=-2/3 0
+done

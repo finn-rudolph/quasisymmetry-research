@@ -1,0 +1,9 @@
+Q change degree -99
+C change degree 0
+M change degree 2
+N change degree 5
+3 c30 pivot -30*n^2 solution -6/5*E^2 - 13/5*E + c12 - 47/60
+3 t pivot 1/2*n^2 solution -152/5*E^2*h + 39/5*E*h + 3*h*b20 + 4*h*c12 + 151/10*h
+3 V2 pivot 32/3*A solution oscillatory part 1/5*A*c*h^2 - 1/10*d*h
+N5-8(M6+A M5)/5, part in c,d,U3,U4: -1/50*A*d*n - 1/50*c*n^2
+Fast combination PASS
