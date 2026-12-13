@@ -1,4 +1,4 @@
-STATUS 17:06 | now: final consistency pass on result.md, then return | since last: result.md complete; iso2d (joining-jet identities and degrees 16/37 on an exact local isodynamic field, two primes) and example_linear (closing example's leading coefficient from linearized Grad-Shafranov, exact) both pass; Volterra remainder of the example re-derived by hand; X155 section 4 hypotheses checked for line.md's use | next: sync and final message
+STATUS 17:01 | now: done, returning | since last: result.md complete; iso2d (joining-jet identities and degrees 16/37 on an exact local isodynamic field, two primes) and example_linear (closing example's leading coefficient from linearized Grad-Shafranov, exact) both pass; Volterra remainder of the example re-derived by hand; X155 section 4 hypotheses checked for line.md's use | next: none (no runs, no cluster requests)
 
 # M186 notes (review of M181 referee additions at j = infinity)
 

@@ -175,8 +175,9 @@ $h\equiv0$.
 * **Finite-difference step at infinite order.** [X155 §4](../X155/continuation.md#L149) needs a real top
   coefficient with a nonzero derivative of finite order in the meridional plane at each point of the
   join, and $F^\delta=o(\epsilon)$. Both hold: $v$ is flat at the join, and
-  $a_{37}=\pm2a^{(6)}_{16}(Q/c)^3C^{18}W_c$ has order at most $4+18+\operatorname{ord}W_c$, the $18$ being
-  transverse when $a(0)=0$. The loss is a power of $F$, not of $N$, so the modes
+  $a_{37}=\pm2a^{(6)}_{16}(Q/c)^3C^{18}W_c$ has finite order at every point of the join:
+  $|a^{(6)}_{16}|\gtrsim|\widehat S|^4$ with simple zeros, $Q/c$ and $W_c$ are analytic and nontrivial along the
+  join, and $C^{18}$ has transverse order $18$ when $a(0)=0$. The loss is a power of $F$, not of $N$, so the modes
   $n_0\le N\lesssim\epsilon^{-18}$, where $C^{18}N$ is small on the whole slab, are covered. The omitted
   $w$ column is a quadratic error by (3) of line.md.
 
