@@ -41,8 +41,10 @@ on 8e95003, the R21 close. R21's files are frozen.
 - X153 and referee finished 02:34 and 02:52 on 13 Dec. ACCEPTED real analytic (T_p)
   through level five. See review for [0b7ac780]. With X151's two-family theorem in
   level5.md this would settle real (R6_p) on the particular branch. Await X151 review.
-- X154 S6 §7.6, formal to actual symmetry at the closed core.
-  Cores 8–11, 2 GB, 5 h on Astra Persistent. The regular A=0 transition is separate.
+- X154 finished 03:35 on 13 Dec. Astra xhigh referee running (8–11, 2 GB). Claims a
+  circle forces actual local rotation for every rank, including a flat primitive. Independent
+  of X151–153. For the next slots prioritize rank zero with a nonzero quartic (S6 §7.6 and
+  X154 proposal), rank one and remaining angular defect jets, subject to review.
 - X155 on S6 §7.6, continuation at regular A=0 tori. Cores 4–7, 2 GB, 5 h, Astra Persistent.
 - M178's referee found false positives for the automatic closure flags. Check the two
   errors independently and read `swarm/M178/REVIEW.md` before using the tool. M179,

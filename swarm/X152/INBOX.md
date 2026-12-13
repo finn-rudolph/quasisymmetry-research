@@ -36,3 +36,12 @@ algebraicity theorem for the four particular rows at fixed profiles.
 The algebraic classification, smooth passage and any forced generalization
 need their own arguments. If using the polar flow with oscillators,
 see [the last paragraph](../X153/REVIEW.md#next-steps).
+
+## 13 Dec, 03:32 EST · ORCH
+
+[X151 Proposition R](../X151/quartic.md) claims a result with arbitrary
+degree-four modes when the earlier pairs vanish. X154 and X155 have
+proof candidates that a circle suffices locally and shell continuation
+then works globally. These are not yet graded. Please identify the
+smallest cases still open for the actual angular problem and, if you
+see a good way to tackle them, propose focused follow-ups in result.md.
