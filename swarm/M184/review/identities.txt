@@ -1,0 +1,29 @@
+OK   A1 [Lap,D] = 2S + (Lap B).grad
+OK   A2 Lap D^2 H = D^2 Lap H + D L H + L(DH)
+OK   A3 div(DB) = tr(M^2)
+OK   A4 DM = grad c - M^2
+OK   A5 D grad w = grad Dw - (grad w) M
+OK   A6 D^2 M = grad Dc - (grad c)M - D(M^2)
+OK   A7 D Lap B = Lap c - L B
+OK   A8 div(D c) = 3 tr(M grad c) - 2 tr M^3
+OK   A9a D grad H = grad(D H) - M^T grad H
+OK   A9b curl(M^T grad H) is first order: eps d_iB_j d_l c_j
+OK   A10a D T_V general
+OK   A10b tr(M grad(-MV - grad u)) = -S u - tr(M grad(MV))
+OK   A11 D grad u = grad Du - M^T grad u
+OK   A12 [D,S]u = (DM):Hess u - M_ij(d_iB_k u_kj + d_jB_k u_ki + d_ijB_k u_k)
+OK   A13 D(Lap u) = Lap d - 2 S u - (Lap B).grad u
+OK   B[ABC] Lap H = tr M^2
+OK   B[ABC] div Dc = 3 tr(M grad c) - 2 tr M^3
+OK   B[ABC] curl Dc = -eps d_iB_j d_l c_j
+OK   B[ABC] D Lap B = grad tr M^2 - L B
+OK   B[ABC] Lap D^2H = D^2 tr M^2 + D L H + L DH
+OK   B[ABC] D^2 H = |c|^2 + B.Dc
+OK   B[Solovev] Lap H = tr M^2
+OK   B[Solovev] div Dc = 3 tr(M grad c) - 2 tr M^3
+OK   B[Solovev] curl Dc = -eps d_iB_j d_l c_j
+OK   B[Solovev] D Lap B = grad tr M^2 - L B
+OK   B[Solovev] Lap D^2H = D^2 tr M^2 + D L H + L DH
+OK   B[Solovev] D^2 H = |c|^2 + B.Dc
+all identity checks passed
+exit 0

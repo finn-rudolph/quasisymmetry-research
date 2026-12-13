@@ -1,10 +1,10 @@
-/home/d92/Code/mhd/swarm/M183/checks/two_circle_real.py:3: SyntaxWarning: invalid escape sequence '\{'
+swarm/M183/checks/two_circle_real.py:3: SyntaxWarning: invalid escape sequence '\{'
   A(z) = z^d prod_i (z-al_i)/(1-al_i z) prod_j (1-be_j z)/(z-be_j),   al_i, be_j real in (-1,1)\{0}, distinct.
-/home/d92/Code/mhd/swarm/M183/checks/two_circle_real.py:27: RuntimeWarning: divide by zero encountered in log
+swarm/M183/checks/two_circle_real.py:27: RuntimeWarning: divide by zero encountered in log
   for a in al: v += np.log((1-a*x)/(1-r*r*a*x))
-/home/d92/Code/mhd/swarm/M183/checks/two_circle_real.py:28: RuntimeWarning: divide by zero encountered in log
+swarm/M183/checks/two_circle_real.py:28: RuntimeWarning: divide by zero encountered in log
   for b in be: v -= np.log((1-b*x)/(1-r*r*b*x))
-/home/d92/Code/mhd/swarm/M183/checks/two_circle_real.py:28: RuntimeWarning: invalid value encountered in scalar subtract
+swarm/M183/checks/two_circle_real.py:28: RuntimeWarning: invalid value encountered in scalar subtract
   for b in be: v -= np.log((1-b*x)/(1-r*r*b*x))
 (a,e)=(1,0) r=0.3: 300/300 converged, 0 distinct admissible roots
 (a,e)=(1,0) r=0.5: 300/300 converged, 0 distinct admissible roots

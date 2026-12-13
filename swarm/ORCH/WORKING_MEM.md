@@ -22,8 +22,9 @@ Round files through R22 are frozen.
   original results after disambiguation. Do not use the helper unmodified for extensions.
   X165's regularity follow-up ended and was accepted at 12:05. See REVIEW.md
   for a universal finite order (no numerical threshold), C⁸ for P5 and C⁹ for
-  definite local rotation. C¹ fields remain open. The referee's C⁵/C⁶ proposal
-  is CLAIM. Keep the first result and REVIEW_1.md separate at close.
+  definite local rotation. C¹ fields remain open. M184’s referee accepts C⁵/C⁶
+  for the definite case, including continuation at C⁶ on the adjacent A≠0 interval.
+  Keep the auxiliary kernel correction at beta=0 for singular cases. Keep the first result and REVIEW_1.md separate at close.
 - X166 accepted for conditional order bounds in a fixed regular disk and uniform
   vacuum estimates under additional hypotheses. See REVIEW.md for quantifiers,
   corrected scope and proposed entries. Keep 358b7994 open. The circular QA case
@@ -49,7 +50,6 @@ Round files through R22 are frozen.
   OPEN_QUESTIONS at close. Keep QH with shear [6b43c62c] open. M183 notified.
   Both replacement cylinder examples accepted. Keep M180's originals rejected.
   X168 (8-11, 2 GB, Astra persistent, 5 h) for the zero-Hessian proof, Opus xhigh brief.
-  M184 supports the proposed C⁵/C⁶ definite estimates, in review from 15:42 on 0-3.
   M185 (4-7, 2 GB, Fable 5.2 xhigh, 4 h) for P5 closure with Opus xhigh brief.
   Then infinite-order isodynamic continuation, subject to reviews. No duplicate work.
 - M181 accepted for finite-order isodynamic continuation. The referee proposed

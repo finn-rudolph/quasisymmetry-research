@@ -1,0 +1,5 @@
+residual matrix, rows y,x and columns e,f: Matrix([[12*beta**2*c0, 0], [6*G_L - 24*a*beta*c0, 12*beta*c0]])
+determinant: 144*beta**3*c0**2
+beta=0: residual row 6 G_L e = 0
+rotational first jets: G_L = 0
+beta=0 with these jets: both e and f free
