@@ -76,12 +76,15 @@ def test(n, width, ks, nonuniform=False):
     xi=prim(-2*b*kap*u)
     C2=avg((xi-avg(xi/rho**2)/avg(1/rho**2))**2/rho**2)/b**5
     c0,c2=b*b*P*C0,b*b*P*C2
-    D, Dprime, balance, nu_pred, C_error, pair = surface_jets(
+    D, Dprime, balance, _, _, waveform, pair = surface_jets(
         planar, Xtheta, speed, kap, u, P, 0.)
+    predicted_waveform = -2*b*b*integrate(kap/(rho**3*u**2))
     print(f'n={n} nonuniform={nonuniform} width={width:.3f} tip={tip:.11g} b={b:.10g} P={P:.10g}')
     print(f'weighted F1={F1:+.4g} F3={F3:+.8g} F5={F5:+.8g} C0={C0:.9g} C2={C2.real:.9g}')
     print(f'abs D={abs(D):.2e} abs E-HD={abs(balance):.2e} abs Dprime={abs(Dprime):.2e}')
+    print(f'waveform derivative={waveform.real:+.9g} abs error={abs(waveform-predicted_waveform):.2e}')
     ok=F3<0<F5 and P>0 and c0>0 and c2.real>0 and abs(D)<1e-10 and abs(balance)<1e-10
+    ok=ok and waveform.real < 0 and abs(waveform-predicted_waveform)<1e-9
     for k in ks:
         nu,omega_calc=pair(k)
         target=-c0-c2*k*k
@@ -182,10 +185,11 @@ def surface_jets(planar, Xtheta, speed, kap, u, P, advance):
         dG=(dn-scale(dar/area,normal))/area[:,None]-change_of_shift(K,dK)
         return dd,de-H*dd,dA+H*dG,dG
     Dprime,_,_,Gprime=tangent(Xs,0)
+    waveform=4*b**4*avg(dot(p,p)*dot(p,dt(G)))
     def pair(k):
         _,nu,LG,_=tangent(G,k)
         return nu,tangent(LG-Gprime,k)[1]
-    return D,Dprime,E-H*D,-Dprime+P*Q*D/b**2,current+Is/b,pair
+    return D,Dprime,E-H*D,-Dprime+P*Q*D/b**2,current+Is/b,waveform,pair
 
 if __name__=='__main__':
     ok=True

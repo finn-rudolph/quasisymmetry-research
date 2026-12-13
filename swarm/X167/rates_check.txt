@@ -1,6 +1,7 @@
 n=2048 nonuniform=False width=0.036 tip=3.7822760258 b=0.08126818881 P=10.47622736
 weighted F1=-1.998e-15 F3=-8.0703598 F5=+100.77693 C0=6020.40097 C2=361.499101
 abs D=3.47e-17 abs E-HD=1.46e-14 abs Dprime=7.91e-12
+waveform derivative=-0.0181242506 abs error=4.57e-17
   k=0 |nu|=2.83e-13 surface=-416.5541769 prediction=-416.554177 rel.err=2.4e-11
   k=1 |nu|=2.83e-13 surface=-441.5664579 prediction=-441.5664579 rel.err=2.2e-11
   k=3 |nu|=2.83e-13 surface=-641.6647054 prediction=-641.6647055 rel.err=1.5e-11
@@ -8,6 +9,7 @@ abs D=3.47e-17 abs E-HD=1.46e-14 abs Dprime=7.91e-12
 n=4096 nonuniform=False width=0.036 tip=3.7822760258 b=0.08126818881 P=10.47622736
 weighted F1=+1.11e-15 F3=-8.0703598 F5=+100.77693 C0=6020.40097 C2=361.499101
 abs D=2.08e-17 abs E-HD=3.17e-14 abs Dprime=3.61e-15
+waveform derivative=-0.0181242506 abs error=1.25e-17
   k=0 |nu|=4.89e-15 surface=-416.554177 prediction=-416.554177 rel.err=2e-14
   k=1 |nu|=4.89e-15 surface=-441.5664579 prediction=-441.5664579 rel.err=1.9e-14
   k=3 |nu|=4.89e-15 surface=-641.6647055 prediction=-641.6647055 rel.err=1.3e-14
@@ -15,6 +17,7 @@ abs D=2.08e-17 abs E-HD=3.17e-14 abs Dprime=3.61e-15
 n=8192 nonuniform=False width=0.036 tip=3.7822760258 b=0.08126818881 P=10.47622736
 weighted F1=-8.882e-16 F3=-8.0703598 F5=+100.77693 C0=6020.40097 C2=361.499101
 abs D=2.08e-17 abs E-HD=1.45e-14 abs Dprime=1.37e-14
+waveform derivative=-0.0181242506 abs error=1.75e-17
   k=0 |nu|=1.33e-14 surface=-416.554177 prediction=-416.554177 rel.err=2.9e-14
   k=1 |nu|=1.33e-14 surface=-441.5664579 prediction=-441.5664579 rel.err=2.8e-14
   k=3 |nu|=1.33e-14 surface=-641.6647055 prediction=-641.6647055 rel.err=1.9e-14
@@ -22,6 +25,7 @@ abs D=2.08e-17 abs E-HD=1.45e-14 abs Dprime=1.37e-14
 n=2048 nonuniform=True width=0.036 tip=3.766181689 b=0.08163393212 P=10.65585324
 weighted F1=-8.882e-16 F3=-7.9338177 F5=+103.05621 C0=6085.62445 C2=359.076529
 abs D=3.12e-17 abs E-HD=2.63e-14 abs Dprime=8.27e-12
+waveform derivative=-0.0182904937 abs error=3.48e-17
   k=0 |nu|=2.88e-13 surface=-432.1502917 prediction=-432.1502917 rel.err=2.4e-11
   k=1 |nu|=2.88e-13 surface=-457.6489119 prediction=-457.6489119 rel.err=2.3e-11
   k=3 |nu|=2.88e-13 surface=-661.6378736 prediction=-661.6378736 rel.err=1.6e-11
@@ -29,6 +33,7 @@ abs D=3.12e-17 abs E-HD=2.63e-14 abs Dprime=8.27e-12
 n=4096 nonuniform=True width=0.036 tip=3.766181689 b=0.08163393212 P=10.65585324
 weighted F1=-6.661e-16 F3=-7.9338177 F5=+103.05621 C0=6085.62445 C2=359.076529
 abs D=1.74e-17 abs E-HD=4.64e-14 abs Dprime=1.16e-14
+waveform derivative=-0.0182904937 abs error=2.56e-17
   k=0 |nu|=2.75e-15 surface=-432.1502917 prediction=-432.1502917 rel.err=8.4e-14
   k=1 |nu|=2.75e-15 surface=-457.6489119 prediction=-457.6489119 rel.err=7.9e-14
   k=3 |nu|=2.75e-15 surface=-661.6378736 prediction=-661.6378736 rel.err=5.5e-14
@@ -36,6 +41,7 @@ abs D=1.74e-17 abs E-HD=4.64e-14 abs Dprime=1.16e-14
 n=8192 nonuniform=True width=0.036 tip=3.766181689 b=0.08163393212 P=10.65585324
 weighted F1=+6.661e-16 F3=-7.9338177 F5=+103.05621 C0=6085.62445 C2=359.076529
 abs D=8.67e-18 abs E-HD=3.39e-14 abs Dprime=3.15e-14
+waveform derivative=-0.0182904937 abs error=1.10e-17
   k=0 |nu|=4.49e-15 surface=-432.1502917 prediction=-432.1502917 rel.err=5.7e-14
   k=1 |nu|=4.49e-15 surface=-457.6489119 prediction=-457.6489119 rel.err=5.4e-14
   k=3 |nu|=4.49e-15 surface=-661.6378736 prediction=-661.6378736 rel.err=3.8e-14

@@ -35,7 +35,7 @@ def test(n, numerator, denominator, decreasing=False):
     print(f"n={n} right={outer} q={numerator}/{denominator} tip={tip:.10g} P={pressure:.10g}")
     ok = (pressure < 0 if decreasing else pressure > 0) and abs(d0-d1) > 1e-5
     for shift in (0, 0.06):
-        D, Dp, balance, predicted, current, pair = state(tip+shift, pressure)
+        D, Dp, balance, predicted, current, waveform, pair = state(tip+shift, pressure)
         m = denominator
         ks = (0, m, -m, 2*m, -3*m)
         rows = {k: pair(k) for k in ks}
@@ -54,6 +54,7 @@ def test(n, numerator, denominator, decreasing=False):
               and abs(balance) < 1e-9 and abs(current) < 1e-9)
         if shift == 0:
             ok = ok and abs(D) < 1e-9 and abs(Dp) < 1e-9
+            ok = ok and waveform.real < 0
             ok = ok and (A2 > 0 if decreasing else A0 < 0 and A2 < 0)
         else:
             ok = ok and abs(D) > 1e-6 and abs(predicted + Dp) > 1e-6

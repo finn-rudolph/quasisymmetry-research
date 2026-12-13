@@ -27,7 +27,7 @@ $$
  G=b (X_0)_s+\xi (X_0)_t,\qquad
  \partial_t \xi=P b(a-\bar a).
 $$
-Indeed its normal component is $bu$, and the change in the shift has $t$ derivative $-K^t+D$. To compute $\ell_k G$, vary the surface by this vector times $e^{ik\alpha}$. All linear contributions with an $\alpha$ derivative vanish here: the displacement is meridional, $g_{t\alpha}=0$, $K^\alpha=0$, and variations of mixed terms in the Schur complements $D,E$ have zero coefficient. In particular the first variation of $g_{\alpha\alpha}$ ignores the derivative of the scalar harmonic since $G\perp (X_0)_\alpha$. Consequently the meridian calculation suffices. The variation of $g^{tt}$ is its derivative $b\partial_s+\xi\partial_t$ minus $2g^{tt}\xi_t$, and the variation of $K^t=2\kappa/J_s$ is the same directional derivative minus $K^t\xi_t$. Holding the profiles fixed when taking $\partial_X$, we obtain
+Indeed its normal component is $bu$, and the change in the shift has $t$ derivative $-K^t+D$. To compute $\ell_k G$, vary the surface by this vector times $e^{ik\alpha}$. All linear contributions with an $\alpha$ derivative vanish because the displacement is meridional, $g_{t\alpha}=0$, $K^\alpha=0$, and variations of mixed terms in the Schur complements $D,E$ have zero coefficient. In particular the first variation of $g_{\alpha\alpha}$ ignores the derivative of the scalar harmonic since $G\perp (X_0)_\alpha$. Consequently the meridian calculation suffices. The variation of $g^{tt}$ is its derivative $b\partial_s+\xi\partial_t$ minus $2g^{tt}\xi_t$, and the variation of $K^t=2\kappa/J_s$ is the same directional derivative minus $K^t\xi_t$. Holding the profiles fixed when taking $\partial_X$, we obtain
 $$
  \begin{split}
  \ell_k G&=-P b\big((\bar a)'+2(b'/b)\bar a\big)-D'
@@ -121,11 +121,11 @@ $$
  C_0&=\langle -a d'+a' d + m d^2 - L(\partial_\theta a)^2+P a^2 d\rangle .
  \end{split}                                                 \tag{15}
 $$
-To see (15), insert $f$ in (13), use $\langle d\rangle=\langle d'\rangle=0$ and integrate the second derivative of $a$ by parts. Terms with $P a d\Pi a$ cancel. The left side of (14) is a polynomial in $ik$ of degree at most two by the original linearization: both the angular coefficients and the differential terms depend on at most one $\alpha$ derivative, and the primitives are only in $t$. Thus the equality for all nonzero integers gives it also at zero. In particular no extra assumption on the zero toroidal mode was made.
+To see (15), insert $f$ in (13), use $\langle d\rangle=\langle d'\rangle=0$ and integrate the second derivative of $a$ by parts. Terms with $P a d\Pi a$ cancel. The left side of (14) is a polynomial in $ik$ of degree at most two because in the original linearization both the angular coefficients and the differential terms depend on at most one $\alpha$ derivative, and the primitives are only in $t$. Thus the equality for all nonzero integers gives it also at zero. In particular no extra assumption on the zero toroidal mode was made.
 
 ## 3. Producing the cubic degeneracy and the signs
 
-All arclength integrals hereafter include $1/(2\pi)$. Choose analytic Cauchy data on an embedded meridian closed curve at $s=0$: the curve itself and the outward derivative $1/u>0$. At any analytic choice of pressure derivative $P(s)$, equation (5) of [closed.md](closed.md#2-a-reference-solution-and-the-singular-linearization) is solvable on a small collar by analytic Cauchy–Kowalevski in signed normal distance. Its normal second derivative has nonzero coefficient. Local solutions agree on overlaps by uniqueness of their analytic Cauchy germs, and compactness gives a common width.
+All arclength integrals hereafter include $1/(2\pi)$. As analytic Cauchy data choose an embedded closed meridian curve at $s=0$ and the outward derivative $1/u>0$. At any analytic choice of pressure derivative $P(s)$, equation (5) of [closed.md](closed.md#2-a-reference-solution-and-the-singular-linearization) is solvable on a small collar by analytic Cauchy–Kowalevski in signed normal distance. Its normal second derivative has nonzero coefficient. Local solutions agree on overlaps by uniqueness of their analytic Cauchy germs, and compactness gives a common width.
 
 Write $u_\ell$ for an arclength derivative. Normal flow has $\kappa_s=-u_{\ell\ell}-\kappa^2 u$ (differentiate the unit tangent and normal along the flow) and $(d\ell)_s=\kappa u\,d\ell$. Together with (9) this yields
 $$

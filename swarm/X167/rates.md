@@ -4,7 +4,7 @@ This is the geometric step in [closed.md](closed.md). We use only the surface ma
 
 ## 1. Meridians and derivatives of the averages
 
-All quantities in this section are evaluated on the rotational reference solution. A bar means time-angle average $\int dt/(2\pi)$, and arclength integrals below include $1/(2\pi)$. Use the following scalar notation on the meridian:
+All quantities in this section are evaluated on the rotational reference solution. A bar means time-angle average $\int dt/(2\pi)$, and arclength integrals below include $1/(2\pi)$. On the meridian define
 $$
  \sigma=|X_t|,\quad d=1/(\rho\sigma)=b u,\quad
  a=1/(b^2\sigma^2)=\rho^2 u^2,\quad K=K^t=2d\kappa,\quad H=H_0=1/b .
@@ -116,7 +116,7 @@ $$
  \delta n=-ik d X_\alpha/\rho^2,\quad
  \delta K^\alpha=-2ik d(d_t-d\rho_t/\rho)/\rho^2 .
 $$
-For the last identity use $K^\alpha=2d g^{\alpha j}(\partial_t n\cdot X_j)$: the terms from $\delta g^{\alpha t}$ and $\partial_t n\cdot ikG$ cancel. The remaining contribution is from $\partial_t\delta n\cdot X_\alpha$. No meridional component is altered. In the primitive for the shift,
+In the expression $K^\alpha=2d g^{\alpha j}(\partial_t n\cdot X_j)$ the terms from $\delta g^{\alpha t}$ and $\partial_t n\cdot ikG$ cancel. The remaining contribution is from $\partial_t\delta n\cdot X_\alpha$. No meridional component is altered. In the primitive for the shift,
 $$
  (\delta\gamma^\alpha)_t=\frac{ik}{\rho^2}
        \left(P\xi/b^2+2H d(d_t-d\rho_t/\rho)-c_*\right),

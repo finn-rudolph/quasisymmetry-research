@@ -103,18 +103,18 @@ def polygon(R, a, decreasing):
     vertices = [(1, 0), (R, 0), (R, 5), (1, 5),
                 (1, 4), (a, 4), (a, 3), (1, 3),
                 (1, 2), (a, 2), (a, 1), (1, 1)]
-    moments = [Fraction() for _ in (1, 3, 5)]
+    moments = [Fraction() for _ in (1, 3, 5, -3)]
     for j, (x, y) in enumerate(vertices):
         prev, post = vertices[j-1], vertices[(j+1) % len(vertices)]
         turn = (x-prev[0])*(post[1]-y) - (y-prev[1])*(post[0]-x)
         quarter = Fraction(1 if turn > 0 else -1, 4)
-        for index, power in enumerate((1, 3, 5)):
-            moments[index] += quarter*x**power
+        for index, power in enumerate((1, 3, 5, -3)):
+            moments[index] += quarter*Fraction(x)**power
     good_signs = moments[1] == 150 if decreasing else moments[1] < 0 < moments[2]
-    if not (moments[0] == 0 and good_signs):
+    if not (moments[0] == 0 and good_signs and moments[3] > 0):
         print("polygon signs FAILED", moments)
         raise SystemExit(3)
-    print("right", R, "limiting polygon moments F1, F3, F5 =", *moments)
+    print("right", R, "limiting polygon moments F1, F3, F5, F(-3) =", *moments)
 
 
 def twist():

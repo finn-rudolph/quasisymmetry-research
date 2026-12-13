@@ -53,11 +53,11 @@ $$
  h=e_m a+D_{\rm reg}^{-1}(G-U),\qquad
  X=e_m(0,r)^t b_*+X_\perp ,
 $$
-where the three-vector notation $(0,r)^t$ means first entry zero and last two entries $r$. Thus $[X_{\perp,\phi}]=0$. We must enforce $[U]=[G]-k\delta a$. Differentiate it using the divergence row:
+where the three-vector notation $(0,r)^t$ means first entry zero and last two entries $r$. Thus $[X_{\perp,\phi}]=0$. We must enforce $[U]=[G]-k\delta a$. Differentiating and using the divergence row gives
 $$
  \delta a'=[r_0^t V]-\delta'a+[G]'/k.                       \tag{4}
 $$
-The constraint follows back by flatness. In (2) use the regular inverse and the pole, eliminating $[U]$ in the pole by the constraint:
+The constraint follows back by flatness. In (2) the pole term after elimination of $[U]$ by the constraint gives
 $$
  [W]= I'a-\frac{P}{\delta}[H'h+H V^\theta]
              +\frac{[-I' G-S'-k R]}{k\delta}.
@@ -71,7 +71,7 @@ $$
  X_\perp'&=\mathcal A(s)X_\perp+F_1(s)z+G_i .
  \end{split}                                                  \tag{5}
 $$
-Here $E_i,G_i$ are known sources, $L$ is an analytic two by two matrix, $\ell$ is a bounded row system of angular functionals and $F_1$ has analytic angular columns. The regular operator $\mathcal A$ loses at most one angular derivative in the analytic strip norms of [toroidal §3](toroidal.md#3-a-smooth-flat-solution-of-the-coupled-problem). These assertions follow by substitution into (1)–(4): the only remaining angular differential terms are the divergence and $\partial_\theta\beta_s$, and the only inversions in the regular system are bounded regular Fourier multipliers. Removing the $s$-dependent angular column also contributes its ordinary derivative, which is regular. No infinite-dimensional inverse involving the singular divisor has been left in $X_\perp$.
+Here $E_i,G_i$ are known sources, $L$ is an analytic two by two matrix, $\ell$ is a bounded row system of angular functionals and $F_1$ has analytic angular columns. The regular operator $\mathcal A$ loses at most one angular derivative in the analytic strip norms of [toroidal §3](toroidal.md#3-a-smooth-flat-solution-of-the-coupled-problem). After substitution into (1)–(4) the only remaining angular differential terms are the divergence and $\partial_\theta\beta_s$, and the only inversions in the regular system are bounded regular Fourier multipliers. Removing the $s$-dependent angular column also contributes its ordinary derivative, which is regular. No infinite-dimensional inverse involving the singular divisor has been left in $X_\perp$.
 
 At $s=0$ use $M=H G_\parallel^{-1}$, $e_\theta=(1,0)^t$ and the averages
 $$
@@ -88,7 +88,7 @@ In (6) all profiles are evaluated at zero. We require $\chi^2>0$, so the eigenva
 
 ## 3. Solving the irregular system
 
-Use $t=\int_b^s du/\delta(u)$, $-\infty<t\le0$, on a small interval $0<s\le b$. In $t$ the first equation has regular limiting matrix $L(0)$ and the second can be eliminated by the regular evolution $\mathcal U$ of $\mathcal A$ in $s$:
+Use $t=\int_b^s du/\delta(u)$, $-\infty<t\le0$, on a small interval $0<s\le b$. In $t$ the first equation has regular limiting matrix $L(0)$ and the regular evolution $\mathcal U$ of $\mathcal A$ gives
 $$
  X_\perp(s)=\int_0^s\mathcal U(s,u)(F_1(u)z(u)+G_i(u))\,du.     \tag{7}
 $$
@@ -123,7 +123,7 @@ The equation in the tube is now
 $$
  \Delta\Psi-\eta\Psi_x/H_*=-Z(\Psi)Z'(\Psi)-p_* H_*^2 .
 $$
-The same curl calculation gives $J=-Z' B-p_*\partial_\zeta$. The same analytic Cauchy data and jet adjustment work: $Q=1/\mu$ at $\eta=0$ regardless of $p_*$, the Jacobian for the jets is unchanged, and the axis remains elliptic. In the toroidal coordinates take $s=(\Psi-\Psi_0(t_*))/\eta$ so $K=1$, $P=\eta p_*$ and $I=-Z'$. Indeed $\Omega(N,B,\partial_\phi)=R_* d\Psi(N)$ for any meridional $N$, and $d\Psi/ds=\eta$. Condition $l(0)>0$ persists under this increasing relabeling.
+The same curl calculation gives $J=-Z' B-p_*\partial_\zeta$. The same analytic Cauchy data and jet adjustment work because $Q=1/\mu$ at $\eta=0$ regardless of $p_*$, the Jacobian for the jets is unchanged, and the axis remains elliptic. In the toroidal coordinates take $s=(\Psi-\Psi_0(t_*))/\eta$ so $K=1$, $P=\eta p_*$ and $I=-Z'$. Indeed $\Omega(N,B,\partial_\phi)=R_* d\Psi(N)$ for any meridional $N$, and $d\Psi/ds=\eta$. Condition $l(0)>0$ persists under this increasing relabeling.
 
 To verify (6), in the following limits let $t=t_*$ in the radial construction and $z=Z_0(t)>0$ at $\eta=0$. At the join $\mu=1$, $\mu_t=0$ in that limit. The straight poloidal angle tends to the ordinary polar angle, $H=1/(B\theta)\to1/z$, and the angular metric tends in the scaled angular frame $(\partial_\theta,\eta\partial_\phi)$ to $\operatorname{diag}(2t,1)$. Its off-diagonal term vanishes identically since the meridional graph and angular reparametrization are independent of $\phi$. Thus
 $$

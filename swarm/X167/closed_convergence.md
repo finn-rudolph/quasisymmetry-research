@@ -1,6 +1,6 @@
 # Summing the nonlinear solution on a common collar
 
-This completes the proof of [closed.md](closed.md). We give the radial inverse estimates with their dependence on the perturbation degree. The strict inequality between the fundamental radial rate and the rates per degree at higher harmonics is essential.
+This completes the proof of [closed.md](closed.md). We give the radial inverse estimates with their dependence on the perturbation degree. This particular construction uses the strict gap between the fundamental radial rate and the rates per degree at higher harmonics. The [two-angle proof](all_modes.md) uses a different endpoint condition and dispenses with that gap.
 
 ## 1. Analytic estimates for the surface maps
 
@@ -78,13 +78,13 @@ The constant matrix to retain on the right of (22) is
 $$
  M_k=\begin{pmatrix}0&N_k/d(0)\\ \omega_k(0)/N_k&0\end{pmatrix}.
 $$
-It has eigenvalues $\pm\lambda_k$ with uniformly bounded projections $(I\pm M_k/\lambda_k)/2$. The rest of the right side, denoted $R(x;f,e)$, satisfies
+It has eigenvalues $\pm\lambda_k$ with uniformly bounded projections $(I\pm M_k/\lambda_k)/2$. The rest of the right side, denoted $R(x,f,e)$, satisfies
 $$
- \|R(x;f,e)\|_0
+ \|R(x,f,e)\|_0
  \le C j\big[(b_*^{p-1}+b_*+b_*^p)\|x\|_0
                       +\|f\|_*+\|e\|_*\big].                 \tag{23}
 $$
-Here $C$ is independent of $j,k,b_*$ for the chosen $K$ and small $b_*$. To check the only large terms, $\nu_k=O(s^2)$, $\dot D/D=O(s^{p-1})$, $\|e/D\|_0\le C b_*^{M-3}\|e\|_*$ and $s^{-p}\ell_k f$ costs at most $C N_k b_*^{M-p}\|f\|_*$. The term with $y$ costs at most $C N_k^2\|y\|_0$ by (18); (21) makes its coefficient on $x$ at most $C j b_*^p$. The change of principal matrix costs $O(j b_*)$. This proves (23).
+Here $C$ is independent of $j,k,b_*$ for the chosen $K$ and small $b_*$. To check the only large terms, $\nu_k=O(s^2)$, $\dot D/D=O(s^{p-1})$, $\|e/D\|_0\le C b_*^{M-3}\|e\|_*$ and $s^{-p}\ell_k f$ costs at most $C N_k b_*^{M-p}\|f\|_*$. The term with $y$ costs at most $C N_k^2\|y\|_0$ by (18), so (21) bounds its coefficient on $x$ at most $C j b_*^p$. The change of principal matrix costs $O(j b_*)$. This proves (23).
 
 For $j\ge2$ the operator solving $\dot x-M_k x=z$ by integrating both projections from $-\infty$ to $\tau$ has norm at most $C/j$ in the weight $W_j$, by (19) and monotonicity of $s^M$. At $j=1$, $|k|=1$, integrate the negative projection forward from $-\infty$ and the positive one backward from $\tau(b_*)$. The bound is uniform also in this case because
 $$

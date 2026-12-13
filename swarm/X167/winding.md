@@ -29,6 +29,21 @@ For actual deformations choose $q=l/m$ small with $l,m$ coprime positive integer
 
 For varying real $q$ near zero one can evaluate the base maps and the coefficients of their linearizations in the rotating frame on periodic $t$ functions. In derivatives in $\alpha$ use the formal Fourier factor $ik$ in addition to the frame derivative. This defines polynomials in $ik$ even before restricting to the admissible harmonics $k\in m\mathbb Z$ for the actual solution. The geometry of the base and its radial jets will depend smoothly on $q$.
 
+For an explicit check of the scalar mean, write $\langle g\rangle_\ell=\oint g\,d\ell/(2\pi)$ and $L_0=\kappa-n_\rho/\rho$. Inverting the angular metric and resolving $\partial_t n$ gives
+$$
+ L^t=-b I u^2,\qquad L^\alpha=(1+I^2u^2)/\rho^2,\qquad
+ K^t=2b u\kappa,\qquad K^\alpha=-2I u L_0/\rho^2 .
+$$
+Indeed the meridional component of $X_t$ has length $1/(b\rho u)$ and its other component is $\Gamma_t X_\alpha$. The two principal curvatures are $\kappa$ and $n_\rho/\rho$. In particular
+$$
+ \frac{D}{b^2}
+ =2\langle\rho u^2\kappa\rangle_\ell
+ -\frac{2 I^2\langle\rho u^3\rangle_\ell
+                 \langle u^2 L_0/\rho\rangle_\ell}
+        {M+I^2\langle u^3/\rho\rangle_\ell}.
+$$
+This uses $dt=b\rho u\,d\ell$ for the averages. It displays the regular limit at zero advance.
+
 ## 2. Why the scalar coefficients persist
 
 Write all surface components as two-entry columns in the order $t,\alpha$ and let $e_t,e_\alpha$ be the coordinate columns. A bar is the $t$ average. Write $S=g^{-1}$ and $L=S e_\alpha$, as in [closed (3)](closed.md#1-an-exact-system-with-two-scalar-averages). Introduce
@@ -128,6 +143,12 @@ $$
  -2(i j-i_0(i_0)_v)/f^2+2a M_v .
 $$
 It is zero near 0 and of size $O(q)$ in the same operator estimates. Indeed the only angular derivatives in (6) and $h$ are first derivatives of $Y=X_\theta$ through curvature. A mean of a product with such a derivative is bounded at the same positive strip radius by the zero-output-frequency estimate in [closed_convergence §1](closed_convergence.md#1-analytic-estimates-for-the-surface-maps). The integral operator handles the unaveraged derivatives as in the original layer. Thus the contraction constant on a fixed ball is $O(\epsilon+|q|)$, and the solution depends smoothly on $q$ and the original parameters including zero thickness. Reflection follows by uniqueness. The proof of smoothness at $v=0$, embeddedness, and the attachment of the vacuum core and global label from [filling §§3–4](filling.md#3-uniform-existence-of-the-layer) applies unchanged.
+
+One can also integrate the equivalent equation
+$$
+ (f^2 x+i^2)_v=-2\epsilon(f^2\sqrt x L_0+\rho^2 p_r)
+$$
+from initial value 1. This form retains the implicit dependence of $i$ on $M$. The [finite-thickness audit](layer_check.py) uses it and the explicit scalar mean of §1, then compares the values of $D,D'$ with direct differentiation of the surface maps.
 
 Near $v=1$ we have $f=1$, $i=q/M$ and $P=p_r$ the chosen polynomial in $s=r-\epsilon$. These are exactly (1)–(2) in physical label. Extend them locally in $s$ with the actual end data. For clarity, the nonlocal coefficient in (2) poses no analytic Cauchy assumption. Use the same system for $X,Y,x$ in $s$ with $f=1,i_0=0,\eta_0=1$, replacing $\epsilon$ by 1 in the right sides for the derivatives in physical $s$. Thus $a=q^2/M^3$, $j=0$ and (6) gives $M_s$. On a complex disk $|s|\le d_0$ use the norm
 $$
