@@ -1,0 +1,38 @@
+brief/pilot 0.30s
+match brief/pilot.txt skipping first 0 timing lines
+test_shim 5.89s
+helix control: c0,c1 at n=2: [0, 0]  ode2: 0
+V2 at control: [-u^2 + 1/2*v^2, u*v, 0]
+number of terms: c0 69 c1 29 ode2 80
+helix control: R4 baseline [u2,uv,v2]: [-3/2*c30 - 1/2*c12 + j2 + 19/4, -3/2*c03, 3/2*c30 + 1/2*c12 + j2 + 1/4]
+expected (X28): [-c12/2 - 3*c30/2 + j + 19/4, -3*c03/2, c12/2 + 3*c30/2 + j + 1/4]
+number of terms: c0 1062 c1 681 c2 473 ode3 1459
+engine.py selftest 2.3s
+R2 0
+circular pressure control level 2: 0 0 0
+circular pressure control level 3: ['0', '0', '0'] 0
+terms Q2 58 C32 477 Q3 1563, 5.8s
+jetorders 7.05s
+level 2 {'Q2': 58} 0s
+level 3 {'Q2': 58, 'C32': 477, 'Q3': 1563} 4s
+Q2 highest P jet: 2
+Q2 highest T jet: 2
+Q2 uses k1: True
+signed num: highest R jet 3 | F jets [0, 1]
+variation 10.26s
+match variation.txt skipping first 2 timing lines
+topweight 6.37s
+match topweight.txt skipping first 2 timing lines
+reduce7 2.46s
+match reduce7.txt skipping first 0 timing lines
+reduce7 swarm/M179/scratch/exact_all.json 2.38s
+match reduce7_own_exact.txt skipping first 0 timing lines
+reduce7 swarm/M179/scratch/keep7.json 2147483647 1.35s
+match reduce7_own_modp.txt skipping first 0 timing lines
+final_system 2.42s
+match final_system.txt skipping first 0 timing lines
+matched system.json
+reduce8 swarm/M179/scratch/keep8.json 2147483647 5.08s
+match reduce8.txt skipping first 0 timing lines
+reduce8 swarm/M179/scratch/keep8b.json 1000000007 4.89s
+match reduce8b.txt skipping first 0 timing lines

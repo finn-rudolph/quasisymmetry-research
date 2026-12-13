@@ -1,0 +1,56 @@
+Q2 separant 4/3*nu^4 terms after solving 48
+C32 279 terms, highest R jet 3
+Q3 1765 terms, highest R jet 4
+Xi 1697 terms, highest R jet 3
+W 1608 terms, highest R jet 3
+Wp 1467 terms, highest R jet 3
+H 1652 terms, highest R jet 2
+C32 multiplied by R^ 3
+Q2 weight 4 pulling
+C32 weight 8 pulling
+Q3 weight 9 pulling
+C42 weight 13 pulling
+C43 weight 12 pulling
+Q4 weight 14 pulling
+C32r weight 7 pulling
+C32i weight 8 pulling
+Q2 residual orders [(2, 11)]
+C32 residual orders [(2, 11), (3, 20), (4, 45), (5, 129), (6, 296), (7, 565)]
+Q3 residual orders [(2, 11), (3, 26), (4, 51), (5, 167), (6, 323), (7, 703)]
+C42 residual orders [(2, 11), (3, 26), (4, 51), (5, 167), (6, 361), (7, 738)]
+C43 residual orders [(2, 11), (3, 26), (4, 51), (5, 167), (6, 381), (7, 753)]
+Q4 residual orders [(2, 11), (3, 26), (4, 57), (5, 173), (6, 389), (7, 778)]
+C32r residual orders [(2, 49), (3, 103)]
+C32i residual orders [(2, 11), (3, 20), (4, 94), (5, 197), (6, 569), (7, 1238)]
+Fast t^2 pressure relation: -4*K*X0^2 + 8*K - 12*X0^2 - 18*X0*L1 - 12*X0*b11 - 4*L1^2 + 12*b20 + 6*pp - 1
+sha256 c90354847b3f2e26fcda23d8f5ef6425c8c807e17c19a374f2b94f5c0e473a1f review_fast_7.json
+FAST_JET_TABLE_BUILT
+d=7, 18.54s, peak KiB 230908
+Q2 separant 4/3*nu^4 terms after solving 48
+C32 279 terms, highest R jet 3
+Q3 1765 terms, highest R jet 4
+Xi 1697 terms, highest R jet 3
+W 1608 terms, highest R jet 3
+Wp 1467 terms, highest R jet 3
+H 1652 terms, highest R jet 2
+C32 multiplied by R^ 3
+Q2 weight 4 pulling
+C32 weight 8 pulling
+Q3 weight 9 pulling
+C42 weight 13 pulling
+C43 weight 12 pulling
+Q4 weight 14 pulling
+C32r weight 7 pulling
+C32i weight 8 pulling
+Q2 residual orders [(2, 11)]
+C32 residual orders [(2, 11), (3, 20), (4, 45), (5, 129), (6, 296), (7, 565), (8, 825)]
+Q3 residual orders [(2, 11), (3, 26), (4, 51), (5, 167), (6, 323), (7, 703), (8, 2848)]
+C42 residual orders [(2, 11), (3, 26), (4, 51), (5, 167), (6, 361), (7, 738), (8, 2866)]
+C43 residual orders [(2, 11), (3, 26), (4, 51), (5, 167), (6, 381), (7, 753), (8, 2866)]
+Q4 residual orders [(2, 11), (3, 26), (4, 57), (5, 173), (6, 389), (7, 778), (8, 3018)]
+C32r residual orders [(2, 49), (3, 103)]
+C32i residual orders [(2, 11), (3, 20), (4, 94), (5, 197), (6, 569), (7, 1238), (8, 6116)]
+Fast t^2 pressure relation: -4*K*X0^2 + 8*K - 12*X0^2 - 18*X0*L1 - 12*X0*b11 - 4*L1^2 + 12*b20 + 6*pp - 1
+sha256 cc261c591578bd8f55ef47a01855da44c554a88bf7f100867f8b772f65d21c75 review_fast_8.json
+FAST_JET_TABLE_BUILT
+d=8, 34.36s, peak KiB 340136

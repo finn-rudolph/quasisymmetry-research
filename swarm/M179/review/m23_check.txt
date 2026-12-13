@@ -1,0 +1,10 @@
+level 2 {'Q2': 58} 0s
+level 3 {'Q2': 58, 'C32': 477, 'Q3': 1563} 0s
+level 4 {'Q2': 58, 'C32': 477, 'Q3': 1563, 'C42': 8671, 'C43': 4324, 'Q4': 19528} 12s
+Q2 formal 4 free Euler weight 4 expected 4
+C32 formal 8 free Euler weight 8 expected 8
+Q3 formal 10 free Euler weight 9 expected 9
+C42 formal 14 free Euler weight 13 expected 13
+C43 formal 13 free Euler weight 12 expected 12
+Q4 formal 16 free Euler weight 14 expected 14
+PASS peak KiB 180804 seconds 12.61

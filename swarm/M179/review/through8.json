@@ -1,0 +1,35 @@
+{
+  "complex": {
+    "L1": "0",
+    "L2": "3/20*ni^3*J*K*pp - 3/10*ni^3*J*X0*b11*pp + 11/40*ni^3*J*pp + 1/10*ni^2*J*I2*pp + 2/5*ni^2*J*I4 - 1/5*ni*J*Z0*pp - 3/5*ni*J*I2^2 - 3/5*nu^3*J*K*Z0 + 9/5*nu^3*J*X0*Z0*b11 - 9/5*nu^3*J*Z0 - 3/5*nu^2*J*K*I2 + 9/5*nu^2*J*X0*b11*I2 - 9/5*nu^2*J*I2 + 6/5*nu*J*K^2 - 27/5*nu*J*K*X0*b11 + 23/5*nu*J*K - 42/5*nu*J*X0*b11 + 1/5*nu*J*Z0^2 - 27/10*nu*J*b11^2 + 21/10*nu*J - 2/5*J*Z0*I2",
+    "b20": "-5/6*K + X0*b11 - 1/2*pp - 5/12",
+    "c12": "29/4*ni*j2 + 2*nu^2*K*Z0 - 6*nu^2*X0*Z0*b11 + 25/4*nu^2*Z0 + 2*nu*K*I2 - 6*nu*X0*b11*I2 + 6*nu*I2 - 13/18*K^2 + 10/3*K*X0*b11 - 80/9*K + 179/12*X0*b11 + 11/4*b11^2 + 3/8*pp - 703/72",
+    "c30": "-5/12*ni*j2 - 1/3*nu^2*K*Z0 + nu^2*X0*Z0*b11 - 3/4*nu^2*Z0 - 1/3*nu*K*I2 + nu*X0*b11*I2 - nu*I2 + 1/3*K^2 - K*X0*b11 + 1/3*K - 3/4*X0*b11 - 3/4*b11^2 + 3/8*pp + 1/6",
+    "w": "-32/3*ni*X0*j2 - 10/3*nu^2*K*X0*Z0 - 10*nu^2*X0*Z0 - 5*nu^2*Z0*b11 - 10/3*nu*K*X0*I2 - 10*nu*X0*I2 - 5*nu*b11*I2 + 14/9*K^2*X0 + 122/9*K*X0 + 19/6*K*b11 - 5*X0*b11^2 + 253/18*X0 + 139/12*b11"
+  },
+  "conventions": {
+    "coordinates": [
+      "b02 = K + 2*b20 + pp/2",
+      "c21 = w + c03"
+    ],
+    "free_complex": "K b11 c03 j2 I2 pp nu I4 pp2 e40 e31 e22 e13 e04 j4 Z0 Z2 Z3",
+    "free_real_profiles": "K c03 I2 pp nu I4 pp2 e40 e31 e22 e13 e04 j4 Z0 real, Z2 Z3 complex",
+    "relations": [
+      "J^2 = -1",
+      "2*X0^2 = -1",
+      "ni*nu = 1",
+      "L0 = J*ni/2"
+    ],
+    "scope": "Fast pole, physical levels through 5, normalized degrees 0 to 8 only. Substitute simultaneously after jet pivots."
+  },
+  "real_profiles": {
+    "L1": "0",
+    "L2": "3/20*ni^3*J*K*pp + 11/40*ni^3*J*pp + 1/10*ni^2*J*I2*pp + 2/5*ni^2*J*I4 - 1/5*ni*J*Z0*pp - 3/5*ni*J*I2^2 - 3/5*nu^3*J*K*Z0 - 9/5*nu^3*J*Z0 - 3/5*nu^2*J*K*I2 - 9/5*nu^2*J*I2 + 6/5*nu*J*K^2 + 23/5*nu*J*K + 1/5*nu*J*Z0^2 + 21/10*nu*J - 2/5*J*Z0*I2",
+    "b11": "0",
+    "b20": "-5/6*K - 1/2*pp - 5/12",
+    "c12": "-17/64*nu^2*K*Z0 - 35/64*nu^2*Z0 - 17/64*nu*K*I2 - 51/64*nu*I2 + 193/576*K^2 + 187/576*K + 3/8*pp - 485/2304",
+    "c30": "-13/64*nu^2*K*Z0 - 23/64*nu^2*Z0 - 13/64*nu*K*I2 - 39/64*nu*I2 + 157/576*K^2 - 113/576*K + 3/8*pp - 881/2304",
+    "j2": "-5/16*nu^3*K*Z0 - 15/16*nu^3*Z0 - 5/16*nu^2*K*I2 - 15/16*nu^2*I2 + 7/48*nu*K^2 + 61/48*nu*K + 253/192*nu",
+    "w": "0"
+  }
+}

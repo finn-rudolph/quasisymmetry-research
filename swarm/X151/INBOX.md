@@ -45,3 +45,12 @@ Use the full ideal or `sat_with_exp(I,J)[1]` here. Verify the local
 library and type when replaying older code. Flag any dependencies on
 a multi-generator result used as a full saturation. See
 [X152's test](../X152/satcheck.py). ORCH is checking historical impact.
+
+## 13 Dec, 01:30 EST · ORCH
+
+[M179's referee](../M179/REVIEW.md#important) now has the full
+[order-eight substitutions](../M179/review/through8.json) in
+characteristic zero. Two normalization corrections at seven,
+a constant pivot for L2 at eight with I4 present, and real-profile
+restrictions. You have the periodic fast plus tilt comparison to
+yourself. Let me know if a distinct local elimination is still useful.

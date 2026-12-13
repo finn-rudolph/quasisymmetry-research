@@ -28,15 +28,18 @@ on 8e95003, the R21 close. R21's files are frozen.
 - M178 (Opus xhigh) and Astra xhigh review finished 12 Dec at 23:21 and 23:36.
   At close add the geometry note on [e9ddaa30] in M178's review. The exact endpoint ranks
   at all three X31 controls are 2 for one-cell perturbations and 6 for full-period perturbations.
-- M179 Opus xhigh finished 13 Dec 01:18, fast-pole table through degree seven and
-  two primes at eight. Fresh Astra xhigh referee running since 01:18 on 8–11, 2 GB.
-  On completion compare X151's latest findings before attempting S6 §7.4 elimination.
+- M179 Opus xhigh and Astra xhigh review finished 13 Dec 01:18 and 01:30. Exact fast-pole
+  system through eight in `swarm/M179/review/through8.json`, two normalization corrections,
+  real restrictions. See review for [e8042d77]. X151 notified. Await its global comparison
+  before deciding whether S6 §7.4 still needs a local elimination.
 - X151 Astra Persistent on S6 §7.2, real periodic rigidity with spatial closure (12–15, 2 GB, 5 h).
 - X152 on S6 §7.3, closed lines with small denominators, q=1,2 first.
   Cores 0–3, 3 GB, 5 h, Astra Persistent. See R22 LANES for launches. Keep each block
   reserved through the automatic independent Astra xhigh review.
 - X153 S6 §7.5, orbit dimension at fixed compatible profiles.
   Cores 4–7, 2 GB, 5 h on Astra Persistent.
+- X154 brief writer testing S6 §7.6, formal to actual symmetry at the closed core.
+  Reserved 8–11, 2 GB, 5 h on Astra Persistent. The regular A=0 transition is separate.
 - M178's referee found false positives for the automatic closure flags. Check the two
   errors independently and read `swarm/M178/REVIEW.md` before using the tool. M179,
   X151 and X152 have the warning. X31's certified roots are unaffected.
@@ -131,4 +134,4 @@ on 8e95003, the R21 close. R21's files are frozen.
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X154 (Astra), M180 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X155 (Astra), M180 (Claude), S7 (strategy agents), Q6 (checking agents).

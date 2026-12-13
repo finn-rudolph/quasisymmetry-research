@@ -1,0 +1,10 @@
+all nine M179 scratch digests match scratch_sha256.txt
+review_fast_7 prime,seed 0 0 checks passed: 64 entries, 3 constraints, 17 solved jet values and ordered pivots
+exact_all prime,seed 0 0 checks passed: 64 entries, 3 constraints, 17 solved jet values and ordered pivots
+modp1 prime,seed 2147483647 1 checks passed: 64 entries, 3 constraints, 17 solved jet values and ordered pivots
+modp_2 prime,seed 1000000007 2 checks passed: 64 entries, 3 constraints, 17 solved jet values and ordered pivots
+modp_3 prime,seed 998244353 3 checks passed: 64 entries, 3 constraints, 17 solved jet values and ordered pivots
+keep7 prime,seed 2147483647 7 checks passed: 64 entries, 3 constraints, 17 solved jet values and ordered pivots
+keep8 prime,seed 2147483647 11 checks passed: 72 entries, 3 constraints, 20 solved jet values and ordered pivots
+keep8b prime,seed 1000000007 12 checks passed: 72 entries, 3 constraints, 20 solved jet values and ordered pivots
+elapsed 3.20s
