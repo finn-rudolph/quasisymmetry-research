@@ -85,14 +85,15 @@ class Meridian:
         assert not self.red(self.avg(out, m))
         return self.red(out)
 
-    def profiles(self, top):
+    def profiles(self, top, inverse_square=None):
         p = {s: self.R.constant(t) if isinstance(t, (int, fmpq)) else t
              for s, t in self.p.items()}
         assert not p["j2"] and not p["j4"]
         assert all(not self.D(a) for a in p.values())
         assert not any(self.D(v) for v in self.rules)
-        assert not self.red(self.D(self.sigma) + self.n*(1+self.sigma**2+self.L**4)
-                            + 2*self.L**2*(self.tau-p["I2"]))
+        z = self.L**2 if inverse_square is None else inverse_square
+        assert not self.red(self.D(self.sigma) + self.n*(1+self.sigma**2+z**2)
+                            + 2*z*(self.tau-p["I2"]))
         t, q = self.y, self.q
         strength = {0: self.one, 1: self.one}
         for j in range(2, top+1):

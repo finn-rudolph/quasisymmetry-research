@@ -29,15 +29,15 @@ def build(extra, configure, order):
     return r, rows
 
 
-def free_jets(top):
+def free_jets(top, depth=9):
     def init(r):
         S, P, T, n, L, k, I = r.get("S P T n L k I2")
         r.sigma, r.tau = S, I+T
         r.d.update(k=k*P, L=-L*P, S=-n*(1+S*S+L**4)-2*T*L**2)
         for s in "PT":
-            for j in range(9):
+            for j in range(depth):
                 r.d[s+str(j) if j else s] = r.g[s+str(j+1)]
-            r.block.append(s+"9")
+            r.block.append(s+str(depth))
         x, y = r.x, r.y
         for j, m, a, b in [(1, 1, "a", "b"), (2, 2, "c", "d"),
                            (3, 1, "a3", "b3"), (3, 3, "c3", "d3")]:
@@ -47,7 +47,7 @@ def free_jets(top):
             r.d[a], r.d[b] = -n*m*r.g[b], n*m*r.g[a]
         r.p.update(j2=0, j4=0, c03=0)
     extra = "S P T a b c d a3 b3 c3 d3 " + " ".join(
-        v+str(i) for i in range(1, 10) for v in "PT")
+        v+str(i) for i in range(1, depth+1) for v in "PT")
     return build(extra, init, top)
 
 

@@ -1,0 +1,4 @@
+Large tilt faces and the three factorizations at exponent one passed.
+Shifted slopes 0 to 1 passed. 3751 monomials in the cleared C32 remainder.
+Top term 15*S^3*T1*P9*L^4*n^2 (S=s, T1=Ds, P9=J, L=1/k).
+PASS. Logarithmic zeros.

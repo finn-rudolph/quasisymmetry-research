@@ -1,0 +1,34 @@
+R, t^2 3/4 -11/8
+solve p1 from (1, 'Q2') pivot 27/4*n^2
+solve t1 from (2, 'C32') pivot -5/4*n^2
+solve p2 from (2, 'Q2') pivot 9/2*n^2
+solve p3 from (3, 'Q2') pivot 9/4*n^2
+solve t2 from (3, 'C32') pivot -5/32*n^2
+solve b02 from (3, 'Q3') pivot -351/64*T*n
+solve I2 from (3, 'C43') pivot 683/27000*J*T*n^3
+C42 3 93/320*T*n^2
+R, t^2 2/3 -1/6
+solve p1 from (1, 'Q2') pivot -14/27*n^2
+solve t1 from (2, 'C32') pivot 1/24*n^2
+solve p2 from (2, 'Q2') pivot -10/27*n^2
+solve t2 from (3, 'Ric') pivot 1/2
+solve p3 from (3, 'Q2') pivot -2/9*n^2
+solve c12 from (3, 'C32') pivot -3*T
+solve b02 from (3, 'Q3') pivot -835/126*T*n
+solve I2 from (3, 'C43') pivot -26584/40581*J*T*n^3
+C42 3 31/162*T*n^2
+R, t^2 7/16 1/32
+solve p1 from (1, 'Q2') pivot -123/64*n^2
+solve t1 from (2, 'C32') pivot -5/192*n^2
+solve p2 from (2, 'Q2') pivot -51/32*n^2
+solve p3 from (3, 'Q2') pivot -81/64*n^2
+solve t2 from (3, 'C32') pivot 85/768*n^2
+solve b02 from (3, 'Q3') pivot 373472037/4198400*T*n
+solve I2 from (3, 'C43') pivot 68571156027/27955801600*J*T*n^3
+C42 3 10395/16384*T*n^2
+R, t^2 -1 13/2
+solve ZZ from (2, 'C32') pivot 3/2*n
+solve p1 from (1, 'Q2') pivot -72*n^2
+solve t1 from (2, 'Q3') pivot -376/3*n^3
+solve p2 from (2, 'Q2') pivot -90*n^2
+C42 2 552*n^3
