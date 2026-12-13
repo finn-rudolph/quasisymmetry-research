@@ -4,7 +4,7 @@
 
 - **The tool.** `swarm/M178/closure.py` is an importable closure test for smooth periodic curvature k>0 and signed
   Frenet torsion τ_f on a specified circuit. Reflection symmetry is not required. It returns the displacement vector
-  and the relative rotation, each with its own dimensionless errors and verdict. 18 reproducible tests pass
+  and the relative rotation, each with its own dimensionless errors and verdict. 19 reproducible tests pass
   (`runs/tests.txt`; also under pytest 9.2).
 - **Structure.** One data period decides closure on every circuit. If the data have period L0, the motion of one
   period is a screw with angle θ and pitch h. The circuit of n periods closes iff h = 0 and nθ ∈ 2πℤ (or ΔX = 0 when
@@ -49,7 +49,7 @@ frame.
 | err_int | change between the two finest step counts of a 12th-order Gauss–Legendre collocation on SE(3), at least 8u√N and the orthogonality defect |
 | err_cross | difference from an independent adaptive DOP853 integration of the 12-dimensional Frenet system |
 | err_input | rigorous bound for pointwise input errors \|δk\|, \|δτ\| ≤ rel·\|·\| (+abs), from d_SO(3)(R1, R2)(L) ≤ ∫\|ω1−ω2\|ds (bi-invariance): frame ≤ 2·rel·Θ, position/L ≤ rel + that, with Θ = ∫√(k²+τ²)ds |
-| verdict | `returns` if value ≤ 10·budget, `MISMATCH` if ≥ 100·budget, `undecided` otherwise (then use `closure_mp`) |
+| verdict | `returns` if value ≤ 10·budget, `MISMATCH` if ≥ 100·budget, `undecided` otherwise (then use `closure_mp`); `unfinished` if step doubling hit Nmax first |
 
 - **Refinement table.** Every report prints its table of step-doubling levels.
   - A resolved mismatch keeps its digits on refinement.
@@ -175,7 +175,7 @@ None. No cluster requests.
 ## Files
 
 - **Library and example:** `closure.py` (library), `example.py` (usage, output in `runs/example.txt`).
-- **Tests and runs:** `test_closure.py` (18 tests), `x31_axes.py`, `precision.py`, `gray_zone.py`,
+- **Tests and runs:** `test_closure.py` (19 tests), `x31_axes.py`, `precision.py`, `gray_zone.py`,
   `jacobian_rank.py`, `projection_probe.py`, and `runs/*.txt|json`.
 - **Runner:** `run.sh`. The sandbox hides `.venv/bin/python`, which links into `~/.local`, so `swarm/sw run` failed
   here. `run.sh` uses the same cores and caps with the system python3 3.14 plus the venv's pure-Python mpmath. Under

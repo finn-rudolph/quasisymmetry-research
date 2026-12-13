@@ -323,6 +323,19 @@ def test_non_frenet_input_flagged():
     assert r.kmin < 0 and 'WARNING' in r.summary()
 
 
+def test_unconverged_and_oscillating_input():
+    """A step cap below what the data need is reported as unconverged, never as a pass; rapidly oscillating data of
+    small amplitude raise the starting step count (local extrema) and are resolved."""
+    k, tau, nu = x31_data(X31[1])
+    r = closure(k, tau, 3 * math.pi / nu, N0=4, Nmax=8)
+    assert not r.converged and 'not converged' in r.summary() and not r.verdict['closed']
+    assert r.verdict['position'] == r.verdict['frame'] == 'unfinished'
+    kf = lambda s: 0.05 + 0.01 * np.cos(400 * s)
+    r = closure(kf, 0.02, 2 * np.pi)
+    assert r.converged and r.levels[0][0] >= 700
+    assert r.err['position']['cross'] < 1e-12 and r.err['frame']['cross'] < 1e-12
+
+
 if __name__ == '__main__':
     import time
     fails = 0

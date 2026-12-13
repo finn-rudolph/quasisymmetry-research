@@ -1,4 +1,4 @@
-STATUS 23:19 | now: result.md written; optional extras | since last: closure_jacobian (rank 2 for period-L0 perturbations on X31, rank 6 for 3L0), gray-zone demo, 18 tests pass (plain + pytest) | next: embedding indicator if time, final sync
+STATUS 23:24 | now: done (result.md final) | since last: 'unfinished' verdict at Nmax, oscillation-aware start N, 19 tests pass (plain + pytest 9.2) | next: none; ideas in result.md
 
 # M178 notes
 
@@ -22,7 +22,8 @@ STATUS 23:19 | now: result.md written; optional extras | since last: closure_jac
   Reported as `repetitions_to_close()`; `screw_residuals(k,tau,T,p,q)` gives the two smooth conditions for searches.
 
 ## Results (all numerical, internally checked)
-- test_closure.py: 17 tests pass (runs/tests.txt). Helix exact motion (5 (k,tau) incl. tau<0, 3 circuits each) to
+- test_closure.py: 19 tests pass (runs/tests.txt, runs/pytest.txt); the last two added: Jacobian/rank 2, and
+  unconverged (Nmax) -> 'unfinished' + rapidly oscillating data resolved. Helix exact motion (5 (k,tau) incl. tau<0, 3 circuits each) to
   1e-13; full-turn drift direction (tau T0 + k B0)/w with sign; circle; planar control (pos returns 1e-15, theta = pi
   to 1e-13, skew part < 1e-13, two repetitions close); X31 axes; input-precision separation (A shifted 1e-9);
   phi convention; sampled input (256 samples ok, 24 samples flagged); refinement tables; generic non-symmetric closed

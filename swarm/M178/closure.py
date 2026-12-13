@@ -35,7 +35,8 @@ Errors (each return separately, both dimensionless):
             Set input_rel_err to the data's true pointwise accuracy (default 2e-15: a few ulps). The circuit length
             is an input too: an error dT adds up to g|omega| dT (frame) and g dT (position) at the end point.
   budget = err_int + err_cross + err_input. Verdict per return: 'returns' if value <= 10 budget, 'MISMATCH' if
-  value >= 100 budget, else 'undecided' (refine the input or use closure_mp). 'returns' means "closed to within 10
+  value >= 100 budget, else 'undecided' (refine the input or use closure_mp); 'unfinished' for both if step doubling
+  reached Nmax before two levels agreed (raise Nmax). 'returns' means "closed to within 10
   budget", never exact closure: runs/gray_zone.txt shows a true miss of 8e-14 (X31 with A shifted by 1e-13) reported
   'returns' in float64 and resolved as MISMATCH by closure_mp at 40 digits. In float64 the budget is conservative
   (X31, 3 periods: budget ~1.5e-13, while the float64 values differ from closure_mp's 40-digit ones by ~2e-15): a near
@@ -346,6 +347,7 @@ class ClosureReport:
     orthogonality: float = 0.0       # ||M M^T - I||_F
     kmin: float = float('nan')       # min of k and of the speed on 4096 sample points: the Frenet frame needs k > 0
     gmin: float = float('nan')
+    converged: bool = True           # False: step doubling hit Nmax before two levels agreed (unfinished; see err_int)
     method: str = ''
 
     def pitch_error(self):
@@ -390,7 +392,8 @@ class ClosureReport:
             f'repetitions to close (if T-periodic): {self.repetitions_to_close()}',
             f'closed: {v["closed"]}   (orthogonality defect {self.orthogonality:.1e}; min k {self.kmin:.3g}, '
             f'min speed {self.gmin:.3g})' + ('   WARNING: k <= 0 or speed <= 0 somewhere: not Frenet data'
-                                              if not (self.kmin > 0 and self.gmin > 0) else ''),
+                                              if not (self.kmin > 0 and self.gmin > 0) else '')
+            + ('' if self.converged else '   WARNING: not converged at Nmax (unfinished; raise Nmax)'),
             'refinement (N, |dX|/L, theta, change pos, change theta):',
         ]
         for row in self.levels:
@@ -402,11 +405,13 @@ def closure(k, tau, T, speed=1.0, *, t0=0.0, stages=6, N0=None, tol=1e-14, Nmax=
             input_abs_err=0.0, crosscheck=True):
     """Closure test of one circuit t in [t0, t0+T]. k, tau, speed: vectorised callables of t, scalar callables or
     constants. Returns a ClosureReport (see the module docstring for conventions and error definitions)."""
+    ts = t0 + T * (np.arange(4096) + 0.5) / 4096
+    Ks, Ts, Gs = _eval(k, ts), _eval(tau, ts), _eval(speed, ts)
     if N0 is None:
-        ts = t0 + T * (np.arange(512) + 0.5) / 512
-        rate = float(np.max(_eval(speed, ts) * np.hypot(_eval(k, ts), _eval(tau, ts))))
-        N0 = max(8, int(math.ceil(T * rate / 0.5)))
-    levels, prev, N = [], None, N0
+        rate = float(np.max(Gs * np.hypot(Ks, Ts)))
+        wiggles = max(int(np.sum(np.diff(np.sign(np.diff(f))) != 0)) for f in (Ks, Ts, Gs))   # local extrema
+        N0 = max(8, int(math.ceil(T * rate / 0.5)), wiggles)
+    levels, prev, N, converged = [], None, N0, False
     while True:
         M, dX, Theta, L = circuit_motion(k, tau, T, speed, t0, N, stages)
         pos, (theta, _) = np.linalg.norm(dX) / L, rotation_angle_axis(M)
@@ -421,7 +426,8 @@ def closure(k, tau, T, speed=1.0, *, t0=0.0, stages=6, N0=None, tol=1e-14, Nmax=
             small = max(dpos, drot) <= max(tol, floor)
             stalled = len(levels) >= 3 and max(dpos, drot) > 0.25 * max(levels[-2][3], levels[-2][4]) \
                 and max(dpos, drot) < 1e-9
-            if small or stalled or 2 * N > Nmax:
+            converged = small or stalled
+            if converged or 2 * N > Nmax:
                 break
         prev = (M, dX)
         N *= 2
@@ -441,11 +447,12 @@ def closure(k, tau, T, speed=1.0, *, t0=0.0, stages=6, N0=None, tol=1e-14, Nmax=
         d['budget'] = d['int'] + d['cross'] + d['input']
     theta, axis = rotation_angle_axis(M)
     vp, vf = _verdict(pos, err['position']['budget']), _verdict(theta, err['frame']['budget'])
+    if not converged:                                         # stopped by Nmax: unfinished, not a result
+        vp = vf = 'unfinished'
     verdict = dict(position=vp, frame=vf, closed=(vp == 'returns' and vf == 'returns'))
-    ts = t0 + T * (np.arange(4096) + 0.5) / 4096
-    kmin, gmin = float(np.min(_eval(k, ts))), float(np.min(_eval(speed, ts)))
+    kmin, gmin = float(np.min(Ks)), float(np.min(Gs))
     return ClosureReport(T=T, L=L, Theta=Theta, M=M, dX=dX, theta=theta, axis=axis, pos=pos, err=err, kmin=kmin,
-                         gmin=gmin,
+                         gmin=gmin, converged=converged,
                          verdict=verdict, screw=screw(M, dX), levels=levels,
                          orthogonality=orth,
                          method=f'Gauss-Legendre s={stages} (order {2 * stages}), tree composition'
