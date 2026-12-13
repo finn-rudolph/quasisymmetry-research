@@ -48,7 +48,8 @@ Round files through R22 are frozen.
   OPEN_QUESTIONS at close. Keep QH with shear [6b43c62c] open. M183 notified.
   Both replacement cylinder examples accepted. Keep M180's originals rejected.
   X168 (8-11, 2 GB, Astra persistent, 5 h) for the zero-Hessian proof, Opus xhigh brief.
-  Then the lower regularity check, P5 closure and infinite-order isodynamic
+  M184 (0-3, 2 GB, Opus xhigh, 3 h) checks the proposed C⁵/C⁶ definite estimates.
+  Then P5 closure and infinite-order isodynamic
   continuation, subject to reviews. No duplicate work.
 - M181 accepted for finite-order isodynamic continuation. The referee proposed
   proofs for infinite order too. Prioritize an independent check of line.md,
@@ -162,4 +163,4 @@ Round files through R22 are frozen.
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X169 (Astra), M184 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X169 (Astra), M185 (Claude), S7 (strategy agents), Q6 (checking agents).

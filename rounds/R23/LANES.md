@@ -26,9 +26,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 - **Infinite-order isodynamic continuation.** Independently check the referee’s
   [line](../../swarm/M181/review/line.md) and [rotation](../../swarm/M181/review/return.md)
   arguments, including [the return angle](../../swarm/M181/review/shells.md).
-- **Lower the regularity for a definite core.** Independently check the
-  [referee’s C⁵ and C⁶ proposal](../../swarm/X165/review/definite.md).
-  The accepted counts are C⁸ for P5 and C⁹ for local rotation.
 - **What happens for C¹ fields?** [X165’s referee](../../swarm/X165/REVIEW.md#next-steps)
   suggests testing fractional powers in one transported mode on a rational
   interval.
@@ -59,7 +56,7 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-Next free IDs: M184 (Claude), X169 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M185 (Claude), X169 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -73,3 +70,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M182 | Independent validation and optimization with the X166 drift metric | repository, Opus xhigh, 0-3, 2 GB, cluster | 2026-12-13 12:54, 4 h (+16 min sleep, until 17:10) | ENDED. [Numerical review](../../swarm/M182/REVIEW.md) confirms 16 of 38 fresh surfaces qualify, no held-out improvement established. Lane 149 turns, 6,790,705 ms, $10.91 reported. Referee 10,864,125 tokens. |
 | X167 | Smooth symmetry breaking across a rotational shell | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 12:54, 5 h (+16 min sleep, until 18:10) | ENDED. [QA interval with shear and fixed-boundary families accepted](../../swarm/X167/REVIEW.md). Lane 27,269,553 tokens, referee 5,457,560. |
 | M183 | Two distinct angular QS tori in one non-axisymmetric filling | repository, Fable 5.2 max, 12-15, 2 GB, cluster | 2026-12-13 13:59, 4 h | RUNNING. [Brief](../../swarm/M183/BRIEF.md) Test both shared and distinct helicities. |
+| M184 | Check the definite C⁵ and C⁶ estimates | repository, Opus xhigh, 0-3, 2 GB, cluster | 2026-12-13 15:19, 3 h | RUNNING. [Brief](../../swarm/M184/BRIEF.md) Independent check of the X165 referee’s lower regularity proposal. |
