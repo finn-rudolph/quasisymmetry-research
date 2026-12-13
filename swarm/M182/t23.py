@@ -18,7 +18,7 @@ import data  # noqa: E402
 import direct  # noqa: E402
 import metrics  # noqa: E402
 
-ORDER = ["NCSX", "LSP53", "QAasym", "HSX", "QHb5"]
+ORDER = ["NCSX", "LSP53", "QAasym", "HSX", "QHb5", "LS54"]   # PROTOCOL.md table order (seed index)
 
 
 class Config:

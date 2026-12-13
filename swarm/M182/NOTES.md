@@ -1,4 +1,4 @@
-STATUS 13:31 | now: T2/T3 runs (QHb5, HSX, LS54) + resolution rechecks queued | since last: survey done — score's domain excludes all 3 fresh QA (non-simple wells from percent-level ripple at small |w|; NCSX also fails the calculator's dominance check); on QH (HSX, QHb5, LS54) Dlin/Db 0.98–1.003; base direct grid under-resolves high-ν ripple (recorded before T2/T3 outputs) | next: analyze T2/T3, write result.md
+STATUS 14:19 | now: resolution rechecks (HSX refined/conv, LS54 refined) + post hoc E1/E2 running | since last: pre-registered verdicts — T0 pass, T1 score better (narrow), T2 FAIL (held-out median regret 0/0/0, score better 1 tie 5 worse 2), T3 FAIL (2/4 cases); domain indicator χ=(E/|w|)/depth separates all 45 surfaces (post hoc); result.md drafted | next: fill rechecks + explorations into result.md, final sync
 
 # M182 · independent validation of X166's response score
 
@@ -34,6 +34,26 @@ public inputs in `scratch/public/`, not in git; sha256 + pinned URLs in `scratch
   resolving |ν| up to ~90; with (64, 256) it matches frozen to 3e-4 (`res_QAasym.txt`). The frozen calculator is
   converged at its defaults. Convergence on actual fields `conv.txt`: QHb5 base error 2e-4; HSX 0.4–1%.
   Recorded in PROTOCOL_CHANGES (13:28) before reading T2/T3 output.
+- 13:29 T3 QHb5, HSX (`t3_*.json`, `scratch/t3_*.log`). QHb5: score step best in-sample (ρ=.5: 0.440 vs Q1 0.513 of
+  start) but not on held-out radii (0.569 vs Q1 0.552); per surface (`perseg.py`, post hoc) it wins at interior
+  held-out s=.10,.35,.65 and loses at s=.95 (extrapolation beyond training .8: 0.754 vs 0.639) and on excluded
+  pitches. HSX: primary undefined (held-out .10,.94 non-simple); secondary S on .36,.64: score step 0.46 vs Q1
+  0.62 (ρ=.5).
+- 13:32 Boozer transform truncation (40,24)→(56,32): ≤2e-5 relative on D_b, D_lin, Q1, E (`booz_res.txt`).
+  Cost per surface: frozen build 0.3–0.4 s, frozen eval 0.2–0.4 ms, Q1+E 2–3 ms, direct ~1 s (base grid).
+- 13:33 T2 QHb5 (4 pools): score regret median 0 in-sample, but primary held-out median 4.45% vs Q1 0.00%, E 0.95%
+  (better 1, tie 1, worse 2 against better of Q1/E). Spearman (post hoc) on held-out: 0.93/0.92/0.90.
+- 13:55 T2 HSX: every criterion undefined (random candidates at ρ=.5 non-simple on some surface); secondary S keeps
+  one training-only pool. LS54 runs failed (missing seed index; fixed, PROTOCOL table order → index 5), relaunched.
+- T0 final (18 applicable fresh items, HSX 4, QHb5 7, LS54 7): D_lin/D_b 0.983–1.0025 → pass. T1: score 153/153
+  pairs vs Q1 148, E 149, Q1/|w| 146, E/|w| 149, S_half 150 → score better (narrow; mostly within-config radial pairs).
+- 14:14 LS54 T3: score step wins held-out at both ρ (0.731 vs E 0.751; 0.477 vs 0.505), worse on excluded pitches.
+  T3 tally (primary): 2/4 → fail. Secondary S adds HSX 2 wins (4/6). LS54 T2: all metrics pick the same candidate
+  in all 4 pools. T2 overall (8 pools): fail.
+- 14:16 Refined recheck QHb5: T3 and T2 pool-0 decisions unchanged (max rel change 1e-4).
+- 14:17 Post hoc `domain.py`: χ=(E/|w|)/depth ≤ 0.183 on all simple, ≥ 0.187 on all non-simple surfaces (45);
+  Q1/depth overlaps. Launched post hoc `explore.py`: E2 (wide-band score step, T3 subspace) and E1 (sign-flip pools,
+  Q1 exactly constant → isolates the coherence claim).
 
 ## Derivation of the direct quantity (own, for independence)
 

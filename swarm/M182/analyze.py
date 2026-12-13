@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-FRESH = ["NCSX", "LSP53", "QAasym", "HSX", "QHb5"]
+FRESH = ["NCSX", "LSP53", "QAasym", "HSX", "QHb5", "LS54"]
 
 
 def load(name):
@@ -179,6 +179,25 @@ def regret_table(t2s):
     return summary, wins
 
 
+def spearman_t2(t2s):
+    """Post hoc (labelled): rank correlation in each pool between each metric on S_T and direct criteria."""
+    from scipy.stats import spearmanr
+    print("\n== T2 post hoc: Spearman rank correlation, metric on S_T vs direct (median over pools) ==")
+    for crit, role, idx in (("T_design", "T", [1]), ("H_design", "H", [1]), ("H_excl", "H", [0, 2])):
+        res = {m: [] for m in ("R", "Q1", "E")}
+        for t2 in t2s:
+            for pool in t2["pools"]:
+                cands = pool["cands"]
+                vals, nk, ns = common_values([c["raw"] for c in cands], role, idx)
+                if vals is None:
+                    continue
+                for m in res:
+                    res[m].append(spearmanr([c["metrics"][m] for c in cands], vals)[0])
+        if res["R"]:
+            print(f"  {crit} (S rule, {len(res['R'])} pools): " + "  ".join(
+                f"{m}: median {np.median(v):+.2f} [min {min(v):+.2f}]" for m, v in res.items()))
+
+
 def t3_table(t3s):
     print("\n== T3 one constrained step at matched budget ==")
     out = []
@@ -207,6 +226,51 @@ def t3_table(t3s):
     return out
 
 
+def rechecks():
+    print("\n== Resolution rechecks (PROTOCOL_CHANGES 4 and 13:28) ==")
+    for cfg in FRESH:
+        for g in ("refined", "conv"):
+            rc = load(f"recheck_{cfg}_{g}.json")
+            if not rc:
+                continue
+            t3 = load(f"t3_{cfg}.json")
+            if rc["t3"] and t3:
+                base = {"start": t3["start"]["direct"]}
+                base.update({f"{s['rho']}:{s['objective']}": s["direct"] for s in t3["steps"]})
+                chg = []
+                for lab, v in rc["t3"].items():
+                    for k in ("T_design", "H_design", "H_wide"):
+                        if v["direct"].get(k) and base[lab].get(k):
+                            chg.append(abs(v["direct"][k] / base[lab][k] - 1))
+                print(f"  {cfg} {g} T3: {len(rc['t3'])} fields, max |rel change| vs base {max(chg) if chg else float('nan'):.2e}")
+                st = rc["t3"].get("start", {}).get("direct", {})
+                for rho in sorted({s["rho"] for s in t3["steps"]}):
+                    vals = {o: rc["t3"].get(f"{rho}:{o}", {}).get("direct", {}).get("H_design") for o in ("Q1", "E", "R", "joint")}
+                    if st.get("H_design") and all(v is not None for v in vals.values()):
+                        rel = {o: v / st["H_design"] for o, v in vals.items()}
+                        print(f"    rho={rho}: H_design " + " ".join(f"{o}={r:.4f}" for o, r in rel.items()) +
+                              f" -> R {'wins' if rel['R'] < min(rel['Q1'], rel['E']) else 'does not win'}")
+                    else:
+                        print(f"    rho={rho}: H_design undefined on this grid (non-simple) " +
+                              " ".join(f"{o}={'def' if v is not None else 'n/a'}" for o, v in vals.items()))
+            t2 = load(f"t2_{cfg}.json")
+            if rc["t2"] and t2:
+                cands = [p for p in t2["pools"] if p["pool"] == 0][0]["cands"]
+                picks = {m: int(np.argmin([c["metrics"][m] for c in cands])) for m in ("R", "Q1", "E")}
+                for crit in ("T_design", "H_design", "H_wide", "H_excl"):
+                    ev = {int(i): v["direct"].get(crit) for i, v in rc["t2"].items()}
+                    if any(i not in ev for i in picks.values()):
+                        print(f"  {cfg} {g} T2 pool0: recheck incomplete")
+                        break
+                    if any(v is None for v in ev.values()):
+                        print(f"  {cfg} {g} T2 pool0 {crit}: undefined on this grid")
+                        continue
+                    best = min(ev.values())
+                    chg = max(abs(ev[i] / cands[i]["direct"][crit] - 1) for i in ev if cands[i]["direct"].get(crit))
+                    print(f"  {cfg} {g} T2 pool0 {crit}: regret " + " ".join(f"{m}={(ev[i] / best - 1) * 100:.2f}%" for m, i in picks.items()) +
+                          f" (best among {len(ev)} re-evaluated; max |rel change| {chg:.1e})")
+
+
 if __name__ == "__main__":
     survey = load(sys.argv[1] if len(sys.argv) > 1 else "survey.json")
     if survey:
@@ -215,7 +279,9 @@ if __name__ == "__main__":
     if t2s:
         regret_table(t2s)
         secondary_t2(t2s)
+        spearman_t2(t2s)
     t3s = [x for x in (load(f"t3_{c}.json") for c in FRESH) if x]
     if t3s:
         t3_table(t3s)
         secondary_t3(t3s)
+    rechecks()
