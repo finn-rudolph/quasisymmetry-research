@@ -1,0 +1,18 @@
+PASS test_gauss_tableau 0.00s
+PASS test_order_twelve 0.00s
+PASS test_helices_exact_motion 0.27s
+PASS test_helix_full_turn_drift_direction 0.03s
+PASS test_helix_pitch_never_closes 0.02s
+PASS test_circle 0.02s
+PASS test_planar_control_half_turn 0.03s
+PASS test_half_turn_detection 0.00s
+PASS test_x31_one_period_and_circuit 0.16s
+PASS test_input_precision_separates_mismatch 0.08s
+PASS test_phi_convention 0.07s
+PASS test_sampled_input 0.26s
+PASS test_refinement_tables 0.05s
+PASS test_generic_closed_curve_no_symmetry 4.25s
+PASS test_z3_curve_without_reflection_symmetry 2.49s
+PASS test_screw_residuals 0.02s
+PASS test_non_frenet_input_flagged 0.01s
+ALL PASSED

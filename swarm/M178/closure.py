@@ -18,20 +18,26 @@ Conventions
 Integrator. The rigid motion G = [[R, X], [0, 1]] obeys the linear ODE G' = G Xi, Xi = g [[Omega, e1], [0, 0]].
 Each of N steps is solved from the identity by s-stage Gauss-Legendre collocation (order 2s; the stage equations are
 linear and solved exactly; R R^T = I is a quadratic invariant and is preserved up to rounding). The N step motions
-are composed by pairwise tree reduction (rounding grows like log N per level, not N). The number of steps is doubled
+are composed by pairwise tree reduction (measured on helices, runs/projection_probe.txt: true errors ~ u sqrt(N),
+orthogonality defect of the product ~ N u; projecting steps onto SO(3) does not help). The number of steps is doubled
 until two successive results agree; the table of levels is returned. An independent adaptive DOP853 integration of
 the 12-dimensional Frenet system is the cross-check. `closure_mp` repeats the Gauss integration in mpmath at any
 precision (inputs must then accept mpf arguments).
 
 Errors (each return separately, both dimensionless):
   position  |dX|/L,       frame  theta = rotation angle of M (radians; ||M - I||_F = 2 sqrt 2 sin(theta/2)).
-  err_int   difference of the two finest levels, at least a rounding floor 8 u sqrt(N);
+  err_int   difference of the two finest levels (an overestimate of the finer level's error: order 2s), at least
+            the rounding floor 8 u sqrt(N) and the orthogonality defect ||M M^T - I||_F;
   err_cross difference from DOP853 (rtol 1e-13);
   err_input rigorous bound for pointwise input errors |dk|,|dtau| <= rel |.| + abs, |dg| <= rel g:
             frame  <= 2 rel Theta + sqrt2 abs L,   position/L <= rel + that,   Theta = int sqrt(k^2+tau^2) ds
             (bi-invariance of the angle metric on SO(3): d(R1, R2)(L) <= int |omega1 - omega2| ds; |dT| <= d).
+            Set input_rel_err to the data's true pointwise accuracy (default 2e-15: a few ulps). The circuit length
+            is an input too: an error dT adds up to g|omega| dT (frame) and g dT (position) at the end point.
   budget = err_int + err_cross + err_input. Verdict per return: 'returns' if value <= 10 budget, 'MISMATCH' if
-  value >= 100 budget, else 'undecided' (refine the input or use closure_mp).
+  value >= 100 budget, else 'undecided' (refine the input or use closure_mp). In float64 the budget is conservative
+  (X31, 3 periods: budget ~1.5e-13, while the float64 values differ from closure_mp's 40-digit ones by ~2e-15): a near
+  miss below ~1e-12 needs closure_mp to be resolved.
 
 Usage
 -----
@@ -209,6 +215,21 @@ def circuit_motion(k, tau, T, speed=1.0, t0=0.0, N=256, stages=6):
     return M, dX, Theta, L
 
 
+def sample_curve(k, tau, T, speed=1.0, t0=0.0, n=512, sub=4, stages=6):
+    """Positions X and frames R = [T N B] at t0 + j T/n, j = 0..n (sequential composition of n*sub Gauss steps), in the
+    module's coordinates. For embedding checks and plots; closure itself is decided by closure()."""
+    P, q, _, _ = step_motions(k, tau, speed, t0, T, n * sub, stages)
+    R, X = np.eye(3), np.zeros(3)
+    Rs, Xs = [R], [X]
+    for j in range(n * sub):
+        X = X + R @ q[j]
+        R = R @ P[j]
+        if (j + 1) % sub == 0:
+            Rs.append(R)
+            Xs.append(X)
+    return np.array(Xs), np.array(Rs)
+
+
 def circuit_motion_dop853(k, tau, T, speed=1.0, t0=0.0, rtol=1e-13, atol=1e-15):
     """Independent check: adaptive DOP853 on X' = g R e1, R' = g R Omega (scalar evaluations)."""
     from scipy.integrate import solve_ivp
@@ -254,6 +275,8 @@ class ClosureReport:
     screw: dict
     levels: list = field(default_factory=list)   # refinement table: (N, |dX|/L, theta, diff_pos, diff_rot)
     orthogonality: float = 0.0       # ||M M^T - I||_F
+    kmin: float = float('nan')       # min of k and of the speed on 4096 sample points: the Frenet frame needs k > 0
+    gmin: float = float('nan')
     method: str = ''
 
     def pitch_error(self):
@@ -296,7 +319,9 @@ class ClosureReport:
             f'screw:    pitch = {self.screw["pitch"]:.6e} +- {self.pitch_error():.1e}, perpendicular '
             f'{self.screw["perp"]:.6e}; '
             f'repetitions to close (if T-periodic): {self.repetitions_to_close()}',
-            f'closed: {v["closed"]}   (orthogonality defect {self.orthogonality:.1e})',
+            f'closed: {v["closed"]}   (orthogonality defect {self.orthogonality:.1e}; min k {self.kmin:.3g}, '
+            f'min speed {self.gmin:.3g})' + ('   WARNING: k <= 0 or speed <= 0 somewhere: not Frenet data'
+                                              if not (self.kmin > 0 and self.gmin > 0) else ''),
             'refinement (N, |dX|/L, theta, change pos, change theta):',
         ]
         for row in self.levels:
@@ -348,11 +373,28 @@ def closure(k, tau, T, speed=1.0, *, t0=0.0, stages=6, N0=None, tol=1e-14, Nmax=
     theta, axis = rotation_angle_axis(M)
     vp, vf = _verdict(pos, err['position']['budget']), _verdict(theta, err['frame']['budget'])
     verdict = dict(position=vp, frame=vf, closed=(vp == 'returns' and vf == 'returns'))
-    return ClosureReport(T=T, L=L, Theta=Theta, M=M, dX=dX, theta=theta, axis=axis, pos=pos, err=err,
+    ts = t0 + T * (np.arange(4096) + 0.5) / 4096
+    kmin, gmin = float(np.min(_eval(k, ts))), float(np.min(_eval(speed, ts)))
+    return ClosureReport(T=T, L=L, Theta=Theta, M=M, dX=dX, theta=theta, axis=axis, pos=pos, err=err, kmin=kmin,
+                         gmin=gmin,
                          verdict=verdict, screw=screw(M, dX), levels=levels,
                          orthogonality=orth,
                          method=f'Gauss-Legendre s={stages} (order {2 * stages}), tree composition'
                                 + (', DOP853 cross-check' if crosscheck else ''))
+
+
+def screw_residuals(k, tau, T, p, q, speed=1.0, *, t0=0.0, N=256, stages=6):
+    """Two smooth residuals for searches over T-periodic data aiming at a closed curve of q repetitions (q >= 2):
+    (pitch/L, theta - theta_pq), theta_pq = 2 pi p/q folded into [0, pi]. Both vanish iff g^q = id with g of order
+    exactly q/gcd(p,q) (for theta_pq != 0). Codimension 2 instead of the 6 conditions R(qT) = I, X(qT) = 0, which they
+    imply. For q = 1 use closure() (all six conditions). No refinement here: check a hit with closure()."""
+    if q < 2:
+        raise ValueError('q >= 2; for one period use closure()')
+    M, dX, _, L = circuit_motion(k, tau, T, speed, t0, N, stages)
+    sc = screw(M, dX)
+    tpq = 2 * math.pi * ((p / q) % 1.0)
+    tpq = min(tpq, 2 * math.pi - tpq)
+    return sc['pitch'] / L, sc['theta'] - tpq
 
 
 # ----------------------------------------------------------------------------------------------- mpmath backend

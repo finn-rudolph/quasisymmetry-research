@@ -1,0 +1,29 @@
+circuit: T = 4.44288293815837 (parameter), L = 4.44288293815837 (arclength), Theta = 6.28319, Gauss-Legendre s=6 (order 12), tree composition, DOP853 cross-check
+position: dX = [ 2.221441469079179e+00,  6.550315845288424e-15,  2.221441469079179e+00] (along T0, N0, B0)
+          |dX|/L = 7.071068e-01   err_int 4.3e-14  err_cross 3.9e-15  err_input 2.7e-14  -> MISMATCH
+frame:    theta = 0.000000000000001 rad = 0.000000000000000 pi, ||M-I||_F = 2.146863e-14
+          axis = None
+          err_int 4.3e-14  err_cross 3.3e-14  err_input 2.5e-14  -> returns
+screw:    pitch = 3.141593e+00 +- 3.3e-13, perpendicular 0.000000e+00; repetitions to close (if T-periodic): None
+closed: False   (orthogonality defect 4.3e-14; min k 1, min speed 1)
+refinement (N, |dX|/L, theta, change pos, change theta):
+        13  7.0710678118654791e-01  1.3292523673131205e-14  nan  nan
+        26  7.0710678118654746e-01  3.1761688753585628e-15  3.1e-15  1.0e-14
+        52  7.0710678118654624e-01  1.3520356126015739e-15  2.3e-15  1.8e-15 
+
+circuit: T = 9.42477796076938 (parameter), L = 9.42477796076938 (arclength), Theta = 9.42478, Gauss-Legendre s=6 (order 12), tree composition, DOP853 cross-check
+position: dX = [-7.549516567451064e-15,  7.771561172376096e-16,  0.000000000000000e+00] (along T0, N0, B0)
+          |dX|/L = 8.052616e-16   err_int 5.9e-14  err_cross 1.6e-15  err_input 4.0e-14  -> returns
+frame:    theta = 3.141592653589791 rad = 0.999999999999999 pi, ||M-I||_F = 2.828427e+00
+          axis = [-0. -0. -1.]
+          err_int 5.9e-14  err_cross 7.4e-14  err_input 3.8e-14  -> MISMATCH
+screw:    pitch = 0.000000e+00 +- 9.5e-13, perpendicular 7.589412e-15; repetitions to close (if T-periodic): 2
+closed: False   (orthogonality defect 5.9e-14; min k 0.643, min speed 0.444)
+refinement (N, |dX|/L, theta, change pos, change theta):
+        19  3.2210895043429599e-15  3.1415926535897727e+00  nan  nan
+        38  1.5593935180392835e-15  3.1415926535897882e+00  1.7e-15  1.5e-14
+        76  8.0526160602072527e-16  3.1415926535897909e+00  7.5e-16  2.5e-15 
+
+n = 1: |dX|/L = 6.743e-01, theta/pi = 0.666666666666668, verdict {'position': 'MISMATCH', 'frame': 'MISMATCH', 'closed': False}, repetitions to close 3
+n = 3: |dX|/L = 1.984e-15, theta/pi = 0.000000000000001, verdict {'position': 'returns', 'frame': 'returns', 'closed': True}, repetitions to close 1
+screw residuals (pitch/L, theta - 2pi/3) for p/q = 1/3: (-6.538097045150366e-16, 1.3322676295501878e-15)

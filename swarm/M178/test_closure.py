@@ -12,7 +12,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from closure import (circuit_motion, closure, gauss_legendre, phi_convention,  # noqa: E402
-                     rotation_angle_axis, trig_interp, _skew)
+                     rotation_angle_axis, sample_curve, screw_residuals, trig_interp, _skew)
 
 ROOT = Path(__file__).resolve().parents[2]
 X31 = json.loads((ROOT / 'swarm/X31/runs/closure_mp.json').read_text())
@@ -202,6 +202,99 @@ def test_refinement_tables():
     r1 = closure(k, tau, math.pi / nu, N0=16)
     vals = [row[1] for row in r1.levels]
     assert abs(vals[-1] - vals[-2]) < 1e-14 and vals[-1] > 0.6
+
+
+# ------------------------------------------------------------------------------------------------ no reflection symmetry
+def fourier_curve(planar_modes, height_modes):
+    """Closed curve X(phi) = (Re z, Im z, h), z = sum c_m e^{i m phi}, h = Re sum d_m e^{i m phi}; returns a function
+    giving X and its first three derivatives, and k, tau (signed Frenet torsion), g = |X'| and the Frenet frame."""
+    def derivs(phi):
+        phi = np.asarray(phi, dtype=float)
+        out = []
+        for j in range(4):
+            z = sum(c * (1j * m) ** j * np.exp(1j * m * phi) for m, c in planar_modes.items())
+            h = sum(d * (1j * m) ** j * np.exp(1j * m * phi) for m, d in height_modes.items())
+            out.append(np.stack([z.real, z.imag, np.real(h)], axis=-1))
+        return out
+
+    def data(phi):
+        X, X1, X2, X3 = derivs(phi)
+        cr = np.cross(X1, X2)
+        g = np.linalg.norm(X1, axis=-1)
+        k = np.linalg.norm(cr, axis=-1) / g ** 3
+        tau = np.einsum('...i,...i', cr, X3) / np.einsum('...i,...i', cr, cr)
+        T = X1 / g[..., None]
+        B = cr / np.linalg.norm(cr, axis=-1)[..., None]
+        R = np.stack([T, np.cross(B, T), B], axis=-1)          # columns T, N, B
+        return X, R, k, tau, g
+    return data
+
+
+def _curve_case(curve, phi1):
+    k = lambda p: curve(p)[2]
+    tau = lambda p: curve(p)[3]
+    g = lambda p: curve(p)[4]
+    return closure(k, tau, phi1, speed=g)
+
+
+def test_generic_closed_curve_no_symmetry():
+    """Generic phases, no reflection or rotation symmetry: closes over 2 pi; on partial circuits the displacement and
+    rotation equal the true ones, R0^T (X(phi1) - X(0)) and R0^T R(phi1) (checks the torsion sign and frame order)."""
+    curve = fourier_curve({1: 1.0, -2: 0.12 + 0.05j, 2: 0.04 - 0.03j, 4: 0.01 - 0.015j},
+                          {1: 0.1 + 0.2j, 3: 0.2 + 0.15j, 5: 0.03j})
+    ph = np.linspace(0, 2 * np.pi, 4001)
+    _, _, kk, tt, _ = curve(ph)
+    # stress case: k dips to 0.017 and tau spikes to -103 there; torsion changes sign
+    assert 0.01 < kk.min() < 0.02 and tt.min() < -100 and tt.max() > 3
+    assert _curve_case(curve, 2 * np.pi).verdict['closed']
+    X0, R0 = curve(0.0)[0], curve(0.0)[1]
+    ph = np.linspace(0, 2 * np.pi, 65)                          # sampled curve = true curve in the initial frame
+    Xs, Rs = sample_curve(lambda p: curve(p)[2], lambda p: curve(p)[3], 2 * np.pi, lambda p: curve(p)[4], n=64, sub=64)
+    Xt, Rt = curve(ph)[0], curve(ph)[1]
+    assert np.max(np.abs(Xs - (Xt - X0) @ R0)) < 1e-12 and np.max(np.abs(Rs - np.einsum('ji,njk->nik', R0, Rt))) < 1e-12
+    for phi1 in (0.7, 2.0, 4.5):
+        r = _curve_case(curve, phi1)
+        X1, R1 = curve(phi1)[0], curve(phi1)[1]
+        assert np.linalg.norm(r.dX - R0.T @ (X1 - X0)) < 1e-13 * r.L
+        assert rotation_angle_axis((R0.T @ R1).T @ r.M)[0] < 1e-13
+        assert r.verdict['position'] == 'MISMATCH'
+
+
+def test_z3_curve_without_reflection_symmetry():
+    """Z_3-symmetric closed curve (planar modes m = 1 mod 3, heights m = 0 mod 3) with generic phases: the data have
+    period 2 pi/3; one period is a screw of angle 2 pi/3 and zero pitch, three repetitions close."""
+    curve = fourier_curve({1: 1.0, -2: 0.12 + 0.05j, 4: 0.01 - 0.015j}, {3: 0.2 + 0.15j, 6: 0.03j})
+    r1 = _curve_case(curve, 2 * np.pi / 3)
+    assert r1.verdict['frame'] == 'MISMATCH' and abs(r1.theta - 2 * np.pi / 3) < 1e-13
+    assert abs(r1.screw['pitch']) < 10 * r1.pitch_error() and r1.repetitions_to_close() == 3
+    # the screw axis is the curve's symmetry axis (the z axis), seen from the initial Frenet frame
+    X0, R0 = curve(0.0)[0], curve(0.0)[1]
+    a, p, qz = r1.axis, r1.screw['point'], R0.T @ (-X0)
+    assert np.linalg.norm(np.cross(a, R0.T @ np.array([0.0, 0, 1]))) < 1e-12
+    d = qz - p
+    assert np.linalg.norm(d - (d @ a) * a) < 1e-12
+    assert _curve_case(curve, 2 * np.pi).verdict['closed']
+
+
+def test_screw_residuals():
+    """Two conditions on one period: zero on the three X31 axes (p/q = 1/3) and on the Z_3 curve; of the size of
+    the perturbation when A is shifted by 1e-6."""
+    for ex in X31:
+        k, tau, nu = x31_data(ex)
+        assert max(map(abs, screw_residuals(k, tau, math.pi / nu, 1, 3))) < 1e-13
+        k, tau, nu = x31_data(ex, rel_shift_A=1e-6)
+        res = screw_residuals(k, tau, math.pi / nu, 1, 3)
+        assert 1e-9 < max(map(abs, res)) < 1e-4, res
+    curve = fourier_curve({1: 1.0, -2: 0.12 + 0.05j, 4: 0.01 - 0.015j}, {3: 0.2 + 0.15j, 6: 0.03j})
+    res = screw_residuals(lambda p: curve(p)[2], lambda p: curve(p)[3], 2 * np.pi / 3, 1, 3,
+                          speed=lambda p: curve(p)[4], N=1024)
+    assert max(map(abs, res)) < 1e-12
+
+
+def test_non_frenet_input_flagged():
+    """k changing sign is not Frenet data (the frame would be a signed-curvature frame): the report says so."""
+    r = closure(lambda s: np.cos(s), 0.3, 2 * np.pi)
+    assert r.kmin < 0 and 'WARNING' in r.summary()
 
 
 if __name__ == '__main__':

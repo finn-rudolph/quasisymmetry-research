@@ -26,7 +26,7 @@ refinement (N, |dX|/L, theta, change pos, change theta):
        142  4.3814876985097626e-15  3.5279638028225443e-15  2.0e-12  1.2e-11
        284  2.3669290856767836e-15  2.2166813513132961e-15  2.0e-15  1.9e-15
    Bishop (X31 integrator) vs Frenet: |dX diff|/L = 2.4e-15, frame diff angle = 2.2e-15
-   mpmath 40 digits, 3 periods: {'dps': '40', 'N': '144', 'stages': '12', 'L': '11.4682', 'pos': '1.96467e-17', 'theta': '4.34513e-16', 'change_pos': '9.13467e-24', 'change_theta': '6.44562e-23', 'orthogonality': '8.38368e-36', 'seconds': 66.03455972671509}
+   mpmath 40 digits, 3 periods: {'dps': '40', 'N': '144', 'stages': '12', 'L': '11.4682', 'pos': '4.00932e-32', 'theta': '1.83615e-31', 'change_pos': '9.13467e-24', 'change_theta': '6.44562e-23', 'orthogonality': '8.384e-36', 'seconds': 43.51576256752014}
 rho=0.2 periods=1:
 circuit: T = 3.88436444318889 (parameter), L = 3.88436444318889 (arclength), Theta = 6.58755, Gauss-Legendre s=6 (order 12), tree composition, DOP853 cross-check
 position: dX = [-5.170497727304529e-02,  2.268451791730393e+00, -1.308670230600566e+00] (along T0, N0, B0)
@@ -55,7 +55,7 @@ refinement (N, |dX|/L, theta, change pos, change theta):
        134  4.1975837173514965e-15  3.0086618868895758e-15  3.0e-12  2.1e-11
        268  2.0431719052623531e-15  1.2039856782809787e-15  2.2e-15  4.0e-15
    Bishop (X31 integrator) vs Frenet: |dX diff|/L = 2.0e-15, frame diff angle = 1.2e-15
-   mpmath 40 digits, 3 periods: {'dps': '40', 'N': '144', 'stages': '12', 'L': '11.6531', 'pos': '4.17046e-17', 'theta': '9.33574e-16', 'change_pos': '9.04497e-24', 'change_theta': '6.92186e-23', 'orthogonality': '7.98992e-36', 'seconds': 43.70292592048645}
+   mpmath 40 digits, 3 periods: {'dps': '40', 'N': '144', 'stages': '12', 'L': '11.6531', 'pos': '2.41277e-32', 'theta': '1.76733e-31', 'change_pos': '9.04497e-24', 'change_theta': '6.92186e-23', 'orthogonality': '7.99016e-36', 'seconds': 43.757521629333496}
 rho=0.4 periods=1:
 circuit: T = 3.86967010415574 (parameter), L = 3.86967010415574 (arclength), Theta = 6.32868, Gauss-Legendre s=6 (order 12), tree composition, DOP853 cross-check
 position: dX = [-3.511288400274593e-01,  2.124086753200056e+00, -1.174999311804461e+00] (along T0, N0, B0)
@@ -84,3 +84,5 @@ refinement (N, |dX|/L, theta, change pos, change theta):
        126  3.8494892942722603e-15  7.5683944254816160e-15  8.8e-12  7.2e-11
        252  1.8010117475562092e-15  6.3461677541197209e-16  2.2e-15  7.2e-15
    Bishop (X31 integrator) vs Frenet: |dX diff|/L = 1.8e-15, frame diff angle = 6.3e-16
+   mpmath 40 digits, 3 periods: {'dps': '40', 'N': '144', 'stages': '12', 'L': '11.609', 'pos': '3.29725e-32', 'theta': '2.68148e-31', 'change_pos': '5.22861e-24', 'change_theta': '4.28647e-23', 'orthogonality': '7.35556e-36', 'seconds': 43.60096025466919}
+DONE
