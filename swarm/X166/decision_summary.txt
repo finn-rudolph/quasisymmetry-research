@@ -1,0 +1,123 @@
+Fields on the common grid alpha=j/16. Ratios use the minimum for each goal separately.
+
+ A ['B2', 'W15'] psi=0.000591986148644
+best j [ 6 11 10  6] reference values [4.26771894e-07 2.49700398e-07 3.25100046e-08 4.21324273e-07]
+runner up relative excess [0.00553535 0.0077975  0.00882538 0.00177137]
+iota0 range 0.4198423214171374 0.4198434536438529
+iota1 range 0.4194237456678865 0.4194265641611286
+peak positions [1.0]
+score name           j     peak     rms   b_rms  heldout_peak
+axis_middle_edge     6   1.000000 1.268199 1.324590 1.000000
+equal_rms            9   1.096880 1.051175 1.030791 1.085553
+edge                 6   1.000000 1.268199 1.324590 1.000000
+gauss_max            8   1.038768 1.107356 1.098812 1.031138
+gauss_rms           11   1.271718 1.000000 1.008825 1.254036
+gauss_fit            6   1.000000 1.268199 1.324590 1.000000
+radau_max            6   1.000000 1.268199 1.324590 1.000000
+radau_rms           11   1.271718 1.000000 1.008825 1.254036
+radau_fit            6   1.000000 1.268199 1.324590 1.000000
+B_gauss_rms         10   1.175911 1.014727 1.000000 1.161217
+B_small_box         10   1.175911 1.014727 1.000000 1.161217
+changed choices after refinement []
+max E rel change 3.043167648986156e-07
+max rel change peak 1.6280483183805927e-08
+max rel change rms 9.714652748904484e-09
+max rel change b_rms 7.134296431399179e-08
+max rel change withheld_peak 1.7295639365144666e-08
+max score rel change 1.5037937517448086e-07
+max fine checks Jerr=4.259e-09 parity=2.387e-12 residual=1.193e-13 weightErr=3.442e-15 tail=1.587e-09 specErr=1.358e-05 flux_error=7.45e-11
+
+ B ['W15', 'W075'] psi=0.000152776580982
+best j [ 9 15 16  9] reference values [4.30297553e-08 2.10876712e-08 3.40777107e-09 4.23917483e-08]
+runner up relative excess [0.0038492  0.01722318 0.18665944 0.00615311]
+iota0 range 0.4198366540984645 0.4198423214171374
+iota1 range 0.4197271324228481 0.4197335178633412
+peak positions [1.0]
+score name           j     peak     rms   b_rms  heldout_peak
+axis_middle_edge     9   1.000000 1.420447 2.281171 1.000000
+equal_rms           14   1.142413 1.026472 1.445565 1.131344
+edge                 9   1.000000 1.420447 2.281171 1.000000
+gauss_max           12   1.057529 1.158413 1.921472 1.050459
+gauss_rms           15   1.197052 1.000000 1.186659 1.184379
+gauss_fit            9   1.000000 1.420447 2.281171 1.000000
+radau_max            9   1.000000 1.420447 2.281171 1.000000
+radau_rms           15   1.197052 1.000000 1.186659 1.184379
+radau_fit            9   1.000000 1.420447 2.281171 1.000000
+B_gauss_rms         16   1.259741 1.017223 1.000000 1.245796
+B_small_box         16   1.259741 1.017223 1.000000 1.245796
+changed choices after refinement []
+max E rel change 8.661269801035765e-06
+max rel change peak 2.0485199869746396e-07
+max rel change rms 1.4375956625123365e-07
+max rel change b_rms 1.1304632450137575e-06
+max rel change withheld_peak 2.1316877085730823e-07
+max score rel change 1.0291831384900973e-06
+max fine checks Jerr=8.355e-09 parity=2.435e-12 residual=9.96e-14 weightErr=3.553e-15 tail=2.302e-07 specErr=0.000113 flux_error=1.126e-11
+
+ C ['W075', 'W0375'] psi=3.88224419757e-05
+best j [ 9 15 16 10] reference values [3.97350726e-09 2.51207535e-09 2.36689637e-10 3.92987652e-09]
+runner up relative excess [0.00040462 0.00121356 0.05912924 0.00134573]
+iota0 range 0.41983572108495987 0.4198366540984645
+iota1 range 0.41980780206398305 0.41980878839455366
+peak positions [1.0]
+score name           j     peak     rms   b_rms  heldout_peak
+axis_middle_edge     9   1.000000 1.198391 1.803957 1.001346
+equal_rms           13   1.068133 1.017276 1.317861 1.062766
+edge                 9   1.000000 1.198391 1.803957 1.001346
+gauss_max           11   1.012359 1.087789 1.592835 1.010214
+gauss_rms           15   1.160124 1.000000 1.059129 1.152104
+gauss_fit            9   1.000000 1.198391 1.803957 1.001346
+radau_max            9   1.000000 1.198391 1.803957 1.001346
+radau_rms           15   1.160124 1.000000 1.059129 1.152104
+radau_fit            9   1.000000 1.198391 1.803957 1.001346
+B_gauss_rms         16   1.217237 1.014698 1.000000 1.208139
+B_small_box         16   1.217237 1.014698 1.000000 1.208139
+changed choices after refinement []
+max E rel change 2.5002067947754725e-05
+max rel change peak 1.3912394403181594e-06
+max rel change rms 6.114139415869246e-07
+max rel change b_rms 4.63192945954205e-06
+max rel change withheld_peak 1.0754106304355915e-06
+max score rel change 1.1588011431085121e-05
+max fine checks Jerr=1.693e-08 parity=2.557e-12 residual=1.163e-13 weightErr=3.109e-15 tail=6.448e-06 specErr=0.0003933 flux_error=6.427e-12
+
+ D ['H1', 'QW'] psi=0.000277257212931
+best j [11 13 12 11] reference values [4.04812559e-05 2.13298088e-05 2.24303609e-06 3.98267284e-05]
+runner up relative excess [0.00255164 0.02051675 0.00962077 0.00660538]
+iota0 range 1.2584972972770752 1.2585146914750487
+iota1 range 1.2582204414024527 1.2582815669203053
+peak positions [1.0]
+score name           j     peak     rms   b_rms  heldout_peak
+axis_middle_edge    11   1.000000 1.175040 1.084120 1.000000
+equal_rms           12   1.040785 1.054897 1.000000 1.037701
+edge                11   1.000000 1.175040 1.084120 1.000000
+gauss_max           12   1.040785 1.054897 1.000000 1.037701
+gauss_rms           13   1.119882 1.000000 1.009621 1.114916
+gauss_fit           11   1.000000 1.175040 1.084120 1.000000
+radau_max           11   1.000000 1.175040 1.084120 1.000000
+radau_rms           13   1.119882 1.000000 1.009621 1.114916
+radau_fit           11   1.000000 1.175040 1.084120 1.000000
+B_gauss_rms         12   1.040785 1.054897 1.000000 1.037701
+B_small_box         12   1.040785 1.054897 1.000000 1.037701
+changed choices after refinement []
+max E rel change 8.549359220566544e-09
+max rel change peak 1.7467327584341774e-10
+max rel change rms 2.3093549295083449e-10
+max rel change b_rms 5.309613859694196e-10
+max rel change withheld_peak 1.6494028365343638e-10
+max score rel change 6.510481043164873e-10
+max fine checks Jerr=4.261e-11 parity=1.567e-13 residual=2.503e-14 weightErr=9.104e-15 tail=2.875e-14 specErr=2.148e-07 flux_error=1.529e-11
+
+Choices on A B C D. Worst ratios per criterion.
+axis_middle_edge   [6, 9, 9, 11] 1.000000 1.420447 2.281171 1.001346
+equal_rms          [9, 14, 13, 12] 1.142413 1.054897 1.445565 1.131344
+edge               [6, 9, 9, 11] 1.000000 1.420447 2.281171 1.001346
+gauss_max          [8, 12, 11, 12] 1.057529 1.158413 1.921472 1.050459
+gauss_rms          [11, 15, 15, 13] 1.271718 1.000000 1.186659 1.254036
+gauss_fit          [6, 9, 9, 11] 1.000000 1.420447 2.281171 1.001346
+radau_max          [6, 9, 9, 11] 1.000000 1.420447 2.281171 1.001346
+radau_rms          [11, 15, 15, 13] 1.271718 1.000000 1.186659 1.254036
+radau_fit          [6, 9, 9, 11] 1.000000 1.420447 2.281171 1.001346
+B_gauss_rms        [10, 16, 16, 12] 1.259741 1.054897 1.000000 1.245796
+B_small_box        [10, 16, 16, 12] 1.259741 1.054897 1.000000 1.245796
+DONE 4 paired paths, 68 candidates, 19 radii including axis

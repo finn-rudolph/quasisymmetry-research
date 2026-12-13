@@ -1,4 +1,4 @@
-STATUS 10:44 | now: comparing radial sampling choices | since last: winding and current bounds, Gauss and Radau checks, 8-field pilot finds every sampled peak at an endpoint | next: design selection test
+STATUS 11:22 | now: testing a screen using only vacuum field lines | since last: CLAIM uniform fourth-order lower bound on three near-axis tori under field and elliptic-return bounds in tracing.md and strength.md | next: compare screens and write design recommendations
 
 # X166 · design review
 
@@ -31,3 +31,12 @@ Inbox unchanged. [diagnostics.md](diagnostics.md) derives the exact interpretati
 [Pilot](pilot.md), completed [paired runs](pilot.txt) and [winding controls](winding.txt), float64 numerical CLAIM. Eight related vacuum fields, two resolutions, true section flux. The disk fit at three indicated Gauss nodes improves six inner profiles over a scalar quadratic. The worst sample peak estimate is low by 6.47%. Every tested peak is at an endpoint, so direct endpoint checks win on simplicity here. High modes of a tiny residual can dominate its derivative norm. Two small preliminary files retained to document this truncation issue after a routine cleanup command was denied. All jobs finished. No cluster request.
 
 Next compare design decisions in a small fixed-flux set of exact source-field mixtures. The radial RMS, peak and integrated spectrum ask different questions. A useful conclusion may be that direct sampling suffices. Then write result.md with the designer's decision first, precise literature citations, status of R21/R22, rankings and remaining limits. Review in particular the validity of the order transfer and the zero-speed moment inputs.
+
+## 11:22
+
+Inbox unchanged. [Practice](practice.md) gathers published definitions and results, with primary sources. [Decision trial](decision.md) and [plot](selection.png) from two finished resolutions, float64 CLAIM. Over 68 related fixed-flux vacuum designs, minimizing a radial mean vs a peak changes the choice on all four paths. Direct edge scores recover all four sampled peak optima. A finite-jet fit recovered those choices here, with no benefit over the simpler check.
+
+**Main new CLAIM** in [tracing](tracing.md). The vacuum potential flow and the first variations of reciprocal strength give a two-parameter least-squares residual, bounded by the unsplit two-term error on a true torus. Five observations through two turns suffice to transfer R22 P5 to a uniform fourth-order asymptotic lower bound on three distinct fixed-flux fractions. Hypotheses include a bounded field bounded away from zero on an axis tube of controlled size, axis length bounds, and a linear return trace in a compact subset of the elliptic interval excluding the third root resonance. Neither uniform disk estimates nor a foliation between the tori are needed. [Strength](strength.md) adapts the proof to strength itself and individual Fourier amplitudes with extra shape control. Limits include no evaluated constant, no claim of sharpness, and no inference of a confinement threshold. Review these arguments before relying on them.
+
+[Trajectory controls](lsfit.md) and two finished resolutions, float64 CLAIM. Good retention on 24 tori for matched targets, severe loss for the wrong target, as expected from target blindness. Direct flow checked on four examples. Next test ranking on the design paths and a field-only surrogate with linear-axis launch points and no fit of the candidate tori. Finish result.md and recheck scope of all theoretical links. No active jobs or cluster requests.
+

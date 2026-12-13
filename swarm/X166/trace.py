@@ -217,7 +217,7 @@ class Field:
         weight[[0,-1]] *= 0.5
         return np.sqrt(np.average(dlog**2, weights=weight))
 
-    def analyze(self, p, psi, winding=False):
+    def analyze(self, p, psi, winding=False, projections=False):
         """Re-evaluate midpoint parity, the section area and the target derivative."""
         th, _, r, z, rt, zt = self.dense
         iota = p[-1]
@@ -293,9 +293,24 @@ class Field:
             values.update(H1=np.sqrt(2.)*np.linalg.norm(f)/scale,
                           winding=self.nfp*np.sum(increments)/(2*np.pi),
                           min_loop=plot_guard/scale, loop_arg_step=np.max(abs(increments)),
-                          second_target=other, 
+                          second_target=other,
                           second_E=np.sqrt(np.sum(weight*((along+(other-iota)*
                                      (dbth-along*dphith))/b2/scale)**2)))
+        if projections:
+            # True Boozer derivatives include the change of the starting label
+            # theta_0=theta-iota*phi_B when varying psi at fixed angles.
+            psR = a * (r@dp)[:,None] + b * (z@dp)[:,None]
+            psZ = c * (r@dp)[:,None] + d * (z@dp)[:,None]
+            dtheta = -(dbth-along*dphith)/b2/scale
+            dpsi = -(psR*dbR+psZ*dbZ-along*(psR*x+psZ*w)/self.G)/b2/scale
+            dpsi -= dp[-1]*phiB*dtheta
+            def spectrum(field, odd):
+                raw = (fp*(weight*field).ravel()) @ ft
+                pos = -1j*raw.imag if odd else raw.real.astype(complex)
+                return np.concatenate([np.conj(pos[:0:-1, ::-1]), pos])
+            values["projection"] = dict(U=spectrum(U,True), dt=spectrum(dtheta,True),
+                                        dp=spectrum(dpsi,False), shear=dp[-1],
+                                        Yv=spectrum(-along/b2/scale,True), scale=scale)
         if not np.all(np.isfinite(sines)) or E<=0:
             raise ValueError("Nonfinite spectrum or unresolved target")
         return values

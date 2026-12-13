@@ -1,0 +1,49 @@
+QA0 base x=0.12 E=0.00023332 five/E=0.974877 dense/E=0.999623 wrong=0.038 shift error/E=1.8e-15 
+QA0 base x=0.5 E=0.00022094 five/E=0.953466 dense/E=0.999520 wrong=0.00846 shift error/E=5.5e-15 
+QA0 base x=1 E=0.00017868 five/E=0.889109 dense/E=0.999100 wrong=0.00319 shift error/E=1.4e-14 direct max/E=1.29e-06
+QA0 fine x=0.12 E=0.00023332 five/E=0.974877 dense/E=0.999626 wrong=0.038 shift error/E=1.6e-15 
+QA0 fine x=0.5 E=0.00022094 five/E=0.953466 dense/E=0.999524 wrong=0.00846 shift error/E=7e-15 
+QA0 fine x=1 E=0.00017868 five/E=0.889109 dense/E=0.999104 wrong=0.00319 shift error/E=1.5e-14 direct max/E=1.28e-06
+B2 base x=0.12 E=5.2373e-07 five/E=0.932043 dense/E=0.999820 wrong=8.36e-05 shift error/E=7.3e-13 
+B2 base x=0.5 E=4.3854e-07 five/E=0.715401 dense/E=0.999251 wrong=1.29e-05 shift error/E=3.3e-12 
+B2 base x=1 E=1.289e-06 five/E=0.740785 dense/E=0.999551 wrong=1.96e-05 shift error/E=2.1e-12 direct max/E=2.34e-05
+B2 fine x=0.12 E=5.2373e-07 five/E=0.932043 dense/E=0.999831 wrong=8.36e-05 shift error/E=5.6e-13 
+B2 fine x=0.5 E=4.3854e-07 five/E=0.715401 dense/E=0.999314 wrong=1.29e-05 shift error/E=2.7e-12 
+B2 fine x=1 E=1.289e-06 five/E=0.740785 dense/E=0.999603 wrong=1.96e-05 shift error/E=1.9e-12 direct max/E=2.33e-05
+W15 base x=0.12 E=4.599e-08 five/E=0.941352 dense/E=0.999286 wrong=1.45e-05 shift error/E=3e-12 
+W15 base x=0.5 E=4.8274e-08 five/E=0.757285 dense/E=0.998406 wrong=2.94e-06 shift error/E=1.6e-11 
+W15 base x=1 E=1.254e-07 five/E=0.791780 dense/E=0.999127 wrong=3.99e-06 shift error/E=1.1e-11 
+W15 fine x=0.12 E=4.599e-08 five/E=0.941352 dense/E=0.999879 wrong=1.45e-05 shift error/E=3.3e-12 
+W15 fine x=0.5 E=4.8274e-08 five/E=0.757285 dense/E=0.999709 wrong=2.94e-06 shift error/E=1.6e-11 
+W15 fine x=1 E=1.254e-07 five/E=0.791780 dense/E=0.999772 wrong=3.99e-06 shift error/E=1.1e-11 
+W075 base x=0.12 E=4.6299e-09 five/E=0.952462 dense/E=0.999765 wrong=2.92e-06 shift error/E=2.3e-11 
+W075 base x=0.5 E=4.7874e-09 five/E=0.833954 dense/E=0.999383 wrong=6.34e-07 shift error/E=7.3e-11 
+W075 base x=1 E=9.4867e-09 five/E=0.793492 dense/E=0.999437 wrong=5.98e-07 shift error/E=8.1e-11 
+W075 fine x=0.12 E=4.6299e-09 five/E=0.952462 dense/E=0.999883 wrong=2.92e-06 shift error/E=2.1e-11 
+W075 fine x=0.5 E=4.7874e-09 five/E=0.833954 dense/E=0.999858 wrong=6.34e-07 shift error/E=7.4e-11 
+W075 fine x=1 E=9.4867e-09 five/E=0.793492 dense/E=0.999797 wrong=5.98e-07 shift error/E=6.3e-11 
+W0375 base x=0.12 E=1.2968e-09 five/E=0.958345 dense/E=0.999867 wrong=1.64e-06 shift error/E=3.5e-11 
+W0375 base x=0.5 E=1.454e-09 five/E=0.885238 dense/E=0.998745 wrong=4.07e-07 shift error/E=1.2e-10 
+W0375 base x=1 E=2.0223e-09 five/E=0.777076 dense/E=0.997550 wrong=2.48e-07 shift error/E=1.7e-10 
+W0375 fine x=0.12 E=1.2968e-09 five/E=0.958345 dense/E=0.999988 wrong=1.64e-06 shift error/E=3.7e-11 
+W0375 fine x=0.5 E=1.454e-09 five/E=0.885238 dense/E=0.999986 wrong=4.07e-07 shift error/E=1.3e-10 
+W0375 fine x=1 E=2.0224e-09 five/E=0.777075 dense/E=0.999971 wrong=2.48e-07 shift error/E=2e-10 
+QH0 base x=0.12 E=0.0018311 five/E=0.857794 dense/E=0.994961 wrong=0.215 shift error/E=7.8e-16 
+QH0 base x=0.5 E=0.0018163 five/E=0.855880 dense/E=0.994852 wrong=0.0527 shift error/E=3.2e-15 
+QH0 base x=1 E=0.0017759 five/E=0.849613 dense/E=0.992421 wrong=0.0256 shift error/E=7.5e-15 direct max/E=1.72e-11
+QH0 fine x=0.12 E=0.0018311 five/E=0.857794 dense/E=0.994977 wrong=0.215 shift error/E=8.3e-16 
+QH0 fine x=0.5 E=0.0018163 five/E=0.855880 dense/E=0.994868 wrong=0.0527 shift error/E=3.5e-15 
+QH0 fine x=1 E=0.0017759 five/E=0.849613 dense/E=0.992436 wrong=0.0256 shift error/E=6.5e-15 direct max/E=2.1e-11
+H1 base x=0.12 E=3.2665e-05 five/E=0.918978 dense/E=0.998332 wrong=0.00442 shift error/E=4.4e-14 
+H1 base x=0.5 E=4.4982e-05 five/E=0.886199 dense/E=0.998239 wrong=0.00141 shift error/E=1.1e-13 
+H1 base x=1 E=6.8737e-05 five/E=0.866219 dense/E=0.996682 wrong=0.00105 shift error/E=1.7e-13 
+H1 fine x=0.12 E=3.2665e-05 five/E=0.918978 dense/E=0.998846 wrong=0.00442 shift error/E=4.1e-14 
+H1 fine x=0.5 E=4.4982e-05 five/E=0.886199 dense/E=0.999218 wrong=0.00141 shift error/E=1.2e-13 
+H1 fine x=1 E=6.8737e-05 five/E=0.866219 dense/E=0.998317 wrong=0.00105 shift error/E=1.6e-13 
+QW base x=0.12 E=7.5468e-07 five/E=0.872012 dense/E=0.999422 wrong=9.68e-05 shift error/E=1.6e-12 
+QW base x=0.5 E=1.5137e-06 five/E=0.823501 dense/E=0.999268 wrong=4.4e-05 shift error/E=3.4e-12 
+QW base x=1 E=3.18e-06 five/E=0.745324 dense/E=0.996759 wrong=4.18e-05 shift error/E=3.9e-12 direct max/E=2.07e-08
+QW fine x=0.12 E=7.5468e-07 five/E=0.872012 dense/E=0.999755 wrong=9.68e-05 shift error/E=1.8e-12 
+QW fine x=0.5 E=1.5137e-06 five/E=0.823501 dense/E=0.999922 wrong=4.4e-05 shift error/E=3.5e-12 
+QW fine x=1 E=3.18e-06 five/E=0.745324 dense/E=0.999347 wrong=4.18e-05 shift error/E=3e-12 direct max/E=1.18e-08
+DONE 8 paired groups controls
