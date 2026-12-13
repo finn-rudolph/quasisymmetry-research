@@ -1,0 +1,17 @@
+initial Q 8/3*T0*T2 + 8/3*T1^2
+initial C -3/4*a*T1 - 1/2*d + 4*T0^2*T2 + 4*T0*T1^2
+initial M 1/2*a^2*L^2 - a*X*T2*h - 17*a*T0*T1*L^2 + b*T2 - 8*d*T0*L^2 + 124*T0^3*T2*L^2 + 188*T0^2*T1^2*L^2 + 4*T1*T3*L^2 + 4*T2^2*L^2
+DA and D^2 W pivots 8G/3 and -G. Q3 has W1^2 coefficient 4G/k^2.
+scaled 2 2 38
+scaled 3 2 217
+scaled 4 2 1325
+scaled 5 3 5565
+leading B -4*p^2 - 1/16*p*X^2*A5*a + 5/2*p*X*A5 - 1/32*p*X*a^2 - 1/4*p*X*d + 7*p*A + 5/4*p*a + 21/8*X^2*A5^2 - 1/8*X*A^2*a + 13/4*X*A*A5 - 3/16*X*A5*a - 8*A^2 + 17/8*A*a - 1/16*a^2 + d
+pivots F,V 8 8
+quartic 480*p^4 - 1680*p^3*A + 3548*p^2*A^2 - 3529*p*A^3 + 1688*A^4
+Z=1 zero a basis GroebnerBasis([1], p, A, d, domain='QQ', order='grevlex')
+Z=1 zero d basis GroebnerBasis([1], p, A, a, domain='QQ', order='grevlex')
+nonzero A, determinant degrees 10 11 gcd 6
+A=0, omit J^2 det 58060800
+A=0, omit D det 10886400
+Vertical exclusions checked.
