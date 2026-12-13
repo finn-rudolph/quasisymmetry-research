@@ -1,4 +1,4 @@
-Last updated 2026-12-13 07:47 by the orchestrator
+Last updated 2026-12-13 07:59 by the orchestrator
 
 # Round 22: lanes
 
@@ -58,6 +58,9 @@ first-pair case using curvature poles over a generic clock. This needs independe
 review and [X162's audit](../../swarm/X162/proof.md) of the entire implication.
 Keep the alternative direct projection in reserve during review.
 
+The user also asked on 13 Dec whether pressure nonconstancy is necessary. [X164](../../swarm/X164/BRIEF.md)
+checks the extension to constant pressure with nonzero curl, including rational plateaus.
+
 ### Alternatives if a gap remains
 
 - **X163 in reserve, never launched.** The [brief](../../swarm/X163/BRIEF.md)
@@ -87,7 +90,7 @@ Keep the alternative direct projection in reserve during review.
 
 ## Lanes
 
-Next free IDs: M180 (Claude) and X164 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M180 (Claude) and X165 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -108,3 +111,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X160 | S6 §7.3. First-degree transport in transcendence degree three | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-13 04:58, 5 h | ENDED 06:16, 36,774,437 tokens. ACCEPTED dimension three excluded at level five. First-degree transport forces dimension two at level six. [Astra xhigh referee](../../swarm/X160/REVIEW.md) 10,928,891 tokens. |
 | X161 | First-degree transport in dimension two with unbounded tilt | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-13 06:39, 5 h | ENDED 07:47, 36,014,765 tokens. [CLAIM](../../swarm/X161/result.md) curvature projection excludes every dimension-two first-pair germ. Astra xhigh referee running. |
 | X162 | Review lane. Does the case split prove the full angular implication in Question 1? | repository, Astra persistent, 12-15, 2 GB, cluster | 2026-12-13 06:48, 5 h | RUNNING. [Brief](../../swarm/X162/BRIEF.md) Audit every link from the original hypotheses to global symmetry and isolate outstanding inputs. |
+| X164 | Review lane. Is any pressure variation needed in the angular argument? | repository, Astra xhigh, 8-11, 2 GB, cluster | 2026-12-13 07:59, 2 h | RUNNING. [Brief](../../swarm/X164/BRIEF.md) Check all force-free fields with variable proportionality and closed lines. |

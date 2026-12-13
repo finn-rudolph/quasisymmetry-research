@@ -76,6 +76,8 @@ on 8e95003, the R21 close. R21's files are frozen.
   Short proof in proof.md. New axial double-zero criterion in criterion.md, pending review.
 - X163 brief ready on direct tilt poles over generic curvature after X159. Hold in reserve
   pending X161 and X162. No research launch. X158, X161 and X162 informed at 07:00.
+- X164 review lane in response to the user asking whether nonconstant pressure is
+  necessary. Astra xhigh, cores 8–11, 2 GB, 2 h, with automatic independent referee.
 - M178's referee found false positives for the automatic closure flags. Check the two
   errors independently and read `swarm/M178/REVIEW.md` before using the tool. M179,
   X151 and X152 have the warning. X31's certified roots are unaffected.
@@ -170,4 +172,4 @@ on 8e95003, the R21 close. R21's files are frozen.
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X164 (Astra), M180 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X165 (Astra), M180 (Claude), S7 (strategy agents), Q6 (checking agents).

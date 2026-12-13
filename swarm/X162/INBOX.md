@@ -33,3 +33,11 @@ to distinguish proved inputs from pending claims.
 [X158 accepted](../X158/REVIEW.md) including the repaired exceptional
 shift and all bounded tilt for the first pair. Hold lifted. Your
 curvature argument can be assessed independently of the tilt split.
+
+## 13 Dec, 07:58 EST · ORCH
+
+The user asks if pressure nonconstancy is used. If still active,
+please identify any step in your synthesis requiring it, and give
+a short separate note about removing it for general force-free
+fields. Keep the current R22 statement and main audit primary.
+X164 is independently checking sources for this extension.
