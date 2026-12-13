@@ -71,6 +71,8 @@ $$
 $$
 So both columns are combinations of $H,TH,\dots,T^iH$ along the meridian. Expanding the determinant along them, **$\mathcal D(D)$ is exactly a bilinear expression in the tangential jets of $H$ of order at most 7, whose coefficients are the $6\times6$ minors of the six-column block.** This explains the vanishing on isodynamic jets and the order $2j$ of Proposition A.
 
+*Consistency check of the quadratic scaling (exact rational arithmetic, [bilinear_check.py](bilinear_check.py), [bilinear_check.txt](bilinear_check.txt)).* On the reference J of poly_jets.py with $j=1$, where $H=O(\xi)$ (a regular profile, not an equilibrium), $\mathcal D(n)\equiv0$ at $\xi=0$, and for every $i=3,\dots,21$ the ratio $a_i(\xi)/a_i(\xi/2)$ at $\xi=1/80$ lies between $3.99$ and $4.16$ and approaches 4 along $\xi=1/20,1/40,1/80$. So every coefficient is $O(\xi^2)$, as the bilinear formula says, and $a_i/a_{21}$ stays bounded as $\xi\to0$. The bounds are large at this reference (up to $1.8\cdot10^{19}$ for $i=4$ at $\xi=1/160$), which only affects the constant $C_1$ of Lemma 8 below. This is one reference with one profile; it is a check of the formula, not of Lemma 8.
+
 **Lemma 6 (degree and top coefficient of $\mathcal D_6$; proved from X155's exact rows, checked exactly in [n6.py](n6.py)).** For every rotational reference, $\mathcal D_6$ has degree at most 16 in $D$, and
 $$
  a^{(6)}_{16}=J^2\,I'\,\det(\mathrm{fast})\;\mathsf K ,
@@ -111,9 +113,9 @@ $\delta>0$ is arbitrary. $\square$
 
 For $j<\infty$ this is weaker than Theorem 2 and says nothing new. Its use is at $j=\infty$.
 
-### The exact gap
+### A first closure: relative finite type
 
-By Proposition C a counterexample to (R) at $j=\infty$ must have $F_\epsilon\le C_N\mathfrak h_\epsilon^N$: the strength variation of the reference is enormous against the departure. Then the eight-variable polynomial is the natural tool, because it needs only a lower bound by a power of $\mathfrak h$. Precisely, continuation §4 closes the argument under the following condition on the rotational reference alone.
+By Proposition C a counterexample to (R) at $j=\infty$ must have $F_\epsilon\le C_N\mathfrak h_\epsilon^N$: the strength variation of the reference is enormous against the departure. Then the eight-variable polynomial is the natural tool, because it needs only a lower bound by a power of $\mathfrak h$. Continuation §4 closes the argument under the following condition on the rotational reference alone. Theorem D below needs less: one good point on each meridian instead of one near every point.
 
 > **(RFT), relative finite type.** There are integers $J,M$ and $n_0$ such that for all small $\epsilon$, every point $x$ of the meridian $\xi=\epsilon$ and every $|n|\ge n_0$, some tangential derivative $T^kp_n(x)$, $k\le J$, of $p_n=(in)^{-21}\mathcal D(in)$ has modulus at least $\mathfrak h_\epsilon^M$.
 
@@ -162,7 +164,7 @@ $$
 $$
  a_{21}=\pm\,a^{(6)}_{16}\;\det(M_f)^2J^2I'^5\;\mathfrak d,\qquad \mathfrak d=-\mathcal G^2\big(2\dot\Lambda-\Lambda^2+2\Lambda\nu+4\mu\mathcal G\big),
 $$
-with $\mathcal G,\Lambda,\nu,\mu$ as in proof.md §3. ([factor_check.py](factor_check.py) confirms $a_{21}=\det(M_f)^3\,\mathsf K\,\det{}_{\rm slow}$, $\det{}_{\rm slow}=\pm J^4I'^6\,\mathfrak d$ and (19) of determinant §4 in exact arithmetic on two references that are not isodynamic.) Expanded, $\mathfrak d=3\dot{\mathcal G}^2-2\mathcal G\ddot{\mathcal G}+4F_*\mu\,\dot{\mathcal G}\mathcal G-\hat q\,\mathcal G^2-4\mu\mathcal G^3$ with $\hat q$ bounded. In the proof of Lemma 5 this changes the equation to $4\ddot\Gamma-8F_*\mu\dot\Gamma-\hat q\Gamma\mp4\mu\mathfrak g\Gamma^{-1}=O(\eta\Gamma^5)$, and the same energy argument applies since $\Gamma\ge1$. So $\sup|\mathfrak d|\ge c_0\sup|\mathcal G|^2$ on the meridian, and $\sup|\mathcal G|\ge c\sup|F_*|\ge c'\mathfrak h_0$ because $F_*$ has a zero. Under (G) and $\beta\ne0$ the other factors are bounded below. All coefficients $a_i$ are bilinear in the jets $T^kH$, $k\le7$, with bounded coefficients, so $|a_i|\le C(\mathfrak h^{(7)})^2$ and
+with $\mathcal G,\Lambda,\nu,\mu$ as in proof.md §3. ([factor_check.py](factor_check.py) confirms $a_{21}=\det(M_f)^3\,\mathsf K\,\det{}_{\rm slow}$, $\det{}_{\rm slow}=\pm J^4I'^6\,\mathfrak d$ and (19) of determinant §4 in exact arithmetic on two references that are not isodynamic.) Expanded, $\mathfrak d=3\dot{\mathcal G}^2-2\mathcal G\ddot{\mathcal G}+4F_*\mu\,\dot{\mathcal G}\mathcal G-\hat q\,\mathcal G^2-4\mu\mathcal G^3$ with $\hat q$ bounded. In the proof of Lemma 5 this changes the equation to $4\ddot\Gamma-8F_*\mu\dot\Gamma-\hat q\Gamma\mp4\mu\mathfrak g\Gamma^{-1}=O(\eta\Gamma^5)$, and the same energy argument applies since $\Gamma\ge1$. So $\sup|\mathfrak d|\ge c_0\sup|\mathcal G|^2$ on the meridian, and $\sup|\mathcal G|\ge c\sup|F_*|\ge c'\mathfrak h_0$ because $F_*$ has a zero. Under (G) and $\beta\ne0$ the other factors are bounded below. All coefficients $a_i$ are bilinear in the jets $T^kH$, $k\le7$, with bounded coefficients (see above; the quadratic scaling is confirmed on one reference by [bilinear_check.py](bilinear_check.py)), so $|a_i|\le C(\mathfrak h^{(7)})^2$ and
 $$
  \big|(in)^{-21}\mathcal D(in)-a_{21}\big|\le C(\mathfrak h^{(7)})^2/|n|=C\,\mathsf R^2\,\mathfrak h_0^2/|n| .\qquad\square
 $$
