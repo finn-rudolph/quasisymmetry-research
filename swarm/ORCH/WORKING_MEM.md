@@ -59,10 +59,12 @@ on 8e95003, the R21 close. R21's files are frozen.
   means in graph text. Rank one is now the only unresolved degenerate case.
 - X157 running on rank-one axes, including flat residual minima. Cores 12–15, 2 GB, 5 h Astra Persistent.
 - X158 running on independent cubic argument and level-five classification.
-  Cores 4–7, 2 GB, 5 h Astra Persistent.
+  Cores 4–7, 2 GB, 5 h Astra Persistent. Also claims first-pair dimension three
+  independently, now testing exceptional bounded shift in dimension two.
 - X159 running on first quadratic activation, both denominators. Cores 8–11, 2 GB, 5 h Astra Persistent.
 - X160 running on first-degree activation, transcendence degree three. Cores 0–3,
-  3 GB, 5 h Astra Persistent. Next consider dimension two.
+  3 GB, 5 h Astra Persistent. CLAIM exclusion. Reserve the next slot for first-degree
+  activation at unbounded tilt in dimension two. X158–160 informed 05:59.
 - M178's referee found false positives for the automatic closure flags. Check the two
   errors independently and read `swarm/M178/REVIEW.md` before using the tool. M179,
   X151 and X152 have the warning. X31's certified roots are unaffected.

@@ -1,4 +1,4 @@
-Last updated 2026-12-13 04:58 by the orchestrator
+Last updated 2026-12-13 05:59 by the orchestrator
 
 # Round 22: lanes
 
@@ -59,9 +59,11 @@ its arclength derivative are algebraically independent at every point. Keep rank
   curvature equations along the circle action. [X77](../../knowledge/graph/6628b8e7.md) then gives a
   Killing field where $B\cdot K\ne0$. Check any identity against the
   [curved counterexamples](../../swarm/X77/REVIEW.md#L315).
-- **Linear transport in dimension two.** At denominator one handle the unbounded tilt
-  over generic curvature and the exceptional bounded shift in [X152's review](../../swarm/X152/REVIEW.md#open-questions-and-next-steps).
+- **Linear transport in dimension two.** At denominator one treat unbounded tilt
+  above clock infinity over generic curvature. Compare [X159's approach](../../swarm/X159/NOTES.md)
+  to the case without a first pair and [X152's restrictions](../../swarm/X152/REVIEW.md#open-questions-and-next-steps).
   Keep all simultaneous harmonics, with the same real constants.
+  For bounded tilt await [X158](../../swarm/X158/first_surface.md) on the exceptional shift.
 
 ### Conditional pressure work
 
