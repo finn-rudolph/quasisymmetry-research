@@ -1,4 +1,4 @@
-STATUS 04:43 | now: auditing proof and replaying checks | since last: CLAIM local P6 both cubic modes excluded without X152 theorems, unique active P5 point fails all spatial returns | next: second engine and early-activation targets
+STATUS 05:13 | now: final proof audit | since last: exact Q5 replay of the P5 point, CLAIM W+ excludes both dimension-three X152 W projections with simultaneous cubic and lifts H1 at P4 | next: verify scope and record first-activation targets
 
 ## Work plan and conventions
 
@@ -89,3 +89,34 @@ Superseded exploratory scripts and logs were removed. No runs or
 cluster requests pending. Next audit the proof, strengthen checks
 for the new P5 point and recommend a precise direction for the
 earlier transports.
+
+## 05:13 milestone
+
+Read [inbox](INBOX.md) with X152's [accepted review](../X152/REVIEW.md).
+Avoid counting the cubic P6 overlap twice. The separate new
+[Q5 replay](curl_check.txt) verified all 27 shape components at
+the two conic ratios and every raw Laurent row. The
+[direct P5 substitution](point_check.txt) verifies the 70 zeros
+and two units in a 56-dimensional quotient algebra.
+
+[W+](quadratic.md) now covers **both** components suggested by
+the X152 referee for the regular signed chart at $P_*$ in dimension
+three, with both cubic harmonics allowed. It is additional work
+and not required by T. The common clock gives $Y S^2=0$ on the
+section from a polynomial identity, so only the $Y=0$ slot tests
+are new. The [short bases](both_core.txt) suffice. The
+[optional sector](both.txt) without the identity finished inside
+the 15-minute cap and also gives $U_4^2,S_5^2$ in its ideal.
+The [normal test](vertical.txt) uses a determinant norm and
+derivative gcd to kill the generic angular projections, then
+two orders of divisibility to kill the $Y=0$ conic. The same
+rank test alone fails at $t=1$. [projection.md](projection.md)
+uses X159's chart idea there. The [quartic alone](positive_r.txt)
+forces the fast point at the forbidden tilt. The
+[second-order normal check](second.txt) implements X159's pilot in
+the corrected graph coordinates. [H1](tilt.md) is now excluded
+on the large-tilt chart even with nonzero quadratic, by a single
+extra column and the [projected rational quadratics](tilt.txt).
+No claim that the chart at $P_*$ is always attained. X159 has
+an independent strategy for bounded and unbounded tilt and X160
+works on first activation. No local runs or cluster jobs pending.

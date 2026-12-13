@@ -1,0 +1,86 @@
+# X158 · Cubic transport on a smooth Boozer disk
+
+**The first transported term cannot be cubic.** On the real disk in
+[the brief](BRIEF.md), a third harmonic fails already at P5, even
+in the presence of the first harmonic. At denominator one the only
+active cubic geometry surviving P5 has a first harmonic, nonzero
+pressure derivative and a nonzero displacement in every repeat.
+It fails $C_{52}$ at P6. All statements here keep the phases and
+use the actual forced reconstruction.
+
+## Results and evidence
+
+These proofs are **CLAIM** with internal checks. Computations called
+exact use rational identities or rigorous real balls. The
+[X152 review](../X152/REVIEW.md) independently accepted the parallel
+P6 obstruction and the algebraicity result for its Fourier clock.
+The overlap is a single mathematical conclusion. That review does
+not grade the proof here or the new P5 sharpness claim.
+
+* [Theorem T](theorem.md) proves the P6 statement on arbitrary smooth
+  arcs, including both cubic harmonics simultaneously and arbitrary
+  quartic harmonics, for fixed real profiles, $k>0$ and constant
+  $n\ne0$. The only assumption on the two earlier degrees is that
+  they are particular. [Transport check](brief/transport.txt).
+  With the cubic absent, [X151 R](../X151/quartic.md) removes the
+  quartic and gives constant $k,\tau,\sigma$. Spatial closure then
+  gives a circle. For the angular filling in the brief this gives
+  local and global rotation by X154 and X155.
+* [Theorem A](algebraicity.md) treats $Q_2=C_{32}=Q_3=0$ with
+  any real finite Fourier value of the particular $C_{43}$ on one
+  frequency lattice. No frequency ratio to $n$ is prescribed.
+  A moving analytic germ is algebraic over $k$. Exact boundary
+  identities [at the main point](check_mixed.txt), [other points](secondary.txt)
+  and [replay](audit.txt). The last equilibrium uses only the
+  existing low-order comparisons of X153 and the two extreme
+  frequencies. This bypasses a further high-order jet test.
+* [Lemma L](places.md) and [Lemma C](conics.md) give the algebraic
+  proof without relying on X152's theorems. The leading part of a
+  lowered $C_{42}$ paired with $C_{43}$ forces a new ratio $-3/4$
+  at the changed leading order. A first correction rules it out
+  for divergent shifted torsion. The two remaining conics have
+  $n/\omega=4/3,2$. See the [logarithmic comparisons](logarithmic.txt)
+  and the [resultant and Bézout tests](conic_cert.txt). A second
+  implementation checks [all raw rows and shapes](curl_check.txt).
+* [Proposition S](sharpness.md) gives the unique real active P5
+  geometry up to reflection and phase. For $W>0$, $n=2W$,
+  $A\simeq2.051469$, $v\simeq1.170039$, $W\simeq0.2231275$ and
+  $p_\psi(0)\simeq0.179457$. [Sturm and interval check](survivor.txt),
+  [70 raw coefficients by exact substitution](point_check.txt).
+  A [rigorous frame integration](closure.txt) puts the scaled
+  separation triple product of two successive extrema normals in
+  $(0.0855,0.0856)$. The half turns give a nonzero displacement
+  component linear in the repeat count. There is no frame or
+  embeddedness loophole in this obstruction.
+* [Proposition W+](quadratic.md), **additional CLAIM**, handles
+  first activation at degree two on the regular signed section
+  of X152 W, allowing both cubic harmonics. It excludes that
+  section point for dimension three, including both kinds of
+  component. [Section coefficients](both_core.txt),
+  [angular determinants](vertical.txt), [second-order check](second.txt),
+  [secondary equilibrium calculation](positive_r.txt).
+  [H1 at large tilt](tilt.md) also fails at P4 with the added
+  quadratic coordinate by [an exact projection](tilt.txt).
+  This complements the separate treatment in X159. It does not
+  imply that all putative solutions reach this chart.
+
+The linked proofs give reproduction commands. All calculations here
+are single-process workstation checks under the 2 GB lane limit.
+
+## Interpretation and limits
+
+The cubic first affects one row additively, so a derivative at the
+boundary can replace exact vanishing of that row. The leading
+homogeneous slot is then lost. The mixed products still exclude all
+the same projected directions. At the last equilibrium the rational
+function left by the lower rows would have a double pole at infinity
+and at most one finite simple pole. A Laurent sum with opposite
+extremes cannot have this divisor. This is a structural reason why
+the extra cubic phases do not furnish a transcendental escape.
+
+P5 alone fails as a local obstruction at denominator one, by the
+explicit point above. The P5 closed-axis conclusion excludes **active
+cubic transport**. It does not classify P5 solutions with all these
+terms already particular. P6 is used for that branch. The conclusions
+do not cover flat labels without the disk, zero speed, shells away
+from the axis or a change of primitive phase.

@@ -73,6 +73,15 @@ $$
  \end{aligned}
 $$
 The last expression is nonzero because $A>1$ and $b_C\ne0$.
+As a separate direct check, [point_check.py](point_check.py)
+sets $c_{03}=0$ and substitutes the solution into the raw
+[Q5 disk](curl_check.py) in the algebra
+$$
+  (\mathbb Q[A]/(P))[W]/(W^2-H^{-1}),\qquad v=-b/a\bmod P.
+$$
+It [checks by multiplication and remainders](point_check.txt) that
+all 70 coefficients vanish and $\mathrm{pp}, b_C$ are units, with
+no assumption of irreducibility of $P$ or choice of square root.
 All lower data and all tested coefficients repeat after $\pi/|W|$,
 which would give $w=\operatorname{sgn}(W)$ for one repeat, or its
 integer multiple for more repeats. This gives real germs in the
@@ -125,7 +134,7 @@ $-V(\pi/2)$.
 
 [closure.py](closure.py) integrates (1) by Taylor series with a
 uniform **real** remainder bound. At every real time the absolute
-column sums of the frame matrix and each of its derivatives are
+column sums of the skew coefficient matrix and each of its derivatives are
 less than 16, by $c+d,c+|v|,d+|v|<16$. Every frame entry satisfies
 $|F^{(j)}|/j!\le16^j$. Indeed this holds at $j=0$. The normalized
 product rule in (1) at $j$ gives the bound
@@ -154,5 +163,6 @@ question of embeddedness does not arise for this candidate.
 ~~~sh
 export PYTHONDONTWRITEBYTECODE=1 SW_MEM_GB=2 SW_THREADS=1
 swarm/sw run X158 swarm/X158/survivor.py
+swarm/sw run X158 swarm/X158/point_check.py
 swarm/sw run X158 swarm/X158/closure.py
 ~~~

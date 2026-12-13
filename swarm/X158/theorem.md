@@ -123,8 +123,13 @@ uses ideas also found in X152, with a new reduction of $C_{42}$, the
 direct comparison (5) of L and a separate Cartesian elimination on
 the conics. It requires none of X152's theorems. Alternatively, in
 the rational setting of the brief, $u$ and $e^{is/g}$ are algebraic
-over one another. Thus [X152 Theorem J](../X152/global.md) would
-finish the P6 argument immediately after Theorem A.
+over one another. Thus [X152 Theorem J](../X152/global.md) also
+finishes the P6 argument immediately after Theorem A. The
+[review of X152](../X152/REVIEW.md) accepted the parallel
+denominator reduction and the Laurent-residual result in that
+setting. The level-five classification and the pole comparison
+in [Theorem A, §4](algebraicity.md#4-the-fast-point-and-the-two-fourier-extremes)
+are separate contributions here.
 
 ## 4. From the local test to a Euclidean axis
 

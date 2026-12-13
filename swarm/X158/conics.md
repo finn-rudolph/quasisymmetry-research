@@ -126,3 +126,16 @@ This proves Lemma C.
 
 To reproduce from the repository root run
 `PYTHONDONTWRITEBYTECODE=1 SW_MEM_GB=2 SW_THREADS=1 swarm/sw run X158 swarm/X158/conic_cert.py`.
+
+## 4. Second engine, internal check
+
+[curl_check.py](curl_check.py) constructs the forced problem separately
+in [Q5's disk curl](../../rounds/R22/strategy/review/rows.py) with
+$\eta$ in place of $w$. It uses $Dk=-W\eta/k$,
+$D\eta=2W(K-A)$, $\eta^2=2AK-K^2-1$. The oscillator is expanded
+as a binomial before solving for the density, the radial covector and
+the shape. After substitution of $w=-W\eta/k$, every raw row and
+all 12 or 15 shape components agree with the first computation before
+any profile pivot. The [transcript](curl_check.txt) includes all four
+level-six rows at $\lambda=2$. Run
+`PYTHONDONTWRITEBYTECODE=1 SW_MEM_GB=2 SW_THREADS=1 swarm/sw run X158 swarm/X158/curl_check.py`.

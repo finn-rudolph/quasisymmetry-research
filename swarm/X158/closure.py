@@ -32,7 +32,7 @@ def step(row,x,h,c,d,v,N,error):
 def enclose(A,v,w,pieces=64,N=64):
     a,b=((A+1)/2).sqrt(),((A-1)/2).sqrt()
     c,d=(a+b)/w,(a-b)/w
-    # Bounds on absolute column sums of the differentiated frame matrix.
+    # Column sums in absolute value of the skew coefficient matrix and its derivatives.
     assert max(abs(c)+abs(d),abs(c)+abs(v),abs(d)+abs(v))<16
     h=arb.pi()/(2*pieces)
     ratio=s.Rational(2,5)
