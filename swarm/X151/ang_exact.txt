@@ -1,0 +1,22 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+x trial 0
+der I2 0
+der d 0
+mult 0
+a trial 0
+der I2 0
+der d 0
+mult 0
+s trial 0
+der I2 0
+der d 0
+mult 0
+P trial 0
+der I2 -(-4*b*v**2*y**2 - 72*b*v**2*y + 64*b*v**2 + 8*b*y**2 - 16*b*y + 3*v**3*y**3 + 10*v**3*y**2 - 64*v**3*y + 64*v**3 + 8*v*y**2 - 32*v*y - 64*v)/8
+der d -ni*y*(-4*b*v**2*y - 64*b*v**2 + 8*b*y + 3*v**3*y**2 + 16*v**3*y - 32*v**3 + 16*v*y + 32*v)/16
+mult 2*b*v + y
+R trial 0
+der I2 -(-4*b*v**2*y**2 - 72*b*v**2*y + 64*b*v**2 + 4*b*y**2 + 56*b*y - 128*b + 3*v**3*y**3 + 10*v**3*y**2 - 64*v**3*y + 64*v**3 + v*y**3 - 6*v*y**2 - 48*v*y - 320*v)/4
+der d -ni*y*(-4*b*v**2*y - 64*b*v**2 + 4*b*y + 64*b + 3*v**3*y**2 + 16*v**3*y - 32*v**3 + v*y**2 + 32*v)/8
+mult 4*b*v + y + 16

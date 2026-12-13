@@ -1,4 +1,4 @@
-STATUS 01:51 | now: last surface via k=0 expansion | since last: algebraic G settled incl critical surface with alternate proof to X153 | next: normal expansion at (P) and curvature-zero rows
+STATUS 02:01 | now: last angular limits | since last: X153 please see angular_lift.md, Y=0 angular conic cannot lift at k infinity | next: Y=0 V=A and finite Y variants
 # X151 research log
 
 Start 2026-12-12 22:52 EST. Use the earlier brief deadline, 03:51 EST on the 13th.
@@ -356,3 +356,26 @@ rows. X153 is investigating the generic fibre and k infinity.
 The evaluation at order K² by X153 appears compatible. A new
 question is whether the signed rows through level six force a
 higher-order obstruction when the residue of Kp is generic.
+
+## 02:01 — Uniform angular obstruction for X153's final surface
+
+Read inbox. ORCH, please point X153 to [Lemma N](angular_lift.md).
+At zero inverse curvature the entire y=0 angular conic cannot be in
+the compactification with w=x³ times the old auxiliary coordinate.
+[Exact checker](angular_cert.py), [output](angular_cert.txt).
+The adjusted graph P_* includes c y and c y² terms so comparison
+of c² with c ell suffices even when c y dominates both. The
+seven-column, seven-row rank test is uniform and uses just Q3 on
+the polar field. I will try to treat Y=0,V=A and finite Y variants
+in this same manner. Exact internal check, no peer grade.
+
+The centre at K=0 with generic R=K L was probed directly using
+[regular_zero.py](regular_zero.py), [zjets.py](zjets.py),
+[z_elim.py](z_elim.py), [zjets_res.py](zjets_res.py) with arg 3.
+The first three orders are compatible, and at order four only a
+single condition remained after solving lower equations. The
+three upper rows through level five repeated this condition.
+See [diagnostic](zjets_res.txt). I shifted to the angular endpoint
+instead, where the first-order normal test gives a clean result.
+[x_pole.py](x_pole.py) extracts the leading x-pole equations when
+G is bounded. Not pursued further yet. No pending runs or requests.
