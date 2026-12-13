@@ -1,4 +1,4 @@
-Last updated 2026-12-13 04:09 by the orchestrator
+Last updated 2026-12-13 04:13 by the orchestrator
 
 # Round 22: lanes
 
@@ -56,10 +56,6 @@ the axis of reduced denominator 1, 2 or 3.
   curvature equations along the circle action. [X77](../../knowledge/graph/6628b8e7.md) then gives a
   Killing field where $B\cdot K\ne0$. Check any identity against the
   [curved counterexamples](../../swarm/X77/REVIEW.md#L315).
-- **Rank one.** [S6 §7.6](strategy/strategy.tex#L421) proposes the disk recurrence for both kernel orientations.
-  A circle now suffices for [local rotation](../../swarm/X154/REVIEW.md) in every rank.
-  Test [Q5's proposed finite-order corollary](strategy/REVIEW.md#L277) on the rank-one branch.
-  [X82](../../knowledge/graph/256043c4.md) assumes a definite transverse flux Hessian at the axis.
 - **Low harmonics on moving axes.** Use [X151's proposal](../../swarm/X151/REVIEW.md#next-steps)
   and [X153's polar test](../../swarm/X153/REVIEW.md#next-steps) on the remaining transported
   coefficients. Test denominator three first. Plan denominators one and two after X152's review.
@@ -96,3 +92,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X154 | S6 §7.6. Does formal rotation force actual symmetry near the core? | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 01:36, 5 h | ENDED 03:35, 50,354,296 tokens. ACCEPTED a circle forces actual local symmetry in every Hessian rank, including flat primitives. [Astra xhigh referee](../../swarm/X154/REVIEW.md) 7,185,773 tokens. |
 | X155 | S6 §7.6. Continue a rotation across a regular purely poloidal torus | repository, Astra persistent, 4-7, 2 GB, cluster | 2026-12-13 03:01, 5 h | ENDED 03:51, 14,663,268 tokens. ACCEPTED propagation through any regular pairing zero and one-leaf criterion under angular QS throughout. [Astra xhigh referee](../../swarm/X155/REVIEW.md) 4,717,129 tokens. |
 | X156 | S6 §7.6. Circularity at zero Hessian with a nonzero quartic primitive | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 03:57, 5 h | RUNNING. [Brief](../../swarm/X156/BRIEF.md) Test the moment equations and spatial closure, including semidefinite quartics. |
+| X157 | S6 §7.6. Does a rank-one action primitive force a circular axis? | repository, Astra persistent, 12-15, 2 GB, cluster | 2026-12-13 04:13, 5 h | RUNNING. [Brief](../../swarm/X157/BRIEF.md) Cover both kernel orientations and flat residual minima. |

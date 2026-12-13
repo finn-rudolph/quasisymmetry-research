@@ -1,0 +1,10 @@
+Riccati, norm, and second-degree terminal columns pass.
+Kernel L: R_y = 4 E' + k^2 (d - 2 e s).
+kernel L
+x -C**2*h - C**2*s*u - C**2*s1/2 + 2*C - 2*P + 8*h*u**2 + k**4*(2*h**3 + h**2*s*u + 9*h**2*s1/2 - 4*h*s**2*u**2 - 2*h*s**2*u1 - 2*h*s*s1*u - h*s*s2 + 3*h*s1**2 - 4*s**2*s1*u**2 - 2*s**2*s1*u1 - 3*s**2*s2*u - s**2*s3/2 - 3*s*s1**2*u - 2*s*s1*s2 + s1**3/2) + k**2*(-C*h**2 - C*h*s1 + C*s**2*u1 + 2*C*s*s1*u + C*s*s2 - 3*P*h**2 - P*h*s1 + a - 2*d*s + e*s**2 + 2*f1 + 5*h + 2*s*u + 3*s1) + 4*s*u**3 + 2*s*u2 + 6*s1*u**2 + 2*s1*u1 + 3*s2*u + s3/2 + (-C*u1 + e)/k**2
+y k**4*(4*h**2*u + 8*h*s1*u + 2*h*s2 + 4*s1**2*u + 2*s1*s2) + k**2*(d - 2*e*s + 2*u) + 8*u*u1
+transverse
+x C**2*b*s**2/2 - C**2*s*u - C**2*s1/2 - C*b**2/k**6 + 2*C - 2*P + 3*b**3*s**4/2 + b**3/(2*k**8) - 6*b**2*s**3*u - b**2*s**2*s1 - 2*b*s**2*u**2 - 2*b*s**2*u1 - 10*b*s*s1*u - 4*b*s*s2 - 5*b*s1**2/2 + k**4*(b**3*s**6/2 - b**2*s**5*u + b**2*s**4*s1/2 - 4*b*s**4*u**2 - 2*b*s**4*u1 - 10*b*s**3*s1*u - 2*b*s**3*s2 - 5*b*s**2*s1**2/2 - 4*s**2*s1*u**2 - 2*s**2*s1*u1 - 3*s**2*s2*u - s**2*s3/2 - 3*s*s1**2*u - 2*s*s1*s2 + s1**3/2) + k**2*(-C*b**2*s**4 + 2*C*b*s**3*u + C*s**2*u1 + 2*C*s*s1*u + C*s*s2 + 4*b*f*s - 2*d*s + e*s**2 + 2*f1 + 2*s*u + 3*s1) + 4*s*u**3 + 2*s*u2 + 6*s1*u**2 + 2*s1*u1 + 3*s2*u + s3/2 + (-2*C*b**2*s**2 + 6*C*b*s*u + 2*C*b*s1 - C*u1 - 4*b + e)/k**2 + (C**2*b/2 + 3*b**3*s**2/2 - 5*b**2*s*u - 3*b**2*s1/2 - 6*b*u**2 + 4*b*u1)/k**4
+y 6*b**2*s*s1 - 6*b**2*u/k**4 - 10*b*s*u1 - 10*b*s1*u - 5*b*s2/2 + k**4*(6*b**2*s**4*u + 6*b**2*s**3*s1 + 10*b*s**2*s1*u + 5*b*s**2*s2/2 + 5*b*s*s1**2 + 4*s1**2*u + 2*s1*s2) + k**2*(-C*b*s**2*u - C*b*s*s1 - 2*b*f + b*s + d - 2*e*s + j*s**2 + 2*u) + 8*u*u1 + (C*b*u + j)/k**2
+radial control passes.
+vertical control passes.
