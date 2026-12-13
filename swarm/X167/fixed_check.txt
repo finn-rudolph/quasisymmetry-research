@@ -1,0 +1,8 @@
+profile integrability = 0
+isodynamic GS = 0
+root factorization = 0
+profile determinant = 0
+insert divergence = 0
+insert tangency = 0
+insert strength with seed residual = 0
+insert force with seed residuals = 0
