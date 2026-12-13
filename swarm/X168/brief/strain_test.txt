@@ -1,0 +1,28 @@
+[PASS] A0: [B,W] = S(B,.) - grad(B.W) - curl(B) x W
+[PASS] A0: S(B,B) = 2(B.grad(B.W) - W.(B.grad)B)
+[PASS] A1: [B,W] = S(B,.) - grad(B.W) - curl(B) x W
+[PASS] A1: S(B,B) = 2(B.grad(B.W) - W.(B.grad)B)
+[PASS] A2: [B,W] = S(B,.) - grad(B.W) - curl(B) x W
+[PASS] A2: S(B,B) = 2(B.grad(B.W) - W.(B.grad)B)
+[PASS] B: S_phiphi = 0 with Wphi = i a/n
+[PASS] B: S_phiz = 0 with Wz = -rho a_z/n^2
+[PASS] B: S_rhophi*(-i n) = a_rho - (1-n^2)a/rho
+[PASS] B: div W = a_rho - rho a_zz/n^2
+[PASS] B: compatibility = -2 n^2 (1-n^2) a / rho^3
+[PASS] B: n=0 kernel  W = c0 rho e_phi + f(rho) e_z
+[PASS] B: n=1 kernel  W_rho = alpha+beta z, W_phi = i(alpha+beta z)/n, W_z = -rho beta
+[PASS] B: n=-1 kernel  W_rho = alpha+beta z, W_phi = i(alpha+beta z)/n, W_z = -rho beta
+[PASS] C: B0 divergence-free
+[PASS] C: B0 curl-free (phi, z components; rho component trivially 0)
+C: constraint row C1 = Matrix([[(-2*beta**2*epsilon**2 - 2)/(beta*epsilon*rho**2), (-2*I*beta**2*epsilon**2*n - 2*I*epsilon*gamma*k*rho**2 - 2*I*n)/(beta*epsilon*rho**2), (-2*I*beta**2*epsilon*k - 2*I*epsilon*gamma**2*k*rho**2 - 2*I*gamma*n)/(beta*rho)]])
+[PASS] C: eps*C1 -> (2/(beta rho^2))(-1, -i n, 0) as eps -> 0 (the toroidal S_phiphi)
+C: {beta: 1, gamma: 0}: denominator = epsilon**7*k**2*rho**5
+C: {beta: 1, gamma: 0}: numerator eps-degree 6, lowest eps power 0
+C: {beta: 1, gamma: 0}: lowest eps coefficient = k**2*rho**2 - n**4 + n**2
+C: {beta: 1, gamma: 0}: numerator as polynomial in rho, coefficients factored:
+      rho^4: -epsilon**4*k**4*(epsilon**2 + 1)
+      rho^2: -k**2*(epsilon - I)*(epsilon + I)*(2*epsilon**4*n**2 - 3*epsilon**4 - 4*I*epsilon**3*n + 2*epsilon**2*n**2 + 4*epsilon**2 + 4*I*epsilon*n - 1)
+      rho^0: -n**2*(epsilon**2 + 1)**3*(n - 1)*(n + 1)
+[PASS] C: Im(numerator) = -4 eps n k^2 (1+eps^2)(1-eps^2) rho^2 for real eps, n, k
+[PASS] C: k=0 stream W = rho^(-i n/eps) e^{i n phi} e_z solves S(B0,.)=0 and div W=0 for every n
+ALL PASS

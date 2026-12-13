@@ -49,7 +49,7 @@ Round files through R22 are frozen.
   plateau, nonanalytic, vacuum core. Update 3899a3d5, 9e00924f, 5d304aae and
   OPEN_QUESTIONS at close. Keep QH with shear [6b43c62c] open. M183 notified.
   Both replacement cylinder examples accepted. Keep M180's originals rejected.
-  X168 (8-11, 2 GB, Astra persistent, 5 h) for the zero-Hessian proof, Opus xhigh brief.
+  X168 (8-11, 2 GB, Astra persistent, 5 h) seeks a simpler low-order zero-Hessian proof.
   M185 (4-7, 2 GB, Fable 5.2 xhigh, 4 h) for P5 closure with Opus xhigh brief.
   M186 (0-3, 2 GB, Fable 5.2 xhigh, 4 h) reviews infinite-order isodynamic continuation.
 - M181 accepted for finite-order isodynamic continuation. The referee proposed

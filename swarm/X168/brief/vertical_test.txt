@@ -1,0 +1,16 @@
+D: a = I*(epsilon*gamma*k*rho**2 + n)**2*c(rho)/(k*rho)
+D: b = -(2*epsilon*gamma*k*rho**2 + n)*c(rho)/(k*rho)
+D: c' from E_rho minus c' from div, divided by c:  q = -(epsilon**4*gamma**4*k**4*rho**8 + 4*epsilon**3*gamma**3*k**3*n*rho**6 + 6*epsilon**2*gamma**2*k**2*n**2*rho**4 - 4*epsilon**2*gamma**2*k**2*rho**4 + 4*epsilon*gamma*k*n**3*rho**2 - 4*epsilon*gamma*k*n*rho**2 - k**2*rho**2 + n**4 - n**2)/(rho*(epsilon*gamma*k*rho**2 + n)**2)
+D: numerator of q = -epsilon**4*gamma**4*k**4*rho**8 - 4*epsilon**3*gamma**3*k**3*n*rho**6 - 6*epsilon**2*gamma**2*k**2*n**2*rho**4 + 4*epsilon**2*gamma**2*k**2*rho**4 - 4*epsilon*gamma*k*n**3*rho**2 + 4*epsilon*gamma*k*n*rho**2 + k**2*rho**2 - n**4 + n**2
+D: numerator at eps = 0 = k**2*rho**2 - n**4 + n**2
+D: numerator as polynomial in rho:
+      rho^8: -epsilon**4*gamma**4*k**4
+      rho^6: -4*epsilon**3*gamma**3*k**3*n
+      rho^4: -2*epsilon**2*gamma**2*k**2*(3*n**2 - 2)
+      rho^2: k*(-4*epsilon*gamma*n**3 + 4*epsilon*gamma*n + k)
+      rho^0: -n**2*(n - 1)*(n + 1)
+[PASS] D: numerator = k^2 rho^2 + (2m-n)^2 - m^4 up to sign, m = n + eps gamma k rho^2
+[PASS] D: at k = i kappa, Im q = 4 n tau (1 - n^2 + tau^2), tau = eps gamma kappa rho^2
+[PASS] D: at eps = 0, q(k = i kappa) = -kappa^2 rho^2 - n^2(n^2-1) < 0 for |n| >= 2
+[PASS] D: q(k = i kappa) = 0 at eps gamma rho = (4n^2-3)^(-1/2), kappa rho = sqrt((n^2-1)(4n^2-3))
+ALL PASS

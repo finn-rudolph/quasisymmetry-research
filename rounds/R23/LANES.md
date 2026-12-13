@@ -1,4 +1,4 @@
-Last updated 2026-12-13 15:54 by the orchestrator
+Last updated 2026-12-13 16:07 by the orchestrator
 
 # Round 23: lanes
 
@@ -16,10 +16,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 (`rules/ORCH.md`, A lane's life). Source in brackets.
 
 ### In preparation with an Opus xhigh brief writer
-
-- **X168 · Zero-Hessian simplification.** Reserved cores 8–11 for Astra persistent.
-  Seek a low-order replacement for the [long frequency argument](../../swarm/X165/REVIEW.md#next-steps),
-  including flat primitives.
 
 - **M185 · Spatial closure at P5.** Reserved cores 4–7 for Fable 5.2 xhigh.
   Check both frame and position for the real families at nonzero pressure slope.
@@ -74,3 +70,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M183 | Two distinct angular QS tori in one non-axisymmetric filling | repository, Fable 5.2 max, 12-15, 2 GB, cluster | 2026-12-13 13:59, 4 h | RUNNING. [Brief](../../swarm/M183/BRIEF.md) Test both shared and distinct helicities. |
 | M184 | Check the definite C⁵ and C⁶ estimates | repository, Opus xhigh, 0-3, 2 GB, cluster | 2026-12-13 15:19, 3 h | ENDED. [Definite case accepted](../../swarm/M184/REVIEW.md). P5 at C⁵, local rotation at C⁶. Lane 38 turns, 1,363,607 ms, $6.12 reported. Referee 6,821,556 tokens. |
 | M186 | Continuation at a single infinite-order isodynamic torus | repository, Fable 5.2 xhigh, 0-3, 2 GB, cluster | 2026-12-13 15:54, 4 h | RUNNING. [Brief](../../swarm/M186/BRIEF.md) Check the three new M181 referee arguments and try to repair gaps. |
+| X168 | Simplify local rotation at a zero-Hessian core | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 16:07, 5 h | RUNNING. [Brief](../../swarm/X168/BRIEF.md) Replace the high-order frequency step, including flat primitives. |
