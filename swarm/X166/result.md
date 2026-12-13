@@ -41,3 +41,17 @@ The overbar is an angular mean. Factor one positive semidefinite matrix per $k$ 
 
 **Link to R22.** [Fixed-disk deduction](core.md) and [pitch calculation](response.md). In a fixed smooth Cartesian Boozer disk, axis strength constant and first term $-hr\cos t$ with $h>0$, $r=\sqrt{2\psi}$, nonzero $w_0=\iota(0)-N$, vacuum must have a first breaking coefficient at some $2\le j\le4$. This uses the accepted P5 equations at **fourth physical order**. If $\ell w_0\notin\mathbb Z$ for $\ell=1,2,3$, that coefficient cannot average away across any nondegenerate closed interior band of fractional well heights. The RMS conditional on that band is asymptotic to $c r^j$ with $c>0$, the unconditioned band contribution to $c' r^{j+1/4}$. The leading squared conditional coefficient is comparable to an energy with **one** power of $|k|$, suggesting a cheap intermediate score. [Rodríguez & Mackenbach, App. B, (B2)–(B7)](https://doi.org/10.1017/S0022377823001125) already treat breaking by $B_{20}(\phi)$ alone. The new claim concerns simultaneous harmonics and the forced finite order. Constants are unevaluated and can deteriorate near resonances. No estimate here describes the confinement of fixed-width orbits in a shrinking core.
 
+
+**Under reoptimization** the leading coefficients can change and cancel. In [a compact class of smooth disks](stability.md#3-three-radii-separate-more-than-one) the conditional fourth-order obstruction survives on three distinct positive flux fractions under small angular error relative to the projected well depth, with angular derivatives controlled. The three radii separate some modes invisible at one radius. The [numerical conditioning check](stability.md#5-how-poor-can-the-constants-be) illustrates how little a norm comparison alone says about design rankings.
+
+**Test in harmonic fields.** [Pilot and provenance](pilot.md#inputs), [four paths](decision.md), [drift comparison](bounce.md#results). I optimized a finite choice on each of four 17-point line segments in external source strengths at fixed physical toroidal flux. These are related, already optimized vacuum fits from [M13](../M13/result.md). They are neither the published equilibria nor physical coil sets. Evaluate direct nonlinear mirror motion in reconstructed spectra at normalized core flux .25, .60 and .90, on the middle 70% of projected well height, using an equally weighted RMS over the three surfaces.
+
+| Criterion minimized | Choices A–D out of indices 0–16 | Largest excess in direct drift |
+|---|---|---:|
+| Two-term $E$ | 10, 15, 14, 13 | 9.41% |
+| Off-line strength RMS | 9, 16, 16, 12 | 4.53% |
+| Half-derivative or diagonal response | 9, 16, 14, 12 | 4.53% |
+| Full response or direct drift | 11, 16, 16, 13 | 0 |
+
+On these 204 tori, after refinement the largest relative discrepancy of the full response from direct drift was $8.67\,10^{-5}$. The most it cost in RMS $E$ was 3.02%. This is an unusually favorable regime and the same input spectra and pitch rules enter both evaluations. Freezing the kernel at one endpoint worked with measured spectra throughout. Estimating all the intermediate spectra from just two endpoints cost up to **54.45%** in drift. The shortcut is unreliable.
+

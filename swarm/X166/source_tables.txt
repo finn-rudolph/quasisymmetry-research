@@ -1,0 +1,9 @@
+QA0 P 2 1040 source entries 604c162d9d43ae7a6837034e4c0147799bdc51b73b65f512fba8a116112c2820 original comparison True base edge E relative difference 0.0
+B2 P 2 1040 source entries 9625a0a3edb78f8112b704496bb288a5773dd02913c8057fac8253f36bb72e92 original comparison True base edge E relative difference 0.0
+W15 P 2 1040 source entries 0e0429a5a2cfc69aacc5f42faf77f001432a8e510df397e46f5039fbfbe4cf73 original comparison True base edge E relative difference 0.0
+W075 P 2 1040 source entries b6e3419a9a89054182b41ed5db04d7837e2169be41709f6835f2dc8116834eb2 original comparison True base edge E relative difference 0.0
+W0375 P 2 1040 source entries 03614283592d647878f0a1eb3144f0e3b19767d3438268bb4ac981facf23f774 original comparison True base edge E relative difference 0.0
+QH0 P 4 1152 source entries 02d86d59422a3d65f79bce54a46cc882685c54087eb66a7e24b0f05384806ece original comparison True base edge E relative difference 0.0
+H1 P 4 1152 source entries 6265059fa89bd237c7e83cbca22c0d0d67203657fcdb671cdb6efbcf6bb62247 original comparison True base edge E relative difference 0.0
+QW P 4 1152 source entries 5bd31e9610a8df003b2db3713ca962d59d333f110f452f450dbe9ac0cb2b37f9 original comparison True base edge E relative difference 0.0
+DONE 8 fields, table bytes 425687

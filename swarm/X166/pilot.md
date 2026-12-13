@@ -66,3 +66,16 @@ SW_THREADS=4 swarm/sw run X166 -u swarm/X166/trace.py B2 W15 QW --preliminary --
 
 The script compiles [sources.c](sources.c) with GCC, OpenMP and native optimization in a temporary directory here. Floating-point summaries can vary with the build. In the [data](pilot.json), weighted_gram is the Gram matrix of the six rows of fitted coefficients in the angular norm, before flux integration. coefficient_norms additionally divides row $j$ by $\sqrt{1+j}$ for the integrated contribution in isolation. Peak always denotes the sampled peak unless marked predicted. The exact target and field metadata are in [trace.py](trace.py).
 
+
+## Replaying the fields without the original optimizer archives
+
+The swarm directory ignores NPZ files. [source_tables.json](source_tables.json) is a record of the input **fields**, keeping just the locations, strengths and circulation needed here. This avoids requiring the full archived optimizations for a clean checkout. [trace.py](trace.py) reads these inputs automatically when an NPZ is absent. Metadata such as axis guesses and handedness still come from the M13 text records named in CASES.
+
+[source_tables.py](source_tables.py) stores the archive ID from the pilot as provenance and also checks the SHA-256 of the concatenated unexpanded locations, weights and circulation in row-major little-endian binary64. [Verification](source_tables.txt) gave identical input arrays, expanded sources, axis and transform when both formats were present. The numerical base edge $E$ values were reproduced with zero reported relative difference for all eight fields. The comparisons do not verify any equilibrium outside this model.
+
+~~~sh
+SW_THREADS=4 swarm/sw run X166 -u swarm/X166/source_tables.py
+~~~
+
+To regenerate this input table from all eight original M13 archives on the workstation, append the switch --capture. This will also check the input archive hashes against the pilot. Without that switch the program tests the table without changing it.
+

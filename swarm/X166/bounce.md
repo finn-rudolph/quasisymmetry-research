@@ -24,3 +24,46 @@ The five grid entries in [bounce.py](bounce.py) count angular $t$ samples, angul
 4. **Two evaluations per path.** Freeze the kernel as above. Given just endpoint signals $z_0,z_1$ predict the intermediate signal by $(1-\alpha)z_0+\alpha z_1$, then minimize its squared norm on the grid. Compare identical linear interpolation for strength, its first derivative and $S_{1/2}$. The signed spectra use one consistent angle convention along each path. A change of relative phase origin between inputs would invalidate this interpolation. The actual **source strengths** interpolate, while the axis, tori and spectra respond nonlinearly. Use the full direct scan to judge each prediction.
 
 
+
+## Results
+
+**Numerical CLAIM, float64.** [All three direct grids](bounce_check_summary.txt), [linear model and choice audit](response_check_summary.txt). A third direct grid uses $1024,224,4096,1152,384$ with line labels offset by half a mesh step, keeping the refined torus resolution. This primarily tests convergence in pitch. It does not give a monotone refinement in every angle. The smallest direct $D_3$ on each path in order A–D was $7.94449\,10^{-9}$, $6.39638\,10^{-10}$, $4.44038\,10^{-11}$, $5.75171\,10^{-7}$. The closest runner-up was 0.327% above the best on C. The high number of digits permits checking the comparisons and is not a statement of physical accuracy.
+
+| Score making the choice | Indices A,B,C,D | Worst excess in $D_3$ | Worst excess in RMS $E$ on these radii | Pair order disagreements with $D_3$ out of 544 |
+|---|---|---:|---:|---:|
+| Direct $D_3$ | 11,16,16,13 | 0 | 3.02% | 0 |
+| $E$ or $E/\lvert w\rvert$ | 10,15,14,13 | 9.41% | 0 | 51 |
+| Off-line strength RMS | 9,16,16,12 | 4.53% | 3.02% | 61 |
+| $S_{1/2}$ | 9,16,14,12 | 4.53% | 3.02% | 39 |
+| Band upper bound | 11,15,15,13 | 9.41% | 0.82% | 37 |
+| Bound with 402 functions | 10,15,16,13 | 9.41% | 3.02% | 40 |
+| Relative action variation | 13,16,16,13 | 9.17% | 8.46% | 83 |
+| Response with cross terms removed | 9,16,14,12 | 4.53% | 3.02% | 45 |
+| Response, leading cosine kernel | 11,16,16,13 | 0 | 3.02% | 0 |
+| Response, frozen or updated kernel | 11,16,16,13 | 0 | 3.02% | 0 |
+
+Pair counts compare unordered pairs **within** each path. They are highly correlated and have no sampling-statistical interpretation. The updated and frozen kernels also recovered all 12 single-surface choices. The leading cosine missed two, costing at worst 0.393% in single-surface $D_b$. For comparison, choosing by the [earlier peak $E$ over the whole core](decision.md#results) incurred up to 79.94% excess in $D_3$. That comparison changes the sampling as well as the metric. Choosing by flux RMS of the earlier $E$ cost at most 9.41%.
+
+**Where it helps.** On B, switching from $j=15$ to $16$ removes a 9.41% drift excess at a cost of 2.80% in three-radius RMS $E$. The plain strength criterion finds that switch too. On A and D ignoring interference changes the selection and increases $D_3$ by 4.53% and 3.32% respectively. Across these very small perturbations, $D_{\rm lin}/D_b$ ranged from 0.999989 to 1.000087 (rounded), with median absolute relative discrepancy $3.42\,10^{-7}$ or less. The largest discrepancy using a frozen kernel was 0.033%, using the small-depth cosine kernel 3.71%, and dropping the off-diagonal terms 34.71%. These are close fits in a particularly favorable regime, with shared numerical spectra, band definition, model and pitch quadrature. The linear score is designed as an approximation to this very criterion.
+
+**Where it fails.** Freezing a kernel while updating the measured spectrum worked. Approximating that spectrum itself by a straight line between the two endpoints did not. For the response this selected indices 11,12,13,13 with up to **54.45% excess**. Analogous strength, half-derivative and first-derivative interpolations cost up to 74.71%, 66.16% and 40.11% respectively. These long interpolation steps give poor design predictions despite the tiny errors. Also see [the exact synthetic cancellation](controls.md), where the linear score has unbounded relative error. The pitch-weighted upper bounds were conservative. On individual tori, $U_{\rm band}/D_b$ ranged from 1.899 to 26.36 and the optimized large-basis ratio from 1.344 to 24.91. All were above one. All 402 functions survived the cutoff. Decreasing the bounds did not decrease the worst ranking cost on this sample. Treat them as checks.
+
+**Numerical sensitivity.** The normalized gap and derivative margins on the third grid were at least 0.1095 and 0.1782. The band accounted for about 3.4–11.9% of isotropic shell states. The two action-derivative evaluations of $D_b$ agreed within $1.07\,10^{-8}$ relative on that grid. The relative vector discrepancy in the drive was at most $7.25\,10^{-6}$, the probability discrepancy between direct and angular evaluations at most $6.25\,10^{-5}$ and band-bound discrepancy $2.22\,10^{-5}$. The largest relative difference in $E$ from replacing the spatial derivative by the reconstructed strength series was $6.54\,10^{-6}$. The separate coefficient-vector derivative check was within $3.11\,10^{-4}$ relative to $E$. The worst relative changes in $D_b$ from the first two direct grids to the third were 2.71% and 0.192%, in $D_3$ 0.567% and 0.115%. No direct three-radius objective in the audit changed a choice. The two highest response quadratures agreed within $6.0\,10^{-13}$ relative. These comparisons are convergence indicators only. Each direct computation shares the angular cutoff. This study supports [testing an optimization step](redesign.md) and does not settle transfer to other geometries, pitch mixtures or transport.
+
+
+## Reproduction
+
+From the repository root with [pilot.json](pilot.json) and [decision_fine.json](decision_fine.json) available, run sequentially. [bounce.py](bounce.py) calls [bounce.c](bounce.c) and [trace.py](trace.py). [response.py](response.py) computes the linear model, [drift_audit.py](drift_audit.py) and [response_audit.py](response_audit.py) check the decisions.
+
+~~~sh
+SW_THREADS=4 SW_TIMEOUT=900 swarm/sw run X166 -u swarm/X166/bounce.py A C D --js 10 --out bounce_screen.json
+SW_THREADS=4 SW_TIMEOUT=2100 swarm/sw run X166 -u swarm/X166/bounce.py
+SW_THREADS=4 SW_TIMEOUT=2400 swarm/sw run X166 -u swarm/X166/bounce.py --grid fine --out bounce_fine.json
+SW_THREADS=4 SW_TIMEOUT=3000 swarm/sw run X166 -u swarm/X166/response.py
+SW_THREADS=4 SW_TIMEOUT=3200 swarm/sw run X166 -u swarm/X166/bounce.py --grid check --set 1024 224 4096 1152 384 --shift .5 --out bounce_check.json
+SW_THREADS=1 swarm/sw run X166 -u swarm/X166/drift_audit.py bounce bounce_fine bounce_check
+SW_THREADS=1 swarm/sw run X166 -u swarm/X166/response_audit.py
+~~~
+
+Direct [screen input results](bounce_screen.json) and [log](bounce_screen.txt), [base](bounce.json) and [log](bounce.txt), [refined](bounce_fine.json) and [log](bounce_fine.txt), [third](bounce_check.json) and [log](bounce_check.txt). [Response data](response.json) and [log](response.txt). The [earlier direct audit](bounce_summary.txt) and [response audit](response_summary.txt) use the same commands restricted to the first two direct runs, passing the arguments “bounce bounce_fine” to either audit.
+

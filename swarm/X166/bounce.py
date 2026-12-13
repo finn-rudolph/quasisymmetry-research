@@ -42,7 +42,7 @@ def library():
         return fn
 
 
-def data(field,record):
+def data(field,record,band=BAND,theta=np.pi/8):
     # B/B00 - 1 in t=chi-chi_min, eta=P phi.  Fourier sign ++.
     P,H=field.nfp,field.helicity//field.nfp
     w=record["iota"]-field.helicity
@@ -63,11 +63,10 @@ def data(field,record):
     target=lambda t:mode@np.cos(h*t)
     lo,hi=target(0.),target(np.pi)
     amin=-mode[0]-np.sum(h[1:]**2*abs(mode[1:]))
-    levels=lo+np.array(BAND)*(hi-lo)
+    levels=lo+np.array(band)*(hi-lo)
     mask=k!=0
     amp=np.sum(abs(co[:,mask]))
     slope=np.sum(abs(co[:,mask]*(m[:,None]+k[mask]*P/w)))
-    theta=np.pi/8
     gap=min(levels[0]-target(theta),target(np.pi-theta)-levels[1])-amp
     deriv=amin*np.sin(theta)-slope
     if not (gap>0 and deriv>0 and lo>-.6 and hi>lo):

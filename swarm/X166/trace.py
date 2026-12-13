@@ -6,7 +6,6 @@ os.environ["OPENBLAS_NUM_THREADS"] = "1"
 os.environ["MKL_NUM_THREADS"] = "1"
 import argparse
 import ctypes
-import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -17,6 +16,7 @@ import traceback
 import numpy as np
 from scipy.integrate import solve_ivp
 from numpy.polynomial.legendre import leggauss
+from source_tables import source as read_source
 
 HERE = Path(__file__).resolve().parent
 INPUT = HERE.parent / "M13"
@@ -55,12 +55,10 @@ def modes(helicity, nfp):
 
 
 class Field:
-    def __init__(self, case, kernel, fine=False):
+    def __init__(self, case, kernel, fine=False,tables=False):
         name, self.edge, self.nfp, meta = CASES[case]
         path = INPUT / (name + ".npz")
-        self.digest = hashlib.sha256(path.read_bytes()).hexdigest()
-        with np.load(path) as data:
-            source, weight, self.G = data['ys'], data['c'], float(data['G'])
+        source,weight,self.G,self.digest=read_source(path,tables)
         field_sources, field_weights = [], []
         for l in range(self.nfp):
             angle = 2*np.pi*l/self.nfp

@@ -1,4 +1,4 @@
-STATUS 12:19 | now: stress test phase-sensitive score | since last: response.md CLAIM first breaking term survives local bounce averaging off low resonances, numerical score picked all 4 best local drift designs vs 1/4 for conventional E | next: high pitch resolution, longer traces, direct redesign test, finish draft result.md
+STATUS 12:35 | now: one constrained design step for six scores | since last: third grid confirms response choices, stability.md CLAIM three-radius drift floor allowing some axial and first-order ripple | next: direct validation of new fields, phase calculator and longer waveform test, complete result.md
 
 # X166 · design review
 
@@ -66,4 +66,11 @@ Inbox unchanged. [response](response.md) **CLAIM** proves the claimed near-axis 
 [bounce protocol](bounce.md), [two-grid controls](bounce_summary.txt), [response comparison](response_summary.txt), **numerical CLAIM**. Direct nonlinear local drift on 204 tori and linear coherent score agreed on all four minimum choices, conventional derivative RMS on one. Worst excess in that local objective 9.41% for the latter, 4.53% for diagonal response. Frozen kernel worked with a new signed spectrum at each design. Using just the two endpoint designs missed by up to 54.45%. Direct pitch resolution must be increased. No active jobs or cluster requests. [result.md](result.md) is a working draft, to be completed.
 
 Next run bounce.py with --grid check --set 1024 224 4096 1152 384 --shift .5 --out bounce_check.json, compare all. Then six-turn waveform test (coarse and fine), possibly actual local redesign from independent source directions with a constrained least-squares step judged on new radii. Review mathematical scope and finish result.md including failures, costs and limits. 
+
+
+## 12:35
+
+Inbox unchanged. [Third grid and final path comparison](bounce.md#results), numerical CLAIM. All 204 matched-band errors of the linear score below 0.0087% relative to direct, with the caveats about very close QS and shared spectra. No changes of rank versus the previous grid at the minima. [stability](stability.md) **CLAIM** gives a finite-radius estimate for drift and a uniform compact-disk lower estimate without exact agreement on axis or through the first order, assuming small angular ripple relative to well depth including angular derivatives. The last three mixed-parity collisions are separated on three radii by an elementary generalized Vandermonde calculation. [conditioning](conditioning_fine.txt) exact determinants and float64 sensitivity, possibly very ill conditioned. [Input table](pilot.md#replaying-the-fields-without-the-original-optimizer-archives) supplies reproducible fields even though NPZ is ignored.
+
+Six-turn waveform base done. Need analogous --fine --turns 6 --out waveform_six_fine.json and --summary waveform_six waveform_six_fine. No active runs or cluster requests. [Redesign](redesign.md) QA0 and QH0 initial simple-well and basis checks passed, scripts written, training and evaluation yet to run. Plan redesign.py, redesign_eval.py, both again with fine grids and redesign_audit.py. Build small signed-complex spectrum calculator with sensitivity check, update draft result.md and check references, proofs and reproduction.
 
