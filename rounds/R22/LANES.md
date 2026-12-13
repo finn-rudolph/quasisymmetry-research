@@ -1,4 +1,4 @@
-Last updated 2026-12-13 06:27 by the orchestrator
+Last updated 2026-12-13 06:31 by the orchestrator
 
 # Round 22: lanes
 
@@ -60,7 +60,7 @@ its arclength derivative are algebraically independent at every point. Keep rank
   Killing field where $B\cdot K\ne0$. Check any identity against the
   [curved counterexamples](../../swarm/X77/REVIEW.md#L315).
 - **Linear transport in dimension two.** At denominator one treat unbounded tilt
-  above clock infinity over generic curvature. Compare [X159's approach](../../swarm/X159/NOTES.md)
+  above clock infinity over generic curvature. Compare [X159's approach](../../swarm/X159/result.md#recommendations-for-a-first-pair-lane)
   to the case without a first pair and [X152's restrictions](../../swarm/X152/REVIEW.md#open-questions-and-next-steps).
   Check [the residue test](../../swarm/X160/result.md#suggestion-for-the-separate-unbounded-tilt-lane).
   Keep all simultaneous harmonics, with the same real constants.
@@ -105,5 +105,5 @@ this table: the ID in the first column, the State in the last, starting with END
 | X156 | S6 §7.6. Circularity at zero Hessian with a nonzero quartic primitive | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 03:57, 5 h | ENDED 04:21, 5,400,376 tokens. ACCEPTED global symmetry for the entire zero-Hessian case. The quartic is round in physical normal coordinates. [Astra xhigh referee](../../swarm/X156/REVIEW.md) 3,791,756 tokens. |
 | X157 | S6 §7.6. Does a rank-one action primitive force a circular axis? | repository, Astra persistent, 12-15, 2 GB, cluster | 2026-12-13 04:13, 5 h | ENDED 06:27, 87,663,467 tokens. [CLAIM](../../swarm/X157/result.md) rank one forces a circular axis in both orientations, including flat residual minima. Astra xhigh referee running. |
 | X158 | S6 §7.3. Noncircular axis with cubic transport at denominator three | repository, Astra persistent, 4-7, 2 GB, cluster | 2026-12-13 04:15, 5 h | RUNNING. [Brief](../../swarm/X158/BRIEF.md) Include first cubic transport at denominator one if the argument extends. |
-| X159 | S6 §7.3. Can quadratic transport support a noncircular pressure axis? | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 04:40, 5 h | RUNNING. [Brief](../../swarm/X159/BRIEF.md) Prioritize denominator two. Include denominator one with both later cubic harmonics if possible. |
+| X159 | S6 §7.3. Can quadratic transport support a noncircular pressure axis? | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 04:40, 5 h | ENDED 06:30, 61,168,536 tokens. [CLAIM](../../swarm/X159/result.md) quadratic-first transport excluded at both denominators on real level-six germs. Astra xhigh referee running. |
 | X160 | S6 §7.3. First-degree transport in transcendence degree three | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-13 04:58, 5 h | ENDED 06:16, 36,774,437 tokens. [CLAIM](../../swarm/X160/result.md) a nonzero degree-one pair excludes dimension three. Astra xhigh referee running. |

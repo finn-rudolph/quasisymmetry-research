@@ -62,11 +62,11 @@ on 8e95003, the R21 close. R21's files are frozen.
 - X158 running on independent cubic argument and level-five classification.
   Cores 4–7, 2 GB, 5 h Astra Persistent. Also claims first-pair dimension three
   independently, now testing exceptional bounded shift in dimension two.
-- X159 running on first quadratic activation, both denominators. Cores 8–11, 2 GB, 5 h Astra Persistent.
+- X159 ended 06:30. CLAIM quadratic-first transport excluded for both denominators.
+  Astra xhigh referee on 8–11, 2 GB. See result.md for transfer to the first pair.
 - X160 ended 06:16. CLAIM first-degree transport excludes dimension three.
   Astra xhigh referee on 0–3, 3 GB. Next slot for the first-degree unbounded-tilt
-  case in dimension two. X158–160 informed 05:59. X157 claims full rank one, X159
-  claims full quadratic obstruction. Once reviewed, prioritize an audit of the
+  case in dimension two. X158–160 informed 05:59. Once reviewed, prioritize an audit of the
   complete chain of implications for Q1, explicitly naming any remaining inputs.
 - M178's referee found false positives for the automatic closure flags. Check the two
   errors independently and read `swarm/M178/REVIEW.md` before using the tool. M179,
