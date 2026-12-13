@@ -1,0 +1,10 @@
+disk 2 shape 136 61 30 29 curl 75
+disk 3 shape 3258 2530 717 1184 curl 2047
+T J opposite post Q (-5/4*J*d0*x + 27/2*J*x, 2*J*n*O + 21*d0*x - 234*x)
+T -J opposite post Q (5/4*J*d0*x - 27/2*J*x, -2*J*n*O + 21*d0*x - 234*x)
+second source R 1 determinant -24*w^5 - 4*w^3 + 8*w
+second source R 2/3 determinant -58*w
+second source R 7/16 determinant -3749745/131072*w
+half speed post C,Q 30*B^2
+full speed M log squared -20*Z^6*B^2 + 22*Z^4*h*d0*B - 6*Z^2*h^2*d0^2
+PASS

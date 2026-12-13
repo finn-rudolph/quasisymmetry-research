@@ -13,7 +13,7 @@ $$
 $$
 Here $e$ will be small positive. We extend the formulas analytically through $e=0$ to take variations. The cell length in $t$ is $2L=2\pi/b$. All unlisted transported additions vanish.
 
-**Second pair, $b=2$.** Take the matched conic of [X164](../X164/controls.md#the-two-tests-on-one-conic):
+**Second pair, $b=2$.** Take the matched conic of [X164](../X164/controls.md#the-two-tests-on-one-conic) with
 $$
  \sigma=-e\sin(2t)/K,\qquad \tau/n=r-1/K,\qquad
  (a_{22},b_{22}^{\rm osc})=\frac n4(1-2An^2r^2)(K\sigma,K-A).
@@ -24,7 +24,7 @@ $$
 $$
 This solves $\mathrm{pp}=0$ including at $e=0$. Our free parameter is $u$. At the reference value $u_0=\sqrt{55}/4$ the amplitude factor $1-2An^2r^2$ tends to $1-2/55\ne0$.
 
-**First pair, $b=1$.** Use the negative half-frequency branch from [the examples](examples.md), now letting $r$ vary:
+**First pair, $b=1$.** Use the negative half-frequency branch from [the examples](examples.md), now letting $r$ vary, with
 $$
  \sigma=e\sin t/K,\qquad \tau/n=r-3A/2+1/(2K),\qquad
  (a_{11},b_{11}^{\rm osc})=n v(-K\sigma,K-A).

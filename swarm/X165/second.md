@@ -24,12 +24,12 @@ This also gives a single sign test for the scalar part when the first pair is pr
 $$
  s(s+2)(s+3)(143492s^3-2805516s^2+16999595s-32205205).
 $$
-It has no positive rational root. The calculation uses the same recurrence for normalized $p,Y$ jets as Lemma 1, now initialized by $2,S$. In all three cases the three unknown series $z(x,P,Y)$ have **scalar** coefficients through order two. Indeed the leading values are scalar, the recursion has zero homogeneous kernel at every positive rational exponent through two, and the changes (1) to $Q,C$ have no effect through this order. The possible negative power of $z^4 M$ has been removed identically by $\Pi=0$ as in [the last slope test](../X161/slopes.md#divergent-tilt-and-0a1) ($\Pi=(12(b_{02}-b_{20})-d_0+2)b_{11}+4c_{21}$). Thus the moving part of $[z^2](nz^4 M)$ is exactly $4d(0)$ by (1). It cannot be scalar.
+It has no positive rational root. The calculation uses the same recurrence for normalized $p,Y$ jets as Lemma 1, now initialized by $2,S$. In all three cases the three unknown series $z(x,P,Y)$ have **scalar** coefficients through order two. Indeed the leading values are scalar, the recursion has zero homogeneous kernel at every positive rational exponent through two, and the changes (1) to $Q,C$ have no effect through this order. The possible negative power of $z^4 M$ has been removed identically by $\Pi=0$ as in [the last slope test](../X161/slopes.md#divergent-tilt-and-0a1) ($\Pi=(12(b_{02}-b_{20})-d_0+2)b_{11}+4c_{21}$). Thus the moving part of $[z^2] (nz^4 M)$ is exactly $4d(0)$ by (1). It cannot be scalar.
 * At bounded tilt and $y^2=-1/4$ use [the fast combination](../X161/growing.md#fast-speed-with-bounded-tilt) through $N_5-8(M_6+A M_5)/5$. Its free coefficients cancel with the first pair zero too. The moving part is $-(n^2c(0)+nA d(0))/50$. It cannot vanish because of the two opposite sine ratios and $n\ne0$.
 
-All other slope tests use bounds on the oscillator terms or identities valid when the first pair is zero. [ordinary.py](ordinary.py) adapts the exact signed and linearized jet routines of [X162](../X162/four.py). The mixed determinant is rational in $S^2$, equivalently conjugate the displayed test in [the output](ordinary.txt).
+All other slope tests use bounds on the oscillator terms or identities valid when the first pair is zero. [ordinary.py](ordinary.py) adapts the exact signed and linearized jet routines of [X162](../X162/four.py). For the other mixed root conjugate the rational identities in [the output](ordinary.txt), since $S^2<0$.
 
-## 2. Bounded speed, a common scaling below full speed
+## 2. Bounded speed and the three lower speeds
 
 Use [X161's Lemma 2](../X161/slow.md) for the surface, [projection §§1–3](projection.md#1-before-the-second-limit) for three dimensions. We now have $t,\partial,X,U,T,R,T_*,g$ as there. In both cases we can write
 $$
@@ -42,29 +42,23 @@ $$
  B t^{-2}\{2nH^2(1-X)(1+U)-8H^3 T-2I_2 H^4+7nH^6\}.       \tag{2}
 $$
 
-For all $R<1$ take **$Z=H/t^{2/3}$**, regardless of $R$. Use only Riccati and $\mathcal Q,\mathcal C,\mathcal M$ from here to the end of this section. At a new $Z$ degree $a>0$ and $t$ exponent $s$ the indicial rate is
+Use [the common scaling](projection.md#4-which-indicial-tests-survive-logarithms) $Z=H/t$ at every speed. Its argument through step 3 needs no first pair. The order-one spin and speed responses at $Z^3t$ have rate $S=3R-2$. By (2) and $[t]X=2ZT_*/(n(2-R))$ the growing $B$ source there for $\mathcal Q,\mathcal C,\mathcal M$ is
 $$
- S=s+(R-2/3)a,
+                         (0,-1/2,-12T_*) .
 $$
-with $\partial_l$ added on polynomials. At $s\le0$ this rate is nonpositive. By the [linear tests](../X161/matrix.md#linear-tests) there is no homogeneous kernel for any of the three possible $R<1$. This includes the double spin root $1/2$ at $R=1/2$, which is outside this range.
+Use the two ordinary absolute variation columns of [Lemma 3](../X161/matrix.md#linear-tests). For $R=2/3,7/16$ the augmented determinants from [modes.py](modes.py), [output](modes.txt) are respectively $-58T_*$ and $-3749745 T_*/131072$. Both contradict $B\ne0$, since independent homogeneous columns rule out higher logs.
 
-All coefficients are regular in $t$ in the exponent sense, and $X-1=O(t^{2/3})$. Here and below only finitely many $Z$ degrees are needed. Induct in $Z$ degree. At degree zero $X-1=O(t^2)$. The only explicit negative power of $t$ in (2) multiplies $X-1$ of earlier degree, so sources cannot produce negative exponents. Any first negative exponent at a new degree would violate the homogeneous rank, by taking its highest log power. Riccati then gives the stronger bound on $X-1$, since below $2/3$ the pivot $S-2$ is nonzero and every nonlinear term contains an earlier $X-1$ or its Euler derivative. In these inductions a factor of the new degree acting by $Z\partial_Z$ on a degree-zero series gives zero. This also justifies the same comparisons when $R=2/3$.
+At $R=1/2,\ g=0$ use just Riccati and the three rows $\mathcal Q,\mathcal C,\mathcal M$. There is a spin response at $Z^3t$ to be squared. To isolate its square, give $Z^a t^s$ weight $3s-a$. The triple has no negative weights and $X-1$ has weight at least two. Indeed these bounds hold at $Z$ degree zero. At a new positive degree $a$, a weight $h$ has indicial rate $S=h/3-a/6$, negative if $h\le0$. The only explicit negative weight in (2) multiplies an earlier $X-1$, of weight at least two, so no negative weight can enter by induction. The Riccati pivot at $h<2$ gives the stronger bound on $X-1$, since its explicit source has a factor $H$ of weight two, and earlier products use earlier $X-1$ factors. This proves the bounds with no common assumption on the sizes of the two unknowns.
 
-At $t$ order zero the first change to $(U,T)$ can only be at $Z^3$, by (2) and $[t^{2/3}]X$ starting at $Z^1$ with coefficient $2T_*/(n(2-R))$ by Riccati. For $g\ne0$ the new columns are the two usual absolute variations at $S=3R-2$, and the $B$ source
-$$
-                 (0,-1/2,-12T_*) .
-$$
-No logarithmic terms can help, since the homogeneous columns are independent. The determinants from [modes.py](modes.py), [output](modes.txt) are $-58T_*$ at $R=2/3$ and $-3749745 T_*/131072$ at $R=7/16$. Both contradict $B\ne0$.
-
-At $R=1/2,\ g=0$ the equations for $Z^3$ set $[Z^3t^0]U=0$ and $v=[Z^3t^0]T=-2B$ by $-v/4-B/2=0$. Then $[t^{2/3}](X-1)$ begins at $Z^4$ with coefficient $v/n$, since the Riccati rate is zero there. No source occurs at intermediate $Z$ degrees at $t$ order zero. At $Z^6t^0$ the unforced rows $\mathcal Q,\mathcal M$ use a $U$ variation of rate $-1$ and the square of the spin of rate $-1/2$. There is no linear spin column. The former solves for $[Z^6t^0]U=3v^2$ and the latter leaves $2v^2$. Include (2) to obtain
+At weight zero, the first change to $U,T$ can only occur at $Z^3t$. In the leading term of (2) one needs the weight-two part of $X-1$, which by Riccati itself comes only from the weight-zero spin or products with earlier weight-two changes of $X$. Thus the oscillator cannot contribute earlier. At $Z^3t$ the equations set the $U$ variation to zero and $v=[Z^3t]T=-2B$ by $-v/4-B/2=0$. Then the weight-two part of $X-1$ starts at $Z^4t^2$ with coefficient $v/n$ since the Riccati rate is zero there. There is no intermediate weight-zero source before $Z^6t^2$. At this last monomial the unforced $\mathcal Q,\mathcal M$ use a $U$ variation of rate $-1$ and the square of the spin of rate $-1/2$. There is no linear spin column. The former solves for $[Z^6t^2]U=3v^2$ and the latter leaves $2v^2$. Include (2) to obtain
 $$
                      2v^2-3Bv-8Bv=30B^2\ne0 .
 $$
-The jet rule in this check uses $H\partial^iY$ varying by $(-1)^i v$ at $Z^3$, since $S-R=-1$. All sources here are constant in $l$, and the stated $U$ pivots are nonzero.
+The jet rule in this check uses $H\partial^iY$ varying by $(-1)^i v$ at $Z^3t$, since $S-R=-1$. All sources here are constant in $l$, and the stated $U$ pivots are nonzero.
 
 ## 3. Full speed with nonzero limiting spin
 
-At $R=1$ set $Z=H/t$. Use the [zero and first order bounds](projection.md#4-which-indicial-tests-survive-logarithms), which still apply without the first pair, through the lower bound $3/5$. Thus $[t]X=2ZT_*/n$. At $Z^3t$ the same source $(0,-1/2,-12T_*)$ occurs by (2). All unforced explicit terms at rate one have degree one. The determinant of the two homogeneous columns and this source at rate one is
+At $R=1$ the same source $(0,-1/2,-12T_*)$ occurs at $Z^3t$. The determinant of the two homogeneous columns and this source at rate one is
 $$
                   -4T_*(2g-1)(3g+2).
 $$

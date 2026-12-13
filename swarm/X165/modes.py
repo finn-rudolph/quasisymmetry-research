@@ -58,10 +58,10 @@ def term(polys,r,t,loss,pair=0,sign=1,diff=False):
 
 def first(ps):
     r=s.S.One
-    for g in [-1,q(1,2)]:
-        t=s.sqrt(g)
+    for g,sign in [(-1,1),(-1,-1),(q(1,2),1),(q(1,2),-1)]:
+        t=sign*s.sqrt(g)
         rel={B:0,F:0}
-        print('g',g)
+        print('g',g,'spin',t)
         # Rate one response at Z, after the Riccati comparison.
         v1=(columns(ps,r,t,1,2*t/n).subs(v,t*a)+term(ps,r,t,1)).subs(rel)
         aa=s.solve(v1[0],a)[0]
@@ -82,7 +82,8 @@ def first(ps):
 
 def second(ps):
     rr=q(2,3)
-    for r,t,want in [(rr,s.I,-58*s.I),(q(7,16),s.sqrt(2)/8,-3749745*s.sqrt(2)/1048576),
+    for r,t,want in [(rr,s.I,-58*s.I),(rr,-s.I,58*s.I),
+                     (q(7,16),-s.sqrt(2)/8,3749745*s.sqrt(2)/1048576),(q(7,16),s.sqrt(2)/8,-3749745*s.sqrt(2)/1048576),
                      (s.S.One,T,-4*T*(2*T**2-1)*(3*T**2+2))]:
         mr=columns(ps,r,t,S,0)[:3,:].jacobian((a,v))
         src=term(ps,r,t,3,2)+2*t/(n*(2-r))*term(ps,r,t,2,2,1,True)
@@ -94,9 +95,9 @@ def second(ps):
             z=mr.subs(S,1)*s.Matrix([1,T])
             print('Riccati restricted',list(map(s.factor,z[:2])))
             assert s.expand(z[1]-3*T*z[0])==0
-    for g in [q(-2,3),q(1,2)]:
-        print('transverse',g)
-        t=s.sqrt(g)
+    for g,sign in [(q(-2,3),1),(q(-2,3),-1),(q(1,2),1),(q(1,2),-1)]:
+        print('transverse',g,'sign',sign)
+        t=sign*s.sqrt(g)
         j0=columns(ps,s.S.One,t,S).jacobian((x,a,v)).subs({B:0,F:0})
         det=s.factor(j0[:2,1:].det())
         print('QC',det,'rational roots',s.ground_roots(det,S))

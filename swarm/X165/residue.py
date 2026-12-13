@@ -16,11 +16,11 @@ def calc(rows):
     d = b.d
     # e is a perturbation of rate S. Equations are polynomial in the
     # normalized jets. Compute their values and differentials at constants.
-    def first(g,S,dx=1):
+    def first(g,S,dx=1,sign=1):
         G = s.Rational(g)
         val = {b.X:1,b.B:0,b.F:0,b.E:-s.S.Half-3*G,b.C0:(58*G**2+8*G+1)/6}
         change = {b.X:dx}
-        T = s.sqrt(G)
+        T = sign*s.sqrt(G)
         v0 = z*T
         for i in range(10):
             val[b.P[i]],val[b.V[i]]=0,(-1)**i*T
@@ -44,12 +44,12 @@ def calc(rows):
         print('zero rate',key,f,'at a=3:',f.subs(a,3))
         assert f==6-2*a if key=='Q' else f.subs(a,3)==-8
 
-    for g in [-1,s.S.Half]:
-        t1=first(g,1,0)
+    for g,sign in [(-1,1),(-1,-1),(s.S.Half,1),(s.S.Half,-1)]:
+        t1=first(g,1,0,sign)
         minor=s.linear_eq_to_matrix([t1[k] for k in 'QC'],[a,z])[0].det()
-        print('spin square',g,'rate-one QC determinant',minor)
+        print('spin square',g,'sign',sign,'rate-one QC determinant',minor)
         assert minor!=0 and not minor.free_symbols
-        q,c,m,n=first(g,2).values()
+        q,c,m,n=first(g,2,1,sign).values()
         for k,f in zip('QCMN',[q,c,m,n]):
             print(' ',k,f)
         if g==-1:

@@ -14,7 +14,7 @@ The $\mathcal Q,\mathcal C$ determinants with $X$ fixed are $(S-3)(S-2)(5S-3)/2$
    $$
    (2ZT_*/n-V)2ZT_*/n=(2ZT_*/n)^2-2ZW/n .
    $$
-   Thus $[Z]W=T_*[Z]V$. This needs only $[Z^2t^2]$. In the $Zt$ equations the first pair contributes nothing, since its growing leading coefficient needs $[t Z^0](X-1)=0$. The second and cubic pairs have higher $Z$ degree. The two comparisons are
+   Thus $[Z]W=T_*[Z]V$. This needs only $[Z^2t^2]$. In the $Zt$ equations the first pair contributes nothing, since its growing leading coefficient needs $[t Z^0] (X-1)=0$. The second and cubic pairs have higher $Z$ degree. The two comparisons are
 
    | $g$ | $\mathcal Q$ solves for $[Z]V$ | remaining $\mathcal C$ |
    |---|---|---|
@@ -37,8 +37,12 @@ The calculation uses just first variations. [modes.py](modes.py), [output](modes
 $$
  v_0=v',\qquad v_{i+1}=(S-R)v_i+(u'-x')(-R)^iT_*.
 $$
-The two signs of $T_*$ follow by changing the sign of the square root in the identities (at $g=-1$ conjugate with the extraneous $j$ already canceled by normalization). The real profile values used here are as in [the residue test](projection.md#5-the-residue-tilt-cannot-move). A single complex polarization would lose the last contradiction. The quadratic comparison of X162 remains useful for a one-sided variant in the right orientation.
+The check runs both square roots at each $g$. Conjugating the normalized identities gives the opposite choice of $j$. The real profile values used here are as in [the residue test](projection.md#5-the-residue-tilt-cannot-move). A single complex polarization would lose the last contradiction. The quadratic comparison of X162 remains useful for a one-sided variant in the right orientation.
+
+As a second internal check, [direct.py](direct.py), [output](direct.txt) start from X161's [complex disk](../X161/complex_disk.py) via the longitudinal equation in [corner.py](../X161/corner.py). They substitute $H=tZ$, $P/(jn)=U-X$ for the unshifted log-curvature speed, and $H(\tau-I_2)=T-nH^3$ before taking the clock coefficients. After grouping the explicit powers and the oscillator poles, all shifts are nonnegative. The check differentiates with $\partial=t\partial_t+\partial_l+(X-U-1)Z\partial_Z$ modulo $t^3$. In the last first-pair comparison it uses the already forced vanishing of $[Z^0t^2]X$ and the order-one $U$ solution through degree one. It also verifies the three second-pair determinants at $b_{11}=c_{21}=0$ and the two zero-spin obstructions in [the companion proof](second.md) by direct series substitution. The general-profile determinants are checked in the first program.
 
 Run from the root
 
     PYTHONDONTWRITEBYTECODE=1 SW_THREADS=1 SW_MEM_GB=2 swarm/sw run X165 -u swarm/X165/modes.py
+
+    PYTHONDONTWRITEBYTECODE=1 SW_THREADS=1 SW_MEM_GB=2 swarm/sw run X165 -u swarm/X165/direct.py

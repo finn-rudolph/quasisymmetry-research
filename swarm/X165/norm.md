@@ -130,7 +130,7 @@ Run from the root
 
     PYTHONDONTWRITEBYTECODE=1 SW_THREADS=1 SW_MEM_GB=2 swarm/sw run X165 -u swarm/X165/norm.py
 
-The comparison starts from [X152's polar exporter](../X152/rates.py), tests the changes and degree bounds and checks its unforced specialization against [X151](../X151/polar.py). It uses [X153's coordinates](../X153/hnormal.py) only for the old normal columns. The prior projective degree and rank tests cited above are used as accepted inputs. This is an internal extension of those checks. In particular this is **not** a proof of nonexistence at P4. It leaves all dimension-two and dimension-three tests beyond the bound to a separate argument.
+The comparison starts from [X152's polar exporter](../X152/rates.py), tests the changes and degree bounds and checks its unforced specialization against [X151](../X151/polar.py). It uses [X153's coordinates](../X153/hnormal.py) only for the old normal columns. The prior projective degree and rank tests cited above are used as accepted inputs. This is an internal extension of those checks. Nonexistence at P4 would require further work on the two remaining dimensions.
 
 ## 3. The third coordinate in a real germ
 
@@ -145,7 +145,7 @@ Thus $Y=t_0p+b_0$ with real $t_0,b_0$ in this extension. Indeed the two partials
 As in G §1, $A,W=O(p)$ and $L=O(p^2)$. In detail, if $m>1$ is the maximum growth of $A,W,\sqrt L$ in $p$, $D$ increases growth by at most $m$ using $Dp/p=A-WY/p$ and the two base derivatives. Then
 $W=D(t_0+b_0/p)/(1+(Y/p)^2)=o(p^m)$, so also $L=o(p^{2m})$. The principal quartic of §1 at pure $A$ is $16\alpha^4$ in normalized variables, impossible. With scale $p$ now the limiting $X$ is zero. Put $\alpha=\lim A/p$, $\beta=\lim W/p$, $s=\lim L/p^2$.
 
-If $t_0$ varies, the principal direction must belong to the conic A in §1 by the single-quartic curve bound, since $u=1$ and $1+t_0^2\ne0$. If $t_0$ is scalar then $\beta=s=0$ and the scalar comparisons of [G §3](../X152/directions.md#3-neither-pair-at-leading-size) give $\alpha=0$ or $2/3$. The latter leaves $4(117t_0^2+145)/81$ in the quartic, impossible by reality **without** the $C_{43}$ comparison. At zero one has $t_0=\pm1$, again on A.
+If $t_0$ varies, the principal direction must belong to the conic A in §1 by the single-quartic curve bound, since $u=1$ and $1+t_0^2\ne0$. If $t_0$ is scalar then $\beta=s=0$ and the scalar comparisons of [G §3](../X152/directions.md#3-neither-pair-at-leading-size) give $\alpha=0$ or $2/3$. The latter leaves $4(117t_0^2+145)/81$ in the quartic in G’s normalization, impossible by reality **without** the $C_{43}$ comparison. At zero one has $t_0=\pm1$, again on A.
 
 In both cases use [G §3's linear correction](../X152/directions.md#correction-with-a-variable-direction) for the three deviations $V$ from the conic and $e=1/p$. Only the quartic and derivatives through seven enter. The two forcing columns can be omitted, since both normalized amplitudes are $o(e)$, also clear from $c^i m^b=O(e^{i+2b})$ with $i+2b\ge2$ in §1 at $1+t_0^2\ne0$. The three columns of $L$ in that comparison and $R=xR_x+NR_N+I_2R_I$ have rank four, including at both constant directions. Indeed $R_N$ is independent of all the other listed columns, and $N\ne0$. Apply the rank after dividing by the largest of the four small entries in $(V,e)$, following the conic at the current $Y/p$ as in G. Contradiction.
 

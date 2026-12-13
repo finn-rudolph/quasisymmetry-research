@@ -45,7 +45,7 @@ def lower(first):
     J=s.cancel(Q.diff(v))
     assert s.cancel(Q.subs(v,-H/J))==0
     pp=s.cancel(pp.subs(Z,56/D))
-    assert s.cancel(pp.subs(A,1)-2*r+q(7,2))==0
+    assert s.cancel(pp.subs(A,1)-2*r+s.Rational(7,2))==0
     W=s.expand(D.subs(A,1)/56+(r-1)**2)
     root=21*r*r-22*r-6
     assert s.expand(W-4-root/14)==0
