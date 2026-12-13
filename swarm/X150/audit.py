@@ -85,6 +85,10 @@ def formulas():
     ident(T-(WV(1,2,x,b,e)*(1+4*x)/(b-2)**2-1-2*x*L)/(4*x))
     print("General identities for (18) and wave transfer agree")
     P0=(-p/f**2-2*r*b*b-r*r*b*h)/D
+    rhs=((j**2/r-4*r*b**2/(A*D))*g**2-4*r*b*k**2*g/A**2
+         +2*(1+r*r*b*k)*h*g/(A*D)+2*b*(b-2*g/A)*p/(D*f**2))
+    ident(sp.together(v(h,P0)-rhs))
+    print("General shear and pressure formula (62) agrees")
     V=v(h,P0).subs({j:2,k:1})
     A=1+r*r
     ident(V-((b-1)*((4/r-4*r*b*b/(A*D))*(b-1)-4*r*b/A**2+2*(1+r*r*b)*h/(A*D))+2*b*(b-2*(b-1)/A)*p/(D*f**2)))
@@ -92,6 +96,17 @@ def formulas():
     ident(V.subs(c).diff(e).subs(e,0))
     ident(P0.subs(c).diff(e).subs(e,0)+r**2*h/A+6*r*s/A**2)
     print("Pressure substitution (40) and tuning coefficient (9) agree")
+    # Mixed derivative at b=1, J_p=J_p'=0 and v=0. h=b', u=v'.
+    u,C=sp.symbols("u C")
+    z=u/2
+    delta_U=-2*r*f*z
+    F2=r*f**2*h**2/A
+    V0=V.subs(b,1)*f**2
+    du=-f*h*C/(2*F2-V0)
+    jac=(2-r*h)*u/(A*f)
+    angle=-h*delta_U/(f**2*A)
+    ident((jac+angle).subs(u,du)/h+C/(r*f**2*h**2-p))
+    print("Mixed derivative (24) includes the angular cancellation")
 
 if __name__=='__main__':
     ctx.cap=8

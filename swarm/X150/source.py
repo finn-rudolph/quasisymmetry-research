@@ -54,7 +54,7 @@ def run():
     assert Lp.subs(series).limit(r,0)==2*c
     assert x.subs(series).series(r,0,1).removeO()==0
     assert (z-x).subs(series).series(r,0,3).removeO()==0
-    assert formula.subs(series).series(r,0,3).removeO()==0
-    print("Regularity cancellations for the source and the chosen particular displacement agree")
+    assert formula.subs(series).series(r,0,5).removeO()==-16*r**3
+    print("The source starts with -16 r^3 and the chosen displacement has the regular axis form")
 if __name__=='__main__':
     run()

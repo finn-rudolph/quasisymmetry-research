@@ -7,7 +7,7 @@
 \]
 Here $e=8\sigma$ in the original units, $a$ is half the original radius and we use the root continuing from $a_0$. Take the bend and the nonzero first wave $(1,-2)$ in scaled units. On $-1/930<e<0$ a **necessary** condition for smooth second-order force balance from the regular axis through the crossing is that $e$ belong to a discrete subset of this interval. There may be exceptional values accumulating at zero. There is no assertion that any exceptional value works. The obstruction is independent of the second-order trace. For all sufficiently small negative $e$, allowing arbitrary additional first variations subject to a QH trace with the indicated nonzero fundamental does not change it, as shown below.
 
-The strategy is to show that the analytic axis matching scalar is nontrivial by finding a pole on its continuation to positive shear. This avoids having to detect a very small mismatch directly on the negative real axis.
+The strategy is to show that the analytic axis matching scalar is nontrivial by finding a pole on its continuation to positive shear. This avoids having to detect a very small mismatch directly on the negative real axis. A separate calculation in [zeros.md](zeros.md) now certifies sign changes directly, and hence the existence of exceptional matches for the second-order problem.
 
 ## 1. Continuation and the pole criterion
 
