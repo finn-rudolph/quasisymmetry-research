@@ -1,0 +1,86 @@
+rho=0 periods=1:
+circuit: T = 3.8227389888098 (parameter), L = 3.8227389888098 (arclength), Theta = 6.75242, Gauss-Legendre s=6 (order 12), tree composition, DOP853 cross-check
+position: dX = [ 2.578243177707353e-01,  2.377196068540055e+00, -1.348040678389747e+00] (along T0, N0, B0)
+          |dX|/L = 7.180583e-01   err_int 2.4e-14  err_cross 1.9e-15  err_input 2.9e-14  -> MISMATCH
+frame:    theta = 2.094395102393198 rad = 0.666666666666668 pi, ||M-I||_F = 2.449490e+00
+          axis = [ 9.821970415232e-01 -1.978106439906e-16  1.878535909240e-01]
+          err_int 2.4e-14  err_cross 8.0e-15  err_input 2.7e-14  -> MISMATCH
+screw:    pitch = -3.663736e-15 +- 3.2e-13, perpendicular 2.744950e+00; repetitions to close (if T-periodic): 3
+closed: False   (orthogonality defect 2.4e-14)
+refinement (N, |dX|/L, theta, change pos, change theta):
+        24  7.1805833152913257e-01  2.0943951023931762e+00  nan  nan
+        48  7.1805833152916176e-01  2.0943951023932015e+00  1.4e-13  1.1e-12
+        96  7.1805833152916343e-01  2.0943951023931984e+00  1.8e-15  4.5e-16
+   Bishop (X31 integrator) vs Frenet: |dX diff|/L = 2.2e-15, frame diff angle = 5.3e-16
+rho=0 periods=3:
+circuit: T = 11.4682169664294 (parameter), L = 11.4682169664294 (arclength), Theta = 20.2573, Gauss-Legendre s=6 (order 12), tree composition, DOP853 cross-check
+position: dX = [-1.776356839400250e-15,  2.697841949839130e-14,  2.414735078559715e-15] (along T0, N0, B0)
+          |dX|/L = 2.366929e-15   err_int 7.2e-14  err_cross 6.3e-15  err_input 8.3e-14  -> returns
+frame:    theta = 0.000000000000002 rad = 0.000000000000001 pi, ||M-I||_F = 3.597734e-14
+          axis = None
+          err_int 7.2e-14  err_cross 7.8e-15  err_input 8.1e-14  -> returns
+screw:    pitch = 2.714446e-14 +- 1.8e-12, perpendicular 0.000000e+00; repetitions to close (if T-periodic): 1
+closed: True   (orthogonality defect 7.2e-14)
+refinement (N, |dX|/L, theta, change pos, change theta):
+        71  1.9767870918348522e-12  1.1798349886133207e-11  nan  nan
+       142  4.3814876985097626e-15  3.5279638028225443e-15  2.0e-12  1.2e-11
+       284  2.3669290856767836e-15  2.2166813513132961e-15  2.0e-15  1.9e-15
+   Bishop (X31 integrator) vs Frenet: |dX diff|/L = 2.4e-15, frame diff angle = 2.2e-15
+   mpmath 40 digits, 3 periods: {'dps': '40', 'N': '144', 'stages': '12', 'L': '11.4682', 'pos': '1.96467e-17', 'theta': '4.34513e-16', 'change_pos': '9.13467e-24', 'change_theta': '6.44562e-23', 'orthogonality': '8.38368e-36', 'seconds': 66.03455972671509}
+rho=0.2 periods=1:
+circuit: T = 3.88436444318889 (parameter), L = 3.88436444318889 (arclength), Theta = 6.58755, Gauss-Legendre s=6 (order 12), tree composition, DOP853 cross-check
+position: dX = [-5.170497727304529e-02,  2.268451791730393e+00, -1.308670230600566e+00] (along T0, N0, B0)
+          |dX|/L = 6.743400e-01   err_int 2.2e-14  err_cross 3.0e-15  err_input 2.8e-14  -> MISMATCH
+frame:    theta = 2.094395102393199 rad = 0.666666666666668 pi, ||M-I||_F = 2.449490e+00
+          axis = [ 9.992204101565e-01  6.874864539439e-16 -3.947875285143e-02]
+          err_int 2.2e-14  err_cross 9.3e-15  err_input 2.6e-14  -> MISMATCH
+screw:    pitch = -1.477984e-15 +- 3.1e-13, perpendicular 2.619383e+00; repetitions to close (if T-periodic): 3
+closed: False   (orthogonality defect 2.2e-14)
+refinement (N, |dX|/L, theta, change pos, change theta):
+        23  6.7434004803173331e-01  2.0943951023828320e+00  nan  nan
+        46  6.7434004803320069e-01  2.0943951023932019e+00  4.0e-12  1.3e-11
+        92  6.7434004803320258e-01  2.0943951023931993e+00  2.1e-15  1.0e-15
+   Bishop (X31 integrator) vs Frenet: |dX diff|/L = 1.7e-15, frame diff angle = 1.3e-15
+rho=0.2 periods=3:
+circuit: T = 11.6530933295667 (parameter), L = 11.6530933295667 (arclength), Theta = 19.7626, Gauss-Legendre s=6 (order 12), tree composition, DOP853 cross-check
+position: dX = [-2.164934898019055e-15,  2.359223927328458e-14, -2.366596502101359e-15] (along T0, N0, B0)
+          |dX|/L = 2.043172e-15   err_int 6.8e-14  err_cross 7.4e-15  err_input 8.1e-14  -> returns
+frame:    theta = 0.000000000000001 rad = 0.000000000000000 pi, ||M-I||_F = 3.389344e-14
+          axis = None
+          err_int 6.8e-14  err_cross 9.2e-15  err_input 7.9e-14  -> returns
+screw:    pitch = 2.380927e-14 +- 1.8e-12, perpendicular 0.000000e+00; repetitions to close (if T-periodic): 1
+closed: True   (orthogonality defect 6.8e-14)
+refinement (N, |dX|/L, theta, change pos, change theta):
+        67  3.0306973814930024e-12  2.0546677874013973e-11  nan  nan
+       134  4.1975837173514965e-15  3.0086618868895758e-15  3.0e-12  2.1e-11
+       268  2.0431719052623531e-15  1.2039856782809787e-15  2.2e-15  4.0e-15
+   Bishop (X31 integrator) vs Frenet: |dX diff|/L = 2.0e-15, frame diff angle = 1.2e-15
+   mpmath 40 digits, 3 periods: {'dps': '40', 'N': '144', 'stages': '12', 'L': '11.6531', 'pos': '4.17046e-17', 'theta': '9.33574e-16', 'change_pos': '9.04497e-24', 'change_theta': '6.92186e-23', 'orthogonality': '7.98992e-36', 'seconds': 43.70292592048645}
+rho=0.4 periods=1:
+circuit: T = 3.86967010415574 (parameter), L = 3.86967010415574 (arclength), Theta = 6.32868, Gauss-Legendre s=6 (order 12), tree composition, DOP853 cross-check
+position: dX = [-3.511288400274593e-01,  2.124086753200056e+00, -1.174999311804461e+00] (along T0, N0, B0)
+          |dX|/L = 6.338225e-01   err_int 2.0e-14  err_cross 2.8e-15  err_input 2.7e-14  -> MISMATCH
+frame:    theta = 2.094395102393198 rad = 0.666666666666668 pi, ||M-I||_F = 2.449490e+00
+          axis = [ 9.581334207926e-01  1.158735308186e-16 -2.863221052596e-01]
+          err_int 2.0e-14  err_cross 1.4e-14  err_input 2.5e-14  -> MISMATCH
+screw:    pitch = -9.436896e-16 +- 2.9e-13, perpendicular 2.452684e+00; repetitions to close (if T-periodic): 3
+closed: False   (orthogonality defect 2.0e-14)
+refinement (N, |dX|/L, theta, change pos, change theta):
+        21  6.3382253562995750e-01  2.0943951023692864e+00  nan  nan
+        42  6.3382253563432489e-01  2.0943951023931997e+00  9.6e-12  3.2e-11
+        84  6.3382253563432667e-01  2.0943951023931984e+00  2.0e-15  3.1e-15
+   Bishop (X31 integrator) vs Frenet: |dX diff|/L = 1.8e-15, frame diff angle = 4.0e-16
+rho=0.4 periods=3:
+circuit: T = 11.6090103124672 (parameter), L = 11.6090103124672 (arclength), Theta = 18.986, Gauss-Legendre s=6 (order 12), tree composition, DOP853 cross-check
+position: dX = [ 1.221245327087672e-15,  2.087219286295294e-14,  5.551115123125783e-17] (along T0, N0, B0)
+          |dX|/L = 1.801012e-15   err_int 6.1e-14  err_cross 4.5e-15  err_input 7.8e-14  -> returns
+frame:    theta = 0.000000000000001 rad = 0.000000000000000 pi, ||M-I||_F = 3.044386e-14
+          axis = None
+          err_int 6.1e-14  err_cross 1.0e-14  err_input 7.6e-14  -> returns
+screw:    pitch = 2.090796e-14 +- 1.7e-12, perpendicular 0.000000e+00; repetitions to close (if T-periodic): 1
+closed: True   (orthogonality defect 6.1e-14)
+refinement (N, |dX|/L, theta, change pos, change theta):
+        63  8.7543796546023605e-12  7.1769246842397510e-11  nan  nan
+       126  3.8494892942722603e-15  7.5683944254816160e-15  8.8e-12  7.2e-11
+       252  1.8010117475562092e-15  6.3461677541197209e-16  2.2e-15  7.2e-15
+   Bishop (X31 integrator) vs Frenet: |dX diff|/L = 1.8e-15, frame diff angle = 6.3e-16
