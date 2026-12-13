@@ -1,0 +1,17 @@
+C32 484 terms, bounds 4 3
+H 2258 terms, bounds 6 4
+F 55 terms, bounds 3 2
+R = -32*v**4 + 32*v**3*y + 8*v**3 - 20*v**2*y**2 + 80*v**2*y + 45*v*y**3 + 98*v*y**2 - 72*v*y - 176*v + 45*y**3 - 32*y**2 - 40*y + 64
+Two resultants nonzero. Only stationary zero is (1,1).
+C at (1,1) times k^2 = 14*k^2*T0 - 13*k^2*I2 + 37*nu
+infinity v*(-32*v**3 + 32*v**2*y - 20*v*y**2 + 45*y**3)
+second chart linear parts and regularity at lambda=0 checked
+Euler identities for area and squared speed checked
+Q2 quadratic term, p=0 and constant-vector cases checked
+[(12, 110), (10, 1619), (9, 200), (8, 4428), (7, 788), (6, 6812), (5, 1513), (4, 6841), (3, 1695), (2, 4478), (1, 1007), (0, 1522)]
+weight 12 0
+weight 11 0
+weight 10 241
+at (1,1) 10584/5*ni^3*k^2*T0 - 9828/5*ni^3*k^2*I2 - 6588/5*ni^2
+normalized 98*k^2*T0 - 91*k^2*I2 - 61*nu
+EXACT_ALGEBRAICITY_COEFFICIENTS_PASS
