@@ -1,0 +1,18 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+DA and D^2 W pivots 8G/3 and -G. Q3 has W1^2 coefficient 4G/k^2.
+I/j 1
+a regular 4 terms, section agrees
+reciprocal angle leading 1 a*b + 2*a
+s regular 28 terms, section agrees
+reciprocal angle leading 1 2*b^2 + 2*b*s + b*y - 2*s - 2*y
+R regular 382 terms, section agrees
+reciprocal angle leading -2 1/2*J*c*u*n - 1/2*c*u*n*H - u*a^2 + u*b^2 + 1/4*u*b*y + 2*u*b - u*s - 1/4*u*z - 8*b - 32
+I/j -1
+a regular 4 terms, section agrees
+reciprocal angle leading 1 a*b + 2*a
+s regular 28 terms, section agrees
+reciprocal angle leading 1 2*b^2 + 2*b*s + b*y - 2*s - 2*y
+R regular 382 terms, section agrees
+reciprocal angle leading -2 -1/2*J*c*u*n - 1/2*c*u*n*H - u*a^2 + u*b^2 + 1/4*u*b*y + 2*u*b - u*s - 1/4*u*z - 8*b - 32
+regularity and both reciprocal charts checked

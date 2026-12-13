@@ -23,4 +23,5 @@ N -1 constant -172/15*A + 688/15*G
 N -1 indicial (-1/15, [(3*m^3*A + 32*m^3*G - 14*m^3*U + m^2*A + 160*m^2*G - 46*m^2*U + 20*m*A - 720*m*G + 126*m*U + 208*A - 1248*G + 216*U, 1)])
 N -2 constant 0
 N -2 indicial (-1/15, [(3*m^3*A + 56*m^3*G - 20*m^3*U + 4*m^2*A + 864*m^2*G - 252*m^2*U - 108*m*A + 3232*m*G - 856*m*U - 16*A + 3456*G - 1056*U, 1)])
+Euler ties at -1,-2,-2/3,2/3 checked
 done

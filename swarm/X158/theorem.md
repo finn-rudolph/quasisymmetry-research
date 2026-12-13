@@ -19,6 +19,31 @@ projected displacement. Thus **level five excludes active cubic
 transport on a closed axis**, while the full local conclusion uses
 level six.
 
+## Review guide
+
+This theorem and its P5 refinement are self-contained within the
+following five notes and their stated prior results. They do not
+depend on the work on first or second degree in this lane.
+
+|Question|Argument|Exact checks|
+|---|---|---|
+|Which equations change at P5?|§1 below|[transport](brief/transport.txt)|
+|Can the lower data be transcendental?|[A](algebraicity.md)|[mixed](check_mixed.txt), [secondary](secondary.txt), [replay](audit.txt)|
+|Which algebraic data require a test?|[L](places.md)|[pole identities](logarithmic.txt)|
+|Which of the two candidates reach P6?|[C](conics.md)|[elimination](conic_cert.txt), [disk curl](curl_check.txt)|
+|Is P5 enough for a closed axis?|[S](sharpness.md)|[Sturm and real intervals](survivor.txt), [all 70 coefficients](point_check.txt), [frame](closure.txt)|
+
+To replay just these computations, run from the repository root.
+
+~~~sh
+export SW_MEM_GB=2 SW_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+swarm/sw run X158 swarm/X158/brief/transport.py --compare || exit 3
+for f in check_mixed secondary audit logarithmic conic_cert curl_check survivor point_check closure
+do
+    swarm/sw run X158 swarm/X158/$f.py || exit 3
+done
+~~~
+
 Use the conventions and recurrence of
 [the disk equations](../X152/axis.md#1-necessary-rows-directly-from-the-embedding)
 specified in the brief. Equivalently these are the

@@ -1,0 +1,8 @@
+regular Q 73 terms, opposite phases and index-one cubic absent through order one
+regular C 470 terms, opposite phases and index-one cubic absent through order one
+regular M 1766 terms, opposite phases and index-one cubic absent through order one
+regular N 5272 terms, opposite phases and index-one cubic absent through order one
+Q, -j C with Q_i=0 4/3*P0 + 2/3*P1 -1/2*D - 2*P0^3 + 4*P0^2 - 2*P0
+M at P=1,D=0 -2*J*e*v*b11 - 24*z + 2*v*b20 - 2*v*b02 - 3*v + 24
+N at P=1,D=0 16/15*J*e*v*b11 + 128/5*z - 16/15*v*b20 + 16/15*v*b02 + 8/5*v + 3/5*w - 128/5
+degenerate branch checked

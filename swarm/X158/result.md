@@ -8,7 +8,7 @@ pressure derivative and a nonzero displacement in every repeat.
 It fails $C_{52}$ at P6. All statements here keep the phases and
 use the actual forced reconstruction.
 
-## Results and evidence
+## Cubic results and evidence
 
 These proofs are **CLAIM** with internal checks. Computations called
 exact use rational identities or rigorous real balls. The
@@ -16,6 +16,8 @@ exact use rational identities or rigorous real balls. The
 P6 obstruction and the algebraicity result for its Fourier clock.
 The overlap is a single mathematical conclusion. That review does
 not grade the proof here or the new P5 sharpness claim.
+[The cubic review guide](theorem.md#review-guide) lists the
+five notes and a single replay sequence for this question alone.
 
 * [Theorem T](theorem.md) proves the P6 statement on arbitrary smooth
   arcs, including both cubic harmonics simultaneously and arbitrary
@@ -52,6 +54,16 @@ not grade the proof here or the new P5 sharpness claim.
   $(0.0855,0.0856)$. The half turns give a nonzero displacement
   component linear in the repeat count. There is no frame or
   embeddedness loophole in this obstruction.
+
+## Additional work on earlier transport
+
+**With an active first pair, the tilt must have a pole above
+generic curvature at every place over either clock endpoint.**
+This new dimension-two conclusion is a CLAIM with internal checks.
+For review use [the nonexceptional case](first_surface.md) and
+[the exceptional case](zero_shift.md) together. Neither case is
+needed for the cubic result.
+
 * [Proposition W+](quadratic.md), **additional CLAIM**, handles
   first activation at degree two on the regular signed section
   of X152 W, allowing both cubic harmonics. It excludes that
@@ -73,13 +85,25 @@ not grade the proof here or the new P5 sharpness claim.
   and [a second chart for $t=\infty$](first_horizon.md).
   [Rational bases](first_cert.txt), [charts](first_chart.txt),
   [last two slots](first_infinity.txt). This is a separate route
-  from X160's proposed matching of scales.
+  from [X160's accepted result](../X160/REVIEW.md).
 * [A surface extension](first_surface.md), **additional CLAIM**,
   shows the same impossibility in dimension two at a bounded-tilt
   clock place with shifted residue $s_0\ne-In$. It extends X159's
   fast clock combination to both earlier pairs. The surviving
   first frequency would require $E=89/36$ and simultaneously
   $1536E^2+1988E+456=0$ by [exact substitution](first_clock.txt).
+* [Proposition Z](zero_shift.md), **additional CLAIM**, excludes
+  the remaining bounded residue $s_0=-In$. The
+  [projection](zero_chart.md) handles both earlier pairs and
+  both cubic harmonics. The [moving angle](zero_angle.md) and
+  [constant angle](zero_stationary.md) arguments recover a
+  second Euler variable on a divisor. At the last
+  [singular scale](zero_scale.md) use X160's matching lemma.
+  The first correction satisfies a factored linear equation
+  and the remaining rows have incompatible multipliers. See
+  [projection check](shift.txt), [first source zero](shift_p0.txt),
+  [quadratic source nonzero](shift_v.txt), [Euler transfer](shift_euler.txt),
+  [all phases](shift_scale.txt) and [linearization](shift_linear.txt).
 
 The linked proofs give reproduction commands. All calculations here
 are single-process workstation checks under the 2 GB lane limit.

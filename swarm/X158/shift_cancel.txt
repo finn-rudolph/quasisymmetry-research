@@ -1,0 +1,15 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+angular leading condition -4*a**2*x - 4*a**2 - 16*a*x + 16*a - 4*l*x - 16*x
+R coefficient (16*a**3*x + 8*a**2*c*x + 8*a**2*c + 12*a**2*x**2 - 16*a**2*x - 12*a**2 - 16*a*c*x + 16*a*c + 2*a*e*x + 4*a*l*x**2 + 4*a*l*x + 48*a*x**2 - 96*a*x + 80*a + 2*c*e + 8*c*l*x - 64*c*x + e*x - 3*e + 8*l*x**2 - 16*l*x + 48*x**2 + 48*x - 32)/4
+R on L -2*a**3*x**2 + 2*a**3*x - 6*a**2*x**2 + 6*a**2*x - a*l*x**2 + a*l*x - 8*a*x + 8*a + c*(-12*a*x + 12*a - 24*x) + l*x**2 - l*x + 8*x**2 + 24*x - 8
+R c coefficient -12*(a*x - a + 2*x)
+R at limit -24*(c - 1)
+R finite t 24*(-c + 2*x - 1)
+N coefficient (12*a**3*x**2 - 96*a**3*x - 12*a**3 - 32*a**2*c + 28*a**2*x**2 - 112*a**2*x + 116*a**2 - 9*a*e*x - 3*a*e - 12*a*l*x**2 - 36*a*l*x - 32*a*x**2 - 80*a*x - 80*a - 4*c*e - 8*c*l*x - 8*c*l - 64*c - 7*e*x + 11*e - 24*l*x**2 + 28*l*x + 12*l - 80*x**2 + 48*x + 96)/120
+N on L 2*a**3*x**2/5 - 2*a**3*x/5 + 5*a**2*x**2/3 - 28*a**2*x/15 + a**2/5 + a*l*x**2/5 - a*l*x/5 + 28*a*x**2/15 - 8*a*x/3 + 4*a/5 + c*(2*a**2*x/15 - 2*a**2/15 + 8*a*x/15 - 8*a/15 + l*x/15 - l/15 + 8*x/15 - 8/15) + l*x**2/30 - 2*l*x/15 + l/10 + 4*x**2/15 - 16*x/15 + 4/5
+N c coefficient (x - 1)*(2*a**2 + 8*a + l + 8)/15
+N at limit 0
+N finite t 0
+after division (2*a**2 + 8*a + l + 8)*(6*a*x + 2*c + x - 3)/30
+at x=c=1 2*a*(a + 1)*(a + 2)/5

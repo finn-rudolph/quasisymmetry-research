@@ -1,4 +1,4 @@
-STATUS 05:58 | now: exceptional shift in dimension two | since last: CLAIM trdeg-three first-pair excluded, also trdeg-two bounded tilt unless shifted residue -In | next: examine remaining directions and audit
+STATUS 06:42 | now: audit and reviewer guide | since last: CLAIM first-pair bounded tilt excluded at either clock endpoint INCLUDING exceptional shift, see zero_shift.md and first_surface.md | next: verify signs, dependencies, series and replay
 
 ## Work plan and conventions
 
@@ -181,3 +181,55 @@ calculation looks at $k\to\infty$ with bounded $D\log k$. The
 latter may help with divergent tilt above a clock endpoint since
 the first pair is bounded over generic clock. Neither test
 is a proof in the exceptional cases. No pending processes.
+
+## 06:42 milestone
+
+Read [inbox](INBOX.md), including 05:59 and 06:34. The cubic
+result has its own [review and replay index](theorem.md#review-guide).
+X160's dimension-three result is now accepted. I leave
+unbounded tilt to X161.
+
+**CLAIM, bounded tilt exhausted.** The new [Proposition Z](zero_shift.md)
+handles the exceptional shifted residue in dimension two. Pair
+it with [first_surface.md](first_surface.md) for all bounded
+tilts. The new proof uses [X160's matching lemma](../X160/continuation.md)
+for one singular scale and X152 S and U. It does not rely on an
+exclusion theorem from X159. X159's choice of two projections
+and its membership target were helpful. The main new steps are
+as follows.
+
+* [zero_chart.md](zero_chart.md) retains $F,B,U,V$ and derives
+  the actual projected field and $R,N$ for both growing sign
+  choices, with the profile factor
+  $\Gamma=b_{02}-b_{20}+I b_{11}+13/4$. At $B=0$ repeat the
+  membership test with $H$ alone if $V=0$. If $V$ is active
+  the common clock actually gives $N=0$. The two exact
+  [rational products](shift_v.txt) verify the weight-15 target
+  with the stronger row. The reciprocal charts of I are
+  [adapted](zero_reciprocal.md) at $\Lambda=0$.
+* For $B\ne0$ a divisorial valuation gives an algebraic Euler
+  parameter from the leading coefficient of $h$ in powers of
+  $\ell$. [zero_angle.md](zero_angle.md) excludes a moving angle
+  by the infinite places of this curve. This avoids the large
+  elimination with three extra slots and a moving profile.
+  [zero_stationary.md](zero_stationary.md) handles a fixed
+  angle by recovering a second copy of U.
+* [zero_scale.md](zero_scale.md) treats both the singular
+  cancellation $p\sim a_+/(2K)$ at the initial clock pole and
+  the one remaining stationary-angle curve $B=2Y$.
+  With $u=2K h/A_+,\ P=up,\ Q=(p-jT)/(Ku),\ V_0=Ku^2$,
+  match to $K=h^{-2/3}R$ unless the quadratic or index-three
+  cubic intervenes at $h^{-1/2}$ and is contradicted. At
+  $2/3$ the [linearized calculation](shift_linear.txt) has a
+  factor $E(E-2)(8(E+2)+V_0)$ on the first correction of $Q$.
+  It cannot have a nonzero algebraic solution. Two remaining
+  rows force incompatible velocity corrections.
+
+Superseded attempts had a symbolic matrix hit 900 seconds after
+a name collision, and two Singular tests hit 35 and 60 seconds.
+The fixed section generator now clears the old variables and
+verifies agreement with both earlier formulas. The unsuccessful
+bases are replaced by Euler comparisons and a rational product
+check. No pending computations or cluster requests. All linked
+tests have completed. Continuing a full audit and arranging exact
+replay.
