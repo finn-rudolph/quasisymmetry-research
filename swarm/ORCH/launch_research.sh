@@ -23,7 +23,7 @@ cores=$(cat "$s/$id.cores")
 [[ $cores =~ ^(0-3|4-7|8-11|12-15)$ ]] || fail "unexpected core block"
 row=$(grep -F "| $id |" "$reg")
 [[ $row == "| $id |"* && $row == *" | RUNNING."* ]] || fail "missing launch row"
-pattern="repository, (Astra|Opus|Fable|Sonnet) (xhigh|persistent), $cores, ([1-9]) GB, cluster [|] [^|]*, ([1-5]) h [|]"
+pattern="repository, (Astra|Opus|Fable|Fable 5[.]2|Sonnet) (xhigh|persistent), $cores, ([1-9]) GB, cluster [|] [^|]*, ([1-5]) h [|]"
 [[ $row =~ $pattern ]] || fail "check setup, cores and time limit"
 model=${BASH_REMATCH[1]}
 effort=${BASH_REMATCH[2]}
@@ -56,6 +56,7 @@ if [[ $agent == codex ]]; then
   unset CODEX_WORKTREE CODEX_RULES CODEX_RESUME_MSG CODEX_THREAD
 else
   export CLAUDE_MEM_GB=$mem CLAUDE_HOURS=$hours CLAUDE_MODEL=${model,,} CLAUDE_EFFORT=xhigh
+  if [[ $model == "Fable 5.2" ]]; then export CLAUDE_MODEL=claude-fable-5-2; fi
   unset CLAUDE_WORKTREE CLAUDE_RULES CLAUDE_RESUME_MSG CLAUDE_THREAD
 fi
 date +%s > "$s/$id.last"

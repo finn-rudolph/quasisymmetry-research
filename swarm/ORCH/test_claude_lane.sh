@@ -50,7 +50,8 @@ case $TEST_MODE in
     echo done > swarm/M4/result.md ;;
   quick) : ;;
   paired)
-    [[ $* == *'--model fable --effort xhigh'* && $SW_MEM_GB == 2 && $SW_CORES == 12-15 ]]
+    [[ $* == *'--model claude-fable-5-2 --effort xhigh'* && $SW_MEM_GB == 2 && $SW_CORES == 12-15 ]]
+    [[ $SW_MODEL == "Claude Fable 5.2" ]]
     echo done > swarm/M6/result.md ;;
   *) exit 9 ;;
 esac
@@ -114,7 +115,7 @@ if TEST_MODE=quick "$lane" M5 "$cores" 4; then exit 1; fi
 grep -q 'two quick turns' "$s/claude_M5.log"
 echo 'ok   real timeout, final turn, failure and quick-turn cutoff'
 echo notes > swarm/M6/BRIEF_NOTES.md
-echo '| M6 | test | repository, Fable xhigh, 12-15, 2 GB, cluster | today, 1 h | RUNNING. |' > rounds/R1/LANES.md
+echo '| M6 | test | repository, Fable 5.2 xhigh, 12-15, 2 GB, cluster | today, 1 h | RUNNING. |' > rounds/R1/LANES.md
 git add -- rounds rules swarm/M4 swarm/M6
 git commit -qm fixture -- rounds rules swarm/M4 swarm/M6
 git worktree add --quiet --detach "$tmp/other tree"
@@ -131,7 +132,7 @@ for i in {1..16}; do
 done
 [[ -s swarm/M6/REVIEW.md ]]
 grep -q 'referee finished' "$s/codex_referee_M6.log"
-echo 'ok   Claude research launch and automatic Astra xhigh referee'
+echo 'ok   Fable 5.2 xhigh research launch and automatic Astra xhigh referee'
 mkdir -p swarm/X7
 echo brief > swarm/X7/BRIEF.md
 echo notes > swarm/X7/BRIEF_NOTES.md

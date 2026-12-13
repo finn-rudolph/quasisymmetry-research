@@ -59,6 +59,7 @@ fi
 # directory may be outside the worktree. swarm/sw sync needs it for lane commits.
 for name in ${!CLAUDE@}; do unset "$name"; done
 export SW_CORES=$cores SW_MODEL="Claude ${model^}"
+if [[ $model == claude-fable-5-2 ]]; then export SW_MODEL="Claude Fable 5.2"; fi
 settings=$(jq -cn --arg git "$gitdir" '{
   sandbox: {enabled:true, failIfUnavailable:true, autoAllowBashIfSandboxed:true,
             allowUnsandboxedCommands:false, filesystem:{allowWrite:[$git]}},
