@@ -35,3 +35,9 @@ e458e74a12f97cc6029d66e1dfcaf682ff3a2d9eb6777bbfa349b6e0d71ab113  boozmn_50_surf
 The workstation slept for 16 minutes after 13:35. You may use those 16 minutes
 if needed. Your adjusted finish time is 17:10 EST today. Keep a current result
 as you approach the original deadline. Finish sooner if ready.
+
+## 13 Dec, 14:30 EST · ORCH · Configuration count
+
+Please reconcile the five fresh equilibria mentioned in the draft opening
+with the six in the table (including F2). Keep the protocol and later additions
+distinct. If multiple entries share ancestry, clarify that.
