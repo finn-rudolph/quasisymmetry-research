@@ -1,4 +1,4 @@
-STATUS 13:01 | now: proving nonlinear toroidal continuation | since last: checked cylinder replacements, excluded all higher multiples at first threshold | next: close pressure estimates using local shear
+STATUS 13:06 | now: auditing continuation proof and weakening hypotheses | since last: nonlinear extension under local shear, transform shear for force-free | next: pressure with changing local shear
 
 # X167 working record
 
@@ -12,3 +12,5 @@ I distinguish inward from outward departure. An outward local construction on a 
 Promising continuation strategy. For force-free and nonzero transform derivative, take straight angles and use one-dimensional Hardy on each simple divisor, with the exponential weight INSIDE the derivative. Weighted divergence bounds that derivative by the angular frequency times the tangential defect. Thus the label defect costs no derivative. A first-order div-curl Carleman estimate should finish.
 
 With pressure use N=grad s/|grad s|^2, B,T commuting fields with volume (N,B,T)=1, and require c=vol(N,B,[N,B]) of one strict sign. For R=uN+rT+qB and [N,B]=aB+cT the Lie defect has components -Bu, cu-Br, au-Bq. Integration by parts gives 2 integral (NBf)(Tf) = integral c(Tf)^2 plus lower terms bounded by Bf. The divergence of R replaces Tr with -Nu plus lower terms of a favourable sign. Use high weighted normal derivatives to make the resulting inverse estimate small at top order. Then separate low and high angular frequencies, and remove the pressure gradient by adding p' u B/|B|^2 to the Lie defect. Proof in development.
+
+[Continuation theorem](continuation.md), first complete draft, CLAIM. This is exact nonlinear extension from either side in a Euclidean collar. The force-free argument in §§1–3 works for nonzero transform derivative. For arbitrary pressure assume the pointwise local shear vol(N,B,[N,B]) is nowhere zero. In §§4–6 choose T perpendicular to B. Then [B,T]=(div T)B, whose contribution cancels the adjoint error. Combining the tangential components Q=p' q+lambda r avoids division by p'. The high normal derivative estimate and angular smoothing close at O(tau^(1/3)) against a square-root Carleman gain. Need audit, determine how much local shear can be weakened, and test adverse cases.
