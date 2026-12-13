@@ -1,0 +1,5 @@
+PASS invariant pitch, weighted divergence, total derivative, undivided drift identity
+PASS variational correction, target constant, all pitch integrals, H(1)=7/15
+PASS Jacobian of well variables, action derivative, time measure in turning strength
+PASS collision factor, two frequencies, divided difference
+DONE

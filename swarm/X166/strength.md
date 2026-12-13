@@ -93,7 +93,7 @@ The limiting translation equation holds for every $(\theta,t)$ by continuity. Di
 
 Apply the polynomial inequality (9) of [tracing §5](tracing.md#5-proof-of-c) to each $g_s$ for each small $t$. Its uniformity on good sections follows by the same contradiction using these three limiting ellipses. With an axis sample use the two-ellipse argument of tracing §7, and the axial translation $T_t$ for the two-value estimate there. Integrating the squared norm over good sections and the small time interval contradicts $g_s=o(a^4)$ in the measured norm just as in §2 above.
 
-**Limits of this argument.** It does not give the value of an objective truncated to a prescribed Fourier box, a lower bound on one reported maximum Fourier amplitude, or a numerical confinement floor. The shape hypothesis in the sampled $L^2$ statement prevents almost all the angular weight concentrating on a small part of a section. I have not removed it for this strength norm. The derivative-based result in tracing §7 has its own parameter control from (8) there.
+**Limits of §3.** With these hypotheses alone this argument gives neither a lower bound on one reported maximum Fourier amplitude nor the value of an objective truncated to a prescribed Fourier box. Section 4 adds shape control for the first question. Neither gives a numerical confinement floor. The shape hypothesis in the sampled $L^2$ statement prevents almost all the angular weight concentrating on a small part of a section. I have not removed it for this strength norm. The derivative-based result in tracing §7 has its own parameter control from (8) there.
 
 
 ## 4. A bound on the largest individual off-line coefficient

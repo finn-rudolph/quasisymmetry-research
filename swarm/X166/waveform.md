@@ -15,3 +15,19 @@ Weight the residual by $\sin^2(\pi s/S)$ on the interval $0\le s\le S$ before sq
 * On each ring sum numerator and denominator integrals separately with initial flux weights. Use the same three Gauss weights in normalized flux on the ring mean squares. Also compare B and Y on the single outboard start per ring ($u=0$). Take the best score for each on the 17 candidates and compare with the [12-point reference RMS](decision.md#results) for both $E$ and the ordinary normalized off-line $b$ spectrum. Separately select by each method on the outer ring and evaluate by the earlier sampled peak $E$.
 * The responses, objective norms and derivative costs differ. The short QA traces contain under one helical oscillation on these paths. Even at an excellent fit, high-order amplitudes and the optimized frequency can be imprecise on short arcs. This is a comparison of **selections**, not equal-cost optimization, trial counts in a new search, or transport.
 
+
+## Two-turn results
+
+**Numerical CLAIM, float64.** [Two-turn data](waveform.json), [refined](waveform_fine.json), [base](waveform.txt) and [refined](waveform_fine.txt) logs, [comparison](waveform_summary.txt). The excess in each column is relative to the optimum **of that column's reference**, maximized over the four paths. Score on the three interior rings for the two mean criteria. Independently choose by the corresponding edge score in the last column.
+
+| Rank by | Core choices A–D, fine | Excess in RMS $E$ | Excess in RMS off-line strength | Edge choice excess in peak $E$ |
+|---|---|---:|---:|---:|
+| B | 10, 11, 11, 12 | 24.3% | 109.5% | 5.44% |
+| Y | 10, 13, 14, 13 | 8.34% | 70.1% | 2.30% |
+| D | 10, 15, 15, 13 | 1.48% | 18.7% | 0.385% |
+| D_flat | 11, 15, 15, 13 | 0 | 18.7% | 0.256% |
+| B, one start per ring | 10, 10, 11, 12 | 33.2% | 121.6% | 5.44% |
+| Y, one start per ring | 10, 13, 13, 13 | 8.34% | 70.1% | 7.29% |
+
+No search reached its frequency boundary. Maximum shifts were below 0.00711, with largest harmonic basis condition number below 1300 in the short QA traces and below 1.42 on D. Across resolutions the B and Y core picks were unchanged, D changed once, and D_flat never changed. For B, Y and D one edge choice each changed. Largest changes in the core scores were about 7.00%, 5.56%, 5.68% and 1.46% in the order of the four multi-line methods. Tapering alone changes the weighting materially. The comparison shows an advantage of the two-turn test **here**, for the cost of integrating variations. It is not evidence against the longer methods in M5 and M13.
+

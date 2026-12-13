@@ -12,7 +12,7 @@ $$
 $$
 using normalized flat Boozer angular measure on each torus. Thus $E$ is the square root of one summand in the undivided Landreman–Paul objective, by [the surface identity](diagnostics.md#1-what-the-two-term-objective-measures). Put $w_0=\iota(0)-N$.
 
-**If $E(r)=o(r^d)$, the axis is circular, $N=0$ and the first section has constant tilt in the Frenet frame**, with the following choices of $d$.
+**If $E(r)=o(r^d)$, the axis is circular, $N=0$ and the first-order cross section has constant tilt in the Frenet frame**, with the following choices of $d$.
 
 | Case | Sufficient $d$ |
 |---|---:|

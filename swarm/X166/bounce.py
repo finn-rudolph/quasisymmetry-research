@@ -163,11 +163,13 @@ def scores(spec,grid,record):
     return ans
 
 
-def along_lines(spec,grid):
+def along_lines(spec,grid,shift=0.):
     P,w,m,k,c,levels=spec
     _,n,ng,*_=grid
     t=np.linspace(-np.pi,np.pi,ng+1)
     modes=(np.exp(1j*np.outer(t,m))@c)*np.exp(1j*P/w*np.outer(t,k))
+    if shift:
+        modes*=np.exp(1j*T*shift*k/n)
     samples=np.zeros((n,len(t)),dtype=complex)
     def values(z):
         samples[k]=z.T
@@ -175,10 +177,10 @@ def along_lines(spec,grid):
     return values(modes),values(1j*P*k*modes)
 
 
-def direct(spec,grid,fn,ans):
+def direct(spec,grid,fn,ans,shift=0.):
     P,w,m,k,c,(lo,hi)=spec
     _,nu,ng,nb,nq=grid
-    b,Kb=along_lines(spec,grid)
+    b,Kb=along_lines(spec,grid,shift)
     z,weights=leggauss(nq)
     y=.5*((hi-lo)*z+(hi+lo))
     angles=(np.arange(nb)+.5)*np.pi/nb
@@ -211,7 +213,7 @@ def direct(spec,grid,fn,ans):
                 band_direct=bound,band_diff=abs(bound/ans["band"]-1),guard=np.min(guard))
 
 
-def trial(f,edge,launch,grid,fn):
+def trial(f,edge,launch,grid,fn,shift):
     first=f.solve(launch=launch)
     edge_curve=f.solve(flux=edge,prev=first)
     records=[]
@@ -220,7 +222,7 @@ def trial(f,edge,launch,grid,fn):
         q=f.analyze(*ring,strengths=True)
         spec,stats=data(f,q)
         ans=scores(spec,grid,q)
-        stats.update(direct(spec,grid,fn,ans))
+        stats.update(direct(spec,grid,fn,ans,shift))
         stats.update(ans,t=s,iota=q["iota"],Jerr=q["Jerr"],specErr=q["specErr"],tail=q["tail"])
         records.append(stats)
     return records
@@ -232,6 +234,7 @@ def main():
     p.add_argument("--js",nargs="+",type=int,default=list(range(17)))
     p.add_argument("--grid",choices=list(GRIDS),default="base")
     p.add_argument("--set",nargs=5,type=int)
+    p.add_argument("--shift",type=float,default=0.,help="Offset in line-label mesh steps.")
     p.add_argument("--out",default="bounce.json")
     args=p.parse_args()
     output=tr.HERE/args.out
@@ -239,7 +242,7 @@ def main():
         raise ValueError("JSON output required in lane")
     grid=args.set or GRIDS[args.grid]
     fine=args.grid!="base"
-    print("grid",grid,"fine tori",fine,"band",BAND,"radii",RADII,flush=True)
+    print("grid",grid,"fine tori",fine,"band",BAND,"radii",RADII,"shift",args.shift,flush=True)
     kernel,fn=tr.library(),library()
     results=[]
     for tag in args.pairs:
@@ -249,14 +252,14 @@ def main():
         for j in args.js:
             start=time.perf_counter()
             f=mixture(a,b,j/16.)
-            records=trial(f,edge,launch,grid,fn)
+            records=trial(f,edge,launch,grid,fn,args.shift)
             rows.append(dict(j=j,rings=records))
             rms=lambda k:np.sqrt(np.mean([q[k]**2 for q in records]))
             print(tag,j,"D=%.6g wide=%.6g band=%.6g E=%.6g"%(rms("D"),rms("wide"),rms("band"),rms("E")),
                   "dJ discrepancy=%.2g H discrepancy=%.2g"%
                   (max(r["action_error"] for r in records),max(r["band_diff"] for r in records)),
                   "%.2fs"%(time.perf_counter()-start),flush=True)
-        results.append(dict(pair=tag,psi=edge,grid=grid,fine=fine,band=BAND,rows=rows))
+        results.append(dict(pair=tag,psi=edge,grid=grid,fine=fine,band=BAND,rows=rows,shift=args.shift))
     output.write_text(json.dumps(results,indent=1,allow_nan=False)+"\n")
     print("DONE",len(results),"paths",len(args.js),"candidates each")
 
