@@ -1,4 +1,4 @@
-Last updated 2026-12-13 17:59 by the orchestrator
+Last updated 2026-12-13 18:05 by the orchestrator
 
 # Round 23: lanes
 
@@ -17,15 +17,24 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ### Follow-ups from R23
 
-- **Two isolated tori.** Check the [M183 referee’s stronger proof](../../swarm/M183/review/fibres.md)
-  before searching for transcendental examples in the single-chart vacuum class.
-  An isolated pair outside that class, including two genuinely different helicities,
-  remains open. See [the review](../../swarm/M183/REVIEW.md#next-steps).
+- **Rotation through a zero of the pairing.** Start with a simple zero of
+  $A=B\cdot K$ in an angular interval. Can the corrected trace in [X168](../../swarm/X168/result.md)
+  lower the derivative count to C⁶? See [M184’s referee](../../swarm/M184/REVIEW.md#open-questions).
+  A general proof also needs higher-order and flat zeros.
+
+- **Local rotation at a rank-one core.** Seek C⁶ for the remaining transverse
+  Hessian rank, starting with [X165’s singular analysis](../../swarm/X165/singular.md).
+  Check both circularity and local rotation. Proposed by ORCH.
 
 - **Accumulating isodynamic tori.** First test whether a common primitive
   line suffices on a band with an arbitrary closed set of isodynamic levels.
   [M186’s referee](../../swarm/M186/REVIEW.md#next-steps) suggests a short proof.
   Track loss of uniformity if the line varies between angular intervals.
+
+- **Two isolated tori.** Check the [M183 referee’s stronger proof](../../swarm/M183/review/fibres.md)
+  before searching for transcendental examples in the single-chart vacuum class.
+  An isolated pair outside that class, including two genuinely different helicities,
+  remains open. See [the review](../../swarm/M183/REVIEW.md#next-steps).
 
 - **Definite C⁵ core with circular axis.** Can the trace estimate give actual
   rotation with one fewer derivative? See [M184’s referee](../../swarm/M184/REVIEW.md#next-steps)
