@@ -1,4 +1,4 @@
-"""Exact algebra checks for X168's degree-six option, independent of any field sample."""
+"""Exact algebra checks for X168's rotation arguments, independent of any field sample."""
 import sys
 
 import sympy as sp
@@ -72,7 +72,7 @@ for t in range(5, 11):
     require(sp.Matrix(columns).det() != 0, "four independent columns")
 print("ok  (52) harmonic + two real columns start at cubic output")
 
-for n, h, r in [(4, 2, 2), (5, 2, 3), (6, 3, 3),
+for n, h, r in [(3, 1, 2), (3, 2, 1), (4, 2, 2), (5, 3, 2), (5, 2, 3), (6, 3, 3),
                 (8, 3, 3), (9, 4, 5), (10, 4, 5),
                 (13, 4, 5), (14, 6, 6), (15, 7, 8), (16, 7, 8)]:
     zero(projection(z**n, n, h, r)-1, "positive normalization")
@@ -82,25 +82,27 @@ for n, h, r in [(4, 2, 2), (5, 2, 3), (6, 3, 3),
         zero(projection(x**(n-b)*y**b, n, h, r), "real annihilation")
 print("ok  all required annihilators and normalizations, including the short and long options")
 
-for sign in (1, -1):
-    L = x + I*sign*y
-    other = x-I*sign*y
-    lam = a-d+I*sign*(beta+q)
-    pure = L**j
-    zero(row(pure, I*sign*pure)+4*c*lam*j*(j-1)*L**(j-2), "pure harmonic coefficient")
-    # The coefficient of width two is found by leaving the two other factors alone.
-    p = L**(j-2)*other**2
-    vcol = row(p, I*sign*p)
-    rhs = -4*c*lam*(j-2)*(j-3)*L**(j-4)*other**2
-    zero(strip_width(vcol-rhs, L, j-3), "width two leading coefficient")
-    if sign == -1:
-        zero(projection(lam*(vcol-rhs), 5, 2, 3), "opposite column modulo shear^2")
+for j in (6, 7):
+    for sign in (1, -1):
+        L = x + I*sign*y
+        other = x-I*sign*y
+        lam = a-d+I*sign*(beta+q)
+        pure = L**j
+        zero(row(pure, I*sign*pure)+4*c*lam*j*(j-1)*L**(j-2), "pure harmonic coefficient")
+        # The coefficient of width two is found by leaving the two other factors alone.
+        p = L**(j-2)*other**2
+        vcol = row(p, I*sign*p)
+        rhs = -4*c*lam*(j-2)*(j-3)*L**(j-4)*other**2
+        zero(strip_width(vcol-rhs, L, j-3), "width two leading coefficient")
+        if sign == -1:
+            zero(projection(lam*(vcol-rhs), j-2, 2, j-4), "opposite column modulo shear^2")
 
-p = x**(j-3)*y**3
-wcol = row(sp.Integer(0), p)
-rhs = 2*c*k*(j-3)*(j-4)*x**(j-5)*y**3
-zero(strip_width(wcol-rhs, x, j-4), "width three leading coefficient")
-zero(projection(k*(wcol-rhs), 5, 2, 3), "real column modulo k^2")
+    p = x**(j-3)*y**3
+    wcol = row(sp.Integer(0), p)
+    rhs = 2*c*k*(j-3)*(j-4)*x**(j-5)*y**3
+    zero(strip_width(wcol-rhs, x, j-4), "width three leading coefficient")
+    if j == 7:
+        zero(projection(k*(wcol-rhs), 5, 2, 3), "real column modulo k^2")
 print("ok  highest unwanted mixed terms in (52) have the extra shear or k factor")
 
 # Leading lift from (55).

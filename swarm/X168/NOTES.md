@@ -1,4 +1,4 @@
-STATUS 16:47 | now: testing fifth-degree amplitude with weighted real coefficients | since last: found one-derivative gain in supremum conversion | next: audit differentiated stream errors
+STATUS 16:51 | now: reviewing low-order proof and looking for a simpler descent | since last: r=8 CLAIM including rank-zero circle, 258 exact symbolic checks | next: test costs of final crossing
 
 Deadline 21:07 workstation time on Dec 13. No jobs submitted. Use only swarm/X168/ and swarm/sw run X168, with SW_MEM_GB=2 for calculations. See BRIEF.md and BRIEF_NOTES.md for the precise hypotheses, target and preliminary tests. R23 seeks a conceptual simplification. I will grade any new mathematical argument CLAIM pending independent review, and distinguish exact checks from proofs.
 
@@ -45,3 +45,7 @@ nine.md claims r=9 including the X156 circle count at rank zero. The endpoint is
 ## 16:47 candidate r=8 via degree five
 
 Extend (O5),(O6) to j=4. For (O1) at four the real cubic columns no longer separate, but are O(s) after j>=5 O5 proves W small. Kernel at 4 by n integral using K lambda_p, ||j^i n||inf<=CM_{i+1}, ||n||inf<=C d M_2 by transport, then ||j^3(n dPsi)||=o(M3) on violating sequence since d M4=o(M3), Hessian O(s), third o(1). (O2) at 6 plus (O3) gives ||j^5 W||inf<=C(M5+sM6)=O(s), important for Lie_K omega at r8. At m=5, projections in (52) bottom order 3 use zeta derivative 1, y 2; next (53) order 3 use 2,1; next (52) order4 use 2,2; gradient order5 use 3,2. Real leakage left in (53) is k E_m times an O(s) coefficient at critical points, since the order-two w_XX of this row is O(s) by D differentiating (52); real width one of u_{m+1} is k E_m times bounded. In (52) real width two leakage is k(E_m,W_m) by R E_m=-2ck W_m modulo lower and (D1); in gradient highest real term kE_m. Errors (S2) still work using (67) at 4,5 for a~s, and |k|≳s controls via (59) for a=o(s) where no K contraction needed. No new runs as of this update.
+
+## 16:51
+
+The r=8 argument is written in five.md (CLAIM), with proof dependencies nine.md, six.md, short.md, orbit.md, amplitude.md and rotation §1. The simpler r=9 theorem avoids the real remainders in five.md. Extended checks/symbols.py to degrees five and six, ran the same capped command as six.md, 258 exact tests passed with exit 0 (source 5a55239a…, output 5f7d5120…). No processes running or cluster jobs. Next audit the low counts, simplify this stack for a reader. Explore a further reduction only if it can avoid the lowest-degree degeneracies.

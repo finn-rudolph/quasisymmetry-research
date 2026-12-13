@@ -4,4 +4,4 @@ ok  highest unwanted mixed terms in (52) have the extra shear or k factor
 ok  the lift and the real stream satisfy their top equations
 ok  transverse metric principal symbol has vanishing first variation
 ok  corrected trace on the critical set
-PASS 223 symbolic tests
+PASS 258 symbolic tests
