@@ -69,9 +69,9 @@ on 8e95003, the R21 close. R21's files are frozen.
   Astra xhigh referee on 8–11, 2 GB. See result.md for transfer to the first pair.
 - X160 and referee finished 06:16 and 06:33. ACCEPTED dimension three excluded at
   level five with the first pair. Dimension exactly two at level six by X152.
-- X161 running on first pair via curvature poles at generic clock, 0–3, 3 GB,
-  5 h Astra Persistent. See theorem.md for the entire first-pair problem.
-  Check series and diagonal arguments. Await independent review and X162.
+- X161 ended 07:47. CLAIM first-pair impossible, covering all dimension-two cases,
+  at accd293. Astra xhigh referee on 0–3, 3 GB. See theorem.md, four forced rows after
+  the field hypothesis. Await independent verdict and X162 verification of interfaces.
 - X162 running, review of the full implication, 12–15, 2 GB, 5 h Astra Persistent.
   Short proof in proof.md. New axial double-zero criterion in criterion.md, pending review.
 - X163 brief ready on direct tilt poles over generic curvature after X159. Hold in reserve

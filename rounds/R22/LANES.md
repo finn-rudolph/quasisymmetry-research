@@ -1,4 +1,4 @@
-Last updated 2026-12-13 07:32 by the orchestrator
+Last updated 2026-12-13 07:47 by the orchestrator
 
 # Round 22: lanes
 
@@ -106,5 +106,5 @@ this table: the ID in the first column, the State in the last, starting with END
 | X158 | S6 §7.3. Noncircular axis with cubic transport at denominator three | repository, Astra persistent, 4-7, 2 GB, cluster | 2026-12-13 04:15, 5 h | ENDED 07:08, 98,239,942 tokens. ACCEPTED P5 cubic obstruction at q=3, unique nonclosing q=1 cubic case and first-pair bounded tilt exclusion including Z. [Astra xhigh referee](../../swarm/X158/REVIEW.md) 10,586,526 tokens. |
 | X159 | S6 §7.3. Can quadratic transport support a noncircular pressure axis? | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 04:40, 5 h | ENDED 06:30, 61,168,536 tokens. ACCEPTED quadratic-first transport impossible on real level-six germs, both denominators. [Astra xhigh referee](../../swarm/X159/REVIEW.md) 13,497,241 tokens. |
 | X160 | S6 §7.3. First-degree transport in transcendence degree three | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-13 04:58, 5 h | ENDED 06:16, 36,774,437 tokens. ACCEPTED dimension three excluded at level five. First-degree transport forces dimension two at level six. [Astra xhigh referee](../../swarm/X160/REVIEW.md) 10,928,891 tokens. |
-| X161 | First-degree transport in dimension two with unbounded tilt | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-13 06:39, 5 h | RUNNING. [Brief](../../swarm/X161/BRIEF.md) Switched to curvature poles at generic clock. X158 takes bounded tilt. |
+| X161 | First-degree transport in dimension two with unbounded tilt | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-13 06:39, 5 h | ENDED 07:47, 36,014,765 tokens. [CLAIM](../../swarm/X161/result.md) curvature projection excludes every dimension-two first-pair germ. Astra xhigh referee running. |
 | X162 | Review lane. Does the case split prove the full angular implication in Question 1? | repository, Astra persistent, 12-15, 2 GB, cluster | 2026-12-13 06:48, 5 h | RUNNING. [Brief](../../swarm/X162/BRIEF.md) Audit every link from the original hypotheses to global symmetry and isolate outstanding inputs. |
