@@ -1,0 +1,29 @@
+level 2 {'Q2': 58} 0s
+level 3 {'Q2': 58, 'C32': 477, 'Q3': 1563} 2s
+signed formal weight 8 (X87: C32r 7, C32i 8)
+N(R)[t^0] = 1/2*J*ni  (independent of Js: both signed denominators R, q have leading term L0 = J ni/2)
+Ric   dX: degree<=4 interpolation on d=1..5 reproduces d=6..8: True; X87 formula: AGREES at every d
+       values d=1..8: ['-1/2*J*ni', '-J*ni', '-3/2*J*ni', '-2*J*ni', '-5/2*J*ni', '-3*J*ni', '-7/2*J*ni', '-4*J*ni']
+Ric   dL: degree<=4 interpolation on d=1..5 reproduces d=6..8: True; X87 formula: n/a
+       values d=1..8: ['0', '0', '0', '0', '0', '0', '0', '0']
+Ric   dZ: degree<=4 interpolation on d=1..5 reproduces d=6..8: True; X87 formula: n/a
+       values d=1..8: ['0', '0', '0', '0', '0', '0', '0', '0']
+Q2    dX: degree<=4 interpolation on d=1..5 reproduces d=6..8: True; X87 formula: AGREES at every d
+       values d=1..8: ['0', '0', '0', '0', '0', '0', '0', '0']
+Q2    dL: degree<=4 interpolation on d=1..5 reproduces d=6..8: True; X87 formula: AGREES at every d
+       values d=1..8: ['0', '0', '-2/3*J*nu', '-2*J*nu', '-4*J*nu', '-20/3*J*nu', '-10*J*nu', '-14*J*nu']
+Q2    dZ: degree<=4 interpolation on d=1..5 reproduces d=6..8: True; X87 formula: AGREES at every d
+       values d=1..8: ['0', '0', '0', '0', '0', '0', '0', '0']
+C32r  dX: degree<=4 interpolation on d=1..5 reproduces d=6..7: True; X87 formula: AGREES at every d
+       values d=1..7: ['0', '0', '0', '0', '0', '0', '0']
+C32r  dL: degree<=4 interpolation on d=1..5 reproduces d=6..7: True; X87 formula: AGREES at every d
+       values d=1..7: ['-3/32*ni*Z0', '0', '11/32*ni*Z0', '3/4*ni*Z0', '33/32*ni*Z0', 'ni*Z0', '15/32*ni*Z0']
+C32r  dZ: degree<=4 interpolation on d=1..5 reproduces d=6..7: True; X87 formula: AGREES at every d
+       values d=1..7: ['-1/64*J*ni^2', '0', '0', '-1/16*J*ni^2', '-15/64*J*ni^2', '-9/16*J*ni^2', '-35/32*J*ni^2']
+C32i  dX: degree<=4 interpolation on d=1..5 reproduces d=6..8: True; X87 formula: n/a
+       values d=1..8: ['0', '0', '0', '0', '0', '0', '0', '0']
+C32i  dL: degree<=4 interpolation on d=1..5 reproduces d=6..8: True; X87 formula: n/a
+       values d=1..8: ['0', '0', '-3/64*J*ni^2', '-3/32*J*ni^2', '-3/32*J*ni^2', '0', '15/64*J*ni^2', '21/32*J*ni^2']
+C32i  dZ: degree<=4 interpolation on d=1..5 reproduces d=6..8: True; X87 formula: n/a
+       values d=1..8: ['0', '0', '0', '0', '0', '0', '0', '0']
+VARIATIONS_DONE
