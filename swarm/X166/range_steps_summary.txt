@@ -1,0 +1,16 @@
+case QA0
+range_steps range extremes 0.2666206300608344 0.8440934820868106 max energy residual 3.94456689534195e-11
+range_steps_fine range extremes 0.26661656116210997 0.8440986782008942 max energy residual 8.496536807456323e-13
+range length relative to budget 1.0 dense relative check 4.008516185649569e-09 max linear error 1.7618285302889447e-19 normalized solver gap 7.911175536261134e-08
+range predicted E and D over joint 1.0999999999999197 1.030608884049739
+range_steps range relative changes in source step, field step, training score 5.96663569614945e-06 1.2206395560254715e-06 5.02062367013778e-07
+restoration range field step relative change 0.0001686499968380604 norm difference 0.0 absolute errors [0.00000000e+00 2.68340905e-13 2.83828516e-13]
+case QH0
+range_steps range extremes 0.26674076185667134 0.8437205218307914 max energy residual 1.309063968335522e-11
+range_steps_fine range extremes 0.2667366445274576 0.8437258166917853 max energy residual 5.735412145213559e-13
+range length relative to budget 0.9999999999999997 dense relative check 7.74041941653536e-11 max linear error 1.463672932855431e-18 normalized solver gap 1.4264721318455064e-08
+range predicted E and D over joint 1.1000000000000014 1.0015829619833232
+range_steps range relative changes in source step, field step, training score 5.667120093147288e-11 7.052588815083916e-11 1.3890133487848288e-10
+restoration range field step relative change 0.003202731259734151 norm difference 0.0 absolute errors [5.07816011e-13 4.11626289e-12 3.60000918e-12]
+overall restoration, max rel change 0.003202731259734151 max absolute errors [5.07816011e-13 4.11626289e-12 3.60000918e-12]
+DONE

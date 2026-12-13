@@ -2,7 +2,9 @@
 
 **R22 rules out a particular exact endpoint. It supplies no engineering tolerance.** A three-dimensional stellarator can still have excellent approximate quasisymmetry (QS). No result here says how many more orders of reduction are worth paying for, or assigns a minimum loss fraction. In particular I would not add an algebraic residual from X161 to a design objective.
 
-**I would test one additional minimization term**, a phase-sensitive estimate of the bounce-averaged radial magnetic drift in a specified pitch band. A different proposal, a two-parameter fit to nearby field lines, looks useful for screening vacuum fields before fitting surfaces. I would keep the target-specific two-term check in both workflows. These proposals are research candidates. Neither has been validated as a predictor of reactor performance.
+**Do the results suggest new optimization metrics? Yes, as research candidates.** My first choice to test for trapped particles in a vacuum field is a [finite-width estimate of mirror-point motion](tip.md). One bounce in the symmetric projection predicts a mean square over all starting phases and a chosen number of bounces. A [local response](response.md) aims at a different decision, reducing radial magnetic drift for a stated pitch distribution. Keep the ordinary target-specific two-term error as a constraint or companion objective. A [precession-reversal score](precession.md) diagnoses a narrow angular-drift contribution. A [two-parameter fit along field lines](tracing.md) could screen vacuum fields before fitting surfaces. These last two should not be sole minimization targets. None of these tests has established a reduction in reactor losses.
+
+**How to use this review.** The next two sections give the scope and the published design comparisons. The design experiments below use related harmonic vacuum fits and a fixed physical core flux per family. The [local](use.md) and [finite-width](mirror.md) calculation guides include runnable examples and gradients. The analytic obstruction motivates testing additional quantities. It does not order nearby candidate designs.
 
 **Evidence convention.** “Accepted” below refers to project referee verdicts. The links give their scope. All X166 mathematical deductions are **CLAIM**, internally checked and awaiting independent review. All X166 numerical evidence is **CLAIM**, float64 with resolution checks, no rigorous error bars. Published comparisons are attributed to their authors. Recommendations and generalizations beyond the tested cases are hypotheses.
 
@@ -25,9 +27,40 @@ $$
 In the same paper [Fig. 4](https://terpconnect.umd.edu/~mattland/assets/pdf/LandremanPaul_2022_PRL_Precise_quasisymmetry.pdf#page=3) reports a different statistic, individual off-line **strength** amplitudes at most $50\,\mu{\rm T}$ for the QA example scaled to unit mean in tesla. [Fig. 6](https://terpconnect.umd.edu/~mattland/assets/pdf/LandremanPaul_2022_PRL_Precise_quasisymmetry.pdf#page=4) shows worse alpha confinement for QA than QH despite smaller symmetry-breaking amplitudes, for 5,000 collisionless 3.5 MeV launches from $s=0.25$ followed up to 0.2 s. [Wiedman, Buller & Landreman, JPP 90, 905900307 (2024), Table 5](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0022377824000540#page=16) show substantial changes in the two-term objective on replacing target fields by coils, with differing effects on losses. [Primary comparisons](practice.md) also cover area projection, triple products, near-axis optimization, transport, bootstrap current and experiment.
 
 
-## What the proof suggests measuring
+## First choice for a new optimization test
 
-**1. Estimate a specified drift before doing full particle tests.** For QA or QH, put $M=1$, $t=\theta-N\phi-\chi_0$, $w=\iota-N\ne0$. Project strength onto the target $b_s(t)$. Keep the signed or complex off-line coefficients $c_{mk}$ in $e^{i(mt+k\phi)}$ with $k=mN-n$. For each turning field strength $y$ within a selected simple well, integrate on the projected interval $b_s(t)<y$,
+**Estimate how far mirror points move in a specified time window.** In vacuum with $I=0$ the canonical momentum conjugate to longitude at fixed helical angle $t=\theta-N\phi-\chi_0$ is conserved in exact QA or QH. At each mirror the parallel velocity vanishes, so the momentum depends only on toroidal flux. Take a regular annulus with $w=\iota-N$ of one sign. The [momentum equation](orbit.md#equations-and-internal-checks) gives a practical first variation of the successive mirror fluxes around the symmetric projection. This is a direct way to ask whether a small symmetry error matters for a particular trapped orbit. It does not charge an exactly symmetric field for the finite radial motion **between** its mirrors.
+
+1. From a numerical equilibrium obtain signed Boozer harmonics and transform on several radii covering the orbit, in consistent vacuum longitude. Use $s=\psi/\psi_c$, a fixed field scale $b_*$ and $\eta=m_*v_0 G/(e_*b_*\psi_c)$ for particle mass, speed and positive charge. Specify the trapped pitch distribution, launch radii and bounce count. Reject unresolved well transitions. Details and a runnable example are in [mirror.md](mirror.md) and [mirror.py](mirror.py).
+2. Retain $k=mN-n=0$ in $B=b/b_*$ and follow **one** finite-width bounce in that projection per pitch. For every $k>0$ integrate the corresponding signed $ik B_k(s,t)e^{ik\phi}$ along that orbit with the known momentum weight. Save the first-half and full-bounce shifts $a_k,b_k$ and the projected advance $\Delta\phi$. These integrals include radial variation within a bounce.
+3. With $z=e^{ik\Delta\phi}$ and $S_j=1+z+\cdots+z^{j-1}$, $S_0=0$, the signed responses at the two mirrors of period $j$ are $S_j b_k+z^j a_k$ and $S_{j+1}b_k$ per positive harmonic, up to the common launch phase. Average their squared moduli over $2n$ tips and pitches, sum over $k>0$ and double for the conjugates. This gives [the positive quadratic score $D_{\rm tip}^2$](tip.md#1-formula-and-proof). Apply its gradient to the sensitivity of the off-target modes and refresh the projection after a step. Use an ordinary symmetry safeguard and validate the final orbits.
+
+**What is gained.** The two-term residual weights derivatives but cannot distinguish coherent addition over repeated bounces from oscillatory cancellation. Here $|S_j|$ can reach $j$ at a resonance and is bounded by $2/|1-z|$ away from it. The polynomial itself is finite throughout. The construction builds on prior work on [banana-tip motion and particle losses](https://arxiv.org/pdf/2208.02351#page=9), [integrability and resonances](https://www.cambridge.org/core/journals/journal-of-plasma-physics/article/fast-particle-trajectories-and-integrability-in-quasiaxisymmetric-and-quasihelical-stellarators/15BC7EDE235629960E5BF4D64E3AB85A) and [an island-width objective](https://arxiv.org/abs/2609.01890). The specific proposal here is a finite-horizon first variation of sampled displacements. No priority claim about optimizing resonances.
+
+**What R22 contributes.** [Fixed-disk argument](core.md), [pitch lemma](response.md), [finite-width extension](orbit_order.md), all **CLAIM**. In a fixed smooth vacuum Boozer disk with the usual nonzero first-order QA or QH well, let $r=\sqrt{2\psi}=a\sqrt{s}$ and exclude $\ell w(0)\in\mathbb Z$ for $\ell=1,2,3$. The accepted vacuum P5 equations used in the rigidity argument force a symmetry-breaking term at some physical degree $2\le j\le4$. For a launch at fixed $0<s_0<1$ the normalized flux shift after one full bounce has RMS comparable to $\lambda a^{j-1}$ on **any** nontrivial compact interior band of fractional well heights, for all sufficiently small $a$ and $0<\lambda=\sqrt a\,\eta\le\lambda_0$. At fixed small positive $\lambda$ the motion within a bounce can span a nonvanishing fraction of this core. The shift between corresponding mirrors cannot be $o(a^3)$. This scaling shrinks the physical gyroradius like $a^{3/2}$. It supplies no numerical tolerance at fixed particle energy. The practical score uses the underlying momentum identity, without needing the small-core limit.
+
+### Did this change a choice?
+
+**Numerical CLAIM.** Starting from two [M13](../M13/result.md) harmonic vacuum fits, give every objective the same 32 source directions, RMS field-change budget, axis-radius and two transform constraints. Restore the three equalities in the actual fields after each linearized step. [Details of the steps](redesign.md), [restoration](second.md), [orbit test with both resolutions](orbit.md#thirty-two-bounce-comparison). The reference **joint** choice minimizes the equally weighted sum of squared two-term error and squared interior-band radial response, each divided by its starting square. For a left-mirror launch at $s_0=.50$ take uniform phase and turning strength across the middle 82% of the projected well. At 32 bounces compare full nonlinear trajectories in each refitted annulus, 1,920 launches per field. All entries are ratios to joint, smaller is better.
+
+| Large-budget step | QA all-tip RMS | QA max per launch, RMS | QH all-tip RMS | QH max per launch, RMS |
+|---|---:|---:|---:|---:|
+| Two-term | 1.029 | 1.034 | 1.359 | 1.355 |
+| Local radial response | 1.053 | 1.056 | 1.152 | 1.176 |
+| Reversal estimate alone | 1.638 | 1.657 | 2.164 | 2.117 |
+| $D_{\rm tip}$ | **0.663** | **0.702** | **0.768** | **0.808** |
+| $D_{\rm tip}$ with caps | 0.799 | 0.811 | 0.827 | 0.843 |
+| Several settings with caps | 0.816 | 0.826 | 0.909 | 0.914 |
+
+The caps limit predicted training $E$ and local radial response to 110% of joint. Without them the 32-bounce step spent up to **2.17 times** joint's predicted $E$. After just **one** bounce it increased all-tip RMS by 57% in QA and 46% in QH. Even lower 32-bounce RMS can accompany a worse single worst excursion. This is a tradeoff within two closely studied families at chosen particle inputs. The model has no wall, electric field, collisions or demonstration of long-time confinement.
+
+![Changing the bounce count changes which design wins](trajectories.png)
+
+The top row uses the joint choice at each horizon as reference. The bottom row separates the pitches. Neither a single pitch nor the best window can represent them all.
+
+## A cheaper objective for radial drift
+
+**Estimate a specified drift before doing full particle tests.** For QA or QH, put $M=1$, $t=\theta-N\phi-\chi_0$, $w=\iota-N\ne0$. Project strength onto the target $b_s(t)$. Keep the signed or complex off-line coefficients $c_{mk}$ in $e^{i(mt+k\phi)}$ with $k=mN-n$. For each turning field strength $y$ within a selected simple well, integrate on the projected interval $b_s(t)<y$,
 $$
  T_0=\int\frac{dt}{b_s\sqrt{1-b_s/y}},\qquad
  W_{mk}=\int\frac{(1-b_s/(2y))\,e^{i(m+k/w)t}}{b_s^2\sqrt{1-b_s/y}}\,dt .
@@ -69,7 +102,24 @@ On these 204 tori, after refinement the largest relative discrepancy of the full
 
 Smaller is better. Every entry compares outcomes on withheld flux surfaces. For the combined band the **joint** step minimizing the mean of the two squared scores relative to their initial squares beat the response step narrowly in all four comparisons. A diagonal approximation beat both once. All steps improved on their starting fields. The transform moved by up to $8.6\,10^{-5}$ after the finite step. A pitch band, an error budget and the accuracy of constraint enforcement need to be chosen explicitly.
 
-## A second use for the proof, before fitting a surface
+## A diagnostic where precession reverses
+
+[Velasco et al. (2021), (14), (20)–(21)](https://arxiv.org/pdf/2106.05697#page=9) use a bounded drift angle. For a stated core flux scale and a bounded field-line lift write its squared-angle contribution on a pitch band as
+$$
+ \mathcal G_2=\int\left\langle M(q,u)
+  \left[\tfrac{2}{\pi}\arctan |A/Z|\right]^2\right\rangle_u\,dq ,
+$$
+with $A,Z$ proportional to the line-label and flux derivatives of the bounce action, $M$ the phase-space weight, $q$ fractional turning height and $u$ the line label. [Derivation and conventions](precession.md#1-a-bounded-angle-and-its-near-symmetry-limit), **CLAIM**. As the off-line spectrum scales to zero like $\epsilon$, write $A=\epsilon A_1+O(\epsilon^2)$. When the projected $Z_0$ has only simple interior zeros $q_i$ and no endpoint zero,
+$$
+ \mathcal G_2=\frac{8\log2}{\pi}\,\epsilon
+ \sum_i\frac{M_0(q_i)\langle |A_1(u,q_i)|\rangle_u}{|Z_0'(q_i)|}
+ +O(\epsilon^2\log(1/\epsilon)).
+$$
+With a precession gap the leading term is quadratic. Thus even a squared angle can depend to first order on the **absolute** response at just one pitch. Take adjacent surfaces for the fixed-angle derivative of strength and shear, find projected reversals, and reuse the radial kernel there. Check the direct reference by resolving each line's actual reversal separately.
+
+**Numerical CLAIM.** [Test on 104 rings](second.md#primary-comparison-on-the-four-withheld-radii). The estimate correctly selected the lowest resolved squared angle in all four comparisons between the six original proposals. Choosing by middle-band radial drift cost up to 74% on the angle. Even a 192-point Gauss rule without locating the zero gave median absolute relative errors in the squared angle of 50% QA0 and 6.35% QH0. The corresponding resolved values changed by at most 0.011% on refinement. **Use this to diagnose under-resolved pitches and challenge a choice.** Minimizing just the reversal estimate gave the worst 32-bounce RMS among the eight new steps. The angle is a local proxy with a specific normalization and label convention.
+
+## A screen before fitting a surface
 
 **Screening proposal.** A symmetry would move a whole field-line trace into one with identical strength. In vacuum let $G>0$ be the circulation per $2\pi$ and $F_\ell$ the flow of $Y=G\mathbf B/b^2$. Set $v=1/b$. At each launch $x$ solve
 $$

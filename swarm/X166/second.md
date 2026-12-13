@@ -51,3 +51,25 @@ SW_THREADS=4 swarm/sw run X166 -u swarm/X166/reversal_design.py --grid fine --la
 SW_THREADS=4 swarm/sw run X166 -u swarm/X166/reversal_design.py --restore reversal_steps_fine --grid fine --labels 2048 --out restored_steps.json
 SW_THREADS=1 swarm/sw run X166 -u swarm/X166/step_audit.py reversal_steps reversal_steps_fine --restore restored_steps
 ~~~
+
+## Primary comparison on the four withheld radii
+
+**Numerical CLAIM**, [base](precession_primary.json), [fine](precession_primary_fine.json), [audit](precession_primary_check.txt). This uses the two original fields and their 24 primary redesigns **before** restoration. Each of 104 ring calculations passed the one-reversal scan. In projected wells the crossings were at fractional heights $.84167$–$.86224$ in QA0 and $.82389$–$.82527$ in QH0, close to the upper end of the original drift training band. True crossings on individual lines differed from these values by as much as .00542 and .02441 respectively. The size of this displacement alone would make a single narrow quadrature panel at the projected root risky.
+
+| Fine, 52 surfaces per family | QA0 | QH0 |
+|---|---:|---:|
+| Median absolute relative error in $\mathcal G_2$, global 96 pitch points | 71.3% | 20.4% |
+| Same, 192 pitch points | 50.3% | 6.35% |
+| Maximum, 192 points | 702% | 85.5% |
+| Median absolute relative error, reversal estimate | 0.91% | 1.84% |
+| Maximum, reversal estimate | 3.35% | 7.41% |
+
+Errors above are against the resolved calculation, which changed by at most $1.03\,10^{-4}$ relatively per ring and $3.42\,10^{-5}$ in the four-ring mean upon refinement. The extra-period lift altered the squared angle by less than $4\,10^{-10}$ relatively here. Agreement of standard quadrature on *other* integrals is insufficient. Even with these large angle discrepancies the global 192-point rule agreed to $4.52\,10^{-5}$ relatively in radial drift RMS or better. The wider drift RMS from panels concentrated near the reversal was itself less accurate on the coarse grid than the dedicated [drift calculation](redesign.md#results). Use the dedicated calculation for that comparison.
+
+Of the six primary proposals per field and budget, the reversal estimate correctly selected the lowest resolved $\mathcal G_2$ in **all four** decisions. In QA0 both were the two-term step. In QH0 the small-budget winner was the half-derivative step, the large-budget winner the diagonal response step. Choosing by middle-band drift instead cost 3.49%, 60.4%, 6.54%, 73.9% respectively above those minima. In particular the last number is against the **diagonal** winner. Against the two-term QH0 step at the larger budget the cost was 49.6%. The absolute-angle and squared-angle choices differed in one of the four trials. These observations are for a specified near-symmetry regime and the specified line and pitch measures.
+
+~~~sh
+SW_THREADS=4 SW_TIMEOUT=3400 swarm/sw run X166 -u swarm/X166/precession.py --grid base --names E strength half diag response joint --out precession_primary.json
+SW_THREADS=4 SW_TIMEOUT=3400 swarm/sw run X166 -u swarm/X166/precession.py --grid fine --fine --names E strength half diag response joint --out precession_primary_fine.json
+SW_THREADS=1 swarm/sw run X166 -u swarm/X166/precession_audit.py precession_primary_fine --base precession_primary
+~~~
