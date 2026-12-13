@@ -1,7 +1,7 @@
 """Check all raw rows against X152 with both choices of the axial equation."""
 import traceback
 from complex_disk import Disk
-from rows import combine,poly,transfer
+from rows import combine,inputs,poly,transfer
 
 def main():
     r,rows=transfer.raw()
@@ -32,9 +32,8 @@ def main():
                 raise ValueError(key)
         for key,f in alt.items():match(key,rows[key],f)
         if not use_norm:
-            names=['Q2','C32','Q3','C43','Q4']
-            F=combine(r,{k:rows[k] for k in names})
-            G=combine(d,{k:alt[k] for k in names},parse=lambda line:project(poly(r,line)))
+            F=combine(r,{k:rows[k] for k in inputs})
+            G=combine(d,{k:alt[k] for k in inputs},parse=lambda line:project(poly(r,line)))
             for key,f in G.items():match('reduced '+key,F[key],f)
     print('PASS')
 if __name__=='__main__':

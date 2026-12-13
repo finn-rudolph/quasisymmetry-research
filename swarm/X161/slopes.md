@@ -3,14 +3,14 @@
 **Part of [Lemma 1](growing.md), internally checked.** This supplies
 the initial list previously used via [X152 M](../X152/firstplaces.md).
 It follows [X151's endpoint analysis](../X151/endpoints.md), [E](../X151/pole_edges.md)
-and [H](../X151/infinity.md), using the steep combination of X152 M.
+and [H](../X151/infinity.md), with a new steep test at generic clock.
 The [check](slopes.py) here uses the **forced** rows throughout. It
-works for arbitrary initial oscillator data with bounded arclength
-jets and requires no hypotheses about other places. The coefficients
+uses bounded oscillator jets and the transcendental initial value
+of the first cosine, with no hypotheses about other places. The coefficients
 may lie in the lifted constant field of Lemma 1.
 
-Write $P=D\log k$, $p=P+x$ and $Y=\tau-I_2+n/k^2$. Use $Q,C,M,N,
-\mathcal B$ from the [five raw rows](rows.md) with both phases of all
+Write $P=D\log k$, $p=P+x$ and $Y=\tau-I_2+n/k^2$. Use $Q,C,M,N$
+from the [four raw rows](rows.md) with both phases of all
 pairs through degree three. Suppose $P$ has a pole at $k=\infty$.
 After the coefficient lift, $D=P k\,d/dk$. If $P\sim y k^a$,
 $a>0$, then the coefficient of $D^i f$ at $k^{c+ia}$ for
@@ -94,13 +94,25 @@ $2+3a$ gives $-jy^3 a(a+1)(a+2)/2\ne0$.
 For divergent tilt write $g=\lim(p^2+Y^2)/k^2$ and
 $d=d_0=2-4b_{20}+2b_{02}-\mathrm{pp}$. The amplitudes of
 $p,q$ are $(a+1)y,g/(2(a+1)y)$ at weights $a,2-a$ respectively.
-Take $Q,C,\mathcal B$ at weights $2+la$ for $l=2,3,8$,
-dividing by $y^l$ in each. The equations are affine in $g,d$.
-With the right side as the last column the augmented determinant is
+Take $Q,C,N$ at weights $2+la$ for $l=2,3,5$, dividing by
+$y^l$ in each. This removes all $y$ dependence, even before
+determining whether $y$ is scalar. Indeed the face is common to
+the vertices $(r,a)=(1,1),(0,1)$ with signed small component
+weight $2r-a$. The second vertex gives homogeneity in $y$.
+The first equation is $a^2(d-4-4g-4(1+4g)/a)/3=0$.
+Substituting for $d$ in the second gives
 $$
- -\frac{6j}{5n^2}a^7(a+1)(3a+2)(5a+2)(7a+4)(11a^2+28a+8).
+ -\frac{j(a+1)}4\{5a^2+16a+8-16(4a^2-a-2)g\}=0 .
 $$
-This excludes all $a>1$.
+Thus $g$ is scalar since $4a^2-a-2>0$. The **entire** oscillator
+contribution in $N$ at this order is
+$$
+ -\frac{j a^2(a-2)(a+1)(a+2)}{5n}\,a_{11}(0).
+$$
+The initial cosine here is a nonconstant Laurent polynomial of
+the generic clock value. It is transcendental over the scalars.
+This forces $a=2$, hence $g=5/16,d=39/4$. But then the same
+normalized $N$ coefficient is $-23328/5$. This excludes all $a>1$.
 
 ## Bounded tilt and $0<a\le1$
 

@@ -123,15 +123,18 @@ def check_limit(raw,high_rows):
         assert raw[name].coeff(g,j)==high_rows[name].subs(z,0)
         assert s.degree(raw[name],g)==j
     R,r=s.symbols('R r')
-    # h = U + bounded, u and h' are O(U). The other variables are bounded.
+    # h = U + bounded, all positive Euler jets of U,h are O(U).
+    large={q:p*q for q in P[1:]+H[1:]}
+    large[h]=p+r
     for key in 'CM':
-        expr=s.Poly(s.expand(raw[key].subs({h:p+r,H[1]:p*H[1],u:p*u})),p)
+        expr=s.Poly(s.expand(raw[key].subs(large,simultaneous=True)),p)
         assert expr.degree()==2
         lc=s.factor(expr.LC())
         print('large normalized p, U^2 in',key,lc)
         if key=='C':assert lc==s.Rational(9,4)
-        else:assert expr.LC().coeff(g,2)==48
-    assert raw['M'].subs(g,0).coeff(p,2)==3 and not raw['M'].subs(g,0).has(u,v,H[1],h)
+        else:assert s.expand(lc-3*(g+1)*(16*g+1))==0
+    assert raw['M'].subs(g,0).coeff(p,2)==3 and not raw['M'].subs(g,0).has(*P[1:],*H)
+    assert all(not y.has(*P[3:],*H[3:]) for y in raw.values())
     assert not any(raw[k].subs(g,0).has(*H) for k in 'QMN')
     # x -> 1, U -> 1-R, finite nonzero T or g=0 without the C test
     at0={x:1,p:1-R,u:0,v:0,H[1]:0,H[2]:0,h:-R}
@@ -139,6 +142,7 @@ def check_limit(raw,high_rows):
     E0=solve(f['Q'],E)
     C0=solve(f['M'].subs(E,E0),C)
     assert s.expand(E0-B+4*R*g+R-g-s.S.Half)==0
+    assert s.expand(C0.subs(R,1)+F-(58*g*g+8*g+1)/6)==0
     assert f['Q'].diff(E)==2 and f['M'].diff(C)==-12
     print('E',E0,'C0',C0)
     c=s.factor(f['C'].subs(E,E0))

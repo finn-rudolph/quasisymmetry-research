@@ -71,12 +71,12 @@ class Free(Lift):
         super().prepare(r,F)
 
 def linear(case,src):
-    q=Free(case,3,src,True,True)
-    a,b,c,d,n,h=q.get('a b c d n h')
+    q=Free(case,2,src,True,True)
+    a,b,c,d,n,h,B,E=q.get('a b c d n h b11 E')
     f=q.step(0)
     print('linear y^2',q.y0)
     if case==2:
-        assert q.diff(f['M'],'a')==9*q.S*h/2
+        assert f['M']-f['M'].subs(dict(a=0,b=0,c=0,d=0))==9*q.S*h*a/2
         print('M0',f['M'])
         return
     t=q.solve(f['M'],'c30')
@@ -84,17 +84,24 @@ def linear(case,src):
     q.replace(c30=t)
     print('c30',t)
     f=q.step(1)
-    p=q.red(n*f['B'])
-    assert q.diff(p,'b11').is_constant() and p and p==q.g['b11']*q.diff(p,'b11')
-    print('n B1',p)
+    p=q.red(h*(f['N']+4*f['M']/(15*q.y0)))
+    assert p==(735*B if case==0 else -5149037927*B/105375)
+    print('(N1+4 M1/(15 y^2))/n',p)
     q.replace(b11=q.z)
     m=q.red(n*n*q.sub(f['M'],b11=q.z))
-    q.step(2)
-    t=q.red(n*n*q.step(3)['B'])
-    assert m==a*q.diff(m,'a') and t==a*q.diff(t,'a')
-    z=q.red(t*q.diff(q.diff(m,'a'),'c12')-m*q.diff(q.diff(t,'a'),'c12'))
-    print('n^2 M1',m,'n^2 B3',t,'determinant times a',z)
-    assert z==a*q.diff(z,'a') and z and q.diff(z,'a').is_constant()
+    assert m==a*q.diff(m,'a')
+    t=q.solve(q.diff(m,'a'),'c12')
+    assert not q.sub(m,c12=t)
+    print('n^2 M1',m,'c12',t)
+    f=q.step(2)
+    osc=q.red(n*(f['M']-f['M'].subs(dict(a=0,b=0,c=0,d=0))))
+    e=-13*q.one/18 if case==0 else 1949*q.one/1166
+    assert osc==4*(E-e)*b+4*d
+    print('n M2 oscillator terms',osc,'E',e)
+    z=q.red(h*h*(f['N']+2*f['M']/(5*q.y0)))
+    z=q.sub(q.sub(z,c12=t),E=e)
+    print('(N2+2 M2/(5 y^2))/n^2',z)
+    assert z==(1056*q.one/25 if case==0 else 242186048*q.one/87875)
 
 def fast(src):
     # X158's fast comparison, starting with c21 free at order three.
@@ -151,17 +158,15 @@ def fast(src):
     assert q.sub(residual,E=q.one*89/36)==q.one*398483/27
 
 def test():
-    src=build(big=True)
+    src=build()
     r,F=src
     indicial(r,F)
     fast_start(r,F)
-    for name,loss in zip('QCMNB',[4,5,4,7,10]):
+    for name,loss in zip('QCMN',[4,5,4,7]):
         cubic=delta(r,F[name],'a3 b3 c3 d3')
         weight=max(group(r,cubic,weights(1,1,1)),default=-100)
         print('cubic loss',name,loss-weight if cubic else 'absent')
-        assert loss-weight>3
-        if name in 'QCMN':
-            assert (5 if name=='M' else loss)-weight>=(7 if name=='N' else 10)
+        assert (5 if name=='M' else loss)-weight>=(7 if name=='N' else 10)
     for i in (2,0,1):linear(i,src)
     fast(src)
     print('PASS')

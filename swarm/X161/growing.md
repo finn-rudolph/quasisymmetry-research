@@ -56,11 +56,11 @@ impossible.
 
 ## Remaining jet checks
 
-Use the five [differential consequences](rows.md)
+Use the four [differential consequences](rows.md)
 and the ordinary lift in [ordinary.py](../X152/ordinary.py). Thus
 $z=1/(yk)$, $X=zx$, $V=zP$, $U=zY$, $D=-V\partial_z$. Use subscripts
-for coefficients of $z$ after multiplication of $Q,C,M,N,\mathcal B$
-by $z$ to powers $4,5,4,7,10$ respectively, using 5 on $M$ in
+for coefficients of $z$ after multiplication of $Q,C,M,N$
+by $z$ to powers $4,5,4,7$ respectively, using 5 on $M$ in
 the fast case. For the three cases with bounded $Y$ perturb $X,V,U$
 at rate $z^s$. If $w_i=z^{1+i}D^i f$ for $f=p,Y$ the rule is
 $w_{i+1}=V(i+1-z\partial_z)w_i$. The Riccati equation becomes
@@ -85,19 +85,29 @@ in $X,V,U$ would have to solve the homogeneous linear system, which
 proves integrality. No integrality argument is needed for the case
 with $S\ne0$ above.
 
-At linear tilt with bounded $Y$, solve $M_0$ for $c_{30}$ and use
-$\mathcal B_1=0$, which gives $B=0$ with nonzero pivot at both values
-of $y^2$. With $m=n^2 M_1$, $t=n^2\mathcal B_3$ both expressions
-are multiples of $a$. Using $\partial$ for coefficient extraction,
-$$
- t\,\partial_a\partial_{c_{12}}m-m\,\partial_a\partial_{c_{12}}t
-  = a\begin{cases}
-   2106/7 &y^2=-1/9,\\
-   34255157266/170246125 & y^2=5/583 .
-  \end{cases}
-$$
-This extends [X152's linear check](../X152/lres.py) to both slopes
-without prescribing $c_{30}$ from a different place.
+### Linear tilt with bounded spin
+
+At each order first use Riccati and $Q,C$ to fix the current
+$X,V,U$ coefficients. There is no resonance at orders one and
+two in either linear case. Solve $M_0$ for $c_{30}$. Then
+$(N_1+4M_1/(15y^2))/n=\lambda B$ in the table below. Thus $B=0$.
+Now $n^2M_1$ is $a$ times an affine equation for $c_{12}$ with
+pivot $m$. The initial cosine $a$ is nonzero, so solve this
+equation, keeping $E$ free. See [the transcript](growing.txt)
+for both solutions. At order two all moving terms of $nM_2$
+sum to $4(E-E_*)b+4d$. The initial sine $b$ has frequencies
+$\pm1$, and $d$ has only frequencies $\pm2$. Hence $E=E_*$.
+The final column is $(N_2+2M_2/(5y^2))/n^2$ after these substitutions.
+
+| $y^2$ | $\lambda$ | $m$ | $E_*$ | final residual |
+|---|---:|---:|---:|---:|
+| $-1/9$ | $735$ | $-9/7$ | $-13/18$ | $1056/25$ |
+| $5/583$ | $-5149037927/105375$ | $-583/2163$ | $1949/1166$ | $242186048/87875$ |
+
+Both residuals are nonzero with all remaining profiles free.
+This test needs no fourth-degree curl row except $C_{43}$.
+
+### Fast speed with bounded tilt
 
 At $y^2=-1/4$ we recheck the comparisons through order two with
 $A=X_1,d_0,B,c_{21}$ still free. The equation $N_1=-32V_1=0$

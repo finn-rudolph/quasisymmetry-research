@@ -1,7 +1,7 @@
-"""Five raw longitudinal identities and their explicit differential combinations.
+"""Four raw longitudinal identities and their explicit differential combinations.
 
 The multiplier tables are the sparse lists in X151. Use the whole forced
-rows including both phases of all transported pairs. No C42 or C42 jet.
+rows including both phases of all transported pairs. No C42, Q4 or their jets.
 """
 import sys,traceback,re
 from pathlib import Path
@@ -9,6 +9,7 @@ from flint import fmpq_mpoly
 HOME=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(HOME/'X152'))
 import transfer
+inputs=('Q2','C32','Q3','C43')
 
 def poly(r,line):
     names=dict(x='X',ni='h',nu='n',ki='L')
@@ -18,7 +19,8 @@ def poly(r,line):
 def table(name):
     return (HOME/'X151'/(name+'.txt')).read_text().splitlines()
 
-def combine(r,raw,big=True,parse=None):
+def combine(r,raw,parse=None):
+    assert set(raw)==set(inputs)
     if parse is None:parse=lambda line:poly(r,line)
     F=dict(Q=raw['Q2'],C=raw['C32'],M=raw['Q3'])
     jets={}
@@ -37,31 +39,31 @@ def combine(r,raw,big=True,parse=None):
         count[name]+=1
     assert count==dict(C=3,M=5)
     F['C'],F['M']=r.red(F['C']),r.red(F['M'])
-    for key,label in [('N','C43')]+([('B','Q4')] if big else []):
-        row=raw[label]
-        for line in table('drop'+label.lstrip('C')):
-            match=re.fullmatch(r'(jet [0-9]+|[QCM]1*) (.*)',line)
-            if not match:continue
-            sym,value=match.groups()
-            if sym.startswith('jet '):src,z='Q',int(sym[4:])
-            else:src,z=sym[0],len(sym)-1
-            row-=parse(value)*diff(src,z)
-        F[key]=r.red(row)
+    row=raw['C43']
+    for line in table('drop43'):
+        match=re.fullmatch(r'(jet [0-9]+|[QCM]1*) (.*)',line)
+        if not match:continue
+        sym,value=match.groups()
+        if sym.startswith('jet '):src,z='Q',int(sym[4:])
+        else:src,z=sym[0],len(sym)-1
+        row-=parse(value)*diff(src,z)
+    F['N']=r.red(row)
     return F
 
-def build(big=False):
+def build():
     r,R=transfer.raw()
-    return r,combine(r,{k:R[k] for k in ['Q2','C32','Q3','C43','Q4']},big)
+    return r,combine(r,{k:R[k] for k in inputs})
 
 def verify():
     r,R=transfer.raw()
-    F=combine(r,{k:R[k] for k in ['Q2','C32','Q3','C43','Q4']})
+    F=combine(r,{k:R[k] for k in inputs})
     other=transfer.reduced(r,R)
-    for key,label in [('N','C43'),('B','Q4')]:
-        other[key]=transfer.lower(r,other,R[label],'drop'+label.lstrip('C'))
+    other['N']=transfer.lower(r,other,R['C43'])
     for name,val in F.items():
         f=val-other[name]
-        print(name,'terms',len(val),'difference',len(f),str(f)[:220],flush=True)
+        peak=max(i for s in 'PT' for i in range(10) if val.degrees()[r.idx[s+str(i)]]>0)
+        assert peak<6
+        print(name,'terms',len(val),'peak jet',peak,'mismatches',len(f),flush=True)
     assert F==other
     print('PASS')
 if __name__=='__main__':

@@ -7,6 +7,7 @@ import sys,traceback
 import sympy as s
 sys.path.insert(0,'swarm/X152')
 from rows import build
+from transfer import delta
 
 a,b,c,y,t,n,g,d,z,v,X,Z,E=s.symbols('a b c y t n g d z v X Z E')
 B,C21=s.symbols('B C21')
@@ -81,23 +82,30 @@ def signed(r,F):
     J=r.g['J']
     r.rules.insert(0,J**2+1)
     env={'T'+str(i):J*(r.g['T'+str(i)]-r.g['P'+str(i)]) for i in range(10)}
-    rows={key:r.sub(F[key],**env) for key in 'QCB'}
+    rows={key:r.sub(F[key],**env) for key in 'QCN'}
     for hot in (0,1):
         f=face(r,rows['Q'],[(1,hot,1,1,4),(0,hot,1,-1,2),(0,hot,1,1,4)])
         ans=3*evaluate(r,f,a*y if hot else X,(1+hot*a)*y,Z,y,a,c)
         coeff=(4*(a+1)*(3*a+2*c)*(c-a-2) if hot else 8*(a+c)*(2*a+c-2))
         same('small component hot='+str(hot),ans,coeff*y**3*Z)
         edge=[]
-        for key,power in zip('QCB' if hot else 'QC',[2,3,8]):
+        for key,power in zip('QC',[2,3]):
             f=face(r,rows[key],[(1,hot,1,1,2+power),(0,hot,1,-1,power)])
             if hot:
                 # The second vertex certifies homogeneity of degree power in y.
                 edge.append(evaluate(r,f,a,1+a,g/(2*(1+a)),1,a,2-a))
             else:edge.append(evaluate(r,f,X,y,Z,y,a,2-a))
         if hot:
-            mat,rhs=s.linear_eq_to_matrix(edge,[g,d])
-            same('steep determinant',mat.row_join(rhs).det(),
-                 -6*j*a**7*(a+1)*(3*a+2)*(5*a+2)*(7*a+4)*(11*a**2+28*a+8)/(5*n**2))
+            d0=4+4*g+4*(1+4*g)/a
+            g0=(5*a**2+16*a+8)/(16*(4*a**2-a-2))
+            same('steep Q',edge[0],a**2*(d-d0)/3)
+            same('steep C',edge[1].subs(d,d0),-j*(a+1)*(5*a**2+16*a+8-16*(4*a**2-a-2)*g)/4)
+            N=face(r,rows['N'],[(1,1,1,1,7),(0,1,1,-1,5)])
+            moving=evaluate(r,delta(r,N),a,1+a,g/(2*(1+a)),1,a,2-a)
+            same('steep N oscillators',moving,-j*a**2*(a-2)*(a+1)*(a+2)*s.Symbol('ua')/(5*n))
+            assert g0.subs(a,2)==R(5,16) and d0.subs({a:2,g:R(5,16)})==R(39,4)
+            special=evaluate(r,N,2,3,R(5,96),1,2,0)
+            same('steep N at 2',special.subs(d,R(39,4)),-R(23328,5))
         else:
             same('steep bounded Q',edge[0],2*y**2*a*(8*y*Z+1)/3)
             same('steep bounded C',edge[1].subs(Z,-1/(8*y)),-j*y**3*a*(a+1)*(a+2)/2)
@@ -159,7 +167,7 @@ def moderate(r,F):
                 same(tag+' normalized NM',h,want)
 
 def check():
-    r,F=build(big=True)
+    r,F=build()
     initial(r,F)
     bounded(r,F)
     signed(r,F)

@@ -15,11 +15,17 @@ $$
 $$
 Fix the real profiles, zero transform derivatives, $B_0=\eta=1$,
 $I_0=0$, mean gauge and $c_{03}=0$ as there. Allow all the real
-pairs in degrees one, two and three on this one clock, so each
-nonzero pair has both Laurent coefficients in its cosine and its
-sine. Then the five [forced identities](rows.md)
+pairs in degrees one, two and three on this one clock. Explicitly
+for each degree $d$ and index $m$ take a scalar $A_{dm}\in\mathbb C$
+and set
 $$
- Q_2=C_{32}=Q_3=C_{43}=Q_4=0
+ a_{dm}=A_{dm}\xi^m+\overline{A_{dm}}\xi^{-m},\qquad
+ b_{dm}=-I(A_{dm}\xi^m-\overline{A_{dm}}\xi^{-m}).
+$$
+Each nonzero pair has both Laurent coefficients in its cosine and its
+sine. Then the four [forced identities](rows.md)
+$$
+ Q_2=C_{32}=Q_3=C_{43}=0
 $$
 imply that the first pair is zero. These are identities in a
 differential field, with their derivatives. The assertion only
@@ -71,7 +77,7 @@ $\xi=u^{|w|}$ is a finite change of clock. Therefore the stronger
 formulation would exclude the whole first-pair case, in particular
 the stipulated pole. This conclusion is conditional on review of
 the present proof. Later harmonics including $(4,2),(4,4)$ are
-unrestricted, as they cannot affect the five rows used after the
+unrestricted, as they cannot affect the four rows used after the
 dimension result. Neither reflection symmetry, a vanishing pressure
 slope, a flux profile for parallel current, periodicity of the Taylor
 germ nor spatial return is used in the new argument. No conclusion

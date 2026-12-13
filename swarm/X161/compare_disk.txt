@@ -13,7 +13,6 @@ reduced Q 48 75 mismatches 0
 reduced C 269 369 mismatches 0
 reduced M 881 1070 mismatches 0
 reduced N 2392 2733 mismatches 0
-reduced B 16964 17642 mismatches 0
 norm True
 disk 2 shape 136 61 30 29 curl 75
 disk 3 shape 3260 2512 688 1184 curl 2020

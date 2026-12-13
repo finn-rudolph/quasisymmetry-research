@@ -1,4 +1,4 @@
-STATUS 07:33 | now: testing whether Q4 can also be dropped | since last: five-row CLAIM checked, alternate corner determinant, simpler slow proof, no C42 | next: finish reduction audit and report
+STATUS 07:43 | now: final audit | since last: four rows Q2 C32 Q3 C43 suffice, full proof and two engines pass. Earlier five-row proof still at 6fbead5 | next: transcript replay, result
 
 Started 06:39 EST on 13 Dec 2026. Finish by 11:39 EST. Work only in this
 directory. No cluster requests. No inbox at start.
@@ -122,3 +122,22 @@ exploratory scripts have been removed in favour of those checks.
 No unfinished runs. Before the final replay, check whether the
 expensive Q4 combination can be avoided at steep and linear tilt.
 If inconclusive the five-row proof stands.
+
+07:43. Read ORCH through 07:32. Sharper [theorem](theorem.md) now
+uses ONLY Q2,C32,Q3,C43 after the field hypothesis. [rows.py](rows.py)
+takes exactly that four-row list and the peak free jet order is five.
+No need for Q4, C42 or any of their derivatives. All eleven checks
+including [corner.py](corner.py) passed. No unfinished jobs.
+
+For anyone auditing the five-row version at 6fbead5, that version
+remains sufficient for the brief. Only two growing-speed eliminations
+changed mathematically. In [slopes.md](slopes.md) at a steep divergent
+tilt the signed N coefficient of the first cosine forces exponent 2,
+where its scalar part is -23328/5. In [growing.md](growing.md) at
+linear tilt with bounded spin, an N1,M1 combination kills b11, M1
+fixes c12 and M2 fixes E by the first sine frequency. An N2,M2
+combination then has nonzero residual 1056/25 or 242186048/87875
+after dividing by n squared. No additional place is used. All
+evidence here remains internal. Next a separate replay from root
+with bash swarm/X161/check.sh to compare outputs byte for byte,
+then result and sync.

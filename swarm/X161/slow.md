@@ -124,7 +124,8 @@ with $z=0$.
 At $t=0$ the Euler logarithmic derivative $T_0'/T_0$ is bounded
 when defined. Suppose $U_0$ has a pole. If $T_0$ is identically
 zero the leading term of $\mathcal M$ is $3U_0^2$. Otherwise
-$h=U_0+O(1)$, $h',U_0'=O(U_0)$. The coefficients of $U_0^2$ in
+$h=U_0+O(1)$ and all positive Euler jets of $h,U_0$ are $O(U_0)$.
+The coefficients of $U_0^2$ in
 $\mathcal C/T_0$ and $\mathcal M$ under these bounds are
 $9/4$ and $3(G+1)(16G+1)$ respectively. These are the highest
 powers in $U_0$, with the $G$ bounds just given. Thus the former
