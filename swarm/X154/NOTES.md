@@ -1,4 +1,4 @@
-STATUS 02:00 | now: CLAIM zero Hessian with leading Q_yy nonzero also solved | since last: periodic Laurent systems and limiting axis test in angular_jet.md | next: pure radial powers and flat primitive
+STATUS 02:05 | now: only primitive with entirely cylindrical jets remains | since last: CLAIM any nonflat vertical derivative solved by force identity in angular_jet.md §7 | next: seek uniform argument at cylindrical jets
 
 ## Starting point
 
@@ -17,3 +17,7 @@ S6 Appendix A (Q5 §5c) gives the normalized equations for U, u and the shell co
 ## 02:00 • zero Hessian first result
 
 [angular_jet.md](angular_jet.md) gives a written proof (internally checked CLAIM) also when the primitive Hessian is zero and the first nonconstant homogeneous term Q has nonzero second binormal derivative as a polynomial. This includes round higher powers. Although rational plateaus are allowed, the nonzero Taylor term ensures shells off plateaus arbitrarily close. Along a generic transverse ray the two X79 strain pivots have finite equal order. A formal Laurent connection over that ray forces a constant-coefficient ODE up to flat relative errors on the K circles for any actual solution jet, even on a disjoint sequence of open shells. Periodicity gives a uniform angular derivative bound. The resulting limiting periodic strain calculation at zero Hessian kills all modes. Remaining strata are Q proportional to a power of the physical radial coordinate, and the primitive flat. In the former the curvature pivot can vanish to very high order compared to shear. A formal angular bound still applies if the pivot is nonflat, but the highest real stream can contaminate the limiting twist. Need address this obstruction. No runs or pending requests.
+
+## 02:05 • later dependence
+
+[angular_jet.md §7](angular_jet.md) extends the argument to all primitive jets with any vertical dependence. If h starts with x^d, its first vertical derivative w_j obeys x² Δ w_j=(d−1)(d−2) w_j by the force relation on a generic cone. This ensures the binormal pivot is one order larger in magnitude than the normal coefficient of K, precisely what is needed for the real stream term. Remaining case has h formally a function of x only (possibly flat). All arguments are internally checked CLAIM. A possible further route uses the cylinder equations at a height-stationary K orbit. For azimuthal modes l and vertical derivative j with direction (0,1,-q(rho)), let Q=rho q. The tangential operator on the vertical amplitude is (l-Q j)^4+(l-2Q j)^2+rho² j². Radial compatibility brings in its derivatives, but at a flat perturbation the high normal derivatives of the real stream might evade such a test. No computation running.

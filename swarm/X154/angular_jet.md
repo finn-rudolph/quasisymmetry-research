@@ -305,3 +305,106 @@ in [Q5 §5c–d](../../rounds/R22/strategy/REVIEW.md#L111).
 By the same shell result equality extends inward while the pairing
 stays nonzero. The original first jet on the core identifies this
 rotation with $R$, proving (18).
+
+## 7. Later vertical dependence
+
+**Extension of (18).** It suffices that $\partial_y\Psi$ is not flat
+at the core, even if the first nonzero term $Q$ is independent of $y$.
+Here $y$ is the fixed Euclidean height in cylindrical coordinates.
+If $Q_{yy}\equiv0$, semidefiniteness gives $Q=\pm c x^d$, $c>0$.
+We give the extra argument in this case.
+
+Write $h=\sigma(\Psi-\Psi_0)$ with $\sigma=\pm1$ chosen for the
+positive leading coefficient, $t_0=h^{1/d}$, and denote differentiation
+of profiles with respect to $\Psi$ by a prime. In the regular punctured
+tube these are single-valued profiles by strict monotonicity on a ray
+and the leaf property. The functions $A,p$ are smooth even functions
+of $t_0$ at zero. Indeed on the line $y=0$ the signed root
+$x(h/x^d)^{1/d}$ is a smooth coordinate and its two branches give
+the same profile values. The derivatives $A',p'$ are bounded by
+[S6 Appendix C](../../rounds/R22/strategy/strategy.tex#L772), so
+division of the smooth derivatives by $\sigma d t_0^{d-1}$ makes
+$A',p'$ smooth even functions of $t_0$ as well.
+
+On any closed cone in $x>0$ separated from $x=0$, and likewise on
+the other side, we have modulo flat terms
+$$
+  \Delta^*h:=h_{xx}+h_{yy}-h_x/\rho
+       =C(t_0)+(\rho^2-1)E_0(t_0),\qquad
+ C=-\sigma(AA'+p'),\quad E_0=-\sigma p'.                      \tag{28}
+$$
+To verify, use $B=(K\times\nabla\Psi+A K)/|K|^2$ and replace $K$
+by $R$ modulo flat terms, including derivatives. The meridional
+components are $(\Psi_y,-\Psi_x)/\rho$ and the azimuthal component
+is $A/\rho$. Their curl is
+$-A' B+ (\Delta^*\Psi+A A')R/\rho^2$ modulo flat terms.
+Force balance gives (28) since $|\nabla\Psi|$ has a polynomial lower
+bound on the cone. Errors remain flat after any fixed differentiation
+there. This step does not divide a potentially flat gradient away
+from the cones.
+
+Compare the two intersections of $y=0$ at the same $t_0$. The values
+of the left side are both
+$d(d-1)c^{2/d} t_0^{d-2}+O(t_0^{d-1})$, and $\rho^2$ differs by a
+nonzero multiple of $t_0$ to first order. Hence
+$$
+ E_0=O(t_0^{d-2}),\qquad
+ C=d(d-1)c^{2/d}t_0^{d-2}+O(t_0^{d-1}).
+$$
+Let $w_j$ be the first nonzero homogeneous term of $h_y$, of degree
+$j\ge d$. Differentiate (28) in $y$ and take the leading degree,
+using $\partial_y t_0=h_y/(d t_0^{d-1})$. On the open cone, hence
+as a polynomial identity,
+$$
+                 x^2\Delta_{x,y} w_j=(d-1)(d-2) w_j .
+$$
+It follows that $(w_j)_y\not\equiv0$, since $j(j-1)>(d-1)(d-2)$.
+Choose a ray with $x>0$ and $(w_j)_y\ne0$.
+
+Here are the precise changes in the proof above. We have
+$$
+ |\lambda|\asymp r^{d-2},\quad |\gamma|\asymp r^{j-1},\quad
+ K\cdot N=O(r^j),\quad K\cdot L=O(r^{d-1}),\quad
+ N\cdot e_z=O(r^j).                                          \tag{29}
+$$
+The first estimate follows from the leading rank-one Hessian away
+from $x=0$. To see the others, use $D=B\cdot\nabla$,
+$H_0=p+F/2$ (distinct from the polynomial $H$ of (21)), and
+$F=(A^2+|\nabla\Psi|^2)/\rho^2$ modulo flat terms. Thus
+$\partial_y H_0=O(r^j)$ and
+$$
+                   D H_0=-A^2\Psi_y/\rho^4+O(r^{j+1}).
+$$
+For the latter, the $A$ derivative along $B$ vanishes and
+$D|\nabla\Psi|^2=O(r^{j+1})$ by the meridional components and the
+order of $h_y$. The remainders here have the indicated Taylor orders,
+so one spatial derivative costs at most one order. Projecting
+$\nabla H_0$ perpendicular to $B$ gives $c_n N$ with $c_n=F k>0$.
+This proves the bound on $N\cdot e_z$, while $KH_0=0$ proves the
+one on $K\cdot N$. The $L$ bound follows from (20)'s cross-product
+estimate. Finally
+$$
+ L(DH_0)=[L,B]H_0=|B| c_n\gamma/k+(L|B|)T H_0.
+$$
+Indeed the $N$ and $T$ components of $[L,B]$ are respectively
+$|B|(N\cdot\nabla_L T+\tau)$ and $L|B|$.
+The leading term of the left side is a nonzero multiple of
+$(w_j)_y$ on the chosen ray, proving (29).
+
+The Laurent proof is unchanged. In (25) treat the real stream in
+(21) separately. Its contraction with $K$ costs only
+$O(r^j)|e|\le Cr(1+|H|)$ by (22) and (29). The remaining fourth
+derivatives cost $O(r^{2-d})(1+|H|)$ and their transverse contraction
+costs $O(r)(1+|H|)$. Thus $H$ stays bounded as before. The fourth
+derivative tensor is now the sum of a term $O(r^{2-d})$ and a
+multiple of $L\otimes (N^\flat)^{\otimes4}$ of size $O(r^{1-j})$.
+Flat errors still give zero in the limit.
+
+In the meridional twist identity the fourth-derivative terms come
+from $\partial_\rho T_2-\partial_y T_1$ differentiated twice.
+Every such term has a factor $s=O(r^j)$ or is multiplied by
+$q=O(r^{d-1})$ **and includes a $y$ derivative**. For the real stream
+that slot supplies $N\cdot e_z=O(r^j)$. The same alternative holds
+for the degree-three contribution from $E$. This proves the limiting
+equations used in §5, including in the unequal-order case. The proof
+now finishes by §6.
