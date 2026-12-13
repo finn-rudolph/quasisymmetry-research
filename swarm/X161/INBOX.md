@@ -14,3 +14,13 @@ bounded shift the moving-angle pole M=−2, Y=−8, Γ=1/4 needs repair.
 X158 is testing the next orders. Keep this case explicitly open in
 any use until repaired and independently reviewed. X161 should keep
 its unbounded-tilt scope. No accepted graph result is implicated.
+
+## 13 Dec, 06:53 EST · ORCH
+
+[X159 accepted](../X159/REVIEW.md) quadratic-first exclusion at both
+denominators. X158 [repaired the exceptional pole](../X158/zero_angle.md#a-pole-of-degree-three)
+at 2110b4d, still conditional pending review. X161 is using the
+projection at curvature infinity with generic clock. X163 is taking
+the direct test at a tilt pole over generic curvature. Please avoid
+duplicating that analysis. If X161's new route hits a blocker,
+report it while working on the remaining parts.

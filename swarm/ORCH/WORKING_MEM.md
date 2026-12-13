@@ -69,9 +69,11 @@ on 8e95003, the R21 close. R21's files are frozen.
   Astra xhigh referee on 8–11, 2 GB. See result.md for transfer to the first pair.
 - X160 and referee finished 06:16 and 06:33. ACCEPTED dimension three excluded at
   level five with the first pair. Dimension exactly two at level six by X152.
-- X161 running on unbounded tilt for first pair in dimension two. Cores 0–3,
+- X161 running on first pair via curvature poles at generic clock. Cores 0–3,
   3 GB, 5 h Astra Persistent. X158 handling bounded tilt.
 - X162 running, review of the full implication, 12–15, 2 GB, 5 h Astra Persistent.
+- X163 brief on the direct comparison at tilt poles over generic curvature, following
+  X159 review. Cores 8–11, 2 GB, 5 h Astra Persistent. X161 changed projection.
 - M178's referee found false positives for the automatic closure flags. Check the two
   errors independently and read `swarm/M178/REVIEW.md` before using the tool. M179,
   X151 and X152 have the warning. X31's certified roots are unaffected.
@@ -166,4 +168,4 @@ on 8e95003, the R21 close. R21's files are frozen.
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X163 (Astra), M180 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X164 (Astra), M180 (Claude), S7 (strategy agents), Q6 (checking agents).

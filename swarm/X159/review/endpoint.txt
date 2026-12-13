@@ -1,0 +1,21 @@
+Q2 48 terms match
+Q3 1319 terms match
+C32 402 terms match
+Q4 17527 terms match
+C42 7693 terms match
+C43 3576 terms match
+Q 48 terms match
+C 269 terms match
+M 881 terms match
+N 2392 terms match
+A 5817 terms match
+B 16964 terms match
+cubic and first changes verified
+DA and D^2 W pivots 8G/3 and -G. Q3 has W1^2 coefficient 4G/k^2.
+forced DA, D^2W and Q3 match after free-jet substitution
+Log-free combination -1/50*S*n^2*D - 1/50*n^2*C
+Orders three, five and six with free R,H,C,D PASS
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+Ordinary jets of N on signed section with changed s field PASS
+19.61 s, peak 261072 KiB

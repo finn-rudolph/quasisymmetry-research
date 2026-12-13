@@ -1,0 +1,13 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+bounded P 9 equations through index 12 checked 14 defects
+bounded B2 9 equations through index 4 checked 1 defects
+bounded B3 9 equations through index 6 checked 4 defects
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+infinite B2 10 equations through index 4 checked 2 defects
+infinite B3 10 equations through index 6 checked 5 defects
+finite 10 equations through index 20 checked 25 defects
+reciprocal 10 equations through index 16 checked 19 defects
+Univariate compositions PASS
+19.71 s, peak 172400 KiB

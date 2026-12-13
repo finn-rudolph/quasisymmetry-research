@@ -1,0 +1,5 @@
+Full and restricted column ranks 6 5
+Both response vectors verified in all 14 rows
+P0 independent, mixed term projects to nonzero constant column times T
+Restricted span, adjoining G5 raises rank 10 to 11. PASS
+8.11 s, peak 164816 KiB

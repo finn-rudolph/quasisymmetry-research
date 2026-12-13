@@ -1,0 +1,25 @@
+Q2 48 terms match
+Q3 1319 terms match
+C32 402 terms match
+Q4 17527 terms match
+C42 7693 terms match
+C43 3576 terms match
+Q 48 terms match
+C 269 terms match
+M 881 terms match
+N 2392 terms match
+A 5817 terms match
+B 16964 terms match
+cubic and first changes verified
+DA and D^2 W pivots 8G/3 and -G. Q3 has W1^2 coefficient 4G/k^2.
+forced DA, D^2W and Q3 match after free-jet substitution
+Euler symbol Q PASS
+Euler symbol C PASS
+Euler symbol M PASS
+Euler symbol N PASS
+ordinary jets in X chart Q PASS 20 jet monomials
+ordinary jets in X chart C PASS 46 jet monomials
+ordinary jets in X chart M PASS 91 jet monomials
+ordinary jets in X chart N PASS 184 jet monomials
+reciprocal cancellation with denominator cleared PASS
+23.26 s, peak 264952 KiB

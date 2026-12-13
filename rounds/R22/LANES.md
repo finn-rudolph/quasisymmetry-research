@@ -1,4 +1,4 @@
-Last updated 2026-12-13 06:50 by the orchestrator
+Last updated 2026-12-13 06:53 by the orchestrator
 
 # Round 22: lanes
 
@@ -46,12 +46,11 @@ The [R16](../R16/LANES.md#L37) and [R17](../R17/LANES.md#L29) pressure proposals
 [X154](../../swarm/X154/REVIEW.md) and [X155](../../swarm/X155/REVIEW.md) reduce the question to
 circularity of the axis. [X156](../../swarm/X156/REVIEW.md) and [X157](../../swarm/X157/REVIEW.md)
 cover both singular ranks of the Hessian of the action primitive. [X151](../../swarm/X151/REVIEW.md#10-application--accepted-within-the-stated-coverage),
-[X153](../../swarm/X153/REVIEW.md) and [X152](../../swarm/X152/REVIEW.md) leave two possibilities
-for failure on a definite disk with nonzero relative phase speed. Both require constant rational
-transform near the axis, with the first transported term in degree one (denominator one)
-or degree two (denominator one or two). In either case the Taylor series of curvature and
-its arclength derivative are algebraically independent at every point. [X160](../../swarm/X160/REVIEW.md)
-forces the field of axial data to have transcendence degree two in the degree-one case.
+[X153](../../swarm/X153/REVIEW.md), [X152](../../swarm/X152/REVIEW.md) and [X159](../../swarm/X159/REVIEW.md)
+reduce the definite case to a constant nonzero integer relative phase speed near the axis with a
+nonzero degree-one transported pair. [X160](../../swarm/X160/REVIEW.md) forces the differential field
+of the axial Taylor series to have transcendence degree two at every point. The actual
+coverage from the original angular hypotheses is being audited by [X162](../../swarm/X162/BRIEF.md).
 
 ### First choices for Question 1
 
@@ -78,7 +77,7 @@ forces the field of axial data to have transcendence degree two in the degree-on
 
 ## Lanes
 
-Next free IDs: M180 (Claude) and X163 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M180 (Claude) and X164 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -94,8 +93,8 @@ this table: the ID in the first column, the State in the last, starting with END
 | X155 | S6 §7.6. Continue a rotation across a regular purely poloidal torus | repository, Astra persistent, 4-7, 2 GB, cluster | 2026-12-13 03:01, 5 h | ENDED 03:51, 14,663,268 tokens. ACCEPTED propagation through any regular pairing zero and one-leaf criterion under angular QS throughout. [Astra xhigh referee](../../swarm/X155/REVIEW.md) 4,717,129 tokens. |
 | X156 | S6 §7.6. Circularity at zero Hessian with a nonzero quartic primitive | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 03:57, 5 h | ENDED 04:21, 5,400,376 tokens. ACCEPTED global symmetry for the entire zero-Hessian case. The quartic is round in physical normal coordinates. [Astra xhigh referee](../../swarm/X156/REVIEW.md) 3,791,756 tokens. |
 | X157 | S6 §7.6. Does a rank-one action primitive force a circular axis? | repository, Astra persistent, 12-15, 2 GB, cluster | 2026-12-13 04:13, 5 h | ENDED 06:27, 87,663,467 tokens. ACCEPTED rank one forces circularity in both orientations, including flat residual minima. [Astra xhigh referee](../../swarm/X157/REVIEW.md) 12,867,139 tokens. |
-| X158 | S6 §7.3. Noncircular axis with cubic transport at denominator three | repository, Astra persistent, 4-7, 2 GB, cluster | 2026-12-13 04:15, 5 h | RUNNING. [Brief](../../swarm/X158/BRIEF.md) Cubic proof and bounded tilt. [Hold Z](../../swarm/X158/NOTES.md) at the exceptional moving-angle pole pending repair and review. |
-| X159 | S6 §7.3. Can quadratic transport support a noncircular pressure axis? | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 04:40, 5 h | ENDED 06:30, 61,168,536 tokens. [CLAIM](../../swarm/X159/result.md) quadratic-first transport excluded at both denominators on real level-six germs. Astra xhigh referee running. |
+| X158 | S6 §7.3. Noncircular axis with cubic transport at denominator three | repository, Astra persistent, 4-7, 2 GB, cluster | 2026-12-13 04:15, 5 h | RUNNING. [Brief](../../swarm/X158/BRIEF.md) Cubic proof and bounded tilt. [Exceptional pole repair](../../swarm/X158/zero_angle.md#a-pole-of-degree-three) pending independent review. |
+| X159 | S6 §7.3. Can quadratic transport support a noncircular pressure axis? | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 04:40, 5 h | ENDED 06:30, 61,168,536 tokens. ACCEPTED quadratic-first transport impossible on real level-six germs, both denominators. [Astra xhigh referee](../../swarm/X159/REVIEW.md) 13,497,241 tokens. |
 | X160 | S6 §7.3. First-degree transport in transcendence degree three | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-13 04:58, 5 h | ENDED 06:16, 36,774,437 tokens. ACCEPTED dimension three excluded at level five. First-degree transport forces dimension two at level six. [Astra xhigh referee](../../swarm/X160/REVIEW.md) 10,928,891 tokens. |
-| X161 | First-degree transport in dimension two with unbounded tilt | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-13 06:39, 5 h | RUNNING. [Brief](../../swarm/X161/BRIEF.md) Test poles over generic curvature at clock infinity. X158 takes bounded tilt. |
+| X161 | First-degree transport in dimension two with unbounded tilt | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-13 06:39, 5 h | RUNNING. [Brief](../../swarm/X161/BRIEF.md) Switched to curvature poles at generic clock. X158 takes bounded tilt. |
 | X162 | Review lane. Does the case split prove the full angular implication in Question 1? | repository, Astra persistent, 12-15, 2 GB, cluster | 2026-12-13 06:48, 5 h | RUNNING. [Brief](../../swarm/X162/BRIEF.md) Audit every link from the original hypotheses to global symmetry and isolate outstanding inputs. |

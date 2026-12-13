@@ -1,0 +1,41 @@
+Driver completed in 299 s
+identical balances.txt
+identical bridge.txt
+identical classify.txt
+identical dominant.txt
+identical engine.txt
+identical exception.txt
+identical fast.txt
+identical fastfree.txt
+identical hcurves.txt
+identical hexc.txt
+identical hfbase.txt
+identical hfcert.txt excluding elapsed seconds
+identical hfnormal.txt
+identical hfnull.txt
+identical hfront.txt
+identical hfseries.txt
+identical hfull.txt
+identical hgraph.txt
+identical hinv.txt
+identical hminus.txt
+identical hoddbroad.txt
+identical hoddcheck.txt
+identical hzero.txt
+identical indicial.txt
+identical invnorm.txt
+identical invodd.txt
+identical invrank.txt
+identical invseries.txt
+identical membership.txt
+identical origin.txt
+identical other.txt
+identical station.txt
+identical steep.txt
+identical tilt.txt
+identical verify.txt
+identical wide.txt
+identical wideB.txt
+identical upper.txt
+identical brief/normal.txt
+All checks finished in 312 s
