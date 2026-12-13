@@ -1,5 +1,9 @@
-STATUS 06:49 | now: auditing angular hypotheses and regular-to-axis passage | since last: read rules, brief, Question 1, R22 scope | next: check S6/Q5, then each branch and global propagation
+STATUS 06:54 | now: checking forced disk and field extensions | since last: geometry.md covers all ranks, gives a direct definite disk and verifies propagation | next: audit X161 projection and X158/X163 split
 
 X162, review of the chain for Question 1, workstation 06:48–11:48 on 13 Dec. No inbox at start. Only edit this directory. Use the review template, record versions, report to the orchestrator via status and sync. Before seeing LANE.md I queried the branch and working tree read-only. Use only swarm/sw from here on for repository operations.
 
 The target is angular QS on *all* regular tori with one helicity, including pressure plateaus, with the given tori preserved. Do not presuppose a parallel current profile. I will distinguish a smooth foliation on the punctured tube from statements that only mention regular values, and isolate what the word Boozer requires. Check actual proofs and reviews at the composition points and pin the final versions. Open reviews are conditional.
+
+06:54. Read inbox updates 06:50 and 06:53. X159 accepted, so the accepted obstruction list leaves only first-degree activation at q=1 in dimension two. X158 Z including the repaired M=-2, Y=-8, Gamma=1/4 is conditional. X161's alternate projection k=infinity with generic clock, if exhaustive, suffices on its own. Do not duplicate X163's pole calculations. Flag any X161 blocker. No jobs.
+
+[geometry.md](geometry.md) checks S6 and Q5 against the original question and the joint coframe convention. It includes an elementary definite-disk construction using the quotient action, with no extra near-axis theorem. Verified the core rank split, signs and pressure inputs against X154–157 reviews and proofs at interfaces. No regular-boundary or weak-QS shortcuts needed. Final report will keep a short proof separate from the technical checks. Remaining work is the disk-to-lane dictionary, generic-place proof and alternative coverage, version check and verdicts.
