@@ -53,4 +53,29 @@ for n in sorted(R.rows):
         print("   %-5s [8]: raw %d terms -> %d terms, variables %s" % (n, len(R.rows[n][8]), len(e), R.vs(e)))
         if e:
             print("        ", str(e)[:1200])
+print("\nL2 structure of the order-8 residues:")
+iL = ch.idx["L2"]
+lin2 = {}
+for n, e in res.items():
+    if not e:
+        continue
+    dL = max(e.degrees()[iL], 0)
+    a = modX(e.coefficient_of(iL, 1)) if dL >= 1 else ch.zero
+    b = modX(e.coefficient_of(iL, 0))
+    lin2[n] = (a, b)
+    print("   %-4s: degree %d in L2; L2-coefficient %d terms, variables %s" % (n, dL, len(a), R.vs(a)))
+    if a and len(a) < 30:
+        print("         L2-coefficient:", a)
+names8 = list(lin2)
+print("eliminants a_i b_j - a_j b_i (L2 eliminated), reduced mod 2X0^2+1:")
+elim = {}
+for i in range(len(names8)):
+    for j in range(i + 1, len(names8)):
+        ai, bi = lin2[names8[i]]
+        aj, bj = lin2[names8[j]]
+        e = modX(ch.red(ai * bj - aj * bi))
+        elim[names8[i], names8[j]] = e
+        print("   (%s,%s): %d terms, variables %s, degrees K %d nu %d" % (
+            names8[i], names8[j], len(e), R.vs(e), e.degrees()[ch.idx["K"]] if e else -1,
+            e.degrees()[ch.idx["nu"]] if e else -1))
 print("REDUCE8_DONE")

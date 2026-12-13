@@ -45,6 +45,12 @@ with coefficient $\nu^2(-\tfrac9{320}K+\tfrac{27}{320}X_0b_{11}-\tfrac{45}{512})
 - C32, C32r and C32i add nothing through order 7 beyond E1, E2 and E4 (pseudo-division, guard $X_0^2\ne-1$).
 - The resonant jets $L_2,Z_2,Z_3$ drop out of every reduced equation through order 7.
 
+## Order 8 (CLAIM: mod $2^{31}-1$ at one random point of the other profile constants; `reduce8.py`, `reduce8.txt`, `keep8.txt`)
+
+M179's table to order 8 was computed with $b_{20},b_{02},c_{30},c_{21},c_{03}$ symbolic, with orders 0–7 again identical to X87's. After E1–E6
+(and E5 by pseudo-division in $Z_0$), C32[8] and C32i[8] vanish. C42[8], C43[8], Q3[8] and Q4[8] are each linear in $L_2$ and pairwise
+proportional, so they give one equation, which fixes $L_2$ (guard: its coefficient, quadratic in $K$, is nonzero). $Z_2$ and $Z_3$ are still absent.
+
 ## Exceptional residues
 
 - $X_0=0$: E4's pivot is a unit there ($3/(8\nu)$). E6 gives $1\ne0$, so this case is excluded at order 7. It is S6's quartic control
