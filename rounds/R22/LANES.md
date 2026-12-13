@@ -1,4 +1,4 @@
-Last updated 2026-12-13 02:35 by the orchestrator
+Last updated 2026-12-13 02:54 by the orchestrator
 
 # Round 22: lanes
 
@@ -55,8 +55,8 @@ The [R16](../R16/LANES.md#L37) and [R17](../R17/LANES.md#L29) pressure proposals
   rank-zero quartic equations with spatial closure and treating rank one in the disk recurrence.
   Test [Q5's proposed finite-order corollary](strategy/REVIEW.md#L277) on the rank-one branch.
   [X82](../../knowledge/graph/256043c4.md) assumes a definite transverse flux Hessian at the axis.
-- **Contact at a curved axis.** Hold pending [X151](../../swarm/X151/level5.md) and
-  [X153](../../swarm/X153/theorem.md) reviews. Together they would force constant data
+- **Contact at a curved axis.** Hold pending [X151](../../swarm/X151/level5.md) review.
+  Together with [X153](../../swarm/X153/REVIEW.md) this would force constant data
   directly on the particular branch covered by [Q5](strategy/REVIEW.md#relation-to-the-graph).
   Distinguish the full-profile and angular conclusions of [Appendix E](strategy/REVIEW.md#L329).
   [X143](../../knowledge/graph/c34a9df4.md) is a useful check for one prescribed first jet.
@@ -83,7 +83,7 @@ The [R16](../R16/LANES.md#L37) and [R17](../R17/LANES.md#L29) pressure proposals
 
 ## Lanes
 
-Next free IDs: M180 (Claude) and X155 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M180 (Claude) and X156 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -94,5 +94,5 @@ this table: the ID in the first column, the State in the last, starting with END
 | M179 | Resonances and degree-seven table at fast curvature poles | repository, Opus xhigh, 8-11, 2 GB, cluster | 2026-12-12 22:51, 3 h | ENDED 13 Dec 01:18, 198 turns, 8,830,572 ms, USD 13.27. ACCEPTED through eight with two normalization corrections and real profile restrictions. [Astra xhigh referee](../../swarm/M179/REVIEW.md) 7,567,105 tokens. |
 | X151 | S6 §7.2. Must a real closed axis satisfying the ten pressure rows be circular? | repository, Astra persistent, 12-15, 2 GB, cluster | 2026-12-12 22:52, 5 h | RUNNING. [Brief](../../swarm/X151/BRIEF.md) Seek an integral obstruction or a closed moving solution on the particular branch. |
 | X152 | S6 §7.3. Angular QS with a current defect on closed field lines | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-12 23:34, 5 h | RUNNING. [Brief](../../swarm/X152/BRIEF.md) Try a construction or obstruction at denominators one and two with zero shear. |
-| X153 | S6 §7.5. Dimension of moving orbits at fixed compatible profiles | repository, Astra persistent, 4-7, 2 GB, cluster | 2026-12-13 00:27, 5 h | ENDED 02:34, 81,253,076 tokens. [CLAIM](../../swarm/X153/result.md) algebraicity for fixed real profiles through level five. Astra xhigh referee running. |
+| X153 | S6 §7.5. Dimension of moving orbits at fixed compatible profiles | repository, Astra persistent, 4-7, 2 GB, cluster | 2026-12-13 00:27, 5 h | ENDED 02:34, 81,253,076 tokens. ACCEPTED algebraicity of real analytic germs from four particular rows through level five. [Astra xhigh referee](../../swarm/X153/REVIEW.md) 11,104,301 tokens. |
 | X154 | S6 §7.6. Does formal rotation force actual symmetry near the core? | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 01:36, 5 h | RUNNING. [Brief](../../swarm/X154/BRIEF.md) Allow the angular defect on rational plateaus, including accumulation at the core. |

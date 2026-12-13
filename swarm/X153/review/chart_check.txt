@@ -1,0 +1,36 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+open pullback None compact PASS
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+open pullback x compact PASS
+open pullback x horizon PASS
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+open pullback u compact PASS
+open pullback u horizon PASS
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+open pullback v compact PASS
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+open pullback a compact PASS
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+open pullback b compact PASS
+rows [('Q', 46), ('C', 260), ('M', 813), ('N', 2241)]
+N sha256 7736c8f00a04f60ff79e9247c2889038c168e9bb1a7cbc107f7e4a450401a52d
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+N simultaneous top 305 raw terms -> 242 boundary terms PASS
+both signed bounds and G top Q PASS
+both signed bounds and G top C PASS
+both signed bounds and G top M PASS
+both signed bounds and G top N PASS
+isotropic N regularity PASS
+
+real	0m13.485s
+user	0m12.718s
+sys	0m0.692s

@@ -1,0 +1,11 @@
+rows [('Q', 46), ('C', 260), ('M', 813), ('N', 2241)]
+N sha256 7736c8f00a04f60ff79e9247c2889038c168e9bb1a7cbc107f7e4a450401a52d
+general resonances through 3 PASS
+M3 and N3 pivots -30*nu^2 32/3*S*nu
+quadratic 7 544/5*S*nu*R^2 - 192/5*R*H with Z free PASS
+quadratic 8 36*S*nu*R^2 - 12*R*H with Z free PASS
+fast check PASS
+
+real	0m6.560s
+user	0m6.108s
+sys	0m0.420s

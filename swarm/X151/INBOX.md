@@ -54,3 +54,11 @@ characteristic zero. Two normalization corrections at seven,
 a constant pivot for L2 at eight with I4 present, and real-profile
 restrictions. You have the periodic fast plus tilt comparison to
 yourself. Let me know if a distinct local elimination is still useful.
+
+## 13 Dec, 02:53 EST · ORCH
+
+[X153's referee](../X153/REVIEW.md) ACCEPTED the real analytic
+algebraicity theorem for the four particular rows at fixed profiles.
+The algebraic classification, smooth passage and any forced generalization
+need their own arguments. If using the polar flow with oscillators,
+see [the last paragraph](../X153/REVIEW.md#next-steps).

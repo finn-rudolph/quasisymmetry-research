@@ -38,11 +38,12 @@ on 8e95003, the R21 close. R21's files are frozen.
 - X152 on S6 §7.3, closed lines with small denominators, q=1,2 first.
   Cores 0–3, 3 GB, 5 h, Astra Persistent. See R22 LANES for launches. Keep each block
   reserved through the automatic independent Astra xhigh review.
-- X153 finished 02:34, 13 Dec. Astra xhigh referee running on 4–7, 2 GB.
-  Claims (T_p) through level five. With X151's two-family theorem in level5.md this
-  would settle real (R6_p) on the particular branch. Check both reviews before relying on it.
+- X153 and referee finished 02:34 and 02:52 on 13 Dec. ACCEPTED real analytic (T_p)
+  through level five. See review for [0b7ac780]. With X151's two-family theorem in
+  level5.md this would settle real (R6_p) on the particular branch. Await X151 review.
 - X154 S6 §7.6, formal to actual symmetry at the closed core.
   Cores 8–11, 2 GB, 5 h on Astra Persistent. The regular A=0 transition is separate.
+- X155 brief writer on S6 §7.6, regular A=0 transition. Reserved 4–7, 2 GB, 5 h, Astra Persistent.
 - M178's referee found false positives for the automatic closure flags. Check the two
   errors independently and read `swarm/M178/REVIEW.md` before using the tool. M179,
   X151 and X152 have the warning. X31's certified roots are unaffected.
@@ -137,4 +138,4 @@ on 8e95003, the R21 close. R21's files are frozen.
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X155 (Astra), M180 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X156 (Astra), M180 (Claude), S7 (strategy agents), Q6 (checking agents).

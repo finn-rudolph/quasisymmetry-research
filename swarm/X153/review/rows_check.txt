@@ -1,0 +1,19 @@
+M23 2 {'Q2': 58}
+M23 3 {'Q2': 58, 'Q3': 1563, 'C32': 477}
+M23 4 {'Q2': 58, 'Q3': 1563, 'C32': 477, 'Q4': 19528, 'C42': 8671, 'C43': 4324}
+Q2 46 exact match after k substitution
+Q3 1232 exact match after k substitution
+C32 384 exact match after k substitution
+Q4 15791 exact match after k substitution
+C42 7118 exact match after k substitution
+C43 3396 exact match after k substitution
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+polar pivots and full field incl Q3 match
+rows [('Q', 46), ('C', 260), ('M', 813), ('N', 2241)]
+N sha256 7736c8f00a04f60ff79e9247c2889038c168e9bb1a7cbc107f7e4a450401a52d
+independent differential reductions match Q C M N
+
+real	0m16.760s
+user	0m15.803s
+sys	0m0.873s
