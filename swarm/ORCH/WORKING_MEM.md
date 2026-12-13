@@ -17,8 +17,13 @@ Round files through R22 are frozen.
   briefs written by ORCH. Both have automatic fresh Astra xhigh referees.
 - X165 (Astra xhigh, cores 0-3, 2 GB, 4 h) reviews X161 for simplifications and more general arguments.
 - X166 (Astra persistent, cores 4-7, 3 GB, 5 h) assesses relevance to stellarator
-  design and possible research directions. A finding of no direct practical implications is welcome.
-- Keep proposals in rounds/R23/LANES.md. The four inherited R22 proposals are on hold.
+  design and possible research directions, including new optimization metrics (user request in INBOX).
+  A finding of no direct practical implications is welcome.
+- The user authorized M180 (interior QS shell with current, cores 8-11) and M181 (an
+  isodynamic torus, cores 12-15) on Fable 5.2 xhigh, 2 GB and 4 h each. Opus xhigh
+  brief writers started 10:24. See swarm/.state/brief_M180.jsonl and brief_M181.jsonl.
+  Check each recommendation before launch. Use the exact model in the lane row.
+- Keep proposals in rounds/R23/LANES.md. The two remaining R22 proposals are on hold.
   The comparator remains on the watch list.
 
 ## Round 22
@@ -125,4 +130,4 @@ Round files through R22 are frozen.
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X167 (Astra), M180 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X167 (Astra), M182 (Claude), S7 (strategy agents), Q6 (checking agents).

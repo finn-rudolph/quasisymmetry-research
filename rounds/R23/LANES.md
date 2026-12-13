@@ -1,4 +1,4 @@
-Last updated 2026-12-13 10:08 by the orchestrator
+Last updated 2026-12-13 10:25 by the orchestrator
 
 # Round 23: lanes
 
@@ -15,16 +15,19 @@ Status: opened 13 Dec 10:07 after round 22's close. The [aim](aim.md) is to simp
 Lane candidates: proposals from referees, lanes or other agents, each removed when launched or dropped; kept clean
 (`rules/ORCH.md`, A lane's life). Source in brackets.
 
-### From R22, held for consideration
+### In preparation with Opus xhigh brief writers
 
-- **An interior QS shell with current.** [Question 2.a](../../OPEN_QUESTIONS.md#L37).
+- **M180 · An interior QS shell with current.** [Question 2.a](../../OPEN_QUESTIONS.md#L37).
   [X164](../../swarm/X164/REVIEW.md#open-questions-and-next-steps) suggests starting
   with nonvacuum force-free shells. Can one force a rotational subinterval on a
   transverse rational band without QS at the core? Check the precise continuation
   hypotheses of [X155](../../swarm/X155/REVIEW.md).
-- **An isodynamic torus.** [X162](../../swarm/X162/REVIEW.md#open-questions)
+- **M181 · An isodynamic torus.** [X162](../../swarm/X162/REVIEW.md#open-questions)
   asks whether a rotation can continue through one constant-strength torus separating
   two angular regions. Compare finite and infinite orders of Fourier vanishing.
+
+### From R22, held for consideration
+
 - **Closure at level five.** For the real moving families at nonzero pressure slope,
   can a spatially closed axis survive? See [X164](../../swarm/X164/REVIEW.md#open-questions-and-next-steps).
   Require both the frame and the position to return. Verify numerical errors
@@ -35,7 +38,7 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-Next free IDs: M180 (Claude), X167 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M182 (Claude), X167 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
