@@ -7,6 +7,8 @@
 
 Thus the rows in the second assertion by themselves have no uniform pointwise gap on those data. The positive [rotation proof](endpoint/theorem.md) uses further transverse differentiation. Neither construction is a nonlinear departure or a single filling approaching a core. The examples concern finite jets at a sequence of supports in different shells. There is no assertion of a uniformly thick neighborhood.
 
+See [the radial test](radial.md) for an improved displacement passing even the first derivative of (4), and for the obstruction from combining it with the first derivative of (5). The latter applies to arbitrary axial dependence with finitely many axial derivatives at a support.
+
 ## 1. The radial reference and its angular extension
 
 Write $y$ for vertical height. Use [the tuned cylinder](cylinder.md) with $k_z=n^2$, $m=nw$, $Z=(w-1)/(n\rho^2)$, $c(1)=1$. Keep the **same** displacement mode $W$ from (C1)–(C2) throughout. Change the axial field to

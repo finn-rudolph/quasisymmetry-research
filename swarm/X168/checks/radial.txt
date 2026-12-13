@@ -1,0 +1,6 @@
+ok  general strain, force and two Cartesian pressure rows
+ok  polynomial change of variables without dividing by k or mu
+ok  two radial products, degrees 4,6,8 and H2 degree 8
+ok  pitch stationarity and guard at mu=0
+ok  corrected mode keeps the first radial trace but fails the next pressure row
+PASS 50 exact symbolic checks

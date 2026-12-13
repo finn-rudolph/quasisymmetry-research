@@ -1,4 +1,4 @@
-STATUS 17:43 | now: final adversarial review of C6 proof | since last: angular support examples including (42) and exact pressure cancellation, 522 checks | next: recheck weakest endpoint estimates and finish
+STATUS 17:54 | now: checking final consistency | since last: classified radial support test incl. arbitrary axial dependence, corrected mode survives (4) derivative | next: scope and proof review, final sync
 
 Deadline 21:07 workstation time on Dec 13. No jobs submitted. Use only swarm/X168/ and swarm/sw run X168, with SW_MEM_GB=2 for calculations. See BRIEF.md and BRIEF_NOTES.md for the precise hypotheses, target and preliminary tests. R23 seeks a conceptual simplification. I will grade any new mathematical argument CLAIM pending independent review, and distinguish exact checks from proofs.
 
@@ -95,3 +95,9 @@ Second version use Zhat=Z+epsilon (rho-1)^2/2, epsilon=n^(-1/2), W kept from ori
 ## 17:43
 
 Wrote turning.md, analytic support realization and larger-current example. The two cancellations hold in the specific undifferentiated (6),(7), even with nonzero first derivative of (4). The equations are for an infinitesimal deformation at support circles only. There is no nonlinear branch or actual core. Checks/turning.py run as in result and repeated with full symbolic msecond slot, exit zero and identical output (sha256 3e415760… source, ba0c4575… retained output). All five scripts completed, no jobs pending, no cluster request. The Markdown verification in scratch reports 236 relative links, no missing or flagged destinations. No inbox file. Next read the four endpoint files critically for any hidden extra derivative or unsupported projection estimate.
+
+## 17:54
+
+Read endpoint proof afresh including the C6 pressure reduction, count on X156 axes, P8 passage, weak fifth trace and G4–G16. No gap found in this check. Extended the high-mode question because a radial derivative failing for one choice of W need not be a necessary obstruction. In radial.md use kappa=-i d_y, mu=n+rho^2 Z kappa, b0=rho mu^2, P=kappa^2 rho^2+(2mu-n)^2-mu^4. Tangential strain and transported radial strain, divergence and the two Cartesian pressure equations (4),(5) with one radial derivative force P,b0 P', b0^2 P'' on a scalar t. Fourteen axial derivatives of the listed inputs suffice for polynomial reduction modulo P. A common complex root is equivalent to survival of a nonzero modal value in that test. Such roots in the small-slope regime would require |n Z'| -> 1/2, |kappa| ~ n^2 and Z''/Z' -> -9/2, excluding the selected large current gradient. No general-background inverse from this. New mode (B8) on the changed pitch has strain and force defects through order one zero and e'=0 as well as (6),(7), but e5' is nonzero. Version II in turning.md is unchanged.
+
+Exact checks/radial.py (sha256 1cd8c1f8… source, 2f747364… output) ran twice in the lane runner per result.md, each exit 0, 50 checks, identical output. Now 572 checks across six scripts, all complete. The scratch link/brace scan reports 251 links, none missing or flagged. No inbox file. No outstanding runs or cluster requests.
