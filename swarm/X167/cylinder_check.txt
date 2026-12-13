@@ -1,0 +1,7 @@
+base helical flux residual = 0
+g from helical flux minus proposed g = 0
+divergence = 0
+theta force = 0
+axial force = 0
+r times radial force minus marginal equation = 0
+s=r^2/2 label tangency = 0
