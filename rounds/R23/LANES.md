@@ -29,9 +29,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ### Follow-ups from R23
 
-- **Infinite-order isodynamic continuation.** Independently check the referee’s
-  [line](../../swarm/M181/review/line.md) and [rotation](../../swarm/M181/review/return.md)
-  arguments, including [the return angle](../../swarm/M181/review/shells.md).
 - **Definite C⁵ core with circular axis.** Can the trace estimate give actual
   rotation with one fewer derivative? See [M184’s referee](../../swarm/M184/REVIEW.md#next-steps)
   for the quadratic traces and two proposed extensions.
@@ -61,7 +58,7 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-Next free IDs: M186 (Claude), X169 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M187 (Claude), X169 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -76,3 +73,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X167 | Smooth symmetry breaking across a rotational shell | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 12:54, 5 h (+16 min sleep, until 18:10) | ENDED. [QA interval with shear and fixed-boundary families accepted](../../swarm/X167/REVIEW.md). Lane 27,269,553 tokens, referee 5,457,560. |
 | M183 | Two distinct angular QS tori in one non-axisymmetric filling | repository, Fable 5.2 max, 12-15, 2 GB, cluster | 2026-12-13 13:59, 4 h | RUNNING. [Brief](../../swarm/M183/BRIEF.md) Test both shared and distinct helicities. |
 | M184 | Check the definite C⁵ and C⁶ estimates | repository, Opus xhigh, 0-3, 2 GB, cluster | 2026-12-13 15:19, 3 h | ENDED. [Definite case accepted](../../swarm/M184/REVIEW.md). P5 at C⁵, local rotation at C⁶. Lane 38 turns, 1,363,607 ms, $6.12 reported. Referee 6,821,556 tokens. |
+| M186 | Continuation at a single infinite-order isodynamic torus | repository, Fable 5.2 xhigh, 0-3, 2 GB, cluster | 2026-12-13 15:54, 4 h | RUNNING. [Brief](../../swarm/M186/BRIEF.md) Check the three new M181 referee arguments and try to repair gaps. |
