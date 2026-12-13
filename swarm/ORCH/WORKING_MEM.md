@@ -40,7 +40,8 @@ Round files through R22 are frozen.
 - The user authorized filling the four slots as available from the six recommendations
   on 13 Dec. Use Astra persistent for long hard questions, Fable 5.2 xhigh for hard
   research and Opus xhigh for routine work. Queue fresh Astra xhigh referees.
-  M182 (Opus xhigh, 0-3, 2 GB, 4 h) validates the X166 metric held fixed at 71e6ad3.
+  M182 (Opus xhigh, 0-3) validated the X166 metric held fixed at 71e6ad3. Under
+  review since 15:03, including the late HSX warnings absent from the submission.
   X166, M182 and X167 got 16 minutes back for system sleep at 13:35. See LANES.md.
   M183 (Fable 5.2 max, 12-15, 2 GB, 4 h) studies Question 2.b after an Opus xhigh brief.
   X167's referee accepted a filled QA interval with nonzero shear and a fixed-boundary

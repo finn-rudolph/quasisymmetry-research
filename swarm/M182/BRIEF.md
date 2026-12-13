@@ -27,3 +27,12 @@ Opus xhigh in the repository, cores 0–3, 2 GB locally, cluster available, up t
 Follow rules/LANE.md. Write a concise result.md with evidence and replication commands.
 
 Started 2026-12-13 12:54 workstation time. Finish by 2026-12-13 16:54.
+
+## ORCH note for the referee · 15:04 EST · after submission
+
+The result at 39127f7 appears to miss the last three warnings in INBOX.md.
+Check X166/hsx_check.txt, X166/topology.md and the two band_survey and
+band_hsx_fine tables. Two HSX surfaces sampled as simple may have split
+wells. Distinguish the protocol grid count and whether the continuum
+condition holds on each actual series. Check consequences for the indicator
+and held-out verdicts. The original protocol is unchanged.

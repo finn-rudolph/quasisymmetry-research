@@ -1,4 +1,4 @@
-Last updated 2026-12-13 15:03 by the orchestrator
+Last updated 2026-12-13 15:04 by the orchestrator
 
 # Round 23: lanes
 
@@ -65,6 +65,6 @@ this table: the ID in the first column, the State in the last, starting with END
 | X166 | What follows for stellarator design? | repository, Astra persistent, 4-7, 3 GB, cluster | 2026-12-13 10:08, 5 h (+16 min sleep, until 15:24) | RUNNING. [Brief](../../swarm/X166/BRIEF.md) Assess practical implications and identify testable research directions if warranted. |
 | M180 | Question 2.a on an interior QS shell with current | repository, Fable 5.2 xhigh, 8-11, 2 GB, cluster | 2026-12-13 10:56, 4 h | ENDED. [Analytic shell theorem and finiteness accepted](../../swarm/M180/REVIEW.md). Both global cylinder examples rejected. Lane 88 turns, 5,966,793 ms, $34.85 reported. Referee 5,805,662 tokens. |
 | M181 | Continuation of a rotation through one isodynamic torus | repository, Fable 5.2 xhigh, 12-15, 2 GB, cluster | 2026-12-13 11:09, 4 h | ENDED. [Finite-order continuation accepted](../../swarm/M181/REVIEW.md), including zero pairing. Referee’s infinite-order proofs pending independent check. Lane 119 turns, 6,320,371 ms, $42.35 reported. Referee 11,838,606 tokens. |
-| M182 | Independent validation and optimization with the X166 drift metric | repository, Opus xhigh, 0-3, 2 GB, cluster | 2026-12-13 12:54, 4 h (+16 min sleep, until 17:10) | RUNNING. [Brief](../../swarm/M182/BRIEF.md) Freeze protocol before testing fresh configurations and broader pitch ranges. |
+| M182 | Independent validation and optimization with the X166 drift metric | repository, Opus xhigh, 0-3, 2 GB, cluster | 2026-12-13 12:54, 4 h (+16 min sleep, until 17:10) | REVIEWING. [Held-out tests](../../swarm/M182/result.md) mixed. Check two HSX surfaces. Lane 149 turns, 6,790,705 ms, $10.91 reported. Astra xhigh from 15:03. |
 | X167 | Smooth symmetry breaking across a rotational shell | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 12:54, 5 h (+16 min sleep, until 18:10) | ENDED. [QA interval with shear and fixed-boundary families accepted](../../swarm/X167/REVIEW.md). Lane 27,269,553 tokens, referee 5,457,560. |
 | M183 | Two distinct angular QS tori in one non-axisymmetric filling | repository, Fable 5.2 max, 12-15, 2 GB, cluster | 2026-12-13 13:59, 4 h | RUNNING. [Brief](../../swarm/M183/BRIEF.md) Test both shared and distinct helicities. |
