@@ -1,0 +1,8 @@
+Advected covector, arbitrary Cartesian M. Divergence rows through D^4 passed.
+Circular pullback, divergence row 3. Harmonic coefficient 2*A**2/R**4
+Circular pullback, divergence row 4. Harmonic coefficient 2*A**4/R**7
+Cylindrical metric Lie derivative. Mixed rows and crossed derivatives passed.
+Disk k=2, shift=0, v through degree 12, primitive row through 12 passed.
+Disk k=3, shift=0, v through degree 12, primitive row through 14 passed.
+Disk k=5, shift=0, v through degree 12, primitive row through 18 passed.
+Disk k=4, shift=2, v through degree 12, primitive row through 16 passed.

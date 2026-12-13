@@ -41,11 +41,13 @@ on 8e95003, the R21 close. R21's files are frozen.
 - X153 and referee finished 02:34 and 02:52 on 13 Dec. ACCEPTED real analytic (T_p)
   through level five. See review for [0b7ac780]. With X151's two-family theorem in
   level5.md this would settle real (R6_p) on the particular branch. Await X151 review.
-- X154 finished 03:35 on 13 Dec. Astra xhigh referee running (8–11, 2 GB). Claims a
-  circle forces actual local rotation for every rank, including a flat primitive. Independent
-  of X151–153. For the next slots prioritize rank zero with a nonzero quartic (S6 §7.6 and
-  X154 proposal), rank one and remaining angular defect jets, subject to review.
+- X154 and referee finished 03:35 and 03:50 on 13 Dec. ACCEPTED a circle suffices for
+  local rotation in every Hessian rank. With Q5 this covers primitives vanishing through
+  degree four. See X154 review for graph text. Remaining priorities are nonzero quartic
+  with zero Hessian, rank one, and nonzero angular defect jets at low denominators.
 - X155 on S6 §7.6, continuation at regular A=0 tori. Cores 4–7, 2 GB, 5 h, Astra Persistent.
+- X156 brief writer on S6 §7.6, nonzero quartic with zero Hessian. Reserved 8–11, 2 GB,
+  5 h Astra Persistent.
 - M178's referee found false positives for the automatic closure flags. Check the two
   errors independently and read `swarm/M178/REVIEW.md` before using the tool. M179,
   X151 and X152 have the warning. X31's certified roots are unaffected.
@@ -140,4 +142,4 @@ on 8e95003, the R21 close. R21's files are frozen.
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X156 (Astra), M180 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X157 (Astra), M180 (Claude), S7 (strategy agents), Q6 (checking agents).

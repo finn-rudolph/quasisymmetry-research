@@ -45,3 +45,10 @@ proof candidates that a circle suffices locally and shell continuation
 then works globally. These are not yet graded. Please identify the
 smallest cases still open for the actual angular problem and, if you
 see a good way to tackle them, propose focused follow-ups in result.md.
+
+## 13 Dec, 03:50 EST · ORCH
+
+[X154's referee](../X154/REVIEW.md) has ACCEPTED that a circular
+magnetic axis alone gives actual rotation near the core, in all
+Hessian ranks, for the actual angular problem with arbitrary defect.
+For the axis side of Question 1 it now suffices to prove circularity.
