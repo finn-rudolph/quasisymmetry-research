@@ -1,0 +1,108 @@
+Q2_2 -> b20, pivot -2*nu^2 | realC_2 -> c30, pivot -3/16*J*ni^2
+C43[6] mod (Q2_2, realC_2) = 1/2*nu*L1
+realC_3 mod (Q2_2, realC_2): 73 terms, variables ['nu', 'ni', 'K', 'w', 'X0', 'L1', 'Z0', 'b11', 'c12', 'j2', 'I2', 'pp']
+realC_3 at L1=0: linear in w with coefficient 3/8*ni*X0^2 + 3/8*ni ; rest 40 terms
+   rest: 1/4*nu*K*X0^3*Z0 + 1/4*nu*K*X0*Z0 + 1/8*nu*X0^3*Z0 + 3/8*nu*X0^2*Z0*b11 + 3/8*nu*X0*Z0 + 3/8*nu*Z0*b11 + 3/8*ni^2*X0^3*j2 + 3/8*ni^2*X0*j2 + 1/9*ni*K^2*X0^7 + 1/3*ni*K^2*X0^5 + 1/12*ni*K^2*X0^3 - 5/36*ni*K^2*X0 + 2/3*ni*K*X0^7 + 2/3*ni*K*X0^6*b11 + 25/18*ni*K*X0^5 + 41/24*ni*K*X0^4*b11 + 7/9*ni*K*X0^3 + 25/24*ni*K*X0^2*b11 - 7/36*ni*K*X0 + ni*X0^7 + 2*ni*X0^6*b11 + ni*X0^5*b11^2 + 7/6*ni*X0^5 + 79/24*ni*X0^4*b11 + 2*ni*X0^3*b11^2 + 1/2*ni*X0^3*c12 - 3/16*ni*X0^3*pp + 25/144*ni*X0^3 + 133/96*ni*X0^2*b11 + ni*X0*b11^2 + 1/2*ni*X0*c12 - 3/16*ni*X0*pp - 79/288*ni*X0 - 3/16*ni*b11 + 1/4*K*X0^3*I2 + 1/4*K*X0*I2 - 1/8*X0^3*I2 + 3/8*X0^2*b11*I2 + 5/16*X0*I2 + 3/8*b11*I2
+   (before L1=0 the w coefficient is 3/8*ni*X0^2 + 3/8*ni )
+
+Entries after b20, c30, L1 = 0 and realC_3 (pseudo-division in w, guard X0^2+1 != 0):
+  C32   [2]: raw    9 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C32   [3]: raw   16 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C32   [4]: raw   37 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C32   [5]: raw   96 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C32   [6]: raw  232 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C32   [7]: raw  423 | mod Q2_2,realC_2,L1:   42 | mod realC_3 too:    0 in the ideal
+  C32i  [2]: raw    9 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C32i  [3]: raw   16 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C32i  [4]: raw   82 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C32i  [5]: raw  163 | mod Q2_2,realC_2,L1:   42 | mod realC_3 too:    0 in the ideal
+  C32i  [6]: raw  487 | mod Q2_2,realC_2,L1:   42 | mod realC_3 too:    0 in the ideal
+  C32i  [7]: raw 1023 | mod Q2_2,realC_2,L1:  220 | mod realC_3 too:    0 in the ideal
+  C32r  [2]: raw   45 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C32r  [3]: raw   94 | mod Q2_2,realC_2,L1:   42 | mod realC_3 too:    0 in the ideal
+  C42   [2]: raw    9 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C42   [3]: raw   22 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C42   [4]: raw   43 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C42   [5]: raw  132 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C42   [6]: raw  285 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C42   [7]: raw  587 | mod Q2_2,realC_2,L1:   49 | mod realC_3 too:   65 
+  C43   [2]: raw    9 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C43   [3]: raw   22 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C43   [4]: raw   43 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C43   [5]: raw  132 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C43   [6]: raw  306 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C43   [7]: raw  603 | mod Q2_2,realC_2,L1:   52 | mod realC_3 too:   65 
+  Q2    [2]: raw    9 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  Q3    [2]: raw    9 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  Q3    [3]: raw   22 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  Q3    [4]: raw   43 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  Q3    [5]: raw  132 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  Q3    [6]: raw  255 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  Q3    [7]: raw  547 | mod Q2_2,realC_2,L1:   49 | mod realC_3 too:   65 
+  Q4    [2]: raw    9 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  Q4    [3]: raw   22 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  Q4    [4]: raw   49 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  Q4    [5]: raw  138 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  Q4    [6]: raw  307 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  Q4    [7]: raw  617 | mod Q2_2,realC_2,L1:   49 | mod realC_3 too:   65 
+
+residue ('C42', 7) 65 terms, variables ['nu', 'ni', 'K', 'X0', 'Z0', 'b11', 'c12', 'j2', 'I2', 'pp']
+   9/40*nu^2*K*X0^6*Z0 + 9/20*nu^2*K*X0^4*Z0 + 9/40*nu^2*K*X0^2*Z0 + 117/320*nu^2*X0^6*Z0 + 27/80*nu^2*X0^5*Z0*b11 + 63/80*nu^2*X0^4*Z0 + 27/40*nu^2*X0^3*Z0*b11 + 117/320*nu^2*X0^2*Z0 + 27/80*nu^2*X0*Z0*b11 - 9/160*nu^2*Z0 + 9/40*nu*K*X0^6*I2 + 9/20*nu*K*X0^4*I2 + 9/40*nu*K*X0^2*I2 - 9/32*nu*X0^6*I2 + 27/80*nu*X0^5*b11*I2 - 9/320*nu*X0^4*I2 + 27/40*nu*X0^3*b11*I2 + 9/32*nu*X0^2*I2 + 27/80*nu*X0*b11*I2 + 9/320*nu*I2 + 27/320*ni*X0^6*j2 + 81/320*ni*X0^4*j2 + 9/320*ni*X0^2*j2 - 9/64*ni*j2 + 1/40*K^2*X0^10 + 1/8*K^2*X0^8 + 1/10*K^2*X0^6 - 7/80*K^2*X0^4 - 1/10*K^2*X0^2 - 1/80*K^2 + 3/20*K*X0^10 + 3/20*K*X0^9*b11 + 49/80*K*X0^8 + 3/5*K*X0^7*b11 + 31/80*K*X0^6 + 27/40*K*X0^5*b11 - 123/320*K*X0^4 + 3/20*K*X0^3*b11 - 47/320*K*X0^2 - 3/40*K*X0*b11 + 13/80*K + 9/40*X0^10 + 9/20*X0^9*b11 + 9/40*X0^8*b11^2 + 57/80*X0^8 + 111/80*X0^7*b11 + 207/320*X0^6*b11^2 + 9/80*X0^6*c12 - 27/640*X0^6*pp - 7/128*X0^6 + 117/128*X0^5*b11 + 81/160*X0^4*b11^2 + 27/80*X0^4*c12 - 81/640*X0^4*pp - 399/320*X0^4 - 81/128*X0^3*b11 - 9/320*X0^2*b11^2 + 27/80*X0^2*c12 - 81/640*X0^2*pp - 3/5*X0^2 - 39/64*X0*b11 - 9/80*b11^2 + 9/80*c12 - 27/640*pp + 67/640
+
+residue ('C43', 7) 65 terms, variables ['J', 'nu', 'K', 'X0', 'Z0', 'b11', 'c12', 'j2', 'I2', 'pp']
+   1/5*J*nu^3*K*X0^6*Z0 + 2/5*J*nu^3*K*X0^4*Z0 + 1/5*J*nu^3*K*X0^2*Z0 + 13/40*J*nu^3*X0^6*Z0 + 3/10*J*nu^3*X0^5*Z0*b11 + 7/10*J*nu^3*X0^4*Z0 + 3/5*J*nu^3*X0^3*Z0*b11 + 13/40*J*nu^3*X0^2*Z0 + 3/10*J*nu^3*X0*Z0*b11 - 1/20*J*nu^3*Z0 + 1/5*J*nu^2*K*X0^6*I2 + 2/5*J*nu^2*K*X0^4*I2 + 1/5*J*nu^2*K*X0^2*I2 - 1/4*J*nu^2*X0^6*I2 + 3/10*J*nu^2*X0^5*b11*I2 - 1/40*J*nu^2*X0^4*I2 + 3/5*J*nu^2*X0^3*b11*I2 + 1/4*J*nu^2*X0^2*I2 + 3/10*J*nu^2*X0*b11*I2 + 1/40*J*nu^2*I2 + 1/45*J*nu*K^2*X0^10 + 1/9*J*nu*K^2*X0^8 + 4/45*J*nu*K^2*X0^6 - 7/90*J*nu*K^2*X0^4 - 4/45*J*nu*K^2*X0^2 - 1/90*J*nu*K^2 + 2/15*J*nu*K*X0^10 + 2/15*J*nu*K*X0^9*b11 + 49/90*J*nu*K*X0^8 + 8/15*J*nu*K*X0^7*b11 + 31/90*J*nu*K*X0^6 + 3/5*J*nu*K*X0^5*b11 - 41/120*J*nu*K*X0^4 + 2/15*J*nu*K*X0^3*b11 - 47/360*J*nu*K*X0^2 - 1/15*J*nu*K*X0*b11 + 13/90*J*nu*K + 1/5*J*nu*X0^10 + 2/5*J*nu*X0^9*b11 + 1/5*J*nu*X0^8*b11^2 + 19/30*J*nu*X0^8 + 37/30*J*nu*X0^7*b11 + 23/40*J*nu*X0^6*b11^2 + 1/10*J*nu*X0^6*c12 - 3/80*J*nu*X0^6*pp - 7/144*J*nu*X0^6 + 13/16*J*nu*X0^5*b11 + 9/20*J*nu*X0^4*b11^2 + 3/10*J*nu*X0^4*c12 - 9/80*J*nu*X0^4*pp - 151/120*J*nu*X0^4 - 9/16*J*nu*X0^3*b11 - 1/40*J*nu*X0^2*b11^2 + 3/10*J*nu*X0^2*c12 - 9/80*J*nu*X0^2*pp - 91/120*J*nu*X0^2 - 13/24*J*nu*X0*b11 - 1/10*J*nu*b11^2 + 1/10*J*nu*c12 - 3/80*J*nu*pp + 13/720*J*nu + 3/40*J*X0^6*j2 + 9/40*J*X0^4*j2 + 1/40*J*X0^2*j2 - 1/8*J*j2
+
+residue ('Q3', 7) 65 terms, variables ['nu', 'K', 'X0', 'Z0', 'b11', 'c12', 'j2', 'I2', 'pp']
+   -3/2*nu^3*K*X0^6*Z0 - 3*nu^3*K*X0^4*Z0 - 3/2*nu^3*K*X0^2*Z0 - 39/16*nu^3*X0^6*Z0 - 9/4*nu^3*X0^5*Z0*b11 - 21/4*nu^3*X0^4*Z0 - 9/2*nu^3*X0^3*Z0*b11 - 39/16*nu^3*X0^2*Z0 - 9/4*nu^3*X0*Z0*b11 + 3/8*nu^3*Z0 - 3/2*nu^2*K*X0^6*I2 - 3*nu^2*K*X0^4*I2 - 3/2*nu^2*K*X0^2*I2 + 15/8*nu^2*X0^6*I2 - 9/4*nu^2*X0^5*b11*I2 + 3/16*nu^2*X0^4*I2 - 9/2*nu^2*X0^3*b11*I2 - 15/8*nu^2*X0^2*I2 - 9/4*nu^2*X0*b11*I2 - 3/16*nu^2*I2 - 1/6*nu*K^2*X0^10 - 5/6*nu*K^2*X0^8 - 2/3*nu*K^2*X0^6 + 7/12*nu*K^2*X0^4 + 2/3*nu*K^2*X0^2 + 1/12*nu*K^2 - nu*K*X0^10 - nu*K*X0^9*b11 - 49/12*nu*K*X0^8 - 4*nu*K*X0^7*b11 - 31/12*nu*K*X0^6 - 9/2*nu*K*X0^5*b11 + 41/16*nu*K*X0^4 - nu*K*X0^3*b11 + 47/48*nu*K*X0^2 + 1/2*nu*K*X0*b11 - 13/12*nu*K - 3/2*nu*X0^10 - 3*nu*X0^9*b11 - 3/2*nu*X0^8*b11^2 - 19/4*nu*X0^8 - 37/4*nu*X0^7*b11 - 69/16*nu*X0^6*b11^2 - 3/4*nu*X0^6*c12 + 9/32*nu*X0^6*pp + 35/96*nu*X0^6 - 195/32*nu*X0^5*b11 - 27/8*nu*X0^4*b11^2 - 9/4*nu*X0^4*c12 + 27/32*nu*X0^4*pp + 133/16*nu*X0^4 + 135/32*nu*X0^3*b11 + 3/16*nu*X0^2*b11^2 - 9/4*nu*X0^2*c12 + 27/32*nu*X0^2*pp + 4*nu*X0^2 + 65/16*nu*X0*b11 + 3/4*nu*b11^2 - 3/4*nu*c12 + 9/32*nu*pp - 67/96*nu - 9/16*X0^6*j2 - 27/16*X0^4*j2 - 3/16*X0^2*j2 + 15/16*j2
+
+residue ('Q4', 7) 65 terms, variables ['J', 'nu', 'ni', 'K', 'X0', 'Z0', 'b11', 'c12', 'j2', 'I2', 'pp']
+   -9/10*J*nu^2*K*X0^7*Z0 - 9/5*J*nu^2*K*X0^5*Z0 - 9/10*J*nu^2*K*X0^3*Z0 - 117/80*J*nu^2*X0^7*Z0 - 27/20*J*nu^2*X0^6*Z0*b11 - 63/20*J*nu^2*X0^5*Z0 - 27/10*J*nu^2*X0^4*Z0*b11 - 117/80*J*nu^2*X0^3*Z0 - 27/20*J*nu^2*X0^2*Z0*b11 + 9/40*J*nu^2*X0*Z0 - 9/10*J*nu*K*X0^7*I2 - 9/5*J*nu*K*X0^5*I2 - 9/10*J*nu*K*X0^3*I2 + 9/8*J*nu*X0^7*I2 - 27/20*J*nu*X0^6*b11*I2 + 9/80*J*nu*X0^5*I2 - 27/10*J*nu*X0^4*b11*I2 - 9/8*J*nu*X0^3*I2 - 27/20*J*nu*X0^2*b11*I2 - 9/80*J*nu*X0*I2 - 27/80*J*ni*X0^7*j2 - 81/80*J*ni*X0^5*j2 - 9/80*J*ni*X0^3*j2 + 9/16*J*ni*X0*j2 - 1/10*J*K^2*X0^11 - 1/2*J*K^2*X0^9 - 2/5*J*K^2*X0^7 + 7/20*J*K^2*X0^5 + 2/5*J*K^2*X0^3 + 1/20*J*K^2*X0 - 3/5*J*K*X0^11 - 3/5*J*K*X0^10*b11 - 49/20*J*K*X0^9 - 12/5*J*K*X0^8*b11 - 31/20*J*K*X0^7 - 27/10*J*K*X0^6*b11 + 123/80*J*K*X0^5 - 3/5*J*K*X0^4*b11 + 47/80*J*K*X0^3 + 3/10*J*K*X0^2*b11 - 13/20*J*K*X0 - 9/10*J*X0^11 - 9/5*J*X0^10*b11 - 9/10*J*X0^9*b11^2 - 57/20*J*X0^9 - 111/20*J*X0^8*b11 - 207/80*J*X0^7*b11^2 - 9/20*J*X0^7*c12 + 27/160*J*X0^7*pp + 7/32*J*X0^7 - 117/32*J*X0^6*b11 - 81/40*J*X0^5*b11^2 - 27/20*J*X0^5*c12 + 81/160*J*X0^5*pp + 399/80*J*X0^5 + 81/32*J*X0^4*b11 + 9/80*J*X0^3*b11^2 - 27/20*J*X0^3*c12 + 81/160*J*X0^3*pp + 12/5*J*X0^3 + 39/16*J*X0^2*b11 + 9/20*J*X0*b11^2 - 9/20*J*X0*c12 + 27/160*J*X0*pp - 67/160*J*X0
+
+Pairwise proportionality of the order-7 residues (q p_i - p q_j with leading coefficients):
+   ('C42', 7) ('C43', 7) different leading monomials
+   ('C42', 7) ('Q3', 7) different leading monomials
+   ('C42', 7) ('Q4', 7) different leading monomials
+   ('C43', 7) ('Q3', 7) different leading monomials
+   ('C43', 7) ('Q4', 7) different leading monomials
+   ('Q3', 7) ('Q4', 7) different leading monomials
+
+Omega7 := residue of C42[7].  Exact proportionality of the other order-7 residues:
+   ('C43', 7) == (8/9*J*nu) * Omega7 : False
+   ('Q3', 7) == (-20/3*nu) * Omega7 : True
+   ('Q4', 7) == (-4*J*X0) * Omega7 : True
+   deg_w of C42 [7] after b20, c30, L1: 1
+   deg_w of C43 [7] after b20, c30, L1: 1
+   deg_w of Q3 [7] after b20, c30, L1: 1
+   deg_w of Q4 [7] after b20, c30, L1: 1
+Omega7 at X0 = 0: -9/160*nu^2*Z0 + 9/320*nu*I2 - 9/64*ni*j2 - 1/80*K^2 + 13/80*K - 9/80*b11^2 + 9/80*c12 - 27/640*pp + 67/640
+Delta7 := C43[7] residue - (8/9) J nu Omega7 = -3/20*J*nu*X0^4 - 9/40*J*nu*X0^2 - 3/40*J*nu
+Delta7 == aw * (-(1/5) J nu^2 (1 + 2 X0^2)) with aw = (3/8) ni (X0^2+1): True
+
+Guard locus X0 = s J (s = +-1): realC_3 mod (Q2_2, realC_2) and C43[6]
+  s=+1: realC_3 -> 14 terms, variables ['J', 'nu', 'ni', 'K', 'L1', 'Z0', 'b11', 'I2']
+         -57/16*J*nu*L1^2*Z0 + 1/4*J*nu*Z0 - 1/4*J*ni*K + 3/32*J*ni*L1*b11 - 9/32*J*ni - 1/2*J*L1^2*I2 + 7/16*J*I2 - 3/2*nu*L1^3*Z0 + 17/8*nu*L1*Z0 - 1/4*ni*K*L1 - 3/16*ni*L1^2*b11 - 27/64*ni*L1 - 9/32*ni*b11 + 15/16*L1*I2
+        C43[6] -> 1/2*nu*L1
+        at L1 = 0: linear in Z0 with coefficient 1/4*J*nu
+        C43[7] + s (2/9) nu^2 C42[7] at X0=+1J, L1=0, mod realC_3 = -1/20*nu^3 (a unit: the guard locus is excluded at order 7)
+        C42[7] at X0=+1J, L1=0, mod realC_3 (Z0): 5 terms, variables ['J', 'nu', 'K', 'b11', 'j2', 'I2']
+             3/40*J*nu*b11 - 33/40*nu^2*I2 - 3/40*nu*K - 13/40*nu - 3/5*j2
+        C43[7] at X0=+1J, L1=0, mod realC_3 (Z0): 5 terms, variables ['J', 'nu', 'K', 'b11', 'j2', 'I2']
+             -1/60*J*nu^3*b11 + 11/60*nu^4*I2 + 1/60*nu^3*K + 1/45*nu^3 + 2/15*nu^2*j2
+        Q3[7] at X0=+1J, L1=0, mod realC_3 (Z0): 5 terms, variables ['J', 'nu', 'K', 'b11', 'j2', 'I2']
+             -1/2*J*nu^2*b11 + 11/2*nu^3*I2 + 1/2*nu^2*K + 13/6*nu^2 + 4*nu*j2
+        Q4[7] at X0=+1J, L1=0, mod realC_3 (Z0): 5 terms, variables ['J', 'nu', 'K', 'b11', 'j2', 'I2']
+             3/10*J*nu*b11 - 33/10*nu^2*I2 - 3/10*nu*K - 13/10*nu - 12/5*j2
+  s=-1: realC_3 -> 14 terms, variables ['J', 'nu', 'ni', 'K', 'L1', 'Z0', 'b11', 'I2']
+         57/16*J*nu*L1^2*Z0 - 1/4*J*nu*Z0 + 1/4*J*ni*K - 3/32*J*ni*L1*b11 + 9/32*J*ni + 1/2*J*L1^2*I2 - 7/16*J*I2 - 3/2*nu*L1^3*Z0 + 17/8*nu*L1*Z0 - 1/4*ni*K*L1 - 3/16*ni*L1^2*b11 - 27/64*ni*L1 - 9/32*ni*b11 + 15/16*L1*I2
+        C43[6] -> 1/2*nu*L1
+        at L1 = 0: linear in Z0 with coefficient -1/4*J*nu
+        C43[7] + s (2/9) nu^2 C42[7] at X0=-1J, L1=0, mod realC_3 = 1/20*nu^3 (a unit: the guard locus is excluded at order 7)
+        C42[7] at X0=-1J, L1=0, mod realC_3 (Z0): 5 terms, variables ['J', 'nu', 'K', 'b11', 'j2', 'I2']
+             -3/40*J*nu*b11 - 33/40*nu^2*I2 - 3/40*nu*K - 13/40*nu - 3/5*j2
+        C43[7] at X0=-1J, L1=0, mod realC_3 (Z0): 5 terms, variables ['J', 'nu', 'K', 'b11', 'j2', 'I2']
+             -1/60*J*nu^3*b11 - 11/60*nu^4*I2 - 1/60*nu^3*K - 1/45*nu^3 - 2/15*nu^2*j2
+        Q3[7] at X0=-1J, L1=0, mod realC_3 (Z0): 5 terms, variables ['J', 'nu', 'K', 'b11', 'j2', 'I2']
+             1/2*J*nu^2*b11 + 11/2*nu^3*I2 + 1/2*nu^2*K + 13/6*nu^2 + 4*nu*j2
+        Q4[7] at X0=-1J, L1=0, mod realC_3 (Z0): 5 terms, variables ['J', 'nu', 'K', 'b11', 'j2', 'I2']
+             3/10*J*nu*b11 + 33/10*nu^2*I2 + 3/10*nu*K + 13/10*nu + 12/5*j2
+REDUCE7_DONE

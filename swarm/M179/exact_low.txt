@@ -1,0 +1,33 @@
+level 2 {'Q2': 58} 0s
+level 3 {'Q2': 58, 'C32': 477, 'Q3': 1563} 2s
+[    2s] formal weights (M23 jets) {'Q2': 4, 'C32': 8, 'Q3': 10}
+[    3s] signed construction {'Q2_signed_terms': 49, 'rest_terms': 48, 'C32red_terms': 279, 'Ri_power': 3, 'num_terms': 279, 'highest_R': 3, 'dC32_dR3': 'nu^5*Js*Ri*F0'}
+[    3s] formal weight of R^m C32red (signed jets) 8
+[    3s] series depth 8
+[    5s] C32r: orders below X87 weight nonzero: []
+[    5s] phase-1 series built; Q2 terms by order [0, 0, 12, 18, 50, 74, 132, 177, 264] re [0, 0, 2, 52, 144, 431, 1006, 2032, 3795]
+[    5s] K identity after Ric1, Ric2 only: HOLDS
+[    5s] Q2 at t^0, t^1 (after Ric1): 0 | 0
+[    5s] order 1 [('Ric1', 'X1', 'pivot coefficient -1/2*J*ni'), ('Q2_1', 'L1', 'zero'), ('realC_1', 'Z1', 'pivot coefficient -1/64*J*ni^2')]
+[    5s] order 2 [('Ric2', 'X2', 'pivot coefficient -J*ni'), ('Q2_2', 'L2', 'constraint, 11 terms'), ('realC_2', 'Z2', 'constraint, 49 terms')]
+[    5s] order 3 [('Ric3', 'X3', 'pivot coefficient -3/2*J*ni'), ('Q2_3', 'L3', 'pivot coefficient -2/3*J*nu'), ('realC_3', 'Z3', 'constraint, 103 terms')]
+[    5s] order 4 [('Ric4', 'X4', 'pivot coefficient -2*J*ni'), ('Q2_4', 'L4', 'pivot coefficient -2*J*nu'), ('realC_4', 'Z4', 'pivot coefficient -1/16*J*ni^2')]
+[    5s] order 5 [('Ric5', 'X5', 'pivot coefficient -5/2*J*ni'), ('Q2_5', 'L5', 'pivot coefficient -4*J*nu'), ('realC_5', 'Z5', 'pivot coefficient -15/64*J*ni^2')]
+[    5s] order 6 [('Ric6', 'X6', 'pivot coefficient -3*J*ni'), ('Q2_6', 'L6', 'pivot coefficient -20/3*J*nu'), ('realC_6', 'Z6', 'pivot coefficient -9/16*J*ni^2')]
+[    6s] order 7 [('Ric7', 'X7', 'pivot coefficient -7/2*J*ni'), ('Q2_7', 'L7', 'pivot coefficient -10*J*nu'), ('realC_7', 'Z7', 'pivot coefficient -35/32*J*ni^2')]
+[    6s] order 8 [('Ric8', 'X8', 'pivot coefficient -4*J*ni'), ('Q2_8', 'L8', 'pivot coefficient -14*J*nu')]
+[    6s] constraints {'Q2_2': 11, 'realC_2': 49, 'realC_3': 103}
+[   12s] Q2 weight 4 X87 4 low nonzero [] terms [0, 0, 11, 0, 0, 0, 0, 0]
+[   22s] C32 weight 8 X87 8 low nonzero [] terms [0, 0, 11, 20, 45, 129, 296, 565]
+[   44s] C32r formal weight 8 X87 7 low nonzero [] terms [0, 0, 49, 103, 0, 0, 0, 0]
+[   44s] C32i formal weight 8 X87 8 low nonzero [] terms [0, 0, 11, 20, 94, 197, 569, 1238]
+[   44s] variables in table and constraints: ['I2', 'J', 'L1', 'L2', 'X0', 'Z0', 'Z2', 'Z3', 'b02', 'b11', 'b20', 'c03', 'c12', 'c21', 'c30', 'j2', 'ni', 'nu', 'pp']
+[   44s] X87 names absent from this chart (must not occur): ['u', 'v', 'F', 'Fp']
+[   44s] pivots [('Ric1', 'X1'), ('realC_1', 'Z1'), ('Ric2', 'X2'), ('Ric3', 'X3'), ('Q2_3', 'L3'), ('Ric4', 'X4'), ('Q2_4', 'L4'), ('realC_4', 'Z4'), ('Ric5', 'X5'), ('Q2_5', 'L5'), ('realC_5', 'Z5'), ('Ric6', 'X6'), ('Q2_6', 'L6'), ('realC_6', 'Z6'), ('Ric7', 'X7'), ('Q2_7', 'L7'), ('realC_7', 'Z7'), ('Ric8', 'X8'), ('Q2_8', 'L8')]
+[   44s] X87 pivots [['Ric1', 'X1'], ['realC_1', 'Z1'], ['Ric2', 'X2'], ['Ric3', 'X3'], ['Q2_3', 'L3'], ['Ric4', 'X4'], ['Q2_4', 'L4'], ['realC_4', 'Z4'], ['Ric5', 'X5'], ['Q2_5', 'L5'], ['realC_5', 'Z5'], ['Ric6', 'X6'], ['Q2_6', 'L6'], ['realC_6', 'Z6'], ['Ric7', 'X7'], ['Q2_7', 'L7'], ['realC_7', 'Z7']]
+[   44s] rows {'Q2[0]': (0, 'agree'), 'Q2[1]': (0, 'agree'), 'Q2[2]': (11, 'agree'), 'Q2[3]': (0, 'agree'), 'Q2[4]': (0, 'agree'), 'Q2[5]': (0, 'agree'), 'Q2[6]': (0, 'agree'), 'Q2[7]': (0, 'agree'), 'C32[0]': (0, 'agree'), 'C32[1]': (0, 'agree'), 'C32[2]': (11, 'agree'), 'C32[3]': (20, 'agree'), 'C32[4]': (45, 'agree'), 'C32[5]': (129, 'agree'), 'C32[6]': (296, 'agree'), 'C32[7]': (565, 'agree'), 'C32r[0]': (0, 'agree'), 'C32r[1]': (0, 'agree'), 'C32r[2]': (49, 'agree'), 'C32r[3]': (103, 'agree'), 'C32r[4]': (0, 'agree'), 'C32r[5]': (0, 'agree'), 'C32r[6]': (0, 'agree'), 'C32r[7]': (0, 'agree'), 'C32i[0]': (0, 'agree'), 'C32i[1]': (0, 'agree'), 'C32i[2]': (11, 'agree'), 'C32i[3]': (20, 'agree'), 'C32i[4]': (94, 'agree'), 'C32i[5]': (197, 'agree'), 'C32i[6]': (569, 'agree'), 'C32i[7]': (1238, 'agree')}
+[   44s] constraints {'realC_2': (49, 'agree'), 'Q2_2': (11, 'agree'), 'realC_3': (103, 'agree')}
+[   44s] solved {'L3': 'agree', 'L4': 'agree', 'L5': 'agree', 'L6': 'agree', 'L7': 'agree', 'X1': 'agree', 'X2': 'agree', 'X3': 'agree', 'X4': 'agree', 'X5': 'agree', 'X6': 'agree', 'X7': 'agree', 'Z1': 'agree', 'Z4': 'agree', 'Z5': 'agree', 'Z6': 'agree', 'Z7': 'agree'}
+[   44s] sha256 b149f800fcabb54a6f9e495d3481015fdae18554644178203c4777136627efba exact_low.json
+[   44s] ALL_AGREE_WITH_X87
+exit 0 maxrss 165984 KB elapsed 44.58 s

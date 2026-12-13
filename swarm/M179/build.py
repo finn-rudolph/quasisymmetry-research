@@ -114,6 +114,7 @@ def main():
     ap.add_argument("--tag", default="table")
     ap.add_argument("--modp", type=int, default=0, help="work mod this prime with random profile constants")
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--keep", default="", help="profile constants kept symbolic in mod-p runs (comma list)")
     o = ap.parse_args()
     want = o.rows.split(",")
     import chart
@@ -122,8 +123,11 @@ def main():
     if o.modp:
         flint.set_modulus(o.modp)
         rnd = random.Random(o.seed)
-        chart.SPEC.update({c: rnd.randrange(1, o.modp) for c in chart.PROF})
-        log("mod", o.modp, "seed", o.seed, "random profile constants; J, nu and the jets stay symbolic")
+        keep = set(filter(None, o.keep.split(",")))
+        vals = {c: rnd.randrange(1, o.modp) for c in chart.PROF}
+        chart.SPEC.update({c: v for c, v in vals.items() if c not in keep})
+        log("mod", o.modp, "seed", o.seed, "random profile constants; J, nu, the jets and", sorted(keep),
+            "stay symbolic")
     spec = chart.spec
     E, rows = load_rows(sorted({2, 3} | {int(n[1]) for n in want}), dict(chart.SPEC) or None)
     mw = {"k0": 1, "L": -1, "k1": 2}

@@ -1,0 +1,109 @@
+working mod 2147483647
+Q2_2 -> b20, pivot 2147483645*nu^2 | realC_2 -> c30, pivot 1744830463*J*ni^2
+C43[6] mod (Q2_2, realC_2) = 1073741824*nu*L1
+realC_3 mod (Q2_2, realC_2): 92 terms, variables ['nu', 'ni', 'K', 'w', 'X0', 'L1', 'Z0', 'pp']
+realC_3 at L1=0: linear in w with coefficient 805306368*ni*X0^2 + 805306368*ni ; rest 52 terms
+   rest: 536870912*nu*K*X0^3*Z0 + 536870912*nu*K*X0*Z0 + 268435456*nu*X0^3*Z0*pp + 120514835*nu*X0^3*Z0 + 1031757467*nu*X0^2*Z0 + 268435456*nu*X0*Z0*pp + 657385747*nu*X0*Z0 + 1031757467*nu*Z0 + 886088545*ni^2*X0^3 + 886088545*ni^2*X0 + 1908874353*ni*K^2*X0^7 + 1431655765*ni*K^2*X0^5 + 894784853*ni*K^2*X0^3 + 1372003441*ni*K^2*X0 + 1908874353*ni*K*X0^7*pp + 1538780063*ni*K*X0^7 + 2072844791*ni*K*X0^6 + 1431655765*ni*K*X0^5*pp + 1633724012*ni*K*X0^5 + 882479755*ni*K*X0^4 + 894784853*ni*K*X0^3*pp + 1094432724*ni*K*X0^3 + 957118611*ni*K*X0^2 + 1372003441*ni*K*X0*pp + 462617863*ni*K*X0 + 1014089500*ni*X0^7*pp^2 + 1843131855*ni*X0^7*pp + 608806429*ni*X0^7 + 2110164219*ni*X0^6*pp + 512732840*ni*X0^6 + 894784853*ni*X0^5*pp^2 + 816862006*ni*X0^5*pp + 672502617*ni*X0^5 + 1514981701*ni*X0^4*pp + 445392933*ni*X0^4 + 760567125*ni*X0^3*pp^2 + 547216362*ni*X0^3*pp + 1997617594*ni*X0^3 + 1552301129*ni*X0^2*pp + 1801212195*ni*X0^2 + 879871772*ni*X0*pp^2 + 1305050755*ni*X0*pp + 1477862251*ni*X0 + 557863090*ni + 37503346*K*X0^3 + 37503346*K*X0 + 18751673*X0^3*pp + 140159389*X0^3 + 1955705496*X0^2 + 18751673*X0*pp + 1279532068*X0 + 1955705496
+   (before L1=0 the w coefficient is 805306368*ni*X0^2 + 805306368*ni )
+
+Entries after b20, c30, L1 = 0 and realC_3 (pseudo-division in w, guard X0^2+1 != 0):
+  C32   [2]: raw   10 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C32   [3]: raw   18 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C32   [4]: raw   41 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C32   [5]: raw  113 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C32   [6]: raw  261 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C32   [7]: raw  478 | mod Q2_2,realC_2,L1:   54 | mod realC_3 too:    0 in the ideal
+  C32i  [2]: raw   10 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C32i  [3]: raw   18 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C32i  [4]: raw   85 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C32i  [5]: raw  175 | mod Q2_2,realC_2,L1:   54 | mod realC_3 too:    0 in the ideal
+  C32i  [6]: raw  506 | mod Q2_2,realC_2,L1:   54 | mod realC_3 too:    0 in the ideal
+  C32i  [7]: raw 1054 | mod Q2_2,realC_2,L1:  281 | mod realC_3 too:    0 in the ideal
+  C32r  [2]: raw   44 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C32r  [3]: raw   94 | mod Q2_2,realC_2,L1:   54 | mod realC_3 too:    0 in the ideal
+  C42   [2]: raw   10 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C42   [3]: raw   24 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C42   [4]: raw   47 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C42   [5]: raw  148 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C42   [6]: raw  328 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C42   [7]: raw  655 | mod Q2_2,realC_2,L1:   64 | mod realC_3 too:   81 
+  C43   [2]: raw   10 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C43   [3]: raw   24 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C43   [4]: raw   47 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C43   [5]: raw  148 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C43   [6]: raw  340 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  C43   [7]: raw  665 | mod Q2_2,realC_2,L1:   65 | mod realC_3 too:   81 
+  Q2    [2]: raw   10 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  Q3    [2]: raw   10 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  Q3    [3]: raw   24 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  Q3    [4]: raw   47 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  Q3    [5]: raw  148 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  Q3    [6]: raw  286 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  Q3    [7]: raw  607 | mod Q2_2,realC_2,L1:   64 | mod realC_3 too:   81 
+  Q4    [2]: raw   10 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  Q4    [3]: raw   24 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  Q4    [4]: raw   53 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  Q4    [5]: raw  154 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  Q4    [6]: raw  342 | mod Q2_2,realC_2,L1:    0 | mod realC_3 too:    0 in the ideal
+  Q4    [7]: raw  678 | mod Q2_2,realC_2,L1:   64 | mod realC_3 too:   81 
+
+residue ('C42', 7) 81 terms, variables ['nu', 'ni', 'K', 'X0', 'Z0', 'pp']
+   1771674009*nu^2*K*X0^6*Z0 + 1395864371*nu^2*K*X0^4*Z0 + 1771674009*nu^2*K*X0^2*Z0 + 1959578828*nu^2*X0^6*Z0*pp + 1296290244*nu^2*X0^6*Z0 + 1143330085*nu^2*X0^5*Z0 + 1771674009*nu^2*X0^4*Z0*pp + 1424886255*nu^2*X0^4*Z0 + 139176523*nu^2*X0^3*Z0 + 1959578828*nu^2*X0^2*Z0*pp + 1296290244*nu^2*X0^2*Z0 + 1143330085*nu^2*X0*Z0 + 1167694233*nu^2*Z0 + 1751739929*nu*K*X0^6 + 1355996211*nu*K*X0^4 + 1751739929*nu*K*X0^2 + 1949611788*nu*X0^6*pp + 852447968*nu*X0^6 + 1330638217*nu*X0^5 + 1751739929*nu*X0^4*pp + 228133694*nu*X0^4 + 513792787*nu*X0^3 + 1949611788*nu*X0^2*pp + 2010572320*nu*X0^2 + 1330638217*nu*X0 + 487402947*nu + 1541547202*ni*X0^6 + 329674312*ni*X0^4 + 1945504832*ni*X0^2 + 1009894075*ni + 912680550*K^2*X0^10 + 268435456*K^2*X0^8 + 1503238553*K^2*X0^6 + 1100585369*K^2*X0^4 + 644245094*K^2*X0^2 + 1691143372*K^2 + 912680550*K*X0^10*pp + 292538423*K*X0^10 + 1701193175*K*X0^9 + 268435456*K*X0^8*pp + 737916384*K*X0^8 + 362321759*K*X0^7 + 1503238553*K*X0^6*pp + 2002303605*K*X0^6 + 139176523*K*X0^5 + 1100585369*K*X0^4*pp + 351847231*K*X0^4 + 1701193175*K*X0^3 + 644245094*K*X0^2*pp + 1950408483*K*X0^2 + 223145236*K*X0 + 1691143372*K*pp + 1008003249*K + 1301911961*X0^10*pp^2 + 1220011035*X0^10*pp + 2123403820*X0^10 + 1924338411*X0^9*pp + 115364889*X0^9 + 67108864*X0^8*pp^2 + 368958192*X0^8*pp + 156840526*X0^8 + 1254902703*X0^7*pp + 1688758354*X0^7 + 912680550*X0^6*pp^2 + 2074893626*X0^6*pp + 822755620*X0^6 + 1143330085*X0^5*pp + 1140126250*X0^5 + 812017254*X0^4*pp^2 + 1249665439*X0^4
+
+residue ('C43', 7) 81 terms, variables ['J', 'nu', 'K', 'X0', 'Z0', 'pp']
+   858993459*J*nu^3*K*X0^6*Z0 + 1717986918*J*nu^3*K*X0^4*Z0 + 858993459*J*nu^3*K*X0^2*Z0 + 1503238553*J*nu^3*X0^6*Z0*pp + 1868085877*J*nu^3*X0^6*Z0 + 1254902703*J*nu^3*X0^5*Z0 + 858993459*J*nu^3*X0^4*Z0*pp + 1266565560*J*nu^3*X0^4*Z0 + 362321759*J*nu^3*X0^3*Z0 + 1503238553*J*nu^3*X0^2*Z0*pp + 1868085877*J*nu^3*X0^2*Z0 + 1254902703*J*nu^3*X0*Z0 + 322122547*J*nu^3*Z0 + 1318492865*J*nu^2*K*X0^6 + 489502083*J*nu^2*K*X0^4 + 1318492865*J*nu^2*K*X0^2 + 1732988256*J*nu^2*X0^6*pp + 519122233*J*nu^2*X0^6 + 705570938*J*nu^2*X0^5 + 1318492865*J*nu^2*X0^4*pp + 680004094*J*nu^2*X0^4 + 1411141876*J*nu^2*X0^3 + 1732988256*J*nu^2*X0^2*pp + 594128925*J*nu^2*X0^2 + 705570938*J*nu^2*X0 + 433247064*J*nu^2 + 811271600*J*nu*K^2*X0^10 + 1908874353*J*nu*K^2*X0^8 + 1097602753*J*nu*K^2*X0^6 + 1455516694*J*nu*K^2*X0^4 + 1049880894*J*nu*K^2*X0^2 + 1741847847*J*nu*K^2 + 811271600*J*nu*K*X0^10*pp + 737252742*J*nu*K*X0^10 + 1273562417*J*nu*K*X0^9 + 1908874353*J*nu*K*X0^8*pp + 1371753557*J*nu*K*X0^8 + 799282374*J*nu*K*X0^7 + 1097602753*J*nu*K*X0^6*pp + 348169662*J*nu*K*X0^6 + 362321759*J*nu*K*X0^5 + 1455516694*J*nu*K*X0^4*pp + 1983018153*J*nu*K*X0^4 + 1273562417*J*nu*K*X0^3 + 1049880894*J*nu*K*X0^2*pp + 1017868547*J*nu*K*X0^2 + 436960615*J*nu*K*X0 + 1741847847*J*nu*K*pp + 896002888*J*nu*K + 202817900*J*nu*X0^10*pp^2 + 368626371*J*nu*X0^10*pp + 1410251474*J*nu*X0^10 + 1710523032*J*nu*X0^9*pp + 102546568*J*nu*X0^9 + 1014089500*J*nu*X0^8*pp^2 + 1759618602*J*nu*X0^8*pp + 378023095*J*nu*X0^8 + 399641187*J*nu*X0^7*pp
+
+residue ('Q3', 7) 81 terms, variables ['nu', 'K', 'X0', 'Z0', 'pp']
+   1073741822*nu^3*K*X0^6*Z0 + 2147483644*nu^3*K*X0^4*Z0 + 1073741822*nu^3*K*X0^2*Z0 + 536870911*nu^3*X0^6*Z0*pp + 2095483275*nu^3*X0^6*Z0 + 251906139*nu^3*X0^5*Z0 + 1073741822*nu^3*X0^4*Z0*pp + 1238176535*nu^3*X0^4*Z0 + 503812278*nu^3*X0^3*Z0 + 536870911*nu^3*X0^2*Z0*pp + 2095483275*nu^3*X0^2*Z0 + 251906139*nu^3*X0*Z0 + 805306368*nu^3*Z0 + 1922463571*nu^2*K*X0^6 + 1697443495*nu^2*K*X0^4 + 1922463571*nu^2*K*X0^2 + 2034973609*nu^2*X0^6*pp + 1475292370*nu^2*X0^6 + 1150668906*nu^2*X0^5 + 1922463571*nu^2*X0^4*pp + 1342420236*nu^2*X0^4 + 153854165*nu^2*X0^3 + 2034973609*nu^2*X0^2*pp + 912742180*nu^2*X0^2 + 1150668906*nu^2*X0 + 1045614314*nu^2 + 357913941*nu*K^2*X0^10 + 1789569705*nu*K^2*X0^8 + 1431655764*nu*K^2*X0^6 + 1968526677*nu*K^2*X0^4 + 715827883*nu*K^2*X0^2 + 894784853*nu*K^2 + 357913941*nu*K*X0^10*pp + 913055376*nu*K*X0^10 + 111958284*nu*K*X0^9 + 1789569705*nu*K*X0^8*pp + 1523008381*nu*K*X0^8 + 447833136*nu*K*X0^7 + 1431655764*nu*K*X0^6*pp + 1683694829*nu*K*X0^6 + 503812278*nu*K*X0^5 + 1968526677*nu*K*X0^4*pp + 1233491205*nu*K*X0^4 + 111958284*nu*K*X0^3 + 715827883*nu*K*X0^2*pp + 2029662309*nu*K*X0^2 + 2091504505*nu*K*X0 + 894784853*nu*K*pp + 1869912928*nu*K + 626349397*nu*X0^10*pp^2 + 456527688*nu*X0^10*pp + 160532180*nu*X0^10 + 55979142*nu*X0^9*pp + 1378384387*nu*X0^9 + 984263338*nu*X0^8*pp^2 + 1835246014*nu*X0^8*pp + 386052258*nu*X0^8 + 223916568*nu*X0^7*pp + 910684973*nu*X0^7 + 357913941*nu*X0^6*pp^2 + 1915589238*nu*X0^6*pp + 241585592*nu*X0^6 + 251906139*nu*X0^5*pp + 273
+
+residue ('Q4', 7) 81 terms, variables ['J', 'nu', 'ni', 'K', 'X0', 'Z0', 'pp']
+   1503238552*J*nu^2*K*X0^7*Z0 + 858993457*J*nu^2*K*X0^5*Z0 + 1503238552*J*nu^2*K*X0^3*Z0 + 751619276*J*nu^2*X0^7*Z0*pp + 1257289965*J*nu^2*X0^7*Z0 + 1869130601*J*nu^2*X0^6*Z0 + 1503238552*J*nu^2*X0^5*Z0*pp + 742905921*J*nu^2*X0^5*Z0 + 1590777555*J*nu^2*X0^4*Z0 + 751619276*J*nu^2*X0^3*Z0*pp + 1257289965*J*nu^2*X0^3*Z0 + 1869130601*J*nu^2*X0^2*Z0 + 1771674009*J*nu^2*X0*Z0 + 1582974872*J*nu*K*X0^7 + 1018466097*J*nu*K*X0^5 + 1582974872*J*nu*K*X0^3 + 791487436*J*nu*X0^7*pp + 885175422*J*nu*X0^7 + 1119898073*J*nu*X0^6 + 1582974872*J*nu*X0^5*pp + 1234948871*J*nu*X0^5 + 92312499*J*nu*X0^4 + 791487436*J*nu*X0^3*pp + 547645308*J*nu*X0^3 + 1119898073*J*nu*X0^2 + 197871859*J*nu*X0 + 276262133*J*ni*X0^7 + 828786399*J*ni*X0^5 + 807915260*J*ni*X0^3 + 255390994*J*ni*X0 + 644245094*J*K^2*X0^11 + 1073741823*J*K^2*X0^9 + 429496729*J*K^2*X0^7 + 2040109465*J*K^2*X0^5 + 1717986918*J*K^2*X0^3 + 1825361100*J*K^2*X0 + 644245094*J*K*X0^11*pp + 977329955*J*K*X0^11 + 1785161888*J*K*X0^10 + 1073741823*J*K*X0^9*pp + 1343301758*J*K*X0^9 + 698196611*J*K*X0^8 + 429496729*J*K*X0^7*pp + 580720168*J*K*X0^7 + 1590777555*J*K*X0^6 + 2040109465*J*K*X0^5*pp + 740094723*J*K*X0^5 + 1785161888*J*K*X0^4 + 1717986918*J*K*X0^3*pp + 788300656*J*K*X0^3 + 1254902703*J*K*X0^2 + 1825361100*J*K*X0*pp + 262954298*J*K*X0 + 1234803097*J*X0^11*pp^2 + 1562406801*J*X0^11*pp + 96319308*J*X0^11 + 892580944*J*X0^10*pp + 1686024091*J*X0^10 + 1879048191*J*X0^9*pp^2 + 671650879*J*X0^9*pp + 1520121543*J*X0^9 + 1422840129*J*X0^8*pp + 183490117
+
+Pairwise proportionality of the order-7 residues (q p_i - p q_j with leading coefficients):
+   ('C42', 7) ('C43', 7) different leading monomials
+   ('C42', 7) ('Q3', 7) different leading monomials
+   ('C42', 7) ('Q4', 7) different leading monomials
+   ('C43', 7) ('Q3', 7) different leading monomials
+   ('C43', 7) ('Q4', 7) different leading monomials
+   ('Q3', 7) ('Q4', 7) different leading monomials
+
+Omega7 := residue of C42[7].  Exact proportionality of the other order-7 residues:
+   ('C43', 7) == (238609295*J*nu) * Omega7 : False
+   ('Q3', 7) == (1431655758*nu) * Omega7 : True
+   ('Q4', 7) == (2147483643*J*X0) * Omega7 : True
+   deg_w of C42 [7] after b20, c30, L1: 1
+   deg_w of C43 [7] after b20, c30, L1: 1
+   deg_w of Q3 [7] after b20, c30, L1: 1
+   deg_w of Q4 [7] after b20, c30, L1: 1
+Omega7 at X0 = 0: 1167694233*nu^2*Z0 + 487402947*nu + 1009894075*ni + 1691143372*K^2 + 1691143372*K*pp + 1008003249*K + 422785843*pp^2 + 1577743448*pp + 725171808
+Delta7 := C43[7] residue - (8/9) J nu Omega7 = 966367641*J*nu*X0^4 + 375809638*J*nu*X0^2 + 1556925644*J*nu
+Delta7 == aw * (-(1/5) J nu^2 (1 + 2 X0^2)) with aw = (3/8) ni (X0^2+1): True
+
+Guard locus X0 = s J (s = +-1): realC_3 mod (Q2_2, realC_2) and C43[6]
+  s=+1: realC_3 -> 16 terms, variables ['J', 'nu', 'ni', 'K', 'L1', 'Z0', 'pp']
+         939524092*J*nu*L1^2*Z0 + 536870912*J*nu*Z0 + 1610612735*J*ni*K + 1868552102*J*ni*L1 + 1879048191*J*ni*pp + 1691424492*J*ni + 2072476955*J*L1^2 + 1139372679*J + 1073741822*nu*L1^3*Z0 + 268435458*nu*L1*Z0 + 1610612735*ni*K*L1 + 557863090*ni*L1^2 + 1879048191*ni*L1*pp + 1389434604*ni*L1 + 836794635*ni + 1214379371*L1
+        C43[6] -> 1073741824*nu*L1
+        at L1 = 0: linear in Z0 with coefficient 536870912*J*nu
+        C43[7] + s (2/9) nu^2 C42[7] at X0=+1J, L1=0, mod realC_3 = 322122547*nu^3 (a unit: the guard locus is excluded at order 7)
+        C42[7] at X0=+1J, L1=0, mod realC_3 (Z0): 6 terms, variables ['J', 'nu', 'K', 'pp']
+             1924338411*J*nu + 735232417*nu^2 + 1556925644*nu*K + 778462822*nu*pp + 1279179283*nu + 729741975
+        C43[7] at X0=+1J, L1=0, mod realC_3 (Z0): 6 terms, variables ['J', 'nu', 'K', 'pp']
+             1719852889*J*nu^3 + 1029661489*nu^4 + 608453700*nu^3*K + 304226850*nu^3*pp + 1946734837*nu^3 + 553662999*nu^2
+        Q3[7] at X0=+1J, L1=0, mod realC_3 (Z0): 6 terms, variables ['J', 'nu', 'K', 'pp']
+             55979142*J*nu^2 + 825073612*nu^3 + 1073741824*nu^2*K + 536870912*nu^2*pp + 1493728466*nu^2 + 1577504441*nu
+        Q4[7] at X0=+1J, L1=0, mod realC_3 (Z0): 6 terms, variables ['J', 'nu', 'K', 'pp']
+             1254902703*J*nu + 793446021*nu^2 + 1932735282*nu*K + 966367641*nu*pp + 821749838*nu + 771484253
+  s=-1: realC_3 -> 16 terms, variables ['J', 'nu', 'ni', 'K', 'L1', 'Z0', 'pp']
+         1207959555*J*nu*L1^2*Z0 + 1610612735*J*nu*Z0 + 536870912*J*ni*K + 278931545*J*ni*L1 + 268435456*J*ni*pp + 456059155*J*ni + 75006692*J*L1^2 + 1008110968*J + 1073741822*nu*L1^3*Z0 + 268435458*nu*L1*Z0 + 1610612735*ni*K*L1 + 557863090*ni*L1^2 + 1879048191*ni*L1*pp + 1389434604*ni*L1 + 836794635*ni + 1214379371*L1
+        C43[6] -> 1073741824*nu*L1
+        at L1 = 0: linear in Z0 with coefficient 1610612735*J*nu
+        C43[7] + s (2/9) nu^2 C42[7] at X0=-1J, L1=0, mod realC_3 = 1825361100*nu^3 (a unit: the guard locus is excluded at order 7)
+        C42[7] at X0=-1J, L1=0, mod realC_3 (Z0): 6 terms, variables ['J', 'nu', 'K', 'pp']
+             223145236*J*nu + 735232417*nu^2 + 1556925644*nu*K + 778462822*nu*pp + 1279179283*nu + 729741975
+        C43[7] at X0=-1J, L1=0, mod realC_3 (Z0): 6 terms, variables ['J', 'nu', 'K', 'pp']
+             1719852889*J*nu^3 + 1117822158*nu^4 + 1539029947*nu^3*K + 1843256797*nu^3*pp + 200748810*nu^3 + 1593820648*nu^2
+        Q3[7] at X0=-1J, L1=0, mod realC_3 (Z0): 6 terms, variables ['J', 'nu', 'K', 'pp']
+             2091504505*J*nu^2 + 825073612*nu^3 + 1073741824*nu^2*K + 536870912*nu^2*pp + 1493728466*nu^2 + 1577504441*nu
+        Q4[7] at X0=-1J, L1=0, mod realC_3 (Z0): 6 terms, variables ['J', 'nu', 'K', 'pp']
+             1254902703*J*nu + 1354037626*nu^2 + 214748365*nu*K + 1181116006*nu*pp + 1325733809*nu + 1375999394
+REDUCE7_DONE
