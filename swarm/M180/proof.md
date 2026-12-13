@@ -87,6 +87,10 @@ coefficients $d\tilde F_k(x)/k!$ at $0$. So it lies in $\mathcal D_x$ near $0$, 
 $\tau$-derivatives $\Phi_\tau^*d\tilde F_k=d_x(\tilde F_k\circ\Phi_\tau)$. This gives
 $\Phi_\tau^*\mathcal D_{\Phi_\tau x}\subseteq\mathcal D_x$; apply it at $\Phi_\tau x$ with $-\tau$. $\square$
 
+The flow $\phi_t$ of $B$ preserves $\mathcal D$ and $N$ as well: the same proof with $F_k=B^k(F)$ and the magnetic
+time, since $\operatorname{span}\{dF_k\}=\mathcal D$. (Then $d_x\tau(t,x)$ vanishes on $\ker\mathcal D_x$, where
+$\phi_t(x)=\Phi_{\tau(t,x)}(x)$, so the two flows move $N$ in the same way.)
+
 **Lemma 2.2 (irrational tori).** Let every field line of $S_s$ be dense in $S_s$. Then $r$ is constant on $S_s$;
 $Z_\parallel\cap S_s$ is empty or $S_s$; and if $r=2$ on $S_s$ the set $\{x\in S_s:N_x\subset T_xS_s\}$ is empty or $S_s$.
 
@@ -160,8 +164,9 @@ that $\eta=\beta_{ij}/a_{ij}$, which depends only on the line $N$ and equals $w_
 $\iota\equiv p_0/q_0$ is a rational constant on $(0,s_*)$ and every field line in $U$ is closed.
 
 *Proof.* If (I) fails, $\iota$ is rational on an interval, hence constant $p_0/q_0$ there. Let $E$ be the set of $s$
-near which $\iota\equiv p_0/q_0$; it is open. Let $a\in\bar E\cap(0,s_*)$ and $x\in S_a$. The line through $x$ is closed
-(by continuity $\iota(a)=p_0/q_0$). On a small analytic disk $D$ through $x$ transverse to $B$ the return map $P_x$
+near which $\iota\equiv p_0/q_0$; it is open. Let $a\in\bar E\cap(0,s_*)$ and $x\in S_a$. The line through $x$ is closed:
+by continuity $\iota(a)=p_0/q_0$, and on a regular torus the lines are the level curves of a primitive of the closed
+nonvanishing form $\mu$, so they are all closed or all dense. On a small analytic disk $D$ through $x$ transverse to $B$ the return map $P_x$
 after the time in which that line closes is analytic near $x$, and $P_x=\mathrm{id}$ on $D\cap\bigcup_{s\in E}S_s$,
 which has interior in $D$ because $ds|_{TD}\neq0$. So $P_x=\mathrm{id}$ near $x$, the tori near $S_a$ carry closed
 lines of the same class, and $a\in E$. Hence $E=(0,s_*)$. $\square$
@@ -184,7 +189,10 @@ $B(m)=0$, $dm(X_{ij})=0$ for all $i,j$ and $dp\wedge dm=0$. Let $S'\subset W$ be
 of a regular level of $m$, with $S'\not\subset Z_1\cup Z_\parallel$. Then $F|_{S'}=f(M'\vartheta_B-N'\varphi_B)$ with
 coprime $(M',N')$ and nonconstant $f$, in the Boozer angles of the foliation by levels of $m$.
 
-*Proof.* $S'$ is a connected analytic surface, $p$ is constant on it, and its Boozer angles are analytic coordinates.
+*Proof.* $S'$ is a connected analytic surface and $p$ is constant on it. Near $S'$, $p=P(m)$ with $P$ analytic, so
+$J\times B=P'(m)\nabla m$ and $J$ is tangent to the levels of $m$ (where $P'\ne0$ directly, where $P'\equiv0$ because
+$J\parallel B$, and at an isolated zero of $P'$ by continuity). So $\alpha|_{S'}$ and $\mu$ are closed and the Boozer
+angles of $S'$ are analytic coordinates.
 $G=S'\setminus(Z_1\cup Z_\parallel)$ is open and dense in $S'$. On $G$ the line $N$ is tangent to $S'$ and
 $N\nparallel B$. Let $K_1$ be the section of $N$ over $G$ with $\mu(K_1)=1$. As in Lemma 2.3, $[\tilde B,K_1]=0$.
 With $t=m$ and a local section $X=X_{ij}\ne0$ we get $\beta_{ij}=\iota_X\iota_B(dt\wedge\nu)=\mu(X)\,dt$ and
@@ -276,6 +284,9 @@ preserves $B$ on $V_{s_0}$.
 choose $s_0$ such that for $0<s<s_0$ we have $P'(s)\ne0$ and $S_s\not\subset Z$. On $V_{s_0}\setminus\Gamma$ the function
 $m=p$ satisfies the hypotheses of Lemma 3.4 (Lemma 3.1 gives $dp(X_{ij})=0$), and its regular levels are the $S_s$. So
 every $S_s$, $0<s<s_0$, is angular quasisymmetric with nonconstant strength, and [9bf982ee] applies to $V_{s_0}$.
+(The label $p$ instead of $s$ changes $\mu$ by a constant factor on each torus, so the Boozer angles are the same.
+Lemma 3.4 gives each torus its own helicity; [9bf982ee] allows the phases to be supplied separately, and in any case
+the helicity is locally constant by the Fourier argument in the proof of Proposition 2.5.)
 
 **5.3 Constant pressure, all lines closed (case (II)).** $\iota\equiv p_0/q_0$ in lowest terms. If $Mp_0=Nq_0$ the whole
 shell is resonant, which §1 settled. So $w_s\ne0$ on the whole shell.
@@ -327,8 +338,10 @@ integral $m$, filling a punctured solid-torus neighbourhood $V'$ of the closed f
 it. The pressure is constant.
 
 *Quasisymmetry around $\Gamma'$.* By Lemma 3.3 shrink $V'$ so that no $S'_t$ lies in $Z$. By Lemma 3.4 every $S'_t$ is
-angular quasisymmetric with nonconstant strength. By [9bf982ee], applied to the filled tube $V'$ around $\Gamma'$, one
-rotation preserves $B$ on $V'$.
+angular quasisymmetric with nonconstant strength, in the Boozer angles of the foliation by levels of $m$, which is
+the smooth first integral required by [9bf982ee]. That theorem allows closed lines on every torus (a rational
+plateau), constant pressure, and phases supplied separately. Applied to the filled tube $V'$ around $\Gamma'$ it
+gives one rotation that preserves $B$ on $V'$.
 
 ## 6. End of the proof
 
@@ -481,7 +494,9 @@ as in §5.3; Borel–Haefliger, Sullivan; then Alexander duality). A bounded
 component of the complement lies inside every $\tau_v$, hence in $E$. So $E$ is one-dimensional. Through each of its
 points it contains the orbit, and every local branch is invariant, so $E$ is a compact connected one-manifold: one
 closed field line $\Gamma'$. The tori $\tau_v$, $v\uparrow v'$, are nested regular levels of $p$ that fill a punctured
-neighbourhood of $\Gamma'$ and shrink to it.
+neighbourhood of $\Gamma'$ and shrink to it. For $v$ near $v'$ the solid $W_{\tau_v}$ is a solid torus with core
+$\Gamma'$: $W_{\tau_v}\setminus\Gamma'$ is a product $\tau_v\times[v,v')$, so $\tau_v$ is incompressible in the
+complement of $\Gamma'$ in a tubular neighbourhood, hence isotopic there to the boundary of a smaller tube.
 
 *Step 4: rank two.* If $r=2$ somewhere, Lemma 3.3 and Lemma 3.4 with $m=p$ make every $\tau_v$ with $v$ near $v'$
 angular quasisymmetric with nonconstant strength, and [9bf982ee] applies around $\Gamma'$.

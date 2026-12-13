@@ -71,8 +71,12 @@ out the analogue. The band then has this exact description (CLAIM; derivation in
 - The shell tori are the preimages of the closed level curves of a function $\Psi$ on $\mathcal A$, and
   $K=\operatorname{hor}_\alpha(X_\Psi)+A(\Psi)\tilde B$ with $X_\Psi$ the Hamiltonian field of $\Psi$ for $\bar\omega$.
   Any such $K$ commutes with $\tilde B$ and preserves $|B|^2\Omega=\alpha\wedge\pi^*\bar\omega$.
-- $\mathcal L_K\alpha=(\lambda+A'(\Psi))\,d\Psi$, so the defect is $h=-(\lambda+A')$: it is nonzero exactly when
-  $\lambda$ varies along the level curves of $\Psi$. Transport ($Bh=0$) is automatic and gives nothing more.
+- $\mathcal L_K\alpha=(\lambda+A'(\Psi))\,d\Psi$, so the defect is $h=-(\lambda+A')$. The orbits of $K$ close after
+  time $2\pi$; differentiating this condition in $\Psi$ (the holonomy of $\alpha$ around a level curve changes by
+  the curvature between neighbouring curves) gives $A'(\Psi)=-\langle\lambda\rangle_\Psi$, the mean of $\lambda$ over the
+  level curve in the Hamiltonian time of $X_\Psi$. Hence $h=\langle\lambda\rangle_\Psi-\lambda$: it has zero mean on
+  each torus and is nonzero exactly when $\lambda$ varies along the level curves of $\Psi$. Transport ($Bh=0$) is
+  automatic and gives nothing more.
 - The only remaining conditions are $K(|B|^2)=0$ and flatness of the metric.
 
 Hence on a transverse rational band **nothing in the bundle structure forces $h=0$**, and a rotation needs $h=0$
