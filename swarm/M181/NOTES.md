@@ -1,4 +1,4 @@
-STATUS 11:50 | now: evaluating X155's polynomial D(n) on exact jets (Solov'ev control, then isodynamic field: is a_20 nonzero at j=infinity?) | since last: proof.md (Theorems 1, 2: rotation continues at finite order, both pairings), infinite.md, result.md, checks slope.py and defect.py pass | next: second pass over proof.md §4; final result.md
+STATUS 11:53 | now: second pass over proof.md §4; then the six-variable polynomial at j=infinity | since last: poly_jets.py (exact): X155's D(n) has degree 21 on Solov'ev, a_21 ~ xi^(2j) confirmed for j=1,2, D=0 identically on isodynamic jets, D6 nondegenerate there; documents updated | next: final result.md
 
 # M181 notes
 
@@ -27,9 +27,22 @@ Started 11:09. Deadline 15:09.
   weight `s^-beta` the elliptic gain is `sqrt((beta+1)/s)` against a transport gain `s^j`; absorption in S6 is
   by `sqrt(b)` only, so there is no room for `j >= 1` without new structure.
 
+* **Jets (exact), `poly_jets.py`.** X155's `D(n)` evaluated in rational arithmetic on series along a meridian.
+  Solov'ev: degree 21, `D(0) = D(i) = 0`, rank 6 at n = 1 (Killing), 8 otherwise. Test reference of order j:
+  `a_21 ~ xi^(2j)` for j = 1, 2 (ratios -> 4, 16). Isodynamic field: `D = 0` identically (three points), rank 6,
+  `w`, `r` columns zero; six-variable `D6` has degree 16, top coefficient nonzero.
+  Pitfall met: my first test reference changed `A^2` without `G^2`, which made the order 1 for both j (ratios
+  -> 4 twice). The strength is `(G^2 + A^2)/rho^2`; both must move together.
+
+## Dead ends (continued)
+
+* `a_20` at j = infinity: the real and imaginary parts of `D(in)` are separate polynomials, so a non-flat `a_20`
+  would have controlled the high modes. Refuted: all coefficients vanish on isodynamic jets (exact).
+
 ## Next steps
 
-* (running, 11:50) Evaluate X155's `D(n)` on exact jets: Solov'ev (control: degree 21, Killing factors) and the
-  isodynamic field of infinite.md §1 (is `a_20` nonzero there?). Script `poly_jets.py`.
 * Referee for proof.md §4 (new) and §3.
+* j = infinity, common line: prove the dichotomy of infinite.md §4 with `D6` (needs a degree bound on a collar,
+  the top coefficient on closed meridians, resonant fixed modes; n = +-1 at integer q is the hard one).
 * Write the Nirenberg-Nishida scale and the Duhamel remainder for infinite.md §3.
+* Interval-arithmetic proof of the sign change of the closing integral (infinite.md §1).

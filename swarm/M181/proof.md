@@ -1,6 +1,6 @@
 # Continuing a rotation through an isodynamic torus of finite order
 
-**CLAIM, internally checked.** Setting and notation are those of [the brief](BRIEF.md) and of X155's [continuation](../X155/continuation.md), [determinant](../X155/determinant.md) and [geometry](../X155/geometry.md) (ACCEPTED, [review](../X155/REVIEW.md)). Symbolic checks: [second_factor.py](second_factor.py) ([output](second_factor.txt)) and [rows.py](rows.py) ([output](rows.txt)).
+**CLAIM, internally checked.** Setting and notation are those of [the brief](BRIEF.md) and of X155's [continuation](../X155/continuation.md), [determinant](../X155/determinant.md) and [geometry](../X155/geometry.md) (ACCEPTED, [review](../X155/REVIEW.md)). Exact checks: [second_factor.py](second_factor.py), [rows.py](rows.py), [slope.py](slope.py) and [poly_jets.py](poly_jets.py), each with its `.txt` output.
 
 ## Statement
 
@@ -121,6 +121,11 @@ $$
 uniformly on $D_\epsilon$, where $F=F_\epsilon=\sup_{D_\epsilon}|K-R|$.
 
 For $A(\psi_0)=0$ this replaces the one use of strength variation on the join ([geometry l. 62](../X155/geometry.md#L62)).
+
+**Independent check on jets (exact).** [poly_jets.py](poly_jets.py) evaluates the whole determinant $\mathcal D(n)$ of determinant (16) in exact rational arithmetic on power series along a meridian, without the leading-term analysis.
+
+* On a Solov'ev equilibrium with $A\ne0$: $\mathcal D$ has degree exactly 21 (the formal bound is 28), $\mathcal D(0)=\mathcal D(\pm i)=0$, and the rows have rank 6 at $n=1$ and 8 at $n=2,3,7$. The kernel at $n=1$ is the two Killing modes.
+* On a test reference whose strength has transverse order exactly $j$ at $\xi=0$ (not an equilibrium, so a test of the algebra of this section only), $a_{21}(\xi)/a_{21}(\xi/2)\to4^j$: 4.07, 4.04, 4.02 for $j=1$ and 15.5, 15.7, 15.9 for $j=2$ at $\xi=1/20,\dots,1/160$. So $a_{21}$ has order $2j$ there.
 
 ## 4. Fixed nonzero modes when $A(\psi_0)\ne0$
 

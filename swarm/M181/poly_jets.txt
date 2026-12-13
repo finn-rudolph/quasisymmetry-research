@@ -1,0 +1,33 @@
+[S] frame control [X,T] rho = ell k T rho: True
+[S] formal degree bound 28; degree of D(n): 21
+[S]   a_21 = -1.614424e+09
+[S]   a_20 = -5.767070e+10
+[S]   a_19 = 1.152645e+12
+[S]   a_18 = 7.566991e+13
+[S]   a_17 = -4.922980e+14
+[S]   a_16 = 4.156474e+16
+[S]   a_22 = 0 exactly
+[S]   D(0) = 0;  D(i) = 0 + 0 i
+[S] Killing controls D(0) = D(i) = 0 and degree <= 21: True
+[S] complex rank of the rows C_0..C_9 at D = i n, n = 1, 2, 3, 7: [6, 8, 8, 8]
+[I] frame control [X,T] rho = ell k T rho: True
+[I] isodynamic control H = 0 along the meridian: True
+[I] formal degree bound 28; degree of D(n): -1
+[I]   a_22 = 0 exactly
+[I]   a_21 = 0 exactly
+[I]   a_20 = 0 exactly
+[I]   a_19 = 0 exactly
+[I]   D(0) = 0;  D(i) = 0 + 0 i
+[I] Killing controls D(0) = D(i) = 0: True
+[I] complex rank of the rows C_0..C_9 at D = i n, n = 1, 2, 3, 7: [4, 6, 6, 6]
+[I] the columns of w and r vanish in every row C_0..C_9 (kernel = the (w, r) plane for n >= 2): True
+[I] complex rank of C_0..C_5 on the six columns (y,d,u,e,s,h) at n = 1, 2, 3, 7: [4, 6, 6, 6]
+[I] six-variable determinant D6(n) = det(C_0..C_5 | six columns): degree 16 (formal bound 18); top coefficients: ['a_16 = -1.3251e+05', 'a_15 = -2.2726e+05', 'a_14 = -2.6654e+06', 'a_13 = -4.5452e+05']
+[I] D6(0) = 0; D6(i) = 0 + 0 i
+[I2] second isodynamic point: D(n) identically zero: True
+[I3] near the closed meridian (K = 19/10, P = 1.061220): D(n) identically zero: True; degree of D6: 16, top coefficient -2.4589e+05
+[J] j = 1, xi = 1/20: complex rank of C_0..C_9 at n = 1, 2, 3: [8, 8, 8]
+[J] j = 1: a_21 at xi = 1/20, 1/40, 1/80, 1/160: ['5.8453e+08', '1.4352e+08', '3.5558e+07', '8.8494e+06']; ratios 4.073, 4.036, 4.018 (order 2j predicts -> 4)
+[J] j = 2, xi = 1/20: complex rank of C_0..C_9 at n = 1, 2, 3: [8, 8, 8]
+[J] j = 2: a_21 at xi = 1/20, 1/40, 1/80, 1/160: ['1.4028e+06', '9.0410e+04', '5.7437e+03', '3.6201e+02']; ratios 15.516, 15.741, 15.866 (order 2j predicts -> 16)
+controls passed
