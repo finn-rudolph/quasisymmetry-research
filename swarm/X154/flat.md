@@ -43,8 +43,8 @@ $p$ on its own circle, by §1 of that file and (49). On a connected
 piece of the lifted arc the rotations must be the same. In fact
 $\nabla K$ is constant there since the ambient second derivatives
 of $K$ vanish, and $K$ minus this linear part is constant as well.
-The resulting smooth surface is transverse to $B$: its only
-leaf-tangent direction is $K$, and $d>0$. For this fixed rotation
+The resulting smooth surface is transverse to $B$ because its only
+leaf-tangent direction is $K$ and $d>0$. For this fixed rotation
 all jets of $U,V$ now vanish on the surface by induction using (2).
 If they vanish through order $j$, tangential differentiation supplies
 all derivatives at order $j+1$ with a tangential slot. Differentiating
@@ -64,8 +64,8 @@ with a possibly point-dependent neighborhood and constant.
 Consequently vanishing of $\mathcal Y_p$ on such a circle implies
 actual equality on a neighborhood by integrating the full jet along
 short segments, using (49) to recover all ambient derivatives.
-Again this leads to a rotational shell: if necessary choose a nonzero
-leaf in the patch by density. Thus the nonvanishing condition for
+Again this leads to a rotational shell, using a nonzero leaf in
+the patch by density if necessary. Thus the nonvanishing condition for
 (64) is automatic there.
 
 ## Transverse derivative facts
@@ -107,7 +107,7 @@ Longitudinal slots in $\nabla^j\Psi$ are bounded by lower derivatives
 by $B\Psi=0$.
 
 Put $E=|\nabla\lambda|$. On real transverse symmetric cubics
-contraction in two slots with $e,e$ is injective: its two imaginary
+contraction in two slots with $e,e$ is injective. Its two imaginary
 parts give both mixed entries, then the real parts give the other
 two entries. Therefore
 $$

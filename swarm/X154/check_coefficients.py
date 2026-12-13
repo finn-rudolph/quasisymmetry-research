@@ -178,6 +178,49 @@ def angular_cross():
     print("Cylinder: both mixed-derivative identities verified.")
 
 
+def first_possible_term():
+    """Test the full signed twist column and the degree-two resonance."""
+    a, beta, c, f, m, x, y, l = sy.symbols("a beta c f m x y l")
+    s, q = a*x + beta*y, c*x + a*y
+    p = sy.Function("p")(x, y)
+    # Formal partial_x Z=m f x^(m-1), parametrized by
+    # u0=x^(m-2) so no branch conventions for symbolic powers enter.
+    u0 = sy.Symbol("u0")
+    zx = m*f*x*u0
+    T1 = q*zx - q*p
+    T2 = -s*zx - s*p
+    rhs = sy.diff(T2, x) + sy.diff(T2, u0)*(m-2)*u0/x - sy.diff(T1, y)
+    Lp = s*sy.diff(p, x) - q*sy.diff(p, y)
+    expected = m*f*((m+1)*a*x + (m-1)*beta*y)*u0
+    verify_zero(rhs + Lp + expected)
+    col = (l+3*a)*x + beta*y
+    mode = l*col + s*sy.diff(col, x) - q*sy.diff(col, y)
+    verify_zero(sy.expand(mode).coeff(y) - 2*beta*(l+a))
+    print("First possible Taylor degree: (83) and the m=2 resonance coefficient verified.")
+
+
+def meridian_signs():
+    """Check cylindrical curl, pressure and defect signs directly."""
+    rho, y = sy.symbols("rho y")
+    psi = sy.Function("psi")(rho, y)
+    profile = sy.Function("A")(psi)
+    b = sy.Matrix([sy.diff(psi,y)/rho, profile/rho, -sy.diff(psi,rho)/rho])
+    k = sy.Matrix([0, rho, 0])
+    grad = sy.Matrix([sy.diff(psi,rho), 0, sy.diff(psi,y)])
+    current = sy.Matrix([-sy.diff(b[1], y), sy.diff(b[0], y)-sy.diff(b[2], rho),
+                         sy.diff(rho*b[1], rho)/rho])
+    star = sy.diff(psi,rho,2) + sy.diff(psi,y,2) - sy.diff(psi,rho)/rho
+    aprime = sy.diff(profile, psi)
+    for entry in b.cross(k)-grad:
+        verify_zero(entry)
+    for entry in current + aprime*b - k*(star+profile*aprime)/rho**2:
+        verify_zero(entry)
+    for entry in current.cross(b)+(star+profile*aprime)*grad/rho**2:
+        verify_zero(entry)
+    verify_zero(current.dot(k) - 2*b[2] - (star+2*sy.diff(psi,rho)/rho))
+    print("Meridian: signed B cross K, current, force and ordinary Laplacian verified.")
+
+
 def polynomial_columns():
     """Verify the particular vector polynomial in (55) for symbolic j."""
     j, i, zb, z = sy.symbols("j i zb z")
@@ -236,10 +279,74 @@ def tensor_contractions():
     print("Three-direction interpolation matrices have full rank at widths 0 through 3.")
 
 
+def finite_slow_controls():
+    """Build the disk jets in real coordinates and check the original force row."""
+    x, y, k, alpha = sy.symbols("x y k alpha")
+    rho = 1 + x
+    radius2 = x*x + y*y
+    w = sy.Function("w")(x, y)
+    v = alpha*radius2 + w
+
+    def lap(f):
+        return sy.diff(f, x, 2) + sy.diff(f, y, 2)
+
+    def grad2(f):
+        return sy.diff(f, x)**2 + sy.diff(f, y)**2
+
+    def linear(f, index):
+        euler = x*sy.diff(f, x) + y*sy.diff(f, y)
+        return radius2*lap(f) + 4*(index-1)*(euler-f)
+
+    verify_zero(v*lap(v) + (k-1)*grad2(v) - 4*k*alpha*v
+                - alpha*linear(w, k) - w*lap(w) - (k-1)*grad2(w))
+    verify_zero(linear(x*radius2, k) - 8*k*x*radius2)
+
+    def homogeneous(poly, degree):
+        return sum(value*x**a*y**b for (a, b), value in poly.terms()
+                   if a+b == degree)
+
+    top = 10
+    for index in (2, 3, 5):
+        jet = radius2
+        for degree in range(3, top+1):
+            residual = rho*(jet*lap(jet) + (index-1)*grad2(jet)
+                            - 4*index*rho**2*jet) - jet*sy.diff(jet, x)
+            rhs = -homogeneous(sy.Poly(residual, x, y), degree)
+            monomials = [x**(degree-b)*y**b for b in range(degree+1)]
+            images = [sy.Poly(linear(entry, index), x, y) for entry in monomials]
+            operator = sy.Matrix([
+                [col.coeff_monomial(entry) for col in images] for entry in monomials
+            ])
+            diagonal = [4*(a*(degree-a)+(index-1)*(degree-1))
+                        for a in range(degree+1)]
+            verify_zero(operator.det() - sy.prod(diagonal))
+            rhs = sy.Poly(rhs, x, y)
+            correction = operator.inv() * sy.Matrix(
+                [rhs.coeff_monomial(entry) for entry in monomials]
+            )
+            jet += sum(entry*q for entry, q in zip(monomials, correction))
+        verify_zero(homogeneous(sy.Poly(jet, x, y), 3)
+                    - sy.Rational(8*index+2, 8*index)*x*radius2)
+        # Differentiate the actual primitive instead of its root, keeping
+        # all terms up to the last degree certified by the order-10 input.
+        root = sy.Poly(jet, x, y)
+        h = root**index
+        radial = sy.Poly(rho, x, y)
+        force = (radial*(h.diff((x, 2)) + h.diff((y, 2))) - h.diff(x)
+                 - 4*index**2*radial**3*root**(index-1))
+        last = top + 2*index - 4
+        verify_zero(sum(homogeneous(force, d) for d in range(last+1)))
+        print(f"Rotational disk k={index}: through degree {top}, "
+              f"primitive force row through degree {last}.")
+
+
 if __name__ == "__main__":
     transverse_system()
     circular_field()
     angular_cross()
+    first_possible_term()
+    meridian_signs()
     polynomial_columns()
     tensor_contractions()
+    finite_slow_controls()
     print(f"PASS: {checks} exact equalities and four finite rank controls.")

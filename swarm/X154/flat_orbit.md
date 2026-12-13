@@ -70,7 +70,8 @@ by the flat primitive and formal rotation.
 
 First all fixed jets of $v$ are $I^1$. For induction assume this through
 order $j-1$, $j\ge2$. In (35) use meridional slots through $j-1$.
-The errors cost $I^1$:
+There are three sources of errors of size $I^1$.
+
 * A direction ratio or first derivative costs $I^1$. If all such
   factors have at least two derivatives on them, even in the twist
   term (through $j$ slots on $T_i$), the remaining strain derivative
@@ -94,7 +95,7 @@ the induction.
 
 Suppose all fixed jets are $I^p$ for some integer $p\ge1$. We show
 they are $I^{p+1}$. Replacements, freezing, and means in the preceding
-argument now cost $I^{p+1}$ through every fixed order: they have at
+argument now cost $I^{p+1}$ through every fixed order since they have at
 least two solution factors, counting the flow discrepancy and
 $\rho-\rho_0$ as one. The latter estimates follow by the same
 variational argument. The defect already has arbitrary powers.
@@ -147,7 +148,7 @@ by duality. The first harmonics of $W$ vanish modulo $I^{p+1}$ by
 maps $H^{-1}$ to $H^1$. This gives $H_*\le o(1)H_*+O(\eta^{p+1-\delta})$
 for every fixed $\delta$. Absorb and interpolate. Now (40), the fit
 of $u$, and (34) give $j^1v\in I^{p+1}$. Repeat the induction in jet
-order above: in its first bullet a low ratio derivative always
+order above. In its first bullet a low ratio derivative always
 multiplies an $I^p$ jet, and the other terms are controlled by the
 improved lower orders. This proves $j^k v\in I^{p+1}$ for every $k$.
 
@@ -164,8 +165,8 @@ circle, are independent of $t$ modulo $O(s^a)$ for every fixed $a$.
 For the scalars this follows by differentiating invariance, for $B$
 by $[K,B]=0$, and for $K$ by (39). The same holds for all smooth
 differential expressions in those jets in the rotating frame. These
-claims apply after any fixed number of spatial derivatives as well:
-the defect of rotational invariance has the corresponding differentiated
+claims apply after any fixed number of spatial derivatives as well.
+The defect of rotational invariance has the corresponding differentiated
 bounds, with the same fixed $R_*$. The orbits and all fixed derivatives
 of their flow differ from those of $R_*$ by these errors for bounded
 times by the variational equations. The fitted $R_*$ is never

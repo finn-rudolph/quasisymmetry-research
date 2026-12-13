@@ -4,7 +4,12 @@ Circular divergence: Delta u and Delta v reductions verified.
 Circular E6 and E7 harmonic coefficients: 2*A**2/rho**4 2*A**4/rho**7
 Unit circular leading coefficients for i*n*lambda^2: -(P - 2*lambda)/4
 Cylinder: both mixed-derivative identities verified.
+First possible Taylor degree: (83) and the m=2 resonance coefficient verified.
+Meridian: signed B cross K, current, force and ordinary Laplacian verified.
 Particular lift and fifth-order trace obstruction verified.
 Transverse cubic and quartic contractions verified.
 Three-direction interpolation matrices have full rank at widths 0 through 3.
-PASS: 29 exact equalities and four finite rank controls.
+Rotational disk k=2: through degree 10, primitive force row through degree 10.
+Rotational disk k=3: through degree 10, primitive force row through degree 12.
+Rotational disk k=5: through degree 10, primitive force row through degree 16.
+PASS: 73 exact equalities and four finite rank controls.

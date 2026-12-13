@@ -65,7 +65,7 @@ $$
 $$
 Select an active point where $J_*'$ exceeds this integrand.
 This yields (72) except that the last estimate is
-$|J_1|=O(|\nabla J|)$. That is sufficient: in the last paragraph
+$|J_1|=O(|\nabla J|)$. This suffices because in the last paragraph
 of flat.md only the bound $O(E+E s/d)$ is used.
 
 ## 3. Which transverse coefficients must agree with the circular model?
@@ -137,7 +137,7 @@ come from $\Delta_0 D^2 u$ and terms on $u$ alone. This gives (52),
 since the coefficients in $D^2u+c Xu$ are exactly those of (3)
 projected onto $Z$, and $M_{NT}=h_0$, $M_{LT}=0$.
 The resulting order-two coefficients agree with the circular ones
-at the center: the preceding first-order coefficients need no
+at the center. The preceding first-order coefficients need no
 transverse derivative to contribute to order two, and the preceding
 order-two ones need at most one. Differentiation once more gives
 $4c X S u$ at order three, as in (53). At the core the order-two

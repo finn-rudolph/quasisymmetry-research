@@ -74,7 +74,7 @@ to the transverse plane. In the rectangular coordinates at the
 point, (49) expresses the first longitudinal derivative of the scalars
 by a transverse differential operator of order one with smooth
 coefficients in a whole neighborhood. To see this solve for the
-four longitudinal derivatives: the matrix is invertible at the
+four longitudinal derivatives. The matrix is invertible at the
 center, where $X,Y$ are transverse and $D$ is longitudinal.
 Differentiation then expresses the fixed number of longitudinal
 slots in the original equation by operators of no larger order on
@@ -194,11 +194,12 @@ For $Z_n(P_0)=\langle e^{-i n t} Z(\Phi_t P_0)\rangle$ the scalar
 equation $K Z_n=i n Z_n$ is exact. In every fixed differentiated
 system through order $j$ on the unknown, substitution of $Z_n$
 in the other equations incurs errors at most
-$C_a s^a\|\mathcal Y_j\|_\infty$ on the original circle, for every
+$C_a s^a\|\mathcal Y_j\|_{L^2}$ on the original circle, for every
 fixed $a$. Indeed compare spatial differentiation under the integral
 with the fitted rotation, using (39), its flow consequence and the
 rotational jet bounds in [flat_orbit.md](flat_orbit.md). The equations
 are geometric scalar or frame-component identities and hold for the
-original $Z$ at each orbit point. No powers of $n$ are needed in this
-estimate. Hence (60) and its first two derivatives apply with those
+original $Z$ at each orbit point. Integrating the errors uses just
+the $L^1$ bound by $L^2$ on the period. No powers of $n$ are needed
+in this estimate. Hence (60) and its first two derivatives apply with those
 errors when the original circle is normalized through order $m+3$.

@@ -3,7 +3,7 @@
 **CLAIM, internally checked.** The notation is that of
 [flat_frame.md](flat_frame.md) and [flat_dispersion.md](flat_dispersion.md).
 In this file a harmonic with a sign $+$ or $-$ refers to a transverse
-polynomial. The integer $n$ is instead a Fourier frequency of the
+polynomial. The integer $n$ is a Fourier frequency of the
 $K$ circle. The two distinctions matter.
 
 Consider a sequence with $s\downarrow0$, $d=o(s)$. Assume either

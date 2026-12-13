@@ -164,7 +164,7 @@ $X\Delta u$ by the first scalar equation. The second-order part on
 harmonic $u$ is $2c X^2 u/\rho$. Thus $C:\partial^2 u$ in (52)
 has that value on a harmonic polynomial in the circular model.
 This calculation uses exactly the successive differentiated divergence
-equations: substituting (49) before differentiating gives the same
+equations. Substitution of (49) before differentiation gives the same
 equations modulo their already used differential consequences.
 For (53) the top coefficient on a harmonic $(v,w)$, with other
 components zero, is $2c^2 X^2 v/\rho$. Alternatively differentiate
@@ -205,7 +205,7 @@ $$
 $$
 For $W_j$ this may add a bounded multiple of $\lambda_\pm u_j^\pm$
 to the coefficients of $\xi^j$ in (55). This is a lower-jet term
-by (53) at index $j-1$: its $\zeta_\pm^{j-3}$ coefficients give
+by (53) at index $j-1$, whose $\zeta_\pm^{j-3}$ coefficients give
 $$
              |\lambda|\,|u_j^\pm|\le C |\mathcal Y_{j-1}|.    \tag{57}
 $$
@@ -233,7 +233,7 @@ where $R=Y(D^2 H)+O(|a|+|p_2|)$. In fact $Q_L=2c b\tau$,
 the $M$ term on $w_j$ adds $2c M_{NL}$, and the component
 $d_j$ from $E_j$ is zero. All the other $E_j$ terms contain
 $a$ or $p_2$ besides $G_L$. When $DH=0$ the stronger expression is
-$R=Y(D^2H)+O(s)|k|$: the coefficients multiplying $a$ then use
+$R=Y(D^2H)+O(s)|k|$ holds because the coefficients multiplying $a$ use
 $Q_N$ or transverse entries of $M$, which are $O(s)$, and $p_2=0$.
 For example $Q_N=2(Dc+(TH)b\kappa)=O(s)$ by the background estimates.
 The four polynomials in (58) and the harmonic columns are independent

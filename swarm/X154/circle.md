@@ -31,8 +31,8 @@ partial derivatives.
 If an open interval of zero relative phase speed occurs arbitrarily
 nearby, Q5 §3b and §5c already give a rotational shell and propagation
 along the regular interval where $A\ne0$. The rotation obtained
-agrees with $R$ by its values on the core: an affine Killing field
-vanishing at three noncollinear points is zero. We may therefore
+agrees with $R$ by its values on the core, since an affine Killing
+field vanishing at three noncollinear points is zero. We may therefore
 assume that $d\Psi\ne0$ on a dense set. As in
 [cylindrical.md](cylindrical.md), the smooth function
 $$
@@ -78,7 +78,7 @@ Thus $u_m=0$. Finally divergence gives $\partial_y Z_m=0$.
 Write $Z_m=f(\phi)x^m$. The mean of $f$ is zero. For $m=1$ the
 linearized transverse action is $\dot x=0$, $\dot y=f(\phi)x$,
 $\dot\phi=1$ on the core and it returns identically. For $m\ge2$
-use the degree-$m$ term of the same return: inserting the varying
+use the degree-$m$ term of the same return. Inserting the varying
 position into a homogeneous term of degree $m$ changes only higher
 orders since the entire displacement starts in degree $m$.
 

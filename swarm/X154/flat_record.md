@@ -32,7 +32,7 @@ assumption on the family at the center.
 ## Identities for the scalar current
 
 Use a smooth regular leaf parameter $s$ increasing outward off the
-center. On each leaf $J$ is affine in $x$:
+center. On each leaf $J$ has the affine form
 $$
        J=J_0(s)+J_1(s)x.                                     \tag{43}
 $$
@@ -63,8 +63,8 @@ distances are positive, continuous and strictly increasing, since the
 disk circles enclose the center, are strictly nested and $dx\ne0$.
 On compact subintervals of regular labels they and their inverses are
 Lipschitz. In a smooth local parameterization of the circles, the
-$s$ derivatives of $\pm x$ at their maximizing points are positive:
-the gradient there is an outward nonzero multiple of $ds$. They are
+$s$ derivatives of $\pm x$ at their maximizing points are positive
+since the gradient there is an outward nonzero multiple of $ds$. They are
 uniformly bounded above and below near the compact set of maximizers.
 Taking maxima gives the assertion. Denote the maximum of $|J|$ on
 the leaf by $j(r)$. Then $j(r)=O(r^a)$ for every fixed $a$. Indeed
@@ -149,8 +149,8 @@ almost every point and $f'$ by (46). Sum over components and use
 $db_\pm\le dr$. On the zero set of the phase speed the omitted Hessian
 vanishes except possibly at isolated zeros, since on the punctured
 disk $\Psi$ is a smooth function of the regular label. This proves
-(47a). The negative second derivatives matter: at a sharp support
-point the trace need not control the full Hessian pointwise.
+(47a). The negative second derivatives matter because at a sharp
+support point the trace need not control the full Hessian pointwise.
 
 ## The maximizing sequence
 
@@ -171,7 +171,7 @@ interval by (43), and its derivative integrates to $j(r_*)$ by the
 zero limit at the left. Hence on a set of positive measure its
 derivative exceeds $\sqrt t$ times the integrand. Choose a point
 of such increase where all four signed values of $J$ at the two
-support distances, and both distances, are differentiable. There
+support distances, both distances and $s(r)$ are differentiable. There
 $J_*=j>0$. We can also require $d\Psi\ne0$, since on nonisolated
 zero leaves $m=0$ and hence $J=0$ by (45).
 
@@ -203,7 +203,7 @@ closed subsets cover the interval, so one contains an open interval
 by the Baire theorem. This gives the asserted graph. The bound on
 $|J|$ and the inequalities in (42) with relaxed constants persist by
 choosing the strip sufficiently small. At such critical points the
-tangent plane to the lifted graph does not contain $L$ near the
-axis: $L H=0$, $dH$ is a nonzero multiple of $dx$ there, and $x$
+tangent plane to the lifted graph excludes $L$ near the
+axis because $L H=0$, $dH$ is a nonzero multiple of $dx$ there, and $x$
 on the graph has nonzero derivative in the label. In particular
 $B H=0$ on the graph because $B$ is tangent to every leaf.
