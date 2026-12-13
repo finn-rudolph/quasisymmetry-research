@@ -130,6 +130,8 @@ watch; expect "watcher: a new REQ row wakes" 0 'new cluster request' 'M1/REQB'
 watch; expect "watcher: ... once" 124 '^$'
 echo "11-28 13:05:00 launcher exits after 3 turns" >> "$F/swarm/.state/indep_I2.log"
 watch; expect "watcher: a launcher exiting wakes" 0 'paused or ended' 'independent I2'
+echo "11-28 13:06:00 launcher exits after 1 turns (rc 0)" >> "$F/swarm/.state/claude_M1.log"
+watch; expect "watcher: a Claude launcher exiting wakes" 0 'paused or ended' 'Claude M1'
 watch; expect "watcher: ... once" 124 '^$'
 printf '30000002 M1-reqa RUNNING\n29000001 X1-old RUNNING\n' > "$T/q.txt"; echo "30000001 M1-reqa FAILED 01:00:00" > "$T/sacct.txt"
 watch; expect "watcher: a job leaving the queue wakes" 0 'finished:' '30000001 M1-reqa FAILED' 'still queued: 2 jobs'

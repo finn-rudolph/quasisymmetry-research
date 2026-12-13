@@ -1,22 +1,24 @@
 #!/usr/bin/env bash
 # One fresh referee after a main-checkout research lane finishes.
 #   setsid nohup swarm/ORCH/codex_referee.sh X140 </dev/null >/dev/null 2>&1 &
-# The PID file belongs to codex_lane.sh. Never share a lane's cores with its referee.
+# The PID file belongs to the lane launcher. Never share a lane's cores with its referee.
 set -eu
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
-id=${1:?usage: codex_referee.sh XNNN}
-[[ $id =~ ^X[1-9][0-9]{0,2}$ ]] || exit 2
+id=${1:?usage: codex_referee.sh XNNN or MNNN}
+[[ $id =~ ^[XM][1-9][0-9]{0,2}$ ]] || exit 2
 mem=${CODEX_MEM_GB:-3}
 [[ $mem =~ ^[1-9][0-9]*$ ]] || exit 2
 export SW_MEM_GB=$mem
 s=swarm/.state
 dir=swarm/$id
 base=$s/codex_referee_$id
+lane_log=$s/codex_$id.log
+[[ $id == M* ]] && lane_log=$s/claude_$id.log
 exec 9>"$base.lock"
 flock -n 9 || { echo "Already watching or reviewing $id" >&2; exit 1; }
 log() { printf '%s %s\n' "$(date '+%m-%d %H:%M:%S')" "$*" >> "$base.log"; }
 fail() { log "$*"; exit 1; }
-[[ -s $dir/BRIEF.md && -s $s/$id.pid && -s $s/$id.cores && -s $s/codex_$id.log ]] ||
+[[ -s $dir/BRIEF.md && -s $s/$id.pid && -s $s/$id.cores && -s $lane_log ]] ||
   fail "missing lane brief, PID, cores or log"
 [[ ! -e $dir/REVIEW.md && ! -s $base.jsonl ]] || fail "review or previous referee run exists"
 echo "$$" > "$base.pid"
@@ -31,8 +33,9 @@ while :; do
   pid=$(cat "$s/$id.pid")
   [[ $pid =~ ^[1-9][0-9]*$ ]] || fail "invalid launcher PID"
   if ! kill -0 "$pid" 2>/dev/null && [[ ! -e $s/$id.stop ]] &&
-     [[ $(tail -1 "$s/codex_$id.log") == *"launcher exits after "* ]] &&
+     [[ $(tail -1 "$lane_log") == *"launcher exits after "* ]] &&
      ! grep -m1 '[^[:space:]]' "$s/$id.last.md" 2>/dev/null | grep -qiE '^[^[:alnum:]]*PAUSED'; then
+    if [[ $id == M* && $(tail -1 "$lane_log") != *"(rc 0)" ]]; then fail "Claude exited with an error, check $lane_log"; fi
     [[ -s $dir/result.md ]] || fail "launcher exited without a result, check for an unfinished lane"
     break
   fi

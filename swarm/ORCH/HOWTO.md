@@ -20,15 +20,21 @@ free memory). The orchestrator's own runs: `swarm/sw run ORCH` (cores in `swarm/
 - **Brief writer:** Agent tool, opus, in the background. Prompt: the few lines agreed with the user, then "You are
   the brief writer for lane <ID>. Read `rules/BRIEF_INDEPENDENT.md` (or `rules/BRIEF_REPO.md`). Setup: <for an
   independent lane the results to include; angle; model, cores, memory, time limit>. Cores <a-b>."
-- **Lane in the repository, Claude:** Agent tool, model fable or opus, in the background. Prompt: "You are lane <ID>
-  of the quasisymmetry swarm (`~/Code/mhd`, branch `swarm`). Read `rules/LANE.md`. Cores <a-b>. Time limit <h> h
-  from <start>." For a lane that
-  edits shared code, add `isolation: "worktree"`. Write the agent's ID into `swarm/.state/<ID>.agent`.
-- **New research lane in the main checkout, Astra xhigh:** after assigning cores, checking the brief and
-  committing it with its RUNNING row, run `swarm/ORCH/launch_research.sh <ID>` on the host. Use the R21 row
-  format with setup `repository, Astra xhigh, 8-11, 2 GB, cluster` and time `YYYY-MM-DD HH:MM, 4 h`, substituting
-  the lane's actual values. This starts the lane, saves its PID and queues its fresh referee with the same cores
-  and memory. Check the two logs and the first status line. Never queue a second referee for that launch.
+- **New research lane in the main checkout.** Assign cores, check the brief and commit the brief, brief notes
+  and RUNNING row. Run `swarm/ORCH/launch_research.sh <ID>` on the host. The setup in the R21 row format is
+  `repository, Astra xhigh, 8-11, 2 GB, cluster` for X lanes or `repository, Opus xhigh, 8-11, 2 GB, cluster`
+  for M lanes (also Fable or Sonnet). Use the agreed values and time `YYYY-MM-DD HH:MM, 4 h`. The script
+  saves the lane PID and queues one fresh Astra xhigh referee with the same cores and memory. Check both
+  logs and the first status line. Never queue a second referee for that launch.
+- **Standalone Claude Code lane.** For example, with a brief in `swarm/M178/BRIEF.md`, run
+  `CLAUDE_HOURS=4 CLAUDE_MEM_GB=3 swarm/ORCH/claude_lane.sh M178 4-7 3`. This runs in the foreground.
+  The last argument counts whole agent turns (default 1). The launcher uses the configured Claude login,
+  an explicit model and effort (`CLAUDE_MODEL=opus CLAUDE_EFFORT=xhigh` by default), safe mode and sandboxed
+  Bash. Use `CLAUDE_WORKTREE` for a linked checkout and `CLAUDE_RULES` for its alternative rules file.
+  `CLAUDE_HOURS` also accepts minutes such as `90m`. Without it the brief supplies the deadline. The grace
+  period and final write-up each default to 15 minutes (`CLAUDE_GRACE_MIN`, `CLAUDE_FINAL_MIN`).
+  See `swarm/.state/claude_<ID>.{log,jsonl,err}`, `<ID>.pid`, `<ID>.thread` and `<ID>.last.md` in the
+  launching checkout. Test offline with `bash swarm/ORCH/test_claude_lane.sh`.
 - **Other Codex launches and resumes:** `setsid nohup swarm/ORCH/codex_lane.sh <ID> <a-b> >/dev/null 2>&1 & disown`.
   Time limit: `CODEX_HOURS=<h>` (stop at the limit plus 15 minutes, then a final turn). Logs:
   `swarm/.state/codex_<ID>.{log,jsonl}`, `<ID>.thread`, `<ID>.last.md`.
@@ -51,7 +57,7 @@ free memory). The orchestrator's own runs: `swarm/sw run ORCH` (cores in `swarm/
   -c model=\"gpt-6.3-astra\" --json -o swarm/.state/<ID>.last.md "<prompt>"` as a background task (as in codex_lane.sh).
 - **Referee:** fresh Astra xhigh (user, 12 Dec). Prompt: "You are the referee of lane <ID>. Read `rules/REFEREE.md`. Cores <a-b>.
   Running beside you: <IDs>." Add any decision already taken. A cluster result: the same, naming the request.
-  For a main-checkout research lane launched by `codex_lane.sh` with its PID saved in `swarm/.state/<ID>.pid`,
+  For a main-checkout research lane launched by `codex_lane.sh` or `claude_lane.sh` with its PID saved in `swarm/.state/<ID>.pid`,
   if no review is already queued, queue a single fresh review on the same core block (default 3 GB,
   set `CODEX_MEM_GB` for another share):
   `setsid nohup swarm/ORCH/codex_referee.sh <ID> </dev/null >/dev/null 2>&1 &`.
@@ -91,7 +97,7 @@ subagent: no SendMessage and no completion notice from the Agent tool.
   lane reads it at its next status update.
 - Urgent: interrupt and resume with the message. Codex: kill the `codex exec` process, then
   `codex exec resume <thread> "<message>"` (or `codex queue --thread <thread> --message ...`, delivered at the next
-  resume). Claude in the repository: SendMessage to the ID in `swarm/.state/<ID>.agent`. Independent lanes:
+  resume). For Claude Code use the lane's inbox or resume the stopped session as below. Independent lanes:
   `independent_lane.sh --stop <ID>`, then `--resume <ID> <file> <hours>` (never a raw `claude --resume`, which
   escapes the memory cap and the core pinning).
 - Resuming a paused Codex lane: rename `swarm/<ID>/result.md` to `result_<n>.md` and `REVIEW.md` to `REVIEW_<n>.md`
@@ -99,8 +105,18 @@ subagent: no SendMessage and no completion notice from the Agent tool.
   `pgrep -f "^codex exec resume $(cat swarm/.state/<ID>.thread)"` prints nothing; then
   `CODEX_THREAD=$(cat swarm/.state/<ID>.thread) CODEX_RESUME_MSG=<file> setsid nohup swarm/ORCH/codex_lane.sh <ID>
   <a-b> >/dev/null 2>&1 & disown`.
-- Usage for `LANES.md`: Claude from the agent's completion notice; Codex from the `turn.completed` lines of its
-  JSONL log.
+- **Claude Code pause and resume.** A first line beginning with `PAUSED` exits without requesting a write-up.
+  A `swarm/.state/<ID>.stop` file pauses between turns. After the launcher exits, remove that file if present.
+  Preserve earlier results and reviews as for Codex. Supply the remaining time and the original model, memory,
+  cores, rules and checkout. For example, from the launch checkout with the message in `swarm/.state/M178.msg`,
+  ```bash
+  CLAUDE_THREAD=$(cat swarm/.state/M178.thread) CLAUDE_RESUME_MSG=swarm/.state/M178.msg \
+    CLAUDE_HOURS=90m CLAUDE_MEM_GB=3 setsid nohup swarm/ORCH/claude_lane.sh M178 4-7 3 \
+    </dev/null >>swarm/.state/M178.launcher.log 2>&1 &
+  ```
+  The queued referee keeps waiting across a cluster pause. Check its log if the wait approaches six hours.
+- Usage for `LANES.md` comes from Claude's `result` events (summarized in the launcher log) or Codex's
+  `turn.completed` events in the JSONL log.
 
 ## Watcher
 

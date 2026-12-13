@@ -2,7 +2,7 @@
 # Orchestrator watcher for the WORKSTATION: polls the cluster over ssh (needs the user's live ControlMaster connection,
 # see rules/CLUSTER.md). Run it from the repository root as a background task; restart it after every wake-up.
 # Exit (and print) when one of the orchestrator's cluster jobs leaves the queue, the last one included (ignoring
-# generators/exports that COMPLETED normally), or when a Codex lane's launcher or an independent lane's launcher exits
+# generators/exports that COMPLETED normally), or when a lane or referee launcher exits
 # (a pause or an end), or when a lane registers a cluster request: a new REQ row in the current round's JOBS.md
 # (swarm/sw ask), or when a lane's status line (the first line of its NOTES.md) goes stale or says URGENT: (below).
 # The bulletin is retired (28 Nov); independent lanes have no cluster access.
@@ -18,10 +18,9 @@ q() { local o; o=$(timeout 90 ssh -o BatchMode=yes engaging 'squeue --me -h -o "
 # leaving or a request made between two runs of the watcher is still reported. All its state is in
 # swarm/.state/watch_*.txt; swarm/ORCH/open_round.sh deletes it when a round opens.
 SQ=swarm/.state/watch_queue.txt; SR=swarm/.state/watch_nreq.txt
-# Codex lanes and independent lanes: every pause or end makes the launcher log 'launcher exits'
-# (swarm/.state/codex_<ID>.log, swarm/.state/indep_<ID>.log). Count those lines too.
+# Every pause or end makes the launcher log 'launcher exits'. Count those lines too.
 SL=swarm/.state/watch_nexit.txt
-nex() { cat swarm/.state/codex_*.log swarm/.state/indep_*.log 2>/dev/null | grep -c 'launcher exits'; }
+nex() { cat swarm/.state/{codex,claude,indep}_*.log 2>/dev/null | grep -c 'launcher exits'; }
 nreq() { grep -c -E "$PAT" "$J" 2>/dev/null; }
 # Status lines: the lanes `swarm/sw status` lists (`--tsv`: the round's LANES.md rows not ended, running independent
 # lanes). Wake when a running lane's line has not changed for WATCH_STALE_MIN minutes (default 90), or when a line (any
@@ -82,7 +81,15 @@ while true; do
   n=$(nreq)
   if [ "${n:-0}" -gt "$nr" ]; then echo "$(date +%H:%M) new cluster request in $J:"; grep -E "$PAT" "$J" | tail -n $((n - nr)) | cut -c1-600; echo "$n" > "$SR"; exit 0; fi
   m=$(nex)
-  if [ "$m" -gt "$nexit" ]; then echo "$(date +%H:%M) a Codex lane or an independent lane paused or ended:"; for f in $(find swarm/.state \( -name 'codex_*.log' -o -name 'indep_*.log' \) -mmin -15); do tail -1 "$f" | grep -q 'launcher exits' && echo "$(basename "$f" .log | sed 's/^codex_//; s/^indep_/independent /'): $(tail -2 "$f" | head -1 | cut -c1-160)"; done; echo "$m" > "$SL"; exit 0; fi
+  if [ "$m" -gt "$nexit" ]; then
+    echo "$(date +%H:%M) a lane or referee paused or ended:"
+    while read -r f; do
+      tail -1 "$f" | grep -q 'launcher exits' &&
+        echo "$(basename "$f" .log | sed 's/^codex_//; s/^claude_/Claude /; s/^indep_/independent /'): $(tail -2 "$f" | head -1 | cut -c1-160)"
+    done < <(find swarm/.state -maxdepth 1 \( -name 'codex_*.log' -o -name 'claude_*.log' -o -name 'indep_*.log' \) -mmin -15)
+    echo "$m" > "$SL"
+    exit 0
+  fi
   if ! s=$(lines); then printf '%s\n' "$s"; exit 0; fi
   cur=$(q) || continue
   gone=$(comm -23 <(echo "$prev" | awk 'NF{print $1" "$2}' | sort) <(echo "$cur" | awk 'NF{print $1" "$2}' | sort))

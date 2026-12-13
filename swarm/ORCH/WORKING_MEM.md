@@ -89,9 +89,10 @@ on 8e95003, the R21 close. R21's files are frozen.
 
 - At most four concurrent lanes (user and `rules/ORCH.md`). Cores 0-3, 4-7, 8-11, 12-15
   for lanes, 16-19 for ORCH.
-- Astra orchestrator (the user, 12 Dec). No Claude agents. Use Astra (Codex, `gpt-6.3-astra`) with xhigh by default,
-  including reviewers. X140 used Persistent as a trial. Direct Codex subagents are fine. Research and tooling lanes
-  get a brief writer. Lean briefs do not.
+- Astra orchestrator (the user, 12 Dec). Use Astra (Codex, `gpt-6.3-astra`) with xhigh by default, including
+  reviewers. The user requested a tested `swarm/ORCH/claude_lane.sh` for M lanes. Use Claude when requested.
+  X140 used Persistent as a trial. Direct Codex subagents are fine. Research and tooling lanes get a brief
+  writer. Lean briefs do not.
 - Always queue a fresh Astra xhigh referee at lane completion. Use `swarm/ORCH/launch_research.sh` for new
   main-checkout research lanes. See HOWTO for other launches and resumes.
 - New lanes need the user's go.
@@ -108,4 +109,4 @@ on 8e95003, the R21 close. R21's files are frozen.
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X151, S7 (strategy agents), Q5 (checking agents).
+- Next free IDs: X151 (Astra), M178 (Claude), S7 (strategy agents), Q5 (checking agents).
