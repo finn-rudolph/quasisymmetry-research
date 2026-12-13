@@ -26,7 +26,8 @@ Use its compact complex normalization. The main steps are
    [Theorem H](infinity.md) all finite nonzero places and the
    leading possibilities at infinity. These use
    [Lemma C](finite_poles.md), [Lemma E](pole_edges.md) and
-   [X87's leading pole analysis](../X87/poles.md).
+   the [endpoint estimates](endpoints.md). The latter rederive the
+   required parts of [X87's leading pole analysis](../X87/poles.md).
 2. [X87's bounded-pole theorem](../X87/result.md) excludes the
    case in which tilt, speed and spin are all bounded.
    [Theorem J](spin.md) excludes bounded tilt with divergent spin.

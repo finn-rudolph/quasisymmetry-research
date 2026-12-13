@@ -1,0 +1,62 @@
+ratio 1
+Q bounds [4, 6] terms 6 value Y**6*t**2*(-a + t)**2*(40*a**2 - 23*a*t + 56*a + t**2 - 22*t + 16)/(6*n**2)
+C bounds [6, 8] terms 7 value -Y**8*t**3*(-a + t)**3*(80*a**2 - 77*a*t + 112*a + 2*t**2 - 70*t + 32)/(16*n**3)
+ratio -1
+Q bounds [-8, -6] terms 6 value Y**6*t**2*(-a + t)**2*(40*a**2 - 23*a*t + 56*a + t**2 - 22*t + 16)/(6*n**2)
+C bounds [-10, -8] terms 7 value -Y**8*t**3*(-a + t)**3*(80*a**2 - 77*a*t + 112*a + 2*t**2 - 70*t + 32)/(16*n**3)
+excess spin
+C bounds [3, 5] terms 6 value -Y**2*Z**3*a*(18*a + 13)/2
+zero a+2
+C bounds [-8, -5] terms 18 value 2*I*Y**4*Z*(a + 1)*(3*a + 2)*(3*a**2 - 8*a - 4)
+zero -a
+Q bounds [-4, -2] terms 10 value -4*Y**2*a*(a + 1)*(3*I*B - I2**2 + 2*Y*Z*a + 2*Y*Z)/3
+C bounds [-6, -3] terms 24 value 2*Y**3*a*(a + 1)*(3*B*a - 3*B + I*I2**2*a - I*I2**2 + 19*I*Y*Z*a**2 + 14*I*Y*Z*a + 2*I*Y*Z)
+zero -3a/2
+C bounds [-5, -10] terms 18 value 9*I*Y**4*Z*a**2*(a + 1)*(13*a + 8)/4
+outside [-2,2] 1
+Q bounds [6, 2] terms 14 value Y**2*a*(a*d - 4*a*g - 4*a - 16*g - 4)/3
+C bounds [8, 3] terms 27 value -I*Y**3*(a + 1)*(3*a**2*d - 76*a**2*g - 7*a**2 - 32*a*g + 4*a + 32*g + 8)/4
+M bounds [8, 4] terms 50 value -Y**4*(40*a**4*d - 877*a**4*g - 130*a**4 + 85*a**3*d - 2432*a**3*g - 305*a**3 + 45*a**2*d - 1864*a**2*g - 115*a**2 + 48*a*g + 156*a + 384*g + 96)/3
+signed determinant 9*a**3*(a + 2)*(185*a**3 + 378*a**2 + 216*a + 32)
+outside [-2,2] -1
+Q bounds [-2, -2] terms 14 value Y**2*a*(a*d - 4*a*g - 4*a - 16*g - 4)/3
+C bounds [-4, -3] terms 27 value -I*Y**3*(a + 1)*(3*a**2*d - 76*a**2*g - 7*a**2 - 32*a*g + 4*a + 32*g + 8)/4
+M bounds [-8, -4] terms 50 value -Y**4*(40*a**4*d - 877*a**4*g - 130*a**4 + 85*a**3*d - 2432*a**3*g - 305*a**3 + 45*a**2*d - 1864*a**2*g - 115*a**2 + 48*a*g + 156*a + 384*g + 96)/3
+signed determinant 9*a**3*(a + 2)*(185*a**3 + 378*a**2 + 216*a + 32)
+bounded x,L and order 2
+Q bounds [4] terms 7 value (X**2 + n**2)**2*(X**2 - 22*X*Y + 16*Y**2 + 4*n**2)/(6*n**2)
+C bounds [6] terms 8 value -(X**2 + n**2)**3*(X**2 - 35*X*Y + 16*Y**2 + 6*n**2)/(8*n**3)
+M bounds [6] terms 10 value (X**2 + n**2)**4*(11*X**2 - 393*X*Y + 344*Y**2 + 61*n**2)/(8*n**4)
+bounded x,L and order (1,2)
+Q bounds [2, 4] terms 6 value 2*Z**2*(8*Y**2*c**2 - 8*Y**2*c - 10*I*Y*c*n - 2*I*Y*n + 3*n**2)/3
+C bounds [3, 6] terms 7 value Z**3*(16*Y**2*c**2 - 16*Y**2*c - 33*I*Y*c*n - 4*I*Y*n + 10*n**2)/2
+bounded x,L, spin 1
+Q bounds [2] terms 17 value -n*(-2*I*B*n + 8*I*Y*Z**2 + 2*I*Y - 2*Z**2*n + 2*b02*n - 2*b20*n - n)
+C bounds [3] terms 22 value -Z*(-18*I*B*n**2 - 9*Y**2 + 74*I*Y*Z**2*n + 5*I*Y*n - 20*Z**2*n**2 + 18*b02*n**2 - 18*b20*n**2 - 5*n**2)/4
+after Q -Z*n**2*(r + 1)*(-2*Z**2 + 9*r + 4)/4
+bounded x,L, spin c
+Q bounds [2, 2] terms 11 value -n*(-2*I*B*n + 2*I*Y + 2*b02*n - 2*b20*n - n)
+C bounds [2, 3] terms 15 value -Z*(-18*I*B*n**2 + Y**2*c**2 - 2*Y**2*c - 8*Y**2 - I*Y*c*n + 6*I*Y*n + 18*b02*n**2 - 18*b20*n**2 - 5*n**2)/4
+after Q Z*n**2*(c**2*r**2 - 2*c*r**2 - c*r - 8*r**2 - 12*r - 4)/4
+fast b in (0,1)
+Q bounds [2, 4] terms 4 value 2*Y**2*b*(4*Z**2 + 1)/3
+C bounds [3, 5] terms 7 value Y**2*Z*(16*Z**2*b + 7*b + 9)/4
+fast b=1
+Q bounds [4] terms 7 value 2*Y**2*(4*Y**2 + 4*Z**2 + 1)/3
+C bounds [5] terms 16 value 4*Y**2*Z*(Y**2 + Z**2 + 1)
+fast sublinear spin
+C bounds [4, 5] terms 13 value -Y**2*Z*(4*Y**2*c**3 + 24*Y**2*c**2 + 20*Y**2*c - 64*Y**2 + c**2 - c - 16)/4
+fast zero signed root
+C bounds [-6, -3] terms 10 value 4*I*Y**4*Z*b**2*(b + 2)
+fast signed 1
+Q bounds [4, 2] terms 6 value 2*Y**2*b*(8*Y*Z + 1)/3
+C bounds [5, 3] terms 13 value I*Y**3*(8*Y*Z*b**3 + 32*Y*Z*b**2 - 24*Y*Z*b - 32*Y*Z + b**2 - 5*b - 4)/2
+fast signed -2
+Q bounds [-2, -2] terms 6 value 2*Y**2*b*(8*Y*Z + 1)/3
+C bounds [-4, -3] terms 13 value I*Y**3*(8*Y*Z*b**3 + 32*Y*Z*b**2 - 24*Y*Z*b - 32*Y*Z + b**2 - 5*b - 4)/2
+weak zero
+Q bounds [-8] terms 16 value n**4*(X**2 + 1)*(X**2 + 4*X*Y + 4*Y**2 + 1)*(X**2 + 24*X*Y + 64*Y**2 + 1)/6
+C bounds [-10] terms 45 value -n**5*(X**2 + 1)*(X**2 + 4*X*Y + 4*Y**2 + 1)*(6*X**4 + 264*X**3*Y + 888*X**2*Y**2 + 17*X**2 + 768*X*Y**3 + 384*X*Y - 1672*Y**2 + 11)/48
+M bounds [-14] terms 103 value n**6*(X**2 + 1)*(X**2 + 4*X*Y + 4*Y**2 + 1)*(33*X**6 + 1560*X**5*Y + 9420*X**4*Y**2 + 139*X**4 + 20016*X**3*Y**3 + 4272*X**3*Y + 14304*X**2*Y**4 + 13336*X**2*Y**2 + 142*X**2 + 20208*X*Y**3 + 1824*X*Y + 13152*Y**4 - 3060*Y**2 + 36)/24
+weak cofactor gcd (X**2 + 1)**3
+ENDPOINT_BOUNDS_PASS

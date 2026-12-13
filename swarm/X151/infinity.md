@@ -116,7 +116,8 @@ linear-tilt assertions.
 
 ## Bounded tilt and divergent spin
 
-By [X87](../X87/poles.md) we only need bounded $L$, $x\to Jn$,
+By the [endpoint bounds](endpoints.md), also obtained by
+[X87](../X87/poles.md), we only need bounded $L$, $x\to Jn$,
 $L\to Jnr$, $T\sim t k^c$, $0<c\le1$. Here $D$ preserves
 the valuation and all positive $p$ jets have zero limit.
 Use weights $k=1$, $x,P_j=0$, $T_j=c$.
@@ -128,11 +129,11 @@ and inspection of the midpoint. Hence
 $$
  [N]_4+(2Jn/5)[M]_2=-4Jn^3(r+1)^2(2r+1)/15.
 $$
-At $r=-1,-1/2$ X87's
+At $r=-1,-1/2$ the endpoint equation
 $c^2 r^2-2cr^2-cr-8r^2-12r-4=0$ reduces to
 $c(c-1)=0$ or $c^2/4=0$, impossible in the open interval.
 
-For $c=1$ X87 gives $r=-1$ or $2t^2=9r+4$. In the second case
+For $c=1$ the endpoint equation gives $r=-1$ or $2t^2=9r+4$. In the second case
 the same combination gives
 $$
  2Jn^3(r+1)^2(3r+2)(16r+7)/5.

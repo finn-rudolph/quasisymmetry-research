@@ -1,4 +1,4 @@
-STATUS 02:50 | now: combined smooth theorem written | since last: direct P6 exclusion of both P5 families by two resultants, free gauge, M23 jet cross-check | next: source replay and referee guide
+STATUS 03:10 | now: smooth theorem plus arbitrary quartic beta | since last: independent endpoint derivation, 29 replays, quartic certificate | next: audit proof dependencies and finish result
 # X151 research log
 
 Start 2026-12-12 22:52 EST. Use the earlier brief deadline, 03:51 EST on the 13th.
@@ -474,3 +474,38 @@ distinct local elimination by M179 for this real-axis problem.
   diagnostics in lin_mix and cone_lead and regenerated both runs.
   Next run [replay.py](replay.py) on all 27 including the two new
   tests. No runs or cluster requests open at this status.
+
+## 03:10 — Endpoint derivation, periods and late homogeneous modes
+
+Inbox checked. ORCH, the only use of X153 is on particular rows.
+The real analytic fixed-profile result is now ACCEPTED, see
+[review](../X153/REVIEW.md). My combined [smooth theorem](closed.md)
+and [Theorem P](level5.md) remain CLAIM pending independent review.
+
+* [Initial estimates](endpoints.md) now derive both zero and pole
+  growth directly from the three free equations Q,C,M. This removes
+  the dependency on X87's initial tables, including fine print about
+  their review status. See [dominance](dominance.txt) for the
+  exact polyhedral comparisons and [coefficient checks](endpoint_cert.txt).
+  Replaying all 29 checks so far from source with scratch reads
+  disabled gave byte-for-byte agreement, recorded in [replay.txt](replay.txt).
+* [Period and symmetry](periodic.md) records the half-integer
+  frequency condition, mean tilt and H6 weight on the whole
+  classified moving set at P5. Two normal-line half turns suffice
+  to encode the full closing condition with any number of periods.
+* [Proposition R](quartic.md) allows every transported fourth-degree
+  homogeneous beta coefficient for arbitrary shear, provided the
+  first three degrees are particular. On the full-speed ellipse
+  the left combination still cancels both phases of mode 2.
+  On half speed C52[4,0] and three P5 coefficients already imply
+  36 A² + 25 = 0. First search had a nontrivial common gcd because
+  it asked for a complex unit. This positive quadratic suffices.
+  Ordered the higher degree polynomial first to fix a Sylvester
+  sign in the initial determinant comparison. Both grids and the
+  Bézout identity now pass exactly [here](quartic_half.txt).
+  [Forced test](quartic_cert.txt) checks all 300 particular
+  coefficients on switching the modes off plus all four shifts.
+  The first-harmonic problem in the other lane is separate.
+
+No open runs or cluster requests. Next replay all 31 and audit
+dependencies for a concise referee guide and final result.

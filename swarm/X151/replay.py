@@ -9,10 +9,10 @@ import os
 import subprocess
 import sys
 HERE=Path(__file__).resolve().parent
-CHECKS="""chart_check row_lifts finite zero_norm slow_cert zero_b0
+CHECKS="""chart_check row_lifts dominance endpoint_cert finite zero_norm slow_cert zero_b0
 cancel_cert edges_cert pole7 cone_identity tconst_faces cone_cert
 affine_cert spin_cert spin_finish mixed_cert tilt_cert norm_cert crit_cert
-angular_cert alt_cert bounded_ind fifth_cert ellipse_cert
+angular_cert alt_cert bounded_ind fifth_cert ellipse_cert quartic_half quartic_cert
 algebraicity check_rows cone_alg""".split()
 def one(name):
     if name not in CHECKS or not __debug__:

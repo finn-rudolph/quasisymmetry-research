@@ -15,6 +15,10 @@ parameter. There is no restriction on $p_\psi(0)$. This conclusion
 concerns the stated finite test. Application to an equilibrium
 requires the hypotheses that give these equations.
 
+[Proposition R](quartic.md) extends the conclusion to arbitrary
+homogeneous contributions to the fourth-degree coefficient of
+$\beta$, assuming its first three degrees are particular.
+
 ## Proof
 
 Write $D=d/ds$, $n=\nu$, $K=k^2$ and
@@ -51,7 +55,9 @@ two cases.
   $\beta_*$ is distinct from the physical $\beta$ in the branch
   hypothesis.
 
-  Apply [X153's algebraicity theorem](../X153/theorem.md).
+  Apply [X153's algebraicity theorem](../X153/theorem.md),
+  [ACCEPTED in its review](../X153/REVIEW.md) for precisely this
+  real analytic setting with fixed profiles.
   All these coordinates are algebraic over $\mathbb C(k)$.
   Equivalently, use its Propositions P and S to obtain algebraicity
   of $G$, then [Theorem M](norm_algebraicity.md). In either case
@@ -100,7 +106,9 @@ and the common profiles. The poles themselves need not be real.
 | $x,L$ linear in $k$, $T$ bounded or linear | [Theorems K](mixed.md) and [L](algebraic_rigidity.md) |
 
 For why this list suffices see [Theorem H](infinity.md) and its
-references. The mixture tests matter because regularity of a
+references. The [endpoint estimates](endpoints.md) derive the
+initial bounds at both ends directly from $Q,C,M$.
+The mixture tests matter because regularity of a
 meromorphic function at just one pole does not imply constancy.
 
 [Theorem P](level5.md) and [Proposition Q](ellipses.md) give a

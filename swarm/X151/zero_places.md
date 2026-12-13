@@ -26,7 +26,8 @@ $$
  Ds=s^2+n^2+2Jnh q,\qquad G=Rq .
 $$
 Here $s$ denotes a shifted tilt, leaving $D$ for arclength differentiation.
-By X87, $x,L,T$ are $O(h)$. Riccati and the two factors there give, after
+By the [endpoint estimates](endpoints.md), also obtained by X87,
+$x,L,T$ are $O(h)$. Riccati and the two factors there give, after
 choosing a sign, exactly the possibilities
 $$
  \lim \frac p{Jnh}=b,\qquad
@@ -201,7 +202,7 @@ test still applies if $0<v<2$. Thus $G=O(k^2)$ as asserted.
 ## Consequence for the compact curve
 
 Combine this theorem with [Lemma C](finite_poles.md) and
-[X87's infinity table](../X87/poles.md). The only possible poles
+the [infinity estimates](endpoints.md). The only possible poles
 of $G$ are over $k=\infty$, with order at most twice the pole order of
 $k$ there. In particular, if $k^2 T$ vanishes at all curvature zeros,
 then $G/k^2$ is constant. On a real moving germ it equals $g\ge0$.

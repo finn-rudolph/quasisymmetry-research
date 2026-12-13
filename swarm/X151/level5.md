@@ -258,5 +258,7 @@ SW_MEM_GB=2 swarm/sw run X151 swarm/X151/bounded_ind.py
 [resultants](slow_res.py). The driver regenerates the six polynomials
 from the X87 exporter and makes no use of scratch files.
 These are exact checks of the new identities. The algebraicity step
-for general real data is a separate dependence on X153's argument.
-Neither that step nor the new classification is referee-graded here.
+for general real data uses X153's argument, now
+[ACCEPTED for analytic moving germs](../X153/REVIEW.md).
+The passage from smooth data and the classification here await
+independent review.

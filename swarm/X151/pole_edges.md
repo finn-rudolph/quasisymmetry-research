@@ -148,7 +148,8 @@ at $a=0$ and on the recession ray by [cancel_cert.py](cancel_cert.py).
 
 ## Unbounded tilt at infinity
 
-Use [X87's bounds](../X87/poles.md). For $0<a\le1$ take $D^jp$
+Use the [endpoint bounds](endpoints.md), also obtained by
+[X87](../X87/poles.md). For $0<a\le1$ take $D^jp$
 of weight $(1+j)a$, $D^j T$ of weight $c+ja$ with $0\le c\le1$,
 and $x$ of weight $a$. If $T$ is bounded use $c=0$ with possibly
 zero amplitude. The normalized arclength jets tend to
@@ -161,7 +162,8 @@ After using $Q$, for $0<a<1$, $0<c<1$, the $C$ value is
 $Y^2t(6a^2+14a+8-c^2+2c)/4\ne0$. The other $C$ edges give part 3.
 
 For $1<a\le2$, take $R=p+JT\sim2(a+1)Y k^a$ and
-$q=p-JT\sim g k^{2-a}/(2(a+1)Y)$ by X87. Take derivative weights
+$q=p-JT=(g/(2(a+1)Y)+o(1)) k^{2-a}$ by those bounds.
+Take derivative weights
 $a+ja,2-a+ja$ and the same product rule for the jet multipliers.
 The $Q,C,M$ bounds are $2+2a,2+3a,2+3a$. The same expression
 for $Q$ holds, and the same for $M$ when $a<2$. Hence in the open
