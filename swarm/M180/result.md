@@ -19,6 +19,7 @@ $\operatorname{curl}B=\lambda_0B$ and analytic equilibria with pressure. A count
 | 1 | **Theorem A** as above. Uses [5a3f3149], [b018fce0], [9bf982ee] as black boxes. | CLAIM (written proof, internally checked) | [proof.md §§0–6](proof.md) |
 | 2 | **Theorem A′ (accumulation).** Real-analytic filled equilibrium, not all lines closed: infinitely many angular quasisymmetric tori in a compact sub-solid, with any helicities, force the rotation. So a non-axisymmetric one has finitely many such tori in each $\bar V_{s'}$. | CLAIM | [proof.md §9](proof.md#9-corollary-accumulating-quasisymmetric-tori-towards-2b) |
 | 2b | **Theorem A‴ (no interior foliation).** With a nonconstant pressure the nested-torus hypothesis inside the shell can be dropped: real-analytic nonvanishing $B$ on the compact solid bounded by a shell torus, tangent to it, with an angular collar, is rotational. The elliptic line is a closed field line on which $p$ has a strict extremum, found among the regular pressure tori. | CLAIM, in outline (one pass) | [proof.md §11](proof.md#11-with-a-pressure-gradient-no-interior-foliation-is-needed) |
+| 2b′ | Same without interior tori at constant pressure, when all field lines in the enclosed solid are closed (Seifert fibration by Epstein's theorem, then §5.3). | CLAIM, in outline | [proof.md §11, end](proof.md#11-with-a-pressure-gradient-no-interior-foliation-is-needed) |
 | 2c | **Smooth outer part.** Analyticity is needed only on $V_{s_c}$ for some $s_c>s_1$ (the core and a thin inner part of the shell); the rest of the shell follows by [22ddbfcd]. | CLAIM | [proof.md §10](proof.md#10-remarks) |
 | 3 | **No transverse irrational torus** (smooth). In a smooth filled equilibrium with rank of $\{dF_k\}$ at most two on a core solid $V_{s_0}$, every irrational torus of rank two in it is tangent to the kernel line $N$. | CLAIM | [proof.md, Lemma 2.4](proof.md#2-waveforms-on-a-smooth-equilibrium) |
 | 4 | **Smooth core criterion** (Proposition 2.5). Smooth filled tube, all triple products $\det(\nabla F_i,\nabla F_j,\nabla F_k)=0$, irrational tori dense, no torus in $Z_1\cup Z_\parallel$: the tube is rotationally symmetric. No pressure gradient needed. | CLAIM | [proof.md §2](proof.md#2-waveforms-on-a-smooth-equilibrium) |
@@ -79,12 +80,19 @@ through $x$ in Boozer time; $\mathcal D=\operatorname{span}\{d\tilde F_k\}$, $N=
   constant pressure, closed lines, non-resonant tori accumulating only at the axis or at a torus inside $Z$. There
   the notion of quasisymmetry on a single closed-line torus depends on $|\nabla s|$ along it, and the first integral
   of §5.3 cannot replace the given label.
-- **No interior foliation at constant pressure.** Theorem A‴ has no analogue yet: without given tori a force-free
-  field may be chaotic.
+- **No interior foliation at constant pressure.** Covered only when every field line in the enclosed solid is closed
+  (outline at the end of [proof.md §11](proof.md#11-with-a-pressure-gradient-no-interior-foliation-is-needed), via
+  Epstein's theorem). Open: constant pressure with a non-closed line and no given interior tori. There the collar
+  still gives an analytic integrable plane field $\operatorname{span}(B,N)$ off an analytic set; whether its toral
+  leaves continue to an elliptic closed line is a question about singular analytic foliations.
 - **Standalone shells** (no filling) are not touched by the method: it needs an elliptic closed line.
 - **Problem X itself** (exact, in $\mathbb R^3$) is open. Results 9 and 10 are first order and in the periodic
-  cylinder. No order beyond the first was computed, the toroidal analogue was not tested, and the exact helically
-  symmetric continuation of result 10 is only argued heuristically.
+  cylinder. No order beyond the first was computed, and the exact helically symmetric continuation of result 10 is
+  only argued heuristically. The toroidal analogue was not computed; a count of conditions (heuristic,
+  [smooth.md §4.1](smooth.md#41-first-order-in-the-periodic-cylinder-where-a-flat-one-sided-variation-can-start))
+  says it is overdetermined: the non-resonant poloidal sidebands are slaved by zero Cauchy data on the surface and
+  each must still be regular inside. So the brief's heuristic "flat one-sided solutions at a shearless rational
+  surface" holds in the cylinder but should not be carried over to a torus as a one-parameter mechanism.
 - The first symbolic version of the check script did not finish in ten minutes and was replaced by exact jet
   arithmetic at sample points. The check is exact at those points only, not a symbolic identity.
 - **Verdict rules that failed** (all kept in `checks/`). `flat_mode.py`: the first rule (deviation from the
@@ -113,13 +121,15 @@ None. No cluster request was made.
    within its hypotheses around $\Gamma'$ (closed-line tori, constant pressure). If accepted: `OPEN_QUESTIONS.md` 2.a
    becomes "No for real-analytic fillings, any pressure and current. Open for smooth non-analytic fields", and 2.b
    gets "at most finitely many tori for a real-analytic filling with a non-closed line".
-2. **Problem X, flat gluing at a degenerate resonance** (4 h, cluster not needed). Results 9 and 10 locate the
-   first-order mechanism: an isolated shearless resonance with the stable sign of the pressure gradient, or, force-free,
-   a resonance where the twist is stationary to second order. Next: (a) second and third order of the helical continuation of result 10 in the cylinder (forced
-   Newcomb equations, flat at $r_s$, regular at the axis), to see whether an exact helically symmetric equilibrium
-   glued flatly to a cylindrical one exists; (b) the toroidal first-order problem at a shearless $q=m/n$ surface
-   with sideband coupling. A positive (b) is the first candidate mechanism for a smooth positive answer to 2.a and
-   2.b. Proposition X1 suggests the complementary theorem: no flat symmetry breaking across a sheared surface.
+2. **Problem X, toroidal first order** (4 h, cluster not needed). Results 9 and 10 give the first-order mechanism in
+   the cylinder: a degenerate resonance (shearless with the stable sign of $p'$, or, force-free, twist stationary to
+   second order). In a torus the count of conditions is overdetermined (one per coupled poloidal harmonic). Test this
+   at leading order in the inverse aspect ratio: resonant harmonic $m_0$ with its flat branch, sidebands $m_0\pm1$
+   with zero Cauchy data on the surface; can the two axis conditions be met by shaping (shift, elongation) and
+   profiles? A "no" for circular large-aspect-ratio bases, with the count made rigorous, would be a first-order
+   theorem for the extension step in $\mathbb R^3$. Separately (lower priority): orders two and three of the helical
+   continuation in the cylinder, and the complementary theorem suggested by Proposition X1, no flat symmetry
+   breaking across a sheared surface.
 3. **2.b for analytic fields with two tori** (4 h). One quasisymmetric torus gives $r\le2$ and a Boozer generator on
    that torus only. Ask whether two tori, with the analytic structure between them, force $r\le2$ on $U$; Theorem A′
    then finishes when a line is not closed.

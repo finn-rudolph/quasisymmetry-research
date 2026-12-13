@@ -228,12 +228,27 @@ What this does and does not show:
   expansion of $P$. This is heuristic; no order beyond the first was computed. In helical Grad–Shafranov terms the
   profile $p(\psi)$ is not Lipschitz at $\psi(r_s)$ (the helical flux has an inflection there), which is why
   Aronszajn-type unique continuation does not apply.
-- In a torus the analogous first variation, toroidal number $n\ne0$ at a shearless surface $q=m/n$ with the
-  Mercier-stable sign, would leave no symmetry. Higher orders then bring resonances of the harmonics $jn$ at sheared
-  rational surfaces inside, each a solvability condition. Not tested.
+- **In a torus the same count is overdetermined (heuristic).** Take an axisymmetric base and toroidal number
+  $n\ne0$ at a shearless surface $q=m_0/n$ with the Mercier-stable sign. The poloidal harmonics are coupled. Near the
+  surface only the resonant harmonic $m_0$ has a flat branch; every other harmonic is non-resonant there, obeys a
+  regular equation with a flat source, and must have zero Cauchy data on the surface because the variation
+  vanishes outside. So the variations that are flat at the surface form one line, with all sidebands slaved to the
+  resonant amplitude. Regularity in the interior is then one condition for each coupled harmonic: $M$ conditions
+  for $M$ harmonics, against one in the cylinder, where the harmonics decouple and $M=1$. Equivalently: a solution
+  of the fixed-$n$ linearized equation, elliptic inside, that is flat on the boundary surface is an overdetermined
+  problem of Schiffer type, solvable in the cylinder by symmetry. With $M=\infty$ a flat one-sided first
+  variation does not exist for a generic axisymmetric base, even at a shearless surface. It may exist for
+  specially shaped bases: in an expansion in the inverse aspect ratio the sidebands $m_0\pm j$ appear at order
+  $j$, as do the shape harmonics $j$ of the surface. Not computed.
+- The same count shows why the helical continuation in the cylinder is not overdetermined: all harmonics
+  $j(m,k)$ are resonant on the same surface and each has its own flat branch.
+- Higher orders in a torus bring, in addition, resonances of the harmonics $jn$ at sheared rational surfaces inside,
+  each a solvability condition. Not tested.
 - It does not contradict Theorem A: the variation is flat, hence not analytic, although the base is.
-- For a proof of the extension step this means: no local argument at the gluing surface can work without a
-  hypothesis there (shear, or irrational transform, or the sign of the pressure gradient), at least at first order.
+- For a proof of the extension step this means: a local argument at the gluing surface needs a hypothesis there
+  (shear, or the sign of the pressure gradient), because flat local solutions exist at degenerate resonances. Without
+  such a hypothesis the obstruction in $\mathbb R^3$, if there is one, is global: it sits in the interior
+  regularity of the slaved sidebands.
 
 I did not find a proof or a construction for Problem X itself.
 

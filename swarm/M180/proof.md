@@ -507,5 +507,20 @@ constant, against $dT=-\mathcal T\,dp$ on regular levels (§4.3). Otherwise irra
 $\tau_v$ is angular quasisymmetric by the argument of §4.3, case (I), and $F$ would be constant on $\Gamma'$ by
 [5a3f3149], against $F=\phi(\theta)$. $\square$
 
-At constant pressure I have no analogue: without given tori the field may be chaotic, and the first integral of
-§5.3 needs closed lines.
+**Constant pressure, all lines closed, no interior foliation (CLAIM, in outline).** Let $B$ be real-analytic with
+$J=\lambda B$ on a neighbourhood of the compact solid torus $\bar V$ bounded by a shell torus $S_b$ of an angular
+collar with $w\ne0$, and suppose every field line in $\bar V$ is closed. Then one rotation preserves $B$. Nothing is
+assumed about invariant tori inside the collar. Proof: by Epstein's theorem on periodic flows of compact
+three-manifolds the periods are bounded and the orbits are the fibres of a Seifert fibration of $\bar V$, whose
+orbit space $Q$ is a disk with at most one cone point. The $\tilde B$-period $\oint\alpha$ is locally constant on
+regular fibres by Stokes, as in §5.3, so $\tilde B$ generates an analytic circle action. Lemma 3.1 holds. §4 uses
+no interior tori at constant pressure: Lemma 4.1 needs a connected invariant set with complete lines, and §4.2 the
+solid $\bar V$ and the single torus $S_b$. The first integral $m$, the descent in $Q$ from $C_0=S_b/S^1$, Lemma 3.3
+with the tori $S'_t$, Lemma 3.4 and [9bf982ee] around $\Gamma'$ are as in §5.3.
+
+**Still open without interior tori:** constant pressure with a field line that is not closed. The plane field
+spanned by $B$ and $N$ is integrable on $U\setminus Z$ (the identity $\beta_{ij}\wedge d\beta_{ij}=0$ continues from the
+collar), and $\eta=\beta_{ij}/a_{ij}$ is a closed form defining it, so $B$ has local analytic first integrals off an
+analytic set. Whether the toral leaves of the collar continue to an elliptic closed line (through the singular
+leaves in $Z$, for example separatrices of hyperbolic closed lines) is a question about singular analytic
+foliations that I did not settle.

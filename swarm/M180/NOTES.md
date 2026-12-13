@@ -1,4 +1,4 @@
-STATUS 12:27 | now: final consistency pass, then wrap up | since last: force-free flat mode found (P* = -14.828, k = -1/2, triple zero); matching test flat_match.py passes in both cases; two earlier verdict rules failed and are recorded | next: sync, final message
+STATUS 12:34 | now: last consistency read of result.md and smooth.md | since last: closed-line no-foliation remark (proof.md 11); toroidal count: first-order flat gluing is overdetermined in a torus (heuristic), brief's heuristic corrected | next: sync, final message
 
 # M180 notes
 
@@ -76,6 +76,9 @@ Notation: F=|B|^2, Bt=B/F (Boozer-time field), Ft_0=F, Ft_{k+1}=Bt(Ft_k), D=span
 - The cylinder results are first order (X1, example) or need a second symmetry (X2). They say nothing exact about R^3.
   The flat first variation keeps a helical symmetry; do not call it a counterexample.
 - A numerical nonlinear solve cannot distinguish flat from tiny; only asymptotics at the singular point count.
+- Do not carry the cylinder mechanism to a torus as a one-parameter bifurcation. Count (heuristic, 12:33): flat-at-surface
+  solutions form one line (resonant harmonic's flat branch, sidebands slaved by zero Cauchy data); interior regularity is
+  one condition per coupled poloidal harmonic. Cylinder: M = 1. Torus: M = infinity, overdetermined (Schiffer type).
 - Comparing with the first-order Liouville-Green form is a weak test at a triple zero (expansion parameter about
   3.6 sqrt(t)); integrate the recessive branch away from the singular point and match instead.
 - Force-free families with mu between 0 and mu_s (no twist reversal) are Newcomb-stable for m = 1 in the scans: g > 0
