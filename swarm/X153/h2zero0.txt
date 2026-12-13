@@ -1,0 +1,7 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+u GroebnerBasis([b + s - v, -396*H/301 + s**2 - 4/7, s*v, H*s - 129*s/220, 99*H/43 + v**2 - 27/20, H*v + 43*v/99, H**2 - 301*H/1980 - 1849/7260], b, s, v, H, domain='QQ', order='lex')
+v GroebnerBasis([b - 1, s, u**2 - 20/47, H + 43/99], b, s, u, H, domain='QQ', order='lex')
+b GroebnerBasis([1980*H/2021 + s + 20/47, -29700*H/94987 + u**2 - 1240/2209, 1980*H/2021 + v - 27/47, H**2 - 301*H/1980 - 1849/7260], s, u, v, H, domain='QQ', order='lex')
+s GroebnerBasis([b + 1, u**2 - 35/47, v, H - 129/220], b, u, v, H, domain='QQ', order='lex')
+143*H*u**2/4 - 143*H*v**2/4 + 65*b**2/4 - 315*b*s - 749*b*v/4 - 347*s**2 + 1037*s*v/4 + 3*u**2/16 + 162*v**2

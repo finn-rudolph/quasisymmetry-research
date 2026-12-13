@@ -1,4 +1,4 @@
-STATUS 00:50 | now: analyze two boundary families | since last: exact dim ≤2 in remaining X151 tilt chart, horizon.md | next: transverse equations at norm poles
+STATUS 01:08 | now: projective directions at a generic-k norm pole | since last: large tilt fully excluded at all complex profiles, lifts.md | next: stationary and isotropic cases
 # X153 work log
 Started 00:27 EST on Dec 13. Deadline 05:27 EST. Use
 `SW_MEM_GB=2 PYTHONDONTWRITEBYTECODE=1 swarm/sw run X153` from root.
@@ -51,3 +51,33 @@ including stationary projective points, and exclude them via their
 variational constraints. If G is algebraic over k, Q2 solves for angular
 velocity. Try to generalize X151 Theorem G by studying the leading
 coefficients at a pole of p over generic k.
+
+## 01:08 — No lifts at large tilt
+
+Read 00:59 inbox, noted related curvature pole checks, no spatial
+checks needed. [Lemma L](lifts.md), written argument and
+[exact arithmetic](verify_lifts.txt), internally checked, excludes the
+large tilt place of Lemma H uniformly. This settles the open tilt
+case in X151/projective.md. The key last exceptional branch d=-3/4
+was handled by following y=k²/G to the other fixed point y=16 of
+the boundary flow. There the sole invariant boundary curve would
+force a regular function of negative weight, impossible.
+Reproduce via
+`SW_MEM_GB=2 swarm/sw run X153 swarm/X153/verify_lifts.py`.
+Proof dependencies in addition to Lemma H are hnormal.py, h2odd.py,
+h2filter.py, odd_check.py, edge_series.py. All other h2*, edge_all*,
+hnlinear*, quad* and row4* are intermediate explorations. An attempt
+to factor the symbolic mixed correction in Sympy was stopped by me,
+replaced by FLINT in the exploratory odd_check. The correction could
+depend on a profile constant, hence switching to y=16. The first terms
+of C42,C43,Q4 at this lift cancel against the norm relation.
+No runs or cluster jobs pending.
+
+Next, classify the remaining principal directions. Aim to use
+only derivatives of the quartic at principal order, testing a
+homogeneous degree bound in X151's style. For projectively fixed
+points with changing k take the closure to either k=0 or k=infinity,
+use the new singular-point method. If necessary vertical exceptional
+directions in X151/projective.md will need separate tests with
+isotropic T/p. If G is algebraic try to simplify Q2 and prove that
+p,T are algebraic as well.
