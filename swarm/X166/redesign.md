@@ -41,3 +41,31 @@ SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/redesign_eval.py re
 SW_THREADS=1 swarm/sw run X166 -u swarm/X166/redesign_audit.py
 ~~~
 
+
+## Results
+
+**Numerical CLAIM, float64.** [Initial steps](redesign_steps.json), [training log](redesign_steps.txt), [evaluations](redesign_eval.json), [log](redesign_eval.txt), [first audit](redesign_summary.txt). [Refined steps](redesign_steps_fine.json), [training log and cache hashes](redesign_steps_fine.txt), [evaluations](redesign_eval_fine.json), [log](redesign_eval_fine.txt), [combined audit](redesign_check_summary.txt). No proposal failed the original $\pi/8$ guard. The same criteria won on the two resolutions for each of the two fields, two budgets and five audited validation objectives.
+
+All scores below are RMS over the **four reserved radii**, divided by the corresponding RMS in the original field. Use the three different pitch intervals specified above. The wings are the union of the two outer intervals. The extended score includes them and the middle. None of the pitch columns divides by the corresponding probability.
+
+| Field | Budget | Step objective | Middle | Wings | Extended | $E$ |
+|---|---:|---|---:|---:|---:|---:|
+| QA0 | 0.5 | $E$ | .56948 | .48462 | .55027 | .50793 |
+| | | Response | .56382 | .49273 | .54757 | .51431 |
+| | | Joint | .56530 | .48712 | .54753 | .50942 |
+| QA0 | 2 | $E$ | .27113 | .14851 | .24726 | .18653 |
+| | | Response | .23279 | .19898 | .22513 | .23473 |
+| | | Joint | .24273 | .15619 | .22498 | .19671 |
+| QH0 | 0.5 | $E$ | .45594 | .50790 | .47208 | .42411 |
+| | | Response | .45439 | .51328 | .47277 | .42706 |
+| | | Joint | .45488 | .51028 | .47213 | .42454 |
+| QH0 | 2 | $E$ | .10286 | .04714 | .08989 | .06962 |
+| | | Response | .06444 | .07841 | .06892 | .09590 |
+| | | Joint | .07281 | .05873 | .06890 | .07716 |
+
+The [audit](redesign_check_summary.txt) includes the other three steps. The response had the best true **middle-band drift** in every group of six. At the smaller budget the gain over the two-term proposal was only 1.00% and 0.34% for QA0 and QH0. At the larger budget it was **14.14% and 37.35%**. In those same comparisons with the two-term proposal, $E$ was 25.84% and 37.75% higher, and drift on the wings was 33.99% and 66.34% higher. The upper wing alone on QH0 had 4.22 times the two-term proposal's drift. Both still improved substantially over the original field. On the **extended** band, the joint proposal was best on both QA0 budgets and the larger QH0 budget, while the diagonal approximation won on the smaller QH0 budget. The largest difference between joint and full response on the extended band was under 0.14% of the joint value. This is a close tradeoff even though the wing differences are large. No general advantage for a particular weighting follows.
+
+**Resolution and constraints.** On the refined grid the maximum relative discrepancies for the two independent ways of getting the action derivative were below $6.0\,10^{-10}$, and for the integrated probabilities below $4.0\,10^{-5}$. Across both fields the refined three- or four-radius RMS of the recomputed linear response was within 0.476% of direct drift for the same band. Across grids, source increments differed by at most $1.3\,10^{-6}$ relatively in vector norm, held middle and extended drift by less than $2.0\,10^{-7}$ relatively. The largest normal-equation residual was below $1.2\,10^{-14}$, with Hessian condition up to $1.04\,10^7$. Dense resampling changed the field-change norm by less than $10^{-8}$ relatively. Refined section area defects were below $1.2\,10^{-9}$, midpoint parity below $2.6\,10^{-12}$. All figures describe these discretizations.
+
+The three linearized constraint changes were below $10^{-16}$ in absolute value, but after actual field recomputation the maximum absolute differences in axis radius, axis transform and edge transform were about $(1.83\,10^{-8},3.66\,10^{-7},3.46\,10^{-7})$ in QA0 and $(7.82\,10^{-7},8.55\,10^{-5},8.56\,10^{-5})$ in QH0. The QH transform deviations are comparable in absolute size to the initial axis-to-edge transform difference. See the separate [restoration and precession test](second.md). This single linearized step did not enforce nonlinear equality.
+

@@ -57,3 +57,33 @@ The overbar is an angular mean. Factor one positive semidefinite matrix per $k$ 
 
 On these 204 tori, after refinement the largest relative discrepancy of the full response from direct drift was $8.67\,10^{-5}$. The most it cost in RMS $E$ was 3.02%. This is an unusually favorable regime and the same input spectra and pitch rules enter both evaluations. Freezing the kernel at one endpoint worked with measured spectra throughout. Estimating all the intermediate spectra from just two endpoints cost up to **54.45%** in drift. The shortcut is unreliable.
 
+
+## A second use for the proof, before fitting a surface
+
+**Screening proposal.** A symmetry would move a whole field-line trace into one with identical strength. In vacuum let $G>0$ be the circulation per $2\pi$ and $F_\ell$ the flow of $Y=G\mathbf B/b^2$. Set $v=1/b$. At each launch $x$ solve
+$$
+ L(x)^2=\min_{\mathbf B(x)\cdot a=G}
+  \int |d(v\circ F_\ell)_x\, a|^2\,d\mu(\ell)
+$$
+for a probability distribution of shifts. Trace $Y$ and two first variations from directions perpendicular to the field. Least squares in their two coefficients uses only the field and first derivatives. Use several shifts or one or two turns. No transform or candidate surface enters this local number. On a true torus $E_{1,N}\ge\|L\|_2/\|v\|_2$, since the actual helical direction transports with the trace. On a filled core $V$, any **known** subset $U$ gives $\int_V E_{1,N}^2\,dV\ge\int_U b^2 L^2\,dV$. [Derivation](tracing.md#1-field-line-data-without-a-fitted-surface) and [one-section implementation](prescreen.md#a-one-section-bound). This can in principle reject bad candidates given reliable inclusion and error estimates. A small lower bound cannot accept a candidate or establish a surface.
+
+* On [24 fitted tori](lsfit.md) dense two-turn sampling retained 99.24–100% of the RMS for the intended target. The five-time version could retain only $2.48\,10^{-7}$ **of** the RMS after deliberately switching the target. This is a relaxation over all directions. It needs a separate helicity check.
+* [Without fitting candidate tori](prescreen.md#trial-protocol), launches on scaled linear-axis ellipses recovered all four best flux-RMS choices on A–D. Peak error cost at most 0.256%. Some estimated scores ran 16% high. Guessed launch curves give a heuristic. [Short-window harmonic fits](waveform.md) offer a comparator.
+* [An added constraint](target.md) recovers target sensitivity using the weighted transform $2\int_0^{\psi_c}\psi\iota\,d\psi/\psi_c^2$. A pair-winding estimator was too noisy. [Return-map action on a known section](action.md) worked better. On eight refined cases the corrected score retained about 99–100% for the intended target and 97–100% for the deliberately wrong one. Coarse quadrature overstated a matched score by 14.7%. **I would benchmark this as a screen, with direct checks on finalists.** Its cost advantage over a good torus solver remains unmeasured.
+
+### A quantitative mathematical target
+
+The strongest new mathematical claim here is a [uniform vacuum estimate](tracing.md#7-stronger-sampling-conclusions) for varying designs. Fix units, positive lower and upper bounds for axis length and strength, and an embedded normal tube of fixed radius carrying the bounded vacuum field. Keep the trace of the linear transverse magnetic return in a compact subset of $(-2,2)\setminus\{-1\}$. On **three** regular tori sufficiently close to the axis, at three distinct fixed positive fractions of flux radius squared $2\psi_i=a^2 t_i$, one has
+$$
+ \max_i E_{1,N_i}(\psi_i)\ge c a^4,\qquad c>0,
+$$
+for sufficiently small $a$, even allowing a different integer $N_i$ on each torus. Each needs straight angles in vacuum longitude and a simple enclosing section curve. There need be no foliation between them. The axis and two positive radii also work. [One field period](period.md) can suffice for the return test. [Strength errors](strength.md) need their own proof, with angular shape control for the three-surface RMS. [Ten section moments](area.md) remove the order-three resonance exclusion in a volume version.
+
+The mechanism is local. Fitting much too well would recover a vector commuting with the vacuum flow through degree four. It generates a periodic disk to the required order, contradicting the particular vacuum P5 equations. Three limiting ellipses detect every polynomial of degree at most four. Compactness comes from the ambient harmonic field bounds. **Neither the constant nor the onset radius is evaluated.** For [one fixed smooth disk](core.md) one obtains further case distinctions with current and pressure. For the exceptional circular zero-transform QA case, [explicit nonsymmetric nested vacuum examples](core.md#6-an-exact-family-with-arbitrarily-late-breaking) give arbitrarily late breaking and arbitrarily small amplitudes. Nonaxisymmetry alone cannot give a universal QA error gap.
+
+## Checks I would use now
+
+* **Specify a radial norm.** A peak, a weighted flux integral and a sum on selected surfaces answer different questions. On [paths A–D](decision.md#results), three-point Gauss or Radau weighting selected all four 12-point flux-RMS minima. The worst excess in peak was 27%. Edge alone found all four sampled peak minima, costing up to 42% in RMS. The [finite-order fit](diagnostics.md) had no selection benefit over the edge here and underestimated one pilot peak by 6.47%. Hold back extra surfaces and resolve the angular tail. Three tori test an asymptotic obstruction under specific hypotheses. They cannot certify a full design.
+* **Check the winding and amplitude of the dominant poloidal harmonic.** A [periodic-loop inequality](helicity.md) bounds how small a target error can be if the winding is wrong. Report it as a branch diagnostic. If the harmonic collapses the test loses power. A target-independent trace score can miss this failure.
+* **Check current consistency at active pressure.** The [parallel-current identity](diagnostics.md#4-a-local-check-with-an-imposed-current-budget) connects each nonconstant Fourier component of $1/b^2$ to a current harmonic times $m\iota-n$. At resonance it can expose inconsistent data. A quantitative lower bound on $E$ from this argument needs an independently justified budget on current variation within a torus. It can be zero. It does not replace a bootstrap or stability calculation.
+

@@ -84,3 +84,37 @@ For current, a further $(\partial_s\log|G+\iota I|)J$ enters (3) and the analogo
 
 The angle depends on the radial scale and on the lift. Changing $u$ to $u+2\pi/P$ adds $(2\pi/P)(\partial_s\iota) A$ to $Z$, since the integral of $p(w\partial_\theta+K)b$ vanishes. Likewise replacing $\alpha$ by $\alpha+f(s)$ subtracts $f'(s)A$. Bounded changes of this kind leave (2) unchanged to leading order. They can affect the metric at finite error. Long, unwrapped field lines with secular shear need particular care. Rescaling $s$ changes even the leading coefficient. This is one reason to keep the physical reference flux fixed when comparing designs.
 
+
+## 2. Near-axis consequence of the finite-order obstruction
+
+Under [response (1)–(2)](response.md#1-statements), consider a **fixed** smooth disk, $w_0\ne0$, $h>0$, with first off-line coefficient $\beta$ at degree $j$. Keep the same normalized flux derivative convention and put $\delta=r^{j+1}/\psi_c$. For now $\psi_c$ is fixed. The conclusions also hold for design studies shrinking the reference flux proportionally to $r^2$, with $\delta$ then proportional to $r^{j-1}$. Use the conditional mean $\mathcal G_2/P_b$. There is a unique number $q_*\in(0,1)$ at which
+$$
+ F(q)=2\,\mathsf E(q)/\mathsf K(q)-1=0 ,
+$$
+with elliptic integrals using the **parameter** $q$ (squared modulus). This sign change is standard, compare [Rodríguez & Mackenbach (2023), (3.2), (3.4a), §3.1](https://arxiv.org/pdf/2308.00960#page=8).
+
+* On any closed interior band of positive length, $\mathcal G_2/P_b\ge c\,\delta^2$ for small $r$, with $c>0$ depending on the field and band. If $q_*$ is outside the closed band the ratio is asymptotic to a strictly positive constant times $\delta^2$.
+* If $q_*$ is in the open band, let $a(u,q)=\lim_{r\to0} A/(Tr^j)$ and $\mu(q)=\lim_{r\to0}M/P_b$. Then
+$$
+ \lim_{r\to0}\frac{\mathcal G_2}{P_b\,\delta}
+  =\frac{8\log 2}{\pi}\frac{\mu(q_*)\,\langle |a(u,q_*)|\rangle_u}
+               {|(h/(2b_c))F'(q_*)|}.
+ \tag{5}
+$$
+The right side **may vanish**. The lower bound in the first bullet is deliberately weaker. Neither formula asserts nonzero radial response at any specific pitch.
+* In vacuum under the same first-order assumption and the three nonresonances of [response §1](response.md#1-statements), the [R22 transfer](core.md) gives $j\le4$. In particular $\mathcal G_2/P_b$ cannot be $o(r^{10})$ at fixed $\psi_c$, or $o(r^6)$ for the shrinking reference. These powers are for a conditional mean of a **squared angle**, with no claim of sharpness. In dimensional comparisons the constants and the normalizing flux are essential.
+
+### Proof
+
+The change to a fixed integration interval in [response §3](response.md#3-proof-of-3) gives smooth limiting densities and $A/T=r^j(a+O(r))$ with convergence in $C^1(q,u)$. The nonresonance argument there shows $a$ is not identically zero on any open sub-band. In (3), the dominant term is $\partial_s b=-(\psi_c/r)h\cos t+O(\psi_c)$, while $\partial_s\iota=O(\psi_c)$ and any current term from the prefactor is $O(\psi_c J)$. Hence
+$$
+ \frac{r Z}{\psi_c T}=\frac h{2b_c}
+ \frac{\int_{-t_q}^{t_q}\cos t\,(q-\sin^2(t/2))^{-1/2}\,dt}
+      {\int_{-t_q}^{t_q}(q-\sin^2(t/2))^{-1/2}\,dt}
+ +O(r)
+ =\frac h{2b_c}F(q)+O(r)
+$$
+in $C^1$, where $t_q=2\arcsin\sqrt q$. Substitution $\sin(t/2)=\sqrt q\sin v$ proves the last equality. $\mathsf E$ strictly decreases with negative derivative from $\pi/2$ to $1$ and $\mathsf K$ strictly increases with positive derivative from $\pi/2$ to infinity, directly from their integrals. Thus the zero is unique and simple.
+
+The numerator in the angle, on the same scale, is $\delta (a+O(r))$. A sub-band away from the zero gives the strictly positive quadratic lower bound. Uniform expansion gives the asymptotic without a crossing. With a crossing use $z=rZ/(\psi_c T)$ near the simple zero and then $x=z/\delta$ in the conditional integral. The inverse Jacobians and conditional densities converge at each fixed $x$ and stay bounded. The squared angle is dominated by $C/(1+x^2)$, so dominated convergence and the same integral as in (2) give (5). This proof allows an $O(r)$ displacement in $q$ much larger than $\delta$. A zero coinciding with a band edge requires further information for an asymptotic. A repeated zero at finite radius need not have the scaling of (2).
+
