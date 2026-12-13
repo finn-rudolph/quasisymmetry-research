@@ -1,4 +1,4 @@
-STATUS 11:42 | now: exact check of identity (E) (lean rerun), then second pass over proof.md | since last: proof.md (Theorem A, A'), smooth.md, result.md written | next: self-referee the four risky steps; look for a counterexample to my own lemmas
+STATUS 11:56 | now: adversarial second pass over proof.md (sections 4.2, 5.3, 9, 11) | since last: exact check of (E) passed (checks/check_E.txt); Lemma 2.4 hypothesis fixed; Theorem A''' and smooth-outer remark added | next: fix what the pass finds; final result.md; sync
 
 # M180 notes
 
@@ -36,6 +36,12 @@ Notation: F=|B|^2, Bt=B/F (Boozer-time field), Ft_0=F, Ft_{k+1}=Bt(Ft_k), D=span
 - 11:22 proof.md written. 11:26 first check script (sympy simplify on trig expressions) did not finish in 10 min; it ran under
   `swarm/sw run` and was left to its timeout. Replaced by exact jets over Q at rational sin/cos points (checks/check_E.py).
 - 11:39 Theorem A' (accumulation, non-closed-line case) added as proof.md section 9; smooth.md and result.md written.
+
+- 11:41 exact check of (E) by rational jets finished (exit 0): holds on a symmetric Beltrami field, fails on a symmetric
+  non-equilibrium (rank condition holds there) and on ABC (2,3,5). Exact at 6 sample points, not symbolic. checks/check_E.txt.
+- 11:45 gap found in my own Lemma 2.4: "{r=2} is open" needs r<=2 on the region. Hypothesis added (Theorem A and Prop 2.5 have it).
+- 11:52 proof.md section 10 (analyticity only needed on V_{s_c}, s_c>s_1; rest by [22ddbfcd]) and section 11 (Theorem A''':
+  with a pressure gradient no interior foliation is needed; outline, one pass).
 
 ## Dead ends / cautions
 
