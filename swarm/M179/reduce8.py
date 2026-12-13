@@ -36,7 +36,7 @@ def full(e):
     if e:
         e = modX(e)
     if e:
-        e = pseudo(e, cz, rz, "Z0")
+        e = modX(pseudo(e, cz, rz, "Z0"))     # products in pseudo() are reduced mod 2 X0^2 + 1 again
     return e
 
 

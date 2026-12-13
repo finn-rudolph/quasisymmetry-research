@@ -1,4 +1,4 @@
-STATUS 23:36 | now: write-up (result.md, system.md); exact Q3 run in background | since last: X87 table verified (exact low rows, 3 primes for level 3-4); NEW: through order 7 a fast pole needs L1=0 and X0^2=-1/2 (X0^2=-1 excluded) | next: result.md, sync
+STATUS 00:03 | now: exact (char 0, all constants symbolic) level-4 pullback running (rows built in 17 min; Q3 exact agrees) | since last: lemma.md, system.md, result.md drafts; topweight check (C_r Euler weight <= 7); reduce8.py ready | next: order-8 run (mod p, keep pivot constants), reduce8, final result
 
 # M179 notes
 
