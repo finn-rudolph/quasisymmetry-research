@@ -1,4 +1,4 @@
-Last updated 2026-12-12 19:27 by the orchestrator
+Last updated 2026-12-12 19:33 by the orchestrator
 
 # Round 21: lanes
 
@@ -17,6 +17,7 @@ not), a proposed vacuum-shell obstruction, ten ordered lanes (Sec. "Recommended 
 The user authorized all viable [S5 proposals](strategy/strategy.tex#L855) on 12 Dec with at most four lanes
 in parallel. S5-1 was dropped because the field stays axisymmetric. X140–X143 cover S5-2 through S5-5,
 and X145–X149 cover S5-6 through S5-10. X144 is the user's separate request for a transverse QH example.
+X150 is the user's follow-up requiring nonzero magnetic shear on that same torus.
 
 X143 first-test referee (Astra xhigh, cores 12-15, 12 Dec 15:08–15:12, 1,856,224 tokens) reproduced all ten
 outputs. The odd-sector test leaves the requested even modes open. The user asked the same referee to write the
@@ -80,6 +81,10 @@ Remove a candidate when launched or dropped. Keep its source until then (`rules/
   [`swarm/X149/REVIEW.md` step 3].
 - X149-d. Check whether the finite-modulation exclusion survives without the strict extremum
   or nonzero coefficient assumptions [`swarm/X149/review/monotone.md`, CLAIM].
+- X150-a. At fixed shear, test the first additional rational slope in the coupled equations. Keep the
+  lower nonlinear harmonics, axis matching and separate QS trace [`swarm/X150/result.md`, `swarm/X150/local.md`].
+- X150-b. Check estimate (60), the exterior crossing bound and the normalized limit if the review
+  leaves them open [`swarm/X150/result.md`, `swarm/X150/grading.md`].
 
 ### Earlier rounds
 
@@ -125,4 +130,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X147 | S5-8 Ellipsoidal force-free family | repository, Astra xhigh, 8-11, 2 GB, cluster | 2026-12-12 17:09, 4 h | ENDED 17:25, 3,378,715 tokens. ACCEPTED real-chart exclusion including q=1, with sign corrections. Astra xhigh referee 4,085,123 tokens. See `swarm/X147/REVIEW.md`. |
 | X148 | S5-9 Pressure perturbations in volume coordinates | repository, Astra xhigh, 12-15, 2 GB, cluster | 2026-12-12 17:29, 4 h | ENDED 18:07, 17,314,818 tokens. ACCEPTED active-pressure QH and QA, isolation, arbitrary finite rank, zero shear. Astra xhigh referee 6,876,251 tokens. See `swarm/X148/REVIEW.md`. |
 | X149 | S5-10 Transverse vacuum QP | repository, Astra xhigh, 8-11, 2 GB, cluster | 2026-12-12 17:38, 4 h | ENDED 18:28, 23,590,836 tokens. ACCEPTED vacuum QP exclusions including single harmonic and finite circular loops. Astra xhigh referee 6,346,942 tokens. See `swarm/X149/REVIEW.md`, correction (R). |
-| X150 | Transverse QH with nonzero magnetic shear (2) | repository, Astra xhigh, 4-7, 3 GB, cluster | 2026-12-12 18:05, 4 h | RUNNING. Seek full force balance through rational crossings. Astra xhigh referee queued. See `swarm/X150/BRIEF.md`. |
+| X150 | Transverse QH with nonzero magnetic shear (2) | repository, Astra xhigh, 4-7, 3 GB, cluster | 2026-12-12 18:05, 4 h | ENDED 19:30, 30,598,892 tokens. Finite-order constructions and conditional exclusions under Astra xhigh review. Exact shear open. See `swarm/X150/result.md`. |
