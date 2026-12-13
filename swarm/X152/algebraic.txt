@@ -1,0 +1,6 @@
+Exact V degrees and leading resultant (27/2, [(U^2 + 1, 1), (113940242*U^8 + 197732088*U^6 + 71804892*U^4 - 14063119*U^2 - 830466, 1), (h, 3), (U, 12)])
+Pole alpha=2 fails. Jacobian at U=V=J has rows (3,1), (31,-7) up to units.
+Second-order residual gives (1/468, [(252*J*b11 + 64*k^2*b20 - 32*k^2*b02 + 16*k^2*pp + 37*k^2 - 84*I2^2, 1)])
+Third-order compatibility 1/6*J*a - 57/16*J*L^2*n*b11 + 19/16*L^2*n*I2^2 - 185/192*n
+Finite nonzero z at clock infinity excludes growing T and first oscillator.
+PASS. Algebraicity obstruction and bounded-end calculation through level four.
