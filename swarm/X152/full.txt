@@ -1,0 +1,13 @@
+Q order one 9 terms
+C order one 13 terms
+M order one 37 terms
+N order one 45 terms
+solve t1 from (2, 'Ric') pivot 2
+solve A from (1, 'Q2') pivot 2/3*n^2
+solve B from (1, 'C32') pivot -1/2*n^2
+solve F from (1, 'C43') pivot 3/5*J*n^3
+value t1 (1, [(T, 1), (2*T*h - p1, 1)])
+value A (-2, [(2*J*T*h*b11 + 9*T^3*h - 2*T^2*p1 + 4*T*h*b02 + 2*T*h*pp + T*h - p1, 1)])
+value B (-1/2, [(h, 1), (2*J*T^2*b11 - J*b11 + 6*T^4 + 4*T^2*b02 + 2*T^2*pp - 4*T^2 - 2*b02 - pp, 1)])
+value F (-1/9, [(96*J*T^3*h*b11 + 15*J*T*h*b11 + 230*T^5*h + 24*T^4*p1 + 192*T^3*h*b02 + 96*T^3*h*pp - 80*T^3*h - 72*T^3*I2 + 12*T^2*p1 + 30*T*h*b02 + 51*T*h*pp + 8*T*h - 72*T*I2 - 12*p1, 1)])
+First-order identities and F=2 t B/3 passed.

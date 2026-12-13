@@ -1,0 +1,21 @@
+C32 -1/2*d
+Q3 2*c*P0 + 3*d*n
+M -2*c*X + 2*c*P0 + 2*d*X*P0*h - 8*d*T0*L^2 + 7*d*L^4*n - 2*d*L^2*I2 + 2*d*n
+N 4/5*c*X*P0*k^2 - 8/15*c*P0^2*k^2 + 4/15*c*P1*k^2 - 4*c*T0*n + 19/5*c*L^2*n^2 + 4/15*c*k^2*n^2 - 4/15*c*n*I2 + 4/5*c*b02 + 2/5*c*pp - 8/15*d*X*P0^2*h*k^2 + 4/15*d*X*P1*h*k^2 - 64/15*d*X*T0 + 112/15*d*X*L^2*n + 4/15*d*X*k^2*n - 16/15*d*X*I2 + 112/15*d*P0*T0 - 148/15*d*P0*L^2*n - 4/5*d*P0*k^2*n + 8/5*d*P0*I2 - 32/15*d*T1 - 1/5*a3 + 3/5*c3
+zero at finite clock
+bounds {'C42': 4}
+nonzero finite k
+bounds {'Q4': 5}
+bounds {'M': 2, 'N': 3}
+large k, speed k^a with x at most k^a
+bounds {'M': 0, 'N': 2}
+bounds {'M': 0, 'N': 2}
+bounds {'M': 2, 'N': 5}
+bounds {'M': 2, 'N': 5}
+bounds {'M': 4, 'N': 8}
+large k, fast and bounded x
+bounds {'M': 1, 'N': 4}
+third pair alone
+Q4 2/5*a3*P0 + 4/5*b3*n + 18/5*c3*P0 + 36/5*d3*n
+C42 1/5*b3 - 9/5*d3
+C43 -1/5*a3 + 3/5*c3

@@ -1,0 +1,9 @@
+Delta 0 ordinary differences [-13/15, 131/324, 14148617/4078668, 2607211/21714]
+other logarithmic difference 7/54
+Delta 3/2 ordinary differences [-653/60, 296/81, -157136/339889, 5180459/57904]
+other logarithmic difference 2/27
+Delta -1/2 ordinary differences [1/20, 8/81, 5666416/1019667, 22764901/173712]
+forced partner polynomial 1228*a**2 - 172*a - 3 gcd if second absent 1
+forced partner polynomial -675*a**2 - 27*a - 8 gcd if second absent 1
+forced partner polynomial -8497225*a**2 - 14984849*a - 5666416 gcd if second absent 1
+forced partner polynomial -1447600*a**2 - 11819654*a - 22764901 gcd if second absent 1
