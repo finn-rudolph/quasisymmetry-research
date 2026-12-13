@@ -1,0 +1,13 @@
+prime 2147483647 | truncation order 17
+seed 1 nine columns: degree six-column 16, degree nine-column 37 | a37/[2 a16 (Q/c)^3 C^18 W_c] = 1 | a16/[J^2 I' det(L_red M_f^i)] = 1 | (6) ok: True | 5 s
+seed 1 nine columns, rows i = 0..8: sigma entry has degree <= i+2 with top (-C)^i (Q/c) g_c, X^2sigma entry degree <= i with top (-C)^i (Q/c), Xsigma entry degree <= i: True | U block orders <= (5,5,6,...,12): True
+seed 1 eight columns, X155 coordinates: row orders <= (5,5,6,...,11) with weights (0,1,1,2,3,1,5,3): True | order-5 part of row 0 = J s + H w: True | row 1, h entry at order 5 = J I': True | det equals A^-2 det(mine): True
+seed 1 six columns (y,d,u,e,s,w), rows 0..5: degree 14 | a14/[a16 G], a16 = J^2 I' det(L_f M_f^i), G = (T F_* + A m F_*^2)/I': 1 (+1)
+seed 1 transport rows in X155 coordinates: order minus weight = {'y': 1, 'd': 1, 'u': 1, 'e': 1, 's': 0, 'h': -100, 'w': 0, 'r': 0}; <= 1, and <= 0 for s,w,h,r: True | six fields closed: True | P w = p_u w + D I' r + (six fields): True
+seed 1 eight columns: degree 21 | a21/[a16 det(M_f)^2 J^2 I'^5 d] = 1 (+1) | H = 1560791113, d = 898454466 (mod p) | 4 s
+seed 2 nine columns: degree six-column 16, degree nine-column 37 | a37/[2 a16 (Q/c)^3 C^18 W_c] = 1 | a16/[J^2 I' det(L_red M_f^i)] = 1 | (6) ok: True | 5 s
+seed 2 nine columns, rows i = 0..8: sigma entry has degree <= i+2 with top (-C)^i (Q/c) g_c, X^2sigma entry degree <= i with top (-C)^i (Q/c), Xsigma entry degree <= i: True | U block orders <= (5,5,6,...,12): True
+seed 2 eight columns, X155 coordinates: row orders <= (5,5,6,...,11) with weights (0,1,1,2,3,1,5,3): True | order-5 part of row 0 = J s + H w: True | row 1, h entry at order 5 = J I': True | det equals A^-2 det(mine): True
+seed 2 six columns (y,d,u,e,s,w), rows 0..5: degree 14 | a14/[a16 G], a16 = J^2 I' det(L_f M_f^i), G = (T F_* + A m F_*^2)/I': 1 (+1)
+seed 2 transport rows in X155 coordinates: order minus weight = {'y': 1, 'd': 1, 'u': 1, 'e': 1, 's': 0, 'h': -100, 'w': 0, 'r': 0}; <= 1, and <= 0 for s,w,h,r: True | six fields closed: True | P w = p_u w + D I' r + (six fields): True
+seed 2 eight columns: degree 21 | a21/[a16 det(M_f)^2 J^2 I'^5 d] = 1 (+1) | H = 1947338171, d = 1621233165 (mod p) | 4 s

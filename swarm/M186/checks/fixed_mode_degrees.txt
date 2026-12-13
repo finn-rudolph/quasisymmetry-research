@@ -1,0 +1,9 @@
+Xy   (y,d,u,e,h,s0,Pe) [0, 0, 0, 0, 0, '-', '-']  other fields: []  matches M181 review/check.txt: True
+Xd   (y,d,u,e,h,s0,Pe) [0, 0, 1, '-', '-', '-', '-']  other fields: []  matches M181 review/check.txt: True
+Xe   (y,d,u,e,h,s0,Pe) [2, 1, 1, 0, '-', '-', '-']  other fields: []  matches M181 review/check.txt: True
+XPe  (y,d,u,e,h,s0,Pe) [2, 2, 2, 1, '-', '-', 0]  other fields: []  matches M181 review/check.txt: True
+Pe   (y,d,u,e,h,s0,Pe) [1, 0, 1, 0, 0, 0, '-']  other fields: []  matches M181 review/check.txt: True
+Pu   (y,d,u,e,h,s0,Pe) [1, 0, 0, '-', '-', '-', '-']  other fields: []  matches M181 review/check.txt: True
+Ps0  (y,d,u,e,h,s0,Pe) [1, 1, 1, 1, 1, 0, '-']  other fields: []  matches M181 review/check.txt: True
+Pe: coefficient of h = H: True | coefficient of s0 = A H: True | D-coefficient of u = J: True
+all as expected: True (prime 2147483647)
