@@ -52,7 +52,8 @@ Round files through R22 are frozen.
   plateau, nonanalytic, vacuum core. Update 3899a3d5, 9e00924f, 5d304aae and
   OPEN_QUESTIONS at close. Keep QH with shear [6b43c62c] open. M183 notified.
   Both replacement cylinder examples accepted. Keep M180's originals rejected.
-  X168 (8-11, 2 GB, Astra persistent, 5 h) seeks a simpler low-order zero-Hessian proof.
+  X168 claims C⁶ local zero-Hessian rotation, implying 64 locally in all ranks
+  and 520 globally. Astra xhigh referee on 8-11 from 17:58.
   M185 dropped after first test and short review. Keep b99627ae open. The helix route
   fails for the regular limit. Claims on genuine meetings and local finiteness in
   M185/REVIEW.md require a new check. Both original scans timed out.
