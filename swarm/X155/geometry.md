@@ -1,10 +1,10 @@
 # Finite order of the angular polynomial on a closed meridian
 
-**CLAIM.** This completes the angular polynomial lemma of [continuation.md §4](continuation.md#4-high-modes-and-finite-order), with the coefficient computed in [determinant.md §§2–4](determinant.md#2-leading-terms-in-a-formal-parameter). All derivatives here can be taken from the known rotational side. The calculation will show that some flux coefficient of order at most ten of $a_{21}$ is not identically zero on the meridian. At an individual point it may be necessary to take additional tangential derivatives.
+**CLAIM.** This completes the angular polynomial lemma of [continuation.md §4](continuation.md#4-high-modes-and-finite-order), with the coefficient computed in [determinant.md §§2–4](determinant.md#2-leading-terms-in-a-formal-parameter). All derivatives here are taken in the joining jets, where the rotational reference agrees with the actual solution to all orders. The calculation will show that some flux coefficient of order at most ten of $a_{21}$ is not identically zero on the meridian. At an individual point it may be necessary to take additional tangential derivatives.
 
 ## 1. The analytic data needed on a single meridian
 
-Use the notation of [the meridional equations](continuation.md#2-meridional-equations). In particular $T$ is the unit plane tangent, $N=T\times E$, $X=\ell N$ differentiates with $X\psi=1$, and $k$ is signed. Write $\xi=\psi-\psi_0$, $s_\rho=T\rho$, $n_\rho=N\rho$. On the rotational side
+Use the notation of [the meridional equations](continuation.md#2-meridional-equations). In particular $T$ is the unit plane tangent, $N=T\times E$, $X=\ell N$ differentiates with $X\psi=1$, and $k$ is signed. Write $\xi=\psi-\psi_0$, $s_\rho=T\rho$, $n_\rho=N\rho$. At every Taylor order at the join
 $$
  \begin{gathered}
  g=T\log b=-q-t,\qquad N\log b=k-\Pi,\qquad

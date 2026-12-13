@@ -196,4 +196,4 @@ Indeed in differentiating $Z_1+\mathcal G w$ one gets $\dot{\mathcal G}w+2\mathc
 $$
  \xi^{2j}\left(3(\dot G)^2-2G\ddot G\right)+O(\xi^{2j+1}).             \tag{21}
 $$
-[The geometry lemma](geometry.md) checks the required finite order of (18) and (21) for a rotational known side. No property of an unknown-side zero set entered these calculations.
+[The geometry lemma](geometry.md) checks the required finite order of (18) and (21) for the rotational joining jets. No property of an unknown-side zero set entered these calculations.

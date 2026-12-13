@@ -6,12 +6,14 @@
 
 Use the hypotheses of [the brief](BRIEF.md). On a regular torus with $A=B\cdot K=0$, suppose $K$ agrees with a fixed Euclidean rotation generator $R$ of least period $2\pi$ on a shell abutting the torus from one side. Then $K=R$ on a whole collar of the torus. In particular there is no first frontier at such a torus. No condition on the other zeros of $A$ or on the pressure derivative is needed.
 
+In fact it suffices to have **infinite-order agreement along the one torus**, as is automatic with a known side. We prove the result in this form. [one_leaf.md](one_leaf.md) gives a separate reduction from one torus of revolution carrying meridional field lines and, more generally, from a torus and strength invariant under the same rotations.
+
 Here $w\ne0$ in the angular equations. Use the local primitive $\Psi$ with $\nabla\Psi=B\times K$, and write $p=\mathcal P(\Psi)$, $A=A(\Psi)$. The hypotheses give a free $2\pi$ action, and
 $$
  K\Psi=0,\quad [K,B]=0,\quad \operatorname{div} K=0,\quad
  (\mathcal L_K g_{\rm Eucl})(B,\cdot)=-h\,d\Psi,\qquad Bh=0.
 $$
-These suffice for the departure estimates below. We use force balance and magnetic-time analyticity on the known side to control the coefficients at the join.
+These suffice for the departure estimates below. We use force balance in jets along the join and magnetic-time analyticity there to control the coefficients.
 
 Write $v=K-R$. Replacing coefficients in the strain equations for $v$ by a rotational reference determined by the solution itself costs **quadratic errors**. The [pilot](brief/pilot.md) controls individual azimuthal modes on a poloidal reference. Here the new points are
 
@@ -28,13 +30,13 @@ $$
  \psi(x)=\frac{1}{2\pi}\int_0^{2\pi}\Psi(\operatorname{Rot}_u x)\,du,
  \qquad B_* = \frac{R\times\nabla\psi + A(\psi)R}{\rho^2}.
 $$
-The collar exists by compactness. The known tori are rotation invariant since $K=R$ there. Thus $\psi=\Psi$ and $B_*=B$ on that side, with equality of all jets at the join. Shrink so $d\psi\ne0$. We use complete nearby level tori of $\psi$ and take $x_1=\pm(\psi-\psi_0)$ positive on the unknown side. The reference is solenoidal. We do not assume it solves force balance on the unknown side.
+The collar exists by compactness. Since $D\Psi=-(K-R)\Psi$ is flat on the join, angular integration shows $\psi-\Psi$ is flat there as well. The formula $B=(K\times\nabla\Psi+A(\Psi)K)/|K|^2$ implies the same for $B_*-B$. Shrink so $d\psi\ne0$. We use complete nearby level tori of $\psi$ and take $x_1=\pm(\psi-\psi_0)$ positive on the side under study. The reference is solenoidal. Its force equation with $\mathcal P(\psi)$ holds to all orders at the join, which is all we will need of this equation.
 
-Set $D_\epsilon=\{0\le x_1\le\epsilon\}$ in the collar and $F_\epsilon=\sup_{D_\epsilon}|v|$. Suppose for contradiction $F=F_\epsilon>0$ for arbitrarily small $\epsilon$. We have $F=O(\epsilon^j)$ for every fixed $j$ by smooth one-sided equality. For any fixed number of derivatives $j$ and any $\tau>0$,
+Set $D_\epsilon=\{0\le x_1\le\epsilon\}$ in the collar and $F_\epsilon=\sup_{D_\epsilon}|v|$. Suppose for contradiction $F=F_\epsilon>0$ for arbitrarily small $\epsilon$. We have $F=O(\epsilon^j)$ for every fixed $j$ by flatness. For any fixed number of derivatives $j$ and any $\tau>0$,
 $$
  \|v\|_{C^j(D_\epsilon)}\le C_{j,\tau} F^{1-\tau}.                 \tag{1}
 $$
-For example take fixed product charts in $x_1$ and the angles, and extend the norm interval inward a fixed distance where $v=0$. For a point of $D_\epsilon$, interpolate its Taylor polynomial of degree $m-1$ on a grid of mesh $F^{1/m}$ directed inward in the first coordinate, using bounded derivatives of order $m$. The remainder at the grid is $O_m(F)$ and a derivative of order $j<m$ is bounded by $C_m F^{1-j/m}$. This also works at the outer boundary and proves (1).
+Take fixed product charts in $x_1$ and the angles. For a point of $D_\epsilon$, interpolate its Taylor polynomial of degree $m-1$ on a grid of mesh $F^{1/m}$, using bounded derivatives of order $m$. Since $F^{1/m}=o(\epsilon)$ for fixed $m$, one can take the grid in the direction with more available length in the first coordinate, including at either boundary. The remainder at the grid is $O_m(F)$ and a derivative of order $j<m$ is bounded by $C_m F^{1-j/m}$. This proves (1) by taking $m$ sufficiently large.
 
 Below a negligible error $\mathcal E$ denotes a smooth function with
 $$
@@ -142,7 +144,7 @@ $$
 $$
 At every point of the joining meridian some derivative of finite order in the meridional plane of $a_{21}$ is nonzero.
 
-The construction and degree bound are in [determinant.md](determinant.md), and the check of finite order, using the known side, is in [geometry.md](geometry.md). These are local differential calculations on an entire collar. All coefficients in (10) are smooth even at an inflection. The proof only uses divisions by signed curvature or shear in computing the leading coefficient where the divisors are nonzero.
+The construction and degree bound are in [determinant.md](determinant.md), and the check of finite order using the joining jets is in [geometry.md](geometry.md). These are local differential calculations on an entire collar. All coefficients in (10) are smooth even at an inflection. The proof uses division by signed curvature only in computing the leading coefficient on nonzero-curvature arcs.
 
 Here is why this suffices. Use coordinates $(x_1,\theta)$ in the meridional plane given by the transverse flow of $\pm X$ and a local meridional parameter. Around each point of the join choose a fixed inward-pointing direction $\xi$ in these coordinates and $j\ge0$ with $|\partial_\xi^j a_{21}|$ bounded below on a neighborhood. Such a direction exists by the nonzero derivative tensor and openness of the inward half-plane. By a finite cover, the orders have a common upper bound $J_0$ and the lower bounds a positive minimum. With neighborhoods slightly reduced, short segments in the chosen directions stay in the original neighborhoods. For all $|n|\ge n_0$ with one fixed $n_0$, the polynomials
 $$
