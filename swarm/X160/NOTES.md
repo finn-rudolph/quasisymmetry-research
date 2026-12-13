@@ -1,4 +1,4 @@
-STATUS 05:42 | now: auditing two exceptional lifts | since last: candidate exclusion of all trdeg-three first-pair cases by four rows, scale matching and local elimination | next: certify, write, check for gaps
+STATUS 05:58 | now: auditing full exclusion CLAIM proof.md | since last: all rates covered, two exceptional lifts excluded, exact rational certificate products verified | next: cross-check polynomial extraction and review matching/endpoints
 
 Started 04:58 EST, finish by 09:58 EST. No inbox at startup. No runs yet.
 Use X152 U and the six rows through level five as in brief/pilot.md.
@@ -44,3 +44,23 @@ cancellation of the N0 sensitivity to d^2-1. Then prove the plateau
 steps and recheck all weights including excess A. Development runs
 finished. Regenerate final transcripts after code cleanup. No cluster
 requests. Inbox absent.
+
+05:58. Main result CLAIM, internally checked, see proof.md. The
+matching lemma takes the X152 U data over t=0 to the incompatible
+ordinary fast pole at generic S,t. It suffices to track p_s,q_s.
+The critical case is also included in the new (b,s)=(1,2) route,
+so critical.md is a separate check. scales.md now gives exact
+monomial bounds including the excess comparison. decreasing.md
+uses structure.py and classify.py with explicit polynomial
+multiplier identities multiplied out in FLINT. exceptional.md uses
+certificate.py to check both departures. In the beta=m tie with
+d=1 the projected N0 can lose rank at l/c=7S/24 at the test point,
+but M4+5 M3/2 gives -19 S^2/2-217 e S/6+16 there. With d=0
+the S dependence is incompatible with the Euler residue. plateau.md
+treats excess first amplitude and explains why F cannot catch up.
+fast.md uses a formal lift of coefficients to Delta-constants, and
+fast.py checks the tilt contradiction through relative degree two.
+All five named verifiers terminated successfully, no cluster requests,
+no pending runs. No inbox. path_work.md is the superseded route sketch.
+Next: review mathematical coverage, try a direct cross-check of
+the row extraction that bypasses shared symbolic substitutions.

@@ -47,22 +47,30 @@ def leading(c,faces,show=True):
     return out
 
 def unmixed(a,rows):
-    """Check all weights before imposing any phase, retaining the S shift."""
+    """Check all weights before imposing any phase.
+
+    X has degree zero. Replacing it by jn(S+1/K) only decreases K degrees.
+    Check the stronger bound with no K enhancement stripped in Q,C and
+    in the quadratic oscillator terms of the last two equations.
+    """
     w=weights(1,1,0,x=0)
     w.update(a=1,b=1,c=3,d=3,a3=5,b3=5,c3=5,d3=5)
     w.update({'Q'+str(i):i-1 for i in range(10)})
     osc='a b c d a3 b3 c3 d3'.split()
     slope=dict.fromkeys(osc,1)
     slope.update({'Q'+str(i):1 for i in range(10)})
-    # Unnormalized K powers. Multiplication by K on M is external.
-    # Strip K from EACH enhanced (first or second) oscillator.
-    degree=dict(k=1,L=-1,a=-2,b=-2,c=-2,d=-2)
+    degree=dict(k=1,L=-1)
     for lbl,f in rows.items():
-        for wt,v in group(a,f,w).items():
-            l=labels[lbl]-wt
-            for r,u in group(a,v,slope).items():
-                for k,q in group(a,u,degree).items():
-                    assert k%2==0
-                    b=k//2+(lbl=='M')-(r==0)
-                    assert l>=2*(max(0,r-1)+max(0,b)),(lbl,l,r,b)
-        print(lbl,'full signed monomial bounds (all phases) passed')
+        assert max(group(a,f,dict.fromkeys(osc,1)))<=2
+        groups=group(a,f,dict(a=1,b=1,c=10,d=10,a3=100,b3=100,c3=100,d3=100))
+        assert set(groups)<=dict(Q={0,1},C={0,1,10},M={0,1,2,10},N={0,1,2,10,100})[lbl]
+        for idx,part in groups.items():
+            enhanced=int(lbl in 'MN' and idx in (1,10))
+            for wt,v in group(a,part,w).items():
+                l=labels[lbl]-wt
+                for r,u in group(a,v,slope).items():
+                    for k,q in group(a,u,degree).items():
+                        assert k%2==0
+                        b=k//2+(lbl=='M')-(r==0)-enhanced
+                        assert l>=2*(max(0,r-1)+max(0,b)),(lbl,l,r,b)
+        print(lbl,'all-phase bounds including excess check passed')

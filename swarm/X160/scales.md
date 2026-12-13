@@ -1,12 +1,39 @@
 # Large curvature at the pole of the exponential
 
-Working derivation for X160. Use [the signed normalization](critical.md)
-and the [matching lemma](continuation.md). Here the same letters
-$P,Q$ will often denote **leading coefficients**, specified below.
-Keep $\mathcal Q,\mathcal C,\mathcal M$ and add the reduced
-$\mathcal N$ of [X152 U](../X152/signed.md). These are necessary
-equations through level five, with the full first, second, and both
-third-degree pairs. Write $t=1/\rho$, $\xi=t^{-\delta}$.
+Use [X152 U](../X152/signed.md) and the
+[matching lemma](continuation.md). This part gives the common
+notation and equations for [the proof](proof.md), including the
+transition where the first harmonic is present already at the
+leading order in U.
+
+## The signed coordinates
+
+Let $j^2=-1$ denote the sign for which $Y/p\to-j$ in U and write
+$i\,\mathrm{sign}(w)=je$ with $e=\pm1$. The clock is
+$\xi=u^{|w|}$. Put $t=1/\rho$, $\xi=t^{-\delta}$, $\delta>0$,
+using U's $\rho$ and $\gamma$. The original scale $g$ in $l=g\varphi_B$
+is fixed. In the rest of this proof $g$ denotes a variable growth
+exponent instead. Set
+$$
+ K=k^2,\quad x=-n\sigma=jn(S+1/K),\quad
+ p_s=p/(jn),\quad q_s=(p-jY)/(jn),\quad \mathscr D=D/(jn).
+$$
+Thus $Y/n=p_s-q_s$ and $2p_s q_s-q_s^2=-(p^2+Y^2)/n^2$.
+The signed Riccati and clock equations are
+$$
+ \mathscr D K=2K(p_s-S-1/K),\quad
+ \mathscr D S=S^2-1+2q_s/K,\qquad \mathscr D t=-et/\delta .
+$$
+Here $S,K,t$ are independent.
+
+Use the reduced equations $\mathcal Q,\mathcal C,\mathcal M,\mathcal N$
+of [X152 U](../X152/signed.md), in this order. They are differential
+consequences of $Q_2,C_{32},Q_3,C_{43}$ and the tilt equation.
+The exact definitions are the Q,C,M of
+[transfer.py](../X152/transfer.py) and its lower applied to $C_{43}$
+using [drop43.txt](../X151/drop43.txt). This retains the full first,
+second and both third-degree pairs. All later coefficients are free
+as far as these necessary equations are concerned.
 
 ## The weights
 
@@ -25,7 +52,7 @@ $$
 $$
 In particular $P^2=T^2+\kappa G$. The operator $t^m D/(jn)$
 preserves the valuation and induces $\partial=P E$ on the
-coefficient field. Indeed $t^m dS=O(t^m+t^{2m-g+\beta})$, and
+coefficient field. Indeed $t^m \mathscr D S=O(t^m+t^{2m-g+\beta})$, and
 the exponent variable $t$ has constant logarithmic derivative.
 A dot below denotes $\partial$.
 
@@ -53,43 +80,71 @@ inequality. All opposite phases are strictly lower too.
 Multiply the four signed rows by $1,-j,K,1$ and divide by
 $(jn)^{d_0+2} t^{-m d_0-g}$ for row indices $d_0=2,3,4,5$
 respectively (this row index is unrelated to the second sine).
-The following recipe defines the normalized leading polynomials
-and verifies the bounds without needing to list long expressions.
-In [faces.py](faces.py) take the monomials indexed by $(a,r)$
-as in [Proposition 1](critical.md). Use the instantaneous
-normalization $B/t=t^{-m} K$ in the scaling of the slots,
-$t^{-\gamma}=t^{-g}$ for the norm scale. Then $P_i,Q_i$ at
-leading order are $\partial^i P,\partial^i Q$. The $K$-powers
-to remove from the scaled $H,A,F,L$ are respectively $1,2,4,5$,
-since the enhanced first and second columns contain one additional
-power of $K$. More explicitly these substitutions in faces.py are
+Use the jet slots $P_i,Q_i$ for $D^i p,D^i(p-jY)$ after division by
+$$
+ (jn)^{i+1} t^{-m(i+1)},\qquad
+ (jn)^{i+1} t^{-m(i-1)-g}
+$$
+respectively. At leading order the slots become
+$\partial^i P,\partial^i Q$.
+
+Here is a direct monomial rule for verifying the bounds. Work after
+the signed change of jets and substitute $x=jn(S+1/K)$. Let $s$
+denote the total power of $K$ including the row multiplier. Assign
+weights $1+i,i-1$ to $P_i,Q_i$ and $1,3,5$ to the oscillators of
+degrees $1,2,3$. Let $a$ be the row index $d_0$ minus the resulting
+weight. Let $r$ count $Q_i$ factors and all oscillator factors
+with multiplicity. Let $b$ be $s$ minus the number of first and
+second oscillator factors, minus $\mathbf1_{r=0}$. Write
+$r'=\max(0,r-1)$, $b_\pm=\max(0,\pm b)$.
+
+The check in [scale.py](scale.py) gives for every monomial
+$$
+                   a\ge 2(r'+b_+).
+$$
+It works even before choosing phases and before the shift of $x$,
+which can only lower $s$. After taking out the losses of the
+oscillators (right sides of (3) minus left sides, with multiplicity),
+the remaining loss is
+$$
+ (a-2r'-2b_+)m+(r'+b_+)(2m-g)+b_+(g-\beta)+b_-\beta
+                         +\mathbf1_{r=0}(g-\beta).
+$$
+This is nonnegative. At zero loss keep the term with $K^s$
+restored by $R^s$ ($b>0$ needs $\beta=g=2m$) and the appropriate
+constants. Express it using $A,F,L$ above and $H$ in place of
+$R/n^2$ from a factor at $g=\beta$. Terms in $S,e$ use only the
+products specified in $A,F$. In the resulting table the powers of
+$\kappa$ and $H$ are $r'+b_+$ and $\mathbf1_{r=0}+b_+$. A power
+zero on a zero indicator means the factor one. In $\mathcal N$
+some coefficients with both indicators active still involve
+$n,b_{20},b_{02},I_2,p_\psi(0)$, which stay free.
+
+There is a useful stronger bound. In $\mathcal Q,\mathcal C$ one
+can use $b=s-\mathbf1_{r=0}$ even with oscillators present. Thus
+these two equations need only the first two bounds in (3) with
+the $-\beta$ omitted, using strict inequalities to retain the
+same unforced leading equations. There are no cubic oscillators
+in these two rows. The same stronger bound holds for terms
+quadratic in the first oscillator in $\mathcal M,\mathcal N$.
+All other oscillator terms are linear. This is the extra check in
+the function unmixed of [scale.py](scale.py).
+
+For comparison to the code, [faces.py](faces.py) first uses the
+normalization of [critical.md](critical.md) with formal speed
+$B/(tK)=t^{-m}$ and norm exponent $g$. Its inputs for growing
+terms are
 $$
  H_{\rm code}=t^g/n^2,\quad
- A_{\rm code}=t^{m+g-\delta}a_0/((jn)^3K),\quad
+ A_{\rm code}=t^{m+g-\delta}a_0/((jn)^3 K),\quad
  F_{\rm code}=t^{3m+g-2\delta}d_0/(j(jn)^5 K^3),\quad
  T_{\rm code}=t^{5m+g-3\delta}c_{30}^{\rm osc}/((jn)^7 K^5).
 $$
-Strip those $K$-powers, and subtract another $a$ from the resulting
-degree in $K$ for the explicit factor $(t/B)^a$. Call the new
-degree $b$. Put $r'=\max(0,r-1)$. The check in
-[scale.py](scale.py) gives
-$$
-                   a\ge 2(r'+\max(0,b)).
-$$
-For $r=0$ the zero-slope factor $t^g$ is already in
-$H_{\rm code}$. Apart from the scaled amplitudes and this factor
-the monomial's loss is
-$$
- (a-2r'-2b_+)m+(r'+b_+)(2m-g)+b_+(g-\beta)+b_-\beta
-$$
-where $b_+=\max(0,b), b_-=\max(0,-b)$. This proves the bounds.
-At equality keep the term with $K^b$ restored by $R^b$
-($b>0$ needs $\beta=g=2m$). The exponents of $\kappa$ and $H$
-in the resulting table are $r'+b_+$ and $\mathbf1_{r=0}+b_+$.
-Terms with $S,e$ use only the products specified in $A,F$.
-This check is after the exact signed and growing-phase changes.
-For opposite phases one may change the sign $e$ separately for
-each pair, or use the unspecialized monomial bounds.
+In forming the table from these polynomials remove respectively
+$1,2,4,5$ powers of $K$ for the code variables ($A,F$ each
+already include an extra $K$), and $a$ more for $(t/B)^a$.
+This gives the same $b$. The projection in [scale.py](scale.py)
+uses this rule.
 
 ## Two integrals and the transport columns
 

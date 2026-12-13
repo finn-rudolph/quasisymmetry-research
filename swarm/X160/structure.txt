@@ -1,0 +1,39 @@
+Q all-phase bounds including excess check passed
+C all-phase bounds including excess check passed
+M all-phase bounds including excess check passed
+N all-phase bounds including excess check passed
+N kappa and H powers 1 2 retained coefficients ['n', 'b20', 'b02', 'I2', 'pp']
+N kappa and H powers 1 1 retained coefficients ['n', 'b20', 'b02', 'I2', 'pp']
+N kappa and H powers 2 1 retained coefficients ['n', 'b20', 'b02', 'I2', 'pp']
+all leading polynomials have the stated two gradings
+kappa = 0 integrals and forcing identities checked
+signed family 0 checked
+signed family 1 checked
+square-root family checked
+indicial (1, 0, 1) (-8/3, [(z - 2, 1), (z, 2), (z - 4, 2)])
+indicial (1, 1, 1) (-8/3, [(z, 1), (z + 2, 1), (z - 2, 3)])
+indicial (1, 2, 2) (-8/3, [(z, 1), (z - 1, 1), (z + 2, 1), (z^2 - 2, 1)])
+indicial (1, 2, 1) (-8/3, [(z + 4, 1), (z^2 + 2*z - 16, 1), (z, 2)])
+quadratic incoming G, kappa 0
+  p,q 0 1 1/2
+  p,q 1 0 0
+  p,q 2 0 0
+  p,q 3 0 0
+{'M0': 12*A - 576, 'N0': -64/5*A + 3072/5, 'M2': 2*F, 'N2': -16/15*F, 'N3': 3/5*T}
+kappa = 1 integrals and forcing identities checked
+Q leading family verified
+C leading family verified
+M leading family verified
+N leading family verified
+plateau M constant (-32, [(y0 - y1, 1), (y0 + y1, 1), (y0^2 + y1^2, 1), (y0, 2)])
+plateau Q linear 0
+plateau C linear 0
+plateau M linear 2*F + 32*b
+conic M -J*A*z^3*y0^6 + 2*F*z*y0^4 + 32*z^4*y0^6 - 8*z^3*y0^6 + 128*z^2*y0^6 + 64*z*y0^6
+quadratic incoming G, kappa 1
+  p,q 0 1 1/2
+  p,q 1 0 0
+  p,q 2 0 0
+  p,q 3 0 0
+{'M0': 12*A - 576, 'N0': -64/5*A + 3072/5, 'M2': 2*F, 'N2': -16/15*F, 'N3': 3/5*T, 'M4': 3/2*A - 168, 'N4': -24/5*A + 128}
+passed

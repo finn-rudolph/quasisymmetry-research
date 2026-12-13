@@ -1,17 +1,23 @@
 """Transverse Taylor calculation near G=C+H/4, T=D+B/R.
 
-Freeze c=t^m, normalized derivative c*D/(jn).
+Freeze a scalar c of order t^m, normalized derivative c*D/(jn).
 A,F include -(S+e) and K, l=1/[K(S+e)], H=c^2 K/n^2.
+The direct cubic amplitude L is named T in this script.
 """
 from lift import *
 
-def model(labels='QCMN',jet=8):
-    c=Chart(extra='l r')
+def model(labels='QCMN',jet=7):
+    c=Chart(extra='l')
     a,f=get_rows(labels)
+    for tag,row in f.items():
+        v=max(i for i in range(10) for s in 'PQ' if row.degrees()[a.idx[s+str(i)]]>0)
+        assert v==dict(Q=2,C=3,M=3,N=5)[tag]
+        z=a.sub(row,a3=a.z,b3=a.z,c3=a.z,d3=a.z)
+        assert row-z==((3*a.g['c3']-a.g['a3'])/5 if tag=='N' else a.z)
     raw=layers(c,c.faces(a,f,loss=99))
     P,Q,A,F,L,S,e,t,H,l=c.get('P0 Q0 A F T S e c H l')
     out={}
-    # Truncate by total degree in c,l, leaving full H,F.
+    # Truncate by total degree in c,l, leaving full H,F for now.
     for (j,k),rows in raw.items():
         if j+k>2:continue
         extra=c.one
@@ -34,9 +40,10 @@ def model(labels='QCMN',jet=8):
     c.d={s+str(i):c.g[s+str(i+1)] for s in 'PQ' for i in range(9)}
     c.block=['P9','Q9']
     c.d.update(A=(2*P-t*S-2*t*l*(S+e)+2*l*Q)*A,
-               F=(2*P+t*(e-S)+2*l*Q)*F, T=3*t*e*L,
+               F=(2*P+t*(e-S)-2*t*l*(S+e)+2*l*Q)*F, T=3*t*e*L,
                S=t*(S*S-1)+2*l*(S+e)*Q,
-               H=(2*P-2*t*S)*H, l=-2*P*l+t*(S+e)*l-2*l*l*Q)
+               H=(2*P-2*t*S-2*t*l*(S+e))*H,
+               l=(-2*P+t*(S+e)+2*t*l*(S+e)-2*l*Q)*l)
     ans={}
     for tag,row in out.items():
         row=trunc(row)
@@ -64,16 +71,16 @@ def evalpoint(c,pt,dbar):
     return env
 
 
-def solve(c,fs,jet,pt=(3,5,4),d=1,quadratic=True,show=True):
+def solve(c,fs,jet,pt=(3,5,4),d=1,quadratic=True):
     env=evalpoint(c,pt,d)
     # Work in the slice T=T0, U=-T_1/(2P)=T0-D. Thus T_1=-2P U,
-    # P^2-T^2-H/4=-1+r and T=P-Q.
+    # P^2-T^2-H/4=-1 and T=P-Q.
     p,y,u=env['P0'],env['P0']-env['Q0'],env['P0']-env['Q0']-d
     vars0=['P1']+[k+str(i) for i in range(2,jet+1) for k in 'PQ']+['A']
     extra=['H','F','T','c','l']
     coords=['P0','Q0','Q1']+vars0+extra
-    rr,H=c.get('r H')
-    dp=(rr+H/4)/(2*scalar(p))
+    dp=c.H/(8*scalar(p))
+    dp2=-dp**2/(2*scalar(p))
     de={k:c.g[k] for k in extra}
     de.update(P0=dp,Q0=dp,Q1=2*u*dp)
     grad={}
@@ -84,10 +91,8 @@ def solve(c,fs,jet,pt=(3,5,4),d=1,quadratic=True,show=True):
         grad[tag]=g
         mat.append([scalar(g[k]+(g['Q1'] if k=='P1' else c.z)) for k in vars0])
         rhs.append(c.red(sum((g[k]*v for k,v in de.items()),c.z)))
-    J=fmpq_mat(mat)
-    rref,rank=J.transpose().rref()
-    assert rank==len(vars0)
-    piv=[next(i for i,v in enumerate(row) if v) for row in rref.tolist()[:rank]]
+    piv=[i for i,tag in enumerate(fs) if tag[0] in 'QC' or tag in ('M0','M1','M2')]
+    assert len(piv)==len(vars0)
     inv=fmpq_mat([mat[i] for i in piv]).inv().tolist()
     def solve_linear(b):
         sol=[c.red(sum((-q*b[i] for q,i in zip(row,piv) if q),c.z)) for row in inv]
@@ -97,28 +102,17 @@ def solve(c,fs,jet,pt=(3,5,4),d=1,quadratic=True,show=True):
             if v:err[tag]=v
         return sol,err
     sol,err=solve_linear(rhs)
-    if show:
-        print('Point',pt,'D',d,'pivots',[list(fs)[i] for i in piv])
-        for tag,f in list(err.items())[:6]:print('lin',tag,f)
-    if not quadratic:return err,sol,grad
+    print('Point',pt,'D',d,'pivots',[list(fs)[i] for i in piv])
+    if not quadratic:return err,None
     assert all(not c.sub(v,T=c.z) for v in err.values()),err
     de.update(dict(zip(vars0,sol)))
     de['Q1']+=de['P1']
-    de={k:c.sub(f,T=c.z) for k,f in de.items()}
-    # dr = 2P dP - 2T dT - dH/4, Dbar = T + (DT)/(2P)
-    # report the field on r=C+Dbar^2 in this frozen scale
-    baseP,baseY=env['P1'],env['P1']-env['Q1']
-    dP,dY=de['P1'],de['P1']-de['Q1']
-    dY2=de['P2']-de['Q2']
-    dd = dY+(dY2+2*u*dP)/(2*scalar(p))-dp*(env['P2']-env['Q2']+2*u*baseP)/(2*scalar(p)**2)
-    dr = 2*p*dP+2*dp*baseP-2*y*dY-p*H/2+2*d*dd
-    if show:
-        print('Ddot',c.red(dd))
-        print('rdot',c.red(dr))
-        print('Adelta',de['A'])
+    # Hessian contraction along the solved first variation, plus
+    # the scalar square root in P0, Q0 and its contribution to Q1.
     b2=[]
     for tag,f in fs.items():
-        y0=c.z
+        g=grad[tag]
+        y0=(g['P0']+g['Q0']+2*u*g['Q1'])*dp2
         for i,k in enumerate(coords):
             x=c.diff(f,k)
             if not x or not de[k]:continue
@@ -130,9 +124,7 @@ def solve(c,fs,jet,pt=(3,5,4),d=1,quadratic=True,show=True):
             y0+=h*de[k]
         b2.append(c.red(y0))
     _,e2=solve_linear(b2)
-    if show:
-        for tag,f in list(e2.items())[:3]:print('quadratic',tag,len(f),f)
-    return err,e2,c.red(dr),c.red(dd),de
+    return err,e2
 
 def trim(c,f):
     # H*l=c^2/(n^2*(S+e)) = B*c^2

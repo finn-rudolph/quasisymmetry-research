@@ -15,7 +15,7 @@ with the following properties.
 
 * On each open interval one can use a finite list of leading tuples
   of the form $t^{-m_i(\beta)}c_i R^{b_i}$ with $m_i$ affine,
-  $m_i'=b_i$ and $c_i\in L^*$. At surd powers of $R$ choose roots
+  $m_i'=b_i$ and $c_i\in L^*$. At rational powers of $R$ choose roots
   compatibly, once for all entries. Here and below the list is exactly
   the list of leading tuples of the field embeddings with repetitions.
 * At a wall, with an incoming interval on the left, every incoming
