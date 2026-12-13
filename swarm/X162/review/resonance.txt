@@ -1,0 +1,12 @@
+Complex disk finished degree 2
+Complex disk finished degree 3
+Complex disk finished degree 4
+Q C M N terms [48, 269, 881, 2392]
+g 1/2 Q1 pivot -8/3 V 1/4*Z^2*A + Z*T*d0*h + 21/4*Z*T*h C1 -1/2*Z^3*B - 1/8*Z*h
+g -1 Q1 pivot 4/3 V -1/2*Z^2*A - 2*Z*T*d0*h + 18*Z*T*h C1 -1/2*Z^3*B + 3/4*Z*d0*h - 13/2*Z*h
+M1 18*Z*T*h*b20 + 3*Z*T*h required pp -4/3
+x2 multiplier before fixing d0 -1/15*d0^2 + 62/45*d0 - 104/15
+full coefficient of t^2 with b20 and F free 31/30*Z^4*A^2 + 6/5*Z^3*T*A*h*b20 + 11/45*Z^3*T*A*h + 22/15*Z^3*T*A*I2 + 3/5*Z^2*j*h^2*e31 - 7/5*Z^2*j*h^2*e13 - 2/15*Z^2*h^2*pp2 - 4/15*Z^2*h^2*b20^2 + 326/45*Z^2*h^2*b20 - 88/15*Z^2*h^2*c12 - 16/15*Z^2*h^2*e22 + 8/5*Z^2*h^2*e04 - 344/45*Z^2*h^2 + 22/45*Z^2*h*I2 - 2/3*Z^2*I2^2
+[t^2 Z^4] 31/30*A^2
+PASS
+elapsed 10.45 s, peak 417124 KiB

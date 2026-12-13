@@ -1,0 +1,5 @@
+level6 plateau elapsed 112.64 s, peak 1619856 KiB
+PASS plateau identical
+PASS 8 documents, 352 local links, 68 external files pinned.
+sources.py elapsed 0.16 s
+All lane inputs and manifest paths tracked.

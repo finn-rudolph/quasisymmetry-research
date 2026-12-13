@@ -1,4 +1,4 @@
-Last updated 2026-12-13 08:28 by the orchestrator
+Last updated 2026-12-13 08:32 by the orchestrator
 
 # Round 22: lanes
 
@@ -50,13 +50,14 @@ cover both singular ranks of the Hessian of the action primitive. [X151](../../s
 reduce the definite case to a constant nonzero integer relative phase speed near the axis with a
 nonzero degree-one transported pair. [X160](../../swarm/X160/REVIEW.md) forces the differential field
 of the axial Taylor series to have transcendence degree two at every point. [X158](../../swarm/X158/REVIEW.md)
-then forces unbounded tilt at every clock endpoint over generic curvature. The actual
-coverage from the original angular hypotheses is being audited by [X162](../../swarm/X162/BRIEF.md).
+then forces unbounded tilt at every clock endpoint over generic curvature. [X162](../../swarm/X162/REVIEW.md)
+verified the implication from the original hypotheses, including the constant-pressure extension.
 
 [X161's referee](../../swarm/X161/REVIEW.md) accepted the stronger four-row theorem.
 An active first pair requires transcendence degree one at level five and cannot survive
 level six. This argument bypasses the tilt split. The [X163 pilot](../../swarm/X163/BRIEF_NOTES.md)
-is archived without a research launch. [X162's audit](../../swarm/X162/proof.md) is under independent review.
+is archived without a research launch. [X162's short proof](../../swarm/X162/proof.md) gives the full implication.
+Use the corrected regularity statement at [S6 line 945](strategy/strategy.tex#L945).
 
 The user also asked on 13 Dec whether pressure nonconstancy is necessary. [X164](../../swarm/X164/BRIEF.md)
 checks the extension to constant pressure with nonzero curl, including rational plateaus.
@@ -106,5 +107,5 @@ this table: the ID in the first column, the State in the last, starting with END
 | X159 | S6 §7.3. Can quadratic transport support a noncircular pressure axis? | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 04:40, 5 h | ENDED 06:30, 61,168,536 tokens. ACCEPTED quadratic-first transport impossible on real level-six germs, both denominators. [Astra xhigh referee](../../swarm/X159/REVIEW.md) 13,497,241 tokens. |
 | X160 | S6 §7.3. First-degree transport in transcendence degree three | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-13 04:58, 5 h | ENDED 06:16, 36,774,437 tokens. ACCEPTED dimension three excluded at level five. First-degree transport forces dimension two at level six. [Astra xhigh referee](../../swarm/X160/REVIEW.md) 10,928,891 tokens. |
 | X161 | First-degree transport in dimension two with unbounded tilt | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-13 06:39, 5 h | ENDED 07:47, 36,014,765 tokens. ACCEPTED four-row theorem with field hypotheses. No real first-pair germ at level six. [Astra xhigh referee](../../swarm/X161/REVIEW.md) 6,735,006 tokens. |
-| X162 | Review lane. Does the case split prove the full angular implication in Question 1? | repository, Astra persistent, 12-15, 2 GB, cluster | 2026-12-13 06:48, 5 h | ENDED 08:16, 44,115,490 tokens. [Audit](../../swarm/X162/result.md) finds no gap in the pressure implication and proposes the force-free extension. Astra xhigh referee running. |
+| X162 | Review lane. Does the case split prove the full angular implication in Question 1? | repository, Astra persistent, 12-15, 2 GB, cluster | 2026-12-13 06:48, 5 h | ENDED 08:16, 44,115,490 tokens. ACCEPTED global rotation of field and given tori, including constant pressure and force-free current. [Astra xhigh referee](../../swarm/X162/REVIEW.md) 8,912,243 tokens. |
 | X164 | Review lane. Is any pressure variation needed in the angular argument? | repository, Astra xhigh, 8-11, 2 GB, cluster | 2026-12-13 07:59, 2 h | ENDED 08:28, 17,195,539 tokens. [Audit](../../swarm/X164/result.md) supports constant pressure, reverse implication to (N) and two nonclosing P5 controls. Astra xhigh referee running. |

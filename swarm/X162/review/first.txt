@@ -1,0 +1,50 @@
+Verifying terminal
+swarm/sw: line 188: ulimit: virtual memory: cannot modify limit: Operation not permitted
+PASS terminal identical
+Verifying cartesian
+swarm/sw: line 188: ulimit: virtual memory: cannot modify limit: Operation not permitted
+PASS cartesian identical
+Verifying faces
+swarm/sw: line 188: ulimit: virtual memory: cannot modify limit: Operation not permitted
+PASS faces identical
+Verifying ordinary_check
+swarm/sw: line 188: ulimit: virtual memory: cannot modify limit: Operation not permitted
+PASS ordinary_check identical
+Verifying four
+swarm/sw: line 188: ulimit: virtual memory: cannot modify limit: Operation not permitted
+PASS four identical
+Verifying bounded
+swarm/sw: line 188: ulimit: virtual memory: cannot modify limit: Operation not permitted
+PASS bounded identical
+Verifying last
+swarm/sw: line 188: ulimit: virtual memory: cannot modify limit: Operation not permitted
+PASS last identical
+Verifying corner
+swarm/sw: line 188: ulimit: virtual memory: cannot modify limit: Operation not permitted
+PASS corner identical
+Verifying quartic
+swarm/sw: line 188: ulimit: virtual memory: cannot modify limit: Operation not permitted
+PASS quartic identical
+Verifying level6 variable
+swarm/sw: line 188: ulimit: virtual memory: cannot modify limit: Operation not permitted
+PASS variable identical
+Verifying level6 plateau
+swarm/sw: line 188: ulimit: virtual memory: cannot modify limit: Operation not permitted
+Traceback (most recent call last):
+  File "swarm/X162/review/copy.3y8Pvm/level6.py", line 72, in <module>
+    check(sys.argv[1]=="plateau")
+  File "swarm/X162/review/copy.3y8Pvm/level6.py", line 52, in check
+    expected=r.step(m)
+             ^^^^^^^^^
+  File "rounds/R22/strategy/review/rows.py", line 162, in step
+    f=self.red(self.coeff(c,x=m-2,y=1)*self.L*self.h)/(m*(m-1))
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "rounds/R22/strategy/review/rows.py", line 50, in coeff
+    out[tuple(a)]=c
+        ^^^^^^^^
+MemoryError
+cmp: EOF on ‘-’ after byte 475, line 9
+Run or transcript comparison failed at level6 plateau
+Command exited with non-zero status 3
+verify.sh elapsed 289.11 s
+cmp: EOF on ‘-’ after byte 446, line 21

@@ -71,15 +71,15 @@ on 8e95003, the R21 close. R21's files are frozen.
   level five with the first pair. Dimension exactly two at level six by X152.
 - X161 and referee finished 07:47 and 08:00. ACCEPTED four-row theorem after field
   hypotheses. First pair would require transcendence degree one at level five,
-  impossible at level six. The argument bypasses X158 tilt analysis. Await X162
-  composition verdict. All local cases individually accepted.
-- X162 ended 08:16. CLAIM full affirmative answer to Q1 without gaps in the
-  composition, new axial criterion and force-free extension. Astra xhigh referee
-  on 12–15, 2 GB. See proof.md, criterion.md, force_free.md and result.md.
+  impossible at level six. The argument bypasses X158 tilt analysis.
+- X162 and referee finished 08:16 and 08:30. ACCEPTED Q1 affirmative, global rotation
+  for field and given tori, including constant pressure and force-free current. The
+  separate physical tests in criterion.md are accepted. S6 l945 updated 08:32,
+  smooth multiplier even for a flat action primitive. See review links and clarifications.
 - X163 pilot archived, no research launch needed after X161 acceptance.
 - X164 ended 08:28. CLAIM nonconstant pressure unnecessary, no dependence on
   (N), direct implication to (N), P5 corollary and controls. See vacuum.md.
-  Astra xhigh referee on 8–11, 2 GB. X162 and X164 alone await review.
+  Astra xhigh referee on 8–11, 2 GB. Only X164 awaits review.
 - User 08:04 requested close after all agents and reviews finish. No more lanes
   planned. Use fresh Astra agents per rules/close, including Q5 and results of X164.
   Keep the numbered questions and add concise updated status and links as in R21.
