@@ -1,4 +1,4 @@
-Last updated 2026-12-13 08:32 by the orchestrator
+Last updated 2026-12-13 08:44 by the orchestrator
 
 # Round 22: lanes
 
@@ -33,57 +33,45 @@ Use the corrected coefficient $-24/A_0$ in S6 (q4) and Q5 §3c and graph proposa
 - [Job 32790516](JOBS.md) is running the separate paranoid comparator check of QS.N. If it succeeds,
   record the result at the close in the round record and the note on [a221f893].
 
+## Outcome
+
+[Question 1](../../OPEN_QUESTIONS.md#L25) is settled under the stated smooth angular
+filling hypotheses. [X162's proof](../../swarm/X162/proof.md) and [referee](../../swarm/X162/REVIEW.md)
+give one rotation group preserving the field and every given torus. On 13 Dec the user
+asked whether pressure variation is necessary. [X164's referee](../../swarm/X164/REVIEW.md)
+also confirms the force-free case, independence from (N) and both deductions of (N).
+
+[X154](../../swarm/X154/REVIEW.md) and [X155](../../swarm/X155/REVIEW.md) reduce the
+problem to proving circularity. [X156](../../swarm/X156/REVIEW.md) and
+[X157](../../swarm/X157/REVIEW.md) handle both singular ranks. On a definite disk,
+[X151](../../swarm/X151/REVIEW.md), [X153](../../swarm/X153/REVIEW.md),
+[X152](../../swarm/X152/REVIEW.md) and [X159](../../swarm/X159/REVIEW.md)
+leave an initial plateau of nonzero integer relative speed with a first transported pair.
+[X160](../../swarm/X160/REVIEW.md) and [X161](../../swarm/X161/REVIEW.md) exclude
+that possibility. [X158](../../swarm/X158/REVIEW.md) supplies additional exclusions.
+The [X163 pilot](../../swarm/X163/BRIEF_NOTES.md) was archived without a research launch.
+The proof of the last step bypasses the tilt split. Use the corrected multiplier
+regularity at [S6 line 945](strategy/strategy.tex#L945).
+
 ## Next lanes
 
-The user authorized Astra on open items of [S6's research list](strategy/strategy.tex#L354)
-and on especially important, interesting follow-ups from lanes or referees. Choose effort by
-difficulty and expected length. Follow [Q5's priorities and qualifications](strategy/REVIEW.md#next-steps).
-For [Question 1](../../OPEN_QUESTIONS.md#L25) require one fixed helicity on **every** regular torus. The pressure profile can have flat
-intervals. A proof must recover one rotation axis for the field and the given tori throughout the solid.
-The [R16](../R16/LANES.md#L37) and [R17](../R17/LANES.md#L29) pressure proposals were
-[parked during the vacuum work](../R18/LANES.md#L32).
+Proposals for later rounds, subject to the next aim. None is required to close R22.
 
-[X154](../../swarm/X154/REVIEW.md) and [X155](../../swarm/X155/REVIEW.md) reduce the question to
-circularity of the axis. [X156](../../swarm/X156/REVIEW.md) and [X157](../../swarm/X157/REVIEW.md)
-cover both singular ranks of the Hessian of the action primitive. [X151](../../swarm/X151/REVIEW.md#10-application--accepted-within-the-stated-coverage),
-[X153](../../swarm/X153/REVIEW.md), [X152](../../swarm/X152/REVIEW.md) and [X159](../../swarm/X159/REVIEW.md)
-reduce the definite case to a constant nonzero integer relative phase speed near the axis with a
-nonzero degree-one transported pair. [X160](../../swarm/X160/REVIEW.md) forces the differential field
-of the axial Taylor series to have transcendence degree two at every point. [X158](../../swarm/X158/REVIEW.md)
-then forces unbounded tilt at every clock endpoint over generic curvature. [X162](../../swarm/X162/REVIEW.md)
-verified the implication from the original hypotheses, including the constant-pressure extension.
-
-[X161's referee](../../swarm/X161/REVIEW.md) accepted the stronger four-row theorem.
-An active first pair requires transcendence degree one at level five and cannot survive
-level six. This argument bypasses the tilt split. The [X163 pilot](../../swarm/X163/BRIEF_NOTES.md)
-is archived without a research launch. [X162's short proof](../../swarm/X162/proof.md) gives the full implication.
-Use the corrected regularity statement at [S6 line 945](strategy/strategy.tex#L945).
-
-The user also asked on 13 Dec whether pressure nonconstancy is necessary. [X164](../../swarm/X164/BRIEF.md)
-checks the extension to constant pressure with nonzero curl, including rational plateaus.
-
-### Alternatives if a gap remains
-
-- **Area preservation.** Can Euclidean flatness and periodicity force $K(|K|^2)=0$ for the normalized
-  symmetry generator on a regular tube with the full current profile? Try integrating the remaining
-  curvature equations along the circle action. [X77](../../knowledge/graph/6628b8e7.md) then gives a
-  Killing field where $B\cdot K\ne0$. Check any identity against the
-  [curved counterexamples](../../swarm/X77/REVIEW.md#L315).
-
-### Conditional pressure work
-
-- **Spatial search.** Before [S6 §8.1](strategy/strategy.tex#L441) uses M178 in bulk,
-  [correct the closure flags and input bounds](../../swarm/M178/REVIEW.md#next-steps).
-  Compare intrinsic and spatial solutions with independent resolution checks. Treat identity
-  rotation separately and require both returns on the full circuit.
-- **Finite tests.** [S6 §7.7](strategy/strategy.tex#L429) keeps the crossing test only if a new
-  reduction saves a parameter or a degree, e.g. via [X82's axial strain test](../../knowledge/graph/f169f79b.md).
-  [Theorem $A_p$](../../knowledge/graph/190c9e49.md) assumes stellarator symmetry
-  and the open $(AX_p)$. Spend cluster time on a test that distinguishes proposed families, with known
-  controls. [M141's late review](../../swarm/M141/REVIEW.md#L349) shows why one prime can miss
-  entire components. A mod-19 census alone cannot establish real rigidity.
-  The [varying-$T_q$ slice at 29](../../swarm/M141/REVIEW.md#L467) would test the search on
-  a non-real family.
+- **An interior QS shell with current.** [Question 2.a](../../OPEN_QUESTIONS.md#L37).
+  [X164](../../swarm/X164/REVIEW.md#open-questions-and-next-steps) suggests starting
+  with nonvacuum force-free shells. Can one force a rotational subinterval on a
+  transverse rational band without QS at the core? Check the precise continuation
+  hypotheses of [X155](../../swarm/X155/REVIEW.md).
+- **An isodynamic torus.** [X162](../../swarm/X162/REVIEW.md#open-questions)
+  asks whether a rotation can continue through one constant-strength torus separating
+  two angular regions. Compare finite and infinite orders of Fourier vanishing.
+- **Closure at level five.** For the real moving families at nonzero pressure slope,
+  can a spatially closed axis survive? See [X164](../../swarm/X164/REVIEW.md#open-questions-and-next-steps).
+  Require both the frame and the position to return. Verify numerical errors
+  independently as [M178's referee](../../swarm/M178/REVIEW.md#next-steps) recommends.
+- **Level four with transport.** [X164](../../swarm/X164/REVIEW.md#open-questions-and-next-steps)
+  asks about a real germ with degree-one transport and a spatially closed
+  quadratic example at zero pressure. These are questions about finite tests.
 
 ## Lanes
 
@@ -108,4 +96,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X160 | S6 §7.3. First-degree transport in transcendence degree three | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-13 04:58, 5 h | ENDED 06:16, 36,774,437 tokens. ACCEPTED dimension three excluded at level five. First-degree transport forces dimension two at level six. [Astra xhigh referee](../../swarm/X160/REVIEW.md) 10,928,891 tokens. |
 | X161 | First-degree transport in dimension two with unbounded tilt | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-13 06:39, 5 h | ENDED 07:47, 36,014,765 tokens. ACCEPTED four-row theorem with field hypotheses. No real first-pair germ at level six. [Astra xhigh referee](../../swarm/X161/REVIEW.md) 6,735,006 tokens. |
 | X162 | Review lane. Does the case split prove the full angular implication in Question 1? | repository, Astra persistent, 12-15, 2 GB, cluster | 2026-12-13 06:48, 5 h | ENDED 08:16, 44,115,490 tokens. ACCEPTED global rotation of field and given tori, including constant pressure and force-free current. [Astra xhigh referee](../../swarm/X162/REVIEW.md) 8,912,243 tokens. |
-| X164 | Review lane. Is any pressure variation needed in the angular argument? | repository, Astra xhigh, 8-11, 2 GB, cluster | 2026-12-13 07:59, 2 h | ENDED 08:28, 17,195,539 tokens. [Audit](../../swarm/X164/result.md) supports constant pressure, reverse implication to (N) and two nonclosing P5 controls. Astra xhigh referee running. |
+| X164 | Review lane. Is any pressure variation needed in the angular argument? | repository, Astra xhigh, 8-11, 2 GB, cluster | 2026-12-13 07:59, 2 h | ENDED 08:28, 17,195,539 tokens. ACCEPTED arbitrary pressure, two independent deductions of (N), and sharper real P5 classification. [Astra xhigh referee](../../swarm/X164/REVIEW.md) 9,493,559 tokens. |

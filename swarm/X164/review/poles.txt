@@ -1,0 +1,6 @@
+bounded full speed, H^4(Q3+6n C32) through H^2 -12*H^2*J*n^2*c21 + 12*H^2*n^2*c30 - 12*H^2*n^2*c12 - 2*H^2*n^2
+divergent QCMN first coefficients 8 12 32 39
+pivot Q 2/3*n^2
+pivot C -1/2*n^2
+pivot N 3/5*J*n^3
+PASS both logarithmic tests

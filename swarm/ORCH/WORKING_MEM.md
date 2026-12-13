@@ -77,9 +77,10 @@ on 8e95003, the R21 close. R21's files are frozen.
   separate physical tests in criterion.md are accepted. S6 l945 updated 08:32,
   smooth multiplier even for a flat action primitive. See review links and clarifications.
 - X163 pilot archived, no research launch needed after X161 acceptance.
-- X164 ended 08:28. CLAIM nonconstant pressure unnecessary, no dependence on
-  (N), direct implication to (N), P5 corollary and controls. See vacuum.md.
-  Astra xhigh referee on 8–11, 2 GB. Only X164 awaits review.
+- X164 and referee finished 08:28 and 08:43. ACCEPTED nonconstant pressure
+  unnecessary, no dependence on (N), both deductions of (N), real P5 sharpening
+  including degree one excluded and the four zero-slope nonclosing geometries.
+  This answers X159 question 3 and X162 P5 question. No outstanding reviews.
 - User 08:04 requested close after all agents and reviews finish. No more lanes
   planned. Use fresh Astra agents per rules/close, including Q5 and results of X164.
   Keep the numbered questions and add concise updated status and links as in R21.

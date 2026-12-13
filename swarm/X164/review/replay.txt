@@ -1,0 +1,20 @@
+
+real	0m3.973s
+user	0m3.918s
+sys	0m0.042s
+check5 reproduced byte for byte
+
+real	0m2.920s
+user	0m2.784s
+sys	0m0.061s
+slope reproduced byte for byte
+
+real	0m1.228s
+user	0m1.127s
+sys	0m0.097s
+PASS both logarithmic tests
+
+real	0m11.668s
+user	0m11.496s
+sys	0m0.144s
+PASS
