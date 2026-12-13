@@ -20,7 +20,10 @@ Round files through R22 are frozen.
   P5 spatial closure remain open. The referee’s extra P4 calculation is CLAIM.
   X161 review/test_poles.py uses duplicate symbols. X165's referee reproduced the
   original results after disambiguation. Do not use the helper unmodified for extensions.
-  The user wants the same X165 agent to assess C¹. See swarm/X165/INBOX.md.
+  Resumed the original X165 at 2026-12-13 11:19 on C¹ per swarm/X165/INBOX.md
+  (Astra xhigh, 0-3, 2 GB, 190 min left), with a fresh xhigh referee queued.
+  First session saved in result_1.md and REVIEW_1.md. Count Codex usage only once
+  across the session. Its first referee used 11,886,407 tokens.
 - X166 (Astra persistent, cores 4-7, 3 GB, 5 h) assesses relevance to stellarator
   design and possible research directions, including new optimization metrics (user request in INBOX).
   A finding of no direct practical implications is welcome.
