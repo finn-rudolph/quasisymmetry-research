@@ -1,0 +1,9 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+round 0 axis 0 rank 152 changes 152 n 153 434
+round 0 axis 1 rank 154 changes 2 n 304 434
+round 0 axis 3 rank 154 changes 0 n 306 434
+round 1 axis 0 rank 154 changes 0 n 418 434
+round 1 axis 1 rank 154 changes 0 n 306 434
+round 1 axis 3 rank 154 changes 0 n 306 434
+no target

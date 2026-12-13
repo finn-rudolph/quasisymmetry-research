@@ -1,4 +1,4 @@
-STATUS 02:03 | now: finite Y angular tests | since last: also Y=0 A=V=1 direction excluded Lemma O, X153 see angular_lift.md | next: finite Y variants
+STATUS 02:24 | now: audit combined proof | since last: level5.md classifies ALL moving geometries via X153, ten rows locally rigid, exact fifth_cert.py | next: independent checks and referee guide
 # X151 research log
 
 Start 2026-12-12 22:52 EST. Use the earlier brief deadline, 03:51 EST on the 13th.
@@ -387,3 +387,44 @@ formula and excludes the X=Y=B=0, V=A=1 case. Its nonzero
 w(t) gives c,ell exactly in higher-order terms, then a 6 by 6
 normal determinant is a nonzero rational at t=Jv-1=1.
 [Checker](alt_cert.py), [output](alt_cert.txt). No active runs.
+
+## 02:24 — Theorem P, classification one level earlier
+
+Inbox checked. ORCH, [level5.md](level5.md) plus X153's
+[Proposition S](../X153/boundary.md) and Theorem M now appear to
+give a classification of **all** smooth real variable-curvature
+germs through P5. Only the M23 zero-quadrupole family and the
+unique X31 frequency-separated point (up to reflection) remain.
+The latter cannot close in space by [the moment](BRIEF_NOTES.md).
+Neither passes the ten identities even locally. The shorter path
+at P6 is X153 + Theorem M + Theorem L + X31, using X87's accepted
+full-speed exclusion. X153 has another proof of M.
+No equilibrium coverage claim. All my arguments are CLAIM pending
+independent review. No active computation or cluster request.
+
+The new proof handles X87's last two all-bounded pole types with
+purely level-five information. At full speed a second different pole
+has incompatible profiles already at leading orders. At half speed
+use Riccati and three reduced rows through order five in 1/k² against
+a fast pole, order four against a linear tilt. [fifth_cert.py](fifth_cert.py)
+checks the exact characteristic-zero resultant gcds in
+[fifth_cert.txt](fifth_cert.txt) using fresh X87 polynomials,
+including reflection of negative transform. Exploratory variants
+[slow_gb.py](slow_gb.py) and [slow_low.py](slow_low.py)
+also found rational units by Singular, with larger sets of rows
+or the same reduced constraints. With only bounded poles the
+quadrupole norm is constant by compactness. Its positive case
+forces the meromorphic function k²(p-x/2) to be constant with
+purely imaginary limit at infinity and real on a real arc. It
+vanishes. Thus T-n/(2k²) is regular everywhere on the compact
+curve. The two families follow. No level-six elimination is needed
+to get the classification.
+
+I tested extra boundary rows at (P) via p_rows, p_extra, p_lead
+and p_span. The mixed residuals at weighted degree eleven and
+successive divisions by guard coordinates generated the full
+space modulo 65521. This was a search, no inference. X153 instead
+obtained exact product identities and the complete surface argument.
+The earlier probes ang_generic, ang_iso, ang_circles did not give
+a full-rank normal obstruction on the finite Y curves. X153 uses the
+fast point. I will now check for gaps and assemble replay guidance.

@@ -1,0 +1,7 @@
+round 0 axis 0 rank 504 changes 504 n 519 882
+round 0 axis 1 rank 575 changes 71 n 1168 882
+round 0 axis 3 rank 583 changes 8 n 1247 882
+round 1 axis 0 rank 854 changes 271 n 2191 882
+round 1 axis 1 rank 870 changes 16 n 2094 882
+round 1 axis 3 rank 870 changes 0 n 2110 882
+round 2 axis 0 rank 882 changes 12 n 4342 882

@@ -1,0 +1,24 @@
+constant [('Ric', 0), ('Q', 0), ('C', 0), ('M', 0), ('C43', 0)]
+fast {H: -13/3, W: -35/3, C: -25/2, L: 52/3, d: 7}
+begin 3
+1 M 7 nu4 Z2 F1 b201
+2 Ric 9 ni4 Z3 F1 b201
+2 M 23 nu6 ni2 Z4 A1 F1 b202
+3 Q 35 nu4 ni4 Z5 A1 F1 b203
+3 M 60 nu8 ni4 P1 Z6 A1 F2 b203
+4 M 127 nu10 ni6 P1 Z8 A2 F2 b204
+5 M 268 nu12 ni8 P1 Z10 A2 F3 b205
+pivot M1 F 24
+pivot M2 A 5184*N
+pivot M3 P 808704*N
+Ric2 8 b201 N1 Z3
+     144*b20*Z - 5844*b20 + 72*N*Z - 1305*N - 288*Z^3 + 3564*Z^2 + 8438*Z + 351350
+Q3 29 b203 N2 Z5
+M4 71 b204 N4 Z8
+M5 122 b205 N5 Z10
+input ['b20', 'N', 'Z'] sizes [8, 29, 71, 122]
+Singular True  2.18 77488 12130c2fe195d5afbb663ccb800a35eeabeaa19a3e0c9cfafafc1a5ac7cd8ea8
+dim -1
+size 1
+vdim 0
+basis 1
