@@ -1,4 +1,4 @@
-Last updated 2026-12-12 23:31 by the orchestrator
+Last updated 2026-12-12 23:33 by the orchestrator
 
 # Round 22: lanes
 
@@ -35,7 +35,7 @@ at the close, including the X34 upgrade, all eight singular lifts at 17 and the 
 
 The user authorized Astra on open items of [S6's research list](strategy/strategy.tex#L354)
 and on especially important, interesting follow-ups from lanes or referees. Choose effort by
-difficulty and expected length. X152's brief writer is testing §7.3. The broader shortlist is still here.
+difficulty and expected length. Follow [Q5's priorities and qualifications](strategy/REVIEW.md#next-steps).
 For [Question 1](../../OPEN_QUESTIONS.md#L25) require one fixed helicity on **every** regular torus. The pressure profile can have flat
 intervals. A proof must recover one rotation axis for the field and the given tori throughout the solid.
 The [R16](../R16/LANES.md#L37) and [R17](../R17/LANES.md#L29) pressure proposals were
@@ -43,12 +43,6 @@ The [R16](../R16/LANES.md#L37) and [R17](../R17/LANES.md#L29) pressure proposals
 
 ### First choices for Question 1
 
-- **Closed field lines.** [S6 §7.3](strategy/strategy.tex#L380) proposes trying a construction at
-  constant rational transform with denominator 1 or 2, retaining the allowed homogeneous modes.
-  On an interval with nonzero pressure gradient, does angular QS force the full
-  current profile used by X77 and X82? [X145](../../knowledge/graph/caa0259d.md) excludes resonance
-  there. All lines can still close. Can the term $h\,d\Psi$ with $B(h)=0$ in
-  [X76, verdict 8, accepted in outline](../../swarm/X76/REVIEW.md#L128) survive Euclidean force balance?
 - **Area preservation.** Can Euclidean flatness and periodicity force $K(|K|^2)=0$ for the normalized
   symmetry generator on a regular tube with the full current profile? Try integrating the remaining
   curvature equations along the circle action. [X77](../../knowledge/graph/6628b8e7.md) then gives a
@@ -97,3 +91,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M178 | Spatial closure for periodic curvature and torsion | repository, Opus xhigh, 4-7, 1 GB, cluster | 2026-12-12 22:51, 2 h | ENDED 23:21, 136 turns, 1,833,490 ms, USD 7.19. [Closure checker](../../swarm/M178/result.md) and 19 tests. Astra xhigh referee running since 23:22. |
 | M179 | Resonances and degree-seven table at fast curvature poles | repository, Opus xhigh, 8-11, 2 GB, cluster | 2026-12-12 22:51, 3 h | RUNNING. [Brief](../../swarm/M179/BRIEF.md) Derive the equations independently for both signs before elimination. |
 | X151 | S6 §7.2. Must a real closed axis satisfying the ten pressure rows be circular? | repository, Astra persistent, 12-15, 2 GB, cluster | 2026-12-12 22:52, 5 h | RUNNING. [Brief](../../swarm/X151/BRIEF.md) Seek an integral obstruction or a closed moving solution on the particular branch. |
+| X152 | S6 §7.3. Angular QS with a current defect on closed field lines | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-12 23:33, 5 h | RUNNING. [Brief](../../swarm/X152/BRIEF.md) Try a construction or obstruction at denominators one and two with zero shear. |

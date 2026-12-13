@@ -29,9 +29,12 @@ on 8e95003, the R21 close. R21's files are frozen.
   running since 23:22 (4–7, 1 GB). M179 Opus xhigh on the fast-pole equations through degree
   seven (8–11, 2 GB, 3 h). X151 Astra Persistent on S6 §7.2, real periodic rigidity with
   spatial closure (12–15, 2 GB, 5 h). Both have Q5 updates in their inboxes.
-- X152 brief writer on S6 §7.3, closed lines with small denominators, q=1,2 first.
-  Reserved 0–3, 3 GB, 5 h, Astra Persistent. See R22 LANES for launches. Keep each block
+- X152 on S6 §7.3, closed lines with small denominators, q=1,2 first.
+  Cores 0–3, 3 GB, 5 h, Astra Persistent. See R22 LANES for launches. Keep each block
   reserved through the automatic independent Astra xhigh review.
+- M178's referee found false positives for the automatic closure flags. Check the two
+  errors independently and read `swarm/M178/REVIEW.md` before using the tool. All three
+  active research lanes have the warning. X31's certified roots are unaffected.
 - The user is preparing a publication of (N). Separate the independent resonant-axis result
   [c6388bb6] from the vacuum shell and accumulation theorem [ff4c5d30]. The latter's short proof
   uses (N). See X140 REVIEW for the longer proof's corrections. Neither R21 result is a Lean proof.

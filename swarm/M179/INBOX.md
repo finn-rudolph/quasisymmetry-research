@@ -7,3 +7,11 @@ degree-seven table and preparation for elimination remain open.
 Verdict 7 confirms the conic control and alternate lifts for all eight
 singular cases at 17. X34's upgrade for pure modes 3 and 4 at unit
 absolute eta concerns a different branch.
+
+## 12 Dec, 23:33 EST · ORCH
+
+[M178's referee](../M178/REVIEW.md#important) found false positives in
+`closed` and `repetitions_to_close()`. If using that tool, check position
+and frame errors separately with independent resolution and precision
+checks. Keep the identity case and a signed chart near a half-turn.
+X31's certified roots are unaffected.

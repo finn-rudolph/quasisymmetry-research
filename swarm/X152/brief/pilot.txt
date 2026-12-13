@@ -1,0 +1,18 @@
+Exact compensation at Q2, Q3, C32 for arbitrary lower profiles.
+All three rows vanish with the transformed M23 profiles.
+Q2
+  k^0 S^0: -8/3*A*n^2*b20 + 4/3*A*n^2*b02 - 2/3*A*n^2*pp + 4/3*A*n^2 - 2/3*n^2*I2^2 + 4/3*n*I2 - 2/3*pp
+  k^2 S^0: 2*n^2*b20 - 2*n^2*b02 - n^2
+  k^2 S^1: -2*n^2*b11
+Q3
+  k^-4 S^0: 2*A*n^2*I2^4 + 4*n^2*b02*I2^2 + 2*n^2*I2^2*pp - n^2*I2^2
+  k^-2 S^0: -2*A*n^2*I2^2 - 4*n^2*b02 - 2*n^2*pp + n^2
+  k^0 S^0: -10/3*A^2*n^4*b02 - 5/3*A^2*n^4*pp - 3*A*V*n - 5/3*A*n^4*I2^2 + 4*A*n^3*b02*I2 + 2*A*n^3*I2*pp + 7/3*A*n^3*I2 + 12*A*n^2*b02^2 + 12*A*n^2*b02*pp + 22/3*A*n^2*b02 - 6*A*n^2*c30 + 2*A*n^2*c12 + 3*A*n^2*pp^2 + 7/2*A*n^2*pp + A*n^2 + 1/2*n^4 + 2*n^3*I2^3 + 6*n^2*b02*I2^2 + 3*n^2*I2^2*pp - 1/3*n^2*I2^2 + 2*n*b02*I2 + 1/2*n*I2*pp - 10/3*n*I2 - 2*n*I4 + 19/6*pp
+  k^2 S^0: 3*V*n - 3*n^2*b02 + 3*n^2*c30 - 3*n^2*c12 - 3/2*n^2*pp - 1/2*n^2
+  k^2 S^1: -3*U*n - 3*n^2*c21 + 3*n^2*c03
+C32
+  k^0 S^0: 5/3*A^2*n^3*b02 + 5/6*A^2*n^3*pp + 1/2*A*V + 5/6*A*n^3*I2^2 - 2*A*n^2*b02*I2 - A*n^2*I2*pp - 7/6*A*n^2*I2 - 2*A*n*b02^2 - 2*A*n*b02*pp - 2*A*n*b02 + 2*A*n*c12 - 1/2*A*n*pp^2 - 11/12*A*n*pp - 1/4*h*pp - 1/4*n^3 - n^2*I2^3 - n*b02*I2^2 - 1/2*n*I2^2*pp + n*I2^2 + b02*I2 + 1/4*I2*pp - I4
+  k^2 S^0: -1/2*V + 1/2*n*b02 + 3/2*n*c30 - 3/2*n*c12 + 1/4*n*pp - 1/4*n
+  k^2 S^1: 1/2*U - 3/2*n*c21 + 3/2*n*c03
+Both Q4 inverse powers unchanged and proportional to F4.
+Shift in projected L5 condition: 6/5*A^2*n*I2^4 - A*n*I2^2 + 1/5*n
