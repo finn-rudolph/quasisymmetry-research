@@ -196,7 +196,7 @@ were not worked out.
 **Proposition X2 (exact equilibria with a second symmetry; CLAIM).** Let $B\ne0$ be a smooth equilibrium in the
 periodic cylinder that is invariant under one helical (or translation) field $V=k\partial_\theta-m\partial_z$,
 $(m,k)\ne(0,0)$, $m\neq0$, and cylindrically symmetric on $r>r_1$. Then it is cylindrically symmetric on $r>\rho$,
-where $\rho<r_1$ is the first radius, going inward, at which $F_{mk}=k\!\cdot\!B$ of the symmetric part vanishes
+where $\rho\le r_1$ is the first radius, going inward from $r_1$, at which $F_{mk}=k\!\cdot\!B$ of the symmetric part vanishes
 ($\rho=0$ if there is none). So **within one helicity, symmetry breaking can only start at a resonance of that
 helicity.**
 

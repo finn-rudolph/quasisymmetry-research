@@ -12,6 +12,14 @@ $\pm R$.
 accepted, Question 2.a is "no" for every real-analytic filled equilibrium, including all linear force-free fillings
 $\operatorname{curl}B=\lambda_0B$ and analytic equilibria with pressure. A counterexample to 2.a must be non-analytic.
 
+**Smooth fields: where the extension step can fail.** Neither the seed nor the extension step is proved for smooth
+non-analytic fields. For the extension step I located the first-order mechanism in the periodic cylinder. A smooth
+non-symmetric first variation that vanishes outside a flux surface cannot pass any sheared resonance (Proposition
+X1, CLAIM), so with shear there is none. It can start at a degenerate resonance: two examples, one with pressure and
+one force-free with variable current, were found numerically (result 10). They keep one helical symmetry and are
+first order only. In a torus the same count is overdetermined (heuristic): the brief's suggested mechanism at a
+shearless rational surface does not carry over as a one-parameter bifurcation.
+
 ## Results
 
 | # | Result | Evidence | File |
@@ -65,13 +73,19 @@ through $x$ in Boozer time; $\mathcal D=\operatorname{span}\{d\tilde F_k\}$, $N=
   X161/X162's theorem as the single local obstruction, in line with the R23 aim.
 - For smooth fields the two missing steps are exactly the two crossings of flux surfaces (seed, extension). Inside the
   core, smoothness is enough (results 3 and 4).
+- Extension is a one-sided unique-continuation question for the linearized equilibrium operator at $B$ itself: the
+  defect $[R,B]$ solves it exactly. Flux surfaces are characteristic, and the operator degenerates on resonant
+  surfaces. At first order in the cylinder, uniqueness holds at simple resonances (regular singular points) and fails
+  at degenerate ones (irregular singular points with a flat branch). With a second symmetry the exact problem is
+  elliptic off resonances and uniqueness holds there (Proposition X2).
 
 ## What failed or is not covered, with scope
 
 - **Smooth non-analytic fields.** Neither the seed nor the extension step is proved. Lemma 3.1 and §6 fail for flat
-  transitions. See [smooth.md](smooth.md) for the two self-contained open problems. I found no route to a proof or a
-  counterexample for variable-current force-free shells beyond the analytic case (an analytic variable-$\lambda$
-  force-free filling is covered by Theorem A).
+  transitions. See [smooth.md](smooth.md) for the two self-contained open problems. For variable-current force-free
+  fields I found no proof or counterexample beyond the analytic case (an analytic variable-$\lambda$ force-free
+  filling is covered by Theorem A); for the extension step there is the first-order mechanism of results 9 and 10,
+  which includes a force-free example.
 - **Transverse rational bands, smooth, constant pressure.** The bundle description shows that the quasisymmetry and
   transport conditions do not force $h=0$; a rotational subinterval is forced by analyticity of the enclosed solid or
   by one torus of revolution, and I found nothing else. With a pressure gradient I did not work out the analogue.
@@ -101,6 +115,8 @@ through $x$ in Boozer time; $\mathcal D=\operatorname{span}\{d\tilde F_k\}$, $N=
   ($k=-1$, $P\ge-60$): no marginal value (FAIL; negative for that family only). `flat_mode_ff.py`, second family
   ($k=-\tfrac12$): marginal value found, but the pre-set rule "below 2 % at $r_s-r=0.01$" was not met (9.9 %,
   decreasing monotonically). The decisive test is `flat_match.py`, whose rule was fixed before its first run and met.
+  `newcomb.py`: its first run printed MISMATCH on the radial row because my comparison had the wrong overall sign
+  (the row is $+\tfrac1r[(f\xi')'-g\xi]$); the rerun compares coefficients and passes.
 
 ## Unfinished runs, cluster
 
