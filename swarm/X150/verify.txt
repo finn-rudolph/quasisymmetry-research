@@ -4,6 +4,8 @@ Running source
 source matches
 Running audit
 audit matches
+Running testprofile
+testprofile matches
 Running pole
 pole matches
 Running intervals

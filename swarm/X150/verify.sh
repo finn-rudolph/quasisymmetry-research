@@ -4,7 +4,7 @@ set -euo pipefail
 lane=swarm/X150
 out=$(mktemp "$lane/recheck.XXXXXX")
 trap 'rm -f -- "$out"' EXIT
-for test in cylinder source audit pole intervals radial; do
+for test in cylinder source audit testprofile pole intervals radial; do
     printf 'Running %s\n' "$test"
     swarm/sw run X150 "$lane/$test.py" > "$out" || {
         cat "$out"
