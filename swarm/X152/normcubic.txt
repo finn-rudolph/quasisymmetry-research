@@ -1,0 +1,10 @@
+type 1 case 0 rows 3 basis [1]
+type 1 case 1 rows 4 basis [(4*g + 1)**2/16, (8*g + 3*x + 2)/3]
+type 1 case 2 rows 3 basis [x + 2, (3*h - 2)/3]
+type 2 case 0 rows 3 basis [1]
+type 2 case 1 rows 3 basis [16*g + w**3 + 3*w**2 + 2*w + 4, w*(4*g + 1)/4, (4*g + 1)**2/16]
+type 2 case 2 rows 3 basis [w + 2, h]
+type 3 case 1 rows 3 basis [g*w*(w + 2), d + 12*g]
+type 3 case 2 rows 3 basis [w, h]
+escaping basis [1]
+Transported norm tests passed.

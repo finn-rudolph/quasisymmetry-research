@@ -1,0 +1,22 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+linear Matrix([[2, 0, 0, 0, 0, 0, 0], [0, 4, 0, 0, 0, 0, 0], [1/2, 0, 4, 0, 0, 1/2, 0], [0, 4, -2, 4, 1, 0, 0], [1, -8, 4, 0, 2, 1, 0], [0, 0, 0, 0, 0, 2, 0], [0, 0, 0, 0, 0, 0, 12]])
+new N sizes [0, 0, 0, 0, 30, 51, 93, 155, 238, 355, 515, 730]
+H,N coeff h -2*X^2*Y^2*V 0
+C0 -3/8*X^2 + 1/2*X*Y + 3/8*X*B - 3/8*Y^2 - 1/8*Y*B + 4*V - 5*A
+terms [0, 0, 0, 0, 30, 51, 0, 155, 238, 355, 515, 730, 0, 0, 0, 0, 30, 51, 93, 155, 238, 355, 515, 730]
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+unshifted substitution 11 steps, all field and residual coefficients PASS
+4.17 shape 546 770 nnz 107156 by row [(7, 111), (8, 81), (9, 57), (10, 38), (11, 24), (18, 148), (19, 111), (20, 81), (21, 57), (22, 38), (23, 24)]
+4.2 mod matrix filled
+4.31 basis 503 target inclusion True
+4.37 pivots found 503
+solving 503 over Q
+verified exact identity Y^7*X^8 in original slots, case 1
+7.87 shape 2445 2443 nnz 638912 by row [(7, 365), (8, 255), (9, 170), (10, 110), (11, 66), (18, 511), (19, 365), (20, 255), (21, 170), (22, 110), (23, 66)]
+8.04 mod matrix filled
+10.93 basis 2165 target inclusion True
+13.51 pivots found 2165
+solving 2165 over Q
+verified exact identity Y^2*X^14 in original slots, case 2

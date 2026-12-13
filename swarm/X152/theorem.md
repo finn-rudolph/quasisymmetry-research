@@ -81,32 +81,27 @@ local calculations at the orders detailed there. It does not invoke
 the final rigidity conclusion for particular solutions to solve a
 forced system.
 
-Two further consequences use other results explicitly.
-
-* If the first three degrees have no oscillator, X153's
-  [accepted analytic algebraicity result](../X153/REVIEW.md)
-  applies to the unchanged four rows $Q_2,C_{32},Q_3,C_{43}$.
-  On smooth moving arcs take a subarc with $Dk\ne0$.
-  If $G=p^2+Y^2>0$ anywhere there, the [polar flow](rates.md)
-  is analytic and regular on a smaller subarc, giving algebraicity
-  of $Dk$ over $k$. Otherwise $p=Y=0$ identically there, and
-  Riccati gives $(Dk)^2+n^2(k^2+1/k^2)$ constant. Thus in either
-  case R excludes any later tested jet. If $k$ is constant use D.
-  In fact [Theorem J](global.md) suffices for this consequence.
-  It includes all $q\ge4$ and uses no particular result at order
-  four in $\beta$. The parallel [X151 Proposition R](../X151/quartic.md)
-  addresses the fourth-degree case as well.
-* Once the tested coefficients vanish, the ten rows through six
-  are the particular ones with zero shear. The [combined smooth
-  rigidity claim of X151](../X151/closed.md) gives constant curvature,
-  torsion and tilt, hence a circle for a closed embedded axis.
-  This is an additional dependency. In particular a formally moving
-  algebraic axis cannot be saved by a flat defect under that claim.
+**Update.** [Theorem V](cubic.md) extends
+[X153's accepted analytic theorem](../X153/REVIEW.md)
+to a transported cubic residual, with both cubic harmonics.
+When the first two degrees are particular, V and the smaller
+[D](algebraic.md) and [J](global.md) dependencies suffice for
+the exclusion of cubic transport. This covers every $q\ge3$.
+V is a new claim. With cubic transport excluded,
+[X151's accepted P6 result](../X151/REVIEW.md) including arbitrary
+degree-four transport gives constant curvature, torsion and tilt.
+The same conclusion follows after an application of R.
+For closed embedded axes this gives a circle. In the angular
+problem under their hypotheses [X154](../X154/REVIEW.md) and
+[X155](../X155/REVIEW.md) then give actual global rotation, also
+excluding a flat defect.
 
 The remaining case with a nonzero tested jet therefore requires
-one of the degree/index pairs $(1,1),(2,2),(3,1),(3,3)$ and
-$q\le3$. [Theorems E](clock.md), [F](components.md) and
-[G](directions.md) give additional restrictions without the
-algebraicity hypothesis. Specifically the full differential field
-has transcendence degree **two or three**, and $u$ is algebraic
-over $\mathbb C(k,Dk,D^2k)$. The value one has just been excluded.
+one of $(1,1),(2,2)$ and $q\le2$.
+[Theorems E](clock.md), [F](components.md) and [G](directions.md)
+give additional restrictions without the algebraicity hypothesis.
+The full differential field has transcendence degree **two or three**,
+and $u$ is algebraic over $\mathbb C(k,Dk,D^2k)$. The value one
+has just been excluded. See also [S](transcendental.md),
+[T](vertical.md) and [U](signed.md) for restrictions on those two
+remaining dimensions.

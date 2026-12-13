@@ -1,0 +1,20 @@
+rows [('Q', 46), ('C', 260), ('M', 813), ('N', 2241)]
+N sha256 7736c8f00a04f60ff79e9247c2889038c168e9bb1a7cbc107f7e4a450401a52d
+constant [('Ric', 0), ('Q', 0), ('C', 0), ('M', 0), ('N', 0)]
+order 2 identity PASS
+order 3 log identity PASS
+c30 -7/5*S*c21 + 7/5*S*c03 - 1/5*ni*j2 - 1/120*d^2 - 1/10*d + c12 + 13/40
+Z -23/200*nu^2*d^2 - 2/25*nu^2*d + 167/200*nu^2 - 24/25*nu*j2 + 1/32*ni^2*d^2 + 3/40*ni^2*d*b20 + 1/48*ni^2*d + 1/8*ni^2*b20 - 5/96*ni^2 - 1/12*ni*d*t + 1/24*ni*d*I2 - 1/5*ni*t*b20 + 1/12*ni*t + 1/10*ni*b20*I2 - 1/24*ni*I2 - 1/5*ni*I4 - 1/10*t^2 + 1/5*t*I2 + 3/10*I2^2
+U3 1/4*nu^2*t*W + 19/360*nu*d^2*W - 649/720*nu*d*W - 3/4*nu*W*b20 - nu*W*c12 - 37/720*nu*W + R + 17/20*W*j2
+degree 4 replay PASS
+degree 5 replay PASS
+degree 6 replay PASS
+degree 7 replay PASS
+N 7 544/5*S*nu*R^2 - 192/5*R*H
+degree 8 replay PASS
+N 8 3604/5*S*nu*R*H + 7036/35*nu^2*R^2 - 352/3*ni*d*t*R^2 - 1408/5*ni*t*R^2*b20 + 352/3*ni*t*R^2 - 704/5*t^2*R^2 - 2112/5*t*R^2*I2 - 864/5*H^2
+M 8 36*S*nu*R^2 - 12*R*H
+degree 9 replay PASS
+M 9 745/4*S*nu*R*H + 217/4*nu^2*R^2 - 100/3*ni*d*t*R^2 - 80*ni*t*R^2*b20 + 100/3*ni*t*R^2 - 40*t^2*R^2 - 120*t*R^2*I2 - 42*H^2
+N7 and N8-(88/25)M9 at H=3SnR: -32/5*S*nu*R^2 4303/175*nu^2*R^2
+Fast point with transported N passed.
