@@ -2,8 +2,8 @@
 import sys,traceback
 import sympy as s
 sys.path.insert(0,'swarm/X152')
-from full import build,group,delta
-from transfer import weights
+from rows import build
+from transfer import group,delta,weights
 
 # Symbols x,p below are X,U of slow.md. These are divided by j n.
 x,p,h,z,g,n,Y=s.symbols('X U h z g n T')
@@ -94,6 +94,22 @@ def high(r,rows):
     obstruction=s.expand(-2*f['C'].subs(H[1],dh))
     assert obstruction==13*h*x+5*x*x+10*z-1
     print('field',D,'obstruction',obstruction)
+    assert s.expand(5*D[x]-obstruction)==-13*x*h-4
+    # A place over t=0 forces finite limits. The following are the
+    # two possibilities at a fixed point, according as z is zero or not.
+    fixed={h:-4/(13*x),z:(1-x*x)/2}
+    at={k:s.cancel(value.subs(fixed)) for k,value in D.items()}
+    for X0 in [1,-1]:
+        u0=solve(at[h].subs(x,X0),p)
+        rem=at[p].subs({x:X0,p:u0})
+        print('z=0 X',X0,'U',u0,'Up',rem)
+        assert u0==-s.Rational(21,26)*X0 and rem==s.Rational(3407,1352)
+    u0=x+fixed[h]/2
+    hs=s.cancel(-676*x*x*at[h].subs(p,u0))
+    us=s.cancel(1352*x*x*at[p].subs(p,u0))
+    print('z nonzero, h and U tests',hs,us,'combination',s.expand(9*hs+us))
+    assert hs==169*x**4-104*x**2+64 and 9*hs+us==2106*x**2+1344
+    # Additional unit ideal check does not require the endpoint argument.
     eq=[obstruction]
     for j in range(4):eq.append(dot(eq[-1],D))
     G=s.groebner(eq,p,h,z,x,order='grevlex',domain=s.QQ)

@@ -2,7 +2,8 @@
 import sys,traceback
 import sympy as sy
 sys.path.insert(0,'swarm/X152')
-from ordinary import Lift, more
+from ordinary import Lift
+from rows import build
 from transfer import delta,group,weights
 from slopes import face
 
@@ -150,11 +151,11 @@ def fast(src):
     assert q.sub(residual,E=q.one*89/36)==q.one*398483/27
 
 def test():
-    src=more()
+    src=build(big=True)
     r,F=src
     indicial(r,F)
     fast_start(r,F)
-    for name,loss in zip('QCMNAB',[4,5,4,7,8,10]):
+    for name,loss in zip('QCMNB',[4,5,4,7,10]):
         cubic=delta(r,F[name],'a3 b3 c3 d3')
         weight=max(group(r,cubic,weights(1,1,1)),default=-100)
         print('cubic loss',name,loss-weight if cubic else 'absent')

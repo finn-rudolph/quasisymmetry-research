@@ -1,9 +1,7 @@
 """Check all raw rows against X152 with both choices of the axial equation."""
-import traceback,sys
+import traceback
 from complex_disk import Disk
-from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parent.parent/'X152'))
-import transfer
+from rows import combine,poly,transfer
 
 def main():
     r,rows=transfer.raw()
@@ -20,14 +18,24 @@ def main():
             for j in range(10):
                 env[key+str(j)]=expr
                 if j<9:expr=d.D(expr)
-        for key,f in alt.items():
-            a=rows[key]
+        def project(a):
             assert all(not e or name in env for name,e in zip(r.names,a.degrees()))
-            b=d.red(a.compose(*(env.get(c,d.zero) for c in r.names)))
+            return d.red(a.compose(*(env.get(c,d.zero) for c in r.names)))
+        for name,v in r.d.items():
+            assert d.D(env[name])==project(v)
+        print('derivation matches on',len(r.d),'generators',flush=True)
+        def match(key,a,f):
+            b=project(a)
             print(key,len(a),len(f),'mismatches',len(b-f),flush=True)
             if b!=f:
                 print(str(b-f)[:300])
                 raise ValueError(key)
+        for key,f in alt.items():match(key,rows[key],f)
+        if not use_norm:
+            names=['Q2','C32','Q3','C43','Q4']
+            F=combine(r,{k:rows[k] for k in names})
+            G=combine(d,{k:alt[k] for k in names},parse=lambda line:project(poly(r,line)))
+            for key,f in G.items():match('reduced '+key,F[key],f)
     print('PASS')
 if __name__=='__main__':
     try:main()

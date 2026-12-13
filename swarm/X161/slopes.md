@@ -10,7 +10,7 @@ jets and requires no hypotheses about other places. The coefficients
 may lie in the lifted constant field of Lemma 1.
 
 Write $P=D\log k$, $p=P+x$ and $Y=\tau-I_2+n/k^2$. Use $Q,C,M,N,
-\mathcal B$ from [X152](../X152/modes.py) with both phases of all
+\mathcal B$ from the [five raw rows](rows.md) with both phases of all
 pairs through degree three. Suppose $P$ has a pole at $k=\infty$.
 After the coefficient lift, $D=P k\,d/dk$. If $P\sim y k^a$,
 $a>0$, then the coefficient of $D^i f$ at $k^{c+ia}$ for

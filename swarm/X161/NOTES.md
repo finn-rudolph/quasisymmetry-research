@@ -1,4 +1,4 @@
-STATUS 07:22 | now: auditing slow and two-variable arguments | since last: direct forced growth list, all indicial and early fast restrictions checked (slopes.md, growing.md) | next: targeted checks, rerun all, result
+STATUS 07:33 | now: testing whether Q4 can also be dropped | since last: five-row CLAIM checked, alternate corner determinant, simpler slow proof, no C42 | next: finish reduction audit and report
 
 Started 06:39 EST on 13 Dec 2026. Finish by 11:39 EST. Work only in this
 directory. No cluster requests. No inbox at start.
@@ -23,7 +23,7 @@ the new linear-slope determinant and rechecks X158's fast combination
 with the cubic profile initially free. A trial freeing c21 on the
 linear chart reminded me why the leading Pi condition from X151 is
 needed there. The final test uses exactly that condition. See
-[inspect_rows.py](inspect_rows.py) for raw exploratory faces. No run
+[slopes.py](slopes.py) for the final faces. No run
 active. Next look for exclusions of all invariant k poles, where D acts
 on the coefficient curve by clock transport. If that fails, try bounding
 the norm and tilt functions globally over generic clock before returning
@@ -36,18 +36,18 @@ since I may not need the unbounded-tilt assumption itself.
 
 Work in progress. At a k pole over generic clock, P bounded by Lemma 1.
 Scale x,p by jn and use T=Y/k, H=1/k. x bounded. For Y faster than k,
-[limits.py](limits.py) gets a rational unit ideal from the four leading
+[slow.py](slow.py) gets a rational unit ideal from the four leading
 equations and derivatives. In the slow system x solves Riccati in the
 residue, so choose t=xi or 1/xi, Dt=jn t so normalized x tends to 1 at
 t=0. The residue functions of normalized p and T are finite there by
 C and M, and taking limits gives normalized p=1-R and T squared g.
 Only R=1, (R,g)=(1/2,0),(2/3,-1),(7/16,1/32) remain. The intermediate
-experiments [constant.py](constant.py), [moving.py](moving.py) tried
+experiments with constant and moving coefficients tried
 classifying whole residue curves but are unnecessary.
 
 Change to W=H/t^R in the Puiseux coefficients of H. The normalized
 derivative is t d/dt + (normalized x - normalized p - R) W d/dW.
-[forcing.py](forcing.py), [indicial.py](indicial.py) support a
+[matrix.py](matrix.py) supports a
 contradiction at W^2 t^(2R-1) for all R<1 via Q,C,M. Polarization
 gives a factor normalized x - 1 on the first forcing of H-degree 1,
 so the H-degree 1 Riccati correction enters. At R=1 the matrix has
@@ -107,3 +107,18 @@ them. The other three lemmas are unchanged. All runs finished.
 Next inspect the slow leading equations and the two formal variables,
 including possible fractional solutions and zero spin. The autonomous
 audit is at 03ab06a. No cluster requests.
+
+07:33. Read ORCH 07:32, X158 accepted. The curvature proof does
+not depend on the tilt split. [Five rows](rows.md) suffice under
+the field hypotheses, dropping C42 entirely. Direct multipliers
+in [rows.py](rows.py) give identical polynomials to the earlier
+reduction, also via [both disk engines](compare_disk.txt).
+[slow.md](slow.md) now has an elementary argument for Y=O(k)
+and [corner.py](corner.py) verifies the matrix tests with the
+physical spin, without division by T_*. The proof including the
+alternate raw resonance calculation has passed a clean sequence
+of checks, and the new corner test passed separately. Earlier
+exploratory scripts have been removed in favour of those checks.
+No unfinished runs. Before the final replay, check whether the
+expensive Q4 combination can be avoided at steep and linear tilt.
+If inconclusive the five-row proof stands.

@@ -1,8 +1,8 @@
 # Curvature poles with growing logarithmic derivative
 
-**Lemma 1, CLAIM with exact internal checks.** Use the hypotheses of
-[the brief](BRIEF.md), with the dimension-two conclusion and $k,\xi$
-independent. At **every** place over $k=\infty$ with $\xi$ transcendental
+**Lemma 1, CLAIM with exact internal checks.** Use the hypotheses
+of the [stronger formulation](theorem.md) and suppose the first
+pair is nonzero. At **every** place over $k=\infty$ with $\xi$ transcendental
 in the residue field, $P=D\log k=p-x$ is bounded.
 
 Write $K=k^2$, $E=b_{02}-b_{20}$, $B=b_{11}$, $d_0=2-4b_{20}+2b_{02}-\mathrm{pp}$
@@ -56,11 +56,11 @@ impossible.
 
 ## Remaining jet checks
 
-Use the six differential subtractions of [X152 M](../X152/firstplaces.md)
+Use the five [differential consequences](rows.md)
 and the ordinary lift in [ordinary.py](../X152/ordinary.py). Thus
 $z=1/(yk)$, $X=zx$, $V=zP$, $U=zY$, $D=-V\partial_z$. Use subscripts
-for coefficients of $z$ after multiplication of $Q,C,M,N,A_{42},\mathcal B$
-by $z$ to powers $4,5,4,7,8,10$ respectively, using 5 on $M$ in
+for coefficients of $z$ after multiplication of $Q,C,M,N,\mathcal B$
+by $z$ to powers $4,5,4,7,10$ respectively, using 5 on $M$ in
 the fast case. For the three cases with bounded $Y$ perturb $X,V,U$
 at rate $z^s$. If $w_i=z^{1+i}D^i f$ for $f=p,Y$ the rule is
 $w_{i+1}=V(i+1-z\partial_z)w_i$. The Riccati equation becomes

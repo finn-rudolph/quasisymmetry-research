@@ -2,16 +2,23 @@ norm False
 disk 2 shape 136 61 30 29 curl 75
 disk 3 shape 3258 2530 717 1184 curl 2047
 disk 4 shape 49271 35909 9654 19678 curl 30602
+derivation matches on 29 generators
 Q2 48 75 mismatches 0
 Q3 1319 1523 mismatches 0
 C32 402 524 mismatches 0
 Q4 17527 18248 mismatches 0
 C42 7693 8317 mismatches 0
 C43 3576 4037 mismatches 0
+reduced Q 48 75 mismatches 0
+reduced C 269 369 mismatches 0
+reduced M 881 1070 mismatches 0
+reduced N 2392 2733 mismatches 0
+reduced B 16964 17642 mismatches 0
 norm True
 disk 2 shape 136 61 30 29 curl 75
 disk 3 shape 3260 2512 688 1184 curl 2020
 disk 4 shape 49148 35609 9446 19572 curl 30466
+derivation matches on 29 generators
 Q2 48 75 mismatches 0
 Q3 1273 1502 mismatches 0
 C32 390 518 mismatches 0

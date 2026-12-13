@@ -45,7 +45,7 @@ $$
 We use $a$ for an exponent below. For every growing exponential
 the sine is $j$ times its cosine by transport. The minimum explicit
 $H$ powers, before substituting $H=Zt^R$, are as follows. A dash
-denotes absence. The third column of inputs concerns degree two.
+denotes absence.
 
 |row|linear in the first pair|quadratic in the first pair|second pair|third pairs|
 |---|---:|---:|---:|---:|
@@ -140,6 +140,35 @@ The determinants are
 At $g=0$ the $T$ column vanishes in the chosen rows. All five
 determinants are independent of the unused profiles.
 
+### Direct check with the physical spin
+
+The [second computation](corner.py) starts with the complex disk
+through degree three using the longitudinal equation and the explicit
+$Q,C,M$ combinations in [the row definitions](rows.md).
+It varies $T$ itself, with no division by $T_*$. To see the jet rule,
+put $\delta X=d,\ \delta U=u,\ \delta T=v$ at rate $S$.
+For $D^l(D\log k)/(jn)^{l+1}$ the variation is $S^l(u-d)$.
+The constant and linear parts of $H D^l(\tau-I_2)/(jn)^l$ to
+leading explicit order in $H$ follow from
+$$
+ b_0=T_*,\quad v_0=v,\qquad b_{l+1}=-R b_l,\quad
+ v_{l+1}=(S-R)v_l+b_l(u-d).
+$$
+The shift of the spin is of explicit order three. The check
+keeps all three variations in $L_1$ and verifies that only $d$
+can contribute.
+
+[The entries](corner.txt) are for $u,v$ and $(2-R)$ times (3),
+using $\mathcal C$ itself. When $T_*\ne0$ the column and row
+changes cancel in the three-row determinant. Only the last row
+depends on $\Lambda=\mathrm{pp}+2b_{20}+j b_{11}$, and its
+dependence is affine. Multiplying the coefficient of $\Lambda$
+by $S-3$ gives $9/4$ times the $\mathcal Q$ row, using $S=2R-1$
+in the third column. This proves the profile cancellation, with
+the identity on the first two columns valid polynomially in $S$.
+The computation recovers the same minors, resultant and five
+augmented tests.
+
 ## Exclusion at $R<1$
 
 For $0<a<2$ all three coefficients at $Z^a$ are $O(t^R)$. For
@@ -209,7 +238,8 @@ $$
 $$
 Here $Z\partial_Z\log$ means the logarithmic derivative, and $o(1)$
 is as $Z\to0$. Both $\bar\partial h,\bar\partial\bar U$ are
-$O(\bar U^2)$. With $\epsilon$ the larger valuation size of $\bar U,G$,
+$O(\bar U^2)$. With $d$ the smaller order of $\bar U,G$ in $Z$ and
+$\epsilon=Z^d$ (the zero series has order $+\infty$),
 the equations at $t=0$ give
 $$
  \mathcal Q=-2\bar U+6G+o(\epsilon),\qquad
@@ -257,3 +287,4 @@ constructed. It need not be algebraic over $t$.
 Reproduce the linear tests from the repository root.
 
     SW_THREADS=1 swarm/sw run X161 -u swarm/X161/matrix.py
+    SW_THREADS=1 swarm/sw run X161 -u swarm/X161/corner.py

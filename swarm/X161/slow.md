@@ -15,8 +15,8 @@ $$
  R=1,\quad (R,g)=(1/2,0),\quad (2/3,-1),\quad (7/16,1/32).
 $$
 
-Use $Q,C,M,N$ from the forced rows in [X152's reduction](../X152/transfer.py)
-as in [full.py](../X152/full.py). These are necessary differential
+Use $Q,C,M,N$ from the [direct combinations](rows.md) of the forced
+rows. These are necessary differential
 consequences with arbitrary first, second and both third pairs.
 In particular $Q=Q_2$, and the first-pair correction is
 $2(ap+bn)/3$. The [checks](slow.py) take the original oscillator
@@ -67,8 +67,35 @@ checks the monomial bounds at $b=1,2$, and compares the top terms
 at $b=3/2$ with the $z=0$ specialization from $b=2$. Equality at
 one interior point of an affine bound implies equality throughout.
 No oscillator term is on the open face or the $b=2$ face.
-The rational Gröbner basis of $f,f',\ldots,f^{(4)}$ in this field
-of polynomial derivatives is $[1]$. This proves $Y=O(k)$.
+
+Here is an elementary endpoint argument for this high system.
+Take any place over $t=0$ in the residue field. If
+$Y\sim k^b Y_b(t)$ before taking this place, then
+$$
+ h=b(U-X)+Y_b'/Y_b=b(U-X)+O(1).
+$$
+Throughout, the prime is Euler differentiation, so the derivative
+of a function with a pole has at most the same pole order. Combining
+$f=0$ with the first equation gives $5X'=-13Xh-4$. If $X$ had a
+pole, $h$ would be bounded and $U\sim X$, $z\sim-X^2/2$. But the
+equation for $h'$ then gives $h'\sim-X^2/4$, impossible. Thus $X$
+is bounded and so is $z$. If $h$ had a pole, then $U\sim h/b$ and
+$h'\sim(2/b-2)h^2$, again impossible since $b>1$. Consequently
+$U$ is bounded too and the limiting point is fixed.
+
+At any fixed point we have $z=(1-X^2)/2$ and $Xh=-4/13$.
+For $z=0$, $X=\pm1$ and the $h'$ equation gives $U=-21X/26$.
+But the $U'$ equation then gives $3407/1352$ in place of zero.
+For $z\ne0$, $U=X+h/2$. Multiplying the right sides of the
+$h',U'$ equations by $-676X^2,1352X^2$ respectively gives
+$$
+ 169X^4-104X^2+64,\qquad -1521X^4+3042X^2+768.
+$$
+Nine times the first plus the second forces $2106X^2+1344=0$,
+which makes the first positive. Hence there is no fixed point.
+This proves $Y=O(k)$. A separate check in [slow.py](slow.py)
+also gives the rational Gröbner basis $[1]$ for
+$f,f',\ldots,f^{(4)}$.
 
 ## Taking a clock endpoint in the residue
 

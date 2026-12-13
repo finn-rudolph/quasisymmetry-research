@@ -1,0 +1,16 @@
+disk 2 shape 136 61 30 29 curl 75
+disk 3 shape 3258 2530 717 1184 curl 2047
+columns U, physical T, (2-R) times forcing
+Q [2*(S - 3)*(4*T**2 + 1)/3, -4*T*(S - 3)*(4*R - 2*S - 1)/3, 2*(R - 2)**2/3]
+C [-T*(18*R - 16*S*T**2 - 7*S + 74*T**2 + 5)/4, (9*R**2 - 32*R*S*T**2 + 150*R*T**2 - 13*R + 16*S**2*T**2 - S**2 - 66*S*T**2 + S - 42*T**2 + 4)/4, T*(R - 9)*(R - 2)/4]
+M [(12*Lambda*T**2 + 3*Lambda - 96*R*T**4 - 156*R*T**2 - 6*R + 232*S*T**4 + 64*S*T**2 - 828*T**4 - 58*T**2 + 5)/2, -T*(12*Lambda*R - 6*Lambda*S - 3*Lambda - 96*R**2*T**2 - 78*R**2 + 280*R*S*T**2 - 816*R*T**2 + 152*R - 124*S**2*T**2 + 3*S**2 + 396*S*T**2 - 5*S + 196*T**2 - 61), (3*Lambda*R - 6*Lambda + 16*R**3*T**2 + 4*R**3 - 52*R**2*T**2 - 32*R**2 - 132*R*T**2 + 73*R + 356*T**2 - 50)/4]
+profile cancellation verified
+R,g 2/3 -1 minors [(S - 3)*(15*S**2 - 7*S - 14)/6, -2*(S - 3)*(45*S**2 - 25*S - 26)/3]
+R,g 7/16 1/32 minors [-(S - 3)*(16*S - 9)*(16*S + 3)/1024, -(S - 3)*(592*S**2 + 1040*S - 2577)/8192]
+R=1 resultant 32*S*(S - 4)**2*(S - 3)**5*(S - 2)*(S - 1)*(2*S - 3)**2*(5*S - 3)*(4*S**2 - 8*S + 7)/81
+augmented QCM 7/16 1/32 3848229/8388608
+augmented QCM 2/3 -1 308/9
+augmented QCM 1 G 3*G*(G + 1)*(2*G - 1)
+augmented QM 1 0 2
+augmented QM 1/2 0 6
+PASS

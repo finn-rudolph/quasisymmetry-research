@@ -6,7 +6,7 @@ At the signed faces replace Y by j(q-p), with q=p-jY, and use q weight.
 import sys,traceback
 import sympy as s
 sys.path.insert(0,'swarm/X152')
-from modes import more
+from rows import build
 
 a,b,c,y,t,n,g,d,z,v,X,Z,E=s.symbols('a b c y t n g d z v X Z E')
 B,C21=s.symbols('B C21')
@@ -159,7 +159,7 @@ def moderate(r,F):
                 same(tag+' normalized NM',h,want)
 
 def check():
-    r,F=more()
+    r,F=build(big=True)
     initial(r,F)
     bounded(r,F)
     signed(r,F)
