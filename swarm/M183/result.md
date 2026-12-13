@@ -215,7 +215,8 @@ closed by X145 for one torus; Theorem B is for general $(F,g)$.
 each projects once onto a closed level curve, and the potential $\chi=\operatorname{Im}F(\zeta)$ gains the same $T_0$
 along each (C7 §1). So the flow of $B/\lvert B\rvert^2$ is a free circle action on $V$. The quotient of a solid torus
 by a free circle action is a disk (it is a compact surface with boundary whose fundamental group is a quotient of
-$\mathbb Z$, and circle bundles over an annulus or a Möbius band have fundamental group $\mathbb Z^2$). Hence $V$ is
+$\mathbb Z$, and the total space of a circle bundle over an annulus or a Möbius band has a non-cyclic fundamental
+group). Hence $V$ is
 in class $\mathcal K$ of §1 with $\tau=\chi$ mod $T_0$, $\beta=0$, $I=0$, and a line generates $\pi_1(V)$. For an
 invariant torus $S\subset V$ with base curve $C$ and line coordinate $\sigma$, Proposition A.2 says that if $S$ is an
 angular-QS level of a filling, then it is
@@ -820,7 +821,11 @@ $\nabla\phi$ (X142), the reference tori carry constant $\lvert B\rvert$ and the 
    in the conjugate potential $u$ ($dk/du=\pm1$, sphero-conical coordinates on the sphere of directions), and
    that is incompatible with the turning points of a closed base curve, where $dk/du$ must blow up. So the
    obstruction in this class is not a count but the geometry of a closed curve in line space. The winding of the phase ($M\ne0$) is what the argument uses; when
-   there is no winding ($M=0$) the Liouville equation excludes even one torus.
+   there is no winding ($M=0$) the Liouville equation excludes even one torus. When the data are rational in
+   $z=e^{2\pi F/T_0}$, the conformal factor is itself rational in $e^{2\pi i\chi/T_0}$; two tori express it through
+   their profiles, so every singular point of a profile in the complex potential is a pole and no hypothesis on the
+   profiles is needed (Theorem R). What survives all of this is a pair with entire, transcendental profiles, which
+   needs non-rational data.
 3. At a seed with constant $\lvert B\rvert$ on its tori the first-order problem is clean: constant modulus of a
    harmonic function on two circles. The bending term fixes the holomorphic derivative at the axis. The only known
    QS torus in that regime (X144) sits on a branch ($d=1$, $w=-1$) on which a second circle is impossible for
