@@ -19,6 +19,7 @@ quadratic incoming G, kappa 0
   p,q 1 0 0
   p,q 2 0 0
   p,q 3 0 0
+  direct Laurent products matched through 4
 {'M0': 12*A - 576, 'N0': -64/5*A + 3072/5, 'M2': 2*F, 'N2': -16/15*F, 'N3': 3/5*T}
 kappa = 1 integrals and forcing identities checked
 Q leading family verified
@@ -35,5 +36,6 @@ quadratic incoming G, kappa 1
   p,q 1 0 0
   p,q 2 0 0
   p,q 3 0 0
+  direct Laurent products matched through 4
 {'M0': 12*A - 576, 'N0': -64/5*A + 3072/5, 'M2': 2*F, 'N2': -16/15*F, 'N3': 3/5*T, 'M4': 3/2*A - 168, 'N4': -24/5*A + 128}
 passed

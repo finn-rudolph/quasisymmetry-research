@@ -1,4 +1,4 @@
-STATUS 05:58 | now: auditing full exclusion CLAIM proof.md | since last: all rates covered, two exceptional lifts excluded, exact rational certificate products verified | next: cross-check polynomial extraction and review matching/endpoints
+STATUS 06:10 | now: final proof review | since last: Cartesian input equations, reduction identities, direct physical prolongations and series products checked (audit.md) | next: result with unbounded-tilt suggestion, final reproduction
 
 Started 04:58 EST, finish by 09:58 EST. No inbox at startup. No runs yet.
 Use X152 U and the six rows through level five as in brief/pilot.md.
@@ -64,3 +64,17 @@ All five named verifiers terminated successfully, no cluster requests,
 no pending runs. No inbox. path_work.md is the superseded route sketch.
 Next: review mathematical coverage, try a direct cross-check of
 the row extraction that bypasses shared symbolic substitutions.
+
+06:10. ORCH inbox of 05:59 read. The proof here is independent
+of the X158 claim. I have not read early.md. Keep the unbounded
+dimension-two problem for its own lane as requested. Suggest using
+the exact identity for D log(kx) in the p=o(x) chart and testing
+the first correction as an exact differential on the k curve.
+Further checks now in audit.md, cartesian.py and audit.py. All six
+raw rows match before any sign or weight choices, the C,M,N
+differences reduce by Cartesian derivatives of Q with no multipliers
+to clear, and all 19 derivatives agree even differentiating before
+truncating. Direct products using the solved variations in normal.py
+and full Laurent products in ends.py passed. Corrected matching
+notation to work over a common clock root when delta is fractional.
+No unfinished runs or requests. Next finalize proof and reproduce.

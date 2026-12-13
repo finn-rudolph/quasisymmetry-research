@@ -13,7 +13,6 @@ def series(c,projections,mu=1,nu=0,alpha=1,through=7,mode='HAF',kappa=1):
     for (k,i),rows in projections.items():
         if k and not kappa:continue
         for label,v in rows.items():
-            if 'QCM' in mode and label=='N':continue
             fs[label]=fs.get(label,c.z)+c.sub(v,**sub)*z**((2*mu+nu)*k)
     # Calculate coefficients efficiently by products of truncated series.
     mon={}
@@ -94,5 +93,54 @@ def series(c,projections,mu=1,nu=0,alpha=1,through=7,mode='HAF',kappa=1):
         for tag,f in v.items():
             if f:residual[tag+str(i)]=f
         if i<=3:print('  p,q',i,slots['P0'][i],slots['Q0'][i])
+    replay(c,projections,slots,residual,mu,nu,alpha,through,mode,kappa)
     return residual,slots
+
+
+def replay(c,projections,slots,residual,mu,nu,alpha,through,mode,kappa):
+    """Repeat the calculation by truncated polynomial products.
+
+    Use the full leading equations without the projection block scaling
+    from series(). Track Laurent monomial shifts in each slot separately.
+    """
+    z=c.g['z']
+    cap=z**(through+1)
+    def poly(slot):
+        return sum((v*z**i for i,v in enumerate(slots[slot])),c.z)
+    env={}
+    for tag,shift in [('P',-mu),('Q',mu+nu)]:
+        w=poly(tag+'0')
+        for i in range(8):
+            name=tag+str(i)
+            assert w==poly(name)
+            env[name]=(shift,w)
+            w=(poly('P0')*2*(z*c.diff(w,'z')+shift*w)/alpha)%cap
+            shift-=mu
+    for name in 'HAFT':
+        value=c.g[name] if name in mode else c.z
+        if value and name=='H' and nu:
+            value=4*c.one
+        env[name]=(0 if name=='T' else alpha,value)
+    for label in 'QCMN':
+        f=sum((table.get(label,c.z) for (i,j),table in projections.items()
+               if kappa or i==0),c.z)
+        total=c.z
+        for mon,a in f.to_dict().items():
+            shift=mu*labels[label]-nu
+            factors=[]
+            for name,d in zip(c.names,mon):
+                if d:
+                    v,m=env.get(name,(0,c.g[name]))
+                    shift+=d*v
+                    factors.extend([m]*d)
+            if not all(factors) or shift>through:
+                continue
+            assert shift>=0
+            val=a*z**shift
+            for p in factors:
+                val=(val*p)%cap
+            total+=val
+        assert total==sum((residual.get(label+str(i),c.z)*z**i
+                           for i in range(through+1)),c.z),label
+    print('  direct Laurent products matched through',through)
 

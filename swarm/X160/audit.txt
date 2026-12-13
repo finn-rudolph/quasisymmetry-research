@@ -1,0 +1,42 @@
+Cartesian disk degree 2 complete
+Cartesian disk degree 3 complete
+Cartesian disk degree 4 complete
+Q2 verified, monomials 48
+Q3 verified, monomials 1319
+C32 verified, monomials 402
+Q4 verified, monomials 17527
+C42 verified, monomials 7693
+C43 verified, monomials 3576
+all input equations verified
+reducing C terms 273 remainder 0, p powers cleared 0
+reducing M terms 1341 remainder 0, p powers cleared 0
+reducing N terms 2897 remainder 0, p powers cleared 0
+Q jet 2 size 31
+C jet 3 size 161
+M jet 3 size 425
+N jet 5 size 991
+prolongations 19 size 17815
+Q direct leading scales matched 3 blocks
+Q 0 raw 48 degree <=2 33 matched
+Q 1 raw 94 degree <=2 68 matched
+Q 2 raw 243 degree <=2 128 matched
+Q 3 raw 498 degree <=2 203 matched
+Q 4 raw 1045 degree <=2 312 matched
+Q 5 raw 1960 degree <=2 461 matched
+C direct leading scales matched 5 blocks
+C 0 raw 269 degree <=2 171 matched
+C 1 raw 571 degree <=2 294 matched
+C 2 raw 1338 degree <=2 486 matched
+C 3 raw 2635 degree <=2 737 matched
+C 4 raw 5308 degree <=2 1085 matched
+M direct leading scales matched 8 blocks
+M 0 raw 881 degree <=2 468 matched
+M 1 raw 1971 degree <=2 850 matched
+M 2 raw 4423 degree <=2 1459 matched
+M 3 raw 8578 degree <=2 2311 matched
+M 4 raw 16718 degree <=2 3529 matched
+N direct leading scales matched 8 blocks
+N 0 raw 2392 degree <=2 1070 matched
+N 1 raw 5377 degree <=2 1838 matched
+N 2 raw 10541 degree <=2 2977 matched
+all scale and physical prolongation checks passed

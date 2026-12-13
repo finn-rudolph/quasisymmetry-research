@@ -5,10 +5,11 @@ A,F include -(S+e) and K, l=1/[K(S+e)], H=c^2 K/n^2.
 The direct cubic amplitude L is named T in this script.
 """
 from lift import *
+from functools import lru_cache
 
-def model(labels='QCMN',jet=7):
+def model(labels='QCMN',jet=7,source=None):
     c=Chart(extra='l')
-    a,f=get_rows(labels)
+    a,f=get_rows(labels) if source is None else source
     for tag,row in f.items():
         v=max(i for i in range(10) for s in 'PQ' if row.degrees()[a.idx[s+str(i)]]>0)
         assert v==dict(Q=2,C=3,M=3,N=5)[tag]
@@ -71,6 +72,28 @@ def evalpoint(c,pt,dbar):
     return env
 
 
+def products(c,fs,env,one,two,linear,quadratic):
+    """Replay the two solved variations by products in Q[epsilon]/epsilon^3."""
+    trip=[(env.get(v,c.g[v]),one.get(v,c.z),two.get(v,c.z)) for v in c.names]
+
+    @lru_cache(maxsize=4096)
+    def evaluate(indices):
+        if not indices:
+            return c.one,c.z,c.z
+        x,y,z=trip[indices[-1]]
+        a,b,d=evaluate(indices[:-1])
+        return a*x,a*y+b*x,a*z+b*y+d*x
+
+    for tag,f in fs.items():
+        val=[c.z]*3
+        for mon,q in f.to_dict().items():
+            factors=tuple(i for i,r in enumerate(mon) for _ in range(r))
+            val=[a+q*b for a,b in zip(val,evaluate(factors))]
+        assert tuple(map(c.red,val))==(c.z,linear.get(tag,c.z),quadratic.get(tag,c.z)),tag
+    print('Direct products through second order matched',len(fs),'projected equations')
+    evaluate.cache_clear()
+
+
 def solve(c,fs,jet,pt=(3,5,4),d=1,quadratic=True):
     env=evalpoint(c,pt,d)
     # Work in the slice T=T0, U=-T_1/(2P)=T0-D. Thus T_1=-2P U,
@@ -123,7 +146,10 @@ def solve(c,fs,jet,pt=(3,5,4),d=1,quadratic=True):
                 h+=de[l]*c.sub(c.diff(x,l),**env)/(2 if j==i else 1)
             y0+=h*de[k]
         b2.append(c.red(y0))
-    _,e2=solve_linear(b2)
+    sol2,e2=solve_linear(b2)
+    de2=dict(zip(vars0,sol2))
+    de2.update(P0=dp2,Q0=dp2,Q1=de2['P1']+2*u*dp2)
+    products(c,fs,env,de,de2,err,e2)
     return err,e2
 
 def trim(c,f):
@@ -135,4 +161,8 @@ def trim(c,f):
     for sig in (1,-1):
         q,r=divmod(c.sub(a,e=c.one*sig),S+sig)
         vals.append((1+sig*e)*(q+c.red(r*n*n*B))/2)
-    return c.red(m+t*t*sum(vals,c.z))
+    out=c.red(m+t*t*sum(vals,c.z))
+    check=c.red(m+u*B*t*t-out)
+    assert not c.diff(c.diff(check,'B'),'B')
+    assert not c.red(c.sub(check,B=c.z)*n*n*(S+e)+c.diff(check,'B'))
+    return out

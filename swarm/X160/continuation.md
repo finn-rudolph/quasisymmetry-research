@@ -106,8 +106,12 @@ a root of $t$ first. The matching lemma is needed for values of
 the original variables only. At a wall we recompute the leading
 derivation on the coefficient functions there.
 
-If $t$ itself has been obtained by taking a root of a fixed clock
-variable, the embeddings here are all **over $t$**. Thus the leading
-coefficients and frequencies of all transported harmonics are the
-same on either side. No transition between different signs of
-the growing oscillator has been assumed.
+For the application, $\xi=u^{|w|}=t^{-\delta}$ with $\delta$
+rational. To keep **all** clock values fixed, apply the lemma with
+base parameter $t_0$ such that $t=t_0^b$, $u=t_0^{-a}$, where
+$a,b$ are positive integers with $b\delta=a|w|$. Compatible roots
+can be chosen at the initial place. All weights and growth
+exponents in the statement of the lemma then get multiplied by
+$b$, leaving the slopes unchanged. We continue to display the
+exponents in units of $t$. Embeddings are over $t_0$ so they
+cannot change an oscillator coefficient by a root of unity.

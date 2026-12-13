@@ -31,9 +31,11 @@ $u=\infty$ at generic $k,x$ the signed direction and growth data of
 U apply. Thus $K=k^2,S=x/(jn)-1/K,t=1/\rho$ are independent, and
 $p_s=p/(jn)$, $q_s=(p-jY)/(jn)$ are algebraic over their field.
 We have $\xi=u^{|w|}=t^{-\delta}$ with $\delta>0$ rational.
-Pass to a finite extension of $\overline{\mathbb C(S)}(K,t)$
-containing these elements and the power roots used in defining
-the clock. This is sufficient for differentiation by separability.
+Use a common root $t_0$ with $t=t_0^b$, $u=t_0^{-a}$ for positive
+integers $a,b$, as at the end of [the matching lemma](continuation.md).
+Pass to a finite extension of $\overline{\mathbb C(S)}(K,t_0)$
+containing these elements, keeping $t_0$ fixed under the embeddings.
+This is sufficient for differentiation by separability.
 
 As $\beta$ increases through nonnegative rational values, use
 $K=t^{-\beta}R$ and follow the simultaneous leading terms
