@@ -32,7 +32,7 @@ If an MHD equilibrium is exactly quasisymmetric on every regular flux surface in
 
 Does there exist a non-axisymmetric MHD equilibrium on $U$ and a regular value $s_0\in(0,s_*)$ for which $S_{s_0}$ is exactly quasisymmetric? Here the field itself must not be axisymmetric: there is no line such that $\mathbf B$ is invariant under all rotations about it. An axisymmetric field with a non-symmetric choice of flux surfaces does not count; with constant pressure the field need not determine its surfaces, so such choices exist. The equilibrium must be smooth and satisfy force balance all the way to $\Gamma$, with nested flux tori filling the punctured neighborhood. Quasisymmetry is required only on $S_{s_0}$. The vacuum surface-expansion construction gives numerical solutions of the surface equations in toroidal geometry and leaves their realization in an equilibrium containing the axis open. [Sengupta, Paul, Weitzner and Bhattacharjee](refs/Exact_QS_surface.tex)
 
-**Yes.** Fully nested examples include [resonant quasi-axisymmetry (QA) in vacuum](swarm/X141/REVIEW.md#L5), [non-resonant quasi-helical symmetry (QH) in a force-free field](swarm/X144/REVIEW.md#L5), and separate [QA and QH examples with nonzero pressure gradient](swarm/X148/REVIEW.md#L5). Non-resonance means $M\iota-N\ne0$ on the chosen torus, even when all field lines close. An exact non-resonant QH example with [nonzero magnetic shear on that torus](swarm/X150/REVIEW.md#L5) remains open.
+**Yes.** Fully nested examples include [resonant quasi-axisymmetry (QA) in vacuum](swarm/X141/REVIEW.md#L5), [non-resonant quasi-helical symmetry (QH) in a force-free field](swarm/X144/REVIEW.md#L5), and separate [QA and QH examples with nonzero pressure gradient](swarm/X148/REVIEW.md#L5). Non-resonance means $M\iota-N\ne0$ on the chosen torus, even when all field lines close.
 
 ### 2.a. Can quasisymmetry hold on an interval of flux values?
 
@@ -45,6 +45,12 @@ If Question 2 has a positive answer, can one such equilibrium have $0<s_1<s_2<s_
 If Question 2 has a positive answer and 2.a has a negative answer, can the **same equilibrium** be exactly quasisymmetric on two distinct nested tori $S_{s_1}$ and $S_{s_2}$, with $0<s_1<s_2<s_*$? The intervening surfaces need only satisfy the equilibrium assumptions. One can ask this first allowing each torus its own helicity, and then with the additional requirement that the two helicities agree.
 
 **Both versions remain open.** Near the toroidal vacuum field, some pairs of surfaces admit [linearized deformations that fail at second order](swarm/X142/REVIEW.md#L5).
+
+### 2.c. Does quasisymmetry on one flux surface force zero magnetic shear there?
+
+In a non-axisymmetric equilibrium as in Question 2, let $\iota(s)$ be the rotational transform on $S_s$. If $S_{s_0}$ is exactly quasisymmetric, must $\iota'(s_0)=0$? We allow any helicity and make no assumption about quasisymmetry on neighboring tori.
+
+**Open.** All [exact examples from R21](rounds/R21/RESULTS.md#one-interior-torus) have constant $\iota$. [Formal expansions with nonzero shear](statements/KNOWN_THEOREMS.md#4-magnetic-shear-at-a-selected-torus) leave exact force balance throughout the solid torus unproved. In particular, an exact [non-resonant QH example with nonzero shear on the same torus](swarm/X150/REVIEW.md#L219) remains open.
 
 ## 3. How large is the space of equilibria without imposing quasisymmetry?
 
