@@ -6,7 +6,7 @@ group = "Near-axis (round 3)"
 tags = ["near-axis", "sym", "cert"]
 status = "partial"
 part_of = "4b1dee36|Q8. Near-axis closed non-planar curves at third order"
-updated = "2026-12-01 22:18 by the record's referee of round 13's close (Claude Opus 5.5)"
+updated = "2026-12-13 08:57 by the graph merge of round 22 (Codex)"
 statement = """
 The statement of [[549701ca|Near-circle mode-2 variations obstructed at second order, eta = +-1 (X28, X30)]] for
 every real eta nu != 0: no non-zero mode-2 first variation of the unit circular stellarator-symmetric base passes
@@ -43,7 +43,7 @@ certificate for it settles the generic set; exact-Q liftstd timed out at 3 h."""
 files = ["swarm/X35/result.md", "swarm/X35/toric_equivalence.md"]
 depends_on = ["cf2727dc|msolve"]
 +++
-Pure-torsion first variations of modes 3 and 4 are obstructed for every eta nu != 0 too (ACCEPTED, referee_round3 X30,
-restarted). Modes 3 and 4 at eta = +-1 (full non-zero-curvature chart cover): unit at 32003 and 65521, CLAIM
-(referee_round3 X30, restarted). Open: mixed or infinite Fourier support, resonant beta branches, asymmetric bases,
-sigma0 != 0. The second part of [[4b1dee36|Q8. Near-axis closed non-planar curves at third order]].
+Pure-torsion first variations of modes 3 and 4 are also obstructed for every eta nu != 0 (referee_round3 X30). For
+|eta|=1 see the full characteristic-zero result [[63bc6844|Pure modes three and four fail at second order for unit
+absolute eta]], including nonzero curvature. Mixed or infinite Fourier support, resonant beta branches, asymmetric
+bases and sigma_0 != 0 are separate. See [[4b1dee36|Q8. Near-axis closed non-planar curves at third order]].

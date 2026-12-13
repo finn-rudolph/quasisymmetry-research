@@ -1,18 +1,21 @@
-Last updated 2026-12-13 08:44 by the orchestrator
+Last updated 2026-12-13 09:10 by the orchestrator
 
 # Round 22: lanes
 
 Last merge commit: `8e95003173e555ac499205dc2ec18cb3103c8931` (2026-12-12 20:27, "[ORCH] Close R21 with exact one-surface QS examples, vacuum shell rigidity and the shear results").
 
-Opened 12 Dec 2026 at 20:42 after round 21's close. The user's [aim](aim.md) is to
+Opened 12 Dec 2026 at 20:42 after round 21's close. The user's [aim](aim.md) was to
 "Answer Question 1 from OPEN_QUESTIONS.md in the case with pressure".
+
+Closed 13 Dec 2026 with all fifteen lanes and reviews complete. [Record](RESULTS.md) ·
+[Closing review](RESULTS_REVIEW.md) · [Graph snapshot](STATUS.md)
 
 ## Agents that are not lanes
 
 **[S6](strategy/PROMPT.md) finished on 12 Dec, 20:52:38–22:10:15 EST.** Astra max with web search,
 cores 0–3, 4 GB, four hours available. Usage was 45,727,325 tokens including cached input.
 The [strategy](strategy/strategy.tex) and [notes](strategy/notes.md) include seven internal checks.
-The local PDF has 45 pages. Question 1 remains open.
+The local PDF has 45 pages. Question 1 was open at this stage.
 
 S6 [reassessed the R16/R17 proposals](strategy/strategy.tex#L143) as [requested](strategy/INBOX.md).
 It recommends [four independent checks](strategy/strategy.tex#L345) before or alongside two longer
@@ -22,16 +25,16 @@ investigations. Test [real periodic solutions with spatial closure](strategy/str
 **[Q5](strategy/REVIEW_PROMPT.md) finished on 12 Dec, 22:38:33–23:20:52 EST.** Astra max with web
 search, cores 0–3, 4 GB, 25,622,828 tokens including cached input. The [independent referee](strategy/REVIEW.md)
 accepted the main deductions of A–F at `358b8de` within their hypotheses and reproduced all seven checks.
-For smooth angular fields the order-six contact result yields formal symmetry. Question 1 remains open.
-Use the [corrections](strategy/REVIEW.md#errors-and-overstatements) and [graph proposals](strategy/REVIEW.md#relation-to-the-graph)
-at the close, including the X34 upgrade, all eight singular lifts at 17 and the stationary-slope exclusion.
+For smooth angular fields the order-six contact result yields formal symmetry. At that point Question 1 was open.
+See the [corrections](strategy/REVIEW.md#errors-and-overstatements) and [graph proposals](strategy/REVIEW.md#relation-to-the-graph)
+including the X34 upgrade, all eight singular lifts at 17 and the stationary-slope exclusion.
 On 13 Dec X156's brief writer corrected [the quartic trace](strategy/review/moments.md#third-jets).
 Use the corrected coefficient $-24/A_0$ in S6 (q4) and Q5 §3c and graph proposal 6.
 
 ## Open items carried over
 
-- [Job 32790516](JOBS.md) is running the separate paranoid comparator check of QS.N. If it succeeds,
-  record the result at the close in the round record and the note on [a221f893].
+- [Job 32790516](JOBS.md) is running the separate paranoid comparator check of QS.N.
+  It had reached lean4lean at the close. Carry the pending check forward.
 
 ## Outcome
 

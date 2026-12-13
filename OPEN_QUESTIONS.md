@@ -24,9 +24,9 @@ at every point of $S_s$. The requirement that $b_s$ vary with its argument exclu
 
 ## 1. Does quasisymmetry throughout a solid torus force axisymmetry?
 
-If an MHD equilibrium is exactly quasisymmetric on every regular flux surface in $U$ with one fixed helicity $(M,N)$, must it be axisymmetric? The case of nonconstant pressure, $P'\not\equiv0$, is open.
+If an MHD equilibrium is exactly quasisymmetric on every regular flux surface in $U$ with one fixed helicity $(M,N)$, must it be axisymmetric?
 
-**Yes in vacuum** ($\mathbf J=0$). Even a shell forces $\mathbf B=c\nabla\phi$ about a line, including for degenerate axes. Each invariant torus is a union of rotation orbits. [Vacuum rigidity](swarm/X140/REVIEW.md#L223) · [Theorem (N) on ellipticity at a point](lean/statements/N.md#L15) · [Resonant-axis theorem and hypotheses](swarm/X140/REVIEW.md#L38)
+**Yes.** For a smooth filling by nested regular magnetic tori throughout $U\setminus\Gamma$, the axis is a circle and one rotation group preserves $\mathbf B$ and every given torus. This includes degenerate axes, closed field lines and [constant pressure with nonzero current](swarm/X164/REVIEW.md#L5). [Proof](swarm/X162/proof.md) · [Hypotheses and review](swarm/X162/REVIEW.md#L13). In vacuum, [QS on a shell of positive thickness](swarm/X140/REVIEW.md#L184) already forces $\mathbf B=c\nabla\phi$ about a line. See also [theorem (N)](lean/statements/N.md#L15) and the [resonant-axis theorem](swarm/X140/REVIEW.md#L38).
 
 ## 2. Can a non-axisymmetric equilibrium be exactly quasisymmetric on one flux surface?
 

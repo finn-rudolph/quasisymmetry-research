@@ -5,7 +5,7 @@ kind = "tool"
 group = "Checkers"
 tags = ["tool", "GB", "cert"]
 status = "proved"
-updated = "2026-11-27 16:37 by the graph cleanup agent of round 11's close (Claude Opus 5.5)"
+updated = "2026-12-13 08:57 by the graph merge of round 22 (Codex)"
 statement = """
 qslib.singular (`qslib/singular.py`, lane M90): a fail-closed runner for Singular and a Groebner-basis check. `run`
 sets no address-space limit, kills the process group at the timeout or above an RSS limit, and reports a run as ok
@@ -34,6 +34,21 @@ line; reduce modulo an ideal without the standard-basis attribute; REVIEW Errors
 keeps its mathematics in the referee's own code (K40)."""
 files = ["qslib/singular.py", "qslib/tests/test_singular.py", "swarm/M90/review/ref_log.txt",
          "swarm/M90/REVIEW.md (verdict 1, Errors 1 and 3)"]
+depends_on = ["8940ea6a|Singular"]
+
+[[evidence]]
+level = "exact"
+grade = "ACCEPTED"
+verdict = """
+ACCEPTED diagnostic ... On this workstation's Singular 4.4.1, for ideals, `sat(I,J)` returns an ideal. Its first
+index selects one generator. In `sat_with_exp(I,J)` the first component is the ideal. (X152 REVIEW, Actual
+equilibrium and incidental claims)"""
+verdict_refs = ["swarm/X152/REVIEW.md#Verdicts"]
+covers = "Saturation return types on the installed Singular 4.4.1 only."
+note = """
+The transcript includes a two-generator test. No conclusion about other installations or any unexamined historical
+certificate."""
+files = ["swarm/X152/satcheck.py", "swarm/X152/satcheck.txt"]
 depends_on = ["8940ea6a|Singular"]
 +++
 The runner for running and parsing Singular, shared by lanes and referees (the user); usage and pitfalls:

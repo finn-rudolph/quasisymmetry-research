@@ -1,8 +1,8 @@
-# Exact quasisymmetric equilibria, known results through 12 December 2026 (round 21)
+# Exact quasisymmetric equilibria, known results through 13 December 2026 (round 22)
 
-**One surface is possible.** Smooth equilibria with no continuous symmetry of the field can be exactly quasisymmetric
-on one interior torus, even with a pressure gradient. The examples have zero shear. **In vacuum, a shell forces
-axisymmetry** when its interior is a nonvanishing vacuum solid. The full problem with current remains open.
+**Angular quasisymmetry throughout a filled solid forces axisymmetry** [9bf982ee, 8ecf4f4c]. One rotation group
+preserves the magnetic field and each given torus, even at constant pressure. A nonsymmetric equilibrium can
+have one such torus. Whether it can have a whole interior shell remains open outside vacuum [3899a3d5].
 
 A *proved* result has a written proof. *Exact* includes computations over Q and certified bounds. The referee grade is
 *ACCEPTED* for a full check and *in outline* for an argument with routine details omitted. Bracketed identifiers locate
@@ -10,18 +10,38 @@ the facts and their evidence.
 
 ## Conventions
 
-- B denotes the magnetic field, F = |B|^2, G = B.grad F, H = B.grad G, W = B.(grad F x grad G) and T = det(grad F,grad
-  G,grad H). In vacuum B = grad chi locally, with chi harmonic.
-- A filled equilibrium is smooth on a solid torus in Euclidean space, with nonvanishing B, one closed magnetic axis and
-  nested regular flux tori filling its complement. Pressure is a flux function. Non-axisymmetry here requires the field
-  itself to break rotational symmetry about every line.
-- Angular QS on a torus means nonconstant |B| = b(M theta_B - N phi_B) in Boozer angles, with coprime M,N. Use the
-  positively linking meridian and zero-linking longitude. QA, QH and QP denote quasi-axisymmetry, quasi-helical and
-  quasi-poloidal symmetry. A region has one helicity throughout. A transverse phase has M iota - N != 0, where iota is
-  rotational transform. At resonance strength can differ between closed lines.
+- B is the magnetic field, J = curl B, div B = 0 and J x B = grad p. Write F = |B|^2, G = B.grad F, H = B.grad G,
+  W = B.(grad F x grad G) and T = det(grad F,grad G,grad H). In vacuum B = grad chi locally, with chi harmonic.
+- A filled equilibrium is smooth on a Euclidean solid torus. B never vanishes. Compact nested regular magnetic tori
+  of a smooth first integral fill the complement of one embedded closed magnetic axis. Pressure is constant on each
+  torus. In nonsymmetric examples B itself breaks rotational symmetry about every line.
+- Angular QS means nonconstant |B| = b(M theta_B - N phi_B) in joint covariant and contravariant Boozer angles,
+  with coprime M,N. Use a positively linking meridian and zero-linking longitude. QA, QH and QP mean quasi-axisymmetry,
+  quasi-helical and quasi-poloidal symmetry. A transverse phase has M iota - N != 0, where iota is rotational transform.
+  At resonance strength can differ between closed lines.
 - Weak QS (W) uses a nonzero field u with B x u = grad psi, div u = 0 and u.grad F = 0. In vacuum a normalized witness
   has div u = 0, [u,B] = 0 and u.B = 1. Then locally B x u = grad psi, u.grad F = 0, and W u = grad F x grad G. A weak
   witness can be normalized by dividing by u.B when that pairing is a nonzero flux function.
+
+## Rigidity throughout a filled solid
+
+- **Global rotation** (exact, ACCEPTED) [9bf982ee]. In a filled equilibrium with angular QS on each regular torus,
+  the primitive helicities agree up to sign even if supplied separately. The axis is a circle. Rotations about its
+  normal through its center preserve B and every specified torus. The helicity is ±(1,0). Pressure may be nonmonotone,
+  have plateaus or be constant throughout. In the force-free case J = lambda B, lambda is then a smooth flux function
+  on the regular interval. No current profile on rational tori is assumed. Weak QS alone is outside this conclusion.
+- **Action at the axis** (proved, ACCEPTED) [5a3f3149, a2d18233]. For such a filling the generator K of primitive
+  phase-preserving translations extends as a free smooth circle action. A = B.K is nonzero on the core, axial
+  strength is constant and curvature positive. There is a smooth Psi with grad Psi = B x K. Even at a flat primitive,
+  B^flat minus its action average is r dPsi for a smooth mean-zero scalar r with B.grad r = 0.
+- **Singular primitive** [fbde3d73, 59416ee3]. Zero transverse Hessian of Psi forces a circular axis and zero axial
+  parallel current. Any nonzero quartic term is q(a^2+b^2)^2 in orthonormal normal coordinates a,b (proved, ACCEPTED).
+  Rank one forces a circle in both kernel orientations, even with a flat residual minimum (exact, ACCEPTED).
+- **Smooth continuation** (proved, ACCEPTED) [809fb40f, 776ed0e6, 22ddbfcd, adc439ff, b018fce0]. A circular axis
+  forces actual rotation near the core in every rank. On a connected regular angular interval, one torus of
+  revolution with rotationally invariant strength suffices for that same rotation throughout the interval. This
+  includes arbitrary zeros of B.K. On any open resonant band B = c grad(phi) about a fixed line and J = 0.
+  Continuation here requires angular QS on the intervening tori.
 
 ## 1. Exact examples with one QS surface
 
@@ -50,27 +70,6 @@ All lines close and iota is constant. The results in this section are proved, AC
   transverse phase gives (B x grad s).grad F = C G for a constant C on S, with s the regular label. A resonant phase
   gives G = 0, so finite C would force F constant. On a regular pressure torus with grad p != 0, G = 0 alone forces F
   constant. No normal derivative of QS is required.
-- **Published pressure families** (proved, ACCEPTED) [a8cbc327]. The surface rank test fails somewhere on every regular
-  embedded pressure torus of these branches, even at rational levels. For the arbitrary-period Issan families 1, 2, 3
-  take N >= 1, 2, 3 respectively, either sign, positive rho_0,rho_a,rho, finite real C_2 and nonzero D_+, D_- and
-  Jacobian. For stretched Landreman and Issan solutions take 0 < epsilon < 1, |tau_0| < 1 and 0 < sqrt(psi) <
-  (1-(1-tau_0^2)epsilon)/2. For their sheared solutions take epsilon,S,lambda > 0, real tau_1, 0 < k = sqrt(2 psi) < 1
-  and arcsin k < S on the branch from sigma = S, z = 0.
-- **Annular vacuum fields** (proved, ACCEPTED) [c88d7cfc]. Let N(z) = (1-z^2,i(1+z^2),2z), g holomorphic on a circular
-  annulus and d a positive integer. Take a single-valued nonzero simple root of N(z^d).X = g(z) there near a compact
-  connected smooth embedded invariant torus of B = grad arg z. The surface rank condition forces d = 1, g = c_0 + c_1 z
-  - conj(c_0) z^2 with c_1 real and a translated azimuthal vacuum.
-- **Jacobi fields** (proved, ACCEPTED) [a712a9f3, b640a3af, 3019087f, 0c055d3d]. Neither undeformed Jacobi vacuum
-  family of Sengupta et al. has an angular QS torus regular for any smooth local first integral wholly within its
-  geometric chart and |kappa(u-u_0)|, |kappa(v-v_0)| < K. Reflection phases can give identity return. For their real
-  separated ellipsoidal Beltrami family with real lambda != 0 and positive amplitudes, every compact embedded invariant
-  torus within 0 < R < K(m), |S| < K(m), 0 < m < 1 fails angular QS, even at a unit safety factor crossing (exact,
-  ACCEPTED) [69402b6b].
-- **Quasi-poloidal vacuum traces** (proved, ACCEPTED) [35a48f9c, 633ea5bd, 14ac0715]. On the smooth invariant boundary
-  of a nonvanishing vacuum solid with a collar, normalize circulation to 2 pi. Nonconstant F = f(chi) is impossible for
-  finitely many exterior circular current loops. In R > 0 this also holds for chi = phi + U(R,z) sin(n phi)/n, integer
-  n >= 1, with U smooth and U_RR + U_R/R + U_zz - n^2 U/R^2 = 0 near the projected solid, or for chi = c phi + H with c
-  != 0 and H locally analytic algebraic in Cartesian position near the boundary.
 - **Two surfaces near grad(phi)** (proved, ACCEPTED) [a182afb1, 2edd558b, fa467271]. Consider a jointly analytic MHD
   branch from grad(phi) on a common neighbourhood of the reference closed outer solid. Assume equilibrium throughout
   the moving solid and two angular QS tori converging in C^1 to smooth strictly nested tori of revolution in R > 0
@@ -106,11 +105,6 @@ All lines close and iota is constant. The results in this section are proved, AC
   a connected open neighbourhood, T = 0 on any nonempty open subset forces the return after one potential period to
   have order at most three. A single irrational torus therefore precludes a nonzero commuting strength symmetry on an
   open set.
-- **Selecting several tori** (proved, ACCEPTED) [3bb84886]. In such a nonazimuthal solid of finite return, consider
-  invariant tori each cutting the potential disk in one smooth circle. Require a smooth angle theta on each circle
-  making return a rotation by 2 pi iota with F a nonconstant profile of M theta + (M iota-N)t in potential time t of
-  period 2 pi. With an outer margin, one analytic invariant label can select any finite nested collection
-  simultaneously, with definite transverse Hessian at the core.
 
 For the next results take a closed embedded magnetic orbit Gamma, a smooth real vacuum field B and a C^1 normalized
 witness u parallel to B on Gamma, with grad psi = B x u. There is no initial assumption of nesting.
@@ -129,15 +123,16 @@ witness u parallel to B on Gamma, with grad psi = B x u. There is no initial ass
   The C^1 formulation uses interior harmonic regularity. For smooth B and C^1 u the one-point theorem is also
   kernel-checked in Lean with standard axioms [a221f893]. If W != 0 at any axis point the orbit is a circle, u a
   rotation and the Hessian indefinite (exact, ACCEPTED) [f27f23fa, 568b700f].
-- **Near-axis proof.** On Gamma, W = -Hess psi(grad F x B, grad F x B) and grad F = 2 F kappa N with curvature kappa >
-  0 and principal normal N (proved, ACCEPTED) [c6388bb6, d062b43e]. For W != 0 write H = h(F,G), W = w(F,G) locally.
-  Level n imposes these identities through transverse orders n-1 and n-2. An elliptic orbit gives h_F < 0. Every real
-  solution through level five with h_F != 0 is Killing, while Killing data on a closed curve have h_F > 0 (exact,
-  ACCEPTED) [9229f3d5, 38754102, aaa52484].
+- **Two further proofs of (N)** (exact, ACCEPTED) [2f15dd88]. Definiteness would give a smooth angular filling,
+  since B^flat,dF,dG determine u smoothly near a curved point and transport extends it. Global rotation followed
+  by Neumann uniqueness gives B = c grad(phi), contradicting definiteness. Alternatively, the particular level-five
+  equations exclude variable curvature at zero meridional current and closure contradicts the tilt equation. Neither proof
+  needs the vacuum shell theorem. The angular filling theorem itself uses no version of (N).
 - **Flat metrics** (exact, ACCEPTED) [59382f99, d1f7594a]. Take a real analytic normalized vacuum pair (B,u) on an
-  oriented flat analytic manifold. Then u is Killing near a compact field-line arc where u is parallel to B and W h_F
-  != 0. In a tube with B,u tangent to an embedded closed elliptic axis Gamma, W != 0 and definite transverse Hessian
-  of psi along Gamma, and every u orbit closed, u is Killing and holonomy around Gamma is nontrivial.
+  oriented flat analytic manifold. Then u is Killing near a compact field-line arc where u is parallel to B, W != 0
+  and psi has nondegenerate normal Hessian. In a tube with B,u tangent to an embedded closed elliptic axis Gamma,
+  W != 0 and definite transverse Hessian of psi along Gamma, and every u orbit closed, u is Killing and holonomy
+  around Gamma is nontrivial.
 
 ## 4. Magnetic shear at a selected torus
 
@@ -151,41 +146,47 @@ witness u parallel to B on Gamma, with grad psi = B x u. There is no initial ass
   force-free (4,5m) example there are smooth filled solenoidal approximations with exact trace and small negative p'
   and iota' there. All force jets vanish on the torus and the residual throughout is smaller than every power of |p'|
   in every fixed smooth norm. Exact balance off the torus remains open.
-- **Bending a cylinder** (proved as jets, ACCEPTED) [7e159a37]. In axial cells of period pi with bend delta and pitch
-  b, for every finite L >= 2 one can choose profiles with decreasing pressure, b = 1 at the design radius and either
-  sign of b' there. At small bends with 2/delta integral there are filled, solenoidal, nonsymmetric jets satisfying
-  force and a transverse (1,2/delta) Boozer trace through order L in cell variables, including every forced design
-  crossing at that order. The allowed leading shear depends on L.
-- **Five second-order fits** (exact, ACCEPTED) [3a609811]. At radius r take pitch b = 1+e(r^2-a^2), axial field f =
-  1/(1+r^2 b^2) and choose a on the branch of positive zeros of the integral from 0 to a of r f^2(r^2 b^2-2) dr through
-  e = 0. For -1/40 <= e < 0 the bend (1,0) and nonzero wave (1,-2) with conjugates admit full second-order fits at
-  isolated values, at least one in each interval (40,65), (65,160), (160,400), (950,1024), (1296,1444) of -1/e. These
-  are matches from the regular axis through the crossing.
 
-## 5. Further rigidity with pressure
+## 5. Real near-axis equations with pressure and current
 
-- **Regular axes.** Nested regular tori s = const collapsing to a closed curve with B != 0 and the finite two-term
-  condition (B x grad s).grad F = C(s) G for any C(s) force constant strength on the axis [950a3d5f]. With grad p = 0
-  on the axis, a C^1 field u near it, nonzero and tangent on it with u.grad F = 0, forces constant strength and
-  nowhere-zero curvature there [d062b43e]. Identically vanishing J.B for J = curl B is impossible with nested regular
-  pressure tori about a closed curve with B != 0 [de2cb6c8]. All proved, ACCEPTED.
-- **Area test** (proved, ACCEPTED) [256043c4]. On a flat analytic tube about a nondegenerate elliptic pressure axis
-  suppose B, K and Psi analytic through the axis, [K,B] = 0, div K = 0, L_K B^flat = 0, B x K = grad Psi, Psi critical
-  there with definite normal Hessian and curl B = -P'(Psi) K - A'(Psi) B. Require A = B.K nonzero on the axis and an
-  arc with kappa > 0. Then K is Killing iff K preserves the area of every torus, iff kappa and Hess Psi(N,L) are
-  constant on the arc, N the principal normal and L the binormal.
-- **Near Solov'ev equilibria** (exact, ACCEPTED) [b7775a90]. For psi = a(R^2 - R_0^2)^2 + c R^2 z^2, a,c,R_0 > 0 and I
-  != 0 constant, there are points arbitrarily close to the axis where an analytic QS equilibrium with a sufficiently
-  close jet and a compact regular pressure surface must be axisymmetric.
+Use normalized toroidal flux psi = r^2/2, theta = theta_B - N phi_B, arclength l = g phi_B and n = (iota(0)-N)/g
+!= 0. Write k > 0 for curvature, tau for torsion and sigma for tilt. On the Cartesian disk (x,y) = r(cos theta,
+sin theta), take |B| = 1 + x + O(r^2) with zero pure y^3 coefficient. In B^flat the coefficients of dtheta and dpsi
+are I = I_2 r^2 + O(r^4) and mean-zero beta. Keep real profile coefficients fixed along the axis and impose
+the mean force equation. Level L tests physical order L-1. The particular beta is independent of l. A transported
+addition in degree j requires constant rational iota-N near the axis of denominator q, zero transform derivatives
+and angular index m with 1 <= m <= j, m = j mod 2, q dividing m. Allow both phases. Without these additions keep
+the transform jets [75fd8d98, b29712d1]. The following results are exact, ACCEPTED.
+
+- **Level six.** On a connected smooth arc the Riccati equation and ten compatibility rows force constant k,tau,sigma.
+  All transported additions through degree four vanish. Degrees one and two are excluded even with simultaneous
+  later pairs. Degree three permits both indices one and three in the test. The particular lower degrees suffice
+  with both quartic modes free. An embedded closed axis is therefore circular [497c0ed0, e775be49, dca0c785, b2332274].
+- **Level five.** Four particular identities Q_2 = C_32 = Q_3 = C_43 = 0 and the base equations force the lower
+  state algebraic over C(k) for real analytic moving germs [158f9204]. With all six particular rows, every smooth
+  moving solution has k^2 = A + sqrt(A^2-1) cos(2 omega(l-l_0)), sigma = (d log k/dl)/omega and
+  tau = I_2 + (1-a)A omega - omega/k^2 for A > 1 and a = n/omega equal to 1 or 2. The second family never closes.
+  Neither family occurs at I_2 = 0 [3a5e47e5].
+- **Transport at level five.** Degree one is impossible. An active quadratic pair requires the a = 1 geometry
+  above, pair n(1-2A I_2^2)(k^2 sigma,k^2-A)/4 and both cubic pairs zero. With cubic first, only one geometry
+  survives up to phase and reflection, at index one. It never closes [cba99382, ad58b373].
+- **Pressure derivatives.** With p_psi(0)=0, level five admits exactly four moving geometries up to reflection
+  and phase, two particular and two quadratic. After m >= 1 intrinsic periods each has displacement > 0.425m
+  in normalized length. Each requires p_psipsi(0) != 0. If both derivatives vanish, even locally k,tau,sigma
+  are constant and all tested transport vanishes [4211353a].
+- **Curved analytic tubes** [5c4e1065, 256043c4, 75fd8d98]. On an oriented flat analytic filled tube about a
+  closed elliptic axis suppose B,K,Psi analytic through the axis, [K,B]=0, div K=0, L_K B^flat=0, K generates
+  a free circle action, grad Psi=B x K and curl B=-P'(Psi)K-A'(Psi)B with A=B.K nonzero on the axis.
+  If the normal Hessian of Psi is definite there and curvature positive on an arc, the particular hierarchy
+  applies and K is Killing. Hence the action preserves torus area. Geodesic cores require a separate argument.
 
 ## 6. Main open questions
 
-1. Does a filled equilibrium with current and no continuous Euclidean symmetry have angular QS on every torus at one
-   helicity [8ecf4f4c]? Can it have a QS shell [3899a3d5]?
+1. Can a nonsymmetric nonvacuum filling have angular QS of one helicity on an interior shell, even in the
+   force-free case [3899a3d5]? Can rotation continue across an isolated isodynamic torus [19da6db2]?
 2. Can two distinct nested tori in one filled, non-axisymmetric equilibrium be angularly QS, first allowing different
    helicities, then requiring the same helicity [9e00924f]? Can one transverse QH leaf have nonzero magnetic shear
-   [6b43c62c]? Can the first different rational slope be matched at fixed shear in the bent-cylinder problem
-   [dce0af4c]?
+   [6b43c62c]?
 3. Can a non-axisymmetric vacuum filling have a transverse QS leaf [3c2a0e8c], including the separate QP case
    [7903ea55]? Can transverse QS leaves accumulate at a periodic axis if all smooth defining labels are flat there
    [719ec79c]?
@@ -193,7 +194,6 @@ witness u parallel to B on Gamma, with grad psi = B x u. There is no initial ass
    weak QS near c grad(phi) force symmetry without control of the tori [7dffb663]?
 5. At fixed outer torus, can smooth pressure equilibria have arbitrary finite rank through one example, with or without
    a movable QS torus [5d304aae]?
-6. On an analytic flat tube about an elliptic pressure axis, must kappa and Hess Psi(N,L) be constant [5c4e1065]? The
-   stellarator-symmetric finite input (AX_p) remains open [5120c321]. In the particular Garren–Boozer expansion with
-   B_0 = 1 and nu != 0, level five admits varying-curvature non-Killing data (exact, in outline) [1c5c866f]. Does level
-   six force rigidity [c94dfb8a], and does this branch cover all relevant tubes [00ab7b15]?
+6. Can the moving level-five data at nonzero pressure slope give a closed immersed or embedded axis [b99627ae]?
+   Can a first transported pair occur at level four [41f4b452]? The unrestricted complex level-six problem
+   [c94dfb8a] and the distinct stellarator-symmetric finite crossing test [5120c321] remain open.

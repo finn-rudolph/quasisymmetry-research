@@ -11,3 +11,4 @@ report).
 |---|---|---|---|---|
 | 12-12 20:42 | - | NOTE | - | Round 22 log opened. Jobs of earlier rounds still running: one NOTE row each below (squeue at 12-12 20:42; add what an answer means and what follows where a row lacks it) |
 | 12-12 20:42 | ORCH/comparator | NOTE | 32790516 | RUNNING at the opening (job ORCH-comparator). From R21's NOTE row 12-12 20:25: RUNNING at the close after one preemption. The restarted run of `lake comparator --paranoid` on QS.N began at 12:35. The first kernel was still running at 20:25. Carry to the next round. Exit 0 requires all six kernels to accept the frozen statement and axiom check. |
+| 12-13 09:10 | ORCH/comparator | NOTE | 32790516 | RUNNING at R22 close after one preemption. The latest log shows lean4lean. Carry this separate check of QS.N to the next round. Exit 0 requires all six kernels and the axiom check. |

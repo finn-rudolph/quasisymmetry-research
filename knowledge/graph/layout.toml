@@ -1,4 +1,4 @@
-# Last updated 2026-12-12 20:14 by the graph merge of round 21 (Codex)
+# Last updated 2026-12-13 09:01 by the graph merge of round 22 (Codex)
 # Layout of the overview rendered by `swarm/sw facts render` (sections, group order, group headings, header).
 # Groups not named here are rendered at the end of the section for the kind of their facts.
 
@@ -35,6 +35,10 @@ name = "Goal"
 groups = ["Goal"]
 
 [[sections]]
+name = "Angular quasisymmetry throughout a filled solid"
+groups = ["Angular fillings", "Pressure disk", "Near-axis pressure"]
+
+[[sections]]
 name = "Main implications"
 note = """Proved = refereed ACCEPTED or accepted in outline. An implication is "proved as an implication from" its
 hypotheses, which are listed with their status; the render says when all of them are proved."""
@@ -67,7 +71,7 @@ inputs. It is proved (round 16) through (T) at h_F != 0, a finite case tree on t
 are the classes on which it was proved before. The degenerate-axis route is stopped (X62 REVIEW)."""
 groups = ["(N)", "(N) structure", "Area condition", "(R4), (R5)", "Z(kappa)", "(T) tree", "N = 0 structure",
           "Degenerate-axis system", "Degenerate-axis a_F = a_G = 0",
-          "Near-axis (round 3)", "Near-axis pressure"]
+          "Near-axis (round 3)"]
 
 [[sections]]
 name = "Tools and engines (the trust base)"
@@ -111,7 +115,8 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 "Q5 general axis jets" = "Q5: structure of the stage-L conditions at general axis-type jets (behind (AXG'_L), (A*_L))"
 "Checkers" = "Certificate checkers"
 "Near-axis (round 3)" = "Near-axis expansion about closed axes (rounds 1-7: X28, M23, X30, X31, X35, X8; QA floors)"
-"Near-axis pressure" = "Near-axis hierarchy with pressure, levels 5-6 (X28's particular branch; (CC_p), (R6_p); X85, X87, M141)"
+"Pressure disk" = "Real toroidal-flux disk and transported modes"
+"Near-axis pressure" = "Particular pressure hierarchy, real rigidity and complex orbits"
 "Degenerate-axis a_F = a_G = 0" = "The degenerate-axis system at a_F = a_G = 0 (settled: only circles, X62)"
 "Degenerate-axis system" = "The degenerate-axis system (M126's small-W limit; statements/degenerate_axis.md; route stopped)"
 "(N) structure" = "(N): the near-axis hierarchy at W != 0 (identities, reductions, what does not lift)"
@@ -127,6 +132,50 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 
 # Order of the facts in a group (ids; the overview lists the others after them by kind and title).
 [order]
+"Pressure disk" = [
+  "b29712d1",  # Real toroidal-flux disk, transport and ten necessary pressure rows
+  "40380b5f",  # A finite Fourier residual still forces algebraicity
+  "2831fc81",  # Algebraicity and dimension bounds for transported jets
+  "aaa773f7",  # Algebraic curvature excludes all tested transport through level six and higher
+  "dca0c785",  # Cubic-first transport is impossible at P6
+  "ad58b373",  # The unique real cubic-first P5 geometry never closes
+  "a2b23219",  # Local tests at the signed quadratic section
+  "e775be49",  # Quadratic-first transport is impossible at P6
+  "c024a2af",  # Joint leading terms when varying Puiseux weights
+  "80be88ca",  # First transport forces dimension at most two already at P5
+  "c2bc9c13",  # Necessary tilt poles with first transport in dimension two
+  "dd58d814",  # Four longitudinal identities exclude first transport on an algebraic surface
+  "497c0ed0",  # First-pair dimension reduction at P5 and exclusion at P6
+  "cba99382",  # P5 rules out the first pair and determines the active quadratic pair
+  "4211353a",  # P5 with zero pressure slope leaves four nonclosing geometries
+  "b99627ae",  # Can any moving real P5 axis close at nonzero pressure slope?
+  "41f4b452",  # First transport at P4 and closure of zero-pressure quadratic data
+]
+"Angular fillings" = [
+  "9bf982ee",  # Angular QS on a filled solid forces one rotation of the field and the given tori
+  "5a3f3149",  # Angular action, axial regularity and phase periods
+  "a2d18233",  # Smooth multiplier for the angular defect and averaged current profiles
+  "b018fce0",  # A whole resonant angular interval is azimuthal
+  "af045b2a",  # Smooth strain continuation without a shear guard
+  "6102a54e",  # Magnetic-time analyticity in the interior
+  "776ed0e6",  # Continuation through a regular zero of the pairing
+  "22ddbfcd",  # Propagation of a fixed rotation across an angular interval
+  "adc439ff",  # One torus of revolution with rotational strength in an angular band
+  "68692fe3",  # Can the strength hypothesis on a rotational torus be removed?
+  "809fb40f",  # A circular axis forces smooth rotation in every Hessian rank
+  "b3bc4b4a",  # Finite slow order, smooth roots and analytic rotational controls
+  "d6b9fd70",  # Can a flat primitive coexist with pressure variation arbitrarily near the core?
+  "19da6db2",  # Continuation across one isodynamic leaf
+  "68049543",  # Rigidity of the two current-dependent moment equations
+  "fa7660ff",  # Zero primitive Hessian gives two mean-subtracted moments
+  "fbde3d73",  # Zero primitive Hessian forces a circle and a round quartic
+  "f5853066",  # Rank-one disk, curl rows and analytic controls
+  "59416ee3",  # Rank-one primitive forces a circle in both kernel orientations
+  "4d7e1b87",  # Periodic formal rank-one travelling waves
+  "75fd8d98",  # Definite labels, polar coverage and the plateau condition
+  "6b5184aa",  # Pressure flow and sufficient contact orders four and six
+  "46338eb0",  # Axial derivative and line-circulation criteria before the first-pair exclusion
+]
 "Theorem A0" = [
   "881d8f5d",  # Theorem A0
   "da8faea6",  # Theorem A0^(2)
@@ -746,6 +795,20 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "1728231a",  # Is level 4 quasisymmetry through order r^3 in some flux label? (M151)
 ]
 "Near-axis pressure" = [
+  "158f9204",  # Four particular rows force algebraicity on real analytic moving arcs
+  "8760daf8",  # Places of a real moving algebraic orbit through P5
+  "0b31c8e4",  # Real algebraic P6 rigidity on the particular branch
+  "3a5e47e5",  # Complete moving real P5 classification on the particular branch
+  "b2332274",  # Real smooth P6 rigidity even with quartic transport
+  "a23abf65",  # Leading circular data and all-order profile response
+  "e34df4c1",  # Real P4 transcendental orbits
+  "a7627043",  # Frenet endpoint rank at a multiple of a cell
+  "63bc6844",  # Pure modes three and four fail at second order for unit absolute eta
+  "9e2e3e60",  # The complex constant-T conic lifts at P4 and fails P5
+  "1abc2ccc",  # Fast curvature poles, uniformizer and positive resonances at P4
+  "d3bf4be9",  # Fast P5 poles through degree eight
+  "c1d4a5ab",  # Higher fast-pole compatibility
+  "27575c8a",  # Higher-dimensional invariant components at compatible profiles
   "c94dfb8a",  # (R6_p): with pressure, is every germ of levels <= 6 Killing? (X85)
   "121e6f10",  # (CC_p): with pressure, germs of levels <= 5 with constant curvature on an arc are Killing (X85)
   "1685d63f",  # Helical-axis germs with pressure: a 3-dimensional level-4 family, none at level 5 (M141)
