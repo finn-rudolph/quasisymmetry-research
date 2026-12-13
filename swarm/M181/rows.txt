@@ -1,0 +1,26 @@
+Pe: linear True, regular in A True, variables ['y', 'd', 'u', 'e', 's0', 'h']
+Ps0: linear True, regular in A True, variables ['y', 'd', 'u', 'e', 's0', 'h']
+Xe: linear True, regular in A True, variables ['y', 'd', 'u', 'e']
+Xy: linear True, regular in A True, variables ['y', 'd', 'u', 'e', 'h']
+Xd: linear True, regular in A True, variables ['y', 'd', 'u']
+OK   Pe: u coefficient = J n + c_u, c_u free of n
+OK   Pe: s0 coefficient = H A
+OK   Pe: h coefficient = H
+OK   Pe: e coefficient = alpha
+OK   Pe: y coefficient = M n + c_y
+OK   Pe: d coefficient free of n
+OK   H = rho (g - eta t)
+OK   Ps0: h coefficient = n I' + p_y delta
+OK   p_y delta = 2 omega t / b
+OK   Ps0: s0 coefficient = p_u
+OK   Xe: no s0
+OK   Xe: no h
+OK   Xd: no s0
+OK   Xd: no h
+OK   Xd: no e
+OK   Xy: no s0
+OK   T F = 2 b^2 (g - eta t)
+OK   p_u - 2 g = -2 H / rho
+OK   1 + eta = F / b^2
+c_u = -A*rho*(A**4*c**6*t*z + A**2*Xt*c**3 + 2*A**2*c**4*k*t + A**2*c**4*q*z + 3*A**2*c**4*t*z - TXc + Tk*c**2 + Tz*c**2 + Xc*q + Xq*c + Xt*c + c**2*k*q + c**2*q*z)/c
+all checks passed

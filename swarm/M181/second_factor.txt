@@ -1,0 +1,5 @@
+A: det = eps^2 (3 G'^2 - 2 G G'' - (2 pi' + pi^2) G^2) + O(eps^3): True
+B: det = -G^2 (2 Lam' - Lam^2 + 2 Lam nu + 4 mu G): True
+C: 3G'^2-2GG'' = 4 gam''/gam^5: True ; gam = b(k1 + k2 int b^-2) solves 4 gam'' = (2pi'+pi^2) gam: True
+D: on an isodynamic join S^ = -2 t (1+eta): True
+all checks passed
