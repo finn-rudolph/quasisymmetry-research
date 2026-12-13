@@ -16,11 +16,15 @@ on 8e95003, the R21 close. R21's files are frozen.
 - Aim in the user's words (12 Dec): `rounds/R22/aim.md`.
 - All X140–X150 research and reviews finished in R21. See `rounds/R21/RESULTS.md`, its review,
   `STATUS.md` and `statements/KNOWN_THEOREMS.md`. The user left the inherited proposals in
-  `rounds/R21/LANES.md`. R22 LANES lists the six original pressure directions.
-  The S5 authorization was exhausted. No R22 research lanes agreed yet.
+  `rounds/R21/LANES.md`. See R22 LANES for live pressure directions and the S6 research list.
 - S6 completed at 22:10 on 12 Dec. See `rounds/R22/strategy/strategy.tex` (local PDF pp. 4–5 for
   decisions, including the R16/R17 reassessment), notes and LANES. S6 prioritizes real spatial
-  closure and closed lines with small denominators. Short Opus tasks are proposals only.
+  closure and closed lines with small denominators. The latter (§7.3, first q=1,2) is next
+  when a block is free, unless the reviews change priorities.
+- M178 and M179 on Opus xhigh, respectively spatial closure tooling (4–7, 1 GB, 2 h) and the
+  fast-pole equations through degree seven (8–11, 2 GB, 3 h). X151 on Astra Persistent for
+  S6 §7.2, real periodic rigidity with spatial closure (12–15, 2 GB, 5 h). See R22 LANES
+  for launches. Keep each block reserved through the automatic independent Astra xhigh review.
 - Q5 running. One fresh Astra max referee for S6 at `358b8de`, requested by the user. See
   `rounds/R22/strategy/REVIEW_PROMPT.md`. Cores 0–3 and 4 GB from 12 Dec 22:38:33 to 13 Dec
   03:38:33 EST, hard stop 03:53:33. Check `rounds/R22/strategy/review/notes.md` every 30 minutes
@@ -97,7 +101,10 @@ on 8e95003, the R21 close. R21's files are frozen.
   writer. Lean briefs do not.
 - Always queue a fresh Astra xhigh referee at lane completion. Use `swarm/ORCH/launch_research.sh` for new
   main-checkout research lanes. See HOWTO for other launches and resumes.
-- New lanes need the user's go.
+- User, 12 Dec, R22. Astra lanes may start without another go on open items of the original
+  S6 research list (§§7.2–7.6, §7.7 only if the stated reduction is found) and very important,
+  interesting follow-ups emerging from lanes or referees. Choose effort by length and difficulty.
+  The two approved Opus assignments are M178 and M179. Ask for other new lanes.
   Freezes and reopening frozen rows need the user's go.
 - Memory shares follow what is free (`free -m`); `swarm.slice` caps all runs at about 9 GB together. Checks over
   about 8 GB go to the cluster.
@@ -111,4 +118,4 @@ on 8e95003, the R21 close. R21's files are frozen.
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X151 (Astra), M178 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X152 (Astra), M180 (Claude), S7 (strategy agents), Q6 (checking agents).

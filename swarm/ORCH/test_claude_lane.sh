@@ -14,7 +14,7 @@ git config user.name Test
 git config user.email test@example.invalid
 s=swarm/.state
 mkdir -p "$s" swarm/ORCH rules rounds/R1
-cp "$root"/swarm/ORCH/{claude_lane,launch_research,codex_referee}.sh swarm/ORCH/
+cp "$root"/swarm/ORCH/{claude_lane,codex_lane,launch_research,codex_referee}.sh swarm/ORCH/
 cp "$root/swarm/sw" swarm/
 echo R1 > rounds/CURRENT
 echo rules > rules/LANE.md
@@ -59,18 +59,34 @@ CLI
 cat > "$tmp/bin/codex" <<'CLI'
 #!/usr/bin/env bash
 set -eu
-[[ $* == *'gpt-6.3-astra'* && $* == *'model_reasoning_effort="xhigh"'* && $* == *'referee of lane M6'* ]]
-[[ -s swarm/M6/result.md ]]
+[[ $* == *'gpt-6.3-astra'* ]]
+if [[ $* == *'You are agent X7 '* ]]; then
+  [[ $* == *'model_reasoning_effort="persistent"'* ]]
+  echo done > swarm/X7/result.md
+  echo '{"type":"turn.completed"}'
+  exit 0
+fi
+[[ $* == *'model_reasoning_effort="xhigh"'* && $* =~ referee[[:space:]]of[[:space:]]lane[[:space:]](M6|X7) ]]
+id=${BASH_REMATCH[1]}
+[[ -s swarm/$id/result.md ]]
 sleep 3  # launch_research checks that the referee is running at two seconds
-echo reviewed > swarm/M6/REVIEW.md
+echo reviewed > swarm/$id/REVIEW.md
 echo '{"type":"turn.completed"}'
 CLI
 cat > "$tmp/bin/systemd-run" <<'CLI'
 #!/usr/bin/env bash
 set -eu
-[[ $* == *'MemoryMax=2G'* && $* == *'taskset -c 12-15'* ]]
-while [[ $1 != taskset ]]; do shift; done
-shift 3
+[[ $* == *'MemoryMax=2G'* ]]
+while [[ $1 == -* ]]; do
+  if [[ $1 == -p ]]; then shift; fi
+  shift
+done
+if [[ $1 == taskset ]]; then
+  [[ $2 == -c && $3 == 12-15 ]]
+  shift 3
+else
+  [[ $1 == codex && $* == *'You are agent X7 '* ]]
+fi
 exec "$@"
 CLI
 chmod +x "$tmp/bin/"*
@@ -116,3 +132,18 @@ done
 [[ -s swarm/M6/REVIEW.md ]]
 grep -q 'referee finished' "$s/codex_referee_M6.log"
 echo 'ok   Claude research launch and automatic Astra xhigh referee'
+mkdir -p swarm/X7
+echo brief > swarm/X7/BRIEF.md
+echo notes > swarm/X7/BRIEF_NOTES.md
+echo 12-15 > "$s/X7.cores"
+echo '| X7 | test | repository, Astra persistent, 12-15, 2 GB, cluster | today, 5 h | RUNNING. |' > rounds/R1/LANES.md
+git add -- rounds/R1/LANES.md swarm/X7
+git commit -qm persistent -- rounds/R1/LANES.md swarm/X7
+swarm/ORCH/launch_research.sh X7
+for i in {1..16}; do
+  grep -q 'launcher exits after referee turn' "$s/codex_referee_X7.log" && break
+  sleep 1
+done
+[[ -s swarm/X7/REVIEW.md ]]
+grep -q 'referee finished' "$s/codex_referee_X7.log"
+echo 'ok   Persistent Astra research launch and automatic Astra xhigh referee'

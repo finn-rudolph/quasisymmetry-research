@@ -23,7 +23,8 @@ free memory). The orchestrator's own runs: `swarm/sw run ORCH` (cores in `swarm/
 - **New research lane in the main checkout.** Assign cores, check the brief and commit the brief, brief notes
   and RUNNING row. Run `swarm/ORCH/launch_research.sh <ID>` on the host. The setup in the R21 row format is
   `repository, Astra xhigh, 8-11, 2 GB, cluster` for X lanes or `repository, Opus xhigh, 8-11, 2 GB, cluster`
-  for M lanes (also Fable or Sonnet). Use the agreed values and time `YYYY-MM-DD HH:MM, 4 h`. The script
+  for M lanes (also Fable or Sonnet). Use `Astra persistent` for longer X lanes where authorized.
+  Use the agreed values and time `YYYY-MM-DD HH:MM, 4 h`. The script
   saves the lane PID and queues one fresh Astra xhigh referee with the same cores and memory. Check both
   logs and the first status line. Never queue a second referee for that launch.
 - **Standalone Claude Code lane.** For example, with a brief in `swarm/M178/BRIEF.md`, run

@@ -1,4 +1,4 @@
-Last updated 2026-12-12 22:40 by the orchestrator
+Last updated 2026-12-12 22:51 by the orchestrator
 
 # Round 22: lanes
 
@@ -31,15 +31,19 @@ appendices of S6 at `358b8de`. Astra max with web search, cores 0–3, 4 GB. Sta
 
 ## Next lanes
 
-The orchestrator's original shortlist for [Question 1](../../OPEN_QUESTIONS.md#L25) awaits the user's
-choice. Require one fixed helicity on **every** regular torus. The pressure profile can have flat
+The user authorized Astra on open items of [S6's research list](strategy/strategy.tex#L354)
+and on especially important, interesting follow-ups from lanes or referees. Choose effort by
+difficulty and expected length. The next priority is §7.3. The broader shortlist is still here.
+For [Question 1](../../OPEN_QUESTIONS.md#L25) require one fixed helicity on **every** regular torus. The pressure profile can have flat
 intervals. A proof must recover one rotation axis for the field and the given tori throughout the solid.
 The [R16](../R16/LANES.md#L37) and [R17](../R17/LANES.md#L29) pressure proposals were
 [parked during the vacuum work](../R18/LANES.md#L32).
 
 ### First choices for Question 1
 
-- **Closed field lines.** On an interval with nonzero pressure gradient, does angular QS force the full
+- **Closed field lines.** [S6 §7.3](strategy/strategy.tex#L380) proposes trying a construction at
+  constant rational transform with denominator 1 or 2, retaining the allowed homogeneous modes.
+  On an interval with nonzero pressure gradient, does angular QS force the full
   current profile used by X77 and X82? [X145](../../knowledge/graph/caa0259d.md) excludes resonance
   there. All lines can still close. Can the term $h\,d\Psi$ with $B(h)=0$ in
   [X76, verdict 8, accepted in outline](../../swarm/X76/REVIEW.md#L128) survive Euclidean force balance?
@@ -48,30 +52,32 @@ The [R16](../R16/LANES.md#L37) and [R17](../R17/LANES.md#L29) pressure proposals
   curvature equations along the circle action. [X77](../../knowledge/graph/6628b8e7.md) then gives a
   Killing field where $B\cdot K\ne0$. Check any identity against the
   [curved counterexamples](../../swarm/X77/REVIEW.md#L315).
-- **Smooth continuation.** If a rotation preserves the field and foliation on an open inner tube, must
-  the same rotation persist across a regular torus? First test a smooth perturbation flat on that torus,
-  including where $P'=0$. [X82](../../knowledge/graph/256043c4.md) assumes analyticity and a
-  definite transverse flux Hessian at the axis. Degenerate axes also need coverage.
+- **Smooth continuation.** After Q5, pursue [S6 §7.6](strategy/strategy.tex#L416) where the
+  transport estimate degenerates at $A=0$ and at the core. Can a field depart smoothly from a
+  rotation, even if it agrees to every order?
+- **Slow phase and degenerate axes.** [S6 §7.6](strategy/strategy.tex#L421) proposes testing the
+  rank-zero quartic equations with spatial closure and treating rank one in the disk recurrence.
+  [X82](../../knowledge/graph/256043c4.md) assumes a definite transverse flux Hessian at the axis.
 - **Analytic reduction.** Check [X82's proposed link to X28](../../knowledge/graph/00ab7b15.md),
   including the extension of $K,\Psi$ to the axis and the homogeneous Boozer modes. For analytic full-profile
   tubes with a closed elliptic axis on the particular branch ($\eta\nu\ne0$),
   [X85 and X82](../../swarm/X85/REVIEW.md#L98) reduce rigidity to constant curvature on an arc.
-  Can the closed-axis condition force this constancy?
-  A short [numerical test](strategy/strategy.tex#L441) could check position and frame closure
-  separately on periodic inputs using [X31](../../swarm/X31/closure_mp.py) as a control.
+  Compare with Q5's assessment of the axis extension before starting additional work.
   [X143](../../knowledge/graph/c34a9df4.md) is a useful check for one prescribed first jet.
 
 ### Conditional pressure work
 
 - **Varying curvature at level six.** [Real germs survive level five](../R16/RESULTS.md#L103).
   For [algebraic orbits](../../knowledge/graph/e8042d77.md), take X87's fast-speed poles first.
-  A short first step is to rederive the [resonant relation](strategy/strategy.tex#L395)
-  independently of [X87's table](../../swarm/X87/REVIEW_2.md#L135).
-  For [transcendental orbits](../../knowledge/graph/0b7ac780.md), test the joint level sets of the
-  six and seven recovered functions. A generic bound leaves exceptional constants open. Revisit the
+  After M179 and review, try [eliminating the remaining jets](strategy/strategy.tex#L391)
+  using level five first, then level six.
+- **Dimension at compatible profiles.** For [transcendental orbits](../../knowledge/graph/0b7ac780.md),
+  [S6 §7.5](strategy/strategy.tex#L404) proposes a rank bound on each moving component with fixed
+  constants. A generic bound leaves exceptional constants open. Revisit the
   complex stationary slope only if a complex proof needs it. [X87 proposals](../R16/LANES.md#L46).
-- **Finite tests.** Try [X82's axial strain test](../../knowledge/graph/f169f79b.md) if a low order
-  looks attainable. [Theorem $A_p$](../../knowledge/graph/190c9e49.md) assumes stellarator symmetry
+- **Finite tests.** [S6 §7.7](strategy/strategy.tex#L429) keeps the crossing test only if a new
+  reduction saves a parameter or a degree, e.g. via [X82's axial strain test](../../knowledge/graph/f169f79b.md).
+  [Theorem $A_p$](../../knowledge/graph/190c9e49.md) assumes stellarator symmetry
   and the open $(AX_p)$. Spend cluster time on a test that distinguishes proposed families, with known
   controls. [M141's late review](../../swarm/M141/REVIEW.md#L349) shows why one prime can miss
   entire components. A mod-19 census alone cannot establish real rigidity.
@@ -80,10 +86,12 @@ The [R16](../R16/LANES.md#L37) and [R17](../R17/LANES.md#L29) pressure proposals
 
 ## Lanes
 
-Next free ID: X151 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M180 (Claude) and X152 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
 
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
+| M178 | Spatial closure for periodic curvature and torsion | repository, Opus xhigh, 4-7, 1 GB, cluster | 2026-12-12 22:51, 2 h | RUNNING. [Brief](../../swarm/M178/BRIEF.md) Test position and frame separately on X31 and controls. |
+| M179 | Resonances and degree-seven table at fast curvature poles | repository, Opus xhigh, 8-11, 2 GB, cluster | 2026-12-12 22:51, 3 h | RUNNING. [Brief](../../swarm/M179/BRIEF.md) Derive the equations independently for both signs before elimination. |
