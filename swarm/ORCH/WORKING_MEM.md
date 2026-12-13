@@ -39,9 +39,10 @@ on 8e95003, the R21 close. R21's files are frozen.
   answers [3fc450df] negatively and gives equivalences for [1c5c866f].
   See §10 for coverage. The remaining definite-disk, nonzero-speed cases require
   an initial constant rational transform interval of denominator 1, 2 or 3.
-- X152 on S6 §7.3, closed lines with small denominators, q=1,2 first.
-  Cores 0–3, 3 GB, 5 h, Astra Persistent. See R22 LANES for launches. Keep each block
-  reserved through the automatic independent Astra xhigh review.
+- X152 ended 04:32, Astra xhigh referee on 0–3, 3 GB. CLAIM algebraic exclusion of
+  all tested defect modes, full cubic obstruction and partial quadratic section.
+  See result.md, especially focused next steps on degrees one and two. Mark which
+  of J, L, M–Q, R, S–U, V, W have independent review before using them.
 - X153 and referee finished 02:34 and 02:52 on 13 Dec. ACCEPTED real analytic (T_p)
   through level five. See review for [0b7ac780]. With X151's two-family theorem in
   level5.md this settles real (R6_p) on the particular branch.
