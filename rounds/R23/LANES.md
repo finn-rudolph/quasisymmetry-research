@@ -1,4 +1,4 @@
-Last updated 2026-12-13 17:02 by the orchestrator
+Last updated 2026-12-13 17:07 by the orchestrator
 
 # Round 23: lanes
 
@@ -67,7 +67,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | M181 | Continuation of a rotation through one isodynamic torus | repository, Fable 5.2 xhigh, 12-15, 2 GB, cluster | 2026-12-13 11:09, 4 h | ENDED. [Finite-order continuation accepted](../../swarm/M181/REVIEW.md), including zero pairing. Referee’s infinite-order proofs pending independent check. Lane 119 turns, 6,320,371 ms, $42.35 reported. Referee 11,838,606 tokens. |
 | M182 | Independent validation and optimization with the X166 drift metric | repository, Opus xhigh, 0-3, 2 GB, cluster | 2026-12-13 12:54, 4 h (+16 min sleep, until 17:10) | ENDED. [Numerical review](../../swarm/M182/REVIEW.md) confirms 16 of 38 fresh surfaces qualify, no held-out improvement established. Lane 149 turns, 6,790,705 ms, $10.91 reported. Referee 10,864,125 tokens. |
 | X167 | Smooth symmetry breaking across a rotational shell | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 12:54, 5 h (+16 min sleep, until 18:10) | ENDED. [QA interval with shear and fixed-boundary families accepted](../../swarm/X167/REVIEW.md). Lane 27,269,553 tokens, referee 5,457,560. |
-| M183 | Two distinct angular QS tori in one non-axisymmetric filling | repository, Fable 5.2 max, 12-15, 2 GB, cluster | 2026-12-13 13:59, 4 h | RUNNING. [Brief](../../swarm/M183/BRIEF.md) Test both shared and distinct helicities. |
+| M183 | Two distinct angular QS tori in one non-axisymmetric filling | repository, Fable 5.2 max, 12-15, 2 GB, cluster | 2026-12-13 13:59, 4 h | REVIEWING. [Partial rigidity results](../../swarm/M183/result.md) for special vacuum classes. Lane 117 turns, 11,284,769 ms, $62.34 reported. Astra xhigh from 17:07. |
 | M184 | Check the definite C⁵ and C⁶ estimates | repository, Opus xhigh, 0-3, 2 GB, cluster | 2026-12-13 15:19, 3 h | ENDED. [Definite case accepted](../../swarm/M184/REVIEW.md). P5 at C⁵, local rotation at C⁶. Lane 38 turns, 1,363,607 ms, $6.12 reported. Referee 6,821,556 tokens. |
 | M186 | Continuation at a single infinite-order isodynamic torus | repository, Fable 5.2 xhigh, 0-3, 2 GB, cluster | 2026-12-13 15:54, 4 h | REVIEWING. [Line and rotation](../../swarm/M186/result.md) supported without growth assumptions. Lane 69 turns, 4,014,161 ms, $21.61 reported. Astra xhigh from 17:01. |
 | X168 | Simplify local rotation at a zero-Hessian core | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 16:07, 5 h | RUNNING. [Brief](../../swarm/X168/BRIEF.md) Replace the high-order frequency step, including flat primitives. |

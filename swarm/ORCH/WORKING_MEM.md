@@ -43,7 +43,8 @@ Round files through R22 are frozen.
   on 13 Dec. Use Astra persistent for long hard questions, Fable 5.2 xhigh for hard
   research and Opus xhigh for routine work. Queue fresh Astra xhigh referees.
   X166, M182 and X167 got 16 minutes back for system sleep at 13:35. See LANES.md.
-  M183 (Fable 5.2 max, 12-15, 2 GB, 4 h) studies Question 2.b after an Opus xhigh brief.
+  M183 claims partial rigidity results for vacuum pairs, in review from 17:07 on 12-15.
+  No isolated pair constructed.
   X167's referee accepted a filled QA interval with nonzero shear and a fixed-boundary
   family (2.a, 2.c, same-helicity 2.b, 3 and 3.a). Outward loss on a separate rational
   plateau, nonanalytic, vacuum core. Update 3899a3d5, 9e00924f, 5d304aae and
