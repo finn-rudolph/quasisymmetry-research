@@ -1,4 +1,4 @@
-Last updated 2026-12-13 10:59 by the orchestrator
+Last updated 2026-12-13 11:04 by the orchestrator
 
 # Round 23: lanes
 
@@ -52,6 +52,6 @@ this table: the ID in the first column, the State in the last, starting with END
 
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
-| X165 | Simpler arguments and general principles for X161 | repository, Astra xhigh, 0-3, 2 GB, cluster | 2026-12-13 10:08, 4 h | REVIEWING. [Four-row simplification and closed P4 axes](../../swarm/X165/result.md) claimed. Astra xhigh referee started 10:58. Lane 25,611,942 tokens. |
+| X165 | Simpler arguments and general principles for X161 | repository, Astra xhigh, 0-3, 2 GB, cluster | 2026-12-13 10:08, 4 h | REVIEWING. [Four-row simplification and closed P4 axes](../../swarm/X165/result.md) claimed. Referee started 10:58. [C¹ follow-up](../../swarm/X165/INBOX.md) requested after review. Lane 25,611,942 tokens. |
 | X166 | What follows for stellarator design? | repository, Astra persistent, 4-7, 3 GB, cluster | 2026-12-13 10:08, 5 h | RUNNING. [Brief](../../swarm/X166/BRIEF.md) Assess practical implications and identify testable research directions if warranted. |
 | M180 | Question 2.a on an interior QS shell with current | repository, Fable 5.2 xhigh, 8-11, 2 GB, cluster | 2026-12-13 10:56, 4 h | RUNNING. [Brief](../../swarm/M180/BRIEF.md) Start with analytic fields and distinguish shell rigidity from extension. |

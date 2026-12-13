@@ -17,6 +17,9 @@ Round files through R22 are frozen.
   briefs written by ORCH. Both have automatic fresh Astra xhigh referees.
 - X165 completed at 10:58 with a four-row simplification and closed P4 examples (CLAIM).
   Its Astra xhigh referee is running on cores 0-3, 2 GB. See swarm/X165/result.md.
+  After that review the user wants the same agent to assess weakening smoothness to C¹.
+  See swarm/X165/INBOX.md. Preserve session one in numbered result, review and logs,
+  resume the original X165 session with its remaining time and queue a fresh referee.
 - X166 (Astra persistent, cores 4-7, 3 GB, 5 h) assesses relevance to stellarator
   design and possible research directions, including new optimization metrics (user request in INBOX).
   A finding of no direct practical implications is welcome.
