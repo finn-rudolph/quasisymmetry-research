@@ -17,3 +17,7 @@ PASS corner identical
 Verifying quartic
 PASS quartic identical
 Verifying level6 variable
+PASS variable identical
+Verifying level6 plateau
+PASS plateau identical
+PASS eleven exact transcripts

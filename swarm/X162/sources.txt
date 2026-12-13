@@ -1,1 +1,1 @@
-PASS 8 documents, 328 local links, 66 external files pinned.
+PASS 8 documents, 352 local links, 68 external files pinned.

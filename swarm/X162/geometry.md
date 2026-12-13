@@ -47,7 +47,7 @@ On $w_s\ne0$ write primes for derivatives in the local primitive $\Psi$. The ide
 $$
  \bar\lambda=-A p'/F-A',\qquad J=-p'K-(A'+h)B .
 $$
-The scalar $h$ may depend on the magnetic line, has zero $K$ mean, and satisfies $Bh=0$ by divergence. The same transport holds on zero-speed tori by the preceding paragraph. All these averages and the undivided formulas extend smoothly to the core once §2 has extended $K,\Psi$. In particular the coefficient $w_s h$ in $\mathcal L_K\alpha=-w_s h\,ds$ is smooth and transported on every regular band, as also follows from $\mathcal L_B\mathcal L_K\alpha=0$ since $\mathcal L_B\alpha=d(p+F)$. Compare [Q5 §1a](../../rounds/R22/strategy/REVIEW.md#L26).
+The scalar $h$ has zero $K$ mean and satisfies $Bh=0$ by divergence. This transport alone permits variation between magnetic lines. The same transport holds on zero-speed tori by the preceding paragraph. All these averages and the undivided formulas extend smoothly to the core once §2 has extended $K,\Psi$. In particular the coefficient $w_s h$ in $\mathcal L_K\alpha=-w_s h\,ds$ is smooth and transported on every regular band, as also follows from $\mathcal L_B\mathcal L_K\alpha=0$ since $\mathcal L_B\alpha=d(p+F)$. Compare [Q5 §1a](../../rounds/R22/strategy/REVIEW.md#L26).
 
 ## 2. Crossing the core
 
@@ -90,7 +90,24 @@ For the first equality the difference of the two sides is invariant under $K$ wi
 $\nabla r_h\times(B\times K)=B(Kr_h)-K(Br_h)=-hB$.
 Thus $J+hB$ is exactly the pullback average of $J$, commuting with $K$. This does not identify $\bar\alpha$ with $B^\flat$.
 
-In the area coordinates of [Q5 §4d](../../rounds/R22/strategy/REVIEW.md#L97), $H=(\Psi-\Psi_0)/A_0$. The scalar $b_h$ multiplying $dH$ on its regular locus extends as $A_0 r_h$ even for a flat primitive. On open regions of $dH=0$ the identity by itself would not determine a multiplier. The integral chooses zero there. This observation resolves the regularity caution for this particular quotient. Arbitrary multiples recovered by division at a critical set have no such general guarantee. Q5 did not require regularity there. It also gives the smooth $\rho$ of [X157's slice](../X157/constant.md#L194) without transverse division. Both $h$ and $r_h$ vanish on the axis since each is transported by $B$ with zero $K$ mean.
+In the area coordinates of [Q5 §4d](../../rounds/R22/strategy/REVIEW.md#L97), $H=(\Psi-\Psi_0)/A_0$. The scalar $b_h$ multiplying $dH$ on its regular locus extends as $A_0 r_h$ even for a flat primitive. On open regions of $dH=0$ the identity by itself would not determine a multiplier. The integral chooses zero there. The period integral resolves the regularity caution for this particular quotient, whose regularity was unnecessary in Q5. It also gives the smooth $\rho$ of [X157's slice](../X157/constant.md#L194) without transverse division. Both $h$ and $r_h$ vanish on the axis since each is transported by $B$ with zero $K$ mean.
+
+### Relative flatness at a singular Hessian
+
+Here is a stronger local estimate, also **CLAIM internally checked**. It combines the nilpotent argument of [Q5 §2c](../../rounds/R22/strategy/REVIEW.md#L42) with the jet induction of [X154](../X154/flat_orbit.md#L27). Near any critical orbit of $\Psi$ with transverse Hessian of rank at most one, for all fixed integers $a,m\ge0$,
+$$
+ |\nabla^m h|+|\nabla^m r_h|=O(|d\Psi|^a).
+$$
+This includes phase-speed zeros on regular tori, since there $d\Psi=w_s\,ds$ and at a zero the Hessian is a multiple of $ds\otimes ds$. The estimate uses no later rigidity result. It measures flatness against the actual gradient, which may be much smaller than the distance to a critical orbit.
+
+Indeed, in a local product of the free action write $K=\partial_\phi$, $Y=B/F=q(z)\partial_\phi+U(z)$. At the critical orbit $U=0$, $q\ne0$. By contraction with the quotient area, $\iota_U\omega=-d\Psi$, so $V=U/q$ satisfies $|V|\asymp |d\Psi|$ and $DV(0)$ is nilpotent. The latter follows from the zero trace and determinant of a skew area inverse times a rank-at-most-one symmetric Hessian. A local product follows by flowing a small transverse section around the free orbit, shrinking it by transversality and compactness.
+
+Let $f$ be either scalar, or any of its $\phi$ derivatives. It has zero circle mean and solves $(\partial_\phi+V\cdot\partial_z)f=0$. Differentiate $j$ times in $z$. The terms with one derivative of $V$ give a matrix $L_j(z)$ acting on $\partial_z^j f$ by the sum of the slot actions of $DV$. At zero this matrix is nilpotent, since the actions commute and each is nilpotent. On mean-zero functions of $\phi$, $\partial_\phi+L_j(z)$ has uniformly bounded inverse in the sup norm near zero. Indeed the zero-mean primitive $P$ is bounded by the period integral above, $1+P L_j(0)$ has a finite geometric inverse, and a small matrix change preserves invertibility. The remaining terms therefore give
+$$
+ a_j\le C_j\left(|V| a_{j+1}+\sum_{i<j}a_i\right),
+ \qquad a_j(z)=\sup_\phi|\partial_z^j f|.
+$$
+Start with smooth bounded jets. To increase the power of $|V|$ by one, use the old bound at $j+1$ and the new bounds in increasing order of $j$, starting at zero. Only finitely many bounds and one common neighborhood are needed for each target $(a,m)$. In the [rank-one strength slice](../X157/constant.md#L176) this gives (6) directly for $\rho=A_0 r_h$ since $|dH(0,t)|\le |u(t)|+|b(t)|$. The subsequent slice argument is still needed.
 
 ## 3. All ranks and their exact inputs
 

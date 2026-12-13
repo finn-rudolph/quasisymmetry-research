@@ -42,7 +42,7 @@ $$
 $$
 Using $dF\wedge d\lambda\wedge\alpha=\chi\Omega$ gives **$\chi=2a(l)$** in these units. Hence $D_l\chi=-2n b(l)$ and $D_l^2\chi=-n^2\chi$ by [the oscillator law](disk.md#2-transport-including-accumulating-plateaus). The fixed norm $a^2+b^2>0$ precludes a common zero of $\chi,D_l\chi$. Constant field normalization and a spatial dilation multiply $\chi$ by a constant and preserve $l/g$. This proves the assertion in physical units, including the third implication.
 
-As another sufficient test, if the pressure Hessian vanishes at the core and $d\lambda$ vanishes at one core point, there is rotation. In the only possible exception, $D^2 p=p_\Psi D^2\Psi$ on the core with definite transverse $D^2\Psi$. Thus $p_\Psi=0$ there, so $d\bar\lambda=0$. This would make both coefficients of $(h)_{[1]}$ vanish at that point. In particular this test applies on a constant-pressure core with a critical point of $\lambda$.
+As another sufficient test, if the pressure Hessian vanishes at the core and the **full spatial** differential $d\lambda$ vanishes at one core point, there is rotation. In the only possible exception, $D^2 p=p_\Psi D^2\Psi$ on the core with definite transverse $D^2\Psi$. Thus $p_\Psi=0$ there, so $d\bar\lambda=0$. This would make both coefficients of $(h)_{[1]}$ vanish at that point. In particular this test applies on a constant-pressure core with a critical point of $\lambda$.
 
 
 ## A test using two circulations
