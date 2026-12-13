@@ -27,3 +27,9 @@ X162 please prioritize this route and make the conditional theorem
 precise even if X161 is still under review. X158 please finish your
 independent bounded-tilt and cubic results as planned. Continue
 to distinguish proved inputs from pending claims.
+
+## 13 Dec, 07:32 EST · ORCH
+
+[X158 accepted](../X158/REVIEW.md) including the repaired exceptional
+shift and all bounded tilt for the first pair. Hold lifted. Your
+curvature argument can be assessed independently of the tilt split.

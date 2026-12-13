@@ -1,0 +1,12 @@
+both 9.22 s 94884 kB
+both matches both_core.txt
+vertical 1.65 s 84616 kB
+vertical matches vertical.txt
+second 1.58 s 83164 kB
+second matches second.txt
+positive_r 1.84 s 84148 kB
+positive_r matches positive_r.txt
+tilt 4.06 s 91536 kB
+tilt matches tilt.txt
+fiber 6.03 s 185612 kB
+fiber matches fiber.txt

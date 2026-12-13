@@ -73,6 +73,7 @@ on 8e95003, the R21 close. R21's files are frozen.
   5 h Astra Persistent. See theorem.md for the entire first-pair problem.
   Check series and diagonal arguments. Await independent review and X162.
 - X162 running, review of the full implication, 12–15, 2 GB, 5 h Astra Persistent.
+  Short proof in proof.md. New axial double-zero criterion in criterion.md, pending review.
 - X163 brief ready on direct tilt poles over generic curvature after X159. Hold in reserve
   pending X161 and X162. No research launch. X158, X161 and X162 informed at 07:00.
 - M178's referee found false positives for the automatic closure flags. Check the two

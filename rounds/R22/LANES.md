@@ -1,4 +1,4 @@
-Last updated 2026-12-13 07:09 by the orchestrator
+Last updated 2026-12-13 07:32 by the orchestrator
 
 # Round 22: lanes
 
@@ -49,7 +49,8 @@ cover both singular ranks of the Hessian of the action primitive. [X151](../../s
 [X153](../../swarm/X153/REVIEW.md), [X152](../../swarm/X152/REVIEW.md) and [X159](../../swarm/X159/REVIEW.md)
 reduce the definite case to a constant nonzero integer relative phase speed near the axis with a
 nonzero degree-one transported pair. [X160](../../swarm/X160/REVIEW.md) forces the differential field
-of the axial Taylor series to have transcendence degree two at every point. The actual
+of the axial Taylor series to have transcendence degree two at every point. [X158](../../swarm/X158/REVIEW.md)
+then forces unbounded tilt at every clock endpoint over generic curvature. The actual
 coverage from the original angular hypotheses is being audited by [X162](../../swarm/X162/BRIEF.md).
 
 [X161](../../swarm/X161/theorem.md) reports a candidate exclusion of the whole remaining
@@ -62,7 +63,7 @@ Keep the alternative direct projection in reserve during review.
 - **X163 in reserve, never launched.** The [brief](../../swarm/X163/BRIEF.md)
   tests a tilt pole over generic curvature at clock infinity. The [pilot](../../swarm/X163/brief/pilot.md)
   regularizes the forced equations. Combine with [X158's bounded case](../../swarm/X158/bounded.md)
-  if X161's curvature projection leaves a gap. Both proofs await review.
+  if X161's curvature projection leaves a gap. X158's repair was accepted at 07:31.
 - **Area preservation.** Can Euclidean flatness and periodicity force $K(|K|^2)=0$ for the normalized
   symmetry generator on a regular tube with the full current profile? Try integrating the remaining
   curvature equations along the circle action. [X77](../../knowledge/graph/6628b8e7.md) then gives a
@@ -102,7 +103,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X155 | S6 §7.6. Continue a rotation across a regular purely poloidal torus | repository, Astra persistent, 4-7, 2 GB, cluster | 2026-12-13 03:01, 5 h | ENDED 03:51, 14,663,268 tokens. ACCEPTED propagation through any regular pairing zero and one-leaf criterion under angular QS throughout. [Astra xhigh referee](../../swarm/X155/REVIEW.md) 4,717,129 tokens. |
 | X156 | S6 §7.6. Circularity at zero Hessian with a nonzero quartic primitive | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 03:57, 5 h | ENDED 04:21, 5,400,376 tokens. ACCEPTED global symmetry for the entire zero-Hessian case. The quartic is round in physical normal coordinates. [Astra xhigh referee](../../swarm/X156/REVIEW.md) 3,791,756 tokens. |
 | X157 | S6 §7.6. Does a rank-one action primitive force a circular axis? | repository, Astra persistent, 12-15, 2 GB, cluster | 2026-12-13 04:13, 5 h | ENDED 06:27, 87,663,467 tokens. ACCEPTED rank one forces circularity in both orientations, including flat residual minima. [Astra xhigh referee](../../swarm/X157/REVIEW.md) 12,867,139 tokens. |
-| X158 | S6 §7.3. Noncircular axis with cubic transport at denominator three | repository, Astra persistent, 4-7, 2 GB, cluster | 2026-12-13 04:15, 5 h | ENDED 07:08, 98,239,942 tokens. [CLAIM](../../swarm/X158/result.md) cubic obstruction, unique nonclosing P5 case and first-pair bounded tilt exclusion. Astra xhigh referee running. |
+| X158 | S6 §7.3. Noncircular axis with cubic transport at denominator three | repository, Astra persistent, 4-7, 2 GB, cluster | 2026-12-13 04:15, 5 h | ENDED 07:08, 98,239,942 tokens. ACCEPTED P5 cubic obstruction at q=3, unique nonclosing q=1 cubic case and first-pair bounded tilt exclusion including Z. [Astra xhigh referee](../../swarm/X158/REVIEW.md) 10,586,526 tokens. |
 | X159 | S6 §7.3. Can quadratic transport support a noncircular pressure axis? | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 04:40, 5 h | ENDED 06:30, 61,168,536 tokens. ACCEPTED quadratic-first transport impossible on real level-six germs, both denominators. [Astra xhigh referee](../../swarm/X159/REVIEW.md) 13,497,241 tokens. |
 | X160 | S6 §7.3. First-degree transport in transcendence degree three | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-13 04:58, 5 h | ENDED 06:16, 36,774,437 tokens. ACCEPTED dimension three excluded at level five. First-degree transport forces dimension two at level six. [Astra xhigh referee](../../swarm/X160/REVIEW.md) 10,928,891 tokens. |
 | X161 | First-degree transport in dimension two with unbounded tilt | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-13 06:39, 5 h | RUNNING. [Brief](../../swarm/X161/BRIEF.md) Switched to curvature poles at generic clock. X158 takes bounded tilt. |

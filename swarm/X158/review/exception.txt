@@ -1,0 +1,30 @@
+Q2 48 terms match
+Q3 1319 terms match
+C32 402 terms match
+Q4 17527 terms match
+C42 7693 terms match
+C43 3576 terms match
+Q 48 terms match
+C 269 terms match
+M 881 terms match
+N 2392 terms match
+A 5817 terms match
+B 16964 terms match
+cubic and first changes verified
+free Cartesian layers Q [8, 6]
+free Cartesian layers C [18, 34]
+free Cartesian layers M [47, 79]
+free Cartesian layers N [143, 182]
+Euler symbols agree for every exponent 4*mu**2*q + mu*p - 2*p - 16*q
+degree-four joint response -I*e*n*u + p 2*I*e*n*u/3 - 4*p/5
+incompatible velocity multipliers
+pole leading Q 6/((t - 1)*(t + 1))
+pole response Q 0
+pole leading C -57/(8*(t - 1)*(t + 1))
+pole response C (-h**2*y + 4*h*y + 180*x - 3*y)/32
+pole leading M -3*(227*t**2 - 222)/(2*t**2*(t - 1)*(t + 1))
+pole response M (48*c + 5*h**2*y + 16*h*y + 216*x - 66*y)/16
+pole leading N -(-2144*I2*n*t**2 + 2144*I2*n + 768*b20*t**2 - 768*b20 + 384*pp*t**2 - 384*pp + 6949*t**2 + 2444)/(15*t**2*(t - 1)*(t + 1))
+pole response N -(240*c + 3*h**3*y + 8*h**2*y + 122*h*y + 13752*x - 330*y)/120
+indicial gcd 1
+14.86 s 263600 kB

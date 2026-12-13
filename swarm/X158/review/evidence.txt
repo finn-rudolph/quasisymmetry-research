@@ -1,0 +1,6 @@
+X158 original tracked files 114
+distinct links to evidence or background 204
+additional dependency list 31
+Concurrent reports excluded as premises ['swarm/X161/NOTES.md', 'swarm/X161/diagonal.md', 'swarm/X161/theorem.md']
+All tracked, X158 originals and dependencies unchanged
+0.52 s 20808 kB

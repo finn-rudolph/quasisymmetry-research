@@ -1,0 +1,19 @@
+Complex disk finished degree 2
+Complex disk finished degree 3
+Complex disk finished degree 4
+complex free jets match 4/3 Q2 23
+complex free jets match 4/3 C32 106
+complex free jets match 4/3 Q3 186
+complex free jets match 4/3 C42 671
+complex free jets match 4/3 C43 375
+complex free jets match 4/3 Q4 966
+complex free jets match 2 Q2 22
+complex free jets match 2 C32 101
+complex free jets match 2 Q3 176
+complex free jets match 2 C42 635
+complex free jets match 2 C43 349
+complex free jets match 2 Q4 923
+isolating [2.051469001952127551768 +/- 4.23e-22] [1.170039017555338604932 +/- 4.59e-22] [0.2231274639708822430777 +/- 6.83e-24]
+rotation skew norm [1.885639270879297 +/- 3.76e-16]
+displacement per period along invariant unit vector [1.327533962094887 +/- 6.55e-16]
+18.40 s 459112 kB
