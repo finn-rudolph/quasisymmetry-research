@@ -1,0 +1,15 @@
+Cartesian equations {'Q2': 48, 'Q3': 1319, 'C32': 402, 'Q4': 17527, 'C42': 7693, 'C43': 3576}
+Multiplier consequences {'Q': 48, 'C': 269, 'M': 881, 'N': 2392, 'A': 5817, 'B': 16964}
+Q2 residual terms 0
+Q3 residual terms 0
+C32 residual terms 0
+Q4 residual terms 0
+C42 residual terms 0
+C43 residual terms 0
+Q residual terms 0
+C residual terms 0
+M residual terms 0
+N residual terms 0
+A residual terms 0
+B residual terms 0
+PASS. All raw and reduced forced rows as free-jet identities.

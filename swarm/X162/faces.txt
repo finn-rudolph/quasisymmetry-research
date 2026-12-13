@@ -1,0 +1,20 @@
+delta Q 2/3*nu*b + 2/3*P0*a
+delta C -5/12*ki^2*nu^2*b - 17/12*ki^2*nu*P0*a + 5/4*nu*T0*b + 3/4*nu*b*I2 + 1/2*ni*P0*a*b02 + 1/4*ni*P0*a*pp + P0*T0*a + 1/2*P0*a*I2 - 3/4*T1*a + 1/4*a*b11 + 1/4*b*b02 + 1/8*b*pp - 1/2*d
+Uniform for all nonnegative growth exponents a,c: Q <= a, C <= a+c.
+M forcing bounds at four corners [0, 1, 3, 4]
+M bounded x,Y, speed k. Top 2 vanishes (positive jets of Y).
+M mixed growth, u=1/y and v=S: 9/2*v*ni*a
+N forcing bounds at four corners [2, 3, 6, 7]
+N bounded x,Y, speed k. Top 5 vanishes (positive jets of Y).
+N mixed growth, u=1/y and v=S: -3/5*u^2*v*ni*a
+Q no cubic
+C no cubic
+M no cubic
+N cubic delay 7
+A cubic delay 8
+B cubic delay 9
+Q steep terms 14 row a*(-4*G*a - 16*G + a*d - 4*a - 4)/3
+C steep terms 27 row -I*(a + 1)*(-76*G*a**2 - 32*G*a + 32*G + 3*a**2*d - 7*a**2 + 4*a + 8)/4
+B steep terms 384 row a*(-4584*G*a**7 - 62168*G*a**6 - 440104*G*a**5 - 716640*G*a**4 - 411200*G*a**3 - 53568*G*a**2 + 20992*G*a + 6144*G + 7062*a**7*d - 37893*a**7 + 22394*a**6*d - 169736*a**6 + 30170*a**5*d - 314161*a**5 + 17788*a**4*d - 286182*a**4 + 2272*a**3*d - 118760*a**3 - 1312*a**2*d - 10032*a**2 - 384*a*d + 6400*a + 1536)/(30*nu**2)
+steep determinant using G,d,1 6*I*a**7*(a + 1)*(3*a + 2)*(5*a + 2)*(7*a + 4)*(11*a**2 + 28*a + 8)/(5*nu**2)
+PASS. All bounded-forcing transfers and the steep determinant.

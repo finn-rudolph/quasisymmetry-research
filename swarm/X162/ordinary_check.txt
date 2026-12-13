@@ -1,0 +1,18 @@
+Linear slope squared -3711/57904
+M forcing 9/2*S*ni*a S^2 -119795/3711
+Linear slope squared -1/9
+constant M yields c30 2*E^2 + 13/9*E - b11^2 + c12 + 79/162
+n B1 6615*b11
+M1 and B3 combination 2106/7*a
+Linear slope squared 5/583
+constant M yields c30 2*E^2 - 1949/583*E - b11^2 + c12 + 2414751/679778
+n B1 -15447113781/35125*b11
+M1 and B3 combination 34255157266/170246125*a
+Fast N1 -32*V1
+Q2 gives E 1/6*A^2*d0*ni^2 + 2/3*A^2*ni^2 + A*ni*b11 + 1/6*d0 - 1/4 N2 -64/5*A^2 - 32/5*nu^2
+Fast M3 gives c30 -7/5*A*ni*c21 - 6/5*E^2 - 13/5*E + c12 - 47/60
+Fast U1 -152/5*E^2*ni + 39/5*E*ni + 3*ni*b20 + 4*ni*c12 + 151/10*ni
+Fast C4 / (-n A / 10) 3648*E^3 + 2744*E^2 - 120*E*W - 360*E*b20 - 480*E*c12 - 1902*E - 110*W - 330*b20 - 440*c12 - 1315
+Fast combination, two first amplitudes -19/125*E^2 + 89/1000*E + 1/200*W + 3/200*b20 + 1/50*c12 + 161/2000 -38/125*E^2 + 59/500*E + 1/100*W + 3/100*b20 + 1/25*c12 + 116/375
+After separation E 89/36 residual 398483/27
+PASS. All four ordinary slopes with arbitrary first oscillator.

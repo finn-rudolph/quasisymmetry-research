@@ -1,0 +1,43 @@
+# Checking the curvature projection
+
+This is an interface check for [X161](../X161/theorem.md) with a shorter route through its first growth list. Use [the finite field and the formal lift](fields.md). The stronger X161 theorem is a separate local input. I check the route needed here for a genuine real Taylor germ. In particular the two signed factors of the norm are nonzero in this field. No grade here upgrades a pending source.
+
+## 1. Growing logarithmic speed
+
+Suppose $P=p-x\sim y k^a$ with $a>0$ rational, $y\ne0$ in the lifted coefficient field. After the lift $D=P k\,d/dk$. On a term $c k^b$, the nominal coefficient of $D^j$ at power $b+ja$ is $c y^j\prod_{i=0}^{j-1}(b+ia)$, also when that product vanishes. The oscillator derivatives, including all differentiated forcing in the reduced rows, are bounded by transport. Their initial values are Laurent sums at one transcendental clock. This transfers **local** jet calculations only. For example one cannot import all of [X152 M](../X152/firstplaces.md#L3), since it also compares profiles with logarithmic places of an algebraic orbit over the clock.
+
+### A short transfer using X151 endpoints
+
+Use $Y=Y_c$, and write $Q,C,M,N,\mathcal A,\mathcal B$ for the differential combinations in [X151 E](../X151/pole_edges.md#L39), evaluated on the forced rows. One may **multiply the original multipliers into the forced rows**. [cartesian.py](cartesian.py) builds the six raw polynomials from the real disk using $W\cdot W-nW\cdot RX$, $\det(X_u,X_v,W)$, the radial equation and the angular projection. It applies [row_lifts](../X151/row_lifts.txt) by addition, then [drop43](../X151/drop43.txt), [drop42](../X151/drop42.txt) and [dropQ4](../X151/dropQ4.txt) by subtraction. All twelve polynomials agree identically with the X152 exporter, including every forcing term ([exact check](cartesian.txt)). The fact that particular multipliers give the *same* forced reduction is checked here, beyond just showing they give necessary equations.
+
+Write $\delta$ for the change due to all oscillator pairs, fixing the free $p,Y$ jets. [faces.py](faces.py), [exact output](faces.txt) give
+$$
+ \delta Q=2(a_{11}p+b_{11}^{\rm osc}n)/3,\qquad
+ \deg_k\delta C\le b+c
+$$
+whenever $p=O(k^b)$, $a\le b$, $Y=O(k^c)$, $b,c\ge0$. In fact each monomial of $\delta C$ has nonpositive explicit $k$ exponent and contains at most one factor of each growth, counting $DY$ in both. This elementary bound avoids the converted signed rows of X87 in the transfer to two variables.
+
+1. If $x$ has a pole, [X151 endpoints, 30–57](../X151/endpoints.md#L30) gives $x\sim a y k^a$, $Y=O(k^{\max(a,1)})$. To check the hypotheses of those balances, if $P=o(x)$ then $\delta Q=O(x)$ against $x^2 Y^2$ with $Y\sim-k^2x^2/(2n)$. If $x=o(P)$ then $\delta Q=O(P)$ against $P^2Y^2$ with $Y$ of order $k^2Px$. In a tie of exponent $a$ the first two unforced tests have weights $6a+4,8a+6$ versus at most $a,3a+2$. Once the tilt amplitude is fixed the only possible faster spin exponent $c>\max(a,1)$ is $c=a+1$ by $Q$ at $2a+2c$. The $C$ test at $5a+3$ still applies.
+2. If $x$ is bounded, use [endpoints, 152–199](../X151/endpoints.md#L152). For $c>\max(a,1)$ the same $Q$ weight comparison applies. For $0<a\le1$, $Y=O(k)$, the tests at $2a+2,2a+3$ are unchanged, forcing $a=1,\ y^2=-1/4,\ Y=o(k)$. The $C$ test at $4+c$ excludes $0<c<1$.
+3. For $a>1$ in either case the weak spin limit at weight $4a$ in $Q$ gives a small component $q_*=p-jY=o(k^a)$ for one sign $j^2=-1$. The tests at weight $3a+c$ when $q_*$ has exponent $2-a<c<a$ are above the change $a$ in $Q$, so $q_*=O(k^{2-a})$ by [endpoints, 59–77 and 174–199](../X151/endpoints.md#L59). With bounded $x$ the final two weights $2+2a,2+3a$ survive against $a,2a$ and exclude this. With divergent $x$, use the [replacement determinant in X152 M](../X152/firstplaces.md#L40), [grade](../X152/REVIEW.md#L53). My check takes the joint top weights for $a=1$ and the recession direction, with nominal signed jets and the nonzero powers of $y$ removed. For the coefficients of $\lim(p^2+Y^2)/k^2,\ d_0,\ 1$, the determinant of $Q,C,\mathcal B$ is
+$$
+ \frac{6j}{5n^2}a^7(a+1)(3a+2)(5a+2)(7a+4)(11a^2+28a+8),
+$$
+which cannot vanish. This comparison allows the small component to be of strictly lower order.
+4. For divergent $x$ at $0<a\le1$, $0\le c\le1$ a spin bound, the changes in $M,N$ have respective weights at most $3a+c,2+4a+c$ by affine bounds at the four corners. Thus [X151 E, 149–162](../X151/pole_edges.md#L149) applies at weights $2+2a,2+2a+c,2+3a$ in $Q,C,M$. In particular $\Pi=0$. Then [X151 H](../X151/infinity.md#the-remaining-divergent-tilts) applies at $2+2a,4+3a$ in $M,N$ for $a<1$. Both tests are strictly above the changes. At $a=1,c=1$ in $z=1/(yk)$ with $S=\lim zY$ the changes of the leading terms of $z^4 M,z^7 N$ are $9Sa_{11}/(2n),-3Sa_{11}/(5ny^2)$. On returning to powers of $k$, these cancel in $[N]_7+2y[M]_4/15$. For $c<1$ they both vanish. Thus the slopes and exclusion of intermediate spin in H survive.
+
+This gives exactly [X161's table](../X161/growing.md#L32). In addition to the bounded pair in item 2, the remaining slopes have $x\sim y k$, either $Y=O(1)$ at $y^2=-1/9,5/583$, or $S\ne0$ at $y^2=-3711/57904$. In each case the leading constants $y$ and $S$ belong to $\mathbb C$ by the tabulated equations. This is needed for Laurent separation. The comparison did not use the global-field hypothesis of any of the one-dimensional theorems.
+
+
+### The ordinary lifts
+
+Here [X151 I, first corrections](../X151/affine.md#first-corrections-at-infinity) supplies only the indicial determinants at the three $S=0$ states. For $z=1/(yk)$ set $(X,V,U)=z(x,P,Y)$. The Riccati equation and normalized $Q,C$ have precisely those first variations, since their changes have strictly positive $z$ order by the bounds above. The oscillators satisfy regular differential equations with denominator $V$, a unit. At any first noninteger exponent in the triple, their expansions are still integral through that exponent by coefficient recursion. A new fractional coefficient would have to lie in the kernel of the indicial matrix, impossible since the displayed determinants have no noninteger rational root. For $S\ne0$ only constant terms are used. No common pole location, degree or real initial value of any oscillator at the complex place is assumed.
+
+[ordinary_check.py](ordinary_check.py) starts again from the Cartesian equations and the multiplier identities. It computes all the following tests without importing the X161 lifts. [series.py](series.py) is a coefficient routine shared by the checks. For a normalized jet $f_i=z^{1+i}D^i f$ its next value is $V(i+1-z\partial_z)f_i$, and hence each coefficient uses only the same or lower orders. At order $d$ in a product the routine sums over exponents adding to $d$. It checks the absence of negative shifts after profile constraints and multiplies back every linear solve. Orders on the equations are those of [X161 Lemma 1](../X161/growing.md#remaining-jet-checks).
+
+* When $S\ne0$, the entire oscillator change of $[z^4M]_0$ is $9Sa_{11}/(2n)$. The remainder is scalar. This contradicts nonzero first-pair transport at the transcendental initial clock.
+* At the two other divergent tilts, $M_0$ fixes $c_{30}$ without a comparison to a different projection. The first-order $\mathcal B$ forces $b_{11}=0$. Writing $m=n^2 M_1,\ b=n^2\mathcal B_3$, the combination $b\partial_{a_{11}}\partial_{c_{12}}m-m\partial_{a_{11}}\partial_{c_{12}}b$ is $2106a_{11}/7$ or $34255157266a_{11}/170246125$. This is a polynomial combination of two zero values. The partials are multipliers, with no claim about differentiating a solution in a free parameter.
+* For bounded tilt, $N_1$ fixes $V_1=0$. $Q_2,N_2$ with Riccati and the spin solve give $A^2=-n^2/2$ for $A=X_1$, $b_{11}=0$ and $d_0=12E+7$, $E=b_{02}-b_{20}$. Here subscripts indicate coefficient orders. The step uses reality of $E,d_0,b_{11}$ since the sole nonreal summand in $E$ is $Ab_{11}/n$. The same reasoning on $M_3$ gives $c_{21}=0$. The $C_3,N_3$ solves have pivots $n^2/2,32A/3$. At the remaining resonances keep $U_3,U_4$ free. In $N_5-8(M_6+A M_5)/5$ both cancel. The only frequency-one terms are $n^2a_{11} L+nA b_{11}^{\rm osc}H_1$ as in Lemma 1. Both Laurent powers have nonzero cosine coefficient and opposite nonzero sine ratios. Therefore $L=H_1=0$, giving $E=89/36$. The remaining $C_4$ residual after eliminating $L$ is $398483/27$. No cubic can contribute by the exact delays in [faces.txt](faces.txt).
+
+See [ordinary_check.txt](ordinary_check.txt). This covers all $P$ poles. It needs no hypothesis on the tilt as a function of the clock over generic $k$.
+
