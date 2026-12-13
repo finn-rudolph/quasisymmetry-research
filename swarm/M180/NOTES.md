@@ -1,4 +1,4 @@
-STATUS 11:17 | now: writing proof.md for Theorem A (real-analytic filling + angular shell => rotation; no exceptional case found) | since last: found arguments for all three stopping points of the brief (transverse bands, closed-line core, rank<=1) | next: exact checks of identity (E) and of the rank-one formulas, then smooth case (B), result.md
+STATUS 11:40 | now: self-review of proof.md (Theorem A, no exceptional case), then exact checks | since last: wrote the full proof | next: smooth case (B), result.md
 
 # M180 notes
 
