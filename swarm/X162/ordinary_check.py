@@ -36,7 +36,9 @@ class Local(Ring):
             d=(8+20*y2*(4+spin2))*self.o
             self.fixed.update(c21=-(12*E+2-d)*bl/4)
             self.depth=0 if stage=="mixed" else 3
-            power.update(M=4,B=10)
+            power.update(M=4)
+            if "B" in tab:
+                power["B"]=10
         self.fixed.update(pp=2-2*nb+2*E-d)
         self.setup(tab,power)
 
@@ -201,14 +203,15 @@ def fast(tab):
 
 if __name__=="__main__":
     try:
-        tab = reduced(raw())
-        linear(tab,Q(-3711,57904),True)
+        source = raw()
+        tabs4 = reduced(source,width=4)
+        tab = reduced(source,width=5)
+        linear(tabs4,Q(-3711,57904),True)
         for y2 in [Q(-1,9),Q(5,583)]:
             linear(tab,y2)
-        early(tab)
-        fast(tab)
+        early(tabs4)
+        fast(tabs4)
         print("PASS. All four ordinary slopes with arbitrary first oscillator.")
     except Exception:
         traceback.print_exc()
         raise SystemExit(3)
-

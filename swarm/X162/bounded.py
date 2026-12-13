@@ -241,7 +241,7 @@ def linear_tests(raw,pulse,e):
 
 if __name__=="__main__":
     try:
-        rows, big, pulse = collect(reduced(raw()))
+        rows, big, pulse = collect(reduced(raw(),width=4))
         high_edges(big)
         e = clock_limits(rows)
         linear_tests(rows,pulse,e)
@@ -249,4 +249,3 @@ if __name__=="__main__":
     except Exception:
         traceback.print_exc()
         raise SystemExit(3)
-

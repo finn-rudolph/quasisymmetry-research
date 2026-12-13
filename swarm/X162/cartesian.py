@@ -3,8 +3,8 @@
 Evaluate the four pairings via W^2, the Euler projection, the angular
 projection and the area determinant using W in its last slot. Cartesian
 polynomials throughout. No lane imports for the derivation. X151's
-published differential combinations define five reduced rows. Build
-the optional sixth only to compare engines.
+published differential combinations define four reduced rows and up to
+two additional controls. The same disk also supports all ten equations.
 """
 from functools import lru_cache
 from pathlib import Path
@@ -14,8 +14,10 @@ from flint import fmpq_mpoly_ctx, fmpq_mpoly
 
 osc = "a b c d a3 b3 c3 d3".split()
 profiles = ("b20 b11 b02 c30 c21 c12 e40 e31 e22 e13 e04 I2 I4 pp pp2").split()
+higher = "c03 g50 g41 g32 g23 g14 g05 I6 pp4 j2 j4 a4 b4 c4 d4".split()
+higher += [s+str(i) for s in "PT" for i in range(10,13)]
 names = ("u v k ki nu ni x".split() + [f"{s}{i}" for s in "PT" for i in range(10)]
-         + osc + profiles)
+         + osc + profiles + higher)
 ring = fmpq_mpoly_ctx.get(names)
 g = dict(zip(names, ring.gens()))
 zero, one = ring.constant(0), ring.constant(1)
@@ -25,9 +27,10 @@ p, y0 = g["P0"], g["T0"]
 tau = y0 + g["I2"] - n*ki**2
 rates = {"k": k*(p-x), "ki":ki*(x-p), "x":x*x+n*n*(1-ki**4)+2*n*y0*ki**2}
 for s in "PT":
-    for i in range(9):
+    for i in range(12):
         rates[f"{s}{i}"] = g[f"{s}{i+1}"]
-for a,b,m in [("a","b",1),("c","d",2),("a3","b3",1),("c3","d3",3)]:
+for a,b,m in [("a","b",1),("c","d",2),("a3","b3",1),("c3","d3",3),
+              ("a4","b4",2),("c4","d4",4)]:
     rates[a], rates[b] = -m*n*g[b], m*n*g[a]
 
 
@@ -36,8 +39,9 @@ def red(f):
 
 
 def D(f):
-    assert not (f.derivative("T9") or f.derivative("P9"))
-    return red(sum((f.derivative(s)*v0 for s,v0 in rates.items()),zero))
+    assert not (f.derivative("T12") or f.derivative("P12"))
+    deg = dict(zip(names,f.degrees()))
+    return red(sum((f.derivative(s)*v0 for s,v0 in rates.items() if deg[s]>0),zero))
 
 
 def R(f):
@@ -57,40 +61,64 @@ def convolution(s,t,m):
     return red(sum((w*t[m-i] for i,w in s.items() if m-i in t),zero))
 
 
-def data():
-    b = {0:one, 1:u}
-    for m, prefix in [(2,"b"),(3,"c"),(4,"e")]:
-        b[m] = sum((u**(m-i)*v**i*g.get(f"{prefix}{m-i}{i}",zero) for i in range(m+1)),zero)
-    # (1 + B)^(-2) through degree four
-    U = {i:b[i] for i in [1,2,3,4]}
-    inv = {0:one, 1:zero, 2:zero, 3:zero, 4:zero}
+def data(top,plateau):
+    assert top in (4,5)
+    b = {0:one,1:u}
+    for m,prefix in zip(range(2,top+1),"bceg"):
+        b[m] = sum((u**(m-i)*v**i*g[f"{prefix}{m-i}{i}"] for i in range(m+1)
+                    if not (plateau and m==3 and i==3)),zero)
+    # Invert b^2 by a finite binomial sum.
+    U = {i:b[i] for i in range(1,top+1)}
+    inv = {i:zero for i in U}
+    inv[0] = one
     power = {0:one}
-    for j in range(1,5):
-        power = {i:convolution(power,U,i) for i in range(j,5)}
+    for j in range(1,top+1):
+        power = {i:convolution(power,U,i) for i in range(j,top+1)}
         for i,z in power.items():
             inv[i] += (-1)**j*(j+1)*z
-    b2 = {i:convolution(b,b,i) for i in range(5)}
-    assert [convolution(b2,inv,i) for i in range(5)] == [one,zero,zero,zero,zero]
-    pp,pp2 = g["pp"],g["pp2"]
-    H = {0:one, 2:-pp*q/2}
+    b2 = {i:convolution(b,b,i) for i in range(top+1)}
+    assert [convolution(b2,inv,i) for i in range(top+1)] == [one]+[zero]*top
+
+    j2,j4 = (zero,zero) if plateau else (g["j2"],g["j4"])
+    om = {0:n,2:j2*q,4:j4*q*q}
+    I = {2:g["I2"]*q,4:g["I4"]*q*q,6:g["I6"]*q**3}
+    pp,pp2,pp4 = g["pp"],g["pp2"],g["pp4"]
+    H = {0:one,2:-pp*q/2}
     s2 = convolution(inv,H,2)
     mean2 = (coeff(s2,2,0)+coeff(s2,2,2))/2
-    H[4] = -(pp*mean2+pp2)*q*q/4
-    S = {j:convolution(inv,H,j) for j in range(5)}
-    assert H[2]*2 == -pp*q
-    assert H[4]*4 == -(pp*mean2+pp2)*q*q
+    # H = G + omega I, H_psi = -p_psi <S> + omega_psi I
+    H[4] = (2*j2*g["I2"]-pp*mean2-pp2)*q**2/4
+    S = {j:convolution(inv,H,j) for j in range(top+1)}
+    mean4 = (3*coeff(S[4],4,0)+coeff(S[4],4,2)+3*coeff(S[4],4,4))/8
+    H[6] = (2*j2*g["I4"]+4*j4*g["I2"]-pp*mean4-pp2*mean2-pp4)*q**3/6
+    G = {i:red(h0-convolution(om,I,i)) for i,h0 in H.items()}
     ker = {1:g['a']*u+g['b']*v,
            2:g['c']*(u*u-v*v)+2*g['d']*u*v,
-           3:q*(g['a3']*u+g['b3']*v)+g['c3']*(u**3-3*u*v*v)+g['d3']*(3*u*u*v-v**3)}
-    rhs = {1:pp*S[1], 2:pp*(S[2]-q*mean2), 3:pp*S[3]+pp2*q*S[1]}
-    beta = {1:-ni*R(rhs[1]), 2:-ni*R(rhs[2])/4,
-            3:-ni*(10*R(rhs[3])+R(R(R(rhs[3]))))/9}
-    for j in [1,2,3]:
-        beta[j] += ker[j]
-        assert red(D(beta[j])+n*R(beta[j])-rhs[j]) == 0
-    I = {2:g["I2"]*q, 4:g["I4"]*q*q}
-    G = {j:w-n*I.get(j,zero) for j,w in H.items()}
-    return S,beta,I,G
+           3:q*(g['a3']*u+g['b3']*v)+g['c3']*(u**3-3*u*v*v)+g['d3']*(3*u*u*v-v**3),
+           4:q*(g['a4']*(u*u-v*v)+2*g['b4']*u*v)+g['c4']*(u**4-6*u*u*v*v+v**4)
+             +4*g['d4']*(u**3*v-u*v**3)}
+    rhs = {1:pp*S[1],2:pp*(S[2]-q*mean2),3:pp*S[3]+pp2*q*S[1],
+           4:pp*(S[4]-q*q*mean4)+pp2*q*(S[2]-q*mean2)}
+    # Invert R on each zero-mean Fourier subspace polynomially in R.
+    a1,a2 = -R(rhs[1]),-R(rhs[2])/4
+    a3 = -(10*R(rhs[3])+R(R(R(rhs[3]))))/9
+    a4 = -(20*R(rhs[4])+R(R(R(rhs[4]))))/64
+    beta = {1:ni*a1,2:ni*a2,3:ni*a3-ni**2*j2*q*a1,4:ni*a4-ni**2*j2*q*a2}
+    if plateau:
+        for j in beta:
+            beta[j] += ker[j]
+    # Verify the entire pressure equation before taking its circle mean.
+    Ipsi = {i-2:i*f//q for i,f in I.items()}
+    Gpsi = {i-2:i*f//q for i,f in G.items() if i}
+    pres = {0:pp,2:pp2*q,4:pp4*q*q}
+    turns = {j:R(t) for j,t in beta.items()}
+    for j in range(5):
+        f = Gpsi.get(j,zero)+convolution(om,Ipsi,j)+convolution(pres,S,j)
+        assert red(f-rhs.get(j,zero)) == 0
+        assert red(D(beta.get(j,zero))+convolution(om,turns,j)-f) == 0
+    assert coeff(beta[2],2,0)+coeff(beta[2],2,2)==0
+    assert 3*coeff(beta[4],4,0)+coeff(beta[4],4,2)+3*coeff(beta[4],4,4)==0
+    return S,beta,I,G,om
 
 
 def dot(A,B):
@@ -103,8 +131,8 @@ def volume(A,B,C):
     return dot((b*f-c*e,c*d-a*f,a*e-b*d),C)
 
 
-def raw():
-    S,beta,I,G = data()
+def raw(top=4, *, plateau=True):
+    S,beta,I,G,om = data(top,plateau)
     X, V, Xu, Xv, rot = {}, {0:(zero,zero,one)}, {}, {}, {}
     rows = {}
 
@@ -114,7 +142,9 @@ def raw():
         Xv[m] = tuple(f.derivative("v") for f in X[m])
         rot[m] = tuple(R(f) for f in X[m])
         frame = (k*T-tau*L,tau*N,-k*N)
-        V[m] = tuple(red(D(f)+n*a+h) for f,a,h in zip(X[m],rot[m],frame))
+        V[m] = tuple(red(D(f)+h+sum((a*rot[m-i][j] for i,a in om.items()
+                                     if m-i in rot),zero))
+                     for j,(f,h) in enumerate(zip(X[m],frame)))
 
     def euler(m):
         return red(sum((i*dot(val,V[m-i]) for i,val in X.items() if m-i in V),zero)
@@ -126,7 +156,8 @@ def raw():
 
     def longitudinal(m):
         return red(sum((dot(val,V[m-i]) for i,val in V.items() if m-i in V),zero)
-                   - n*(angular(m)+convolution(S,I,m))-convolution(S,G,m))
+                   - sum((a*(angular(m-i)+convolution(S,I,m-i))
+                          for i,a in om.items() if i<=m),zero)-convolution(S,G,m))
 
     def jac(m):
         return red(sum((volume(A,B,V[m+2-i-j]) for i,A in Xu.items()
@@ -140,7 +171,7 @@ def raw():
 
     put(1,u*ki,k*(v-x*ni*u),zero)
     assert not any([euler(1), longitudinal(1), jac(0), terminal(1)])
-    for m in (2,3,4):
+    for m in range(2,top+1):
         T = -euler(m)/m
         put(m,zero,zero,T)
         N = red(ki*longitudinal(m)/2)
@@ -158,14 +189,14 @@ def raw():
     return rows
 
 
-def reduced(source, *, include_42=False):
+def reduced(source, *, width=5):
     """Define differential consequences by multiplication only.
 
-    C42 is discarded in all growth, indicial and resonance tests.
+    Choose width=4 for Q,C,M,N, add B at 5 and A at 6.
     """
     base = Path("swarm/X151")
-    if not include_42:
-        source = {s:source[s] for s in ("Q2","C32","Q3","C43","Q4")}
+    assert width in (4,5,6)
+    source = {s:source[s] for s in ("Q2","C32","Q3","C43","Q4","C42")[:width]}
     tab = dict(source)
 
     @lru_cache(None)
@@ -183,7 +214,7 @@ def reduced(source, *, include_42=False):
     for name in "CM":
         tab[name] = red(tab[name])
     for name,row in zip("NAB",["C43","C42","Q4"]):
-        if row=="C42" and not include_42:
+        if row not in source:
             continue
         f = source[row]
         for line in (base/("drop"+row.lstrip("C")+".txt")).read_text().splitlines():
@@ -198,15 +229,17 @@ def reduced(source, *, include_42=False):
                 continue
             f -= fmpq_mpoly(mult,ring)*term
         tab[name] = red(f)
-    return {s:tab[s] for s in ("QCMNAB" if include_42 else "QCMNB")}
+    return {s:tab[s] for s in "QCMNAB" if s in tab}
 
 
 def compare():
     # Comparison only. The derivation above has completed before this import.
     src = raw()
-    tab = reduced(src,include_42=True)
+    tab = reduced(src,width=6)
     five = reduced(src)
     assert set(five)==set("QCMNB") and all(tab[k]==v for k,v in five.items())
+    four = reduced(src,width=4)
+    assert set(four)==set("QCMN") and all(tab[k]==v for k,v in four.items())
     print("Cartesian equations", {s:len(f) for s,f in src.items()})
     print("Multiplier consequences", {s:len(f) for s,f in tab.items()})
     import sys
@@ -217,7 +250,9 @@ def compare():
     for name,row in zip("NAB",["C43","C42","Q4"]):
         target[name] = transfer.lower(r,target,check[row],"drop"+row.lstrip("C"))
     alias = dict(ki="L",ni="h",x="X",nu="n",u="x",v="y")
-    mp = [r.g[alias.get(s,s)] for s in names]
+    assert all(all(i<=0 for i in f.degrees()[-len(higher):])
+               for f in list(src.values())+list(tab.values()))
+    mp = [r.g[alias.get(s,s)] if s not in higher else r.z for s in names]
     errors = []
     for data,ref in [(src,check),(tab,target)]:
         for s,f in data.items():
@@ -236,4 +271,3 @@ if __name__ == "__main__":
     except Exception:
         traceback.print_exc()
         raise SystemExit(3)
-

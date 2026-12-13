@@ -92,11 +92,10 @@ def test(tab,g2):
 
 if __name__=="__main__":
     try:
-        tab=reduced(raw())
+        tab=reduced(raw(),width=4)
         for g2 in [Q(1,2),Q(-1)]:
             test(tab,g2)
         print("PASS. First resonance excludes both remaining states.")
     except Exception:
         traceback.print_exc()
         raise SystemExit(3)
-

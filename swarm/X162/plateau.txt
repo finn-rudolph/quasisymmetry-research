@@ -1,0 +1,14 @@
+forced plateau
+derived Cartesian terms {'Q2': 48, 'Q3': 1319, 'C32': 402, 'Q4': 17527, 'C42': 7693, 'C43': 3576, 'Q5': 152676, 'C52': 81832, 'C53': 44716, 'C54': 32324}
+derivations intertwine
+Q2 terms 48 residual 0 transform degrees 0 0
+Q3 terms 1319 residual 0 transform degrees 0 0
+C32 terms 402 residual 0 transform degrees 0 0
+Q4 terms 17527 residual 0 transform degrees 0 0
+C42 terms 7693 residual 0 transform degrees 0 0
+C43 terms 3576 residual 0 transform degrees 0 0
+Q5 terms 152676 residual 0 transform degrees 0 0
+C52 terms 81832 residual 0 transform degrees 0 0
+C53 terms 44716 residual 0 transform degrees 0 0
+C54 terms 32324 residual 0 transform degrees 0 0
+PASS. All ten level-six rows agree identically.

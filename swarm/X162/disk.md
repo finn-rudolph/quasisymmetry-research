@@ -102,6 +102,30 @@ SW_THREADS=1 SW_MEM_GB=2 swarm/sw run X162 swarm/X162/terminal.py
 
 This verifies the changes, independently of the existing exporters. For the complete reconstruction use [X28 H0–H6](../X28/higher_order_reduction.md), [X151 review §§1,6,10](../X151/REVIEW.md#L111), [X152 §1](../X152/axis.md#L46) and [its referee's free-jet comparison](../X152/REVIEW.md#L80). In particular, the later reductions use derivatives of the **forced** rows. There is no inference from merely changing the rightmost column of a particular-system computation.
 
+### Independent level-six reconstruction
+
+As an extra interface check [cartesian.py](cartesian.py) also constructs all ten rows without using a meridian chart or a degree-five shape from another exporter. In this check write $q=q_d$, $\mathcal H=G+\omega I$, $\mu_j=\langle S_j\rangle$ at unit radius for the homogeneous pieces of degree $j$ and $\mu_0=1$. Use the finite binomial expansion of $1/b^2$ and $S=\mathcal H/b^2$. From (1) we have
+$$
+ \mathcal H_\psi=-(p_{\rm phys})_\psi\langle S\rangle_\theta+\omega_\psi I .
+$$
+Thus $\mathcal H=1-\mathrm{pp}\,q/2+(2j_2 I_2-\mathrm{pp}\,\mu_2-\mathrm{pp2})q^2/4+\cdots$. At degree six the coefficient is
+$$
+ (2j_2 I_4+4j_4 I_2-\mathrm{pp}\,\mu_4-\mathrm{pp2}\,\mu_2-\mathrm{pp4})/6.
+$$
+For the particular radial covariant invert $R$ on centered degrees one through four by the polynomials $-R$, $-R/4$, $-(10R+R^3)/9$, $-(20R+R^3)/64$ respectively. This follows by substitution of $im$ on the allowed modes. Multiply by $1/\omega$ to the necessary order. The code checks the full equation (1) before averaging, including the derivatives of $G,I$, and verifies the mean. The $\mathrm{pp4}$ term cancels. The degree-six coefficient of $I$ survives the angular pairing.
+
+For the longitudinal equation use $W\cdot W-\omega W\cdot RX$ and for the determinant use $W$ in the last slot. The normal displacement and the integral for the binormal part use these exact residuals. The free function is solved by (4) using $E,E_\theta$. Only then does [level6.py](level6.py) import [Q5's Cartesian exporter](../../rounds/R22/strategy/review/rows.py), which uses $X_l$ in the last slot, the Cartesian covector components and their curl. It checks the derivations on the free generators and every polynomial identity before any reduction by earlier rows. Two separate settings are tested.
+
+* [Variable transform](variable.txt), with $j_2,j_4$ and even $c_{03}$ free and no homogeneous additions. This includes the zero-shear specialization. Setting $j_2,j_4$ to zero for an arbitrary particular solution would lose terms.
+* [Constant transform](plateau.txt) with $c_{03}=0$ and both phases of all six pairs at once. Setting disallowed pairs to zero covers every denominator. In particular $C_{43}$ is obtained before imposing $C_{42}$ or $Q_4$.
+
+~~~sh
+for mode in variable plateau
+do
+    SW_THREADS=1 SW_MEM_GB=2 swarm/sw run X162 -u swarm/X162/level6.py "$mode" || exit 3
+done
+~~~
+
 ## 4. Which result applies
 
 1. **No transported difference in degrees 1–3.** Apply [X151's smooth theorem](../X151/closed.md#L1) with [its quartic extension](../X151/quartic.md#L1), [review §§1,6,10](../X151/REVIEW.md#L111). This includes any degree-four difference. When there is no initial rational plateau, variable transform coefficients must be kept in the particular solution. Even nonzero differences of higher order cannot enter these rows. All of $k,\sigma,\tau$ are constant.
@@ -110,4 +134,3 @@ This verifies the changes, independently of the existing exporters. For the comp
 4. **First difference linear.** Necessarily $q=1$ and $w$ is a nonzero signed integer. The hypotheses of [X160](../X160/REVIEW.md#L9) hold with every allowed higher pair retained. Use [the algebraic checks](fields.md) for this last case.
 
 The only arc analyticity in 1–2 needed to apply the lower algebraicity arguments is supplied by the regular polar flow, or alternatively [Q5 §5d](../../rounds/R22/strategy/REVIEW.md#L129) on the axis. In the latter argument the Hessian of the critical first integral $\psi$ transports by the first spatial variation alone, and its mixed Frenet entry is $-\sigma$ by inverting $X_{[1]}$. Thus the leading data are analytic in arclength. In 3–4 even a formal Taylor germ suffices. Namely take Taylor series of smooth coefficients at any real $l_0$. This is a differential ring homomorphism. A nontrivial pair remains nontrivial by its constant amplitude. Real constants include all profiles and the arclength scale. Complexification permits complex algebraic places and keeps the real initial data and conjugate oscillator coefficients. These uses of Taylor series neither infer that an arbitrary flat function is zero nor take the fraction field of smooth germs.
-

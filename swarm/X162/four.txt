@@ -1,0 +1,8 @@
+steep d0 4*G + 4 + (16*G + 4)/slope G (5*slope**2 + 16*slope + 8)/(64*slope**2 - 16*slope - 32)
+N oscillator term -I*a*slope**2*(slope - 2)*(slope + 1)*(slope + 2)/(5*nu)
+slope 2 leaves G,d0,N 5/16 39/4 -23328/5
+linear -1/9 first combination 735*b11 c12 pivot -9/7
+n M2 oscillators 4*E*b + 26/9*b + 4*d residual 1056/25
+linear 5/583 first combination -5149037927/105375*b11 c12 pivot -583/2163
+n M2 oscillators 4*E*b - 3898/583*b + 4*d residual 242186048/87875
+PASS. Four-row steep and linear alternatives.

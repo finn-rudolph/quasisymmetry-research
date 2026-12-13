@@ -1,0 +1,14 @@
+variable transform, particular
+derived Cartesian terms {'Q2': 46, 'Q3': 1232, 'C32': 384, 'Q4': 15791, 'C42': 7118, 'C43': 3396, 'Q5': 133235, 'C52': 73431, 'C53': 41315, 'C54': 29982}
+derivations intertwine
+Q2 terms 46 residual 0 transform degrees 0 0
+Q3 terms 1232 residual 0 transform degrees 1 0
+C32 terms 384 residual 0 transform degrees 1 0
+Q4 terms 15791 residual 0 transform degrees 1 0
+C42 terms 7118 residual 0 transform degrees 1 0
+C43 terms 3396 residual 0 transform degrees 1 0
+Q5 terms 133235 residual 0 transform degrees 2 1
+C52 terms 73431 residual 0 transform degrees 2 1
+C53 terms 41315 residual 0 transform degrees 2 1
+C54 terms 29982 residual 0 transform degrees 1 1
+PASS. All ten level-six rows agree identically.

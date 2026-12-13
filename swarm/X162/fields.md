@@ -59,11 +59,11 @@ In this section $H$ denotes inverse curvature, unrelated to the covariant differ
 * $P$ has a pole. Its size can be any positive rational power of $k$ a priori. In this branch the independent clock has nonconstant **residue**, while the coefficient derivation can be removed as below. See [the pole check](projection.md#1-growing-logarithmic-speed).
 * $P$ is bounded, possibly with zero residue. Here the derivation really acts on the coefficient field. [The bounded-speed check](projection.md#2-bounded-speed-and-successive-limits) includes this action, the two possible clock orientations, all four successive limits, the zero-spin case and resonances. Only after a regularity argument can one follow a direction with $H/t$ of order zero, $t$ the oriented clock tending to zero.
 
-The two branches at **one** such expansion suffice to contradict a solution if [X161 Lemmas 1–4](../X161/theorem.md#L28) hold. In particular a test requiring a pole of $x$ at $\xi=\infty$ would be an unnecessarily strong prerequisite on this route. No identification of the two coefficient fields or matching of their divisors is being used.
+The two branches at **one** such expansion suffice to contradict a solution if [X161 Lemmas 1–4](../X161/theorem.md#L36) hold. In particular a test requiring a pole of $x$ at $\xi=\infty$ would be an unnecessarily strong prerequisite on this route. No identification of the two coefficient fields or matching of their divisors is being used.
 
 ### A single formal change for two uses
 
-Here is a simplification that works both for [X161 Lemma 1](../X161/growing.md#transfer-of-the-ordinary-pole-tests) and in place of the [characteristic construction in Lemma 3](../X161/matrix.md#a-free-leading-coefficient).
+Compare [Q5's formal lifting observation](../../rounds/R22/strategy/REVIEW.md#L271). Here is a coefficient recursion that works both for [X161 Lemma 1](../X161/growing.md#transfer-of-the-ordinary-pole-tests) and in place of the [characteristic construction in Lemma 3](../X161/matrix.md#a-free-leading-coefficient).
 
 Let $L$ be a characteristic-zero field with derivation $\delta$. In $L((z^{1/e}))$ suppose
 $$
@@ -87,4 +87,4 @@ The triple lies in $\mathbb C[[t^{1/b},Z^{1/e}]]$ with $t$-constant part $(1,0,T
 $$
  \partial=(X-U)H\partial_H+(X-U-1)Z\partial_Z .
 $$
-Apply the lift with $z=H,\ \delta=Z\partial_Z,\ a=X-U,\ B=1-1/(X-U)$. The latter has strictly positive order, including when it vanishes identically. Thus $\partial=(X-U)H\partial_H$ over the new constant field. The lifted residue $Z_0$ of $H/t$ is transcendental over **all** scalar profiles and oscillator constants. Both polarizations and even the first correction of $H/t$ in the new coefficients follow from the same ODE $\partial(H/t)=(X-U-1)(H/t)$. This is precisely the input to [X161 Lemma 4](../X161/diagonal.md). No further choice of initial conditions is needed, and we have made no algebraicity assertion about a resulting one-variable series.
+Apply the lift with $z=H,\ \delta=Z\partial_Z,\ a=X-U,\ B=1-1/(X-U)$. The latter has strictly positive order, including when it vanishes identically. Thus $\partial=(X-U)H\partial_H$ over the new constant field. The lifted residue $Z_0$ of $H/t$ is transcendental over **all** scalar profiles and oscillator constants. Both polarizations and even the first correction of $H/t$ in the new coefficients follow from the same ODE $\partial(H/t)=(X-U-1)(H/t)$. This is precisely the input to [X161 Lemma 4](../X161/diagonal.md). No further choice of initial conditions is needed, and we have made no algebraicity assertion about a resulting one-variable series. Alternatively the [direct last test](projection.md#4-the-final-two-residues) avoids this second change of coefficients altogether.

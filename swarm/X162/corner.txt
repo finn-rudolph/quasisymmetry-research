@@ -1,0 +1,7 @@
+g 1/2
+[t]U T*Z*d0*ni + 21/4*T*Z*ni + 1/4*Z^2*A [t]C -1/2*Z^3*B - 1/8*Z*ni
+g -1
+[t]U -2*T*Z*d0*ni + 18*T*Z*ni - 1/2*Z^2*A [t]C -1/2*Z^3*B + 3/4*Z*d0*ni - 13/2*Z*ni
+no second jets or opposite first amplitude
+[t^2 Z^4] combination 31/30*A^2
+PASS. Original double expansion gives the same obstruction.
