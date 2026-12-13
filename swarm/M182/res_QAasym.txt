@@ -1,0 +1,8 @@
+QAasym s=0.500 w=-0.313; off-line amplitude-weighted max |nu|: 88.2, l2 share of |nu|>40: 0.162
+  frozen nq=128 nb=512: D_lin=6.544984e-04 (0s)
+  frozen nq=256 nb=2048: D_lin=6.544984e-04 (2s)
+  frozen nq=512 nb=4096: D_lin=6.544984e-04 (6s)
+  direct grid=(64, 16, 48, 512): D_b/eps=7.968713e-04 nonsimple=0 (0s)
+  direct grid=(64, 64, 256, 1024): D_b/eps=6.546821e-04 nonsimple=0 (4s)
+  direct grid=(64, 128, 512, 2048): D_b/eps=6.546786e-04 nonsimple=0 (13s)
+  direct grid=(64, 128, 1024, 2048): D_b/eps=6.546786e-04 nonsimple=0 (23s)
