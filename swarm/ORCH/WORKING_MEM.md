@@ -19,9 +19,15 @@ on 8e95003, the R21 close. R21's files are frozen.
   `rounds/R21/LANES.md`. R22 LANES lists the six original pressure directions.
   The S5 authorization was exhausted. No R22 research lanes agreed yet.
 - S6 completed at 22:10 on 12 Dec. See `rounds/R22/strategy/strategy.tex` (local PDF pp. 4–5 for
-  decisions, including the R16/R17 reassessment), notes and LANES. New arguments are unrefereed.
-  S6 recommends checking the geometry, binormal moments, jets and smooth continuation, then testing
-  real spatial closure and closed lines with small denominators. Await the user's lane selection.
+  decisions, including the R16/R17 reassessment), notes and LANES. S6 prioritizes real spatial
+  closure and closed lines with small denominators. Short Opus tasks are proposals only.
+- Q5 running. One fresh Astra max referee for S6 at `358b8de`, requested by the user. See
+  `rounds/R22/strategy/REVIEW_PROMPT.md`. Cores 0–3 and 4 GB from 12 Dec 22:38:33 to 13 Dec
+  03:38:33 EST, hard stop 03:53:33. Check `rounds/R22/strategy/review/notes.md` every 30 minutes
+  for status and URGENT items. Watcher reports exit only. Under `swarm/.state/` see
+  `launch_review_Q5.sh`, `Q5.{pid,time,thread,last.md}` and `codex_Q5.{log,jsonl,err}`.
+  On completion check `rounds/R22/strategy/REVIEW.md` and supporting files, record usage in
+  LANES, commit the review and report the verdicts. No graph edits until round close.
 - The user is preparing a publication of (N). Separate the independent resonant-axis result
   [c6388bb6] from the vacuum shell and accumulation theorem [ff4c5d30]. The latter's short proof
   uses (N). See X140 REVIEW for the longer proof's corrections. Neither R21 result is a Lean proof.
@@ -105,4 +111,4 @@ on 8e95003, the R21 close. R21's files are frozen.
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X151 (Astra), M178 (Claude), S7 (strategy agents), Q5 (checking agents).
+- Next free IDs: X151 (Astra), M178 (Claude), S7 (strategy agents), Q6 (checking agents).

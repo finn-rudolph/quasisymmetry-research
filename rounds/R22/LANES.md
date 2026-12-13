@@ -1,4 +1,4 @@
-Last updated 2026-12-12 22:28 by the orchestrator
+Last updated 2026-12-12 22:40 by the orchestrator
 
 # Round 22: lanes
 
@@ -12,12 +12,17 @@ Opened 12 Dec 2026 at 20:42 after round 21's close. The user's [aim](aim.md) is 
 **[S6](strategy/PROMPT.md) finished on 12 Dec, 20:52:38–22:10:15 EST.** Astra max with web search,
 cores 0–3, 4 GB, four hours available. Usage was 45,727,325 tokens including cached input.
 The [strategy](strategy/strategy.tex) and [notes](strategy/notes.md) include seven internal checks.
-The local PDF has 45 pages. The new arguments await independent review. Question 1 remains open.
+The local PDF has 45 pages. Question 1 remains open.
 
 S6 [reassessed the R16/R17 proposals](strategy/strategy.tex#L143) as [requested](strategy/INBOX.md).
 It recommends [four independent checks](strategy/strategy.tex#L345) before or alongside two longer
 investigations. Test [real periodic solutions with spatial closure](strategy/strategy.tex#L354) and
 [angular QS on closed lines at small denominators](strategy/strategy.tex#L380), starting with 1 and 2.
+
+**[Q5](strategy/REVIEW_PROMPT.md) is running.** The user requested one fresh referee for all six
+appendices of S6 at `358b8de`. Astra max with web search, cores 0–3, 4 GB. Started 12 Dec at
+22:38:33 EST, due 13 Dec at 03:38:33 EST with 15 minutes of grace. The referee is writing
+`strategy/REVIEW.md`. Treat its verdicts as provisional until the review is complete.
 
 ## Open items carried over
 
@@ -52,12 +57,16 @@ The [R16](../R16/LANES.md#L37) and [R17](../R17/LANES.md#L29) pressure proposals
   tubes with a closed elliptic axis on the particular branch ($\eta\nu\ne0$),
   [X85 and X82](../../swarm/X85/REVIEW.md#L98) reduce rigidity to constant curvature on an arc.
   Can the closed-axis condition force this constancy?
+  A short [numerical test](strategy/strategy.tex#L441) could check position and frame closure
+  separately on periodic inputs using [X31](../../swarm/X31/closure_mp.py) as a control.
   [X143](../../knowledge/graph/c34a9df4.md) is a useful check for one prescribed first jet.
 
 ### Conditional pressure work
 
 - **Varying curvature at level six.** [Real germs survive level five](../R16/RESULTS.md#L103).
   For [algebraic orbits](../../knowledge/graph/e8042d77.md), take X87's fast-speed poles first.
+  A short first step is to rederive the [resonant relation](strategy/strategy.tex#L395)
+  independently of [X87's table](../../swarm/X87/REVIEW_2.md#L135).
   For [transcendental orbits](../../knowledge/graph/0b7ac780.md), test the joint level sets of the
   six and seven recovered functions. A generic bound leaves exceptional constants open. Revisit the
   complex stationary slope only if a complex proof needs it. [X87 proposals](../R16/LANES.md#L46).
@@ -66,6 +75,8 @@ The [R16](../R16/LANES.md#L37) and [R17](../R17/LANES.md#L29) pressure proposals
   and the open $(AX_p)$. Spend cluster time on a test that distinguishes proposed families, with known
   controls. [M141's late review](../../swarm/M141/REVIEW.md#L349) shows why one prime can miss
   entire components. A mod-19 census alone cannot establish real rigidity.
+  The [varying-$T_q$ slice at 29](../../swarm/M141/REVIEW.md#L467) would test the search on
+  a non-real family.
 
 ## Lanes
 
