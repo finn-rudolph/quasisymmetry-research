@@ -1,0 +1,15 @@
+Q2 37 terms before imposing lower constraints
+C32 320 terms before imposing lower constraints
+Q3 628 terms before imposing lower constraints
+C42 3104 terms before imposing lower constraints
+C43 1608 terms before imposing lower constraints
+Q4 4636 terms before imposing lower constraints
+Q2 [0, 1, 2, 3, 4] all equal
+C32 [-2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8] all equal
+Q3 [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] all equal
+C42 [8, 9, 10, 11, 12, 13, 14] all equal
+Riccati, speed and scaled rows verified
+
+real	0m19.374s
+user	0m18.403s
+sys	0m0.849s

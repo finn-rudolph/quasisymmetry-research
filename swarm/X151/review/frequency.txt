@@ -1,0 +1,9 @@
+det b20 b02 pp -32*nu**3*(nu - om)/9
+det c30 c12 j2 I4 48*nu**3*(nu - om)
+Q2 b11 -2*nu**2/om
+C32 c21 -3*nu/(2*om)
+27 coefficients checked, only Q3[0,0] remains = nu H/2
+
+real	0m6.418s
+user	0m6.259s
+sys	0m0.116s

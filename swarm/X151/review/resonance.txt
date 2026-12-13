@@ -1,0 +1,8 @@
+denominator 5 equations {'Ric': 0, 'Q': 18/5*Vf - 36/25*Uf + 918/5, 'C': -201/20*ni*Vf + 171/50*ni*Uf - 6003/10*ni, 'M': 9/2*Vf*d - 1431/5*Vf - 9/5*Uf*d + 2682/25*Uf + 459/2*d - 77126/5}
+residuals {'Ric': 0, 'Q': 0, 'C': 0, 'M': 224}
+denominator 2 equations {'Ric': 1/2*Xf + 1, 'Q': -5/72*Xf + 1/12*Uf + 7/144, 'C': 3/64*ni*Xf - 3/64*ni*Vf - 11/128*ni*Uf + 3/16*ni*W - 67/768*ni, 'M': 395/384*Xf - 9/8*Vf - 33/16*Uf + 27/8*W - 701/384, 'N': -1/180*J*ni*Xf*W - 3727/17280*J*ni*Xf + 7/320*J*ni*Vf + 1/720*J*ni*Uf*W + 1379/11520*J*ni*Uf - 329/2880*J*ni*W - 5387/27648*J*ni}
+residuals {'Ric': 0, 'Q': 0, 'C': 0, 'M': -9/8*W + 59/128, 'N': -3/160*J*ni*W - 623/23040*J*ni}
+
+real	0m1.952s
+user	0m1.818s
+sys	0m0.120s

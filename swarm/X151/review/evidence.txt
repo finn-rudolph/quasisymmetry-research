@@ -1,0 +1,66 @@
+X151 git ls-files 405
+local linked files 249 plus direct checks 11
+external to lane
+OPEN_QUESTIONS.md
+knowledge/graph/121e6f10.md
+knowledge/graph/256043c4.md
+knowledge/graph/3fc450df.md
+knowledge/graph/c94dfb8a.md
+knowledge/graph/e8042d77.md
+rounds/R22/strategy/REVIEW.md
+rounds/R22/strategy/strategy.tex
+rules/COMMON.md
+rules/LANE.md
+swarm/M141/BRIEF.md
+swarm/M141/lane/level5.py
+swarm/M178/REVIEW.md
+swarm/M178/result.md
+swarm/M179/REVIEW.md
+swarm/M179/result.md
+swarm/M179/review/through8.json
+swarm/M23/engine_g0_5.py
+swarm/M23/engine_p.py
+swarm/M23/theorem.md
+swarm/ORCH/referee_round3.md
+swarm/X152/BRIEF.md
+swarm/X152/axis.md
+swarm/X152/satcheck.py
+swarm/X153/G_algebraic.md
+swarm/X153/REVIEW.md
+swarm/X153/ang_verify.py
+swarm/X153/boundary.md
+swarm/X153/directions.md
+swarm/X153/horizon.md
+swarm/X153/horizon.py
+swarm/X153/theorem.md
+swarm/X154/BRIEF.md
+swarm/X154/REVIEW.md
+swarm/X155/BRIEF.md
+swarm/X155/result.md
+swarm/X28/higher_order_reduction.md
+swarm/X28/theorem.md
+swarm/X31/fifth_theorem.md
+swarm/X31/fourth_complete_theorem.md
+swarm/X31/pressure_ellipse_class.py
+swarm/X31/pressure_new_family.md
+swarm/X31/result.md
+swarm/X31/runs/pressure_double_reduced.json
+swarm/X31/runs/pressure_fourth_candidate_cert.json
+swarm/X31/runs/pressure_frequency_solutions.json
+swarm/X85/REVIEW.md
+swarm/X85/constant_curvature.md
+swarm/X85/level5_structure.md
+swarm/X87/REVIEW.md
+swarm/X87/REVIEW_1.md
+swarm/X87/boozer.py
+swarm/X87/bounded.md
+swarm/X87/exporter.md
+swarm/X87/level6.md
+swarm/X87/other_poles.md
+swarm/X87/poles.md
+swarm/X87/result.md
+swarm/X87/zeros.md
+
+real	0m0.296s
+user	0m0.211s
+sys	0m0.090s

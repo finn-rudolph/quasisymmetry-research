@@ -1,0 +1,6 @@
+brackets, Lie derivatives and volume give the four departure equations
+joining rows for Pe and T(Xu), retaining U and h, agree
+Pw, Pr, [X,P] on e close with no division by A
+graded leading blocks, two constraint terms and first prolonged fast row agree
+kernel and reduced two-row cancellation agree
+normal variation gives the inflection equation

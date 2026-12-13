@@ -1,0 +1,41 @@
+rows [('Q', 46), ('C', 260), ('M', 813), ('N', 2241), ('A', 5308), ('B', 15307)]
+N sha256 7736c8f00a04f60ff79e9247c2889038c168e9bb1a7cbc107f7e4a450401a52d
+0 Q2 46 equal
+0 C32 384 equal
+0 Q3 1232 equal
+0 C42 7118 equal
+0 C43 3396 equal
+0 Q4 15791 equal
+0 Q 46 equal
+0 C 260 equal
+0 M 813 equal
+0 N 2241 equal
+0 A 5308 equal
+0 B 15307 equal
+all rows equal 0
+1 Q2 11 equal
+1 C32 60 equal
+1 Q3 87 equal
+1 C42 431 equal
+1 C43 216 equal
+1 Q4 651 equal
+1 C52 2445 equal
+1 C53 1496 equal
+1 C54 1438 equal
+1 Q5 3229 equal
+all rows equal 1
+2 Q2 22 equal
+2 C32 103 equal
+2 Q3 179 equal
+2 C42 659 equal
+2 C43 355 equal
+2 Q4 950 equal
+2 C52 3140 equal
+2 C53 2066 equal
+2 C54 2039 equal
+2 Q5 4057 equal
+all rows equal 2
+
+real	0m23.063s
+user	0m21.980s
+sys	0m0.945s

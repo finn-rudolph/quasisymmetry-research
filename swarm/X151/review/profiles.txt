@@ -1,0 +1,16 @@
+1 58 coefficients
+15 invertible pivots
+ratio ('Q4', -4, 0) 2*I2**2*om/(5*A)
+ratio ('Q4', -2, 0) om*(2*A*I2**2 - 5)/(10*A)
+ratio ('C42', 0, 0) 1/(15*A)
+all P5 conditions equivalent 1
+2 70 coefficients
+15 invertible pivots
+ratio ('Q3', 0, 0) om**2
+ratio ('Q4', -2, 0) 2*om**2/5
+ratio ('C42', 0, 0) -om/30
+all P5 conditions equivalent 2
+
+real	0m32.387s
+user	0m32.029s
+sys	0m0.132s

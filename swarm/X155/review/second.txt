@@ -1,0 +1,3 @@
+unit direction, pairing, normal curvature and strength variation OK
+meridian, mixed curvature, quartic and cancellation OK
+even part at order two has degree 5 and leading coefficient 384*F*c**5*e**4*g

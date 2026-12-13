@@ -32,26 +32,32 @@ on 8e95003, the R21 close. R21's files are frozen.
   at all three X31 controls are 2 for one-cell perturbations and 6 for full-period perturbations.
 - M179 Opus xhigh and Astra xhigh review finished 13 Dec 01:18 and 01:30. Exact fast-pole
   system through eight in `swarm/M179/review/through8.json`, two normalization corrections,
-  real restrictions. See review for [e8042d77]. X151 notified. Await its global comparison
-  before deciding whether S6 §7.4 still needs a local elimination.
-- X151 finished 03:46 on 13 Dec. Astra xhigh referee running on 12–15, 2 GB.
-  Claims smooth real (R6_p) on the particular branch and with degree-four homogeneous
-  modes. Await the referee for the statement, grades and open items. X153 accepted.
+  real restrictions. See review for [e8042d77]. X151 settled the real case globally.
+- X151 and referee finished 03:46 and 04:07 on 13 Dec. ACCEPTED real (R6_p) with
+  degrees one to three particular, arbitrary transported fourth degree. X151 review
+  covers level-five classification, closes real [c94dfb8a], [e8042d77] with X153,
+  answers [3fc450df] negatively and gives equivalences for [1c5c866f].
+  See §10 for coverage. The remaining definite-disk, nonzero-speed cases require
+  an initial constant rational transform interval of denominator 1, 2 or 3.
 - X152 on S6 §7.3, closed lines with small denominators, q=1,2 first.
   Cores 0–3, 3 GB, 5 h, Astra Persistent. See R22 LANES for launches. Keep each block
   reserved through the automatic independent Astra xhigh review.
 - X153 and referee finished 02:34 and 02:52 on 13 Dec. ACCEPTED real analytic (T_p)
   through level five. See review for [0b7ac780]. With X151's two-family theorem in
-  level5.md this would settle real (R6_p) on the particular branch. Await X151 review.
+  level5.md this settles real (R6_p) on the particular branch.
 - X154 and referee finished 03:35 and 03:50 on 13 Dec. ACCEPTED a circle suffices for
   local rotation in every Hessian rank. With Q5 this covers primitives vanishing through
   degree four. See X154 review for graph text. Remaining priorities are nonzero quartic
   with zero Hessian, rank one, and nonzero angular defect jets at low denominators.
-- X155 finished 03:51. CLAIM propagation across all regular A=0 tori, including flat
-  transitions, and a one-leaf criterion under angular QS throughout. Astra xhigh referee
-  started 03:51 on 4–7, 2 GB. Check the exact one-leaf hypotheses.
+- X155 and referee finished 03:51 and 04:07. ACCEPTED propagation across all regular
+  A=0 tori including flat transitions, and one rotational leaf with rotational strength
+  suffices under angular QS throughout. X154 and X155 together reduce Q1 to proving
+  circularity in every rank. Referee's extra A=0 criterion is a separate CLAIM.
 - X156 running on S6 §7.6, nonzero quartic with zero Hessian. Cores 8–11, 2 GB,
   5 h Astra Persistent. Brief pilot proposes a second moment. Verify with the research result.
+- X157 brief writer on rank-one axes. Cores 12–15, 2 GB, 5 h Astra Persistent.
+- X158 brief writer on denominator three and degree-three activation in coordination
+  with X152. Cores 4–7, 2 GB, 5 h Astra Persistent.
 - M178's referee found false positives for the automatic closure flags. Check the two
   errors independently and read `swarm/M178/REVIEW.md` before using the tool. M179,
   X151 and X152 have the warning. X31's certified roots are unaffected.
@@ -146,4 +152,4 @@ on 8e95003, the R21 close. R21's files are frozen.
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X157 (Astra), M180 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X159 (Astra), M180 (Claude), S7 (strategy agents), Q6 (checking agents).

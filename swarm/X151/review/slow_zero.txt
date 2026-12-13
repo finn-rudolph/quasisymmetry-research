@@ -1,0 +1,6 @@
+upper triangle and all open edges used in D verified
+lower edge verified, determinant 4968
+
+real	0m3.067s
+user	0m2.883s
+sys	0m0.163s
