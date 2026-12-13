@@ -1,0 +1,4 @@
+sizes 1143 5379
+boundary identity passes
+R linear -2*J*x*c*n - 135/2*J*v*m*y*b11 + 27/4*c*y*n*b11 + 2*u*z + 45/2*u*m*y*I2^2 - 27/4*u*y - 45/2*u - 45/2*a - 3/4*K
+N linear -243/2*J*v*m*y*b11 + 243/20*c*y*n*b11 + 81/2*u*m*y*I2^2 - 243/20*u*y - 81/2*u - 81/2*a

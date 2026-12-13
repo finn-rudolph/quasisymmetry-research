@@ -1,0 +1,11 @@
+w slot -78208/189*X^5 - 858112/945*X^3*V^2 - 2312/945*X^3*Y*d - 6592/315*X^3*Y - 51584/315*X^2*V*B + 1408/135*X*V^4 - 4336/189*X*V^2*Y*d - 9904/315*X*V^2*Y - 11/45*X*Y^2*d^2 + 2/45*X*Y^2*d - 32/3*X*B^2 + 8/3*X*U - 704/45*V^3*B - 196/45*V*Y*B*d - 16/3*V*Y*B
+base {'Y': 0, 'X': 1} rows 21 unknowns ['V', 'B', 'J', 'U']
+basis U,J,6*V+B,B^2+36
+base {'Y': 0, 'X': 0, 'V': 1} rows 20 unknowns ['B', 'J', 'U']
+basis 1
+base {'Y': 0, 'X': 0, 'V': 0} rows 6 unknowns ['B', 'J']
+basis J^2,B*J,B^2
+base {'Y': 1, 'X': 0, 'V': 0} rows 14 unknowns ['B', 'J', 'd']
+basis J^2,B*J,144*B^2+d^2,J*d^2
+base {'X': 1, 'J': 0} rows 13 unknowns ['V', 'Y', 'B', 'U', 'd', 'h']
+basis 1

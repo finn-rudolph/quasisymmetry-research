@@ -1,0 +1,15 @@
+cols (14, 22) rank 5 piv [('a', '1'), ('b', '1'), ('s', '1'), ('u', '1'), ('u', 'm*I2^2')]
+M pivot (0, 1, 2, 3, 4)
+den -36/5*J*m*b11 - 12/5*m*I2^2 + 1
+c response a 35
+c response b 35
+c response s 36
+c response u 144*J*ni^2*j2 + 384*J*ni*b20^2 - 768*J*ni*b20*b02 + 288*J*ni*b20 - 48*J*ni*b11^2 + 384*J*ni*b02^2 - 144*J*ni*b02 + 192*J*ni*c12 - 759/2*J*ni + 36*J*I2 - 144/5*n*b11
+c response K -17*J*ni^2*j2 - 136/3*J*ni*b20^2 + 272/3*J*ni*b20*b02 - 34*J*ni*b20 + 17/3*J*ni*b11^2 - 136/3*J*ni*b02^2 + 17*J*ni*b02 - 68/3*J*ni*c12 + 4301/96*J*ni - 17/4*J*I2 + 17/5*n*b11
+vc rank 5
+ranks 2 2 3 2 3
+ranks 5 2 6 5 6
+Cu=0 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+Cu,Cu*h and entries rank 2
+ratios Matrix([[-261215/193536, 839/420], [-755809/129024, 485/56], [82751897/7741440, -10649/672]]) Matrix([[839/105], [485/14], [-10649/168]])
+P = 4 * Cu*H coefficient. Independent first column verified.

@@ -97,7 +97,7 @@ class Recurrence(Fast):
             self.by.append(defects)
             for k,h in zip(self.vars,result):self.xs[k][i]=h
             for k in self.vars:
-                assert (self.coeff(k,i)-self.rate*i*self.xs[k][i]) in defects+[self.zero]
+                assert (self.coeff(k,i)-qq(self.rate*i)*self.xs[k][i]) in defects+[self.zero]
         return self
 
 def main():
