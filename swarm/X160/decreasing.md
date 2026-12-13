@@ -159,6 +159,8 @@ runner for polynomial multipliers expressing a positive power of
 the target as a combination of the equations. It then multiplies
 this identity out in FLINT over the rationals. The
 [transcript](classify.txt) records the powers and multiplier
-sizes. The code letters H,A,F,T in this calculation are the
+sizes. A separate pass in [ends.py](ends.py) replays the residuals
+by polynomial products using the original Laurent powers of the jets.
+The code letters H,A,F,T in this calculation are the
 normalized $h,A_*,F/R,L$ and l1,y1,l2,y2 are $D_0,y,v,w_2$.
 No division by an unknown parameter is used in these ideal tests.

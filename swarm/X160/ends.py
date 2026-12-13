@@ -1,5 +1,5 @@
 """Series at the small-R end of a simultaneous scale."""
-from scale import *
+from faces import group, labels
 
 def series(c,projections,mu=1,nu=0,alpha=1,through=7,mode='HAF',kappa=1):
     # P=z^-mu p, Q=z^(mu+nu) q. R=z^alpha.

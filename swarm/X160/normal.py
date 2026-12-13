@@ -4,8 +4,10 @@ Freeze a scalar c of order t^m, normalized derivative c*D/(jn).
 A,F include -(S+e) and K, l=1/[K(S+e)], H=c^2 K/n^2.
 The direct cubic amplitude L is named T in this script.
 """
-from lift import *
 from functools import lru_cache
+from flint import fmpq, fmpq_mat
+from faces import Chart, get_rows, group
+from lift import family, layers
 
 def model(labels='QCMN',jet=7,source=None):
     c=Chart(extra='l')
@@ -15,7 +17,7 @@ def model(labels='QCMN',jet=7,source=None):
         assert v==dict(Q=2,C=3,M=3,N=5)[tag]
         z=a.sub(row,a3=a.z,b3=a.z,c3=a.z,d3=a.z)
         assert row-z==((3*a.g['c3']-a.g['a3'])/5 if tag=='N' else a.z)
-    raw=layers(c,c.faces(a,f,loss=99))
+    raw=layers(c,c.faces(a,f))
     P,Q,A,F,L,S,e,t,H,l=c.get('P0 Q0 A F T S e c H l')
     out={}
     # Truncate by total degree in c,l, leaving full H,F for now.

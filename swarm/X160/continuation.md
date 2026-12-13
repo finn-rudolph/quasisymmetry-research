@@ -9,8 +9,8 @@ $\overline{L(R)}$. Write the leading terms of the tuple as
 $$
                   t^{-m_i} V_i(R),\qquad V_i\ne0 .
 $$
-Thicken $F$ by algebraic elements if necessary before applying the
-lemma. There are finitely many rational walls in $0<\beta<\infty$
+One may first enlarge $F$ by a finite extension.
+There are finitely many rational walls in $0<\beta<\infty$
 with the following properties.
 
 * On each open interval one can use a finite list of leading tuples

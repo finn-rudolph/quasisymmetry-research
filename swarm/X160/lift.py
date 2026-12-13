@@ -1,6 +1,5 @@
 """Normal ranks for the comparable signed components with K smaller than p^2."""
-from scale import *
-from flint import fmpq_mat
+from faces import group
 
 def layers(c,faces):
     # F=K d0, A=K a0, T=c3 at this scale before -(S+e) in A,F.
@@ -24,20 +23,6 @@ def layers(c,faces):
                 f[key][label]+=p
     return f
 
-def normalize(c,f):
-    """Leading rows, c derivative and 1/K derivative at H=0."""
-    S,e,A,F=c.get('S e A F')
-    g=leading(c,f,False)
-    layers0=layers(c,f)
-    rows={}
-    for label in layers0[0,0]:
-        p=sum((q.get(label,c.z) for q in g.values()),c.z)
-        assert c.sub(p,A=-(S+e)*A,F=-(S+e)*F)==layers0[0,0][label]
-        def first(key):
-            return c.sub(layers0[key].get(label,c.z),H=c.z,F=c.z,T=c.z)
-        rows[label]=[p,first((0,1)),first((1,0))]
-    return rows
-
 def family(c):
     """Leading family, in P and T=P-Q, with U=B/R and H=R/n^2."""
     P,Y,U,H,C,A=c.get('y0 y1 y2 H C A')
@@ -57,7 +42,7 @@ def family(c):
 def checkfamily(c,rows):
     env,v=family(c)
     U,A=c.get('y2 A')
-    for label,(p,_,_) in rows.items():
+    for label,p in rows.items():
         f=c.sub(p,**env)
         assert not c.diff(c.diff(f,'A'),'A')
         rem=c.sub(f,A=c.z)*U+c.diff(f,'A')*v

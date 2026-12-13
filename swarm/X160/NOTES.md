@@ -1,4 +1,4 @@
-STATUS 06:10 | now: final proof review | since last: Cartesian input equations, reduction identities, direct physical prolongations and series products checked (audit.md) | next: result with unbounded-tilt suggestion, final reproduction
+STATUS 06:16 | now: complete CLAIM dimension three excluded, result.md | since last: all six exact verifiers reproduced saved transcripts, independent route audited | next: external review, separate unbounded-tilt lane
 
 Started 04:58 EST, finish by 09:58 EST. No inbox at startup. No runs yet.
 Use X152 U and the six rows through level five as in brief/pilot.md.
@@ -78,3 +78,17 @@ truncating. Direct products using the solved variations in normal.py
 and full Laurent products in ends.py passed. Corrected matching
 notation to work over a common clock root when delta is fractional.
 No unfinished runs or requests. Next finalize proof and reproduce.
+
+06:16. Final files result.md and proof.md. The route sketch was
+removed after being superseded by proof.md. Audit details and the
+separate Cartesian identities are in audit.md. Reproduction from root
+
+    SW_THREADS=1 swarm/sw run X160 -u swarm/X160/verify.py --compare
+
+All six programs completed and matched their committed transcripts
+(verify.txt). Checked all links and math delimiters in the proof
+documents. Evidence level for the exclusion remains CLAIM, internally
+checked. The unbounded-tilt suggestion in result.md uses D log(kx)
+and an exact differential on the curvature curve. No separate-lane
+case assumed solved. Inbox unchanged from the 05:59 ORCH note.
+No outstanding runs or pending cluster requests.

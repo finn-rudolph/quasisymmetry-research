@@ -1,5 +1,6 @@
 """Fast pole test on the forced disk even with generic limiting tilt."""
-from faces import raw,reduced,lower,group,weights,sys,Chart
+import sys
+from faces import raw,reduced,lower,group,weights,Chart
 
 def run():
     r,rr=raw()

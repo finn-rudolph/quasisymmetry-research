@@ -213,9 +213,8 @@ the stated equation after division by $4P/3$.
 Write $g_1=[\varepsilon]G_\varepsilon$. In
 $\varepsilon\mathscr D G_\varepsilon
    =J_\varepsilon-e\varepsilon G_\varepsilon$
-all lower positive corrections of order $<\varepsilon$ in the
-exponent (i.e. with powers strictly between $0$ and $1$) are
-$E$-constants by induction. In fact the only part of the operator
+all coefficients at powers of $\varepsilon$ strictly between
+$0$ and $1$ are $E$-constants by induction. The only part of the operator
 outside the $R$ derivative is $O(\varepsilon)$ on coefficients and
 logarithmic powers. Therefore
 $$
@@ -343,7 +342,10 @@ powers of $1/K,c$ and generates the exact family jets.
 [normal.py](normal.py) builds the full differentiated equations
 through degree two and solves the linear and quadratic variations
 at (6) with rational matrices, also including the square-root
-variation of $P$. [tangent.py](tangent.py) independently implements
+variation of $P$. Substituting the solved variations by direct
+products modulo the cube of an auxiliary parameter checks the
+second-order residuals of all nineteen equations.
+[tangent.py](tangent.py) separately implements
 the Jacobian elimination algebraically for the first variation in
 $c,\ell,F,L$ at $H=0$. It uses the differentiated $\mathcal Q$ and
 $\mathcal C$ to eliminate the higher jets, leaving three pivots

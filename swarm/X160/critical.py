@@ -1,11 +1,12 @@
 """Exact checks for critical.md. Rebuild the forced rows from the disk."""
-from faces import Chart, get_rows, group, sys
+import sys
+from faces import Chart, get_rows, group
 
 
 def verify():
     a,rows=get_rows('QCM')
     c=Chart()
-    faces=c.faces(a,rows)
+    faces=c.faces(a,rows,loss=2)
     data=c.linear(faces)
     S,e,A,H,C,M,R,b,z,K=c.get('S e A H C M R b z k')
     Z=A*(S+e)

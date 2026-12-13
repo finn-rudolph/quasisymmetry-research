@@ -110,7 +110,7 @@ def run():
     a=Sign()
     G={tag:a.change(s,x) for tag,x in F.items()}
     c,fs,jet=model(source=(a,G))
-    table=leading(c,c.faces(a,G,loss=99),False)
+    table=leading(c,c.faces(a,G))
     direct=Direct(c,s)
     for tag,d,mx in zip('QCMN',[2,3,4,5],[5,4,4,2]):
         f=F[tag]

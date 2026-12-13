@@ -1,5 +1,9 @@
 """Algebraic identities in the leading equations at simultaneous large scales."""
-from normal import *
+import sys
+from normal import scalar
+from lift import checkfamily
+from faces import Chart, get_rows, labels, group
+from scale import leading, unmixed
 from ends import series
 
 def homogeneous(c,g):
@@ -147,7 +151,7 @@ def moment(c,g):
         rows=reduced(c,g,kap)
         integrals(c,rows,kap)
         if kap:
-            checkfamily(c,{label:(row,None,None) for label,row in rows.items()})
+            checkfamily(c,rows)
             plateau(c,rows)
             conic(c,rows)
         else:
@@ -165,7 +169,7 @@ def demo():
     a,rows=get_rows()
     unmixed(a,rows)
     c=Chart()
-    g=leading(c,c.faces(a,rows,loss=99),False)
+    g=leading(c,c.faces(a,rows))
     homogeneous(c,g)
     moment(c,g)
     print('passed')

@@ -1,14 +1,13 @@
 """Project the forced signed rows at simultaneous large K and clock."""
-from faces import *
+from faces import group, weights, labels
 
-def leading(c,faces,show=True):
+def leading(c,faces):
     # normalize D^i p, D^i q by t^(-m(1+i)),t^(-g-m(i-1)).
     # H=R/n^2 when beta=g, else 0. ZA, ZF have one K factor.
     # Compute excess powers of K relative to k^2 jet normalization
     # and division by (B/t)^d. H = t^gamma/n², replaced here by H/K.
     out={}
-    a,e,S,b,F,T=c.get("A e S b F T")
-    K=c.K
+    a,e,S,F=c.get("A e S F")
     Z=-(S+e)
     for (l,r),table in sorted(faces.items()):
         for label,f in table.items():
@@ -34,16 +33,12 @@ def leading(c,faces,show=True):
                 v=c.red(tt*c.H**j)
                 i=j+(r==0)
                 k=max(0,r-1)+j
-                for name in (["J"] if label in "MNAB" else ["n","h","J"]):
+                for name in (["J"] if label in "MN" else ["n","h","J"]):
                     assert not c.diff(v,name),(l,r,label,j,v)
-                assert not (c.diff(v,'e')-c.diff(v,'S'))
-                v=c.sub(v,e=c.z,S=-c.one)
+                stripped=c.sub(v,e=c.z,S=-c.one)
+                assert c.sub(stripped,A=Z*a,F=Z*F)==v
                 out.setdefault((k,i),{}).setdefault(label,c.z)
-                out[k,i][label]+=v
-    if show:
-        for tag,v in sorted(out.items()):
-            print(tag)
-            for label,f in v.items():print(label,len(f),f if label in 'QC' or len(f)<16 else '')
+                out[k,i][label]+=stripped
     return out
 
 def unmixed(a,rows):

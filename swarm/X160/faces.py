@@ -6,22 +6,19 @@ Slots P_i, Q_i remove (jn)^(1+i) (B/(tK))^(i+1 or i-1)
 and for Q also t^(-gamma). Keep H=t^gamma/n^2 in slope zero.
 """
 import sys
-sys.path.insert(0,'swarm/X152')
+sys.path.insert(1,'swarm/X152')
 from fpoles import Sign
 from transfer import raw, reduced, lower, group, weights
 from meridian import Meridian
-from flint import fmpq
 
-labels=dict(zip("QCMNAB",(2,3,4,5,6,8)))
+labels=dict(zip("QCMN",(2,3,4,5)))
 
 
 def get_rows(use='QCMN'):
     r,raws=raw()
     F=reduced(r,raws)
-    for s,k in zip('NAB',['43','42','Q4']):
-        if s in use:
-            name='C'+k if k[0]=='4' else k
-            F[s]=lower(r,F,raws[name],'drop'+k)
+    if 'N' in use:
+        F['N']=lower(r,F,raws['C43'])
     a=Sign()
     return a,{s:a.change(r,F[s]) for s in use}
 
@@ -42,7 +39,7 @@ class Chart(Meridian):
                 self.d[v+str(i)]=self.g[v+str(i+1)]
         self.block=['y10','l10']
 
-    def faces(self,a,rows,loss=2,keep=('all',)):
+    def faces(self,a,rows,loss=None):
         J,e,S,A,C,H,n,L=self.get("J e S A C H n L")
         F,T,V=self.get('F T V')
         K=self.K
@@ -61,12 +58,13 @@ class Chart(Meridian):
         out={}
         for label,f in rows.items():
             d=labels[label]
-            factor=dict(Q=1,C=-J,M=K,N=1,A=n,B=n*n)[label]*(-J*self.h)**(d+2)*K**d
+            assert all(m<=0 or v in env or v in self.g for m,v in zip(f.degrees(),a.names))
+            factor=dict(Q=1,C=-J,M=K,N=1)[label]*(-J*self.h)**(d+2)*K**d
             for wt,u in group(a,f,w).items():
                 l=d-wt
                 for r,v in group(a,u,slope).items():
                     assert l>=0 and l>=2*r-2,(label,l,r)
-                    if l>loss or ('all' not in keep and (l,r) not in keep):continue
+                    if loss is not None and l>loss:continue
                     zz=self.red(factor*v.compose(*(env.get(i,self.g.get(i,self.z)) for i in a.names)))
                     if r==0: zz=self.red(zz*H*n*n)
                     out.setdefault((l,r),{})[label]=zz
@@ -121,15 +119,10 @@ class Chart(Meridian):
         return out
 
     def splitK(self,p):
-        K=self.K
         out={}
         for i,a in sorted(group(self,p,dict(k=1,L=-1)).items()):
             assert i%2==0
             out[i//2]=self.red(a*(self.L**i if i>=0 else self.k**(-i)))
         return out
-
-    def dump(self,p):
-        for i,v in self.splitK(p).items():
-            print(' K^',i,':',v)
 
 

@@ -9,6 +9,8 @@ Run from the repository root
 
 The [transcript](audit.txt) covers all the steps below. This audit
 does not reprove the input theorems of X152 or serve as a referee.
+The first two steps can also be run alone with
+[cartesian.py](cartesian.py), giving [this output](cartesian.txt).
 
 ## 1. Reconstruct the unreduced disk equations
 

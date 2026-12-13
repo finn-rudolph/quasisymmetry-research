@@ -18,10 +18,21 @@ The dimension bound and initial pole classification used here are
 [T](../X152/vertical.md), [U](../X152/signed.md).
 In the new argument after U we need only the tilt equation and
 four reduced rows from $Q_2,C_{32},Q_3,C_{43}$.
+They hold as Taylor series identities, so their arclength
+derivatives are available at any order.
 Thus the later harmonic pairs are unrestricted. All earlier
 harmonics are retained where they enter. No reflection symmetry,
 zero axial pressure derivative or flux condition on the
 parallel-current coefficient is used.
+
+The idea is to approach the clock pole while also letting curvature
+grow. A change of relative growth rate gives algebraic functions of
+a rescaled curvature. When the speed exponent is decreasing, the
+first two equations have only a few free series coefficients and
+the last two restrict these to three explicit families. Two limits
+where a leading component cancels need a second-order calculation.
+All other surviving paths reach a pole over generic clock and
+tilt, where the equations would force the tilt to be constant.
 
 ## 1. Set up a path of places
 
@@ -224,6 +235,10 @@ This proves the theorem conditional on those inputs.
   [certificate.py](certificate.py). In particular the derivatives
   used there are derivatives of the necessary rows themselves.
 * [Fast pole](fast.md) uses [fast.py](fast.py) with unsigned jets.
+* [Internal audit](audit.md) uses [audit.py](audit.py) to
+  reconstruct the Cartesian disk, check the reduced rows by
+  differential elimination and verify the physical derivatives
+  before the normalized truncation.
 
 Each page links to its transcripts. The supplementary
 [critical calculation](critical.md) uses [critical.py](critical.py).

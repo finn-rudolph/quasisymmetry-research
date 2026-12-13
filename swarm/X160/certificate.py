@@ -1,5 +1,7 @@
 """Exact rational checks for exceptional.md, including both beta=m ties."""
-from tangent import *
+import sys
+from normal import model, scalar, solve, trim
+from tangent import tangent
 
 def linear(c,fs,jet):
     p,t,d,S,e=c.get('y0 y1 V S e')

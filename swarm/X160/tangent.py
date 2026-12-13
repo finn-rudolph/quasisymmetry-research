@@ -1,11 +1,10 @@
 """Projection of the first forcing at general T and D, C=-1."""
-from normal import *
+from lift import family
 
-def tangent(c,fs,jet,dd=None):
+def tangent(c,fs,jet):
     v,w,amp,d=c.get('B M R V') # low pivots
     p,t,u=c.get('y0 y1 y2')
     env,vA=family(c)
-    if dd is not None:d=c.one*dd
     U=t-d
     c.rules.append(p*p-t*t+1)
     base={k:c.sub(f,H=c.z,y2=U) for k,f in env.items()}
@@ -17,12 +16,12 @@ def tangent(c,fs,jet,dd=None):
     def at(f):
         assert not c.sub(c.diff(c.diff(f,"A"),"A"),**base)
         return c.red(c.sub(f,**base)*U+c.sub(c.diff(f,"A"),**base)*G)
-    def row(tag,skip=()):
+    def row(tag):
         f=fs[tag]
         pq=tag[0] in 'QC'
         s=c.z
         for k,x in de.items():
-            if k in skip or not x: continue
+            if not x: continue
             g=c.diff(f,k)
             if pq:
                 assert not c.sub(c.diff(g,'A'),**base)

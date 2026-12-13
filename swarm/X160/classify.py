@@ -1,5 +1,8 @@
 """Classify all seeds at R=0 with comparable or signed components."""
-from ends import *
+import sys
+from ends import series
+from faces import get_rows, Chart
+from scale import leading
 from qslib import singular as sg
 from flint import fmpq_mpoly
 
@@ -55,7 +58,7 @@ def verify(c,g):
 def run():
     a,rows=get_rows()
     c=Chart()
-    g=leading(c,c.faces(a,rows,loss=99),False)
+    g=leading(c,c.faces(a,rows))
     verify(c,g)
     print('passed')
 
