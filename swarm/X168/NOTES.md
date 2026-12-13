@@ -1,4 +1,4 @@
-STATUS 17:17 | now: writing a single cubic amplitude for C6 | since last: endpoint/orbits gives weighted fifth traces and M3<=C a^2 M4 | next: verify crossing and make validation scripts
+STATUS 17:22 | now: C6 written, audit and exact checks | since last: cubic angular separation and corrected trace proof in endpoint/theorem.md | next: symbolic cylindrical expansion and endpoint derivative review
 
 Deadline 21:07 workstation time on Dec 13. No jobs submitted. Use only swarm/X168/ and swarm/sw run X168, with SW_MEM_GB=2 for calculations. See BRIEF.md and BRIEF_NOTES.md for the precise hypotheses, target and preliminary tests. R23 seeks a conceptual simplification. I will grade any new mathematical argument CLAIM pending independent review, and distinguish exact checks from proofs.
 
@@ -75,3 +75,7 @@ endpoint/kernel.md gives the O5 estimates M2<=CsM3, M3<=CsM4 in one pressure cal
 ## 17:17 improvement
 
 The corrected E5 in endpoint/orbits.md applies to E4 via the first quadratic relation and lambda V4=B U4+O(k^2 E4)+Y3. This yields Q4<=C M3, hence the stronger M3~a^2 M4 and E3,W3,M2=O(s M3), even for tiny a. Use a single cubic amplitude for both cases. In the 17:14 plan K psi=(Omega(K)/lambda^2)psi+delta; write H(K)=A^-1(Omega(K)-4lambda P b-lambda^2 theta(K)), hence error delta is o(1)(sup|Omega(K)/lambda^2|+1+d/a) M3 even near cancellation where s/a might blow up. Angular Gram as in (L5) and transverse crossing suffice using ||dR||<=C s a M4; (E8) and E4=O(min(s M4,M3/s)) on the relevant subsequences give these bounds. No need for the separate real projection of e lambda at five. Write this version as the main proof.
+
+## 17:22
+
+New primary CLAIM endpoint/theorem.md, endpoint/kernel.md, endpoint/orbits.md, endpoint/gradient.md. r=6 local at rank zero (includes circle with moment count in nine §5), hence r=64 all ranks near core, 520 global by X165. Core idea M3~a^2 M4, real components controlled by Cartesian corrected E5 and E4, angular Gram and exterior crossing of a single cubic amplitude followed by short.md corrected trace. No (39) or frequency cutoff. Audit planned with special attention to (P5)-(P9) low-mode pressure, highest M5 when K^5 not bounded, and (G4)-(G5) opposite coefficients. Earlier higher-count files are independent fallbacks for the count. No runs currently.
