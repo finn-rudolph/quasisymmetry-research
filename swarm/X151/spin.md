@@ -53,6 +53,13 @@ derivative of a leading monomial $a k^j$ with variation
 $b k^{j-R}$ gives amplitudes $Jnrja$ and
 $Jn(r(j-R)b+j a V_R)$.
 
+For the minor calculation write $I=W/n$. At $X_R=0$ the rows
+$Q,C,M,N$ have overall scales $n^2,n^2t_0,n^2,n^3$ respectively.
+The minors with $Q$ lose all dependence on $W$ and the other
+profiles after these scales are removed. This justifies setting
+the scale factors to one while retaining $g$ symbolically after
+reducing $t_0^2=g$. See [the chart check](series_check.txt).
+
 * For $(r,g)=(-2/3,-1),(-7/16,1/32)$ respectively, the first
   two minors have gcd $2R-9,7R-48$ up to nonzero scalars. Thus
   integer lifts through order 2, respectively 3, suffice.

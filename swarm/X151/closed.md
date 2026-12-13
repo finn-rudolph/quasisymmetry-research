@@ -18,6 +18,15 @@ requires the hypotheses that give these equations.
 [Proposition R](quartic.md) extends the conclusion to arbitrary
 homogeneous contributions to the fourth-degree coefficient of
 $\beta$, assuming its first three degrees are particular.
+[Proposition S](circles.md) constructs actual axisymmetric
+controls realizing all the remaining leading data.
+See the [proof and replay guide](verification.md) for the order
+of the arguments and [applications](applications.md) for the
+covered cases of Question 1.
+For **periodic rigidity only**, the [turning-point
+argument](periodic.md#a-shorter-finish-if-only-periodic-rigidity-is-needed)
+replaces the last two local exclusions of Theorem L by a single
+obstruction for cubics with a repeated root.
 
 ## Proof
 

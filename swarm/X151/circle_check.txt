@@ -1,0 +1,3 @@
+divergence, first integral, cross product, curl and force residuals vanish
+core Hessian, strength gradient and axial current n*(C**4 + sigma**2 + 1)/C**2
+CIRCULAR_CONTROL_CHECK_PASS

@@ -128,3 +128,9 @@ univariate Bézout relation is checked by multiplication in
 $\mathbb Q[u]$ with multiplier degrees $84,71$. There is no
 dependence on stored rows, a Gröbner basis, or an assumed symmetry
 of the profile constants.
+
+For a comparison with the M23/X31 recurrence at both frequencies
+before any pivots, see [ellipse_audit.py](ellipse_audit.py)
+and [its transcript](ellipse_audit.txt). This comparison also
+checks the final equations with the additional modes in
+[Proposition R](quartic.md).

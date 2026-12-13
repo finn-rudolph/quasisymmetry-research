@@ -1,0 +1,8 @@
+shape and terminal identity 2 terms 13
+shape and terminal identity 3 terms 30
+isotropic mean 3 -dc + ds
+shape and terminal identity 4 terms 29
+shape and terminal identity 5 terms 51
+isotropic mean 5 -dc + ds
+harmonic and angular mean check to degree 14
+CONSTANT_LIFT_CHECK_PASS

@@ -1,0 +1,29 @@
+M23 match 1 Q2 11
+M23 match 1 C32 60
+M23 match 1 Q3 87
+M23 match 1 C42 431
+M23 match 1 C43 216
+M23 match 1 Q4 651
+M23 match 1 C52 2439
+M23 match 1 C53 1487
+M23 match 1 C54 1429
+M23 match 1 Q5 3220
+direct E1,E2 and E5 with all quartic modes 1 C52 2445
+direct E1,E2 and E5 with all quartic modes 1 C53 1496
+direct E1,E2 and E5 with all quartic modes 1 C54 1438
+direct E1,E2 and E5 with all quartic modes 1 Q5 3229
+M23 match 2 Q2 22
+M23 match 2 C32 103
+M23 match 2 Q3 179
+M23 match 2 C42 659
+M23 match 2 C43 355
+M23 match 2 Q4 950
+M23 match 2 C52 3125
+M23 match 2 C53 2045
+M23 match 2 C54 2018
+M23 match 2 Q5 4028
+direct E1,E2 and E5 with all quartic modes 2 C52 3140
+direct E1,E2 and E5 with all quartic modes 2 C53 2066
+direct E1,E2 and E5 with all quartic modes 2 C54 2039
+direct E1,E2 and E5 with all quartic modes 2 Q5 4057
+M23_X31_AND_DIRECT_QUARTIC_TERMINAL_MATCH

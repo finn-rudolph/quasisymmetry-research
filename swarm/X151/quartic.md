@@ -115,8 +115,8 @@ By [X85](../X85/constant_curvature.md) constant curvature gives
 constant torsion and tilt at level five. Then all particular
 coefficients and all reconstructed lower shapes in the Frenet
 frame are constant. In particular the **unforced** $C_{54}$ is
-constant. Its change is the value of $\partial_\theta\Delta
-\beta_4/6$ at $(u,v)=(0,1)$. Each nonzero phase pair contributes
+constant. Its change is the value of $\partial_\theta\Delta\beta_4/6$
+at $(u,v)=(0,1)$. Each nonzero phase pair contributes
 a sinusoid of nonzero amplitude and distinct frequency $|mn|$.
 No such sum is constant on an interval. This proves the last
 assertion on degree four.
@@ -129,7 +129,9 @@ required to vanish by H6. H3–H6 recursively give constant
 particular shapes at every lower order in the Frenet frame. The
 same frequency argument excludes the first difference. Hence in
 an all-orders hierarchy under Proposition R the entire $\beta$
-series is particular in the chosen gauge.
+series is particular in the chosen gauge. This uses the
+constant-data argument of [S6](../../rounds/R22/strategy/strategy.tex#L839),
+[reviewed by Q5](../../rounds/R22/strategy/REVIEW.md#L93).
 
 ## Periodic implication and scope
 
@@ -160,4 +162,10 @@ recurrence. It checks the unchanged lower rows, compares all 300
 coefficients at zero amplitudes to the unforced rows, computes the
 four changes, and reruns both exclusions. The elimination alone can
 be replayed with [quartic_half.py](quartic_half.py).
+
+[ellipse_audit.py](ellipse_audit.py) also reconstructs the
+particular shapes with the M23/X31 recurrence. It checks the
+four forced equations by E1 and E2, solving for a free binormal
+coefficient, and checks E5 on the new modes.
+[Transcript](ellipse_audit.txt).
 

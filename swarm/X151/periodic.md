@@ -65,3 +65,70 @@ already excludes all closing multiples at the one level-five profile
 point up to reflection. Spatial closure of the first family subject to
 **only** the level-five profile restrictions is not decided here.
 [Proposition Q](ellipses.md) suffices at level six.
+
+## A shorter finish if only periodic rigidity is needed
+
+**Periodic alternative (CLAIM).** To settle the original question
+one may skip the fast continuation and the last resultant test
+in [Theorem L](algebraic_rigidity.md). This argument uses X87's
+accepted exclusion of bounded poles and the algebraic reductions
+through [Theorem K](mixed.md). It does not use Theorem P or the
+existence of a polynomial curvature–torsion relation valid throughout
+a period.
+
+Here is a useful elementary criterion. Let $K$ be any smooth
+nonconstant real periodic function. On some component of
+$\{DK\ne0\}$ the function
+$$
+             F(u)=(DK)^2\big|_{K=u}
+$$
+**cannot** locally agree on a dense open set with cubic polynomials
+each having a repeated root. In fact this is true on every such
+component. To see this, take the component on the arclength line.
+Periodicity supplies a critical point and its translates, so the
+component is a finite interval. The two endpoint values of $K$
+are distinct by strict monotonicity. In between, $K$ is a smooth
+coordinate and $F$ is smooth. If the asserted local agreements
+held, $d^4 F/du^4$ would vanish on a dense set and therefore
+everywhere. Thus $F$ would be one polynomial, equal to any one
+of the local cubics. Its values at both endpoints are zero by
+continuity. Each zero must be simple. Indeed a root of order
+at least two makes the integral of $du/\sqrt{F(u)}$ diverge,
+whereas the absolute value of this integral across the component
+is the finite arclength. A cubic with a repeated root has at
+most one simple root, a contradiction.
+
+Now take $K=k^2$ on a putative moving period of the ten rows.
+In every open subinterval where $DK\ne0$ there is a smaller
+analytic algebraic subarc. This follows by the polar field and
+[X153](../X153/REVIEW.md) as in [closed.md](closed.md), since
+an open arc with $G=0$ has already been excluded by
+[X87](../X87/REVIEW.md#L219). The same accepted bounded-pole
+result and Theorems J and K leave only fast poles or only
+linear tilt with bounded spin on its compact normalization.
+In both cases $T=t+bn/K$. We need only the following formulas
+on that subarc.
+
+* For fast poles $b=0$ would give $G/K=-1/4$ by compactness
+  as in L. For $b\ne0$, [Theorem I](affine.md#only-fast-poles)
+  gives $b=1,\ DL=-K/4$ with $L=Dk/k$. Thus
+  $c=L^2+K/4$ is constant and
+  $$
+                   F(u)=u^2(4c-u).
+  $$
+* For linear tilt the $b=2$ case is excluded by the
+  [small separate test in I](affine.md#only-poles-with-linear-tilt).
+  For every other $b$, including zero, use only (L1) in
+  [L](algebraic_rigidity.md#linear-tilt-forces-a-rational-curve)
+  through the deduction $Dz=z^2+a$. In particular
+  $K=(z^2+c)/y$ with $y\ne0$. Hence
+  $$
+                   F(u)=4(yu-c)(yu-c+a)^2/y^2 .
+  $$
+
+Both cubics have repeated roots. Such subarcs form a dense open
+set in each monotone component, and the criterion rules this out.
+It does not require that any of $b,t,c,a,y$ match across different
+subarcs, or that $G$ remain positive at a turning point.
+The [Frenet argument](closed.md) completes the spatial conclusion.
+

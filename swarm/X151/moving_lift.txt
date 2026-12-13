@@ -1,0 +1,9 @@
+variable curvature, tilt and all upper inputs 2 terms 15
+variable curvature, tilt and all upper inputs 3 terms 31
+variable curvature, tilt and all upper inputs 4 terms 32
+variable curvature, tilt and all upper inputs 5 terms 52
+homogeneous Sylvester 4x4 A**2*c**2 - 4*A*B*b*c - 2*A*C*a*c + 4*A*C*b**2 + 4*B**2*a*c - 4*B*C*a*b + C**2*a**2
+quintic 6x6 (a + 3*c)*(A**2*c**2 - 4*A*B*b*c - 2*A*C*a*c + 4*A*C*b**2 + 4*B**2*a*c - 4*B*C*a*b + C**2*a**2)/3
+m 2*l + 1 difference of successive ratios 4*l/((2*l - 5)*(2*l - 3))
+m 2*l + 2 difference of successive ratios 4*(l + 1)/((2*l - 3)*(2*l - 1))
+MOVING_LIFT_CHECK_PASS

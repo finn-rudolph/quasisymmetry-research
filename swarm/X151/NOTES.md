@@ -1,4 +1,4 @@
-STATUS 03:10 | now: smooth theorem plus arbitrary quartic beta | since last: independent endpoint derivation, 29 replays, quartic certificate | next: audit proof dependencies and finish result
+STATUS 03:46 | now: complete, closed pressure axes are circles (CLAIM) | since last: periodic shortcut, analytic controls, all-order ranks, 38 exact replays | next: independent review via result.md
 # X151 research log
 
 Start 2026-12-12 22:52 EST. Use the earlier brief deadline, 03:51 EST on the 13th.
@@ -509,3 +509,90 @@ and [Theorem P](level5.md) remain CLAIM pending independent review.
 
 No open runs or cluster requests. Next replay all 31 and audit
 dependencies for a concise referee guide and final result.
+
+## Checks added after 03:10
+
+The [review guide](verification.md) separates the shortest reference
+route using the accepted bounded-pole theorem and the stronger
+level-five route, and explains how to verify the Laurent lifts.
+[series_check.py](series_check.py) compares the three coefficient
+engines to direct Laurent substitutions and ordinary polynomial
+differentiation with free jets. The first scaling assertion for the
+spin pencil treated I2 as fixed when removing powers of n. The N
+row contains n I2. Rewriting I2=W/n gives the four scales, and
+all three minors with Q lose W identically. This verifies why the
+original minor test setting scales to one with all profiles free is
+valid. The proof now spells out that normalization.
+
+The [additional direct comparison](ellipse_audit.txt) builds the
+M23/X31 shapes at both frequencies, checks all ten particular
+equations, computes E5 with transported quartic modes and recomputes
+the terminal equations via E1 for Z6 and E2 with a free binormal
+coefficient. The forced rows match identically. The force in this
+test is inserted after the four lower rows used by X153.
+
+The [application](applications.md) uses Q5 verdicts 1b, 2a, 4a–b,
+5b–c, 13a. It makes the formal rotation implication explicit for
+X154 and allows denominator four, including the resonant fourth
+degree. No result of X154 or X155 is assumed.
+
+Two new structural results, both CLAIM pending review.
+
+* [Analytic circular controls](circles.md). With higher profiles
+  free, every k, sigma, nu, pp allowed by the leading Riccati identity
+  is realized. I used a quadratic in Z so the Grad-Shafranov equation
+  reduces to three scalar linear equations in (R²-C²)/2. A quadratic
+  pressure in the poloidal flux works even with pp=0. The signed
+  flux normalization is checked by the disk density and the on-axis
+  current. [Symbolic checks](circle_check.txt).
+* [Response to the new constants](response.md). The linearized
+  determinant makes the shape difference an area-preserving
+  variation after applying the inverse first-order matrix. Its
+  Hamiltonian is a homogeneous polynomial f. The angular curl in
+  the terminal row kills the terms with the moving frame and leaves
+  the transverse elliptic Laplacian acting on (D + nu Ttheta) f.
+  At every order m>=4 the m+2 effective new constants have full
+  arc rank for real moving k, with at most two derivatives of C
+  needed at k' nonzero. For m=5 on Theorem P the three first
+  derivatives of C suffice. There are separate all-order constant
+  data and isotropic assertions. [Moving test](moving_lift.txt)
+  and [constant test](lift_check.txt) use the original recurrence.
+
+## 03:46 — Completed lane
+
+Read the inbox again. No changes to the scope. The answer in
+[result.md](result.md) is yes for the ten rows, all real common
+profiles and any closing length, including smooth immersed axes.
+Use [closed.md](closed.md) with [the review guide](verification.md).
+The X153 algebraicity theorem enters only on a regular analytic
+subarc. X85 gives constant torsion and tilt. New conclusions here
+are CLAIM pending independent review.
+
+* For a shorter review of the actual periodic question I added
+  [the turning-point argument](periodic.md#a-shorter-finish-if-only-periodic-rigidity-is-needed).
+  On a monotone segment write the squared derivative of K as a
+  function of K. The remaining local possibilities after I–K and
+  the beginning of L are cubic polynomials with a repeated root.
+  The fourth derivative in K vanishes by density, so they glue
+  without any choice of common constants across turns. A finite
+  monotone segment of a periodic function needs two distinct
+  simple roots. This avoids the last continuation and tilt
+  resultant calculations if only periodic rigidity is needed.
+* [circle_jets](circle_jets.txt) obtains all required profiles
+  directly from the analytic fields, including two nonzero tilts
+  and one pp=0 with pp2=9/8. All ten identities vanish exactly
+  in each of three cases. [rank6](rank6.txt) checks the maximal
+  minors completing the precise first-derivative rank test of T.
+* [First replay](replay.txt) and [second replay](controls_replay.txt)
+  cover all 38 exact drivers in fresh interpreters with scratch
+  reads disabled. Every transcript matched byte for byte. Verified
+  the names and SHA-256 digests against the current default list,
+  parsed the Python sources and checked the document links.
+  No saturation commands enter the final proofs.
+
+All runs finished, no cluster jobs or requests pending. The
+highest priority for independent review is the algebraic
+classification in [the guide](verification.md), particularly
+zero leading speed in D, the two fractional spin cases of J and
+the mixed poles in K. For separate research directions and
+resource estimates see [result.md](result.md#verification-and-next-steps).

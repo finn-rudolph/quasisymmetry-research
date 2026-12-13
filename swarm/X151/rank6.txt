@@ -1,0 +1,13 @@
+six-column pivot C^2 times homogeneous Sylvester
+commuting obstruction 2 -a/5 - c/5
+commuting obstruction 3 -2*b/5
+maximal minors divided by Sylvester
+omit 0 -2*a*b/5
+omit 1 -(a**2 + a*c - 4*b**2)/5
+omit 2 2*a*b/5
+omit 3 -c*(a + c)/5
+omit 4 2*A*b/5
+omit 5 (A*a + A*c - 4*B*b)/5
+omit 6 -2*(B*a + B*c - C*b)/5
+omit 7 C*(a + c)/5
+SIXTH_DEGREE_RANK_PASS
