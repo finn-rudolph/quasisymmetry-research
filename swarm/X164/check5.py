@@ -79,7 +79,7 @@ def particular(case):
     project(case, E['Q2', 0, 0], [(k, E[k]) for k in keys], target)
 
 
-def matched():
+def matched_data():
     """Use X152 with both phases. Require Q5's independent expansion to agree."""
     print('matched quadratic')
     conics.COMPARE = True
@@ -101,9 +101,17 @@ def matched():
         return sum(sp.Rational(str(v))*sp.prod(loc[z]**int(d)
                    for z, d in zip(R.names, m) if d) for m, v in f.to_dict().items())
 
-    rows = [('pp2', p4['pp2'])] + [(k, rem[k]) for k in [('Q4', -4, 0), ('C43', 2, 1)]]
-    data = [(k, sp.cancel(convert(v)*A**6*o**8)) for k, v in rows]
-    project(3, convert(p['pp']), data, A**52*(A**2-1)**2)
+    assert set(rem) == {("Q4", -4, 0), ("Q4", -2, 0), ("C43", 2, 1)}
+    assert not p["U"] and not sp.cancel(convert(p["V"])-o*(1-2*A*o**2*r**2)/4)
+    assert not sp.cancel(convert(p["pp"])-o**2*((A**2-1)*o**2*r**2+2*r-A/2))
+    return convert(p["pp"]), convert(p4["pp2"]), {k: convert(v) for k, v in rem.items()}
+
+
+def matched():
+    pp, pp2, rem = matched_data()
+    rows = [("pp2", pp2)] + [(k, rem[k]) for k in [('Q4', -4, 0), ('C43', 2, 1)]]
+    data = [(k, sp.cancel(v*A**6*o**8)) for k, v in rows]
+    project(3, pp, data, A**52*(A**2-1)**2)
 
 
 if __name__ == '__main__':
