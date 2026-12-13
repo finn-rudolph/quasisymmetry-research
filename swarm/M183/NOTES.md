@@ -1,4 +1,4 @@
-STATUS 16:49 | now: result.md complete with Theorems A, B, B', B'', B''', C, D, E, F; final re-reading | since last: re-checked the nine steps of B''', added a labelled sketch for non-polar isolated singularities (result.md s9.4), synced c05de9e | next: final sync by 17:40 at the latest; nothing is running
+STATUS 17:01 | now: checking Theorem R (rational data, result.md s3.3) once more, then final re-reading | since last: wrote Theorem R (two QS tori impossible for rational data, no profile hypothesis, by reduction to B'' and B'''); found that the X145 referee's unaccepted single-torus proposal (swarm/X145/review/rational.md) would imply it and said so in result.md | next: final sync by 17:40 at the latest; nothing is running
 
 # M183 notes
 
@@ -21,6 +21,9 @@ Everything is in result.md. All statements are CLAIM (own proofs, not refereed).
 - 16:01 checks/lemma_checks (PASS).  16:02-16:20 Theorem B' (below), checks/mixed_case_check (PASS), result.md s3.1.
   16:19, 16:24 syncs.  16:28-16:33 Theorem B'' (finite spectra), looked up facts c88d7cfc and fed719ab.  16:32 sync.
   16:34-16:46 Theorem B''' (profiles with a pole), checks/pole_check (PASS).
+- 16:49-17:00 Theorem R (rational data, result.md s3.3).  16:56 read swarm/X145/review/rational.md (referee's CLAIM
+  for one torus with rational h, g; fact fed719ab): it is stronger than R and would imply it; R is another route.
+  I had looked at fed719ab at 16:30 but had not opened that file.
 
 ## Results (all CLAIM; file result.md, section in brackets)
 1. [s1] Prop A: in a one-turn closed-line constant-pressure field, phi_B = 2 pi (tau + f)/T0, theta_B = iota phi_B + alpha,
@@ -61,6 +64,16 @@ Everything is in result.md. All statements are CLAIM (own proofs, not refereed).
    OPEN in this class: two T-type tori, M1 M2 != 0, transcendental profiles (entire non-polynomial, or non-polar
    singularities).  Remark: steps 5-8 single out a = A(chi+u) + A(chi-u), A a lemniscatic p-function (sphero-conical
    coordinates); only the turning points kill it.
+3e. [s3.3] Theorem R (rational data: zeta = Z(z), g = g~(z), z = exp(2 pi F / T0), Z and g~ rational; the rational
+   case of fact fed719ab).  Two nested QS tori of one filling force B = a grad(phi); no hypothesis on the profiles.
+   Proof: (al) for real u, a(u,.) is a rational function of t = exp(i c0 chi) of bounded degree; (be) for fixed u,
+   Re E, Im E, d_chi kappa are rational in t, so a profile continues along paths off a discrete set and its
+   singular points on the boundary of its maximal strip are isolated.  Case I, both profiles entire: a(u,.) is
+   entire and rational in t, so a trigonometric polynomial, Lemma B2, rest of B''.  Case II: steps 0-2 of B''' with
+   'singular point' for 'pole' (step 2: if the ratio took two values, h and then f would extend), steps 3-5
+   unchanged, then A(chi+k^+) = a/mu - A(chi+k^-) is meromorphic by (al), so every singular point is a pole, and
+   B''' applies.  By hand only.  NOT new as a statement if the X145 referee's proposal
+   (swarm/X145/review/rational.md, CLAIM, single torus, moving pole) is accepted; R does not use it.
 4. [s4] First-order reduction at the rapid-spin seed: QS torus at first order <=> |F_1| constant nonzero on a circle,
    F_1 = P + conj(N) harmonic, P'(0) = sigma/(2 nu) != 0; winding w <-> helicity (w, m(w-1))/gcd(w,m).
 5. [s5] Two-circle problem.  Theorem D (rational data): d != 0; sign w = sign d; same winding on both circles;
@@ -104,7 +117,8 @@ Everything is in result.md. All statements are CLAIM (own proofs, not refereed).
 - Serrin-type limit r -> 1 (|ell|^2 = w sum P_beta, |ell + w|^2 = w (d + sum P_alpha)): no contradiction found in general.
 
 ## Next (if continued)
-- FIRST: have Theorem B''' (result.md s3.2) refereed; it was written last.  Then write out the sketch in result.md
+- FIRST: have Theorems B''' and R (result.md s3.2, s3.3) refereed; they were written last.  R depends on B'' and
+  B'''.  Compare R with swarm/X145/review/rational.md (single torus, stronger, CLAIM).  Then write out the sketch in result.md
   s9.4 for profiles with non-polar isolated singularities (steps 1-5 with 'singular point' for 'pole'; then the
   general solution of the Liouville equation shows that a singularity of a(u,.) moving horizontally with u is a
   pole unless zeta has a curve of singular points).  Then entire transcendental profiles: need a growth argument.

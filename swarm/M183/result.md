@@ -5,12 +5,16 @@ rigidity theorem. What is here: one structural proposition that turns 2.b into a
 constant-pressure fields, rigidity theorems in two classes not covered by X142 (B, B′, B″, B‴ in the
 harmonic-morphism vacuum class: **a nonsymmetric field of that class has no two QS tori whose $\lvert B\rvert^2$ is a
 rational function of the symmetry angle**, e.g. $\lvert B\rvert$ with finitely many harmonics; what remains there
-are pairs of non-resonant tori with $M_1M_2\ne0$ and transcendental profiles; D at first order at the rapid-spin
-seed), and the exact points where each route stops. In the harmonic-morphism class this is close to outcome (2) of
-the brief, but with a hypothesis on the profiles, so I still file it under (3). Nothing below is independently checked; "checked" means by this lane. By the evidence rules every statement
+are pairs of non-resonant tori with $M_1M_2\ne0$ and transcendental profiles, in fields with non-rational data; D at first order at the rapid-spin
+seed), and the exact points where each route stops. Theorem R (§3.3) removes the hypothesis on the profiles when
+the field data are rational: **in the rational-data subclass of the harmonic-morphism class (the rational case of
+the open fact [fed719ab]), two nested QS tori of one filling force the azimuthal field.** For that subclass this is
+outcome (2) of the brief, as a CLAIM written in the last hour; note that the X145 referee has proposed a stronger
+single-torus statement for the same subclass (`swarm/X145/review/rational.md`, CLAIM, not accepted), which would
+imply Theorem R; R is a separate proof by another route. For 2.b as a whole the outcome is (3). Nothing below is independently checked; "checked" means by this lane. By the evidence rules every statement
 of mine is a **CLAIM** until a referee has read it, also where a complete proof is written out; the table says which
-ones have a complete written proof. For a referee the items most worth reading are Theorems B′, B″ (§3.1) and
-B‴ (§3.2), all written after 16:00 and B‴ after 16:40, and Theorem D (§5.1).
+ones have a complete written proof. For a referee the items most worth reading are Theorems B′, B″ (§3.1),
+B‴ (§3.2) and R (§3.3), all written after 16:00, B‴ and R after 16:35, and Theorem D (§5.1).
 
 | # | Statement | Class | Versions | Scope | Evidence | Where |
 |---|---|---|---|---|---|---|
@@ -19,10 +23,11 @@ B‴ (§3.2), all written after 16:00 and B‴ after 16:40, and Theorem D (§5.1
 | B′ | (a) No torus has $\lvert B\rvert$ a nonconstant function of the potential: no QS torus with $M=0$. (b) Two nested QS tori that are resonant or have $M\ne0$ have the same Fourier spectrum of $\lvert B\rvert^{-2}$ in the potential. (c) So no pair of one resonant and one non-resonant torus; in a nonsymmetric field a QS pair consists of two non-resonant tori with $M_1M_2\ne0$ and equal spectra | same class | (I) and (C); (a) is a single-torus statement | exact, global, torus | CLAIM, complete proof §3.1; algebra checked exactly (sympy); uses C7's formula and C7's closed-line statement | §3.1 |
 | B″ | Two nested QS tori on which $\lvert B\rvert^{-2}$ is a trigonometric polynomial of the symmetry angle force the azimuthal field. So in a nonsymmetric field both profiles $b_s^{-2}$ have infinitely many harmonics | same class | (I) and (C) | exact, global, torus | CLAIM, complete proof §3.1; uses C7 §3 and fact c88d7cfc (ACCEPTED); top-coefficient identity checked exactly for degree $\le3$ | §3.1 |
 | B‴ | Two nested non-resonant QS tori ($M_1M_2\ne0$) whose profiles $\lvert B\rvert^{-2}$ are meromorphic in the complex potential near the real axis, with at least one pole, do not exist. With B, B′, B″: **no two QS tori with $\lvert B\rvert^2$ rational in $e^{i\eta}$ in a nonsymmetric field of the class** | same class | (I) and (C) | exact, global, torus | CLAIM, complete proof §3.2 (nine steps; written last, most in need of a referee); algebra of five steps checked exactly (sympy) | §3.2 |
+| R | Two nested QS tori of one filling force the azimuthal field, with **no hypothesis on the profiles** | harmonic-morphism fields with rational data: $\zeta$ and $g$ rational in $z=e^{2\pi F/T_0}$ (rational case of fed719ab; contains X145's class) | (I) and (C) | exact, global, torus | CLAIM, complete proof §3.3 by reduction to B″ and B‴; by hand; written last. Would also follow from the X145 referee's unaccepted single-torus proposal | §3.3 |
 | C | Winding of the time-harmonics of $\lvert B\rvert^2$ on line space; reflection-closed fields have no transverse candidates with $M\ne0$; `first_test.md` §4 holds with one added hypothesis | as in A | — | exact | CLAIM, short complete proofs | §2 |
 | D | First-order two-torus problem at the rapid-spin seed = constant modulus of a harmonic function on two circles. For rational data: the order $d$ of the boundary function at the origin is nonzero, the winding $w$ has the sign of $d$, both circles carry the same $w$, $k=r^{\lvert w\rvert}$; the X144 waveform has no second circle; monomials are locally rigid; a moment identity forces modes of $N$ above $w$ | X144 chart, first order in $\nu$, force-free closed-line | first order only; (C) forced for rational data | first order, local in the family, torus | reduction: CLAIM, formal first order, from X144 (9)–(10); Theorem D, Lemmas E, F: CLAIM, complete proofs §5; algebra internally checked at 40 digits | §4–5 |
 | — | Whether a non-monomial two-circle solution exists (rational $d=\pm1$, or non-rational) | — | — | — | **open**; float64 searches in the real rational class found none (exploration, proves nothing) | §5.5 |
-| — | Two non-resonant tori with $M_1M_2\ne0$ in the harmonic-morphism class whose profiles are transcendental (entire but not trigonometric polynomials, or with non-polar singularities) | — | — | — | **open** | §3.2 |
+| — | Harmonic-morphism fields with non-rational data: two non-resonant tori with $M_1M_2\ne0$ whose profiles are transcendental (entire but not trigonometric polynomials, or with non-polar singularities) | — | — | — | **open** | §3.3 |
 
 Conventions: fact [5a3f3149] / X145 [caa0259d]. On a flux torus, $B^\flat\rvert_S=G\,d\varphi_B+I\,d\vartheta_B$ and
 $B=\nabla\psi\times\nabla(\vartheta_B-\iota\varphi_B)$. Angular QS with helicity $(M,N)$, coprime:
@@ -148,7 +153,7 @@ the reference tori the first-order problem is *formally balanced* (§5: one real
 but the linearised map is smoothing of infinite order, so the count gives no existence. Because the seed is rotation
 invariant, the count is balanced only when the second radius is itself counted as an unknown (§5.5).
 
-## 3. The harmonic-morphism vacuum class: no two QS tori with rational profiles
+## 3. The harmonic-morphism vacuum class: no two QS tori with rational profiles or rational data
 
 **Class (C7, `swarm/C7/harmonic_morphism_class.md`).** On a connected open $W\subset\mathbb R^3$ let $\zeta$ be defined
 by $N(\zeta)\cdot x=g(\zeta)$, $N=(1-\zeta^2,i(1+\zeta^2),2\zeta)$, $g$ holomorphic, and $B=\nabla\operatorname{Im}F(\zeta)\ne0$
@@ -467,7 +472,87 @@ metric has Liouville form $(\bar A(\xi)+\bar A(\eta))(d\xi^2+d\eta^2)/2$ in $\xi
 sphero-conical coordinates of the sphere of directions; not verified). The Liouville equation alone allows it; it is
 the turning points of the base curve that exclude it. I did not check whether $A,c$ can be completed for that $a$; the proof does not need it.
 
-**Where this route stops.** Two T-type tori with $M_1M_2\ne0$ whose profiles have infinitely many harmonics and are not
+### 3.3 Rational data: no hypothesis on the profiles (Theorem R)
+
+On $T_2$ the function $z=e^{c_0F(\zeta)}$, $c_0=2\pi/T_0$, is single-valued ($u$ is single-valued and $\chi$ is
+defined mod $T_0$). **Rational data** means: on $T_2$, $\zeta=Z(z)$ and $g(\zeta)=\tilde g(z)$ with rational
+functions $Z,\tilde g$. This is the rational case of the open fact [fed719ab] ($N(h(z))\cdot x=\tilde g(z)$,
+$B\propto\nabla\arg z$, with $h=Z$); $Z(z)=z^d$ is X145's class [c88d7cfc].
+
+**Relation to existing work (read this first).** For this class the X145 referee proposes a **stronger,
+single-torus** statement: the rank condition on one invariant torus already forces the azimuthal field
+(`swarm/X145/review/rational.md`, a moving-pole argument on one torus; recorded under [fed719ab] as CLAIM, "needs a
+fresh check", not accepted). If that proposal is accepted, Theorem R follows from it and adds nothing. Theorem R
+is a proof of the two-torus consequence by a different route (four lines on two tori, reduction to B″ and B‴); it
+does not use that file, and I read that file only after the proof below was written. The two arguments share
+observation (β).
+
+**Theorem R.** Let $B$ be in the harmonic-morphism class with rational data, and let one filling have two
+angular-QS levels $S_1,S_2$ nested as in Theorem B. Then $B=a\nabla\phi$.
+
+**Proof.** By Theorems B and B′ only two T-type tori with $M_1M_2\ne0$ are left; let $f,h$ be their profiles. Write
+$\rho=e^{c_0u}$ and $t=e^{ic_0\chi}$, so that $z=\rho t$ and $\bar z=\rho/t$ for real $(u,\chi)$; $R^*$ is the
+rational function $R$ with conjugated coefficients.
+
+*(α) The conformal factor is rational in $t$.* $a=4\lvert\zeta_w\rvert^2/(1+\lvert\zeta\rvert^2)^2$, $w=u+i\chi$, and
+$\zeta=Z(e^{c_0w})$ give, for real $u$,
+$$a(u,\chi)=\frac{4c_0^2\rho^2\,Z'(\rho t)\,Z^{*\prime}(\rho/t)}{\bigl(1+Z(\rho t)Z^*(\rho/t)\bigr)^2}.$$
+So for each real $u$, $a(u,\cdot)$ is a rational function of $e^{ic_0\chi}$ of degree bounded independently of $u$;
+in particular it is meromorphic in $\chi\in\mathbb C$.
+
+*(β) The profiles have isolated singular points.* On the line $(u,\beta)$, $\lvert B\rvert^{-2}$ is given by (3.1)
+with $E=g'-2\bar\zeta g/(1+\lvert\zeta\rvert^2)$ and
+$\partial_\chi\kappa=-2\operatorname{Re}(g\,\partial_\chi\bar\zeta)/(1+\lvert\zeta\rvert^2)^2$. For fixed real $u$,
+$\operatorname{Re}E$, $\operatorname{Im}E$ and $\partial_\chi\kappa$ are rational in $t$, so $\kappa$ is a rational
+function of $t$ plus finitely many logarithms, and $\chi\mapsto\lvert B\rvert^{-2}(u,\beta,\chi)$ continues
+analytically along every path in $\mathbb C$ minus a discrete set (possibly with monodromy). Hence a profile is
+either entire, or analytic in a maximal strip $\lvert\operatorname{Im}\chi\rvert<s$, $s<\infty$, and the set
+$\Sigma$ of points of the line $\operatorname{Im}\chi=s$ across which it does not extend analytically is nonempty
+(compactness modulo the period), closed and **discrete**. Call these the singular points.
+
+*Case I: both profiles entire.* By the Lagrange formula in the proof of B″, $a(u,\cdot)$ is entire for $u\in J$. A
+rational function of $t$ without poles in $\mathbb C\setminus\{0\}$ is a Laurent polynomial, so by (α) $a(u,\cdot)$
+is a trigonometric polynomial of degree $\le N$ for all $u\in J$. Lemma B2 gives $a=a(u)$, and the rest of the proof
+of B″ (which uses only $a=a(u)$ and the rank condition on $S_1$) gives $B=a\nabla\phi$.
+
+*Case II: not both entire.* Let $s_f,s_h\le\infty$ be the widths of the maximal strips.
+
+(i) *Steps 0–2 of B‴ hold with "singular point" in place of "pole".* Step 0 is unchanged. Say $s_f\le s_h$ and
+$\chi_*\in\Sigma_f$. (3.2) holds in the strip $\lvert\operatorname{Im}\chi\rvert<s_f$. The term $f(\chi+k_1^+(u))$
+does not extend across $\chi_0(u)=\chi_*-k_1^+(u)$. The term $f(\chi+k_1^-(u))$ does, unless
+$\chi_*-\Delta_1(u)\in\Sigma_f$, which happens for a discrete set of $u$ ($\Delta_1$ is strictly monotone). For the
+other $u$, if both terms with $h$ extended across $\chi_0(u)$, so would $f(\chi+k_1^+)$ (the weights are nonzero).
+So $s_h=s_f=:s$ and one of $\chi_*-k_1^++k_2^\pm$ lies in $\Sigma_h$. (If $s_h\le s_f$ the same argument with the
+names exchanged gives $s_f=s_h$; so in Case II always $s_f=s_h<\infty$ and $\Sigma_f\neq\emptyset$.) The closed-set
+argument of Step 1 gives $k_2^s=k_1^++e_+$, $k_2^{-s}=k_1^-+e_-$ on a smaller $J$. Step 2: for $u$ outside a
+discrete set the terms $1^-$ and $2^{-s}$ extend across $\chi_0(u)$, so
+$\Psi_u(\xi)=f(\xi)+\rho(u)\,h(\xi+e_+)$, $\rho=\lambda_2^s/\lambda_1^+$, extends analytically across $\chi_*$. If
+$\rho(u_1)\ne\rho(u_2)$, then $h(\xi+e_+)=(\Psi_{u_1}-\Psi_{u_2})/(\rho(u_1)-\rho(u_2))$ and then $f$ would extend
+across $\chi_*$. So $\rho$ is constant on a dense set and, being continuous, on $J$; likewise
+$\lambda_2^{-s}/\lambda_1^-$.
+
+(ii) *Steps 3–5 of B‴ are unchanged*: they use the two constant ratios and real arguments only. So on $J$
+$$h(\xi+e)=\epsilon R_0f(\xi)+\text{const},\qquad
+a(u,\chi)=\mu(u)\bigl[A(\chi+k_1^+(u))+A(\chi+k_1^-(u))\bigr],\qquad A=\tfrac\epsilon2f+\text{const}.$$
+
+(iii) *$\chi_*$ is a pole of $f$.* Fix $u\in J$ with $\chi_*-\Delta_1(u)\notin\Sigma_f$. The representation of $a$
+holds for real $\chi$, hence in the strip. On the part of a small disc about $\chi_0(u)$ inside the strip,
+$A(\chi+k_1^+(u))=a(u,\chi)/\mu(u)-A(\chi+k_1^-(u))$, and the right side is meromorphic on the whole disc by (α).
+So $f$ extends meromorphically across $\chi_*$, and since it does not extend analytically, $\chi_*$ is a pole.
+
+(iv) $\chi_*\in\Sigma_f$ was arbitrary, so $f$ is meromorphic near the closed strip
+$\lvert\operatorname{Im}\chi\rvert\le s$ (the lower line by $f(\bar\chi)=\overline{f(\chi)}$), with a pole; by
+$h(\xi+e)=\epsilon R_0f(\xi)+\text{const}$ so is $h$. Both are periodic, so they are meromorphic on a strip
+$\lvert\operatorname{Im}\chi\rvert<s+\varepsilon$ with at least one pole, and Theorem B‴ applies: the pair does not
+exist. $\square$
+
+**Evidence.** CLAIM, complete proof by reduction to B″ and B‴; written in the last hour, by hand, with no machine
+check beyond those of B″ and B‴. **Scope.** Exact, global, versions (I) and (C), no assumption on
+$\lvert B\rvert$; rational data only. It uses (3.1), C7 §1 and §3, the accepted fact [c88d7cfc] (in Case I), and
+Theorems B, B′, B″, B‴ of this file. It does not decide the single-torus question [fed719ab]; the X145 referee's
+proposal would.
+
+**Where this route stops.** Outside rational data: two T-type tori with $M_1M_2\ne0$ whose profiles have infinitely many harmonics and are not
 both meromorphic with a pole: entire profiles that are not trigonometric polynomials (for instance
 $\lvert B\rvert^{-2}=e^{\cos\eta}$), and profiles with branch points or essential singularities. For every $m$ in the common spectrum and every $u\in J$,
 (3.2) gives
@@ -749,7 +834,9 @@ $\nabla\phi$ (X142), the reference tori carry constant $\lvert B\rvert$ and the 
   profiles with a pole (Theorem B‴). For entire profiles that are not trigonometric polynomials the degree count of
   Lemma B2 has no analogue (a growth argument of Wiman–Valiron type looks plausible but the $u$-derivatives are not
   controlled by the maximum modulus in $\chi$), and for branch points or essential singularities the cancellation
-  of Step 2 of B‴ is not available in that form. Not decided.
+  of Step 2 of B‴ is not available in that form. Not decided. For rational data $(Z,\tilde g)$ the hypothesis
+  on the profiles is not needed (Theorem R, §3.3): there the singular points are isolated and the conformal factor
+  is rational, which turns every singular point into a pole.
 - **Searches**: a truncated-Fourier Levenberg–Marquardt search and two bounded least-squares searches in the complex
   rational class were badly posed (see §8 and NOTES); they are not evidence and their scripts were removed.
 
@@ -790,7 +877,8 @@ $\nabla\phi$ (X142), the reference tori carry constant $\lvert B\rvert$ and the 
    the general solution $a=4\zeta'(w_1)\bar\zeta'(w_2)/(1+\zeta(w_1)\bar\zeta(w_2))^2$, $w_{1,2}=u\pm i\chi$, the
    singularities at fixed real $u$ are double poles (antipodal pairs) or come from singular points of $\zeta$, and
    the latter sit at $\chi=\chi'+i(u-u')$, moving vertically with $u$. So unless $\zeta$ has a whole curve of
-   singular points, the singularity is a pole and B‴ applies. If this is right, what remains open in the class is:
+   singular points, the singularity is a pole and B‴ applies. (For rational data this sketch is carried out in
+   Theorem R, §3.3, where the meromorphy of $a$ in $\chi$ is immediate.) If this is right in general, what remains open in the class is:
    entire transcendental profiles, and profiles or maps $\zeta$ with non-isolated singularities. A natural first step:
    $a=4\lvert\zeta'\rvert^2/(1+\lvert\zeta\rvert^2)^2$ with $\zeta$ holomorphic and periodic in $u+i\chi$, so
    the question is whether the spherical derivative of a periodic holomorphic map can be a sum of three travelling
