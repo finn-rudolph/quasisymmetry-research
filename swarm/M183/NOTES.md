@@ -1,84 +1,70 @@
-STATUS 15:47 | now: writing result.md (outcome 3: partial theorems and stopping points) | since last: proved the rational two-circle theorem (order of A at the origin must be nonzero, winding sign, k = r^|w|; excludes the X144 waveform), local rigidity of monomials, checked the reduction algebra at 40 digits (PASS); four fixed-radius real searches found no non-monomial root (exploration) | next: result.md, NOTES, final sync before 17:40
+STATUS 15:59 | now: result.md is written (outcome 3); using the remaining time on the rational d=1 case of the two-circle conjecture | since last: wrote result.md with Prop A, Theorem B, Lemmas C1-C2, Theorem D, Lemmas E-F, the (3,2) hand exclusion; regraded all own statements as CLAIM | next: final sync by 17:40 at the latest
 
 # M183 notes
 
-Problem: Question 2.b, two distinct angular-QS flux tori in one smooth nonsymmetric MHS field. My angle: closed-line
+Problem: Question 2.b, two distinct angular-QS flux tori in one smooth nonsymmetric MHS field. Angle taken: closed-line
 constant-pressure (force-free and vacuum) fields in the line-time chart, where the Boozer angles of a torus are explicit
-and the choice of filling is free; within it (i) the harmonic-morphism (Baird-Wood) vacuum class, where 1/|B|^2 is a
-quadratic polynomial in the label of a line along a level curve, and (ii) the first-order problem at the rapid-spin seed
-of X144, which becomes a question about harmonic functions with constant modulus on two concentric circles.
+and the filling is free. Inside it: (i) the harmonic-morphism (Baird-Wood, C7) vacuum class, where 1/|B|^2 is quadratic in
+the line label along a level curve; (ii) the first-order problem at the rapid-spin seed of X144, which is the question
+whether a complex harmonic function on the disk can have constant modulus on two concentric circles.
+
+Everything is in result.md. All statements are CLAIM (own proofs, not refereed).
 
 ## Log
 - 13:59 start. Read rules/LANE.md, COMMON.md, BRIEF.md, first_test.md, BRIEF_NOTES.md, OPEN_QUESTIONS.md.
-- 14:00-14:20 read X140 REVIEW (verdicts 13-14), M180 REVIEW, X142 REVIEW, X144 transverse.md s1, X141 proof, X148 REVIEW,
-  C7 notes on the harmonic-morphism class, facts c88d7cfc fed719ab 91e264cc caa0259d 3c2a0e8c 5a3f3149.
-- 14:20-14:50 derivations by hand (below). 14:34 first search script (timed out). 14:51 second script. 15:03 third script.
-- 15:11 INBOX read: X167 (filled QA interval with shear, flat loss of symmetry outside) accepted by its referee. It gives a
-  same-helicity pair inside an interval of QS tori; two isolated tori, in particular vacuum, stay open. Not assumed here.
+- 14:00-14:20 read X140 REVIEW (verdicts 13-14), M180 REVIEW, X142 REVIEW, X144 transverse.md, X141 proof, X148 REVIEW,
+  C7 harmonic_morphism_class.md, facts c88d7cfc fed719ab 91e264cc caa0259d 3c2a0e8c 5a3f3149 edee85c6.
+- 14:20-15:10 hand derivations; three badly posed searches (below).
+- 15:11 INBOX read (X167 filled QA interval accepted; two isolated tori, in particular vacuum, stay open). Not used.
+- 15:13 first sync (bbb4f71). 15:15-15:45 rational two-circle theorem, checks, fixed-radius searches. 15:47 sync (878b165).
+- 15:45-15:58 result.md.
 
-## Results so far (evidence level; where written)
-All derivations are by hand in this session and are to be written with proofs in result.md. None is independently checked.
+## Results (all CLAIM; file result.md, section in brackets)
+1. [s1] Prop A: in a one-turn closed-line constant-pressure field, phi_B = 2 pi (tau + f)/T0, theta_B = iota phi_B + alpha,
+   f' = beta_sigma - I alpha'.  S_C is angular QS in some filling iff C is a candidate: R-type (F tau-independent,
+   nonconstant on C) or T-type (F = b(tau + k(sigma)), helicity (j, j iota - n)/gcd from the period T0/n of b and the
+   winding j of k, sign condition nu (k' - beta_sigma)/(M G + N I) > 0).  Any finite nested family of candidates is
+   realised by one filling.  Reproduces X144 s5 (hand check).
+2. [s2] Lemma C1 (winding l M of the time harmonics on a T-candidate), Lemma C2 (reflection-closed fields: T-candidates
+   have M = 0), first_test s4 verified under an added hypothesis (S_eps compared with S_0 in H_1, e.g. C^1 convergence).
+3. [s3] Theorem B: harmonic-morphism class, two nested tori with |B| constant on lines force B = a grad(phi).  Proof:
+   fibre through a point of S_1 meets S_1 u S_2 three times -> three labels over one level curve -> Vandermonde ->
+   B.grad|B| = 0 on an open set -> fact edee85c6.  Stops at the four-point relation (3.2) for mixed and T-T pairs.
+4. [s4] First-order reduction at the rapid-spin seed: QS torus at first order <=> |F_1| constant nonzero on a circle,
+   F_1 = P + conj(N) harmonic, P'(0) = sigma/(2 nu) != 0; winding w <-> helicity (w, m(w-1))/gcd(w,m).
+5. [s5] Two-circle problem.  Theorem D (rational data): d != 0; sign w = sign d; same winding on both circles;
+   k = r^|w|; d >= 2 forces P'(0) = 0; e >= d+1.  Hence X144's waveform (d=1, w=-1) has no second circle, and rational
+   first-order data give version (C) only.  d = 1: system (5.1) Lam(al_i) = 1, Lam(be_j) = r^(-2w), which implies s_1 = 0.
+   (3,2) excluded by hand.  Lemma E: monomials locally rigid (inverse function theorem in exponentially weighted
+   Wiener spaces).  Lemma F: sum (j-w)(r^(2|j|) - r^(2w)) |u_j|^2 = 0 when both windings equal w >= 1.
+   OPEN: rational d = +-1 in general, and non-rational data.
 
-1. Boozer structure of a torus in a one-turn closed-line constant-pressure field (CLAIM, proof in result.md s1).
-   Chart (y,tau) on D x S^1, B = F d_tau, B^flat = d tau + beta, i_B vol = omega, d beta = lambda omega, T0 = 2 pi (G + iota I).
-   For a closed curve C in D with section gauge tau=0: phi_B = 2 pi (tau + f)/T0, f' = beta_sigma - I alpha',
-   theta_B = iota phi_B + alpha, alpha' = spacing density / psi'.  S_C = pi^{-1}(C) is angular QS with helicity (M,N) iff
-   - R-type (M iota = N): F constant on each line over C, not constant along C; no condition on the spacing;
-   - T-type (nu = M iota - N != 0): F(sigma,tau) = b(tau + k(sigma)), k' = beta_sigma + ((M G + N I)/nu) alpha',
-     winding of k around C equal to M T0/nu, and alpha' > 0 (sign condition).  Vacuum, M = 0: k' = beta_sigma.
-   The spacing alpha' is free (any positive density is realised by a smooth filling), so any finite nested family of
-   candidate curves is selected at once.  This extends X140's selection statement to force-free closed-line fields and
-   makes 2.b in this class a statement about F on line space only.
-2. Harmonic-morphism (Baird-Wood) vacuum class (CLAIM, result.md s3).  With w = c + i tau = f(zeta), round metric m|dw|^2,
-   twist b = Im q: lines close iff the tau-average of b on level curves of c is independent of c; and
-       1/F = m(c,tau) [ (sigma + A(c,tau))^2 + b(c,tau)^2 ],   d_tau A = - d_c b.
-   Theorem B: two nested R-type tori in such a field (field defined on a neighbourhood of the closed outer solid torus)
-   force B.grad|B| = 0 on an open set, hence everywhere, hence azimuthal symmetry by fact edee85c6.  Covers version (I)
-   and (C) for resonant pairs only.  Mixed R-T and T-T pairs in the class: not concluded.
-3. Index lemma (CLAIM, result.md s2): inside a T-type candidate of phase winding M the n-th time-Fourier coefficient of F
-   on line space has winding n M on C, so zeros of total index n M inside.  Reflection-closed fields (profiles even in tau)
-   have no T-type candidates with M != 0.
-4. Count: for T-T pairs the first-order problem at a seed with F0 = F0(tau) is formally balanced (the two spacing phases are
-   free functions), but the linearised map is smoothing; overdetermination starts with the forced k=2 time harmonic at
-   second order (X142's obstruction has the same origin).  heuristic.
-5. Rapid-spin seed (X144 chart), first order, k=1 time harmonic: the trace at radius rho is a complex harmonic function
-   Fh = P(z) + conj(N(z)), z = rho e^{is}, P, N holomorphic on the closed disk, N(0)=0, P'(0) = sigma != 0 (bending).
-   T-type first-order QS at radius rho <=> |Fh| constant on |z| = rho.  Two tori <=> constant modulus on two circles.
-   proved by hand (to be written): finite Fourier support => monomial; Fh holomorphic or antiholomorphic => monomial;
-   monomials are infinitesimally rigid; on an annulus (no axis) a z + b/conj(z) is a solution, so regularity at the axis
-   is essential; the X144 QH waveform P = z, N = c z/(1 + a z^2) has constant modulus on exactly one circle.
-   Rational reduction (CLAIM): zeros al_i (a of them), poles be_j (e of them) of A = Fh|_{|z|=1} in the disk;
-   second circle <=> k = r^(a-e) and Lam(al_i) = 1, Lam(be_j) = r^(-2(a-e)).  Winding a-e >= 1 on the outer circle is
-   necessary (k<1): a QH-type outer waveform (winding -1) has no second QS circle in this class.
-   OPEN: whether non-monomial solutions exist at all (the "two-circle lemma").
+## Runs (all via swarm/sw run; float64 unless stated)
+- checks/rational_reduction_check.py -> .txt : mpmath 40 digits, 12 random rational data, identity checks behind
+  Theorem D.  PASS.
+- checks/two_circle_real.py 300 -> .txt : d = 0 real class, 10 (a,e), 4 radii: 0 admissible roots (as Theorem D.1 says).
+- checks/two_circle_d1_fixed_r.py 300 -> .txt : d = 1 real class, 12 (a,e), 5 radii: 0 admissible roots.
+- checks/two_circle_odd.py 300 -> .txt : d = 1 odd real class, 10 (a',e'), 5 radii: 0 admissible roots; X144 waveform
+  sanity line.
+  These three are exploration: no root found proves nothing.
+- Removed, not evidence: two_circle.py 0.6 (STOPPED by the 900 s limit, no output: unfinished); two_circle_rational.py
+  300 and two_circle_pole_inf.py 200 (bounded least squares in the complex class with r unknown: no minimiser passed
+  the admissibility filter, one spurious near-monomial "root" with spread 4.9e-06); these three are in commit bbb4f71.
+  two_circle_d1.py 500 (real d=1 class with r unknown and the redundant equation s_1 = 0: 0 admissible roots in 12
+  cases; superseded by the fixed-r version, never committed).
 
-## Numerical runs (all float64, exploration only)
-- checks/two_circle.py 0.6 : stopped by the 900 s limit, no output.  UNFINISHED, not a result.  Badly posed (numerical
-  Jacobian, too many starts).  Dead end; file kept only as a record.
-- checks/two_circle_rational.py 300 : finished.  X144 waveform a=1/5: relative spread of |Fh| 2.1e-15 at rho=1, 0.152 at
-  rho=0.8, 0.311 at rho=0.5 (constant modulus on the design circle only: agrees with the hand computation).
-  Search over (a,e) in {(1,0),(2,0),(2,1),(3,1),(3,2),(4,1),(4,2),(4,3),(5,2),(5,3)}: no admissible minimiser in any case
-  except (2,0), where the "root" has al = +-0.0056 and r = 0.98 with direct spread 4.9e-06: a near-monomial z^2 with
-  merging zeros, not a solution.  INCONCLUSIVE: the bounded least-squares runs end at the box boundary or at degenerate
-  configurations, so "no root" says nothing.
-- checks/two_circle_pole_inf.py 200 : finished.  Monomial z^2 spread 1.1e-15 (sanity).  Cases (d,a',e) with a pole of P at
-  infinity: no admissible minimiser except (2,4,3) with residual 1.3e-02 (not a root).  INCONCLUSIVE for the same reason.
+## Dead ends (reason)
+- Discrete symmetry mapping a torus to a nested one: isometries (volume), homotheties (length of the core class).
+- Congruent-sections ansatz in the line-time chart: forces a one-parameter group.
+- Homogeneous degree-0 potentials; Kerr congruence with a perpendicular azimuthal potential: no candidates (hand).
+- Maximum-principle or sign arguments on line space: X142's first-order two-trace solutions exist.
+- Weak QS at constant pressure: function of three variables, more overdetermined.
+- Planar-poloidal class with axisymmetric total pressure: heuristic unique-continuation obstruction, not pursued.
+- Two-circle conjecture for d = 1: residue identities are all consistent (they give s_1 = 0); reproducing-kernel
+  positivity gives only e >= 1, w >= 1; coefficient comparison works for (3,2) only because one term cancels at a = 3.
+- Serrin-type limit r -> 1 (|ell|^2 = w sum P_beta, |ell + w|^2 = w (d + sum P_alpha)): no contradiction found in general.
 
-## Dead ends (with reason)
-- Discrete symmetry mapping one torus to a nested one: Euclidean isometries, homotheties (not symmetries of MHS with fixed
-  nested family) and Moebius maps cannot do it.
-- Congruent-sections ansatz in the line-time chart: forces a one-parameter subgroup, i.e. symmetry.
-- Homogeneous degree-0 potentials (h = 0 Baird-Wood fields): no candidates.
-- Maximum-principle or sign arguments on line space: cannot work, X142's first-order two-trace solutions exist.
-- Weak QS at constant pressure with closed lines (would give QS tori by choice of filling): costs a function of three
-  variables, far more overdetermined.
-- Planar-poloidal class with axisymmetric total pressure: an axisymmetric leaf would be QA automatically, but unique
-  continuation is expected to force symmetry (heuristic, not pursued).
-- Perturbation near grad(phi) inside the Baird-Wood class: first-order R-type forces trivial data.
-- Kerr congruence (h = i a zeta) with azimuthal potential about a perpendicular axis: closed lines,
-  1/F = sin^2(al)[sigma^2 + a^2 sin^2(al) + 2 a sigma sin(al) cos(al) cos(tau) - a^2 sin^4(al) cos^2(tau)]; no candidates.
-- Truncated-Fourier Levenberg-Marquardt for the two-circle problem: timed out.
-
-## Next
-- Decide the two-circle lemma (proof via algebraicity / reflection, or a well-posed search).
-- Write result.md.  Final sync.
+## Next (if continued)
+- Prove or refute system (5.1) for d = 1 (exact elimination for (3,3), (4,2)); non-rational data.
+- Second order at the rapid-spin seed; (3.2) with one-harmonic profiles; single resonant torus in the
+  harmonic-morphism class via a third fibre intersection.

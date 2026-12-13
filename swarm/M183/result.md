@@ -1,0 +1,482 @@
+# M183 result: two quasisymmetric tori in one field (Question 2.b)
+
+**Outcome: (3) of the brief.** No construction of two angular-QS tori in a nonsymmetric field, and no general
+rigidity theorem. What is here: one structural proposition that turns 2.b into a field-only question for closed-line
+constant-pressure fields, two rigidity theorems in classes not covered by X142, and the exact points where each route
+stops. Nothing below is independently checked; "checked" means by this lane. By the evidence rules every statement
+of mine is a **CLAIM** until a referee has read it, also where a complete proof is written out; the table says which
+ones have a complete written proof.
+
+| # | Statement | Class | Versions | Scope | Evidence | Where |
+|---|---|---|---|---|---|---|
+| A | A torus is angular QS in *some* filling iff its base curve is a "candidate"; any finite nested set of candidates is realised by one filling | one-turn closed-line fields with constant pressure (force-free, vacuum) | (I) and (C) | exact, global, torus | CLAIM, complete proof §1; reproduces X144 §5 by hand | §1 |
+| B | Two nested resonant QS tori force the azimuthal field | vacuum fields of the harmonic-morphism (Baird–Wood, C7) class | (I) and (C), resonant pairs only | exact, global, torus | CLAIM, complete proof §3; uses C7's strength formula (checked there to $10^{-40}$; its referee grade not looked up) and fact edee85c6 (ACCEPTED) | §3 |
+| C | Winding of the time-harmonics of $\lvert B\rvert^2$ on line space; reflection-closed fields have no transverse candidates with $M\ne0$; `first_test.md` §4 holds with one added hypothesis | as in A | — | exact | CLAIM, short complete proofs | §2 |
+| D | First-order two-torus problem at the rapid-spin seed = constant modulus of a harmonic function on two circles. For rational data: the order $d$ of the boundary function at the origin is nonzero, the winding $w$ has the sign of $d$, both circles carry the same $w$, $k=r^{\lvert w\rvert}$; the X144 waveform has no second circle; monomials are locally rigid; a moment identity forces modes of $N$ above $w$ | X144 chart, first order in $\nu$, force-free closed-line | first order only; (C) forced for rational data | first order, local in the family, torus | reduction: CLAIM, formal first order, from X144 (9)–(10); Theorem D, Lemmas E, F: CLAIM, complete proofs §5; algebra internally checked at 40 digits | §4–5 |
+| — | Whether a non-monomial two-circle solution exists (rational $d=\pm1$, or non-rational) | — | — | — | **open**; float64 searches in the real rational class found none (exploration, proves nothing) | §5.5 |
+
+Conventions: fact [5a3f3149] / X145 [caa0259d]. On a flux torus, $B^\flat\rvert_S=G\,d\varphi_B+I\,d\vartheta_B$ and
+$B=\nabla\psi\times\nabla(\vartheta_B-\iota\varphi_B)$. Angular QS with helicity $(M,N)$, coprime:
+$\lvert B\rvert=b_s(M\vartheta_B-N\varphi_B)$ with $b_s$ nonconstant; $M\iota=N$ is the resonant case.
+
+---
+
+## 1. Closed-line constant-pressure fields: 2.b is a question about the field alone
+
+**Class $\mathcal K$.** $B$ smooth and nonvanishing on a solid torus, $\operatorname{div}B=0$,
+$\operatorname{curl}B=\lambda B$ (so $p$ is constant; $\lambda\equiv0$ is vacuum), with a *line-time chart*
+$X:D\times\mathbb R/T_0\mathbb Z\to$ solid torus, $D$ a disk, $X_\tau=B/\lvert B\rvert^2$. So all lines are
+closed and homotopic to the core. This is the chart of X144 and of X140's closed-line vacuum fields. In it
+$$B=F\,\partial_\tau,\quad F=\lvert B\rvert^2,\qquad B^\flat=d\tau+\beta,\qquad \iota_B d\mathrm{Vol}=\omega,
+\qquad d\beta=\lambda\,\omega ,$$
+with $\beta$ a 1-form and $\omega$ an area form on $D$, both independent of $\tau$, and $\lambda=\lambda(y)$.
+(Proof: $\iota_Bd\mathrm{Vol}$ is closed and annihilated by $\partial_\tau$, hence basic.
+$d B^\flat=\lambda\,\iota_Bd\mathrm{Vol}$ has no $d\tau$ component, so $\partial_\tau\beta=0$. The period
+$T_0=\oint B\cdot dl$ is common to all lines because the flux of $\lambda B$ through a ribbon of lines vanishes.)
+Let $\iota\in\mathbb Z$ be the linking number of two distinct lines. Any function $\psi$ on $D$ with one nondegenerate
+minimum $y_0$ and closed regular level curves is a flux label, with axis $X(y_0,\cdot)$ and transform $\iota$ in the
+zero-linking marking. **The filling is not determined by the field.** So in $\mathcal K$ the question 2.b reads: is
+there one filling with two QS levels.
+
+For a closed curve $C\subset D$ around $y_0$, positively parametrised by $\sigma\in\mathbb R/2\pi\mathbb Z$, put
+$S_C=X(C\times S^1)$, $I_C=\frac1{2\pi}\oint_C\beta$, $G_C=\frac{T_0}{2\pi}-\iota I_C$, $\beta_\sigma=\beta(\partial_\sigma)$.
+For a filling $\psi$ with level $C$ let $\alpha:C\to\mathbb R/2\pi\mathbb Z$ be its normalised spacing angle,
+$$\alpha'(\sigma)=\frac{w(\sigma)}{\frac1{2\pi}\oint w},\qquad w=\frac{\omega(n,\partial_\sigma)}{d\psi(n)}\quad(n\text{ any vector transverse to }C).$$
+
+**Proposition A.**
+1. (Boozer angles.) $\varphi_B=\frac{2\pi}{T_0}\bigl(\tau+f(\sigma)\bigr)$ with $f'=\beta_\sigma-I_C\alpha'$, and
+   $\vartheta_B=\iota\varphi_B+\alpha(\sigma)$, are the Boozer angles of the filling on $S_C$, with constants $(G_C,I_C)$.
+2. (Criterion in a given filling.) $S_C$ is angular QS with helicity $(M,N)$ iff one of
+   - **R-type** ($M\iota=N$): $F\rvert_{S_C}$ does not depend on $\tau$ and is not constant;
+   - **T-type** ($\nu:=M\iota-N\neq0$): $F\rvert_{S_C}(\sigma,\tau)=\tilde b(\tau+k(\sigma))$, $\tilde b$ nonconstant of
+     period $T_0/\lvert\nu\rvert$, and
+     $$k'=\beta_\sigma+\frac{MG_C+NI_C}{M\iota-N}\,\alpha' .\tag{1.1}$$
+3. (Selection.) Every smooth $\alpha$ with $\alpha'>0$ is the spacing angle of some filling. Given finitely many
+   disjoint nested curves $C_1,\dots,C_n$ around $y_0$ and such $\alpha_i$, one smooth filling has all $C_i$ as levels
+   with spacing angles $\alpha_i$.
+4. (Field-only form.) Call $C$ a **candidate** if either (R) $F\rvert_{S_C}$ is $\tau$-independent and nonconstant,
+   or (T) $F\rvert_{S_C}=\tilde b(\tau+k(\sigma))$ with $\tilde b$ nonconstant of minimal period $T_0/n$, and, with
+   $j:=\frac n{T_0}\oint_Cdk\in\mathbb Z$, $g=\gcd(j,n)$,
+   $$(M,N)=\Bigl(\frac jg,\frac{j\iota-n}g\Bigr),\qquad \nu=\frac ng ,$$
+   the function $\nu(k'-\beta_\sigma)/(MG_C+NI_C)$ is positive on $C$ if $MG_C+NI_C\ne0$, and $k'=\beta_\sigma$ if
+   $MG_C+NI_C=0$. Then: *$S_C$ is angular QS in some filling iff $C$ is a candidate; the helicity is $(1,\iota)$ for
+   (R) and the pair above for (T). Two tori $S_{C_1},S_{C_2}$ are angular QS in one common filling iff $C_1,C_2$ are
+   disjoint nested candidates.*
+
+In vacuum take $\tau=\Phi$ (the potential), so $\beta=0$, $I=0$, $G=T_0/2\pi$: T-type with $M\ne0$ needs $k$ strictly
+monotone on $C$ with the sign of $M/\nu$; T-type with $M=0$ needs $k'=0$, i.e. $\lvert B\rvert$ a function of the
+potential on the torus.
+
+**Proof.** 1. On $S_C$ the tangential covector is $d\tau+\beta_\sigma d\sigma$ and
+$\iota_Bd\mathrm{Vol}/d\psi=w\,d\sigma=\psi'\,d\alpha$. Boozer angles are characterised by
+$B^\flat\rvert_S=G\,d\varphi+I\,d\vartheta$ and $\iota_Bd\mathrm{Vol}/d\psi=\psi'\,d(\vartheta-\iota\varphi)$, so
+$\vartheta=\iota\varphi+\alpha$ and $(G+\iota I)\,d\varphi=d\tau+(\beta_\sigma-I\alpha')\,d\sigma$. Periodicity of $f$
+gives $I=I_C$; $\varphi$ gaining $2\pi$ along a line gives $G+\iota I=T_0/2\pi$. The meridian $C\times\{\tau\}$ bounds a
+disk and carries $\Delta\vartheta=2\pi$, $\Delta\varphi=0$; a line carries $\Delta\varphi=2\pi$,
+$\Delta\vartheta=2\pi\iota$, so this is the zero-linking marking. $(\sigma,\tau)\mapsto(\vartheta,\varphi)$ is a
+diffeomorphism because $\alpha'>0$.
+
+2. $M\vartheta-N\varphi=\nu\frac{2\pi}{T_0}(\tau+f)+M\alpha$. If $\nu=0$ then $M=\pm1$ and the phase is $\pm\alpha$,
+a coordinate on $C$. If $\nu\ne0$ the phase is $\frac{2\pi\nu}{T_0}\bigl(\tau+f+\frac{MT_0}{2\pi\nu}\alpha\bigr)$ and
+$f'+\frac{M(G+\iota I)}{\nu}\alpha'=\beta_\sigma+\frac{MG+NI}{\nu}\alpha'$.
+
+3. By the smooth Schoenflies theorem there is a diffeomorphism $\Psi$ of $D$ onto a round disk taking $y_0$ to $0$
+and the $C_i$ to circles; $\psi_0=\lvert\Psi\rvert^2$ is a filling with levels $C_i$. Near $C_i$ use coordinates
+$(t,\sigma)$, $t=\psi_0-\psi_0(C_i)$, and replace $t$ by $h_i(t,\sigma)=t\,[1+(a_i(\sigma)-1)\eta(t)]$, where $\eta$ is
+a cutoff equal to 1 near 0, supported in $\lvert t\rvert<\delta$, with $\sup\lvert t\eta'\rvert$ so small that
+$\partial_th_i>0$. The new function has no new critical points, closed levels, the level $C_i$, and normal
+derivative multiplied by $a_i(\sigma)>0$ on $C_i$. Choose $a_i=w_{0,i}/(c_i\alpha_i')$.
+
+4. If $S_C$ is QS in a filling, 2 gives (R) or (T) with $\alpha'>0$ determined by (1.1) when $MG+NI\ne0$; and
+$\tilde b(\tau+k)$ determines $k$ modulo the minimal period, hence $j$; the period condition and
+$\oint dk=MT_0/\nu$ (integrate (1.1), using $\oint\beta=2\pi I$) give $M/\nu=j/n$. Conversely for a candidate define
+$\alpha'$ by (1.1) (any positive density if $MG+NI=0$ or in case (R)); its integral is $2\pi$ by the same
+computation; apply 3 to both curves at once. $\square$
+
+**Check against an independent file.** X144 §5: $T_0=2\pi$, $\iota=m$, $\beta=m\epsilon^2b$, $(M,N)=(1,2m)$,
+$k=-\chi/m$. Then $G=1-mI$, $MG+NI=1+mI$, $\nu=-m$, and (1.1) gives $\alpha'=(\chi'+\kappa b_s)/(1+mI)$,
+$f'=m\epsilon^2b_s-I\alpha'$: X144's formulas exactly (hand check).
+
+**What is new.** X140 has the selection statement for vacuum closed-line fields and X144 uses it once on one torus.
+Here it is stated for force-free fields, for several tori at once, with the helicity read off from the field and the
+sign condition explicit. The consequence for 2.b: in $\mathcal K$ there is no "repeat the construction at a second
+radius" problem with the filling at all. The whole difficulty is that $F$, one function on $D\times S^1$, must be a
+travelling profile (or time-independent) on two curves.
+
+## 2. Three elementary consequences
+
+Let $\hat F_n(y)=\frac1{T_0}\int F(y,\tau)e^{-2\pi i n\tau/T_0}d\tau$. A change of section multiplies $\hat F_n$ by a
+single-valued phase, so its zeros and its winding on closed curves are intrinsic.
+
+**Lemma C1 (index).** On a T-type candidate with data $(M,N,\nu)$, $\hat F_n=0$ on $C$ unless $\nu\mid n$, and for
+$n=l\nu$ with nonzero $l$-th coefficient of $\tilde b$, $\hat F_{l\nu}$ is nowhere zero on $C$ with winding $lM$.
+On an R-type candidate $\hat F_n=0$ on $C$ for all $n\ne0$. Consequences: inside a T-type candidate with $M\ne0$ some
+$\hat F_n$ has zeros of total index $lM\neq0$; between two nested T-type candidates a common harmonic has zeros of
+total index $l_2M_2-l_1M_1$; a harmonic present on one candidate and with $\nu_2\nmid n$ vanishes identically on the
+other curve. (Proof: $\hat F_{l\nu}=\tilde b_l\,e^{2\pi i l\nu k/T_0}$ and $\oint dk=MT_0/\nu$.)
+
+**Lemma C2 (reflection).** Suppose there is a continuous $\tau_0$ on $D$ with
+$F(y,\tau_0(y)+t)=F(y,\tau_0(y)-t)$. This holds when a plane reflection $\sigma$ has $\sigma_*B=-B$ and every line
+crosses the plane (the mechanism that closes all lines in X141 and X72 §5, `first_test.md` §3). Then every T-type
+candidate has $M=0$. (Proof: $e^{2\pi in\tau_0/T_0}\hat F_n$ is real and nowhere zero on $C$, so its winding $lM$ is
+$0$.) So in these fields a QS torus is resonant, helicity $(1,\iota)$, or has $\lvert B\rvert$ a function of
+$\varphi_B$ alone.
+
+**`first_test.md` §4 (helicity locking near a non-isodynamic axisymmetric reference): verified, with one added
+hypothesis.** The argument compares homology classes on $S_\epsilon$ and on $S_0$. Hausdorff convergence does not
+give that comparison. It is valid if for small $\epsilon$ the torus $S_\epsilon$ lies in a tubular neighbourhood $U$
+of $S_0$ and $S_\epsilon\hookrightarrow U$ induces the marking-preserving isomorphism on $H_1$ (true for $C^1$
+convergence). Then: pick a regular value $v$ of $\lvert B_0\rvert$ as a function of the poloidal angle on $S_0$; the
+level curves of $\lvert B_\epsilon\rvert$ on $S_\epsilon$ at values near $v$ lie in thin rotation-invariant bands, so
+their class is a nonzero multiple of the rotation circle, which has zero linking with the axis. Hence $N=0$, $M=\pm1$.
+(CLAIM under that hypothesis; elementary.) It does not apply at the rapid-spin seed of §4, where $\lvert B_0\rvert$ is constant
+on each reference torus; there every winding occurs at first order.
+
+**Count (heuristic; confirms `first_test.md` §2 and sharpens it).** In $\mathcal K$ two T-type candidates impose that
+one function of three variables restricted to two 2-tori is in each case a function of one variable composed with a
+phase; the two phases and the two profiles are free functions of one variable. At a seed whose $F_0$ is constant on
+the reference tori the first-order problem is *formally balanced* (§5: one real function against one real function),
+but the linearised map is smoothing of infinite order, so the count gives no existence. Because the seed is rotation
+invariant, the count is balanced only when the second radius is itself counted as an unknown (§5.5).
+
+## 3. The harmonic-morphism vacuum class: two resonant tori force symmetry
+
+**Class (C7, `swarm/C7/harmonic_morphism_class.md`).** On a connected open $W\subset\mathbb R^3$ let $\zeta$ be defined
+by $N(\zeta)\cdot x=g(\zeta)$, $N=(1-\zeta^2,i(1+\zeta^2),2\zeta)$, $g$ holomorphic, and $B=\nabla\operatorname{Im}F(\zeta)\ne0$
+with $F'$ holomorphic. Two free holomorphic functions; contains López's fields and the knotted-axis examples. The
+fibres of $\zeta$ are straight segments $x=x_0(\zeta)+t\,n(\zeta)$, and $(\zeta,t)$ is a global chart of $W$. C7's
+formula (their §1, checked there to $10^{-40}$ by `hm_class.py`): with $u+i\chi=F(\zeta)$,
+$$\lvert B\rvert^{-2}=a\,(\beta+A/2)^2+a\,c^2/4 ,\tag{3.1}$$
+where $a(u,\chi)>0$ is the conformal factor of the round metric, $A,c$ are functions of $(u,\chi)$, and $\beta$ is
+constant along each field line. Field lines lie over level curves $\Gamma$ of $u$; lines in a compact invariant set are
+closed, over closed level curves. So **along the lines over one level curve, $\lvert B\rvert^{-2}$ is a quadratic
+polynomial in the line label $\beta$ with coefficients depending on the potential time $\chi$.** I rederived (3.1) in
+the form $1/F=m[(\sigma+A)^2+b^2]$, $\partial_\tau A=-\partial_cb$, lines closed iff the $\tau$-mean of the twist $b$ on
+level curves is independent of $c$ (hand derivation, agrees with C7 under $g=2h$, $E=2q$).
+
+Known: no member is QS on an open set of tori (C7); for $F=\log\zeta$ and covers not even one torus (X145
+[c88d7cfc]); one torus for general $F$ is open [fed719ab].
+
+**Theorem B.** Let $B$ be in this class on $W$. Let $T_2\subset W$ be a compact solid torus with $B$ tangent to
+$S_2=\partial T_2$, and $S_1\subset\operatorname{int}T_2$ an embedded torus tangent to $B$ bounding a solid torus
+$T_1\subset T_2$. If $\lvert B\rvert$ is constant along every field line of $S_1$ and of $S_2$, then $B=a\nabla\phi$
+for the azimuth $\phi$ of some axis. In particular a nonsymmetric field of this class has no filling in which two
+levels are resonant angular-QS tori (helicities $(1,\iota)$; versions (I) and (C) coincide here since both are
+resonant).
+
+**Proof.** *Step 1: $u$ is not constant on $S_1$.* $du$ is a closed 1-form on $W$ with $du(B)=0$ and $du(n)=0$. If
+$du\rvert_{S_1}=0$, the compact $S_1$ is a leaf of $\ker du=\operatorname{span}(B,n)$ and contains the whole fibre through
+each of its points. A fibre is an open straight segment, relatively closed in $W$; it cannot lie in a compact subset
+of $W$. Contradiction.
+
+*Step 2: three lines over one level curve.* By Step 1 the set $U_1\subset S_1$ where $du\rvert_{S_1}\ne0$ is open
+and nonempty. Let $x\in U_1$. The fibre direction $n$ is orthogonal to $B$ and $du(n)=0$; if $n\in T_xS_1$ then
+$T_xS_1=\operatorname{span}(B,n)\subset\ker du$, contradicting $x\in U_1$. So the fibre crosses $S_1$ transversally
+at $x$. One side of it enters $T_1$ and, $T_1$ being compact in $W$, leaves it
+at a second point $x'\in S_1$. The other side enters $T_2\setminus T_1$ and leaves it at a third point $x''$ on
+$S_1$ or on $S_2$. The fibre stays in $W$ throughout because $T_2\subset W$. The three points have the same $\zeta$
+and distinct $t$. Their field lines $\ell,\ell',\ell''$ lie in compact invariant sets, so they are closed and lie
+over closed level curves (C7 §1); having a common value of $\zeta$, they lie over the same closed level curve
+$\Gamma$, with three distinct labels $\beta_1,\beta_2,\beta_3$.
+
+*Step 3: Vandermonde.* On each of the three lines $\lvert B\rvert^{-2}$ is constant: for all $\chi$ on $\Gamma$,
+$a\beta_i^2+aA\beta_i+a(A^2+c^2)/4=\kappa_i$, $i=1,2,3$. The matrix $(\beta_i^2,\beta_i,1)$ is invertible, so
+$a$, $aA$, $a(A^2+c^2)$ are constant on $\Gamma$. By (3.1), $\lvert B\rvert$ is then constant along **every** field
+line over $\Gamma$, i.e. $B\cdot\nabla\lvert B\rvert=0$ on $\zeta^{-1}(\Gamma)$.
+
+*Step 4.* Moving $x$ in $U_1$ across the level curves of $u\rvert_{S_1}$ moves $\Gamma$ through an open set of
+level curves, so
+$B\cdot\nabla\lvert B\rvert=0$ on a nonempty open subset of $W$, hence on $W$ by analyticity. Fact [edee85c6]
+(ACCEPTED) gives $\Phi=ax_3+b$ or $a(\phi+\lambda x_3)+b$. A compact invariant torus bounding $T$ has
+$\int_TB_3=\oint_{\partial T}x_3\,B\cdot n=0$, which excludes the translation field and $\lambda\ne0$. $\square$
+
+**Remarks.** (i) The proof needs only three points of $S_1\cup S_2$ on one fibre, for an open set of fibres. One
+torus gives two. *A single resonant torus is excluded as soon as an open set of fibres meets it three times inside
+$W$* (a line through the hole of the torus does, if $W$ contains that chord). (ii) The López subclass was already
+closed by X145 for one torus; Theorem B is for general $(F,g)$.
+
+**Where this route stops.** For any two nested invariant tori in the class and each level curve $\Gamma_u$ in the
+common range there are four lines $\beta_i(u)$ over $\Gamma_u$, two on each torus. Since (3.1) is quadratic in
+$\beta$, its third divided difference vanishes:
+$$\sum_{i=1}^4\lambda_i(u)\,\lvert B\rvert^{-2}\bigl(u,\beta_i(u),\chi\bigr)=0\quad\text{for all }\chi,\qquad
+\lambda_i=\prod_{l\ne i}(\beta_i-\beta_l)^{-1}.\tag{3.2}$$
+For T-type tori this is a linear relation among four translates of the two profiles for every $u$. For profiles with
+one harmonic it is one real and one complex equation per $u$ and is not contradictory by itself; it has to be combined
+with the Liouville equation for $a$ and the equations for $A,c$. Mixed (R,T) and (T,T) pairs in this class are
+**not decided**. Evidence for (3.2): exact consequence of (3.1).
+
+## 4. The rapid-spin seed (X144 chart): first-order reduction
+
+X144's chart (`swarm/X144/transverse.md` §1–3): labels $y=re^{is}$ in the unit disk, time $t=m\tau$, parameters
+$\sigma$ (bending) and $\kappa$, $\nu=\sigma+\kappa$, scaled strength $F=\log h/2\kappa$. The seed has
+$F_0=\lvert y\rvert^2/2$, constant on every line. At $\sigma=0$ the seed is exact for every $\kappa$, so the bulk
+error is $O(\kappa\sigma)$ and to first order in $\nu$ the zero-mean part of any solution of the bulk equations is a
+homogeneous solution of X144 (9): $\tilde\eta=\nabla\phi$, $\phi$ harmonic in $y$ for each time frequency. With X144
+(7), (10) and the seed error $\sigma r\cos(s+t)$, the time-dependent part of $F$ on the label circle $r=\rho$ is
+$$\nu\sum_{n\ne0}\mathfrak F_n(\rho e^{is})\,e^{int}+o(\nu),\qquad
+\mathfrak F_n(\rho e^{is})=\sum_j\bigl(\lvert j\rvert+n(n-2\operatorname{sign}j)\bigr)\rho^{\lvert j\rvert}\hat\phi_{j,n}e^{ijs}
+\;+\;\delta_{n,\pm1}\tfrac{\sigma}{2\nu}\rho e^{\pm is}.$$
+The multiplier vanishes only at $(j,n)=\pm(1,1)$. So each $\mathfrak F_n$ is a complex harmonic function on the disk,
+free except that
+$$\mathfrak F_1=P(z)+\overline{N(z)},\qquad P'(0)=\frac{\sigma}{2\nu}\neq0,\qquad N(0)=0 ,\tag{4.1}$$
+$P,N$ holomorphic. (The $j=0$ mode is free in the limiting system and constrained at higher order; all statements
+below hold for every $P(0)$.)
+
+**First-order conditions (formal, CLAIM).** Let $S_C$ be QS tori of the perturbed fields with $C\to C_0$.
+- R-type would need $\mathfrak F_1=0$ on $C_0$, hence $\mathfrak F_1\equiv0$: impossible when $\sigma\ne0$.
+- T-type needs $F_0=\lvert y\rvert^2/2$ constant on $C_0$, so $C_0$ is a circle $\lvert y\rvert=\rho$; the mean
+  displacement of $C$ absorbs the time mean; and $\mathfrak F_n(\rho e^{is})=\beta_ne^{inK(s)}$ for all $n$.
+  In particular **$\lvert\mathfrak F_1\rvert$ is a nonzero constant on $\lvert z\rvert=\rho$**.
+- The winding $w$ of $\mathfrak F_1$ on the circle gives the helicity $(M,N)=(w,m(w-1))/\gcd(w,m)$ (§1 with
+  $T_0=2\pi$, $n=m$, $j=w$): $w=1$ is $(1,0)$, $w=-1$ is X144's $(1,2m)$, $w=0$ is $(0,1)$.
+
+X144's torus is the case $\mathfrak F_1\rvert_{\lvert z\rvert=1}\propto E=z(1+az^2)/(z^2+a)$, $w=-1$.
+
+So two QS tori at first order need: **a complex harmonic function $\mathfrak F=P+\bar N$ on the closed unit disk with
+constant modulus on two circles**, say $\lvert\mathfrak F\rvert=1$ on $\lvert z\rvert=1$ and $=k$ on
+$\lvert z\rvert=r<1$, with $P'(0)\ne0$. This is necessary, not sufficient (the other harmonics must lock to
+$e^{inK}$, and higher orders are untouched). Monomials $cz^n$, $c\bar z^n$ are solutions on all circles; with
+$P'(0)\ne0$ only $cz$, the pure bending term, which is the helically symmetric first-order field.
+
+## 5. The two-circle problem
+
+Notation: $\tilde n(z)=\overline{N(1/\bar z)}$, holomorphic outside the disk, zero at $\infty$.
+$A=P+\tilde n$ equals $\mathfrak F$ on $\lvert z\rvert=1$ and $C=P+\tilde n(z/r^2)$ equals $\mathfrak F$ on
+$\lvert z\rvert=r$. $k<1$ unless $\mathfrak F$ is constant ($\lvert\mathfrak F\rvert^2$ is subharmonic).
+
+### 5.1 Rational data
+
+Let $P,N$ be rational. Then $A$ is rational and unimodular on the circle:
+$$A=c\,z^d\prod_{i=1}^a\frac{z-\alpha_i}{1-\bar\alpha_iz}\prod_{j=1}^e\frac{1-\bar\beta_jz}{z-\beta_j},\qquad
+0<\lvert\alpha_i\rvert,\lvert\beta_j\rvert<1,\quad d\in\mathbb Z,\quad w=d+a-e ,$$
+$w$ the winding of $\mathfrak F$ on $\lvert z\rvert=1$. $d>0$ iff $P$ has a pole at $\infty$ (then
+$P(0)+\overline{N(\infty)}=0$); $d<0$ iff $N$ has a pole at $\infty$.
+
+**Theorem D.** Let $\mathfrak F=P+\bar N$ be nonconstant with rational $P,N$ and constant modulus $1$ on
+$\lvert z\rvert=1$ and $k$ on $\lvert z\rvert=r$, $0<r<1$. Then
+1. $d\ne0$;
+2. $w\neq0$, $\operatorname{sign}w=\operatorname{sign}d$, $k=r^{\lvert w\rvert}$, and $\mathfrak F$ has the same
+   winding $w$ on $\lvert z\rvert=r$;
+3. if $d\ge2$ then $P(z)-P(0)=O(z^d)$, in particular $P'(0)=0$; if $d\le-2$ then $N(z)=O(z^{\lvert d\rvert})$;
+4. if $d\ge1$ then either $\mathfrak F=cz^d$ or $e\ge d+1$ (and $e\ge d+2$ if $a=e$); mirror statement for $d\le-1$;
+5. if $N=0$ or $P$ is constant, $\mathfrak F$ is a monomial (no rationality assumption needed).
+
+**Proof.** $C$ has exactly the poles: $1/\bar\alpha_i$ (from $P$), $r^2\beta_j$ (from $\tilde n(z/r^2)$), $\infty$ of
+order $d$ if $d>0$, $0$ of order $\lvert d\rvert$ if $d<0$. $\lvert C\rvert=k\ne0$ on $\lvert z\rvert=r$ means
+$C(z)\overline{C(r^2/\bar z)}=k^2$, so the zeros of $C$ are the reflections of its poles in that circle:
+$$C=c'\,z^d\prod_i\frac{z-r^2\alpha_i}{1-\bar\alpha_iz}\prod_j\frac{1-\bar\beta_jz}{z-r^2\beta_j}=:c'B_r,\qquad
+\lvert B_r\rvert=r^{w}\text{ on }\lvert z\rvert=r .$$
+With $g=\prod_j(1-\bar\beta_jz)/\prod_i(1-\bar\alpha_iz)$ and $\hat g(z)=1/\overline{g(1/\bar z)}$ this is
+$A=c\,z^wg(z)\hat g(z)$, $C=c'z^wg(z)\hat g(z/r^2)$; $g$ has no zeros or poles in the closed disk, $\hat g(z/r^2)$ none
+in $\lvert z\rvert\ge r^2$, so $C$ has winding $w$ on $\lvert z\rvert=r$.
+
+*$d=0$.* $C(\infty)=P(\infty)=A(\infty)$ gives $c'=c$. $\tilde n$ is holomorphic at $0$, so
+$C(0)=P(0)+\tilde n(0)=A(0)\ne0$, which gives $c'r^{2(a-e)}=c$. Hence $a=e$, $w=0$, $k=1$, and $\mathfrak F$ is
+constant. This proves 1.
+
+*$d\ge1$.* $C-A=\tilde n(z/r^2)-\tilde n(z)\to0$ at $\infty$, and both have leading term $z^d$ there with
+coefficients $c'\kappa,c\kappa$: $c'=c$, $k=r^w$, so $w\ge1$. *$d\le-1$:* apply this to $\bar{\mathfrak F}$, whose
+boundary function is $1/A$. This proves 2.
+
+*3.* For $d\ge2$: $A-C=c\,z^d(B-B_r)=O(z^d)$ at $0$, and $A-C=\tilde n(z)-\tilde n(z/r^2)=\sum_l\tilde n_l(1-r^{-2l})z^l$,
+so $\tilde n_l=0$ for $1\le l\le d-1$; $A=O(z^d)$ then gives $p_l=0$ for $1\le l\le d-1$.
+
+*4.* $A-C=c\,z^wg(z)\hat\Psi(z)$ with $\hat\Psi=\hat g(z)-\hat g(z/r^2)$, and $A-C$ has poles only at
+$\beta_j,r^2\beta_j$ and vanishes at $\infty$. So $\hat\Psi$ vanishes at the $a$ poles of $g$ and to order $d+1$ at
+$\infty$. Its poles are at $\beta_j$, $r^2\beta_j$ and, if $a>e$, at $0$ with order $a-e$; if $a=e$ it has a zero at
+$0$. Unless $\hat\Psi\equiv0$ (then $\hat g$ is constant and $A=cz^d$), zeros $\le$ poles gives $e\ge d+1$, resp.
+$e\ge d+2$.
+
+*5.* $P$ holomorphic on the closed disk and unimodular on the circle is a finite Blaschke product, so rational with
+$e=0$, $d\ge0$; apply 1 and 4. $\square$
+
+**Corollaries for §4.** (a) With $P'(0)\ne0$: $d=1$ and $w\ge1$, or $d\le-1$ and $w\le-1$. (b) Both circles carry
+the same winding, so the same helicity: **for rational first-order data only version (C) can occur**. (c) The X144
+waveform has $d=1$, $a=0$, $e=2$, $w=-1$: **no second first-order QS circle**, at any radius. The same holds for
+every rational QH-type ($w<0$) waveform whose antiholomorphic part $N$ is bounded at $\infty$, and for every
+rational waveform with $A(0)\ne0,\infty$. (d) A QA-type ($w=1$) pair with rational data needs $d=1$, hence $a=e\ge3$: at
+least three poles of $N$ and three zeros of $A$ in the punctured disk.
+
+**The remaining system ($d=1$, simple nonzero $\alpha_i,\beta_j$).** The second circle is equivalent to
+$$\Lambda(\alpha_i)=1\ (i\le a),\qquad\Lambda(\beta_j)=r^{-2w}\ (j\le e),\qquad\Lambda(z)=\frac{g(r^2z)}{g(z)} ,\tag{5.1}$$
+(residues of $C$ and $cB_r$ agree at every pole; the difference is then a constant, which vanishes at $0$ because
+$A(0)=C(0)=0$). (5.1) implies $s_1:=\sum\alpha_i-\sum\beta_j=0$. For $d=0$ the same residue conditions are
+inconsistent (Theorem D.1).
+
+**The smallest case is empty (hand proof).** By D.4 the smallest size with $a>e$ is $(a,e)=(3,2)$, $w=2$. Put
+$q=r^2$, $\bar p(z)=\prod_i(1-\bar\alpha_iz)$, $\bar b(z)=\prod_j(1-\bar\beta_jz)$, and let $e_k,f_k$ be the elementary
+symmetric functions of the $\alpha_i$ and the $\beta_j$. Then $\Lambda-1=N_1/(\bar p(qz)\bar b(z))$ with
+$N_1=\bar p(z)\bar b(qz)-\bar p(qz)\bar b(z)$ of degree $\le5$. By (5.1) and $s_1=0$, $N_1$ vanishes to second order
+at $0$ and at the three $\alpha_i$, so $N_1=\kappa z^2(z^3-e_1z^2+e_2z-e_3)$. Comparing coefficients:
+$z^5$: $\kappa=-\bar e_3\bar f_2q^2(1-q)$; $z^4$: $(1+q)\bar f_1=q\bar f_2e_1$, and $e_1=f_1$, so $f_1=0$ or
+$\lvert f_2\rvert=(1+q)/q>1$, hence $e_1=f_1=0$; $z^3$: then $1+q+q^2=q^2\bar f_2e_2$, so
+$\lvert e_2\rvert\lvert f_2\rvert=(1+q+q^2)/q^2>3$, impossible for points in the unit disk
+($\lvert e_2\rvert<3$, $\lvert f_2\rvert<1$). So there is no solution with $d=1$, $(a,e)=(3,2)$, real or complex,
+for any $r$. The cancellation of one term at $z^4$ is special to $a=3$; for $a\ge4$ the same comparison involves
+$\sum1/\alpha_i$, which is not bounded, and I found no general argument.
+
+**Checks.** `checks/rational_reduction_check.py` → `rational_reduction_check.txt`: on 12 random rational data, 40
+digits: the two residue-ratio formulas behind (5.1) to $10^{-29}$ or better; $C(0)=A(0)$ and
+$B_r(0)=r^{2(a-e)}A(0)/c$ for $d=0$ to $10^{-39}$; $\lvert B_r\rvert=r^w$ on $\lvert z\rvert=r$ to $10^{-40}$; $C$
+against a direct Fourier evaluation of the Poisson extension to $3\cdot10^{-9}$ (truncation at 60 modes); the
+$1/z$ coefficient identities to $3\cdot10^{-13}$ (finite evaluation point). PASS. These are identity checks of the
+algebra, not of the theorem.
+
+### 5.2 Local rigidity of monomials (any analytic data)
+
+**Lemma E.** Fix $w\in\mathbb Z\setminus\{0\}$ and $0<r<1$. There is $\varepsilon(w,r)>0$ such that if
+$\mathfrak F\rvert_{\lvert z\rvert=1}=e^{i(ws+\theta_0+\tilde\theta(s))}$ with $\tilde\theta$ real of mean zero and
+$\sum_m\lvert\hat{\tilde\theta}_m\rvert<\varepsilon$, and $\lvert\mathfrak F\rvert$ is constant on
+$\lvert z\rvert=r$, then $\tilde\theta=0$.
+
+**Proof.** Let $X_a$ be the real mean-zero functions with $\sum\lvert\hat\theta_m\rvert e^{a\lvert m\rvert}<\infty$,
+$t_1=\log(1/r)$, and $\mathcal G(\tilde\theta)$ the non-constant part of
+$\lvert e^{-t_1\lvert D\rvert}e^{i(ws+\tilde\theta)}\rvert^2$. Since $\lvert j+m\rvert+\lvert j\rvert\ge\lvert m\rvert$,
+$\mathcal G$ is an analytic map $X_0\to X_{t_1}$. Its derivative at $0$ is the Fourier multiplier
+$i\,e^{-\lvert w\rvert t_1}\bigl(e^{-\lvert w+m\rvert t_1}-e^{-\lvert w-m\rvert t_1}\bigr)$, which is nonzero for
+$m\ne0$ and comparable to $e^{-\lvert m\rvert t_1}$, hence an isomorphism $X_0\to X_{t_1}$. The inverse function
+theorem gives local injectivity. $\square$
+
+So a first-order field whose $\mathfrak F_1$ is close to the bending term $cz$ in this norm has no second QS
+circle. The neighbourhood is not quantified.
+
+### 5.2b Two moment identities (any data)
+
+Write $\mathfrak F(\rho e^{is})=\sum_ju_j\rho^{\lvert j\rvert}e^{ijs}$ and $\pi_j=\lvert u_j\rvert^2$. On a circle
+where $\mathfrak F=\kappa e^{i\Theta(s)}$, the mean of $\lvert\mathfrak F\rvert^2$ is $\kappa^2$ and the mean of
+$\operatorname{Im}(\bar{\mathfrak F}\partial_s\mathfrak F)$ is $\kappa^2$ times the winding.
+
+**Lemma F.** Let $\mathfrak F$ have constant modulus on $\lvert z\rvert=1$ and on $\lvert z\rvert=r$, with windings
+$w$ and $w_r$. Then $\sum_j(j-w)\pi_j=0$ and $\sum_j(j-w_r)r^{2\lvert j\rvert}\pi_j=0$. If $w_r=w\ge1$, then
+$$\sum_j(j-w)\bigl(r^{2\lvert j\rvert}-r^{2w}\bigr)\pi_j=0 ,$$
+and every term is $\le0$ except those with $j<-w$, with equality only for $j=\pm w$. So if in addition $u_j=0$ for
+all $j<-w$ (i.e. $N$ is a polynomial of degree $\le w$), then $\mathfrak F=cz^w$. Mirror statement for
+$w_r=w\le-1$: a non-monomial solution needs $u_j\ne0$ for some $j>\lvert w\rvert$.
+
+**Proof.** The four means give $\sum\pi_j=1$, $\sum j\pi_j=w$, $\sum r^{2\lvert j\rvert}\pi_j=k^2$,
+$\sum jr^{2\lvert j\rvert}\pi_j=k^2w_r$. Expand the product. If all terms are $\le0$ then $\pi$ is carried by
+$j=\pm w$, and a unimodular $u_wz^w+u_{-w}\bar z^w$ has $u_wu_{-w}=0$. $\square$
+
+Consequence for §4, without rationality: if the holomorphic part is the bending term alone, $P=P(0)+bz$, then no
+pair of circles carries winding $-1$ on both (the QH-type winding of X144), whatever $N$ is. For rational data
+the hypothesis $w_r=w$ always holds (Theorem D.2), so a rational QA-type pair needs modes of $N$ of order $\ge2$.
+
+### 5.3 Exact reformulation (for a future proof)
+
+Every analytic unimodular $A$ of winding $w$ is $c\,z^wg/\bar g$ on the circle with $g$ holomorphic and zero-free on
+the closed disk, $g(0)=1$ (Wiener–Hopf). If, on $\lvert z\rvert=1$,
+$$z^w\,\frac{g(z)-r^{2w}g(r^2z)}{\overline{g(z)}}\in H_{+,0},\qquad
+z^{-w}\,\overline{g(z)}\,\frac{g(r^2z)-g(z)}{g(z)g(r^2z)}\in H_{+,0}\tag{5.2}$$
+($H_{+,0}$: boundary values of holomorphic functions in the disk vanishing at $0$), then the harmonic extension has
+modulus $r^w$ on $\lvert z\rvert=r$, and the two expressions are $(P(z)-P(r^2z))/c$ and
+$(N(z)-N(r^2z))/\bar c$. For rational data (5.2) is also necessary (this is the proof of Theorem D). For
+non-rational data necessity is not shown: the winding on the inner circle could differ by zeros of $\mathfrak F$
+between the circles. In the limit $r\to1$ (5.2) becomes, with $\ell=zg'/g$: $\lvert\ell\rvert^2=w\sum_jP_{\beta_j}$ and
+$\lvert\ell+w\rvert^2=w\,(d+\sum_iP_{\alpha_i})$ on the circle for rational data ($P_\gamma$ Poisson kernels), a
+Serrin-type overdetermined problem ($\lvert\mathfrak F\rvert$ and its normal derivative both constant on one circle). For $(d,a,e)=(0,2,1)$ this limit gives $\lvert\beta\rvert^2=2/(1+\lvert\alpha_1\alpha_2\rvert^2)>1$
+by hand, consistent with Theorem D.1. Evidence: derived by hand, not checked by machine.
+
+### 5.4 Numerical exploration (float64; no root found proves nothing)
+
+All through `swarm/sw run`, all finished. Each search solves the square real system at fixed $r$ by `scipy` hybrid
+Newton from random starts and keeps roots with residual $<10^{-11}$ whose points are distinct, nonzero and inside the
+disk by $10^{-4}$.
+
+| file | class | cases | result |
+|---|---|---|---|
+| `checks/two_circle_real.py` → `.txt` | $d=0$, real $\alpha,\beta$ | 10 pairs $(a,e)$, $a\le6$; $r\in\{0.3,0.5,0.7,0.9\}$; 300 starts | 0 admissible roots in all 40 cases (as Theorem D.1 requires) |
+| `checks/two_circle_d1_fixed_r.py` → `.txt` | $d=1$, real $\alpha,\beta$, system (5.1) | 12 pairs $(a,e)$, $a\le6$; $r\in\{0.3,0.5,0.7,0.9,0.97\}$; 300 starts | 0 admissible roots in all 60 cases |
+| `checks/two_circle_odd.py` → `.txt` | $d=1$, $A=zR(z^2)$, real zeros and poles of $R$ (X144's symmetry class) | 10 pairs $(a',e')$, $a'\le5$; five radii; 300 starts | 0 admissible roots in all 50 cases; sanity line: X144 waveform has spread of $\lvert\mathfrak F\rvert$ $2\cdot10^{-15}$ at $\rho=1$ and $0.152$ at $\rho=0.8$ |
+
+In every case most runs converge, always to degenerate configurations (a zero cancelling a pole, or a point at the
+origin), i.e. to monomials. The searches cover only real configurations with at most 11 points and are not exhaustive
+in any sense.
+
+### 5.5 What is open here
+
+**Conjecture (two-circle).** A complex harmonic function on the closed disk with constant modulus on two concentric
+circles is a monomial $cz^n$ or $c\bar z^n$.
+
+Status (all CLAIM, with complete proofs above): true for holomorphic or antiholomorphic $\mathfrak F$; for
+rational data with $d=0$; for rational data with $d=1$, $(a,e)=(3,2)$; near monomials (Lemma E); when the
+windings agree, $w_r=w\ge1$, and $N$ is a polynomial of degree $\le w$ (Lemma F). Open: rational $d=\pm1$ (system (5.1)) and non-rational data. Dimension count for (5.1): in the complex
+class $2(a+e)$ real equations for $2(a+e)$ unknowns after removing the rotation and counting $r$, so isolated radii
+are not excluded; in the real class $a+e$ equations for $a+e+1$ unknowns, so curves of solutions are not excluded
+by counting. The searches saw none. If the conjecture holds, then at the rapid-spin seed two first-order QS tori
+force $\mathfrak F_1=cz$ and then all harmonics $\mathfrak F_n=\beta_nz^n$: the first-order field is helically
+symmetric on every torus. That would be first-order rigidity in a regime where, unlike near
+$\nabla\phi$ (X142), the reference tori carry constant $\lvert B\rvert$ and the helicity is not locked.
+
+## 6. What this says about the structure of the problem
+
+1. In closed-line constant-pressure fields the filling is free and costs nothing (Prop. A). Every earlier difficulty
+   attributed to "the second radius" is a difficulty about $\lvert B\rvert^2$ on line space: two curves on which one
+   function on $D\times S^1$ degenerates to one variable.
+2. Resonant pairs and transverse pairs are different problems. Resonant: $F$ is time-independent on two curves; in
+   the harmonic-morphism class this is rigid because $1/F$ is quadratic in the label along a level curve and two
+   tori give three or four labels (Theorem B). Transverse: a travelling profile on two curves; the index lemma shows
+   the harmonics must wind, and reflection-closed fields, the only cheap source of closed lines, allow no winding.
+3. At a seed with constant $\lvert B\rvert$ on its tori the first-order problem is clean: constant modulus of a
+   harmonic function on two circles. The bending term fixes the holomorphic derivative at the axis. The only known
+   QS torus in that regime (X144) sits on a branch ($d=1$, $w=-1$) on which a second circle is impossible for
+   rational data, and both circles must carry the same helicity. So in this regime version (I) is excluded at first
+   order for rational data, and version (C) is reduced to system (5.1).
+4. X167's accepted filled interval (INBOX 15:03) is a same-helicity family with shear, not two isolated tori. Nothing
+   here uses it. In class $\mathcal K$ there is no shear and no flat gluing, so the two questions do not meet.
+
+## 7. What failed, and why (exact scope)
+
+- **Discrete symmetry carrying one torus to a nested one**: an isometry cannot map a solid torus onto a proper
+  sub-torus (volume), nor can a homothety (shortest length of the core class); Möbius maps do not preserve the
+  equations. Hand arguments only.
+- **Congruent sections in the line-time chart**: forces a one-parameter group, i.e. symmetry.
+- **Homogeneous degree-0 potentials** (Baird–Wood with $g=0$), and the **Kerr congruence** ($g\propto i a\zeta$) with
+  azimuthal potential about a perpendicular axis: lines close,
+  $1/F=\sin^2\!\alpha\,[\sigma^2+a^2\sin^2\!\alpha+2a\sigma\sin\alpha\cos\alpha\cos\tau-a^2\sin^4\!\alpha\cos^2\!\tau]$,
+  no candidates (hand computation, not machine checked).
+- **Sign or maximum-principle arguments on line space**: cannot work in general, since X142's first-order two-trace
+  solutions exist.
+- **Weak QS at constant pressure** (would give QS tori by choice of filling): needs invariance of $F$ under a field
+  $a(y)\partial_\tau+v(y)$, a function of three variables; more overdetermined than 2.b itself.
+- **Planar-poloidal fields with axisymmetric total pressure**: an axisymmetric leaf would be QA automatically, but
+  unique continuation is expected to force symmetry (heuristic; not pursued).
+- **Near $\nabla\phi$ inside the Baird–Wood class**: first-order resonant condition forces trivial data (hand).
+- **Proof of the two-circle conjecture**: residue and counting arguments settle $d=0$ only; for $d=1$ every such
+  identity I tried is consistent (it yields $s_1=0$ instead of a contradiction). Positivity in the reproducing-kernel
+  form $\sum_n\frac{1-r^{2n}}n\lvert s_n\rvert^2=2we\log\frac1r$ gives only $e\ge1$, $w\ge1$.
+- **Mixed and transverse pairs in the harmonic-morphism class**: stop at (3.2).
+- **Searches**: a truncated-Fourier Levenberg–Marquardt search and two bounded least-squares searches in the complex
+  rational class were badly posed (see §8 and NOTES); they are not evidence and their scripts were removed.
+
+## 8. Unfinished runs and cluster requests
+
+- One run was stopped by the 900 s limit with no output: the first truncated-Fourier search (`two_circle.py 0.6`,
+  in commit bbb4f71, since removed). **Unfinished, not a result.**
+- Two bounded least-squares searches (`two_circle_rational.py 300`, `two_circle_pole_inf.py 200`, same commit)
+  finished but were uninformative: no minimiser passed the admissibility filter, and the one "root" reported was a
+  near-monomial with merging zeros (spread $4.9\cdot10^{-6}$). Superseded by §5.4.
+- No cluster requests. No process is running.
+
+## 9. Not pursued; what to try next
+
+1. **Two-circle conjecture, $d=1$.** Either a proof for system (5.1) (the real class is balanced at fixed $r$, so an
+   inequality is needed; the $r\to1$ form in §5.3 is the cleanest), or an exact search: (5.1) is polynomial, so for
+   $(a,e)=(3,2)$ and $(3,3)$ a Gröbner or resultant computation would list all real solutions. Then non-rational
+   data: show that zeros of $\mathfrak F$ between the circles cannot change the winding.
+2. **Second order at the rapid-spin seed.** Even a first-order pair would meet the forced $n=2$ time harmonic, the
+   same place where X142's branches stop.
+3. **Harmonic-morphism class, one resonant torus for general $(F,g)$** [fed719ab]: by Remark (i) it is enough to
+   find a third intersection of the fibres with the torus; otherwise the two-label problem
+   $a(\beta_\pm+A/2)^2+ac^2/4=\kappa_\pm$ on each level curve, with the Liouville equation.
+4. **(3.2) with one-harmonic profiles** as an ODE system in $u$.
+5. **X148's two-radii question** in the pressure construction was not looked at.
+6. A force-free (non-vacuum) closed-line class with an explicit $F$ on line space, to test Prop. A.4 for transverse
+   pairs away from perturbation theory. None is known to me.
+
+## Files
+
+- `result.md` (this file), `NOTES.md`.
+- `checks/rational_reduction_check.py`, `.txt`: identity checks for Theorem D, 40 digits, PASS.
+- `checks/two_circle_real.py`, `checks/two_circle_d1_fixed_r.py`, `checks/two_circle_odd.py` with `.txt` outputs:
+  float64 searches of §5.4.
+- Rule issues: none found.
