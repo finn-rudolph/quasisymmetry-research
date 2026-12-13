@@ -24,6 +24,8 @@ The lower solution has the displayed pair and
 $$
  \mathrm{pp}=n^2[(A^2-1)r^2 x+2r-A/2].
 $$
+In particular the force-free P5 obstruction cannot be lowered to P4 for local data. Take $A=2$, $r=1/6$, $x=8$. Then $\mathrm{pp}=0$ and $V=n/36\ne0$, and the lower triangular solution satisfies all three P4 rows. All higher pressure coefficients can be set to zero at this level. This control says nothing about spatial closure.
+
 Use $F=F_4/n$ and $D_0=D_4/n$ from [M23 §7](../M23/theorem.md#L201), replacing $\nu$ by $n$. In particular
 $$
  F=(A^2-1)(12Ar^4x^2+4Ar^2x^2-8r^3x^2+8r^2 x-2x)-3A+8r .
