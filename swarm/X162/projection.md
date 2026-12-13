@@ -178,6 +178,12 @@ $$
 $$
 This is impossible since $A\ne0$. Unknown second-order coefficients were arbitrary **functions of $Z$** before cancellation. The check uses just normalized jets up to this order and the first two $\mathcal Q,\mathcal C$ solves. In particular $Z$ has remained a formal variable throughout.
 
+**Earlier finish if the pressure slope differs from $-4/3$.** At $g=-1$ take one more first-order equation, omitted in the preceding quadratic argument. With the same $V,B,d_0$, [corner.txt](corner.txt) gives
+$$
+ \mathcal M_1=Z T_*(3+18b_{20})/n .
+$$
+Consequently $b_{20}=-1/6$. Now $E=5/2$ and $d_0=2+2E-2b_{20}-\mathrm{pp}$ force $\mathrm{pp}=-4/3$, as also follows from [X161's first-order solves](../X161/diagonal.md#L98). In particular a force-free field cannot reach this last residue even without the quadratic comparison. This uses Riccati through order two to identify $T_1$ and the scaled rows only through order one.
+
 ### Comparison after the formal lift
 
 Use the [coefficient lift](fields.md#a-single-formal-change-for-two-uses) at the now regular corner. In these coefficients $\partial=(X-U)H\partial_H$, with $H/t$ having transcendental initial value $Z_0$. Now let $A,B,F$ denote growing cosine amplitudes in $Ha_{11}/(jn),H^2 a_{22}/(jn^2),H^3 a_{33}/(jn^3)$ respectively. These are fixed multiples of $Z_0,Z_0^2,Z_0^3$, with $A=A_+Z_0\ne0$. The opposite first amplitude has order two after scaling.

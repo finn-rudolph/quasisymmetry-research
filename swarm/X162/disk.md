@@ -32,7 +32,7 @@ $$
  R^{-1}(S-\langle S\rangle_\theta),\qquad
  H=\beta-\beta_{\rm part},\qquad (D+\omega R)H=0,\quad \langle H\rangle_\theta=0 .
 $$
-The inverse has zero mean and is smooth by the rotation integral in geometry §4. This $H$ denotes a difference, distinct from X152's longitudinal combination. The transformation of the centered difference is just composition. In a constant-speed interval it shifts $\theta-nl$ by a flux function. It preserves the first active degree and can mix lower pairs into **higher degrees of the same angular index**. All such higher coefficients are allowed. No vanishing condition on them follows from the gauge.
+The inverse has zero mean and is smooth by the rotation integral in geometry §4. This $H$ denotes a difference, distinct from X152's longitudinal combination. In fact $H=w r_h$ for [the smooth potential](geometry.md#a-smooth-potential-for-the-fluctuating-covector). Averaging the transport of $H$ over $l$ gives $\omega R\bar H=0$. Since $\omega\ne0$ and the angular mean vanishes, $\bar H=0$. Thus $H\,d\psi=\alpha-\bar\alpha=r_h\,d\Psi$, proving the equality. The transformation of the centered difference is just composition. In a constant-speed interval it shifts $\theta-nl$ by a flux function. It preserves the first active degree and can mix lower pairs into **higher degrees of the same angular index**. All such higher coefficients are allowed. No vanishing condition on them follows from the gauge.
 
 ## 2. Transport including accumulating plateaus
 

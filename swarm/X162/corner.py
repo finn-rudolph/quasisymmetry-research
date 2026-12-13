@@ -80,6 +80,13 @@ def check(tab, g):
     assert v1==2*Z*T*h*(9-d)-Z*Z*A/2
     # c1=0, so d=26/3 and B=0.
     sol=dict(V=v1,dV=euler(v1),B=r.z)
+    # Optional pressure test. No use of this constraint in the
+    # quadratic comparison. Here E=5/2 and d0=26/3.
+    m1=r.sub(r.sub(row[1]["M"],**sol),d0=Q(26,3)*r.o)
+    assert m1==Z*T*h*(3+18*r.g["b20"])
+    pressure=r.sub(fixed["pp"],d0=Q(26,3)*r.o,b20=-Q(1,6)*r.o)
+    assert pressure==r.o*(-Q(4,3))
+    print("[t]M",m1,"forces pp",pressure)
     second=row[2]
     eq=second["N"]+(127*second["Q"]-56*T*second["C"]+2*second["M"])/15
     eq=r.sub(r.sub(eq,**sol),d0=Q(26,3)*r.o)

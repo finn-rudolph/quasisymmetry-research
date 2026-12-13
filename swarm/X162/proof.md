@@ -14,7 +14,12 @@ Use [Question 1](../../OPEN_QUESTIONS.md#L25). Let a smooth nonvanishing Euclide
 $$
  K=N\partial_{\vartheta_B}+M\partial_{\varphi_B}
 $$
-has least period $2\pi$, preserves $F$, volume and $B$, and is tangent to the given leaves. Write $A=B\cdot K$ and $d\Psi=\iota_K\iota_B\Omega=w_s\,ds$. Both $A,w_s$ are flux functions. Where $w_s\ne0$, force balance gives $\mathcal L_K\alpha=-h\,d\Psi$ with $Bh=0$ and zero action mean. The defect $h$ can vary between closed lines. See [S6, 47–83](../../rounds/R22/strategy/strategy.tex#L47), [Q5 §1a](../../rounds/R22/strategy/REVIEW.md#L26) and [the coframe check](geometry.md#1-the-regular-interval).
+has least period $2\pi$, preserves $F$, volume and $B$, and is tangent to the given leaves. Write $A=B\cdot K$ and $d\Psi=\iota_K\iota_B\Omega=w_s\,ds$. Both $A,w_s$ are flux functions. For $\lambda=J\cdot B/F$ and $\bar\lambda=\langle\lambda\rangle_K$, averaging Cartan's identity gives
+$$
+ dA+(A/F)\,dp+\bar\lambda\,d\Psi=0,\qquad
+ \mathcal L_K\alpha=-h\,d\Psi,\quad h=\bar\lambda-\lambda,\quad Bh=0.
+$$
+At $w_s=0$ two strengths on the same leaf give $dA=dp=0$ there. Then $B\lambda=0$ by divergence, so $h=0$ since $B$ is parallel to $K$. Elsewhere $J=-p_\Psi K-(A_\Psi+h)B$ gives the transport by divergence. The mean-zero defect $h$ can vary between closed lines. See [S6, 47–83](../../rounds/R22/strategy/strategy.tex#L47), [Q5 §1a](../../rounds/R22/strategy/REVIEW.md#L26) and [the coframe check](geometry.md#1-the-regular-interval).
 
 **2. Reach the axis.** [X72 v5](../X72/REVIEW.md#L137) and [S6 Appendix C](../../rounds/R22/strategy/strategy.tex#L732), [Q5 §2](../../rounds/R22/strategy/REVIEW.md#L30) give constant axial strength, $A_0\ne0$, $M=1$ after sign, smooth free extension of $K$ and smooth $\Psi$ with $d\Psi=0$ on the axis. The curvature $k$ is everywhere positive. The [direct check](geometry.md#2-crossing-the-core) uses enclosed volume and the finite return, allowing flat labels.
 
