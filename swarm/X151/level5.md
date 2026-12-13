@@ -49,9 +49,9 @@ $x,L,T$ all bounded, the proof of Theorem L already excludes a
 moving solution through level five. For specificity, the use of level
 six in [Theorem I](affine.md), [Theorem J](spin.md) and
 [Theorem K](mixed.md) is to remove those all-bounded poles.
-The $b=0$ step of Theorem L uses [Theorem B](constant_T.md), which
-at level five already forces $G=0$ if $T$ is constant. All the other
-moving-germ exclusions there use level five. This argument needs no
+The $b=0$ step of Theorem L is included in the pure-tilt elimination
+by the $C_1$ identity there. These moving-germ exclusions use level
+five. This argument needs no
 periodicity assumption.
 
 Suppose now that at least one pole is all-bounded. At any such place
@@ -61,14 +61,36 @@ $$
  X_0=1,\ V_0=1+r,\ U_0=Z .
 $$
 Here $r=L(\infty)/(\iota n)$ and $Z$ may depend on the place.
-By [X87's bounded analysis](../X87/bounded.md) using only rows through
-level five, $r=-1,-1/2$, and there are ordinary power series in $h$.
-At $r=-1$ necessarily $Z=0$. Write
+We give a direct derivation of just the part of
+[X87's bounded analysis](../X87/bounded.md) needed here. Write
 $$
  E=b_{02}-b_{20},\quad d=2-4b_{20}+2b_{02}-\mathrm{pp},\quad
  H=j_2/n,\quad W=nI,\quad C_*=3b_{20}+4c_{12}.
 $$
-The leading $Q$ gives $E=1/2+r+\iota b_{11}$, so $b_{11}=0$.
+Riccati gives $X_0=1$ for a suitable $\iota$, since $Dx$ tends to
+zero. The leading $hQ$ gives $E=1/2+r+\iota b_{11}$. With this value
+the constant term of $h^2 N+2\iota n h M/5$ is
+$-4\iota n^3(r+1)^2(2r+1)/15$ by the same calculation as in
+[Theorem H](infinity.md). Thus $r=-1,-1/2$ and $b_{11}=0$.
+
+At a first noninteger power $h^R$, $R>0$, the perturbations of
+$X,V,U$ must solve the homogeneous linear system from Riccati,
+$hQ,hC$. Indeed $D=-2\iota n(V-X)h\,d/dh$ preserves order and
+the scaled polynomials have no negative powers of $h$. The
+Riccati row involves only $X_R$, with coefficient $-2(1+rR)$.
+For the other two columns put $X_R=0$, vary $p,T$ by
+$\iota n V_R h^R,U_R h^R/n$, and multiply by $-2\iota nr R$
+for each $D$. The determinant is
+$$
+ -\tfrac23 n^3 (1+rR)(3+2rR)
+ (2R^2r^2+2Rr^2+Rr-4r^2-6r-2).
+$$
+At $r=-1/2$ all positive roots are integers, so both the series
+recursions below and the use of their order-one coefficients are
+valid. At $r=-1$ the only positive roots are $1,3/2$. The order-one
+Riccati equation therefore forces $Z=0$, which is all we need for
+that ratio. [Exact check](bounded_ind.txt).
+
 The leading $C,M$ of [Lemma E](pole_edges.md) give
 $c_{30}-c_{12}=\iota(c_{03}-c_{21})$ plus a real constant,
 so $c_{03}=c_{21}$. The resulting restrictions are
@@ -213,7 +235,9 @@ analytic polar system propagates the displayed second family.
 When $G=0$ the equation for $k''$ propagates the first.
 In particular one cannot patch different moving germs at turns.
 
-At level six, [X31 Theorem F](../X31/fifth_theorem.md) rules out
+At level six, [Proposition Q](ellipses.md) rules out both families
+directly from the ten equations. Alternatively,
+[X31 Theorem F](../X31/fifth_theorem.md) rules out
 the first family. The second is impossible by the local half-speed
 identity $12[k^4]C_{52}+18\iota[k^4]C_{53}=n^3$ of
 [X87](../X87/bounded.md). Equivalently use the unrestricted
@@ -226,6 +250,7 @@ since spatial closure already ruled out this second family.
 Run from the repository root
 ```sh
 SW_MEM_GB=2 swarm/sw run X151 swarm/X151/fifth_cert.py
+SW_MEM_GB=2 swarm/sw run X151 swarm/X151/bounded_ind.py
 ```
 [Driver](fifth_cert.py) · [output](fifth_cert.txt) ·
 [series](bounded5.py) · [partner constraints](bmix.py) ·

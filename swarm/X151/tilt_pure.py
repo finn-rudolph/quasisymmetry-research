@@ -46,6 +46,7 @@ def rows(src=None,tags=("Q","C","M")):
         for j,x in group(rg,f,k=1,ki=-1).items():
             assert not j%2
             v=x.subs(dict(k=1,ki=1))
+            assert all(e<=0 or name in sub for name,e in zip(rg.names,v.degrees()))
             q=v.compose(*[sub.get(key,r.zero) for key in rg.names],ctx=r.ctx)
             p+=r.red(q*((L**2*hi/y)**(j//2) if j>=0 else (y*Li**2*h)**(-j//2)))
         p=r.red(p)
@@ -54,6 +55,8 @@ def rows(src=None,tags=("Q","C","M")):
         shift=(ex//4)*4
         p=reduceL(p*(Li**shift if shift>=0 else L**(-shift)))
         print(" reduced",tag,len(p),[(k,len(w)) for k,w in group(r,p,l=1,li=-1).items()],flush=True)
+        # z is w in (L2). Extract the even part after w^2 = hi-1.
+        assert p.degrees()[r.idx["z"]]<=1
         p=p.subs(dict(z=0))
         assert len(group(r,p,l=1))==1
         assert len(group(r,p,e=1))==1

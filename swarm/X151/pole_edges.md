@@ -69,6 +69,23 @@ which otherwise just repeat the lower equations. Both $C$ and $M$ are
 necessary already through level 4. In the code $M$ is called J and
 the specialization $\Pi=0$ is called J0.
 
+One can bypass the reduction procedure entirely. The exact
+[multipliers](row_lifts.txt) express $C,M$ in the original free jets by
+$$
+ C=C_{32}+\sum_{j=0}^2 CQ_j D^j Q_2,\qquad
+ M=Q_3+\sum_{j=0}^1 MC_j D^j C_{32}+\sum_{j=0}^2 MQ_j D^j Q_2 .
+$$
+Here each string like MQ0 denotes a single multiplier, $\mathrm{ki}=1/k$,
+$\mathrm{ni}=1/n$, $P_j=D^jp,T_j=D^jT$. [row_lifts.py](row_lifts.py)
+checks these identities by multiplication against the reduced rows. It
+also reconstructs the three later residuals $N,A_{42},B_{Q4}$ from
+$C_{43},C_{42},Q_4$ by **subtracting** the combinations in
+[drop43](drop43.txt), [drop42](drop42.txt), [dropQ4](dropQ4.txt)
+respectively. Each appended 1 indicates one more $D$ on the indicated
+row. A line beginning with "jet $j$" gives a multiplier of $D^jQ$.
+The maximum free jet orders in $Q,C,M,N,A_{42},B_{Q4}$
+are $2,3,3,5,6,7$ respectively.
+
 ## Finite nonzero curvature
 
 By [Lemma C](finite_poles.md) $G$ is regular. Consider a pole of $x$.
@@ -161,8 +178,18 @@ The full $M$ value is now $6Y^3(144nY-\Pi)/n$. This proves part 2.
 ```sh
 SW_MEM_GB=2 swarm/sw run X151 swarm/X151/cancel_cert.py
 SW_MEM_GB=2 swarm/sw run X151 swarm/X151/edges_cert.py
+SW_MEM_GB=2 swarm/sw run X151 swarm/X151/row_lifts.py
+SW_MEM_GB=2 swarm/sw run X151 swarm/X151/chart_check.py
 ```
 
 [Finite transcript](cancel_cert.txt) · [Infinity transcript](edges_cert.txt).
 The infinity script uses [fast_faces.py](fast_faces.py),
 [middle_faces.py](middle_faces.py) and [pole.py](pole.py).
+
+[chart_check.py](chart_check.py) rebuilds all six raw rows through
+level five via the M23/M141 recurrence with symbolic profiles. It
+compares the free jets to X87 and separately pulls them back to
+the signed charts in [Lemma D](zero_places.md) and the polar system
+above. In particular it checks the two polar pivots $8G/3,-G$, the
+three reduced right sides and the identically vanishing equations.
+[Transcript](chart_check.txt). This is an internal cross-check.

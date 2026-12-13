@@ -1,0 +1,17 @@
+C = C32 + sum(CQj D^j Q2)
+CQ0 5/8*ni*k^2*nu^2 + 5/8*ni*k^2*x^2
+CQ1 -1/8*ni*k^2*x
+CQ2 -1/8*ni*k^2
+M = Q3 + sum(MCj D^j C32) + sum(MQj D^j Q2)
+MC0 -14*ki^4*nu + 16*ki^2*T0 + 4*ki^2*I2 - 4*ni*x*P0 + 2*nu
+MC1 2*ni*x
+MQ0 -35/4*ki^2*nu^2 - 35/4*ki^2*x^2 + 3*ni^2*x*P0*b02 + 3/2*ni^2*x*P0*pp + 15*ni*x^2*T0 + 5/2*ni*x^2*I2 + 3*ni*x*P0*T0 - 15/2*ni*x*T1 + 27/4*ni*x*b11 - 6*ni*P0*T1 + 3/2*ni*P0*b11 + 3*ni*T2 + 12*nu*T0 + 5/2*nu*I2 + 15/2*b20 - 6*b02 + 3/4*pp - 11/4
+MQ1 11/2*ki^2*x + 2*ki^2*P0 + 3/2*ni^2*k^2*x^3 - 3/2*ni^2*x*b02 - 3/4*ni^2*x*pp - 12*ni*x*T0 - 7/2*ni*x*I2 - 6*ni*P0*T0 - 3*ni*P0*I2 + 6*ni*T1 - 3/4*ni*b11 + 3/2*k^2*x
+MQ2 3/2*ki^2 - 3/4*ni^2*k^2*x^2 + 3/2*ni*T0 + ni*I2 - 3/4*k^2
+Q terms 46 top P,T [2, 2] sha256 4e71dd633e0773b40c8ca42aa8ee71d5c76c136e0e7dd52528bea6573a1852eb
+C terms 260 top P,T [3, 3] sha256 db0d41f913de329e0e93f509e9313080a66e6d19a4250e65c5c462557fcf3dd9
+M terms 813 top P,T [3, 3] sha256 f7387568fa0db82d1ed361db29a7c2674095b0c76ed871e7e33c966e9843361a
+N terms 2241 top P,T [5, 5] sha256 7736c8f00a04f60ff79e9247c2889038c168e9bb1a7cbc107f7e4a450401a52d
+A terms 5308 top P,T [6, 6] sha256 c3741acbef61c0a4fa1558717026406182ce156424174136e53eb7737adb0f1a
+B terms 15307 top P,T [7, 7] sha256 e0632e5efa2b2124c0ed42186d065f6031acd97e2204154e250fcf15f56d9254
+ROW_LIFTS_PASS

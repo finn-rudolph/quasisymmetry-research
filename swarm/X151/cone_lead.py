@@ -34,7 +34,7 @@ def leading(r,F):
         v=v.subs({pp:2+2*h02-4*h20-2*(4*g+1)*L+12*g})
         v=sy.expand(v).subs(I**2,(4*g+1)*k**2*z+3*J*B)
         v=sy.expand(v/(J*k**2 if i==1 else 1))
-        print("free",v.free_symbols,flush=True)
+        print("free",sorted(v.free_symbols,key=str),flush=True)
         v=sy.factor(v.xreplace({sy.I:sy.Symbol("im")})).subs(sy.Symbol("im"),sy.I)
         print(name,v,flush=True)
         p.append(v)

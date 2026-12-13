@@ -10,8 +10,9 @@ hypothesis of a polynomial relation on the whole period. For
 analytic data a relation on one open arc suffices.
 
 The result does not assume any particular ratio of the period to
-arclength frequency. It is a local obstruction. A transcendental
-orbit is still an issue. The assumptions concern the finite
+arclength frequency. It is a local obstruction. The
+[subsequent combined argument](closed.md) uses X153 to drop the
+algebraicity hypothesis. The assumptions concern the finite
 reduction in the brief. Coverage by those equations is a separate
 condition for an actual tube.
 
@@ -37,13 +38,16 @@ Use its compact complex normalization. The main steps are
    $T=t_0+bn/K$ for $K=k^2$ and $b,t_0$ real.
 
 Here $n=\nu\ne0$, $T=\tau-I_2+n/K$, $p=x+L$, $x=-n\sigma$,
-$L=Dk/k$, $D=d/ds$. The case $b=0$ is excluded by
-[Theorem B](constant_T.md), using [X31](../X31/fifth_theorem.md)
-on the zero quadrupole. In what follows $b\ne0$.
+$L=Dk/k$, $D=d/ds$. The calculation below includes $b=0$.
 Theorem I already excludes periodic analytic continuations.
 We finish **locally** to avoid any propagation or gluing assumption.
 
 ## Fast poles
+
+If $b=0$, Theorem D gives $G=O(K)$ at each zero of $k$. Thus $G/K$
+is regular at all finite curvature by Theorem H and has limit $-1/4$
+at every infinity. It would be constant negative, impossible on a
+real arc. Hence $b\ne0$.
 
 The fast-pole calculation of Theorem I forces $b=1$,
 $DL=-K/4$ and $K=4(c-L^2)$ for a constant $c>0$. We may now
@@ -72,8 +76,11 @@ is excluded locally by Theorem I. Put
 $$
  z=\frac{p-bx}{2-b},\qquad Dz=z^2+a .
 $$
-The scalar differential equation and regularity of $z$ over all
-finite $k$ follow from Theorem I. At each infinity use its coordinate
+Here $z$ is regular over finite nonzero $k$ by Theorem H and over
+zeros by $p-JT=o(1)$ and $x-Jn/K=O(1)$ from Theorem D. This
+includes $b=0$. We will deduce the displayed differential equation
+directly below, so no assumption on $Dz$ at finite places is needed.
+At each infinity use the coordinate of Theorem I,
 $\xi=1/(Yk)$. Then
 $$
  z=1/\xi+z_2\xi+O(\xi^2),\qquad
@@ -95,8 +102,8 @@ Hence $c>0$ and $y=5/583$ by positivity of $K$ on the real arc.
 The values of $Kx$ at $z=\pm\mathrm{i}\sqrt c$ give
 $f=0$, $e^2 c=n^2 y^2$. In particular $e\ne0$.
 
-By $DK=2KL$ and $L=(2-b)z+(b-1)x$,
-$a=c+(b-1)e$. Substitution of (L1) in Riccati
+Differentiate $K$ in (L1) using $DK=2KL$ and $L=(2-b)z+(b-1)x$.
+This yields $Dz=z^2+a$ with $a=c+(b-1)e$. Substitution of (L1) in Riccati
 $$
  Dx=x^2+n^2+(2b-1)n^2/K^2+2nt_0/K
 $$
@@ -136,8 +143,7 @@ and take the even part in $w$. This is necessary since $w$ varies.
 Each Laurent coefficient in $h$ must vanish. Powers of $\epsilon$
 and the residual power of $\lambda$ multiply entire equations
 by units. Write subscripts for these powers of $h$. Remove numerical
-units and nonzero factors $U,S,t-2$ throughout, the last allowed
-since $bU\ne0$.
+units and nonzero factors $U,S$ throughout.
 
 * $Q_{-1},Q_0$ solve for $E,B$ with pivots $3498 S,-679778 U^2$.
   The order-two equation above now gives
@@ -148,8 +154,15 @@ since $bU\ne0$.
   first two using $C_*$ and the augmented three-row determinant
   on the first, third and fourth using $C_*,F_*$. These determinants
   vanish even on rank-drop loci.
-* Use $Q_1$ and those two determinants. Substitute $E,B$, reduce
-  the last two numerators modulo $Q_1$ as polynomials in $U$
+* $Q_1$ gives $(t-2)P=0$ with
+  $$
+  P=10U^2+(5(i+t)^2-60i-10t-10911)U-10i^2+10t^2-2732t+5424.
+  $$
+  At $t=2$, equivalently $b=0$, use $C_1$ after the $E,B$ pivots.
+  It gives precisely $P|_{t=2}=0$ after removal of units. Thus
+  $P=0$ in all cases.
+* Use $P$ and those two determinants. Substitute $E,B$, reduce
+  the last two numerators modulo $P$ as polynomials in $U$
   with constant leading coefficient, then substitute the displayed
   $U$. The three numerators in $(i,t)$ have degrees 4, 3, 7.
   Pair the first with each other by resultant in $i$. The degrees
@@ -171,5 +184,6 @@ Run `SW_MEM_GB=2 swarm/sw run X151 swarm/X151/tilt_cert.py`.
 This reconstructs the rows from X87 and checks the two linear-tilt
 formulas before eliminating. Each earlier theorem above links its
 own proof and replay instructions. The conclusion depends on the
-quoted level-six bounded-pole and zero-quadrupole exclusions.
+quoted level-six bounded-pole exclusion. A separate proof at
+$b=0$ is [Theorem B](constant_T.md).
 

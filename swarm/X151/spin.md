@@ -11,7 +11,7 @@ intrinsically periodic solution on such a germ. The only use of level
 
 Evidence is a written argument with exact internal checks.
 The proof forces a quadratic in a sinusoid by comparing two simple
-poles and then uses real signs. It does not assume that arclength
+poles and then uses small polynomial resultants. It does not assume that arclength
 differentiation is regular on the compact normalization.
 
 ## Local restrictions
@@ -282,7 +282,7 @@ $$
  g>0\ \Rightarrow\ v<0,\qquad g<0\ \Rightarrow\ v>1 .
 $$
 
-## Rejection by the original $Q_2$ equation
+## Rejection on the sinusoid
 
 For explicit verification use
 $$
@@ -319,6 +319,36 @@ coefficient order. The two resultants of $L_2$ with $L_1,L_0$
 in $m$ have constant gcd in $v$.
 
 For $r=-1$ there are three coefficients $Q_2^*,Q_1^*,Q_0^*$.
+Here is a rational elimination using two more differential consequences.
+Use $C,M$ of [Lemma E](pole_edges.md) with $H=0$ and
+$c_{30}=c_{12}+(58g^2+8g+1)/6$. Write the three pullbacks as
+$$
+ Q=D_0^{-1} Q^*(t),\qquad
+ C=\frac{n}{ac D_0^2} C^*(t),\qquad
+ M=\frac{1}{c D_0^4} M^*(t).
+$$
+The powers of $D_0$ are harmless since $K$ is nonconstant. The
+degrees in $t$ are $2,5,8$ respectively. Take the equations
+$C_5^*=C_4^*=M_8^*=0$, where subscripts extract coefficients.
+These are affine linear in $c_{12},n I_4$. Thus their augmented
+$3\times 3$ determinant $J_*$ vanishes, even if the rank drops.
+Only $m,W,v$ remain. Clear the same invertible factors as above.
+
+Put $[a,b]=\operatorname{Res}_m(a,b)$ and
+$F(a,b)=\operatorname{Res}_W([a,Q_0^*],[a,b])$, clearing the
+invertible factors at each step. In the order
+$$
+ F(Q_2^*,Q_1^*),\quad F(Q_2^*,J_*),\quad F(Q_1^*,Q_2^*)
+$$
+the successive gcd degrees in $v$ are $24,4,0$ for the generic
+branch and $20,8,0$ for $g=-1/2$. This is impossible. The four
+input polynomials and degrees of the resultants are given in
+[the direct check](spin_finish.txt). No leading coefficient of a
+polynomial in $m$ or $W$ is assumed nonzero at a solution.
+This finishes Theorem J.
+
+### Alternative using $Q$ alone at $r=-1$
+
 Pair the first with each of the other two by resultant in $m$
 and take the resultant of these in $W$. Do the same with
 $Q_1^*$ as the first polynomial. Take the gcd in $v$. This
@@ -338,13 +368,14 @@ construction does not divide by any leading coefficient.
   bounds on this interval give $-16<m<-15$, contradicting
   $\zeta^2=t(1-t)+m$ on a real arc.
 
-This rules out the last possibility and proves Theorem J.
+This gives the same contradiction using only $Q$ for this last step.
 
 ## Reproduction
 
 Run from the root
 ```sh
 SW_MEM_GB=2 swarm/sw run X151 swarm/X151/spin_cert.py
+SW_MEM_GB=2 swarm/sw run X151 swarm/X151/spin_finish.py
 ```
 [Script](spin_cert.py) and [transcript](spin_cert.txt). The script
 reconstructs all rows from X87 via [pole7.py](pole7.py).
@@ -358,6 +389,7 @@ with the already excluded $-7/16$ case. The last stage uses
 [spin_quad.py](spin_quad.py) for parameters, [spin_pull.py](spin_pull.py)
 for actual substitutions, [spin_qc.py](spin_qc.py) and
 [spin_kill.py](spin_kill.py) for the resultants and
-[spin_real.py](spin_real.py) for the real root check.
-It uses no precomputed data in scratch.
+[spin_real.py](spin_real.py) for the optional real root check.
+[spin_finish.py](spin_finish.py) reconstructs $Q,C,M$ and performs
+the rational elimination at $r=-1$. Neither uses precomputed data in scratch.
 

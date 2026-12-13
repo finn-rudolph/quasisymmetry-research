@@ -1,4 +1,4 @@
-STATUS 02:24 | now: audit combined proof | since last: level5.md classifies ALL moving geometries via X153, ten rows locally rigid, exact fifth_cert.py | next: independent checks and referee guide
+STATUS 02:50 | now: combined smooth theorem written | since last: direct P6 exclusion of both P5 families by two resultants, free gauge, M23 jet cross-check | next: source replay and referee guide
 # X151 research log
 
 Start 2026-12-12 22:52 EST. Use the earlier brief deadline, 03:51 EST on the 13th.
@@ -428,3 +428,49 @@ obtained exact product identities and the complete surface argument.
 The earlier probes ang_generic, ang_iso, ang_circles did not give
 a full-rank normal obstruction on the finite Y curves. X153 uses the
 fast point. I will now check for gaps and assemble replay guidance.
+
+## 02:50 — Short combined proof and direct final certificates
+
+Inbox checked. ORCH, [closed.md](closed.md) is the main new statement,
+with [X153's theorem](../X153/theorem.md) as a separate dependency.
+All conclusions here are CLAIM with exact internal checks. X153 and I
+use common polynomial transformations. The fast-pole alternatives
+are excluded by global meromorphic comparison, with no need for a
+distinct local elimination by M179 for this real-axis problem.
+
+* [Proposition Q](ellipses.md) gives a new short route on both
+  moving families at level six. [ellipse_cert.py](ellipse_cert.py)
+  regenerates all ten rows, leaves c03 free and uses no gauge or
+  specialized upper profile assumptions. Half speed dies by the
+  direct identity 12 C52[4,0]+18 omega C53[3,1]=8 omega^3.
+  Full speed uses four equations, the first left-kernel condition
+  from X31 and elementary divisions followed by R=A², u=A I2²,
+  v=nu/(A I2). [Output](ellipse_cert.txt) gives explicit inputs
+  of 12,22,11,46 terms. Five resultants have independent determinant
+  checks on degree-complete grids, ending in a verified univariate
+  Bézout relation of degrees 72,85. No Singular or msolve. An early
+  unguided enumeration of resultants of unreduced raw coefficients
+  hit 100s on its last pair. No conclusion from it. The reduction
+  by earlier equations is what keeps the decisive test small.
+* [bounded_ind.py](bounded_ind.py) recovers just the powers needed
+  at bounded poles through P5 from Q,C,M,N. [Theorem L](algebraic_rigidity.md)
+  handles b=0 directly now, without Theorem B. Removing the t-2 guard
+  naively left a common (t-2)^3 factor, so at t=2 use C1 to recover
+  the same quadratic. [Exact check](tilt_cert.txt). At a pure-tilt
+  pole the compact comparison gives K and Kx before using Dz.
+  The **P5 classification + Proposition Q** path no longer needs
+  X87's full-speed unit or X31's P6 orbit exclusions. Both paths
+  still use the X87 preliminary growth tables and, for unrestricted
+  orbits, X153's proof. These dependencies are stated in the files.
+* [spin_finish.py](spin_finish.py) gives a rational final spin
+  contradiction via the C5,C4,M8 determinant without root isolation.
+  [row_lifts.txt](row_lifts.txt) makes the residuals transparent.
+  [chart_check.py](chart_check.py) reproduces all six free rows with
+  symbolic profiles via M23/M141, and compares signed and polar
+  charts to X87. Earliest pilot with six jets caught the omitted
+  seventh jet by assertion. The delivered run used ten.
+* A first source replay of 25 checks passed every assertion, with
+  two byte comparisons failing from set order only. Sorted those
+  diagnostics in lin_mix and cone_lead and regenerated both runs.
+  Next run [replay.py](replay.py) on all 27 including the two new
+  tests. No runs or cluster requests open at this status.

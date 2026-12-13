@@ -68,7 +68,8 @@ def lift(src,j,ps,depth=5):
             h=syexpr(r,f,ps[n])
             if k<4:assert not h
             if h:
-                print(k,name,len(str(h)),[(str(u),sy.degree(h.as_numer_denom()[0],u)) for u in h.free_symbols],str(h)[:280],flush=True)
+                powers=[(str(u),sy.degree(h.as_numer_denom()[0],u)) for u in sorted(h.free_symbols,key=str)]
+                print(k,name,len(str(h)),powers,str(h)[:280],flush=True)
                 out[k,name]=h
     return r,out
 def test(src=None,N=5):
