@@ -1,4 +1,4 @@
-STATUS 05:36 | now: exclude two-dimensional closures | since last: CLAIM all moving e nonzero states algebraic over curvature and jet norm, see lproject.md | next: use generic large w/G chart then algebraic curves
+STATUS 05:54 | now: algebraic curves for e nonzero | since last: CLAIM moving binormal-axis state algebraic over curvature, all e nonzero profiles | next: poles and constant curvature
 
 Workstation time EST, started 04:13, end by 09:13 on 13 Dec 2026. No previous notes or inbox. Use only this lane, SW_MEM_GB=2 and swarm/sw run X157. No requests pending.
 
@@ -145,3 +145,32 @@ $-i$ may isolate the only possible angular pole.
 For algebraic states seek a global pole obstruction and address
 constant $w$ directly. All unsolved suggestions in this paragraph
 are heuristics.
+## 05:54 EST
+
+Inbox read through 04:50. No runs pending, no cluster requests.
+**CLAIM algebraicity for $e\ne0$ on every arc with $x\ne0$**
+using [lproject.md](lproject.md), [lsurface.md](lsurface.md).
+The surface argument expands at $G\to\infty$ over free $L=w/G$.
+At ordinary angles one gets either constant moments with a rod at
+leading order or a stationary limit. The moving leading rod requires
+an algebraic primitive of the time differential of a cubic. A binary
+resultant excludes stationary leading jets. Large angles use the
+projection charts with two more small variables $h=1/x,q=G/x^2$.
+The most resistant case has $x$ comparable to $G$, $T$ bounded and
+$m=O(1/G)$. At fourth order in $1/G$ one linear combination at three
+values of the free parameter gives $e k_0^6\ne0$. All exact checks
+[lregular.py](lregular.py), [lhigh.py](lhigh.py) and the previous
+[lproject.py](lproject.py) passed. The two long exploratory Sympy
+printouts ldiag.py and diagonal.py timed out (124). Diagonal's imported
+class works in the exact verifier. No result uses their partial logs.
+
+Next consider the compact complex curve of a moving germ. At a
+$k=\sqrt w$ pole, if $p=\deg_k x>0$ then usually $m$ bounded,
+$G\sim -w/4$. For $0<p<1$ the angular equation $A'$ is dominated
+by $S''$ with $S\sim-wy/4$. For $p>1$, $y\sim i x$ and
+$S\sim -i p w x/4$ again too large, leaving $p=1,y=o(k)$.
+Use local $k=\infty$ power series on x,y,m,T,A to try to force e
+and v contradiction. For $p\le0$ first use $m'=1+2y/w$,
+$E'=-w e m/2$ to bound torsion and shear. Also treat $w$ constant
+directly. Plan at least 30 minutes to audit all claims before final.
+Time left 3h19.

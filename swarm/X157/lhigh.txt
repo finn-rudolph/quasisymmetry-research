@@ -1,0 +1,8 @@
+third root q and mh column determinant L**7*e*(L**2 - 12*L - 48)*(5*L**3 + 472*L**2 + 1984*L - 1536)/663552
+second root leading coefficients checked
+first root coefficients and derivatives checked
+diagonal combination e*m^6
+singular Q zero remainders {'0': '0'}
+singular Q zero remainders {'0': '0', '1': '0'}
+support and leading ideals checked
+L HIGH PASS
