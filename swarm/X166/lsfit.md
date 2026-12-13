@@ -40,3 +40,22 @@ SW_THREADS=4 SW_TIMEOUT=1200 swarm/sw run X166 -u swarm/X166/lsfit.py
 SW_THREADS=1 swarm/sw run X166 -u swarm/X166/audit.py fits
 ~~~
 
+
+## Choosing a design on the four paths
+
+[Same 68 candidates](decision.md), [raw data](lsfit_paths.json), [run](lsfit_paths.txt), [checks](lsfit_paths_summary.txt). Here evaluate only the true fitted core edge. Compare to the reference peak, attained at that edge in every case. This tests relaxation of the symmetry vector with everything else already fitted. It does **not** yet address errors in placing a launch or weighting it.
+
+| Path | Reference $j$ | $L_5$ choice | Excess in peak $E$ | $L_d$ choice | Minimum refined $L_d/E$ |
+|---|---:|---:|---:|---:|---:|
+| A | 6 | 6 | 0 | 6 | 0.9990 |
+| B | 9 | 8 | 0.385% | 9 | 0.9995 |
+| C | 9 | 10 | 0.0405% | 9 | 0.9998 |
+| D | 11 | 11 | 0 | 11 | 0.9945 |
+
+Both resolutions selected the same indices. The largest changes for individual scores were $1.85\,10^{-6}$ relative or less for $L_5$ and 0.00569 or less for $L_d$. The latter exceeds some of the gaps between competing candidates. The minimum target projection fraction of $v_\theta$ is 0.99999982, rounded down. The maximum discrepancy between the spectral and directly integrated response norms on the refined grids is $1.25\,10^{-7}$ relative or less. These checks support useful retention on this family, without giving certified rankings. The much more consequential test for possible use before solving for tori is [the physical launch experiment](prescreen.md).
+
+~~~sh
+SW_THREADS=4 SW_TIMEOUT=1500 swarm/sw run X166 -u swarm/X166/lsfit.py --paths --out lsfit_paths.json
+SW_THREADS=1 swarm/sw run X166 -u swarm/X166/audit.py paths
+~~~
+

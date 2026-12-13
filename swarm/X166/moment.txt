@@ -1,0 +1,17 @@
+QA0 16 d=-0.42021571 sigma=0.017116 N estimates fitted, ellipse 2.74004e-05 -0.0315425
+QA0 32 d=-0.42021571 sigma=0.017116 N estimates fitted, ellipse 6.44413e-05 -0.0317081
+B2 16 d=-0.41930183 sigma=0.016877 N estimates fitted, ellipse -1.3572e-05 -0.0128722
+B2 32 d=-0.41930183 sigma=0.016877 N estimates fitted, ellipse 1.02307e-05 -0.0129705
+W15 16 d=-0.41969895 sigma=0.0086731 N estimates fitted, ellipse -2.49579e-05 -0.00345227
+W15 32 d=-0.41969895 sigma=0.0086731 N estimates fitted, ellipse 3.43496e-06 -0.00345393
+W075 16 d=-0.41979972 sigma=0.0043921 N estimates fitted, ellipse -2.81259e-05 -0.000904034
+W075 32 d=-0.41979972 sigma=0.0043921 N estimates fitted, ellipse 1.65088e-06 -0.000882006
+W0375 16 d=-0.41982636 sigma=0.0022097 N estimates fitted, ellipse -2.89665e-05 -0.000250595
+W0375 32 d=-0.41982636 sigma=0.0022097 N estimates fitted, ellipse 1.1908e-06 -0.00022245
+QH0 16 d=2.7411561 sigma=0.010324 N estimates fitted, ellipse 3.99995 4.08015
+QH0 32 d=2.7411561 sigma=0.010324 N estimates fitted, ellipse 4.00005 4.08026
+H1 16 d=2.7415344 sigma=0.0099879 N estimates fitted, ellipse 3.99995 4.02502
+H1 32 d=2.7415344 sigma=0.0099879 N estimates fitted, ellipse 4 4.02507
+QW 16 d=2.7415448 sigma=0.0099911 N estimates fitted, ellipse 3.99995 4.02546
+QW 32 d=2.7415448 sigma=0.0099911 N estimates fitted, ellipse 4 4.02551
+DONE 8 fields, paired trials

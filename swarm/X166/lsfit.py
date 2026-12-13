@@ -211,10 +211,11 @@ def scores(kernel,args):
                 ref=field.solve(launch=launch)
                 pair=field.solve(flux=edge,prev=ref)
                 record=field.analyze(*pair,projections=True)
-                out=fast(field,record,fine,also_dense=False)
+                out=fast(field,record,fine,also_dense=True)
                 out.update(alpha=alpha, other_E=q["scores"]["edge"], peak=q["peak"])
                 print(tag, "fine" if fine else "base",
-                      "alpha={alpha:.5g} E={E:.6g} D5={five:.6g} D5/E={fraction:.6f}".format(**out),
+                      "alpha={alpha:.5g} E={E:.6g} D5={five:.6g} D5/E={fraction:.6f} "
+                      "Dd/E={dense_fraction:.6f}".format(**out),
                       flush=True)
                 rows.append(out)
             block["grid"].append(rows)

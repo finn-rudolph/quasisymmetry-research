@@ -95,7 +95,7 @@ def fits():
 def paths():
     q=load("lsfit_paths")
     assert len(q)==4
-    print("Selection by D5 on the edge. Ratios to optimum for actual peak E")
+    print("Selection by the five-time and dense scores on the edge. Ratios to optimum for actual peak E")
     for d in q:
         base,fine=d["grid"]
         assert len(base)==len(fine)==17
@@ -103,11 +103,19 @@ def paths():
             return np.array([r[key] for r in rows])
         assert np.array_equal(vec("alpha"),np.arange(17)/16)
         print(d["pair"])
-        for rows in (base,fine):
-            j=np.argmin(vec("five",rows))
-            print("j",j,"opt",np.argmin(vec("peak")),"peak ratio",vec("peak")[j]/min(vec("peak")),
-                  "fraction range",min(vec("fraction",rows)),max(vec("fraction",rows)))
-        print("max D5 relative change",relative(vec("five",base),vec("five")))
+        for key in ("five","dense"):
+            print(key)
+            for rows in (base,fine):
+                idx=np.argsort(vec(key,rows))
+                j=idx[0]
+                fraction=vec(key,rows)/vec("E",rows)
+                print("j",j,"opt",np.argmin(vec("peak")),"peak ratio",vec("peak")[j]/min(vec("peak")),
+                      "fraction range",min(fraction),max(fraction),
+                      "best 3",idx[:3],"runner up excess",vec(key,rows)[idx[1]]/vec(key,rows)[j]-1.)
+            print("max relative change",relative(vec(key,base),vec(key)))
+        for key in ("five_rank","dense_rank","target_weight","free_fraction"):
+            print("minimum",key,min(vec(key)))
+        print("max series error",max(vec("max_series_error")))
         print("max discrepancy from decision.py",relative(vec("E"),vec("other_E")))
         print("target invariance error",max(vec("target_invariance")))
     print("DONE 4 paired paths")

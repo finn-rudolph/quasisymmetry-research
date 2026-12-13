@@ -1,0 +1,66 @@
+Selection by the five-time and dense scores on the edge. Ratios to optimum for actual peak E
+A
+five
+j 6 opt 6 peak ratio 1.0 fraction range 0.7404321513467208 0.8285330719942255 best 3 [6 7 5] runner up excess 0.011916773346927867
+j 6 opt 6 peak ratio 1.0 fraction range 0.7404321532315067 0.828533079921916 best 3 [6 7 5] runner up excess 0.011916768466676775
+max relative change 1.504721169887091e-08
+dense
+j 6 opt 6 peak ratio 1.0 fraction range 0.9989763196123806 0.9995131921403976 best 3 [6 7 5] runner up excess 0.005492427954655543
+j 6 opt 6 peak ratio 1.0 fraction range 0.9990205328642422 0.9996485162855689 best 3 [6 7 5] runner up excess 0.0054903547719695744
+max relative change 0.0001405936743662517
+minimum five_rank 0.8369396424160102
+minimum dense_rank 0.9675113839708666
+minimum target_weight 0.9999999998795422
+minimum free_fraction 0.9999999999883
+max series error 9.623746244358244e-12
+max discrepancy from decision.py 0.0
+target invariance error 5.833232087171904e-12
+B
+five
+j 8 opt 9 peak ratio 1.0038491969845014 fraction range 0.7705603126006836 0.8345344631970418 best 3 [8 7 9] runner up excess 0.003547430499086568
+j 8 opt 9 peak ratio 1.0038491969845014 fraction range 0.7705603214452673 0.8345344554458429 best 3 [8 7 9] runner up excess 0.003547340574983515
+max relative change 1.7989098610726728e-07
+dense
+j 9 opt 9 peak ratio 1.0 fraction range 0.9985705009208566 0.9994365373702994 best 3 [ 9  8 10] runner up excess 0.0037394702950357406
+j 9 opt 9 peak ratio 1.0 fraction range 0.9994629165953082 0.9997940158073463 best 3 [ 9  8 10] runner up excess 0.0038972093520652784
+max relative change 0.0012136689954641566
+minimum five_rank 0.8374468853722513
+minimum dense_rank 0.9715000561192989
+minimum target_weight 0.9999999999981414
+minimum free_fraction 0.9999999987527793
+max series error 1.247213998745167e-09
+max discrepancy from decision.py 0.0
+target invariance error 2.5524030096537063e-11
+C
+five
+j 10 opt 9 peak ratio 1.0004046156645956 fraction range 0.7871097200544327 0.8157933264581178 best 3 [10  9 11] runner up excess 0.0008905771364065007
+j 10 opt 9 peak ratio 1.0004046156645956 fraction range 0.7871093660686885 0.8157932007095374 best 3 [10  9 11] runner up excess 0.0008918272876250466
+max relative change 1.8409688575804495e-06
+dense
+j 9 opt 9 peak ratio 1.0 fraction range 0.9987106308825499 0.9993131573378171 best 3 [ 9 10  8] runner up excess 0.0003866246238575233
+j 9 opt 9 peak ratio 1.0 fraction range 0.9997516926183021 0.9998929318162029 best 3 [ 9 10  8] runner up excess 0.0003876556286499522
+max relative change 0.0011288019721991116
+minimum five_rank 0.8382495163252499
+minimum dense_rank 0.9730691508109367
+minimum target_weight 0.999999999999974
+minimum free_fraction 0.9999998759153174
+max series error 1.240831641879936e-07
+max discrepancy from decision.py 0.0
+target invariance error 1.4838947682369955e-10
+D
+five
+j 11 opt 11 peak ratio 1.0 fraction range 0.8242176861901841 0.8527302651394855 best 3 [11 10 12] runner up excess 0.009527215280807466
+j 11 opt 11 peak ratio 1.0 fraction range 0.8242176862083525 0.8527302651138681 best 3 [11 10 12] runner up excess 0.009527215328308802
+max relative change 1.4463163999778317e-10
+dense
+j 11 opt 11 peak ratio 1.0 fraction range 0.9930937290344726 0.9942800189662138 best 3 [11 10 12] runner up excess 0.002572868832814823
+j 11 opt 11 peak ratio 1.0 fraction range 0.9944825704018888 0.9997253692831684 best 3 [11 10 12] runner up excess 0.0034725114726830153
+max relative change 0.005689742691995625
+minimum five_rank 0.944967346663873
+minimum dense_rank 0.9999443097185761
+minimum target_weight 0.9999998244307149
+minimum free_fraction 0.9999999794565896
+max series error 1.2212453270876722e-15
+max discrepancy from decision.py 0.0
+target invariance error 6.142644038907554e-13
+DONE 4 paired paths

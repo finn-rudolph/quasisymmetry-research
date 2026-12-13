@@ -1,0 +1,159 @@
+
+Path A reference winners peak, rms, b_rms 6 11 10
+max true-peak/edge 1.0
+grid 0 nu 8 panels 192 offset 0.0 seconds 9.24 calls 3041 3188 det 3.7e-11 pot 9.8e-08 half 0.00967 minrank 0.241
+grid 1 nu 16 panels 320 offset 0.0 seconds 21.40 calls 4073 4181 det 5.9e-12 pot 3.8e-08 half 5.28e-06 minrank 0.241
+grid 2 nu 32 panels 512 offset 0.5 seconds 44.46 calls 4073 4169 det 5.3e-12 pot 1.5e-08 half 2e-06 minrank 0.242
+period    j per grid | excess | score/goal range | gap runner up | rel change vs last by grid
+edge         [6, 6, 6] 0 0.9920548 1.024543 0.005177 0.0263 5.67e-05
+core         [11, 11, 11] 0 0.9966062 1.002031 0.0070386 0.0204 2.09e-05
+flux         [11, 11, 11] 0 0.9963071 1.001963 0.0069991 0.0204 2.09e-05
+linear_edge  [16, 16, 16] 0.895247 1833.364 3482.529 0.00022593 4.66e-05 1.05e-07
+linear_core  [16, 16, 16] 0.235857 1744.251 3440.185 0.00022722 2.86e-05 1.06e-07
+two_period    j per grid | excess | score/goal range | gap runner up | rel change vs last by grid
+edge         [6, 6, 6] 0 1.005006 1.150666 0.00098922 0.0578 3.45e-05
+core         [11, 10, 10] 0.0147275 1.00185 1.126051 0.0022567 0.0522 8.24e-06
+flux         [11, 10, 10] 0.0147275 1.001853 1.126077 0.0022598 0.0522 8.24e-06
+linear_edge  [16, 16, 16] 0.895247 1758.916 3341.243 0.00022973 0.000119 1.08e-07
+linear_core  [16, 16, 16] 0.235857 1672.914 3299.341 0.00023085 7.18e-05 1.07e-07
+turn    j per grid | excess | score/goal range | gap runner up | rel change vs last by grid
+edge         [6, 6, 6] 0 1.005006 1.150666 0.00098922 0.0578 3.45e-05
+core         [11, 10, 10] 0.0147275 1.00185 1.126051 0.0022567 0.0522 8.24e-06
+flux         [11, 10, 10] 0.0147275 1.001853 1.126077 0.0022598 0.0522 8.24e-06
+linear_edge  [16, 16, 16] 0.895247 1758.916 3341.243 0.00022973 0.000119 1.08e-07
+linear_core  [16, 16, 16] 0.235857 1672.914 3299.341 0.00023085 7.18e-05 1.07e-07
+full    j per grid | excess | score/goal range | gap runner up | rel change vs last by grid
+edge         [6, 6, 6] 0 1.008252 1.114853 0.006521 0.0154 2.18e-05
+core         [11, 11, 11] 0 1.001962 1.094397 0.0019086 0.0146 6.88e-06
+flux         [11, 11, 11] 0 1.001989 1.094646 0.0018779 0.0146 6.88e-06
+linear_edge  [16, 16, 16] 0.895247 1776.288 3374.143 0.00022667 0.000324 5.15e-08
+linear_core  [16, 16, 16] 0.235857 1688.944 3331.056 0.00022782 0.000196 5.27e-08
+full profile ratio extrema by radius
+[0.99979909 0.99915597 1.00580787 1.00825217] [1.0005437  1.03389654 1.10174612 1.11485257]
+max relative difference from last profile 0 0.015397566420513709
+max relative difference from last profile 1 2.18195096097773e-05
+
+Path B reference winners peak, rms, b_rms 9 15 16
+max true-peak/edge 1.0
+grid 0 nu 8 panels 192 offset 0.0 seconds 9.16 calls 3029 3065 det 1.6e-11 pot 5e-08 half 0.0513 minrank 0.333
+grid 1 nu 16 panels 320 offset 0.0 seconds 21.01 calls 4004 4091 det 3.7e-12 pot 1.9e-08 half 1.27e-05 minrank 0.333
+grid 2 nu 32 panels 512 offset 0.5 seconds 43.82 calls 4004 4091 det 4e-12 pot 7.3e-09 half 4.35e-06 minrank 0.333
+period    j per grid | excess | score/goal range | gap runner up | rel change vs last by grid
+edge         [9, 9, 9] 0 0.9610795 0.9926443 0.0057384 0.0244 4.13e-05
+core         [15, 15, 15] 0 0.9531298 0.9924215 0.019693 0.0222 6.09e-05
+flux         [15, 15, 15] 0 0.9531052 0.9924023 0.019688 0.0222 6.09e-05
+linear_edge  [16, 16, 16] 0.259741 5595.948 8933.642 0.00016676 3.74e-06 1.06e-07
+linear_core  [16, 16, 16] 0.0172232 4264.958 10520.18 0.00016787 2.42e-06 1.07e-07
+two_period    j per grid | excess | score/goal range | gap runner up | rel change vs last by grid
+edge         [9, 9, 9] 0 1.002098 1.036821 8.7399e-05 0.0279 9.1e-06
+core         [15, 15, 15] 0 0.9968372 1.030732 0.019629 0.0251 1.13e-05
+flux         [15, 15, 15] 0 0.9968381 1.030739 0.019628 0.0251 1.13e-05
+linear_edge  [16, 16, 16] 0.259741 5366.541 8567.211 0.00016867 7.84e-06 1.06e-07
+linear_core  [16, 16, 16] 0.0172232 4089.734 10087.6 0.00016953 4.55e-06 1.06e-07
+turn    j per grid | excess | score/goal range | gap runner up | rel change vs last by grid
+edge         [9, 9, 9] 0 1.002098 1.036821 8.7399e-05 0.0279 9.1e-06
+core         [15, 15, 15] 0 0.9968372 1.030732 0.019629 0.0251 1.13e-05
+flux         [15, 15, 15] 0 0.9968381 1.030739 0.019628 0.0251 1.13e-05
+linear_edge  [16, 16, 16] 0.259741 5366.541 8567.211 0.00016867 7.84e-06 1.06e-07
+linear_core  [16, 16, 16] 0.0172232 4089.734 10087.6 0.00016953 4.55e-06 1.06e-07
+full    j per grid | excess | score/goal range | gap runner up | rel change vs last by grid
+edge         [9, 9, 9] 0 1.002139 1.028733 0.00099407 0.00398 6.27e-07
+core         [15, 15, 15] 0 1.000848 1.023969 0.019323 0.00374 6.58e-07
+flux         [15, 15, 15] 0 1.000861 1.024028 0.019327 0.00374 6.58e-07
+linear_edge  [16, 16, 16] 0.259741 5417.924 8649.306 0.00016736 2.22e-05 5.27e-08
+linear_core  [16, 16, 16] 0.0172232 4128.637 10183.71 0.00016809 1.33e-05 5.26e-08
+full profile ratio extrema by radius
+[0.99936349 1.00006685 1.00169943 1.00213923] [1.00024095 1.007826   1.02591003 1.02873318]
+max relative difference from last profile 0 0.003982170993456102
+max relative difference from last profile 1 2.0712907466968744e-06
+
+Path C reference winners peak, rms, b_rms 9 15 16
+max true-peak/edge 1.0
+grid 0 nu 8 panels 192 offset 0.0 seconds 9.27 calls 3086 3098 det 1e-11 pot 2.5e-08 half 0.074 minrank 0.397
+grid 1 nu 16 panels 320 offset 0.0 seconds 21.01 calls 4010 4022 det 4.3e-12 pot 9.3e-09 half 1.38e-05 minrank 0.397
+grid 2 nu 32 panels 512 offset 0.5 seconds 43.64 calls 4010 4022 det 4.2e-12 pot 3.7e-09 half 4.61e-06 minrank 0.397
+period    j per grid | excess | score/goal range | gap runner up | rel change vs last by grid
+edge         [10, 9, 9] 0 0.9860394 0.9953661 2.1985e-05 0.00322 0.000152
+core         [14, 14, 15] 0 0.9818874 0.9934274 2.9113e-05 0.00162 0.000197
+flux         [14, 14, 15] 0 0.981884 0.9934168 3.0248e-05 0.00162 0.000197
+linear_edge  [16, 16, 16] 0.217237 16611.72 24586.1 3.2073e-05 5.96e-07 1.05e-07
+linear_core  [16, 16, 16] 0.0146977 11359.69 22451.75 3.2161e-05 5.17e-07 1.04e-07
+two_period    j per grid | excess | score/goal range | gap runner up | rel change vs last by grid
+edge         [9, 9, 9] 0 0.9986117 1.004625 0.0011751 0.00301 2.8e-05
+core         [15, 15, 15] 0 0.9966626 1.002134 0.00044974 0.00097 3.84e-05
+flux         [15, 15, 15] 0 0.9966629 1.002135 0.00044963 0.00097 3.84e-05
+linear_edge  [16, 16, 16] 0.217237 15928.54 23574.85 3.2477e-05 1.03e-07 1.07e-07
+linear_core  [16, 16, 16] 0.0146977 10892.25 21527.73 3.2511e-05 1.09e-07 1.07e-07
+turn    j per grid | excess | score/goal range | gap runner up | rel change vs last by grid
+edge         [9, 9, 9] 0 0.9986117 1.004625 0.0011751 0.00301 2.8e-05
+core         [15, 15, 15] 0 0.9966626 1.002134 0.00044974 0.00097 3.84e-05
+flux         [15, 15, 15] 0 0.9966629 1.002135 0.00044963 0.00097 3.84e-05
+linear_edge  [16, 16, 16] 0.217237 15928.54 23574.85 3.2477e-05 1.03e-07 1.07e-07
+linear_core  [16, 16, 16] 0.0146977 10892.25 21527.73 3.2511e-05 1.09e-07 1.07e-07
+full    j per grid | excess | score/goal range | gap runner up | rel change vs last by grid
+edge         [9, 9, 9] 0 0.9999368 1.005475 0.001034 0.00239 2.18e-06
+core         [15, 15, 15] 0 0.9997496 1.002835 0.00080145 0.00113 2e-06
+flux         [15, 15, 15] 0 0.9997515 1.002844 0.00080052 0.00113 2e-06
+linear_edge  [16, 16, 16] 0.217237 16080.11 23799.23 3.2212e-05 1.23e-06 5.23e-08
+linear_core  [16, 16, 16] 0.0146977 10995.72 21732.32 3.2202e-05 6.61e-07 5.19e-08
+full profile ratio extrema by radius
+[0.99972192 0.99964045 0.99983189 0.99993681] [1.00000943 1.00049793 1.00426719 1.00547481]
+max relative difference from last profile 0 0.0023936847376685444
+max relative difference from last profile 1 2.3714330249502424e-06
+
+Path D reference winners peak, rms, b_rms 11 13 12
+max true-peak/edge 1.0
+grid 0 nu 8 panels 192 offset 0.0 seconds 40.63 calls 7376 8153 det 1.9e-11 pot 2.3e-07 half 8.51e-06 minrank 0.595
+grid 1 nu 16 panels 320 offset 0.0 seconds 101.91 calls 9977 10970 det 1.5e-12 pot 8.2e-08 half 2.17e-06 minrank 0.595
+grid 2 nu 32 panels 512 offset 0.5 seconds 216.65 calls 9926 10859 det 1.4e-12 pot 3.2e-08 half 8.4e-07 minrank 0.592
+period    j per grid | excess | score/goal range | gap runner up | rel change vs last by grid
+edge         [9, 9, 9] 0.0484493 0.9646482 1.293658 0.0074981 0.00518 3.21e-05
+core         [13, 13, 13] 0 0.9843176 1.229609 0.012352 0.00486 2.26e-05
+flux         [13, 13, 13] 0 0.9846388 1.23089 0.01218 0.00486 2.26e-05
+linear_edge  [0, 0, 0] 1.46377 229.1184 566.4419 0.00031398 0.00045 5.17e-07
+linear_core  [0, 0, 0] 2.85128 161.102 623.4007 0.00036582 0.000269 5.09e-07
+two_period    j per grid | excess | score/goal range | gap runner up | rel change vs last by grid
+edge         [10, 10, 10] 0.00255164 0.9880382 1.157476 0.01647 0.00768 4.44e-05
+core         [13, 13, 13] 0 0.9942575 1.120411 0.030116 0.00616 2.76e-05
+flux         [13, 13, 13] 0 0.9946098 1.121587 0.030265 0.00616 2.76e-05
+linear_edge  [0, 0, 0] 1.46377 225.5952 557.5199 0.00028008 0.000333 3.63e-07
+linear_core  [0, 0, 0] 2.85128 158.6345 613.6136 0.00033721 0.000197 3.63e-07
+turn    j per grid | excess | score/goal range | gap runner up | rel change vs last by grid
+edge         [10, 10, 10] 0.00255164 0.9971835 1.220395 0.0078945 0.00949 1.53e-05
+core         [13, 13, 13] 0 1.002626 1.174291 0.023134 0.00752 9.09e-06
+flux         [13, 13, 13] 0 1.002978 1.175516 0.022947 0.00752 9.09e-06
+linear_edge  [0, 0, 0] 1.46377 227.1481 561.3855 0.00028376 0.000352 2.5e-08
+linear_core  [0, 0, 0] 2.85128 159.7246 617.8514 0.00033772 0.000209 2.1e-08
+full    j per grid | excess | score/goal range | gap runner up | rel change vs last by grid
+edge         [10, 10, 10] 0.00255164 0.995948 1.156245 0.016524 0.00116 4.79e-06
+core         [13, 13, 13] 0 0.9986618 1.123511 0.028751 0.000406 3.02e-06
+flux         [13, 13, 13] 0 0.9989947 1.124681 0.028553 0.000406 3.02e-06
+linear_edge  [0, 0, 0] 1.46377 227.034 560.8921 0.00024839 0.000323 1.85e-08
+linear_core  [0, 0, 0] 2.85128 159.6605 617.3358 0.00030128 0.000192 1.83e-08
+full profile ratio extrema by radius
+[0.99995001 1.00019401 0.99662578 0.99594805] [1.00052258 1.08022871 1.13763617 1.15624495]
+max relative difference from last profile 0 0.0012588537169713199
+max relative difference from last profile 1 4.789864620047268e-06
+
+Summary. Last choices, maximum excess, score/target range, smallest runner-up gap, number of paths with different picks and maximum relative score change versus last grid.
+period      edge         [6 9 9 9] 0.04844935 0.9610795 1.293658 2.1985e-05 [1 0] [0.02628458 0.00015162]
+period      core         [11 15 15 13] 0 0.9531298 1.229609 2.9113e-05 [1 1] [0.02217529 0.0001975 ]
+period      flux         [11 15 15 13] 0 0.9531052 1.23089 3.0248e-05 [1 1] [0.02217496 0.0001975 ]
+period      linear_edge  [16 16 16  0] 1.463765 229.1184 24586.1 3.2073e-05 [0 0] [4.50290289e-04 5.17025615e-07]
+period      linear_core  [16 16 16  0] 2.85128 161.102 22451.75 3.2161e-05 [0 0] [2.69403432e-04 5.09300192e-07]
+two_period  edge         [ 6  9  9 10] 0.002551641 0.9880382 1.157476 8.7399e-05 [0 0] [5.78453382e-02 4.43966667e-05]
+two_period  core         [10 15 15 13] 0.01472747 0.9942575 1.126051 0.00044974 [1 0] [5.21665586e-02 3.84223848e-05]
+two_period  flux         [10 15 15 13] 0.01472747 0.9946098 1.126077 0.00044963 [1 0] [5.21667035e-02 3.84223691e-05]
+two_period  linear_edge  [16 16 16  0] 1.463765 225.5952 23574.85 3.2477e-05 [0 0] [3.32875347e-04 3.63174669e-07]
+two_period  linear_core  [16 16 16  0] 2.85128 158.6345 21527.73 3.2511e-05 [0 0] [1.97445348e-04 3.62507286e-07]
+turn        edge         [ 6  9  9 10] 0.002551641 0.9971835 1.220395 8.7399e-05 [0 0] [5.78453382e-02 3.45235553e-05]
+turn        core         [10 15 15 13] 0.01472747 0.9966626 1.174291 0.00044974 [1 0] [5.21665586e-02 3.84223848e-05]
+turn        flux         [10 15 15 13] 0.01472747 0.9966629 1.175516 0.00044963 [1 0] [5.21667035e-02 3.84223691e-05]
+turn        linear_edge  [16 16 16  0] 1.463765 227.1481 23574.85 3.2477e-05 [0 0] [3.52134283e-04 1.08282040e-07]
+turn        linear_core  [16 16 16  0] 2.85128 159.7246 21527.73 3.2511e-05 [0 0] [2.09017036e-04 1.07022273e-07]
+full        edge         [ 6  9  9 10] 0.002551641 0.995948 1.156245 0.00099407 [0 0] [1.53975664e-02 2.18195096e-05]
+full        core         [11 15 15 13] 0 0.9986618 1.123511 0.00080145 [0 0] [1.46453334e-02 6.87951207e-06]
+full        flux         [11 15 15 13] 0 0.9989947 1.124681 0.00080052 [0 0] [1.46455843e-02 6.88142526e-06]
+full        linear_edge  [16 16 16  0] 1.463765 227.034 23799.23 3.2212e-05 [0 0] [3.23774768e-04 5.26599222e-08]
+full        linear_core  [16 16 16  0] 2.85128 159.6605 21732.32 3.2202e-05 [0 0] [1.95528067e-04 5.26850743e-08]
+DONE 68 candidates on each of 3 grids

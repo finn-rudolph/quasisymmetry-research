@@ -1,4 +1,4 @@
-STATUS 11:22 | now: testing a screen using only vacuum field lines | since last: CLAIM uniform fourth-order lower bound on three near-axis tori under field and elliptic-return bounds in tracing.md and strength.md | next: compare screens and write design recommendations
+STATUS 11:40 | now: improving the target correction | since last: CLAIM field-only screen selected four of four RMS winners on three grids, flux moment in target.md fixes helicity blindness, area.md includes order-three return resonance for volumes | next: check section formula and compare to waveform fit
 
 # X166 · design review
 
@@ -39,4 +39,13 @@ Inbox unchanged. [Practice](practice.md) gathers published definitions and resul
 **Main new CLAIM** in [tracing](tracing.md). The vacuum potential flow and the first variations of reciprocal strength give a two-parameter least-squares residual, bounded by the unsplit two-term error on a true torus. Five observations through two turns suffice to transfer R22 P5 to a uniform fourth-order asymptotic lower bound on three distinct fixed-flux fractions. Hypotheses include a bounded field bounded away from zero on an axis tube of controlled size, axis length bounds, and a linear return trace in a compact subset of the elliptic interval excluding the third root resonance. Neither uniform disk estimates nor a foliation between the tori are needed. [Strength](strength.md) adapts the proof to strength itself and individual Fourier amplitudes with extra shape control. Limits include no evaluated constant, no claim of sharpness, and no inference of a confinement threshold. Review these arguments before relying on them.
 
 [Trajectory controls](lsfit.md) and two finished resolutions, float64 CLAIM. Good retention on 24 tori for matched targets, severe loss for the wrong target, as expected from target blindness. Direct flow checked on four examples. Next test ranking on the design paths and a field-only surrogate with linear-axis launch points and no fit of the candidate tori. Finish result.md and recheck scope of all theoretical links. No active jobs or cluster requests.
+
+
+## 11:40
+
+Inbox unchanged. [Fitted-edge trial](lsfit.md#choosing-a-design-on-the-four-paths) and [physical section trial](prescreen.md), **numerical CLAIM**. The two-turn trajectory fit on a nominal launch ellipse from the linear axis alone picked the best flux RMS choices on all four 17-point paths. For the peak it picked three optima and one neighbor with a 0.256% penalty. Three resolutions, final shifted by half a launch step. This is a screen only. The proxy can overstate true errors by 16% or more. The direct extrapolation of the linearized tangent failed.
+
+[Target correction](target.md), **CLAIM** by a section flux moment and pair winding or an admissible transform interval. The latter retained at least 94.7% of the deliberately wrong-target error on eight fitted cores. Tiny matched errors can be overwhelmed by pair quadrature errors. Placement on approximate ellipses can be even worse. [Area tests](area.md) extend the uniform fourth-order estimate to the order-three return resonance for filled volumes with a disk of known inclusion via ten weak flux moments. All computations finished. No cluster jobs.
+
+Next improve the weighted transform from field data with a return-map action identity using only the section boundary. For $P$ the geometric return after $h$ turns and $\lambda$ a section area primitive, set $A(x)$ to the integral of $\lambda$ along the lifted boundary arc from $x$ to $Px$. Then $(2\pi\psi_c)^2 h\bar\iota=\oint A\lambda-\int P^*\lambda\wedge\lambda$ follows from integrating $dS=P^*\lambda-\lambda$. Check the sign, marking and numerical feasibility. Compare with fitting helical harmonics along the same short signals, related to the earlier M5/M13 optimizations. Then finish designer-facing result.md and perform technical review of the evidence, especially P5, the X156 moments and possible sampling gaps.
 

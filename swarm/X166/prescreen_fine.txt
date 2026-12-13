@@ -1,0 +1,73 @@
+PATH A B2 W15 psi=0.000591986148644 fine True angles 16 panels 320 turns 2 offset 0.0
+A j= 0 E_edge~6.33475e-07 E_core~4.94894e-07 det=3.3e-12 half=5.28e-06 1.29s
+A j= 1 E_edge~5.80761e-07 E_core~4.61472e-07 det=4.03e-12 half=4.58e-06 1.28s
+A j= 2 E_edge~5.34635e-07 E_core~4.29347e-07 det=4e-12 half=3.8e-06 1.27s
+A j= 3 E_edge~4.96787e-07 E_core~3.98773e-07 det=3.41e-12 half=3.09e-06 1.28s
+A j= 4 E_edge~4.69071e-07 E_core~3.70073e-07 det=5.93e-12 half=2.97e-06 1.26s
+A j= 5 E_edge~4.53195e-07 E_core~3.43659e-07 det=3.94e-12 half=2.87e-06 1.26s
+A j= 6 E_edge~4.50259e-07 E_core~3.20036e-07 det=4.05e-12 half=2.78e-06 1.26s
+A j= 7 E_edge~4.60365e-07 E_core~2.99807e-07 det=4.14e-12 half=2.63e-06 1.25s
+A j= 8 E_edge~4.82558e-07 E_core~2.83642e-07 det=4.67e-12 half=2.46e-06 1.25s
+A j= 9 E_edge~5.15155e-07 E_core~2.72214e-07 det=4.97e-12 half=2.23e-06 1.25s
+A j=10 E_edge~5.56218e-07 E_core~2.66084e-07 det=4.74e-12 half=1.93e-06 1.24s
+A j=11 E_edge~6.03922e-07 E_core~2.65577e-07 det=3.77e-12 half=1.56e-06 1.25s
+A j=12 E_edge~6.56731e-07 E_core~2.70688e-07 det=3.36e-12 half=1.1e-06 1.26s
+A j=13 E_edge~7.13431e-07 E_core~2.81082e-07 det=3.5e-12 half=9.57e-07 1.25s
+A j=14 E_edge~7.73095e-07 E_core~2.9618e-07 det=3.63e-12 half=1.44e-06 1.25s
+A j=15 E_edge~8.35022e-07 E_core~3.15291e-07 det=4.23e-12 half=1.86e-06 1.25s
+A j=16 E_edge~8.98686e-07 E_core~3.37723e-07 det=3.85e-12 half=2.24e-06 1.24s
+PATH B W15 W075 psi=0.000152776580982 fine True angles 16 panels 320 turns 2 offset 0.0
+B j= 0 E_edge~6.89446e-08 E_core~5.21914e-08 det=3.61e-12 half=3.23e-06 1.24s
+B j= 1 E_edge~6.32639e-08 E_core~4.85646e-08 det=3.01e-12 half=3.3e-06 1.24s
+B j= 2 E_edge~5.8285e-08 E_core~4.53801e-08 det=3.15e-12 half=3.27e-06 1.26s
+B j= 3 E_edge~5.40299e-08 E_core~4.25774e-08 det=3.29e-12 half=3.11e-06 1.24s
+B j= 4 E_edge~5.05153e-08 E_core~4.00896e-08 det=2.86e-12 half=2.87e-06 1.23s
+B j= 5 E_edge~4.77477e-08 E_core~3.78467e-08 det=3.1e-12 half=2.47e-06 1.23s
+B j= 6 E_edge~4.57188e-08 E_core~3.57799e-08 det=3.27e-12 half=1.92e-06 1.23s
+B j= 7 E_edge~4.44015e-08 E_core~3.3827e-08 det=2.74e-12 half=1.91e-06 1.25s
+B j= 8 E_edge~4.37507e-08 E_core~3.19363e-08 det=3.28e-12 half=2.33e-06 1.23s
+B j= 9 E_edge~4.37072e-08 E_core~3.00729e-08 det=2.99e-12 half=2.87e-06 1.23s
+B j=10 E_edge~4.42054e-08 E_core~2.82241e-08 det=3.7e-12 half=3.57e-06 1.23s
+B j=11 E_edge~4.51813e-08 E_core~2.64076e-08 det=3.24e-12 half=4.56e-06 1.25s
+B j=12 E_edge~4.65796e-08 E_core~2.46827e-08 det=3.03e-12 half=5.68e-06 1.23s
+B j=13 E_edge~4.83578e-08 E_core~2.31648e-08 det=3.2e-12 half=7.34e-06 1.23s
+B j=14 E_edge~5.04883e-08 E_core~2.20375e-08 det=2.82e-12 half=9.96e-06 1.24s
+B j=15 E_edge~5.29574e-08 E_core~2.15486e-08 det=2.68e-12 half=1.27e-05 1.23s
+B j=16 E_edge~5.57638e-08 E_core~2.1965e-08 det=2.76e-12 half=1.21e-05 1.23s
+PATH C W075 W0375 psi=3.88224419757e-05 fine True angles 16 panels 320 turns 2 offset 0.0
+C j= 0 E_edge~5.88247e-09 E_core~4.9664e-09 det=2.96e-12 half=8.47e-06 1.23s
+C j= 1 E_edge~5.53032e-09 E_core~4.7054e-09 det=2.78e-12 half=9.19e-06 1.23s
+C j= 2 E_edge~5.20649e-09 E_core~4.45478e-09 det=2.74e-12 half=1.03e-05 1.23s
+C j= 3 E_edge~4.9137e-09 E_core~4.21443e-09 det=3.4e-12 half=1.13e-05 1.23s
+C j= 4 E_edge~4.65501e-09 E_core~3.9844e-09 det=2.84e-12 half=1.18e-05 1.23s
+C j= 5 E_edge~4.43373e-09 E_core~3.76498e-09 det=2.69e-12 half=1.23e-05 1.26s
+C j= 6 E_edge~4.25317e-09 E_core~3.55676e-09 det=4.13e-12 half=1.26e-05 1.23s
+C j= 7 E_edge~4.11635e-09 E_core~3.36068e-09 det=2.89e-12 half=1.2e-05 1.23s
+C j= 8 E_edge~4.02564e-09 E_core~3.17817e-09 det=3.15e-12 half=1.11e-05 1.24s
+C j= 9 E_edge~3.98235e-09 E_core~3.0112e-09 det=4.32e-12 half=9.97e-06 1.23s
+C j=10 E_edge~3.98647e-09 E_core~2.86235e-09 det=3.63e-12 half=8.81e-06 1.24s
+C j=11 E_edge~4.03659e-09 E_core~2.73486e-09 det=2.99e-12 half=9.07e-06 1.25s
+C j=12 E_edge~4.13011e-09 E_core~2.63257e-09 det=2.44e-12 half=8.47e-06 1.24s
+C j=13 E_edge~4.26351e-09 E_core~2.55967e-09 det=3.04e-12 half=7.23e-06 1.23s
+C j=14 E_edge~4.43281e-09 E_core~2.52037e-09 det=2.7e-12 half=4.81e-06 1.24s
+C j=15 E_edge~4.63398e-09 E_core~2.51836e-09 det=3.21e-12 half=8.34e-06 1.24s
+C j=16 E_edge~4.86318e-09 E_core~2.55623e-09 det=2.59e-12 half=1.38e-05 1.25s
+PATH D H1 QW psi=0.000277257212931 fine True angles 16 panels 320 turns 2 offset 0.0
+D j= 0 E_edge~9.93828e-05 E_core~8.20589e-05 det=1.05e-12 half=2.24e-07 6.27s
+D j= 1 E_edge~9.14271e-05 E_core~7.62011e-05 det=9.99e-13 half=2.23e-07 6.20s
+D j= 2 E_edge~8.37081e-05 E_core~7.04031e-05 det=1.39e-12 half=2.23e-07 6.21s
+D j= 3 E_edge~7.62893e-05 E_core~6.46774e-05 det=1.16e-12 half=2.24e-07 6.15s
+D j= 4 E_edge~6.92579e-05 E_core~5.90408e-05 det=1.06e-12 half=2.25e-07 6.11s
+D j= 5 E_edge~6.27345e-05 E_core~5.35171e-05 det=1.51e-12 half=2.7e-07 6.08s
+D j= 6 E_edge~5.68833e-05 E_core~4.81403e-05 det=1.2e-12 half=4.55e-07 5.98s
+D j= 7 E_edge~5.19202e-05 E_core~4.29602e-05 det=1.21e-12 half=6.97e-07 6.06s
+D j= 8 E_edge~4.81084e-05 E_core~3.80517e-05 det=1.07e-12 half=9.85e-07 5.98s
+D j= 9 E_edge~4.57236e-05 E_core~3.35277e-05 det=1.21e-12 half=1.28e-06 5.91s
+D j=10 E_edge~4.49804e-05 E_core~2.95581e-05 det=1.17e-12 half=1.52e-06 5.84s
+D j=11 E_edge~4.59458e-05 E_core~2.63867e-05 det=9.8e-13 half=1.63e-06 5.87s
+D j=12 E_edge~4.85062e-05 E_core~2.43195e-05 det=8.76e-13 half=1.63e-06 5.87s
+D j=13 E_edge~5.24177e-05 E_core~2.36399e-05 det=7.53e-13 half=1.54e-06 5.80s
+D j=14 E_edge~5.73951e-05 E_core~2.4456e-05 det=9.59e-13 half=1.41e-06 5.86s
+D j=15 E_edge~6.31783e-05 E_core~2.66241e-05 det=5.84e-13 half=1.56e-06 5.89s
+D j=16 E_edge~6.95589e-05 E_core~2.98451e-05 det=5.64e-13 half=2.17e-06 5.84s
+DONE 4 paths 17 designs each
