@@ -1,4 +1,4 @@
-STATUS 06:09 | now: auditing binormal nonzero-e case | since last: checked X153 full charts and signed section, corrected free h convention, CLAIM unaffected | next: surface and curve audit
+STATUS 06:15 | now: second geometry check | since last: binormal surface audit passed, strengthened parameter and support checks, full CLAIM stands | next: raw disk identities and final evidence index
 
 Workstation time EST, started 04:13, end by 09:13 on 13 Dec 2026. No previous notes or inbox. Use only this lane, SW_MEM_GB=2 and swarm/sw run X157. No requests pending.
 
@@ -222,3 +222,23 @@ signed grading as a polynomial, and checking that the Gröbner
 rings have no implicit parameters. Next audit the nonzero-$e$ proof,
 check the raw disk recurrence by a different implementation if useful
 and write the result. Time left 3h03.
+## 06:15 EST
+
+Inbox through 04:50. No runs or requests pending. Audited
+[lproject.md](lproject.md), [lsurface.md](lsurface.md),
+[lcurve.md](lcurve.md). Corrected a missing factor $1/L$ in
+one nonrationality argument, no change to the conclusion.
+Strengthened the checks of the leading gcd over $\mathbb Q(L)$
+and of all rod minors, the cubic discriminant and the regular
+and singular support. In initial script edits a test used gcd
+one instead of constant gcd (actual integer gcd 4), and a monic
+polynomial test used $\mathbb Q$ in place of $\mathbb Q(L)$.
+Final scripts lproject, lregular, lhigh passed, including no
+triple root and no hidden free profile in those divisions.
+The lhigh run now omits the unused fifth row. The exploratory
+diagonal.py main printout also completes after limiting symbolic
+factorization, checked in diagonal.txt. Plan a different raw
+geometric check of disk.py including the fixed area coordinate
+and unit Frenet frame, to catch any moving-basis or gauge errors
+common to both branches. Then package the reproduction and write
+result.md. Time left 2h58.

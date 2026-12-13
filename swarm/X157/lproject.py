@@ -62,6 +62,7 @@ def intrinsic(J):
         gx,ex=h.degree(G),h.degree(e)
         f0=s.cancel(num/(G**gx*e**ex))
         assert f0.free_symbols<={L,u,b,z}
+        assert den.free_symbols<={L,G,e}
         assert len(s.Poly(den,L,G,e).terms())==1
         p.append(f0)
     V={L:L*(2+2*z+L/2),u:b+(3*z+2-u)*u+L*z/2,b:6*z*(z-u)-b*(2*u-4-4*z-L/2),z:z*(4+3*z+L/2-u)}
@@ -137,8 +138,20 @@ def mass(r,grp):
         for d in range(1,4):
             w0+=s.cancel(-s.expand(p.subs(b,w0)).coeff(X,d)/piv)*X**d
         W=s.Matrix([s.expand(s.expand(h.subs(u,t0+sgn)).subs(b,w0)) for h in J[1:]])
-        common=s.gcd(s.Poly(W[0].coeff(X,1),t0,domain='EX'),
-                     s.Poly(W[2].coeff(X,1),t0,domain='EX')).monic().as_expr()
+        # Specialization-safe gcd. Remove only powers of G,L,e and
+        # numerical factors, then work over Q(L). L is transcendental
+        # in both applications of this gcd.
+        pair=[]
+        for j0 in (0,2):
+            h=s.Poly(W[j0].coeff(X,1),t0,domain='EX')
+            for v0 in s.fraction(s.cancel(h.LC())):
+                assert v0.free_symbols<={G,L,e} and len(s.Poly(v0,G,L,e).terms())==1
+            h0=s.cancel(h.monic().as_expr())
+            assert h0.free_symbols<={L,t0},h0
+            hh=s.Poly(h0,t0,domain=s.QQ.frac_field(L))
+            print('monic initial polynomial',s.factor(h0))
+            pair.append(hh)
+        common=s.gcd(*pair).monic().as_expr()
         print('initial C,b gcd',common)
         assert common==t0**(2 if sgn>0 else 1)
         C=N(s.Matrix([h.subs({u:sgn,b:0,X:0}) for h in E[1:]]))

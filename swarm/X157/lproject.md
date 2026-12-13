@@ -207,7 +207,18 @@ restriction, before any expansion near those roots.
 
 Set $U=\sigma+t$. At $X=d=0$ the gcd of the $C,b_*$
 coefficients as polynomials in $t$ after $B_*=-2t$ is $t^2$ for
-$\sigma=1$ and $t$ for $\sigma=-1$. Use $B$ to solve for
+$\sigma=1$ and $t$ for $\sigma=-1$. In detail their monic forms
+are
+$$
+\begin{array}{c|ll}
+ \sigma & C & b_* \\ \hline
+ +1 & t^2(t^2-20t-100) & t^2(t^2-4t-20)\\
+ -1 & t(t^3-28t^2+(5L+12)t+640)&t(t^3-12t^2+(L-4)t+128).
+\end{array}
+$$
+Only nonzero monomial factors in $G,L,e$ and numerical factors
+have been removed, and $L$ is transcendental in this calculation
+and its reuse in [lsurface.md](lsurface.md). Use $B$ to solve for
 $B_*$ with pivot $-32\sigma/(3G L^2 e)$. In the three remaining
 rows the coefficient vector of $d$ is
 $$

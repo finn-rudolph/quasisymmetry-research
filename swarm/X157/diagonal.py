@@ -1,4 +1,6 @@
-"""High-angle chart. Implicit series at z=m/x=0 with m still a variable."""
+"""High-angle diagonal h=C/G, m=Y/G. The variable named m is freed
+for the parameter k_0 in lhigh.py. Use lhigh.py for the actual test.
+"""
 from lcomb import Reduced
 from disk import Ring
 from flint import fmpq
@@ -61,7 +63,8 @@ class Diag(Ring):
                     if k:k0=self.red(k0*self.g['C']**2*fmpq(2*k-3,2*k))
                     result[d+k]=result.get(d+k,self.zero)+k0
             return result
-        sel=[src.B,src.rel['C'],src.rel['D'],src.rel['b'],src.rel['E']]
+        sel=[src.B,src.rel['C'],src.rel['D'],src.rel['b']]
+        if 'E' in src.rel:sel.append(src.rel['E'])
         self.eq=[conv(p,f,k,c) for p,f,k,c in zip(sel,[e,self.one,-i,e,e],[4,5,5,5,6],[1,-1,0,1,2])]
         self.M=[tuple(self.sub(self.diff(f[0],w),u=0,b=0) for w in ['u','b']) for f in self.eq]
         assert all(not self.sub(f[0],u=0,b=0) for f in self.eq)
@@ -122,6 +125,6 @@ def show():
         for name,f in [('d',d),('b',fb),('E',fe)]:
             t=r.sub(f,H22=er*(2*Pr-ar)/4)
             print(name,len(t))
-            if t and len(t)<110:
+            if t and len(t)<10:
                 print(s.factor(convert(r,t,**env)))
 if __name__=='__main__':show()

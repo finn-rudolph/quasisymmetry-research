@@ -391,8 +391,9 @@ There is no hidden $G$ term in the first-order solves.
 
 The fourth row gives $mh=O(q+h)$. If $d<2$, then $h=o(q)$ and
 $mh/q$ must have a nonzero rational residue in $L$. This gives
-$\ell=2-d>0$. By (8)–(9) the residue is a nonzero constant times
-$(1+L/4)^{3/2}$, which is not rational. If $d\ge2$ we have
+$\ell=2-d>0$. By (8)–(9) the residue of $mx/G$ is a nonzero
+constant times $1/(W\sqrt{1-W/4})=(1+L/4)^{3/2}/L$, which is
+not rational. If $d\ge2$ we have
 $mh=O(h)$, and $q$ dominates $h^2$ strictly. Cancel the $mh$ column
 between the two residuals. This kills the entire order-$h$ term.
 The surviving $q$ column is nonzero, the higher regular orders
@@ -533,7 +534,8 @@ Here the variable called $m$ in the last output stands for $k_0$.
 The three arguments are regular for this rational expression.
 Because $L$ is transcendental, the required identity $F(L)=0$
 would give zero on the left. The right side is nonzero.
-The optional fifth row computed in diagonal.py is not used.
+The check uses just the four specified rows. The optional fifth
+row in diagonal.py is unnecessary.
 
 This finishes every large-angle case. Consequently the lower state
 on a moving arc must have transcendence degree one by the projection

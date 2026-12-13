@@ -14,7 +14,9 @@ def regular(r):
     T=J.jacobian([u,b,z]).subs(at)
     for i in (0,1,2,3):
         assert subst(J[i].subs(at))==0
-        assert subst(F[i].subs(at)*T[0,0]-F[0].subs(at)*T[i,0])==0
+        for j in range(i):
+            assert subst(F[i].subs(at)*T[j,0]-F[j].subs(at)*T[i,0])==0
+    print('normal rod, all U,t minors vanish on (6)')
     # Numerator of the rank test after imposing the rod and x^2=1-y^2.
     a=s.Symbol('a')
     Q=subst(T.extract((0,1,3),(0,1,2)).det(method='domain-ge'))
@@ -26,6 +28,7 @@ def regular(r):
     R=s.Poly(s.expand(F1),L)
     gcd=s.gcd_list(R.all_coeffs())
     assert s.Poly(gcd,a).degree()==0
+    assert set(R.as_expr().free_symbols) <= {a,L}
     print('normal rod rank, degree and coefficient gcd',R.degree(),gcd)
     # Verify leading B at z=0 as derivative of moment on energy-preserving flow.
     # Here G is an independent coordinate before x^2+y^2=G reduction.
@@ -38,6 +41,14 @@ def regular(r):
     a=deriv(f0).subs({G:1,w:L})-J[0].subs(z,0)
     assert not modx(s.cancel(a).as_numer_denom()[0])
     print('normal B leading moment checked')
+    W,V=s.symbols('W V')
+    cc=4*(2/V-V)
+    F0=-W**3+(4-V**2)*W**2-2*V*cc*W-cc**2
+    disc=s.factor(s.discriminant(F0,W))
+    same(disc,256*(V**2-2)**2*(3*V**4+52*V**2-108)/V**4)
+    g=s.gcd(s.fraction(disc)[0],s.fraction(s.cancel(s.discriminant(F0.diff(W),W)))[0])
+    print('discriminant, gcd with derivative discriminant',disc,g)
+    assert g and g.is_Rational
 def stationary(r):
     c,P,H22,H13,pp=s.symbols('a P H22 H13 p')
     d,piv=s.symbols('d piv')
@@ -59,7 +70,7 @@ def stationary(r):
             env['A']=piv
             AT=convert(r,tab.get(deg-1,r.zero),**env).subs(t,0)
             assert not AT.diff(piv)
-        assert results[0].diff(d)!=0
+        assert results[0].diff(d)!=0 and results[0].diff(d).free_symbols<={L}
         same(results[0].subs(d,U2.subs(pp,ph)),0)
         same(results[1].subs(d,U2.subs(pp,ph)),-sn*Q.subs(pp,ph)/8)
         print('stationary sign',sn,'equations checked')
@@ -76,7 +87,7 @@ def stationary(r):
     ec=s.solve(N.subs(L,1),e)[0]
     f=D(N)
     p1,p2=[s.Poly(s.cancel(ff.subs(L,1).subs(e,ec)),x,z) for ff in (f,D(f))]
-    assert p1.total_degree()==3 and p2.total_degree()==4
+    assert p1.is_homogeneous and p2.is_homogeneous and p1.total_degree()==3 and p2.total_degree()==4
     res=s.resultant(p1.as_expr().subs(z,1),p2.as_expr().subs(z,1),x)
     assert p1.as_expr().subs({x:1,z:0})!=0 and res!=0
     print('stationary resultant at L=1',res)

@@ -2,6 +2,8 @@ stationary sign 1 equations checked
 stationary sign -1 equations checked
 M 4*L**3*e + L**3*p + 24*L**3*x**2 + 36*L**3*x*z + 21*L**3*z**2 + 88*L**2*e + 16*L**2*p + 360*L**2*x**2 + 384*L**2*x*z + 216*L**2*z**2 + 160*L*e + 2688*L*x**2 + 768*L*x*z + 256*e + 3072*x**2
 stationary resultant at L=1 -175542814318848484822589003846815530757522467/2000000
+normal rod, all U,t minors vanish on (6)
 normal rod rank, degree and coefficient gcd 17 1
 normal B leading moment checked
+discriminant, gcd with derivative discriminant 256*(V**2 - 2)**2*(3*V**4 + 52*V**2 - 108)/V**4 4
 L REGULAR PASS

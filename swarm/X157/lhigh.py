@@ -13,8 +13,9 @@ def faces(r):
             h=a-k('p0')-k('t0')-k('H')-2*k('A')-k('m')
             g=c+k('K')-k('r')+k('G')-k('iG')+k('A')
             assert h>=0
+            if not h:assert g==0,(r.ctx.from_dict({mon:val}),g)
+            assert k('t0')<=1
             if h<2*g:rows.append((len(rows),c,r.ctx.from_dict({mon:val})))
-        assert k('t0')<=1
     assert len(rows)==1 and rows[0][1]==0
     same(convert(r,rows[0][2]),-288*w*v**2*m**4/e)
     # Omitting D, as it has the exceptional term, take the leading normal forms
@@ -58,6 +59,9 @@ def root2(src):
     p=s.Matrix([pull(r,f) for f in F]);q=s.Matrix([pull(r,f) for f in Q[2:]])
     assert not s.cancel(s.Matrix.hstack(p,p.diff(m)).det())
     assert p.diff(m)[1]!=0 and q[1]!=0
+    assert all(v0.free_symbols<={L} for v0 in [s.cancel(p.diff(m)[1]/e),q[1]])
+    assert all(not v0.diff(m,2) for v0 in p)
+    assert s.cancel(s.Matrix.hstack(q,p.diff(m)).det()/e).free_symbols<={L}
     print('third root q and mh column determinant',s.factor(s.Matrix.hstack(q,p.diff(m)).det()))
     assert s.cancel(s.Matrix.hstack(q,p.diff(m)).det())!=0
 def root1(src):
@@ -76,7 +80,8 @@ def root1(src):
         assert f2[j].degrees()[r.idx['G']]<=0 and f3[j].degrees()[r.idx['G']]<=1
         same(part(r,f2[j],0),p0)
         same(part(r,f3[j],1),p1*m)
-    assert s.simplify((U0*V1-V0*U1).subs(m,0))!=0
+    det=s.cancel((U0*V1-V0*U1).subs(m,0)/e**2)
+    assert det!=0 and det.free_symbols<={L}
     print('second root leading coefficients checked')
 def root0(src):
     r=Chart(src)
@@ -99,9 +104,8 @@ def root0(src):
     same(D(A)+L*A/2-2*I/L,-9*I*L*(alpha-64)/(16*(8*L+41)**2))
     same(D(B)+2*B-1,((73*beta-1216)*L**2+(328*beta-12544)*L-32304)/(16*(8*L+41)**2))
     print('first root coefficients and derivatives checked')
-def diagonal():
-    # Full row E is immaterial in this calculation.
-    r=Diag(Reduced(full=True))
+def diagonal(src):
+    r=Diag(src)
     L0,i,e0,I0,P,a,C,Y,r0=r.get('L i e I P a C Y m')
     ans=[]
     for n,uu,bb,F in r.apply(4):
@@ -120,6 +124,6 @@ def diagonal():
 if __name__=='__main__':
     r=Reduced()
     root2(r);root1(r);root0(r)
-    diagonal()
+    diagonal(r)
     faces(r)
     print('L HIGH PASS')
