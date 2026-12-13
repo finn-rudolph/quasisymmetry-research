@@ -194,18 +194,22 @@ by (M4). Gronwall gives $Y_\xi\le CF_\xi^{3/2-\tau}$, and (M4) gives the same fo
 
 **Remark (where the hypotheses enter).** $A(\psi_0)\ne0$ is the coefficient of $s_0$ in (B6). Closedness of the meridian enters in (M2), in Lemma 2 and in Lemma 4(b). The order $j$ enters only through (T). At $A(\psi_0)=0$ use X155 continuation §3 instead, see §5.
 
-**Remark (dependence on $n$).** Keep track of $|n|\ge1$ in the proof. In (B6) $|\mathcal R|\le CnY$ and $|inJ+c_u|\ge cn$; $|\kappa|\le C\mathfrak h_0/n$ and (T) holds with $c\,\mathfrak h_0/n$; (B7) holds with $CnY$ and $Cn(Y+U+h)$; $|\Xi|\ge cn$. Then
-
-* (M1) $U\le C(\mathfrak h_0S/n+\mathfrak h_0h/n+nY)+\mathrm{err}$,
-* (M2) $h\le C(\mathfrak h_0S/n+Y+U)+C(\mathrm{err}\,S/n)^{1/2}+C\,\mathrm{err}$,
-* (M3) $\mathfrak h_0S\le Cn^2Y+Cn\,\mathfrak h_0(Y+U+h)+n\,\mathrm{err}$,
-* (M4) $U+h\le CnY+CE_1$, with no restriction on $n$ beyond $\mathfrak h_0$ small.
-
-The rows for $Xe$ and $X(Pe)$ have coefficients of degree two in $n$ (rows.txt), so $|XY|\le Cn^3Y+Cn^2E_1$ and
+**Remark (dependence on $n$).** Keep track of $|n|\ge1$ in the proof, for $j\ge2$ (then $|J|\ge c$ near the join). Use the weights of determinant §2: $\lambda=|n|^{1/2}$ and
 $$
- Y_\xi\le Cn^2\,\xi\,E_1\exp(Cn^3\xi).
+ \tilde Y_\xi=\sup_\ell\big(|y|+\lambda^{-1}|d|+\lambda^{-2}|e|+\lambda^{-3}|Pe|\big)
 $$
-So the proposition holds uniformly, with a polynomial loss, for $|n|\le c\,\xi^{-1/3}$. Beyond that the factor $\exp(Cn^3\xi)$ is not bounded, and the tail cannot be paid by smoothness alone, since $F_\epsilon$ is smaller than every power of $\epsilon$. For $j<\infty$ the polynomial of §3 controls all high modes at once. For $j=\infty$ see [infinite.md §4](infinite.md).
+in place of $Y_\xi$. In (B6) $|\mathcal R|\le C\lambda^3\tilde Y$ and $|inJ+c_u|\ge cn$, so the right side is at most $C\lambda\tilde Y+C\mathfrak h_0h/n$; $|\kappa|\le C\mathfrak h_0/n$, and (T) holds with $c\,\mathfrak h_0/n$ (in Lemma 4(b) the two values of $\operatorname{Im}\kappa$ have opposite signs). The coefficients of $Pu$ and $Ps_0$ have degree at most one in $n$ (rows.txt), so (B7) holds with $Cn\tilde Y$ and with $Cn^2\tilde Y+Cn(U+h)$; $|\Xi|\ge cn$. Then, by the same steps,
+
+* (M1) $U\le C(\mathfrak h_0S/n+\mathfrak h_0h/n+n\tilde Y)+\mathrm{err}$,
+* (M2) $h\le C(\mathfrak h_0S/n+n\tilde Y+U)+C(\mathrm{err}\,S/n)^{1/2}+C\,\mathrm{err}$,
+* (M3) $\mathfrak h_0S\le Cn^2\tilde Y+Cn\,\mathfrak h_0(U+h)+n\,\mathrm{err}$,
+* (M4) $U+h\le Cn\tilde Y+CE_1$, with no restriction on $n$ beyond $\mathfrak h_0$ small.
+
+The degrees in $n$ of the coefficients of the four $X$-rows are (rows.txt): $Xy$: all 0; $Xd$: $u$ 1, others 0; $Xe$: $y$ 2, $d$ 1, $u$ 1, $e$ 0; $X(Pe)$: $y$ 2, $d$ 2, $u$ 2, $e$ 1, $Pe$ 0. Divided by the weights $1,\lambda,\lambda^2,\lambda^3$, every term is at most $C\lambda^2\tilde Y$ or $C\lambda(U+h)$ (the exponents are recomputed from rows.txt in [weights_check.py](weights_check.py), [weights_check.txt](weights_check.txt), together with those used in (B6) and (B7); this checks the count, not the estimates). So $|X\tilde Y|\le Cn\tilde Y+Cn^{1/2}(U+h)\le Cn^{3/2}\tilde Y+Cn^{1/2}E_1$ and
+$$
+ \tilde Y_\xi\le Cn^{1/2}\,\xi\,E_1\exp(Cn^{3/2}\xi).
+$$
+So the proposition holds uniformly, with a polynomial loss, for $|n|\le c\,\xi^{-2/3}$. (Without the weights the same count gives $\exp(Cn^3\xi)$ and the range $|n|\le c\,\xi^{-1/3}$; that was the first version of this remark.) Beyond that the exponential factor is not bounded, and the tail cannot be paid by smoothness alone, since $F_\epsilon$ is smaller than every power of $\epsilon$. The exponent $3/2$ is not sharp: the loss is the bound $U+h\le Cn\tilde Y$, where the scaling of the fast block suggests $\lambda\tilde Y$; a proof of that needs the fast block in diagonal form and would give the range $|n|\le c\,\xi^{-1}$ (heuristic). For $j<\infty$ the polynomial of §3 controls all high modes at once. For $j=\infty$ see [infinite.md §4](infinite.md).
 
 ## 5. Proofs of the theorems
 

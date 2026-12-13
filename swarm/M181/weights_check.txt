@@ -1,0 +1,10 @@
+row      weight   lam-exponent on Ytilde (bound 2)   on U + h (bound 1)
+Xy       0        2                                  0      OK
+Xd       1        0                                  1      OK
+Xe       2        2                                  0      OK
+X(Pe)    3        2                                  1      OK
+(B6)  R/n: lam-exponent on Ytilde 1 (bound 1); u degree 1, s0 and h degree 0   OK
+(B7)  T upsilon: lam-exponent on Ytilde 2 (bound 2), u coefficient free of n   OK
+(B7)  T sigma:   lam-exponent on Ytilde 4 (bound 4), on U + h 2 (bound 2), s0 coefficient free of n   OK
+so |X Ytilde| <= C n Ytilde + C sqrt(n) (U + h); with (M4) U + h <= C n Ytilde + C E_1 the Gronwall exponent is n^(3/2) xi
+all checks passed

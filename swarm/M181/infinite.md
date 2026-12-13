@@ -54,7 +54,7 @@ So the case $j=\infty$ of the brief is not empty on the rotational side.
 
 * *Zero mode:* $o(F)$, X155 continuation §1, unchanged.
 * *Every fixed mode $n\ne0$:* $O(F^{3/2-\tau})$ by **Proposition B of proof.md, which holds for $j=\infty$** (CLAIM, internally checked). Its only input from the order is the two-point condition (T), and Lemma 4(b) there gets (T) on every meridian from the maximum and the minimum of $H$. There is no resonance condition. An earlier version of this note listed the resonant modes $n=\pm1$ as part of the gap. They are not.
-* *High modes:* open in general. Closed below under a condition on the tangential frequency of the strength profile (Theorem D, CLAIM in outline): what remains is a band of modes on tori whose strength profile oscillates along the meridian. The three known tools fail as follows.
+* *High modes:* open in general. Closed below under a bound on the tangential derivatives of the normalized strength profile (Theorem D, CLAIM in outline): what remains is a band of modes on tori whose normalized strength profile has large tangential derivatives. The three known tools fail as follows.
   * *Carleman (S6).* The binormal is tangent to infinite order: by Lemma 1 of proof.md its transversality is $F_*$, flat.
   * *X155's polynomial.* It vanishes identically on isodynamic jets (below), so all its coefficients are flat at the join.
   * *Summing Proposition B over $n$.* Its constants on a meridian are polynomial in $n$, which is harmless: the modes $|n|>F^{-\sigma}$ are $o(F)$ by smoothness for any $\sigma>0$, and a polynomial loss on the rest costs a small power of $F$. The transverse Gronwall factor $\exp(Cn^a\xi)$ is not harmless, and it is the obstruction.
@@ -137,7 +137,7 @@ $$
 
 It applies to $\mathcal G=\dot F_*+\mu F_*^2$ on every meridian near the join on which $H\not\equiv0$: $F_*=H/J$ takes both signs because $\oint T|B_*|^2d\ell=0$ and $J$ has a fixed sign, and at a zero of $F_*$ crossed downwards $\mathcal G=\dot F_*\le0$, at one crossed upwards $\mathcal G\ge0$. The exact second factor of part B of second_factor.py differs from the expression of the lemma by terms that change the linear equation for $\Gamma$ by bounded coefficients and by $4\mu\mathfrak g\,\Gamma^{-1}$, and the same proof applies.
 
-### The high modes above the tangential frequency of the profile
+### The high modes: one good point of the polynomial and transport along the meridian
 
 **Evidence level of this subsection: CLAIM in outline.** The steps are written with their estimates, but not line by line, and nothing here is checked independently. It uses X155's scaled system (determinant §2), Lemmas 5 and 6, Proposition B and Proposition C.
 
@@ -145,7 +145,7 @@ Notation on one meridian $\xi$: $\mathfrak h_0=\sup_\ell|H|$, $\mathfrak h^{(7)}
 $$
  \mathsf R(\xi)=\mathfrak h^{(7)}/\mathfrak h_0\ \ge1,
 $$
-the tangential frequency of the normalized strength profile. Interpolation gives $\mathsf R\le C_\tau\mathfrak h_0^{-\tau}$, and nothing better in general. Scaled variables: $D=\lambda^2$, $\tilde Z_j=\lambda^{-\text{weight}_j}Z_j$.
+the size of seven tangential derivatives of the normalized strength profile. It is not a frequency: for a profile of one frequency $\nu$ it is about $\nu^7$. Interpolation gives $\mathsf R\le C_\tau\mathfrak h_0^{-\tau}$, and nothing better in general. Scaled variables: $D=\lambda^2$, $\tilde Z_j=\lambda^{-\text{weight}_j}Z_j$.
 
 **Assumption (G).** $a^{(6)}_{16}$ has no zero on the join. By Lemma 6 this means $m\ne0$ at the points of the join where $T\rho=0$. It excludes finitely many values of $A'(\psi_0)/A(\psi_0)$ and is used only to avoid crossing zeros in Lemma 7.
 
@@ -175,9 +175,9 @@ $$
 $$
 *Proof.* At the point of Lemma 8 solve the eight rows $\mathsf C_0,\dots,\mathsf C_7$: $|\tilde Z|\le C|n|^{3/2}|\tilde{\mathcal E}|/\mathfrak h_0^2$ (the scaled determinant is $\lambda^{-3}$ times $(in)^{-21}\mathcal D(in)$ up to a constant, by the degree count of determinant §2). Lemma 7 carries $(\tilde w,\tilde r)$ to every point of the meridian and then bounds $\tilde Z^{(6)}$ there. The errors of the mode $n$ are $O_m(|n|^{-m}F^{2-\tau})$. $\square$
 
-**Theorem D ((R) at $j=\infty$ when the profile is not too oscillatory).** Let $j=\infty$, the line common, and (G). Suppose that for some $\kappa>0$
+**Theorem D ((R) at $j=\infty$ when the normalized profile has moderate tangential derivatives).** Let $j=\infty$, the line common, and (G). Suppose that for some $\kappa>0$
 $$
- \mathsf R(\xi)\le C\,\xi^{-1/6+\kappa}\qquad\text{for all small }\xi>0\text{ with }H(\xi,\cdot)\not\equiv0 .
+ \mathsf R(\xi)\le C\,\xi^{-1/3+\kappa}\qquad\text{for all small }\xi>0\text{ with }H(\xi,\cdot)\not\equiv0 .
 $$
 Then $K=R$ on a collar $0\le\xi<\epsilon_1$. In particular this holds under
 
@@ -189,20 +189,22 @@ for example when $H=\Delta(\xi)(\chi(\ell)+o(1))$ in $C^7$ with $\chi\not\equiv0
 
 1. *The profile at $x_*$ is not small.* Under (G) the proof of Proposition C needs no steps ($J_0=0$) and uses the jets of $H$ on the meridian $\epsilon$ only. It gives $F^{\tau}\le C\,\mathfrak h^{(5)}(\epsilon)\le C\mathfrak h_0(\epsilon)^{1-\tau}$. So $H(\epsilon,\cdot)\not\equiv0$ and $\mathfrak h_0(\epsilon)^{-2}\le CF^{-3\tau}$.
 2. *Modes $|n|\ge C_1\mathsf R(\epsilon)^2$:* by Proposition D and step 1 they sum to $O(F^{2-4\tau})$.
-3. *Modes $0<|n|<C_1\mathsf R(\epsilon)^2\le C\epsilon^{-1/3+2\kappa}$:* Proposition B with its dependence on $n$. On one meridian (M1)–(M4) hold with constants polynomial in $n$: $U+h\le CnY+E_1$. The rows for $XY$ have coefficients of degree at most two in $n$ (rows.txt), so Gronwall gives $Y_\epsilon\le Cn^2\epsilon\,E_1\exp(Cn^3\epsilon)$, and $n^3\epsilon\le C\epsilon^{6\kappa}$ is bounded. These modes are $O(n^bF^{3/2-\tau})$ each. Their number and $n^b$ are bounded by a power of $1/\epsilon$, which is smaller than $F^{-\tau}$ by flatness.
+3. *Modes $0<|n|<C_1\mathsf R(\epsilon)^2\le C\epsilon^{-2/3+2\kappa}$:* Proposition B with its dependence on $n$ (proof.md §4, last remark). With the weighted norm $\tilde Y=\sup_\ell(|y|+\lambda^{-1}|d|+\lambda^{-2}|e|+\lambda^{-3}|Pe|)$, $\lambda=|n|^{1/2}$, (M1)–(M4) hold on one meridian with constants polynomial in $n$: $U+h\le Cn\tilde Y+CE_1$. The weighted rows for $X\tilde Y$ have coefficients at most $Cn$ on $\tilde Y$ and $Cn^{1/2}$ on $U+h$ (rows.txt), so Gronwall gives $\tilde Y_\epsilon\le Cn^{1/2}\epsilon\,E_1\exp(Cn^{3/2}\epsilon)$, and $n^{3/2}\epsilon\le C\epsilon^{3\kappa}$ is bounded. These modes are $O(n^bF^{3/2-\tau})$ each. Their number and $n^b$ are bounded by a power of $1/\epsilon$, which is smaller than $F^{-\tau}$ by flatness.
 4. *Zero mode:* $o(F)$.
 
 So $|K-R|(x_*)=o(F)$, a contradiction. $\square$
 
 **What stays open** is exactly the band
 $$
- c\,\epsilon^{-1/3}\ \le\ |n|\ \le\ C_1\,\mathsf R(\epsilon)^2\qquad(\mathsf R\le C_\tau\mathfrak h_0^{-\tau}),
+ c\,\epsilon^{-2/3}\ \le\ |n|\ \le\ C_1\,\mathsf R(\epsilon)^2\qquad(\mathsf R\le C_\tau\mathfrak h_0^{-\tau}),
 $$
-which is nonempty only on tori whose strength profile oscillates along the meridian on a scale shorter than $\epsilon^{1/6}$. A counterexample to (R) at $j=\infty$, if there is one, has to live there: a mode $n$ in the band, a profile with tangential scale about $n^{-1/2}$, which is the scale of the fast exponents $\sqrt n\,(\beta J/\rho^2)^{1/4}\{\pm1,\pm i\}$ of the $P$-system, and $K-R$ smaller than every power of that profile (Proposition C).
+which is nonempty only on meridians with $\mathsf R(\epsilon)\ge c\,\epsilon^{-1/3}$: the seven tangential derivatives of the normalized profile $H(\epsilon,\cdot)/\mathfrak h_0(\epsilon)$ grow like a power of $1/\epsilon$. A counterexample to (R) at $j=\infty$, if there is one, has to live there, on the meridians where $F_\epsilon$ is attained, with $K-R$ smaller than every power of that profile (Proposition C).
+
+Both ends of the band are crude. *Upper end:* $\mathsf R^2$ comes from the bound $|a_i|\le C(\mathfrak h^{(7)})^2$ for all $i$. In the scaled columns of $w$ and $r$ every tangential derivative of $H$ beyond the first comes with a factor $\lambda^{-1}$ (Lemma 7), so $a_{21-q}$ contains products $T^aH\cdot T^bH$ only with $(a-1)^++b\le3+2q$. With the frequency $\mathsf N=\max_{1\le k\le7}(\sup|T^kH|/\mathfrak h_0)^{1/k}$ this gives $|a_{21-q}|\,|n|^{-q}\le C\mathfrak h_0^2\,\mathsf N^{4}(\mathsf N^2/|n|)^q$ and the threshold $|n|\ge C\,\mathsf N^6$ in Lemma 8, against the lower bound $c\,\mathfrak h_0^2$ for $a_{21}$ at the good point (counted by hand, not checked). If the lower bound of Lemma 5 improves to $c\,\mathfrak h_0^2\mathsf N^4$, as it does for a profile of one frequency, the threshold is $|n|\ge C\mathsf N^2$: a profile with tangential scale $|n|^{-1/2}$, which is the scale of the fast exponents $\sqrt n\,(\beta J/\rho^2)^{1/4}\{\pm1,\pm i\}$ of the $P$-system (heuristic). *Lower end:* see the first remark.
 
 Remarks.
 
-* Why the fixed-mode argument does not reach the band: on the fast variables $X$ acts like $(c/\beta)P^2$, a heat operator whose sign is opposite on the two pairs of fast exponents. So the factor $\exp(Cn^3\xi)$ is real and neither direction in $\xi$ is stable.
+* Why the fixed-mode argument does not reach the band: on the fast variables $X$ acts like $(c/\beta)P^2$, a heat operator whose sign is opposite on the two pairs of fast exponents. So the exponential factor is real and neither direction in $\xi$ is stable. The heat operator suggests the true rate $\exp(Cn\xi)$; the proof of Proposition B reaches $\exp(Cn^{3/2}\xi)$ with weighted sup norms, and $\exp(Cn\xi)$ would move the lower end of the band to $c\,\epsilon^{-1}$ and the hypothesis of Theorem D to $\mathsf R\le C\xi^{-1/2+\kappa}$ (heuristic, needs the fast block in diagonal form).
 * Why the polynomial does not reach it: below $\mathsf R^2$ the lower coefficients of $\mathcal D$, which carry more tangential derivatives of $H$, are not small against $a_{21}$.
 * A weak form may remove the derivative loss: the two relations that the rows $\mathsf C_6,\mathsf C_7$ impose on the transported pair $(w,r)$ are linear in the jets of $H$; integrated against test functions along the meridian they involve $H$ itself. The band then becomes a question about the join alone: for which $n$ does a linear differential operator of order at most 7 with coefficients from the join have a real periodic solution of zero mean. Not done.
 * The leading relation is simple: with the output of (20) of determinant §4 set to zero, $(\mathcal Gb^2)^{\textstyle\cdot}\,w/b^2+2\mathcal G\,r=0$ with $r=r_0$, $w=b^2(w_0+r_0\tau)$, $\tau=\int b^{-2}dI$. At the extrema of $\mathcal Gb^2$ it gives $r_0=0$, then $w_0=0$. The unobservable profiles $\mathcal G=Cb^{-2}(w_0+r_0\tau)^{-2}$ of Proposition A have a fixed sign, and $\mathcal G$ changes sign on a closed meridian.

@@ -1,4 +1,4 @@
-STATUS 12:45 | now: last read of Theorem D (infinite.md §4) step by step | since last: bilinear_check.py (exact, exit 0): all coefficients of D(n) scale quadratically with the strength variation on reference J; factor_check.py; heading fix | next: final sync and return by 14:30
+STATUS 12:53 | now: last consistency read, then return | since last: Proposition B's range in n widened to |n| <= c xi^(-2/3) by weighted norms (weights_check.py, exit 0), Theorem D hypothesis now Rf <= C xi^(-1/3+kappa); corrected the description of Rf (not a frequency) and marked the n^(-1/2) scale of the band as heuristic | next: none after the final sync
 
 # M181 notes
 
@@ -30,8 +30,16 @@ Started 11:09. Deadline 15:09.
     second factor on every meridian. Theorem D (CLAIM in outline, 12:36): with `Rf(xi) = sum_k sup|T^k H| /
     sup|H|` on the meridian, modes `|n| >= C Rf^2` are killed by one good point of the polynomial (Lemma 8) and
     transport of the scaled pair (w, r) along the meridian (Lemma 7, needs (G): a16 without zero on the join);
-    modes `|n| <= c xi^(-1/3)` by Proposition B with polynomial n-dependence (Gronwall factor exp(C n^3 xi)).
-    So K = R if `Rf <= C xi^(-1/6+kappa)`. Open band: `c eps^(-1/3) <= |n| <= C Rf(eps)^2`.
+    modes `|n| <= c xi^(-2/3)` by Proposition B with polynomial n-dependence. Gronwall factor exp(C n^(3/2) xi)
+    with the weighted norm `|y| + |d|/lam + |e|/lam^2 + |Pe|/lam^3`, `lam = sqrt|n|` (12:50; before that
+    unweighted, exp(C n^3 xi) and range xi^(-1/3)). `weights_check.py` (exit 0) recomputes the exponents
+    from rows.txt: X-rows at most lam^2 on Ytilde and lam on U + h; R/n at most lam; T upsilon lam^2;
+    T sigma lam^4 on Ytilde and n on U + h.
+    So K = R if `Rf <= C xi^(-1/3+kappa)`. Open band: `c eps^(-2/3) <= |n| <= C Rf(eps)^2`.
+    `Rf` is not a frequency: about nu^7 for a profile of one frequency nu. Until 12:51 the text called it
+    one and described the band as profiles of tangential scale n^(-1/2); that is only the heuristic sharp
+    form. Hand count: `a_(21-q)` contains `T^a H T^b H` only with `(a-1)^+ + b <= 3 + 2q`, which gives the
+    threshold `|n| >= C N^6`, `N = max_k (sup|T^k H|/sup|H|)^(1/k)` (not checked).
   * (L): open, no method.
 
 ## Exact computations
@@ -75,7 +83,9 @@ Started 11:09. Deadline 15:09.
 
 * Referee for proof.md §4 (new, second version) and §3, and for Lemma 6 and Proposition C of infinite.md §4.
 * j = infinity: write Theorem D of infinite.md §4 line by line (Lemmas 7, 8, the n-dependence of (M1)-(M4));
-  remove (G). Then the band `c eps^(-1/3) <= |n| <= C Rf^2`. There the question is a linear one on the join
+  remove (G). Then the band `c eps^(-2/3) <= |n| <= C Rf^2`
+  (first sharpen both ends: fast block in diagonal form for the lower end, weights of the jets of `H` and a
+  scale-aware Lemma 5 for the upper end). There the question is a linear one on the join
   alone: for which n do the two relations that the rows C_6, C_7 impose on the transported pair (w, r) (linear
   differential operators in `H` of order at most 7, coefficients from the join) have a real periodic solution
   of zero mean. A weak form (integrate the relations against test functions along the meridian) removes the
