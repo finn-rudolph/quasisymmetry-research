@@ -25,6 +25,7 @@ the model, `rates_at` and `consts_at` are the model's rates at a point. -/
 namespace QS.PressureRowModel
 
 open QS QS.Cert
+open scoped ContDiff
 
 noncomputable section
 
@@ -163,6 +164,24 @@ theorem rates_at (h : d.RegularOn J) (hR : d.RatesOn J) {l : ℝ} (hl : l ∈ J)
 theorem consts_at (h : d.RegularOn J) (hR : d.RatesOn J) {l : ℝ} (hl : l ∈ J) :
     ∀ j ∈ QS.RowLift.consts, deriv (vars d j) l = 0 := fun j hj => by
   rw [← ev_δ_of h.isOpen (ev_point h j) ⟨l, hl⟩, (model_of_ratesOn h hR).consts_ok j hj, map_zero]
+
+/-- Every pilot polynomial is `C^∞` on `J` as a function of arclength. -/
+theorem contDiffOn_inputValue (h : d.RegularOn J) (p : CPoly) :
+    ContDiffOn ℝ ∞ (inputValue d p) J :=
+  (contDiffOn_extend (eval (point d J) p)).congr fun l hl => by
+    simp only [extend, hl, dite_true]
+    exact (ev_eval_point h p ⟨l, hl⟩).symm
+
+/-- M190's derivative step (`derivStep`) read at a point: a kernel-checked `checkDeriv 0 0 rates P Q`
+with the variables of `P` among the rate variables and constants gives `D (value of P) = value of Q`. -/
+theorem deriv_inputValue_of_check (h : d.RegularOn J) (hR : d.RatesOn J) {n : ℕ} {P Q : CPoly}
+    (hc : checkDeriv 0 0 QS.RowLift.rates P Q = true)
+    (hs : QS.RowLift.suppOk (QS.RowLift.consts ++ QS.RowLift.rates.map Prod.fst) n (orAll P) = true)
+    {l : ℝ} (hl : l ∈ J) : deriv (inputValue d P) l = inputValue d Q l := by
+  have hm := model_of_ratesOn h hR
+  rw [← ev_eval_point h Q ⟨l, hl⟩,
+    QS.RowLift.derivStep _ _ n hc hs (point d J) (δ h.isOpen) hm.rates_ok hm.consts_ok,
+    ev_δ_of h.isOpen (ev_eval_point h P)]
 
 theorem guards_at (h : d.RegularOn J) {l : ℝ} (hl : l ∈ J) :
     vars d QS.RowLift.i_k l * vars d QS.RowLift.i_ki l = 1 ∧
