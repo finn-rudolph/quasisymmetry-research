@@ -1,4 +1,4 @@
-Last updated 2026-12-14 12:46 by the orchestrator
+Last updated 2026-12-14 12:47 by the orchestrator
 
 # Round 24: lanes
 
@@ -45,7 +45,11 @@ M223 reserved for [shear flow examples for 31](../../swarm/M223/BRIEF.md), Opus 
 
 M226 reserved for [the rank one assembly in 16](../../swarm/M226/BRIEF.md), Opus xhigh.
 
-Next free IDs: M229 (Claude), X187 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+M229 reserved for [the bracket in 09](../../swarm/M229/BRIEF.md), Opus xhigh after M216.
+
+M230 reserved for [the trace in 09](../../swarm/M230/BRIEF.md), Opus xhigh after M229.
+
+Next free IDs: M231 (Claude), X187 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
