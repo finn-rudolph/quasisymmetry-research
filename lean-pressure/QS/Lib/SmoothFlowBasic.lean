@@ -158,7 +158,7 @@ theorem exists_local_flow [CompleteSpace E] {Ω : Set E} (hΩ : IsOpen Ω) {W : 
       have h1 : (0 : ℝ) ≤ L * max ((0 + ε) - 0) (0 - (0 - ε)) :=
         mul_nonneg L.2 (le_max_of_le_left (by linarith))
       linarith
-    simp only [a', NNReal.coe_min, NNReal.coe_mk]
+    simp only [a']
     exact lt_min this (by positivity)
   set r' : ℝ≥0 := a' / 2
   have hr' : r' < a' := by
@@ -167,7 +167,7 @@ theorem exists_local_flow [CompleteSpace E] {Ω : Set E} (hΩ : IsOpen Ω) {W : 
   obtain ⟨ε', hε', hpl'⟩ := (hpl 0).exists_shrink_radius hε (min_le_left _ _) hr'
   have ha'Ω : closedBall p a' ⊆ Ω := by
     refine (closedBall_subset_ball ?_).trans hρΩ
-    simp only [a', NNReal.coe_min, NNReal.coe_mk]
+    simp only [a']
     exact (min_le_right _ _).trans_lt (half_lt_self hρ)
   have hfix (x : E) (hx : x ∈ closedBall p r') := ODE.FunSpace.exists_isFixedPt_next hpl' hx
   choose α hα using hfix

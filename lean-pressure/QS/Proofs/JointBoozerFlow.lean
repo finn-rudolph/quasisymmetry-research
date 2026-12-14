@@ -1,6 +1,7 @@
 module
 
 public import QS.Proofs.JointBoozerChange
+import QS.Lib.SmoothFlowGlobal
 import Mathlib.Analysis.ODE.ExistUnique
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
@@ -11,8 +12,8 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 * `flow_smooth` is the one general fact from ODE theory that the local smooth family needs and
   Mathlib lacks: along a trajectory over a compact time interval, the flow of a smooth field
   exists on a neighbourhood of the initial point, for a slightly longer time, and is jointly
-  smooth. It is a named open lemma here (lane M198 is assigned to it); the statement is the one
-  recorded in `swarm/M196/NOTES.md`.
+  smooth. The statement is the one recorded in `swarm/M196/NOTES.md`. Lane M198 proves it in the
+  general library `QS/Lib/SmoothFlow*.lean` (`QS.SmoothFlow.flow_smooth`, same statement).
 * `eq_of_ode` is uniqueness on `[0, 1]` for a `C¹` field without any global Lipschitz bound
   (the two trajectories have compact images).
 * `contDiffOn_frameVec`: the field `(a, x) ↦ (0, W_a x)` on `ℝ² × E3`, whose flow carries all
@@ -24,15 +25,16 @@ namespace QS.JointBoozer
 
 open scoped ContDiff Topology
 
-/-- **Named open lemma** (general ODE theory, not in Mathlib; see the module comment). Smooth
-dependence of a flow on the initial point, along a given trajectory over `[0, T]`. -/
+/-- Smooth dependence of a flow on the initial point, along a given trajectory over `[0, T]`
+(general ODE theory, not in Mathlib; proved in `QS/Lib/SmoothFlowGlobal.lean` by lane M198). -/
 theorem flow_smooth {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {Ω : Set E} (hΩ : IsOpen Ω) {W : E → E} (hW : ContDiffOn ℝ ∞ W Ω) {x₀ : E} {T : ℝ} (hT : 0 ≤ T)
     {γ : ℝ → E} (hγ : ∀ τ ∈ Set.Icc 0 T, HasDerivWithinAt γ (W (γ τ)) (Set.Icc 0 T) τ ∧ γ τ ∈ Ω)
     (h0 : γ 0 = x₀) :
     ∃ N ∈ 𝓝 x₀, ∃ δ > 0, ∃ φ : ℝ × E → E, ContDiffOn ℝ ∞ φ (Set.Ioo (-δ) (T + δ) ×ˢ N) ∧
       ∀ x ∈ N, φ (0, x) = x ∧ ∀ τ ∈ Set.Ioo (-δ) (T + δ),
-        φ (τ, x) ∈ Ω ∧ HasDerivAt (fun τ => φ (τ, x)) (W (φ (τ, x))) τ := sorry
+        φ (τ, x) ∈ Ω ∧ HasDerivAt (fun τ => φ (τ, x)) (W (φ (τ, x))) τ :=
+  QS.SmoothFlow.flow_smooth hΩ hW hT hγ h0
 
 /-- Uniqueness on `[0, 1]` for a field that is `C¹` on an open set containing both
 trajectories. -/
