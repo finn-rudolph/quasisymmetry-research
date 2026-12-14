@@ -240,3 +240,81 @@ The identity involving the two planar determinants is the two-dimensional dot an
 
 [Exact algebra script](turn.py), [output](turn.txt). Run from the root with
 `SW_MEM_GB=1 swarm/sw run X170 swarm/X170/turn.py`. This checks the Jacobian evolution, the special $a_0=0$ formulas, the regular fold equations and the leading polynomial in the doubly degenerate case. It does not certify the analytic arguments.
+
+## 8. A rational exclusion even at variable relative phase
+
+**Proposition 3 (CLAIM).** In the transverse rational case with shear, if $L=0$, then also $\delta\ne0$. Equivalently, when the covector is proportional to the angular phase differential, **even the single-surface slope** $p_E=-1$ is impossible under separation (1) with shear. This does not assume that $p+E$ is constant on a collar, the condition treated in [vertical.md](vertical.md). Constancy of $A y$ is not assumed here.
+
+By Proposition 2, $A y=\nu$ has no zeros. Therefore use the two phases of §2 as coordinates on a cover, now with $\nu$ a function of $s=y-x$ by commutation. The identities (2) hold with $C=0$, $a=-v^2$, $b=f>0$, and $D=(V'+v d)/\nu$ (thus normalized as in §2). Since $u\cdot q_y=b>0$, $r$ is positive everywhere. Assume $\delta=0$. The Riccati equation for $D$ becomes
+$$
+          \dot D=\frac{V'D-\nu D^2}{v}+v h b .                    \tag{9}
+$$
+This is (8) after dividing by $\nu$ and using $\dot\nu=0$. In particular $h\ne0$ since a zero of $D$ between turns must have nonzero flow derivative by the variation argument of §3, still valid because $q_y$ is a commuting variation.
+
+The fold equation (6) holds **unchanged** with $\delta=0$. Indeed (4) is purely kinematic and $a,b$ are still functions of their own variables. The fold value $G=v h b$ is independent of $\nu$, and $\ddot D/G=t$ there as before, since the coefficient of $\nu$ in (9) is quadratic in $D$. The derivative $c'/c$ in §4 thus has no derivative of $\nu$ either. The proof in §5 now gives the same global evenness of $b$ with an extremum at zero.
+
+We need a different uniqueness step since $\nu(s)$ in (9) has not yet been shown symmetric. Put $\widehat D(x,y)=D(-x,-y)$ using the same origins as in §5. Both $D$ and $\widehat D$ satisfy (4) and $\dot Y_1=\partial_y P_1$ with the same $a,b$. For the reflected functions use $-\phi_x(-x,-y),-\phi_y(-x,-y)$ as the corresponding angle derivatives. Near a well-bottom passage at a **minimum** of $b$, the two functions have the same zero curve. Indeed the argument of §4 works at every extremum since now $a<0$ away from the turns, and the reflected extremum is also a minimum. On that curve both have flow derivative $G=v h b$, since the sign change of $v$ in (9) is canceled by time reversal.
+
+Write the curve as $x=X(s)$ with $s=y-x$ and set $\tau=x-X(s)$. These are regular analytic coordinates since $\dot D\ne0$. Here $\dot{}=\partial_\tau$ and $\partial_y=\partial_s-X'\partial_\tau$. If the functions differ, write
+$$
+             D-\widehat D=e(s)\tau^j+O(\tau^{j+1}),\qquad
+                        j\ge2,\quad e\not\equiv0 .
+$$
+Use (4) first away from the zero curve and then by its removable limits. The differences of $P_1$ and of $Y_1$ have coefficients at order $j-1$ equal to
+$$
+       -P_1 e/G,\qquad (j-bP_1/G)e/r
+$$
+with the right sides evaluated on the curve. Comparing order $j-2$ of $\dot Y_1=\partial_y P_1$ on an interval with $e\ne0$ gives
+$$
+             j=(b+rX')P_1/G
+               =-\frac{a b}{2rG^2}(b U+a V_1) .                 \tag{10}
+$$
+For the last equality use $X'=V_1/(U-V_1)$ and (5), first away from the center of the arc. At nearby noncentral points $U<0,V_1>0$ from the strict minimum of $a<0$ at the bottom and the strict minimum of $b>0$ (both analytic). Thus the right side is negative. This is impossible.
+
+Consequently the determinant is even under simultaneous reversal, first near this arc and then everywhere. Section 6 gives the same contradiction from the horizontal turn loop. This proves Proposition 3. For $\delta\ne0$ the fold value $v b(h-\delta\nu b/r)$ can depend on the line, so the unchanged equation (6) can no longer be used this way.
+
+## 9. Reversal at one magnetic line
+
+There is a stronger result when the **profile**, as opposed to the torus or field, has a reflection. In particular variable relative speed need not respect that reflection beforehand.
+
+**Proposition 4 (CLAIM).** In Theorem 1 at a transverse rational torus with shear, if $L=0$ then the strength profile has **no reflection** in its angular argument. This includes all values of $\delta$. In particular a single cosine with arbitrary phase, or any profile even about some origin, is excluded here. For $L$ arbitrary there is the further test at the end of the section.
+
+A reflection of the angular argument is equivalent to one in the magnetic time phase. Indeed the time change differentiates to a constant times the reciprocal squared strength, even about the same point. Place a reflection center at $y=0$ and take the vertical time origin at the upper turn. Use §8 coordinates $x,y$ with $s=y-x$, $A y=\nu(s)\ne0$ by Proposition 2, $a=-v^2$, $b=f(y)$ and $D=\det(u,q_y)$. On the universal cover let $\widehat D(x,y)=D(-x,-y)$ and $\widehat\nu(s)=\nu(-s)$. Both sets of functions satisfy (4) and
+$$
+ \dot D=\frac{V'D-\nu D^2}{v}
+           +v\left(h b-\delta\nu\,\frac{b^2+D^2}{r}\right).       \tag{11}
+$$
+Here $V'=V'(z(x))$ is even in $x$, $v$ odd, and the phase identities use the negative reflected angle derivatives. Again $r>0$, and $\dot D$ is nonzero at a zero of $D$ by §3.
+
+First, the two determinants vanish on a **common graph** $x=X(s)$ defined for every real $s$, between the upper and following lower turn. At a minimum of $b$ there is a zero at the passage through the bottom of the well for each determinant, by §§3–4. Both zero arcs lie on $a'/a=b'/b$, a unique local real arc there by strict monotonicity near the two extrema. Continue the zero of $D$ along $s$, using $\dot D=\partial_x|_s\ne0$ at each zero. The graph cannot end at finite $s$, by compactness of the closed time segment, the nonzero values at the two turns and local continuation at every limiting zero. Equivalently there are finitely many simple zeros along each such segment and their order cannot change. The analytic function $\widehat D(X(s),X(s)+s)$ vanishes on the initial arc and therefore everywhere. This continuation concerns equality of the **zero curves**, before solving for either determinant.
+
+Suppose $\nu(s)-\nu(-s)$ has a nonzero leading term of order $j\ge1$ at zero. In coordinates $x,s$ all differences below use comparison at the same point. On a neighbourhood of the common graph at $s=0$, (11) with zero initial value at $X(s)$ gives
+$$
+                          D-\widehat D=O(s^j).
+$$
+One may simply differentiate the two regular ODEs at fixed distance from the graph through order $j-1$. The vanishing coefficients continue by analyticity in $x$ to a neighbourhood of the upper turn. There $D$ has no zeros. By (4) both $P_1-\widehat P_1$ and $Y_1-\widehat Y_1$ are $O(s^j)$ there. But $\partial_s P_1=\dot Y_1$ in these coordinates. Consequently
+$$
+                 P_1-\widehat P_1=O(s^{j+1})
+$$
+on that neighbourhood. At the turn $a=a'=0$, $a''=-2(V')^2$ and $D=V'/\nu$. Differentiating $2DrP_1=a b'-b a'$ along the flow gives
+$$
+              \dot P_1(0,s)=V'\nu(s)
+$$
+and the reflected formula with $\nu(-s)$. This contradicts the extra order of vanishing. Thus $\nu$ is even by analyticity. Equation (11) and the common zero graph now force $D=\widehat D$ on an open set and hence everywhere. The orientation contradiction in §6 applies. This proves Proposition 4. It gives another way to finish §8 once evenness has been obtained from (6).
+
+**A test for $L\ne0$.** Suppose $A y$ never vanishes and the strength profile is even as above. Use the same coordinates, now with $C(s)=-L/\nu(s)$,
+$$
+     a=C(s)-v^2,\quad b=f(y)-C(s),\quad r=f(y)-v^2 .
+$$
+Equations (4) and (11) still hold with primes on $a,b$ meaning **flow** derivatives: $u\cdot\dot q_y=f'/2$ and $\dot u\cdot q_y=f'/2$ are unchanged. On the line $s=0$ consider the explicit function
+$$
+          N_0(x)=(C(0)-v^2)f'(x)-(f(x)-C(0))\,2v V' .
+$$
+If $r>0$ on this time segment and $N_0$ has just one zero between the two turns and it is simple, shear is impossible. Indeed both determinants must vanish at that point by opposite signs at the turns and (4), and vanish simply there as in §3. The two zero graphs now solve the two equations $N=0$ and $\widehat N=0$ with the same simple leading equation. If $\nu-\widehat\nu$ has order $j$, the graphs agree through order $j-1$ by the implicit function theorem. Thus the ODE comparison gives $D-\widehat D=O(s^j)$ again. The argument using (4) gives the same extra order for $P_1-\widehat P_1$. At the upper turn, however,
+$$
+ P_1(0,s)=-\frac{L f'(s)}{2V'f(s)},\qquad
+ \dot P_1(0,s)
+ =\frac{-L f''(s)+2(V')^2(\nu(s) f(s)+L)}{2 V'f(s)}
+    -P_1(0,s)\left(\dot D/D+f'/f\right).
+$$
+Since $f'(0)=0$, the difference of the last terms is $O(s^{j+1})$, leaving the same contradiction. If $\nu$ is even the graphs coincide locally and (11) gives the same orientation contradiction. One may choose either turn and any reflection center for this test, with $C(0)$ taken on the corresponding line.
