@@ -26,3 +26,8 @@ actual dependencies.
 Write a precise account of the remaining lemmas if the proof needs
 further work. Run `swarm/sw lean-pressure M196 check.sh`. Include actual
 axiom status. Commit named project files and use `swarm/sw sync M196`.
+
+## Setup
+
+Opus xhigh, 4-7, 4 GB, worktree `~/Code/mhd_wt/M196`. Time limit
+5 hours from 2026-12-14 03:16 EST.
