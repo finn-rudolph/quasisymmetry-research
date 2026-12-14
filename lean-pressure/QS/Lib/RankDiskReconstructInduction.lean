@@ -387,6 +387,142 @@ theorem shape_close (hK : ∀ l, D.K l ≠ 0) {W : Triple} (hP : ShapePivots D W
     rw [shape_eq_addFree D (by omega), hsel]
     exact hc
 
+/-! ### The two source equations -/
+
+/-- The pairing profile minus one, `a(H) - 1`, through `H²`. -/
+def aTail (D : Data) : Poly :=
+  scalar (-2 * D.c.I - D.c.P) * D.potential + scalar (D.c.A₁ / 2) * D.potential ^ 2
+
+/-- The pressure slope `p'(H)` through `H`. -/
+def pSlope (D : Data) : Poly := scalar D.c.P + scalar D.c.P₁ * D.potential
+
+/-- The pairing slope `a'(H)` through `H`. -/
+def aSlope (D : Data) : Poly := scalar (-2 * D.c.I - D.c.P) + scalar D.c.A₁ * D.potential
+
+/-- The normalized equation `a(H) q = 1 - Λ E H` through degree four and the force equation
+`(2 + E) Λ = -p'(H)/F - q a'(H)` through degree three, with the constant terms. -/
+structure SourcePivots (D : Data) (Q Λ : Poly) : Prop where
+  speed : HighOrder 1 (Q - 1)
+  lambda : HighOrder 1 (Λ - scalar D.c.I)
+  normalized : HighOrder 5 (Q - 1 + aTail D * Q + Λ * euler D.potential)
+  force : HighOrder 4 (2 * Λ + euler Λ + Data.invF * pSlope D + Q * aSlope D)
+
+theorem nextQ_eq (q Λ : Poly) (m : ℕ) :
+    D.nextQ q Λ m = q + degreePart (-aTail D * q - Λ * euler D.potential) m := rfl
+
+theorem sources_succ (i : ℕ) : D.sources (i + 1) =
+    (D.nextQ (D.sources i).1 (D.sources i).2 (i + 1),
+      (D.sources i).2 + scalar (1 / ((i : ℝ) + 3)) * degreePart (-Data.invF * pSlope D -
+        D.nextQ (D.sources i).1 (D.sources i).2 (i + 1) * aSlope D) (i + 1)) := rfl
+
+theorem highOrder_euler {k : ℕ} (hk : 1 ≤ k) {P : Poly} (hP : HighOrder k P) :
+    HighOrder k (euler P) := by
+  obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
+  have h1 := highOrder_u.mul (highOrder_du hP)
+  have h2 := highOrder_v.mul (highOrder_dv hP)
+  rw [add_comm 1 j] at h1 h2
+  exact h1.add h2
+
+theorem highOrder_aTail : HighOrder 2 (aTail D) := by
+  have hH := highOrder_potential D
+  have h2 : HighOrder 2 (D.potential ^ 2) := by rw [sq]; exact (hH.mul hH).of_le (by norm_num)
+  exact (hH.mul_left _).add (h2.mul_left _)
+
+theorem degreePart_C_of_pos (c : ℝ → ℝ) {m : ℕ} (hm : 1 ≤ m) : degreePart (C c : Poly) m = 0 :=
+  poly_ext fun i j => by
+    rw [cf_degreePart, cf_C, cf_zero]
+    split_ifs <;> first | rfl | omega
+
+theorem lowDeg_C (c : ℝ → ℝ) : LowDeg 0 (C c : Poly) := by
+  simpa using lowDeg_C_mul_X_pow c 0 0
+
+/-- One degree of the axial speed. -/
+theorem nextQ_close {m : ℕ} (hm : 1 ≤ m) (h4 : m ≤ 4) {Q Λ q lam : Poly}
+    (hP : SourcePivots D Q Λ) (hq : HighOrder m (Q - q)) (hl : HighOrder m (Λ - lam))
+    (hlow : LowDeg (m - 1) q) :
+    HighOrder (m + 1) (Q - D.nextQ q lam m) ∧ LowDeg m (D.nextQ q lam m) := by
+  have hN := degreePart_zero_of_highOrder (m := m) (hP.normalized.of_le (by omega))
+  have hdiff : HighOrder (m + 1) ((-aTail D * q - lam * euler D.potential) -
+      (-aTail D * Q - Λ * euler D.potential)) := by
+    have e : (-aTail D * q - lam * euler D.potential) - (-aTail D * Q - Λ * euler D.potential) =
+        aTail D * (Q - q) + (Λ - lam) * euler D.potential := by ring
+    rw [e]
+    exact (((highOrder_aTail D).mul hq).of_le (by omega)).add
+      ((hl.mul (highOrder_euler (by norm_num) (highOrder_potential D))).of_le (by omega))
+  have h1 := degreePart_eq_of_highOrder hdiff
+  have hq0 : degreePart q m = 0 := degreePart_of_lowDeg hlow (by omega)
+  have h2 : degreePart (-aTail D * q - lam * euler D.potential) m = degreePart (Q - q) m := by
+    rw [h1]
+    have e : -aTail D * Q - Λ * euler D.potential =
+        (Q - q) + q - 1 - (Q - 1 + aTail D * Q + Λ * euler D.potential) := by ring
+    rw [e, degreePart_sub, hN, degreePart_sub, degreePart_add, hq0, degreePart_one hm]
+    ring
+  constructor
+  · rw [nextQ_eq, h2]
+    have e : Q - (q + degreePart (Q - q) m) = (Q - q) - degreePart (Q - q) m := by ring
+    rw [e]
+    exact highOrder_sub_degreePart hq
+  · rw [nextQ_eq]
+    exact (hlow.mono (by omega)).add (lowDeg_degreePart _ m)
+
+/-- One degree of `Λ`, after the axial speed of the same degree. -/
+theorem lambda_close {m : ℕ} (hm : 1 ≤ m) (h3 : m ≤ 3) {Q Λ q' lam : Poly}
+    (hP : SourcePivots D Q Λ) (hq : HighOrder (m + 1) (Q - q')) (hl : HighOrder m (Λ - lam))
+    (hlow : LowDeg (m - 1) lam) {r : ℝ} (hr : r = (m : ℝ) + 2) :
+    HighOrder (m + 1) (Λ - (lam + scalar (1 / r) *
+        degreePart (-Data.invF * pSlope D - q' * aSlope D) m)) ∧
+      LowDeg m (lam + scalar (1 / r) * degreePart (-Data.invF * pSlope D - q' * aSlope D) m) := by
+  have hF := degreePart_zero_of_highOrder (m := m) (hP.force.of_le (by omega))
+  have hdiff : HighOrder (m + 1) ((-Data.invF * pSlope D - q' * aSlope D) -
+      (-Data.invF * pSlope D - Q * aSlope D)) := by
+    have e : (-Data.invF * pSlope D - q' * aSlope D) - (-Data.invF * pSlope D - Q * aSlope D) =
+        (Q - q') * aSlope D := by ring
+    rw [e]
+    exact hq.mul_right _
+  have hl0 : degreePart lam m = 0 := degreePart_of_lowDeg hlow (by omega)
+  have h2 : degreePart (-Data.invF * pSlope D - q' * aSlope D) m =
+      scalar r * degreePart (Λ - lam) m := by
+    rw [degreePart_eq_of_highOrder hdiff]
+    have e : -Data.invF * pSlope D - Q * aSlope D =
+        scalar 2 * Λ + euler Λ - (2 * Λ + euler Λ + Data.invF * pSlope D + Q * aSlope D) := by
+      rw [scalar_two]; ring
+    rw [e, degreePart_sub, hF, degreePart_add, degreePart_scalar_mul, degreePart_euler,
+      degreePart_sub, hl0, hr, scalar_add]
+    push_cast
+    ring
+  have hr0 : r ≠ 0 := by rw [hr]; positivity
+  constructor
+  · rw [h2, scalar_inv_mul_cancel hr0]
+    have e : Λ - (lam + degreePart (Λ - lam) m) = (Λ - lam) - degreePart (Λ - lam) m := by ring
+    rw [e]
+    exact highOrder_sub_degreePart hl
+  · exact (hlow.mono (by omega)).add (LowDeg.C_mul _ (lowDeg_degreePart _ m))
+
+theorem sources_close {Q Λ : Poly} (hP : SourcePivots D Q Λ) : ∀ i : ℕ, i ≤ 3 →
+    HighOrder (i + 1) (Q - (D.sources i).1) ∧ HighOrder (i + 1) (Λ - (D.sources i).2) ∧
+      LowDeg i (D.sources i).1 ∧ LowDeg i (D.sources i).2
+  | 0, _ => by
+    refine ⟨hP.speed, hP.lambda, ?_, ?_⟩
+    · show LowDeg 0 (1 : Poly)
+      simpa using lowDeg_C 1
+    · show LowDeg 0 (scalar D.c.I)
+      exact lowDeg_C _
+  | i + 1, hi => by
+    obtain ⟨hq, hl, hlq, hll⟩ := sources_close hP i (by omega)
+    have hQ := nextQ_close D (m := i + 1) (by omega) (by omega) hP hq hl
+      (by simpa using hlq)
+    have hL := lambda_close D (m := i + 1) (by omega) (by omega) hP hQ.1 hl (by simpa using hll)
+      (r := (i : ℝ) + 3) (by push_cast; ring)
+    rw [sources_succ]
+    exact ⟨hQ.1, hL.1, hQ.2, hL.2⟩
+
+/-- The source recurrence agrees with any `Q`, `Λ` satisfying the source pivots: `q` through degree
+four and `Λ` through degree three. -/
+theorem longitudinal_close {Q Λ : Poly} (hP : SourcePivots D Q Λ) :
+    HighOrder 5 (Q - D.longitudinal) ∧ HighOrder 4 (Λ - D.lambda) := by
+  obtain ⟨hq, hl, hlq, hll⟩ := sources_close D hP 3 le_rfl
+  exact ⟨(nextQ_close D (m := 4) (by norm_num) le_rfl hP hq (hl.of_le (by norm_num)) hlq).1, hl⟩
+
 end
 
 end QS.RankDisk
