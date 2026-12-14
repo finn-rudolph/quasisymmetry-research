@@ -7,8 +7,9 @@ public import QS.Defs.CoreAction
 (`statements/CoreActionExtension.md` and `statements/PrimitiveRanks.md`, Witnesses).
 
 * `range_rot_Γ`: the orbit of any point of the unit circle is the whole circle.
-* `hasCoreData_rot`: `HasCoreData` at `F₀ = A₀ = 1` for any extended rotation action (any label,
-  interval and profiles) of an equivariant equilibrium equal to `K` on `Γ`.
+* `hasCoreData_rot_smul`: `HasCoreData` at `F₀ = μ²`, `A₀ = μ > 0` for any extended rotation
+  action (any label, interval and profiles) of an equivariant equilibrium equal to `μ K` on `Γ`;
+  `hasCoreData_rot` is `μ = 1`.
 * `hasCoreProducts_rot`: `HasCoreProducts` for the rotation whenever `B·K = 1` on `U` and the
   primitive is smooth, constant and critical on `Γ`. The product is M192's solid chart shifted
   in longitude, `ρ = Ψ - Ψ₀`, and the trajectory is the rotation itself.
@@ -62,16 +63,24 @@ theorem pairing_of_on_Γ {B : E3 → E3} {x : E3} (hx : x ∈ Γ) (hBx : B x = c
 
 /-! ### Core data -/
 
-/-- **`HasCoreData` for the vertical rotation**, at `F₀ = A₀ = 1`, for any extended rotation action
-of an equivariant equilibrium that equals `K` on the unit circle. -/
-theorem hasCoreData_rot {B : E3 → E3} {p s Ψ : E3 → ℝ} {I : Set ℝ} {A a : ℝ → ℝ} {Ψ₀ : ℝ}
+theorem pairing_of_on_Γ_smul {B : E3 → E3} {x : E3} {μ : ℝ} (hx : x ∈ Γ)
+    (hBx : B x = μ • cross north x) : angularPairing B (cross north) x = μ := by
+  have h := pairing_of_on_Γ (B := cross north) hx rfl
+  simp only [angularPairing] at h ⊢
+  rw [hBx, real_inner_smul_left, h, mul_one]
+
+/-- **`HasCoreData` for the vertical rotation** at `F₀ = μ²`, `A₀ = μ > 0`, for any extended
+rotation action (any label, interval and profiles) of an equivariant equilibrium that equals
+`μ K` on the unit circle. -/
+theorem hasCoreData_rot_smul {B : E3 → E3} {p s Ψ : E3 → ℝ} {I : Set ℝ} {A a : ℝ → ℝ}
+    {Ψ₀ μ : ℝ} (hμ : 0 < μ)
     (hext : IsExtendedAngularAction U Γ B s I (rotatePoint 0 north) (cross north) Ψ A a)
     (heq : IsEquilibrium U B p)
     (hrot : ∀ x ∈ U, ∀ v : ℝ, B (rotatePoint 0 north v x) = rotateVector north v (B x))
-    (hBΓ : ∀ x ∈ Γ, B x = cross north x) (p₀ : ℝ) (hp : ∀ x ∈ Γ, p x = p₀)
+    (hBΓ : ∀ x ∈ Γ, B x = μ • cross north x) (p₀ : ℝ) (hp : ∀ x ∈ Γ, p x = p₀)
     (hdp : ∀ x ∈ Γ, fderiv ℝ p x = 0) (hval : ∀ x ∈ Γ, Ψ x = Ψ₀)
     (hcrit : ∀ x ∈ Γ, fderiv ℝ Ψ x = 0) :
-    HasCoreData U Γ B p s I (rotatePoint 0 north) (cross north) Ψ A a 1 1 Ψ₀ := by
+    HasCoreData U Γ B p s I (rotatePoint 0 north) (cross north) Ψ A a (μ ^ 2) μ Ψ₀ := by
   have hBd : ∀ x ∈ U, DifferentiableAt ℝ B x := fun x hx =>
     (heq.field_smooth.contDiffAt (heq.isOpen.mem_nhds hx)).differentiableAt (by simp)
   exact {
@@ -81,17 +90,32 @@ theorem hasCoreData_rot {B : E3 → E3} {p s Ψ : E3 → ℝ} {I : Set ℝ} {A a
     volume_invariant := fun x _ v => det_fderiv_rot v x
     commute := fun x hx => lieBracket_equivariant (hBd x hx) (hrot x hx)
     solenoidal := fun x _ => divergence_cross_north x
-    axial := hasAxialStrength_of heq hrot hBΓ p₀ hp hdp
+    axial := hasAxialStrength_of_smul hμ.ne' heq hrot hBΓ p₀ hp hdp
     curvature_pos := fun x hx => by
-      rw [(axial_of_equivariant (hBd x (Γ_subset_U hx)) (hrot x (Γ_subset_U hx)) (hBΓ x hx)
-        hx.1 hx.2).2.2, norm_neg]
+      rw [(axial_of_equivariant_smul hμ.ne' (hBd x (Γ_subset_U hx)) (hrot x (Γ_subset_U hx))
+        (hBΓ x hx) hx.1 hx.2).2.2, norm_neg]
       exact norm_pos_iff.2 (ne_zero_of_mem_Γ hx)
     orbit := fun x hx => range_rot_Γ hx
-    pairing_pos := one_pos
-    pairing := fun x hx => pairing_of_on_Γ hx (hBΓ x hx)
-    generator := fun x hx => by rw [div_one, one_smul, hBΓ x hx]
+    pairing_pos := hμ
+    pairing := fun x hx => pairing_of_on_Γ_smul hx (hBΓ x hx)
+    generator := fun x hx => by
+      rw [hBΓ x hx, smul_smul, show μ / μ ^ 2 * μ = 1 by field_simp, one_smul]
     value := hval
     critical := hcrit }
+
+/-- **`HasCoreData` for the vertical rotation** at `F₀ = A₀ = 1`, for any extended rotation action
+of an equivariant equilibrium that equals `K` on the unit circle. -/
+theorem hasCoreData_rot {B : E3 → E3} {p s Ψ : E3 → ℝ} {I : Set ℝ} {A a : ℝ → ℝ} {Ψ₀ : ℝ}
+    (hext : IsExtendedAngularAction U Γ B s I (rotatePoint 0 north) (cross north) Ψ A a)
+    (heq : IsEquilibrium U B p)
+    (hrot : ∀ x ∈ U, ∀ v : ℝ, B (rotatePoint 0 north v x) = rotateVector north v (B x))
+    (hBΓ : ∀ x ∈ Γ, B x = cross north x) (p₀ : ℝ) (hp : ∀ x ∈ Γ, p x = p₀)
+    (hdp : ∀ x ∈ Γ, fderiv ℝ p x = 0) (hval : ∀ x ∈ Γ, Ψ x = Ψ₀)
+    (hcrit : ∀ x ∈ Γ, fderiv ℝ Ψ x = 0) :
+    HasCoreData U Γ B p s I (rotatePoint 0 north) (cross north) Ψ A a 1 1 Ψ₀ := by
+  have h := hasCoreData_rot_smul one_pos hext heq hrot
+    (fun x hx => by rw [one_smul]; exact hBΓ x hx) p₀ hp hdp hval hcrit
+  rwa [one_pow] at h
 
 theorem fderiv_neg_s_on_Γ {x : E3} (hx : x ∈ Γ) : fderiv ℝ (-s) x = 0 := by
   apply fderiv_eq_zero_of_gradient

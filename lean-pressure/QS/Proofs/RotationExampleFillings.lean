@@ -261,48 +261,76 @@ theorem mem_Γ_q {x : E3} (hx : x ∈ Γ) : q x = 1 := hx.1
 
 theorem mem_Γ_z {x : E3} (hx : x ∈ Γ) : x 2 = 0 := hx.2
 
+/-- An equivariant field equal to `μ K` (`μ ≠ 0`) at a point of the unit circle: `F = μ²`,
+`DB B = -μ² x`, and the curvature vector is `-x`. -/
+theorem axial_of_equivariant_smul {B : E3 → E3} {x : E3} {μ : ℝ} (hμ : μ ≠ 0)
+    (hB : DifferentiableAt ℝ B x)
+    (hrot : ∀ v : ℝ, B (rotatePoint 0 north v x) = rotateVector north v (B x))
+    (hBx : B x = μ • cross north x) (hq : q x = 1) (hz : x 2 = 0) :
+    strengthSq B x = μ ^ 2 ∧ fderiv ℝ B x (B x) = -(μ ^ 2) • x ∧ fieldCurvature B x = -x := by
+  have hq' : x 0 ^ 2 + x 1 ^ 2 = 1 := hq
+  have hF : strengthSq B x = μ ^ 2 := by
+    simp only [strengthSq]
+    rw [hBx, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, norm_sq_eq3, cross_north_apply]
+    simp only [fin3_apply0, fin3_apply1, fin3_apply2]
+    linear_combination μ ^ 2 * hq'
+  have hDB : fderiv ℝ B x (B x) = -(μ ^ 2) • x := by
+    rw [hBx, map_smul, fderiv_equivariant hB hrot, hBx, cross_smul_right, smul_smul,
+      cross_north_apply, cross_north_apply]
+    apply ext3 <;> simp only [PiLp.smul_apply, smul_eq_mul, fin3_apply0, fin3_apply1,
+      fin3_apply2, hz] <;> ring
+  have hK0 : cross north x ≠ 0 := fun h =>
+    (by rw [hq]; exact one_ne_zero : q x ≠ 0) ((cross_north_eq_zero_iff x).1 h)
+  have hB0 : B x ≠ 0 := by rw [hBx]; exact smul_ne_zero hμ hK0
+  have hG : fderiv ℝ (strengthSq B) x (B x) = 0 := by
+    have hF0 : fderiv ℝ (strengthSq B) x (cross north x) = 0 :=
+      fderiv_invariant hB.hasFDerivAt.norm_sq.differentiableAt (strengthSq_equivariant hrot)
+    rw [hBx, map_smul, hF0, smul_zero]
+  refine ⟨hF, hDB, ?_⟩
+  rw [Axial.fieldCurvature_eq hB hB0 hG, hF, hDB, smul_smul, mul_neg,
+    inv_mul_cancel₀ (pow_ne_zero 2 hμ), neg_one_smul]
+
 /-- An equivariant field equal to `K` at a point of the unit circle: `F = 1`, `DB B = -x`, and
 the curvature vector is `-x`. -/
 theorem axial_of_equivariant {B : E3 → E3} {x : E3} (hB : DifferentiableAt ℝ B x)
     (hrot : ∀ v : ℝ, B (rotatePoint 0 north v x) = rotateVector north v (B x))
     (hBx : B x = cross north x) (hq : q x = 1) (hz : x 2 = 0) :
     strengthSq B x = 1 ∧ fderiv ℝ B x (B x) = -x ∧ fieldCurvature B x = -x := by
-  have hF : strengthSq B x = 1 := by
-    simp only [strengthSq]
-    rw [hBx, norm_sq_eq3, cross_north_apply]
-    simp only [fin3_apply0, fin3_apply1, fin3_apply2]
-    rw [← hq]; unfold q; ring
-  have hDB : fderiv ℝ B x (B x) = -x := by
-    rw [hBx, fderiv_equivariant hB hrot, hBx, cross_north_apply, cross_north_apply]
-    apply ext3 <;> simp [hz]
-  have hq0 : q x ≠ 0 := by rw [hq]; exact one_ne_zero
-  have hB0 : B x ≠ 0 := by
-    rw [hBx]; exact fun h => hq0 ((cross_north_eq_zero_iff x).1 h)
-  have hG : fderiv ℝ (strengthSq B) x (B x) = 0 := by
-    rw [hBx]
-    exact fderiv_invariant hB.hasFDerivAt.norm_sq.differentiableAt (strengthSq_equivariant hrot)
-  refine ⟨hF, hDB, ?_⟩
-  rw [Axial.fieldCurvature_eq hB hB0 hG, hF, inv_one, one_smul, hDB]
+  obtain ⟨h1, h2, h3⟩ :=
+    axial_of_equivariant_smul one_ne_zero hB hrot (by rw [one_smul]; exact hBx) hq hz
+  exact ⟨by rw [h1, one_pow], by rw [h2, one_pow, neg_smul, one_smul], h3⟩
+
+/-- The axial strength data at `F₀ = μ²` for an equivariant equilibrium equal to `μ K` on `Γ`. -/
+theorem hasAxialStrength_of_smul {B : E3 → E3} {p : E3 → ℝ} {μ : ℝ} (hμ : μ ≠ 0)
+    (heq : IsEquilibrium U B p)
+    (hrot : ∀ x ∈ U, ∀ v : ℝ, B (rotatePoint 0 north v x) = rotateVector north v (B x))
+    (hBx : ∀ x ∈ Γ, B x = μ • cross north x) (p₀ : ℝ) (hp : ∀ x ∈ Γ, p x = p₀)
+    (hdp : ∀ x ∈ Γ, fderiv ℝ p x = 0) : HasAxialStrength Γ B p (μ ^ 2) := by
+  have hBd : ∀ x ∈ Γ, DifferentiableAt ℝ B x := fun x hx =>
+    (heq.field_smooth.contDiffAt (heq.isOpen.mem_nhds (Γ_subset_U hx))).differentiableAt
+      (by simp)
+  have hax : ∀ x ∈ Γ, strengthSq B x = μ ^ 2 ∧ fderiv ℝ B x (B x) = -(μ ^ 2) • x ∧
+      fieldCurvature B x = -x := fun x hx =>
+    axial_of_equivariant_smul hμ (hBd x hx) (hrot x (Γ_subset_U hx)) (hBx x hx) hx.1 hx.2
+  refine ⟨by positivity, fun x hx => (hax x hx).1, ⟨p₀, hp⟩, hdp, fun x hx => ?_, ?_⟩
+  · rw [Axial.gradient_strengthSq_eq (hBd x hx) (heq.balance x (Γ_subset_U hx)) (hdp x hx),
+      (hax x hx).2.1, (hax x hx).2.2]
+    module
+  · have hx : (!₂[1, 0, 0] : E3) ∈ Γ := ⟨by simp [q], by simp⟩
+    refine ⟨!₂[1, 0, 0], hx, ?_⟩
+    rw [(hax _ hx).2.2, norm_neg, norm_pos_iff]
+    intro h
+    have := congrArg (fun y : E3 => y 0) h
+    simp at this
 
 /-- The axial strength data at `F₀ = 1` for an equivariant equilibrium equal to `K` on `Γ`. -/
 theorem hasAxialStrength_of {B : E3 → E3} {p : E3 → ℝ} (heq : IsEquilibrium U B p)
     (hrot : ∀ x ∈ U, ∀ v : ℝ, B (rotatePoint 0 north v x) = rotateVector north v (B x))
     (hBx : ∀ x ∈ Γ, B x = cross north x) (p₀ : ℝ) (hp : ∀ x ∈ Γ, p x = p₀)
     (hdp : ∀ x ∈ Γ, fderiv ℝ p x = 0) : HasAxialStrength Γ B p 1 := by
-  have hBd : ∀ x ∈ Γ, DifferentiableAt ℝ B x := fun x hx =>
-    (heq.field_smooth.contDiffAt (heq.isOpen.mem_nhds (Γ_subset_U hx))).differentiableAt
-      (by simp)
-  have hax : ∀ x ∈ Γ, strengthSq B x = 1 ∧ fderiv ℝ B x (B x) = -x ∧ fieldCurvature B x = -x :=
-    fun x hx => axial_of_equivariant (hBd x hx) (hrot x (Γ_subset_U hx)) (hBx x hx) hx.1 hx.2
-  refine ⟨one_pos, fun x hx => (hax x hx).1, ⟨p₀, hp⟩, hdp, fun x hx => ?_, ?_⟩
-  · rw [Axial.gradient_strengthSq_eq (hBd x hx) (heq.balance x (Γ_subset_U hx)) (hdp x hx),
-      (hax x hx).2.1, (hax x hx).2.2, mul_one]
-  · refine ⟨!₂[1, 0, 0], ⟨by simp [q], by simp⟩, ?_⟩
-    have hx : (!₂[1, 0, 0] : E3) ∈ Γ := ⟨by simp [q], by simp⟩
-    rw [(hax _ hx).2.2, norm_neg, norm_pos_iff]
-    intro h
-    have := congrArg (fun y : E3 => y 0) h
-    simp at this
+  have h := hasAxialStrength_of_smul one_ne_zero heq hrot
+    (fun x hx => by rw [one_smul]; exact hBx x hx) p₀ hp hdp
+  rwa [one_pow] at h
 
 theorem resonant_on_Γ {x : E3} (hx : x ∈ Γ) : resonant x = cross north x := by
   rw [cross_north_apply]

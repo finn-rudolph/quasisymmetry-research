@@ -4,9 +4,11 @@ import QS.Proofs.RotationExampleCore
 import QS.Statements.CoreActionExtension_witness
 import QS.Statements.PrimitiveRanks_witness
 import QS.Statements.SingularDefectBounds_witness
+import QS.Statements.ZeroHessianCircle_witness
 
 /-! Lane M206. The rotation lemmas of `RotationExample*` against the conjuncts of later witnesses
-(`CoreActionExtension_witness`, `PrimitiveRanks_witness`, `SingularDefectBounds_witness`). These
+(`CoreActionExtension_witness`, `PrimitiveRanks_witness`, `SingularDefectBounds_witness`,
+`ZeroHessianCircle_witness`). These
 examples only typecheck the fit; they prove none of those witnesses. -/
 
 open QS QS.FillingExample QS.RotationExample
@@ -38,3 +40,17 @@ example (p₀ C : ℝ) (a : ℝ → ℝ)
     (fun _ hx => fderiv_eq_zero_of_gradient (gradient_pressure_on_Γ p₀ hx))
     (fun x hx => by simp [(s_eq_zero_iff x).2 hx])
     (fun x hx => by rw [fderiv_sub_const]; exact fderiv_neg_s_on_Γ hx)
+
+/-- 41: the core data conjunct at `F₀ = b²`, `A₀ = b`, from an equilibrium and an extended action
+of `b • resonant`. -/
+example (b p₀ c : ℝ) (hb : 0 < b) (heq : IsEquilibrium U (b • resonant) (fun _ => p₀))
+    (hext : IsExtendedAngularAction U Γ (b • resonant) s I (rotatePoint 0 north) (cross north)
+      (fun _ => c) (fun _ => b) (fun _ => 0)) :
+    HasCoreData U Γ (b • resonant) (fun _ => p₀) s I (rotatePoint 0 north) (cross north)
+      (fun _ => c) (fun _ => b) (fun _ => 0) (b ^ 2) b c :=
+  hasCoreData_rot_smul hb hext heq
+    (fun x _ v => by
+      rw [Pi.smul_apply, Pi.smul_apply, resonant_rot, rotateVector_eq_rotatePoint,
+        rotateVector_eq_rotatePoint, rot_eq_rotCLM, map_smul])
+    (fun x hx => by rw [Pi.smul_apply, resonant_on_Γ hx]) p₀ (fun _ _ => rfl)
+    (fun _ _ => fderiv_const_apply _) (fun _ _ => rfl) (fun _ _ => fderiv_const_apply _)
