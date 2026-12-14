@@ -43,11 +43,15 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - Last merge 7ed0637. Prior summary and corrections in rounds/R23/RESULTS.md
   and RESULTS_REVIEW.md. Record prospective lanes in R24 LANES.
 
-- X186 started 2026-12-14 12:00 EST. User requested Astra xhigh directly on
-  extending the smooth Question 1 result through arbitrary isodynamic
-  levels. Repository, 0-1, 2 GB, 5 h. Automatic Astra xhigh referee.
-  X186 claims both versions in 3d7c66f. Fresh referee began 12:17.
-  Track cb833b77. No changes to frozen statements.
+- X186, requested directly by the user. Both smooth versions accepted
+  14 Dec 12:33. See X186/REVIEW and result for paper wording. Close
+  cb833b77 at round merge with the initial field and leaf rotation explicit.
+  Extend 347df7d1 and 9bf982ee, qualify 8ecf4f4c and 5057053f. The two-ray
+  argument excludes a shrinking isodynamic sequence in the filling.
+  A local isodynamic shell without an axis remains possible. The referee
+  proposal for one torus needs independent review. No change to the frozen
+  Lean statements. X186 allows constant profiles on arbitrary sets and
+  separate primitive phases on varying tori. No existence claim for such sets.
 
 ## Lean formalization of Question 1
 

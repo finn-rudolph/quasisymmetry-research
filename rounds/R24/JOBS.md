@@ -89,3 +89,4 @@ report).
 | 12-14 12:26 | ORCH/replayM214 | REQ | - | Six-kernel replay of CoreActionExtension_witness at bf173c6 with build 33075483. |
 | 12-14 12:26 | ORCH/replayM214 | SUB | 33076687 | bf173c6, four cores and 32 GiB on mit_preemptable, 2 h. |
 | 12-14 12:28 | ORCH/checkM220 | REQ | - | Verify the combined project, including the smaller quartic checks, at 02dd9c1. Use the successful build from 33071365. |
+| 12-14 12:28 | ORCH/checkM220 | SUB | 33076917 | 02dd9c1, eight cores and 32 GiB on mit_preemptable, 1 h. |
