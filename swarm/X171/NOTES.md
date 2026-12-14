@@ -1,4 +1,4 @@
-STATUS 23:54 | now: final check | since last: 41–44 and three witnesses drafted, first check and assembly passed | next: report and sync
+STATUS 23:55 | now: complete | since last: clean check passed on 24 files and 127 declarations | next: blind review, then Opus proofs
 
 Worktree X171, initial revision 20b5c1ec09e4a7228c4f5c6c9edab006f7764401.
 Pressure project only. Read BRIEF and rules/lean/STATEMENT_LANE. Use
@@ -40,3 +40,8 @@ The sandbox mounts this worktree's git index read-only. The initial
 was unavailable. The approved Git commands work for named commits to X171.
 After those commits use `swarm/sw sync X171` for verification with a scratch
 copy of the clean index. Read the inbox again at each update. None so far.
+
+Final report in result.md. Final project check at 0457f4e passed with
+all seven proof obligations left as requested. See check.txt. The
+assembled statement needs only 41–43 on one filling. No inbox on the
+final read. No running commands or outstanding requests.
