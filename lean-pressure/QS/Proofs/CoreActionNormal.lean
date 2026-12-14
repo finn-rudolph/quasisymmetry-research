@@ -81,6 +81,7 @@ variable (hF : IsAngularFilling U Γ B p s I) (hR : IsRegularAngularAction (U \ 
   (hρR : ∀ y ∈ N \ Γ, A (s y) ≠ 0 ∧ ρ y = R (s y) ∧ HasDerivAt R (a (s y) / A (s y)) (s y))
 include hF hN hΓN hNU hρ hρR
 
+omit hΓN hρ in
 theorem ratio_fderiv : ∀ y ∈ N \ Γ, fderiv ℝ ρ y = (a (s y) / A (s y)) • fderiv ℝ s y := by
   intro y hy
   have hV : IsOpen (N \ Γ) := hN.sdiff (by
@@ -96,10 +97,12 @@ theorem ratio_fderiv : ∀ y ∈ N \ Γ, fderiv ℝ ρ y = (a (s y) / A (s y)) �
   rw [hev.fderiv_eq]
   exact ((hρR y hy).2.2.comp_hasFDerivAt y hs.hasFDerivAt).fderiv
 
+omit hΓN hρ in
 theorem ratio_gradient : ∀ y ∈ N \ Γ, gradient ρ y = (a (s y) / A (s y)) • gradient s y := by
   intro y hy
-  simp only [gradient, ratio_fderiv hF hN hΓN hNU hρ hρR y hy, map_smul]
+  simp only [gradient, ratio_fderiv hF hN hNU hρR y hy, map_smul]
 
+omit hNU in
 /-- The ratio primitive is critical on the core (two rays). -/
 theorem ratio_critical : ∀ x ∈ Γ, fderiv ℝ ρ x = 0 := by
   have hconst := eq_on_core_of_factor' hF hN hΓN hρ.continuousOn fun y hy => (hρR y hy).2.1
@@ -132,11 +135,11 @@ theorem normalized_generator :
       unfold strengthSq
       exact pow_ne_zero 2 (norm_ne_zero_iff.2 (hF.equilibrium.nonzero y hyU.1))
     have hdec := hR.decomposition y hyU
-    rw [ratio_gradient hF hN hΓN hNU hρ hρR y hy, cross_smul_left, smul_smul, mul_comm,
+    rw [ratio_gradient hF hN hNU hρR y hy, cross_smul_left, smul_smul, mul_comm,
       ← smul_smul, smul_add, smul_smul (A (s y)) (a (s y) / A (s y)),
       mul_div_cancel₀ _ hA0, ← hdec, smul_smul, inv_mul_cancel₀ hF0, one_smul]
   · have h0 : gradient ρ y = 0 :=
-      gradient_eq_zero_of_fderiv_eq_zero (ratio_critical hF hN hΓN hNU hρ hρR y hy)
+      gradient_eq_zero_of_fderiv_eq_zero (ratio_critical hF hN hΓN hρ hρR y hy)
     rw [h0, cross_zero_left, add_zero]
 
 end Ratio

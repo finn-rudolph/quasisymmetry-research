@@ -260,7 +260,7 @@ theorem exists_core_extension :
     intro y hy
     have hy1 : y ∈ N₁ \ Γ := ⟨hy.1.1, hy.2⟩
     rw [fderiv_primitive_eq hR y ⟨hN₁U hy.1.1, hy.2⟩,
-      ratio_fderiv hF hN₁ hΓN₁ hN₁U hρ hρR y hy1, hÃA y ⟨hy.1.2, hy.2⟩, smul_smul,
+      ratio_fderiv hF hN₁ hN₁U hρR y hy1, hÃA y ⟨hy.1.2, hy.2⟩, smul_smul,
       mul_div_cancel₀ _ (hρR y hy1).1]
   obtain ⟨Ψ', hΨ's, hΨ'Ψ⟩ := exists_label_function_extension hF hR.primitive.smooth hNo hΓN
     (inter_subset_left.trans hN₁U) hdfs hdf

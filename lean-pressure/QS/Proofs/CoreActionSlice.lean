@@ -183,7 +183,7 @@ theorem fderiv_time_bijective (hU : IsOpen U) (h : IsFreeCircleAction U Φ K) (t
     simpa [← ContinuousLinearMap.comp_apply, hcomp] using this
   exact ⟨hinj, LinearMap.injective_iff_surjective.1 hinj⟩
 
-theorem contDiffOn_slice (hU : IsOpen U) (h : IsFreeCircleAction U Φ K) (x : E3)
+theorem contDiffOn_slice (_hU : IsOpen U) (h : IsFreeCircleAction U Φ K) (x : E3)
     (L : ℝ × ℝ →L[ℝ] E3) :
     ContDiffOn ℝ ∞ (fun q : ℝ × (ℝ × ℝ) => Φ q.1 (x + L q.2)) {q | x + L q.2 ∈ U} :=
   h.smooth.comp (by fun_prop : ContDiff ℝ ∞ (fun q : ℝ × (ℝ × ℝ) => (q.1, x + L q.2))).contDiffOn

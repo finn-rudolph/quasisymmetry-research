@@ -28,7 +28,7 @@ public theorem QS.CoreActionExtension.proof : QS.CoreActionExtension := by
   obtain ⟨N, ρ, R, hN, hΓN, hNU, hρ, hρR⟩ :=
     exists_core_ratio_primitive hF hR
   have hρd : ∀ y ∈ N \ Γ, A (s y) ≠ 0 ∧ fderiv ℝ ρ y = (a (s y) / A (s y)) • fderiv ℝ s y :=
-    fun y hy => ⟨(hρR y hy).1, ratio_fderiv hF hN hΓN hNU hρ hρR y hy⟩
+    fun y hy => ⟨(hρR y hy).1, ratio_fderiv hF hN hNU hρR y hy⟩
   obtain ⟨Φ', K', Ψ', hΦ, hK, hΨ, hA, hP⟩ :=
     exists_core_extension U Γ B p s I hF Φ K Ψ A a hR
   have hU := isOpen_solid hF
