@@ -81,15 +81,15 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 ### Pressure proof progress
 
-- 39/44 frozen. See lean-pressure/STATEMENTS.md and rounds/R24/LANES.md.
+- 42/44 frozen. See lean-pressure/STATEMENTS.md and rounds/R24/LANES.md.
   X171 41–44, X172 01–03, X173 08, 10 and 31, X174 04–07, X175 17–19,
-  X176 09 and 11, X177 12–16, X178 20–23, X179 24–26, X180 27–28, X181 29–30, X182 32–33, X183 34–35.
+  X176 09 and 11, X177 12–16, X178 20–23, X179 24–26, X180 27–28, X181 29–30, X182 32–33, X183 34–35, X184 36–38.
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–08 and 31. Witnesses 01–08, 10, 11, 32–35, 41 (two) and 43 proved.
-  Ordinary check PASS, 9,246 declarations on 870124b. Six-kernel checks
-  passed 01–08, 31 and all seventeen proved witnesses. See their evidence files.
+- Proved 01–08 and 31. Witnesses 01–08, 10, 11, 31–38, 41 (two) and 43 proved.
+  Ordinary check PASS, 9,291 declarations on 5ec1852. Six-kernel checks
+  passed 01–08, 31 and seventeen witnesses (31 and 36–38 pending). See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -233,9 +233,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   identity. They edit the same file. Use the M216 review of the bracket proof.
 
 - X184 statements 36–38, definitions and witnesses faithful at 177ece8.
-  Identical blind packet. Freeze prepared in X184. M228 already merged
+  Identical blind packet. Seven files frozen. M228 already merged
   supplies all four chart lemmas for 37 and 38. See review at the end
-  for a possible simplification of 36. Integrated check with M223 pending.
+  for a possible simplification of 36. Merged with M223 at 5039578.
 
 - M226 derived 16 from 08 and open 12–15 at 209f956. Merged 4df0d52 with M228.
 
@@ -244,7 +244,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   PressureQuarticStagePu and Pv modules and Chain from this passing
   check. Sources identical. Check serially in case of memory pressure.
 
-- M223 witness of 31 proved at 68e9092. Combined check 33083803 with X184 on 5ec1852 pending.
+- M223 witness of 31 proved at 68e9092. Merged with X184 at 5039578 after job 33083803 on 5ec1852.
 
 - M231–M233 reserved for the three remaining inputs 13–15 of 16.
   Use M228 when preparing subsequent rank one examples.
