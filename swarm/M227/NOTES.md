@@ -1,4 +1,4 @@
-STATUS 14:14 | now: full check.sh (LEAN_NUM_THREADS=1) running on the z ≠ 0 repair | since last: REVIEW_initial repair applied (hz0 : z ≠ 0 in exists_puiseux_coef, caller passes hm0 hm); target module builds | next: commit, result.md (INBOX absent)
+STATUS 14:16 | now: done; result.md written | since last: z ≠ 0 repair committed (724140b); check.sh PASS with LEAN_NUM_THREADS=1, 22 proved / 51 open unchanged; corrected exists_puiseux_coef argument re-checked, no gap | next: none, lemma proof is M234's (INBOX absent)
 
 # M227 notes
 
