@@ -219,7 +219,11 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M225 proof review of b00cdf8 since 14:04. Free identities proved, four open physical lemmas for 12. Opus 244 turns, 6,448,860 ms, $21.78 cumulative.
 
-- M227 proof review of 2d203ed since 14:02. Reduction of 10 to one open coefficient lemma. Opus 183 turns, 5,663,786 ms, $21.34 reported.
+- M227 resuming for the nonzero hypothesis. Initial result 2d203ed.
+  See REVIEW_initial in the worktree for the counterexample under ord 0
+  arbitrary. The actual state has hm0. The reduction with the hypothesis
+  was checked. No mathematical defect in the graph. First review
+  2,699,995 tokens. Fresh proof referee after the repair.
 
 - M228 proved both witnesses of 06 and 07 at 268f9ff. Merged 4df0d52 with M226 after job 33081228. Six kernels passed both in job 33082736. Reuse the general meridian and Boozer chart lemmas for the witnesses of 09, 12 and 16. M228 also supplies the outstanding hypotheses for 37–38 witnesses.
 
