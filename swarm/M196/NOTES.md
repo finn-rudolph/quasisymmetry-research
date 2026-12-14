@@ -1,4 +1,4 @@
-STATUS 04:13 | now: local_family reduced to flow_smooth (check PASS); cleanup + result.md | since last: new JointBoozerFlow (flow_smooth named sorry, eq_of_ode, frameVec smooth) and JointBoozerLocal (transport, IFT, lattice persistence, assembly); QS.JointBoozerAtlas.proof now depends only on QS.JointBoozer.flow_smooth | next: tidy warnings, result.md
+STATUS 04:24 | now: result.md written; extra reusable lemmas for 02 | since last: lint fixes; smooth rows of a joint family (contDiffAt_rowB/rowC, for the profiles of 02); check PASS, 01 depends only on flow_smooth, witness proved | next: final check, sync
 # M196 notes
 
 Plan (see result.md at the end):

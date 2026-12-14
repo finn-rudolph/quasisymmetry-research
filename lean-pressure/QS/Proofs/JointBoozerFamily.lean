@@ -6,6 +6,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Prod
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.Analysis.InnerProductSpace.Calculus
 
 /-! Lane M196. Changes between two smooth families of joint charts (companion 01, part 2,
 second and third sentences; `statements/JointBoozerAtlas.md`).
@@ -106,6 +107,38 @@ theorem continuousOn_rowC (hF : FrameHyp V B s) (hD : IsOpen D) (hX : IsJointFam
   have hnum := ContinuousOn.inner (𝕜 := ℝ) hg hcr
   have hden : ContinuousOn (fun t => ‖gradient s (X t 0)‖ ^ 2) D := hg.norm.pow 2
   exact hnum.div hden fun t ht => pow_ne_zero 2 (norm_ne_zero_iff.2 (hF.regular _ (hm ht)))
+
+/-! The rows of a smooth joint family are smooth in the label (for the profiles of 02). -/
+
+theorem contDiffAt_fderiv_slice (hD : IsOpen D) (hX : IsJointFamily V B s D X) {t : ℝ}
+    (ht : t ∈ D) (u v : ℝ × ℝ) : ContDiffAt ℝ ∞ (fun r => fderiv ℝ (X r) u v) t := by
+  have h1 : ContDiffAt ℝ ∞ (fun r : ℝ => fderiv ℝ (Function.uncurry X) (r, u) (0, v)) t :=
+    (((family_contDiffAt hD hX ht u).fderiv_right (m := ∞) (le_of_eq rfl)).comp t
+      (contDiffAt_id.prodMk contDiffAt_const)).clm_apply contDiffAt_const
+  refine h1.congr_of_eventuallyEq ?_
+  filter_upwards [hD.mem_nhds ht] with r hr
+  exact fderiv_slice ((family_contDiffAt hD hX hr u).differentiableAt (by simp)) v
+
+theorem contDiffAt_base (hD : IsOpen D) (hX : IsJointFamily V B s D X) {t : ℝ} (ht : t ∈ D)
+    (u : ℝ × ℝ) : ContDiffAt ℝ ∞ (fun r => X r u) t :=
+  (family_contDiffAt hD hX ht u).comp t (contDiffAt_id.prodMk contDiffAt_const)
+
+theorem contDiffAt_rowB (hF : FrameHyp V B s) (hD : IsOpen D) (hX : IsJointFamily V B s D X)
+    {t : ℝ} (ht : t ∈ D) (v : ℝ × ℝ) : ContDiffAt ℝ ∞ (fun r => rowB B (X r) v) t := by
+  have hB : ContDiffAt ℝ ∞ (fun r => B (X r 0)) t :=
+    (hF.contDiffAt_field (chart_mem (hX.chart t ht) 0).1).comp t (contDiffAt_base hD hX ht 0)
+  exact ContDiffAt.inner ℝ hB (contDiffAt_fderiv_slice hD hX ht 0 v)
+
+theorem contDiffAt_rowC (hF : FrameHyp V B s) (hD : IsOpen D) (hX : IsJointFamily V B s D X)
+    {t : ℝ} (ht : t ∈ D) (v : ℝ × ℝ) : ContDiffAt ℝ ∞ (fun r => rowC B s (X r) v) t := by
+  have hm := (chart_mem (hX.chart t ht) 0).1
+  have hb : ContDiffAt ℝ ∞ (fun r => B (X r 0)) t :=
+    (hF.contDiffAt_field hm).comp t (contDiffAt_base hD hX ht 0)
+  have hg : ContDiffAt ℝ ∞ (fun r => gradient s (X r 0)) t :=
+    ContDiffAt.comp (g := gradient s) t (contDiffAt_gradient (n := ∞) (hF.contDiffAt_label hm))
+      (contDiffAt_base hD hX ht 0)
+  have hnum := ContDiffAt.inner ℝ hg (contDiffAt_cross hb (contDiffAt_fderiv_slice hD hX ht 0 v))
+  exact hnum.div (hg.norm_sq ℝ) (pow_ne_zero 2 (norm_ne_zero_iff.2 (hF.regular _ hm)))
 
 end Family
 
