@@ -29,7 +29,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
     review/product.md needs another referee.
   - M189, Fable 5.2 xhigh from 23:27, 8-11, 1 GB, 4 h. Review and develop the
     analytic shortcut in the Opus first test (R24 proposal 5). Fresh Astra queued.
-  - M188 on the transverse vacuum torus ended 23:22. Astra xhigh review from 23:22, cores 12-15.
+  - M188 ended 23:39. Partial exclusions and conditional formal shear accepted. Keep 3c2a0e8c open. The two referee extensions need review.
 - Separate Astra overview (user request, not a lane) in
   rounds/R24/Q1_proof_overview/Q1_proof_overview.tex. Six pages, including
   the reader's guide to methods, estimates (200–300 pages at current detail) and
@@ -51,8 +51,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   Astra xhigh writes statements with English, Fable 5.2 xhigh reviews carefully
   and Opus xhigh writes proofs. No further start approval needed.
 - X171 reserved for public statements 41–44 and witnesses. Add setup to BRIEF
-  at launch. M190 reserved for the finite computation pilot. First free block
-  goes to X171, then M190. M191 reserved for the independent X155 determinant
+  at launch. M190 reserved for the finite computation pilot after X171 launches. M191 reserved for the independent X155 determinant
   proof pilot. All certificate benchmarks run on Opus xhigh (user 23:28).
   See swarm/ORCH/HOWTO.md, Pressure formalization. The scripts
   launch a writer and automatic blind review in a private worktree. A

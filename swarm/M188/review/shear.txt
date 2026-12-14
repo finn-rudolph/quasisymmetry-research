@@ -1,0 +1,8 @@
+u,v at zeta=0: 2.084454897278375 1.754939884747682 5-turn section error 1.1309222413656406e-13 winding 0.9999999999999896
+absolute label drift 2.5224267119483557e-13
+spatial step 0.0006 return step 0.002 flux density 2.5520426391050313 return shear -24.41747829170981
+samples 4096 torsion integral -24.417478287825094 relative difference 1.590956255625997e-10
+samples 8192 torsion integral -24.41747828590349 relative difference 2.3779367364085147e-10
+spatial step 0.0003 return step 0.001 flux density 2.552042639108999 return shear -24.417478281704113
+samples 4096 torsion integral -24.417478336332398 relative difference 2.2372614871812857e-09
+samples 8192 torsion integral -24.41747831340135 relative difference 1.2981371533271613e-09
