@@ -102,6 +102,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M195 started 2026-12-14 02:55 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. closed curves with constant Frenet data. Prove companion 08, its orbit corollary and its witness.
 
+- Next X175 after X174, statements 17–19. M196 available to prove 01 and its witness.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
@@ -228,4 +230,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X175 (Astra), M196 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X176 (Astra), M197 (Claude), S7 (strategy agents), Q6 (checking agents).

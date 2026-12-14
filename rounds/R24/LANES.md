@@ -1,4 +1,4 @@
-Last updated 2026-12-14 02:55 by the orchestrator
+Last updated 2026-12-14 02:56 by the orchestrator
 
 # Round 24: lanes
 
@@ -35,7 +35,11 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-Next free IDs: M196 (Claude), X175 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X175 reserved for the [definite disk and the pressure equations](../../swarm/X175/BRIEF.md), Astra xhigh after X174.
+
+M196 reserved for [joint Boozer charts and the primitive line](../../swarm/M196/BRIEF.md), Opus xhigh.
+
+Next free IDs: M197 (Claude), X176 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
