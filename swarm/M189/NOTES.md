@@ -1,4 +1,4 @@
-STATUS 00:25 | now: final consistency pass over first_test.md, proof.md, result.md | since last: third exact check check_system.py PASS (whole induction step as a linear system, m<=5); page counts corrected (X87 stays) | next: final sync; then stop unless a new idea on the all-lines-closed case appears
+STATUS 00:32 | now: finished; result.md final | since last: verdict and result consistency pass; proposed graph statements added to result.md; checked that the ten rows with zero remainder do not draw on the transport files | next: none (awaiting referee)
 
 # M189 notes
 
@@ -46,8 +46,20 @@ Deadline 03:27 EST (launch 23:27, 4 h). Inbox empty at 23:55 and 00:12.
   factor on orbits; periods give ±1.
 - Hess Psi(b,b) != 0 on the axis <=> dF^dG != 0 on the axis; then K = ±(T/2π) grad F x grad G is analytic.
 
+## State at the end
+
+All three exact checks finished with PASS. No run is pending and there is no cluster request. result.md is final.
+A fresh agent would start from result.md "Not pursued, and next steps".
+
 ## Dead ends / not done
 
-- No reduction of the level-six (P6) algebra found.
+- No reduction of the level-six (P6) test with zero remainder (overview group 3) found. Tried: K as a solution of
+  the overdetermined linear system [K,B]=0, L_K B^flat=0, div K=0 (prolongation leads back to the near-axis rows);
+  the K-averaged metric and its volume excess (K is Killing iff the averaged metric has the Euclidean volume; no
+  equation controls the excess); K = A (grad F x grad G)/(B . grad F x grad G) as an explicit analytic field
+  (a reformulation, equivalent to M180's identities); intrinsic Killing property of K on each torus
+  (equivalent to K|grad Psi| = 0, the known area condition).
+- No soft exclusion of a nonzero defect when all lines close (it is consistent with (B, B^flat, volume);
+  flatness of the metric must enter).
 - §5.5 (Łojasiewicz against the flat residual minimum of rank one): application to X157 constant.md not checked
   line by line; marked heuristic.

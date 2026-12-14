@@ -91,6 +91,27 @@ Exact checks, all exit 0 at 1 GB on cores 8–11, commands in the file headers:
    analytic fields; they may help the finitely-many-tori questions directly (which analytic fields have
    $dF\wedge dG\equiv0$?).
 
+## Proposed statements for the graph, if the referee accepts
+
+Not entered anywhere; the graph and the overview are unchanged.
+
+> **Analytic angular fillings: circle to rotation.** In the filling of 9bf982ee with $B$ real analytic, a circular
+> axis implies that the rotation $R$ about its normal line satisfies $[R,B]=0$ on $U$ and equals $\pm$ the
+> quasisymmetry generator on $U$; every given torus is a torus of revolution and $(M,N)=\pm(1,0)$. All ranks, flat
+> labels, resonance, closed lines, constant pressure. Depends on 5a3f3149 and b018fce0 only.
+>
+> **Analytic angular fillings: the resonant branch.** In the same filling, $M\iota=N$ on an interval iff
+> $B\cdot\nabla|B|^2\equiv0$ iff $d|B|^2\wedge d(B\cdot\nabla|B|^2)\equiv0$; then $B=c\nabla\phi$ and the axis is
+> a circle, with no near-axis input.
+>
+> **Analytic angular fillings: the defect.** In the same filling, a nonzero angular defect forces every field line
+> of $U$ to close with one rational transform. If one line is not closed, the defect and the transported remainder
+> vanish identically and circularity follows from X162 links 2–6.
+>
+> **Quasisymmetric tori of an analytic axisymmetric field.** If $[R,B]=0$ on a connected domain and
+> $d|B|^2\wedge d(B\cdot\nabla|B|^2)\not\equiv0$, every compact exactly quasisymmetric torus in the domain is a torus
+> of revolution.
+
 ## Source map
 
 | Topic | Where |
