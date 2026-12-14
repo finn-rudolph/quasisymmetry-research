@@ -1,4 +1,4 @@
-Last updated 2026-12-14 18:54 by the orchestrator
+Last updated 2026-12-14 18:55 by the orchestrator
 
 # Round 24: lanes
 
@@ -135,6 +135,6 @@ this table: the ID in the first column, the State in the last, starting with END
 | M251 | the last two moment equations in 09 | worktree, Opus xhigh, 4-5, 4 GB | 2026-12-14 17:46, 5 h | ENDED. [09 and 11 proved](../../swarm/M251/result.md). [All six replays passed](../../swarm/M251/evidence/replay.txt). Opus 45 turns, 593,618 ms, $2.24 reported. |
 | M249 | continuation at nonzero pairing | worktree, Opus xhigh, 6-7, 4 GB | 2026-12-14 17:48, 5 h | REVIEWING. 33 reduced to the Carleman lemma and 32. Opus 161 turns, 3,908,173 ms, $17.25 reported. Astra xhigh since 18:54. |
 | M250 | continuation at zero pairing | worktree, Opus xhigh, 4-5, 4 GB | 2026-12-14 17:58, 5 h | RUNNING. [Brief](../../swarm/M250/BRIEF.md). Develop 34 on regular tori and separate estimates for reuse. |
-| M252 | the Frenet moment on a resonant band | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 18:09, 5 h | RUNNING. [Brief](../../swarm/M252/BRIEF.md). Complete the one remaining implication in 32. |
+| M252 | the Frenet moment on a resonant band | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 18:09, 5 h | REVIEWING. 32 reduced to jet_energy and jet_moment. Opus 80 turns, 2,684,336 ms, $8.16 reported. Astra xhigh since 18:55. |
 | M253 | higher order reconstruction in 12 | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 18:19, 5 h | RUNNING. [Brief](../../swarm/M253/BRIEF.md). Prove reconstruction using the frame and tilt results of M244. |
 | M254 | radial transport for the definite disk | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-14 18:48, 5 h | RUNNING. [Brief](../../swarm/M254/BRIEF.md). Prove the force, gauge and splitting assertions of 18. |
