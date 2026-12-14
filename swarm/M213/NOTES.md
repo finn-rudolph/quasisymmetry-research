@@ -1,4 +1,4 @@
-STATUS 09:46 | now: waiting for ORCH's full_check (request full_check, revised; pinned 3a5e111) | since last: split of Pu, Pv by components (d115f5d): 10 of 14 kernel checks local, 4 stubs a4/b4/pvWN/pvWL; cluster: A, Pu, Pv pass at ef7444c, B passes with maxHeartbeats 4000000 (job 33062416); proofs.patch regenerated (scoped maxHeartbeats on B) | next: result.md, real proofs in the tree once full_check passes
+STATUS 09:50 | now: paused, waiting for ORCH's full project job 33064148 (3a5e111 + proofs.patch, 128 GiB) | since last: split by components (d115f5d): 10 of 14 kernel checks local, 4 stubs a4/b4/pvWN/pvWL; cluster: A, Pu, Pv pass, B passes with maxHeartbeats 4000000 (33062416); proofs.patch with scoped maxHeartbeats on B (3a5e111); check.sh PASS at 4bdde2c | next: on PASS put the real proofs in the tree (with ORCH's cached stage modules), check.sh, result.md
 
 ## Plan (for a fresh agent)
 - Target: QS.PressureInput.c43_input (lean-pressure/QS/Lib/PressureInputIdentification.lean), keep statement.
