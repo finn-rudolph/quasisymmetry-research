@@ -1,4 +1,4 @@
-STATUS 09:27 | now: PAUSED waiting for cluster fastcmp + fastone (node2318) | since last: build-order import (fast chain after M205's), Lean controls, leanchecker replay fast 61 s vs M205 154 s user, fresh build of both chains in 5 GiB OK (peak 4.19 GB), check.sh PASS at 122ebcb, result.md drafted | next: fold fastcmp/fastone numbers into result.md, final check.sh, sync
+STATUS 10:42 | now: resumed; head trimmed (f15dad8: only PressureFastKey stays in lean-pressure; fast BF/TC/Row3+data+generator+controls in history at 122ebcb), check.sh PASS | since last: fastcmp/fastone read (node1911 same-node: fast 54 s user vs split 117-119, mono 90-94, fastone 39), M213 audit (rep_x3 uses all 9 M205 stages) | next: verify restore recipe + bench at head, result.md
 
 ## RESUME HERE (paused 09:27 for `fastcmp` 33061534-38 and `fastone` 33061750-52, node2318)
 - Lean work is complete and committed (cc4fb5c, 122ebcb); check.sh PASS at 122ebcb. result.md is written with the
