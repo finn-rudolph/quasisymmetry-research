@@ -1,8 +1,10 @@
 # What the first pressure certificates cost
 
 The three pressure rows C, M and N now share a proof by clearing denominators.
-On these rows the largest kernel check takes about 12 seconds. All six
-replay kernels accept the combined export under a 4 GiB address-space limit.
+On these rows the largest individual Lean check takes about 12 seconds.
+[Replaying all three rows on six kernels](combined_replay.txt) took 22% less
+wall time and 42% less peak resident memory. Both proofs passed all six
+kernels when the virtual memory ceiling was removed.
 The measurements cover specific computations on the workstation. The
 [whole-project estimate](implementation.md#cost-acceptance-and-recalibration)
 remains provisional.
@@ -36,6 +38,37 @@ failed replays ran out of address space. Treat them as incomplete. C alone
 is close to break-even on build time and its export grows by about 0.6 MB.
 Generating the new certificates took 5.24–5.29 CPU seconds. The original
 generator alone took 3.57 seconds in its [recorded run](../../../swarm/M200/measure/gen.txt).
+
+### Does a smaller proof save time?
+
+For these identities it did. The [matched rerun](combined_replay.txt)
+used both original exports, with the same hashes as in M200. Each job
+had a 6 GiB memory budget and no per-process virtual address limit.
+The table gives wall seconds and peak resident GB. The last line sums
+the six sequential times and takes the highest peak of each run.
+
+| Checker | Original time | New time | Original memory | New memory |
+|---|---:|---:|---:|---:|
+| lean4lean | 47.27 | 34.52 | 1.88 | 1.20 |
+| nanoda | 14.38 | 10.47 | 1.29 | 0.86 |
+| leanchecker | 36.90 | 28.56 | 1.96 | 1.28 |
+| leanchecker-paranoid | 50.11 | 38.47 | 2.30 | 1.46 |
+| con-leche | 66.62 | 56.03 | 2.35 | 1.45 |
+| con-ron | 77.53 | 59.83 | 3.77 | 2.17 |
+| All six | 292.81 | 227.88 | 3.77 | 2.17 |
+
+The original con-leche process mapped 7.63 GB and had only 2.35 GB
+resident at peak. A virtual limit can stop a valid proof even on a
+machine with ample free RAM. Total CPU time fell from 302.61 to 237.49
+seconds. This is one run per version on a shared workstation. The
+timings exclude generating the proofs and exporting them.
+
+A different way to reduce memory is to split one large check into
+separate pieces. This can cost time when it repeats work. In the
+[M190 block experiment](../../../swarm/M190/first_pass.md) the final sum
+still took 21–22 seconds for each of three block sizes. Extra partial
+products made the total cost larger. Assess the full calculation,
+including the final sum, when choosing a split.
 
 ## What stays fixed
 
@@ -74,8 +107,12 @@ determinant argument and its use in continuation remain open in Lean.
 
 [M201](../../../swarm/M201/result.md) constructs the differential ring and
 proves the required rates and inverse relations from the smooth data of 19.
-The argument applies to an open set in arclength. At this stage two steps
-remain. One must derive those data from a physical disk and identify the four
-table inputs with the mathematical rows. The latter step is a proof lemma
-called `QS.PressureRowModel.InputIdentification`. Its type names a specific
-encoding of the inputs, so it stays outside the 44 paper statements.
+The argument applies to an open set in arclength.
+[M205](../../../swarm/M205/result.md) proved three input equalities
+directly from the frozen recurrence in the pilot regime. The four table
+inputs should be $3Q_2$, $24C_{32}$, $12Q_3$ and $360C_{43}$. Only the last
+equality is still open in Lean. The [review](../../../swarm/M205/REVIEW.md)
+gives a smaller coefficient calculation for it. Deriving the data of 19
+from a physical disk is a separate open step. The input lemma
+`QS.PressureRowModel.InputIdentification` names a specific encoding
+of the inputs, so it stays outside the 44 paper statements.
