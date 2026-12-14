@@ -37,8 +37,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-M237 reserved for [the assembly of 41](../../swarm/M237/BRIEF.md), Opus xhigh after 40 is frozen.
-
 M239 reserved for [the force-free profile and final implication of 43–44](../../swarm/M239/BRIEF.md), Opus xhigh.
 
 M240 reserved for [the resonant band in 32](../../swarm/M240/BRIEF.md), Opus xhigh.
@@ -121,3 +119,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M234 | coefficient construction at a place over infinity | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 14:49, 5 h | RUNNING. [Brief](../../swarm/M234/BRIEF.md). Prove the remaining coefficient lemma of 10 using the corrected nonzero hypothesis. |
 | M236 | the meridian equation for the signed example | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-14 15:01, 5 h | RUNNING. [Brief](../../swarm/M236/BRIEF.md). Construct the smooth local label with the specified Hessian needed by the 09 and 39 examples. |
 | M238 | the preferred marking and helicity | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-14 15:06, 5 h | RUNNING. [Brief](../../swarm/M238/BRIEF.md). Derive 42 with existence of a preferred marking and the winding identity in every chart. |
+| M237 | the assembly of angular rigidity | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 15:28, 5 h | RUNNING. [Brief](../../swarm/M237/BRIEF.md). Prove 41 from the three rank cases and the propagation and circular axis statements, with explicit antecedents. |
