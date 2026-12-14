@@ -106,7 +106,7 @@ theorem s_rot (v : ℝ) (x : E3) : s (rotatePoint 0 north v x) = s x := by
 
 theorem rot_rot_neg (v : ℝ) (x : E3) : rotatePoint 0 north v (rotatePoint 0 north (-v) x) = x := by
   rw [rotatePoint_north, rotatePoint_north]
-  apply ext3 <;> simp only [vec3_apply0, vec3_apply1, vec3_apply2, fin3_apply0, fin3_apply1,
+  apply ext3 <;> simp only [fin3_apply0, fin3_apply1,
     fin3_apply2, cos_neg, sin_neg]
   · linear_combination x 0 * sin_sq_add_cos_sq v
   · linear_combination x 1 * sin_sq_add_cos_sq v

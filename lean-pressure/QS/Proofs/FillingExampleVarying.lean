@@ -29,7 +29,7 @@ theorem curl_varying {x : E3} (hx : x ∈ U) : curl varying x = !₂[10 * x 1, -
   show curl (fun y : E3 => !₂[-2 * y 0 * y 2 - y 1 / q y, -2 * y 1 * y 2 + y 0 / q y,
     4 * (q y - 1) + 2 * y 2 ^ 2]) x = _
   rw [curl_vec3 h0 h1 h2]
-  apply ext3 <;> simp only [vec3_apply0, vec3_apply1, vec3_apply2, fin3_apply0, fin3_apply1,
+  apply ext3 <;> simp only [fin3_apply0, fin3_apply1,
     fin3_apply2] <;> field_simp <;> rw [hqd] <;> ring
 
 theorem divergence_varying {x : E3} (hx : x ∈ U) : divergence varying x = 0 := by
@@ -52,7 +52,7 @@ theorem gradient_pressure (p₀ : ℝ) (x : E3) :
   have h := d3_sub (hasFDerivAt_lin3_const p₀ x) (d3_mul (hasFDerivAt_lin3_const 10 x)
     (hasFDerivAt_s x))
   rw [show pressure p₀ = fun y => p₀ - 10 * s y from rfl, gradient_of_lin3 h]
-  apply ext3 <;> simp only [vec3_apply0, vec3_apply1, vec3_apply2, fin3_apply0, fin3_apply1,
+  apply ext3 <;> simp only [fin3_apply0, fin3_apply1,
     fin3_apply2] <;> ring
 
 theorem gradient_pressure_ne_zero (p₀ : ℝ) {x : E3} (hx : x ∈ U \ Γ) :
@@ -72,7 +72,7 @@ theorem varying_balance (p₀ : ℝ) {x : E3} (hx : x ∈ U) :
   have hqd : q x = x 0 ^ 2 + x 1 ^ 2 := rfl
   rw [curl_varying hx, gradient_pressure]
   apply ext3 <;>
-    simp only [cross_apply0, cross_apply1, cross_apply2, vec3_apply0, vec3_apply1, vec3_apply2,
+    simp only [cross_apply0, cross_apply1, cross_apply2,
       fin3_apply0, fin3_apply1, fin3_apply2, varying, K] <;> field_simp <;> rw [hqd] <;> ring
 
 theorem contDiffOn_varying : ContDiffOn ℝ ⊤ varying U := by
@@ -122,8 +122,8 @@ theorem varying_frame {P : ℝ} (hP : P ≠ 0) (ψ Z : ℝ) :
   have hq := q_frame ψ P 0 Z
   simp only [zero_pow two_ne_zero, add_zero] at hq
   apply ext3 <;>
-    simp only [varying, hq, vec3_apply0, vec3_apply1, vec3_apply2, fin3_apply0, fin3_apply1,
-      fin3_apply2, frame_apply0, frame_apply1, frame_apply2] <;> field_simp <;> ring
+    simp only [varying, hq, vec3_apply0, vec3_apply1, vec3_apply2, frame_apply0, frame_apply1,
+      frame_apply2] <;> field_simp <;> ring
 
 end
 
