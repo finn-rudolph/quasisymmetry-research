@@ -38,3 +38,11 @@ as such. See X134/measurements.tsv for prior measurements only.
 Small proofs are unrestricted within the assignment. Check your work with
 `swarm/sw lean-pressure M190 check.sh`. Commit named project files and
 use `swarm/sw sync M190` for lane files.
+
+For the comparison use the same identity in each implementation. Time total
+CPU, elapsed time, incremental rebuild and memory, keeping separate caches
+or controlling import warmup. Compare the cost of producing an intermediate
+with the cost of reusing it. Include independent replay where feasible and
+one deliberately wrong certificate that must fail. Follow the
+[measurement plan](../../rounds/R24/formalization/implementation.md#early-replay-and-measurement-loop).
+M191 studies the X155 angular determinant separately.

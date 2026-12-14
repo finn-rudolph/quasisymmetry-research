@@ -1,0 +1,34 @@
+# Lean proof lane M191 · A smaller certificate for the angular determinant
+
+Read `rules/lean/PROOF_LANE.md`, `lean/README.md` and
+[the pressure build guide](../../lean-pressure/README.md). Use the independent
+project `lean-pressure/`, via `swarm/sw lean-pressure M191`. The existing
+vacuum project is read-only.
+
+## Assignment
+
+Benchmark the X155 determinant work underlying companion 34, `ZeroPairingJoin`
+[776ed0e6](../../knowledge/graph/776ed0e6.md). Use the [companion register](../../rounds/R24/formalization/companions.md),
+[the measurement plan](../../rounds/R24/formalization/implementation.md#early-replay-and-measurement-loop),
+X155/determinant, X155/checks and the shorter argument in X155/REVIEW.
+Choose a meaningful required identity where representation can affect cost.
+Document its actual role. Keep numerical examples or optional stronger results
+separate from the proof required for the theorem. M190 handles pressure rows
+and eliminations independently.
+
+Aim for a reusable Lean proof and a fair comparison of two ways to certify
+the same identity. Seek reductions in the mathematics first. Then compare
+factoring, shared intermediates, and smaller independent checks with a
+proved recombination. Use exact arithmetic and the ordinary kernel. Include
+a negative test. Distinguish data generation, elaboration and kernel checking,
+warm imports, clean and incremental module cost, total CPU and wall time,
+peak memory and independent replay. Give measured numbers where available.
+If replay requires the cluster, prepare reproducible commands, revision and
+resource requests for ORCH. Report any dependencies on unproved assumptions.
+
+This is a proof library pilot under `QS/Lib/` and `QS/Tests/`. Use the prefix
+`AngularDet` for new modules. Use the data and register conventions for
+generated files. No edits to the definitions of other lanes. No new public
+statement or change to the target. Mathematical proofs within this assignment
+are allowed. Run `swarm/sw lean-pressure M191 check.sh`. Commit named project
+paths and `swarm/sw sync M191` for the lane files.

@@ -52,7 +52,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   and Opus xhigh writes proofs. No further start approval needed.
 - X171 reserved for public statements 41–44 and witnesses. Add setup to BRIEF
   at launch. M190 reserved for the finite computation pilot. First free block
-  goes to X171, then M190. See swarm/ORCH/HOWTO.md, Pressure formalization. The scripts
+  goes to X171, then M190. M191 reserved for the independent X155 determinant
+  proof pilot. All certificate benchmarks run on Opus xhigh (user 23:28).
+  See swarm/ORCH/HOWTO.md, Pressure formalization. The scripts
   launch a writer and automatic blind review in a private worktree. A
   statement review belongs to the writer's lane. Worktrees are tracked in
   the watcher, checks use swarm/sw lean-pressure, with separate build and no
