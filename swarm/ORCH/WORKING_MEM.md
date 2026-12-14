@@ -139,7 +139,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M212 started 2026-12-14 07:33 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. periodic rigidity through formal mixed arcs. Use M207 on 10. Start the algebraic dimension bound of X156.
 
-- M209 started 2026-12-14 07:45 EST. Opus xhigh, 2-3, 5 GB, 5 h, worktree. time and memory of degree-three input checks. Compare the M205 stages with fewer splits. Large tests on cluster.
+- M209 paused 09:24 at d358843 pending fastcmp and fastone. First run 238 turns, 5,136,702 ms, $18.20. About 201 minutes left. Preserve result.md as preliminary on resume. Started 2026-12-14 07:45 EST. Opus xhigh, 2-3, 5 GB, 5 h, worktree. time and memory of degree-three input checks. Compare the M205 stages with fewer splits. Large tests on cluster.
 
 - X179 merged f922551. 15-file blind packet matched, 5,260 declarations
   checked. X179 review gives controls for the witnesses to 24–26.
