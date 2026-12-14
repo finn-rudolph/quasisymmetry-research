@@ -1,5 +1,7 @@
 # Two resonant levels collapsing in the force-free spin regime
 
+See [rank.md](rank.md) for the removal of the finite-spectrum and positive limiting ratio assumptions in jointly analytic branches.
+
 **CLAIM for review.** Supplement to [limits.md](limits.md). Here only a
 convergent smooth first variation of the scaled data is required, with
 $\sigma/u\to b>0$, $\kappa/u\to c>0$. In particular this includes
