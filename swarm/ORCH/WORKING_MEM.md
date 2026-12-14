@@ -324,6 +324,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   passed job 33099683, merged 40f3437.
   Avoid imports of CircleTube from its six remaining inputs.
 
+- M251 reserved for the last step of 09 and hence 11. Prioritize once
+  M242 and M243 have both merged.
 - M248 reserved for 42, ready after merge of M238. M249 for 33 and M250 for 34. Keep
   estimates reusable where possible for a later X186 formalization. On 14 Dec at 16:25 the main
   local build cache was refreshed from 33094929 after a checksum comparison
