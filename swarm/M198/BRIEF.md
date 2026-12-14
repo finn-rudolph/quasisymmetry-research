@@ -38,3 +38,8 @@ useful lemmas by name and include a concrete test of the hypotheses.
 
 Run `swarm/sw lean-pressure M198 check.sh`, commit named files and
 use `swarm/sw sync M198` for the lane files.
+
+## Setup
+
+Opus xhigh, 4-7, 4 GB, worktree `~/Code/mhd_wt/M198`. Time limit
+5 hours from 2026-12-14 04:36 EST.
