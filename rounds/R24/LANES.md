@@ -1,4 +1,4 @@
-Last updated 2026-12-14 10:13 by the orchestrator
+Last updated 2026-12-14 10:14 by the orchestrator
 
 # Round 24: lanes
 
@@ -46,8 +46,6 @@ X183 reserved for [zero pairing and propagation 34–35](../../swarm/X183/BRIEF.
 X184 reserved for [formal rotation and the binormal tests 36–38](../../swarm/X184/BRIEF.md), Astra xhigh.
 
 X185 reserved for [rotation at zero Hessian and on a tube 39–40](../../swarm/X185/BRIEF.md), Astra xhigh.
-
-M218 reserved for [the pole lemma in 10](../../swarm/M218/BRIEF.md), Opus xhigh.
 
 M219 reserved for [the algebraic coefficient equations in 10](../../swarm/M219/BRIEF.md), Opus xhigh.
 
@@ -100,3 +98,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M215 | defect estimates at a singular axis | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 09:48, 5 h | RUNNING. [Brief](../../swarm/M215/BRIEF.md). Prove 07 for the two singular ranks, retaining the full derivative estimates. |
 | X181 | the definite branch and its circular axis | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 09:59, 5 h | RUNNING. [Brief](../../swarm/X181/BRIEF.md). Careful statements 29–30. Fable 5.2 xhigh blind review queued. |
 | M220 | reducing the cost of the quartic proofs | worktree, Opus xhigh, 12-13, 5 GB | 2026-12-14 10:03, 5 h | RUNNING. [Brief](../../swarm/M220/BRIEF.md). Optimize the M213 checks. Use cluster measurements for the large cases. |
+| M218 | extension of the valuation at infinity | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 10:14, 5 h | RUNNING. [Brief](../../swarm/M218/BRIEF.md). Prove the pole existence lemma required twice by 10. |
