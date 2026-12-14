@@ -1,19 +1,24 @@
-STATUS 04:58 | now: designing QS/Lib/SmoothFlow* library | since last: read brief, plan, M196 report | next: skeleton with named lemmas, then fill
+STATUS 05:10 | now: extras (converse variational equation), then result.md | since last: flow_smooth PROVED, check.sh PASS, JointBoozerAtlas.proof proved, tests added | next: final check, result.md
 
-## Plan (lane M198)
+## State (lane M198)
 
-Target: `QS.JointBoozer.flow_smooth` (`lean-pressure/QS/Proofs/JointBoozerFlow.lean`).
+Target `QS.JointBoozer.flow_smooth` (`lean-pressure/QS/Proofs/JointBoozerFlow.lean`) is proved:
+`:= QS.SmoothFlow.flow_smooth hΩ hW hT hγ h0`. `check.sh` passes (commit de7b7c5); the status table
+shows `QS.JointBoozerAtlas.proof` and `QS.JointBoozerAtlas_witness.proof` as **proved**.
+`#print axioms QS.SmoothFlow.flow_smooth`: propext, Classical.choice, Quot.sound.
 
-Route (all in `lean-pressure/QS/Lib/SmoothFlow*.lean`, namespace `QS.SmoothFlow`):
-1. `IsFlow W Ω ψ a b N`: ψ(0,x)=x, ψ(τ,x) ∈ Ω, ∂τ ψ = W ∘ ψ for τ ∈ (a,b), x ∈ N.
-2. Uniqueness on intervals for C¹ fields (compact images, Lipschitz on compact).
-3. Local existence with continuity (Picard–Lindelöf via Mathlib's FunSpace, with the ball bound).
-4. Variational equation: the x-derivative of a continuous flow is the solution M of
-   M' = DW(ψ)M, M(0)=1 (Gronwall for approximate trajectories); joint C¹ by
-   `hasStrictFDerivAt_uncurry_coprod`.
-5. Local C^n for all n by induction, via the flow of (y, M) ↦ (W y, DW(y) ∘ M).
-6. Stepping along a compact trajectory by real induction (sup argument): C^n flow on
-   (-δ, T+δ) × N for each n; then the C^0 flow is C^n everywhere by uniqueness (time reversal for
-   negative times), hence C^∞.
+Library (`lean-pressure/QS/Lib/`, namespace `QS.SmoothFlow`):
+1. `SmoothFlowBasic`: `IsFlow W Ω ψ a b N`; uniqueness `eqOn_Icc_of_ode`, `eqOn_Ioo_of_ode`,
+   `IsFlow.eqOn`; local existence with continuity `exists_local_flow` (Picard–Lindelöf through
+   Mathlib's `FunSpace`, with the ball bound); time reversal `IsFlow.neg_time`.
+2. `SmoothFlowDeriv`: `IsVariation`; `hasFDerivAt_flow_snd` (Grönwall for approximate
+   trajectories + uniform Taylor bound); joint derivative `hasFDerivAt_flow`
+   (`hasStrictFDerivAt_uncurry_coprod`).
+3. `SmoothFlowLocal`: `varField`, `exists_local_flow_contDiff n` (induction on n through the
+   variational field on `E × (E →L[ℝ] E)`).
+4. `SmoothFlowGlobal`: `step_flow`, `exists_flow_along n` (sup argument), `contDiffOn_of_isFlow n`,
+   `flow_smooth`.
+5. `SmoothFlowProps`: `contDiffOn_infty_of_isFlow`, `IsFlow.add_time`, `IsFlow.first_integral`.
+Tests: `QS/Tests/SmoothFlowTests.lean` (exp on ℝ, rotation over [0, 2π], x⁻¹ on (0, ∞)).
 
 Note: the Write tool only works under the session's current directory; keep cwd at the worktree root.
