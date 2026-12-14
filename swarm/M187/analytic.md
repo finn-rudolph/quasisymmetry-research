@@ -3,7 +3,7 @@
 Lane M187, 13 December 2026. **Evidence: CLAIM (internally checked).** The exact identities of §2 and §5 are
 checked by `curl_check.py` (for $|\alpha|\le2$) and `curl_check3.py` (for $|\alpha|=3$). Their outputs,
 `curl_check.txt` and `curl_check3.txt`, both read ALL PASS. Lemma 5.1(iii) is also proved at every order (§5). The
-linear estimate of §4 is proved in full here.
+linear estimate of §4 is proved in full here. **ORCH, 14 December.** Read this draft with the [referee corrections](REVIEW.md#L56) and [interior proof](review/interior.md). In §§4 and 7.3 the QH branch needs $0.63$ and $\sqrt u$ where the QA branch uses $9/20$ and $u$ for the geometric bounds.
 
 The nonlinear induction of §6 is written out in full:
 - the lagged normalization;
