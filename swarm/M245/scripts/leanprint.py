@@ -16,6 +16,7 @@ set_option linter.unusedSimpArgs false
 set_option pp.deepTerms true
 set_option pp.maxSteps 100000000
 set_option maxHeartbeats 4000000 -- scratch printing only
+set_option maxRecDepth 20000 -- scratch printing only (deep simp terms at degree four)
 
 variable {{d : Data}}
 
