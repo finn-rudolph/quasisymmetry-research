@@ -15,6 +15,9 @@ comparisons and M218, M221 and M222 on valuations, coordinate
 derivations and the differential order estimate. Preserve the
 consumer in `MomentFieldDependence` and its exceptional cases.
 
+Use the corrected hypothesis z ≠ 0 and the given place. See
+[the initial review](../M227/REVIEW_initial.md) on the value at zero,
+and the new review on coefficient fields and normalization.
 Aim at the full library statement. Distinguish the leading coefficient
 identities from any assertions about arbitrary higher coefficients.
 Avoid duplicating the existing derivation and valuation proofs.

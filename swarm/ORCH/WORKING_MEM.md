@@ -221,11 +221,11 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   Four open steps for 12. Use M225/REVIEW for their derivations.
   Combined build 942df3d with M229 pending.
 
-- M227, second proof review of 5db36d4 since 14:17. Initial result 2d203ed.
+- M227, corrected reduction accepted at 5db36d4, review at 2332ab5. Initial result 2d203ed.
   See REVIEW_initial in the worktree for the counterexample under ord 0
   arbitrary. The actual state has hm0. The reduction with the hypothesis
   was checked. No mathematical defect in the graph. First review
-  2,699,995 tokens. Repaired in 724140b. One open lemma remains.
+  2,699,995 tokens. Repaired in 724140b. One open lemma remains for M234. Integration pending.
 
 - M228 proved both witnesses of 06 and 07 at 268f9ff. Merged 4df0d52 with M226 after job 33081228. Six kernels passed both in job 33082736. Reuse the general meridian and Boozer chart lemmas for the witnesses of 09, 12 and 16. M228 also supplies the outstanding hypotheses for 37–38 witnesses.
 
