@@ -1,4 +1,4 @@
-Last updated 2026-12-14 15:23 by the orchestrator
+Last updated 2026-12-14 15:28 by the orchestrator
 
 # Round 24: lanes
 
@@ -117,7 +117,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X185 | the zero Hessian rotation and the circular core theorem | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 14:09, 5 h | ENDED. [39–40 frozen](../../swarm/X185/REVIEW.md). Two witnesses proved. Quartic one depends on the 09 witness. Astra 13,841,504 tokens. Fable 5.2 xhigh 142 turns, 2,273,172 ms, $18.02 cumulative. |
 | M233 | the binormal slice without the mixed cubic | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 14:13, 5 h | RUNNING. [Brief](../../swarm/M233/BRIEF.md). Prove the periodic and physical implications of 15, including a flat minimum. |
 | M235 | propagation of rotation on the regular interval | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-14 14:24, 5 h | ENDED. [35 derived from 33 and 34](../../swarm/M235/result.md). Opus 56 turns, 2,083,486 ms, $3.98 reported. |
-| M230 | the trace identity on the magnetic axis | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 14:29, 5 h | RUNNING. [Brief](../../swarm/M230/BRIEF.md). Prove the core trace lemma for 09 and isolate the reusable field identities. |
+| M230 | the trace identity on the magnetic axis | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 14:29, 5 h | ENDED. Trace identity in 09 proved. Integration pending. Opus 123 turns, 3,444,783 ms, $13.28 reported. |
 | M234 | coefficient construction at a place over infinity | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 14:49, 5 h | RUNNING. [Brief](../../swarm/M234/BRIEF.md). Prove the remaining coefficient lemma of 10 using the corrected nonzero hypothesis. |
 | M236 | the meridian equation for the signed example | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-14 15:01, 5 h | RUNNING. [Brief](../../swarm/M236/BRIEF.md). Construct the smooth local label with the specified Hessian needed by the 09 and 39 examples. |
 | M238 | the preferred marking and helicity | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-14 15:06, 5 h | RUNNING. [Brief](../../swarm/M238/BRIEF.md). Derive 42 with existence of a preferred marking and the winding identity in every chart. |

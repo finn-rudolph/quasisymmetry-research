@@ -272,7 +272,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - M235 supplied 35 from 33 and 34 at eb5a491. Reuse PropagateCore
   for 41. Merged 5a4c12a with M231 and X185.
 
-- M230 started 2026-12-14 14:29 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. the trace identity on the magnetic axis. Prove the core trace lemma for 09 and isolate the reusable field identities.
+- M230 proved trace_core without using 10 or the quartic at 1ed4590.
+  Combined check pending. See result §Reusable field identities for
+  first_moment and second_moment, the two remaining steps of 09.
 
 - M236 reserved for the signed meridian PDE, M237 for assembly of 41
   after 40 is frozen, M238 for preferred marking and winding in 42.

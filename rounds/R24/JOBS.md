@@ -125,3 +125,4 @@ report).
 | 12-14 15:22 | ORCH/replayX185 | REQ | - | Six-kernel replay of ZeroHessianRotation_witness CircleRotation_witness at 1e869e3 with build 33089303. |
 | 12-14 15:22 | ORCH/replayX185 | SUB | 33091143 | 1e869e3, four cores and 32 GiB on mit_preemptable, 2 h. |
 | 12-14 15:28 | ORCH/checkM230 | REQ | - | Verify the trace identity and field calculus for 09 with all reviewed pressure statements at 98e9ad5. |
+| 12-14 15:28 | ORCH/checkM230 | SUB | 33091768 | 98e9ad5, eight cores and 32 GiB on mit_preemptable, 1 h. |
