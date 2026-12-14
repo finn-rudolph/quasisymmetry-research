@@ -302,6 +302,10 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - M241 started 2026-12-14 16:00 EST. Opus xhigh, 0-1, 4 GB, 5 h, worktree. rotation near a circular magnetic axis. Derive 40 from the resonance and three rank cases, including the normal orientation and the entire tube.
 
 - M242 and M243 reserved for the independent inputs to the final moment equations of 09. M244 for the physical tilt in 12.
+  M245 reserved for the two low-degree identities of 14, M246 for 17 and M247
+  for the variation identities shared by 37–39. On 14 Dec at 16:25 the main
+  local build cache was refreshed from 33094929 after a checksum comparison
+  and a matching source tree. Check reuse in the next proof worktrees.
 
 ## Round 23
 
