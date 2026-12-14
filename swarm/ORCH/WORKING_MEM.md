@@ -95,7 +95,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M199 merged 09213fe. Force-free example of 43 proved with the field
   scaled by 1/4 to get unit speed. 3,118 declarations checked.
-  M204 available for periodic moment rigidity and its witness.
+  Next M204 for periodic moment rigidity, M205 for input identification
+  after M201, M206 for the 02–04 witnesses. Next X178 for 20–23.
 
 - M201 started 2026-12-14 05:15 EST. Opus xhigh, 12-15, 4 GB, 5 h, worktree. the algebraic model from smooth pressure profiles. Link the rates and inverse relations of the optimized proofs to 19.
 
@@ -229,4 +230,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X178 (Astra), M205 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X179 (Astra), M207 (Claude), S7 (strategy agents), Q6 (checking agents).
