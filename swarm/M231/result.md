@@ -11,11 +11,13 @@ two named local `sorry` lemmas.
 | `QS.TransverseKernelRigidity.proof` | **proved except for two named `sorry` lemmas**, `QS.RankTransverse.movingInvariants` and `QS.RankTransverse.constantInvariants` (both in `QS/Proofs/RankTransverseOpen.lean`, below) |
 | `QS.RankTransverse.rigidity_of : MovingLaw → ConstantState → TransverseKernelRigidity` | **proved**, standard axioms only. It takes the weakest forms of the two local steps as hypotheses |
 | `QS.RankTransverse.rigidity_of_invariants : MovingInvariants → ConstantInvariants → TransverseKernelRigidity` | **proved**, standard axioms only. It takes X157's forms as hypotheses |
+| `QS.RankTransverse.tilt_constant` (stronger conclusion: once `k, τ` are constant, the periodic tilt `s` is constant; no rows used) | **proved**, standard axioms only |
+| `QS.RankTransverse.tilt_of : MovingLaw → ConstantState → …` (constant tilt under 13's hypotheses) | **proved**, standard axioms only |
 | `QS.TransverseKernelRigidity_witness.proof` | not touched (it has its own lane, as the brief says) |
 
-`swarm/sw lean-pressure M231 check.sh` **PASS** at `2334efd` ([check.txt](check.txt)); the later commits change only
+`swarm/sw lean-pressure M231 check.sh` **PASS** at `fb5fa8b` ([check.txt](check.txt)); later commits change only
 `swarm/M231/`. The register has 168 rows and 124 frozen hashes; there are no forbidden constructs, the full build
-passes and the axiom audit passes. Status lines:
+passes, and the axiom audit of 9309 declarations passes. Status lines:
 
 ~~~
 QS.TransverseKernelRigidity.proof   frozen   sorry: QS.RankTransverse.constantInvariants, QS.RankTransverse.movingInvariants
@@ -113,6 +115,7 @@ denied by the permission mode, so I only reran the existing X157 and X177 script
 | `RankTransverseSpec` | `MovingLaw`, `ConstantState` (the weakest forms) and `MovingInvariants`, `ConstantInvariants` (X157's forms). |
 | `RankTransverseInvariant` | `deriv_X`, `deriv_K_eq`, `invariant_law` (bounded.md (3), with `r₀ > 0` automatic), `movingLaw_of_invariants`, `constantState_of_invariants`. |
 | `RankTransverseMain` | `localLaws`: near each point of `DK ≠ 0`, either `G ≡ 0` (zero law) or `G > 0` on a smaller interval (moving law). `torsion_deriv_zero`: X157 step 5, where `Dτ` vanishes on `G ≡ 0` arcs because `T = 0` there, and at points of every `G > 0` arc; it is continuous, hence `0`. Also `rigidity_of` and `rigidity_of_invariants`. |
+| `RankTransverseTilt` | `gronwall_zero`: `(Dy)² ≤ Cy²` and `y(a) = 0` give `y(m) = 0`. `tilt_constant`: with `k, τ` constant, the tilt law is `Ds = c − s²`; at a maximum `σ² = c`, and `y = s − σ` has `Dy = −y(s+σ)`, so `s ≡ σ`. `tilt_of` applies this under 13's hypotheses. |
 | `RankTransverseOpen` | The two named `sorry` lemmas. |
 | `TransverseKernelRigidity` | `proof := rigidity_of_invariants movingInvariants constantInvariants`. |
 
@@ -129,15 +132,20 @@ denied by the permission mode, so I only reran the existing X157 and X177 script
 
 ## What I noticed
 
-* **Hypotheses not needed.** The periodicity of `τ` and `s` (`HasPeriod.torsion`, `.tilt`) is never used; only
-  `k` periodic with `0 < L` is. The proved part uses from `InV` only `h = 0` and `b = 1`. `a₃ = d₃ = H₃₁ = 0`,
-  `D₄ ≥ 0` and `H₅₀` enter only through the open lemmas. The tilt law is used only locally, on the arcs.
+* **Hypotheses not needed.** The periodicity of `τ` and `s` (`HasPeriod.torsion`, `.tilt`) is never used for
+  13; only `k` periodic with `0 < L` is. The proved part uses from `InV` only `h = 0` and `b = 1`.
+  `a₃ = d₃ = H₃₁ = 0`, `D₄ ≥ 0` and `H₅₀` enter only through the open lemmas. The tilt law is used only locally,
+  on the arcs.
+* **Stronger conclusion.** Under 13's hypotheses the tilt `s` is constant too (`tilt_of`). It is a stationary
+  root of `Ds = c − s²`, so `c = −1/K² − 2(τ − I)/K ≥ 0`. This uses the periodicity of `s` and no rows. It may
+  matter for the still unstated rotation statements of [59416ee3]. 16 needs only `k` and `τ`.
 * **The zero-norm arcs need no rows.** The affine law `(DK)² = 4CK − 4` follows from the tilt law alone. So no
   periodic nonconstant `G ≡ 0` data exist even without the rows. This is consistent with the nonperiodic witness
   `k = √(1+l²)`, which has `C = 1` and `R₃₀ = 2/K ≠ 0`.
 * **Reusable lemmas.**
   * `deriv_eq_zero_of_laws` and `law_glue` hold for any smooth periodic function with dense local cubic laws.
-  * `gronwall_left/right`.
+  * `gronwall_left/right` and `gronwall_zero`.
+  * `tilt_constant`.
   * `dense_alt` (the alternative `G ≡ 0` near a point, or `G > 0` on a smaller interval).
   * `invariant_law`.
 * **Permission.** The Write tool was denied in don't-ask mode for new files in `swarm/M231/`. This covered a

@@ -1,4 +1,4 @@
-STATUS 14:31 | now: result.md written; considering further reductions of the open lemmas | since last: check.sh PASS at 2334efd; 13 depends only on movingInvariants, constantInvariants | next: final sync
+STATUS 14:36 | now: done; result.md final | since last: tilt_constant proved (s constant once k, tau are; no rows); check.sh PASS at fb5fa8b | next: none (13 open only in movingInvariants, constantInvariants)
 # M231 notes
 
 ## State
@@ -20,6 +20,7 @@ Modules (all `lean-pressure/QS/Proofs/`):
 | `RankTransverseData` | smoothness of K, continuity/sign of G, `pD_T_of_G`, `zero_law` (G ≡ 0 arcs: (DK)² = 4CK − 4) |
 | `RankTransverseSpec` | defs `MovingLaw`, `ConstantState` (weakest forms), `MovingInvariants`, `ConstantInvariants` (X157's forms) |
 | `RankTransverseInvariant` | `deriv_X`, `deriv_K_eq`, `invariant_law` (bounded.md (3)), `movingLaw_of_invariants`, `constantState_of_invariants` |
+| `RankTransverseTilt` | `gronwall_zero`, `tilt_constant` (periodic tilt constant once k, τ are), `tilt_of` |
 | `RankTransverseMain` | `localLaws`, `torsion_deriv_zero`, `rigidity_of`, `rigidity_of_invariants` |
 | `RankTransverseOpen` | the two named `sorry` lemmas |
 | `TransverseKernelRigidity` | `proof := rigidity_of_invariants movingInvariants constantInvariants` |

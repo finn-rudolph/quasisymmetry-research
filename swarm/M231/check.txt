@@ -2,7 +2,7 @@
 == lean/check.sh in M231/lean-pressure
 
 == 1. register and hashes
-  168 rows, 124 frozen; 563 project files
+  168 rows, 124 frozen; 564 project files
 
 == 2. forbidden constructs (a first filter, comments and strings removed)
   0 hits
@@ -64,7 +64,7 @@
     QS/Proofs/ZeroPairingJoin.lean:5
 
 == 4. axioms (every declaration outside QS/Tests/)
-  9305 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+  9309 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
 
 == status of the statements (X.proof)
   QS.ActiveClockField.proof                frozen   sorry: QS.ActiveClockField
