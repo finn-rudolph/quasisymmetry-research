@@ -2,7 +2,7 @@
 == lean/check.sh in M231/lean-pressure
 
 == 1. register and hashes
-  168 rows, 124 frozen; 561 project files
+  168 rows, 124 frozen; 563 project files
 
 == 2. forbidden constructs (a first filter, comments and strings removed)
   0 hits
@@ -52,8 +52,8 @@
     QS/Proofs/RankOneCircle_witness.lean:5
     QS/Proofs/RankOneDisk.lean:5
     QS/Proofs/RankOneDisk_witness.lean:5
-    QS/Proofs/RankTransverseOpen.lean:50
-    QS/Proofs/RankTransverseOpen.lean:54
+    QS/Proofs/RankTransverseOpen.lean:28
+    QS/Proofs/RankTransverseOpen.lean:32
     QS/Proofs/ResonantAzimuthal.lean:5
     QS/Proofs/TransverseKernelRigidity_witness.lean:5
     QS/Proofs/ZeroHessianMoments_witness.lean:5
@@ -64,7 +64,7 @@
     QS/Proofs/ZeroPairingJoin.lean:5
 
 == 4. axioms (every declaration outside QS/Tests/)
-  9290 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+  9305 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
 
 == status of the statements (X.proof)
   QS.ActiveClockField.proof                frozen   sorry: QS.ActiveClockField
@@ -126,7 +126,7 @@
   QS.QuarticRigidity_witness.proof         frozen   sorry: QS.QuarticRigidity_witness
   QS.RadialTransport.proof                 frozen   sorry: QS.RadialTransport
   QS.RadialTransport_witness.proof         frozen   sorry: QS.RadialTransport_witness
-  QS.RankOneCircle.proof                   frozen   sorry: QS.BinormalMixedRigidity, QS.BinormalSliceRigidity, QS.RankOneDisk, QS.RankTransverse.constantState, QS.RankTransverse.movingLaw
+  QS.RankOneCircle.proof                   frozen   sorry: QS.BinormalMixedRigidity, QS.BinormalSliceRigidity, QS.RankOneDisk, QS.RankTransverse.constantInvariants, QS.RankTransverse.movingInvariants
   QS.RankOneCircle_witness.proof           frozen   sorry: QS.RankOneCircle_witness
   QS.RankOneDisk.proof                     frozen   sorry: QS.RankOneDisk
   QS.RankOneDisk_witness.proof             frozen   sorry: QS.RankOneDisk_witness
@@ -136,7 +136,7 @@
   QS.ResonantAzimuthal_witness.proof       frozen   proved
   QS.SingularDefectBounds.proof            frozen   proved
   QS.SingularDefectBounds_witness.proof    frozen   proved
-  QS.TransverseKernelRigidity.proof        frozen   sorry: QS.RankTransverse.constantState, QS.RankTransverse.movingLaw
+  QS.TransverseKernelRigidity.proof        frozen   sorry: QS.RankTransverse.constantInvariants, QS.RankTransverse.movingInvariants
   QS.TransverseKernelRigidity_witness.proof frozen   sorry: QS.TransverseKernelRigidity_witness
   QS.ZeroHessianCircle.proof               frozen   sorry: QS.PeriodicMoment.IsMixedArcState.false_of_place_mw, QS.ZeroMoment.bracket_second_order, QS.ZeroMoment.first_moment, QS.ZeroMoment.second_moment, QS.ZeroMoment.trace_core
   QS.ZeroHessianCircle_witness.proof       frozen   proved
