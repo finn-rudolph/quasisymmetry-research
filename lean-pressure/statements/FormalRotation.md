@@ -2,8 +2,9 @@
 
 **Exact source.** [Companion 36](../../rounds/R24/formalization/companions.md#rotation-independently-of-the-circle-tests),
 [809fb40f](../../knowledge/graph/809fb40f.md),
-[X154, circle (80)–(83)](../../swarm/X154/circle.md) and
-[review §1](../../swarm/X154/REVIEW.md#1-angular-input-and-the-first-possible-departure).
+[X154, circle (80)–(83)](../../swarm/X154/circle.md),
+[review §1](../../swarm/X154/REVIEW.md#1-angular-input-and-the-first-possible-departure)
+and [its statement of formal symmetry](../../swarm/X154/REVIEW.md#L515).
 See [X162, geometry §5](../../swarm/X162/geometry.md#5-from-one-circle-to-the-whole-solid)
 and [X164, audit §4](../../swarm/X164/audit.md#4-equality-with-the-actual-rotation)
 for the branch and the pressure scope.
