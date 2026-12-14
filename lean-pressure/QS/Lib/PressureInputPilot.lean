@@ -135,9 +135,9 @@ theorem pilotP_ok (hP : PilotRegime d) : PInsOk (vars d) J d pilotP where
   j₄ := fun l _ => by simp [pilotP, val_nil', hP.2.1]
   pp := fun l _ => by simp [pilotP, val_var, vars]
   pp2 := fun l _ => by simp [pilotP, val_var, vars]
-  a := fun j h1 h2 l _ => by
+  a := fun j h1 h2 _ _ => by
     interval_cases j <;> simp [pilotP, val_var, vars]
-  bm := fun j h1 h2 l _ => by
+  bm := fun j h1 h2 _ _ => by
     interval_cases j <;> simp [pilotP, val_var, vars]
 
 theorem pilot_env (h : d.RegularOn J) (hR : d.RatesOn J) :

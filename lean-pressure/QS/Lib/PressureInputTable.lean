@@ -93,7 +93,8 @@ def normT (T : Table) : Table := T.foldr insT []
 def addO : OTab → OTab → OTab
   | some (N₁, T₁), some (N₂, T₂) =>
     bif Nat.beq N₁ N₂ then some (N₁, normT (T₁ ++ T₂))
-    else some (N₁ * N₂, normT (smulT (N₂ : ℤ) T₁ ++ smulT (N₁ : ℤ) T₂))
+    else some (Nat.lcm N₁ N₂,
+      normT (smulT ((Nat.lcm N₁ N₂ / N₁ : ℕ) : ℤ) T₁ ++ smulT ((Nat.lcm N₁ N₂ / N₂ : ℕ) : ℤ) T₂))
   | _, _ => none
 
 def negO : OTab → OTab
@@ -108,13 +109,17 @@ def thT (m : ℕ) (T : Table) : Table := T.filter fun t => Nat.ble (t.1.1 + t.1.
 /-- The entries of total degree `m`. -/
 def hcT (m : ℕ) (T : Table) : Table := T.filter fun t => Nat.beq (t.1.1 + t.1.2) m
 
+/-- The product of two polynomials with the shorter one first (`mulP q p` merges one shifted copy of `p` per
+term of `q`). -/
+def mulPair (a b : CPoly) : CPoly := bif Nat.ble a.length b.length then mulP a b else mulP b a
+
 /-- All products of entries (the product of the polynomials). -/
 def mulAll (T₁ T₂ : Table) : Table :=
-  T₁.flatMap fun a => T₂.map fun b => ((a.1.1 + b.1.1, a.1.2 + b.1.2), mulP a.2 b.2)
+  T₁.flatMap fun a => T₂.map fun b => ((a.1.1 + b.1.1, a.1.2 + b.1.2), mulPair a.2 b.2)
 
-/-- The carry checks of all products. -/
+/-- The carry checks of all products (both orders). -/
 def mulOk (T₁ T₂ : Table) : Bool :=
-  T₁.all fun a => T₂.all fun b => noCarry (orAll a.2) (orAll b.2)
+  T₁.all fun a => T₂.all fun b => noCarry (orAll a.2) (orAll b.2) && noCarry (orAll b.2) (orAll a.2)
 
 /-- The product, truncated at total degree `n` (the kernel never forms the dropped products). -/
 def mulO (n : ℕ) : OTab → OTab → OTab
@@ -197,8 +202,25 @@ def redT (T : Table) : Table := T.map fun t => (t.1, redP t.2)
 
 def redO : OTab → OTab := Option.map fun a => (a.1, redT a.2)
 
-/-- The product followed by the guard reduction. -/
-def mulR (n : ℕ) (a b : OTab) : OTab := redO (mulO n a b)
+/-- The gcd of the scale and of all coefficients. -/
+def gcdT (N : ℕ) (T : Table) : ℕ :=
+  T.foldr (fun e g => e.2.foldr (fun t g' => Nat.gcd t.1.natAbs g') g) N
+
+def divT (g : ℕ) (T : Table) : Table := T.map fun e => (e.1, e.2.map fun t => (t.1 / (g : ℤ), t.2))
+
+def divOk (g : ℕ) (T : Table) : Bool := T.all fun e => e.2.all fun t => intIsZero (t.1 % (g : ℤ))
+
+/-- The scale and all coefficients divided by their gcd (with the divisibility checked); keeps the scales
+from growing along the products. -/
+def divO : OTab → OTab
+  | some (N, T) =>
+    bif Nat.blt 1 (gcdT N T) && Nat.beq (N % gcdT N T) 0 && divOk (gcdT N T) T then
+      some (N / gcdT N T, divT (gcdT N T) T)
+    else some (N, T)
+  | none => none
+
+/-- The product followed by the guard reduction and the gcd normalization. -/
+def mulR (n : ℕ) (a b : OTab) : OTab := divO (redO (mulO n a b))
 
 /-- The sum of `G 0, …, G (k - 1)`. -/
 def sumO (G : ℕ → OTab) : ℕ → OTab
@@ -289,10 +311,10 @@ theorem tpoly_insT (e : (ℕ × ℕ) × CPoly) (T : Table) : tpoly x l (insT e T
   | cons f T ih =>
     simp only [insT]
     cases hb : (Nat.beq e.1.1 f.1.1 && Nat.beq e.1.2 f.1.2)
-    · simp only [cond_false]
+    · simp only [Bool.cond_false]
       rw [tpoly_cons, ih, tpoly_cons, tpoly_cons, tpoly_cons]
       abel
-    · simp only [cond_true]
+    · simp only [Bool.cond_true]
       simp only [Bool.and_eq_true, Nat.beq_eq] at hb
       rw [tpoly_cons, tpoly_cons, tpoly_cons, val_addP, map_add, hb.1, hb.2]
       abel
@@ -378,9 +400,16 @@ theorem coeff_tpoly_hcT (m : ℕ) (T : Table) (i j : ℕ) :
   rw [coeff_tpoly_filter (fun a b => Nat.beq (a + b) m)]
   simp
 
+theorem val_mulPair (a b : CPoly) (h1 : noCarry (orAll a) (orAll b) = true)
+    (h2 : noCarry (orAll b) (orAll a) = true) : val x l (mulPair a b) = val x l a * val x l b := by
+  unfold mulPair val
+  cases Nat.ble a.length b.length
+  · rw [Bool.cond_false, eval_mulP _ _ _ h2, mul_comm]
+  · rw [Bool.cond_true, eval_mulP _ _ _ h1]
+
 theorem tpoly_mulRow (a : (ℕ × ℕ) × CPoly) (T₂ : Table)
-    (h : (T₂.all fun b => noCarry (orAll a.2) (orAll b.2)) = true) :
-    tpoly x l (T₂.map fun b => ((a.1.1 + b.1.1, a.1.2 + b.1.2), mulP a.2 b.2)) =
+    (h : (T₂.all fun b => noCarry (orAll a.2) (orAll b.2) && noCarry (orAll b.2) (orAll a.2)) = true) :
+    tpoly x l (T₂.map fun b => ((a.1.1 + b.1.1, a.1.2 + b.1.2), mulPair a.2 b.2)) =
       monomial (key a.1.1 a.1.2) (val x l a.2) * tpoly x l T₂ := by
   induction T₂ with
   | nil => simp
@@ -388,8 +417,7 @@ theorem tpoly_mulRow (a : (ℕ × ℕ) × CPoly) (T₂ : Table)
     simp only [List.all_cons, Bool.and_eq_true] at h
     rw [List.map_cons, tpoly_cons, ih h.2, tpoly_cons, mul_add, monomial_mul_monomial, key_add]
     congr 2
-    simp only [val]
-    rw [eval_mulP _ _ _ h.1]
+    exact val_mulPair _ _ h.1.1 h.1.2
 
 theorem tpoly_mulAll (T₁ T₂ : Table) (h : mulOk T₁ T₂ = true) :
     tpoly x l (mulAll T₁ T₂) = tpoly x l T₁ * tpoly x l T₂ := by
@@ -554,10 +582,16 @@ theorem rep_add (h₁ : Rep x J n f t) (h₂ : Rep x J n g s) : Rep x J n (f + g
   cases hb : Nat.beq N₁ N₂
   · intro l hl
     rw [tpoly_normT, tpoly_append, tpoly_smulT, tpoly_smulT, map_add, mul_add]
-    have e1 : C ((N₁ * N₂ : ℕ) : ℝ) * evl l f = C ((N₂ : ℤ) : ℝ) * (C (N₁ : ℝ) * evl l f) := by
-      rw [← mul_assoc, ← C_mul]; push_cast; ring_nf
-    have e2 : C ((N₁ * N₂ : ℕ) : ℝ) * evl l g = C ((N₁ : ℤ) : ℝ) * (C (N₂ : ℝ) * evl l g) := by
-      rw [← mul_assoc, ← C_mul]; push_cast; ring_nf
+    have h1 : ((Nat.lcm N₁ N₂ / N₁ : ℕ) : ℝ) * N₁ = Nat.lcm N₁ N₂ := by
+      exact_mod_cast Nat.div_mul_cancel (Nat.dvd_lcm_left N₁ N₂)
+    have h2 : ((Nat.lcm N₁ N₂ / N₂ : ℕ) : ℝ) * N₂ = Nat.lcm N₁ N₂ := by
+      exact_mod_cast Nat.div_mul_cancel (Nat.dvd_lcm_right N₁ N₂)
+    have e1 : C ((Nat.lcm N₁ N₂ : ℕ) : ℝ) * evl l f =
+        C ((((Nat.lcm N₁ N₂ / N₁ : ℕ) : ℤ)) : ℝ) * (C (N₁ : ℝ) * evl l f) := by
+      rw [← mul_assoc, ← C_mul, Int.cast_natCast, h1]
+    have e2 : C ((Nat.lcm N₁ N₂ : ℕ) : ℝ) * evl l g =
+        C ((((Nat.lcm N₁ N₂ / N₂ : ℕ) : ℤ)) : ℝ) * (C (N₂ : ℝ) * evl l g) := by
+      rw [← mul_assoc, ← C_mul, Int.cast_natCast, h2]
     rw [e1, e2]
     exact ((h₁ l hl).C_mul _).add ((h₂ l hl).C_mul _)
   · have he : N₁ = N₂ := Nat.eq_of_beq_eq_true hb
@@ -652,9 +686,52 @@ theorem rep_red (hG : Guards x J) (h : Rep x J n f t) : Rep x J n f (redO t) := 
     rw [tpoly_redT (hG l hl)]
     exact h l hl
 
+theorem val_divP {l : ℝ} {g : ℕ} (hg : (g : ℝ) ≠ 0) (p : CPoly) (h : ∀ t ∈ p, (g : ℤ) ∣ t.1) :
+    val x l (p.map fun t => (t.1 / (g : ℤ), t.2)) = val x l p / g := by
+  induction p with
+  | nil => simp [val]
+  | cons t p ih =>
+    simp only [List.map_cons, val, eval_cons] at ih ⊢
+    rw [ih fun s hs => h s (List.mem_cons_of_mem _ hs),
+      Int.cast_div (h t List.mem_cons_self) (by exact_mod_cast hg)]
+    push_cast
+    ring
+
+theorem tpoly_divT {l : ℝ} {g : ℕ} (hg : (g : ℝ) ≠ 0) (T : Table) (h : ∀ e ∈ T, ∀ t ∈ e.2, (g : ℤ) ∣ t.1) :
+    tpoly x l (divT g T) = C (1 / (g : ℝ)) * tpoly x l T := by
+  induction T with
+  | nil => simp [divT, tpoly]
+  | cons e T ih =>
+    simp only [divT, List.map_cons] at ih ⊢
+    rw [tpoly_cons, tpoly_cons, ih fun e' he' => h e' (List.mem_cons_of_mem _ he'),
+      val_divP hg _ (h e List.mem_cons_self), mul_add, C_mul_monomial]
+    congr 2
+    ring
+
+theorem rep_div (h : Rep x J n f t) : Rep x J n f (divO t) := by
+  rcases t with _ | ⟨N, T⟩
+  · trivial
+  simp only [divO]
+  cases hb : (Nat.blt 1 (gcdT N T) && Nat.beq (N % gcdT N T) 0 && divOk (gcdT N T) T)
+  · exact h
+  · simp only [Bool.and_eq_true] at hb
+    obtain ⟨⟨h1, h2⟩, h3⟩ := hb
+    have hg1 : 1 < gcdT N T := by simpa [Nat.blt_eq] using h1
+    have hg0 : ((gcdT N T : ℕ) : ℝ) ≠ 0 := by exact_mod_cast (show gcdT N T ≠ 0 by omega)
+    have hgN : gcdT N T ∣ N := Nat.dvd_of_mod_eq_zero (Nat.eq_of_beq_eq_true h2)
+    have hdiv : ∀ e ∈ T, ∀ t ∈ e.2, ((gcdT N T : ℕ) : ℤ) ∣ t.1 := by
+      intro e he t ht
+      simp only [divOk, List.all_eq_true] at h3
+      exact Int.dvd_of_emod_eq_zero ((intIsZero_iff _).mp (h3 e he t ht))
+    intro l hl i j hij
+    show (C ((N / gcdT N T : ℕ) : ℝ) * evl l f).coeff _ = (tpoly x l (divT (gcdT N T) T)).coeff _
+    rw [tpoly_divT hg0 T hdiv, coeff_C_mul, coeff_C_mul, ← h l hl i j hij, coeff_C_mul,
+      Nat.cast_div hgN hg0]
+    field_simp
+
 theorem rep_mulR (hG : Guards x J) (h₁ : Rep x J n f t) (h₂ : Rep x J n g s) :
     Rep x J n (f * g) (mulR n t s) :=
-  rep_red hG (rep_mul h₁ h₂)
+  rep_div (rep_red hG (rep_mul h₁ h₂))
 
 theorem rep_pow (h : Rep x J n f t) (k : ℕ) : Rep x J n (f ^ k) (powO n t k) := by
   induction k with
