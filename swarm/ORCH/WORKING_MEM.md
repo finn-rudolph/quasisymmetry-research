@@ -83,14 +83,14 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X172 merged 9c36a43. Statements 01–03 and three witnesses frozen.
   All nine hashes matched 47742ae. See X172/REVIEW.md for proof suggestions.
-  Seven paper statements, six witnesses and eleven definitions now frozen.
 
 - M192 merged 0f27fd0. Integrated check passes, both explicit X171
   witnesses (resonant and varying) proved with only standard axioms.
 
-- X173 worktree, cores 4–7, Fable 5.2 xhigh reviewing since 02:32.
-  Writer b77534a, nine new rows for 08, 10, 31. Keep the M190 data rows
-  during the next freeze and merge, they are separate from X173.
+- X173 merged 0bb8b97. Nine frozen files on 08, 10 and 31 after faithful
+  review at b77534a. Integrated check PASS on 1,397 declarations. Ten
+  companions frozen, two example proofs complete. Preserve the draft
+  M190 data rows in all merges.
 
 - M193 started 2026-12-14 02:36 EST. Opus xhigh, 12-15, 4 GB, 4 h, worktree. optimize the largest guarded pressure identity. Opus xhigh proof and replay benchmark. Keep the same inputs, guards and conclusion as M190.
 
@@ -224,4 +224,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X175 (Astra), M195 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X175 (Astra), M196 (Claude), S7 (strategy agents), Q6 (checking agents).
