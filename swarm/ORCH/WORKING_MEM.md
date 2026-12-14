@@ -112,7 +112,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   1,531 declarations. Replayed with all six kernels, 315.71 s. Use
   swarm/ORCH/pressure_replay.sh on a completed proof worktree. For 36 and 40 see M195/result, orbit corollary.
 
-- M199 available for the example of 43.
+- M199 available for the example of 43. After M200, M201 for the rate
+  model for 19, M202 for the action 02, X177 for statements 12–16.
   Use pressure_proof_review.sh for any completed proof lane with new open lemmas.
 
 - M196 merged d003c8c. Witness for 01 proved. The chart transition laws,
@@ -256,4 +257,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X177 (Astra), M201 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X178 (Astra), M203 (Claude), S7 (strategy agents), Q6 (checking agents).
