@@ -194,3 +194,37 @@ Thus the whole indicated lower range outside the first pair
 is $O(\eta^{7/4})=o(b)$ in $C^{1000}$. The first pair has
 size $O(b)$ by definition. This proves (1).
 
+
+## 4. A size consequence at finite differentiability order
+
+Use the original chart and put
+$$
+ D=\sigma+\|U-R(t)y,Z\|_{C^{2000}},\qquad L=\log(1/\sigma).
+$$
+If $D=O(\sigma^{1/4})$, an asymmetric sequence must satisfy
+$$
+       \sigma=o\!\left(D^3(\Delta/L)^{1794}\right).                  \tag{3}
+$$
+In particular **all pairs force rotation** for
+$D=O(\sigma^{1/3}L^{598})$, with no waveform assumption.
+
+Indeed the gauge changes of fourth §1 preserve the upper size
+bound through 1900 derivatives, with $\sigma$ asymptotically
+unchanged, and $F$ on the outer torus after removing its mean
+is $O(D)$ in $C^{1900}$. These statements follow from the smooth
+formulas of pressure §§1,4, with at most two derivatives used
+in the basic functions and ample slack for the inverse maps.
+One can also just compose the original oscillatory strength with
+the true coordinates, uniformly bounded with their inverses by
+smooth convergence. In particular $a=O(D)$. By integration by
+parts a coefficient at frequency $M$ is $O(D M^{-1900})$.
+Summing even over the entire two-dimensional lattice gives an
+upper bound $O(D(\Delta/L)^{897})$ on the tail in (1).
+Consequently $b=o(D(\Delta/L)^{897})$. Use $\sigma=O(ab^2)$.
+
+For any fixed $H>0$ one can similarly use
+$D_H=\sigma+\|U-R(t)y,Z\|_{C^{2000+\lceil 3H/2\rceil}}$
+and obtain rotation for $D_H=O(\sigma^{1/3}L^H)$, increasing
+the number of integrations by parts by $\lceil 3H/2\rceil$.
+These bounds only enlarge the cubic scale logarithmically.
+

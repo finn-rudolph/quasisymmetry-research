@@ -1,0 +1,6 @@
+i_return omega - dH = Matrix([[0, 0]])
+commuting L past W, residual = 0
+thin H, normalized by omitting -2i/8 = -2*T*p*x*(2*p - 1)
+thin Delta_* H, leading coefficient of T/x = -16*p*(p - 1)*(2*p - 1)*(2*p + 1)/3
+thin Delta_* H, rest = -8*T*c1*sqrt(x)*(p - 1)*(2*p - 1)
+ALL OK

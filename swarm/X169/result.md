@@ -17,8 +17,10 @@ all **CLAIM** pending independent review.
   of [pair.md](pair.md), containing both X148 pressure mechanisms,
   equal helicities force an actual rotation at **all sizes** near
   the limiting cylinder. With independent helicities the same is true
-  up to and including size $O(\sigma^{1/3})$. For slopes up to
-  $1/2$ even an arbitrary positive power of $\sigma$ suffices.
+  up to size $O(\sigma^{1/3}\log^{598}(1/\sigma))$ in $C^{2000}$.
+  Without monotonicity, up to slope $30-12\sqrt6$ every power
+  exponent above $1/5$ suffices, and up to slope $16-4\sqrt{15}$
+  every positive power suffices.
   Higher-amplitude restrictions and sharp obstructions to continuing
   formal examples are in §§3–4.
 * **Force-free rapid spin.** In the jointly analytic branch class
@@ -236,7 +238,26 @@ the stated convergence.
   $s_3/\sigma^{1/2}\to\infty$ and an outer waveform whose
   $C^{1000}$ norm above frequency
   $c\log(1/\sigma)/(1-\xi)$ divided by $s_1$ tends to infinity.
-  See [escape.md](escape.md).
+  See [escape.md](escape.md). Its §4 improves the cubic threshold
+  to $O(\sigma^{1/3}\log^{598}(1/\sigma))$ by summing the Fourier
+  tail, with any fixed log power possible at higher regularity.
+* With size $O(\sigma^\gamma)$ in $C^{20}$ for $\gamma>1/5$,
+  [fifth.md](fifth.md) requires $\{p,q\}=\{1,3\}$ for the
+  inner line $D_p$ and some Robin crossing $q$ at the limiting
+  inner radius. This uses no waveform assumption. The key is
+  that the inner waveform from the third harmonic up is cubic
+  in the size, even in the presence of an outer high tail.
+  With no first-mode crossing at the limiting inner radius,
+  fifth §3 also excludes inner 3 for exponents above $1/7$
+  and inner 2 above $1/6$.
+* [free.md](free.md) removes monotonicity entirely for
+  $0\le\lambda\le30-12\sqrt6$, by a new rational matrix
+  test for both lower modes. There is no third mode then,
+  so common helicities force rotation at all sizes and **all**
+  helicities do so at the preceding fifth-order bound.
+  For $0\le\lambda\le16-4\sqrt{15}$ even the second mode is
+  absent, so only the shrinking flat-bending exception remains
+  without a size bound.
 * In the smaller range $0\le\lambda\le1/2$ **without**
   monotonicity, [pressure.md](pressure.md) gives rotation
   without a size relation if $\xi$ stays bounded away from
@@ -448,6 +469,7 @@ with the indicated filename, no argument unless shown.
 | exact | cable seed coefficients through degree two and harmonic multipliers at collapse | [cable_jet](cable_jet.py) · [log](cable_jet.txt), [collapse_check](collapse_check.py) · [log](collapse_check.txt) |
 | exact | planar circle coefficient identities and conic minor | [circle](circle.py) · [log](circle.txt), [ellipse](ellipse.py) · [log](ellipse.txt) |
 | exact | radial pressure identities and rational matrix inequalities | [qa_check](qa_check.py) · [log](qa_check.txt), [barrier](barrier.py) · [log](barrier.txt) |
+| exact | nonmonotone pressure certificate | [free_cert](free_cert.py) · [log](free_cert.txt), with separate float64 [search](free_sdp.py) · [log](free_sdp.txt) |
 | exact | mixed bilinear forms and interval brackets | [mixed](mixed.py) · [log](mixed.txt), [mixed_cert](mixed_cert.py) · [log](mixed_cert.txt) |
 | exact | cubic stress algebra and energy certificates | [cubic_check](cubic_check.py) · [log](cubic_check.txt), [cubic_cert](cubic_cert.py) · [log](cubic_cert.txt) |
 | exact | rational mixed equations, backward matrices and scalar bounds | [rev_bounds](rev_bounds.py) · [log](rev_bounds.txt), [rev23](rev23.py) · [log](rev23.txt), [rev_cert](rev_cert.py) · [log](rev_cert.txt), [bounds_check](bounds_check.py) · [log](bounds_check.txt) |

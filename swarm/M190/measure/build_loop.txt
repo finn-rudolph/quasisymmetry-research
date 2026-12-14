@@ -1,0 +1,13 @@
+M190 Lake build loop on the pressure tree with the row certificates (14 Dec 2026 01:42-01:50 EST).
+Runner `swarm/sw lean-pressure M190` (cores 12-15, 4096 MB cgroup), Mathlib oleans cached in .lake/packages.
+
+project-cold (lean-pressure/.lake/build moved aside, Mathlib kept), `lake build QS`, 5240 jobs:
+  lake env /usr/bin/time lake build QS   elapsed 84.16 s  user 158.91 s  sys 35.05 s  max RSS of one process 2.76 GB
+no change:                                2.5 s
+comment line appended to RowLiftJetQ2:    4.9 s   (only RowLiftJetQ2 rebuilt, 3.2 s: its olean did not change,
+                                                   so no dependent was rebuilt)
+unused `def m190probe : CPoly := []` added to RowLiftJetQ2 (a real content change of shared data): 42.8 s
+  rebuilt: RowLiftJetQ2 3.1 s, CertC 1.7 s, CertM 4.6 s, StepsQ2 4.4 s, CertN 15 s, RowM 6.5 s, RowC 1.9 s,
+           Tests.RowLiftControls 2.5 s, RowN 20 s      (critical path JetQ2 -> CertN -> RowN)
+The probe was removed by regenerating all files (`rowlift_cert.py natural C,M,N --emit`).
+check.sh on the warm tree (01:40:36-01:41:25): 49 s, PASS.

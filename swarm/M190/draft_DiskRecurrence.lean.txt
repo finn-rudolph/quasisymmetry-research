@@ -1,0 +1,482 @@
+module
+
+public import Std.Data.HashMap
+
+/-! # The forced disk recurrence as a program (pilot G, companion 19)
+
+A computable Lean version of the Cartesian disk recurrence of `swarm/X162/cartesian.py` (`data`, `raw` and the
+multiplier consequences of `reduced`), plateau case (`j₂ = j₄ = 0`, `c₀₃` absent, all transported pairs
+through degree four), shape degrees `m = 2, 3, 4`. It produces the raw rows `Q₂, C₃₂, Q₃, C₄₂, C₄₃, Q₄` and the
+reduced rows `C, M, N` of X151 from the multiplier files `swarm/X151/row_lifts.txt` and `drop43.txt`.
+
+This is a program, not a proof: nothing here is trusted by a theorem. `QS.Tests.DiskRecurrence` compares its
+output with the term counts of the Python exporter (`swarm/X162/cartesian.txt`). It is the readable producer
+the plan asks for; a kernel replay needs the rows as certificate data (see `swarm/M190/result.md`).
+
+Polynomials are hash maps from packed monomial codes (base 256, digit `i` the exponent of variable `i` of
+`names`) to `Rat`. The default `Hashable Nat` keeps only the low 64 bits, so `Mono` hashes the code modulo a
+prime below `2⁶⁴`. Reduction modulo `k ki - 1` and `nu ni - 1` cancels common powers (`red`). -/
+
+@[expose] public section
+
+namespace QS.DiskRec
+
+open Std
+
+/-- A monomial code. -/
+structure Mono where
+  /-- The packed exponents. -/
+  code : Nat
+deriving BEq, Inhabited
+
+instance : Hashable Mono where
+  hash m := UInt64.ofNat (m.code % 18446744073709551557)
+
+/-- A sparse polynomial with rational coefficients. -/
+abbrev Poly := HashMap Mono Rat
+
+/-- The variables of `cartesian.py`, in its order. -/
+def names : Array String :=
+  #["u", "v", "k", "ki", "nu", "ni", "x"] ++ ((List.range 10).map (fun i => s!"P{i}")).toArray
+  ++ ((List.range 10).map (fun i => s!"T{i}")).toArray
+  ++ #["a", "b", "c", "d", "a3", "b3", "c3", "d3"]
+  ++ #["b20", "b11", "b02", "c30", "c21", "c12", "e40", "e31", "e22", "e13", "e04", "I2", "I4", "pp", "pp2"]
+  ++ #["c03", "g50", "g41", "g32", "g23", "g14", "g05", "I6", "pp4", "j2", "j4", "a4", "b4", "c4", "d4"]
+  ++ #["P10", "P11", "P12", "T10", "T11", "T12"]
+
+/-- The index of a variable. -/
+def idx (s : String) : Nat :=
+  match names.findIdx? (· == s) with
+  | some i => i
+  | none => panic! s!"unknown variable {s}"
+
+/-- Powers of 256. -/
+def pwTab : Array Nat := ((List.range 80).map (fun i => 256 ^ i)).toArray
+
+/-- `256 ^ i`. -/
+@[inline] def pw (i : Nat) : Nat := pwTab[i]!
+
+/-- The exponent of variable `i` in the code `m`. -/
+@[inline] def digit (m i : Nat) : Nat := m / pw i % 256
+
+namespace P
+
+/-- Add one term. -/
+@[inline] def addTerm (p : Poly) (m : Mono) (c : Rat) : Poly :=
+  if c.num == 0 then p else
+  match p.get? m with
+  | some d => let s := d + c; if s.num == 0 then p.erase m else p.insert m s
+  | none => p.insert m c
+
+/-- Sum. -/
+def add (p q : Poly) : Poly := q.fold (init := p) fun acc m c => addTerm acc m c
+
+/-- Scalar multiple. -/
+def scale (c : Rat) (p : Poly) : Poly :=
+  if c.num == 0 then {} else p.fold (init := {}) fun acc m d => acc.insert m (c * d)
+
+/-- Difference. -/
+def sub (p q : Poly) : Poly := q.fold (init := p) fun acc m c => addTerm acc m (-c)
+
+/-- Product. -/
+def mul (p q : Poly) : Poly :=
+  let (p, q) := if p.size ≤ q.size then (p, q) else (q, p)
+  p.fold (init := {}) fun acc m c =>
+    q.fold (init := acc) fun acc2 m2 d => addTerm acc2 ⟨m.code + m2.code⟩ (c * d)
+
+/-- A constant. -/
+def const (c : Rat) : Poly := addTerm {} ⟨0⟩ c
+
+/-- A variable. -/
+def var (s : String) : Poly := addTerm {} ⟨pw (idx s)⟩ 1
+
+/-- Partial derivative in variable `i`. -/
+def deriv (p : Poly) (i : Nat) : Poly :=
+  p.fold (init := {}) fun acc m c =>
+    let e := digit m.code i
+    if e == 0 then acc else addTerm acc ⟨m.code - pw i⟩ (c * (e : Rat))
+
+/-- Antiderivative in `v`. -/
+def integralV (p : Poly) : Poly :=
+  p.fold (init := {}) fun acc m c =>
+    let e := digit m.code 1
+    addTerm acc ⟨m.code + pw 1⟩ (c / ((e + 1 : Nat) : Rat))
+
+/-- Reduction modulo `k ki - 1` and `nu ni - 1`. -/
+def red (p : Poly) : Poly :=
+  p.fold (init := {}) fun acc m c =>
+    let a := digit m.code 2
+    let b := digit m.code 3
+    let m1 := m.code - (min a b) * (pw 2 + pw 3)
+    let e := digit m1 4
+    let f := digit m1 5
+    addTerm acc ⟨m1 - (min e f) * (pw 4 + pw 5)⟩ c
+
+/-- `R = u ∂_v - v ∂_u`. -/
+def R (p : Poly) : Poly := sub (mul (var "u") (deriv p 1)) (mul (var "v") (deriv p 0))
+
+/-- The coefficient of `v ^ j` after `u = 1` (`cartesian.py`, `coeff`). -/
+def coeffUV (p : Poly) (j : Nat) : Poly :=
+  p.fold (init := {}) fun acc m c =>
+    if digit m.code 1 == j then addTerm acc ⟨m.code - j * pw 1 - digit m.code 0⟩ c else acc
+
+/-- The largest exponent of `u`. -/
+def maxU (p : Poly) : Nat := p.fold (init := 0) fun acc m _ => max acc (digit m.code 0)
+
+/-- Exact division by `u² + v²`; `none` if there is a remainder. -/
+def divQ (p : Poly) : Option Poly := Id.run do
+  let mut rem := p
+  let mut quo : Poly := {}
+  let d := maxU p
+  for i in [0:d + 1] do
+    let deg := d - i
+    if deg < 2 then break
+    let layer := rem.fold (init := ([] : List (Mono × Rat))) fun acc m c =>
+      if digit m.code 0 == deg then (m, c) :: acc else acc
+    for (m, c) in layer do
+      let qm := m.code - 2
+      quo := addTerm quo ⟨qm⟩ c
+      rem := addTerm rem m (-c)
+      rem := addTerm rem ⟨qm + 2 * pw 1⟩ (-c)
+  return if rem.size == 0 then some quo else none
+
+/-- Power. -/
+def pow (p : Poly) : Nat → Poly
+  | 0 => const 1
+  | n + 1 => mul (pow p n) p
+
+end P
+
+/-- A variable as a polynomial. -/
+def gv (s : String) : Poly := P.var s
+
+/-- `u`. -/
+def u : Poly := gv "u"
+
+/-- `v`. -/
+def v : Poly := gv "v"
+
+/-- `q = u² + v²`. -/
+def q : Poly := P.add (P.mul u u) (P.mul v v)
+
+/-- The rational `a / b`. -/
+def cst (a : Int) (b : Nat := 1) : Rat := mkRat a b
+
+/-- The arclength derivation on the free jets (`cartesian.py`, `rates`): Riccati for `k, ki, x`, shifts of
+`P_i, T_i` and the transport of the pairs. -/
+def rates : Array (Nat × Poly) := Id.run do
+  let k := gv "k"; let ki := gv "ki"; let n := gv "nu"; let x := gv "x"
+  let p := gv "P0"; let y0 := gv "T0"
+  let mut r : Array (Nat × Poly) := #[]
+  r := r.push (idx "k", P.mul k (P.sub p x))
+  r := r.push (idx "ki", P.mul ki (P.sub x p))
+  r := r.push (idx "x", P.add (P.add (P.mul x x) (P.mul (P.mul n n) (P.sub (P.const 1) (P.pow ki 4))))
+    (P.scale 2 (P.mul (P.mul n y0) (P.mul ki ki))))
+  for s in ["P", "T"] do
+    for i in [0:12] do
+      r := r.push (idx s!"{s}{i}", gv s!"{s}{i + 1}")
+  for (a, b, m) in [("a", "b", 1), ("c", "d", 2), ("a3", "b3", 1), ("c3", "d3", 3), ("a4", "b4", 2),
+      ("c4", "d4", 4)] do
+    r := r.push (idx a, P.scale (-(m : Rat)) (P.mul n (gv b)))
+    r := r.push (idx b, P.scale (m : Rat) (P.mul n (gv a)))
+  return r.qsort (fun a b => a.1 < b.1)
+
+/-- The exact derivative `Σ ∂_s p · rate_s`, without reduction. -/
+def Dexact (p : Poly) : Poly :=
+  rates.foldl (init := {}) fun acc (i, r) =>
+    let d := P.deriv p i
+    if d.size == 0 then acc else P.add acc (P.mul d r)
+
+/-- The reduced derivative (`cartesian.py`, `D`). -/
+def D (p : Poly) : Poly := P.red (Dexact p)
+
+/-- Graded pieces. -/
+abbrev Dict := HashMap Nat Poly
+
+/-- A graded piece, zero if absent or of negative degree. -/
+def dget (d : Dict) (i : Int) : Poly := if i < 0 then {} else (d.get? i.toNat).getD {}
+
+/-- `cartesian.py`, `convolution`. -/
+def conv (s t : Dict) (m : Int) : Poly :=
+  P.red (s.fold (init := {}) fun acc i a =>
+    if m - i ≥ 0 ∧ t.contains (m - i).toNat then P.add acc (P.mul a (dget t (m - i))) else acc)
+
+/-- The flux data of `cartesian.py`, `data(4, plateau=True)`. -/
+structure Data where
+  /-- Jacobian `S` by degree. -/
+  S : Dict
+  /-- Radial covariant `β` by degree. -/
+  beta : Dict
+  /-- `I` by degree. -/
+  I : Dict
+  /-- Longitudinal `G` by degree. -/
+  G : Dict
+
+/-- `cartesian.py`, `data(4, plateau=True)`. -/
+def data : Data := Id.run do
+  let top := 4
+  let mut b : Dict := {}
+  b := b.insert 0 (P.const 1)
+  b := b.insert 1 u
+  for (m, pre) in [(2, "b"), (3, "c"), (4, "e")] do
+    let mut f : Poly := {}
+    for i in [0:m + 1] do
+      if !(m == 3 && i == 3) then
+        f := P.add f (P.mul (P.mul (P.pow u (m - i)) (P.pow v i)) (gv s!"{pre}{m - i}{i}"))
+    b := b.insert m f
+  let mut U : Dict := {}
+  for i in [1:top + 1] do U := U.insert i (dget b i)
+  let mut inv : Dict := {}
+  inv := inv.insert 0 (P.const 1)
+  for i in [1:top + 1] do inv := inv.insert i {}
+  let mut power : Dict := ({} : Dict).insert 0 (P.const 1)
+  for j in [1:top + 1] do
+    let mut np : Dict := {}
+    for i in [j:top + 1] do np := np.insert i (conv power U i)
+    power := np
+    for (i, z) in power.toList do
+      let sgn : Rat := if j % 2 == 0 then 1 else -1
+      inv := inv.insert i (P.add (dget inv i) (P.scale (sgn * ((j + 1 : Nat) : Rat)) z))
+  let n := gv "nu"
+  let I2 := gv "I2"; let I4 := gv "I4"; let I6 := gv "I6"
+  let pp := gv "pp"; let pp2 := gv "pp2"; let pp4 := gv "pp4"
+  let om : Dict := (((({} : Dict).insert 0 n).insert 2 {}).insert 4 {})
+  let I : Dict := ((({} : Dict).insert 2 (P.mul I2 q)).insert 4 (P.mul I4 (P.pow q 2))).insert 6
+    (P.mul I6 (P.pow q 3))
+  let mut H : Dict := (({} : Dict).insert 0 (P.const 1)).insert 2 (P.scale (cst (-1) 2) (P.mul pp q))
+  let s2 := conv inv H 2
+  let mean2 := P.scale (cst 1 2) (P.add (P.coeffUV s2 0) (P.coeffUV s2 2))
+  H := H.insert 4 (P.scale (cst 1 4) (P.mul (P.sub (P.scale (-1) (P.mul pp mean2)) pp2) (P.pow q 2)))
+  let mut S : Dict := {}
+  for j in [0:top + 1] do S := S.insert j (conv inv H j)
+  let S4 := dget S 4
+  let mean4 := P.scale (cst 1 8) (P.add (P.add (P.scale 3 (P.coeffUV S4 0)) (P.coeffUV S4 2))
+    (P.scale 3 (P.coeffUV S4 4)))
+  H := H.insert 6 (P.scale (cst 1 6) (P.mul (P.sub (P.sub (P.scale (-1) (P.mul pp mean4))
+    (P.mul pp2 mean2)) pp4) (P.pow q 3)))
+  let mut G : Dict := {}
+  for (i, h0) in H.toList do G := G.insert i (P.red (P.sub h0 (conv om I i)))
+  let a := gv "a"; let bb := gv "b"; let c := gv "c"; let d := gv "d"
+  let k1 := P.add (P.mul a u) (P.mul bb v)
+  let k2 := P.add (P.mul c (P.sub (P.mul u u) (P.mul v v))) (P.scale 2 (P.mul d (P.mul u v)))
+  let k3 := P.add (P.add (P.mul q (P.add (P.mul (gv "a3") u) (P.mul (gv "b3") v)))
+      (P.mul (gv "c3") (P.sub (P.pow u 3) (P.scale 3 (P.mul u (P.mul v v))))))
+      (P.mul (gv "d3") (P.sub (P.scale 3 (P.mul (P.mul u u) v)) (P.pow v 3)))
+  let k4 := P.add (P.add (P.mul q (P.add (P.mul (gv "a4") (P.sub (P.mul u u) (P.mul v v)))
+        (P.scale 2 (P.mul (gv "b4") (P.mul u v)))))
+      (P.mul (gv "c4") (P.add (P.sub (P.pow u 4) (P.scale 6 (P.mul (P.mul u u) (P.mul v v)))) (P.pow v 4))))
+      (P.scale 4 (P.mul (gv "d4") (P.sub (P.mul (P.pow u 3) v) (P.mul u (P.pow v 3)))))
+  let S1 := dget S 1; let S2 := dget S 2; let S3 := dget S 3
+  let r1 := P.mul pp S1
+  let r2 := P.mul pp (P.sub S2 (P.mul q mean2))
+  let r3 := P.add (P.mul pp S3) (P.mul pp2 (P.mul q S1))
+  let r4 := P.add (P.mul pp (P.sub S4 (P.mul (P.pow q 2) mean4)))
+    (P.mul pp2 (P.mul q (P.sub S2 (P.mul q mean2))))
+  let a1 := P.scale (-1) (P.R r1)
+  let a2 := P.scale (cst (-1) 4) (P.R r2)
+  let a3 := P.scale (cst (-1) 9) (P.add (P.scale 10 (P.R r3)) (P.R (P.R (P.R r3))))
+  let a4 := P.scale (cst (-1) 64) (P.add (P.scale 20 (P.R r4)) (P.R (P.R (P.R r4))))
+  let ni := gv "ni"
+  let mut beta : Dict := {}
+  for (j, aj, kj) in [(1, a1, k1), (2, a2, k2), (3, a3, k3), (4, a4, k4)] do
+    beta := beta.insert j (P.add (P.mul ni aj) kj)
+  return { S := S, beta := beta, I := I, G := G }
+
+/-- A displacement or velocity in the frame `(N, L, T)`. -/
+abbrev Tri := Array Poly
+
+/-- The state of the recurrence: displacements `X`, velocities `V`, their disk derivatives and rotations. -/
+structure St where
+  /-- Displacements by degree. -/
+  X : HashMap Nat Tri := {}
+  /-- Velocities by degree. -/
+  V : HashMap Nat Tri := {}
+  /-- `∂_u X` by degree. -/
+  Xu : HashMap Nat Tri := {}
+  /-- `∂_v X` by degree. -/
+  Xv : HashMap Nat Tri := {}
+  /-- `R X` by degree. -/
+  rot : HashMap Nat Tri := {}
+
+/-- A triple, zero if absent. -/
+def tget (d : HashMap Nat Tri) (i : Int) : Tri :=
+  if i < 0 then #[{}, {}, {}] else (d.get? i.toNat).getD #[{}, {}, {}]
+
+/-- Dot product. -/
+def dot (A B : Tri) : Poly := P.add (P.add (P.mul A[0]! B[0]!) (P.mul A[1]! B[1]!)) (P.mul A[2]! B[2]!)
+
+/-- Triple product. -/
+def volume (A B C : Tri) : Poly :=
+  let (a, b, c) := (A[0]!, A[1]!, A[2]!)
+  let (d, e, f) := (B[0]!, B[1]!, B[2]!)
+  dot #[P.sub (P.mul b f) (P.mul c e), P.sub (P.mul c d) (P.mul a f), P.sub (P.mul a e) (P.mul b d)] C
+
+/-- Torsion `τ = T₀ + I₂ - n ki²`. -/
+def tau : Poly := P.sub (P.add (gv "T0") (gv "I2")) (P.mul (gv "nu") (P.mul (gv "ki") (gv "ki")))
+
+/-- `cartesian.py`, `put`. -/
+def put (st : St) (m : Nat) (N L T : Poly) : St :=
+  let Xm : Tri := #[N, L, T]
+  let st := { st with X := st.X.insert m Xm, Xu := st.Xu.insert m (Xm.map (P.deriv · 0)),
+    Xv := st.Xv.insert m (Xm.map (P.deriv · 1)), rot := st.rot.insert m (Xm.map P.R) }
+  let k := gv "k"
+  let frame : Tri := #[P.sub (P.mul k T) (P.mul tau L), P.mul tau N, P.scale (-1) (P.mul k N)]
+  let rotm := tget st.rot m
+  let Vm : Tri := #[0, 1, 2].map fun j =>
+    P.red (P.add (P.add (D Xm[j]!) frame[j]!) (P.mul (gv "nu") rotm[j]!))
+  { st with V := st.V.insert m Vm }
+
+/-- `cartesian.py`, `euler`. -/
+def euler (dat : Data) (st : St) (m : Nat) : Poly :=
+  let s := st.X.fold (init := ({} : Poly)) fun acc i val =>
+    if i ≤ m ∧ st.V.contains (m - i) then P.add acc (P.scale (i : Rat) (dot val (tget st.V (m - i))))
+    else acc
+  P.red (P.sub s (P.mul q (conv dat.S dat.beta ((m : Int) - 2))))
+
+/-- `cartesian.py`, `angular`. -/
+def angular (dat : Data) (st : St) (m : Nat) : Poly :=
+  let s := st.rot.fold (init := ({} : Poly)) fun acc i val =>
+    if i ≤ m ∧ st.V.contains (m - i) then P.add acc (dot val (tget st.V (m - i))) else acc
+  P.red (P.sub s (conv dat.S dat.I m))
+
+/-- `cartesian.py`, `longitudinal`, on the plateau `ω = n`. -/
+def longitudinal (dat : Data) (st : St) (m : Nat) : Poly :=
+  let s := st.V.fold (init := ({} : Poly)) fun acc i val =>
+    if i ≤ m ∧ st.V.contains (m - i) then P.add acc (dot val (tget st.V (m - i))) else acc
+  let om0 := P.mul (gv "nu") (P.add (angular dat st m) (conv dat.S dat.I m))
+  P.red (P.sub (P.sub s om0) (conv dat.S dat.G m))
+
+/-- `cartesian.py`, `jac`. -/
+def jac (dat : Data) (st : St) (m : Nat) : Poly :=
+  let s := st.Xu.fold (init := ({} : Poly)) fun acc i A =>
+    st.Xv.fold (init := acc) fun acc2 j B =>
+      if i + j ≤ m + 2 ∧ st.V.contains (m + 2 - i - j) then
+        P.add acc2 (volume A B (tget st.V (m + 2 - i - j))) else acc2
+  P.red (P.sub s (dget dat.S m))
+
+/-- `cartesian.py`, `terminal`: `[E_θ - R E/(m+1)]_{m+1} / q`; `none` if not divisible. -/
+def terminal (dat : Data) (st : St) (m : Nat) : Option Poly :=
+  let f := P.red (P.sub (angular dat st (m + 1)) (P.scale (cst 1 (m + 1)) (P.R (euler dat st (m + 1)))))
+  P.divQ f
+
+/-- `cartesian.py`, `raw(4)`: the ten-row system through shape degree four, plus diagnostics (`none` if a
+division fails or the free coefficient is not solved). -/
+def raw (dat : Data) (top : Nat := 4) : Option (List (String × Poly)) := Id.run do
+  let k := gv "k"; let ki := gv "ki"; let ni := gv "ni"; let n := gv "nu"
+  let mut st : St := {}
+  st := { st with V := st.V.insert 0 #[{}, {}, P.const 1] }
+  st := put st 1 (P.mul u ki) (P.mul k (P.sub v (P.mul (gv "x") (P.mul ni u)))) {}
+  let mut rows : List (String × Poly) := []
+  for m in [2:top + 1] do
+    let T := P.scale (cst (-1) m) (euler dat st m)
+    st := put st m {} {} T
+    let N := P.red (P.scale (cst 1 2) (P.mul ki (longitudinal dat st m)))
+    st := put st m N {} T
+    let L := P.integralV (P.red (P.scale (-1) (P.mul k (jac dat st (m - 1)))))
+    st := put st m N L T
+    let some h0 := terminal dat st m | return none
+    let f := P.red (P.scale (cst (m + 1) (m * (m - 1))) (P.mul (P.mul ki ni) (P.coeffUV h0 1)))
+    st := put st m N (P.add L (P.mul (P.pow u m) f)) T
+    let some h := terminal dat st m | return none
+    if (P.coeffUV h 1).size != 0 then return none
+    rows := rows ++ [(s!"Q{m}", P.red (P.scale ((m - 1 : Nat) : Rat) (P.mul n (P.coeffUV h 0))))]
+    for i in [2:m] do
+      rows := rows ++ [(s!"C{m}{i}", P.coeffUV h i)]
+  return some rows
+
+/-! ### Multiplier consequences (`cartesian.py`, `reduced`, width 4) -/
+
+/-- One factor of a term in flint's printed form. -/
+def parseFactor (s : String) : Poly :=
+  match s.splitOn "^" with
+  | [b, e] => P.pow (gv b) e.toNat!
+  | _ =>
+    match s.splitOn "/" with
+    | [a, b] => P.const (mkRat a.toInt! b.toNat!)
+    | _ => if s.all Char.isDigit then P.const (mkRat s.toInt! 1) else gv s
+
+/-- One printed term. -/
+def parseTerm (s : String) : Poly :=
+  (s.splitOn "*").foldl (fun acc f => P.mul acc (parseFactor f)) (P.const 1)
+
+/-- A polynomial printed by flint: terms joined by ` + ` and ` - `. -/
+def parsePoly (s : String) : Poly := Id.run do
+  let s := s.trim
+  let (neg0, s) := if s.startsWith "-" then (true, (s.drop 1).toString) else (false, s)
+  let mut acc : Poly := {}
+  let mut firstChunk := true
+  for chunk in s.splitOn " + " do
+    let mut first := true
+    for part in chunk.splitOn " - " do
+      let t := parseTerm part.trim
+      let negative := if first then (firstChunk && neg0) else true
+      acc := P.add acc (if negative then P.scale (-1) t else t)
+      first := false
+    firstChunk := false
+  return acc
+
+/-- The `j`-th reduced derivative. -/
+def jet (f : Poly) (j : Nat) : Poly := Id.run do
+  let mut g := f
+  for _ in [0:j] do g := D g
+  return g
+
+/-- One differential subtraction: multiplier, row label, jet order. -/
+abbrev Lift := Poly × String × Nat
+
+/-- The lifts of `C` and `M` in `row_lifts.txt` (lines `CQj`, `MCj`, `MQj`). -/
+def parseLifts (lines : List String) : List (Char × Lift) :=
+  lines.filterMap fun line =>
+    match line.splitOn " " with
+    | first :: rest =>
+      let cs := first.toList
+      match cs with
+      | [r, l, j] =>
+        if (r == 'C' || r == 'M') && (l == 'Q' || l == 'C') && j.isDigit then
+          some (r, (parsePoly (" ".intercalate rest), (if l == 'C' then "C32" else "Q2"), j.toNat - '0'.toNat))
+        else none
+      | _ => none
+    | [] => none
+
+/-- The lifts of `N` in `drop43.txt` (lines `Q1…`, `C1…`, `M1…` and `jet j`). -/
+def parseDrops (lines : List String) : List Lift :=
+  lines.filterMap fun line =>
+    match line.splitOn " " with
+    | "jet" :: j :: rest => some (parsePoly (" ".intercalate rest), "Q", j.toNat!)
+    | first :: rest =>
+      match first.toList with
+      | l :: ones =>
+        if (l == 'Q' || l == 'C' || l == 'M') && ones.all (· == '1') && !rest.isEmpty then
+          some (parsePoly (" ".intercalate rest), String.singleton l, ones.length)
+        else none
+      | [] => none
+    | [] => none
+
+/-- The reduced rows `C, M, N` from the raw rows and the two multiplier files. -/
+def reduced (rows : List (String × Poly)) (liftLines dropLines : List String) : List (String × Poly) :=
+  let row (s : String) : Poly := ((rows.find? (·.1 == s)).map (·.2)).getD {}
+  let lifts := parseLifts liftLines
+  let C := P.red (lifts.foldl (fun acc (r, (m, l, j)) => if r == 'C' then P.add acc (P.mul m (jet (row l) j))
+    else acc) (row "C32"))
+  let M := P.red (lifts.foldl (fun acc (r, (m, l, j)) => if r == 'M' then P.add acc (P.mul m (jet (row l) j))
+    else acc) (row "Q3"))
+  let tab (s : String) : Poly := if s == "Q" then row "Q2" else if s == "C" then C else M
+  let N := P.red ((parseDrops dropLines).foldl (fun acc (m, l, j) => P.sub acc (P.mul m (jet (tab l) j)))
+    (row "C43"))
+  [("Q", row "Q2"), ("C", C), ("M", M), ("N", N)]
+
+/-! ### Low 64 bits of the packed codes -/
+
+/-- The code of a monomial when variable `i` is placed in digit `perm i`. -/
+def recode (perm : Nat → Nat) (m : Nat) : Nat :=
+  (List.range names.size).foldl (fun acc i => acc + digit m i * pw (perm i)) 0
+
+/-- Number of terms, number of distinct values of the low 64 bits of the codes, and the largest number of
+codes sharing one low-64-bit value. -/
+def lowBits (p : Poly) (perm : Nat → Nat := id) : Nat × Nat × Nat :=
+  let counts : HashMap UInt64 Nat := p.fold (init := {}) fun acc m _ =>
+    let key := UInt64.ofNat (recode perm m.code % 2 ^ 64)
+    acc.insert key ((acc.getD key 0) + 1)
+  (p.size, counts.size, counts.fold (init := 0) fun acc _ c => max acc c)
+
+end QS.DiskRec

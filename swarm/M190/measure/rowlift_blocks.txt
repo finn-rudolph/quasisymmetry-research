@@ -1,0 +1,15 @@
+B1024  Data0  elapsed 11.00 s user 18.07 s maxrss 1285328 KB
+B1024  Chk0   elapsed 6.71 s user 6.32 s maxrss 994768 KB
+B1024  Chk1   elapsed 9.08 s user 8.19 s maxrss 1094332 KB
+B1024  Chk2   elapsed 12.52 s user 10.71 s maxrss 1130628 KB
+B1024  Fin    elapsed 21.23 s user 15.84 s maxrss 2587624 KB
+B256   Data0  elapsed 9.45 s user 17.80 s maxrss 1284488 KB
+B256   Chk0   elapsed 8.93 s user 8.53 s maxrss 1056276 KB
+B256   Chk1   elapsed 13.40 s user 12.60 s maxrss 1101376 KB
+B256   Chk2   elapsed 24.92 s user 22.81 s maxrss 1113572 KB
+B256   Fin    elapsed 21.46 s user 16.11 s maxrss 2579376 KB
+B64    Data0  elapsed 9.80 s user 18.51 s maxrss 1323008 KB
+B64    Chk0   elapsed 18.15 s user 18.58 s maxrss 1169508 KB
+B64    Chk1   elapsed 38.21 s user 37.67 s maxrss 1334800 KB
+B64    Chk2   elapsed 74.07 s user 69.37 s maxrss 1234108 KB
+B64    Fin    elapsed 22.29 s user 18.22 s maxrss 2797996 KB
