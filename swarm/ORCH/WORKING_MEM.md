@@ -98,8 +98,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M199 merged 09213fe. Force-free example of 43 proved with the field
   scaled by 1/4 to get unit speed. All six replays passed in 414.48 s.
-  Next M209 for memory and M213 for the quartic inputs after M205,
-  M210 for 31, M211 for 06. X179 for 24–26, X180 for 27–28 and X181 for 29–30.
+  Next M211 for 06. X180 for 27–28 and X181 for 29–30.
 
 - M201 merged 7b6b161. Smooth model follows from data of 19, no new
   open lemma. Physical existence still uses 19. Keep InputIdentification
@@ -230,7 +229,10 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 ## Cluster
 
-- No active cluster jobs as of 14 Dec 00:30. On scratch (`~/orcd/scratch/orch/`): `lean_X134f` (the base Lean build cache), `mhd` (the
+- Job 33058341 submitted 14 Dec 07:48. ORCH/cold, build of 3a42ddd,
+  328 files including M205. See JOBS.md. Check the memory peak, wall time
+  and input stages. Use the same pinned external cache for M209 comparisons.
+  On scratch (`~/orcd/scratch/orch/`): `lean_X134f` (the base Lean build cache), `mhd` (the
   checkout), `mhd_m85a`, `mhd_m85c`, `final_tmp`, `out`, `gpool`, `in`. In home: `~/lean/final_dc8f180/`,
   `~/lean/mathlib_base` (home quota 195 GB, 1M files; about 65 GB, 407k used).
 - Scratch's quota is a file count (about 1M). A lane's Lean cluster worktree: lean-only, its build hard-linked from

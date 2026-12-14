@@ -15,3 +15,4 @@ report).
 | 12-14 00:30 | ORCH/comparator | OUT | 32790516 | OUT_OF_MEMORY after 35 h 50 min 19 s on 8 cores, MaxRSS 314573388 KiB. Three memory kills. Comparator exit 1. Statement match and axiom whitelist passed. None of six kernels completed a successful replay. [Slurm summary](cluster_out/ORCH_comparator/final_32790516.txt) and [diagnosis](N_comparator.md). |
 | 12-14 00:30 | ORCH/comparator | NOTE | 32790516 | Retained the identical first-run exports by hard link with SHA256SUMS at `out/ORCH/final/export-32790516/` on scratch. |
 | 12-14 07:48 | ORCH/cold | REQ | - | Measure the current pressure project with no local build cache at 3a42ddd. Use pinned Mathlib and include M205. No comparator. |
+| 12-14 07:48 | ORCH/cold | SUB | 33058341 | Pressure project at 3a42ddd with cached dependencies. mit_preemptable, 4 cores, 48 GiB, 2 h. |
