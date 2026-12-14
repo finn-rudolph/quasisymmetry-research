@@ -39,8 +39,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 M230 reserved for [the trace in 09](../../swarm/M230/BRIEF.md), Opus xhigh after M229.
 
-M233 reserved for [the binormal slice without the mixed cubic in 15](../../swarm/M233/BRIEF.md), Opus xhigh.
-
 M234 reserved for [coefficients over infinity in 10](../../swarm/M234/BRIEF.md), Opus xhigh after M227 review.
 
 Next free IDs: M235 (Claude), X187 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
@@ -113,3 +111,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M231 | the transverse kernel in the rank one disk | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 13:57, 5 h | RUNNING. [Brief](../../swarm/M231/BRIEF.md). Prove 13 from periodic transverse data, including constant and moving branches. |
 | M232 | local rigidity for a mixed cubic | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 14:02, 5 h | RUNNING. [Brief](../../swarm/M232/BRIEF.md). Prove 14 on an arbitrary open interval, including the quartic equality case. |
 | X185 | the zero Hessian rotation and the circular core theorem | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 14:09, 5 h | RUNNING. [Brief](../../swarm/X185/BRIEF.md). Write 39–40 with witnesses, the dense and zero speed alternatives, and composition with 41. |
+| M233 | the binormal slice without the mixed cubic | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 14:13, 5 h | RUNNING. [Brief](../../swarm/M233/BRIEF.md). Prove the periodic and physical implications of 15, including a flat minimum. |
