@@ -1,4 +1,4 @@
-STATUS 10:45 | now: building and measuring the keyed check modules one at a time | since last: keyed route designed; generator + 7 data files; KeyLemmas, KeyDefs, KeySound (c43_of_keys, all links proved) compile; XN check 2.4 GB/39 s | next: build XL..WL, final KeyChecks, register rows, rejection tests, cluster instructions, result.md
+STATUS 11:36 | now: cluster request `matched` on the integrated revision; local matched run of the eleven Key files | since last: check.sh passed on Y (exit 0, 3.27 GB max RSS, 4.0 GB cgroup peak) and Y committed = 33d6edf; integration.patch = git diff cdbaf61 33d6edf; Y-recompute probe: 3.5 s user per declaration, no memory, so variant Y2 dropped (about 16% CPU); the four cert/M213 replay statements elaborate (stub) | next: run_matched.sh locally on the Key files, result.md, final check.sh, sync
 
 ## Plan (for a fresh agent)
 - Target: lower the kernel cost of M213's four heavy checks (`a4_check`, `b4_check`, `pvWN_check`, `pvWL_check`,
@@ -20,7 +20,31 @@ STATUS 10:45 | now: building and measuring the keyed check modules one at a time
 ## Measurements (workstation, cgroup 5120 MB shared by the whole lane, cores 12-13)
 - Module baseline (import QuarticTables): 1.69 GB.
 - Single-file probes: minor c=2 key (2,1) 4.58 GB 38 s; XlL T key (3,1) 3.08 GB 23 s; piece L i=3 3.73 GB 25 s.
-- Modules (`scratch/M220/meas.sh`, GNU time max RSS of lean): XN 2.38 GB, 39 s wall, 25.5 s user.
+- Modules (`scratch/M220/meas.sh`, `lake build <module>` one at a time, GNU time max RSS of the largest child):
+  XN 2.38 GB 39 s wall 25.5 s user; XL 1.64 GB 61/20 s; XT 1.87 GB 62/40 s; PN 2.00 GB 77/50 s;
+  PL 2.30 GB 79/55 s; PT 1.89 GB 94/58 s; A 1.67 GB 53/34 s; M 3.31 GB 135/106 s; B 1.84 GB 64/38 s;
+  WN 2.93 GB 132/65 s.
+  (Module builds stay well below the single-file probes: per-declaration kernel caches are freed.)
+
+## Integration plan (decided 10:50)
+- Commit X: pure addition (keyed route in QS next to M213's; c43_input unchanged) = testing revision.
+- Commit Y: integration: c43_input := c43_identified_keys; M213's Stage{A,B,PvWN,PvWL} + PressureQuarticChecks
+  leave QS (git rm); cert/M213/Stage*.lean replays import Tables with explicit statements; whole M213 route kept as
+  cert/M220/RouteM213.lean (cluster). integration.patch = git diff X Y. check.sh on Y (fits 5 GB from scratch).
+- Cluster request `matched` (swarm/M220/cluster/README.md, bench/run_matched.sh).
+- Y committed 11:33 = 33d6edf (check.sh exit 0). integration.patch (47 kB) = git diff cdbaf61 33d6edf -- lean-pressure.
+- Probe (scratch/M220/TY*.lean, `lake env lean`, one thread): imports only 2.0 s user; Yt forced once (one key of each
+  component) 5.5 s user, 1.08 GB; all of Yt compared with itself 10.3 s, 1.78 GB. So each of the 28 keyed
+  declarations that read Yt spends about 3.5 s user on x3T + tt4 (about 100 s of the 548 s), and no memory.
+  Decision 11:35: Y2 not done (16% CPU for 3 more data files, a second generator and a larger patch); a follow-up.
+  Its draft: scratch/M220/Y2/ (Lean) and scratch/M220/Y2_pressure_quartic_keys_y.py (generator, never run).
+- Workstation wall times are inflated by I/O under the 5 GB cgroup: the import-only file takes 44 s wall, 2 s user,
+  8.5 s sys. Compare user times.
+- Variant Y2 (11:15, only if the probe shows a large per-declaration cost of x3T): kernel caches are per
+  declaration, so each of the 28 keyed declarations that read `Yt` recomputes x3T and tt4. Y2 adds a literal
+  `yLT` (Y modulo u^5 through degree 5, the keys that `XlL`, `R`, the minors and `W(F)` read), compared once per
+  component with `Yt` (`yN/yL/yT_check`), and builds `XlL`, `wYK`, `ZK`, `FK` from it. Soundness:
+  `repUT_of_keyChk`, `repUT_yL`, `repUT_Zlit`, `repUT_Flit`; M213's piece checks keep `Ft a4L b4L`.
 
 ## M205 intermediates used (unchanged, via M213's `rep_x3`)
 - x2L (x2_check), aL/bL/ttL (a_check, b_check, tt_check) -> bf3T, pu3L (pu3_check), pv3L (pv3_check),
