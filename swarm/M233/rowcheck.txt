@@ -14,3 +14,10 @@ wave: R31 / (T' - rhs) = <1055 chars>
 wave: (S'' - Phi) + R32/4 = 0
 wave: (T' - rhs) + R31/8 - m R32/4 = 0
 PASS
+
+# swarm/sw run M233 swarm/M233/rowcheck.py size
+size: R20: 19 monomials over k0**2; highest jets k^(0), x^(1), y^(2), s^(0), fa^(1)
+size: R21: 7 monomials over k0**2; highest jets k^(0), x^(1), y^(1), s^(0)
+size: R30: 158 monomials over 6*k0**4; highest jets k^(0), x^(3), y^(4), s^(0), fa^(3), fb^(1)
+size: R31: 113 monomials over 3*k0**4; highest jets k^(0), x^(3), y^(3), s^(0), fa^(2)
+size: R32: 90 monomials over 6*k0**2; highest jets k^(0), x^(3), y^(4), s^(0), fa^(3)

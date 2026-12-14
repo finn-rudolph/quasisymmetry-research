@@ -10,15 +10,20 @@ b = 0 and symbols d3, e, j. Checks 12's recentered identity (FreeIdentitiesOn.re
     R21 = 4 DE + K (d3 - 2 s e + s^2 j) + j / K,   E = x^2 + y^2 + K/4,
 after imposing R20 = 0 through Df2 = -initial(2,0)/(2K) (HasRows.binormal; X = 0 in L).
 
-Mode 'wave' (the open lemma RankSlice.moment_laws): L with e = d3 = j = 0, the tilt law
+Mode 'wave' (the open lemma RankSlice.row_identities): L with e = d3 = j = 0, the tilt law
 Dm = 1 + 2y/K (m = -s), constant energy through the substitution of X157/constant
     Dx = (2y - V) y - K/4,   Dy = (V - 2y) x      (free V, V', V'', ... ; valid where r > 0),
 and Df2, Df3 from R20 = R30 = 0. Prints R32, R31 against
     Phi = K (p1 + 2 p2 m + p3 (m^2 + K^-2)),  T' target = K (p0 + 2 p1 m + p2 (m^2 + K^-2)) - S'
 with (p0,p1,p2,p3) = (3 H31/4, H22/2, 3 H13/4, 3 H04), g = 2E^2 - 2 I^2 E, lam = 2I, C = 2I - P.
 
-Run from the repository root:  swarm/sw run M233 swarm/M233/rowcheck.py
+Mode 'size' (sizing for a Lean evaluation): as 'free' but with Df2, Df3 left free (jets fa1, fb1, ...).
+Prints, for each of R20, R21, R30, R31, R32, the number of monomials of the numerator, the
+denominator and the highest jet of each function that occurs.
+
+Run from the repository root:  swarm/sw run M233 swarm/M233/rowcheck.py [free|wave|size|both]
 """
+import re
 import sys
 import sympy as sp
 
@@ -107,6 +112,8 @@ def upow(n):
 
 class Model:
     def __init__(self, mode):
+        self.free_f = mode == 'size'
+        mode = 'free' if mode == 'size' else mode
         self.mode = mode
         self.rules = {}
         k = jets('k')
@@ -116,6 +123,10 @@ class Model:
         self.x, self.y = x[0], y[0]
         f2, f3 = jets('fa'), jets('fb')
         self.f = {2: f2[0], 3: f3[0]}
+        if self.free_f:
+            for J in (f2, f3):
+                for i in range(NJET):
+                    self.rules[J[i]] = J[i + 1]
         # k' = k x: only k0 is used; higher k jets never appear
         self.rules[k[0]] = k[0] * x[0]
         if mode == 'free':
@@ -266,7 +277,8 @@ class Model:
             init0 = coeff(self.residual(before, m), m - 1, 0)
             fm = self.f[m]
             # HasRows.binormal / R_m0 = 0 with X = 0: Df_m = -initial m 0 / (m K)
-            self.rules[fm] = sp.expand(-init0 / (m * self.K))
+            if not self.free_f:
+                self.rules[fm] = sp.expand(-init0 / (m * self.K))
             shape[m] = (before[0], add(before[1], scal(fm, upow(m))), before[2])
             res = self.residual(shape[m], m)
             for i in range(m):
@@ -347,6 +359,23 @@ def main():
         show("wave: (S'' - Phi) + R32/4 =", c1)
         show("wave: (T' - rhs) + R31/8 - m R32/4 =", c2)
         ok = ok and c1 == 0 and c2 == 0
+    if mode == 'size':
+        M = Model('size')
+        R = M.run()
+        assert top_jets_absent(R.values()), 'truncation of jets reached'
+        fams = ('k', 'x', 'y', 's', 'fa', 'fb')
+        for key in sorted(R):
+            n, d = sp.fraction(sp.together(R[key]))
+            n = sp.expand(n)
+            top = {}
+            for sym in n.free_symbols | sp.sympify(d).free_symbols:
+                mt = re.fullmatch(r'(k|x|y|s|fa|fb)(\d+)', sym.name)
+                if mt:
+                    top[mt.group(1)] = max(top.get(mt.group(1), -1), int(mt.group(2)))
+            jets_s = ', '.join(f'{f}^({top[f]})' for f in fams if f in top)
+            print(f'size: R{key[0]}{key[1]}: {len(sp.Add.make_args(n))} monomials over {d}; '
+                  f'highest jets {jets_s}', flush=True)
+        return
     print('PASS' if ok else 'FAIL')
     sys.exit(0 if ok else 1)
 
