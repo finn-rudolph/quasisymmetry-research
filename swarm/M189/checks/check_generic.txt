@@ -1,0 +1,13 @@
+ok   m=1: degree 0 of (F3) with generic higher terms equals (F4)
+ok   m=1: all degrees below 0 of (F3) vanish identically
+ok   m=2: degree 1 of (F3) with generic higher terms equals (F4)
+ok   m=2: all degrees below 1 of (F3) vanish identically
+ok   m=3: degree 2 of (F3) with generic higher terms equals (F4)
+ok   m=3: all degrees below 2 of (F3) vanish identically
+ok   m=4: degree 3 of (F3) with generic higher terms equals (F4)
+ok   m=4: all degrees below 3 of (F3) vanish identically
+ok   m=5: degree 4 of (F3) with generic higher terms equals (F4)
+ok   m=5: all degrees below 4 of (F3) vanish identically
+ok   m=6: degree 5 of (F3) with generic higher terms equals (F4)
+ok   m=6: all degrees below 5 of (F3) vanish identically
+PASS

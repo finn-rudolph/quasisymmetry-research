@@ -1,8 +1,8 @@
-STATUS 23:55 | now: looking for analytic simplifications of circularity (ranks 0/1, defect branch) | since last: first_test.md (verdict), proof.md (Theorems A, B, Lemma F, §5), checks/check_formal.py PASS | next: test ideas on circularity, then result.md
+STATUS 00:12 | now: last review pass of proof.md §5, then final result.md | since last: Lemma F made unconditional; Corollaries D (no density hypothesis) and E; §5.2: one non-closed line => defect zero => X162 links 7-11 (82 pages) not needed; second exact check check_generic.py PASS | next: final sync by 03:00
 
 # M189 notes
 
-Deadline 03:27 EST (launch 23:27, 4 h). Inbox empty at 23:55.
+Deadline 03:27 EST (launch 23:27, 4 h). Inbox empty at 23:55 and 00:12.
 
 ## Done
 
@@ -16,10 +16,19 @@ Deadline 03:27 EST (launch 23:27, 4 h). Inbox empty at 23:55.
     (iii) a=0 everywhere <=> (iv) dF^dG=0. Then b018fce0 on the whole filling.
   - Lemma F: K-R flat on a circular axis (X154 item 1 re-proved; ending by three explicit coefficients (F5)).
   - Outside inputs: only 5a3f3149 and b018fce0.
-  - §5: what analyticity gives toward circularity (5.1-5.6). Nothing shortens the level-six algebra.
+  - §5: what analyticity gives toward circularity (5.1-5.7). Nothing shortens the level-six algebra with zero
+    remainder (group 3). But §5.2: h != 0 forces all lines closed; so with one non-closed line h = 0, H = 0 and
+    X162 links 7-11 (group 4, 82 pages) drop. In ranks 0 and 1, h = 0 always.
+  - Corollary D: analytic field with [R,B]=0 and dF^dG not identically 0: every compact QS torus is a torus of
+    revolution (no filling, no density hypothesis). Corollary E: filling near the axis in a larger analytic
+    domain => every QS torus anywhere is a torus of revolution.
+  - Lemma F needs no density hypothesis: Bh = 0 on all of U (on resonant bands h = 0 directly).
 - **checks/check_formal.py** -> check_formal.txt: 23 exact identities, PASS, exit 0, a few seconds, 1 GB.
   Command: `SW_MEM_GB=1 SW_THREADS=1 swarm/sw run M189 swarm/M189/checks/check_formal.py`.
   (First run had a sign slip in my statement of the cross-derivative identity; fixed, the mathematics was right.)
+- **checks/check_generic.py** -> check_generic.txt: 12 identities, PASS, exit 0, 5 s. (F4) for m <= 6 with generic
+  higher-order terms. Two earlier slower forms were stopped by time limits (sympy series; then truncation degree
+  m+3 passed m <= 4 in 100 s). The committed form truncates at degree m+1.
 
 ## Key ideas (for a fresh agent)
 

@@ -1,7 +1,8 @@
 # Real-analytic fields: from a circular axis to one rotation
 
-Evidence level of everything here: **CLAIM** (complete written proof, internally checked, exact check of the
-identities of §3 in [checks/check_formal.py](checks/check_formal.py); not refereed).
+Evidence level of everything here: **CLAIM** (complete written proof, internally checked, exact checks of the
+identities of §3 in [checks/check_formal.py](checks/check_formal.py) and
+[checks/check_generic.py](checks/check_generic.py); not refereed).
 
 ## 0. Statements
 
@@ -37,13 +38,26 @@ $\Gamma$ is a circle about it and all conclusions of Theorem A hold.
 **Corollary C (the analytic form of Question 1).** In the setting above, with no assumption on $\Gamma$: the axis is
 a circle and one rotation group preserves $B$ and every supplied torus. Proof: Theorem B, or else circularity from
 [X162 links 2–11](../X162/REVIEW.md#L17) (with [X164](../X164/REVIEW.md) for constant pressure) followed by
-Theorem A. Links 12–13 of X162 are not used.
+Theorem A. Links 12–13 of X162 are not used. If some field line of $U$ is not closed, links 7–11 are not used
+either (§5.2).
 
-**Corollary D (one torus).** Let $B$ be a real-analytic equilibrium on a connected open set with $[R,B]=0$ for a
-rotation field $R$. Let $S$ be a compact invariant torus on which $p$ is constant and the strength is a nonconstant
-function of a primitive Boozer phase, with generator $K$. If $\{dF\wedge dG\ne0\}\cap S$ is dense in $S$, then
-$S$ is a torus of revolution about the axis of $R$, the $K$-orbits are circles about it, and $K=\pm R$ on $S$ if
-$B\cdot K\ne0$ there.
+**Corollary E (filling near the axis, tori anywhere).** Let $B$ be a real-analytic nowhere vanishing equilibrium on
+a connected open set $U'$ that contains a filling $U$ as in the setting above. Then $[R,B]=0$ on $U'$ for the
+rotation $R$ of Corollary C, and every compact embedded exactly quasisymmetric torus in $U'$ with constant pressure
+on it, of any helicity and with no foliation assumed, is a torus of revolution about the same line. Proof:
+Corollary C on $U$, the identity theorem for $[R,B]$, then Corollary D; in the azimuthal branch $B=c\,\nabla\phi$
+on $U'$ and every compact invariant torus is a union of circles about the line.
+
+**Corollary D (one torus in a symmetric field).** Let $B$ be a real-analytic equilibrium on a connected open set
+$U'$, nowhere zero, with $[R,B]=0$ for a rotation field $R$ and with $dF\wedge dG\not\equiv0$. Let $S\subset U'$
+be a compact embedded invariant torus on which $p$ is constant and the strength is a nonconstant function of a
+primitive Boozer phase, with generator $K$. No foliation is assumed. Then $S$ is a torus of revolution about the
+axis of $R$. If the field lines on $S$ are dense, or if $\{dF\wedge dG\ne0\}\cap S$ is dense in $S$ and
+$B\cdot K\ne0$, then $K=\pm R$ on $S$.
+
+So a real-analytic axisymmetric field with two independent invariants $F,G$ carries no exactly quasisymmetric torus
+other than tori of revolution. This removes the "non-symmetric choice of tori" from
+[Question 2](../../OPEN_QUESTIONS.md#L33) for such fields, one torus at a time.
 
 ## 1. Inputs and four short identities
 
@@ -67,8 +81,13 @@ a circle it is evident.
 
 Write $\eta=(B\times K)^\flat=\iota_K\iota_B\Omega$, a smooth one-form on $U$ with $\eta=a\,ds$ off $\Gamma$.
 
-**(D1) The axis.** The flow of $K$ preserves each $S_s$, hence $\Gamma$. As $K\ne0$, $\Gamma$ is one $K$-orbit and
-$K\parallel B$ on $\Gamma$. So $\eta=0$ on $\Gamma$, and $F$ and $A$ are constant on $\Gamma$ because $KF=KA=0$.
+**(D1) The axis.** Expanding $(B\times K)\times B$ gives
+$$
+ FK=AB+\eta^\sharp\times B\quad\text{on }U, \tag{1.0}
+$$
+so $A$ and $a$ never vanish together. The flow of $K$ preserves each $S_s$, hence $\Gamma$. As $K\ne0$, $\Gamma$ is
+one $K$-orbit and $K\parallel B$ on $\Gamma$. So $\eta=0$ and $A\ne0$ on $\Gamma$, and $F$ and $A$ are constant on
+$\Gamma$ because $KF=KA=0$.
 Also $dp=0$ on $\Gamma$: a straight segment through a point of $\Gamma$ meets every small torus on both sides of the
 point, so $p$ takes equal values on both sides arbitrarily close to it, and its derivative along the segment
 vanishes. Hence $\nabla_BB=\nabla(p+F/2)$ gives
@@ -99,15 +118,19 @@ $$
 
 **(D4) Transport.** On the open set $\{a\ne0\}$ write $dp=f\,\eta$, $dA=D_0\,\eta$ with $f,D_0$ constant on tori.
 Then $B\times\nabla p=f(AB-FK)$ and (1.3) give $J=-fK-(D_0+h)B$, and $\operatorname{div}J=0$ gives
+$Bh=0$ there. On the interior of $\{a=0\}$, a union of tori, $\eta=0$ and (1.3) reads $A'+(A/F)p'=0$ in the
+label; $F$ takes two values on each torus and $A\ne0$, so $p'=A'=0$. Then $J=\lambda B$, $B\lambda=0$ by
+divergence, $K\lambda=0$ because $K\parallel B$, and $h=0$ there. The two open sets are dense together, so
 $$
- Bh=0 \quad\text{on }\{a\ne0\}. \tag{1.5}
+ Bh=0 \quad\text{on }U. \tag{1.5}
 $$
-Where $\{a\ne0\}$ is dense, $Bh=0$ on $U$; then $h$ is constant on the field line $\Gamma$, which is also a
-$K$-orbit, so $h=\langle h\rangle=0$ on $\Gamma$.
+Hence $h$ is constant on the field line $\Gamma$, which is also a $K$-orbit, so $h=\langle h\rangle=0$ on
+$\Gamma$.
 
 ## 2. The resonant branch: proof of Theorem B
 
-(i)⇒(ii). On such an interval $K\parallel B$, so $G=BF=0$ on an open set. $G$ is analytic and $U$ is connected.
+(i)⇒(ii). On such an interval $B=(F/A)K$ by (1.0), so $G=BF=(F/A)\,KF=0$ on an open set. $G$ is analytic and $U$
+is connected.
 
 (ii)⇒(iii). If $a\ne0$ on some $S_s$, then $B$ and $K$ span its tangent planes and $BF=KF=0$, so $F$ is constant on
 $S_s$, against the hypothesis.
@@ -136,8 +159,8 @@ $dp=0$ and $h=0$. $\square$
 
 ## 3. Lemma F: formal rotation at a circular axis
 
-**Lemma F.** In the setting of §0 with $B$ only smooth, let $\Gamma$ be a circle, let $\{a\ne0\}$ be dense, and
-orient $R$ as below. Then $K-R$ and $h$ are flat on $\Gamma$.
+**Lemma F.** In the setting of §0 with $B$ only smooth, let $\Gamma$ be a circle and orient $R$ as below. Then
+$K-R$ and $h$ are flat on $\Gamma$.
 
 This is [X154 item 1](../X154/circle.md), proved again here from (1.4), (1.5) and Input 1 alone, with a shorter
 ending. It uses no analyticity.
@@ -226,7 +249,11 @@ $H(m+1)$. $\square$
 **Exact check.** [checks/check_formal.py](checks/check_formal.py) rebuilds (F1), (F2) and the divergence from the
 Lie derivative of $\operatorname{diag}(1,\rho^2,1)$ with unspecified functions, verifies (F3) as an identity,
 extracts (F4) for $m=1,\dots,8$ and verifies (F5) with its three coefficients for $m=2,\dots,8$.
-[Output](checks/check_formal.txt): 23 identities, PASS. For general $m$ the two computations behind (F4) and (F5)
+[Output](checks/check_formal.txt): 23 identities, PASS.
+[checks/check_generic.py](checks/check_generic.py) repeats the extraction of (F4) for $m=1,\dots,6$ with one
+further generic homogeneous term in every series (background, $W$, $h$, $\eta$, and the first-order part of
+$B\times W$ for $m=1$) and confirms that none of them reaches degree $m-1$ of (F3) and that all lower degrees
+vanish. [Output](checks/check_generic.txt): 12 identities, PASS. For general $m$ the two computations behind (F4) and (F5)
 are the one-line expansions
 $\partial_x(s_1x^{m-1})+\partial_y(q_1x^{m-1})=(m+1)a\,x^{m-1}+(m-1)\beta\,x^{m-2}y$ and
 $\mathcal Lx^{m-1}=(m-1)x^{m-2}s_1$, $\mathcal L(x^{m-2}y)=(m-2)x^{m-3}y\,s_1-x^{m-2}q_1$.
@@ -234,7 +261,8 @@ $\mathcal Lx^{m-1}=(m-1)x^{m-2}s_1$, $\mathcal L(x^{m-2}y)=(m-2)x^{m-3}y\,s_1-x^
 ## 4. Proof of Theorem A
 
 If $G\equiv0$, Theorem B gives everything, with $\ell'=\ell$ because $\Gamma$ is a circle about both lines. Assume
-$G\not\equiv0$. By Theorem B, $a$ vanishes on no open interval, so $\{a\ne0\}$ is dense, and $dF\wedge dG\not\equiv0$.
+$G\not\equiv0$. By Theorem B, $a$ vanishes on no open interval, so the tori with $a\ne0$ are dense in $U$, and
+$dF\wedge dG\not\equiv0$.
 
 **Step 1, the field.** By Lemma F, $W=K-R$ is flat on $\Gamma$. Hence $V:=[R,B]=-[W,B]$ is flat on $\Gamma$. $V$ is
 real analytic on the connected set $U$, because $R$ and $B$ are. So $V\equiv0$. Then $\mathcal L_RJ=0$, so
@@ -261,17 +289,35 @@ $h\eta=0$ and $h=0$ on the dense set $\{a\ne0\}$, hence on $U$. At constant pres
 $B\lambda=0$ by divergence and $K\lambda=-Kh=0$; where $a\ne0$, $B$ and $K$ span the torus, so $\lambda$ is constant
 on it, and by density and continuity on every torus. $\square$
 
-**Proof of Corollary D.** $RF=RG=0$ as in Step 2. On $S$ the generator $K$ is tangent, $KF=0$ and $[K,B]=0$ as
-fields on $S$, so $KG=0$ on $S$. On $D\cap S$, $K\in\ker dF\cap\ker dG=\operatorname{span}R$. So $R$ is tangent to
-$S$ on a dense subset, hence on $S$, and $S$ is invariant under the rotations. $K$ has no zero on $S$, so
-$R=\chi K$ on $S$ with $\chi$ continuous. $R$ has no zero on $S$ either: at a point of $S$ on the axis the tangent
-plane would be perpendicular to the axis and $B$ would be a rotation-invariant vector in it, so $B=0$. Hence every
-$K$-orbit is a circle about the axis. $A=B\cdot K$ is constant on $S$ (the covariant Boozer form has constant
-coefficients), and $B\cdot R$ is constant on $R$-orbits. If $A\ne0$, $\chi=B\cdot R/A$ is constant on each orbit
-and the two least periods $2\pi$ give $|\chi|=1$. $\square$
+**Proof of Corollary D.** $RF=RG=0$ as in Step 2. On $S$ the generator $K$ is tangent and has no zero, $KF=0$ and
+$[K,B]=0$ as fields on $S$, so $KG=K(B(F|_S))=0$ on $S$. Let $Z=\{dF\wedge dG=0\}$, a proper analytic subset of
+$U'$.
 
-If $B\cdot K=0$ on $S$ the same holds when the normal density used for the contravariant Boozer form is rotation
-invariant; I did not pursue the general case.
+*On $S\setminus Z$.* $K\in\ker dF\cap\ker dG=\operatorname{span}R$, so $R$ is tangent to $S$ there.
+
+*On the interior $S_0$ of $S\cap Z$ in $S$.* The points of $S_0$ on the axis of $R$ are nowhere dense in $S_0$,
+and $R=0$ is trivially tangent there. Near a point of $S_0$ off the axis, $F$ and $G$ are functions of
+$(\rho,z)$ and $Z=\pi^{-1}(C)$, where $\pi$ is the projection to the $(\rho,z)$ half-plane and $C$ is the zero
+set of an analytic function of two variables that is not identically zero. $C$ consists of analytic arcs and
+isolated points, with isolated singular points. The preimage of a point is an arc of an $R$-orbit, which contains no
+open piece of the surface $S_0$. So a dense set of points of $S_0$ lies over regular arcs of $C$. Near such a point
+$\pi^{-1}(C)$ is a smooth surface containing the surface $S_0$, so the two coincide locally and $R$ is tangent to
+$S$ there.
+
+The two sets are dense in $S$ together, so $R$ is tangent to $S$ everywhere. $S$ is compact, so it is invariant
+under the rotations. $R$ has no zero on $S$: at a point of $S$ on the axis the tangent plane would be perpendicular
+to the axis and $B$ would be a rotation-invariant vector in it, so $B=0$.
+
+*The generator.* If the lines on $S$ are dense: $R|_S$ commutes with $B/F$, which has constant components in the
+Boozer angles, so the components of $R|_S$ are constant along dense lines, hence constant. $RF=0$ and the
+nonconstant dependence of $F$ on $M\vartheta_B-N\varphi_B$ alone give $R=\chi K$ with $\chi$ constant, and the
+least periods give $\chi=\pm1$. If instead $S\setminus Z$ is dense in $S$, then $R=\chi K$ on $S$ with $\chi$
+continuous. $A=B\cdot K$ is constant on $S$ (the covariant Boozer form has constant coefficients) and $B\cdot R$ is
+constant on $R$-orbits, which are the $K$-orbits. If $A\ne0$, $\chi=B\cdot R/A$ is constant on each orbit and the
+two least periods $2\pi$ give $|\chi|=1$. $\square$
+
+The hypothesis $dF\wedge dG\not\equiv0$ cannot be dropped for closed lines by this argument; the azimuthal field
+has $G\equiv0$ and there the conclusion holds for a different reason (every invariant torus is a union of circles).
 
 ## 5. What analyticity gives toward circularity
 
@@ -284,20 +330,47 @@ algebra.
 field is azimuthal, and the smooth proof's propagation across resonant bands
 ([22ddbfcd](../../knowledge/graph/22ddbfcd.md), X155) has no analytic counterpart to prove.
 
-**5.2 The defect is all or nothing.** If $h\not\equiv0$, then every field line in $U$ is closed and the transform
-is one rational constant. Proof: on a torus with $a\ne0$ and dense lines, $h$ is constant by (1.5) and has zero
-mean, so $h=0$ there. If $h\ne0$ at a point, a whole interval of tori is rational, the transform is constant on it,
-and the analytic return map continues the closing of lines to every torus
-([M180 Lemma 3.2](../M180/proof.md#L163), which uses only analyticity of the flow). So the three transport cases of
-[X162 step 3](../X162/proof.md) (first degree one, two, three) can only occur when *all* lines of $U$ close with one
-transform. With one torus of dense lines, $h\equiv0$ and $J=-fK-D_0B$ where $a\ne0$.
+**5.2 The defect is all or nothing, and the transport cases need every line closed.** If $h\not\equiv0$, then
+every field line in $U$ is closed and the transform is one rational constant.
+
+*Proof.* On a torus with $a\ne0$ and dense lines, $h$ is constant by (1.5) and has zero mean on $K$-orbits, so
+$h=0$ there. If $h\ne0$ at a point, then on a whole interval of tori the lines are closed, the transform is
+constant on it, and the analytic return map continues the closing of lines to every torus
+([M180 Lemma 3.2](../M180/proof.md#L163), whose proof uses only analyticity of the flow). $\square$
+
+Consequences.
+
+(a) **If one field line of $U$ is not closed, then $h\equiv0$**, so the smooth potential $r_h$ and the remainder
+$H=w\,r_h$ of the overview's §4 vanish identically. In the table of [X162 step 3](../X162/proof.md) only the last
+row ("four, later or none") can occur. Circularity then needs [X162 links 2–6](../X162/REVIEW.md#L17) only. Links
+7–11 (cubic-first X152, quadratic-first X159, linear-first X160, X161, X165 and the optional X158) are not needed.
+In the overview's page table this is group 4, about 82 of the 246 pages.
+
+(b) Group 4 is needed for an analytic field only if every field line of $U$ closes and
+$\iota-N=w$ is one constant in $\mathbb Z\cup\tfrac12\mathbb Z\cup\tfrac13\mathbb Z$, $w\ne0$ (the
+denominators allowed in degrees one to three). In the smooth theorem the same cases arise from a rational plateau
+near the axis only.
+
+(c) **In ranks zero and one, $h\equiv0$.** On the quotient of a tube by the free action of $K$, a smooth disk with
+centre $o$, the field $Y=B/F$ projects to the Hamiltonian field $Y_Q$ of $\Psi$ for the area form induced by
+$\iota_K(F\Omega)$, and the tori project to closed curves around $o$. On a torus with $a\ne0$, with
+$\alpha|_S=I\,d\vartheta_B+G_c\,d\varphi_B$ and $M=1$, one has $Y=(\iota\partial_{\vartheta_B}+\partial_{\varphi_B})/(A+wI)$,
+$w=\iota-N$, so the projected curve is a closed orbit of $Y_Q$ of period $T_Q=2\pi|A+wI|/|w|$, with $A\to A_0\ne0$
+and $I\to0$ at the axis. At rank at most one the linearization $L$ of $Y_Q$ at $o$ is nilpotent, and then
+$T_Q\to\infty$: if orbits shrinking to $o$ had bounded periods, rescale them to unit size; the rescaled fields
+converge to $\zeta\mapsto L\zeta$, whose only periodic solutions are rest points, so a subsequence of the rescaled
+closed curves would converge uniformly to one point at distance one from the origin while encircling the origin.
+Hence $w\to0$ at the axis. A constant transform would then equal $N$, the resonant branch, where $h=0$ as well. So the flatness estimates for $h$ and $r_h$ at singular ranks in
+[a2d18233](../../knowledge/graph/a2d18233.md) are replaced by $h=r_h=0$, and the slice estimate of
+[X157 constant.md §2](../X157/constant.md#L176) loses its error terms $\rho\,dH$. I did not rewrite X156 or X157
+with this simplification; the saving there is bookkeeping, not structure.
 
 **5.3 Near a nondegenerate axis the action is analytic.** Let $\mathbf b$ be the binormal of $\Gamma$ and $\Psi$ a
 local primitive of the closed form $\eta$. If $\operatorname{Hess}\Psi(\mathbf b,\mathbf b)\ne0$ at one point of
 $\Gamma$ (in particular whenever the transverse Hessian is definite), then $dF\wedge dG\ne0$ on $\Gamma$, and $K$,
 $A$, $\eta$, $\Psi$ and $h$ are real analytic near $\Gamma$.
 
-*Proof.* From $FK=AB+\nabla\Psi\times B$ and $KF=0$: $A\,G=-\eta(B\times\nabla F)$ on $U$. Differentiate on
+*Proof.* From (1.0) and $KF=0$: $A\,G=-\eta(B\times\nabla F)$ on $U$. Differentiate on
 $\Gamma$, where $\eta=0$, $G=0$ and $B\times\nabla F=2F^{3/2}k\,\mathbf b$ by (1.1):
 $A\,dG=-2F^{3/2}k\operatorname{Hess}\Psi(\mathbf b,\cdot)$, while $dF=2Fk\,\mathbf n^\flat$. So $dF\wedge dG\ne0$
 there iff $\operatorname{Hess}\Psi(\mathbf b,\mathbf b)\ne0$; by $K$-invariance this holds on all of $\Gamma$ or
@@ -335,9 +408,15 @@ the return displacement cannot be flat along any curve through the axis. I expec
 residual minimum" of rank one ([X157 constant.md §§2–3](../X157/constant.md#L176)), where the displacement along
 the kernel curve would be flat; I did not check that dictionary line by line, so this application is **heuristic**.
 
-**5.6 What is untouched.** Ranks zero and one at finite order (X156, X157), and all of the definite case: the ten
-level-six rows, the quartic case and transport in degrees one to three (overview groups 3 and 4). For these the
-analytic theorem is exactly as long as the smooth one.
+**5.6 What is untouched.** Ranks zero and one at finite order (X156, X157). In the definite case: the ten
+level-six rows and the quartic case (overview group 3) always, and transport in degrees one to three (group 4) when
+every line closes. I found no argument, analytic or otherwise, that removes the level-six algebra, and no soft
+argument against a nonzero defect on a field with all lines closed: at the level of the forms $(B,B^\flat,\Omega)$
+such a defect is consistent ([M180 REVIEW, "Rational band"](../M180/REVIEW.md#L57)), so flatness of the metric
+must enter.
+
+**5.7 Length.** Rough count in the overview's 11-point pages. Smooth theorem: 246. Analytic, some line not closed:
+groups 1–3 and §§1–4 here, about $12+47+59+5=123$. Analytic, all lines closed: about $205$.
 
 ## 6. Source map
 
@@ -348,4 +427,5 @@ analytic theorem is exactly as long as the smooth one.
 | Lemma F | (1.4), (1.5), Input 1, periodicity of $K$ | same content as [X154 item 1](../X154/circle.md); new ending (F5) |
 | Theorem A, Step 1 | Lemma F, identity theorem | X154 items 2–7 (continuation.md, rank_one.md, flat*.md, zero_hessian.md), about 40 pages |
 | Theorem A, Steps 2–4 | Theorem B (iv), analyticity of $F,G$ | X155 §§5–6, Q5 §§5c–d, [22ddbfcd](../../knowledge/graph/22ddbfcd.md), [6102a54e](../../knowledge/graph/6102a54e.md) |
-| Circularity | [X162 links 2–11](../X162/REVIEW.md#L17), unchanged | nothing |
+| Circularity, some line not closed | [X162 links 2–6](../X162/REVIEW.md#L17) and §5.2(a) | links 7–11 (overview group 4) are not needed |
+| Circularity, all lines closed | [X162 links 2–11](../X162/REVIEW.md#L17), unchanged | nothing |

@@ -17,6 +17,12 @@ is written in full in [proof.md](proof.md) and needs only [5a3f3149](../../knowl
 (b) is right but nearly empty. Statement (a) holds for proofs made of local jet identities on an axis arc. It is
 undecided once closure of the axis is used, and it is not a statement about all methods.
 
+**One claim of §2 is wrong in its conclusion: "Groups 3 and 4 (141 pages): no effect".** The notes observe that a
+nonzero defect forces every field line of $U$ to close, and then dismiss it. Read the other way it says: if one
+field line of an analytic filling is not closed, the defect vanishes identically, the remainder $H$ is zero, and
+the whole transport analysis (X162 links 7–11, overview group 4, about 82 pages) is not needed. See
+[proof.md §5.2](proof.md). The level-six algebra of group 3 is indeed unaffected.
+
 **No circular use of Question 1.** Details in the last section.
 
 ## §3(c), step by step
@@ -26,7 +32,7 @@ undecided once closure of the axis is used, and it is not a statement about all 
 | 1, resonant case | **Correct, one wording error, and simpler than written.** "$B$ is bounded on $U$" is false in general ($U$ is open); what is used is continuity of $B$ at a point of $\ell'\cap U$. Better: if $a=0$ on an open interval then $G=B\cdot\nabla F$ vanishes on an open set, hence on $U$, and then $a=0$ on *every* torus (otherwise $B$ and $K$ span a torus on which $F$ would be constant). So [b018fce0](../../knowledge/graph/b018fce0.md) applies to the whole filling at once. No continuation, no boundedness argument and **no circle hypothesis** are needed in this branch: the circle is a conclusion. |
 | 2, field symmetry | **Correct.** $K-R$ flat on $\Gamma$ gives $[R,B]=-[K-R,B]$ flat on $\Gamma$, and $[R,B]$ is analytic on the connected $U$. The pressure line is right (use $\Gamma$ as the closed $R$-orbit). The input "X154 item 1" is sound: I rebuilt its equations (81)–(83) from the Lie derivative of the metric and checked them exactly ([checks/check_formal.py](checks/check_formal.py), 23 identities, PASS). Its density assumption on $d\Psi\ne0$ is not needed: $\mathcal L_K B^\flat=-h\,d\Psi$ and $Bh=0$ hold on all of $U$. |
 | 3, every given torus | **Correct with two gaps to fill.** (i) The appeal to M180 item 6 is legitimate but heavy and avoidable. Direct replacement: if $dF\wedge dG\equiv0$, then near $\Gamma$ (where $dF\ne0$) $F$ along any field line solves a scalar autonomous equation, so it is constant or strictly monotone; field lines on a torus are recurrent, so it is constant; thus $G\equiv0$, which is the resonant branch. (ii) "$K$ is nowhere zero, so $\ell\cap U=\emptyset$" needs one line: $R=fK$ and $\operatorname{div}R=\operatorname{div}K=0$ give $Kf=0$, so a zero of $R$ would put a whole closed $K$-orbit inside the line $\ell$. The period argument for $f=\pm1$ and the linking argument for $(M,N)=\pm(1,0)$ are right. |
-| "What this separates" | **Correct as stated for the one-torus form**, with the hypothesis that $\{dF\wedge dG\ne0\}$ is dense *in that torus*. The remark that a symmetric closed-line field can carry non-symmetric invariant tori is plausible and matches the caveat in [M180 REVIEW](../M180/REVIEW.md#L106); no example is given and nothing depends on it. |
+| "What this separates" | **Correct, and the density hypothesis can be dropped.** As stated, the one-torus form needs $\{dF\wedge dG\ne0\}$ dense *in that torus*. In fact $dF\wedge dG\not\equiv0$ on the domain suffices: a piece of the torus inside the zero set lies over a curve in the $(\rho,z)$ half-plane and is therefore a piece of a surface of revolution ([proof.md, Corollary D](proof.md)). The remark that a symmetric closed-line field can carry non-symmetric invariant tori is plausible and matches the caveat in [M180 REVIEW](../M180/REVIEW.md#L106); no example is given and nothing depends on it. |
 
 **Length.** "About one page" undercounts. The step still needs the formal-rotation lemma (X154 circle.md, two
 pages) and the resonant lemma (S6 §res, a page and a half). The honest count is four to five pages replacing 46,
@@ -61,9 +67,11 @@ on this run. The word "closable" should read "not excluded from closing": closur
    claim.
 
 **§2 of the notes.** "With analytic $B$, a nonzero defect forces one rational transform on the whole filling" is
-right ([M180 Lemma 3.2](../M180/proof.md#L163) gives the continuation). "Group 2: it removes only the flat-residual
-subcase" is right in substance; the mechanism is that a return map with an isolated fixed point cannot be flat-close
-to the identity along a curve (proof.md §5).
+right ([M180 Lemma 3.2](../M180/proof.md#L163) gives the continuation). The inference "that gives no contradiction,
+so no effect" loses the useful half: the transport cases are confined to fields all of whose lines close with
+$\iota-N\in\mathbb Z\cup\frac12\mathbb Z\cup\frac13\mathbb Z$. "Group 2: it removes only the flat-residual
+subcase" is right in substance, with one addition: in ranks zero and one the defect is identically zero for analytic
+fields (proof.md §5.2(c)), which removes the flat error terms those proofs carry.
 
 ## Dependencies and circularity
 
@@ -78,5 +86,7 @@ to the identity along a curve (proof.md §5).
 ## Recommendation of the notes
 
 Agreed in part. The last step is worth adopting as the analytic form of the overview's §5. The claim that nothing
-else is gained is slightly too strong: the resonant branch needs no circle at all, the primitive cannot be flat,
-and in the definite case the action is itself analytic near the axis. None of this shortens groups 3 and 4.
+else is gained is too strong. The resonant branch needs no circle at all, the primitive cannot be flat, in the
+definite case the action is itself analytic near the axis, and group 4 is needed only when every field line closes.
+Rough length of the analytic theorem: about 123 pages when some line is not closed, about 205 when all close,
+against 246. None of this shortens group 3, the level-six test with zero remainder.
