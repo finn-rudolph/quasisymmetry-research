@@ -9,13 +9,17 @@ import QS.Proofs.DefiniteDiskOrient
 /-! Lane M246. The open local construction and the raw disk with its local covering data.
 
 `exists_local_disk` is the only open step of 17. It asks for the clauses of `IsBoozerChart` in the
-original units and any longitudinal scale: no `S > 0` (from `B ≠ 0` and the axis:
-`isOrientedChart_of`), no `w ≠ 0` (from the definite Hessian of 06 on a smaller
-flux interval: `exists_local_chart`), no arclength, strength row or angular factor (a rescaling of
-`l`, `b = |B∘X|`, `I = 2hJ`: `isLocalDisk_normalized`), no normalization of `db(0)` (a rotation,
-`exists_linear`), no Jacobian, generator, primitive, sign, core, curvature, periodicity of `β` or
-smoothness and positivity of `b` (all derived in `DefiniteDiskLocal`), and no complete small
-leaves (`DefiniteDiskLeaves`). -/
+original units with any longitudinal scale and orientation. It does not ask for:
+
+* `g > 0` (freeness and a rescaling) or `S > 0` (from `B ≠ 0` and the axis):
+  `exists_oriented_chart`;
+* `w ≠ 0` (the definite Hessian of 06 on a smaller flux interval): `exists_local_chart`;
+* the arclength, the strength row or the angular factor (a rescaling of `l`, `b = |B∘X|`,
+  `I = 2hJ`): `isLocalDisk_normalized`;
+* the normalization of `db(0)` (a rotation): `exists_linear`;
+* the Jacobian, generator, primitive, sign, core, curvature, periodicity of `β`, or the smoothness
+  and positivity of `b`: all derived in `DefiniteDiskLocal`;
+* the complete small leaves: `DefiniteDiskLeaves`. -/
 
 @[expose] public section
 
@@ -47,8 +51,9 @@ theorem exists_raw_core :
             ∃ (κ : ℝ) (d : BoozerDisk), 0 < κ ∧ IsRawDisk U B p κ d ∧ RawCore Γ Φ K Ψ ε d := by
   intro U Γ B p s I hF Φ K Ψ A a F₀ A₀ Ψ₀ ε hC hsig
   obtain ⟨d₀, h₀⟩ := exists_local_disk U Γ B p s I hF Φ K Ψ A a F₀ A₀ Ψ₀ ε hC hsig
-  obtain ⟨d₁, h₁⟩ := exists_local_chart hF hC hsig (isOrientedChart_of hF hC h₀)
-  obtain ⟨κ, d, hκ, h, hlin⟩ := exists_linear hF hC (isLocalDisk_normalized hF hC h₁)
+  obtain ⟨d₁, h₁⟩ := exists_oriented_chart hF hC h₀
+  obtain ⟨d₂, h₂⟩ := exists_local_chart hF hC hsig h₁
+  obtain ⟨κ, d, hκ, h, hlin⟩ := exists_linear hF hC (isLocalDisk_normalized hF hC h₂)
   exact ⟨κ, d, hκ, isRawDisk_of_local hF hC h hlin, rawCore_of_local hF hC hsig h hlin⟩
 
 end QS.DefiniteDisk

@@ -35,7 +35,8 @@ data of 05 and the signed label of 06:
 `IsLocalChart` drops in addition the arclength, the strength row and the angular factor, which a
 rescaling of `l`, `b = |B∘X|` and `I = 2hJ` supply (`DefiniteDiskChart`). `IsOrientedChart` also
 drops `w ≠ 0`, which holds near the axis by the definite Hessian (`DefiniteDiskTransverse`), and
-`IsBoozerChart` drops `S > 0`, which follows from `B ≠ 0` and the axis (`DefiniteDiskOrient`). The
+`IsBoozerChart` drops `g > 0` (a rescaling of `l`) and `S > 0`, which follows from `B ≠ 0` and
+the axis (`DefiniteDiskOrient`). The
 normalization `db(0) = κ du` is a rotation (`DefiniteDiskRotate`). The open construction
 `exists_local_disk` and `exists_raw_core` are in `DefiniteDiskConstruction`. -/
 
@@ -47,12 +48,11 @@ open BoozerDisk
 open scoped ContDiff Topology
 
 /-- What the local construction of X162/geometry §4 must provide, in the original units, with any
-longitudinal scale, without `S > 0` (see `DefiniteDiskOrient`), `b`, `I` (see `DefiniteDiskChart`)
-and `w ≠ 0` (see `DefiniteDiskTransverse`). -/
+longitudinal scale and orientation, without `g > 0`, `S > 0` (see `DefiniteDiskOrient`), `b`, `I`
+(see `DefiniteDiskChart`) and `w ≠ 0` (see `DefiniteDiskTransverse`). -/
 structure IsBoozerChart (U Γ : Set E3) (B : E3 → E3) (p : E3 → ℝ) (Φ : ℝ → E3 → E3)
     (d : BoozerDisk) : Prop where
   flux_pos : 0 < d.δ
-  g_pos : 0 < d.g
   smooth : ContDiffOn ℝ ∞ d.X d.domain
   image : d.X '' d.domain ⊆ U
   fibers : ∀ y ∈ d.domain, ∀ y' ∈ d.domain,
@@ -72,9 +72,10 @@ structure IsBoozerChart (U Γ : Set E3) (B : E3 → E3) (p : E3 → ℝ) (Φ : �
   covariant_v : ∀ y ∈ d.domain,
     inner ℝ (B (d.X y)) (d.Xv y) = y.2.2 * d.β y + y.2.1 * d.J (ψ y.2)
 
-/-- A Boozer chart with positive Jacobian. -/
+/-- A Boozer chart with positive speed and Jacobian. -/
 structure IsOrientedChart (U Γ : Set E3) (B : E3 → E3) (p : E3 → ℝ) (Φ : ℝ → E3 → E3)
     (d : BoozerDisk) : Prop extends IsBoozerChart U Γ B p Φ d where
+  g_pos : 0 < d.g
   positive : ∀ y ∈ d.domain, 0 < d.S y
 
 /-- An oriented chart whose speed `w = gω` has no zero. -/

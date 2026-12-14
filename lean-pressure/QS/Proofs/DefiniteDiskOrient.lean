@@ -1,6 +1,7 @@
 module
 
 public import QS.Proofs.DefiniteDiskLocal
+import QS.Proofs.DefiniteDiskChart
 import QS.Proofs.DefiniteDiskScale
 import QS.Lib.Vector3
 import QS.Lib.FrenetCross
@@ -10,7 +11,10 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Convex.PathConnected
 import Mathlib.Topology.Connected.Basic
 
-/-! Lane M246. The orientation of a Boozer chart: `S > 0`.
+/-! Lane M246. The orientation of a Boozer chart: `g > 0` and `S > 0`.
+
+`g ≠ 0` since the action is free (`g = 0` would fix the axis point), and the rescaling `l ↦ g l`
+makes `g = 1`.
 
 `B = S⁻¹ W` and `B ≠ 0` give `S ≠ 0`. On the axis `W = X_l` and `g X_l = K = (A₀/F₀) B` (05), so
 `S = A₀/(F₀ g) > 0` there. `S` is continuous on the connected domain, so `S > 0` everywhere. -/
@@ -62,11 +66,10 @@ theorem continuousOn_S (hX : ContDiffOn ℝ ∞ d.X d.domain) : ContinuousOn d.S
 
 /-- `S > 0` on a Boozer chart. -/
 theorem positive_of (hF : IsAngularFilling U Γ B p s I)
-    (hC : HasCoreData U Γ B p s I Φ K Ψ A a F₀ A₀ Ψ₀) (h : IsBoozerChart U Γ B p Φ d) :
-    ∀ y ∈ d.domain, 0 < d.S y := by
+    (hC : HasCoreData U Γ B p s I Φ K Ψ A a F₀ A₀ Ψ₀) (h : IsBoozerChart U Γ B p Φ d)
+    (hg : 0 < d.g) : ∀ y ∈ d.domain, 0 < d.S y := by
   have hE := hF.equilibrium
   have hδ := h.flux_pos
-  have hg := h.g_pos
   have hne : ∀ y ∈ d.domain, d.S y ≠ 0 := by
     intro y hy h0
     have := h.contravariant y hy
@@ -105,8 +108,38 @@ theorem positive_of (hF : IsAngularFilling U Γ B p s I)
   exact hne z hz hz0
 
 theorem isOrientedChart_of (hF : IsAngularFilling U Γ B p s I)
+    (hC : HasCoreData U Γ B p s I Φ K Ψ A a F₀ A₀ Ψ₀) (h : IsBoozerChart U Γ B p Φ d)
+    (hg : 0 < d.g) : IsOrientedChart U Γ B p Φ d :=
+  { toIsBoozerChart := h, g_pos := hg, positive := positive_of hF hC h hg }
+
+/-- `g ≠ 0`: otherwise `Φ_π` would fix the axis point, against freeness. -/
+theorem g_ne_zero (hC : HasCoreData U Γ B p s I Φ K Ψ A a F₀ A₀ Ψ₀)
+    (h : IsBoozerChart U Γ B p Φ d) : d.g ≠ 0 := by
+  intro hg
+  have hm0 : ((0, 0) : ℝ × ℝ × ℝ) ∈ d.domain := axis_mem_domain h.flux_pos 0
+  have hxU : d.X (0, 0) ∈ U := h.image ⟨_, hm0, rfl⟩
+  have hfix : Φ Real.pi (d.X (0, 0)) = d.X (0, 0) := by
+    have := h.action 0 (zero_mem_disk h.flux_pos) 0 Real.pi
+    rw [hg, zero_mul, add_zero] at this
+    exact this.symm
+  obtain ⟨k, hk⟩ := (hC.extended.action.free _ hxU Real.pi).1 hfix
+  have h1 : (1 : ℝ) = 2 * k := by
+    have h3 : Real.pi * (1 - 2 * k) = 0 := by linear_combination hk
+    have h4 := (mul_eq_zero.1 h3).resolve_left Real.pi_ne_zero
+    linarith
+  have h2 : (1 : ℤ) = 2 * k := by exact_mod_cast h1
+  omega
+
+/-- A Boozer chart gives an oriented one: rescale `l` by `g`, then `S > 0`. -/
+theorem exists_oriented_chart (hF : IsAngularFilling U Γ B p s I)
     (hC : HasCoreData U Γ B p s I Φ K Ψ A a F₀ A₀ Ψ₀) (h : IsBoozerChart U Γ B p Φ d) :
-    IsOrientedChart U Γ B p Φ d :=
-  { toIsBoozerChart := h, positive := positive_of hF hC h }
+    ∃ d' : BoozerDisk, IsOrientedChart U Γ B p Φ d' := by
+  have hg := g_ne_zero hC h
+  have h' := isBoozerChart_normalized (B := B) h hg
+  have hg' : 0 < (normalized d d.g B).g := by
+    show 0 < d.g / d.g
+    rw [div_self hg]
+    exact one_pos
+  exact ⟨_, isOrientedChart_of hF hC h' hg'⟩
 
 end QS.DefiniteDisk

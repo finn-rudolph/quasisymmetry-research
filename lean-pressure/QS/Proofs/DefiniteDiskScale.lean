@@ -17,8 +17,8 @@ Let `d` be a raw disk (`IsRawDisk`) with center strength `m = b(0) > 0` and stre
 `κ du`, `κ > 0`. With the length unit `e` and the flux factor `r`, related by `r² m = e²` and
 `r m = κ`, `scaled d m e r` has position `X'(l, z) = e X(l/e, z/r)`. In the field `B/m` the flux
 through the dilated meridian is `e²/m` times the old one, which is `r²` times: so `ψ' = r² ψ`,
-`z' = r z`. Then `X'_l = X_l`, `X'_u = (e/r) X_u`, `S' = (e/r)² S = m S`, `W' = W`, `ω' = ω/e`, `w' = w`,
-`G' = G/m`, `β' = β/e`, `J' = J/e`, `I' = r² I/e`, `b' = b/m`, `p' = p/m²`, `g' = e g`.
+`z' = r z`. Then `X'_l = X_l`, `X'_u = (e/r) X_u`, `S' = (e/r)² S = m S`, `W' = W`, `ω' = ω/e`,
+`w' = w`, `G' = G/m`, `β' = β/e`, `J' = J/e`, `I' = r² I/e`, `b' = b/m`, `p' = p/m²`, `g' = e g`.
 `isBoozerDisk_scaled` and `coversCore_scaled` verify every clause of 17 for it.
 
 On the axis `B = W/S = X_l/S` with `|X_l| = 1`, which gives `G(0) = b(0)` (`axial_G`), `b(0)² = F₀`

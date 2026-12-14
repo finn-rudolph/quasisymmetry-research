@@ -130,6 +130,67 @@ theorem norm_Xl_axis_of (hC : HasCoreData U Γ B p s I Φ K Ψ A a F₀ A₀ Ψ�
   rw [eq_div_iff hg.ne', ← this]
   ring
 
+/-- Any nonzero longitudinal scale keeps a Boozer chart. -/
+theorem isBoozerChart_normalized (h : IsBoozerChart U Γ B p Φ d) (hl : lam ≠ 0) :
+    IsBoozerChart U Γ B p Φ (normalized d lam B) where
+  flux_pos := h.flux_pos
+  smooth := h.smooth.comp (lscale lam).contDiff.contDiffOn (fun _ hy => lscale_mem hy)
+  image := by
+    rintro _ ⟨y, hy, rfl⟩
+    exact h.image ⟨_, lscale_mem hy, rfl⟩
+  fibers := by
+    intro y hy y' hy'
+    have := h.fibers _ (lscale_mem (lam := lam) hy) _ (lscale_mem (lam := lam) hy')
+    change d.X (lscale lam y) = d.X (lscale lam y') ↔ _
+    rw [this]
+    change y.2 = y'.2 ∧ (∃ a : ℤ, lam * y.1 - lam * y'.1 = (a : ℝ) * (2 * Real.pi * d.g)) ↔
+      y.2 = y'.2 ∧ ∃ a : ℤ, y.1 - y'.1 = (a : ℝ) * (2 * Real.pi * (d.g / lam))
+    refine and_congr Iff.rfl (exists_congr fun a => ?_)
+    constructor
+    · intro e
+      field_simp
+      linear_combination e
+    · intro e
+      field_simp at e
+      linear_combination e
+  base := by
+    show d.X (lscale lam (0, 0)) ∈ Γ
+    have : lscale lam ((0, 0) : ℝ × ℝ × ℝ) = (0, 0) := by ext <;> simp [lscale_apply]
+    rw [this]
+    exact h.base
+  action := by
+    intro z hz l t
+    show d.X (lscale lam (l + d.g / lam * t, z)) = Φ t (d.X (lscale lam (l, z)))
+    rw [lscale_apply, lscale_apply, ← h.action _ hz]
+    congr 2
+    field_simp
+  smooth_radial :=
+    h.smooth_radial.comp (lscale lam).contDiff.contDiffOn (fun _ hy => lscale_mem hy)
+  smooth_G := contDiffOn_const.mul h.smooth_G
+  smooth_J := h.smooth_J
+  smooth_speed := contDiffOn_const.mul h.smooth_speed
+  smooth_pressure := h.smooth_pressure
+  pressure := fun y hy => h.pressure _ (lscale_mem hy)
+  contravariant := by
+    intro y hy
+    rw [S_normalized hl, W_normalized hl, smul_smul, mul_inv, mul_comm lam⁻¹, mul_assoc,
+      inv_mul_cancel₀ hl, mul_one]
+    exact h.contravariant _ (lscale_mem hy)
+  longitudinal := by
+    intro y hy
+    rw [Xl_normalized hl, real_inner_smul_right]
+    show lam * inner ℝ (B (d.X (lscale lam y))) (d.Xl (lscale lam y)) = lam * d.G (ψ y.2)
+    rw [h.longitudinal _ (lscale_mem hy)]
+    rfl
+  covariant_u := by
+    intro y hy
+    rw [Xu_normalized hl]
+    exact h.covariant_u _ (lscale_mem hy)
+  covariant_v := by
+    intro y hy
+    rw [Xv_normalized hl]
+    exact h.covariant_v _ (lscale_mem hy)
+
 /-- The normalized chart is a local disk. -/
 theorem isLocalDisk_normalized (hF : IsAngularFilling U Γ B p s I)
     (hC : HasCoreData U Γ B p s I Φ K Ψ A a F₀ A₀ Ψ₀) (h : IsLocalChart U Γ B p Φ d) :
