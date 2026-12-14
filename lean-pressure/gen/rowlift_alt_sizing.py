@@ -1,6 +1,7 @@
 """M193 sizing: smaller forms of the identity behind `QS.RowLift.row_N` (M190's certificate N).
 
-Run from the repository root: `swarm/sw run M193 lean-pressure/gen/rowlift_alt_sizing.py`.
+Run from the repository root: `swarm/sw run M193 lean-pressure/gen/rowlift_alt_sizing.py [ROW]` (ROW = C, M or N;
+default N).
 
 Rebuilds M190's certificate N exactly as `lean-pressure/gen/rowlift_cert.py` does and measures
 - the baseline (one pair per lift, guard multipliers g1, g2),
@@ -42,8 +43,8 @@ def build():
         jets[(l, 0)] = rows[l] * scale[l]
         for j in range(1, top + 1):
             jets[(l, j)] = G.dfree(jets[(l, j - 1)])
-    b, terms = rec["N"]
-    r = "N"
+    r = ROW
+    b, terms = rec[r]
     ms = [(sg * m / scale[alias.get(l, l)], alias.get(l, l), j) for sg, m, l, j in terms]
     S = 1
     for d in [scale[b], scale[r]] + [G.den(m) for m, _, _ in ms]:
@@ -54,6 +55,7 @@ def build():
     return jets, pairs
 
 
+ROW = sys.argv[1] if len(sys.argv) > 1 else "N"   # M190's rows C, M, N
 G1 = X.g["k"] * X.g["ki"] - 1
 G2 = X.g["nu"] * X.g["ni"] - 1
 
