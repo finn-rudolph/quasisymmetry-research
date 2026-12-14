@@ -42,6 +42,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   per problem unless a concrete path to a solution emerges. Check the
   agent messages and files, share the early summary and final findings.
   Maintain at most five simultaneous Lean agents during the survey.
+  An early idea on biharmonic hypersurfaces needs an independent Astra
+  referee after the agent completes the draft. No accepted claim yet.
 - Separate Astra overview (user request, not a lane) in
   rounds/R24/Q1_proof_overview/Q1_proof_overview.tex. Six pages, including
   the reader's guide to methods, estimates (200–300 pages at current detail) and
@@ -336,10 +338,12 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   See result for first_moment_of_traceRest and second_moment_of_traceRest.
   M243 proved both remaining geometric identities.
 
-- M243 proved both transverse identities at c7b0053. Integration pending at 6f63a9d.
+- M243 proved both transverse identities at c7b0053. Combined at d6e491a,
+  checking in job 33102458.
   See result for equality by definition with the M242 frame expression.
 
-- M244 physical tilt of 12 proved for both kernel orientations. Integration pending at 846f5fc.
+- M244 physical tilt of 12 proved for both kernel orientations. Combined at d6e491a,
+  checking in job 33102458.
   Three open lemmas remain for 12. See result for the linear reconstruction.
 
 - M245 started 2026-12-14 16:50 EST. Opus xhigh, 0-1, 4 GB, 5 h, worktree. the low degree identities for 14. Prove row20_identity and row32_identity from the rank one disk recurrence.
