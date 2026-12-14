@@ -1,4 +1,4 @@
-Last updated 2026-12-14 15:00 by the orchestrator
+Last updated 2026-12-14 15:01 by the orchestrator
 
 # Round 24: lanes
 
@@ -36,8 +36,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 - **Start rotation from one isodynamic torus.** Check [the referee’s argument](../../swarm/X186/review/one_leaf.md) for an infinitely flat isodynamic torus of revolution in a QS collar. At finite transverse order it is open whether one such torus suffices. No such input is needed in a filling.
 
 ## Lanes
-
-M236 reserved for [the meridian PDE of the 09 witness](../../swarm/M236/BRIEF.md), Opus xhigh.
 
 M237 reserved for [the assembly of 41](../../swarm/M237/BRIEF.md), Opus xhigh after 40 is frozen.
 
@@ -117,3 +115,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M235 | propagation of rotation on the regular interval | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-14 14:24, 5 h | ENDED. 35 derived from 33 and 34. Integration pending. Opus 56 turns, 2,083,486 ms, $3.98 reported. |
 | M230 | the trace identity on the magnetic axis | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 14:29, 5 h | RUNNING. [Brief](../../swarm/M230/BRIEF.md). Prove the core trace lemma for 09 and isolate the reusable field identities. |
 | M234 | coefficient construction at a place over infinity | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 14:49, 5 h | RUNNING. [Brief](../../swarm/M234/BRIEF.md). Prove the remaining coefficient lemma of 10 using the corrected nonzero hypothesis. |
+| M236 | the meridian equation for the signed example | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-14 15:01, 5 h | RUNNING. [Brief](../../swarm/M236/BRIEF.md). Construct the smooth local label with the specified Hessian needed by the 09 and 39 examples. |
