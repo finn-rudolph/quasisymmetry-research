@@ -155,3 +155,4 @@ report).
 | 12-14 17:48 | ORCH/checkM240 | REQ | - | Verify the reviewed reduction to one remaining Frenet moment lemma in 32 against all integrated consumers at 7e5e5f6. |
 | 12-14 17:48 | ORCH/checkM240 | SUB | 33104228 | 7e5e5f6, eight cores and 32 GiB on mit_preemptable, 1 h. |
 | 12-14 17:59 | ORCH/checkM240 | OUT | 33104228 | COMPLETED (exit 0:0) on mit_preemptable, node1403, 8 cores, 32G; start 12-14 17:51, end 12-14 17:58, elapsed 453 s (limit 01:00:00); no restart; batch step peak 9.4 GB. No gen_solve output in the log; it ends: `Integrated check M240 7e5e5f6e03c8b46e538eb76b4b4e54f6bc4b41d8 passed.`; shell_job rc=0. Logs `rounds/R24/cluster_out/ORCH_checkM240/checkM240_33104228.txt`. 32 now depends only on the Frenet moment identity, as confirmed by the combined check. |
+| 12-14 17:59 | ORCH/checkM251 | REQ | - | Verify both zero-Hessian conclusions 09 and 11 after assembling the geometric and quartic terms at 3b71cc3. |
