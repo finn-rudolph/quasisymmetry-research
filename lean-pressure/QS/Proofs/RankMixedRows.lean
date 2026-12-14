@@ -4,12 +4,14 @@ public import QS.Proofs.RankMixedJets
 public import QS.Proofs.RankMixedFormal
 public import QS.Statements.RankOneDisk
 import QS.Proofs.RankMixedLowTwo
+import QS.Proofs.RankMixedLowThree
 import Mathlib.Tactic.Ring
 
 /-! M232. The rows of companion 14 as undivided equations.
 
 * `row21_eq` (proved from the free identities of 12): `R₂₁ = Q = 4 DE + 2 e w m` in L with `e ≠ 0`.
-* `row32_identity` (open, exact computation): `RankMixed.Row32Identity`, the evaluation of `R₃₂` giving `Da = φ`.
+* `row32_identity` (proved, M245, `RankMixedLowThree`): `RankMixed.Row32Identity`, the evaluation of `R₃₂` giving
+  `Da = φ`.
 * `row20_identity` (proved, M245, `RankMixedLowTwo`), `row31_reduced`, `row4_reduced` (open, exact computations at
   degrees two, three, four):
   the evaluations of `R₂₀`, `R₃₁` and `R₄₂, R₄₃`; `reduced_rows` (`RankMixed.ReducedRows`) follows.
@@ -37,16 +39,13 @@ theorem row21_eq (disk : RankOneDisk) (d : RankOne.Data) (J : Set ℝ) (hL : d.c
   ring
 
 /-- The exact evaluation of the actual row `R₃₂` in L (X177/result §14, X157/lpole.py `energy`).
-On free jets the left side equals `(w/6) D² R₂₀` exactly (`gen/rank_mixed_rows.py`, `multipliers`), so it
-vanishes where `R₂₀ = 0` on an open set.
-Open: it needs the evaluation of `QS.RankOne.Data.row 3 2` from the definitions of `RankOneRows`,
-`RankOneSources` (shape through degree three, sources through degree three).
+Proved (M245, `RankMixedLowThree.row32_identity_proof`): `RankMixedLowThree.row32_exact` gives, on the open set,
+exactly `R₃₂ + 4(Da - φ) + 2I DQ + (2y DQ - (2xy - Dy) Q)/3 = (w/6) D² R₂₀` (the degree-three coefficients of
+`RankRowsCoeff3` written in the generators of `smooth J`, `RankRowsRing3Elem.rep_eR32`), and `D² R₂₀ = 0` where
+`R₂₀ = 0` on the open set.
 Inputs: `RegularOn` (smoothness, `k > 0`), `RiccatiOn` (`Ds = -1 - 2y/w` with `h = 1`, `b = 0`), `InL` with
-`e ≠ 0` (`b = j = d₃ = 0`). Route: `RankMixedTable.rep_row` at `n = 3` on an instance of `RIns`/`CIns` with
-the state jets `k, 1/k, x⁽ⁱ⁾, y⁽ⁱ⁾, m, f₂⁽ⁱ⁾` and the profile constants as variables, then a kernel
-comparison (`finalCheck`) with the table of `(w/6) D² R₂₀ - 4(Da - φ) - …`, staged as M205's
-`PressureInputRow3`. Used in `RankMixedMain.constant_ode` and `RankMixedMoving.noMovingArc_of`. -/
-theorem row32_identity : Row32Identity := sorry
+`e ≠ 0` (`b = j = d₃ = 0`). Used in `RankMixedMain.constant_ode` and `RankMixedMoving.noMovingArc_of`. -/
+theorem row32_identity : Row32Identity := row32_identity_proof
 
 /-- `R₂₀ = 2w (Df₂ - fd₂)` (degree two). Proved (M245, `RankMixedLowTwo.row20_identity_proof`): the closed
 form `RankRows.row_two_zero_closed` of `QS.RankOne.Data.row 2 0` for `b = 0` under the tilt law (M225's degree-two
