@@ -2,7 +2,7 @@
 
 **Exact source.** [9bf982ee, statement](../../knowledge/graph/9bf982ee.md),
 [5a3f3149](../../knowledge/graph/5a3f3149.md),
-[X162, geometry `1 and 5](../../swarm/X162/geometry.md) and
+[X162, geometry §§1 and 5](../../swarm/X162/geometry.md) and
 [review, item 13](../../swarm/X162/REVIEW.md#verdicts).
 
 > In the positive meridian and zero-linking longitude the helicity is ±(1,0).

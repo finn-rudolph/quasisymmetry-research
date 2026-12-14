@@ -54,7 +54,7 @@ $$
 $$
 is compact in $U$ and contains a neighborhood of $\Gamma$. Every open
 neighborhood of $\Gamma$ contains some $D_t$ and hence all smaller ones.
-The label need have no prescribed behavior on the axis itself.
+No extension of $s$ to the axis is required.
 
 **Joint Boozer charts.** On $S_t$ a chart is a $C^1$ map
 $X:\mathbb R^2\to S_t$ onto the entire torus, with independent partial
@@ -66,7 +66,7 @@ Write $u=(\theta,\phi)$ and $X_i=\partial_i X$ for $i=\theta,\phi$.
 In a *joint Boozer chart* both pairs of coefficients
 $$
  b_i=B(X)\cdot X_i,\qquad
- c_i=\frac{\nabla s(X)\cdot(B(X)\times X_i)}{|\nabla s(X)|^2}.
+ c_i=\frac{\nabla s(X)\cdot(B(X)\times X_i)}{|\nabla s(X)|^2}
 $$
 are constant in both angles.
 In particular $c$ includes the density for the label $s$. Its sign corresponds

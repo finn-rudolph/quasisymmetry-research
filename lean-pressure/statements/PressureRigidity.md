@@ -6,7 +6,7 @@ and [public result 44](../../rounds/R24/formalization/companions.md#public-resul
 > Even if the phases are supplied separately, the axis is a circle and a single rotation group about a fixed line preserves B and every given torus. In the positive meridian and zero-linking longitude the helicity is ±(1,0). Pressure may be nonmonotone or constant on any bands or everywhere. For J=lambda B, lambda is a smooth flux profile on the regular interval.
 
 See [X162, proof](../../swarm/X162/proof.md),
-[geometry `1 and 5](../../swarm/X162/geometry.md),
+[geometry §§1 and 5](../../swarm/X162/geometry.md),
 [review, links 1–13](../../swarm/X162/REVIEW.md#verdicts),
 [force-free supplement](../../swarm/X162/force_free.md) and
 [X164, audit](../../swarm/X164/audit.md) and [review](../../swarm/X164/REVIEW.md#verdicts).
