@@ -183,6 +183,36 @@ theorem radial_hessian {x : E3} (hx : x ∈ Γ) :
   rw [hH, real_inner_self_eq_norm_sq, norm_sq_eq3, hz, hq]
   simp
 
+/-! ### Signatures, for 06 and the controls of the rank-one branch -/
+
+/-- A projection Hessian `v ↦ (v·n) n` of rank one, with `n ⊥ K`, has signature `(1, 1)`. -/
+theorem hasPrimitiveSignature_of_projection {Ψ : E3 → ℝ} {n : E3 → E3}
+    (hn : ∀ x ∈ Γ, primitiveRank Ψ x = 1 ∧
+      ∀ v : E3, primitiveHessian Ψ x v = inner ℝ v (n x) • n x)
+    (hK : ∀ x ∈ Γ, inner ℝ (cross north x) (n x) = 0) :
+    HasPrimitiveSignature Γ (cross north) Ψ 1 1 where
+  cases := Or.inr (Or.inl rfl)
+  sign := Or.inl rfl
+  rank := fun x hx => (hn x hx).1
+  symmetric := fun x hx u v => by
+    rw [(hn x hx).2, (hn x hx).2, real_inner_smul_right, real_inner_smul_right,
+      real_inner_comm (n x) u, real_inner_comm (n x) v, mul_comm]
+  tangent := fun x hx => by rw [(hn x hx).2, hK x hx, zero_smul]
+  semidefinite := fun x hx v => by
+    rw [(hn x hx).2, real_inner_smul_right, real_inner_comm (n x) v, one_mul]
+    exact mul_self_nonneg _
+  definite := fun h => absurd h (by norm_num)
+
+theorem hasPrimitiveSignature_vertical :
+    HasPrimitiveSignature Γ (cross north) verticalPrimitive 1 1 :=
+  hasPrimitiveSignature_of_projection (n := fun _ => north) (fun _ hx => vertical_hessian hx)
+    fun x _ => by rw [cross_north_apply, inner_eq3]; simp [north]
+
+theorem hasPrimitiveSignature_radial :
+    HasPrimitiveSignature Γ (cross north) radialPrimitive 1 1 :=
+  hasPrimitiveSignature_of_projection (n := id) (fun _ hx => radial_hessian hx)
+    fun x _ => by rw [cross_north_apply, inner_eq3]; simp; ring
+
 /-! ### The fillings from their geometry -/
 
 /-- **Open.** The geometric data of the vertical control on some solid around `Γ`. -/
