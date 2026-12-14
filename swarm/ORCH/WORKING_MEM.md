@@ -35,6 +35,12 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
     Keep particular P6. See REVIEW.md for qualifications to D and §5.5.
     Referee extensions need fresh checks.
   - M188 ended 23:39. Partial exclusions and conditional formal shear accepted. Keep 3c2a0e8c open. The two referee extensions need review.
+- Survey complete, 14 Dec. See rounds/R24/related_problems/README.md.
+  User narrowed it to the four unsolved Millennium problems. Hodge
+  came closest but no credible path. Stopped early with no follow-up.
+  Earlier CMC draft bmo.md passed independent Astra xhigh project review.
+  The reviewed hash is in bmo_review.md. No claim about classification or
+  priority. The user has not asked for further work on this subject.
 - Separate Astra overview (user request, not a lane) in
   rounds/R24/Q1_proof_overview/Q1_proof_overview.tex. Six pages, including
   the reader's guide to methods, estimates (200–300 pages at current detail) and
@@ -87,9 +93,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–08, 10 and 31. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 12,327 declarations on 6bac875. Six-kernel checks
-  passed 01–08, 10, 31 and twenty-three of twenty-five proved witnesses. See their evidence files.
+- Proved 01–11, 31 and 42. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
+  Ordinary check PASS, 12,900 declarations on 4f5e22f. Six-kernel checks
+  passed 01–11, 31 and all twenty-five proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -291,7 +297,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M236 smooth meridian label and witness of 09 passed at 15c8675. Combined at 4ffe64a,
   passed job 33098738, merged at 3225e03.
-  Replay of both 09 and 39 quartic examples in job 33099653.
+  All six kernels passed both 09 and 39 quartic examples in job 33099653.
 
 - M238 accepted f90418e. Combined at 6bac875,
   passed job 33099683, merged 40f3437. PreferredPlane_meridian
@@ -311,31 +317,56 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   prove continuation separately and restrict the helicity claim to varying
   tori. Aim to reuse the estimates of 33 and 34 in that extension.
 
-- M240 started 2026-12-14 15:58 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. the resonant band in 32. Prove the fixed line, current and pressure conclusions throughout a connected open band.
+- M240 reduction accepted at 94c8787. Only frenet_moment left in 32.
+  Combined at 7e5e5f6, passed job 33104228, merged d09171b. See the review for the moment argument.
 
 - M241 assembled 40 from 06, 08, 32, 33, 36–39 at 7725c75. Combined at 6bac875,
   passed job 33099683, merged 40f3437.
   Avoid imports of CircleTube from its six remaining inputs.
 
-- M247 reserved for the variation identities shared by 37–39. M248 reserved
-  for 42 after M238 has merged. M249 for 33 and M250 for 34. Keep
+- For M249 and M250 keep
   estimates reusable where possible for a later X186 formalization. On 14 Dec at 16:25 the main
   local build cache was refreshed from 33094929 after a checksum comparison
   and a matching source tree. Check reuse in the next proof worktrees.
 
-- M242 both quartic terms of 09 proved at 6459431. Integration pending at 381ab8c.
+- M242 both quartic terms of 09 proved at 6459431. Combined at 2641a8b,
+  passed job 33100418 after one preemption, merged 20c6ee8.
   See result for first_moment_of_traceRest and second_moment_of_traceRest.
-  M243 will prove the two remaining geometric identities.
+  M243 proved both remaining geometric identities.
 
-- M243 started 2026-12-14 16:39 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. the geometric terms of the moment equations. Prove the geometric contributions separately from the quartic input in M242.
+- M243 proved both transverse identities at c7b0053. Combined at d6e491a,
+  passed job 33102458, merged de9bfa4.
+  See result for equality by definition with the M242 frame expression.
 
-- M244 started 2026-12-14 16:49 EST. Opus xhigh, 12-13, 4 GB, 5 h, worktree. the physical tilt equation of 12. Prove the tilt law in both orientations of the rank one disk.
+- M244 physical tilt of 12 proved for both kernel orientations. Combined at d6e491a,
+  passed job 33102458, merged de9bfa4.
+  Three open lemmas remain for 12. See result for the linear reconstruction.
 
 - M245 started 2026-12-14 16:50 EST. Opus xhigh, 0-1, 4 GB, 5 h, worktree. the low degree identities for 14. Prove row20_identity and row32_identity from the rank one disk recurrence.
 
 - M246 started 2026-12-14 16:51 EST. Opus xhigh, 2-3, 4 GB, 5 h, worktree. the definite Boozer disk. Construct the normalized disk for 17 on the given small leaves.
 
-- M247 started 2026-12-14 17:11 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. variation identities for 37–39. Prove the shared differential identities for an arbitrary fixed comparison rotation.
+- M247 proved all X154 identities (2)–(7) at 36235b3. Integration pending at ceb4ec6.
+  See result for the shared inputs to 37–39.
+
+- M248 proved 42 via the winding-one meridian at 4b4f947. Combined at 4f5e22f,
+  passed job 33107053, merged 0f0e836.
+  Replay 42 in job 33108700. Jobs 33107053 and 33106954 await accounting for OUT.
+
+- M251 09 and 11 both proved at 25d4fee. Combined at 3b71cc3,
+  passed job 33105656, merged 8592007.
+  All six kernels accepted both proofs in job 33106954.
+
+- M249 started 2026-12-14 17:48 EST. Opus xhigh, 6-7, 4 GB, 5 h, worktree. continuation at nonzero pairing. Prove 33 with both directions and arbitrary phase speed.
+
+- M250 started 2026-12-14 17:58 EST. Opus xhigh, 4-5, 4 GB, 5 h, worktree. continuation at zero pairing. Develop 34 on regular tori and separate estimates for reuse.
+
+- M253 reserved for reconstruction
+  in 12 and M254 for the radial transport of 18.
+
+- M252 started 2026-12-14 18:09 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. the Frenet moment on a resonant band. Complete the one remaining implication in 32.
+
+- M253 started 2026-12-14 18:19 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. higher order reconstruction in 12. Prove reconstruction using the frame and tilt results of M244.
 
 ## Round 23
 
