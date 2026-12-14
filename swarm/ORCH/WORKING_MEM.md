@@ -228,9 +228,11 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - M229 on the bracket in 09 after M216, then M230 on the trace
   identity. They edit the same file. Use the M216 review of the bracket proof.
 
-- X184 started 2026-12-14 12:53 EST. Astra xhigh, 2-3, 4 GB, 5 h, worktree. formal rotation and the two binormal tests. Write the careful statements of 36–38 with witnesses and application tests.
+- X184 in review. Drafts 36–38 and witnesses at 177ece8. Astra 19,250,451 tokens. Fable 5.2 xhigh since 13:26. 7 draft files.
 
 - M226 derived 16 from 08 and open 12–15 at 209f956. Integration pending.
+
+- M229 started 2026-12-14 13:25 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. the bracket in the zero Hessian moment equations. Prove the bracket lemma identified in M216 using the shorter first derivative argument.
 
 ## Round 23
 
