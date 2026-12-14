@@ -1,4 +1,4 @@
-Last updated 2026-12-14 02:35 by the orchestrator
+Last updated 2026-12-14 02:36 by the orchestrator
 
 # Round 24: lanes
 
@@ -35,8 +35,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-M193 reserved for [reducing time and memory for the largest reduced row](../../swarm/M193/BRIEF.md), Opus xhigh after M190.
-
 X174 reserved for [extension across the axis and singular ranks](../../swarm/X174/BRIEF.md), Astra xhigh.
 
 Next free IDs: M194 (Claude), X175 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
@@ -57,3 +55,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X172 | joint Boozer charts, angular action and defect | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 01:29, 4 h | ENDED. [01–03 and three witnesses faithful](../../swarm/X172/REVIEW.md). Nine files frozen, proofs open. Astra 8,500,580 tokens. Fable 5.2 xhigh 80 turns, 1,282,248 ms, $12.22 cumulative reported. |
 | M192 | proofs of the two explicit fillings | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 02:09, 5 h | RUNNING. [Brief](../../swarm/M192/BRIEF.md). Prove the resonant vacuum and varying-pressure witnesses from X171. |
 | X173 | closed curves, periodic moments and magnetic time | worktree, Astra xhigh, 4-7, 4 GB | 2026-12-14 02:18, 4 h | REVIEWING. Drafts 08, 10, 31 with witnesses at b77534a. Astra 9,840,051 tokens. Fable 5.2 xhigh since 02:32. |
+| M193 | optimize the largest guarded pressure identity | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 02:36, 4 h | RUNNING. [Brief](../../swarm/M193/BRIEF.md). Opus xhigh proof and replay benchmark. Keep the same inputs, guards and conclusion as M190. |

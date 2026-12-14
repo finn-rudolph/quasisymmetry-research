@@ -42,3 +42,8 @@ to a companion, a frozen file or the original M190 benchmark.
   if the measurements justify it and the mathematical equivalence is proved.
   Run `swarm/sw lean-pressure M193 check.sh`. Commit named project paths
   and run `swarm/sw sync M193` for the lane files.
+
+## Setup
+
+Opus xhigh, 12-15, 4 GB, worktree `~/Code/mhd_wt/M193`. Time limit
+4 hours from 2026-12-14 02:36 EST.

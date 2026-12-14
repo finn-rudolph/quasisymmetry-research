@@ -91,6 +91,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   Writer b77534a, nine new rows for 08, 10, 31. Keep the M190 data rows
   during the next freeze and merge, they are separate from X173.
 
+- M193 started 2026-12-14 02:36 EST. Opus xhigh, 12-15, 4 GB, 4 h, worktree. optimize the largest guarded pressure identity. Opus xhigh proof and replay benchmark. Keep the same inputs, guards and conclusion as M190.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
