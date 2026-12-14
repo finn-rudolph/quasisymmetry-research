@@ -79,7 +79,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–08 and 31. Witnesses 01–04, 08, 10, 11, 41 (two) and 43 proved.
   Ordinary check PASS, 7,544 declarations on 1cb7a0f. Six-kernel checks
-  passed 01–06, 08, 31 and the first nine witnesses. See their evidence files.
+  passed 01–08, 31 and the first nine witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -300,7 +300,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   Stopped the duplicate local X181 check after the cluster passed.
   Use the cluster for integrated checks with pressure_merged.sh. Inspect
   the per-attempt output before recording a result. A restart is private.
-  M215 replay running locally at 1349db7. Cluster attempts 33070847 and
+  M215 replay passed locally at 1349db7. Cluster attempts 33070847 and
   33071369 stopped before the kernels due to sandbox setup. See JOBS.
   For M217 witness replay job 33071990, pressure_replay.sh in cluster/
   has the sandbox wrapper and real Mathlib packages in a private project
