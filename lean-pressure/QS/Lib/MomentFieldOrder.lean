@@ -227,6 +227,14 @@ theorem div {a b : K} (ha : a ∈ F) (hb : b ∈ F) (hb0 : b ≠ 0) :
   field_simp
   ring
 
+theorem pow {a : K} (ha : a ∈ F) (n : ℕ) : d (a ^ (n + 1)) = (n + 1) * a ^ n * d a := by
+  induction n with
+  | zero => simp
+  | succ k ih =>
+    rw [pow_succ, hd.mul _ (pow_mem ha _) _ ha, ih]
+    push_cast
+    ring
+
 end IsDerivOn
 
 end QS.MomentField

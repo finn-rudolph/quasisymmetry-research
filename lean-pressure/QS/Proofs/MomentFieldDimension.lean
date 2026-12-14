@@ -304,14 +304,4 @@ theorem IsMixedArcState.isAlgebraic_h [hK : CharZero K]
     rw [h0, coeff_zero] at this
     exact mul_ne_zero (pow_ne_zero 4 hr) hy this.symm
 
-/-- X156 §2: with a nonconstant forcing polynomial the elements `w`, `p = x + iy` and `m` are
-algebraically dependent over `ℝ` (equivalently over `ℂ = ℝ(i)`). Source: weights `2n, 5` for
-`h, m` in (5), a Puiseux expansion at `m = ∞` over the algebraic closure of `ℂ(w, p)`,
-`h ~ B m^{2n/5}` and `VB/B = -x/(5y)` for `V = ip∂_p`, against `deg h' ≤ max(b, n - b)`. -/
-theorem IsMixedArcState.not_algebraicIndependent_wpm [hK : CharZero K]
-    (hs : IsMixedArcState D E g lam Cc α β p₀ p₁ p₂ p₃ w x y m h) (hC : IsComplexConstants D I)
-    (hE : 0 < E) (hx : x ≠ 0) (hy : y ≠ 0) (hr : x ^ 2 + y ^ 2 ≠ 0)
-    (hp : ¬(p₁ = 0 ∧ p₂ = 0 ∧ p₃ = 0)) :
-    ¬AlgebraicIndependent ℝ ![w, x + I * y, m] := sorry
-
 end QS.PeriodicMoment

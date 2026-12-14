@@ -1,6 +1,7 @@
 module
 
 public import QS.Proofs.MomentFieldDependence
+public import QS.Proofs.MomentFieldDegree
 public import QS.Proofs.MomentFieldPoles
 public import QS.Lib.TaylorFieldLaurent
 
@@ -34,7 +35,7 @@ theorem field_mixed_arc_S_const [hK : CharZero K] (hC : IsComplexConstants D I)
   obtain ⟨hh, hs⟩ := h.exists_state hC.deriv hw hr
   exact hs.dS_eq_zero_of_dependent hC hE hx hy hr hp
     (hs.not_algebraicIndependent_mw hC hE hx hy hr hp
-      (hs.not_algebraicIndependent_wpm hC hE hx hy hr hp) (hs.isAlgebraic_h hC.I_sq hy hr))
+      (hs.not_algebraicIndependent_wpm hC hx hy hr hp) (hs.isAlgebraic_h hC.I_sq hy hr))
 
 /-- `algebraMap ℝ ℂ⸨X⸩ r` is the constant series `r`. -/
 theorem laurent_algebraMap_real (r : ℝ) : algebraMap ℝ ℂ⸨X⸩ r = HahnSeries.C (r : ℂ) := by
