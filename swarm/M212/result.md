@@ -129,7 +129,8 @@ None.
 ## check.sh
 
 `SW_CORES=4-7 swarm/sw lean-pressure M212 check.sh`: **PASS** (exit 0, 4454 declarations) on
-`6ca5af5`. Status line:
+`6ca5af5` and again on `65c5011` (the last Lean commit; only lines over 100 characters were
+re-wrapped). Status line:
 
 ```
 QS.PeriodicMomentRigidity.proof          frozen   sorry: QS.MomentField.exists_order_pole,

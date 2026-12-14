@@ -1,8 +1,8 @@
-STATUS 09:38 | now: full check.sh running; then result.md | since last: §4 higher pole PROVED (MomentFieldHigherPole, X156 (16)–(17)); isAlgebraic_stateField PROVED (MomentFieldAlgebraic); exists_power_rule statement FIXED (needs finite generation; counterexample otherwise); open now: exists_puiseux_order, exists_order_pole, exists_power_rule (general), false_of_place_mw (§3) | next: check.sh result, result.md, sync
+STATUS 09:52 | now: done; result.md written | since last: check.sh PASS on 65c5011 (statement 10 sorry deps = exists_order_pole, exists_power_rule, exists_puiseux_order, false_of_place_mw); long lines wrapped | next: none (§3 and the three general valuation lemmas remain open)
 
 # M212 notes · formal mixed arcs (companion 10)
 
-## Chain (all compiled; check.sh PASS at 7a96964; builds at 6ca5af5)
+## Chain (all compiled; check.sh PASS at 65c5011)
 `QS.PeriodicMomentRigidity.proof` → `no_mixed_arc` → `mixed_arc_S_const` (exact type kept)
 → `mixed_arc_S_const_of_formal` → `formal_mixed_arc_S_const` (ℝ⟦X⟧, arbitrary data)
 → [`realToLaurent` into ℂ⸨X⸩, `laurent_isComplexConstants`] → `field_mixed_arc_S_const`
