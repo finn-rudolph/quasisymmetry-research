@@ -1,0 +1,4 @@
+4 t Ψ_tt + Ψ_zz = t
+Ψ at r=-2z²+a z⁴: 4*z**6/3 + O(z**8)
+H leading weighted part (x-y²)²/2: h=1 e=-2 H04=1/2
+V G=0 moving arc: Riccati, R20=R32=0, R30=2/K
