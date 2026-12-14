@@ -1,0 +1,5 @@
+resonant ok; axis Hessian rank 0 ; j at centre -c**2
+varying ok; axis Hessian rank 2 ; j at centre -c**2
+vertical ok; axis Hessian rank 1 ; j at centre -c**2
+radial ok; axis Hessian rank 1 ; j at centre -c**2
+Passed 296 exact identities.
