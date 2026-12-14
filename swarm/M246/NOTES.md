@@ -1,4 +1,4 @@
-STATUS 18:22 | now: 17 depends only on exists_local_disk, which asks for IsBoozerChart (no arclength, b, I, w != 0, db(0) normalization, Jacobian, generator, primitive, sign, core, curvature, beta periodicity) | since last: derived arclength (rescaling l), strength row (|B| invariant), I = 2hJ, w(0) != 0 from the definite Hessian of 06 then shrink; check.sh PASS | next: result.md update; possibly further splits
+STATUS 18:45 | now: 17 depends only on exists_local_disk (IsBoozerChart: chart, action, fibers, base, smoothness of beta, G, J, omega, p and the field rows); check.sh PASS; result.md written | since last: derived g > 0 (freeness + rescaling) and S > 0 (B != 0, axis value, connected domain) | next: final check, sync, return
 
 ## Modules (all `QS/Proofs/DefiniteDisk*`, namespace `QS.DefiniteDisk`)
 - `Raw`: `IsRawDisk` (IsBoozerDisk in the original units: `db(0) = κ du`, no normalization), `RawCovers`, `RawCore`.
@@ -9,8 +9,9 @@ STATUS 18:22 | now: 17 depends only on exists_local_disk, which asks for IsBooze
   by shrinking the flux interval (`exists_leaves`), using the signed label of 06.
 - `Local`: `IsLocalDisk` and the derived clauses (axis smooth/closed, core, curvature, b > 0 and smooth, β periodic,
   Jacobian, generator, primitive, sign).
+- `Orient`: `g ≠ 0` (freeness), rescaling `l` by `g`, `S > 0`: `IsBoozerChart → IsOrientedChart`.
 - `Chart`: rescaling of `l` (arclength), `b = |B∘X|`, `I = 2hJ`: `IsLocalChart → IsLocalDisk`.
-- `Transverse`: `ε w(0) > 0` from the definite Hessian (06), then a smaller flux interval: `IsBoozerChart → IsLocalChart`.
+- `Transverse`: `ε w(0) > 0` from the definite Hessian (06), then a smaller flux interval: `IsOrientedChart → IsLocalChart`.
 - `Rotate`: constant rotation of the disk; `db(0) ≠ 0` from 04 (`∇|B|² = 2F₀κ`) and 05 (`κ ≠ 0`); `exists_linear`.
 - `Construction`: the open `exists_local_disk`; `exists_raw_core`.
 - `DefiniteBoozerDisk`: assembly.
