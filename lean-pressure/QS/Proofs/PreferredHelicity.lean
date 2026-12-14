@@ -276,12 +276,126 @@ theorem PreferredPhase_const {b : ℝ → ℝ} (hb : Function.Periodic b (2 * π
 
 /-! ### Lifting through a chart -/
 
+/-- Reduction of an angle into `[0, 2π)`. -/
+theorem PreferredAngle_reduce (x : ℝ) :
+    ∃ k : ℤ, x - k * (2 * π) ∈ Set.Icc 0 (2 * π) := by
+  have hπ : (0 : ℝ) < 2 * π := by positivity
+  refine ⟨⌊x / (2 * π)⌋, ?_, ?_⟩
+  · have h1 := Int.floor_le (x / (2 * π))
+    rw [le_div_iff₀ hπ] at h1
+    linarith
+  · have h2 := Int.lt_floor_add_one (x / (2 * π))
+    rw [div_lt_iff₀ hπ] at h2
+    linarith
+
+/-- An element of `2πℤ` of absolute value below `2π` vanishes. -/
+theorem PreferredLattice_small {k : ℤ} (h : |(k : ℝ) * (2 * π)| < 2 * π) : k = 0 := by
+  have hπ : (0 : ℝ) < 2 * π := by positivity
+  rw [abs_mul, abs_of_pos hπ] at h
+  have h1 : |(k : ℝ)| < 1 := by
+    by_contra h'
+    nlinarith [not_lt.1 h']
+  rw [← Int.cast_abs] at h1
+  have h2 : |k| < 1 := by exact_mod_cast h1
+  exact Int.abs_lt_one_iff.1 h2
+
+/-- A joint chart is a covering map onto its leaf. -/
+theorem PreferredChart_covering {S : Set E3} {B : E3 → E3} {s : E3 → ℝ} {X : ℝ × ℝ → E3}
+    (hX : IsJointChart S B s X) (hXS : ∀ u, X u ∈ S) :
+    IsCoveringMap (fun u : ℝ × ℝ => (⟨X u, hXS u⟩ : S)) := by
+  set f : ℝ × ℝ → S := fun u => ⟨X u, hXS u⟩ with hf
+  have hXc : Continuous X := hX.contDiff.continuous
+  have hfc : Continuous f := hXc.subtype_mk _
+  set Λ : AddSubgroup (ℝ × ℝ) :=
+    (AddSubgroup.zmultiples (2 * π)).prod (AddSubgroup.zmultiples (2 * π)) with hΛ
+  have hmem : ∀ g : ℝ × ℝ, g ∈ Λ ↔ ∃ m n : ℤ, g = ((m : ℝ) * (2 * π), (n : ℝ) * (2 * π)) := by
+    intro g
+    simp only [hΛ, AddSubgroup.mem_prod, AddSubgroup.mem_zmultiples_iff, zsmul_eq_mul]
+    constructor
+    · rintro ⟨⟨m, hm⟩, ⟨n, hn⟩⟩
+      exact ⟨m, n, Prod.ext hm.symm hn.symm⟩
+    · rintro ⟨m, n, rfl⟩
+      exact ⟨⟨m, rfl⟩, ⟨n, rfl⟩⟩
+  -- the quotient map property, from the compact square
+  set K : Set (ℝ × ℝ) := Set.Icc 0 (2 * π) ×ˢ Set.Icc 0 (2 * π) with hK
+  have hKc : IsCompact K := isCompact_Icc.prod isCompact_Icc
+  have : CompactSpace K := isCompact_iff_compactSpace.1 hKc
+  have hsurjK : Function.Surjective (f ∘ (Subtype.val : K → ℝ × ℝ)) := by
+    rintro ⟨x, hx⟩
+    rw [← hX.range_eq] at hx
+    obtain ⟨u, rfl⟩ := hx
+    obtain ⟨m, hm⟩ := PreferredAngle_reduce u.1
+    obtain ⟨n, hn⟩ := PreferredAngle_reduce u.2
+    refine ⟨⟨(u.1 - m * (2 * π), u.2 - n * (2 * π)), hm, hn⟩, ?_⟩
+    simp only [Function.comp_apply, hf, Subtype.mk.injEq]
+    refine (hX.fibers _ _).2 ⟨⟨-m, ?_⟩, ⟨-n, ?_⟩⟩ <;> push_cast <;> ring
+  have hq : Topology.IsQuotientMap f := by
+    have hcomp : Continuous (f ∘ (Subtype.val : K → ℝ × ℝ)) := hfc.comp continuous_subtype_val
+    exact Topology.IsQuotientMap.of_comp continuous_subtype_val hfc
+      ((hcomp.isClosedMap).isQuotientMap hcomp hsurjK)
+  have hcv : ContinuousConstVAdd Λ (ℝ × ℝ) := inferInstance
+  have hcov : IsAddQuotientCoveringMap f Λ := by
+    refine (isAddQuotientCoveringMap_iff f Λ).2 ⟨hq, hcv, ?_, ?_⟩
+    · intro e₁ e₂
+      rw [AddAction.mem_orbit_iff]
+      simp only [hf, Subtype.mk.injEq]
+      rw [hX.fibers]
+      constructor
+      · rintro ⟨⟨m, hm⟩, ⟨n, hn⟩⟩
+        refine ⟨⟨((m : ℝ) * (2 * π), (n : ℝ) * (2 * π)), (hmem _).2 ⟨m, n, rfl⟩⟩, ?_⟩
+        rw [AddSubgroup.vadd_def, vadd_eq_add]
+        ext <;> simp <;> linarith
+      · rintro ⟨⟨g, hg⟩, rfl⟩
+        obtain ⟨m, n, rfl⟩ := (hmem g).1 hg
+        rw [AddSubgroup.vadd_def, vadd_eq_add]
+        exact ⟨⟨m, by simp⟩, ⟨n, by simp⟩⟩
+    · intro e
+      refine ⟨Metric.ball e π, Metric.ball_mem_nhds e pi_pos, ?_⟩
+      rintro ⟨g, hg⟩ ⟨y, ⟨x, hx, rfl⟩, hy⟩
+      obtain ⟨m, n, rfl⟩ := (hmem g).1 hg
+      dsimp only at hy
+      rw [AddSubgroup.vadd_def, vadd_eq_add] at hy
+      rw [Metric.mem_ball, Prod.dist_eq] at hx hy
+      have hx1 := (le_max_left _ _).trans_lt hx
+      have hx2 := (le_max_right _ _).trans_lt hx
+      have hy1 := (le_max_left _ _).trans_lt hy
+      have hy2 := (le_max_right _ _).trans_lt hy
+      simp only [Real.dist_eq, Prod.fst_add, Prod.snd_add] at hx1 hx2 hy1 hy2
+      have hm : m = 0 := PreferredLattice_small (by
+        rw [abs_lt] at hx1 hy1 ⊢; constructor <;> linarith)
+      have hn : n = 0 := PreferredLattice_small (by
+        rw [abs_lt] at hx2 hy2 ⊢; constructor <;> linarith)
+      subst hm hn
+      ext <;> simp
+  exact hcov.isCoveringMap
+
 /-- Paths on a leaf lift through a joint chart over one turn. -/
 theorem PreferredChart_lift {S : Set E3} {B : E3 → E3} {s : E3 → ℝ} {X : ℝ × ℝ → E3}
     (hX : IsJointChart S B s X) (γ : ℝ → E3) (hγ : Continuous γ) (hγS : ∀ v, γ v ∈ S)
     (u₀ : ℝ × ℝ) (h0 : γ 0 = X u₀) :
     ∃ c : ℝ → ℝ × ℝ, ContinuousOn c (Set.Icc 0 (2 * π)) ∧ c 0 = u₀ ∧
-      ∀ v ∈ Set.Icc 0 (2 * π), X (c v) = γ v := sorry
+      ∀ v ∈ Set.Icc 0 (2 * π), X (c v) = γ v := by
+  have hXS : ∀ u, X u ∈ S := fun u => hX.range_eq ▸ Set.mem_range_self u
+  have hcov := PreferredChart_covering hX hXS
+  have hπ : (0 : ℝ) < 2 * π := by positivity
+  let γ' : C(unitInterval, S) :=
+    ⟨fun τ => ⟨γ (2 * π * τ), hγS _⟩,
+      (hγ.comp (continuous_const.mul continuous_subtype_val)).subtype_mk _⟩
+  obtain ⟨Γ', hΓ', hΓ0⟩ := hcov.exists_path_lifts γ' u₀ (by
+    apply Subtype.ext
+    simp [γ', h0])
+  refine ⟨fun v => Γ' (Set.projIcc 0 1 zero_le_one (v / (2 * π))), ?_, ?_, ?_⟩
+  · exact (Γ'.continuous.comp (continuous_projIcc.comp
+      (continuous_id.div_const _))).continuousOn
+  · simp only [zero_div, Set.projIcc_left]
+    exact hΓ0
+  · intro v hv
+    have hmem : v / (2 * π) ∈ Set.Icc (0 : ℝ) 1 :=
+      ⟨div_nonneg hv.1 hπ.le, (div_le_one hπ).2 hv.2⟩
+    simp only [Set.projIcc_of_mem _ hmem]
+    have h := congrArg Subtype.val (congrFun hΓ' ⟨v / (2 * π), hmem⟩)
+    simp only [Function.comp_apply, γ', ContinuousMap.coe_mk] at h
+    rw [h, mul_div_cancel₀ _ hπ.ne']
 
 /-- A joint chart is invariant under the lattice `(2πℤ)²`. -/
 theorem PreferredChart_periodic {S : Set E3} {B : E3 → E3} {s : E3 → ℝ} {X : ℝ × ℝ → E3}
