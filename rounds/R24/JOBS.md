@@ -164,3 +164,4 @@ report).
 | 12-14 18:09 | ORCH/checkM248 | SUB | 33107053 | 4f5e22f, eight cores and 32 GiB on mit_preemptable, 1 h. |
 | 12-14 18:28 | ORCH/replayM248 | REQ | - | Six-kernel replay of PreferredHelicity at 4f5e22f with build 33107053. |
 | 12-14 18:28 | ORCH/replayM248 | SUB | 33108700 | 4f5e22f, four cores and 32 GiB on mit_preemptable, 2 h. |
+| 12-14 18:28 | ORCH/checkM247 | REQ | - | Check the shared variation identities for 37–39 at d835009 including the proof of 42. |
