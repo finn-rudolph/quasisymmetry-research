@@ -38,12 +38,15 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - Separate survey requested by user, /root/related_problems, Astra
   persistent on 6–7, started 14 Dec 17:27 EST, at most five hours to
   22:27. Counts against the six-agent ceiling. Write in
-  rounds/R24/related_problems/, survey broadly first, at most an hour
-  per problem unless a concrete path to a solution emerges. Check the
-  agent messages and files, share the early summary and final findings.
-  Maintain at most five simultaneous Lean agents during the survey.
-  An early idea on biharmonic hypersurfaces needs an independent Astra
-  referee after the agent completes the draft. No accepted claim yet.
+  rounds/R24/related_problems/. User narrowed to only the four unsolved
+  Millennium problems, Hodge first, then BSD, Yang–Mills and P versus NP.
+  Stop early without a concrete path. Keep the one-hour limit per problem
+  unless a concrete path emerges. Check agent messages and share findings.
+- The claim on CMC of biharmonic hypersurfaces was written before the
+  scope changed. Separate Astra xhigh /root/related_bmo_referee started
+  17:35 EST on 4–5 to check bmo.md SHA-256 44776465eb76a01ae82093355847fd705722333742eea19466a7db07d8a1de61.
+  Pending independent check. No further work on this by the survey agent.
+  Both agents count against six. For now at most four active Lean workers.
 - Separate Astra overview (user request, not a lane) in
   rounds/R24/Q1_proof_overview/Q1_proof_overview.tex. Six pages, including
   the reader's guide to methods, estimates (200–300 pages at current detail) and
