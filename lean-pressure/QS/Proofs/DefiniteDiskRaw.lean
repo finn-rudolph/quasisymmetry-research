@@ -14,9 +14,10 @@ the original axis and the original flux `ψ = |z|²/2` of `B` divided by `2π`.
 generator, primitive and leaves themselves. The speed `g = A₀/b(0)` and `b(0)² = F₀` are consequences
 (`DefiniteDiskScale`).
 
-The geometric construction of X162/geometry §4 and X164/audit §3 (product section, Morse normal form
-of the signed primitive, the two angular corrections, the flux radius, smooth division of the
-covariant form and the leaf coverage) is the open lemma `exists_raw_disk`. -/
+The local geometric construction of X162/geometry §4 and X164/audit §3 (product section, Morse
+normal form of the signed primitive, the two angular corrections, the flux radius, smooth division
+of the covariant form) is the open lemma `exists_raw_core`. The leaves are added in
+`DefiniteDiskLeaves` after shrinking the disk. -/
 
 @[expose] public section
 
@@ -76,18 +77,28 @@ structure RawCovers (U Γ : Set E3) (s : E3 → ℝ) (I : Set ℝ)
     Set.BijOn t (Set.Ioo 0 d.δ) (I ∩ Set.Iio t₀) ∧
     ∀ h ∈ Set.Ioo 0 d.δ, d.X '' {y ∈ d.domain | ψ y.2 = h} = leaf (U \ Γ) s (t h)
 
+/-- `RawCovers` without the leaves: the local part of the covering data. -/
+structure RawCore (Γ : Set E3) (Φ : ℝ → E3 → E3) (K : E3 → E3) (Ψ : E3 → ℝ) (ε : ℝ)
+    (d : BoozerDisk) : Prop where
+  core : Set.range d.axis = Γ
+  action : ∀ z ∈ d.disk, ∀ l t : ℝ, d.X (l + d.g * t, z) = Φ t (d.X (l, z))
+  generator : ∀ y ∈ d.domain, d.g • d.Xl y = K (d.X y)
+  primitive : ∀ y ∈ d.domain, ∀ v : ℝ × ℝ × ℝ,
+    fderiv ℝ (Ψ ∘ d.X) y v = d.w (ψ y.2) * (y.2.1 * v.2.1 + y.2.2 * v.2.2)
+  sign : ∀ h ∈ d.fluxes, 0 < ε * d.w h
+
 /-- **Open.** The direct definite Boozer disk of X162/geometry §4 and X164/audit §3 in the original
-units: a product section with `K = ∂_φ`, Morse coordinates with `Ψ - Ψ₀ = ε|z|²/2`, the angular
-corrections of density and longitudinal velocity by rotation integrals, the flux radius
-`√(2ψ)(cos θ, sin θ)`, the arclength `l = gφ`, the smooth division `β` of the covariant form, a
-constant rotation of `z` making `db(0)` a positive multiple of `du`, and coverage of the small leaves. -/
-theorem exists_raw_disk :
+units, without the leaves: a product section with `K = ∂_φ`, Morse coordinates with
+`Ψ - Ψ₀ = ε|z|²/2`, the angular corrections of density and longitudinal velocity by rotation
+integrals, the flux radius `√(2ψ)(cos θ, sin θ)`, the arclength `l = gφ`, the smooth division `β`
+of the covariant form, and a constant rotation of `z` making `db(0)` a positive multiple of `du`.
+The coverage of the complete small leaves is proved from this (`DefiniteDiskLeaves`). -/
+theorem exists_raw_core :
     ∀ (U Γ : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ),
       IsAngularFilling U Γ B p s I →
         ∀ (Φ : ℝ → E3 → E3) (K : E3 → E3) (Ψ : E3 → ℝ) (A a : ℝ → ℝ) (F₀ A₀ Ψ₀ ε : ℝ),
           HasCoreData U Γ B p s I Φ K Ψ A a F₀ A₀ Ψ₀ →
           HasPrimitiveSignature Γ K Ψ 2 ε →
-            ∃ (κ : ℝ) (d : BoozerDisk), 0 < κ ∧ IsRawDisk U B p κ d ∧
-              RawCovers U Γ s I Φ K Ψ ε d := sorry
+            ∃ (κ : ℝ) (d : BoozerDisk), 0 < κ ∧ IsRawDisk U B p κ d ∧ RawCore Γ Φ K Ψ ε d := sorry
 
 end QS.DefiniteDisk
