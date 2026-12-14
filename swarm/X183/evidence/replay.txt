@@ -1,0 +1,48 @@
+Tested worktree 1de5ea5febafb8a1a5c72e60986803ac3b89a65d
+swarm/ORCH/cluster/pressure_replay.sh X183 1de5ea5febafb8a1a5c72e60986803ac3b89a65d 33077783 0 ZeroPairingJoin_witness PropagateRotation_witness
+ReplayChallenge has one placeholder per target. ReplaySolution imports the actual proof modules.
+Elapsed time includes builds, export and all six replays inside the comparator sandbox.
+
+6eb2b52aa3149e78825e176b02cb1134f75b9215d4e8fbee529d27ce5d35896e  QS/Defs/AngularAction.lean
+614cd52b0c46f90cd83f1819a5b11b0a9cfa3fb3bd7baedca88f4b003667fbed  QS/Defs/Curves.lean
+f53082a6a9ac564bccafc87b68744bcc2feab3bde3507965acf3c7604f4647d8  QS/Defs/Equilibrium.lean
+6a8baf74007113cb48d85fd18454ebd3a70bba4622b7b0fd30a0d9d9e0a64209  QS/Defs/Filling.lean
+89483426f53786296e1bc3962234f26722881c5f3c1bb937819c2128fcd36ac9  QS/Defs/FillingExamples.lean
+ab034e2993c4ee28e49e82f005f75ce75a577e5091383d2ff807d4b4938fdf47  QS/Defs/LeafAngles.lean
+0b1e6a9d3b2cb763ce4d8e9778a08cd37cc9177eaad58ef8a7882d49f7115a3a  QS/Defs/RegularBand.lean
+6cd95232309edfe1410d1c1b673c9913eec164fac2e291b683ec73c7e4eea6dc  QS/Defs/Rotation.lean
+26353b7b0524a52315c724822846045db47640b7603bed7573dbe183ca33f031  QS/Defs/RotationJets.lean
+168a5aeeab96d7b4e8bcc9d08674e3c018f063db1ac5282d9959c0274201b8f6  QS/Defs/RotationMatch.lean
+488fec5a0037a8a150faae85705a541314ba022ada713e7b038618cf0118ad41  QS/Defs/Space.lean
+cace8e9ac7a61a5ab211b3cd82ea5f174a1d88dac785e2d558a86d8939960a1d  QS/Statements/PropagateRotation_witness.lean
+02c898baaf49e3ae7986d71de37092fea370fbc1b991f561da40bf4c4488f2f8  QS/Statements/ZeroPairingJoin_witness.lean
+
+Resolving dependencies
+Building QS.Tests.ReplayChallenge
+⚠ [5216/5217] Built QS.Tests.ReplayChallenge (20s)
+warning: QS/Tests/ReplayChallenge.lean:5:15: declaration uses `sorry`
+warning: QS/Tests/ReplayChallenge.lean:6:15: declaration uses `sorry`
+Build completed successfully (5217 jobs).
+Building QS.Tests.ReplaySolution
+✔ [5874/5875] Built QS.Tests.ReplaySolution (6.0s)
+Build completed successfully (5875 jobs).
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+[anonymous]:thmDecl _private.Mathlib.Analysis.ODE.ExistUnique.0.ODE_solution_unique_univ._proof_1_2: lean4lean took 1017
+checked 44718 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 44717 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 44717 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Elapsed 591.74 s

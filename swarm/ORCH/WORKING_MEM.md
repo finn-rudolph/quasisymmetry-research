@@ -88,8 +88,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–08 and 31. Witnesses 01–05, 08, 10, 11, 32–35, 41 (two) and 43 proved.
-  Ordinary check PASS, 8,593 declarations on 1de5ea5. Six-kernel checks
-  passed 01–08, 31 and thirteen witnesses (34–35 pending). See their evidence files.
+  Ordinary check PASS, 8,987 declarations on bb7ba18. Six-kernel checks
+  passed 01–08, 31 and all fifteen proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -194,7 +194,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M216 accepted reduction at 8eac080. No gap found. Proved shear closure
   and quartic jet transport for 09. Four open lemmas remain. See the
-  reviewed bracket simplification. Integration pending.
+  reviewed bracket simplification. Merged with M222 at cd865b4.
 
 - M217 merged a5b561e. Assembly 11 from 08–10, witness proved.
   Checked in job 33071447 at 1cb7a0f. Four remaining premises for 11,
@@ -211,10 +211,10 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   passed in job 33076687.
 - M221 local power rule proved at 5201168, merged dcfd89b.
 
-- M222 proved exists_puiseux_order at 58b7239 without series. Awaiting combined build with M216. See M222/result on duplicates of M221 lemmas to deduplicate.
+- M222 proved exists_puiseux_order at 58b7239 without series. Merged with M216 at cd865b4 after job 33078825. Only false_of_place_mw remains for 10 in the main checkout. See M222/result on duplicates of M221 lemmas to deduplicate.
 
 - X183 merged 80eb6f6. Blind packet identical, five files frozen.
-  Job 33077783 passed on 1de5ea5. Review confirms ambient flatness and preservation of
+  Job 33077783 passed on 1de5ea5. Witness replay passed in job 33078781. Review confirms ambient flatness and preservation of
   the given leaves under each finite rotation, open shell required in 35.
 
 - M225 started 2026-12-14 12:13 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. the strength and area disk at rank one. Derive 12 from 06 and 07, including both orientations and the finite equations.
@@ -230,7 +230,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X184 started 2026-12-14 12:53 EST. Astra xhigh, 2-3, 4 GB, 5 h, worktree. formal rotation and the two binormal tests. Write the careful statements of 36–38 with witnesses and application tests.
 
-- M226 started 2026-12-14 12:54 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. assembling circularity at rank one. Derive 16 from the existing statements 08 and 12–15, keeping the assumptions of open lemmas explicit.
+- M226 derived 16 from 08 and open 12–15 at 209f956. Integration pending.
 
 ## Round 23
 
