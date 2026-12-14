@@ -275,3 +275,26 @@ theorem fderiv_res_snd (hr0 : 0 < r) (hr1 : r < 1 / 2) (u : ℝ × ℝ) :
 end
 
 end QS.FillingExample
+
+namespace QS.FillingExample
+
+open Real
+
+theorem sqrt_bounds {t : ℝ} (ht : t ∈ I) : 0 < √t ∧ √t < 1 / 2 := by
+  refine ⟨Real.sqrt_pos.2 ht.1, ?_⟩
+  rw [show (1 / 2 : ℝ) = √(1 / 4) by
+    rw [show (1 / 4 : ℝ) = (1 / 2) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]]
+  exact Real.sqrt_lt_sqrt ht.1.le ht.2
+
+theorem leaf_sqrt {t : ℝ} (ht : t ∈ I) : leaf (U \ Γ) s t = leaf (U \ Γ) s (√t ^ 2) := by
+  rw [Real.sq_sqrt ht.1.le]
+
+theorem isConnected_leaf {t : ℝ} (ht : t ∈ I) : IsConnected (leaf (U \ Γ) s t) := by
+  obtain ⟨h0, h1⟩ := sqrt_bounds ht
+  rw [leaf_sqrt ht, ← (isJointChart_res h0 h1).range_eq]
+  exact isConnected_range (isJointChart_res h0 h1).contDiff.continuous
+
+theorem cross_zero_left (v : E3) : cross 0 v = 0 := by
+  apply ext3 <;> simp [cross_apply0, cross_apply1, cross_apply2]
+
+end QS.FillingExample
