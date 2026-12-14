@@ -68,6 +68,46 @@ theorem cross_cross_self (x y : E3) :
       cross_apply_zero, cross_apply_one, cross_apply_two]
     ring
 
+/-- Two independent vectors orthogonal to `n ≠ 0` have a cross product with nonzero normal
+part. -/
+theorem chart_normal_ne_zero {n x y : E3} (hn : n ≠ 0) (hxn : inner ℝ x n = 0)
+    (hyn : inner ℝ y n = 0) (hind : ∀ α β : ℝ, α • x + β • y = 0 → α = 0 ∧ β = 0) :
+    inner ℝ n (cross x y) ≠ 0 := by
+  have hm0 : inner ℝ n n ≠ 0 := by
+    rw [real_inner_self_eq_norm_sq]; exact pow_ne_zero 2 (norm_ne_zero_iff.mpr hn)
+  intro hj0
+  have hcn := cross_normal n x y
+  rw [hxn, hyn, hj0, zero_smul, zero_smul, zero_smul, add_zero, sub_zero] at hcn
+  have hxy : cross x y = 0 := by
+    rcases smul_eq_zero.mp hcn with h | h
+    · exact absurd h hm0
+    · exact h
+  have hcc := cross_cross_self x y
+  rw [hxy, cross_zero_right] at hcc
+  have h1 := hind (inner ℝ x y) (-(inner ℝ x x))
+    (by rw [neg_smul, ← sub_eq_add_neg]; exact hcc.symm)
+  have hx0 : x = 0 := by
+    have := h1.2
+    rw [neg_eq_zero, real_inner_self_eq_norm_sq] at this
+    exact norm_eq_zero.mp (pow_eq_zero_iff (n := 2) (by norm_num) |>.mp this)
+  have h2 := hind 1 0 (by rw [hx0]; simp)
+  exact one_ne_zero h2.1
+
+/-- A vector orthogonal to `n ≠ 0` in terms of two others (Cramer's rule in the plane). -/
+theorem tangent_combination {n x y z : E3} (hn : n ≠ 0) (hxn : inner ℝ x n = 0)
+    (hyn : inner ℝ y n = 0) (hzn : inner ℝ z n = 0) :
+    inner ℝ n (cross x y) • z = inner ℝ n (cross z y) • x - inner ℝ n (cross z x) • y := by
+  have hm0 : inner ℝ n n ≠ 0 := by
+    rw [real_inner_self_eq_norm_sq]; exact pow_ne_zero 2 (norm_ne_zero_iff.mpr hn)
+  have hdet : inner ℝ z (cross x y) = 0 := by
+    have := det_plane n z x y
+    rw [hzn, hxn, hyn] at this
+    simp only [mul_zero, add_zero] at this
+    exact (mul_eq_zero.mp this).resolve_right hm0
+  have hcr := cramer_plane n z x y
+  rw [hdet, neg_zero, zero_smul, sub_eq_zero] at hcr
+  exact hcr.symm
+
 /-- Pointwise algebra of a joint chart: with both Boozer rows constant, `B / F` has the
 constant coordinates `(cφ, -cθ) / (bθ cφ - bφ cθ)` in the coordinate vectors `X₁, X₂`. -/
 theorem chart_point {b n x y : E3} {bθ bφ cθ cφ : ℝ} (hb : b ≠ 0) (hn : n ≠ 0)
@@ -95,23 +135,7 @@ theorem chart_point {b n x y : E3} {bθ bφ cθ cφ : ℝ} (hb : b ≠ 0) (hn : 
   have hcr := cramer_plane n b x y
   rw [hdet, hcx, hcy, neg_zero, zero_smul] at hcr
   -- j ≠ 0 by independence of the coordinate vectors
-  have hj0 : j ≠ 0 := by
-    intro hj0
-    have hcn := cross_normal n x y
-    rw [hxn, hyn, ← hj, hj0, zero_smul, zero_smul, zero_smul, add_zero, sub_zero] at hcn
-    have hxy : cross x y = 0 := by
-      rcases smul_eq_zero.mp hcn with h | h
-      · exact absurd h hm0
-      · exact h
-    have hcc := cross_cross_self x y
-    rw [hxy, cross_zero_right] at hcc
-    have h1 := hind (inner ℝ x y) (-(inner ℝ x x)) (by rw [neg_smul, ← sub_eq_add_neg]; exact hcc.symm)
-    have hx0 : x = 0 := by
-      have := h1.2
-      rw [neg_eq_zero, real_inner_self_eq_norm_sq] at this
-      exact norm_eq_zero.mp (pow_eq_zero_iff (n := 2) (by norm_num) |>.mp this)
-    have h2 := hind 1 0 (by rw [hx0]; simp)
-    exact one_ne_zero h2.1
+  have hj0 : j ≠ 0 := chart_normal_ne_zero hn hxn hyn hind
   -- pairing with b: m D = j F
   have hD : m * (bθ * cφ - bφ * cθ) = j * inner ℝ b b := by
     have := congrArg (fun v => inner ℝ v b) hcr
@@ -138,6 +162,69 @@ theorem chart_point {b n x y : E3} {bθ bφ cθ cφ : ℝ} (hb : b ≠ 0) (hn : 
       = (1 / (bθ * cφ - bφ * cθ)) • (cφ • x - cθ • y) := by module
     _ = ((inner ℝ b b)⁻¹ * (m / j)) • (cφ • x - cθ • y) := by rw [hcoef]
     _ = (inner ℝ b b)⁻¹ • b := by rw [mul_smul, ← hb']
+
+/-- Points of a chart lie on its leaf. -/
+theorem chart_mem {V : Set E3} {B : E3 → E3} {s : E3 → ℝ} {t : ℝ} {X : ℝ × ℝ → E3}
+    (hX : IsJointChart (leaf V s t) B s X) (u : ℝ × ℝ) : X u ∈ V ∧ s (X u) = t := by
+  have : X u ∈ Set.range X := ⟨u, rfl⟩
+  rw [hX.range_eq] at this
+  exact this
+
+/-- The derivative of a chart is tangent to the leaf. -/
+theorem chart_tangent {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
+    (band : IsRegularBand V B p s I) {t : ℝ} {X : ℝ × ℝ → E3}
+    (hX : IsJointChart (leaf V s t) B s X) (u w : ℝ × ℝ) :
+    inner ℝ (fderiv ℝ X u w) (gradient s (X u)) = 0 := by
+  have hx := (chart_mem hX u).1
+  have hXd : Differentiable ℝ X := hX.contDiff.differentiable (by simp)
+  have hsd : DifferentiableAt ℝ s (X u) :=
+    (band.label.smooth.differentiableOn (by simp)).differentiableAt
+      (band.label.isOpen.mem_nhds hx)
+  rw [real_inner_comm, ← fderiv_eq_inner_gradient]
+  have hsX : s ∘ X = fun _ => t := funext fun u => (chart_mem hX u).2
+  have hc := fderiv_comp u hsd (hXd u)
+  have h0 : fderiv ℝ (fun _ : ℝ × ℝ => t) u = 0 := by simp
+  rw [hsX, h0] at hc
+  have := congrArg (fun L : ℝ × ℝ →L[ℝ] ℝ => L w) hc
+  simpa using this.symm
+
+/-- A linear map on the plane in terms of its columns. -/
+theorem apply_pair (L : ℝ × ℝ →L[ℝ] E3) (α β : ℝ) :
+    L (α, β) = α • L (1, 0) + β • L (0, 1) := by
+  have he : ((α, β) : ℝ × ℝ) = α • ((1 : ℝ), (0 : ℝ)) + β • ((0 : ℝ), (1 : ℝ)) := by
+    ext <;> simp
+  rw [he, map_add, map_smul, map_smul]
+
+/-- The columns of the derivative of a chart are independent. -/
+theorem chart_columns {S : Set E3} {B : E3 → E3} {s : E3 → ℝ} {X : ℝ × ℝ → E3}
+    (hX : IsJointChart S B s X) (u : ℝ × ℝ) (α β : ℝ)
+    (h : α • fderiv ℝ X u (1, 0) + β • fderiv ℝ X u (0, 1) = 0) : α = 0 ∧ β = 0 := by
+  rw [← apply_pair] at h
+  have := hX.immersion u (h.trans (map_zero _).symm)
+  exact ⟨congrArg Prod.fst this, congrArg Prod.snd this⟩
+
+/-- Every vector orthogonal to `∇s` at a point of a chart is a value of its derivative. -/
+theorem chart_tangent_surj {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
+    (band : IsRegularBand V B p s I) {t : ℝ} {X : ℝ × ℝ → E3}
+    (hX : IsJointChart (leaf V s t) B s X) (u : ℝ × ℝ) {z : E3}
+    (hz : inner ℝ z (gradient s (X u)) = 0) : ∃ w, fderiv ℝ X u w = z := by
+  set n := gradient s (X u)
+  have hn : n ≠ 0 := band.label.regular _ (chart_mem hX u).1
+  have hj := chart_normal_ne_zero hn (chart_tangent band hX u (1, 0))
+    (chart_tangent band hX u (0, 1)) (chart_columns hX u)
+  have hc := tangent_combination hn (chart_tangent band hX u (1, 0))
+    (chart_tangent band hX u (0, 1)) hz
+  refine ⟨(inner ℝ n (cross z (fderiv ℝ X u (0, 1))) / inner ℝ n
+      (cross (fderiv ℝ X u (1, 0)) (fderiv ℝ X u (0, 1))),
+    -inner ℝ n (cross z (fderiv ℝ X u (1, 0))) / inner ℝ n
+      (cross (fderiv ℝ X u (1, 0)) (fderiv ℝ X u (0, 1)))), ?_⟩
+  rw [apply_pair]
+  have hz' : z = (inner ℝ n (cross (fderiv ℝ X u (1, 0)) (fderiv ℝ X u (0, 1))))⁻¹ •
+      (inner ℝ n (cross z (fderiv ℝ X u (0, 1))) • fderiv ℝ X u (1, 0) -
+        inner ℝ n (cross z (fderiv ℝ X u (1, 0))) • fderiv ℝ X u (0, 1)) := by
+    rw [← hc, smul_smul, inv_mul_cancel₀ hj, one_smul]
+  conv_rhs => rw [hz']
+  module
 
 /-- In a joint chart `B / F` is a constant vector of angle space. -/
 theorem chart_field_direction {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
