@@ -60,6 +60,8 @@ def kernels(exp, jobs=1):
         "lean4lean": ["lean4lean", "--import", exp],
         "nanoda": ["nanoda_bin", cfg.name],
         "leanchecker": ["leanchecker", "--silent", "--from-export", exp],
+        # not in the default set: leanchecker without --silent, which names the declaration it rejects
+        "leanchecker-verbose": ["leanchecker", "--from-export", exp],
         "leanchecker-paranoid": ["leanchecker-paranoid", "--silent", "--from-export", exp],
         "con-leche": ["con-leche", f"--jobs={jobs}", exp],
         "con-ron": ["con-ron", f"--jobs={jobs}", exp],
