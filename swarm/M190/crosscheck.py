@@ -1,6 +1,6 @@
 """M190: exact comparison of the row data inside the Lean files with the second exporter (X152 transfer.py).
 
-Reads the committed Lean data (lean-pressure/QS/Lib/RowLiftBase.lean for the variable order and
+Reads the committed Lean data (lean-pressure/QS/Data/RowLiftBase.lean for the variable order and
 RowLiftJet*.lean for the scaled rows), decodes the packed codes, divides by the scale, and compares with
 swarm/X152/transfer.py's raw rows (Q2, C32, Q3, C43) and reduced rows (C, M, N), using the variable
 dictionary of cartesian.compare(). Uses cartesian.py only for its variable names and polynomial ring.
@@ -17,7 +17,7 @@ sys.path.insert(0, "swarm/X152")
 import cartesian as X  # noqa: E402
 import transfer  # noqa: E402
 
-LIB = Path("lean-pressure/QS/Lib")
+LIB = Path("lean-pressure/QS/Data")
 TERM = re.compile(r"\(Int\.(ofNat|negSucc) \(nat_lit (\d+)\), nat_lit (\d+)\)")
 
 

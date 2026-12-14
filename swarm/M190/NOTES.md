@@ -1,5 +1,15 @@
-STATUS 02:20 | now: done; result.md written | since last: doubling replay probe (con-ron killed at 4 GB), ring baseline on cert C (not finished in 900 s vs 0.55 s certificate), DiskTerminal simp cleanup (b4f4006); final check.sh PASS (711 decls) | next: none (lane complete). No GAP. Open formal gap: raw rows are generated data, not derived in Lean (cross-checked exactly against X152 transfer.py). lean4lean blocked (olean header mismatch)
+STATUS 02:34 | now: continuation done; fresh result.md (links first_pass.md) | since last: tables moved to QS/Data with 11 draft M190 register rows (789e51a; generator stable, check.sh PASS, crosscheck PASS); lean4lean --import on plain exports accepts row_C/M/N (5.5/12.6/38.9 s, ≤1.88 GB) and rejects a tampered row_C | next: none. No GAP. Open formal gap: raw rows Q2, C32, Q3, C43 are generated data, not derived in Lean
 # M190 notes (pilot G, companion 19)
+
+Continuation (ORCH, first pass preserved as first_pass.md):
+02:20-02:26 item 1: generator routes pure data (RowLiftBase, RowLiftJet*, RowLiftCert*) to QS/Data (QS.Data.*),
+  proof wrappers stay in QS/Lib; ROW lines appended to STATEMENTS.md (rows 29-39, draft M190). Two generator runs:
+  identical sha256 for all 19 outputs; lake build QS ok; check.sh PASS (26 rows, 711 decls). Commit 789e51a.
+  crosscheck.py now reads QS/Data: PASS (measure/crosscheck_789e51a.txt).
+02:27-02:33 item 2: leanexport row_C/M/N at 789e51a -> lean-pressure/scratch/M190_replay/ (gitignored, 26-33 MB;
+  re-export byte-identical). swarm/M190/replay_l4l.py (from M191 kernels.py): lean4lean --import accepts all three,
+  rejects row_C with one guard1_C code +1 (measure/replay_l4l.txt). The olean route of the first pass was the problem.
+02:26 INBOX read: no new messages after 01:59.
 
 Done (lean-pressure, committed):
 - QS/Lib/DiskTerminal.lean: DiskRing (D, dx, dy derivations, x, y); euler_projection; riccati_curl; riccati_forced
