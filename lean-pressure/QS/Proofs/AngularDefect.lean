@@ -18,6 +18,8 @@ identities extend from the punctured region by density (the axis is the range of
 its complement is dense), and `h`, `r_h` vanish on the axis: each is constant along the axis by
 `B`-transport, the axis is a union of orbits, and the orbit mean is zero (X162/geometry §2). -/
 
+public section
+
 namespace QS
 
 open scoped ContDiff
@@ -157,7 +159,7 @@ theorem vanish_on_axis (hF : IsAngularFilling U Γ B p s I)
 end Filling
 
 /-- Companion 03, both parts. -/
-public theorem AngularDefect.proof : AngularDefect := by
+theorem AngularDefect.proof : AngularDefect := by
   refine ⟨fun V B p s I hB hL Φ K Ψ A a hR => regularDefect_of_band hB hL hR, ?_⟩
   intro U Γ B p s I hF Φ K Ψ A a hX
   have hId := angularIdentities_of_filling hF hX

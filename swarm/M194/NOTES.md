@@ -1,8 +1,23 @@
-STATUS 03:18 | now: running check.sh, then result | since last: zero_speed and B h = 0 proved; QS.AngularDefect.proof axioms = propext, Classical.choice, Quot.sound | next: check.sh, result.md
+STATUS 03:22 | now: done, result written | since last: QS.AngularDefect.proof proved (propext, Classical.choice, Quot.sound), check.sh PASS | next: none
 
 # M194 notes
 
-## Plan (route)
+`QS.AngularDefect` (companion 03) is proved in `lean-pressure/QS/Proofs/AngularDefect.lean` with no
+`sorry`. See [result.md](result.md) for the report.
+
+## Files (dependency order)
+
+| File | Content |
+|---|---|
+| `QS/Lib/Vector3.lean` | components of `cross`, `curl`, `divergence`; triple products; `cross_cross_eq`; curl as antisymmetric derivative; `divergence_add/smul/cross/congr`; `curl_gradient_eq_zero`; `divergence_curl_eq_zero`; regularity of `curl`, `gradient`, `cross` |
+| `QS/Lib/PeriodicMean.lean` | `integral_period_shift`; `integral_eq_of_hasDerivAt_period` (integration by parts over a period); `hasDerivAt_weighted_shift` |
+| `QS/Lib/LevelDeriv.lean` | `exists_level_curve` (1D inverse function theorem); `level_deriv_eq`: a function constant on levels of a regular `s` has `dp(∇s)/|∇s|²` constant on each level |
+| `QS/Proofs/AngularDefectFlow.lean` | `IsFreeCircleAction.*`: invariance, period, chain rule for invariant functions, variational equation `hasDerivAt_fderiv_apply`, `hasDerivAt_pullback_form`, smoothness and derivatives of orbit integrals |
+| `QS/Proofs/AngularDefectCurrent.lean` | equilibrium helpers; `IsEquilibrium.curl_eq` (J = λB + F⁻¹ B×∇p); `IsEquilibrium.fderiv_parallelCurrentCoeff` (Bλ = dF(B×∇p)/F² from div J = 0) |
+| `QS/Proofs/AngularDefectBand.lean` | Part 1: Cartan, averaged, lie_eq, means, fluctuation, K r_h, zero speed, Bλ invariance, B h = 0, `regularDefect_of_band` |
+| `QS/Proofs/AngularDefect.lean` | Part 2: density of Γᶜ, extension of identities, Γ invariant, `vanish_on_axis`; `QS.AngularDefect.proof` |
+
+## Route (as implemented)
 
 Part 1 (band V):
 - smoothness: `ContDiffOn.parametric_intervalIntegral` (Mathlib) on `V ×ˢ [0,2π]`, integrand composed with `Prod.swap`.
