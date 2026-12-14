@@ -35,8 +35,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 M206 reserved for [the action, defect and strength witnesses](../../swarm/M206/BRIEF.md), Opus xhigh.
 
-X178 reserved for [the particular branch 20–23](../../swarm/X178/BRIEF.md), Astra xhigh.
-
 M208 reserved for [extension of the action in 05](../../swarm/M208/BRIEF.md), Opus xhigh.
 
 X179 reserved for [the active clock branch 24–26](../../swarm/X179/BRIEF.md), Astra xhigh.
@@ -77,3 +75,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M204 | periodic moment rigidity | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 05:39, 5 h | ENDED. [Witness and constant case accepted](../../swarm/M204/REVIEW.md). Two mixed-arc lemmas open in 10. [All six witness replays passed](../../swarm/M204/evidence/replay.txt). 112 turns, 2,184,969 ms, $11.19 reported. Astra xhigh 1,316,569 tokens. |
 | M205 | input polynomials of the pressure equations | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 05:42, 5 h | RUNNING. [Brief](../../swarm/M205/BRIEF.md). Derive the four table inputs from the recurrence in 19 using M201's model. |
 | M207 | Taylor series of smooth pressure data | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 06:23, 5 h | RUNNING. [Brief](../../swarm/M207/BRIEF.md). Begin the field library with the real and complex series operations and the mixed arc of 10. |
+| X178 | the particular pressure branch | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 06:39, 5 h | RUNNING. [Brief](../../swarm/X178/BRIEF.md). Careful statements 20–23. Fable 5.2 xhigh blind review queued. |
