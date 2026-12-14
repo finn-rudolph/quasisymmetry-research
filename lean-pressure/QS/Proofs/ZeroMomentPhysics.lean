@@ -1,0 +1,70 @@
+module
+
+public import QS.Proofs.ZeroMomentCore
+
+/-! The physical derivation of X156/moments at a zero primitive Hessian (lane M216, companion 09):
+the steps still open, as named lemmas with exact statements.
+
+All take the full hypotheses of 09 (`Setting`); those about one parametrization also take a
+one-turn magnetic parametrization `η` of the core (`IsAxisParam`) and the core value `lam` of
+`λ = (curl B)·B/|B|²` (constant on `Γ`, proved in `Setting.exists_current`). Notation along `η`:
+`k` the curvature, `w = k²`, `x = k'/k`, `y = τ - lam/2` (`wf`, `xf`, `yf`), `T = B/|B|`,
+`V = T × D_T T` (`= kL` on `Γ`), `W = N/k` (`normalField` spatially), `ν = 1/w`.
+
+* `trace_core`: X156 (3) on `Γ`, `4E' = Vλ` along `η` for `E = x² + y² + w/4`.
+* `bracket_second_order`: `[T, V] = O₂`. From it `ZeroMomentSecondOrder` proves `T(Vλ) = O₂`,
+  and `ZeroMomentCurrents` proves `first_transport` (`T(V(Vλ)) = 0`) and `second_transport`
+  (`T(Z(Vλ)) = 0`) with the brackets `[B, V] = 0` and `[B, W] = -2B + (2y/w)V` on `Γ`.
+* (`exists_quartic` is proved in `ZeroMomentQuartic` from the two jet lemmas of
+  `ZeroMomentJets`.)
+* `first_moment`, `second_moment`: the two equations X156 (8), from (4), (6), (7). -/
+
+public section
+
+namespace QS.ZeroMoment
+
+open scoped ContDiff
+
+variable {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {Φ : ℝ → E3 → E3}
+  {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ} {A₀ Ψ₀ σ : ℝ}
+
+/-- X156 (3) restricted to the core: `4E' = Vλ`, since `Δξ` vanishes there. Open. -/
+theorem trace_core (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) {η : ℝ → E3} {P : ℝ}
+    (hη : IsAxisParam Γ B η P) {lam : ℝ} (hlam : ∀ x ∈ Γ, parallelCurrentCoeff B x = lam)
+    (l : ℝ) :
+    4 * deriv (fun l => Moments.r (xf η) (yf η lam) l + wf η l / 4) l =
+      Moments.Vlambda B (η l) := sorry
+
+/-- `[T, V] = O₂` (X156 line 75, "the frame gives `[T, V] = O₂`"): the first derivative of the
+bracket `[T, V] = DV·T - DT·V` vanishes on the core. Its value there is zero
+(`bracket_tangent`). Open: it needs the frame matrix `DT|_{N,L}` of `frame_core` in the tube
+to first transverse order, i.e. the second-order jet of `B` on the core. -/
+theorem bracket_second_order (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) :
+    ∀ x ∈ Γ, fderiv ℝ (fun z => fderiv ℝ (Moments.V B) z (fieldTangent B z) -
+      fderiv ℝ (fieldTangent B) z (Moments.V B z)) x = 0 := sorry
+
+/-- X156 (8), first row: `4(VE)' = V²λ + VΔξ`, `VE = -2S'` and (7). Open. -/
+theorem first_moment (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) {η : ℝ → E3} {P : ℝ}
+    (hη : IsAxisParam Γ B η P) {lam : ℝ} (hlam : ∀ x ∈ Γ, parallelCurrentCoeff B x = lam)
+    {E : ℝ} (hE : ∀ l, Moments.r (xf η) (yf η lam) l = E - wf η l / 4)
+    {m : ℝ → ℝ} (hm : ∀ l, HasDerivAt m (2 * yf η lam l / wf η l) l)
+    {a₄ b₄ c₄ d₄ e₄ : ℝ} (hQ : Moments.HasQuartic Ψ η m a₄ b₄ c₄ d₄ e₄) (l : ℝ) :
+    deriv (deriv (Moments.S E (xf η) (yf η lam))) l =
+      wf η l * (3 / A₀ * c₄ + 2 * (3 / A₀ * d₄) * m l +
+        3 / A₀ * e₄ * (m l ^ 2 + (wf η l)⁻¹ ^ 2)) -
+      fderiv ℝ (Moments.Vlambda B) (η l) (Moments.V B (η l)) / 8 := sorry
+
+/-- X156 (8), second row: `4(ZE)' = ZVλ + ZΔξ`, `ZE = WE - mVE` with (6), and (7). Open. -/
+theorem second_moment (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) {η : ℝ → E3} {P : ℝ}
+    (hη : IsAxisParam Γ B η P) {lam : ℝ} (hlam : ∀ x ∈ Γ, parallelCurrentCoeff B x = lam)
+    {γ : ℝ} (hγ : ∀ x ∈ Γ, fderiv ℝ (parallelCurrentCoeff B) x (normalField B x) = γ)
+    {E : ℝ} (hE : ∀ l, Moments.r (xf η) (yf η lam) l = E - wf η l / 4)
+    {m : ℝ → ℝ} (hm : ∀ l, HasDerivAt m (2 * yf η lam l / wf η l) l)
+    {a₄ b₄ c₄ d₄ e₄ : ℝ} (hQ : Moments.HasQuartic Ψ η m a₄ b₄ c₄ d₄ e₄) (l : ℝ) :
+    deriv (Moments.T E (2 * E ^ 2 - lam ^ 2 * E / 2) lam (lam - γ / 2) (wf η) (xf η)
+        (yf η lam) m) l =
+      wf η l * (3 / A₀ * b₄ + 2 * (3 / A₀ * c₄) * m l +
+        3 / A₀ * d₄ * (m l ^ 2 + (wf η l)⁻¹ ^ 2)) -
+      fderiv ℝ (Moments.Vlambda B) (η l) (Moments.W η l - m l • Moments.V B (η l)) / 8 := sorry
+
+end QS.ZeroMoment
