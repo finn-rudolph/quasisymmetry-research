@@ -38,8 +38,6 @@ M199 reserved for [the force-free witness of 43](../../swarm/M199/BRIEF.md), Opu
 
 M201 reserved for [the derivation and guards for the pressure rows](../../swarm/M201/BRIEF.md), Opus xhigh after M200.
 
-M202 reserved for [the angular action from the joint atlas](../../swarm/M202/BRIEF.md), Opus xhigh.
-
 X177 reserved for [the rank-one statements](../../swarm/X177/BRIEF.md), Astra xhigh.
 
 Next free IDs: M203 (Claude), X178 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
@@ -70,3 +68,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M200 | faster certificates for all three reduced pressure rows | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 03:52, 5 h | RUNNING. [Brief](../../swarm/M200/BRIEF.md). Separate multiplier data and test the original C, M and N statements against smaller certificates. |
 | M198 | smooth dependence of the flow on initial conditions | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 04:36, 5 h | ENDED. [Smooth flow theorem and 01 proved](../../swarm/M198/result.md). Three standard axioms only. 135 turns, 1,838,903 ms, $10.88 reported. |
 | X176 | periodic moments and circularity at rank zero | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 04:41, 5 h | REVIEWING. Drafts 09 and 11 and witnesses at c24f09c. Astra 9,045,565 tokens. Fable 5.2 xhigh since 04:55. |
+| M202 | the smooth angular action on a regular band | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 05:09, 5 h | RUNNING. [Brief](../../swarm/M202/BRIEF.md). Prove 02 using the atlas of 01 now verified. |

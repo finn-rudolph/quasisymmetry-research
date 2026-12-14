@@ -23,3 +23,8 @@ alter any frozen module or the proof of 01.
 
 Run `swarm/sw lean-pressure M202 check.sh`, commit named files and use
 `swarm/sw sync M202` for the lane files.
+
+## Setup
+
+Opus xhigh, 4-7, 4 GB, worktree `~/Code/mhd_wt/M202`. Time limit
+5 hours from 2026-12-14 05:09 EST.
