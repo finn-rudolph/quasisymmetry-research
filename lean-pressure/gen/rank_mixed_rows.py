@@ -625,13 +625,54 @@ noncomputable section
     print('wrote', path, hashlib.sha256(open(path, 'rb').read()).hexdigest())
 
 
+def multipliers():
+    """ident(R32) = (w/6) D^2 R20 on free jets (L with e != 0): the multipliers of R20, D R20, D^2 R20
+    are found by peeling the pivots f2_3, f2_2, f2_1 (each with coefficient 2k^2)."""
+    global DER
+    DER = setup()
+    R, _ = rows(3)
+    sp = dict(h=1, j=0, d3=0)
+    DER = {n_: specialize(f, **sp) for n_, f in DER.items()}
+    e, I, Pp = g['e'], g['I'], g['P']
+    H22, H13, v = g['H22'], g['H13'], g['H04']
+    w = K
+    mm = -s
+    x = L0
+    y = tau - I
+    G = red(x * x + y * y)
+    Ee = red(G + w * fmpq(1, 4))
+    S = red(x * Dc(y) - y * Dc(x) + (Ee + G) * y)
+    a = red(Dc(S) + 3 * e * fmpq(1, 2) * (w * mm * y - x))
+    phi = red(w * (H22 * fmpq(1, 2) + 3 * H13 * mm * fmpq(1, 2) + 3 * v * mm * mm) + 3 * v * iK
+              + e * (2 * w * y + w * (2 * I + Pp * fmpq(1, 2) - fmpq(1, 2)) - I ** 2 + G) * fmpq(1, 4))
+    Q = red(4 * Dc(Ee) + 2 * e * w * mm)
+    R32 = specialize(R[(3, 2)], **sp)
+    R20 = specialize(R[(2, 0)], **sp)
+    ident = red(R32 + 4 * (Dc(a) - phi) + 2 * I * Dc(Q) + (2 * y * Dc(Q) - (2 * x * y - Dc(y)) * Q) * fmpq(1, 3))
+    DR = [R20, Dc(R20), Dc(Dc(R20))]
+    cs = [ZERO, ZERO, ZERO]
+    rest = ident
+    for i, var in [(2, 'f2_3'), (1, 'f2_2'), (0, 'f2_1')]:
+        assert red(DR[i].derivative(idx[var]) - 2 * K) == 0 and DR[i].degrees()[idx[var]] == 1
+        coef = rest.derivative(idx[var])
+        assert coef.degrees()[idx[var]] <= 0, 'ident not affine in ' + var
+        cs[i] = red(coef * iK * fmpq(1, 2))
+        rest = red(rest - cs[i] * DR[i])
+        assert rest.degrees()[idx[var]] <= 0
+    assert rest == 0, f'remainder {len(rest)} terms'
+    assert cs[0] == 0 and cs[1] == 0 and red(6 * cs[2] - K) == 0
+    print('ident(R32) = (w/6) D^2 R20 exactly on free jets: OK')
+
+
 if __name__ == '__main__':
     mode = sys.argv[1] if len(sys.argv) > 1 else '--check'
     if mode == '--check':
         main(4)
         reduced()
+        multipliers()
     elif mode == '--emit':
         import os
         conv = reduced()
         here = os.path.dirname(os.path.abspath(__file__))
         emit(conv, os.path.join(here, '..', 'QS', 'Data', 'RankMixedRowData.lean'))
+

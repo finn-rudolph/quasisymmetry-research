@@ -34,3 +34,4 @@ fd2: 15 terms in the state variables, uses ['I', 'P', 'a3', 'e', 'iw', 'm', 'x0'
 r31: 55 terms in the state variables, uses ['H04', 'H13', 'H22', 'H31', 'I', 'P', 'e', 'f', 'iw', 'm', 'w', 'x0', 'x1', 'x2', 'x3', 'y0', 'y1', 'y2', 'y3']
 r42: 331 terms in the state variables, uses ['A1', 'H04', 'H05', 'H13', 'H14', 'H22', 'H23', 'H31', 'H32', 'I', 'P', 'P1', 'a3', 'e', 'f', 'iw', 'm', 'w', 'x0', 'x1', 'x2', 'x3', 'x4', 'x5', 'y0', 'y1', 'y2', 'y3', 'y4', 'y5']
 r43: 239 terms in the state variables, uses ['H04', 'H05', 'H13', 'H14', 'H22', 'H23', 'H31', 'I', 'P', 'a3', 'e', 'f', 'iw', 'm', 'w', 'x0', 'x1', 'x2', 'x3', 'x4', 'x5', 'y0', 'y1', 'y2', 'y3', 'y4', 'y5']
+ident(R32) = (w/6) D^2 R20 exactly on free jets: OK
