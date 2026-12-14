@@ -5,6 +5,7 @@ public import QS.Lib.RowLiftStepsC
 public import QS.Lib.RowLiftStepsM
 public import QS.Lib.RowLiftStepsQ2
 public import QS.Lib.RowLiftSound
+public import QS.Lib.RowLiftRates
 import Mathlib.Tactic.LinearCombination
 
 /-! The reduced row `N` of X151 as a guarded elimination: kernel check and meaning.
@@ -63,5 +64,39 @@ theorem row_N {A : Type*} [CommRing A] (x : ℕ → A) (δ : Derivation ℤ A A)
   have gN : eval x guardN = x i_nu * x i_ni - 1 := eval_guard x (by decide)
   rw [gK, gN] at h
   linear_combination h - eval x guard1_N * hk - eval x guard2_N * hn
+
+/-- **Row `N`** in a model of the disk derivation (`Model`: the rates of `swarm/X162/cartesian.py`
+as symbolic equations, the constants, the guards). -/
+theorem row_N_model {A : Type*} [CommRing A] (x : ℕ → A) (δ : Derivation ℤ A A) (h : Model x δ) :
+    eval x mult_N_0 * eval x jet_C43_0 +
+      eval x mult_N_1 * δ (δ (δ (δ (eval x jet_Q2_0)))) +
+      eval x mult_N_2 * δ (δ (δ (eval x jet_Q2_0))) +
+      eval x mult_N_3 * δ (δ (eval x jet_Q2_0)) +
+      eval x mult_N_4 * δ (eval x jet_Q2_0) +
+      eval x mult_N_5 * eval x jet_Q2_0 +
+      eval x mult_N_6 * δ (δ (δ (eval x jet_Q2_0))) +
+      eval x mult_N_7 * δ (δ (eval x jet_Q2_0)) +
+      eval x mult_N_8 * δ (eval x jet_Q2_0) +
+      eval x mult_N_9 * eval x jet_Q2_0 +
+      eval x mult_N_10 * δ (eval x jet_C_0) +
+      eval x mult_N_11 * eval x jet_Q2_0 +
+      eval x mult_N_12 * eval x jet_C_0 +
+      eval x mult_N_13 * δ (eval x jet_Q2_0) +
+      eval x mult_N_14 * δ (δ (eval x jet_Q2_0)) +
+      eval x mult_N_15 * δ (δ (eval x jet_C_0)) +
+      eval x mult_N_16 * δ (δ (δ (eval x jet_Q2_0))) +
+      eval x mult_N_17 * eval x jet_Q2_0 +
+      eval x mult_N_18 * δ (eval x jet_Q2_0) +
+      eval x mult_N_19 * δ (δ (eval x jet_Q2_0)) +
+      eval x mult_N_20 * δ (δ (δ (eval x jet_Q2_0))) +
+      eval x mult_N_21 * eval x jet_Q2_0 +
+      eval x mult_N_22 * δ (eval x jet_Q2_0) +
+      eval x mult_N_23 * δ (δ (eval x jet_Q2_0)) +
+      eval x mult_N_24 * δ (eval x jet_M_0) +
+      eval x mult_N_25 * eval x jet_M_0 +
+      eval x mult_N_26 * eval x jet_C_0 +
+      eval x mult_N_27 * δ (eval x jet_C_0) +
+      eval x mult_N_28 * eval x jet_N_0 = 0 :=
+  row_N x δ h.rates_ok h.consts_ok h.guard_k h.guard_nu
 
 end QS.RowLift

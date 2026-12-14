@@ -4,6 +4,7 @@ public import QS.Lib.RowLiftCertM
 public import QS.Lib.RowLiftStepsC32
 public import QS.Lib.RowLiftStepsQ2
 public import QS.Lib.RowLiftSound
+public import QS.Lib.RowLiftRates
 import Mathlib.Tactic.LinearCombination
 
 /-! The reduced row `M` of X151 as a guarded elimination: kernel check and meaning.
@@ -40,5 +41,17 @@ theorem row_M {A : Type*} [CommRing A] (x : ℕ → A) (δ : Derivation ℤ A A)
   have gN : eval x guardN = x i_nu * x i_ni - 1 := eval_guard x (by decide)
   rw [gK, gN] at h
   linear_combination h - eval x guard1_M * hk - eval x guard2_M * hn
+
+/-- **Row `M`** in a model of the disk derivation (`Model`: the rates of `swarm/X162/cartesian.py`
+as symbolic equations, the constants, the guards). -/
+theorem row_M_model {A : Type*} [CommRing A] (x : ℕ → A) (δ : Derivation ℤ A A) (h : Model x δ) :
+    eval x mult_M_0 * eval x jet_Q3_0 +
+      eval x mult_M_1 * eval x jet_C32_0 +
+      eval x mult_M_2 * δ (eval x jet_C32_0) +
+      eval x mult_M_3 * eval x jet_Q2_0 +
+      eval x mult_M_4 * δ (eval x jet_Q2_0) +
+      eval x mult_M_5 * δ (δ (eval x jet_Q2_0)) +
+      eval x mult_M_6 * eval x jet_M_0 = 0 :=
+  row_M x δ h.rates_ok h.consts_ok h.guard_k h.guard_nu
 
 end QS.RowLift

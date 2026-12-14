@@ -303,17 +303,72 @@ def write_lean(order, var, idx, rate_vars, const_vars, jets, need, certs, rec, t
     s += f"def nvars : ℕ := {len(var)}\n\n"
     for v in ["k", "ki", "nu", "ni"]:
         s += f"/-- The index of `{v}`. -/\ndef i_{v} : ℕ := {idx[v]}\n\n"
+    rv = sorted(rate_vars, key=lambda v: idx[v])
+    for v in rv:
+        s += (f"/-- `D {v}` of `swarm/X162/cartesian.py`. -/\ndef rate_{v} : CPoly :=\n  ["
+              + ", ".join(f"({lit_int(c)}, nat_lit {m})" for c, m in terms(X.rates[v])) + "]\n\n")
     s += "/-- The derivation `D` of `swarm/X162/cartesian.py` on the variables that occur in a differentiated jet:\n"
     s += "(variable, `D variable`). -/\n"
-    s += "def rates : List (ℕ × CPoly) :=\n  [" + ",\n   ".join(
-        f"({idx[v]}, [" + ", ".join(f"({lit_int(c)}, nat_lit {m})" for c, m in terms(X.rates[v])) + "])"
-        for v in sorted(rate_vars, key=lambda v: idx[v])) + "]\n\n"
+    s += "def rates : List (ℕ × CPoly) :=\n  [" + ",\n   ".join(f"({idx[v]}, rate_{v})" for v in rv) + "]\n\n"
     s += ("/-- The other variables of the differentiated jets: profile constants, `nu = n`, `ni = 1/n`. -/\n"
           "def consts : List ℕ := [" + ", ".join(str(idx[v]) for v in const_vars) + "]\n\n")
     s += ("/-- The guard `k ki - 1`. -/\ndef guardK : CPoly := [(-1, 0), (1, 256 ^ i_k + 256 ^ i_ki)]\n\n"
           "/-- The guard `nu ni - 1`. -/\ndef guardN : CPoly := [(-1, 0), (1, 256 ^ i_nu + 256 ^ i_ni)]\n\n")
     s += "end\n\nend QS.RowLift" + sfx + "\n"
     files[f"RowLift{sfx}Base"] = s
+    # the model: symbolic hypotheses, one named field per variable
+    def expr(f):
+        out = []
+        for c, mon in zip(f.coeffs(), f.monoms()):
+            fac = []
+            for s0, e in zip(X.names, mon):
+                if e:
+                    fac.append(f"x {idx[s0]}" + (f" ^ {e}" if e > 1 else ""))
+            c = int(c)
+            body = " * ".join(fac) if fac else "1"
+            out.append((c, body if abs(c) == 1 else f"{abs(c)} * {body}"))
+        txt = ("-" if out[0][0] < 0 else "") + out[0][1]
+        for c, b in out[1:]:
+            txt += (" - " if c < 0 else " + ") + b
+        return txt
+    s = header([f"QS.Lib.RowLift{sfx}Base", "QS.Lib.RowLiftSound"],
+               f"The symbolic hypotheses of the reduced-row theorems (order {order}).", sfx)
+    s = s.replace("@[expose] public section", "public section").replace("noncomputable section\n\n", "")
+    s = s.replace("public import QS.Lib.RowLiftSound", "public import QS.Lib.RowLiftSound\nimport Mathlib.Tactic.Ring")
+    names = " ".join(f"{i} = {v}" for i, v in enumerate(var))
+    s += (f"/-- A model of the disk derivation of `swarm/X162/cartesian.py` at the values `x` (variable `i` is\n"
+          f"`x i`: {names}): the derivation `δ` acts on the variables as cartesian's `D`, kills the profile\n"
+          f"constants, and the guards hold. -/\n"
+          f"structure Model {{A : Type*}} [CommRing A] (x : ℕ → A) (δ : Derivation ℤ A A) : Prop where\n")
+    for v in rv:
+        s += f"  /-- `D {v} = {str(X.rates[v])}` -/\n  d_{v} : δ (x {idx[v]}) = {expr(X.rates[v])}\n"
+    for v in const_vars:
+        s += f"  /-- `{v}` is constant. -/\n  d_{v} : δ (x {idx[v]}) = 0\n"
+    s += (f"  /-- `k ki = 1`. -/\n  guard_k : x {idx['k']} * x {idx['ki']} = 1\n"
+          f"  /-- `nu ni = 1`. -/\n  guard_nu : x {idx['nu']} * x {idx['ni']} = 1\n\n")
+    for v in rv:
+        n = max(idx[X.names[i]] for i, e in enumerate(X.rates[v].degrees()) if e > 0) + 1
+        s += (f"set_option linter.unusedTactic false in\n"
+              f"theorem eval_rate_{v} {{A : Type*}} [CommRing A] (x : ℕ → A) :\n"
+              f"    eval x rate_{v} = {expr(X.rates[v])} := by\n"
+              f"  simp (disch := norm_num) only [rate_{v}, eval_cons, eval_nil, mono_eq_prod_lt x (n := {n}),\n"
+              f"    Finset.prod_range_succ, Finset.prod_range_zero, digit]\n  norm_num\n  try ring\n\n")
+    alts = " | ".join(["rfl"] * len(rv))
+    s += ("/-- The data form of the rates. -/\n"
+          "theorem Model.rates_ok {A : Type*} [CommRing A] {x : ℕ → A} {δ : Derivation ℤ A A} (h : Model x δ) :\n"
+          "    ∀ c ∈ rates, eval x c.2 = δ (x c.1) := by\n"
+          "  intro c hc\n  simp only [rates, List.mem_cons, List.mem_nil_iff, or_false] at hc\n"
+          f"  rcases hc with {alts}\n"
+          + "".join(f"  · exact (eval_rate_{v} x).trans h.d_{v}.symm\n" for v in rv) + "\n")
+    alts = " | ".join(["rfl"] * len(const_vars))
+    s += ("/-- The constants. -/\n"
+          "theorem Model.consts_ok {A : Type*} [CommRing A] {x : ℕ → A} {δ : Derivation ℤ A A} (h : Model x δ) :\n"
+          "    ∀ j ∈ consts, δ (x j) = 0 := by\n"
+          "  intro j hj\n  simp only [consts, List.mem_cons, List.mem_nil_iff, or_false] at hj\n"
+          f"  rcases hj with {alts}\n"
+          + "".join(f"  · exact h.d_{v}\n" for v in const_vars) + "\n")
+    s += "end QS.RowLift" + sfx + "\n"
+    files[f"RowLift{sfx}Rates"] = s
     # jets, one file per label
     for l, top in need.items():
         s = header([f"QS.Lib.RowLift{sfx}Base"],
@@ -373,7 +428,7 @@ def write_lean(order, var, idx, rate_vars, const_vars, jets, need, certs, rec, t
     for r, c in certs.items():
         used = sorted({l for _, (l, j) in c["pairs"] if j > 0})
         s = chk_header([f"QS.Lib.RowLift{sfx}Cert{r}"] + [f"QS.Lib.RowLift{sfx}Steps{l}" for l in used]
-                       + ["QS.Lib.RowLiftSound"],
+                       + ["QS.Lib.RowLiftSound", f"QS.Lib.RowLift{sfx}Rates"],
                        f"The reduced row `{r}` of X151 as a guarded elimination: kernel check and meaning.",
                        private=["Mathlib.Tactic.LinearCombination"])
         s += f"theorem sum_{r} : checkSum cert_{r} = true := by\n  decide +kernel\n\n"
@@ -396,6 +451,11 @@ def write_lean(order, var, idx, rate_vars, const_vars, jets, need, certs, rec, t
               "  have gN : eval x guardN = x i_nu * x i_ni - 1 := eval_guard x (by decide)\n"
               "  rw [gK, gN] at h\n"
               f"  linear_combination h - eval x guard1_{r} * hk - eval x guard2_{r} * hn\n\n")
+        s += (f"/-- **Row `{r}`** in a model of the disk derivation (`Model`: the rates of `swarm/X162/cartesian.py`\n"
+              f"as symbolic equations, the constants, the guards). -/\n"
+              f"theorem row_{r}_model {{A : Type*}} [CommRing A] (x : ℕ → A) (δ : Derivation ℤ A A) (h : Model x δ) :\n"
+              f"    {lhs} = 0 :=\n"
+              f"  row_{r} x δ h.rates_ok h.consts_ok h.guard_k h.guard_nu\n\n")
         s += "end QS.RowLift" + sfx + "\n"
         files[f"RowLift{sfx}Row{r}"] = s
     for name, text in files.items():

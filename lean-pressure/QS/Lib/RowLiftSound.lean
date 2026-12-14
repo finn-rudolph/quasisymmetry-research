@@ -79,6 +79,15 @@ theorem suppOk_spec {allowed : List ℕ} {n N : ℕ} (h : suppOk allowed n N = t
 theorem dropVar_zero (j : ℕ) : dropVar 0 j = 0 := by
   simp [dropVar, digit_zero_left]
 
+/-- A monomial whose code is below `256 ^ n` is the product over its first `n` digits. -/
+theorem mono_eq_prod_lt {M : Type*} [CommMonoid M] (x : ℕ → M) {m n : ℕ} (h : m < 256 ^ n) :
+    mono x m = ∏ i ∈ Finset.range n, x i ^ digit m i := by
+  rw [mono_eq_prod x (le_max_left m n)]
+  refine (Finset.prod_subset (Finset.range_subset_range.mpr (le_max_right m n)) fun i _ hi => ?_).symm
+  have hlt : m < 256 ^ i :=
+    lt_of_lt_of_le h (Nat.pow_le_pow_right (by norm_num) (by simpa using hi))
+  simp [digit, Nat.div_eq_of_lt hlt]
+
 variable {A : Type*} [CommRing A]
 
 /-- **One jet step.** The checked derivative of `P` is the value of `δ` at `P`, for every derivation `δ` that
