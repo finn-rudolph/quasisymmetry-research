@@ -139,7 +139,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M209 started 2026-12-14 07:45 EST. Opus xhigh, 2-3, 5 GB, 5 h, worktree. time and memory of degree-three input checks. Compare the M205 stages with fewer splits. Large tests on cluster.
 
-- X179 started 2026-12-14 07:46 EST. Astra xhigh, 0-1, 4 GB, 5 h, worktree. the active clock and cubic transport. Careful statements 24–26. Fable 5.2 xhigh blind review queued.
+- X179 in review. Drafts 24–26 and witnesses at 443a23f. Astra 13,572,592 tokens. Fable 5.2 xhigh since 08:19. 7 draft files.
 
 - M213 started 2026-12-14 07:46 EST. Opus xhigh, 12-13, 4 GB, 5 h, worktree. the quartic input for C₄₃. Extend sources and rates. Use M205 referee reductions and cluster for larger checks.
 
