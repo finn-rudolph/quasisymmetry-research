@@ -1,35 +1,40 @@
-STATUS 06:09 | now: last open lemma = G = 0 at interior points of straight arcs of the axis (rest of X72 v5) | since last: two-sign maximum principle; G = 0 at curved points under the two-term condition; check PASS. (Earlier status times 06:55/07:32 were wrong guesses; real times ~05:55/06:00.) | next: attack straight arcs
+STATUS 06:30 | now: 04 PROVED sorry-free (axioms propext/choice/Quot.sound only); check PASS | since last: straight arcs of the axis by integral curves of Z_F (M198 flows), pairing lemma made independent of G, X72 v5 in potential form G = k(s) Z_F s | next: tidy, record observations, write result.md
 
 # M203 notes
 
 Lane: prove frozen companion 04 `QS.AxialStrength` in `lean-pressure/QS/Proofs/AxialStrength.lean`.
 Helper modules `lean-pressure/QS/Proofs/AxialStrength*.lean`, namespace `QS.Axial`.
+No INBOX so far.
 
-## Proof tree (commit after 06:50)
+## Proof tree (06:30, all sorry-free)
 
 - `AxialStrength.proof` = `field_strength_eq_zero_on_axis` (G = B·∇F = 0 on Γ)
-  + `hasAxialStrength_of_field_strength_eq_zero` (sorry-free) + `pairing_eventually_ne_zero`.
-- `AxialStrengthLeaves` (sorry-free): frontier of `inside t` ⊆ leaf; two rays; leaves near every core
+  + `hasAxialStrength_of_field_strength_eq_zero` + `pairing_eventually_ne_zero`.
+- `AxialStrengthLeaves`: frontier of `inside t` ⊆ leaf; two rays; leaves near every core
   point (Γᶜ dense, Sard-type lemma of Mathlib); `fderiv_eq_zero_of_leafwise` (dp = 0 on Γ).
-- `AxialStrengthAxis` (sorry-free): constancy along the axis orbit, B·∇p = 0, DT(B) = |B| c,
-  c = DB B / F where G = 0, ∇F = 2 DB B where dp = 0, a closed field line has a curved point.
-- `AxialStrengthCore`: undivided identity A G + a Z_F s = 0 (no division); case a has zeros on small
-  leaves (proved); case a ≠ 0 below t₁ → X72 v5 with C = -A/a (OPEN:
-  `field_strength_eq_zero_of_two_term`); pairing: `cross_field_eq_zero_of_tangent_leaves`
-  (PROVED in `AxialStrengthTangent`: continuous Z tangent to arbitrarily small leaves ⇒ Z ∥ B on Γ),
-  then the curved point argument (proved).
-- `AxialStrengthCurve` (sorry-free): closed curve values equal ⇒ parameters differ by kL; tangent cone
+- `AxialStrengthAxis`: constancy along the axis orbit, B·∇p = 0, DT(B) = |B| c,
+  c = DB B / F where G = 0, ∇F = 2 DB B where dp = 0, a closed field line has a curved point,
+  Z_F ∦ B at curved points.
+- `AxialStrengthCurve`: closed curve values equal ⇒ parameters differ by kL; tangent cone
   `|⟨y - x₀, e⟩| ≤ ε|y - x₀|` near x₀ on Γ for e ⊥ B(x₀).
-- `AxialStrengthTangent` (sorry-free): maximum principle with φ = ⟨w, y-x₀⟩ - M|y-x₀|² on a small
+- `AxialStrengthTangent`: maximum principle with φ = ⟨w, y-x₀⟩ - M|y-x₀|² on a small
   tangent leaf in a ball; Lagrange multipliers (Mathlib `exists_multipliers_of_hasStrictFDerivAt_1d`).
-  Replaces the Z_F-flow argument of X162 §2.
-
-- Two-sign maximum principle `exists_leaf_fderiv_pos` (AxialStrengthTangent): Z continuous, Z(x₀) ∦ B(x₀)
-  ⇒ every small leaf has points near x₀ with Z s > 0. With Z_F and -Z_F: `field_strength_eq_zero_of_two_term_curved`.
-- Open now: `field_strength_eq_zero_of_two_term_straight` (only interior points of straight arcs of Γ;
-  vacuous for analytic B).
+  Replaces the Z_F-flow argument of X162 §2. Two-sign version `exists_leaf_fderiv_pos`.
+- `AxialStrengthCore`: undivided identity A G + a Z_F s = 0; regularity; axial data from G = 0;
+  `field_strength_eq_zero_of_potential_curved` (G = k(s) Z_F s ⇒ G = 0 at curved points, two-sign
+  maximum principle); `pairing_eventually_ne_zero` (A ≠ 0 on small leaves, independent of G: tangency
+  lemma + curved point + `cross_drift_field_ne_zero`).
+- `AxialStrengthFlow`: with A ≠ 0 below t₀, G = k(s) Z_F s, k = -a/A, R = ∫ k, ρ = R∘s, Z_F ρ = G.
+  `potential_cauchy`: integral curve of Z_F from a curved point leaves Γ at once (tangent cone),
+  R∘s Lipschitz along it, its labels fill an end of I (IVT) ⇒ R Cauchy at the core end.
+  `field_strength_eq_zero_of_potential_straight`: at a straight point Z_F = 0 on the arc; curves from
+  nearby points stay near x₀ for time τ (continuous dependence + compactness), avoid Γ (backward
+  uniqueness at rest points), ρ changes by τ G(c) ≈ τ G(x₀) but R varies by < τ|G(x₀)|/2 there.
+  No coarea, divergence theorem or leaf measure (route departure from X72).
 
 ## Uses of estimates on small leaves (brief asks to track)
 - pressure_critical: `two_rays` on leaves below `min t t₁`; only leaf constancy of p.
-- case a = 0: `exists_leaf_near` + continuity of G.
-- open lemmas: see docstrings.
+- pairing: tangency lemma uses `eventually_disjoint_inside` + `exists_leaf_near`.
+- curved points: `exists_leaf_fderiv_pos` on leaves below min(t₂, t₃, t₁).
+- straight points / Cauchy: `inside t` is a neighbourhood of Γ (filling `enclosed`), so small
+  neighbourhoods of core points have labels ≤ t'; no estimate on leaves beyond this.
