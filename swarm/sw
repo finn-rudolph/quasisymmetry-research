@@ -278,6 +278,9 @@ do_lean() {
     export LEAN_NUM_THREADS=$nth
   fi
   export PATH="$HOME/.elan/bin:$PATH"
+  if [[ $project == lean-pressure && ! -x $HOME/.elan/bin/lake && -x $ROOT/$project/.lake/toolchain/bin/lake ]]; then
+    export PATH="$ROOT/$project/.lake/toolchain/bin:$PATH"
+  fi
   ( cd "$ROOT/$project" && exec ${wrap[@]+"${wrap[@]}"} taskset -c "$cores" timeout "$t" "$cmd" "$@" )
   rc=$?
   if [ -n "$unit" ]; then

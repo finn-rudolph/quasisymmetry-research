@@ -39,12 +39,18 @@ for lock in "$s"/{codex,claude}_referee_[XM]*.lock; do
     flock -n "$lock" true || fail "active review for $peer"
   fi
 done
+# The reviewer and Opus run with no read access to the user's home directory.
+# Resolve the pinned version before starting and copy only that toolchain.
+lake=$(cd lean-pressure && "$HOME/.elan/bin/elan" which lake)
+[[ $lake == */bin/lake && -x $lake && -x ${lake%/lake}/lean ]] || fail 'missing Lean toolchain'
+git diff --quiet HEAD -- lean-pressure/lean-toolchain || fail 'uncommitted toolchain change'
 sha=$(git rev-parse HEAD)
 git worktree add -q -b "$id" "$wt" "$sha"
 echo "$sha" > "$s/$id.startsha"
 echo "$wt" > "$s/$id.worktree"
 echo "$cores" > "$s/$id.cores"
 mkdir -p "$wt/lean-pressure/.lake"
+cp -a --reflink=always "${lake%/bin/lake}" "$wt/lean-pressure/.lake/toolchain"
 cp -a --reflink=always lean-pressure/.lake/packages "$wt/lean-pressure/.lake/"
 if [[ -d lean-pressure/.lake/build ]]; then
   cp -a --reflink=always lean-pressure/.lake/build "$wt/lean-pressure/.lake/"

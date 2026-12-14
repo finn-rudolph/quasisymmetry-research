@@ -9,6 +9,11 @@ export HOME=$temp PATH=$temp/bin:/usr/bin:/bin
 mkdir -p "$temp"/{bin,checkout}
 cd "$temp/checkout"
 mkdir -p rounds/R24 swarm/{.state,ORCH,X1,M2} lean-pressure/.lake/packages lean
+echo '/.lake/' >lean-pressure/.gitignore
+mkdir -p "$HOME"/{.elan/bin,test-toolchain/bin}
+printf '%s\n' '#!/bin/sh' 'echo "$HOME/test-toolchain/bin/lake"' >"$HOME/.elan/bin/elan"
+chmod +x "$HOME/.elan/bin/elan"
+for tool in lake lean; do cp /usr/bin/true "$HOME/test-toolchain/bin/$tool"; done
 cp "$src"/swarm/ORCH/pressure_{lane,review}.sh swarm/ORCH/
 cp "$src/swarm/sw" swarm/sw
 cp "$src/lean/"{check.py,check.sh} lean/
@@ -42,6 +47,11 @@ set -eu
 test "$CLAUDE_EFFORT" = xhigh
 test "$CLAUDE_MODEL" = claude-opus-5-5
 test -f "$CLAUDE_WORKTREE/swarm/M2/BRIEF.md"
+test -x "$CLAUDE_WORKTREE/lean-pressure/.lake/toolchain/bin/lake"
+(
+  cd "$CLAUDE_WORKTREE"
+  HOME="$CLAUDE_WORKTREE" SW_CORES=4-7 swarm/sw lean-pressure M2 lake --version
+)
 echo proof >swarm/.state/claude_M2.log
 EOF
 cat >"$temp/bin/claude" <<'EOF'
@@ -50,6 +60,7 @@ set -eu
 [[ $* == *"claude-fable-5-2 --effort xhigh"* ]]
 p=swarm/X1/review
 if [[ $* == *--session-id* ]]; then
+  test -x lean-pressure/.lake/toolchain/bin/lean
   grep -q 'def Test' "$p/blind/QS/Statements/Test.lean"
   if grep -q 'hidden source' "$p/blind/QS/Statements/Test.lean"; then exit 1; fi
   echo reconstructed >"$p/back_translation.md"

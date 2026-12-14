@@ -332,7 +332,9 @@ For a fresh lane put the brief in `swarm/<ID>/BRIEF.md`, add and commit the
 RUNNING row using `worktree, Astra xhigh, 0-3, 3 GB` (or the assigned cores,
 memory and model) and `YYYY-MM-DD HH:MM, 4 h`. Run
 `swarm/ORCH/pressure_lane.sh <ID>` once from the main checkout. This prepares
-a worktree and a private copy-on-write cache. An X lane writes statements
+a worktree and private copy-on-write copies of the cache and pinned Lean
+toolchain. The wrapper uses the latter when the sandbox hides `~/.elan`.
+An X lane writes statements
 and hands off automatically to a fresh two-turn Fable reviewer. An M lane
 writes proofs under the ordinary proof review criteria. For a stopped or
 paused lane, check the launcher log and follow the existing resume procedure
