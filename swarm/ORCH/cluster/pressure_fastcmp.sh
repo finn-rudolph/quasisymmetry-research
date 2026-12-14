@@ -23,7 +23,7 @@ if [[ $2 == same32 ]]; then
   ln -s "$HOME/lean/mathlib_base/.lake/packages" .lake/packages
   cp -a "$base/.lake/build" .lake/
   lean --version
-  if ! /usr/bin/time -v lake build QS >"$out/setup_$suffix.log" 2>&1; then
+  if ! /usr/bin/time -v lake build QS.Lib.PressureFastRow3 QS.Lib.PressureInputRow3 >"$out/setup_$suffix.log" 2>&1; then
     tail -55 "$out/setup_$suffix.log"; exit 1
   fi
   tail -25 "$out/setup_$suffix.log"

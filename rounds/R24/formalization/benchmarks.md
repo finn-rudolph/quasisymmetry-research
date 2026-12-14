@@ -161,3 +161,71 @@ cost another 8.75 GiB of peak memory. The gain here comes from changing
 the calculation. A larger allocation by itself cannot eliminate a
 repeated computation. The earlier three-row replay also showed that
 an algebraic simplification can lower both costs.
+
+### Computing just the coefficients required for the two input rows
+
+[Job 33062437](../cluster_out/M209_fastcmp/fastcmp_33062437.txt)
+repeated the comparison on one node with M209's new method at
+`9e8f2b5`. The new calculation extracts only the needed entries of
+the degree-three polynomials. Both rounds used the same order,
+two CPUs and a 32 GiB allocation. All 48 file checks passed.
+
+| Method | Wall seconds, passes 1 and 2 | CPU seconds, passes 1 and 2 | Largest process RSS, GiB |
+|---|---:|---:|---:|
+| Selected coefficients, five files | 117.7 and 113.5 | 61.5 and 60.7 | 4.45–4.46 |
+| Original, ten files | 240.7 and 237.0 | 132.8 and 129.7 | 5.01–5.03 |
+| Four files | 148.9 and 144.5 | 104.8 and 101.3 | 7.99 |
+| Single evaluation of the original calculation | 108.3 and 104.3 | 97.0 and 93.4 | 16.74–16.75 |
+
+These use the prebuilt imports and timing convention above. The
+separate data-module tests took 11.5 and 11.8 seconds for the new
+method and 36.6 and 38.7 seconds for the original one. The new method
+roughly halves wall time against the ten-file calculation and lowers
+peak process memory. Actual project savings depend on which of the
+original stages are needed elsewhere. In particular, compiling both
+proofs still incurs the cost of the original stages.
+
+## The remaining quartic input in the pilot
+
+[Job 33064148](../cluster_out/M213_full_check/full_check_33064148.txt)
+used the project at `3a5e111` with the four proofs in M213's patch and
+a private copy of the earlier `3a42ddd` build. All four source hashes
+match the proofs at `7e428fb`. The eight-core project check took
+451 seconds. The whole allocation including the separate axiom audit
+took 490 seconds. The Slurm batch step reported 44,497,960 KiB peak
+resident memory (42.44 GiB). This is an incremental project build
+with cached Mathlib. The two large degree-four checks run in parallel.
+
+The build checked 6,082 declarations. The dedicated audit of
+`QS.PressureInput.c43_input` and `QS.PressureInput.inputIdentification`
+reported exactly the three standard axioms. This establishes the
+algebraic identification for the pilot. The physical derivation of 19
+and the independent replays of these large proofs remain separate work.
+
+The earlier test of B reached Lean's default heartbeat limit.
+[Job 33062416](../cluster_out/M213_stageb/stageb_33062416.txt) checked
+the same expression with a higher limit in 232 seconds and 27.8 GiB
+peak process memory. In the assembled proof, this limit is scoped
+to the B calculation.
+
+### One evaluation of the selected coefficients
+
+[Job 33062443](../cluster_out/M209_fastone/fastone_33062443.txt)
+took 53.31 s wall, 40.67 s CPU and 7.78 GiB process RSS on node1911.
+This uses the same node as the five-file comparison above, with 16 GiB
+allocated. The one-file proof also computes the degree-two shape.
+It trades roughly 3.3 GiB of additional peak process memory for around
+a minute of wall time. It also improves time and memory over the
+original single evaluation (104–108 s, 16.7 GiB). These results apply
+to the two identities considered on their own. The quartic proof
+reuses some intermediate results of the original calculation.
+
+On a second node, keeping the calculation fixed, the
+[16 GiB run](../cluster_out/M209_fastone/fastone_33066385.txt)
+took 74.8 s. The two 32 GiB runs took
+[71.2 s](../cluster_out/M209_fastone/fastone_33062444.txt) and
+[73.4 s](../cluster_out/M209_fastone/fastone_33062445.txt). All three
+peaked at 7.88–7.89 GiB process RSS and had the same Slurm warning
+about simultaneous multithreading. These observations give little
+reason to double the allocation for a single evaluation. They do
+show a substantial advantage to changing what gets computed together.
