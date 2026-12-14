@@ -86,6 +86,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M192 merged 0f27fd0. Integrated check passes, both explicit X171
   witnesses (resonant and varying) proved with only standard axioms.
+  ORCH replayed both from source. All six kernels accepted, 418.83 s.
+  See swarm/M192/replay/verified.txt and the challenge and solution modules.
 
 - X173 merged 0bb8b97. Nine frozen files on 08, 10 and 31 after faithful
   review at b77534a. Integrated check PASS on 1,397 declarations. Ten
@@ -94,11 +96,16 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M193 started 2026-12-14 02:36 EST. Opus xhigh, 12-15, 4 GB, 4 h, worktree. optimize the largest guarded pressure identity. Opus xhigh proof and replay benchmark. Keep the same inputs, guards and conclusion as M190.
 
-- X174 started 2026-12-14 02:36 EST. Astra xhigh, 0-3, 4 GB, 4 h, worktree. the axis extension and singular Hessian ranks. Careful statements 04–07 using the frozen angular action. Fable 5.2 xhigh blind review queued.
+- X174 worktree, cores 0–3, Fable 5.2 xhigh reviewing since 02:55,
+  writer 9ac9370, 15 draft rows, 04–07 and witnesses. Preserve X173 and M190
+  in the register on merge. Use the combined register for the final check.
 
 - M194 started 2026-12-14 02:47 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. the angular defect argument on a given action. Proof of companion 03 on the frozen definitions, including zero speed.
 
 - M195 started 2026-12-14 02:55 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. closed curves with constant Frenet data. Prove companion 08, its orbit corollary and its witness.
+
+- Next X175 after X174, statements 17–19. M196 to prove 01 and its witness.
+  M197 to test the eight-row determinant of X155, X176 to state 09 and 11.
 
 ## Round 23
 
@@ -226,4 +233,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X175 (Astra), M196 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X177 (Astra), M198 (Claude), S7 (strategy agents), Q6 (checking agents).

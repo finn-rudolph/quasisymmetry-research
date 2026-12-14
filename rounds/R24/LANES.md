@@ -1,4 +1,4 @@
-Last updated 2026-12-14 02:55 by the orchestrator
+Last updated 2026-12-14 03:08 by the orchestrator
 
 # Round 24: lanes
 
@@ -28,14 +28,21 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 - **Early transport for closed lines.** [M189’s referee](../../swarm/M189/REVIEW.md#open-questions-and-next-steps) suggests a shorter argument for the all-closed case with a definite Hessian.
 - **Shear at a resonance.** [X170’s referee](../../swarm/X170/REVIEW.md#next-steps) suggests studying cancellation near a simple zero at the threshold of the bandwidth bound.
 - **Two pressure tori.** [X169’s referee](../../swarm/X169/REVIEW.md#next-steps) proposes searching for profiles satisfying the simultaneous mixed and signed constraints of R11.
-- **From four to eight rows.** [M191 §5](../../swarm/M191/result.md#5-follow-up-experiments) proposes checking an exact truncated eight-row determinant against the factored formula for one jet.
 - **Formal derivation of the input rows.** [M190](../../swarm/M190/BRIEF.md) checks identities given the generated rows. Derive the rows from the recurrence of X162 and link them to 19.
 
 [Other R23 proposals](../R23/LANES.md#follow-ups-from-r23) remain in the closed round.
 
 ## Lanes
 
-Next free IDs: M196 (Claude), X175 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X175 reserved for the [definite disk and the pressure equations](../../swarm/X175/BRIEF.md), Astra xhigh after X174.
+
+M196 reserved for [joint Boozer charts and the primitive line](../../swarm/M196/BRIEF.md), Opus xhigh.
+
+M197 reserved for [M191’s eight-row determinant benchmark](../../swarm/M197/BRIEF.md), Opus xhigh.
+
+X176 reserved for [periodic data and circularity at rank zero](../../swarm/X176/BRIEF.md), Astra xhigh after X174.
+
+Next free IDs: M198 (Claude), X177 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -51,9 +58,9 @@ this table: the ID in the first column, the State in the last, starting with END
 | M190 | finite pressure identities and certificate performance | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 00:20, 4 h | ENDED. [Guarded identities and replay](../../swarm/M190/result.md), no new placeholders. Physical derivation open. 432 turns, 7,847,645 ms, $28.07 cumulative reported. |
 | M191 | angular determinant for continuation at zero pairing | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 00:50, 4 h | ENDED. [Factored proofs](../../swarm/M191/result.md). All six kernels passed four first-factor theorems. No new placeholders or gap. Lane 186 turns, 2,159,328 ms, $9.47 reported. |
 | X172 | joint Boozer charts, angular action and defect | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 01:29, 4 h | ENDED. [01–03 and three witnesses faithful](../../swarm/X172/REVIEW.md). Nine files frozen, proofs open. Astra 8,500,580 tokens. Fable 5.2 xhigh 80 turns, 1,282,248 ms, $12.22 cumulative reported. |
-| M192 | proofs of the two explicit fillings | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 02:09, 5 h | ENDED. [Vacuum and varying-pressure witnesses proved](../../swarm/M192/result.md) with the three permitted axioms. No gap. Lane 75 turns, 2,085,509 ms, $10.17 reported. |
+| M192 | proofs of the two explicit fillings | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 02:09, 5 h | ENDED. [Vacuum and varying-pressure witnesses proved](../../swarm/M192/result.md) with the three permitted axioms. [All six replays passed](../../swarm/M192/replay/verified.txt). Lane 75 turns, 2,085,509 ms, $10.17 reported. |
 | X173 | closed curves, periodic moments and magnetic time | worktree, Astra xhigh, 4-7, 4 GB | 2026-12-14 02:18, 4 h | ENDED. [08, 10, 31 and witnesses faithful](../../swarm/X173/REVIEW.md). Nine files frozen. Astra 9,840,051 tokens. Fable 5.2 xhigh 79 turns, 1,201,230 ms, $10.80 cumulative reported. |
 | M193 | optimize the largest guarded pressure identity | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 02:36, 4 h | RUNNING. [Brief](../../swarm/M193/BRIEF.md). Opus xhigh proof and replay benchmark. Keep the same inputs, guards and conclusion as M190. |
-| X174 | the axis extension and singular Hessian ranks | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 02:36, 4 h | RUNNING. [Brief](../../swarm/X174/BRIEF.md). Careful statements 04–07 using the frozen angular action. Fable 5.2 xhigh blind review queued. |
+| X174 | the axis extension and singular Hessian ranks | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 02:36, 4 h | REVIEWING. Drafts 04–07 and witnesses at 9ac9370. Astra 11,691,598 tokens. Fable 5.2 xhigh since 02:55. |
 | M194 | the angular defect argument on a given action | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 02:47, 5 h | RUNNING. [Brief](../../swarm/M194/BRIEF.md). Proof of companion 03 on the frozen definitions, including zero speed. |
 | M195 | closed curves with constant Frenet data | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 02:55, 5 h | RUNNING. [Brief](../../swarm/M195/BRIEF.md). Prove companion 08, its orbit corollary and its witness. |
