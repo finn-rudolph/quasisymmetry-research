@@ -110,7 +110,7 @@ theorem chart_tangent (hF : FrameHyp V B s) (hX : IsJointChart (leaf V s t) B s 
   rw [hconst] at hcomp
   have := congrArg (fun L => L v) hcomp
   simp only [fderiv_fun_const, Pi.zero_apply, ContinuousLinearMap.zero_apply,
-    ContinuousLinearMap.coe_comp', Function.comp_apply] at this
+    ContinuousLinearMap.coe_comp, Function.comp_apply] at this
   rw [gradient, InnerProductSpace.toDual_symm_apply]
   exact this.symm
 
@@ -240,7 +240,7 @@ theorem chart_change (hF : FrameHyp V B s) (hcpt : IsCompact (leaf V s t))
       (hasFDerivAt_affAngles a00 a01 a10 a11 d u)).fderiv
     show fderiv ℝ (X ∘ affAngles a00 a01 a10 a11 d) u v = _
     rw [this]
-    simp only [ContinuousLinearMap.coe_comp', Function.comp_apply, linAngles_apply]
+    simp only [ContinuousLinearMap.coe_comp, Function.comp_apply, linAngles_apply]
     rw [chart_fderiv hF hX hX1 hX2]
     congr 1
     · linear_combination v.1 * r1 + v.2 * r2
@@ -278,17 +278,16 @@ theorem chart_change (hF : FrameHyp V B s) (hcpt : IsCompact (leaf V s t))
       ← hk00, ← hk01, ← hk10, ← hk11]
     exact ⟨r1, r2, r3, r4⟩
 
-/-- Part 2 of companion 01 on one leaf: any two joint charts differ by an integral affine
-change of angles, `Y u = X (L u + d)`, with `det L = ±1`. -/
-theorem leaf_change (hF : FrameHyp V B s) (hcpt : IsCompact (leaf V s t))
-    (hX : IsJointChart (leaf V s t) B s X) (hY : IsJointChart (leaf V s t) B s Y) :
-    ∃ L : Matrix (Fin 2) (Fin 2) ℤ, IsUnit L.det ∧
-      ∃ d : ℝ × ℝ, ∀ u : ℝ × ℝ, Y u = X (changeAngles L d u) := by
-  obtain ⟨bθ, bφ, cθ, cφ, hX1, hX2⟩ := hX.coefficients
-  obtain ⟨eθ, eφ, fθ, fφ, hY1, hY2⟩ := hY.coefficients
-  obtain ⟨L, d, hL, r1, r2, r3, r4⟩ := chart_change hF hcpt hX hY hX1 hX2 hY1 hY2
+/-- An integral matrix relating the rows of two joint charts of one leaf is unimodular. -/
+theorem chart_change_isUnit (hF : FrameHyp V B s) (hcpt : IsCompact (leaf V s t))
+    (hX : IsJointChart (leaf V s t) B s X) (hY : IsJointChart (leaf V s t) B s Y)
+    {bθ bφ cθ cφ eθ eφ fθ fφ : ℝ}
+    (hX1 : HasBoozerCoefficients B s X (1, 0) bθ cθ) (hX2 : HasBoozerCoefficients B s X (0, 1) bφ cφ)
+    (hY1 : HasBoozerCoefficients B s Y (1, 0) eθ fθ) (hY2 : HasBoozerCoefficients B s Y (0, 1) eφ fφ)
+    {L : Matrix (Fin 2) (Fin 2) ℤ}
+    (r1 : bθ * L 0 0 + bφ * L 1 0 = eθ) (r2 : bθ * L 0 1 + bφ * L 1 1 = eφ)
+    (r3 : cθ * L 0 0 + cφ * L 1 0 = fθ) (r4 : cθ * L 0 1 + cφ * L 1 1 = fφ) : IsUnit L.det := by
   obtain ⟨L', d', -, q1, q2, q3, q4⟩ := chart_change hF hcpt hY hX hY1 hY2 hX1 hX2
-  refine ⟨L, ?_, d, hL⟩
   have hΔ := chart_det_ne_zero hF hX hX1 hX2
   have hdet : ((L.det * L'.det : ℤ) : ℝ) = 1 := by
     rw [Matrix.det_fin_two, Matrix.det_fin_two]
@@ -298,6 +297,17 @@ theorem leaf_change (hF : FrameHyp V B s) (hcpt : IsCompact (leaf V s t))
         ((cθ * L 0 1 + cφ * L 1 1) * r1 + eθ * r4 - (cθ * L 0 0 + cφ * L 1 0) * r2 - eφ * r3) +
       (fθ * L' 0 1 + fφ * L' 1 1) * q1 + bθ * q4 - (fθ * L' 0 0 + fφ * L' 1 0) * q2 - bφ * q3
   exact IsUnit.of_mul_eq_one _ (by exact_mod_cast hdet)
+
+/-- Part 2 of companion 01 on one leaf: any two joint charts differ by an integral affine
+change of angles, `Y u = X (L u + d)`, with `det L = ±1`. -/
+theorem leaf_change (hF : FrameHyp V B s) (hcpt : IsCompact (leaf V s t))
+    (hX : IsJointChart (leaf V s t) B s X) (hY : IsJointChart (leaf V s t) B s Y) :
+    ∃ L : Matrix (Fin 2) (Fin 2) ℤ, IsUnit L.det ∧
+      ∃ d : ℝ × ℝ, ∀ u : ℝ × ℝ, Y u = X (changeAngles L d u) := by
+  obtain ⟨bθ, bφ, cθ, cφ, hX1, hX2⟩ := hX.coefficients
+  obtain ⟨eθ, eφ, fθ, fφ, hY1, hY2⟩ := hY.coefficients
+  obtain ⟨L, d, hL, r1, r2, r3, r4⟩ := chart_change hF hcpt hX hY hX1 hX2 hY1 hY2
+  exact ⟨L, chart_change_isUnit hF hcpt hX hY hX1 hX2 hY1 hY2 r1 r2 r3 r4, d, hL⟩
 
 end Change
 

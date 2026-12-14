@@ -89,7 +89,8 @@ theorem inner_frameField {B : E3 → E3} {s : E3 → ℝ} {x : E3} (hB : B x ≠
 
 /-! ### Smoothness -/
 
-theorem contDiffAt_cross {f g : E3 → E3} {x : E3} {n : WithTop ℕ∞} (hf : ContDiffAt ℝ n f x)
+theorem contDiffAt_cross {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {f g : H → E3}
+    {x : H} {n : WithTop ℕ∞} (hf : ContDiffAt ℝ n f x)
     (hg : ContDiffAt ℝ n g x) : ContDiffAt ℝ n (fun y => cross (f y) (g y)) x := by
   have hf' := (contDiffAt_piLp 2).1 hf
   have hg' := (contDiffAt_piLp 2).1 hg
@@ -134,5 +135,11 @@ theorem contDiffAt_frameField {B : E3 → E3} {s : E3 → ℝ} {x : E3} {n : Wit
     (contDiffAt_cross (contDiffAt_gradient hs) hB).const_smul γ
   have h3 : ContDiffAt ℝ n (fun y => β • B y + γ • cross (gradient s y) (B y)) x := h1.add h2
   convert hNi.smul h3 using 1
+
+theorem contDiff_cross : ContDiff ℝ ∞ (fun p : E3 × E3 => cross p.1 p.2) :=
+  contDiff_iff_contDiffAt.2 fun _ => contDiffAt_cross contDiffAt_fst contDiffAt_snd
+
+theorem continuous_cross : Continuous (fun p : E3 × E3 => cross p.1 p.2) :=
+  contDiff_cross.continuous
 
 end QS.JointBoozer
