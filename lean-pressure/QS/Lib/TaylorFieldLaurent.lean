@@ -218,6 +218,12 @@ noncomputable def realToLaurent : ℝ⟦X⟧ →+* ℂ⸨X⸩ :=
 theorem realToLaurent_apply (p : ℝ⟦X⟧) :
     realToLaurent p = ofPowerSeries ℤ ℂ (PowerSeries.map Complex.ofRealHom p) := rfl
 
+theorem realToLaurent_algebraMap (r : ℝ) :
+    realToLaurent (algebraMap ℝ ℝ⟦X⟧ r) = algebraMap ℝ ℂ⸨X⸩ r := by
+  rw [PowerSeries.algebraMap_eq, realToLaurent_apply, PowerSeries.map_C,
+    HahnSeries.algebraMap_apply', PowerSeries.algebraMap_apply]
+  rfl
+
 theorem realToLaurent_injective : Function.Injective realToLaurent := by
   intro p q h
   simp only [realToLaurent_apply] at h

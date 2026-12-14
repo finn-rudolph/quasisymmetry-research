@@ -145,6 +145,12 @@ theorem taylorSeries_const_mul (c : 𝕜) (f : ℝ → 𝕜) (s₀ : ℝ) :
   ext n
   simp only [coeff_taylorSeries, coeff_C_mul, iteratedDeriv_const_mul_field, mul_div_assoc]
 
+theorem taylorSeries_div_const (f : ℝ → 𝕜) (c : 𝕜) (s₀ : ℝ) :
+    taylorSeries (fun s => f s / c) s₀ = taylorSeries f s₀ * C c⁻¹ := by
+  ext n
+  simp only [coeff_taylorSeries, coeff_mul_C, iteratedDeriv_div_const]
+  ring
+
 /-- The product rule, by induction on the coefficient index. -/
 theorem taylorSeries_mul (hf : ContDiffAt ℝ ∞ f s₀) (hg : ContDiffAt ℝ ∞ g s₀) :
     taylorSeries (fun s => f s * g s) s₀ = taylorSeries f s₀ * taylorSeries g s₀ := by
