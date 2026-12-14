@@ -120,7 +120,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M207 proof review at 38a9415 since 06:56. Taylor field library proved. Mixed arcs of 10 reduced to one open formal identity.
 
-- X178 started 2026-12-14 06:39 EST. Astra xhigh, 0-3, 4 GB, 5 h, worktree. the particular pressure branch. Careful statements 20–23. Fable 5.2 xhigh blind review queued.
+- X178 in review. Drafts 20–23 and witnesses at d716f6a. Astra 15,414,992 tokens. Fable 5.2 xhigh since 06:56. 11 draft files.
 
 - M208 started 2026-12-14 06:40 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. extension of the action across the axis. Prove 05 using M203 and the core geometry.
 
