@@ -1,4 +1,4 @@
-Last updated 2026-12-14 13:56 by the orchestrator
+Last updated 2026-12-14 13:57 by the orchestrator
 
 # Round 24: lanes
 
@@ -40,8 +40,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 X185 reserved for [rotation at zero Hessian and on a tube 39–40](../../swarm/X185/BRIEF.md), Astra xhigh.
 
 M230 reserved for [the trace in 09](../../swarm/M230/BRIEF.md), Opus xhigh after M229.
-
-M231 reserved for [the transverse kernel in 13](../../swarm/M231/BRIEF.md), Opus xhigh.
 
 M232 reserved for [the binormal kernel with mixed cubic in 14](../../swarm/M232/BRIEF.md), Opus xhigh.
 
@@ -114,3 +112,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M226 | assembling circularity at rank one | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 12:54, 5 h | ENDED. [16 derived from 08 and open 12–15](../../swarm/M226/result.md). Opus 97 turns, 1,741,825 ms, $4.61 reported. |
 | M229 | the bracket in the zero Hessian moment equations | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 13:25, 5 h | RUNNING. [Brief](../../swarm/M229/BRIEF.md). Prove the bracket lemma identified in M216 using the shorter first derivative argument. |
 | M223 | the shear flow examples for magnetic time analyticity | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 13:28, 5 h | ENDED. Witness 31 proved. Integration pending. Opus 42 turns, 1,583,323 ms, $2.07 reported. |
+| M231 | the transverse kernel in the rank one disk | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 13:57, 5 h | RUNNING. [Brief](../../swarm/M231/BRIEF.md). Prove 13 from periodic transverse data, including constant and moving branches. |
