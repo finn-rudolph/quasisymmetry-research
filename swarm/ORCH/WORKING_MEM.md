@@ -77,8 +77,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–06, 08 and 31. Witnesses 01–04, 08, 10, 41 (two) and 43 proved.
-  Ordinary check PASS, 7,262 declarations on 5f7602b. Six-kernel checks
+- Proved 01–08 and 31. Witnesses 01–04, 08, 10, 41 (two) and 43 proved.
+  Ordinary check PASS, 7,468 declarations on 1349db7. Six-kernel checks
   passed 01–06, 08, 31 and all nine witnesses so far. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
@@ -166,7 +166,10 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - M211 merged 62d64dc. The transverse ranks, zero-rank estimates,
   linear return and signed label are proved. See the even profile lemma.
 
-- M215 finished at 07c7825. Defect bounds for both singular ranks proved. Integration pending.
+- M215 merged 2454934. Cluster check 33070391 passed at 1349db7.
+  Flatness estimates at rank at most one hold on and off the axis.
+  See M215/result for simplified induction on powers and derivatives.
+  Deduplicate its projection lemmas with M211 in the next cleanup.
 
 - X181 merged f7d1d46. Tested a00e314 on the cluster, job 33068069. Identical 25-file blind review packet. See X181/REVIEW for the conditional proof of 29 in tests, remaining reparametrization in 30 and the two witness caveats.
 
