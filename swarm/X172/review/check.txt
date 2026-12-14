@@ -1,0 +1,45 @@
+[sw] no systemd user scope here (a sandbox): running inside [worker scope], whose cap of 4096 MB is the share (SW_MEM_GB does not apply)
+== lean/check.sh in X172/lean-pressure
+
+== 1. register and hashes
+  24 rows, 15 frozen; 47 project files
+
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 13
+    QS/Proofs/AngularDefect.lean:5
+    QS/Proofs/AngularDefect_witness.lean:5
+    QS/Proofs/AngularRigidity.lean:5
+    QS/Proofs/AngularRigidity_witness_resonant.lean:5
+    QS/Proofs/AngularRigidity_witness_varying.lean:5
+    QS/Proofs/ForceFreeProfile.lean:5
+    QS/Proofs/ForceFreeProfile_witness.lean:5
+    QS/Proofs/JointBoozerAtlas.lean:5
+    QS/Proofs/JointBoozerAtlas_witness.lean:5
+    QS/Proofs/PreferredHelicity.lean:5
+    QS/Proofs/PressureRigidity.lean:5
+    QS/Proofs/RegularAngularAction.lean:5
+    QS/Proofs/RegularAngularAction_witness.lean:5
+
+== 4. axioms (every declaration outside QS/Tests/)
+  317 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+
+== status of the statements (X.proof)
+  QS.AngularDefect.proof                   draft    sorry: QS.AngularDefect
+  QS.AngularDefect_witness.proof           draft    sorry: QS.AngularDefect_witness
+  QS.AngularRigidity.proof                 frozen   sorry: QS.AngularRigidity
+  QS.AngularRigidity_witness_resonant.proof frozen   sorry: QS.AngularRigidity_witness_resonant
+  QS.AngularRigidity_witness_varying.proof frozen   sorry: QS.AngularRigidity_witness_varying
+  QS.ForceFreeProfile.proof                frozen   sorry: QS.ForceFreeProfile
+  QS.ForceFreeProfile_witness.proof        frozen   sorry: QS.ForceFreeProfile_witness
+  QS.JointBoozerAtlas.proof                draft    sorry: QS.JointBoozerAtlas
+  QS.JointBoozerAtlas_witness.proof        draft    sorry: QS.JointBoozerAtlas_witness
+  QS.PreferredHelicity.proof               frozen   sorry: QS.PreferredHelicity
+  QS.PressureRigidity.proof                frozen   sorry: QS.PressureRigidity
+  QS.RegularAngularAction.proof            draft    sorry: QS.RegularAngularAction
+  QS.RegularAngularAction_witness.proof    draft    sorry: QS.RegularAngularAction_witness
+
+== result
+  PASS

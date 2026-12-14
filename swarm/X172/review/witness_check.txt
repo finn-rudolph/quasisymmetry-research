@@ -1,0 +1,60 @@
+ok   resonant: div B = 0
+ok   resonant: (curl B) x B = grad p
+ok   resonant: B . grad s = 0
+ok   resonant: B . K = A
+ok   resonant: grad Psi = B x K
+ok   resonant: grad Psi = a grad s
+ok   resonant: F K = A B + a grad s x B
+ok   resonant: ds(K) = 0, dF(K) = 0
+ok   resonant: [K, B] = DB K - DK B = 0
+ok   resonant: div K = 0
+ok   resonant: Q_v B(x) = B(Q_v x)
+ok   resonant: s(Q_v x) = s(x)
+ok   resonant: L_K B-flat = 0 (consistent with lie_eq at h = 0)
+ok   resonant: K . grad lambda = 0 (so mean = lambda, h = r_h = 0)
+ok   resonant: d(B.K) + (B.K/F) dp + lambda dPsi = 0
+ok   resonant: curl = 0
+ok   varying: div B = 0
+ok   varying: (curl B) x B = grad p
+ok   varying: B . grad s = 0
+ok   varying: B . K = A
+ok   varying: grad Psi = B x K
+ok   varying: grad Psi = a grad s
+ok   varying: F K = A B + a grad s x B
+ok   varying: ds(K) = 0, dF(K) = 0
+ok   varying: [K, B] = DB K - DK B = 0
+ok   varying: div K = 0
+ok   varying: Q_v B(x) = B(Q_v x)
+ok   varying: s(Q_v x) = s(x)
+ok   varying: L_K B-flat = 0 (consistent with lie_eq at h = 0)
+ok   varying: K . grad lambda = 0 (so mean = lambda, h = r_h = 0)
+ok   varying: d(B.K) + (B.K/F) dp + lambda dPsi = 0
+ok   varying: curl B = -10 K
+ok   varying: lambda = -10/F
+ok   varying on Gamma equals d/dt (cos t, sin t, 0)
+ok   resonant on Gamma equals d/dt (cos t, sin t, 0)
+ok   varying: at z=0, q=1+sqrt(t): s = t and F = 16 t + 1/q
+ok   varying: at z=0, q=1-sqrt(t): s = t and F = 16 t + 1/q
+ok   poloidal: div B = 0
+ok   poloidal: (curl B) x B = grad p
+ok   poloidal: B . grad s = 0
+ok   poloidal: B . K = A
+ok   poloidal: grad Psi = B x K
+ok   poloidal: grad Psi = a grad s
+ok   poloidal: F K = A B + a grad s x B
+ok   poloidal: ds(K) = 0, dF(K) = 0
+ok   poloidal: [K, B] = DB K - DK B = 0
+ok   poloidal: div K = 0
+ok   poloidal: Q_v B(x) = B(Q_v x)
+ok   poloidal: s(Q_v x) = s(x)
+ok   poloidal: L_K B-flat = 0 (consistent with lie_eq at h = 0)
+ok   poloidal: K . grad lambda = 0 (so mean = lambda, h = r_h = 0)
+ok   poloidal: d(B.K) + (B.K/F) dp + lambda dPsi = 0
+ok   poloidal: q |B|^2 = |grad s|^2
+ok   poloidal: F = 16 t at z=0, q=1+sqrt(t)
+ok   poloidal: s = t and F = 4 t + 4 t^2 at q=1, z=sqrt(t)
+ok   16 t = 4 t + 4 t^2 only at t = 3 for t > 0 (outside I)
+ok   grad s = (c x0, c x1, 2 q z), c = 4(q-1) + 2 z^2
+ok   pullback integrand B(Phi_v x) . DPhi_v e_y = 1 at (1,0,0)
+ok   untransformed B(Phi_v x) . e_y = cos v at (1,0,0)
+ALL OK
