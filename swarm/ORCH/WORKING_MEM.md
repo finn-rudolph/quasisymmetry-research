@@ -88,7 +88,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–08, 10 and 31. Witnesses 01–08, 10, 11, 31–38, 39 (one), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 11,588 declarations on b9fecbf. Six-kernel checks
+  Ordinary check PASS, 11,860 declarations on 1cae0b9. Six-kernel checks
   passed 01–08, 10, 31 and all twenty-three proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
@@ -270,7 +270,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   in job 33091143.
 
 - M233 accepted 00ed9ae, three open lemmas for 15. Combined with M239 at
-  1cae0b9, checking in job 33097999.
+  1cae0b9, passed job 33097999. Merged 4441b2f.
   Use M225 freeIdentitiesOn directly in a follow-up to remove dependence
   on the physical half of 12. See review for the reporting correction and
   the surviving coefficients in the second moment.
@@ -289,7 +289,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   Merged bd6f070 after job 33094929 passed b9fecbf with M232 and M237. Preserve
   the M232 generator digest with its blank final line. All six kernels passed in job 33096405.
 
-- M236 started 2026-12-14 15:01 EST. Opus xhigh, 12-13, 4 GB, 5 h, worktree. the meridian equation for the signed example. Construct the smooth local label with the specified Hessian needed by the 09 and 39 examples.
+- M236 smooth meridian label and witness of 09 passed at 15c8675. Integration pending at dc3fe0c.
+  Replay both 09 and 39 quartic examples once integrated with X185.
 
 - M238 proof review of f90418e since 16:42. 42 reduced to a planar meridian lemma. Opus 207 turns, 5,649,281 ms, $14.19 reported.
 
@@ -300,7 +301,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   implication and the open 41.
 
 - M239 43 from 41 and 44 from 41–43 passed at da85ff8. Combined with M233 at
-  1cae0b9, checking in job 33097999.
+  1cae0b9, passed job 33097999. Merged 4441b2f.
   Keep the separate implications. The argument for 43 needs the rotation and
   the regular foliation with charts, independent of the primitive phase.
   For a later formalization of X186 keep the frozen 41 for an inner solid,
