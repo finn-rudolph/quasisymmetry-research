@@ -1,4 +1,4 @@
-Last updated 2026-12-14 12:41 by the orchestrator
+Last updated 2026-12-14 12:46 by the orchestrator
 
 # Round 24: lanes
 
@@ -96,7 +96,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | M220 | reducing the cost of the quartic proofs | worktree, Opus xhigh, 12-13, 5 GB | 2026-12-14 10:03, 5 h | ENDED. [Smaller quartic checks integrated](../../swarm/M220/result.md). Largest process 27.88 to 4.67 GiB. Opus 669 turns, 7,102,302 ms, $42.29 reported. |
 | M218 | extension of the valuation at infinity | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 10:14, 5 h | ENDED. [Pole existence proved](../../swarm/M218/result.md). Opus 117 turns, 3,108,539 ms, $10.95 reported. |
 | M214 | examples for the action and the two singular ranks | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 10:45, 5 h | ENDED. [05 witness accepted and 06–07 reduced](../../swarm/M214/REVIEW.md). [All six replays of 05 passed](../../swarm/M214/evidence/replay.txt). Four geometry lemmas remain. Opus 181 turns, 4,677,163 ms, $15.44 reported. Astra 1,194,298 tokens. |
-| M216 | physical moments at rank zero | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-14 10:58, 5 h | RUNNING. [Brief](../../swarm/M216/BRIEF.md). Prove 09 from the physical data and the rank and defect results. |
+| M216 | physical moments at rank zero | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-14 10:58, 5 h | REVIEWING. Four open lemmas for 09. Opus 312 turns, 6,333,124 ms, $26.29 reported. Astra xhigh since 12:46. |
 | M217 | assembling circularity at rank zero | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 11:07, 5 h | ENDED. [11 assembled from 08–10](../../swarm/M217/result.md). 09–10 open. Witness proved. [All six witness replays passed](../../swarm/M217/evidence/replay.txt). Opus 94 turns, 1,610,243 ms, $5.51 reported. |
 | X182 | resonant bands and continuation at nonzero pairing | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 11:09, 5 h | ENDED. [32–33 frozen](../../swarm/X182/REVIEW.md). Both witnesses proved. [All six witness replays passed](../../swarm/X182/evidence/replay.txt). Astra 16,588,736 tokens. Fable 5.2 xhigh 82 turns, 1,453,911 ms, $11.72 reported. |
 | M219 | coefficient equations for periodic rigidity | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 11:20, 5 h | ENDED. [Three coefficient claims proved](../../swarm/M219/result.md). Opus 156 turns, 2,446,534 ms, $11.85 reported. |
