@@ -152,7 +152,8 @@ theorem IsMixedArcState.ordGe_S_of_dependent [hK : CharZero K]
       exact mul_ne_zero (mul_ne_zero (by norm_num) hs.w_ne) hx
     obtain ⟨u, θ, σ, hpr⟩ := exists_power_rule hC.deriv hC.I_sq hC.deriv_I hIL hcl hwL hDw
       (fun f hf => hs.isAlgebraic_stateField hC hx hy hr hdep hf) ho hk hnt
-    exact hs.ordGe_S_of_powerRule hC hE hx hy hr hp ⟨ho, hk, hpr, hwL, hxL, hyL, hmL⟩
+    exact hs.ordGe_S_of_powerRule hC hE hx hy hr hp
+      ⟨ho, hk, hpr, hwL, hxL, hyL, hmL, hIL, IntermediateField.subset_adjoin ℝ _ (by simp)⟩
   · by_cases hS0 : fS D E x y = 0
     · exact Or.inl hS0
     · have h0 : ord (fS D E x y) = 0 := by

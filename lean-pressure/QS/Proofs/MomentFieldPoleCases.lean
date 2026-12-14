@@ -37,7 +37,7 @@ variable {K : Type*} [Field K] [Algebra ℝ K]
 
 /-- The data at one place for X156 §4. -/
 structure PoleData (D : K → K) (I : K) (ord : K → ℚ) (L : IntermediateField ℝ K) (u : K)
-    (θ σ : ℚ) (w x y m : K) : Prop where
+    (θ σ : ℚ) (w x y m h : K) : Prop where
   ho : IsOrder ord
   hk : ∀ c ∈ IntermediateField.adjoin ℝ ({I} : Set K), c ≠ 0 → ord c = 0
   pr : IsPowerRule ord D L u θ σ
@@ -45,13 +45,15 @@ structure PoleData (D : K → K) (I : K) (ord : K → ℚ) (L : IntermediateFiel
   xL : x ∈ L
   yL : y ∈ L
   mL : m ∈ L
+  IL : I ∈ L
+  hL : h ∈ L
 
 variable {D : K → K} {I : K} {E g lam Cc α β p₀ p₁ p₂ p₃ : ℝ} {w x y m h : K}
   {ord : K → ℚ} {L : IntermediateField ℝ K} {u : K} {θ σ : ℚ}
 
 namespace PoleData
 
-variable (hd : PoleData D I ord L u θ σ w x y m)
+variable (hd : PoleData D I ord L u θ σ w x y m h)
 include hd
 
 theorem ordGe_const {c : K} (hc : c ∈ IntermediateField.adjoin ℝ ({I} : Set K)) :
@@ -79,7 +81,7 @@ variable [CharZero K]
 
 /-- `x = w'/(2w)` has order `-θ` if `w` is not a unit, and `≥ σ - θ` if it is. -/
 theorem IsMixedArcState.pole_x (hs : IsMixedArcState D E g lam Cc α β p₀ p₁ p₂ p₃ w x y m h)
-    (hx : x ≠ 0) (hd : PoleData D I ord L u θ σ w x y m) :
+    (hx : x ≠ 0) (hd : PoleData D I ord L u θ σ w x y m h) :
     OrdGe ord x (-θ) ∧ (ord w = 0 → OrdGe ord x (-θ + σ)) ∧ (ord w ≠ 0 → ord x = -θ) := by
   have ho := hd.ho
   have h20 : (2 : K) ≠ 0 := by norm_num
@@ -100,7 +102,7 @@ theorem IsMixedArcState.pole_x (hs : IsMixedArcState D E g lam Cc α β p₀ p�
     exact ⟨OrdGe.of_eq hxo, fun h' => absurd h' ha, fun _ => hxo⟩
 
 /-- `m` is bounded as soon as `m' = 2y/w` has order `> -θ`. -/
-theorem IsMixedArcState.pole_m (hd : PoleData D I ord L u θ σ w x y m) {q : ℚ} (hq : -θ < q)
+theorem IsMixedArcState.pole_m (hd : PoleData D I ord L u θ σ w x y m h) {q : ℚ} (hq : -θ < q)
     (hDm : OrdGe ord (D m) q) : OrdGe ord m 0 := by
   by_cases hm0 : m = 0
   · exact Or.inl hm0
@@ -113,7 +115,7 @@ theorem IsMixedArcState.pole_m (hd : PoleData D I ord L u θ σ w x y m) {q : �
 
 /-- With `m` bounded and `w` not vanishing, `Φ` has order `≥ ord w`. -/
 theorem IsMixedArcState.pole_phi (hs : IsMixedArcState D E g lam Cc α β p₀ p₁ p₂ p₃ w x y m h)
-    (hd : PoleData D I ord L u θ σ w x y m) (ha : ord w ≤ 0) (hm : OrdGe ord m 0) :
+    (hd : PoleData D I ord L u θ σ w x y m h) (ha : ord w ≤ 0) (hm : OrdGe ord m 0) :
     OrdGe ord (D (D (fS D E x y))) (ord w) := by
   have ho := hd.ho
   rw [hs.sys.first]
@@ -129,8 +131,9 @@ theorem IsMixedArcState.pole_phi (hs : IsMixedArcState D E g lam Cc α β p₀ p
   exact ho.ge_sub ((ho.ge_mul (OrdGe.of_eq rfl) hin).mono (by simp))
     ((hd.ordGe_real α).mono ha)
 
+omit [CharZero K] in
 /-- `S ∈ L`. -/
-theorem IsMixedArcState.pole_S_mem (hd : PoleData D I ord L u θ σ w x y m) :
+theorem IsMixedArcState.pole_S_mem (hd : PoleData D I ord L u θ σ w x y m h) :
     fS D E x y ∈ L := by
   unfold fS
   exact add_mem (sub_mem (mul_mem hd.xL (hd.pr.closed _ hd.yL))
@@ -138,7 +141,7 @@ theorem IsMixedArcState.pole_S_mem (hd : PoleData D I ord L u θ σ w x y m) :
     (mul_mem (add_mem (L.algebraMap_mem E) (add_mem (pow_mem hd.xL 2) (pow_mem hd.yL 2))) hd.yL)
 
 /-- A pole of `S` of order `s` gives `S''` of exact order `s - 2θ` (if `s ≠ θ`). -/
-theorem IsMixedArcState.pole_S2 (hd : PoleData D I ord L u θ σ w x y m) (hS : fS D E x y ≠ 0)
+theorem IsMixedArcState.pole_S2 (hd : PoleData D I ord L u θ σ w x y m h) (hS : fS D E x y ≠ 0)
     (hs1 : ord (fS D E x y) ≠ 0) (hs2 : ord (fS D E x y) - θ ≠ 0) :
     D (D (fS D E x y)) ≠ 0 ∧ ord (D (D (fS D E x y))) = ord (fS D E x y) - 2 * θ := by
   have hSL := IsMixedArcState.pole_S_mem (E := E) hd
@@ -150,7 +153,7 @@ theorem IsMixedArcState.pole_S2 (hd : PoleData D I ord L u θ σ w x y m) (hS : 
 any pole of `w` at a simple pole of `ω`, `j > 4` at a higher pole): `y² ~ -w/4`,
 `S ~ -wy/4`, `m` is bounded, and `S'' = Φ` has order `3a/2 - 2θ < a ≤ ord Φ`. -/
 theorem IsMixedArcState.pole_large (hs : IsMixedArcState D E g lam Cc α β p₀ p₁ p₂ p₃ w x y m h)
-    (hx : x ≠ 0) (hy : y ≠ 0) (hd : PoleData D I ord L u θ σ w x y m) (ha0 : ord w < 0)
+    (hx : x ≠ 0) (hy : y ≠ 0) (hd : PoleData D I ord L u θ σ w x y m h) (ha0 : ord w < 0)
     (ha1 : ord w < -2 * θ) (ha2 : ord w < 2 * θ) (ha3 : ord w < 4 * θ) : False := by
   have ho := hd.ho
   have h20 : (2 : K) ≠ 0 := by norm_num
@@ -208,7 +211,7 @@ theorem IsMixedArcState.pole_large (hs : IsMixedArcState D E g lam Cc α β p₀
 /-- X156 §4 where `ω` is regular and `w → W ≠ 0` or `w ~ Wt^{-j}`, `j ≤ 2`: `m` is bounded,
 `ord Φ ≥ a ≥ -2θ`, and a pole of `S` would give `ord S'' < -2θ`. -/
 theorem IsMixedArcState.pole_small (hs : IsMixedArcState D E g lam Cc α β p₀ p₁ p₂ p₃ w x y m h)
-    (hx : x ≠ 0) (hy : y ≠ 0) (hd : PoleData D I ord L u θ σ w x y m) (hθ : 0 < θ)
+    (hx : x ≠ 0) (hy : y ≠ 0) (hd : PoleData D I ord L u θ σ w x y m h) (hθ : 0 < θ)
     (ha1 : -2 * θ ≤ ord w) (ha0 : ord w ≤ 0) : OrdGe ord (fS D E x y) 0 := by
   have ho := hd.ho
   have h20 : (2 : K) ≠ 0 := by norm_num
@@ -253,7 +256,7 @@ theorem IsMixedArcState.pole_small (hs : IsMixedArcState D E g lam Cc α β p₀
 /-- X156 §4 at a pole of `ω` (or a simple pole) where `w` is bounded: `x, y` and their
 derivatives are bounded. -/
 theorem IsMixedArcState.pole_direct (hs : IsMixedArcState D E g lam Cc α β p₀ p₁ p₂ p₃ w x y m h)
-    (hx : x ≠ 0) (hy : y ≠ 0) (hd : PoleData D I ord L u θ σ w x y m) (hθ : θ ≤ 0)
+    (hx : x ≠ 0) (hy : y ≠ 0) (hd : PoleData D I ord L u θ σ w x y m h) (hθ : θ ≤ 0)
     (ha : 0 ≤ ord w) : OrdGe ord (fS D E x y) 0 := by
   have ho := hd.ho
   have hx0 : OrdGe ord x 0 := (hs.pole_x hx hd).1.mono (by linarith)
@@ -276,21 +279,315 @@ theorem IsMixedArcState.pole_direct (hs : IsMixedArcState D E g lam Cc α β p�
   exact ho.ge_add (ho.ge_sub ((ho.ge_mul hx0 hDy).mono (by simp))
     ((ho.ge_mul hy0 hDx).mono (by simp))) ((ho.ge_mul hr0 hy0).mono (by simp))
 
-/-- X156 §4 where `ω` is regular and `w` vanishes, `w ~ W t^j`, `j > 0` (third bullet of
-"Holomorphic points of the time differential"): `x ~ j/(2t)`, `y ~ εix`, `m ~ -εiν`; for
-`j ≤ 2` the bounds on `Φ`, and for `j > 2` the chain `h ~ εi(j-1)/t`, `S ~ εiE(j-1)/t`,
-`G ~ E(j-1)²/t²`, `T ~ Ej(j-1)ν/t²` against the second row.
+omit [Algebra ℝ K] in
+/-- The forcing rows with `M = m + Jν`: `w(k₁ + 2k₂m + k₃(m² + ν²)) - k_α`
+`= k₁w + 2k₂(wM - J) + k₃(wM·M - 2JM) - k_α` when `J² = -1`, `wν = 1`. -/
+theorem quad_eq_M {J w m : K} (hJ : J ^ 2 = -1) (hν : w * w⁻¹ = 1) (k1 k2 k3 ka : K) :
+    w * (k1 + 2 * k2 * m + k3 * (m ^ 2 + w⁻¹ ^ 2)) - ka =
+      k1 * w + 2 * k2 * (w * (m + J * w⁻¹) - J) +
+        k3 * (w * (m + J * w⁻¹) * (m + J * w⁻¹) - 2 * J * (m + J * w⁻¹)) - ka := by
+  linear_combination (k3 * w⁻¹) * hJ +
+    (k3 * w⁻¹ - 2 * k2 * J - 2 * k3 * J * m - k3 * J ^ 2 * w⁻¹) * hν
 
-Open. In orders (`u ~ (Dτ/τ)/σ`): `ord(y - εix) = θ` since `(y - εix)(y + εix) = r ~ E`,
-`ord(m + εiν) ≥ 2θ - a`, `Φ ≥ min(0, 2θ - a)`; for `a > 2θ`: `h ~ εi(a - θ)u`,
-`S ~ Eεi(a - θ)u`, `G ~ E(a - θ)²u²`, `T ~ Ea(a - θ)u²ν`, so `ord T' = -a - 3θ < 2θ - a`, the
-bound from the second row. Needs leading coefficients (`ε = ±1`), beyond `IsPowerRule`'s
-orders: the power rule's `D f ~ (ord f) u f` gives them. -/
+omit [Algebra ℝ K] [CharZero K] in
+theorem ordGe_quad_M {ord : K → ℚ} (ho : IsOrder ord) {J M w k1 k2 k3 ka : K} {a μ : ℚ}
+    (hJo : OrdGe ord J 0) (h1 : OrdGe ord k1 0) (h2 : OrdGe ord k2 0) (h3 : OrdGe ord k3 0)
+    (hka : OrdGe ord ka 0) (h2o : OrdGe ord (2 : K) 0) (hM : OrdGe ord M μ)
+    (hw : OrdGe ord w a) (haμ : 0 ≤ a + μ) (hμ : μ ≤ 0) :
+    OrdGe ord (k1 * w + 2 * k2 * (w * M - J) + k3 * (w * M * M - 2 * J * M) - ka) μ := by
+  have hwM : OrdGe ord (w * M) 0 := (ho.ge_mul hw hM).mono haμ
+  have hb : OrdGe ord (w * M - J) 0 := ho.ge_sub hwM hJo
+  have hin : OrdGe ord (w * M * M - 2 * J * M) μ :=
+    ho.ge_sub ((ho.ge_mul hwM hM).mono (by linarith))
+      ((ho.ge_mul (ho.ge_mul h2o hJo) hM).mono (by linarith))
+  refine ho.ge_sub (ho.ge_add (ho.ge_add ((ho.ge_mul h1 hw).mono ?_)
+    ((ho.ge_mul (ho.ge_mul h2o h2) hb).mono ?_))
+    ((ho.ge_mul h3 hin).mono ?_)) (hka.mono hμ) <;> linarith
+
+/-- X156 §4, `ω` regular and `w ~ W t^j` with `j > 2` (`a > 2θ`), given `y = Jx + η`
+(`J = ±i`, `ord η ≥ θ`) and `ord(m + Jν) ≥ 2θ - a`: `h ~ J(a - θ)u`, `S ~ E J(a - θ)u`,
+`G ~ E(a - θ)²u²`, `T ~ E a(a - θ)u²ν`, so `ord T' = -3θ - a`, below the bound `2θ - a` from the
+second row. -/
+theorem IsMixedArcState.pole_zero_w_large
+    (hs : IsMixedArcState D E g lam Cc α β p₀ p₁ p₂ p₃ w x y m h) (hE : 0 < E) (hx : x ≠ 0)
+    (hd : PoleData D I ord L u θ σ w x y m h) (hθ : 0 < θ) (ha : 2 * θ < ord w) {J η : K}
+    (hJ : J ^ 2 = -1) (hJk : J ∈ IntermediateField.adjoin ℝ ({I} : Set K)) (hJL : J ∈ L)
+    (hyJ : y = J * x + η) (hη : OrdGe ord η θ)
+    (hM : OrdGe ord (m + J * w⁻¹) (2 * θ - ord w)) : False := by
+  have ho := hd.ho
+  have hσ := hd.pr.sigma_pos
+  have hw0 := hs.w_ne
+  have h20 : (2 : K) ≠ 0 := by norm_num
+  have hν : w * w⁻¹ = 1 := mul_inv_cancel₀ hw0
+  have hJ0 : J ≠ 0 := fun h0 => by rw [h0] at hJ; norm_num at hJ
+  have hJo : ord J = 0 := hd.hk J hJk hJ0
+  have hJg : OrdGe ord J 0 := OrdGe.of_eq hJo
+  have h2o : OrdGe ord (2 : K) 0 := OrdGe.of_eq hd.ord_two
+  have hxo : ord x = -θ := (hs.pole_x hx hd).2.2 (by linarith)
+  have hxb : OrdGe ord x (-θ) := OrdGe.of_eq hxo
+  have huo : OrdGe ord u (-θ) := OrdGe.of_eq hd.pr.u_ord
+  have hwb : OrdGe ord w (ord w) := OrdGe.of_eq rfl
+  have hwi : OrdGe ord w⁻¹ (-ord w) := OrdGe.of_eq (ho.inv hw0)
+  obtain ⟨ε, hεd⟩ : ∃ ε : ℚ, ε = min σ θ := ⟨_, rfl⟩
+  have hε : 0 < ε := by rw [hεd]; exact lt_min hσ hθ
+  have hεσ : ε ≤ σ := by rw [hεd]; exact min_le_left _ _
+  have hεθ : ε ≤ θ := by rw [hεd]; exact min_le_right _ _
+  -- rational constants
+  obtain ⟨hA0, hAo⟩ := IsPowerRule.ord_ratCast hd.hk (q := ord w) (by linarith)
+  obtain ⟨hB0, hBo⟩ := IsPowerRule.ord_ratCast hd.hk (q := ord w - θ) (by linarith)
+  have hAB : ((ord w - θ : ℚ) : K) = (ord w : K) - (θ : K) := by push_cast; ring
+  rw [hAB] at hB0 hBo
+  have hBg : OrdGe ord ((ord w : K) - (θ : K)) 0 := OrdGe.of_eq hBo
+  have hΘg : OrdGe ord (θ : K) 0 := by
+    have e : ((θ : ℚ) : K) = algebraMap ℝ K (θ : ℝ) := by rw [map_ratCast]
+    rw [e]
+    exact hd.ordGe_real _
+  have hcE0 : algebraMap ℝ K E ≠ 0 := (map_ne_zero _).mpr hE.ne'
+  have hcEo : ord (algebraMap ℝ K E) = 0 := hd.hk _ (IntermediateField.algebraMap_mem _ _) hcE0
+  -- `x = (a/2) u + X₁`
+  obtain ⟨X₁, hX₁⟩ : ∃ X₁ : K, X₁ = (D w - (ord w : K) * u * w) / (2 * w) := ⟨_, rfl⟩
+  have hxX : x = (ord w : K) / 2 * u + X₁ := by
+    rw [hX₁, hs.sys.w_deriv]
+    field_simp
+    ring
+  have hX₁o : OrdGe ord X₁ (-θ + σ) := by
+    rw [hX₁]
+    refine (ho.ge_div (hd.pr.rule w hd.wL hw0) (mul_ne_zero h20 hw0)).mono ?_
+    rw [ho.mul _ _ h20 hw0, hd.ord_two]
+    linarith
+  -- `x' = -θ u x + R_x`
+  obtain ⟨Rx, hRxd⟩ : ∃ Rx : K, Rx = D x - (ord x : K) * u * x := ⟨_, rfl⟩
+  have hcx : ((ord x : ℚ) : K) = -(θ : K) := by rw [hxo]; push_cast; ring
+  have hRxo : OrdGe ord Rx (-2 * θ + σ) := by
+    rw [hRxd]
+    exact (hd.pr.rule x hd.xL hx).mono (by rw [hxo]; linarith)
+  -- `y` has order `-θ`
+  have hyx := ho.add_exact (mul_ne_zero hJ0 hx) (by rw [ho.mul _ _ hJ0 hx, hJo, hxo, zero_add])
+    hη (by linarith)
+  rw [← hyJ] at hyx
+  obtain ⟨hy0, hyo⟩ := hyx
+  -- `h = J(a - θ)u + Z/y`
+  obtain ⟨Z, hZ⟩ : ∃ Z : K, Z = 4 * J * x * η + 2 * η ^ 2 - 2 * x * X₁ -
+      J * ((ord w : K) - (θ : K)) * u * η - w * algebraMap ℝ K 4⁻¹ - Rx := ⟨_, rfl⟩
+  have hH : h * y = J * ((ord w : K) - (θ : K)) * u * y + Z := by
+    rw [hZ]
+    linear_combination hs.x_deriv + hRxd - (u * x) * hcx +
+      (2 * (y + J * x + η) - J * ((ord w : K) - (θ : K)) * u) * hyJ +
+      (2 * x ^ 2 - ((ord w : K) - (θ : K)) * u * x) * hJ + (-2 * x) * hxX
+  have h4g : OrdGe ord (4 : K) 0 := hd.ordGe_const (ofNat_mem _ 4)
+  have hZo : OrdGe ord Z (-2 * θ + ε) := by
+    rw [hZ]
+    refine ho.ge_sub (ho.ge_sub (ho.ge_sub (ho.ge_sub (ho.ge_add
+      ((ho.ge_mul (ho.ge_mul (ho.ge_mul h4g hJg) hxb) hη).mono ?_)
+      ((ho.ge_mul h2o (ho.ge_pow hη 2)).mono ?_))
+      ((ho.ge_mul (ho.ge_mul h2o hxb) hX₁o).mono ?_))
+      ((ho.ge_mul (ho.ge_mul (ho.ge_mul hJg hBg) huo) hη).mono ?_))
+      ((ho.ge_mul hwb (hd.ordGe_real _)).mono ?_)) (hRxo.mono ?_) <;> (try push_cast) <;> linarith
+  have hh : h = J * ((ord w : K) - (θ : K)) * u + Z / y := by
+    field_simp
+    linear_combination hH
+  have hZy : OrdGe ord (Z / y) (-θ + ε) := (ho.ge_div hZo hy0).mono (by rw [hyo]; linarith)
+  have hhb : OrdGe ord h (-θ) := by
+    rw [hh]
+    exact ho.ge_add ((ho.ge_mul (ho.ge_mul hJg hBg) huo).mono (by linarith)) (hZy.mono (by linarith))
+  -- `S = E J (a - θ) u + S₁`
+  have hyb : OrdGe ord y (-θ) := OrdGe.of_eq hyo
+  have hSe : fS D E x y = algebraMap ℝ K E * J * ((ord w : K) - (θ : K)) * u +
+      (algebraMap ℝ K E * (Z / y) + -(w * algebraMap ℝ K 4⁻¹) * h +
+        w * y * algebraMap ℝ K 2⁻¹) := by
+    rw [hs.S_eq, hs.sys.energy]
+    linear_combination (algebraMap ℝ K E) * hh
+  have hS₁ : OrdGe ord (algebraMap ℝ K E * (Z / y) + -(w * algebraMap ℝ K 4⁻¹) * h +
+      w * y * algebraMap ℝ K 2⁻¹) (-θ + ε) := by
+    refine ho.ge_add (ho.ge_add ((ho.ge_mul (hd.ordGe_real E) hZy).mono ?_)
+      ((ho.ge_mul (ho.ge_neg (ho.ge_mul hwb (hd.ordGe_real _))) hhb).mono ?_))
+      ((ho.ge_mul (ho.ge_mul hwb hyb) (hd.ordGe_real _)).mono ?_) <;> linarith
+  have hlS : algebraMap ℝ K E * J * ((ord w : K) - (θ : K)) * u ≠ 0 :=
+    mul_ne_zero (mul_ne_zero (mul_ne_zero hcE0 hJ0) hB0) hd.pr.u_ne
+  have hlSo : ord (algebraMap ℝ K E * J * ((ord w : K) - (θ : K)) * u) = -θ := by
+    rw [ho.mul _ _ (mul_ne_zero (mul_ne_zero hcE0 hJ0) hB0) hd.pr.u_ne,
+      ho.mul _ _ (mul_ne_zero hcE0 hJ0) hB0, ho.mul _ _ hcE0 hJ0, hcEo, hJo, hBo, hd.pr.u_ord]
+    ring
+  have hSx := ho.add_exact hlS hlSo hS₁ (by linarith)
+  rw [← hSe] at hSx
+  obtain ⟨hS0, hSo⟩ := hSx
+  have hSL := IsMixedArcState.pole_S_mem (E := E) hd
+  -- `S' = -θ u S + R_S`
+  obtain ⟨RS, hRSd⟩ : ∃ RS : K, RS = D (fS D E x y) - (ord (fS D E x y) : K) * u * fS D E x y :=
+    ⟨_, rfl⟩
+  have hcS : ((ord (fS D E x y) : ℚ) : K) = -(θ : K) := by rw [hSo]; push_cast; ring
+  have hRSo : OrdGe ord RS (-2 * θ + σ) := by
+    rw [hRSd]
+    exact (hd.pr.rule _ hSL hS0).mono (by rw [hSo]; linarith)
+  obtain ⟨hDS0, hDSo⟩ := hd.pr.ord_deriv ho hd.hk hSL hS0 (by rw [hSo]; linarith)
+  -- `G = E(a - θ)²u² + G₁`
+  have hGe : fG D E g lam w x y = algebraMap ℝ K E * ((ord w : K) - (θ : K)) ^ 2 * u ^ 2 +
+      (algebraMap ℝ K g - J * ((ord w : K) - (θ : K)) * u *
+        (algebraMap ℝ K E * (Z / y) + -(w * algebraMap ℝ K 4⁻¹) * h +
+          w * y * algebraMap ℝ K 2⁻¹) - Z / y * fS D E x y -
+        algebraMap ℝ K lam * fS D E x y) := by
+    rw [hs.G_eq]
+    linear_combination (-fS D E x y) * hh + (-J * ((ord w : K) - (θ : K)) * u) * hSe +
+      (-algebraMap ℝ K E * ((ord w : K) - (θ : K)) ^ 2 * u ^ 2) * hJ
+  have hSb : OrdGe ord (fS D E x y) (-θ) := OrdGe.of_eq hSo
+  have hG₁ : OrdGe ord (algebraMap ℝ K g - J * ((ord w : K) - (θ : K)) * u *
+        (algebraMap ℝ K E * (Z / y) + -(w * algebraMap ℝ K 4⁻¹) * h +
+          w * y * algebraMap ℝ K 2⁻¹) - Z / y * fS D E x y -
+        algebraMap ℝ K lam * fS D E x y) (-2 * θ + ε) := by
+    refine ho.ge_sub (ho.ge_sub (ho.ge_sub ((hd.ordGe_real g).mono ?_)
+      ((ho.ge_mul (ho.ge_mul (ho.ge_mul hJg hBg) huo) hS₁).mono ?_))
+      ((ho.ge_mul hZy hSb).mono ?_)) ((ho.ge_mul (hd.ordGe_real lam) hSb).mono ?_) <;> linarith
+  -- `T = E a (a - θ) u² ν + T₁`
+  have hTe : fT D E g lam Cc w x y m = algebraMap ℝ K E * (ord w : K) *
+      ((ord w : K) - (θ : K)) * u ^ 2 * w⁻¹ +
+      ((algebraMap ℝ K g - J * ((ord w : K) - (θ : K)) * u *
+        (algebraMap ℝ K E * (Z / y) + -(w * algebraMap ℝ K 4⁻¹) * h +
+          w * y * algebraMap ℝ K 2⁻¹) - Z / y * fS D E x y -
+        algebraMap ℝ K lam * fS D E x y) * w⁻¹ - algebraMap ℝ K Cc * y -
+        (m + J * w⁻¹) * D (fS D E x y) +
+        J * w⁻¹ * (-(θ : K) * u * (algebraMap ℝ K E * (Z / y) + -(w * algebraMap ℝ K 4⁻¹) * h +
+          w * y * algebraMap ℝ K 2⁻¹) + RS)) := by
+    unfold fT
+    rw [hGe]
+    linear_combination (-J * w⁻¹) * hRSd + (J * w⁻¹ * u * fS D E x y) * hcS +
+      (-J * w⁻¹ * (θ : K) * u) * hSe +
+      (-algebraMap ℝ K E * (θ : K) * ((ord w : K) - (θ : K)) * u ^ 2 * w⁻¹) * hJ
+  have hT₁ : OrdGe ord ((algebraMap ℝ K g - J * ((ord w : K) - (θ : K)) * u *
+        (algebraMap ℝ K E * (Z / y) + -(w * algebraMap ℝ K 4⁻¹) * h +
+          w * y * algebraMap ℝ K 2⁻¹) - Z / y * fS D E x y -
+        algebraMap ℝ K lam * fS D E x y) * w⁻¹ - algebraMap ℝ K Cc * y -
+        (m + J * w⁻¹) * D (fS D E x y) +
+        J * w⁻¹ * (-(θ : K) * u * (algebraMap ℝ K E * (Z / y) + -(w * algebraMap ℝ K 4⁻¹) * h +
+          w * y * algebraMap ℝ K 2⁻¹) + RS)) (-2 * θ - ord w + ε) := by
+    have hin2 : OrdGe ord (-(θ : K) * u * (algebraMap ℝ K E * (Z / y) +
+        -(w * algebraMap ℝ K 4⁻¹) * h + w * y * algebraMap ℝ K 2⁻¹) + RS) (-2 * θ + ε) :=
+      ho.ge_add ((ho.ge_mul (ho.ge_mul (ho.ge_neg hΘg) huo) hS₁).mono (by linarith))
+        (hRSo.mono (by linarith))
+    refine ho.ge_add (ho.ge_sub (ho.ge_sub ((ho.ge_mul hG₁ hwi).mono ?_)
+      ((ho.ge_mul (hd.ordGe_real Cc) hyb).mono ?_))
+      ((ho.ge_mul hM (OrdGe.of_eq hDSo)).mono ?_))
+      ((ho.ge_mul (ho.ge_mul hJg hwi) hin2).mono ?_)
+    all_goals (try rw [hSo]) <;> linarith
+  have hlT : algebraMap ℝ K E * (ord w : K) * ((ord w : K) - (θ : K)) * u ^ 2 * w⁻¹ ≠ 0 :=
+    mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero hcE0 hA0) hB0) (pow_ne_zero 2 hd.pr.u_ne))
+      (inv_ne_zero hw0)
+  have hlTo : ord (algebraMap ℝ K E * (ord w : K) * ((ord w : K) - (θ : K)) * u ^ 2 * w⁻¹) =
+      -2 * θ - ord w := by
+    rw [ho.mul _ _ (mul_ne_zero (mul_ne_zero (mul_ne_zero hcE0 hA0) hB0)
+        (pow_ne_zero 2 hd.pr.u_ne)) (inv_ne_zero hw0),
+      ho.mul _ _ (mul_ne_zero (mul_ne_zero hcE0 hA0) hB0) (pow_ne_zero 2 hd.pr.u_ne),
+      ho.mul _ _ (mul_ne_zero hcE0 hA0) hB0, ho.mul _ _ hcE0 hA0, hcEo, hAo, hBo,
+      ho.pow hd.pr.u_ne, hd.pr.u_ord, ho.inv hw0]
+    push_cast
+    ring
+  have hTx := ho.add_exact hlT hlTo hT₁ (by linarith)
+  rw [← hTe] at hTx
+  obtain ⟨hT0, hTo⟩ := hTx
+  -- `T ∈ L` and `T'` has order `-3θ - a`
+  have hTL : fT D E g lam Cc w x y m ∈ L := by
+    unfold fT
+    rw [hs.G_eq]
+    exact sub_mem (sub_mem (mul_mem (sub_mem (L.algebraMap_mem g) (mul_mem (add_mem hd.hL
+      (L.algebraMap_mem lam)) hSL)) (inv_mem hd.wL)) (mul_mem (L.algebraMap_mem Cc) hd.yL))
+      (mul_mem hd.mL (hd.pr.closed _ hSL))
+  obtain ⟨hDT0, hDTo⟩ := hd.pr.ord_deriv ho hd.hk hTL hT0 (by rw [hTo]; linarith)
+  -- the second row bounds `T'` by `2θ - a`
+  have hrow : OrdGe ord (D (fT D E g lam Cc w x y m)) (2 * θ - ord w) := by
+    rw [hs.sys.second, quad_eq_M hJ hν]
+    exact ordGe_quad_M ho hJg (hd.ordGe_real _) (hd.ordGe_real _) (hd.ordGe_real _)
+      (hd.ordGe_real _) h2o hM hwb (by linarith) (by linarith)
+  exact hrow.false_of_exact hDT0 hDTo (by rw [hTo]; linarith)
+
+/-- X156 §4 where `ω` is regular and `w` vanishes, `w ~ W t^j`, `j > 0` (third bullet of
+"Holomorphic points of the time differential"): `x ~ j/(2t)`, `y ~ εix` (`y = Jx + η`,
+`J = εi`, `ord η ≥ θ` since `(y - ix)(y + ix) = r` has order `0`), `M = m + Jν` has order
+`≥ min(0, 2θ - a)` (`M' = 2ην`), hence `ord Φ ≥ min(0, 2θ - a)`. For `a ≤ 2θ` a pole of `S`
+contradicts the first row; for `a > 2θ`, `pole_zero_w_large`. -/
 theorem IsMixedArcState.pole_zero_w
     (hs : IsMixedArcState D E g lam Cc α β p₀ p₁ p₂ p₃ w x y m h) (hC : IsComplexConstants D I)
     (hE : 0 < E) (hx : x ≠ 0) (hy : y ≠ 0) (hr : x ^ 2 + y ^ 2 ≠ 0)
-    (hp : ¬(p₁ = 0 ∧ p₂ = 0 ∧ p₃ = 0)) (hd : PoleData D I ord L u θ σ w x y m) (hθ : 0 < θ)
-    (ha : 0 < ord w) : OrdGe ord (fS D E x y) 0 := sorry
+    (hp : ¬(p₁ = 0 ∧ p₂ = 0 ∧ p₃ = 0)) (hd : PoleData D I ord L u θ σ w x y m h) (hθ : 0 < θ)
+    (ha : 0 < ord w) : OrdGe ord (fS D E x y) 0 := by
+  have ho := hd.ho
+  have hD := hs.deriv
+  have hw0 := hs.w_ne
+  have hν : w * w⁻¹ = 1 := mul_inv_cancel₀ hw0
+  have h20 : (2 : K) ≠ 0 := by norm_num
+  have h2o : OrdGe ord (2 : K) 0 := OrdGe.of_eq hd.ord_two
+  have hI := hC.I_sq
+  have hI0 : I ≠ 0 := fun h0 => by rw [h0] at hI; norm_num at hI
+  have hIk : I ∈ IntermediateField.adjoin ℝ ({I} : Set K) :=
+    IntermediateField.subset_adjoin ℝ _ (by simp)
+  have hIo : ord I = 0 := hd.hk I hIk hI0
+  have hxo : ord x = -θ := (hs.pole_x hx hd).2.2 ha.ne'
+  -- `(y - ix)(y + ix) = r` has order `0`
+  have hcE0 : algebraMap ℝ K E ≠ 0 := (map_ne_zero _).mpr hE.ne'
+  have hcEo : ord (algebraMap ℝ K E) = 0 := hd.hk _ (IntermediateField.algebraMap_mem _ _) hcE0
+  have hro : ord (x ^ 2 + y ^ 2) = 0 := by
+    have e : x ^ 2 + y ^ 2 = algebraMap ℝ K E + -(w * algebraMap ℝ K 4⁻¹) := by
+      rw [hs.sys.energy]
+      ring
+    rw [e]
+    exact (ho.add_exact hcE0 hcEo (ho.ge_neg (ho.ge_mul (OrdGe.of_eq rfl) (hd.ordGe_real _)))
+      (by linarith)).2
+  have hAB : (y - I * x) * (y + I * x) = x ^ 2 + y ^ 2 := by linear_combination (-x ^ 2) * hI
+  have hA0 : y - I * x ≠ 0 := fun h0 => hr (by rw [← hAB, h0, zero_mul])
+  have hB0 : y + I * x ≠ 0 := fun h0 => hr (by rw [← hAB, h0, mul_zero])
+  have hsum : ord (y - I * x) + ord (y + I * x) = 0 := by
+    rw [← ho.mul _ _ hA0 hB0, hAB, hro]
+  have h2Ix : ord (2 * I * x) = -θ := by
+    rw [ho.mul _ _ (mul_ne_zero h20 hI0) hx, ho.mul _ _ h20 hI0, hd.ord_two, hIo, hxo]
+    ring
+  have hcase : θ ≤ ord (y - I * x) ∨ θ ≤ ord (y + I * x) := by
+    by_contra hc
+    push_neg at hc
+    have hge : OrdGe ord ((y + I * x) - (y - I * x)) (min (ord (y + I * x)) (ord (y - I * x))) :=
+      ho.ge_sub ((OrdGe.of_eq rfl).mono (min_le_left _ _)) ((OrdGe.of_eq rfl).mono (min_le_right _ _))
+    rw [show (y + I * x) - (y - I * x) = 2 * I * x by ring] at hge
+    exact hge.false_of_exact (mul_ne_zero (mul_ne_zero h20 hI0) hx) h2Ix
+      (lt_min (by linarith) (by linarith))
+  -- the core, for `J = ±i`
+  have core : ∀ J η : K, J ^ 2 = -1 → J ∈ IntermediateField.adjoin ℝ ({I} : Set K) → J ∈ L →
+      D J = 0 → y = J * x + η → OrdGe ord η θ → OrdGe ord (fS D E x y) 0 := by
+    intro J η hJ hJk hJL hDJ hyJ hη
+    have hDM : D (m + J * w⁻¹) = 2 * η * w⁻¹ := by
+      rw [hD.add, hD.mul, hDJ, hD.inv hw0, hs.sys.m_deriv, hs.sys.w_deriv, hyJ]
+      field_simp
+      ring
+    have hML : m + J * w⁻¹ ∈ L := add_mem hd.mL (mul_mem hJL (inv_mem hd.wL))
+    have hM : OrdGe ord (m + J * w⁻¹) (min 0 (2 * θ - ord w)) := by
+      have hDMo : OrdGe ord (D (m + J * w⁻¹)) (θ - ord w) := by
+        rw [hDM]
+        exact (ho.ge_mul (ho.ge_mul h2o hη) (OrdGe.of_eq (ho.inv hw0))).mono (by linarith)
+      by_cases hM0 : m + J * w⁻¹ = 0
+      · exact Or.inl hM0
+      by_cases hMo : ord (m + J * w⁻¹) = 0
+      · exact Or.inr (by rw [hMo]; exact min_le_left _ _)
+      obtain ⟨hD0, hDo⟩ := hd.pr.ord_deriv ho hd.hk hML hM0 hMo
+      rcases hDMo with h0 | h1
+      · exact absurd h0 hD0
+      exact Or.inr ((min_le_right _ _).trans (by linarith))
+    rcases le_or_gt (ord w) (2 * θ) with hle | hgt
+    · have hμ : min 0 (2 * θ - ord w) = 0 := min_eq_left (by linarith)
+      rw [hμ] at hM
+      have hΦ : OrdGe ord (D (D (fS D E x y))) 0 := by
+        rw [hs.sys.first, quad_eq_M hJ hν]
+        exact ordGe_quad_M ho (hd.ordGe_const hJk) (hd.ordGe_real _) (hd.ordGe_real _)
+          (hd.ordGe_real _) (hd.ordGe_real _) h2o hM (OrdGe.of_eq rfl) (by linarith) le_rfl
+      by_contra hS
+      have hS0 : fS D E x y ≠ 0 := fun h0 => hS (Or.inl h0)
+      have hSo : ord (fS D E x y) < 0 := by
+        by_contra h'
+        exact hS (Or.inr (not_lt.mp h'))
+      obtain ⟨hD0, hDo⟩ := IsMixedArcState.pole_S2 hd hS0 hSo.ne (by intro h0; linarith)
+      exact hΦ.false_of_exact hD0 hDo (by linarith)
+    · have hμ : min 0 (2 * θ - ord w) = 2 * θ - ord w := min_eq_right (by linarith)
+      rw [hμ] at hM
+      exact (hs.pole_zero_w_large hE hx hd hθ hgt hJ hJk hJL hyJ hη hM).elim
+  rcases hcase with hc | hc
+  · exact core I (y - I * x) hI hIk hd.IL hC.deriv_I (by ring) (Or.inr hc)
+  · refine core (-I) (y + I * x) (by rw [neg_sq]; exact hI) (neg_mem hIk) (neg_mem hd.IL)
+      (by rw [hD.neg, hC.deriv_I, neg_zero]) (by ring) (Or.inr hc)
 
 /-- X156 §4 at a higher pole of `ω` where `w` has a pole of order `-a ≤ -4θ` (`j ≤ 4` in X156's
 `v`-units; larger `j` is `pole_large`): (16) `Ξ/w ~ -3j/(8v)`, `m` bounded, `j > 2`, and (17)
@@ -301,14 +598,14 @@ Open. Needs X156 (3) (the cubic Taylor identity for `Ξ`) and the leading coeffi
 theorem IsMixedArcState.pole_higher
     (hs : IsMixedArcState D E g lam Cc α β p₀ p₁ p₂ p₃ w x y m h) (hC : IsComplexConstants D I)
     (hE : 0 < E) (hx : x ≠ 0) (hy : y ≠ 0) (hr : x ^ 2 + y ^ 2 ≠ 0)
-    (hp : ¬(p₁ = 0 ∧ p₂ = 0 ∧ p₃ = 0)) (hd : PoleData D I ord L u θ σ w x y m) (hθ : θ < 0)
+    (hp : ¬(p₁ = 0 ∧ p₂ = 0 ∧ p₃ = 0)) (hd : PoleData D I ord L u θ σ w x y m h) (hθ : θ < 0)
     (ha3 : 4 * θ ≤ ord w) (ha : ord w < 0) : OrdGe ord (fS D E x y) 0 := sorry
 
 /-- X156 §4 at one place: `S` has no pole. -/
 theorem IsMixedArcState.ordGe_S_of_powerRule
     (hs : IsMixedArcState D E g lam Cc α β p₀ p₁ p₂ p₃ w x y m h) (hC : IsComplexConstants D I)
     (hE : 0 < E) (hx : x ≠ 0) (hy : y ≠ 0) (hr : x ^ 2 + y ^ 2 ≠ 0)
-    (hp : ¬(p₁ = 0 ∧ p₂ = 0 ∧ p₃ = 0)) (hd : PoleData D I ord L u θ σ w x y m) :
+    (hp : ¬(p₁ = 0 ∧ p₂ = 0 ∧ p₃ = 0)) (hd : PoleData D I ord L u θ σ w x y m h) :
     OrdGe ord (fS D E x y) 0 := by
   rcases lt_or_ge 0 θ with hθ | hθ
   · rcases lt_or_ge 0 (ord w) with ha | ha
