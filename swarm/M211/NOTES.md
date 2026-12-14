@@ -1,4 +1,4 @@
-STATUS 09:31 | now: check 09/12/17 applications, then signed label | since last: projection and signature clauses proved (no sorry) | next: signed label modulo a 1D even-profile lemma, then estimates
+STATUS 10:05 | now: rank-zero estimates, then linear return | since last: signed label (modulo 1D even_profile), uniform estimates and rank-zero cubic proved (no sorry) | next: rank-zero estimates, linear return, check.sh, result.md
 
 # M211 notes (06 `QS.PrimitiveRanks`)
 
@@ -10,9 +10,10 @@ STATUS 09:31 | now: check 09/12/17 applications, then signed label | since last:
 |---|---|---|---|
 | quotient area | `hamiltonianProjection` | `PrimitiveRankProjection` | proved |
 | rank and signature | `exists_signature` | `PrimitiveRankSignature` (+ `PrimitiveRankHessian`) | proved |
-| uniform estimates | `coreEstimates` | `PrimitiveRankOpen` | sorry |
-| rank zero | `zeroRankData` | `PrimitiveRankOpen` | sorry |
-| ranks one and two | `signedLabel` | `PrimitiveRankOpen` | sorry |
+| uniform estimates | `coreEstimates` | `PrimitiveRankEstimates` | proved |
+| rank zero: cubic | `cubic_of` | `PrimitiveRankCubic` | proved |
+| rank zero: estimates, return | `zeroRankData` | `PrimitiveRankOpen` | sorry (in progress) |
+| ranks one and two | `signedLabel` | `PrimitiveRankLabel` | proved modulo `even_profile` (1D Morse + Whitney even) |
 
 ## Routes
 
@@ -30,3 +31,12 @@ STATUS 09:31 | now: check 09/12/17 applications, then signed label | since last:
 - Estimates: dp = μ dΨ, dA = ν dΨ on nonzero-speed leaves; secant of λ̄ vs 1/F on opposite rays at a core
   point (dF ≠ 0 on all of Γ: curvature_pos and axial) bounds Aμ; Bλ = μ A G / F² from M194's
   `fderiv_parallelCurrentCoeff`.
+
+## Log
+
+- 09:44 estimates: leaf relation `A' + A μ̃/F + λ̄ a = 0` from 03's averaged identity at ∇s; secant identity;
+  slope bound by MVT along ±∇F at a core point (`Axial.two_rays`); `Bλ = κ BF/F²` via ∇Ψ = B×K and
+  dF(K) = 0. Constant `2C₁/A₀ + C₁|M_F| + |Λ| + C₁|M_F|² + C₁ + 1`.
+- 10:03 cubic: `Q_w = D²(∂_w Ψ)(x)`; diagonal zero by `pos_on_ray` on ∂_bΨ + two rays; polarization.
+  Note: under the module system `E3 →L E3 →L E3 →L ℝ` gets no `NormedAddCommGroup` instance (the instance
+  unification needs non-exposed bodies), so triple operator spaces are avoided.
