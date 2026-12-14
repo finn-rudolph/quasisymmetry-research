@@ -328,6 +328,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M245 started 2026-12-14 16:50 EST. Opus xhigh, 0-1, 4 GB, 5 h, worktree. the low degree identities for 14. Prove row20_identity and row32_identity from the rank one disk recurrence.
 
+- M246 started 2026-12-14 16:51 EST. Opus xhigh, 2-3, 4 GB, 5 h, worktree. the definite Boozer disk. Construct the normalized disk for 17 on the given small leaves.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a

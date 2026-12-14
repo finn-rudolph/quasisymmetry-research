@@ -1,4 +1,4 @@
-Last updated 2026-12-14 16:50 by the orchestrator
+Last updated 2026-12-14 16:51 by the orchestrator
 
 # Round 24: lanes
 
@@ -36,8 +36,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 - **Start rotation from one isodynamic torus.** Check [the referee’s argument](../../swarm/X186/review/one_leaf.md) for an infinitely flat isodynamic torus of revolution in a QS collar. At finite transverse order it is open whether one such torus suffices. No such input is needed in a filling.
 
 ## Lanes
-
-M246 reserved for [the definite disk in 17](../../swarm/M246/BRIEF.md), Opus xhigh.
 
 M247 reserved for [the shared variations of 37–39](../../swarm/M247/BRIEF.md), Opus xhigh.
 
@@ -125,3 +123,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M243 | the geometric terms of the moment equations | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 16:39, 5 h | RUNNING. [Brief](../../swarm/M243/BRIEF.md). Prove the geometric contributions separately from the quartic input in M242. |
 | M244 | the physical tilt equation of 12 | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-14 16:49, 5 h | RUNNING. [Brief](../../swarm/M244/BRIEF.md). Prove the tilt law in both orientations of the rank one disk. |
 | M245 | the low degree identities for 14 | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 16:50, 5 h | RUNNING. [Brief](../../swarm/M245/BRIEF.md). Prove row20_identity and row32_identity from the rank one disk recurrence. |
+| M246 | the definite Boozer disk | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-14 16:51, 5 h | RUNNING. [Brief](../../swarm/M246/BRIEF.md). Construct the normalized disk for 17 on the given small leaves. |
