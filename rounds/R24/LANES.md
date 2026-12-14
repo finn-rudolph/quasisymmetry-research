@@ -1,4 +1,4 @@
-Last updated 2026-12-14 13:10 by the orchestrator
+Last updated 2026-12-14 13:25 by the orchestrator
 
 # Round 24: lanes
 
@@ -109,4 +109,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M228 | geometry of the rank one witnesses | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 12:37, 5 h | RUNNING. [Brief](../../swarm/M228/BRIEF.md). Complete the meridian and joint chart lemmas for the witnesses of 06 and 07. |
 | M224 | the signed examples for rank zero | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 12:41, 5 h | RUNNING. [Brief](../../swarm/M224/BRIEF.md). Prove the witness of 09 with both signs and the convergent flux label. |
 | X184 | formal rotation and the two binormal tests | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 12:53, 5 h | RUNNING. [Brief](../../swarm/X184/BRIEF.md). Write the careful statements of 36–38 with witnesses and application tests. |
-| M226 | assembling circularity at rank one | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 12:54, 5 h | RUNNING. [Brief](../../swarm/M226/BRIEF.md). Derive 16 from the existing statements 08 and 12–15, keeping the assumptions of open lemmas explicit. |
+| M226 | assembling circularity at rank one | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 12:54, 5 h | ENDED. Derived 16 from 08 and open 12–15. Integration pending. Opus 97 turns, 1,741,825 ms, $4.61 reported. |
