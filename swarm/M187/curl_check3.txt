@@ -1,0 +1,26 @@
+PASS alpha=(3, 0): r_alpha: no y-order > 3   top orders present=[(3, 0)]
+PASS alpha=(3, 0): r_alpha: t-order at y-order 3 ok
+PASS alpha=(3, 0): r_alpha: at most linear in y-order-3 factors   degree=1
+PASS alpha=(3, 0): curl r_alpha: no y-order > 3   top orders present=[(3, 0), (3, 1)]
+PASS alpha=(3, 0): curl r_alpha: t-order at y-order 3 ok
+PASS alpha=(3, 0): curl r_alpha: at most linear in y-order-3 factors   degree=1
+PASS alpha=(2, 1): r_alpha: no y-order > 3   top orders present=[(3, 0)]
+PASS alpha=(2, 1): r_alpha: t-order at y-order 3 ok
+PASS alpha=(2, 1): r_alpha: at most linear in y-order-3 factors   degree=1
+PASS alpha=(2, 1): curl r_alpha: no y-order > 3   top orders present=[(3, 0), (3, 1)]
+PASS alpha=(2, 1): curl r_alpha: t-order at y-order 3 ok
+PASS alpha=(2, 1): curl r_alpha: at most linear in y-order-3 factors   degree=1
+PASS alpha=(1, 2): r_alpha: no y-order > 3   top orders present=[(3, 0)]
+PASS alpha=(1, 2): r_alpha: t-order at y-order 3 ok
+PASS alpha=(1, 2): r_alpha: at most linear in y-order-3 factors   degree=1
+PASS alpha=(1, 2): curl r_alpha: no y-order > 3   top orders present=[(3, 0), (3, 1)]
+PASS alpha=(1, 2): curl r_alpha: t-order at y-order 3 ok
+PASS alpha=(1, 2): curl r_alpha: at most linear in y-order-3 factors   degree=1
+PASS alpha=(0, 3): r_alpha: no y-order > 3   top orders present=[(3, 0)]
+PASS alpha=(0, 3): r_alpha: t-order at y-order 3 ok
+PASS alpha=(0, 3): r_alpha: at most linear in y-order-3 factors   degree=1
+PASS alpha=(0, 3): curl r_alpha: no y-order > 3   top orders present=[(3, 0), (3, 1)]
+PASS alpha=(0, 3): curl r_alpha: t-order at y-order 3 ok
+PASS alpha=(0, 3): curl r_alpha: at most linear in y-order-3 factors   degree=1
+PASS curl(b'[dX]) == (curl b)'[dX]
+ALL PASS
