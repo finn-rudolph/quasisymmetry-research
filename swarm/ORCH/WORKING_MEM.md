@@ -87,9 +87,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–08 and 31. Witnesses 01–05, 08, 10, 11, 32–35, 41 (two) and 43 proved.
-  Ordinary check PASS, 8,987 declarations on bb7ba18. Six-kernel checks
-  passed 01–08, 31 and all fifteen proved witnesses. See their evidence files.
+- Proved 01–08 and 31. Witnesses 01–08, 10, 11, 32–35, 41 (two) and 43 proved.
+  Ordinary check PASS, 9,246 declarations on 870124b. Six-kernel checks
+  passed 01–08, 31 and fifteen witnesses (06–07 pending). See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -221,7 +221,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M227 started 2026-12-14 12:26 EST. Opus xhigh, 12-13, 5 GB, 5 h, worktree. algebraic dependence of shear and curvature. Use M219 to prove the remaining mixed arc place contradiction in 10.
 
-- M228 proved both witnesses of 06 and 07 at 268f9ff. Combined check with M226 pending. Reuse the general meridian and Boozer chart lemmas for the witnesses of 09, 12 and 16. M228 also supplies the outstanding hypotheses for 37–38 witnesses.
+- M228 proved both witnesses of 06 and 07 at 268f9ff. Merged 4df0d52 with M226 after job 33081228. Reuse the general meridian and Boozer chart lemmas for the witnesses of 09, 12 and 16. M228 also supplies the outstanding hypotheses for 37–38 witnesses.
 
 - M224 started 2026-12-14 12:41 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. the signed examples for rank zero. Prove the witness of 09 with both signs and the convergent flux label.
 
@@ -230,7 +230,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X184 in review. Drafts 36–38 and witnesses at 177ece8. Astra 19,250,451 tokens. Fable 5.2 xhigh since 13:26. 7 draft files.
 
-- M226 derived 16 from 08 and open 12–15 at 209f956. Integration pending.
+- M226 derived 16 from 08 and open 12–15 at 209f956. Merged 4df0d52 with M228.
 
 - M229 started 2026-12-14 13:25 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. the bracket in the zero Hessian moment equations. Prove the bracket lemma identified in M216 using the shorter first derivative argument.
 
