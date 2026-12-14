@@ -16,3 +16,4 @@ report).
 | 12-14 00:30 | ORCH/comparator | NOTE | 32790516 | Retained the identical first-run exports by hard link with SHA256SUMS at `out/ORCH/final/export-32790516/` on scratch. |
 | 12-14 08:55 | M213/stages | REQ | - | kernel replays of the 4 degree-4 stage checks of C43 (a4, b4, pu, pv) at commit ef7444c: lean-pressure/cert/M213/Stage*.lean, 1 core and 96 GiB each, 4 h; above 4 GB locally (swarm/M213/cluster/README.md) |
 | 12-14 09:05 | M213/full_check | REQ | - | after stages (33061312) passes: full lean-pressure check.sh at a0c52ce with swarm/M213/cluster/proofs.patch applied (the four decide proofs in place of the stubs) and the axiom audit of c43_input (swarm/M213/cluster/README.md) |
+| 12-14 09:40 | M213/full_check | REQ | - | revised: pin 3a5e111 (+ git apply swarm/M213/cluster/proofs.patch: 4 stubs a4/b4/pvWN/pvWL, scoped maxHeartbeats 4000000 on b4), 8 cores 128 GiB; pvWN/pvWL not yet replayed (swarm/M213/cluster/README.md) |

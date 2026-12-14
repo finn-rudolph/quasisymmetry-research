@@ -1,4 +1,4 @@
-STATUS 09:08 | now: waiting for cluster job 33061312 (request stages, ef7444c); full_check registered (a0c52ce + proofs.patch) | since last: one module per stage check (StageA/B/Pu/Pv, named sorry stubs); proofs.patch + cert/M213/Axioms.lean (links and c43_final sorry-free, only the 4 stubs carry sorryAx); check.sh PASS at a0c52ce | next: result.md, cost numbers, read the cluster logs
+STATUS 09:46 | now: waiting for ORCH's full_check (request full_check, revised; pinned 3a5e111) | since last: split of Pu, Pv by components (d115f5d): 10 of 14 kernel checks local, 4 stubs a4/b4/pvWN/pvWL; cluster: A, Pu, Pv pass at ef7444c, B passes with maxHeartbeats 4000000 (job 33062416); proofs.patch regenerated (scoped maxHeartbeats on B) | next: result.md, real proofs in the tree once full_check passes
 
 ## Plan (for a fresh agent)
 - Target: QS.PressureInput.c43_input (lean-pressure/QS/Lib/PressureInputIdentification.lean), keep statement.
@@ -57,3 +57,19 @@ STATUS 09:08 | now: waiting for cluster job 33061312 (request stages, ef7444c); 
   frozen defs in rep_combined4), I6/pp4/mean4 omitted where they cannot enter, cubic pairs indexed by degree and
   frequency (a31/b31 = 23/40, a33/b33 = 24/41), last pivot shortcut (five_C43), P6/T6 rates (P7, T7 = 42, 43),
   quartic strengths and pp2 constant; the generator test fix (831b58b).
+
+## Log 09:46
+- Cluster (ORCH 09:12, 09:21; logs in swarm/M213/scratch, not committed): job 33061312 at ef7444c: StageA exit 0
+  (2:55 wall, 127 s user, 20.9 GB max RSS), StagePu exit 0 (1:28, 9.5 GB), StagePv exit 0 (2:25, 16.6 GB), StageB
+  "(kernel) deterministic timeout" (4:00, 26.9 GB). Job 33062416: StageB with -DmaxHeartbeats=4000000 exit 0
+  (3:52, 165 s user, 29.2 GB). So a4, b4 and the whole truncated entries all hold in the kernel.
+- d115f5d (PressureQuarticSplit): each entry = sum over components c in {N, L, T} of [coeff] (W_c * dF_c) minus the
+  density term; each piece `coeffO i j (mulO 4 ...)` is lazy (only that entry's products). Proved locally
+  (lake build, 4 GB): puN 43 s, puL 49 s, puT 19 s, puD 38 s, pvN 32 s, pvL 36 s (with the literal W component),
+  pvT 27 s, pvD 21 s, puSum/pvSum/c43_final 34 s together. Not local: the W components of Pv modulo u^2
+  (pvWN, pvWL: killed at 4 GB after ~50 s), new stubs. Whole-entry stubs pu_check/pv_check removed.
+- Data split for the 2 MB limit: S -> Su, Sv; Wv -> WvN, WvL (9 data files, sha256 in STATEMENTS.md).
+- full_check revised (cluster/README.md, second ask full_check): proofs.patch replaces the 4 stubs by `decide +kernel`,
+  maxRecDepth 1000000, and for b4 only `set_option maxHeartbeats 4000000 in` with a comment citing job 33062416.
+  pvWN/pvWL keep the default limit: each is part of the whole pv_check that passed at the default (16.6 GB).
+  `git apply --check` passes. cert/M213/StageB.lean carries the same limit.

@@ -13,3 +13,18 @@ in parallel after the dependency build. I will return the logs. If they
 pass, we also need a full project check with those actual proofs in
 place of the named stubs. Please plan this as a reproducible cluster
 check and use the status line if you pause for the job.
+
+ORCH 09:12. Stages A, Pu, Pv passed at ef7444c. StageB at line 15:35
+had "(kernel) deterministic timeout" after 240 s, RSS 26910100 KiB. I
+will retry StageB with lake env lean -DmaxHeartbeats=4000000 on the
+same input for diagnosis. Please prepare the full_check proof patch
+with the appropriate scoped maxHeartbeats for the B declaration, and
+give me the update with the pinned revision. Full_check with the prior
+patch is on hold. Exact logs coming in scratch/stages.
+
+ORCH 09:21. StageB PASSED on 33062416 with -DmaxHeartbeats=4000000,
+231.93 s wall, 29154172 KiB process RSS. Log in scratch/stageb. Please
+send your updated revision for the full check with the higher scoped
+limit on B. I'll submit that with 128 GiB. If that passes, I can
+transfer the private olean cache of the four stage modules back to
+your worktree. Keep the real proofs in the tree once verified.
