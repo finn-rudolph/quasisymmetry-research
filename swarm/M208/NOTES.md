@@ -1,4 +1,4 @@
-STATUS 07:20 | now: 05 open only in H1a (ρ) and H1b-core (smooth A, |M|=1) | since last: H1b-psi proved in general (CoreActionPrimitive, extension across a C¹ curve); check PASS; committed 8f7b735 | next: study H1a/H1b-core sources; result.md
+STATUS 07:35 | now: 05 open only in H1b-core (smooth A across Γ, |M|=1) | since last: H1a proved (CoreActionRatio: Z_F-drift local extension at a curved point, B-transport, glue); check PASS; committed 1cadde6 | next: analyse H1b-core (return map), split into named lemmas, prove pieces; result.md
 
 # M208 notes
 
@@ -8,8 +8,12 @@ Target: `QS.CoreActionExtension.proof` in `lean-pressure/QS/Proofs/CoreActionExt
 
 Open lemmas (named, `sorry`), everything else proved from them:
 
-- **H1a** `CoreAction.exists_core_ratio_primitive` — smooth ρ on an open N ⊇ Γ with
-  dρ = (a/A)(s) ds on N \ Γ (X162 §2 para 2; REVIEW 2a bullet 2).
+- **H1a** `CoreAction.exists_core_ratio_primitive` — PROVED in `CoreActionRatio.lean`
+  (X162 geometry §2 L66): M203 `action_potential` gives A ≠ 0 near the core, R' = a/A and
+  BF = -(a/A)(s)·Z_F s. At a curved axis point Z_F ≠ 0 lies outside the tangent cone of Γ, so its
+  flow leaves Γ; g(z) = g(P_t z) + ∫ G along the flow is smooth (M196 parametric integral) and
+  equals ρ off a 2-dim sweep (dimH), hence off Γ by continuity. Then the flow of -B carries the
+  extension to every axis point, and local extensions glue by limits along Γᶜ.
 - **H1b** `CoreAction.exists_core_extension` — PROVED in `CoreActionExtend.lean` from:
   - **H1b-core** `exists_core_pairing_extension` (open): Ã smooth near Γ, Ã = A(s) off Γ, and
     2π|Ã| = L·F on Γ (one turn on the axis; |M| = 1).
