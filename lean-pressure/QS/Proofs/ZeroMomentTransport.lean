@@ -5,6 +5,7 @@ import QS.Proofs.ZeroMomentFields
 import QS.Proofs.ZeroMomentPeriodic
 import QS.Proofs.ZeroMomentPhysics
 import QS.Proofs.ZeroMomentBracket
+import QS.Proofs.ZeroMomentFrame
 import QS.Proofs.ZeroMomentFrenet
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import QS.Proofs.AngularDefectCurrent

@@ -14,7 +14,6 @@ one-turn magnetic parametrization `η` of the core (`IsAxisParam`) and the core 
 * `trace_core`: X156 (3) on `Γ`, `4E' = Vλ` along `η` for `E = x² + y² + w/4`.
 * `first_transport`: `T(V(Vλ))` vanishes on `Γ` (X156 lines 114–119).
 * `second_transport`: `T(W(Vλ)) = m' V(Vλ)` along `η` for `m' = 2y/w`, i.e. `T(Z(Vλ)) = 0`.
-* `frame_core`: the transverse derivative of `B` on `Γ` in the Frenet frame (X156 lines 55–69).
 * `exists_quartic`: the fourth Taylor term of `Ψ` in `u = k a₁`, `v = b₁/k + m u` has constant
   coefficients (X156 lines 174–178).
 * `first_moment`, `second_moment`: the two equations X156 (8), from (4), (6), (7). -/
@@ -47,19 +46,6 @@ theorem second_transport (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) {�
     (l : ℝ) :
     fderiv ℝ (fun z => fderiv ℝ (Moments.Vlambda B) z (normalField B z)) (η l) (B (η l)) =
       2 * yf η lam l / wf η l * fderiv ℝ (Moments.Vlambda B) (η l) (Moments.V B (η l)) := sorry
-
-/-- The transverse derivative of `B` on the core in the Frenet frame `(N, L)` of `η`, X156
-lines 55–69: the matrix of `DT` on normal vectors is `[[-x, -τ], [λ₀ - τ, x]]` (columns `N, L`)
-and `DB = DT` there up to multiples of `T`. Open. -/
-theorem frame_core (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) {η : ℝ → E3} {P : ℝ}
-    (hη : IsAxisParam Γ B η P) {lam : ℝ} (hlam : ∀ x ∈ Γ, parallelCurrentCoeff B x = lam)
-    (l : ℝ) :
-    inner ℝ (fderiv ℝ B (η l) (Frenet.normal η l)) (Frenet.normal η l) = -xf η l ∧
-    inner ℝ (fderiv ℝ B (η l) (Frenet.normal η l)) (Frenet.binormal η l) =
-      lam - Frenet.torsion η l ∧
-    inner ℝ (fderiv ℝ B (η l) (Frenet.binormal η l)) (Frenet.normal η l) =
-      -Frenet.torsion η l ∧
-    inner ℝ (fderiv ℝ B (η l) (Frenet.binormal η l)) (Frenet.binormal η l) = xf η l := sorry
 
 /-- `BΨ = 0` and the vanishing of the jets below four transport the quartic with the conserved
 `u = k a₁`, `v = b₁/k + m u`. Open. -/

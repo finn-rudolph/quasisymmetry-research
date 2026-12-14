@@ -3,7 +3,7 @@ module
 public import QS.Proofs.ZeroMomentCore
 import QS.Lib.FrenetCross
 import QS.Proofs.ZeroMomentFrenet
-import QS.Proofs.ZeroMomentPhysics
+import QS.Proofs.ZeroMomentFrame
 import QS.Proofs.AngularDefectCurrent
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Mul
