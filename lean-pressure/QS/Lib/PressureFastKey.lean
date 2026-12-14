@@ -25,7 +25,12 @@ others), and the result is a constant table representing `axial (coeff (f * g) i
 Also `eulerLowO`: the Euler residual through degree `n + 1` from `Pu`, `Pv` through degree `n`
 (`euler = u Pu + v Pv`), so the correction `degreePart (euler d X) m` of `beforeFree` needs `Pu`, `Pv` only
 through degree `m - 1` (M205 computes them through `m`); `rep_bf_splitE` is M205's `rep_bf_split` for any table
-of the Euler residual. -/
+of the Euler residual.
+
+Cheap helpers only (no kernel evaluation). Their row-3 use, the identities `C₃₂`, `Q₃` in two keyed checks
+(`PressureFast{BF,TC,Row3}`), is an optional benchmark kept out of the default build, as is the single-check
+version `swarm/M209/bench/lean/FastOne.lean`: M205's chain stays in the build for `c43_input` (M213), so a second
+degree-three computation would only add cost (`swarm/M209/result.md`). -/
 
 @[expose] public section
 
