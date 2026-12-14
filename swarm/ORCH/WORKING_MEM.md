@@ -62,10 +62,11 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   vacuum imports. The user asked for time and memory estimates, costs of
   smaller certificates and improvements over (N).
 
-- X171 worktree, cores 12–15. Writer finished 13 Dec 23:55 EST, revision
-  64c1fcc, 24 project files, seven placeholders. Use 4 GB for full checks.
-  Fable 5.2 xhigh started blind review at 23:55. Freeze faithful statements
-  automatically after review and checks, then integrate on swarm.
+- X171 merged 7e30846. Statements 41–44 and three witnesses frozen at 64c1fcc24b,
+  15 matching hashes, seven open proofs. X172 and X173 briefs prepared.
+  The Fable sandbox hides ~/.elan. ORCH reran the actual check twice, both
+  passed. The launcher now supplies a private Lean toolchain to each worktree.
+  See the proposed witness charts and conventions in X171/REVIEW.md.
 
 ## Round 23
 
