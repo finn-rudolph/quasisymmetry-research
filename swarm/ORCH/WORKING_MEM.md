@@ -94,7 +94,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–08, 10 and 31. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 12,602 declarations on d6e491a. Six-kernel checks
+  Ordinary check PASS, 12,841 declarations on 7e5e5f6. Six-kernel checks
   passed 01–08, 10, 31 and all twenty-five proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
@@ -318,7 +318,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   tori. Aim to reuse the estimates of 33 and 34 in that extension.
 
 - M240 reduction accepted at 94c8787. Only frenet_moment left in 32.
-  Combined at 7e5e5f6, checking in job 33104228. See the review for the moment argument.
+  Combined at 7e5e5f6, passed job 33104228, merged d09171b. See the review for the moment argument.
 
 - M241 assembled 40 from 06, 08, 32, 33, 36–39 at 7725c75. Combined at 6bac875,
   passed job 33099683, merged 40f3437.
