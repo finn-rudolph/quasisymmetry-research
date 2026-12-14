@@ -35,18 +35,12 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
     Keep particular P6. See REVIEW.md for qualifications to D and §5.5.
     Referee extensions need fresh checks.
   - M188 ended 23:39. Partial exclusions and conditional formal shear accepted. Keep 3c2a0e8c open. The two referee extensions need review.
-- Separate survey requested by user, /root/related_problems, Astra
-  persistent on 6–7, started 14 Dec 17:27 EST, at most five hours to
-  22:27. Counts against the six-agent ceiling. Write in
-  rounds/R24/related_problems/. User narrowed to only the four unsolved
-  Millennium problems, Hodge first, then BSD, Yang–Mills and P versus NP.
-  Stop early without a concrete path. Keep the one-hour limit per problem
-  unless a concrete path emerges. Check agent messages and share findings.
-- The claim on CMC of biharmonic hypersurfaces was written before the
-  scope changed. Separate Astra xhigh /root/related_bmo_referee started
-  17:35 EST on 4–5 to check bmo.md SHA-256 44776465eb76a01ae82093355847fd705722333742eea19466a7db07d8a1de61.
-  Pending independent check. No further work on this by the survey agent.
-  Both agents count against six. For now at most four active Lean workers.
+- Survey complete, 14 Dec. See rounds/R24/related_problems/README.md.
+  User narrowed it to the four unsolved Millennium problems. Hodge
+  came closest but no credible path. Stopped early with no follow-up.
+  Earlier CMC draft bmo.md passed independent Astra xhigh project review.
+  The reviewed hash is in bmo_review.md. No claim about classification or
+  priority. The user has not asked for further work on this subject.
 - Separate Astra overview (user request, not a lane) in
   rounds/R24/Q1_proof_overview/Q1_proof_overview.tex. Six pages, including
   the reader's guide to methods, estimates (200–300 pages at current detail) and
@@ -330,9 +324,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   passed job 33099683, merged 40f3437.
   Avoid imports of CircleTube from its six remaining inputs.
 
-- M251 reserved for the last step of 09 and hence 11. Prioritize once
-  M242 and M243 have both merged.
-- M248 reserved for 42, ready after merge of M238. M249 for 33 and M250 for 34. Keep
+- M249 reserved for 33 and M250 for 34. Keep
   estimates reusable where possible for a later X186 formalization. On 14 Dec at 16:25 the main
   local build cache was refreshed from 33094929 after a checksum comparison
   and a matching source tree. Check reuse in the next proof worktrees.

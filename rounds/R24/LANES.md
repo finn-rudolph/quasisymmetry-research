@@ -1,4 +1,4 @@
-Last updated 2026-12-14 17:46 by the orchestrator
+Last updated 2026-12-14 17:48 by the orchestrator
 
 # Round 24: lanes
 
@@ -6,7 +6,7 @@ Last merge commit: `7ed063716a086199ede30c38b91ce3ef0ce6f49f` (2026-12-13 19:34,
 
 Status: opened 13 Dec 20:30 after round 23's close. The [aim](aim.md) is to determine the restrictions imposed by exact quasisymmetry on finitely many flux surfaces of a real-analytic MHD equilibrium.
 
-A separate [survey of related open problems](related_problems/) started 14 Dec 17:27 on Astra persistent, cores 6–7, up to 5 h. The user narrowed it to the four problems Clay lists as unsolved. A fresh Astra xhigh referee on 4–5 since 17:35 is checking the earlier biharmonic draft separately.
+Astra persistent completed the [survey](related_problems/README.md) on 14 Dec, 17:27–17:44, on 6–7, stopping early. Hodge was the closest of [Clay's four unsolved problems](https://www.claymath.org/millennium-problems/). No credible route emerged. The earlier [biharmonic CMC draft](related_problems/bmo.md) passed a separate [Astra xhigh review](related_problems/bmo_review.md) on 4–5. Classification and priority are outside that verdict.
 
 ## Open items carried over
 
