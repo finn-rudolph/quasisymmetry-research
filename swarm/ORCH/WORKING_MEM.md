@@ -217,7 +217,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   Job 33077783 passed on 1de5ea5. Witness replay passed in job 33078781. Review confirms ambient flatness and preservation of
   the given leaves under each finite rotation, open shell required in 35.
 
-- M225 started 2026-12-14 12:13 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. the strength and area disk at rank one. Derive 12 from 06 and 07, including both orientations and the finite equations.
+- M225 proof review of b00cdf8 since 14:04. Free identities proved, four open physical lemmas for 12. Opus 244 turns, 6,448,860 ms, $21.78 cumulative.
 
 - M227 proof review of 2d203ed since 14:02. Reduction of 10 to one open coefficient lemma. Opus 183 turns, 5,663,786 ms, $21.34 reported.
 

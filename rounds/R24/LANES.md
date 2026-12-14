@@ -1,4 +1,4 @@
-Last updated 2026-12-14 14:02 by the orchestrator
+Last updated 2026-12-14 14:04 by the orchestrator
 
 # Round 24: lanes
 
@@ -104,7 +104,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X186 | Angular rigidity with arbitrary isodynamic levels | repository, Astra xhigh, 0-1, 2 GB, cluster | 2026-12-14 12:00, 5 h | ENDED. [Both versions accepted](../../swarm/X186/REVIEW.md). Arbitrary sets of constant profiles, even with separately chosen phases. Astra xhigh 4,519,072 tokens, referee 6,032,256. |
 | M222 | the differential order at infinity in three parameters | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 12:03, 5 h | ENDED. [Differential order proved](../../swarm/M222/result.md). Opus 144 turns, 2,995,888 ms, $13.97 reported. |
 | X183 | zero pairing and propagation of one rotation | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 12:11, 5 h | ENDED. [34–35 frozen](../../swarm/X183/REVIEW.md). Both witnesses proved. [All six witness replays passed](../../swarm/X183/evidence/replay.txt). Astra 8,123,958 tokens. Fable 5.2 xhigh 90 turns, 1,101,794 ms, $10.66 cumulative. |
-| M225 | the strength and area disk at rank one | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 12:13, 5 h | RUNNING. [Brief](../../swarm/M225/BRIEF.md). Derive 12 from 06 and 07, including both orientations and the finite equations. |
+| M225 | the strength and area disk at rank one | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 12:13, 5 h | REVIEWING. Free identities proved, four open physical lemmas for 12. Opus 244 turns, 6,448,860 ms, $21.78 cumulative. Astra xhigh since 14:04. |
 | M227 | algebraic dependence of shear and curvature | worktree, Opus xhigh, 12-13, 5 GB | 2026-12-14 12:26, 5 h | REVIEWING. Reduction of 10 to one open coefficient lemma. Opus 183 turns, 5,663,786 ms, $21.34 reported. Astra xhigh since 14:02. |
 | M228 | geometry of the rank one witnesses | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 12:37, 5 h | ENDED. [06 and 07 witnesses proved](../../swarm/M228/result.md). [All six witness replays passed](../../swarm/M228/evidence/replay.txt). Opus 147 turns, 3,011,519 ms, $10.98 reported. |
 | M224 | the signed examples for rank zero | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 12:41, 5 h | RUNNING. [Brief](../../swarm/M224/BRIEF.md). Prove the witness of 09 with both signs and the convergent flux label. |
