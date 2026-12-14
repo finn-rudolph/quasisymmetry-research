@@ -1,0 +1,56 @@
+== baseline: QS.AngularEight.det_eq_of_tableOkH from QS.Lib.AngularEightMinors
+   export: wall 9.21 s, user 2.16 s, max RSS 2241760 KB
+   7961f6403e2fc705058bdfca5264a82433d7a6addcd5e72f795683965548aa57  baseline.export
+   export lean-pressure/scratch/M197_decls/baseline.export, 33314992 bytes
+   Lean paranoid  exit 0  wall   3.76 s  cpu   3.74 s  peak RSS      77 MB  |
+   lean4lean      exit 0  wall   3.79 s  cpu   3.77 s  peak RSS      78 MB  | checked 7753 declarations
+   nanoda         exit 0  wall   0.74 s  cpu   1.91 s  peak RSS      53 MB  |
+   con-leche      exit 0  wall   7.64 s  cpu   7.59 s  peak RSS      92 MB  | con-leche: accepted 7752 declarations (--verified)
+   con-ron        exit 0  wall   9.92 s  cpu   9.88 s  peak RSS     181 MB  | con-ron: accepted 7752 declarations (--verified)
+   Lean default   exit 0  wall   3.13 s  cpu   3.11 s  peak RSS     151 MB  |
+   all kernels accept
+== direct: QS.AngularEight.det_rowMatrix from QS.Lib.AngularEightDirect
+   export: wall 4.22 s, user 2.24 s, max RSS 2447064 KB
+   49a6c9578e1b42a85432780e8a18fd2683d207db4ac9a516f546ece1ceae6bee  direct.export
+   [sw] SW_MEM_GB=8 is above the RAM available now less 1 GB: capped at 7 GB
+   export lean-pressure/scratch/M197_decls/direct.export, 39158235 bytes
+   Lean paranoid  exit 0  wall  14.61 s  cpu  14.54 s  peak RSS    1370 MB  |
+   lean4lean      exit 0  wall  12.93 s  cpu  12.87 s  peak RSS    1128 MB  | checked 8843 declarations
+   nanoda         exit 0  wall   5.85 s  cpu   7.30 s  peak RSS     713 MB  |
+   con-leche      exit 0  wall  21.36 s  cpu  21.24 s  peak RSS    1345 MB  | con-leche: accepted 8842 declarations (--verified)
+   con-ron        exit 0  wall  22.50 s  cpu  22.41 s  peak RSS    2050 MB  | con-ron: accepted 8842 declarations (--verified)
+   Lean default   exit 0  wall  12.02 s  cpu  11.86 s  peak RSS    1203 MB  |
+   all kernels accept
+== factored: QS.AngularEight.fastFactor_eq QS.AngularEight.slowFactor_eq from QS.Lib.AngularEightFactors
+   export: wall 14.68 s, user 2.56 s, max RSS 2444808 KB
+   df85ff99eae7bd919ce52521a49e2faa1e8a85dd9ba5dcf62ef9e4a71d554cfb  factored.export
+   export lean-pressure/scratch/M197_decls/factored.export, 39608123 bytes
+   Lean paranoid  exit 0  wall   4.32 s  cpu   4.31 s  peak RSS      89 MB  |
+   lean4lean      exit 0  wall   4.54 s  cpu   4.51 s  peak RSS      95 MB  | checked 8590 declarations
+   nanoda         exit 0  wall   0.82 s  cpu   2.34 s  peak RSS      58 MB  |
+   con-leche      exit 0  wall   8.27 s  cpu   8.21 s  peak RSS     101 MB  | con-leche: accepted 8589 declarations (--verified)
+   con-ron        exit 0  wall  10.57 s  cpu  10.54 s  peak RSS     204 MB  | con-ron: accepted 8589 declarations (--verified)
+   Lean default   exit 0  wall   3.57 s  cpu   3.54 s  peak RSS     168 MB  |
+   all kernels accept
+== link: QS.AngularEight.rows_of_input from QS.Lib.AngularEightLink
+   export: wall 7.79 s, user 2.76 s, max RSS 2467128 KB
+   aea2f60edec050135e55524920a640b6d72206a75a7f5243fe30e9b94d39f185  link.export
+   export lean-pressure/scratch/M197_decls/link.export, 47447630 bytes
+   Lean paranoid  exit 0  wall   8.83 s  cpu   8.80 s  peak RSS     244 MB  |
+   lean4lean      exit 0  wall   9.17 s  cpu   9.14 s  peak RSS     211 MB  | checked 9916 declarations
+   nanoda         exit 0  wall   1.98 s  cpu   5.84 s  peak RSS     280 MB  |
+   con-leche      exit 0  wall  14.45 s  cpu  14.38 s  peak RSS     259 MB  | con-leche: accepted 9915 declarations (--verified)
+   con-ron        exit 0  wall  16.87 s  cpu  16.76 s  peak RSS     436 MB  | con-ron: accepted 9915 declarations (--verified)
+   Lean default   exit 0  wall   7.22 s  cpu   7.20 s  peak RSS     287 MB  |
+   all kernels accept
+== truncated: QS.AngularEight.topCheck_truncated from QS.Lib.AngularEightTruncated
+   export: wall 4.99 s, user 2.69 s, max RSS 2421156 KB
+   fd24295636ac190ff6417883a6f3782175018b22fd98263f414c4f724ff29bc6  truncated.export
+   export lean-pressure/scratch/M197_decls/truncated.export, 52970305 bytes
+   Lean paranoid  exit 0  wall   7.27 s  cpu   7.24 s  peak RSS     349 MB  |
+   lean4lean      exit 0  wall   7.67 s  cpu   7.63 s  peak RSS     298 MB  | checked 10904 declarations
+   nanoda         exit 0  wall   1.91 s  cpu   4.10 s  peak RSS     219 MB  |
+   con-leche      exit 0  wall  11.82 s  cpu  11.78 s  peak RSS     350 MB  | con-leche: accepted 10903 declarations (--verified)
+   con-ron        exit 0  wall  14.51 s  cpu  14.47 s  peak RSS     577 MB  | con-ron: accepted 10903 declarations (--verified)
+   Lean default   exit 0  wall   5.89 s  cpu   5.88 s  peak RSS     375 MB  |
+   all kernels accept

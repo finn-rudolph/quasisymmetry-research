@@ -1,0 +1,8 @@
+export lean-pressure/scratch/M197_replay/solution.export, 65571147 bytes
+Lean paranoid  exit 0  wall  19.52 s  cpu  19.45 s  peak RSS    1397 MB  |
+lean4lean      exit 0  wall  20.76 s  cpu  20.68 s  peak RSS    1150 MB  | checked 12589 declarations
+nanoda         exit 0  wall   6.15 s  cpu  12.24 s  peak RSS     836 MB  |
+con-leche      exit 0  wall  30.91 s  cpu  30.78 s  peak RSS    1378 MB  | con-leche: accepted 12588 declarations (--verified)
+con-ron        exit 0  wall  33.20 s  cpu  33.08 s  peak RSS    2116 MB  | con-ron: accepted 12588 declarations (--verified)
+Lean default   exit 0  wall  17.40 s  cpu  17.29 s  peak RSS    1145 MB  |
+all kernels accept

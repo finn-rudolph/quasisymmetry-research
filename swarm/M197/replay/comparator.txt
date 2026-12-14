@@ -1,0 +1,83 @@
+######## comparator.sh M197 direct (run at ff7e4eb, 04:54 EST)
+ea9da2beda18b096dd7f2da9c18f5e1a7a25c5f7feca8d48ed9987c2cf07aed2  swarm/M197/replay/AngularEightChallenge.lean
+454d0f125f7d75b9815de32183126b971878c5f82e53fe9a354448e6867461c3  swarm/M197/replay/comparator.json
+ff7e4eb07fe8a2ccbc222324ccaa6a99f03a853a
+Build completed successfully (3783 jobs).
+WARNING: Sandbox disabled, this run is not trustworthy.
+Resolving dependencies
+Building QS.Tests.AngularEightChallenge
+⚠ [3782/3783] Replayed QS.Tests.AngularEightChallenge
+Build completed successfully (3783 jobs).
+Building QS.Lib.AngularEightLink
+Build completed successfully (3813 jobs).
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+[anonymous]:thmDecl _private.QS.Lib.AngularEightDirect.0.QS.AngularEight.tableOk_rows._proof_1_1: lean4lean took 8504
+[anonymous]:thmDecl _private.QS.Lib.AngularEightLink.0.QS.AngularEight.jetStep_0._proof_1_1: lean4lean took 1182
+checked 12589 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 12588 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 12588 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+comparator (direct): wall 147.88 s, user 147.72 s, sys 23.49 s, max RSS 2366552 KB
+exit 0
+######## comparator.sh M197 trunc (run at ff7e4eb, 04:54 EST)
+d419e95a9b74f1b7da0e4250f6e4c72187d6534ce74238c323bc50adfd1805d1  swarm/M197/replay/AngularEightChallengeTruncated.lean
+cd69c77899e12fa4ef351f9aeedeb6379af38a568bb46176e7c6dd75ca076b5f  swarm/M197/replay/comparator_truncated.json
+ff7e4eb07fe8a2ccbc222324ccaa6a99f03a853a
+Build completed successfully (3783 jobs).
+WARNING: Sandbox disabled, this run is not trustworthy.
+Resolving dependencies
+Building QS.Tests.AngularEightChallengeTruncated
+⚠ [3782/3783] Replayed QS.Tests.AngularEightChallengeTruncated
+Build completed successfully (3783 jobs).
+Building QS.Lib.AngularEightTruncated
+Build completed successfully (3819 jobs).
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+[anonymous]:thmDecl _private.QS.Lib.AngularEightTruncated.0.QS.AngularEight.tableOk_lead._proof_1_1: lean4lean took 1535
+checked 10904 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 10903 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 10903 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+comparator (truncated): wall 61.95 s, user 67.19 s, sys 6.49 s, max RSS 2465636 KB
+exit 0
+######## comparator.sh M197 wrong (run at ff7e4eb, 04:54 EST)
+94e3eea20bb4106bd443a4423ef9b5958572aae71824e4b363cf569cf1521683  swarm/M197/replay/AngularEightChallengeWrong.lean
+454d0f125f7d75b9815de32183126b971878c5f82e53fe9a354448e6867461c3  swarm/M197/replay/comparator.json
+ff7e4eb07fe8a2ccbc222324ccaa6a99f03a853a
+Build completed successfully (3783 jobs).
+WARNING: Sandbox disabled, this run is not trustworthy.
+Resolving dependencies
+Building QS.Tests.AngularEightChallenge
+⚠ [3782/3783] Replayed QS.Tests.AngularEightChallenge
+Build completed successfully (3783 jobs).
+Building QS.Lib.AngularEightLink
+Build completed successfully (3813 jobs).
+error: Challenge and solution theorem statement do not match: 'QS.AngularEight.det_rowMatrix'
+Command exited with non-zero status 1
+comparator (wrong): wall 16.14 s, user 9.95 s, sys 3.90 s, max RSS 2471300 KB
+exit 1
