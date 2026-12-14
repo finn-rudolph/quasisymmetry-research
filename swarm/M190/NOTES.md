@@ -1,4 +1,4 @@
-STATUS 01:28 | now: block-size study on row N, then result.md | since last: Python available (ORCH 00:47); generator gen/rowlift_cert.py; reduced rows C, M, N of X151 kernel-checked as guarded eliminations (row_C/M/N, deeff70); replay by nanoda, con-leche, con-ron, leanchecker(-paranoid) all accept row_N; tampered export rejected; low-64-bit order test: no effect; check.sh PASS | next: blocks 64/256/1024 for N, result.md. lean4lean blocked (olean header mismatch)
+STATUS 01:53 | now: symbolic form of the rate hypotheses of row_C/M/N (readability) | since last: blocks 64/256/1024 on N (no gain: final merge = whole sum), reduced-jet sizing (-12% only), project-cold build 84 s, data-shard edit 42.8 s, replay of row_C/row_M/symbolic in nanoda/con-leche/con-ron/leanchecker (all accept), #guard_msgs negative controls in QS/Tests; result.md rewritten; check.sh PASS | next: final check, result.md, sync. lean4lean blocked (olean header mismatch)
 # M190 notes (pilot G, companion 19)
 
 Done (lean-pressure, committed):

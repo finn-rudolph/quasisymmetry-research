@@ -1,0 +1,9 @@
+jets 0.0 s: {'C_0': 269, 'C_1': 571, 'C_2': 1338, 'C32_0': 402, 'C32_1': 814, 'C43_0': 3576, 'M_0': 881, 'M_1': 2022, 'N_0': 2392, 'Q2_0': 48, 'Q2_1': 94, 'Q2_2': 243, 'Q2_3': 498, 'Q2_4': 1045, 'Q3_0': 1319}
+steps (U, h1, h2): {'C_1': (641, 112, 71), 'C_2': (1521, 244, 131), 'C32_1': (1084, 470, 215), 'M_1': (2231, 104, 221), 'Q2_1': (104, 24, 0), 'Q2_2': (258, 44, 0), 'Q2_3': (534, 84, 0), 'Q2_4': (1108, 144, 0)}
+C: S=24 pairs=5 mult terms=6 jet terms=1056 g1=258 g2=206 product terms=2032 largest coefficient 10 bits
+M: S=12 pairs=7 mult terms=43 jet terms=3801 g1=1500 g2=1078 product terms=13387 largest coefficient 15 bits
+N: S=360 pairs=29 mult terms=84 jet terms=16851 g1=8196 g2=3094 product terms=46069 largest coefficient 20 bits
+certificates 0.0 s
+variables 39 k ki nu ni x P0 P1 P2 P3 P4 P5 P6 T0 T1 T2 T3 T4 T5 T6 a b c d a3 c3 b20 b11 b02 c30 c21 c12 e31 e22 e13 e04 I2 I4 pp pp2
+low64: 19751 distinct codes, 3387 distinct low 64 bits, largest code 305 bits
+encoding 0.9 s

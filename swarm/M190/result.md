@@ -89,7 +89,10 @@ Jets of Q2 are shared by all three rows, and the reduced rows C and M are again 
   and the table follows by reuse. Rows are cleared of `m+1`, so any commutative ring works.
 - Certificates: the jets are *unreduced*. The guard ideal `(k·ki − 1, nu·ni − 1)` is `D`-stable, so a single
   guard pair per row suffices and no step-wise reduction certificate is needed. Cost: the `g₁` of N has
-  10,308 terms. A reduced-jet variant with per-step guard multipliers was not tried.
+  10,308 terms. Reduced jets with per-step guard multipliers were sized but not written in Lean
+  (`--reduced`, `measure/rowlift_reduced_sizing.txt`). They would cut N's product terms by only 12%
+  (52,499 → 46,069) and its `g₁` by 20%, at the cost of 8 step certificates; most of `g₁` comes from the
+  multipliers themselves.
 - The certificate data sit in `QS/Lib`, not `QS/Data`, because the brief limits this lane to `QS/Lib` and
   `QS/Tests` and `QS/Data` needs register rows. Moving them to `QS/Data` needs register rows from ORCH.
 
@@ -126,8 +129,14 @@ each run twice. Raw logs are in `swarm/M190/measure/`.
 
 | closure | nanoda 0.4.17 | con-leche (verified, 4 jobs) | con-ron (verified, 4 jobs) | leanchecker | leanchecker-paranoid |
 |---|---|---|---|---|---|
-| `sum_C` (1.5 MB export) | 0.34 s, 0.05 GB | 2.9 s, 0.14 GB | — | 7.6 s, 1.9 GB (module) | — |
+| `sum_C` (1.5 MB export) | 0.34 s, 0.05 GB | 2.9 s, 0.14 GB | — | — | — |
+| `row_C` (26 MB, 6,383 decls) | 2.5 s, 0.07 GB | 6.5 s, 0.18 GB | 9.0 s, 0.29 GB | 7.6 s, 1.9 GB (module) | — |
+| `row_M` (28 MB, 6,417 decls) | 5.9 s, 0.40 GB | 15.2 s, 0.73 GB | 18.0 s, 1.09 GB | 13.1 s, 2.3 GB (module) | — |
 | `row_N` (33 MB export, 6,544 decls) | 19.9 s, 1.28 GB | 40.0 s, 2.35 GB | 42.2 s, **3.77 GB** | 26.4 s, 3.55 GB (module) | 38.1 s, 3.50 GB (module) |
+| symbolic (15 MB, 3,199 decls) | 0.9 s, 0.03 GB | 3.0 s, 0.09 GB | 4.5 s, 0.16 GB | 5.6 / 5.0 s, 1.8 GB (2 modules) | — |
+
+The symbolic export holds `variation_curl`, `terminal_projection`, `riccati_forced`, `increments_two`–`_five`
+and `reducedM_second_pair` (`measure/replay2.txt`).
 
 - All accept. `lean4lean` could not run: "incompatible header" on this toolchain's `.olean`.
 - con-ron is the memory-critical replay (3.77 GB at a 4 GB cap). leanchecker comes next.
@@ -174,8 +183,17 @@ windows, or by smaller guard multipliers from reduced jets.
 - Certificates: Q2's jets are produced once (`StepsQ2`, 4.1 s) and reused by three rows. The reduced rows C and
   M are produced by `row_C`/`row_M` and consumed as jets by `row_N`.
 
-**Symbolic modules** (earlier): `DiskTerminal` 5.5 s, 1.29 GB; `DiskReducedIncrement` 1.7 s; incremental
-Lake rebuilds take 1.2–1.9 s with no change, 3.0 s for a leaf edit and 8.7 s for a shared-file edit.
+**Lake build loop of the whole pressure tree** (`build_loop.txt`):
+
+- Project-cold (`.lake/build` removed, Mathlib cached; 5,240 jobs): 84 s elapsed, 159 s user, largest process
+  2.76 GB.
+- No change: 2.5 s. `check.sh` on the warm tree: 49 s.
+- A comment added to the shared Q2 data rebuilds only that module (4.9 s): its olean is unchanged, so this is
+  not a realistic data edit.
+- A real content change there (one new definition) rebuilds every dependent certificate in 42.8 s, with
+  critical path `JetQ2` → `CertN` (15 s) → `RowN` (20 s).
+- Symbolic modules: `DiskTerminal` 5.5 s, 1.29 GB; `DiskReducedIncrement` 1.7 s. Incremental rebuilds take
+  1.2–1.9 s with no change, 3.0 s for a leaf edit and 8.7 s for a shared-file edit.
 
 ## 4. For ORCH: isolated export and replay (inbox 00:31)
 
@@ -184,11 +202,12 @@ Declarations of the real pilot, from smallest to largest:
 | declaration | module (import) | replay measured here | suggested budget per kernel |
 |---|---|---|---|
 | `QS.RowLift.sum_C` | `QS.Lib.RowLiftRowC` | 0.3–3 s, ≤ 0.14 GB | 2 min, 2 GB |
-| `QS.RowLift.row_C`, `row_M` | `QS.Lib.RowLiftRowC`, `…RowM` | not separately | 5 min, 4 GB |
+| `QS.RowLift.row_C` | `QS.Lib.RowLiftRowC` | 2.5–9 s, ≤ 0.29 GB | 2 min, 2 GB |
+| `QS.RowLift.row_M` | `QS.Lib.RowLiftRowM` | 6–18 s, ≤ 1.1 GB | 5 min, 4 GB |
 | `QS.RowLift.sum_N` | `QS.Lib.RowLiftRowN` | 12–37 s, ≤ 2.3 GB | 5 min, 6 GB |
 | `QS.RowLift.row_N` | `QS.Lib.RowLiftRowN` | 20–42 s, ≤ 3.8 GB | 10 min, 8 GB |
 | `QS.Cert.checkSum_sound`, `QS.Cert.checkDeriv_sound_supp`, `QS.RowLift.derivStep` | `QS.Lib.RowLiftSound` | 2–6 s, ≤ 0.08 GB | 2 min, 2 GB |
-| `QS.DiskTerminal.{variation_curl, terminal_projection, increments_five, riccati_forced}`, `QS.DiskTerminal.reducedM_second_pair` | `QS.Lib.DiskTerminal`, `QS.Lib.DiskReducedIncrement` | not replayed | 5 min, 4 GB |
+| `QS.DiskTerminal.{variation_curl, terminal_projection, riccati_forced, increments_two … _five}`, `QS.DiskTerminal.reducedM_second_pair` | `QS.Lib.DiskReducedIncrement` (imports `DiskTerminal`) | 1–5 s, ≤ 0.16 GB | 2 min, 2 GB |
 
 - The budgets are about five times the slowest measurement, plus headroom for the observed spread between
   nodes. They are not measured limits.
