@@ -35,6 +35,13 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
     Keep particular P6. See REVIEW.md for qualifications to D and §5.5.
     Referee extensions need fresh checks.
   - M188 ended 23:39. Partial exclusions and conditional formal shear accepted. Keep 3c2a0e8c open. The two referee extensions need review.
+- Separate survey requested by user, /root/related_problems, Astra
+  persistent on 6–7, started 14 Dec 17:27 EST, at most five hours to
+  22:27. Counts against the six-agent ceiling. Write in
+  rounds/R24/related_problems/, survey broadly first, at most an hour
+  per problem unless a concrete path to a solution emerges. Check the
+  agent messages and files, share the early summary and final findings.
+  Maintain at most five simultaneous Lean agents during the survey.
 - Separate Astra overview (user request, not a lane) in
   rounds/R24/Q1_proof_overview/Q1_proof_overview.tex. Six pages, including
   the reader's guide to methods, estimates (200–300 pages at current detail) and
@@ -311,7 +318,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   prove continuation separately and restrict the helicity claim to varying
   tori. Aim to reuse the estimates of 33 and 34 in that extension.
 
-- M240 started 2026-12-14 15:58 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. the resonant band in 32. Prove the fixed line, current and pressure conclusions throughout a connected open band.
+- M240 writer finished 94c8787. Referee queued for 4–5 at the next free slot.
+  One new open lemma frenet_moment for 32. Opus 219 turns, 5,243,557 ms, $19.24 reported.
 
 - M241 assembled 40 from 06, 08, 32, 33, 36–39 at 7725c75. Combined at 6bac875,
   passed job 33099683, merged 40f3437.
