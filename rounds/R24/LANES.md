@@ -35,8 +35,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 M211 reserved for [the transverse Hessian ranks](../../swarm/M211/BRIEF.md), Opus xhigh.
 
-X180 reserved for [the independent clock 27–28](../../swarm/X180/BRIEF.md), Astra xhigh.
-
 X181 reserved for [the definite branch conclusion 29–30](../../swarm/X181/BRIEF.md), Astra xhigh.
 
 M214 reserved for [the 05–07 witnesses](../../swarm/M214/BRIEF.md), Opus xhigh.
@@ -91,3 +89,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X179 | the active clock and cubic transport | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 07:46, 5 h | ENDED. [24–26 and witnesses faithful](../../swarm/X179/REVIEW.md). Seven files frozen. Astra 13,572,592 tokens. Fable 5.2 xhigh 88 turns, 2,513,054 ms, $15.61 cumulative reported. |
 | M213 | the quartic input for C₄₃ | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-14 07:46, 5 h | RUNNING. [Brief](../../swarm/M213/BRIEF.md). Extend sources and rates. Use M205 referee reductions and cluster for larger checks. |
 | M210 | analyticity in magnetic time | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 07:47, 5 h | RUNNING. [Brief](../../swarm/M210/BRIEF.md). Prove 31 with trajectories and first variations. |
+| X180 | the independent clock | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 09:07, 5 h | RUNNING. [Brief](../../swarm/X180/BRIEF.md). Careful statements 27–28. Fable 5.2 xhigh blind review queued. |
