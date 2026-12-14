@@ -1,4 +1,4 @@
-Last updated 2026-12-13 23:11 by the orchestrator
+Last updated 2026-12-13 23:23 by the orchestrator
 
 # Round 24: lanes
 
@@ -8,7 +8,7 @@ Status: opened 13 Dec 20:30 after round 23's close. The [aim](aim.md) is to dete
 
 ## Open items carried over
 
-- The separate [QS.N Lean comparator](JOBS.md) job 32790516 was running at the opening.
+- The separate [QS.N Lean comparator](JOBS.md) job 32790516 is still running. Five replay kernels have reported rejection at 23:20. The previous Lean build and axiom audit stand.
 
 ## Next lanes
 
@@ -30,7 +30,11 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 M189 reserved for R24 proposal 5, a shorter analytic proof of Question 1. Opus xhigh brief and first test started at 23:10 on cores 8–11. Fable 5.2 xhigh requested.
 
-Next free IDs: M190 (Claude), X171 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X171 reserved for [the public pressure theorem statements](../../swarm/X171/BRIEF.md), with independent Fable review after writing. The [pressure project](../../lean-pressure/README.md) is separate from (N).
+
+M190 reserved for [kernel-checked identities and certificate cost measurements](../../swarm/M190/BRIEF.md), Opus xhigh.
+
+Next free IDs: M191 (Claude), X172 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -38,6 +42,6 @@ this table: the ID in the first column, the State in the last, starting with END
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
 | M187 | Spatial analyticity through the axis in X144 and X148 | repository, Opus xhigh, 8-11, 1 GB, cluster | 2026-12-13 20:52, 4 h | ENDED. [Analyticity of all four physical fields accepted with corrections](../../swarm/M187/REVIEW.md). Use the referee’s interior proof. Lane 105 turns, 4,355,715 ms, $16.33 reported. Referee 4,068,829 tokens. |
-| M188 | A transverse non-resonant QS torus in a non-axisymmetric vacuum filling | repository, Fable 5.2 xhigh, 12-15, 1 GB, cluster | 2026-12-13 20:55, 4 h | RUNNING. [Brief](../../swarm/M188/BRIEF.md) · [First test](../../swarm/M188/BRIEF_NOTES.md). Fresh Astra xhigh referee queued. |
+| M188 | A transverse non-resonant QS torus in a non-axisymmetric vacuum filling | repository, Fable 5.2 xhigh, 12-15, 1 GB, cluster | 2026-12-13 20:55, 4 h | REVIEWING. [Special exclusions, formal extension](../../swarm/M188/result.md). General question open. Lane 221 turns, 8,115,157 ms, $50.27 reported. Astra xhigh from 23:22. |
 | X170 | Does an isolated angular QS torus force zero shear in an analytic filling? | repository, Astra persistent, 4-7, 1 GB, cluster | 2026-12-13 20:56, 5 h | RUNNING. [Brief](../../swarm/X170/BRIEF.md) · [First test](../../swarm/X170/BRIEF_NOTES.md). Fresh Astra xhigh referee queued. |
 | X169 | Two isolated angular QS tori in one real-analytic filling | repository, Astra persistent, 0-3, 1 GB, cluster | 2026-12-13 21:14, 5 h | RUNNING. [Brief](../../swarm/X169/BRIEF.md) · [First test](../../swarm/X169/BRIEF_NOTES.md). Fresh Astra xhigh referee queued. |

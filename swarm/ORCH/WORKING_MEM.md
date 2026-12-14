@@ -29,7 +29,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
     review/product.md needs another referee.
   - M189 reserved, Opus xhigh brief 23:10 on cores 8-11. Fable 5.2 xhigh on
     shortening the proof under analyticity, the user's R24 proposal 5.
-  - M188, transverse vacuum torus (Fable 5.2 xhigh, 12-15, 20:55, 4 h).
+  - M188 on the transverse vacuum torus ended 23:22. Astra xhigh review from 23:22, cores 12-15.
 - Separate Astra overview (user request, not a lane) in
   rounds/R24/Q1_proof_overview/Q1_proof_overview.tex. Six pages, including
   the reader's guide to methods, estimates (200–300 pages at current detail) and
@@ -49,6 +49,14 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   references, Lean line and compile estimates. Proceed directly after the plan.
   Astra xhigh writes statements with English, Fable 5.2 xhigh reviews carefully
   and Opus xhigh writes proofs. No further start approval needed.
+- X171 reserved for public statements 41–44 and witnesses. Add setup to BRIEF
+  at launch. M190 reserved for the finite computation pilot. First free block
+  goes to X171, then M190. See swarm/ORCH/HOWTO.md, Pressure formalization. The scripts
+  launch a writer and automatic blind review in a private worktree. A
+  statement review belongs to the writer's lane. Worktrees are tracked in
+  the watcher, checks use swarm/sw lean-pressure, with separate build and no
+  vacuum imports. The user asked for time and memory estimates, costs of
+  smaller certificates and improvements over (N).
 
 ## Round 23
 
@@ -99,6 +107,10 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 ## The comparator on QS.N (running at R24 opening)
 
+- Dec 13 23:20, comparator.txt shows rejection by the first five kernels.
+  Con-leche and con-ron explicitly exhausted WHNF fuel at mixed_raw_mem.
+  Lean default still running, Slurm batch MaxRSS 314572072 KiB. User notified.
+  Preserve (N) unchanged. Check the default kernel and final verdict at job end.
 - The user (12 Dec): one `lake comparator --paranoid` job on the cluster: **32790516**, `mit_preemptable`, 48 h, 8
   cores, 300G, fast nodes only. Started 12 Dec 10:58 on node3612; preempted about 12:29 and requeued by Slurm
   (Restarts=1); restarted at 12:35 on node2437 (lean4lean seen 13 Dec 10:06, still running at 13:34). A preemption restarts

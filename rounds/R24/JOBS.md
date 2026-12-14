@@ -11,3 +11,4 @@ report).
 |---|---|---|---|---|
 | 12-13 20:30 | - | NOTE | - | Round 24 log opened. Jobs of earlier rounds still running: one NOTE row each below (squeue at 12-13 20:30; add what an answer means and what follows where a row lacks it) |
 | 12-13 20:30 | ORCH/comparator | NOTE | 32790516 | RUNNING at opening. Independent check of QS.N. Exit 0 requires all six kernels and the axiom check. On timeout split the kernels as in ORCH working memory. |
+| 12-13 23:21 | ORCH/comparator | NOTE | 32790516 | Still running. The first five replay kernels have reported rejection. Con-leche and con-ron exhausted their computation budgets at QS.TStar.FixedCurvature.mixed_raw_mem. Default Lean replay pending. Slurm batch MaxRSS 314572072 KiB. The previous build and axiom audit passed separately. |
