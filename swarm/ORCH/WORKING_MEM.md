@@ -107,7 +107,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X177 in review. Drafts 12–16 and witnesses at 1ce13da. Astra 17,411,510 tokens. Fable 5.2 xhigh since 05:59. 16 draft files.
 
-- M203 started 2026-12-14 05:35 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. strength and pairing near the axis. Prove 04 from the given action and the physical filling.
+- M203 merged a9e85b0. 04 proved without the coarea formula. Pairing first,
+  then a two-sign argument at curved points and potential along the flow at
+  straight arcs. See M203/result for reusable facts in 05–07.
 
 - M204 merged 64fc6a1. Witness and constant case of 10 proved. Two open
   lemmas on a mixed arc in PeriodicMomentMixedArc.lean (X156 §§2–4).
