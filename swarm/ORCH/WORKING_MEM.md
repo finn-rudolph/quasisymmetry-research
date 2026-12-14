@@ -345,6 +345,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - M245 started 2026-12-14 16:50 EST. Opus xhigh, 0-1, 4 GB, 5 h, worktree. the low degree identities for 14. Prove row20_identity and row32_identity from the rank one disk recurrence.
 
 - M246 review accepted at 507b667. One open lemma exists_local_disk in 17.
+  Combined at fbba194, checking in job 33110400.
   Action time is fixed in the scaling. See REVIEW for the prose correction.
 
 - M247 proved all X154 identities (2)–(7) at 36235b3. Combined at d835009,
