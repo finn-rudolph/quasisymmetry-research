@@ -1,4 +1,4 @@
-Last updated 2026-12-13 23:58 by the orchestrator
+Last updated 2026-12-14 00:00 by the orchestrator
 
 # Round 24: lanes
 
@@ -34,7 +34,11 @@ M190 reserved for [kernel-checked identities and certificate cost measurements](
 
 M191 reserved for the [angular determinant certificate comparison](../../swarm/M191/BRIEF.md), Opus xhigh.
 
-Next free IDs: M192 (Claude), X172 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X172 reserved for [regular angles, action and defect](../../swarm/X172/BRIEF.md), Astra xhigh after X171.
+
+X173 reserved for [three independent statements](../../swarm/X173/BRIEF.md), Astra xhigh.
+
+Next free IDs: M192 (Claude), X174 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
