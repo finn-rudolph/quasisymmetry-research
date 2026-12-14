@@ -34,8 +34,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-X177 reserved for [the rank-one statements](../../swarm/X177/BRIEF.md), Astra xhigh.
-
 Next free IDs: M203 (Claude), X178 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
@@ -67,3 +65,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M202 | the smooth angular action on a regular band | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 05:09, 5 h | RUNNING. [Brief](../../swarm/M202/BRIEF.md). Prove 02 using the atlas of 01 now verified. |
 | M199 | a force-free example with nonconstant multiplier | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 05:11, 5 h | RUNNING. [Brief](../../swarm/M199/BRIEF.md). Prove the witness for 43 and 44, including the charts and physical hypotheses. |
 | M201 | the algebraic model from smooth pressure profiles | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 05:15, 5 h | RUNNING. [Brief](../../swarm/M201/BRIEF.md). Link the rates and inverse relations of the optimized proofs to 19. |
+| X177 | the rank-one disk and its two kernel orientations | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 05:32, 5 h | RUNNING. [Brief](../../swarm/X177/BRIEF.md). Careful statements 12–16. Fable 5.2 xhigh blind review queued. |

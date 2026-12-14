@@ -97,6 +97,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M201 started 2026-12-14 05:15 EST. Opus xhigh, 12-15, 4 GB, 5 h, worktree. the algebraic model from smooth pressure profiles. Link the rates and inverse relations of the optimized proofs to 19.
 
+- X177 started 2026-12-14 05:32 EST. Astra xhigh, 0-3, 4 GB, 5 h, worktree. the rank-one disk and its two kernel orientations. Careful statements 12–16. Fable 5.2 xhigh blind review queued.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
