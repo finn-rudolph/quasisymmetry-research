@@ -16,7 +16,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - The agreed aim is to determine the restrictions imposed by exact QS on finitely
   many flux surfaces of a real-analytic MHD equilibrium. Spatial analyticity of B
   includes the axis. Smooth nested regular tori fill the punctured solid.
-- Four authorized repository lanes. Opus xhigh brief writers first. X169 (0-3)
+- Four authorized repository lanes. Opus xhigh brief writers started 20:31.
+  Check swarm/.state/brief_<ID>.{pid,jsonl,err} before the research launches. X169 (0-3)
   two isolated QS tori, X170 (4-7) shear, both Astra persistent 5h. M187 (8-11)
   analytic regularity of X144 and X148, Opus xhigh 4h. M188 (12-15) one transverse
   vacuum torus, Fable 5.2 xhigh 4h. Use launch_research.sh for paired fresh Astra

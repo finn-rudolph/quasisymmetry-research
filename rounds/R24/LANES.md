@@ -1,5 +1,4 @@
-Last updated 2026-12-13 20:31 by the orchestrator
-Last updated 2026-12-13 20:30 by the orchestrator (swarm/ORCH/open_round.sh)
+Last updated 2026-12-13 20:32 by the orchestrator
 
 # Round 24: lanes
 
@@ -31,7 +30,7 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-Reserved for Opus xhigh brief writers and first tests, 13 Dec 2026.
+Opus xhigh brief writers started at 20:31 on 13 Dec 2026. Research time starts after the first tests.
 
 - **X169** Two isolated angular QS tori in one real-analytic filling (Astra persistent, cores 0-3, 5 h).
 - **X170** Does an isolated angular QS torus force zero shear in an analytic filling? (Astra persistent, cores 4-7, 5 h).
