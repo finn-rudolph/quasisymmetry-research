@@ -85,6 +85,10 @@ Mathlib. No later result (02 onwards) is used.
       `X u = Y v`, with one sign `ε = ±1` for the whole leaf. This is the leafwise consistency in
       "Angular description and orientation". The vector depends only on the point
       (`fderiv_eq_of_eq`).
+    * `angular_description_transfer`: if `K(X₀ u) = DX₀(u) k₀` and `Φ_v(X₀ u) = X₀(u + v k₀)` with
+      `k₀ = ε₀(N₀, M₀)` for one primitive representation, then the same holds for every primitive
+      representation `(X, M, N)` of the leaf with `k = ε(N, M)`, `ε = ±1`. This reduces the
+      "Angular description" of 02, and its check in the witness, to a single chart per leaf.
     * `phase_change_pair`: the explicit pair `(M L₀₀ - N L₁₀, N L₁₁ - M L₀₁)` after a change.
     * `hasDerivAt_chartFlow`: in a chart, the flow of `W_a` is `u ↦ u + τP⁻¹a`. This is the action
       `Φ_v(X u) = X(u + v k)`.

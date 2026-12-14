@@ -1,4 +1,4 @@
-STATUS 04:25 | now: reusable lemmas for 02 | since last: JointBoozerActionVector (actionVector_change: DX(u)(N,M) is representation-independent up to one sign per leaf), phase_change_pair (explicit pair); check PASS | next: final check, sync
+STATUS 04:27 | now: reusable lemmas for 02 | since last: angular_description_transfer (K = DX k and Φ_v(X u) = X(u+vk) move between primitive representations of a leaf), check PASS | next: final check, sync
 # M196 notes
 
 Plan (see result.md at the end):
