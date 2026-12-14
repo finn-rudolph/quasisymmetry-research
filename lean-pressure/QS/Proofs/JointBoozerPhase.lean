@@ -92,15 +92,16 @@ theorem phase_unique {M N m n : ℤ} {b b' : ℝ → ℝ} (h : HasPrimitivePhase
     rw [hu1] at e1; rw [hu2] at e2; rw [hu1'] at e3; rw [hu2'] at e4
     rw [← e1, ← e3, e2, e4]
 
-/-- An integral unimodular change of angles carries a primitive phase to a primitive phase. -/
-theorem phase_change {M N : ℤ} {b : ℝ → ℝ} (h : HasPrimitivePhase B X M N b)
+/-- An integral unimodular change of angles carries a primitive phase to a primitive phase, with
+the pair `(M, N) ↦ (M L₀₀ - N L₁₀, N L₁₁ - M L₀₁)`. -/
+theorem phase_change_pair {M N : ℤ} {b : ℝ → ℝ} (h : HasPrimitivePhase B X M N b)
     {L : Matrix (Fin 2) (Fin 2) ℤ} (hL : IsUnit L.det) {d : ℝ × ℝ}
     (hY : ∀ u, Y u = X (changeAngles L d u)) :
-    ∃ (M' N' : ℤ) (b' : ℝ → ℝ), HasPrimitivePhase B Y M' N' b' := by
+    HasPrimitivePhase B Y (M * L 0 0 - N * L 1 0) (N * L 1 1 - M * L 0 1)
+      (fun y => b (y + (M * d.1 - N * d.2))) := by
   obtain ⟨hc, hper, ⟨u, v, huv⟩, hB⟩ := h
   set c : ℝ := M * d.1 - N * d.2
-  refine ⟨M * L 0 0 - N * L 1 0, N * L 1 1 - M * L 0 1, fun y => b (y + c), ?_, ?_,
-    ⟨u - c, v - c, by simpa using huv⟩, fun w => ?_⟩
+  refine ⟨?_, ?_, ⟨u - c, v - c, by simpa using huv⟩, fun w => ?_⟩
   · -- coprimality through the inverse matrix
     apply coprime_of_isCoprime
     obtain ⟨x, y, hxy⟩ := isCoprime_of_coprime hc
@@ -119,6 +120,13 @@ theorem phase_change {M N : ℤ} {b : ℝ → ℝ} (h : HasPrimitivePhase B X M 
     simp only [changeAngles, c]
     push_cast
     ring
+
+/-- An integral unimodular change of angles carries a primitive phase to a primitive phase. -/
+theorem phase_change {M N : ℤ} {b : ℝ → ℝ} (h : HasPrimitivePhase B X M N b)
+    {L : Matrix (Fin 2) (Fin 2) ℤ} (hL : IsUnit L.det) {d : ℝ × ℝ}
+    (hY : ∀ u, Y u = X (changeAngles L d u)) :
+    ∃ (M' N' : ℤ) (b' : ℝ → ℝ), HasPrimitivePhase B Y M' N' b' :=
+  ⟨_, _, _, phase_change_pair h hL hY⟩
 
 /-- A pair equal up to sign to a primitive pair of a chart is a primitive pair of it. -/
 theorem phase_of_pm {M N m n : ℤ} {b : ℝ → ℝ} (h : HasPrimitivePhase B X m n b)

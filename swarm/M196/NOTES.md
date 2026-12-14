@@ -1,4 +1,4 @@
-STATUS 04:24 | now: result.md written; extra reusable lemmas for 02 | since last: lint fixes; smooth rows of a joint family (contDiffAt_rowB/rowC, for the profiles of 02); check PASS, 01 depends only on flow_smooth, witness proved | next: final check, sync
+STATUS 04:25 | now: reusable lemmas for 02 | since last: JointBoozerActionVector (actionVector_change: DX(u)(N,M) is representation-independent up to one sign per leaf), phase_change_pair (explicit pair); check PASS | next: final check, sync
 # M196 notes
 
 Plan (see result.md at the end):

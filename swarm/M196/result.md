@@ -80,6 +80,12 @@ Mathlib. No later result (02 onwards) is used.
 * Part 2 uses only `C¹` of the charts (`IsJointChart.contDiff`), as frozen.
 * Lemmas worth reusing (all in `lean-pressure/QS/`):
   * For 02:
+    * `actionVector_change` (`JointBoozerActionVector`): for two primitive representations
+      `(X, M, N)` and `(Y, M', N')` of one leaf, `DY(v)(N', M') = ε DX(u)(N, M)` whenever
+      `X u = Y v`, with one sign `ε = ±1` for the whole leaf. This is the leafwise consistency in
+      "Angular description and orientation". The vector depends only on the point
+      (`fderiv_eq_of_eq`).
+    * `phase_change_pair`: the explicit pair `(M L₀₀ - N L₁₀, N L₁₁ - M L₀₁)` after a change.
     * `hasDerivAt_chartFlow`: in a chart, the flow of `W_a` is `u ↦ u + τP⁻¹a`. This is the action
       `Φ_v(X u) = X(u + v k)`.
     * `fderiv_angleStep`, `chart_fderiv`, `chart_rows` (canonical rows `rowB`/`rowC`).
@@ -96,5 +102,5 @@ Mathlib. No later result (02 onwards) is used.
 ## Files (all new, M196)
 
 `QS/Lib/ParametricIntegral.lean`, `QS/Proofs/JointBoozer{Frame,Change,Phase,Family,Compose,Flow,Local,
-Reparam,Witness}.lean`, plus the two proof files `JointBoozerAtlas.lean` and
+ActionVector,Reparam,Witness}.lean`, plus the two proof files `JointBoozerAtlas.lean` and
 `JointBoozerAtlas_witness.lean`. They contain no frozen-file change, no `axiom` and no local instance.
