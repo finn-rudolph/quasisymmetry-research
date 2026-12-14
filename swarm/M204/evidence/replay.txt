@@ -1,0 +1,34 @@
+Tested worktree 64fc6a1eb1680f7d8f37d489e424dea8b064a82c
+swarm/ORCH/pressure_replay.sh M204 PeriodicMomentRigidity_witness
+ReplayChallenge has one placeholder per target. ReplaySolution imports the actual proof modules.
+The elapsed time includes warm builds, export and six replays in the default sandbox.
+
+e221562cca283c805630f321d1f83d6df9499c843049fced43735a9f8abdcab7  QS/Defs/Moments.lean
+76cc2d050454449cb3bf7d7f5ee5bca17928cf8e942c998a8c8644b33834acad  QS/Statements/PeriodicMomentRigidity_witness.lean
+
+Resolving dependencies
+Building QS.Tests.ReplayChallenge
+⚠ [4178/4179] Built QS.Tests.ReplayChallenge (1.9s)
+Build completed successfully (4179 jobs).
+Building QS.Tests.ReplaySolution
+✔ [4188/4189] Built QS.Tests.ReplaySolution (1.5s)
+Build completed successfully (4189 jobs).
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 23996 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 23995 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 23995 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Elapsed 174.33 s

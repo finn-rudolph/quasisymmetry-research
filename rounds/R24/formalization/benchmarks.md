@@ -69,3 +69,13 @@ both challenges with all six kernels and rejected the wrong sign. They check
 different conclusions. The full challenge also includes the link to the
 specified input jet and divisibility by the rigid factor. The general
 determinant argument and its use in continuation remain open in Lean.
+
+## Connecting the identities to smooth fields
+
+[M201](../../../swarm/M201/result.md) constructs the differential ring and
+proves the required rates and inverse relations from the smooth data of 19.
+The argument applies to an open set in arclength. At this stage two steps
+remain. One must derive those data from a physical disk and identify the four
+table inputs with the mathematical rows. The latter step is a proof lemma
+called `QS.PressureRowModel.InputIdentification`. Its type names a specific
+encoding of the inputs, so it stays outside the 44 paper statements.

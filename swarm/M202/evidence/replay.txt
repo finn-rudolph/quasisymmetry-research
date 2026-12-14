@@ -1,0 +1,40 @@
+Tested worktree a721127a1e37e66cb4213d85430031267c20e46e
+swarm/ORCH/pressure_replay.sh M202 RegularAngularAction
+ReplayChallenge has one placeholder per target. ReplaySolution imports the actual proof modules.
+The elapsed time includes warm builds, export and six replays in the default sandbox.
+
+6eb2b52aa3149e78825e176b02cb1134f75b9215d4e8fbee529d27ce5d35896e  QS/Defs/AngularAction.lean
+614cd52b0c46f90cd83f1819a5b11b0a9cfa3fb3bd7baedca88f4b003667fbed  QS/Defs/Curves.lean
+f53082a6a9ac564bccafc87b68744bcc2feab3bde3507965acf3c7604f4647d8  QS/Defs/Equilibrium.lean
+6a8baf74007113cb48d85fd18454ebd3a70bba4622b7b0fd30a0d9d9e0a64209  QS/Defs/Filling.lean
+ab034e2993c4ee28e49e82f005f75ce75a577e5091383d2ff807d4b4938fdf47  QS/Defs/LeafAngles.lean
+0b1e6a9d3b2cb763ce4d8e9778a08cd37cc9177eaad58ef8a7882d49f7115a3a  QS/Defs/RegularBand.lean
+488fec5a0037a8a150faae85705a541314ba022ada713e7b038618cf0118ad41  QS/Defs/Space.lean
+1b3cb36a3b60e5f7fca37c8cae2dfd7343f5f0d3c10f7b29ac20556da0801fc0  QS/Statements/RegularAngularAction.lean
+
+Resolving dependencies
+Building QS.Tests.ReplayChallenge
+⚠ [5206/5207] Built QS.Tests.ReplayChallenge (4.2s)
+Build completed successfully (5207 jobs).
+Building QS.Tests.ReplaySolution
+✔ [6196/6197] Built QS.Tests.ReplaySolution (2.0s)
+Build completed successfully (6197 jobs).
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 48208 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 48207 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 48207 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Elapsed 497.07 s

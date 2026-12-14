@@ -74,10 +74,10 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- 01 (M196 + M198, 3683d72), 03 (M194, 34d2291) and 08 (M195, bed5052)
-  proved. The witnesses for 01, 08 and the two for 41 (M192) proved.
+- 01 (M196 + M198, 3683d72), 02 (M202, a721127), 03 (M194, 34d2291)
+  and 08 (M195, bed5052) proved. The witnesses for 01, 08 and the two for 41 (M192) proved.
   Ordinary check PASS, 2,921 declarations on a752356. Six-kernel checks
-  passed 01, 03, 08 and all four examples. See their evidence files.
+  passed 01, 02, 03, 08 and all five examples. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -91,13 +91,33 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - X176 signed witness of 09 uses a convergent series. See X176/REVIEW
   on provenance and scope. The round quartic and smooth root are optional.
 
-- M202 started 2026-12-14 05:09 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. the smooth angular action on a regular band. Prove 02 using the atlas of 01 now verified.
+- M202 merged a721127. Companion 02 proved with 01 as input. Use
+  exists_smooth_sign to lift smooth pairs given up to sign on an interval.
+  3,237 declarations checked. Companions 01, 02, 03, 08 proved.
 
-- M199 started 2026-12-14 05:11 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. a force-free example with nonconstant multiplier. Prove the witness for 43 and 44, including the charts and physical hypotheses.
+- M199 merged 09213fe. Force-free example of 43 proved with the field
+  scaled by 1/4 to get unit speed. All six replays passed in 414.48 s.
+  Next M206 for the 02–04 witnesses, M207 field library after M204,
+  M208 core extension after M203. X178 for 20–23, then X179 for 24–26.
 
-- M201 started 2026-12-14 05:15 EST. Opus xhigh, 12-15, 4 GB, 5 h, worktree. the algebraic model from smooth pressure profiles. Link the rates and inverse relations of the optimized proofs to 19.
+- M201 merged 7b6b161. Smooth model follows from data of 19, no new
+  open lemma. Physical existence still uses 19. Keep InputIdentification
+  internal as its type names specific tables. Integrated check PASS on 3,357
+  declarations.
 
-- X177 started 2026-12-14 05:32 EST. Astra xhigh, 0-3, 4 GB, 5 h, worktree. the rank-one disk and its two kernel orientations. Careful statements 12–16. Fable 5.2 xhigh blind review queued.
+- X177 in review. Drafts 12–16 and witnesses at 1ce13da. Astra 17,411,510 tokens. Fable 5.2 xhigh since 05:59. 16 draft files.
+
+- M203 merged a9e85b0. 04 proved without the coarea formula. Pairing first,
+  then a two-sign argument at curved points and potential along the flow at
+  straight arcs. See M203/result for reusable facts in 05–07.
+
+- M204 merged 64fc6a1. Witness and constant case of 10 proved. Two open
+  lemmas on a mixed arc in PeriodicMomentMixedArc.lean (X156 §§2–4).
+  See review and note the differing drift for 15. No mathematical gap found.
+
+- M205 started 2026-12-14 05:42 EST. Opus xhigh, 12-15, 4 GB, 5 h, worktree. input polynomials of the pressure equations. Derive the four table inputs from the recurrence in 19 using M201's model.
+
+- M207 started 2026-12-14 06:23 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. Taylor series of smooth pressure data. Begin the field library with the real and complex series operations and the mixed arc of 10.
 
 ## Round 23
 
@@ -225,4 +245,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X178 (Astra), M203 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X180 (Astra), M209 (Claude), S7 (strategy agents), Q6 (checking agents).
