@@ -229,9 +229,12 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 ## Cluster
 
-- Job 33058341 submitted 14 Dec 07:48. ORCH/cold, build of 3a42ddd,
-  328 files including M205. See JOBS.md. Check the memory peak, wall time
-  and input stages. Use the same pinned external cache for M209 comparisons.
+- ORCH/cold job 33058341 at 3a42ddd passed, 1,587 s. See benchmarks.md.
+  Built tree in out/ORCH/cold/run-33058341.1zOS6Eg2. Keep for M209.
+  M209/memspeed jobs 33059457–33059475 submitted at 08:19 on eabd0e7
+  using in/M209-eabd0e7 with that build. Get the stripped Slurm outputs
+  and the per-file logs from out/M209/memspeed to the M209 worktree.
+  Request taken from eabd0e7 JOBS. Preserve the main JOBS at merge.
   On scratch (`~/orcd/scratch/orch/`): `lean_X134f` (the base Lean build cache), `mhd` (the
   checkout), `mhd_m85a`, `mhd_m85c`, `final_tmp`, `out`, `gpool`, `in`. In home: `~/lean/final_dc8f180/`,
   `~/lean/mathlib_base` (home quota 195 GB, 1M files; about 65 GB, 407k used).

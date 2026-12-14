@@ -116,3 +116,20 @@ gives a smaller coefficient calculation for it. Deriving the data of 19
 from a physical disk is a separate open step. The input lemma
 `QS.PressureRowModel.InputIdentification` names a specific encoding
 of the inputs, so it stays outside the 44 paper statements.
+
+## Current project build on the cluster
+
+[Job 33058341](../cluster_out/ORCH_cold/cold_33058341.txt) ran the
+[clean build script](../../../swarm/ORCH/cluster/pressure_cold.sh)
+on commit `3a42ddd` with four CPUs and 48 GiB allocated. It started with
+an empty project build directory and cached Mathlib. The register,
+build and axiom audit passed in 1,587 seconds. The Slurm batch step
+reported 8,175,528 KiB maximum RSS (7.8 GiB). The largest single process
+reported 5,106,700 KiB (4.9 GiB).
+
+The snapshot has 328 project files, 5,232 declarations checked and
+28 of the 44 main statements frozen. Five have complete proofs. Nine
+witnesses are also proved. This measurement includes named open lemmas
+and excludes comparator replay. Much of the algebra and continuation
+proofs is still missing. The final build time and peak memory remain
+uncertain.
