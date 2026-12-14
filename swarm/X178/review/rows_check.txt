@@ -1,0 +1,107 @@
+T1  X87 helix against P6 of the Lean definitions
+  ok  helix: Riccati
+  ok  helix: row ('Q', 2) = 0
+  ok  helix: row ('C', 3, 2) = 0
+  ok  helix: row ('Q', 3) = 0
+  ok  helix: row ('C', 4, 2) = 0
+  ok  helix: row ('C', 4, 3) = 0
+  ok  helix: row ('Q', 4) = 0
+  ok  helix: row ('C', 5, 2) = 0
+  ok  helix: row ('C', 5, 3) = 0
+  ok  helix: row ('C', 5, 4) = 0
+  ok  helix: row ('Q', 5) = 0
+  ok  helix: j2 j4 != 0
+  ok  helix with j4 = 1: P5 still holds, some P6 row fails
+  ok  helix with b20 = -1: Q 2 fails
+T2  structure on random data (free shear, pressure jets, c03, all six pairs)
+  ok  degree-0 curl of the leading shape is the Riccati expression
+  ok  pivot C 2 1 = 0
+  ok  pivot C 3 1 = 0
+  ok  pivot C 4 1 = 0
+  ok  pivot C 5 1 = 0
+  ok  RatesOn second line = -(n/k^2) * Riccati
+  ok  C 4 3 - C (without 3) 4 3 = (3 a33 - a31)/5
+  ok  P4 rows do not see levels 3 and 4
+  ok  rows of step 4 do not see level 4
+  ok  C (without 3) 4 3 does not see level 4
+  ok  P4 rows do see levels 1, 2 (test not empty)
+  ok  step-5 rows do see level 4 (test not empty)
+  ok  C 5 4 - C (without 4) 5 4 = (-b42 + 2 b44)/3
+T3  the conic family of HasConicOn
+  ok  a = 1: Riccati
+  ok  a = 1: p_d = (1-a) om sigma, Y = (a-1) om (1/K - A)
+  ok  a = 1: G = (a-1)^2 (A^2-1) om^2
+  ok  a = 1: (k k'/om)^2 = -(K^2 - 2AK + 1)
+  ok  a = 2: Riccati
+  ok  a = 2: p_d = (1-a) om sigma, Y = (a-1) om (1/K - A)
+  ok  a = 2: G = (a-1)^2 (A^2-1) om^2
+  ok  a = 2: (k k'/om)^2 = -(K^2 - 2AK + 1)
+  ok  a = 3: Riccati
+  ok  a = 3: p_d = (1-a) om sigma, Y = (a-1) om (1/K - A)
+  ok  a = 3: G = (a-1)^2 (A^2-1) om^2
+  ok  a = 3: (k k'/om)^2 = -(K^2 - 2AK + 1)
+T4  Q 2 on a conic, as an affine function of (b20, b11, b02, pp)
+  ok  a = 1: Q 2 is affine in (b20, b11, b02, pp)
+     a = 1: zero set of Q 2 in (b20, b11, b02, pp): {(2729/4018 - 61*pp/41, 0, 360/2009 - 61*pp/41, pp)}
+  ok  a = 1: the zero set is nonempty
+  ok  a = 1: b11 = 0 on the zero set
+  ok  a = 1: b02 - b20 = 1/2 - 1/a = -1/2 on the zero set
+  ok  a = 2: Q 2 is affine in (b20, b11, b02, pp)
+     a = 2: zero set of Q 2 in (b20, b11, b02, pp): {(-56894854/3720087, 0, -56894854/3720087, 676536338/26040609)}
+  ok  a = 2: the zero set is nonempty
+  ok  a = 2: b11 = 0 on the zero set
+  ok  a = 2: b02 - b20 = 1/2 - 1/a = 0 on the zero set
+  ok  a = 3: Q 2 is affine in (b20, b11, b02, pp)
+     a = 3: zero set of Q 2 in (b20, b11, b02, pp): {(-1702506626/8680203, 0, -3402119851/17360406, 896787299/2480058)}
+  ok  a = 3: the zero set is nonempty
+  ok  a = 3: b11 = 0 on the zero set
+  ok  a = 3: b02 - b20 = 1/2 - 1/a = 1/6 on the zero set
+T5  places of C(k, w), w = k k'/omega, w^2 = -(K^2 - 2AK + 1), on the conics
+  ok  a=1 pole, sheet I: x -> J n with J^2 = -1
+  ok  a=1 pole: L -> -J n
+  ok  a=1 pole: Y -> 0
+  ok  a=1 pole: (p^2 + Y^2)/K -> 0
+  ok  a=1 zero, sheet I: K x -> J n, J = -I
+  ok  a=1 zero: x - J n/K is regular
+  ok  a=1 zero: K Y -> b n with b = 0
+  ok  a=1 zero: (p - J Y)/K is regular
+  ok  a=1 zero: G = p^2 + Y^2 is regular
+  ok  a=1 pole, sheet -I: x -> J n with J^2 = -1
+  ok  a=1 pole: L -> -J n
+  ok  a=1 pole: Y -> 0
+  ok  a=1 pole: (p^2 + Y^2)/K -> 0
+  ok  a=1 zero, sheet -I: K x -> J n, J = I
+  ok  a=1 zero: x - J n/K is regular
+  ok  a=1 zero: K Y -> b n with b = 0
+  ok  a=1 zero: (p - J Y)/K is regular
+  ok  a=1 zero: G = p^2 + Y^2 is regular
+  ok  a=2 pole, sheet I: x -> J n with J^2 = -1
+  ok  a=2 pole: L -> -J n/2
+  ok  a=2 pole: Y -> -A omega (regular)
+  ok  a=2 pole: (p^2 + Y^2)/K -> 0
+  ok  a=2 zero, sheet I: K x -> J n, J = -I
+  ok  a=2 zero: x - J n/K is regular
+  ok  a=2 zero: K Y -> b n with b = 1/2
+  ok  a=2 zero: (p - J Y)/K is regular
+  ok  a=2 zero: G = p^2 + Y^2 is regular
+  ok  a=2 pole, sheet -I: x -> J n with J^2 = -1
+  ok  a=2 pole: L -> -J n/2
+  ok  a=2 pole: Y -> -A omega (regular)
+  ok  a=2 pole: (p^2 + Y^2)/K -> 0
+  ok  a=2 zero, sheet -I: K x -> J n, J = I
+  ok  a=2 zero: x - J n/K is regular
+  ok  a=2 zero: K Y -> b n with b = 1/2
+  ok  a=2 zero: (p - J Y)/K is regular
+  ok  a=2 zero: G = p^2 + Y^2 is regular
+T6  P4 on the two conics with rational parameters: constants solved from the Lean rows
+  ok  a = 1: Q 2 = 0 at pp = n^2((A^2-1) r^2 n^2 + 2r - A/2)
+     a = 1: zero set of (C 3 2, Q 3) in ['c30', 'c21', 'c12', 'c03', 'I4', 'j2'] : {(109677859/382738608, c03, 45888091/382738608, c03, 6731231/42007896, 113/5292)}
+  ok  a = 1: C 3 2 = Q 3 = 0 is solvable: the full-speed conic passes P4
+  ok  a = 1: c21 = c03 on the solution set
+  ok  a = 1: j2 = n (1 - 2 A I2^2)/4 on the solution set
+  ok  a = 1: at pp* + 1, Q 2 = 0 still holds but C 3 2 = Q 3 = 0 has no solution (pp is determined)
+  ok  a = 2: Q 2 = 0 at the point found in T4
+     a = 2: zero set of (C 3 2, Q 3) in ['c30', 'c21', 'c12', 'c03', 'I4', 'j2'] : EmptySet
+     (X151 5: on the half-speed conic one scalar condition, Q 3[0,0], survives at P4; generic (A, omega, I2) need not pass)
+PASS: 93 exact checks in 3 s
+exit 0
