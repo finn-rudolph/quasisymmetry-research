@@ -1,4 +1,4 @@
-Last updated 2026-12-14 13:25 by the orchestrator
+Last updated 2026-12-14 13:27 by the orchestrator
 
 # Round 24: lanes
 
@@ -106,6 +106,6 @@ this table: the ID in the first column, the State in the last, starting with END
 | M227 | algebraic dependence of shear and curvature | worktree, Opus xhigh, 12-13, 5 GB | 2026-12-14 12:26, 5 h | RUNNING. [Brief](../../swarm/M227/BRIEF.md). Use M219 to prove the remaining mixed arc place contradiction in 10. |
 | M228 | geometry of the rank one witnesses | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 12:37, 5 h | RUNNING. [Brief](../../swarm/M228/BRIEF.md). Complete the meridian and joint chart lemmas for the witnesses of 06 and 07. |
 | M224 | the signed examples for rank zero | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 12:41, 5 h | RUNNING. [Brief](../../swarm/M224/BRIEF.md). Prove the witness of 09 with both signs and the convergent flux label. |
-| X184 | formal rotation and the two binormal tests | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 12:53, 5 h | RUNNING. [Brief](../../swarm/X184/BRIEF.md). Write the careful statements of 36–38 with witnesses and application tests. |
+| X184 | formal rotation and the two binormal tests | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 12:53, 5 h | REVIEWING. Drafts 36–38 and witnesses at 177ece8. Astra 19,250,451 tokens. Fable 5.2 xhigh since 13:26. |
 | M226 | assembling circularity at rank one | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 12:54, 5 h | ENDED. Derived 16 from 08 and open 12–15. Integration pending. Opus 97 turns, 1,741,825 ms, $4.61 reported. |
 | M229 | the bracket in the zero Hessian moment equations | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 13:25, 5 h | RUNNING. [Brief](../../swarm/M229/BRIEF.md). Prove the bracket lemma identified in M216 using the shorter first derivative argument. |
