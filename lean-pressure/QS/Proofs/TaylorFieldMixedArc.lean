@@ -28,9 +28,13 @@ formal Taylor series at **each** real center `s₀` of the arc:
   `D = d⁄dX`, and `w, x, y` have constant coefficients `w(s₀) > 0`, `x(s₀) ≠ 0`, `y(s₀) ≠ 0`;
 * `mixedArc_laurent`: their images in the Laurent field `ℂ⸨X⸩` satisfy it with
   `LaurentSeries.derivative`, are fixed by conjugation, and `w, x, y, w', m'` are nonzero;
+* `IsMixedArcSystem.exists_h`, `mixedArc_laurent_exists_h`: X156 §2 display (2) (the scalar `h`
+  with `S = rh + wy/2`, `S' = rh'`, `G = g - (h+λ)S`) in any differential field, and in `ℂ⸨X⸩`;
 * `formal_mixed_arc_S_const` (open): the formal statement of X156 §§2–4, `d⁄dX S = 0`;
 * `mixed_arc_S_const_of_formal`: M204's `mixed_arc_S_const` (identical statement) from the formal
-  lemma alone, by reading the constant coefficient at every center. No analyticity is needed.
+  lemma alone, by reading the constant coefficient at every center. No analyticity is needed;
+* `mixed_arc_relation_of_formal`: M204's other form (one polynomial relation along the whole arc)
+  needs in addition real analyticity of `m, w` on the arc, and nothing else.
 -/
 
 @[expose] public section
