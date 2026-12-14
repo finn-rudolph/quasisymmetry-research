@@ -1,9 +1,11 @@
 module
 
 public import QS.Proofs.ZeroMomentCore
+import QS.Proofs.ZeroMomentBracketFlat
 
 /-! The physical derivation of X156/moments at a zero primitive Hessian (lane M216, companion 09):
-the steps still open, as named lemmas with exact statements.
+the steps still open, as named lemmas with exact statements, and `bracket_second_order`
+(proved by M229 in the `ZeroMomentBracket` modules).
 
 All take the full hypotheses of 09 (`Setting`); those about one parametrization also take a
 one-turn magnetic parametrization `η` of the core (`IsAxisParam`) and the core value `lam` of
@@ -12,9 +14,10 @@ one-turn magnetic parametrization `η` of the core (`IsAxisParam`) and the core 
 `V = T × D_T T` (`= kL` on `Γ`), `W = N/k` (`normalField` spatially), `ν = 1/w`.
 
 * `trace_core`: X156 (3) on `Γ`, `4E' = Vλ` along `η` for `E = x² + y² + w/4`.
-* `bracket_second_order`: `[T, V] = O₂`. From it `ZeroMomentSecondOrder` proves `T(Vλ) = O₂`,
-  and `ZeroMomentCurrents` proves `first_transport` (`T(V(Vλ)) = 0`) and `second_transport`
-  (`T(Z(Vλ)) = 0`) with the brackets `[B, V] = 0` and `[B, W] = -2B + (2y/w)V` on `Γ`.
+* `bracket_second_order`: `[T, V] = O₂`, proved (`Setting.bracket_flat`, `ZeroMomentBracketFlat`).
+  From it `ZeroMomentSecondOrder` proves `T(Vλ) = O₂`, and `ZeroMomentCurrents` proves
+  `first_transport` (`T(V(Vλ)) = 0`) and `second_transport` (`T(Z(Vλ)) = 0`) with the brackets
+  `[B, V] = 0` and `[B, W] = -2B + (2y/w)V` on `Γ`.
 * (`exists_quartic` is proved in `ZeroMomentQuartic` from the two jet lemmas of
   `ZeroMomentJets`.)
 * `first_moment`, `second_moment`: the two equations X156 (8), from (4), (6), (7). -/
@@ -37,11 +40,14 @@ theorem trace_core (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) {η : �
 
 /-- `[T, V] = O₂` (X156 line 75, "the frame gives `[T, V] = O₂`"): the first derivative of the
 bracket `[T, V] = DV·T - DT·V` vanishes on the core. Its value there is zero
-(`bracket_tangent`). Open: it needs the frame matrix `DT|_{N,L}` of `frame_core` in the tube
-to first transverse order, i.e. the second-order jet of `B` on the core. -/
+(`bracket_tangent`). Proved by M216's identity
+`[T, V] = T × ∇ξ + ξ (T × ∇f) + T × (Dρ·T) - DT (T × ρ)` on `U` (`f = log |B|`, `ξ = Tf`,
+`ρ = D_T T - ∇f = ∇p/|B|² - ξT`, `bracket_eq`), whose terms are flat to second order on `Γ`
+because 06 makes `ξ` and `ρ` cubic (`Setting.bracket_flat`). No transverse frame expansion. -/
 theorem bracket_second_order (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) :
     ∀ x ∈ Γ, fderiv ℝ (fun z => fderiv ℝ (Moments.V B) z (fieldTangent B z) -
-      fderiv ℝ (fieldTangent B) z (Moments.V B z)) x = 0 := sorry
+      fderiv ℝ (fieldTangent B) z (Moments.V B z)) x = 0 :=
+  fun _ hx => H.bracket_flat hx
 
 /-- X156 (8), first row: `4(VE)' = V²λ + VΔξ`, `VE = -2S'` and (7). Open. -/
 theorem first_moment (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) {η : ℝ → E3} {P : ℝ}
