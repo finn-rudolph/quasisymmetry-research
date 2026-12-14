@@ -1,0 +1,16 @@
+degree 2: rows computed
+degree 3: rows computed
+free: R20 = 0
+free: R21 - (4E' + K(d3 - 2se + s^2 j) + j/K) = 0
+free: R30 = 0
+degree 2: rows computed
+degree 3: rows computed
+wave: DE = 0
+wave: R20 = 0
+wave: R21 = 0
+wave: R30 = 0
+wave: R32 / (S'' - Phi) = -4
+wave: R31 / (T' - rhs) = <1055 chars>
+wave: (S'' - Phi) + R32/4 = 0
+wave: (T' - rhs) + R31/8 - m R32/4 = 0
+PASS
