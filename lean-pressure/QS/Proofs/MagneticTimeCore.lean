@@ -4,6 +4,7 @@ public import QS.Defs.MagneticTime
 public import QS.Lib.MagneticTimeTaylor
 import QS.Proofs.MagneticTimeSteps
 import QS.Lib.MagneticTimeMajorant
+import QS.Lib.MagneticTimeSobolev
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Normed.Operator.Basic
 
@@ -12,8 +13,9 @@ import Mathlib.Analysis.Normed.Operator.Basic
 near each point (S6 lines 628–644; plan, "Magnetic time without Schauder estimates").
 
 Inputs: the recurrences (R1) `trace_jac_rec`, (R2) `skew_jac_rec` (proved,
-`QS/Proofs/MagneticTimeRecurrence.lean`) and the analysis interface `exists_normScale` (open,
-`QS/Lib/MagneticTimeNorms.lean`). The step estimate (`QS/Proofs/MagneticTimeSteps.lean`) and the majorant
+`QS/Proofs/MagneticTimeRecurrence.lean`) and the analysis interface `exists_normScale`
+(`QS/Lib/MagneticTimeSobolev.lean`, resting on the open lemmas `exists_cutoff`, `sobN_sup`,
+`sobN_mul` there). The step estimate (`QS/Proofs/MagneticTimeSteps.lean`) and the majorant
 induction (`QS/Lib/MagneticTimeMajorant.lean`) give `(R − r)ⁿ ‖Xₙ‖_r ≤ ε Lⁿ / n²`; at `r = R/2`
 the supremum bound gives `|∂_b (bₙ)_a| ≤ n! K ε ρⁿ` on `ball x₀ (R/2)` with `ρ = 2L/R`. -/
 

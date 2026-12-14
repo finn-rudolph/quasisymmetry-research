@@ -7,8 +7,8 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 /-! Lane M210. The analysis interface for companion 31 (plan, "Magnetic time without Schauder
-estimates"): a scale of seminorms `N r` on smooth functions near the concentric cubes
-`Q(x₀, r)`, `R/2 ≤ r ≤ R`, with
+estimates"): a scale of seminorms `N r` on smooth functions near the concentric balls
+`B(x₀, r)`, `R/2 ≤ r ≤ R`, with
 
 * the algebra property `N r (f g) ≤ K N r f N r g`,
 * a supremum bound on `ball x₀ (R/2)`,
@@ -16,12 +16,8 @@ estimates"): a scale of seminorms `N r` on smooth functions near the concentric 
 * the interior div–curl estimate with one power of radius loss:
   `‖Dv‖_r ≤ K (‖div v‖_{r+δ} + ‖Dv − Dvᵀ‖_{r+δ} + δ⁻¹ ‖v‖_{r+δ})`, summed over components.
 
-The intended instance is `N r f = Σ_{|β| ≤ 6} ‖∂^β f‖_{L²(Q(x₀, r))}` on a closed cube `Q(x₀, R) ⊆ U`.
-Then the algebra and supremum bounds follow from the one-dimensional bound
-`|h| ≤ |mean h| + ∫|h'|` iterated in three coordinates, and the div–curl estimate from
-`‖Dw‖₂² = ‖div w‖₂² + ‖curl w‖₂²` for `w = χ ∂^β v` with a cutoff `χ`, `|Dχ| ≤ C/δ`.
-`exists_normScale` states this; it is the open analysis input. The `L²` identity behind the div–curl
-field is proved in `QS/Lib/MagneticTimeDivCurl.lean` (`integral_divCurl`). -/
+The instance, `exists_normScale`, is in `QS/Lib/MagneticTimeSobolev.lean`: the `H⁶` scale on balls,
+with the div–curl field proved from the `L²` identity of `QS/Lib/MagneticTimeDivCurl.lean`. -/
 
 public section
 
@@ -49,10 +45,6 @@ structure NormScale (U : Set E3) (x₀ : E3) (R K : ℝ) (N : ℝ → (E3 → �
         ∑ a : Fin 3, ∑ b : Fin 3, N (r + δ) (fun y => fderiv ℝ v y (EuclideanSpace.single b 1) a -
           fderiv ℝ v y (EuclideanSpace.single a 1) b) +
         δ⁻¹ * ∑ a : Fin 3, N (r + δ) (fun y => v y a))
-
-/-- **Open analysis lemma** (H⁶ norms on cubes; see the module docstring). -/
-theorem exists_normScale {U : Set E3} (hU : IsOpen U) {x₀ : E3} (hx₀ : x₀ ∈ U) :
-    ∃ R K : ℝ, ∃ N : ℝ → (E3 → ℝ) → ℝ, 0 < R ∧ 0 ≤ K ∧ NormScale U x₀ R K N := sorry
 
 namespace NormScale
 
