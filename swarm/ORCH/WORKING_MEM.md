@@ -261,7 +261,11 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M232 started 2026-12-14 14:02 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. local rigidity for a mixed cubic. Prove 14 on an arbitrary open interval, including the quartic equality case.
 
-- X185 in review. Drafts 39–40 and witnesses at 88bbb5f. Astra 13,841,504 tokens. Fable 5.2 xhigh since 14:25. 5 draft files.
+- X185, 39–40 and three examples faithful at 88bbb5f. The five
+  files frozen in the worker. 22-file blind packet identical. The
+  signed quartic example needs M236. See REVIEW on the order 36 to
+  37–39 to 40 and on sign. Combined with M231 and M235 at 1e869e3,
+  job 33089303 pending.
 
 - M233 started 2026-12-14 14:13 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. the binormal slice without the mixed cubic. Prove the periodic and physical implications of 15, including a flat minimum.
 
