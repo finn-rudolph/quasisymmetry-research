@@ -1,4 +1,4 @@
-STATUS 05:51 | now: auditing free and reduced rows | since last: 12–16 with witnesses compile, first check passed, interface tests built | next: final check and report
+STATUS 05:59 | now: done | since last: final build, interface audit and exact comparisons passed, report written | next: blind review
 Work in lean-pressure/ only plus swarm/X177/. The branch X177 starts from 3109ef4.
 Use 06's signature for rank one, 07 near the entire orbit, and 08 on the actual unit-speed curve.
 The zero-mixed binormal case needs a true slice and modified moments. 10 itself has the wrong drift for it.
@@ -16,3 +16,6 @@ Project commit 391f950. Tests apply 12 to 13, 14 and 15 with 08 on the same clos
 and 06 to 16 on the original axis. The full package check passed before adding those tests.
 The witness checks also test a local travelling wave (no period or nesting) through shape degree three.
 After each named Git commit, sync can do its clean-tree check with a writable copy of the current index.
+
+Final project check at abcf8a4 passed including the interface tests. See check.txt and result.md.
+The recurrence comparison and the two local examples are internal checks. All ten proofs remain assigned stubs.
