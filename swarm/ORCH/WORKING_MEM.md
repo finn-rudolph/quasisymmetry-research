@@ -68,6 +68,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   passed. The launcher now supplies a private Lean toolchain to each worktree.
   See the proposed witness charts and conventions in X171/REVIEW.md.
 
+- M190 started 2026-12-14 00:20 EST. Opus xhigh, 12-15, 4 GB, 4 h, worktree. finite pressure identities and certificate performance. Opus xhigh proof pilot. Compare equivalent encodings and measure time and memory.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a

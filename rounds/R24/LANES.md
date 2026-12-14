@@ -30,8 +30,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-M190 reserved for [kernel-checked identities and certificate cost measurements](../../swarm/M190/BRIEF.md), Opus xhigh.
-
 M191 reserved for the [angular determinant certificate comparison](../../swarm/M191/BRIEF.md), Opus xhigh.
 
 X172 reserved for [regular angles, action and defect](../../swarm/X172/BRIEF.md), Astra xhigh after X171.
@@ -51,3 +49,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X169 | Two isolated angular QS tori in one real-analytic filling | repository, Astra persistent, 0-3, 1 GB, cluster | 2026-12-13 21:14, 5 h | RUNNING. [Brief](../../swarm/X169/BRIEF.md) · [First test](../../swarm/X169/BRIEF_NOTES.md). Fresh Astra xhigh referee queued. |
 | M189 | Shorter analytic proof of Question 1, including invariance of the tori | repository, Fable 5.2 xhigh, 8-11, 1 GB, cluster | 2026-12-13 23:27, 4 h | RUNNING. [Review and proof](../../swarm/M189/BRIEF.md) following [Opus first test](../../swarm/M189/BRIEF_NOTES.md). Astra xhigh referee queued. |
 | X171 | public statements of smooth pressure rigidity | worktree, Astra xhigh, 12-15, 2 GB raised to 4 GB | 2026-12-13 23:39, 4 h | ENDED. [41–44 and three witnesses faithful](../../swarm/X171/REVIEW.md). 15 files frozen, proofs open. Astra 10,613,576 tokens. Fable 5.2 xhigh 92 turns, 1,406,015 ms, $11.78 cumulative reported. |
+| M190 | finite pressure identities and certificate performance | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 00:20, 4 h | RUNNING. [Brief](../../swarm/M190/BRIEF.md). Opus xhigh proof pilot. Compare equivalent encodings and measure time and memory. |
