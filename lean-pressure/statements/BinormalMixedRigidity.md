@@ -26,7 +26,7 @@ period condition or spatial curve is needed.
 
 To specify the reduction, write $w=k^2,\ m=-s,\ x=Dk/k,\ y=\tau-I$,
 $G=x^2+y^2,\ E=G+w/4$. These $x,y$ are state variables.
-The undivided consequences of $R_{21},R_{32}$ are
+The tilt equation and $R_{21},R_{32}$ give the undivided equations
 $$
 \begin{aligned}
  Dm&=1+2y/w,\qquad DE=-ewm/2,\\

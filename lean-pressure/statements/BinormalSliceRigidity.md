@@ -26,8 +26,8 @@ $$
 $$
 Then $d_3=0$ and $E=r+w/4$ is a positive constant. With
 $g_*=2E^2-2I^2E$, $\lambda=2I$ and $C=2I-P$, use
-[$S,G,T$ of 10](PeriodicMomentRigidity.md) with $g=g_*$. In particular
-$T=G/w-Cy-mDS$. Set
+[$S,G,\mathcal T$ of 10](PeriodicMomentRigidity.md) with $g=g_*$. In particular
+$\mathcal T=G/w-Cy-mDS$. Set
 $$
  (p_0,p_1,p_2,p_3)=(3H_{31}/4,H_{22}/2,3H_{13}/4,3H_{04}).
 $$
@@ -35,7 +35,7 @@ We have $Dw=2wx,\ Dm=1+2y/w$ and on $r>0$,
 $$
  \begin{aligned}
  D^2 S &=w[p_1+2p_2m+p_3(m^2+w^{-2})],\\
- DT &=w[p_0+2p_1m+p_2(m^2+w^{-2})]-DS .
+ D\mathcal T &=w[p_0+2p_1m+p_2(m^2+w^{-2})]-DS .
  \end{aligned}
 $$
 The extra drift in $Dm$ accounts for $-DS$.

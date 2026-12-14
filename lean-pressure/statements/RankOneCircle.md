@@ -23,8 +23,8 @@ $$
  \Gamma=\{u:(u-o)\cdot n=0,\quad |u-o|=1/\kappa\}.
 $$
 
-All three conclusions on the normalized curve apply before using
-closure, according as [12](RankOneDisk.md) gives
+The normalized curvature and torsion are constant by the applicable
+branch of [12](RankOneDisk.md), namely
 [V](TransverseKernelRigidity.md), [L with $e\ne0$](BinormalMixedRigidity.md)
 or [L with $e=0$](BinormalSliceRigidity.md).
 For the similarity of 12, $\eta(l)=S^{-1}\gamma(dl)$ has curvature

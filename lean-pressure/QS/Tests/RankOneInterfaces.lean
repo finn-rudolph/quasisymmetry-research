@@ -12,11 +12,44 @@ import QS.Statements.RankOneCircle
 import QS.Statements.RankOneDisk_witness
 import QS.Statements.BinormalMixedRigidity_witness
 import QS.Statements.BinormalSliceRigidity_witness
+import QS.Statements.RankOneCircle_witness
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-! Type checks for companions 12–16, with all paper statements as inputs. -/
 
 namespace QS
+
+-- Both shifted tilt laws follow with the nilpotent frequency conventions.
+example (d : RankOne.Data) (J : Set ℝ) (reg : d.RegularOn J) (ric : d.RiccatiOn J)
+    (l : ℝ) (hl : l ∈ J) :
+    (d.c.InV → deriv d.X l = d.X l ^ 2 + 2 * d.T l / d.K l - 1 / d.K l ^ 2) ∧
+    (d.c.InL → -deriv d.s l = 1 + 2 * d.y l / d.K l) := by
+  have hk : d.K l ≠ 0 := pow_ne_zero 2 (reg.positive l hl).ne'
+  constructor
+  · rintro ⟨hh, hb, _⟩
+    unfold RankOne.Data.X RankOne.Data.T
+    rw [deriv_const_mul_field, ric l hl, hh, hb]
+    field_simp
+    ring
+  · rintro ⟨hh, hb, _⟩
+    rw [ric l hl, hh, hb]
+    unfold RankOne.Data.y
+    ring
+
+-- At corresponding points the pullback of B♭ scales by d/b₀ and
+-- dH by εd/A₀. Check the factor in front of the actual multiplier.
+example (c : DiskScale) (ε A₀ r : ℝ) (sign : ε = 1 ∨ ε = -1)
+    (ha : 0 < A₀) (hb : 0 < c.b₀) (hd : 0 < c.d) (u : E3) :
+    RankOne.original c ε (RankOne.spatial c ε u) = u ∧
+    (ε * A₀ / c.b₀ * r) * (ε * c.d / A₀) = c.d / c.b₀ * r := by
+  constructor
+  · rcases sign with rfl | rfl <;>
+      simp [RankOne.original, RankOne.spatial, DiskScale.original, DiskScale.dilate,
+        smul_smul, hd.ne']
+  · rcases sign with rfl | rfl <;> field_simp
 
 -- The actual hypotheses supply 03 and the full bound of 07 at any core point.
 example (defect : AngularDefect) (estimate : SingularDefectBounds)
@@ -110,5 +143,13 @@ example (ranks : PrimitiveRanks) (circle : RankOneCircle)
   rintro rfl
   obtain ⟨o, e, κ, _, _, circ, _⟩ := circle U Γ B p s I fill Φ K Ψ A a F₀ A₀ Ψ₀ ε core sig
   exact ⟨label (by decide), o, e, κ⁻¹, circ⟩
+
+-- Exercise the negative signature and non-unit inputs of 16 explicitly.
+example (test : RankOneCircle_witness) (circle : RankOneCircle) (p₀ : ℝ) :
+    ∃ o e r, IsAxisCircle ((fun x : E3 => (-2 : ℝ) • x) '' FillingExample.Γ) o e r := by
+  obtain ⟨W, b, _, _, fill, core, sig⟩ := (test p₀).2.2.2
+  obtain ⟨o, e, κ, _, _, circ, _⟩ := circle W _ _ _ _ (Set.Ioo 0 b) fill _ _ _ _ _ 4 4 0 (-1)
+    core sig
+  exact ⟨o, e, κ⁻¹, circ⟩
 
 end QS

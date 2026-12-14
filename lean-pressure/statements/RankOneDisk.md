@@ -98,6 +98,15 @@ constants. The disk can be chosen in one of the following gauges.
 
 The two cases distinguish the nonzero and zero binormal entry of
 the Hessian since $\mathcal X_y=k\mathbf L$ on the axis.
+In unit strength and before the change of length, diagonalize by
+adding a constant multiple of $x$ to $y$. In V one can then subtract
+the minimizing graph, which is tangent to $y=0$, and restore the radial
+gauge. In L the additional shear changes $d_3$ by a multiple of $2e$
+and leaves $e$ fixed. Under the signed similarity the disk variables
+$x,y,H$ scale by $1,\epsilon d^2,\epsilon d$ respectively. Thus
+$(h,b)$ scale by $(\epsilon d,\epsilon d^{-3})$, giving the indicated
+normalizations for either sign.
+
 With $X=-bs$ the tilt satisfies
 $$
  Ds=-h-b(s^2+K^{-2})-2(\tau-I)/K .
