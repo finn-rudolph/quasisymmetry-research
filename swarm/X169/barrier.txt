@@ -1,0 +1,8 @@
+p 1 past OK
+p 1 right OK, strictly positive gap 1280868163/10000000000
+p 2 past OK
+p 2 right OK, strictly positive gap 54145093/2000000000
+p 3 past OK
+p 3 jump and last interval OK
+p 3 right OK, strictly positive gap 5260177/10000000000
+all quadratic form tests passed
