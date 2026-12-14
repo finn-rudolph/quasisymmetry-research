@@ -71,9 +71,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 ### Pressure proof progress
 
-- 28/44 frozen. See lean-pressure/STATEMENTS.md and rounds/R24/LANES.md.
+- 31/44 frozen. See lean-pressure/STATEMENTS.md and rounds/R24/LANES.md.
   X171 41–44, X172 01–03, X173 08, 10 and 31, X174 04–07, X175 17–19,
-  X176 09 and 11, X177 12–16, X178 20–23.
+  X176 09 and 11, X177 12–16, X178 20–23, X179 24–26.
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
@@ -140,7 +140,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M209 started 2026-12-14 07:45 EST. Opus xhigh, 2-3, 5 GB, 5 h, worktree. time and memory of degree-three input checks. Compare the M205 stages with fewer splits. Large tests on cluster.
 
-- X179 in review. Drafts 24–26 and witnesses at 443a23f. Astra 13,572,592 tokens. Fable 5.2 xhigh since 08:19. 7 draft files.
+- X179 merged f922551. 15-file blind packet matched, 5,260 declarations
+  checked. X179 review gives controls for the witnesses to 24–26.
 
 - M213 started 2026-12-14 07:46 EST. Opus xhigh, 12-13, 4 GB, 5 h, worktree. the quartic input for C₄₃. Extend sources and rates. Use M205 referee reductions and cluster for larger checks.
 
@@ -244,6 +245,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   per-file reports. Do not copy the private build folder.
   M209/fastone 33061750–52 on df9c161 follow the five jobs on the
   same node. Compare one reduced evaluation at 16 and twice at 32 GiB.
+  All eight moved together before start to node2318 at 09:06.
   M213/stages submitted 33061312 on ef7444c (4 checks, 384 GiB,
   out/M213/stages). Get the stripped stage logs to the M213 worktree.
   Both M209 and M213 have request(s) in the worktree JOBS, copied to

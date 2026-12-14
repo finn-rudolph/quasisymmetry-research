@@ -30,3 +30,5 @@ report).
 | 12-14 08:59 | M209/fastcmp | SUB | 33061534, 33061535, 33061536, 33061537, 33061538 | 9e8f2b5 on node1922. Two 32 GiB passes and four sequential jobs for fast and split at 4 and 5 GiB. mit_preemptable, 2 cores, 1 h per job. |
 | 12-14 09:01 | M209/fastone | REQ | - | Row-3 input check: M209 fast route in ONE kernel check without literals (FastOne.lean) at 16/32 GB, same node as fastcmp job 1 if possible (swarm/M209/cluster/README.md) (swarm/M209/cluster/README.md) |
 | 12-14 09:02 | M209/fastone | SUB | 33061750, 33061751, 33061752 | df9c161 on node1922 after fastcmp. One 16 GiB and two 32 GiB runs of the single evaluation. mit_preemptable, 2 cores each, 30 min each. |
+| 12-14 09:06 | M209/fastcmp | NOTE | 33061534–38, 33061750–52 | Moved fastcmp and fastone together while pending from node1922 (239 MiB unallocated, no start estimate) to node2318. Verified dependency order and shared host. |
+| 12-14 09:06 | M213/stages | NOTE | 33061312 | Node failure on node1702 before any output. Slurm restarted the job at 09:04 on node2437. Use logs from restart 1. |
