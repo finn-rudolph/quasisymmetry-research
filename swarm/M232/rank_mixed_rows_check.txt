@@ -1,0 +1,37 @@
+row (2, 0) terms 21
+row (2, 1) terms 9
+row (3, 0) terms 159
+row (3, 1) terms 116
+row (3, 2) terms 91
+row (4, 0) terms 1081
+row (4, 1) terms 982
+row (4, 2) terms 832
+row (4, 3) terms 531
+12 recentered R21 identity: OK
+row (2, 0) uses ['f2_1']
+row (2, 1) uses []
+row (3, 0) uses ['f2_0', 'f2_1', 'f2_2', 'f2_3', 'f3_1']
+row (3, 1) uses ['f2_0', 'f2_1', 'f2_2']
+row (3, 2) uses ['f2_0', 'f2_1', 'f2_2', 'f2_3']
+row (4, 0) uses ['f2_0', 'f2_1', 'f2_2', 'f2_3', 'f2_4', 'f2_5', 'f3_0', 'f3_1', 'f3_2', 'f3_3', 'f4_1']
+row (4, 1) uses ['f2_0', 'f2_1', 'f2_2', 'f2_3', 'f2_4', 'f3_0', 'f3_1', 'f3_2']
+row (4, 2) uses ['f2_0', 'f2_1', 'f2_2', 'f2_3', 'f2_4', 'f3_0', 'f3_1', 'f3_2', 'f3_3']
+row (4, 3) uses ['f2_0', 'f2_1', 'f2_2', 'f2_3', 'f2_4']
+R21 = Q: OK
+R32 identity without the prescription of Df2: fails (52 terms): R32 contains Df2
+R20 pivot (coefficient of Df2): 2*k0^2
+R32 identity after Df2 = prescription: OK
+  f-jets left: []
+pivot of Df2 in R20: 2*k0^2
+prescribed Df2 uses []
+pivot of Df3 in R30: 3*k0^2 ; rest uses ['f2_0']
+after prescriptions row (3, 1) terms 62 uses ['f2_0'] deg in f2_0 1 deg in f3_0 0
+after prescriptions row (3, 2) terms 46 uses [] deg in f2_0 0 deg in f3_0 0
+after prescriptions row (4, 2) terms 355 uses ['f2_0'] deg in f2_0 1 deg in f3_0 0
+after prescriptions row (4, 3) terms 250 uses ['f2_0'] deg in f2_0 1 deg in f3_0 0
+pivot of f2 in R31: -6*k0^2*e
+fd2: 15 terms in the state variables, uses ['I', 'P', 'a3', 'e', 'iw', 'm', 'x0', 'x1', 'y0', 'y1', 'y2']
+r31: 55 terms in the state variables, uses ['H04', 'H13', 'H22', 'H31', 'I', 'P', 'e', 'f', 'iw', 'm', 'w', 'x0', 'x1', 'x2', 'x3', 'y0', 'y1', 'y2', 'y3']
+r42: 331 terms in the state variables, uses ['A1', 'H04', 'H05', 'H13', 'H14', 'H22', 'H23', 'H31', 'H32', 'I', 'P', 'P1', 'a3', 'e', 'f', 'iw', 'm', 'w', 'x0', 'x1', 'x2', 'x3', 'x4', 'x5', 'y0', 'y1', 'y2', 'y3', 'y4', 'y5']
+r43: 239 terms in the state variables, uses ['H04', 'H05', 'H13', 'H14', 'H22', 'H23', 'H31', 'I', 'P', 'a3', 'e', 'f', 'iw', 'm', 'w', 'x0', 'x1', 'x2', 'x3', 'x4', 'x5', 'y0', 'y1', 'y2', 'y3', 'y4', 'y5']
+ident(R32) = (w/6) D^2 R20 exactly on free jets: OK
