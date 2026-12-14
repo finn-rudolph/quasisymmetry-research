@@ -23,8 +23,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   before any manual intervention. Leave further C⁶ work aside.
   - X169 on pairs finished 02:13, Astra xhigh referee running on 0–3.
     M183's stronger referee extension still needs a referee grade.
-  - X170 on shear finished 01:54, Astra xhigh referee running on 4–7.
-    Partial exclusions only. Main question open.
+  - X170 reviewed 02:16. Close 0d9f7da2 negatively at merge, regular
+    tube and fillings of B1 only. Partial restrictions on resonant bandwidth
+    and 68692fe3. Preserve 4638890e and general 2.c, both open.
   - M187 ended 22:34. Analyticity of the four X144 and X148 physical examples accepted
     with corrections. Use M187/review/interior.md. The general form of Prop 6.1 fails.
     review/product.md needs another referee.

@@ -1,0 +1,7 @@
+force s OK
+force theta OK
+force phi OK
+divergence identity OK
+current transport OK
+indicial determinant OK
+periodic cylinder OK
