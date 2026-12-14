@@ -1,4 +1,4 @@
-STATUS 03:53 | now: deciding on local_family (flows) and cleanup | since last: witness of 01 PROVED (smooth resonant family via new QS/Lib/ParametricIntegral + IFT), JointBoozerCompose (charts stable under GL2Z changes); check PASS, 01 depends only on named sorry local_family | next: try a flow-free route or partial flow lib for local_family, result.md
+STATUS 04:13 | now: local_family reduced to flow_smooth (check PASS); cleanup + result.md | since last: new JointBoozerFlow (flow_smooth named sorry, eq_of_ode, frameVec smooth) and JointBoozerLocal (transport, IFT, lattice persistence, assembly); QS.JointBoozerAtlas.proof now depends only on QS.JointBoozer.flow_smooth | next: tidy warnings, result.md
 # M196 notes
 
 Plan (see result.md at the end):
@@ -8,7 +8,8 @@ Plan (see result.md at the end):
 - phase line: per-chart dichotomy (two primitive phases on one chart are ± each other, Bezout) + local constancy
   by uniform continuity in a family (no Fourier) + connectedness of D.
 - family_change: rows continuous in t ⇒ L constant; d(t) by the inverse function theorem for (t,u) ↦ X_t(u).
-- local_family: needs smooth flows (not in Mathlib); named sorry `QS.JointBoozer.local_family` in QS/Proofs/JointBoozerAtlas.lean.
+- local_family: PROVED from the single named open lemma `QS.JointBoozer.flow_smooth`
+  (QS/Proofs/JointBoozerFlow.lean, statement exactly as below); route in QS/Proofs/JointBoozerLocal.lean.
 
 Files: QS/Proofs/JointBoozerFrame (frame field, decomposition, smoothness), JointBoozerChange (FrameHyp,
 eq_of_frame ODE uniqueness, chart_fderiv, chart_change, leaf_change), JointBoozerPhase (phase_unique,
@@ -43,3 +44,12 @@ Use for local_family at t₀ (E = ℝ² × E3, W(a, x) = (0, frameField B s a.1 
 5. X_t(u) = φ(1, (Q_t u, x_t)) with Q_t = [a₁ a₂]/2π is smooth on D × ℝ² (locality of (1)–(3)), and
    X_t = X̃_t ∘ changeAngles K_t ũ with K_t integral unimodular by 4, hence a joint chart by
    `isJointChart_changeAngles` (M196, JointBoozerCompose).
+
+## For ORCH / M198 (answer to INBOX 03:49)
+
+I have proved no part of flow_smooth itself, so there is no duplication. It is the only `sorry` of 01:
+`QS.JointBoozer.flow_smooth` in `lean-pressure/QS/Proofs/JointBoozerFlow.lean`, with the statement above
+verbatim (universe-polymorphic `E : Type*`). Once M198 has it (any name/module), the sorry can be replaced
+by a one-line application; nothing else in 01 changes. Uses: T = 1 for the transport of base points
+(`contDiffAt_transport`), and T = 0 (trajectory = the initial point) for the smooth base curve along
+∇s/|∇s|² (`exists_base_curve`). Only `ContDiffAt ℝ 1` of the field is used for uniqueness (`eq_of_ode`).
