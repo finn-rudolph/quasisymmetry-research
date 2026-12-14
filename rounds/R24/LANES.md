@@ -39,8 +39,6 @@ X184 reserved for [formal rotation and the binormal tests 36–38](../../swarm/X
 
 X185 reserved for [rotation at zero Hessian and on a tube 39–40](../../swarm/X185/BRIEF.md), Astra xhigh.
 
-M221 reserved for [the one-variable power rule in 10](../../swarm/M221/BRIEF.md), Opus xhigh.
-
 M222 reserved for [the differential order in 10](../../swarm/M222/BRIEF.md), Opus xhigh.
 
 M223 reserved for [shear flow examples for 31](../../swarm/M223/BRIEF.md), Opus xhigh.
@@ -100,3 +98,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M217 | assembling circularity at rank zero | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 11:07, 5 h | ENDED. 11 assembled from 08–10. Witness proved. Integration pending. Opus 94 turns, 1,610,243 ms, $5.51 reported. |
 | X182 | resonant bands and continuation at nonzero pairing | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 11:09, 5 h | REVIEWING. Drafts 32–33 and witnesses at 13d1674. Astra 16,588,736 tokens. Fable 5.2 xhigh since 11:34. |
 | M219 | coefficient equations for periodic rigidity | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 11:20, 5 h | RUNNING. [Brief](../../swarm/M219/BRIEF.md). Prove the three algebraic coefficient claims for 10, using M218 where applicable. |
+| M221 | the local power rule over a finite function field | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 11:37, 5 h | RUNNING. [Brief](../../swarm/M221/BRIEF.md). Prove the local power rule in 10 with the finite generation hypothesis. |
