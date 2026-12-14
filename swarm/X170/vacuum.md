@@ -1,5 +1,7 @@
 # Closed return near an azimuthal vacuum
 
+**Extension.** [generic.md](generic.md) extends the tests from generic circular sections to a residual set of all smooth disk shapes. [cubic.md](cubic.md) obtains phase locking at the first two harmonics on generic sections.
+
 **CLAIM, internal proof.** There is a quadratic obstruction on a **single** resonant QS torus which uses the whole enclosed vacuum. It rules out a two-phase leading perturbation at one toroidal frequency on a generic round reference torus. More generally it forces every frequency of a finite leading spectrum to have just one real phase per frequency. In a class of analytic families with higher harmonics this forces exact identity return. The base field here has zero transform. This is a branch theorem, with restrictions on the data specified below, not a classification of nearby fields.
 
 ## 1. Statement and normalization
