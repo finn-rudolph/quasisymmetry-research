@@ -235,7 +235,10 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M226 derived 16 from 08 and open 12–15 at 209f956. Merged 4df0d52 with M228.
 
-- M229 started 2026-12-14 13:25 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. the bracket in the zero Hessian moment equations. Prove the bracket lemma identified in M216 using the shorter first derivative argument.
+- M229 proved bracket_second_order at a1018a2. Three tasks remain
+  in 09. Integration pending. Refreshed the main local cache of eight
+  PressureQuarticStagePu and Pv modules and Chain from this passing
+  check. Sources identical. Check serially in case of memory pressure.
 
 - M223 witness of 31 proved at 68e9092. Combined check 33083803 with X184 on 5ec1852 pending.
 
