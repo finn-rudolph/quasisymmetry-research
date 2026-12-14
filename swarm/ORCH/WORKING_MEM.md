@@ -57,7 +57,10 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   and Opus xhigh writes proofs. No further start approval needed.
 - All certificate benchmarks run on Opus xhigh (user 23:28).
   User authorizes optimizations and creative research where the measurements
-  support them. Keep certificates and their representations behind the mathematical
+  support them. User, 14 Dec. No need to restrict them to 4 GB. Compare
+  wall time, CPU and peak resident memory separately. Distinguish virtual
+  memory ceilings from job memory caps. Use the cluster for larger runs.
+  Keep certificates and their representations behind the mathematical
   statements. Use python3 lean-pressure/interfaces.py --files on statement worktrees.
   See swarm/ORCH/HOWTO.md, Pressure formalization. The scripts
   launch a writer and automatic blind review in a private worktree. A
@@ -68,15 +71,15 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 ### Pressure proof progress
 
-- 24/44 frozen. See lean-pressure/STATEMENTS.md and rounds/R24/LANES.md.
+- 28/44 frozen. See lean-pressure/STATEMENTS.md and rounds/R24/LANES.md.
   X171 41–44, X172 01–03, X173 08, 10 and 31, X174 04–07, X175 17–19,
-  X176 09 and 11, X177 12–16.
+  X176 09 and 11, X177 12–16, X178 20–23.
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–04 and 08. Witnesses 01–04, 08, 10, 41 (two) and 43 proved.
-  Ordinary check PASS, 4,145 declarations on 2f15254. Six-kernel checks
-  passed 01–04, 08 and six examples through M204. See their evidence files.
+  Ordinary check PASS, 4,214 declarations on 1aeb6a1. Six-kernel checks
+  passed 01–04, 08 and all nine witnesses so far. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -122,7 +125,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   each Taylor center, avoiding analytic continuation. M212 to apply this
   change and work on X156 §§2–4. See M207/REVIEW on arbitrary series.
 
-- X178 in review. Drafts 20–23 and witnesses at d716f6a. Astra 15,414,992 tokens. Fable 5.2 xhigh since 06:56. 11 draft files.
+- X178 merged 1aeb6a1. The review gives rational witness data for 20
+  and 23 and clarifies the use of P2 and constant G_c within the proof
+  of 22. See the notes on frequency in 20 and on the bounded clause of 21.
 
 - M208 started 2026-12-14 06:40 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. extension of the action across the axis. Prove 05 using M203 and the core geometry.
 
