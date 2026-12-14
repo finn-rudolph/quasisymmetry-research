@@ -271,7 +271,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   job 33089303 passed. Merged 5a4c12a. Two witness replays passed
   in job 33091143.
 
-- M233 started 2026-12-14 14:13 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. the binormal slice without the mixed cubic. Prove the periodic and physical implications of 15, including a flat minimum.
+- M233 proof review of 00ed9ae since 16:09. Three open lemmas and a dependency on 12 for 15. Opus 273 turns, 6,866,714 ms, $21.91 reported.
 
 - M235 supplied 35 from 33 and 34 at eb5a491. Reuse PropagateCore
   for 41. Merged 5a4c12a with M231 and X185.
