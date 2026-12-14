@@ -203,6 +203,28 @@ theorem deriv_inputValue_of_check (h : d.RegularOn J) (hR : d.RatesOn J) {n : �
     QS.RowLift.derivStep _ _ n hc hs (point d J) (δ h.isOpen) hm.rates_ok hm.consts_ok,
     ev_δ_of h.isOpen (ev_eval_point h P)]
 
+/-! ### The frozen coefficient derivative -/
+
+/-- The frozen `Pressure.D` differentiates every coefficient function, also the zero ones outside the
+support. -/
+theorem coeff_D (f : Pressure.Poly) (i j : ℕ) :
+    Pressure.coeff (Pressure.D f) i j = deriv (Pressure.coeff f i j) := by
+  classical
+  simp only [Pressure.coeff, Pressure.D, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
+  rw [Finset.sum_ite_eq']
+  split_ifs with hs
+  · rfl
+  · rw [MvPolynomial.notMem_support_iff.mp hs]
+    funext t
+    exact (deriv_const t (0 : ℝ)).symm
+
+/-- On open `J`, the frozen `Pressure.D` is the model's derivation `δ` on each coefficient that is `C^∞`
+on `J`. -/
+theorem coeff_D_eq_δ {J : Set ℝ} (hJ : IsOpen J) {f : Pressure.Poly} {i j : ℕ}
+    (hf : ContDiffOn ℝ ∞ (Pressure.coeff f i j) J) (l : J) :
+    Pressure.coeff (Pressure.D f) i j l = ev l (δ hJ (lift J (Pressure.coeff f i j))) := by
+  rw [coeff_D, ev_δ_of hJ (ev_lift hf)]
+
 theorem guards_at (h : d.RegularOn J) {l : ℝ} (hl : l ∈ J) :
     vars d QS.RowLift.i_k l * vars d QS.RowLift.i_ki l = 1 ∧
       vars d QS.RowLift.i_nu l * vars d QS.RowLift.i_ni l = 1 :=
