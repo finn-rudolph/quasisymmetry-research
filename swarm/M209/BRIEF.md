@@ -9,8 +9,13 @@ and `lean/README.md` for conventions. Work in `lean-pressure/` through
 Optimize the Lean proof of a costly input equality in
 `QS.PressureRowModel.InputIdentification`. Start with
 [M205](../M205/result.md), its measured bottlenecks and its existing proofs.
-Choose the largest unfinished equality if one remains. If M205 has already
-proved all four, target the largest replay cost. See the M205 brief for the
+Target the degree-three stages
+of the actual C₃₂ and Q₃ input identities. M205 reports a 4 GB failure of
+the original check and a split proof taking up to 45 s per module. Test
+whether a different representation, decomposition or mathematical
+simplification improves the total and peak costs. Assess reuse at degree
+four. M213 will work independently on the missing quartic inputs.
+See the M205 brief for the
 exact sources of [19](../../lean-pressure/statements/PressureRows.md),
 [M201](../M201/result.md), [M200](../M200/result.md),
 [benchmarks](../../rounds/R24/formalization/benchmarks.md) and

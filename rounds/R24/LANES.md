@@ -1,4 +1,4 @@
-Last updated 2026-12-14 07:31 by the orchestrator
+Last updated 2026-12-14 07:33 by the orchestrator
 
 # Round 24: lanes
 
@@ -43,7 +43,9 @@ M211 reserved for [the transverse Hessian ranks](../../swarm/M211/BRIEF.md), Opu
 
 M212 reserved for [the formal mixed-arc proof of 10](../../swarm/M212/BRIEF.md), Opus xhigh.
 
-Next free IDs: M213 (Claude), X180 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+M213 reserved for [the quartic sources and fourth input](../../swarm/M213/BRIEF.md) after M205, Opus xhigh.
+
+Next free IDs: M214 (Claude), X180 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -81,4 +83,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M207 | Taylor series of smooth pressure data | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 06:23, 5 h | ENDED. [Taylor library and transfer accepted](../../swarm/M207/REVIEW.md). One formal lemma needed for the alternative proof of 10. 125 turns, 1,900,274 ms, $11.36 reported. Astra xhigh 1,418,917 tokens. |
 | X178 | the particular pressure branch | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 06:39, 5 h | REVIEWING. Drafts 20–23 and witnesses at d716f6a. Astra 15,414,992 tokens. Fable 5.2 xhigh since 06:56. |
 | M208 | extension of the action across the axis | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 06:40, 5 h | RUNNING. [Brief](../../swarm/M208/BRIEF.md). Prove 05 using M203 and the core geometry. |
-| M206 | the action, defect and strength witnesses | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 07:03, 5 h | RUNNING. [Brief](../../swarm/M206/BRIEF.md). Prove the three examples for 02–04 and reusable rotation lemmas. |
+| M206 | the action, defect and strength witnesses | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 07:03, 5 h | ENDED. [Witnesses 02–04 proved](../../swarm/M206/result.md). 140 turns, 1,619,802 ms, $10.45 reported. |
