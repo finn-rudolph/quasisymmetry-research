@@ -77,7 +77,7 @@ Thus the ratio is common while the sign can vary. The five cases
 describe necessary leading behavior before the global comparison.
 In particular no exclusion of the bounded case at P6 is used.
 
-## Witness
+## Witnesses
 
 The [half-speed P5 example](../../swarm/X31/fourth_complete_theorem.md)
 checked in [X151 §5](../../swarm/X151/REVIEW.md#L47) gives moving
@@ -88,3 +88,16 @@ For this example $\omega_*=n/2$ and
 $(Dk)^2=\omega_*^2(2A-K-1/K)$ with $A>1$.
 The two sheets at zero have $kDk\to\pm i\omega_*$ and
 $Kx=-2kDk$. See [X87's controls](../../swarm/X87/exporter.md#algebraic-controls-at-individual-places).
+
+At P4 alone there are moving analytic data on an open interval
+containing zero, particular through degree three, with algebraic lower
+state at zero and a pole of $k$ where both $x$ and $L$ have poles
+while $Y$ remains regular. Take the local example in
+[X151 B](../../swarm/X151/constant_T.md#L166) and
+[review §8](../../swarm/X151/REVIEW.md#L84).
+There $Y=t\ne0$, $p_d(0)=0$ and
+$$
+ c=\frac{t(t^2-4n^2)}{8n}>0,\qquad K=\frac{p_d^2+t^2}{c},
+ \qquad x=\frac{p_d}2+\frac{ncp_d}{t(p_d^2+t^2)} .
+$$
+At a pole of $p_d$, both $x/p_d$ and $L/p_d$ tend to $1/2$.

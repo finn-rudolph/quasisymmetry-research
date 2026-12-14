@@ -33,7 +33,7 @@ $$
 Here $K=k^2$, $L=Dk/k$ and the square root is positive. The phase
 origin $l_0$ can lie outside $U$. The signed frequency $\omega_*$
 is in the same arclength units as $n$. It is the frequency parameter
-of the conic. In 19 the letter $ω$ denotes a function of flux.
+of the conic. In 19 the letter $\omega$ denotes a function of flux.
 
 The same constants work across all turns. There is no hypothesis
 on $G_c$. The first geometry has $G_c=0$ and the second has
@@ -51,4 +51,4 @@ line with $l_0=0$, so the interval includes a turn.
   [X164, exact root count](../../swarm/X164/controls.md#exact-root-count-and-lifting)
   with reflection as in [X151 P](../../swarm/X151/level5.md#L216).
 * For $a=2$ take $n>0$ and $G_c>0$ everywhere, as in
-  [21's example](ParticularPlaces.md#witness).
+  [21's example](ParticularPlaces.md#witnesses).
