@@ -7,6 +7,7 @@ public import QS.Proofs.CoreExampleMeridian
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import QS.Proofs.CoreControlMeridian
+import QS.Proofs.CoreControlLeaf
 
 /-! Lane M214. Star-shaped meridian levels of the two S6 controls
 (`QS.CoreExample.Axi.IsStar`, `Axi.IsBoundary`):
@@ -299,16 +300,19 @@ theorem solid_vertical : IsOpenSolidTorus vertSolid := by
   obtain ⟨D, hD⟩ := meridian_vertical
   exact Axi.isOpenSolidTorus_starSolid hD
 
-/-- **Open.** On each leaf of the vertical solid, an equivariant chart
+/-- On each leaf of the vertical solid, an equivariant chart
 (`X (θ, φ + v) = rotatePoint 0 north v (X (θ, φ))`) with constant poloidal Boozer row
 (`Axi.IsRotChart`). The toroidal row and the strength phase are then automatic
 (`Axi.IsRotChart.rep`, `Axi.varying_star`). Writing `X (θ, φ) = rot (φ + ν θ) (R θ, 0, Z θ)`, the
 two Boozer rows fix the meridian part `λ (K × ∇Ψ) / √q` of `∂_θ X`, with
 `λ = (b_θ - c_θ) √q / (|∇Ψ|² + 1)`, and the drift `ν' = (b_θ - c_θ) / (|∇Ψ|² + 1) + c_θ`; the
-constants come from closing the meridian level curve after `2π` with zero net drift. The curve is the star-shaped meridian level of `vert_star`. -/
+constants come from closing the meridian level curve after `2π` with zero net drift. The curve is
+the star-shaped meridian level of `vert_star`, in polar form with a smooth radius (lane M228,
+`Axi.exists_rotChart`). -/
 theorem rotChart_vertical : ∀ t ∈ Set.Ioo (0 : ℝ) (1 / 1000000), ∃ X : ℝ × ℝ → E3,
     vertAxi.IsRotChart (leaf (vertSolid \ Γ) vertAxi.psi t) X :=
-  sorry
+  fun _ ht => Axi.exists_rotChart vertAxi_good (by simp [vertAxi]) (by norm_num) (by norm_num)
+    vert_star vert_boundary ht
 
 theorem chart_vertical : ∀ t ∈ Set.Ioo (0 : ℝ) (1 / 1000000), ∃ (X : ℝ × ℝ → E3) (c : ℝ → ℝ),
     IsPrimitiveRepresentation (leaf (vertSolid \ Γ) vertAxi.psi t) (rankOneField vertAxi.psi)
@@ -328,10 +332,11 @@ theorem solid_radial : IsOpenSolidTorus radSolid := by
   obtain ⟨D, hD⟩ := meridian_radial
   exact Axi.isOpenSolidTorus_starSolid hD
 
-/-- **Open.** As `rotChart_vertical`, for the radial control. -/
+/-- As `rotChart_vertical`, for the radial control. -/
 theorem rotChart_radial : ∀ t ∈ Set.Ioo (0 : ℝ) (1 / 20000), ∃ X : ℝ × ℝ → E3,
     radAxi.IsRotChart (leaf (radSolid \ Γ) radAxi.psi t) X :=
-  sorry
+  fun _ ht => Axi.exists_rotChart radAxi_good (by norm_num [radAxi]) (by norm_num) (by norm_num)
+    rad_star rad_boundary ht
 
 theorem chart_radial : ∀ t ∈ Set.Ioo (0 : ℝ) (1 / 20000), ∃ (X : ℝ × ℝ → E3) (c : ℝ → ℝ),
     IsPrimitiveRepresentation (leaf (radSolid \ Γ) radAxi.psi t) (rankOneField radAxi.psi)

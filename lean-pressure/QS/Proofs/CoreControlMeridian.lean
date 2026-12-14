@@ -204,7 +204,7 @@ theorem injOn_merF (hA : A.Good) (hr : r ^ 2 < 1) (hstar : A.IsStar r) :
     rw [e, e', hss]
 
 theorem surjOn_merF (hA : A.Good) (hc0 : A.c0 1 = 0) (hr0 : 0 < r) (hr : r ^ 2 < 1)
-    (hb : 0 < b) (hstar : A.IsStar r) (hbd : A.IsBoundary r b) {y : ℝ × ℝ} (hy : y ∈ unitDisk) :
+    (hb : 0 < b) (hbd : A.IsBoundary r b) {y : ℝ × ℝ} (hy : y ∈ unitDisk) :
     ∃ p ∈ A.meridianSection r b, A.merF b p = y := by
   have hy' : y.1 ^ 2 + y.2 ^ 2 < 1 := hy
   by_cases h0 : y.1 ^ 2 + y.2 ^ 2 = 0
@@ -255,13 +255,13 @@ theorem surjOn_merF (hA : A.Good) (hc0 : A.c0 1 = 0) (hr0 : 0 < r) (hr : r ^ 2 <
       rw [hw, Real.sqrt_sq hs.1.le, mul_div_cancel_left₀ _ hsne]
 
 theorem image_merF (hA : A.Good) (hc0 : A.c0 1 = 0) (hr0 : 0 < r) (hr : r ^ 2 < 1)
-    (hb : 0 < b) (hstar : A.IsStar r) (hbd : A.IsBoundary r b) :
+    (hb : 0 < b) (hbd : A.IsBoundary r b) :
     A.merF b '' A.meridianSection r b = unitDisk := by
   ext y
   constructor
   · rintro ⟨p, hp, rfl⟩; exact merF_mem hp
   · intro hy
-    obtain ⟨p, hp, hpy⟩ := surjOn_merF hA hc0 hr0 hr hb hstar hbd hy
+    obtain ⟨p, hp, hpy⟩ := surjOn_merF hA hc0 hr0 hr hb hbd hy
     exact ⟨p, hp, hpy⟩
 
 /-! ### The derivative -/
@@ -296,7 +296,7 @@ theorem fderiv_merF (hA : A.Good) {p : ℝ × ℝ} (hp : p ∈ A.meridianSection
     have := (((hX.pow 2).add (hY.pow 2)).add_const b).sub hG
     simp only [merW]
     refine this.congr_deriv ?_
-    norm_num <;> ring
+    norm_num
   have hp0 : ((p.1 + 0 * h.1, p.2 + 0 * h.2) : ℝ × ℝ) = p := by simp
   have hS := hW.sqrt (by rw [hp0]; exact hw.ne')
   have hsne : √(A.merW b (p.1 + 0 * h.1, p.2 + 0 * h.2)) ≠ 0 := by
@@ -375,7 +375,7 @@ theorem exists_meridianChart (hA : A.Good) (hc0 : A.c0 1 = 0) (hr0 : 0 < r) (hr 
     ∃ D : ℝ × ℝ → ℝ × ℝ, IsMeridianChart D (A.meridianSection r b) := by
   obtain ⟨G, hG, himg, hinj, hbij⟩ := CoreControl.exists_smooth_inverse
     (isOpen_meridianSection hA) (contDiffOn_merF hA) (injOn_merF hA hr hstar)
-    (image_merF hA hc0 hr0 hr hb hstar hbd) fun p hp => bijective_fderiv_merF hA hstar hp
+    (image_merF hA hc0 hr0 hr hb hbd) fun p hp => bijective_fderiv_merF hA hstar hp
   exact ⟨G, hG, himg, hinj, hbij⟩
 
 end Axi
