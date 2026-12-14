@@ -34,8 +34,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-M204 reserved for [periodic moment rigidity](../../swarm/M204/BRIEF.md), Opus xhigh.
-
 M205 reserved for [identifying the four input polynomials](../../swarm/M205/BRIEF.md), Opus xhigh after M201.
 
 M206 reserved for [the action, defect and strength witnesses](../../swarm/M206/BRIEF.md), Opus xhigh.
@@ -75,3 +73,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M201 | the algebraic model from smooth pressure profiles | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 05:15, 5 h | RUNNING. [Brief](../../swarm/M201/BRIEF.md). Link the rates and inverse relations of the optimized proofs to 19. |
 | X177 | the rank-one disk and its two kernel orientations | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 05:32, 5 h | RUNNING. [Brief](../../swarm/X177/BRIEF.md). Careful statements 12–16. Fable 5.2 xhigh blind review queued. |
 | M203 | strength and pairing near the axis | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 05:35, 5 h | RUNNING. [Brief](../../swarm/M203/BRIEF.md). Prove 04 from the given action and the physical filling. |
+| M204 | periodic moment rigidity | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 05:39, 5 h | RUNNING. [Brief](../../swarm/M204/BRIEF.md). Prove 10 and its witness for the entire family of forcing polynomials. |

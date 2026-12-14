@@ -106,6 +106,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M203 started 2026-12-14 05:35 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. strength and pairing near the axis. Prove 04 from the given action and the physical filling.
 
+- M204 started 2026-12-14 05:39 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. periodic moment rigidity. Prove 10 and its witness for the entire family of forcing polynomials.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
