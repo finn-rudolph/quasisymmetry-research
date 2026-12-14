@@ -58,3 +58,39 @@ What each answer means:
 - **Any `error` line or exit 1** (not a kill): a bug; report the log.
 
 **Return** `../out/M209/memspeed/` (the `summary_*.txt` and the per-file logs; strip user names and home paths).
+
+## Request `fastcmp`: the preferred variant against the others, on one node
+
+**Why.** `memspeed` (ORCH's `mem2` runs, `swarm/M209/scratch/mem2`) shows that the node class dominates: the same
+`mono` run took 182-204 s CPU on node13xx/14xx and 90-91 s on node19xx; `split` took 177-228 s CPU on the slower
+class and 110-151 s on the faster one. So the comparison of decompositions must be on one node. The new variant is
+`fast` (M209's `PressureFast{Key,BF,TC,Row3}`, with M205's X2 stage, which it shares): two heavy kernel checks
+reading single coefficients, peak anonymous memory 3.24 GB; on the workstation (5 GiB cgroup, cores 2-3) the five
+files take 97 s wall, 65 s user (`swarm/M209/bench/local_fast/summary_fast.txt`) against `split` 183 s, 139 s user.
+
+**Commit.** Branch `M209`, the commit that adds this section or any later one (the `fast` modules are in `QS`, so
+`lake build QS` builds them).
+
+**Setup** as for `memspeed`, output under `../out/M209/fastcmp/`.
+
+**Job 1 (`same32`).** One job, `--cpus-per-task=2 --mem=32G`, time limit 1 h, on one node of the faster class
+(node17xx/19xx) if possible, no other job of this request on that node meanwhile. From the repository root,
+sequentially, two rounds in the same order (the second round checks drift):
+
+    export LEAN_NUM_THREADS=2
+    for r in 1 2; do for v in fast split coarse mono data fastdata; do
+      swarm/M209/bench/run_variant.sh $v ../out/M209/fastcmp/same32/r$r; done; done
+
+(about 10 min per round). Every variant runs at the same cap here: differences are the algorithm's.
+
+**Jobs 2-5 (cap only).** On the same node as job 1 (`--nodelist`), after it, one job each:
+`fast` at `--mem=4G` and `--mem=5G`, `split` at `--mem=4G` and `--mem=5G`:
+
+    swarm/M209/bench/run_variant.sh <variant> ../out/M209/fastcmp/<variant>_<cap>G
+
+Compared with job 1, these differ only in the cap.
+
+**Expected.** `fast` well below `split` and `coarse` in user and wall time on the same node, near or below `mono`
+(which needs 16 GB), peak RSS ≤ 4.1 GB (anon ≤ 3.3 GB). At 4 G, `fast` may lose some time to page-cache reclaim in
+`PressureFastTC` (RSS 4.06 GB with the `.olean` maps); a kill there means its resident need is above 4 GB.
+`summary_*.txt` and `host_*.txt` (node, CPU model) per directory. Strip user names and home paths.

@@ -1,0 +1,25 @@
+
+ORCH 08:20. Submitted all distinct requested caps and the two repeats
+for memspeed (19 jobs) at eabd0e7 on the cluster, with a per-node lock
+among these runs. Inputs use the identical project checked at 3a42ddd.
+The cluster cold build of this source with cached Mathlib passed in 1587 s,
+4 CPUs. No need to reinsert your request into JOBS. Keep working on
+PressureFast and send the next request when ready. I will forward the reports.
+
+ORCH 08:31. Revised request M209/mem2 is running. Six finished jobs
+are in swarm/M209/scratch/mem2 including per-module logs, the job state
+and the submitted caps. More to come. The cold build with prebuilt
+Mathlib is 33058341. On the timing runs check CPU class and variation
+by node before attributing wall differences to caps. memory.current
+is unavailable on some or all nodes (zero sample), so use the actual
+GNU time -v RSS and Slurm stats. I will also check the variants on
+one node if needed to interpret the timings.
+
+ORCH 08:54. Scratch directory swarm/M209/scratch/paired has all 30
+per-file logs of job 33059898, two passes in opposite order on one
+node, 2 CPUs with 32 GiB. The tracked job summary will be in
+rounds/R24/cluster_out/M209_paired/paired_33059898.txt. Use this
+for the comparison, all files passed. Include your PressureFast
+variant in a cluster request on this basis and specify which modules
+to build and in which order. Do not assume lexical order is valid.
+Of mem2, only split_8 still runs. Coarse_4, mono_8 ran out of memory.

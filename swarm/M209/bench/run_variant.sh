@@ -4,7 +4,8 @@
 #   variant: split  (M205's nine stage modules and its final module, as built by `lake build`)
 #            coarse (swarm/M209/bench/lean/Coarse{A,B,C,Final}.lean: three heavy checks, M205's literals)
 #            mono   (swarm/M209/bench/lean/Mono.lean: the unsplit check, no literals)
-#            fast   (M209's PressureFast* modules, if present)
+#            fast   (M205's X2 stage, which the fast route shares, then M209's PressureFast{Key,BF,TC,Row3})
+#            fastdata (M209's literal data module alone)
 #            data   (M205's literal data modules alone: the export cost)
 # Prerequisite: `cd lean-pressure && lake build QS` (every import built). On the workstation set
 # LEANCMD="../swarm/sw lean-pressure <ID> lake env lean" (default: `lake env lean`). Every file is elaborated with
@@ -15,12 +16,14 @@ set -u
 variant=$1; out=$2; shift 2
 wrap=("$@")
 mkdir -p "$out"
+{ date -u; uname -n; grep -m1 "model name" /proc/cpuinfo; nproc; } > "$out/host_$variant.txt" 2>&1
 root=$(pwd)
 case $variant in
   split) files="QS/Lib/PressureInputRow3X2.lean QS/Lib/PressureInputRow3EU.lean QS/Lib/PressureInputRow3LO.lean QS/Lib/PressureInputRow3BF.lean QS/Lib/PressureInputRow3PU.lean QS/Lib/PressureInputRow3X3.lean QS/Lib/PressureInputRow3PUX.lean QS/Lib/PressureInputRow3T.lean QS/Lib/PressureInputRow3TV.lean QS/Lib/PressureInputRow3.lean" ;;
   coarse) files="../swarm/M209/bench/lean/CoarseA.lean ../swarm/M209/bench/lean/CoarseB.lean ../swarm/M209/bench/lean/CoarseC.lean ../swarm/M209/bench/lean/CoarseFinal.lean" ;;
   mono) files="../swarm/M209/bench/lean/Mono.lean" ;;
-  fast) files=$(cd lean-pressure && ls QS/Lib/PressureFast*.lean 2>/dev/null | sort) ;;
+  fast) files="QS/Lib/PressureInputRow3X2.lean QS/Lib/PressureFastKey.lean QS/Lib/PressureFastBF.lean QS/Lib/PressureFastTC.lean QS/Lib/PressureFastRow3.lean" ;;
+  fastdata) files="QS/Data/PressureFastRow3Data.lean" ;;
   data) files="QS/Data/PressureInputRow3Data.lean QS/Data/PressureInputRow3DataW.lean QS/Data/PressureInputRow3DataX.lean" ;;
   *) echo "unknown variant $variant"; exit 2 ;;
 esac
