@@ -29,9 +29,10 @@ degree `m = a + b` is the diagonal `8 (ab + m - 1) w a b` (X154's `L_ab = 4(ab +
 (`resid_coef`). It is symmetric (`coef_symm`), hence real: `Σ coef a b ζ^a ζ̄^b` is real for
 real `x, y`.
 
-Only finite sums occur here; convergence and evaluation are in `MeridianLabelExists`. -/
+Only finite sums occur here; convergence is in `MeridianLabelBound`, evaluation in
+`MeridianLabelExists`. -/
 
-public section
+@[expose] public section
 
 namespace QS.MeridianLabel
 

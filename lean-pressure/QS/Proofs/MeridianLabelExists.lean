@@ -2,6 +2,7 @@ module
 
 public import QS.Proofs.MeridianLabelPlanar
 public import QS.Proofs.MeridianLabelSeries
+public import QS.Proofs.MeridianLabelBound
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Topology.Algebra.InfiniteSum.Basic
 
@@ -37,12 +38,9 @@ noncomputable def evalSeries (c : ℕ → ℕ → ℝ) (p : ℝ × ℝ) : ℝ :=
 /-- The radius of the ball on which the series is evaluated. -/
 noncomputable def evalRadius (M : ℝ) : ℝ := min (1 / (4 * M)) (1 / 2)
 
-/-- **Open: convergence of the formal label** (X154 (89), majorant). In degree `m = a + b ≥ 3`,
-`8 (ab + m - 1) w a b` equals minus the lower-degree part of the residual (`resid_split`); the
-diagonal bounds the derivative costs `(2a-1)(b+1)`, `(a+1)(b+1)` of the residual up to a constant,
-and the per-degree `ℓ¹` sums of `|w|` then satisfy a scalar quadratic majorant inequality with no
-linear term at the origin, whose solution is geometric. -/
-theorem coef_bound : ∃ K M : ℝ, 0 < M ∧ ∀ a b : ℕ, |coef a b| ≤ K * M ^ (a + b) := sorry
+/-- **Convergence of the formal label** (X154 (89), majorant; `MeridianLabelBound`). -/
+theorem coef_bound : ∃ K M : ℝ, 0 < M ∧ ∀ a b : ℕ, |coef a b| ≤ K * M ^ (a + b) :=
+  ⟨1 + bA, 4 * bB, by have := bB_pos; positivity, coef_bound'⟩
 
 /-- **Open: evaluation of a convergent formal label.** A symmetric real array `c` with
 `|c a b| ≤ K M^(a+b)` solving X154 (88), `k = 2`, coefficientwise, with `c = ζ ζ̄ + O₃`, gives the
