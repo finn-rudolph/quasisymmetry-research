@@ -117,25 +117,18 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   [8f47a28f] and [d4dd018b]. Angular QS allows resonance even where a finite
   two-term coefficient fails. Exact QH at nonzero shear [6b43c62c] remains open.
 
-## The comparator on QS.N (running at R24 opening)
+## The comparator on QS.N
 
-- Read [the interim diagnosis](../../rounds/R24/N_comparator.md) by the Opus xhigh assistant and ORCH. No change to the (N) project. The comparator passed the frozen statement and axiom check. Lean4lean timed out at packed_supp.
-- Dec 13 23:20, comparator.txt shows rejection by the first five kernels.
-  Con-leche and con-ron explicitly exhausted WHNF fuel at mixed_raw_mem.
-  Lean default still running, Slurm batch MaxRSS 314572072 KiB. User notified.
-  Preserve (N) unchanged. Check the default kernel and final verdict at job end.
-- The user (12 Dec): one `lake comparator --paranoid` job on the cluster: **32790516**, `mit_preemptable`, 48 h, 8
-  cores, 300G, fast nodes only. Started 12 Dec 10:58 on node3612; preempted about 12:29 and requeued by Slurm
-  (Restarts=1); restarted at 12:35 on node2437 (default Lean kernel running from around 09:59 Dec 13). A preemption restarts
-  all six kernels and the 48 h. If it keeps being preempted, ask the user (another partition, or parallel jobs, one
-  kernel each, below). Exit 0 = all six kernels (Lean paranoid, lean4lean,
-  nanoda, con-leche, con-ron, Lean default, one after another) accept `QS.N.proof` against the frozen statement with
-  only propext, Quot.sound, Classical.choice. Result: `~/orcd/scratch/orch/out/ORCH/final/slurm-32790516-paranoid.out`
-  (summary) and `~/lean/final_dc8f180/comparator.txt` (full log). See `rounds/R24/JOBS.md` and LANES.
-- On acceptance tell the user and record the outcome in the active round's LANES and JOBS, its record
-  and QS.N's note on [a221f893] at the next close. Keep frozen rounds unchanged. Lean proofs need not be graded evidence (the user, 12 Dec).
-  On a 48 h timeout, split the kernels into parallel jobs (one extra kernel
-  per job via `external_kernels` with absolute toolchain paths; `swarm/ORCH/final/run.sh` at a2c85b2 had that mode).
+- Job 32790516 ended 14 Dec 00:25 EST after 35 h 50 min. Slurm OUT_OF_MEMORY,
+  peak 300 GiB and three kills. No successful independent replay. Frozen
+  statement match and axiom whitelist passed. No mathematical error identified.
+  User notified. [Final diagnosis](../../rounds/R24/N_comparator.md) and
+  [log](../../rounds/R24/cluster_out/ORCH_comparator/final_32790516.txt).
+  Keep (N) unchanged. The original request was for one comparator job.
+- Retained identical exports from first attempt by hard link in scratch
+  out/ORCH/final/export-32790516/ with SHA256SUMS. For future investigations,
+  test reduced declarations and measure kernels separately without silent mode.
+  See the full log at `~/lean/final_dc8f180/comparator.txt`.
 - Setup (all in the repository): `swarm/ORCH/final_tree.sh <commit> <dir>` makes the tree (lean/ without the three
   sorry lemmas, which nothing imports; `comparator.json`; the challenge `swarm/ORCH/final/Challenge.lean` as
   `QS/Challenge.lean`, the standard layout with its placeholder sorry; the user dropped the no-sorry rule since the
@@ -161,7 +154,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 ## Cluster
 
-- Job 32790516 confirmed running at 20:30 on 13 Dec. On scratch (`~/orcd/scratch/orch/`): `lean_X134f` (the base Lean build cache), `mhd` (the
+- No active cluster jobs as of 14 Dec 00:30. On scratch (`~/orcd/scratch/orch/`): `lean_X134f` (the base Lean build cache), `mhd` (the
   checkout), `mhd_m85a`, `mhd_m85c`, `final_tmp`, `out`, `gpool`, `in`. In home: `~/lean/final_dc8f180/`,
   `~/lean/mathlib_base` (home quota 195 GB, 1M files; about 65 GB, 407k used).
 - Scratch's quota is a file count (about 1M). A lane's Lean cluster worktree: lean-only, its build hard-linked from

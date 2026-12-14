@@ -1,0 +1,83 @@
+cluster_out.py copy of job 32790516 (request ORCH/comparator), 12-14 00:30 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32790516|ORCH-comparator|mit_preemptable|OUT_OF_MEMORY|0:125|1-11:50:19|2-00:00:00|2026-12-12T12:34:58|2026-12-14T00:25:17|1|node2437|8|300G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/ORCH/final/slurm-%j-paranoid.out
+32790516.batch|batch||OUT_OF_MEMORY|0:125|1-11:50:19||2026-12-12T12:34:58|2026-12-14T00:25:17||node2437|8||314573388K||
+32790516.extern|extern||COMPLETED|0:0|1-11:50:19||2026-12-12T12:34:58|2026-12-14T00:25:17||node2437|8||||
+
+== Slurm log slurm-32790516-paranoid.out (6754 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/ORCH/final/slurm-32790516-paranoid.out
+host node2437 job 32790516 restart 1 start 2026-12-12T12:35:01-05:00 checkout a2504f75c: export COMPARATOR_BWRAP=$HOME/lean/final_dc8f180/bwrap_noclearenv.sh; export TMPDIR=$(readlink -f $HOME/orcd/scratch/orch)/final_tmp/paranoid; mkdir -p $TMPDIR; F=$(readlink -f $HOME/lean/final_dc8f180); $F/run.sh $F
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node2437: 8 CPUs are second threads of a core already in the allocation: workers beyond 8 share cores (sbatch --hint=nomultithread asks for whole cores)
+== lake comparator --paranoid in /orcd~ (2026-12-12 12:35:01); TMPDIR=~/orcd/scratch/orch/final_tmp/paranoid; COMPARATOR_BWRAP=~
+{
+  "challenge_module": "QS.Challenge",
+  "solution_module": "QS.Proofs.N",
+  "theorem_names": ["QS.N.proof"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
+[anonymous]:thmDecl _private.QS.Proofs.M155Alt1R2FiniteSeriesR6H31Replay6.0.QS.Cert.Place.M155Alt1R2FiniteSeriesR6H31Replay6.s1568._proof_1: lean4lean took 4064
+[anonymous]:thmDecl _private.QS.Proofs.M155Alt1R2FiniteSeriesR6H31Replay6.0.QS.Cert.Place.M155Alt1R2FiniteSeriesR6H31Replay6.s1760._proof_1: lean4lean took 4238
+[anonymous]:thmDecl _private.QS.Proofs.M155Alt1R2FiniteSeriesR6H31Replay6.0.QS.Cert.Place.M155Alt1R2FiniteSeriesR6H31Replay6.s1632._proof_1: lean4lean took 4303
+[anonymous]:thmDecl _private.QS.Proofs.M155Alt1R2FiniteSeriesR6H31Replay6.0.QS.Cert.Place.M155Alt1R2FiniteSeriesR6H31Replay6.s1664._proof_1: lean4lean took 5963
+[anonymous]:thmDecl _private.QS.Proofs.M155Alt1R2FiniteSeriesR6H31Replay6.0.QS.Cert.Place.M155Alt1R2FiniteSeriesR6H31Replay6.s1728._proof_1: lean4lean took 4250
+[anonymous]:thmDecl _private.QS.Proofs.M155Alt1R2FiniteSeriesR6H31Replay6.0.QS.Cert.Place.M155Alt1R2FiniteSeriesR6H31Replay6.s1536._proof_1: lean4lean took 4777
+[anonymous]:thmDecl _private.QS.Proofs.M155Alt1R2FiniteSeriesR6H31Replay6.0.QS.Cert.Place.M155Alt1R2FiniteSeriesR6H31Replay6.s1696._proof_1: lean4lean took 6217
+[anonymous]:thmDecl _private.QS.Proofs.M155Alt1R2SqrtFiniteW0p1SeriesR4H13Replay0.0.QS.Cert.Place.M155Alt1R2SqrtFiniteW0p1SeriesR4H13Replay0.s30._proof_1: lean4lean took 1166
+[anonymous]:thmDecl _private.QS.Proofs.CurveNoPoleIIReplayCheck21.0.QS.CurveNoPoleIIProof.Replay.relation385._proof_1_1: lean4lean took 1126
+[anonymous]:thmDecl _private.QS.Proofs.M155Alt1R2SqrtFiniteW0p1SeriesR3H04Replay9.0.QS.Cert.Place.M155Alt1R2SqrtFiniteW0p1SeriesR3H04Replay9.s790._proof_1: lean4lean took 3771
+[anonymous]:thmDecl _private.QS.Proofs.M155Alt1R2SqrtFiniteW0p1SeriesR3H04Replay9.0.QS.Cert.Place.M155Alt1R2SqrtFiniteW0p1SeriesR3H04Replay9.s760._proof_1: lean4lean took 4248
+[anonymous]:thmDecl _private.QS.Proofs.M155Alt1R2SqrtFiniteW0p1SeriesR3H04Replay9.0.QS.Cert.Place.M155Alt1R2SqrtFiniteW0p1SeriesR3H04Replay9.s740._proof_1: lean4lean took 3816
+[anonymous]:thmDecl _private.QS.Proofs.M155Alt1R2SqrtFiniteW0p1SeriesR3H04Replay9.0.QS.Cert.Place.M155Alt1R2SqrtFiniteW0p1SeriesR3H04Replay9.s730._proof_1: lean4lean took 3564
+[anonymous]:thmDecl _private.QS.Proofs.M155Alt1R2SqrtFiniteW0p1SeriesR3H04Replay9.0.QS.Cert.Place.M155Alt1R2SqrtFiniteW0p1SeriesR3H04Replay9.s720._proof_1: lean4lean took 4041
+[anonymous]:thmDecl _private.QS.Proofs.M155Alt1R2SqrtFiniteW0p1SeriesR3H04Replay9.0.QS.Cert.Place.M155Alt1R2SqrtFiniteW0p1SeriesR3H04Replay9.s780._proof_1: lean4lean took 4294
+[anonymous]:thmDecl _private.QS.Proofs.M155Alt1R2SqrtFiniteW0p1SeriesR3H04Replay9.0.QS.Cert.Place.M155Alt1R2SqrtFiniteW0p1SeriesR3H04Replay9.s770._proof_1: lean4lean took 4532
+[anonymous]:thmDecl _private.QS.Proofs.M155Alt1R2SqrtFiniteW0p1SeriesR3H04Replay9.0.QS.Cert.Place.M155Alt1R2SqrtFiniteW0p1SeriesR3H04Replay9.s750._proof_1: lean4lean took 4350
+[anonymous]:thmDecl _private.QS.Proofs.M155Alt1R2FiniteSeriesR4H13Replay8.0.QS.Cert.Place.M155Alt1R2FiniteSeriesR4H13Replay8.s2080._proof_1: lean4lean took 5232
+[anonymous]:thmDecl _private.QS.Proofs.M155Alt1R2SqrtFiniteW0p1SeriesR4H13Replay13.0.QS.Cert.Place.M155Alt1R2SqrtFiniteW0p1SeriesR4H13Replay13.s1050._proof_1: lean4lean took 10913
+[anonymous]:thmDecl _private.QS.Proofs.M155Alt3FiniteSeriesR6H31Replay11.0.QS.Cert.Place.M155Alt3FiniteSeriesR6H31Replay11.s1880._proof_1: lean4lean took 86667
+[anonymous]:thmDecl _private.QS.Proofs.M155Alt1R43SqrtFiniteSeriesR4H13Replay3.0.QS.Cert.Place.M155Alt1R43SqrtFiniteSeriesR4H13Replay3.s620._proof_1: lean4lean took 11422
+uncaught exception: at _private.QS.Proofs.NineRowsGenericFibrePacked.0.QS.NineRowsGenericFibreProof.packed_supp._proof_1_9: (kernel) deterministic timeout
+lean4lean kernel rejected the solution
+Running nanoda kernel on solution
+nanoda kernel rejected the solution
+Running con-leche kernel on solution
+con-leche: 2 inductive blocks modelled in-process: Lean.Syntax, QS.Cert.Branch.Tree (55 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: internal error: fuel exhausted: whnf loop [at theorem QS.TStar.FixedCurvature.mixed_raw_mem, fold position 68080] (--verified) t=1605.8s
+con-leche kernel rejected the solution
+Running con-ron kernel on solution
+con-ron: 2 inductive blocks modelled in-process: Lean.Syntax, QS.Cert.Branch.Tree (55 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: error: fuel exhausted: whnf loop [at thm QS.TStar.FixedCurvature.mixed_raw_mem, fold position 68080] (--verified) t=206.730s
+con-ron kernel rejected the solution
+Running Lean default kernel on solution
+error: Lean paranoid exited with 137
+Lean default kernel rejected the solution
+Command exited with non-zero status 1
+	Command being timed: "lake comparator --paranoid"
+	User time (seconds): 226.41
+	System time (seconds): 6.78
+	Percent of CPU this job got: 0%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 35:50:14
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2882332
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1528
+	Minor (reclaiming a frame) page faults: 249347
+	Voluntary context switches: 529329
+	Involuntary context switches: 320
+	Swaps: 0
+	File system inputs: 456928
+	File system outputs: 4206992
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+== comparator: exit 1 (0 accepted, 1 rejected, 2 could not start) (2026-12-14 00:25:15)
+rc=1 end 2026-12-14T00:25:15-05:00
+[2026-12-14T00:25:15.572] error: Detected 3 oom_kill events in StepId=32790516.batch. Some of the step tasks have been OOM Killed.

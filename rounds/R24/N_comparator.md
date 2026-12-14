@@ -1,26 +1,23 @@
 # Independent replay of (N) in job 32790516
 
-Opus xhigh investigated the job on 13 Dec 2026. ORCH checked the log again at 23:36 EST.
-**The default Lean replay was still running.** Evidence comes from Slurm (`squeue`, `sstat`, `sacct`, `scontrol`), the full log
-`~/lean/final_dc8f180/comparator.txt`, the job summary, the export temp directory, and the comparator source and
-binaries of the v4.36.0 toolchain (`src/lean/lake/Lake/CLI/Check.lean`, `src/lean/LeanChecker.lean`,
-`src/lean/Lean/Replay.lean`, strings of the kernel binaries). Investigation was read-only. Host-key verification prevented a direct connection to the compute
-node, so the memory measurements cover the whole batch step.
+Opus xhigh investigated the running job on 13 December 2026. ORCH verified
+the [final Slurm log](cluster_out/ORCH_comparator/final_32790516.txt) at
+00:30 EST on 14 December. The investigation used the comparator log, Slurm
+accounting and Lean v4.36.0's `Lake/CLI/Check.lean`, `LeanChecker.lean`
+and `Lean/Replay.lean`. No proof or statement in (N) was changed.
 
 ## Verdict
 
-**No mathematical error has been identified.** Three of the first five replays reported explicit resource limits.
+**The batch job ran out of memory. None of the six kernels accepted the
+export in this run. No mathematical error has been identified.** The
+frozen-statement match, whitelist of axioms, earlier ordinary Lean build
+and axiom audit all passed. Independent replay remains open.
 
-- lean4lean hit a deterministic timeout.
-- con-leche and con-ron ran out of whnf fuel.
-
-Two (Lean paranoid and nanoda) are silent. The comparator hides Lean paranoid's reason, and nanoda printed nothing.
-Memory use approached the 300 GiB allocation. A memory kill is plausible for either silent exit. The batch peak alone cannot identify which process reached it.
-
-The frozen-statement match and the axiom whitelist check **passed** in this run. No kernel has accepted yet. The
-default kernel started around 09:59 on Dec 13. See the memory samples below.
-
-The earlier Lean build and axiom audit stand. Full independent replay remains outstanding.
+Slurm recorded three memory kills in the batch step. Lean paranoid exited
+with 137, consistent with SIGKILL. The comparator records only its first
+failure code. It gives no separate cause for nanoda or Lean default. The
+other three kernels gave explicit timeout or reduction-budget diagnostics.
+The aggregate count does not establish which processes were killed.
 
 ## Stages
 
@@ -29,28 +26,31 @@ The earlier Lean build and axiom audit stand. Full independent replay remains ou
 | Sandboxed build of challenge and solution | passed: "Build completed successfully" for both. Lake replayed cached outputs, with linter warnings only | log, lines 1–5 and the line before the solution export |
 | Export | challenge 91.7 MB (12:37), solution 2.06 GB (12:46, Dec 12) | temp files on scratch |
 | Statement match (`compareAt`) and axiom whitelist (`checkAxioms`, only propext, Quot.sound, Classical.choice) | **passed** | `verifyMatch` runs `verifyCompare` before `runKernels` and throws on failure. The kernels ran, so it passed |
-| 1. Lean paranoid (`leanchecker-paranoid --silent --from-export`) | rejected, **no reason printed** | log |
+| 1. Lean paranoid (`leanchecker-paranoid --silent --from-export`) | exited 137, no kernel diagnostic | first error reported by the comparator |
 | 2. lean4lean | rejected: uncaught `(kernel) deterministic timeout` at `QS.NineRowsGenericFibreProof.packed_supp._proof_1_9` (private) | log |
 | 3. nanoda | rejected, **nothing printed** | log |
 | 4. con-leche (`--verified`) | rejected: "internal error: fuel exhausted: whnf loop" at `QS.TStar.FixedCurvature.mixed_raw_mem`, fold position 68080, after 1606 s | log |
 | 5. con-ron (`--verified`) | rejected: the same fuel exhaustion at the same declaration and position, after 207 s | log |
-| 6. Lean default (`leanchecker --silent --from-export`) | **PENDING**, running since 09:59:16 on Dec 13 (the log's mtime) | log, Slurm |
-| Exit status | The five failures preclude a successful overall result. Expect exit 1 if the comparator returns normally | `runKernels` |
+| 6. Lean default (`leanchecker --silent --from-export`) | failed without a separate diagnostic | log |
+| Exit status | comparator 1, Slurm `OUT_OF_MEMORY`, batch exit `0:125` | [summary](cluster_out/ORCH_comparator/final_32790516.txt) |
 
 ### Timeline
 
-- Restart after the preemption: 12:35 on Dec 12, on node2437. The time limit runs to about 12:35 on Dec 14.
+- After one preemption, the job restarted on node2437 at 12:34:58 on 12 December.
 - The paranoid kernel started at about 12:56. In the first, preempted run, compare and axiom took about 9 minutes.
 - The paranoid kernel was still running at 20:25 (R21 record).
 - By 09:10 on Dec 13 the log showed lean4lean (R22 record). So paranoid took between 7.5 and about 20 hours.
 - nanoda ended at about 09:28: con-leche and con-ron used about 30 minutes before the default kernel started at 09:59.
 - Correction to the earlier records: "lean4lean seen 10:06, still running at 13:34" was in fact the Lean default kernel.
   The earlier readers saw lean4lean lines in the tail of the log.
+- The last replay ended at about 00:25 on 14 December, after approximately 14 h 26 min. The batch step ended at 00:25:17, after 35 h 50 min 19 s.
 
 lean4lean logged 1,115 slow declarations ("took N", presumably ms). They total about 4.8 M (about 80 min if ms).
 The maximum was about 87 s, in M155 replay certificates.
 
-## Resources (Slurm, batch step; 8 CPUs, 300G requested)
+## Resources for the batch step
+
+Slurm provided 8 CPUs and 300 GiB. These samples are from 13 December.
 
 | Time | Summed RSS of the step | CPU time |
 |---|---|---|
@@ -60,13 +60,12 @@ The maximum was about 87 s, in M155 replay certificates.
 | 23:34:44 | 294.3 GB | 1-13:29:26 |
 | 23:35:39 | 295.2 GB | 1-13:30:11 |
 
-- **MaxRSS is 314,572,072 KiB**, 728 KiB below exactly 300 GiB: the allocation's ceiling. MaxVMSize is 299.4 GiB.
-  That peak was reached before the current kernel, which has not reached it yet.
-- 5.03 M major page faults, a count that did not change while I sampled. This is consistent with reclaim pressure
-  near the cap during an earlier kernel.
-- During the samples, the default kernel was still computing. CPU time advances 30 s per 30 s on one core, and RSS grows about
-  17–21 MB/s. At 23:35:39 about 19.8 GB of headroom was left, so it reaches the cap around 23:50–23:55 if the rate
-  holds. Check again at about 00:00 with test 1 below.
+- Final Slurm batch MaxRSS was 314,573,388 KiB, approximately 300 GiB.
+  The top-level `/usr/bin/time` value of 2,882,332 KiB misses the peaks
+  of the sandboxed checks. Use Slurm for this batch.
+- The samples showed increasing CPU time and memory during the final
+  replay. Neither those samples nor the final step peak supplies per-kernel
+  peak memory.
 - For scale: one kernel check in X138's cluster build of these modules (`NineRowsGenericFibreDividedG123`) took
   46 GB and 1.75 to more than 3 hours on its own (R20 JOBS, 32663958).
 
@@ -75,8 +74,9 @@ The maximum was about 87 s, in M155 replay certificates.
 1. **`--silent` hides the Lean kernels' reasons.** In `LeanChecker.checkExport`, `--silent` suppresses the line that
    states the reason ("rejects the solution: {e}"). Both Lean kernels are called with `--silent`, so any kernel
    exception gives exit 1 with no text.
-2. **Only the first error survives.** `runKernels` keeps the first failure (`result <|> …`). The final
-   "error: Lean paranoid exited with N" will report only Lean paranoid's exit code. nanoda's code is discarded.
+2. **Only the first error survives.** `runKernels` keeps the first failure
+   (`result <|> …`). The message naming Lean paranoid appears beside the
+   final replay. Its 137 belongs to Lean paranoid.
 3. **No heartbeat limit in Lean replay.** `Lean.Replay` calls `addDeclCore 0 0`, and 0 heartbeats means no limit.
    So the Lean kernels cannot time out deterministically. They can only finish, raise a kernel exception or be
    killed.
@@ -91,7 +91,7 @@ The maximum was about 87 s, in M155 replay certificates.
    to tell the possibilities apart.
 7. **The export is reusable.** The solution and challenge exports of the preempted first run are still on scratch
    (orphaned temp files) and are **byte-identical** to this run's (`cmp`). For this job, a second copy
-   survives when the comparator deletes its own temp files at exit. The comparator accepts
+   survived when the comparator deleted its own temp files at exit. The comparator accepts
    `--challenge-from-export` / `--solution-from-export`, so reruns need no build.
 
 ## Where to investigate the cost
@@ -105,38 +105,39 @@ The maximum was about 87 s, in M155 replay certificates.
   Their messages do not isolate the failing subterm.
 
 A smaller export for each declaration would distinguish excessive reduction from other checker limitations.
-The two silent failures require their own diagnostics. Estimates of memory cost from a whole batch step cannot
+The silent failures require their own diagnostics. Estimates of memory cost from a whole batch step cannot
 establish the cause for one checker.
 
-## Smallest discriminating next tests
+## Preserved exports
 
-1. **Check the job summary.**
-   - the final line "error: Lean paranoid exited with N". An exit code of 137 suggests SIGKILL. Code 1 can represent a silenced exception.
-   - the line "Detected K oom_kill events" in the summary file. An event count alone cannot attribute kills to specific kernels.
-   - `sacct -j 32790516 --format=State,ExitCode,MaxRSS`. OUT_OF_MEMORY means at least one kill.
-   - the "Maximum resident set size" that `/usr/bin/time -v` reports at the end of `comparator.txt`.
-2. **Keep the export.** Hard-link or rename one orphaned copy of each export, on scratch outside the temp directory,
-   and record its sha256 and size. Avoid `cluster_rm` on that directory.
-3. **One job per kernel on the kept export, outside the comparator, under `/usr/bin/time -v`.**
+At 00:30 on 14 December ORCH retained the two identical first-run exports
+by hard link in `~/orcd/scratch/orch/out/ORCH/final/export-32790516/`.
+The directory contains both files and `SHA256SUMS`.
+
+| Export | Bytes | SHA-256 |
+|---|---:|---|
+| challenge.export | 91,699,346 | `b4d1f564a406c0e9252c749b97a7aabe28e5051116a3f893be9bf6ed81c96c62` |
+| solution.export | 2,062,209,058 | `766a9b2fd719ff859ccfad779b7962d4e5da225b9066bc068519bc3a2acaa646` |
+
+## Suggested tests
+
+1. **One job per kernel on the saved export**, outside the comparator, under `/usr/bin/time -v`.
    - Lean default, and `leanchecker-paranoid --from-export` **without `--silent`**: each on a node with at least 1 TB
      (mit_preemptable), for 48 h. Collect a diagnostic and a measured peak for each process.
    - nanoda: on its own with the same configuration (from the temp config shown above), to get its exit code and
      message.
-4. **lean4lean and con-\* on a small export.** Export only the closure of `QS.TStar.FixedCurvature.mixed_raw_mem`
+2. **lean4lean and con-\* on a small export.** Export only the closure of `QS.TStar.FixedCurvature.mixed_raw_mem`
    and `QS.NineRowsGenericFibreProof.packed_supp`, and run lean4lean and con-* on it. Before that, check
    `lean4lean --help` for a fuel or heartbeat flag and rerun with a raised budget. The test answers "budget or
    rejection" in minutes rather than a day.
-5. **The canonical verdict.** Afterwards, if wanted, run `lake comparator --challenge-from-export …
+3. **A separate default-kernel verdict.** Afterwards, if wanted, run `lake comparator --challenge-from-export …
    --solution-from-export …` without `--paranoid`: statement match, axiom check and Lean default only, on a large
    node.
 
 ## Recommended fixes (the (N) proof stays as it is)
 
-- Do not report the current result as a kernel rejection of (N). Record it as "statement and axioms passed, no
-  independent replay achieved (resource limits), Lean default pending". When the job ends, update the R24 JOBS and
-  LANES wording to match.
-- Replace the single sequential `--paranoid` job with per-kernel jobs on the kept export (the a2c85b2 mode, but with
-  no rebuild and no `--silent`), with memory sized from tests 1 and 3.
+- Measure individual kernels separately with diagnostics enabled. A default-kernel
+  success would give a narrower result than the original six-kernel target.
 - If con-* cannot be given more fuel, accepting (N) independently needs an upstream fix or a different term shape.
   Report upstream only if the user wants to (it involves contacting people). The proof itself stays unchanged.
   Re-proving `mixed_raw_mem` or `packed_supp` in a new form would be a separate, user-approved change outside the

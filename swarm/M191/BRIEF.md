@@ -46,3 +46,8 @@ See [M173's controlled comparison](../M173/REVIEW.md) and item 7 of the
 plan's certificate policy. If there are many collisions, compare one
 equivalent encoding with the same mathematical target. Record both peak
 memory and elapsed time. Skip this test if the representation is unrelated.
+
+The [(N) comparator](../../rounds/R24/N_comparator.md) ended with three
+memory kills. Name the exact declarations, imports and suggested budgets
+for an isolated replay of the real pilot. Preserve both export inputs
+and the procedure for regenerating them.

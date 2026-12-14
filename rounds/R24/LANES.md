@@ -1,4 +1,4 @@
-Last updated 2026-12-14 00:22 by the orchestrator
+Last updated 2026-12-14 00:31 by the orchestrator
 
 # Round 24: lanes
 
@@ -8,7 +8,7 @@ Status: opened 13 Dec 20:30 after round 23's close. The [aim](aim.md) is to dete
 
 ## Open items carried over
 
-- The separate [QS.N Lean comparator](JOBS.md) job 32790516 is still running. Five replay kernels have reported rejection at 23:20. The previous Lean build and axiom audit stand.
+- The [QS.N comparator](N_comparator.md) job 32790516 ended out of memory on 14 Dec. Statement match and axiom whitelist passed. No independent replay succeeded. [Logs and preserved exports](JOBS.md).
 
 ## Next lanes
 
