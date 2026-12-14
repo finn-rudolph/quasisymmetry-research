@@ -186,7 +186,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   triviality on algebraic elements and coordinate helpers available to M219,
   M221 and M222. Combined check on 5f7602b passed in job 33069798.
 
-- M214 proof review of 10e5b29 since 12:04. 05 witness complete. Four open geometry lemmas for witnesses 06 and 07. Opus 181 turns, 4,677,163 ms, $15.44 reported.
+- M214 witness 05 and reductions 06–07 accepted at 10e5b29. Integration pending. See review for four geometry lemmas.
 
 - M216 started 2026-12-14 10:58 EST. Opus xhigh, 2-3, 4 GB, 5 h, worktree. physical moments at rank zero. Prove 09 from the physical data and the rank and defect results.
 
