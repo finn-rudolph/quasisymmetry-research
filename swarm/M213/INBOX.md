@@ -32,3 +32,19 @@ your worktree. Keep the real proofs in the tree once verified.
 ORCH 09:41. Full project job 33064148 submitted at 3a5e111, 8 cores,
 128 GiB. Please pause if waiting. I will provide the project and
 axiom logs and arrange the four cached stage modules upon success.
+
+ORCH 09:51. Job 33064148 PASS at 3a5e111 + proofs.patch. Logs
+swarm/M213/scratch/full_check/run-33064148-0/M213_{full_check,axioms}.log
+in your worktree. 6082 declarations, c43_input and inputIdentification
+use only the three standard axioms. The cluster's four module builds
+are installed in your private .lake/build, including traces, with
+source hashes matched against the exact proof patch applied to 3a5e111.
+Please apply the same patch in your tree NOW, before any build, and
+commit the resulting proofs. Keep those four source files byte-identical
+to the tested versions. Check the project as usual using that cache.
+If Lake insists on rebuilding a heavy module and hits memory limits,
+preserve the sources and record it. I can handle the combined build
+on the cluster. Finish the report documenting both runs. Use paths in
+the repository, omit the cluster account, absolute user paths and logs
+from outside the stripped scratch dir. The ORCH log will be committed
+as rounds/R24/cluster_out/M213_full_check/full_check_33064148.txt.

@@ -1,4 +1,4 @@
-STATUS 09:50 | now: paused, waiting for ORCH's full project job 33064148 (3a5e111 + proofs.patch, 128 GiB) | since last: split by components (d115f5d): 10 of 14 kernel checks local, 4 stubs a4/b4/pvWN/pvWL; cluster: A, Pu, Pv pass, B passes with maxHeartbeats 4000000 (33062416); proofs.patch with scoped maxHeartbeats on B (3a5e111); check.sh PASS at 4bdde2c | next: on PASS put the real proofs in the tree (with ORCH's cached stage modules), check.sh, result.md
+STATUS 10:08 | now: done (result.md written) | since last: c43_input proved (cluster 33064148 PASS; proofs in the tree 7e428fb; check.sh PASS on the workstation with the cluster's build of the four heavy modules); physical_reduced_identified sorry-free | next: none (lane finished)
 
 ## Plan (for a fresh agent)
 - Target: QS.PressureInput.c43_input (lean-pressure/QS/Lib/PressureInputIdentification.lean), keep statement.
@@ -73,3 +73,18 @@ STATUS 09:50 | now: paused, waiting for ORCH's full project job 33064148 (3a5e11
   maxRecDepth 1000000, and for b4 only `set_option maxHeartbeats 4000000 in` with a comment citing job 33062416.
   pvWN/pvWL keep the default limit: each is part of the whole pv_check that passed at the default (16.6 GB).
   `git apply --check` passes. cert/M213/StageB.lean carries the same limit.
+
+## Log 10:00
+- ORCH 09:41/09:51: full project job 33064148 at 3a5e111 + proofs.patch (8 cores, 128 GiB): check.sh PASS, 6082
+  declarations, 43 using sorry (none of M213's; 47 with the four stubs), 7:31 wall, 611 s user, 27.5 GB max RSS;
+  Axioms.lean: c43_input, inputIdentification [propext, Classical.choice, Quot.sound]. Logs in
+  swarm/M213/scratch/full_check (not committed); ORCH commits its log as
+  rounds/R24/cluster_out/M213_full_check/full_check_33064148.txt.
+- 7e428fb: `git apply swarm/M213/cluster/proofs.patch` before any build, committed; the four sources are
+  byte-identical to the checked ones (sha256 A 2678155816d1..., B cf6d91d7bccc..., PvWN 8c3c7562feda..., PvWL
+  73ade96c2eca...). ORCH installed the cluster's build of the four modules (with traces) in this worktree's .lake:
+  `lake build --no-build` of the four modules exits 0; check.sh PASS (1:34 wall, 3.2 GB max RSS: only the light
+  downstream modules rebuilt); cert/M213/Axioms.lean locally gives the same axioms as on the cluster (10.6 s).
+- 3f7662e: docstrings of Checks, PressureInputIdentification, cert/M213 and the register rows A1/B1/B2 updated;
+  the four stage modules keep their old docstrings ("open ... named sorry"), as ORCH asked (byte-identical sources).
+  check.sh PASS after the edits (the stage modules stayed cached).

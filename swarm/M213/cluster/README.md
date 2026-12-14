@@ -56,6 +56,13 @@ disagrees with the Lean recomputation; the mirror (`gen/pressure_quartic_tables.
 
 ## full_check
 
+**Result (ORCH 09:51).** Job 33064148 at 3a5e111 + `proofs.patch`: `check.sh` PASS (6082 declarations, 7:31 wall,
+611 s user, 27.5 GB max RSS of the largest process, 8 cores, 128 GiB); `M213_axioms.log`: `c43_input`,
+`inputIdentification` depend on `[propext, Classical.choice, Quot.sound]` only. The proofs are in the tree since
+7e428fb (the four sources byte-identical to the patched ones); ORCH installed the cluster's build of the four
+modules in the lane's `.lake`, and the workstation `check.sh` passes on that build. ORCH's log:
+`rounds/R24/cluster_out/M213_full_check/full_check_33064148.txt`.
+
 **Update 09:45 (supersedes the version of a0c52ce).** Revision: branch `M213` at the commit named in the
 latest `full_check` ask (`swarm/sw jobs M213`) and in the `STATUS` line of `swarm/M213/NOTES.md`. Since d115f5d, `pu_check`
 and `pv_check` are proved in the tree from 10 local one-piece checks (`QS/Lib/PressureQuarticSplit.lean`); four
