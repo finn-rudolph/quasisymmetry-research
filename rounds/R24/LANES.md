@@ -33,8 +33,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-X183 reserved for [zero pairing and propagation 34–35](../../swarm/X183/BRIEF.md), Astra xhigh.
-
 X184 reserved for [formal rotation and the binormal tests 36–38](../../swarm/X184/BRIEF.md), Astra xhigh.
 
 X185 reserved for [rotation at zero Hessian and on a tube 39–40](../../swarm/X185/BRIEF.md), Astra xhigh.
@@ -105,3 +103,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M221 | the local power rule over a finite function field | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 11:37, 5 h | RUNNING. [Brief](../../swarm/M221/BRIEF.md). Prove the local power rule in 10 with the finite generation hypothesis. |
 | X186 | Angular rigidity with arbitrary isodynamic levels | repository, Astra xhigh, 0-1, 2 GB, cluster | 2026-12-14 12:00, 5 h | RUNNING. [Brief](../../swarm/X186/BRIEF.md). Smooth theorem, both common and changing helicities. Automatic Astra xhigh referee. |
 | M222 | the differential order at infinity in three parameters | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 12:03, 5 h | RUNNING. [Brief](../../swarm/M222/BRIEF.md). Prove the coordinate derivation estimates for 10 using the order extension library. |
+| X183 | zero pairing and propagation of one rotation | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 12:11, 5 h | RUNNING. [Brief](../../swarm/X183/BRIEF.md). Careful statements 34–35. Fable 5.2 xhigh blind review queued. |
