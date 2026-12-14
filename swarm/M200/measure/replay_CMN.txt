@@ -7,9 +7,9 @@ replay new_CMN.ndjson, 33146205 bytes, sha256 53949a993e7e36a6810535fdadfb99aee8
     [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsM.0.QS.RowLift.deriv_M_1._proof_1_1: lean4lean took 3841
     [anonymous]:thmDecl _private.QS.Lib.RowLiftRowN.0.QS.RowLift.sumL_N._proof_1_1: lean4lean took 18728
     [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsC.0.QS.RowLift.deriv_C_2._proof_1_1: lean4lean took 2270
-  nanoda                exit 0  wall  10.27 s  cpu  21.36 s  peak RSS 0.86 GB  peak VM 1.36 GB (sampled)  | 
-  leanchecker           exit 0  wall  27.68 s  cpu  27.54 s  peak RSS 1.28 GB  peak VM 3.72 GB (sampled)  | 
-  leanchecker-paranoid  exit 0  wall  37.53 s  cpu  37.28 s  peak RSS 1.46 GB  peak VM 3.82 GB (sampled)  | 
+  nanoda                exit 0  wall  10.27 s  cpu  21.36 s  peak RSS 0.86 GB  peak VM 1.36 GB (sampled)  |
+  leanchecker           exit 0  wall  27.68 s  cpu  27.54 s  peak RSS 1.28 GB  peak VM 3.72 GB (sampled)  |
+  leanchecker-paranoid  exit 0  wall  37.53 s  cpu  37.28 s  peak RSS 1.46 GB  peak VM 3.82 GB (sampled)  |
   con-leche             exit 0  wall  55.86 s  cpu  55.55 s  peak RSS 1.45 GB  peak VM 4.01 GB (sampled)  | con-leche: accepted 5978 declarations (--verified)
   con-ron               exit 0  wall  62.46 s  cpu  61.99 s  peak RSS 2.17 GB  peak VM 3.48 GB (sampled)  | con-ron: accepted 5978 declarations (--verified)
 new_CMN: all kernels accept
@@ -21,7 +21,7 @@ replay base_CMN.ndjson, 36588653 bytes, sha256 c77e5c4238b778280debb94402ba7022a
     [anonymous]:thmDecl _private.QS.Lib.RowLiftRowN.0.QS.RowLift.sum_N._proof_1_1: lean4lean took 22142
     [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsM.0.QS.RowLift.deriv_M_1._proof_1_1: lean4lean took 3185
     [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsC.0.QS.RowLift.deriv_C_2._proof_1_1: lean4lean took 2288
-  nanoda                exit 0  wall  15.53 s  cpu  27.92 s  peak RSS 1.29 GB  peak VM 1.94 GB (sampled)  | 
+  nanoda                exit 0  wall  15.53 s  cpu  27.92 s  peak RSS 1.29 GB  peak VM 1.94 GB (sampled)  |
   leanchecker           exit -6  wall  45.08 s  cpu  33.16 s  peak RSS 1.87 GB  peak VM 4.19 GB (sampled)  | libc++abi: terminating due to uncaught exception of type std::bad_alloc: std::bad_alloc
     | libc++abi: terminating due to uncaught exception of type std::bad_alloc: std::bad_alloc
   leanchecker-paranoid  exit -6  wall  48.22 s  cpu  37.70 s  peak RSS 1.95 GB  peak VM 4.18 GB (sampled)  | libc++abi: terminating due to uncaught exception of type std::bad_alloc: std::bad_alloc

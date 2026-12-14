@@ -12,11 +12,11 @@ replay new_C_wrong.ndjson, 28619785 bytes, sha256 d0bbc5ed9a06cd8aa6103441d7b0d2
     | thread 'thread_2' (29) panicked at src/tc.rs:955:71:
     | assertion failed: self.def_eq(u, v)
     | note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-    | 
+    |
     | thread 'main' (26) panicked at src/tc.rs:173:26:
     | A thread in `check_all_declars` panicked while being joined: Any { .. }
-  leanchecker           exit 1  wall   4.18 s  cpu   4.08 s  peak RSS 0.18 GB  peak VM 3.52 GB (sampled)  | 
-  leanchecker-paranoid  exit 1  wall   5.02 s  cpu   4.97 s  peak RSS 0.11 GB  peak VM 3.36 GB (sampled)  | 
+  leanchecker           exit 1  wall   4.18 s  cpu   4.08 s  peak RSS 0.18 GB  peak VM 3.52 GB (sampled)  |
+  leanchecker-paranoid  exit 1  wall   5.02 s  cpu   4.97 s  peak RSS 0.11 GB  peak VM 3.36 GB (sampled)  |
   con-leche             exit 1  wall  10.65 s  cpu  10.59 s  peak RSS 0.11 GB  peak VM 3.36 GB (sampled)  | con-leche: invalid: application type mismatch [at theorem _private.QS.Lib.RowLiftRowC.0.QS.RowLift.sumL_C._pro
     | con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
     | con-leche: invalid: application type mismatch [at theorem _private.QS.Lib.RowLiftRowC.0.QS.RowLift.sumL_C._proof_1_1, fold position 5344] (--verified) t=10.6s
@@ -40,11 +40,11 @@ replay new_M_wrong.ndjson, 29474261 bytes, sha256 e46829de38c5f8cb3bff915fdc07bf
     | thread 'thread_2' (84) panicked at src/tc.rs:955:71:
     | assertion failed: self.def_eq(u, v)
     | note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-    | 
+    |
     | thread 'main' (81) panicked at src/tc.rs:173:26:
     | A thread in `check_all_declars` panicked while being joined: Any { .. }
-  leanchecker           exit 1  wall   8.08 s  cpu   7.94 s  peak RSS 0.46 GB  peak VM 3.52 GB (sampled)  | 
-  leanchecker-paranoid  exit 1  wall  10.42 s  cpu  10.35 s  peak RSS 0.46 GB  peak VM 3.36 GB (sampled)  | 
+  leanchecker           exit 1  wall   8.08 s  cpu   7.94 s  peak RSS 0.46 GB  peak VM 3.52 GB (sampled)  |
+  leanchecker-paranoid  exit 1  wall  10.42 s  cpu  10.35 s  peak RSS 0.46 GB  peak VM 3.36 GB (sampled)  |
   con-leche             exit 1  wall  16.47 s  cpu  16.36 s  peak RSS 0.46 GB  peak VM 3.36 GB (sampled)  | con-leche: invalid: application type mismatch [at theorem _private.QS.Lib.RowLiftRowM.0.QS.RowLift.sumL_M._pro
     | con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
     | con-leche: invalid: application type mismatch [at theorem _private.QS.Lib.RowLiftRowM.0.QS.RowLift.sumL_M._proof_1_1, fold position 5361] (--verified) t=16.4s
@@ -69,11 +69,11 @@ replay new_N_wrong.ndjson, 32449853 bytes, sha256 a4637cd46e6eea4e1eb20b744caf64
     | thread 'thread_1' (138) panicked at src/tc.rs:955:71:
     | assertion failed: self.def_eq(u, v)
     | note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-    | 
+    |
     | thread 'main' (136) panicked at src/tc.rs:173:26:
     | A thread in `check_all_declars` panicked while being joined: Any { .. }
-  leanchecker           exit 1  wall  21.64 s  cpu  21.41 s  peak RSS 1.17 GB  peak VM 3.59 GB (sampled)  | 
-  leanchecker-paranoid  exit 1  wall  27.70 s  cpu  27.54 s  peak RSS 1.33 GB  peak VM 3.56 GB (sampled)  | 
+  leanchecker           exit 1  wall  21.64 s  cpu  21.41 s  peak RSS 1.17 GB  peak VM 3.59 GB (sampled)  |
+  leanchecker-paranoid  exit 1  wall  27.70 s  cpu  27.54 s  peak RSS 1.33 GB  peak VM 3.56 GB (sampled)  |
   con-leche             exit 1  wall  33.27 s  cpu  33.09 s  peak RSS 1.32 GB  peak VM 3.62 GB (sampled)  | con-leche: invalid: application type mismatch [at theorem _private.QS.Lib.RowLiftRowN.0.QS.RowLift.sumL_N._pro
     | con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
     | con-leche: invalid: application type mismatch [at theorem _private.QS.Lib.RowLiftRowN.0.QS.RowLift.sumL_N._proof_1_1, fold position 5428] (--verified) t=33.1s
