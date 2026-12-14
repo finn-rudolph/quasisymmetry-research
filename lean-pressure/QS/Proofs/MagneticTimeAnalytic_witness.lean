@@ -6,13 +6,18 @@ import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import Mathlib.Analysis.Calculus.FDeriv.WithLp
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-! The shear flows of `statements/MagneticTimeAnalytic.md` (lane M223).
 
 For smooth profiles `f, g` the field `B = (f(y), 0, g(y))` with pressure `p₀ - (f(y)² + g(y)²)/2`
 is a scalar MHD equilibrium on `ℝ³`, the shear `Φₜ(x, y, z) = (x + t f(y), y, z + t g(y))` is its
 global flow, and `DΦₜ (0, 1, 0) = (t f'(y), 1, t g'(y))`. The coordinate calculus is that of
-`QS/Proofs/FillingExampleCalculus.lean`. -/
+`QS/Proofs/FillingExampleCalculus.lean`.
+
+The two examples of the English statement follow: `(f, g) = (y, 1)` with varying pressure and
+`(f, g) = (cos y, sin y)` with constant pressure, each with a first variation that takes distinct
+values at distinct times. -/
 
 namespace QS.MagneticShear
 
@@ -164,3 +169,62 @@ public theorem MagneticTimeAnalytic_witness.proof : MagneticTimeAnalytic_witness
     fun x => ⟨MagneticShear.trajectory x, fun t => MagneticShear.fderiv_shear hf hg t x⟩⟩
 
 end QS
+
+namespace QS.MagneticShear
+
+open QS.FillingExample
+open scoped ContDiff
+
+/-- The profiles `(f, g) = (y, 1)`: the pressure `p₀ - (y² + 1)/2` varies, and the first variation
+`(t, 1, 0)` takes distinct values at distinct times. -/
+public theorem linear_example (p₀ : ℝ) :
+    let B : E3 → E3 := fun x => !₂[x 1, 0, 1]
+    let p : E3 → ℝ := fun x => p₀ - (x 1 ^ 2 + 1 ^ 2) / 2
+    let Φ : ℝ → E3 → E3 := fun t x => !₂[x 0 + t * x 1, x 1, x 2 + t * 1]
+    IsScalarMHD Set.univ B p ∧ IsLocalMagneticFlow Set.univ B Set.univ Φ ∧
+      p !₂[0, 0, 0] ≠ p !₂[0, 1, 0] ∧
+      (∀ x : E3, ∀ t : ℝ, fderiv ℝ (Φ t) x !₂[0, 1, 0] = !₂[t, 1, 0]) ∧
+      ∀ x : E3, ∀ s t : ℝ, s ≠ t → fderiv ℝ (Φ s) x !₂[0, 1, 0] ≠ fderiv ℝ (Φ t) x !₂[0, 1, 0] := by
+  intro B p Φ
+  have hf : ContDiff ℝ ∞ (fun y : ℝ => y) := contDiff_id
+  have hg : ContDiff ℝ ∞ (fun _ : ℝ => (1 : ℝ)) := contDiff_const
+  have hd : ∀ x : E3, ∀ t : ℝ, fderiv ℝ (Φ t) x !₂[0, 1, 0] = !₂[t, 1, 0] := fun x t =>
+    (fderiv_shear hf hg t x).trans (by simp)
+  refine ⟨isScalarMHD p₀ hf hg, isLocalMagneticFlow hf hg, ?_, hd, fun x s t hst heq => hst ?_⟩
+  · norm_num [p]
+  · rw [hd, hd] at heq
+    simpa only [vec3_apply0, fin3_apply0] using congrArg (fun v : E3 => v 0) heq
+
+/-- The profiles `(f, g) = (cos y, sin y)`: the pressure is constant, and the first variation
+`(-t sin y, 1, t cos y)` takes distinct values at distinct times. -/
+public theorem helical_example (p₀ : ℝ) :
+    let B : E3 → E3 := fun x => !₂[Real.cos (x 1), 0, Real.sin (x 1)]
+    let p : E3 → ℝ := fun x => p₀ - (Real.cos (x 1) ^ 2 + Real.sin (x 1) ^ 2) / 2
+    let Φ : ℝ → E3 → E3 := fun t x =>
+      !₂[x 0 + t * Real.cos (x 1), x 1, x 2 + t * Real.sin (x 1)]
+    IsScalarMHD Set.univ B p ∧ IsLocalMagneticFlow Set.univ B Set.univ Φ ∧
+      (∀ x : E3, p x = p₀ - 1 / 2) ∧
+      (∀ x : E3, ∀ t : ℝ, fderiv ℝ (Φ t) x !₂[0, 1, 0] =
+        !₂[-(t * Real.sin (x 1)), 1, t * Real.cos (x 1)]) ∧
+      ∀ x : E3, ∀ s t : ℝ, s ≠ t → fderiv ℝ (Φ s) x !₂[0, 1, 0] ≠ fderiv ℝ (Φ t) x !₂[0, 1, 0] := by
+  intro B p Φ
+  have hf : ContDiff ℝ ∞ Real.cos := Real.contDiff_cos
+  have hg : ContDiff ℝ ∞ Real.sin := Real.contDiff_sin
+  have hd : ∀ x : E3, ∀ t : ℝ, fderiv ℝ (Φ t) x !₂[0, 1, 0] =
+      !₂[-(t * Real.sin (x 1)), 1, t * Real.cos (x 1)] := fun x t =>
+    (fderiv_shear hf hg t x).trans (by simp)
+  refine ⟨isScalarMHD p₀ hf hg, isLocalMagneticFlow hf hg, fun x => ?_, hd,
+    fun x s t hst heq => hst ?_⟩
+  · simp only [p, Real.cos_sq_add_sin_sq]
+  · rw [hd, hd] at heq
+    have h0 : s * Real.sin (x 1) = t * Real.sin (x 1) := by
+      simpa only [vec3_apply0, fin3_apply0, neg_inj] using congrArg (fun v : E3 => v 0) heq
+    have h2 : s * Real.cos (x 1) = t * Real.cos (x 1) := by
+      simpa only [vec3_apply2, fin3_apply2] using congrArg (fun v : E3 => v 2) heq
+    have h1 := Real.sin_sq_add_cos_sq (x 1)
+    have h : (s - t) ^ 2 = 0 := by
+      linear_combination (s - t) * Real.sin (x 1) * h0 + (s - t) * Real.cos (x 1) * h2 -
+        (s - t) ^ 2 * h1
+    exact sub_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp h)
+
+end QS.MagneticShear
