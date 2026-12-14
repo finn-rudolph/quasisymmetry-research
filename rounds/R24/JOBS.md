@@ -132,3 +132,4 @@ report).
 | 12-14 15:59 | ORCH/checkM234 | SUB | 33094929 | b9fecbf, eight cores and 32 GiB on mit_preemptable, 1 h. |
 | 12-14 16:19 | ORCH/checkM234 | OUT | 33094929 | COMPLETED (exit 0:0) on mit_preemptable, node1702, 8 cores, 32G; start 12-14 16:01, end 12-14 16:14, elapsed 785 s (limit 01:00:00); no restart; batch step peak 8.6 GB. No gen_solve output in the log; it ends: `Integrated check M234 b9fecbfbad72ed67aeaa452fda1edb52edc93c20 passed.`; shell_job rc=0. Logs `rounds/R24/cluster_out/ORCH_checkM234/checkM234_33094929.txt`. Statement 10 passed without open lemmas. The two moment equations of 09 are the only missing inputs of 11. The reductions of 14 and 41 passed with open inputs. |
 | 12-14 16:19 | ORCH/replayM234 | REQ | - | Six-kernel replay of PeriodicMomentRigidity at b9fecbf with build 33094929. |
+| 12-14 16:19 | ORCH/replayM234 | SUB | 33096405 | b9fecbf, four cores and 32 GiB on mit_preemptable, 2 h. |
