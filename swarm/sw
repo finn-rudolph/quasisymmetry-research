@@ -17,6 +17,7 @@
 #   swarm/sw changed <ID>                                  your uncommitted files in swarm/<ID>/ (instead of git status)
 #   swarm/sw facts  <command> [args]                       the fact graph knowledge/graph/: render, check, show,
 #                                                          search, revoke, id (swarm/facts.py; no agent id)
+#   swarm/sw lean-pressure <ID> lake|lean|check.sh [args]   same limits, independent lean-pressure/ build
 #   swarm/sw lean   <ID> lake|lean|lean-beam|lean/check.sh [args]
 #                                                          run Lean in the lean/ directory of this checkout (a
 #                                                          worktree's own) with ~/.elan/bin on the path; caps as for
@@ -210,23 +211,23 @@ do_run() {
 # swarm/.state of the main checkout (in a git worktree, swarm/.state is the worktree's own and holds no cores files)
 main_state() { local g; g=$(git -C "$ROOT" rev-parse --path-format=absolute --git-common-dir 2>/dev/null) && echo "${g%/.git}/swarm/.state"; }
 
-# do_lean <ID> <command> [args] (8 Dec, Lean setup): like do_run, for Lean. The cores: SW_CORES, else
+# do_lean <lean|lean-pressure> <ID> <command> [args] (8 Dec, Lean setup): like do_run, for Lean. The cores: SW_CORES, else
 # swarm/.state/<ID>.cores of this checkout, else of the main checkout. No language server on the workstation
 # (lean/README.md): `lake serve`, `lean --server` and `lean-beam serve` are refused.
 do_lean() {
-  local id=$1 cmd cores= f avail mem maxmem total t rc rc_oom= wrap=() unit= a
-  shift
-  [ $# -ge 1 ] || die "usage: swarm/sw lean <ID> lake|lean|lean-beam|lean/check.sh [args]"
+  local project=$1 id=$2 cmd cores= f avail mem maxmem total t rc rc_oom= wrap=() unit= a
+  shift 2
+  [ $# -ge 1 ] || die "usage: swarm/sw lean[-pressure] <ID> lake|lean|lean-beam|check.sh [args]"
   cmd=$1; shift
   case $cmd in
     lake|lean|lean-beam) ;;
-    lean/check.sh|check.sh|./check.sh) cmd=./check.sh ;;
-    *) die "lean: the command is lake, lean, lean-beam or lean/check.sh, not '$cmd'" ;;
+    "$project/check.sh"|check.sh|./check.sh) cmd=./check.sh ;;
+    *) die "lean: the command is lake, lean, lean-beam or check.sh, not '$cmd'" ;;
   esac
   for a in "$@"; do
     case $a in serve|--server|--worker) die "lean: no language server on the workstation (lean/README.md, Running Lean)" ;; esac
   done
-  [ -f "$ROOT/lean/lakefile.toml" ] || die "lean: no lean/lakefile.toml in $ROOT"
+  [ -f "$ROOT/$project/lakefile.toml" ] || die "lean: no $project/lakefile.toml in $ROOT"
   if [ -n "${SW_CORES:-}" ]; then
     [[ "$SW_CORES" =~ ^[0-9]+(-[0-9]+)?(,[0-9]+(-[0-9]+)?)*$ ]] || die "SW_CORES like 8-15 or 0-3,8-11"
     cores=$SW_CORES
@@ -277,7 +278,7 @@ do_lean() {
     export LEAN_NUM_THREADS=$nth
   fi
   export PATH="$HOME/.elan/bin:$PATH"
-  ( cd "$ROOT/lean" && exec ${wrap[@]+"${wrap[@]}"} taskset -c "$cores" timeout "$t" "$cmd" "$@" )
+  ( cd "$ROOT/$project" && exec ${wrap[@]+"${wrap[@]}"} taskset -c "$cores" timeout "$t" "$cmd" "$@" )
   rc=$?
   if [ -n "$unit" ]; then
     if [ "$rc" -ne 0 ] && [ "$(systemctl --user show "$unit.scope" -p Result --value 2>/dev/null)" = oom-kill ]; then rc_oom=1; fi
@@ -344,6 +345,8 @@ list_lanes() {   # [<LANES.md>]
     if [ -d "$LANES_ROOT/$id" ]; then
       if indep_alive "$id"; then w=running; else w=ended; fi
       printf '%s\tindep\t%s\t%s\t%s\n' "$id" "$w" "$LANES_ROOT/$id/NOTES.md" "$n"
+    elif [ -f "$STATE/$id.worktree" ] && d=$(cat "$STATE/$id.worktree") && [ -d "$d/swarm/$id" ]; then
+      printf '%s\tworktree\t%s\t%s\t%s\n' "$id" "${w:-?}" "$d/swarm/$id/NOTES.md" "$n"
     else
       printf '%s\trepo\t%s\t%s\t%s\n' "$id" "${w:-?}" "swarm/$id/NOTES.md" "$n"
     fi
@@ -396,12 +399,12 @@ case $cmd in
     if [[ "$1" =~ ^[A-Z][0-9]+$ ]] && { [ -f "$STATE/$1.cores" ] || [ -d "swarm/$1" ] || grep -qw "$1" "rounds/$ROUND/LANES.md" 2>/dev/null; }; then :
     else need_id "$1"; fi
     do_run "$@" ;;
-  lean)
-    [ $# -ge 2 ] || die "usage: swarm/sw lean <ID> lake|lean|lean-beam|lean/check.sh [args]"
+  lean|lean-pressure)
+    [ $# -ge 2 ] || die "usage: swarm/sw lean[-pressure] <ID> lake|lean|lean-beam|check.sh [args]"
     # the same IDs as run: a cores file, a directory swarm/<ID>/ or a row of LANES.md, else a known agent
     if [[ "$1" =~ ^[A-Z][0-9]+$ ]] && { [ -f "$STATE/$1.cores" ] || [ -f "$(main_state)/$1.cores" ] || [ -d "swarm/$1" ] || grep -qw "$1" "rounds/$ROUND/LANES.md" 2>/dev/null; }; then :
     else need_id "$1"; fi
-    do_lean "$@" ;;
+    do_lean "$cmd" "$@" ;;
   ask)
     [ $# -eq 3 ] || die "usage: swarm/sw ask <ID> <request> \"<one line>\""
     need_id "$1"; do_ask "$1" "$2" "$3" ;;

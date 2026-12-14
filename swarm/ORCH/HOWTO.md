@@ -316,3 +316,14 @@ Details and limits: `rules/CLUSTER.md`.
 
 `git add <named paths>` (never `-a`), commit with the session's trailers, `git push -q origin swarm`. A change to the
 graph only after `swarm/sw facts check` passes.
+
+### Pressure formalization
+
+Use `swarm/sw lean-pressure <ID>` in place of `swarm/sw lean <ID>` for this
+package. The commands otherwise agree, including `check.sh` and
+`check.sh blind QS/Statements/X.lean -o swarm/<ID>/review/blind`.
+See [the package guide](../../lean-pressure/README.md). Populate only
+`lean-pressure/.lake/` from that package's cache in a pressure worktree.
+When a lane runs in a worktree, put its absolute checkout root on one line in
+`swarm/.state/<ID>.worktree` in the main checkout. Status and the watcher
+then read the lane's own notes.
