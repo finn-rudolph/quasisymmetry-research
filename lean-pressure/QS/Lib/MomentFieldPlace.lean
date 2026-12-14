@@ -31,12 +31,13 @@ open Polynomial
 variable {K : Type*} [Field K] [Algebra ℝ K]
 
 /-- **A pole at infinity.** If `z` is transcendental over an intermediate field `k`, some order
-`ord : K → ℚ` of a valuation of `K` is trivial on `k` and has `ord z = -1`: with a transcendence
-basis `t ∋ z` of `K/k` and `F = k(t \ {z})`, the degree valuation of `F(z)` at `z = ∞`, extended
-along the algebraic extension `K/F(z)` (Chevalley; the value group stays in `ℚ`, the divisible
-hull of `ℤ`). No Gauss extension is needed. `CharZero K` is not used.
+`ord : K → ℚ` of a valuation of `K` is trivial on `k` and has `ord z = -1`: the degree valuation
+of `k(z)` at `z = ∞`, extended to `K` (Gauss extension over a transcendence basis of `K/k(z)`,
+then an algebraic extension, Chevalley; the value group stays in `ℚ`, the divisible hull of
+`ℤ`). `CharZero K` is not used.
 
-Proved by `exists_isOrder_pole` (lane M218, `MomentFieldValuationPole`). -/
+Proved by `exists_isOrder_pole` (lane M218, `MomentFieldValuationPole`), through the general
+extension `exists_isOrder_extend_general` (`MomentFieldValuationGeneral`). -/
 theorem exists_order_pole [CharZero K] {k : IntermediateField ℝ K} {z : K}
     (hz : Transcendental k z) :
     ∃ ord : K → ℚ, IsOrder ord ∧ (∀ c ∈ k, c ≠ 0 → ord c = 0) ∧ ord z = -1 := by

@@ -63,37 +63,32 @@ def valuationSubring (ho : IsOrder ord) : ValuationSubring K where
 theorem mem_valuationSubring (ho : IsOrder ord) {a : K} :
     a ∈ ho.valuationSubring ↔ OrdGe ord a 0 := Iff.rfl
 
+/-- An element of positive order is not a unit of the valuation subring. -/
+theorem not_isUnit_of_pos (ho : IsOrder ord) {a : K} (ha : a ∈ ho.valuationSubring)
+    (ha0 : a ≠ 0) (hpos : 0 < ord a) : ¬IsUnit (⟨a, ha⟩ : ho.valuationSubring) := by
+  intro hu
+  obtain ⟨c, hc⟩ := hu.exists_right_inv
+  have hc' : a * (c : K) = 1 := congrArg Subtype.val hc
+  have hc0 : (c : K) ≠ 0 := right_ne_zero_of_mul_eq_one hc'
+  have h := ho.mul a c ha0 hc0
+  rw [hc', ho.one] at h
+  rcases c.2 with h0 | h0
+  · exact hc0 h0
+  · linarith
+
 end IsOrder
 
-/-- **Extension of an order along an algebraic extension.** If every element of `K` is a root
-of a nonzero polynomial over `M` (via the field homomorphism `φ`), every order `ordM` of `M`
-extends to an order of `K`. -/
-theorem exists_isOrder_extend {M : Type*} [Field M] (φ : M →+* K) {ordM : M → ℚ}
-    (hoM : IsOrder ordM) (halg : ∀ x : K, ∃ p : M[X], p ≠ 0 ∧ p.eval₂ φ x = 0) :
+/-- **An order from a valuation subring with controlled values.** Let `φ : M →+* K` be a
+homomorphism of fields, `ordM` an order of `M` and `A` a valuation subring of `K` with valuation
+`v`, such that `φ a ∈ A ↔ ordM a ≥ 0` for `a ≠ 0` (`A` dominates `{ordM ≥ 0}`), and such that
+every `v x` has a positive power in `v (φ M)`. Then `x ↦ ordM r / n`, for any `v x ^ n = v (φ r)`,
+`n > 0`, is an order of `K` extending `ordM`. -/
+theorem exists_isOrder_of_valuationSubring {M : Type*} [Field M] (φ : M →+* K) {ordM : M → ℚ}
+    (hoM : IsOrder ordM) (A : ValuationSubring K)
+    (hmem : ∀ a : M, a ≠ 0 → (φ a ∈ A ↔ 0 ≤ ordM a))
+    (hpow : ∀ x : K, ∃ n : ℕ, ∃ r : M, 0 < n ∧ A.valuation x ^ n = A.valuation (φ r)) :
     ∃ ord : K → ℚ, IsOrder ord ∧ ∀ a : M, a ≠ 0 → ord (φ a) = ordM a := by
-  set O := hoM.valuationSubring
-  obtain ⟨A, hA, hloc⟩ := IsLocalRing.exists_factor_valuationRing (φ.comp O.subtype)
   have hφ0 : ∀ a : M, a ≠ 0 → φ a ≠ 0 := fun a ha => (map_ne_zero φ).mpr ha
-  -- domination: `φ a ∈ A` iff `ordM a ≥ 0`
-  have hmem : ∀ a : M, a ≠ 0 → (φ a ∈ A ↔ 0 ≤ ordM a) := by
-    intro a ha
-    refine ⟨fun hφa => ?_, fun h => hA ⟨a, Or.inr h⟩⟩
-    by_contra hneg
-    push Not at hneg
-    have hb : a⁻¹ ∈ O := Or.inr (by rw [hoM.inv ha]; linarith)
-    have hu : IsUnit ((φ.comp O.subtype).codRestrict A.toSubring hA ⟨a⁻¹, hb⟩) := by
-      refine IsUnit.of_mul_eq_one ⟨φ a, hφa⟩ ?_
-      apply Subtype.ext
-      simp [map_inv₀, inv_mul_cancel₀ (hφ0 a ha)]
-    obtain ⟨c, hc⟩ := (hloc.map_nonunit _ hu).exists_right_inv
-    have hc' : a⁻¹ * (c : M) = 1 := congrArg Subtype.val hc
-    have hca : (c : M) = a := by
-      rw [← one_mul (c : M), ← mul_inv_cancel₀ ha, mul_assoc, hc', mul_one]
-    have hcO : OrdGe ordM (c : M) 0 := c.2
-    rw [hca] at hcO
-    rcases hcO with h0 | h0
-    · exact ha h0
-    · linarith
   set v := A.valuation
   have hvne : ∀ x : K, x ≠ 0 → v x ≠ 0 := fun x hx => v.ne_zero_iff.mpr hx
   -- `v` compares images of `M` as `ordM` does
@@ -103,14 +98,6 @@ theorem exists_isOrder_extend {M : Type*} [Field M] (φ : M →+* K) {ordM : M �
     rw [← div_le_one₀ hvb, ← map_div₀ v, ← map_div₀ φ, A.valuation_le_one_iff,
       hmem _ (div_ne_zero ha hb), hoM.div ha hb]
     constructor <;> intro h <;> linarith
-  -- the power relation of algebraic elements
-  have hpow : ∀ x : K, ∃ n : ℕ, ∃ r : M, 0 < n ∧ v x ^ n = v (φ r) := by
-    intro x
-    let _ : Algebra M K := φ.toAlgebra
-    obtain ⟨p, hp, hpx⟩ := halg x
-    obtain ⟨n, r, hn, -, h⟩ :=
-      v.exists_map_pow_eq_map_algebraMap_of_isAlgebraic (K := M) ⟨p, hp, by rwa [aeval_def]⟩
-    exact ⟨n, r, hn, h⟩
   choose n r hn hr using hpow
   have hr0 : ∀ x : K, x ≠ 0 → r x ≠ 0 := by
     intro x hx h0
@@ -168,5 +155,36 @@ theorem exists_isOrder_extend {M : Type*} [Field M] (φ : M →+* K) {ordM : M �
     show ordM (r (φ a)) / n (φ a) = ordM a
     rw [hD (φ a) (hφ0 a ha) 1 a one_pos (pow_one _)]
     simp
+
+/-- **Extension of an order along an algebraic extension.** If every element of `K` is a root
+of a nonzero polynomial over `M` (via the field homomorphism `φ`), every order `ordM` of `M`
+extends to an order of `K`. -/
+theorem exists_isOrder_extend {M : Type*} [Field M] (φ : M →+* K) {ordM : M → ℚ}
+    (hoM : IsOrder ordM) (halg : ∀ x : K, ∃ p : M[X], p ≠ 0 ∧ p.eval₂ φ x = 0) :
+    ∃ ord : K → ℚ, IsOrder ord ∧ ∀ a : M, a ≠ 0 → ord (φ a) = ordM a := by
+  set O := hoM.valuationSubring
+  obtain ⟨A, hA, hloc⟩ := IsLocalRing.exists_factor_valuationRing (φ.comp O.subtype)
+  have hφ0 : ∀ a : M, a ≠ 0 → φ a ≠ 0 := fun a ha => (map_ne_zero φ).mpr ha
+  refine exists_isOrder_of_valuationSubring φ hoM A ?_ ?_
+  -- domination: `φ a ∈ A` iff `ordM a ≥ 0`
+  · intro a ha
+    refine ⟨fun hφa => ?_, fun h => hA ⟨a, Or.inr h⟩⟩
+    by_contra hneg
+    push Not at hneg
+    have hb : a⁻¹ ∈ O := Or.inr (by rw [hoM.inv ha]; linarith)
+    have hu : IsUnit ((φ.comp O.subtype).codRestrict A.toSubring hA ⟨a⁻¹, hb⟩) := by
+      refine IsUnit.of_mul_eq_one ⟨φ a, hφa⟩ ?_
+      apply Subtype.ext
+      simp [map_inv₀, inv_mul_cancel₀ (hφ0 a ha)]
+    exact hoM.not_isUnit_of_pos hb (inv_ne_zero ha) (by rw [hoM.inv ha]; linarith)
+      (hloc.map_nonunit _ hu)
+  -- the power relation of algebraic elements
+  · intro x
+    let _ : Algebra M K := φ.toAlgebra
+    obtain ⟨p, hp, hpx⟩ := halg x
+    obtain ⟨n, r, hn, -, h⟩ :=
+      A.valuation.exists_map_pow_eq_map_algebraMap_of_isAlgebraic (K := M)
+        ⟨p, hp, by rwa [aeval_def]⟩
+    exact ⟨n, r, hn, h⟩
 
 end QS.MomentField
