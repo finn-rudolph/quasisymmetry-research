@@ -1,0 +1,70 @@
+[sw] no systemd user scope here (a sandbox): running inside run-p2410763-i2442568.scope, whose cap of 4096 MB is the share (SW_MEM_GB does not apply)
+== lean/check.sh in X174/lean-pressure
+
+== 1. register and hashes
+  59 rows, 24 frozen; 99 project files
+
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 21
+    QS/Proofs/AngularDefect.lean:5
+    QS/Proofs/AngularDefect_witness.lean:5
+    QS/Proofs/AngularRigidity.lean:5
+    QS/Proofs/AngularRigidity_witness_resonant.lean:5
+    QS/Proofs/AngularRigidity_witness_varying.lean:5
+    QS/Proofs/AxialStrength.lean:5
+    QS/Proofs/AxialStrength_witness.lean:5
+    QS/Proofs/CoreActionExtension.lean:5
+    QS/Proofs/CoreActionExtension_witness.lean:5
+    QS/Proofs/ForceFreeProfile.lean:5
+    QS/Proofs/ForceFreeProfile_witness.lean:5
+    QS/Proofs/JointBoozerAtlas.lean:5
+    QS/Proofs/JointBoozerAtlas_witness.lean:5
+    QS/Proofs/PreferredHelicity.lean:5
+    QS/Proofs/PressureRigidity.lean:5
+    QS/Proofs/PrimitiveRanks.lean:5
+    QS/Proofs/PrimitiveRanks_witness.lean:5
+    QS/Proofs/RegularAngularAction.lean:5
+    QS/Proofs/RegularAngularAction_witness.lean:5
+    QS/Proofs/SingularDefectBounds.lean:5
+    QS/Proofs/SingularDefectBounds_witness.lean:5
+
+== 4. axioms (every declaration outside QS/Tests/)
+  1038 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+
+== status of the statements (X.proof)
+  QS.AngularDefect.proof                   frozen   sorry: QS.AngularDefect
+  QS.AngularDefect_witness.proof           frozen   sorry: QS.AngularDefect_witness
+  QS.AngularRigidity.proof                 frozen   sorry: QS.AngularRigidity
+  QS.AngularRigidity_witness_resonant.proof frozen   sorry: QS.AngularRigidity_witness_resonant
+  QS.AngularRigidity_witness_varying.proof frozen   sorry: QS.AngularRigidity_witness_varying
+  QS.AxialStrength.proof                   draft    sorry: QS.AxialStrength
+  QS.AxialStrength_witness.proof           draft    sorry: QS.AxialStrength_witness
+  QS.CoreActionExtension.proof             draft    sorry: QS.CoreActionExtension
+  QS.CoreActionExtension_witness.proof     draft    sorry: QS.CoreActionExtension_witness
+  QS.ForceFreeProfile.proof                frozen   sorry: QS.ForceFreeProfile
+  QS.ForceFreeProfile_witness.proof        frozen   sorry: QS.ForceFreeProfile_witness
+  QS.JointBoozerAtlas.proof                frozen   sorry: QS.JointBoozerAtlas
+  QS.JointBoozerAtlas_witness.proof        frozen   sorry: QS.JointBoozerAtlas_witness
+  QS.PreferredHelicity.proof               frozen   sorry: QS.PreferredHelicity
+  QS.PressureRigidity.proof                frozen   sorry: QS.PressureRigidity
+  QS.PrimitiveRanks.proof                  draft    sorry: QS.PrimitiveRanks
+  QS.PrimitiveRanks_witness.proof          draft    sorry: QS.PrimitiveRanks_witness
+  QS.RegularAngularAction.proof            frozen   sorry: QS.RegularAngularAction
+  QS.RegularAngularAction_witness.proof    frozen   sorry: QS.RegularAngularAction_witness
+  QS.SingularDefectBounds.proof            draft    sorry: QS.SingularDefectBounds
+  QS.SingularDefectBounds_witness.proof    draft    sorry: QS.SingularDefectBounds_witness
+
+== result
+  note: QS/Defs/Frenet.lean: state review, but no file
+  note: QS/Defs/MagneticTime.lean: state review, but no file
+  note: QS/Defs/Moments.lean: state review, but no file
+  note: QS/Statements/ClosedFrenetCircle.lean: state review, but no file
+  note: QS/Statements/ClosedFrenetCircle_witness.lean: state review, but no file
+  note: QS/Statements/MagneticTimeAnalytic.lean: state review, but no file
+  note: QS/Statements/MagneticTimeAnalytic_witness.lean: state review, but no file
+  note: QS/Statements/PeriodicMomentRigidity.lean: state review, but no file
+  note: QS/Statements/PeriodicMomentRigidity_witness.lean: state review, but no file
+  PASS

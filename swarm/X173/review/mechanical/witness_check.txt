@@ -1,0 +1,43 @@
+ClosedFrenetCircle_witness
+  ok   unit speed
+  ok   curvature = 1/2
+  ok   torsion = 0
+  ok   period 4*pi
+  ok   period 8*pi
+  ok   4 pi = 2 pi / kappa
+  ok   not injective on [0, 8 pi): gamma(0) = gamma(4 pi)
+  ok   centre gamma + N / kappa = 0
+  ok   binormal = (0, 0, 1)
+  ok   gamma in plane z = 0 and |gamma| = 2
+  ok   eta has period 2 pi
+  ok   eta' = K(eta)
+  ok   |eta'| = 2 (so c = r = 2, eta' never 0)
+  ok   eta on the same circle
+  ok   K x = (-e) x x on the plane
+  ok   K x != (+e) x x on the circle
+MagneticTimeAnalytic_witness
+  ok   div B = 0
+  ok   curl B = (g', 0, -f')
+  ok   (curl B) x B = grad p
+  ok   Phi_0 = id
+  ok   d/dt Phi_t = B(Phi_t)
+  ok   Phi_{t+u} = Phi_t o Phi_u
+  ok   D Phi_t (0,1,0) = (t f', 1, t g')
+       profile (y, 1): p = p0 - y**2/2 - 1/2, first variation = [t, 1, 0]
+  ok   profile (y, 1): first variation depends on t
+       profile (cos y, sin y): p = p0 - 1/2, first variation = [-t*sin(y), 1, t*cos(y)]
+  ok   profile (cos y, sin y): first variation depends on t
+  ok   profile (cos y, sin y): pressure constant
+  ok   profile (y, 1): pressure not constant
+PeriodicMomentRigidity_witness
+  ok   w > 0
+  ok   w' = 2 w x
+  ok   m' = 2 y / w
+  ok   x^2 + y^2 = E - w/4
+  ok   S'' = w (p1 + 2 p2 m + p3 (m^2 + w^-2)) - alpha
+  ok   T' = w (p0 + 2 p1 m + p2 (m^2 + w^-2)) - beta
+  ok   example E=1/4, h=1, p=(-6,4,-3,3): (alpha, beta) = (4, -4)
+  ok   drifting m: w' = 2wx, m' = 2y/w, energy, S'' = 0, T' = 0 with y = y0 != 0
+  ok   identity r (G - g + lam S) = -S (S - w y / 2)
+ALL OK
+exit 0

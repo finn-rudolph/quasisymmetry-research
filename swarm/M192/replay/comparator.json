@@ -1,0 +1,6 @@
+{
+  "challenge_module": "QS.Tests.Witness41Challenge",
+  "solution_module": "QS.Tests.Witness41Solution",
+  "theorem_names": ["QS.AngularRigidity_witness_resonant.proof", "QS.AngularRigidity_witness_varying.proof"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

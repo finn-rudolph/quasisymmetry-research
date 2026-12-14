@@ -348,3 +348,22 @@ from the main checkout with the same SW_MEM_GB. Review the verdict, freeze
 only faithful statements and rerun the package check before merging. The
 launch scripts never freeze or merge. The integration test
 `swarm/ORCH/test_pressure_lane.sh` uses fake CLIs in a disposable checkout.
+
+After the package check passes, test selected complete proofs in an idle,
+clean worktree. For instance, from the main checkout run
+`swarm/ORCH/pressure_replay.sh M195 ClosedFrenetCircle ClosedFrenetCircle_witness`.
+This builds the challenge from the frozen statement modules. It checks
+their definition hashes, imports the corresponding proofs in a separate
+module and requires all six replays with only the three standard axioms.
+The disposable modules, hashes, revision and log go to the named directory
+under `swarm/.state/`. Inspect the log on any failure. An interruption
+may leave the two modules under `QS/Tests/` in the worktree. Preserve them
+with that run's log. Only the named proofs are tested. The final comparator
+for the entire theorem is a separate step.
+
+For a completed Opus proof lane requiring a referee under rules/ORCH.md,
+keep the lane's slot, mark it REVIEWING and run from the main checkout
+`setsid nohup swarm/ORCH/pressure_proof_review.sh M196 </dev/null >swarm/.state/M196.review.launcher.log 2>&1 &`
+with the appropriate ID. The fresh Astra xhigh referee works on the
+completed revision without a commit. Check the verdict, evidence and
+`swarm/.state/codex_referee_<ID>.log` before integrating.
