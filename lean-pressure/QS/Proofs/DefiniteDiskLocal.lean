@@ -32,8 +32,10 @@ data of 05 and the signed label of 06:
 * `ε w > 0` on `[0, δ)` (`sign_of`): `w` has no zero, so one sign; the other sign would make
   `ε(Ψ - Ψ₀)` negative on small levels, against the signed label of 06.
 
-The normalization `db(0) = κ du` is a rotation (`DefiniteDiskRotate`); the open construction
-`exists_local_disk` and `exists_raw_core` are in `DefiniteDiskConstruction`. -/
+`IsLocalChart` drops in addition the arclength, the strength row and the angular factor, which a
+rescaling of `l`, `b = |B∘X|` and `I = 2hJ` supply (`DefiniteDiskChart`). The normalization
+`db(0) = κ du` is a rotation (`DefiniteDiskRotate`). The open construction `exists_local_disk` and
+`exists_raw_core` are in `DefiniteDiskConstruction`. -/
 
 @[expose] public section
 
@@ -42,8 +44,9 @@ namespace QS.DefiniteDisk
 open BoozerDisk
 open scoped ContDiff Topology
 
-/-- What the local construction of X162/geometry §4 must provide, in the original units. -/
-structure IsLocalDisk (U Γ : Set E3) (B : E3 → E3) (p : E3 → ℝ) (Φ : ℝ → E3 → E3)
+/-- What the local construction of X162/geometry §4 must provide, in the original units, with any
+longitudinal scale, without `b` and `I` (see `DefiniteDiskChart`). -/
+structure IsLocalChart (U Γ : Set E3) (B : E3 → E3) (p : E3 → ℝ) (Φ : ℝ → E3 → E3)
     (d : BoozerDisk) : Prop where
   flux_pos : 0 < d.δ
   g_pos : 0 < d.g
@@ -54,16 +57,12 @@ structure IsLocalDisk (U Γ : Set E3) (B : E3 → E3) (p : E3 → ℝ) (Φ : ℝ
   positive : ∀ y ∈ d.domain, 0 < d.S y
   base : d.X (0, 0) ∈ Γ
   action : ∀ z ∈ d.disk, ∀ l t : ℝ, d.X (l + d.g * t, z) = Φ t (d.X (l, z))
-  unit_speed : ∀ l : ℝ, ‖deriv d.axis l‖ = 1
   smooth_radial : ContDiffOn ℝ ∞ d.β d.domain
   smooth_G : ContDiffOn ℝ ∞ d.G d.fluxes
-  smooth_I : ContDiffOn ℝ ∞ d.I d.fluxes
   smooth_J : ContDiffOn ℝ ∞ d.J d.fluxes
   smooth_speed : ContDiffOn ℝ ∞ d.omega d.fluxes
   smooth_pressure : ContDiffOn ℝ ∞ d.pPhys d.fluxes
-  angular_factor : ∀ h ∈ d.fluxes, d.I h = 2 * h * d.J h
   transverse : ∀ h ∈ d.fluxes, d.w h ≠ 0
-  strength : ∀ y ∈ d.domain, ‖B (d.X y)‖ = d.b y.2
   pressure : ∀ y ∈ d.domain, p (d.X y) = d.pPhys (ψ y.2)
   contravariant : ∀ y ∈ d.domain, B (d.X y) = (d.S y)⁻¹ • d.W y
   longitudinal : ∀ y ∈ d.domain, inner ℝ (B (d.X y)) (d.Xl y) = d.G (ψ y.2)
@@ -71,6 +70,14 @@ structure IsLocalDisk (U Γ : Set E3) (B : E3 → E3) (p : E3 → ℝ) (Φ : ℝ
     inner ℝ (B (d.X y)) (d.Xu y) = y.2.1 * d.β y - y.2.2 * d.J (ψ y.2)
   covariant_v : ∀ y ∈ d.domain,
     inner ℝ (B (d.X y)) (d.Xv y) = y.2.2 * d.β y + y.2.1 * d.J (ψ y.2)
+
+/-- A local chart in arclength, with `b = |B∘X|` and `I = 2hJ`. -/
+structure IsLocalDisk (U Γ : Set E3) (B : E3 → E3) (p : E3 → ℝ) (Φ : ℝ → E3 → E3)
+    (d : BoozerDisk) : Prop extends IsLocalChart U Γ B p Φ d where
+  unit_speed : ∀ l : ℝ, ‖deriv d.axis l‖ = 1
+  smooth_I : ContDiffOn ℝ ∞ d.I d.fluxes
+  angular_factor : ∀ h ∈ d.fluxes, d.I h = 2 * h * d.J h
+  strength : ∀ y ∈ d.domain, ‖B (d.X y)‖ = d.b y.2
 
 variable {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {Φ : ℝ → E3 → E3}
   {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ} {F₀ A₀ Ψ₀ ε κ : ℝ} {d : BoozerDisk}

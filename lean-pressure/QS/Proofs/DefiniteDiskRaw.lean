@@ -4,19 +4,21 @@ public import QS.Statements.DefiniteBoozerDisk
 
 /-! Lane M246. The Boozer disk of 17 in the **original units** (statements/DefiniteBoozerDisk.md).
 
-`IsRawDisk U B p κ d` is `IsBoozerDisk U B p d` for the given equilibrium, with the four normalizations
-`b(0) = 1`, `db(0) = du`, `G(0) = 1`, `I(0) = 0` replaced by the single condition `db(0) = κ du`. The
-axial strength `b(0) = |B|` on the axis, the value `G(0) = b(0)` and `I(0) = 0` are consequences
-(`DefiniteDisk.axial_G`, `angular_factor` at zero). The position `X(l, z)` uses arclength `l` of
-the original axis and the original flux `ψ = |z|²/2` of `B` divided by `2π`.
+`IsRawDisk U B p κ d` is `IsBoozerDisk U B p d` for the given equilibrium, with the four
+normalizations `b(0) = 1`, `db(0) = du`, `G(0) = 1`, `I(0) = 0` replaced by the single condition
+`db(0) = κ du`. The axial strength `b(0) = |B|` on the axis, the value `G(0) = b(0)` and
+`I(0) = 0` are consequences (`DefiniteDisk.axial_G`, `angular_factor` at zero). The position
+`X(l, z)` uses arclength `l` of the original axis and the original flux `ψ = |z|²/2` of `B`
+divided by `2π`.
 
 `RawCovers` is `CoversCore` with the trivial change of units: the disk follows the given action,
-generator, primitive and leaves themselves. The speed `g = A₀/b(0)` and `b(0)² = F₀` are consequences
-(`DefiniteDiskScale`).
+generator, primitive and leaves themselves. The speed `g = A₀/b(0)` and `b(0)² = F₀` are
+consequences (`DefiniteDiskScale`).
 
 `RawCore` is `RawCovers` without the leaves. The local geometric construction of X162/geometry §4
 and X164/audit §3 is the open lemma `exists_local_disk` (`DefiniteDiskConstruction`), which yields
-a raw disk with its `RawCore`; the leaves are added in `DefiniteDiskLeaves` after shrinking the disk. -/
+a raw disk with its `RawCore`; the leaves are added in `DefiniteDiskLeaves` after shrinking the
+disk. -/
 
 @[expose] public section
 
