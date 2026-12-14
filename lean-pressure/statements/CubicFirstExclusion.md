@@ -4,7 +4,7 @@
 [dca0c785](../../knowledge/graph/dca0c785.md),
 [X152, V and its smooth consequence](../../swarm/X152/cubic.md#5-from-the-cubic-equation-to-the-actual-angular-problem),
 [review of V](../../swarm/X152/REVIEW.md#v-and-its-consequence) and
-[X162, review item 7](../../swarm/X162/REVIEW.md#L26).
+[X162, review item 7](../../swarm/X162/REVIEW.md#L25).
 
 > P6 with no degrees one and two excludes a first cubic.
 
