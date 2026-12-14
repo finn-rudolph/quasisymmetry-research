@@ -5,13 +5,12 @@ checked by `curl_check.py` (for $|\alpha|\le2$) and `curl_check3.py` (for $|\alp
 `curl_check.txt` and `curl_check3.txt`, both read ALL PASS. Lemma 5.1(iii) is also proved at every order (§5). The
 linear estimate of §4 is proved in full here.
 
-In the nonlinear induction of §6 the following are written out:
+The nonlinear induction of §6 is written out in full:
 - the lagged normalization;
 - the factor bounds, with their Sobolev and time-derivative losses;
-- the case of one large factor;
-- the two-factor case.
+- the product sums (Lemma 6.2).
 
-Only the multi-factor majorant sums are cited, to Friedman (1958) and Morrey (1958/1966).
+The scheme is the classical one of Friedman (1958) and Morrey (1958/1966), adapted to values in $\mathfrak B_w$.
 
 ## 0. Statements
 
@@ -411,51 +410,65 @@ Assume the claim for all orders at most $k-1$, for some $k>k_*$. Fix $\rho$ and 
 product terms of Lemma 5.1(ii),(iii), with their operators $\mathcal O$. The sum of their norms in
 $L^2(D(\rho');\mathfrak B_{w(\rho)})$ is at most $(C_N/L)\,\mathcal T_k(d)$. Here $C_N$ and $L_1$ do not depend on $k$.
 
-*Proof.* The operators $\mathcal O$ have norm at most one (B2). In each term put the factor of largest $\Psi$-order
-$j_1$ in $L^2$, and the others in $L^\infty_y$. Only one block can exceed $k/2$, so the $L^\infty$ factors have order at
-most $k/2\le k-3$. The raised factor also has order at most $k/2$, by (iii). Products cost $c_*$ each (B1). Put
-$m:=k-j_1\ge1$; then $j_1\le k-1$.
+*Proof.* Put $\tau:=L/d\ge L$. Then $\mathcal T_j(d)=C_0\tau^{(j-s)^+}((j-s)^+)!$ and $L\le\tau$.
 
-*Case A: every $L^\infty$ factor has order at most $k_*$.*
-- **Each term.** The term is at most $c_*^qC_cq!R_c^{-q}C_0^{q-1}\cdot2\mathcal T_{k-m}(d)$ if the $L^2$ factor is
-  unraised. If it is raised, the bound is $(C_T/L)\mathcal T_{k-m+1}(d)$, and then $m\ge k/2$.
-- **Counting terms.** Fix $m$. The set partitions with one block of size $k-m$ number $\binom km S(m,q-1)$, and each
-  carries at most $4(q+1)$ terms. Since $\sum_q S(m,q-1)\,q!\,(q+1)\,\theta^q\le C_A^{m+1}m!$, where
-  $\theta=c_*C_0/R_c$ and $C_A$ depends only on $\theta$, the total at fixed $m$ is at most
-  $\frac{k!}{(k-m)!}\,C_A^{m+1}\,2C_c\,\mathcal T_{k-m}(d)$.
-- **Comparing with the target.** By definition
-  $\mathcal T_{k-m}/\mathcal T_k\le L^{-m}\,(k-m-s)^+!/(k-s)!$, and
-  $\frac{k!}{(k-m)!}\frac{(k-m-s)^+!}{(k-s)!}=\frac{k!}{(k-s)!}\Big/\frac{(k-m)!}{(k-m-s)^+!}$. This ratio is at most
-  $4^s$ for $m\le k/2$ (since $k\ge4s$), and at most $k^s$ for all $m$.
-- **Summing over $m$.** The power of $L$ is $L^{-\min(m,k-s)}$, and $k-s\ge3k/4$. So Case A contributes at most
-  $$
-  2C_cC_A\Big[\sum_{m\le k/2}4^s(C_A/L)^m+\sum_{m>k/2}k^s\big(C_AL^{-3/4}\big)^m\Big]\mathcal T_k(d)
-  \le(C/L)\,\mathcal T_k(d)
-  $$
-  for $L\ge L_1$. This uses $\sup_{k>4s}k^{s+1}(C_AL^{-3/4})^{k/2}\le L^{-1}$ for $L$ large.
-- **Raised $L^2$ factor.** This case has $m\ge k/2$. The extra factor $C_T(k-m+1)/d\le C_Tk/d$ is absorbed in the same
-  way. The power $d^{m-1}$ from $\mathcal T_{k-m+1}/\mathcal T_k$ absorbs $1/d$, and the extra $k$ is covered by the
-  $k^{s+1}$ above.
+1. **Terms.**
+   - By Lemma 5.1, a set partition of $\{1,\dots,k\}$ into $q$ blocks carries at most $4(q+2)$ terms. Besides the $q$
+     block factors, a term may contain one factor $T\Psi$ of $\Psi$-order $0$, bounded by $C_0$.
+   - In every term $q\ge2$. This is clear for (ii). In (iii), the terms with $S=\emptyset$ have $|\pi|\ge2$, and the
+     others have the block $S$ besides $\pi\ne\emptyset$.
+   - The coefficient tensor has norm at most $C_c(q+1)!R_c^{-q-1}\le C_c'\,q!\,(2/R_c)^q$.
+   - For bounds $F$ that are symmetric in the blocks,
+     $\sum_\pi F=\frac1{q!}\sum_{(j_1,\dots,j_q)}\frac{k!}{\prod j_i!}F$, summing over ordered sizes with
+     $\sum j_i=k$. The $q!$ cancels against the coefficient bound.
+2. **Placement.** The largest block factor goes in $L^2$ and all other factors in $L^\infty_y$. Their orders are at most
+   $k/2\le k-3$, and a raised one is at most $k/2$ by (iii). Fixing the largest in the first position costs a factor
+   $q$. Products cost $c_*$ (B1), and $\mathcal O$ has norm at most one (B2).
+3. **All blocks low, $j_1\le k_*$.** Every factor is at most $C_0$. Then
+   $$
+   \sum_qS(k,q)\,4(q+2)\,C_c'q!\,(2c_*C_0/R_c)^q\le C_A^{k+1}k!,
+   $$
+   with $C_A$ depending only on $c_*C_0/R_c$ (a Fubini-number bound). Also $k-s\ge3k/4$, so the ratio to
+   $\mathcal T_k$ is at most $C_A^{k+1}k^s\tau^{-3k/4}\le L^{-1}$ for $L\ge L_0$, uniformly in $k>4s$.
+4. **Normalized weights, $j_1>k_*$.** Divide by $\mathcal T_k$, splitting $\tau^{k-s}=\tau^{j_1-s}\prod_{i\ge2}\tau^{j_i}$.
+   By (F1)–(F3) and $L\le\tau$, the ratio of one ordered term to $\mathcal T_k$ is at most
+   $$
+   C_c'(2c_*/R_c)^q\;\Lambda\;\prod_{i\ge2}w(j_i)\;(1+C_0).
+   $$
+   - The unraised $L^2$ weight is $\Lambda:=2\,\frac{k!}{(k-s)!}\,\frac{(j_1-s)!}{j_1!}$.
+   - For $1\le j\le k_*$, $w(j):=C_0\tau^{-j}/j!$, raised or not.
+   - For $j>k_*$, $w(j):=C_S'C_0(1+C_T)\,\tau^{2-s}\,(j+2-s)!/j!$.
 
-*Case B: $h\ge1$ factors in $L^\infty$ have order above $k_*$.* Each such factor of order $j_i$ costs
-$C_S'L\,\mathcal T_{j_i+1}$, or $C_S'C_T\mathcal T_{j_i+2}$ if raised.
-- **The powers of $L$ and $d^{-1}$.** Here $\sum j_i=k$.
-  - The power of $L$ is at most $(j_1-s)+\sum_{\rm high}(j_i+2-s)\le k-s-h(s-2)\le k-s-3$.
-  - The power of $d^{-1}$ is at most $(j_1-s)+\sum_{\rm high}(j_i+1-s)+1\le k-s-h(s-1)+1\le k-s-3$, where the $+1$
-    accounts for a raised factor.
+   For example, an unraised high factor is at most $C_S'L\mathcal T_{j+1}\le C_S'C_0\tau^{j+2-s}(j+1-s)!$, and a
+   raised one at most $C_S'C_TC_0\tau^{j+2-s}(j+2-s)!$.
+5. **Estimates.**
+   - $j_1$ is the largest of $q$ blocks, so $j_1\ge k/q$. Also $j_1-s+1\ge j_1/2$. Hence $\Lambda\le2(2k/j_1)^s\le2(2q)^s$.
+   - Since $(j+2-s)!/j!\le(j+3-s)^{-(s-2)}=(j-2)^{-3}$, and $\tau^{J-1}\ge J^2$ for $\tau\ge4$,
+     $$
+     \sum_{j\ge J}w(j)\le C_w\,\tau^{-1}J^{-2}\qquad(J\ge1),
+     $$
+     with $C_w$ independent of $k$ and $L$.
+6. **Unraised $L^2$ factor.** Sum freely over $j_2,\dots,j_q\ge1$; this overcounts, since $j_1$ is then determined. The
+   $q-1\ge1$ other block factors give at most $(C_w/L)^{q-1}$. Hence these terms contribute at most
+   $$
+   \sum_{q\ge2}C_c'(2c_*/R_c)^q\,4(q+2)\,q\,2(2q)^s(1+C_0)\,(C_w/L)^{q-1}\;\le\;\frac{C_N'}{L}
+   $$
+   for $L\ge8c_*C_w/R_c$.
+7. **Raised $L^2$ factor.** Here $j_1\le k/2$. By (F2), $\Lambda$ gains the factor
+   $\tfrac{C_T}2(j_1+1-s)\tau/L\le C_Tk\tau/L$. The other blocks have total order at least $k/2$, so one of them has
+   order at least $k/(2q)$.
+   - Summing that block with $J=k/(2q)$ gives $C_w\tau^{-1}(2q/k)^2$.
+   - The remaining blocks give $(C_w/\tau)^{q-2}$.
 
-  So every such term gains at least $L^{-3}$ against $\mathcal T_k$. The $d$-power is no worse, since $d\le1$.
-- **Two factors.** Take blocks of sizes $k-m$ and $m$, with $k_*<m\le k/2$, the raised factor if any on the $m$ side.
-  The factorial ratio is
-  $\binom km\frac{(k-m-s)!\,(m+2-s)!}{(k-s)!}\le4^s\frac{(m+2-s)!}{m!}\le\frac{4^s}{(m+3-s)^{s-2}}$.
-  This is summable in $m$ because $s-2=3$. Without the raised factor the bound is better by one factor $m$.
-- **More factors.** These are the classical multi-factor sums of the majorant method, with the same gain $L^{-3}$ per
-  term and geometric factors $(c_*C_c/R_c)^q$. See Friedman (1958, §3) and Morrey (1966, §6.7). I do not write these
-  sums out (§9, failure point 1).
+   The product with the extra factor is at most $4C_TC_wq^2k^{-1}L^{-1}(C_w/L)^{q-2}$, and the sum over $q$ is at
+   most $C_N''/L$.
 
-The rule of Lemma 5.1(iii) is used in the second bullet of Case B and in the raised case of Case A. If the raised
-factor sat on the big side, a two-factor term would carry an extra $C_T(k-m)/d$. With $m$ fixed, its ratio to
-$\mathcal T_k$ would grow like $k/L^{m}$, and the lemma would fail. ∎
+Collecting items 3, 6 and 7 gives $C_N:=1+C_N'+C_N''$. ∎
+
+**Where the lower-side rule enters.** It enters in items 2 and 7: the raised factor is never the big $L^2$ factor
+unless $j_1\le k/2$, and then the others carry order at least $k/2$. Suppose the rule failed. A two-factor term with
+blocks $k-m$ (raised, in $L^2$) and $m$ fixed would carry the extra factor $C_T(k-m)\tau/L$, which item 7 cannot
+offset. With $m$ fixed its ratio to $\mathcal T_k$ grows like $k/L^m$, and the lemma fails.
 
 **Induction step.** Let $|\alpha|=k$ and take $\chi=1$ on $D(\rho)$, supported in $D(\rho')$, with
 $|\nabla\chi|\le8k/d$. The $\Psi$-order-$k$ derivatives are of two kinds:
@@ -627,13 +640,14 @@ corollary (not proved here):**
   as accepted.
 
 **Possible failure points, for a referee.**
-1. **Product combinatorics (Lemma 6.2).** Written out:
-   - the factor bounds (F1)–(F3), including the Sobolev and $T$ losses;
-   - Case A, one large factor, including the raised case;
-   - two-factor Case B.
+1. **Product combinatorics (Lemma 6.2).** These are now written out in full, including the multi-factor sums. The
+   proof uses only standard facts:
+   - the Fubini-number bound $\sum_qS(k,q)q!x^q\le C(x)^{k+1}k!$;
+   - the scaled 2D Sobolev inequality for Hilbert-valued functions;
+   - Cauchy estimates through the holomorphic functional calculus in $\mathfrak B_w$.
 
-   Not written out: the multi-factor sums of Case B (several factors above $k_*$). These are cited as the classical
-   majorant summation, using the $L^{-3}$ gain per term shown there.
+   The constants are tracked symbolically, not numerically. This is the longest hand computation in the file and the
+   most likely place for a slip.
 2. **Lemma 5.1(iii) (lower-side rule).**
    - **Proof.** It is proved at every order by the jet argument (curl commutes with linearization) and the linearity
      of $\operatorname{curl}b$ in $\nabla X_t$.

@@ -39,7 +39,7 @@ No genuine obstruction was found.
 5. **Nested-domain induction (Prop. 6.1).**
    - Disks and $t$-strips shrink together, and $T$ costs a strip loss in the same way a label derivative costs the
      cutoff.
-   - The normalization lags the order by $s=5$.
+   - The normalization lags the order by $s=5$. The product sums (Lemma 6.2) are written out in full.
    - **Lower-side rule (Lemma 5.1(iii)).** Because $\operatorname{curl}b$ is linear in $\nabla X_t$, the time
      derivative created by the curl can always be moved, by $T^{-1}Q[cTw]=Q[cw]-T^{-1}Q[(Tc)w]$, onto a factor of at
      most half the order. Without this, factorial growth fails.
@@ -62,16 +62,17 @@ that every smooth closed-line force-free field near the seed is analytic in the 
 
 ## Failures and gaps, with exact scope
 
-1. **Lemma 6.2, Case B with three or more factors above order $k_*=20$.** Cited as the classical majorant summation
-   (Friedman 1958; Morrey 1966 §6.7), with the $L^{-3}$ gain per term shown. Written out: the factor bounds, Case A
-   (including the raised case) and the two-factor Case B.
+1. **Lemma 6.2 (product sums).** Now written out in full: unified weights, with sums over set partitions. The
+   constants are tracked symbolically and nothing is computed numerically. It is the longest hand estimate and the
+   most likely place for a slip. It uses only standard facts: a Fubini-number bound, scaled Sobolev for Hilbert-valued
+   functions, and the holomorphic functional calculus in $\mathfrak B_w$.
 2. **Theorem 3.**
    - The count of $T$ in the linear rows and the mean-gradient structure are derived from (7) and the
      pressure-variation formulas.
    - The $O(u)$ size of the mean-gradient coefficients rests on two statements quoted from `pressure-inverse.md` §4.
-3. **Corrected during the lane.** An earlier, unsynced draft of Lemma 5.1(iii) moved $T$ only off order-$k$ factors. That is insufficient: a term with weight $\binom k2$ and $T$ on
-   an order-$(k-1)$ factor already breaks factorial growth. The present lower-side rule fixes this. The induction was
-   re-normalized with the lag $s=5$.
+3. **Corrected during the lane.** An earlier, unsynced draft of Lemma 5.1(iii) moved $T$ only off order-$k$ factors.
+   That is insufficient: a term with weight $\binom k2$ and $T$ on an order-$(k-1)$ factor already breaks factorial
+   growth. The present lower-side rule fixes this. The induction was re-normalized with the lag $s=5$.
 
 ## Unfinished runs
 
@@ -79,8 +80,7 @@ None. Both checks ran in seconds under `swarm/sw run` with 1 GB.
 
 ## Ideas, not pursued
 
-- Write out the multi-factor Case B sums line by line, or replace §6 with a Banach-scale majorant proof that has no
-  Sobolev step.
+- Have Lemma 6.2 refereed independently, or replace §6 with a Banach-scale majorant proof that has no Sobolev step.
 - Recompute X148's (8),(9) term by term to confirm the $T$-count and the $O(u)$ mean-gradient coefficients.
 - The heuristic corollary: every smooth closed-line force-free field near the rapidly rotating seed is interior
   analytic. This would combine Prop. 6.1 with [6102a54e] for the strip in time. The open point is uniformity in the

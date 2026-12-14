@@ -1,4 +1,4 @@
-STATUS 22:00 | now: result.md written, syncing | since last: |alpha|=3 check ALL PASS; Lemma 5.1(iii) proved at all orders, strengthened to lower-side rule; Sec 6 rewritten with lag s=5 and explicit Lemma 6.2; X148 T-count derived from (7); no INBOX | next: final sync and return
+STATUS 22:05 | now: final sync | since last: synced 725ed0e; Lemma 6.2 now written in full (unified weights over set partitions, incl. multi-factor sums); result.md updated; no INBOX | next: return
 
 # M187 notes
 
