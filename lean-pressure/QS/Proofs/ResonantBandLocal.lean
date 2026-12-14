@@ -4,6 +4,7 @@ public import QS.Defs.AngularAction
 public import QS.Defs.RotationMatch
 import QS.Proofs.ResonantBandPairing
 import QS.Proofs.ResonantBandFlow
+import QS.Proofs.ResonantBandCurvature
 import QS.Lib.Vector3
 import QS.Lib.FrenetCross
 import Mathlib.Tactic.FieldSimp
@@ -19,7 +20,8 @@ Notation of S6: `F = |B|²`, `f = log |B|`, `T = B/|B|`, `∇_T T = ∇f = k N`,
 `∇f = ∇F / (2F)`, here `N = ∇F/|∇F|`, `k = |∇F|/(2F)`, the centre of curvature is
 `X + N/k = X + (2F/|∇F|²) ∇F` and `e^f / k = 2|B|³/|∇F|`.
 
-* `frame_rigid` (**open**, named): `∇F ≠ 0`, and near each point `L` is fixed, the centres
+* `strengthGrad_ne_zero` (`ResonantBandCurvature.lean`, proved): `∇F ≠ 0` (S6: `k > 0`).
+* `frame_rigid` (**open**, named): near each point `L` is fixed, the centres
   `X + N/k` project to one point perpendicular to `L`, and `|B|³/|∇F|` is constant. These are the
   three conclusions of S6 lines 719–724 (“For a direct finish ...”), after the moment argument
   gives `x = y = 0` and closure gives `τ = λ = 0` (S6 702–718, Q5 §3b).
@@ -56,14 +58,14 @@ def frameRatio (B : E3 → E3) (y : E3) : ℝ := ‖B y‖ ^ 3 / ‖strengthGrad
 def perpPart (e z : E3) : E3 := z - inner ℝ z e • e
 
 /-- **Open (named) lemma.** S6 702–730, Q5 §3b: on the band over an open interval of zero phase
-speed, `∇F ≠ 0`, and near every point the binormal `L`, the projection of the centre of curvature
-perpendicular to `L`, and `e^f/k` are constant. -/
+speed, near every point the binormal `L`, the projection of the centre of curvature perpendicular
+to `L`, and `e^f/k` are constant. (`∇F ≠ 0` there is `strengthGrad_ne_zero`, proved.) -/
 theorem frame_rigid : ∀ (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ),
     IsRegularBand V B p s I → HasAngularLeaves V B s I →
       ∀ (Φ : ℝ → E3 → E3) (K : E3 → E3) (Ψ : E3 → ℝ) (A a : ℝ → ℝ),
         IsRegularAngularAction V B s I Φ K Ψ A a →
           ∀ D : Set ℝ, IsBandInterval I D → (∀ t ∈ D, a t = 0) →
-            ∀ x ∈ V, s x ∈ D → strengthGrad B x ≠ 0 ∧
+            ∀ x ∈ V, s x ∈ D →
               ∀ᶠ y in 𝓝 x, frameBinormal B y = frameBinormal B x ∧
                 perpPart (frameBinormal B x) (frameCenter B y) =
                   perpPart (frameBinormal B x) (frameCenter B x) ∧
@@ -112,12 +114,12 @@ theorem local_rotation : ∀ (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I 
   set o := perpPart e (frameCenter B x) with ho
   set m := frameRatio B x with hm
   refine ⟨o, (c / (2 * m)) • e, ?_⟩
-  filter_upwards [hVD.mem_nhds ⟨hx, hxD⟩, (hrig x hx hxD).2] with y hy hfr
+  filter_upwards [hVD.mem_nhds ⟨hx, hxD⟩, hrig x hx hxD] with y hy hfr
   obtain ⟨hL, hcen, hrat⟩ := hfr
   set β := B y with hβ
   set γ := strengthGrad B y with hγ
   have hBy : β ≠ 0 := hband.equilibrium.nonzero y hy.1
-  have hgy : γ ≠ 0 := (hrig y hy.1 hy.2).1
+  have hgy : γ ≠ 0 := strengthGrad_ne_zero hband hleaves hact hD hzero hy.1 hy.2
   have hF : strengthSq B y = ‖β‖ ^ 2 := rfl
   have hF0 : strengthSq B y ≠ 0 := by rw [hF]; exact pow_ne_zero 2 (norm_ne_zero_iff.mpr hBy)
   -- `F K = c B`
