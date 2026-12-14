@@ -31,6 +31,32 @@ noncomputable section
 
 variable {d : PressureData} {J : Set ℝ}
 
+/-- Ring maps commute with the evaluation of certificate polynomials. -/
+theorem map_eval {A B F : Type*} [CommRing A] [CommRing B] [FunLike F A B] [RingHomClass F A B]
+    (f : F) (x : ℕ → A) (p : CPoly) : f (eval x p) = eval (fun i => f (x i)) p := by
+  induction p with
+  | nil => simp
+  | cons t p ih => simp [eval_cons, ih, mono, map_prod]
+
+/-! ### Generic lifting of pointwise rates
+
+For any family of functions `f i`, `C^∞` on open `J`, and any rate list in M190's format, pointwise rates on
+`J` give the ring-level hypotheses `hrate`, `hconst` of `QS.RowLift.derivStep` and `checkDeriv_sound_supp`
+for the lifted family. A port of cartesian's recurrence with more variables than the pilot's 39 can use this
+with its own rate list. -/
+
+theorem rates_lift {J : Set ℝ} (hJ : IsOpen J) {f : ℕ → ℝ → ℝ} (hf : ∀ i, ContDiffOn ℝ ∞ (f i) J)
+    {rs : List (ℕ × CPoly)} (hr : ∀ c ∈ rs, ∀ l ∈ J, deriv (f c.1) l = eval (fun i => f i l) c.2) :
+    ∀ c ∈ rs, eval (fun i => lift J (f i)) c.2 = δ hJ (lift J (f c.1)) := fun c hc =>
+  ext_ev fun l => by
+    rw [ev_δ_of hJ (ev_lift (hf c.1)), hr c hc l l.2, map_eval]
+    simp only [ev_lift (hf _)]
+
+theorem consts_lift {J : Set ℝ} (hJ : IsOpen J) {f : ℕ → ℝ → ℝ} (hf : ∀ i, ContDiffOn ℝ ∞ (f i) J)
+    {cs : List ℕ} (hc : ∀ j ∈ cs, ∀ l ∈ J, deriv (f j) l = 0) :
+    ∀ j ∈ cs, δ hJ (lift J (f j)) = 0 := fun j hj =>
+  ext_ev fun l => by rw [ev_δ_of hJ (ev_lift (hf j)), hc j hj l l.2, map_zero]
+
 /-- The pilot variables as elements of the differential ring `smooth J`. -/
 def point (d : PressureData) (J : Set ℝ) (i : ℕ) : smooth J := lift J (vars d i)
 
@@ -130,12 +156,6 @@ theorem model_of_hasPressureRows {D : BoozerDisk} {c : TransportPairs} (h : D.Ha
 /-- The value at arclength `l` of a pilot polynomial on the data `d`. The input rows of the pilot
 (`QS.RowLift.jet_Q2_0`, `jet_C32_0`, `jet_Q3_0`, `jet_C43_0`) are to be identified through this map. -/
 def inputValue (d : PressureData) (p : CPoly) (l : ℝ) : ℝ := eval (fun i => vars d i l) p
-
-theorem map_eval {A B F : Type*} [CommRing A] [CommRing B] [FunLike F A B] [RingHomClass F A B]
-    (f : F) (x : ℕ → A) (p : CPoly) : f (eval x p) = eval (fun i => f (x i)) p := by
-  induction p with
-  | nil => simp
-  | cons t p ih => simp [eval_cons, ih, mono, map_prod]
 
 theorem ev_eval_point (h : d.RegularOn J) (p : CPoly) (l : J) :
     ev l (eval (point d J) p) = inputValue d p l := by
