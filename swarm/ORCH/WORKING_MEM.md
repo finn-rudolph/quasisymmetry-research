@@ -18,13 +18,15 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   includes the axis. Smooth nested regular tori fill the punctured solid.
 - All four Opus xhigh briefs passed the launch check. The repository lanes
   started 13 Dec 2026, each capped at 1 GB locally with cluster access.
-  See rounds/R24/LANES.md. One fresh Astra xhigh referee is already queued per
-  lane via launch_research.sh. Check swarm/.state/codex_referee_<ID>.log
+  See rounds/R24/LANES.md. Each lane has an automatic Astra xhigh referee
+  via launch_research.sh. Check swarm/.state/codex_referee_<ID>.log
   before any manual intervention. Leave further C⁶ work aside.
   - X169, two isolated QS tori (Astra persistent, 0-3, 21:14, 5 h).
     M183's stronger referee extension still needs a referee grade.
   - X170, shear on one QS torus (Astra persistent, 4-7, 20:56, 5 h).
-  - M187, spatial analyticity of X144 and X148 (Opus xhigh, 8-11, 20:52, 4 h).
+  - M187 (Opus xhigh) finished 22:04. Astra xhigh referee started 22:04, cores 8-11.
+    Spatial analyticity of X144 and X148 claimed. Pressure estimates need special attention.
+    Keep that grade pending review.
   - M188, transverse vacuum torus (Fable 5.2 xhigh, 12-15, 20:55, 4 h).
 - Separate Astra overview (user request, not a lane) in
   rounds/R24/Q1_proof_overview/Q1_proof_overview.tex. Six pages, including

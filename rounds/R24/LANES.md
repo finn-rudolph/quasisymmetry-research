@@ -1,4 +1,4 @@
-Last updated 2026-12-13 21:14 by the orchestrator
+Last updated 2026-12-13 22:13 by the orchestrator
 
 # Round 24: lanes
 
@@ -37,7 +37,7 @@ this table: the ID in the first column, the State in the last, starting with END
 
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
-| M187 | Spatial analyticity through the axis in X144 and X148 | repository, Opus xhigh, 8-11, 1 GB, cluster | 2026-12-13 20:52, 4 h | RUNNING. [Brief](../../swarm/M187/BRIEF.md) · [First test](../../swarm/M187/BRIEF_NOTES.md). Fresh Astra xhigh referee queued. |
+| M187 | Spatial analyticity through the axis in X144 and X148 | repository, Opus xhigh, 8-11, 1 GB, cluster | 2026-12-13 20:52, 4 h | REVIEWING. [Analyticity through the axis claimed](../../swarm/M187/result.md) for X144 and X148. Lane 105 turns, 4,355,715 ms, $16.33 reported. Astra xhigh from 22:04. |
 | M188 | A transverse non-resonant QS torus in a non-axisymmetric vacuum filling | repository, Fable 5.2 xhigh, 12-15, 1 GB, cluster | 2026-12-13 20:55, 4 h | RUNNING. [Brief](../../swarm/M188/BRIEF.md) · [First test](../../swarm/M188/BRIEF_NOTES.md). Fresh Astra xhigh referee queued. |
 | X170 | Does an isolated angular QS torus force zero shear in an analytic filling? | repository, Astra persistent, 4-7, 1 GB, cluster | 2026-12-13 20:56, 5 h | RUNNING. [Brief](../../swarm/X170/BRIEF.md) · [First test](../../swarm/X170/BRIEF_NOTES.md). Fresh Astra xhigh referee queued. |
 | X169 | Two isolated angular QS tori in one real-analytic filling | repository, Astra persistent, 0-3, 1 GB, cluster | 2026-12-13 21:14, 5 h | RUNNING. [Brief](../../swarm/X169/BRIEF.md) · [First test](../../swarm/X169/BRIEF_NOTES.md). Fresh Astra xhigh referee queued. |
