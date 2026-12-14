@@ -50,3 +50,8 @@ Run `python3 lean-pressure/interfaces.py --files` and
 worktree and use `swarm/sw sync X177` for the lane. Leave the worktree clean.
 A fresh Fable reviewer will reconstruct the mathematics from the Lean sources
 before seeing the English or the assignment.
+
+## Setup
+
+Astra xhigh, 0-3, 4 GB, worktree `~/Code/mhd_wt/X177`. Time limit
+5 hours from 2026-12-14 05:32 EST.

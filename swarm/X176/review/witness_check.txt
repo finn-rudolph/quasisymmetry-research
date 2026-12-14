@@ -1,0 +1,485 @@
+# Referee transcript. Reproduce from the repository root with the code below:
+#   SW_CORES=0-3 SW_THREADS=1 swarm/sw run X176 -c "$CODE"
+# ---- source
+# Referee check of the two rank-zero witnesses of X176 (companions 09 and 11).
+# Exact (sympy, rational arithmetic), Cartesian, written from the Lean definitions in lean-pressure/QS/Defs and
+# the two witness statements. Shares no code with the lane or with X156.
+# Not checked here: existence and convergence of the label v of the signed witness (X154), and the topological
+# clauses of the filling (solid torus, compact connected leaves, Boozer charts).
+import sys
+import sympy as sp
+from sympy import Rational as R
+
+x0, x1, x2 = sp.symbols("x0 x1 x2", real=True)
+XX = sp.Matrix([x0, x1, x2])
+north = sp.Matrix([0, 0, 1])
+TOTAL = [0, 0]
+
+def dot(a, b):
+    return (a.T * b)[0]
+
+def grad(f):
+    return sp.Matrix([sp.diff(f, v) for v in XX])
+
+def jac(F):
+    return F.jacobian(XX)  # entry (i, j) is d_j F_i, as partialDeriv F x j i
+
+def curl(F):
+    J = jac(F)  # Lean: (d1 F2 - d2 F1, d2 F0 - d0 F2, d0 F1 - d1 F0)
+    return sp.Matrix([J[2, 1] - J[1, 2], J[0, 2] - J[2, 0], J[1, 0] - J[0, 1]])
+
+def div(F):
+    return sum(sp.diff(F[i], XX[i]) for i in range(3))
+
+def bracket(V, W):  # VectorField.lieBracket V W = DW V - DV W
+    return jac(W) * V - jac(V) * W
+
+def at(expr, P):
+    return expr.subs(dict(zip(XX, P)), simultaneous=True)
+
+def iszero(e):
+    e = sp.sympify(e)
+    if e == 0:
+        return True
+    try:
+        if sp.cancel(sp.together(e)) == 0:
+            return True
+    except Exception:
+        pass
+    return sp.simplify(e) == 0
+
+def ok(name, expr):
+    zero = all(iszero(e) for e in expr) if isinstance(expr, sp.MatrixBase) else iszero(expr)
+    TOTAL[0] += 1
+    if not zero:
+        TOTAL[1] += 1
+    print(("ok    " if zero else "FAIL  ") + name, flush=True)
+
+def rotv(e, ang, y):  # QS.rotateVector
+    return sp.cos(ang) * y + sp.sin(ang) * e.cross(y) + (1 - sp.cos(ang)) * dot(y, e) * e
+
+q = x0**2 + x1**2
+K = north.cross(XX)  # cross north
+resonant = sp.Matrix([-x1 / q, x0 / q, 0])
+l, t, v, w_ = sp.symbols("l t v w", real=True)
+eta = sp.Matrix([sp.cos(l), sp.sin(l), 0])
+
+print("== A. ZeroHessianCircle_witness: B = b*resonant, p = p0, Psi = c, A = b, a = 0, F0 = b^2, A0 = b")
+b = sp.symbols("b", positive=True)
+p0, c = sp.symbols("p0 c", real=True)
+s = (q - 1) ** 2 + q * x2**2
+B = b * resonant
+F = sp.cancel(dot(B, B))
+Psi = c + 0 * x0
+ok("div B = 0", div(B))
+ok("curl B = 0", curl(B))
+ok("(curl B) x B = grad p", curl(B).cross(B) - grad(p0 + 0 * x0))
+ok("B . grad s = 0", dot(B, grad(s)))
+ok("B . K = A = b", dot(B, K) - b)
+ok("grad Psi = B x K", grad(Psi) - B.cross(K))
+ok("|B|^2 K = A B + a grad s x B  (a = 0)", F * K - b * B)
+ok("ds(K) = 0", dot(K, grad(s)))
+ok("d|B|^2(K) = 0", dot(K, grad(F)))
+ok("[K, B] = 0", bracket(K, B))
+ok("div K = 0", div(K))
+Qx = rotv(north, v, XX)  # rotatePoint 0 north v x
+M = Qx.jacobian(XX)
+ok("rotation: d/dv Phi_v x = K(Phi_v x)", sp.diff(Qx, v) - at(K, Qx))
+ok("rotation: Phi_{v+w} = Phi_v o Phi_w", rotv(north, v + w_, XX) - at(Qx, rotv(north, w_, XX)))
+ok("rotation: det D Phi_v = 1", M.det() - 1)
+ok("rotation: D Phi_v (B) = B o Phi_v", M * B - at(B, Qx))
+ok("rotation: s o Phi_v = s", at(s, Qx) - s)
+ok("rotation: |B|^2 o Phi_v = |B|^2", at(F, Qx) - F)
+gam = sp.Matrix([sp.cos(b * t), sp.sin(b * t), 0])
+ok("axis: gamma' = B(gamma), gamma(t) = (cos bt, sin bt, 0)", sp.diff(gam, t) - at(B, gam))
+ok("axis: q = 1 and s = 0 on Gamma", sp.Matrix([at(q, eta) - 1, at(s, eta)]))
+ok("axis: |B|^2 = F0 = b^2", at(F, eta) - b**2)
+T = B / sp.sqrt(F)
+kapB = jac(T) * T
+ok("axis: field curvature vector DT.T = -x", at(kapB, eta) + eta)
+ok("axis: grad |B|^2 = 2 F0 DT.T", at(grad(F), eta) - 2 * b**2 * at(kapB, eta))
+ok("axis: K = (A0/F0) B", at(K, eta) - (b / b**2) * at(B, eta))
+print("   conclusion of 11 on this example")
+ok("lambda = curl B . B / |B|^2 = 0", dot(curl(B), B) / F)
+ok("eta' = B/|B| at eta(l) = (cos l, sin l, 0)", sp.diff(eta, l) - at(T, eta))
+nor = sp.diff(eta, l, 2)  # curvature 1
+bin_ = sp.diff(eta, l).cross(nor)
+ok("|eta''| = 1", dot(nor, nor) - 1)
+ok("torsion N'.Bn = 0", dot(sp.diff(nor, l), bin_))
+ok("circle: (eta - 0).north = 0 and |eta| = 1/kappa = 1", sp.Matrix([dot(eta, north), dot(eta, eta) - 1]))
+print("   conclusion 2 of 09 at b = 1: identity transverse return")
+flow = rotv(north, t / q, XX)  # flow of resonant: rotation by t/q
+ok("flow of resonant", sp.diff(flow, t) - at(resonant, flow))
+w0, w1, w2 = sp.symbols("w0 w1 w2", real=True)
+wv = sp.Matrix([w0, w1, w2])
+g0 = sp.Matrix([1, 0, 0])
+xi = at(flow.jacobian(XX), g0) * wv
+gt = sp.Matrix([sp.cos(t), sp.sin(t), 0])
+ok("xi' = DB(gamma) xi, xi = D flow_t (gamma0) w", sp.diff(xi, t) - at(jac(resonant), gt) * xi)
+ok("xi(0) = w", xi.subs(t, 0) - wv)
+ok("xi(2 pi) - w = -4 pi w0 B(gamma0)", xi.subs(t, 2 * sp.pi) - wv + 4 * sp.pi * w0 * at(resonant, g0))
+
+print("== B. ZeroHessianMoments_witness: Psi = eps v^2, B = rankOneField Psi, p = p0 - 32 v^3/3")
+Xs, z = sp.symbols("Xs z", real=True)  # Xs = q - 1
+
+def Eq(vp):  # 4 q (v^2)_qq + (v^2)_zz - 16 q v
+    return sp.expand(4 * (1 + Xs) * sp.diff(vp**2, Xs, 2) + sp.diff(vp**2, z, 2) - 16 * (1 + Xs) * vp)
+
+def part(expr, n):
+    pol = sp.Poly(sp.expand(expr), Xs, z)
+    return sum(cf * Xs**i * z**j for (i, j), cf in pol.terms() if i + j == n)
+
+al, ga, be = sp.symbols("al ga be", real=True)
+v2gen = al * Xs**2 + ga * Xs * z + be * z**2
+sols = sp.solve(sp.Poly(part(Eq(v2gen), 2), Xs, z).coeffs(), [al, ga, be], dict=True)
+nondeg = []
+for so in sols:
+    full = {al: al, ga: ga, be: be}
+    full.update(so)
+    dets = sp.simplify(4 * full[al] * full[be] - full[ga] ** 2)
+    print("   quadratic solution", so, " 4 al be - ga^2 =", dets)
+    if dets != 0:
+        nondeg.append(full)
+ok("the only nondegenerate leading term is v2 = (q-1)^2/4 + z^2",
+   sp.Matrix([len(nondeg) - 1, nondeg[0][al] - R(1, 4), nondeg[0][ga], nondeg[0][be] - 1]))
+NMAX = 5
+vser = Xs**2 / 4 + z**2
+for n in range(3, NMAX + 1):
+    cs = sp.symbols("c%d_0:%d" % (n, n + 1))
+    trial = vser + sum(cs[j] * Xs ** (n - j) * z**j for j in range(n + 1))
+    so = sp.solve(sp.Poly(part(Eq(trial), n), Xs, z).coeffs(), cs, dict=True)
+    assert len(so) == 1 and len(so[0]) == n + 1, so
+    vser = trial.subs(so[0])
+    print("   v_%d =" % n, part(vser, n))
+ok("formal label through degree %d solves the equation through degree %d" % (NMAX, NMAX),
+   sum(part(Eq(vser), n) for n in range(0, NMAX + 1)))
+ok("v_3 = (q-1)^3/64 + 9 (q-1) z^2/16", part(vser, 3) - Xs**3 / 64 - 9 * Xs * z**2 / 16)
+
+eps = sp.symbols("eps", real=True)
+
+def build(N, e):
+    vp = sum(part(vser, n) for n in range(2, N + 1))
+    vc = vp.subs({Xs: q - 1, z: x2})
+    Ps = e * vc**2
+    Bf = (K.cross(grad(Ps)) + K) / q  # rankOneField
+    return vp, vc, Ps, Bf
+
+NC = 3
+vp, vc, Ps, Bf = build(NC, eps)
+pr = p0 - 32 * vc**3 / 3
+print("   structural identities, exact for the label truncated at degree %d (eps a free symbol)" % NC)
+ok("div B = 0", div(Bf))
+ok("B x K = grad Psi", Bf.cross(K) - grad(Ps))
+ok("B . K = A = 1", dot(Bf, K) - 1)
+ok("B . grad v = 0", dot(Bf, grad(vc)))
+ok("grad Psi = a(v) grad v, a(t) = 2 eps t", grad(Ps) - 2 * eps * vc * grad(vc))
+ok("|B|^2 K = A B + a(v) grad v x B", dot(Bf, Bf) * K - Bf - 2 * eps * vc * grad(vc).cross(Bf))
+ok("dv(K) = 0, [K, B] = 0, div K = 0", sp.Matrix([dot(K, grad(vc)), div(K)]).col_join(bracket(K, Bf)))
+ok("v = 0 and dv = 0 on Gamma for every l (so Psi vanishes to fourth order there)",
+   sp.Matrix([at(vc, eta)]).col_join(at(grad(vc), eta)))
+Ecart = Eq(vp).subs({Xs: q - 1, z: x2})
+for e in (1, -1):
+    res = (curl(Bf).cross(Bf) - grad(pr)).subs(eps, e)
+    ok("eps=%+d: (curl B) x B - grad p = -(2 v/q) E grad v, E the residual of the label equation" % e,
+       q * res + 2 * vc * Ecart * grad(vc))
+    ok("eps=%+d: curl B = 16 eps v K + (eps E / q) K" % e,
+       curl(Bf).subs(eps, e) - 16 * e * vc * K - e * Ecart / q * K)
+
+pts = [sp.Matrix([1, 0, 0]), sp.Matrix([R(3, 5), R(4, 5), 0]), sp.Matrix([-R(5, 13), R(12, 13), 0])]
+a1, b1, tt, h = sp.symbols("a1 b1 tt h", real=True)
+for N in (2, 3):
+    for e in (1, -1):
+        vpN, vcN, PsN, BN = build(N, e)
+        FN = dot(BN, BN)
+        lam = dot(curl(BN), BN) / FN  # parallelCurrentCoeff
+        TN = BN / sp.sqrt(FN)  # fieldTangent
+        kapN = jac(TN) * TN  # fieldCurvature
+        VN = TN.cross(kapN)  # Moments.V
+        Vlam = dot(grad(lam), VN)  # Moments.Vlambda
+        glam, gVlam, gF = grad(lam), grad(Vlam), grad(FN)
+        hess = sp.hessian(PsN, list(XX))
+        third = [sp.diff(PsN, XX[i], XX[j], XX[k]) for i in range(3) for j in range(i, 3) for k in range(j, 3)]
+        for P in pts:
+            tag = "N=%d eps=%+d at (%s,%s,0): " % (N, e, P[0], P[1])
+            Nf, Bn = -P, north  # Frenet normal and binormal of eta at this point, curvature 1
+            Wv = Nf  # Moments.W = N / k
+            ok(tag + "core data: |B|^2 = 1, K = B, DT.T = -x, grad|B|^2 = 2 DT.T",
+               sp.Matrix([at(FN, P) - 1]).col_join(at(K - BN, P)).col_join(at(kapN, P) + P)
+               .col_join(at(gF, P) - 2 * at(kapN, P)))
+            ok(tag + "Psi = 0, dPsi = 0, Hess Psi = 0, D^3 Psi = 0",
+               sp.Matrix([at(PsN, P)]).col_join(at(grad(PsN), P)).col_join(at(hess, P).reshape(9, 1))
+               .col_join(sp.Matrix([at(u_, P) for u_ in third])))
+            ok(tag + "DB = D(resonant)", at(jac(BN) - jac(resonant), P))
+            ok(tag + "V = k Bn = e_z", at(VN, P) - Bn)
+            ok(tag + "lambda = 0 (lam)", at(lam, P))
+            ok(tag + "d lambda (W) = 0 (gamma)", dot(at(glam, P), Wv))
+            ok(tag + "V lambda = 0", at(Vlam, P))
+            gv = at(gVlam, P)
+            ok(tag + "alpha = d(V lambda)(V)/8 = 4 eps", dot(gv, at(VN, P)) / 8 - 4 * e)
+            ok(tag + "beta = d(V lambda)(W - 1*V)/8 = -4 eps", dot(gv, Wv - at(VN, P)) / 8 + 4 * e)
+            ok(tag + "constant shear h: beta = d(V lambda)(W - h V)/8 = -4 h eps",
+               dot(gv, Wv - h * at(VN, P)) / 8 + 4 * h * e)
+            line = sp.Poly(sp.expand(at(PsN, P + tt * (a1 * Nf + b1 * Bn))), tt)
+            u_, v_ = a1, b1 + a1  # k = 1, m = 1
+            form = e * (4 * u_**4 + 4 * (-2) * u_**3 * v_ + 6 * R(4, 3) * u_**2 * v_**2
+                        + 4 * (-1) * u_ * v_**3 + v_**4)
+            ok(tag + "D^4 Psi(d^4)/24 = a4 u^4 + 4 b4 u^3 v + 6 c4 u^2 v^2 + 4 d4 u v^3 + e4 v^4",
+               line.coeff_monomial(tt**4) - form)
+            ok(tag + "quartic = eps (a1^2 + b1^2)^2, lower Taylor terms vanish",
+               sp.Matrix([line.coeff_monomial(tt**4) - e * (a1**2 + b1**2) ** 2]
+                         + [line.coeff_monomial(tt**j) for j in range(4)]))
+        ok("N=%d eps=%+d: eta' = B(eta) for every l" % (N, e), sp.diff(eta, l) - at(BN, eta))
+
+print("== C. moment system at w = 1, x = y = 0, m = 1, E = 1/4, lam = gamma = 0, A0 = 1")
+for e in (1, -1):
+    a4, b4, c4, d4, e4 = 4 * e, -2 * e, R(4, 3) * e, -e, e
+    P0, P1, P2, P3 = (3 * b4, 3 * c4, 3 * d4, 3 * e4)
+    E_, m_, w = R(1, 4), 1, 1
+    ok("eps=%+d: energy 0 = E - w/4" % e, E_ - R(w, 4))
+    ok("eps=%+d: first row 0 = w(p1 + 2 p2 m + p3 (m^2 + w^-2)) - alpha" % e,
+       w * (P1 + 2 * P2 * m_ + P3 * (m_**2 + 1)) - 4 * e)
+    ok("eps=%+d: second row 0 = w(p0 + 2 p1 m + p2 (m^2 + w^-2)) - beta" % e,
+       w * (P0 + 2 * P1 * m_ + P2 * (m_**2 + 1)) + 4 * e)
+    ok("eps=%+d: (p0..p3) = eps(-6, 4, -3, 3), the frozen example of 10" % e,
+       sp.Matrix([P0 + 6 * e, P1 - 4 * e, P2 + 3 * e, P3 - 3 * e]))
+
+print("== D. shear gauge: replacing m by m + h and v by v + h u")
+A4, B4, C4, D4, E4, mm, ww, uu, vv = sp.symbols("A4 B4 C4 D4 E4 mm ww uu vv", real=True)
+form0 = A4 * uu**4 + 4 * B4 * uu**3 * vv + 6 * C4 * uu**2 * vv**2 + 4 * D4 * uu * vv**3 + E4 * vv**4
+shifted = sp.Poly(sp.expand(form0.subs(vv, vv - h * uu)), uu, vv)  # same quartic in (u, v + h u)
+nb = shifted.coeff_monomial(uu**3 * vv) / 4
+nc = shifted.coeff_monomial(uu**2 * vv**2) / 6
+nd = shifted.coeff_monomial(uu * vv**3) / 4
+ne = shifted.coeff_monomial(vv**4)
+
+def Dforce(a_, b_, c_, m_):
+    return ww * (a_ + 2 * b_ * m_ + c_ * (m_**2 + ww**-2))
+
+ok("first forcing is invariant", Dforce(nc, nd, ne, mm + h) - Dforce(C4, D4, E4, mm))
+ok("second forcing changes by -h times the first",
+   Dforce(nb, nc, nd, mm + h) - Dforce(B4, C4, D4, mm) + h * Dforce(C4, D4, E4, mm))
+
+print("== %d checks, %d failed" % (TOTAL[0], TOTAL[1]))
+sys.exit(1 if TOTAL[1] else 0)
+# ---- output
+== A. ZeroHessianCircle_witness: B = b*resonant, p = p0, Psi = c, A = b, a = 0, F0 = b^2, A0 = b
+ok    div B = 0
+ok    curl B = 0
+ok    (curl B) x B = grad p
+ok    B . grad s = 0
+ok    B . K = A = b
+ok    grad Psi = B x K
+ok    |B|^2 K = A B + a grad s x B  (a = 0)
+ok    ds(K) = 0
+ok    d|B|^2(K) = 0
+ok    [K, B] = 0
+ok    div K = 0
+ok    rotation: d/dv Phi_v x = K(Phi_v x)
+ok    rotation: Phi_{v+w} = Phi_v o Phi_w
+ok    rotation: det D Phi_v = 1
+ok    rotation: D Phi_v (B) = B o Phi_v
+ok    rotation: s o Phi_v = s
+ok    rotation: |B|^2 o Phi_v = |B|^2
+ok    axis: gamma' = B(gamma), gamma(t) = (cos bt, sin bt, 0)
+ok    axis: q = 1 and s = 0 on Gamma
+ok    axis: |B|^2 = F0 = b^2
+ok    axis: field curvature vector DT.T = -x
+ok    axis: grad |B|^2 = 2 F0 DT.T
+ok    axis: K = (A0/F0) B
+   conclusion of 11 on this example
+ok    lambda = curl B . B / |B|^2 = 0
+ok    eta' = B/|B| at eta(l) = (cos l, sin l, 0)
+ok    |eta''| = 1
+ok    torsion N'.Bn = 0
+ok    circle: (eta - 0).north = 0 and |eta| = 1/kappa = 1
+   conclusion 2 of 09 at b = 1: identity transverse return
+ok    flow of resonant
+ok    xi' = DB(gamma) xi, xi = D flow_t (gamma0) w
+ok    xi(0) = w
+ok    xi(2 pi) - w = -4 pi w0 B(gamma0)
+== B. ZeroHessianMoments_witness: Psi = eps v^2, B = rankOneField Psi, p = p0 - 32 v^3/3
+   quadratic solution {al: 1/6 - sqrt(4 - 9*ga**2)/12, be: sqrt(4 - 9*ga**2)/3 + 2/3}  4 al be - ga^2 = 0
+   quadratic solution {al: sqrt(4 - 9*ga**2)/12 + 1/6, be: 2/3 - sqrt(4 - 9*ga**2)/3}  4 al be - ga^2 = 0
+   quadratic solution {al: 0, be: 0, ga: 0}  4 al be - ga^2 = 0
+   quadratic solution {al: 1/4, be: 1, ga: 0}  4 al be - ga^2 = 1
+ok    the only nondegenerate leading term is v2 = (q-1)^2/4 + z^2
+   v_3 = Xs**3/64 + 9*Xs*z**2/16
+   v_4 = -221*Xs**4/28672 - 249*Xs**2*z**2/3584 - 53*z**4/1792
+   v_5 = 309*Xs**5/65536 + 1865*Xs**3*z**2/57344 - 225*Xs*z**4/28672
+ok    formal label through degree 5 solves the equation through degree 5
+ok    v_3 = (q-1)^3/64 + 9 (q-1) z^2/16
+   structural identities, exact for the label truncated at degree 3 (eps a free symbol)
+ok    div B = 0
+ok    B x K = grad Psi
+ok    B . K = A = 1
+ok    B . grad v = 0
+ok    grad Psi = a(v) grad v, a(t) = 2 eps t
+ok    |B|^2 K = A B + a(v) grad v x B
+ok    dv(K) = 0, [K, B] = 0, div K = 0
+ok    v = 0 and dv = 0 on Gamma for every l (so Psi vanishes to fourth order there)
+ok    eps=+1: (curl B) x B - grad p = -(2 v/q) E grad v, E the residual of the label equation
+ok    eps=+1: curl B = 16 eps v K + (eps E / q) K
+ok    eps=-1: (curl B) x B - grad p = -(2 v/q) E grad v, E the residual of the label equation
+ok    eps=-1: curl B = 16 eps v K + (eps E / q) K
+ok    N=2 eps=+1 at (1,0,0): core data: |B|^2 = 1, K = B, DT.T = -x, grad|B|^2 = 2 DT.T
+ok    N=2 eps=+1 at (1,0,0): Psi = 0, dPsi = 0, Hess Psi = 0, D^3 Psi = 0
+ok    N=2 eps=+1 at (1,0,0): DB = D(resonant)
+ok    N=2 eps=+1 at (1,0,0): V = k Bn = e_z
+ok    N=2 eps=+1 at (1,0,0): lambda = 0 (lam)
+ok    N=2 eps=+1 at (1,0,0): d lambda (W) = 0 (gamma)
+ok    N=2 eps=+1 at (1,0,0): V lambda = 0
+ok    N=2 eps=+1 at (1,0,0): alpha = d(V lambda)(V)/8 = 4 eps
+ok    N=2 eps=+1 at (1,0,0): beta = d(V lambda)(W - 1*V)/8 = -4 eps
+ok    N=2 eps=+1 at (1,0,0): constant shear h: beta = d(V lambda)(W - h V)/8 = -4 h eps
+ok    N=2 eps=+1 at (1,0,0): D^4 Psi(d^4)/24 = a4 u^4 + 4 b4 u^3 v + 6 c4 u^2 v^2 + 4 d4 u v^3 + e4 v^4
+ok    N=2 eps=+1 at (1,0,0): quartic = eps (a1^2 + b1^2)^2, lower Taylor terms vanish
+ok    N=2 eps=+1 at (3/5,4/5,0): core data: |B|^2 = 1, K = B, DT.T = -x, grad|B|^2 = 2 DT.T
+ok    N=2 eps=+1 at (3/5,4/5,0): Psi = 0, dPsi = 0, Hess Psi = 0, D^3 Psi = 0
+ok    N=2 eps=+1 at (3/5,4/5,0): DB = D(resonant)
+ok    N=2 eps=+1 at (3/5,4/5,0): V = k Bn = e_z
+ok    N=2 eps=+1 at (3/5,4/5,0): lambda = 0 (lam)
+ok    N=2 eps=+1 at (3/5,4/5,0): d lambda (W) = 0 (gamma)
+ok    N=2 eps=+1 at (3/5,4/5,0): V lambda = 0
+ok    N=2 eps=+1 at (3/5,4/5,0): alpha = d(V lambda)(V)/8 = 4 eps
+ok    N=2 eps=+1 at (3/5,4/5,0): beta = d(V lambda)(W - 1*V)/8 = -4 eps
+ok    N=2 eps=+1 at (3/5,4/5,0): constant shear h: beta = d(V lambda)(W - h V)/8 = -4 h eps
+ok    N=2 eps=+1 at (3/5,4/5,0): D^4 Psi(d^4)/24 = a4 u^4 + 4 b4 u^3 v + 6 c4 u^2 v^2 + 4 d4 u v^3 + e4 v^4
+ok    N=2 eps=+1 at (3/5,4/5,0): quartic = eps (a1^2 + b1^2)^2, lower Taylor terms vanish
+ok    N=2 eps=+1 at (-5/13,12/13,0): core data: |B|^2 = 1, K = B, DT.T = -x, grad|B|^2 = 2 DT.T
+ok    N=2 eps=+1 at (-5/13,12/13,0): Psi = 0, dPsi = 0, Hess Psi = 0, D^3 Psi = 0
+ok    N=2 eps=+1 at (-5/13,12/13,0): DB = D(resonant)
+ok    N=2 eps=+1 at (-5/13,12/13,0): V = k Bn = e_z
+ok    N=2 eps=+1 at (-5/13,12/13,0): lambda = 0 (lam)
+ok    N=2 eps=+1 at (-5/13,12/13,0): d lambda (W) = 0 (gamma)
+ok    N=2 eps=+1 at (-5/13,12/13,0): V lambda = 0
+ok    N=2 eps=+1 at (-5/13,12/13,0): alpha = d(V lambda)(V)/8 = 4 eps
+ok    N=2 eps=+1 at (-5/13,12/13,0): beta = d(V lambda)(W - 1*V)/8 = -4 eps
+ok    N=2 eps=+1 at (-5/13,12/13,0): constant shear h: beta = d(V lambda)(W - h V)/8 = -4 h eps
+ok    N=2 eps=+1 at (-5/13,12/13,0): D^4 Psi(d^4)/24 = a4 u^4 + 4 b4 u^3 v + 6 c4 u^2 v^2 + 4 d4 u v^3 + e4 v^4
+ok    N=2 eps=+1 at (-5/13,12/13,0): quartic = eps (a1^2 + b1^2)^2, lower Taylor terms vanish
+ok    N=2 eps=+1: eta' = B(eta) for every l
+ok    N=2 eps=-1 at (1,0,0): core data: |B|^2 = 1, K = B, DT.T = -x, grad|B|^2 = 2 DT.T
+ok    N=2 eps=-1 at (1,0,0): Psi = 0, dPsi = 0, Hess Psi = 0, D^3 Psi = 0
+ok    N=2 eps=-1 at (1,0,0): DB = D(resonant)
+ok    N=2 eps=-1 at (1,0,0): V = k Bn = e_z
+ok    N=2 eps=-1 at (1,0,0): lambda = 0 (lam)
+ok    N=2 eps=-1 at (1,0,0): d lambda (W) = 0 (gamma)
+ok    N=2 eps=-1 at (1,0,0): V lambda = 0
+ok    N=2 eps=-1 at (1,0,0): alpha = d(V lambda)(V)/8 = 4 eps
+ok    N=2 eps=-1 at (1,0,0): beta = d(V lambda)(W - 1*V)/8 = -4 eps
+ok    N=2 eps=-1 at (1,0,0): constant shear h: beta = d(V lambda)(W - h V)/8 = -4 h eps
+ok    N=2 eps=-1 at (1,0,0): D^4 Psi(d^4)/24 = a4 u^4 + 4 b4 u^3 v + 6 c4 u^2 v^2 + 4 d4 u v^3 + e4 v^4
+ok    N=2 eps=-1 at (1,0,0): quartic = eps (a1^2 + b1^2)^2, lower Taylor terms vanish
+ok    N=2 eps=-1 at (3/5,4/5,0): core data: |B|^2 = 1, K = B, DT.T = -x, grad|B|^2 = 2 DT.T
+ok    N=2 eps=-1 at (3/5,4/5,0): Psi = 0, dPsi = 0, Hess Psi = 0, D^3 Psi = 0
+ok    N=2 eps=-1 at (3/5,4/5,0): DB = D(resonant)
+ok    N=2 eps=-1 at (3/5,4/5,0): V = k Bn = e_z
+ok    N=2 eps=-1 at (3/5,4/5,0): lambda = 0 (lam)
+ok    N=2 eps=-1 at (3/5,4/5,0): d lambda (W) = 0 (gamma)
+ok    N=2 eps=-1 at (3/5,4/5,0): V lambda = 0
+ok    N=2 eps=-1 at (3/5,4/5,0): alpha = d(V lambda)(V)/8 = 4 eps
+ok    N=2 eps=-1 at (3/5,4/5,0): beta = d(V lambda)(W - 1*V)/8 = -4 eps
+ok    N=2 eps=-1 at (3/5,4/5,0): constant shear h: beta = d(V lambda)(W - h V)/8 = -4 h eps
+ok    N=2 eps=-1 at (3/5,4/5,0): D^4 Psi(d^4)/24 = a4 u^4 + 4 b4 u^3 v + 6 c4 u^2 v^2 + 4 d4 u v^3 + e4 v^4
+ok    N=2 eps=-1 at (3/5,4/5,0): quartic = eps (a1^2 + b1^2)^2, lower Taylor terms vanish
+ok    N=2 eps=-1 at (-5/13,12/13,0): core data: |B|^2 = 1, K = B, DT.T = -x, grad|B|^2 = 2 DT.T
+ok    N=2 eps=-1 at (-5/13,12/13,0): Psi = 0, dPsi = 0, Hess Psi = 0, D^3 Psi = 0
+ok    N=2 eps=-1 at (-5/13,12/13,0): DB = D(resonant)
+ok    N=2 eps=-1 at (-5/13,12/13,0): V = k Bn = e_z
+ok    N=2 eps=-1 at (-5/13,12/13,0): lambda = 0 (lam)
+ok    N=2 eps=-1 at (-5/13,12/13,0): d lambda (W) = 0 (gamma)
+ok    N=2 eps=-1 at (-5/13,12/13,0): V lambda = 0
+ok    N=2 eps=-1 at (-5/13,12/13,0): alpha = d(V lambda)(V)/8 = 4 eps
+ok    N=2 eps=-1 at (-5/13,12/13,0): beta = d(V lambda)(W - 1*V)/8 = -4 eps
+ok    N=2 eps=-1 at (-5/13,12/13,0): constant shear h: beta = d(V lambda)(W - h V)/8 = -4 h eps
+ok    N=2 eps=-1 at (-5/13,12/13,0): D^4 Psi(d^4)/24 = a4 u^4 + 4 b4 u^3 v + 6 c4 u^2 v^2 + 4 d4 u v^3 + e4 v^4
+ok    N=2 eps=-1 at (-5/13,12/13,0): quartic = eps (a1^2 + b1^2)^2, lower Taylor terms vanish
+ok    N=2 eps=-1: eta' = B(eta) for every l
+ok    N=3 eps=+1 at (1,0,0): core data: |B|^2 = 1, K = B, DT.T = -x, grad|B|^2 = 2 DT.T
+ok    N=3 eps=+1 at (1,0,0): Psi = 0, dPsi = 0, Hess Psi = 0, D^3 Psi = 0
+ok    N=3 eps=+1 at (1,0,0): DB = D(resonant)
+ok    N=3 eps=+1 at (1,0,0): V = k Bn = e_z
+ok    N=3 eps=+1 at (1,0,0): lambda = 0 (lam)
+ok    N=3 eps=+1 at (1,0,0): d lambda (W) = 0 (gamma)
+ok    N=3 eps=+1 at (1,0,0): V lambda = 0
+ok    N=3 eps=+1 at (1,0,0): alpha = d(V lambda)(V)/8 = 4 eps
+ok    N=3 eps=+1 at (1,0,0): beta = d(V lambda)(W - 1*V)/8 = -4 eps
+ok    N=3 eps=+1 at (1,0,0): constant shear h: beta = d(V lambda)(W - h V)/8 = -4 h eps
+ok    N=3 eps=+1 at (1,0,0): D^4 Psi(d^4)/24 = a4 u^4 + 4 b4 u^3 v + 6 c4 u^2 v^2 + 4 d4 u v^3 + e4 v^4
+ok    N=3 eps=+1 at (1,0,0): quartic = eps (a1^2 + b1^2)^2, lower Taylor terms vanish
+ok    N=3 eps=+1 at (3/5,4/5,0): core data: |B|^2 = 1, K = B, DT.T = -x, grad|B|^2 = 2 DT.T
+ok    N=3 eps=+1 at (3/5,4/5,0): Psi = 0, dPsi = 0, Hess Psi = 0, D^3 Psi = 0
+ok    N=3 eps=+1 at (3/5,4/5,0): DB = D(resonant)
+ok    N=3 eps=+1 at (3/5,4/5,0): V = k Bn = e_z
+ok    N=3 eps=+1 at (3/5,4/5,0): lambda = 0 (lam)
+ok    N=3 eps=+1 at (3/5,4/5,0): d lambda (W) = 0 (gamma)
+ok    N=3 eps=+1 at (3/5,4/5,0): V lambda = 0
+ok    N=3 eps=+1 at (3/5,4/5,0): alpha = d(V lambda)(V)/8 = 4 eps
+ok    N=3 eps=+1 at (3/5,4/5,0): beta = d(V lambda)(W - 1*V)/8 = -4 eps
+ok    N=3 eps=+1 at (3/5,4/5,0): constant shear h: beta = d(V lambda)(W - h V)/8 = -4 h eps
+ok    N=3 eps=+1 at (3/5,4/5,0): D^4 Psi(d^4)/24 = a4 u^4 + 4 b4 u^3 v + 6 c4 u^2 v^2 + 4 d4 u v^3 + e4 v^4
+ok    N=3 eps=+1 at (3/5,4/5,0): quartic = eps (a1^2 + b1^2)^2, lower Taylor terms vanish
+ok    N=3 eps=+1 at (-5/13,12/13,0): core data: |B|^2 = 1, K = B, DT.T = -x, grad|B|^2 = 2 DT.T
+ok    N=3 eps=+1 at (-5/13,12/13,0): Psi = 0, dPsi = 0, Hess Psi = 0, D^3 Psi = 0
+ok    N=3 eps=+1 at (-5/13,12/13,0): DB = D(resonant)
+ok    N=3 eps=+1 at (-5/13,12/13,0): V = k Bn = e_z
+ok    N=3 eps=+1 at (-5/13,12/13,0): lambda = 0 (lam)
+ok    N=3 eps=+1 at (-5/13,12/13,0): d lambda (W) = 0 (gamma)
+ok    N=3 eps=+1 at (-5/13,12/13,0): V lambda = 0
+ok    N=3 eps=+1 at (-5/13,12/13,0): alpha = d(V lambda)(V)/8 = 4 eps
+ok    N=3 eps=+1 at (-5/13,12/13,0): beta = d(V lambda)(W - 1*V)/8 = -4 eps
+ok    N=3 eps=+1 at (-5/13,12/13,0): constant shear h: beta = d(V lambda)(W - h V)/8 = -4 h eps
+ok    N=3 eps=+1 at (-5/13,12/13,0): D^4 Psi(d^4)/24 = a4 u^4 + 4 b4 u^3 v + 6 c4 u^2 v^2 + 4 d4 u v^3 + e4 v^4
+ok    N=3 eps=+1 at (-5/13,12/13,0): quartic = eps (a1^2 + b1^2)^2, lower Taylor terms vanish
+ok    N=3 eps=+1: eta' = B(eta) for every l
+ok    N=3 eps=-1 at (1,0,0): core data: |B|^2 = 1, K = B, DT.T = -x, grad|B|^2 = 2 DT.T
+ok    N=3 eps=-1 at (1,0,0): Psi = 0, dPsi = 0, Hess Psi = 0, D^3 Psi = 0
+ok    N=3 eps=-1 at (1,0,0): DB = D(resonant)
+ok    N=3 eps=-1 at (1,0,0): V = k Bn = e_z
+ok    N=3 eps=-1 at (1,0,0): lambda = 0 (lam)
+ok    N=3 eps=-1 at (1,0,0): d lambda (W) = 0 (gamma)
+ok    N=3 eps=-1 at (1,0,0): V lambda = 0
+ok    N=3 eps=-1 at (1,0,0): alpha = d(V lambda)(V)/8 = 4 eps
+ok    N=3 eps=-1 at (1,0,0): beta = d(V lambda)(W - 1*V)/8 = -4 eps
+ok    N=3 eps=-1 at (1,0,0): constant shear h: beta = d(V lambda)(W - h V)/8 = -4 h eps
+ok    N=3 eps=-1 at (1,0,0): D^4 Psi(d^4)/24 = a4 u^4 + 4 b4 u^3 v + 6 c4 u^2 v^2 + 4 d4 u v^3 + e4 v^4
+ok    N=3 eps=-1 at (1,0,0): quartic = eps (a1^2 + b1^2)^2, lower Taylor terms vanish
+ok    N=3 eps=-1 at (3/5,4/5,0): core data: |B|^2 = 1, K = B, DT.T = -x, grad|B|^2 = 2 DT.T
+ok    N=3 eps=-1 at (3/5,4/5,0): Psi = 0, dPsi = 0, Hess Psi = 0, D^3 Psi = 0
+ok    N=3 eps=-1 at (3/5,4/5,0): DB = D(resonant)
+ok    N=3 eps=-1 at (3/5,4/5,0): V = k Bn = e_z
+ok    N=3 eps=-1 at (3/5,4/5,0): lambda = 0 (lam)
+ok    N=3 eps=-1 at (3/5,4/5,0): d lambda (W) = 0 (gamma)
+ok    N=3 eps=-1 at (3/5,4/5,0): V lambda = 0
+ok    N=3 eps=-1 at (3/5,4/5,0): alpha = d(V lambda)(V)/8 = 4 eps
+ok    N=3 eps=-1 at (3/5,4/5,0): beta = d(V lambda)(W - 1*V)/8 = -4 eps
+ok    N=3 eps=-1 at (3/5,4/5,0): constant shear h: beta = d(V lambda)(W - h V)/8 = -4 h eps
+ok    N=3 eps=-1 at (3/5,4/5,0): D^4 Psi(d^4)/24 = a4 u^4 + 4 b4 u^3 v + 6 c4 u^2 v^2 + 4 d4 u v^3 + e4 v^4
+ok    N=3 eps=-1 at (3/5,4/5,0): quartic = eps (a1^2 + b1^2)^2, lower Taylor terms vanish
+ok    N=3 eps=-1 at (-5/13,12/13,0): core data: |B|^2 = 1, K = B, DT.T = -x, grad|B|^2 = 2 DT.T
+ok    N=3 eps=-1 at (-5/13,12/13,0): Psi = 0, dPsi = 0, Hess Psi = 0, D^3 Psi = 0
+ok    N=3 eps=-1 at (-5/13,12/13,0): DB = D(resonant)
+ok    N=3 eps=-1 at (-5/13,12/13,0): V = k Bn = e_z
+ok    N=3 eps=-1 at (-5/13,12/13,0): lambda = 0 (lam)
+ok    N=3 eps=-1 at (-5/13,12/13,0): d lambda (W) = 0 (gamma)
+ok    N=3 eps=-1 at (-5/13,12/13,0): V lambda = 0
+ok    N=3 eps=-1 at (-5/13,12/13,0): alpha = d(V lambda)(V)/8 = 4 eps
+ok    N=3 eps=-1 at (-5/13,12/13,0): beta = d(V lambda)(W - 1*V)/8 = -4 eps
+ok    N=3 eps=-1 at (-5/13,12/13,0): constant shear h: beta = d(V lambda)(W - h V)/8 = -4 h eps
+ok    N=3 eps=-1 at (-5/13,12/13,0): D^4 Psi(d^4)/24 = a4 u^4 + 4 b4 u^3 v + 6 c4 u^2 v^2 + 4 d4 u v^3 + e4 v^4
+ok    N=3 eps=-1 at (-5/13,12/13,0): quartic = eps (a1^2 + b1^2)^2, lower Taylor terms vanish
+ok    N=3 eps=-1: eta' = B(eta) for every l
+== C. moment system at w = 1, x = y = 0, m = 1, E = 1/4, lam = gamma = 0, A0 = 1
+ok    eps=+1: energy 0 = E - w/4
+ok    eps=+1: first row 0 = w(p1 + 2 p2 m + p3 (m^2 + w^-2)) - alpha
+ok    eps=+1: second row 0 = w(p0 + 2 p1 m + p2 (m^2 + w^-2)) - beta
+ok    eps=+1: (p0..p3) = eps(-6, 4, -3, 3), the frozen example of 10
+ok    eps=-1: energy 0 = E - w/4
+ok    eps=-1: first row 0 = w(p1 + 2 p2 m + p3 (m^2 + w^-2)) - alpha
+ok    eps=-1: second row 0 = w(p0 + 2 p1 m + p2 (m^2 + w^-2)) - beta
+ok    eps=-1: (p0..p3) = eps(-6, 4, -3, 3), the frozen example of 10
+== D. shear gauge: replacing m by m + h and v by v + h u
+ok    first forcing is invariant
+ok    second forcing changes by -h times the first
+== 205 checks, 0 failed
+# exit 0
