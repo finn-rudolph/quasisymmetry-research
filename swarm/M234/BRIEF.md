@@ -15,6 +15,9 @@ comparisons and M218, M221 and M222 on valuations, coordinate
 derivations and the differential order estimate. Preserve the
 consumer in `MomentFieldDependence` and its exceptional cases.
 
+Use the corrected hypothesis z ≠ 0 and the given place. See
+[the initial review](../M227/REVIEW_initial.md) on the value at zero,
+and the new review on coefficient fields and normalization.
 Aim at the full library statement. Distinguish the leading coefficient
 identities from any assertions about arbitrary higher coefficients.
 Avoid duplicating the existing derivation and valuation proofs.
@@ -28,3 +31,8 @@ module and the work of other lanes untouched. State precisely what each
 remaining open lemma needs and how it is used. Report any mathematical
 issue promptly. Run `swarm/sw lean-pressure M234 check.sh`, commit named
 files and use `swarm/sw sync M234` for the lane files.
+
+## Setup
+
+Opus xhigh, 0-1, 4 GB, worktree `~/Code/mhd_wt/M234`. Time limit
+5 hours from 2026-12-14 14:49 EST.
