@@ -77,33 +77,36 @@ structure InsOk (x : ℕ → ℝ → ℝ) (J : Set ℝ) (d : PressureData) (n : 
 def oneO : OTab := cstO 1 [(1, 0)]
 
 def dotO (n : ℕ) (a b : TTab) : OTab :=
-  addO (addO (mulO n a.N b.N) (mulO n a.L b.L)) (mulO n a.T b.T)
+  addO (addO (mulR n a.N b.N) (mulR n a.L b.L)) (mulR n a.T b.T)
 
 def detO (n : ℕ) (a b c : TTab) : OTab :=
-  addO (addO (mulO n (subO (mulO n a.L b.T) (mulO n a.T b.L)) c.N)
-      (mulO n (subO (mulO n a.T b.N) (mulO n a.N b.T)) c.L))
-    (mulO n (subO (mulO n a.N b.L) (mulO n a.L b.N)) c.T)
+  addO (addO (mulR n (subO (mulR n a.L b.T) (mulR n a.T b.L)) c.N)
+      (mulR n (subO (mulR n a.T b.N) (mulR n a.N b.T)) c.L))
+    (mulR n (subO (mulR n a.N b.L) (mulR n a.L b.N)) c.T)
 
 def XuO (t : TTab) : TTab := ⟨duO t.N, duO t.L, duO t.T⟩
 
 def XvO (t : TTab) : TTab := ⟨dvO t.N, dvO t.L, dvO t.T⟩
 
+/-- The arclength derivative followed by the guard reduction. -/
+def DR (I : Ins) (t : OTab) : OTab := redO (DO I.rs I.cs t)
+
 def XlO (n : ℕ) (I : Ins) (t : TTab) : TTab :=
-  ⟨subO (addO (DO I.rs I.cs t.N) (mulO n I.k t.T)) (mulO n I.τ t.L),
-    addO (DO I.rs I.cs t.L) (mulO n I.τ t.N),
-    subO (addO oneO (DO I.rs I.cs t.T)) (mulO n I.k t.N)⟩
+  ⟨subO (addO (DR I t.N) (mulR n I.k t.T)) (mulR n I.τ t.L),
+    addO (DR I t.L) (mulR n I.τ t.N),
+    subO (addO oneO (DR I t.T)) (mulR n I.k t.N)⟩
 
 def WO (n : ℕ) (I : Ins) (t : TTab) : TTab :=
-  ⟨addO (XlO n I t).N (mulO n I.speed (RO t.N)), addO (XlO n I t).L (mulO n I.speed (RO t.L)),
-    addO (XlO n I t).T (mulO n I.speed (RO t.T))⟩
+  ⟨addO (XlO n I t).N (mulR n I.speed (RO t.N)), addO (XlO n I t).L (mulR n I.speed (RO t.L)),
+    addO (XlO n I t).T (mulR n I.speed (RO t.T))⟩
 
 def PuO (n : ℕ) (I : Ins) (t : TTab) : OTab :=
   subO (dotO n (WO n I t) (XuO t))
-    (mulO n I.density (subO (shiftUO I.radial) (shiftVO I.angular)))
+    (mulR n I.density (subO (shiftUO I.radial) (shiftVO I.angular)))
 
 def PvO (n : ℕ) (I : Ins) (t : TTab) : OTab :=
   subO (dotO n (WO n I t) (XvO t))
-    (mulO n I.density (addO (shiftVO I.radial) (shiftUO I.angular)))
+    (mulR n I.density (addO (shiftVO I.radial) (shiftUO I.angular)))
 
 def eulerO (n : ℕ) (I : Ins) (t : TTab) : OTab :=
   addO (mulO n uO (PuO n I t)) (mulO n vO (PvO n I t))
@@ -123,13 +126,13 @@ def leadingO (I : Ins) : TTab :=
 def bfO (n : ℕ) (I : Ins) (m : ℕ) (t : TTab) : TTab :=
   let tt := mulO B (cstO m [(1, 0)]) (hcO m (eulerO n I t))
   let Y : TTab := ⟨t.N, t.L, subO t.T tt⟩
-  let a := mulO B I.k2i (hcO m (longO n I Y))
+  let a := mulR B I.k2i (hcO m (longO n I Y))
   let Z : TTab := ⟨addO Y.N a, Y.L, Y.T⟩
-  let b := mulO B I.k (intVO (Nat.factorial m) (hcO (m - 1) (jacO n I Z)))
+  let b := mulR B I.k (intVO (Nat.factorial m) (hcO (m - 1) (jacO n I Z)))
   ⟨Z.N, subO Z.L b, Z.T⟩
 
 def freeO (I : Ins) (m : ℕ) (term : OTab) : OTab :=
-  mulO B (cstO (m * (m - 1)) (shiftP ((m + 1 : ℕ) : ℤ) 0 I.nk)) (coeffO (m - 1 - 1) 1 term)
+  mulR B (cstO (m * (m - 1)) (shiftP ((m + 1 : ℕ) : ℤ) 0 I.nk)) (coeffO (m - 1 - 1) 1 term)
 
 def advO (n : ℕ) (I : Ins) (m : ℕ) (t : TTab) : TTab :=
   ⟨(bfO n I m t).N,
@@ -157,16 +160,16 @@ theorem rep_scalar_inv {m : ℕ} (hm : m ≠ 0) {k : ℕ} :
     rw [val_one]
     field_simp
 
-theorem rep_dot {a b : Pressure.Triple} {ta tb : TTab} (ha : RepT x J n a ta) (hb : RepT x J n b tb) :
-    Rep x J n (Pressure.dot a b) (dotO n ta tb) :=
-  rep_add (rep_add (rep_mul ha.1 hb.1) (rep_mul ha.2.1 hb.2.1)) (rep_mul ha.2.2 hb.2.2)
+theorem rep_dot (hG : Guards x J) {a b : Pressure.Triple} {ta tb : TTab} (ha : RepT x J n a ta)
+    (hb : RepT x J n b tb) : Rep x J n (Pressure.dot a b) (dotO n ta tb) :=
+  rep_add (rep_add (rep_mulR hG ha.1 hb.1) (rep_mulR hG ha.2.1 hb.2.1)) (rep_mulR hG ha.2.2 hb.2.2)
 
-theorem rep_det {a b c : Pressure.Triple} {ta tb tc : TTab} (ha : RepT x J n a ta)
+theorem rep_det (hG : Guards x J) {a b c : Pressure.Triple} {ta tb tc : TTab} (ha : RepT x J n a ta)
     (hb : RepT x J n b tb) (hc : RepT x J n c tc) :
     Rep x J n (Pressure.det a b c) (detO n ta tb tc) :=
-  rep_add (rep_add (rep_mul (rep_sub (rep_mul ha.2.1 hb.2.2) (rep_mul ha.2.2 hb.2.1)) hc.1)
-      (rep_mul (rep_sub (rep_mul ha.2.2 hb.1) (rep_mul ha.1 hb.2.2)) hc.2.1))
-    (rep_mul (rep_sub (rep_mul ha.1 hb.2.1) (rep_mul ha.2.1 hb.1)) hc.2.2)
+  rep_add (rep_add (rep_mulR hG (rep_sub (rep_mulR hG ha.2.1 hb.2.2) (rep_mulR hG ha.2.2 hb.2.1)) hc.1)
+      (rep_mulR hG (rep_sub (rep_mulR hG ha.2.2 hb.1) (rep_mulR hG ha.1 hb.2.2)) hc.2.1))
+    (rep_mulR hG (rep_sub (rep_mulR hG ha.1 hb.2.1) (rep_mulR hG ha.2.1 hb.1)) hc.2.2)
 
 theorem rep_Xu {X : Pressure.Triple} {t : TTab} (h : RepT x J (n + 1) X t) :
     RepT x J n (Pressure.Xu X) (XuO t) :=
@@ -178,26 +181,26 @@ theorem rep_Xv {X : Pressure.Triple} {t : TTab} (h : RepT x J (n + 1) X t) :
 
 theorem rep_Xl (hI : InsOk x J d n I) {X : Pressure.Triple} {t : TTab} (h : RepT x J n X t) :
     RepT x J n (Pressure.Xl d X) (XlO n I t) :=
-  ⟨rep_sub (rep_add (rep_D hI.env h.1) (rep_mul (hI.k n) h.2.2)) (rep_mul (hI.τ n) h.2.1),
-    rep_add (rep_D hI.env h.2.1) (rep_mul (hI.τ n) h.1),
-    rep_sub (rep_add rep_one (rep_D hI.env h.2.2)) (rep_mul (hI.k n) h.1)⟩
+  ⟨rep_sub (rep_add (rep_red hI.env.guards (rep_D hI.env h.1)) (rep_mulR hI.env.guards (hI.k n) h.2.2)) (rep_mulR hI.env.guards (hI.τ n) h.2.1),
+    rep_add (rep_red hI.env.guards (rep_D hI.env h.2.1)) (rep_mulR hI.env.guards (hI.τ n) h.1),
+    rep_sub (rep_add rep_one (rep_red hI.env.guards (rep_D hI.env h.2.2))) (rep_mulR hI.env.guards (hI.k n) h.1)⟩
 
 theorem rep_W (hI : InsOk x J d n I) {X : Pressure.Triple} {t : TTab} (h : RepT x J n X t) :
     RepT x J n (Pressure.W d X) (WO n I t) :=
-  ⟨rep_add (rep_Xl hI h).1 (rep_mul hI.speed (rep_R h.1)),
-    rep_add (rep_Xl hI h).2.1 (rep_mul hI.speed (rep_R h.2.1)),
-    rep_add (rep_Xl hI h).2.2 (rep_mul hI.speed (rep_R h.2.2))⟩
+  ⟨rep_add (rep_Xl hI h).1 (rep_mulR hI.env.guards hI.speed (rep_R h.1)),
+    rep_add (rep_Xl hI h).2.1 (rep_mulR hI.env.guards hI.speed (rep_R h.2.1)),
+    rep_add (rep_Xl hI h).2.2 (rep_mulR hI.env.guards hI.speed (rep_R h.2.2))⟩
 
 theorem rep_Pu (hI : InsOk x J d n I) {X : Pressure.Triple} {t : TTab} (h : RepT x J (n + 1) X t) :
     Rep x J n (Pressure.Pu d X) (PuO n I t) :=
-  rep_sub (rep_dot (rep_W hI (h.mono (by omega))) (rep_Xu h))
-    (rep_mul hI.density (rep_sub ((rep_shiftU hI.radial).mono (by have := hI.pos; omega))
+  rep_sub (rep_dot hI.env.guards (rep_W hI (h.mono (by omega))) (rep_Xu h))
+    (rep_mulR hI.env.guards hI.density (rep_sub ((rep_shiftU hI.radial).mono (by have := hI.pos; omega))
       ((rep_shiftV hI.angular).mono (by have := hI.pos; omega))))
 
 theorem rep_Pv (hI : InsOk x J d n I) {X : Pressure.Triple} {t : TTab} (h : RepT x J (n + 1) X t) :
     Rep x J n (Pressure.Pv d X) (PvO n I t) :=
-  rep_sub (rep_dot (rep_W hI (h.mono (by omega))) (rep_Xv h))
-    (rep_mul hI.density (rep_add ((rep_shiftV hI.radial).mono (by have := hI.pos; omega))
+  rep_sub (rep_dot hI.env.guards (rep_W hI (h.mono (by omega))) (rep_Xv h))
+    (rep_mulR hI.env.guards hI.density (rep_add ((rep_shiftV hI.radial).mono (by have := hI.pos; omega))
       ((rep_shiftU hI.angular).mono (by have := hI.pos; omega))))
 
 theorem rep_euler (hI : InsOk x J d n I) {X : Pressure.Triple} {t : TTab} (h : RepT x J (n + 1) X t) :
@@ -206,11 +209,11 @@ theorem rep_euler (hI : InsOk x J d n I) {X : Pressure.Triple} {t : TTab} (h : R
 
 theorem rep_long (hI : InsOk x J d n I) {X : Pressure.Triple} {t : TTab} (h : RepT x J n X t) :
     Rep x J n (Pressure.longResidual d X) (longO n I t) :=
-  rep_sub (rep_dot (rep_W hI h) (rep_Xl hI h)) (rep_mul hI.density hI.longitudinal)
+  rep_sub (rep_dot hI.env.guards (rep_W hI h) (rep_Xl hI h)) (rep_mul hI.density hI.longitudinal)
 
 theorem rep_jac (hI : InsOk x J d n I) {X : Pressure.Triple} {t : TTab} (h : RepT x J (n + 1) X t) :
     Rep x J n (Pressure.jacResidual d X) (jacO n I t) :=
-  rep_sub (rep_det (rep_Xu h) (rep_Xv h) (rep_Xl hI (h.mono (by omega)))) hI.density
+  rep_sub (rep_det hI.env.guards (rep_Xu h) (rep_Xv h) (rep_Xl hI (h.mono (by omega)))) hI.density
 
 theorem rep_terminal (hI : InsOk x J d n I) {X : Pressure.Triple} {t : TTab} {m : ℕ}
     (h : RepT x J (n + 1) X t) (hm : m ≤ n) (hm1 : 1 ≤ m) :
@@ -234,9 +237,9 @@ theorem rep_bf (hI : InsOk x J d n I) {X : Pressure.Triple} {t : TTab} {m : ℕ}
       ⟨t.N, t.L, subO t.T (mulO B (cstO m [(1, 0)]) (hcO m (eulerO n I t)))⟩ :=
     ⟨h.1, h.2.1, rep_sub h.2.2 (rep_mul (rep_scalar_inv (by omega))
       (rep_hc (rep_euler hI (h.mono (by omega))) hm))⟩
-  have hZ := And.intro (rep_add hY.1 (rep_mul (hI.k2i B)
+  have hZ := And.intro (rep_add hY.1 (rep_mulR hI.env.guards (hI.k2i B)
     (rep_hc (n' := B) (rep_long hI (hY.mono (by omega))) hm))) hY.2
-  exact ⟨hZ.1, rep_sub hZ.2.1 (rep_mul (hI.k B) (rep_intV (n := 63)
+  exact ⟨hZ.1, rep_sub hZ.2.1 (rep_mulR hI.env.guards (hI.k B) (rep_intV (n := 63)
     (rep_hc (rep_jac hI (RepT.mono hZ (by omega))) (by omega)))), hZ.2.2⟩
 
 theorem free_eq (d : PressureData) (m : ℕ) (Y : Pressure.Triple) :
@@ -256,7 +259,7 @@ theorem rep_free (hI : InsOk x J d n I) {Y : Pressure.Triple} {tt : OTab} {m k :
     (hterm : Rep x J k (Pressure.terminal d Y m) tt) (hk : m - 1 - 1 + 1 ≤ k) (hm : 2 ≤ m) :
     Rep x J B (Pressure.axial (Pressure.free d m Y)) (freeO I m tt) := by
   rw [free_eq, Pressure.axial, map_mul]
-  refine rep_mul (rep_axial fun l hl => ?_) (rep_coeff hterm hk)
+  refine rep_mulR hI.env.guards (rep_axial fun l hl => ?_) (rep_coeff hterm hk)
   rw [val_shiftP, ← hI.nk l hl]
   have h0 : ((m * (m - 1) : ℕ) : ℝ) ≠ 0 := by
     have : m * (m - 1) ≠ 0 := Nat.mul_ne_zero (by omega) (by omega)

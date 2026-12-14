@@ -60,7 +60,7 @@ def pilotP : PIns where
   bm := fun j => if j = 1 then var 20 else var 22
 
 /-- `τ = T0 + I2 - nu ki²`. -/
-def pilotTau : CPoly := [(1, 256 ^ 12), (1, 256 ^ 35), (-1, 256 ^ 2 + 256 ^ 1 + 256 ^ 1)]
+def pilotTau : CPoly := [(-1, 256 ^ 2 + 256 ^ 1 + 256 ^ 1), (1, 256 ^ 12), (1, 256 ^ 35)]
 
 /-- `σ = -x ni`. -/
 def pilotSigma : CPoly := [(-1, 256 ^ 4 + 256 ^ 3)]
@@ -146,6 +146,7 @@ theorem pilot_env (h : d.RegularOn J) (hR : d.RatesOn J) :
   smooth := contDiffOn_vars h
   rates := fun c hc l hl => (rates_at h hR hl c hc).symm
   consts := fun j hj l hl => consts_at h hR hl j hj
+  guards := fun _ hl => guards_at h hl
 
 theorem pilot_k {m : ℕ} : Rep (vars d) J m (Pressure.axial d.k) (cO (var 0)) :=
   rep_axial fun l _ => by rw [val_var, Nat.cast_one, one_mul]; rfl

@@ -80,10 +80,20 @@ def smulT (c : ℤ) (T : Table) : Table := T.map fun t => (t.1, shiftP c 0 t.2)
 
 def negT (T : Table) : Table := T.map fun t => (t.1, negP t.2)
 
+/-- Merge the entry `e` into a table: an entry with the same key gets the coefficients of `e` added
+(`addP`). -/
+def insT (e : (ℕ × ℕ) × CPoly) : Table → Table
+  | [] => [e]
+  | f :: T => bif Nat.beq e.1.1 f.1.1 && Nat.beq e.1.2 f.1.2 then (f.1, addP e.2 f.2) :: T
+      else f :: insT e T
+
+/-- One entry per key (keeps the tables small: without it the entries multiply along the recursion). -/
+def normT (T : Table) : Table := T.foldr insT []
+
 def addO : OTab → OTab → OTab
   | some (N₁, T₁), some (N₂, T₂) =>
-    bif Nat.beq N₁ N₂ then some (N₁, T₁ ++ T₂)
-    else some (N₁ * N₂, smulT (N₂ : ℤ) T₁ ++ smulT (N₁ : ℤ) T₂)
+    bif Nat.beq N₁ N₂ then some (N₁, normT (T₁ ++ T₂))
+    else some (N₁ * N₂, normT (smulT (N₂ : ℤ) T₁ ++ smulT (N₁ : ℤ) T₂))
   | _, _ => none
 
 def negO : OTab → OTab
@@ -109,7 +119,7 @@ def mulOk (T₁ T₂ : Table) : Bool :=
 /-- The product, truncated at total degree `n` (the kernel never forms the dropped products). -/
 def mulO (n : ℕ) : OTab → OTab → OTab
   | some (N₁, T₁), some (N₂, T₂) =>
-    bif mulOk T₁ T₂ then some (N₁ * N₂, thT n (mulAll T₁ T₂)) else none
+    bif mulOk T₁ T₂ then some (N₁ * N₂, normT (thT n (mulAll T₁ T₂))) else none
   | _, _ => none
 
 def powO (n : ℕ) (t : OTab) : ℕ → OTab
@@ -166,6 +176,29 @@ def shiftUO : OTab → OTab := Option.map fun a => (a.1, shiftUT a.2)
 
 /-- Multiplication by `v`. -/
 def shiftVO : OTab → OTab := Option.map fun a => (a.1, shiftVT a.2)
+
+/-- `min (digit m i) (digit m j)`. -/
+def minD (i j m : ℕ) : ℕ :=
+  bif Nat.ble (Nat.mod (Nat.div m (Nat.pow 256 i)) 256) (Nat.mod (Nat.div m (Nat.pow 256 j)) 256)
+  then Nat.mod (Nat.div m (Nat.pow 256 i)) 256 else Nat.mod (Nat.div m (Nat.pow 256 j)) 256
+
+/-- The code `m` with `min (digit i, digit j)` factors `x i x j` removed. -/
+def cancelCode (i j m : ℕ) : ℕ :=
+  Nat.sub (Nat.sub m (Nat.mul (minD i j m) (Nat.pow 256 j))) (Nat.mul (minD i j m) (Nat.pow 256 i))
+
+/-- **The guard reduction** of a code: `k ki = 1` (variables `0, 1`) and `nu ni = 1` (variables `2, 3`). -/
+def redCode (m : ℕ) : ℕ := cancelCode 2 3 (cancelCode 0 1 m)
+
+/-- The guard reduction of every code, re-sorted and merged by insertion from the right. -/
+def redP (p : CPoly) : CPoly :=
+  List.rec (motive := fun _ => CPoly) [] (fun t _ r => addAux (t.1, redCode t.2) (fun ys => ys) r) p
+
+def redT (T : Table) : Table := T.map fun t => (t.1, redP t.2)
+
+def redO : OTab → OTab := Option.map fun a => (a.1, redT a.2)
+
+/-- The product followed by the guard reduction. -/
+def mulR (n : ℕ) (a b : OTab) : OTab := redO (mulO n a b)
 
 /-- The sum of `G 0, …, G (k - 1)`. -/
 def sumO (G : ℕ → OTab) : ℕ → OTab
@@ -246,6 +279,30 @@ theorem val_negP (P : CPoly) : val x l (negP P) = - val x l P := by
   simp [val, eval_negP]
 
 theorem val_one : val x l [(1, 0)] = 1 := by simp [val, mono_zero]
+
+theorem val_addP (P Q : CPoly) : val x l (addP P Q) = val x l P + val x l Q := by
+  simp [val, eval_addP]
+
+theorem tpoly_insT (e : (ℕ × ℕ) × CPoly) (T : Table) : tpoly x l (insT e T) = tpoly x l (e :: T) := by
+  induction T with
+  | nil => rfl
+  | cons f T ih =>
+    simp only [insT]
+    cases hb : (Nat.beq e.1.1 f.1.1 && Nat.beq e.1.2 f.1.2)
+    · simp only [cond_false]
+      rw [tpoly_cons, ih, tpoly_cons, tpoly_cons, tpoly_cons]
+      abel
+    · simp only [cond_true]
+      simp only [Bool.and_eq_true, Nat.beq_eq] at hb
+      rw [tpoly_cons, tpoly_cons, tpoly_cons, val_addP, map_add, hb.1, hb.2]
+      abel
+
+theorem tpoly_normT (T : Table) : tpoly x l (normT T) = tpoly x l T := by
+  induction T with
+  | nil => rfl
+  | cons e T ih =>
+    simp only [normT, List.foldr_cons] at ih ⊢
+    rw [tpoly_insT, tpoly_cons, ih, tpoly_cons]
 
 theorem tpoly_smulT (c : ℤ) (T : Table) : tpoly x l (smulT c T) = C (c : ℝ) * tpoly x l T := by
   induction T with
@@ -496,7 +553,7 @@ theorem rep_add (h₁ : Rep x J n f t) (h₂ : Rep x J n g s) : Rep x J n (f + g
   simp only [addO]
   cases hb : Nat.beq N₁ N₂
   · intro l hl
-    rw [tpoly_append, tpoly_smulT, tpoly_smulT, map_add, mul_add]
+    rw [tpoly_normT, tpoly_append, tpoly_smulT, tpoly_smulT, map_add, mul_add]
     have e1 : C ((N₁ * N₂ : ℕ) : ℝ) * evl l f = C ((N₂ : ℤ) : ℝ) * (C (N₁ : ℝ) * evl l f) := by
       rw [← mul_assoc, ← C_mul]; push_cast; ring_nf
     have e2 : C ((N₁ * N₂ : ℕ) : ℝ) * evl l g = C ((N₁ : ℤ) : ℝ) * (C (N₂ : ℝ) * evl l g) := by
@@ -506,7 +563,7 @@ theorem rep_add (h₁ : Rep x J n f t) (h₂ : Rep x J n g s) : Rep x J n (f + g
   · have he : N₁ = N₂ := Nat.eq_of_beq_eq_true hb
     subst he
     intro l hl
-    rw [tpoly_append, map_add, mul_add]
+    rw [tpoly_normT, tpoly_append, map_add, mul_add]
     exact (h₁ l hl).add (h₂ l hl)
 
 theorem rep_neg (h : Rep x J n f t) : Rep x J n (-f) (negO t) := by
@@ -530,7 +587,74 @@ theorem rep_mul (h₁ : Rep x J n f t) (h₂ : Rep x J n g s) : Rep x J n (f * g
       rw [map_mul]; push_cast; rw [C_mul]; ring
     rw [e]
     refine ((h₁ l hl).mul (h₂ l hl)).trans fun i j hij => ?_
-    rw [coeff_tpoly_thT, ite_eq_left hij, tpoly_mulAll _ _ hb]
+    rw [tpoly_normT, coeff_tpoly_thT, ite_eq_left hij, tpoly_mulAll _ _ hb]
+
+theorem lt_of_ble_false' {a b : ℕ} (h : Nat.ble a b = false) : b < a := by
+  by_contra hc
+  rw [Nat.ble_eq_true_of_le (by omega)] at h
+  exact Bool.false_ne_true h.symm
+
+/-- The guards `k ki = 1`, `nu ni = 1` (variables `0, 1` and `2, 3`) on `J`. -/
+def Guards (x : ℕ → ℝ → ℝ) (J : Set ℝ) : Prop := ∀ l ∈ J, x 0 l * x 1 l = 1 ∧ x 2 l * x 3 l = 1
+
+theorem minD_eq (i j m : ℕ) : minD i j m = min (digit m i) (digit m j) := by
+  have hi : Nat.mod (Nat.div m (Nat.pow 256 i)) 256 = digit m i := rfl
+  have hj : Nat.mod (Nat.div m (Nat.pow 256 j)) 256 = digit m j := rfl
+  unfold minD
+  rw [hi, hj]
+  cases h : Nat.ble (digit m i) (digit m j)
+  · have := lt_of_ble_false' h
+    simp only [Bool.cond_false]
+    omega
+  · have := Nat.le_of_ble_eq_true h
+    simp only [Bool.cond_true]
+    omega
+
+theorem mono_cancelCode (y : ℕ → ℝ) {i j : ℕ} (hij : i ≠ j) (hy : y i * y j = 1) (m : ℕ) :
+    mono y (cancelCode i j m) = mono y m ∧ ∀ l, l ≠ i → l ≠ j → digit (cancelCode i j m) l = digit m l := by
+  have hc : cancelCode i j m = m - minD i j m * 256 ^ j - minD i j m * 256 ^ i := rfl
+  rw [hc, minD_eq]
+  set c := min (digit m i) (digit m j)
+  obtain ⟨h1, h2⟩ := QS.RowLiftAlt.mono_sub_units y (j := j) c m (min_le_right _ _)
+  obtain ⟨h3, h4⟩ := QS.RowLiftAlt.mono_sub_units y (j := i) c (m - c * 256 ^ j)
+    (by rw [h2 i hij]; exact min_le_left _ _)
+  refine ⟨?_, fun l hli hlj => by rw [h4 l hli, h2 l hlj]⟩
+  rw [h1, h3, mul_assoc, ← mul_pow, hy, one_pow, mul_one]
+
+theorem mono_redCode (y : ℕ → ℝ) (h01 : y 0 * y 1 = 1) (h23 : y 2 * y 3 = 1) (m : ℕ) :
+    mono y (redCode m) = mono y m := by
+  unfold redCode
+  rw [(mono_cancelCode y (by norm_num) h23 _).1, (mono_cancelCode y (by norm_num) h01 _).1]
+
+theorem val_redP {l : ℝ} (hg : x 0 l * x 1 l = 1 ∧ x 2 l * x 3 l = 1) (p : CPoly) : val x l (redP p) = val x l p := by
+  unfold val
+  induction p with
+  | nil => rfl
+  | cons t p ih =>
+    show QS.Cert.eval _ (addAux (t.1, redCode t.2) (fun ys => ys) (redP p)) = _
+    rw [eval_addAux _ _ (fun ys => ys) 0 (fun zs => by simp), ih, eval_cons,
+      mono_redCode (fun k => x k l) hg.1 hg.2]
+    ring
+
+theorem tpoly_redT {l : ℝ} (hg : x 0 l * x 1 l = 1 ∧ x 2 l * x 3 l = 1) (T : Table) :
+    tpoly x l (redT T) = tpoly x l T := by
+  induction T with
+  | nil => rfl
+  | cons t T ih =>
+    simp only [redT, List.map_cons] at ih ⊢
+    rw [tpoly_cons, tpoly_cons, ih, val_redP hg]
+
+theorem rep_red (hG : Guards x J) (h : Rep x J n f t) : Rep x J n f (redO t) := by
+  rcases t with _ | ⟨N, T⟩
+  · trivial
+  · intro l hl
+    show TEq n _ (tpoly x l (redT T))
+    rw [tpoly_redT (hG l hl)]
+    exact h l hl
+
+theorem rep_mulR (hG : Guards x J) (h₁ : Rep x J n f t) (h₂ : Rep x J n g s) :
+    Rep x J n (f * g) (mulR n t s) :=
+  rep_red hG (rep_mul h₁ h₂)
 
 theorem rep_pow (h : Rep x J n f t) (k : ℕ) : Rep x J n (f ^ k) (powO n t k) := by
   induction k with
@@ -885,6 +1009,7 @@ structure Env (x : ℕ → ℝ → ℝ) (J : Set ℝ) (rs : List (ℕ × CPoly))
   smooth : ∀ i, ContDiffOn ℝ ∞ (x i) J
   rates : ∀ c ∈ rs, ∀ l ∈ J, deriv (x c.1) l = val x l c.2
   consts : ∀ j ∈ cs, ∀ l ∈ J, deriv (x j) l = 0
+  guards : Guards x J
 
 theorem addP_negP_self (P : CPoly) : addP P (negP P) = [] := by
   induction P with
