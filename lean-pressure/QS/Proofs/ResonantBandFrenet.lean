@@ -21,9 +21,9 @@ With `T = B/|B|` and `f = log |B| = ½ log F` (S6 lines 662–670): `|T| = 1`; `
 `F K = c B` and `K·∇F = 0`) gives `T ⊥ ∇f`; `∇f ≠ 0` is `strengthGrad_ne_zero`; `div T = 0`; and
 with `dp = 0` the force balance gives `DB(B) = ∇F/2`, hence `∇_T T = ∇F/(2F) = ∇f`. This is
 `frenetHyp_band`. By `FrenetHyp.toFrameHyp` (`ResonantBandTwist.lean`) the frame hypotheses of the
-direct finish then follow from `x = τ = λ = 0`, which is the named open lemma
-`frenet_scalars_eq_zero` (S6 702–718, Q5 §3b: the moment argument gives `x = y = 0`, closure gives
-`τ = λ = 0`). -/
+direct finish then follow from `x = τ = λ = 0`. Closure (`ResonantBandClosure.lean`, via companion
+08) gives `τ = λ = 0` from `x = 0` and `y = τ - λ/2 = 0`, which is the named open lemma
+`frenet_moment` (S6 690–712, Q5 §3b: the moment argument gives `x = y = 0`). -/
 
 public section
 
@@ -43,19 +43,18 @@ def unitField (B : E3 → E3) (y : E3) : E3 := ‖B y‖⁻¹ • B y
 /-- `f = log |B| = ½ log F`. -/
 def logStrength (B : E3 → E3) (y : E3) : ℝ := 2⁻¹ * Real.log (strengthSq B y)
 
-/-- **Open (named) lemma.** S6 702–718, Q5 §3b: on the band over an open interval of zero phase
-speed, `x = k'/k`, the Frenet torsion `τ` and `λ = curl T · T` of the field lines vanish. (S6: the
-moment argument gives `x = y = 0` with `y = τ - λ/2`, and a closed curve of constant curvature and
-torsion is a circle, so `τ = λ = 0`.) -/
-theorem frenet_scalars_eq_zero : ∀ (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ),
+/-- **Open (named) lemma.** S6 690–712, Q5 §3b (the moment argument): on the band over an open
+interval of zero phase speed, `x = k'/k = 0` and `y = τ - λ/2 = 0`, with `τ` the Frenet torsion of
+the field lines and `λ = curl T · T`. (Closure then gives `τ = λ = 0`: `closure_of_moment`.) -/
+theorem frenet_moment : ∀ (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ),
     IsRegularBand V B p s I → HasAngularLeaves V B s I →
       ∀ (Φ : ℝ → E3 → E3) (K : E3 → E3) (Ψ : E3 → ℝ) (A a : ℝ → ℝ),
         IsRegularAngularAction V B s I Φ K Ψ A a →
           ∀ D : Set ℝ, IsBandInterval I D → (∀ t ∈ D, a t = 0) →
             ∀ x ∈ V, s x ∈ D →
               frenetRate (unitField B) (logStrength B) x = 0 ∧
-                frenetTorsion (unitField B) (logStrength B) x = 0 ∧
-                frenetTwist (unitField B) x = 0 := sorry
+                2 * frenetTorsion (unitField B) (logStrength B) x = frenetTwist (unitField B) x :=
+  sorry
 
 theorem strengthSq_apply (y : E3) : strengthSq B y = ‖B y‖ ^ 2 := rfl
 
@@ -229,15 +228,6 @@ theorem frenetHyp_band (hband : IsRegularBand V B p s I)
       (strengthGrad_ne_zero hband hleaves hact hD hzero hy.1 hy.2)
     rw [strengthSq_apply]
     exact pow_ne_zero 2 (hn0 y hy)
-
-/-- The frame hypotheses of the direct finish on the band over `D`, from the open lemma
-`frenet_scalars_eq_zero`. -/
-theorem frameHyp_band (hband : IsRegularBand V B p s I)
-    (hleaves : HasAngularLeaves V B s I) (hact : IsRegularAngularAction V B s I Φ K Ψ A a)
-    {D : Set ℝ} (hD : IsBandInterval I D) (hzero : ∀ t ∈ D, a t = 0) :
-    FrameHyp {y | y ∈ V ∧ s y ∈ D} (unitField B) (logStrength B) :=
-  (frenetHyp_band hband hleaves hact hD hzero).toFrameHyp fun y hy =>
-    frenet_scalars_eq_zero V B p s I hband hleaves Φ K Ψ A a hact D hD hzero y hy.1 hy.2
 
 end
 

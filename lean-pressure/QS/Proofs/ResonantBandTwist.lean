@@ -79,6 +79,20 @@ def frenetTorsion (T : E3 → E3) (f : E3 → ℝ) (y : E3) : ℝ :=
 /-- `λ = ⟨curl T, T⟩` (S6: `curl T · T = λ`). -/
 def frenetTwist (T : E3 → E3) (y : E3) : ℝ := inner ℝ (curl T y) (T y)
 
+theorem frenetRate_apply (T : E3 → E3) (f : E3 → ℝ) (y : E3) :
+    frenetRate T f y =
+      inner ℝ (gradient f y) (fderiv ℝ (gradient f) y (T y)) / ‖gradient f y‖ ^ 2 := by
+  rw [frenetRate]
+
+theorem frenetTorsion_apply (T : E3 → E3) (f : E3 → ℝ) (y : E3) :
+    frenetTorsion T f y =
+      inner ℝ (fderiv ℝ (gradient f) y (T y)) (‖gradient f y‖⁻¹ • cross (T y) (gradient f y)) /
+        ‖gradient f y‖ := by
+  rw [frenetTorsion]
+
+theorem frenetTwist_apply (T : E3 → E3) (y : E3) : frenetTwist T y = inner ℝ (curl T y) (T y) := by
+  rw [frenetTwist]
+
 namespace FrenetHyp
 
 variable {W : Set E3} {T : E3 → E3} {f : E3 → ℝ} (h : FrenetHyp W T f) {y : E3}
