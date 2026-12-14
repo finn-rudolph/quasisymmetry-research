@@ -184,3 +184,26 @@ roughly halves wall time against the ten-file calculation and lowers
 peak process memory. Actual project savings depend on which of the
 original stages are needed elsewhere. In particular, compiling both
 proofs still incurs the cost of the original stages.
+
+## The remaining quartic input in the pilot
+
+[Job 33064148](../cluster_out/M213_full_check/full_check_33064148.txt)
+used the project at `3a5e111` with the four proofs in M213's patch and
+a private copy of the earlier `3a42ddd` build. All four source hashes
+match the proofs at `7e428fb`. The eight-core project check took
+451 seconds. The whole allocation including the separate axiom audit
+took 490 seconds. The Slurm batch step reported 44,497,960 KiB peak
+resident memory (42.44 GiB). This is an incremental project build
+with cached Mathlib. The two large degree-four checks run in parallel.
+
+The build checked 6,082 declarations. The dedicated audit of
+`QS.PressureInput.c43_input` and `QS.PressureInput.inputIdentification`
+reported exactly the three standard axioms. This establishes the
+algebraic identification for the pilot. The physical derivation of 19
+and the independent replays of these large proofs remain separate work.
+
+The earlier test of B reached Lean's default heartbeat limit.
+[Job 33062416](../cluster_out/M213_stageb/stageb_33062416.txt) checked
+the same expression with a higher limit in 232 seconds and 27.8 GiB
+peak process memory. In the assembled proof, this limit is scoped
+to the B calculation.

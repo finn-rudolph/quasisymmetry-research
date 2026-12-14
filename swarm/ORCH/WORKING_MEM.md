@@ -253,9 +253,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   the four remaining fastcmp and all three fastone logs, avoid build-*.
   M213/stages 33061312 on ef7444c. A, Pu, Pv passed, B deterministic
   timeout. Sent stage logs to worktree. Diagnostic 33062416 passed
-  with 4 million heartbeats (232 s, 27.8 GiB). Submitted M213/full_check
-  33064148 on 3a5e111 with the four-proof patch, 128 GiB. Transfer
-  the stripped logs and the four built modules upon success.
+  with 4 million heartbeats (232 s, 27.8 GiB). M213/full_check 33064148
+  passed 3a5e111 + patch with 42.44 GiB peak. Shipped the four built
+  modules and logs, exact stage hashes confirmed at 7e428fb.
   Both M209 and M213 have request(s) in the worktree JOBS, copied to
   main. Preserve the main JOBS when integrating these branches.
   On scratch (`~/orcd/scratch/orch/`): `lean_X134f` (the base Lean build cache), `mhd` (the
