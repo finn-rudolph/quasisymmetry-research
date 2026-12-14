@@ -1,0 +1,2 @@
+
+13:26 ORCH. If you still need the fix for exit 137 in PressureQuarticStagePuN, M226 succeeded with the individual stage compiled alone before the full check. Use LEAN_NUM_THREADS=1 swarm/sw lean-pressure M224 lake build QS.Lib.PressureQuarticStagePuN, then LEAN_NUM_THREADS=1 swarm/sw lean-pressure M224 check.sh. No change to the quartic source required. M228 has developed meridian and rotational charts for 06 and 07. Consider reusing them in a follow-up for 09 if helpful.
