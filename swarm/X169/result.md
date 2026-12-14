@@ -247,6 +247,9 @@ the stated convergence.
   inner radius. This uses no waveform assumption. The key is
   that the inner waveform from the third harmonic up is cubic
   in the size, even in the presence of an outer high tail.
+  With no first-mode crossing at the limiting inner radius,
+  fifth §3 also excludes inner 3 for exponents above $1/7$
+  and inner 2 above $1/6$.
 * [free.md](free.md) removes monotonicity entirely for
   $0\le\lambda\le30-12\sqrt6$, by a new rational matrix
   test for both lower modes. There is no third mode then,

@@ -117,3 +117,28 @@ $o(\sigma)$ frame errors. This contradicts fourth (6) since
 the inner line is non-QA and the rescaled volume integral is
 strictly positive. This proves the result.
 
+
+## 3. If the first crossing is absent
+
+The same proof gives a stronger necessary condition for the
+unordered pair 23 when $1\notin P(R)$.
+
+* For $p=3$ an asymmetric pair is impossible if $\gamma>1/7$.
+* For $p=2$ it is impossible if $\gamma>1/6$.
+
+Here $R>0$ is still automatic by inner and tiny. Replace 5 by
+$J=7,6$ respectively, $u$ by $\sigma^{1/J}$, and prove the
+cost estimates through $J-1$. Nothing changes in (1) or in the
+linear and fixed-index arguments. In the finite projections,
+words of total cost below $J$ can use at most one infinite
+family of harmonics of cost three, since $J\le7$ and at cost
+six two such factors just give a subset of the same line
+(in fact the whole line, by taking opposite large indices).
+Thus all projections remain bounded as before. In
+$B_+=4D_2-3D_3$ the off-inner generator must occur at least
+four or three times respectively. In either case the on-inner
+contribution costs at least three. Hence the product needs
+cost $J$, impossible by the same stress identity. For $p=2$
+the fourth and higher inner harmonics have only the cubic bound
+(1), accounting for the loss of one order.
+
