@@ -228,13 +228,16 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - M229 on the bracket in 09 after M216, then M230 on the trace
   identity. They edit the same file. Use the M216 review of the bracket proof.
 
-- X184 in review. Drafts 36–38 and witnesses at 177ece8. Astra 19,250,451 tokens. Fable 5.2 xhigh since 13:26. 7 draft files.
+- X184 statements 36–38, definitions and witnesses faithful at 177ece8.
+  Identical blind packet. Freeze prepared in X184. M228 already merged
+  supplies all four chart lemmas for 37 and 38. See review at the end
+  for a possible simplification of 36. Integrated check with M223 pending.
 
 - M226 derived 16 from 08 and open 12–15 at 209f956. Merged 4df0d52 with M228.
 
 - M229 started 2026-12-14 13:25 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. the bracket in the zero Hessian moment equations. Prove the bracket lemma identified in M216 using the shorter first derivative argument.
 
-- M223 started 2026-12-14 13:28 EST. Opus xhigh, 0-1, 4 GB, 5 h, worktree. the shear flow examples for magnetic time analyticity. Prove the witness of 31 with arbitrary smooth shear profiles and first spatial variations.
+- M223 witness of 31 proved at 68e9092. Combined check 33083803 with X184 on 5ec1852 pending.
 
 - M231–M233 reserved for the three remaining inputs 13–15 of 16.
   Use M228 when preparing subsequent rank one examples.

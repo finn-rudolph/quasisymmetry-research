@@ -107,3 +107,4 @@ report).
 | 12-14 13:45 | ORCH/replayM228 | REQ | - | Six-kernel replay of PrimitiveRanks_witness SingularDefectBounds_witness at 870124b with build 33081228. |
 | 12-14 13:45 | ORCH/replayM228 | SUB | 33082736 | 870124b, four cores and 32 GiB on mit_preemptable, 2 h. |
 | 12-14 13:56 | ORCH/checkM223 | REQ | - | Verify 36–38, the newly completed witnesses with M228 geometry, and the shear flows of 31 at 5ec1852. |
+| 12-14 13:56 | ORCH/checkM223 | SUB | 33083803 | 5ec1852, eight cores and 32 GiB on mit_preemptable, 1 h. |
