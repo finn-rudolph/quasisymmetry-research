@@ -4,6 +4,7 @@ public import QS.Lib.MagneticTimeNorms
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import QS.Lib.MagneticTimeDivCurl
+import QS.Lib.MagneticTimeEmbedding
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.MeasureTheory.Integral.Bochner.Set
@@ -23,12 +24,11 @@ Proved here: the seminorm, congruence and monotonicity fields, smooth cutoffs (`
 and the div–curl field, by induction on `k` from the interior `L²` estimate `interior_divCurl`
 (`QS/Lib/MagneticTimeDivCurl.lean`; derivatives commute with div and curl by the symmetry of `D²v`).
 
-The supremum field `sobN_sup` and the algebra field `sobN_mul` are proved from one classical input,
-by the Leibniz rule in the recursive scale (`sobN_mul_split`: in each term of `∂^β (f g)`, `|β| ≤ 6`,
-one factor carries at most three derivatives and is bounded in supremum).
-
-Open (named lemma, classical real analysis, independent of MHD):
-* `sobN_sup_ball` — `H²(B_r) ⊂ C⁰(B_r)` on balls in `ℝ³`, uniformly for `r ∈ [R/2, R]`. -/
+The supremum field `sobN_sup` and the algebra field `sobN_mul` are proved from the Sobolev embedding
+`sobN_sup_ball` (`H²(B_r) ⊂ C⁰(B_r)` uniformly for `r ∈ [R/2, R]`, from `ball_sup_le` in
+`QS/Lib/MagneticTimeEmbedding.lean`), by the Leibniz rule in the recursive scale (`sobN_mul_split`: in
+each term of `∂^β (f g)`, `|β| ≤ 6`, one factor carries at most three derivatives and is bounded in
+supremum). Nothing here is open. -/
 
 public section
 
@@ -300,7 +300,7 @@ theorem exists_cutoff : ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ (x₀ : E3) (r δ : �
   · refine closure_minimal (fun y hy => ?_) isClosed_closedBall
     rw [mem_closedBall, dist_eq_norm]
     by_contra hcon
-    push_neg at hcon
+    rw [not_le] at hcon
     apply hy
     apply Real.smoothTransition.zero_of_nonpos
     have hn : ρ₂ ^ 2 ≤ ‖y - x₀‖ ^ 2 := by
@@ -799,11 +799,67 @@ end Products
 
 /-! ### The classical Sobolev input and the assembly -/
 
-/-- **Sobolev embedding** `H²(B_r) ⊂ C⁰(B_r)` on balls in `ℝ³`, uniformly for `r ∈ [R/2, R]`
-(open; classical, e.g. by the cone condition, or by scaling to the unit ball). -/
+/-- **Sobolev embedding** `H²(B_r) ⊂ C⁰(B_r)` on balls in `ℝ³`, uniformly for `r ∈ [R/2, R]`,
+from `ball_sup_le` (`QS/Lib/MagneticTimeEmbedding.lean`) and `|B_r| ≥ |B_{R/2}|`. -/
 theorem sobN_sup_ball {U : Set E3} {x₀ : E3} {R : ℝ} (hU : IsOpen U) (hR0 : 0 < R)
     (hR : closedBall x₀ R ⊆ U) : ∃ K : ℝ, 0 ≤ K ∧ ∀ (r : ℝ) (f : E3 → ℝ), R / 2 ≤ r → r ≤ R →
-      ContDiffOn ℝ ∞ f U → ∀ y ∈ closedBall x₀ r, |f y| ≤ K * sobN x₀ R 2 r f := sorry
+      ContDiffOn ℝ ∞ f U → ∀ y ∈ closedBall x₀ r, |f y| ≤ K * sobN x₀ R 2 r f := by
+  have hV₀pos : 0 < volume.real (closedBall x₀ (R / 2)) := by
+    rw [measureReal_def]
+    exact ENNReal.toReal_pos (measure_closedBall_pos volume x₀ (by positivity)).ne'
+      measure_closedBall_lt_top.ne
+  have hsq0 : 0 < Real.sqrt (volume.real (closedBall x₀ (R / 2))) := Real.sqrt_pos.2 hV₀pos
+  refine ⟨(1 + 2 * R + 8 * R ^ 2) / Real.sqrt (volume.real (closedBall x₀ (R / 2))),
+    by positivity, fun r f hr1 hr2 hf y hy => ?_⟩
+  have hr0 : 0 ≤ r := by linarith
+  have hB : closedBall x₀ r ⊆ U := (closedBall_subset_closedBall hr2).trans hR
+  have hmain := ball_sup_le hU hf hB hy
+  have hVV : volume.real (closedBall x₀ (R / 2)) ≤ volume.real (closedBall x₀ r) :=
+    measureReal_mono (closedBall_subset_closedBall hr1) measure_closedBall_lt_top.ne
+  have hVpos : 0 < volume.real (closedBall x₀ r) := lt_of_lt_of_le hV₀pos hVV
+  have hsqV : 0 < Real.sqrt (volume.real (closedBall x₀ r)) := Real.sqrt_pos.2 hVpos
+  have hsq : Real.sqrt (volume.real (closedBall x₀ (R / 2))) ≤
+      Real.sqrt (volume.real (closedBall x₀ r)) := Real.sqrt_le_sqrt hVV
+  have e : sobN x₀ R 2 r f =
+      (l2N x₀ R r f + ∑ c : Fin 3, l2N x₀ R r (fun y => fderiv ℝ f y (EuclideanSpace.single c 1))) +
+      ∑ c : Fin 3, (l2N x₀ R r (fun y => fderiv ℝ f y (EuclideanSpace.single c 1)) +
+        ∑ d : Fin 3, l2N x₀ R r (fun y => fderiv ℝ (fun y => fderiv ℝ f y
+          (EuclideanSpace.single c 1)) y (EuclideanSpace.single d 1))) := rfl
+  rw [Finset.sum_add_distrib] at e
+  simp only [l2N, min_eq_left hr2] at e
+  generalize hA : Real.sqrt (∫ z in closedBall x₀ r, f z ^ 2) = A at hmain e
+  generalize hBs : ∑ c : Fin 3, Real.sqrt (∫ z in closedBall x₀ r,
+    fderiv ℝ f z (EuclideanSpace.single c 1) ^ 2) = Bs at hmain e
+  generalize hCs : ∑ c : Fin 3, ∑ d : Fin 3, Real.sqrt (∫ z in closedBall x₀ r,
+    fderiv ℝ (fun v => fderiv ℝ f v (EuclideanSpace.single c 1)) z
+      (EuclideanSpace.single d 1) ^ 2) = Cs at hmain e
+  have hA0 : 0 ≤ A := hA ▸ Real.sqrt_nonneg _
+  have hB0 : 0 ≤ Bs := hBs ▸ Finset.sum_nonneg fun c _ => Real.sqrt_nonneg _
+  have hC0 : 0 ≤ Cs := hCs ▸ Finset.sum_nonneg fun c _ =>
+    Finset.sum_nonneg fun d _ => Real.sqrt_nonneg _
+  set W := Real.sqrt (volume.real (closedBall x₀ r)) with hW
+  have hVsq : volume.real (closedBall x₀ r) = W * W := (Real.mul_self_sqrt hVpos.le).symm
+  have h1 : W * |f y| ≤ A + 2 * r * Bs + 8 * r ^ 2 * Cs := by
+    have h : W * (W * |f y|) ≤ W * (A + 2 * r * Bs + 8 * r ^ 2 * Cs) := by
+      rw [← mul_assoc, ← hVsq]
+      exact hmain
+    exact le_of_mul_le_mul_left h hsqV
+  have h2 : A + 2 * r * Bs + 8 * r ^ 2 * Cs ≤ (1 + 2 * R + 8 * R ^ 2) * sobN x₀ R 2 r f := by
+    rw [e]
+    have p1 : r * Bs ≤ R * Bs := mul_le_mul_of_nonneg_right hr2 hB0
+    have p2 : r ^ 2 * Cs ≤ R ^ 2 * Cs :=
+      mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hr0 hr2 2) hC0
+    have p3 : 0 ≤ r * Bs := mul_nonneg hr0 hB0
+    have p4 : 0 ≤ R * A := mul_nonneg hR0.le hA0
+    have p5 : 0 ≤ R * Cs := mul_nonneg hR0.le hC0
+    have p6 : 0 ≤ R ^ 2 * A := mul_nonneg (sq_nonneg R) hA0
+    have p7 : 0 ≤ R ^ 2 * Bs := mul_nonneg (sq_nonneg R) hB0
+    nlinarith
+  rw [div_mul_eq_mul_div, le_div_iff₀ hsq0]
+  calc |f y| * Real.sqrt (volume.real (closedBall x₀ (R / 2))) ≤ |f y| * W :=
+        mul_le_mul_of_nonneg_left hsq (abs_nonneg _)
+    _ = W * |f y| := mul_comm _ _
+    _ ≤ _ := h1.trans h2
 
 private theorem supN_le_sobN {U : Set E3} {x₀ : E3} {R : ℝ} (hU : IsOpen U) {K : ℝ}
     (hsb : ∀ (r : ℝ) (f : E3 → ℝ), R / 2 ≤ r → r ≤ R → ContDiffOn ℝ ∞ f U →

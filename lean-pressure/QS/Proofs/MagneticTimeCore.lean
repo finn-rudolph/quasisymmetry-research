@@ -14,7 +14,7 @@ near each point (S6 lines 628–644; plan, "Magnetic time without Schauder estim
 
 Inputs: the recurrences (R1) `trace_jac_rec`, (R2) `skew_jac_rec` (proved,
 `QS/Proofs/MagneticTimeRecurrence.lean`) and the analysis interface `exists_normScale`
-(`QS/Lib/MagneticTimeSobolev.lean`, resting on the open Sobolev embedding `sobN_sup_ball` there). The step estimate (`QS/Proofs/MagneticTimeSteps.lean`) and the majorant
+(`QS/Lib/MagneticTimeSobolev.lean`: the `H⁶` scale on balls; proved). The step estimate (`QS/Proofs/MagneticTimeSteps.lean`) and the majorant
 induction (`QS/Lib/MagneticTimeMajorant.lean`) give `(R − r)ⁿ ‖Xₙ‖_r ≤ ε Lⁿ / n²`; at `r = R/2`
 the supremum bound gives `|∂_b (bₙ)_a| ≤ n! K ε ρⁿ` on `ball x₀ (R/2)` with `ρ = 2L/R`. -/
 
