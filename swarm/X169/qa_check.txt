@@ -1,0 +1,4 @@
+P source -3*(-W + 4*h)*(-3*W*lambda - 4*W + 16*h)/5
+Q source 0
+lower integral 287891/46080 6.247634548611111
+PASS
