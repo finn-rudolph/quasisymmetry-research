@@ -1,0 +1,100 @@
+cluster_out.py copy of job 33071365 (request M220/matched), 12-14 12:18 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33071365|M220-matched|mit_preemptable|COMPLETED|0:0|00:38:47|04:00:00|2026-12-14T11:37:42|2026-12-14T12:16:29|0|node2409|8|128G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M220/matched/slurm-%j.out
+33071365.batch|batch||COMPLETED|0:0|00:38:47||2026-12-14T11:37:42|2026-12-14T12:16:29||node2409|8||33865376K||
+33071365.extern|extern||COMPLETED|0:0|00:38:55||2026-12-14T11:37:42|2026-12-14T12:16:37||node2409|8||||
+
+== Slurm log slurm-33071365.out (5029 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M220/matched/slurm-33071365.out
+host node2409 job 33071365 restart 0 start 2026-12-14T11:37:45-05:00 checkout f3c73f053: swarm/ORCH/cluster/pressure_matched.sh 98bc4180dbf4b4972b0b27194e8601d2ca06792c
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+M220 matched 98bc4180dbf4b4972b0b27194e8601d2ca06792c, attempt run-33071365-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Cache 3a42ddd, address limit (KiB) unlimited
+cert_StageA rc=0 wall=3:11.48 user_s=149.69 maxrss_kb=21034424 job_peak_bytes=na error_lines=0
+cert_StageB rc=0 wall=4:04.45 user_s=224.49 maxrss_kb=29237732 job_peak_bytes=na error_lines=0
+cert_StagePvWN rc=0 wall=0:52.41 user_s=35.57 maxrss_kb=7358444 job_peak_bytes=na error_lines=0
+cert_StagePvWL rc=0 wall=0:51.92 user_s=35.72 maxrss_kb=7415720 job_peak_bytes=na error_lines=0
+PressureQuarticKeyXN rc=0 wall=0:32.12 user_s=18.12 maxrss_kb=3913216 job_peak_bytes=na error_lines=0
+PressureQuarticKeyXL rc=0 wall=0:25.27 user_s=12.45 maxrss_kb=3188808 job_peak_bytes=na error_lines=0
+PressureQuarticKeyXT rc=0 wall=0:42.26 user_s=29.38 maxrss_kb=3182092 job_peak_bytes=na error_lines=0
+PressureQuarticKeyPN rc=0 wall=0:50.14 user_s=36.99 maxrss_kb=3536784 job_peak_bytes=na error_lines=0
+PressureQuarticKeyPL rc=0 wall=0:56.34 user_s=41.99 maxrss_kb=3834032 job_peak_bytes=na error_lines=0
+PressureQuarticKeyPT rc=0 wall=0:57.55 user_s=40.78 maxrss_kb=3415864 job_peak_bytes=na error_lines=0
+PressureQuarticKeyA rc=0 wall=0:40.75 user_s=25.53 maxrss_kb=2939484 job_peak_bytes=na error_lines=0
+PressureQuarticKeyM rc=0 wall=1:37.15 user_s=81.27 maxrss_kb=4896032 job_peak_bytes=na error_lines=0
+PressureQuarticKeyB rc=0 wall=0:41.45 user_s=27.06 maxrss_kb=3277480 job_peak_bytes=na error_lines=0
+PressureQuarticKeyWN rc=0 wall=0:58.18 user_s=44.35 maxrss_kb=4500032 job_peak_bytes=na error_lines=0
+PressureQuarticKeyWL rc=0 wall=0:55.59 user_s=41.82 maxrss_kb=4440096 job_peak_bytes=na error_lines=0
+Integrated check, 8 threads
+  QS.TransverseKernelRigidity_witness.proof frozen   sorry: QS.TransverseKernelRigidity_witness
+  QS.ZeroHessianCircle.proof               frozen   sorry: QS.ZeroHessianCircle
+  QS.ZeroHessianCircle_witness.proof       frozen   sorry: QS.ZeroHessianCircle_witness
+  QS.ZeroHessianMoments.proof              frozen   sorry: QS.ZeroHessianMoments
+  QS.ZeroHessianMoments_witness.proof      frozen   sorry: QS.ZeroHessianMoments_witness
+
+== result
+  PASS
+	Command being timed: "./check.sh"
+	User time (seconds): 835.48
+	System time (seconds): 51.59
+	Percent of CPU this job got: 273%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:24.20
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4620084
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 18321
+	Minor (reclaiming a frame) page faults: 4874007
+	Voluntary context switches: 1632286
+	Involuntary context switches: 8149
+	Swaps: 0
+	File system inputs: 2380840
+	File system outputs: 324256
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0
+'QS.PressureQuartic.c43_of_keys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureQuartic.xlT_check' depends on axioms: [propext, Quot.sound]
+'QS.PressureQuartic.paL3_check' depends on axioms: [propext]
+'QS.PressureQuartic.mn2_check' depends on axioms: [propext, Quot.sound]
+'QS.PressureQuartic.bKey_checks' depends on axioms: [propext]
+'QS.PressureQuartic.wN_check' depends on axioms: [propext, Quot.sound]
+'QS.PressureQuartic.c43_identified_keys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureInput.c43_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureInput.inputIdentification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureInput.physical_reduced_identified' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+'QS.PressureQuartic.M213Replay.c43_identified' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Command being timed: "lake env lean cert/M220/RouteM213.lean"
+	User time (seconds): 473.06
+	System time (seconds): 17.65
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 8:25.44
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 29358744
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 13781615
+	Voluntary context switches: 54840
+	Involuntary context switches: 646
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0
+Matched measurements, project check and both routes passed.
+rc=0 end 2026-12-14T12:15:59-05:00
