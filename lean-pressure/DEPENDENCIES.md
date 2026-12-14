@@ -58,3 +58,17 @@ An import can provide only a definition. To check logical independence, follow
 the constants in the proof terms from `QS.PressureRigidity.proof`, including
 auxiliary lemmas. Inspect its transitive axiom list and compare the statement
 with the frozen challenge.
+
+## Checking that certificates can be replaced
+
+Run `python3 lean-pressure/interfaces.py --files` from the checkout root.
+Add the path to a different worktree's `lean-pressure` directory to inspect
+a pending statement review. For each planned statement on disk the audit
+follows direct and indirect project imports and fingerprints every input file
+including the statement itself. It flags imports of generated data, proofs
+or tests. Inspect the listed definitions for any checker-specific assumptions.
+
+A new certificate for the same mathematical claim should leave the fingerprint
+unchanged. A change to an imported definition, even a comment, changes its
+fingerprint and deserves inspection. The tool reads source files. The register,
+review and Lean checker remain the evidence for faithfulness and proof status.

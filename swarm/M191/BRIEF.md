@@ -32,3 +32,11 @@ generated files. No edits to the definitions of other lanes. No new public
 statement or change to the target. Mathematical proofs within this assignment
 are allowed. Run `swarm/sw lean-pressure M191 check.sh`. Commit named project
 paths and `swarm/sw sync M191` for the lane files.
+
+## Optimization
+
+The user authorizes developing a faster or lower-memory proof. If a real
+bottleneck appears, implement the best improvement you can in this lane.
+Keep the mathematical inputs and conclusion fixed. State an exact follow-up
+experiment if a broader redesign would pay off. Keep data representations,
+checker calls and computational budgets internal to the proofs.

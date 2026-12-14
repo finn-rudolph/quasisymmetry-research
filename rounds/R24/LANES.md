@@ -1,4 +1,4 @@
-Last updated 2026-12-13 23:39 by the orchestrator
+Last updated 2026-12-13 23:42 by the orchestrator
 
 # Round 24: lanes
 
@@ -24,6 +24,7 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
   See [X166’s referee](../../swarm/X166/REVIEW.md#next-steps) on the two-ellipse residual.
 - **Analyticity from a common return period.** Check the [M187 referee's proposed extension](../../swarm/M187/review/product.md) to force-free fields, including the resonant cable.
 - **Transverse vacuum traces.** Check the [six exceptional radii](../../swarm/M188/review/modes.md) and [mirror criterion](../../swarm/M188/review/paraboloid.md) from the M188 referee, then assess the nonlinear problem.
+- **Faster Lean certificates.** If [M190](../../swarm/M190/BRIEF.md) or [M191](../../swarm/M191/BRIEF.md) exposes an expensive step, optimize a real example keeping the proved identity fixed. The user authorized further optimization and research on 13 Dec. Use Opus xhigh for benchmarks.
 
 [Other R23 proposals](../R23/LANES.md#follow-ups-from-r23) remain in the closed round.
 

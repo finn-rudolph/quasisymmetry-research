@@ -52,6 +52,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   and Opus xhigh writes proofs. No further start approval needed.
 - M190 reserved for the finite computation pilot. M191 reserved for the independent
   X155 determinant proof pilot. All certificate benchmarks run on Opus xhigh (user 23:28).
+  User authorizes optimizations and creative research where the measurements
+  support them. Keep certificates and their representations behind the mathematical
+  statements. Use python3 lean-pressure/interfaces.py --files on statement worktrees.
   See swarm/ORCH/HOWTO.md, Pressure formalization. The scripts
   launch a writer and automatic blind review in a private worktree. A
   statement review belongs to the writer's lane. Worktrees are tracked in

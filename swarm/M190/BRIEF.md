@@ -46,3 +46,11 @@ with the cost of reusing it. Include independent replay where feasible and
 one deliberately wrong certificate that must fail. Follow the
 [measurement plan](../../rounds/R24/formalization/implementation.md#early-replay-and-measurement-loop).
 M191 studies the X155 angular determinant separately.
+
+## Optimization
+
+The user authorizes developing a faster or lower-memory proof. If a real
+bottleneck appears, implement the best improvement you can in this lane.
+Keep the mathematical inputs and conclusion fixed. State an exact follow-up
+experiment if a broader redesign would pay off. Keep data representations,
+checker calls and computational budgets internal to the proofs.
