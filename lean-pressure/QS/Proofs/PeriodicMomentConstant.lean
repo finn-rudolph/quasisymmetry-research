@@ -15,11 +15,13 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 /-! Companion 10 for a constant forcing polynomial, `p₁ = p₂ = p₃ = 0` (X156/rigidity §5,
-"Constant polynomial and period closure"). Periodicity gives `S' ≡ 0`. With `Q = 2Ey - S`,
-`F = wQ` has vanishing Wronskian with `r`. For a point `s₁` with `r > 0` and
-`c = F(s₁)/r(s₁)`, the functions `ψ = F - c r`, `φ = x' + w/4 - c y/w`, `χ = y' + c x/w`
-satisfy `r φ w = y ψ`, `r χ w = -x ψ`. Gluing across stops gives `φ ≡ 0`, so
-`x - c m/2` has derivative `-w/4 < 0` and cannot be periodic. -/
+"Constant polynomial and period closure"). Periodicity gives `S' ≡ 0`
+(`deriv_S_eq_zero_of_const`). The rest holds for every forcing polynomial once `S' ≡ 0`.
+With `Q = 2Ey - S`, `F = wQ` has vanishing Wronskian with `r`. For a point `s₁` with `r > 0`
+and `c = F(s₁)/r(s₁)`, the functions `ψ = F - c r`, `φ = x' + w/4 - c y/w`, `χ = y' + c x/w`
+satisfy `r φ w = y ψ`, `r χ w = -x ψ`. Gluing across stops gives `φ = χ ≡ 0`
+(`PeriodicMoment.stationary_S_moving`, which does not involve `m`). Then `x - c m/2` has
+derivative `-w/4 < 0` and cannot be periodic (`rigid_of_stationary_S`). -/
 
 namespace QS
 

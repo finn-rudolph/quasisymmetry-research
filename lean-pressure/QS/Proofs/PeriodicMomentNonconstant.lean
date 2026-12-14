@@ -17,8 +17,8 @@ import Mathlib.Tactic.Ring
 /-! Companion 10 for a nonconstant forcing polynomial, `(p₁, p₂, p₃) ≠ 0`.
 
 No open arc carries `x y ≠ 0` (`IsPeriodicMomentSolution.no_mixed_arc`, from the open step
-`PeriodicMoment.mixed_arc_S_const`, X156 §§2–4). The rest is X156 §5 "Other directions", proved here with
-periodicity: on an interval with `x ≠ 0` one has `y = 0`, the first row forces
+`PeriodicMoment.mixed_arc_S_const`, X156 §§2–4). The rest is X156 §5 "Other directions",
+proved here with periodicity: on an interval with `x ≠ 0` one has `y = 0`, the first row forces
 `p₃ = α = 0`, `p₁ + 2p₂m = 0`, and the squared second row is a quartic identity in
 `ν = 1/w` forcing `g = p₂ = 0`. Hence `x ≡ 0`, `w` and `y²` are constant, and periodicity of
 `m` with `m' = 2y/w` gives `y ≡ 0`. -/
