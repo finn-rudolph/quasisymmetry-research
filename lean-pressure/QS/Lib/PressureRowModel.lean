@@ -1,0 +1,174 @@
+module
+
+public import QS.Lib.PressureRowModelRing
+public import QS.Lib.PressureRowModelVars
+public import QS.Lib.RowLiftRates
+public import QS.Defs.PhysicalPressureRows
+import QS.Lib.CertSum
+
+/-! M201. A genuine `QS.RowLift.Model` from the smooth data and relations of companion 19.
+
+For `d : PressureData` regular on an open arclength set `J` (`RegularOn J`: `n ≠ 0`, `k > 0`, `k, τ, σ`
+`C^∞`, the oscillator laws of the tested pairs) whose shifted rates hold (`RatesOn J`, or Riccati
+`RiccatiOn J`), the 39 pilot variables `vars d i` (`PressureRowModelVars`) lifted to the differential ring
+`smooth J` (`PressureRowModelRing`) form a model of M190's disk derivation (`model_of_ratesOn`,
+`model_of_riccatiOn`, `model_of_P4`). The physical disks of 19 give one on all of ℝ
+(`model_of_hasPressureRows`).
+
+`inputValue d p l` is the evaluation of a pilot polynomial `p` at the data at arclength `l`; it is the form in
+which the four input rows `jet_Q2_0, jet_C32_0, jet_Q3_0, jet_C43_0` are to be identified with
+`3 Q₂, 24 C₃₂, 12 Q₃, 360 C₄₃` of `QS.Pressure` (the remaining obligation). `ev_eval_point` connects it to
+the model, `rates_at` and `consts_at` are the model's rates at a point. -/
+
+@[expose] public section
+
+namespace QS.PressureRowModel
+
+open QS QS.Cert
+
+noncomputable section
+
+variable {d : PressureData} {J : Set ℝ}
+
+/-- The pilot variables as elements of the differential ring `smooth J`. -/
+def point (d : PressureData) (J : Set ℝ) (i : ℕ) : smooth J := lift J (vars d i)
+
+theorem ev_point (h : d.RegularOn J) (i : ℕ) (l : J) : ev l (point d J i) = vars d i l :=
+  ev_lift (contDiffOn_vars h i) l
+
+theorem δ_point (h : d.RegularOn J) {i : ℕ} {a : smooth J}
+    (ha : ∀ l : J, deriv (vars d i) l = ev l a) : δ h.isOpen (point d J i) = a :=
+  ext_ev fun l => by rw [ev_δ_of h.isOpen (ev_point h i), ha]
+
+private theorem δ_point_P (h : d.RegularOn J) (i : ℕ) (hi : i ≤ 5) :
+    δ h.isOpen (point d J (5 + i)) = point d J (6 + i) :=
+  δ_point h fun l => by rw [ev_point h]; exact deriv_vars_P i hi l
+
+private theorem δ_point_T (h : d.RegularOn J) (i : ℕ) (hi : i ≤ 5) :
+    δ h.isOpen (point d J (12 + i)) = point d J (13 + i) :=
+  δ_point h fun l => by rw [ev_point h]; exact deriv_vars_T i hi l
+
+private theorem δ_point_const (h : d.RegularOn J) (i : ℕ)
+    (hi : i = 2 ∨ i = 3 ∨ (25 ≤ i ∧ i ≤ 30) ∨ (35 ≤ i ∧ i ≤ 37)) :
+    δ h.isOpen (point d J i) = 0 :=
+  δ_point h fun l => by rw [map_zero]; exact deriv_vars_const i hi l
+
+/-- **The model.** On an open set where the data of 19 are regular and the shifted rates hold, the pilot
+variables with the arclength derivative satisfy every field of `QS.RowLift.Model`. -/
+theorem model_of_ratesOn (h : d.RegularOn J) (hR : d.RatesOn J) :
+    QS.RowLift.Model (point d J) (δ h.isOpen) where
+  d_k := δ_point h fun l => by
+    simp only [map_add, map_mul, map_neg, ev_point h]
+    exact deriv_vars_k h l.2
+  d_ki := δ_point h fun l => by
+    simp only [map_sub, map_mul, ev_point h]
+    exact deriv_vars_ki h l.2
+  d_x := δ_point h fun l => by
+    simp only [map_add, map_mul, map_neg, map_pow, map_ofNat, ev_point h]
+    exact deriv_vars_x h hR l.2
+  d_P0 := δ_point_P h 0 (by norm_num)
+  d_P1 := δ_point_P h 1 (by norm_num)
+  d_P2 := δ_point_P h 2 (by norm_num)
+  d_P3 := δ_point_P h 3 (by norm_num)
+  d_P4 := δ_point_P h 4 (by norm_num)
+  d_P5 := δ_point_P h 5 (by norm_num)
+  d_T0 := δ_point_T h 0 (by norm_num)
+  d_T1 := δ_point_T h 1 (by norm_num)
+  d_T2 := δ_point_T h 2 (by norm_num)
+  d_T3 := δ_point_T h 3 (by norm_num)
+  d_T4 := δ_point_T h 4 (by norm_num)
+  d_T5 := δ_point_T h 5 (by norm_num)
+  d_a := δ_point h fun l => by
+    simp only [map_mul, map_neg, ev_point h]
+    exact deriv_vars_a h l.2
+  d_b := δ_point h fun l => by
+    simp only [map_mul, ev_point h]
+    exact deriv_vars_b h l.2
+  d_c := δ_point h fun l => by
+    simp only [map_mul, map_neg, map_ofNat, ev_point h]
+    exact deriv_vars_c h l.2
+  d_d := δ_point h fun l => by
+    simp only [map_mul, map_ofNat, ev_point h]
+    exact deriv_vars_d h l.2
+  d_nu := δ_point_const h 2 (by norm_num)
+  d_ni := δ_point_const h 3 (by norm_num)
+  d_b20 := δ_point_const h 25 (by norm_num)
+  d_b11 := δ_point_const h 26 (by norm_num)
+  d_b02 := δ_point_const h 27 (by norm_num)
+  d_c30 := δ_point_const h 28 (by norm_num)
+  d_c21 := δ_point_const h 29 (by norm_num)
+  d_c12 := δ_point_const h 30 (by norm_num)
+  d_I2 := δ_point_const h 35 (by norm_num)
+  d_I4 := δ_point_const h 36 (by norm_num)
+  d_pp := δ_point_const h 37 (by norm_num)
+  guard_k := ext_ev fun l => by
+    simp only [map_mul, map_one, ev_point h]
+    exact mul_inv_cancel₀ (k_ne h l.2)
+  guard_nu := ext_ev fun l => by
+    simp only [map_mul, map_one, ev_point h]
+    exact mul_inv_cancel₀ h.transverse
+
+/-- The same model from the Riccati equation of P4. -/
+theorem model_of_riccatiOn (h : d.RegularOn J) (hR : d.RiccatiOn J) :
+    QS.RowLift.Model (point d J) (δ h.isOpen) :=
+  model_of_ratesOn h (ratesOn_of_riccatiOn h hR)
+
+/-- The model from P4 (Riccati and the first three rows; only Riccati is used). -/
+theorem model_of_P4 (h : d.RegularOn J) (hP : Pressure.P4 d J) :
+    QS.RowLift.Model (point d J) (δ h.isOpen) :=
+  model_of_riccatiOn h hP.1
+
+/-- **The physical model.** The data of a gauged disk with its pairs (`HasPressureRows`, the conclusion of
+19) give a model on the whole arclength line. -/
+theorem model_of_hasPressureRows {D : BoozerDisk} {c : TransportPairs} (h : D.HasPressureRows c) :
+    QS.RowLift.Model (point (D.rowData c) Set.univ) (δ isOpen_univ) :=
+  model_of_ratesOn h.1 h.2.2.2.2.2.1
+
+/-! ### Evaluation of the pilot polynomials -/
+
+/-- The value at arclength `l` of a pilot polynomial on the data `d`. The input rows of the pilot
+(`QS.RowLift.jet_Q2_0`, `jet_C32_0`, `jet_Q3_0`, `jet_C43_0`) are to be identified through this map. -/
+def inputValue (d : PressureData) (p : CPoly) (l : ℝ) : ℝ := eval (fun i => vars d i l) p
+
+theorem map_eval {A B F : Type*} [CommRing A] [CommRing B] [FunLike F A B] [RingHomClass F A B]
+    (f : F) (x : ℕ → A) (p : CPoly) : f (eval x p) = eval (fun i => f (x i)) p := by
+  induction p with
+  | nil => simp
+  | cons t p ih => simp [eval_cons, ih, mono, map_prod]
+
+theorem ev_eval_point (h : d.RegularOn J) (p : CPoly) (l : J) :
+    ev l (eval (point d J) p) = inputValue d p l := by
+  rw [map_eval]
+  simp only [ev_point h, inputValue]
+
+theorem eval_point_eq_zero (h : d.RegularOn J) {p : CPoly} (hp : ∀ l ∈ J, inputValue d p l = 0) :
+    eval (point d J) p = 0 :=
+  ext_ev fun l => by rw [ev_eval_point h, map_zero]; exact hp l l.2
+
+theorem inputValue_eq_zero (h : d.RegularOn J) {p : CPoly} (hp : eval (point d J) p = 0) :
+    ∀ l ∈ J, inputValue d p l = 0 := fun l hl => by
+  rw [← ev_eval_point h p ⟨l, hl⟩, hp, map_zero]
+
+/-- `δ^n` of a pilot polynomial is the `n`-th arclength derivative of its value. -/
+theorem ev_δ_eval_point (h : d.RegularOn J) (p : CPoly) (n : ℕ) (l : J) :
+    ev l ((δ h.isOpen)^[n] (eval (point d J) p)) = deriv^[n] (inputValue d p) l :=
+  ev_δ_iterate h.isOpen (ev_eval_point h p) n l
+
+/-- The model's rates at a point: cartesian's `D` of each rate variable is the arclength derivative. -/
+theorem rates_at (h : d.RegularOn J) (hR : d.RatesOn J) {l : ℝ} (hl : l ∈ J) :
+    ∀ c ∈ QS.RowLift.rates, inputValue d c.2 l = deriv (vars d c.1) l := fun c hc => by
+  rw [← ev_eval_point h c.2 ⟨l, hl⟩, (model_of_ratesOn h hR).rates_ok c hc,
+    ev_δ_of h.isOpen (ev_point h c.1)]
+
+theorem consts_at (h : d.RegularOn J) (hR : d.RatesOn J) {l : ℝ} (hl : l ∈ J) :
+    ∀ j ∈ QS.RowLift.consts, deriv (vars d j) l = 0 := fun j hj => by
+  rw [← ev_δ_of h.isOpen (ev_point h j) ⟨l, hl⟩, (model_of_ratesOn h hR).consts_ok j hj, map_zero]
+
+theorem guards_at (h : d.RegularOn J) {l : ℝ} (hl : l ∈ J) :
+    vars d QS.RowLift.i_k l * vars d QS.RowLift.i_ki l = 1 ∧
+      vars d QS.RowLift.i_nu l * vars d QS.RowLift.i_ni l = 1 :=
+  ⟨mul_inv_cancel₀ (k_ne h hl), mul_inv_cancel₀ h.transverse⟩
+
+end
+
+end QS.PressureRowModel
