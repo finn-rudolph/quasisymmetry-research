@@ -1,0 +1,136 @@
+# M250 result · 34 `ZeroPairingJoin`
+
+**No GAP.** No mathematical issue found in X155/continuation or its review. No change to a frozen statement
+proposed.
+
+## Status
+
+| Statement | Status |
+|---|---|
+| `QS.ZeroPairingJoin.proof` | **proved except for two named `sorry` lemmas**: `QS.zeroJoin_fixed_mode` (X155 §3) and `QS.zeroJoin_high_modes` (X155 §4). The check's status row reads `sorry: QS.zeroJoin_fixed_mode, QS.zeroJoin_high_modes`. |
+| `QS.ZeroPairingJoin_witness.proof` | proved (untouched, as before) |
+
+Through 34, `QS.PropagateRotation.proof` (M235) now lists `QS.NonzeroPairingJoin, QS.zeroJoin_fixed_mode,
+QS.zeroJoin_high_modes`. `swarm/sw lean-pressure M250 check.sh` gives PASS on the last commit.
+
+Everything apart from those two lemmas is proved. That covers the global estimate and the conclusion, leaf
+continuity, slab geometry and shrinking, and the zero mode (X155 §1). The proof does not use 35 or 40. From M235's
+`QS/Proofs/PropagateFlow.lean` it uses only `hasDerivAt_rotatePoint` and `rotatePoint_zero` (derivative and
+value at angle 0 of the rotation `rotatePoint o e`). It does not use 35's proof.
+
+## The two open lemmas: what they need and how they are used
+
+Both are in `lean-pressure/QS/Proofs/ZeroJoinEstimates.lean`. Each takes the setting `h : ZeroJoinSetting …` (the
+hypotheses of 34 at one joining leaf) and the value `c` of `Ψ` on `S = leaf V s t₀`. Each returns, for every
+small collar radius `r` and each side `τ = ±1`, a bound on the azimuthal modes of `v = K − R` on X155's slabs
+`D_ε = joinSlab S o e Ψ c r τ ε = {x ∈ cthickening r S : 0 ≤ τ(ψ(x) − c) ≤ ε}`, `ψ = orbitMean o e Ψ` (rotation
+average). The bound is uniform over `x ∈ D_ε`, in terms of any componentwise bound `M` of `v` on `D_ε` (so
+`F_ε ≤ √3 M`). The mode `azimuthalMode o e v x i n` is the `i`-th Cartesian component of the `n`-th Fourier
+coefficient of `φ ↦ Q_{−φ} v(T_φ x)`. In X155's frame `(T, N, R)` it is `a_n T + d_n N + u_n R`, a bounded
+combination of the modes of `y, d, u`.
+
+* **`zeroJoin_fixed_mode`**: for each fixed `n ≠ 0` and `η > 0`, `‖mode_n‖ ≤ η M` on `D_ε` for small `ε`.
+  This is X155 §3 (REVIEW §2). It needs:
+  - the reference `B_*` built from `ψ, A(ψ)`;
+  - the strain/transport identities (3), with errors `O(F^{2−τ})`, from 03's `𝓛_K B♭ = −h dΨ`, `Bh = 0`,
+    `div K = 0` and `[K, B] = 0`;
+  - the interpolation estimate (1) at every fixed order;
+  - the meridional frame of the joining torus of revolution and the closed `P`-system (5)–(8);
+  - the normalized limit on a maximizing meridian, the period conditions (9) and `hU = 0`, and a point with
+    `k ≠ 0`.
+
+  It is open because that frame, the system and the compactness argument are not formalized. It is a multi-day
+  formalization.
+* **`zeroJoin_high_modes`**: there is one `n₀` such that for every `η > 0`, `‖mode_n‖ ≤ η M / n²` for all
+  `|n| ≥ n₀` on `D_ε` for small `ε`. This is X155 §4 (11), with determinant.md, geometry.md and REVIEW §§3–5. It
+  needs:
+  - (1) and (3);
+  - the angular polynomial identity (10), `𝒟(D)(y, d, u) = ℰ` of degree 21;
+  - finite order of `a_21` at every point of the joining meridian. This is geometry §4, which uses magnetic-time
+    analyticity 31 along the join and the first-factor identity whose Lean certificate is M191's.
+  - the displacement `d_* = F^δ` and the node lemma.
+
+  The node lemma is proved here (`exists_node_le_abs`). The one-variable interpolation estimate is also proved
+  (`abs_iteratedDeriv_le_rpow`). The open parts are (10), the finite order of `a_21` on the join, and the passage
+  between meridional coordinates and the modes.
+* **How they are used**: `ZeroJoinLocal.eq_zero_on_slab_of_modes` sums the zero, fixed and high modes through
+  Fourier inversion, `norm_le_of_modeWeight_bound` with weight `1/(1+n²)`. With `η` small this gives
+  `sup_{D_ε} |v_i| ≤ M/2` for every componentwise bound `M`, hence `v = 0` on `D_ε` (`eq_zero_of_mode_bounds`).
+  This is X155's final contradiction `sup|v| = o(F)`, run without assuming `F > 0`. Both sides `τ = ±1` give an
+  open `W ⊇ S` with `K = R` on `W` (`exists_open_of_slabs`, `zeroJoin_local`). Leaf continuity then gives the
+  band interval `E`.
+
+**M191 / M197.** Neither enters the Lean proof as it stands. Both are inputs to the open
+`zeroJoin_high_modes`:
+- M191 certifies the first factor of `a_21` (the "first-factor identity" of geometry.md §4).
+- M197 checks X155's actual eight-row determinant (16) at one jet: degree 21 and top coefficient
+  `a^43 · fast · slow`.
+
+Both are algebraic identities at the level of jets. They support (10) and the finite order of `a_21`. They do not
+prove the analytic estimate, which also needs (1), (3) and the passage from (10) to modes (the node argument).
+
+## Files (all in `lean-pressure/QS/Proofs/`)
+
+| File | Content | Status |
+|---|---|---|
+| `ZeroPairingJoin.lean` | `QS.ZeroPairingJoin.proof`: an open `W ⊇ S_{t₀}` with `K = R` on it gives the interval `E` (`collar_of_open`) | proved |
+| `ZeroJoinLocal.lean` | global estimate on one slab from the three mode bounds; `zeroJoin_local` (`K = R` on an open `W ⊇ S`) | proved |
+| `ZeroJoinEstimates.lean` | `ZeroJoinSetting`; the two open mode lemmas | 2 `sorry` lemmas |
+| `ZeroJoinMean.lean` | exact zero-mean identity `∫₀^{2π} Q_{−u} v(Φ_u x) du = 0`; zero mode `zeroJoin_mean_mode` | proved |
+| `ZeroJoinCompare.lean` | orbit comparison: Grönwall on a compact collar plus the mean value inequality | proved |
+| `ZeroJoinShrink.lean` | `ψ` is a function of `s` injective near `t₀`; `ψ = c` near `S` only on `S`; `D_ε ⊆ U` for small `ε` | proved |
+| `ZeroJoinFacts.lean` | `a(t₀) ≠ 0`, `R ≠ 0` on `S`, `v` smooth, `Dv = 0` on `S`, `v, Dv` small near `S` | proved |
+| `ZeroJoinSlab.lean` | `rotatingPullback`, `azimuthalMode`, `orbitMean`, `joinSlab`; invariance, continuity of `ψ`; both slabs give an open set; halving estimate | proved |
+| `ZeroJoinFourier.lean` | pointwise Fourier inversion with summable coefficients; weight `1/(1+n²)` | proved |
+| `ZeroJoinTorus.lean` | `K = R` on `S` (order 0); `Φ` is the rotation on `S`; `S` rotation invariant; group law and isometry of `rotatePoint`; thickenings invariant | proved |
+| `ZeroJoinLeaves.lean` | leaf continuity: an open `W ⊇ S_{t₀}` contains `S_t` for `t` near `t₀` | proved |
+| `ZeroJoinDifference.lean` | node lemma of X155 §4 (`j`-th forward difference, one of `j+1` nodes) | proved, general |
+| `ZeroJoinInterpolate.lean` | one-variable interpolation estimate (1): `|g^{(j)}| ≤ K (1+C) F^{1−j/m}` on a grid of mesh `F^{1/m}`, both ends | proved, general |
+
+The last two are not imported by the proof of 34. They are ready-made inputs to the two open lemmas, and
+`check.sh` builds them.
+
+## Route and departures from the source
+
+- **Full tori and flat agreement.** Only `MatchesRotationToAllOrders (leaf V s t₀) K o e` is used, at orders 0
+  and 1. Order 0 gives `K = R` on `S`, so the action on `S` is the rotation (ODE uniqueness). `S` is then
+  rotation invariant, and so are the slabs. Order 1 gives `Dv = 0` on `S`. The regular-band hypotheses give a
+  compact leaf, an open band and leaf continuity (`leaves_subset_of_open`, via the open mapping theorem for the
+  submersion `s` and connectedness of leaves). Hence no one-sided shell needs to be assumed.
+- **Conclusion from an open neighbourhood.** X155 proves `K = R` on `{0 ≤ x_1 ≤ ε}` on each side. We take the
+  union of the two slab interiors with `S` as an open `W` (`exists_open_of_slabs`), then the interval `E` from
+  leaf continuity. 34's `E` is a band interval inside `D` containing `t₀`. The subinterval `D` is used only
+  there.
+- **Modes in Cartesian components of the rotating frame**, not in the frame `(T, N, R)`. Only Fourier inversion
+  and the rotation's isometry are needed for the sum. The frame matters only inside the open lemmas.
+- **Error size as a componentwise bound `M`**, stated for every `ε` below a threshold. This avoids X155's
+  `F_ε > 0` case distinction: the halving estimate `|v_i| ≤ M/2` with `M = sup|v_i|` forces `v = 0`.
+- **Zero mode.** X155 compares the two orbits up to `O(F^{2−τ})`, using (1) and the second derivative. We
+  need only `o(F)`, which follows from `Dv → 0` uniformly near `S` (flatness at order 1) and `D_ε → S`
+  (`joinSlab_subset`). The comparison uses Grönwall (`dist_le_of_approx_trajectories_ODE_of_mem`) on the
+  compact collar `cthickening r₀ S`, where `K` is Lipschitz, then the mean value inequality on a ball around
+  `T_u x`. The `K`-orbit stays in the collar because it lies on the leaf through `x` (leaf continuity). So
+  `D_ε` need not be `K`-invariant, as in X155. The exact identity is the fundamental theorem of calculus for
+  `u ↦ Q_{−u}(Φ_u x − o)` plus `Φ_{2π} = id`.
+- **High-mode form.** X155's (11) gives `C|n|^{−2}(F^{2−τ−δJ₀} + F^{1−τ+δ})`, which we state as
+  `η M / n²` for every `η` (`F_ε → 0`). `n₀` is chosen before `η`, as in the source.
+- **Slab shrinking.** `D_ε → S` uses that `ψ` is a function of `s` near `t₀`, injective there. Since `Ψ = Ψ̂(s)`
+  with `Ψ̂' = a ≠ 0` at `t₀`, `ψ = Ψ̂ ∘ s` on rotation-invariant leaves. This is a direct argument in place of
+  X155's "`ψ − Ψ` flat, `dψ ≠ 0`".
+
+## Observations
+
+- `HasAngularLeaves` is not used by the proved part. `A t₀ = 0` is used once, for `a(t₀) ≠ 0` via
+  `no_common_zero` (slab shrinking and `Dv = 0` on `S`). The open lemmas would use both, through the meridional
+  frame and the join's geometry.
+- Reusable, general lemmas:
+  - `leaves_subset_of_open` (leaf continuity for a regular band);
+  - `norm_le_of_modeWeight_bound` (Fourier inversion with `1/(1+n²)` weights);
+  - `exists_node_le_abs` and `abs_fwdDiff_iterate_le` (forward-difference nodes);
+  - `abs_iteratedDeriv_le_interp` and `abs_iteratedDeriv_le_rpow` (interpolation estimate (1) in one variable);
+  - `integral_rotateBack_flow_eq_zero` (exact zero mean of any free `2π` action against a rotation);
+  - `zeroJoin_orbit_comparison`, a template for comparing a flow with the rotation over one turn.
+- Isodynamic levels: nothing proved here bears on them. In X155 §4 the only place a lower bound on `A` might enter
+  is avoided ("costs no lower bound on `A`"). X186's `rotation.md` gives an alternative high-mode route without the
+  polynomial. It needs small scalar sources on the whole slab, which (3) supplies here. Either route needs the same
+  meridional frame, which is the natural next formalization step.
