@@ -1,4 +1,4 @@
-STATUS 04:40 | now: tampered exports replaying (6 kernels) + compare control | since last: module timings (3 interleaved rounds), generation timings, determinism (new 2 emits identical = committed; ac420cd regenerates 23/23 identical), six kernels: new C/M/N all accept at 4 GiB, base N fails 4/6 (VM 4.19 GB at cap) | next: sequential three-row build, check.sh, result.md
+STATUS 05:15 | now: done, result.md written (no GAP) | since last: combined three-row replay (new_CMN 6/6 accept; base_CMN 4/6 fail at 4 GiB, as base_N), check.sh PASS on c12abef, interfaces.py --files unchanged, logs in swarm/M200/measure/; INBOX empty | next: none
 # M200 notes
 
 Brief: swarm/M200/BRIEF.md. Baseline revision: ac420cd (M193 merged; lean-pressure identical to HEAD at start).
@@ -23,3 +23,7 @@ Brief: swarm/M200/BRIEF.md. Baseline revision: ac420cd (M193 merged; lean-pressu
 - Logs: `lean-pressure/scratch/M200_measure/{elab,gen,replay,tamper}.txt` (summary: `python3 -I gen/rowlift_measure.py --summary LOG`).
 - Tamper: an export shares literals; first attempt picked literal 1 (shared by everything) - discarded; now a code >= 2^32
   unique in all row data (C: a code of jet_C32_0, its multipliers have only small codes).
+- Build bench: `bash lean-pressure/gen/rowlift_build_bench.sh base|new <label> <log>` (cold, one lake build per module).
+- Combined exports `{base,new}_CMN.ndjson` (three modules, six public roots); compare 898/898; replay log
+  `scratch/M200_measure/replay_CMN.txt`.
+- Final state: result.md written; logs copied (no paths or user names) to `swarm/M200/measure/`.

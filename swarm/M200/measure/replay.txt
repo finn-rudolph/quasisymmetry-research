@@ -1,0 +1,68 @@
+replay base_C.ndjson, 28002634 bytes, sha256 8be8c6cc808dccb49ed2691c8184425e1deb0049b63c5ba72394057b09a0e6bd; address-space limit (ulimit -v) 4.0 GiB
+  lean4lean             exit 0  wall   5.82 s  cpu   5.76 s  peak RSS 0.12 GB  peak VM 3.37 GB (sampled)  | checked 5804 declarations
+  nanoda                exit 0  wall   1.05 s  cpu   2.50 s  peak RSS 0.12 GB  peak VM 0.45 GB (sampled)  | 
+  leanchecker           exit 0  wall   4.80 s  cpu   4.77 s  peak RSS 0.20 GB  peak VM 3.52 GB (sampled)  | 
+  leanchecker-paranoid  exit 0  wall   5.79 s  cpu   5.75 s  peak RSS 0.13 GB  peak VM 3.36 GB (sampled)  | 
+  con-leche             exit 0  wall  12.22 s  cpu  12.08 s  peak RSS 0.13 GB  peak VM 3.36 GB (sampled)  | con-leche: accepted 5803 declarations (--verified)
+  con-ron               exit 0  wall  16.19 s  cpu  16.10 s  peak RSS 0.22 GB  peak VM 2.24 GB (sampled)  | con-ron: accepted 5803 declarations (--verified)
+base_C: all kernels accept
+replay new_C.ndjson, 28619785 bytes, sha256 f8aab3aa79174a1a524a4024f3646e0dc2cd92d297d1c01d20d3dff7f007dddd; address-space limit (ulimit -v) 4.0 GiB
+  lean4lean             exit 0  wall   5.87 s  cpu   5.83 s  peak RSS 0.10 GB  peak VM 3.37 GB (sampled)  | checked 5818 declarations
+  nanoda                exit 0  wall   1.03 s  cpu   2.60 s  peak RSS 0.12 GB  peak VM 0.45 GB (sampled)  | 
+  leanchecker           exit 0  wall   4.85 s  cpu   4.82 s  peak RSS 0.19 GB  peak VM 3.52 GB (sampled)  | 
+  leanchecker-paranoid  exit 0  wall   5.89 s  cpu   5.80 s  peak RSS 0.11 GB  peak VM 3.36 GB (sampled)  | 
+  con-leche             exit 0  wall  12.07 s  cpu  12.00 s  peak RSS 0.11 GB  peak VM 3.36 GB (sampled)  | con-leche: accepted 5817 declarations (--verified)
+  con-ron               exit 0  wall  16.53 s  cpu  16.45 s  peak RSS 0.19 GB  peak VM 2.24 GB (sampled)  | con-ron: accepted 5817 declarations (--verified)
+new_C: all kernels accept
+replay base_M.ndjson, 29484690 bytes, sha256 2ef756b654faae162bfc5de6d11d3aa954f37d175dbafbc1dae62a0a13befaf7; address-space limit (ulimit -v) 4.0 GiB
+  lean4lean             exit 0  wall  13.24 s  cpu  13.16 s  peak RSS 0.60 GB  peak VM 3.37 GB (sampled)  | checked 5838 declarations
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftRowM.0.QS.RowLift.sum_M._proof_1_1: lean4lean took 6377
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsC32.0.QS.RowLift.deriv_C32_1._proof_1_1: lean4lean took 1511
+  nanoda                exit 0  wall   4.25 s  cpu   6.48 s  peak RSS 0.43 GB  peak VM 0.73 GB (sampled)  | 
+  leanchecker           exit 0  wall  10.57 s  cpu  10.48 s  peak RSS 0.67 GB  peak VM 3.52 GB (sampled)  | 
+  leanchecker-paranoid  exit 0  wall  14.34 s  cpu  14.27 s  peak RSS 0.72 GB  peak VM 3.36 GB (sampled)  | 
+  con-leche             exit 0  wall  23.52 s  cpu  23.38 s  peak RSS 0.72 GB  peak VM 3.36 GB (sampled)  | con-leche: accepted 5837 declarations (--verified)
+  con-ron               exit 0  wall  28.68 s  cpu  28.51 s  peak RSS 1.09 GB  peak VM 3.22 GB (sampled)  | con-ron: accepted 5837 declarations (--verified)
+base_M: all kernels accept
+replay new_M.ndjson, 29474261 bytes, sha256 82152998bb1beef215a0f330f098f200249b3d0982d7944aec0bd5367b347f0a; address-space limit (ulimit -v) 4.0 GiB
+  lean4lean             exit 0  wall  10.90 s  cpu  10.83 s  peak RSS 0.42 GB  peak VM 3.37 GB (sampled)  | checked 5840 declarations
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsC32.0.QS.RowLift.deriv_C32_1._proof_1_1: lean4lean took 1321
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftRowM.0.QS.RowLift.sumL_M._proof_1_1: lean4lean took 3991
+  nanoda                exit 0  wall   3.75 s  cpu   6.09 s  peak RSS 0.34 GB  peak VM 0.74 GB (sampled)  | 
+  leanchecker           exit 0  wall   9.09 s  cpu   9.04 s  peak RSS 0.50 GB  peak VM 3.52 GB (sampled)  | 
+  leanchecker-paranoid  exit 0  wall  11.59 s  cpu  11.53 s  peak RSS 0.50 GB  peak VM 3.36 GB (sampled)  | 
+  con-leche             exit 0  wall  20.03 s  cpu  19.92 s  peak RSS 0.50 GB  peak VM 3.36 GB (sampled)  | con-leche: accepted 5839 declarations (--verified)
+  con-ron               exit 0  wall  25.59 s  cpu  25.48 s  peak RSS 0.75 GB  peak VM 2.24 GB (sampled)  | con-ron: accepted 5839 declarations (--verified)
+new_M: all kernels accept
+replay base_N.ndjson, 34986174 bytes, sha256 3fed45d7323c2c01d0cd0738134a7812f221e6fda4e15791e0ff2d53b4d98f28; address-space limit (ulimit -v) 4.0 GiB
+  lean4lean             exit 0  wall  39.23 s  cpu  38.99 s  peak RSS 1.88 GB  peak VM 4.16 GB (sampled)  | checked 5965 declarations
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsQ2.0.QS.RowLift.deriv_Q2_4._proof_1_1: lean4lean took 2283
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftRowN.0.QS.RowLift.sum_N._proof_1_1: lean4lean took 22450
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsM.0.QS.RowLift.deriv_M_1._proof_1_1: lean4lean took 3737
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsC.0.QS.RowLift.deriv_C_2._proof_1_1: lean4lean took 2613
+  nanoda                exit 0  wall  14.68 s  cpu  21.84 s  peak RSS 1.34 GB  peak VM 1.94 GB (sampled)  | 
+  leanchecker           exit -6  wall  36.04 s  cpu  27.22 s  peak RSS 1.85 GB  peak VM 4.19 GB (sampled)  | libc++abi: terminating due to uncaught exception of type std::bad_alloc: std::bad_alloc
+    | libc++abi: terminating due to uncaught exception of type std::bad_alloc: std::bad_alloc
+  leanchecker-paranoid  exit -6  wall  40.94 s  cpu  30.87 s  peak RSS 1.95 GB  peak VM 4.19 GB (sampled)  | libc++abi: terminating due to uncaught exception of type std::bad_alloc: std::bad_alloc
+    | libc++abi: terminating due to uncaught exception of type std::bad_alloc: std::bad_alloc
+  con-leche             exit -6  wall  41.96 s  cpu  33.25 s  peak RSS 1.56 GB  peak VM 4.19 GB (sampled)  | INTERNAL PANIC: out of memory
+    | con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+    | INTERNAL PANIC: out of memory
+  con-ron               exit -6  wall  59.08 s  cpu  47.26 s  peak RSS 3.00 GB  peak VM 4.19 GB (sampled)  | note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+    | con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+    | memory allocation of 56 bytes failed
+    | note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+base_N: 4 kernel run(s) did not accept
+replay new_N.ndjson, 32449853 bytes, sha256 dd2bfd5baa086241c856d08efff16b35eec3993c54a2055b1968fcbb3542a0fa; address-space limit (ulimit -v) 4.0 GiB
+  lean4lean             exit 0  wall  30.40 s  cpu  30.20 s  peak RSS 1.20 GB  peak VM 3.57 GB (sampled)  | checked 5932 declarations
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsQ2.0.QS.RowLift.deriv_Q2_4._proof_1_1: lean4lean took 2342
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsM.0.QS.RowLift.deriv_M_1._proof_1_1: lean4lean took 3104
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftRowN.0.QS.RowLift.sumL_N._proof_1_1: lean4lean took 14815
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsC.0.QS.RowLift.deriv_C_2._proof_1_1: lean4lean took 2209
+  nanoda                exit 0  wall  10.03 s  cpu  17.26 s  peak RSS 0.85 GB  peak VM 1.13 GB (sampled)  | 
+  leanchecker           exit 0  wall  23.13 s  cpu  22.97 s  peak RSS 1.28 GB  peak VM 3.72 GB (sampled)  | 
+  leanchecker-paranoid  exit 0  wall  31.10 s  cpu  30.91 s  peak RSS 1.46 GB  peak VM 3.82 GB (sampled)  | 
+  con-leche             exit 0  wall  49.00 s  cpu  48.74 s  peak RSS 1.45 GB  peak VM 3.92 GB (sampled)  | con-leche: accepted 5931 declarations (--verified)
+  con-ron               exit 0  wall  54.81 s  cpu  54.47 s  peak RSS 2.17 GB  peak VM 3.48 GB (sampled)  | con-ron: accepted 5931 declarations (--verified)
+new_N: all kernels accept
+finished

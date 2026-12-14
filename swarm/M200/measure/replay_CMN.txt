@@ -1,0 +1,37 @@
+== 2026-12-14 05:03:50 combined three-row exports (roots row_C/M/N and *_model, modules RowLiftRow{C,M,N})
+replay new_CMN.ndjson, 33146205 bytes, sha256 53949a993e7e36a6810535fdadfb99aee8418120b15743de8c58c3be677057ea; address-space limit (ulimit -v) 4.0 GiB
+  lean4lean             exit 0  wall  42.10 s  cpu  36.58 s  peak RSS 1.20 GB  peak VM 3.57 GB (sampled)  | checked 5979 declarations
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsQ2.0.QS.RowLift.deriv_Q2_4._proof_1_1: lean4lean took 2474
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsC32.0.QS.RowLift.deriv_C32_1._proof_1_1: lean4lean took 1443
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftRowM.0.QS.RowLift.sumL_M._proof_1_1: lean4lean took 4346
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsM.0.QS.RowLift.deriv_M_1._proof_1_1: lean4lean took 3841
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftRowN.0.QS.RowLift.sumL_N._proof_1_1: lean4lean took 18728
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsC.0.QS.RowLift.deriv_C_2._proof_1_1: lean4lean took 2270
+  nanoda                exit 0  wall  10.27 s  cpu  21.36 s  peak RSS 0.86 GB  peak VM 1.36 GB (sampled)  | 
+  leanchecker           exit 0  wall  27.68 s  cpu  27.54 s  peak RSS 1.28 GB  peak VM 3.72 GB (sampled)  | 
+  leanchecker-paranoid  exit 0  wall  37.53 s  cpu  37.28 s  peak RSS 1.46 GB  peak VM 3.82 GB (sampled)  | 
+  con-leche             exit 0  wall  55.86 s  cpu  55.55 s  peak RSS 1.45 GB  peak VM 4.01 GB (sampled)  | con-leche: accepted 5978 declarations (--verified)
+  con-ron               exit 0  wall  62.46 s  cpu  61.99 s  peak RSS 2.17 GB  peak VM 3.48 GB (sampled)  | con-ron: accepted 5978 declarations (--verified)
+new_CMN: all kernels accept
+replay base_CMN.ndjson, 36588653 bytes, sha256 c77e5c4238b778280debb94402ba7022ace516b8daededb6e4773cae5e03175d; address-space limit (ulimit -v) 4.0 GiB
+  lean4lean             exit 0  wall  46.53 s  cpu  46.29 s  peak RSS 1.89 GB  peak VM 4.16 GB (sampled)  | checked 6028 declarations
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftRowM.0.QS.RowLift.sum_M._proof_1_1: lean4lean took 6867
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsQ2.0.QS.RowLift.deriv_Q2_4._proof_1_1: lean4lean took 2107
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsC32.0.QS.RowLift.deriv_C32_1._proof_1_1: lean4lean took 1266
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftRowN.0.QS.RowLift.sum_N._proof_1_1: lean4lean took 22142
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsM.0.QS.RowLift.deriv_M_1._proof_1_1: lean4lean took 3185
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsC.0.QS.RowLift.deriv_C_2._proof_1_1: lean4lean took 2288
+  nanoda                exit 0  wall  15.53 s  cpu  27.92 s  peak RSS 1.29 GB  peak VM 1.94 GB (sampled)  | 
+  leanchecker           exit -6  wall  45.08 s  cpu  33.16 s  peak RSS 1.87 GB  peak VM 4.19 GB (sampled)  | libc++abi: terminating due to uncaught exception of type std::bad_alloc: std::bad_alloc
+    | libc++abi: terminating due to uncaught exception of type std::bad_alloc: std::bad_alloc
+  leanchecker-paranoid  exit -6  wall  48.22 s  cpu  37.70 s  peak RSS 1.95 GB  peak VM 4.18 GB (sampled)  | libc++abi: terminating due to uncaught exception of type std::bad_alloc: std::bad_alloc
+    | libc++abi: terminating due to uncaught exception of type std::bad_alloc: std::bad_alloc
+  con-leche             exit -6  wall  53.17 s  cpu  43.51 s  peak RSS 1.50 GB  peak VM 4.19 GB (sampled)  | INTERNAL PANIC: out of memory
+    | con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+    | INTERNAL PANIC: out of memory
+  con-ron               exit -6  wall  70.44 s  cpu  58.74 s  peak RSS 2.97 GB  peak VM 4.19 GB (sampled)  | note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+    | con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+    | memory allocation of 2560 bytes failed
+    | note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+base_CMN: 4 kernel run(s) did not accept
+finished 05:12:25
