@@ -1,4 +1,4 @@
-STATUS 11:58 | now: full check.sh, then result.md | since last: (i), (ii), (iii) proved in Lean (std axioms), constant forms, X156 (9) dichotomy, Laurent tests | next: check.sh, result.md, sync
+STATUS 12:05 | now: done, result.md written | since last: check.sh PASS on b62db2a; (i), (ii), (iii) proved, no sorry, std axioms | next: none (lane complete)
 
 # M219 notes
 
