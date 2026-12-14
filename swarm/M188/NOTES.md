@@ -1,4 +1,4 @@
-STATUS 23:02 | now: waiting for two exploratory batches of twoharm.py (two harmonics in the flat model) that I could not stop; both still running, twoharm.txt is partial | since last: found that my stop commands never reached the runs and corrected the record (twoharm_v1.txt, item 13); remark and exact example showing that Prop 8 fails pointwise for two harmonics (twoharm_exact.py) | next: read the finished batch, add the exploration entry to result.md, final sync and return
+STATUS 23:19 | now: last two runs of the final twoharm batch still going (duplicates of two finished lines); write-up otherwise complete | since last: corrected the many-period formulation (condition 4 was missing), checked its formula (avg_check), linearized the corrected problem at the helical solution (manyper): curvature forcing not in the range; twoharm exploration tabulated (inconclusive); second batch finished | next: wait for the batch to end, final check of result.md, final sync, return
 
 # M188 notes
 
@@ -64,8 +64,11 @@ Started 2026-12-13 20:55. Deadline 2026-12-14 00:55.
     $Q_{4,4}=-24c$; order 4 unsolvable unless $J(0)=0$. `flat_check.py`: flat return formula confirmed; the exotic
     solution $Ae^{kx}+iye^{-kx}$ has $P=\mathrm{id}+O(\eta^4)$.
 12. **Many-period limit** (proof.md §9): per-period return is near the identity, so nested tori exist to all orders
-    (Neishtadt, Benettin–Giorgilli); leading-order transverse problem formulated; linearized count gives
-    nonsymmetric solutions for infinite return. Exact integrability is beyond all orders there too.
+    (Neishtadt, Benettin–Giorgilli). Exact integrability is beyond all orders there too.
+    **Corrected at 23:15.** The first version (synced 22:48) had conditions 1–3 and claimed nonsymmetric
+    solutions near the helical one. It missed condition 4: the period average of the strength at second order,
+    $|\nabla\varphi|^2+x/\tilde R$ constant on $\Gamma$ (`avg_check.py` confirms the average formula). With it the
+    problem is determined. See item 14.
 13. **`twoharm.py`** (exploration of two harmonics in the flat model). Two designs were wrong and their runs are
     not used (`twoharm_v1.txt`): (v1) $|\varphi_1|=1$ imposed at separate points accepts totally real
     $\varphi_1$; (v2) closure on a fixed disk lets $\Gamma$ escape to large radius. I tried to stop both batches
@@ -74,6 +77,16 @@ Started 2026-12-13 20:55. Deadline 2026-12-14 00:55.
     the final batch, each of its runs using the script version on disk at its start. In the small-$\Gamma$ limit
     ($kr_0\to0$) the obstruction of Prop 8 weakens like a power of $kr_0$ (at $k=0$ the linear map $\varphi=w$ is a
     solution), so the mean radius must be held fixed for the residual to mean anything.
+
+14. **`manyper.py`** (linearization of the corrected many-period problem at the helical solution, numerical).
+    Mode 1 kernel = translations; modes 2–4 invertible; the curvature forcing is not in the range (part outside
+    $0.004$ to $0.5$ of the forcing, growing with $kr_0$, $M=1,2,3$). Nonlinear least squares converges at zero
+    curvature and not at curvature $0.02$, $0.05$. So the straight helical torus does not continue to a bent one
+    in this regime, to leading order. Linearized and numerical; the Lyapunov–Schmidt step is not written out.
+15. **Pointwise Prop 8 fails for two harmonics** (`twoharm_exact.py`, sympy): $\varphi_{N'}=\sinh kx$,
+    $\varphi_{2N'}=Ae^{2kx}+iye^{-2kx}$. An exclusion for several harmonics must use the boundary conditions.
+16. **`swarm/sw` changed on disk at 23:14** while my last batch was running (not by me). Two wrapper calls printed
+    a shell syntax error after their Python process had already written its result line.
 
 ## Dead ends
 - A functional $A_g$ with no interior critical point in general: none ($\Delta\log|\nabla\Phi|$ has no sign in 3D).

@@ -377,16 +377,22 @@ Contradiction. The last sentence of the statement is the flat form of Propositio
    condition on a function of one variable (the area enclosed by a level is linear in the level), not
    $\Delta\psi_2=0$. Proposition 9 says nothing there.
 
-## 9. Many-period limit: the leading-order problem (formulation and count; not solved)
+## 9. Many-period limit: the leading-order problem (formulation; linearized numerically at the helical solution)
 
-This section states a reduced problem. Nothing in it is proved beyond the derivation of the conditions.
+This section states a reduced problem. The conditions are derived, two of the formulas are checked numerically, and
+the linearization at the helical solution is computed numerically. Nothing else is proved.
+
+*Correction (23:15).* The version of this section synced at 22:48 had conditions 1–3 only and concluded that
+nonsymmetric solutions near the helical one are expected. Condition 4 was missing. With it the count and the
+conclusion change; see below.
 
 Regime: $\eta^{-2}$ field periods, aspect ratio of order $\eta^{-2}$, field $\nabla(z+\eta\Phi_1+\dots)$ in one period,
-toroidal curvature of order $\eta^2$. The return over one period is $\mathrm{id}+L\eta^2X_2+O(\eta^3)$ with
-$X_2=(\partial_y\tilde\psi,-\partial_x\tilde\psi)$, $\tilde\psi=\psi_2+h$, $h$ harmonic (the conjugate of
-$\langle\Phi_2\rangle$). The curvature enters the return at order $\eta^3$ and the strength at order $\eta^2$. Over a
-full turn the lines follow the flow of $\tilde\psi$ for a time of order one. So to leading order the field is
-integrable for every $\Phi_1$: the label is $\tilde\psi$.
+$\Phi_1$ periodic with the period (so the field has the discrete symmetry of the periods), $\langle\Phi_1\rangle=0$,
+major radius $R_0=\tilde R/\eta^2$, $z=R_0\times$ toroidal angle, $x=R-R_0$. The return over one period is
+$\mathrm{id}+L\eta^2X_2+O(\eta^3)$ with $X_2=(\partial_y\tilde\psi,-\partial_x\tilde\psi)$, $\tilde\psi=\psi_2+h$, $h$
+harmonic (the conjugate of $\langle\Phi_2\rangle$). The curvature enters the return at order $\eta^3$ and the strength
+at order $\eta^2$. Over a full turn the lines follow the flow of $\tilde\psi$ for a time of order one. So to leading
+order the field is integrable for every $\Phi_1$: the label is $\tilde\psi$.
 
 A transverse torus with a single-harmonic first-order profile is, to leading order, a domain $\Omega$ with boundary
 $\Gamma$ and
@@ -394,18 +400,74 @@ $\Gamma$ and
 1. $(\Delta-k^2)\varphi=0$ in $\Omega$, $\varphi=Ce^{i\beta}$ on $\Gamma$, $\beta$ of degree $\mp M$ (first-order
    strength, as in Proposition 9);
 2. $\tilde\psi=(2/k)J[\varphi]+h$ constant on $\Gamma$ ($\Gamma$ is invariant);
-3. infinite return: $\beta_\tau\,\partial_\nu\tilde\psi$ constant on $\Gamma$. The Boozer line label is the angle in
-   which the motion along $\Gamma$ is uniform, $d\alpha\propto ds/|\nabla\tilde\psi|$, and $\beta=\mp M\alpha$;
+3. infinite return: $\beta_\tau\,\partial_\nu\tilde\psi$ constant on $\Gamma$. The period map is a rigid rotation in the
+   phase of the strength, so the Boozer line label is the angle in which the motion along $\Gamma$ is uniform,
+   $d\alpha\propto ds/|\nabla\tilde\psi|$, and $\beta=\mp M\alpha$;
 
    finite return: $\tilde\psi$ isochronous in $\Omega$ (the area enclosed by a level is linear in the level), with
-   the frequency fixed by the transform $j/q$, and $\alpha-\theta$ of period $2\pi/q$ in the angle variable $\theta$.
+   the frequency fixed by the transform $j/q$, and $\alpha-\theta$ of period $2\pi/q$ in the angle variable $\theta$;
+4. (both cases; second-order strength) $|\nabla\varphi|^2+x/\tilde R$ constant on $\Gamma$.
 
-Count. Given $\varphi$ with a simple zero, $\Gamma$ is a level of $|\varphi|$ and $h$ is fixed by 2 up to a constant.
-What remains is one real function on $\Gamma$ (infinite return) for the unknown $\varphi$, which has the freedom of
-two complex sequences $a_{\pm m}$. Linearizing 3 at the helical solution $\varphi=I_M(kr)e^{iM\theta}$ on a circle,
-the Fourier mode $p\ge1$ of the condition is one complex equation for the two coefficients $a_{M\pm p}$. So
-nonsymmetric solutions of the leading-order problem are expected in the infinite-return case. In the finite-return
-case the helical solution itself fails (its frequency is not constant), and solutions, if any, are not close to it.
+*Derivation of 4.* On the torus $F=f(M\alpha+\omega t)$ along every line. Over one period of a line the phase
+advances by $\mp2\pi N'+O(\eta^2)$ and $f-\langle f\rangle=O(\eta)$, so the average $\bar A$ of $F$ in potential time
+over one period is $\langle f\rangle+O(\eta^3)$, the same for all lines of the torus. Compute $\bar A$ for the line
+through $a$. The metric is $dx^2+dy^2+dz^2/g$ with $g=(R_0/R)^2=1-2\eta^2x/\tilde R$, so
+$F=|\nabla_a\Phi|^2+g\Phi_z^2=1+2\eta\Phi_{1z}+\eta^2(|\nabla\Phi_1|^2+2\Phi_{2z}-2x/\tilde R)$ and
+$d\Phi/dz=F/(g\Phi_z)=1+\eta\Phi_{1z}+\eta^2(|\nabla_a\Phi_1|^2+\Phi_{2z})$ along a line. The line is
+$a+\eta\,\nabla_aW+O(\eta^2)$ with $W_z=\Phi_1$, which gives
+$\langle\Phi_{1z}\rangle_{\rm line}=\eta\langle\nabla_aW\cdot\nabla_aW_{zz}\rangle=-\eta\langle|\nabla_a\Phi_1|^2\rangle$.
+Collecting terms,
+$$\bar A=1+\eta^2\Big(3\langle\Phi_{1z}^2\rangle-\langle|\nabla_a\Phi_1|^2\rangle-\frac{2x}{\tilde R}\Big)+O(\eta^3).$$
+On $\Gamma$, $\langle\Phi_{1z}^2\rangle=A^2/8$ is constant, and $\langle|\nabla_a\Phi_1|^2\rangle=2|\nabla\varphi|^2$ for
+one harmonic. This is the leading order of (A) of the brief (the functionals $A_g$ are constant on $\Gamma$), and it
+holds for any return. `avg_check.py` checks the formula for $\bar A$ numerically (relative error
+$7.6\times10^{-2}$ to $2\times10^{-4}$, halving with $\eta$, with and without the curvature term).
+
+In the flat model ($\tilde R=\infty$) conditions 1 and 4 say that $|\varphi|$ and $|\nabla\varphi|$ are both constant
+on $\Gamma$: boundary conditions of Serrin type for a complex solution of the Helmholtz equation.
+
+**Count.** $\Gamma$ and $\beta$ are two real functions on a circle. They fix $\varphi$ (Dirichlet problem) and then
+$h$ (condition 2). Conditions 3 and 4 are two real functions on the circle. So the infinite-return problem is
+determined, not underdetermined. At $\tilde R=\infty$ the helical solution $\varphi=I_M(kr)e^{iM\theta}$ on a circle
+solves 1–4, with parameters $kr_0$ and $C$, and its translates and rotations.
+
+**Linearization at the helical solution (numerical, float64; `manyper.py`, `manyper.txt`).** Unknowns: Fourier
+coefficients of $\varphi$, $h$, $\Gamma$, $\beta$ and three constants; conditions 1–4 by collocation; Jacobian by
+central differences. The ingredients pass a finite-difference test ($10^{-10}$). The Fourier modes $p$ of the
+perturbation decouple; each mode $p\ge1$ is a system of 10 real equations for 10 real unknowns.
+- $p=1$: the kernel has dimension 2 and is the translations (the translation vector is annihilated to $10^{-6}$ or better in the three cases printed).
+- $p=2,3,4$: no kernel. Smallest singular value over largest: $10^{-4}$ to $3\times10^{-2}$ for $kr_0\ge1$
+  ($M=1,2,3$), decreasing like a power of $kr_0$ below that ($2\times10^{-7}$ at $kr_0=0.2$, $M=1$). The
+  finite-difference noise is about $10^{-11}$ on this scale, so the rank is not resolved below $kr_0=0.1$ ($M=1$),
+  $0.2$ ($M=2$), $0.35$ ($M=3$); those rows of the scan are not used. Modes $p\ge5$ were not looked at
+  separately; the full Jacobian with $P=6$ and $P=8$ has kernel dimension 2.
+  So, to this accuracy, the helical solution is isolated in the flat problem up to its parameters and symmetries.
+- Curvature. The term $x/\tilde R$ forces mode 1 of condition 4. It is not in the range of the mode-1 block: the
+  part outside the range, relative to the forcing, is $0.0042,\ 0.097,\ 0.29,\ 0.48,\ 0.48$ at
+  $kr_0=0.1,\ 0.5,\ 1,\ 2,\ 6$ for $M=1$, $0.0039$ to $0.48$ for $M=2$ ($kr_0=0.2$ to $6$) and $0.0058$ to $0.45$ for
+  $M=3$ ($kr_0=0.35$ to $6$). It grows monotonically up to $kr_0=3$ and shows no zero on the grid of 12 radii. It
+  does not depend on the truncation ($P=4,6,9$ give $0.2935$ at $M=1$, $kr_0=1$). At small radius it scales
+  like $(kr_0)^2$.
+- Nonlinear least squares from the helical solution: at $\tilde R^{-1}=0$ and a random start nearby it converges
+  ($\le10^{-13}$); at $\tilde R^{-1}=0.02$ or $0.05$ it does not (residual $3\times10^{-4}$ to $6\times10^{-3}$) in the
+  three cases run.
+
+*Consequence (heuristic step marked).* The conditions at $\tilde R=\infty$ commute with translations, and the kernel
+is exactly the translations. A family of solutions that tends to a helical solution as $\tilde R^{-1}\to0$ then
+needs the forcing to be orthogonal to the cokernel (Lyapunov–Schmidt; the reduced equation is
+$\tilde R^{-1}\langle c,f\rangle+O(\tilde R^{-2})=0$; I did not write this step out with function spaces). It is not
+orthogonal. So in this regime the straight helical torus does not continue to a toroidal one with the same
+single-harmonic first-order profile: bending it by a curvature of order $\eta^2$ breaks the second-order period
+average, and the shape freedom cannot restore it because the modes that could are tied up by translation
+invariance. The $(kr_0)^2$ scaling is consistent with the solvability of the near-axis theory at first order in
+the radius; I did not make that comparison quantitative.
+
+*Scope.* Numerical and linearized. Assumed: the discrete symmetry of the periods, one harmonic in the first-order
+profile, curvature of order $\eta^2$, infinite return, and closeness to the helical family. Not covered: solutions
+of the flat problem far from the helical one (none are known to me), several harmonics, fields without the period
+symmetry (slow modulation around the torus adds unknowns and equations), and stronger curvature per period, which
+is where the known quasi-helical configurations are. In the finite-return case the helical solution itself fails
+(its frequency is not constant), and solutions, if any, are not close to it.
 
 Two remarks on higher orders.
 - The return over one period is an analytic symplectic map close to the identity. Such a map is the time-one flow

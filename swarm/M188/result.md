@@ -1,7 +1,8 @@
 # M188 result — one transverse QS torus in a nonsymmetric vacuum filling
 
 **[3c2a0e8c] is not decided.** Neither case of the brief is settled completely. What follows are exclusions with
-written proofs, answers to the brief's side questions, one exact exclusion in a model, and a statement of what blocks.
+written proofs, answers to the brief's side questions, one exact exclusion in a model, one numerical non-continuation
+result in the many-period regime (result 10), and a statement of what blocks.
 
 All proofs are in [proof.md](proof.md). Evidence level of everything here: **internally checked, not refereed**;
 numerical statements are float64 and say so. "Transverse" means $M\ne0$, "nonresonant" means $M\iota-N\ne0$.
@@ -66,7 +67,10 @@ $\cos(\pi\delta/K')/[\cosh u_0\cosh v_0\cosh(\pi K/K')]$ for one period and zero
 - Hence the vacuum form of X144's condition [07660800] is empty at every order, not only at first order. A local
   obstruction at a sheared rational leaf, which the brief asked for, does not exist at finite order. What can fail
   is beyond all orders, and global.
-- The formula for $\sigma$ was not checked numerically.
+- The formula for $\sigma$ was not checked numerically. It has the form of the classical statement that the local
+  shear of a field line is made of a parallel-current term and the normal torsion of the line on its surface (see
+  for example the decomposition in arXiv:1208.4313), integrated along a closed line with the weight
+  $|\mathbf B|/|\nabla u|^2$. I did not compare coefficient and sign with the literature.
 
 ### 5. Flat weak-field model: closure to second order excludes a single-harmonic transverse profile (proved, internally checked, algebra exact by sympy; model only)
 
@@ -101,6 +105,28 @@ $\cos(\pi\delta/K')/[\cosh u_0\cosh v_0\cosh(\pi K/K')]$ for one period and zero
   $\mathbb R^3$: there the base field $c\nabla\phi$ has strength $1/R^2$, not constant on a closed section. In the
   many-period limit the full-turn return is the flow of $\tilde\psi=\psi_2+\text{harmonic}$, and finite return asks
   only that $\tilde\psi$ be isochronous. Profiles with several harmonics are open even in the model.
+
+- **Two harmonics: exploration, inconclusive** (`twoharm.py`, `twoharm.txt`; float64 least squares, crude). The
+  pointwise statement of Proposition 8 is false for two harmonics: $\varphi_{N'}=\sinh kx$,
+  $\varphi_{2N'}=Ae^{2kx}+iye^{-2kx}$ give $J[\varphi_{N'}]+\tfrac12J[\varphi_{2N'}]=k\operatorname{Re}A$, a nonzero
+  constant on the zero line of $\varphi_{N'}$ (`twoharm_exact.py`, sympy, exact). So an exclusion must use the
+  boundary conditions on $\Gamma$. The exploration looks for $\Gamma$ (mean radius between $0.8/k$ and $1.1/k$),
+  a phase $\beta$ and two Helmholtz solutions with $\varphi_{N'}=e^{i\beta}$, $\varphi_{2N'}=c_2e^{2i\beta}$ on
+  $\Gamma$ and the closure equation inside. Root mean square residual at the end, two starts each, truncation
+  $D=6,\ 9,\ 12$:
+
+  | $c_2$ | $D=6$ | $D=9$ | $D=12$ |
+  |---|---|---|---|
+  | 0 (control, one harmonic) | 2.5e-2, 2.3e-2 | 1.8e-2, 2.1e-2 | 1.7e-2, 1.7e-2 |
+  | 0.3 | 3.4e-2, 3.7e-2 | 3.3e-2, 3.3e-2 | 3.1e-2, 3.1e-2 |
+  | 1.0 | 0.129, 0.129 | 0.124, 0.124 | 0.123, 0.134 |
+
+  No run came near a solution, and the runs with two harmonics end above the control, which has no solution by
+  Proposition 9. This is not evidence of nonexistence: 17 of the 18 runs stopped at the limit of 300 evaluations,
+  the runs with $c_2=1$ did not even meet the boundary condition (error $0.7$, phase not monotone), and the
+  residual depends on the allowed size of $\Gamma$ (with mean radius allowed down to $0.4/k$ the control ends at
+  $3.6\times10^{-3}$). The count says solutions are not expected: $\Gamma$ and $\beta$ are two functions of one
+  variable, the closure equation is one function of two variables.
 
 ### 6. Second-order closure at $c\nabla\phi$ (proved, internally checked; formula checked numerically)
 
@@ -174,6 +200,46 @@ The rotation numbers printed in `web_test2.txt` for the first two members are al
 script was fixed before the fourth member ran, the first three were not re-run). The transforms quoted for the
 paraboloidal members are from the formula. The spread columns do not depend on the rotation number.
 
+### 10. Many-period regime: the straight helical torus does not continue to a bent one at leading order (numerical, float64, linearized; reduction internally checked)
+
+Found in the last two hours; checked less than the rest. proof.md §9.
+
+- **Reduced problem.** $\eta^{-2}$ periods, curvature of order $\eta^2$, field periodic with the period, first-order
+  profile with one harmonic. To leading order a transverse QS torus with infinite return is a plane domain
+  $\Omega$ with boundary $\Gamma$, a complex $\varphi$ and a real harmonic $h$ with: (1) $(\Delta-k^2)\varphi=0$,
+  $\varphi=Ce^{i\beta}$ on $\Gamma$; (2) $\tilde\psi=(2/k)J[\varphi]+h$ constant on $\Gamma$; (3)
+  $\beta_\tau\partial_\nu\tilde\psi$ constant on $\Gamma$; (4) $|\nabla\varphi|^2+x/\tilde R$ constant on $\Gamma$
+  ($x$ along the major radius, $\tilde R=\eta^2R_0$). Condition 4 is the period average of the strength at second
+  order, the leading order of (A) of the brief. It holds for finite return too.
+- **Checks of the reduction.** The period-average formula behind condition 4,
+  $\bar A=1+\eta^2(3\langle\Phi_{1z}^2\rangle-\langle|\nabla_a\Phi_1|^2\rangle-2x/\tilde R)$, agrees with integrated
+  lines (`avg_check.py`, `avg_check.txt`: relative error $7.6\times10^{-2}$ to $2\times10^{-4}$, halving with
+  $\eta$, two fields, with and without curvature). The return formula behind 2 and 3 is checked in
+  `flat_check.txt`. The step from the period map to condition 3 is not checked numerically.
+- **Linearization at the helical solution** $\varphi=I_M(kr)e^{iM\theta}$ on a circle, $\tilde R=\infty$
+  (`manyper.py`, `manyper.txt`; collocation, Jacobian by central differences, ingredients tested by finite
+  differences to $10^{-10}$). Mode 1: the kernel is the two translations. Modes 2 to 4: no kernel for $kr_0\ge0.1$
+  ($M=1$), $0.2$ ($M=2$), $0.35$ ($M=3$); below that the rank is not resolved. So the helical solution is isolated up to its parameters and symmetries, to this
+  accuracy.
+- **Curvature.** The term $x/\tilde R$ forces mode 1 of condition 4. It is not in the range of the linearization.
+  The part outside the range, relative to the forcing: $0.0042,\ 0.097,\ 0.29,\ 0.48,\ 0.48$ at
+  $kr_0=0.1,\ 0.5,\ 1,\ 2,\ 6$ ($M=1$); $0.0039$ to $0.48$ ($M=2$, $kr_0=0.2$ to $6$); $0.0058$ to $0.45$ ($M=3$,
+  $kr_0=0.35$ to $6$). No zero on a grid of 12 radii. Independent of the truncation ($P=4,6,9$: $0.2935$). It
+  scales like $(kr_0)^2$ at small radius, in line with the solvability of the near-axis theory at first order.
+- **Nonlinear least squares** (three cases): at $\tilde R^{-1}=0$ from a random start near the helical solution it
+  converges ($\le10^{-13}$). At $\tilde R^{-1}=0.02$ and $0.05$ it does not: residuals $3.2\times10^{-3}$,
+  $5.9\times10^{-3}$, $3.4\times10^{-4}$.
+- **Reading.** Because the kernel is exactly the translation symmetry of the flat problem, a family of solutions
+  tending to a helical one as $\tilde R^{-1}\to0$ needs the forcing orthogonal to the cokernel (Lyapunov–Schmidt;
+  this step is not written out with function spaces). It is not orthogonal. So in this regime, bending the
+  straight helical torus by a curvature of order $\eta^2$ destroys single-torus QS at second order and the shape
+  cannot repair it.
+- **Scope.** Numerical and linearized. Assumed: discrete symmetry of the periods, one harmonic in the first-order
+  profile, curvature of order $\eta^2$, infinite return, closeness to the helical family. Not covered: solutions of
+  the flat problem far from the helical one, several harmonics, slow modulation around the torus, stronger
+  curvature per period (the regime of the known quasi-helical configurations), finite return. This is not an
+  exclusion for [3c2a0e8c]; it removes the nearest candidate regime.
+
 ## Structure of the problem (heuristic unless marked)
 
 - **Count.** A torus $S$ determines its vacuum field inside (Neumann problem). The shape is one function of two
@@ -194,13 +260,14 @@ paraboloidal members are from the formula. The spread columns do not depend on t
   function (two-variable boundary data) and two conditions of that size: QS on the torus and identity return. Only
   one-variable freedoms ($\Gamma$, $\alpha$, the profile) are left to absorb the second. Proposition 9 is the first
   instance where this count becomes a proof.
-- **Expansion count, many periods** (proof.md §9; formulation only). The return per period is close to the
-  identity. To leading order the field is integrable for every $\Phi_1$, and the transverse condition is one real
-  equation on $\Gamma$ for an unknown with the freedom of two sequences. Linearized at the helical solution it has
-  nonsymmetric solutions. An analytic symplectic map close to the identity is the flow of an autonomous Hamiltonian
-  up to an exponentially small remainder (Neishtadt 1984; Benettin and Giorgilli 1994, doi 10.1007/BF02188219; abstract checked only). So in this regime the nested
-  tori exist to all orders for every analytic field, and exactness of the filling is beyond all orders. I did not
-  carry the QS count beyond leading order.
+- **Expansion count, many periods** (proof.md §9; result 10). The return per period is close to the identity. To
+  leading order the field is integrable for every $\Phi_1$. An analytic symplectic map close to the identity is
+  the flow of an autonomous Hamiltonian up to an exponentially small remainder (Neishtadt 1984; Benettin and
+  Giorgilli 1994, doi 10.1007/BF02188219; abstract checked only). So in this regime the nested tori exist to all
+  orders for every analytic field, and exactness of the filling is beyond all orders. The QS conditions on the
+  torus are two real equations on $\Gamma$ for two real functions ($\Gamma$ and the phase $\beta$): determined. An
+  earlier version of this entry (synced 22:48) had one equation and said that nonsymmetric solutions near the
+  helical one are expected. That was wrong: the second-order period average (condition 4) was missing.
 - **Comparison with X144 (force-free).** There $\nabla\times\mathbf B=\lambda\mathbf B$ with $\lambda$ a free
   function on the space of lines. This is the two-variable freedom that makes closure automatic without a mirror.
   Vacuum has $\lambda=0$. The block is specific to vacuum.
@@ -212,9 +279,11 @@ paraboloidal members are from the formula. The spread columns do not depend on t
 2. *The profile conditions* block in every closure class available: parity in the mirror class, scaling in the
    conical class, [c88d7cfc] in the López class, [b640a3af] in the web family, Proposition 9 in the flat model with
    one harmonic.
-3. *Global integrability* blocks the infinite-return case. No local argument can decide it (result 4), and by the
-   many-period count no expansion in the field amplitude can either. The exact statement needed is that the
-   Neumann field of a torus with QS boundary strength is, or is not, integrable in the whole solid.
+3. *Global integrability* is the open step in the infinite-return case at a fixed number of periods. No local
+   argument at a leaf can decide it (result 4). The exact statement needed is that the Neumann field of a torus
+   with QS boundary strength is, or is not, integrable in the whole solid. In the many-period regime integrability
+   holds to all orders in the amplitude, and what obstructs there, near the helical solution, is again the profile
+   conditions (result 10, numerical and linearized).
 
 ## What failed, with scope
 
@@ -227,6 +296,20 @@ paraboloidal members are from the formula. The spread columns do not depend on t
 - **Proposition 9 for several harmonics.** The hierarchy mixes the harmonics and the Gram rank grows. Not decided.
 - **A T1 run stopped by its own domain check** (`web_test1.txt`, $K'/K=1.5$, $\iota=1/5$, $\rho_{\max}=1.3$: 221 grid
   points outside $u>|v|$, exit status 3). Re-run with $\rho_{\max}=0.55$ in `web_test1b.txt`.
+- **The many-period count of the 22:48 sync was wrong** (one condition missing). Corrected in proof.md §9 and
+  result 10. The corrected statement goes the other way.
+- **`twoharm.py`, two wrong designs and runs I could not stop.** Version 1 imposed $|\varphi_{N'}|=1$ at separate
+  points, which totally real solutions satisfy. Version 2 imposed closure on a fixed disk and $\Gamma$ escaped to
+  large radius. I tried to stop both batches with `pkill` and wrote in my notes that they were stopped. They
+  were not: each shell call has its own process namespace, so the command saw nothing (once it killed its own
+  shell). The version-1 batch ran all 18 runs (`twoharm_v1.txt`, not used). The version-2 batch kept running next
+  to the final batch, up to 8 processes on the 4 cores for about 20 minutes, each run with the script version on
+  disk when it started. Its early lines were lost when I emptied the output file; its six last lines are in
+  `twoharm.txt`: lines 3, 4, 11, 12 are from an intermediate version (mean radius down to $0.4/k$) and are not in
+  the table; lines 19, 20 are from the final version.
+- **`swarm/sw` changed on disk at 23:14 during my last batch** (not by me). Two wrapper calls printed a shell
+  syntax error (`line 428`) after their Python process had written its result line (`twoharm.txt`, lines 24–28).
+  The result lines are complete. The exit status of those two wrapper calls was not recorded.
 - **Two Bash calls were denied by the harness** (a wait loop; an in-place edit chained with a status query). Not
   retried. No effect on results.
 - **`web_check.py`** printed its checks and then ended with an IndexError at a grid point outside the regular
@@ -245,10 +328,12 @@ No run is unfinished. Two runs ended early and are listed under "What failed". N
   $\varphi_{2N'}=Ae^{2kx}+iye^{-2kx}$). The argument has to use the boundary conditions of all harmonics on
   $\Gamma$. A boundary-integral formulation with $\Gamma$ and $\beta$ as the only unknowns would be the clean
   numerical test; `twoharm.py` is a first, crude version (result 5).
-- **The many-period limit** (proof.md §9). Solve the leading-order problem 1–3 numerically near the helical
-  solution. Then compute, for a low-order rational surface inside the torus, the leading exponentially small
-  island width or splitting. If it is nonzero on the whole solution family, that is the route to a nonexistence
-  proof. If it can be made to vanish, that is a candidate. This is the regime of quasi-helical tori.
+- **The many-period limit** (proof.md §9, result 10). (i) Derive the cokernel vector of the mode-1 block in closed
+  form; it should come from a translation identity, and then the non-solvability becomes a proof. (ii) Decide
+  whether the flat problem 1–4 has solutions other than the helical ones; conditions 1 and 4 are boundary
+  conditions of Serrin type ($|\varphi|$ and $|\nabla\varphi|$ constant on $\Gamma$). (iii) Add slow modulation
+  around the torus and see whether torsion of the axis enters the mode-1 solvability condition. (iv) For a
+  low-order rational surface inside the torus, compute the leading exponentially small island width.
 - **The class of all holomorphic profile pairs on a confocal web.** Every pair gives a vacuum field; [b640a3af]
   treats the undeformed pair. Classify finite return in the deformed class. Members with a mirror have profiles
   real on a common section.

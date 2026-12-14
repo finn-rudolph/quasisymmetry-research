@@ -1,0 +1,148 @@
+finite-difference test of the residual ingredients: d_w psi rel. error 1.4e-10, |grad phi|^2 rel. error 3.6e-11
+M=1 k r0=1.0 P=4: residual of the helical solution 1.8e-15
+   mode 1: 10 real unknowns, singular values 6.59e+01 6.59e+01 7.59e+00 7.59e+00 5.61e+00 5.61e+00 2.20e+00 2.20e+00 2.47e-09 2.34e-09
+   mode 2: 10 real unknowns, singular values 1.29e+02 1.29e+02 1.06e+01 1.06e+01 5.89e+00 5.89e+00 2.31e+00 2.31e+00 1.92e-01 1.92e-01
+   mode 3: 10 real unknowns, singular values 2.21e+02 2.21e+02 1.25e+01 1.25e+01 6.45e+00 6.45e+00 2.66e+00 2.66e+00 2.31e-01 2.31e-01
+   mode 4: 10 real unknowns, singular values 3.41e+02 3.41e+02 1.44e+01 1.44e+01 7.13e+00 7.13e+00 2.95e+00 2.95e+00 2.16e-01 2.16e-01
+   curvature forcing (mode 1 of condition 4): remainder / |f| = 0.2935; remainder split over conditions 1..4: 0.2621 0.0709 0.0709 0.0861
+M=1 k r0=1.0 P=6: residual of the helical solution 1.8e-15
+   mode 1: 10 real unknowns, singular values 7.79e+01 7.79e+01 8.99e+00 8.99e+00 6.63e+00 6.63e+00 2.61e+00 2.61e+00 4.59e-09 4.54e-09
+   mode 2: 10 real unknowns, singular values 1.53e+02 1.53e+02 1.25e+01 1.25e+01 6.97e+00 6.97e+00 2.73e+00 2.73e+00 2.27e-01 2.27e-01
+   mode 3: 10 real unknowns, singular values 2.62e+02 2.62e+02 1.48e+01 1.48e+01 7.63e+00 7.63e+00 3.15e+00 3.15e+00 2.74e-01 2.74e-01
+   mode 4: 10 real unknowns, singular values 4.04e+02 4.04e+02 1.70e+01 1.70e+01 8.44e+00 8.44e+00 3.49e+00 3.49e+00 2.56e-01 2.56e-01
+   curvature forcing (mode 1 of condition 4): remainder / |f| = 0.2935; remainder split over conditions 1..4: 0.2621 0.0709 0.0709 0.0861
+M=1 k r0=1.0 P=9: residual of the helical solution 1.3e-15
+   mode 1: 10 real unknowns, singular values 9.32e+01 9.32e+01 1.07e+01 1.07e+01 7.93e+00 7.93e+00 3.12e+00 3.12e+00 3.39e-09 3.31e-09
+   mode 2: 10 real unknowns, singular values 1.83e+02 1.83e+02 1.49e+01 1.49e+01 8.33e+00 8.33e+00 3.27e+00 3.27e+00 2.71e-01 2.71e-01
+   mode 3: 10 real unknowns, singular values 3.13e+02 3.13e+02 1.77e+01 1.77e+01 9.12e+00 9.12e+00 3.76e+00 3.76e+00 3.27e-01 3.27e-01
+   mode 4: 10 real unknowns, singular values 4.82e+02 4.82e+02 2.04e+01 2.04e+01 1.01e+01 1.01e+01 4.18e+00 4.18e+00 3.06e-01 3.06e-01
+   curvature forcing (mode 1 of condition 4): remainder / |f| = 0.2935; remainder split over conditions 1..4: 0.2621 0.0709 0.0709 0.0861
+M=2 k r0=1.0 P=6: residual of the helical solution 3.6e-14
+   mode 1: 10 real unknowns, singular values 6.96e+02 6.96e+02 8.67e+01 8.67e+01 6.05e+00 6.05e+00 2.66e+00 2.66e+00 2.48e-08 2.37e-08
+   mode 2: 10 real unknowns, singular values 1.14e+03 1.14e+03 9.43e+01 9.43e+01 6.64e+00 6.64e+00 2.65e+00 2.65e+00 1.15e+00 1.15e+00
+   mode 3: 10 real unknowns, singular values 1.71e+03 1.71e+03 1.00e+02 1.00e+02 6.98e+00 6.98e+00 2.85e+00 2.85e+00 8.97e-01 8.97e-01
+   mode 4: 10 real unknowns, singular values 2.42e+03 2.42e+03 1.05e+02 1.05e+02 7.51e+00 7.51e+00 3.23e+00 3.23e+00 6.10e-01 6.10e-01
+   curvature forcing (mode 1 of condition 4): remainder / |f| = 0.0943; remainder split over conditions 1..4: 0.0938 0.0019 0.0009 0.0089
+M=2 k r0=1.0 P=9: residual of the helical solution 2.1e-14
+   mode 1: 10 real unknowns, singular values 8.32e+02 8.32e+02 1.04e+02 1.04e+02 7.23e+00 7.23e+00 3.17e+00 3.17e+00 3.44e-08 3.07e-08
+   mode 2: 10 real unknowns, singular values 1.36e+03 1.36e+03 1.13e+02 1.13e+02 7.94e+00 7.94e+00 3.17e+00 3.17e+00 1.38e+00 1.38e+00
+   mode 3: 10 real unknowns, singular values 2.05e+03 2.05e+03 1.20e+02 1.20e+02 8.34e+00 8.34e+00 3.41e+00 3.41e+00 1.07e+00 1.07e+00
+   mode 4: 10 real unknowns, singular values 2.89e+03 2.89e+03 1.25e+02 1.25e+02 8.97e+00 8.97e+00 3.86e+00 3.86e+00 7.29e-01 7.29e-01
+   curvature forcing (mode 1 of condition 4): remainder / |f| = 0.0943; remainder split over conditions 1..4: 0.0938 0.0019 0.0009 0.0089
+scan in k r0: remainder / |f| of the curvature forcing, and the smallest singular value of modes 2, 3, 4 relative to the largest of that mode (P = 6)
+   M=1 k r0= 0.05: remainder/|f| = 0.0010; kernel of mode 1: 4; 5.73e-11 3.01e-11 1.59e-11
+   M=1 k r0= 0.10: remainder/|f| = 0.0042; kernel of mode 1: 2; 3.64e-09 1.92e-09 1.02e-09
+   M=1 k r0= 0.20: remainder/|f| = 0.0165; kernel of mode 1: 2; 2.27e-07 1.21e-07 6.41e-08
+   M=1 k r0= 0.35: remainder/|f| = 0.0493; kernel of mode 1: 2; 6.07e-06 3.30e-06 1.77e-06
+   M=1 k r0= 0.50: remainder/|f| = 0.0967; kernel of mode 1: 2; 4.60e-05 2.60e-05 1.42e-05
+   M=1 k r0= 0.75: remainder/|f| = 0.1949; kernel of mode 1: 2; 3.93e-04 2.44e-04 1.39e-04
+   M=1 k r0= 1.00: remainder/|f| = 0.2935; kernel of mode 1: 2; 1.48e-03 1.05e-03 6.33e-04
+   M=1 k r0= 1.50: remainder/|f| = 0.4264; kernel of mode 1: 2; 6.04e-03 5.75e-03 4.07e-03
+   M=1 k r0= 2.00: remainder/|f| = 0.4794; kernel of mode 1: 2; 1.08e-02 1.34e-02 1.13e-02
+   M=1 k r0= 3.00: remainder/|f| = 0.4983; kernel of mode 1: 2; 1.38e-02 2.39e-02 2.70e-02
+   M=1 k r0= 4.00: remainder/|f| = 0.4929; kernel of mode 1: 2; 1.20e-02 2.44e-02 3.29e-02
+   M=1 k r0= 6.00: remainder/|f| = 0.4793; kernel of mode 1: 2; 7.29e-03 1.70e-02 2.70e-02
+   M=2 k r0= 0.05: remainder/|f| = 0.7071; kernel of mode 1: 6; 1.00e-08 4.85e-09 2.36e-09
+   M=2 k r0= 0.10: remainder/|f| = 0.0010; kernel of mode 1: 4; 1.60e-07 7.74e-08 3.76e-08
+   M=2 k r0= 0.20: remainder/|f| = 0.0039; kernel of mode 1: 2; 2.53e-06 1.22e-06 5.94e-07
+   M=2 k r0= 0.35: remainder/|f| = 0.0120; kernel of mode 1: 2; 2.29e-05 1.11e-05 5.40e-06
+   M=2 k r0= 0.50: remainder/|f| = 0.0244; kernel of mode 1: 2; 8.99e-05 4.41e-05 2.14e-05
+   M=2 k r0= 0.75: remainder/|f| = 0.0542; kernel of mode 1: 2; 3.94e-04 1.97e-04 9.56e-05
+   M=2 k r0= 1.00: remainder/|f| = 0.0943; kernel of mode 1: 2; 1.01e-03 5.23e-04 2.52e-04
+   M=2 k r0= 1.50: remainder/|f| = 0.1940; kernel of mode 1: 2; 2.82e-03 1.56e-03 7.23e-04
+   M=2 k r0= 2.00: remainder/|f| = 0.2944; kernel of mode 1: 2; 3.83e-03 2.19e-03 8.11e-04
+   M=2 k r0= 3.00: remainder/|f| = 0.4218; kernel of mode 1: 2; 1.43e-03 6.05e-04 2.61e-03
+   M=2 k r0= 4.00: remainder/|f| = 0.4653; kernel of mode 1: 2; 1.79e-03 5.33e-03 8.64e-03
+   M=2 k r0= 6.00: remainder/|f| = 0.4757; kernel of mode 1: 2; 3.61e-03 8.77e-03 1.43e-02
+   M=3 k r0= 0.05: remainder/|f| = 0.7071; kernel of mode 1: 6; 1.29e-10 3.05e-10 2.48e-10
+   M=3 k r0= 0.10: remainder/|f| = 0.7071; kernel of mode 1: 6; 4.01e-09 9.30e-09 7.36e-09
+   M=3 k r0= 0.20: remainder/|f| = 0.0019; kernel of mode 1: 4; 1.16e-07 2.55e-07 1.88e-07
+   M=3 k r0= 0.35: remainder/|f| = 0.0058; kernel of mode 1: 2; 1.56e-06 3.13e-06 2.15e-06
+   M=3 k r0= 0.50: remainder/|f| = 0.0117; kernel of mode 1: 2; 7.41e-06 1.41e-05 9.41e-06
+   M=3 k r0= 0.75: remainder/|f| = 0.0262; kernel of mode 1: 2; 3.91e-05 7.12e-05 4.69e-05
+   M=3 k r0= 1.00: remainder/|f| = 0.0459; kernel of mode 1: 2; 1.17e-04 2.08e-04 1.39e-04
+   M=3 k r0= 1.50: remainder/|f| = 0.0992; kernel of mode 1: 2; 4.62e-04 8.01e-04 5.60e-04
+   M=3 k r0= 2.00: remainder/|f| = 0.1647; kernel of mode 1: 2; 9.91e-04 1.70e-03 1.26e-03
+   M=3 k r0= 3.00: remainder/|f| = 0.2950; kernel of mode 1: 2; 1.63e-03 2.76e-03 2.24e-03
+   M=3 k r0= 4.00: remainder/|f| = 0.3841; kernel of mode 1: 2; 1.00e-03 1.56e-03 9.37e-04
+   M=3 k r0= 6.00: remainder/|f| = 0.4512; kernel of mode 1: 2; 9.40e-04 2.51e-03 4.55e-03
+exit 0
+M=1 k r0=1.0 P=6: residual of the helical solution 1.8e-15
+   mode 1: 10 real unknowns, singular values 7.79e+01 7.79e+01 8.99e+00 8.99e+00 6.63e+00 6.63e+00 2.61e+00 2.61e+00 4.59e-09 4.54e-09
+   mode 2: 10 real unknowns, singular values 1.53e+02 1.53e+02 1.25e+01 1.25e+01 6.97e+00 6.97e+00 2.73e+00 2.73e+00 2.27e-01 2.27e-01
+   mode 3: 10 real unknowns, singular values 2.62e+02 2.62e+02 1.48e+01 1.48e+01 7.63e+00 7.63e+00 3.15e+00 3.15e+00 2.74e-01 2.74e-01
+   mode 4: 10 real unknowns, singular values 4.04e+02 4.04e+02 1.70e+01 1.70e+01 8.44e+00 8.44e+00 3.49e+00 3.49e+00 2.56e-01 2.56e-01
+   curvature forcing (mode 1 of condition 4): remainder / |f| = 0.2935; remainder split over conditions 1..4: 0.2621 0.0709 0.0709 0.0861
+  full Jacobian: unknowns 65, equations 140; smallest singular values 2.267e-01 2.012e-01 2.012e-01 4.123e-09 4.031e-09; largest 7.889e+02; kernel dimension 2
+   kernel vector 1: a_m: [(0, (-0.61934+0.01452j)), (2, (-0.06641-0.00156j))]
+      h_m: []
+      r cos: [(1, 0.55293)]
+      r sin: [(1, -0.01296)]
+      beta cos: [(1, 0.01296)]
+      beta sin: [(1, 0.55293)]
+      constants: [ 0. -0.  0.]
+   kernel vector 2: a_m: [(0, (0.01452+0.61934j)), (2, (0.00156-0.06641j))]
+      h_m: []
+      r cos: [(1, -0.01296)]
+      r sin: [(1, -0.55293)]
+      beta cos: [(1, 0.55293)]
+      beta sin: [(1, -0.01296)]
+      constants: [ 0. -0. -0.]
+  translation in x: |J t| = 4.73e-08 (|t| = 1.81e+00)
+  translation in y: |J t| = 2.65e-08 (|t| = 1.81e+00)
+  nonlinear least squares at kappa=0.02: max residual 3.18e-03 (start 4.31e-03; kappa r0 = 2.00e-02), nfev 80, status 3; |x - helical| = 3.802e-02
+  control, kappa=0 from a random start near the helical solution: max residual 3.55e-15, nfev 27, status 3
+exit 0
+M=2 k r0=1.5 P=6: residual of the helical solution 5.3e-15
+   mode 1: 10 real unknowns, singular values 1.85e+02 1.85e+02 2.63e+01 2.63e+01 6.20e+00 6.20e+00 2.69e+00 2.69e+00 7.06e-09 6.45e-09
+   mode 2: 10 real unknowns, singular values 2.76e+02 2.76e+02 3.19e+01 3.19e+01 6.62e+00 6.62e+00 2.67e+00 2.67e+00 7.78e-01 7.78e-01
+   mode 3: 10 real unknowns, singular values 3.99e+02 3.99e+02 3.62e+01 3.62e+01 6.95e+00 6.95e+00 2.81e+00 2.81e+00 6.22e-01 6.22e-01
+   mode 4: 10 real unknowns, singular values 5.48e+02 5.48e+02 3.93e+01 3.93e+01 7.47e+00 7.47e+00 3.10e+00 3.10e+00 3.96e-01 3.96e-01
+   curvature forcing (mode 1 of condition 4): remainder / |f| = 0.1940; remainder split over conditions 1..4: 0.1901 0.0067 0.0075 0.0376
+  full Jacobian: unknowns 65, equations 140; smallest singular values 2.079e-01 1.219e-01 1.219e-01 5.332e-09 4.078e-09; largest 9.237e+02; kernel dimension 2
+   kernel vector 1: a_m: [(1, (0.3528+0.55323j)), (3, (0.02903-0.04552j))]
+      h_m: []
+      r cos: [(1, -0.24283)]
+      r sin: [(1, -0.38078)]
+      beta cos: [(1, 0.50771)]
+      beta sin: [(1, -0.32377)]
+      constants: [0. 0. 0.]
+   kernel vector 2: a_m: [(1, (-0.55323+0.3528j)), (3, (-0.04552-0.02903j))]
+      h_m: []
+      r cos: [(1, 0.38078)]
+      r sin: [(1, -0.24283)]
+      beta cos: [(1, 0.32377)]
+      beta sin: [(1, 0.50771)]
+      constants: [0. 0. 0.]
+  translation in x: |J t| = 8.32e-08 (|t| = 2.21e+00)
+  translation in y: |J t| = 1.04e-07 (|t| = 2.21e+00)
+  nonlinear least squares at kappa=0.02: max residual 5.89e-03 (start 5.57e-03; kappa r0 = 3.00e-02), nfev 288, status 3; |x - helical| = 2.941e-02
+  control, kappa=0 from a random start near the helical solution: max residual 7.11e-15, nfev 31, status 3
+exit 0
+M=1 k r0=0.5 P=8: residual of the helical solution 3.6e-15
+   mode 1: 10 real unknowns, singular values 6.99e+02 6.99e+02 2.45e+01 2.45e+01 7.92e+00 7.92e+00 3.00e+00 3.00e+00 9.05e-09 8.51e-09
+   mode 2: 10 real unknowns, singular values 1.85e+03 1.85e+03 2.71e+01 2.71e+01 7.99e+00 7.99e+00 3.57e+00 3.57e+00 8.52e-02 8.52e-02
+   mode 3: 10 real unknowns, singular values 3.56e+03 3.56e+03 2.84e+01 2.84e+01 8.73e+00 8.73e+00 4.47e+00 4.47e+00 9.26e-02 9.26e-02
+   mode 4: 10 real unknowns, singular values 5.84e+03 5.84e+03 2.97e+01 2.97e+01 1.02e+01 1.02e+01 5.02e+00 5.02e+00 8.27e-02 8.27e-02
+   curvature forcing (mode 1 of condition 4): remainder / |f| = 0.0967; remainder split over conditions 1..4: 0.0911 0.0302 0.0075 0.0093
+  full Jacobian: unknowns 85, equations 180; smallest singular values 5.594e-02 5.009e-02 5.009e-02 8.073e-09 7.667e-09; largest 2.054e+04; kernel dimension 2
+   kernel vector 1: a_m: [(0, (0.07254-0.67386j)), (2, (0.00218+0.02022j))]
+      h_m: []
+      r cos: [(1, -0.03518)]
+      r sin: [(1, 0.32682)]
+      beta cos: [(1, -0.65364)]
+      beta sin: [(1, -0.07036)]
+      constants: [-0. -0. -0.]
+   kernel vector 2: a_m: [(0, (0.67386+0.07254j)), (2, (0.02022-0.00218j))]
+      h_m: []
+      r cos: [(1, -0.32682)]
+      r sin: [(1, -0.03518)]
+      beta cos: [(1, 0.07036)]
+      beta sin: [(1, -0.65364)]
+      constants: [-0. -0. -0.]
+  translation in x: |J t| = 1.66e-06 (|t| = 3.04e+00)
+  translation in y: |J t| = 1.70e-06 (|t| = 3.04e+00)
+  nonlinear least squares at kappa=0.05: max residual 3.42e-04 (start 1.68e-03; kappa r0 = 2.50e-02), nfev 100, status 3; |x - helical| = 1.470e-01
+  control, kappa=0 from a random start near the helical solution: max residual 1.35e-13, nfev 152, status 3
+exit 0
+23:15
