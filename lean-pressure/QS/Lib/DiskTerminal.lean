@@ -188,6 +188,18 @@ theorem solve_increment (m : ℕ) {n k L σ f f1 ρ0 ρ1 : A}
     Derivation.map_one_eq_zero, map_zero, smul_eq_mul, hDk, hDn, hDf] at h
   linear_combination -h + 2 * (L - n * σ) * hsolve
 
+/-- **Riccati in the forced variables** (disk.md (3)): with `K = k²`, `x = -nσ`, `p = D log k + x` and
+`Y = τ - I₂ + n/K`, the disk Riccati `2τ + k² Dσ + n(k⁻² + k²(1 + σ²)) = 2 I₂` gives `Dk = k (p - x)` and
+`Dx = x² + n² (1 - K⁻²) + 2 n Y / K`. Here `ki = k⁻¹`, so `K⁻¹ = ki²`. -/
+theorem riccati_forced {n k ki τ σ L I2 : A} (hk : k * ki = 1) (hDk : S.D k = k * L) (hDn : S.D n = 0)
+    (hric : 2 * τ + k ^ 2 * S.D σ + n * (ki ^ 2 + k ^ 2 * (1 + σ ^ 2)) = 2 * I2) :
+    S.D k = k * ((L + -(n * σ)) - -(n * σ)) ∧
+      S.D (-(n * σ)) = (-(n * σ)) ^ 2 + n ^ 2 * (1 - (ki ^ 2) ^ 2)
+        + 2 * n * (τ - I2 + n * ki ^ 2) * ki ^ 2 := by
+  refine ⟨by rw [hDk]; ring, ?_⟩
+  simp only [map_neg, Derivation.leibniz, smul_eq_mul, hDn, mul_zero, add_zero]
+  linear_combination (-(n * ki ^ 2)) * hric + n * (S.D σ + n * (1 + σ ^ 2)) * (k * ki + 1) * hk
+
 /-- A derivation kills numerals. -/
 theorem deriv_ofNat (d : Derivation ℤ A A) (m : ℕ) [m.AtLeastTwo] :
     d (no_index (OfNat.ofNat m : A)) = 0 := by
