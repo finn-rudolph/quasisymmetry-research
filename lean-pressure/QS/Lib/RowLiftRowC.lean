@@ -1,6 +1,6 @@
 module
 
-public import QS.Lib.RowLiftCertC
+public import QS.Data.RowLiftCertC
 public import QS.Lib.RowLiftStepsQ2
 public import QS.Lib.RowLiftSound
 public import QS.Lib.RowLiftRates

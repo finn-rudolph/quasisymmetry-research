@@ -1,6 +1,6 @@
 module
 
-public import QS.Lib.RowLiftJetC32
+public import QS.Data.RowLiftJetC32
 public import QS.Lib.RowLiftSound
 
 /-! The jets of row `C32`: kernel checks and their values `δ^j`.
