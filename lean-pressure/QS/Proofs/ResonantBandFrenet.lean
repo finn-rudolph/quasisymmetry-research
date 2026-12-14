@@ -1,7 +1,7 @@
 module
 
 public import QS.Defs.AngularAction
-public import QS.Proofs.ResonantBandFrame
+public import QS.Proofs.ResonantBandTwist
 import QS.Proofs.ResonantBandPairing
 import QS.Proofs.ResonantBandCurvature
 import QS.Lib.Vector3
@@ -18,11 +18,12 @@ import Mathlib.Tactic.LinearCombination
 (lane M240).
 
 With `T = B/|B|` and `f = log |B| = ½ log F` (S6 lines 662–670): `|T| = 1`; `B·∇F = 0` (from
-`F K = c B` and `K·∇F = 0`) gives `T ⊥ ∇f`; `∇f ≠ 0` is `strengthGrad_ne_zero`; and with `dp = 0`
-the force balance gives `DB(B) = ∇F/2`, hence `∇_T T = ∇F/(2F) = ∇f`. So the only missing frame
-hypothesis is that `T` has no transverse derivative, which is the named open lemma
-`unitField_transverse` (S6 702–718, Q5 §3b: the moment argument gives `x = y = 0`, closure gives
-`τ = λ = 0`, “Now `T` has no transverse derivatives”). -/
+`F K = c B` and `K·∇F = 0`) gives `T ⊥ ∇f`; `∇f ≠ 0` is `strengthGrad_ne_zero`; `div T = 0`; and
+with `dp = 0` the force balance gives `DB(B) = ∇F/2`, hence `∇_T T = ∇F/(2F) = ∇f`. This is
+`frenetHyp_band`. By `FrenetHyp.toFrameHyp` (`ResonantBandTwist.lean`) the frame hypotheses of the
+direct finish then follow from `x = τ = λ = 0`, which is the named open lemma
+`frenet_scalars_eq_zero` (S6 702–718, Q5 §3b: the moment argument gives `x = y = 0`, closure gives
+`τ = λ = 0`). -/
 
 public section
 
@@ -43,16 +44,18 @@ def unitField (B : E3 → E3) (y : E3) : E3 := ‖B y‖⁻¹ • B y
 def logStrength (B : E3 → E3) (y : E3) : ℝ := 2⁻¹ * Real.log (strengthSq B y)
 
 /-- **Open (named) lemma.** S6 702–718, Q5 §3b: on the band over an open interval of zero phase
-speed, `T = B/|B|` has no transverse derivative: `DT(w) = 0` whenever `w ⊥ B`. (In the frame
-`T, N, L` these are the four coefficients of `∇_N T`, `∇_L T` along `N, L`; the moment argument
-gives `x = y = 0` and closure gives `τ = λ = 0`.) -/
-theorem unitField_transverse : ∀ (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ),
+speed, `x = k'/k`, the Frenet torsion `τ` and `λ = curl T · T` of the field lines vanish. (S6: the
+moment argument gives `x = y = 0` with `y = τ - λ/2`, and a closed curve of constant curvature and
+torsion is a circle, so `τ = λ = 0`.) -/
+theorem frenet_scalars_eq_zero : ∀ (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ),
     IsRegularBand V B p s I → HasAngularLeaves V B s I →
       ∀ (Φ : ℝ → E3 → E3) (K : E3 → E3) (Ψ : E3 → ℝ) (A a : ℝ → ℝ),
         IsRegularAngularAction V B s I Φ K Ψ A a →
           ∀ D : Set ℝ, IsBandInterval I D → (∀ t ∈ D, a t = 0) →
-            ∀ x ∈ V, s x ∈ D → ∀ w : E3, inner ℝ (B x) w = 0 →
-              fderiv ℝ (unitField B) x w = 0 := sorry
+            ∀ x ∈ V, s x ∈ D →
+              frenetRate (unitField B) (logStrength B) x = 0 ∧
+                frenetTorsion (unitField B) (logStrength B) x = 0 ∧
+                frenetTwist (unitField B) x = 0 := sorry
 
 theorem strengthSq_apply (y : E3) : strengthSq B y = ‖B y‖ ^ 2 := rfl
 
@@ -157,12 +160,48 @@ theorem fderiv_unitField_self (hband : IsRegularBand V B p s I)
   congr 1
   field_simp
 
-/-- On the band over an open interval of zero speed, `T = B/|B|` and `f = log |B|` satisfy the frame
-hypotheses of the direct finish. -/
-theorem frameHyp_band (hband : IsRegularBand V B p s I)
+/-- The derivative of `|B|⁻¹`. -/
+theorem hasFDerivAt_inv_norm (heq : IsEquilibrium V B p) {y : E3} (hy : y ∈ V) :
+    HasFDerivAt (fun z => ‖B z‖⁻¹)
+      ((-(‖B y‖ ^ 2)⁻¹ * (1 / (2 * ‖B y‖))) • fderiv ℝ (strengthSq B) y) y := by
+  have hB : HasFDerivAt B (fderiv ℝ B y) y :=
+    ((heq.field_smooth.contDiffAt (heq.isOpen.mem_nhds hy)).differentiableAt (by simp)).hasFDerivAt
+  have hB0 : ‖B y‖ ≠ 0 := norm_ne_zero_iff.mpr (heq.nonzero y hy)
+  have hF : HasFDerivAt (strengthSq B) (fderiv ℝ (strengthSq B) y) y :=
+    hB.norm_sq.differentiableAt.hasFDerivAt
+  have hF0 : strengthSq B y ≠ 0 := by rw [strengthSq_apply]; exact pow_ne_zero 2 hB0
+  have hs : Real.sqrt (strengthSq B y) = ‖B y‖ := by
+    rw [strengthSq_apply, Real.sqrt_sq (norm_nonneg _)]
+  have hs0 : Real.sqrt (strengthSq B y) ≠ 0 := by rw [hs]; exact hB0
+  have hinv := (hasDerivAt_inv hs0).comp_hasFDerivAt y (hF.sqrt hF0)
+  have hev : (fun z => ‖B z‖⁻¹) =ᶠ[𝓝 y]
+      ((fun x : ℝ => x⁻¹) ∘ fun z => Real.sqrt (strengthSq B z)) :=
+    Filter.Eventually.of_forall fun z => by
+      show ‖B z‖⁻¹ = (Real.sqrt (strengthSq B z))⁻¹
+      rw [strengthSq_apply, Real.sqrt_sq (norm_nonneg _)]
+  refine (hinv.congr_of_eventuallyEq hev).congr_fderiv ?_
+  rw [hs, smul_smul]
+
+/-- `div T = 0`: `div B = 0` and `B·∇|B| = 0`. -/
+theorem divergence_unitField_eq_zero (hband : IsRegularBand V B p s I)
+    (hleaves : HasAngularLeaves V B s I) (hact : IsRegularAngularAction V B s I Φ K Ψ A a)
+    {D : Set ℝ} (hD : IsBandInterval I D) (hzero : ∀ t ∈ D, a t = 0) {y : E3} (hy : y ∈ V)
+    (hyD : s y ∈ D) : divergence (unitField B) y = 0 := by
+  have heq := hband.equilibrium
+  have hBd : DifferentiableAt ℝ B y :=
+    (heq.field_smooth.contDiffAt (heq.isOpen.mem_nhds hy)).differentiableAt (by simp)
+  have hn := hasFDerivAt_inv_norm heq hy
+  have hfun : unitField B = fun z => ‖B z‖⁻¹ • B z := funext fun z => unitField_apply z
+  rw [hfun, divergence_smul hn.differentiableAt hBd, hn.fderiv, heq.solenoidal y hy, mul_zero,
+    add_zero, ContinuousLinearMap.smul_apply,
+    fderiv_strength_field_eq_zero hband hleaves hact hD hzero hy hyD, smul_zero]
+
+/-- On the band over an open interval of zero speed, `T = B/|B|` and `f = log |B|` satisfy the
+Frenet hypotheses. -/
+theorem frenetHyp_band (hband : IsRegularBand V B p s I)
     (hleaves : HasAngularLeaves V B s I) (hact : IsRegularAngularAction V B s I Φ K Ψ A a)
     {D : Set ℝ} (hD : IsBandInterval I D) (hzero : ∀ t ∈ D, a t = 0) :
-    FrameHyp {y | y ∈ V ∧ s y ∈ D} (unitField B) (logStrength B) := by
+    FrenetHyp {y | y ∈ V ∧ s y ∈ D} (unitField B) (logStrength B) := by
   have heq := hband.equilibrium
   have hlab := hband.label
   have hWV : {y | y ∈ V ∧ s y ∈ D} ⊆ V := fun y hy => hy.1
@@ -176,35 +215,29 @@ theorem frameHyp_band (hband : IsRegularBand V B p s I)
       f_smooth := ?_
       unit := fun y hy => ?_
       orth := fun y hy => ?_
-      transverse := fun y hy w => ?_
-      curved := fun y hy => ?_ }
+      along := fun y hy => fderiv_unitField_self hband hleaves hact hD hzero hy.1 hy.2
+      curved := fun y hy => ?_
+      solenoidal := fun y hy => divergence_unitField_eq_zero hband hleaves hact hD hzero hy.1 hy.2 }
   · exact ((hBW.norm (𝕜 := ℝ) hB0).inv hn0).smul hBW
   · exact contDiffOn_const.mul ((hBW.norm_sq (𝕜 := ℝ)).log fun y hy => pow_ne_zero 2 (hn0 y hy))
   · rw [unitField, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (hn0 y hy)]
   · rw [gradient_logStrength heq hy.1, unitField, inner_smul_left, inner_smul_right,
       real_inner_comm (gradient (strengthSq B) y) (B y), ← fderiv_eq_inner_gradient,
       fderiv_strength_field_eq_zero hband hleaves hact hD hzero hy.1 hy.2, mul_zero, mul_zero]
-  · set T := unitField B y with hT
-    have hTT : inner ℝ T T = (1 : ℝ) := by
-      rw [real_inner_self_eq_norm_sq, hT, unitField, norm_smul, norm_inv, norm_norm,
-        inv_mul_cancel₀ (hn0 y hy), one_pow]
-    set wp := w - inner ℝ T w • T with hwp
-    have hBT : B y = ‖B y‖ • T := by
-      rw [hT, unitField, smul_smul, mul_inv_cancel₀ (hn0 y hy), one_smul]
-    have hBwp : inner ℝ (B y) wp = 0 := by
-      rw [hBT, inner_smul_left, hwp, inner_sub_right, inner_smul_right, hTT, mul_one, sub_self,
-        mul_zero]
-    have h0 := unitField_transverse V B p s I hband hleaves Φ K Ψ A a hact D hD hzero y hy.1 hy.2
-      wp hBwp
-    have hw : w = wp + inner ℝ T w • T := by rw [hwp]; abel
-    conv_lhs => rw [hw]
-    rw [map_add, map_smul, h0, zero_add, hT,
-      fderiv_unitField_self hband hleaves hact hD hzero hy.1 hy.2]
   · rw [gradient_logStrength heq hy.1]
     refine smul_ne_zero (inv_ne_zero (mul_ne_zero two_ne_zero ?_))
       (strengthGrad_ne_zero hband hleaves hact hD hzero hy.1 hy.2)
     rw [strengthSq_apply]
     exact pow_ne_zero 2 (hn0 y hy)
+
+/-- The frame hypotheses of the direct finish on the band over `D`, from the open lemma
+`frenet_scalars_eq_zero`. -/
+theorem frameHyp_band (hband : IsRegularBand V B p s I)
+    (hleaves : HasAngularLeaves V B s I) (hact : IsRegularAngularAction V B s I Φ K Ψ A a)
+    {D : Set ℝ} (hD : IsBandInterval I D) (hzero : ∀ t ∈ D, a t = 0) :
+    FrameHyp {y | y ∈ V ∧ s y ∈ D} (unitField B) (logStrength B) :=
+  (frenetHyp_band hband hleaves hact hD hzero).toFrameHyp fun y hy =>
+    frenet_scalars_eq_zero V B p s I hband hleaves Φ K Ψ A a hact D hD hzero y hy.1 hy.2
 
 end
 
