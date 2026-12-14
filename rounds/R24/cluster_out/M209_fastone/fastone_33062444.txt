@@ -1,0 +1,16 @@
+cluster_out.py copy of job 33062444 (request M209/fastone), 12-14 10:32 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33062444|M209-fastone_32|mit_preemptable|COMPLETED|0:0|00:01:14|00:30:00|2026-12-14T10:24:25|2026-12-14T10:25:39|0|node2437|2|32G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M209/fastone/slurm-%j.out
+33062444.batch|batch||COMPLETED|0:0|00:01:14||2026-12-14T10:24:25|2026-12-14T10:25:39||node2437|2||6958420K||
+33062444.extern|extern||COMPLETED|0:0|00:01:14||2026-12-14T10:24:25|2026-12-14T10:25:39||node2437|2||||
+
+== Slurm log slurm-33062444.out (734 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M209/fastone/slurm-33062444.out
+host node2437 job 33062444 restart 0 start 2026-12-14T10:24:27-05:00 checkout 7125c63b4: swarm/ORCH/cluster/pressure_fastone.sh M209-df9c161 fastone_32
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node2437: 2 CPUs are second threads of a core already in the allocation: workers beyond 2 share cores (sbatch --hint=nomultithread asks for whole cores)
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+fastone FastOne rc=0 wall=1:11.24 user=56.18 sys=3.38 maxrss_kB=8257840 sampled_kB: rss=8257840 anon=6749160 file=1508680 vmsize=23074716 cgroup_peak_MB=0 error_lines=0
+One-stage check passed.
+rc=0 end 2026-12-14T10:25:39-05:00

@@ -1,0 +1,15 @@
+cluster_out.py copy of job 33059466 (request M209/memspeed), 12-14 08:23 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33059466|M209-split_64|mit_preemptable|FAILED|1:0|00:00:04|01:00:00|2026-12-14T08:21:04|2026-12-14T08:21:08|0|node1633|2|64G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M209/memspeed/slurm-%j.out
+33059466.batch|batch||FAILED|1:0|00:00:04||2026-12-14T08:21:04|2026-12-14T08:21:08||node1633|2||169148K||
+33059466.extern|extern||COMPLETED|0:0|00:00:04||2026-12-14T08:21:04|2026-12-14T08:21:08||node1633|2||||
+
+== Slurm log slurm-33059466.out (674 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M209/memspeed/slurm-33059466.out
+host node1633 job 33059466 restart 0 start 2026-12-14T08:21:08-05:00 checkout cc59beb77: swarm/ORCH/cluster/pressure_memory.sh M209-eabd0e7 memspeed split split_64
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node1633: 2 CPUs are second threads of a core already in the allocation: workers beyond 2 share cores (sbatch --hint=nomultithread asks for whole cores)
+Measuring split in split_64-33059466-0 at 2026-12-14T08:21:08-05:00, mem 65536 MiB, no address-space limit
+error: no default toolchain configured. run `elan default stable` to install & configure the latest Lean 4 stable release.
+rc=1 end 2026-12-14T08:21:08-05:00

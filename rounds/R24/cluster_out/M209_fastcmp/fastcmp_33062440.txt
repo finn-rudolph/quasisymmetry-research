@@ -1,0 +1,19 @@
+cluster_out.py copy of job 33062440 (request M209/fastcmp), 12-14 10:24 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33062440|M209-fast_5|mit_preemptable|COMPLETED|0:0|00:01:59|00:30:00|2026-12-14T09:58:49|2026-12-14T10:00:48|0|node1911|2|5G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M209/fastcmp/slurm-%j.out
+33062440.batch|batch||COMPLETED|0:0|00:01:59||2026-12-14T09:58:49|2026-12-14T10:00:48||node1911|2||3443332K||
+33062440.extern|extern||COMPLETED|0:0|00:01:59||2026-12-14T09:58:49|2026-12-14T10:00:48||node1911|2||||
+
+== Slurm log slurm-33062440.out (1304 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M209/fastcmp/slurm-33062440.out
+host node1911 job 33062440 restart 0 start 2026-12-14T09:58:51-05:00 checkout 79fce0d34: swarm/ORCH/cluster/pressure_fastcmp.sh M209-9e8f2b5 fast
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+Source M209-9e8f2b5, fast_5120M in 33062440-0 at 2026-12-14T09:58:52-05:00, no address-space limit
+Checking fast in fast_5120M_r1-33062440-0 at 2026-12-14T09:58:52-05:00
+fast PressureInputRow3X2 rc=0 wall=0:20.82 user=6.96 sys=1.47 maxrss_kB=2615208 sampled_kB: rss=2615200 anon=1226368 file=1388832 vmsize=11168000 cgroup_peak_MB=0 error_lines=0
+fast PressureFastKey rc=0 wall=0:13.54 user=2.91 sys=1.24 maxrss_kB=1651088 sampled_kB: rss=1641216 anon=243264 file=1397952 vmsize=25649344 cgroup_peak_MB=0 error_lines=0
+fast PressureFastBF rc=0 wall=0:24.88 user=12.70 sys=1.48 maxrss_kB=3605992 sampled_kB: rss=3605992 anon=2210504 file=1395488 vmsize=22244668 cgroup_peak_MB=0 error_lines=0
+fast PressureFastTC rc=0 wall=0:30.54 user=18.17 sys=1.41 maxrss_kB=4659596 sampled_kB: rss=4659596 anon=3261140 file=1398456 vmsize=29996172 cgroup_peak_MB=0 error_lines=0
+fast PressureFastRow3 rc=0 wall=0:26.15 user=13.88 sys=1.49 maxrss_kB=3861068 sampled_kB: rss=3861068 anon=2461128 file=1399940 vmsize=18920440 cgroup_peak_MB=0 error_lines=0
+rc=0 end 2026-12-14T10:00:48-05:00
