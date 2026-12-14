@@ -12,4 +12,7 @@ open QS.PressureInput QS.PressureQuartic
 
 -- The evaluation recurses deeper than the default `maxRecDepth` (512): "(kernel) deep recursion detected".
 set_option maxRecDepth 1000000 in
+-- The kernel evaluation of `b4` takes about 232 s and 29 GB on the cluster (job 33062416); the default
+-- `maxHeartbeats` (200000) stops it with "(kernel) deterministic timeout" (ORCH 09:12, 09:21).
+set_option maxHeartbeats 4000000 in
 example : type_of% @b4_check := by decide +kernel
