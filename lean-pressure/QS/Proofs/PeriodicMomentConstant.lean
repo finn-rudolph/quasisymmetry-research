@@ -25,7 +25,7 @@ namespace QS
 open scoped ContDiff
 open PeriodicMoment
 
-variable {L E g lam C α β p₀ : ℝ} {w x y m : ℝ → ℝ}
+variable {L E g lam C α β p₀ p₁ p₂ p₃ : ℝ} {w x y m : ℝ → ℝ}
 
 /-- With constant forcing polynomial the first moment is stationary: `S' ≡ 0`. -/
 public theorem IsPeriodicMomentSolution.deriv_S_eq_zero_of_const
@@ -48,11 +48,14 @@ public theorem IsPeriodicMomentSolution.deriv_S_eq_zero_of_const
     periodic_const_deriv_eq_zero h.period_pos h.periodic_S hd0 hc
   rw [hc s, h0]
 
-/-- Companion 10 for a constant forcing polynomial. -/
-public theorem IsPeriodicMomentSolution.rigid_of_const
-    (h : IsPeriodicMomentSolution L E g lam C α β p₀ 0 0 0 w x y m) :
+/-- X156/rigidity §5 "period closure", for every forcing polynomial: periodic data with a
+stationary first moment `S' ≡ 0` have `x = y = 0`. Neither row of the system is used, only
+smoothness, positivity, `w' = 2wx`, `m' = 2y/w`, the energy relation and periodicity of `x`
+and `m`. -/
+public theorem IsPeriodicMomentSolution.rigid_of_stationary_S
+    (h : IsPeriodicMomentSolution L E g lam C α β p₀ p₁ p₂ p₃ w x y m)
+    (hS' : ∀ s, deriv (Moments.S E x y) s = 0) :
     ∀ s, x s = 0 ∧ y s = 0 := by
-  have hS' := h.deriv_S_eq_zero_of_const
   by_contra hne
   simp only [not_forall] at hne
   obtain ⟨s₁, hs₁⟩ := hne
@@ -202,5 +205,11 @@ public theorem IsPeriodicMomentSolution.rigid_of_const
   rw [zero_add] at hx hm
   simp only [hx, hm] at hlt
   exact lt_irrefl _ hlt
+
+/-- Companion 10 for a constant forcing polynomial. -/
+public theorem IsPeriodicMomentSolution.rigid_of_const
+    (h : IsPeriodicMomentSolution L E g lam C α β p₀ 0 0 0 w x y m) :
+    ∀ s, x s = 0 ∧ y s = 0 :=
+  h.rigid_of_stationary_S h.deriv_S_eq_zero_of_const
 
 end QS
