@@ -103,6 +103,45 @@ theorem exists_circle_param (h : HasConstantFrenetData γ P κ τ) :
   rw [hy 0, norm_smul, h.norm_normal 0, mul_one, norm_neg, norm_inv, Real.norm_eq_abs,
     abs_of_pos hκ]
 
+/-- Stronger form of the circle: the curve is the Rodrigues rotation of `γ 0` about the constant
+binormal through the constant centre of curvature, at angular rate `κ`. -/
+theorem eq_rotatePoint (h : HasConstantFrenetData γ P κ τ) :
+    ∃ o e : E3, ‖e‖ = 1 ∧
+      (∀ s, γ s + κ⁻¹ • Frenet.normal γ s = o ∧ Frenet.binormal γ s = e) ∧
+      ∀ s, γ s = rotatePoint o e (κ * s) (γ 0) := by
+  obtain ⟨o, e, he, hae, -, hoe, -, hparam⟩ := h.exists_circle_param
+  refine ⟨o, e, he, hoe, fun s => ?_⟩
+  unfold rotatePoint rotateVector
+  rw [hae, mul_zero, zero_smul, add_zero, ← hparam s]
+  abel
+
+/-- Without injectivity the period counts whole turns: `P = n · 2π/κ` with `n ≥ 1`. -/
+theorem exists_nat_period (h : HasConstantFrenetData γ P κ τ) :
+    ∃ n : ℕ, 0 < n ∧ P = n * (2 * Real.pi / κ) := by
+  have hκ := h.curvature_pos
+  obtain ⟨o, e, -, -, han, -, -, hparam⟩ := h.exists_circle_param
+  have ha0 : γ 0 - o ≠ 0 := by
+    intro h0
+    rw [h0, norm_zero] at han
+    exact (inv_pos.mpr hκ).ne han
+  have hper : γ P = γ 0 := by simpa using h.periodic 0
+  have hcos : Real.cos (κ * P) = 1 := by
+    apply cos_eq_one_of_rotation_eq ha0 (e := e)
+    rw [← hparam P, hper]
+  obtain ⟨m, hm⟩ := (Real.cos_eq_one_iff _).mp hcos
+  have hκP : 0 < κ * P := mul_pos hκ h.period_pos
+  have hmpos : (0 : ℝ) < m := by
+    by_contra hle
+    rw [not_lt] at hle
+    have : (m : ℝ) * (2 * Real.pi) ≤ 0 :=
+      mul_nonpos_of_nonpos_of_nonneg hle Real.two_pi_pos.le
+    linarith
+  have hm0 : 0 < m := by exact_mod_cast hmpos
+  refine ⟨m.toNat, by omega, ?_⟩
+  have hcast : ((m.toNat : ℕ) : ℝ) = m := by
+    rw [← Int.cast_natCast, Int.toNat_of_nonneg hm0.le]
+  rw [hcast, ← mul_div_assoc, hm, mul_div_cancel_left₀ _ hκ.ne']
+
 end HasConstantFrenetData
 
 open HasConstantFrenetData in
