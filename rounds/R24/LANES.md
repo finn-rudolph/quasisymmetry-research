@@ -1,4 +1,4 @@
-Last updated 2026-12-14 07:45 by the orchestrator
+Last updated 2026-12-14 07:46 by the orchestrator
 
 # Round 24: lanes
 
@@ -32,8 +32,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 [Other R23 proposals](../R23/LANES.md#follow-ups-from-r23) remain in the closed round.
 
 ## Lanes
-
-X179 reserved for [the active clock branch 24–26](../../swarm/X179/BRIEF.md), Astra xhigh.
 
 M210 reserved for [analyticity in magnetic time](../../swarm/M210/BRIEF.md), Opus xhigh.
 
@@ -86,3 +84,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M206 | the action, defect and strength witnesses | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 07:03, 5 h | ENDED. [Witnesses 02–04 proved](../../swarm/M206/result.md). [All six replays passed](../../swarm/M206/evidence/replay.txt). 140 turns, 1,619,802 ms, $10.45 reported. |
 | M212 | periodic rigidity through formal mixed arcs | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 07:33, 5 h | RUNNING. [Brief](../../swarm/M212/BRIEF.md). Use M207 on 10. Start the algebraic dimension bound of X156. |
 | M209 | time and memory of degree-three input checks | worktree, Opus xhigh, 2-3, 5 GB | 2026-12-14 07:45, 5 h | RUNNING. [Brief](../../swarm/M209/BRIEF.md). Compare the M205 stages with fewer splits. Large tests on cluster. |
+| X179 | the active clock and cubic transport | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 07:46, 5 h | RUNNING. [Brief](../../swarm/X179/BRIEF.md). Careful statements 24–26. Fable 5.2 xhigh blind review queued. |
