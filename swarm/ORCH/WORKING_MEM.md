@@ -244,11 +244,13 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   the 30 per-file logs in swarm/M209/scratch/paired and a note in INBOX.
   M209/fastcmp and fastone first setup failed before measurements
   (no QS.lean). Retried 33062437, 38, 40–45 on node1911 at 09:13.
-  Get the matching stripped host and per-file logs, avoid build-*.
+  M209/fastcmp 33062437 passed. Transferred 48 stripped logs. Get
+  the four remaining fastcmp and all three fastone logs, avoid build-*.
   M213/stages 33061312 on ef7444c. A, Pu, Pv passed, B deterministic
   timeout. Sent stage logs to worktree. Diagnostic 33062416 passed
-  with 4 million heartbeats (232 s, 27.8 GiB). Submit full_check with
-  the adjusted scoped limit in M213’s new proof patch.
+  with 4 million heartbeats (232 s, 27.8 GiB). Submitted M213/full_check
+  33064148 on 3a5e111 with the four-proof patch, 128 GiB. Transfer
+  the stripped logs and the four built modules upon success.
   Both M209 and M213 have request(s) in the worktree JOBS, copied to
   main. Preserve the main JOBS when integrating these branches.
   On scratch (`~/orcd/scratch/orch/`): `lean_X134f` (the base Lean build cache), `mhd` (the

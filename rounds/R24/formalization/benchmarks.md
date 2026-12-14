@@ -161,3 +161,26 @@ cost another 8.75 GiB of peak memory. The gain here comes from changing
 the calculation. A larger allocation by itself cannot eliminate a
 repeated computation. The earlier three-row replay also showed that
 an algebraic simplification can lower both costs.
+
+### Computing just the coefficients required for the two input rows
+
+[Job 33062437](../cluster_out/M209_fastcmp/fastcmp_33062437.txt)
+repeated the comparison on one node with M209's new method at
+`9e8f2b5`. The new calculation extracts only the needed entries of
+the degree-three polynomials. Both rounds used the same order,
+two CPUs and a 32 GiB allocation. All 48 file checks passed.
+
+| Method | Wall seconds, passes 1 and 2 | CPU seconds, passes 1 and 2 | Largest process RSS, GiB |
+|---|---:|---:|---:|
+| Selected coefficients, five files | 117.7 and 113.5 | 61.5 and 60.7 | 4.45–4.46 |
+| Original, ten files | 240.7 and 237.0 | 132.8 and 129.7 | 5.01–5.03 |
+| Four files | 148.9 and 144.5 | 104.8 and 101.3 | 7.99 |
+| Single evaluation of the original calculation | 108.3 and 104.3 | 97.0 and 93.4 | 16.74–16.75 |
+
+These use the prebuilt imports and timing convention above. The
+separate data-module tests took 11.5 and 11.8 seconds for the new
+method and 36.6 and 38.7 seconds for the original one. The new method
+roughly halves wall time against the ten-file calculation and lowers
+peak process memory. Actual project savings depend on which of the
+original stages are needed elsewhere. In particular, compiling both
+proofs still incurs the cost of the original stages.
