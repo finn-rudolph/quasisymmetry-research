@@ -1,18 +1,31 @@
 # M220 result
 
 No GAP. `QS.PressureInput.c43_input` (statement unchanged) is **proved by a keyed route** whose every kernel check
-fits the workstation: the largest process is 3.3 GB (the minors of `(∂u Z, ∂v Z)`), against 21-29 GB for each of
+fits the workstation: the largest process is 3.3 GB (3.1 GiB, imports included), against 21-29 GB for each of
 M213's four whole-table checks. The links are all proved in Lean (`c43_of_keys`), no `sorry`, no new axiom, no
 `native_decide`. M213's route stays available: in the testing revision both routes are in `QS/`; in the integrated
-revision (the last commit) `c43_input` uses the keyed route, and M213's four heavy modules left the ordinary build as
-cluster replays (`cert/M213/Stage*.lean`, the whole route `cert/M220/RouteM213.lean`). PENDING_SUMMARY
+revision (the last commit under `lean-pressure/`) `c43_input` uses the keyed route, and M213's four heavy
+modules left the ordinary build as cluster replays (`cert/M213/Stage*.lean`, the whole route `cert/M220/RouteM213.lean`).
+
+- **Pinned revisions.** Testing `cdbaf61` (both routes); integrated `33d6edf` (`check.sh` exit 0 on the
+  workstation in the lane's 5 GB cgroup, one Lean thread, at 11:29 and again on the head at 11:56);
+  integration diff `swarm/M220/integration.patch` (= `git diff cdbaf61 33d6edf -- lean-pressure`).
+- **Tradeoff.** Memory per process falls from 21-29 GB to at most 3.3 GB (3.1 GiB, under the optional 4 GiB);
+  CPU time stays of the same order: 500 s user for the eleven keyed modules on the workstation (matched protocol,
+  `lake env lean` per file; 548 s by `lake build`), spread over 37 small kernel evaluations in 11 modules that can
+  build in parallel. For M213 on the cluster: `a4_check` 127 s, `b4_check` 165 s; `pvWN_check` and `pvWL_check` were never timed alone (the whole `Pv` entry that contained them
+  took 98 s). Different machines, so only the cluster request below gives the matched comparison. The literals
+  checked are M213's, only at the keys that `C₄₃` reads.
+- **Cluster.** The matched comparison (M213's four checks and the eleven keyed modules on one node, `check.sh`, the
+  axioms, M213's whole route as replay) is running (job 33071365, submitted by ORCH 11:36; REQ 11:35, `swarm/M220/cluster/README.md`, commit
+  `98bc418`, `lean-pressure/` = `33d6edf`); this report is preliminary until its results are folded in (§8).
 
 ## 1. Statements
 
 | statement | status |
 |---|---|
-| `QS.PressureInput.c43_input` (`PressureInputIdentification.lean`; proof term replaced, statement kept) | **proved**, via `QS.PressureQuartic.c43_identified_keys` (integrated revision); axioms PENDING_AX |
-| `inputIdentification`, `physical_reduced_identified` (M205, unchanged) | proved, through `c43_input`; axioms PENDING_AX |
+| `QS.PressureInput.c43_input` (`PressureInputIdentification.lean`; proof term replaced, statement kept) | **proved**, via `QS.PressureQuartic.c43_identified_keys` (integrated revision); axioms `[propext, Classical.choice, Quot.sound]` (`cert/M220/Axioms.lean`, workstation; `check.sh` step 4 audits every declaration outside `QS/Tests`) |
+| `inputIdentification`, `physical_reduced_identified` (M205, unchanged) | proved, through `c43_input`; axioms `[propext, Classical.choice, Quot.sound]` |
 | `QS.PressureQuartic.c43_of_keys` (`QS/Lib/PressureQuarticKeySound.lean`: every link of the keyed route) | proved |
 | `c43_identified_keys` (`QS/Lib/PressureQuarticKeyChecks.lean`: `c43_input`'s statement) | proved from `c43_of_keys`, the keyed checks and M213's eleven light checks |
 | keyed checks `xl{N,L,T}_check`, `pa{N,L,T}{0..3}_check`, `aKey{0..3}_check`, `aEmpty_check`, `mn{0,1,2}_check`, `bKey{0,1,2}_check`, `bEmpty_check`, `w{N,L}_check` (`QS/Lib/PressureQuarticKey{XN,XL,XT,PN,PL,PT,A,M,B,WN,WL}.lean`) | proved by `decide +kernel` on the workstation, each module at most 3.3 GB (table in §3) |
@@ -87,10 +100,45 @@ already built; `scratch/M220/meas.sh`):
 | `KeyChecks` (assembly, `c43_identified_keys`) | `PressureQuarticChecks` | 26 s | 4 s | 1.32 GB |
 | **sum of the eleven check modules** | the four heavy checks | 874 s | 548 s | max 3.31 GB |
 
-Each module's figure includes its imports (about 1.4-1.7 GB resident of mapped `.olean` files); the kernel work of
-the largest declaration is the rest.
+Each module's figure includes its imports (mapped `.olean` files: an import-only file shows 1.1-3.3 GB maximum RSS,
+depending on what it touches); the kernel work of the largest declaration is the rest.
 
-PENDING_MEAS2
+**Workstation, matched protocol** (`swarm/M220/bench/run_matched.sh`, the cluster request's script: each file
+elaborated alone by `lake env lean`, `LEAN_NUM_THREADS=1`, one after the other, imports built; per-process figures
+from GNU time, whole-job figure = maximum of the lane cgroup's `memory.current` sampled every 0.5 s, which includes
+the page cache; 11:35-11:50, at `915bcba`, `lean-pressure/` = `33d6edf`):
+
+| file | wall | user | max RSS (process) | cgroup peak (job) |
+|---|---|---|---|---|
+| `KeyXN` | 39 s | 22.0 s | 3.34 GB | 4.12 GB |
+| `KeyXL` | 25 s | 14.9 s | 3.04 GB | 4.27 GB |
+| `KeyXT` | 42 s | 34.0 s | 2.92 GB | 3.75 GB |
+| `KeyPN` | 59 s | 44.0 s | 2.72 GB | 3.29 GB |
+| `KeyPL` | 65 s | 49.6 s | 3.03 GB | 4.38 GB |
+| `KeyPT` | 82 s | 51.1 s | 1.87 GB | 2.99 GB |
+| `KeyA` | 74 s | 32.5 s | 1.39 GB | 2.11 GB |
+| `KeyM` | 234 s | 115.3 s | 3.31 GB | 3.77 GB |
+| `KeyB` | 82 s | 33.6 s | 1.94 GB | 2.49 GB |
+| `KeyWN` | 75 s | 53.7 s | 3.18 GB | 3.89 GB |
+| `KeyWL` | 70 s | 49.3 s | 3.16 GB | 3.64 GB |
+| **sum / max** | 847 s | **500 s** | **max 3.34 GB** | max 4.38 GB |
+
+All exit 0, no error. M213's four files cannot run here (killed at the 4-5 GB cap after about 50 s, M213's notes); the
+same script runs them on the cluster (request `matched`, job 33071365).
+
+**Whole job.** `check.sh` on the integrated revision, workstation, `LEAN_NUM_THREADS=1` (`scratch/M220/measjob.sh`):
+exit 0, largest process 3.27 GB, cgroup peak 4.02 GB (the build was incremental: the keyed modules were already
+built, M213's eight light stage modules and the modules downstream of the changed ones were rebuilt). Again on the
+head at 11:51 (nothing to rebuild): exit 0, largest process 3.97 GB, probably the axiom audit, which loads every
+module of `QS/`. The cgroup's `memory.current` reached the 5 GB cap: it counts the page cache of the `.olean`
+files, so it saturates without an out-of-memory kill. On the workstation, `memory.current` is therefore an upper
+bound for the job, not its need; the cluster's `sacct` `MaxRSS` is the comparable whole-job figure. In a 5 GB
+budget, use one Lean thread: two keyed modules in parallel (e.g. `KeyM` and `KeyWN`, both about 3.2-3.3 GB of which
+about 1-3 GB are shared `.olean` pages) may exceed 5 GB. I did not test two threads, because an out-of-memory kill would
+stop the whole lane scope. On the cluster, `check.sh` with 8 threads gives the whole-job figure to compare with
+M213's job 33064148 (7:31, 611 s user, 27.5 GB largest process, 44.5 GB `MaxRSS`).
+
+**Rejection tests** (`QS/Tests/PressureQuarticKeyControls.lean`): 68 s wall, 45 s user, 1.52 GB (`lake build`).
 
 ## 4. Integration: exact diff and dependency audit
 
@@ -98,8 +146,8 @@ Two commits on branch `M220`:
 
 - **Testing revision** `cdbaf61` (pure addition): the keyed route in `QS/` next to M213's; `c43_input` unchanged
   (M213's `c43_identified`). Both routes build; M213's four heavy modules come from the cached cluster build.
-- **Integrated revision** `PENDING_Y` (the last commit): `git diff PENDING_X PENDING_Y`, saved as
-  `swarm/M220/integration.patch` (PENDING_PATCHSIZE). It
+- **Integrated revision** `33d6edf` (the last commit under `lean-pressure/`): `git diff cdbaf61 33d6edf --
+  lean-pressure`, saved as `swarm/M220/integration.patch` (47 kB; 26 files, 172 insertions, 226 deletions). It
   - switches `c43_input` (`QS/Lib/PressureInputIdentification.lean`) to `QS.PressureQuartic.c43_identified_keys` and
     imports `QS.Lib.PressureQuarticKeyChecks` instead of `QS.Lib.PressureQuarticChecks` (statement unchanged);
   - removes from `QS/` M213's `PressureQuarticChecks.lean` (the assembly `c43_identified`) and
@@ -159,7 +207,17 @@ None.
   `xlYT` checked once, key by key, every later piece is a lazy product of literals.
 - The kernel's caches are per declaration, so one declaration per heavy key bounds a module by its largest key.
   The flip side is that every declaration recomputes what it shares with the others (`x3T`, `tt4`, `Yt`), so the
-  keyed route saves memory far more than CPU time. PENDING_PROBE
+  keyed route saves memory far more than CPU time. Measured (`lake env lean`, one thread, `scratch/M220/TY*.lean`):
+  the imports alone 2.0 s user; `Yt` forced once 5.5 s user and no more memory (1.08 GB). So the 28 keyed
+  declarations that read `Yt` spend about 100 s of the 548 s on it. A literal `Y` (modulo `u⁵` through degree 5,
+  compared once per component with `Yt`) would save about 16% CPU and no memory, at the price of three more data
+  files and a second generator. I drafted it but did not apply it (a possible follow-up; with M209's literal degree-3
+  shape in place of the computed `x3T` the saving would shrink further).
+- Workstation wall times are inflated by I/O in the 5 GB cgroup (the import-only file: 44 s wall, 2 s user, 8.5 s
+  system); user times are the comparable figure.
+- M213's generated data files `QS/Data/PressureQuarticData*.lean` still name `QS/Lib/PressureQuarticChecks.lean` in
+  their headers (written by M213's generator, which I left unchanged, so the hashes stay valid). If ORCH integrates,
+  the generator's comment string could be updated and the data re-emitted (tables unchanged).
 - Elaboration pitfall (cost me two builds): `show`/anonymous constructors that compare `⟨x3T.N, x3T.L, …⟩` with a
   computed table make the elaborator try structure eta `⟨…⟩ =?= x3T`, which evaluates `x3T` ("maximum recursion
   depth"). Lemmas over a free table `t`, instantiated with `t := x3T` (M213's `rep_bf4` pattern), avoid it
@@ -167,3 +225,20 @@ None.
 - Lemmas worth reusing: `keyChk` with `repU_of_keyChk` and `keyChk_of_subset` (split any `RepU` comparison by keys
   into separate declarations), `repU_of_hom`, `DegEq` (coefficients through a degree under `D` without
   differentiability), `rep_scaleO`.
+
+## 8. Pending cluster run, ideas not pursued
+
+- **Pending: request `matched`, job 33071365** (ORCH 11:36, at `98bc418`; one thread per measured file, then eight for
+  `check.sh`). What each answer changes:
+  - the eleven Key lines `rc=0` at about 3.5 GB or less, with M213's four lines at 21-29 GB: the tradeoff above, now
+    on one node; the integrated revision `33d6edf` can be merged as it is;
+  - the keyed route's user time well above M213's four checks together: apply the literal `Y` (about -16%, draft in
+    `scratch/M220/Y2/`), and merge declarations that share `Yt` where memory allows;
+  - an `error:` in a Key file: a keyed literal disagrees with the Lean recomputation on that machine (not expected:
+    the same files pass on the workstation);
+  - `cert_StageB` with `(kernel) deterministic timeout`: the replay lost M213's `maxHeartbeats` (it is in the file);
+    `RouteM213.lean` failing: M213's route is not replayable as claimed; fix the replay, the keyed route is unaffected;
+  - `check.sh` (8 threads) and `sacct`'s `MaxRSS`: the whole-job figures to compare with M213's job 33064148.
+- **Not pursued.** The literal `Y` (above). A literal `x3` from M209's degree-3 route in place of the computed `x3T`
+  (would also shorten `rep_x3`'s dependency on M205's chain). Replays of the keyed checks by other kernels
+  (lean4lean, nanoda): each declaration is small, so these should now be cheap (a few minutes, a few GB each).

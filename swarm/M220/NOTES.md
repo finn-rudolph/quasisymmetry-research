@@ -1,4 +1,4 @@
-STATUS 11:36 | now: cluster request `matched` on the integrated revision; local matched run of the eleven Key files | since last: check.sh passed on Y (exit 0, 3.27 GB max RSS, 4.0 GB cgroup peak) and Y committed = 33d6edf; integration.patch = git diff cdbaf61 33d6edf; Y-recompute probe: 3.5 s user per declaration, no memory, so variant Y2 dropped (about 16% CPU); the four cert/M213 replay statements elaborate (stub) | next: run_matched.sh locally on the Key files, result.md, final check.sh, sync
+STATUS 11:57 | now: PAUSED for cluster request `matched` (job 33071365, ORCH 11:36) | since last: check.sh on the head exit 0 (11:56); local matched run of the eleven Key files (500 s user, max 3.34 GB per process); axioms printed (standard three); result.md preliminary with §8 (what each cluster answer changes) | next: on resume, fold the cluster numbers into result.md §3, see RESUME HERE
 
 ## Plan (for a fresh agent)
 - Target: lower the kernel cost of M213's four heavy checks (`a4_check`, `b4_check`, `pvWN_check`, `pvWL_check`,
@@ -51,3 +51,16 @@ STATUS 11:36 | now: cluster request `matched` on the integrated revision; local 
   x3T computed = advTOf .. bf3T (termOf 3 pu3L pv3L 3), wxL (wx_check), puxL (pux_check), pvxL (pvx_check).
 - The keyed checks evaluate x3T and tt4 (from puxL, pvxL) inside their kernel reductions.
 - INBOX 10:31 (ORCH): M209's degree-3 single evaluation passed (53 s, 7.8 GiB). Report exact M205 intermediates.
+
+## RESUME HERE (paused 11:57 for cluster request `matched`, job 33071365, at 98bc418)
+- Local work is done: integrated revision 33d6edf (check.sh exit 0 on the workstation, twice: 11:29 and again on
+  the head at 11:56), axioms of c43_input/inputIdentification/physical_reduced_identified = [propext, Classical.choice,
+  Quot.sound] (scratch/M220/axioms_m220.txt), local matched run of the eleven Key files (scratch/M220/matched_ws/
+  summary.txt: 500 s user, max 3.34 GB per process, 4.38 GB cgroup peak), result.md written as preliminary.
+- On resume: read ../out/M220/matched/summary.txt (or ORCH's stripped logs) and the three M220_*.log; put the
+  cluster numbers next to the workstation numbers in result.md §3 (M213's four lines vs the eleven Key lines, user
+  time sums, max RSS; check.sh time -v and sacct MaxRSS vs job 33064148); update the summary's "Tradeoff" and §8.
+- What each answer changes: see result.md §8. If the keyed CPU is far above M213's: apply Y2 (scratch/M220/Y2/,
+  generator scratch/M220/Y2_pressure_quartic_keys_y.py: move to gen/, emit YN/YL/YT, register rows, KeyY module,
+  hk/hy hypotheses as drafted in scratch KeySound) and rerun check.sh.
+- Then: check.sh on the last commit, sync, return.
