@@ -141,3 +141,4 @@ report).
 | 12-14 16:49 | ORCH/checkM236 | SUB | 33098738 | 4ffe64a, eight cores and 32 GiB on mit_preemptable, 1 h. |
 | 12-14 16:59 | ORCH/checkM236 | OUT | 33098738 | COMPLETED (exit 0:0) on mit_preemptable, node1708, 8 cores, 32G; start 12-14 16:52, end 12-14 16:57, elapsed 312 s (limit 01:00:00); no restart; batch step peak 9.4 GB. No gen_solve output in the log; it ends: `Integrated check M236 4ffe64a1e561d4d19410c9241cb61112676b36f0 passed.`; shell_job rc=0. Logs `rounds/R24/cluster_out/ORCH_checkM236/checkM236_33098738.txt`. The signed example in 09 and the quartic example in 39 both passed without open dependencies. |
 | 12-14 17:00 | ORCH/replayM236 | REQ | - | Six-kernel replay of ZeroHessianMoments_witness ZeroHessianRotation_witness_quartic at 4ffe64a with build 33098738. |
+| 12-14 17:00 | ORCH/replayM236 | SUB | 33099653 | 4ffe64a, four cores and 32 GiB on mit_preemptable, 2 h. |

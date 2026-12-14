@@ -291,7 +291,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M236 smooth meridian label and witness of 09 passed at 15c8675. Combined at 4ffe64a,
   passed job 33098738, merged at 3225e03.
-  Replay both 09 and 39 quartic examples once integrated with X185.
+  Replay of both 09 and 39 quartic examples in job 33099653.
 
 - M238 accepted f90418e. Integration pending at d73eaea. PreferredPlane_meridian
   remains for 42. The review checks the planar proof and winding change.
