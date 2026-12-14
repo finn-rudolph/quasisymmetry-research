@@ -99,16 +99,28 @@ def main():
             l = alias.get(l, l)
             need[l] = max(need.get(l, 0), j)
     scale = {l: den(rows[l]) for l in need}
-    jets = {}
+    G1 = X.g["k"] * X.g["ki"] - 1
+    G2 = X.g["nu"] * X.g["ni"] - 1
+    reduce = "--reduced" in sys.argv  # sizing only: the Lean side of reduced jets is not written
+    assert not (reduce and emit), "--reduced is a sizing experiment; it cannot be emitted"
+    jets, steps = {}, {}
     for l, top in need.items():
         jets[(l, 0)] = rows[l] * scale[l]
         for j in range(1, top + 1):
-            jets[(l, j)] = dfree(jets[(l, j - 1)])
+            if not reduce:
+                jets[(l, j)] = dfree(jets[(l, j - 1)])
+                continue
+            # reduced jets: one unreduced step U, then U = R + h1 G1 + h2 G2 with R = red(U)
+            U = dfree(jets[(l, j - 1)])
+            h1, r1 = divmod(U, G1)
+            h2, r2 = divmod(r1, G2)
+            assert r2 == X.red(U) and U == r2 + h1 * G1 + h2 * G2
+            jets[(l, j)] = r2
+            steps[(l, j)] = (U, -h1, -h2)
     t3 = time.time()
     print(f"jets {t3 - t2:.1f} s:", {f"{l}_{j}": len(f) for (l, j), f in sorted(jets.items())})
-
-    G1 = X.g["k"] * X.g["ki"] - 1
-    G2 = X.g["nu"] * X.g["ni"] - 1
+    if reduce:
+        print("steps (U, h1, h2):", {f"{l}_{j}": (len(u), len(a), len(b)) for (l, j), (u, a, b) in sorted(steps.items())})
     certs = {}
     for r, (b, terms) in rec.items():
         ms = [(sg * m / scale[alias.get(l, l)], alias.get(l, l), j) for sg, m, l, j in terms]
