@@ -335,6 +335,168 @@ theorem omega_first {E : ℝ} (hE : ∀ l, Moments.r (xf η) (yf η lam) l = E -
   rw [omega_V_param H hη hlam l t n, hfun, hd.deriv, cubeFrame_V_eq H hη hlam ht hn htn l]
   ring
 
+/-- The function `G/w - Cy` of the second moment, with `g = 2E² - λ²E/2` and `C = λ - γ/2`. -/
+theorem contDiff_secondPart (E γ : ℝ) :
+    ContDiff ℝ ∞ (fun s => Moments.G E (2 * E ^ 2 - lam ^ 2 * E / 2) lam (wf η) (xf η)
+      (yf η lam) s / wf η s - (lam - γ / 2) * yf η lam s) := by
+  have hs := H.contDiff_param hη
+  have hk := H.curvature_pos hη
+  obtain ⟨-, hx, hx1, -, ht, ht1, -, hw⟩ := jets_smooth hs hk
+  have hy : ContDiff ℝ ∞ (yf η lam) := contDiff_yf hs hk lam
+  have hy1 : ContDiff ℝ ∞ (deriv (yf η lam)) := by rw [deriv_yf η lam]; exact ht1
+  have hS := contDiff_S hs hk E lam
+  have hG : ContDiff ℝ ∞ (Moments.G E (2 * E ^ 2 - lam ^ 2 * E / 2) lam (wf η) (xf η)
+      (yf η lam)) := by
+    unfold Moments.G
+    exact (((contDiff_const.add ((hw.pow 2).div_const 16)).sub
+      ((hx1.sub (contDiff_const.mul (hy.pow 2))).pow 2)).sub
+      ((hy1.add ((contDiff_const.mul hx).mul hy)).pow 2)).sub (contDiff_const.mul hS)
+  exact (hG.div hw fun s => by unfold wf; exact (pow_pos (hk s) 2).ne').sub
+    (contDiff_const.mul hy)
+
+/-- At constant energy and `dλ(W) = γ`: `dΦ(W) = h - 2(4E + 3w) - 8(G/w - Cy)` at `η l`, with
+`h = 18w - 12λτ + 18τ² + 6x² - 6x' + 30E - 3λ²/2`. -/
+theorem sqFrame_W_eq {E : ℝ} (hE : ∀ l, Moments.r (xf η) (yf η lam) l = E - wf η l / 4)
+    {γ : ℝ} (hγ : ∀ l, fderiv ℝ (parallelCurrentCoeff B) (η l) (Moments.W η l) = γ)
+    {t n : E3} (ht : ‖t‖ = 1) (hn : ‖n‖ = 1) (htn : inner ℝ t n = 0) (l : ℝ) :
+    fderiv ℝ (sqFrame B t n) (η l) (Moments.W η l) =
+      (18 * wf η l - 12 * lam * Frenet.torsion η l + 18 * Frenet.torsion η l ^ 2 +
+          6 * xf η l ^ 2 - 6 * deriv (xf η) l + 30 * E - 3 * lam ^ 2 / 2) -
+        2 * (4 * E + 3 * wf η l) -
+        8 * (Moments.G E (2 * E ^ 2 - lam ^ 2 * E / 2) lam (wf η) (xf η) (yf η lam) l /
+          wf η l - (lam - γ / 2) * yf η lam l) := by
+  have hk0 : Frenet.curvature η l ≠ 0 := (H.curvature_pos hη l).ne'
+  rw [fderiv_sqFrame_W H hη hlam l ht hn htn, hγ l]
+  have hR0 := hE l
+  obtain ⟨hR1, hR2⟩ := energy_relations H hη hlam hE l
+  unfold Moments.G Moments.S Moments.r at *
+  rw [deriv_yf η lam]
+  unfold yf wf at *
+  set k := Frenet.curvature η l
+  set x0 := xf η l
+  set x1 := deriv (xf η) l
+  set x2 := deriv (deriv (xf η)) l
+  set t0 := Frenet.torsion η l
+  set t1 := deriv (Frenet.torsion η) l
+  set t2 := deriv (deriv (Frenet.torsion η)) l
+  have key : ∀ LHS RHS : ℝ, LHS = 2 * lam * γ - 4 * t0 * γ + 16 * k ^ 2 - 2 * lam ^ 2 -
+      16 * lam * t0 + 32 * t0 ^ 2 + 24 * x0 ^ 2 - 8 * x1 +
+      (4 * lam ^ 2 * t0 ^ 2 - 4 * lam ^ 2 * x0 ^ 2 - 4 * lam ^ 2 * x1 - 16 * lam * t0 ^ 3 +
+        16 * lam * t0 * x0 ^ 2 + 24 * lam * t0 * x1 - 24 * lam * t1 * x0 + 4 * lam * t2 +
+        16 * t0 ^ 4 - 32 * t0 ^ 2 * x1 + 64 * t0 * t1 * x0 - 8 * t0 * t2 - 16 * x0 ^ 4 +
+        32 * x0 ^ 2 * x1 - 8 * x0 * x2) / k ^ 2 →
+      RHS = (18 * k ^ 2 - 12 * lam * t0 + 18 * t0 ^ 2 + 6 * x0 ^ 2 - 6 * x1 + 30 * E -
+          3 * lam ^ 2 / 2) - 2 * (4 * E + 3 * k ^ 2) -
+        8 * ((2 * E ^ 2 - lam ^ 2 * E / 2 + (k ^ 2) ^ 2 / 16 - (x1 - 2 * (t0 - lam / 2) ^ 2) ^ 2 -
+          (t1 + 2 * x0 * (t0 - lam / 2)) ^ 2 -
+          lam * (x0 * t1 - (t0 - lam / 2) * x1 + (E + (x0 ^ 2 + (t0 - lam / 2) ^ 2)) *
+            (t0 - lam / 2))) / k ^ 2 - (lam - γ / 2) * (t0 - lam / 2)) →
+      (LHS - RHS) * k ^ 2 =
+        -4 * (2 * x1 ^ 2 + 2 * x0 * x2 + 2 * t1 ^ 2 + 2 * (t0 - lam / 2) * t2 +
+            k ^ 2 * x0 ^ 2 + k ^ 2 * x1 / 2) +
+          16 * x0 * (2 * x0 * x1 + 2 * (t0 - lam / 2) * t1 + k ^ 2 * x0 / 2) -
+          2 * (8 * E - 9 * k ^ 2 + 2 * lam ^ 2 - 12 * lam * t0 + 8 * t0 ^ 2 + 8 * x0 ^ 2) *
+            (x0 ^ 2 + (t0 - lam / 2) ^ 2 - (E - k ^ 2 / 4)) := by
+    intro LHS RHS hL hR
+    rw [hL, hR]
+    field_simp
+    ring
+  have h := (key _ _ rfl rfl).trans (show _ = (0 : ℝ) by
+    linear_combination (-4 : ℝ) * hR2 + (16 * x0) * hR1 +
+      (-2 * (8 * E - 9 * k ^ 2 + 2 * lam ^ 2 - 12 * lam * t0 + 8 * t0 ^ 2 + 8 * x0 ^ 2)) * hR0)
+  have hk2 : k ^ 2 ≠ 0 := pow_ne_zero 2 hk0
+  exact sub_eq_zero.1 ((mul_eq_zero.1 h).resolve_right hk2)
+
+/-- `-2 dΦ₃(W) - 12y(wτ)'/w = h'` at `η l`, with `h' = 36wx - 12λτ' + 36ττ' + 12xx' - 6x''`. -/
+theorem cubeFrame_W_eq {t n : E3} (ht : ‖t‖ = 1) (hn : ‖n‖ = 1) (htn : inner ℝ t n = 0)
+    (l : ℝ) :
+    -2 * fderiv ℝ (cubeFrame B t n) (η l) (Moments.W η l) -
+        12 * yf η lam l * deriv (wtf η) l / wf η l =
+      36 * wf η l * xf η l - 12 * lam * deriv (Frenet.torsion η) l +
+        36 * Frenet.torsion η l * deriv (Frenet.torsion η) l +
+        12 * xf η l * deriv (xf η) l - 6 * deriv (deriv (xf η)) l := by
+  have hs := H.contDiff_param hη
+  have hk := H.curvature_pos hη
+  have hk0 : Frenet.curvature η l ≠ 0 := (hk l).ne'
+  rw [fderiv_cubeFrame_W H hη hlam l ht hn htn, (hasDerivAt_wtf hs hk l).deriv]
+  unfold yf wf
+  field_simp
+  ring
+
+/-- `dΩ(W) = -8(G/w - Cy)' + 16yS'/w` at constant energy and `dλ(W) = γ`. -/
+theorem omega_W_eq {E : ℝ} (hE : ∀ l, Moments.r (xf η) (yf η lam) l = E - wf η l / 4)
+    {γ : ℝ} (hγ : ∀ l, fderiv ℝ (parallelCurrentCoeff B) (η l) (Moments.W η l) = γ)
+    {t n : E3} (ht : ‖t‖ = 1) (hn : ‖n‖ = 1) (htn : inner ℝ t n = 0) (l : ℝ) :
+    fderiv ℝ (omegaFrame B t n) (η l) (Moments.W η l) =
+      -8 * deriv (fun s => Moments.G E (2 * E ^ 2 - lam ^ 2 * E / 2) lam (wf η) (xf η)
+        (yf η lam) s / wf η s - (lam - γ / 2) * yf η lam s) l +
+      16 * yf η lam l * deriv (Moments.S E (xf η) (yf η lam)) l / wf η l := by
+  have hs := H.contDiff_param hη
+  have hk := H.curvature_pos hη
+  obtain ⟨-, hx, hx1, -, ht0, ht1, -, hw⟩ := jets_smooth hs hk
+  set D := fun s => Moments.G E (2 * E ^ 2 - lam ^ 2 * E / 2) lam (wf η) (xf η)
+    (yf η lam) s / wf η s - (lam - γ / 2) * yf η lam s with hD
+  have hDd : HasDerivAt D (deriv D l) l :=
+    hasDerivAt_of_smooth (contDiff_secondPart H hη hlam E γ) l
+  have hfun : (fun l => fderiv ℝ (sqFrame B t n) (η l) (Moments.W η l)) =
+      fun l => (18 * wf η l - 12 * lam * Frenet.torsion η l + 18 * Frenet.torsion η l ^ 2 +
+          6 * xf η l ^ 2 - 6 * deriv (xf η) l + 30 * E - 3 * lam ^ 2 / 2) -
+        2 * (4 * E + 3 * wf η l) - 8 * D l :=
+    funext fun l => sqFrame_W_eq H hη hlam hE hγ ht hn htn l
+  have hw' := hasDerivAt_wf hs hk l
+  have hx' := hasDerivAt_of_smooth hx l
+  have hx1' := hasDerivAt_of_smooth hx1 l
+  have ht' := hasDerivAt_of_smooth ht0 l
+  have hd : HasDerivAt (fun l => (18 * wf η l - 12 * lam * Frenet.torsion η l +
+      18 * Frenet.torsion η l ^ 2 + 6 * xf η l ^ 2 - 6 * deriv (xf η) l + 30 * E -
+      3 * lam ^ 2 / 2) - 2 * (4 * E + 3 * wf η l) - 8 * D l)
+      ((18 * (2 * wf η l * xf η l) - 12 * lam * deriv (Frenet.torsion η) l +
+        36 * Frenet.torsion η l * deriv (Frenet.torsion η) l +
+        12 * xf η l * deriv (xf η) l - 6 * deriv (deriv (xf η)) l) -
+        6 * (2 * wf η l * xf η l) - 8 * deriv D l) l := by
+    have h := ((((((hw'.const_mul 18).fun_sub (ht'.const_mul (12 * lam))).fun_add
+      ((ht'.fun_pow 2).const_mul 18)).fun_add ((hx'.fun_pow 2).const_mul 6)).fun_sub
+      (hx1'.const_mul 6)).add_const (30 * E) |>.sub_const (3 * lam ^ 2 / 2)).fun_sub
+      (((hw'.const_mul 3).const_add (4 * E)).const_mul 2) |>.fun_sub (hDd.const_mul 8)
+    refine h.congr_deriv ?_
+    norm_num
+    ring
+  have hW := cubeFrame_W_eq H hη hlam ht hn htn l
+  have hV := sqFrame_V_eq H hη hlam hE ht hn htn l
+  have hT := sqFrame_tangent H hη hlam hE ht hn htn l
+  have hw0 : wf η l ≠ 0 := by unfold wf; exact (pow_pos (hk l) 2).ne'
+  rw [omega_W_param H hη hlam l t n, hfun, hd.deriv, hT, hV]
+  linear_combination (-1 : ℝ) * hW
+
+/-- **The second evaluation.** At constant energy `E`, with `dλ(W) = γ` and `m' = 2y/w`,
+`dΩ(W - mV) = -8𝒯'` at `η l`, for `𝒯 = G/w - Cy - mS'`, `g = 2E² - λ²E/2`, `C = λ - γ/2`. -/
+theorem omega_second {E : ℝ} (hE : ∀ l, Moments.r (xf η) (yf η lam) l = E - wf η l / 4)
+    {γ : ℝ} (hγ : ∀ l, fderiv ℝ (parallelCurrentCoeff B) (η l) (Moments.W η l) = γ)
+    {m : ℝ → ℝ} (hm : ∀ l, HasDerivAt m (2 * yf η lam l / wf η l) l)
+    {t n : E3} (ht : ‖t‖ = 1) (hn : ‖n‖ = 1) (htn : inner ℝ t n = 0) (l : ℝ) :
+    fderiv ℝ (omegaFrame B t n) (η l) (Moments.W η l - m l • Moments.V B (η l)) =
+      -8 * deriv (Moments.T E (2 * E ^ 2 - lam ^ 2 * E / 2) lam (lam - γ / 2) (wf η) (xf η)
+        (yf η lam) m) l := by
+  have hs := H.contDiff_param hη
+  have hk := H.curvature_pos hη
+  have hDd := hasDerivAt_of_smooth (contDiff_secondPart H hη hlam E γ) l
+  have hS1 : HasDerivAt (deriv (Moments.S E (xf η) (yf η lam)))
+      (deriv (deriv (Moments.S E (xf η) (yf η lam))) l) l :=
+    hasDerivAt_of_smooth (contDiff_infty_iff_deriv.1 (contDiff_S hs hk E lam)).2 l
+  have hT := hDd.fun_sub ((hm l).fun_mul hS1)
+  have hTe : Moments.T E (2 * E ^ 2 - lam ^ 2 * E / 2) lam (lam - γ / 2) (wf η) (xf η)
+      (yf η lam) m = fun s => (Moments.G E (2 * E ^ 2 - lam ^ 2 * E / 2) lam (wf η) (xf η)
+        (yf η lam) s / wf η s - (lam - γ / 2) * yf η lam s) -
+        m s * deriv (Moments.S E (xf η) (yf η lam)) s := by
+    funext s
+    unfold Moments.T
+    ring
+  have hw0 : wf η l ≠ 0 := by unfold wf; exact (pow_pos (hk l) 2).ne'
+  rw [map_sub, map_smul, smul_eq_mul, omega_W_eq H hη hlam hE hγ ht hn htn l,
+    omega_first H hη hlam hE ht hn htn l, hTe, hT.deriv]
+  field_simp
+  ring
+
 end Core
 
 end QS.ZeroMoment
