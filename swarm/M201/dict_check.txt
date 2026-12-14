@@ -1,0 +1,14 @@
+jets decoded: {'Q2': 48, 'C32': 402, 'Q3': 1319, 'C43': 3576} (0.0 s)
+plateau, six pairs (draw 1): {'Q2': True, 'C32': True, 'Q3': True, 'C43': True} -> all agree (as expected, 0 s)
+plateau, six pairs (draw 2): {'Q2': True, 'C32': True, 'Q3': True, 'C43': True} -> all agree (as expected, 1 s)
+plateau, six pairs (draw 3): {'Q2': True, 'C32': True, 'Q3': True, 'C43': True} -> all agree (as expected, 1 s)
+plateau, six pairs (draw 4): {'Q2': True, 'C32': True, 'Q3': True, 'C43': True} -> all agree (as expected, 1 s)
+plateau, six pairs (draw 5): {'Q2': True, 'C32': True, 'Q3': True, 'C43': True} -> all agree (as expected, 1 s)
+plateau, no pairs (draw 1): {'Q2': True, 'C32': True, 'Q3': True, 'C43': True} -> all agree (as expected, 2 s)
+plateau, no pairs (draw 2): {'Q2': True, 'C32': True, 'Q3': True, 'C43': True} -> all agree (as expected, 2 s)
+CONTROL variable transform j2, j4 != 0, no pairs: {'Q2': True, 'C32': False, 'Q3': False, 'C43': False} -> disagree (as expected, 2 s)
+CONTROL b03 != 0: {'Q2': True, 'C32': False, 'Q3': False, 'C43': False} -> disagree (as expected, 2 s)
+CONTROL e31 <-> e13: {'Q2': True, 'C32': True, 'Q3': True, 'C43': False} -> disagree (as expected, 3 s)
+CONTROL a3 <-> c3: {'Q2': True, 'C32': True, 'Q3': True, 'C43': False} -> disagree (as expected, 3 s)
+PASS. With the dictionary of QS.PressureRowModel.vars, the committed input jets are 3 Q2, 24 C32, 12 Q3, 360 C43 of the frozen recursion at random exact plateau data; all controls differ.
+exit 0

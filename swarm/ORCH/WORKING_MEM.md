@@ -74,10 +74,10 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- 01 (M196 + M198, 3683d72), 03 (M194, 34d2291) and 08 (M195, bed5052)
-  proved. The witnesses for 01, 08 and the two for 41 (M192) proved.
+- 01 (M196 + M198, 3683d72), 02 (M202, a721127), 03 (M194, 34d2291)
+  and 08 (M195, bed5052) proved. The witnesses for 01, 08 and the two for 41 (M192) proved.
   Ordinary check PASS, 2,921 declarations on a752356. Six-kernel checks
-  passed 01, 03, 08 and all four examples. See their evidence files.
+  passed 01, 02, 03, 08 and all five examples. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -96,17 +96,22 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   3,237 declarations checked. Companions 01, 02, 03, 08 proved.
 
 - M199 merged 09213fe. Force-free example of 43 proved with the field
-  scaled by 1/4 to get unit speed. 3,118 declarations checked.
-  Next M205 for input identification
-  after M201, M206 for the 02–04 witnesses. Next X178 for 20–23.
+  scaled by 1/4 to get unit speed. All six replays passed in 414.48 s.
+  Next M206 for the 02–04 witnesses, M207 field library after M204,
+  M208 core extension after M203. X178 for 20–23, then X179 for 24–26.
 
-- M201 started 2026-12-14 05:15 EST. Opus xhigh, 12-15, 4 GB, 5 h, worktree. the algebraic model from smooth pressure profiles. Link the rates and inverse relations of the optimized proofs to 19.
+- M201 merged 7b6b161. Smooth model follows from data of 19, no new
+  open lemma. Physical existence still uses 19. Keep InputIdentification
+  internal as its type names specific tables. Integrated check PASS on 3,357
+  declarations.
 
-- X177 started 2026-12-14 05:32 EST. Astra xhigh, 0-3, 4 GB, 5 h, worktree. the rank-one disk and its two kernel orientations. Careful statements 12–16. Fable 5.2 xhigh blind review queued.
+- X177 in review. Drafts 12–16 and witnesses at 1ce13da. Astra 17,411,510 tokens. Fable 5.2 xhigh since 05:59. 16 draft files.
 
 - M203 started 2026-12-14 05:35 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. strength and pairing near the axis. Prove 04 from the given action and the physical filling.
 
-- M204 started 2026-12-14 05:39 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. periodic moment rigidity. Prove 10 and its witness for the entire family of forcing polynomials.
+- M204 proof review at 25551e8 since 06:18. 10 witness and constant case proved. Two mixed-arc lemmas open, covering X156 §§2–3 and §4.
+
+- M205 started 2026-12-14 05:42 EST. Opus xhigh, 12-15, 4 GB, 5 h, worktree. input polynomials of the pressure equations. Derive the four table inputs from the recurrence in 19 using M201's model.
 
 ## Round 23
 
@@ -234,4 +239,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X179 (Astra), M207 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X180 (Astra), M209 (Claude), S7 (strategy agents), Q6 (checking agents).
