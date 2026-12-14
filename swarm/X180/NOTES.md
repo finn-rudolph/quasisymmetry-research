@@ -1,0 +1,2 @@
+STATUS 09:21 | now: done, ready for careful review | since last: 33 clean interfaces, pressure check PASS, report complete | next: blind review of 27–28
+English 4ce6281, Lean d9ad634. The project at 06e08d3 passed the full check, with 130 register rows and 104 frozen. No outstanding runs. The four new named proofs remain stubs. See result.md for the exact scope, witness limits and the 29 application.

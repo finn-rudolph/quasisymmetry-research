@@ -590,7 +590,7 @@ def check():
             for k in ("TT", "A", "B", "PU3", "PV3", "PUX", "PVX", "TERM3"):
                 print(" ", k, size(st[k]), "N", st[k][0])
         else:
-            ok &= not all(res)
+            ok &= not any(res)
     return ok
 
 # ---------------------------------------------------------------- emission

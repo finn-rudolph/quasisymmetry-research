@@ -1,0 +1,15 @@
+cluster_out.py copy of job 33062443 (request M209/fastone), 12-14 10:32 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33062443|M209-fastone_16|mit_preemptable|COMPLETED|0:0|00:00:56|00:30:00|2026-12-14T10:16:28|2026-12-14T10:17:24|0|node1911|2|16G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M209/fastone/slurm-%j.out
+33062443.batch|batch||COMPLETED|0:0|00:00:56||2026-12-14T10:16:28|2026-12-14T10:17:24||node1911|2||6958616K||
+33062443.extern|extern||COMPLETED|0:0|00:00:56||2026-12-14T10:16:28|2026-12-14T10:17:24||node1911|2||||
+
+== Slurm log slurm-33062443.out (569 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M209/fastone/slurm-33062443.out
+host node1911 job 33062443 restart 0 start 2026-12-14T10:16:30-05:00 checkout 79fce0d34: swarm/ORCH/cluster/pressure_fastone.sh M209-df9c161 fastone_16
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+fastone FastOne rc=0 wall=0:53.31 user=38.57 sys=2.10 maxrss_kB=8162316 sampled_kB: rss=8162316 anon=6768100 file=1394216 vmsize=40900504 cgroup_peak_MB=0 error_lines=0
+One-stage check passed.
+rc=0 end 2026-12-14T10:17:24-05:00
