@@ -5,7 +5,8 @@ set -euo pipefail
 [[ ${1:-} =~ ^(M|X)[0-9]+$ && ${2:-} =~ ^[0-9a-f]{7,40}$ ]]
 test -n "${SLURM_JOB_ID:-}"
 input=$PWD/../in/ORCH-$1-$2
-cache=$PWD/../out/M220/matched/run-33071365-0/src/lean-pressure
+cache=$PWD/../out/ORCH/checkM234/run-33094929-0/project/lean-pressure
+grep -qx '  PASS' "$cache/../../check.log"
 out=$PWD/../out/ORCH/check$1/run-$SLURM_JOB_ID-${SLURM_RESTART_COUNT:-0}
 mkdir "$out"
 echo "Integrated check $1 $2, attempt $(basename "$out")"
@@ -21,7 +22,7 @@ ln -s "$HOME/lean/mathlib_base/.lake/packages" .lake/packages
 cp -a "$cache/.lake/build" .lake/
 export PATH="$HOME/.elan/bin:$PATH" LEAN_NUM_THREADS="${SLURM_CPUS_PER_TASK:-4}"
 lean --version
-echo "Project cache 33071365, $LEAN_NUM_THREADS threads, address limit (KiB) $(ulimit -v)"
+echo "Project cache 33094929, $LEAN_NUM_THREADS threads, address limit (KiB) $(ulimit -v)"
 rc=0
 /usr/bin/time -f 'check wall %e s, user %U s, system %S s, largest process RSS %M KiB' ./check.sh >"$out/check.log" 2>&1 || rc=$?
 cat "$out/check.log"

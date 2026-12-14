@@ -1,0 +1,95 @@
+module
+
+public import QS.Proofs.RankMixedJets
+public import QS.Proofs.RankMixedFormal
+public import QS.Statements.RankOneDisk
+import Mathlib.Tactic.Ring
+
+/-! M232. The rows of companion 14 as undivided equations.
+
+* `row21_eq` (proved from the free identities of 12): `R₂₁ = Q = 4 DE + 2 e w m` in L with `e ≠ 0`.
+* `row32_identity` (open, exact computation): `RankMixed.Row32Identity`, the evaluation of `R₃₂` giving `Da = φ`.
+* `row20_identity`, `row31_reduced`, `row4_reduced` (open, exact computations at degrees two, three, four):
+  the evaluations of `R₂₀`, `R₃₁` and `R₄₂, R₄₃`; `reduced_rows` (`RankMixed.ReducedRows`) follows.
+* `formal_moving_arc` (open): `RankMixed.FormalMovingArc`, X157's projection, surface and curve steps for
+  real power series at one center; `moving_arc_algebra` follows (`RankMixedFormal`, no analyticity).
+The two exact computations are checked on free jets by `lean-pressure/gen/rank_mixed_rows.py --check`
+(`swarm/M232/rank_mixed_rows_check.txt`): on free jets `ident(R₃₂) = (w/6) D² R₂₀` exactly, and the rows after
+the prescriptions agree with X157/disk.py (`swarm/M232/xcheck_disk.py`). -/
+
+public section
+
+namespace QS.RankMixed
+
+open QS.RankOne
+
+/-- `R₂₁ = 4 DE + 2 e w m` in L with `e ≠ 0` (so `b = j = d₃ = 0`), from the recentered scalar identity in
+the second part of 12 (`QS.RankOneDisk`, `FreeIdentitiesOn.recentered`). -/
+theorem row21_eq (disk : RankOneDisk) (d : RankOne.Data) (J : Set ℝ) (hL : d.c.InL)
+    (he : d.c.e ≠ 0) (reg : d.RegularOn J) (ric : d.RiccatiOn J) :
+    ∀ l ∈ J, d.row 2 1 l = Q d l := by
+  intro l hl
+  obtain ⟨_, hb, hj, _, hd⟩ := hL
+  rw [(disk.2 d J reg ric).recentered hb l hl, hd he, hj]
+  simp only [Q, E_eq_energy, w, m]
+  ring
+
+/-- The exact evaluation of the actual row `R₃₂` in L (X177/result §14, X157/lpole.py `energy`).
+On free jets the left side equals `(w/6) D² R₂₀` exactly (`gen/rank_mixed_rows.py`, `multipliers`), so it
+vanishes where `R₂₀ = 0` on an open set.
+Open: it needs the evaluation of `QS.RankOne.Data.row 3 2` from the definitions of `RankOneRows`,
+`RankOneSources` (shape through degree three, sources through degree three).
+Inputs: `RegularOn` (smoothness, `k > 0`), `RiccatiOn` (`Ds = -1 - 2y/w` with `h = 1`, `b = 0`), `InL` with
+`e ≠ 0` (`b = j = d₃ = 0`). Route: `RankMixedTable.rep_row` at `n = 3` on an instance of `RIns`/`CIns` with
+the state jets `k, 1/k, x⁽ⁱ⁾, y⁽ⁱ⁾, m, f₂⁽ⁱ⁾` and the profile constants as variables, then a kernel
+comparison (`finalCheck`) with the table of `(w/6) D² R₂₀ - 4(Da - φ) - …`, staged as M205's
+`PressureInputRow3`. Used in `RankMixedMain.constant_ode` and `RankMixedMoving.noMovingArc_of`. -/
+theorem row32_identity : Row32Identity := sorry
+
+/-- `R₂₀ = 2w (Df₂ - fd₂)` (degree two). Open: the evaluation of `QS.RankOne.Data.row 2 0`.
+Same inputs and route as `row32_identity` at `n = 2` (one kernel check, as M205's `PressureInputQ2`);
+`fd₂` is `Data.fd2` (`gen/rank_mixed_rows.py`), cross-checked with X157/disk.py. Used in `reducedRows_of`. -/
+theorem row20_identity : Row20Identity := sorry
+
+/-- `R₃₁` after `R₂₀ = 0` (degree three). Open: the evaluation of `QS.RankOne.Data.row 3 1`.
+Same route at `n = 3`; `Df₂` is replaced by `fd₂` (by `R₂₀ = 0` and the pivot `2w`) before the comparison
+with `Data.r31`. Used in `reducedRows_of`. -/
+theorem row31_reduced : Row31Reduced := sorry
+
+/-- `R₄₂`, `R₄₃` after `R₂₀ = R₃₀ = 0` (degree four). Open: the evaluation of `QS.RankOne.Data.row 4 2`,
+`row 4 3`, through the sources and the shape of degree four. Same route at `n = 4` (staged); `Df₂, Df₃` are
+replaced through `R₂₀ = R₃₀ = 0` (pivots `2w`, `3w`); `f₃` cancels and `f₄` does not occur. Used in
+`reducedRows_of`. -/
+theorem row4_reduced : Row4Reduced := sorry
+
+/-- The reduced rows from the three evaluations: `R₂₀ = 0` and the pivot `2w ≠ 0` give `Df₂ = fd₂`. -/
+theorem reducedRows_of (r20 : Row20Identity) (r31 : Row31Reduced) (r4 : Row4Reduced) : ReducedRows := by
+  intro d J hL he reg ric h20 h30 l hl
+  have hw : w d l ≠ 0 := pow_ne_zero 2 (reg.positive l hl).ne'
+  have e20 := r20 d J hL he reg ric l hl
+  rw [h20 l hl] at e20
+  have hf : deriv (d.f 2) l = Data.fd2 d.c (w d l) (w d l)⁻¹ (m d l) (d.f 2 l) (xj d l) (yj d l) := by
+    rcases mul_eq_zero.mp e20.symm with h | h
+    · exact absurd h (mul_ne_zero two_ne_zero hw)
+    · exact sub_eq_zero.mp h
+  exact ⟨hf, r31 d J hL he reg ric h20 l hl, (r4 d J hL he reg ric h20 h30 l hl).1,
+    (r4 d J hL he reg ric h20 h30 l hl).2⟩
+
+/-- The evaluation of `Df₂` (from `R₂₀`), `R₃₁`, `R₄₂`, `R₄₃` after `R₂₀ = R₃₀ = 0` in the state jets. -/
+theorem reduced_rows : ReducedRows := reducedRows_of row20_identity row31_reduced row4_reduced
+
+/-- X157's moving-arc exclusion (lproject, lsurface, lcurve; REVIEW §4) for real power series at one center
+of the arc, as in the route of M207/M212 for companion 10 (`formal_mixed_arc_S_const`).
+Open. Available: the system in `ℂ⸨X⸩` (`movingArc_laurent`) with X157's six-state flow (1)
+(`movingArc_laurent_flow`, `x(0) ≠ 0` makes `G` a unit). Needed: lproject (all states algebraic over
+`ℂ(w, G)`; rows `(B, C₀, D₀, b₀)` = `Df₂ - fd₂, r₄₃, r₄₂, D(Df₂ - fd₂)` after `r₃₁ = 0` solves `f₂`),
+lsurface (transcendence degree one), lcurve (Puiseux degrees at a pole of `w`: the simple pole of `dl`, the
+higher pole (`38u² + 19u + 2 = 0` against `v > 0`), the regular `dl` (`-160c ≠ 0`)), with places from
+`QS/Lib/MomentField*`. The statement is equivalent to X157's analytic claim (formal solutions of the
+explicit flow converge). Used in `moving_arc_algebra`; see `swarm/M232/result.md`. -/
+theorem formal_moving_arc : FormalMovingArc := sorry
+
+/-- X157's moving-arc exclusion on explicit equations, from the formal statement at the midpoint. -/
+theorem moving_arc_algebra : MovingArcAlgebra := movingArcAlgebra_of_formal formal_moving_arc
+
+end QS.RankMixed

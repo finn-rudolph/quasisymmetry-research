@@ -1,0 +1,30 @@
+39 ZeroHessianRotation 7dbef5e92374657d9017fdffd137c112ec323e45b8440fb4a552d81d3325407f
+   QS.Defs.AngularAction
+   QS.Defs.AxialData
+   QS.Defs.CoreAction
+   QS.Defs.CoreRotation
+   QS.Defs.Curves
+   QS.Defs.Equilibrium
+   QS.Defs.Filling
+   QS.Defs.LeafAngles
+   QS.Defs.NormalJets
+   QS.Defs.RegularBand
+   QS.Defs.Rotation
+   QS.Defs.RotationJets
+   QS.Defs.RotationMatch
+   QS.Defs.Space
+   QS.Statements.ZeroHessianRotation
+40 CircleRotation ee16cac4066fd0985ed815011347affbe7a72930d5a1fefcbfcaa75f29ac6726
+   QS.Defs.AngularAction
+   QS.Defs.AxialData
+   QS.Defs.CoreAction
+   QS.Defs.Curves
+   QS.Defs.Equilibrium
+   QS.Defs.Filling
+   QS.Defs.LeafAngles
+   QS.Defs.RegularBand
+   QS.Defs.Rotation
+   QS.Defs.RotationMatch
+   QS.Defs.Space
+   QS.Statements.CircleRotation
+Examined 44 paper statements on disk. Found 0 with import problems.
