@@ -115,6 +115,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M205 started 2026-12-14 05:42 EST. Opus xhigh, 12-15, 4 GB, 5 h, worktree. input polynomials of the pressure equations. Derive the four table inputs from the recurrence in 19 using M201's model.
 
+- M207 started 2026-12-14 06:23 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. Taylor series of smooth pressure data. Begin the field library with the real and complex series operations and the mixed arc of 10.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
