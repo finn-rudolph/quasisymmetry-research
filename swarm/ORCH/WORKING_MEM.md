@@ -143,7 +143,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   M219 for the coefficient equations of §3, M221 for the power rule,
   M222 for the differential order in §2. M223 has the 31 witness.
 
-- M209 started 07:45. Paused 09:24 at d358843. Resumed 10:32 for 200 min with fastcmp and fastone. First run 238 turns, 5,136,702 ms, $18.20. Prior report in preliminary.md.
+- M209 finished at 6231192. All measurements complete. Integration pending after X181.
 
 - X179 merged f922551. 15-file blind packet matched, 5,260 declarations
   checked. X179 review gives controls for the witnesses to 24–26.
