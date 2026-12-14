@@ -41,8 +41,6 @@ X185 reserved for [rotation at zero Hessian and on a tube 39–40](../../swarm/X
 
 M223 reserved for [shear flow examples for 31](../../swarm/M223/BRIEF.md), Opus xhigh.
 
-M229 reserved for [the bracket in 09](../../swarm/M229/BRIEF.md), Opus xhigh after M216.
-
 M230 reserved for [the trace in 09](../../swarm/M230/BRIEF.md), Opus xhigh after M229.
 
 Next free IDs: M231 (Claude), X187 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
@@ -110,3 +108,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M224 | the signed examples for rank zero | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 12:41, 5 h | RUNNING. [Brief](../../swarm/M224/BRIEF.md). Prove the witness of 09 with both signs and the convergent flux label. |
 | X184 | formal rotation and the two binormal tests | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 12:53, 5 h | RUNNING. [Brief](../../swarm/X184/BRIEF.md). Write the careful statements of 36–38 with witnesses and application tests. |
 | M226 | assembling circularity at rank one | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 12:54, 5 h | ENDED. Derived 16 from 08 and open 12–15. Integration pending. Opus 97 turns, 1,741,825 ms, $4.61 reported. |
+| M229 | the bracket in the zero Hessian moment equations | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 13:25, 5 h | RUNNING. [Brief](../../swarm/M229/BRIEF.md). Prove the bracket lemma identified in M216 using the shorter first derivative argument. |
