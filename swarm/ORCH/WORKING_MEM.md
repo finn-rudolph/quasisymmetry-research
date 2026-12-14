@@ -76,7 +76,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–04 and 08. Witnesses 01, 08, 10, 41 (two) and 43 proved.
   Ordinary check PASS, 3,841 declarations on 4d83e53. Six-kernel checks
-  passed 01, 02, 03, 08 and all six examples. See their evidence files.
+  passed 01–04, 08 and all six examples. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -95,7 +95,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M199 merged 09213fe. Force-free example of 43 proved with the field
   scaled by 1/4 to get unit speed. All six replays passed in 414.48 s.
-  Next M206 for the 02–04 witnesses and X179 for 24–26 after X178.
+  Next M206 for 02–04 witnesses, M209 for input memory after M205,
+  M210 for 31, M211 for 06. X179 for 24–26 after X178.
 
 - M201 merged 7b6b161. Smooth model follows from data of 19, no new
   open lemma. Physical existence still uses 19. Keep InputIdentification
@@ -249,4 +250,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X180 (Astra), M209 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X180 (Astra), M212 (Claude), S7 (strategy agents), Q6 (checking agents).

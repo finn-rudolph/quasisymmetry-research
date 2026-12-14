@@ -1,4 +1,4 @@
-Last updated 2026-12-14 06:47 by the orchestrator
+Last updated 2026-12-14 06:48 by the orchestrator
 
 # Round 24: lanes
 
@@ -37,7 +37,13 @@ M206 reserved for [the action, defect and strength witnesses](../../swarm/M206/B
 
 X179 reserved for [the active clock branch 24–26](../../swarm/X179/BRIEF.md), Astra xhigh.
 
-Next free IDs: M209 (Claude), X180 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+M209 reserved for [memory and time for the input identities](../../swarm/M209/BRIEF.md) after M205, Opus xhigh.
+
+M210 reserved for [analyticity in magnetic time](../../swarm/M210/BRIEF.md), Opus xhigh.
+
+M211 reserved for [the transverse Hessian ranks](../../swarm/M211/BRIEF.md), Opus xhigh.
+
+Next free IDs: M212 (Claude), X180 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
