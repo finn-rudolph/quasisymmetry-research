@@ -1,4 +1,4 @@
-STATUS 11:02 | now: 07 proved (no sorry), check PASS | since last: jet flatness for the transport equation proved (class closed under D, circle base estimate, double induction) | next: result.md, final check, sync
+STATUS 11:06 | now: done — 07 proved (no sorry), check PASS, result.md written | since last: final check PASS on 5ea7466 | next: none (witness is M214's)
 
 # M215 notes
 
