@@ -27,3 +27,8 @@ Report any issue with a statement as soon as you see it.
 Run `swarm/sw lean-pressure M192 check.sh`. Report which proofs close
 without `sorryAx` and give precise remaining obligations. Commit named project
 paths in the worktree and use `swarm/sw sync M192` for the lane files.
+
+## Setup
+
+Opus xhigh, 8-11, 4 GB, worktree `~/Code/mhd_wt/M192`. Time limit
+5 hours from 2026-12-14 02:09 EST.
