@@ -1,4 +1,4 @@
-Last updated 2026-12-14 12:53 by the orchestrator
+Last updated 2026-12-14 12:54 by the orchestrator
 
 # Round 24: lanes
 
@@ -104,7 +104,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | M219 | coefficient equations for periodic rigidity | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 11:20, 5 h | ENDED. [Three coefficient claims proved](../../swarm/M219/result.md). Opus 156 turns, 2,446,534 ms, $11.85 reported. |
 | M221 | the local power rule over a finite function field | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 11:37, 5 h | ENDED. [Local power rule proved](../../swarm/M221/result.md). Opus 72 turns, 1,984,644 ms, $7.75 reported. |
 | X186 | Angular rigidity with arbitrary isodynamic levels | repository, Astra xhigh, 0-1, 2 GB, cluster | 2026-12-14 12:00, 5 h | ENDED. [Both versions accepted](../../swarm/X186/REVIEW.md). Arbitrary sets of constant profiles, even with separately chosen phases. Astra xhigh 4,519,072 tokens, referee 6,032,256. |
-| M222 | the differential order at infinity in three parameters | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 12:03, 5 h | RUNNING. [Brief](../../swarm/M222/BRIEF.md). Prove the coordinate derivation estimates for 10 using the order extension library. |
+| M222 | the differential order at infinity in three parameters | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 12:03, 5 h | ENDED. Differential order proved. Integration pending. Opus 144 turns, 2,995,888 ms, $13.97 reported. |
 | X183 | zero pairing and propagation of one rotation | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 12:11, 5 h | ENDED. [34–35 frozen](../../swarm/X183/REVIEW.md). Both witnesses proved. Astra 8,123,958 tokens. Fable 5.2 xhigh 90 turns, 1,101,794 ms, $10.66 cumulative. |
 | M225 | the strength and area disk at rank one | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 12:13, 5 h | RUNNING. [Brief](../../swarm/M225/BRIEF.md). Derive 12 from 06 and 07, including both orientations and the finite equations. |
 | M227 | algebraic dependence of shear and curvature | worktree, Opus xhigh, 12-13, 5 GB | 2026-12-14 12:26, 5 h | RUNNING. [Brief](../../swarm/M227/BRIEF.md). Use M219 to prove the remaining mixed arc place contradiction in 10. |
