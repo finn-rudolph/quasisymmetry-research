@@ -291,6 +291,39 @@ def pvStage(I, F):
     """`pvStage`: [u v^3] Pv d F from F modulo u^3."""
     return coeffO(1, 3, PvOfU(1, 4, I, WOf(4, I, ufT(1, F), ufT(2, F)), ufT(1, F)))
 
+# ---------------------------------------------------------------- the entries by components (PressureQuarticSplit)
+
+
+def puPieces(I, F):
+    """`puPiece c`, `puDen`: the three terms of the dot product and the density term of [v^4] Pu d F, each a
+    single entry (the products of `mulO` without reduction: the kernel forms only those of the entry)."""
+    w, xu = WOf(4, I, ufT(0, F), ufT(1, F)), XuO(ufT(1, F))
+    return ([coeffO(0, 4, mulO(4, w[c], xu[c])) for c in range(3)],
+            coeffO(0, 4, mulR(4, I.density, subO(shiftUO(I.radial), shiftVO(I.angular)))))
+
+
+def WOfU(a, n, I, t1, t2):
+    """`WOfU`: as `WOf`, with the product speed * R filtered at u-degree `a` too."""
+    xl = XlO(n, I, t1)
+    return tuple(addO(xl[c], mulRU(a, n, I.speed, RO(t2[c]))) for c in range(3))
+
+
+def pvW(I, F):
+    """`wPv`: W d F modulo u^2 (entries of u-degree at most 1)."""
+    return WOfU(1, 4, I, ufT(1, F), ufT(2, F))
+
+
+def pvPieces(I, F):
+    """`pvPiece c` (= `pvPieceW (comp (wPv a b) c) a b c`), `pvDen`: the same for [u v^3] Pv d F."""
+    w, xv = pvW(I, F), XvO(ufT(1, F))
+    return ([coeffO(1, 3, mulO(4, w[c], xv[c])) for c in range(3)],
+            coeffO(1, 3, mulR(4, I.density, addO(shiftVO(I.radial), shiftUO(I.angular)))))
+
+
+def pieceSum(ps, dd):
+    """`pieceSum`: the dot product's three terms minus the density term."""
+    return subO(addO(addO(ps[0], ps[1]), ps[2]), dd)
+
 # ---------------------------------------------------------------- stages
 
 
@@ -478,7 +511,7 @@ def cost():
 def emit_file(fname, doc, tabs):
     me = Path(__file__).resolve()
     srcs = [me, HERE / "pressure_input_tables.py"] + \
-        [LP / f"QS/Lib/PressureQuartic{s}.lean" for s in ("Sources", "Vars", "Pilot", "Chain", "Trunc", "ChainU")] + \
+        [LP / f"QS/Lib/PressureQuartic{s}.lean" for s in ("Sources", "Vars", "Pilot", "Chain", "Trunc", "ChainU", "Split")] + \
         [LP / f"QS/Lib/PressureInput{s}.lean" for s in ("Table", "Sources", "Shape", "Pilot")] + \
         [LP / "QS/Data/RowLiftBase.lean"]
     sha = "\n".join(f"{p.relative_to(ROOT)} {hashlib.sha256(p.read_bytes()).hexdigest()}" for p in srcs)
@@ -533,9 +566,28 @@ def emit():
     emit_file("PressureQuarticDataB2", "Literal table `b4` (last keys, same scale).", [("b4p2", b2)])
     emit_file("PressureQuarticDataE", "Literal entries `[v^4] Pu d F` (`pu04`) and `[u v^3] Pv d F` (`pv13`),\n"
               "F = beforeFree d 4 (shape d 3), as tables with the single key (0, 0).", [("pu04", pu), ("pv13", pv)])
+    I, F = st["I"], st["F"]
+    (pn, pl, pt), pd = puPieces(I, F)
+    (vn, vl, vt), vd = pvPieces(I, F)
+    emit_file("PressureQuarticDataSu", "Literal pieces of the entry `pu04`: the terms `N`, `L`, `T` of the dot\n"
+              "product (`puN`, `puL`, `puT`) and the density term (`puD`), each with the single key (0, 0).",
+              [(nm, reduced(t)) for nm, t in (("puN", pn), ("puL", pl), ("puT", pt), ("puD", pd))])
+    wv = pvW(I, F)
+    print("W d F modulo u^2: terms", [size(c) for c in wv], " u-degrees", sorted({k[0] for c in wv for k in c[1]}))
+    for nm, c in (("N", 0), ("L", 1)):
+        emit_file(f"PressureQuarticDataWv{nm}", f"Literal component `{nm}` of `W d F` modulo `u^2` (`wPv`, entries of\n"
+                  f"u-degree at most 1), checked by `pvW{nm}_check` and used by `pvPieceW`.",
+                  [(f"wv{nm}", reduced(wv[c]))])
+    emit_file("PressureQuarticDataSv", "Literal pieces of the entry `pv13`: the terms `N`, `L`, `T` of the dot\n"
+              "product (`pvN`, `pvL`, `pvT`) and the density term (`pvD`), each with the single key (0, 0).",
+              [(nm, reduced(t)) for nm, t in (("pvN", vn), ("pvL", vl), ("pvT", vt), ("pvD", vd))])
     J = jet("C43")
     good = entry_ok(c43O(pu, pv), (0, 0), J, 72) and not entry_ok(c43O(pu, pv), (0, 0), J, 71)
     print("emitted entries reproduce the jet (c43O, scale 72; 71 fails):", good)
+    sums = (same_entry(reduced(pieceSum([reduced(pn), reduced(pl), reduced(pt)], reduced(pd))), pu),
+            same_entry(reduced(pieceSum([reduced(vn), reduced(vl), reduced(vt)], reduced(vd))), pv))
+    print("emitted pieces sum to the entries (pieceSum):", sums)
+    good &= all(sums)
     if not good:
         raise SystemExit(1)
     for nm, t in (("a4", st["A"]), ("b4", st["B"])):
@@ -552,5 +604,12 @@ if __name__ == "__main__":
         cost()
     if "--emit" in sys.argv:
         emit()
+    if "--sizes" in sys.argv:
+        st = stages4(mul=mulR, full=False)
+        I, F = st["I"], st["F"]
+        t1, t2 = ufT(1, F), ufT(2, F)
+        print("W d F modulo u^2 (wPv): Xl(t1) sizes", [size(c) for c in XlO(4, I, t1)],
+              " speed * R(t2) filtered at u-degree 1:", [size(mulRU(1, 4, I.speed, RO(t2[c]))) for c in range(3)])
+        print("t1", [size(c) for c in t1], " t2", [size(c) for c in t2], " speed", size(I.speed))
     if not good:
         raise SystemExit(1)
