@@ -1,4 +1,4 @@
-STATUS 14:12 | now: done; result.md written | since last: check.sh PASS on 06b0cee; statement 10 depends only on exists_puiseux_coef and exists_puiseux_order | next: none (INBOX empty)
+STATUS 14:01 | now: done; result.md written | since last: check.sh PASS on 06b0cee; statement 10 depends only on exists_puiseux_coef and exists_puiseux_order | next: none (INBOX empty)
 
 # M227 notes
 
