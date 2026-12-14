@@ -1,6 +1,6 @@
 # Accumulating rationals at a resonant QS torus
 
-**Stronger bound.** [triple.md](triple.md) uses the continued simple zeros here to improve the bandwidth inequality from $D_x\ge r$ to $D_x\ge 3r/2$ at nonzero shear.
+**Stronger bounds.** [triple.md](triple.md) uses the continued simple zeros here to improve the bandwidth inequality from $D_x\ge r$ to $D_x\ge 3r/2$ at nonzero shear. [bandwidth.md](bandwidth.md) gives the final bound $D_x\ge d+r_{\rm res}$ for arbitrary reciprocal powers, where $r_{\rm res}$ counts nonzero central residues, and a separate restriction involving the full range of transform.
 
 **CLAIM, internal proof.** A nonlocal test at fixed nonzero shear. Theorem 1 excludes a family of analytic resonant traces and all nearby finite Fourier continuations of a specified bandwidth. The allowed bandwidth in the field-line angle is **unbounded a priori**. Proposition 2 gives the underlying moving-pole test, also for some infinite spectra. The proof uses the exact conditions at the two sequences of accumulating rational surfaces. Their effect can be exponentially small at any one high denominator.
 

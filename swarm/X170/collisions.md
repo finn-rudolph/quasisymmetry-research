@@ -1,5 +1,7 @@
 # Fixed QS degree and arbitrary pole multiplicity
 
+**Update.** [bandwidth.md](bandwidth.md) removes the extra conditions in Theorem 1 below. The local collision lemma and the shorter proofs under those conditions may be used separately.
+
 **CLAIM, internal proof.** This removes the smooth tangency test of [clusters.md](clusters.md) in several important cases, including ordinary finite spectra of the strength itself. We use a local fact about reciprocal holomorphic functions with multiple poles. It also gives a criterion for rational monodromy beyond the nodal setting of [monodromy.md](monodromy.md).
 
 ## 1. The exclusion

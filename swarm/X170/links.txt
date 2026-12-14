@@ -1,4 +1,4 @@
-docs 39 references 425 missing [] unlinked [] display delimiters []
+docs 39 references 430 missing [] unlinked [] display delimiters []
 quadratic.py 275 6
 gardner.py 170 9
 indicial.py 128 7

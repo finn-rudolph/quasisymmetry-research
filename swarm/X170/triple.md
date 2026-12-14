@@ -1,5 +1,7 @@
 # A factor count at the central simple zeros
 
+**Update.** [bandwidth.md](bandwidth.md) proves the more general $D\ge d+r_{\rm res}$, with $r_{\rm res}$ counting nonzero central residues. The equality shape for simple central zeros below uses additional information from the vertical factors.
+
 **CLAIM, internal proof.** This strengthens the bandwidth bound of [poles.md](poles.md) without an algebraicity or regular projection hypothesis. It also determines the exceptional possible shape at equality. The argument combines the continued simple zeros at resonance with monodromy on the high rational surfaces. There is no condition on singularities, on the order of pressure flattening, on the spectrum of the Cartesian embedding, or on the complementary bandwidth.
 
 ## 1. Statements

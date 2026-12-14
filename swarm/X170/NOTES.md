@@ -1,4 +1,4 @@
-STATUS 01:53 | now: report and audit complete | since last: transform range and winding bound r M^2 <= J(1/Delta+ + 1/Delta-) (CLAIM) | next: final sync
+STATUS 01:54 | now: complete, main question open | since last: final proof map and link checks, transform range bound in bandwidth.md §7 (CLAIM) | next: independent review
 
 # X170 working record
 

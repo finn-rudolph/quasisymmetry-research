@@ -12,7 +12,7 @@ At a transverse rational torus normalize the QS phase $y$ to magnetic time, $B y
 $$
  B=(u,v),\qquad E=V(z)+v^2/2,\qquad A=\operatorname{curl}(v e_z).
 $$
-Under nonzero shear **$A y$ cannot be a nonzero constant**. At irrational direction it is automatically constant. The rational case in which this derivative is variable is not treated by the proof below. The locked case and a further restriction on variable relative phase are handled in Proposition 2 below.
+Under nonzero shear **$A y$ cannot be a nonzero constant**. At irrational direction it is automatically constant. For rational direction Proposition 2 excludes the locked case and gives a nonvanishing condition. Propositions 3 and 4 treat additional cases of variable relative speed, including a reflection of the strength profile when the covector is proportional to the phase differential.
 
 The new obstruction is in §§2–6. At a fold of the horizontal projection its Jacobian has a forced derivative. Comparing the two passages through the bottom of the vertical well forces the strength profile to be even in time. The resulting reversal of the planar metric would reverse a simple closed loop by an orientation-preserving isometry.
 
