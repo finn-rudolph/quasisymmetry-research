@@ -121,6 +121,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X178 started 2026-12-14 06:39 EST. Astra xhigh, 0-3, 4 GB, 5 h, worktree. the particular pressure branch. Careful statements 20–23. Fable 5.2 xhigh blind review queued.
 
+- M208 started 2026-12-14 06:40 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. extension of the action across the axis. Prove 05 using M203 and the core geometry.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a

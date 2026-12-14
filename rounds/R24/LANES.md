@@ -1,4 +1,4 @@
-Last updated 2026-12-14 06:39 by the orchestrator
+Last updated 2026-12-14 06:40 by the orchestrator
 
 # Round 24: lanes
 
@@ -34,8 +34,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 ## Lanes
 
 M206 reserved for [the action, defect and strength witnesses](../../swarm/M206/BRIEF.md), Opus xhigh.
-
-M208 reserved for [extension of the action in 05](../../swarm/M208/BRIEF.md), Opus xhigh.
 
 X179 reserved for [the active clock branch 24–26](../../swarm/X179/BRIEF.md), Astra xhigh.
 
@@ -76,3 +74,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M205 | input polynomials of the pressure equations | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 05:42, 5 h | RUNNING. [Brief](../../swarm/M205/BRIEF.md). Derive the four table inputs from the recurrence in 19 using M201's model. |
 | M207 | Taylor series of smooth pressure data | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 06:23, 5 h | RUNNING. [Brief](../../swarm/M207/BRIEF.md). Begin the field library with the real and complex series operations and the mixed arc of 10. |
 | X178 | the particular pressure branch | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 06:39, 5 h | RUNNING. [Brief](../../swarm/X178/BRIEF.md). Careful statements 20–23. Fable 5.2 xhigh blind review queued. |
+| M208 | extension of the action across the axis | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 06:40, 5 h | RUNNING. [Brief](../../swarm/M208/BRIEF.md). Prove 05 using M203 and the core geometry. |
