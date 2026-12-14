@@ -1,4 +1,4 @@
-STATUS 17:06 | now: 17 assembled; open: exists_raw_disk (geometric construction) | since last: proved change of units (IsBoozerDisk + CoversCore of the scaled raw disk, equilibrium scaling) | next: split exists_raw_disk into precise steps, close what I can
+STATUS 17:22 | now: 17 depends only on exists_raw_core (local construction, no leaves) | since last: proved leaf coverage (exists_leaves) and change of units; check.sh PASS | next: split exists_raw_core into precise steps, derive redundant clauses
 
 ## Plan
 - `QS/Proofs/DefiniteDiskRaw.lean`: `IsRawDisk`, `RawCovers` (the disk in the original units, strength b̄ = |B| on the axis,
