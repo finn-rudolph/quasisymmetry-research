@@ -1,4 +1,4 @@
-Last updated 2026-12-13 20:32 by the orchestrator
+Last updated 2026-12-13 20:52 by the orchestrator
 
 # Round 24: lanes
 
@@ -34,7 +34,6 @@ Opus xhigh brief writers started at 20:31 on 13 Dec 2026. Research time starts a
 
 - **X169** Two isolated angular QS tori in one real-analytic filling (Astra persistent, cores 0-3, 5 h).
 - **X170** Does an isolated angular QS torus force zero shear in an analytic filling? (Astra persistent, cores 4-7, 5 h).
-- **M187** Spatial analyticity through the axis in X144 and X148 (Opus xhigh, cores 8-11, 4 h).
 - **M188** A transverse non-resonant QS torus in a non-axisymmetric vacuum filling (Fable 5.2 xhigh, cores 12-15, 4 h).
 
 Next free IDs: M189 (Claude), X171 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
@@ -44,3 +43,4 @@ this table: the ID in the first column, the State in the last, starting with END
 
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
+| M187 | Spatial analyticity through the axis in X144 and X148 | repository, Opus xhigh, 8-11, 1 GB, cluster | 2026-12-13 20:52, 4 h | RUNNING. [Brief](../../swarm/M187/BRIEF.md) · [First test](../../swarm/M187/BRIEF_NOTES.md). Fresh Astra xhigh referee queued. |

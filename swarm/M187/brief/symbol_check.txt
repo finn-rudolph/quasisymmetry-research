@@ -1,0 +1,11 @@
+PASS det S / (n |K|^2) is free of xi1, xi2, n
+   C = -(p1*q2*v3 - p1*q3*v2 - p2*q1*v3 + p2*q3*v1 + p3*q1*v2 - p3*q2*v1)/(v1**2 + v2**2 + v3**2)**2
+PASS C * h^2 / det(V,X1,X2) is a nonzero constant
+   C * h^2 / det(V,X1,X2) = -1
+PASS kernel at n = 0 is one-dimensional
+PASS kernel at n = 0 has zero component along V
+   S(n=0) applied to xi2 X1 - xi1 X2 (projected relabeling): [0, xi1*(v1*(p1*xi2 - q1*xi1) + v2*(p2*xi2 - q2*xi1) + v3*(p3*xi2 - q3*xi1))/(v1**2 + v2**2 + v3**2), xi2*(v1*(p1*xi2 - q1*xi1) + v2*(p2*xi2 - q2*xi1) + v3*(p3*xi2 - q3*xi1))/(v1**2 + v2**2 + v3**2)]
+PASS X144 (7) symbol: det = -n det g (zeta^T g^-1 zeta + kappa n^2)
+PASS after v = T w the scalar factor is zeta^T g^-1 zeta + kappa n^2
+PASS seed gauge mean block has determinant 1
+ALL PASS
