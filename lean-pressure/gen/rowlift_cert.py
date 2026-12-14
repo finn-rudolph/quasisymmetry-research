@@ -126,8 +126,12 @@ def main():
         assert all(c.q == 1 for m, _ in pairs for c in m.coeffs())
         assert all(c.q == 1 for g in (g1, g2) for c in g.coeffs())
         certs[r] = dict(S=S, pairs=pairs, g1=-g1, g2=-g2)
+        polys = [m for m, _ in pairs] + [jets[k] for _, k in pairs] + [g1, g2]
+        big = max(abs(int(c)).bit_length() for f in polys for c in f.coeffs())
         print(f"{r}: S={S} pairs={len(pairs)} mult terms={sum(len(m) for m, _ in pairs)} "
-              f"g1={len(g1)} g2={len(g2)} product terms<={sum(len(m) * len(jets[k]) for m, k in pairs)}")
+              f"jet terms={sum(len(jets[k]) for _, k in pairs)} g1={len(g1)} g2={len(g2)} "
+              f"product terms={sum(len(m) * len(jets[k]) for m, k in pairs) + 2 * (len(g1) + len(g2))} "
+              f"largest coefficient {big} bits")
     t4 = time.time()
     print(f"certificates {t4 - t3:.1f} s")
 
@@ -183,6 +187,71 @@ def main():
         return
     write_lean(order, var, idx, rate_vars, const_vars, jets, need, certs, rec, terms, code, scale)
     print(f"emit {time.time() - t5:.1f} s")
+    blocks = [a for a in sys.argv if a.startswith("--blocks=")]
+    if blocks:
+        assert order == "natural"
+        for b in map(int, blocks[0].split("=")[1].split(",")):
+            write_blocks(b, certs["N"], jets, terms, G1, G2)
+
+
+def write_blocks(b, cert, jets, terms, G1, G2):
+    """Experiment (not committed): row N split into blocks of b terms of each second factor. Block theorem:
+    `m * take b (drop o X) = part`; final theorem: the parts sum to zero."""
+    pairs = [(f"mult_N_{i}", m, f"jet_{l}_{j}", jets[(l, j)]) for i, (m, (l, j)) in enumerate(cert["pairs"])]
+    pairs += [("guardK", G1, "guard1_N", cert["g1"]), ("guardN", G2, "guard2_N", cert["g2"])]
+    blocks = []
+    for mname, m, xname, x in pairs:
+        t = terms(x)
+        for o in range(0, len(t), b):
+            sub = t[o:o + b]
+            blocks.append((mname, xname, o, sub, m))
+    # partial products, computed on the codes (independent of flint's polynomial product)
+    tm = {}
+    parts = []
+    for mname, xname, o, sub, m in blocks:
+        if mname not in tm:
+            tm[mname] = terms(m)
+        acc = {}
+        for c1, m1 in tm[mname]:
+            for c2, m2 in sub:
+                acc[m1 + m2] = acc.get(m1 + m2, 0) + c1 * c2
+        parts.append(sorted((c, k) for k, c in acc.items() if c))
+        parts[-1].sort(key=lambda p: p[1])
+    total = {}
+    for p in parts:
+        for c, k in p:
+            total[k] = total.get(k, 0) + c
+    assert all(c == 0 for c in total.values())
+    print(f"blocks {b}: {len(blocks)} blocks, {sum(len(p) for p in parts)} partial terms")
+    # data files of at most about 1.5 MB
+    files, cur, size, k = {}, [], 0, 0
+    for i, p in enumerate(parts):
+        d = poly_defs(f"part_{i}", [(c, m) for c, m in p])
+        if size + len(d) > 1_500_000 and cur:
+            files[k] = cur
+            cur, size, k = [], 0, k + 1
+        cur.append((i, d))
+        size += len(d)
+    files[k] = cur
+    pre = f"RowLiftB{b}"
+    for k, defs in files.items():
+        s = header(["QS.Lib.CertCheck"], f"Block experiment {b}: partial products of row N, part {k}.", "")
+        s += "\n".join(d for _, d in defs) + "\nend\n\nend QS.RowLift\n"
+        (OUT / f"{pre}Data{k}.lean").write_text(s)
+        chk = (f"module\n\npublic import QS.Lib.{pre}Data{k}\npublic import QS.Lib.RowLiftCertN\n\n"
+               f"public section\n\nnamespace QS.RowLift\n\nopen QS.Cert\n\n")
+        for i, _ in defs:
+            mname, xname, o, sub, _m = blocks[i]
+            chk += (f"theorem blk{b}_{i} : checkSum [({mname}, List.take {b} (List.drop {o} {xname})), "
+                    f"([(-1, 0)], part_{i})] = true := by\n  decide +kernel\n\n")
+        chk += "end QS.RowLift\n"
+        (OUT / f"{pre}Chk{k}.lean").write_text(chk)
+    fin = "module\n\n" + "".join(f"public import QS.Lib.{pre}Data{k}\n" for k in files)
+    fin += "\npublic section\n\nnamespace QS.RowLift\n\nopen QS.Cert\n\n"
+    fin += (f"theorem fin{b} : checkSum [" + ",\n    ".join(f"([(1, 0)], part_{i})" for i in range(len(parts)))
+            + "] = true := by\n  decide +kernel\n\nend QS.RowLift\n")
+    (OUT / f"{pre}Fin.lean").write_text(fin)
+    print(f"blocks {b}: {len(files)} data files")
 
 
 def lit_int(c):
