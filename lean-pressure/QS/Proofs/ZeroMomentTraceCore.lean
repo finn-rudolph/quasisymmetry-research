@@ -32,6 +32,8 @@ At `x = η l` on the unit-strength core, with the Frenet frame `(T, N, L)` of `�
   `curl B = λB` and `dF(L) = 0` on `Γ`.
 * `inner_fieldAccel_laplacian`: `⟨β, ΔB⟩ = -Vλ`, from `d(div B) = 0`, the symmetry of `Dβ`
   (`β = ∇(F/2 + p)`) and of `D²B`.
+* `laplacian_accel_field`: exact on `U`, `Σ_u D²ζ(u, u) = d(tr (DB)² + Σ_u |DB u|²)(B) +
+  2 Σ_u ⟨DB DB u, DB u⟩ + ⟨β, ΔB⟩` in any fixed frame (reusable for X156 (4)).
 * `fderiv_trace_param`: the sum over the frame of `D²ζ(x)(u, u) = 0` gives
   `d(tr (DB)² + Σ_u |DB u|²)(B) = 6k²x + Vλ`, where the first part comes from the third-order
   symmetry `⟨D²β(u, u), B⟩ = ⟨D²β(B, u), u⟩` and `tr Dβ = tr (DB)²`. -/
@@ -70,6 +72,88 @@ theorem frame_sums (M : E3 →L[ℝ] E3) {t n : E3} (ht : ‖t‖ = 1) (hn : ‖
 
 variable {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {Φ : ℝ → E3 → E3}
   {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ} {A₀ Ψ₀ σ : ℝ}
+
+/-- An exact identity on `U`: the frame sum of the second derivative of `ζ = ⟨β, B⟩ = BF/2`,
+`β = D_B B`, is
+`Σ_u D²ζ(u, u) = d(tr (DB)²)(B) + d(Σ_u |DB u|²)(B) + 2 Σ_u ⟨DB DB u, DB u⟩ + ⟨β, Σ_u D²B(u, u)⟩`
+for any fixed oriented orthonormal frame `(t, n, t × n)`. It uses only `β = ∇(F/2 + p)`
+(third-order symmetry), `Dβ u = D²B(u, B) + DB DB u` and `tr Dβ = tr (DB)²` (`div B = 0`).
+Both sides are smooth functions of `z` on `U`, so the identity can be differentiated (X156 (4)). -/
+theorem laplacian_accel_field (hE : IsEquilibrium U B p) {z : E3} (hz : z ∈ U) {t n : E3}
+    (ht : ‖t‖ = 1) (hn : ‖n‖ = 1) (htn : inner ℝ t n = 0) :
+    fderiv ℝ (fderiv ℝ (fun y => inner ℝ (fieldAccel B y) (B y))) z t t +
+        fderiv ℝ (fderiv ℝ (fun y => inner ℝ (fieldAccel B y) (B y))) z n n +
+        fderiv ℝ (fderiv ℝ (fun y => inner ℝ (fieldAccel B y) (B y))) z (cross t n) (cross t n) =
+      fderiv ℝ (traceSq B) z (B z) + fderiv ℝ (frobFrame B t n) z (B z) +
+        2 * (inner ℝ (fderiv ℝ B z (fderiv ℝ B z t)) (fderiv ℝ B z t) +
+          inner ℝ (fderiv ℝ B z (fderiv ℝ B z n)) (fderiv ℝ B z n) +
+          inner ℝ (fderiv ℝ B z (fderiv ℝ B z (cross t n))) (fderiv ℝ B z (cross t n))) +
+        inner ℝ (fieldAccel B z) (fderiv ℝ (fderiv ℝ B) z t t + fderiv ℝ (fderiv ℝ B) z n n +
+          fderiv ℝ (fderiv ℝ B) z (cross t n) (cross t n)) := by
+  have hBz : ContDiffAt ℝ ∞ B z := contDiffAt_of_on hE hE.field_smooth hz
+  have hsym := hBz.isSymmSndFDerivAt (by simp)
+  have hdD : DifferentiableAt ℝ (fderiv ℝ B) z :=
+    (hBz.fderiv_right (m := 1) (by simp)).differentiableAt (by simp)
+  have hβz : ContDiffAt ℝ ∞ (fieldAccel B) z := contDiffAt_of_on hE (contDiffOn_fieldAccel hE) hz
+  have hdβ : DifferentiableAt ℝ (fderiv ℝ (fieldAccel B)) z :=
+    (hβz.fderiv_right (m := 1) (by simp)).differentiableAt (by simp)
+  -- `D²ζ(u, u)` expanded
+  have hz2 : ∀ u : E3,
+      fderiv ℝ (fderiv ℝ (fun y => inner ℝ (fieldAccel B y) (B y))) z u u =
+        inner ℝ (fderiv ℝ (fderiv ℝ (fieldAccel B)) z u u) (B z) +
+        inner ℝ (fderiv ℝ (fieldAccel B) z u) (fderiv ℝ B z u) +
+        inner ℝ (fderiv ℝ (fieldAccel B) z u) (fderiv ℝ B z u) +
+        inner ℝ (fieldAccel B z) (fderiv ℝ (fderiv ℝ B) z u u) :=
+    fun u => fderiv_fderiv_inner (hβz.of_le (by simp)) (hBz.of_le (by simp)) u u
+  -- third-order symmetry
+  have hsβ : ∀ᶠ y in 𝓝 z, ∀ a c : E3,
+      inner ℝ (fderiv ℝ (fieldAccel B) y a) c = inner ℝ (fderiv ℝ (fieldAccel B) y c) a := by
+    filter_upwards [hE.isOpen.mem_nhds hz] with y hy
+    exact inner_fderiv_fieldAccel_symm hE hy
+  have h3 : ∀ u : E3, inner ℝ (fderiv ℝ (fderiv ℝ (fieldAccel B)) z u u) (B z) =
+      inner ℝ (fderiv ℝ (fderiv ℝ (fieldAccel B)) z (B z) u) u :=
+    fun u => inner_fderiv_fderiv_symm hβz hsβ u (B z)
+  -- the first part is `d(tr (DB)²)(B)`
+  have hA : inner ℝ (fderiv ℝ (fderiv ℝ (fieldAccel B)) z (B z) t) t +
+      inner ℝ (fderiv ℝ (fderiv ℝ (fieldAccel B)) z (B z) n) n +
+      inner ℝ (fderiv ℝ (fderiv ℝ (fieldAccel B)) z (B z) (cross t n)) (cross t n) =
+        fderiv ℝ (traceSq B) z (B z) := by
+    rw [← traceCLM_frame ht hn htn]
+    have he : (fun y => traceCLM (fderiv ℝ (fieldAccel B) y)) =ᶠ[𝓝 z] traceSq B := by
+      filter_upwards [hE.isOpen.mem_nhds hz] with y hy
+      exact traceCLM_fderiv_fieldAccel hE hy
+    have hd : HasFDerivAt (fun y => traceCLM (fderiv ℝ (fieldAccel B) y))
+        (traceCLM.comp (fderiv ℝ (fderiv ℝ (fieldAccel B)) z)) z :=
+      traceCLM.hasFDerivAt.comp z hdβ.hasFDerivAt
+    rw [← he.fderiv_eq, hd.fderiv]
+    rfl
+  -- `Dβ u = D²B(B, u) + DB(DB u)`
+  have hB : ∀ u : E3, inner ℝ (fderiv ℝ (fieldAccel B) z u) (fderiv ℝ B z u) =
+      inner ℝ (fderiv ℝ (fderiv ℝ B) z (B z) u) (fderiv ℝ B z u) +
+        inner ℝ (fderiv ℝ B z (fderiv ℝ B z u)) (fderiv ℝ B z u) := by
+    intro u
+    rw [fderiv_fieldAccel_apply hE hz, inner_add_left, hsym u (B z)]
+  -- the derivative of `Σ_u |DB u|²`
+  have hdu : ∀ u : E3, DifferentiableAt ℝ (fun y => fderiv ℝ B y u) z :=
+    fun u => differentiableAt_apply_const hdD u
+  have hP : ∀ u : E3, fderiv ℝ (fun y => inner ℝ (fderiv ℝ B y u) (fderiv ℝ B y u)) z (B z) =
+      2 * inner ℝ (fderiv ℝ (fderiv ℝ B) z (B z) u) (fderiv ℝ B z u) := by
+    intro u
+    rw [fderiv_inner_apply ℝ (hdu u) (hdu u), fderiv_apply_const hdD,
+      real_inner_comm (fderiv ℝ B z u)]
+    ring
+  have hP2 : fderiv ℝ (frobFrame B t n) z (B z) =
+      2 * inner ℝ (fderiv ℝ (fderiv ℝ B) z (B z) t) (fderiv ℝ B z t) +
+        2 * inner ℝ (fderiv ℝ (fderiv ℝ B) z (B z) n) (fderiv ℝ B z n) +
+        2 * inner ℝ (fderiv ℝ (fderiv ℝ B) z (B z) (cross t n)) (fderiv ℝ B z (cross t n)) := by
+    have hi : ∀ u : E3,
+        DifferentiableAt ℝ (fun y => inner ℝ (fderiv ℝ B y u) (fderiv ℝ B y u)) z :=
+      fun u => (hdu u).inner ℝ (hdu u)
+    unfold frobFrame
+    rw [fderiv_fun_add ((hi _).fun_add (hi _)) (hi _), fderiv_fun_add (hi _) (hi _), add_apply,
+      add_apply, hP, hP, hP]
+  rw [hz2, hz2, hz2, h3, h3, h3, hB, hB, hB, ← hA, hP2, inner_add_right, inner_add_right]
+  ring
 
 namespace Setting
 
@@ -279,94 +363,16 @@ theorem fderiv_trace_param (l : ℝ) :
     fderiv ℝ (traceSq B) (η l) (B (η l)) +
         fderiv ℝ (frobFrame B (deriv η l) (Frenet.normal η l)) (η l) (B (η l)) =
       6 * Frenet.curvature η l ^ 2 * xf η l + Moments.Vlambda B (η l) := by
-  have hE := H.equilibrium
   have hs := H.contDiff_param hη
   have hu := hη.norm_deriv H.unit
   have hk := H.curvature_pos hη
   have hx := hη.mem l
-  have hxU := H.subset hx
-  have ht := hu l
-  have hn := Frenet3.norm_normal hk l
-  have htn := Frenet3.inner_tangent_normal hs hu hk l
-  have hBz : ContDiffAt ℝ ∞ B (η l) := contDiffAt_of_on hE hE.field_smooth hxU
-  have hsym := hBz.isSymmSndFDerivAt (by simp)
-  have hdD : DifferentiableAt ℝ (fderiv ℝ B) (η l) :=
-    (hBz.fderiv_right (m := 1) (by simp)).differentiableAt (by simp)
-  have hβz : ContDiffAt ℝ ∞ (fieldAccel B) (η l) :=
-    contDiffAt_of_on hE (contDiffOn_fieldAccel hE) hxU
-  have hdβ : DifferentiableAt ℝ (fderiv ℝ (fieldAccel B)) (η l) :=
-    (hβz.fderiv_right (m := 1) (by simp)).differentiableAt (by simp)
-  -- `D²ζ(u, u) = 0` expanded
-  have hζ := H.fderiv_fderiv_accel_field hx
-  have hz : ∀ u : E3, 0 =
-      inner ℝ (fderiv ℝ (fderiv ℝ (fieldAccel B)) (η l) u u) (B (η l)) +
-        inner ℝ (fderiv ℝ (fieldAccel B) (η l) u) (fderiv ℝ B (η l) u) +
-        inner ℝ (fderiv ℝ (fieldAccel B) (η l) u) (fderiv ℝ B (η l) u) +
-        inner ℝ (fieldAccel B (η l)) (fderiv ℝ (fderiv ℝ B) (η l) u u) := by
-    intro u
-    have h := fderiv_fderiv_inner (hβz.of_le (by simp)) (hBz.of_le (by simp)) u u
-    rw [hζ, zero_apply, zero_apply] at h
-    exact h
-  -- third-order symmetry
-  have hsβ : ∀ᶠ z in 𝓝 (η l), ∀ a c : E3,
-      inner ℝ (fderiv ℝ (fieldAccel B) z a) c = inner ℝ (fderiv ℝ (fieldAccel B) z c) a := by
-    filter_upwards [hE.isOpen.mem_nhds hxU] with z hz'
-    exact inner_fderiv_fieldAccel_symm hE hz'
-  have h3 : ∀ u : E3, inner ℝ (fderiv ℝ (fderiv ℝ (fieldAccel B)) (η l) u u) (B (η l)) =
-      inner ℝ (fderiv ℝ (fderiv ℝ (fieldAccel B)) (η l) (B (η l)) u) u :=
-    fun u => inner_fderiv_fderiv_symm hβz hsβ u (B (η l))
-  -- the first part is `d(tr (DB)²)(B)`
-  have hA : inner ℝ (fderiv ℝ (fderiv ℝ (fieldAccel B)) (η l) (B (η l)) (deriv η l))
-        (deriv η l) +
-      inner ℝ (fderiv ℝ (fderiv ℝ (fieldAccel B)) (η l) (B (η l)) (Frenet.normal η l))
-        (Frenet.normal η l) +
-      inner ℝ (fderiv ℝ (fderiv ℝ (fieldAccel B)) (η l) (B (η l)) (Frenet.binormal η l))
-        (Frenet.binormal η l) = fderiv ℝ (traceSq B) (η l) (B (η l)) := by
-    rw [Frenet3.binormal_eq, ← traceCLM_frame ht hn htn]
-    have he : (fun z => traceCLM (fderiv ℝ (fieldAccel B) z)) =ᶠ[𝓝 (η l)] traceSq B := by
-      filter_upwards [hE.isOpen.mem_nhds hxU] with z hz'
-      exact traceCLM_fderiv_fieldAccel hE hz'
-    have hd : HasFDerivAt (fun z => traceCLM (fderiv ℝ (fieldAccel B) z))
-        (traceCLM.comp (fderiv ℝ (fderiv ℝ (fieldAccel B)) (η l))) (η l) :=
-      traceCLM.hasFDerivAt.comp (η l) hdβ.hasFDerivAt
-    rw [← he.fderiv_eq, hd.fderiv]
-    rfl
-  -- `Dβ u = D²B(B, u) + DB(DB u)`
-  have hB : ∀ u : E3, inner ℝ (fderiv ℝ (fieldAccel B) (η l) u) (fderiv ℝ B (η l) u) =
-      inner ℝ (fderiv ℝ (fderiv ℝ B) (η l) (B (η l)) u) (fderiv ℝ B (η l) u) +
-        inner ℝ (fderiv ℝ B (η l) (fderiv ℝ B (η l) u)) (fderiv ℝ B (η l) u) := by
-    intro u
-    rw [fderiv_fieldAccel_apply hE hxU, inner_add_left, hsym u (B (η l))]
-  -- the derivative of `Σ_u |DB u|²`
-  have hdu : ∀ u : E3, DifferentiableAt ℝ (fun z => fderiv ℝ B z u) (η l) :=
-    fun u => differentiableAt_apply_const hdD u
-  have hP : ∀ u : E3, fderiv ℝ (fun z => inner ℝ (fderiv ℝ B z u) (fderiv ℝ B z u)) (η l)
-      (B (η l)) = 2 * inner ℝ (fderiv ℝ (fderiv ℝ B) (η l) (B (η l)) u) (fderiv ℝ B (η l) u) := by
-    intro u
-    rw [fderiv_inner_apply ℝ (hdu u) (hdu u), fderiv_apply_const hdD,
-      real_inner_comm (fderiv ℝ B (η l) u)]
-    ring
-  have hP2 : fderiv ℝ (frobFrame B (deriv η l) (Frenet.normal η l)) (η l) (B (η l)) =
-      2 * inner ℝ (fderiv ℝ (fderiv ℝ B) (η l) (B (η l)) (deriv η l))
-          (fderiv ℝ B (η l) (deriv η l)) +
-        2 * inner ℝ (fderiv ℝ (fderiv ℝ B) (η l) (B (η l)) (Frenet.normal η l))
-          (fderiv ℝ B (η l) (Frenet.normal η l)) +
-        2 * inner ℝ (fderiv ℝ (fderiv ℝ B) (η l) (B (η l)) (Frenet.binormal η l))
-          (fderiv ℝ B (η l) (Frenet.binormal η l)) := by
-    have hi : ∀ u : E3,
-        DifferentiableAt ℝ (fun z => inner ℝ (fderiv ℝ B z u) (fderiv ℝ B z u)) (η l) :=
-      fun u => (hdu u).inner ℝ (hdu u)
-    unfold frobFrame
-    rw [fderiv_fun_add ((hi _).fun_add (hi _)) (hi _), fderiv_fun_add (hi _) (hi _), add_apply,
-      add_apply, hP, hP, hP, ← Frenet3.binormal_eq]
-  have hcub := (frame_sums_param H hη hlam l).2.2
-  have hC := inner_fieldAccel_laplacian H hη l
-  rw [inner_add_right, inner_add_right] at hC
-  have z1 := hz (deriv η l)
-  have z2 := hz (Frenet.normal η l)
-  have z3 := hz (Frenet.binormal η l)
-  rw [h3, hB] at z1 z2 z3
-  rw [← hA, hP2]
+  have h := laplacian_accel_field H.equilibrium (H.subset hx) (hu l) (Frenet3.norm_normal hk l)
+    (Frenet3.inner_tangent_normal hs hu hk l)
+  rw [H.fderiv_fderiv_accel_field hx] at h
+  simp only [zero_apply] at h
+  rw [← Frenet3.binormal_eq, (frame_sums_param H hη hlam l).2.2,
+    inner_fieldAccel_laplacian H hη l] at h
   linarith
 
 end Core
