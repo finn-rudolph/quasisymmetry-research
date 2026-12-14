@@ -43,6 +43,11 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - Last merge 7ed0637. Prior summary and corrections in rounds/R23/RESULTS.md
   and RESULTS_REVIEW.md. Record prospective lanes in R24 LANES.
 
+- X186 started 2026-12-14 12:00 EST. User requested Astra xhigh directly on
+  extending the smooth Question 1 result through arbitrary isodynamic
+  levels. Repository, 0-1, 2 GB, 5 h. Automatic Astra xhigh referee.
+  Track cb833b77. No changes to frozen statements.
+
 ## Lean formalization of Question 1
 
 - User decision 13 Dec 23:10. Preserve the entire existing (N) project. Use a
@@ -71,15 +76,15 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 ### Pressure proof progress
 
-- 35/44 frozen. See lean-pressure/STATEMENTS.md and rounds/R24/LANES.md.
+- 37/44 frozen. See lean-pressure/STATEMENTS.md and rounds/R24/LANES.md.
   X171 41–44, X172 01–03, X173 08, 10 and 31, X174 04–07, X175 17–19,
-  X176 09 and 11, X177 12–16, X178 20–23, X179 24–26, X180 27–28, X181 29–30.
+  X176 09 and 11, X177 12–16, X178 20–23, X179 24–26, X180 27–28, X181 29–30, X182 32–33.
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–08 and 31. Witnesses 01–04, 08, 10, 41 (two) and 43 proved.
-  Ordinary check PASS, 7,468 declarations on 1349db7. Six-kernel checks
-  passed 01–06, 08, 31 and all nine witnesses so far. See their evidence files.
+- Proved 01–08 and 31. Witnesses 01–04, 08, 10, 11, 32, 33, 41 (two) and 43 proved.
+  Ordinary check PASS, 7,556 declarations on 1f5df5f. Six-kernel checks
+  passed 01–08, 31 and ten witnesses (32–33 pending). See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -173,23 +178,34 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X181 merged f7d1d46. Tested a00e314 on the cluster, job 33068069. Identical 25-file blind review packet. See X181/REVIEW for the conditional proof of 29 in tests, remaining reparametrization in 30 and the two witness caveats.
 
-- M220 started 2026-12-14 10:03 EST. Opus xhigh, 12-13, 5 GB, 5 h, worktree. reducing the cost of the quartic proofs. Optimize the M213 checks. Use cluster measurements for the large cases.
+- M220 started 10:03, paused 11:56 at f391309 after 639 turns, 6,736,258 ms,
+  $39.73. Awaiting matched job 33071365. Resume on cores 12-13 for
+  185 minutes with the final stripped logs. Preliminary report in result.md.
 
 - M218 merged cba6e5b. Pole and general order-extension lemmas proved,
   triviality on algebraic elements and coordinate helpers available to M219,
   M221 and M222. Combined check on 5f7602b passed in job 33069798.
 
-- M214 started 2026-12-14 10:45 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. examples for the action and the two singular ranks. Prove the witnesses for 05–07.
+- M214 witness 05 and reductions 06–07 accepted at 10e5b29. Integration pending. See review for four geometry lemmas.
 
 - M216 started 2026-12-14 10:58 EST. Opus xhigh, 2-3, 4 GB, 5 h, worktree. physical moments at rank zero. Prove 09 from the physical data and the rank and defect results.
 
-- M217 finished at 1105bc5. 11 assembled from 08–10. Witness proved. Integration pending.
+- M217 merged a5b561e. Assembly 11 from 08–10, witness proved.
+  Checked in job 33071447 at 1cb7a0f. Four remaining premises for 11,
+  namely 09 and three lemmas for 10. See result on the flat case.
+  M224 for witness 09, M225 for 12, M226 for 16.
 
-- X182 in review. Drafts 32–33 and witnesses at 13d1674. Astra 16,588,736 tokens. Fable 5.2 xhigh since 11:34. 5 draft files.
+- X182 merged 64e8ab8. Both witnesses proved. Blind packet and hash
+  verified, cluster 33074607 passed 1f5df5f. See REVIEW for unit axes
+  and open bands of zero speed. Prioritize X183 for 34–35.
 
-- M219 started 2026-12-14 11:20 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. coefficient equations for periodic rigidity. Prove the three algebraic coefficient claims for 10, using M218 where applicable.
+- M219 finished at e40fbd9 with all three coefficient claims. Integration pending.
 
 - M221 started 2026-12-14 11:37 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. the local power rule over a finite function field. Prove the local power rule in 10 with the finite generation hypothesis.
+
+- M222 started 2026-12-14 12:03 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. the differential order at infinity in three parameters. Prove the coordinate derivation estimates for 10 using the order extension library.
+
+- X183 started 2026-12-14 12:11 EST. Astra xhigh, 8-11, 4 GB, 5 h, worktree. zero pairing and propagation of one rotation. Careful statements 34–35. Fable 5.2 xhigh blind review queued.
 
 ## Round 23
 
@@ -295,6 +311,17 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   Prior requests integrated. The warm cluster cache for new integrated
   builds is out/ORCH/checkX181/run-33068069-1/project/lean-pressure.
   Stopped the duplicate local X181 check after the cluster passed.
+  Use the cluster for integrated checks with pressure_merged.sh. Inspect
+  the per-attempt output before recording a result. A restart is private.
+  M215 replay passed locally at 1349db7. Cluster attempts 33070847 and
+  33071369 stopped before the kernels due to sandbox setup. See JOBS.
+  M217 witness replay 33071990 passed. pressure_replay.sh in cluster/
+  has the sandbox wrapper and real Mathlib packages in a private project
+  under ~/lean/final_pressure_436, one job at a time. A readiness flag
+  marks the reusable packages. Check active after an interruption.
+  M220/matched job 33071365 on 98bc418. Ship the stripped logs to M220
+  when ready. The per-file cgroup value is unavailable on node2409.
+  Use process RSS plus sacct for the whole job.
   On scratch (`~/orcd/scratch/orch/`): `lean_X134f` (the base Lean build cache), `mhd` (the
   checkout), `mhd_m85a`, `mhd_m85c`, `final_tmp`, `out`, `gpool`, `in`. In home: `~/lean/final_dc8f180/`,
   `~/lean/mathlib_base` (home quota 195 GB, 1M files; about 65 GB, 407k used).
@@ -339,4 +366,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X186 (Astra), M224 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X187 (Astra), M227 (Claude), S7 (strategy agents), Q6 (checking agents).

@@ -25,14 +25,44 @@ echo "Replay $id $rev, attempt $(basename "$out"), targets $*"
 cd "$out"
 mkdir tmp
 export TMPDIR=$PWD/tmp
-mkdir project
-tar -xf "$tarfile" -C project
-cd project
+# The comparator hides home directories. It needs Mathlib inside the
+# project. Keep one private pressure copy in home on the same filesystem
+# as the replay trees. Never share writable files with the vacuum tree.
+tree=$HOME/lean/final_pressure_436
+mkdir -p "$tree"
+exec 8>"$tree/lock"
+flock -n 8 || { echo 'Another cluster replay holds the package cache'; exit 75; }
+if [[ -e $tree/active ]]; then
+  echo 'Recover the package cache from the preceding interrupted replay first.'
+  cat "$tree/active"
+  exit 75
+fi
+if [[ ! -e $tree/ready ]]; then
+  mkdir -p "$tree/packages"
+  echo "Preparing private Mathlib packages at $(date -Is)"
+  rsync -a "$HOME/lean/mathlib_base/.lake/packages/" "$tree/packages/"
+  touch "$tree/ready"
+fi
+test -d "$tree/packages/mathlib/.lake/build"
+project=$tree/$id-${SLURM_JOB_ID}-${SLURM_RESTART_COUNT:-0}
+mkdir "$project"
+tar -xf "$tarfile" -C "$project"
+cd "$project"
 python3 "$prepare" "$out" "$@"
 cd lean-pressure
 sha256sum -c "$out/SHA256SUMS"
 test ! -e .lake
-cp -a "$cache/project/lean-pressure/.lake" .lake
+mkdir .lake
+cp -a "$cache/project/lean-pressure/.lake/build" .lake/
+printf '%s\n' "${project##*/}" >"$tree/active"
+mv -T "$tree/packages" .lake/packages
+return_packages() {
+  if [[ -d .lake/packages && ! -e $tree/packages ]]; then
+    mv -T .lake/packages "$tree/packages"
+    mv -T "$tree/active" "$project/returned"
+  fi
+}
+trap return_packages EXIT
 mkdir -p QS/Tests
 for f in ReplayChallenge.lean ReplaySolution.lean; do
   test ! -e "QS/Tests/$f"
