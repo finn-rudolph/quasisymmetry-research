@@ -113,12 +113,12 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   swarm/ORCH/pressure_replay.sh on a completed proof worktree. For 36 and 40 see M195/result, orbit corollary.
 
 - M199 available for the example of 43. After M200, M201 for the rate
-  model for 19, M202 for the action 02, X177 for statements 12–16.
+  model for 19, X177 for statements 12–16.
   Use pressure_proof_review.sh for any completed proof lane with new open lemmas.
 
 - M196 merged d003c8c. Witness for 01 proved. The chart transition laws,
   phase line and reduction to smooth flows passed review at 5fe147d. 01
-  still depends on JointBoozer.flow_smooth, now assigned to M198.
+  completed by the flow theorem in M198.
   Integrated PASS on 2,173 declarations.
 
 - M197 started 2026-12-14 03:30 EST. Opus xhigh, 8-11, 4 GB, 4 h, worktree. an exact eight-row determinant in Lean. Compare direct and factored proofs of the same exact case for 34 with independent replay.
@@ -127,7 +127,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M200 started 2026-12-14 03:52 EST. Opus xhigh, 12-15, 4 GB, 5 h, worktree. faster certificates for all three reduced pressure rows. Separate multiplier data and test the original C, M and N statements against smaller certificates.
 
-- M198 started 2026-12-14 04:36 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. smooth dependence of the flow on initial conditions. Prove the remaining ODE lemma in companion 01 and check the assembled atlas.
+- M198 merged 3683d72. Smooth dependence and 01 proved with the standard
+  axioms. Integrated PASS on 2,638 declarations. Companions 01, 03, 08 done.
 
 - X176 in review. Drafts 09 and 11 and witnesses at c24f09c. Astra 9,045,565 tokens. Fable 5.2 xhigh since 04:55. 5 draft files.
 
