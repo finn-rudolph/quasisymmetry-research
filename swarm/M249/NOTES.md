@@ -1,4 +1,4 @@
-STATUS 18:46 | now: deciding whether the Carleman step can be reduced further; then final check and result.md | since last: local_cauchy split into normalized_system (PROVED, NonzeroJoinNormal) and carleman_unique_continuation (OPEN, pure PDE); pressure leafwise constant proved | next: final check.sh, result.md
+STATUS 18:55 | now: done; result.md written | since last: check.sh PASS on 3bbfbc2; 33 proved except carleman_unique_continuation (pure PDE) and 32's stub | next: none
 
 # M249 notes
 
