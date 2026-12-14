@@ -1,0 +1,21 @@
+Riccati      0
+Q2           0
+pivot C21    0
+Q3           0
+pivot C31    0
+C32          0
+Q4           0
+pivot C41    0
+C42          0
+C43          0
+Q5           0
+pivot C51    0
+C52          0
+C53          0
+C54          0
+b(0,3) = 0 ; j2*j4 = -4235/128
+control tau=2: nonzero rows ['C32', 'C42', 'C52', 'C54', 'Q2', 'Q3', 'Q4', 'Q5', 'Riccati']
+control j4=0: nonzero rows ['C52', 'C54', 'Q5']
+control pp=0: nonzero rows ['C32', 'C42', 'C52', 'C54', 'Q2', 'Q3', 'Q4', 'Q5']
+control b03=1: nonzero rows ['C43', 'C52', 'C53', 'C54', 'Q5']
+HELIX_P6_PASS

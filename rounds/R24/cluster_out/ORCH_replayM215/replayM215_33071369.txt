@@ -1,0 +1,37 @@
+cluster_out.py copy of job 33071369 (request ORCH/replayM215), 12-14 11:39 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33071369|ORCH-replayM215|mit_preemptable|FAILED|1:0|00:00:26|02:00:00|2026-12-14T11:37:42|2026-12-14T11:38:08|0|node1805|4|32G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/ORCH/replayM215/slurm-%j.out
+33071369.batch|batch||FAILED|1:0|00:00:26||2026-12-14T11:37:42|2026-12-14T11:38:08||node1805|4||3375072K||
+33071369.extern|extern||COMPLETED|0:0|00:00:26||2026-12-14T11:37:42|2026-12-14T11:38:08||node1805|4||||
+
+== Slurm log slurm-33071369.out (1455 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/ORCH/replayM215/slurm-33071369.out
+host node1805 job 33071369 restart 0 start 2026-12-14T11:37:45-05:00 checkout f3c73f053: swarm/ORCH/cluster/pressure_replay.sh M215 1349db7bb3ca4bc9a92bb613841072bedb22ddaa 33070391 0 SingularDefectBounds
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node1805: 4 CPUs are second threads of a core already in the allocation: workers beyond 4 share cores (sbatch --hint=nomultithread asks for whole cores)
+Replay M215 1349db7bb3ca4bc9a92bb613841072bedb22ddaa, attempt run-33071369-0, targets SingularDefectBounds
+14 frozen inputs, 1 proofs
+QS/Defs/ActionAverage.lean: OK
+QS/Defs/AngularAction.lean: OK
+QS/Defs/AxialData.lean: OK
+QS/Defs/CoreAction.lean: OK
+QS/Defs/Curves.lean: OK
+QS/Defs/Equilibrium.lean: OK
+QS/Defs/Filling.lean: OK
+QS/Defs/LeafAngles.lean: OK
+QS/Defs/NormalJets.lean: OK
+QS/Defs/OrbitDisk.lean: OK
+QS/Defs/RegularBand.lean: OK
+QS/Defs/SingularOrbit.lean: OK
+QS/Defs/Space.lean: OK
+QS/Statements/SingularDefectBounds.lean: OK
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+info: mathlib: materializing new dependency
+error: already exists (error code: 17, file already exists)
+  file: ~/orcd/scratch/orch/out/ORCH/replayM215/run-33071369-0/project/lean-pressure/.lake/packages
+error: Child exited with 1
+Resolving dependencies
+Command exited with non-zero status 1
+Elapsed 0.25 s
+rc=1 end 2026-12-14T11:38:08-05:00
