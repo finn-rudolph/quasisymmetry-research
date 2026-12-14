@@ -16,7 +16,11 @@ sha256sum swarm/M213/cluster/proofs.patch
 git apply --check swarm/M213/cluster/proofs.patch
 git apply swarm/M213/cluster/proofs.patch
 cd lean-pressure
-for stage in A B Pu Pv; do
+stages=(A B Pu Pv)
+if [[ -f QS/Lib/PressureQuarticStagePuN.lean ]]; then
+  stages=(A B Pu{D,L,N,T} Pv{D,L,N,T})
+fi
+for stage in "${stages[@]}"; do
   file=QS/Lib/PressureQuarticStage$stage.lean
   grep -q 'by decide +kernel' "$file"
   sha256sum "$file"
