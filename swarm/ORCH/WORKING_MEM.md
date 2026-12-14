@@ -272,6 +272,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - M236 reserved for the signed meridian PDE, M237 for assembly of 41
   after 40 is frozen, M238 for preferred marking and winding in 42.
 
+- M234 started 2026-12-14 14:49 EST. Opus xhigh, 0-1, 4 GB, 5 h, worktree. coefficient construction at a place over infinity. Prove the remaining coefficient lemma of 10 using the corrected nonzero hypothesis.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
