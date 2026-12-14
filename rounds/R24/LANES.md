@@ -1,4 +1,4 @@
-Last updated 2026-12-14 07:02 by the orchestrator
+Last updated 2026-12-14 07:03 by the orchestrator
 
 # Round 24: lanes
 
@@ -32,8 +32,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 [Other R23 proposals](../R23/LANES.md#follow-ups-from-r23) remain in the closed round.
 
 ## Lanes
-
-M206 reserved for [the action, defect and strength witnesses](../../swarm/M206/BRIEF.md), Opus xhigh.
 
 X179 reserved for [the active clock branch 24–26](../../swarm/X179/BRIEF.md), Astra xhigh.
 
@@ -83,3 +81,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M207 | Taylor series of smooth pressure data | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 06:23, 5 h | ENDED. [Taylor library and transfer accepted](../../swarm/M207/REVIEW.md). One formal lemma needed for the alternative proof of 10. 125 turns, 1,900,274 ms, $11.36 reported. Astra xhigh 1,418,917 tokens. |
 | X178 | the particular pressure branch | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 06:39, 5 h | REVIEWING. Drafts 20–23 and witnesses at d716f6a. Astra 15,414,992 tokens. Fable 5.2 xhigh since 06:56. |
 | M208 | extension of the action across the axis | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 06:40, 5 h | RUNNING. [Brief](../../swarm/M208/BRIEF.md). Prove 05 using M203 and the core geometry. |
+| M206 | the action, defect and strength witnesses | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 07:03, 5 h | RUNNING. [Brief](../../swarm/M206/BRIEF.md). Prove the three examples for 02–04 and reusable rotation lemmas. |
