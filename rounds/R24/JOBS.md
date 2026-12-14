@@ -16,3 +16,4 @@ report).
 | 12-14 00:30 | ORCH/comparator | NOTE | 32790516 | Retained the identical first-run exports by hard link with SHA256SUMS at `out/ORCH/final/export-32790516/` on scratch. |
 | 12-14 08:18 | M209/memspeed | REQ | - | Row-3 input check: M205 split vs coarse (3 checks) vs unsplit (1 check) at caps 4-64 GB, 2 cores each; does more memory buy speed (cap vs decomposition) (swarm/M209/cluster/README.md) |
 | 12-14 08:58 | M209/fastcmp | REQ | - | Row-3 input check: M209 fast route (2 keyed kernel checks) vs M205 split, coarse and unsplit on ONE node at 32 GB (2 rounds), plus fast/split at 4 and 5 GB on that node (swarm/M209/cluster/README.md) (swarm/M209/cluster/README.md) |
+| 12-14 09:01 | M209/fastone | REQ | - | Row-3 input check: M209 fast route in ONE kernel check without literals (FastOne.lean) at 16/32 GB, same node as fastcmp job 1 if possible (swarm/M209/cluster/README.md) (swarm/M209/cluster/README.md) |
