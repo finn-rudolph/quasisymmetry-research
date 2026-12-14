@@ -1,0 +1,62 @@
+ok   varying: div B = 0
+ok   varying: curl B x B = grad p
+ok   varying: B.K = 1
+ok   varying: grad Psi = B x K
+ok   varying: div K = 0
+ok   varying: [K, B] = 0
+ok   varying: K.grad |B|^2 = 0
+ok   varying: K.grad (curl B . B / |B|^2) = 0, so the defect vanishes
+ok   varying: |B|^2 = 1 on the axis
+ok   varying: K = B on the axis
+ok   varying: dPsi = 0 on the axis
+ok   varying: field curvature on the axis = -e_R (norm 1)
+ok   varying: grad |B|^2 = 2 F0 curvature on the axis
+ok   varying: dp = 0 on the axis
+ok   varying: Hess(-s) on the axis = -8 e_R e_R^T - 2 e_z e_z^T
+ok   varying: e_z . Hess(-s) e_z = -2
+     rank of Hess(-s) on the axis: 2
+ok   varying: s = 0 on the axis
+ok   36: d/dt(-sqrt t - C) = a(t)
+ok   36: a(s^2) d(s^2)/ds = -1, i.e. grad Psi = a(s^2) grad s^2
+ok   vertical: div B = 0
+ok   vertical: curl B x B = grad p
+ok   vertical: B.K = 1
+ok   vertical: grad Psi = B x K
+ok   vertical: div K = 0
+ok   vertical: [K, B] = 0
+ok   vertical: K.grad |B|^2 = 0
+ok   vertical: K.grad (curl B . B / |B|^2) = 0, so the defect vanishes
+ok   vertical: |B|^2 = 1 on the axis
+ok   vertical: K = B on the axis
+ok   vertical: dPsi = 0 on the axis
+ok   vertical: field curvature on the axis = -e_R (norm 1)
+ok   vertical: grad |B|^2 = 2 F0 curvature on the axis
+ok   vertical: dp = 0 on the axis
+ok   vertical: Psi = 0 on the axis
+ok   vertical: Hess Psi on the axis is the projection
+ok   vertical: e_z . Hess Psi e_z = 1
+ok   vertical: Hess Psi e_z = e_z
+     rank of Hess Psi on the axis: 1
+ok   radial: div B = 0
+ok   radial: curl B x B = grad p
+ok   radial: B.K = 1
+ok   radial: grad Psi = B x K
+ok   radial: div K = 0
+ok   radial: [K, B] = 0
+ok   radial: K.grad |B|^2 = 0
+ok   radial: K.grad (curl B . B / |B|^2) = 0, so the defect vanishes
+ok   radial: |B|^2 = 1 on the axis
+ok   radial: K = B on the axis
+ok   radial: dPsi = 0 on the axis
+ok   radial: field curvature on the axis = -e_R (norm 1)
+ok   radial: grad |B|^2 = 2 F0 curvature on the axis
+ok   radial: dp = 0 on the axis
+ok   radial: Psi = 0 on the axis
+ok   radial: Hess Psi on the axis is the projection
+ok   radial: e_z . Hess Psi e_z = 0
+ok   radial: Hess Psi e_z = 0
+     rank of Hess Psi on the axis: 1
+ok   radial: Psi = z^4 on the unit cylinder
+
+all identities hold
+exit=0
