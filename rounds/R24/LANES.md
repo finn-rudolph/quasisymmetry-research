@@ -1,4 +1,4 @@
-Last updated 2026-12-14 07:46 by the orchestrator
+Last updated 2026-12-14 08:39 by the orchestrator
 
 # Round 24: lanes
 
@@ -33,17 +33,21 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-M210 reserved for [analyticity in magnetic time](../../swarm/M210/BRIEF.md), Opus xhigh.
-
 M211 reserved for [the transverse Hessian ranks](../../swarm/M211/BRIEF.md), Opus xhigh.
-
-M213 reserved for [the quartic sources and fourth input](../../swarm/M213/BRIEF.md) after M205, Opus xhigh.
 
 X180 reserved for [the independent clock 27–28](../../swarm/X180/BRIEF.md), Astra xhigh.
 
 X181 reserved for [the definite branch conclusion 29–30](../../swarm/X181/BRIEF.md), Astra xhigh.
 
-Next free IDs: M214 (Claude), X182 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+M214 reserved for [the 05–07 witnesses](../../swarm/M214/BRIEF.md), Opus xhigh.
+
+M215 reserved for [singular defect estimates in 07](../../swarm/M215/BRIEF.md), Opus xhigh.
+
+M216 reserved for [physical moments at rank zero in 09](../../swarm/M216/BRIEF.md), Opus xhigh.
+
+M217 reserved for [circle assembly at rank zero in 11](../../swarm/M217/BRIEF.md), Opus xhigh.
+
+Next free IDs: M218 (Claude), X182 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -84,4 +88,6 @@ this table: the ID in the first column, the State in the last, starting with END
 | M206 | the action, defect and strength witnesses | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 07:03, 5 h | ENDED. [Witnesses 02–04 proved](../../swarm/M206/result.md). [All six replays passed](../../swarm/M206/evidence/replay.txt). 140 turns, 1,619,802 ms, $10.45 reported. |
 | M212 | periodic rigidity through formal mixed arcs | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 07:33, 5 h | RUNNING. [Brief](../../swarm/M212/BRIEF.md). Use M207 on 10. Start the algebraic dimension bound of X156. |
 | M209 | time and memory of degree-three input checks | worktree, Opus xhigh, 2-3, 5 GB | 2026-12-14 07:45, 5 h | RUNNING. [Brief](../../swarm/M209/BRIEF.md). Compare the M205 stages with fewer splits. Large tests on cluster. |
-| X179 | the active clock and cubic transport | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 07:46, 5 h | RUNNING. [Brief](../../swarm/X179/BRIEF.md). Careful statements 24–26. Fable 5.2 xhigh blind review queued. |
+| X179 | the active clock and cubic transport | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 07:46, 5 h | REVIEWING. Drafts 24–26 and witnesses at 443a23f. Astra 13,572,592 tokens. Fable 5.2 xhigh since 08:19. |
+| M213 | the quartic input for C₄₃ | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-14 07:46, 5 h | RUNNING. [Brief](../../swarm/M213/BRIEF.md). Extend sources and rates. Use M205 referee reductions and cluster for larger checks. |
+| M210 | analyticity in magnetic time | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 07:47, 5 h | RUNNING. [Brief](../../swarm/M210/BRIEF.md). Prove 31 with trajectories and first variations. |
