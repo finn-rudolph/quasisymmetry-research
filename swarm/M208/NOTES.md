@@ -1,4 +1,4 @@
-STATUS 08:00 | now: 05 open only in H1b-lim `period_tendsto` (period T(y) → T₀ at one point of the orbit, i.e. |M| = 1) | since last: H1b-dyn `exists_smooth_period` proved from it (CoreActionReturn: IFT return time to a plane, transport around the orbit, glue); check PASS | next: attack H1b-lim (section, F-level arcs, monotone return map); result.md by 11:10
+STATUS 08:52 | now: 05 PROVED (sorry-free; check PASS, `QS.CoreActionExtension.proof proved`) | since last: H1b-lim `period_tendsto` proved (CoreActionLimit: level arcs of F on a section, confinement by stability, 1D fixed point, period gap + IVT); CoreActionOpen removed | next: result.md; split the long proof of period_tendsto into lemmas (drop maxHeartbeats)
 
 # M208 notes
 
@@ -6,7 +6,7 @@ Target: `QS.CoreActionExtension.proof` in `lean-pressure/QS/Proofs/CoreActionExt
 
 ## Plan (route)
 
-Open lemmas (named, `sorry`), everything else proved from them:
+All steps proved; no open lemma remains (05 sorry-free since 08:48).
 
 - **H1a** `CoreAction.exists_core_ratio_primitive` — PROVED in `CoreActionRatio.lean`
   (X162 geometry §2 L66): M203 `action_potential` gives A ≠ 0 near the core, R' = a/A and
@@ -23,8 +23,15 @@ Open lemmas (named, `sorry`), everything else proved from them:
     plane y + V(x₀)^⊥ is smooth (IFT, ∂ₜ = |V(x₀)|² > 0); τ = T near x₀ once T → T₀ there
     (uniqueness of the root in a box); T is constant along orbits (least periods agree), so
     the flow transports τ to every point of c; local extensions glue by limits along cᶜ (dense).
-    **H1b-lim** `period_tendsto` (OPEN, CoreActionOpen): same hypotheses ⇒ ∃ x₀ ∈ range c,
-    T(y) → T₀ as y → x₀ off c (|M| = 1).
+    **H1b-lim** `period_tendsto` (PROVED, CoreActionLimit): same hypotheses ⇒ ∃ x₀ ∈ range c,
+    T(y) → T₀ as y → x₀ off c (|M| = 1). Proof: x₀ with dF ≠ 0; Σ = plane through x₀ ⊥ e = V x₀;
+    return time τ to Σ and time s₀ to reach Σ by IFT; frame n (dF n = 1, n ⊥ e), m = e × n; level
+    arcs σ a b = x₀ + α(a,b) n + b m (IFT). P = return map preserves Σ and F. Q = compact annulus
+    of Σ around x₀ misses c, so (stability) orbits near c avoid Q and P-iterates stay in a disc;
+    on the arc the induced 1D map has an orbit in [-β, β], hence a fixed point (inf/sup + IVT),
+    whose period is ≤ τ < T₀ + ε₁/4. No period is ≤ T₀ - ε₁ near x₀ (tube lemma + root at 0),
+    and a period in (T₀ - ε₁, T₀ + ε₁) is the return time (≈ T₀): continuity of T along the arc
+    gives T = τ on arcs off F = F(x₀), then on F = F(x₀) by continuity along n.
     Applied with V = (B+∇ρ×B)/F, orbits t ↦ Φ(t/A(s y)) y, T = 2π|A(s)|, c(t) = γ(t/F₀),
     T₀ = L F₀; sign of A constant near the core (IVT).
   - **H1b-psi** `exists_label_function_extension` — PROVED in `CoreActionPrimitive.lean`, in
