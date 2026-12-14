@@ -197,7 +197,8 @@ theorem bracket_eq {z : E3} (hz : z ∈ U) :
   set f := logStrength B with hfdef
   set g := gradient f with hgdef
   set ρ := curvatureDefect B with hρdef
-  have hTd : DifferentiableAt ℝ T z := differentiableAt_of_equilibrium hE (contDiffOn_fieldTangent hE) hz
+  have hTd : DifferentiableAt ℝ T z :=
+    differentiableAt_of_equilibrium hE (contDiffOn_fieldTangent hE) hz
   have hκd : DifferentiableAt ℝ (fieldCurvature B) z :=
     differentiableAt_of_equilibrium hE (contDiffOn_fieldCurvature hE) hz
   have hgd : DifferentiableAt ℝ g z :=
