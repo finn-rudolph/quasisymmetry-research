@@ -1,4 +1,4 @@
-STATUS 10:08 | now: 07 proved except one named lemma (relative flatness in a product) | since last: zero-speed half, Hamiltonian projection at any critical point (ported from M211), shrink, nilpotent D(Z/q)(0) all proved; check PASS | next: split and attack the relative bound
+STATUS 10:16 | now: 07 proved except two pure-analysis lemmas (jet flatness for the transport equation on ℝ×D; derivative transfer through an orbit product) | since last: pullback, |V|≤C|dΨ|, neighbourhood assembly proved; check PASS | next: attempt the derivative transfer lemma
 
 # M215 notes
 
