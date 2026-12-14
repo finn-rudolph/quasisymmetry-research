@@ -31,6 +31,10 @@ theorem vec3_apply0 (a b c : ℝ) : (!₂[a, b, c] : E3) 0 = a := by simp
 theorem vec3_apply1 (a b c : ℝ) : (!₂[a, b, c] : E3) 1 = b := by simp
 theorem vec3_apply2 (a b c : ℝ) : (!₂[a, b, c] : E3) 2 = c := by simp
 
+theorem fin3_apply0 (a b c : ℝ) : (![a, b, c] : Fin 3 → ℝ) 0 = a := rfl
+theorem fin3_apply1 (a b c : ℝ) : (![a, b, c] : Fin 3 → ℝ) 1 = b := rfl
+theorem fin3_apply2 (a b c : ℝ) : (![a, b, c] : Fin 3 → ℝ) 2 = c := rfl
+
 theorem cross_apply0 (v w : E3) : cross v w 0 = v 1 * w 2 - v 2 * w 1 := by
   simp [cross, cross_apply]
 theorem cross_apply1 (v w : E3) : cross v w 1 = v 2 * w 0 - v 0 * w 2 := by
