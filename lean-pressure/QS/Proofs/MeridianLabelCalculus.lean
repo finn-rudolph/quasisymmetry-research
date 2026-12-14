@@ -9,6 +9,9 @@ import Mathlib.Analysis.Calculus.SmoothSeries
 import Mathlib.Analysis.Normed.Ring.InfiniteSum
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Analysis.Normed.Module.Convex
+import Mathlib.Algebra.Order.Antidiag.Prod
+import Mathlib.Algebra.BigOperators.NatAntidiagonal
+import Mathlib.Topology.Algebra.InfiniteSum.Ring
 import Mathlib.Topology.Algebra.InfiniteSum.Module
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
@@ -160,16 +163,27 @@ theorem term_le {d : ℕ → ℕ → ℂ} {K : ℝ} {k : ℕ}
         mul_le_mul (hd a b) hm (norm_nonneg _) (by positivity)
     _ = K * (wt k (ρ * R) a * wt k (ρ * R) b) := by unfold wt; rw [mul_pow, mul_pow]; ring
 
-theorem summable_ser (h : Conv R r) {d : ℕ → ℕ → ℂ} (hd : IsGeo R d) {p : ℝ × ℝ}
+theorem summable_norm_ser (h : Conv R r) {d : ℕ → ℕ → ℂ} (hd : IsGeo R d) {p : ℝ × ℝ}
     (hp : p ∈ Metric.ball (0 : ℝ × ℝ) r) :
-    Summable fun ab : ℕ × ℕ => d ab.1 ab.2 * mon ab.1 ab.2 p := by
+    Summable fun ab : ℕ × ℕ => ‖d ab.1 ab.2 * mon ab.1 ab.2 p‖ := by
   obtain ⟨K, k, hK⟩ := hd
   have hp' : 2 * ‖p‖ ≤ 2 * r := by
     have : ‖p‖ < r := by simpa using hp
     linarith
-  refine Summable.of_norm_bounded (summable_wt2 k (h.x_nonneg) h.lt |>.mul_left K) fun ab => ?_
+  refine Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun ab => ?_)
+    (summable_wt2 k (h.x_nonneg) h.lt |>.mul_left K)
   have := term_le hK (by linarith [h.one_le]) (by linarith [h.pos]) hp' ab.1 ab.2
   simpa [mul_comm (2 * r) R, mul_assoc] using this
+
+theorem summable_ser (h : Conv R r) {d : ℕ → ℕ → ℂ} (hd : IsGeo R d) {p : ℝ × ℝ}
+    (hp : p ∈ Metric.ball (0 : ℝ × ℝ) r) :
+    Summable fun ab : ℕ × ℕ => d ab.1 ab.2 * mon ab.1 ab.2 p :=
+  (summable_norm_ser h hd hp).of_norm
+
+theorem hasSum_ser (h : Conv R r) {d : ℕ → ℕ → ℂ} (hd : IsGeo R d) {p : ℝ × ℝ}
+    (hp : p ∈ Metric.ball (0 : ℝ × ℝ) r) :
+    HasSum (fun ab : ℕ × ℕ => d ab.1 ab.2 * mon ab.1 ab.2 p) (ser d p) :=
+  (summable_ser h hd hp).hasSum
 
 /-! ### Operations on arrays -/
 
@@ -494,6 +508,194 @@ theorem contDiffOn_ser (h : Conv R r) (n : ℕ) :
       (h1.smul contDiffOn_const).add (h2.smul contDiffOn_const)
     exact h3.congr fun p hp => fderiv_ser_eq h hd hp
 
+/-! ### Products and shifts -/
+
+/-- The coefficient array of a product. -/
+def cmulC (d e : ℕ → ℕ → ℂ) (a b : ℕ) : ℂ :=
+  ∑ i ∈ Finset.range (a + 1), ∑ j ∈ Finset.range (b + 1), d i j * e (a - i) (b - j)
+
+/-- The coefficient array of `ζ^α ζ̄^β · d`. -/
+def shC (d : ℕ → ℕ → ℂ) (α β a b : ℕ) : ℂ := if α ≤ a ∧ β ≤ b then d (a - α) (b - β) else 0
+
+theorem sum_antidiagonal_prod (F : (ℕ × ℕ) × (ℕ × ℕ) → ℂ) (a b : ℕ) :
+    ∑ kl ∈ Finset.antidiagonal (a, b), F kl =
+      ∑ i ∈ Finset.range (a + 1), ∑ j ∈ Finset.range (b + 1), F ((i, j), (a - i, b - j)) := by
+  have e : Finset.antidiagonal (a, b) = (Finset.antidiagonal a ×ˢ Finset.antidiagonal b).map
+      (Equiv.prodProdProdComm ℕ ℕ ℕ ℕ).toEmbedding := rfl
+  rw [e, Finset.sum_map, Finset.sum_product, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
+  rfl
+
+/-- **Cauchy product** of two series. -/
+theorem ser_mul (h : Conv R r) {d e : ℕ → ℕ → ℂ} (hd : IsGeo R d) (he : IsGeo R e) {p : ℝ × ℝ}
+    (hp : p ∈ Metric.ball (0 : ℝ × ℝ) r) : ser d p * ser e p = ser (cmulC d e) p := by
+  have h1 := summable_norm_ser h hd hp
+  have h2 := summable_norm_ser h he hp
+  unfold ser
+  rw [Summable.tsum_mul_tsum_eq_tsum_sum_antidiagonal h1.of_norm h2.of_norm
+    (summable_mul_of_summable_norm h1 h2)]
+  refine tsum_congr fun ab => ?_
+  obtain ⟨a, b⟩ := ab
+  simp only [sum_antidiagonal_prod, cmulC, Finset.sum_mul]
+  refine Finset.sum_congr rfl fun i hi => Finset.sum_congr rfl fun j hj => ?_
+  rw [Finset.mem_range] at hi hj
+  obtain ⟨a', rfl⟩ := Nat.exists_eq_add_of_le (Nat.lt_succ_iff.mp hi)
+  obtain ⟨b', rfl⟩ := Nat.exists_eq_add_of_le (Nat.lt_succ_iff.mp hj)
+  simp only [Nat.add_sub_cancel_left, mon, pow_add]
+  ring
+
+theorem IsGeo.cmulC (h1 : 1 ≤ R) {d e : ℕ → ℕ → ℂ} (hd : IsGeo R d) (he : IsGeo R e) :
+    IsGeo R (cmulC d e) := by
+  obtain ⟨K, k, hK⟩ := hd
+  obtain ⟨L, l, hL⟩ := he
+  have hK0 := IsGeo.K_nonneg hK
+  have hL0 := IsGeo.K_nonneg hL
+  have hR0 : 0 ≤ R := by linarith
+  refine ⟨K * L, k + l + 1, fun a b => ?_⟩
+  have hterm : ∀ i ∈ Finset.range (a + 1), ∀ j ∈ Finset.range (b + 1),
+      ‖d i j * e (a - i) (b - j)‖ ≤
+        K * L * (((a : ℝ) + 1) ^ (k + l) * R ^ a) * (((b : ℝ) + 1) ^ (k + l) * R ^ b) := by
+    intro i hi j hj
+    rw [Finset.mem_range] at hi hj
+    have hia : (i : ℝ) + 1 ≤ (a : ℝ) + 1 := by
+      have : (i : ℝ) ≤ a := by exact_mod_cast (by omega : i ≤ a)
+      linarith
+    have hai : ((a - i : ℕ) : ℝ) + 1 ≤ (a : ℝ) + 1 := by
+      have : ((a - i : ℕ) : ℝ) ≤ a := by exact_mod_cast (by omega : a - i ≤ a)
+      linarith
+    have hjb : (j : ℝ) + 1 ≤ (b : ℝ) + 1 := by
+      have : (j : ℝ) ≤ b := by exact_mod_cast (by omega : j ≤ b)
+      linarith
+    have hbj : ((b - j : ℕ) : ℝ) + 1 ≤ (b : ℝ) + 1 := by
+      have : ((b - j : ℕ) : ℝ) ≤ b := by exact_mod_cast (by omega : b - j ≤ b)
+      linarith
+    have hRa : R ^ i * R ^ (a - i) = R ^ a := by rw [← pow_add]; congr 1; omega
+    have hRb : R ^ j * R ^ (b - j) = R ^ b := by rw [← pow_add]; congr 1; omega
+    rw [norm_mul]
+    calc ‖d i j‖ * ‖e (a - i) (b - j)‖
+        ≤ (K * (((i : ℝ) + 1) ^ k * R ^ i) * (((j : ℝ) + 1) ^ k * R ^ j)) *
+          (L * ((((a - i : ℕ) : ℝ) + 1) ^ l * R ^ (a - i)) *
+            ((((b - j : ℕ) : ℝ) + 1) ^ l * R ^ (b - j))) :=
+          mul_le_mul (hK i j) (hL _ _) (norm_nonneg _) ((norm_nonneg _).trans (hK i j))
+      _ = K * L * ((((i : ℝ) + 1) ^ k * (((a - i : ℕ) : ℝ) + 1) ^ l) * (R ^ i * R ^ (a - i))) *
+          ((((j : ℝ) + 1) ^ k * (((b - j : ℕ) : ℝ) + 1) ^ l) * (R ^ j * R ^ (b - j))) := by ring
+      _ ≤ K * L * ((((a : ℝ) + 1) ^ k * ((a : ℝ) + 1) ^ l) * (R ^ i * R ^ (a - i))) *
+          ((((b : ℝ) + 1) ^ k * ((b : ℝ) + 1) ^ l) * (R ^ j * R ^ (b - j))) := by gcongr
+      _ = K * L * (((a : ℝ) + 1) ^ (k + l) * R ^ a) * (((b : ℝ) + 1) ^ (k + l) * R ^ b) := by
+          rw [hRa, hRb, pow_add, pow_add]
+  unfold MeridianLabel.cmulC
+  calc ‖∑ i ∈ Finset.range (a + 1), ∑ j ∈ Finset.range (b + 1), d i j * e (a - i) (b - j)‖
+      ≤ ∑ i ∈ Finset.range (a + 1), ∑ j ∈ Finset.range (b + 1), ‖d i j * e (a - i) (b - j)‖ :=
+        (norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => norm_sum_le _ _)
+    _ ≤ ∑ i ∈ Finset.range (a + 1), ∑ j ∈ Finset.range (b + 1),
+          K * L * (((a : ℝ) + 1) ^ (k + l) * R ^ a) * (((b : ℝ) + 1) ^ (k + l) * R ^ b) :=
+        Finset.sum_le_sum fun i hi => Finset.sum_le_sum fun j hj => hterm i hi j hj
+    _ = K * L * (((a : ℝ) + 1) ^ (k + l + 1) * R ^ a) * (((b : ℝ) + 1) ^ (k + l + 1) * R ^ b) := by
+        simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+        push_cast
+        ring
+
+/-- **Shifts**: `ser (shC d α β) = ζ^α ζ̄^β ser d`. -/
+theorem hasSum_shC (h : Conv R r) {d : ℕ → ℕ → ℂ} (hd : IsGeo R d) {p : ℝ × ℝ}
+    (hp : p ∈ Metric.ball (0 : ℝ × ℝ) r) (α β : ℕ) :
+    HasSum (fun ab : ℕ × ℕ => shC d α β ab.1 ab.2 * mon ab.1 ab.2 p) (mon α β p * ser d p) := by
+  have hg : Function.Injective fun ab : ℕ × ℕ => (ab.1 + α, ab.2 + β) := by
+    intro x y hxy; simp only [Prod.mk.injEq] at hxy; ext <;> omega
+  rw [← hg.hasSum_iff]
+  · convert (hasSum_ser h hd hp).mul_left (mon α β p) using 1
+    funext ab
+    simp only [Function.comp, shC, Nat.add_sub_cancel]
+    rw [if_pos ⟨by omega, by omega⟩]
+    simp only [mon, pow_add]
+    ring
+  · intro ab hab
+    simp only [shC]
+    rw [if_neg]
+    · simp
+    · rintro ⟨h1, h2⟩
+      exact hab ⟨(ab.1 - α, ab.2 - β), by ext <;> simp <;> omega⟩
+
+/-! ### Reality and the value at the core -/
+
+theorem conj_zl (p : ℝ × ℝ) : (starRingEnd ℂ) (zl p) = zbl p := by
+  rw [zl_apply, zbl_apply]
+  simp [Complex.conj_ofReal, sub_eq_add_neg]
+
+theorem conj_zbl (p : ℝ × ℝ) : (starRingEnd ℂ) (zbl p) = zl p := by
+  rw [zl_apply, zbl_apply]
+  simp [Complex.conj_ofReal]
+
+theorem conj_mon (a b : ℕ) (p : ℝ × ℝ) : (starRingEnd ℂ) (mon a b p) = mon b a p := by
+  unfold mon
+  rw [map_mul, map_pow, map_pow, conj_zl, conj_zbl, mul_comm]
+
+/-- A symmetric real array gives a real series. -/
+theorem im_ser_real {c : ℕ → ℕ → ℝ} (hc : ∀ a b, c a b = c b a) (p : ℝ × ℝ) :
+    (ser (fun a b => (c a b : ℂ)) p).im = 0 := by
+  rw [← Complex.conj_eq_iff_im]
+  unfold ser
+  rw [Complex.conj_tsum]
+  simp_rw [map_mul, Complex.conj_ofReal, conj_mon]
+  conv_rhs => rw [← (Equiv.prodComm ℕ ℕ).tsum_eq]
+  refine tsum_congr fun ab => ?_
+  simp [hc ab.1 ab.2]
+
+theorem ser_zero (d : ℕ → ℕ → ℂ) : ser d 0 = d 0 0 := by
+  unfold ser
+  rw [tsum_eq_single (0, 0)]
+  · simp [mon]
+  · intro ab hab
+    obtain ⟨a, b⟩ := ab
+    simp only [mon, map_zero]
+    by_cases ha : a = 0
+    · subst ha
+      have hb : b ≠ 0 := by
+        intro hb; exact hab (by simp [hb])
+      simp [zero_pow hb]
+    · simp [zero_pow ha]
+
+/-! ### Real parts -/
+
+theorem contDiffOn_re_ser (h : Conv R r) {d : ℕ → ℕ → ℂ} (hd : IsGeo R d) :
+    ContDiffOn ℝ ∞ (fun q => (ser d q).re) (Metric.ball (0 : ℝ × ℝ) r) :=
+  contDiffOn_infty.mpr fun n =>
+    (Complex.reCLM.contDiff.comp_contDiffOn (contDiffOn_ser h n d hd)).congr fun q _ => by simp
+
+theorem fderiv_re_ser (h : Conv R r) {d : ℕ → ℕ → ℂ} (hd : IsGeo R d) {p : ℝ × ℝ}
+    (hp : p ∈ Metric.ball (0 : ℝ × ℝ) r) (u : ℝ × ℝ) :
+    fderiv ℝ (fun q => (ser d q).re) p u = (ser (dser u d) p).re := by
+  have hs := hasFDerivAt_ser h hd hp
+  have : HasFDerivAt (fun q => (ser d q).re)
+      (Complex.reCLM.comp (∑' ab : ℕ × ℕ, d ab.1 ab.2 • dmon ab.1 ab.2 p)) p :=
+    Complex.reCLM.hasFDerivAt.comp p hs
+  rw [this.fderiv, ContinuousLinearMap.comp_apply, ← hs.fderiv, fderiv_ser h hd hp u,
+    Complex.reCLM_apply]
+
+theorem fderiv2_re_ser (h : Conv R r) {d : ℕ → ℕ → ℂ} (hd : IsGeo R d) {p : ℝ × ℝ}
+    (hp : p ∈ Metric.ball (0 : ℝ × ℝ) r) (w u : ℝ × ℝ) :
+    fderiv ℝ (fderiv ℝ (fun q => (ser d q).re)) p w u = (ser (dser w (dser u d)) p).re := by
+  have hU : IsOpen (Metric.ball (0 : ℝ × ℝ) r) := Metric.isOpen_ball
+  have hg := contDiffOn_re_ser h hd
+  have hD : DifferentiableAt ℝ (fderiv ℝ fun q => (ser d q).re) p :=
+    ((hg.fderiv_of_isOpen hU (m := ∞) (by simp)).contDiffAt (hU.mem_nhds hp)).differentiableAt
+      (by simp)
+  have e1 : fderiv ℝ (fun q => fderiv ℝ (fun q => (ser d q).re) q u) p w =
+      fderiv ℝ (fderiv ℝ fun q => (ser d q).re) p w u := by
+    rw [fderiv_clm_apply hD (differentiableAt_const _)]
+    simp
+  have e2 : (fun q => fderiv ℝ (fun q => (ser d q).re) q u) =ᶠ[𝓝 p]
+      fun q => (ser (dser u d) q).re :=
+    Filter.eventually_of_mem (hU.mem_nhds hp) fun q hq => fderiv_re_ser h hd hq u
+  rw [← e1, e2.fderiv_eq, fderiv_re_ser h (hd.dser h.one_le u) hp w]
+
 end Ball
+
+/-- Functions that agree on an open set have the same first and second derivatives there. -/
+theorem fderiv_eq_of_eqOn {f g : ℝ × ℝ → ℝ} {U : Set (ℝ × ℝ)} (hU : IsOpen U) (hfg : Set.EqOn f g U)
+    {p : ℝ × ℝ} (hp : p ∈ U) :
+    fderiv ℝ f p = fderiv ℝ g p ∧ fderiv ℝ (fderiv ℝ f) p = fderiv ℝ (fderiv ℝ g) p := by
+  have e : f =ᶠ[𝓝 p] g := Filter.eventually_of_mem (hU.mem_nhds hp) hfg
+  exact ⟨e.fderiv_eq, e.fderiv.fderiv_eq⟩
 
 end QS.MeridianLabel
