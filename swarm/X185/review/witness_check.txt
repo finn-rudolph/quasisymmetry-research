@@ -1,0 +1,79 @@
+ok   resonant: div B = 0
+ok   resonant: curl B x B = grad p
+ok   resonant: B . grad s = 0
+ok   resonant: B . K = A
+ok   resonant: grad Psi = B x K
+ok   resonant: grad Psi = a grad s
+ok   resonant: F K = A B + a grad s x B
+ok   resonant: div K = 0
+ok   resonant: [K, B] = 0
+ok   resonant: K s = 0 and K F = 0
+ok   resonant: gamma' = B(gamma)
+ok   resonant: F = F0 on the circle
+ok   resonant: curvature vector = -x on the circle
+ok   resonant: grad F = 2 F0 kappa on the circle
+ok   resonant: grad p = 0 on the circle
+ok   resonant: B . K = A0 on the circle
+ok   resonant: K = (A0/F0) B on the circle
+ok   resonant: Psi = Psi0, grad Psi = 0 on the circle
+ok   resonant: A0 = r sqrt(F0) with r = 1
+ok   resonant: Hessian of Psi is zero on the circle
+ok   varying: div B = 0
+ok   varying: curl B x B = grad p
+ok   varying: B . grad s = 0
+ok   varying: B . K = A
+ok   varying: grad Psi = B x K
+ok   varying: grad Psi = a grad s
+ok   varying: F K = A B + a grad s x B
+ok   varying: div K = 0
+ok   varying: [K, B] = 0
+ok   varying: K s = 0 and K F = 0
+ok   varying: gamma' = B(gamma)
+ok   varying: F = F0 on the circle
+ok   varying: curvature vector = -x on the circle
+ok   varying: grad F = 2 F0 kappa on the circle
+ok   varying: grad p = 0 on the circle
+ok   varying: B . K = A0 on the circle
+ok   varying: K = (A0/F0) B on the circle
+ok   varying: Psi = Psi0, grad Psi = 0 on the circle
+ok   varying: A0 = r sqrt(F0) with r = 1
+ok   varying: Hessian of Psi has rank 2 on the circle (not a case of 39)
+ok   b*resonant: div B = 0
+ok   b*resonant: curl B x B = grad p
+ok   b*resonant: B . grad s = 0
+ok   b*resonant: B . K = A
+ok   b*resonant: grad Psi = B x K
+ok   b*resonant: grad Psi = a grad s
+ok   b*resonant: F K = A B + a grad s x B
+ok   b*resonant: div K = 0
+ok   b*resonant: [K, B] = 0
+ok   b*resonant: K s = 0 and K F = 0
+ok   b*resonant: gamma' = B(gamma)
+ok   b*resonant: F = F0 on the circle
+ok   b*resonant: curvature vector = -x on the circle
+ok   b*resonant: grad F = 2 F0 kappa on the circle
+ok   b*resonant: grad p = 0 on the circle
+ok   b*resonant: B . K = A0 on the circle
+ok   b*resonant: K = (A0/F0) B on the circle
+ok   b*resonant: Psi = Psi0, grad Psi = 0 on the circle
+ok   b*resonant: A0 = r sqrt(F0) with r = 1
+ok   b*resonant: Hessian of Psi is zero on the circle
+ok   cross north = rotationField 0 north
+ok   rotationField 0 (-north) = -K, and |K| = 1 on the circle
+ok   d/dv rotatePoint 0 north v x = north x rotatePoint 0 north v x
+ok   quartic: rankOneField(-s) = varying
+ok   quartic: div B = 0
+ok   quartic: B . K = 1
+ok   quartic: grad Psi = B x K
+ok   quartic: grad Psi = 2 eps v grad v
+ok   quartic: F K = B + grad Psi x B
+ok   quartic: div K = 0 and [K, B] = 0
+ok   quartic: force balance <=> 4 q (v^2)_qq + (v^2)_zz = 16 q v (for eps^2 = 1)
+     solutions for (alpha, beta, gamma): [{alpha: 4/3 - gamma, beta: 2*sqrt(3)*sqrt(gamma*(4 - 3*gamma))/3}, {alpha: 4/3 - gamma, beta: -2*sqrt(3)*sqrt(-gamma*(3*gamma - 4))/3}, {alpha: 0, beta: 0, gamma: 0}, {alpha: 1, beta: 0, gamma: 1}]
+ok   quartic: the only nondegenerate leading form is v2 = xi^2 + z^2
+ok   quartic shape: Psi = 0, grad Psi = 0 and Hessian of Psi = 0 on the circle
+ok   quartic shape: B = K, |B|^2 = 1 and B . K = 1 on the circle
+ok   quartic shape: D^4 Psi[w,w,w,w] = 24 eps (w_R^2 + w_z^2)^2 at (1, 0, 0)
+
+75 identities, 0 failures
+EXIT 0
