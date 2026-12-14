@@ -351,7 +351,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M248 proved 42 via the winding-one meridian at 4b4f947. Combined at 4f5e22f,
   passed job 33107053, merged 0f0e836.
-  Next replay 42. Jobs 33107053 and 33106954 await accounting for OUT.
+  Replay 42 in job 33108700. Jobs 33107053 and 33106954 await accounting for OUT.
 
 - M251 09 and 11 both proved at 25d4fee. Combined at 3b71cc3,
   passed job 33105656, merged 8592007.
