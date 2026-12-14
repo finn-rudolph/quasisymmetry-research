@@ -35,6 +35,13 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
     Keep particular P6. See REVIEW.md for qualifications to D and §5.5.
     Referee extensions need fresh checks.
   - M188 ended 23:39. Partial exclusions and conditional formal shear accepted. Keep 3c2a0e8c open. The two referee extensions need review.
+- Separate survey requested by user, /root/related_problems, Astra
+  persistent on 6–7, started 14 Dec 17:27 EST, at most five hours to
+  22:27. Counts against the six-agent ceiling. Write in
+  rounds/R24/related_problems/, survey broadly first, at most an hour
+  per problem unless a concrete path to a solution emerges. Check the
+  agent messages and files, share the early summary and final findings.
+  Maintain at most five simultaneous Lean agents during the survey.
 - Separate Astra overview (user request, not a lane) in
   rounds/R24/Q1_proof_overview/Q1_proof_overview.tex. Six pages, including
   the reader's guide to methods, estimates (200–300 pages at current detail) and
@@ -87,9 +94,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–08, 10 and 31. Witnesses 01–08, 10, 11, 31–38, 39 (one), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 11,860 declarations on 1cae0b9. Six-kernel checks
-  passed 01–08, 10, 31 and all twenty-three proved witnesses. See their evidence files.
+- Proved 01–08, 10 and 31. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
+  Ordinary check PASS, 12,402 declarations on 2641a8b. Six-kernel checks
+  passed 01–08, 10, 31 and all twenty-five proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -289,10 +296,13 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   Merged bd6f070 after job 33094929 passed b9fecbf with M232 and M237. Preserve
   the M232 generator digest with its blank final line. All six kernels passed in job 33096405.
 
-- M236 smooth meridian label and witness of 09 passed at 15c8675. Integration pending at dc3fe0c.
-  Replay both 09 and 39 quartic examples once integrated with X185.
+- M236 smooth meridian label and witness of 09 passed at 15c8675. Combined at 4ffe64a,
+  passed job 33098738, merged at 3225e03.
+  All six kernels passed both 09 and 39 quartic examples in job 33099653.
 
-- M238 proof review of f90418e since 16:42. 42 reduced to a planar meridian lemma. Opus 207 turns, 5,649,281 ms, $14.19 reported.
+- M238 accepted f90418e. Combined at 6bac875,
+  passed job 33099683, merged 40f3437. PreferredPlane_meridian
+  remains for 42. The review checks the planar proof and winding change.
 
 - M239 reserved for 43–44, M240 for 32, M241 for 40. Check that 39 remains independent of 40 and that 35 remains independent of 40–41.
 
@@ -308,21 +318,37 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   prove continuation separately and restrict the helicity claim to varying
   tori. Aim to reuse the estimates of 33 and 34 in that extension.
 
-- M240 started 2026-12-14 15:58 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. the resonant band in 32. Prove the fixed line, current and pressure conclusions throughout a connected open band.
+- M240 proof review of 94c8787 since 17:28. 32 reduced to frenet_moment. Opus 219 turns, 5,243,557 ms, $19.24 reported. Review on 4–5.
 
-- M241 started 2026-12-14 16:00 EST. Opus xhigh, 0-1, 4 GB, 5 h, worktree. rotation near a circular magnetic axis. Derive 40 from the resonance and three rank cases, including the normal orientation and the entire tube.
+- M241 assembled 40 from 06, 08, 32, 33, 36–39 at 7725c75. Combined at 6bac875,
+  passed job 33099683, merged 40f3437.
+  Avoid imports of CircleTube from its six remaining inputs.
 
-- M244 reserved for the physical tilt in 12.
-  M245 reserved for the two low-degree identities of 14, M246 for 17 and M247
-  for the variation identities shared by 37–39. On 14 Dec at 16:25 the main
+- M251 reserved for the last step of 09 and hence 11. Prioritize once
+  M242 and M243 have both merged.
+- M248 reserved for 42, ready after merge of M238. M249 for 33 and M250 for 34. Keep
+  estimates reusable where possible for a later X186 formalization. On 14 Dec at 16:25 the main
   local build cache was refreshed from 33094929 after a checksum comparison
   and a matching source tree. Check reuse in the next proof worktrees.
 
-- M242 started 2026-12-14 16:37 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. the quartic terms of the moment equations. Prove both quartic contributions to the two remaining steps of 09.
+- M242 both quartic terms of 09 proved at 6459431. Combined at 2641a8b,
+  passed job 33100418 after one preemption, merged 20c6ee8.
+  See result for first_moment_of_traceRest and second_moment_of_traceRest.
+  M243 proved both remaining geometric identities.
 
-- M243 started 2026-12-14 16:39 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. the geometric terms of the moment equations. Prove the geometric contributions separately from the quartic input in M242.
+- M243 proved both transverse identities at c7b0053. Integration pending at 6f63a9d.
+  See result for equality by definition with the M242 frame expression.
 
-- M244 started 2026-12-14 16:49 EST. Opus xhigh, 12-13, 4 GB, 5 h, worktree. the physical tilt equation of 12. Prove the tilt law in both orientations of the rank one disk.
+- M244 physical tilt of 12 proved for both kernel orientations. Integration pending at 846f5fc.
+  Three open lemmas remain for 12. See result for the linear reconstruction.
+
+- M245 started 2026-12-14 16:50 EST. Opus xhigh, 0-1, 4 GB, 5 h, worktree. the low degree identities for 14. Prove row20_identity and row32_identity from the rank one disk recurrence.
+
+- M246 started 2026-12-14 16:51 EST. Opus xhigh, 2-3, 4 GB, 5 h, worktree. the definite Boozer disk. Construct the normalized disk for 17 on the given small leaves.
+
+- M247 started 2026-12-14 17:11 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. variation identities for 37–39. Prove the shared differential identities for an arbitrary fixed comparison rotation.
+
+- M248 started 2026-12-14 17:32 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. planar winding for 42. Prove the planar meridian lemma and complete preferred helicity.
 
 ## Round 23
 

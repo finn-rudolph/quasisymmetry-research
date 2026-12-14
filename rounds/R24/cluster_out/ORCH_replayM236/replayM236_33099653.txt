@@ -1,0 +1,649 @@
+cluster_out.py copy of job 33099653 (request ORCH/replayM236), 12-14 17:16 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33099653|ORCH-replayM236|mit_preemptable|COMPLETED|0:0|00:11:46|02:00:00|2026-12-14T17:02:37|2026-12-14T17:14:23|0|node1462|4|32G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/ORCH/replayM236/slurm-%j.out
+33099653.batch|batch||COMPLETED|0:0|00:11:46||2026-12-14T17:02:37|2026-12-14T17:14:23||node1462|4||9926056K||
+33099653.extern|extern||COMPLETED|0:0|00:11:54||2026-12-14T17:02:37|2026-12-14T17:14:31||node1462|4||||
+
+== Slurm log slurm-33099653.out (35351 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/ORCH/replayM236/slurm-33099653.out
+host node1462 job 33099653 restart 0 start 2026-12-14T17:02:41-05:00 checkout 348706cc7: swarm/ORCH/cluster/pressure_replay.sh M236 4ffe64a1e561d4d19410c9241cb61112676b36f0 33098738 0 ZeroHessianMoments_witness ZeroHessianRotation_witness_quartic
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+Replay M236 4ffe64a1e561d4d19410c9241cb61112676b36f0, attempt run-33099653-0, targets ZeroHessianMoments_witness ZeroHessianRotation_witness_quartic
+23 frozen inputs, 2 proofs
+QS/Defs/ActionAverage.lean: OK
+QS/Defs/AngularAction.lean: OK
+QS/Defs/AxialData.lean: OK
+QS/Defs/CoreAction.lean: OK
+QS/Defs/Curves.lean: OK
+QS/Defs/Equilibrium.lean: OK
+QS/Defs/Filling.lean: OK
+QS/Defs/FillingExamples.lean: OK
+QS/Defs/Frenet.lean: OK
+QS/Defs/LeafAngles.lean: OK
+QS/Defs/Moments.lean: OK
+QS/Defs/NormalJets.lean: OK
+QS/Defs/OrbitDisk.lean: OK
+QS/Defs/PhysicalMoments.lean: OK
+QS/Defs/RankEstimates.lean: OK
+QS/Defs/RankExamples.lean: OK
+QS/Defs/RegularBand.lean: OK
+QS/Defs/Rotation.lean: OK
+QS/Defs/RotationJets.lean: OK
+QS/Defs/RotationMatch.lean: OK
+QS/Defs/Space.lean: OK
+QS/Statements/ZeroHessianMoments_witness.lean: OK
+QS/Statements/ZeroHessianRotation_witness_quartic.lean: OK
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Resolving dependencies
+Building QS.Tests.ReplayChallenge
+⚠ [5642/5643] Built QS.Tests.ReplayChallenge (27s)
+warning: QS/Tests/ReplayChallenge.lean:5:15: declaration uses `sorry`
+warning: QS/Tests/ReplayChallenge.lean:6:15: declaration uses `sorry`
+Build completed successfully (5643 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, QS.ZeroHessianMoments_witness.proof, QS.ZeroHessianRotation_witness_quartic.proof, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from QS.Tests.ReplayChallenge
+Building QS.Tests.ReplaySolution
+⚠ [5771/5925] Replayed QS.Proofs.MeridianLabelPlanar
+warning: QS/Proofs/MeridianLabelPlanar.lean:177:4: This simp argument is unused:
+  FunLike.coe_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [add_apply, smul_apply, ContinuousLinearMap.comp_apply, dPlanar_apply, smul_eq_mul,
+    ContinuousLinearMap.coe_fst', Pi.smul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/MeridianLabelPlanar.lean:177:22: This simp argument is unused:
+  Pi.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [add_apply, smul_apply, ContinuousLinearMap.comp_apply, dPlanar_apply, smul_eq_mul,
+    ContinuousLinearMap.coe_fst', FunLike.coe_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [5798/5967] Replayed QS.Proofs.MeridianLabelSeries
+warning: QS/Proofs/MeridianLabelSeries.lean:4:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+warning: QS/Proofs/MeridianLabelSeries.lean:98:25: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Proofs/MeridianLabelSeries.lean:106:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Proofs/MeridianLabelSeries.lean:108:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Proofs/MeridianLabelSeries.lean:110:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Proofs/MeridianLabelSeries.lean:110:23: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Proofs/MeridianLabelSeries.lean:111:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Proofs/MeridianLabelSeries.lean:111:23: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Proofs/MeridianLabelSeries.lean:114:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Proofs/MeridianLabelSeries.lean:120:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Proofs/MeridianLabelSeries.lean:177:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Proofs/MeridianLabelSeries.lean:179:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Proofs/MeridianLabelSeries.lean:183:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Proofs/MeridianLabelSeries.lean:258:45: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/MeridianLabelSeries.lean:272:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Proofs/MeridianLabelSeries.lean:285:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Proofs/MeridianLabelSeries.lean:285:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Proofs/MeridianLabelSeries.lean:286:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Proofs/MeridianLabelSeries.lean:286:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [5808/5967] Replayed QS.Proofs.MeridianLabelCalculus
+warning: QS/Proofs/MeridianLabelCalculus.lean:92:19: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/MeridianLabelCalculus.lean:92:50: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/MeridianLabelCalculus.lean:98:24: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/MeridianLabelCalculus.lean:98:55: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/MeridianLabelCalculus.lean:158:38: Variable name `hρ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hρ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Proofs/MeridianLabelCalculus.lean:443:8: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/MeridianLabelCalculus.lean:488:6: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/MeridianLabelCalculus.lean:488:37: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/MeridianLabelCalculus.lean:489:4: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/MeridianLabelCalculus.lean:612:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Proofs/MeridianLabelCalculus.lean:617:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [5810/5967] Replayed QS.Proofs.MeridianLabelExists
+warning: QS/Proofs/MeridianLabelExists.lean:87:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Proofs/MeridianLabelExists.lean:97:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Proofs/MeridianLabelExists.lean:169:4: Unused tactic linter: `beta_reduce` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [5882/5967] Replayed QS.Proofs.ZeroMomentExampleField
+warning: QS/Proofs/ZeroMomentExampleField.lean:117:43: This simp argument is unused:
+  pow_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [nsmul_eq_mul, Nat.cast_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/ZeroMomentExampleField.lean:142:54: Variable name `y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [5884/5967] Replayed QS.Proofs.ZeroMomentExampleBalance
+warning: QS/Proofs/ZeroMomentExampleBalance.lean:67:30: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ZeroMomentExampleBalance.lean:67:30: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QS/Proofs/ZeroMomentExampleBalance.lean:100:55: This simp argument is unused:
+  cross_north_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [cross_apply0, cross_apply1, cross_apply2, inner_zero_right, sub_zero, add_zero, inner_smul_right,
+    inner_eq3, north]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/ZeroMomentExampleBalance.lean:181:17: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Proofs/ZeroMomentExampleBalance.lean:182:20: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Proofs/ZeroMomentExampleBalance.lean:183:17: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [5912/5967] Replayed QS.Proofs.ZeroMomentExampleQuartic
+warning: QS/Proofs/ZeroMomentExampleQuartic.lean:83:15: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/ZeroMomentExampleQuartic.lean:92:15: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/ZeroMomentExampleQuartic.lean:92:47: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/ZeroMomentExampleQuartic.lean:102:15: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/ZeroMomentExampleQuartic.lean:102:47: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/ZeroMomentExampleQuartic.lean:115:15: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/ZeroMomentExampleQuartic.lean:115:47: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/ZeroMomentExampleQuartic.lean:116:6: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.add_apply, smul_eq_mul, fderiv_apply_eq_dirD]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/ZeroMomentExampleQuartic.lean:117:4: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [5930/5967] Replayed QS.Proofs.ZeroMomentExampleFilling
+warning: QS/Proofs/ZeroMomentExampleFilling.lean:94:21: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Proofs/ZeroMomentExampleFilling.lean:193:46: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Proofs/ZeroMomentExampleFilling.lean:194:9: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Proofs/ZeroMomentExampleFilling.lean:194:44: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Proofs/ZeroMomentExampleFilling.lean:195:9: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Proofs/ZeroMomentExampleFilling.lean:195:48: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Proofs/ZeroMomentExampleFilling.lean:196:9: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [5932/5967] Replayed QS.Proofs.ZeroMomentExampleCurrent
+warning: QS/Proofs/ZeroMomentExampleCurrent.lean:46:32: Variable name `y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Proofs/ZeroMomentExampleCurrent.lean:67:54: Variable name `y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Proofs/ZeroMomentExampleCurrent.lean:96:34: Variable name `y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Proofs/ZeroMomentExampleCurrent.lean:96:72: Variable name `y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Proofs/ZeroMomentExampleCurrent.lean:117:78: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ZeroMomentExampleCurrent.lean:117:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QS/Proofs/ZeroMomentExampleCurrent.lean:141:15: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/ZeroMomentExampleCurrent.lean:141:46: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/ZeroMomentExampleCurrent.lean:158:13: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/ZeroMomentExampleCurrent.lean:158:44: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/ZeroMomentExampleCurrent.lean:160:35: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+⚠ [5938/5967] Replayed QS.Proofs.CoreExampleAxisym
+warning: QS/Proofs/CoreExampleAxisym.lean:180:64: This simp argument is unused:
+  vec3_apply0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [field, cross_apply0, cross_apply1, cross_apply2, vec3_apply1, vec3_apply2, fin3_apply0,
+    fin3_apply1, fin3_apply2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleAxisym.lean:180:77: This simp argument is unused:
+  vec3_apply1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [field, cross_apply0, cross_apply1, cross_apply2, vec3_apply0, vec3_apply2, fin3_apply0,
+    fin3_apply1, fin3_apply2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleAxisym.lean:181:6: This simp argument is unused:
+  vec3_apply2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [field, cross_apply0, cross_apply1, cross_apply2, vec3_apply0, vec3_apply1, fin3_apply0,
+    fin3_apply1, fin3_apply2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleAxisym.lean:222:28: This simp argument is unused:
+  vec3_apply0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec3_apply1, vec3_apply2, rotatePoint_apply0, rotatePoint_apply1, rotatePoint_apply2, fin3_apply0,
+    fin3_apply1, fin3_apply2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleAxisym.lean:222:41: This simp argument is unused:
+  vec3_apply1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec3_apply0, vec3_apply2, rotatePoint_apply0, rotatePoint_apply1, rotatePoint_apply2, fin3_apply0,
+    fin3_apply1, fin3_apply2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleAxisym.lean:222:54: This simp argument is unused:
+  vec3_apply2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec3_apply0, vec3_apply1, rotatePoint_apply0, rotatePoint_apply1, rotatePoint_apply2, fin3_apply0,
+    fin3_apply1, fin3_apply2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleAxisym.lean:223:24: This simp argument is unused:
+  rotatePoint_apply2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec3_apply0, vec3_apply1, vec3_apply2, rotatePoint_apply0, rotatePoint_apply1, fin3_apply0,
+    fin3_apply1, fin3_apply2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleAxisym.lean:287:15: This simp argument is unused:
+  vec3_apply0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [fin3_apply0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleAxisym.lean:290:15: This simp argument is unused:
+  vec3_apply1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [fin3_apply1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleAxisym.lean:293:15: This simp argument is unused:
+  vec3_apply2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [fin3_apply2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [5942/5967] Replayed QS.Proofs.CoreExampleStar
+warning: QS/Proofs/CoreExampleStar.lean:297:15: This simp argument is unused:
+  vec3_apply0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec3_apply1, vec3_apply2, fin3_apply0, fin3_apply1, fin3_apply2, PiLp.zero_apply] at h0' h1' h2'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleStar.lean:297:28: This simp argument is unused:
+  vec3_apply1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec3_apply0, vec3_apply2, fin3_apply0, fin3_apply1, fin3_apply2, PiLp.zero_apply] at h0' h1' h2'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleStar.lean:297:41: This simp argument is unused:
+  vec3_apply2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec3_apply0, vec3_apply1, fin3_apply0, fin3_apply1, fin3_apply2, PiLp.zero_apply] at h0' h1' h2'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [5946/5967] Replayed QS.Proofs.CoreExampleBoozer
+warning: QS/Proofs/CoreExampleBoozer.lean:55:15: This simp argument is unused:
+  vec3_apply0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec3_apply1, vec3_apply2, fin3_apply0, fin3_apply1, fin3_apply2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleBoozer.lean:55:28: This simp argument is unused:
+  vec3_apply1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec3_apply0, vec3_apply2, fin3_apply0, fin3_apply1, fin3_apply2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleBoozer.lean:55:41: This simp argument is unused:
+  vec3_apply2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec3_apply0, vec3_apply1, fin3_apply0, fin3_apply1, fin3_apply2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleBoozer.lean:118:13: This simp argument is unused:
+  vec3_apply0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec3_apply1, vec3_apply2, fin3_apply0, fin3_apply1, fin3_apply2, PiLp.zero_apply] at h0' h1' h2'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleBoozer.lean:118:26: This simp argument is unused:
+  vec3_apply1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec3_apply0, vec3_apply2, fin3_apply0, fin3_apply1, fin3_apply2, PiLp.zero_apply] at h0' h1' h2'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleBoozer.lean:118:39: This simp argument is unused:
+  vec3_apply2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec3_apply0, vec3_apply1, fin3_apply0, fin3_apply1, fin3_apply2, PiLp.zero_apply] at h0' h1' h2'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleBoozer.lean:143:4: This simp argument is unused:
+  fin3_apply2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [field, hZ, hP, hqx, vec3_apply0, vec3_apply1, vec3_apply2, fin3_apply0, fin3_apply1, mul_zero,
+    zero_mul, sub_zero, zero_add, zero_div]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleBoozer.lean:143:27: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [field, hZ, hP, hqx, vec3_apply0, vec3_apply1, vec3_apply2, fin3_apply0, fin3_apply1, fin3_apply2,
+    mul_zero, sub_zero, zero_add, zero_div]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [5954/5967] Replayed QS.Proofs.ZeroMomentExampleStar
+warning: QS/Proofs/ZeroMomentExampleStar.lean:110:8: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/ZeroMomentExampleStar.lean:304:13: This simp argument is unused:
+  vec3_apply0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec3_apply1, vec3_apply2, fin3_apply0, fin3_apply1, fin3_apply2, PiLp.zero_apply] at h0' h1' h2'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/ZeroMomentExampleStar.lean:304:26: This simp argument is unused:
+  vec3_apply1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec3_apply0, vec3_apply2, fin3_apply0, fin3_apply1, fin3_apply2, PiLp.zero_apply] at h0' h1' h2'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/ZeroMomentExampleStar.lean:304:39: This simp argument is unused:
+  vec3_apply2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec3_apply0, vec3_apply1, fin3_apply0, fin3_apply1, fin3_apply2, PiLp.zero_apply] at h0' h1' h2'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [5960/5967] Replayed QS.Proofs.ZeroMomentExampleLeaf
+warning: QS/Proofs/ZeroMomentExampleLeaf.lean:155:13: This simp argument is unused:
+  vec3_apply0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec3_apply1, vec3_apply2, fin3_apply0, fin3_apply1, fin3_apply2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/ZeroMomentExampleLeaf.lean:155:26: This simp argument is unused:
+  vec3_apply1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec3_apply0, vec3_apply2, fin3_apply0, fin3_apply1, fin3_apply2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/ZeroMomentExampleLeaf.lean:155:39: This simp argument is unused:
+  vec3_apply2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec3_apply0, vec3_apply1, fin3_apply0, fin3_apply1, fin3_apply2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [5966/5967] Built QS.Tests.ReplaySolution (7.0s)
+Build completed successfully (5967 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, QS.ZeroHessianMoments_witness.proof, QS.ZeroHessianRotation_witness_quartic.proof, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from QS.Tests.ReplaySolution
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 46481 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 46480 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 46480 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Elapsed 641.77 s
+All six kernels accepted M236 4ffe64a1e561d4d19410c9241cb61112676b36f0.
+rc=0 end 2026-12-14T17:14:21-05:00
