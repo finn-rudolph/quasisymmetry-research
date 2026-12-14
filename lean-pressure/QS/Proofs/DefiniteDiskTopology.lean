@@ -121,7 +121,7 @@ theorem mem_ball_of_psi {z : ℝ × ℝ} {ρ : ℝ} (hρ : 0 < ρ) (hz : ψ z < 
   · exact abs_lt_of_sq_lt_sq (by nlinarith [sq_nonneg z.1]) hρ.le
 
 /-- **Points of small flux lie in any open set around the axis.** -/
-theorem eventually_mem (h : IsRawDisk U B p κ d) (hc : RawCore Γ Φ K Ψ ε d) {O : Set E3}
+theorem eventually_mem (h : IsRawDisk U B p κ d) (hcore : Set.range d.axis = Γ) {O : Set E3}
     (hO : IsOpen O) (hΓ : Γ ⊆ O) : ∃ η > 0, ∀ y ∈ d.domain, ψ y.2 < η → d.X y ∈ O := by
   set N := d.domain ∩ d.X ⁻¹' O with hNdef
   have hN : IsOpen N := h.smooth.continuousOn.isOpen_inter_preimage (isOpen_domain d) hO
@@ -130,7 +130,7 @@ theorem eventually_mem (h : IsRawDisk U B p κ d) (hc : RawCore Γ Φ K Ψ ε d)
     rw [Set.mem_singleton_iff] at hz
     subst hz
     refine ⟨axis_mem_domain h.flux_pos l, hΓ ?_⟩
-    rw [← hc.core]
+    rw [← hcore]
     exact ⟨l, rfl⟩
   obtain ⟨u, v, -, hv, hIu, h0v, huv⟩ :=
     generalized_tube_lemma isCompact_Icc isCompact_singleton hN hsub

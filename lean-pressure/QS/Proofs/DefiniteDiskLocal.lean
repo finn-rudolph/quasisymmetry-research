@@ -1,0 +1,375 @@
+module
+
+public import QS.Proofs.DefiniteDiskRaw
+import QS.Proofs.DefiniteDiskScale
+import QS.Proofs.DefiniteDiskLevels
+import QS.Proofs.DefiniteDiskTopology
+import QS.Proofs.PrimitiveRankLabel
+import QS.Lib.Vector3
+import QS.Lib.FrenetCross
+import Mathlib.Analysis.Calculus.ContDiff.Comp
+import Mathlib.Analysis.Calculus.FDeriv.Comp
+import Mathlib.Analysis.Calculus.Deriv.Prod
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Topology.Order.IntermediateValue
+
+/-! Lane M246. The local disk: the clauses of a raw disk that the construction must supply.
+
+`IsLocalDisk` drops from `IsRawDisk ∧ RawCore` everything that follows from the rest and the core
+data of 05 and the signed label of 06:
+
+* the axis is smooth and closed (`smooth_axis_of`, `closed_axis_of`), from the position map;
+* `S = (G + ωI)/b²` (`jacobian_of`): `|B|² = B·W/S` and `B·W = G + ω(u² + v²)J = G + ωI`;
+* `g X_l = K(X)` (`generator_of`): differentiate `X(l + gt, z) = Φ_t X(l, z)` at `t = 0`;
+* `d(Ψ∘X) = w(ψ)(u du + v dv)` (`primitive_of`): `∇Ψ = B × K = (g/S) W × X_l`;
+* the axis is all of `Γ` once one axis point is (`core_of`), by the orbit clause of 05;
+* `ε w > 0` on `[0, δ)` (`sign_of`): `w` has no zero, so one sign; the other sign would make
+  `ε(Ψ - Ψ₀)` negative on small levels, against the signed label of 06.
+
+`exists_local_disk` is the open construction; `exists_raw_core` follows. -/
+
+@[expose] public section
+
+namespace QS.DefiniteDisk
+
+open BoozerDisk
+open scoped ContDiff Topology
+
+/-- What the local construction of X162/geometry §4 must provide, in the original units. -/
+structure IsLocalDisk (U Γ : Set E3) (B : E3 → E3) (p : E3 → ℝ) (Φ : ℝ → E3 → E3) (κ : ℝ)
+    (d : BoozerDisk) : Prop where
+  flux_pos : 0 < d.δ
+  g_pos : 0 < d.g
+  smooth : ContDiffOn ℝ ∞ d.X d.domain
+  image : d.X '' d.domain ⊆ U
+  fibers : ∀ y ∈ d.domain, ∀ y' ∈ d.domain,
+    d.X y = d.X y' ↔ y.2 = y'.2 ∧ ∃ a : ℤ, y.1 - y'.1 = (a : ℝ) * d.period
+  positive : ∀ y ∈ d.domain, 0 < d.S y
+  base : d.X (0, 0) ∈ Γ
+  action : ∀ z ∈ d.disk, ∀ l t : ℝ, d.X (l + d.g * t, z) = Φ t (d.X (l, z))
+  unit_speed : ∀ l : ℝ, ‖deriv d.axis l‖ = 1
+  curvature_pos : ∀ l : ℝ, 0 < Frenet.curvature d.axis l
+  smooth_strength : ContDiffOn ℝ ∞ d.b d.disk
+  strength_pos : ∀ z ∈ d.disk, 0 < d.b z
+  linear_strength : ∀ z : ℝ × ℝ, fderiv ℝ d.b 0 z = κ * z.1
+  smooth_radial : ContDiffOn ℝ ∞ d.β d.domain
+  periodic : ∀ z ∈ d.disk, Function.Periodic (fun l => d.β (l, z)) d.period
+  smooth_G : ContDiffOn ℝ ∞ d.G d.fluxes
+  smooth_I : ContDiffOn ℝ ∞ d.I d.fluxes
+  smooth_J : ContDiffOn ℝ ∞ d.J d.fluxes
+  smooth_speed : ContDiffOn ℝ ∞ d.omega d.fluxes
+  smooth_pressure : ContDiffOn ℝ ∞ d.pPhys d.fluxes
+  angular_factor : ∀ h ∈ d.fluxes, d.I h = 2 * h * d.J h
+  transverse : ∀ h ∈ d.fluxes, d.w h ≠ 0
+  strength : ∀ y ∈ d.domain, ‖B (d.X y)‖ = d.b y.2
+  pressure : ∀ y ∈ d.domain, p (d.X y) = d.pPhys (ψ y.2)
+  contravariant : ∀ y ∈ d.domain, B (d.X y) = (d.S y)⁻¹ • d.W y
+  longitudinal : ∀ y ∈ d.domain, inner ℝ (B (d.X y)) (d.Xl y) = d.G (ψ y.2)
+  covariant_u : ∀ y ∈ d.domain,
+    inner ℝ (B (d.X y)) (d.Xu y) = y.2.1 * d.β y - y.2.2 * d.J (ψ y.2)
+  covariant_v : ∀ y ∈ d.domain,
+    inner ℝ (B (d.X y)) (d.Xv y) = y.2.2 * d.β y + y.2.1 * d.J (ψ y.2)
+
+variable {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {Φ : ℝ → E3 → E3}
+  {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ} {F₀ A₀ Ψ₀ ε κ : ℝ} {d : BoozerDisk}
+
+/-! ### The axis -/
+
+theorem smooth_axis_of (hX : ContDiffOn ℝ ∞ d.X d.domain) (hδ : 0 < d.δ) :
+    ContDiff ℝ ∞ d.axis := by
+  have hc : ContDiff ℝ ∞ (fun l : ℝ => ((l, 0) : ℝ × ℝ × ℝ)) := contDiff_id.prodMk contDiff_const
+  exact hX.comp_contDiff hc (fun l => axis_mem_domain hδ l)
+
+theorem closed_axis_of (hX : ContDiffOn ℝ ∞ d.X d.domain) (hδ : 0 < d.δ) (hg : 0 < d.g)
+    (hfib : ∀ y ∈ d.domain, ∀ y' ∈ d.domain,
+      d.X y = d.X y' ↔ y.2 = y'.2 ∧ ∃ a : ℤ, y.1 - y'.1 = (a : ℝ) * d.period)
+    (hunit : ∀ l : ℝ, ‖deriv d.axis l‖ = 1) : IsClosedCurve d.axis d.period where
+  period_pos := by unfold period; positivity
+  periodic l := by
+    show d.X (l + d.period, 0) = d.X (l, 0)
+    rw [hfib _ (axis_mem_domain hδ _) _ (axis_mem_domain hδ _)]
+    exact ⟨rfl, 1, by push_cast; ring⟩
+  contDiff := (smooth_axis_of hX hδ).of_le (by simp)
+  injOn l hl l' hl' heq := by
+    obtain ⟨-, k, hk⟩ := (hfib _ (axis_mem_domain hδ l) _ (axis_mem_domain hδ l')).1 heq
+    have hP : 0 < d.period := by unfold period; positivity
+    have h1 : -d.period < (k : ℝ) * d.period := by rw [← hk]; linarith [hl.1, hl'.2]
+    have h2 : (k : ℝ) * d.period < d.period := by rw [← hk]; linarith [hl.2, hl'.1]
+    have hk1 : (k : ℝ) < 1 := by
+      by_contra hc
+      push Not at hc
+      nlinarith
+    have hk2 : (-1 : ℝ) < k := by
+      by_contra hc
+      push Not at hc
+      nlinarith
+    have hk0 : k = 0 := by
+      have e1 : k < 1 := by exact_mod_cast hk1
+      have e2 : -1 < k := by exact_mod_cast hk2
+      omega
+    rw [hk0] at hk
+    simp only [Int.cast_zero, zero_mul] at hk
+    linarith
+  deriv_ne_zero l := by
+    intro h0
+    have := hunit l
+    rw [h0, norm_zero] at this
+    exact zero_ne_one this
+
+theorem core_of (hδ : 0 < d.δ) (hg : 0 < d.g) (hbase : d.X (0, 0) ∈ Γ)
+    (haction : ∀ z ∈ d.disk, ∀ l t : ℝ, d.X (l + d.g * t, z) = Φ t (d.X (l, z)))
+    (horbit : ∀ x ∈ Γ, Set.range (fun v => Φ v x) = Γ) : Set.range d.axis = Γ := by
+  rw [← horbit _ hbase]
+  ext x
+  constructor
+  · rintro ⟨l, rfl⟩
+    refine ⟨l / d.g, ?_⟩
+    show Φ (l / d.g) (d.X (0, 0)) = d.X (l, 0)
+    rw [← haction 0 (zero_mem_disk hδ) 0 (l / d.g)]
+    congr 1
+    rw [mul_div_cancel₀ l hg.ne', zero_add]
+  · rintro ⟨t, rfl⟩
+    refine ⟨d.g * t, ?_⟩
+    show d.X (d.g * t, 0) = Φ t (d.X (0, 0))
+    rw [← haction 0 (zero_mem_disk hδ) 0 t, zero_add]
+
+/-! ### The Jacobian -/
+
+theorem jacobian_of {y : ℝ × ℝ × ℝ} (hS : 0 < d.S y) (hb : 0 < d.b y.2)
+    (hstr : ‖B (d.X y)‖ = d.b y.2) (hcon : B (d.X y) = (d.S y)⁻¹ • d.W y)
+    (hlong : inner ℝ (B (d.X y)) (d.Xl y) = d.G (ψ y.2))
+    (hcu : inner ℝ (B (d.X y)) (d.Xu y) = y.2.1 * d.β y - y.2.2 * d.J (ψ y.2))
+    (hcv : inner ℝ (B (d.X y)) (d.Xv y) = y.2.2 * d.β y + y.2.1 * d.J (ψ y.2))
+    (hI : d.I (ψ y.2) = 2 * ψ y.2 * d.J (ψ y.2)) :
+    d.S y = (d.G (ψ y.2) + d.omega (ψ y.2) * d.I (ψ y.2)) / d.b y.2 ^ 2 := by
+  have hBW : inner ℝ (B (d.X y)) (d.W y) =
+      d.G (ψ y.2) + d.omega (ψ y.2) * d.I (ψ y.2) := by
+    rw [W, inner_add_right, real_inner_smul_right, inner_sub_right, real_inner_smul_right,
+      real_inner_smul_right, hlong, hcu, hcv, hI]
+    simp only [ψ, q]
+    ring
+  have hBB : inner ℝ (B (d.X y)) (B (d.X y)) =
+      inner ℝ (B (d.X y)) ((d.S y)⁻¹ • d.W y) := by
+    rw [← hcon]
+  rw [real_inner_self_eq_norm_sq, hstr, real_inner_smul_right, hBW] at hBB
+  rw [eq_div_iff (pow_pos hb 2).ne', hBB]
+  field_simp
+
+/-! ### The generator and the primitive -/
+
+theorem generator_of (hX : ContDiffOn ℝ ∞ d.X d.domain) (hact : IsFreeCircleAction U Φ K)
+    (himg : d.X '' d.domain ⊆ U)
+    (haction : ∀ z ∈ d.disk, ∀ l t : ℝ, d.X (l + d.g * t, z) = Φ t (d.X (l, z)))
+    {y : ℝ × ℝ × ℝ} (hy : y ∈ d.domain) : d.g • d.Xl y = K (d.X y) := by
+  have hd : DifferentiableAt ℝ d.X y :=
+    (hX.differentiableOn (by simp)).differentiableAt ((isOpen_domain d).mem_nhds hy)
+  have hc : HasDerivAt (fun t : ℝ => ((y.1 + d.g * t, y.2) : ℝ × ℝ × ℝ))
+      ((d.g, 0) : ℝ × ℝ × ℝ) 0 := by
+    have h1 := ((hasDerivAt_id' (0 : ℝ)).const_mul d.g).const_add y.1
+    exact (h1.prodMk (hasDerivAt_const (0 : ℝ) y.2)).congr_deriv (by ext <;> simp)
+  have hy0 : ((y.1 + d.g * 0, y.2) : ℝ × ℝ × ℝ) = y := by simp
+  have hd' : HasFDerivAt d.X (fderiv ℝ d.X y) ((y.1 + d.g * 0, y.2) : ℝ × ℝ × ℝ) := by
+    rw [hy0]; exact hd.hasFDerivAt
+  have h1 := hd'.comp_hasDerivAt (0 : ℝ) hc
+  have hfun : (d.X ∘ fun t : ℝ => ((y.1 + d.g * t, y.2) : ℝ × ℝ × ℝ)) =
+      fun t => Φ t (d.X y) := by
+    funext t
+    exact haction y.2 hy.2 y.1 t
+  rw [hfun] at h1
+  have hU : d.X y ∈ U := himg ⟨y, hy, rfl⟩
+  have h2 := hact.velocity (d.X y) hU 0
+  rw [hact.zero _ hU] at h2
+  have h3 := h1.unique h2
+  rw [← h3]
+  have : ((d.g, 0) : ℝ × ℝ × ℝ) = d.g • ((1, 0, 0) : ℝ × ℝ × ℝ) := by ext <;> simp
+  rw [this, map_smul]
+  rfl
+
+/-- The triple-product identity behind `primitive_of`. -/
+theorem inner_cross_W (a b c : E3) (hS : inner ℝ a (cross b c) ≠ 0) (om u v α v₁ v₂ v₃ : ℝ) :
+    inner ℝ (cross ((inner ℝ a (cross b c))⁻¹ • (c + om • (u • b - v • a))) (α • c))
+      (v₁ • c + v₂ • a + v₃ • b) = α * om * (u * v₂ + v * v₃) := by
+  set S := inner ℝ a (cross b c) with hSdef
+  have e1 : inner ℝ (cross b c) c = 0 := inner_cross_self_right b c
+  have e2 : inner ℝ (cross b c) a = S := by rw [real_inner_comm]
+  have e3 : inner ℝ (cross b c) b = 0 := inner_cross_self_left b c
+  have e4 : inner ℝ (cross a c) c = 0 := inner_cross_self_right a c
+  have e5 : inner ℝ (cross a c) a = 0 := inner_cross_self_left a c
+  have e6 : inner ℝ (cross a c) b = -S := by
+    rw [inner_cross_eq, cross_swap c b, inner_neg_right]
+  have hcc : cross c c = 0 := cross_self_eq_zero c
+  rw [cross_smul_left, cross_smul_right, cross_add_left, cross_smul_left, cross_sub_left,
+    cross_smul_left, cross_smul_left, hcc, zero_add]
+  simp only [inner_smul_left, inner_add_right, inner_sub_left,
+    real_inner_smul_right, e1, e2, e3, e4, e5, e6, RCLike.conj_to_real]
+  field_simp
+  ring
+
+theorem primitive_of (hΨ : IsActionPrimitive U B K Ψ) (hU : IsOpen U)
+    (hX : ContDiffOn ℝ ∞ d.X d.domain) (himg : d.X '' d.domain ⊆ U)
+    (hgen : ∀ y ∈ d.domain, d.g • d.Xl y = K (d.X y))
+    (hcon : ∀ y ∈ d.domain, B (d.X y) = (d.S y)⁻¹ • d.W y) (hpos : ∀ y ∈ d.domain, 0 < d.S y)
+    {y : ℝ × ℝ × ℝ} (hy : y ∈ d.domain) (v : ℝ × ℝ × ℝ) :
+    fderiv ℝ (Ψ ∘ d.X) y v = d.w (ψ y.2) * (y.2.1 * v.2.1 + y.2.2 * v.2.2) := by
+  have hXy : d.X y ∈ U := himg ⟨y, hy, rfl⟩
+  have hΨd : DifferentiableAt ℝ Ψ (d.X y) :=
+    (hΨ.smooth.differentiableOn (by simp)).differentiableAt (hU.mem_nhds hXy)
+  have hd : DifferentiableAt ℝ d.X y :=
+    (hX.differentiableOn (by simp)).differentiableAt ((isOpen_domain d).mem_nhds hy)
+  rw [fderiv_comp y hΨd hd, ContinuousLinearMap.comp_apply, fderiv_eq_inner_gradient,
+    hΨ.gradient_eq _ hXy, fderiv_X_apply, ← hgen y hy, hcon y hy, W, S]
+  rw [inner_cross_W _ _ _ (hpos y hy).ne']
+  simp only [w]
+
+/-! ### The sign -/
+
+theorem const_sign {c : ℝ → ℝ} {S : Set ℝ} (hS : IsPreconnected S) (hc : ContinuousOn c S)
+    (h0 : ∀ x ∈ S, c x ≠ 0) : (∀ x ∈ S, 0 < c x) ∨ (∀ x ∈ S, c x < 0) := by
+  by_contra hcon
+  push Not at hcon
+  obtain ⟨⟨x, hx, hx0⟩, ⟨y, hy, hy0⟩⟩ := hcon
+  have hx' : c x < 0 := lt_of_le_of_ne hx0 (h0 x hx)
+  have hy' : 0 < c y := lt_of_le_of_ne hy0 (h0 y hy).symm
+  obtain ⟨z, hz, hz0⟩ := hS.intermediate_value hx hy hc ⟨hx'.le, hy'.le⟩
+  exact h0 z hz hz0
+
+/-- `ε w > 0`: the speed has one sign, and the signed label of 06 fixes it. -/
+theorem sign_of (hF : IsAngularFilling U Γ B p s I)
+    (hC : HasCoreData U Γ B p s I Φ K Ψ A a F₀ A₀ Ψ₀) (hsig : HasPrimitiveSignature Γ K Ψ 2 ε)
+    (h : IsRawDisk U B p κ d) (hcore : Set.range d.axis = Γ)
+    (hprim : ∀ y ∈ d.domain, ∀ v : ℝ × ℝ × ℝ,
+      fderiv ℝ (Ψ ∘ d.X) y v = d.w (ψ y.2) * (y.2.1 * v.2.1 + y.2.2 * v.2.2)) :
+    ∀ h ∈ d.fluxes, 0 < ε * d.w h := by
+  have hcont : ContinuousOn (fun h => ε * d.w h) d.fluxes :=
+    continuousOn_const.mul (continuousOn_const.mul h.smooth_speed.continuousOn)
+  have hne : ∀ h ∈ d.fluxes, ε * d.w h ≠ 0 := by
+    intro hh hm
+    have hε0 : ε ≠ 0 := by rcases hsig.sign with h' | h' <;> rw [h'] <;> norm_num
+    exact mul_ne_zero hε0 (h.transverse hh hm)
+  rcases const_sign (convex_Ico 0 d.δ).isPreconnected hcont hne with hpos | hneg
+  · exact hpos
+  exfalso
+  -- the other sign: `-ε (Ψ - Ψ₀)` increases from the core
+  have hf : IsFluxFunction d (Ψ ∘ d.X) :=
+    ⟨fun y hy => ((hC.extended.primitive.smooth.differentiableOn (by simp)).differentiableAt
+      (hF.equilibrium.isOpen.mem_nhds (h.image ⟨y, hy, rfl⟩))).comp y
+      ((h.smooth.differentiableOn (by simp)).differentiableAt ((isOpen_domain d).mem_nhds hy)),
+     hprim⟩
+  have hmono := strictMonoOn_level (ε := -ε) hf (fun hh hm => by
+    have := hneg hh hm
+    linarith)
+  obtain ⟨t₁, ht₁, g, AP, P, δ₁, -, -, -, hu, -⟩ :=
+    QS.PrimitiveRank.signedLabel U Γ B p s I hF Φ K Ψ A a F₀ A₀ Ψ₀ hC 2 ε hsig (by norm_num)
+  obtain ⟨η, hη, hηO⟩ := eventually_mem h hcore isOpen_interior (hF.enclosed t₁ ht₁).2
+  set hh := min η d.δ / 2 with hhdef
+  have hmin : 0 < min η d.δ := lt_min hη h.flux_pos
+  have hhpos : 0 < hh := by positivity
+  have hhη : hh < η := by have := min_le_left η d.δ; linarith
+  have hhδ : hh < d.δ := by have := min_le_right η d.δ; linarith
+  have hfx : hh ∈ d.fluxes := ⟨hhpos.le, hhδ⟩
+  have h0 : (0 : ℝ) ∈ d.fluxes := ⟨le_rfl, h.flux_pos⟩
+  have hm := hmono h0 hfx hhpos
+  simp only at hm
+  -- the value on the axis
+  have hval0 : levelValue (Ψ ∘ d.X) 0 = Ψ₀ := by
+    show Ψ (d.X (0, (Real.sqrt (2 * 0), 0))) = Ψ₀
+    have hX0 : d.X (0, (Real.sqrt (2 * 0), 0)) ∈ Γ := by
+      rw [← hcore]
+      exact ⟨0, by simp [axis]; rfl⟩
+    exact hC.value _ hX0
+  -- the value on a small level from the signed label
+  have hray : ((0 : ℝ), ((Real.sqrt (2 * hh), 0) : ℝ × ℝ)) ∈ d.domain :=
+    ⟨trivial, sqrt_mem_disk hfx⟩
+  have hψ : ψ (((0 : ℝ), ((Real.sqrt (2 * hh), 0) : ℝ × ℝ)) : ℝ × ℝ × ℝ).2 = hh :=
+    psi_sqrt hhpos.le
+  have hXU : d.X (0, (Real.sqrt (2 * hh), 0)) ∈ U := h.image ⟨_, hray, rfl⟩
+  have hXΓ : d.X (0, (Real.sqrt (2 * hh), 0)) ∉ Γ := by
+    rw [← hcore]
+    rintro ⟨l, hl⟩
+    have h1 := ((h.fibers _ hray (l, 0) (axis_mem_domain h.flux_pos l)).1 hl.symm).1
+    have h2 : ψ (((0 : ℝ), ((Real.sqrt (2 * hh), 0) : ℝ × ℝ)) : ℝ × ℝ × ℝ).2 = 0 := by
+      rw [h1]; simp [ψ, q]
+    rw [hψ] at h2
+    exact hhpos.ne' h2
+  have hin := interior_subset (hηO _ hray (by rw [hψ]; exact hhη))
+  have hupos := (hu _ ⟨hin, hXΓ⟩).1
+  simp only at hupos
+  have : ε * (levelValue (Ψ ∘ d.X) hh - Ψ₀) > 0 := hupos
+  rw [← hval0] at this
+  linarith
+
+/-! ### From the local disk to the raw disk -/
+
+theorem isRawDisk_of_local (h : IsLocalDisk U Γ B p Φ κ d) : IsRawDisk U B p κ d where
+  flux_pos := h.flux_pos
+  g_pos := h.g_pos
+  smooth := h.smooth
+  image := h.image
+  fibers := h.fibers
+  positive := h.positive
+  closed_axis := closed_axis_of h.smooth h.flux_pos h.g_pos h.fibers h.unit_speed
+  smooth_axis := smooth_axis_of h.smooth h.flux_pos
+  unit_speed := h.unit_speed
+  curvature_pos := h.curvature_pos
+  smooth_strength := h.smooth_strength
+  strength_pos := h.strength_pos
+  linear_strength := h.linear_strength
+  smooth_radial := h.smooth_radial
+  periodic := h.periodic
+  smooth_G := h.smooth_G
+  smooth_I := h.smooth_I
+  smooth_J := h.smooth_J
+  smooth_speed := h.smooth_speed
+  smooth_pressure := h.smooth_pressure
+  angular_factor := h.angular_factor
+  transverse := h.transverse
+  strength := h.strength
+  pressure := h.pressure
+  contravariant := h.contravariant
+  jacobian y hy := jacobian_of (h.positive y hy) (h.strength_pos _ hy.2) (h.strength y hy)
+    (h.contravariant y hy) (h.longitudinal y hy) (h.covariant_u y hy) (h.covariant_v y hy)
+    (h.angular_factor _ ⟨by simp only [ψ, q]; positivity, hy.2⟩)
+  longitudinal := h.longitudinal
+  covariant_u := h.covariant_u
+  covariant_v := h.covariant_v
+
+theorem rawCore_of_local (hF : IsAngularFilling U Γ B p s I)
+    (hC : HasCoreData U Γ B p s I Φ K Ψ A a F₀ A₀ Ψ₀) (hsig : HasPrimitiveSignature Γ K Ψ 2 ε)
+    (h : IsLocalDisk U Γ B p Φ κ d) : RawCore Γ Φ K Ψ ε d := by
+  have hcore := core_of h.flux_pos h.g_pos h.base h.action hC.orbit
+  have hgen : ∀ y ∈ d.domain, d.g • d.Xl y = K (d.X y) := fun y hy =>
+    generator_of h.smooth hC.extended.action h.image h.action hy
+  have hprim : ∀ y ∈ d.domain, ∀ v : ℝ × ℝ × ℝ,
+      fderiv ℝ (Ψ ∘ d.X) y v = d.w (ψ y.2) * (y.2.1 * v.2.1 + y.2.2 * v.2.2) := fun y hy v =>
+    primitive_of hC.extended.primitive hF.equilibrium.isOpen h.smooth h.image hgen
+      h.contravariant h.positive hy v
+  exact ⟨hcore, h.action, hgen, hprim,
+    sign_of hF hC hsig (isRawDisk_of_local h) hcore hprim⟩
+
+/-- **Open.** The local construction of X162/geometry §4 and X164/audit §3 in the original units:
+a product section with `K = ∂_φ`, Morse coordinates with `Ψ - Ψ₀ = ε|z|²/2`, the angular
+corrections of density and longitudinal velocity by rotation integrals, the flux radius
+`√(2ψ)(cos θ, sin θ)`, the arclength `l = gφ`, the smooth division `β` of the covariant form, and
+a constant rotation of `z` making `db(0)` a positive multiple of `du`. -/
+theorem exists_local_disk :
+    ∀ (U Γ : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ),
+      IsAngularFilling U Γ B p s I →
+        ∀ (Φ : ℝ → E3 → E3) (K : E3 → E3) (Ψ : E3 → ℝ) (A a : ℝ → ℝ) (F₀ A₀ Ψ₀ ε : ℝ),
+          HasCoreData U Γ B p s I Φ K Ψ A a F₀ A₀ Ψ₀ →
+          HasPrimitiveSignature Γ K Ψ 2 ε →
+            ∃ (κ : ℝ) (d : BoozerDisk), 0 < κ ∧ IsLocalDisk U Γ B p Φ κ d := sorry
+
+/-- The raw disk with its local covering data, from the local construction. -/
+theorem exists_raw_core :
+    ∀ (U Γ : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ),
+      IsAngularFilling U Γ B p s I →
+        ∀ (Φ : ℝ → E3 → E3) (K : E3 → E3) (Ψ : E3 → ℝ) (A a : ℝ → ℝ) (F₀ A₀ Ψ₀ ε : ℝ),
+          HasCoreData U Γ B p s I Φ K Ψ A a F₀ A₀ Ψ₀ →
+          HasPrimitiveSignature Γ K Ψ 2 ε →
+            ∃ (κ : ℝ) (d : BoozerDisk), 0 < κ ∧ IsRawDisk U B p κ d ∧ RawCore Γ Φ K Ψ ε d := by
+  intro U Γ B p s I hF Φ K Ψ A a F₀ A₀ Ψ₀ ε hC hsig
+  obtain ⟨κ, d, hκ, h⟩ := exists_local_disk U Γ B p s I hF Φ K Ψ A a F₀ A₀ Ψ₀ ε hC hsig
+  exact ⟨κ, d, hκ, isRawDisk_of_local h, rawCore_of_local hF hC hsig h⟩
+
+end QS.DefiniteDisk

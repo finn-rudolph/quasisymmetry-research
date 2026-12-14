@@ -5,6 +5,7 @@ public import QS.Proofs.DefiniteDiskLevels
 import QS.Proofs.DefiniteDiskScale
 import QS.Proofs.DefiniteDiskTopology
 import QS.Proofs.PrimitiveRankLabel
+import QS.Proofs.DefiniteDiskLocal
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Topology.Connected.Basic
@@ -24,7 +25,8 @@ after shrinking the flux interval to `[0, δ')`. The ingredients:
 * `t` is onto `I ∩ (-∞, t(δ'))` by the intermediate value theorem, since small flux lies in
   `inside τ'` for every `τ' ∈ I` (`shrinking` in the form `enclosed`).
 
-`exists_raw_disk` then follows from the open local construction `exists_raw_core`. -/
+`exists_raw_disk` then follows from `exists_raw_core` (`DefiniteDiskLocal`), that is from the open
+local construction `exists_local_disk`. -/
 
 @[expose] public section
 
@@ -81,7 +83,7 @@ theorem exists_leaves (hF : IsAngularFilling U Γ B p s I)
   have hmonoG := strictMonoOn_level hf hc.sign
   have hinjG := injOn_level hf hc.sign
   -- small flux lies inside t₁
-  obtain ⟨η, hη, hηO⟩ := eventually_mem h hc isOpen_interior (hF.enclosed t₁ ht₁).2
+  obtain ⟨η, hη, hηO⟩ := eventually_mem h hc.core isOpen_interior (hF.enclosed t₁ ht₁).2
   have hfl : ∀ y ∈ d.domain, ψ y.2 ∈ d.fluxes := fun y hy =>
     ⟨by simp only [ψ, q]; positivity, hy.2⟩
   have hpt : ∀ y ∈ d.domain, 0 < ψ y.2 → ψ y.2 < η →
@@ -149,7 +151,7 @@ theorem exists_leaves (hF : IsAngularFilling U Γ B p s I)
     have hτ'I : τ - r / 2 ∈ I := hball (by
       rw [Metric.mem_ball, Real.dist_eq, abs_lt]
       constructor <;> linarith)
-    obtain ⟨η', hη', hη'O⟩ := eventually_mem h hc isOpen_interior
+    obtain ⟨η', hη', hη'O⟩ := eventually_mem h hc.core isOpen_interior
       (hF.enclosed (τ - r / 2) hτ'I).2
     set h₁ := min η' δ' / 2 with hh₁def
     have hmin' : 0 < min η' δ' := lt_min hη' hδ'pos

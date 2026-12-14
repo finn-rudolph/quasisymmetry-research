@@ -14,10 +14,9 @@ the original axis and the original flux `ψ = |z|²/2` of `B` divided by `2π`.
 generator, primitive and leaves themselves. The speed `g = A₀/b(0)` and `b(0)² = F₀` are consequences
 (`DefiniteDiskScale`).
 
-The local geometric construction of X162/geometry §4 and X164/audit §3 (product section, Morse
-normal form of the signed primitive, the two angular corrections, the flux radius, smooth division
-of the covariant form) is the open lemma `exists_raw_core`. The leaves are added in
-`DefiniteDiskLeaves` after shrinking the disk. -/
+`RawCore` is `RawCovers` without the leaves. The local geometric construction of X162/geometry §4
+and X164/audit §3 is the open lemma `exists_local_disk` (`DefiniteDiskLocal`), which yields a raw
+disk with its `RawCore`; the leaves are added in `DefiniteDiskLeaves` after shrinking the disk. -/
 
 @[expose] public section
 
@@ -86,19 +85,5 @@ structure RawCore (Γ : Set E3) (Φ : ℝ → E3 → E3) (K : E3 → E3) (Ψ : E
   primitive : ∀ y ∈ d.domain, ∀ v : ℝ × ℝ × ℝ,
     fderiv ℝ (Ψ ∘ d.X) y v = d.w (ψ y.2) * (y.2.1 * v.2.1 + y.2.2 * v.2.2)
   sign : ∀ h ∈ d.fluxes, 0 < ε * d.w h
-
-/-- **Open.** The direct definite Boozer disk of X162/geometry §4 and X164/audit §3 in the original
-units, without the leaves: a product section with `K = ∂_φ`, Morse coordinates with
-`Ψ - Ψ₀ = ε|z|²/2`, the angular corrections of density and longitudinal velocity by rotation
-integrals, the flux radius `√(2ψ)(cos θ, sin θ)`, the arclength `l = gφ`, the smooth division `β`
-of the covariant form, and a constant rotation of `z` making `db(0)` a positive multiple of `du`.
-The coverage of the complete small leaves is proved from this (`DefiniteDiskLeaves`). -/
-theorem exists_raw_core :
-    ∀ (U Γ : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ),
-      IsAngularFilling U Γ B p s I →
-        ∀ (Φ : ℝ → E3 → E3) (K : E3 → E3) (Ψ : E3 → ℝ) (A a : ℝ → ℝ) (F₀ A₀ Ψ₀ ε : ℝ),
-          HasCoreData U Γ B p s I Φ K Ψ A a F₀ A₀ Ψ₀ →
-          HasPrimitiveSignature Γ K Ψ 2 ε →
-            ∃ (κ : ℝ) (d : BoozerDisk), 0 < κ ∧ IsRawDisk U B p κ d ∧ RawCore Γ Φ K Ψ ε d := sorry
 
 end QS.DefiniteDisk

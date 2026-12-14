@@ -9,8 +9,8 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 `DefiniteDisk.exists_raw_disk` gives a Boozer disk of the given equilibrium in its own units, with
 strength gradient `κ du` at the center, `κ > 0`, and the complete small leaves. It is proved from
-the open local construction `DefiniteDisk.exists_raw_core` (DefiniteDiskRaw) by shrinking the flux
-interval (DefiniteDiskLeaves). With
+the open local construction `DefiniteDisk.exists_local_disk` (DefiniteDiskLocal: the clauses that
+do not follow from the others) by shrinking the flux interval (DefiniteDiskLeaves). With
 `m = b(0)`, the field unit `b₀ = m`, the length unit `d = κ/√m` and the flux factor `r = κ/m`
 (so `m = d²/r²` and `κ = r m`), `scaled` is the normalized disk; `isBoozerDisk_scaled` and
 `coversCore_scaled` check every clause of 17. -/
