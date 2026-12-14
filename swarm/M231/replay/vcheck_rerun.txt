@@ -1,0 +1,20 @@
+All differential subtractions hold.
+Active constants:
+c30 -1/12*d*j + 1/3*H22
+c21 -1/12*e*j + H13
+c12 -1/2*P - 7/72*j^2 + 3*H04
+I4 1/8*P^2 - 1/8*P1 - 1/8*A1
+j4 -1/8*d^2 + H40
+e13 -1/6*P*j + 5/108*j^3 - 2*j*H04 + 4*H05
+e22 -17/64*P*e + 3/32*P + 1/24*e*j^2 - 3/2*e*H04 - 1/4*j*H13 + 3/2*H14
+e31 -4/3*d*H04 + 1/24*e^2*j - 1/3*e*H13 + 2/3*H23
+Z multiplier D^2 Q -3/4*K*X^2 - 1/4*r
+Z multiplier D^1 Q 3/2*K*X^3 + 3/2*r*X + r*p0 - 2*X*t0 - 1/4*j
+Z multiplier D^0 Q -4*r*X*p0 + 4*X^2*t0 - 3/8*e + 1/2*j*p0
+First three rows certified.
+N multipliers lengths 6 1 0
+N multipliers lengths 5 5 1
+N multipliers lengths 4 13 4
+N multipliers lengths 3 31 11
+Fourth row certified. Reduced lengths [('Q', 32), ('C', 157), ('M', 452), ('N', 1125), ('Q2', 32), ('C32', 224), ('Q3', 705)]
+DISK_V_PASS
