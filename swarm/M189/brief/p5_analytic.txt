@@ -1,0 +1,7 @@
+first integral residual: 0
+Riccati residual: 0
+(A - sqrt(A^2-1))(A + sqrt(A^2-1)) = 1
+A = 3/2  |dK/ds| amplitude = sqrt(5)*n > 0: True
+A = 2  |dK/ds| amplitude = 2*sqrt(3)*n > 0: True
+A = 1569/1000  |dK/ds| amplitude = sqrt(1461761)*n/500 > 0: True
+PASS: real-analytic, positive, nonconstant curvature solving the P5 geometry rows

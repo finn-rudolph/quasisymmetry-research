@@ -27,8 +27,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   - M187 ended 22:34. Analyticity of the four X144 and X148 physical examples accepted
     with corrections. Use M187/review/interior.md. The general form of Prop 6.1 fails.
     review/product.md needs another referee.
-  - M189 reserved, Opus xhigh brief 23:10 on cores 8-11. Fable 5.2 xhigh on
-    shortening the proof under analyticity, the user's R24 proposal 5.
+  - M189, Fable 5.2 xhigh from 23:27, 8-11, 1 GB, 4 h. Review and develop the
+    analytic shortcut in the Opus first test (R24 proposal 5). Fresh Astra queued.
   - M188 on the transverse vacuum torus ended 23:22. Astra xhigh review from 23:22, cores 12-15.
 - Separate Astra overview (user request, not a lane) in
   rounds/R24/Q1_proof_overview/Q1_proof_overview.tex. Six pages, including
