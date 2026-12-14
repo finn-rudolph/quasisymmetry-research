@@ -62,3 +62,4 @@ report).
 | 12-14 11:20 | ORCH/checkM215 | REQ | - | Check statement 07 in the combined project at 1349db7. Private build using verified cache 33068069. |
 | 12-14 11:20 | ORCH/checkM215 | SUB | 33070391 | 1349db7, eight cores and 32 GiB on mit_preemptable, 1 h. |
 | 12-14 11:26 | ORCH/checkM215 | OUT | 33070391 | COMPLETED (exit 0:0) on mit_preemptable, node1383, 8 cores, 32G; start 12-14 11:21, end 12-14 11:24, elapsed 199 s (limit 01:00:00); no restart; batch step peak 5.6 GB. No gen_solve output in the log; it ends: `Integrated check M215 1349db7bb3ca4bc9a92bb613841072bedb22ddaa passed.`; shell_job rc=0. Logs `rounds/R24/cluster_out/ORCH_checkM215/checkM215_33070391.txt`. Integrated check passed, including the singular defect estimates of 07 and 7,468 declarations in total. |
+| 12-14 11:28 | ORCH/replayM215 | REQ | - | Replay SingularDefectBounds at 1349db7 in the default sandbox with all six kernels on a copy of build 33070391, attempt 0. |
