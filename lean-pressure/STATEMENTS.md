@@ -29,3 +29,6 @@ revision, verdict and file digest at each freeze.
 | `QS/Defs/RegularBand.lean` | `QS.IsRegularBand`, `HasJointCharts`, `HasAngularLeaves`, `IsBandInterval`, `IsJointFamily`, `changeAngles`, `HasJointAtlas`, `HasFamilyPhase`, `HasFixedPhaseLine` | [5a3f3149], X162/geometry §1, X145/surface §1 | careful (01–03) | draft X172 | |
 | `QS/Statements/JointBoozerAtlas.lean` | `QS.JointBoozerAtlas` | [5a3f3149], X162/geometry §1, X145/surface §1, Q5 §1 | careful (01) | draft X172 | |
 | `QS/Statements/JointBoozerAtlas_witness.lean` | `QS.JointBoozerAtlas_witness` | `statements/JointBoozerAtlas.md`, resonant example of 41 | careful (01) | draft X172 | |
+| `QS/Defs/AngularAction.lean` | `QS.strengthSq`, `angularPairing`, `IsFreeCircleAction`, `IsActionPrimitive`, `HasRadialPrimitive`, `HasAngularOrbit`, `IsRegularAngularAction`, `IsExtendedAngularAction` | [5a3f3149], X162/geometry §§1–2, S6 lines 47–83 | careful (02–03) | draft X172 | |
+| `QS/Statements/RegularAngularAction.lean` | `QS.RegularAngularAction` | [5a3f3149], X162/geometry §1, S6 lines 47–83, X164/audit §1 | careful (02) | draft X172 | |
+| `QS/Statements/RegularAngularAction_witness.lean` | `QS.RegularAngularAction_witness` | `statements/RegularAngularAction.md`, poloidal example | careful (02) | draft X172 | |
