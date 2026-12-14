@@ -221,7 +221,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M227 started 2026-12-14 12:26 EST. Opus xhigh, 12-13, 5 GB, 5 h, worktree. algebraic dependence of shear and curvature. Use M219 to prove the remaining mixed arc place contradiction in 10.
 
-- M228 started 2026-12-14 12:37 EST. Opus xhigh, 0-1, 4 GB, 5 h, worktree. geometry of the rank one witnesses. Complete the meridian and joint chart lemmas for the witnesses of 06 and 07.
+- M228 proved both witnesses of 06 and 07 at 268f9ff. Combined check with M226 pending. Reuse the general meridian and Boozer chart lemmas for the witnesses of 09, 12 and 16. M228 also supplies the outstanding hypotheses for 37–38 witnesses.
 
 - M224 started 2026-12-14 12:41 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. the signed examples for rank zero. Prove the witness of 09 with both signs and the convergent flux label.
 
