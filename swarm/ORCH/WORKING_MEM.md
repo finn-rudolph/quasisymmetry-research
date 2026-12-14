@@ -173,7 +173,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X181 merged f7d1d46. Tested a00e314 on the cluster, job 33068069. Identical 25-file blind review packet. See X181/REVIEW for the conditional proof of 29 in tests, remaining reparametrization in 30 and the two witness caveats.
 
-- M220 started 2026-12-14 10:03 EST. Opus xhigh, 12-13, 5 GB, 5 h, worktree. reducing the cost of the quartic proofs. Optimize the M213 checks. Use cluster measurements for the large cases.
+- M220 started 10:03, paused 11:56 at f391309 after 639 turns, 6,736,258 ms,
+  $39.73. Awaiting matched job 33071365. Resume on cores 12-13 for
+  185 minutes with the final stripped logs. Preliminary report in result.md.
 
 - M218 merged cba6e5b. Pole and general order-extension lemmas proved,
   triviality on algebraic elements and coordinate helpers available to M219,
