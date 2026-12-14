@@ -29,3 +29,8 @@ generators, the original tests and the main proof file of 19 unchanged.
 Identify any missing hypothesis by its mathematical meaning at once.
 Run `swarm/sw lean-pressure M201 check.sh`, commit named files and use
 `swarm/sw sync M201` for the lane files.
+
+## Setup
+
+Opus xhigh, 12-15, 4 GB, worktree `~/Code/mhd_wt/M201`. Time limit
+5 hours from 2026-12-14 05:15 EST.

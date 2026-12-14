@@ -1,0 +1,87 @@
+[sw] no systemd user scope here (a sandbox): running inside run-p2616491-i2599900.scope, whose cap of 4096 MB is the share (SW_MEM_GB does not apply)
+== lean/check.sh in X176/lean-pressure
+
+== 1. register and hashes
+  83 rows, 65 frozen; 193 project files
+
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 31
+    QS/Proofs/AngularDefect_witness.lean:5
+    QS/Proofs/AngularRigidity.lean:5
+    QS/Proofs/AxialStrength.lean:5
+    QS/Proofs/AxialStrength_witness.lean:5
+    QS/Proofs/CoreActionExtension.lean:5
+    QS/Proofs/CoreActionExtension_witness.lean:5
+    QS/Proofs/DefiniteBoozerDisk.lean:5
+    QS/Proofs/DefiniteBoozerDisk_witness.lean:5
+    QS/Proofs/ForceFreeProfile.lean:5
+    QS/Proofs/ForceFreeProfile_witness.lean:5
+    QS/Proofs/JointBoozerFlow.lean:29
+    QS/Proofs/MagneticTimeAnalytic.lean:5
+    QS/Proofs/MagneticTimeAnalytic_witness.lean:5
+    QS/Proofs/PeriodicMomentRigidity.lean:5
+    QS/Proofs/PeriodicMomentRigidity_witness.lean:5
+    QS/Proofs/PreferredHelicity.lean:5
+    QS/Proofs/PressureRigidity.lean:5
+    QS/Proofs/PressureRows.lean:5
+    QS/Proofs/PressureRows_witness.lean:5
+    QS/Proofs/PrimitiveRanks.lean:5
+    QS/Proofs/PrimitiveRanks_witness.lean:5
+    QS/Proofs/RadialTransport.lean:5
+    QS/Proofs/RadialTransport_witness.lean:5
+    QS/Proofs/RegularAngularAction.lean:5
+    QS/Proofs/RegularAngularAction_witness.lean:5
+    QS/Proofs/SingularDefectBounds.lean:5
+    QS/Proofs/SingularDefectBounds_witness.lean:5
+    QS/Proofs/ZeroHessianCircle.lean:5
+    QS/Proofs/ZeroHessianCircle_witness.lean:5
+    QS/Proofs/ZeroHessianMoments.lean:5
+    QS/Proofs/ZeroHessianMoments_witness.lean:5
+
+== 4. axioms (every declaration outside QS/Tests/)
+  2633 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+
+== status of the statements (X.proof)
+  QS.AngularDefect.proof                   frozen   proved
+  QS.AngularDefect_witness.proof           frozen   sorry: QS.AngularDefect_witness
+  QS.AngularRigidity.proof                 frozen   sorry: QS.AngularRigidity
+  QS.AngularRigidity_witness_resonant.proof frozen   proved
+  QS.AngularRigidity_witness_varying.proof frozen   proved
+  QS.AxialStrength.proof                   frozen   sorry: QS.AxialStrength
+  QS.AxialStrength_witness.proof           frozen   sorry: QS.AxialStrength_witness
+  QS.ClosedFrenetCircle.proof              frozen   proved
+  QS.ClosedFrenetCircle_witness.proof      frozen   proved
+  QS.CoreActionExtension.proof             frozen   sorry: QS.CoreActionExtension
+  QS.CoreActionExtension_witness.proof     frozen   sorry: QS.CoreActionExtension_witness
+  QS.DefiniteBoozerDisk.proof              frozen   sorry: QS.DefiniteBoozerDisk
+  QS.DefiniteBoozerDisk_witness.proof      frozen   sorry: QS.DefiniteBoozerDisk_witness
+  QS.ForceFreeProfile.proof                frozen   sorry: QS.ForceFreeProfile
+  QS.ForceFreeProfile_witness.proof        frozen   sorry: QS.ForceFreeProfile_witness
+  QS.JointBoozerAtlas.proof                frozen   sorry: QS.JointBoozer.flow_smooth
+  QS.JointBoozerAtlas_witness.proof        frozen   proved
+  QS.MagneticTimeAnalytic.proof            frozen   sorry: QS.MagneticTimeAnalytic
+  QS.MagneticTimeAnalytic_witness.proof    frozen   sorry: QS.MagneticTimeAnalytic_witness
+  QS.PeriodicMomentRigidity.proof          frozen   sorry: QS.PeriodicMomentRigidity
+  QS.PeriodicMomentRigidity_witness.proof  frozen   sorry: QS.PeriodicMomentRigidity_witness
+  QS.PreferredHelicity.proof               frozen   sorry: QS.PreferredHelicity
+  QS.PressureRigidity.proof                frozen   sorry: QS.PressureRigidity
+  QS.PressureRows.proof                    frozen   sorry: QS.PressureRows
+  QS.PressureRows_witness.proof            frozen   sorry: QS.PressureRows_witness
+  QS.PrimitiveRanks.proof                  frozen   sorry: QS.PrimitiveRanks
+  QS.PrimitiveRanks_witness.proof          frozen   sorry: QS.PrimitiveRanks_witness
+  QS.RadialTransport.proof                 frozen   sorry: QS.RadialTransport
+  QS.RadialTransport_witness.proof         frozen   sorry: QS.RadialTransport_witness
+  QS.RegularAngularAction.proof            frozen   sorry: QS.RegularAngularAction
+  QS.RegularAngularAction_witness.proof    frozen   sorry: QS.RegularAngularAction_witness
+  QS.SingularDefectBounds.proof            frozen   sorry: QS.SingularDefectBounds
+  QS.SingularDefectBounds_witness.proof    frozen   sorry: QS.SingularDefectBounds_witness
+  QS.ZeroHessianCircle.proof               draft    sorry: QS.ZeroHessianCircle
+  QS.ZeroHessianCircle_witness.proof       draft    sorry: QS.ZeroHessianCircle_witness
+  QS.ZeroHessianMoments.proof              draft    sorry: QS.ZeroHessianMoments
+  QS.ZeroHessianMoments_witness.proof      draft    sorry: QS.ZeroHessianMoments_witness
+
+== result
+  PASS

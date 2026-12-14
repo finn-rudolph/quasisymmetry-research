@@ -1,4 +1,4 @@
-Last updated 2026-12-14 05:09 by the orchestrator
+Last updated 2026-12-14 05:36 by the orchestrator
 
 # Round 24: lanes
 
@@ -28,19 +28,21 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 - **Early transport for closed lines.** [M189’s referee](../../swarm/M189/REVIEW.md#open-questions-and-next-steps) suggests a shorter argument for the all-closed case with a definite Hessian.
 - **Shear at a resonance.** [X170’s referee](../../swarm/X170/REVIEW.md#next-steps) suggests studying cancellation near a simple zero at the threshold of the bandwidth bound.
 - **Two pressure tori.** [X169’s referee](../../swarm/X169/REVIEW.md#next-steps) proposes searching for profiles satisfying the simultaneous mixed and signed constraints of R11.
-- **Formal derivation of the input rows.** [M190](../../swarm/M190/BRIEF.md) checks identities given the generated rows. Derive the rows from the recurrence of X162 and link them to 19.
+- **Physical input rows.** After the rate model, identify the four polynomial inputs in [X175](../../swarm/X175/result.md#proof-and-certificate-obligations) with the recurrence in 19.
 
 [Other R23 proposals](../R23/LANES.md#follow-ups-from-r23) remain in the closed round.
 
 ## Lanes
 
-M199 reserved for [the force-free witness of 43](../../swarm/M199/BRIEF.md), Opus xhigh.
+M204 reserved for [periodic moment rigidity](../../swarm/M204/BRIEF.md), Opus xhigh.
 
-M201 reserved for [the derivation and guards for the pressure rows](../../swarm/M201/BRIEF.md), Opus xhigh after M200.
+M205 reserved for [identifying the four input polynomials](../../swarm/M205/BRIEF.md), Opus xhigh after M201.
 
-X177 reserved for [the rank-one statements](../../swarm/X177/BRIEF.md), Astra xhigh.
+M206 reserved for [the action, defect and strength witnesses](../../swarm/M206/BRIEF.md), Opus xhigh.
 
-Next free IDs: M203 (Claude), X178 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X178 reserved for [the particular branch 20–23](../../swarm/X178/BRIEF.md), Astra xhigh.
+
+Next free IDs: M207 (Claude), X179 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -63,9 +65,13 @@ this table: the ID in the first column, the State in the last, starting with END
 | M194 | the angular defect argument on a given action | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 02:47, 5 h | ENDED. [03 proved](../../swarm/M194/result.md), including zero speed. [All six replays passed](../../swarm/M194/evidence/replay.txt). 148 turns, 2,401,971 ms, $13.10 cumulative reported. |
 | M195 | closed curves with constant Frenet data | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 02:55, 5 h | ENDED. [08 and witness proved](../../swarm/M195/result.md), [all six replays passed](../../swarm/M195/evidence/replay.txt). 59 turns, 1,155,737 ms, $5.35 reported. |
 | M196 | joint Boozer charts and the primitive line | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 03:16, 5 h | ENDED. [Witness and reduction accepted](../../swarm/M196/REVIEW.md). 01 open on flow_smooth. 200 turns, 4,506,004 ms, $20.89 reported. Astra xhigh 1,042,728 tokens. |
-| M197 | an exact eight-row determinant in Lean | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 03:30, 4 h | RUNNING. [Brief](../../swarm/M197/BRIEF.md). Compare direct and factored proofs of the same exact case for 34 with independent replay. |
+| M197 | an exact eight-row determinant in Lean | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 03:30, 4 h | ENDED. [Eight-row determinant at one jet](../../swarm/M197/result.md) verified, [both replays passed](../../swarm/M197/replay/verified.txt). 360 turns, 5,812,211 ms, $20.03 reported. |
 | X175 | the disk coordinates and pressure equations | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 03:33, 5 h | ENDED. [17–19 and three witnesses faithful](../../swarm/X175/REVIEW.md). 17 files frozen. Astra 14,045,374 tokens. Fable 5.2 xhigh 129 turns, 2,659,828 ms, $24.16 cumulative reported. |
-| M200 | faster certificates for all three reduced pressure rows | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 03:52, 5 h | RUNNING. [Brief](../../swarm/M200/BRIEF.md). Separate multiplier data and test the original C, M and N statements against smaller certificates. |
-| M198 | smooth dependence of the flow on initial conditions | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 04:36, 5 h | ENDED. [Smooth flow theorem and 01 proved](../../swarm/M198/result.md). Three standard axioms only. 135 turns, 1,838,903 ms, $10.88 reported. |
-| X176 | periodic moments and circularity at rank zero | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 04:41, 5 h | REVIEWING. Drafts 09 and 11 and witnesses at c24f09c. Astra 9,045,565 tokens. Fable 5.2 xhigh since 04:55. |
+| M200 | faster certificates for all three reduced pressure rows | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 03:52, 5 h | ENDED. [Three rows optimized](../../swarm/M200/result.md), six kernels passed combined export. All 898 statement dependencies matched. 220 turns, 4,865,692 ms, $15.44 reported. |
+| M198 | smooth dependence of the flow on initial conditions | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 04:36, 5 h | ENDED. [Smooth flow theorem and 01 proved](../../swarm/M198/result.md). [All six replays passed](../../swarm/M198/evidence/replay.txt). 135 turns, 1,838,903 ms, $10.88 reported. |
+| X176 | periodic moments and circularity at rank zero | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 04:41, 5 h | ENDED. [09, 11 and their witnesses faithful](../../swarm/X176/REVIEW.md). Five files frozen. Astra 9,045,565 tokens. Fable 5.2 xhigh 126 turns, 2,071,867 ms, $15.67 cumulative reported. |
 | M202 | the smooth angular action on a regular band | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 05:09, 5 h | RUNNING. [Brief](../../swarm/M202/BRIEF.md). Prove 02 using the atlas of 01 now verified. |
+| M199 | a force-free example with nonconstant multiplier | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 05:11, 5 h | ENDED. [Non-vacuum force-free witness proved](../../swarm/M199/result.md) with field scaled by 1/4. 64 turns, 1,226,152 ms, $6.56 reported. |
+| M201 | the algebraic model from smooth pressure profiles | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 05:15, 5 h | RUNNING. [Brief](../../swarm/M201/BRIEF.md). Link the rates and inverse relations of the optimized proofs to 19. |
+| X177 | the rank-one disk and its two kernel orientations | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 05:32, 5 h | RUNNING. [Brief](../../swarm/X177/BRIEF.md). Careful statements 12–16. Fable 5.2 xhigh blind review queued. |
+| M203 | strength and pairing near the axis | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 05:35, 5 h | RUNNING. [Brief](../../swarm/M203/BRIEF.md). Prove 04 from the given action and the physical filling. |

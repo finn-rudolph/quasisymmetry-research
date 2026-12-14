@@ -1,0 +1,176 @@
+== new RowLiftRowC
+import took 2.92s
+type checking took 312ms
+cumulative profiling times:
+	attribute application 0.0411ms
+	congr simp thm 1.28ms
+	declTypeLinter 7.52ms
+	elaboration 32ms
+	fix level params 0.608ms
+	import 2.92s
+	initialization 53.5ms
+	instantiate metavars 0.769ms
+	interpretation 229ms
+	let-to-have transformation 0.0428ms
+	linting 4.5ms
+	module linting 0.016ms
+	norm_num 2.96ms
+	parsing 2.67ms
+	process pre-definitions 2.65ms
+	ring 15.4ms
+	share common exprs 2.77ms
+	simp 13.9ms
+	tactic execution 19.5ms
+	tacticAnalysis 1.15ms
+	type checking 324ms
+	typeclass inference 45.1ms
+== base RowLiftRowC
+import took 1.03s
+type checking took 489ms
+ring took 25.3ms
+cumulative profiling times:
+	attribute application 0.0361ms
+	congr simp thm 0.72ms
+	declTypeLinter 3.95ms
+	elaboration 25.1ms
+	fix level params 0.879ms
+	import 1.03s
+	initialization 51.5ms
+	instantiate metavars 1.38ms
+	interpretation 197ms
+	let-to-have transformation 0.0422ms
+	linting 5.46ms
+	module linting 0.0178ms
+	norm_num 0.726ms
+	parsing 2.66ms
+	process pre-definitions 1.68ms
+	ring 25.3ms
+	share common exprs 4.5ms
+	simp 11.2ms
+	tactic execution 23.9ms
+	tacticAnalysis 1.2ms
+	type checking 503ms
+	typeclass inference 45.5ms
+== new RowLiftRowM
+import took 966ms
+type checking took 3.92s
+ring took 23ms
+cumulative profiling times:
+	attribute application 0.0362ms
+	congr simp thm 0.754ms
+	declTypeLinter 4.14ms
+	elaboration 28.2ms
+	fix level params 0.661ms
+	import 966ms
+	initialization 46.1ms
+	instantiate metavars 0.957ms
+	interpretation 198ms
+	let-to-have transformation 0.0444ms
+	linting 4.92ms
+	module linting 0.0163ms
+	norm_num 0.599ms
+	parsing 2.92ms
+	process pre-definitions 1.43ms
+	ring 23ms
+	share common exprs 3.73ms
+	simp 12.5ms
+	tactic execution 9.34ms
+	tacticAnalysis 1.19ms
+	type checking 3.94s
+	typeclass inference 40.5ms
+== base RowLiftRowM
+import took 878ms
+type checking took 5.34s
+ring took 37.2ms
+cumulative profiling times:
+	attribute application 0.038ms
+	congr simp thm 0.785ms
+	declTypeLinter 4.1ms
+	elaboration 29.6ms
+	fix level params 1.04ms
+	import 878ms
+	initialization 59.7ms
+	instantiate metavars 1.83ms
+	interpretation 187ms
+	let-to-have transformation 0.0465ms
+	linting 6.47ms
+	module linting 0.0174ms
+	norm_num 0.861ms
+	parsing 2.94ms
+	process pre-definitions 1.96ms
+	ring 37.2ms
+	share common exprs 6.06ms
+	simp 14.1ms
+	tactic execution 19ms
+	tacticAnalysis 1.26ms
+	type checking 5.36s
+	typeclass inference 48ms
+== new RowLiftRowN
+import took 950ms
+type checking took 11.4s
+declTypeLinter took 35.1ms
+interpretation of _private.Mathlib.Tactic.Linter.DocString.0.Mathlib.Linter.Style.docStringLinter._lam_0._boxed took 23.6ms
+interpretation of _private.Mathlib.Tactic.Linter.UnusedTactic.0.Mathlib.Linter.UnusedTactic.unusedTacticLinter._lam_0._boxed took 20.4ms
+simp took 81.9ms
+typeclass inference of IsRightCancelAdd took 23.6ms
+ring took 189ms
+interpretation of Mathlib.Tactic.LinearCombination._aux_Mathlib_Tactic_LinearCombination___elabRules_Mathlib_Tactic_LinearCombination_linearCombination_1._boxed took 31.7ms
+type checking took 92.2ms
+process pre-definitions took 21.3ms
+elaboration took 203ms
+elaboration took 76.2ms
+cumulative profiling times:
+	attribute application 0.0435ms
+	congr simp thm 1.16ms
+	declTypeLinter 52.4ms
+	elaboration 301ms
+	fix level params 2.08ms
+	import 950ms
+	initialization 49.5ms
+	instantiate metavars 4.13ms
+	interpretation 356ms
+	let-to-have transformation 1.39ms
+	linting 24.8ms
+	module linting 0.835ms
+	norm_num 5.42ms
+	parsing 9.74ms
+	process pre-definitions 27.3ms
+	ring 189ms
+	share common exprs 14.1ms
+	simp 93.5ms
+	tactic execution 53.4ms
+	tacticAnalysis 7.83ms
+	type checking 11.5s
+	typeclass inference 191ms
+== base RowLiftRowN
+import took 3.67s
+type checking took 19.4s
+simp took 32.5ms
+ring took 208ms
+interpretation of Mathlib.Tactic.LinearCombination._aux_Mathlib_Tactic_LinearCombination___elabRules_Mathlib_Tactic_LinearCombination_linearCombination_1._boxed took 20.2ms
+type checking took 28.4ms
+elaboration took 45.6ms
+elaboration took 34.9ms
+cumulative profiling times:
+	attribute application 0.0435ms
+	congr simp thm 1.58ms
+	declTypeLinter 19.6ms
+	elaboration 95.2ms
+	fix level params 2.58ms
+	import 3.67s
+	initialization 86.2ms
+	instantiate metavars 5.68ms
+	interpretation 300ms
+	let-to-have transformation 0.911ms
+	linting 16.6ms
+	module linting 0.0363ms
+	norm_num 4.44ms
+	parsing 5.61ms
+	process pre-definitions 11.6ms
+	ring 208ms
+	share common exprs 17.1ms
+	simp 45.7ms
+	tactic execution 46.6ms
+	tacticAnalysis 1.54ms
+	type checking 19.5s
+	typeclass inference 71.7ms

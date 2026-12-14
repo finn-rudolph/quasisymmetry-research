@@ -1,0 +1,16 @@
+{
+  "challenge_module": "QS.Tests.AngularEightChallenge",
+  "solution_module": "QS.Lib.AngularEightLink",
+  "theorem_names": [
+    "QS.AngularEight.det_rowMatrix",
+    "QS.AngularEight.eightRowCheck",
+    "QS.AngularEight.eightRowCheck_fromInput",
+    "QS.AngularEight.isInputJet_exists"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}
