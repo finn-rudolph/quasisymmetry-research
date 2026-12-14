@@ -77,8 +77,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–04 and 08. Witnesses 01–04, 08, 10, 41 (two) and 43 proved.
-  Ordinary check PASS, 4,214 declarations on 1aeb6a1. Six-kernel checks
+- Proved 01–05 and 08. Witnesses 01–04, 08, 10, 41 (two) and 43 proved.
+  Ordinary check PASS, 5,400 declarations on 503d694. Six-kernel checks
   passed 01–04, 08 and all nine witnesses so far. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
@@ -98,8 +98,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M199 merged 09213fe. Force-free example of 43 proved with the field
   scaled by 1/4 to get unit speed. All six replays passed in 414.48 s.
-  Next M211 for 06, M214 for witnesses, M215 for 07, M216 and M217 for
-  09 and 11. X180 for 27–28 and X181 for 29–30.
+  Next M214 for witnesses, M215 for 07, M216 and M217 for
+  09 and 11. X181 for 29–30.
 
 - M201 merged 7b6b161. Smooth model follows from data of 19, no new
   open lemma. Physical existence still uses 19. Keep InputIdentification
@@ -131,7 +131,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   and 23 and clarifies the use of P2 and constant G_c within the proof
   of 22. See the notes on frequency in 20 and on the bounded clause of 21.
 
-- M208 started 2026-12-14 06:40 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. extension of the action across the axis. Prove 05 using M203 and the core geometry.
+- M208 merged 503d694. 05 proved. The winding here is geometric.
+  Use M208/result for the difference with 42 and the reusable lemmas.
 
 - M206 merged 2f15254. 02–04 witnesses proved. Reuse RotationExample
   modules for later witnesses, particularly 05 and 06.
