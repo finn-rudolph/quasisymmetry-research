@@ -1,4 +1,4 @@
-STATUS 08:58 | now: committing the full chain and requesting cluster replays of 4 stage checks | since last: c43_input is proved from c43_identified up to 4 named sorry lemmas (a4_check, b4_check, pu_check, pv_check: exact eqvO statements); Pu/Pv reduced to entries modulo u^2, u^3 (PressureQuarticTrunc, ChainU), mirror agrees with the full route; data re-emitted, register rows; a4 and pu replays killed at 4 GB locally | next: swarm/sw ask M213 stages, check.sh, result.md
+STATUS 09:00 | now: waiting for cluster request stages (REQ at ef7444c); controls and docs | since last: check.sh PASS at ef7444c; c43_input = c43_identified up to a4_check, b4_check, pu_check, pv_check (named sorry, cluster replays); Lean controls of c43_final (scale 71, empty entries) pass; data re-emitted (headers only) | next: result.md; split a stage if the cluster shows a small peak
 
 ## Plan (for a fresh agent)
 - Target: QS.PressureInput.c43_input (lean-pressure/QS/Lib/PressureInputIdentification.lean), keep statement.
@@ -34,3 +34,13 @@ STATUS 08:58 | now: committing the full chain and requesting cluster replays of 
   +kernel` with maxRecDepth raised. Cluster request `stages` in swarm/M213/cluster/README.md.
 - lint64 on the five data files: no coefficient >= 2^64 (max 2-adic valuation 17); codes >= 2^64 in ~800 low-64
   classes per file (largest 65-110), like M205's Row3Data (727 classes, largest 73).
+
+## Log 09:00
+- check.sh PASS at ef7444c (cached build, 1.5 min).
+- Import baseline: cert/M213/Baseline.lean (import QS.Lib.PressureQuarticChecks, no check): 3.2 GB max RSS, 13 s;
+  QS/Lib/PressureQuarticFinal.lean (c43_final by decide): 2.3 GB, 7.9 s (6.4 s user). So the 4 GB cap leaves under
+  1 GB for a stage evaluation: the local kills of a4 (57 s) and pu (52 s) say little about the size of the runs.
+- QS/Tests/PressureQuarticControls.lean: c43_final with scale 71, and with both entries empty, evaluate to false
+  (#guard_msgs on the kernel error), as M205's PressureInputControls.
+- Re-emitted the data after doc edits (generator docstring, Chain docstring): only the three header lines differ
+  from ef7444c in each file (the tables are identical), so the cluster replays at ef7444c apply.
