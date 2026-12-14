@@ -131,8 +131,9 @@ each run twice. Raw logs are in `swarm/M190/measure/`.
 
 - **Profile of `RowLiftRowN`:** kernel type checking (the `decide`) takes 22.1 s. The semantic bridge
   (`simp`, `ring`, `linear_combination`) takes about 0.3 s, and the import 1.3 s.
-- **Profile of `StepsQ2`:** the four derivation checks take 0.09, 0.24, 1.05 and 2.26 s for jets of 104, 272,
-  566 and 1,189 terms, roughly proportional to output size times the number of rates.
+- **Profile of `StepsQ2`:** the four derivation checks take 0.09, 0.24–0.38, 0.92–1.05 and 1.94–2.26 s
+  (two runs) for jets of 104, 272, 566 and 1,189 terms, roughly proportional to output size times the number
+  of rates.
 - Importing all three row modules costs 5.7 s and 2.1 GB.
 - **Kernel cost against size** (`rowlift_kernel.txt`):
 
@@ -164,6 +165,15 @@ and `reducedM_second_pair` (`measure/replay2.txt`).
 
 - All accept. `lean4lean` could not run: "incompatible header" on this toolchain's `.olean`.
 - con-ron is the memory-critical replay (3.77 GB at a 4 GB cap). leanchecker comes next.
+- **Doubling probe** (`replay_double.txt`): a temporary theorem `checkSum (cert_N ++ cert_N) = true`, built,
+  exported, replayed, then deleted.
+  - Lean kernel: 29.5 s, 3.4 GB (×1.5 time; identical products merge early).
+  - nanoda: 19.0 s, 2.16 GB (×1.6 time, ×1.7 memory against `sum_N`).
+  - con-leche: 48.2 s, 3.17 GB (×1.3, ×1.4).
+  - con-ron: **killed by the 4 GB cgroup** after 41 s at 3.82 GB. This run is censored, not a pass.
+
+  Replay memory grows faster than time. A certificate 1.5 times the size of N already exceeds a 4 GB
+  budget for con-ron.
 
 **Deliberately wrong certificates:**
 
@@ -200,6 +210,16 @@ Splitting the summands **does not shorten the critical path**: the final merge i
 against 22.1 s unsplit), and total CPU only grows. Small blocks are worse still because `List.drop` makes
 addressing quadratic. A useful split for this row must cancel inside blocks, for example by output-monomial
 windows, or by smaller guard multipliers from reduced jets.
+
+**Direct expansion against the certificate, same identity** (`ring_probe.txt`). Certificate C's sum was
+written as one explicit polynomial identity: 7 pairs, 1,649 terms in the second factors, 2,251 product
+terms, 39 variables.
+
+- `ring` with default heartbeats fails after 28 s (1.9 GB).
+- With no heartbeat limit it **did not finish within a 900 s wall-clock cap**; that run is censored.
+- `sum_C` decides the same identity in 0.55 s of kernel time.
+
+So `ring` is unusable even at the smallest of the three rows.
 
 **Producing versus reusing an intermediate:**
 
@@ -273,6 +293,8 @@ Declarations of the real pilot, from smallest to largest:
   CertDeriv, RowLiftSound}.lean`
 - generated `lean-pressure/QS/Lib/RowLift{Base, Rates, Jet*, Cert*, Steps*, Row*}.lean`
 - `lean-pressure/QS/Tests/RowLiftControls.lean`
+- lane scripts `swarm/M190/crosscheck.py` (Lean data against X152 transfer.py) and `swarm/M190/ring_probe.py`
+  (the `ring` baseline)
 
 Measurement inputs and logs are in `swarm/M190/measure/`. The scratch `.lean` files there run from
 `lean-pressure/scratch/`.

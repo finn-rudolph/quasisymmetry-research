@@ -1,0 +1,12 @@
+M190 doubling probe (14 Dec 2026 ~02:05 EST). Temporary module QS/Tests/M190Double.lean (deleted afterwards):
+  public theorem m190_double_N : checkSum (cert_N ++ cert_N) = true := by decide +kernel
+Twice the products of row N; the identity stays true. Same runner and toolchain as replay.txt (4096 MB cgroup).
+
+Lean (lake env lean -Dprofiler=true):  kernel type checking 29.5 s (sum_N: 20.0 s), whole file 34.1 s, peak 3.40 GB (2.9 GB)
+export (leanexport QS.Tests.M190Double -- m190_double_N): 7.9 MB (sum_N: 7.9 MB; the data are shared)
+replay:
+  nanoda_bin           834 declarations, no error     18.98 s   2.16 GB    (sum_N: 12.21 s, 1.26 GB)  x1.55 time, x1.71 memory
+  con-leche --jobs=4   accepted 693 declarations      48.24 s   3.17 GB    (sum_N: 37.20 s, 2.31 GB)  x1.30 time, x1.37 memory
+  con-ron --jobs=4     KILLED by signal 9 after 41.0 s at 3.82 GB max RSS (4 GB cgroup)  -- censored, not a pass
+Kernel time grows sublinearly here because identical products merge early in the balanced sum; replay memory
+grows faster than replay time.

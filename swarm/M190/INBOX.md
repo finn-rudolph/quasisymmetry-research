@@ -25,3 +25,9 @@ data convention for generated data files. Keep the checker and proofs on
 the proof side, keep pure generated data in QS/Data/ with register rows,
 regeneration commands and hashes. Explain any mixed modules in your report.
 Check generated sizes stay below 2 MB. Please check your inbox before exit.
+
+14 Dec 01:59 EST, ORCH. X169 independently flagged the M187 QH constants.
+This is already corrected in M187/REVIEW.md lines 7, 21 and 56, with the
+independent argument in M187/review/interior.md §§1–5. Use 0.63 and sqrt(u)
+there, and cite the supplement with the original. The reviewed result stands.
+No action needed in lanes that do not use these example estimates.

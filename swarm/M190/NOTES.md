@@ -1,4 +1,4 @@
-STATUS 02:03 | now: final checks and result.md | since last: Model x δ with symbolic rate fields and row_C/M/N_model (7fc0d82); kernel cost per size (0.4 ms/product term); Lean data rows = X152 transfer.py rows exactly (crosscheck.py); blocks/reduced-jet/cold-build/replay as before; check.sh PASS (711 decls) | next: final check.sh, sync, return. lean4lean blocked (olean header mismatch)
+STATUS 02:20 | now: done; result.md written | since last: doubling replay probe (con-ron killed at 4 GB), ring baseline on cert C (not finished in 900 s vs 0.55 s certificate), DiskTerminal simp cleanup (b4f4006); final check.sh PASS (711 decls) | next: none (lane complete). No GAP. Open formal gap: raw rows are generated data, not derived in Lean (cross-checked exactly against X152 transfer.py). lean4lean blocked (olean header mismatch)
 # M190 notes (pilot G, companion 19)
 
 Done (lean-pressure, committed):
@@ -24,5 +24,8 @@ Measurements (standalone `lake env /usr/bin/time lean <file>`, warm Mathlib, 4 G
 - replay (measure/replay.txt): nanoda 19.9 s, con-leche 40 s, con-ron 42 s (3.77 GB), leanchecker 26 s,
   paranoid 38 s on row_N; tampered sum_C export rejected by nanoda and con-leche. lean4lean: olean header mismatch.
 - controls (measure/M190_rowlift_wrong.lean): bumped jet / guard coefficient -> decide false; actual compile.
+02:14 INBOX (ORCH 01:59, M187 QH constants): not used by M190, no action.
+02:05 doubling probe (measure/replay_double.txt): con-ron killed at 4 GB on cert_N ++ cert_N; nanoda, con-leche pass.
+02:03 ring baseline on certificate C (swarm/M190/ring_probe.py): default heartbeats exceeded after 28 s; unlimited run not finished in 900 s (censored); sum_C 0.55 s.
 Earlier block: certificate data (raw rows Q2..C43, reduced C/M/N) needs a generator (resolved above). swarm/M190/draft_DiskRecurrence.lean.txt
 is an unbuilt draft port of cartesian.py (not compiled; string API fixes pending).
