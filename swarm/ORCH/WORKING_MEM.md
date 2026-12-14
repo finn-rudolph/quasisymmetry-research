@@ -317,13 +317,13 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   passed job 33099683, merged 40f3437.
   Avoid imports of CircleTube from its six remaining inputs.
 
-- M247 reserved for the variation identities shared by 37–39. M248 reserved
-  for 42 after M238 has merged. M249 for 33 and M250 for 34. Keep
+- M248 reserved for 42, ready after merge of M238. M249 for 33 and M250 for 34. Keep
   estimates reusable where possible for a later X186 formalization. On 14 Dec at 16:25 the main
   local build cache was refreshed from 33094929 after a checksum comparison
   and a matching source tree. Check reuse in the next proof worktrees.
 
-- M242 both quartic terms of 09 proved at 6459431. Integration pending at 381ab8c.
+- M242 both quartic terms of 09 proved at 6459431. Combined at 2641a8b,
+  checking in job 33100418.
   See result for first_moment_of_traceRest and second_moment_of_traceRest.
   M243 will prove the two remaining geometric identities.
 

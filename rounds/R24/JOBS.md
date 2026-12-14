@@ -146,3 +146,4 @@ report).
 | 12-14 17:00 | ORCH/checkM238 | SUB | 33099683 | 6bac875, eight cores and 32 GiB on mit_preemptable, 1 h. |
 | 12-14 17:10 | ORCH/checkM238 | OUT | 33099683 | COMPLETED (exit 0:0) on mit_preemptable, node1632, 8 cores, 32G; start 12-14 17:05, end 12-14 17:10, elapsed 289 s (limit 01:00:00); no restart; batch step peak 9.2 GB. No gen_solve output in the log; it ends: `Integrated check M238 6bac875199df131a42b4c3c2fb21362736140271 passed.`; shell_job rc=0. Logs `rounds/R24/cluster_out/ORCH_checkM238/checkM238_33099683.txt`. Statement 40 reduced to six open inputs. Statement 42 has only the planar winding lemma open. |
 | 12-14 17:11 | ORCH/checkM242 | REQ | - | Verify the two quartic forcing identities of 09 at 2641a8b with all integrated examples and the latest consumers. |
+| 12-14 17:11 | ORCH/checkM242 | SUB | 33100418 | 2641a8b, eight cores and 32 GiB on mit_preemptable, 1 h. |
