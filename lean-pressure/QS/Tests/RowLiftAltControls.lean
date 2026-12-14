@@ -1,6 +1,6 @@
 module
 
-import QS.Lib.RowLiftAltRowN
+import QS.Lib.RowLiftAltRowNEq
 import QS.Lib.RowLiftRowN
 
 /-! M193. Controls for the Laurent check of row `N` (`QS.RowLiftAlt.checkLaurent`, `QS/Lib/RowLiftAltRowN.lean`).
