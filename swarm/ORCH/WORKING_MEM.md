@@ -281,6 +281,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M236 started 2026-12-14 15:01 EST. Opus xhigh, 12-13, 4 GB, 5 h, worktree. the meridian equation for the signed example. Construct the smooth local label with the specified Hessian needed by the 09 and 39 examples.
 
+- M238 started 2026-12-14 15:06 EST. Opus xhigh, 2-3, 4 GB, 5 h, worktree. the preferred marking and helicity. Derive 42 with existence of a preferred marking and the winding identity in every chart.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
