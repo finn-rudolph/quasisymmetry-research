@@ -13,6 +13,9 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Shift
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.Topology.MetricSpace.Cauchy
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Data.Finset.Lattice.Fold
 
 /-! Strength along straight arcs of the core, by integral curves of `Z_F` (lane M203).
 
@@ -32,7 +35,11 @@ satisfies `Z_F ρ = G`: along integral curves of `Z_F` off the core, `ρ` change
   reach the core (backward uniqueness at rest points); `ρ` changes by about `τ G(x₀)` along them,
   while both ends have small labels, where `R` varies by less. Hence `G(x₀) = 0`.
 * `field_strength_eq_zero_of_potential`: X72 v5 in potential form, all core points.
+* `action_potential`: the potential form for every regular action (`k = -a/A`, `R = ∫ k`).
 * `field_strength_eq_zero_on_axis`: `G = 0` on the core for every regular action.
+* For 05: `integral_speed_div_pairing_cauchy` and `exists_limit_integral_speed_div_pairing`, the
+  integral of `a/A` converges at the core end (so `ρ` with `dρ = (a/A) ds` has a limit at the
+  core); `exists_limit_of_cauchy_lower` is the elementary real-analysis step.
 
 The flows come from the M198 library `QS.Lib.SmoothFlowBasic` (local existence with continuous
 dependence, uniqueness). No coarea formula, divergence theorem or leaf measure is used. -/
@@ -486,6 +493,74 @@ theorem integral_speed_div_pairing_cauchy (h : IsAngularFilling U Γ B p s I)
   rw [intervalIntegral.integral_interval_sub_left hiu hiv, intervalIntegral.integral_neg, abs_neg,
     intervalIntegral.integral_symm, abs_neg] at hc
   exact hc
+
+/-- A real function that is Cauchy at the lower end of a set `D` has a limit there. -/
+theorem exists_limit_of_cauchy_lower {D : Set ℝ} {f : ℝ → ℝ}
+    (hcau : ∀ δ > 0, ∃ t' ∈ D, ∀ u ∈ D, ∀ v ∈ D, u ≤ t' → v ≤ t' → |f u - f v| < δ) :
+    ∃ R₀ : ℝ, ∀ δ > 0, ∃ t' ∈ D, ∀ u ∈ D, u ≤ t' → |f u - R₀| < δ := by
+  choose T hT hTc using fun n : ℕ => hcau (1 / ((n : ℝ) + 1)) (by positivity)
+  have hne : ∀ n : ℕ, (Finset.range (n + 1)).Nonempty := fun n => ⟨0, by simp⟩
+  set S : ℕ → ℝ := fun n => (Finset.range (n + 1)).inf' (hne n) T with hS_def
+  have hSD : ∀ n, S n ∈ D := fun n => by
+    obtain ⟨i, -, hi⟩ := Finset.exists_mem_eq_inf' (hne n) T
+    simp only [hS_def]
+    rw [hi]
+    exact hT i
+  have hST : ∀ n, S n ≤ T n := fun n => Finset.inf'_le T (by simp)
+  have hSanti : ∀ m n, n ≤ m → S m ≤ S n := fun m n hnm =>
+    Finset.inf'_mono T (Finset.range_subset_range.2 (by omega)) (hne n)
+  have hclose : ∀ N, ∀ u ∈ D, ∀ v ∈ D, u ≤ S N → v ≤ S N → |f u - f v| < 1 / ((N : ℝ) + 1) :=
+    fun N u hu v hv hu' hv' => hTc N u hu v hv (hu'.trans (hST N)) (hv'.trans (hST N))
+  have hcs : CauchySeq (fun n => f (S n)) := by
+    rw [Metric.cauchySeq_iff']
+    intro ε hε
+    obtain ⟨N, hN⟩ := exists_nat_one_div_lt hε
+    refine ⟨N, fun n hn => ?_⟩
+    rw [Real.dist_eq]
+    exact (hclose N _ (hSD n) _ (hSD N) (hSanti n N hn) le_rfl).trans hN
+  obtain ⟨R₀, hR₀⟩ := cauchySeq_tendsto_of_complete hcs
+  refine ⟨R₀, fun δ hδ => ?_⟩
+  obtain ⟨N, hN⟩ := exists_nat_one_div_lt (half_pos hδ)
+  obtain ⟨M, hM⟩ := Metric.tendsto_atTop.1 hR₀ (δ / 2) (half_pos hδ)
+  refine ⟨S N, hSD N, fun u hu hu' => ?_⟩
+  have h1 := hclose N u hu _ (hSD (max N M)) hu' (hSanti _ _ (le_max_left _ _))
+  have h2 := hM (max N M) (le_max_right _ _)
+  rw [Real.dist_eq] at h2
+  calc |f u - R₀| ≤ |f u - f (S (max N M))| + |f (S (max N M)) - R₀| := abs_sub_le _ _ _
+    _ < δ / 2 + δ / 2 := add_lt_add (h1.trans hN) h2
+    _ = δ := add_halves δ
+
+/-- **`∫ a/A` has a finite limit at the core** (reusable for 05, where `ρ` with `dΨ = A dρ` must
+vanish on the core: take `ρ = ∫_c^s a/A - R₀` off the core). For every regular action on the
+punctured solid, `A ≠ 0` below some `t₀`, and for every base label `c` below `t₀` the integral
+`∫_c^u a/A` tends to some `R₀` as `u` decreases to the core end of the label interval. -/
+theorem exists_limit_integral_speed_div_pairing (h : IsAngularFilling U Γ B p s I)
+    {Φ : ℝ → E3 → E3} {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ}
+    (hK : IsRegularAngularAction (U \ Γ) B s I Φ K Ψ A a) :
+    ∃ t₀ ∈ I, (∀ t ∈ I, t < t₀ → A t ≠ 0) ∧ ∀ c ∈ I, c < t₀ → ∃ R₀ : ℝ, ∀ δ > 0,
+      ∃ t' ∈ I, t' < t₀ ∧ ∀ u ∈ I, u ≤ t' → |(∫ w in c..u, a w / A w) - R₀| < δ := by
+  obtain ⟨t₀, ht₀, hA, t₁, ht₁, ht₁₀, hint, hR, hpot⟩ := action_potential h hK
+  refine ⟨t₀, ht₀, hA, fun c hc hct₀ => ?_⟩
+  have hcau : ∀ δ > 0, ∃ t' ∈ I ∩ Iio t₀, ∀ u ∈ I ∩ Iio t₀, ∀ v ∈ I ∩ Iio t₀, u ≤ t' → v ≤ t' →
+      |(∫ w in c..u, a w / A w) - ∫ w in c..v, a w / A w| < δ := by
+    intro δ hδ
+    obtain ⟨t', ht', ht't₁, hc'⟩ :=
+      potential_cauchy h ht₁ (k := fun t => -(a t / A t)) hR hpot hδ
+    refine ⟨t', ⟨ht', ht't₁.trans ht₁₀⟩, fun u hu v hv hut hvt => ?_⟩
+    have hiu : IntervalIntegrable (fun w => -(a w / A w)) MeasureTheory.volume t₁ u :=
+      (hint t₁ ht₁ u hu.1 ht₁₀ hu.2).neg
+    have hiv : IntervalIntegrable (fun w => -(a w / A w)) MeasureTheory.volume t₁ v :=
+      (hint t₁ ht₁ v hv.1 ht₁₀ hv.2).neg
+    have hcu := hc' u hu.1 v hv.1 hut hvt
+    rw [intervalIntegral.integral_interval_sub_left hiu hiv, intervalIntegral.integral_neg,
+      abs_neg] at hcu
+    rw [intervalIntegral.integral_interval_sub_left (hint c hc u hu.1 hct₀ hu.2)
+      (hint c hc v hv.1 hct₀ hv.2)]
+    exact hcu
+  obtain ⟨R₀, hR₀⟩ := exists_limit_of_cauchy_lower hcau
+  refine ⟨R₀, fun δ hδ => ?_⟩
+  obtain ⟨t', ht', ht'R⟩ := hR₀ δ hδ
+  exact ⟨t', ht'.1, ht'.2, fun u hu hut => ht'R u ⟨hu, hut.trans_lt ht'.2⟩ hut⟩
 
 end Axial
 
