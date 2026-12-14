@@ -13,8 +13,8 @@ Lane's own work throughout: every grade below is **CLAIM, internally checked**, 
    use Question 1 circularly.
 2. **The first test undercounted what analyticity gives for circularity.** If one field line of the filling is not
    closed, the angular defect vanishes identically and the whole transport analysis (X162 links 7–11, overview
-   group 4, about 82 pages) is not needed. The analytic theorem is then about 123 pages against 246. If every line
-   closes, group 4 stays and the count is about 205. ([proof.md §5.2](proof.md), §5.7.)
+   group 4, nearly all of its 82 pages) is not needed. The analytic theorem is then about 126 pages against 246. If every
+   line closes, group 4 stays and the count is about 205. ([proof.md §5.2](proof.md), §5.7.)
 3. **The level-six test with zero remainder (group 3) is untouched.** I found no way around it. That part of the
    first test's assessment stands, as a statement about jet identities on an arc, not about all methods.
 

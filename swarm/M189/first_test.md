@@ -20,7 +20,8 @@ undecided once closure of the axis is used, and it is not a statement about all 
 **One claim of §2 is wrong in its conclusion: "Groups 3 and 4 (141 pages): no effect".** The notes observe that a
 nonzero defect forces every field line of $U$ to close, and then dismiss it. Read the other way it says: if one
 field line of an analytic filling is not closed, the defect vanishes identically, the remainder $H$ is zero, and
-the whole transport analysis (X162 links 7–11, overview group 4, about 82 pages) is not needed. See
+the whole transport analysis (X162 links 7–11; overview group 4 except X87's two files, about 77 pages) is not
+needed. See
 [proof.md §5.2](proof.md). The level-six algebra of group 3 is indeed unaffected.
 
 **No circular use of Question 1.** Details in the last section.
@@ -88,5 +89,5 @@ fields (proof.md §5.2(c)), which removes the flat error terms those proofs carr
 Agreed in part. The last step is worth adopting as the analytic form of the overview's §5. The claim that nothing
 else is gained is too strong. The resonant branch needs no circle at all, the primitive cannot be flat, in the
 definite case the action is itself analytic near the axis, and group 4 is needed only when every field line closes.
-Rough length of the analytic theorem: about 123 pages when some line is not closed, about 205 when all close,
+Rough length of the analytic theorem: about 126 pages when some line is not closed, about 205 when all close,
 against 246. None of this shortens group 3, the level-six test with zero remainder.

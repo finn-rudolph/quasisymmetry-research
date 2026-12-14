@@ -323,8 +323,9 @@ has $G\equiv0$ and there the conclusion holds for a different reason (every inva
 
 Theorem A needs the circle. The circle itself comes from X162 links 2–11, and the finite calculation at level six in
 the definite case is a statement about Taylor coefficients on the axis, which analyticity does not change. What
-analyticity does change is the list of cases. Each item below is a CLAIM with its proof; none shortens the level-six
-algebra.
+analyticity does change is the list of cases. Each item below is a CLAIM with its proof. The largest effect is
+§5.2: the transport cases disappear unless every field line closes. None of the items shortens the level-six
+test with zero remainder.
 
 **5.1 The resonant branch needs no circle.** Theorem B. In particular zeros of $a$ are never an interval unless the
 field is azimuthal, and the smooth proof's propagation across resonant bands
@@ -340,11 +341,13 @@ constant on it, and the analytic return map continues the closing of lines to ev
 
 Consequences.
 
-(a) **If one field line of $U$ is not closed, then $h\equiv0$**, so the smooth potential $r_h$ and the remainder
-$H=w\,r_h$ of the overview's §4 vanish identically. In the table of [X162 step 3](../X162/proof.md) only the last
-row ("four, later or none") can occur. Circularity then needs [X162 links 2–6](../X162/REVIEW.md#L17) only. Links
+(a) **If one field line of $U$ is not closed, then $h\equiv0$**, so the smooth potential $r_h$ (the zero-mean
+solution of $Kr_h=-h$) and the remainder $H=w\,r_h$ of the overview's §4 vanish identically. In the table of
+[X162 step 3](../X162/proof.md) only the last row ("four, later or none") can occur, with no transported term at
+all. Circularity then needs [X162 links 2–6](../X162/REVIEW.md#L17) only, closure included. Links
 7–11 (cubic-first X152, quadratic-first X159, linear-first X160, X161, X165 and the optional X158) are not needed.
-In the overview's page table this is group 4, about 82 of the 246 pages.
+In the overview's page table this is group 4 except X87's zeros.md and poles.md, which X151 (link 6) cites: about
+77 of the 82 pages. The quartic extension [X151 quartic.md](../X151/quartic.md) of group 3 also drops, two pages.
 
 (b) Group 4 is needed for an analytic field only if every field line of $U$ closes and
 $\iota-N=w$ is one constant in $\mathbb Z\cup\tfrac12\mathbb Z\cup\tfrac13\mathbb Z$, $w\ne0$ (the
@@ -353,14 +356,23 @@ near the axis only.
 
 (c) **In ranks zero and one, $h\equiv0$.** On the quotient of a tube by the free action of $K$, a smooth disk with
 centre $o$, the field $Y=B/F$ projects to the Hamiltonian field $Y_Q$ of $\Psi$ for the area form induced by
-$\iota_K(F\Omega)$, and the tori project to closed curves around $o$. On a torus with $a\ne0$, with
-$\alpha|_S=I\,d\vartheta_B+G_c\,d\varphi_B$ and $M=1$, one has $Y=(\iota\partial_{\vartheta_B}+\partial_{\varphi_B})/(A+wI)$,
-$w=\iota-N$, so the projected curve is a closed orbit of $Y_Q$ of period $T_Q=2\pi|A+wI|/|w|$, with $A\to A_0\ne0$
-and $I\to0$ at the axis. At rank at most one the linearization $L$ of $Y_Q$ at $o$ is nilpotent, and then
-$T_Q\to\infty$: if orbits shrinking to $o$ had bounded periods, rescale them to unit size; the rescaled fields
-converge to $\zeta\mapsto L\zeta$, whose only periodic solutions are rest points, so a subsequence of the rescaled
-closed curves would converge uniformly to one point at distance one from the origin while encircling the origin.
-Hence $w\to0$ at the axis. A constant transform would then equal $N$, the resonant branch, where $h=0$ as well. So the flatness estimates for $h$ and $r_h$ at singular ranks in
+$\iota_K(F\Omega)$, and the tori project to closed curves around $o$. On a torus with $a\ne0$ write
+$\alpha|_S=I\,d\vartheta_B+G_c\,d\varphi_B$ and $w=M\iota-N$. Then
+$Y=(\iota\partial_{\vartheta_B}+\partial_{\varphi_B})/(\iota I+G_c)$, $A=NI+MG_c$, and the coordinate
+$M\vartheta_B-N\varphi_B$ on the projected curve advances at the rate $Mw/(A+wI)$. So the projected curve is a
+closed orbit of $Y_Q$ of period
+$$
+ T_Q=\frac{2\pi\,|A+wI|}{|M|\,|w|},
+$$
+with $A$ and $I$ bounded near the axis. At rank at most one the linearization $L$ of $Y_Q$ at $o$ is nilpotent
+(trace zero by area preservation, determinant zero by the rank), and then $T_Q\to\infty$ at the axis: if orbits
+shrinking to $o$ had bounded periods, rescale them to unit size; the rescaled fields converge to
+$\zeta\mapsto L\zeta$, whose only periodic solutions are rest points, so a subsequence of the rescaled closed
+curves would converge uniformly to one point at distance one from the origin while encircling the origin. By the
+formula for $T_Q$, $w\to0$ at the axis. A constant transform would then have $M\iota=N$, the resonant branch,
+where $h=0$ as well.
+
+So the flatness estimates for $h$ and $r_h$ at singular ranks in
 [a2d18233](../../knowledge/graph/a2d18233.md) are replaced by $h=r_h=0$, and the slice estimate of
 [X157 constant.md §2](../X157/constant.md#L176) loses its error terms $\rho\,dH$. I did not rewrite X156 or X157
 with this simplification; the saving there is bookkeeping, not structure.
@@ -415,8 +427,10 @@ argument against a nonzero defect on a field with all lines closed: at the level
 such a defect is consistent ([M180 REVIEW, "Rational band"](../M180/REVIEW.md#L57)), so flatness of the metric
 must enter.
 
-**5.7 Length.** Rough count in the overview's 11-point pages. Smooth theorem: 246. Analytic, some line not closed:
-groups 1–3 and §§1–4 here, about $12+47+59+5=123$. Analytic, all lines closed: about $205$.
+**5.7 Length.** Rough count in the overview's 11-point pages, by source bytes. Smooth theorem: 246. Analytic, all
+lines closed: $246-46+5\approx205$. Analytic, some line not closed: a further $77+2$ less, about $126$. I checked
+by a text search that the files of link 6 (X151, X153) cite none of X152, X159, X160, X161, X165, X158 apart from
+one "compare" in quartic.md; they cite X87. I did not re-read those proofs for hidden dependence.
 
 ## 6. Source map
 
