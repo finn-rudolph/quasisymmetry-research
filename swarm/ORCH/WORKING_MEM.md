@@ -291,7 +291,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M236 started 2026-12-14 15:01 EST. Opus xhigh, 12-13, 4 GB, 5 h, worktree. the meridian equation for the signed example. Construct the smooth local label with the specified Hessian needed by the 09 and 39 examples.
 
-- M238 started 2026-12-14 15:06 EST. Opus xhigh, 2-3, 4 GB, 5 h, worktree. the preferred marking and helicity. Derive 42 with existence of a preferred marking and the winding identity in every chart.
+- M238 proof review of f90418e since 16:42. 42 reduced to a planar meridian lemma. Opus 207 turns, 5,649,281 ms, $14.19 reported.
 
 - M239 reserved for 43–44, M240 for 32, M241 for 40. Check that 39 remains independent of 40 and that 35 remains independent of 40–41.
 
