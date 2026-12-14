@@ -1,4 +1,4 @@
-Last updated 2026-12-14 07:03 by the orchestrator
+Last updated 2026-12-14 07:31 by the orchestrator
 
 # Round 24: lanes
 
@@ -77,7 +77,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X177 | the rank-one disk and its two kernel orientations | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 05:32, 5 h | ENDED. [12–16, witnesses and definitions faithful](../../swarm/X177/REVIEW.md). 16 files frozen. Astra 17,411,510 tokens. Fable 5.2 xhigh 149 turns, 2,187,861 ms, $20.52 cumulative reported. |
 | M203 | strength and pairing near the axis | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 05:35, 5 h | ENDED. [04 proved by a shorter maximum principle and flow argument](../../swarm/M203/result.md). [All six replays passed](../../swarm/M203/evidence/replay.txt). 148 turns, 3,644,612 ms, $16.64 reported. |
 | M204 | periodic moment rigidity | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 05:39, 5 h | ENDED. [Witness and constant case accepted](../../swarm/M204/REVIEW.md). Two mixed-arc lemmas open in 10. [All six witness replays passed](../../swarm/M204/evidence/replay.txt). 112 turns, 2,184,969 ms, $11.19 reported. Astra xhigh 1,316,569 tokens. |
-| M205 | input polynomials of the pressure equations | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 05:42, 5 h | RUNNING. [Brief](../../swarm/M205/BRIEF.md). Derive the four table inputs from the recurrence in 19 using M201's model. |
+| M205 | input polynomials of the pressure equations | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 05:42, 5 h | REVIEWING. Three input identities proved for the pilot in 19. The fourth, C₄₃, needs additional data. Astra xhigh proof referee at e8337ca from 07:31. |
 | M207 | Taylor series of smooth pressure data | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 06:23, 5 h | ENDED. [Taylor library and transfer accepted](../../swarm/M207/REVIEW.md). One formal lemma needed for the alternative proof of 10. 125 turns, 1,900,274 ms, $11.36 reported. Astra xhigh 1,418,917 tokens. |
 | X178 | the particular pressure branch | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 06:39, 5 h | REVIEWING. Drafts 20–23 and witnesses at d716f6a. Astra 15,414,992 tokens. Fable 5.2 xhigh since 06:56. |
 | M208 | extension of the action across the axis | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 06:40, 5 h | RUNNING. [Brief](../../swarm/M208/BRIEF.md). Prove 05 using M203 and the core geometry. |
