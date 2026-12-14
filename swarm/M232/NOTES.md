@@ -1,4 +1,4 @@
-STATUS 15:32 | now: result.md written, check + commit + sync | since last: table mirrors of the rank-one recursion and sources committed (01aeb60, proved); INBOX empty | next: optional evaluator pilot for row20_identity until 18:30, else done
+STATUS 15:45 | now: done | since last: result.md written (no GAP), open lemmas state inputs/route/use, check.sh PASS on 45c2ea7; INBOX empty | next: none (evaluator pilot left for a follow-up lane: needs vars/Env, RIns/CIns instances, term-list evaluator for fd2)
 
 # M232 notes
 
