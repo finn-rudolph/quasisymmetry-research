@@ -274,10 +274,12 @@ theorem rad_d0 (s : ℝ) (h0 : 0 < s) (h1 : s < 1 / 10) :
 
 /-! ### The fillings from their geometry
 
-What remains open for each control is a smooth disk chart of its star-shaped meridian section
-(`meridian_*`; the revolution is `isOpenSolidTorus_revolve`) and an equivariant chart with constant poloidal Boozer row on each of its leaves
-(`rotChart_*`); everything else in `RankOneGeometry` comes from `Axi.rankOneGeometry_of_star`,
-`Axi.chart_of_rotChart` and the inequalities above. -/
+For each control, a smooth disk chart of its star-shaped meridian section (`meridian_*`, from
+`Axi.exists_meridianChart`; the revolution is `isOpenSolidTorus_revolve`) and an equivariant
+chart with constant poloidal Boozer row on each of its leaves (`rotChart_*`, from
+`Axi.exists_rotChart`) come from the `CoreControl*` modules of lane M228; everything else in
+`RankOneGeometry` comes from `Axi.rankOneGeometry_of_star`, `Axi.chart_of_rotChart` and the
+inequalities above. -/
 
 /-- The solid of the vertical control: `Ψ_v < 10⁻⁶` inside the meridian disk of radius `1/20`. -/
 noncomputable abbrev vertSolid : Set E3 := vertAxi.starSolid (1 / 20) (1 / 1000000)
