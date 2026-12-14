@@ -1,4 +1,4 @@
-STATUS 05:36 | now: running check.sh on 2c85760 | since last: Model instance proved (no sorry) on smooth J, rows applied pointwise and as vanishing, remaining obligation stated as Prop, dictionary checked exactly (dict_check PASS) | next: check.sh, result.md; then reviewable extras
+STATUS 05:45 | now: done, result.md written (no GAP) | since last: final check.sh PASS on f2eff3b (3002 decls); Model proved sorry-free; rows applied; InputIdentification stated as Prop (open, dict_check PASS) | next: none
 
 ## State (for a fresh agent)
 Modules (all in `lean-pressure/`, built, no `sorry` except `PressureRowModelPhysical` via frozen `PressureRows.proof`):
