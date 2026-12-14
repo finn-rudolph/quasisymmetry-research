@@ -40,3 +40,9 @@ bottleneck appears, implement the best improvement you can in this lane.
 Keep the mathematical inputs and conclusion fixed. State an exact follow-up
 experiment if a broader redesign would pay off. Keep data representations,
 checker calls and computational budgets internal to the proofs.
+
+For large packed integers, inspect the distribution of the low 64 bits.
+See [M173's controlled comparison](../M173/REVIEW.md) and item 7 of the
+plan's certificate policy. If there are many collisions, compare one
+equivalent encoding with the same mathematical target. Record both peak
+memory and elapsed time. Skip this test if the representation is unrelated.
