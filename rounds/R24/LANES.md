@@ -1,4 +1,4 @@
-Last updated 2026-12-14 16:37 by the orchestrator
+Last updated 2026-12-14 16:39 by the orchestrator
 
 # Round 24: lanes
 
@@ -36,8 +36,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 - **Start rotation from one isodynamic torus.** Check [the referee’s argument](../../swarm/X186/review/one_leaf.md) for an infinitely flat isodynamic torus of revolution in a QS collar. At finite transverse order it is open whether one such torus suffices. No such input is needed in a filling.
 
 ## Lanes
-
-M243 reserved for [the geometric terms of 09](../../swarm/M243/BRIEF.md), Opus xhigh.
 
 M244 reserved for [the physical tilt equation of 12](../../swarm/M244/BRIEF.md), Opus xhigh.
 
@@ -117,7 +115,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | M231 | the transverse kernel in the rank one disk | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 13:57, 5 h | ENDED. [Periodic part of 13 proved](../../swarm/M231/REVIEW.md). Two local lemmas open. Opus 105 turns, 2,326,965 ms, $9.93 reported. Astra review 2,864,947 tokens. |
 | M232 | local rigidity for a mixed cubic | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 14:02, 5 h | ENDED. [Reduction of 14 accepted](../../swarm/M232/REVIEW.md). Five local lemmas open. New draft data row. Opus 234 turns, 6,093,510 ms, $22.91 reported. Astra review 4,575,640 tokens. |
 | X185 | the zero Hessian rotation and the circular core theorem | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 14:09, 5 h | ENDED. [39–40 frozen](../../swarm/X185/REVIEW.md). Two witnesses proved. [Both witnesses passed all six kernels](../../swarm/X185/evidence/replay.txt). Quartic one depends on the 09 witness. Astra 13,841,504 tokens. Fable 5.2 xhigh 142 turns, 2,273,172 ms, $18.02 cumulative. |
-| M233 | the binormal slice without the mixed cubic | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 14:13, 5 h | REVIEWING. Three open lemmas and a dependency on 12 for 15. Opus 273 turns, 6,866,714 ms, $21.91 reported. Astra xhigh since 16:09. |
+| M233 | the binormal slice without the mixed cubic | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 14:13, 5 h | ENDED. Integration pending. [Reduction of 15 accepted, three open lemmas](../../swarm/M233/REVIEW.md). Opus 273 turns, 6,866,714 ms, $21.91 reported. Astra xhigh 9,258,200 tokens. |
 | M235 | propagation of rotation on the regular interval | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-14 14:24, 5 h | ENDED. [35 derived from 33 and 34](../../swarm/M235/result.md). Opus 56 turns, 2,083,486 ms, $3.98 reported. |
 | M230 | the trace identity on the magnetic axis | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 14:29, 5 h | ENDED. [Trace identity in 09 proved](../../swarm/M230/result.md). Opus 123 turns, 3,444,783 ms, $13.28 reported. |
 | M234 | coefficient construction at a place over infinity | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 14:49, 5 h | ENDED. [10 proved](../../swarm/M234/result.md). Opus 225 turns, 4,053,787 ms, $15.94 reported. |
@@ -128,3 +126,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M240 | the resonant band in 32 | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 15:58, 5 h | RUNNING. [Brief](../../swarm/M240/BRIEF.md). Prove the fixed line, current and pressure conclusions throughout a connected open band. |
 | M241 | rotation near a circular magnetic axis | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 16:00, 5 h | RUNNING. [Brief](../../swarm/M241/BRIEF.md). Derive 40 from the resonance and three rank cases, including the normal orientation and the entire tube. |
 | M242 | the quartic terms of the moment equations | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 16:37, 5 h | RUNNING. [Brief](../../swarm/M242/BRIEF.md). Prove both quartic contributions to the two remaining steps of 09. |
+| M243 | the geometric terms of the moment equations | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 16:39, 5 h | RUNNING. [Brief](../../swarm/M243/BRIEF.md). Prove the geometric contributions separately from the quartic input in M242. |

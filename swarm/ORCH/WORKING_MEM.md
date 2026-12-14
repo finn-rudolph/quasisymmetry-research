@@ -269,7 +269,10 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   job 33089303 passed. Merged 5a4c12a. Two witness replays passed
   in job 33091143.
 
-- M233 proof review of 00ed9ae since 16:09. Three open lemmas and a dependency on 12 for 15. Opus 273 turns, 6,866,714 ms, $21.91 reported.
+- M233 accepted 00ed9ae, three open lemmas for 15. Integration pending at 81e6149.
+  Use M225 freeIdentitiesOn directly in a follow-up to remove dependence
+  on the physical half of 12. See review for the reporting correction and
+  the surviving coefficients in the second moment.
 
 - M235 supplied 35 from 33 and 34 at eb5a491. Reuse PropagateCore
   for 41. Merged 5a4c12a with M231 and X185.
@@ -313,6 +316,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   and a matching source tree. Check reuse in the next proof worktrees.
 
 - M242 started 2026-12-14 16:37 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. the quartic terms of the moment equations. Prove both quartic contributions to the two remaining steps of 09.
+
+- M243 started 2026-12-14 16:39 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. the geometric terms of the moment equations. Prove the geometric contributions separately from the quartic input in M242.
 
 ## Round 23
 
