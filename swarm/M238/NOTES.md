@@ -1,4 +1,4 @@
-STATUS 16:45 | now: PreferredHelicity.proof proved except one named lemma of planar topology (PreferredPlane_meridian) | since last: PreferredLeaf_meridian proved from the label on the meridian half-plane; level curve shown connected; result.md written | next: final check.sh, commit, sync
+STATUS 16:43 | now: done; PreferredHelicity.proof proved except one named lemma of planar topology (PreferredPlane_meridian) | since last: PreferredLeaf_meridian proved on the meridian half-plane; level curve shown connected; check.sh PASS on 8cc9dbc; result.md written | next: none (lane finished)
 
 # M238 notes
 
