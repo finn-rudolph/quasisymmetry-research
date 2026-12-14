@@ -48,6 +48,7 @@ Helpers:
   - `exists_fixed_of_iterates`: a continuous map of an interval with an orbit inside has a fixed
     point.
   - Cramer's rule `smul_eq_triple`.
+  - `orbit_shift_period`.
 - `CoreActionCongr`, `CoreActionDense`, `CoreActionAxis`, `CoreActionCore`, `CoreActionProduct`:
   the remaining glue.
 
@@ -127,5 +128,11 @@ None.
   - `exists_smooth_period` and `period_tendsto`: smooth period near a periodic orbit.
   - `exists_orbitProduct'`: slice theorem.
   - `dense_compl_image_plane`.
-- `period_tendsto` is one long proof and needs `maxHeartbeats 1600000` (commented). It compiles
-  in about 80 s.
+- No `maxHeartbeats` option anywhere in the `CoreAction*` modules. The self-contained parts of
+  `period_tendsto` are separate lemmas:
+  - `exists_frame`;
+  - `exists_level_arcs`;
+  - `exists_no_short_return`;
+  - `orbit_shift_period` (shared with `exists_smooth_period`).
+
+  `CoreActionLimit` builds in about 13 s.

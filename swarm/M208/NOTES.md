@@ -1,4 +1,4 @@
-STATUS 08:52 | now: 05 PROVED (sorry-free; check PASS, `QS.CoreActionExtension.proof proved`) | since last: H1b-lim `period_tendsto` proved (CoreActionLimit: level arcs of F on a section, confinement by stability, 1D fixed point, period gap + IVT); CoreActionOpen removed | next: result.md; split the long proof of period_tendsto into lemmas (drop maxHeartbeats)
+STATUS 09:02 | now: 05 PROVED sorry-free (axioms propext/choice/Quot.sound); check PASS; result.md written | since last: split period_tendsto into lemmas (frame, level arcs, no short return, orbit invariance), default heartbeats, Limit builds in 13 s | next: final check before deadline; small cleanups only
 
 # M208 notes
 
