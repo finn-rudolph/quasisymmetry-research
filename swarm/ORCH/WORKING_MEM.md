@@ -228,6 +228,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - M229 on the bracket in 09 after M216, then M230 on the trace
   identity. They edit the same file. Use the M216 review of the bracket proof.
 
+- X184 started 2026-12-14 12:53 EST. Astra xhigh, 2-3, 4 GB, 5 h, worktree. formal rotation and the two binormal tests. Write the careful statements of 36–38 with witnesses and application tests.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
