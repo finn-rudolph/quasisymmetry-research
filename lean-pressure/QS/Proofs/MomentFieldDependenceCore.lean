@@ -29,8 +29,8 @@ variable {L κ : Type*} [Field L] [Algebra ℝ L] [Field κ] [Algebra ℝ κ]
 
 namespace IsChart
 
-variable [CharZero L] [CharZero κ] {ord : L → ℚ} {coef : ℚ → L → κ} {δ : κ → κ} {d : L → L}
-  {E K₀ σ μ a b : ℝ} {n : ℚ} {I r w Y N e Φ W : L}
+variable [hL : CharZero L] [hκ : CharZero κ] {ord : L → ℚ} {coef : ℚ → L → κ} {δ : κ → κ}
+  {d : L → L} {E K₀ σ μ a b : ℝ} {n : ℚ} {I r w Y N e Φ W : L}
 
 /-- **X156 §3.** The chart data are contradictory. -/
 theorem false (hX : IsChart ord coef δ d E K₀ σ μ a b n I r w Y N e Φ W) : False := by
