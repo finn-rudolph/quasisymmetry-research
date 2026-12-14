@@ -154,7 +154,7 @@ theorem IsCoefAt.unique {g : Ω} {j : ℤ} {c c' : Ω} (h : IsCoefAt ord C t σ 
 theorem coefAt_eq {g : Ω} {j : ℤ} {c : Ω} (h : IsCoefAt ord C t σ g j c) :
     coefAt ord C t σ g j = c := by
   have hex : ∃ c, IsCoefAt ord C t σ g j c := ⟨c, h⟩
-  rw [coefAt, dif_pos hex]
+  rw [coefAt, dite_eq_left_of_eq_true (eq_true hex)]
   exact hex.choose_spec.unique ho hC ht0 ht hσ h
 
 /-- At a lower bound of the order, the Laurent part below `j` vanishes. -/
@@ -444,7 +444,7 @@ theorem coefQ_ne_zero {g : Ω} (hg : g ∈ E) (hg0 : g ≠ 0) : coefQ ord C t e 
   obtain ⟨i, hi⟩ := exists_ord_eq ho hC ht0 ht hσ htE hres hg hg0
   obtain ⟨hd, hn⟩ := den_of_int he hi
   unfold coefQ
-  rw [if_pos hd, hn]
+  rw [ite_eq_left_of_eq_true _ _ (eq_true hd), hn]
   exact (isCoefAt_coefAt ho hC ht0 ht hσ hCE htE hres hg i).ne_zero ho hC ht0 ht hσ hg0 hi
 
 /-- Coefficients at lower bounds multiply. -/
@@ -459,15 +459,16 @@ theorem coefQ_mul {g g' : Ω} (hg : g ∈ E) (hg' : g' ∈ E) {a b : ℚ} (hga :
     obtain ⟨hd, hn⟩ := den_of_int he (q := a + b) (j := (a * e).num + (b * e).num)
       (by push_cast; rw [add_mul, hai, hbi])
     unfold coefQ
-    rw [if_pos hd, if_pos ha, if_pos hb, hn]
+    rw [ite_eq_left_of_eq_true _ _ (eq_true hd), ite_eq_left_of_eq_true _ _ (eq_true ha),
+      ite_eq_left_of_eq_true _ _ (eq_true hb), hn]
     exact coefAt_eq ho hC ht0 ht hσ
       ((isCoefAt_coefAt ho hC ht0 ht hσ hCE htE hres hg _).mul ho hC ht0 ht hσ
         (isCoefAt_coefAt ho hC ht0 ht hσ hCE htE hres hg' _) (by rw [hai]; exact hga)
         (by rw [hbi]; exact hgb))
   · have hr : coefQ ord C t e g a * coefQ ord C t e g' b = 0 := by
       rcases not_and_or.mp hab with h | h
-      · unfold coefQ; rw [if_neg h, zero_mul]
-      · unfold coefQ; rw [if_neg h, mul_zero]
+      · unfold coefQ; rw [ite_eq_right_of_eq_false _ _ (eq_false h), zero_mul]
+      · unfold coefQ; rw [ite_eq_right_of_eq_false _ _ (eq_false h), mul_zero]
     rw [hr]
     by_cases h0 : g = 0 ∨ g' = 0
     · rcases h0 with h0 | h0 <;> rw [h0] <;> simp only [zero_mul, mul_zero] <;>
@@ -492,7 +493,7 @@ theorem coefQ_const {c : Ω} (hc : c ∈ C) : coefQ ord C t e c 0 = c := by
   have hσ := sigma_pos he
   obtain ⟨hd, hn⟩ := den_of_int he (q := 0) (j := 0) (by simp)
   unfold coefQ
-  rw [if_pos hd, hn]
+  rw [ite_eq_left_of_eq_true _ _ (eq_true hd), hn]
   exact coefAt_eq ho hC ht0 ht hσ (isCoefAt_const hc)
 
 theorem coefQ_zpow : coefQ ord C t e (t ^ (-(e : ℤ))) (-1) = 1 := by
@@ -500,7 +501,7 @@ theorem coefQ_zpow : coefQ ord C t e (t ^ (-(e : ℤ))) (-1) = 1 := by
   have : (e : ℚ) ≠ 0 := by exact_mod_cast he.ne'
   obtain ⟨hd, hn⟩ := den_of_int he (q := -1) (j := -(e : ℤ)) (by push_cast; field_simp)
   unfold coefQ
-  rw [if_pos hd, hn]
+  rw [ite_eq_left_of_eq_true _ _ (eq_true hd), hn]
   exact coefAt_eq ho hC ht0 ht hσ (isCoefAt_zpow _)
 
 /-- A derivation with `D C ⊆ C`, `D t = 0`, not lowering orders, acts on every coefficient. -/

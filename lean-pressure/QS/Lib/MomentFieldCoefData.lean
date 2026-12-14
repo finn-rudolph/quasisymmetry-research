@@ -8,6 +8,7 @@ public import Mathlib.Algebra.Field.Shrink
 public import Mathlib.Algebra.Algebra.Shrink
 import QS.Lib.MomentFieldCoefSeries
 import QS.Lib.MomentFieldCoefAssemble
+import QS.Lib.MomentFieldCoefHensel
 import QS.Lib.MomentFieldPuiseuxCoords
 import QS.Lib.MomentFieldPuiseuxCore
 import QS.Lib.MomentFieldPuiseuxExtend
@@ -36,13 +37,12 @@ over `k`, M222's `algClosure`):
   are checked on `k(a, b)`, where M222's `exists_derivOn_finset` provides an extension, which the
   formula must equal).
 * `small_algClosure`: `k̄` is small (`#k̄ ≤ 𝔠`), so `Shrink k̄ : Type` is the coefficient field.
-* `exists_unramified_root` (**open**, the Newton–Puiseux / Hensel step): for some `e ≥ 1` and
-  `t` with `t^e z = 1`, all orders on `k̄(t, S)` lie in `(1/e) ℤ`.
 * `puiseux_coef_unfolded`: the conclusion of `exists_puiseux_coef` with `IsSeriesCoef` written out.
   Residues on `E = k̄(t, φ S)` come from M222's `exists_residue_core` (for `e · ord`, `w = t⁻¹`),
   the derivations `D_r` (`i ↦ 0`, `r ↦ 1`, `t ↦ 0`) and `θ` (`k̄ ↦ 0`, `t ↦ -t/e`) from M222's
   extension lemmas, and the order bounds from M222's `ordGe_derivOn_core` applied element by
-  element (`k̄(t⁻¹, f)` for each `f ∈ E`, so no primitive element is needed).
+  element (`k̄(t⁻¹, f)` for each `f ∈ E`). The ramification `e` and the root `t` (`tᵉ z = 1`, all
+  orders on `k̄(t, φ S)` in `(1/e) ℤ`) come from `exists_unramified_root` (`MomentFieldCoefHensel`).
 
 Nothing here depends on a physical example.
 -/
@@ -166,33 +166,6 @@ theorem small_algClosure {Ω : Type u} [Field Ω] [Algebra ℝ Ω] {s : Set Ω} 
   exact small_of_injective f.injective
 
 end Small
-
-section Open
-
-/-- **Newton–Puiseux at the place: an unramified root (open).** Let `Ω` be algebraically closed
-of characteristic zero, `ord` an order of `Ω` trivial on `k`, `z ≠ 0` with `ord z = -1`, and `S`
-finite with every element algebraic over `k(z)`. Then for some `e ≥ 1` and some `t` with
-`t^e z = 1` every nonzero element of `k̄(t, S)` has order in `(1/e) ℤ`: after adjoining an `e`-th
-root of `1/z` the place is unramified over `k̄(t)`.
-
-Proof outline (not formalized). M222's `exists_uniformizer_core` gives `E₀ = k̄(z, S)` (via a
-primitive element `h`) a uniformizer `π`, `ord π = 1/e`, and `exists_residue_core` the residue
-field `k̄`. Write `z⁻¹ = π^e u`, `ord u = 0`, and take `t` with `t^e = z⁻¹`, so `v = t/π` has
-`v^e = u`. Hensel (Newton's iteration `a ↦ a - (a^e - w)/e` for the `1`-unit `w = u/u₀`, using
-`e ≠ 0` in the residue field) approximates `v` to every order by elements of `E₀`; hence every
-element of `E₀(v) = k̄(t, S)` is approximated to every order by elements of `E₀`, and its order
-lies in `(1/e) ℤ`. -/
-theorem exists_unramified_root {Ω : Type*} [Field Ω] [Algebra ℝ Ω] [IsAlgClosed Ω] [CharZero Ω]
-    {k : IntermediateField ℝ Ω} {z : Ω} {S : Set Ω} (hS : S.Finite)
-    (halg : ∀ s ∈ S, IsAlgebraic (IntermediateField.adjoin ℝ (insert z (k : Set Ω))) s)
-    {ord : Ω → ℚ} (ho : IsOrder ord) (hk : ∀ c ∈ k, c ≠ 0 → ord c = 0) (hz : ord z = -1)
-    (hz0 : z ≠ 0) :
-    ∃ (e : ℕ) (t : Ω), 0 < e ∧ t ^ e * z = 1 ∧
-      ∀ g ∈ IntermediateField.adjoin ℝ (S ∪ insert t (algClosure k : Set Ω)), g ≠ 0 →
-        ∃ j : ℤ, ord g = j / e :=
-  sorry
-
-end Open
 
 section Helpers
 

@@ -18,10 +18,10 @@ file states that structure abstractly and derives its calculus.
 * `IsSeriesCoef ord coef`: `coef q f ∈ κ` is the coefficient of `z^{-q}` (order `q`) of `f`:
   additive, the coefficient of a product at the sum of two lower bounds is the product of the
   coefficients, nonzero at the order of `f ≠ 0`, zero below it, `coef 0 c = c` on `ℝ`.
-* `exists_puiseux_coef` (**open**, general): Newton–Puiseux at `z = ∞` (`z ≠ 0`, `ord z = -1`)
+* `exists_puiseux_coef` (general): Newton–Puiseux at `z = ∞` (`z ≠ 0`, `ord z = -1`)
   over the algebraic closure `κ` of `ℂ(r)`, with `∂_r` acting termwise
   (`coef q (∂_r f) = δ (coef q f)`), `∂_z` raising orders by one, and the chain rule
-  `D = D r · ∂_r + D z · ∂_z` on `F`.
+  `D = D r · ∂_r + D z · ∂_z` on `F`. Proved by lane M234 in the `MomentFieldCoef*` modules.
 * `IsSeriesCoef` calculus: `coef_zero`, `coef_neg`, `coef_sub`, `ord_eq_of_coef`, ….
 * `IsDotCoef`: a derivation `d` of the field that does not lower orders and acts at every lower
   bound by `δ` (for `d = D / D r` with `D z / D r` of order `≥ 0` it follows from the chain rule,
@@ -169,7 +169,7 @@ section Open
 
 variable {K : Type*} [Field K] [Algebra ℝ K]
 
-/-- **Newton–Puiseux at `z = ∞` with the coefficient derivation (open).** Let `F` be finitely
+/-- **Newton–Puiseux at `z = ∞` with the coefficient derivation.** Let `F` be finitely
 generated over `ℝ`, containing `i` (`i² = -1`), `r` (transcendental over `ℝ`) and `z ≠ 0`, with
 every element algebraic over `ℝ(i, r, z)`. Let `ord` be an order of `K`, trivial on the nonzero
 elements of `ℝ(i, r)`, with `ord z = -1`. Then there are a field `κ ⊇ ℝ` with a derivation `δ`
@@ -211,7 +211,18 @@ theorem. Proof outline, with `k = ℝ(i, r) ≅ ℂ(r)`:
    This gives the coefficient formula for `∂_r` and the order bound for `∂_z` (`d/dz` raises the
    `t`-adic order by at least `e`).
 5. For `D` as above, `D|_F` and `D r · ∂_r + D z · ∂_z` are derivations `F → K` that agree on
-   `i, r, z` and `ℝ`, hence on `k(z)` and then on `F`: the chain rule. -/
+   `i, r, z` and `ℝ`, hence on `k(z)` and then on `F`: the chain rule.
+
+The formal proof (lane M234, `CoefSeries.puiseux_coef_unfolded` in `MomentFieldCoefData`) avoids
+completions and series rings. It works in `Ω = AlgebraicClosure K` with an extension of `ord`.
+`exists_unramified_root` (`MomentFieldCoefHensel`) gives `e` and `t` with `tᵉ z = 1` such that all
+orders on `E = k̄(t, F)` lie in `(1/e) ℤ`. Its proof uses Newton's iteration for `vᵉ = u`, where
+`v = t/π` and `π` is M222's uniformizer. The residues of `E` lie in `k̄`.
+`coef q f` is the coefficient of `t^{eq}` of `f`. It is defined by approximating `f` with Laurent
+polynomials in `t` over `k̄` (`MomentFieldCoefSeries`), and `κ = Shrink k̄`. The derivations
+`∂_r = D_r` and `∂_z = θ / z` are built on `E` from M222's extension lemmas: `D_r` kills `i` and
+`t` and maps `r ↦ 1`, while `θ` kills `k̄` and maps `t ↦ -t/e`. The chain rule comes from M222's
+uniqueness lemmas, and the order bounds from M222's `ordGe_derivOn_core`. -/
 theorem exists_puiseux_coef [CharZero K] {I r z : K} (hI : I ^ 2 = -1)
     {F : IntermediateField ℝ K} (hfg : ∃ S : Set K, S.Finite ∧ F = IntermediateField.adjoin ℝ S)
     (hIF : I ∈ F) (hrF : r ∈ F) (hzF : z ∈ F) (hr : Transcendental ℝ r)
