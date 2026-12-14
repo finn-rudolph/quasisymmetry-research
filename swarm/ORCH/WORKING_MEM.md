@@ -365,6 +365,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - M250 started 2026-12-14 17:58 EST. Opus xhigh, 4-5, 4 GB, 5 h, worktree. continuation at zero pairing. Develop 34 on regular tori and separate estimates for reuse.
 
 - Queue M255 and M256 for 37 and 38, M257 for formal rotation in 36.
+  M258 follows M252 in 32, M259 follows M246 in 17, M260 follows M249 in 33.
+  Check for referee qualifications and integrate the predecessors first.
 
 - M252 proof review of c6ffa0d since 18:55. 32 reduced to jet_energy and jet_moment. Opus 80 turns, 2,684,336 ms, $8.16 reported.
 
@@ -531,4 +533,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X187 (Astra), M258 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X187 (Astra), M261 (Claude), S7 (strategy agents), Q6 (checking agents).

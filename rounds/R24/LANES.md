@@ -1,4 +1,4 @@
-Last updated 2026-12-14 18:55 by the orchestrator
+Last updated 2026-12-14 18:56 by the orchestrator
 
 # Round 24: lanes
 
@@ -45,7 +45,13 @@ M256 reserved for [the binormal kernel in 38](../../swarm/M256/BRIEF.md), Opus x
 
 M257 reserved for [formal rotation in 36](../../swarm/M257/BRIEF.md), Opus xhigh.
 
-Next free IDs: M258 (Claude), X187 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+M258 reserved for [the last two Frenet identities in 32](../../swarm/M258/BRIEF.md), Opus xhigh.
+
+M259 reserved for [the local Boozer chart in 17](../../swarm/M259/BRIEF.md), Opus xhigh.
+
+M260 reserved for [local continuation in 33](../../swarm/M260/BRIEF.md), Opus xhigh.
+
+Next free IDs: M261 (Claude), X187 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
