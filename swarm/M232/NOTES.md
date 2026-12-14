@@ -1,4 +1,4 @@
-STATUS 15:10 | now: commit + sync of the formal reduction | since last: MovingArcAlgebra reduced to FormalMovingArc (real power series at one center, M207/M212 route, no analyticity), rows ring-generic; check.sh PASS | next: decide on the RankOne row evaluator vs stating X157's projection step formally; result.md by 18:30
+STATUS 15:32 | now: result.md written, check + commit + sync | since last: table mirrors of the rank-one recursion and sources committed (01aeb60, proved); INBOX empty | next: optional evaluator pilot for row20_identity until 18:30, else done
 
 # M232 notes
 
@@ -52,3 +52,11 @@ STATUS 15:10 | now: commit + sync of the formal reduction | since last: MovingAr
   * `movingArcAlgebra_of_formal` (proved): midpoint center.
 - The generated rows are now ring-generic (`algebraMap ℝ R (const) * monomial`) with `*_map` lemmas along
   R-algebra homomorphisms; `taylorHom s0 : smoothAt s0 ->a[R] R[[X]]` moves them to Taylor series.
+
+## Table mirrors (commit 01aeb60)
+- `RankMixedTable` / `RankMixedTableSources`: `d.shape m`, `d.row m i` and the sources (potential, 1/F, q,
+  Lambda, longitudinal) on M205's OTab/TTab with soundness (`rep_row`, `rep_sources`, ...), proved.
+- Not built (follow-up): concrete RIns/CIns instances (variables, rates, Env proof), state-jet tables, a
+  term-list evaluator for fd2 (CPoly literal codes cannot be expanded by simp: `mono` is a product over
+  `range code`), the final `finalCheck` comparison.
+- result.md written (15:3x).
