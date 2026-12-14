@@ -17,7 +17,7 @@ cd "$tree"
 export PATH="$HOME/.elan/bin:$PATH" LEAN_NUM_THREADS=2
 test "$(ulimit -v)" = unlimited
 echo "Measuring $3 in $label at $(date -Is), mem ${SLURM_MEM_PER_NODE:-unknown} MiB, no address-space limit"
-lean --version
+(cd lean-pressure && lean --version)
 swarm/M209/bench/run_variant.sh "$3" "$dest"
 log=$dest/summary_$3.txt
 test -s "$log"
