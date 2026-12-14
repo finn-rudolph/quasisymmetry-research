@@ -1,4 +1,4 @@
-Last updated 2026-12-14 03:52 by the orchestrator
+Last updated 2026-12-14 03:56 by the orchestrator
 
 # Round 24: lanes
 
@@ -64,5 +64,5 @@ this table: the ID in the first column, the State in the last, starting with END
 | M195 | closed curves with constant Frenet data | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 02:55, 5 h | ENDED. [08 and witness proved](../../swarm/M195/result.md), [all six replays passed](../../swarm/M195/evidence/replay.txt). 59 turns, 1,155,737 ms, $5.35 reported. |
 | M196 | joint Boozer charts and the primitive line | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 03:16, 5 h | RUNNING. [Brief](../../swarm/M196/BRIEF.md). Prove companion 01 and its witness on the frozen definitions. |
 | M197 | an exact eight-row determinant in Lean | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 03:30, 4 h | RUNNING. [Brief](../../swarm/M197/BRIEF.md). Compare direct and factored proofs of the same exact case for 34 with independent replay. |
-| X175 | the disk coordinates and pressure equations | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 03:33, 5 h | RUNNING. [Brief](../../swarm/X175/BRIEF.md). Careful statements 17–19. Fable 5.2 xhigh blind review queued. |
+| X175 | the disk coordinates and pressure equations | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 03:33, 5 h | REVIEWING. Drafts 17–19 and witnesses at befe367. Astra 14,045,374 tokens. Fable 5.2 xhigh since 03:56. |
 | M200 | faster certificates for all three reduced pressure rows | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 03:52, 5 h | RUNNING. [Brief](../../swarm/M200/BRIEF.md). Separate multiplier data and test the original C, M and N statements against smaller certificates. |
