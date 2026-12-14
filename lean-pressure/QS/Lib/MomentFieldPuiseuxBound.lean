@@ -1,6 +1,9 @@
 module
 
 public import QS.Lib.MomentFieldPuiseuxCoords
+import QS.Lib.MomentFieldPuiseuxCore
+import QS.Lib.MomentFieldValuationGeneral
+import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -27,28 +30,116 @@ namespace QS.MomentField
 
 variable {K : Type*} [Field K] [Algebra ℝ K]
 
-/-- **Derivations do not lower the order at a place over `z = ∞`** (Newton–Puiseux; open). Let
-`ord` be an order of `K` trivial on the subfield `k` with `ord z = -1`, and `h` algebraic over
-`k(z)`. Let `d` be a derivation of `F = k(z, h)` with `d(k) ⊆ k` and `d z = μ z` for some `μ ∈ k`.
-Then `ord (d f) ≥ ord f` for every nonzero `f ∈ F`.
+/-- **Derivations do not lower the order at a place over `z = ∞`.** Let `ord` be an order of `K`
+trivial on the subfield `k` with `ord z = -1`, `z ≠ 0`, and `h` algebraic over `k(z)`. Let `d` be a
+derivation of `F = k(z, h)` with `d(k) ⊆ k` and `d z = μ z` for some `μ ∈ k`. Then
+`ord (d f) ≥ ord f` for every nonzero `f ∈ F`.
 
-Why it holds: `F` embeds over `k(z)` into the Puiseux field `k̄((w^{1/e}))`, `w = 1/z`, so that
-`ord` is the `w`-adic order (Newton–Puiseux; every place of `F` over `z = ∞` is of this form, up
-to a `k(z)`-conjugation). The derivation of `k̄((w^{1/e}))` acting on coefficients by the unique
-extension of `d` to `k̄` and on `w^q` by `w^q ↦ -q μ w^q` (`d w = -μ w`) restricts to `d` on `F`
-(uniqueness of extensions along the separable algebraic `F/k(z)`) and maps `Σ_{q ≥ q₀} c_q w^q`
-to `Σ_{q ≥ q₀} (d c_q - q μ c_q) w^q`. Mathlib has no Newton–Puiseux theorem, no completion of a
-valued field with derivations and no Seidenberg theorem (a derivation of a noetherian
-`ℚ`-domain preserves its integral closure), which would give the bound as well: the integral
-closure of `k[1/z]_{(1/z)}` in `F` is stable under `d`, hence so are its maximal ideals. -/
+This is what Newton–Puiseux gives (`F ⊆ k̄((w^{1/e}))`, `w = 1/z`, `d` acting termwise). The proof
+here avoids Puiseux series: `F` is carried into the algebraic closure of `K` with an extension of
+`ord` (M218's `exists_isOrder_extend_general`), where `ordGe_derivOn_core`
+(`MomentFieldPuiseuxCore`) applies: a uniformizer `π` of `k̄(z, h)`, approximation by
+polynomials in `π` over `k̄`, M221's continuity argument, and a bootstrap that first shows
+`ord (dπ) ≥ ord π`. -/
 theorem ordGe_derivOn_of_isAlgebraic [CharZero K] {k : IntermediateField ℝ K} {z h : K}
     (halg : IsAlgebraic (IntermediateField.adjoin ℝ (insert z (k : Set K))) h)
     {ord : K → ℚ} (ho : IsOrder ord) (hk : ∀ c ∈ k, c ≠ 0 → ord c = 0) (hz : ord z = -1)
+    (hz0 : z ≠ 0)
     {d : K → K} (hd : IsDerivOn (IntermediateField.adjoin ℝ (insert h (insert z (k : Set K)))) d)
     (hdk : ∀ c ∈ k, d c ∈ k) {μ : K} (hμ : μ ∈ k) (hdz : d z = μ * z) :
     ∀ f ∈ IntermediateField.adjoin ℝ (insert h (insert z (k : Set K))), f ≠ 0 →
-      OrdGe ord (d f) (ord f) :=
-  sorry
+      OrdGe ord (d f) (ord f) := by
+  classical
+  let φ : K →ₐ[ℝ] AlgebraicClosure K := IsScalarTower.toAlgHom ℝ K (AlgebraicClosure K)
+  have hφinj : Function.Injective φ := φ.toRingHom.injective
+  obtain ⟨ordΩ, hoΩ, hext⟩ := exists_isOrder_extend_general φ.toRingHom ho
+  have hext' : ∀ x : K, x ≠ 0 → ordΩ (φ x) = ord x := hext
+  set F := IntermediateField.adjoin ℝ (insert h (insert z (k : Set K))) with hFdef
+  set L := IntermediateField.adjoin ℝ (insert z (k : Set K)) with hLdef
+  set kΩ := k.map φ with hkΩ
+  have hmap : ∀ (a b : K), φ '' insert a (insert b (k : Set K)) =
+      insert (φ a) (insert (φ b) (kΩ : Set (AlgebraicClosure K))) := by
+    intro a b
+    rw [Set.image_insert_eq, Set.image_insert_eq, hkΩ, IntermediateField.coe_map]
+  have hFΩ : F.map φ =
+      IntermediateField.adjoin ℝ (insert (φ h) (insert (φ z) (kΩ : Set (AlgebraicClosure K)))) := by
+    rw [hFdef, IntermediateField.adjoin_map, hmap]
+  have hLΩ : L.map φ =
+      IntermediateField.adjoin ℝ (insert (φ z) (kΩ : Set (AlgebraicClosure K))) := by
+    rw [hLdef, IntermediateField.adjoin_map, Set.image_insert_eq, hkΩ, IntermediateField.coe_map]
+  -- the transported derivation
+  let dΩ : AlgebraicClosure K → AlgebraicClosure K := fun y =>
+    if hy : ∃ x ∈ F, φ x = y then φ (d hy.choose) else 0
+  have hdΩ : ∀ x ∈ F, dΩ (φ x) = φ (d x) := by
+    intro x hx
+    have hy : ∃ x' ∈ F, φ x' = φ x := ⟨x, hx, rfl⟩
+    simp only [dΩ]
+    rw [dite_eq_left_of_eq_true (eq_true hy), hφinj hy.choose_spec.2]
+  have hdΩF : IsDerivOn (F.map φ) dΩ := by
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · intro y hy
+      obtain ⟨x, hx, rfl⟩ := (IntermediateField.mem_map F).mp hy
+      rw [hdΩ x hx]
+      exact (IntermediateField.mem_map F).mpr ⟨d x, hd.mem x hx, rfl⟩
+    · intro y hy y' hy'
+      obtain ⟨x, hx, rfl⟩ := (IntermediateField.mem_map F).mp hy
+      obtain ⟨x', hx', rfl⟩ := (IntermediateField.mem_map F).mp hy'
+      rw [← map_add, hdΩ _ (add_mem hx hx'), hdΩ x hx, hdΩ x' hx', hd.add x hx x' hx', map_add]
+    · intro y hy y' hy'
+      obtain ⟨x, hx, rfl⟩ := (IntermediateField.mem_map F).mp hy
+      obtain ⟨x', hx', rfl⟩ := (IntermediateField.mem_map F).mp hy'
+      rw [← map_mul, hdΩ _ (mul_mem hx hx'), hdΩ x hx, hdΩ x' hx', hd.mul x hx x' hx', map_add,
+        map_mul, map_mul]
+    · intro c
+      have e : algebraMap ℝ (AlgebraicClosure K) c = φ (algebraMap ℝ K c) := (φ.commutes c).symm
+      rw [e, hdΩ _ (F.algebraMap_mem c), hd.const, map_zero]
+  rw [hFΩ] at hdΩF
+  -- the transported hypotheses
+  have halgΩ : IsAlgebraic
+      (IntermediateField.adjoin ℝ (insert (φ z) (kΩ : Set (AlgebraicClosure K)))) (φ h) := by
+    rw [← hLΩ]
+    obtain ⟨p, hp0, hph⟩ := halg
+    let ψ : L →+* L.map φ := (IntermediateField.equivMap L φ).toRingEquiv.toRingHom
+    refine ⟨p.map ψ, (Polynomial.map_ne_zero_iff ψ.injective).mpr hp0, ?_⟩
+    rw [Polynomial.aeval_def, Polynomial.eval₂_map]
+    have e : (algebraMap (L.map φ) (AlgebraicClosure K)).comp ψ =
+        φ.toRingHom.comp (algebraMap L K) := RingHom.ext fun _ => rfl
+    rw [e]
+    refine (Polynomial.hom_eval₂ p (algebraMap L K) φ.toRingHom h).symm.trans ?_
+    rw [← Polynomial.aeval_def, hph, map_zero]
+  have hkΩ0 : ∀ c ∈ kΩ, c ≠ 0 → ordΩ c = 0 := by
+    intro c hc hc0
+    obtain ⟨x, hx, rfl⟩ := (IntermediateField.mem_map k).mp hc
+    have hx0 : x ≠ 0 := fun h0 => hc0 (by rw [h0, map_zero])
+    rw [hext' x hx0, hk x hx hx0]
+  have hzΩ : ordΩ (φ z) = -1 := by rw [hext' z hz0, hz]
+  have hzΩ0 : φ z ≠ 0 := (map_ne_zero_iff φ hφinj).mpr hz0
+  have hdkΩ : ∀ c ∈ kΩ, dΩ c ∈ kΩ := by
+    intro c hc
+    obtain ⟨x, hx, rfl⟩ := (IntermediateField.mem_map k).mp hc
+    have hxF : x ∈ F :=
+      IntermediateField.subset_adjoin _ _ (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ hx))
+    rw [hdΩ x hxF]
+    exact (IntermediateField.mem_map k).mpr ⟨d x, hdk x hx, rfl⟩
+  have hμΩ : φ μ ∈ kΩ := (IntermediateField.mem_map k).mpr ⟨μ, hμ, rfl⟩
+  have hzF : z ∈ F :=
+    IntermediateField.subset_adjoin _ _ (Set.mem_insert_of_mem _ (Set.mem_insert _ _))
+  have hdzΩ : dΩ (φ z) = φ μ * φ z := by rw [hdΩ z hzF, hdz, map_mul]
+  have core := Puiseux.ordGe_derivOn_core halgΩ hoΩ hkΩ0 hzΩ hzΩ0 hdΩF hdkΩ hμΩ hdzΩ
+  intro f hf hf0
+  have hfΩ : φ f ∈ IntermediateField.adjoin ℝ
+      (insert (φ h) (insert (φ z) (kΩ : Set (AlgebraicClosure K)))) := by
+    rw [← hFΩ]
+    exact (IntermediateField.mem_map F).mpr ⟨f, hf, rfl⟩
+  have hf0Ω : φ f ≠ 0 := (map_ne_zero_iff φ hφinj).mpr hf0
+  have hc := core (φ f) hfΩ hf0Ω
+  rw [hdΩ f hf] at hc
+  rcases hc with h0 | h0
+  · exact Or.inl (hφinj (by rw [h0, map_zero]))
+  · by_cases hdf : d f = 0
+    · exact Or.inl hdf
+    · right
+      rwa [hext' f hf0, hext' (d f) hdf] at h0
 
 /-- `ℝ(i, s, t, z, h)` is `k(z, h)` for `k = ℝ(i, s, t)`. -/
 theorem adjoin_five_eq {I s t z h : K} :
@@ -150,11 +241,11 @@ theorem ordGe_coordDerivs [CharZero K] {I s t z h : K}
     simp only [θ, hdzk c hc, mul_zero]; exact zero_mem k
   rw [eF] at hs ht hθ ⊢
   intro f hf hf0
-  have bs := ordGe_derivOn_of_isAlgebraic halg' ho hk hz hs hdsk (zero_mem k)
+  have bs := ordGe_derivOn_of_isAlgebraic halg' ho hk hz hz0 hs hdsk (zero_mem k)
     (by rw [hsz, zero_mul]) f hf hf0
-  have bt := ordGe_derivOn_of_isAlgebraic halg' ho hk hz ht hdtk (zero_mem k)
+  have bt := ordGe_derivOn_of_isAlgebraic halg' ho hk hz hz0 ht hdtk (zero_mem k)
     (by rw [htz, zero_mul]) f hf hf0
-  have bθ := ordGe_derivOn_of_isAlgebraic halg' ho hk hz hθ hθk (one_mem k)
+  have bθ := ordGe_derivOn_of_isAlgebraic halg' ho hk hz hz0 hθ hθk (one_mem k)
     (by simp only [θ, hzz, mul_one, one_mul]) f hf hf0
   refine ⟨bs, bt, ?_⟩
   by_cases h0 : dz f = 0
