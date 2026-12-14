@@ -36,3 +36,8 @@ limits and request larger runs where justified.
 
 Run `swarm/sw lean-pressure M197 check.sh`. Commit named project files and
 use `swarm/sw sync M197` for the lane files.
+
+## Setup
+
+Opus xhigh, 8-11, 4 GB, worktree `~/Code/mhd_wt/M197`. Time limit
+4 hours from 2026-12-14 03:30 EST.
