@@ -295,7 +295,12 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   inputs. Merged bd6f070. Keep the distinction between the proved
   implication and the open 41.
 
-- M239 started 2026-12-14 15:52 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. the force-free multiplier and joint conclusion. Prove 43 and the full implication of 44 from 41–43 with each antecedent explicit.
+- M239 43 from 41 and 44 from 41–43 passed at da85ff8. Integration pending at 68267f8.
+  Keep the separate implications. The argument for 43 needs the rotation and
+  the regular foliation with charts, independent of the primitive phase.
+  For a later formalization of X186 keep the frozen 41 for an inner solid,
+  prove continuation separately and restrict the helicity claim to varying
+  tori. Aim to reuse the estimates of 33 and 34 in that extension.
 
 - M240 started 2026-12-14 15:58 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. the resonant band in 32. Prove the fixed line, current and pressure conclusions throughout a connected open band.
 
@@ -306,6 +311,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   for the variation identities shared by 37–39. On 14 Dec at 16:25 the main
   local build cache was refreshed from 33094929 after a checksum comparison
   and a matching source tree. Check reuse in the next proof worktrees.
+
+- M242 started 2026-12-14 16:37 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. the quartic terms of the moment equations. Prove both quartic contributions to the two remaining steps of 09.
 
 ## Round 23
 

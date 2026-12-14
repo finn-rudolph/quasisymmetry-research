@@ -1,4 +1,4 @@
-Last updated 2026-12-14 16:27 by the orchestrator
+Last updated 2026-12-14 16:37 by the orchestrator
 
 # Round 24: lanes
 
@@ -36,8 +36,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 - **Start rotation from one isodynamic torus.** Check [the referee’s argument](../../swarm/X186/review/one_leaf.md) for an infinitely flat isodynamic torus of revolution in a QS collar. At finite transverse order it is open whether one such torus suffices. No such input is needed in a filling.
 
 ## Lanes
-
-M242 reserved for [the quartic terms of 09](../../swarm/M242/BRIEF.md), Opus xhigh.
 
 M243 reserved for [the geometric terms of 09](../../swarm/M243/BRIEF.md), Opus xhigh.
 
@@ -126,6 +124,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | M236 | the meridian equation for the signed example | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-14 15:01, 5 h | RUNNING. [Brief](../../swarm/M236/BRIEF.md). Construct the smooth local label with the specified Hessian needed by the 09 and 39 examples. |
 | M238 | the preferred marking and helicity | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-14 15:06, 5 h | RUNNING. [Brief](../../swarm/M238/BRIEF.md). Derive 42 with existence of a preferred marking and the winding identity in every chart. |
 | M237 | the assembly of angular rigidity | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 15:28, 5 h | ENDED. [41 assembled with open inputs](../../swarm/M237/result.md). Opus 61 turns, 1,336,980 ms, $3.69 reported. |
-| M239 | the force-free multiplier and joint conclusion | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 15:52, 5 h | RUNNING. [Brief](../../swarm/M239/BRIEF.md). Prove 43 and the full implication of 44 from 41–43 with each antecedent explicit. |
+| M239 | the force-free multiplier and joint conclusion | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 15:52, 5 h | ENDED. Integration pending. [43 from 41 and 44 from 41–43](../../swarm/M239/result.md). Opus 73 turns, 2,537,077 ms, $5.90 reported. |
 | M240 | the resonant band in 32 | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 15:58, 5 h | RUNNING. [Brief](../../swarm/M240/BRIEF.md). Prove the fixed line, current and pressure conclusions throughout a connected open band. |
 | M241 | rotation near a circular magnetic axis | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 16:00, 5 h | RUNNING. [Brief](../../swarm/M241/BRIEF.md). Derive 40 from the resonance and three rank cases, including the normal orientation and the entire tube. |
+| M242 | the quartic terms of the moment equations | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 16:37, 5 h | RUNNING. [Brief](../../swarm/M242/BRIEF.md). Prove both quartic contributions to the two remaining steps of 09. |
