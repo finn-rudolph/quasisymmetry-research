@@ -78,7 +78,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–05 and 08. Witnesses 01–04, 08, 10, 41 (two) and 43 proved.
-  Ordinary check PASS, 5,400 declarations on 503d694. Six-kernel checks
+  Ordinary check PASS, 5,709 declarations on 0fc3ace. Six-kernel checks
   passed 01–05, 08 and all nine witnesses so far. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
@@ -98,7 +98,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M199 merged 09213fe. Force-free example of 43 proved with the field
   scaled by 1/4 to get unit speed. All six replays passed in 414.48 s.
-  Next M214 for witnesses, M215 for 07, M216 and M217 for
+  Next M214 for witnesses, M216 and M217 for
   09 and 11. X181 for 29–30. X182–185 cover 32–40.
 
 - M201 merged 7b6b161. Smooth model follows from data of 19, no new
@@ -137,7 +137,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - M206 merged 2f15254. 02–04 witnesses proved. Reuse RotationExample
   modules for later witnesses, particularly 05 and 06.
 
-- M212 proof review at 80abc56 since 09:41. 10 reduced to four named lemmas. Opus 240 turns, 6,820,952 ms, $31.94 reported.
+- M212 merged 0fc3ace. Periodic moments 10 has four remaining tasks,
+  see M212/REVIEW on orders, the power rule and §3. Keep the finite
+  generation hypothesis in the auxiliary power rule.
 
 - M209 paused 09:24 at d358843 pending fastcmp and fastone. First run 238 turns, 5,136,702 ms, $18.20. About 201 minutes left. Preserve result.md as preliminary on resume. Started 2026-12-14 07:45 EST. Opus xhigh, 2-3, 5 GB, 5 h, worktree. time and memory of degree-three input checks. Compare the M205 stages with fewer splits. Large tests on cluster.
 
