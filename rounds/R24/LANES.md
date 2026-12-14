@@ -1,4 +1,4 @@
-Last updated 2026-12-14 17:32 by the orchestrator
+Last updated 2026-12-14 17:34 by the orchestrator
 
 # Round 24: lanes
 
@@ -123,7 +123,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | M238 | the preferred marking and helicity | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-14 15:06, 5 h | ENDED. [42 reduced to the planar meridian](../../swarm/M238/REVIEW.md). Opus 207 turns, 5,649,281 ms, $14.19 reported. Astra xhigh 2,214,174 tokens. |
 | M237 | the assembly of angular rigidity | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 15:28, 5 h | ENDED. [41 assembled with open inputs](../../swarm/M237/result.md). Opus 61 turns, 1,336,980 ms, $3.69 reported. |
 | M239 | the force-free multiplier and joint conclusion | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 15:52, 5 h | ENDED. [43 from 41 and 44 from 41–43](../../swarm/M239/result.md). Opus 73 turns, 2,537,077 ms, $5.90 reported. |
-| M240 | the resonant band in 32 | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 15:58, 5 h | REVIEWING. 32 reduced to frenet_moment. Opus 219 turns, 5,243,557 ms, $19.24 reported. Review on 4–5. Astra xhigh since 17:28. |
+| M240 | the resonant band in 32 | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 15:58, 5 h | ENDED. Integration pending. [32 reduced to frenet_moment](../../swarm/M240/REVIEW.md). Opus 219 turns, 5,243,557 ms, $19.24 reported. Astra xhigh on 4–5, 2,587,983 tokens. |
 | M241 | rotation near a circular magnetic axis | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 16:00, 5 h | ENDED. [40 from 06, 08, 32, 33 and 36–39](../../swarm/M241/result.md). Opus 70 turns, 2,913,849 ms, $5.48 reported. |
 | M242 | the quartic terms of the moment equations | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 16:37, 5 h | ENDED. [Both quartic forcing identities for 09](../../swarm/M242/result.md). Opus 113 turns, 1,906,352 ms, $10.16 reported. |
 | M243 | the geometric terms of the moment equations | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 16:39, 5 h | ENDED. Integration pending. [Both transverse identities for 09 proved](../../swarm/M243/result.md). Opus 154 turns, 3,027,894 ms, $13.86 reported. |

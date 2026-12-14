@@ -320,7 +320,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   prove continuation separately and restrict the helicity claim to varying
   tori. Aim to reuse the estimates of 33 and 34 in that extension.
 
-- M240 proof review of 94c8787 since 17:28. 32 reduced to frenet_moment. Opus 219 turns, 5,243,557 ms, $19.24 reported. Review on 4–5.
+- M240 reduction accepted at 94c8787. Only frenet_moment left in 32.
+  Integration pending at 2e15de9. See the review for the moment argument.
 
 - M241 assembled 40 from 06, 08, 32, 33, 36–39 at 7725c75. Combined at 6bac875,
   passed job 33099683, merged 40f3437.
