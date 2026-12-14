@@ -1,12 +1,14 @@
 # M204 result · periodic moment rigidity (companion 10)
 
-**No GAP found in the source.** The witness is proved. The theorem is proved except for one
-named lemma: `QS.PeriodicMoment.mixed_arc_S_const`. It is the differential-algebraic core of
-X156/rigidity §§2–4: with a nonconstant forcing polynomial, `S` is constant on an arc with
-`xy ≠ 0`. All other steps are proved in Lean, including the whole constant-polynomial case
+**No GAP found in the source.** The witness is proved. The theorem is proved except for the
+differential-algebraic core of X156/rigidity §§2–4: with a nonconstant forcing polynomial, `S`
+is constant on an arc with `xy ≠ 0` (`QS.PeriodicMoment.mixed_arc_S_const`). That lemma is
+proved from two named open lemmas, which follow the source's two toolsets:
+`mixed_arc_dependent` (§§2–3) and `mixed_arc_S_const_of_dependent` (§4). All other steps are proved in Lean, including the whole constant-polynomial case
 and X156 §5 ("A mixed arc", "Other directions", period closure). `lean-pressure/check.sh`
 passes on the last commit. The status table reads
-`QS.PeriodicMomentRigidity.proof  sorry: QS.PeriodicMoment.mixed_arc_S_const` and
+`QS.PeriodicMomentRigidity.proof  sorry: QS.PeriodicMoment.mixed_arc_S_const_of_dependent,
+QS.PeriodicMoment.mixed_arc_dependent` and
 `QS.PeriodicMomentRigidity_witness.proof  proved`. The forbidden-construct search has 0 hits.
 No frozen file and no other lane's work was edited.
 
@@ -16,27 +18,41 @@ No frozen file and no other lane's work was edited.
 |---|---|
 | `QS.PeriodicMomentRigidity_witness` | **proved**, axioms `propext, Classical.choice, Quot.sound` |
 | `QS.PeriodicMomentRigidity`, `p₁ = p₂ = p₃ = 0` | **proved** (`IsPeriodicMomentSolution.rigid_of_const`), standard axioms |
-| `QS.PeriodicMomentRigidity`, `(p₁,p₂,p₃) ≠ 0` | proved except for `PeriodicMoment.mixed_arc_S_const` |
+| `QS.PeriodicMomentRigidity`, `(p₁,p₂,p₃) ≠ 0` | proved except for `PeriodicMoment.mixed_arc_dependent` and `PeriodicMoment.mixed_arc_S_const_of_dependent` |
 
-### The open lemma
+### The open lemmas
 
-`QS.PeriodicMoment.mixed_arc_S_const` is in `lean-pressure/QS/Proofs/PeriodicMomentMixedArc.lean`.
-Its hypotheses are smooth `w, x, y, m : ℝ → ℝ` and `E > 0`. On `Set.Ioo a b` with `a < b`, it
-assumes `w > 0`, `w' = 2wx`, `m' = 2y/w`, `r = E - w/4`, both rows of the system, `x ≠ 0` and
-`y ≠ 0`. It also assumes `¬(p₁ = 0 ∧ p₂ = 0 ∧ p₃ = 0)`. The conclusion is `deriv S = 0` on the arc.
+Both are in `lean-pressure/QS/Proofs/PeriodicMomentMixedArc.lean`. They share one set of
+hypotheses. The functions `w, x, y, m : ℝ → ℝ` are smooth and `E > 0`. On `Set.Ioo a b` with
+`a < b` they satisfy `w > 0`, `w' = 2wx`, `m' = 2y/w`, `r = E - w/4`, both rows of the system,
+`x ≠ 0` and `y ≠ 0`. Finally `¬(p₁ = 0 ∧ p₂ = 0 ∧ p₃ = 0)`.
 
-* **Source:** X156/rigidity §2 (the transcendence degree of the state is at most 2), §3 (`m` and
-  `w` are algebraically dependent) and §4 (`S` has no pole on the compact curve, so it is
-  constant). These are graph 68049543, ACCEPTED (X156 REVIEW verdict 5, checks §§3–5).
-* **Why it is open:** it needs a library that Mathlib and this project do not have. That library
-  would cover differential fields of germs and their transcendence degree, Newton–Puiseux
-  expansions over the algebraic closure of a function field together with derivations, and the
-  compact smooth model of a one-variable function field with meromorphic differentials.
-  `lean/QS/Lib` in the vacuum project has partial tools (`AdjoinTrdeg`, `LaurentDerivative`,
-  `PowerSeriesRamification`, …; see the implementation plan) that I did not port.
-* **How it is used:** only in `IsPeriodicMomentSolution.no_mixed_arc`. Restricting the global data
-  gives exactly its hypotheses on any interval where `xy ≠ 0`.
-* **Truth:** the full graph result says that no mixed arc exists, so the lemma is implied by
+1. **`mixed_arc_dependent`** (X156 §§2–3) concludes that there is a nonzero
+   `q : MvPolynomial (Fin 2) ℝ` with `q(m s, w s) = 0` on the arc. §2 shows the state has
+   transcendence degree at most 2, using the top-weight part of the cleared equation (5) and a
+   Puiseux expansion at `m = ∞`. §3 excludes independent `m, w`: there are three possible
+   leading terms of `Y = 2wy`, and each is excluded at `r = ∞` by (10), (12) or (15). A complex
+   relation gives a real one by taking real or imaginary parts of its coefficients.
+   Analyticity on the arc, which comes from the analytic ODE, spreads a germ relation over the
+   whole arc.
+2. **`mixed_arc_S_const_of_dependent`** (X156 §4) adds that hypothesis and concludes
+   `deriv S = 0` on the arc. Since `x ≠ 0`, the function `w` is not constant, so `q` makes `m`
+   algebraic over `ℂ(w)`. All state variables are then meromorphic on the compact model of
+   `ℂ(ν, m, ν')`. The pole analysis uses both rows and the nonconstant P. `S` is holomorphic,
+   hence constant.
+
+* **Source and grade:** graph 68049543, ACCEPTED (X156 REVIEW verdict 5, checks §§3–5).
+* **Why they are open:** they need a library that Mathlib and this project do not have. That
+  library would cover differential fields of germs and their transcendence degree,
+  Newton–Puiseux expansions over the algebraic closure of a function field together with
+  derivations, and the compact smooth model of a one-variable function field with meromorphic
+  differentials. `lean/QS/Lib` in the vacuum project has partial tools (`AdjoinTrdeg`,
+  `LaurentDerivative`, `PowerSeriesRamification`, …; see the implementation plan) that I did not
+  port.
+* **How they are used:** `mixed_arc_S_const` composes the two. Its only consumer is
+  `IsPeriodicMomentSolution.no_mixed_arc`. Restricting the global data gives exactly the
+  hypotheses on any interval where `xy ≠ 0`.
+* **Truth:** the full graph result says that no mixed arc exists, so both lemmas are implied by
   ACCEPTED results. Using global smooth functions with the equations imposed only on the arc
   loses nothing: restriction and a cutoff convert it to the arc statement.
 

@@ -1,12 +1,13 @@
-STATUS 06:20 | now: result.md written; optional bonus (chart identities of X156 (2),(4) for a future §2 lane) | since last: docs; check.sh PASS | next: bonus or finish
+STATUS 06:15 | now: optional extras | since last: open step split along the source into mixed_arc_dependent (§§2–3) and mixed_arc_S_const_of_dependent (§4); result.md written; check.sh PASS | next: final check and sync
 
 # M204 notes · periodic moment rigidity (companion 10)
 
 ## State
 - `QS.PeriodicMomentRigidity_witness.proof`: **proved** (standard axioms).
-- `QS.PeriodicMomentRigidity.proof`: proved except for the single named lemma
-  `QS.PeriodicMoment.mixed_arc_S_const` (X156/rigidity §§2–4, `S` constant on a mixed arc).
-- `lean-pressure/check.sh` passes; status table: `sorry: QS.PeriodicMoment.mixed_arc_S_const`.
+- `QS.PeriodicMomentRigidity.proof`: proved except for X156/rigidity §§2–4 (`S` constant on a
+  mixed arc, `mixed_arc_S_const`), itself split into the open lemmas `mixed_arc_dependent`
+  (§§2–3, `q(m, w) = 0` for a nonzero real polynomial) and `mixed_arc_S_const_of_dependent` (§4).
+- `lean-pressure/check.sh` passes.
 
 ## Files (all `lean-pressure/QS/Proofs/`)
 | File | Content |
@@ -14,7 +15,7 @@ STATUS 06:20 | now: result.md written; optional bonus (chart identities of X156 
 | `PeriodicMomentCalculus.lean` | generic: `periodic_deriv`, `periodic_const_deriv_eq_zero`, `div_const_of_wronskian`, `deriv2_eq_of_eqOn`, `clopen_glue` (abstract gluing across stops) |
 | `PeriodicMomentIdentities.lean` | `r ≥ 0` lemmas; minimal-hypothesis identities `smooth_r_of`, `smooth_S_of`, `deriv_r_of`, `energy_deriv_of`, `twist_of`, `r_mul_u_of`, `r_mul_v_of`; `IsPeriodicMomentSolution.*` wrappers |
 | `PeriodicMomentConstant.lean` | `deriv_S_eq_zero_of_const`; `PeriodicMoment.stationary_S_moving` (m-free); `rigid_of_stationary_S` (any P); `rigid_of_const` |
-| `PeriodicMomentMixedArc.lean` | open `mixed_arc_S_const`; `quartic_coeffs_zero`; `injOn_of_deriv_ne`; `IsPeriodicMomentSolution.no_mixed_arc` (X156 §5 "A mixed arc", proved) |
+| `PeriodicMomentMixedArc.lean` | open `mixed_arc_dependent`, `mixed_arc_S_const_of_dependent`; `mixed_arc_S_const` from them; `quartic_coeffs_zero`; `injOn_of_deriv_ne`; `IsPeriodicMomentSolution.no_mixed_arc` (X156 §5 "A mixed arc", proved) |
 | `PeriodicMomentNonconstant.lean` | `const_of_x_arc` (X156 §5 "Other directions"); `rigid_of_nonconst` |
 | `PeriodicMomentRigidity.lean` | split on `p₁ = p₂ = p₃ = 0` |
 | `PeriodicMomentRigidity_witness.lean` | witness |
