@@ -144,6 +144,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M213 started 2026-12-14 07:46 EST. Opus xhigh, 12-13, 4 GB, 5 h, worktree. the quartic input for C₄₃. Extend sources and rates. Use M205 referee reductions and cluster for larger checks.
 
+- M210 started 2026-12-14 07:47 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. analyticity in magnetic time. Prove 31 with trajectories and first variations.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a

@@ -1,4 +1,4 @@
-Last updated 2026-12-14 07:46 by the orchestrator
+Last updated 2026-12-14 07:47 by the orchestrator
 
 # Round 24: lanes
 
@@ -32,8 +32,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 [Other R23 proposals](../R23/LANES.md#follow-ups-from-r23) remain in the closed round.
 
 ## Lanes
-
-M210 reserved for [analyticity in magnetic time](../../swarm/M210/BRIEF.md), Opus xhigh.
 
 M211 reserved for [the transverse Hessian ranks](../../swarm/M211/BRIEF.md), Opus xhigh.
 
@@ -84,3 +82,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M209 | time and memory of degree-three input checks | worktree, Opus xhigh, 2-3, 5 GB | 2026-12-14 07:45, 5 h | RUNNING. [Brief](../../swarm/M209/BRIEF.md). Compare the M205 stages with fewer splits. Large tests on cluster. |
 | X179 | the active clock and cubic transport | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 07:46, 5 h | RUNNING. [Brief](../../swarm/X179/BRIEF.md). Careful statements 24–26. Fable 5.2 xhigh blind review queued. |
 | M213 | the quartic input for C₄₃ | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-14 07:46, 5 h | RUNNING. [Brief](../../swarm/M213/BRIEF.md). Extend sources and rates. Use M205 referee reductions and cluster for larger checks. |
+| M210 | analyticity in magnetic time | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 07:47, 5 h | RUNNING. [Brief](../../swarm/M210/BRIEF.md). Prove 31 with trajectories and first variations. |
