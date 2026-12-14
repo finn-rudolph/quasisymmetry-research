@@ -1,0 +1,8 @@
+docs 39 references 425 missing [] unlinked [] display delimiters []
+quadratic.py 275 6
+gardner.py 170 9
+indicial.py 128 7
+vertical.py 318 10
+geometry.py 619 19
+turn.py 336 12
+cubic.py 1177 13

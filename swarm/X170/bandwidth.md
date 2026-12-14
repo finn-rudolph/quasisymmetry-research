@@ -134,3 +134,67 @@ nonzero by hypothesis. This proves (5).
 The leading coefficient $L$ therefore has $Z$ width at least $r$. The full positive product $U$ has at least this width, as does its reciprocal. Both have constant unscaled limit. The other factors together have width at least $2d$ by their central limit. Adding widths gives $2D\ge 2d+2r$, as claimed. $\square$
 
 **Remaining scope.** The argument does not exclude factors which spend this bandwidth. They can bring roots in from $y=\infty$ over the central zeros, invalidating the bounded-disk step of §4. The reciprocal-factor and further escaping-scale tests in [scale.md](scale.md), [equality.md](equality.md) and [escape.md](escape.md) address other cases. In an infinite spectrum there need be no finite global list of components or exceptional positions to which the translation and alignment arguments apply.
+
+## 7. A bound involving the range of the transform
+
+**Further CLAIM.** The argument also controls the *other* frequency using the direction range on a connected interval of regular tori. Keep the hypotheses of Theorem 1, with $q$ finite on this interval and the selected torus interior. Suppose its image contains $(-b,a)$ with $a,b>0$. Let $J$ be the largest positive $W$ index attaining the minimum defining $\tau$ in §4, so $J=\deg_y F$. Then
+$$
+                       r\ \le\ J(1/a+1/b).                       \tag{7}
+$$
+In particular the complementary cutoff cannot be arbitrarily small at fixed direction range. One can take limits in the endpoints. Neither monotonicity of $q$ on the interval nor algebraicity of the profiles is required. The proof is given separately so Theorem 1 remains local to the sheared collar.
+
+First, $P$ has the **same finite support bound throughout the regular interval**. In fact the signed pressure-root and closed coframe construction of [poles.md, §2](poles.md) gives local analytic labels and marked angles at every regular level, with the labels having invertible analytic transition maps. The angular origin can change by a leafwise translation on overlaps, preserving vanishing of coefficients. The identity theorem therefore continues all coefficient zeros and also shows the projective direction is locally nonconstant everywhere. In particular the finite-support assumption of Theorem 1 can itself be weakened to finite spectrum without a common bound on an **uncountable set** of regular levels in a common marking. There is then a common finite box on an uncountable subset by countability and an interior accumulation point, giving the same analytic continuation. A single fixed box on any sequence accumulating at a regular leaf also suffices.
+
+We show that the proof of (5) works with a larger list $\mathcal M$, namely all components mixed on **any open subinterval** after continuation. Work on a compact connected subinterval containing the selected torus, allowing the endpoints in (7) to be approached from inside. Choose analytic angle origins on successive overlapping charts and continue the coefficient and factor germs along the interval, passing an exceptional point by a chosen Puiseux continuation. On overlaps translations of the angle origins commute with coordinatewise multiplication, so the translation ratios are independent of this choice. Factorization and matching exponent supports use the same finite polynomial equations as in twosides.md, §3. Locally there are finitely many exceptional labels, by discreteness of the exceptional sets in those equations for nonidentical specializations. On a compact interval use finitely many charts and continuations. At an isolated exceptional label normalize each factor by a scalar to have nonzero limit. The limiting product is the actual polynomial there up to a unit, since the product of the limits is nonzero. The factors may become reducible at the exceptional label. In particular no limiting factor has any real-torus zero. The two winding indices are constant throughout this continuation by continuity, with monomial normalizations carried along consistently. This argument also works if a factor limits to a single monomial.
+
+The point requiring care is to preserve selection for the translations in **the rational version** of (2), now far from the selected torus. For a generically non-binomial component the finite list of translations carrying it to another is given by matching coefficients, with two independent character ratios specified. Thus it continues meromorphically on a finite root cover along this path. Relations
+$$
+                 \log c-q\log e\equiv 2\pi i(u+v q),\qquad
+                                u,v\in\mathbb Q
+$$
+continue as well, changing $u,v$ at most by integers with the logarithm choices. At any intermediate exceptional label neither multiplier can vanish or diverge. Indeed in a local root parameter $h$ their logarithms are integral orders times $\log h$ plus regular functions. An uncancellable coefficient $(l_1-q(h)l_2)$ of $\log h$ must vanish identically, by continuing once around zero. Nonconstancy of $q$ implies both orders zero. Thus $c,e$ are units throughout and $|c|=|e|^q$ on the real path.
+
+For one such translation on a component $Q$, consider the property that some point on the complex component satisfies
+$$
+         \log|Z|-q\log|W|=0,\qquad
+               \log|W|\ \text{and}\ \log|e W|\ \text{have opposite signs}.
+                                                                    \tag{8}
+$$
+At exceptional labels use the full limiting zero set of the continued normalized factor. This property is closed along the chosen path. The sign condition keeps $|W|$ between $1$ and $1/|e|$, hence both coordinates in compact subannuli, and equality at an endpoint would give a real-torus zero before or after translation. The translated zero set relation persists at the limiting label by coefficient comparison, with the same monomial shift and a nonzero scalar after normalization.
+
+The property is open as well. Through a realizing point take any local branch of the reduced curve. On it $\log|Z|-q\log|W|$ is harmonic on normalization and cannot be identically zero. Otherwise a local holomorphic logarithmic primitive is constant, so the component lies on a logarithmic time line. Irrational direction is impossible there by independence of the exponents on such a line, and at rational direction the entire corresponding subtorus translate would occur. Its log moduli in (8) force it to meet the real torus. Thus on this branch the harmonic function takes both signs arbitrarily close, while the second condition stays strict. To see persistence even at a multiple or singular branch, choose local logarithmic coordinates with first coordinate $\log Z-q\log W$ minus its value at the point, allowing the coefficient $q$ to move. The zero set at the original label on the fiber of first coordinate zero is isolated locally, since no time line occurs. Keep the unshifted first coordinate at the same purely imaginary value for nearby labels. A small transverse disk in that fiber still contains a root by the argument principle, with the strict signs retained. This proves openness.
+
+Near the selected torus (8) is impossible by the compact-annulus argument of escape.md, §2. Therefore it never occurs. In particular on any ordinary subinterval where $q$ is a regular label and a component is mixed, the proof of [escape.md, Lemma 3](escape.md) applies. One shrinks away from the finitely many exceptional directions of the fixed supports, and away from pressure-critical levels. The only steps there using proximity to resonance for translations were bounded multipliers and preservation of selection, both now established. The logarithmic alignment, local monodromy and coset arguments are unchanged. Its integer-class residue identity (3) continues back to the selected collar by the same rational-function argument as in §2. Conversely every persistent integer-aligned translation there continues to the ordinary interval, since the coefficient comparisons and the analytic alignment persist. Thus (3) and the constant-trace subtraction work for the enlarged list $\mathcal M$. Components in each translation class are included together. The remaining components are a subset of the original pure list, so §§3–6 still prove (5) for the resulting smaller positive product.
+
+To see (7), take one remaining positive component contributing a scaled highest coefficient of positive $Z$ width. Let $j_i$ be the $y$ degree of its scaled limit and let $l_i,h_i$ be the least and greatest $Z$ indices at that degree. Necessarily $j_i>0$ and the full component is non-binomial. Its support has winding zero and contains the origin. It remains pure at all ordinary directions of the interval. Therefore every nonconstant exponent $(v,j)$ of this component has
+$$
+                         q v+j\ge0\quad(-b<q<a).
+$$
+Indeed the pairings start positive near zero. If some become negative, they cannot all pass through zero together by rank two, and an open interval of both signs would make the selection mixed by the winding formula. All ordinary direction values needed for this argument are dense in the image by analytic nonconstancy. Hence $l_i\ge-j_i/a$ and $h_i\le j_i/b$. The other positive components with zero scaled leading width add nothing to the width count. Using multiplicities, add these inequalities and use (5). The sum of the $j_i$ with multiplicities is at most $J$ by multiplication of the scaled limits. This proves (7). $\square$
+
+### In the original transform and winding
+
+Take $M>0$, $\iota_0=N/M$ and $t=A\theta_B+B\phi_B$ with $MB+NA=1$. If on a connected regular interval containing the selected surface the **finite** transform ranges over $(\iota_0-\Delta_-,\iota_0+\Delta_+)$, then
+$$
+                \boxed{\quad r M^2\le J(1/\Delta_-+1/\Delta_+).\quad} \tag{9}
+$$
+Here $J$ is unchanged by replacing $t$ by $t+l x$ because the $W$ indices and row orders do not change. In particular this is an obstruction involving the transform away from the selected torus and the leading departure from the resonant profile.
+
+For completeness, it is not necessary to assume $A\iota+B$ stays nonzero. In §7 use the continuous direction $\omega=(M\iota-N,A\iota+B)$, nonzero, with positive second component at the central label. The rational alignment condition in homogeneous form is
+$$
+           \omega_2\log c-\omega_1\log e
+                        =2\pi i(u\omega_2+v\omega_1).
+$$
+The unit argument at an exceptional label still works since the direction varies projectively. Condition (8) says that the real logarithmic moduli vector is a multiple of $\omega$ and that this multiple and the corresponding multiple after translation have opposite signs. This description extends through $\omega_2=0$: both vectors are bounded by the bounded translation in log moduli and the opposite signs, and a multiple zero again forces a real-torus zero. The local disk argument uses the nonzero covector $(\omega_2,-\omega_1)$. Thus selection preservation, which is unchanged on reversing both time signs, holds on the full interval. One only applies Lemma 3 on ordinary subintervals avoiding $\omega_2=0$, and its constant-sum identity continues meromorphically across such a zero. Mixing at an isolated direction is not needed. The remaining non-binomial components consequently have $(v,j)\cdot\omega\ge0$ throughout, by the same both-signs argument. Multiplying by $M$ gives
+$$
+                   j+(M^2 v+M A j)(\iota-\iota_0)\ge0 .
+$$
+Evaluate at both endpoints and subtract the allowed bounds on $v$ at fixed $j=j_i$. This gives $M^2(h_i-l_i)\le j_i(1/\Delta_-+1/\Delta_+)$. Summing proves (9).
+
+One may keep integer rounding: for **some** $1\le j\le J$ the interval
+$$
+     \left[-j/(M^2\Delta_+)-A j/M,\quad j/(M^2\Delta_-)-A j/M\right]
+$$
+must contain two integers at least $r$ apart. Take $j$ to be the sum of the contributing $j_i$ with multiplicities, and the integers to be the corresponding sums of $l_i,h_i$.
+
+There is also a qualitative consequence for a general projective direction range. Choose a continuous lift of the direction to unit vectors in the $(x,t)$ basis, starting with $(0,1)$ at the selected torus. The homogeneous argument just given uses only the projective direction and so applies in each local finite chart. At least one surviving positive factor has a scaled coefficient of positive width by (5). Thus the lifted range lies in the intersection of two closed half-circles with independent normals $(l_i,j_i),(h_i,j_i)$. This is an arc of length **strictly less than $\pi$**. Even if one works by compact exhaustion of the regular interval, only finitely many such pairs from the fixed central factors are possible, so a single pair works along a cofinal subsequence. In particular the projective directions must omit an open interval.
