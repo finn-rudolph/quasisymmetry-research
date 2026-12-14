@@ -13,8 +13,8 @@ for constant pressure.
 
 ## Theorem
 
-On every [angular regular band](JointBoozerAtlas.md#setting) there is one
-smooth free circle action $\Phi$ on $V$ with generator $K$, a smooth real
+On every [angular regular band](JointBoozerAtlas.md#setting) there is a
+smooth free circle action $\Phi$ on all of $V$ with generator $K$, a smooth real
 primitive $\Psi$ on $V$, and smooth real profiles $A,a$ on $I$ satisfying
 all the following conditions. Put $F=|B|^2$.
 

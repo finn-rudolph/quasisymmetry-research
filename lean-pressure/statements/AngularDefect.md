@@ -60,7 +60,7 @@ $$
 On each torus with $a(t)=0$ one has $dA=dp=0$ and $h=0$ pointwise,
 including at zeros that lie in no open interval of zeros.
 
-**Extension.** Suppose instead that the band is the punctured region of
+**Extension.** Suppose in addition that the band is the punctured region of
 an [angular filling](AngularRigidity.md#angular-fillings), $V=U\setminus\Gamma$,
 and one is given a smooth free circle action with generator $K$ and a smooth
 primitive $\Psi$ on $U$ restricting to the above data, with

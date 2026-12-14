@@ -19,6 +19,11 @@ private theorem puncturedBand {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ}
     (h : IsAngularFilling U Γ B p s I) : IsRegularBand (U \ Γ) B p s I :=
   ⟨restrictEquilibrium h.equilibrium h.label.isOpen Set.sdiff_subset, h.label⟩
 
+private theorem sameLeaf {V : Set E3} {s : E3 → ℝ} {D : Set ℝ} {t : ℝ}
+    (ht : t ∈ D) : leaf (V ∩ s ⁻¹' D) s t = leaf V s t := by
+  ext x
+  exact ⟨fun hx => ⟨hx.1.1, hx.2⟩, fun hx => ⟨⟨hx.1, show s x ∈ D from hx.2.symm ▸ ht⟩, hx.2⟩⟩
+
 -- An arbitrary open subinterval keeps exactly the same full leaves.
 example (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I D : Set ℝ)
     (band : IsRegularBand V B p s I) (angles : HasAngularLeaves V B s I)
@@ -28,25 +33,72 @@ example (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I D : Set ℝ)
   have h := band.label
   have hV : V ∩ s ⁻¹' D ⊆ V := Set.inter_subset_left
   have hW := h.smooth.continuousOn.isOpen_inter_preimage h.isOpen ho
-  have same (t : ℝ) (ht : t ∈ D) : leaf (V ∩ s ⁻¹' D) s t = leaf V s t := by
-    ext x
-    exact ⟨fun hx => ⟨hx.1.1, hx.2⟩, fun hx => ⟨⟨hx.1, show s x ∈ D from hx.2.symm ▸ ht⟩, hx.2⟩⟩
   refine ⟨⟨restrictEquilibrium band.equilibrium hW hV,
     ⟨hW, ho, hc, hn, ?_, h.smooth.mono hV, fun x hx => h.regular x (hV hx),
       fun x hx => h.tangent x (hV hx), ?_, ?_, ?_⟩⟩, ?_⟩
   · rw [Set.image_inter_preimage, h.image_eq, Set.inter_eq_right.mpr hDI]
   · intro t ht
-    rw [same t ht]
+    rw [sameLeaf ht]
     exact h.compact t (hDI ht)
   · intro t ht
-    rw [same t ht]
+    rw [sameLeaf ht]
     exact h.connected t (hDI ht)
   · intro t ht
-    rw [same t ht]
+    rw [sameLeaf ht]
     exact h.pressure t (hDI ht)
   · intro t ht
-    rw [same t ht]
+    rw [sameLeaf ht]
     exact angles t (hDI ht)
+
+-- Restrict the very same oriented action for continuation on a subinterval.
+example (V : Set E3) (B : E3 → E3) (s : E3 → ℝ) (I D : Set ℝ) (sub : IsBandInterval I D)
+    (Φ : ℝ → E3 → E3) (K : E3 → E3) (Ψ : E3 → ℝ) (A a : ℝ → ℝ)
+    (h : IsRegularAngularAction V B s I Φ K Ψ A a) :
+    IsRegularAngularAction (V ∩ s ⁻¹' D) B s D Φ K Ψ A a := by
+  have inc : V ∩ s ⁻¹' D ⊆ V := Set.inter_subset_left
+  have hd := sub.1
+  have f := h.action
+  refine {
+    action := ⟨f.smooth.mono (Set.prod_mono (Set.Subset.refl _) inc), f.generator_smooth.mono inc,
+      fun x hx => f.nonzero x hx.1, ?_, fun x hx => f.zero x hx.1, fun x hx => f.add x hx.1,
+      fun x hx => f.free x hx.1, fun x hx => f.velocity x hx.1⟩
+    orbit := ?_
+    orientation := ?_
+    label_invariant := fun x hx => h.label_invariant x hx.1
+    strength_invariant := fun x hx => h.strength_invariant x hx.1
+    field_invariant := fun x hx => h.field_invariant x hx.1
+    volume_invariant := fun x hx => h.volume_invariant x hx.1
+    tangent := fun x hx => h.tangent x hx.1
+    strength_deriv := fun x hx => h.strength_deriv x hx.1
+    commute := fun x hx => h.commute x hx.1
+    solenoidal := fun x hx => h.solenoidal x hx.1
+    pairing_smooth := h.pairing_smooth.mono hd
+    speed_smooth := h.speed_smooth.mono hd
+    no_common_zero := fun t ht => h.no_common_zero t (hd ht)
+    primitive := ⟨h.primitive.smooth.mono inc, fun x hx => h.primitive.gradient_eq x hx.1⟩
+    radial := ?_
+    pairing := fun x hx => h.pairing x hx.1
+    speed := fun x hx => h.speed x hx.1
+    decomposition := fun x hx => h.decomposition x hx.1 }
+  · intro v
+    ext y
+    constructor
+    · rintro ⟨x, ⟨hx, hs⟩, rfl⟩
+      refine ⟨?_, show s (Φ v x) ∈ D from (h.label_invariant x hx v).symm ▸ hs⟩
+      exact f.image_eq v ▸ Set.mem_image_of_mem (Φ v) hx
+    · rintro ⟨hy, hs⟩
+      obtain ⟨x, hx, rfl⟩ : y ∈ Φ v '' V := (f.image_eq v).symm ▸ hy
+      exact ⟨x, ⟨hx, show s x ∈ D from h.label_invariant x hx v ▸ (show s (Φ v x) ∈ D from hs)⟩, rfl⟩
+  · intro t ht
+    rw [sameLeaf ht]
+    exact h.orbit t (hd ht)
+  · intro W hw X family
+    refine h.orientation W ⟨hw.1.trans hd, hw.2⟩ X ⟨family.smooth, ?_⟩
+    intro t ht
+    rw [← sameLeaf (hw.1 ht)]
+    exact family.chart t ht
+  · obtain ⟨ψ, smooth, deriv, radial⟩ := h.radial
+    exact ⟨ψ, smooth.mono hd, fun t ht => deriv t (hd ht), fun x hx => radial x hx.1⟩
 
 -- Use the leafwise choices of 41 directly. The family from 01 supplies
 -- exactly the phase required by 02's orientation property. No core action yet.
@@ -99,5 +151,17 @@ example (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
   · intro hA
     obtain ⟨ψ, _, deriv, radial⟩ := act.radial
     exact ⟨(act.no_common_zero t ht).resolve_left (fun ne => ne hA), ψ, deriv t ht, radial⟩
+
+-- The two strain equations used in 33 and 34 agree, including their signs.
+example (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
+    (Φ : ℝ → E3 → E3) (K : E3 → E3) (Ψ : E3 → ℝ) (A a : ℝ → ℝ)
+    (act : IsRegularAngularAction V B s I Φ K Ψ A a)
+    (d : HasRegularDefect V B p s Φ K Ψ a) (x : E3) (hx : x ∈ V) (w : E3) :
+    let strain := inner ℝ (fderiv ℝ K x (B x)) w + inner ℝ (B x) (fderiv ℝ K x w)
+    strain = -(a (s x) * currentDefect B Φ x) * fderiv ℝ s x w ∧
+    strain = -currentDefect B Φ x * fderiv ℝ Ψ x w := by
+  have comm : fderiv ℝ B x (K x) = fderiv ℝ K x (B x) := sub_eq_zero.mp (act.commute x hx)
+  rw [← comm]
+  exact ⟨d.label_lie_eq x hx w, d.identities.lie_eq x hx w⟩
 
 end QS

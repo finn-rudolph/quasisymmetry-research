@@ -29,8 +29,9 @@ and carries a single value of $p$. Pressure can be constant throughout.
 No axis or behavior at an end of $I$ is prescribed.
 
 Assume each $S_t$ admits a joint chart. Thus these are embedded tori with
-$C^1$ parametrizations $X$ on $\mathbb R^2$ whose exact identifications
-are by $(2\pi\mathbb Z)^2$. In each chart the two forms
+$C^1$ parametrizations $X$ from $\mathbb R^2$ onto $S_t$, with independent
+partials everywhere and exact identifications by $(2\pi\mathbb Z)^2$.
+In each chart the two forms
 $$
  b(w)=B\cdot w,\qquad
  c(w)=\frac{\nabla s\cdot(B\times w)}{|\nabla s|^2},\qquad w\in TS_t,
