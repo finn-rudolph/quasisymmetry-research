@@ -1,4 +1,4 @@
-Last updated 2026-12-14 09:58 by the orchestrator
+Last updated 2026-12-14 09:59 by the orchestrator
 
 # Round 24: lanes
 
@@ -32,8 +32,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 [Other R23 proposals](../R23/LANES.md#follow-ups-from-r23) remain in the closed round.
 
 ## Lanes
-
-X181 reserved for [the definite branch conclusion 29–30](../../swarm/X181/BRIEF.md), Astra xhigh.
 
 M214 reserved for [the 05–07 witnesses](../../swarm/M214/BRIEF.md), Opus xhigh.
 
@@ -100,3 +98,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X180 | the independent clock | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 09:07, 5 h | ENDED. [27–28 and witnesses faithful](../../swarm/X180/REVIEW.md). Five files frozen. Astra 11,506,376 tokens. Fable 5.2 xhigh 106 turns, 2,002,229 ms, $17.06 cumulative reported. |
 | M211 | the transverse Hessian ranks | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 09:10, 5 h | RUNNING. [Brief](../../swarm/M211/BRIEF.md). Prove 06 from the extended action and the primitive representation. |
 | M215 | defect estimates at a singular axis | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 09:48, 5 h | RUNNING. [Brief](../../swarm/M215/BRIEF.md). Prove 07 for the two singular ranks, retaining the full derivative estimates. |
+| X181 | the definite branch and its circular axis | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 09:59, 5 h | RUNNING. [Brief](../../swarm/X181/BRIEF.md). Careful statements 29–30. Fable 5.2 xhigh blind review queued. |
