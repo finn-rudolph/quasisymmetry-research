@@ -1,4 +1,4 @@
-Last updated 2026-12-14 11:09 by the orchestrator
+Last updated 2026-12-14 12:00 by the orchestrator
 
 # Round 24: lanes
 
@@ -39,15 +39,17 @@ X184 reserved for [formal rotation and the binormal tests 36–38](../../swarm/X
 
 X185 reserved for [rotation at zero Hessian and on a tube 39–40](../../swarm/X185/BRIEF.md), Astra xhigh.
 
-M219 reserved for [the algebraic coefficient equations in 10](../../swarm/M219/BRIEF.md), Opus xhigh.
-
-M221 reserved for [the one-variable power rule in 10](../../swarm/M221/BRIEF.md), Opus xhigh.
-
 M222 reserved for [the differential order in 10](../../swarm/M222/BRIEF.md), Opus xhigh.
 
 M223 reserved for [shear flow examples for 31](../../swarm/M223/BRIEF.md), Opus xhigh.
 
-Next free IDs: M224 (Claude), X186 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+M224 reserved for [the signed examples for 09](../../swarm/M224/BRIEF.md), Opus xhigh.
+
+M225 reserved for [the physical rank one disk in 12](../../swarm/M225/BRIEF.md), Opus xhigh.
+
+M226 reserved for [the rank one assembly in 16](../../swarm/M226/BRIEF.md), Opus xhigh.
+
+Next free IDs: M227 (Claude), X187 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -87,17 +89,20 @@ this table: the ID in the first column, the State in the last, starting with END
 | M208 | extension of the action across the axis | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 06:40, 5 h | ENDED. [05 proved](../../swarm/M208/result.md). [All six replays passed](../../swarm/M208/evidence/replay.txt). 305 turns, 7,906,434 ms, $33.34 reported. |
 | M206 | the action, defect and strength witnesses | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 07:03, 5 h | ENDED. [Witnesses 02–04 proved](../../swarm/M206/result.md). [All six replays passed](../../swarm/M206/evidence/replay.txt). 140 turns, 1,619,802 ms, $10.45 reported. |
 | M212 | periodic rigidity through formal mixed arcs | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 07:33, 5 h | ENDED. [Reduction of 10 accepted](../../swarm/M212/REVIEW.md). Four open lemmas. Opus 240 turns, 6,820,952 ms, $31.94 reported. Astra xhigh 2,818,964 tokens. |
-| M209 | time and memory of degree-three input checks | worktree, Opus xhigh, 2-3, 5 GB | 2026-12-14 07:45, 5 h | ENDED. Degree-three benchmarks complete, integration pending. [Measurements](formalization/benchmarks.md). Opus 285 turns, 6,129,320 ms, $24.13 reported. |
+| M209 | time and memory of degree-three input checks | worktree, Opus xhigh, 2-3, 5 GB | 2026-12-14 07:45, 5 h | ENDED. [Degree-three benchmarks](../../swarm/M209/result.md) and helper integrated. [Measurements](formalization/benchmarks.md). Opus 285 turns, 6,129,320 ms, $24.13 reported. |
 | X179 | the active clock and cubic transport | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 07:46, 5 h | ENDED. [24–26 and witnesses faithful](../../swarm/X179/REVIEW.md). Seven files frozen. Astra 13,572,592 tokens. Fable 5.2 xhigh 88 turns, 2,513,054 ms, $15.61 cumulative reported. |
 | M213 | the quartic input for C₄₃ | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-14 07:46, 5 h | ENDED. [Last quartic input proved](../../swarm/M213/result.md). [Cluster check](cluster_out/M213_full_check/full_check_33064148.txt) and workstation check passed. Opus 373 turns, 6,763,370 ms, $27.67 cumulative reported. |
 | M210 | analyticity in magnetic time | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 07:47, 5 h | ENDED. [31 proved](../../swarm/M210/result.md). [All six replays passed](../../swarm/M210/evidence/replay.txt). Opus 357 turns, 7,846,536 ms, $31.76 reported. |
 | X180 | the independent clock | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 09:07, 5 h | ENDED. [27–28 and witnesses faithful](../../swarm/X180/REVIEW.md). Five files frozen. Astra 11,506,376 tokens. Fable 5.2 xhigh 106 turns, 2,002,229 ms, $17.06 cumulative reported. |
 | M211 | the transverse Hessian ranks | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 09:10, 5 h | ENDED. [06 proved](../../swarm/M211/result.md). [All six replays passed](../../swarm/M211/evidence/replay.txt). Opus 208 turns, 5,112,596 ms, $23.05 reported. |
-| M215 | defect estimates at a singular axis | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 09:48, 5 h | RUNNING. [Brief](../../swarm/M215/BRIEF.md). Prove 07 for the two singular ranks, retaining the full derivative estimates. |
+| M215 | defect estimates at a singular axis | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 09:48, 5 h | ENDED. [07 proved](../../swarm/M215/result.md). [All six replays passed](../../swarm/M215/evidence/replay.txt). Opus 158 turns, 5,092,800 ms, $16.72 reported. |
 | X181 | the definite branch and its circular axis | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 09:59, 5 h | ENDED. [29–30 and witnesses faithful](../../swarm/X181/REVIEW.md). Five files frozen. Astra 15,191,085 tokens. Fable 5.2 xhigh 151 turns, 1,813,444 ms, $17.13 cumulative reported. |
-| M220 | reducing the cost of the quartic proofs | worktree, Opus xhigh, 12-13, 5 GB | 2026-12-14 10:03, 5 h | RUNNING. [Brief](../../swarm/M220/BRIEF.md). Optimize the M213 checks. Use cluster measurements for the large cases. |
-| M218 | extension of the valuation at infinity | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 10:14, 5 h | ENDED. Pole existence proved. Integration pending. Opus 117 turns, 3,108,539 ms, $10.95 reported. |
+| M220 | reducing the cost of the quartic proofs | worktree, Opus xhigh, 12-13, 5 GB | 2026-12-14 10:03, 5 h | RUNNING. [Brief](../../swarm/M220/BRIEF.md). Paused 11:56 for job 33071365. Local check passed. |
+| M218 | extension of the valuation at infinity | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 10:14, 5 h | ENDED. [Pole existence proved](../../swarm/M218/result.md). Opus 117 turns, 3,108,539 ms, $10.95 reported. |
 | M214 | examples for the action and the two singular ranks | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 10:45, 5 h | RUNNING. [Brief](../../swarm/M214/BRIEF.md). Prove the witnesses for 05–07. |
 | M216 | physical moments at rank zero | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-14 10:58, 5 h | RUNNING. [Brief](../../swarm/M216/BRIEF.md). Prove 09 from the physical data and the rank and defect results. |
-| M217 | assembling circularity at rank zero | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 11:07, 5 h | RUNNING. [Brief](../../swarm/M217/BRIEF.md). Assemble 11 from 08–10 and prove the witness. Track dependencies on 09 and 10. |
-| X182 | resonant bands and continuation at nonzero pairing | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 11:09, 5 h | RUNNING. [Brief](../../swarm/X182/BRIEF.md). Careful statements 32–33. Fable 5.2 xhigh blind review queued. |
+| M217 | assembling circularity at rank zero | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 11:07, 5 h | ENDED. [11 assembled from 08–10](../../swarm/M217/result.md). 09–10 open. Witness proved. Opus 94 turns, 1,610,243 ms, $5.51 reported. |
+| X182 | resonant bands and continuation at nonzero pairing | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 11:09, 5 h | ENDED. 32–33 and both witnesses faithful. Integrated check pending. Astra 16,588,736 tokens. Fable 5.2 xhigh 82 turns, 1,453,911 ms, $11.72 reported. |
+| M219 | coefficient equations for periodic rigidity | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 11:20, 5 h | RUNNING. [Brief](../../swarm/M219/BRIEF.md). Prove the three algebraic coefficient claims for 10, using M218 where applicable. |
+| M221 | the local power rule over a finite function field | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 11:37, 5 h | RUNNING. [Brief](../../swarm/M221/BRIEF.md). Prove the local power rule in 10 with the finite generation hypothesis. |
+| X186 | Angular rigidity with arbitrary isodynamic levels | repository, Astra xhigh, 0-1, 2 GB, cluster | 2026-12-14 12:00, 5 h | RUNNING. [Brief](../../swarm/X186/BRIEF.md). Smooth theorem, both common and changing helicities. Automatic Astra xhigh referee. |
