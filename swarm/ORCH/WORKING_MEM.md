@@ -91,11 +91,13 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - X176 signed witness of 09 uses a convergent series. See X176/REVIEW
   on provenance and scope. The round quartic and smooth root are optional.
 
-- M202 started 2026-12-14 05:09 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. the smooth angular action on a regular band. Prove 02 using the atlas of 01 now verified.
+- M202 merged a721127. Companion 02 proved with 01 as input. Use
+  exists_smooth_sign to lift smooth pairs given up to sign on an interval.
+  3,237 declarations checked. Companions 01, 02, 03, 08 proved.
 
 - M199 merged 09213fe. Force-free example of 43 proved with the field
   scaled by 1/4 to get unit speed. 3,118 declarations checked.
-  Next M204 for periodic moment rigidity, M205 for input identification
+  Next M205 for input identification
   after M201, M206 for the 02–04 witnesses. Next X178 for 20–23.
 
 - M201 started 2026-12-14 05:15 EST. Opus xhigh, 12-15, 4 GB, 5 h, worktree. the algebraic model from smooth pressure profiles. Link the rates and inverse relations of the optimized proofs to 19.

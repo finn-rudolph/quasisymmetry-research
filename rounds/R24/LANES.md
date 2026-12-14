@@ -1,4 +1,4 @@
-Last updated 2026-12-14 05:36 by the orchestrator
+Last updated 2026-12-14 05:39 by the orchestrator
 
 # Round 24: lanes
 
@@ -70,7 +70,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | M200 | faster certificates for all three reduced pressure rows | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 03:52, 5 h | ENDED. [Three rows optimized](../../swarm/M200/result.md), six kernels passed combined export. All 898 statement dependencies matched. 220 turns, 4,865,692 ms, $15.44 reported. |
 | M198 | smooth dependence of the flow on initial conditions | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 04:36, 5 h | ENDED. [Smooth flow theorem and 01 proved](../../swarm/M198/result.md). [All six replays passed](../../swarm/M198/evidence/replay.txt). 135 turns, 1,838,903 ms, $10.88 reported. |
 | X176 | periodic moments and circularity at rank zero | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 04:41, 5 h | ENDED. [09, 11 and their witnesses faithful](../../swarm/X176/REVIEW.md). Five files frozen. Astra 9,045,565 tokens. Fable 5.2 xhigh 126 turns, 2,071,867 ms, $15.67 cumulative reported. |
-| M202 | the smooth angular action on a regular band | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 05:09, 5 h | RUNNING. [Brief](../../swarm/M202/BRIEF.md). Prove 02 using the atlas of 01 now verified. |
+| M202 | the smooth angular action on a regular band | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 05:09, 5 h | ENDED. [Angular action 02 proved](../../swarm/M202/result.md) using the now complete 01. 148 turns, 1,648,713 ms, $10.16 reported. |
 | M199 | a force-free example with nonconstant multiplier | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 05:11, 5 h | ENDED. [Non-vacuum force-free witness proved](../../swarm/M199/result.md) with field scaled by 1/4. 64 turns, 1,226,152 ms, $6.56 reported. |
 | M201 | the algebraic model from smooth pressure profiles | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 05:15, 5 h | RUNNING. [Brief](../../swarm/M201/BRIEF.md). Link the rates and inverse relations of the optimized proofs to 19. |
 | X177 | the rank-one disk and its two kernel orientations | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 05:32, 5 h | RUNNING. [Brief](../../swarm/X177/BRIEF.md). Careful statements 12–16. Fable 5.2 xhigh blind review queued. |
