@@ -43,8 +43,6 @@ X185 reserved for [rotation at zero Hessian and on a tube 39–40](../../swarm/X
 
 M223 reserved for [shear flow examples for 31](../../swarm/M223/BRIEF.md), Opus xhigh.
 
-M224 reserved for [the signed examples for 09](../../swarm/M224/BRIEF.md), Opus xhigh.
-
 M226 reserved for [the rank one assembly in 16](../../swarm/M226/BRIEF.md), Opus xhigh.
 
 Next free IDs: M229 (Claude), X187 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
@@ -109,3 +107,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M225 | the strength and area disk at rank one | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 12:13, 5 h | RUNNING. [Brief](../../swarm/M225/BRIEF.md). Derive 12 from 06 and 07, including both orientations and the finite equations. |
 | M227 | algebraic dependence of shear and curvature | worktree, Opus xhigh, 12-13, 5 GB | 2026-12-14 12:26, 5 h | RUNNING. [Brief](../../swarm/M227/BRIEF.md). Use M219 to prove the remaining mixed arc place contradiction in 10. |
 | M228 | geometry of the rank one witnesses | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 12:37, 5 h | RUNNING. [Brief](../../swarm/M228/BRIEF.md). Complete the meridian and joint chart lemmas for the witnesses of 06 and 07. |
+| M224 | the signed examples for rank zero | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 12:41, 5 h | RUNNING. [Brief](../../swarm/M224/BRIEF.md). Prove the witness of 09 with both signs and the convergent flux label. |

@@ -221,6 +221,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M228 started 2026-12-14 12:37 EST. Opus xhigh, 0-1, 4 GB, 5 h, worktree. geometry of the rank one witnesses. Complete the meridian and joint chart lemmas for the witnesses of 06 and 07.
 
+- M224 started 2026-12-14 12:41 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. the signed examples for rank zero. Prove the witness of 09 with both signs and the convergent flux label.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
