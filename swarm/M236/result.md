@@ -8,7 +8,8 @@
   frozen, including the explicit nondegenerate Hessian `D²f(1,0) = diag(1/2, 2)`. The proof unpacks
   `QS.MeridianLabel.exists_meridian`, which is every field of `IsMeridianLabel` for an actual function
   `f(t, z) = v(√t - 1, z)`. Here `v` is smooth on the open ball of radius `1/(4 max M 1)` about the core.
-  `check.sh`: see the end of this file.
+- **Consequence:** `QS.ZeroHessianMoments_witness.proof` is now reported `proved` by `check.sh`. M224 had left it
+  proved except for this one lemma.
 
 ## How the steps are split
 
@@ -87,4 +88,16 @@ None.
 
 ## Check
 
-PENDING
+`SW_TIMEOUT=7000 SW_CORES=12-13 SW_MEM_GB=4 LEAN_NUM_THREADS=1 swarm/sw lean-pressure M236 check.sh` on 15c8675
+gave **PASS**:
+
+- register and hashes: no frozen file changed;
+- forbidden constructs: 0 hits;
+- build: complete;
+- axioms: 10941 declarations checked.
+
+The report is in `check.txt`. A first run with the default 900 s `swarm/sw` timeout was stopped during the build.
+That run was unfinished, not a failure.
+
+Commits: 9b03127 (planar reduction and recurrence), 9c22760 (assembly), 082c241 (convergence),
+89ea735 and 0a187f1 (series calculus), e3766ff (evaluation; no `sorry` left), 15c8675 (documentation).
