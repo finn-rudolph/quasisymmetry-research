@@ -207,3 +207,25 @@ The earlier test of B reached Lean's default heartbeat limit.
 the same expression with a higher limit in 232 seconds and 27.8 GiB
 peak process memory. In the assembled proof, this limit is scoped
 to the B calculation.
+
+### One evaluation of the selected coefficients
+
+[Job 33062443](../cluster_out/M209_fastone/fastone_33062443.txt)
+took 53.31 s wall, 40.67 s CPU and 7.78 GiB process RSS on node1911.
+This uses the same node as the five-file comparison above, with 16 GiB
+allocated. The one-file proof also computes the degree-two shape.
+It trades roughly 3.3 GiB of additional peak process memory for around
+a minute of wall time. It also improves time and memory over the
+original single evaluation (104–108 s, 16.7 GiB). These results apply
+to the two identities considered on their own. The quartic proof
+reuses some intermediate results of the original calculation.
+
+On a second node, keeping the calculation fixed, the
+[16 GiB run](../cluster_out/M209_fastone/fastone_33066385.txt)
+took 74.8 s. The two 32 GiB runs took
+[71.2 s](../cluster_out/M209_fastone/fastone_33062444.txt) and
+[73.4 s](../cluster_out/M209_fastone/fastone_33062445.txt). All three
+peaked at 7.88–7.89 GiB process RSS and had the same Slurm warning
+about simultaneous multithreading. These observations give little
+reason to double the allocation for a single evaluation. They do
+show a substantial advantage to changing what gets computed together.
