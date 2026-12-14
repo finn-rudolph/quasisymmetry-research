@@ -88,7 +88,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–08 and 31. Witnesses 01–08, 10, 11, 31–38, 41 (two) and 43 proved.
-  Ordinary check PASS, 9,922 declarations on 942df3d. Six-kernel checks
+  Ordinary check PASS, 10,583 declarations on 480ee74. Six-kernel checks
   passed 01–08, 31 and all twenty-one proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
@@ -225,13 +225,13 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   See REVIEW_initial in the worktree for the counterexample under ord 0
   arbitrary. The actual state has hm0. The reduction with the hypothesis
   was checked. No mathematical defect in the graph. First review
-  2,699,995 tokens. Repaired in 724140b. One open lemma remains for M234. Integration pending.
+  2,699,995 tokens. Repaired in 724140b. One open lemma remains for M234. Merged 19d12f2.
 
 - M228 proved both witnesses of 06 and 07 at 268f9ff. Merged 4df0d52 with M226 after job 33081228. Six kernels passed both in job 33082736. Reuse the general meridian and Boozer chart lemmas for the witnesses of 09, 12 and 16. M228 also supplies the outstanding hypotheses for 37–38 witnesses.
 
 - M224 reduction accepted at 5189f99. See REVIEW on the nondegenerate
   Hessian in the remaining meridian label step for 09 and hence 39 quartic.
-  Both M224 and M227 in combined check 33086643 at 480ee74.
+  Merged 19d12f2 with M227 after job 33086643 at 480ee74.
 
 - M229 on the bracket in 09 after M216, then M230 on the trace
   identity. They edit the same file. Use the M216 review of the bracket proof.
