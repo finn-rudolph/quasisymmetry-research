@@ -1,4 +1,4 @@
-STATUS 07:12 | now: 05 open only in H1a (ρ), H1b-core (smooth A, |M|=1), H1b-psi (label-function extension) | since last: H1b reduced; V, K', extended action (M198 flows) proved; check PASS | next: attack H1b-psi or H1a; result.md
+STATUS 07:20 | now: 05 open only in H1a (ρ) and H1b-core (smooth A, |M|=1) | since last: H1b-psi proved in general (CoreActionPrimitive, extension across a C¹ curve); check PASS; committed 8f7b735 | next: study H1a/H1b-core sources; result.md
 
 # M208 notes
 
@@ -13,8 +13,11 @@ Open lemmas (named, `sorry`), everything else proved from them:
 - **H1b** `CoreAction.exists_core_extension` — PROVED in `CoreActionExtend.lean` from:
   - **H1b-core** `exists_core_pairing_extension` (open): Ã smooth near Γ, Ã = A(s) off Γ, and
     2π|Ã| = L·F on Γ (one turn on the axis; |M| = 1).
-  - **H1b-psi** `exists_label_function_extension` (open, elementary): f = g(s) smooth off Γ with
-    df extending smoothly near Γ extends smoothly.
+  - **H1b-psi** `exists_label_function_extension` — PROVED in `CoreActionPrimitive.lean`, in
+    general (no label hypothesis): f smooth off a closed C¹ curve with df extending smoothly
+    extends smoothly. Mean value inequality on segments avoiding the curve (dense, since the bad
+    endpoints are the image of a C¹ map of ℝ², Mathlib `dense_compl_range_of_finrank_lt_finrank`),
+    then Cauchy limits along the complement, then HasFDerivAt at every point.
   - proved: V = (B + ∇ρ×B)/F smooth, K = A(s)V; K' = ÃV glued with K; action = Φ off Γ and
     reparametrized axis on Γ, smooth by M198 `contDiffOn_infty_of_isFlow`; Ψ' gradient by density.
 - H1a restated as ρ = R(s), R' = a/A (source form); dρ form derived (`ratio_fderiv`).
