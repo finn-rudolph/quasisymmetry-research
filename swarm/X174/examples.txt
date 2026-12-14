@@ -1,0 +1,5 @@
+resonant Hessian diagonal in (R,z) [0, 0] rank 0
+varying Hessian diagonal in (R,z) [-8, -2] rank 2
+vertical Hessian diagonal in (R,z) [0, 1] rank 1
+radial Hessian diagonal in (R,z) [1, 0] rank 1
+Passed 131 exact scalar identities.

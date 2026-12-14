@@ -1,0 +1,147 @@
+module
+
+import QS.Statements.AxialStrength
+import QS.Statements.AxialStrength_witness
+import QS.Statements.CoreActionExtension
+import QS.Statements.CoreActionExtension_witness
+import QS.Statements.PrimitiveRanks
+import QS.Statements.PrimitiveRanks_witness
+import QS.Statements.SingularDefectBounds
+import QS.Statements.SingularDefectBounds_witness
+
+/-! Referee's scratch checks for X174 (not part of the package).
+Each paper statement and each witness is an explicit hypothesis. -/
+
+namespace QS
+open FillingExample
+
+set_option pp.numericTypes true in
+#print verticalPrimitive
+set_option pp.numericTypes true in
+#print radialPrimitive
+set_option pp.numericTypes true in
+#print rankOneField
+set_option pp.numericTypes true in
+#print CoreActionExtension_witness
+set_option pp.numericTypes true in
+#print orbitDisk
+set_option pp.numericTypes true in
+#print HasCoreEstimates
+set_option pp.numericTypes true in
+#print HasSignedLabel
+set_option pp.numericTypes true in
+#print HasRelativeDefectBounds
+set_option pp.numericTypes true in
+#print HasNilpotentProjection
+set_option pp.numericTypes true in
+#print primitiveRank
+
+-- 04 applies to both fillings of its witness.
+example (thm : AxialStrength) (w : AxialStrength_witness) (p₀ : ℝ) :
+    (∃ F₀ : ℝ, HasAxialStrength Γ resonant (fun _ => p₀) F₀) ∧
+    (∃ F₀ : ℝ, HasAxialStrength Γ varying (pressure p₀) F₀) := by
+  obtain ⟨f₁, r₁, -, f₂, r₂, -⟩ := w p₀
+  exact ⟨(thm _ _ _ _ _ _ f₁ _ _ _ _ _ r₁).1, (thm _ _ _ _ _ _ f₂ _ _ _ _ _ r₂).1⟩
+
+-- The strength in the conclusion of 04 is the witness's value 1.
+example (thm : AxialStrength) (w : AxialStrength_witness) (p₀ F₀ : ℝ)
+    (h : HasAxialStrength Γ varying (pressure p₀) F₀) : F₀ = 1 := by
+  obtain ⟨-, -, -, f₂, -, one, -⟩ := w p₀
+  obtain ⟨γ, L, -, image, -⟩ := f₂.axis.2
+  have hx : γ 0 ∈ Γ := image ▸ Set.mem_range_self 0
+  exact (h.strength_eq _ hx).symm.trans (one.strength_eq _ hx)
+
+-- 05 applies to its witness; this is its conclusion there.
+example (thm : CoreActionExtension) (w : CoreActionExtension_witness) (p₀ C : ℝ) :
+    ∃ (ε : ℝ) (Φ' : ℝ → E3 → E3) (K' : E3 → E3) (Ψ' : E3 → ℝ) (F₀ A₀ Ψ₀ : ℝ),
+      (ε = 1 ∨ ε = -1) ∧
+      (∀ v : ℝ, Set.EqOn (Φ' v) (rotatePoint 0 north (-(ε * v))) (U \ Γ)) ∧
+      Set.EqOn K' (ε • (-(cross north))) (U \ Γ) ∧
+      Set.EqOn Ψ' (ε • (fun x => s x + C)) (U \ Γ) ∧
+      HasCoreData U Γ varying (pressure p₀) (fun x => s x ^ 2) (Set.Ioo (0 : ℝ) (1 / 16)) Φ' K' Ψ'
+        (ε • (fun _ : ℝ => (-1 : ℝ))) (ε • (fun t : ℝ => 1 / (2 * Real.sqrt t))) F₀ A₀ Ψ₀ ∧
+      HasCoreProducts U Γ varying Φ' K' Ψ' := by
+  obtain ⟨f, r, -⟩ := w p₀ C
+  exact thm _ _ _ _ _ _ f _ _ _ _ _ r
+
+-- The data recorded in the witness of 05 is an instance of that conclusion with ε = -1.
+example (w : CoreActionExtension_witness) (p₀ C : ℝ) :
+    ∃ (ε : ℝ) (Φ' : ℝ → E3 → E3) (K' : E3 → E3) (Ψ' : E3 → ℝ) (F₀ A₀ Ψ₀ : ℝ),
+      (ε = 1 ∨ ε = -1) ∧
+      (∀ v : ℝ, Set.EqOn (Φ' v) (rotatePoint 0 north (-(ε * v))) (U \ Γ)) ∧
+      Set.EqOn K' (ε • (-(cross north))) (U \ Γ) ∧
+      Set.EqOn Ψ' (ε • (fun x => s x + C)) (U \ Γ) ∧
+      HasCoreData U Γ varying (pressure p₀) (fun x => s x ^ 2) (Set.Ioo (0 : ℝ) (1 / 16)) Φ' K' Ψ'
+        (ε • (fun _ : ℝ => (-1 : ℝ))) (ε • (fun t : ℝ => 1 / (2 * Real.sqrt t))) F₀ A₀ Ψ₀ ∧
+      HasCoreProducts U Γ varying Φ' K' Ψ' := by
+  obtain ⟨-, -, -, core, products⟩ := w p₀ C
+  have hA : ((-1 : ℝ) • (fun _ : ℝ => (-1 : ℝ))) = fun _ => 1 := by funext t; simp
+  have ha : ((-1 : ℝ) • (fun t : ℝ => 1 / (2 * Real.sqrt t))) =
+      -(fun t : ℝ => 1 / (2 * Real.sqrt t)) := by funext t; simp
+  refine ⟨-1, rotatePoint 0 north, cross north, fun x => -s x - C, 1, 1, -C, Or.inr rfl,
+    ?_, ?_, ?_, ?_, products⟩
+  · intro v x _; simp
+  · intro x _; simp
+  · intro x _; simp; ring
+  · rw [hA, ha]; exact core
+
+-- 06 on the resonant witness: the common rank is forced to be 0, so the cubic block applies.
+example (thm : PrimitiveRanks) (w : PrimitiveRanks_witness) (p₀ : ℝ) :
+    HasZeroRankData U Γ resonant (fun _ => p₀) (cross north) (fun _ => 0) := by
+  obtain ⟨f, core, rk, -⟩ := w p₀
+  obtain ⟨-, -, d, σ, sig, zero, -⟩ := thm _ _ _ _ _ _ f _ _ _ _ _ _ _ _ core
+  obtain ⟨γ, L, -, image, -⟩ := f.axis.2
+  have hx : γ 0 ∈ Γ := image ▸ Set.mem_range_self 0
+  exact zero ((sig.rank _ hx).symm.trans (rk _ hx))
+
+-- 06 on the varying witness: rank 2, so the signed label and strict sign apply.
+example (thm : PrimitiveRanks) (w : PrimitiveRanks_witness) (p₀ : ℝ) :
+    ∃ σ : ℝ, HasSignedLabel U Γ varying (pressure p₀) s I (cross north) (-s) (fun _ => -1) 0 σ ∧
+      ∀ x ∈ Γ, ∀ v : E3, inner ℝ v (cross north x) = 0 → v ≠ 0 →
+        0 < σ * inner ℝ v (primitiveHessian (-s) x v) := by
+  obtain ⟨-, -, -, f, core, rk, -⟩ := w p₀
+  obtain ⟨-, -, d, σ, sig, -, nonzero⟩ := thm _ _ _ _ _ _ f _ _ _ _ _ _ _ _ core
+  obtain ⟨γ, L, -, image, -⟩ := f.axis.2
+  have hx : γ 0 ∈ Γ := image ▸ Set.mem_range_self 0
+  have hd : d = 2 := (sig.rank _ hx).symm.trans (rk _ hx)
+  subst hd
+  exact ⟨σ, nonzero (by decide), sig.definite rfl⟩
+
+-- 06 and 07 on the radial rank-one witness: rank 1, signed label, bounds and nilpotent product.
+example (thm : PrimitiveRanks) (bounds : SingularDefectBounds) (w : PrimitiveRanks_witness)
+    (p₀ : ℝ) :
+    ∃ (W : Set E3) (b σ : ℝ),
+      HasSignedLabel W Γ (rankOneField radialPrimitive) (fun x => p₀ - radialPrimitive x)
+        radialPrimitive (Set.Ioo 0 b) (cross north) radialPrimitive (fun _ => 1) 0 σ ∧
+      ∀ x ∈ Γ,
+        HasRelativeDefectBounds W (rankOneField radialPrimitive) (rotatePoint 0 north)
+          radialPrimitive x ∧
+        HasNilpotentProjection W (rankOneField radialPrimitive) (rotatePoint 0 north)
+          (cross north) radialPrimitive x := by
+  obtain ⟨-, -, -, -, -, -, -, W, b, -, -, f, core, -, rk⟩ := w p₀
+  obtain ⟨-, -, d, σ, sig, -, nonzero⟩ := thm _ _ _ _ _ _ f _ _ _ _ _ _ _ _ core
+  obtain ⟨γ, L, -, image, -⟩ := f.axis.2
+  have hx : γ 0 ∈ Γ := image ▸ Set.mem_range_self 0
+  have hd : d = 1 := (sig.rank _ hx).symm.trans (rk _ hx).1
+  subst hd
+  refine ⟨W, b, σ, nonzero (by decide), fun x hx => ?_⟩
+  exact (bounds _ _ _ _ _ _ f _ _ _ _ _ core.extended).2 x (f.axis.1 hx) (core.critical x hx)
+    (rk x hx).1.le
+
+-- 07 on the resonant witness: every point of the solid is a critical point of rank 0.
+example (thm : SingularDefectBounds) (w : SingularDefectBounds_witness) (p₀ : ℝ) :
+    ∀ x ∈ U, HasRelativeDefectBounds U resonant (rotatePoint 0 north) (fun _ => 0) x ∧
+      HasNilpotentProjection U resonant (rotatePoint 0 north) (cross north) (fun _ => 0) x := by
+  obtain ⟨f, act, crit, -⟩ := w p₀
+  intro x hx
+  obtain ⟨h₁, -, h₃⟩ := crit x hx
+  exact (thm _ _ _ _ _ _ f _ _ _ _ _ act).2 x hx h₁ (h₃.le.trans (Nat.zero_le 1))
+
+-- Part 1 of 07 has content there: all points off the axis have zero speed.
+example (thm : SingularDefectBounds) (w : SingularDefectBounds_witness) (p₀ : ℝ) :
+    ∀ x ∈ U \ Γ, fderiv ℝ (fun _ : E3 => (0 : ℝ)) x = 0 ∧ primitiveRank (fun _ => 0) x ≤ 1 := by
+  obtain ⟨f, act, -⟩ := w p₀
+  intro x hx
+  exact (thm _ _ _ _ _ _ f _ _ _ _ _ act).1 x hx rfl
+
+end QS

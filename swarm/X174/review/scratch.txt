@@ -1,0 +1,91 @@
+[sw] no systemd user scope here (a sandbox): running inside run-p2445821-i2464807.scope, whose cap of 4096 MB is the share (SW_MEM_GB does not apply)
+def QS.FillingExample.verticalPrimitive : E3 → ℝ :=
+fun x =>
+  have t := q x;
+  have z := x.ofLp (2 : Fin (3 : ℕ));
+  (t - (1 : ℝ)) ^ (4 : ℕ) + (t / (2 : ℝ) - (24 : ℝ) * t * (t - (1 : ℝ)) ^ (2 : ℕ)) * z ^ (2 : ℕ) +
+      ((48 : ℝ) * t ^ (2 : ℕ) - (32 : ℝ) * t) * z ^ (4 : ℕ) -
+    (64 : ℝ) * t * z ^ (6 : ℕ) / (5 : ℝ)
+def QS.FillingExample.radialPrimitive : E3 → ℝ :=
+fun x =>
+  have t := q x;
+  have z := x.ofLp (2 : Fin (3 : ℕ));
+  (t - (1 : ℝ)) ^ (2 : ℕ) / (8 : ℝ) +
+        (3 / 2 : ℝ) * ((t ^ (2 : ℕ) / (2 : ℝ) + t) * Real.log t - (5 : ℝ) * t ^ (2 : ℕ) / (4 : ℝ) + t + (1 / 4 : ℝ)) -
+      (3 : ℝ) * (t * Real.log t - t + (1 : ℝ)) * z ^ (2 : ℕ) +
+    z ^ (4 : ℕ)
+def QS.FillingExample.rankOneField : (E3 → ℝ) → E3 → E3 :=
+fun Ψ x =>
+  have K := cross north x;
+  (q x)⁻¹ • (cross K (gradient Ψ x) + K)
+def QS.CoreActionExtension_witness : Prop :=
+∀ (p₀ C : ℝ),
+  have s₂ := fun x => s x ^ (2 : ℕ);
+  have I₂ := Set.Ioo (0 : ℝ) (1 / 16 : ℝ);
+  have a := fun t => (1 : ℝ) / ((2 : ℝ) * √t);
+  IsAngularFilling U Γ varying (pressure p₀) s₂ I₂ ∧
+    IsRegularAngularAction (U \ Γ) varying s₂ I₂ (fun v => rotatePoint (0 : E3) north (-v)) (-cross north)
+        (fun x => s x + C) (fun x => (-1 : ℝ)) a ∧
+      (∀ (M : ℝ), ∃ t ∈ I₂, M < a t) ∧
+        HasCoreData U Γ varying (pressure p₀) s₂ I₂ (rotatePoint (0 : E3) north) (cross north) (fun x => -s x - C)
+            (fun x => (1 : ℝ)) (-a) (1 : ℝ) (1 : ℝ) (-C) ∧
+          HasCoreProducts U Γ varying (rotatePoint (0 : E3) north) (cross north) fun x => -s x - C
+def QS.orbitDisk : Set (ℝ × ℝ) :=
+{z | z.1 ^ (2 : ℕ) + z.2 ^ (2 : ℕ) < (1 : ℝ)}
+def QS.HasCoreEstimates : Set E3 →
+  Set E3 → (E3 → E3) → (E3 → ℝ) → (E3 → ℝ) → Set ℝ → (ℝ → E3 → E3) → (E3 → E3) → (E3 → ℝ) → (ℝ → ℝ) → Prop :=
+fun U Γ B p s I Φ K Ψ a =>
+  have F := strengthSq B;
+  have L := parallelCurrentCoeff B;
+  have Lbar := actionMean Φ L;
+  ∃ t₀ ∈ I,
+    ∃ C,
+      (0 : ℝ) < C ∧
+        (∀ x ∈ inside U Γ s t₀,
+            ‖fderiv ℝ p x‖ + ‖fderiv ℝ (angularPairing B K) x‖ ≤ C * ‖fderiv ℝ Ψ x‖ ∧
+              |magneticDerivative B L x| ≤ C * |magneticDerivative B F x|) ∧
+          ∀ t ∈ I,
+            t ≤ t₀ →
+              a t ≠ (0 : ℝ) →
+                ∀ x ∈ leaf (U \ Γ) s t, ∀ y ∈ leaf (U \ Γ) s t, |Lbar x - Lbar y| ≤ C * |(F x)⁻¹ - (F y)⁻¹|
+def QS.HasSignedLabel : Set E3 →
+  Set E3 → (E3 → E3) → (E3 → ℝ) → (E3 → ℝ) → Set ℝ → (E3 → E3) → (E3 → ℝ) → (ℝ → ℝ) → ℝ → ℝ → Prop :=
+fun U Γ B p s I K Ψ a Ψ₀ σ =>
+  have u := fun x => σ * (Ψ x - Ψ₀);
+  ∃ t₁ ∈ I,
+    ∃ g AP P δ,
+      (0 : ℝ) < δ ∧
+        StrictMonoOn g (I ∩ Set.Iic t₁) ∧
+          (∀ t ∈ I ∩ Set.Iic t₁, (0 : ℝ) < σ * a t) ∧
+            (∀ x ∈ inside U Γ s t₁ \ Γ, (0 : ℝ) < u x ∧ fderiv ℝ u x ≠ (0 : E3 →L[ℝ] ℝ) ∧ u x = g (s x)) ∧
+              ContDiffOn ℝ (↑⊤) AP (Set.Ico (0 : ℝ) δ) ∧
+                ContDiffOn ℝ (↑⊤) P (Set.Ico (0 : ℝ) δ) ∧
+                  ∀ x ∈ inside U Γ s t₁, u x ∈ Set.Ico (0 : ℝ) δ ∧ angularPairing B K x = AP (u x) ∧ p x = P (u x)
+def QS.HasRelativeDefectBounds : Set E3 → (E3 → E3) → (ℝ → E3 → E3) → (E3 → ℝ) → E3 → Prop :=
+fun U B Φ Ψ x =>
+  ∀ (m n : ℕ),
+    ∃ W,
+      IsOpen W ∧
+        (Set.range fun v => Φ v x) ⊆ W ∧
+          W ⊆ U ∧
+            ∃ C,
+              (0 : ℝ) < C ∧
+                ∀ y ∈ W,
+                  ‖iteratedFDeriv ℝ m (currentDefect B Φ) y‖ + ‖iteratedFDeriv ℝ m (defectPotential B Φ) y‖ ≤
+                    C * ‖fderiv ℝ Ψ y‖ ^ n
+def QS.HasNilpotentProjection : Set E3 → (E3 → E3) → (ℝ → E3 → E3) → (E3 → E3) → (E3 → ℝ) → E3 → Prop :=
+fun U B Φ K Ψ x =>
+  ∃ X q j Z,
+    IsOrbitProduct U Φ x X ∧
+      HasHamiltonianProjection B K Ψ X q j Z ∧
+        (∀ z ∈ orbitDisk, q z ≠ (0 : ℝ)) ∧
+          have D := fderiv ℝ (fun z => (q z)⁻¹ • Z z) ((0 : ℝ), (0 : ℝ));
+          ∀ (v : ℝ × ℝ), D (D v) = (0 : ℝ × ℝ)
+def QS.primitiveRank : (E3 → ℝ) → E3 → ℕ :=
+fun Ψ x => Module.finrank ℝ ↥(↑(primitiveHessian Ψ x)).range
+scratch/X174_referee.lean:47:9: warning: Variable name `thm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _thm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
