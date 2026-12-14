@@ -1,4 +1,4 @@
-STATUS 05:56 | now: refining nonconstant case into deep no-mixed-arc lemma + elementary steps | since last: witness proved; constant-P case fully proved; check.sh PASS | next: elementary other-direction steps in Lean
+STATUS 06:01 | now: reviewing; considering proving the §5 mixed-arc step to narrow no_mixed_arc further | since last: nonconstant case reduced to the single open lemma PeriodicMoment.no_mixed_arc (X156 §§2–5 mixed arc); other directions proved; check.sh PASS | next: narrow the open lemma to "S constant on a mixed arc" (§§2–4)
 
 # M204 notes · periodic moment rigidity (companion 10)
 
