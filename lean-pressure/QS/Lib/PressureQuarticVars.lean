@@ -39,8 +39,11 @@ def vars4 (d : PressureData) : ℕ → ℝ → ℝ
   | 43 => deriv^[7] d.Yc
   | i => vars d i
 
-/-- The rate list of degree 4: M190's rates and `D P6 = P7`, `D T6 = T7`. -/
-def rates4 : List (ℕ × CPoly) := QS.RowLift.rates ++ [(11, var 42), (18, var 43)]
+/-- The rate list of degree 4: M190's rates and `D P6 = P7`, `D T6 = T7`, inserted in the increasing order of
+the variables that `compsOk` requires (after `P5`, index 10, and after `T5`, index 17). -/
+def rates4 : List (ℕ × CPoly) :=
+  QS.RowLift.rates.take 9 ++ [(11, var 42)] ++ (QS.RowLift.rates.drop 9).take 6 ++ [(18, var 43)] ++
+    QS.RowLift.rates.drop 15
 
 /-- The constants of degree 4: M190's constants and `B₃₁ B₂₂ B₁₃ B₀₄ pp2 B₄₀`. -/
 def consts4 : List ℕ := QS.RowLift.consts ++ [31, 32, 33, 34, 38, 39]
@@ -111,16 +114,23 @@ theorem env4 (h : d.RegularOn J) (hR : d.RatesOn J) : Env (vars4 d) J rates4 con
   smooth := contDiffOn_vars4 h
   rates := by
     intro c hc l hl
-    rcases List.mem_append.mp hc with hc | hc
-    · obtain ⟨h1, h2⟩ := mem_rates_small hc
+    have hP7 : deriv (vars4 d 11) l = val (vars4 d) l (var 42) := by
+      rw [val_var]
+      exact congrFun (Function.iterate_succ_apply' deriv 6 d.pD).symm l
+    have hT7 : deriv (vars4 d 18) l = val (vars4 d) l (var 43) := by
+      rw [val_var]
+      exact congrFun (Function.iterate_succ_apply' deriv 6 d.Yc).symm l
+    have hold : ∀ c ∈ QS.RowLift.rates, deriv (vars4 d c.1) l = val (vars4 d) l c.2 := fun c hc => by
+      obtain ⟨h1, h2⟩ := mem_rates_small hc
       rw [val_vars4 l h2, vars4_lt h1]
       exact (rates_at h hR hl c hc).symm
-    · simp only [List.mem_cons, List.not_mem_nil, or_false] at hc
-      rcases hc with rfl | rfl
-      · rw [val_var]
-        exact congrFun (Function.iterate_succ_apply' deriv 6 d.pD).symm l
-      · rw [val_var]
-        exact congrFun (Function.iterate_succ_apply' deriv 6 d.Yc).symm l
+    simp only [rates4, List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hc
+    rcases hc with (((h1 | rfl) | h1) | rfl) | h1
+    · exact hold c (List.mem_of_mem_take h1)
+    · exact hP7
+    · exact hold c (List.mem_of_mem_drop (List.mem_of_mem_take h1))
+    · exact hT7
+    · exact hold c (List.mem_of_mem_drop h1)
   consts := by
     intro j hj l hl
     rcases List.mem_append.mp hj with hj | hj
@@ -135,7 +145,10 @@ theorem env4_pilot (h : d.RegularOn J) (hR : d.RatesOn J) :
     Env (vars4 d) J QS.RowLift.rates QS.RowLift.consts where
   isOpen := h.isOpen
   smooth := contDiffOn_vars4 h
-  rates := fun c hc l hl => (env4 h hR).rates c (List.mem_append_left _ hc) l hl
+  rates := fun c hc l hl => by
+    obtain ⟨h1, h2⟩ := mem_rates_small hc
+    rw [val_vars4 l h2, vars4_lt h1]
+    exact (rates_at h hR hl c hc).symm
   consts := fun j hj l hl => (env4 h hR).consts j (List.mem_append_left _ hj) l hl
   guards := fun _ hl => guards_at h hl
 
