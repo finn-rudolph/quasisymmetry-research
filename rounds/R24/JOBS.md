@@ -32,3 +32,5 @@ report).
 | 12-14 09:02 | M209/fastone | SUB | 33061750, 33061751, 33061752 | df9c161 on node1922 after fastcmp. One 16 GiB and two 32 GiB runs of the single evaluation. mit_preemptable, 2 cores each, 30 min each. |
 | 12-14 09:06 | M209/fastcmp | NOTE | 33061534–38, 33061750–52 | Moved fastcmp and fastone together while pending from node1922 (239 MiB unallocated, no start estimate) to node2318. Verified dependency order and shared host. |
 | 12-14 09:06 | M213/stages | NOTE | 33061312 | Node failure on node1702 before any output. Slurm restarted the job at 09:04 on node2437. Use logs from restart 1. |
+| 12-14 09:05 | M213/full_check | REQ | - | after stages (33061312) passes: full lean-pressure check.sh at a0c52ce with swarm/M213/cluster/proofs.patch applied (the four decide proofs in place of the stubs) and the axiom audit of c43_input (swarm/M213/cluster/README.md) |
+| 12-14 09:12 | M213/stageb | REQ | - | ORCH diagnostic for 33061312. Retry StageB on identical sources with a larger Lean heartbeat allowance, 4,000,000. Hold full_check pending an updated proof patch. |
