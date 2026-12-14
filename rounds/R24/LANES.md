@@ -39,8 +39,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-M249 reserved for [the nonzero pairing in 33](../../swarm/M249/BRIEF.md), Opus xhigh.
-
 M250 reserved for [the zero pairing in 34](../../swarm/M250/BRIEF.md), Opus xhigh.
 
 Next free IDs: M252 (Claude), X187 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
@@ -131,3 +129,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M247 | variation identities for 37–39 | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 17:11, 5 h | RUNNING. [Brief](../../swarm/M247/BRIEF.md). Prove the shared differential identities for an arbitrary fixed comparison rotation. |
 | M248 | planar winding for 42 | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 17:32, 5 h | RUNNING. [Brief](../../swarm/M248/BRIEF.md). Prove the planar meridian lemma and complete preferred helicity. |
 | M251 | the last two moment equations in 09 | worktree, Opus xhigh, 4-5, 4 GB | 2026-12-14 17:46, 5 h | RUNNING. [Brief](../../swarm/M251/BRIEF.md). Use both inputs and check the complete implications for 09 and 11. |
+| M249 | continuation at nonzero pairing | worktree, Opus xhigh, 6-7, 4 GB | 2026-12-14 17:48, 5 h | RUNNING. [Brief](../../swarm/M249/BRIEF.md). Prove 33 with both directions and arbitrary phase speed. |

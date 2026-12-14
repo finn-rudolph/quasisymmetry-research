@@ -352,6 +352,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M251 started 2026-12-14 17:46 EST. Opus xhigh, 4-5, 4 GB, 5 h, worktree. the last two moment equations in 09. Use both inputs and check the complete implications for 09 and 11.
 
+- M249 started 2026-12-14 17:48 EST. Opus xhigh, 6-7, 4 GB, 5 h, worktree. continuation at nonzero pairing. Prove 33 with both directions and arbitrary phase speed.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
