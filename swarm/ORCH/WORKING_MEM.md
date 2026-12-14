@@ -1,21 +1,28 @@
 # Orchestrator working memory
 
-Round 23 closed on 13 Dec 2026 after all lane and record reviews. The branch is `swarm`.
-Round files through R23 are frozen. No R24 aim has been agreed.
+R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds are frozen.
 
 ## Start of a session
 
-1. Read `rules/ORCH.md`, `git log --oneline -30`, this file, `rounds/R23/LANES.md`
-   and the tail of `rounds/R23/JOBS.md`. Read the accepted summary in
-   `rounds/R23/RESULTS.md` with `RESULTS_REVIEW.md`.
-2. Run `swarm/ORCH/watch_round.sh status` and start it if inactive. See HOWTO.
-   Check pending events, the comparator and the status of any launchers.
-3. Check `timeout 60 ssh -o BatchMode=yes engaging 'squeue --me'`. If the
-   ControlMaster has expired, reconnect with the user's Duo login. The 13 Dec
-   session lost access on workstation sleep after the 13:34 poll.
-4. Ask the user for an aim before opening R24. Use the R23 closing commit as
-   the last merge. Carry the comparator separately if still unresolved.
-   No further regularity lanes requested. The user is happy with smooth data.
+1. Read `rules/ORCH.md`, `git log --oneline -30`, this file, `rounds/R24/aim.md`,
+   `rounds/R24/LANES.md` and the tail of `rounds/R24/JOBS.md`.
+2. Check `swarm/ORCH/watch_round.sh status` and start it if inactive. See HOWTO.
+   Check pending events, brief writers, lanes, referees and the comparator.
+3. Check `timeout 60 ssh -o BatchMode=yes engaging 'squeue --me'`. Login was
+   available at R24 opening.
+
+## Round 24
+
+- The agreed aim is to determine the restrictions imposed by exact QS on finitely
+  many flux surfaces of a real-analytic MHD equilibrium. Spatial analyticity of B
+  includes the axis. Smooth nested regular tori fill the punctured solid.
+- Four authorized repository lanes. Opus xhigh brief writers first. X169 (0-3)
+  two isolated QS tori, X170 (4-7) shear, both Astra persistent 5h. M187 (8-11)
+  analytic regularity of X144 and X148, Opus xhigh 4h. M188 (12-15) one transverse
+  vacuum torus, Fable 5.2 xhigh 4h. Use launch_research.sh for paired fresh Astra
+  xhigh referees. Leave further C⁶ work aside.
+- Last merge 7ed0637. Prior summary and corrections in rounds/R23/RESULTS.md
+  and RESULTS_REVIEW.md. Record prospective lanes in R24 LANES.
 
 ## Round 23
 
@@ -64,7 +71,7 @@ Round files through R23 are frozen. No R24 aim has been agreed.
   [8f47a28f] and [d4dd018b]. Angular QS allows resonance even where a finite
   two-term coefficient fails. Exact QH at nonzero shear [6b43c62c] remains open.
 
-## The comparator on QS.N (status unverified)
+## The comparator on QS.N (running at R24 opening)
 
 - The user (12 Dec): one `lake comparator --paranoid` job on the cluster: **32790516**, `mit_preemptable`, 48 h, 8
   cores, 300G, fast nodes only. Started 12 Dec 10:58 on node3612; preempted about 12:29 and requeued by Slurm
@@ -73,7 +80,7 @@ Round files through R23 are frozen. No R24 aim has been agreed.
   kernel each, below). Exit 0 = all six kernels (Lean paranoid, lean4lean,
   nanoda, con-leche, con-ron, Lean default, one after another) accept `QS.N.proof` against the frozen statement with
   only propext, Quot.sound, Classical.choice. Result: `~/orcd/scratch/orch/out/ORCH/final/slurm-32790516-paranoid.out`
-  (summary) and `~/lean/final_dc8f180/comparator.txt` (full log). See `rounds/R23/JOBS.md` and LANES.
+  (summary) and `~/lean/final_dc8f180/comparator.txt` (full log). See `rounds/R24/JOBS.md` and LANES.
 - On acceptance tell the user and record the outcome in the active round's LANES and JOBS, its record
   and QS.N's note on [a221f893] at the next close. Keep frozen rounds unchanged. Lean proofs need not be graded evidence (the user, 12 Dec).
   On a 48 h timeout, split the kernels into parallel jobs (one extra kernel
@@ -103,7 +110,7 @@ Round files through R23 are frozen. No R24 aim has been agreed.
 
 ## Cluster
 
-- Last known job 32790516, status unverified after 13:34 on 13 Dec. On scratch (`~/orcd/scratch/orch/`): `lean_X134f` (the base Lean build cache), `mhd` (the
+- Job 32790516 confirmed running at 20:30 on 13 Dec. On scratch (`~/orcd/scratch/orch/`): `lean_X134f` (the base Lean build cache), `mhd` (the
   checkout), `mhd_m85a`, `mhd_m85c`, `final_tmp`, `out`, `gpool`, `in`. In home: `~/lean/final_dc8f180/`,
   `~/lean/mathlib_base` (home quota 195 GB, 1M files; about 65 GB, 407k used).
 - Scratch's quota is a file count (about 1M). A lane's Lean cluster worktree: lean-only, its build hard-linked from
@@ -141,4 +148,4 @@ Round files through R23 are frozen. No R24 aim has been agreed.
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X169 (Astra), M187 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X171 (Astra), M189 (Claude), S7 (strategy agents), Q6 (checking agents).
