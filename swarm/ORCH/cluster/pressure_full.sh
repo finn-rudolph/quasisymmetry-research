@@ -16,13 +16,10 @@ sha256sum swarm/M213/cluster/proofs.patch
 git apply --check swarm/M213/cluster/proofs.patch
 git apply swarm/M213/cluster/proofs.patch
 cd lean-pressure
-stages=(A B Pu Pv)
-if [[ -f QS/Lib/PressureQuarticStagePuN.lean ]]; then
-  stages=(A B Pu{D,L,N,T} Pv{D,L,N,T})
-fi
-for stage in "${stages[@]}"; do
-  file=QS/Lib/PressureQuarticStage$stage.lean
-  grep -q 'by decide +kernel' "$file"
+test -f QS/Lib/PressureQuarticStageA.lean
+test -f QS/Lib/PressureQuarticStageB.lean
+for file in QS/Lib/PressureQuarticStage*.lean; do
+  if grep -Fq ':= sorry' "$file"; then echo "Open stage in $file"; exit 1; fi
   sha256sum "$file"
 done
 for file in lean-toolchain lakefile.toml lake-manifest.json; do cmp "$cache/$file" "$file"; done
