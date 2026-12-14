@@ -79,7 +79,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–05 and 08. Witnesses 01–04, 08, 10, 41 (two) and 43 proved.
   Ordinary check PASS, 5,400 declarations on 503d694. Six-kernel checks
-  passed 01–04, 08 and all nine witnesses so far. See their evidence files.
+  passed 01–05, 08 and all nine witnesses so far. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -248,9 +248,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   (no QS.lean). Retried 33062437, 38, 40–45 on node1911 at 09:13.
   Get the matching stripped host and per-file logs, avoid build-*.
   M213/stages 33061312 on ef7444c. A, Pu, Pv passed, B deterministic
-  timeout. Sent stage logs to worktree. Diagnostic 33062416 submitted
-  09:13 for B with 4 million heartbeats. Hold full_check until B passes
-  and M213 adjusts scoped limit in the full proof patch.
+  timeout. Sent stage logs to worktree. Diagnostic 33062416 passed
+  with 4 million heartbeats (232 s, 27.8 GiB). Submit full_check with
+  the adjusted scoped limit in M213’s new proof patch.
   Both M209 and M213 have request(s) in the worktree JOBS, copied to
   main. Preserve the main JOBS when integrating these branches.
   On scratch (`~/orcd/scratch/orch/`): `lean_X134f` (the base Lean build cache), `mhd` (the
