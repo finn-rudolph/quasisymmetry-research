@@ -1,0 +1,58 @@
+cluster_out.py copy of job 33075304 (request ORCH/replayX182), 12-14 12:25 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33075304|ORCH-replayX182|mit_preemptable|COMPLETED|0:0|00:09:07|02:00:00|2026-12-14T12:14:07|2026-12-14T12:23:14|0|node1377|4|32G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/ORCH/replayX182/slurm-%j.out
+33075304.batch|batch||COMPLETED|0:0|00:09:07||2026-12-14T12:14:07|2026-12-14T12:23:14||node1377|4||8325864K||
+33075304.extern|extern||COMPLETED|0:0|00:09:07||2026-12-14T12:14:07|2026-12-14T12:23:14||node1377|4||||
+
+== Slurm log slurm-33075304.out (3339 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/ORCH/replayX182/slurm-33075304.out
+host node1377 job 33075304 restart 0 start 2026-12-14T12:14:11-05:00 checkout dd40b6862: swarm/ORCH/cluster/pressure_replay.sh X182 1f5df5f904732e5795c00558b2030dae6cd28515 33074607 0 ResonantAzimuthal_witness NonzeroPairingJoin_witness
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+Replay X182 1f5df5f904732e5795c00558b2030dae6cd28515, attempt run-33075304-0, targets ResonantAzimuthal_witness NonzeroPairingJoin_witness
+12 frozen inputs, 2 proofs
+QS/Defs/AngularAction.lean: OK
+QS/Defs/Curves.lean: OK
+QS/Defs/Equilibrium.lean: OK
+QS/Defs/Filling.lean: OK
+QS/Defs/FillingExamples.lean: OK
+QS/Defs/LeafAngles.lean: OK
+QS/Defs/RegularBand.lean: OK
+QS/Defs/Rotation.lean: OK
+QS/Defs/RotationMatch.lean: OK
+QS/Defs/Space.lean: OK
+QS/Statements/NonzeroPairingJoin_witness.lean: OK
+QS/Statements/ResonantAzimuthal_witness.lean: OK
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Resolving dependencies
+Building QS.Tests.ReplayChallenge
+⚠ [5214/5215] Built QS.Tests.ReplayChallenge (20s)
+warning: QS/Tests/ReplayChallenge.lean:5:15: declaration uses `sorry`
+warning: QS/Tests/ReplayChallenge.lean:6:15: declaration uses `sorry`
+Build completed successfully (5215 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, QS.ResonantAzimuthal_witness.proof, QS.NonzeroPairingJoin_witness.proof, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from QS.Tests.ReplayChallenge
+Building QS.Tests.ReplaySolution
+✔ [5862/5863] Built QS.Tests.ReplaySolution (5.6s)
+Build completed successfully (5863 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, QS.ResonantAzimuthal_witness.proof, QS.NonzeroPairingJoin_witness.proof, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from QS.Tests.ReplaySolution
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 44709 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 44708 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 44708 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Elapsed 501.67 s
+All six kernels accepted X182 1f5df5f904732e5795c00558b2030dae6cd28515.
+rc=0 end 2026-12-14T12:23:13-05:00

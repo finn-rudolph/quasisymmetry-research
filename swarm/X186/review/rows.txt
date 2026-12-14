@@ -1,0 +1,6 @@
+Metric divergence and strain solve -> all four rows (4)
+All sources (15)-(16), remaining D and C degrees, H couplings and both J pivots
+Transverse degrees in rotation section 2
+Scaled transport, closure, constraint weights, fast row and h pivot
+Slow coefficient after solving for s equals J I' times the claimed factor
+wall 2.741 seconds
