@@ -1,4 +1,4 @@
-Last updated 2026-12-14 02:54 by the orchestrator
+Last updated 2026-12-14 02:55 by the orchestrator
 
 # Round 24: lanes
 
@@ -35,8 +35,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-M195 reserved for [the closed curve theorem](../../swarm/M195/BRIEF.md), Opus xhigh.
-
 Next free IDs: M196 (Claude), X175 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
@@ -58,3 +56,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M193 | optimize the largest guarded pressure identity | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 02:36, 4 h | RUNNING. [Brief](../../swarm/M193/BRIEF.md). Opus xhigh proof and replay benchmark. Keep the same inputs, guards and conclusion as M190. |
 | X174 | the axis extension and singular Hessian ranks | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 02:36, 4 h | RUNNING. [Brief](../../swarm/X174/BRIEF.md). Careful statements 04–07 using the frozen angular action. Fable 5.2 xhigh blind review queued. |
 | M194 | the angular defect argument on a given action | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 02:47, 5 h | RUNNING. [Brief](../../swarm/M194/BRIEF.md). Proof of companion 03 on the frozen definitions, including zero speed. |
+| M195 | closed curves with constant Frenet data | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 02:55, 5 h | RUNNING. [Brief](../../swarm/M195/BRIEF.md). Prove companion 08, its orbit corollary and its witness. |

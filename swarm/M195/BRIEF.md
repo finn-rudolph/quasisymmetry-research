@@ -23,3 +23,8 @@ unchanged. Record provenance and dependencies of any selective port.
 Run `swarm/sw lean-pressure M195 check.sh` and report the actual axiom
 status for both declarations. Commit named project files, and use
 `swarm/sw sync M195` for the lane files.
+
+## Setup
+
+Opus xhigh, 4-7, 4 GB, worktree `~/Code/mhd_wt/M195`. Time limit
+5 hours from 2026-12-14 02:55 EST.
