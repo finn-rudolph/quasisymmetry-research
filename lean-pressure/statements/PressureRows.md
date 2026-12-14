@@ -37,11 +37,11 @@ variables $Dk=k(p_d-x)$ and $Dx=x^2+n^2(1-K_c^{-2})+2nY_c/K_c$.
 
 All jets use ordinary Taylor coefficients. Use $q=u^2+v^2=2\psi$ and
 $[f]_j$ for the part homogeneous of degree $j$ in $u,v$. Brackets with
-$\le j$ retain all degrees through $j$. The following polynomials use
-one set of real coefficients along the entire axis:
+$\le j$ retain all degrees through $j$. Using the same real Taylor
+coefficients along the entire axis, form the polynomials
 $$
 \begin{aligned}
- b_*&=1+u+\sum_{2\le i+j\le5} b_{ij}u^iv^j,\qquad b_{03}=c_{03}=0,\\
+ b_*&=1+u+\sum_{2\le i+j\le5} B_{ij}u^iv^j,\qquad B_{03}=c_{03}=0,\\
  J_*&=I_2+I_4q+I_6q^2,\qquad I_*=qJ_*,\\
  \omega_*&=n+j_2q+j_4q^2,\qquad
  P_*=\mathrm{pp}+\mathrm{pp2}\,q+\mathrm{pp4}\,q^2 .
@@ -50,8 +50,8 @@ $$
 These are the jets of $b,I/q,I,\omega,p_{{\rm phys},\psi}$, respectively.
 A pair at $(j,m)$ contributes
 $q^{(j-m)/2}\big(a_{jm}\Re (u+iv)^m+b_{jm}\Im (u+iv)^m\big)$
-to the transported polynomial $H_j^*$. Here the $b_{jm}$ in the
-parentheses are sine amplitudes, distinct from strength coefficients.
+to the transported polynomial $H_j^*$. Here $b_{jm}$ is a sine
+amplitude and $B_{ij}$ is a strength coefficient.
 Sum over $1\le m\le j$ of the same parity as $j$. Only $1\le j\le4$
 are tested. Use all permitted modes with $D(a+ib)=imn(a+ib)$.
 If any is active then $gn=p_*/h\ne0$ in lowest terms, $h>0$, only
@@ -145,7 +145,7 @@ Level $L$ tests physical order $L-1$.
 ## Terminal increments
 
 The following identity also holds for abstract smooth real input on
-any open arclength interval with $k>0$, $n\ne0$, common real profiles
+any open arclength set with $k>0$, $n\ne0$, common real profiles
 and the indicated oscillator equations. At step $m$ compare against
 the same input with only the degree $j=m-1$ pairs removed. The direct
 addition is $RH_j^*/(m+1)$. After the free term is solved, the
@@ -167,7 +167,7 @@ the new radial source $qS_*\beta_*$.
 ## Witnesses
 
 A normalized physical disk in the two gauges exists with $n<0$ and
-nonzero axial pressure slope, as in [18](RadialTransport.md#witnesses).
+$p_{{\rm phys},\psi}(0)\ne0$, as in [18](RadialTransport.md#witnesses).
 For a separate test of the increments there are smooth data with
 $g=1,\ n=-1$, zero pressure and shear jets, Riccati and all six pairs
 active with squared length one. Take $k=1,\tau=\sigma=0,\ I_2=-1$ and

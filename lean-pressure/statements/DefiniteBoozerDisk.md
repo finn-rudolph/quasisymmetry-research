@@ -20,23 +20,24 @@ of $|B|^2,B\cdot K,\Psi$ and label interval $I_s$. Suppose the
 and sign $\epsilon$, so $\epsilon D^2\Psi$ is positive definite on each
 normal plane. Either sign is allowed. Pressure may be constant.
 
-There are positive constants $b_0,d$ with $b_0^2=F_0$ and a normalized
-Boozer disk as defined below for the equilibrium on $dU$ with
+There are positive constants $b_0,d$ with $b_0^2=F_0$. Write $T(x)=d\,x$.
+There is a normalized Boozer disk as defined below for the equilibrium
+on $T(U)$ with
 $$
- B'(dx)=B(x)/b_0,\qquad p'(dx)=p(x)/b_0^2 .
+ B'(T(x))=B(x)/b_0,\qquad p'(T(x))=p(x)/b_0^2 .
 $$
-Here $dx$ means the point $d\,x$. The corresponding action, generator
-and primitive in the new units are
+The corresponding action, generator and primitive in the new units are
 $$
- \Phi'_t(dx)=d\,\Phi_t(x),\qquad K'(dx)=d\,K(x),\qquad
- \Psi'(dx)=d^2\Psi(x)/b_0 .
+ \Phi'_t(T(x))=T(\Phi_t(x)),\qquad K'(T(x))=d\,K(x),\qquad
+ \Psi'(T(x))=d^2\Psi(x)/b_0 .
 $$
-The axis of the disk has image $d\Gamma$ and $g=d A_0/b_0$.
+The axis of the disk has image $T(\Gamma)$ and $g=d A_0/b_0$.
 For every disk point $X(l,z)$ and every real $t$,
 $$
- X(l+gt,z)=\Phi'_t(X(l,z)),\qquad
- K'(X)=g X_l,\qquad
- d(\Psi'\circ X)=w(\psi)\,d\psi,\qquad \epsilon w(\psi)>0 .
+\begin{aligned}
+ X(l+gt,z)&=\Phi'_t(X(l,z)),& K'(X)&=g X_l,\\
+ \mathrm d(\Psi'\circ X)&=w(\psi)\,\mathrm d\psi,& \epsilon w(\psi)&>0 .
+\end{aligned}
 $$
 In particular $G=B'(X)\cdot K'(X)/g$. There is $t_0\in I_s$ and a
 strictly increasing bijection from $(0,\delta)$ onto

@@ -78,8 +78,8 @@ slope enters the result.
 
 ## Witnesses
 
-There is a normalized disk with negative $n$, nonzero pressure slope
-at zero, $c_{03}\ne0$ and nonzero mean of $\beta$ at the center.
+There is a normalized disk with negative $n$, $p_{{\rm phys},\psi}(0)\ne0$,
+$c_{03}\ne0$ and nonzero mean of $\beta$ at the center.
 Use the negative-sign example of 17 with flux translations.
 There is also such a disk in the two gauges (with the last two
 quantities now zero). To test the homogeneous equation separately take
