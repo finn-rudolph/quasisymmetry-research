@@ -1,4 +1,4 @@
-STATUS 11:52 | now: attacking trace_core (Laplacian/trace in the Frenet frame) | since last: frame_core, binormal/normal transport proved; check PASS with 6 named sorries | next: trace_core, then second-order transports or quartic
+STATUS 12:20 | now: result.md drafted; deciding on jet transport lemma | since last: exists_quartic proved from Jets; tangent jet lemma proved (slot 0/3 + swaps); 6 named sorries (5 physics + 1 calculus) | next: final check, sync; optionally the variational jet lemma
 # M216 notes
 
 Target: `QS.ZeroHessianMoments.proof` in `lean-pressure/QS/Proofs/ZeroHessianMoments.lean` (assembly).
@@ -18,8 +18,14 @@ Modules (all `lean-pressure/QS/Proofs/`):
 - `ZeroMomentTransport`: Vλ = 0, E constant, γ, α, β constants; `normal_transport` proved.
 - `ZeroMomentReturn`: `shear_closes` from `frame_core` and the identity return of 06.
 
-Open named lemmas (Physics): trace_core, first_transport, second_transport, exists_quartic,
-first_moment, second_moment.
+- `ZeroMomentJets`: binary quartic of a 4-linear form; tangent invariance of the diagonal 4-jet
+  (proved); variational transport of the diagonal 4-jet (open, pure calculus).
+- `ZeroMomentQuartic`: `exists_quartic` from the jet lemmas, `variational_frame`, conservation.
+
+Open named lemmas: Physics: trace_core, first_transport, second_transport, first_moment,
+second_moment. Jets: hasDerivAt_iteratedFDeriv_four_variational.
 
 Log:
 - 11:47 commit 4bcdb82: frame_core proved; check PASS (09 depends on the 6 named sorries only).
+- 12:00 commit cdfac77: exists_quartic proved from two jet lemmas.
+- 12:11 commit b3b0724: tangent jet lemma proved without general symmetry.
