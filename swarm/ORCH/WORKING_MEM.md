@@ -110,6 +110,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M204 started 2026-12-14 05:39 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. periodic moment rigidity. Prove 10 and its witness for the entire family of forcing polynomials.
 
+- M205 started 2026-12-14 05:42 EST. Opus xhigh, 12-15, 4 GB, 5 h, worktree. input polynomials of the pressure equations. Derive the four table inputs from the recurrence in 19 using M201's model.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
