@@ -30,7 +30,10 @@ At an order `ord` of `K` trivial on `ℝ(w)` with `ord m = -1`, for the state fi
   bounded and `D` preserves boundedness on `F`, then `p = x + iy` is a unit, `h` is bounded by
   `p' = i(h - 2y)p - w/4`, and (4) bounds `R`, whose order is `-n < 0`;
 * `W_coef_data`: the leading coefficient `W_n(w)` of `W = T' + ζ Φ` (affine in `r` with nonzero
-  slope, `n = deg P`) and the bound `ord Φ ≥ 1 - n`.
+  slope, `n = deg P`) and the bound `ord Φ ≥ 1 - n`;
+* `IsMixedArcState.false_of_chart`: the data of `false_of_subfield` from the state;
+* `IsMixedArcState.false_of_place_mw_chart`: the statement of `false_of_place_mw`, from the open
+  general lemma `exists_puiseux_coef`.
 -/
 
 @[expose] public section
@@ -577,8 +580,9 @@ theorem IsMixedArcState.false_of_chart [CharZero K]
     exact hs.chart_J_eq hx hJ2 hDJ
 
 /-- **X156 §3 on the mixed arc.** `IsMixedArcState.false_of_place_mw` from the Puiseux
-coefficients `exists_puiseux_coef` (with `z = m`) and the open chart cases
-`IsChart.affine_false`, `IsChart.root_false`. -/
+coefficients `exists_puiseux_coef` (with `z = m`, the only open input): Step 1 (`Y` has a pole),
+the dot property `coef_q (D f / D r) = δ (coef_q f)`, the sign of `coef_q N`, then
+`false_of_chart`. -/
 theorem IsMixedArcState.false_of_place_mw_chart [hK : CharZero K]
     (hs : IsMixedArcState D E g lam Cc α β p₀ p₁ p₂ p₃ w x y m h) (hC : IsComplexConstants D I)
     (hx : x ≠ 0) (hy : y ≠ 0) (hr : x ^ 2 + y ^ 2 ≠ 0)

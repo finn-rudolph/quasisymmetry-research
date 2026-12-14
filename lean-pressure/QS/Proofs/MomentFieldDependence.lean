@@ -17,8 +17,8 @@ It is proved from
 * `exists_order_pole` (`MomentFieldPlace`, general, open): if `m` is transcendental over `ℝ(w)`
   there is a place over `m = ∞` trivial on `ℝ(w)`;
 * `IsMixedArcState.false_of_place_mw`: no such place exists (X156 §3; lane M227, proved in
-  `MomentFieldDependenceState` from the open lemmas `exists_puiseux_coef`,
-  `IsChart.affine_false` and `IsChart.root_false`).
+  `MomentFieldDependenceState` from the open general lemma `exists_puiseux_coef`, Puiseux
+  coefficients with the coefficient derivation, `MomentFieldDependenceSeries`).
 -/
 
 @[expose] public section
@@ -35,10 +35,10 @@ on `ℝ(w)` (an order `ord` of `K` with `ord m = -1`, trivial on `ℝ(w)`, hence
 
 Proof (lane M227, `IsMixedArcState.false_of_place_mw_chart`): the state field is algebraic over
 `ℂ(r, m)` by §2 (inputs `hdim`, `halg`), so `ord` has Puiseux coefficients over the algebraic
-closure of `ℂ(r)` (open: `exists_puiseux_coef`); `Y = 2wy` has a pole (by (4)), the chart
-equations (7)–(8) hold for the dot derivative, and the leading coefficients (9)–(10) leave the
-affine case (X156 (12), open: `IsChart.affine_false`) and the square-root case (X156 (14)–(15),
-open: `IsChart.root_false`). -/
+closure of `ℂ(r)` (open, general: `exists_puiseux_coef`); `Y = 2wy` has a pole (by (4)), the
+chart equations (7)–(8) hold for the dot derivative, and the leading coefficients (9)–(10) leave
+the affine case (X156 (12), `IsChart.affine_false`) and the square-root case (X156 (13)–(15),
+`IsChart.root_false`), both excluded. -/
 theorem IsMixedArcState.false_of_place_mw [hK : CharZero K]
     (hs : IsMixedArcState D E g lam Cc α β p₀ p₁ p₂ p₃ w x y m h) (hC : IsComplexConstants D I)
     (hE : 0 < E) (hx : x ≠ 0) (hy : y ≠ 0) (hr : x ^ 2 + y ^ 2 ≠ 0)

@@ -12,7 +12,19 @@ import Mathlib.Tactic.Ring
 # X156 §3, the square-root case `D = d √r` (lane M227)
 
 `IsChart.root_false`: with `G² = -4 c ρ`, `c ≠ 0` constant (X156 (11), third shape) the chart is
-impossible. X156 (13)–(15) with `U = Y²/r`, `B = U̇/2`, `j = N/(iY)`.
+impossible. X156 (13)–(15) with `U = Y²/r`, `B = U̇/2`, `j = N/(iY) = -iN/Y`:
+
+* `A + U/4 = w²/(1+j) + j(rB + r²Ḃ) - j r²B²/U` and
+  `J = K + (A + U/4) - r²B²/U + (σ+μ)Y/2 + (μ-σ)r²B/Y` (X156 (13)); `Ȧ = -B/2 + (A + U/4)˙`;
+* `B_{2ℓ} = 0` since `U_{2ℓ} = -4c` is constant; (14) `ord B ≥ min(0, 1 - n - q)`, `q = ord Y`,
+  else `𝓛 B_s = 0` and `B_s = 0` (M219 `eq_zero_of_euler`);
+* only top coefficients of `Y` enter: `(Y/w)˙ = Y(w + 8r)/(2rw²) + rB/(Yw)`, so the `(σ+μ)`-term
+  of the second equation of (8) has exact order `2q`. Comparing orders `2q` and `-n` gives
+  `ℓ ≥ n` (the case `2ℓ = n` by degree in `ρ`, `affine_false`) and `σ + μ = 0`;
+* (15): `𝓛 B₀ = 4w`, `B₀ = 32E - 32ρ/7` (M219 `euler_linear`), and in order `q` the second
+  equation of (8) gives `P ι G = -64 W_ℓ ω²` with `P` of degree two in `ρ` (leading coefficient
+  `-192/7`): `P = 0` if `ℓ > n`; if `ℓ = n`, `G ∈ ℂ(c)(ρ)` against `G² = -4cρ` (M219
+  `sq_ne_mul_of_mem_adjoin`).
 -/
 
 @[expose] public section

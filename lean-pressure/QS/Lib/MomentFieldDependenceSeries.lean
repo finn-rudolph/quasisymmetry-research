@@ -22,8 +22,8 @@ file states that structure abstractly and derives its calculus.
   orders by one, and the chain rule `D = D r · ∂_r + D z · ∂_z` on `F`.
 * `IsSeriesCoef` calculus: `coef_zero`, `coef_neg`, `coef_sub`, `ord_eq_of_coef`, ….
 * `IsDotCoef`: a derivation `d` of the field that does not lower orders and acts at every lower
-  bound by `δ`. `isDotCoef_of_chain` obtains it for `d = D / D r` when `D z / D r` has order
-  `≥ 0`.
+  bound by `δ` (for `d = D / D r` with `D z / D r` of order `≥ 0` it follows from the chain rule,
+  `MomentFieldDependenceState`).
 
 Nothing here depends on a physical example.
 -/
