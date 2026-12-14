@@ -493,7 +493,8 @@ $|\nabla\chi|\le8k/d$. The $\Psi$-order-$k$ derivatives are of two kinds:
 $C_T$, $C_N$, the coefficient norms and $k_0$, but not on $k$ or $L$. Choose
 $L\ge\max(L_1,L_G,4(s+1),C_\sharp)$. This proves the claim at order $k$.
 
-**Conclusion.** By Sobolev, $\sup_{D(y_0,R/4)\times S_{w_0/4}}|\partial^\alpha X|\le C H_1^{|\alpha|}|\alpha|!$. So
+**Conclusion.** Take the claim at $\rho=R/2$, so $d=R/2$, and apply Sobolev as in (F3) and the sup bound of (B1).
+This gives $\sup_{D(y_0,R/4)\times S_{w_0/4}}|\partial^\alpha X|\le C H_1^{|\alpha|}|\alpha|!$ with $H_1=8L/R$. So
 the Taylor series in $y$ converges on a complex polydisc of radius $1/(2H_1)$ uniformly in $t\in S_{w_0/4}$. Its
 coefficients are holomorphic in $t$, so $X$ extends holomorphically to a complex neighbourhood of
 $D(y_0,R/4)\times\mathbb R$, and is real analytic there. ∎
