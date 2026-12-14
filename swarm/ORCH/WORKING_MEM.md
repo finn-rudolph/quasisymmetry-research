@@ -148,7 +148,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M210 started 2026-12-14 07:47 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. analyticity in magnetic time. Prove 31 with trajectories and first variations.
 
-- X180 started 2026-12-14 09:07 EST. Astra xhigh, 0-1, 4 GB, 5 h, worktree. the independent clock. Careful statements 27–28. Fable 5.2 xhigh blind review queued.
+- X180 in review. Drafts 27–28 and witnesses at 77f6acf. Astra 11,506,376 tokens. Fable 5.2 xhigh since 09:21. 5 draft files.
 
 - M211 started 2026-12-14 09:10 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. the transverse Hessian ranks. Prove 06 from the extended action and the primitive representation.
 
