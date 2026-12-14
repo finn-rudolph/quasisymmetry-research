@@ -1,4 +1,4 @@
-STATUS 05:10 | now: extras (converse variational equation), then result.md | since last: flow_smooth PROVED, check.sh PASS, JointBoozerAtlas.proof proved, tests added | next: final check, result.md
+STATUS 05:09 | now: done, result.md written | since last: isVariation_fderiv, flow_box, check.sh PASS (03e543d) | next: none (lane complete)
 
 ## State (lane M198)
 
@@ -19,6 +19,9 @@ Library (`lean-pressure/QS/Lib/`, namespace `QS.SmoothFlow`):
 4. `SmoothFlowGlobal`: `step_flow`, `exists_flow_along n` (sup argument), `contDiffOn_of_isFlow n`,
    `flow_smooth`.
 5. `SmoothFlowProps`: `contDiffOn_infty_of_isFlow`, `IsFlow.add_time`, `IsFlow.first_integral`.
+6. `SmoothFlowVariation`: `isVariation_fderiv` (the derivative of a flow solves the variational eq.).
+7. `SmoothFlowBox`: `fderiv_flow_zero`, `flow_box` (orbit-section map, strict derivative at 0).
+Report: `swarm/M198/result.md`.
 Tests: `QS/Tests/SmoothFlowTests.lean` (exp on ℝ, rotation over [0, 2π], x⁻¹ on (0, ∞)).
 
 Note: the Write tool only works under the session's current directory; keep cwd at the worktree root.
