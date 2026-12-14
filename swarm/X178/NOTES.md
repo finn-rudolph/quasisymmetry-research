@@ -1,2 +1,4 @@
-STATUS 06:41 | now: auditing sources for 20–23 | since last: read brief, rules and frozen 19 | next: English statements and witnesses before Lean
+STATUS 06:51 | now: checking comment-free packet | since last: English a98c6b3 and drafts 068e0f0, interfaces and check.sh pass | next: final audit and report
 Worktree X178, lean-pressure only. Particular means no homogeneous addition in tested lower degrees. Frozen Pressure.P4, P5, P6 include Riccati and omit regularity. Use PressureData.RegularOn separately. Do not impose CompatibleOn or the M200 restrictions. Graph 40380b5f and X158 A cover an arbitrary single frequency lattice, beyond the physical cubic use of X152 V. X151 level5 and review §5 provide the bounded/unbounded comparison missing from algebraic_rigidity alone.
+
+Full pressure check passed on disk (115 rows, 86 frozen, 294 files). The eight new proof stubs are deliberate. Pressure.taylorAt in Defs/PressureGerms.lean is reusable in 24–26. Tests/ParticularInterfaces.lean checks coordinate projections, the sign from 19, application of 20 to 21, 22 on moving P6, and 23 to 08. Main sources and examples are linked in each English file.
