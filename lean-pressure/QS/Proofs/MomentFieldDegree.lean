@@ -184,8 +184,9 @@ variable {K : Type*} [Field K] [Algebra ℝ K] {D : K → K} {I : K}
 
 /-- `x, y ∈ F` when `F` contains `i`, `p = x + iy` and `r = x² + y² ≠ 0`
 (`x = (p + r/p)/2`, `y = (p - r/p)/(2i)`). -/
-theorem xy_mem_of [CharZero K] {F : IntermediateField ℝ K} (hI : I ^ 2 = -1) (hr : x ^ 2 + y ^ 2 ≠ 0)
-    (hIF : I ∈ F) (hPF : x + I * y ∈ F) (hrF : x ^ 2 + y ^ 2 ∈ F) : x ∈ F ∧ y ∈ F := by
+theorem xy_mem_of [CharZero K] {F : IntermediateField ℝ K} (hI : I ^ 2 = -1)
+    (hr : x ^ 2 + y ^ 2 ≠ 0) (hIF : I ∈ F) (hPF : x + I * y ∈ F) (hrF : x ^ 2 + y ^ 2 ∈ F) :
+    x ∈ F ∧ y ∈ F := by
   have hPP : (x + I * y) * (x - I * y) = x ^ 2 + y ^ 2 := by linear_combination (-y ^ 2) * hI
   have hP0 : x + I * y ≠ 0 := fun h0 => hr (by rw [← hPP, h0, zero_mul])
   have hI0 : I ≠ 0 := fun h0 => by
@@ -254,7 +255,8 @@ theorem IsMixedArcState.not_algebraicIndependent_wpm [hK : CharZero K]
     exact isAlgebraic_algebraMap c
   -- the forcing orders
   have hcase : algebraMap ℝ K p₃ ≠ 0 ∨ (algebraMap ℝ K p₃ = 0 ∧ algebraMap ℝ K p₂ ≠ 0) ∨
-      (algebraMap ℝ K p₃ = 0 ∧ algebraMap ℝ K p₂ = 0 ∧ 3 * algebraMap ℝ K p₁ * w - algebraMap ℝ K α ≠ 0) := by
+      (algebraMap ℝ K p₃ = 0 ∧ algebraMap ℝ K p₂ = 0 ∧
+        3 * algebraMap ℝ K p₁ * w - algebraMap ℝ K α ≠ 0) := by
     by_cases h3 : p₃ = 0
     · by_cases h2 : p₂ = 0
       · have h1 : p₁ ≠ 0 := fun h1 => hp ⟨h1, h2, h3⟩
@@ -277,12 +279,15 @@ theorem IsMixedArcState.not_algebraicIndependent_wpm [hK : CharZero K]
   have hc0k : 2 * y ^ 2 - w * algebraMap ℝ K 4⁻¹ - 2 * I * x * y ∈ k :=
     sub_mem (sub_mem (mul_mem (ofNat_mem k 2) (pow_mem hyk 2)) (mul_mem hwk (hck _)))
       (mul_mem (mul_mem (mul_mem (ofNat_mem k 2) hIk) hxk) hyk)
-  have hRD : OrdGe ord (rForceW (algebraMap ℝ K α) (algebraMap ℝ K β) (algebraMap ℝ K p₀) (algebraMap ℝ K p₁) (algebraMap ℝ K p₂) (algebraMap ℝ K p₃) w m * (2 * w * x) +
-      rForceM (algebraMap ℝ K α) (algebraMap ℝ K p₁) (algebraMap ℝ K p₂) (algebraMap ℝ K p₃) w m * (2 * y * w⁻¹)) (-n) :=
+  have hRD : OrdGe ord (rForceW (algebraMap ℝ K α) (algebraMap ℝ K β) (algebraMap ℝ K p₀)
+      (algebraMap ℝ K p₁) (algebraMap ℝ K p₂) (algebraMap ℝ K p₃) w m * (2 * w * x) +
+      rForceM (algebraMap ℝ K α) (algebraMap ℝ K p₁) (algebraMap ℝ K p₂)
+        (algebraMap ℝ K p₃) w m * (2 * y * w⁻¹)) (-n) :=
     ho.ge_add ((ho.ge_mul hRW (hk0 _ hawk)).mono (by linarith))
       ((ho.ge_mul hRM (hk0 _ hamk)).mono (by linarith))
   -- (4) and (★)
-  have h4 : ((x ^ 2 + y ^ 2) * h + (algebraMap ℝ K E * y + algebraMap ℝ K lam * (x ^ 2 + y ^ 2) / 2)) * D h =
+  have h4 : ((x ^ 2 + y ^ 2) * h +
+      (algebraMap ℝ K E * y + algebraMap ℝ K lam * (x ^ 2 + y ^ 2) / 2)) * D h =
       (x ^ 2 + y ^ 2) * x * h ^ 2 + aOne (algebraMap ℝ K lam) (algebraMap ℝ K Cc) w x y * h +
         aZero (algebraMap ℝ K g) (algebraMap ℝ K lam) (algebraMap ℝ K Cc) w x y -
         rForce (algebraMap ℝ K α) (algebraMap ℝ K β) (algebraMap ℝ K p₀) (algebraMap ℝ K p₁)
@@ -291,13 +296,18 @@ theorem IsMixedArcState.not_algebraicIndependent_wpm [hK : CharZero K]
     simp only [dStar, lForce] at e
     linear_combination e
   have hstar : (x ^ 2 + y ^ 2) ^ 2 * D h ^ 2 + (x ^ 2 + y ^ 2) ^ 2 * y * h ^ 3 =
-      psiQ2 (algebraMap ℝ K lam) (algebraMap ℝ K Cc) w x y * h ^ 2 + psiQ1 (algebraMap ℝ K g) (algebraMap ℝ K lam) (algebraMap ℝ K Cc) w x y * h +
+      psiQ2 (algebraMap ℝ K lam) (algebraMap ℝ K Cc) w x y * h ^ 2 +
+        psiQ1 (algebraMap ℝ K g) (algebraMap ℝ K lam) (algebraMap ℝ K Cc) w x y * h +
         psiQ0 (algebraMap ℝ K g) (algebraMap ℝ K lam) (algebraMap ℝ K Cc) w x y +
-        (psiS1 (algebraMap ℝ K E) x y * h + psiS0 (algebraMap ℝ K E) (algebraMap ℝ K lam) (algebraMap ℝ K Cc) w x y) * D h -
-        (x ^ 2 + y ^ 2) * (rForceW (algebraMap ℝ K α) (algebraMap ℝ K β) (algebraMap ℝ K p₀) (algebraMap ℝ K p₁) (algebraMap ℝ K p₂) (algebraMap ℝ K p₃) w m * (2 * w * x) +
-          rForceM (algebraMap ℝ K α) (algebraMap ℝ K p₁) (algebraMap ℝ K p₂) (algebraMap ℝ K p₃) w m * (2 * y * w⁻¹)) -
+        (psiS1 (algebraMap ℝ K E) x y * h +
+          psiS0 (algebraMap ℝ K E) (algebraMap ℝ K lam) (algebraMap ℝ K Cc) w x y) * D h -
+        (x ^ 2 + y ^ 2) * (rForceW (algebraMap ℝ K α) (algebraMap ℝ K β) (algebraMap ℝ K p₀)
+          (algebraMap ℝ K p₁) (algebraMap ℝ K p₂) (algebraMap ℝ K p₃) w m * (2 * w * x) +
+          rForceM (algebraMap ℝ K α) (algebraMap ℝ K p₁) (algebraMap ℝ K p₂)
+            (algebraMap ℝ K p₃) w m * (2 * y * w⁻¹)) -
         ((x ^ 2 + y ^ 2) * h + (algebraMap ℝ K E * y + algebraMap ℝ K lam * (x ^ 2 + y ^ 2) / 2)) *
-          phiForce (algebraMap ℝ K α) (algebraMap ℝ K p₁) (algebraMap ℝ K p₂) (algebraMap ℝ K p₃) w m := by
+          phiForce (algebraMap ℝ K α) (algebraMap ℝ K p₁) (algebraMap ℝ K p₂) (algebraMap ℝ K p₃)
+            w m := by
     have e := hs.eqStar
     simp only [psi, dStar] at e
     linear_combination e
@@ -358,23 +368,28 @@ theorem IsMixedArcState.not_algebraicIndependent_wpm [hK : CharZero K]
     rw [hdty, hk _ hxk hx, hk _ hIPk hIP0] at e
     linarith
   -- `∂_t N` for `N = y r² h⁵ + R²`
-  have hNF : y * (x ^ 2 + y ^ 2) ^ 2 * h ^ 5 + (rForce (algebraMap ℝ K α) (algebraMap ℝ K β) (algebraMap ℝ K p₀) (algebraMap ℝ K p₁)
-        (algebraMap ℝ K p₂) (algebraMap ℝ K p₃) w m) ^ 2 ∈ F :=
+  have hNF : y * (x ^ 2 + y ^ 2) ^ 2 * h ^ 5 +
+        (rForce (algebraMap ℝ K α) (algebraMap ℝ K β) (algebraMap ℝ K p₀) (algebraMap ℝ K p₁)
+          (algebraMap ℝ K p₂) (algebraMap ℝ K p₃) w m) ^ 2 ∈ F :=
     add_mem (mul_mem (mul_mem hyF (pow_mem hrF 2)) (pow_mem hhF 5)) (pow_mem hRF 2)
-  have hdtN : ∀ q, OrdGe ord (y * (x ^ 2 + y ^ 2) ^ 2 * h ^ 5 + (rForce (algebraMap ℝ K α) (algebraMap ℝ K β) (algebraMap ℝ K p₀) (algebraMap ℝ K p₁)
-        (algebraMap ℝ K p₂) (algebraMap ℝ K p₃) w m) ^ 2) q →
-      OrdGe ord (dt (y * (x ^ 2 + y ^ 2) ^ 2 * h ^ 5 + (rForce (algebraMap ℝ K α) (algebraMap ℝ K β) (algebraMap ℝ K p₀) (algebraMap ℝ K p₁)
-        (algebraMap ℝ K p₂) (algebraMap ℝ K p₃) w m) ^ 2)) q := by
+  have hdtN : ∀ q, OrdGe ord (y * (x ^ 2 + y ^ 2) ^ 2 * h ^ 5 +
+        (rForce (algebraMap ℝ K α) (algebraMap ℝ K β) (algebraMap ℝ K p₀) (algebraMap ℝ K p₁)
+          (algebraMap ℝ K p₂) (algebraMap ℝ K p₃) w m) ^ 2) q →
+      OrdGe ord (dt (y * (x ^ 2 + y ^ 2) ^ 2 * h ^ 5 +
+        (rForce (algebraMap ℝ K α) (algebraMap ℝ K β) (algebraMap ℝ K p₀) (algebraMap ℝ K p₁)
+          (algebraMap ℝ K p₂) (algebraMap ℝ K p₃) w m) ^ 2)) q := by
     intro q hq
-    by_cases hN0 : y * (x ^ 2 + y ^ 2) ^ 2 * h ^ 5 + (rForce (algebraMap ℝ K α) (algebraMap ℝ K β) (algebraMap ℝ K p₀) (algebraMap ℝ K p₁)
-        (algebraMap ℝ K p₂) (algebraMap ℝ K p₃) w m) ^ 2 = 0
+    by_cases hN0 : y * (x ^ 2 + y ^ 2) ^ 2 * h ^ 5 +
+        (rForce (algebraMap ℝ K α) (algebraMap ℝ K β) (algebraMap ℝ K p₀) (algebraMap ℝ K p₁)
+          (algebraMap ℝ K p₂) (algebraMap ℝ K p₃) w m) ^ 2 = 0
     · rw [hN0, hdt.zero]
       exact OrdGe.zero q
     · rcases hq with hq | hq
       · exact absurd hq hN0
       · exact (hpart _ hNF hN0).2.1.mono hq
-  have hdtNe : dt (y * (x ^ 2 + y ^ 2) ^ 2 * h ^ 5 + (rForce (algebraMap ℝ K α) (algebraMap ℝ K β) (algebraMap ℝ K p₀) (algebraMap ℝ K p₁)
-        (algebraMap ℝ K p₂) (algebraMap ℝ K p₃) w m) ^ 2) =
+  have hdtNe : dt (y * (x ^ 2 + y ^ 2) ^ 2 * h ^ 5 +
+        (rForce (algebraMap ℝ K α) (algebraMap ℝ K β) (algebraMap ℝ K p₀) (algebraMap ℝ K p₁)
+          (algebraMap ℝ K p₂) (algebraMap ℝ K p₃) w m) ^ 2) =
       (x ^ 2 + y ^ 2) ^ 2 * h ^ 4 * (dt y * h + 5 * y * dt h) := by
     have hp5 := hdt.pow hhF 4
     norm_num at hp5

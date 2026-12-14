@@ -203,7 +203,8 @@ theorem neg {a : K} (ha : a ∈ F) : d (-a) = -d a := by
 theorem sub {a b : K} (ha : a ∈ F) (hb : b ∈ F) : d (a - b) = d a - d b := by
   rw [sub_eq_add_neg, hd.add _ ha _ (neg_mem hb), hd.neg hb, ← sub_eq_add_neg]
 
-theorem const_mul (c : ℝ) {a : K} (ha : a ∈ F) : d (algebraMap ℝ K c * a) = algebraMap ℝ K c * d a := by
+theorem const_mul (c : ℝ) {a : K} (ha : a ∈ F) :
+    d (algebraMap ℝ K c * a) = algebraMap ℝ K c * d a := by
   rw [hd.mul _ (F.algebraMap_mem c) _ ha, hd.const, zero_mul, zero_add]
 
 theorem sq {a : K} (ha : a ∈ F) : d (a ^ 2) = 2 * a * d a := by

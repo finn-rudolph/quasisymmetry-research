@@ -49,7 +49,8 @@ noncomputable def psi0P (cE cg cl cC ca cb c0 c1 c2 c3 w x y m : K) : K[X] :=
     dStarP cE cl x y * C (phiForce ca c1 c2 c3 w m)
 
 /-- The coefficient of `h'` in `Ψ`, as a polynomial in `h` (degree one). -/
-noncomputable def psi1P (cE cl cC w x y : K) : K[X] := C (psiS1 cE x y) * X + C (psiS0 cE cl cC w x y)
+noncomputable def psi1P (cE cl cC w x y : K) : K[X] :=
+  C (psiS1 cE x y) * X + C (psiS0 cE cl cC w x y)
 
 /-- The part of degree at most four of the elimination polynomial `elimP`. -/
 noncomputable def elimLowP (cE cg cl cC ca cb c0 c1 c2 c3 w x y m : K) : K[X] :=
@@ -156,7 +157,8 @@ theorem elimP_mem_lifts {cE cg cl cC ca cb c0 c1 c2 c3 w x y m : K} (hE : cE ∈
     (h2 : c2 ∈ F) (h3 : c3 ∈ F) (hw : w ∈ F) (hx : x ∈ F) (hy : y ∈ F) (hm : m ∈ F) :
     elimP cE cg cl cC ca cb c0 c1 c2 c3 w x y m ∈ lifts (algebraMap F K) := by
   have hCm : ∀ c ∈ F, C c ∈ liftsRing (algebraMap F K) := fun c hc =>
-    (lifts_iff_liftsRing (algebraMap F K) _).mp (by simpa using C_mem_lifts (algebraMap F K) ⟨c, hc⟩)
+    (lifts_iff_liftsRing (algebraMap F K) _).mp
+      (by simpa using C_mem_lifts (algebraMap F K) ⟨c, hc⟩)
   have hXm : (X : K[X]) ∈ liftsRing (algebraMap F K) :=
     (lifts_iff_liftsRing (algebraMap F K) _).mp (X_mem_lifts _)
   have hA1 := aOne_mem hl hC hw hx hy

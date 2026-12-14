@@ -148,7 +148,8 @@ theorem IsMixedArcState.pole_S2 (hd : PoleData D I ord L u θ σ w x y m h) (hS 
     D (D (fS D E x y)) ≠ 0 ∧ ord (D (D (fS D E x y))) = ord (fS D E x y) - 2 * θ := by
   have hSL := IsMixedArcState.pole_S_mem (E := E) hd
   obtain ⟨hD0, hDo⟩ := hd.pr.ord_deriv hd.ho hd.hk hSL hS hs1
-  obtain ⟨hDD0, hDDo⟩ := hd.pr.ord_deriv hd.ho hd.hk (hd.pr.closed _ hSL) hD0 (by rw [hDo]; exact hs2)
+  obtain ⟨hDD0, hDDo⟩ := hd.pr.ord_deriv hd.ho hd.hk (hd.pr.closed _ hSL) hD0
+    (by rw [hDo]; exact hs2)
   exact ⟨hDD0, by rw [hDDo, hDo]; ring⟩
 
 /-- X156 §4, a pole of `w` large against `θ` (`w ~ W t^{-j}` with `j > 2` where `ω` is regular,
@@ -170,7 +171,8 @@ theorem IsMixedArcState.pole_large (hs : IsMixedArcState D E g lam Cc α β p₀
     rw [ho.neg hwc, ho.mul _ _ hs.w_ne hc40, hc4, add_zero]
   have hrest : OrdGe ord (algebraMap ℝ K E - x ^ 2) (min 0 (-2 * θ)) :=
     ho.ge_sub ((hd.ordGe_real E).mono (min_le_left _ _))
-      ((ho.ge_pow (OrdGe.of_eq hxo) 2).mono (by push_cast; linarith [min_le_right (0 : ℚ) (-2 * θ)]))
+      ((ho.ge_pow (OrdGe.of_eq hxo) 2).mono
+        (by push_cast; linarith [min_le_right (0 : ℚ) (-2 * θ)]))
   have hy2o := (ho.add_exact (neg_ne_zero.mpr hwc) hwco hrest (lt_min ha0 ha1)).2
   rw [← hy2, ho.pow hy] at hy2o
   push_cast at hy2o
@@ -228,7 +230,8 @@ theorem IsMixedArcState.pole_small (hs : IsMixedArcState D E g lam Cc α β p₀
       have hyb : OrdGe ord (y ^ 2) (min 0 (2 * (-θ + σ))) := by
         rw [hy2]
         exact ho.ge_sub (ho.ge_sub ((hd.ordGe_real E).mono (min_le_left _ _))
-          ((ho.ge_mul (OrdGe.of_eq ha) hc4).mono (by linarith [min_le_left (0 : ℚ) (2 * (-θ + σ))])))
+          ((ho.ge_mul (OrdGe.of_eq ha) hc4).mono
+            (by linarith [min_le_left (0 : ℚ) (2 * (-θ + σ))])))
           ((ho.ge_pow hxs 2).mono (by push_cast; exact min_le_right _ _))
       have hyb' := hd.ordGe_of_sq hy hyb
       have hwi : OrdGe ord w⁻¹ 0 := Or.inr (by rw [ho.inv hs.w_ne, ha]; simp)
@@ -391,7 +394,8 @@ theorem IsMixedArcState.pole_zero_w_large
   have hZy : OrdGe ord (Z / y) (-θ + ε) := (ho.ge_div hZo hy0).mono (by rw [hyo]; linarith)
   have hhb : OrdGe ord h (-θ) := by
     rw [hh]
-    exact ho.ge_add ((ho.ge_mul (ho.ge_mul hJg hBg) huo).mono (by linarith)) (hZy.mono (by linarith))
+    exact ho.ge_add ((ho.ge_mul (ho.ge_mul hJg hBg) huo).mono (by linarith))
+      (hZy.mono (by linarith))
   -- `S = E J (a - θ) u + S₁`
   have hyb : OrdGe ord y (-θ) := OrdGe.of_eq hyo
   have hSe : fS D E x y = algebraMap ℝ K E * J * ((ord w : K) - (θ : K)) * u +
@@ -544,7 +548,8 @@ theorem IsMixedArcState.pole_zero_w
     by_contra hc
     simp only [not_or, not_le] at hc
     have hge : OrdGe ord ((y + I * x) - (y - I * x)) (min (ord (y + I * x)) (ord (y - I * x))) :=
-      ho.ge_sub ((OrdGe.of_eq rfl).mono (min_le_left _ _)) ((OrdGe.of_eq rfl).mono (min_le_right _ _))
+      ho.ge_sub ((OrdGe.of_eq rfl).mono (min_le_left _ _))
+        ((OrdGe.of_eq rfl).mono (min_le_right _ _))
     rw [show (y + I * x) - (y - I * x) = 2 * I * x by ring] at hge
     exact hge.false_of_exact (mul_ne_zero (mul_ne_zero h20 hI0) hx) h2Ix
       (lt_min (by linarith) (by linarith))
