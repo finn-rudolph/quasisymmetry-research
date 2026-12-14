@@ -83,9 +83,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–08 and 31. Witnesses 01–04, 08, 10, 11, 32, 33, 41 (two) and 43 proved.
-  Ordinary check PASS, 7,556 declarations on 1f5df5f. Six-kernel checks
-  passed 01–08, 31 and all twelve witnesses. See their evidence files.
+- Proved 01–08 and 31. Witnesses 01–05, 08, 10, 11, 32, 33, 41 (two) and 43 proved.
+  Ordinary check PASS, 8,060 declarations on bf173c6. Six-kernel checks
+  passed 01–08, 31 and twelve witnesses (05 pending). See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -142,7 +142,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - M206 merged 2f15254. 02–04 witnesses proved. Reuse RotationExample
   modules for later witnesses, particularly 05 and 06.
 
-- M212 merged 0fc3ace. Periodic moments 10 has three remaining tasks,
+- M212 merged 0fc3ace. Periodic moments 10 has two remaining tasks,
   see M212/REVIEW on orders, the power rule and §3. Keep the finite
   generation hypothesis in the auxiliary power rule. M218 proved pole existence,
   M219 for the coefficient equations of §3, M221 for the power rule,
@@ -179,14 +179,13 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X181 merged f7d1d46. Tested a00e314 on the cluster, job 33068069. Identical 25-file blind review packet. See X181/REVIEW for the conditional proof of 29 in tests, remaining reparametrization in 30 and the two witness caveats.
 
-- M220 resumed at 12:18 with 185 min after the matched tests. Report
-  in preliminary.md. First run 639 turns, 6,736,258 ms, $39.73.
+- M220 finished at b89b000. Matched run successful. Integration pending.
 
 - M218 merged cba6e5b. Pole and general order-extension lemmas proved,
   triviality on algebraic elements and coordinate helpers available to M219,
   M221 and M222. Combined check on 5f7602b passed in job 33069798.
 
-- M214 witness 05 and reductions 06–07 accepted at 10e5b29. Integration pending. See review for four geometry lemmas.
+- M214 witness 05 and reductions 06–07 accepted at 10e5b29. Merged dcfd89b. See review for four geometry lemmas.
 
 - M216 started 2026-12-14 10:58 EST. Opus xhigh, 2-3, 4 GB, 5 h, worktree. physical moments at rank zero. Prove 09 from the physical data and the rank and defect results.
 
@@ -199,11 +198,11 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   verified, cluster 33074607 passed 1f5df5f. See REVIEW for unit axes
   and open bands of zero speed. Prioritize X183 for 34–35.
 
-- M219 finished at e40fbd9 with all three coefficient claims. Integration pending.
+- M219 merged dcfd89b with all three coefficient claims.
 
-- After integrating M219, M221 and M214 launch M227 on the remaining
+- M219, M221 and M214 passed job 33075483. Launch M227 on the remaining
   dependence proof for 10 and M228 on witness geometry when slots open.
-- M221 local power rule proved at 5201168, awaiting combined check with M219 and M214.
+- M221 local power rule proved at 5201168, merged dcfd89b.
 
 - M222 started 2026-12-14 12:03 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. the differential order at infinity in three parameters. Prove the coordinate derivation estimates for 10 using the order extension library.
 
