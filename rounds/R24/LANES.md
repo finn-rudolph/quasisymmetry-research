@@ -1,4 +1,4 @@
-Last updated 2026-12-14 01:29 by the orchestrator
+Last updated 2026-12-14 01:41 by the orchestrator
 
 # Round 24: lanes
 
@@ -27,7 +27,7 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 - **Analytic action and isolated tori.** Check [M189’s referee extensions](../../swarm/M189/review/extensions.md), especially the proposed removal of the rank condition in a filling.
 - **Early transport for closed lines.** [M189’s referee](../../swarm/M189/REVIEW.md#open-questions-and-next-steps) suggests a shorter argument for the all-closed case with a definite Hessian.
 - **From four to eight rows.** [M191 §5](../../swarm/M191/result.md#5-follow-up-experiments) proposes checking an exact truncated eight-row determinant against the factored formula for one jet.
-- **Faster Lean certificates.** If [M190](../../swarm/M190/BRIEF.md) or [M191](../../swarm/M191/BRIEF.md) exposes an expensive step, optimize a real example keeping the proved identity fixed. The user authorized further optimization and research on 13 Dec. Use Opus xhigh for benchmarks.
+- **Formal derivation of the input rows.** [M190](../../swarm/M190/BRIEF.md) checks identities given the generated rows. Derive the rows from the recurrence of X162 and link them to 19.
 
 [Other R23 proposals](../R23/LANES.md#follow-ups-from-r23) remain in the closed round.
 
@@ -37,7 +37,9 @@ X173 reserved for [three independent statements](../../swarm/X173/BRIEF.md), Ast
 
 M192 reserved for [proofs of the two explicit fillings](../../swarm/M192/BRIEF.md), Opus xhigh.
 
-Next free IDs: M193 (Claude), X174 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+M193 reserved for [reducing time and memory for the largest reduced row](../../swarm/M193/BRIEF.md), Opus xhigh after M190.
+
+Next free IDs: M194 (Claude), X174 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
