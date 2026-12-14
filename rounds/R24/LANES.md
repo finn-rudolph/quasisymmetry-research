@@ -1,4 +1,4 @@
-Last updated 2026-12-14 09:10 by the orchestrator
+Last updated 2026-12-14 09:21 by the orchestrator
 
 # Round 24: lanes
 
@@ -80,7 +80,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | M205 | input polynomials of the pressure equations | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 05:42, 5 h | ENDED. [Q₂, C₃₂ and Q₃ accepted](../../swarm/M205/REVIEW.md). C₄₃ open. 261 turns, 6,462,172 ms, $25.41 reported. Astra xhigh 3,583,775 tokens. |
 | M207 | Taylor series of smooth pressure data | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 06:23, 5 h | ENDED. [Taylor library and transfer accepted](../../swarm/M207/REVIEW.md). One formal lemma needed for the alternative proof of 10. 125 turns, 1,900,274 ms, $11.36 reported. Astra xhigh 1,418,917 tokens. |
 | X178 | the particular pressure branch | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 06:39, 5 h | ENDED. [20–23, witnesses and definitions faithful](../../swarm/X178/REVIEW.md). 11 files frozen. Astra 15,414,992 tokens. Fable 5.2 xhigh 123 turns, 2,324,996 ms, $20.77 cumulative reported. |
-| M208 | extension of the action across the axis | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 06:40, 5 h | ENDED. [05 proved](../../swarm/M208/result.md). 305 turns, 7,906,434 ms, $33.34 reported. |
+| M208 | extension of the action across the axis | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 06:40, 5 h | ENDED. [05 proved](../../swarm/M208/result.md). [All six replays passed](../../swarm/M208/evidence/replay.txt). 305 turns, 7,906,434 ms, $33.34 reported. |
 | M206 | the action, defect and strength witnesses | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 07:03, 5 h | ENDED. [Witnesses 02–04 proved](../../swarm/M206/result.md). [All six replays passed](../../swarm/M206/evidence/replay.txt). 140 turns, 1,619,802 ms, $10.45 reported. |
 | M212 | periodic rigidity through formal mixed arcs | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 07:33, 5 h | RUNNING. [Brief](../../swarm/M212/BRIEF.md). Use M207 on 10. Start the algebraic dimension bound of X156. |
 | M209 | time and memory of degree-three input checks | worktree, Opus xhigh, 2-3, 5 GB | 2026-12-14 07:45, 5 h | RUNNING. [Brief](../../swarm/M209/BRIEF.md). Compare the M205 stages with fewer splits. Large tests on cluster. |
