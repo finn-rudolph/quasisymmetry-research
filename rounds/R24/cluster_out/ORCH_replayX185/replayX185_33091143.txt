@@ -1,0 +1,62 @@
+cluster_out.py copy of job 33091143 (request ORCH/replayX185), 12-14 15:38 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33091143|ORCH-replayX185|mit_preemptable|COMPLETED|0:0|00:09:24|02:00:00|2026-12-14T15:25:07|2026-12-14T15:34:31|0|node1397|4|32G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/ORCH/replayX185/slurm-%j.out
+33091143.batch|batch||COMPLETED|0:0|00:09:24||2026-12-14T15:25:07|2026-12-14T15:34:31||node1397|4||5945584K||
+33091143.extern|extern||COMPLETED|0:0|00:09:24||2026-12-14T15:25:07|2026-12-14T15:34:31||node1397|4||||
+
+== Slurm log slurm-33091143.out (3443 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/ORCH/replayX185/slurm-33091143.out
+host node1397 job 33091143 restart 0 start 2026-12-14T15:25:10-05:00 checkout 85f41672d: swarm/ORCH/cluster/pressure_replay.sh X185 1e869e3aedc024abf568d1946d70a5d5461982d1 33089303 0 ZeroHessianRotation_witness CircleRotation_witness
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+Replay X185 1e869e3aedc024abf568d1946d70a5d5461982d1, attempt run-33091143-0, targets ZeroHessianRotation_witness CircleRotation_witness
+16 frozen inputs, 2 proofs
+QS/Defs/AngularAction.lean: OK
+QS/Defs/AxialData.lean: OK
+QS/Defs/CoreAction.lean: OK
+QS/Defs/Curves.lean: OK
+QS/Defs/Equilibrium.lean: OK
+QS/Defs/Filling.lean: OK
+QS/Defs/FillingExamples.lean: OK
+QS/Defs/LeafAngles.lean: OK
+QS/Defs/NormalJets.lean: OK
+QS/Defs/RegularBand.lean: OK
+QS/Defs/Rotation.lean: OK
+QS/Defs/RotationJets.lean: OK
+QS/Defs/RotationMatch.lean: OK
+QS/Defs/Space.lean: OK
+QS/Statements/CircleRotation_witness.lean: OK
+QS/Statements/ZeroHessianRotation_witness.lean: OK
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Resolving dependencies
+Building QS.Tests.ReplayChallenge
+⚠ [5222/5223] Built QS.Tests.ReplayChallenge (6.3s)
+warning: QS/Tests/ReplayChallenge.lean:5:15: declaration uses `sorry`
+warning: QS/Tests/ReplayChallenge.lean:6:15: declaration uses `sorry`
+Build completed successfully (5223 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, QS.ZeroHessianRotation_witness.proof, QS.CircleRotation_witness.proof, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from QS.Tests.ReplayChallenge
+Building QS.Tests.ReplaySolution
+✔ [5882/5883] Built QS.Tests.ReplaySolution (5.8s)
+Build completed successfully (5883 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, QS.ZeroHessianRotation_witness.proof, QS.CircleRotation_witness.proof, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from QS.Tests.ReplaySolution
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 44926 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 44925 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 44925 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Elapsed 489.15 s
+All six kernels accepted X185 1e869e3aedc024abf568d1946d70a5d5461982d1.
+rc=0 end 2026-12-14T15:34:13-05:00

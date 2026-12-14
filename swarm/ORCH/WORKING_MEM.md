@@ -88,8 +88,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–08 and 31. Witnesses 01–08, 10, 11, 31–38, 39 (one), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 10,718 declarations on 1e869e3. Six-kernel checks
-  passed 01–08, 31 and twenty-one witnesses (39–40 pending). See their evidence files.
+  Ordinary check PASS, 10,836 declarations on 98e9ad5. Six-kernel checks
+  passed 01–08, 31 and all twenty-three proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -259,13 +259,17 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M234 reserved for the final coefficient lemma of 10 after review of M227. Check the brief against the referee comments.
 
-- M232 started 2026-12-14 14:02 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. local rigidity for a mixed cubic. Prove 14 on an arbitrary open interval, including the quartic equality case.
+- M232 reduction accepted at ba45830. Five open local steps remain.
+  See REVIEW for the precise criterion involving the second derivative
+  of R20. One new draft data row. Preserve the generator digest,
+  including its blank final line. Integration pending.
 
 - X185, 39–40 and three examples faithful at 88bbb5f. The five
   files frozen in the main checkout. 22-file blind packet identical. The
   signed quartic example needs M236. See REVIEW on the order 36 to
   37–39 to 40 and on sign. Combined with M231 and M235 at 1e869e3,
-  job 33089303 passed. Merged 5a4c12a.
+  job 33089303 passed. Merged 5a4c12a. Two witness replays passed
+  in job 33091143.
 
 - M233 started 2026-12-14 14:13 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. the binormal slice without the mixed cubic. Prove the periodic and physical implications of 15, including a flat minimum.
 
@@ -273,7 +277,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   for 41. Merged 5a4c12a with M231 and X185.
 
 - M230 proved trace_core without using 10 or the quartic at 1ed4590.
-  Combined check pending. See result §Reusable field identities for
+  Merged a169ce3 after job 33091768. See result §Reusable field identities for
   first_moment and second_moment, the two remaining steps of 09.
 
 - M236 reserved for the signed meridian PDE, M237 for assembly of 41
@@ -287,7 +291,11 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M239 reserved for 43–44, M240 for 32, M241 for 40. Check that 39 remains independent of 40 and that 35 remains independent of 40–41.
 
-- M237 started 2026-12-14 15:28 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. the assembly of angular rigidity. Prove 41 from the three rank cases and the propagation and circular axis statements, with explicit antecedents.
+- M237 conditional assembly of 41 at 490d541. Both routes checked from
+  inputs. Integration pending. Keep the distinction between the proved
+  implication and the open 41.
+
+- M239 started 2026-12-14 15:52 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. the force-free multiplier and joint conclusion. Prove 43 and the full implication of 44 from 41–43 with each antecedent explicit.
 
 ## Round 23
 

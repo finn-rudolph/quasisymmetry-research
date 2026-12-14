@@ -27,3 +27,8 @@ module and the work of other lanes untouched. State precisely what each
 remaining open lemma needs and how it is used. Report any mathematical
 issue promptly. Run `swarm/sw lean-pressure M239 check.sh`, commit named
 files and use `swarm/sw sync M239` for the lane files.
+
+## Setup
+
+Opus xhigh, 8-11, 4 GB, worktree `~/Code/mhd_wt/M239`. Time limit
+5 hours from 2026-12-14 15:52 EST.
