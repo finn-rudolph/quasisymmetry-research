@@ -11,7 +11,7 @@ complete rows. Replacing all row data by empty lists would therefore make `row_C
 input-link requirement is not met yet.
 
 Everything is in `lean-pressure/` at this lane's last commit. Nothing uses `sorry`, and the axioms are only
-`propext`, `Classical.choice` and `Quot.sound`. `swarm/sw lean-pressure M190 check.sh` passes: 604
+`propext`, `Classical.choice` and `Quot.sound`. `swarm/sw lean-pressure M190 check.sh` passes: 711
 declarations audited, and the only `sorry`s are the seven pre-existing frozen `X.proof` stubs of other lanes.
 
 ## 1. What is proved
@@ -44,7 +44,7 @@ The generator `lean-pressure/gen/rowlift_cert.py` imports `swarm/X162/cartesian.
 
 - `J(l, j)` is the `j`-th derivative of `d_l · row l`, taken *without* reduction modulo the guards.
 - `g₁` and `g₂` come from exact division, and Python asserts every identity.
-- The output is `QS/Lib/RowLift*.lean`: 18 files, 3.6 MB, largest 1.47 MB.
+- The output is `QS/Lib/RowLift*.lean`: 19 generated files, 3.6 MB, largest 1.47 MB.
 
 Lean trusts nothing from Python:
 
@@ -65,6 +65,14 @@ Proved meaning: `eval_jet_<l>_<j>`, which gives `eval x J(l,j) = δ^j (eval x J(
 
 The conclusion is `Σ eval mᵢ · δ^{jᵢ}(eval row lᵢ) = 0`, with the base row and the target row as
 constant-multiplier terms.
+
+The statement-facing versions are **`row_C_model`, `row_M_model`, `row_N_model`**. They take a single
+hypothesis `Model x δ` (`QS/Lib/RowLiftRates.lean`, generated). It has one named field per variable, written
+symbolically, for example `d_k : δ (x 0) = -x 0 * x 4 + x 0 * x 5`,
+`d_x : δ (x 4) = -x 1 ^ 4 * x 2 ^ 2 + 2 * x 1 ^ 2 * x 2 * x 12 + x 2 ^ 2 + x 4 ^ 2`, `d_P0 : δ (x 5) = x 6`
+and `d_b20 : δ (x 25) = 0`, plus `guard_k` and `guard_nu`. The docstring gives each field in cartesian's
+notation and each index's variable name. `eval_rate_*` proves that each data rate equals its symbolic field
+(using `mono_eq_prod_lt`), so the data-form hypotheses follow (`Model.rates_ok`, `Model.consts_ok`).
 
 New general lemmas:
 
@@ -236,8 +244,9 @@ Declarations of the real pilot, from smallest to largest:
   polynomials, whose Cartesian coefficients produce the raw rows symbolically. Then make the generator emit
   a decomposition, proved in Lean, of each raw row into that output. The draft in
   `swarm/M190/draft_DiskRecurrence.lean.txt` is a starting point only.
-- The hypotheses `hrate` of `row_*` are in data form (`eval x rate`). Bridge lemmas to the symbolic rates
-  (`δ k = k(P0 − x)` and so on) would make the statements readable; they are not written yet.
+- `Model` is the place where the input link should attach. A Lean producer of the raw rows would prove that
+  its Taylor or jet model satisfies `Model`, and that `jet_Q2_0`, `jet_C32_0`, `jet_Q3_0` and `jet_C43_0` are
+  its rows.
 - **Environment:** until 00:47 this lane had no project Python, and the permission mode refused a Lean-side
   generator. After ORCH's fix everything ran. `lean4lean` does not match the toolchain's olean header.
 
@@ -246,7 +255,7 @@ Declarations of the real pilot, from smallest to largest:
 - `lean-pressure/gen/rowlift_cert.py`
 - `lean-pressure/QS/Lib/{DiskTerminal, DiskReducedIncrement, CertPoly, CertCheck, CertSum, CertUnit,
   CertDeriv, RowLiftSound}.lean`
-- generated `lean-pressure/QS/Lib/RowLift{Base, Jet*, Cert*, Steps*, Row*}.lean`
+- generated `lean-pressure/QS/Lib/RowLift{Base, Rates, Jet*, Cert*, Steps*, Row*}.lean`
 - `lean-pressure/QS/Tests/RowLiftControls.lean`
 
 Measurement inputs and logs are in `swarm/M190/measure/`. The scratch `.lean` files there run from
