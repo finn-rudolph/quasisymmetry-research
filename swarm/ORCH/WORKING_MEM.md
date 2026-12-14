@@ -74,8 +74,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- 01 (M196 + M198, 3683d72), 03 (M194, 34d2291) and 08 (M195, bed5052)
-  proved. The witnesses for 01, 08 and the two for 41 (M192) proved.
+- 01 (M196 + M198, 3683d72), 02 (M202, a721127), 03 (M194, 34d2291)
+  and 08 (M195, bed5052) proved. The witnesses for 01, 08 and the two for 41 (M192) proved.
   Ordinary check PASS, 2,921 declarations on a752356. Six-kernel checks
   passed 01, 02, 03, 08 and all five examples. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
@@ -97,7 +97,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M199 merged 09213fe. Force-free example of 43 proved with the field
   scaled by 1/4 to get unit speed. All six replays passed in 414.48 s.
-  Next M206 for the 02–04 witnesses. Next X178 for 20–23.
+  Next M206 for the 02–04 witnesses, M207 field library after M204,
+  M208 core extension after M203. X178 for 20–23, then X179 for 24–26.
 
 - M201 merged 7b6b161. Smooth model follows from data of 19, no new
   open lemma. Physical existence still uses 19. Keep InputIdentification
@@ -238,4 +239,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X179 (Astra), M207 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X180 (Astra), M209 (Claude), S7 (strategy agents), Q6 (checking agents).
