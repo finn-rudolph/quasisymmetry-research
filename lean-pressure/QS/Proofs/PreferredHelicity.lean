@@ -31,20 +31,105 @@ open Real
 
 /-! ### Topological input on a leaf -/
 
-/-- **Open.** A leaf avoids the rotation line, so the azimuthal projection does not vanish on it. -/
+/-- **Open.** A leaf carries a meridian: a closed loop on it winding once about the core. -/
+theorem PreferredLeaf_meridian : ∀ (U Γ : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ),
+    IsAngularFilling U Γ B p s I →
+      ∀ (o e : E3) (r : ℝ), IsAxisCircle Γ o e r → IsRotationSymmetry U Γ B s I o e →
+        ∀ t ∈ I, ∃ h : ℝ → E3, Continuous h ∧ (∀ v, h v ∈ leaf (U \ Γ) s t) ∧
+          h (2 * π) = h 0 ∧ (HasWinding (fun v => coreProjection o e r (h v)) 1 ∨
+            HasWinding (fun v => coreProjection o e r (h v)) (-1)) := sorry
+
+/-- The half-turn about the line through `o` in direction `e`. -/
+theorem PreferredHalfTurn_vec (e y : E3) : rotateVector e π y = (2 * inner ℝ y e) • e - y := by
+  simp only [rotateVector, cos_pi, sin_pi, zero_smul, add_zero, neg_smul, one_smul]
+  rw [show (1 - (-1 : ℝ)) = 2 by norm_num]
+  abel
+
+/-- A leaf avoids the rotation line. At a point of the line the half-turn fixes the point, so
+`B` and `∇s` are both parallel to the line, contradicting `B · ∇s = 0` with both nonzero. -/
 theorem PreferredLeaf_offAxis : ∀ (U Γ : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ),
     IsAngularFilling U Γ B p s I →
       ∀ (o e : E3) (r : ℝ), IsAxisCircle Γ o e r → IsRotationSymmetry U Γ B s I o e →
         ∀ t ∈ I, ∀ d : E3, ‖d‖ = 1 → inner ℝ d e = 0 →
-          ∀ x ∈ leaf (U \ Γ) s t, azimuthProjection o e d x ≠ 0 := sorry
-
-/-- **Open.** Some cycle on a leaf links the core once: the windings about the core of the two
-coordinate cycles of any joint chart are coprime. -/
-theorem PreferredLeaf_meridian : ∀ (U Γ : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ),
-    IsAngularFilling U Γ B p s I →
-      ∀ (o e : E3) (r : ℝ), IsAxisCircle Γ o e r → IsRotationSymmetry U Γ B s I o e →
-        ∀ t ∈ I, ∀ X : ℝ × ℝ → E3, IsJointChart (leaf (U \ Γ) s t) B s X →
-          ∀ k₁ k₂ : ℤ, HasWindingPair (coreProjection o e r) X k₁ k₂ → IsCoprime k₁ k₂ := sorry
+          ∀ x ∈ leaf (U \ Γ) s t, azimuthProjection o e d x ≠ 0 := by
+  intro U Γ B p s I hF o e r hΓ hR t ht d hd hde x hx hZ
+  have he : ‖e‖ = 1 := hΓ.1
+  have hee : inner ℝ e e = (1 : ℝ) := by rw [real_inner_self_eq_norm_sq, he, one_pow]
+  simp only [azimuthProjection, Prod.mk_eq_zero] at hZ
+  obtain ⟨hZ1, hZ2⟩ := hZ
+  have hed : inner ℝ e d = 0 := by rw [real_inner_comm]; exact hde
+  have hframe := eq_frame_sum he hd hed (x - o)
+  rw [hZ1, hZ2, zero_smul, zero_smul, add_zero, add_zero] at hframe
+  have hxU : x ∈ U \ Γ := hx.1
+  have hV : IsOpen (U \ Γ) := hF.label.isOpen
+  -- the label is invariant under the half-turn
+  have hsinv : ∀ z ∈ U \ Γ, s (rotatePoint o e π z) = s z := by
+    intro z hz
+    have hzI : s z ∈ I := by rw [← hF.label.image_eq]; exact ⟨z, hz, rfl⟩
+    have h := (hR π).2.2 (s z) hzI
+    have hmem : rotatePoint o e π z ∈ leaf (U \ Γ) s (s z) := by
+      rw [← h]; exact ⟨z, ⟨hz, rfl⟩, rfl⟩
+    exact hmem.2
+  -- the half-turn reverses the normal directions through `x`
+  have hflip : ∀ w : E3, inner ℝ w e = 0 → ∀ τ : ℝ,
+      rotatePoint o e π (x + τ • w) = x + (-τ) • w := by
+    intro w hw τ
+    have hy : x + τ • w - o = inner ℝ (x - o) e • e + τ • w := by
+      rw [← hframe]; abel
+    have hin : inner ℝ (x + τ • w - o) e = inner ℝ (x - o) e := by
+      rw [hy, inner_add_left, real_inner_smul_left, real_inner_smul_left, hee, hw]; ring
+    rw [rotatePoint, PreferredHalfTurn_vec, hin, hy]
+    have hx' : x = o + inner ℝ (x - o) e • e := by
+      rw [← hframe]; abel
+    conv_rhs => rw [hx']
+    rw [two_mul, add_smul, neg_smul]
+    abel
+  have hfix : rotatePoint o e π x = x := by simpa using hflip 0 (by simp) 0
+  -- the derivative of `s` vanishes in normal directions
+  have hsd : DifferentiableAt ℝ s x :=
+    (hF.label.smooth.contDiffAt (hV.mem_nhds hxU)).differentiableAt (by simp)
+  have hnorm : ∀ w : E3, inner ℝ w e = 0 → fderiv ℝ s x w = 0 := by
+    intro w hw
+    have hline : HasDerivAt (fun τ : ℝ => x + τ • w) w 0 := by
+      simpa using ((hasDerivAt_id (0 : ℝ)).smul_const w).const_add x
+    have hline' : HasDerivAt (fun τ : ℝ => x + (-τ) • w) (-w) 0 := by
+      simpa using ((hasDerivAt_neg (0 : ℝ)).smul_const w).const_add x
+    have hg : HasDerivAt (fun τ : ℝ => s (x + τ • w)) (fderiv ℝ s x w) 0 :=
+      hsd.hasFDerivAt.comp_hasDerivAt_of_eq 0 hline (by simp)
+    have hg' : HasDerivAt (fun τ : ℝ => s (x + (-τ) • w)) (fderiv ℝ s x (-w)) 0 :=
+      hsd.hasFDerivAt.comp_hasDerivAt_of_eq 0 hline' (by simp)
+    have hev : ∀ᶠ τ in nhds (0 : ℝ), x + τ • w ∈ U \ Γ := by
+      have hc : Continuous fun τ : ℝ => x + τ • w := by fun_prop
+      exact hc.continuousAt.preimage_mem_nhds (by simpa using hV.mem_nhds hxU)
+    have heq : (fun τ : ℝ => s (x + (-τ) • w)) =ᶠ[nhds 0] fun τ => s (x + τ • w) := by
+      filter_upwards [hev] with τ hτ
+      rw [← hflip w hw τ, hsinv _ hτ]
+    have := hg'.unique (hg.congr_of_eventuallyEq heq)
+    rw [map_neg] at this
+    linarith
+  have hgrad : ∀ w : E3, inner ℝ w e = 0 → inner ℝ (gradient s x) w = 0 := by
+    intro w hw
+    rw [gradient, InnerProductSpace.toDual_symm_apply]
+    exact hnorm w hw
+  -- the field is parallel to the line
+  have hBflip : ∀ w : E3, inner ℝ w e = 0 → inner ℝ (B x) w = 0 := by
+    intro w hw
+    have h := (hR π).2.1 x hxU.1
+    rw [hfix, PreferredHalfTurn_vec] at h
+    have h2 := congrArg (fun z => inner ℝ z w) h
+    simp only [inner_sub_left, real_inner_smul_left, real_inner_comm w e, hw, mul_zero,
+      zero_sub] at h2
+    linarith
+  have hce : inner ℝ (cross e d) e = 0 := inner_cross_self_left e d
+  have hB := eq_frame_sum he hd hed (B x)
+  rw [hBflip d hde, hBflip _ hce, zero_smul, zero_smul, add_zero, add_zero] at hB
+  have hG := eq_frame_sum he hd hed (gradient s x)
+  rw [hgrad d hde, hgrad _ hce, zero_smul, zero_smul, add_zero, add_zero] at hG
+  have htan := hF.label.tangent x hxU
+  rw [hB, hG, real_inner_smul_left, real_inner_smul_right, hee, mul_one] at htan
+  rcases mul_eq_zero.1 htan with h0 | h0
+  · exact hF.equilibrium.nonzero x hxU.1 (by rw [hB, h0, zero_smul])
+  · exact hF.label.regular x hxU (by rw [hG, h0, zero_smul])
 
 /-! ### Windings and arguments -/
 
@@ -816,10 +901,28 @@ theorem PreferredRep_main {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I 
     exact hne' (PreferredPhase_const hper (by positivity) hfc hconst hjump u₁ u₂)
   have hMN : IsCoprime M N := by
     rw [Int.isCoprime_iff_gcd_eq_one, Int.gcd_eq_natAbs]; exact hph.1
+  -- a meridian on the leaf makes the core windings coprime
   have hk : IsCoprime k₁ k₂ := by
-    refine PreferredLeaf_meridian U Γ B p s I hF o e r hΓ hR t ht X hX k₁ k₂ ⟨?_, ?_⟩
-    · simpa [hgW] using hWwind 1 0
-    · simpa [hgW] using hWwind 0 1
+    obtain ⟨h, hhc, hhS, hh2π, hwind⟩ := PreferredLeaf_meridian U Γ B p s I hF o e r hΓ hR t ht
+    obtain ⟨u₀, hu₀⟩ : h 0 ∈ Set.range X := hX.range_eq ▸ hhS 0
+    obtain ⟨c', hcc', hc0', hcX'⟩ := PreferredChart_lift hX h hhc hhS u₀ hu₀.symm
+    obtain ⟨⟨a, ha⟩, ⟨b', hb'⟩⟩ := (hX.fibers (c' (2 * π)) u₀).1 (by
+      rw [hcX' _ hmem, hh2π, hu₀])
+    have hc1' : c' (2 * π) = u₀ + ((a : ℝ) * (2 * π), (b' : ℝ) * (2 * π)) := by
+      ext
+      · simp only [Prod.fst_add]; linarith
+      · simp only [Prod.snd_add]; linarith
+    have hloop : HasWinding (fun v => coreProjection o e r (h v)) (a * k₁ + b' * k₂) := by
+      refine ⟨((PreferredCore_continuous o e r).comp hhc).continuousOn, by simp only [hh2π],
+        fun v => AW (c' v), hAWc.comp_continuousOn hcc', ?_, fun v hv => ?_⟩
+      · simp only [hc1', hc0', hAWlat]; ring
+      · beta_reduce
+        rw [← hcX' v hv]; exact hAWrep (c' v)
+    rcases hwind with hw | hw
+    · have := PreferredWinding_unique hw hloop
+      exact ⟨a, b', by linarith⟩
+    · have := PreferredWinding_unique hw hloop
+      exact ⟨-a, -b', by linarith⟩
   exact ⟨k₁, k₂, n₁, n₂, hWwind, hZwind, PreferredInt_main hMN hk hB hW hZ⟩
 
 /-! ### One leaf -/
