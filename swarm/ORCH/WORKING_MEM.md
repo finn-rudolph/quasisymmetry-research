@@ -244,15 +244,13 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   and the per-file logs from out/M209/mem2 to the M209 worktree.
   Same-node control 33059898 passed, totals in benchmarks.md. M209 has
   the 30 per-file logs in swarm/M209/scratch/paired and a note in INBOX.
-  M209/fastcmp jobs 33061534–38 submitted on 9e8f2b5 to node1922.
-  The first is a two-pass comparison, then four lower-cap jobs. Get
-  stripped logs from out/M209/fastcmp to the worktree including host and
-  per-file reports. Do not copy the private build folder.
-  M209/fastone 33061750–52 on df9c161 follow the five jobs on the
-  same node. Compare one reduced evaluation at 16 and twice at 32 GiB.
-  All eight moved together before start to node2318 at 09:06.
-  M213/stages submitted 33061312 on ef7444c (4 checks, 384 GiB,
-  out/M213/stages). Get the stripped stage logs to the M213 worktree.
+  M209/fastcmp and fastone first setup failed before measurements
+  (no QS.lean). Retried 33062437, 38, 40–45 on node1911 at 09:13.
+  Get the matching stripped host and per-file logs, avoid build-*.
+  M213/stages 33061312 on ef7444c. A, Pu, Pv passed, B deterministic
+  timeout. Sent stage logs to worktree. Diagnostic 33062416 submitted
+  09:13 for B with 4 million heartbeats. Hold full_check until B passes
+  and M213 adjusts scoped limit in the full proof patch.
   Both M209 and M213 have request(s) in the worktree JOBS, copied to
   main. Preserve the main JOBS when integrating these branches.
   On scratch (`~/orcd/scratch/orch/`): `lean_X134f` (the base Lean build cache), `mhd` (the

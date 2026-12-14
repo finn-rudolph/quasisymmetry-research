@@ -1,0 +1,142 @@
+cluster_out.py copy of job 33061312 (request M213/stages), 12-14 09:14 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33061312|M213-stages|mit_preemptable|FAILED|1:0|00:07:23|04:00:00|2026-12-14T09:04:50|2026-12-14T09:12:13|1|node2437|4|384G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M213/stages/slurm-%j.out
+33061312.batch|batch||FAILED|1:0|00:07:23||2026-12-14T09:04:50|2026-12-14T09:12:13||node2437|4||55653580K||
+33061312.extern|extern||COMPLETED|0:0|00:07:23||2026-12-14T09:04:50|2026-12-14T09:12:13||node2437|4||||
+
+== Slurm log slurm-33061312.out (4815 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M213/stages/slurm-33061312.out
+host node2437 job 33061312 restart 1 start 2026-12-14T09:04:52-05:00 checkout 7d3ee4c0b: swarm/ORCH/cluster/pressure_quartic.sh M213-ef7444c stages
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node2437: 4 CPUs are second threads of a core already in the allocation: workers beyond 4 share cores (sbatch --hint=nomultithread asks for whole cores)
+Input M213-ef7444c, private project, cache 3a42ddd, address limit (KiB) unlimited
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+warning: QS/Lib/PressureQuarticChecks.lean:42:8: declaration uses `sorry`
+Build completed successfully (5787 jobs).
+	Command being timed: "lake build QS.Lib.PressureQuarticChecks"
+	User time (seconds): 61.86
+	System time (seconds): 14.08
+	Percent of CPU this job got: 41%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:04.63
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2076372
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 33029
+	Minor (reclaiming a frame) page faults: 647045
+	Voluntary context switches: 539467
+	Involuntary context switches: 287
+	Swaps: 0
+	File system inputs: 4237032
+	File system outputs: 485160
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+Result for StageA
+	Command being timed: "lake env lean cert/M213/StageA.lean"
+	User time (seconds): 126.56
+	System time (seconds): 6.70
+	Percent of CPU this job got: 76%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:54.78
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 20890224
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 32225
+	Minor (reclaiming a frame) page faults: 682155
+	Voluntary context switches: 103432
+	Involuntary context switches: 179
+	Swaps: 0
+	File system inputs: 640032
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0
+Result for StageB
+cert/M213/StageB.lean:15:35: error: (kernel) deterministic timeout
+Command exited with non-zero status 1
+	Command being timed: "lake env lean cert/M213/StageB.lean"
+	User time (seconds): 184.48
+	System time (seconds): 8.59
+	Percent of CPU this job got: 80%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:59.97
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 26910100
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 31779
+	Minor (reclaiming a frame) page faults: 547586
+	Voluntary context switches: 127044
+	Involuntary context switches: 299
+	Swaps: 0
+	File system inputs: 508872
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+exit 1
+Result for StagePu
+	Command being timed: "lake env lean cert/M213/StagePu.lean"
+	User time (seconds): 43.58
+	System time (seconds): 3.49
+	Percent of CPU this job got: 53%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:28.07
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 9506660
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 33646
+	Minor (reclaiming a frame) page faults: 141864
+	Voluntary context switches: 106904
+	Involuntary context switches: 72
+	Swaps: 0
+	File system inputs: 941488
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0
+Result for StagePv
+	Command being timed: "lake env lean cert/M213/StagePv.lean"
+	User time (seconds): 98.08
+	System time (seconds): 5.20
+	Percent of CPU this job got: 71%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:24.62
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 16591592
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 34224
+	Minor (reclaiming a frame) page faults: 218384
+	Voluntary context switches: 104972
+	Involuntary context switches: 150
+	Swaps: 0
+	File system inputs: 1064064
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0
+rc=1 end 2026-12-14T09:12:13-05:00
