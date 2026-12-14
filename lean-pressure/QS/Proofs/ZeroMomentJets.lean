@@ -22,13 +22,8 @@ reusable spatial jet tools, X156 lines 174–178).
   slot 3 by Mathlib's Leibniz *bound* for the third derivative of `dΨ(B - B x)` (every term
   has a vanishing factor), and in slots 1, 2 by the symmetries `(0 1)` and `(1 2)`, which need
   only the symmetry of second derivatives (`isSymmSndFDerivAt`).
-* `hasDerivAt_iteratedFDeriv_four_variational` (open): along an integral curve of `B` through
-  such points, the diagonal fourth jet on a solution of the variational equation is
-  stationary. Its proof needs `D⁵Ψ(B, ξ⁴) + 4 D⁴Ψ(DB ξ, ξ³) = 0`, i.e. the exact term of the
-  Leibniz expansion of the fourth derivative of `dΨ(B) = 0` that survives (the bound does not
-  suffice there), together with the full symmetry of `D⁴Ψ` and `D⁵Ψ`. Mathlib has neither the
-  Leibniz formula for iterated derivatives of a bilinear pairing nor the symmetry of iterated
-  derivatives of `C^∞` (as opposed to analytic) functions. -/
+* The transport of the diagonal fourth jet along the variational equation is in
+  `ZeroMomentJetTransport`. -/
 
 public section
 
@@ -197,16 +192,5 @@ theorem iteratedFDeriv_four_add_field (hW : IsOpen W)
   · simp
 
 end Tangent
-
-/-- **Open.** Along an integral curve of `B` through points where the lower jets vanish, the
-diagonal fourth jet on a solution of the variational equation is stationary:
-`D⁵Ψ(B, ξ⁴) + 4 D⁴Ψ(DB ξ, ξ³) = 0` from the fourth derivative of `dΨ(B) = 0`, and symmetry. -/
-theorem hasDerivAt_iteratedFDeriv_four_variational {Ψ : E3 → ℝ} {B : E3 → E3} {W : Set E3}
-    (hW : IsOpen W) (hΨ : ContDiffOn ℝ ∞ Ψ W) (hB : ContDiffOn ℝ ∞ B W)
-    (hinv : ∀ y ∈ W, fderiv ℝ Ψ y (B y) = 0) {η ξ : ℝ → E3} {t : ℝ} (ht : η t ∈ W)
-    (hjet : ∀ j : ℕ, 1 ≤ j → j ≤ 3 → iteratedFDeriv ℝ j Ψ (η t) = 0)
-    (hη : HasDerivAt η (B (η t)) t) (hξ : HasDerivAt ξ (fderiv ℝ B (η t) (ξ t)) t) :
-    HasDerivAt (fun t => iteratedFDeriv ℝ 4 Ψ (η t) (fun _ => ξ t)) 0 t :=
-  sorry
 
 end QS.ZeroMoment

@@ -8,6 +8,7 @@ import QS.Proofs.ZeroMomentFrenet
 import QS.Proofs.ZeroMomentFrame
 import QS.Proofs.ZeroMomentReturn
 import QS.Proofs.ZeroMomentJets
+import QS.Proofs.ZeroMomentJetTransport
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.MeanValue
