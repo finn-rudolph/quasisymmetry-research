@@ -12,8 +12,8 @@ one-turn magnetic parametrization `η` of the core (`IsAxisParam`) and the core 
 `V = T × D_T T` (`= kL` on `Γ`), `W = N/k` (`normalField` spatially), `ν = 1/w`.
 
 * `trace_core`: X156 (3) on `Γ`, `4E' = Vλ` along `η` for `E = x² + y² + w/4`.
-* `transport_second_order`: `T(Vλ) = O₂`, i.e. `d(B(Vλ)) = 0` on `Γ`. From it
-  `ZeroMomentCurrents` proves `first_transport` (`T(V(Vλ)) = 0`) and `second_transport`
+* `bracket_second_order`: `[T, V] = O₂`. From it `ZeroMomentSecondOrder` proves `T(Vλ) = O₂`,
+  and `ZeroMomentCurrents` proves `first_transport` (`T(V(Vλ)) = 0`) and `second_transport`
   (`T(Z(Vλ)) = 0`) with the brackets `[B, V] = 0` and `[B, W] = -2B + (2y/w)V` on `Γ`.
 * (`exists_quartic` is proved in `ZeroMomentQuartic` from the two jet lemmas of
   `ZeroMomentJets`.)
@@ -35,11 +35,13 @@ theorem trace_core (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) {η : �
     4 * deriv (fun l => Moments.r (xf η) (yf η lam) l + wf η l / 4) l =
       Moments.Vlambda B (η l) := sorry
 
-/-- `T(Vλ) = O₂`: the derivative of `B(Vλ)` vanishes on the core (X156 lines 103–106,
-`T(Vλ) = [T, V]λ + V(Tλ)` with `[T, V] = O₂` and `Tλ = O₃`). Open: it needs the second-order
-transverse jet of `B` on the core (X156 (2)). -/
-theorem transport_second_order (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) :
-    ∀ x ∈ Γ, fderiv ℝ (fun z => fderiv ℝ (Moments.Vlambda B) z (B z)) x = 0 := sorry
+/-- `[T, V] = O₂` (X156 line 66, "the frame gives `[T, V] = O₂`"): the first derivative of the
+bracket `[T, V] = DV·T - DT·V` vanishes on the core. Its value there is zero
+(`bracket_tangent`). Open: it needs the frame matrix `DT|_{N,L}` of `frame_core` in the tube
+to first transverse order, i.e. the second-order jet of `B` on the core. -/
+theorem bracket_second_order (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) :
+    ∀ x ∈ Γ, fderiv ℝ (fun z => fderiv ℝ (Moments.V B) z (fieldTangent B z) -
+      fderiv ℝ (fieldTangent B) z (Moments.V B z)) x = 0 := sorry
 
 /-- X156 (8), first row: `4(VE)' = V²λ + VΔξ`, `VE = -2S'` and (7). Open. -/
 theorem first_moment (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) {η : ℝ → E3} {P : ℝ}

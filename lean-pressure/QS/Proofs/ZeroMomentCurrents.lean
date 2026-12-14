@@ -7,7 +7,7 @@ import QS.Proofs.ZeroMomentFields
 import QS.Proofs.ZeroMomentFrenet
 import QS.Proofs.ZeroMomentFrame
 import QS.Proofs.ZeroMomentBracket
-import QS.Proofs.ZeroMomentPhysics
+import QS.Proofs.ZeroMomentSecondOrder
 import Mathlib.Tactic.Module
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Mul
@@ -35,15 +35,6 @@ section Frame
 variable (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) {η : ℝ → E3} {P : ℝ}
   (hη : IsAxisParam Γ B η P) {lam : ℝ} (hlam : ∀ x ∈ Γ, parallelCurrentCoeff B x = lam)
 include H hη hlam
-
-/-- `[B, V] = DV·B - DB·V = 0` on the core. -/
-theorem bracket_binormal (l : ℝ) :
-    fderiv ℝ (Moments.V B) (η l) (B (η l)) - fderiv ℝ B (η l) (Moments.V B (η l)) = 0 := by
-  have hk := H.curvature_pos hη
-  rw [fderiv_V_field H hη hlam, V_eq H hη, map_smul, fderiv_field_binormal H hη hlam]
-  simp only [xf, smul_add, smul_smul]
-  rw [mul_div_cancel₀ _ (hk l).ne']
-  module
 
 /-- `[B, W] = DW·B - DB·W = -2B + (2y/w) V` on the core, for `W = N/k`. -/
 theorem bracket_normal (l : ℝ) :

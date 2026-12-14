@@ -12,7 +12,8 @@ The proof depends on exactly four named `sorry` lemmas, all physics steps of X15
 - the assembly;
 - the periodic primitive `m` and the shear closure `∫ 2y/w = 0`;
 - the transverse frame `frame_core`;
-- the brackets `[B, V] = 0` and `[B, W] = −2B + (2y/w)V` on Γ;
+- the brackets `[B, V] = [T, V] = 0` and `[B, W] = −2B + (2y/w)V` on Γ, `Tλ = O₃`, and
+  `T(Vλ) = O₂` given `[T, V] = O₂`;
 - `Vλ = 0` on Γ and the constancy of `E`, `λ`, `γ`, `α`, `β`;
 - both means;
 - the transported quartic `exists_quartic`, including all the jet calculus.
@@ -26,13 +27,16 @@ The named open lemmas, what each needs, and where it is used:
    - **Used in:** `binormal_current`, which turns the constant `c = Vλ|Γ` into an energy of
      slope `c/4`, so periodicity forces `c = 0`. That proof then gives `exists_energy`
      (common E).
-2. `QS.ZeroMoment.transport_second_order`: `T(Vλ) = O₂`, stated as
-   `fderiv (fun z => d(Vλ)(z)(B z)) x = 0` for `x ∈ Γ`. Its value on Γ, `B(Vλ) = 0`, is proved
-   (`binormal_transport`); only the first transverse derivative is open.
-   - **Needs:** X156 lines 103–106, `T(Vλ) = [T, V]λ + V(Tλ)` with `[T, V] = O₂` (from (2))
-     and `Tλ = O₃` (06's cubic estimate gives `|Bλ| ≤ C·dist³`).
-   - **Used in:** `first_transport` and `second_transport` (`ZeroMomentCurrents`, now proved).
-     They give `exists_first_current` (α constant) and `exists_second_current` (β constant).
+2. `QS.ZeroMoment.bracket_second_order`: `[T, V] = O₂`, stated as
+   `fderiv (fun z => DV(z)·T(z) − DT(z)·V(z)) x = 0` for `x ∈ Γ` (`T = B/|B|`, `V = T × D_T T`).
+   The bracket's value on Γ is proved (`bracket_tangent`); only its first derivative is open.
+   - **Needs:** X156 line 66, "the frame gives `[T, V] = O₂`". That is the matrix
+     `(−x, −τ; λ−τ, x)` of `DT` on span{N, L} (proved on Γ as `frame_core`), holding in the tube
+     with an O₂ error, using the tube Frenet frame. So it needs the second-order jet of `B` on Γ.
+   - **Used in:** `transport_second_order` (`T(Vλ) = O₂`, now proved in
+     `ZeroMomentSecondOrder`). That gives `first_transport` and `second_transport`
+     (`ZeroMomentCurrents`), hence `exists_first_current` (α constant) and
+     `exists_second_current` (β constant).
 3. `QS.ZeroMoment.first_moment`: X156 (8), first row.
    - **Needs:** X156 (4), (6), (7), i.e. `V` applied to (3) before restriction, `VE = −2S'`,
      and the quartic forcing `VΔξ` through `HasQuartic`.
@@ -41,13 +45,21 @@ The named open lemmas, what each needs, and where it is used:
    - **Needs:** the `Z` version of the same: `ZE = WE − mVE` with (6), and (7).
    - **Used in:** the `second` field.
 
-## How the transports are proved (`ZeroMomentCurrents`)
+## How the transports are proved (`ZeroMomentSecondOrder`, `ZeroMomentCurrents`)
 
-For `g = Vλ`, the commutator identity gives `B(Xg) = X(Bg) + dg([B, X])`. On Γ:
-- `d(Bg) = 0` by lemma 2;
-- `[B, V] = 0` (`bracket_binormal`) from `frame_core`, `V = kL` and the Frenet equations;
-- `[B, W] = −2B + (2y/w)V` (`bracket_normal`) for `W = N/k`, and `Bg = 0`.
-Hence `T(V(Vλ)) = 0` and `T(W(Vλ)) = (2y/w) V(Vλ)`.
+- **`T(Vλ) = O₂`** (`transport_second_order`). By the commutator identity,
+  `T(Vλ) = V(Tλ) + dλ([T, V])` in U. On Γ:
+  - `Tλ = O₃`. 06 bounds `|Bλ| ≤ C·dist³`, so `|Tλ| ≤ 2C‖y − x‖³` near each core point. A smooth
+    function with such a bound has zero first and second derivatives there
+    (`fderiv_fderiv_zero_of_cubic`: L'Hôpital on `t ↦ f(x + th)`, then polarization).
+  - `[T, V] = 0` (`bracket_tangent`, from `[B, V] = 0` and `d|B|(V) = ⟨D_T T, V⟩ = 0`), and
+    its derivative vanishes by lemma 2.
+  - Hence `d(T(Vλ)) = 0`. Since `B = |B|T` and `T(Vλ) = B(Vλ) = 0` on Γ, also `d(B(Vλ)) = 0`.
+- **The transports.** For `g = Vλ`, `B(Xg) = X(Bg) + dg([B, X])`. On Γ:
+  - `d(Bg) = 0`, as above;
+  - `[B, V] = 0` (`bracket_binormal`) from `frame_core`, `V = kL` and the Frenet equations;
+  - `[B, W] = −2B + (2y/w)V` (`bracket_normal`) for `W = N/k`, and `Bg = 0`.
+  Hence `T(V(Vλ)) = 0` and `T(W(Vλ)) = (2y/w) V(Vλ)`.
 
 ## How the quartic is proved (`ZeroMomentQuartic`, `ZeroMomentJets`, `ZeroMomentJetTransport`)
 

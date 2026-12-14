@@ -1,4 +1,4 @@
-STATUS 12:40 | now: final check of the 4-sorry state | since last: jet transport proved (exists_quartic sorry-free); first/second_transport proved from transport_second_order (T(Vλ)=O₂) in ZeroMomentCurrents | next: commit, sync; then look at T(Vλ)=O₂ split ([T,V]=O₂ + Tλ=O₃)
+STATUS 12:42 | now: check of the split | since last: T(Vλ)=O₂ proved from [T,V]=O₂ (bracket_second_order, open) + Tλ=O₃ (cubic bound ⇒ zero 2-jet) in ZeroMomentSecondOrder | next: commit, sync, final result.md
 # M216 notes
 
 Target: `QS.ZeroHessianMoments.proof` in `lean-pressure/QS/Proofs/ZeroHessianMoments.lean` (assembly).
@@ -21,10 +21,12 @@ Modules (all `lean-pressure/QS/Proofs/`):
 - `ZeroMomentJets`: binary quartic of a 4-linear form; tangent invariance of the diagonal 4-jet.
 - `ZeroMomentJetTransport`: directional-derivative words; variational transport of the diagonal
   4-jet (proved).
-- `ZeroMomentCurrents`: brackets [B,V]=0, [B,W]=-2B+(2y/w)V on Γ; first/second_transport.
+- `ZeroMomentSecondOrder`: cubic bound ⇒ zero 2-jet; Tλ=O₃; [B,V]=[T,V]=0 on Γ; T(Vλ)=O₂ from
+  [T,V]=O₂.
+- `ZeroMomentCurrents`: [B,W]=-2B+(2y/w)V on Γ; first/second_transport.
 - `ZeroMomentQuartic`: `exists_quartic` from the jet lemmas, `variational_frame`, conservation.
 
-Open named lemmas (all in Physics): trace_core, transport_second_order, first_moment,
+Open named lemmas (all in Physics): trace_core, bracket_second_order, first_moment,
 second_moment.
 
 Log:
@@ -34,3 +36,4 @@ Log:
 - 12:20 commit 4ea2006: result.md drafted (6 sorries).
 - 12:27 commit 92b991e: jet transport proved; exists_quartic sorry-free (5 sorries).
 - 12:31 ZeroMomentCurrents: first/second_transport from transport_second_order (4 sorries).
+- 12:40 commit eb591cb: check PASS, 4 sorries. Then ZeroMomentSecondOrder: open lemma now [T,V]=O₂.
