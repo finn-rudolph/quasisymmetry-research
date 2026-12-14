@@ -102,9 +102,10 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M194 started 2026-12-14 02:47 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. the angular defect argument on a given action. Proof of companion 03 on the frozen definitions, including zero speed.
 
-- M195 started 2026-12-14 02:55 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. closed curves with constant Frenet data. Prove companion 08, its orbit corollary and its witness.
+- M195 merged bed5052. Companion 08 and witness proved. Integrated check PASS,
+  1,531 declarations. For 36 and 40 see M195/result, orbit corollary.
 
-- Next X175 after X174, statements 17–19. M196 to prove 01 and its witness.
+- Next X175 after X174, statements 17–19.
   M197 to test the eight-row determinant of X155, X176 to state 09 and 11.
 
 ## Round 23
