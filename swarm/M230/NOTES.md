@@ -1,4 +1,4 @@
-STATUS 15:26 | now: committing the current identity modules, then full check.sh | since last: exact field identity on U (laplacian_accel_field, 7225a2f); new ZeroMomentTraceCurl and ZeroMomentTraceCurrent: <beta, Delta B> exact on U and its derivative on the core, -d(V lambda)(v) - 3k<N,v>V lambda, all sorry-free | next: check.sh on the final commit, result.md
+STATUS 15:40 | now: done; result.md written | since last: check.sh PASS (exit 0) on e5b755f (lean = a8dc307); trace_core proved, ZeroHessianMoments.proof now depends only on first_moment, second_moment | next: none (GAP: none)
 
 # M230 notes
 
