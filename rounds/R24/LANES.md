@@ -1,4 +1,4 @@
-Last updated 2026-12-13 23:42 by the orchestrator
+Last updated 2026-12-13 23:58 by the orchestrator
 
 # Round 24: lanes
 
@@ -46,4 +46,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X170 | Does an isolated angular QS torus force zero shear in an analytic filling? | repository, Astra persistent, 4-7, 1 GB, cluster | 2026-12-13 20:56, 5 h | RUNNING. [Brief](../../swarm/X170/BRIEF.md) · [First test](../../swarm/X170/BRIEF_NOTES.md). Fresh Astra xhigh referee queued. |
 | X169 | Two isolated angular QS tori in one real-analytic filling | repository, Astra persistent, 0-3, 1 GB, cluster | 2026-12-13 21:14, 5 h | RUNNING. [Brief](../../swarm/X169/BRIEF.md) · [First test](../../swarm/X169/BRIEF_NOTES.md). Fresh Astra xhigh referee queued. |
 | M189 | Shorter analytic proof of Question 1, including invariance of the tori | repository, Fable 5.2 xhigh, 8-11, 1 GB, cluster | 2026-12-13 23:27, 4 h | RUNNING. [Review and proof](../../swarm/M189/BRIEF.md) following [Opus first test](../../swarm/M189/BRIEF_NOTES.md). Astra xhigh referee queued. |
-| X171 | public statements of smooth pressure rigidity | worktree, Astra xhigh, 12-15, 2 GB | 2026-12-13 23:39, 4 h | RUNNING. [Brief](../../swarm/X171/BRIEF.md). Fable 5.2 xhigh blind review queued. |
+| X171 | public statements of smooth pressure rigidity | worktree, Astra xhigh, 12-15, 2 GB raised to 4 GB | 2026-12-13 23:39, 4 h | REVIEWING. [Brief](../../swarm/X171/BRIEF.md). Draft 41–44 and three witnesses at 64c1fcc. Astra 10,613,576 tokens. Fable 5.2 xhigh started 23:55. |
