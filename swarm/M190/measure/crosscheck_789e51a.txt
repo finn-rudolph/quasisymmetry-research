@@ -1,0 +1,9 @@
+transfer.raw/reduced/lower 4.8 s
+Q2: 48 Lean terms, residual against transfer.py: 0 terms
+C32: 402 Lean terms, residual against transfer.py: 0 terms
+Q3: 1319 Lean terms, residual against transfer.py: 0 terms
+C43: 3576 Lean terms, residual against transfer.py: 0 terms
+C: 269 Lean terms, residual against transfer.py: 0 terms
+M: 881 Lean terms, residual against transfer.py: 0 terms
+N: 2392 Lean terms, residual against transfer.py: 0 terms
+CROSSCHECK PASS: the rows in the Lean data equal X152 transfer.py's rows.

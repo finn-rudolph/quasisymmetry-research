@@ -1,0 +1,65 @@
+M190 lean4lean replay of the plain exports of the final rows (ORCH item 2, inbox 01:27).
+Revision 789e51a (data in QS/Data, proof wrappers in QS/Lib). Toolchain Lean 4.36.0 (611c117), lean4export 3.1.0.
+Cores 12-15, 4 GB cgroup (swarm/sw run M190). Run 14 Dec 02:28-02:33 EST.
+
+Exports (lean-pressure/scratch/M190_replay/, gitignored; 26-33 MB each, too large for git). Regenerate from the
+repository root at 789e51a with
+  swarm/sw lean-pressure M190 lake env leanexport QS.Lib.RowLiftRow<R> -- QS.RowLift.row_<R> 2>/dev/null \
+    | grep -v '^\[sw\]' > row_<R>.ndjson                       (R = C, M, N)
+A second export run gave byte-identical files (same sha256):
+  row_C.ndjson  26302439 bytes  289e16c4bbf9d643db8ff84a3e1efe909242ee265323adb55762f8f97ed893b5
+  row_M.ndjson  27783990 bytes  c45821cf1627b2bfe1bbdee8a9341b0327cd2569234b48f5743eb0501ef1b8a9
+  row_N.ndjson  33280149 bytes  1d1455778a12fce425e262b4cdb802a70f0e88d487863065a1ef48d0ec415e8f
+Control row_C_wrong.ndjson = row_C.ndjson with the natVal 105312291668557186697918027683670432318895095400549111254328016896
+(occurs once; a code of guard1_C) increased by 1:
+  row_C_wrong.ndjson                                  0384f1f23c8d8366dd5211086c7f81a037c16913e19c84b846efa99af33bf63e
+
+Command (swarm/M190/replay_l4l.py, adapted from M191's swarm/M191/replay/kernels.py):
+  PATH=<abs lean-pressure/.lake/toolchain/bin>:$PATH LEAN_ABORT_ON_PANIC=1 lean4lean --import <abs export>
+  swarm/sw run M190 swarm/M190/replay_l4l.py lean-pressure/scratch/M190_replay/row_C.ndjson
+  swarm/sw run M190 swarm/M190/replay_l4l.py lean-pressure/scratch/M190_replay/row_{M,N}.ndjson
+  swarm/sw run M190 swarm/M190/replay_l4l.py lean-pressure/scratch/M190_replay/row_C_wrong.ndjson
+"lean4lean took <ms>" lines are lean4lean's own slow-declaration notes (times in ms), not errors.
+
+Output:
+export row_C.ndjson, 26302439 bytes, sha256 289e16c4bbf9d643db8ff84a3e1efe909242ee265323adb55762f8f97ed893b5
+  lean4lean exit 0  wall 5.51 s  output 2 lines
+  | checked 5707 declarations
+  | TIME wall 5.50 s, cpu 5.34+0.13 s, peak RSS 115348 KB
+lean4lean accepts every export
+export row_M.ndjson, 27783990 bytes, sha256 c45821cf1627b2bfe1bbdee8a9341b0327cd2569234b48f5743eb0501ef1b8a9
+  lean4lean exit 0  wall 12.61 s  output 4 lines
+  | [anonymous]:thmDecl _private.QS.Lib.RowLiftRowM.0.QS.RowLift.sum_M._proof_1_1: lean4lean took 5932
+  | [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsC32.0.QS.RowLift.deriv_C32_1._proof_1_1: lean4lean took 1464
+  | checked 5741 declarations
+  | TIME wall 12.60 s, cpu 11.68+0.85 s, peak RSS 593960 KB
+export row_N.ndjson, 33280149 bytes, sha256 1d1455778a12fce425e262b4cdb802a70f0e88d487863065a1ef48d0ec415e8f
+  lean4lean exit 0  wall 38.89 s  output 7 lines
+  | [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsQ2.0.QS.RowLift.deriv_Q2_4._proof_1_1: lean4lean took 2887
+  | [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsQ2.0.QS.RowLift.deriv_Q2_3._proof_1_1: lean4lean took 1093
+  | [anonymous]:thmDecl _private.QS.Lib.RowLiftRowN.0.QS.RowLift.sum_N._proof_1_1: lean4lean took 22105
+  | [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsM.0.QS.RowLift.deriv_M_1._proof_1_1: lean4lean took 3801
+  | [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsC.0.QS.RowLift.deriv_C_2._proof_1_1: lean4lean took 2390
+  | checked 5868 declarations
+  | TIME wall 38.89 s, cpu 33.61+5.08 s, peak RSS 1881568 KB
+lean4lean accepts every export
+export row_C_wrong.ndjson, 26302439 bytes, sha256 0384f1f23c8d8366dd5211086c7f81a037c16913e19c84b846efa99af33bf63e
+  lean4lean exit 1  wall 5.13 s  output 11 lines
+  | uncaught exception: at _private.QS.Lib.RowLiftRowC.0.QS.RowLift.sum_C._proof_1_1: (kernel) application type mismatch
+  |   [Error pretty printing expression: Unknown constant `ident`. Falling back to raw printer.]
+  |   id.{0} (Eq.{1} Bool (Decidable.decide (Eq.{1} Bool (QS.Cert.checkSum QS.RowLift.cert_C) Bool.true) (instDecidableEqBool (QS.Cert.checkSum QS.RowLift.cert_C) Bool.true)) Bool.true) (Eq.refl.{1} Bool
+  | argument has type
+  |   [Error pretty printing expression: Unknown constant `ident`. Falling back to raw printer.]
+  |   Eq.{1} Bool Bool.true Bool.true
+  | but function has type
+  |   [Error pretty printing expression: Unknown constant `ident`. Falling back to raw printer.]
+  |   (Eq.{1} Bool (Decidable.decide (Eq.{1} Bool (QS.Cert.checkSum QS.RowLift.cert_C) Bool.true) (instDecidableEqBool (QS.Cert.checkSum QS.RowLift.cert_C) Bool.true)) Bool.true) -> (Eq.{1} Bool (Decidabl
+  | Command exited with non-zero status 1
+  | TIME wall 5.12 s, cpu 5.05+0.04 s, peak RSS 108576 KB
+1 export(s) not accepted
+
+Summary
+  row_C        accept  5707 decls   5.5 s   0.12 GB
+  row_M        accept  5741 decls  12.6 s   0.59 GB   (sum_M 5.9 s)
+  row_N        accept  5868 decls  38.9 s   1.88 GB   (sum_N 22.1 s)
+  row_C_wrong  REJECT  application type mismatch at sum_C._proof_1_1, exit 1, 5.1 s

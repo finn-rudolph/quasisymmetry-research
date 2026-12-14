@@ -21,8 +21,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   See rounds/R24/LANES.md. Each lane has an automatic Astra xhigh referee
   via launch_research.sh. Check swarm/.state/codex_referee_<ID>.log
   before any manual intervention. Leave further C⁶ work aside.
-  - X169 on pairs finished 02:13, Astra xhigh referee running on 0–3.
-    M183's stronger referee extension still needs a referee grade.
+  - X169 reviewed 02:34. Use C1 for 8f47a28f, distinguish bare disk and
+    spacing constraints for d63ddb2c. See REVIEW.md, Important. Both
+    general versions of the analytic pair question remain open.
   - X170 reviewed 02:16. Close 0d9f7da2 negatively at merge, regular
     tube and fillings of B1 only. Partial restrictions on resonant bandwidth
     and 68692fe3. Preserve 4638890e and general 2.c, both open.
@@ -66,12 +67,15 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   smaller certificates and improvements over (N).
 
 - X171 merged 7e30846. Statements 41–44 and three witnesses frozen at 64c1fcc24b,
-  15 matching hashes, seven open proofs. X173 and M192 briefs prepared.
+  15 matching hashes, seven open proofs. M192 uses those statements.
   The Fable sandbox hides ~/.elan. ORCH reran the actual check twice, both
   passed. The launcher now supplies a private Lean toolchain to each worktree.
   See the proposed witness charts and conventions in X171/REVIEW.md.
 
-- M190 started 2026-12-14 00:20 EST. Opus xhigh, 12-15, 4 GB, 4 h, worktree. finite pressure identities and certificate performance. Opus xhigh proof pilot. Compare equivalent encodings and measure time and memory.
+- M190 merged 266129e, integrated check PASS with M191, X171 and X172.
+  All eleven draft data hashes match. No new sorry lemma or math gap.
+  lean4lean accepted the plain exports. The link to physical input rows
+  needs proof, see M190/result.md. M193 addresses cost of the guarded row N.
 
 - M191 merged 3cd6bd8, no new sorry or gap, verified check and the
   four-theorem comparator on saved exports, all six kernels. M191 §5
@@ -81,9 +85,18 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   All nine hashes matched 47742ae. See X172/REVIEW.md for proof suggestions.
   Seven paper statements, six witnesses and eleven definitions now frozen.
 
-- M192 started 2026-12-14 02:09 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. proofs of the two explicit fillings. Prove the resonant vacuum and varying-pressure witnesses from X171.
+- M192 merged 0f27fd0. Integrated check passes, both explicit X171
+  witnesses (resonant and varying) proved with only standard axioms.
 
-- X173 started 2026-12-14 02:18 EST. Astra xhigh, 4-7, 4 GB, 4 h, worktree. closed curves, periodic moments and magnetic time. Careful statements 08, 10 and 31. Fable 5.2 xhigh blind review queued.
+- X173 worktree, cores 4–7, Fable 5.2 xhigh reviewing since 02:32.
+  Writer b77534a, nine new rows for 08, 10, 31. Keep the M190 data rows
+  during the next freeze and merge, they are separate from X173.
+
+- M193 started 2026-12-14 02:36 EST. Opus xhigh, 12-15, 4 GB, 4 h, worktree. optimize the largest guarded pressure identity. Opus xhigh proof and replay benchmark. Keep the same inputs, guards and conclusion as M190.
+
+- X174 started 2026-12-14 02:36 EST. Astra xhigh, 0-3, 4 GB, 4 h, worktree. the axis extension and singular Hessian ranks. Careful statements 04–07 using the frozen angular action. Fable 5.2 xhigh blind review queued.
+
+- M194 started 2026-12-14 02:47 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. the angular defect argument on a given action. Proof of companion 03 on the frozen definitions, including zero speed.
 
 ## Round 23
 
@@ -211,4 +224,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X172 (Astra), M192 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X175 (Astra), M195 (Claude), S7 (strategy agents), Q6 (checking agents).

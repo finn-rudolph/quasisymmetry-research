@@ -1,0 +1,11 @@
+M190 kernel type-checking time per declaration (lake env lean -Dprofiler=true, threshold 10-50 ms), 14 Dec 2026 01:56 EST.
+sum checks (checkSum, decide +kernel):    product terms   kernel time   per product term
+  sum_C                                     2,251           0.55 s        0.24 ms
+  sum_M                                    15,470           5.41 s        0.35 ms
+  sum_N                                    52,499          20.0 s         0.38 ms
+derivation checks (checkDeriv, 19 rate components):  output terms   kernel time
+  deriv_Q2_1 / _2 / _3 / _4                 104 / 272 / 566 / 1,189      0.09 / 0.38 / 0.92 / 1.94 s
+  deriv_C32_1                               1,084                         2.08 s
+  deriv_C_1 / _2                            641 / 1,571                   0.90 / 2.67 s
+  deriv_M_1                                 2,231                         3.26 s
+support checks (suppOk):                    19-48 ms each

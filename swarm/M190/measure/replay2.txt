@@ -1,0 +1,30 @@
+== rowC nanoda
+Checked 6383 declarations with no typechecker errors, 1 pretty printer errors: [
+elapsed 2.45 s user 2.37 s maxrss 73432 KB
+== rowC con-leche
+con-leche: accepted 5687 declarations (--verified)
+elapsed 6.45 s user 9.82 s maxrss 177188 KB
+== rowC con-ron
+con-ron: accepted 5687 declarations (--verified)
+elapsed 9.00 s user 12.54 s maxrss 294028 KB
+== rowM nanoda
+Checked 6417 declarations with no typechecker errors, 1 pretty printer errors: [
+elapsed 5.86 s user 5.53 s maxrss 400500 KB
+== rowM con-leche
+con-leche: accepted 5721 declarations (--verified)
+elapsed 15.15 s user 19.55 s maxrss 725656 KB
+== rowM con-ron
+con-ron: accepted 5721 declarations (--verified)
+elapsed 18.00 s user 22.20 s maxrss 1094176 KB
+== disk nanoda
+Checked 3199 declarations with no typechecker errors, 1 pretty printer errors: [
+elapsed 0.86 s user 0.83 s maxrss 27976 KB
+== disk con-leche
+con-leche: accepted 2745 declarations (--verified)
+elapsed 3.04 s user 4.49 s maxrss 85144 KB
+== disk con-ron
+con-ron: accepted 2745 declarations (--verified)
+elapsed 4.52 s user 5.87 s maxrss 156620 KB
+QS.Lib.RowLiftRowM               elapsed 13.13 s user 6.15 s maxrss 2302132 KB
+QS.Lib.DiskTerminal              elapsed 5.55 s user 1.92 s maxrss 1763612 KB
+QS.Lib.DiskReducedIncrement      elapsed 5.02 s user 1.59 s maxrss 1755656 KB
