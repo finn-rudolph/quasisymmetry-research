@@ -265,6 +265,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M235 started 2026-12-14 14:24 EST. Opus xhigh, 12-13, 4 GB, 5 h, worktree. propagation of rotation on the regular interval. Derive 35 from the two join statements 33 and 34 and prove the finite rotation conclusions.
 
+- M230 started 2026-12-14 14:29 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. the trace identity on the magnetic axis. Prove the core trace lemma for 09 and isolate the reusable field identities.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
