@@ -65,7 +65,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   smaller certificates and improvements over (N).
 
 - X171 merged 7e30846. Statements 41–44 and three witnesses frozen at 64c1fcc24b,
-  15 matching hashes, seven open proofs. X172, X173 and M192 briefs prepared.
+  15 matching hashes, seven open proofs. X173 and M192 briefs prepared.
   The Fable sandbox hides ~/.elan. ORCH reran the actual check twice, both
   passed. The launcher now supplies a private Lean toolchain to each worktree.
   See the proposed witness charts and conventions in X171/REVIEW.md.
@@ -76,9 +76,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   four-theorem comparator on saved exports, all six kernels. M191 §5
   proposes an eight-row determinant test. This pilot covers part of 34.
 
-- X172 worktree, cores 8–11, Fable 5.2 xhigh reviewing since 01:47.
-  Writer 47742ae. Nine draft rows, three mathematical statements 01–03 and
-  three witness statements. Merge after faithful review and package checks.
+- X172 merged 9c36a43. Statements 01–03 and three witnesses frozen.
+  All nine hashes matched 47742ae. See X172/REVIEW.md for proof suggestions.
+  Seven paper statements, six witnesses and eleven definitions now frozen.
 
 ## Round 23
 
