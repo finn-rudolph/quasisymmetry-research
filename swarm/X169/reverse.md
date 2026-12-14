@@ -287,7 +287,7 @@ $$
 But the last line through $x=16$ is bounded in absolute value
 by
 $$
-    .045(2.32+2\cdot.60)/(8+2-.63-4.4-1-1.87)<.070 ,
+    .045(2.32+2\cdot.60)/(8+2-.43-4.4-1-1.87)<.070 ,
 $$
 using $|d|\le e^x,\ |W|\le2e^x$ from §2. The rest, including
 the terminal term, costs less than $.001$. Indeed the first
@@ -452,4 +452,11 @@ quadratic forcing, since in the latter case there is just
 one pair of positive indices adding to $(-5,2)$.
 Bending divided by $\eta^2$ vanishes. These are the two
 impossible alternatives of §1.
+
+
+Additional arithmetic verification is in [bounds_check.py](bounds_check.py)
+with [Arb log](bounds_check.txt). In particular the upper estimate
+for the low-case future integral through 16 uses the local upper
+slope **.43** from (3). Using the global .63 instead would give
+a bound below .076, still sufficient for the contradiction.
 
