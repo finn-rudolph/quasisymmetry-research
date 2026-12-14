@@ -48,17 +48,69 @@ theorem PreferredLeaf_meridian : ∀ (U Γ : Set E3) (B : E3 → E3) (p s : E3 �
 
 /-! ### Windings and arguments -/
 
+/-- No multiple of `2π` lies strictly between two consecutive ones. -/
+theorem PreferredAngle_half {k k₀ : ℤ} (h : (k : ℝ) * (2 * π) = ((k₀ : ℝ) + 1 / 2) * (2 * π)) :
+    False := by
+  have hπ : (2 * π) ≠ 0 := by positivity
+  have h1 : (k : ℝ) = k₀ + 1 / 2 := mul_right_cancel₀ hπ h
+  have h2 : ((2 * k : ℤ) : ℝ) = ((2 * k₀ + 1 : ℤ) : ℝ) := by push_cast; linarith
+  have h3 : 2 * k = 2 * k₀ + 1 := by exact_mod_cast h2
+  omega
+
 /-- A continuous function on `[0, L]` with values in `2πℤ` is constant. -/
 theorem PreferredAngle_const {f : ℝ → ℝ} {L : ℝ} (hL : 0 ≤ L) (hf : ContinuousOn f (Set.Icc 0 L))
-    (hint : ∀ v ∈ Set.Icc 0 L, ∃ k : ℤ, f v = k * (2 * π)) : f L = f 0 := sorry
+    (hint : ∀ v ∈ Set.Icc 0 L, ∃ k : ℤ, f v = k * (2 * π)) : f L = f 0 := by
+  obtain ⟨k₀, hk₀⟩ := hint 0 ⟨le_rfl, hL⟩
+  obtain ⟨kL, hkL⟩ := hint L ⟨hL, le_rfl⟩
+  by_contra hne
+  have hk : k₀ ≠ kL := by rintro rfl; exact hne (by rw [hkL, hk₀])
+  rcases lt_or_gt_of_ne hk with hlt | hgt
+  · have hlt' : (k₀ : ℝ) + 1 ≤ kL := by exact_mod_cast hlt
+    have hmem : ((k₀ : ℝ) + 1 / 2) * (2 * π) ∈ Set.Icc (f 0) (f L) := by
+      rw [hk₀, hkL]
+      constructor <;> nlinarith [pi_pos]
+    obtain ⟨v, hv, hfv⟩ := intermediate_value_Icc hL hf hmem
+    obtain ⟨k, hk'⟩ := hint v hv
+    rw [hk'] at hfv
+    exact PreferredAngle_half hfv
+  · have hgt' : (kL : ℝ) + 1 ≤ k₀ := by exact_mod_cast hgt
+    have hmem : ((kL : ℝ) + 1 / 2) * (2 * π) ∈ Set.Icc (f L) (f 0) := by
+      rw [hk₀, hkL]
+      constructor <;> nlinarith [pi_pos]
+    obtain ⟨v, hv, hfv⟩ := intermediate_value_Icc' hL hf hmem
+    obtain ⟨k, hk'⟩ := hint v hv
+    rw [hk'] at hfv
+    exact PreferredAngle_half hfv
 
 /-- Two polar representations of one point have angles differing by a multiple of `2π`. -/
 theorem PreferredAngle_eq {ρ ρ' a a' : ℝ} (hρ : 0 < ρ) (hρ' : 0 < ρ')
     (h : ((ρ * cos a, ρ * sin a) : ℝ × ℝ) = (ρ' * cos a', ρ' * sin a')) :
-    ∃ k : ℤ, a - a' = k * (2 * π) := sorry
+    ∃ k : ℤ, a - a' = k * (2 * π) := by
+  have h1 : ρ * cos a = ρ' * cos a' := congrArg Prod.fst h
+  have h2 : ρ * sin a = ρ' * sin a' := congrArg Prod.snd h
+  have e1 := sin_sq_add_cos_sq a
+  have e2 := sin_sq_add_cos_sq a'
+  have hsq : ρ ^ 2 = ρ' ^ 2 := by
+    linear_combination (ρ * cos a + ρ' * cos a') * h1 + (ρ * sin a + ρ' * sin a') * h2 -
+      ρ ^ 2 * e1 + ρ' ^ 2 * e2
+  have hρρ : ρ = ρ' := (pow_left_inj₀ hρ.le hρ'.le two_ne_zero).1 hsq
+  subst hρρ
+  have hc : cos a = cos a' := mul_left_cancel₀ hρ.ne' h1
+  have hs : sin a = sin a' := mul_left_cancel₀ hρ.ne' h2
+  obtain ⟨k, hk⟩ := Real.Angle.angle_eq_iff_two_pi_dvd_sub.1 (Real.Angle.cos_sin_inj hc hs)
+  exact ⟨k, by rw [hk]; ring⟩
 
 theorem PreferredWinding_unique {h : ℝ → ℝ × ℝ} {k k' : ℤ} (hk : HasWinding h k)
-    (hk' : HasWinding h k') : k = k' := sorry
+    (hk' : HasWinding h k') : k = k' := by
+  obtain ⟨-, -, a, ha, hinc, hrep⟩ := hk
+  obtain ⟨-, -, a', ha', hinc', hrep'⟩ := hk'
+  have h2π : (0 : ℝ) ≤ 2 * π := by positivity
+  have hconst := PreferredAngle_const (f := fun u => a u - a' u) h2π (ha.sub ha') (fun u hu => by
+    obtain ⟨ρ, hρ, h1⟩ := hrep u hu
+    obtain ⟨ρ', hρ', h1'⟩ := hrep' u hu
+    exact PreferredAngle_eq hρ hρ' (h1.symm.trans h1'))
+  have : (k : ℝ) * (2 * π) = (k' : ℝ) * (2 * π) := by linarith
+  exact_mod_cast mul_right_cancel₀ (by positivity : (2 * π) ≠ 0) this
 
 /-- A nonvanishing doubly periodic planar map has a continuous argument with integral periods. -/
 theorem PreferredArgument_exists {g : ℝ × ℝ → ℝ × ℝ} (hg : Continuous g) (h0 : ∀ u, g u ≠ 0)
@@ -75,7 +127,18 @@ theorem PreferredArgument_winding {g : ℝ × ℝ → ℝ × ℝ} {A : ℝ × �
     (hrep : ∀ u, ∃ ρ : ℝ, 0 < ρ ∧ g u = (ρ * cos (A u), ρ * sin (A u)))
     (hlat : ∀ (u : ℝ × ℝ) (a b : ℤ), A (u + ((a : ℝ) * (2 * π), (b : ℝ) * (2 * π))) =
       A u + ((a * k₁ + b * k₂ : ℤ) : ℝ) * (2 * π))
-    (a b : ℤ) : HasWinding (fun τ => g ((a : ℝ) * τ, (b : ℝ) * τ)) (a * k₁ + b * k₂) := sorry
+    (a b : ℤ) : HasWinding (fun τ => g ((a : ℝ) * τ, (b : ℝ) * τ)) (a * k₁ + b * k₂) := by
+  have hline : Continuous fun τ : ℝ => ((a : ℝ) * τ, (b : ℝ) * τ) := by fun_prop
+  refine ⟨(hg.comp hline).continuousOn, ?_, fun τ => A ((a : ℝ) * τ, (b : ℝ) * τ),
+    (hA.comp hline).continuousOn, ?_, fun u _ => hrep _⟩
+  · have h := hper 0 a b
+    simp only [zero_add] at h
+    simp only [mul_zero, h]
+    rfl
+  · have h := hlat 0 a b
+    simp only [zero_add] at h
+    simp only [mul_zero, h, Prod.mk_zero_zero]
+    ring
 
 /-- Along a path that turns a nonvanishing map `w` times, the argument gains `w` turns. -/
 theorem PreferredArgument_pairing {g : ℝ × ℝ → ℝ × ℝ} {A : ℝ × ℝ → ℝ} {k₁ k₂ : ℤ}
@@ -87,12 +150,51 @@ theorem PreferredArgument_pairing {g : ℝ × ℝ → ℝ × ℝ} {A : ℝ × �
     (hc1 : c (2 * π) = ((p : ℝ) * (2 * π), (q : ℝ) * (2 * π)))
     (hrot : ∀ v ∈ Set.Icc 0 (2 * π), g (c v) =
       (cos (w * v) * (g 0).1 - sin (w * v) * (g 0).2, sin (w * v) * (g 0).1 + cos (w * v) * (g 0).2)) :
-    p * k₁ + q * k₂ = w := sorry
+    p * k₁ + q * k₂ = w := by
+  obtain ⟨ρ₀, hρ₀, h₀⟩ := hrep 0
+  have h2π : (0 : ℝ) ≤ 2 * π := by positivity
+  have hfc : ContinuousOn (fun v => A (c v) - (A 0 + (w : ℝ) * v)) (Set.Icc 0 (2 * π)) :=
+    (hA.comp_continuousOn hc).sub (by fun_prop)
+  have hconst := PreferredAngle_const h2π hfc (fun v hv => by
+    obtain ⟨ρ, hρ, h1⟩ := hrep (c v)
+    refine PreferredAngle_eq hρ hρ₀ ?_
+    rw [← h1, hrot v hv, h₀, cos_add, sin_add]
+    ext <;> simp only <;> ring)
+  simp only [hc0, mul_zero, add_zero, sub_self] at hconst
+  rw [hc1] at hconst
+  have h := hlat 0 p q
+  simp only [zero_add] at h
+  rw [h] at hconst
+  have : ((p * k₁ + q * k₂ : ℤ) : ℝ) * (2 * π) = (w : ℝ) * (2 * π) := by linarith
+  exact_mod_cast mul_right_cancel₀ (by positivity : (2 * π) ≠ 0) this
 
 /-- A periodic waveform constant along a continuous phase that gains a full period is constant. -/
 theorem PreferredPhase_const {b : ℝ → ℝ} (hb : Function.Periodic b (2 * π)) {f : ℝ → ℝ} {L : ℝ}
     (hL : 0 ≤ L) (hf : ContinuousOn f (Set.Icc 0 L)) (hconst : ∀ v ∈ Set.Icc 0 L, b (f v) = b (f 0))
-    (hjump : 2 * π ≤ |f L - f 0|) : ∀ x y, b x = b y := sorry
+    (hjump : 2 * π ≤ |f L - f 0|) : ∀ x y, b x = b y := by
+  have hπ : (0 : ℝ) < 2 * π := by positivity
+  suffices h : ∀ x, b x = b (f 0) by intro x y; rw [h x, h y]
+  intro x
+  rcases le_or_gt (f 0) (f L) with hle | hlt
+  · rw [abs_of_nonneg (by linarith)] at hjump
+    set n : ℤ := ⌊(x - f 0) / (2 * π)⌋
+    have h1 := Int.floor_le ((x - f 0) / (2 * π))
+    have h2 := Int.lt_floor_add_one ((x - f 0) / (2 * π))
+    rw [le_div_iff₀ hπ] at h1
+    rw [div_lt_iff₀ hπ] at h2
+    obtain ⟨v, hv, hfv⟩ := intermediate_value_Icc hL hf
+      (show x - n * (2 * π) ∈ Set.Icc (f 0) (f L) from ⟨by linarith, by nlinarith⟩)
+    rw [← hb.sub_int_mul_eq n, ← hfv, hconst v hv]
+  · rw [abs_of_neg (by linarith)] at hjump
+    set n : ℤ := ⌈(x - f 0) / (2 * π)⌉
+    have h1 := Int.le_ceil ((x - f 0) / (2 * π))
+    have h2 : (n : ℝ) - 1 < (x - f 0) / (2 * π) := by
+      linarith [Int.ceil_lt_add_one ((x - f 0) / (2 * π))]
+    rw [div_le_iff₀ hπ] at h1
+    rw [lt_div_iff₀ hπ] at h2
+    obtain ⟨v, hv, hfv⟩ := intermediate_value_Icc' hL hf
+      (show x - n * (2 * π) ∈ Set.Icc (f L) (f 0) from ⟨by nlinarith, by linarith⟩)
+    rw [← hb.sub_int_mul_eq n, ← hfv, hconst v hv]
 
 /-! ### Lifting through a chart -/
 
@@ -119,34 +221,104 @@ theorem PreferredChart_remark {S : Set E3} {B : E3 → E3} {s : E3 → ℝ} {X :
 
 /-! ### Rotations and the two projections -/
 
+theorem PreferredRot_coord (e : E3) (v : ℝ) (y : E3) (i : Fin 3) :
+    rotateVector e v y i =
+      cos v * y i + sin v * cross e y i + (1 - cos v) * inner ℝ y e * e i := by
+  simp only [rotateVector, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
+
+theorem PreferredUnit_coords {e : E3} (he : ‖e‖ = 1) : e 0 ^ 2 + e 1 ^ 2 + e 2 ^ 2 = 1 := by
+  rw [← norm_sq_eq_coords, he, one_pow]
+
 theorem PreferredRot_norm {e : E3} (he : ‖e‖ = 1) (v : ℝ) (y : E3) :
-    ‖rotateVector e v y‖ = ‖y‖ := sorry
+    ‖rotateVector e v y‖ = ‖y‖ := by
+  have he' := PreferredUnit_coords he
+  have hcs := sin_sq_add_cos_sq v
+  have h2 : ‖rotateVector e v y‖ ^ 2 = ‖y‖ ^ 2 := by
+    rw [norm_sq_eq_coords, norm_sq_eq_coords]
+    simp only [PreferredRot_coord, cross_coord0, cross_coord1, cross_coord2, inner_eq_coords]
+    linear_combination
+      ((y 0 ^ 2 + y 1 ^ 2 + y 2 ^ 2) - (y 0 * e 0 + y 1 * e 1 + y 2 * e 2) ^ 2) * hcs +
+      (sin v ^ 2 * (y 0 ^ 2 + y 1 ^ 2 + y 2 ^ 2) +
+        (1 - cos v) ^ 2 * (y 0 * e 0 + y 1 * e 1 + y 2 * e 2) ^ 2) * he'
+  exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 h2
+
+theorem PreferredRot_inner {e : E3} (he : ‖e‖ = 1) (v : ℝ) (y : E3) :
+    inner ℝ (rotateVector e v y) e = inner ℝ y e := by
+  have he' := PreferredUnit_coords he
+  simp only [inner_eq_coords, PreferredRot_coord, cross_coord0, cross_coord1, cross_coord2]
+  linear_combination (1 - cos v) * (y 0 * e 0 + y 1 * e 1 + y 2 * e 2) * he'
+
+theorem PreferredRot_sub {e : E3} (he : ‖e‖ = 1) (v : ℝ) (y : E3) :
+    rotateVector e v (y - inner ℝ y e • e) = rotateVector e v y - inner ℝ y e • e := by
+  have he' := PreferredUnit_coords he
+  apply eq_of_coords <;>
+    simp only [PreferredRot_coord, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul, cross_coord0,
+      cross_coord1, cross_coord2, inner_eq_coords]
+  · linear_combination (-(y 0 * e 0 + y 1 * e 1 + y 2 * e 2) * (1 - cos v) * e 0) * he'
+  · linear_combination (-(y 0 * e 0 + y 1 * e 1 + y 2 * e 2) * (1 - cos v) * e 1) * he'
+  · linear_combination (-(y 0 * e 0 + y 1 * e 1 + y 2 * e 2) * (1 - cos v) * e 2) * he'
 
 theorem PreferredRot_core {o e : E3} (he : ‖e‖ = 1) (r v : ℝ) (x : E3) :
-    coreProjection o e r (rotatePoint o e v x) = coreProjection o e r x := sorry
+    coreProjection o e r (rotatePoint o e v x) = coreProjection o e r x := by
+  simp only [coreProjection, rotatePoint, add_sub_cancel_left]
+  rw [PreferredRot_inner he, ← PreferredRot_sub he, PreferredRot_norm he]
 
 theorem PreferredRot_azimuth {o e d : E3} (he : ‖e‖ = 1) (hd : inner ℝ d e = 0) (v : ℝ) (x : E3) :
     azimuthProjection o e d (rotatePoint o e v x) =
       (cos v * (azimuthProjection o e d x).1 - sin v * (azimuthProjection o e d x).2,
-        sin v * (azimuthProjection o e d x).1 + cos v * (azimuthProjection o e d x).2) := sorry
+        sin v * (azimuthProjection o e d x).1 + cos v * (azimuthProjection o e d x).2) := by
+  have he' := PreferredUnit_coords he
+  rw [inner_eq_coords] at hd
+  simp only [azimuthProjection, rotatePoint, add_sub_cancel_left]
+  set y := x - o
+  refine Prod.ext ?_ ?_ <;>
+    simp only [inner_eq_coords, PreferredRot_coord, cross_coord0, cross_coord1, cross_coord2]
+  · linear_combination (1 - cos v) * (y 0 * e 0 + y 1 * e 1 + y 2 * e 2) * hd
+  · linear_combination sin v * (y 0 * d 0 + y 1 * d 1 + y 2 * d 2) * he' -
+      sin v * (y 0 * e 0 + y 1 * e 1 + y 2 * e 2) * hd
 
-theorem PreferredRot_continuous (o e x : E3) : Continuous fun v : ℝ => rotatePoint o e v x := sorry
+theorem PreferredRot_continuous (o e x : E3) : Continuous fun v : ℝ => rotatePoint o e v x := by
+  unfold rotatePoint rotateVector
+  fun_prop
 
-theorem PreferredRot_two_pi (o e x : E3) : rotatePoint o e (2 * π) x = x := sorry
+theorem PreferredRot_two_pi (o e x : E3) : rotatePoint o e (2 * π) x = x := by
+  simp [rotatePoint, rotateVector]
 
-theorem PreferredCore_continuous (o e : E3) (r : ℝ) : Continuous (coreProjection o e r) := sorry
+theorem PreferredCore_continuous (o e : E3) (r : ℝ) : Continuous (coreProjection o e r) := by
+  unfold coreProjection
+  fun_prop
 
-theorem PreferredAzimuth_continuous (o e d : E3) : Continuous (azimuthProjection o e d) := sorry
+theorem PreferredAzimuth_continuous (o e d : E3) : Continuous (azimuthProjection o e d) := by
+  unfold azimuthProjection
+  fun_prop
 
 theorem PreferredCore_ne_zero {Γ : Set E3} {o e : E3} {r : ℝ} (hΓ : IsAxisCircle Γ o e r)
-    {x : E3} (hx : x ∉ Γ) : coreProjection o e r x ≠ 0 := sorry
+    {x : E3} (hx : x ∉ Γ) : coreProjection o e r x ≠ 0 := by
+  intro h
+  apply hx
+  rw [hΓ.2.2]
+  simp only [coreProjection, Prod.mk_eq_zero] at h
+  obtain ⟨h1, h2⟩ := h
+  rw [h2, zero_smul, sub_zero, sub_eq_zero] at h1
+  exact ⟨h2, h1⟩
 
 theorem PreferredCircle_neg {Γ : Set E3} {o e : E3} {r : ℝ} (h : IsAxisCircle Γ o e r) :
     IsAxisCircle Γ o (-e) r := by
   simpa only [IsAxisCircle, norm_neg, inner_neg_right, neg_eq_zero] using h
 
 theorem PreferredRotation_neg {U Γ : Set E3} {B : E3 → E3} {s : E3 → ℝ} {I : Set ℝ} {o e : E3}
-    (h : IsRotationSymmetry U Γ B s I o e) : IsRotationSymmetry U Γ B s I o (-e) := sorry
+    (h : IsRotationSymmetry U Γ B s I o e) : IsRotationSymmetry U Γ B s I o (-e) := by
+  have hV : ∀ v, rotateVector (-e) v = rotateVector e (-v) := by
+    intro v; funext y
+    simp only [rotateVector, cos_neg, sin_neg, cross_neg_left', inner_neg_right, neg_smul,
+      smul_neg, mul_neg, neg_neg]
+  have hP : ∀ v, rotatePoint o (-e) v = rotatePoint o e (-v) := by
+    intro v; funext x
+    simp only [rotatePoint, hV]
+  intro v
+  obtain ⟨h1, h2, h3⟩ := h (-v)
+  exact ⟨by rw [hP]; exact h1, fun x hx => by rw [hP, hV]; exact h2 x hx,
+    fun t ht => by rw [hP]; exact h3 t ht⟩
 
 /-- On the circle the field is a nonzero multiple of the tangent `e × d`. -/
 theorem PreferredAxis_field {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {o e : E3}
@@ -156,7 +328,15 @@ theorem PreferredAxis_field {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {
 /-- A unit vector normal to `e`, taken from the circle. -/
 theorem PreferredAxis_direction {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {o e : E3}
     {r : ℝ} (hF : IsAngularFilling U Γ B p s I) (hΓ : IsAxisCircle Γ o e r) :
-    ∃ d : E3, ‖d‖ = 1 ∧ inner ℝ d e = 0 := sorry
+    ∃ d : E3, ‖d‖ = 1 ∧ inner ℝ d e = 0 := by
+  obtain ⟨-, γ, L, -, hrange, -⟩ := hF.axis
+  have hx : γ 0 ∈ Γ := hrange ▸ Set.mem_range_self 0
+  rw [hΓ.2.2] at hx
+  obtain ⟨hx1, hx2⟩ := hx
+  have hr := hΓ.2.1
+  refine ⟨r⁻¹ • (γ 0 - o), ?_, ?_⟩
+  · rw [norm_smul, hx2, norm_inv, Real.norm_eq_abs, abs_of_pos hr, inv_mul_cancel₀ hr.ne']
+  · rw [real_inner_smul_left, hx1, mul_zero]
 
 /-! ### Integer algebra -/
 
