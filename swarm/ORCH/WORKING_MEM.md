@@ -79,7 +79,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–05, 08 and 31. Witnesses 01–04, 08, 10, 41 (two) and 43 proved.
   Ordinary check PASS, 6,925 declarations on 2815c45. Six-kernel checks
-  passed 01–05, 08 and all nine witnesses so far. See their evidence files.
+  passed 01–05, 08, 31 and all nine witnesses so far. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -263,8 +263,10 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   the 30 per-file logs in swarm/M209/scratch/paired and a note in INBOX.
   M209/fastcmp and fastone first setup failed before measurements
   (no QS.lean). Retried 33062437, 38, 40–45 on node1911 at 09:13.
-  M209/fastcmp 33062437 passed. Transferred 48 stripped logs. Get
-  the four remaining fastcmp and all three fastone logs, avoid build-*.
+  M209/fastcmp all five passed. Transferred all 78 stripped logs.
+  M209/fastone 33062443 passed on node1911. 33062444–45 moved
+  together to node2437 for 32 GiB, plus 16 GiB control 33066385.
+  Get the 4 fastone logs and resume M209. sacct can lag by 20 minutes.
   M213/stages 33061312 on ef7444c. A, Pu, Pv passed, B deterministic
   timeout. Sent stage logs to worktree. Diagnostic 33062416 passed
   with 4 million heartbeats (232 s, 27.8 GiB). M213/full_check 33064148
