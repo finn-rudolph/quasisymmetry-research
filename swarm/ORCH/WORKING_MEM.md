@@ -60,6 +60,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   vacuum imports. The user asked for time and memory estimates, costs of
   smaller certificates and improvements over (N).
 
+- X171 started 2026-12-13 23:39 EST. Astra xhigh, 12-15, 2 GB, 4 h, worktree. public statements of smooth pressure rigidity. Fable 5.2 xhigh blind review queued.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a

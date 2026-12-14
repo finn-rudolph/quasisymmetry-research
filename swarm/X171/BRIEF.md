@@ -43,3 +43,8 @@ Run `swarm/sw lean-pressure X171 check.sh`. Commit named pressure files in your
 worktree and use `swarm/sw sync X171` for your lane files. Leave a clean checkout.
 An independent fresh Fable reviewer will translate the statements back from
 Lean before reading this brief, the English and the source material.
+
+## Setup
+
+Astra xhigh, 12-15, 2 GB, worktree `~/Code/mhd_wt/X171`. Time limit
+4 hours from 2026-12-13 23:39 EST.
