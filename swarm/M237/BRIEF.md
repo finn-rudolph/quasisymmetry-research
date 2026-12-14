@@ -11,6 +11,7 @@ Prove [41](../../lean-pressure/statements/AngularRigidity.md),
 Read the [conceptual dependencies](../../lean-pressure/DEPENDENCIES.md),
 the [X171 review](../X171/REVIEW.md), the statement and source audits
 for 05–06, 11, 16, 30, 35, 40, and [X185's application to 41](../X185/result.md).
+Read [M235](../M235/result.md) on the tube lemma in PropagateCore.
 Check the use of the branch conclusions and the quantifiers carefully.
 Include the symmetry of the axis and the union with the regular band.
 
@@ -26,3 +27,8 @@ module and the work of other lanes untouched. State precisely what each
 remaining open lemma needs and how it is used. Report any mathematical
 issue promptly. Run `swarm/sw lean-pressure M237 check.sh`, commit named
 files and use `swarm/sw sync M237` for the lane files.
+
+## Setup
+
+Opus xhigh, 8-11, 4 GB, worktree `~/Code/mhd_wt/M237`. Time limit
+5 hours from 2026-12-14 15:28 EST.

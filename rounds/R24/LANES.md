@@ -1,4 +1,4 @@
-Last updated 2026-12-14 14:49 by the orchestrator
+Last updated 2026-12-14 15:58 by the orchestrator
 
 # Round 24: lanes
 
@@ -37,13 +37,11 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-M236 reserved for [the meridian PDE of the 09 witness](../../swarm/M236/BRIEF.md), Opus xhigh.
+M240 reserved for [the resonant band in 32](../../swarm/M240/BRIEF.md), Opus xhigh.
 
-M237 reserved for [the assembly of 41](../../swarm/M237/BRIEF.md), Opus xhigh after 40 is frozen.
+M241 reserved for [the circular axis implication of 40](../../swarm/M241/BRIEF.md), Opus xhigh.
 
-M238 reserved for [the preferred helicity of 42](../../swarm/M238/BRIEF.md), Opus xhigh.
-
-Next free IDs: M239 (Claude), X187 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M242 (Claude), X187 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -110,10 +108,14 @@ this table: the ID in the first column, the State in the last, starting with END
 | M226 | assembling circularity at rank one | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 12:54, 5 h | ENDED. [16 derived from 08 and open 12–15](../../swarm/M226/result.md). Opus 97 turns, 1,741,825 ms, $4.61 reported. |
 | M229 | the bracket in the zero Hessian moment equations | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 13:25, 5 h | ENDED. [Bracket in 09 proved](../../swarm/M229/result.md). Opus 97 turns, 2,114,710 ms, $6.64 reported. |
 | M223 | the shear flow examples for magnetic time analyticity | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 13:28, 5 h | ENDED. [Witness 31 proved](../../swarm/M223/result.md). [Six kernels accepted all four witnesses in 31 and 36–38](../../swarm/M223/evidence/replay.txt). Opus 42 turns, 1,583,323 ms, $2.07 reported. |
-| M231 | the transverse kernel in the rank one disk | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 13:57, 5 h | ENDED. Periodic part of 13 proved. Two local lemmas open. Integration pending. Opus 105 turns, 2,326,965 ms, $9.93 reported. Astra review 2,864,947 tokens. |
-| M232 | local rigidity for a mixed cubic | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 14:02, 5 h | RUNNING. [Brief](../../swarm/M232/BRIEF.md). Prove 14 on an arbitrary open interval, including the quartic equality case. |
-| X185 | the zero Hessian rotation and the circular core theorem | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 14:09, 5 h | REVIEWING. Drafts 39–40 and witnesses at 88bbb5f. Astra 13,841,504 tokens. Fable 5.2 xhigh since 14:25. |
+| M231 | the transverse kernel in the rank one disk | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 13:57, 5 h | ENDED. [Periodic part of 13 proved](../../swarm/M231/REVIEW.md). Two local lemmas open. Opus 105 turns, 2,326,965 ms, $9.93 reported. Astra review 2,864,947 tokens. |
+| M232 | local rigidity for a mixed cubic | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 14:02, 5 h | ENDED. Reduction of 14 accepted. Five local lemmas open. Integration pending. New draft data row. Opus 234 turns, 6,093,510 ms, $22.91 reported. Astra review 4,575,640 tokens. |
+| X185 | the zero Hessian rotation and the circular core theorem | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 14:09, 5 h | ENDED. [39–40 frozen](../../swarm/X185/REVIEW.md). Two witnesses proved. [Both witnesses passed all six kernels](../../swarm/X185/evidence/replay.txt). Quartic one depends on the 09 witness. Astra 13,841,504 tokens. Fable 5.2 xhigh 142 turns, 2,273,172 ms, $18.02 cumulative. |
 | M233 | the binormal slice without the mixed cubic | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 14:13, 5 h | RUNNING. [Brief](../../swarm/M233/BRIEF.md). Prove the periodic and physical implications of 15, including a flat minimum. |
-| M235 | propagation of rotation on the regular interval | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-14 14:24, 5 h | RUNNING. [Brief](../../swarm/M235/BRIEF.md). Derive 35 from the two join statements 33 and 34 and prove the finite rotation conclusions. |
-| M230 | the trace identity on the magnetic axis | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 14:29, 5 h | RUNNING. [Brief](../../swarm/M230/BRIEF.md). Prove the core trace lemma for 09 and isolate the reusable field identities. |
+| M235 | propagation of rotation on the regular interval | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-14 14:24, 5 h | ENDED. [35 derived from 33 and 34](../../swarm/M235/result.md). Opus 56 turns, 2,083,486 ms, $3.98 reported. |
+| M230 | the trace identity on the magnetic axis | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 14:29, 5 h | ENDED. [Trace identity in 09 proved](../../swarm/M230/result.md). Opus 123 turns, 3,444,783 ms, $13.28 reported. |
 | M234 | coefficient construction at a place over infinity | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 14:49, 5 h | RUNNING. [Brief](../../swarm/M234/BRIEF.md). Prove the remaining coefficient lemma of 10 using the corrected nonzero hypothesis. |
+| M236 | the meridian equation for the signed example | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-14 15:01, 5 h | RUNNING. [Brief](../../swarm/M236/BRIEF.md). Construct the smooth local label with the specified Hessian needed by the 09 and 39 examples. |
+| M238 | the preferred marking and helicity | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-14 15:06, 5 h | RUNNING. [Brief](../../swarm/M238/BRIEF.md). Derive 42 with existence of a preferred marking and the winding identity in every chart. |
+| M237 | the assembly of angular rigidity | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 15:28, 5 h | ENDED. 41 assembled with open antecedents. Integration pending. Opus 61 turns, 1,336,980 ms, $3.69 reported. |
+| M239 | the force-free multiplier and joint conclusion | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 15:52, 5 h | RUNNING. [Brief](../../swarm/M239/BRIEF.md). Prove 43 and the full implication of 44 from 41–43 with each antecedent explicit. |

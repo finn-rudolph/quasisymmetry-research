@@ -81,15 +81,15 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 ### Pressure proof progress
 
-- 42/44 frozen. See lean-pressure/STATEMENTS.md and rounds/R24/LANES.md.
+- 44/44 frozen, 136 files. Data rows (37) still draft. See lean-pressure/STATEMENTS.md and rounds/R24/LANES.md.
   X171 41–44, X172 01–03, X173 08, 10 and 31, X174 04–07, X175 17–19,
-  X176 09 and 11, X177 12–16, X178 20–23, X179 24–26, X180 27–28, X181 29–30, X182 32–33, X183 34–35, X184 36–38.
+  X176 09 and 11, X177 12–16, X178 20–23, X179 24–26, X180 27–28, X181 29–30, X182 32–33, X183 34–35, X184 36–38, X185 39–40.
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–08 and 31. Witnesses 01–08, 10, 11, 31–38, 41 (two) and 43 proved.
-  Ordinary check PASS, 10,583 declarations on 480ee74. Six-kernel checks
-  passed 01–08, 31 and all twenty-one proved witnesses. See their evidence files.
+- Proved 01–08 and 31. Witnesses 01–08, 10, 11, 31–38, 39 (one), 40, 41 (two) and 43 proved.
+  Ordinary check PASS, 10,836 declarations on 98e9ad5. Six-kernel checks
+  passed 01–08, 31 and all twenty-three proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -255,24 +255,47 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M231 proof review accepted 1199952. Two open local lemmas remain,
   movingInvariants and constantInvariants. See review on the common
-  row reduction. Integration pending.
+  row reduction. Merged 5a4c12a.
 
 - M234 reserved for the final coefficient lemma of 10 after review of M227. Check the brief against the referee comments.
 
-- M232 started 2026-12-14 14:02 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. local rigidity for a mixed cubic. Prove 14 on an arbitrary open interval, including the quartic equality case.
+- M232 reduction accepted at ba45830. Five open local steps remain.
+  See REVIEW for the precise criterion involving the second derivative
+  of R20. One new draft data row. Preserve the generator digest,
+  including its blank final line. Integration pending.
 
-- X185 in review. Drafts 39–40 and witnesses at 88bbb5f. Astra 13,841,504 tokens. Fable 5.2 xhigh since 14:25. 5 draft files.
+- X185, 39–40 and three examples faithful at 88bbb5f. The five
+  files frozen in the main checkout. 22-file blind packet identical. The
+  signed quartic example needs M236. See REVIEW on the order 36 to
+  37–39 to 40 and on sign. Combined with M231 and M235 at 1e869e3,
+  job 33089303 passed. Merged 5a4c12a. Two witness replays passed
+  in job 33091143.
 
 - M233 started 2026-12-14 14:13 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. the binormal slice without the mixed cubic. Prove the periodic and physical implications of 15, including a flat minimum.
 
-- M235 started 2026-12-14 14:24 EST. Opus xhigh, 12-13, 4 GB, 5 h, worktree. propagation of rotation on the regular interval. Derive 35 from the two join statements 33 and 34 and prove the finite rotation conclusions.
+- M235 supplied 35 from 33 and 34 at eb5a491. Reuse PropagateCore
+  for 41. Merged 5a4c12a with M231 and X185.
 
-- M230 started 2026-12-14 14:29 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. the trace identity on the magnetic axis. Prove the core trace lemma for 09 and isolate the reusable field identities.
+- M230 proved trace_core without using 10 or the quartic at 1ed4590.
+  Merged a169ce3 after job 33091768. See result §Reusable field identities for
+  first_moment and second_moment, the two remaining steps of 09.
 
 - M236 reserved for the signed meridian PDE, M237 for assembly of 41
   after 40 is frozen, M238 for preferred marking and winding in 42.
 
 - M234 started 2026-12-14 14:49 EST. Opus xhigh, 0-1, 4 GB, 5 h, worktree. coefficient construction at a place over infinity. Prove the remaining coefficient lemma of 10 using the corrected nonzero hypothesis.
+
+- M236 started 2026-12-14 15:01 EST. Opus xhigh, 12-13, 4 GB, 5 h, worktree. the meridian equation for the signed example. Construct the smooth local label with the specified Hessian needed by the 09 and 39 examples.
+
+- M238 started 2026-12-14 15:06 EST. Opus xhigh, 2-3, 4 GB, 5 h, worktree. the preferred marking and helicity. Derive 42 with existence of a preferred marking and the winding identity in every chart.
+
+- M239 reserved for 43–44, M240 for 32, M241 for 40. Check that 39 remains independent of 40 and that 35 remains independent of 40–41.
+
+- M237 conditional assembly of 41 at 490d541. Both routes checked from
+  inputs. Integration pending. Keep the distinction between the proved
+  implication and the open 41.
+
+- M239 started 2026-12-14 15:52 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. the force-free multiplier and joint conclusion. Prove 43 and the full implication of 44 from 41–43 with each antecedent explicit.
 
 ## Round 23
 
@@ -432,4 +455,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X187 (Astra), M239 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X187 (Astra), M242 (Claude), S7 (strategy agents), Q6 (checking agents).
