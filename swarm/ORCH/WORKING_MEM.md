@@ -117,7 +117,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   M199 available for the example of 43.
   Use pressure_proof_review.sh for M196 if any new lemmas are open.
 
-- M196 started 2026-12-14 03:16 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. joint Boozer charts and the primitive line. Prove companion 01 and its witness on the frozen definitions.
+- M196 proof review at 5fe147d since 04:32. 01 uses one open ODE lemma. Witness proved.
 
 - M197 started 2026-12-14 03:30 EST. Opus xhigh, 8-11, 4 GB, 4 h, worktree. an exact eight-row determinant in Lean. Compare direct and factored proofs of the same exact case for 34 with independent replay.
 
