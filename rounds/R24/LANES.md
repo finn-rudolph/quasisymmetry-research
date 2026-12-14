@@ -1,4 +1,4 @@
-Last updated 2026-12-14 03:35 by the orchestrator
+Last updated 2026-12-14 03:39 by the orchestrator
 
 # Round 24: lanes
 
@@ -60,7 +60,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X173 | closed curves, periodic moments and magnetic time | worktree, Astra xhigh, 4-7, 4 GB | 2026-12-14 02:18, 4 h | ENDED. [08, 10, 31 and witnesses faithful](../../swarm/X173/REVIEW.md). Nine files frozen. Astra 9,840,051 tokens. Fable 5.2 xhigh 79 turns, 1,201,230 ms, $10.80 cumulative reported. |
 | M193 | optimize the largest guarded pressure identity | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 02:36, 4 h | RUNNING. [Brief](../../swarm/M193/BRIEF.md). Opus xhigh proof and replay benchmark. Keep the same inputs, guards and conclusion as M190. |
 | X174 | the axis extension and singular Hessian ranks | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 02:36, 4 h | ENDED. [04–07 and four witnesses faithful](../../swarm/X174/REVIEW.md). 15 files frozen. Astra 11,691,598 tokens. Fable 5.2 xhigh 132 turns, 2,170,799 ms, $19.59 cumulative reported. |
-| M194 | the angular defect argument on a given action | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 02:47, 5 h | ENDED. [03 proved](../../swarm/M194/result.md), including zero speed. Integrated 03 and 08. 148 turns, 2,401,971 ms, $13.10 cumulative reported. |
+| M194 | the angular defect argument on a given action | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 02:47, 5 h | ENDED. [03 proved](../../swarm/M194/result.md), including zero speed. [All six replays passed](../../swarm/M194/evidence/replay.txt). 148 turns, 2,401,971 ms, $13.10 cumulative reported. |
 | M195 | closed curves with constant Frenet data | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 02:55, 5 h | ENDED. [08 and witness proved](../../swarm/M195/result.md), [all six replays passed](../../swarm/M195/evidence/replay.txt). 59 turns, 1,155,737 ms, $5.35 reported. |
 | M196 | joint Boozer charts and the primitive line | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 03:16, 5 h | RUNNING. [Brief](../../swarm/M196/BRIEF.md). Prove companion 01 and its witness on the frozen definitions. |
 | M197 | an exact eight-row determinant in Lean | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 03:30, 4 h | RUNNING. [Brief](../../swarm/M197/BRIEF.md). Compare direct and factored proofs of the same exact case for 34 with independent replay. |

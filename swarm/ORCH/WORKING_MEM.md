@@ -102,7 +102,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M194 merged 34d2291. Companion 03 proved. Reconciled the duplicate names
   in Vector3 and FrenetCross. Integrated check PASS on 1,699 declarations.
-  Reuse the band lemmas and the dense complement theorem. Witness for 03 open.
+  All six replays passed, 444.88 s. Reuse the band lemmas and the dense
+  complement theorem. Witness for 03 open.
 
 - M195 merged bed5052. Companion 08 and witness proved. Integrated check PASS,
   1,531 declarations. Replayed with all six kernels, 315.71 s. Use
