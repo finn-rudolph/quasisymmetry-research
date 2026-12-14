@@ -5,6 +5,7 @@ import QS.Lib.Vector3
 import QS.Proofs.SingularDefectProjection
 import QS.Proofs.SingularDefectNilpotent
 import QS.Proofs.SingularDefectFlat
+import QS.Proofs.SingularDefectTransfer
 import QS.Proofs.CoreActionSlice
 import QS.Proofs.AngularDefectFlow
 import Mathlib.Analysis.Calculus.FDeriv.Prod
@@ -16,8 +17,8 @@ import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.Topology.MetricSpace.ProperSpace
 import Mathlib.Algebra.Order.ToIntervalMod
 
-/-! Lane M215, companion 07. The relative flatness estimate for one function, from the two
-analytic lemmas of `SingularDefectFlat`.
+/-! Lane M215, companion 07. The relative flatness estimate for one function, from the jet
+bound of `SingularDefectFlat` (open) and the transfer of `SingularDefectTransfer`.
 
 In an orbit product `X` with `B/F = q ∂_v + Z`, `q ≠ 0`, `V = Z/q`, a smooth `f` on `U` with
 `df(B) = 0` and zero action mean pulls back to `g = f ∘ X`, smooth, `2π`-periodic and of zero
@@ -93,15 +94,6 @@ theorem product_reduce (hΦ : IsFreeCircleAction U Φ K) (hX : IsOrbitProduct U 
   refine ⟨τ, ⟨hτ.1, by linarith [hτ.2]⟩, ?_⟩
   rw [product_shift hX hz v, product_shift hX hz τ, hτk,
     CoreAction.periodic_action hΦ (product_mem hX (u := (0, z)) hz)]
-
-theorem mem_orbitDisk_of_norm_le {z : ℝ × ℝ} (hz : ‖z‖ ≤ 1 / 2) : z ∈ orbitDisk := by
-  have h1 : |z.1| ≤ 1 / 2 := le_trans (by simpa using norm_fst_le z) hz
-  have h2 : |z.2| ≤ 1 / 2 := le_trans (by simpa using norm_snd_le z) hz
-  show z.1 ^ 2 + z.2 ^ 2 < 1
-  have e1 : z.1 ^ 2 = |z.1| ^ 2 := (sq_abs _).symm
-  have e2 : z.2 ^ 2 = |z.2| ^ 2 := (sq_abs _).symm
-  rw [e1, e2]
-  nlinarith [abs_nonneg z.1, abs_nonneg z.2]
 
 /-- **`|V| ≤ C |dΨ|`** on the half disk, at every longitude (`ι_Z ω = -dP`). -/
 theorem speed_bound (hU : IsOpen U) (hΦ : IsFreeCircleAction U Φ K) (hΨ : ContDiffOn ℝ ∞ Ψ U)
@@ -234,7 +226,7 @@ theorem jet_flat_upto {g : ℝ × ℝ × ℝ → ℝ} {V : ℝ × ℝ → ℝ ×
 
 /-- **Relative flatness of a transported mean-zero function** (X162/geometry §2, "Relative
 flatness at a singular Hessian"), from `jet_flat_of_transport` and
-`iteratedFDeriv_le_of_product`. -/
+`iteratedFDeriv_le_of_product'`. -/
 theorem relative_bound_of_product (hU : IsOpen U) (hΦ : IsFreeCircleAction U Φ K)
     (hΨ : IsActionPrimitive U B K Ψ) (hX : IsOrbitProduct U Φ x X)
     (hP : HasHamiltonianProjection B K Ψ X q j Z) (hq : ∀ z ∈ orbitDisk, q z ≠ 0)
@@ -252,7 +244,7 @@ theorem relative_bound_of_product (hU : IsOpen U) (hΦ : IsFreeCircleAction U Φ
   obtain ⟨r₁, hr₁, C₁, hC₁, hb₁⟩ := jet_flat_upto (pullback_contDiffOn hX hf) hVs hV0 hnil
     (fun v z hz => pullback_periodic hΦ hX f v hz) (fun z hz => pullback_mean hX hmean hz)
     (fun u hu => pullback_transport hU hX hP hq hf htr hu) m n
-  obtain ⟨r₂, hr₂, C₂, hb₂⟩ := iteratedFDeriv_le_of_product hU hΦ hX hf m
+  obtain ⟨r₂, hr₂, C₂, hb₂⟩ := iteratedFDeriv_le_of_product' hU hX hf m
   obtain ⟨C₃, hC₃, hb₃⟩ := speed_bound hU hΦ hΨ.smooth hX hP hq
   set ρ : ℝ := min (min r₁ r₂) (1 / 2) with hρ
   have hρ0 : 0 < ρ := lt_min (lt_min hr₁ hr₂) (by norm_num)
