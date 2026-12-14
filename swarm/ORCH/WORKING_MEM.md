@@ -249,6 +249,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M234 reserved for the final coefficient lemma of 10 after review of M227. Check the brief against the referee comments.
 
+- M232 started 2026-12-14 14:02 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. local rigidity for a mixed cubic. Prove 14 on an arbitrary open interval, including the quartic equality case.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a

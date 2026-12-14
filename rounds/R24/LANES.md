@@ -41,8 +41,6 @@ X185 reserved for [rotation at zero Hessian and on a tube 39–40](../../swarm/X
 
 M230 reserved for [the trace in 09](../../swarm/M230/BRIEF.md), Opus xhigh after M229.
 
-M232 reserved for [the binormal kernel with mixed cubic in 14](../../swarm/M232/BRIEF.md), Opus xhigh.
-
 M233 reserved for [the binormal slice without the mixed cubic in 15](../../swarm/M233/BRIEF.md), Opus xhigh.
 
 M234 reserved for [coefficients over infinity in 10](../../swarm/M234/BRIEF.md), Opus xhigh after M227 review.
@@ -115,3 +113,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M229 | the bracket in the zero Hessian moment equations | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 13:25, 5 h | ENDED. Bracket in 09 proved. Integration pending. Opus 97 turns, 2,114,710 ms, $6.64 reported. |
 | M223 | the shear flow examples for magnetic time analyticity | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 13:28, 5 h | ENDED. Witness 31 proved. Integration pending. Opus 42 turns, 1,583,323 ms, $2.07 reported. |
 | M231 | the transverse kernel in the rank one disk | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 13:57, 5 h | RUNNING. [Brief](../../swarm/M231/BRIEF.md). Prove 13 from periodic transverse data, including constant and moving branches. |
+| M232 | local rigidity for a mixed cubic | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 14:02, 5 h | RUNNING. [Brief](../../swarm/M232/BRIEF.md). Prove 14 on an arbitrary open interval, including the quartic equality case. |
