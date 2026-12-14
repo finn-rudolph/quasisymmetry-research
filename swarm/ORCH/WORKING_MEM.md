@@ -74,9 +74,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–04 and 08. Witnesses 01, 08, 10, 41 (two) and 43 proved.
-  Ordinary check PASS, 3,841 declarations on 4d83e53. Six-kernel checks
-  passed 01, 02, 03, 08 and all six examples. See their evidence files.
+- Proved 01–04 and 08. Witnesses 01–04, 08, 10, 41 (two) and 43 proved.
+  Ordinary check PASS, 4,145 declarations on 2f15254. Six-kernel checks
+  passed 01–04, 08 and six examples through M204. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -95,7 +95,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M199 merged 09213fe. Force-free example of 43 proved with the field
   scaled by 1/4 to get unit speed. All six replays passed in 414.48 s.
-  Next M206 for the 02–04 witnesses and X179 for 24–26 after X178.
+  Next M209 for memory and M213 for the quartic inputs after M205,
+  M210 for 31, M211 for 06. X179 for 24–26, X180 for 27–28 and X181 for 29–30.
 
 - M201 merged 7b6b161. Smooth model follows from data of 19, no new
   open lemma. Physical existence still uses 19. Keep InputIdentification
@@ -115,11 +116,20 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   lemmas on a mixed arc in PeriodicMomentMixedArc.lean (X156 §§2–4).
   See review and note the differing drift for 15. No mathematical gap found.
 
-- M205 started 2026-12-14 05:42 EST. Opus xhigh, 12-15, 4 GB, 5 h, worktree. input polynomials of the pressure equations. Derive the four table inputs from the recurrence in 19 using M201's model.
+- M205 proof review at e8337ca since 07:31. Three input identities proved for the pilot in 19. The fourth, C₄₃, needs additional data.
 
-- M207 started 2026-12-14 06:23 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. Taylor series of smooth pressure data. Begin the field library with the real and complex series operations and the mixed arc of 10.
+- M207 merged c1d6cec. The mixed-arc conclusion in 10 can be read at
+  each Taylor center, avoiding analytic continuation. M212 to apply this
+  change and work on X156 §§2–4. See M207/REVIEW on arbitrary series.
 
-- X178 started 2026-12-14 06:39 EST. Astra xhigh, 0-3, 4 GB, 5 h, worktree. the particular pressure branch. Careful statements 20–23. Fable 5.2 xhigh blind review queued.
+- X178 in review. Drafts 20–23 and witnesses at d716f6a. Astra 15,414,992 tokens. Fable 5.2 xhigh since 06:56. 11 draft files.
+
+- M208 started 2026-12-14 06:40 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. extension of the action across the axis. Prove 05 using M203 and the core geometry.
+
+- M206 merged 2f15254. 02–04 witnesses proved. Reuse RotationExample
+  modules for later witnesses, particularly 05 and 06.
+
+- M212 started 2026-12-14 07:33 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. periodic rigidity through formal mixed arcs. Use M207 on 10. Start the algebraic dimension bound of X156.
 
 ## Round 23
 
@@ -247,4 +257,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X180 (Astra), M209 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X182 (Astra), M214 (Claude), S7 (strategy agents), Q6 (checking agents).
