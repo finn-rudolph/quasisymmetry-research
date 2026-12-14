@@ -90,7 +90,8 @@ of every tested pair.
 
 There are analytic P4 data on the whole line, with all pressure
 jets zero, $n<0$, $n^2=8$, $gn=-1/2$, and $p_d^2+Y^2=0$ throughout.
-At $s=0$ curvature has a turn and is algebraic over the clock.
+At $s=0$ curvature has $Dk(0)=0$, $D^2k(0)\ne0$ and its Taylor
+series is algebraic over the clock.
 The quadratic pair has squared amplitude $1/54$ throughout, even
 though its cosine coefficient vanishes at the turn.
 Use the [X164 control](../../swarm/X164/controls.md#the-two-tests-on-one-conic)
