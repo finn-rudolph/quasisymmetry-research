@@ -1,4 +1,4 @@
-Last updated 2026-12-14 03:16 by the orchestrator
+Last updated 2026-12-14 03:24 by the orchestrator
 
 # Round 24: lanes
 
@@ -61,5 +61,5 @@ this table: the ID in the first column, the State in the last, starting with END
 | M193 | optimize the largest guarded pressure identity | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 02:36, 4 h | RUNNING. [Brief](../../swarm/M193/BRIEF.md). Opus xhigh proof and replay benchmark. Keep the same inputs, guards and conclusion as M190. |
 | X174 | the axis extension and singular Hessian ranks | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 02:36, 4 h | REVIEWING. Drafts 04–07 and witnesses at 9ac9370. Astra 11,691,598 tokens. Fable 5.2 xhigh since 02:55. |
 | M194 | the angular defect argument on a given action | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 02:47, 5 h | RUNNING. [Brief](../../swarm/M194/BRIEF.md). Proof of companion 03 on the frozen definitions, including zero speed. |
-| M195 | closed curves with constant Frenet data | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 02:55, 5 h | ENDED. [08 and witness proved](../../swarm/M195/result.md), standard axioms only. 59 turns, 1,155,737 ms, $5.35 reported. |
+| M195 | closed curves with constant Frenet data | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 02:55, 5 h | ENDED. [08 and witness proved](../../swarm/M195/result.md), [all six replays passed](../../swarm/M195/evidence/replay.txt). 59 turns, 1,155,737 ms, $5.35 reported. |
 | M196 | joint Boozer charts and the primitive line | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 03:16, 5 h | RUNNING. [Brief](../../swarm/M196/BRIEF.md). Prove companion 01 and its witness on the frozen definitions. |
