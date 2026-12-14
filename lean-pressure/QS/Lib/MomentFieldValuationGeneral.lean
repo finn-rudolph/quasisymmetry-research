@@ -19,7 +19,8 @@ import Mathlib.Tactic.Linarith
 # Extending a `ℚ`-valued order to an arbitrary extension field (field library, lane M218)
 
 * `exists_isOrder_extend_general`: for any homomorphism of fields `φ : M →+* K`, every order of
-  `M` extends to an order of `K` (values in `ℚ`).
+  `M` extends to an order of `K` (values in `ℚ`); `exists_isOrder_extend_of_intermediateField`,
+  the same for an intermediate field `F ≤ K`.
 
 Proof. Let `B` be a transcendence basis of `K/M`, `O = {ordM ≥ 0}` with residue field `κ`, and
 `I` the kernel of `O[B] → κ[B]`, a prime since `κ[B]` is a domain. A polynomial outside `I` (one
@@ -196,5 +197,13 @@ theorem exists_isOrder_extend_general {M : Type*} [Field M] (φ : M →+* K) {or
     obtain ⟨c2, -, h2⟩ := hpoly q2 hq2
     refine ⟨n, c1 / c2, hn, ?_⟩
     rw [he, he', map_div₀, h1, h2, map_div₀ φ, map_div₀ v]
+
+/-- **Extension from an intermediate field.** An order of an intermediate field `F` (given as a
+function on `K`) extends to an order of `K`. -/
+theorem exists_isOrder_extend_of_intermediateField {E : Type*} [Field E] [Algebra E K]
+    (F : IntermediateField E K) {ordF : K → ℚ} (hoF : IsOrder (fun a : F => ordF a)) :
+    ∃ ord : K → ℚ, IsOrder ord ∧ ∀ a ∈ F, a ≠ 0 → ord a = ordF a := by
+  obtain ⟨ord, ho, hext⟩ := exists_isOrder_extend_general F.val.toRingHom hoF
+  exact ⟨ord, ho, fun a ha ha0 => hext ⟨a, ha⟩ fun h => ha0 (congrArg Subtype.val h)⟩
 
 end QS.MomentField
