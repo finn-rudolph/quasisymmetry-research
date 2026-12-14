@@ -289,7 +289,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   Merged bd6f070 after job 33094929 passed b9fecbf with M232 and M237. Preserve
   the M232 generator digest with its blank final line. All six kernels passed in job 33096405.
 
-- M236 smooth meridian label and witness of 09 passed at 15c8675. Integration pending at dc3fe0c.
+- M236 smooth meridian label and witness of 09 passed at 15c8675. Combined at 4ffe64a,
+  checking in job 33098738.
   Replay both 09 and 39 quartic examples once integrated with X185.
 
 - M238 proof review of f90418e since 16:42. 42 reduced to a planar meridian lemma. Opus 207 turns, 5,649,281 ms, $14.19 reported.
@@ -312,8 +313,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M241 started 2026-12-14 16:00 EST. Opus xhigh, 0-1, 4 GB, 5 h, worktree. rotation near a circular magnetic axis. Derive 40 from the resonance and three rank cases, including the normal orientation and the entire tube.
 
-- M244 reserved for the physical tilt in 12.
-  M245 reserved for the two low-degree identities of 14, M246 for 17 and M247
+- M245 reserved for the two low-degree identities of 14, M246 for 17 and M247
   for the variation identities shared by 37–39. On 14 Dec at 16:25 the main
   local build cache was refreshed from 33094929 after a checksum comparison
   and a matching source tree. Check reuse in the next proof worktrees.
