@@ -1,4 +1,4 @@
-STATUS 11:17 | now: rank-one fillings (06 conj 7-8, 07 conj 4) | since last: 05 proved; 06, 07 assembled, open only hasRankOneFilling_{vertical,radial} | next: reduce the two sorries to a geometric core, prove Hessians/algebra/equilibrium
+STATUS 11:51 | now: rank-one geometry (06 conj 7-8, 07 conj 4) | since last: Axi/Grad-Shafranov framework, hasRankOneFilling_of, star reduction, star/boundary inequalities for both controls proved | next: open only solid_{vertical,radial} (IsOpenSolidTorus) and chart_{vertical,radial} (Boozer charts); try a generic reduction of the charts, then result.md
 
 # M214 notes
 
@@ -9,3 +9,11 @@ Plan:
 3. Rank-one fillings `HasRankOneFilling radialPrimitive id`, `verticalPrimitive (fun _ => north)`:
    big geometric construction (solid torus = sublevel set of Ψ, charts on non-explicit level curves).
    Split into named sorry lemmas + proved algebra of `rankOneField`.
+
+Progress 11:51:
+- `CoreExampleControlsGeo`: `vert_star`, `vert_boundary`, `rad_star`, `rad_boundary` proved.
+- Open (named sorry lemmas, CoreExampleControlsGeo): `solid_vertical`, `solid_radial`
+  (`IsOpenSolidTorus` of the star-shaped sublevel solid), `chart_vertical`, `chart_radial`
+  (Boozer chart on each leaf, equivariant under rotation). Checked by hand: the Boozer rows of
+  `rankOneField` force poloidal speed `(bθ - cθ)√q/(|∇Ψ|²+1)` plus a toroidal drift, so the
+  chart is not the geometric meridian/φ chart, but it exists (two constants, two closing conditions).
