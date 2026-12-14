@@ -1,13 +1,14 @@
 module
 
 public import QS.Statements.TransverseKernelRigidity
-public import QS.Proofs.RankTransverseOpen
+public import QS.Proofs.RankTransverseSpec
+import QS.Proofs.RankTransverseInvariant
 import QS.Proofs.RankTransverseData
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 
 /-! Lane M231. Assembly of 13 (`statements/TransverseKernelRigidity.md`) from the two
-local steps of `RankTransverseOpen`, X157/transverse steps 2–5.
+local steps of `RankTransverseSpec`, X157/transverse steps 2–5.
 
 * Local laws: near a point of `DK ≠ 0` either `G ≡ 0` on a small interval (zero
   arc, `zero_law`) or `G > 0` on a smaller interval (`MovingLaw`).
@@ -77,5 +78,10 @@ theorem rigidity_of (moving : MovingLaw) (cstate : ConstantState) :
   have hτ := torsion_deriv_zero cstate hV hreg hric hrows hkc
   have hτc := is_const_of_deriv_eq_zero ((τ_contDiff hreg).differentiable (by simp)) hτ
   exact ⟨d.k 0, d.τ 0, hreg.positive 0 trivial, fun l _ => ⟨hkc l, hτc l 0⟩⟩
+
+/-- 13 from the two open local steps in the forms X157 proves them. -/
+theorem rigidity_of_invariants (moving : MovingInvariants) (cstate : ConstantInvariants) :
+    TransverseKernelRigidity :=
+  rigidity_of (movingLaw_of_invariants moving) (constantState_of_invariants cstate)
 
 end QS.RankTransverse
