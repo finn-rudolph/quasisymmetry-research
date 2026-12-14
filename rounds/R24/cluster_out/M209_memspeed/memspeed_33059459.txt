@@ -1,0 +1,14 @@
+cluster_out.py copy of job 33059459 (request M209/memspeed), 12-14 08:23 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33059459|M209-mono_32|mit_preemptable|FAILED|1:0|00:00:06|01:00:00|2026-12-14T08:21:04|2026-12-14T08:21:10|0|node1461|2|32G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M209/memspeed/slurm-%j.out
+33059459.batch|batch||FAILED|1:0|00:00:06||2026-12-14T08:21:04|2026-12-14T08:21:10||node1461|2||168296K||
+33059459.extern|extern||COMPLETED|0:0|00:00:06||2026-12-14T08:21:04|2026-12-14T08:21:10||node1461|2||||
+
+== Slurm log slurm-33059459.out (504 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M209/memspeed/slurm-33059459.out
+host node1461 job 33059459 restart 0 start 2026-12-14T08:21:09-05:00 checkout cc59beb77: swarm/ORCH/cluster/pressure_memory.sh M209-eabd0e7 memspeed mono mono_32
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+Measuring mono in mono_32-33059459-0 at 2026-12-14T08:21:09-05:00, mem 32768 MiB, no address-space limit
+error: no default toolchain configured. run `elan default stable` to install & configure the latest Lean 4 stable release.
+rc=1 end 2026-12-14T08:21:10-05:00

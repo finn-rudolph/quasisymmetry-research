@@ -1,0 +1,48 @@
+T1  first witness of 27: X165 family at A^2 = 112/85, zero pressure jets
+  ok  Riccati residual is zero   [0 s]
+  ok  degree-0 curl on the leading shape is the Riccati residual (zero)   [0 s]
+  ok  Q2 = 0   [0 s]
+  ok  C32 = 0   [0 s]
+  ok  Q3 = 0   [0 s]
+  ok  pivot rows C21 = C31 = 0   [0 s]
+  ok  G_c = 9 n^2 (A^2-1)/4, a positive constant   [0 s]
+  ok  a11^2 + b11^2 = n^2 v^2 (A^2-1) > 0   [0 s]
+  ok  a11 = -n v K sigma (zero at l = 0, where sigma = 0) obeys D(a,b) = n(-b,a)   [0 s]
+  ok  T3  Q2 changes by 2(p_d a11 + n b11)/3 when the first pair is added   [0 s]
+  ok  the test pair (2,2) obeys D(a, b) = 2n(-b, a)   [0 s]
+  ok  T3  the second pair changes C32 by -b22/2 and Q3 by 2 p_d a22 + 3 n b22, and leaves Q2 alone   [0 s]
+T4  controls
+  ok  sign of a11 flipped: P4 fails   [0 s]
+  ok  v doubled: Q2 or Q3 fails   [0 s]
+  ok  b20 and b02 swapped: P4 fails   [0 s]
+T2  first witness of 28: X165 family at A^2 = 5308912/2419885 with the cubic of index one
+  ok  v = 36/37 and pp > 0   [0 s]
+  ok  Riccati residual is zero   [0 s]
+  ok  Q2 = 0   [0 s]
+  ok  C32 = 0   [0 s]
+  ok  Q3 = 0   [0 s]
+  ok  C43 = 0   [0 s]
+  ok  pivot rows C21 = C31 = C41 = 0   [0 s]
+      C42 = k^0: (-3199665047333295582151/169423997005254349800)*x^3, k^2: (-1715182429368092727743/403221775484618675820)*x, k^4: (-108/37)*x^3
+      Q4 = k^-2: 699149136165592515481/67203629247436445970*x^2, k^0: (-63968353652914819208779/48991445721381169112130), k^2: 5533454553240922747171/403221775484618675820*x^2, k^4: 1355135600/3835641519
+  ok  C42 is not zero; its [k^4] coefficient is -108/37 n^3   [0 s]
+  ok  Q4 is not zero; its [k^4] coefficient is 540/37 n^4   [0 s]
+      at l = 0.3 (float): C42 = -6.644362e+00, Q4 = 7.130805e+00
+  ok  C42 and Q4 are nonzero at l = 0.3 (float)   [0 s]
+  ok  pairs (1,1) and (3,1) have constant nonzero squared amplitude   [0 s]
+  ok  oscillator law for (3,1): D(a,b) = n(-b,a)   [0 s]
+  ok  T3  C43 changes by (3 a33 - a31)/5 when the cubic pairs are added   [0 s]
+T5  G_c = 0
+  ok  w = A + sqrt(A^2-1) cos(2 n l + phi) solves 2 w w'' - w'^2 + 4 n^2 (w^2 - 1) = 0   [0 s]
+  ok  first integral: (w0 - A)^2 + w1^2/(4 n^2) = A^2 - 1 for A = (w0^2 + 1 + w1^2/(4n^2))/(2 w0)   [0 s]
+  ok  with p_d = Y_c = 0 the Riccati residual is that equation for w = k^2 (up to the unit 4 n w)   [0 s]
+T6  second witness of 28 (structure only)
+  ok  Riccati holds on the conic   [1 s]
+  ok  p_d = Dk/k - n sigma = 0 and Y_c = tau - I2 + n/K = 0   [1 s]
+  ok  (a22, b22) = V(K sigma, K - A): D(a, b) = 2n(-b, a), a^2 + b^2 = V^2 (A^2 - 1)   [1 s]
+T7  second witness of 27
+  ok  Riccati with I2 = 0   [1 s]
+  ok  (cos(ml), -sin(ml)): D(a, b) = m n (-b, a) at n = -1, a^2 + b^2 = 1   [1 s]
+  ok  x = -n sigma = l, so the three series at 0 are e^z, e^{iz}, z   [1 s]
+ALL 37 CHECKS PASSED in 1 s
+EXIT 0

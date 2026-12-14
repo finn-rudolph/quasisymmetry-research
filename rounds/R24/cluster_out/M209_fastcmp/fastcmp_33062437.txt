@@ -1,0 +1,99 @@
+cluster_out.py copy of job 33062437 (request M209/fastcmp), 12-14 09:41 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33062437|M209-same32_32|mit_preemptable|COMPLETED|0:0|00:24:18|01:00:00|2026-12-14T09:15:10|2026-12-14T09:39:28|0|node1911|2|32G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M209/fastcmp/slurm-%j.out
+33062437.batch|batch||COMPLETED|0:0|00:24:18||2026-12-14T09:15:10|2026-12-14T09:39:28||node1911|2||20422284K||
+33062437.extern|extern||COMPLETED|0:0|00:24:18||2026-12-14T09:15:10|2026-12-14T09:39:28||node1911|2||||
+
+== Slurm log slurm-33062437.out (10680 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M209/fastcmp/slurm-33062437.out
+host node1911 job 33062437 restart 0 start 2026-12-14T09:15:13-05:00 checkout b854ddfc7: swarm/ORCH/cluster/pressure_fastcmp.sh M209-9e8f2b5 same32
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+Source M209-9e8f2b5, same32_32768M in 33062437-0 at 2026-12-14T09:15:13-05:00, no address-space limit
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [5766/5767] Built QS.Lib.PressureFastRow3 (19s)
+Build completed successfully (5767 jobs).
+	Command being timed: "lake build QS.Lib.PressureFastRow3 QS.Lib.PressureInputRow3"
+	User time (seconds): 57.60
+	System time (seconds): 7.64
+	Percent of CPU this job got: 55%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:58.46
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4500680
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 34687
+	Minor (reclaiming a frame) page faults: 295604
+	Voluntary context switches: 335841
+	Involuntary context switches: 982
+	Swaps: 0
+	File system inputs: 3848136
+	File system outputs: 98936
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+Checking fast in same32_32768M_r1-33062437-0 at 2026-12-14T09:17:26-05:00
+fast PressureInputRow3X2 rc=0 wall=0:22.87 user=6.62 sys=1.57 maxrss_kB=2592948 sampled_kB: rss=2585968 anon=1249752 file=1336216 vmsize=33450320 cgroup_peak_MB=0 error_lines=0
+fast PressureFastKey rc=0 wall=0:13.72 user=2.73 sys=1.33 maxrss_kB=1631484 sampled_kB: rss=1621088 anon=225368 file=1395720 vmsize=21192880 cgroup_peak_MB=0 error_lines=0
+fast PressureFastBF rc=0 wall=0:25.06 user=12.85 sys=1.59 maxrss_kB=3602532 sampled_kB: rss=3602532 anon=2208032 file=1394500 vmsize=43412872 cgroup_peak_MB=0 error_lines=0
+fast PressureFastTC rc=0 wall=0:30.41 user=17.96 sys=1.69 maxrss_kB=4670664 sampled_kB: rss=4670604 anon=3273680 file=1396924 vmsize=23311364 cgroup_peak_MB=0 error_lines=0
+fast PressureFastRow3 rc=0 wall=0:25.64 user=13.93 sys=1.26 maxrss_kB=3862624 sampled_kB: rss=3862624 anon=2463400 file=1399224 vmsize=17806260 cgroup_peak_MB=0 error_lines=0
+Checking split in same32_32768M_r1-33062437-0 at 2026-12-14T09:19:25-05:00
+split PressureInputRow3X2 rc=0 wall=0:18.75 user=6.66 sys=1.44 maxrss_kB=2616088 sampled_kB: rss=2616056 anon=1226344 file=1389712 vmsize=11167936 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3EU rc=0 wall=0:21.40 user=9.34 sys=1.22 maxrss_kB=3086880 sampled_kB: rss=3086880 anon=1697680 file=1389200 vmsize=45705624 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3LO rc=0 wall=0:17.31 user=5.82 sys=1.24 maxrss_kB=2440244 sampled_kB: rss=2440244 anon=1050820 file=1389424 vmsize=45705584 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3BF rc=0 wall=0:19.67 user=8.06 sys=1.21 maxrss_kB=2750612 sampled_kB: rss=2750612 anon=1361948 file=1388664 vmsize=11168024 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3PU rc=0 wall=0:35.04 user=22.22 sys=1.68 maxrss_kB=5258580 sampled_kB: rss=5258580 anon=3871980 file=1386600 vmsize=47803168 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3X3 rc=0 wall=0:30.84 user=18.47 sys=1.43 maxrss_kB=4583096 sampled_kB: rss=4583096 anon=3191076 file=1392020 vmsize=21083692 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3PUX rc=0 wall=0:30.32 user=17.77 sys=1.54 maxrss_kB=4603868 sampled_kB: rss=4603868 anon=3214544 file=1389324 vmsize=23331244 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3T rc=0 wall=0:27.94 user=15.90 sys=1.27 maxrss_kB=4240188 sampled_kB: rss=4240188 anon=2848164 file=1392024 vmsize=26739080 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3TV rc=0 wall=0:23.91 user=11.40 sys=1.41 maxrss_kB=3405680 sampled_kB: rss=3405680 anon=2016512 file=1389168 vmsize=20119832 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3 rc=0 wall=0:15.52 user=3.44 sys=1.23 maxrss_kB=1879676 sampled_kB: rss=1872724 anon=475724 file=1397000 vmsize=25755532 cgroup_peak_MB=0 error_lines=0
+Checking coarse in same32_32768M_r1-33062437-0 at 2026-12-14T09:23:27-05:00
+coarse CoarseA rc=0 wall=0:38.06 user=25.42 sys=1.64 maxrss_kB=5745248 sampled_kB: rss=5745248 anon=4353840 file=1391408 vmsize=18809164 cgroup_peak_MB=0 error_lines=0
+coarse CoarseB rc=0 wall=0:41.34 user=29.13 sys=1.74 maxrss_kB=6533136 sampled_kB: rss=6533136 anon=5141076 file=1392060 vmsize=16581120 cgroup_peak_MB=0 error_lines=0
+coarse CoarseC rc=0 wall=0:54.93 user=40.92 sys=2.13 maxrss_kB=8379500 sampled_kB: rss=8379500 anon=6985316 file=1394184 vmsize=17564412 cgroup_peak_MB=0 error_lines=0
+coarse CoarseFinal rc=0 wall=0:14.54 user=2.78 sys=1.06 maxrss_kB=1920084 sampled_kB: rss=1920084 anon=518468 file=1401616 vmsize=36896744 cgroup_peak_MB=0 error_lines=0
+Checking mono in same32_32768M_r1-33062437-0 at 2026-12-14T09:25:57-05:00
+mono Mono rc=0 wall=1:48.29 user=93.93 sys=3.08 maxrss_kB=17561044 sampled_kB: rss=17561044 anon=16166084 file=1394960 vmsize=38147796 cgroup_peak_MB=0 error_lines=0
+Checking data in same32_32768M_r1-33062437-0 at 2026-12-14T09:27:45-05:00
+data PressureInputRow3Data rc=0 wall=0:12.71 user=7.26 sys=1.07 maxrss_kB=1148780 sampled_kB: rss=1134692 anon=410812 file=723880 vmsize=18530972 cgroup_peak_MB=0 error_lines=0
+data PressureInputRow3DataW rc=0 wall=0:11.60 user=6.03 sys=0.86 maxrss_kB=1101492 sampled_kB: rss=1088748 anon=364600 file=724148 vmsize=16302992 cgroup_peak_MB=0 error_lines=0
+data PressureInputRow3DataX rc=0 wall=0:12.31 user=6.76 sys=0.83 maxrss_kB=1125040 sampled_kB: rss=1123512 anon=399480 file=724032 vmsize=22987624 cgroup_peak_MB=0 error_lines=0
+Checking fastdata in same32_32768M_r1-33062437-0 at 2026-12-14T09:28:22-05:00
+fastdata PressureFastRow3Data rc=0 wall=0:11.48 user=5.89 sys=0.81 maxrss_kB=1100996 sampled_kB: rss=1091112 anon=366716 file=724396 vmsize=22987688 cgroup_peak_MB=0 error_lines=0
+Checking fast in same32_32768M_r2-33062437-0 at 2026-12-14T09:28:34-05:00
+fast PressureInputRow3X2 rc=0 wall=0:18.63 user=6.77 sys=1.27 maxrss_kB=2616848 sampled_kB: rss=2616784 anon=1225196 file=1391588 vmsize=45705596 cgroup_peak_MB=0 error_lines=0
+fast PressureFastKey rc=0 wall=0:13.85 user=2.60 sys=1.34 maxrss_kB=1636532 sampled_kB: rss=1632708 anon=235100 file=1397608 vmsize=20078764 cgroup_peak_MB=0 error_lines=0
+fast PressureFastBF rc=0 wall=0:24.27 user=12.49 sys=1.21 maxrss_kB=3604516 sampled_kB: rss=3604516 anon=2208132 file=1396384 vmsize=15559972 cgroup_peak_MB=0 error_lines=0
+fast PressureFastTC rc=0 wall=0:30.80 user=18.40 sys=1.47 maxrss_kB=4673156 sampled_kB: rss=4673156 anon=3275580 file=1397576 vmsize=29996064 cgroup_peak_MB=0 error_lines=0
+fast PressureFastRow3 rc=0 wall=0:26.00 user=13.63 sys=1.54 maxrss_kB=3863208 sampled_kB: rss=3863208 anon=2465512 file=1397696 vmsize=21148672 cgroup_peak_MB=0 error_lines=0
+Checking split in same32_32768M_r2-33062437-0 at 2026-12-14T09:30:28-05:00
+split PressureInputRow3X2 rc=0 wall=0:18.64 user=6.65 sys=1.13 maxrss_kB=2617028 sampled_kB: rss=2617028 anon=1226340 file=1390688 vmsize=11168000 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3EU rc=0 wall=0:21.19 user=9.32 sys=1.28 maxrss_kB=3098768 sampled_kB: rss=3098728 anon=1711208 file=1387520 vmsize=15624456 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3LO rc=0 wall=0:18.01 user=5.75 sys=1.35 maxrss_kB=2465428 sampled_kB: rss=2456268 anon=1067516 file=1388752 vmsize=36792720 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3BF rc=0 wall=0:19.24 user=7.54 sys=1.18 maxrss_kB=2752416 sampled_kB: rss=2752416 anon=1361076 file=1391340 vmsize=11168012 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3PU rc=0 wall=0:33.95 user=21.95 sys=1.53 maxrss_kB=5269548 sampled_kB: rss=5269548 anon=3878900 file=1390648 vmsize=23292616 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3X3 rc=0 wall=0:30.47 user=17.80 sys=1.50 maxrss_kB=4583532 sampled_kB: rss=4583532 anon=3193112 file=1390420 vmsize=18855524 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3PUX rc=0 wall=0:30.11 user=17.94 sys=1.26 maxrss_kB=4597296 sampled_kB: rss=4597296 anon=3202120 file=1395176 vmsize=13304200 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3T rc=0 wall=0:27.68 user=15.10 sys=1.51 maxrss_kB=4242024 sampled_kB: rss=4242024 anon=2849632 file=1392392 vmsize=16712116 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3TV rc=0 wall=0:22.59 user=10.93 sys=1.22 maxrss_kB=3411332 sampled_kB: rss=3411332 anon=2021092 file=1390240 vmsize=17891664 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3 rc=0 wall=0:15.09 user=3.55 sys=1.18 maxrss_kB=1886856 sampled_kB: rss=1882144 anon=482936 file=1399208 vmsize=23527616 cgroup_peak_MB=0 error_lines=0
+Checking coarse in same32_32768M_r2-33062437-0 at 2026-12-14T09:34:27-05:00
+coarse CoarseA rc=0 wall=0:36.84 user=24.03 sys=1.62 maxrss_kB=5736316 sampled_kB: rss=5736316 anon=4341036 file=1395280 vmsize=15466940 cgroup_peak_MB=0 error_lines=0
+coarse CoarseB rc=0 wall=0:40.65 user=28.57 sys=1.54 maxrss_kB=6532980 sampled_kB: rss=6532980 anon=5141080 file=1391900 vmsize=17695236 cgroup_peak_MB=0 error_lines=0
+coarse CoarseC rc=0 wall=0:52.89 user=39.82 sys=1.93 maxrss_kB=8378348 sampled_kB: rss=8378348 anon=6983320 file=1395028 vmsize=17564412 cgroup_peak_MB=0 error_lines=0
+coarse CoarseFinal rc=0 wall=0:14.10 user=2.71 sys=1.06 maxrss_kB=1917008 sampled_kB: rss=1913916 anon=512092 file=1401824 vmsize=16842672 cgroup_peak_MB=0 error_lines=0
+Checking mono in same32_32768M_r2-33062437-0 at 2026-12-14T09:36:52-05:00
+mono Mono rc=0 wall=1:44.33 user=90.19 sys=3.21 maxrss_kB=17558312 sampled_kB: rss=17558312 anon=16162312 file=1396000 vmsize=31463164 cgroup_peak_MB=0 error_lines=0
+Checking data in same32_32768M_r2-33062437-0 at 2026-12-14T09:38:37-05:00
+data PressureInputRow3Data rc=0 wall=0:14.36 user=7.77 sys=1.08 maxrss_kB=1142104 sampled_kB: rss=1129296 anon=404252 file=725044 vmsize=16302928 cgroup_peak_MB=0 error_lines=0
+data PressureInputRow3DataW rc=0 wall=0:12.07 user=6.28 sys=0.98 maxrss_kB=1093184 sampled_kB: rss=1081372 anon=357332 file=724040 vmsize=16302928 cgroup_peak_MB=0 error_lines=0
+data PressureInputRow3DataX rc=0 wall=0:12.31 user=7.19 sys=0.97 maxrss_kB=1101272 sampled_kB: rss=1099848 anon=375584 file=724264 vmsize=12960644 cgroup_peak_MB=0 error_lines=0
+Checking fastdata in same32_32768M_r2-33062437-0 at 2026-12-14T09:39:16-05:00
+fastdata PressureFastRow3Data rc=0 wall=0:11.84 user=6.38 sys=0.99 maxrss_kB=1072508 sampled_kB: rss=1062640 anon=337952 file=724688 vmsize=14074696 cgroup_peak_MB=0 error_lines=0
+rc=0 end 2026-12-14T09:39:28-05:00

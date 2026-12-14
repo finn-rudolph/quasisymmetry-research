@@ -1,0 +1,69 @@
+cluster_out.py copy of job 33061534 (request M209/fastcmp), 12-14 09:14 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33061534|M209-same32_32|mit_preemptable|FAILED|1:0|00:02:21|01:00:00|2026-12-14T09:08:44|2026-12-14T09:11:05|0|node2318|2|32G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M209/fastcmp/slurm-%j.out
+33061534.batch|batch||FAILED|1:0|00:02:21||2026-12-14T09:08:44|2026-12-14T09:11:05||node2318|2||7485808K||
+33061534.extern|extern||COMPLETED|0:0|00:02:21||2026-12-14T09:08:44|2026-12-14T09:11:05||node2318|2||||
+
+== Slurm log slurm-33061534.out (3094 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M209/fastcmp/slurm-33061534.out
+host node2318 job 33061534 restart 0 start 2026-12-14T09:08:47-05:00 checkout 7d3ee4c0b: swarm/ORCH/cluster/pressure_fastcmp.sh M209-9e8f2b5 same32
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+Source M209-9e8f2b5, same32_32768M in 33061534-0 at 2026-12-14T09:08:48-05:00, no address-space limit
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+warning: QS/Proofs/RankOneDisk.lean:5:15: declaration uses `sorry`
+⚠ [7349/7433] Replayed QS.Proofs.RankOneDisk_witness
+warning: QS/Proofs/RankOneDisk_witness.lean:5:15: declaration uses `sorry`
+✖ [7484/7614] Running job computation
+error: QS: some modules have bad imports or could not be read
+⚠ [7505/7614] Replayed QS.Proofs.TaylorFieldMixedArc
+warning: QS/Proofs/TaylorFieldMixedArc.lean:279:8: declaration uses `sorry`
+⚠ [7515/7614] Replayed QS.Proofs.SingularDefectBounds
+warning: QS/Proofs/SingularDefectBounds.lean:5:15: declaration uses `sorry`
+⚠ [7517/7614] Replayed QS.Proofs.SingularDefectBounds_witness
+warning: QS/Proofs/SingularDefectBounds_witness.lean:5:15: declaration uses `sorry`
+⚠ [7521/7614] Replayed QS.Proofs.TransverseKernelRigidity
+warning: QS/Proofs/TransverseKernelRigidity.lean:5:15: declaration uses `sorry`
+⚠ [7524/7614] Replayed QS.Proofs.TransverseKernelRigidity_witness
+warning: QS/Proofs/TransverseKernelRigidity_witness.lean:5:15: declaration uses `sorry`
+⚠ [7527/7614] Replayed QS.Proofs.ZeroHessianCircle
+warning: QS/Proofs/ZeroHessianCircle.lean:5:15: declaration uses `sorry`
+⚠ [7530/7614] Replayed QS.Proofs.ZeroHessianCircle_witness
+warning: QS/Proofs/ZeroHessianCircle_witness.lean:5:15: declaration uses `sorry`
+⚠ [7594/7614] Replayed QS.Proofs.ZeroHessianMoments
+warning: QS/Proofs/ZeroHessianMoments.lean:5:15: declaration uses `sorry`
+⚠ [7596/7614] Replayed QS.Proofs.ZeroHessianMoments_witness
+warning: QS/Proofs/ZeroHessianMoments_witness.lean:5:15: declaration uses `sorry`
+✔ [7606/7614] Built QS.Lib.PressureFastKey (14s)
+✔ [7608/7614] Built QS.Lib.PressureFastBF (17s)
+✔ [7610/7614] Built QS.Lib.PressureFastTC (23s)
+✔ [7612/7614] Built QS.Lib.PressureFastRow3 (21s)
+Some required targets logged failures:
+- QS
+- job computation
+error: build failed
+Command exited with non-zero status 1
+	Command being timed: "lake build QS"
+	User time (seconds): 56.90
+	System time (seconds): 7.66
+	Percent of CPU this job got: 52%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:03.08
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4497944
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 33723
+	Minor (reclaiming a frame) page faults: 280994
+	Voluntary context switches: 382274
+	Involuntary context switches: 1099
+	Swaps: 0
+	File system inputs: 3932888
+	File system outputs: 98960
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+rc=1 end 2026-12-14T09:11:05-05:00

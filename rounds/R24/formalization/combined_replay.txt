@@ -1,0 +1,43 @@
+M200 verification with no virtual memory ceiling
+Use the original retained exports from M200. Both hashes were compared
+with swarm/M200/measure/replay_CMN.txt before starting. In M200 at 731507e
+the command for each export was
+  SW_CORES=16-19 SW_MEM_GB=6 SW_TIMEOUT=2000 swarm/sw run M200 lean-pressure/gen/rowlift_replay.py replay NAME
+Run as the orchestrator with systemd scopes available, ulimit -v unlimited.
+The scope limits accounted job memory to 6 GiB. The virtual size may be higher.
+Sequential runs. Each printed peak RSS is for a single kernel process.
+Trailing whitespace stripped. Wall and CPU aggregates below sum the displayed values.
+
+Mon Dec 14 07:42:50 EST 2026
+replay base_CMN.ndjson, 36588653 bytes, sha256 c77e5c4238b778280debb94402ba7022ace516b8daededb6e4773cae5e03175d; address-space limit (ulimit -v) none
+  lean4lean             exit 0  wall  47.27 s  cpu  46.95 s  peak RSS 1.88 GB  peak VM 4.35 GB (sampled)  | checked 6028 declarations
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftRowM.0.QS.RowLift.sum_M._proof_1_1: lean4lean took 5953
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsQ2.0.QS.RowLift.deriv_Q2_4._proof_1_1: lean4lean took 2484
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsQ2.0.QS.RowLift.deriv_Q2_3._proof_1_1: lean4lean took 1039
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsC32.0.QS.RowLift.deriv_C32_1._proof_1_1: lean4lean took 1403
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftRowN.0.QS.RowLift.sum_N._proof_1_1: lean4lean took 22135
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsM.0.QS.RowLift.deriv_M_1._proof_1_1: lean4lean took 3705
+  nanoda                exit 0  wall  14.38 s  cpu  26.32 s  peak RSS 1.29 GB  peak VM 1.92 GB (sampled)  |
+  leanchecker           exit 0  wall  36.90 s  cpu  36.57 s  peak RSS 1.96 GB  peak VM 4.51 GB (sampled)  |
+  leanchecker-paranoid  exit 0  wall  50.11 s  cpu  49.62 s  peak RSS 2.30 GB  peak VM 5.39 GB (sampled)  |
+  con-leche             exit 0  wall  66.62 s  cpu  66.20 s  peak RSS 2.35 GB  peak VM 7.63 GB (sampled)  | con-leche: accepted 6027 declarations (--verified)
+  con-ron               exit 0  wall  77.53 s  cpu  76.95 s  peak RSS 3.77 GB  peak VM 5.32 GB (sampled)  | con-ron: accepted 6027 declarations (--verified)
+base_CMN: all kernels accept
+Mon Dec 14 07:47:44 EST 2026
+replay new_CMN.ndjson, 33146205 bytes, sha256 53949a993e7e36a6810535fdadfb99aee8418120b15743de8c58c3be677057ea; address-space limit (ulimit -v) none
+  lean4lean             exit 0  wall  34.52 s  cpu  34.23 s  peak RSS 1.20 GB  peak VM 4.35 GB (sampled)  | checked 5979 declarations
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsQ2.0.QS.RowLift.deriv_Q2_4._proof_1_1: lean4lean took 2045
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsC32.0.QS.RowLift.deriv_C32_1._proof_1_1: lean4lean took 1393
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftRowM.0.QS.RowLift.sumL_M._proof_1_1: lean4lean took 3912
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsM.0.QS.RowLift.deriv_M_1._proof_1_1: lean4lean took 3195
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftRowN.0.QS.RowLift.sumL_N._proof_1_1: lean4lean took 12790
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsC.0.QS.RowLift.deriv_C_2._proof_1_1: lean4lean took 2612
+  nanoda                exit 0  wall  10.47 s  cpu  21.74 s  peak RSS 0.86 GB  peak VM 1.36 GB (sampled)  |
+  leanchecker           exit 0  wall  28.56 s  cpu  28.24 s  peak RSS 1.28 GB  peak VM 4.51 GB (sampled)  |
+  leanchecker-paranoid  exit 0  wall  38.47 s  cpu  38.19 s  peak RSS 1.46 GB  peak VM 4.34 GB (sampled)  |
+  con-leche             exit 0  wall  56.03 s  cpu  55.56 s  peak RSS 1.45 GB  peak VM 4.34 GB (sampled)  | con-leche: accepted 5978 declarations (--verified)
+  con-ron               exit 0  wall  59.83 s  cpu  59.53 s  peak RSS 2.17 GB  peak VM 4.27 GB (sampled)  | con-ron: accepted 5978 declarations (--verified)
+new_CMN: all kernels accept
+Finished Mon Dec 14 07:51:32 EST 2026
+base_CMN.ndjson,  wall 292.81 s  CPU 302.61 s  peak resident 3.77 GB
+new_CMN.ndjson,  wall 227.88 s  CPU 237.49 s  peak resident 2.17 GB
