@@ -36,7 +36,11 @@ git worktree add -q -b "$id" "$wt" "$sha"
 echo "$sha" > "$s/$id.startsha"
 echo "$wt" > "$s/$id.worktree"
 echo "$cores" > "$s/$id.cores"
-mkdir -p "$wt/lean-pressure/.lake"
+mkdir -p "$wt/lean-pressure/.lake" "$wt/swarm/.state"
+# A single empty inode is visible inside each isolated worktree. Full
+# workstation checks lock it while loading the whole project for the audit.
+touch "$s/pressure-check.lock"
+ln "$s/pressure-check.lock" "$wt/swarm/.state/pressure-check.lock"
 cp -a --reflink=always "${lake%/bin/lake}" "$wt/lean-pressure/.lake/toolchain"
 # Preserve the project Python environment inside the worktree. The main
 # checkout's venv/lib link points outside the worker's readable directory.
