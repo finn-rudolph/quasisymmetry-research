@@ -1,0 +1,3 @@
+[sw] no systemd user scope here (a sandbox): running inside run-p2415819-i2428469.scope, whose cap of 4096 MB is the share (SW_MEM_GB does not apply)
+'_private._unknown.0.QS.refereeWitness10' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

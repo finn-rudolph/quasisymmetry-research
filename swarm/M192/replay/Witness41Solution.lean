@@ -1,0 +1,3 @@
+module
+public import QS.Proofs.AngularRigidity_witness_resonant
+public import QS.Proofs.AngularRigidity_witness_varying
