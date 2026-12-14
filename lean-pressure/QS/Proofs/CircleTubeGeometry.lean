@@ -115,6 +115,36 @@ public theorem rotationField_eq_of_eqOn_circle {Γ : Set E3} {o n : E3} {r : ℝ
   have : x - o' = (x - o) + (o - o') := by abel
   rw [this, cross_add_right', ← hc, hc0, add_zero, he']
 
+/-- The value on the circle fixes the normal among `±e`: the generator never vanishes there. -/
+public theorem IsAxisCircle.normal_unique {Γ : Set E3} {o e : E3} {r : ℝ}
+    (circle : IsAxisCircle Γ o e r) {x₀ : E3} (hx₀ : x₀ ∈ Γ) {n n' : E3}
+    (hn : n = e ∨ n = -e) (hn' : n' = e ∨ n' = -e)
+    (h : Set.EqOn (rotationField o n) (rotationField o n') Γ) : n = n' := by
+  have hq := circle.quarter_mem hx₀
+  obtain ⟨_, hr, hΓ⟩ := circle
+  rw [hΓ] at hq
+  have hy : ‖cross e (x₀ - o)‖ = r := by simpa only [add_sub_cancel_left] using hq.2
+  have hne : cross e (x₀ - o) ≠ 0 := by
+    intro h0
+    rw [h0, norm_zero] at hy
+    exact hr.ne hy
+  have key := h hx₀
+  simp only [rotationField] at key
+  have absurd2 : ∀ v : E3, v = -v → v = 0 := by
+    intro v hv
+    have h2 : (2 : ℝ) • v = 0 := by
+      rw [two_smul]
+      calc v + v = -v + v := by rw [← hv]
+        _ = 0 := neg_add_cancel v
+    exact (smul_eq_zero.mp h2).resolve_left two_ne_zero
+  rcases hn with rfl | rfl <;> rcases hn' with rfl | rfl
+  · rfl
+  · rw [cross_neg_left'] at key
+    exact absurd (absurd2 _ key) hne
+  · rw [cross_neg_left'] at key
+    exact absurd (absurd2 _ (neg_eq_iff_eq_neg.mp key)) hne
+  · rfl
+
 /-- A rotation field is continuous. -/
 public theorem continuous_rotationField (o e : E3) : Continuous (rotationField o e) := by
   have h : ContDiffOn ℝ 0 (fun x : E3 => cross ((fun _ => e) x) ((fun x => x - o) x)) Set.univ :=
