@@ -27,8 +27,11 @@ Notation: `F = |B|²`, `G = B·∇F = dF(B)`, `Z_F = B × ∇F`.
   the tangency lemma `cross_field_eq_zero_of_tangent_leaves` (`AxialStrengthTangent`, proved)
   applied to `Z_F`.
 
-Open (named, whole proof `sorry`): `field_strength_eq_zero_of_two_term` (X72 v5, ACCEPTED in
-X72/REVIEW verdict 5). -/
+* `field_strength_eq_zero_of_two_term_curved`: under the two-term condition, `G = 0` at every
+  curved point of the core (two-sign maximum principle, no flows).
+
+Open (named, whole proof `sorry`): `field_strength_eq_zero_of_two_term_straight`, the part of
+X72 v5 (ACCEPTED in X72/REVIEW verdict 5) at interior points of straight arcs of the axis. -/
 
 public section
 
@@ -92,6 +95,23 @@ theorem contDiffOn_strength_drift (h : IsAngularFilling U Γ B p s I) :
 
 /-! ### The axial data from `G = 0` on the core -/
 
+/-- The pressure is constant on the core (force balance gives `B·∇p = 0` along the axis orbit). -/
+theorem pressure_eq_on_axis (h : IsAngularFilling U Γ B p s I) :
+    ∀ x ∈ Γ, ∀ y ∈ Γ, p x = p y :=
+  eq_on_axis_of_fderiv_field_eq_zero h.axis
+    (fun _ hx => differentiableAt_pressure h (h.axis.1 hx))
+    (fun x hx => fderiv_pressure_field_eq_zero (h.equilibrium.balance x (h.axis.1 hx)))
+
+/-- `dp = 0` on the core in all directions: opposite rays meet each small leaf, where `p` is
+constant. Independent of the strength and of the action. -/
+theorem pressure_critical_on_axis (h : IsAngularFilling U Γ B p s I) :
+    ∀ x ∈ Γ, fderiv ℝ p x = 0 := by
+  intro x hx
+  obtain ⟨t₁, ht₁⟩ := h.label.interval_nonempty
+  exact fderiv_eq_zero_of_leafwise h ht₁ (c := p x) (fun y hy => pressure_eq_on_axis h y hy x hx)
+    (fun t ht _ y hy z hz => h.label.pressure t ht y hy z hz) hx
+    (differentiableAt_pressure h (h.axis.1 hx))
+
 /-- Once the strength is constant along the axis (`G = 0` there), all axial strength data hold. -/
 theorem hasAxialStrength_of_field_strength_eq_zero (h : IsAngularFilling U Γ B p s I)
     (hG : ∀ x ∈ Γ, fderiv ℝ (strengthSq B) x (B x) = 0) :
@@ -103,14 +123,8 @@ theorem hasAxialStrength_of_field_strength_eq_zero (h : IsAngularFilling U Γ B 
   have hne : ∀ x ∈ Γ, B x ≠ 0 := fun x hx => h.equilibrium.nonzero x (hΓU hx)
   have hF := eq_on_axis_of_fderiv_field_eq_zero h.axis
     (fun x hx => differentiableAt_strengthSq h (hΓU hx)) hG
-  have hp := eq_on_axis_of_fderiv_field_eq_zero h.axis
-    (fun x hx => differentiableAt_pressure h (hΓU hx))
-    (fun x hx => fderiv_pressure_field_eq_zero (h.equilibrium.balance x (hΓU hx)))
-  obtain ⟨t₁, ht₁⟩ := h.label.interval_nonempty
-  have hcrit : ∀ x ∈ Γ, fderiv ℝ p x = 0 := fun x hx =>
-    fderiv_eq_zero_of_leafwise h ht₁ (c := p (γ 0)) (fun y hy => hp y hy _ hx₀)
-      (fun t ht _ y hy z hz => h.label.pressure t ht y hy z hz) hx
-      (differentiableAt_pressure h (hΓU hx))
+  have hp := pressure_eq_on_axis h
+  have hcrit : ∀ x ∈ Γ, fderiv ℝ p x = 0 := pressure_critical_on_axis h
   set F₀ := strengthSq B (γ 0)
   have hF₀ : 0 < F₀ := by
     simp only [F₀, strengthSq]
@@ -142,25 +156,111 @@ theorem field_strength_eq_zero_of_speed_zeros (h : IsAngularFilling U Γ B p s I
   have hA : A t' ≠ 0 := (hK.no_common_zero t' ht').resolve_right (not_not.2 ha)
   exact hεG hzx ((mul_eq_zero.1 hid).resolve_left hA)
 
-/-- **X72 v5** (X72/REVIEW, verdict 5, ACCEPTED; S6 Appendix C; Q5 REVIEW 2a, first bullet).
-On a filling, a two-term condition `Z_F s = C(s) G` on all leaves below `t₁`, with any function
-`C`, forces `G = 0` on the core.
+/-- Under a two-term condition `Z_F s = C(s) G` on all leaves below `t₁` (any function `C`),
+`G = 0` at every curved point of the core.
 
-OPEN. The source proof: if `G ≢ 0` on `Γ`, the time average of `G²` over one core period is
-uniformly positive near `Γ`; with the `B`-invariant leaf measure `ν_s` this gives
-`∫_{S_s} G² ν_s ≥ c₀ v'(s)` for the enclosed volume `v`. Multiplying the condition by `G`, the
-divergence theorem for `G Z_F` on `inside s` and the coarea formula give
-`|C(s)| c₀ v'(s) ≤ C' v(s)`, hence `|Z_F v| ≤ C'' v`. The zero extension of `v` makes `Γ`
-invariant under the flow of `Z_F`, so `Z_F = 0` on `Γ`; force balance and `dp = 0` then make the
-whole closed axis straight, impossible (`exists_curved_on_axis`). Needs: coarea and divergence
-theorem on the enclosed solids, the `B`-invariant leaf measure, flows of `Z_F`. Used only in
-`field_strength_eq_zero_on_axis`, when the speed has no zeros below `t₁`. -/
+Proof: at a curved point `Z_F = B × ∇F` is not parallel to `B` (`cross_drift_field_ne_zero`, using
+`dp = 0` there). By the two-sign maximum principle (`exists_leaf_fderiv_pos` for `Z_F` and
+`-Z_F`), every sufficiently small leaf has points near `x₀` with `Z_F s > 0` and with `Z_F s < 0`.
+There `Z_F s = C(t) G` with one value `C(t)`, so `G` takes both signs arbitrarily close to `x₀`. -/
+theorem field_strength_eq_zero_of_two_term_curved (h : IsAngularFilling U Γ B p s I) {t₁ : ℝ}
+    (ht₁ : t₁ ∈ I) (C : ℝ → ℝ)
+    (htwo : ∀ x ∈ U \ Γ, s x ≤ t₁ →
+      fderiv ℝ s x (cross (B x) (gradient (strengthSq B) x)) =
+        C (s x) * fderiv ℝ (strengthSq B) x (B x))
+    {x₀ : E3} (hx₀ : x₀ ∈ Γ) (hc : fieldCurvature B x₀ ≠ 0) :
+    fderiv ℝ (strengthSq B) x₀ (B x₀) = 0 := by
+  by_contra hG
+  set g := fderiv ℝ (strengthSq B) x₀ (B x₀) with hg_def
+  have hx₀U : x₀ ∈ U := h.axis.1 hx₀
+  have hcont : ContinuousAt (fun y => fderiv ℝ (strengthSq B) y (B y) * g) x₀ :=
+    ((continuousOn_field_strength h).continuousAt (h.equilibrium.isOpen.mem_nhds hx₀U)).mul
+      continuousAt_const
+  have hsq : 0 < g * g := mul_self_pos.2 hG
+  obtain ⟨ε, hε, hεG⟩ := Metric.eventually_nhds_iff.1 (hcont.eventually (lt_mem_nhds hsq))
+  set Z : E3 → E3 := fun y => cross (B y) (gradient (strengthSq B) y) with hZ_def
+  have hZc : ContinuousOn Z U := (contDiffOn_strength_drift h).continuousOn
+  have hZne : cross (Z x₀) (B x₀) ≠ 0 :=
+    cross_drift_field_ne_zero (differentiableAt_field h hx₀U) (h.equilibrium.nonzero x₀ hx₀U)
+      (h.equilibrium.balance x₀ hx₀U) (pressure_critical_on_axis h x₀ hx₀) hc
+  have hZne' : cross ((fun y => -Z y) x₀) (B x₀) ≠ 0 := by
+    simp only [cross_neg_left', neg_ne_zero]; exact hZne
+  obtain ⟨t₂, ht₂, hpos⟩ := exists_leaf_fderiv_pos h hZc hx₀ hZne hε
+  obtain ⟨t₃, ht₃, hneg⟩ := exists_leaf_fderiv_pos h hZc.neg hx₀ hZne' hε
+  set t := min (min t₂ t₃) t₁ with ht_def
+  have ht : t ∈ I := by
+    have h23 : min t₂ t₃ ∈ I := by
+      rcases min_choice t₂ t₃ with hm | hm <;> rw [hm]
+      · exact ht₂
+      · exact ht₃
+    rcases min_choice (min t₂ t₃) t₁ with hm | hm <;> rw [ht_def, hm]
+    · exact h23
+    · exact ht₁
+  have htt₁ : t ≤ t₁ := min_le_right _ _
+  obtain ⟨y₁, hy₁, hd₁, hZ₁⟩ := hpos t ht ((min_le_left _ _).trans (min_le_left _ _))
+  obtain ⟨y₂, hy₂, hd₂, hZ₂⟩ := hneg t ht ((min_le_left _ _).trans (min_le_right _ _))
+  rw [Pi.neg_apply, map_neg, Left.neg_pos_iff] at hZ₂
+  have e₁ := htwo y₁ hy₁.1 (hy₁.2.le.trans htt₁)
+  have e₂ := htwo y₂ hy₂.1 (hy₂.2.le.trans htt₁)
+  rw [hy₁.2] at e₁
+  rw [hy₂.2] at e₂
+  have hZ₁' : 0 < C t * fderiv ℝ (strengthSq B) y₁ (B y₁) := by rw [← e₁]; exact hZ₁
+  have hZ₂' : C t * fderiv ℝ (strengthSq B) y₂ (B y₂) < 0 := by rw [← e₂]; exact hZ₂
+  have hs₁ := hεG hd₁
+  have hs₂ := hεG hd₂
+  rcases lt_or_gt_of_ne hG with hg | hg
+  · have ha : fderiv ℝ (strengthSq B) y₁ (B y₁) < 0 := by nlinarith
+    have hb : fderiv ℝ (strengthSq B) y₂ (B y₂) < 0 := by nlinarith
+    nlinarith
+  · have ha : 0 < fderiv ℝ (strengthSq B) y₁ (B y₁) := by nlinarith
+    have hb : 0 < fderiv ℝ (strengthSq B) y₂ (B y₂) := by nlinarith
+    nlinarith
+
+/-- **The rest of X72 v5** (X72/REVIEW, verdict 5, ACCEPTED; S6 Appendix C; Q5 REVIEW 2a, first
+bullet): under the two-term condition, `G = 0` also at core points inside a straight arc of the
+axis. At curved points this is proved (`field_strength_eq_zero_of_two_term_curved`).
+
+OPEN. This is a special case of X72 v5, whose proof is global: if `G ≢ 0` on `Γ`, the time
+average of `G²` over one core period is uniformly positive near `Γ`; with the `B`-invariant leaf
+measure `ν_s`, `∫_{S_s} G² ν_s ≥ c₀ v'(s)` for the enclosed volume `v`; multiplying the condition by
+`G`, the divergence theorem for `G Z_F` on `inside s` and the coarea formula give
+`|C(s)| c₀ v'(s) ≤ C' v(s)`, hence `|Z_F v| ≤ C'' v`; the zero extension of `v` makes `Γ` invariant
+under the flow of `Z_F`, so `Z_F = 0` on `Γ`, and the curved point of `exists_curved_on_axis`
+gives the contradiction. Needs: coarea and divergence theorem on the enclosed solids, the
+`B`-invariant leaf measure, the flow of `Z_F`.
+
+Not needed when no core point has a neighbourhood in `Γ` of straight points, for instance for
+real-analytic `B` near `Γ`: then `DT T` is real analytic along the axis orbit, and vanishing on an
+arc would make it vanish everywhere, contradicting `exists_curved_on_axis`. Used only in
+`field_strength_eq_zero_of_two_term`. -/
+theorem field_strength_eq_zero_of_two_term_straight (h : IsAngularFilling U Γ B p s I) {t₁ : ℝ}
+    (ht₁ : t₁ ∈ I) (C : ℝ → ℝ)
+    (htwo : ∀ x ∈ U \ Γ, s x ≤ t₁ →
+      fderiv ℝ s x (cross (B x) (gradient (strengthSq B) x)) =
+        C (s x) * fderiv ℝ (strengthSq B) x (B x))
+    {x₀ : E3} (hx₀ : x₀ ∈ Γ)
+    (hstraight : ∃ ε > 0, ∀ y ∈ Γ, dist y x₀ < ε → fieldCurvature B y = 0) :
+    fderiv ℝ (strengthSq B) x₀ (B x₀) = 0 := sorry
+
+/-- **X72 v5** for `H = F`: a two-term condition `Z_F s = C(s) G` on all leaves below `t₁`, with any
+function `C`, forces `G = 0` on the core. Curved points and limits of curved points are proved;
+interior points of straight arcs use the open `field_strength_eq_zero_of_two_term_straight`. -/
 theorem field_strength_eq_zero_of_two_term (h : IsAngularFilling U Γ B p s I) {t₁ : ℝ}
     (ht₁ : t₁ ∈ I) (C : ℝ → ℝ)
     (htwo : ∀ x ∈ U \ Γ, s x ≤ t₁ →
       fderiv ℝ s x (cross (B x) (gradient (strengthSq B) x)) =
         C (s x) * fderiv ℝ (strengthSq B) x (B x)) :
-    ∀ x ∈ Γ, fderiv ℝ (strengthSq B) x (B x) = 0 := sorry
+    ∀ x ∈ Γ, fderiv ℝ (strengthSq B) x (B x) = 0 := by
+  intro x hx
+  by_cases hstr : ∃ ε > 0, ∀ y ∈ Γ, dist y x < ε → fieldCurvature B y = 0
+  · exact field_strength_eq_zero_of_two_term_straight h ht₁ C htwo hx hstr
+  simp only [not_exists, not_and, not_forall] at hstr
+  by_contra hG
+  have hcont : ContinuousAt (fun y => fderiv ℝ (strengthSq B) y (B y)) x :=
+    (continuousOn_field_strength h).continuousAt (h.equilibrium.isOpen.mem_nhds (h.axis.1 hx))
+  obtain ⟨ε, hε, hεG⟩ := Metric.eventually_nhds_iff.1 (hcont.eventually_ne hG)
+  obtain ⟨y, hy, hyx, hyc⟩ := hstr ε hε
+  exact hεG hyx (field_strength_eq_zero_of_two_term_curved h ht₁ C htwo hy hyc)
 
 /-- `G = 0` on the core: either the speed vanishes on arbitrarily small leaves, or X72 v5 applies
 with `C = -A/a` on the leaves below a threshold. -/

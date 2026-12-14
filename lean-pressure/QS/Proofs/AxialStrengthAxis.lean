@@ -118,6 +118,60 @@ theorem fieldCurvature_eq {B : E3 → E3} {x : E3} (hB : DifferentiableAt ℝ B 
   congr 1
   rw [sq, mul_inv]
 
+/-- The curvature vector in general: `DT T = DB B / F - ⟨B, DB B⟩ B / F²`. -/
+theorem fieldCurvature_eq_general {B : E3 → E3} {x : E3} (hB : DifferentiableAt ℝ B x)
+    (h0 : B x ≠ 0) :
+    fieldCurvature B x = (strengthSq B x)⁻¹ • fderiv ℝ B x (B x) -
+      ((strengthSq B x)⁻¹ ^ 2 * inner ℝ (B x) (fderiv ℝ B x (B x))) • B x := by
+  set D := fderiv ℝ B x
+  have hmx : ‖B x‖ ≠ 0 := norm_ne_zero_iff.2 h0
+  have hm : HasFDerivAt (fun y => ‖B y‖) (fderiv ℝ (fun y => ‖B y‖) x) x :=
+    (hB.norm ℝ h0).hasFDerivAt
+  set m' := fderiv ℝ (fun y => ‖B y‖) x
+  have hF : HasFDerivAt (strengthSq B) (‖B x‖ • m' + ‖B x‖ • m') x := by
+    have := hm.mul hm
+    have e : strengthSq B = fun y => ‖B y‖ * ‖B y‖ := by
+      funext y; simp [strengthSq, sq]
+    rw [e]; exact this
+  have hm'B : m' (B x) = inner ℝ (B x) (D (B x)) / ‖B x‖ := by
+    have h1 := fderiv_strengthSq_apply hB (B x)
+    rw [hF.fderiv] at h1
+    simp only [add_apply, smul_apply, smul_eq_mul] at h1
+    field_simp
+    linarith
+  have hn : HasFDerivAt (fun y => ‖B y‖⁻¹) ((-(‖B x‖ ^ 2)⁻¹) • m') x :=
+    (hasDerivAt_inv hmx).comp_hasFDerivAt x hm
+  have hT : HasFDerivAt (fieldTangent B)
+      (‖B x‖⁻¹ • D + ((-(‖B x‖ ^ 2)⁻¹) • m').smulRight (B x)) x := hn.smul hB.hasFDerivAt
+  rw [fieldCurvature, hT.fderiv]
+  simp only [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply, fieldTangent, map_smul,
+    hm'B, strengthSq, smul_eq_mul]
+  have hinv : (‖B x‖ ^ 2)⁻¹ = ‖B x‖⁻¹ * ‖B x‖⁻¹ := by rw [sq, mul_inv]
+  rw [hinv]
+  module
+
+/-- The curvature vector is orthogonal to the field. -/
+theorem inner_fieldCurvature_field {B : E3 → E3} {x : E3} (hB : DifferentiableAt ℝ B x)
+    (h0 : B x ≠ 0) : inner ℝ (fieldCurvature B x) (B x) = 0 := by
+  rw [fieldCurvature_eq_general hB h0, inner_sub_left, real_inner_smul_left, real_inner_smul_left,
+    real_inner_self_eq_norm_sq, real_inner_comm (B x)]
+  have hF : strengthSq B x = ‖B x‖ ^ 2 := rfl
+  have hF0 : strengthSq B x ≠ 0 := by rw [hF]; exact pow_ne_zero 2 (norm_ne_zero_iff.2 h0)
+  rw [← hF]
+  field_simp
+  ring
+
+/-- If `DB B` is parallel to `B`, the point is straight. -/
+theorem fieldCurvature_eq_zero_of_parallel {B : E3 → E3} {x : E3} (hB : DifferentiableAt ℝ B x)
+    (h0 : B x ≠ 0) {μ : ℝ} (hμ : fderiv ℝ B x (B x) = μ • B x) : fieldCurvature B x = 0 := by
+  rw [fieldCurvature_eq_general hB h0, hμ, real_inner_smul_right, real_inner_self_eq_norm_sq]
+  have hF : strengthSq B x = ‖B x‖ ^ 2 := rfl
+  have hF0 : strengthSq B x ≠ 0 := by rw [hF]; exact pow_ne_zero 2 (norm_ne_zero_iff.2 h0)
+  rw [← hF, smul_smul, ← sub_smul]
+  convert zero_smul ℝ (B x) using 2
+  field_simp
+  ring
+
 /-- Where force balance holds and `dp = 0`: `∇F = 2 DB B`. -/
 theorem gradient_strengthSq_eq {B : E3 → E3} {p : E3 → ℝ} {x : E3}
     (hB : DifferentiableAt ℝ B x) (hbal : cross (curl B x) (B x) = gradient p x)
@@ -130,6 +184,25 @@ theorem gradient_strengthSq_eq {B : E3 → E3} {p : E3 → ℝ} {x : E3}
   rw [hbal, ← fderiv_eq_inner_gradient, hp, zero_apply] at hanti
   have hc := real_inner_comm (B x) (fderiv ℝ B x w)
   linarith
+
+/-- At a curved point where force balance holds and `dp = 0`, `Z_F = B × ∇F` is not parallel
+to `B`. -/
+theorem cross_drift_field_ne_zero {B : E3 → E3} {p : E3 → ℝ} {x : E3}
+    (hB : DifferentiableAt ℝ B x) (h0 : B x ≠ 0) (hbal : cross (curl B x) (B x) = gradient p x)
+    (hp : fderiv ℝ p x = 0) (hc : fieldCurvature B x ≠ 0) :
+    cross (cross (B x) (gradient (strengthSq B) x)) (B x) ≠ 0 := by
+  intro hz
+  rw [cross_cross_eq_left, real_inner_self_eq_norm_sq, sub_eq_zero] at hz
+  rw [gradient_strengthSq_eq hB hbal hp] at hz
+  have hn : ‖B x‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.2 h0)
+  apply hc
+  refine fieldCurvature_eq_zero_of_parallel hB h0
+    (μ := inner ℝ ((2 : ℝ) • fderiv ℝ B x (B x)) (B x) / (2 * ‖B x‖ ^ 2)) ?_
+  have := congrArg (fun v => ((2 : ℝ) * ‖B x‖ ^ 2)⁻¹ • v) hz
+  simp only [smul_smul] at this
+  rw [show ((2 : ℝ) * ‖B x‖ ^ 2)⁻¹ * (‖B x‖ ^ 2 * 2) = 1 by field_simp, one_smul] at this
+  rw [div_eq_inv_mul]
+  exact this
 
 /-- A closed field line has a curved point. -/
 theorem exists_curved_on_axis {U Γ : Set E3} {B : E3 → E3} (hax : IsMagneticAxis U Γ B)
