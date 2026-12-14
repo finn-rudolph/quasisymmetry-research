@@ -1,4 +1,4 @@
-STATUS 16:10 | now: done; result.md written | since last: check.sh PASS on 4f79897 (sorry: RankOneDisk, drift_arc_S_const, row_jets, slice_vanishes); swap with M225 rechecked | next: none (lane finished)
+STATUS 16:05 | now: done; result.md written | since last: check.sh PASS on 4f79897 (sorry: RankOneDisk, drift_arc_S_const, row_jets, slice_vanishes); swap with M225 rechecked | next: none (lane finished)
 
 # M233 notes
 
