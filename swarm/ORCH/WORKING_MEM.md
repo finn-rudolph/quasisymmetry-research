@@ -24,9 +24,11 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   - X169, two isolated QS tori (Astra persistent, 0-3, 21:14, 5 h).
     M183's stronger referee extension still needs a referee grade.
   - X170, shear on one QS torus (Astra persistent, 4-7, 20:56, 5 h).
-  - M187 (Opus xhigh) finished 22:04. Astra xhigh referee started 22:04, cores 8-11.
-    Spatial analyticity of X144 and X148 claimed. Pressure estimates need special attention.
-    Keep that grade pending review.
+  - M187 ended 22:34. Analyticity of the four X144 and X148 physical examples accepted
+    with corrections. Use M187/review/interior.md. The general form of Prop 6.1 fails.
+    review/product.md needs another referee.
+  - M189 reserved, Opus xhigh brief 23:10 on cores 8-11. Fable 5.2 xhigh on
+    shortening the proof under analyticity, the user's R24 proposal 5.
   - M188, transverse vacuum torus (Fable 5.2 xhigh, 12-15, 20:55, 4 h).
 - Separate Astra overview (user request, not a lane) in
   rounds/R24/Q1_proof_overview/Q1_proof_overview.tex. Six pages, including
@@ -35,6 +37,18 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   ignored by git.
 - Last merge 7ed0637. Prior summary and corrections in rounds/R23/RESULTS.md
   and RESULTS_REVIEW.md. Record prospective lanes in R24 LANES.
+
+## Lean formalization of Question 1
+
+- User decision 13 Dec 23:10. Preserve the entire existing (N) project. Use a
+  separate build for the smooth general pressure theorem with selective porting
+  of clean general code only. The no-Boozer choice for (N) does not apply to Q1.
+- pressure_lean_plan (Astra xhigh planning support) started at 23:10 in
+  rounds/R24/formalization/. User requests a conceptual dependency tree where
+  practical, fewer than 50 careful paper-style English statements with graph
+  references, Lean line and compile estimates. Proceed directly after the plan.
+  Astra xhigh writes statements with English, Fable 5.2 xhigh reviews carefully
+  and Opus xhigh writes proofs. No further start approval needed.
 
 ## Round 23
 

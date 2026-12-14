@@ -1,4 +1,4 @@
-Last updated 2026-12-13 22:13 by the orchestrator
+Last updated 2026-12-13 23:11 by the orchestrator
 
 # Round 24: lanes
 
@@ -20,24 +20,24 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 - **Finiteness of QS tori.** Check [M180’s referee extension](../../swarm/M180/REVIEW.md#open-questions-and-next-steps)
   on degenerate accumulation. The case of all lines closed, constant pressure and an axis with only flat
   defining labels is [open](../../knowledge/graph/d26e56f8.md).
-- **A shorter analytic proof of Question 1.** Combine the circle argument and
-  [X154’s formal rotation](../../swarm/X154/circle.md) with analytic continuation. Keep the field conclusion
-  distinct from invariance of the given tori. Proposed by ORCH.
 - **Two-surface vacuum bound.** Can two tori give a uniform fourth-order estimate?
   See [X166’s referee](../../swarm/X166/REVIEW.md#next-steps) on the two-ellipse residual.
+- **Analyticity from a common return period.** Check the [M187 referee's proposed extension](../../swarm/M187/review/product.md) to force-free fields, including the resonant cable.
 
 [Other R23 proposals](../R23/LANES.md#follow-ups-from-r23) remain in the closed round.
 
 ## Lanes
 
-Next free IDs: M189 (Claude), X171 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+M189 reserved for R24 proposal 5, a shorter analytic proof of Question 1. Opus xhigh brief and first test started at 23:10 on cores 8–11. Fable 5.2 xhigh requested.
+
+Next free IDs: M190 (Claude), X171 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
 
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
-| M187 | Spatial analyticity through the axis in X144 and X148 | repository, Opus xhigh, 8-11, 1 GB, cluster | 2026-12-13 20:52, 4 h | REVIEWING. [Analyticity through the axis claimed](../../swarm/M187/result.md) for X144 and X148. Lane 105 turns, 4,355,715 ms, $16.33 reported. Astra xhigh from 22:04. |
+| M187 | Spatial analyticity through the axis in X144 and X148 | repository, Opus xhigh, 8-11, 1 GB, cluster | 2026-12-13 20:52, 4 h | ENDED. [Analyticity of all four physical fields accepted with corrections](../../swarm/M187/REVIEW.md). Use the referee’s interior proof. Lane 105 turns, 4,355,715 ms, $16.33 reported. Referee 4,068,829 tokens. |
 | M188 | A transverse non-resonant QS torus in a non-axisymmetric vacuum filling | repository, Fable 5.2 xhigh, 12-15, 1 GB, cluster | 2026-12-13 20:55, 4 h | RUNNING. [Brief](../../swarm/M188/BRIEF.md) · [First test](../../swarm/M188/BRIEF_NOTES.md). Fresh Astra xhigh referee queued. |
 | X170 | Does an isolated angular QS torus force zero shear in an analytic filling? | repository, Astra persistent, 4-7, 1 GB, cluster | 2026-12-13 20:56, 5 h | RUNNING. [Brief](../../swarm/X170/BRIEF.md) · [First test](../../swarm/X170/BRIEF_NOTES.md). Fresh Astra xhigh referee queued. |
 | X169 | Two isolated angular QS tori in one real-analytic filling | repository, Astra persistent, 0-3, 1 GB, cluster | 2026-12-13 21:14, 5 h | RUNNING. [Brief](../../swarm/X169/BRIEF.md) · [First test](../../swarm/X169/BRIEF_NOTES.md). Fresh Astra xhigh referee queued. |
