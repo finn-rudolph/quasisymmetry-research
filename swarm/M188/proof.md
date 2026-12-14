@@ -90,6 +90,9 @@ $\alpha:\Gamma\to\mathbb R/2\pi$ is onto, $f$ is even about every point, hence c
    QS.* A field-preserving finite symmetry forces no closure either (same example).
 3. If a reversing mirror $\Pi$ does not preserve $V$, the argument of Corollary 2 still applies to every leaf that
    meets $\Pi$ in a level circle (BRIEF_NOTES (B), steps 4–7).
+4. *Identity return does not need a mirror.* The paraboloidal members with two periods have $P=\mathrm{id}$
+   ([a712a9f3]). By (a) a mirror needs a level disk lying in a plane normal to $\mathbf B$. For generic phase
+   $\delta$ no level disk through five tested lines is planar (`nomirror.py`, numerical; `result.md`, result 1).
 
 ## 3. Continuous similarity symmetry
 
@@ -130,7 +133,7 @@ and so is allowed by the brief, excludes every nonresonant angular QS torus.
 **Lemma 4 ((A) of the brief, with extrema).** Let $P^q=\mathrm{id}$ on $\Sigma_0$ and let $S$ be a nonresonant
 angular QS torus with section $\Gamma$. For $a\in\Sigma_0$ and continuous $g$ put
 $A_g(a)=\int_0^{2\pi q}g(F(a,t))\,dt$, $m_+(a)=\max_tF(a,t)$, $m_-(a)=\min_tF(a,t)$. Then every $A_g$, $m_+$ and
-$m_-$ is constant on $\Gamma$. $A_g$ is real analytic and $P$-invariant on $\Sigma_0$. Moreover $m_+<\max f$ inside
+$m_-$ is constant on $\Gamma$. $A_g$ is $P$-invariant on $\Sigma_0$, and real analytic for analytic $g$. Moreover $m_+<\max f$ inside
 $\Gamma$, and $m_+>\max f$ at points outside $\Gamma$ close to it.
 
 *Proof.* $\iota=j/q$ on $\Gamma$ and $(M\iota-N)2\pi q=2\pi(Mj-Nq)$ is a nonzero multiple of $2\pi$, so the integral
@@ -348,7 +351,10 @@ Contradiction. The last sentence of the statement is the flat form of Propositio
    the weights $n^{2j+1}$ and the Gram matrix has rank up to twice the number of harmonics. The argument does not
    extend as it stands. Each $J[\varphi_{nN'}]/n$ still has the same strict sign on $\Gamma$, so the sum is positive
    in $\bar\Omega$. Open.
-5. *Scope.* The model has a fixed number of field periods and return $\mathrm{id}+O(\eta^2)$ per period, so finite
+6. *Parity in $\eta$ for one harmonic.* $\eta\to-\eta$ is the shift $z\to z+L/2$, and the returns from the
+   sections $z=0$ and $z=L/2$ are conjugate by a map $\mathrm{id}+O(\eta)$. So the leading order of
+   $P-\mathrm{id}$ is even. The example of remark 2 has $P=\mathrm{id}+O(\eta^4)$ (`flat_check.py`, numerical).
+7. *Scope.* The model has a fixed number of field periods and return $\mathrm{id}+O(\eta^2)$ per period, so finite
    return means identity return. In $\mathbb R^3$ the base field is $c\nabla\phi$, whose strength $1/R^2$ is not
    constant on any closed section, so a torus of fixed size is not quasisymmetric at order zero, and the model is
    not a limit of the brief's problem at fixed period number. In the many-period limit ($\eta^{-2}$ periods,

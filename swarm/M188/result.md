@@ -1,32 +1,43 @@
 # M188 result — one transverse QS torus in a nonsymmetric vacuum filling
 
 **[3c2a0e8c] is not decided.** Neither case of the brief is settled completely. What follows are exclusions with
-written proofs, one numerical exclusion on the only exact integrable family known, and a statement of what blocks.
+written proofs, answers to the brief's side questions, one exact exclusion in a model, and a statement of what blocks.
 
 All proofs are in [proof.md](proof.md). Evidence level of everything here: **internally checked, not refereed**;
-numerical statements are float64 and say so.
+numerical statements are float64 and say so. "Transverse" means $M\ne0$, "nonresonant" means $M\iota-N\ne0$.
 
 ## Results
 
-### 1. Finite return does not force a mirror or a single harmonic-morphism chart (exact examples, numerical check)
+### 1. Finite return does not force a mirror or a single harmonic-morphism chart
 
-The paraboloidal members of the exact family of `refs/vacuum_nested_surfaces.tex` have a constant transform
-$\iota=\operatorname{sech}(\pi K/K')/\cosh u_0$ (for $v_0=\delta=0$, $N=1$). At rational $\iota=j/q$ they are
-closed-form vacuum fields in $\mathbb R^3$ with $P^q=\mathrm{id}$ and $P\ne\mathrm{id}$.
+The paraboloidal members of the exact family of `refs/vacuum_nested_surfaces.tex` have constant transform
+$\cos(\pi\delta/K')/[\cosh u_0\cosh v_0\cosh(\pi K/K')]$ for one period and zero transform for $N_f>1$
+([a712a9f3], proved, accepted). So closed-form vacuum fields in $\mathbb R^3$ with $P^q=\mathrm{id}$ exist.
 
-- They have no reversing mirror: a mirror forces $P=\mathrm{id}$ (Lemma 2). Their potential is a sum of two
-  harmonic-morphism charts $u+i\zeta$, $v+i\zeta$, not one.
-- Check (`web.py`, `web_check.py`, numerical): divergence and curl vanish to $10^{-9}$ (finite differences), the
-  label is conserved to $10^{-11}$, and $|P^qa-a|\le4\times10^{-12}$ on full grids for
-  $\iota=1/3,\ 2/5,\ 1/2$ ($K'/K=2.5$) and $1/2,\ 2/3$ ($K'/K=4$), while $|Pa-a|$ is of order $0.1$.
+- At rational nonzero transform $j/q$ they have $P\ne\mathrm{id}$, hence no reversing mirror of $(V,\mathbf B)$:
+  a mirror forces $P=\mathrm{id}$ (Lemma 2). This step is proved; it uses [a712a9f3] for the transform.
+- Identity return without a mirror (numerical, `nomirror.py`, `nomirror.txt`). The members with $N_f=2$ have
+  $P=\mathrm{id}$ ([a712a9f3]; own check: five lines close to $10^{-11}$ after one turn). A reversing mirror needs a
+  level disk of $\Phi$ lying in a plane normal to $\mathbf B$ (Lemma 2). For $K'/K=2.5$, $u_0=1$ and
+  $\delta/K'=0.13,\,0.25,\,0.37,\,0.5$ ($v_0=0$ and $0.15$), $0.75$ ($v_0=0$) no level through the five lines is
+  planar: the smallest defect (sine of the angle between normals, relative offset from the plane) is
+  $7\times10^{-3}$ to $2\times10^{-2}$. At $\delta=0$ and $\delta=K'$, where there is a mirror, it is $10^{-9}$, and
+  $6\times10^{-9}$ in the one-period control $\delta=K'/2$. So identity return does not force a mirror either.
+- Their potential is a sum of two holomorphic profiles in the two charts $u+i\zeta$, $v+i\zeta$ of the confocal web,
+  not a function of one harmonic-morphism chart.
 - So the answer to the brief's question "does finite return in vacuum force a reversing reflection or
-  harmonic-morphism structure" is **no**.
+  harmonic-morphism structure" is **no**. These fields carry no angular QS torus for any filling
+  ([b640a3af], proved, accepted), so they are not examples for [3c2a0e8c].
+- Own checks (`web.py`, `web_check.py`, `web_test1.py`; numerical): divergence and curl vanish to $10^{-9}$ (finite
+  differences), the label is conserved to $10^{-11}$, and $|P^qa-a|\le1.1\times10^{-11}$ on full grids for
+  seven members with rational transform (table in result 9), while $|Pa-a|$ is of order $0.1$. For the member with
+  $v_0=0.05$, $\delta=0.4$ the value of $u_0$ with $\iota=1/3$ was found numerically and agrees with the formula.
 
 ### 2. Closure by a reversing Euclidean symmetry is exactly the mirror case, and the mirror case has no transverse torus (proved, internally checked)
 
 - **Lemma 2.** An isometry $R$ with $R(V)=V$ and $R_*\mathbf B=-\mathbf B$ is a plane reflection or a half-turn about
-  a line. A reflection contains two level disks in its plane and gives $P=\mathrm{id}$. A half-turn (stellarator
-  symmetry) forces no closure: the irrational paraboloidal members have one.
+  a line. A reflection contains two level disks of $\Phi$ in its plane and gives $P=\mathrm{id}$. A half-turn
+  (stellarator symmetry) forces no closure: the paraboloidal members with $v_0=\delta=0$ have one, at any transform.
 - **Corollary 2** ((B) of the brief, re-derived): with a reversing mirror no leaf of any filling is a nonresonant
   angular QS torus with $M\ne0$.
 - Field-preserving finite symmetries force no closure either.
@@ -42,11 +53,7 @@ closed-form vacuum fields in $\mathbb R^3$ with $P^q=\mathrm{id}$ and $P\ne\math
   symmetry is allowed by the brief and is excluded by Lemma 3. Translation-invariant planar fields are treated in a
   remark of proof.md §3 ($\oint\log F\,d\Phi$ is strictly monotone in the flux).
 
-### 4. The exact web family has no nonresonant QS torus in the tested members (numerical, float64)
-
-TABLES
-
-### 5. Infinite return has no local obstruction of any finite order (proved, internally checked)
+### 4. Infinite return has no local obstruction of any finite order (proved, internally checked)
 
 - **Lemma 6.** At a rational leaf with shear the first normal jet of $P^q$ is the shear integral
   $\sigma(\alpha')=\oint2\tau_g|\mathbf B|/|\nabla u|^2\,dl$, and the Boozer line label is
@@ -57,6 +64,37 @@ TABLES
 - Hence the vacuum form of X144's condition [07660800] is empty at every order, not only at first order. A local
   obstruction at a sheared rational leaf, which the brief asked for, does not exist at finite order. What can fail
   is beyond all orders, and global.
+- The formula for $\sigma$ was not checked numerically.
+
+### 5. Flat weak-field model: closure to second order excludes a single-harmonic transverse profile (proved, internally checked; model only)
+
+- **Proposition 8.** If $(\Delta-k^2)\varphi=0$ for a complex $\varphi$ in the plane and the Jacobian
+  $J[\varphi]=|\partial\varphi|^2-|\bar\partial\varphi|^2$ is harmonic, then $J=0$ at every zero of $\varphi$. Proof:
+  $\Delta J=0$ generates $|\partial^n\varphi|^2-|\bar\partial^n\varphi|^2=(-1)^{n+1}nJ$ for all $n$; these are Gram
+  entries of vectors in $\mathbb C^2$, and two $3\times3$ Gram minors at a zero of $\varphi$ give $J(2J^2+3|\partial
+  J|^2)=0$.
+- **Proposition 9.** For $\Phi=z+\eta\Phi_1+\eta^2\Phi_2$, periodic in $z$: the return is $\mathrm{id}+O(\eta^3)$ iff
+  $\psi_2=\sum_n(2/nk_1)J[\varphi_n]$ is harmonic ($\varphi_n$ the Fourier coefficients of $\Phi_1$). If the
+  first-order strength on $\Gamma\times S^1$ is $A\cos(M\alpha-N'k_1z)$ with $M,N'\ne0$, only one harmonic
+  $\varphi$ is present, it has a zero inside $\Gamma$ (winding $M$), and $J[\varphi]$ has one strict sign on $\Gamma$
+  (Hopf). Harmonicity gives $J\ne0$ inside, against Proposition 8. No symmetry of $\Gamma$ or $\alpha$ is assumed.
+- Numerical test of the algebra (`flat2.py`, `flat2.txt`; float64 least squares on the Taylor coefficients at a
+  zero, built from the Leibniz rule, not from the Gram identities). With the equations of order $\le3$ every one of
+  12 random starts converges ($\le3\times10^{-14}$), and the solutions have $Q_{4,4}=-24J$ to six digits, the value
+  the two minors predict (the order-4 equation asks $-4J$). With order 4 included and $J(0)\ne0$
+  ($|\bar\partial\varphi/\partial\varphi|=0,\ 0.5,\ 2$ at the zero) none of 24 starts converges: residuals stay at
+  $3\times10^{-3}$ to $2\times10^{-2}$ and the coefficients run off. With $J(0)=0$ all 24 starts converge
+  ($\le2\times10^{-12}$).
+- Numerical check of the return formula (`flat_check.py`, `flat_check.txt`, float64): for a helical and a generic
+  $\varphi$ the relative error of the second-order prediction is $6.6\times10^{-2}$ to $8.2\times10^{-3}$ and
+  $4.8\times10^{-2}$ to $7.6\times10^{-3}$ at $\eta=0.02$ to $0.0025$, halving with $\eta$. For
+  $\varphi=Ae^{kx}+iye^{-kx}$, which is not totally real and has constant $J$, $|P-\mathrm{id}|/\eta^4$ tends to
+  about 32 at the first test point (third order vanishes for one harmonic by the shift $z\to z+L/2$). For a
+  mirror example $|P-\mathrm{id}|\le10^{-15}$.
+- **Scope.** This is the periodic cylinder with a fixed number of periods. It is not a limit of the problem in
+  $\mathbb R^3$: there the base field $c\nabla\phi$ has strength $1/R^2$, not constant on a closed section. In the
+  many-period limit the full-turn return is the flow of $\tilde\psi=\psi_2+\text{harmonic}$, and finite return asks
+  only that $\tilde\psi$ be isochronous. Profiles with several harmonics are open even in the model.
 
 ### 6. Second-order closure at $c\nabla\phi$ (proved, internally checked; formula checked numerically)
 
@@ -66,16 +104,13 @@ TABLES
 - The mirror class has $\psi_2=0$. So have fields with no mirror, for example
   $\Phi_1=c_1\sin\phi+c_2\cos2\phi$.
 - Numerical check (`closure2.py`, `closure2.txt`): for a generic $\Phi_1$ the relative error of the prediction is
-  $0.15,\ 0.071,\ 0.034$ at $\eta=0.02,\ 0.01,\ 0.005$. For the no-mirror example $|P-\mathrm{id}|/\eta^3$ tends to
-  about 88 (ratios $11.9$, $9.5$ towards 8). For a mirror example $|P-\mathrm{id}|=3\times10^{-15}$.
+  $0.15,\ 0.071,\ 0.034$ at $\eta=0.02,\ 0.01,\ 0.005$. For the no-mirror example $|P-\mathrm{id}|/\eta^3$ is
+  $569,\ 156,\ 105,\ 88$ at $\eta=0.04,\ 0.02,\ 0.01,\ 0.005$. For a mirror example $|P-\mathrm{id}|=3\times10^{-15}$.
 - So the second-order analysis the brief proposed does not rule out finite return without a mirror. It does not
   produce it either: at order three the condition is linear in the nonaxisymmetric part of $\Phi_2$, and for a
   $\Phi_1$ with finitely many modes it is one equation in two variables for finitely many functions of one variable.
-- Flat analogue ($\Phi=z+\eta\Phi_1$, periodic): closure to second order holds iff the family of displacement
-  loops $x_\perp\mapsto V(x_\perp,\cdot)$, $V=\partial_z^{-1}\nabla\Phi_1$, is isotropic for the loop-space form
-  $\oint\partial_z\delta_1V\cdot\delta_2V\,dz$; equivalently $\sum_n\beta_n^*\omega/n=0$ for the Fourier coefficients
-  $\beta_n:\mathbb R^2\to\mathbb C^3$ of $\nabla\Phi_1$ and the Kähler form $\omega$. The mirror class is the case of
-  totally real $\beta_n$.
+- Flat analogue: closure to second order holds iff the family of displacement loops is isotropic for the loop-space
+  symplectic form (proof.md §5). The mirror class is the totally real case.
 
 ### 7. Shape restricts helicity (proved, internally checked)
 
@@ -90,22 +125,69 @@ If the field is within $\eta$ in $C^1$ of a mirror-class field on $V$, a transve
 $|M\iota-N|\ge\omega_0$ has $\operatorname{osc}f\le C(\omega_0)\,\eta$: the identity $F(a,t)=F(a,-t)$ holds up to
 $O(\eta)$ on $|t|\le\pi/\omega_0$, and the argument of Corollary 2 gives $|f(x)-f(y)|\le C\eta$.
 
+### 9. Numerical confirmation of [b640a3af] on the web family (numerical, float64; nothing new)
+
+[b640a3af] (X146, proved, accepted) already excludes every angular QS torus, for any filling, in the undeformed
+charts of this family. I found this fact only after the runs. The runs below test the same statement by a
+different method on a few members and agree with it. They add no new exclusion.
+
+**T1, finite-return members** (`web_test1.py`, output `web_test1b.txt`; an earlier output with a worse
+normalization is `web_test1.txt`). Test: Lemma 4. On the section of a nonresonant QS torus, for any filling,
+$T=\oint d\Phi/F$, $\oint F$, $\oint\log F$, $\oint F^2$, $\max F$ and $\min F$ along the line are all constant.
+$T$ is strictly monotone on every ray of the grid, so a section is a level curve of $T$. Column 4: the smallest,
+over 12 sampled levels of $T$, of the largest variation of the other functionals on the curve (integrals relative
+to their mean, extrema relative to the amplitude of $F$). Column 5: that variation divided by the mean radius,
+smallest and largest over the levels.
+
+| $K'/K$ | $\iota$ | grid, $\rho_{\max}$ | $\max\lvert P^qa-a\rvert$ | smallest variation | variation$/\rho$ |
+|---|---|---|---|---|---|
+| 2.5 | 1/3 | $36\times48$, 1.3 | 1.4e-12 | 2.8e-2 | 0.044 – 0.097 |
+| 2.5 | 2/5 | $36\times48$, 1.3 | 3.5e-12 | 4.2e-2 | 0.105 – 0.212 |
+| 2.5 | 1/2 | $30\times48$, 0.75 | 1.1e-12 | 5.5e-2 | 0.34 – 17 |
+| 4 | 1/2 | $36\times48$, 1.3 | 3.7e-12 | 3.1e-2 | 0.104 – 0.122 |
+| 4 | 2/3 | $30\times48$, 0.9 | 3.6e-12 | 2.4e-2 | 0.092 – 0.125 |
+| 1.5 | 1/5 | $30\times48$, 0.55 | 9.4e-13 | 9.9e-3 | 0.084 – 0.119 |
+| 2.5 | 1/3, $v_0=0.05$, $\delta=0.4$ | $30\times48$, 1.0 | 1.1e-11 | 2.4e-2 | 0.086 – 0.131 |
+
+The variation is carried by $\max F$. On the inner levels the integral functionals vary much less (down to
+$10^{-9}$ for $K'/K=1.5$), so they alone would not separate the levels from candidates at this accuracy. Scope:
+sections inside the tested disk; 12 levels per member, the space between them is not sampled; float64.
+
+**T2, infinite-return members** (`web_test2.py`, `web_test2.txt`). One line per label torus, 150 turns, 24 tori.
+On a nonresonant QS torus all local maxima of $F$ along a line are equal. Column 3: smallest spread of the local
+maxima over the 24 tori, in units of the range of $F$ on the line.
+
+| member | transform | smallest spread of maxima | label drift |
+|---|---|---|---|
+| paraboloidal, $\iota=1/\sqrt5$ (paper) | constant | 0.55 | $\le1.1$e-11 |
+| paraboloidal, $K'/K=4$, $u_0=0.8$ | constant, 0.5644 | 0.038 | — |
+| ellipsoidal reference member | 0.042 to 0.030 | 0.28 | $\le1.6$e-11 |
+| ellipsoidal, $\iota_0=\sqrt2/7$ | 0.2020 to 0.1231 | 0.078 | $\le4.6$e-11 |
+
+The rotation numbers printed in `web_test2.txt` for the first two members are aliased (per-turn unwrapping; the
+script was fixed before the fourth member ran, the first three were not re-run). The transforms quoted for the
+paraboloidal members are from the formula. The spread columns do not depend on the rotation number.
+
 ## Structure of the problem (heuristic unless marked)
 
 - **Count.** A torus $S$ determines its vacuum field inside (Neumann problem). The shape is one function of two
-  variables. Transverse QS on $S$ is one equation in two variables, modulo the profile. Finite return is a further
-  equation in two variables ($P^q=\mathrm{id}$ on the disk). So a finite-return transverse torus is overdetermined by
-  one function of two variables, unless closure is automatic in a class with that much freedom.
+  variables. Transverse QS on $S$ is one equation in two variables, modulo the profile. So single-torus QS with a
+  regular field inside is a determined problem, and solutions are expected. Finite return, or integrability of the
+  field in the solid torus, is a further condition of the size of a function of two variables.
 - **Closure classes known.** The mirror class has the full freedom (a Dirichlet problem between two planes) and is
   excluded by parity. The harmonic-morphism classes have a holomorphic function: the conical one is excluded by
-  Lemma 3, the annular López one by [c88d7cfc]. The web family has finitely many parameters and fails numerically.
-  Near $c\nabla\phi$ the period is a submersion.
+  Lemma 3, the annular López one by [c88d7cfc]. The web family is excluded by [b640a3af]. Near $c\nabla\phi$ the
+  period is a submersion.
 - **What would change this.** A closed-line vacuum class with two-variable freedom and no mirror. Proposition 5
   shows the second-order cone at $c\nabla\phi$ is that large. Whether any of it survives to all orders is open; the
   linearized closure operator is smoothing, so a truncated rank test cannot decide it.
-- **Infinite return.** By result 5 the local theory never obstructs. The question is whether the Neumann field of a
+- **Infinite return.** By result 4 the local theory never obstructs. The question is whether the Neumann field of a
   torus that is QS on its boundary can be integrable in the whole solid. Only finitely many parameters of exactly
-  integrable nonsymmetric vacuum fields are known.
+  integrable nonsymmetric vacuum fields are known, and they are excluded.
+- **Expansion count.** In a weak-field expansion each order brings one free harmonic function (two-variable boundary
+  data) and two conditions of that size: QS on the torus, and closure or integrability of the return. Only
+  one-variable freedoms ($\Gamma$, $\alpha$, the profile) are left to absorb the second. Proposition 9 is the first
+  instance where this count becomes a proof.
 - **Comparison with X144 (force-free).** There $\nabla\times\mathbf B=\lambda\mathbf B$ with $\lambda$ a free
   function on the space of lines. This is the two-variable freedom that makes closure automatic without a mirror.
   Vacuum has $\lambda=0$. The block is specific to vacuum.
@@ -115,8 +197,9 @@ $O(\eta)$ on $|t|\le\pi/\omega_0$, and the argument of Corollary 2 gives $|f(x)-
 1. *Producing finite return without a reflection* does not block: exact examples exist (result 1). They come in
    finite-parameter or holomorphic families only.
 2. *The profile conditions* block in every closure class available: parity in the mirror class, scaling in the
-   conical class, [c88d7cfc] in the López class, the numerical test in the web family.
-3. *Global integrability* blocks the infinite-return case. No local argument can decide it (result 5).
+   conical class, [c88d7cfc] in the López class, [b640a3af] in the web family, Proposition 9 in the flat model with
+   one harmonic.
+3. *Global integrability* blocks the infinite-return case. No local argument can decide it (result 4).
 
 ## What failed, with scope
 
@@ -124,16 +207,31 @@ $O(\eta)$ on $|t|\le\pi/\omega_0$, and the argument of Corollary 2 gives $|f(x)-
   contradiction between Hopf's lemma on $\{F=\max\}$ and the constancy of all $A_g$ on $\Gamma$. None found. The
   special classes have one ($\oint\log F\,d\Phi$ in the conical and planar classes), the general case does not:
   $\Delta\log|\nabla\Phi|$ has no sign in three dimensions. A general argument may still exist.
-- **A second-order exclusion in the flat weak-field model.** With QS data on $\Gamma$ the second-order stream
-  function has a strict sign on $\Gamma$ (Hopf) and must be harmonic inside. For one harmonic of the profile this
-  forces $|M|=1$. For general profiles I found no contradiction. Not written up as a result.
-- **Analytic proof for the web family.** Not attempted beyond the symmetric points, where the first-order test is
-  empty: on the half-turn axis the tangential gradient of $F$ vanishes identically.
+- **Planning.** T1 and T2 were run before I found [b640a3af], which already proves what they test. They are kept
+  as confirmations (result 9).
+- **Proposition 9 for several harmonics.** The hierarchy mixes the harmonics and the Gram rank grows. Not decided.
+- **A T1 run stopped by its own domain check** (`web_test1.txt`, $K'/K=1.5$, $\iota=1/5$, $\rho_{\max}=1.3$: 221 grid
+  points outside $u>|v|$, exit status 3). Re-run with $\rho_{\max}=0.55$ in `web_test1b.txt`.
+- **`web_check.py`** printed its checks and then ended with an IndexError at a grid point outside the regular
+  domain. Not fixed. The printed values are quoted in result 1.
 
 ## Unfinished runs and cluster requests
 
-None. No cluster request was made.
+No run is unfinished. Two runs ended early and are listed under "What failed". No cluster request was made.
 
 ## Ideas not pursued, and what I would try next
 
-NEXT
+- **Several harmonics in the flat model.** Decide whether $\sum_nJ[\varphi_{nN'}]/n$ can be harmonic with
+  $\varphi_{nN'}|_\Gamma=c_ne^{-inM\alpha}$. The sum is positive in $\bar\Omega$ and each $\varphi_{nN'}$ has zeros
+  there. A two-harmonic formal computation at a zero of $\varphi_{N'}$, as in `flat2.py`, is the first test.
+- **The many-period limit.** Leading order: $\tilde\psi=\psi_2+h$ isochronous with $\Gamma$ a level and the angle
+  variable tied to the phase of $\varphi$ on $\Gamma$. By count this has solutions. The next order is where the
+  two-variable condition appears. This is the regime where quasi-helical tori are expected, and it is the natural
+  place to look for either an example or the obstruction.
+- **The class of all holomorphic profile pairs on a confocal web.** Every pair gives a vacuum field; [b640a3af]
+  treats the undeformed pair. Classify finite return in the deformed class. Members with a mirror have profiles
+  real on a common section.
+- **Third-order closure at $c\nabla\phi$** for $\Phi_1$ with infinitely many modes, and rigidity of the mirror class
+  in an analytic norm.
+- **Lemma 7 with the Gauss map** for quasi-helical shapes: the concave band must wind as $(M,N)$.
+- **Numerical check of the shear integral of Lemma 6** on a rational leaf of the sheared ellipsoidal member.

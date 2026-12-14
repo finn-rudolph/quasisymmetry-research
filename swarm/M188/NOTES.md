@@ -1,4 +1,4 @@
-STATUS 22:31 | now: T1 re-run with corrected normalization (member 5 of 7), then numerical test of Prop 8 (flat2.py) | since last: T2 finished (4 infinite-return/sheared members, no QS torus); closure2 check of Prop 5 done; proof.md sections 6-8 (no finite-order local obstruction; max of strength sits where S is concave; flat-model exclusion for single-harmonic profile); result.md draft | next: fill result tables, final sync before 00:30
+STATUS 22:44 | now: all runs finished (T1 re-run, flat2, nomirror, flat_check); result.md filled | since last: Prop 8 confirmed numerically (flat2); N_f=2 paraboloids: identity return, no planar level disk for generic phase (no mirror); flat return formula checked; found [b640a3af] makes T1/T2 confirmations only | next: review of result.md, possibly one more piece of theory, final sync before 00:30
 
 # M188 notes
 
@@ -46,14 +46,22 @@ Started 2026-12-13 20:55. Deadline 2026-12-14 00:55.
 8. **Prop 8/9** (proof.md §8, found 22:10): for complex $\varphi$ with $(\Delta-k^2)\varphi=0$ and $J[\varphi]$
    harmonic, $J=0$ at every zero of $\varphi$ (two Gram minors in $\mathbb C^{1,1}$). Hence in the flat weak-field
    model a single-harmonic transverse profile on $\Gamma$ is incompatible with closure to second order. Model only:
-   not a limit of the $\mathbb R^3$ problem at fixed period number (scope in proof.md §8 remark 5).
+   not a limit of the $\mathbb R^3$ problem at fixed period number (scope in proof.md §8 remark 7).
+
+9. **Found late (22:35): [b640a3af] (X146, proved, accepted) already excludes every angular QS torus for any filling
+   in the undeformed charts of the web family**, and [a712a9f3] gives the transform of all paraboloids
+   (zero for $N_f>1$). So T1 and T2 are numerical confirmations of an accepted theorem, not new results. I had read
+   [2e5d241d] too quickly: its last evidence item cites X146. Lesson: follow the `depends_on` links of a fact before
+   planning runs on its family.
+10. **`nomirror.py`**: paraboloids with $N_f=2$ have identity return; test whether any level disk is planar (Lemma 2
+    says a mirror needs that).
 
 ## Dead ends
 - A functional $A_g$ with no interior critical point in general: none ($\Delta\log|\nabla\Phi|$ has no sign in 3D).
 - The first status of T1 used a normalization by the range of $F$ over the whole grid, which is dominated by the
   far corner for $\iota=1/2$. Re-run as `web_test1b.txt` with per-curve normalization.
 - Rotation numbers printed for `p5` at large $\rho$ and for `p:4.0:0.8` in `web_test2.txt` are aliased (per-turn
-  unwrapping; fixed in the script afterwards, members `eref`, `e7` use the fixed estimator... see result.md).
+  unwrapping; fixed in the script afterwards; only `e7` ran with the fixed estimator). Re-run planned.
 
 ## Wall-clock note
 The first status time was wrong; real start 20:55, the clock runs slowly relative to the work, so check `date`.

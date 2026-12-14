@@ -155,3 +155,120 @@ exit status 0
      133.56152229       8.969e-05       5.059e-03       5.754e-04       4.573e-03       1.453e-01       1.337e-03
 exit status 0
 == paraboloidal member K'/K=4.0, iota=2/3: m=0.0000557959 k=0.00746967 kappa=4.00005580 u0=0.5090903560 v0=0.0 delta=0.0; grid 30 x 48, rho_max=0.9
+   max |P^q a - a| over grid: 3.62e-12;  Phi advance / (q dPhi_turn) - 1: 2.7e-13
+   variation over the grid:
+     T=int dPhi/F     range [0.23573982, 0.2632534]
+     int F dPhi       range [10167582, 10420682]
+     int log F dPhi   range [11086.78, 11140.942]
+     int F^2 dPhi     range [1.0582196e+11, 1.096886e+11]
+     max F on line    range [14235.457, 16765.833]
+     min F on line    range [712.50813, 1857.4455]
+   T strictly monotone in rho on every ray: True
+   common T range over rays: [0.23573983, 0.26098781]
+   on the level curve T = c (around the axis). Integral functionals: (max-min over the curve)/|mean|.
+   Extrema: (max-min over the curve)/amp, amp = mean(max F) - mean(min F) on the curve. Last: label psi, (max-min)/mean.
+     c            rho_min  rho_max      int F dPhi  int log F dPhi    int F^2 dPhi   max F on line   min F on line   psi        worst
+     0.23679183  0.1907  0.1912       8.946e-05       7.593e-06       1.658e-04       2.385e-02       6.129e-03   2.112e-07  2.385e-02
+     0.23889582  0.3257  0.3276       4.487e-04       3.817e-05       8.312e-04       3.850e-02       8.277e-03   1.053e-06  3.850e-02
+     0.24099982  0.4174  0.4212       9.508e-04       8.107e-05       1.760e-03       4.747e-02       9.129e-03   2.219e-06  4.747e-02
+     0.24310382  0.4908  0.4968       1.556e-03       1.330e-04       2.879e-03       5.408e-02       9.540e-03   3.609e-06  5.408e-02
+     0.24520782  0.5532  0.5617       2.243e-03       1.921e-04       4.148e-03       5.932e-02       9.732e-03   5.171e-06  5.932e-02
+     0.24731182  0.6080  0.6193       2.998e-03       2.573e-04       5.542e-03       6.362e-02       9.797e-03   6.871e-06  6.362e-02
+     0.24941582  0.6573  0.6715       3.812e-03       3.279e-04       7.044e-03       6.725e-02       9.782e-03   8.683e-06  6.725e-02
+     0.25151981  0.7022  0.7195       4.676e-03       4.031e-04       8.639e-03       7.036e-02       9.713e-03   1.059e-05  7.036e-02
+     0.25362381  0.7434  0.7640       5.586e-03       4.825e-04       1.032e-02       7.304e-02       9.609e-03   1.257e-05  7.304e-02
+     0.25572781  0.7817  0.8057       6.536e-03       5.656e-04       1.207e-02       7.539e-02       9.480e-03   1.461e-05  7.539e-02
+     0.25783181  0.8175  0.8450       7.522e-03       6.522e-04       1.388e-02       7.745e-02       9.334e-03   1.671e-05  7.745e-02
+     0.25993581  0.8510  0.8821       8.539e-03       7.418e-04       1.576e-02       7.927e-02       9.176e-03   1.885e-05  7.927e-02
+   RESULT: min over the tested T-levels of the worst relative variation = 2.385e-02 (a candidate section needs 0; interpolation error ~1e-6)
+   RESULT: worst variation / mean rho, min and max over levels: 9.194e-02, 1.249e-01 (bounded below: the variation vanishes only at the axis)
+   on the label curves psi = c (same normalization):
+     c              T=int dPhi/F      int F dPhi  int log F dPhi    int F^2 dPhi   max F on line   min F on line
+     132.89885161       1.077e-05       1.381e-04       1.200e-05       2.550e-04       2.714e-02       6.710e-03
+     132.94609222       5.601e-05       7.106e-04       6.194e-05       1.311e-03       4.375e-02       8.857e-03
+     132.99333283       1.224e-04       1.537e-03       1.344e-04       2.833e-03       5.386e-02       9.595e-03
+     133.04057345       2.066e-04       2.565e-03       2.251e-04       4.726e-03       6.127e-02       9.864e-03
+     133.08781406       3.071e-04       3.772e-03       3.321e-04       6.944e-03       6.710e-02       9.902e-03
+     133.13505467       4.234e-04       5.144e-03       4.544e-04       9.464e-03       7.185e-02       9.805e-03
+     133.18229529       5.553e-04       6.673e-03       5.914e-04       1.227e-02       7.579e-02       9.623e-03
+     133.22953590       7.029e-04       8.354e-03       7.429e-04       1.536e-02       7.909e-02       9.386e-03
+exit status 0
+== paraboloidal member K'/K=1.5, iota=1/5: m=0.1338941273 k=0.36591546 kappa=1.55438398 u0=0.6416991700 v0=0.0 delta=0.0; grid 30 x 48, rho_max=0.55
+   max |P^q a - a| over grid: 9.40e-13;  Phi advance / (q dPhi_turn) - 1: 6.5e-14
+   variation over the grid:
+     T=int dPhi/F     range [8.5615986, 10.264369]
+     int F dPhi       range [1567.3715, 1928.7057]
+     int log F dPhi   range [280.59409, 287.52244]
+     int F^2 dPhi     range [24610.304, 87255.42]
+     max F on line    range [24.226962, 196.42012]
+     min F on line    range [5.3874202, 9.348232]
+   T strictly monotone in rho on every ray: True
+   common T range over rays: [8.5615987, 10.168564]
+   on the level curve T = c (around the axis). Integral functionals: (max-min over the curve)/|mean|.
+   Extrema: (max-min over the curve)/amp, amp = mean(max F) - mean(min F) on the curve. Last: label psi, (max-min)/mean.
+     c            rho_min  rho_max      int F dPhi  int log F dPhi    int F^2 dPhi   max F on line   min F on line   psi        worst
+     8.62855558  0.1155  0.1156       2.954e-09       4.409e-10       1.896e-08       9.903e-03       1.619e-03   1.437e-09  9.903e-03
+     8.76246939  0.1975  0.1982       1.742e-08       2.730e-09       9.740e-08       1.657e-02       1.620e-03   8.824e-09  1.657e-02
+     8.89638319  0.2536  0.2551       3.613e-08       2.819e-09       2.255e-07       2.150e-02       1.663e-03   9.103e-09  2.150e-02
+     9.03029700  0.2988  0.3012       1.325e-07       1.877e-09       9.716e-07       2.589e-02       1.686e-03   5.684e-09  2.589e-02
+     9.16421080  0.3374  0.3409       4.447e-07       9.523e-10       3.509e-06       3.009e-02       1.672e-03   1.940e-09  3.009e-02
+     9.29812461  0.3715  0.3762       1.262e-06       2.999e-09       9.946e-06       3.426e-02       1.527e-03   6.118e-09  3.426e-02
+     9.43203841  0.4024  0.4083       2.995e-06       5.076e-09       2.413e-05       3.854e-02       1.331e-03   8.239e-09  3.854e-02
+     9.56595221  0.4306  0.4378       6.403e-06       9.314e-09       5.271e-05       4.294e-02       1.223e-03   1.348e-08  4.294e-02
+     9.69986602  0.4567  0.4654       1.254e-05       1.255e-08       1.046e-04       4.760e-02       1.116e-03   1.099e-08  4.760e-02
+     9.83377982  0.4810  0.4912       2.298e-05       1.831e-08       1.944e-04       5.244e-02       1.013e-03   1.003e-08  5.244e-02
+     9.96769363  0.5038  0.5157       3.999e-05       3.019e-08       3.455e-04       5.779e-02       8.839e-04   1.532e-08  5.779e-02
+     10.10160743  0.5254  0.5388       6.682e-05       7.913e-08       5.874e-04       6.347e-02       7.835e-04   1.228e-07  6.347e-02
+   RESULT: min over the tested T-levels of the worst relative variation = 9.903e-03 (a candidate section needs 0; interpolation error ~1e-6)
+   RESULT: worst variation / mean rho, min and max over levels: 8.373e-02, 1.191e-01 (bounded below: the variation vanishes only at the axis)
+   on the label curves psi = c (same normalization):
+     c              T=int dPhi/F      int F dPhi  int log F dPhi    int F^2 dPhi   max F on line   min F on line
+     1.74111914       6.543e-09       5.820e-09       8.316e-10       3.895e-08       1.169e-02       1.675e-03
+     1.75732300       1.404e-08       2.030e-08       1.826e-09       1.292e-07       1.995e-02       1.663e-03
+     1.77352685       2.052e-08       1.532e-07       2.754e-09       1.121e-06       2.646e-02       1.687e-03
+     1.78973071       2.489e-08       8.528e-07       3.972e-09       6.925e-06       3.267e-02       1.609e-03
+     1.80593457       2.277e-08       3.283e-06       5.670e-09       2.653e-05       3.904e-02       1.318e-03
+     1.82213842       2.257e-08       9.866e-06       9.787e-09       8.189e-05       4.586e-02       1.155e-03
+     1.83834228       3.554e-08       2.523e-05       2.084e-08       2.139e-04       5.325e-02       9.939e-04
+     1.85454614       1.018e-07       5.807e-05       4.548e-08       5.100e-04       6.183e-02       8.053e-04
+exit status 0
+== paraboloidal member K'/K=2.5, iota=1/3: m=0.0061920026 k=0.07868928 kappa=2.50388354 u0=0.9605238579 v0=0.05 delta=0.4; grid 30 x 48, rho_max=1.0
+   max |P^q a - a| over grid: 1.05e-11;  Phi advance / (q dPhi_turn) - 1: 7.2e-14
+   variation over the grid:
+     T=int dPhi/F     range [3.2927083, 4.13747]
+     int F dPhi       range [12204.574, 12289.854]
+     int log F dPhi   range [766.1555, 787.25112]
+     int F^2 dPhi     range [858035.71, 1010804.6]
+     max F on line    range [93.424857, 179.11484]
+     min F on line    range [13.495742, 32.974343]
+   T strictly monotone in rho on every ray: True
+   common T range over rays: [3.2928301, 4.091568]
+   on the level curve T = c (around the axis). Integral functionals: (max-min over the curve)/|mean|.
+   Extrema: (max-min over the curve)/amp, amp = mean(max F) - mean(min F) on the curve. Last: label psi, (max-min)/mean.
+     c            rho_min  rho_max      int F dPhi  int log F dPhi    int F^2 dPhi   max F on line   min F on line   psi        worst
+     3.32611082  0.2109  0.2273       1.907e-07       1.040e-07       1.527e-06       2.418e-02       7.056e-03   1.663e-07  2.418e-02
+     3.39267231  0.3607  0.3870       4.485e-06       2.010e-07       2.659e-05       4.120e-02       8.504e-03   2.857e-08  4.120e-02
+     3.45923380  0.4630  0.4944       1.985e-05       8.305e-07       1.164e-04       4.832e-02       8.622e-03   3.431e-08  4.832e-02
+     3.52579529  0.5452  0.5794       5.218e-05       2.186e-06       3.033e-04       5.846e-02       8.299e-03   5.491e-08  5.846e-02
+     3.59235678  0.6155  0.6512       1.068e-04       4.504e-06       6.144e-04       6.059e-02       7.798e-03   9.441e-08  6.059e-02
+     3.65891827  0.6775  0.7136       1.880e-04       7.956e-06       1.071e-03       6.145e-02       7.178e-03   1.485e-07  6.145e-02
+     3.72547976  0.7335  0.7692       2.993e-04       1.273e-05       1.689e-03       6.451e-02       7.351e-03   2.203e-07  6.451e-02
+     3.79204125  0.7847  0.8194       4.437e-04       1.898e-05       2.485e-03       7.564e-02       6.725e-03   3.107e-07  7.564e-02
+     3.85860274  0.8320  0.8653       6.235e-04       2.681e-05       3.468e-03       8.210e-02       6.602e-03   4.200e-07  8.210e-02
+     3.92516423  0.8762  0.9074       8.423e-04       3.633e-05       4.650e-03       9.387e-02       6.182e-03   5.467e-07  9.387e-02
+     3.99172572  0.9176  0.9464       1.101e-03       4.774e-05       6.030e-03       1.092e-01       6.007e-03   7.046e-07  1.092e-01
+     4.05828721  0.9566  0.9827       1.400e-03       6.099e-05       7.618e-03       1.263e-01       5.865e-03   9.311e-07  1.263e-01
+   RESULT: min over the tested T-levels of the worst relative variation = 2.418e-02 (a candidate section needs 0; interpolation error ~1e-6)
+   RESULT: worst variation / mean rho, min and max over levels: 8.604e-02, 1.307e-01 (bounded below: the variation vanishes only at the axis)
+   on the label curves psi = c (same normalization):
+     c              T=int dPhi/F      int F dPhi  int log F dPhi    int F^2 dPhi   max F on line   min F on line
+     11.73633355       2.192e-07       3.667e-07       3.641e-08       2.253e-06       2.594e-02       7.318e-03
+     11.79145989       1.569e-07       9.577e-06       4.038e-07       5.660e-05       4.543e-02       8.399e-03
+     11.84658622       2.683e-07       4.450e-05       1.861e-06       2.592e-04       5.696e-02       8.209e-03
+     11.90171256       5.892e-07       1.234e-04       5.203e-06       7.077e-04       6.087e-02       7.638e-03
+     11.95683890       1.154e-06       2.652e-04       1.126e-05       1.500e-03       6.234e-02       7.322e-03
+     12.01196523       2.043e-06       4.899e-04       2.098e-05       2.739e-03       7.694e-02       6.508e-03
+     12.06709157       3.277e-06       8.200e-04       3.537e-05       4.531e-03       9.193e-02       6.273e-03
+     12.12221791       4.924e-06       1.280e-03       5.563e-05       6.978e-03       1.187e-01       5.923e-03
+exit status 0
+22:38
