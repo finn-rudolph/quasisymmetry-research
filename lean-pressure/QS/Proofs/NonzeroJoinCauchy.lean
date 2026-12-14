@@ -4,6 +4,7 @@ public import QS.Defs.ActionAverage
 public import QS.Defs.RotationMatch
 public import QS.Proofs.NonzeroJoinGeometry
 import QS.Proofs.NonzeroJoinCarleman
+import QS.Proofs.NonzeroJoinNormal
 import QS.Proofs.NonzeroJoinLines
 import QS.Proofs.NonzeroJoinVariation
 import QS.Lib.FrenetCross
@@ -15,15 +16,14 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 (`statements/NonzeroPairingJoin.md`), and its input for `v = K - R`.
 
 `local_cauchy` is stated for a general solenoidal `v` whose strain against `B` is a transported
-multiple of `ds`, as in S6 line 560. The hypotheses are those of 33 (band, angular leaves,
-action), so 03 is available for `𝓛_K B♭ = -h_s ds`. Its proof here splits S6 in two open steps:
+multiple of `ds`, as in S6 line 560, on a band with angular leaves and action, with the
+transported defect of 03 (`𝓛_K B♭ = -h_s ds`). Its proof splits S6 in two steps:
 
-* `normalized_system` (S6 lines 563–575, Q5 §5c.1): for `U = v - (⟪B, v⟫ / A) K` the system
-  `div U = ℓ₁(BU) + ℓ₀(U)`, `B²U = -∇⟪U, ∇𝓗⟫ + M₁(BU) + M₀(U)` with smooth coefficients, on any
-  open set where `A ≠ 0`; a calculus derivation from the two strain identities, `Bh = B h_s = 0`,
-  `B(A ∘ s) = 0` and `(B·∇)B = ∇𝓗`, `𝓗 = p + F/2`;
-* `carleman_unique_continuation` (S6 lines 577–614, Q5 §5c.2–3, module `NonzeroJoinCarleman`):
-  pure unique continuation for that system across a level of `s`.
+* `normalized_system` (S6 lines 563–575, Q5 §5c.1, module `NonzeroJoinNormal`, PROVED): for
+  `U = v - (⟪B, v⟫ / A) K` the system `div U = ℓ₁(BU) + ℓ₀(U)`,
+  `B²U = -∇⟪U, ∇𝓗⟫ + M₁(BU) + M₀(U)` with smooth coefficients, on any open set where `A ≠ 0`;
+* `carleman_unique_continuation` (S6 lines 577–614, Q5 §5c.2–3, module `NonzeroJoinCarleman`,
+  OPEN): pure unique continuation for that system across a level of `s`.
 
 The geometric guard is `⟪B × ∇F, ∇s⟫ ≠ 0`. It is the guard `d𝓗(∇s × B) ≠ 0` of the Carleman
 step because `dp` vanishes on the tangent planes of the leaves (`pressure_deriv_tangent`, through
@@ -40,46 +40,6 @@ namespace NonzeroJoin
 
 open Filter Topology Set
 open scoped ContDiff
-
-/-- The part of `v` across the generator, `U = v - (⟪B, v⟫ / A) K` (S6 line 563). -/
-noncomputable def acrossPart (B K v : E3 → E3) (s : E3 → ℝ) (A : ℝ → ℝ) (x : E3) : E3 :=
-  v x - (inner ℝ (B x) (v x) / A (s x)) • K x
-
-/-- Total pressure `𝓗 = p + F/2`. -/
-noncomputable def totalPressure (B : E3 → E3) (p : E3 → ℝ) (x : E3) : ℝ :=
-  p x + strengthSq B x / 2
-
-/-- **Normalized variation system** (S6 lines 563–575, Q5 §5c.1, ACCEPTED there). On an open
-set of the band where `A ≠ 0`, `U = v - (⟪B, v⟫ / A) K` satisfies
-`div U = ℓ₁(BU) + ℓ₀(U)` and `B²U = -∇⟪U, ∇𝓗⟫ + M₁(BU) + M₀(U)` with smooth coefficients.
-
-OPEN (not formalized). The derivation: with `f = ⟪B, v⟫ / A` and `u = ⟪U, ∇𝓗⟫`, the strain
-identities of `v` and `K` and `⟪U, B⟫ = 0` give, for the covector
-`ξ = A df + (h - f h_s) ds`, `ξ♯ = -BU + (DB)ᵀU - (Bf) K` and, at `w = B`, `Bf = u / A`
-(`(B·∇)B = ∇𝓗` by force balance). So `div U = -Kf = -ξ(K)/A` is linear in `U, BU`.
-`B h = B h_s = 0`, `Bs = 0` and `B(A ∘ s) = 0` give `𝓛_B ξ = du - (u/A)(dA + h_s ds)`; with
-`(𝓛_B ξ)♯ = B(ξ♯) + (DB)ᵀ ξ♯` this is the second equation. -/
-theorem normalized_system {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
-    (band : IsRegularBand V B p s I) (angles : HasAngularLeaves V B s I)
-    {Φ : ℝ → E3 → E3} {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ}
-    (act : IsRegularAngularAction V B s I Φ K Ψ A a)
-    {v : E3 → E3} {h : E3 → ℝ} (hv : ContDiffOn ℝ ∞ v V)
-    (hdiv : ∀ x ∈ V, divergence v x = 0)
-    (hh : ContDiffOn ℝ ∞ h V) (htransport : ∀ x ∈ V, fderiv ℝ h x (B x) = 0)
-    (hstrain : ∀ x ∈ V, ∀ w : E3,
-      inner ℝ (fderiv ℝ v x (B x)) w + inner ℝ (B x) (fderiv ℝ v x w) =
-        -h x * fderiv ℝ s x w)
-    {W : Set E3} (hW : IsOpen W) (hWV : W ⊆ V) (hWA : ∀ x ∈ W, A (s x) ≠ 0) :
-    ∃ (ℓ₀ ℓ₁ : E3 → E3 →L[ℝ] ℝ) (M₀ M₁ : E3 → E3 →L[ℝ] E3),
-      ContDiffOn ℝ ∞ ℓ₀ W ∧ ContDiffOn ℝ ∞ ℓ₁ W ∧ ContDiffOn ℝ ∞ M₀ W ∧
-      ContDiffOn ℝ ∞ M₁ W ∧
-      (∀ x ∈ W, divergence (acrossPart B K v s A) x =
-        ℓ₁ x (fderiv ℝ (acrossPart B K v s A) x (B x)) + ℓ₀ x (acrossPart B K v s A x)) ∧
-      ∀ x ∈ W, fderiv ℝ (fun y => fderiv ℝ (acrossPart B K v s A) y (B y)) x (B x) =
-        -gradient (fun y => inner ℝ (acrossPart B K v s A y)
-            (gradient (totalPressure B p) y)) x +
-          M₁ x (fderiv ℝ (acrossPart B K v s A) x (B x)) + M₀ x (acrossPart B K v s A x) :=
-  sorry
 
 /-- The pressure is constant on each leaf, so its differential vanishes on tangent vectors
 (through the leaf's joint chart). -/
@@ -109,11 +69,12 @@ solenoidal field whose strain against `B` is a transported multiple of `ds`:
 `⟪Dv(B), w⟫ + ⟪B, Dv(w)⟫ = -h ds(w)` with `B h = 0`. At a point with `A ≠ 0` and
 `⟪B × ∇F, ∇s⟫ ≠ 0`, if `v` vanishes on one side `s < s(x₀)` or `s > s(x₀)` near the point,
 then near the point `v` is the multiple `(⟪B, v⟫ / A) K` of the generator.
-Proved from `normalized_system` and `carleman_unique_continuation`. -/
+Proved from `normalized_system` and the open `carleman_unique_continuation`. -/
 theorem local_cauchy {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
     (band : IsRegularBand V B p s I) (angles : HasAngularLeaves V B s I)
     {Φ : ℝ → E3 → E3} {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ}
     (act : IsRegularAngularAction V B s I Φ K Ψ A a)
+    (defect : HasRegularDefect V B p s Φ K Ψ a)
     {v : E3 → E3} {h : E3 → ℝ} (hv : ContDiffOn ℝ ∞ v V)
     (hdiv : ∀ x ∈ V, divergence v x = 0)
     (hh : ContDiffOn ℝ ∞ h V) (htransport : ∀ x ∈ V, fderiv ℝ h x (B x) = 0)
@@ -134,7 +95,7 @@ theorem local_cauchy {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set �
   have hWA : ∀ x ∈ W, A (s x) ≠ 0 := fun x hx => hx.2
   have hx₀W : x₀ ∈ W := ⟨hx₀, hA⟩
   obtain ⟨ℓ₀, ℓ₁, M₀, M₁, hℓ₀, hℓ₁, hM₀, hM₁, hdivU, hsecond⟩ :=
-    normalized_system band angles act hv hdiv hh htransport hstrain hW hWV hWA
+    normalized_system band act defect hv hdiv hh htransport hstrain hW hWV hWA
   have hBs := band.equilibrium.field_smooth
   have hU : ContDiffOn ℝ ∞ (acrossPart B K v s A) W := by
     have h1 : ContDiffOn ℝ ∞ (fun x => inner ℝ (B x) (v x) / A (s x)) W :=

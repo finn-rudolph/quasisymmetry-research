@@ -125,7 +125,7 @@ theorem nonzeroPairingJoin_of (res : ResonantAzimuthal) (time : MagneticTimeAnal
         inner ℝ (B x) (K x - rotationField o e x) • K x := by
     intro w
     have hy := horbS w
-    have hloc := local_cauchy band angles act (contDiffOn_sub_rotation act.action o e)
+    have hloc := local_cauchy band angles act reg (contDiffOn_sub_rotation act.action o e)
       (divergence_sub_rotation hV act.action act.solenoidal o e) reg.label_smooth
       reg.label_transport (strain_sub_rotation band act reg o e) hy.1
       (by rw [hy.2]; exact hA) (hQ w) (hside' _ hy)
