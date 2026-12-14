@@ -1,10 +1,13 @@
-STATUS 09:55 | now: 31 rests on 1 named lemma (sobN_sup_ball: H² ⊂ C⁰ on balls in ℝ³, uniform in r ∈ [R/2,R]) | since last: exists_normScale proved from it (H⁶ scale on balls, L² div–curl identity + interior estimate, cutoffs, Leibniz/algebra) | next: try sobN_sup_ball (2nd-order Taylor + averaging), result.md
+STATUS 10:15 | now: done — 31 proved, no sorry; check.sh PASS (`QS.MagneticTimeAnalytic.proof frozen proved`) | since last: Sobolev embedding H² ⊂ C⁰ on balls proved (`QS/Lib/MagneticTimeEmbedding.lean`, ball_sup_le), sobN_sup_ball proved; result.md final | next: —
 
 ## Lane M210 · 31 `QS.MagneticTimeAnalytic.proof`
 
-`QS.MagneticTimeAnalytic.proof` depends on one named `sorry` lemma:
-* `QS.MagneticTime.sobN_sup_ball` (`QS/Lib/MagneticTimeSobolev.lean`): Sobolev embedding H²(B_r) ⊂ C⁰(B̄_r)
-  on balls in ℝ³ with one constant for r ∈ [R/2, R]. Classical; independent of MHD.
+`QS.MagneticTimeAnalytic.proof` is proved with no `sorry` in its cone (10:09, ab33c56).
+
+10:00–10:09: `QS/Lib/MagneticTimeEmbedding.lean`: `taylor2_segment` (2nd-order Taylor with integral remainder
+along segments, by parts), `d1_le`/`d2_le` (coordinate bounds), `setIntegral_le_sqrt` (Cauchy–Schwarz),
+`integral_comp_affine` (∫ h(s z + c) = s⁻³ ∫ h), `inner_bound`, `avg_bound` (Fubini + ∫₀¹(1−t)^{-1/2} = 2),
+`l2_sum_le` (Minkowski), `ball_sup_le`. Then `sobN_sup_ball` in Sobolev with K = (1+2R+8R²)/√|B_{R/2}|.
 
 09:15–09:50: `QS/Lib/MagneticTimeDivCurl.lean` (L² identity ‖Dw‖² = ‖div w‖² + ½‖Dw−Dwᵀ‖² for C²
 compactly supported fields, interior estimate with a cutoff, loss 15M² with |∂χ| ≤ M) and
@@ -21,7 +24,8 @@ Files (all new, lane M210):
   orders) and `formal_skew` (vorticity invariant to all orders). proved.
 * `QS/Lib/MagneticTimeNorms.lean`: `NormScale` structure + seminorm helpers.
 * `QS/Lib/MagneticTimeDivCurl.lean`: L² div–curl identity, interior estimate. proved.
-* `QS/Lib/MagneticTimeSobolev.lean`: H⁶ scale on balls, `exists_normScale`; open: `sobN_sup_ball`.
+* `QS/Lib/MagneticTimeEmbedding.lean`: Sobolev embedding H² ⊂ C⁰ on balls (`ball_sup_le`). proved.
+* `QS/Lib/MagneticTimeSobolev.lean`: H⁶ scale on balls, `exists_normScale`. proved.
 * `QS/Lib/MagneticTimeMajorant.lean`: Σ1/(i²(n−i)²) ≤ 16/n², triple ≤ 256/n², Dᵐ ≤ 6(D−D/n)ᵐ,
   `majorant_induction`. proved.
 * `QS/Proofs/MagneticTimeRecurrence.lean`: `jac`; R0; Lie-series recursion `isLieSeries_jac`;
