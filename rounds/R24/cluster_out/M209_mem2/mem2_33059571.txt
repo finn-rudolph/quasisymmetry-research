@@ -1,0 +1,19 @@
+cluster_out.py copy of job 33059571 (request M209/mem2), 12-14 09:21 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33059571|M209-coarse_64|mit_preemptable|COMPLETED|0:0|00:03:11|01:00:00|2026-12-14T08:27:07|2026-12-14T08:30:18|0|node1909|2|64G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M209/mem2/slurm-%j.out
+33059571.batch|batch||COMPLETED|0:0|00:03:11||2026-12-14T08:27:07|2026-12-14T08:30:18||node1909|2||9480992K||
+33059571.extern|extern||COMPLETED|0:0|00:03:11||2026-12-14T08:27:07|2026-12-14T08:30:18||node1909|2||||
+
+== Slurm log slurm-33059571.out (1197 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M209/mem2/slurm-33059571.out
+host node1909 job 33059571 restart 0 start 2026-12-14T08:27:10-05:00 checkout 06c5fee68: swarm/ORCH/cluster/pressure_memory.sh M209-eabd0e7 mem2 coarse coarse_64
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+Measuring coarse in coarse_64-33059571-0 at 2026-12-14T08:27:10-05:00, mem 65536 MiB, no address-space limit
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+coarse CoarseA rc=0 wall=1:10.79 user=25.67 sys=2.84 maxrss_kB=5671180 sampled_kB: rss=5671180 anon=4355436 file=1315744 vmsize=24379804 cgroup_peak_MB=0 error_lines=0
+coarse CoarseB rc=0 wall=0:44.48 user=30.33 sys=2.07 maxrss_kB=6539060 sampled_kB: rss=6539060 anon=5149168 file=1389892 vmsize=17695196 cgroup_peak_MB=0 error_lines=0
+coarse CoarseC rc=0 wall=0:55.31 user=41.82 sys=2.12 maxrss_kB=8386064 sampled_kB: rss=8386064 anon=6995996 file=1390068 vmsize=20906888 cgroup_peak_MB=0 error_lines=0
+coarse CoarseFinal rc=0 wall=0:14.97 user=2.80 sys=1.42 maxrss_kB=1922988 sampled_kB: rss=1916732 anon=517060 file=1399672 vmsize=22413264 cgroup_peak_MB=0 error_lines=0
+Every measured file passed.
+rc=0 end 2026-12-14T08:30:18-05:00

@@ -1,0 +1,19 @@
+cluster_out.py copy of job 33059568 (request M209/mem2), 12-14 09:21 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33059568|M209-coarse_8|mit_preemptable|COMPLETED|0:0|00:16:13|01:00:00|2026-12-14T08:27:07|2026-12-14T08:43:20|0|node1379|2|8G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M209/mem2/slurm-%j.out
+33059568.batch|batch||COMPLETED|0:0|00:16:13||2026-12-14T08:27:07|2026-12-14T08:43:20||node1379|2||8389748K||
+33059568.extern|extern||COMPLETED|0:0|00:16:13||2026-12-14T08:27:07|2026-12-14T08:43:20||node1379|2||||
+
+== Slurm log slurm-33059568.out (1190 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M209/mem2/slurm-33059568.out
+host node1379 job 33059568 restart 0 start 2026-12-14T08:27:17-05:00 checkout 06c5fee68: swarm/ORCH/cluster/pressure_memory.sh M209-eabd0e7 mem2 coarse coarse_8
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+Measuring coarse in coarse_8-33059568-0 at 2026-12-14T08:27:19-05:00, mem 8192 MiB, no address-space limit
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+coarse CoarseA rc=0 wall=8:43.98 user=58.22 sys=5.40 maxrss_kB=5718912 sampled_kB: rss=5718912 anon=4357152 file=1361952 vmsize=33292732 cgroup_peak_MB=0 error_lines=0
+coarse CoarseB rc=0 wall=4:57.45 user=67.57 sys=4.40 maxrss_kB=6536364 sampled_kB: rss=6536364 anon=5146708 file=1389656 vmsize=36635208 cgroup_peak_MB=0 error_lines=0
+coarse CoarseC rc=0 wall=1:35.87 user=78.48 sys=4.70 maxrss_kB=7792352 sampled_kB: rss=7792352 anon=6995992 file=1389560 vmsize=24249044 cgroup_peak_MB=0 error_lines=0
+coarse CoarseFinal rc=0 wall=0:37.55 user=6.31 sys=3.21 maxrss_kB=1888244 sampled_kB: rss=1888152 anon=511608 file=1376544 vmsize=35782676 cgroup_peak_MB=0 error_lines=0
+Every measured file passed.
+rc=0 end 2026-12-14T08:43:19-05:00

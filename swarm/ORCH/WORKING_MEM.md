@@ -77,9 +77,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–04 and 08. Witnesses 01–04, 08, 10, 41 (two) and 43 proved.
-  Ordinary check PASS, 4,214 declarations on 1aeb6a1. Six-kernel checks
-  passed 01–04, 08 and all nine witnesses so far. See their evidence files.
+- Proved 01–05 and 08. Witnesses 01–04, 08, 10, 41 (two) and 43 proved.
+  Ordinary check PASS, 5,709 declarations on 0fc3ace. Six-kernel checks
+  passed 01–05, 08 and all nine witnesses so far. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -98,8 +98,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M199 merged 09213fe. Force-free example of 43 proved with the field
   scaled by 1/4 to get unit speed. All six replays passed in 414.48 s.
-  Next M211 for 06, M214 for witnesses, M215 for 07, M216 and M217 for
-  09 and 11. X180 for 27–28 and X181 for 29–30.
+  Next M214 for witnesses, M216 and M217 for
+  09 and 11. X181 for 29–30. X182–185 cover 32–40.
 
 - M201 merged 7b6b161. Smooth model follows from data of 19, no new
   open lemma. Physical existence still uses 19. Keep InputIdentification
@@ -131,14 +131,18 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   and 23 and clarifies the use of P2 and constant G_c within the proof
   of 22. See the notes on frequency in 20 and on the bounded clause of 21.
 
-- M208 started 2026-12-14 06:40 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. extension of the action across the axis. Prove 05 using M203 and the core geometry.
+- M208 merged 503d694. 05 proved. The winding here is geometric.
+  Use M208/result for the difference with 42 and the reusable lemmas.
 
 - M206 merged 2f15254. 02–04 witnesses proved. Reuse RotationExample
   modules for later witnesses, particularly 05 and 06.
 
-- M212 started 2026-12-14 07:33 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. periodic rigidity through formal mixed arcs. Use M207 on 10. Start the algebraic dimension bound of X156.
+- M212 merged 0fc3ace. Periodic moments 10 has four remaining tasks,
+  see M212/REVIEW on orders, the power rule and §3. Keep the finite
+  generation hypothesis in the auxiliary power rule. M218 for the pole,
+  M219 for the coefficient equations of §3.
 
-- M209 started 2026-12-14 07:45 EST. Opus xhigh, 2-3, 5 GB, 5 h, worktree. time and memory of degree-three input checks. Compare the M205 stages with fewer splits. Large tests on cluster.
+- M209 paused 09:24 at d358843 pending fastcmp and fastone. First run 238 turns, 5,136,702 ms, $18.20. About 201 minutes left. Preserve result.md as preliminary on resume. Started 2026-12-14 07:45 EST. Opus xhigh, 2-3, 5 GB, 5 h, worktree. time and memory of degree-three input checks. Compare the M205 stages with fewer splits. Large tests on cluster.
 
 - X179 merged f922551. 15-file blind packet matched, 5,260 declarations
   checked. X179 review gives controls for the witnesses to 24–26.
@@ -147,7 +151,11 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M210 started 2026-12-14 07:47 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. analyticity in magnetic time. Prove 31 with trajectories and first variations.
 
-- X180 started 2026-12-14 09:07 EST. Astra xhigh, 0-1, 4 GB, 5 h, worktree. the independent clock. Careful statements 27–28. Fable 5.2 xhigh blind review queued.
+- X180 in review. Drafts 27–28 and witnesses at 77f6acf. Astra 11,506,376 tokens. Fable 5.2 xhigh since 09:21. 5 draft files.
+
+- M211 started 2026-12-14 09:10 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. the transverse Hessian ranks. Prove 06 from the extended action and the primitive representation.
+
+- M215 started 2026-12-14 09:48 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. defect estimates at a singular axis. Prove 07 for the two singular ranks, retaining the full derivative estimates.
 
 ## Round 23
 
@@ -235,21 +243,19 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - ORCH/cold job 33058341 at 3a42ddd passed, 1,587 s. See benchmarks.md.
   Built tree in out/ORCH/cold/run-33058341.1zOS6Eg2. Keep for M209.
-  M209/memspeed first setup failed. M209/mem2 jobs in JOBS.md from
-  08:24 use the same eabd0e7 with the corrected version query,
-  using in/M209-eabd0e7 with that build. Get the stripped Slurm outputs
-  and the per-file logs from out/M209/mem2 to the M209 worktree.
+  M209/mem2 completed, 17/19 passed. Two OOM at low caps. Sent all
+  115 stripped logs to M209. Ignore split_8 wall time for comparisons.
   Same-node control 33059898 passed, totals in benchmarks.md. M209 has
   the 30 per-file logs in swarm/M209/scratch/paired and a note in INBOX.
-  M209/fastcmp jobs 33061534–38 submitted on 9e8f2b5 to node1922.
-  The first is a two-pass comparison, then four lower-cap jobs. Get
-  stripped logs from out/M209/fastcmp to the worktree including host and
-  per-file reports. Do not copy the private build folder.
-  M209/fastone 33061750–52 on df9c161 follow the five jobs on the
-  same node. Compare one reduced evaluation at 16 and twice at 32 GiB.
-  All eight moved together before start to node2318 at 09:06.
-  M213/stages submitted 33061312 on ef7444c (4 checks, 384 GiB,
-  out/M213/stages). Get the stripped stage logs to the M213 worktree.
+  M209/fastcmp and fastone first setup failed before measurements
+  (no QS.lean). Retried 33062437, 38, 40–45 on node1911 at 09:13.
+  M209/fastcmp 33062437 passed. Transferred 48 stripped logs. Get
+  the four remaining fastcmp and all three fastone logs, avoid build-*.
+  M213/stages 33061312 on ef7444c. A, Pu, Pv passed, B deterministic
+  timeout. Sent stage logs to worktree. Diagnostic 33062416 passed
+  with 4 million heartbeats (232 s, 27.8 GiB). M213/full_check 33064148
+  passed 3a5e111 + patch with 42.44 GiB peak. Shipped the four built
+  modules and logs, exact stage hashes confirmed at 7e428fb.
   Both M209 and M213 have request(s) in the worktree JOBS, copied to
   main. Preserve the main JOBS when integrating these branches.
   On scratch (`~/orcd/scratch/orch/`): `lean_X134f` (the base Lean build cache), `mhd` (the
@@ -296,4 +302,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X182 (Astra), M218 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X186 (Astra), M220 (Claude), S7 (strategy agents), Q6 (checking agents).
