@@ -96,4 +96,12 @@ theorem div {a b : K} (hb : b ≠ 0) : D (a / b) = (D a * b - a * D b) / b ^ 2 :
 
 end IsRealDeriv
 
+/-- A derivation of `K` whose field of constants is `ℝ + ℝ i` for an element `i` with `i² = -1`
+(for `ℂ⸨X⸩` with the ordinary derivative, `i = C √-1`). -/
+structure IsComplexConstants (D : K → K) (I : K) : Prop where
+  deriv : IsRealDeriv D
+  I_sq : I ^ 2 = -1
+  deriv_I : D I = 0
+  const : ∀ f, D f = 0 → ∃ a b : ℝ, f = algebraMap ℝ K a + algebraMap ℝ K b * I
+
 end QS.MomentField
