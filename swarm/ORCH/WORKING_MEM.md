@@ -99,7 +99,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   the reproducible comparison when M200 reorganizes the active generators.
 
 - X174 merged 0381959. Companions 04–07 and witnesses frozen, 15
-  matching hashes. 14/44 frozen, 03 and 08 proved. Integrated PASS on
+  matching hashes. Integrated PASS on
   1,836 declarations. The geometric winding condition of 05 and the
   explicit marking in 42 are distinct. See X174/REVIEW.md, Important.
 
@@ -112,18 +112,32 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   1,531 declarations. Replayed with all six kernels, 315.71 s. Use
   swarm/ORCH/pressure_replay.sh on a completed proof worktree. For 36 and 40 see M195/result, orbit corollary.
 
-- X176 available for 09 and 11, uses unchanged 06, 08 and 10.
-  M198 reserved for smooth flows to support M196. Read the M196 notes.
-  M199 available for the example of 43.
-  Use pressure_proof_review.sh for M196 if any new lemmas are open.
+- After M200, M201 for the rate
+  model for 19, X177 for statements 12–16.
+  Use pressure_proof_review.sh for any completed proof lane with new open lemmas.
 
-- M196 started 2026-12-14 03:16 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. joint Boozer charts and the primitive line. Prove companion 01 and its witness on the frozen definitions.
+- M196 merged d003c8c. Witness for 01 proved. The chart transition laws,
+  phase line and reduction to smooth flows passed review at 5fe147d. 01
+  completed by the flow theorem in M198.
+  Integrated PASS on 2,173 declarations.
 
-- M197 started 2026-12-14 03:30 EST. Opus xhigh, 8-11, 4 GB, 4 h, worktree. an exact eight-row determinant in Lean. Compare direct and factored proofs of the same exact case for 34 with independent replay.
+- M197 integrated 7587e0c, verified identical to a98e12f, 3,019 declarations.
+  Use 7587e0c to reproduce instead of the local benchmark commits. This
+  keeps a transient workstation path off the remote. No history rewrite.
+  One jet only. Reuse the weighted leading coefficient lemmas for 34.
 
-- X175 started 2026-12-14 03:33 EST. Astra xhigh, 0-3, 4 GB, 5 h, worktree. the disk coordinates and pressure equations. Careful statements 17–19. Fable 5.2 xhigh blind review queued.
+- X175 in review. Drafts 17–19 and witnesses at befe367. Astra 14,045,374 tokens. Fable 5.2 xhigh since 03:56. 17 draft files.
 
 - M200 started 2026-12-14 03:52 EST. Opus xhigh, 12-15, 4 GB, 5 h, worktree. faster certificates for all three reduced pressure rows. Separate multiplier data and test the original C, M and N statements against smaller certificates.
+
+- M198 merged 3683d72. Smooth dependence and 01 proved with the standard
+  axioms. Integrated PASS on 2,638 declarations. Companions 01, 03, 08 done.
+
+- X176 in review. Drafts 09 and 11 and witnesses at c24f09c. Astra 9,045,565 tokens. Fable 5.2 xhigh since 04:55. 5 draft files.
+
+- M202 started 2026-12-14 05:09 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. the smooth angular action on a regular band. Prove 02 using the atlas of 01 now verified.
+
+- M199 started 2026-12-14 05:11 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. a force-free example with nonconstant multiplier. Prove the witness for 43 and 44, including the charts and physical hypotheses.
 
 ## Round 23
 
@@ -251,4 +265,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X177 (Astra), M201 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X178 (Astra), M203 (Claude), S7 (strategy agents), Q6 (checking agents).

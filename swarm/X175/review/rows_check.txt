@@ -1,0 +1,12 @@
+C sign +1: equilibrium, action identities, axial data and the Hessian eps (8 e_R e_R^T + 2 e_z e_z^T) on the core hold exactly
+C sign -1: equilibrium, action identities, axial data and the Hessian eps (8 e_R e_R^T + 2 e_z e_z^T) on the core hold exactly
+A trial 0: every clause of HasIncrementsOn holds as a series in l to order at least 11; 10 of 10 rows are nonzero on this unconstrained input
+A trial 1: every clause of HasIncrementsOn holds as a series in l to order at least 11; 10 of 10 rows are nonzero on this unconstrained input
+B plateau: X162 rows derived, 342113 terms (23 s)
+B plateau trial 0: the ten Lean rows equal the X162 rows at random rational jets (24 s)
+B plateau trial 1: the ten Lean rows equal the X162 rows at random rational jets (24 s)
+B variable: X162 rows derived, 305930 terms (19 s)
+B variable trial 0: the ten Lean rows equal the X162 rows at random rational jets (20 s)
+B variable trial 1: the ten Lean rows equal the X162 rows at random rational jets (20 s)
+PASS. 198 exact checks.
+exit=0

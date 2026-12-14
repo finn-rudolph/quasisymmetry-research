@@ -1,0 +1,169 @@
+01 JointBoozerAtlas 020b3deb9e490495c6b3739755ee1cf965329f335871071477da4674a9108c60
+   QS.Defs.Curves
+   QS.Defs.Equilibrium
+   QS.Defs.Filling
+   QS.Defs.LeafAngles
+   QS.Defs.RegularBand
+   QS.Defs.Space
+   QS.Statements.JointBoozerAtlas
+02 RegularAngularAction 17fb63d16f2bbad6f089f7baf77e744a813ae6246b0bf3bbd1a7fd3ee3dc9bc7
+   QS.Defs.AngularAction
+   QS.Defs.Curves
+   QS.Defs.Equilibrium
+   QS.Defs.Filling
+   QS.Defs.LeafAngles
+   QS.Defs.RegularBand
+   QS.Defs.Space
+   QS.Statements.RegularAngularAction
+03 AngularDefect d06ebd6a854ad4e0424b68f57e8d6689848baaf73d740201a962d6e2c2773ef1
+   QS.Defs.ActionAverage
+   QS.Defs.AngularAction
+   QS.Defs.Curves
+   QS.Defs.Equilibrium
+   QS.Defs.Filling
+   QS.Defs.LeafAngles
+   QS.Defs.RegularBand
+   QS.Defs.Space
+   QS.Statements.AngularDefect
+04 AxialStrength d206ad3d7a0835908a705dfed2aca1a30e840cd421e311b960054ee258430b60
+   QS.Defs.AngularAction
+   QS.Defs.AxialData
+   QS.Defs.Curves
+   QS.Defs.Equilibrium
+   QS.Defs.Filling
+   QS.Defs.LeafAngles
+   QS.Defs.RegularBand
+   QS.Defs.Space
+   QS.Statements.AxialStrength
+05 CoreActionExtension 671260dbff794018ed4e1d1e2a82119552d39a86f7f1b4a1ee1e298bad78cc45
+   QS.Defs.AngularAction
+   QS.Defs.AxialData
+   QS.Defs.CoreAction
+   QS.Defs.Curves
+   QS.Defs.Equilibrium
+   QS.Defs.Filling
+   QS.Defs.LeafAngles
+   QS.Defs.RegularBand
+   QS.Defs.Space
+   QS.Statements.CoreActionExtension
+06 PrimitiveRanks 2ee227a755827139d296e82a872f67430510e97144f88a04843510f422236457
+   QS.Defs.ActionAverage
+   QS.Defs.AngularAction
+   QS.Defs.AxialData
+   QS.Defs.CoreAction
+   QS.Defs.Curves
+   QS.Defs.Equilibrium
+   QS.Defs.Filling
+   QS.Defs.LeafAngles
+   QS.Defs.NormalJets
+   QS.Defs.OrbitDisk
+   QS.Defs.RankEstimates
+   QS.Defs.RegularBand
+   QS.Defs.Space
+   QS.Statements.PrimitiveRanks
+07 SingularDefectBounds 508d1f3ce0a28a3f8aa020e6625dd176a21b32a479f60bdba3fb013e67a64c1d
+   QS.Defs.ActionAverage
+   QS.Defs.AngularAction
+   QS.Defs.AxialData
+   QS.Defs.CoreAction
+   QS.Defs.Curves
+   QS.Defs.Equilibrium
+   QS.Defs.Filling
+   QS.Defs.LeafAngles
+   QS.Defs.NormalJets
+   QS.Defs.OrbitDisk
+   QS.Defs.RegularBand
+   QS.Defs.SingularOrbit
+   QS.Defs.Space
+   QS.Statements.SingularDefectBounds
+08 ClosedFrenetCircle 44662b2e47108b82f5a6968737e8d47bd89de05c91c0d036529039fd6e1e58fa
+   QS.Defs.Curves
+   QS.Defs.Equilibrium
+   QS.Defs.Filling
+   QS.Defs.Frenet
+   QS.Defs.LeafAngles
+   QS.Defs.Rotation
+   QS.Defs.Space
+   QS.Statements.ClosedFrenetCircle
+10 PeriodicMomentRigidity ee3c6781c9695db624107ddd5af61fbb1c4ce0c1b7ed11f52e9f5107082fc17a
+   QS.Defs.Moments
+   QS.Statements.PeriodicMomentRigidity
+17 DefiniteBoozerDisk fb23d965e9a3b3fc4bee5db2da572a57cf3b2fc9529c2c3afabac73d313082e2
+   QS.Defs.AngularAction
+   QS.Defs.AxialData
+   QS.Defs.BoozerDisk
+   QS.Defs.CoreAction
+   QS.Defs.Curves
+   QS.Defs.DiskScaling
+   QS.Defs.Equilibrium
+   QS.Defs.Filling
+   QS.Defs.Frenet
+   QS.Defs.LeafAngles
+   QS.Defs.NormalJets
+   QS.Defs.RegularBand
+   QS.Defs.Space
+   QS.Statements.DefiniteBoozerDisk
+18 RadialTransport 64a6e489fd80ea6e3f3e55f922dc31a3762d8187f35b3da7cab4afd1959ca532
+   QS.Defs.BoozerDisk
+   QS.Defs.Curves
+   QS.Defs.DiskGauges
+   QS.Defs.DiskTransport
+   QS.Defs.Equilibrium
+   QS.Defs.Frenet
+   QS.Defs.Space
+   QS.Defs.TransportPairs
+   QS.Statements.RadialTransport
+19 PressureRows 073c38c6053a6426410886f28b1b8b809c001bf333cf8da6b53fb569beff1728
+   QS.Defs.BoozerDisk
+   QS.Defs.Curves
+   QS.Defs.DiskGauges
+   QS.Defs.DiskPolynomial
+   QS.Defs.DiskTransport
+   QS.Defs.Equilibrium
+   QS.Defs.Frenet
+   QS.Defs.PhysicalPressureRows
+   QS.Defs.PressureProfiles
+   QS.Defs.PressureRows
+   QS.Defs.PressureShape
+   QS.Defs.PressureSources
+   QS.Defs.Space
+   QS.Defs.TransportPairs
+   QS.Statements.PressureRows
+31 MagneticTimeAnalytic ea1b9a47b79345f0ad9d92229668cbd9f8efa6d33c6554f7df80a05a2462c88b
+   QS.Defs.MagneticTime
+   QS.Defs.Space
+   QS.Statements.MagneticTimeAnalytic
+41 AngularRigidity e89d801312ec4bfe0aa92b33ee4d0b33f0db141dce2167d8d5e3448c2f0361c6
+   QS.Defs.Curves
+   QS.Defs.Equilibrium
+   QS.Defs.Filling
+   QS.Defs.LeafAngles
+   QS.Defs.Rotation
+   QS.Defs.Space
+   QS.Statements.AngularRigidity
+42 PreferredHelicity 63fe6b05c7b74ccc25a199d45d4b7a7b396ac1dc6d438d2dfc6b06cdcfc571a4
+   QS.Defs.Curves
+   QS.Defs.Equilibrium
+   QS.Defs.Filling
+   QS.Defs.LeafAngles
+   QS.Defs.Marking
+   QS.Defs.Rotation
+   QS.Defs.Space
+   QS.Statements.PreferredHelicity
+43 ForceFreeProfile 65740532e945982e081e9b943172db3861877cb13dd8897ddf999e6fe070b0a2
+   QS.Defs.Curves
+   QS.Defs.Equilibrium
+   QS.Defs.Filling
+   QS.Defs.LeafAngles
+   QS.Defs.Space
+   QS.Statements.ForceFreeProfile
+44 PressureRigidity 90a778da59e6bd4388a7e3c129052370bda55c045c73317c37c12e71cc979491
+   QS.Defs.Curves
+   QS.Defs.Equilibrium
+   QS.Defs.Filling
+   QS.Defs.LeafAngles
+   QS.Defs.Marking
+   QS.Defs.Rotation
+   QS.Defs.Space
+   QS.Statements.PressureRigidity
+Examined 17 paper statements on disk. Found 0 with import problems.

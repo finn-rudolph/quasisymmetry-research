@@ -1,0 +1,60 @@
+== clean build of the truncated route alone (QS.Lib.AngularEightTruncated and its dependencies)
+   ✔ [2539/2569] Built QS.Data.AngularEightJets (1.1s)
+   ✔ [2567/2587] Built QS.Data.AngularEightData (1.7s)
+   ✔ [3179/3197] Built QS.Lib.AngularEightPoly (1.3s)
+   ✔ [3183/3283] Built QS.Lib.AngularEightMinors (1.1s)
+   ✔ [3779/3795] Built QS.Lib.AngularEightJets (1.4s)
+   ✔ [3783/3795] Built QS.Data.AngularEightLead (864ms)
+   ✔ [3785/3807] Built QS.Lib.AngularEightInput (972ms)
+   ✔ [3798/3819] Built QS.Lib.AngularEightWeights (943ms)
+   ✔ [3816/3819] Built QS.Lib.AngularEightFactors (1.2s)
+   ✔ [3818/3819] Built QS.Lib.AngularEightTruncated (2.4s)
+      total: wall 16.19 s, user 12.31 s, sys 4.55 s, max RSS 1312872 KB
+== clean build of the direct route alone (QS.Lib.AngularEightDirect and its dependencies)
+   ✔ [2539/2569] Built QS.Data.AngularEightJets (802ms)
+   ✔ [2564/2727] Built QS.Data.AngularEightData (918ms)
+   ✔ [3179/3197] Built QS.Lib.AngularEightPoly (1.0s)
+   ✔ [3183/3439] Built QS.Lib.AngularEightMinors (1.2s)
+   ✔ [3778/3785] Built QS.Data.AngularEightMinors (1.5s)
+   ✔ [3780/3785] Built QS.Lib.AngularEightJets (1.4s)
+   ✔ [3782/3785] Built QS.Lib.AngularEightInput (1.0s)
+   ✔ [3784/3785] Built QS.Lib.AngularEightDirect (7.9s)
+      total: wall 17.06 s, user 15.48 s, sys 4.59 s, max RSS 2159768 KB
+== clean build of the sixteen AngularEight modules
+   ✔ [2539/2569] Built QS.Data.AngularEightJets (950ms)
+   ✔ [2564/2605] Built QS.Data.AngularEightData (1.1s)
+   ✔ [3179/3197] Built QS.Lib.AngularEightPoly (1.1s)
+   ✔ [3183/3429] Built QS.Lib.AngularEightMinors (1.1s)
+   ✔ [3777/3787] Built QS.Data.AngularEightMinors (1.7s)
+   ✔ [3779/3791] Built QS.Lib.AngularEightJets (1.2s)
+   ✔ [3783/3797] Built QS.Lib.AngularEightInput (872ms)
+   ✔ [3787/3799] Built QS.Lib.AngularEightDirect (8.2s)
+   ✔ [3807/3815] Built QS.Tests.AngularEightNegative (9.6s)
+   ✔ [3809/3827] Built QS.Lib.AngularEightFactors (1.1s)
+   ✔ [3811/3831] Built QS.Lib.AngularEightFactored (932ms)
+   ✔ [3816/3833] Built QS.Lib.AngularEightLink (3.0s)
+   ✔ [3826/3833] Built QS.Data.AngularEightLead (788ms)
+   ✔ [3828/3833] Built QS.Lib.AngularEightWeights (915ms)
+   ✔ [3830/3833] Built QS.Lib.AngularEightTruncated (2.5s)
+   ✔ [3832/3833] Built QS.Tests.AngularEightTruncatedNegative (2.4s)
+      total: wall 39.93 s, user 34.27 s, sys 10.17 s, max RSS 2167964 KB
+== no-change rebuild
+      total: wall 1.05 s, user 0.63 s, sys 0.42 s, max RSS 825552 KB
+== comment appended to QS/Lib/AngularEightFactored.lean (leaf proof)
+   ✔ [3812/3833] Built QS.Lib.AngularEightFactored (1.0s)
+      total: wall 2.12 s, user 1.39 s, sys 0.92 s, max RSS 1085528 KB
+== back to the committed file
+   ✔ [3812/3833] Built QS.Lib.AngularEightFactored (930ms)
+      total: wall 1.99 s, user 1.37 s, sys 0.73 s, max RSS 1085364 KB
+== comment appended to QS/Data/AngularEightMinors.lean (data shard)
+   ✔ [3782/3833] Built QS.Data.AngularEightMinors (1.7s)
+      total: wall 2.76 s, user 2.69 s, sys 0.82 s, max RSS 829540 KB
+== back to the committed file
+   ✔ [3782/3833] Built QS.Data.AngularEightMinors (1.6s)
+      total: wall 2.68 s, user 2.70 s, sys 0.75 s, max RSS 832076 KB
+== comment appended to QS/Lib/AngularEightPoly.lean (shared library)
+   ✔ [3180/3833] Built QS.Lib.AngularEightPoly (993ms)
+      total: wall 2.12 s, user 1.73 s, sys 0.86 s, max RSS 1009484 KB
+== back to the committed file
+   ✔ [3179/3387] Built QS.Lib.AngularEightPoly (1.1s)
+      total: wall 2.08 s, user 1.74 s, sys 0.96 s, max RSS 1009572 KB

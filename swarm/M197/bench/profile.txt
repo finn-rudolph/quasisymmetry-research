@@ -1,0 +1,251 @@
+== QS/Data/AngularEightData.lean
+import took 446ms
+   compilation (IR) 2.68ms
+   compilation (LCNF base) 19.2ms
+   compilation (LCNF impure) 9.03ms
+   compilation (LCNF mono) 19ms
+   elaboration 46.8ms
+   import 446ms
+   interpretation 165ms
+   process pre-definitions 3.69ms
+   share common exprs 0.551ms
+   type checking 1.46ms
+   typeclass inference 10.9ms
+   whole call: wall 1.57 s, user 1.14 s, max RSS 914548 KB
+== QS/Data/AngularEightMinors.lean
+import took 262ms
+elaboration took 116ms
+elaboration took 150ms
+elaboration took 102ms
+   compilation (IR) 62.6ms
+   compilation (LCNF base) 141ms
+   compilation (LCNF impure) 145ms
+   compilation (LCNF mono) 216ms
+   elaboration 567ms
+   import 262ms
+   interpretation 227ms
+   process pre-definitions 29.2ms
+   share common exprs 5.12ms
+   type checking 4.85ms
+   whole call: wall 1.68 s, user 1.93 s, max RSS 803724 KB
+== QS/Data/AngularEightJets.lean
+import took 229ms
+   compilation (IR) 10.2ms
+   compilation (LCNF base) 52.8ms
+   compilation (LCNF impure) 34.1ms
+   compilation (LCNF mono) 69.5ms
+   elaboration 180ms
+   import 229ms
+   interpretation 143ms
+   process pre-definitions 9.53ms
+   share common exprs 1.42ms
+   type checking 3.07ms
+   whole call: wall 1.17 s, user 0.95 s, max RSS 797744 KB
+== QS/Data/AngularEightLead.lean
+import took 236ms
+   compilation (IR) 8.54ms
+   compilation (LCNF base) 46.4ms
+   compilation (LCNF impure) 30.1ms
+   compilation (LCNF mono) 53.9ms
+   elaboration 248ms
+   import 236ms
+   interpretation 97.5ms
+   process pre-definitions 10ms
+   share common exprs 1.76ms
+   type checking 2.12ms
+   whole call: wall 1.24 s, user 0.94 s, max RSS 802272 KB
+== QS/Lib/AngularEightPoly.lean
+import took 512ms
+   compilation (IR) 0.83ms
+   compilation (LCNF base) 8.22ms
+   compilation (LCNF impure) 3.62ms
+   compilation (LCNF mono) 6.11ms
+   elaboration 113ms
+   import 512ms
+   interpretation 215ms
+   norm_num 1.74ms
+   process pre-definitions 71.3ms
+   ring 16.2ms
+   share common exprs 6.8ms
+   simp 173ms
+   tactic execution 118ms
+   type checking 44.1ms
+   typeclass inference 85.8ms
+   whole call: wall 1.73 s, user 1.67 s, max RSS 1011672 KB
+== QS/Lib/AngularEightMinors.lean
+import took 512ms
+   compilation (IR) 4.26ms
+   compilation (LCNF base) 21.7ms
+   compilation (LCNF impure) 6.64ms
+   compilation (LCNF mono) 11ms
+   elaboration 152ms
+   import 512ms
+   interpretation 274ms
+   process pre-definitions 46.8ms
+   share common exprs 6.16ms
+   simp 197ms
+   tactic execution 480ms
+   type checking 79.4ms
+   typeclass inference 177ms
+   whole call: wall 1.96 s, user 1.99 s, max RSS 1009400 KB
+== QS/Lib/AngularEightJets.lean
+import took 656ms
+   compilation (IR) 0.764ms
+   compilation (LCNF base) 7.67ms
+   compilation (LCNF impure) 3.03ms
+   compilation (LCNF mono) 4.44ms
+   elaboration 75.3ms
+   import 656ms
+   interpretation 210ms
+   norm_num 1.49ms
+   process pre-definitions 18.7ms
+   ring 7.34ms
+   share common exprs 3.84ms
+   simp 65.2ms
+   tactic execution 161ms
+   type checking 65.1ms
+   typeclass inference 110ms
+   whole call: wall 2.16 s, user 1.83 s, max RSS 1098400 KB
+== QS/Lib/AngularEightInput.lean
+import took 630ms
+   compilation (IR) 1.87ms
+   compilation (LCNF base) 38.2ms
+   compilation (LCNF impure) 7.91ms
+   compilation (LCNF mono) 17.1ms
+   elaboration 34.4ms
+   import 630ms
+   interpretation 161ms
+   process pre-definitions 4.28ms
+   share common exprs 0.611ms
+   type checking 2.95ms
+   typeclass inference 63.8ms
+   whole call: wall 1.88 s, user 1.46 s, max RSS 1062764 KB
+== QS/Lib/AngularEightDirect.lean
+import took 533ms
+type checking took 7.83s
+   elaboration 10.5ms
+   import 533ms
+   interpretation 156ms
+   process pre-definitions 1.6ms
+   share common exprs 0.375ms
+   tactic execution 16.8ms
+   type checking 7.84s
+   typeclass inference 21.7ms
+   whole call: wall 9.54 s, user 7.26 s, max RSS 2162164 KB
+== QS/Lib/AngularEightFactors.lean
+import took 599ms
+interpretation of Mathlib.Tactic._aux_Mathlib_Tactic_NormNum_Core___elabRules_Mathlib_Tactic_normNum_1._boxed took 122ms
+simp took 225ms
+   elaboration 34.5ms
+   import 599ms
+   interpretation 358ms
+   norm_num 94.5ms
+   process pre-definitions 14.2ms
+   share common exprs 5.12ms
+   simp 285ms
+   tactic execution 61.6ms
+   type checking 57.7ms
+   typeclass inference 94.8ms
+   whole call: wall 2.20 s, user 2.02 s, max RSS 1084444 KB
+== QS/Lib/AngularEightFactored.lean
+import took 706ms
+   elaboration 22.1ms
+   import 706ms
+   interpretation 168ms
+   norm_num 5.07ms
+   process pre-definitions 2.64ms
+   ring 13.6ms
+   share common exprs 3.4ms
+   simp 16.2ms
+   tactic execution 33ms
+   type checking 32.9ms
+   typeclass inference 49.8ms
+   whole call: wall 2.01 s, user 1.42 s, max RSS 1076244 KB
+== QS/Lib/AngularEightLink.lean
+import took 721ms
+type checking took 966ms
+type checking took 720ms
+type checking took 516ms
+type checking took 345ms
+type checking took 299ms
+type checking took 136ms
+   compilation (IR) 0.325ms
+   compilation (LCNF base) 3.36ms
+   compilation (LCNF impure) 5.7ms
+   compilation (LCNF mono) 1.75ms
+   elaboration 51.8ms
+   import 721ms
+   interpretation 209ms
+   norm_num 0.544ms
+   process pre-definitions 13.9ms
+   ring 2.55ms
+   share common exprs 3.49ms
+   simp 24.1ms
+   tactic execution 189ms
+   type checking 3.18s
+   typeclass inference 156ms
+   whole call: wall 5.04 s, user 4.58 s, max RSS 1239252 KB
+== QS/Lib/AngularEightWeights.lean
+import took 547ms
+   elaboration 19.2ms
+   import 547ms
+   interpretation 196ms
+   process pre-definitions 2.12ms
+   share common exprs 1.89ms
+   simp 8.68ms
+   tactic execution 70.1ms
+   type checking 18.8ms
+   typeclass inference 56.7ms
+   whole call: wall 1.71 s, user 1.31 s, max RSS 1000468 KB
+== QS/Lib/AngularEightTruncated.lean
+import took 633ms
+type checking took 1.55s
+   compilation (IR) 0.28ms
+   compilation (LCNF base) 2.33ms
+   compilation (LCNF impure) 1.14ms
+   compilation (LCNF mono) 1.98ms
+   elaboration 64ms
+   import 633ms
+   interpretation 210ms
+   norm_num 5.77ms
+   process pre-definitions 4.55ms
+   share common exprs 2.78ms
+   simp 18.8ms
+   tactic execution 45.9ms
+   type checking 1.61s
+   typeclass inference 50.2ms
+   whole call: wall 3.40 s, user 2.68 s, max RSS 1313840 KB
+== QS/Tests/AngularEightNegative.lean
+import took 608ms
+type checking took 7.36s
+type checking took 303ms
+type checking took 1.54s
+   compilation (IR) 0.29ms
+   compilation (LCNF base) 4.23ms
+   compilation (LCNF impure) 1.27ms
+   compilation (LCNF mono) 2.1ms
+   elaboration 16.9ms
+   import 608ms
+   interpretation 142ms
+   process pre-definitions 1.38ms
+   share common exprs 0.212ms
+   tactic execution 1.18ms
+   type checking 9.21s
+   typeclass inference 4.18ms
+   whole call: wall 11.06 s, user 8.57 s, max RSS 2142636 KB
+== QS/Tests/AngularEightTruncatedNegative.lean
+import took 652ms
+type checking took 1.7s
+   compilation (IR) 0.0685ms
+   compilation (LCNF base) 0.974ms
+   compilation (LCNF impure) 0.262ms
+   compilation (LCNF mono) 0.458ms
+   elaboration 8.53ms
+   import 652ms
+   interpretation 141ms
+   process pre-definitions 0.689ms
+   share common exprs 0.128ms
+   tactic execution 0.799ms
+   type checking 1.73s
+   typeclass inference 7.98ms
+   whole call: wall 4.18 s, user 2.61 s, max RSS 1288392 KB

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "QS.Tests.AngularEightChallengeTruncated",
+  "solution_module": "QS.Lib.AngularEightTruncated",
+  "theorem_names": [
+    "QS.AngularEight.topCheck_truncated"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}
