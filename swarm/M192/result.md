@@ -91,5 +91,7 @@ the varying-minus-resonant field of `RegularAngularAction_witness` can reuse `cu
 
 ## Time
 
-Lane start 02:09, all proofs closed by about 04:50, final check 05:05 (EST). Builds were fast (each file
-under 10 s); memory stayed well under the 4 GB share.
+ORCH checked the launcher timestamps. The Opus session ran from 02:10:24
+to 02:45:11 EST on 14 December 2026. The later times in the lane notes
+are incorrect. The integrated check at `0f27fd0` passed with 1,284
+declarations, including both witness proofs.

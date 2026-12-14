@@ -85,7 +85,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   All nine hashes matched 47742ae. See X172/REVIEW.md for proof suggestions.
   Seven paper statements, six witnesses and eleven definitions now frozen.
 
-- M192 started 2026-12-14 02:09 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. proofs of the two explicit fillings. Prove the resonant vacuum and varying-pressure witnesses from X171.
+- M192 merged 0f27fd0. Integrated check passes, both explicit X171
+  witnesses (resonant and varying) proved with only standard axioms.
 
 - X173 worktree, cores 4–7, Fable 5.2 xhigh reviewing since 02:32.
   Writer b77534a, nine new rows for 08, 10, 31. Keep the M190 data rows
@@ -221,4 +222,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X175 (Astra), M194 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X175 (Astra), M195 (Claude), S7 (strategy agents), Q6 (checking agents).
