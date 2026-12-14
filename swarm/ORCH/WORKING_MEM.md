@@ -95,7 +95,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–08, 10 and 31. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 12,327 declarations on 6bac875. Six-kernel checks
+  Ordinary check PASS, 12,402 declarations on 2641a8b. Six-kernel checks
   passed 01–08, 10, 31 and all twenty-five proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
@@ -332,7 +332,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   and a matching source tree. Check reuse in the next proof worktrees.
 
 - M242 both quartic terms of 09 proved at 6459431. Combined at 2641a8b,
-  checking in job 33100418.
+  passed job 33100418 after one preemption, merged 20c6ee8.
   See result for first_moment_of_traceRest and second_moment_of_traceRest.
   M243 will prove the two remaining geometric identities.
 

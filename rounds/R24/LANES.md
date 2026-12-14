@@ -1,4 +1,4 @@
-Last updated 2026-12-14 17:29 by the orchestrator
+Last updated 2026-12-14 17:31 by the orchestrator
 
 # Round 24: lanes
 
@@ -127,7 +127,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | M239 | the force-free multiplier and joint conclusion | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 15:52, 5 h | ENDED. [43 from 41 and 44 from 41–43](../../swarm/M239/result.md). Opus 73 turns, 2,537,077 ms, $5.90 reported. |
 | M240 | the resonant band in 32 | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 15:58, 5 h | REVIEWING. 32 reduced to frenet_moment. Opus 219 turns, 5,243,557 ms, $19.24 reported. Review on 4–5. Astra xhigh since 17:28. |
 | M241 | rotation near a circular magnetic axis | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 16:00, 5 h | ENDED. [40 from 06, 08, 32, 33 and 36–39](../../swarm/M241/result.md). Opus 70 turns, 2,913,849 ms, $5.48 reported. |
-| M242 | the quartic terms of the moment equations | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 16:37, 5 h | ENDED. Integration pending. [Both quartic forcing identities for 09](../../swarm/M242/result.md). Opus 113 turns, 1,906,352 ms, $10.16 reported. |
+| M242 | the quartic terms of the moment equations | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 16:37, 5 h | ENDED. [Both quartic forcing identities for 09](../../swarm/M242/result.md). Opus 113 turns, 1,906,352 ms, $10.16 reported. |
 | M243 | the geometric terms of the moment equations | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 16:39, 5 h | RUNNING. [Brief](../../swarm/M243/BRIEF.md). Prove the geometric contributions separately from the quartic input in M242. |
 | M244 | the physical tilt equation of 12 | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-14 16:49, 5 h | ENDED. Integration pending. [Tilt equation in both orientations proved](../../swarm/M244/result.md). Opus 108 turns, 2,286,988 ms, $9.93 reported. |
 | M245 | the low degree identities for 14 | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 16:50, 5 h | RUNNING. [Brief](../../swarm/M245/BRIEF.md). Prove row20_identity and row32_identity from the rank one disk recurrence. |
