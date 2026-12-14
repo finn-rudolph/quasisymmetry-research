@@ -1,4 +1,4 @@
-STATUS 22:44 | now: all runs finished (T1 re-run, flat2, nomirror, flat_check); result.md filled | since last: Prop 8 confirmed numerically (flat2); N_f=2 paraboloids: identity return, no planar level disk for generic phase (no mirror); flat return formula checked; found [b640a3af] makes T1/T2 confirmations only | next: review of result.md, possibly one more piece of theory, final sync before 00:30
+STATUS 22:48 | now: final review; all runs finished | since last: exact sympy check of Prop 8 (gram_check), flat return formula check (flat_check), many-period leading-order formulation (proof.md section 9), result.md complete | next: final sync and return
 
 # M188 notes
 

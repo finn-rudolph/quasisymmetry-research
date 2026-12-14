@@ -17,14 +17,16 @@ $\cos(\pi\delta/K')/[\cosh u_0\cosh v_0\cosh(\pi K/K')]$ for one period and zero
 - At rational nonzero transform $j/q$ they have $P\ne\mathrm{id}$, hence no reversing mirror of $(V,\mathbf B)$:
   a mirror forces $P=\mathrm{id}$ (Lemma 2). This step is proved; it uses [a712a9f3] for the transform.
 - Identity return without a mirror (numerical, `nomirror.py`, `nomirror.txt`). The members with $N_f=2$ have
-  $P=\mathrm{id}$ ([a712a9f3]; own check: five lines close to $10^{-11}$ after one turn). A reversing mirror needs a
+  $P=\mathrm{id}$ ([a712a9f3]; own check: four off-axis lines close to $1.2\times10^{-11}$ after one turn, the
+  axis line to $4\times10^{-9}$). A reversing mirror needs a
   level disk of $\Phi$ lying in a plane normal to $\mathbf B$ (Lemma 2). For $K'/K=2.5$, $u_0=1$ and
   $\delta/K'=0.13,\,0.25,\,0.37,\,0.5$ ($v_0=0$ and $0.15$), $0.75$ ($v_0=0$) no level through the five lines is
   planar: the smallest defect (sine of the angle between normals, relative offset from the plane) is
   $7\times10^{-3}$ to $2\times10^{-2}$. At $\delta=0$ and $\delta=K'$, where there is a mirror, it is $10^{-9}$, and
   $6\times10^{-9}$ in the one-period control $\delta=K'/2$. So identity return does not force a mirror either.
-- Their potential is a sum of two holomorphic profiles in the two charts $u+i\zeta$, $v+i\zeta$ of the confocal web,
-  not a function of one harmonic-morphism chart.
+- Their potential is a sum of two holomorphic profiles in the two charts $u+i\zeta$, $v+i\zeta$ of the confocal web.
+  The single-chart annular López class has one-turn closure [c88d7cfc], so the members with $P\ne\mathrm{id}$ are
+  not in it.
 - So the answer to the brief's question "does finite return in vacuum force a reversing reflection or
   harmonic-morphism structure" is **no**. These fields carry no angular QS torus for any filling
   ([b640a3af], proved, accepted), so they are not examples for [3c2a0e8c].
@@ -66,7 +68,7 @@ $\cos(\pi\delta/K')/[\cosh u_0\cosh v_0\cosh(\pi K/K')]$ for one period and zero
   is beyond all orders, and global.
 - The formula for $\sigma$ was not checked numerically.
 
-### 5. Flat weak-field model: closure to second order excludes a single-harmonic transverse profile (proved, internally checked; model only)
+### 5. Flat weak-field model: closure to second order excludes a single-harmonic transverse profile (proved, internally checked, algebra exact by sympy; model only)
 
 - **Proposition 8.** If $(\Delta-k^2)\varphi=0$ for a complex $\varphi$ in the plane and the Jacobian
   $J[\varphi]=|\partial\varphi|^2-|\bar\partial\varphi|^2$ is harmonic, then $J=0$ at every zero of $\varphi$. Proof:
@@ -78,6 +80,10 @@ $\cos(\pi\delta/K')/[\cosh u_0\cosh v_0\cosh(\pi K/K')]$ for one period and zero
   first-order strength on $\Gamma\times S^1$ is $A\cos(M\alpha-N'k_1z)$ with $M,N'\ne0$, only one harmonic
   $\varphi$ is present, it has a zero inside $\Gamma$ (winding $M$), and $J[\varphi]$ has one strict sign on $\Gamma$
   (Hopf). Harmonicity gives $J\ne0$ inside, against Proposition 8. No symmetry of $\Gamma$ or $\alpha$ is assumed.
+- Exact check of the algebra (`gram_check.py`, `gram_check.txt`, sympy, exit 0): the Taylor coefficients of
+  $\Delta J$ of order $\le4$ at a zero of $\varphi$, computed from the Leibniz rule, equal the stated combinations
+  of Gram entries; both Gram determinants vanish identically; with the entries inserted,
+  $\det_2+24\det_1=-60\,J\,(2J^2+3|\partial J|^2)$. So Proposition 8 uses only $\Delta J=O(|x|^5)$ at the zero.
 - Numerical test of the algebra (`flat2.py`, `flat2.txt`; float64 least squares on the Taylor coefficients at a
   zero, built from the Leibniz rule, not from the Gram identities). With the equations of order $\le3$ every one of
   12 random starts converges ($\le3\times10^{-14}$), and the solutions have $Q_{4,4}=-24J$ to six digits, the value
@@ -161,7 +167,7 @@ maxima over the 24 tori, in units of the range of $F$ on the line.
 |---|---|---|---|
 | paraboloidal, $\iota=1/\sqrt5$ (paper) | constant | 0.55 | $\le1.1$e-11 |
 | paraboloidal, $K'/K=4$, $u_0=0.8$ | constant, 0.5644 | 0.038 | — |
-| ellipsoidal reference member | 0.042 to 0.030 | 0.28 | $\le1.6$e-11 |
+| ellipsoidal reference member | 0.042 to 0.030 (old estimator) | 0.28 | $\le1.6$e-11 |
 | ellipsoidal, $\iota_0=\sqrt2/7$ | 0.2020 to 0.1231 | 0.078 | $\le4.6$e-11 |
 
 The rotation numbers printed in `web_test2.txt` for the first two members are aliased (per-turn unwrapping; the
@@ -184,10 +190,17 @@ paraboloidal members are from the formula. The spread columns do not depend on t
 - **Infinite return.** By result 4 the local theory never obstructs. The question is whether the Neumann field of a
   torus that is QS on its boundary can be integrable in the whole solid. Only finitely many parameters of exactly
   integrable nonsymmetric vacuum fields are known, and they are excluded.
-- **Expansion count.** In a weak-field expansion each order brings one free harmonic function (two-variable boundary
-  data) and two conditions of that size: QS on the torus, and closure or integrability of the return. Only
+- **Expansion count, fixed number of periods** (the model of result 5). Each order brings one free harmonic
+  function (two-variable boundary data) and two conditions of that size: QS on the torus and identity return. Only
   one-variable freedoms ($\Gamma$, $\alpha$, the profile) are left to absorb the second. Proposition 9 is the first
   instance where this count becomes a proof.
+- **Expansion count, many periods** (proof.md §9; formulation only). The return per period is close to the
+  identity. To leading order the field is integrable for every $\Phi_1$, and the transverse condition is one real
+  equation on $\Gamma$ for an unknown with the freedom of two sequences. Linearized at the helical solution it has
+  nonsymmetric solutions. An analytic symplectic map close to the identity is the flow of an autonomous Hamiltonian
+  up to an exponentially small remainder (Neishtadt 1984; Benettin and Giorgilli 1994, doi 10.1007/BF02188219; abstract checked only). So in this regime the nested
+  tori exist to all orders for every analytic field, and exactness of the filling is beyond all orders. I did not
+  carry the QS count beyond leading order.
 - **Comparison with X144 (force-free).** There $\nabla\times\mathbf B=\lambda\mathbf B$ with $\lambda$ a free
   function on the space of lines. This is the two-variable freedom that makes closure automatic without a mirror.
   Vacuum has $\lambda=0$. The block is specific to vacuum.
@@ -199,7 +212,9 @@ paraboloidal members are from the formula. The spread columns do not depend on t
 2. *The profile conditions* block in every closure class available: parity in the mirror class, scaling in the
    conical class, [c88d7cfc] in the López class, [b640a3af] in the web family, Proposition 9 in the flat model with
    one harmonic.
-3. *Global integrability* blocks the infinite-return case. No local argument can decide it (result 4).
+3. *Global integrability* blocks the infinite-return case. No local argument can decide it (result 4), and by the
+   many-period count no expansion in the field amplitude can either. The exact statement needed is that the
+   Neumann field of a torus with QS boundary strength is, or is not, integrable in the whole solid.
 
 ## What failed, with scope
 
@@ -212,6 +227,8 @@ paraboloidal members are from the formula. The spread columns do not depend on t
 - **Proposition 9 for several harmonics.** The hierarchy mixes the harmonics and the Gram rank grows. Not decided.
 - **A T1 run stopped by its own domain check** (`web_test1.txt`, $K'/K=1.5$, $\iota=1/5$, $\rho_{\max}=1.3$: 221 grid
   points outside $u>|v|$, exit status 3). Re-run with $\rho_{\max}=0.55$ in `web_test1b.txt`.
+- **Two Bash calls were denied by the harness** (a wait loop; an in-place edit chained with a status query). Not
+  retried. No effect on results.
 - **`web_check.py`** printed its checks and then ended with an IndexError at a grid point outside the regular
   domain. Not fixed. The printed values are quoted in result 1.
 
@@ -224,10 +241,10 @@ No run is unfinished. Two runs ended early and are listed under "What failed". N
 - **Several harmonics in the flat model.** Decide whether $\sum_nJ[\varphi_{nN'}]/n$ can be harmonic with
   $\varphi_{nN'}|_\Gamma=c_ne^{-inM\alpha}$. The sum is positive in $\bar\Omega$ and each $\varphi_{nN'}$ has zeros
   there. A two-harmonic formal computation at a zero of $\varphi_{N'}$, as in `flat2.py`, is the first test.
-- **The many-period limit.** Leading order: $\tilde\psi=\psi_2+h$ isochronous with $\Gamma$ a level and the angle
-  variable tied to the phase of $\varphi$ on $\Gamma$. By count this has solutions. The next order is where the
-  two-variable condition appears. This is the regime where quasi-helical tori are expected, and it is the natural
-  place to look for either an example or the obstruction.
+- **The many-period limit** (proof.md §9). Solve the leading-order problem 1–3 numerically near the helical
+  solution. Then compute, for a low-order rational surface inside the torus, the leading exponentially small
+  island width or splitting. If it is nonzero on the whole solution family, that is the route to a nonexistence
+  proof. If it can be made to vanish, that is a candidate. This is the regime of quasi-helical tori.
 - **The class of all holomorphic profile pairs on a confocal web.** Every pair gives a vacuum field; [b640a3af]
   treats the undeformed pair. Classify finite return in the deformed class. Members with a mirror have profiles
   real on a common section.

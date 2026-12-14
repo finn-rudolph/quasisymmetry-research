@@ -347,6 +347,10 @@ Contradiction. The last sentence of the statement is the flat form of Propositio
 3. *A sharper form of Step 3, used as a numerical test.* If only the equations of order $\le3$ are imposed
    ($D_2=-2c$, $D_3=3c$ and the off-diagonal relations), the vanishing of the two minors gives
    $Q_{4,4}=-24c$, against $-4c$ from Step 1. `flat2.py` checks this ratio $6$.
+   `gram_check.py` (sympy, exact) verifies Steps 2 and 3 from the Taylor coefficients of $\Delta J$ of order
+   $\le4$ at the zero: the six equations are $Q_{2,2}+2Q_{1,1}$, $Q_{3,2}+3Q_{2,1}$, $Q_{3,3}+4Q_{2,2}+5Q_{1,1}$,
+   $Q_{4,2}+4Q_{3,1}$, $Q_{4,3}+5Q_{3,2}+9Q_{2,1}$, $Q_{4,4}+6Q_{3,3}+14Q_{2,2}+14Q_{1,1}$, and
+   $\det_2+24\det_1=-60c(2c^2+3|\kappa|^2)$. So the proposition needs only $\Delta J=O(|x|^5)$ at the zero.
 4. *Several harmonics.* The condition is $\sum_nJ[\varphi_{nN'}]/n$ harmonic. Step 1 then mixes the harmonics with
    the weights $n^{2j+1}$ and the Gram matrix has rank up to twice the number of harmonics. The argument does not
    extend as it stands. Each $J[\varphi_{nN'}]/n$ still has the same strict sign on $\Gamma$, so the sum is positive
@@ -362,3 +366,43 @@ Contradiction. The last sentence of the statement is the flat form of Propositio
    $\tilde\psi=\psi_2+\text{harmonic}$, and finite return asks that $\tilde\psi$ be isochronous, which is one
    condition on a function of one variable (the area enclosed by a level is linear in the level), not
    $\Delta\psi_2=0$. Proposition 9 says nothing there.
+
+## 9. Many-period limit: the leading-order problem (formulation and count; not solved)
+
+This section states a reduced problem. Nothing in it is proved beyond the derivation of the conditions.
+
+Regime: $\eta^{-2}$ field periods, aspect ratio of order $\eta^{-2}$, field $\nabla(z+\eta\Phi_1+\dots)$ in one period,
+toroidal curvature of order $\eta^2$. The return over one period is $\mathrm{id}+L\eta^2X_2+O(\eta^3)$ with
+$X_2=(\partial_y\tilde\psi,-\partial_x\tilde\psi)$, $\tilde\psi=\psi_2+h$, $h$ harmonic (the conjugate of
+$\langle\Phi_2\rangle$). The curvature enters the return at order $\eta^3$ and the strength at order $\eta^2$. Over a
+full turn the lines follow the flow of $\tilde\psi$ for a time of order one. So to leading order the field is
+integrable for every $\Phi_1$: the label is $\tilde\psi$.
+
+A transverse torus with a single-harmonic first-order profile is, to leading order, a domain $\Omega$ with boundary
+$\Gamma$ and
+
+1. $(\Delta-k^2)\varphi=0$ in $\Omega$, $\varphi=Ce^{i\beta}$ on $\Gamma$, $\beta$ of degree $\mp M$ (first-order
+   strength, as in Proposition 9);
+2. $\tilde\psi=(2/k)J[\varphi]+h$ constant on $\Gamma$ ($\Gamma$ is invariant);
+3. infinite return: $\beta_\tau\,\partial_\nu\tilde\psi$ constant on $\Gamma$. The Boozer line label is the angle in
+   which the motion along $\Gamma$ is uniform, $d\alpha\propto ds/|\nabla\tilde\psi|$, and $\beta=\mp M\alpha$;
+
+   finite return: $\tilde\psi$ isochronous in $\Omega$ (the area enclosed by a level is linear in the level), with
+   the frequency fixed by the transform $j/q$, and $\alpha-\theta$ of period $2\pi/q$ in the angle variable $\theta$.
+
+Count. Given $\varphi$ with a simple zero, $\Gamma$ is a level of $|\varphi|$ and $h$ is fixed by 2 up to a constant.
+What remains is one real function on $\Gamma$ (infinite return) for the unknown $\varphi$, which has the freedom of
+two complex sequences $a_{\pm m}$. Linearizing 3 at the helical solution $\varphi=I_M(kr)e^{iM\theta}$ on a circle,
+the Fourier mode $p\ge1$ of the condition is one complex equation for the two coefficients $a_{M\pm p}$. So
+nonsymmetric solutions of the leading-order problem are expected in the infinite-return case. In the finite-return
+case the helical solution itself fails (its frequency is not constant), and solutions, if any, are not close to it.
+
+Two remarks on higher orders.
+- The return over one period is an analytic symplectic map close to the identity. Such a map is the time-one flow
+  of an autonomous Hamiltonian up to a remainder that is exponentially small in the distance to the identity
+  (Neishtadt 1984; Benettin and Giorgilli, J. Stat. Phys. 74 (1994) 1117, doi 10.1007/BF02188219; checked
+  against the abstract only). So in this regime the
+  nested tori exist to all orders in $\eta$ for every analytic field, and exact integrability is again a
+  beyond-all-orders condition, as at a single leaf (Lemma 6).
+- Proposition 9 is the opposite regime: a fixed number of periods, where finite return forces
+  $\Delta\psi_2=0$.

@@ -1,0 +1,21 @@
+1. equations through Q (difference must be 0):
+   E00 = Q22 + 2 Q11:  0
+   E10 = Q32 + 3 Q21:  0
+   E11 = Q33 + 4 Q22 + 5 Q11:  0
+   E20 = Q42 + 4 Q31:  0
+   E21 = Q43 + 5 Q32 + 9 Q21:  0
+   E22 = Q44 + 6 Q33 + 14 Q22 + 14 Q11:  0
+2. solved: Q22 = -2c, Q32 = -3 kappa, Q33 = 3c, Q42 = -4 rho, Q43 = 6 kappa, Q44 = -4c
+   Q33 = 3*c, Q43 = 6*I*(ki - I*kr), Q44 = -4*c
+3. Gram matrices of V_n = (a_n, conj a_{-n}): entries equal Q, determinant identically 0:
+   indices (1, 2, 3): entries are Q: True; det = 0
+   indices (2, 3, 4): entries are Q: True; det = 0
+4. determinants with the entries of step 2:
+   det1 = -6*c**3 - 12*c*ki**2 - 12*c*kr**2 + 2*c*ri**2 + 2*c*rr**2 + 6*ki**2*rr - 12*ki*kr*ri - 6*kr**2*rr
+   det2 = 24*c**3 + 108*c*ki**2 + 108*c*kr**2 - 48*c*ri**2 - 48*c*rr**2 - 144*ki**2*rr + 288*ki*kr*ri + 144*kr**2*rr
+   det2 + 24 det1 = -60*c*(2*c**2 + 3*ki**2 + 3*kr**2)
+   imaginary parts: 0, 0
+   so det1 = det2 = 0 forces c (2 c^2 + 3 |kappa|^2) = 0, that is c = 0
+   with Q44 free: det2 + 24 det1 = 0 gives Q44 = [-24*c]
+exit status 0
+22:47
