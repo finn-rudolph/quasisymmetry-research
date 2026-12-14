@@ -1,4 +1,4 @@
-STATUS 10:05 | now: rank-zero estimates, then linear return | since last: signed label (modulo 1D even_profile), uniform estimates and rank-zero cubic proved (no sorry) | next: rank-zero estimates, linear return, check.sh, result.md
+STATUS 10:25 | now: even_profile (1D Morse + Whitney), time-boxed to 13:15 | since last: rank-zero estimates and linear return proved; only even_profile open; check.sh PASS; result.md drafted | next: even_profile, final check, result.md
 
 # M211 notes (06 `QS.PrimitiveRanks`)
 
@@ -12,7 +12,8 @@ STATUS 10:05 | now: rank-zero estimates, then linear return | since last: signed
 | rank and signature | `exists_signature` | `PrimitiveRankSignature` (+ `PrimitiveRankHessian`) | proved |
 | uniform estimates | `coreEstimates` | `PrimitiveRankEstimates` | proved |
 | rank zero: cubic | `cubic_of` | `PrimitiveRankCubic` | proved |
-| rank zero: estimates, return | `zeroRankData` | `PrimitiveRankOpen` | sorry (in progress) |
+| rank zero: estimates | `zeroEstimates_of` | `PrimitiveRankZero` | proved |
+| rank zero: linear return | `linearReturn_of` (+ `zeroRankData`) | `PrimitiveRankReturn` | proved |
 | ranks one and two | `signedLabel` | `PrimitiveRankLabel` | proved modulo `even_profile` (1D Morse + Whitney even) |
 
 ## Routes
@@ -40,3 +41,7 @@ STATUS 10:05 | now: rank-zero estimates, then linear return | since last: signed
 - 10:03 cubic: `Q_w = D²(∂_w Ψ)(x)`; diagonal zero by `pos_on_ray` on ∂_bΨ + two rays; polarization.
   Note: under the module system `E3 →L E3 →L E3 →L ℝ` gets no `NormedAddCommGroup` instance (the instance
   unification needs non-exposed bodies), so triple operator spaces are avoided.
+- 10:07 rank-zero estimates: three mean value steps on a ball (`ball_step`) on `iteratedFDeriv k Ψ`, k = 3, 2, 1;
+  the rest from `A B − F K = B × ∇Ψ`, `dF(K) = 0` and the uniform estimates.
+- 10:13 linear return: `axis_eq_orbit`, `DB = (F₀/A₀)DK + (dF/F₀)B` on Γ, explicit ξ; M194 `hasDerivAt_fderiv_apply`.
+- 10:20 check.sh PASS; 06 `sorry: QS.PrimitiveRank.even_profile` only.
