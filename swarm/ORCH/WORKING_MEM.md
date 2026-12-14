@@ -265,7 +265,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M233 started 2026-12-14 14:13 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. the binormal slice without the mixed cubic. Prove the periodic and physical implications of 15, including a flat minimum.
 
-- M235 started 2026-12-14 14:24 EST. Opus xhigh, 12-13, 4 GB, 5 h, worktree. propagation of rotation on the regular interval. Derive 35 from the two join statements 33 and 34 and prove the finite rotation conclusions.
+- M235 supplied 35 from 33 and 34 at eb5a491. Reuse PropagateCore
+  for 41. Combined with M231 at 3bb408c pending X185.
 
 - M230 started 2026-12-14 14:29 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. the trace identity on the magnetic axis. Prove the core trace lemma for 09 and isolate the reusable field identities.
 

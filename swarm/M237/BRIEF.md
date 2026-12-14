@@ -11,6 +11,7 @@ Prove [41](../../lean-pressure/statements/AngularRigidity.md),
 Read the [conceptual dependencies](../../lean-pressure/DEPENDENCIES.md),
 the [X171 review](../X171/REVIEW.md), the statement and source audits
 for 05–06, 11, 16, 30, 35, 40, and [X185's application to 41](../X185/result.md).
+Read [M235](../M235/result.md) on the tube lemma in PropagateCore.
 Check the use of the branch conclusions and the quantifiers carefully.
 Include the symmetry of the axis and the union with the regular band.
 

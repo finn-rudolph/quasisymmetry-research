@@ -1,4 +1,4 @@
-Last updated 2026-12-14 14:49 by the orchestrator
+Last updated 2026-12-14 15:00 by the orchestrator
 
 # Round 24: lanes
 
@@ -114,6 +114,6 @@ this table: the ID in the first column, the State in the last, starting with END
 | M232 | local rigidity for a mixed cubic | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 14:02, 5 h | RUNNING. [Brief](../../swarm/M232/BRIEF.md). Prove 14 on an arbitrary open interval, including the quartic equality case. |
 | X185 | the zero Hessian rotation and the circular core theorem | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 14:09, 5 h | REVIEWING. Drafts 39–40 and witnesses at 88bbb5f. Astra 13,841,504 tokens. Fable 5.2 xhigh since 14:25. |
 | M233 | the binormal slice without the mixed cubic | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 14:13, 5 h | RUNNING. [Brief](../../swarm/M233/BRIEF.md). Prove the periodic and physical implications of 15, including a flat minimum. |
-| M235 | propagation of rotation on the regular interval | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-14 14:24, 5 h | RUNNING. [Brief](../../swarm/M235/BRIEF.md). Derive 35 from the two join statements 33 and 34 and prove the finite rotation conclusions. |
+| M235 | propagation of rotation on the regular interval | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-14 14:24, 5 h | ENDED. 35 derived from 33 and 34. Integration pending. Opus 56 turns, 2,083,486 ms, $3.98 reported. |
 | M230 | the trace identity on the magnetic axis | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 14:29, 5 h | RUNNING. [Brief](../../swarm/M230/BRIEF.md). Prove the core trace lemma for 09 and isolate the reusable field identities. |
 | M234 | coefficient construction at a place over infinity | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 14:49, 5 h | RUNNING. [Brief](../../swarm/M234/BRIEF.md). Prove the remaining coefficient lemma of 10 using the corrected nonzero hypothesis. |
