@@ -1,11 +1,10 @@
 import QS.Lib.PressureInputIdentification
 
-/-! M213, axiom audit of the input row `C₄₃` and of M201's identification. With the stubs of
-`QS/Lib/PressureQuarticStage{A,B,PvWN,PvWL}.lean` (the committed state) the last three lines list `sorryAx`; with
-`swarm/M213/cluster/proofs.patch` applied, `c43_input` should list only `propext`, `Classical.choice`,
-`Quot.sound`. The links (`c43_of_checksS`, `five_C43`), the final comparison (`c43_final`) and the checks of the
-pieces list no `sorryAx` in either state, so `a4_check`, `b4_check`, `pvWN_check`, `pvWL_check` are the only
-`sorry`s. Run from `lean-pressure/`:
+/-! M213, axiom audit of the input row `C₄₃` and of M201's identification. Since 7e428fb (the proofs of
+`swarm/M213/cluster/proofs.patch` in `QS/Lib/PressureQuarticStage{A,B,PvWN,PvWL}.lean`) every line lists only
+`propext`, `Classical.choice`, `Quot.sound` or fewer (cluster job 33064148 and the workstation with the cluster's
+build of those four modules). Before, with `sorry` stubs there, the last three lines listed `sorryAx` and the
+others did not. Run from `lean-pressure/`:
 `lake env lean cert/M213/Axioms.lean`. -/
 
 #print axioms QS.PressureQuartic.c43_of_checksS

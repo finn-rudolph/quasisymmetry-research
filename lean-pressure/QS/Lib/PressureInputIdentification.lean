@@ -10,9 +10,9 @@ the four input rows:
 
 - `Q₂`: `q2_input` (`QS/Lib/PressureInputQ2.lean`), proved;
 - `C₃₂`, `Q₃`: `c32_input`, `q3_input` (`QS/Lib/PressureInputRow3.lean`), proved;
-- `C₄₃`: `c43_input` below, from M213's `c43_identified` (`QS/Lib/PressureQuarticChecks.lean`): every link is
-  proved; four Boolean kernel checks of degree 4 (`a4_check`, `b4_check`, `pu_check`, `pv_check`) are named
-  `sorry` lemmas there, open on the workstation for memory, with cluster replays in `lean-pressure/cert/M213/`.
+- `C₄₃`: `c43_input` below, from M213's `c43_identified` (`QS/Lib/PressureQuarticChecks.lean`), proved: every
+  link, and Boolean kernel checks of degree 4 on literal tables; four of these checks (`a4_check`, `b4_check`,
+  `pvWN_check`, `pvWL_check`) need 21-29 GB and were built on the cluster (`swarm/M213/cluster/README.md`).
 
 All four hypotheses are only `RegularOn J`, `RatesOn J` and `PilotRegime d`; no row of 19 is assumed.
 
@@ -27,17 +27,16 @@ namespace QS.PressureInput
 
 open QS QS.PressureRowModel
 
-/-- The input row `C₄₃` in the pilot regime: M213's `c43_identified` (up to its four stage checks, see the module
-docstring). -/
+/-- The input row `C₄₃` in the pilot regime: M213's `c43_identified` (see the module docstring). -/
 theorem c43_input : ∀ (d : PressureData) (J : Set ℝ), d.RegularOn J → d.RatesOn J → PilotRegime d →
     ∀ l ∈ J, inputValue d QS.RowLift.jet_C43_0 l = 360 * Pressure.C d 4 3 l :=
   QS.PressureQuartic.c43_identified
 
-/-- **M201's remaining obligation**, from the four input rows (`C₄₃` up to M213's four stage checks). -/
+/-- **M201's remaining obligation**, from the four input rows. -/
 theorem inputIdentification : InputIdentification := fun d J h hR hP l hl =>
   ⟨q2_input h hR hP l hl, c32_input h hR hP l hl, q3_input h hR hP l hl, c43_input d J h hR hP l hl⟩
 
-/-- M201's physical end-to-end statement with the identification discharged (up to `c43_input`). -/
+/-- M201's physical end-to-end statement with the identification discharged. -/
 theorem physical_reduced_identified {D : BoozerDisk} {c : TransportPairs} (h : D.HasPressureRows c)
     (hj : D.profiles.j₂ = 0 ∧ D.profiles.j₄ = 0) :
     (∀ l, inputValue (D.rowData c) QS.RowLift.jet_C_0 l = 0) ∧

@@ -1,7 +1,8 @@
 import QS.Lib.PressureQuarticChecks
 
-/-! M213, cluster replay of `QS.PressureQuartic.pvWL_check` (`QS/Lib/PressureQuarticStagePvWL.lean`, open there
-because the kernel evaluation exceeds the workstation's 4 GB). Outside `QS/`, so `check.sh` does not build it. Run
+/-! M213, replay of `QS.PressureQuartic.pvWL_check` alone (`QS/Lib/PressureQuarticStagePvWL.lean`, proved there by
+the same `decide +kernel`; the evaluation exceeds the workstation's 4 GB, so it runs on the cluster).
+Outside `QS/`, so `check.sh` does not build it. Run
 from `lean-pressure/` (after `lake build QS.Lib.PressureQuarticChecks`):
 
     /usr/bin/time -v lake env lean cert/M213/StagePvWL.lean
