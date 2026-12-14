@@ -7,6 +7,7 @@ import QS.Statements.PeriodicMomentRigidity
 import QS.Statements.ZeroHessianCircle
 import QS.Statements.ZeroHessianMoments_witness
 import QS.Statements.ZeroHessianCircle_witness
+import Mathlib.Tactic.Ring
 
 /-! Interface checks for the rank-zero branch. Every paper result and
 witness used here is an explicit argument. -/
@@ -41,6 +42,32 @@ example (ranks : PrimitiveRanks) (moments : ZeroHessianMoments)
   exact ⟨zero rfl, η, P, lam, m, orbit, image, mh, data.solution.m_periodic,
     fun l => ⟨data.current l, xy l⟩⟩
 
+-- Unscale the two rows of 10 back to X156 (4), (6), (7). Check the
+-- coefficient corrected in S6 and the two current terms by arithmetic.
+example (B : E3 → E3) (Ψ : E3 → ℝ) (η : ℝ → E3) (P A₀ E lam γ : ℝ)
+    (m : ℝ → ℝ) (α β a₄ b₄ c₄ d₄ e₄ : ℝ) (_hA : 0 < A₀)
+    (data : HasPhysicalMoments B Ψ η P A₀ E lam γ m α β a₄ b₄ c₄ d₄ e₄) (l : ℝ) :
+    let k := Frenet.curvature η
+    let w := fun s => k s ^ 2
+    let x := fun s => deriv k s / k s
+    let y := fun s => Frenet.torsion η s - lam / 2
+    let D := fun a b c : ℝ => w l * (a + 2 * m l * b + m l ^ 2 * c) + c / w l
+    let current := fderiv ℝ (Moments.Vlambda B) (η l)
+    let V := Moments.V B (η l)
+    let Z := Moments.W η l - m l • V;
+    -8 * deriv (deriv (Moments.S E x y)) l = current V - 24 / A₀ * D c₄ d₄ e₄ ∧
+    -8 * deriv (Moments.T E (2 * E ^ 2 - lam ^ 2 * E / 2) lam
+      (lam - γ / 2) w x y m) l = current Z - 24 / A₀ * D b₄ c₄ d₄ := by
+  dsimp only
+  have hw : 0 < Frenet.curvature η l ^ 2 := data.solution.w_pos l
+  have h (z : ℝ) : z / (Frenet.curvature η l ^ 2) =
+      z * (Frenet.curvature η l ^ 2 * ((Frenet.curvature η l ^ 2)⁻¹) ^ 2) := by
+    rw [div_eq_mul_inv, sq ((Frenet.curvature η l ^ 2)⁻¹), ← mul_assoc (Frenet.curvature η l ^ 2),
+      mul_inv_cancel₀ hw.ne', one_mul]
+  rw [data.solution.first, data.solution.second, data.first_current, data.second_current]
+  simp only [h]
+  constructor <;> ring
+
 -- Given the constant curvature step in 11, feed the same data and the
 -- torsion conclusion of 10 into 08, with no change of length units.
 example (close : ClosedFrenetCircle) (Γ : Set E3) (B : E3 → E3) (Ψ : E3 → ℝ)
@@ -71,6 +98,21 @@ example (ranks : PrimitiveRanks) (circle : ZeroHessianCircle) (U Γ : Set E3)
   exact ⟨o, e, k⁻¹, eq⟩
 
 open FillingExample
+
+-- Expand the binomial coefficients and shear in the signed witness.
+example (signed : ZeroHessianMoments_witness) (p₀ ε : ℝ) (sign : ε = 1 ∨ ε = -1) :
+    let η : ℝ → E3 := fun l => !₂[Real.cos l, Real.sin l, 0]
+    ∃ Ψ : E3 → ℝ, ∀ l a b : ℝ,
+      let d := a • Frenet.normal η l + b • Frenet.binormal η l
+      let k := Frenet.curvature η l
+      iteratedFDeriv ℝ 4 Ψ (η l) (fun _ => d) / 24 =
+        ε * ((k * a) ^ 2 + (b / k) ^ 2) ^ 2 := by
+  obtain ⟨_, _, v, _, _, _, _, _, _, _, _, _, data⟩ := signed p₀ ε sign
+  refine ⟨fun x => ε * v x ^ 2, ?_⟩
+  intro l a b
+  dsimp only
+  rw [data.quartic l a b]
+  ring
 
 -- Both signed examples have the physical subtractions in the indicated
 -- order. Their hypotheses include the exact orbit needed in 09.
