@@ -1,4 +1,4 @@
-STATUS 18:10 | now: writing result.md | since last: QS.PreferredPlane_meridian PROVED (QS/Proofs/PlaneMeridian*.lean); check.sh PASS, QS.PreferredHelicity.proof proved (3 standard axioms) | next: result, review notes
+STATUS 18:20 | now: done | since last: result.md written; QS.PreferredPlane_meridian proved, 42 entry point proved (check.sh PASS at 4b4f947) | next: none
 
 ## Route (departs from the referee's grid argument)
 
