@@ -88,7 +88,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–08 and 31. Witnesses 01–08, 10, 11, 31–38, 41 (two) and 43 proved.
-  Ordinary check PASS, 9,291 declarations on 5ec1852. Six-kernel checks
+  Ordinary check PASS, 9,922 declarations on 942df3d. Six-kernel checks
   passed 01–08, 31 and all twenty-one proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
@@ -219,7 +219,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M225 free identities and physical reduction accepted at b00cdf8.
   Four open steps for 12. Use M225/REVIEW for their derivations.
-  Combined build 942df3d with M229 pending.
+  Merged 4241b09 with M229. Combined build 942df3d passed in job 33085634.
 
 - M227, corrected reduction accepted at 5db36d4, review at 2332ab5. Initial result 2d203ed.
   See REVIEW_initial in the worktree for the counterexample under ord 0
@@ -229,7 +229,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M228 proved both witnesses of 06 and 07 at 268f9ff. Merged 4df0d52 with M226 after job 33081228. Six kernels passed both in job 33082736. Reuse the general meridian and Boozer chart lemmas for the witnesses of 09, 12 and 16. M228 also supplies the outstanding hypotheses for 37–38 witnesses.
 
-- M224 proof review of 5189f99 since 14:23. 09 witness reduced to existence of the meridian label. Opus 285 turns, 5,980,432 ms, $26.54 reported.
+- M224 reduction accepted at 5189f99. See REVIEW on the nondegenerate
+  Hessian in the remaining meridian label step for 09 and hence 39 quartic.
+  Both M224 and M227 in combined check 33086643 at 480ee74.
 
 - M229 on the bracket in 09 after M216, then M230 on the trace
   identity. They edit the same file. Use the M216 review of the bracket proof.
@@ -242,7 +244,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - M226 derived 16 from 08 and open 12–15 at 209f956. Merged 4df0d52 with M228.
 
 - M229 proved bracket_second_order at a1018a2. Three tasks remain
-  in 09. Integration pending. Refreshed the main local cache of eight
+  in 09. Merged with M225 at 4241b09. Refreshed the main local cache of eight
   PressureQuarticStagePu and Pv modules and Chain from this passing
   check. Sources identical. Check serially in case of memory pressure.
 
