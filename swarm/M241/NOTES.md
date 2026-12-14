@@ -1,4 +1,4 @@
-STATUS 16:43 | now: adding orientation uniqueness lemma and witness test | since last: 40 proved from explicit inputs 06, 08, 32, 33, 36–39; check.sh PASS on 1af01ca | next: test, final check, result.md
+STATUS 16:50 | now: done, result.md written | since last: 40 proved from explicit inputs 06, 08, 32, 33, 36–39; normal uniqueness lemma; CircleTubeInterfaces on both examples; check.sh PASS on 7725c75 | next: none (open only via 32, 33, 36–39 in other lanes)
 
 # M241 notes
 
