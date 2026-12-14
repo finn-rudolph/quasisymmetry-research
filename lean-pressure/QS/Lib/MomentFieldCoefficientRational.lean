@@ -197,7 +197,7 @@ theorem IsRealDeriv.eq_zero_of_mul_deriv_eq_const [CharZero F] (hD : IsRealDeriv
     have h3 : c * eval 0 q₁ ^ 2 = 0 := by
       rcases j with _ | j
       · simp only [hR, pow_zero, one_mul, eval_mul, eval_pow, eval_C, eval_X, eval_add,
-          eval_sub, zero_mul, add_zero, Nat.cast_add, Nat.cast_zero] at h2
+          eval_sub, zero_mul, add_zero] at h2
         linear_combination -h2
       · simp only [eval_mul, eval_pow, eval_C, eval_X, zero_pow (Nat.succ_ne_zero j),
           zero_mul] at h2
