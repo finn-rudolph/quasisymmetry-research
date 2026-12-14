@@ -1,4 +1,4 @@
-Last updated 2026-12-14 17:46 by the orchestrator
+Last updated 2026-12-14 17:59 by the orchestrator
 
 # Round 24: lanes
 
@@ -6,7 +6,7 @@ Last merge commit: `7ed063716a086199ede30c38b91ce3ef0ce6f49f` (2026-12-13 19:34,
 
 Status: opened 13 Dec 20:30 after round 23's close. The [aim](aim.md) is to determine the restrictions imposed by exact quasisymmetry on finitely many flux surfaces of a real-analytic MHD equilibrium.
 
-A separate [survey of related open problems](related_problems/) started 14 Dec 17:27 on Astra persistent, cores 6–7, up to 5 h. The user narrowed it to the four problems Clay lists as unsolved. A fresh Astra xhigh referee on 4–5 since 17:35 is checking the earlier biharmonic draft separately.
+Astra persistent completed the [survey](related_problems/README.md) on 14 Dec, 17:27–17:44, on 6–7, stopping early. Hodge was the closest of [Clay's four unsolved problems](https://www.claymath.org/millennium-problems/). No credible route emerged. The earlier [biharmonic CMC draft](related_problems/bmo.md) passed a separate [Astra xhigh review](related_problems/bmo_review.md) on 4–5. Classification and priority are outside that verdict.
 
 ## Open items carried over
 
@@ -38,10 +38,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 - **Start rotation from one isodynamic torus.** Check [the referee’s argument](../../swarm/X186/review/one_leaf.md) for an infinitely flat isodynamic torus of revolution in a QS collar. At finite transverse order it is open whether one such torus suffices. No such input is needed in a filling.
 
 ## Lanes
-
-M249 reserved for [the nonzero pairing in 33](../../swarm/M249/BRIEF.md), Opus xhigh.
-
-M250 reserved for [the zero pairing in 34](../../swarm/M250/BRIEF.md), Opus xhigh.
 
 Next free IDs: M252 (Claude), X187 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
@@ -121,7 +117,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | M238 | the preferred marking and helicity | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-14 15:06, 5 h | ENDED. [42 reduced to the planar meridian](../../swarm/M238/REVIEW.md). Opus 207 turns, 5,649,281 ms, $14.19 reported. Astra xhigh 2,214,174 tokens. |
 | M237 | the assembly of angular rigidity | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 15:28, 5 h | ENDED. [41 assembled with open inputs](../../swarm/M237/result.md). Opus 61 turns, 1,336,980 ms, $3.69 reported. |
 | M239 | the force-free multiplier and joint conclusion | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 15:52, 5 h | ENDED. [43 from 41 and 44 from 41–43](../../swarm/M239/result.md). Opus 73 turns, 2,537,077 ms, $5.90 reported. |
-| M240 | the resonant band in 32 | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 15:58, 5 h | ENDED. Integration pending. [32 reduced to frenet_moment](../../swarm/M240/REVIEW.md). Opus 219 turns, 5,243,557 ms, $19.24 reported. Astra xhigh on 4–5, 2,587,983 tokens. |
+| M240 | the resonant band in 32 | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 15:58, 5 h | ENDED. [32 reduced to frenet_moment](../../swarm/M240/REVIEW.md). Opus 219 turns, 5,243,557 ms, $19.24 reported. Astra xhigh on 4–5, 2,587,983 tokens. |
 | M241 | rotation near a circular magnetic axis | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 16:00, 5 h | ENDED. [40 from 06, 08, 32, 33 and 36–39](../../swarm/M241/result.md). Opus 70 turns, 2,913,849 ms, $5.48 reported. |
 | M242 | the quartic terms of the moment equations | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 16:37, 5 h | ENDED. [Both quartic forcing identities for 09](../../swarm/M242/result.md). Opus 113 turns, 1,906,352 ms, $10.16 reported. |
 | M243 | the geometric terms of the moment equations | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 16:39, 5 h | ENDED. [Both transverse identities for 09 proved](../../swarm/M243/result.md). Opus 154 turns, 3,027,894 ms, $13.86 reported. |
@@ -130,4 +126,6 @@ this table: the ID in the first column, the State in the last, starting with END
 | M246 | the definite Boozer disk | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-14 16:51, 5 h | RUNNING. [Brief](../../swarm/M246/BRIEF.md). Construct the normalized disk for 17 on the given small leaves. |
 | M247 | variation identities for 37–39 | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 17:11, 5 h | RUNNING. [Brief](../../swarm/M247/BRIEF.md). Prove the shared differential identities for an arbitrary fixed comparison rotation. |
 | M248 | planar winding for 42 | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 17:32, 5 h | RUNNING. [Brief](../../swarm/M248/BRIEF.md). Prove the planar meridian lemma and complete preferred helicity. |
-| M251 | the last two moment equations in 09 | worktree, Opus xhigh, 4-5, 4 GB | 2026-12-14 17:46, 5 h | RUNNING. [Brief](../../swarm/M251/BRIEF.md). Use both inputs and check the complete implications for 09 and 11. |
+| M251 | the last two moment equations in 09 | worktree, Opus xhigh, 4-5, 4 GB | 2026-12-14 17:46, 5 h | ENDED. Integration pending. [09 and 11 proved](../../swarm/M251/result.md). Opus 45 turns, 593,618 ms, $2.24 reported. |
+| M249 | continuation at nonzero pairing | worktree, Opus xhigh, 6-7, 4 GB | 2026-12-14 17:48, 5 h | RUNNING. [Brief](../../swarm/M249/BRIEF.md). Prove 33 with both directions and arbitrary phase speed. |
+| M250 | continuation at zero pairing | worktree, Opus xhigh, 4-5, 4 GB | 2026-12-14 17:58, 5 h | RUNNING. [Brief](../../swarm/M250/BRIEF.md). Develop 34 on regular tori and separate estimates for reuse. |

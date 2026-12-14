@@ -35,18 +35,12 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
     Keep particular P6. See REVIEW.md for qualifications to D and §5.5.
     Referee extensions need fresh checks.
   - M188 ended 23:39. Partial exclusions and conditional formal shear accepted. Keep 3c2a0e8c open. The two referee extensions need review.
-- Separate survey requested by user, /root/related_problems, Astra
-  persistent on 6–7, started 14 Dec 17:27 EST, at most five hours to
-  22:27. Counts against the six-agent ceiling. Write in
-  rounds/R24/related_problems/. User narrowed to only the four unsolved
-  Millennium problems, Hodge first, then BSD, Yang–Mills and P versus NP.
-  Stop early without a concrete path. Keep the one-hour limit per problem
-  unless a concrete path emerges. Check agent messages and share findings.
-- The claim on CMC of biharmonic hypersurfaces was written before the
-  scope changed. Separate Astra xhigh /root/related_bmo_referee started
-  17:35 EST on 4–5 to check bmo.md SHA-256 44776465eb76a01ae82093355847fd705722333742eea19466a7db07d8a1de61.
-  Pending independent check. No further work on this by the survey agent.
-  Both agents count against six. For now at most four active Lean workers.
+- Survey complete, 14 Dec. See rounds/R24/related_problems/README.md.
+  User narrowed it to the four unsolved Millennium problems. Hodge
+  came closest but no credible path. Stopped early with no follow-up.
+  Earlier CMC draft bmo.md passed independent Astra xhigh project review.
+  The reviewed hash is in bmo_review.md. No claim about classification or
+  priority. The user has not asked for further work on this subject.
 - Separate Astra overview (user request, not a lane) in
   rounds/R24/Q1_proof_overview/Q1_proof_overview.tex. Six pages, including
   the reader's guide to methods, estimates (200–300 pages at current detail) and
@@ -100,7 +94,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–08, 10 and 31. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 12,602 declarations on d6e491a. Six-kernel checks
+  Ordinary check PASS, 12,841 declarations on 7e5e5f6. Six-kernel checks
   passed 01–08, 10, 31 and all twenty-five proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
@@ -324,15 +318,13 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   tori. Aim to reuse the estimates of 33 and 34 in that extension.
 
 - M240 reduction accepted at 94c8787. Only frenet_moment left in 32.
-  Integration pending at 2e15de9. See the review for the moment argument.
+  Combined at 7e5e5f6, passed job 33104228, merged d09171b. See the review for the moment argument.
 
 - M241 assembled 40 from 06, 08, 32, 33, 36–39 at 7725c75. Combined at 6bac875,
   passed job 33099683, merged 40f3437.
   Avoid imports of CircleTube from its six remaining inputs.
 
-- M251 reserved for the last step of 09 and hence 11. Prioritize once
-  M242 and M243 have both merged.
-- M248 reserved for 42, ready after merge of M238. M249 for 33 and M250 for 34. Keep
+- M250 reserved for 34. Keep
   estimates reusable where possible for a later X186 formalization. On 14 Dec at 16:25 the main
   local build cache was refreshed from 33094929 after a checksum comparison
   and a matching source tree. Check reuse in the next proof worktrees.
@@ -358,7 +350,12 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M248 started 2026-12-14 17:32 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. planar winding for 42. Prove the planar meridian lemma and complete preferred helicity.
 
-- M251 started 2026-12-14 17:46 EST. Opus xhigh, 4-5, 4 GB, 5 h, worktree. the last two moment equations in 09. Use both inputs and check the complete implications for 09 and 11.
+- M251 09 and 11 both proved at 25d4fee. Integration pending at 9569227.
+  Verify both with the comparator after the combined check.
+
+- M249 started 2026-12-14 17:48 EST. Opus xhigh, 6-7, 4 GB, 5 h, worktree. continuation at nonzero pairing. Prove 33 with both directions and arbitrary phase speed.
+
+- M250 started 2026-12-14 17:58 EST. Opus xhigh, 4-5, 4 GB, 5 h, worktree. continuation at zero pairing. Develop 34 on regular tori and separate estimates for reuse.
 
 ## Round 23
 
