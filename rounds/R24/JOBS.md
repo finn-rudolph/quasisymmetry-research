@@ -28,3 +28,4 @@ report).
 | 12-14 08:56 | M213/stages | SUB | 33061312 | Replay A, B, Pu and Pv at ef7444c with private copy of build 33058341. mit_preemptable, 4 cores, 384 GiB together, 4 h. |
 | 12-14 08:58 | M209/fastcmp | REQ | - | Row-3 input check: M209 fast route (2 keyed kernel checks) vs M205 split, coarse and unsplit on ONE node at 32 GB (2 rounds), plus fast/split at 4 and 5 GB on that node (swarm/M209/cluster/README.md) (swarm/M209/cluster/README.md) |
 | 12-14 08:59 | M209/fastcmp | SUB | 33061534, 33061535, 33061536, 33061537, 33061538 | 9e8f2b5 on node1922. Two 32 GiB passes and four sequential jobs for fast and split at 4 and 5 GiB. mit_preemptable, 2 cores, 1 h per job. |
+| 12-14 09:01 | M209/fastone | REQ | - | Row-3 input check: M209 fast route in ONE kernel check without literals (FastOne.lean) at 16/32 GB, same node as fastcmp job 1 if possible (swarm/M209/cluster/README.md) (swarm/M209/cluster/README.md) |
