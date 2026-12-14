@@ -34,9 +34,11 @@ Main results.
   `m k ((Df + (2nσ - D log k) f) xᵐ⁻¹ - (m-1) n f xᵐ⁻² y) + R h` (disk.md §3, display after (4)).
 * `solve_increment`: after solving the `xᵐ⁻² y` coefficient for `f`, the row `Q_m = (m-1) n c₀` changes by
   `(m-1) n δ₀ + D δ₁ - 2 p δ₁`, `p = D log k - n σ`, with `δᵢ` the coefficients of `R h / (m+1)`.
-* `increments_two`, ..., `increments_five`: the four lines of the table of disk.md §3, with all phases. -/
+* `increments_two`, ..., `increments_five`: the four lines of the table of disk.md §3, with all phases.
 
-public section
+The definitions are exposed, so that a consumer can unfold `IsAxial`, `rot` and `varCurl`. -/
+
+@[expose] public section
 
 namespace QS.DiskTerminal
 
