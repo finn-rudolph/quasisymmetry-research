@@ -1,4 +1,4 @@
-Last updated 2026-12-14 07:33 by the orchestrator
+Last updated 2026-12-14 09:43 by the orchestrator
 
 # Round 24: lanes
 
@@ -33,17 +33,25 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-X179 reserved for [the active clock branch 24–26](../../swarm/X179/BRIEF.md), Astra xhigh.
+X181 reserved for [the definite branch conclusion 29–30](../../swarm/X181/BRIEF.md), Astra xhigh.
 
-M209 reserved for [memory and time for the input identities](../../swarm/M209/BRIEF.md) after M205, Opus xhigh.
+M214 reserved for [the 05–07 witnesses](../../swarm/M214/BRIEF.md), Opus xhigh.
 
-M210 reserved for [analyticity in magnetic time](../../swarm/M210/BRIEF.md), Opus xhigh.
+M215 reserved for [singular defect estimates in 07](../../swarm/M215/BRIEF.md), Opus xhigh.
 
-M211 reserved for [the transverse Hessian ranks](../../swarm/M211/BRIEF.md), Opus xhigh.
+M216 reserved for [physical moments at rank zero in 09](../../swarm/M216/BRIEF.md), Opus xhigh.
 
-M213 reserved for [the quartic sources and fourth input](../../swarm/M213/BRIEF.md) after M205, Opus xhigh.
+M217 reserved for [circle assembly at rank zero in 11](../../swarm/M217/BRIEF.md), Opus xhigh.
 
-Next free IDs: M214 (Claude), X180 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X182 reserved for [resonant bands and nonzero pairing 32–33](../../swarm/X182/BRIEF.md), Astra xhigh.
+
+X183 reserved for [zero pairing and propagation 34–35](../../swarm/X183/BRIEF.md), Astra xhigh.
+
+X184 reserved for [formal rotation and the binormal tests 36–38](../../swarm/X184/BRIEF.md), Astra xhigh.
+
+X185 reserved for [rotation at zero Hessian and on a tube 39–40](../../swarm/X185/BRIEF.md), Astra xhigh.
+
+Next free IDs: M218 (Claude), X186 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -77,9 +85,15 @@ this table: the ID in the first column, the State in the last, starting with END
 | X177 | the rank-one disk and its two kernel orientations | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 05:32, 5 h | ENDED. [12–16, witnesses and definitions faithful](../../swarm/X177/REVIEW.md). 16 files frozen. Astra 17,411,510 tokens. Fable 5.2 xhigh 149 turns, 2,187,861 ms, $20.52 cumulative reported. |
 | M203 | strength and pairing near the axis | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 05:35, 5 h | ENDED. [04 proved by a shorter maximum principle and flow argument](../../swarm/M203/result.md). [All six replays passed](../../swarm/M203/evidence/replay.txt). 148 turns, 3,644,612 ms, $16.64 reported. |
 | M204 | periodic moment rigidity | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 05:39, 5 h | ENDED. [Witness and constant case accepted](../../swarm/M204/REVIEW.md). Two mixed-arc lemmas open in 10. [All six witness replays passed](../../swarm/M204/evidence/replay.txt). 112 turns, 2,184,969 ms, $11.19 reported. Astra xhigh 1,316,569 tokens. |
-| M205 | input polynomials of the pressure equations | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 05:42, 5 h | REVIEWING. Three input identities proved for the pilot in 19. The fourth, C₄₃, needs additional data. Astra xhigh proof referee at e8337ca from 07:31. |
+| M205 | input polynomials of the pressure equations | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 05:42, 5 h | ENDED. [Q₂, C₃₂ and Q₃ accepted](../../swarm/M205/REVIEW.md). C₄₃ open. 261 turns, 6,462,172 ms, $25.41 reported. Astra xhigh 3,583,775 tokens. |
 | M207 | Taylor series of smooth pressure data | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 06:23, 5 h | ENDED. [Taylor library and transfer accepted](../../swarm/M207/REVIEW.md). One formal lemma needed for the alternative proof of 10. 125 turns, 1,900,274 ms, $11.36 reported. Astra xhigh 1,418,917 tokens. |
-| X178 | the particular pressure branch | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 06:39, 5 h | REVIEWING. Drafts 20–23 and witnesses at d716f6a. Astra 15,414,992 tokens. Fable 5.2 xhigh since 06:56. |
-| M208 | extension of the action across the axis | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 06:40, 5 h | RUNNING. [Brief](../../swarm/M208/BRIEF.md). Prove 05 using M203 and the core geometry. |
-| M206 | the action, defect and strength witnesses | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 07:03, 5 h | ENDED. [Witnesses 02–04 proved](../../swarm/M206/result.md). 140 turns, 1,619,802 ms, $10.45 reported. |
-| M212 | periodic rigidity through formal mixed arcs | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 07:33, 5 h | RUNNING. [Brief](../../swarm/M212/BRIEF.md). Use M207 on 10. Start the algebraic dimension bound of X156. |
+| X178 | the particular pressure branch | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 06:39, 5 h | ENDED. [20–23, witnesses and definitions faithful](../../swarm/X178/REVIEW.md). 11 files frozen. Astra 15,414,992 tokens. Fable 5.2 xhigh 123 turns, 2,324,996 ms, $20.77 cumulative reported. |
+| M208 | extension of the action across the axis | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 06:40, 5 h | ENDED. [05 proved](../../swarm/M208/result.md). [All six replays passed](../../swarm/M208/evidence/replay.txt). 305 turns, 7,906,434 ms, $33.34 reported. |
+| M206 | the action, defect and strength witnesses | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 07:03, 5 h | ENDED. [Witnesses 02–04 proved](../../swarm/M206/result.md). [All six replays passed](../../swarm/M206/evidence/replay.txt). 140 turns, 1,619,802 ms, $10.45 reported. |
+| M212 | periodic rigidity through formal mixed arcs | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 07:33, 5 h | REVIEWING. 10 reduced to four named lemmas. Opus 240 turns, 6,820,952 ms, $31.94 reported. Astra xhigh proof referee at 80abc56 from 09:41. |
+| M209 | time and memory of degree-three input checks | worktree, Opus xhigh, 2-3, 5 GB | 2026-12-14 07:45, 5 h | PAUSED. Waiting for fastcmp and fastone on node1911. [Brief](../../swarm/M209/BRIEF.md). |
+| X179 | the active clock and cubic transport | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 07:46, 5 h | ENDED. [24–26 and witnesses faithful](../../swarm/X179/REVIEW.md). Seven files frozen. Astra 13,572,592 tokens. Fable 5.2 xhigh 88 turns, 2,513,054 ms, $15.61 cumulative reported. |
+| M213 | the quartic input for C₄₃ | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-14 07:46, 5 h | RUNNING. [Brief](../../swarm/M213/BRIEF.md). Extend sources and rates. Use M205 referee reductions and cluster for larger checks. |
+| M210 | analyticity in magnetic time | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 07:47, 5 h | RUNNING. [Brief](../../swarm/M210/BRIEF.md). Prove 31 with trajectories and first variations. |
+| X180 | the independent clock | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 09:07, 5 h | REVIEWING. Drafts 27–28 and witnesses at 77f6acf. Astra 11,506,376 tokens. Fable 5.2 xhigh since 09:21. |
+| M211 | the transverse Hessian ranks | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 09:10, 5 h | RUNNING. [Brief](../../swarm/M211/BRIEF.md). Prove 06 from the extended action and the primitive representation. |

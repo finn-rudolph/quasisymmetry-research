@@ -57,7 +57,10 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   and Opus xhigh writes proofs. No further start approval needed.
 - All certificate benchmarks run on Opus xhigh (user 23:28).
   User authorizes optimizations and creative research where the measurements
-  support them. Keep certificates and their representations behind the mathematical
+  support them. User, 14 Dec. No need to restrict them to 4 GB. Compare
+  wall time, CPU and peak resident memory separately. Distinguish virtual
+  memory ceilings from job memory caps. Use the cluster for larger runs.
+  Keep certificates and their representations behind the mathematical
   statements. Use python3 lean-pressure/interfaces.py --files on statement worktrees.
   See swarm/ORCH/HOWTO.md, Pressure formalization. The scripts
   launch a writer and automatic blind review in a private worktree. A
@@ -68,15 +71,15 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 ### Pressure proof progress
 
-- 24/44 frozen. See lean-pressure/STATEMENTS.md and rounds/R24/LANES.md.
+- 31/44 frozen. See lean-pressure/STATEMENTS.md and rounds/R24/LANES.md.
   X171 41–44, X172 01–03, X173 08, 10 and 31, X174 04–07, X175 17–19,
-  X176 09 and 11, X177 12–16.
+  X176 09 and 11, X177 12–16, X178 20–23, X179 24–26.
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–04 and 08. Witnesses 01–04, 08, 10, 41 (two) and 43 proved.
-  Ordinary check PASS, 4,145 declarations on 2f15254. Six-kernel checks
-  passed 01–04, 08 and six examples through M204. See their evidence files.
+- Proved 01–05 and 08. Witnesses 01–04, 08, 10, 41 (two) and 43 proved.
+  Ordinary check PASS, 5,400 declarations on 503d694. Six-kernel checks
+  passed 01–05, 08 and all nine witnesses so far. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -95,8 +98,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M199 merged 09213fe. Force-free example of 43 proved with the field
   scaled by 1/4 to get unit speed. All six replays passed in 414.48 s.
-  Next M209 for memory and M213 for the quartic inputs after M205,
-  M210 for 31, M211 for 06. X179 for 24–26 after X178.
+  Next M214 for witnesses, M215 for 07, M216 and M217 for
+  09 and 11. X181 for 29–30. X182–185 cover 32–40.
 
 - M201 merged 7b6b161. Smooth model follows from data of 19, no new
   open lemma. Physical existence still uses 19. Keep InputIdentification
@@ -116,20 +119,38 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   lemmas on a mixed arc in PeriodicMomentMixedArc.lean (X156 §§2–4).
   See review and note the differing drift for 15. No mathematical gap found.
 
-- M205 proof review at e8337ca since 07:31. Three input identities proved for the pilot in 19. The fourth, C₄₃, needs additional data.
+- M205 merged 3a42ddd. Three input identifications accepted. Use the
+  referee’s smaller C₄₃ target for M213 and retain the symbolic test in
+  M205/REVIEW. C₄₃ open in Lean. 5,232 declarations checked.
 
 - M207 merged c1d6cec. The mixed-arc conclusion in 10 can be read at
   each Taylor center, avoiding analytic continuation. M212 to apply this
   change and work on X156 §§2–4. See M207/REVIEW on arbitrary series.
 
-- X178 in review. Drafts 20–23 and witnesses at d716f6a. Astra 15,414,992 tokens. Fable 5.2 xhigh since 06:56. 11 draft files.
+- X178 merged 1aeb6a1. The review gives rational witness data for 20
+  and 23 and clarifies the use of P2 and constant G_c within the proof
+  of 22. See the notes on frequency in 20 and on the bounded clause of 21.
 
-- M208 started 2026-12-14 06:40 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. extension of the action across the axis. Prove 05 using M203 and the core geometry.
+- M208 merged 503d694. 05 proved. The winding here is geometric.
+  Use M208/result for the difference with 42 and the reusable lemmas.
 
 - M206 merged 2f15254. 02–04 witnesses proved. Reuse RotationExample
   modules for later witnesses, particularly 05 and 06.
 
-- M212 started 2026-12-14 07:33 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. periodic rigidity through formal mixed arcs. Use M207 on 10. Start the algebraic dimension bound of X156.
+- M212 proof review at 80abc56 since 09:41. 10 reduced to four named lemmas. Opus 240 turns, 6,820,952 ms, $31.94 reported.
+
+- M209 paused 09:24 at d358843 pending fastcmp and fastone. First run 238 turns, 5,136,702 ms, $18.20. About 201 minutes left. Preserve result.md as preliminary on resume. Started 2026-12-14 07:45 EST. Opus xhigh, 2-3, 5 GB, 5 h, worktree. time and memory of degree-three input checks. Compare the M205 stages with fewer splits. Large tests on cluster.
+
+- X179 merged f922551. 15-file blind packet matched, 5,260 declarations
+  checked. X179 review gives controls for the witnesses to 24–26.
+
+- M213 started 2026-12-14 07:46 EST. Opus xhigh, 12-13, 4 GB, 5 h, worktree. the quartic input for C₄₃. Extend sources and rates. Use M205 referee reductions and cluster for larger checks.
+
+- M210 started 2026-12-14 07:47 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. analyticity in magnetic time. Prove 31 with trajectories and first variations.
+
+- X180 in review. Drafts 27–28 and witnesses at 77f6acf. Astra 11,506,376 tokens. Fable 5.2 xhigh since 09:21. 5 draft files.
+
+- M211 started 2026-12-14 09:10 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. the transverse Hessian ranks. Prove 06 from the extended action and the primitive representation.
 
 ## Round 23
 
@@ -215,7 +236,24 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 ## Cluster
 
-- No active cluster jobs as of 14 Dec 00:30. On scratch (`~/orcd/scratch/orch/`): `lean_X134f` (the base Lean build cache), `mhd` (the
+- ORCH/cold job 33058341 at 3a42ddd passed, 1,587 s. See benchmarks.md.
+  Built tree in out/ORCH/cold/run-33058341.1zOS6Eg2. Keep for M209.
+  M209/mem2 completed, 17/19 passed. Two OOM at low caps. Sent all
+  115 stripped logs to M209. Ignore split_8 wall time for comparisons.
+  Same-node control 33059898 passed, totals in benchmarks.md. M209 has
+  the 30 per-file logs in swarm/M209/scratch/paired and a note in INBOX.
+  M209/fastcmp and fastone first setup failed before measurements
+  (no QS.lean). Retried 33062437, 38, 40–45 on node1911 at 09:13.
+  M209/fastcmp 33062437 passed. Transferred 48 stripped logs. Get
+  the four remaining fastcmp and all three fastone logs, avoid build-*.
+  M213/stages 33061312 on ef7444c. A, Pu, Pv passed, B deterministic
+  timeout. Sent stage logs to worktree. Diagnostic 33062416 passed
+  with 4 million heartbeats (232 s, 27.8 GiB). Submitted M213/full_check
+  33064148 on 3a5e111 with the four-proof patch, 128 GiB. Transfer
+  the stripped logs and the four built modules upon success.
+  Both M209 and M213 have request(s) in the worktree JOBS, copied to
+  main. Preserve the main JOBS when integrating these branches.
+  On scratch (`~/orcd/scratch/orch/`): `lean_X134f` (the base Lean build cache), `mhd` (the
   checkout), `mhd_m85a`, `mhd_m85c`, `final_tmp`, `out`, `gpool`, `in`. In home: `~/lean/final_dc8f180/`,
   `~/lean/mathlib_base` (home quota 195 GB, 1M files; about 65 GB, 407k used).
 - Scratch's quota is a file count (about 1M). A lane's Lean cluster worktree: lean-only, its build hard-linked from
@@ -230,8 +268,10 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 ## Decisions of the user (standing)
 
-- At most four concurrent lanes (user and `rules/ORCH.md`). Cores 0-3, 4-7, 8-11, 12-15
-  for lanes, 16-19 for ORCH.
+- User, 14 Dec 07:42. Up to six parallel agents, superseding the four
+  in rules/ORCH.md. Keep the user's rules files intact. Use 0-1, 2-3,
+  4-7, 8-11, 12-13, 14-15 for six lanes. Cores 16-19 remain for ORCH.
+  Large tests go to the cluster. Use check_lane_slot.sh at launch.
 - While the user requests monitoring, keep the turn open. Block on local events to
   avoid model calls during idle waits. The service buffers events between turns.
 - Astra orchestrator (the user, 12 Dec). Use Astra (Codex, `gpt-6.3-astra`) with xhigh by default, including
@@ -257,4 +297,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X180 (Astra), M214 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X186 (Astra), M218 (Claude), S7 (strategy agents), Q6 (checking agents).

@@ -1,4 +1,4 @@
-# Lean proof lane M209 · Lower peak memory for the pressure input identities
+# Lean proof lane M209 · Time and memory for pressure input identities
 
 Read `rules/lean/PROOF_LANE.md`, [the pressure guide](../../lean-pressure/README.md)
 and `lean/README.md` for conventions. Work in `lean-pressure/` through
@@ -29,7 +29,16 @@ modules. Keep the proof independent of the unproved physical existence
 in 19. Supply reproducible generators for new data, obey the register
 rules and include a negative control. Check the statement fingerprints.
 
-Compare to M205 on the same input. Report peak RSS, wall and CPU times,
+The user wants to know when using more memory makes these checks
+faster. Optimize total verification time, treating 4 GiB as a previous
+measurement point. Compare to M205 on the same input with a larger
+working set allowed. Include a coarser split if feasible. Distinguish
+a change to the cap from a change to the algorithm. Check for actual
+resident memory limits versus address space. Request ORCH replays if
+a virtual memory limit or concurrent jobs distort the comparison.
+For larger runs use the cluster via ORCH.
+
+Report peak RSS, wall and CPU times,
 largest individual kernel cost, generation, export and comparator replay
 separately. Distinguish a partial check from the complete equality.
 Propose a replacement only where justified. See M193 and M200 for replay
@@ -41,3 +50,20 @@ module and the work of other lanes untouched. State precisely what each
 remaining open lemma needs and how it is used. Report any mathematical
 issue promptly. Run `swarm/sw lean-pressure M209 check.sh`, commit named
 files and use `swarm/sw sync M209` for the lane files.
+
+## Larger tests
+
+The user requests that larger tests run on the cluster. Provide a
+reproducible matched comparison of the original unsplit or coarser
+calculation with the current split proof and your preferred variant.
+Prioritize an early test of whether more memory buys speed. For heavy
+runs, prepare the exact commands, commit and resources as in the Cluster
+section of `rules/LANE.md`, write the request to your lane directory
+and flag it in your status line. ORCH can provide the matched Lean
+toolchain and cached Mathlib in an isolated cluster checkout. Avoid
+large local runs while the other five lanes are active.
+
+## Setup
+
+Opus xhigh, 2-3, 5 GB, worktree `~/Code/mhd_wt/M209`. Time limit
+5 hours from 2026-12-14 07:45 EST.

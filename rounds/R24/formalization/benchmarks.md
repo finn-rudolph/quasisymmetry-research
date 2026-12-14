@@ -1,8 +1,10 @@
 # What the first pressure certificates cost
 
 The three pressure rows C, M and N now share a proof by clearing denominators.
-On these rows the largest kernel check takes about 12 seconds. All six
-replay kernels accept the combined export under a 4 GiB address-space limit.
+On these rows the largest individual Lean check takes about 12 seconds.
+[Replaying all three rows on six kernels](combined_replay.txt) took 22% less
+wall time and 42% less peak resident memory. Both proofs passed all six
+kernels when the virtual memory ceiling was removed.
 The measurements cover specific computations on the workstation. The
 [whole-project estimate](implementation.md#cost-acceptance-and-recalibration)
 remains provisional.
@@ -36,6 +38,37 @@ failed replays ran out of address space. Treat them as incomplete. C alone
 is close to break-even on build time and its export grows by about 0.6 MB.
 Generating the new certificates took 5.24–5.29 CPU seconds. The original
 generator alone took 3.57 seconds in its [recorded run](../../../swarm/M200/measure/gen.txt).
+
+### Does a smaller proof save time?
+
+For these identities it did. The [matched rerun](combined_replay.txt)
+used both original exports, with the same hashes as in M200. Each job
+had a 6 GiB memory budget and no per-process virtual address limit.
+The table gives wall seconds and peak resident GB. The last line sums
+the six sequential times and takes the highest peak of each run.
+
+| Checker | Original time | New time | Original memory | New memory |
+|---|---:|---:|---:|---:|
+| lean4lean | 47.27 | 34.52 | 1.88 | 1.20 |
+| nanoda | 14.38 | 10.47 | 1.29 | 0.86 |
+| leanchecker | 36.90 | 28.56 | 1.96 | 1.28 |
+| leanchecker-paranoid | 50.11 | 38.47 | 2.30 | 1.46 |
+| con-leche | 66.62 | 56.03 | 2.35 | 1.45 |
+| con-ron | 77.53 | 59.83 | 3.77 | 2.17 |
+| All six | 292.81 | 227.88 | 3.77 | 2.17 |
+
+The original con-leche process mapped 7.63 GB and had only 2.35 GB
+resident at peak. A virtual limit can stop a valid proof even on a
+machine with ample free RAM. Total CPU time fell from 302.61 to 237.49
+seconds. This is one run per version on a shared workstation. The
+timings exclude generating the proofs and exporting them.
+
+A different way to reduce memory is to split one large check into
+separate pieces. This can cost time when it repeats work. In the
+[M190 block experiment](../../../swarm/M190/first_pass.md) the final sum
+still took 21–22 seconds for each of three block sizes. Extra partial
+products made the total cost larger. Assess the full calculation,
+including the final sum, when choosing a split.
 
 ## What stays fixed
 
@@ -74,8 +107,80 @@ determinant argument and its use in continuation remain open in Lean.
 
 [M201](../../../swarm/M201/result.md) constructs the differential ring and
 proves the required rates and inverse relations from the smooth data of 19.
-The argument applies to an open set in arclength. At this stage two steps
-remain. One must derive those data from a physical disk and identify the four
-table inputs with the mathematical rows. The latter step is a proof lemma
-called `QS.PressureRowModel.InputIdentification`. Its type names a specific
-encoding of the inputs, so it stays outside the 44 paper statements.
+The argument applies to an open set in arclength.
+[M205](../../../swarm/M205/result.md) proved three input equalities
+directly from the frozen recurrence in the pilot regime. The four table
+inputs should be $3Q_2$, $24C_{32}$, $12Q_3$ and $360C_{43}$. Only the last
+equality is still open in Lean. The [review](../../../swarm/M205/REVIEW.md)
+gives a smaller coefficient calculation for it. Deriving the data of 19
+from a physical disk is a separate open step. The input lemma
+`QS.PressureRowModel.InputIdentification` names a specific encoding
+of the inputs, so it stays outside the 44 paper statements.
+
+## Current project build on the cluster
+
+[Job 33058341](../cluster_out/ORCH_cold/cold_33058341.txt) ran the
+[clean build script](../../../swarm/ORCH/cluster/pressure_cold.sh)
+on commit `3a42ddd` with four CPUs and 48 GiB allocated. It started with
+an empty project build directory and cached Mathlib. The register,
+build and axiom audit passed in 1,587 seconds. The Slurm batch step
+reported 8,175,528 KiB maximum RSS (7.8 GiB). The largest single process
+reported 5,106,700 KiB (4.9 GiB).
+
+The snapshot has 328 project files, 5,232 declarations checked and
+28 of the 44 main statements frozen. Five have complete proofs. Nine
+witnesses are also proved. This measurement includes named open lemmas
+and excludes comparator replay. Much of the algebra and continuation
+proofs is still missing. The final build time and peak memory remain
+uncertain.
+
+## Time and memory in the degree-three input calculation
+
+[Job 33059898](../cluster_out/M209_paired/paired_33059898.txt) ran
+M209's three variants at `eabd0e7` twice on the same node, in opposite
+orders. Each run had two CPUs and a 32 GiB job limit. All files passed.
+Each row below covers the tests for $C_{32}$ and $Q_3$ together.
+
+| Division of the work | First pass, wall s | Reverse pass, wall s | CPU s, first and reverse | Peak process RSS, GiB |
+|---|---:|---:|---:|---:|
+| 9 stages and the final comparison | 265.52 | 240.97 | 154.13 and 145.14 | 5.03 |
+| 3 stages and the final comparison | 158.01 | 153.47 | 118.65 and 114.42 | 7.99–8.00 |
+| 1 check | 124.01 | 122.04 | 114.10 and 111.08 | 16.74–16.75 |
+
+Each file was checked by a separate `lake env lean` process with the
+same prebuilt dependencies. Wall times add the per-file timings,
+including repeated loading of imports. Data generation, the initial
+import builds, writing compiled modules and independent replay are
+outside this comparison. The coarse files test the stages separately
+and check the final implications with those stages as premises.
+Integration into the full package requires a separate test.
+
+The coarser split saves roughly three quarters of the wall time that
+combining all ten files would save. The last 31–34 seconds of savings
+cost another 8.75 GiB of peak memory. The gain here comes from changing
+the calculation. A larger allocation by itself cannot eliminate a
+repeated computation. The earlier three-row replay also showed that
+an algebraic simplification can lower both costs.
+
+### Computing just the coefficients required for the two input rows
+
+[Job 33062437](../cluster_out/M209_fastcmp/fastcmp_33062437.txt)
+repeated the comparison on one node with M209's new method at
+`9e8f2b5`. The new calculation extracts only the needed entries of
+the degree-three polynomials. Both rounds used the same order,
+two CPUs and a 32 GiB allocation. All 48 file checks passed.
+
+| Method | Wall seconds, passes 1 and 2 | CPU seconds, passes 1 and 2 | Largest process RSS, GiB |
+|---|---:|---:|---:|
+| Selected coefficients, five files | 117.7 and 113.5 | 61.5 and 60.7 | 4.45–4.46 |
+| Original, ten files | 240.7 and 237.0 | 132.8 and 129.7 | 5.01–5.03 |
+| Four files | 148.9 and 144.5 | 104.8 and 101.3 | 7.99 |
+| Single evaluation of the original calculation | 108.3 and 104.3 | 97.0 and 93.4 | 16.74–16.75 |
+
+These use the prebuilt imports and timing convention above. The
+separate data-module tests took 11.5 and 11.8 seconds for the new
+method and 36.6 and 38.7 seconds for the original one. The new method
+roughly halves wall time against the ten-file calculation and lowers
+peak process memory. Actual project savings depend on which of the
+original stages are needed elsewhere. In particular, compiling both
+proofs still incurs the cost of the original stages.

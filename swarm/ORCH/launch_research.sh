@@ -20,7 +20,7 @@ for f in swarm/"$id"/{NOTES.md,result.md,REVIEW.md} "$s/$id".{stop,pid} "$s/${ag
   [[ ! -e $f ]] || fail "existing $f, check before resuming"
 done
 cores=$(cat "$s/$id.cores")
-[[ $cores =~ ^(0-3|4-7|8-11|12-15)$ ]] || fail "unexpected core block"
+[[ $cores =~ ^([0-9]+-[0-9]+)$ ]] || fail "unexpected core block"
 row=$(grep -F "| $id |" "$reg")
 [[ $row == "| $id |"* && $row == *" | RUNNING."* ]] || fail "missing launch row"
 pattern="repository, (Astra|Opus|Fable|Fable 5[.]2|Sonnet) (xhigh|persistent|max), $cores, ([1-9]) GB, cluster [|] [^|]*, ([1-5]) h [|]"
@@ -36,20 +36,7 @@ else
   [[ $model != Astra ]] || fail "M lanes require Claude"
   [[ $effort == xhigh || $effort == max ]] || fail "M lanes require xhigh or max"
 fi
-active=$(swarm/sw status --tsv | awk -v id="$id" '$1!=id && $3!="ended" {print $1}')
-n=0
-for peer in $active; do
-  n=$((n+1))
-  [[ $(cat "$s/$peer.cores") != "$cores" ]] || fail "cores assigned to $peer"
-done
-(( n < 4 )) || fail "four lanes already active"
-for lock in "$s"/codex_referee_[XM]*.lock; do
-  peer=${lock##*_}
-  peer=${peer%.lock}
-  if [[ -f $lock && -f $s/$peer.cores && $(cat "$s/$peer.cores") == "$cores" ]]; then
-    flock -n "$lock" true || fail "cores reserved for $peer review"
-  fi
-done
+swarm/ORCH/check_lane_slot.sh "$id" "$cores"
 # The reviewer always uses Codex, including for a Claude lane.
 export CODEX_MEM_GB=$mem SW_MEM_GB=$mem
 if [[ $agent == codex ]]; then
