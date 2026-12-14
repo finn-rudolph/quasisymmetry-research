@@ -77,8 +77,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–05 and 08. Witnesses 01–04, 08, 10, 41 (two) and 43 proved.
-  Ordinary check PASS, 6,575 declarations on 990b93e. Six-kernel checks
+- Proved 01–05, 08 and 31. Witnesses 01–04, 08, 10, 41 (two) and 43 proved.
+  Ordinary check PASS, 6,925 declarations on 2815c45. Six-kernel checks
   passed 01–05, 08 and all nine witnesses so far. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
@@ -153,7 +153,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   Preserve the cache in all new worktrees. The literal patch has
   context whitespace. Keep the four files in sync with their cache.
 
-- M210 started 2026-12-14 07:47 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. analyticity in magnetic time. Prove 31 with trajectories and first variations.
+- M210 merged 2815c45. Trajectories and first spatial variations are
+  analytic in magnetic time. See M210/result for reusable Sobolev
+  and recurrence lemmas. No flux surface premise.
 
 - X180 merged c0e5774. All 14 blind files reproduced. Review notes
   the zero-norm subcase in c85d154f is empty under independence in a
@@ -266,7 +268,6 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   with 4 million heartbeats (232 s, 27.8 GiB). M213/full_check 33064148
   passed 3a5e111 + patch with 42.44 GiB peak. Shipped the four built
   modules and logs, exact stage hashes confirmed at 7e428fb.
-  M220 reserved for reducing the cost of these proofs.
   M209 has requests in the worktree JOBS, copied to main. Preserve
   the main JOBS when integrating that branch.
   On scratch (`~/orcd/scratch/orch/`): `lean_X134f` (the base Lean build cache), `mhd` (the
