@@ -26,7 +26,10 @@ import Mathlib.Tactic.Ring
 (`IsGeo R d`), on the open ball `‖p‖ < r` with `2 r R < 1`. This class is closed under the
 derivative arrays `dser u d` (`∂ᵤ ζ^a ζ̄^b = a ζ(u) ζ^(a-1) ζ̄^b + b ζ̄(u) ζ^a ζ̄^(b-1)`), so
 `ser d` is differentiable termwise with `D (ser d) p u = ser (dser u d) p` (`fderiv_ser`), hence
-smooth (`contDiffOn_ser`). -/
+smooth (`contDiffOn_ser`). The class is also closed under products: `ser d * ser e = ser (cmulC d e)`
+(`ser_mul`, Cauchy product over the antidiagonal of `ℕ × ℕ`). Multiplication by `ζ^α ζ̄^β` shifts
+the array (`hasSum_shC`), a symmetric real array gives a real series (`im_ser_real`), and the real
+part has the termwise first and second derivatives (`fderiv_re_ser`, `fderiv2_re_ser`). -/
 
 @[expose] public section
 
