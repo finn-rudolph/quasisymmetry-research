@@ -66,75 +66,28 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   vacuum imports. The user asked for time and memory estimates, costs of
   smaller certificates and improvements over (N).
 
-- X171 merged 7e30846. Statements 41–44 and three witnesses frozen at 64c1fcc24b,
-  15 matching hashes, seven open proofs. M192 uses those statements.
-  The Fable sandbox hides ~/.elan. ORCH reran the actual check twice, both
-  passed. The launcher now supplies a private Lean toolchain to each worktree.
-  See the proposed witness charts and conventions in X171/REVIEW.md.
+### Pressure proof progress
 
-- M190 merged 266129e, integrated check PASS with M191, X171 and X172.
-  All eleven draft data hashes match. No new sorry lemma or math gap.
-  lean4lean accepted the plain exports. The link to physical input rows
-  needs proof, see M190/result.md. M193 addresses cost of the guarded row N.
-
-- M191 merged 3cd6bd8, no new sorry or gap, verified check and the
-  four-theorem comparator on saved exports, all six kernels. M191 §5
-  proposes an eight-row determinant test. This pilot covers part of 34.
-
-- X172 merged 9c36a43. Statements 01–03 and three witnesses frozen.
-  All nine hashes matched 47742ae. See X172/REVIEW.md for proof suggestions.
-
-- M192 merged 0f27fd0. Integrated check passes, both explicit X171
-  witnesses (resonant and varying) proved with only standard axioms.
-  ORCH replayed both from source. All six kernels accepted, 418.83 s.
-  See swarm/M192/replay/verified.txt and the challenge and solution modules.
-
-- X173 merged 0bb8b97. Nine frozen files on 08, 10 and 31 after faithful
-  review at b77534a. Integrated check PASS on 1,397 declarations. M200 later replaces the M190 draft tables.
-
-- M193 merged ac420cd. 1,936 declarations checked, all 14 paper interfaces
-  identical, all 13 draft data hashes match. Same N identity and hypotheses.
-  Six replays at 4 GiB of address space. See M193/result. Preserve ac420cd as
-  the reproducible comparison when M200 reorganizes the active generators.
-
-- X174 merged 0381959. Companions 04–07 and witnesses frozen, 15
-  matching hashes. Integrated PASS on
-  1,836 declarations. The geometric winding condition of 05 and the
-  explicit marking in 42 are distinct. See X174/REVIEW.md, Important.
-
-- M194 merged 34d2291. Companion 03 proved. Reconciled the duplicate names
-  in Vector3 and FrenetCross. Integrated check PASS on 1,699 declarations.
-  All six replays passed, 444.88 s. Reuse the band lemmas and the dense
-  complement theorem. Witness for 03 open.
-
-- M195 merged bed5052. Companion 08 and witness proved. Integrated check PASS,
-  1,531 declarations. Replayed with all six kernels, 315.71 s. Use
-  swarm/ORCH/pressure_replay.sh on a completed proof worktree. For 36 and 40 see M195/result, orbit corollary.
-
-- X177 for statements 12–16.
-  Use pressure_proof_review.sh for any completed proof lane with new open lemmas.
-
-- M196 merged d003c8c. Witness for 01 proved. The chart transition laws,
-  phase line and reduction to smooth flows passed review at 5fe147d. 01
-  completed by the flow theorem in M198.
-  Integrated PASS on 2,173 declarations.
-
-- M197 integrated 7587e0c, verified identical to a98e12f, 3,019 declarations.
-  Use 7587e0c to reproduce instead of the local benchmark commits. This
-  keeps a transient workstation path off the remote. No history rewrite.
-  One jet only. Reuse the weighted leading coefficient lemmas for 34.
-
-- X175 in review. Drafts 17–19 and witnesses at befe367. Astra 14,045,374 tokens. Fable 5.2 xhigh since 03:56. 17 draft files.
-
-- M200 merged 731507e. X151's C, M and N now use the Laurent method.
-  All 898 statement dependencies identical, combined export passed all
-  six kernels at 4 GiB address space. Build of changed modules 40–41 s,
-  max RSS 2.12–2.17 GB. Integrated check PASS on 2,882 declarations.
-  Use ac420cd for the old benchmark. Model and physical inputs remain
-  separate obligations.
-
-- M198 merged 3683d72. Smooth dependence and 01 proved with the standard
-  axioms. Integrated PASS on 2,638 declarations. Companions 01, 03, 08 done.
+- 17/44 frozen. See lean-pressure/STATEMENTS.md and rounds/R24/LANES.md.
+  X171 41–44, X172 01–03, X173 08, 10 and 31, X174 04–07, X175 17–19.
+  X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
+  For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
+  and physical inputs see X175/result, Proof and certificate obligations.
+- 01 (M196 + M198, 3683d72), 03 (M194, 34d2291) and 08 (M195, bed5052)
+  proved. The witnesses for 01, 08 and the two for 41 (M192) proved.
+  Ordinary check PASS, 2,882 declarations on 731507e. Six-kernel checks
+  passed 03, 08 and the M192 examples. See their evidence files.
+- Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
+  reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
+  on a completed proof worktree for separate comparator checks.
+- See rounds/R24/formalization/benchmarks.md. M190, M193 and M200 optimized
+  X151 C/M/N. M200 merged 731507e. All 898 inputs to the statements identical.
+  Combined export all six kernels at 4 GiB of virtual address space. Use
+  ac420cd for the old benchmark, keep current draft data rows in merges.
+  M191 first factor and M197 one jet (7587e0c) of 34. Both challenges
+  accepted with default sandbox, wrong sign rejected. Reuse the weighted
+  leading coefficient lemmas. Keep M197 local branch history off the remote.
+- X177 reserved for statements 12–16.
 
 - X176 in review. Drafts 09 and 11 and witnesses at c24f09c. Astra 9,045,565 tokens. Fable 5.2 xhigh since 04:55. 5 draft files.
 

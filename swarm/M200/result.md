@@ -172,9 +172,9 @@ The machine and conditions:
   - 10–11.2 GB VM for the row modules;
   - 16–27 GB VM for a lake build tree.
 - So a `ulimit -v` cap binds on address space, not on memory actually used. The original N's checker failures
-  happen at 1.6–3.0 GB RSS, with VM at the 4.19 GB cap.
+  happen at 1.6–3.0 GB RSS, with sampled VM near 4.19 GB under a 4 GiB cap.
 
-### 1. Generation (`swarm/sw run M200 …`, median of 3, CPU)
+### 1. Generation (`swarm/sw run M200 …`, CPU, three runs without emitting and one or two with emission)
 
 | generator | no emit | emit |
 |---|---|---|
@@ -183,7 +183,7 @@ The machine and conditions:
 | original M193 `rowlift_alt.py` (N only, at ac420cd) | 2.44 s | 2.44 s |
 | original pipeline (M190 + M193) | 5.41 s | 6.01 s |
 
-The new generator is 0.45 s faster than the old two-step pipeline, while it now also computes C and M. Peak RSS is
+The new generator saves about 0.45 CPU seconds without emission and 0.74 with emission against the old two-step pipeline. Peak RSS is
 0.15 GB.
 
 ### 2. Elaboration per module (`lean -DElab.async=false`, 3 interleaved rounds, median CPU, peak RSS)

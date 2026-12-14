@@ -5,6 +5,7 @@ The endpoint is the smooth angular filling theorem [9bf982ee], with the constant
 * [Statement and architecture](#statement-and-architecture) fixes the mathematical contract and review risks.
 * [Companion register](companions.md) proposes **44** paper-level statements, in dependency order, including the public results. It gives the Lean filenames, individual scopes, reviewed sources and cuts between arguments. Intermediate technical steps and witnesses do not each need a new paper chapter.
 * [Implementation notes](implementation.md) specifies the first assignments, reusable libraries, alternative proofs, exact checks, review gates and cost model.
+* [Certificate measurements](benchmarks.md) cover the three pressure identities, the eight-row determinant and what remains open.
 
 Paths without a prefix such as `X162/disk.md` are under `swarm/`. S6 means `rounds/R22/strategy/strategy.tex`, Q5 its `REVIEW.md`. Bracketed IDs identify `knowledge/graph/<ID>.md`. A graph ID on a restricted statement indicates provenance, not a claim to formalize every conclusion of that graph entry. The [overview](../Q1_proof_overview/Q1_proof_overview.tex) pp. 1–5 and its source ranges after the document are the map. Read X162/REVIEW items 1–13, X164/REVIEW filling items 1–6, X165/REVIEW_1 on the shorter computation and the branch-specific reviews. The source files' earlier CLAIM labels do not supersede these reviews.
 

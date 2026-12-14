@@ -1,4 +1,4 @@
-Last updated 2026-12-14 05:15 by the orchestrator
+Last updated 2026-12-14 05:18 by the orchestrator
 
 # Round 24: lanes
 
@@ -59,7 +59,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | M194 | the angular defect argument on a given action | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 02:47, 5 h | ENDED. [03 proved](../../swarm/M194/result.md), including zero speed. [All six replays passed](../../swarm/M194/evidence/replay.txt). 148 turns, 2,401,971 ms, $13.10 cumulative reported. |
 | M195 | closed curves with constant Frenet data | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 02:55, 5 h | ENDED. [08 and witness proved](../../swarm/M195/result.md), [all six replays passed](../../swarm/M195/evidence/replay.txt). 59 turns, 1,155,737 ms, $5.35 reported. |
 | M196 | joint Boozer charts and the primitive line | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 03:16, 5 h | ENDED. [Witness and reduction accepted](../../swarm/M196/REVIEW.md). 01 open on flow_smooth. 200 turns, 4,506,004 ms, $20.89 reported. Astra xhigh 1,042,728 tokens. |
-| M197 | an exact eight-row determinant in Lean | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 03:30, 4 h | ENDED. [Eight-row determinant at one jet](../../swarm/M197/result.md) verified, including the truncated leading coefficient. 360 turns, 5,812,211 ms, $20.03 reported. |
+| M197 | an exact eight-row determinant in Lean | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 03:30, 4 h | ENDED. [Eight-row determinant at one jet](../../swarm/M197/result.md) verified, [both replays passed](../../swarm/M197/replay/verified.txt). 360 turns, 5,812,211 ms, $20.03 reported. |
 | X175 | the disk coordinates and pressure equations | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 03:33, 5 h | ENDED. [17–19 and three witnesses faithful](../../swarm/X175/REVIEW.md). 17 files frozen. Astra 14,045,374 tokens. Fable 5.2 xhigh 129 turns, 2,659,828 ms, $24.16 cumulative reported. |
 | M200 | faster certificates for all three reduced pressure rows | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 03:52, 5 h | ENDED. [Three rows optimized](../../swarm/M200/result.md), six kernels passed combined export. All 898 statement dependencies matched. 220 turns, 4,865,692 ms, $15.44 reported. |
 | M198 | smooth dependence of the flow on initial conditions | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 04:36, 5 h | ENDED. [Smooth flow theorem and 01 proved](../../swarm/M198/result.md). Three standard axioms only. 135 turns, 1,838,903 ms, $10.88 reported. |
