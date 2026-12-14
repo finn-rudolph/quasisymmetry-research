@@ -1,23 +1,21 @@
 # M224 result
 
-**No GAP.** The 09 witness `QS.ZeroHessianMoments_witness` is proved except for two named
-`sorry` lemmas:
-- `exists_meridianLabel`, the convergent label of X154 at `k = 2`;
-- `exists_rotChart_of_star`, the equivariant leaf chart. This is M214's `rotChart_*` for this
-  label.
+**No GAP.** The 09 witness `QS.ZeroHessianMoments_witness` is proved except for one named
+`sorry` lemma, `exists_meridianLabel`: the convergent label of X154 at `k = 2`, a nonlinear PDE
+existence result. All the geometry is proved: the small solid, its meridian chart, and the
+equivariant leaf charts.
 
 The frozen statement is unchanged. The field, the pressure, all signs, both `ε = ±1` and the shear
 choice `m ≡ 1` are used as stated.
 
-`check.sh` passes at the last commit (see `check.txt`). Its row reads:
-- `QS.ZeroHessianMoments_witness.proof`, `frozen`, sorry: `QS.ZeroMomentExample.exists_meridianLabel`,
-  `QS.ZeroMomentExample.exists_rotChart_of_star`.
+`check.sh` passes at 8c2fb1f, the last commit that changes Lean files (see `check.txt`). It reports 0 forbidden hits and build exit 0. Its row reads:
+- `QS.ZeroHessianMoments_witness.proof`, `frozen`, sorry: `QS.ZeroMomentExample.exists_meridianLabel`.
 
 ## Per statement
 
 | # | statement | result |
 |---|-----------|--------|
-| 09 | `QS.ZeroHessianMoments_witness` | proved except two named `sorry` lemmas (below) |
+| 09 | `QS.ZeroHessianMoments_witness` | proved except one named `sorry` lemma, `exists_meridianLabel` (below) |
 
 ## The witness
 
@@ -43,9 +41,10 @@ Proved, all in new modules `QS/Proofs/ZeroMomentExample*` (namespace `QS.ZeroMom
 | `Meridian` | `mer x = (R², z)`; `curl rankOneField(g ∘ mer) = ((4t g_tt + g_zz)/t) K`; meridian label ⇒ `IsSignedLabel` |
 | `Star` | Taylor star data from the Hessian (`exists_starData`); every field of `SignedSolid` except the solid torus and the connected leaves (port of M214's `rankOneGeometry_of_star`) |
 | `Chart` | the meridian section is a smooth disk (`exists_meridianChart_of_star`, port of M228's `CoreControlMeridian`) |
-| `Leaf` | from an equivariant leaf chart: toroidal row `(1, 2εt)`, phase `(1, 0)`, varying strength for small `r`; assembly `IsMeridianLabel.exists_signedSolid` |
+| `Level` | the equivariant leaf charts (`exists_levelChart`, port of M228's `CoreControlLevel` and `CoreControlLeaf`): smooth polar level curve, chart with constant poloidal Boozer row `(cβ, c²β + κ)`, `c = 2εt` |
+| `Leaf` | toroidal row `(1, 2εt)`, immersion, `exists_rotChart_of_star`; phase `(1, 0)`, varying strength for small `r`; assembly `IsMeridianLabel.exists_signedSolid` |
 
-## Remaining open lemmas
+## Remaining open lemma
 
 ### `exists_meridianLabel` (`ZeroMomentExampleMeridian`)
 
@@ -71,47 +70,11 @@ Neither is in Mathlib in usable form.
 
 Only the PDE, smoothness and the 2-jet at the core are used.
 
-### `exists_rotChart_of_star` (`ZeroMomentExampleLeaf`)
+Everything downstream of the label is proved for an arbitrary `IsMeridianLabel D f`:
+- `IsMeridianLabel.exists_signedSolid` (small solid, meridian chart, leaf charts);
+- `IsMeridianLabel.isSignedLabel` (field, balance, moments, filling).
 
-```lean
-theorem exists_rotChart_of_star (h : IsMeridianLabel D f) (hs : IsStarData D f r b) {ε : ℝ}
-    (hε : ε = 1 ∨ ε = -1) {t : ℝ} (ht : t ∈ Set.Ioo 0 b) :
-    ∃ X : ℝ × ℝ → E3, LeafRotChart (leaf (mSolid f r b \ Γ) (fun x => f (mer x)) t)
-      (rankOneField (prim ε fun x => f (mer x))) (fun x => f (mer x)) X
-```
-
-`LeafRotChart` is M214's `Axi.IsRotChart` for the field `B` and the label `v`. It asks for a chart
-of the leaf `v = t` that is:
-- `C¹`, onto the leaf, with fibers exactly the `2π` shifts, and an immersion;
-- equivariant, with the rotation as longitude translation (`HasAngularOrbit … X 1 0 1`);
-- of constant poloidal Boozer row `(B·X_θ, ⟨∇v, B × X_θ⟩/|∇v|²)`.
-
-It is stated for every star data `(r, b)`. No smallness is needed.
-
-**Why it is open.** It is M214's `rotChart_*` for this label. M228 proved those for M214's `Axi`
-(`CoreControlLevel`, `CoreControlLeaf`, about 750 lines). The same construction applies:
-- On the leaf, `B = (c K × ∇v + K)/R²` with `c = 2εt ≠ 0`, the rotational field of the
-  primitive `c v`.
-- The level curve is given by its smooth polar radius. It comes from `IsStarData.star` and the
-  implicit function theorem (M208's `CoreAction.exists_implicit_root`, as in M228).
-- The meridian weight `w = −μ(N + 1)/N` has the sign of `c`. For `ε = −1`, use the weight `−w`
-  in M192's `reparam`.
-- The drift is `G θ = βθ − ∫₀^{aθ} μ`.
-
-The port replaces `A.Pv`, `A.Zv` by `c·pt f`, `c·pz f` along the level. It did not fit in this
-lane's time.
-
-**How it is used.** `signedCharts_of_rotChart` turns such a chart into the `SignedCharts`
-representation:
-- the toroidal row `(1, 2εt)` is proved: `B·K = 1` and `B × K = ∇(εv²)`;
-- the phase `(1, 0)` is proved;
-- the varying strength is proved: for `r ≤ r₀`, `|B| ≤ 1` at the outer midplane point and
-  `|B| > 1` at the inner one, from `‖df(c₀ + k)‖ ≤ M‖k‖`.
-
-`IsMeridianLabel.exists_signedSolid` then gives:
-- the connected leaves (the range of the chart);
-- the hypothesis `hrep` of M206's `isRegularAngularAction_rot`, hence `IsAngularFilling` and
-  `HasCoreData`.
+The open lemma is therefore exactly the analytic existence of the label.
 
 ## Route departures
 
@@ -130,6 +93,17 @@ representation:
   - `b = r²/16`.
 - **Varying strength.** M214 used an explicit bound `4Ψ_t² ≤ s/(1 + s)`. Here it is
   `‖df(c₀ + k)‖ ≤ M‖k‖` with `r ≤ min(δ/2, 1/2, 1/(36M² + 1))`.
+- **Leaf charts.** They are M228's `CoreControlLevel` and `CoreControlLeaf` with `A.g`
+  replaced by `f`, in `ZeroMomentExampleLevel`.
+  - The field on the leaf is that of the primitive `c v`, `c = 2εt`. The rows are taken with
+    label `v`, so `∇v·(B × X_θ)/|∇v|²` carries one factor `c`.
+  - M228's weight `−μ(N + 1)/N` would change sign with `ε`. This port uses
+    `w = −μ(c²N + 1)/N > 0` and the drift `G θ = c(βθ − ∫₀^{aθ} μ)`, with `μ < 0` from the star
+    inequality. Both signs of `ε` then use one reparametrization, with no case split.
+  - The rows are `(cβ, c²β + κ)`. Against the toroidal row `(1, c)` the determinant is `−κ ≠ 0`.
+  - The implicit root is M208's `CoreAction.exists_implicit_root`, on this branch.
+  - Only module names in `QS.ZeroMomentExample` are used (`IsPolarLevel`, `polarRadius`,
+    `LeafChart.*`). They do not clash with M228's `QS.CoreExample.LevelChart` after a merge.
 - **Meridian chart.** It is M228's `CoreControlMeridian` with `A.g` replaced by `f`.
   - The generic inverse step `exists_smooth_inverse` is repeated from M228's `CoreControlInverse`.
     It depends only on Mathlib's inverse function theorem, audited.
@@ -159,8 +133,17 @@ None.
   - the value at the core;
   - the star and boundary inequalities.
 
-  `ZeroMomentExampleStar` and `ZeroMomentExampleChart` are that generic version, in
-  `f : ℝ × ℝ → ℝ`. A generic leaf chart would close both lanes' open geometry.
+  `ZeroMomentExampleStar`, `ZeroMomentExampleChart` and `ZeroMomentExampleLevel` are that
+  generic version, in `f : ℝ × ℝ → ℝ`. The leaf charts allow any field `(c K × ∇v + K)/R²`
+  with `c` constant on the leaf. M214's case is `c = 1` with `v = Ψ`.
+- The PDE forces the Hessian. For `v = As² + Bz² + Csz + O₃` (`s = t − 1`), the quadratic order
+  of `Δ*(v²) = 16tv` gives `C = 0`, `12A + B = 4` and `4A + 3B = 4`. So `A = 1/4` and `B = 1`,
+  as in `IsMeridianLabel.hessian`.
+- There is no quadratic solution: for quadratic `v` the cubic order also needs `∂ₛₛ(v²) = 4v`.
+  With the quadratic order this forces `v = s²/3`, which is degenerate. Higher polynomial
+  degrees were not checked. The principal part `2vΔ*v` of the equation for `v` vanishes on the
+  core. This is why X154 uses a formal series with majorants, and not a standard elliptic
+  existence theorem.
 - Memory: under the 4 GB cap the full build killed `QS.Lib.PressureQuarticStagePuN` (exit 137)
   when two modules ran in parallel. Building that module alone, and running `check.sh` with
   `LEAN_NUM_THREADS=1`, passes (ORCH's advice).

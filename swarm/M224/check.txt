@@ -1,14 +1,14 @@
-check.sh at bbc8d2b (LEAN_NUM_THREADS=1, SW_TIMEOUT=3600), 14:15 EST
+check.sh at 8c2fb1f (LEAN_NUM_THREADS=1, SW_TIMEOUT=3600), 14:21 EST
 == lean/check.sh in M224/lean-pressure
 
 == 1. register and hashes
-  161 rows, 119 frozen; 527 project files
+  161 rows, 119 frozen; 528 project files
 
 == 2. forbidden constructs (a first filter, comments and strings removed)
   0 hits
 
 == 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
-  exit 0; declarations that use sorry: 54
+  exit 0; declarations that use sorry: 53
     QS/Lib/MomentFieldPuiseux.lean:59
     QS/Proofs/ActiveClockField.lean:5
     QS/Proofs/ActiveClockField_witness.lean:5
@@ -61,11 +61,10 @@ check.sh at bbc8d2b (LEAN_NUM_THREADS=1, SW_TIMEOUT=3600), 14:15 EST
     QS/Proofs/TransverseKernelRigidity.lean:5
     QS/Proofs/TransverseKernelRigidity_witness.lean:5
     QS/Proofs/ZeroHessianMoments.lean:5
-    QS/Proofs/ZeroMomentExampleLeaf.lean:64
     QS/Proofs/ZeroMomentExampleMeridian.lean:56
 
 == 4. axioms (every declaration outside QS/Tests/)
-  8904 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+  9046 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
 
 == status of the statements (X.proof)
   QS.ActiveClockField.proof                frozen   sorry: QS.ActiveClockField
@@ -140,7 +139,7 @@ check.sh at bbc8d2b (LEAN_NUM_THREADS=1, SW_TIMEOUT=3600), 14:15 EST
   QS.ZeroHessianCircle.proof               frozen   sorry: QS.MomentField.exists_puiseux_order, QS.PeriodicMoment.IsMixedArcState.false_of_place_mw, QS.ZeroHessianMoments
   QS.ZeroHessianCircle_witness.proof       frozen   proved
   QS.ZeroHessianMoments.proof              frozen   sorry: QS.ZeroHessianMoments
-  QS.ZeroHessianMoments_witness.proof      frozen   sorry: QS.ZeroMomentExample.exists_meridianLabel, QS.ZeroMomentExample.exists_rotChart_of_star
+  QS.ZeroHessianMoments_witness.proof      frozen   sorry: QS.ZeroMomentExample.exists_meridianLabel
 
 == result
   note: QS/Defs/RotationJets.lean: state review, but no file
@@ -149,3 +148,4 @@ check.sh at bbc8d2b (LEAN_NUM_THREADS=1, SW_TIMEOUT=3600), 14:15 EST
   note: QS/Statements/ZeroPairingJoin.lean: state review, but no file
   note: QS/Statements/ZeroPairingJoin_witness.lean: state review, but no file
   PASS
+exit 0
