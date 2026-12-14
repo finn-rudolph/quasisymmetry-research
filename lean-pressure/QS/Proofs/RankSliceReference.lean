@@ -25,11 +25,12 @@ travelling wave `x' = cy/w - w/4`, `y' = -cx/w`, `2y = v + c/w` at constant ener
 `A_* = I + v/2` and `C_* = E - v²/4 + A_*²`,
 
 * `f = (w/2 - C_*) T + k' N + k (τ - 2A_*) L` is constant (`hasDerivAt_refVector`);
-* `(k L + 2A_* T)' = -f × T` (`hasDerivAt_screw`).
+* `(k L + 2A_* T)' = -f × T` (`hasDerivAt_screw`);
+* the affine Killing field `R(p) = R₀ - f × (p - γ(0))` matched at one point equals
+  `kL + 2A_*T` along the whole curve (`killing_on_curve`).
 
-These are the two identities from which X157 builds the Killing field with linear part `-f×`
-and the screw curves `X⁰(l,t) = R_t γ(l - 2A_*t)`. That construction is not formalized here
-(it is part of the open `slice_vanishes`). -/
+The flow `R_t` of this field and the screw curves `X⁰(l,t) = R_t γ(l - 2A_*t)` with
+`X⁰_t = k⁰L⁰` are not formalized here (they are part of the open `slice_vanishes`). -/
 
 namespace QS.RankSlice
 
@@ -185,5 +186,53 @@ public theorem hasDerivAt_screw (hs : ContDiff ℝ ∞ γ) (hu : ∀ l, ‖deriv
   rw [cross_add_left', cross_add_left', cross_smul_left', cross_smul_left', cross_smul_left',
     cross_self_eq_zero, hNT, hLT]
   module
+
+/-- X157/constant §1: the affine Killing field `R(p) = R₀ - f × (p - γ(0))` with linear part
+`-f×`, matched at one point by `R₀ = k(0)L(0) + 2A_*T(0)`, equals `kL + 2A_*T` along the whole
+curve. -/
+public theorem killing_on_curve (hs : ContDiff ℝ ∞ γ) (hu : ∀ l, ‖deriv γ l‖ = 1)
+    (hkγ : d.k = Frenet.curvature γ) (hτγ : d.τ = Frenet.torsion γ)
+    (reg : d.RegularOn Set.univ) {E v c : ℝ} (hE : ∀ l, d.energy l = E)
+    (hw : ∀ l, deriv d.L₀ l = c * d.y l / d.K l - d.K l / 4 ∧
+      deriv d.y l = -c * d.L₀ l / d.K l ∧ 2 * d.y l = v + c / d.K l) (l : ℝ) :
+    (d.k 0 • Frenet.binormal γ 0 + (2 * (d.c.I + v / 2)) • deriv γ 0) -
+        cross (refVector d γ E v 0) (γ l - γ 0) =
+      d.k l • Frenet.binormal γ l + (2 * (d.c.I + v / 2)) • deriv γ l := by
+  obtain ⟨f, hf⟩ : ∃ f, f = refVector d γ E v 0 := ⟨_, rfl⟩
+  obtain ⟨R₀, hR₀⟩ : ∃ R₀ : E3,
+      R₀ = d.k 0 • Frenet.binormal γ 0 + (2 * (d.c.I + v / 2)) • deriv γ 0 := ⟨_, rfl⟩
+  rw [← hf, ← hR₀]
+  have hγ : Differentiable ℝ γ := hs.differentiable (by simp)
+  have hzero : ∀ w : E3, cross (0 : E3) w = 0 := fun w => by
+    simpa using cross_smul_left' 0 (0 : E3) w
+  -- both sides have derivative `-f × T`
+  have hL : ∀ t, HasDerivAt (fun t => R₀ - cross f (γ t - γ 0)) (-cross f (deriv γ t)) t := by
+    intro t
+    have h1 : HasDerivAt (fun t => γ t - γ 0) (deriv γ t) t :=
+      (hγ t).hasDerivAt.sub_const (γ 0)
+    have h3 := (hasDerivAt_cross (hasDerivAt_const t f) h1).const_sub R₀
+    rw [hzero, add_zero] at h3
+    exact h3
+  have hR : ∀ t, HasDerivAt
+      (fun t => d.k t • Frenet.binormal γ t + (2 * (d.c.I + v / 2)) • deriv γ t)
+      (-cross f (deriv γ t)) t := by
+    intro t
+    have h := hasDerivAt_screw hs hu hkγ hτγ reg E v t
+    rw [refVector_const hs hu hkγ hτγ reg hE hw t, ← hf] at h
+    exact h
+  have hD : ∀ t, HasDerivAt (fun t => (R₀ - cross f (γ t - γ 0)) -
+      (d.k t • Frenet.binormal γ t + (2 * (d.c.I + v / 2)) • deriv γ t)) 0 t := by
+    intro t
+    have := (hL t).sub (hR t)
+    rw [sub_self] at this
+    exact this
+  have hc := is_const_of_deriv_eq_zero (fun t => (hD t).differentiableAt)
+    (fun t => (hD t).deriv) l 0
+  have hzero' : cross f 0 = 0 := by
+    simpa using cross_smul_right' 0 f (0 : E3)
+  simp only [sub_self, hzero', sub_zero] at hc
+  rw [hR₀] at hc ⊢
+  rw [sub_self] at hc
+  exact sub_eq_zero.mp hc
 
 end QS.RankSlice

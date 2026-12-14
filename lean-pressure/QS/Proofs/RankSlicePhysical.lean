@@ -71,9 +71,9 @@ slice `x = 0`.
 Route (X157/constant, ACCEPTED in X157/REVIEW §3):
 1. **Reference motion (5).** From the wave, `f = (w/2 - C_*)T + k'N + k(τ - 2A_*)L` is constant
    (`A_* = I + v/2`, `C_* = E - v²/4 + A_*²`) and `(kL + 2A_*T)' = -f × T` (both proved:
-   `axis_reference`, `RankSliceReference.lean`); the Killing field with linear part `-f×` and
-   value `kL + 2A_*T` on the axis gives the screw curves `X⁰(l,t) = R_t γ(l - 2A_*t)` with
-   `X⁰_t = k⁰L⁰` and constant energy (not formalized).
+   `axis_reference`, `RankSliceReference.lean`); the Killing field with linear part `-f×` has
+   value `kL + 2A_*T` along the axis (proved: `killing_on_curve`), and its flow gives the screw
+   curves `X⁰(l,t) = R_t γ(l - 2A_*t)` with `X⁰_t = k⁰L⁰` and constant energy (not formalized).
 2. **Slice estimates (6).** On `(0,t)` put `u = H_y, b = H_x, h = H_xx`,
    `δ₀ = |H| + |u| + |b|`, `δ₁ = δ₀ + |u'| + |b'|`. The transport `Yρ = 0`, zero mean
    (`multiplier_mean`) and `RelativeBounds` give `ρ = O(δ₀)`, `ρ_x, ρ_y = O(δ₁)`, with any fixed
