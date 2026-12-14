@@ -1,4 +1,4 @@
-Last updated 2026-12-14 12:12 by the orchestrator
+Last updated 2026-12-14 12:13 by the orchestrator
 
 # Round 24: lanes
 
@@ -40,8 +40,6 @@ X185 reserved for [rotation at zero Hessian and on a tube 39–40](../../swarm/X
 M223 reserved for [shear flow examples for 31](../../swarm/M223/BRIEF.md), Opus xhigh.
 
 M224 reserved for [the signed examples for 09](../../swarm/M224/BRIEF.md), Opus xhigh.
-
-M225 reserved for [the physical rank one disk in 12](../../swarm/M225/BRIEF.md), Opus xhigh.
 
 M226 reserved for [the rank one assembly in 16](../../swarm/M226/BRIEF.md), Opus xhigh.
 
@@ -104,3 +102,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X186 | Angular rigidity with arbitrary isodynamic levels | repository, Astra xhigh, 0-1, 2 GB, cluster | 2026-12-14 12:00, 5 h | RUNNING. [Brief](../../swarm/X186/BRIEF.md). Smooth theorem, both common and changing helicities. Automatic Astra xhigh referee. |
 | M222 | the differential order at infinity in three parameters | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 12:03, 5 h | RUNNING. [Brief](../../swarm/M222/BRIEF.md). Prove the coordinate derivation estimates for 10 using the order extension library. |
 | X183 | zero pairing and propagation of one rotation | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 12:11, 5 h | RUNNING. [Brief](../../swarm/X183/BRIEF.md). Careful statements 34–35. Fable 5.2 xhigh blind review queued. |
+| M225 | the strength and area disk at rank one | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 12:13, 5 h | RUNNING. [Brief](../../swarm/M225/BRIEF.md). Derive 12 from 06 and 07, including both orientations and the finite equations. |
