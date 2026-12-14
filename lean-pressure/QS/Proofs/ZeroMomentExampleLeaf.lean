@@ -3,6 +3,8 @@ module
 public import QS.Proofs.ZeroMomentExampleChart
 public import QS.Proofs.CoreExampleBoozer
 public import QS.Proofs.ZeroMomentExampleField
+public import QS.Proofs.ZeroMomentExampleLevel
+import QS.Proofs.FillingExampleBoozer
 import QS.Lib.Vector3
 import QS.Lib.FrenetCross
 import QS.Proofs.FillingExampleCalculus
@@ -26,8 +28,9 @@ representation of phase `(1, 0)` (`signedCharts_of_rotChart`). Three facts are p
   outer midplane point it is at most `1`, by the Taylor bound `|df| ≤ M|k|`. At the inner one it
   is more than `1`.
 
-The open lemma is the equivariant chart itself, `exists_rotChart_of_star` (M214's `rotChart_*`
-for this label). -/
+The equivariant chart itself, `exists_rotChart_of_star` (M214's `rotChart_*` for this label), is
+the chart of `exists_levelChart` (`ZeroMomentExampleLevel`, after M228); the immersion follows from
+its poloidal row and the toroidal row. -/
 
 @[expose] public section
 
@@ -47,24 +50,6 @@ structure LeafRotChart (S : Set E3) (B : E3 → E3) (s : E3 → ℝ) (X : ℝ ×
   poloidal : ∃ bθ cθ : ℝ, HasBoozerCoefficients B s X (1, 0) bθ cθ
 
 variable {D : Set (ℝ × ℝ)} {f : ℝ × ℝ → ℝ} {r b : ℝ}
-
-/-- **Open: the equivariant leaf chart** (M214's `rotChart_*`). On each leaf `v = t`,
-`0 < t < b`, of a star solid, a chart `X (θ, φ) = rot (φ + G θ) (√(m₁(a θ)), 0, m₂(a θ))`
-of the leaf. Here `m` runs along the meridian level curve, `G` is the drift, and the poloidal
-Boozer row of `B = rankOneField (ε v²)` with label `v` is constant. On the leaf `B` is the
-rotational field `(c K × ∇v + K)/R²` with `c = 2εt ≠ 0`. M228's construction for M214's
-controls applies (`CoreControlLevel`, `CoreControlLeaf`, `Axi.exists_rotChart`):
-* the level curve by its smooth polar radius, from `IsStarData.star` and the implicit function
-  theorem;
-* the meridian weight `w = -μ(N + 1)/N`, whose sign is that of `c`; for `c < 0` one runs the
-  reparametrization with `-w`;
-* the drift `G θ = β θ - ∫₀^{a θ} μ`.
-
-The rows are then constant because they are linear in `(a', G')`. -/
-theorem exists_rotChart_of_star (h : IsMeridianLabel D f) (hs : IsStarData D f r b) {ε : ℝ}
-    (hε : ε = 1 ∨ ε = -1) {t : ℝ} (ht : t ∈ Set.Ioo 0 b) :
-    ∃ X : ℝ × ℝ → E3, LeafRotChart (leaf (mSolid f r b \ Γ) (fun x => f (mer x)) t)
-      (rankOneField (ZeroMomentExample.prim ε fun x => f (mer x))) (fun x => f (mer x)) X := sorry
 
 /-! ### The toroidal row and the phase -/
 
@@ -117,21 +102,20 @@ theorem phase (hL : IsSignedLabel W v) (ε : ℝ) {X : ℝ × ℝ → E3}
 
 end IsSignedLabel
 
-/-! ### Two midplane points of a leaf with different strength -/
+/-- **The equivariant leaf chart** (M214's `rotChart_*`). On each leaf `v = t`, `0 < t < b`, of a
+star solid, the chart `X (θ, φ) = rot (φ + G θ) (√(m₁(a θ)), 0, m₂(a θ))` of `exists_levelChart`,
+which runs along the meridian level curve with constant poloidal Boozer row. It is an immersion
+because the poloidal row and the toroidal row `(1, 2εt)` are independent. -/
+theorem exists_rotChart_of_star (h : IsMeridianLabel D f) (hs : IsStarData D f r b) (ε : ℝ)
+    {t : ℝ} (ht : t ∈ Set.Ioo 0 b) :
+    ∃ X : ℝ × ℝ → E3, LeafRotChart (leaf (mSolid f r b \ Γ) (fun x => f (mer x)) t)
+      (rankOneField (ZeroMomentExample.prim ε fun x => f (mer x))) (fun x => f (mer x)) X := by
+  obtain ⟨X, hX1, hX2, hX3, hX4, hX5, hX6, hX7, bθ, cθ, hX8, hdet⟩ := exists_levelChart h hs ε ht
+  exact ⟨X, hX1, hX2, hX3, injective_of_boozer hX8
+    (h.isSignedLabel.boozer_toroidal ε hX4 (fun u => hs.mer_mem (hX5 u).1.2.1.le) hX7 hX6) hdet,
+    hX4, bθ, cθ, hX8⟩
 
-theorem pt_sq (ε : ℝ) {p : ℝ × ℝ} (hd : DifferentiableAt ℝ f p) :
-    pt (fun p => ε * f p ^ 2) p = 2 * ε * f p * pt f p ∧
-      pz (fun p => ε * f p ^ 2) p = 2 * ε * f p * pz f p := by
-  have hF : HasFDerivAt (fun p => ε * f p ^ 2) ((2 * ε * f p) • fderiv ℝ f p) p := by
-    have h1 := (hd.hasFDerivAt.pow 2).const_mul ε
-    refine h1.congr_fderiv ?_
-    rw [smul_smul]
-    congr 1
-    simp only [nsmul_eq_mul, Nat.cast_ofNat, pow_one]
-    ring
-  unfold pt pz
-  rw [hF.fderiv]
-  exact ⟨by simp, by simp⟩
+/-! ### Two midplane points of a leaf with different strength -/
 
 /-- The Taylor bound `‖df(c₀ + k)‖ ≤ M ‖k‖` near the core. -/
 theorem IsMeridianLabel.exists_grad_bound (h : IsMeridianLabel D f) :
@@ -370,10 +354,10 @@ theorem exists_signedCharts_of_star (h : IsMeridianLabel D f) :
   have hrM : 36 * M ^ 2 * r ≤ 1 := by
     rw [le_div_iff₀ (by positivity)] at hr3
     nlinarith [hs.r_pos]
-  obtain ⟨X, hX⟩ := exists_rotChart_of_star h hs hε ht
+  obtain ⟨X, hX⟩ := exists_rotChart_of_star h hs ε ht
   exact signedCharts_of_rotChart h hs hX (hs.varying h hM hrδ hr2 hrM hb hε ht)
 
-/-- **The small solid of the signed witness**, from the open leaf chart lemma. -/
+/-- **The small solid of the signed witness**, from the leaf charts. -/
 theorem IsMeridianLabel.exists_signedSolid (h : IsMeridianLabel D f) :
     ∃ (W : Set E3) (b : ℝ), W ⊆ mer ⁻¹' D ∧ SignedSolid (fun x => f (mer x)) W b ∧
       ∀ ε : ℝ, (ε = 1 ∨ ε = -1) → SignedCharts (fun x => f (mer x)) W b ε := by

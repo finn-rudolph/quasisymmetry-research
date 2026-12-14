@@ -18,8 +18,9 @@ with label `v` instead of the primitive.
 
 No `sorry` here. A signed label (`exists_signedLabel`) comes from the open meridian PDE lemma
 `exists_meridianLabel` (`ZeroMomentExampleMeridian`). The small solid and its charts
-(`IsMeridianLabel.exists_signedSolid`) come from the Taylor star data and the two open chart lemmas
-`exists_meridianChart_of_star` and `exists_signedCharts_of_star` (`ZeroMomentExampleStar`). -/
+(`IsMeridianLabel.exists_signedSolid`, `ZeroMomentExampleLeaf`) come from the Taylor star data,
+the meridian chart `exists_meridianChart_of_star` (`ZeroMomentExampleChart`) and the leaf charts
+`exists_signedCharts_of_star` (`ZeroMomentExampleLeaf`, `ZeroMomentExampleLevel`). -/
 
 @[expose] public section
 
