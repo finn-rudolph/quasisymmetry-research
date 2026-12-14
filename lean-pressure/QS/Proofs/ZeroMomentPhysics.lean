@@ -12,8 +12,7 @@ one-turn magnetic parametrization `η` of the core (`IsAxisParam`) and the core 
 `V = T × D_T T` (`= kL` on `Γ`), `W = N/k` (`normalField` spatially), `ν = 1/w`.
 
 * `trace_core`: X156 (3) on `Γ`, `4E' = Vλ` along `η` for `E = x² + y² + w/4`.
-* `binormal_transport`, `normal_transport`, `first_transport`: `T(Vλ)`, `T(Wλ)`, `T(V(Vλ))`
-  vanish on `Γ` (X156 lines 111–119).
+* `first_transport`: `T(V(Vλ))` vanishes on `Γ` (X156 lines 114–119).
 * `second_transport`: `T(W(Vλ)) = m' V(Vλ)` along `η` for `m' = 2y/w`, i.e. `T(Z(Vλ)) = 0`.
 * `frame_core`: the transverse derivative of `B` on `Γ` in the Frenet frame (X156 lines 55–69).
 * `exists_quartic`: the fourth Taylor term of `Ψ` in `u = k a₁`, `v = b₁/k + m u` has constant
@@ -35,15 +34,6 @@ theorem trace_core (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) {η : �
     (l : ℝ) :
     4 * deriv (fun l => Moments.r (xf η) (yf η lam) l + wf η l / 4) l =
       Moments.Vlambda B (η l) := sorry
-
-/-- `T(Vλ) = [T, V]λ + V(Tλ) = 0` on the core, as `[T, V] = O₂` and `Tλ = O₃`. Open. -/
-theorem binormal_transport (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) :
-    ∀ x ∈ Γ, fderiv ℝ (Moments.Vlambda B) x (B x) = 0 := sorry
-
-/-- `T(Wλ) = -Tλ + 2νy Vλ + W(Tλ) = 0` on the core, by `[W, T] = T - 2νyV + O₂`. Open. -/
-theorem normal_transport (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) :
-    ∀ x ∈ Γ, fderiv ℝ (fun z => fderiv ℝ (parallelCurrentCoeff B) z (normalField B z)) x
-      (B x) = 0 := sorry
 
 /-- `T(V(Vλ)) = 0` on the core: `[T, V] = O₂` and `T(Vλ) = O₂`. Open. -/
 theorem first_transport (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) :

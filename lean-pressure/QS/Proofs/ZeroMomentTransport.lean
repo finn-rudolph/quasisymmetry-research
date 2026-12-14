@@ -4,6 +4,9 @@ public import QS.Proofs.ZeroMomentCore
 import QS.Proofs.ZeroMomentFields
 import QS.Proofs.ZeroMomentPeriodic
 import QS.Proofs.ZeroMomentPhysics
+import QS.Proofs.ZeroMomentBracket
+import QS.Proofs.ZeroMomentFrenet
+import Mathlib.Analysis.Calculus.Deriv.Inv
 import QS.Proofs.AngularDefectCurrent
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.Deriv.Mul
@@ -14,6 +17,7 @@ import Mathlib.Analysis.Calculus.MeanValue
 * `binormal_current`: `Vλ = 0` on `Γ`. By `binormal_transport` it is a constant `c` on `Γ`; by
   `trace_core` the energy has slope `c/4` along a parametrization, and it is periodic, so `c = 0`.
 * `exists_energy`: then `E = x² + y² + w/4` is constant along every parametrization.
+* `normal_transport`: `T(Wλ) = 0` on `Γ`, from `frame_core`, `Bλ = 0` and `Vλ = 0`.
 * `exists_normal_current`, `exists_first_current`: constancy on `Γ` from vanishing transport.
 * `exists_second_current`: `Z(Vλ) = W(Vλ) - m V(Vλ)` has zero derivative along `η`. -/
 
@@ -82,6 +86,60 @@ theorem exists_energy (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) {η :
   refine ⟨Moments.r (xf η) (yf η lam) 0 + wf η 0 / 4, fun l => ?_⟩
   have := hconst l 0
   linarith
+
+/-- `T(Wλ) = 0` on the core: `[B, W] = -2T + (2y/k)L` there, `Bλ = 0` and `Vλ = 0`. -/
+theorem normal_transport_param (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) {η : ℝ → E3}
+    {P : ℝ} (hη : IsAxisParam Γ B η P) {lam : ℝ}
+    (hlam : ∀ x ∈ Γ, parallelCurrentCoeff B x = lam) (l : ℝ) :
+    fderiv ℝ (fun z => fderiv ℝ (parallelCurrentCoeff B) z (normalField B z)) (η l)
+      (B (η l)) = 0 := by
+  have hE := H.equilibrium
+  have hs := H.contDiff_param hη
+  have hu := hη.norm_deriv H.unit
+  have hk := H.curvature_pos hη
+  have hx := hη.mem l
+  have hlamd : ContDiffAt ℝ ∞ (parallelCurrentCoeff B) (η l) :=
+    hE.contDiffOn_parallelCurrentCoeff.contDiffAt (hE.isOpen.mem_nhds (H.subset hx))
+  have hc := fderiv_dir_comm hlamd (H.differentiableAt_normalField hx)
+    (H.differentiableAt_of_on hE.field_smooth hx)
+  have hB : fderiv ℝ (fun z => fderiv ℝ (parallelCurrentCoeff B) z (B z)) (η l) = 0 :=
+    H.fderiv_transport_current hx
+  rw [hB, ContinuousLinearMap.zero_apply, sub_zero] at hc
+  rw [hc]
+  have hWeq : normalField B ∘ η = fun t => (Frenet.curvature η t)⁻¹ • Frenet.normal η t :=
+    funext fun t => (hη.W_eq hE H.subset H.unit t).symm
+  have hkd : HasDerivAt (Frenet.curvature η) (deriv (Frenet.curvature η) l) l :=
+    ((contDiff_curvature hs hk).differentiable (by simp) l).hasDerivAt
+  have h2 := (hkd.inv (hk l).ne').smul (Frenet3.hasDerivAt_normal hs hu hk l)
+  have h1 := (H.differentiableAt_normalField hx).hasFDerivAt.comp_hasDerivAt l (hη.hasDerivAt l)
+  rw [hWeq] at h1
+  have hDW := h1.unique h2
+  have hDB : fderiv ℝ B (η l) (normalField B (η l)) =
+      (Frenet.curvature η l)⁻¹ • fderiv ℝ B (η l) (Frenet.normal η l) := by
+    rw [← hη.W_eq hE H.subset H.unit, Moments.W, map_smul]
+  rw [hDW, hDB, fderiv_field_normal H hη hlam l]
+  have hT : fderiv ℝ (parallelCurrentCoeff B) (η l) (deriv η l) = 0 := by
+    rw [hη.velocity]
+    exact H.current_transport _ hx
+  have hL : fderiv ℝ (parallelCurrentCoeff B) (η l) (Frenet.binormal η l) = 0 := by
+    have h := binormal_current H _ hx
+    change fderiv ℝ (parallelCurrentCoeff B) (η l) (Moments.V B (η l)) = 0 at h
+    rw [V_eq H hη l, map_smul, smul_eq_mul] at h
+    exact (mul_eq_zero.1 h).resolve_left (hk l).ne'
+  simp only [map_sub, map_add, map_smul, smul_eq_mul, hT, hL, xf]
+  field_simp [(hk l).ne']
+  ring
+
+/-- `T(Wλ) = 0` on the core. -/
+theorem normal_transport (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) :
+    ∀ x ∈ Γ, fderiv ℝ (fun z => fderiv ℝ (parallelCurrentCoeff B) z (normalField B z)) x
+      (B x) = 0 := by
+  obtain ⟨η, P, hη⟩ := H.exists_param
+  obtain ⟨lam, hlam⟩ := H.exists_current
+  intro x hx
+  rw [← hη.range] at hx
+  obtain ⟨l, rfl⟩ := hx
+  exact normal_transport_param H hη hlam l
 
 /-- `Wλ` is constant on the core. -/
 theorem exists_normal_current (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) :
