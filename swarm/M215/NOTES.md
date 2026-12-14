@@ -1,4 +1,4 @@
-STATUS 10:40 | now: skeleton of 07 compiles (part A proved; nilpotent product and relative bound named sorry) | since last: plan, part A | next: port M211 projection to any critical point, shrink, nilpotency
+STATUS 10:08 | now: 07 proved except one named lemma (relative flatness in a product) | since last: zero-speed half, Hamiltonian projection at any critical point (ported from M211), shrink, nilpotent D(Z/q)(0) all proved; check PASS | next: split and attack the relative bound
 
 # M215 notes
 
