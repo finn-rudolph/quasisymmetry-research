@@ -1,0 +1,32 @@
+== lean/check.sh in X171/lean-pressure
+
+== 1. register and hashes
+  15 rows, 0 frozen; 24 project files
+
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 7
+    QS/Proofs/AngularRigidity.lean:5
+    QS/Proofs/AngularRigidity_witness_resonant.lean:5
+    QS/Proofs/AngularRigidity_witness_varying.lean:5
+    QS/Proofs/ForceFreeProfile.lean:5
+    QS/Proofs/ForceFreeProfile_witness.lean:5
+    QS/Proofs/PreferredHelicity.lean:5
+    QS/Proofs/PressureRigidity.lean:5
+
+== 4. axioms (every declaration outside QS/Tests/)
+  127 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+
+== status of the statements (X.proof)
+  QS.AngularRigidity.proof                 draft    sorry: QS.AngularRigidity
+  QS.AngularRigidity_witness_resonant.proof draft    sorry: QS.AngularRigidity_witness_resonant
+  QS.AngularRigidity_witness_varying.proof draft    sorry: QS.AngularRigidity_witness_varying
+  QS.ForceFreeProfile.proof                draft    sorry: QS.ForceFreeProfile
+  QS.ForceFreeProfile_witness.proof        draft    sorry: QS.ForceFreeProfile_witness
+  QS.PreferredHelicity.proof               draft    sorry: QS.PreferredHelicity
+  QS.PressureRigidity.proof                draft    sorry: QS.PressureRigidity
+
+== result
+  PASS

@@ -1,0 +1,3 @@
+resonant passed divergence, tangency, curl, force, pairing, speed and midplane strength
+varying pressure passed divergence, tangency, curl, force, pairing, speed and midplane strength
+force-free passed divergence, tangency, curl, force, pairing, speed and midplane strength
