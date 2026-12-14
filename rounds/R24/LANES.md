@@ -34,8 +34,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-M201 reserved for [the derivation and guards for the pressure rows](../../swarm/M201/BRIEF.md), Opus xhigh after M200.
-
 X177 reserved for [the rank-one statements](../../swarm/X177/BRIEF.md), Astra xhigh.
 
 Next free IDs: M203 (Claude), X178 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
@@ -68,3 +66,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X176 | periodic moments and circularity at rank zero | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 04:41, 5 h | REVIEWING. Drafts 09 and 11 and witnesses at c24f09c. Astra 9,045,565 tokens. Fable 5.2 xhigh since 04:55. |
 | M202 | the smooth angular action on a regular band | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 05:09, 5 h | RUNNING. [Brief](../../swarm/M202/BRIEF.md). Prove 02 using the atlas of 01 now verified. |
 | M199 | a force-free example with nonconstant multiplier | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 05:11, 5 h | RUNNING. [Brief](../../swarm/M199/BRIEF.md). Prove the witness for 43 and 44, including the charts and physical hypotheses. |
+| M201 | the algebraic model from smooth pressure profiles | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 05:15, 5 h | RUNNING. [Brief](../../swarm/M201/BRIEF.md). Link the rates and inverse relations of the optimized proofs to 19. |
