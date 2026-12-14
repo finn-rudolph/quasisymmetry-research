@@ -1,0 +1,6 @@
+energy primitive through piece 1 OK
+energy primitive through piece 2 OK
+endpoints and forward energy OK
+backward .42 integral lower bound 23793686369892617680446014863107486392267924181351937/13094581500000000000000000000000000000000000000000000
+all tests passed
+forward long test passed

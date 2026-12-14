@@ -1,0 +1,7 @@
+mean geometry at V=0 OK
+positive geometry at W=0 OK
+pressure shifted X OK
+pressure shifted Z OK
+stress at D1 OK
+derivative at merging OK
+all stress algebra checks passed
