@@ -5,7 +5,7 @@ public import QS.Defs.RotationMatch
 import QS.Proofs.ResonantBandPairing
 import QS.Proofs.ResonantBandFlow
 import QS.Proofs.ResonantBandCurvature
-public import QS.Proofs.ResonantBandClosure
+public import QS.Proofs.ResonantBandMoment
 import QS.Lib.Vector3
 import QS.Lib.FrenetCross
 import Mathlib.Tactic.FieldSimp
@@ -26,10 +26,10 @@ Notation of S6: `F = |B|²`, `f = log |B|`, `T = B/|B|`, `∇_T T = ∇f = k N`,
   point perpendicular to `L`, and `|B|³/|∇F|` is constant. These are the three conclusions of S6
   lines 719–724 (“For a direct finish ...”). They follow from `FrameHyp.rigid`
   (`ResonantBandFrame.lean`) applied to `T = B/|B|`, `f = ½ log F` (`frameHyp_band`,
-  `ResonantBandClosure.lean`). `T` has no transverse derivative by `FrenetHyp.toFrameHyp`
+  `ResonantBandMoment.lean`). `T` has no transverse derivative by `FrenetHyp.toFrameHyp`
   (`ResonantBandTwist.lean`) once `x = τ = λ = 0` (`frenet_scalars_eq_zero`). Closure
   (`closure_of_moment`, via companion 08) gives `τ = λ = 0` from `x = 0` and `2τ = λ`, which is the
-  one open input, the named lemma `frenet_moment` (`ResonantBandFrenet.lean`; the moment argument
+  one open input, the lemma `frenet_moment` (`ResonantBandMoment.lean`; the moment argument
   gives `x = y = 0`, S6 690–712, Q5 §3b).
 * `local_rotation` (proved here from `frame_rigid` and the pairing): with `F K = c B`, `B ⊥ ∇F`, the
   identity `L × ∇F = -(|∇F|/|B|) B` gives `L × (X - o) = (2|B|/|∇F|) B`, so
