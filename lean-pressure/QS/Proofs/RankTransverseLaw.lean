@@ -43,8 +43,8 @@ def CubicLaw (F : ℝ → ℝ) : Prop :=
 
 /-- Near every point of `DK ≠ 0` there are intervals with a law, arbitrarily close. -/
 def LocalLaws (K : ℝ → ℝ) : Prop :=
-  ∀ x, deriv K x ≠ 0 → ∀ ε > 0, ∃ y δ : ℝ, 0 < δ ∧ Ioo (y - δ) (y + δ) ⊆ Ioo (x - ε) (x + ε) ∧
-    ∃ F : ℝ → ℝ, CubicLaw F ∧ ∀ l ∈ Ioo (y - δ) (y + δ), deriv K l ^ 2 = F (K l)
+  ∀ x, deriv K x ≠ 0 → ∀ ε > 0, ∃ c e : ℝ, c < e ∧ Ioo c e ⊆ Ioo (x - ε) (x + ε) ∧
+    ∃ F : ℝ → ℝ, CubicLaw F ∧ ∀ l ∈ Ioo c e, deriv K l ^ 2 = F (K l)
 
 theorem cubicLaw_poly {F : ℝ → ℝ} (hF : CubicLaw F) :
     ∃ p : ℝ[X], p.natDegree ≤ 3 ∧ ∀ x, F x = p.eval x := by
@@ -131,16 +131,16 @@ theorem law_glue {K : ℝ → ℝ} (hK : ContDiff ℝ ∞ K) {a b : ℝ} (hab : 
     ∃ F : ℝ → ℝ, CubicLaw F ∧ ∀ l ∈ Ioo a b, deriv K l ^ 2 = F (K l) := by
   have hKd : Differentiable ℝ K := hK.differentiable (by simp)
   -- a law on a small interval around any point of (a,b), inside (a,b)
-  have hlaw : ∀ x ∈ Ioo a b, ∀ ε > 0, ∃ y δ : ℝ, 0 < δ ∧
-      Ioo (y - δ) (y + δ) ⊆ Ioo (x - ε) (x + ε) ∧ Ioo (y - δ) (y + δ) ⊆ Ioo a b ∧
+  have hlaw : ∀ x ∈ Ioo a b, ∀ ε > 0, ∃ c e : ℝ, c < e ∧
+      Ioo c e ⊆ Ioo (x - ε) (x + ε) ∧ Ioo c e ⊆ Ioo a b ∧
       ∃ F : ℝ → ℝ, CubicLaw F ∧ ∃ p : ℝ[X], p.natDegree ≤ 3 ∧ (∀ t, F t = p.eval t) ∧
-        ∀ l ∈ Ioo (y - δ) (y + δ), deriv K l ^ 2 = p.eval (K l) := by
+        ∀ l ∈ Ioo c e, deriv K l ^ 2 = p.eval (K l) := by
     intro x hx ε hε
     set ε' := min ε (min (x - a) (b - x)) with hε'
     have hε'pos : 0 < ε' := lt_min hε (lt_min (by linarith [hx.1]) (by linarith [hx.2]))
-    obtain ⟨y, δ, hδ, hsub, F, hF, hFl⟩ := hloc x (hne x hx) ε' hε'pos
+    obtain ⟨c, e, hce, hsub, F, hF, hFl⟩ := hloc x (hne x hx) ε' hε'pos
     obtain ⟨p, hp, hFp⟩ := cubicLaw_poly hF
-    refine ⟨y, δ, hδ, hsub.trans (Ioo_mono_radius (min_le_left _ _)), ?_, F, hF, p, hp, hFp,
+    refine ⟨c, e, hce, hsub.trans (Ioo_mono_radius (min_le_left _ _)), ?_, F, hF, p, hp, hFp,
       fun l hl => (hFl l hl).trans (hFp _)⟩
     intro l hl
     have := hsub hl
@@ -155,15 +155,15 @@ theorem law_glue {K : ℝ → ℝ} (hK : ContDiff ℝ ∞ K) {a b : ℝ} (hab : 
     have hc : ContinuousAt (kder K 4) x :=
       ((hsm 4).continuousOn.continuousAt (isOpen_Ioo.mem_nhds hx))
     obtain ⟨ε, hε, hεne⟩ := eventually_Ioo (hc.eventually_ne hne4)
-    obtain ⟨y, δ, hδ, hsub, hsubab, F, _, p, hp, _, hpl⟩ := hlaw x hx ε hε
-    have hy : y ∈ Ioo (y - δ) (y + δ) := ⟨by linarith, by linarith⟩
+    obtain ⟨c, e, hce, hsub, hsubab, F, _, p, hp, _, hpl⟩ := hlaw x hx ε hε
+    obtain ⟨y, hy⟩ : ∃ y, y ∈ Ioo c e := ⟨(c + e) / 2, by constructor <;> linarith⟩
     have := kder_eq_of_law hKd isOpen_Ioo (fun l hl => hne l (hsubab hl)) p hpl 4 y hy
     rw [iterate_derivative_eq_zero (by omega), eval_zero] at this
     exact hεne y (hsub hy) this
   -- one law near the middle, propagated back to (DK)^2
-  obtain ⟨y, δ, hδ, -, hsubab, F, hF, p, hp, hFp, hpl⟩ :=
+  obtain ⟨c, e, hce, -, hsubab, F, hF, p, hp, hFp, hpl⟩ :=
     hlaw ((a + b) / 2) ⟨by linarith, by linarith⟩ ((b - a) / 2) (by linarith)
-  have hy : y ∈ Ioo (y - δ) (y + δ) := ⟨by linarith, by linarith⟩
+  obtain ⟨y, hy⟩ : ∃ y, y ∈ Ioo c e := ⟨(c + e) / 2, by constructor <;> linarith⟩
   have hJ := kder_eq_of_law hKd isOpen_Ioo (fun l hl => hne l (hsubab hl)) p hpl
   have e4 : ∀ l ∈ Ioo a b, kder K 4 l = (derivative^[4] p).eval (K l) := by
     intro l hl
@@ -194,7 +194,7 @@ theorem gronwall_right {K : ℝ → ℝ} (hK : ContDiff ℝ ∞ K) {m b r α β 
     have h2 := ((hasDerivAt_id l).const_mul c).exp
     convert h1.mul h2 using 1
     · ext x; simp [z]
-    · simp only [id, Pi.pow_apply, Pi.neg_apply, mul_one, Nat.cast_ofNat, Nat.reduceSub, pow_one]
+    · simp only [id, Pi.pow_apply, mul_one, Nat.cast_ofNat, Nat.reduceSub, pow_one]
       ring
   have hmono : MonotoneOn z (Icc m b) := by
     refine monotoneOn_of_deriv_nonneg (convex_Icc m b)

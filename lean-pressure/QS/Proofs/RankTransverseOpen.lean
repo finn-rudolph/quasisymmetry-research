@@ -30,20 +30,24 @@ open Set RankOne
 
 /-- X157/transverse step 2: on a moving arc of positive state norm the orbit is
 algebraic, and `(DK)²` is affine in `K` (bounded.md (3)) or a polynomial of degree at
-most three with a repeated root (linear.md). -/
+most three with a repeated root (linear.md). Only the weakest form needed is asked
+for: a law on **some** nonempty open subinterval. A germ argument at one point gives
+it; X157 gives the law on the whole arc. -/
 def MovingLaw : Prop :=
-  ∀ (d : Data) (a b : ℝ), d.c.InV → d.RegularOn univ → d.RiccatiOn (Ioo a b) →
+  ∀ (d : Data) (a b : ℝ), a < b → d.c.InV → d.RegularOn univ → d.RiccatiOn (Ioo a b) →
     d.TransverseRowsOn (Ioo a b) → (∀ l ∈ Ioo a b, 0 < d.G l) →
     (∀ l ∈ Ioo a b, deriv d.K l ≠ 0) →
-    ∃ F : ℝ → ℝ, CubicLaw F ∧ ∀ l ∈ Ioo a b, deriv d.K l ^ 2 = F (d.K l)
+    ∃ c e : ℝ, c < e ∧ Ioo c e ⊆ Ioo a b ∧
+      ∃ F : ℝ → ℝ, CubicLaw F ∧ ∀ l ∈ Ioo c e, deriv d.K l ^ 2 = F (d.K l)
 
 /-- X157/algebraic.md §Constant curvature: on an arc of constant curvature and
 positive state norm, `G`, `p`, `T`, `X` are constant; in particular the torsion
-`τ = I + T − 1/K` is constant. -/
+`τ = I + T − 1/K` is constant. Only the weakest form needed is asked for: `Dτ`
+vanishes at **some** point of the arc. -/
 def ConstantState : Prop :=
-  ∀ (d : Data) (a b : ℝ), d.c.InV → d.RegularOn univ → d.RiccatiOn (Ioo a b) →
+  ∀ (d : Data) (a b : ℝ), a < b → d.c.InV → d.RegularOn univ → d.RiccatiOn (Ioo a b) →
     d.TransverseRowsOn (Ioo a b) → (∀ l ∈ Ioo a b, 0 < d.G l) →
-    (∀ l ∈ Ioo a b, deriv d.k l = 0) → ∀ l ∈ Ioo a b, deriv d.τ l = 0
+    (∀ l ∈ Ioo a b, deriv d.k l = 0) → ∃ l ∈ Ioo a b, deriv d.τ l = 0
 
 /-- Open: X157/transverse step 2 with algebraic.md, poles.md, bounded.md, fast.md,
 linear.md and the exact reduction of the rows (X157/vcheck.py). -/

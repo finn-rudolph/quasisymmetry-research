@@ -1,0 +1,7 @@
+slice 2 shape, free increment, pivot and all curl columns agree
+L 2 shape, free increment, pivot and all curl columns agree
+L 3 shape, free increment, pivot and all curl columns agree
+L 4 shape, free increment, pivot and all curl columns agree
+V 2 shape, free increment, pivot and all curl columns agree
+V 3 shape, free increment, pivot and all curl columns agree
+V 4 shape, free increment, pivot and all curl columns agree

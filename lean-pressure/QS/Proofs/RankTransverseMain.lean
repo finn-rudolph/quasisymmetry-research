@@ -29,12 +29,12 @@ theorem localLaws (moving : MovingLaw) {d : Data} (hV : d.c.InV) (hreg : d.Regul
   obtain ⟨ρ, hρ, hρ'⟩ := eventually_Ioo (hdK.continuousAt.eventually_ne hx)
   have hε' : 0 < min ε ρ := lt_min hε hρ
   rcases dense_alt (G_continuous hreg) (G_nonneg d) x (min ε ρ) with h0 | ⟨y, δ, hδ, hsub, hpos⟩
-  · exact ⟨x, min ε ρ, hε', Ioo_mono_radius (min_le_left _ _),
+  · exact ⟨x - min ε ρ, x + min ε ρ, by linarith, Ioo_mono_radius (min_le_left _ _),
       zero_law hV hreg (fun l _ => hric l trivial) h0⟩
-  · refine ⟨y, δ, hδ, hsub.trans (Ioo_mono_radius (min_le_left _ _)), ?_⟩
-    exact moving d (y - δ) (y + δ) hV hreg (fun l _ => hric l trivial)
-      (fun l _ => hrows l trivial) hpos
+  · obtain ⟨c, e, hce, hsub', F, hF, hlaw⟩ := moving d (y - δ) (y + δ) (by linarith) hV hreg
+      (fun l _ => hric l trivial) (fun l _ => hrows l trivial) hpos
       (fun l hl => hρ' l (Ioo_mono_radius (min_le_right _ _) (hsub hl)))
+    exact ⟨c, e, hce, (hsub'.trans hsub).trans (Ioo_mono_radius (min_le_left _ _)), F, hF, hlaw⟩
 
 theorem torsion_deriv_zero (cstate : ConstantState) {d : Data} (hV : d.c.InV)
     (hreg : d.RegularOn univ) (hric : d.RiccatiOn univ) (hrows : d.TransverseRowsOn univ)
@@ -56,9 +56,9 @@ theorem torsion_deriv_zero (cstate : ConstantState) {d : Data} (hV : d.c.InV)
       rw [hK] at hT
       linarith
     rw [heq.deriv_eq, deriv_const]
-  · have hy : y ∈ Ioo (y - δ) (y + δ) := ⟨by linarith, by linarith⟩
-    exact hρ' y (hsub hy) (cstate d (y - δ) (y + δ) hV hreg (fun l _ => hric l trivial)
-      (fun l _ => hrows l trivial) hpos (fun l _ => hdk l) y hy)
+  · obtain ⟨z, hz, hz0⟩ := cstate d (y - δ) (y + δ) (by linarith) hV hreg
+      (fun l _ => hric l trivial) (fun l _ => hrows l trivial) hpos (fun l _ => hdk l)
+    exact hρ' z (hsub hz) hz0
 
 /-- 13 from the two open local steps. -/
 theorem rigidity_of (moving : MovingLaw) (cstate : ConstantState) :
