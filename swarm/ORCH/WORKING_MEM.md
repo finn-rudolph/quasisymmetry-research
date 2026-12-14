@@ -346,12 +346,13 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M246 started 2026-12-14 16:51 EST. Opus xhigh, 2-3, 4 GB, 5 h, worktree. the definite Boozer disk. Construct the normalized disk for 17 on the given small leaves.
 
-- M247 proved all X154 identities (2)–(7) at 36235b3. Integration pending at ceb4ec6.
+- M247 proved all X154 identities (2)–(7) at 36235b3. Combined at d835009,
+  checking in job 33108748.
   See result for the shared inputs to 37–39.
 
 - M248 proved 42 via the winding-one meridian at 4b4f947. Combined at 4f5e22f,
   passed job 33107053, merged 0f0e836.
-  Replay 42 in job 33108700. Jobs 33107053 and 33106954 await accounting for OUT.
+  Replay 42 in job 33108700.
 
 - M251 09 and 11 both proved at 25d4fee. Combined at 3b71cc3,
   passed job 33105656, merged 8592007.
