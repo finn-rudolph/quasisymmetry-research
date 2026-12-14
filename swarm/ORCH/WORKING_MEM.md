@@ -89,7 +89,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–08, 10 and 31. Witnesses 01–08, 10, 11, 31–38, 39 (one), 40, 41 (two) and 43 proved.
   Ordinary check PASS, 11,588 declarations on b9fecbf. Six-kernel checks
-  passed 01–08, 31 and all twenty-three proved witnesses. See their evidence files.
+  passed 01–08, 10, 31 and all twenty-three proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -287,7 +287,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M234 proved the corrected coefficient lemma and hence 10 at 1647712.
   Merged bd6f070 after job 33094929 passed b9fecbf with M232 and M237. Preserve
-  the M232 generator digest with its blank final line. Replay 10.
+  the M232 generator digest with its blank final line. All six kernels passed in job 33096405.
 
 - M236 started 2026-12-14 15:01 EST. Opus xhigh, 12-13, 4 GB, 5 h, worktree. the meridian equation for the signed example. Construct the smooth local label with the specified Hessian needed by the 09 and 39 examples.
 

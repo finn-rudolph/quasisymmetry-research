@@ -1,4 +1,4 @@
-Last updated 2026-12-14 16:42 by the orchestrator
+Last updated 2026-12-14 16:44 by the orchestrator
 
 # Round 24: lanes
 
@@ -118,7 +118,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | M233 | the binormal slice without the mixed cubic | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 14:13, 5 h | ENDED. Integration pending. [Reduction of 15 accepted, three open lemmas](../../swarm/M233/REVIEW.md). Opus 273 turns, 6,866,714 ms, $21.91 reported. Astra xhigh 9,258,200 tokens. |
 | M235 | propagation of rotation on the regular interval | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-14 14:24, 5 h | ENDED. [35 derived from 33 and 34](../../swarm/M235/result.md). Opus 56 turns, 2,083,486 ms, $3.98 reported. |
 | M230 | the trace identity on the magnetic axis | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 14:29, 5 h | ENDED. [Trace identity in 09 proved](../../swarm/M230/result.md). Opus 123 turns, 3,444,783 ms, $13.28 reported. |
-| M234 | coefficient construction at a place over infinity | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 14:49, 5 h | ENDED. [10 proved](../../swarm/M234/result.md). Opus 225 turns, 4,053,787 ms, $15.94 reported. |
+| M234 | coefficient construction at a place over infinity | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 14:49, 5 h | ENDED. [10 proved](../../swarm/M234/result.md). [All six replays passed](../../swarm/M234/evidence/replay.txt). Opus 225 turns, 4,053,787 ms, $15.94 reported. |
 | M236 | the meridian equation for the signed example | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-14 15:01, 5 h | RUNNING. [Brief](../../swarm/M236/BRIEF.md). Construct the smooth local label with the specified Hessian needed by the 09 and 39 examples. |
 | M238 | the preferred marking and helicity | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-14 15:06, 5 h | REVIEWING. 42 reduced to a planar meridian lemma. Opus 207 turns, 5,649,281 ms, $14.19 reported. Astra xhigh since 16:42. |
 | M237 | the assembly of angular rigidity | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 15:28, 5 h | ENDED. [41 assembled with open inputs](../../swarm/M237/result.md). Opus 61 turns, 1,336,980 ms, $3.69 reported. |

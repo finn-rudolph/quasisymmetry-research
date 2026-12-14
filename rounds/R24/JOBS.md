@@ -135,3 +135,4 @@ report).
 | 12-14 16:19 | ORCH/replayM234 | SUB | 33096405 | b9fecbf, four cores and 32 GiB on mit_preemptable, 2 h. |
 | 12-14 16:39 | ORCH/checkM233 | REQ | - | Check the reviewed reduction in 15 and the assembly of 43 and 44 from their inputs at 1cae0b9, reusing the passing full statement build. |
 | 12-14 16:39 | ORCH/checkM233 | SUB | 33097999 | 1cae0b9, eight cores and 32 GiB on mit_preemptable, 1 h. |
+| 12-14 16:44 | ORCH/replayM234 | OUT | 33096405 | COMPLETED (exit 0:0) on mit_preemptable, node1399, 4 cores, 32G; start 12-14 16:22, end 12-14 16:42, elapsed 20 min (limit 02:00:00); no restart; batch step peak 11.0 GB. No gen_solve output in the log; it ends: `All six kernels accepted M234 b9fecbfbad72ed67aeaa452fda1edb52edc93c20.`; shell_job rc=0. Logs `rounds/R24/cluster_out/ORCH_replayM234/replayM234_33096405.txt`. All six kernels accepted periodic moment rigidity in 10. |
