@@ -146,7 +146,7 @@ theorem puiseux_coef_of_data [CharZero K] {I r z : K} {F : IntermediateField ℝ
     {ord : K → ℚ} (hz0 : z ≠ 0) (hz : ord z = -1)
     {Ω : Type v} [Field Ω] [Algebra ℝ Ω] [CharZero Ω] (φ : K →ₐ[ℝ] Ω) {ordΩ : Ω → ℚ} (hoΩ : IsOrder ordΩ)
     (hext : ∀ x : K, x ≠ 0 → ordΩ (φ x) = ord x)
-    {C E : IntermediateField ℝ Ω} [Small.{0} C] (hCE : C ≤ E)
+    {C E : IntermediateField ℝ Ω} (hsmall : Small.{0} C) (hCE : C ≤ E)
     (hC : ∀ c ∈ C, c ≠ 0 → ordΩ c = 0) (hIC : φ I ∈ C) (hrC : φ r ∈ C)
     (hCalg : ∀ c ∈ C, IsAlgebraic (IntermediateField.adjoin ℝ ({φ I, φ r} : Set Ω)) c)
     {e : ℕ} (he : 0 < e) {t : Ω} (htz : t ^ e * φ z = 1) (htE : t ∈ E)

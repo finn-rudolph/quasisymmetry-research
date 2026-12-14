@@ -3,6 +3,7 @@ module
 public import QS.Lib.MomentFieldOrder
 public import QS.Lib.MomentFieldDeriv
 public import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
+import QS.Lib.MomentFieldCoefData
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -227,8 +228,10 @@ theorem exists_puiseux_coef [CharZero K] {I r z : K} (hI : I ^ 2 = -1)
       (∀ D : K → K, IsRealDeriv D → D I = 0 → ∀ f : F,
         D f = D r * (dr f : K) + D z * (dz f : K)) ∧
       (∀ q f, coef q (dr f) = δ (coef q f)) ∧
-      (∀ f : F, f ≠ 0 → OrdGe ord (dz f : K) (ord f + 1)) :=
-  sorry
+      (∀ f : F, f ≠ 0 → OrdGe ord (dz f : K) (ord f + 1)) := by
+  obtain ⟨κ, i₁, i₂, δ, coef, dr, dz, hδ, ⟨hadd, hmul, hlead, hlow, hconst⟩, hrest⟩ :=
+    CoefSeries.puiseux_coef_unfolded hI hfg hIF hrF hzF hr halg ho hk hz0 hz
+  exact ⟨κ, i₁, i₂, δ, coef, dr, dz, hδ, ⟨hadd, hmul, hlead, hlow, hconst⟩, hrest⟩
 
 end Open
 
