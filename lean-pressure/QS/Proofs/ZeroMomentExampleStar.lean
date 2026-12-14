@@ -21,7 +21,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 For a meridian label `f` (`IsMeridianLabel`), with `u = t - 1` and `z` about the core `(1, 0)`:
 
-* `exists_starData`: for every `r₀ > 0` there are `r ≤ r₀` and `b = r²/16` such that `f` increases
+* `exists_starData`: for every `r₀ > 0` there are `r ≤ r₀` and `b = r²/16 ≤ r²` such that `f` increases
   strictly along every ray of the closed disk `u² + z² ≤ r²` (which lies in the domain), is
   positive off the core, and `f ≥ b` on the boundary circle (`IsStarData`). The proof is the
   Taylor estimate `df(c₀ + k) k ≥ ‖k‖²/4` from the Hessian, and `f(c₀ + k) ≥ ‖k‖²/8` along rays.
@@ -30,9 +30,8 @@ For a meridian label `f` (`IsMeridianLabel`), with `u = t - 1` and `z` about the
   its leaves are connected.
 
 The meridian section is a smooth disk by `exists_meridianChart_of_star`
-(`ZeroMomentExampleChart`, after M228), so the solid is an open solid torus. The open lemma here
-is M214's `rotChart_*` for this label: `exists_signedCharts_of_star`, for small `r`, the Boozer
-charts on the leaves for both signs (connectedness of the leaves follows from them). -/
+(`ZeroMomentExampleChart`, after M228), so the solid is an open solid torus. The leaves are
+connected by their charts (`ZeroMomentExampleLeaf`). -/
 
 @[expose] public section
 
@@ -62,21 +61,6 @@ structure IsStarData (D : Set (ℝ × ℝ)) (f : ℝ × ℝ → ℝ) (r b : ℝ)
   boundary : ∀ u z : ℝ, u ^ 2 + z ^ 2 = r ^ 2 → b ≤ f (1 + u, z)
 
 variable {D : Set (ℝ × ℝ)} {f : ℝ × ℝ → ℝ}
-
-/-! ### The open lemmas -/
-
-/-- **Open: Boozer charts on the leaves** (M214's `rotChart_*`). For small `r` and each leaf
-`v = t`, `0 < t < b`, of the solid, an equivariant chart `X (θ, φ + w) = rot w (X (θ, φ))` with
-constant Boozer rows for `B = rankOneField (ε v²)` and the label `v`, and a nonconstant strength
-in a primitive phase. On the leaf `B = (2εt K × ∇v + K)/R²`, the rotational field of the
-primitive `2εt v`, so M228's construction (`CoreControlLeaf`, `Axi.exists_rotChart`: the level
-curve by its smooth polar radius, the poloidal angle by reparametrization, the toroidal drift
-by the mean) applies with the sign of the poloidal part given by `ε`. The strength
-`|B|² = (1 + 4t²|∇v|²)/R²` differs at the inner and outer midplane points of the leaf when `r` is
-small: there `4t²|∇v|² = O(t³)`, while `1/R²` changes by about `4√t` between these points. -/
-theorem exists_signedCharts_of_star (h : IsMeridianLabel D f) :
-    ∃ r₀ : ℝ, 0 < r₀ ∧ ∀ r b : ℝ, r ≤ r₀ → IsStarData D f r b →
-      ∀ ε : ℝ, (ε = 1 ∨ ε = -1) → SignedCharts (fun x => f (mer x)) (mSolid f r b) b ε := sorry
 
 /-! ### Star data from the Hessian -/
 
@@ -172,13 +156,14 @@ theorem lower_bound (h : IsMeridianLabel D f) {δ : ℝ} (hδ : ∀ k : ℝ × �
 
 /-- **Star data for every small radius.** -/
 theorem exists_starData (h : IsMeridianLabel D f) {r₀ : ℝ} (hr₀ : 0 < r₀) :
-    ∃ r b : ℝ, r ≤ r₀ ∧ IsStarData D f r b := by
+    ∃ r b : ℝ, r ≤ r₀ ∧ b ≤ r ^ 2 ∧ IsStarData D f r b := by
   obtain ⟨δ, hδ, hk⟩ := h.exists_radius
   have hr0 : 0 < min (min r₀ (1 / 2)) (δ / 2) := lt_min (lt_min hr₀ (by norm_num)) (by linarith)
   have hr1 : min (min r₀ (1 / 2)) (δ / 2) ≤ 1 / 2 := (min_le_left _ _).trans (min_le_right _ _)
   have hrδ : min (min r₀ (1 / 2)) (δ / 2) < δ := lt_of_le_of_lt (min_le_right _ _) (by linarith)
   refine ⟨min (min r₀ (1 / 2)) (δ / 2), (min (min r₀ (1 / 2)) (δ / 2)) ^ 2 / 16,
-    (min_le_left _ _).trans (min_le_left _ _), ?_⟩
+    (min_le_left _ _).trans (min_le_left _ _),
+    by have := sq_nonneg (min (min r₀ (1 / 2)) (δ / 2)); linarith, ?_⟩
   set r := min (min r₀ (1 / 2)) (δ / 2)
   have hpos : ∀ u z : ℝ, 0 < u ^ 2 + z ^ 2 → 0 < ‖((u, z) : ℝ × ℝ)‖ ^ 2 := fun u z h0 => by
     have := add_le_norm_sq ((u, z) : ℝ × ℝ)
@@ -305,6 +290,30 @@ theorem Γ_subset (h : IsMeridianLabel D f) (hs : IsStarData D f r b) {t : ℝ} 
   ⟨by rw [hx.1]; exact one_pos, by rw [hx.1, hx.2]; simpa using pow_pos hs.r_pos 2,
     by rw [label_Γ h hx]; exact ht⟩
 
+/-- The label is regular off the core (the star condition). -/
+theorem regular (h : IsMeridianLabel D f) (hs : IsStarData D f r b) {x : E3}
+    (hx : x ∈ mSolid f r b \ Γ) : gradient (fun x => f (mer x)) x ≠ 0 := by
+  have hq := hx.1.1
+  have hd : DifferentiableAt ℝ f (mer x) :=
+    differentiableAt_of_smooth h.isOpen h.smooth (hs.mer_mem (le_of_lt hx.1.2.1))
+  rw [gradient_mer hd]
+  intro h0
+  have h0' := congrArg (fun w : E3 => w 0) h0
+  have h1' := congrArg (fun w : E3 => w 1) h0
+  have h2' := congrArg (fun w : E3 => w 2) h0
+  simp only [vec3_apply0, vec3_apply1, vec3_apply2, fin3_apply0, fin3_apply1, fin3_apply2,
+    PiLp.zero_apply] at h0' h1' h2'
+  have hP : pt f (mer x) = 0 := by
+    have hqd : q x = x 0 ^ 2 + x 1 ^ 2 := rfl
+    have : q x * pt f (mer x) = 0 := by
+      rw [hqd]; linear_combination (x 0 / 2) * h0' + (x 1 / 2) * h1'
+    rcases mul_eq_zero.1 this with h' | h'
+    · exact absurd h' hq.ne'
+    · exact h'
+  have hst := hs.star (q x - 1) (x 2) (Axi.sq_ne_zero_of_not_Γ hx.2) (le_of_lt hx.1.2.1)
+  rw [← mer_eq x, hP, h2'] at hst
+  simp at hst
+
 /-- **The label part of the solid** (M214's `Axi.rankOneGeometry_of_star`). -/
 theorem signedSolid (h : IsMeridianLabel D f) (hs : IsStarData D f r b)
     (hsolid : IsOpenSolidTorus (mSolid f r b))
@@ -355,27 +364,7 @@ theorem signedSolid (h : IsMeridianLabel D f) (hs : IsStarData D f r b)
         linarith
       · show f (mer x) = t
         rw [hmer, hfs']
-  regular := fun x hx => by
-    have hq := hx.1.1
-    have hd : DifferentiableAt ℝ f (mer x) :=
-      differentiableAt_of_smooth h.isOpen h.smooth (hs.mer_mem (le_of_lt hx.1.2.1))
-    rw [gradient_mer hd]
-    intro h0
-    have h0' := congrArg (fun w : E3 => w 0) h0
-    have h1' := congrArg (fun w : E3 => w 1) h0
-    have h2' := congrArg (fun w : E3 => w 2) h0
-    simp only [vec3_apply0, vec3_apply1, vec3_apply2, fin3_apply0, fin3_apply1, fin3_apply2,
-      PiLp.zero_apply] at h0' h1' h2'
-    have hP : pt f (mer x) = 0 := by
-      have hqd : q x = x 0 ^ 2 + x 1 ^ 2 := rfl
-      have : q x * pt f (mer x) = 0 := by
-        rw [hqd]; linear_combination (x 0 / 2) * h0' + (x 1 / 2) * h1'
-      rcases mul_eq_zero.1 this with h' | h'
-      · exact absurd h' hq.ne'
-      · exact h'
-    have hst := hs.star (q x - 1) (x 2) (Axi.sq_ne_zero_of_not_Γ hx.2) (le_of_lt hx.1.2.1)
-    rw [← mer_eq x, hP, h2'] at hst
-    simp at hst
+  regular := fun x hx => hs.regular h hx
   compact := fun t ht => by
     rw [hs.leaf_eq h ht]
     exact hs.isCompact_sub h isClosed_singleton

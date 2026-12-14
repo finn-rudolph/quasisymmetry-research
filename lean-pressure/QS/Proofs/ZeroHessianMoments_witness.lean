@@ -4,20 +4,22 @@ public import QS.Statements.ZeroHessianMoments_witness
 import QS.Proofs.ZeroMomentExampleFilling
 import QS.Proofs.ZeroMomentExampleMoments
 import QS.Proofs.ZeroMomentExampleMeridian
-import QS.Proofs.ZeroMomentExampleChart
+import QS.Proofs.ZeroMomentExampleLeaf
 import QS.Proofs.FillingExampleCalculus
 import QS.Proofs.RotationExampleAction
 
 /-! Lane M224. The signed witnesses of 09 (`statements/ZeroHessianMoments.md`, Witnesses).
 
-Three named open lemmas remain:
+Two named open lemmas remain:
 * the label `v = f(R², z)` of X154 (87) at `k = 2`, `exists_meridianLabel`
   (`QS.Proofs.ZeroMomentExampleMeridian`, the Grad–Shafranov problem in meridian coordinates);
-* the meridian chart of the small solid, `exists_meridianChart_of_star`, and the Boozer charts of
-  its leaves, `exists_signedCharts_of_star` (`QS.Proofs.ZeroMomentExampleStar`, M214's
-  `meridian_*` and `rotChart_*` for this label).
+* the equivariant chart with constant poloidal Boozer row on each leaf of a star solid,
+  `exists_rotChart_of_star` (`QS.Proofs.ZeroMomentExampleLeaf`, M214's `rotChart_*` for this
+  label).
 
-The rest of the small solid comes from the Hessian of `f` (`ZeroMomentExampleStar`).
+The small solid comes from the Hessian of `f`: the star data (`ZeroMomentExampleStar`), the
+meridian chart (`ZeroMomentExampleChart`, after M228), and the toroidal row, phase and varying
+strength of the leaf charts (`ZeroMomentExampleLeaf`).
 Everything else is proved: the equilibrium, filling, core data and rank-zero signature
 (`ZeroMomentExampleFilling`), the axis orbit (`ZeroMomentExampleCircle`) and the moment data at
 shear one (`ZeroMomentExampleMoments`). -/

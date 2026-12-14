@@ -17,7 +17,8 @@ import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-! Lane M224. The meridian section of the small solid of the signed witness is a smooth disk
-(`exists_meridianChart_of_star`), so the solid is an open solid torus.
+(`exists_meridianChart_of_star`), so the solid is an open solid torus
+(`isOpenSolidTorus_revolve`, used in `ZeroMomentExampleLeaf`).
 
 This is M228's proof for M214's controls (`CoreControlMeridian`, `Axi.exists_meridianChart`, on
 branch M228), with the primitive `A.g` replaced by the meridian label `f` and M214's `IsStar`,
@@ -453,21 +454,5 @@ theorem exists_meridianChart_of_star (h : IsMeridianLabel D f) (hs : IsStarData 
     (hs.contDiffOn_secF h) (hs.injOn_secF h) (hs.image_secF h)
     fun p hp => hs.bijective_fderiv_secF h hp
   exact ⟨G, hG, himg, hinj, hbij⟩
-
-/-- **The small solid of the signed witness**, from the open leaf chart lemma. -/
-theorem IsMeridianLabel.exists_signedSolid (h : IsMeridianLabel D f) :
-    ∃ (W : Set E3) (b : ℝ), W ⊆ mer ⁻¹' D ∧ SignedSolid (fun x => f (mer x)) W b ∧
-      ∀ ε : ℝ, (ε = 1 ∨ ε = -1) → SignedCharts (fun x => f (mer x)) W b ε := by
-  obtain ⟨r₀, hr₀, hch⟩ := exists_signedCharts_of_star h
-  obtain ⟨r, b, hr, hs⟩ := h.exists_starData hr₀
-  obtain ⟨C, hC⟩ := exists_meridianChart_of_star h hs
-  have hcharts := hch r b hr hs
-  have hsolid : IsOpenSolidTorus (mSolid f r b) :=
-    isOpenSolidTorus_revolve (S := mSection f r b) hC fun _ hp => hp.1
-  refine ⟨mSolid f r b, b, fun x hx => hs.mer_mem (le_of_lt hx.2.1),
-    hs.signedSolid h hsolid fun t ht => ?_, hcharts⟩
-  obtain ⟨X, M, N, c, ε₀, hX, -, -⟩ := hcharts 1 (Or.inl rfl) t ht
-  rw [← hX.1.range_eq]
-  exact isConnected_range hX.1.contDiff.continuous
 
 end QS.ZeroMomentExample
