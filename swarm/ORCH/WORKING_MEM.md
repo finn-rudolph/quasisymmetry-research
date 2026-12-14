@@ -201,6 +201,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M221 started 2026-12-14 11:37 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. the local power rule over a finite function field. Prove the local power rule in 10 with the finite generation hypothesis.
 
+- M222 started 2026-12-14 12:03 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. the differential order at infinity in three parameters. Prove the coordinate derivation estimates for 10 using the order extension library.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
