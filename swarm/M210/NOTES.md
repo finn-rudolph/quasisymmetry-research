@@ -1,10 +1,17 @@
-STATUS 09:09 | now: 31 rests on 1 named lemma (exists_normScale), check.sh PASS (8924ab1) | since last: R1, R2 proved (formal_det, formal_skew, Lie-series recursion, div B = 0, vorticity transport) | next: result.md, cleanup
+STATUS 09:55 | now: 31 rests on 1 named lemma (sobN_sup_ball: H² ⊂ C⁰ on balls in ℝ³, uniform in r ∈ [R/2,R]) | since last: exists_normScale proved from it (H⁶ scale on balls, L² div–curl identity + interior estimate, cutoffs, Leibniz/algebra) | next: try sobN_sup_ball (2nd-order Taylor + averaging), result.md
 
 ## Lane M210 · 31 `QS.MagneticTimeAnalytic.proof`
 
 `QS.MagneticTimeAnalytic.proof` depends on one named `sorry` lemma:
-* `QS.MagneticTime.exists_normScale` (`QS/Lib/MagneticTimeNorms.lean`): H⁶-on-cubes analysis interface
-  (algebra, sup, monotonicity, interior div–curl estimate with one δ⁻¹ loss).
+* `QS.MagneticTime.sobN_sup_ball` (`QS/Lib/MagneticTimeSobolev.lean`): Sobolev embedding H²(B_r) ⊂ C⁰(B̄_r)
+  on balls in ℝ³ with one constant for r ∈ [R/2, R]. Classical; independent of MHD.
+
+09:15–09:50: `QS/Lib/MagneticTimeDivCurl.lean` (L² identity ‖Dw‖² = ‖div w‖² + ½‖Dw−Dwᵀ‖² for C²
+compactly supported fields, interior estimate with a cutoff, loss 15M² with |∂χ| ≤ M) and
+`QS/Lib/MagneticTimeSobolev.lean` (recursive scale N₀ = L²(B_r), N_{k+1} f = N_k f + Σ_c N_k ∂_c f;
+all NormScale fields; div–curl by induction on k; `exists_cutoff` via smoothTransition of |y−x₀|²;
+Leibniz split `sobN_mul_split`: N_n(fg) ≤ 3ⁿ(‖f‖_{C^a} N_n g + N_n f ‖g‖_{C^b}), a + b = n).
+`exists_normScale` moved from Norms to Sobolev and is now proved from `sobN_sup_ball`.
 
 Files (all new, lane M210):
 * `QS/Lib/MagneticTimeSeries.lean`: factorial derivative bounds ⇒ AnalyticAt (Taylor remainder). proved.
@@ -12,7 +19,9 @@ Files (all new, lane M210):
   variational equation and ∂ₜⁿ DₓΦₜ = Dbₙ(Φₜ)∘DₓΦₜ for any smooth joint flow on open D. proved.
 * `QS/Lib/MagneticTimeFormal.lean`: formal Lie series of matrix fields; `formal_det` (Liouville to all
   orders) and `formal_skew` (vorticity invariant to all orders). proved.
-* `QS/Lib/MagneticTimeNorms.lean`: `NormScale` structure + `exists_normScale` (sorry) + seminorm helpers.
+* `QS/Lib/MagneticTimeNorms.lean`: `NormScale` structure + seminorm helpers.
+* `QS/Lib/MagneticTimeDivCurl.lean`: L² div–curl identity, interior estimate. proved.
+* `QS/Lib/MagneticTimeSobolev.lean`: H⁶ scale on balls, `exists_normScale`; open: `sobN_sup_ball`.
 * `QS/Lib/MagneticTimeMajorant.lean`: Σ1/(i²(n−i)²) ≤ 16/n², triple ≤ 256/n², Dᵐ ≤ 6(D−D/n)ᵐ,
   `majorant_induction`. proved.
 * `QS/Proofs/MagneticTimeRecurrence.lean`: `jac`; R0; Lie-series recursion `isLieSeries_jac`;
@@ -26,8 +35,7 @@ Files (all new, lane M210):
 Exact checks: `check_recurrences.py` (R1/R2, n ≤ 5, ABC + helical equilibrium + control) ok;
 `check_formal.py` (formal_det/formal_skew, n ≤ 4, generic polynomial data + controls) ok.
 
-Satisfiability of the interface (checked by hand, 09:08): with N r f = Σ_{|β|≤6} ‖∂^β f‖_{L²(Q_r)},
-the div–curl field follows from ‖Dw‖² = ‖div w‖² + ½‖Dw − Dwᵀ‖² for w = χ ∂^β v, χ = 1 on Q_r,
-supp χ ⊆ Q_{r+δ}, |Dχ| ≤ C/δ. The cutoff multiplies ∂^β v after differentiation, so only Dχ enters:
-exactly one power δ⁻¹. Algebra: Leibniz, low-order factor (≤ 3 derivatives) in L^∞ via H² ⊂ L^∞ on
-cubes of side ≥ R. No GAP.
+`sobN_sup_ball` (by hand, no GAP): for y ∈ B̄_r, average the second-order Taylor formula
+f(y) = f(z) + Df(z)(y−z) + ∫₀¹(1−t)D²f(z+t(y−z))[y−z]² dt over z ∈ B_r. Substituting w = z + t(y−z)
+(Jacobian (1−t)³, image ⊆ B_r by convexity) and Cauchy–Schwarz bound the D² term by
+|B_r|^{-1/2}(2r)² ∫₀¹(1−t)^{-1/2} dt Σ‖∂_i∂_j f‖_{L²(B_r)}; |B_r| ≥ |B_{R/2}| gives uniformity.
