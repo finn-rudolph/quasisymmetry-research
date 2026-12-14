@@ -33,8 +33,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-X182 reserved for [resonant bands and nonzero pairing 32–33](../../swarm/X182/BRIEF.md), Astra xhigh.
-
 X183 reserved for [zero pairing and propagation 34–35](../../swarm/X183/BRIEF.md), Astra xhigh.
 
 X184 reserved for [formal rotation and the binormal tests 36–38](../../swarm/X184/BRIEF.md), Astra xhigh.
@@ -102,3 +100,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M214 | examples for the action and the two singular ranks | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 10:45, 5 h | RUNNING. [Brief](../../swarm/M214/BRIEF.md). Prove the witnesses for 05–07. |
 | M216 | physical moments at rank zero | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-14 10:58, 5 h | RUNNING. [Brief](../../swarm/M216/BRIEF.md). Prove 09 from the physical data and the rank and defect results. |
 | M217 | assembling circularity at rank zero | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 11:07, 5 h | RUNNING. [Brief](../../swarm/M217/BRIEF.md). Assemble 11 from 08–10 and prove the witness. Track dependencies on 09 and 10. |
+| X182 | resonant bands and continuation at nonzero pairing | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 11:09, 5 h | RUNNING. [Brief](../../swarm/X182/BRIEF.md). Careful statements 32–33. Fable 5.2 xhigh blind review queued. |
