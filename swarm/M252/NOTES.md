@@ -1,4 +1,4 @@
-STATUS 20:32 | now: frenet_moment reduced to two pointwise jet identities jet_energy (Vλ = 4E'), jet_moment (VE = S' where E' ≡ 0) | since last: constants proved from them via [T,V]=0 + periodicity | next: symbolic check of the two jet identities, then check.sh
+STATUS 21:48 | now: done; result.md written | since last: jet identities verified exactly by symbolic reduction (review/jetreduce*.txt); check.sh PASS on 3b3731a | next: none (open: jet_energy, jet_moment, pure local calculus)
 
 # M252 notes
 
@@ -29,3 +29,14 @@ Module plan: move `frenet_moment` out of `ResonantBandFrenet` into a new `Resona
 - `ResonantBandConstants.energy_const`, `moment_const`: proved from the two jet identities.
 - `ResonantBandMoment.frenet_moment`: proved except for `jet_energy`, `jet_moment`
   (`ResonantBandJets`, open, pure local calculus).
+
+## Verification of the open lemmas
+
+`review/jetreduce.py 4 <k>`: symbolic jets, order-by-order pivots, compatibility polynomials.
+`Vλ - 4E'` equals one order-3 compatibility polynomial; `VE + λE' - S'` reduces to 0. Random sampling
+order by order fails (hidden integrability conditions), so do not use it.
+
+## For a successor
+
+Prove `jet_energy` in Lean: second derivatives of `T`, third of `f`, in the frame `T, N, L`; the
+reduction gives the linear combination in the normalized frame. Then `jet_moment` (fourth order).
