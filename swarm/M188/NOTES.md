@@ -1,4 +1,4 @@
-STATUS 22:48 | now: final review; all runs finished | since last: exact sympy check of Prop 8 (gram_check), flat return formula check (flat_check), many-period leading-order formulation (proof.md section 9), result.md complete | next: final sync and return
+STATUS 23:02 | now: waiting for two exploratory batches of twoharm.py (two harmonics in the flat model) that I could not stop; both still running, twoharm.txt is partial | since last: found that my stop commands never reached the runs and corrected the record (twoharm_v1.txt, item 13); remark and exact example showing that Prop 8 fails pointwise for two harmonics (twoharm_exact.py) | next: read the finished batch, add the exploration entry to result.md, final sync and return
 
 # M188 notes
 
@@ -30,9 +30,10 @@ Started 2026-12-13 20:55. Deadline 2026-12-14 00:55.
    with rational constant $\iota=j/q$ (code `web.py`, checks `web_check.py`: div, curl, metric, label, $P^q=\mathrm{id}$
    to 1e-12). They are sums of two harmonic-morphism charts, not single-chart. So finite return does not force a
    mirror or a single-chart harmonic morphism.
-4. **T1** (`web_test1.py`, output `web_test1.txt`): for $\iota=j/q$ members, $T=\oint dl/|B|$ is a function of the
-   label, strictly monotone, so any candidate section for any filling is a label circle; on label circles
-   $\max F$ along the line varies. No nonresonant QS torus (numerical, float64).
+4. **T1** (`web_test1.py`, outputs `web_test1.txt` (first normalization) and `web_test1b.txt`): for $\iota=j/q$
+   members $T=\oint d\Phi/F$ is strictly monotone on rays, so a candidate section for any filling is a level curve
+   of $T$; on those $\max F$ along the line varies by 1% to 5% of the amplitude or more. Superseded by [b640a3af]
+   (item 9).
 
 5. **T2** (`web_test2.py`, `web_test2.txt`, finished): paraboloidal $\iota=1/\sqrt5$ and $K'/K=4$, $u_0=0.8$;
    ellipsoidal reference member and the $\iota_0=\sqrt2/7$ member (sheared). On each of 24 label tori the local
@@ -46,7 +47,7 @@ Started 2026-12-13 20:55. Deadline 2026-12-14 00:55.
 8. **Prop 8/9** (proof.md §8, found 22:10): for complex $\varphi$ with $(\Delta-k^2)\varphi=0$ and $J[\varphi]$
    harmonic, $J=0$ at every zero of $\varphi$ (two Gram minors in $\mathbb C^{1,1}$). Hence in the flat weak-field
    model a single-harmonic transverse profile on $\Gamma$ is incompatible with closure to second order. Model only:
-   not a limit of the $\mathbb R^3$ problem at fixed period number (scope in proof.md §8 remark 7).
+   not a limit of the $\mathbb R^3$ problem at fixed period number (scope in proof.md §8 remark 6).
 
 9. **Found late (22:35): [b640a3af] (X146, proved, accepted) already excludes every angular QS torus for any filling
    in the undeformed charts of the web family**, and [a712a9f3] gives the transform of all paraboloids
@@ -54,14 +55,32 @@ Started 2026-12-13 20:55. Deadline 2026-12-14 00:55.
    [2e5d241d] too quickly: its last evidence item cites X146. Lesson: follow the `depends_on` links of a fact before
    planning runs on its family.
 10. **`nomirror.py`**: paraboloids with $N_f=2$ have identity return; test whether any level disk is planar (Lemma 2
-    says a mirror needs that).
+    says a mirror needs that). Result: closure to $10^{-11}$; for $\delta/K'\in\{0.13,0.25,0.37,0.5,0.75\}$ no
+    planar level disk (defect $\ge7\times10^{-3}$); at $\delta=0,K'$ a planar one (defect $10^{-9}$). So identity
+    return does not force a mirror.
+
+11. **Prop 8 exact** (`gram_check.py`, sympy): the six Taylor equations of order $\le4$ at a zero are the stated
+    Gram combinations and $\det_2+24\det_1=-60c(2c^2+3|\kappa|^2)$. `flat2.py` (float64): order $\le3$ solvable with
+    $Q_{4,4}=-24c$; order 4 unsolvable unless $J(0)=0$. `flat_check.py`: flat return formula confirmed; the exotic
+    solution $Ae^{kx}+iye^{-kx}$ has $P=\mathrm{id}+O(\eta^4)$.
+12. **Many-period limit** (proof.md §9): per-period return is near the identity, so nested tori exist to all orders
+    (Neishtadt, Benettin–Giorgilli); leading-order transverse problem formulated; linearized count gives
+    nonsymmetric solutions for infinite return. Exact integrability is beyond all orders there too.
+13. **`twoharm.py`** (exploration of two harmonics in the flat model). Two designs were wrong and their runs are
+    not used (`twoharm_v1.txt`): (v1) $|\varphi_1|=1$ imposed at separate points accepts totally real
+    $\varphi_1$; (v2) closure on a fixed disk lets $\Gamma$ escape to large radius. I tried to stop both batches
+    with `pkill` and believed I had; that was wrong. Each shell call has its own process namespace, so the command
+    saw nothing (and once killed its own shell). The v1 batch ran all 18 runs; the v2 batch kept running next to
+    the final batch, each of its runs using the script version on disk at its start. In the small-$\Gamma$ limit
+    ($kr_0\to0$) the obstruction of Prop 8 weakens like a power of $kr_0$ (at $k=0$ the linear map $\varphi=w$ is a
+    solution), so the mean radius must be held fixed for the residual to mean anything.
 
 ## Dead ends
 - A functional $A_g$ with no interior critical point in general: none ($\Delta\log|\nabla\Phi|$ has no sign in 3D).
 - The first status of T1 used a normalization by the range of $F$ over the whole grid, which is dominated by the
   far corner for $\iota=1/2$. Re-run as `web_test1b.txt` with per-curve normalization.
 - Rotation numbers printed for `p5` at large $\rho$ and for `p:4.0:0.8` in `web_test2.txt` are aliased (per-turn
-  unwrapping; fixed in the script afterwards; only `e7` ran with the fixed estimator). Re-run planned.
+  unwrapping; fixed in the script afterwards; only `e7` ran with the fixed estimator). Not re-run: [b640a3af] makes T2 a confirmation only.
 
 ## Wall-clock note
 The first status time was wrong; real start 20:55, the clock runs slowly relative to the work, so check `date`.

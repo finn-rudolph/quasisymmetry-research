@@ -355,10 +355,20 @@ Contradiction. The last sentence of the statement is the flat form of Propositio
    the weights $n^{2j+1}$ and the Gram matrix has rank up to twice the number of harmonics. The argument does not
    extend as it stands. Each $J[\varphi_{nN'}]/n$ still has the same strict sign on $\Gamma$, so the sum is positive
    in $\bar\Omega$. Open.
-6. *Parity in $\eta$ for one harmonic.* $\eta\to-\eta$ is the shift $z\to z+L/2$, and the returns from the
+
+   The pointwise statement of Proposition 8 is false for two harmonics. Take $\varphi_{N'}=\sinh kx$ (real, so
+   $J=0$) and $\varphi_{2N'}=Ae^{2kx}+iy\,e^{-2kx}$ ($J=2k\operatorname{Re}A$). Then
+   $J[\varphi_{N'}]+\tfrac12J[\varphi_{2N'}]=k\operatorname{Re}A$ is a nonzero constant, also on the zero line $x=0$
+   of $\varphi_{N'}$ (`twoharm_exact.py`, sympy, exact). So an exclusion for several harmonics cannot be local at a
+   zero; it has to use the boundary
+   conditions on $\Gamma$ for all harmonics together. Count: $\Gamma$ and $\beta$ are two real functions of one
+   variable and fix every $\varphi_{nN'}$ through its Dirichlet problem; harmonicity of the sum is one real
+   equation in two variables. So solutions are not expected, but this is a count, not a proof.
+   `twoharm.py` is a numerical exploration of this case (see result.md).
+5. *Parity in $\eta$ for one harmonic.* $\eta\to-\eta$ is the shift $z\to z+L/2$, and the returns from the
    sections $z=0$ and $z=L/2$ are conjugate by a map $\mathrm{id}+O(\eta)$. So the leading order of
    $P-\mathrm{id}$ is even. The example of remark 2 has $P=\mathrm{id}+O(\eta^4)$ (`flat_check.py`, numerical).
-7. *Scope.* The model has a fixed number of field periods and return $\mathrm{id}+O(\eta^2)$ per period, so finite
+6. *Scope.* The model has a fixed number of field periods and return $\mathrm{id}+O(\eta^2)$ per period, so finite
    return means identity return. In $\mathbb R^3$ the base field is $c\nabla\phi$, whose strength $1/R^2$ is not
    constant on any closed section, so a torus of fixed size is not quasisymmetric at order zero, and the model is
    not a limit of the brief's problem at fixed period number. In the many-period limit ($\eta^{-2}$ periods,

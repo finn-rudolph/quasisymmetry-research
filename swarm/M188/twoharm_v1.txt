@@ -1,0 +1,33 @@
+c2=0.0 D=6 seed=2 scale=0.05: unknowns 53, equations 176; start max|res| 2.77e+01; end rms 2.698e-14, max closure 1.457e-13, max boundary 1.110e-15; r in [0.558,1.150]; |a_-1/a_1| = 1.0000; max|a| 1.26e+00 max|b| 0.00e+00; nfev 40 status 3
+c2=0.0 D=6 seed=1 scale=0.05: unknowns 53, equations 176; start max|res| 8.09e+01; end rms 3.699e-14, max closure 1.847e-13, max boundary 1.776e-15; r in [0.577,1.150]; |a_-1/a_1| = 1.0000; max|a| 1.26e+00 max|b| 0.00e+00; nfev 31 status 3
+c2=0.3 D=6 seed=1 scale=0.05: unknowns 79, equations 240; start max|res| 9.16e+01; end rms 6.994e-02, max closure 5.683e-02, max boundary 4.361e-01; r in [0.787,1.150]; |a_-1/a_1| = 0.0543; max|a| 1.26e+00 max|b| 3.03e-01; nfev 300 status 0
+c2=0.3 D=6 seed=2 scale=0.05: unknowns 79, equations 240; start max|res| 5.57e+01; end rms 7.008e-02, max closure 6.379e-02, max boundary 4.376e-01; r in [0.818,1.150]; |a_-1/a_1| = 0.0138; max|a| 1.26e+00 max|b| 3.05e-01; nfev 300 status 0
+c2=0.0 D=9 seed=1 scale=0.05: unknowns 65, equations 176; start max|res| 2.36e+02; end rms 4.831e-14, max closure 3.837e-13, max boundary 1.554e-15; r in [0.519,1.150]; |a_-1/a_1| = 1.0000; max|a| 1.26e+00 max|b| 0.00e+00; nfev 28 status 3
+c2=0.0 D=9 seed=2 scale=0.05: unknowns 65, equations 176; start max|res| 1.65e+02; end rms 3.584e-14, max closure 2.132e-13, max boundary 2.442e-15; r in [0.474,1.150]; |a_-1/a_1| = 1.0000; max|a| 1.26e+00 max|b| 0.00e+00; nfev 40 status 3
+c2=1.0 D=6 seed=2 scale=0.05: unknowns 79, equations 240; start max|res| 1.95e+02; end rms 1.269e-01, max closure 1.073e-01, max boundary 9.972e-01; r in [0.350,1.150]; |a_-1/a_1| = 0.7647; max|a| 1.26e+00 max|b| 1.49e+00; nfev 100 status 2
+c2=1.0 D=6 seed=1 scale=0.05: unknowns 79, equations 240; start max|res| 2.15e+02; end rms 7.728e-04, max closure 4.057e-06, max boundary 4.562e-03; r in [0.544,1.150]; |a_-1/a_1| = 1.0000; max|a| 1.26e+00 max|b| 1.97e+00; nfev 189 status 3
+c2=0.3 D=9 seed=1 scale=0.05: unknowns 103, equations 240; start max|res| 2.33e+02; end rms 1.575e-06, max closure 9.486e-09, max boundary 1.136e-05; r in [0.531,1.150]; |a_-1/a_1| = 1.0000; max|a| 1.26e+00 max|b| 5.91e-01; nfev 300 status 0
+c2=1.0 D=9 seed=2 scale=0.05: unknowns 103, equations 240; start max|res| 5.02e+02; end rms 1.208e-01, max closure 9.271e-02, max boundary 9.150e-01; r in [0.418,1.150]; |a_-1/a_1| = 0.8198; max|a| 1.26e+00 max|b| 1.35e+00; nfev 300 status 0
+c2=0.3 D=9 seed=2 scale=0.05: unknowns 103, equations 240; start max|res| 2.93e+02; end rms 6.216e-02, max closure 5.769e-02, max boundary 4.430e-01; r in [0.783,1.150]; |a_-1/a_1| = 0.0657; max|a| 1.26e+00 max|b| 3.47e-01; nfev 300 status 0
+c2=1.0 D=9 seed=1 scale=0.05: unknowns 103, equations 240; start max|res| 3.51e+02; end rms 1.223e-01, max closure 2.856e-02, max boundary 9.740e-01; r in [0.538,1.150]; |a_-1/a_1| = 1.0071; max|a| 1.27e+00 max|b| 1.82e+00; nfev 300 status 0
+c2=0.0 D=12 seed=2 scale=0.05: unknowns 77, equations 176; start max|res| 2.55e+03; end rms 1.753e-13, max closure 1.160e-12, max boundary 1.776e-15; r in [0.578,1.150]; |a_-1/a_1| = 1.0000; max|a| 1.26e+00 max|b| 0.00e+00; nfev 31 status 3
+c2=0.0 D=12 seed=1 scale=0.05: unknowns 77, equations 176; start max|res| 1.18e+03; end rms 1.223e-01, max closure 6.741e-04, max boundary 9.652e-01; r in [0.517,1.150]; |a_-1/a_1| = 1.0000; max|a| 1.26e+00 max|b| 0.00e+00; nfev 300 status 0
+c2=0.3 D=12 seed=1 scale=0.05: unknowns 127, equations 240; start max|res| 1.23e+03; end rms 1.769e-01, max closure 3.291e-01, max boundary 9.999e-01; r in [0.350,1.150]; |a_-1/a_1| = 0.9700; max|a| 1.26e+00 max|b| 3.27e-01; nfev 300 status 0
+c2=0.3 D=12 seed=2 scale=0.05: unknowns 127, equations 240; start max|res| 2.42e+03; end rms 4.712e-02, max closure 9.273e-02, max boundary 2.461e-01; r in [0.521,1.150]; |a_-1/a_1| = 0.6818; max|a| 1.26e+00 max|b| 4.06e-01; nfev 300 status 0
+c2=1.0 D=12 seed=1 scale=0.05: unknowns 127, equations 240; start max|res| 1.53e+03; end rms 1.790e-01, max closure 3.621e-01, max boundary 9.553e-01; r in [0.460,1.150]; |a_-1/a_1| = 0.9278; max|a| 1.26e+00 max|b| 1.37e+00; nfev 300 status 0
+(version 1, flawed boundary condition: |phi1| = 1 at separate points only. CORRECTION: my stop command had no effect,
+each shell call has its own process namespace. All 18 runs of version 1 ran to the end: the 17 lines above and the
+last line of this file. They are not used: the converged ones are totally real phi1 with |a_-1/a_1| = 1, whose level
+set |phi1| = 1 does not wind.)
+
+(version 2, closure imposed on the fixed disk r <= 1.2 while Gamma escaped to r = 7.4. The stop command had no
+effect here either; the batch went on with whatever version of the script was on disk when each run started, and
+its later lines are in twoharm.txt next to those of the final batch. The output file was overwritten once; the two
+lines below are copied from the terminal.)
+c2=0.0 D=6 seed=1 scale=0.02: unknowns 48, equations 240; start max|res| 5.45e+00; end rms 1.003e-05, max closure 1.905e-05, max boundary 3.261e-06; r in [7.372,7.551]; min step of beta 0.093 (mean 0.131); |a_-1/a_1| = 0.0060; a_1/a_1(helical) = 0.0023; max|a| 2.97e-03 max|b| 0.00e+00; nfev 400 status 0
+c2=0.0 D=6 seed=2 scale=0.02: unknowns 48, equations 240; start max|res| 6.26e+00; end rms 1.029e-05, max closure 1.926e-05, max boundary 5.850e-06; r in [7.375,7.534]; min step of beta 0.086 (mean 0.131); |a_-1/a_1| = 0.0080; a_1/a_1(helical) = 0.0024; max|a| 2.99e-03 max|b| 0.00e+00; nfev 400 status 0
+
+(version 3, one trial before the final batch: closure inside Gamma, mean radius allowed down to 0.4; copied from the
+terminal)
+c2=0.0 D=6 seed=1 scale=0.02: unknowns 48, equations 240; start max|res| 3.65e+00; end rms 4.190e-03, max closure 8.301e-03, max boundary 1.100e-02; r in [0.335,0.483]; min step of beta 0.085 (mean 0.131); |a_-1/a_1| = 0.0004; a_1/a_1(helical) = 2.8181; max|a| 3.56e+00 max|b| 0.00e+00; nfev 300 status 0
+c2=1.0 D=12 seed=2 scale=0.05: unknowns 127, equations 240; start max|res| 2.39e+03; end rms 1.244e-01, max closure 1.949e-01, max boundary 9.490e-01; r in [0.676,1.150]; |a_-1/a_1| = 0.4339; max|a| 1.26e+00 max|b| 1.23e+00; nfev 300 status 0

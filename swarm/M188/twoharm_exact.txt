@@ -1,0 +1,8 @@
+(Delta - k^2) phi1   = 0
+(Delta - 4k^2) phi2  = 0
+J[phi1]              = 0
+J[phi2]              = 2*a_r*k
+J[phi1] + J[phi2]/2  = a_r*k   Laplacian: 0
+value on the zero line x = 0 of phi1: a_r*k
+PASS
+exit 0

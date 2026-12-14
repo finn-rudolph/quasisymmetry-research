@@ -240,7 +240,11 @@ No run is unfinished. Two runs ended early and are listed under "What failed". N
 
 - **Several harmonics in the flat model.** Decide whether $\sum_nJ[\varphi_{nN'}]/n$ can be harmonic with
   $\varphi_{nN'}|_\Gamma=c_ne^{-inM\alpha}$. The sum is positive in $\bar\Omega$ and each $\varphi_{nN'}$ has zeros
-  there. A two-harmonic formal computation at a zero of $\varphi_{N'}$, as in `flat2.py`, is the first test.
+  there. A formal computation at a zero of $\varphi_{N'}$, as in `flat2.py`, cannot decide it: the pointwise
+  statement of Proposition 8 is false for two harmonics (proof.md §8, remark 4: $\varphi_{N'}=\sinh kx$,
+  $\varphi_{2N'}=Ae^{2kx}+iye^{-2kx}$). The argument has to use the boundary conditions of all harmonics on
+  $\Gamma$. A boundary-integral formulation with $\Gamma$ and $\beta$ as the only unknowns would be the clean
+  numerical test; `twoharm.py` is a first, crude version (result 5).
 - **The many-period limit** (proof.md §9). Solve the leading-order problem 1–3 numerically near the helical
   solution. Then compute, for a low-order rational surface inside the torus, the leading exponentially small
   island width or splitting. If it is nonzero on the whole solution family, that is the route to a nonexistence
