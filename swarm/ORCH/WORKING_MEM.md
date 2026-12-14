@@ -253,7 +253,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - M231–M233 reserved for the three remaining inputs 13–15 of 16.
   Use M228 when preparing subsequent rank one examples.
 
-- M231 started 2026-12-14 13:57 EST. Opus xhigh, 0-1, 4 GB, 5 h, worktree. the transverse kernel in the rank one disk. Prove 13 from periodic transverse data, including constant and moving branches.
+- M231 proof review of 1199952 since 14:37. Periodic part of 13 proved. Two local lemmas open. Opus 105 turns, 2,326,965 ms, $9.93 reported.
 
 - M234 reserved for the final coefficient lemma of 10 after review of M227. Check the brief against the referee comments.
 

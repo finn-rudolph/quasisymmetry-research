@@ -1,4 +1,4 @@
-Last updated 2026-12-14 14:29 by the orchestrator
+Last updated 2026-12-14 14:37 by the orchestrator
 
 # Round 24: lanes
 
@@ -106,7 +106,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | M226 | assembling circularity at rank one | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 12:54, 5 h | ENDED. [16 derived from 08 and open 12–15](../../swarm/M226/result.md). Opus 97 turns, 1,741,825 ms, $4.61 reported. |
 | M229 | the bracket in the zero Hessian moment equations | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 13:25, 5 h | ENDED. [Bracket in 09 proved](../../swarm/M229/result.md). Opus 97 turns, 2,114,710 ms, $6.64 reported. |
 | M223 | the shear flow examples for magnetic time analyticity | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 13:28, 5 h | ENDED. [Witness 31 proved](../../swarm/M223/result.md). [Six kernels accepted all four witnesses in 31 and 36–38](../../swarm/M223/evidence/replay.txt). Opus 42 turns, 1,583,323 ms, $2.07 reported. |
-| M231 | the transverse kernel in the rank one disk | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 13:57, 5 h | RUNNING. [Brief](../../swarm/M231/BRIEF.md). Prove 13 from periodic transverse data, including constant and moving branches. |
+| M231 | the transverse kernel in the rank one disk | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 13:57, 5 h | REVIEWING. Periodic part of 13 proved. Two local lemmas open. Opus 105 turns, 2,326,965 ms, $9.93 reported. Astra xhigh since 14:37. |
 | M232 | local rigidity for a mixed cubic | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 14:02, 5 h | RUNNING. [Brief](../../swarm/M232/BRIEF.md). Prove 14 on an arbitrary open interval, including the quartic equality case. |
 | X185 | the zero Hessian rotation and the circular core theorem | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 14:09, 5 h | REVIEWING. Drafts 39–40 and witnesses at 88bbb5f. Astra 13,841,504 tokens. Fable 5.2 xhigh since 14:25. |
 | M233 | the binormal slice without the mixed cubic | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 14:13, 5 h | RUNNING. [Brief](../../swarm/M233/BRIEF.md). Prove the periodic and physical implications of 15, including a flat minimum. |
