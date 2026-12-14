@@ -171,10 +171,10 @@ theorem variation_curl (j : ℕ) {n k ki τ σ L s1 f f1 h : A} (hk : k * ki = 1
   have e2 : j + 1 - 1 = j := by omega
   have h2 : ∀ d : Derivation ℤ A A, d 2 = 0 := fun d => by
     simpa using d.map_natCast 2
-  simp only [varCurl, dot3, velN, velL, velT, rot, map_add, map_sub, map_neg, map_zero, h2,
+  simp only [varCurl, dot3, velN, velL, velT, rot, map_add, map_sub, map_zero, h2,
     Derivation.map_natCast,
     Derivation.leibniz, Derivation.leibniz_pow, Derivation.map_one_eq_zero, smul_eq_mul, nsmul_eq_mul,
-    smul_zero, mul_zero, zero_mul, e1, e2, S.dx_x, S.dx_y, S.dy_x, S.dy_y, S.D_x, S.D_y, hDk, hDki, hDσ,
+    smul_zero, mul_zero, e1, e2, S.dx_x, S.dx_y, S.dy_x, S.dy_y, S.D_x, S.D_y, hDk, hDki, hDσ,
     hDf, hnx, hny, hkx, hky, hkix, hkiy, hτx, hτy, hσx, hσy, hLx, hLy, hs1x, hs1y, hfx, hfy, hf1x, hf1y,
     Nat.cast_add, Nat.cast_ofNat, Nat.cast_one]
   ring
@@ -220,14 +220,14 @@ theorem terminal_projection (j : ℕ) {n k ki τ σ L s1 f f1 h : A} (hk : k * k
   have homog : ∀ (P : A), (P = varPx S n k ki τ σ f h (j + 2) ∨ P = varPy S n k ki τ σ f h (j + 2)) →
       S.x * S.dx P + S.y * S.dy P = ((j : A) + 2) * P := by
     rintro P (rfl | rfl)
-    · simp only [varPx, dot3, velN, velL, velT, rot, map_add, map_sub, map_neg, map_zero,
+    · simp only [varPx, dot3, velN, velL, velT, rot, map_add, map_sub, map_zero,
         Derivation.map_natCast, h2, Derivation.leibniz, Derivation.leibniz_pow,
         Derivation.map_one_eq_zero, smul_eq_mul, nsmul_eq_mul, smul_zero, mul_zero, e1, e2, S.dx_x,
         S.dx_y, S.dy_x, S.dy_y, S.D_x, S.D_y, hDk, hDki, hDσ, hDf, hnx, hny, hkx, hky, hkix, hkiy, hτx,
         hτy, hσx, hσy, hLx, hLy, hs1x, hs1y, hfx, hfy, hf1x, hf1y, Nat.cast_add, Nat.cast_ofNat,
         Nat.cast_one]
       linear_combination (-S.x) * hh
-    · simp only [varPy, dot3, velN, velL, velT, rot, map_add, map_sub, map_neg, map_zero,
+    · simp only [varPy, dot3, velN, velL, velT, rot, map_add, map_sub, map_zero,
         Derivation.map_natCast, h2, Derivation.leibniz, Derivation.leibniz_pow,
         Derivation.map_one_eq_zero, smul_eq_mul, nsmul_eq_mul, smul_zero, mul_zero, e1, e2, S.dx_x,
         S.dx_y, S.dy_x, S.dy_y, S.D_x, S.D_y, hDk, hDki, hDσ, hDf, hnx, hny, hkx, hky, hkix, hkiy, hτx,
