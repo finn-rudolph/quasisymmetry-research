@@ -1,0 +1,10 @@
+formal_det arbitrary B, traceless X1: n=1 residual 0
+formal_det arbitrary B, traceless X1: n=2 residual 0
+formal_det arbitrary B, traceless X1: n=3 residual 0
+formal_det arbitrary B, traceless X1: n=4 residual 0
+control tr X1 != 0: n=1 residual 1 (must be nonzero)
+formal_skew ABC: n=2 R2 holds True
+formal_skew ABC: n=3 R2 holds True
+formal_skew ABC: n=4 R2 holds True
+control arbitrary X1: n=2 R2 holds False (must be False)
+RESULT ok

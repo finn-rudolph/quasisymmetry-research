@@ -1,0 +1,19 @@
+ABC: n=1 R1 residual 0
+ABC: n=2 R1 residual 0, R2 zero: True
+ABC: n=3 R1 residual 0, R2 zero: True
+ABC: n=4 R1 residual 0, R2 zero: True
+ABC: n=5 R1 residual 0, R2 zero: True
+ABC: R1 all zero True; R2 all zero True (expected True) -> ok
+non-equilibrium: n=1 R1 residual 0
+non-equilibrium: n=2 R1 residual 0, R2 zero: False
+non-equilibrium: n=3 R1 residual 0, R2 zero: False
+non-equilibrium: n=4 R1 residual 0, R2 zero: False
+non-equilibrium: n=5 R1 residual 0, R2 zero: False
+non-equilibrium: R1 all zero True; R2 all zero False (expected False) -> ok
+helical, varying pressure: n=1 R1 residual 0
+helical, varying pressure: n=2 R1 residual 0, R2 zero: True
+helical, varying pressure: n=3 R1 residual 0, R2 zero: True
+helical, varying pressure: n=4 R1 residual 0, R2 zero: True
+helical, varying pressure: n=5 R1 residual 0, R2 zero: True
+helical, varying pressure: R1 all zero True; R2 all zero True (expected True) -> ok
+RESULT ok
