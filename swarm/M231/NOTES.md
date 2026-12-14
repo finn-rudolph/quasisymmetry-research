@@ -1,4 +1,4 @@
-STATUS 14:10 | now: 13 assembled from two named open local lemmas (movingLaw, constantState) | since last: proved smooth periodic finish, zero-norm arcs, constant torsion by density | next: check.sh, row-reduction interface, examine constant-state step
+STATUS 14:22 | now: bridge lemma bounded.md (3) | since last: check.sh PASS (13 depends only on movingLaw, constantState); open lemmas weakened to germ forms; vcheck.py and compare.py replays identical | next: invariants bridge, tests, result.md
 # M231 notes
 
 Route (X157/transverse steps 2-5, REVIEW §2 item 5):
