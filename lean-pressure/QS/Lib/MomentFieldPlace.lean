@@ -101,4 +101,22 @@ theorem IsComplexConstants.deriv_eq_zero_of_ordGe [CharZero K] {I : K}
   · rw [hz1] at h0
     norm_num at h0
 
+/-- If `D` maps a generating set `S` into `L ⊇ ℝ(S)`, it maps `ℝ(S)` into `L`. -/
+theorem IsRealDeriv.deriv_mem_of_adjoin_le (hD : IsRealDeriv D) {S : Set K}
+    {L : IntermediateField ℝ K} (hSL : IntermediateField.adjoin ℝ S ≤ L) (hS : ∀ s ∈ S, D s ∈ L)
+    {f : K} (hf : f ∈ IntermediateField.adjoin ℝ S) : D f ∈ L := by
+  induction hf using IntermediateField.adjoin_induction with
+  | mem x hx => exact hS x hx
+  | algebraMap x => rw [hD.const]; exact zero_mem L
+  | add x y _ _ ihx ihy => rw [hD.add]; exact add_mem ihx ihy
+  | inv x hx ihx =>
+    by_cases hx0 : x = 0
+    · rw [hx0, inv_zero, hD.zero]
+      exact zero_mem L
+    · rw [hD.inv hx0]
+      exact mul_mem (neg_mem ihx) (pow_mem (inv_mem (hSL hx)) 2)
+  | mul x y hx hy ihx ihy =>
+    rw [hD.mul]
+    exact add_mem (mul_mem ihx (hSL hy)) (mul_mem (hSL hx) ihy)
+
 end QS.MomentField
