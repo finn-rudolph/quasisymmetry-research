@@ -1,4 +1,4 @@
-Last updated 2026-12-14 11:37 by the orchestrator
+Last updated 2026-12-14 11:43 by the orchestrator
 
 # Round 24: lanes
 
@@ -43,7 +43,13 @@ M222 reserved for [the differential order in 10](../../swarm/M222/BRIEF.md), Opu
 
 M223 reserved for [shear flow examples for 31](../../swarm/M223/BRIEF.md), Opus xhigh.
 
-Next free IDs: M224 (Claude), X186 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+M224 reserved for [the signed examples for 09](../../swarm/M224/BRIEF.md), Opus xhigh.
+
+M225 reserved for [the physical rank one disk in 12](../../swarm/M225/BRIEF.md), Opus xhigh.
+
+M226 reserved for [the rank one assembly in 16](../../swarm/M226/BRIEF.md), Opus xhigh.
+
+Next free IDs: M227 (Claude), X186 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -95,7 +101,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | M218 | extension of the valuation at infinity | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 10:14, 5 h | ENDED. [Pole existence proved](../../swarm/M218/result.md). Opus 117 turns, 3,108,539 ms, $10.95 reported. |
 | M214 | examples for the action and the two singular ranks | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 10:45, 5 h | RUNNING. [Brief](../../swarm/M214/BRIEF.md). Prove the witnesses for 05–07. |
 | M216 | physical moments at rank zero | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-14 10:58, 5 h | RUNNING. [Brief](../../swarm/M216/BRIEF.md). Prove 09 from the physical data and the rank and defect results. |
-| M217 | assembling circularity at rank zero | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 11:07, 5 h | ENDED. 11 assembled from 08–10. Witness proved. Integration pending. Opus 94 turns, 1,610,243 ms, $5.51 reported. |
+| M217 | assembling circularity at rank zero | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 11:07, 5 h | ENDED. [11 assembled from 08–10](../../swarm/M217/result.md). 09–10 open. Witness proved. Opus 94 turns, 1,610,243 ms, $5.51 reported. |
 | X182 | resonant bands and continuation at nonzero pairing | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 11:09, 5 h | REVIEWING. Drafts 32–33 and witnesses at 13d1674. Astra 16,588,736 tokens. Fable 5.2 xhigh since 11:34. |
 | M219 | coefficient equations for periodic rigidity | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 11:20, 5 h | RUNNING. [Brief](../../swarm/M219/BRIEF.md). Prove the three algebraic coefficient claims for 10, using M218 where applicable. |
 | M221 | the local power rule over a finite function field | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 11:37, 5 h | RUNNING. [Brief](../../swarm/M221/BRIEF.md). Prove the local power rule in 10 with the finite generation hypothesis. |

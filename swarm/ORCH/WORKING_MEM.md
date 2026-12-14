@@ -77,9 +77,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–08 and 31. Witnesses 01–04, 08, 10, 41 (two) and 43 proved.
-  Ordinary check PASS, 7,468 declarations on 1349db7. Six-kernel checks
-  passed 01–06, 08, 31 and all nine witnesses so far. See their evidence files.
+- Proved 01–08 and 31. Witnesses 01–04, 08, 10, 11, 41 (two) and 43 proved.
+  Ordinary check PASS, 7,544 declarations on 1cb7a0f. Six-kernel checks
+  passed 01–06, 08, 31 and the first nine witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -183,7 +183,10 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M216 started 2026-12-14 10:58 EST. Opus xhigh, 2-3, 4 GB, 5 h, worktree. physical moments at rank zero. Prove 09 from the physical data and the rank and defect results.
 
-- M217 finished at 1105bc5. 11 assembled from 08–10. Witness proved. Integration pending.
+- M217 merged a5b561e. Assembly 11 from 08–10, witness proved.
+  Checked in job 33071447 at 1cb7a0f. Four remaining premises for 11,
+  namely 09 and three lemmas for 10. See result on the flat case.
+  M224 for witness 09, M225 for 12, M226 for 16.
 
 - X182 in review. Drafts 32–33 and witnesses at 13d1674. Astra 16,588,736 tokens. Fable 5.2 xhigh since 11:34. 5 draft files.
 
@@ -339,4 +342,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X186 (Astra), M224 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X186 (Astra), M227 (Claude), S7 (strategy agents), Q6 (checking agents).
