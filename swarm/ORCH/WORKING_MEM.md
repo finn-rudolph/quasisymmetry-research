@@ -100,7 +100,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   writer 9ac9370, 15 draft rows, 04–07 and witnesses. Preserve X173 and M190
   in the register on merge. Use the combined register for the final check.
 
-- M194 started 2026-12-14 02:47 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. the angular defect argument on a given action. Proof of companion 03 on the frozen definitions, including zero speed.
+- M194 Opus xhigh 8–11 (4 GB), 03 proved. Resumed 03:25 with 253 minutes
+  after the merged worktree at 741cc3e (swarm 9839aac) failed the axioms
+  import on Vector3 and FrenetCross. Recheck both 03 and 08 before merging.
 
 - M195 merged bed5052. Companion 08 and witness proved. Integrated check PASS,
   1,531 declarations. Replayed with all six kernels, 315.71 s. Use
