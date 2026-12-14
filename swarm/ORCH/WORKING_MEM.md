@@ -236,6 +236,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M223 started 2026-12-14 13:28 EST. Opus xhigh, 0-1, 4 GB, 5 h, worktree. the shear flow examples for magnetic time analyticity. Prove the witness of 31 with arbitrary smooth shear profiles and first spatial variations.
 
+- M231–M233 reserved for the three remaining inputs 13–15 of 16.
+  Use M228 when preparing subsequent rank one examples.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
@@ -394,4 +397,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X187 (Astra), M231 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X187 (Astra), M234 (Claude), S7 (strategy agents), Q6 (checking agents).
