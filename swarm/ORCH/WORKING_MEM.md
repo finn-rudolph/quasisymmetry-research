@@ -344,7 +344,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M245 started 2026-12-14 16:50 EST. Opus xhigh, 0-1, 4 GB, 5 h, worktree. the low degree identities for 14. Prove row20_identity and row32_identity from the rank one disk recurrence.
 
-- M246 started 2026-12-14 16:51 EST. Opus xhigh, 2-3, 4 GB, 5 h, worktree. the definite Boozer disk. Construct the normalized disk for 17 on the given small leaves.
+- M246 proof review of cce3bba since 18:42. 17 reduced to exists_local_disk. Opus 215 turns, 6,567,802 ms, $19.97 reported.
 
 - M247 proved all X154 identities (2)–(7) at 36235b3. Combined at d835009,
   checking in job 33108748.
