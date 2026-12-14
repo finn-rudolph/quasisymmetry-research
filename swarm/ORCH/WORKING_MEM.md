@@ -238,10 +238,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - ORCH/cold job 33058341 at 3a42ddd passed, 1,587 s. See benchmarks.md.
   Built tree in out/ORCH/cold/run-33058341.1zOS6Eg2. Keep for M209.
-  M209/memspeed first setup failed. M209/mem2 jobs in JOBS.md from
-  08:24 use the same eabd0e7 with the corrected version query,
-  using in/M209-eabd0e7 with that build. Get the stripped Slurm outputs
-  and the per-file logs from out/M209/mem2 to the M209 worktree.
+  M209/mem2 completed, 17/19 passed. Two OOM at low caps. Sent all
+  115 stripped logs to M209. Ignore split_8 wall time for comparisons.
   Same-node control 33059898 passed, totals in benchmarks.md. M209 has
   the 30 per-file logs in swarm/M209/scratch/paired and a note in INBOX.
   M209/fastcmp and fastone first setup failed before measurements
