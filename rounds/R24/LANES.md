@@ -1,4 +1,4 @@
-Last updated 2026-12-14 15:59 by the orchestrator
+Last updated 2026-12-14 16:00 by the orchestrator
 
 # Round 24: lanes
 
@@ -36,8 +36,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 - **Start rotation from one isodynamic torus.** Check [the referee’s argument](../../swarm/X186/review/one_leaf.md) for an infinitely flat isodynamic torus of revolution in a QS collar. At finite transverse order it is open whether one such torus suffices. No such input is needed in a filling.
 
 ## Lanes
-
-M241 reserved for [the circular axis implication of 40](../../swarm/M241/BRIEF.md), Opus xhigh.
 
 Next free IDs: M242 (Claude), X187 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
@@ -118,3 +116,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M237 | the assembly of angular rigidity | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 15:28, 5 h | ENDED. 41 assembled with open antecedents. Integration pending. Opus 61 turns, 1,336,980 ms, $3.69 reported. |
 | M239 | the force-free multiplier and joint conclusion | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 15:52, 5 h | RUNNING. [Brief](../../swarm/M239/BRIEF.md). Prove 43 and the full implication of 44 from 41–43 with each antecedent explicit. |
 | M240 | the resonant band in 32 | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 15:58, 5 h | RUNNING. [Brief](../../swarm/M240/BRIEF.md). Prove the fixed line, current and pressure conclusions throughout a connected open band. |
+| M241 | rotation near a circular magnetic axis | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 16:00, 5 h | RUNNING. [Brief](../../swarm/M241/BRIEF.md). Derive 40 from the resonance and three rank cases, including the normal orientation and the entire tube. |
