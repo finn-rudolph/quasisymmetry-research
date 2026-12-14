@@ -88,7 +88,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–08, 10 and 31. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 12,218 declarations on 4ffe64a. Six-kernel checks
+  Ordinary check PASS, 12,327 declarations on 6bac875. Six-kernel checks
   passed 01–08, 10, 31 and twenty-three of twenty-five proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
@@ -294,7 +294,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   Replay of both 09 and 39 quartic examples in job 33099653.
 
 - M238 accepted f90418e. Combined at 6bac875,
-  checking in job 33099683. PreferredPlane_meridian
+  passed job 33099683, merged 40f3437. PreferredPlane_meridian
   remains for 42. The review checks the planar proof and winding change.
 
 - M239 reserved for 43–44, M240 for 32, M241 for 40. Check that 39 remains independent of 40 and that 35 remains independent of 40–41.
@@ -314,7 +314,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - M240 started 2026-12-14 15:58 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. the resonant band in 32. Prove the fixed line, current and pressure conclusions throughout a connected open band.
 
 - M241 assembled 40 from 06, 08, 32, 33, 36–39 at 7725c75. Combined at 6bac875,
-  checking in job 33099683.
+  passed job 33099683, merged 40f3437.
   Avoid imports of CircleTube from its six remaining inputs.
 
 - M247 reserved for the variation identities shared by 37–39. M248 reserved
@@ -323,7 +323,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   local build cache was refreshed from 33094929 after a checksum comparison
   and a matching source tree. Check reuse in the next proof worktrees.
 
-- M242 started 2026-12-14 16:37 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. the quartic terms of the moment equations. Prove both quartic contributions to the two remaining steps of 09.
+- M242 both quartic terms of 09 proved at 6459431. Integration pending at 381ab8c.
+  See result for first_moment_of_traceRest and second_moment_of_traceRest.
+  M243 will prove the two remaining geometric identities.
 
 - M243 started 2026-12-14 16:39 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. the geometric terms of the moment equations. Prove the geometric contributions separately from the quartic input in M242.
 
