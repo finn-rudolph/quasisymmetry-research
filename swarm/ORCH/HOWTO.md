@@ -327,3 +327,18 @@ See [the package guide](../../lean-pressure/README.md). Populate only
 When a lane runs in a worktree, put its absolute checkout root on one line in
 `swarm/.state/<ID>.worktree` in the main checkout. Status and the watcher
 then read the lane's own notes.
+
+For a fresh lane put the brief in `swarm/<ID>/BRIEF.md`, add and commit the
+RUNNING row using `worktree, Astra xhigh, 0-3, 3 GB` (or the assigned cores,
+memory and model) and `YYYY-MM-DD HH:MM, 4 h`. Run
+`swarm/ORCH/pressure_lane.sh <ID>` once from the main checkout. This prepares
+a worktree and a private copy-on-write cache. An X lane writes statements
+and hands off automatically to a fresh two-turn Fable reviewer. An M lane
+writes proofs under the ordinary proof review criteria. For a stopped or
+paused lane, check the launcher log and follow the existing resume procedure
+in that worktree. After a successful manual resumption of the statement
+writer, if no review has started, run `swarm/ORCH/pressure_review.sh <ID>`
+from the main checkout with the same SW_MEM_GB. Review the verdict, freeze
+only faithful statements and rerun the package check before merging. The
+launch scripts never freeze or merge. The integration test
+`swarm/ORCH/test_pressure_lane.sh` uses fake CLIs in a disposable checkout.

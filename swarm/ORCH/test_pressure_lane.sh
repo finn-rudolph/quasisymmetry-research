@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+# Integration test with stand-ins for the two agent CLIs. No calls to models.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/../.."
+src=$PWD
+temp=$(mktemp -d "$PWD/swarm/.state/pressure-test.XXXXXXXX")
+trap 'rm -rf -- "$temp"' EXIT
+export HOME=$temp PATH=$temp/bin:/usr/bin:/bin
+mkdir -p "$temp"/{bin,checkout}
+cd "$temp/checkout"
+mkdir -p rounds/R24 swarm/{.state,ORCH,X1,M2} lean-pressure/.lake/packages lean
+cp "$src"/swarm/ORCH/pressure_{lane,review}.sh swarm/ORCH/
+cp "$src/swarm/sw" swarm/sw
+cp "$src/lean/"{check.py,check.sh} lean/
+ln -s ../lean/check.py lean-pressure/check.py
+ln -s ../lean/check.sh lean-pressure/check.sh
+cp "$src/lean-pressure/lakefile.toml" lean-pressure/
+echo R24 >rounds/CURRENT
+echo test >swarm/X1/BRIEF.md
+echo test >swarm/M2/BRIEF.md
+cat >rounds/R24/LANES.md <<'EOF'
+| ID | Problem | Setup | Started | State |
+| X1 | test | worktree, Astra xhigh, 0-3, 2 GB | today, 4 h | RUNNING. |
+| M2 | test | worktree, Opus xhigh, 0-3, 2 GB | today, 4 h | RUNNING. |
+EOF
+cat >swarm/ORCH/codex_lane.sh <<'EOF'
+#!/usr/bin/env bash
+set -eu
+test "$CODEX_EFFORT" = xhigh
+test "$CODEX_MODEL" = gpt-6.3-astra
+echo writer >swarm/.state/codex_X1.log
+cd "$CODEX_WORKTREE"
+mkdir -p lean-pressure/QS/Statements
+printf 'module\n-- hidden source\ndef Test : Prop := True\n' >lean-pressure/QS/Statements/Test.lean
+echo complete >swarm/X1/result.md
+git add -- lean-pressure/QS/Statements/Test.lean swarm/X1/result.md
+git commit -qm written
+EOF
+cat >swarm/ORCH/claude_lane.sh <<'EOF'
+#!/usr/bin/env bash
+set -eu
+test "$CLAUDE_EFFORT" = xhigh
+test "$CLAUDE_MODEL" = claude-opus-5-5
+test -f "$CLAUDE_WORKTREE/swarm/M2/BRIEF.md"
+echo proof >swarm/.state/claude_M2.log
+EOF
+cat >"$temp/bin/claude" <<'EOF'
+#!/usr/bin/env bash
+set -eu
+[[ $* == *"claude-fable-5-2 --effort xhigh"* ]]
+p=swarm/X1/review
+if [[ $* == *--session-id* ]]; then
+  grep -q 'def Test' "$p/blind/QS/Statements/Test.lean"
+  if grep -q 'hidden source' "$p/blind/QS/Statements/Test.lean"; then exit 1; fi
+  echo reconstructed >"$p/back_translation.md"
+else
+  [[ $* == *--resume* && -s $p/back_translation.md ]]
+  echo reviewed >swarm/X1/REVIEW.md
+fi
+echo '{"type":"result","is_error":false}'
+EOF
+cat >"$temp/bin/systemd-run" <<'EOF'
+#!/usr/bin/env bash
+while [[ $# -gt 0 && $1 != taskset ]]; do shift; done
+[[ $# -gt 0 ]] || exit 0
+exec "$@"
+EOF
+chmod +x "$temp"/bin/* swarm/ORCH/*.sh
+git init -q -b swarm
+git config user.email tester@example.invalid
+git config user.name Tester
+git add -- swarm lean-pressure lean rounds
+git commit -qm initial
+echo 0-3 >swarm/.state/M2.cores
+if swarm/ORCH/pressure_lane.sh X1 >/dev/null 2>&1; then echo 'missed core collision'; exit 1; fi
+sed -i 's/Opus xhigh, 0-3/Opus xhigh, 4-7/' rounds/R24/LANES.md
+git commit -qm setup -- rounds/R24/LANES.md
+printf '4-7\n' >swarm/.state/M2.cores
+swarm/ORCH/pressure_lane.sh X1
+for i in {1..15}; do
+  if grep -qs 'launcher exits' swarm/.state/claude_referee_X1.log; then break; fi
+  sleep 1
+done
+cat swarm/.state/X1.launcher.log swarm/.state/claude_referee_X1.log
+grep -q 'review ready at' swarm/.state/claude_referee_X1.log
+swarm/sw status --tsv | grep 'worktree.*X1/NOTES.md'
+swarm/ORCH/pressure_lane.sh M2
+grep -q proof swarm/.state/claude_M2.log
+echo PASS
