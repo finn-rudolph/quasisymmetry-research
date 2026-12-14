@@ -18,9 +18,11 @@ open QS QS.Cert QS.PressureInput
 
 noncomputable section
 
+-- The evaluation recurses deeper than the default `maxRecDepth` (512): "(kernel) deep recursion detected".
+set_option maxRecDepth 1000000 in
 /-- **(open: kernel evaluation above 4 GB).** The component `N` of `W d F` modulo `u²` agrees with the literal
 table. Replay: `lean-pressure/cert/M213/StagePvWN.lean`. -/
-theorem pvWN_check : eqvO (comp (wPv a4L b4L) 0) wvNL = true := sorry
+theorem pvWN_check : eqvO (comp (wPv a4L b4L) 0) wvNL = true := by decide +kernel
 
 end
 

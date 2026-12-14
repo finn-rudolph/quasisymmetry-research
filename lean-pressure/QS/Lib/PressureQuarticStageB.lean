@@ -16,9 +16,14 @@ open QS QS.Cert QS.PressureInput
 
 noncomputable section
 
+-- The evaluation recurses deeper than the default `maxRecDepth` (512): "(kernel) deep recursion detected".
+set_option maxRecDepth 1000000 in
+-- The kernel evaluation of `b4` takes about 232 s and 29 GB on the cluster (job 33062416); the default
+-- `maxHeartbeats` (200000) stops it with "(kernel) deterministic timeout" (ORCH 09:12, 09:21).
+set_option maxHeartbeats 4000000 in
 /-- **Stage `b4`.** The Jacobian correction of `beforeFree d 4 (shape d 3)`, given `a4L`, agrees with the literal
 `b4L`. Replay: `lean-pressure/cert/M213/StageB.lean`. -/
-theorem b4_check : eqvO (bStage a4L) b4L = true := sorry
+theorem b4_check : eqvO (bStage a4L) b4L = true := by decide +kernel
 
 end
 

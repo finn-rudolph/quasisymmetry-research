@@ -16,9 +16,11 @@ open QS QS.Cert QS.PressureInput
 
 noncomputable section
 
+-- The evaluation recurses deeper than the default `maxRecDepth` (512): "(kernel) deep recursion detected".
+set_option maxRecDepth 1000000 in
 /-- **Stage `a4`.** The longitudinal correction of `beforeFree d 4 (shape d 3)` recomputed from the frozen operations
 agrees with the literal `a4L`. Replay: `lean-pressure/cert/M213/StageA.lean`. -/
-theorem a4_check : eqvO aStage a4L = true := sorry
+theorem a4_check : eqvO aStage a4L = true := by decide +kernel
 
 end
 
