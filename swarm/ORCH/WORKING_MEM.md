@@ -27,6 +27,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - Separate Astra overview (user request, not a lane) in
   rounds/R24/Q1_proof_overview/Q1_proof_overview.tex. Five pages checked with
   two pdfLaTeX passes. PDF available locally, ignored by git.
+- X170 launch 2026-12-13 20:56 (Astra persistent). See R24 LANES and paired referee log.
 - Last merge 7ed0637. Prior summary and corrections in rounds/R23/RESULTS.md
   and RESULTS_REVIEW.md. Record prospective lanes in R24 LANES.
 
