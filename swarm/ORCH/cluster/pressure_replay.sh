@@ -13,6 +13,8 @@ cache=$base/run-$3-$4
 out=$PWD/../out/ORCH/replay$id/run-$SLURM_JOB_ID-${SLURM_RESTART_COUNT:-0}
 tarfile=$PWD/../in/ORCH-$id-$rev.tar
 prepare=$PWD/swarm/ORCH/pressure_replay_inputs.py
+export COMPARATOR_BWRAP=$PWD/swarm/ORCH/final/bwrap_noclearenv.sh
+test -x "$COMPARATOR_BWRAP"
 grep -Fqx "Integrated check $id $rev passed." "$base/slurm-$3.out"
 grep -qx '  PASS' "$cache/check.log"
 test "$(git get-tar-commit-id <"$tarfile")" = "$rev"
@@ -21,6 +23,8 @@ mkdir "$out"
 printf '%s\n' "$rev" >"$out/revision"
 echo "Replay $id $rev, attempt $(basename "$out"), targets $*"
 cd "$out"
+mkdir tmp
+export TMPDIR=$PWD/tmp
 mkdir project
 tar -xf "$tarfile" -C project
 cd project
