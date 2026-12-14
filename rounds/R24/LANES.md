@@ -1,4 +1,4 @@
-Last updated 2026-12-14 11:04 by the orchestrator
+Last updated 2026-12-14 11:07 by the orchestrator
 
 # Round 24: lanes
 
@@ -100,6 +100,6 @@ this table: the ID in the first column, the State in the last, starting with END
 | M215 | defect estimates at a singular axis | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 09:48, 5 h | RUNNING. [Brief](../../swarm/M215/BRIEF.md). Prove 07 for the two singular ranks, retaining the full derivative estimates. |
 | X181 | the definite branch and its circular axis | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 09:59, 5 h | REVIEWING. Drafts 29–30 and witnesses at f402d1f. Astra 15,191,085 tokens. Fable 5.2 xhigh since 10:14. |
 | M220 | reducing the cost of the quartic proofs | worktree, Opus xhigh, 12-13, 5 GB | 2026-12-14 10:03, 5 h | RUNNING. [Brief](../../swarm/M220/BRIEF.md). Optimize the M213 checks. Use cluster measurements for the large cases. |
-| M218 | extension of the valuation at infinity | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 10:14, 5 h | RUNNING. [Brief](../../swarm/M218/BRIEF.md). Prove the pole existence lemma required twice by 10. |
+| M218 | extension of the valuation at infinity | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 10:14, 5 h | ENDED. Pole existence proved. Integration pending. Opus 117 turns, 3,108,539 ms, $10.95 reported. |
 | M214 | examples for the action and the two singular ranks | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 10:45, 5 h | RUNNING. [Brief](../../swarm/M214/BRIEF.md). Prove the witnesses for 05–07. |
 | M216 | physical moments at rank zero | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-14 10:58, 5 h | RUNNING. [Brief](../../swarm/M216/BRIEF.md). Prove 09 from the physical data and the rank and defect results. |
