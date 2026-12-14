@@ -3,6 +3,7 @@ module
 public import QS.Defs.Space
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.Gradient.Basic
+import QS.Lib.FrenetCross
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.FDeriv.WithLp
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
@@ -21,7 +22,12 @@ for the divergence, `div (X × Y)`, `curl ∇f = 0` and `div curl X = 0`.
 
 Provenance: written for the pressure project from `QS/Defs/Space.lean` and Mathlib only. The vacuum
 library `lean/QS/Lib/GradientCross.lean` (imports a vacuum witness module) was not ported; the
-identities here are re-derived from the frozen definitions. -/
+identities here are re-derived from the frozen definitions.
+
+Shared with companion 08 (lane M195): `cross_swap`, `inner_cross_self_left` and
+`inner_cross_self_right` are taken from `QS/Lib/FrenetCross.lean` (Space and Mathlib only), not
+redeclared. The left triple product `(a × b) × c` is `cross_cross_eq_left` here, distinct from
+FrenetCross's `cross_cross_eq` for `u × (v × w)`. -/
 
 public section
 
@@ -84,23 +90,15 @@ theorem E3.endo_apply_eq (D : E3 →L[ℝ] E3) (v : E3) (i : Fin 3) :
 
 /-! ### Vector algebra -/
 
-theorem cross_cross_eq (a b c : E3) : cross (cross a b) c = inner ℝ a c • b - inner ℝ b c • a := by
+/-- The left triple product `(a × b) × c = ⟨a, c⟩ b - ⟨b, c⟩ a`. -/
+theorem cross_cross_eq_left (a b c : E3) :
+    cross (cross a b) c = inner ℝ a c • b - inner ℝ b c • a := by
   apply E3.ext3 <;>
     simp only [cross_apply_zero, cross_apply_one, cross_apply_two, inner_eq_sum3,
       PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul] <;> ring
 
-theorem inner_cross_self_left (a b : E3) : inner ℝ a (cross a b) = 0 := by
-  simp only [inner_eq_sum3, cross_apply_zero, cross_apply_one, cross_apply_two]; ring
-
-theorem inner_cross_self_right (a b : E3) : inner ℝ b (cross a b) = 0 := by
-  simp only [inner_eq_sum3, cross_apply_zero, cross_apply_one, cross_apply_two]; ring
-
 theorem inner_cross_eq (a b c : E3) : inner ℝ (cross a b) c = inner ℝ a (cross b c) := by
   simp only [inner_eq_sum3, cross_apply_zero, cross_apply_one, cross_apply_two]; ring
-
-theorem cross_swap (a b : E3) : cross b a = -cross a b := by
-  apply E3.ext3 <;>
-    simp only [cross_apply_zero, cross_apply_one, cross_apply_two, PiLp.neg_apply] <;> ring
 
 theorem cross_smul_left (c : ℝ) (a b : E3) : cross (c • a) b = c • cross a b := by
   apply E3.ext3 <;>
@@ -138,8 +136,8 @@ theorem cross_zero_left (a : E3) : cross 0 a = 0 := by
 theorem smul_of_inner_eq_zero {v B K : E3} (hB : inner ℝ v B = 0) (hK : inner ℝ v K = 0) :
     ‖cross B K‖ ^ 2 • v = inner ℝ v (cross B K) • cross B K := by
   have hvn : cross v (cross B K) = 0 := by
-    rw [cross_swap, cross_cross_eq, real_inner_comm v B, real_inner_comm v K, hB, hK]; simp
-  have h := cross_cross_eq v (cross B K) (cross B K)
+    rw [cross_swap, cross_cross_eq_left, real_inner_comm v B, real_inner_comm v K, hB, hK]; simp
+  have h := cross_cross_eq_left v (cross B K) (cross B K)
   rw [hvn, cross_zero_left, real_inner_self_eq_norm_sq] at h
   rw [sub_eq_zero.1 h.symm]
 

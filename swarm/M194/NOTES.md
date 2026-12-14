@@ -1,15 +1,20 @@
-STATUS 03:22 | now: done, result written | since last: QS.AngularDefect.proof proved (propext, Classical.choice, Quot.sound), check.sh PASS | next: none
+STATUS 03:30 | now: done | since last: name clashes with M195 FrenetCross resolved (3 reused, cross_cross_eq -> cross_cross_eq_left); check.sh PASS with 03 and 08 proved | next: none
 
 # M194 notes
 
 `QS.AngularDefect` (companion 03) is proved in `lean-pressure/QS/Proofs/AngularDefect.lean` with no
-`sorry`. See [result.md](result.md) for the report.
+`sorry`. See [result.md](result.md) for the report; the first pass is kept in first_pass.md.
+
+Integration with companion 08 (M195): `cross_swap`, `inner_cross_self_left/right` come from
+`QS/Lib/FrenetCross.lean`; my left triple product is `cross_cross_eq_left`. To find clashes between
+libraries, intersect the declaration names of two environments (my modules vs every other module);
+a per-module build does not catch them, only the audit's combined import.
 
 ## Files (dependency order)
 
 | File | Content |
 |---|---|
-| `QS/Lib/Vector3.lean` | components of `cross`, `curl`, `divergence`; triple products; `cross_cross_eq`; curl as antisymmetric derivative; `divergence_add/smul/cross/congr`; `curl_gradient_eq_zero`; `divergence_curl_eq_zero`; regularity of `curl`, `gradient`, `cross` |
+| `QS/Lib/Vector3.lean` | components of `cross`, `curl`, `divergence`; triple products; `cross_cross_eq_left`; curl as antisymmetric derivative; `divergence_add/smul/cross/congr`; `curl_gradient_eq_zero`; `divergence_curl_eq_zero`; regularity of `curl`, `gradient`, `cross` |
 | `QS/Lib/PeriodicMean.lean` | `integral_period_shift`; `integral_eq_of_hasDerivAt_period` (integration by parts over a period); `hasDerivAt_weighted_shift` |
 | `QS/Lib/LevelDeriv.lean` | `exists_level_curve` (1D inverse function theorem); `level_deriv_eq`: a function constant on levels of a regular `s` has `dp(∇s)/|∇s|²` constant on each level |
 | `QS/Proofs/AngularDefectFlow.lean` | `IsFreeCircleAction.*`: invariance, period, chain rule for invariant functions, variational equation `hasDerivAt_fderiv_apply`, `hasDerivAt_pullback_form`, smoothness and derivatives of orbit integrals |

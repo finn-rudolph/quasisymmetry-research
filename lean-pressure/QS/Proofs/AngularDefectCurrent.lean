@@ -2,6 +2,7 @@ module
 
 public import QS.Defs.ActionAverage
 import QS.Lib.Vector3
+import QS.Lib.FrenetCross
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.ContDiff.Operations
@@ -75,7 +76,7 @@ theorem IsEquilibrium.curl_eq (hE : IsEquilibrium U B p) (hx : x ∈ U) :
   have hF := hE.strengthSq_pos hx
   have key : strengthSq B x • curl B x =
       inner ℝ (curl B x) (B x) • B x + cross (B x) (gradient p x) := by
-    rw [← hE.balance x hx, cross_swap (cross (curl B x) (B x)) (B x), cross_cross_eq,
+    rw [← hE.balance x hx, cross_swap (B x) (cross (curl B x) (B x)), cross_cross_eq_left,
       real_inner_self_eq_norm_sq]
     unfold strengthSq
     abel
@@ -114,7 +115,7 @@ theorem IsEquilibrium.fderiv_parallelCurrentCoeff (hE : IsEquilibrium U B p) (hx
     divergence_smul dlam dB, divergence_smul dFi dC, divergence_cross dB dgp,
     curl_gradient_eq_zero hp2, hE.solenoidal x hx] at hdiv0
   have hpJ : inner ℝ (gradient p x) (curl B x) = 0 := by
-    rw [← hE.balance x hx, real_inner_comm]; exact inner_cross_self_left _ _
+    rw [← hE.balance x hx]; exact inner_cross_self_left _ _
   have hinv : fderiv ℝ (fun y => (strengthSq B y)⁻¹) x (cross (B x) (gradient p x)) =
       -(strengthSq B x ^ 2)⁻¹ * fderiv ℝ (strengthSq B) x (cross (B x) (gradient p x)) := by
     have h := (hasDerivAt_inv hF.ne').comp_hasFDerivAt x dF.hasFDerivAt

@@ -2,6 +2,7 @@ module
 
 public import QS.Defs.ActionAverage
 import QS.Lib.Vector3
+import QS.Lib.FrenetCross
 import QS.Lib.PeriodicMean
 import QS.Proofs.AngularDefectFlow
 import QS.Proofs.AngularDefectCurrent
@@ -441,7 +442,7 @@ theorem fderiv_parallelCurrentCoeff_regular (hB : IsRegularBand V B p s I)
   have hBK : cross (B y) (K y) = a (s y) • n := by
     rw [← hR.primitive.gradient_eq y hy, hR.speed y hy]
   have hpB : inner ℝ (gradient p y) (B y) = 0 := by
-    rw [← hE.balance y hy, real_inner_comm]; exact inner_cross_self_right _ _
+    rw [← hE.balance y hy]; exact inner_cross_self_right _ _
   have hpK : inner ℝ (gradient p y) (K y) = 0 := by
     rw [← fderiv_eq_inner_gradient]; exact pressure_deriv_generator hB hR hy
   have h' : (a (s y) ^ 2 * ‖n‖ ^ 2) • gradient p y =
@@ -458,7 +459,7 @@ theorem fderiv_parallelCurrentCoeff_regular (hB : IsRegularBand V B p s I)
           field_simp
   have hcr : a (s y) • cross (B y) n = angularPairing B K y • B y - strengthSq B y • K y := by
     have hd := hR.decomposition y hy
-    rw [hR.pairing y hy, hd, cross_swap n (B y), smul_neg]
+    rw [hR.pairing y hy, hd, cross_swap (B y) n, smul_neg]
     abel
   have hX : fderiv ℝ (strengthSq B) y (cross (B y) n) =
       angularPairing B K y * fderiv ℝ (strengthSq B) y (B y) / a (s y) := by
