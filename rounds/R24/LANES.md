@@ -1,4 +1,4 @@
-Last updated 2026-12-14 10:32 by the orchestrator
+Last updated 2026-12-14 10:45 by the orchestrator
 
 # Round 24: lanes
 
@@ -94,7 +94,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | M213 | the quartic input for C₄₃ | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-14 07:46, 5 h | ENDED. [Last quartic input proved](../../swarm/M213/result.md). [Cluster check](cluster_out/M213_full_check/full_check_33064148.txt) and workstation check passed. Opus 373 turns, 6,763,370 ms, $27.67 cumulative reported. |
 | M210 | analyticity in magnetic time | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 07:47, 5 h | ENDED. [31 proved](../../swarm/M210/result.md). [All six replays passed](../../swarm/M210/evidence/replay.txt). Opus 357 turns, 7,846,536 ms, $31.76 reported. |
 | X180 | the independent clock | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 09:07, 5 h | ENDED. [27–28 and witnesses faithful](../../swarm/X180/REVIEW.md). Five files frozen. Astra 11,506,376 tokens. Fable 5.2 xhigh 106 turns, 2,002,229 ms, $17.06 cumulative reported. |
-| M211 | the transverse Hessian ranks | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 09:10, 5 h | RUNNING. [Brief](../../swarm/M211/BRIEF.md). Prove 06 from the extended action and the primitive representation. |
+| M211 | the transverse Hessian ranks | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 09:10, 5 h | ENDED. [06 proved](../../swarm/M211/result.md). Opus 208 turns, 5,112,596 ms, $23.05 reported. |
 | M215 | defect estimates at a singular axis | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 09:48, 5 h | RUNNING. [Brief](../../swarm/M215/BRIEF.md). Prove 07 for the two singular ranks, retaining the full derivative estimates. |
 | X181 | the definite branch and its circular axis | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 09:59, 5 h | REVIEWING. Drafts 29–30 and witnesses at f402d1f. Astra 15,191,085 tokens. Fable 5.2 xhigh since 10:14. |
 | M220 | reducing the cost of the quartic proofs | worktree, Opus xhigh, 12-13, 5 GB | 2026-12-14 10:03, 5 h | RUNNING. [Brief](../../swarm/M220/BRIEF.md). Optimize the M213 checks. Use cluster measurements for the large cases. |

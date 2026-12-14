@@ -77,8 +77,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–05, 08 and 31. Witnesses 01–04, 08, 10, 41 (two) and 43 proved.
-  Ordinary check PASS, 6,925 declarations on 2815c45. Six-kernel checks
+- Proved 01–06, 08 and 31. Witnesses 01–04, 08, 10, 41 (two) and 43 proved.
+  Ordinary check PASS, 7,114 declarations on 62d64dc. Six-kernel checks
   passed 01–05, 08, 31 and all nine witnesses so far. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
@@ -98,7 +98,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M199 merged 09213fe. Force-free example of 43 proved with the field
   scaled by 1/4 to get unit speed. All six replays passed in 414.48 s.
-  Next M214 for witnesses, M216 and M217 for
+  Next M216 and M217 for
   09 and 11. X181 for 29–30. X182–185 cover 32–40.
 
 - M201 merged 7b6b161. Smooth model follows from data of 19, no new
@@ -161,7 +161,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   the zero-norm subcase in c85d154f is empty under independence in a
   real Taylor germ. At close add this qualification. No revocation.
 
-- M211 started 2026-12-14 09:10 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. the transverse Hessian ranks. Prove 06 from the extended action and the primitive representation.
+- M211 merged 62d64dc. The transverse ranks, zero-rank estimates,
+  linear return and signed label are proved. See the even profile lemma.
 
 - M215 started 2026-12-14 09:48 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. defect estimates at a singular axis. Prove 07 for the two singular ranks, retaining the full derivative estimates.
 
