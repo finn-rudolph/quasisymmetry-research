@@ -288,7 +288,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M239 reserved for 43–44, M240 for 32, M241 for 40. Check that 39 remains independent of 40 and that 35 remains independent of 40–41.
 
-- M237 started 2026-12-14 15:28 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. the assembly of angular rigidity. Prove 41 from the three rank cases and the propagation and circular axis statements, with explicit antecedents.
+- M237 conditional assembly of 41 at 490d541. Both routes checked from
+  inputs. Integration pending. Keep the distinction between the proved
+  implication and the open 41.
 
 ## Round 23
 
