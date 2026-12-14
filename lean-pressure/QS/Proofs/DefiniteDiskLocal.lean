@@ -5,6 +5,7 @@ import QS.Proofs.DefiniteDiskScale
 import QS.Proofs.DefiniteDiskLevels
 import QS.Proofs.DefiniteDiskTopology
 import QS.Proofs.PrimitiveRankLabel
+import QS.Proofs.AxialStrengthAxis
 import QS.Lib.Vector3
 import QS.Lib.FrenetCross
 import Mathlib.Analysis.Calculus.ContDiff.Comp
@@ -24,6 +25,7 @@ data of 05 and the signed label of 06:
 * `g X_l = K(X)` (`generator_of`): differentiate `X(l + gt, z) = Φ_t X(l, z)` at `t = 0`;
 * `d(Ψ∘X) = w(ψ)(u du + v dv)` (`primitive_of`): `∇Ψ = B × K = (g/S) W × X_l`;
 * the axis is all of `Γ` once one axis point is (`core_of`), by the orbit clause of 05;
+* the axis has positive curvature (`curvature_of`): it is a field line in arclength;
 * `ε w > 0` on `[0, δ)` (`sign_of`): `w` has no zero, so one sign; the other sign would make
   `ε(Ψ - Ψ₀)` negative on small levels, against the signed label of 06.
 
@@ -49,7 +51,6 @@ structure IsLocalDisk (U Γ : Set E3) (B : E3 → E3) (p : E3 → ℝ) (Φ : ℝ
   base : d.X (0, 0) ∈ Γ
   action : ∀ z ∈ d.disk, ∀ l t : ℝ, d.X (l + d.g * t, z) = Φ t (d.X (l, z))
   unit_speed : ∀ l : ℝ, ‖deriv d.axis l‖ = 1
-  curvature_pos : ∀ l : ℝ, 0 < Frenet.curvature d.axis l
   smooth_strength : ContDiffOn ℝ ∞ d.b d.disk
   strength_pos : ∀ z ∈ d.disk, 0 < d.b z
   linear_strength : ∀ z : ℝ × ℝ, fderiv ℝ d.b 0 z = κ * z.1
@@ -133,6 +134,44 @@ theorem core_of (hδ : 0 < d.δ) (hg : 0 < d.g) (hbase : d.X (0, 0) ∈ Γ)
     refine ⟨d.g * t, ?_⟩
     show d.X (d.g * t, 0) = Φ t (d.X (0, 0))
     rw [← haction 0 (zero_mem_disk hδ) 0 t, zero_add]
+
+/-- On the axis `X_l = B/|B|`, so the axis is a field line in arclength and its Frenet curvature
+is the length of the field-line curvature vector, positive by 05. -/
+theorem curvature_of (hF : IsAngularFilling U Γ B p s I)
+    (hC : HasCoreData U Γ B p s I Φ K Ψ A a F₀ A₀ Ψ₀)
+    (hX : ContDiffOn ℝ ∞ d.X d.domain) (hδ : 0 < d.δ) (himg : d.X '' d.domain ⊆ U)
+    (hcore : Set.range d.axis = Γ)
+    (hcon : ∀ y ∈ d.domain, B (d.X y) = (d.S y)⁻¹ • d.W y) (hpos : ∀ y ∈ d.domain, 0 < d.S y)
+    (hunit : ∀ l : ℝ, ‖deriv d.axis l‖ = 1) (l : ℝ) : 0 < Frenet.curvature d.axis l := by
+  have hE := hF.equilibrium
+  have hderiv : ∀ l : ℝ, deriv d.axis l = d.Xl (l, 0) := fun l =>
+    (hasDerivAt_axis hX hδ l).deriv
+  have hT : ∀ l : ℝ, deriv d.axis l = fieldTangent B (d.axis l) := by
+    intro l
+    have hm := axis_mem_domain hδ l
+    have hB : B (d.axis l) = (d.S (l, 0))⁻¹ • d.Xl (l, 0) := by
+      show B (d.X (l, 0)) = _
+      rw [hcon _ hm]
+      congr 1
+      simp [W]
+    have hn : ‖d.Xl (l, 0)‖ = 1 := by rw [← hderiv]; exact hunit l
+    have hSi : 0 < (d.S (l, 0))⁻¹ := inv_pos.2 (hpos _ hm)
+    rw [fieldTangent, hB, norm_smul, hn, mul_one, Real.norm_eq_abs, abs_of_pos hSi, smul_smul,
+      inv_mul_cancel₀ hSi.ne', one_smul, hderiv]
+  have hxU : d.axis l ∈ U := himg ⟨(l, 0), axis_mem_domain hδ l, rfl⟩
+  have hxΓ : d.axis l ∈ Γ := hcore ▸ ⟨l, rfl⟩
+  have hBd : DifferentiableAt ℝ B (d.axis l) :=
+    (hE.field_smooth.differentiableOn (by simp)).differentiableAt (hE.isOpen.mem_nhds hxU)
+  have hTd := QS.Axial.differentiableAt_fieldTangent hBd (hE.nonzero _ hxU)
+  have hfun : deriv d.axis = fun l => fieldTangent B (d.axis l) := funext hT
+  have h2 : deriv (deriv d.axis) l = fieldCurvature B (d.axis l) := by
+    rw [hfun]
+    have := (hTd.hasFDerivAt.comp_hasDerivAt l (hasDerivAt_axis hX hδ l)).deriv
+    rw [← hderiv l, hT l] at this
+    exact this
+  show 0 < ‖deriv (deriv d.axis) l‖
+  rw [h2]
+  exact hC.curvature_pos _ hxΓ
 
 /-! ### The Jacobian -/
 
@@ -301,7 +340,9 @@ theorem sign_of (hF : IsAngularFilling U Γ B p s I)
 
 /-! ### From the local disk to the raw disk -/
 
-theorem isRawDisk_of_local (h : IsLocalDisk U Γ B p Φ κ d) : IsRawDisk U B p κ d where
+theorem isRawDisk_of_local (hF : IsAngularFilling U Γ B p s I)
+    (hC : HasCoreData U Γ B p s I Φ K Ψ A a F₀ A₀ Ψ₀) (h : IsLocalDisk U Γ B p Φ κ d) :
+    IsRawDisk U B p κ d where
   flux_pos := h.flux_pos
   g_pos := h.g_pos
   smooth := h.smooth
@@ -311,7 +352,8 @@ theorem isRawDisk_of_local (h : IsLocalDisk U Γ B p Φ κ d) : IsRawDisk U B p 
   closed_axis := closed_axis_of h.smooth h.flux_pos h.g_pos h.fibers h.unit_speed
   smooth_axis := smooth_axis_of h.smooth h.flux_pos
   unit_speed := h.unit_speed
-  curvature_pos := h.curvature_pos
+  curvature_pos := curvature_of hF hC h.smooth h.flux_pos h.image
+    (core_of h.flux_pos h.g_pos h.base h.action hC.orbit) h.contravariant h.positive h.unit_speed
   smooth_strength := h.smooth_strength
   strength_pos := h.strength_pos
   linear_strength := h.linear_strength
@@ -345,7 +387,7 @@ theorem rawCore_of_local (hF : IsAngularFilling U Γ B p s I)
     primitive_of hC.extended.primitive hF.equilibrium.isOpen h.smooth h.image hgen
       h.contravariant h.positive hy v
   exact ⟨hcore, h.action, hgen, hprim,
-    sign_of hF hC hsig (isRawDisk_of_local h) hcore hprim⟩
+    sign_of hF hC hsig (isRawDisk_of_local hF hC h) hcore hprim⟩
 
 /-- **Open.** The local construction of X162/geometry §4 and X164/audit §3 in the original units:
 a product section with `K = ∂_φ`, Morse coordinates with `Ψ - Ψ₀ = ε|z|²/2`, the angular
@@ -370,6 +412,6 @@ theorem exists_raw_core :
             ∃ (κ : ℝ) (d : BoozerDisk), 0 < κ ∧ IsRawDisk U B p κ d ∧ RawCore Γ Φ K Ψ ε d := by
   intro U Γ B p s I hF Φ K Ψ A a F₀ A₀ Ψ₀ ε hC hsig
   obtain ⟨κ, d, hκ, h⟩ := exists_local_disk U Γ B p s I hF Φ K Ψ A a F₀ A₀ Ψ₀ ε hC hsig
-  exact ⟨κ, d, hκ, isRawDisk_of_local h, rawCore_of_local hF hC hsig h⟩
+  exact ⟨κ, d, hκ, isRawDisk_of_local hF hC h, rawCore_of_local hF hC hsig h⟩
 
 end QS.DefiniteDisk
