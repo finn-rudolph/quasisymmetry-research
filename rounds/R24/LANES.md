@@ -1,4 +1,4 @@
-Last updated 2026-12-14 10:45 by the orchestrator
+Last updated 2026-12-14 10:58 by the orchestrator
 
 # Round 24: lanes
 
@@ -47,7 +47,13 @@ X185 reserved for [rotation at zero Hessian and on a tube 39–40](../../swarm/X
 
 M219 reserved for [the algebraic coefficient equations in 10](../../swarm/M219/BRIEF.md), Opus xhigh.
 
-Next free IDs: M221 (Claude), X186 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+M221 reserved for [the one-variable power rule in 10](../../swarm/M221/BRIEF.md), Opus xhigh.
+
+M222 reserved for [the differential order in 10](../../swarm/M222/BRIEF.md), Opus xhigh.
+
+M223 reserved for [shear flow examples for 31](../../swarm/M223/BRIEF.md), Opus xhigh.
+
+Next free IDs: M224 (Claude), X186 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
