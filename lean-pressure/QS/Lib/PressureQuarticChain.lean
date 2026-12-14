@@ -21,8 +21,9 @@ import Mathlib.Algebra.MvPolynomial.CommRing
    comparison with `jet_C43_0 / 72`, the identity `inputValue d jet_C43_0 l = 360 * C d 4 3 l` on `J`
    (`five_C43`; `jet_C43_0` uses only M201's variables, `jetSmall`).
 
-Every hypothesis is a Boolean computation (`eqvO`, `finalCheck`) on explicit tables; their proofs by
-`decide +kernel` are in the stage modules. -/
+Every hypothesis is a Boolean computation (`eqvO`, `finalCheck`) on explicit tables. The route used is
+`c43_of_checksU` (`PressureQuarticChainU`), which replaces the two checks of the full `Pu`, `Pv` of degree 4 here by
+checks modulo `u²`, `u³`; the checks themselves are in `PressureQuarticFinal` and `PressureQuarticChecks`. -/
 
 @[expose] public section
 
