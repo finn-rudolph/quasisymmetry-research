@@ -18,7 +18,8 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Topology.Order.IntermediateValue
 
 /-! Lane M208, companion 05. The pairing across the core (the former open step H1b-core,
-X162/geometry §2, paragraph at L76), from the dynamical step `exists_smooth_period`.
+X162/geometry §2, paragraph at L76), from the dynamical step `exists_smooth_period`
+(`CoreActionReturn`).
 
 Near the core `V = (B + ∇ρ × B)/F` is smooth (`normalized_generator`), `K = A(s) V` off the core
 and `V = B/F₀` on it. So the axis is a periodic orbit of `V` of least period `L F₀`, the orbit of

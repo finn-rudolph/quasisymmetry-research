@@ -3,7 +3,6 @@ module
 public import QS.Statements.CoreActionExtension
 import QS.Proofs.AxialStrength
 import QS.Proofs.RegularActionReverse
-import QS.Proofs.CoreActionOpen
 import QS.Proofs.CoreActionRatio
 import QS.Proofs.CoreActionCongr
 import QS.Proofs.CoreActionDense
@@ -13,7 +12,7 @@ import QS.Proofs.CoreActionExtend
 import QS.Proofs.CoreActionNormal
 import Mathlib.Analysis.InnerProductSpace.Basic
 
-/-! Lane M208. Companion 05 from the frozen 04 and the open step in `CoreActionOpen`.
+/-! Lane M208. Companion 05 from the frozen 04 (sorry-free).
 
 The given data extend (`exists_core_extension` in `CoreActionExtend`, no orientation chosen). The pairing `B·K'` is
 constant and nonzero on `Γ`; if it is negative the extension is reversed, `ε = -1`. The ratio

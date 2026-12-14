@@ -11,7 +11,6 @@ import QS.Proofs.AxialStrengthCore
 import QS.Proofs.CoreActionCongr
 import QS.Proofs.CoreActionDense
 import QS.Proofs.CoreActionAxis
-import QS.Proofs.CoreActionOpen
 import QS.Proofs.CoreActionRatio
 import QS.Proofs.CoreActionNormal
 import QS.Proofs.CoreActionPeriod
@@ -23,8 +22,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
-/-! Lane M208, companion 05. The extension of the action from the open steps (X162/geometry §2
-¶3).
+/-! Lane M208, companion 05. The extension of the action (X162/geometry §2 ¶3).
 
 * `normalized_generator` (`CoreActionNormal`): with the smooth ratio primitive `ρ`, the field
   `V = (B + ∇ρ × B)/F` is smooth near the core and `K = A(s) V` off it; on the core `V = B/F`.

@@ -16,17 +16,16 @@ import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.MetricSpace.HausdorffDimension
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.InnerProductSpace.Calculus
-import QS.Proofs.CoreActionOpen
+import QS.Proofs.CoreActionLimit
+import QS.Proofs.CoreActionImplicit
 import QS.Proofs.CoreActionPrimitive
 
-/-! Lane M208, companion 05. Return times near a periodic orbit (towards the open step
-`exists_smooth_period`).
+/-! Lane M208, companion 05. The smooth period near a periodic orbit.
 
-* `exists_implicit_root`: a smooth root `τ(y)` of `f(y, ·)` near a simple root, unique in a box.
 * `exists_local_extension_invariant`: a local smooth extension of a function constant along
   solution curves off a periodic orbit is carried along the orbit by the flow.
-* `exists_smooth_period`: the period extends smoothly across the periodic orbit, from the open
-  `period_tendsto` (the period tends to `T₀` at one point of the orbit): there the period is the
+* `exists_smooth_period`: the period extends smoothly across the periodic orbit, from
+  `period_tendsto` (`CoreActionLimit`: the period tends to `T₀` at one point of the orbit): there the period is the
   smooth return time to the plane through the point orthogonal to the field, and the extension is
   transported around the orbit and glued.
 -/
@@ -37,127 +36,6 @@ namespace QS.CoreAction
 
 open Set Filter Topology Metric
 open scoped ContDiff
-
-/-- A nonzero scalar map is invertible. -/
-theorem isInvertible_of_apply_one_ne_zero {L : ℝ →L[ℝ] ℝ} (h : L 1 ≠ 0) : L.IsInvertible := by
-  have hL : ∀ x, L x = x * L 1 := fun x => by
-    rw [← smul_eq_mul, ← map_smul, smul_eq_mul, mul_one]
-  refine ContinuousLinearMap.IsInvertible.of_inverse (g := (L 1)⁻¹ • ContinuousLinearMap.id ℝ ℝ)
-    ?_ ?_
-  · ext
-    simp only [ContinuousLinearMap.comp_apply, smul_apply,
-      ContinuousLinearMap.id_apply, smul_eq_mul, ContinuousLinearMap.id_apply]
-    rw [hL]
-    field_simp
-  · ext
-    simp only [ContinuousLinearMap.comp_apply, smul_apply,
-      ContinuousLinearMap.id_apply, smul_eq_mul]
-    rw [hL 1, one_mul]
-    field_simp
-
-/-- **Implicit root.** If `f` is smooth on an open set of `E3 × ℝ` and `∂ₜ f > 0` at a root
-`(y₀, t₀)`, there is a smooth root `τ` near `y₀`, unique in a box around `t₀`. -/
-theorem exists_implicit_root {O : Set (E3 × ℝ)} (hO : IsOpen O) {f : E3 × ℝ → ℝ}
-    (hf : ContDiffOn ℝ ∞ f O) {y₀ : E3} {t₀ : ℝ} (hu : (y₀, t₀) ∈ O) (h0 : f (y₀, t₀) = 0)
-    (hd : 0 < fderiv ℝ f (y₀, t₀) (0, 1)) :
-    ∃ ε > 0, ∃ W : Set E3, IsOpen W ∧ y₀ ∈ W ∧ ∃ τ : E3 → ℝ, ContDiffOn ℝ ∞ τ W ∧ τ y₀ = t₀ ∧
-      ∀ y ∈ W, τ y ∈ Ioo (t₀ - ε) (t₀ + ε) ∧ f (y, τ y) = 0 ∧
-        ∀ t ∈ Ioo (t₀ - ε) (t₀ + ε), f (y, t) = 0 → t = τ y := by
-  -- a box where `∂ₜ f > 0`
-  have hgc : ContinuousOn (fun q => fderiv ℝ f q (0, 1)) O :=
-    (hf.continuousOn_fderiv_of_isOpen hO (by simp)).clm_apply continuousOn_const
-  have hOg : IsOpen (O ∩ (fun q => fderiv ℝ f q (0, 1)) ⁻¹' Ioi 0) :=
-    hgc.isOpen_inter_preimage hO isOpen_Ioi
-  obtain ⟨ρ, hρ, hball⟩ := Metric.isOpen_iff.1 hOg (y₀, t₀) ⟨hu, hd⟩
-  set ε := ρ / 2 with hε
-  have hε0 : 0 < ε := by positivity
-  have hbox : ∀ y ∈ ball y₀ ε, ∀ t ∈ Icc (t₀ - ε) (t₀ + ε),
-      (y, t) ∈ O ∧ 0 < fderiv ℝ f (y, t) (0, 1) := by
-    intro y hy t ht
-    have : (y, t) ∈ ball (y₀, t₀) ρ := by
-      rw [mem_ball, Prod.dist_eq, Real.dist_eq]
-      refine max_lt (by linarith [mem_ball.1 hy]) ?_
-      rw [abs_lt]
-      constructor <;> linarith [ht.1, ht.2]
-    exact hball this
-  -- strict monotonicity in `t`
-  have hderiv : ∀ y ∈ ball y₀ ε, ∀ t ∈ Icc (t₀ - ε) (t₀ + ε),
-      HasDerivAt (fun t => f (y, t)) (fderiv ℝ f (y, t) (0, 1)) t := by
-    intro y hy t ht
-    have hfd : HasFDerivAt f (fderiv ℝ f (y, t)) (y, t) :=
-      ((hf.contDiffAt (hO.mem_nhds (hbox y hy t ht).1)).differentiableAt (by simp)).hasFDerivAt
-    have hl : HasDerivAt (fun t : ℝ => (y, t)) ((0 : E3), (1 : ℝ)) t :=
-      (hasDerivAt_const t y).prodMk (hasDerivAt_id t)
-    exact hfd.comp_hasDerivAt t hl
-  have hmono : ∀ y ∈ ball y₀ ε, StrictMonoOn (fun t => f (y, t)) (Icc (t₀ - ε) (t₀ + ε)) := by
-    intro y hy
-    refine strictMonoOn_of_deriv_pos (convex_Icc _ _) (fun t ht =>
-      (hderiv y hy t ht).continuousAt.continuousWithinAt) fun t ht => ?_
-    rw [interior_Icc] at ht
-    rw [(hderiv y hy t (Ioo_subset_Icc_self ht)).deriv]
-    exact (hbox y hy t (Ioo_subset_Icc_self ht)).2
-  -- signs at the ends of the box near `y₀`
-  have hlo : f (y₀, t₀ - ε / 2) < 0 := by
-    rw [← h0]
-    exact hmono y₀ (mem_ball_self hε0) ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩
-      (by linarith)
-  have hhi : 0 < f (y₀, t₀ + ε / 2) := by
-    rw [← h0]
-    exact hmono y₀ (mem_ball_self hε0) ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩
-      (by linarith)
-  have hcont : ∀ t ∈ Icc (t₀ - ε) (t₀ + ε), ContinuousAt (fun y => f (y, t)) y₀ := fun t ht =>
-    (hf.continuousOn.continuousAt (hO.mem_nhds (hbox y₀ (mem_ball_self hε0) t ht).1)).comp
-      (f := fun y => (y, t)) (continuousAt_id.prodMk continuousAt_const)
-  obtain ⟨r₁, hr₁, hr₁lo⟩ := Metric.eventually_nhds_iff.1
-    ((hcont (t₀ - ε / 2) ⟨by linarith, by linarith⟩).eventually (gt_mem_nhds hlo))
-  obtain ⟨r₂, hr₂, hr₂hi⟩ := Metric.eventually_nhds_iff.1
-    ((hcont (t₀ + ε / 2) ⟨by linarith, by linarith⟩).eventually (lt_mem_nhds hhi))
-  set r := min ε (min r₁ r₂) with hr
-  have hr0 : 0 < r := lt_min hε0 (lt_min hr₁ hr₂)
-  have hrε : ∀ y ∈ ball y₀ r, y ∈ ball y₀ ε := fun y hy =>
-    ball_subset_ball (min_le_left _ _) hy
-  -- the root
-  have hex : ∀ y, ∃ t, y ∈ ball y₀ r → t ∈ Ioo (t₀ - ε / 2) (t₀ + ε / 2) ∧ f (y, t) = 0 := by
-    intro y
-    by_cases hy : y ∈ ball y₀ r
-    · have hy1 : dist y y₀ < r₁ := lt_of_lt_of_le hy ((min_le_right _ _).trans (min_le_left _ _))
-      have hy2 : dist y y₀ < r₂ := lt_of_lt_of_le hy ((min_le_right _ _).trans (min_le_right _ _))
-      have hc : ContinuousOn (fun t => f (y, t)) (Icc (t₀ - ε / 2) (t₀ + ε / 2)) := fun t ht =>
-        (hderiv y (hrε y hy) t ⟨by linarith [ht.1], by linarith [ht.2]⟩).continuousAt.continuousWithinAt
-      obtain ⟨t, ht, ht0⟩ := intermediate_value_Ioo (by linarith) hc
-        (show (0 : ℝ) ∈ Ioo (f (y, t₀ - ε / 2)) (f (y, t₀ + ε / 2)) from
-          ⟨hr₁lo hy1, hr₂hi hy2⟩)
-      exact ⟨t, fun _ => ⟨ht, ht0⟩⟩
-    · exact ⟨0, fun h => absurd h hy⟩
-  choose τ hτ using hex
-  have huniq : ∀ y ∈ ball y₀ r, ∀ t ∈ Ioo (t₀ - ε) (t₀ + ε), f (y, t) = 0 → t = τ y := by
-    intro y hy t ht hft
-    obtain ⟨hτI, hτ0⟩ := hτ y hy
-    exact (hmono y (hrε y hy)).injOn (Ioo_subset_Icc_self ht)
-      ⟨by linarith [hτI.1], by linarith [hτI.2]⟩ (show f (y, t) = f (y, τ y) by rw [hft, hτ0])
-  have hτy₀ : τ y₀ = t₀ :=
-    (huniq y₀ (mem_ball_self hr0) t₀ ⟨by linarith, by linarith⟩ h0).symm
-  refine ⟨ε, hε0, ball y₀ r, isOpen_ball, mem_ball_self hr0, τ, ?_, hτy₀, fun y hy =>
-    ⟨⟨by linarith [(hτ y hy).1.1], by linarith [(hτ y hy).1.2]⟩, (hτ y hy).2, huniq y hy⟩⟩
-  -- smoothness from the implicit function theorem at each point
-  intro y' hy'
-  refine ContDiffAt.contDiffWithinAt ?_
-  obtain ⟨hτI, hτ0⟩ := hτ y' hy'
-  have hbox' := hbox y' (hrε y' hy') (τ y') ⟨by linarith [hτI.1], by linarith [hτI.2]⟩
-  have cdf : ContDiffAt ℝ ∞ f (y', τ y') := hf.contDiffAt (hO.mem_nhds hbox'.1)
-  have hinv : (fderiv ℝ f (y', τ y') ∘L ContinuousLinearMap.inr ℝ E3 ℝ).IsInvertible :=
-    isInvertible_of_apply_one_ne_zero (by simpa using hbox'.2.ne')
-  set ψ := cdf.implicitFunction (by simp) hinv with hψ
-  have hψ0 : ψ y' = τ y' := cdf.implicitFunction_apply_self (by simp) hinv
-  have hψc : ContDiffAt ℝ ∞ ψ y' := cdf.contDiffAt_implicitFunction (by simp) hinv
-  have hev1 := cdf.eventually_apply_implicitFunction (by simp) hinv
-  have hev2 : ∀ᶠ y in 𝓝 y', ψ y ∈ Ioo (t₀ - ε) (t₀ + ε) :=
-    hψc.continuousAt.eventually (isOpen_Ioo.mem_nhds (by
-      rw [hψ0]; exact ⟨by linarith [hτI.1], by linarith [hτI.2]⟩))
-  have hev3 : ∀ᶠ y in 𝓝 y', y ∈ ball y₀ r := isOpen_ball.mem_nhds hy'
-  refine hψc.congr_of_eventuallyEq ?_
-  filter_upwards [hev1, hev2, hev3] with y h1 h2 h3
-  exact (huniq y h3 (ψ y) h2 (by rw [h1]; exact hτ0)).symm
 
 /-! ### Transport along a periodic orbit -/
 
@@ -235,16 +113,11 @@ theorem exists_local_extension_invariant {Ω : Set E3} (hΩ : IsOpen Ω) {W : E3
 
 /-! ### The smooth period -/
 
-/-- Two solutions of a `C¹` field in `Ω` that agree at one time agree at all times. -/
-theorem eq_of_ode {Ω : Set E3} {W : E3 → E3} (hW : ∀ x ∈ Ω, ContDiffAt ℝ 1 W x) {f g : ℝ → E3}
-    (hf : ∀ t, HasDerivAt f (W (f t)) t ∧ f t ∈ Ω) (hg : ∀ t, HasDerivAt g (W (g t)) t ∧ g t ∈ Ω)
-    {t₀ : ℝ} (h0 : f t₀ = g t₀) (t : ℝ) : f t = g t :=
-  SmoothFlow.eqOn_Ioo_of_ode hW (a := -(|t| + |t₀| + 1)) (b := |t| + |t₀| + 1) (t₀ := t₀)
-    ⟨by linarith [neg_abs_le t₀, abs_nonneg t], by linarith [le_abs_self t₀, abs_nonneg t]⟩
-    (fun s _ => hf s) (fun s _ => hg s) h0
-    ⟨by linarith [neg_abs_le t, abs_nonneg t₀], by linarith [le_abs_self t, abs_nonneg t₀]⟩
-
-/-- **Open (H1b-lim), restated here for the assembly.** See `CoreAction.period_tendsto`. -/
+/-- **Smooth period (H1b-dyn).** Near a periodic orbit `c` of a smooth field `V`, with least
+period `T₀`, along which a `V`-invariant `F` has a noncritical point, if every orbit `Θ · y` off
+`c` is periodic with continuous least period `T y` and orbits starting near `c` stay near it, then
+`T` extends smoothly across `c` with value `T₀` on it. From `period_tendsto`. Used for
+`exists_core_pairing_extension` (`CoreActionPeriod`). -/
 theorem exists_smooth_period (N : Set E3) (V : E3 → E3) (F T : E3 → ℝ) (Θ : ℝ → E3 → E3)
     (c : ℝ → E3) (T₀ : ℝ) (hN : IsOpen N) (hV : ContDiffOn ℝ ∞ V N) (hF : ContDiffOn ℝ ∞ F N)
     (hT₀ : 0 < T₀) (hc : ∀ t, HasDerivAt c (V (c t)) t) (hper : Function.Periodic c T₀)
@@ -373,7 +246,8 @@ theorem exists_smooth_period (N : Set E3) (V : E3 → E3) (F T : E3 → ℝ) (Θ
     rw [show fderiv ℝ h (c u, T₀) (0, 1) = inner ℝ e (V (ψ (T₀, c u))) from this, hψT,
       real_inner_self_eq_norm_sq]
     exact pow_pos (norm_pos_iff.2 he) 2
-  obtain ⟨ε₁, hε₁, W₁, hW₁, hx₀W₁, τ, hτs, hτ0, hτ⟩ := exists_implicit_root hOo hhs hu₀ hh0 hhd
+  obtain ⟨ε₁, hε₁, W₁, hW₁, hx₀W₁, τ, hτs, hτ0, hτ, -⟩ :=
+    exists_implicit_root hOo hhs hu₀ hh0 hhd
   -- near `x₀` the period is the return time
   obtain ⟨δ₂, hδ₂, hδ₂T⟩ := hlim (min ε₁ δ) (lt_min hε₁ hδ)
   set U₀ := W₁ ∩ ball (c u) δ₂ ∩ N₀ ∩ N with hU₀
