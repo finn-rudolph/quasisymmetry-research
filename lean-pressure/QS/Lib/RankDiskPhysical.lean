@@ -4,6 +4,8 @@ public import QS.Statements.RankOneDisk
 import QS.Lib.RankDiskFrenet
 import QS.Lib.RankDiskAxis
 import QS.Lib.RankDiskTilt
+import QS.Lib.RankDiskSelect
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-! M225. The physical half of companion 12, split into the construction of the gauged disk and the
@@ -104,9 +106,24 @@ theorem riccati (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 = 
   riccatiOn_of_row_one (fun l _ => pow_ne_zero 2 (hd.curvature_pos l).ne')
     (fun l _ => row_one hd hdiag l)
 
-/-- **Open.** The cumulative reconstruction and the vanishing rows, by induction on the degree:
-the actual Taylor coefficients solve the same triangular equations, the curl of the actual pairing
-is flat at the axis since `ρ` is, and the free identity (`RankDisk.change`) selects `f_m`. -/
+/-- **Open.** The cumulative reconstruction: the Taylor coefficients of `q ∘ unshear`,
+`Λ ∘ unshear` and of the three Frenet components of the actual displacement are those of the
+recurrence. Needs an induction on the degree: the actual coefficients solve the same tangent,
+normal and binormal pivots (from `velocity`, `strength`, `area`, `normalized`, `force`), and the
+actual binormal coefficient `f m` is the one added at degree `m`. -/
+theorem reconstructed (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 = 0)
+    (hbranch : d.data.c.InV ∨ d.data.c.InL) : d.Reconstructed := sorry
+
+/-- **Open.** The curl rows vanish for `2 ≤ m ≤ 4`: with `reconstructed`, the curl of the actual
+covariant pairing is `dρ ∧ dH`, flat at the axis by `bounds`, `transported` and `multiplier_mean`.
+Together with `row_one` this is the vanishing of the rows for `1 ≤ m ≤ 4`. -/
+theorem rows (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 = 0)
+    (hbranch : d.data.c.InV ∨ d.data.c.InL) :
+    ∀ m : ℕ, 2 ≤ m → m ≤ 4 → ∀ i : ℕ, i < m → ∀ l : ℝ, d.data.row m i l = 0 := sorry
+
+/-- The cumulative reconstruction and the vanishing rows. The selection in `V` follows from
+`Reconstructed.binormal` (`RankDisk.coeff_shape_four_L`), and the time law in `L` from the row
+`i = 0` and the free change (`RankDisk.row_zero_of_b`). -/
 theorem reconstruction (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 = 0)
     (hbranch : d.data.c.InV ∨ d.data.c.InL) :
     d.Reconstructed ∧
@@ -114,7 +131,20 @@ theorem reconstruction (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H
       d.data.f m = d.data.selectFree m (d.data.before m)) ∧
     (d.data.c.InL → ∀ m : ℕ, 2 ≤ m → m ≤ 4 → ∀ l : ℝ,
       deriv (d.data.f m) l = -d.data.initial m 0 l / ((m : ℝ) * d.data.K l)) ∧
-    (∀ m : ℕ, 2 ≤ m → m ≤ 4 → ∀ i : ℕ, i < m → ∀ l : ℝ, d.data.row m i l = 0) := sorry
+    (∀ m : ℕ, 2 ≤ m → m ≤ 4 → ∀ i : ℕ, i < m → ∀ l : ℝ, d.data.row m i l = 0) := by
+  have hrec := reconstructed hd hdiag hbranch
+  have hrows := rows hd hdiag hbranch
+  refine ⟨hrec, fun _ m h2 h4 => ?_, fun hL m h2 h4 l => ?_, hrows⟩
+  · funext l
+    have h := hrec.binormal m 0 (by omega) l
+    rw [coeff_shape_four_L d.data h2 h4] at h
+    exact h.symm
+  · have hr := hrows m h2 h4 0 (by omega) l
+    rw [row_zero_of_b d.data hL.2.1 h2 l] at hr
+    have hK : d.data.K l ≠ 0 := pow_ne_zero 2 (hd.curvature_pos l).ne'
+    have hm : (m : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+    rw [eq_div_iff (mul_ne_zero hm hK)]
+    linear_combination hr
 
 theorem hasRows_of_isStrengthDisk (hd : IsStrengthDisk V B p d)
     (hdiag : BoozerDisk.jet d.H 1 1 = 0) (hbranch : d.data.c.InV ∨ d.data.c.InL) :
