@@ -11,8 +11,9 @@ import Mathlib.Analysis.Normed.Operator.Basic
 `bₙ = (B·∇)ⁿ⁻¹B` of a smooth scalar MHD equilibrium and for their spatial derivatives, uniformly
 near each point (S6 lines 628–644; plan, "Magnetic time without Schauder estimates").
 
-Inputs: the recurrences (R1) `trace_jac_rec`, (R2) `skew_jac_rec` and the analysis interface
-`exists_normScale`. The step estimate (`QS/Proofs/MagneticTimeSteps.lean`) and the majorant
+Inputs: the recurrences (R1) `trace_jac_rec`, (R2) `skew_jac_rec` (proved,
+`QS/Proofs/MagneticTimeRecurrence.lean`) and the analysis interface `exists_normScale` (open,
+`QS/Lib/MagneticTimeNorms.lean`). The step estimate (`QS/Proofs/MagneticTimeSteps.lean`) and the majorant
 induction (`QS/Lib/MagneticTimeMajorant.lean`) give `(R − r)ⁿ ‖Xₙ‖_r ≤ ε Lⁿ / n²`; at `r = R/2`
 the supremum bound gives `|∂_b (bₙ)_a| ≤ n! K ε ρⁿ` on `ball x₀ (R/2)` with `ρ = 2L/R`. -/
 
