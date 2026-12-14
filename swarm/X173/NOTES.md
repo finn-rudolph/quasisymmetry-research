@@ -1,5 +1,5 @@
-STATUS 02:19 | now: auditing 08, 10 and 31 | since last: read brief, rules and plan | next: check source uses and write English
-Worktree X173 at 9d9deb1. Use only lean-pressure/ and this directory. Deadline 06:18 EST.
-The assigned cases are the independent companions, including witnesses. Keep one period for
-the moments including m. Check the rotation on an embedded circle separately from the
-periodic immersion case. Check first variations on arbitrary interior time intervals.
+STATUS 02:31 | now: complete | since last: drafted 08, 10 and 31 plus witnesses, application tests and both audits passed | next: careful review
+Read result.md for sources, scope, downstream inputs and the delivery details.
+The pressure project at 89a5610 passed check.sh and interfaces.py --files.
+Three companion proofs and three witness proofs are reserved for Opus.
+The first English revision is 7e8930c. No INBOX.md was present at final status.
