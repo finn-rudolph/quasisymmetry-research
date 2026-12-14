@@ -1,4 +1,4 @@
-STATUS 09:00 | now: waiting for cluster request stages (REQ at ef7444c); controls and docs | since last: check.sh PASS at ef7444c; c43_input = c43_identified up to a4_check, b4_check, pu_check, pv_check (named sorry, cluster replays); Lean controls of c43_final (scale 71, empty entries) pass; data re-emitted (headers only) | next: result.md; split a stage if the cluster shows a small peak
+STATUS 09:08 | now: waiting for cluster job 33061312 (request stages, ef7444c); full_check registered (a0c52ce + proofs.patch) | since last: one module per stage check (StageA/B/Pu/Pv, named sorry stubs); proofs.patch + cert/M213/Axioms.lean (links and c43_final sorry-free, only the 4 stubs carry sorryAx); check.sh PASS at a0c52ce | next: result.md, cost numbers, read the cluster logs
 
 ## Plan (for a fresh agent)
 - Target: QS.PressureInput.c43_input (lean-pressure/QS/Lib/PressureInputIdentification.lean), keep statement.
@@ -44,3 +44,16 @@ STATUS 09:00 | now: waiting for cluster request stages (REQ at ef7444c); control
   (#guard_msgs on the kernel error), as M205's PressureInputControls.
 - Re-emitted the data after doc edits (generator docstring, Chain docstring): only the three header lines differ
   from ef7444c in each file (the tables are identical), so the cluster replays at ef7444c apply.
+
+## Log 09:08
+- ORCH 08:56 (INBOX): job 33061312 runs the four replays on ef7444c; if they pass, a full check with the proofs in
+  place of the stubs. Planned as request full_check (swarm/M213/cluster/README.md): `git apply
+  swarm/M213/cluster/proofs.patch` (each stub -> `set_option maxRecDepth 1000000 in` + `by decide +kernel`; the
+  form `set_option ... in /-- doc -/ theorem` checked on a probe), then check.sh and cert/M213/Axioms.lean.
+- Axiom audit now (stubs): c43_of_checksU, five_C43 [propext, Classical.choice, Quot.sound]; c43_final [propext];
+  c43_identified, c43_input, inputIdentification also sorryAx. So the four stubs are the only sorries.
+- check.sh PASS at a0c52ce (09:05).
+- M205/REVIEW corrections all followed: quartic part of combined (-(pp2 + pp mu2) q^2/4; proved against the
+  frozen defs in rep_combined4), I6/pp4/mean4 omitted where they cannot enter, cubic pairs indexed by degree and
+  frequency (a31/b31 = 23/40, a33/b33 = 24/41), last pivot shortcut (five_C43), P6/T6 rates (P7, T7 = 42, 43),
+  quartic strengths and pp2 constant; the generator test fix (831b58b).
