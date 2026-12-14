@@ -37,8 +37,6 @@ M210 reserved for [analyticity in magnetic time](../../swarm/M210/BRIEF.md), Opu
 
 M211 reserved for [the transverse Hessian ranks](../../swarm/M211/BRIEF.md), Opus xhigh.
 
-M213 reserved for [the quartic sources and fourth input](../../swarm/M213/BRIEF.md) after M205, Opus xhigh.
-
 X180 reserved for [the independent clock 27–28](../../swarm/X180/BRIEF.md), Astra xhigh.
 
 X181 reserved for [the definite branch conclusion 29–30](../../swarm/X181/BRIEF.md), Astra xhigh.
@@ -85,3 +83,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M212 | periodic rigidity through formal mixed arcs | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 07:33, 5 h | RUNNING. [Brief](../../swarm/M212/BRIEF.md). Use M207 on 10. Start the algebraic dimension bound of X156. |
 | M209 | time and memory of degree-three input checks | worktree, Opus xhigh, 2-3, 5 GB | 2026-12-14 07:45, 5 h | RUNNING. [Brief](../../swarm/M209/BRIEF.md). Compare the M205 stages with fewer splits. Large tests on cluster. |
 | X179 | the active clock and cubic transport | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 07:46, 5 h | RUNNING. [Brief](../../swarm/X179/BRIEF.md). Careful statements 24–26. Fable 5.2 xhigh blind review queued. |
+| M213 | the quartic input for C₄₃ | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-14 07:46, 5 h | RUNNING. [Brief](../../swarm/M213/BRIEF.md). Extend sources and rates. Use M205 referee reductions and cluster for larger checks. |
