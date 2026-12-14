@@ -11,7 +11,7 @@ import QS.Lib.FrenetCross
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Shift
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Topology.Order.IntermediateValue
 
 /-! Strength along straight arcs of the core, by integral curves of `Z_F` (lane M203).
@@ -418,37 +418,74 @@ theorem field_strength_eq_zero_of_potential (h : IsAngularFilling U Γ B p s I)
   obtain ⟨y, hy, hyx, hyc⟩ := hstr ε hε
   exact hεG hyx (field_strength_eq_zero_of_potential_curved h ht₁ k hpot hy hyc)
 
-/-- `G = 0` on the core for every regular action on the punctured solid: below a threshold the
-pairing is nonzero (`pairing_eventually_ne_zero`), so `G = k(s) Z_F s` with `k = -a/A`, which is
-continuous there and has the antiderivative `t ↦ ∫_{t₁}^t k`. -/
-theorem field_strength_eq_zero_on_axis (h : IsAngularFilling U Γ B p s I)
+/-- **The potential of a regular action near the core.** Below `t₀` the pairing is nonzero
+(`pairing_eventually_ne_zero`); there `a/A` is continuous, hence interval integrable, and with
+`k = -a/A` and `R = ∫_{t₁}^· k` one has `R' = k` below `t₁` and `G = k(s) Z_F s` on the leaves
+up to `t₁`. Reusable for 05, where `dρ = (a/A) ds` off the core. -/
+theorem action_potential (h : IsAngularFilling U Γ B p s I)
     {Φ : ℝ → E3 → E3} {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ}
     (hK : IsRegularAngularAction (U \ Γ) B s I Φ K Ψ A a) :
-    ∀ x ∈ Γ, fderiv ℝ (strengthSq B) x (B x) = 0 := by
+    ∃ t₀ ∈ I, (∀ t ∈ I, t < t₀ → A t ≠ 0) ∧ ∃ t₁ ∈ I, t₁ < t₀ ∧
+      (∀ u ∈ I, ∀ v ∈ I, u < t₀ → v < t₀ →
+        IntervalIntegrable (fun t => a t / A t) MeasureTheory.volume u v) ∧
+      (∀ t ∈ I, t < t₁ →
+        HasDerivAt (fun u => ∫ w in t₁..u, -(a w / A w)) (-(a t / A t)) t) ∧
+      ∀ x ∈ U \ Γ, s x ≤ t₁ → fderiv ℝ (strengthSq B) x (B x) =
+        -(a (s x) / A (s x)) * fderiv ℝ s x (cross (B x) (gradient (strengthSq B) x)) := by
   obtain ⟨t₀, ht₀, hA⟩ := pairing_eventually_ne_zero h hK
   obtain ⟨t₁, ht₁, ht₁₀⟩ := exists_lt_mem h ht₀
   have hDo : IsOpen (I ∩ Iio t₀) := h.label.interval_open.inter isOpen_Iio
-  have hkc : ContinuousOn (fun t => -(a t / A t)) (I ∩ Iio t₀) :=
-    ((hK.speed_smooth.continuousOn.mono inter_subset_left).div
-      (hK.pairing_smooth.continuousOn.mono inter_subset_left) fun t ht => hA t ht.1 ht.2).neg
-  have hpot : ∀ x ∈ U \ Γ, s x ≤ t₁ → fderiv ℝ (strengthSq B) x (B x) =
-      (fun t => -(a t / A t)) (s x) *
-        fderiv ℝ s x (cross (B x) (gradient (strengthSq B) x)) := by
-    intro x hx hsx
-    have hsI : s x ∈ I := h.label.image_eq ▸ mem_image_of_mem s hx
+  have hDc : (I ∩ Iio t₀).OrdConnected := h.label.interval_connected.inter ordConnected_Iio
+  have hqc : ContinuousOn (fun t => a t / A t) (I ∩ Iio t₀) :=
+    (hK.speed_smooth.continuousOn.mono inter_subset_left).div
+      (hK.pairing_smooth.continuousOn.mono inter_subset_left) fun t ht => hA t ht.1 ht.2
+  have hkc : ContinuousOn (fun t => -(a t / A t)) (I ∩ Iio t₀) := hqc.neg
+  refine ⟨t₀, ht₀, hA, t₁, ht₁, ht₁₀, fun u hu v hv hu₀ hv₀ => ?_, fun t ht htt₁ => ?_,
+    fun x hx hsx => ?_⟩
+  · exact (hqc.mono (hDc.uIcc_subset ⟨hu, hu₀⟩ ⟨hv, hv₀⟩)).intervalIntegrable
+  · have htD : t ∈ I ∩ Iio t₀ := ⟨ht, mem_Iio.2 (by linarith)⟩
+    have hsub : uIcc t₁ t ⊆ I ∩ Iio t₀ := hDc.uIcc_subset ⟨ht₁, ht₁₀⟩ htD
+    exact intervalIntegral.integral_hasDerivAt_right ((hkc.mono hsub).intervalIntegrable)
+      (hkc.stronglyMeasurableAtFilter hDo t htD) (hkc.continuousAt (hDo.mem_nhds htD))
+  · have hsI : s x ∈ I := h.label.image_eq ▸ mem_image_of_mem s hx
     have hAx : A (s x) ≠ 0 := hA _ hsI (by linarith)
     have hid := pairing_mul_add_speed_mul hK hx
     field_simp
     linear_combination hid
-  refine field_strength_eq_zero_of_potential h ht₁ (R := fun t => ∫ u in t₁..t, -(a u / A u))
-    (k := fun t => -(a t / A t))
-    (fun t ht htt₁ => ?_) hpot
-  have htD : t ∈ I ∩ Iio t₀ := ⟨ht, mem_Iio.2 (by linarith)⟩
-  have ht₁D : t₁ ∈ I ∩ Iio t₀ := ⟨ht₁, ht₁₀⟩
-  have hsub : uIcc t₁ t ⊆ I ∩ Iio t₀ :=
-    (h.label.interval_connected.inter ordConnected_Iio).uIcc_subset ht₁D htD
-  exact intervalIntegral.integral_hasDerivAt_right ((hkc.mono hsub).intervalIntegrable)
-    (hkc.stronglyMeasurableAtFilter hDo t htD) (hkc.continuousAt (hDo.mem_nhds htD))
+
+/-- `G = 0` on the core for every regular action on the punctured solid: X72 v5 in potential form
+with `k = -a/A` (`action_potential`). -/
+theorem field_strength_eq_zero_on_axis (h : IsAngularFilling U Γ B p s I)
+    {Φ : ℝ → E3 → E3} {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ}
+    (hK : IsRegularAngularAction (U \ Γ) B s I Φ K Ψ A a) :
+    ∀ x ∈ Γ, fderiv ℝ (strengthSq B) x (B x) = 0 := by
+  obtain ⟨-, -, -, t₁, ht₁, -, -, hR, hpot⟩ := action_potential h hK
+  exact field_strength_eq_zero_of_potential h ht₁ (k := fun t => -(a t / A t)) hR hpot
+
+/-- **`∫ a/A` converges at the core end** (reusable for 05: the function `ρ` with `dΨ = A dρ`,
+`dρ = (a/A) ds` off the core, has a limit at the core). For every regular action on the punctured
+solid, `A ≠ 0` below some `t₀`, and the integral of `a/A` between any two labels below `t'` is
+less than `δ`. From `potential_cauchy`; no strength condition on the core is used. -/
+theorem integral_speed_div_pairing_cauchy (h : IsAngularFilling U Γ B p s I)
+    {Φ : ℝ → E3 → E3} {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ}
+    (hK : IsRegularAngularAction (U \ Γ) B s I Φ K Ψ A a) :
+    ∃ t₀ ∈ I, (∀ t ∈ I, t < t₀ → A t ≠ 0) ∧ ∀ δ > 0, ∃ t' ∈ I, t' < t₀ ∧
+      ∀ u ∈ I, ∀ v ∈ I, u ≤ t' → v ≤ t' → |∫ w in u..v, a w / A w| < δ := by
+  obtain ⟨t₀, ht₀, hA, t₁, ht₁, ht₁₀, hint, hR, hpot⟩ := action_potential h hK
+  refine ⟨t₀, ht₀, hA, fun δ hδ => ?_⟩
+  obtain ⟨t', ht', ht't₁, hcau⟩ :=
+    potential_cauchy h ht₁ (k := fun t => -(a t / A t)) hR hpot hδ
+  refine ⟨t', ht', ht't₁.trans ht₁₀, fun u hu v hv hut hvt => ?_⟩
+  have hu₀ : u < t₀ := by linarith
+  have hv₀ : v < t₀ := by linarith
+  have hiu : IntervalIntegrable (fun w => -(a w / A w)) MeasureTheory.volume t₁ u :=
+    (hint t₁ ht₁ u hu ht₁₀ hu₀).neg
+  have hiv : IntervalIntegrable (fun w => -(a w / A w)) MeasureTheory.volume t₁ v :=
+    (hint t₁ ht₁ v hv ht₁₀ hv₀).neg
+  have hc := hcau u hu v hv hut hvt
+  rw [intervalIntegral.integral_interval_sub_left hiu hiv, intervalIntegral.integral_neg, abs_neg,
+    intervalIntegral.integral_symm, abs_neg] at hc
+  exact hc
 
 end Axial
 
