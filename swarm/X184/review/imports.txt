@@ -1,0 +1,49 @@
+36 FormalRotation 8c2925e640f8b48e887b15206f736010fb8413df397d2640f2c1dc0c03899a42
+   QS.Defs.ActionAverage
+   QS.Defs.AngularAction
+   QS.Defs.AxialData
+   QS.Defs.CoreAction
+   QS.Defs.CoreRotation
+   QS.Defs.Curves
+   QS.Defs.Equilibrium
+   QS.Defs.Filling
+   QS.Defs.LeafAngles
+   QS.Defs.RegularBand
+   QS.Defs.Rotation
+   QS.Defs.RotationJets
+   QS.Defs.RotationMatch
+   QS.Defs.Space
+   QS.Statements.FormalRotation
+37 BinormalTraceRotation e36c3a3865c47ee710e2c80d94d39d2a21bdff3b9f2e49a55c48ab126f5f6006
+   QS.Defs.AngularAction
+   QS.Defs.AxialData
+   QS.Defs.CoreAction
+   QS.Defs.CoreRotation
+   QS.Defs.Curves
+   QS.Defs.Equilibrium
+   QS.Defs.Filling
+   QS.Defs.LeafAngles
+   QS.Defs.NormalJets
+   QS.Defs.RegularBand
+   QS.Defs.Rotation
+   QS.Defs.RotationJets
+   QS.Defs.RotationMatch
+   QS.Defs.Space
+   QS.Statements.BinormalTraceRotation
+38 BinormalKernelRotation 083855f4acba5faff81a0fa87129ca4093d2ab8ad6e752de791d68ad7b96b85b
+   QS.Defs.AngularAction
+   QS.Defs.AxialData
+   QS.Defs.CoreAction
+   QS.Defs.CoreRotation
+   QS.Defs.Curves
+   QS.Defs.Equilibrium
+   QS.Defs.Filling
+   QS.Defs.LeafAngles
+   QS.Defs.NormalJets
+   QS.Defs.RegularBand
+   QS.Defs.Rotation
+   QS.Defs.RotationJets
+   QS.Defs.RotationMatch
+   QS.Defs.Space
+   QS.Statements.BinormalKernelRotation
+Examined 42 paper statements on disk. Found 0 with import problems.
