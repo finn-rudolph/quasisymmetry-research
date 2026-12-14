@@ -237,8 +237,10 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 ## Decisions of the user (standing)
 
-- At most four concurrent lanes (user and `rules/ORCH.md`). Cores 0-3, 4-7, 8-11, 12-15
-  for lanes, 16-19 for ORCH.
+- User, 14 Dec 07:42. Up to six parallel agents, superseding the four
+  in rules/ORCH.md. Keep the user's rules files intact. Use 0-1, 2-3,
+  4-7, 8-11, 12-13, 14-15 for six lanes. Cores 16-19 remain for ORCH.
+  Large tests go to the cluster. Use check_lane_slot.sh at launch.
 - While the user requests monitoring, keep the turn open. Block on local events to
   avoid model calls during idle waits. The service buffers events between turns.
 - Astra orchestrator (the user, 12 Dec). Use Astra (Codex, `gpt-6.3-astra`) with xhigh by default, including

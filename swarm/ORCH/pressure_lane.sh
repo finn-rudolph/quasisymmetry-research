@@ -17,7 +17,7 @@ for f in "$reg" "$brief"; do
   git cat-file -e "HEAD:$f" && git diff --quiet HEAD -- "$f" || fail "check committed $f"
 done
 row=$(grep "^| $id |" "$reg")
-pattern="worktree, (Astra|Opus) xhigh, (0-3|4-7|8-11|12-15), ([1-9]) GB [|] [^|]+, ([1-5]) h [|] RUNNING[.]"
+pattern="worktree, (Astra|Opus) xhigh, ([0-9]+-[0-9]+), ([1-9]) GB [|] [^|]+, ([1-5]) h [|] RUNNING[.]"
 [[ $row =~ $pattern ]] || fail 'check launch row'
 model=${BASH_REMATCH[1]}
 cores=${BASH_REMATCH[2]}
@@ -25,20 +25,7 @@ mem=${BASH_REMATCH[3]}
 hours=${BASH_REMATCH[4]}
 [[ $id == X* && $model == Astra || $id == M* && $model == Opus ]] || fail 'check model'
 [[ ! -e $wt && ! -e $s/$id.pid && ! -e $s/$id.worktree && ! -e $s/$id.stop ]] || fail 'use resume for an existing lane'
-active=$(swarm/sw status --tsv | awk -v id="$id" '$1!=id && $3!="ended" {print $1}')
-n=0
-for peer in $active; do
-  n=$((n+1))
-  [[ $(cat "$s/$peer.cores") != "$cores" ]] || fail "cores assigned to $peer"
-done
-(( n < 4 )) || fail 'four lanes already active'
-for lock in "$s"/{codex,claude}_referee_[XM]*.lock; do
-  peer=${lock##*_}
-  peer=${peer%.lock}
-  if [[ -f $lock && -f $s/$peer.cores && $(cat "$s/$peer.cores") == "$cores" ]]; then
-    flock -n "$lock" true || fail "active review for $peer"
-  fi
-done
+swarm/ORCH/check_lane_slot.sh "$id" "$cores"
 # The reviewer and Opus run with no read access to the user's home directory.
 # Resolve the pinned version before starting and copy only that toolchain.
 lake=$(cd lean-pressure && "$HOME/.elan/bin/elan" which lake)
