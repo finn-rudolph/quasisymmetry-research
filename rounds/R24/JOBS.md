@@ -95,3 +95,4 @@ report).
 | 12-14 12:41 | ORCH/checkX183 | REQ | - | Check the combined build with 34, 35, both witnesses and the definition of rotation jets at 1de5ea5. |
 | 12-14 12:41 | ORCH/checkX183 | SUB | 33077783 | 1de5ea5, eight cores and 32 GiB on mit_preemptable, 1 h. |
 | 12-14 12:53 | ORCH/checkX183 | OUT | 33077783 | COMPLETED (exit 0:0) on mit_preemptable, node1378, 8 cores, 32G; start 12-14 12:44, end 12-14 12:51, elapsed 425 s (limit 01:00:00); no restart; batch step peak 8.6 GB. No gen_solve output in the log; it ends: `Integrated check X183 1de5ea5febafb8a1a5c72e60986803ac3b89a65d passed.`; shell_job rc=0. Logs `rounds/R24/cluster_out/ORCH_checkX183/checkX183_33077783.txt`. Statements 34 and 35 with both examples and joint definition passed. Witness proofs complete, main implications remain open. |
+| 12-14 12:53 | ORCH/replayX183 | REQ | - | Six-kernel replay of ZeroPairingJoin_witness PropagateRotation_witness at 1de5ea5 with build 33077783. |
