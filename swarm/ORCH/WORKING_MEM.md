@@ -238,7 +238,10 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   and the per-file logs from out/M209/mem2 to the M209 worktree.
   Same-node control 33059898 passed, totals in benchmarks.md. M209 has
   the 30 per-file logs in swarm/M209/scratch/paired and a note in INBOX.
-  Request taken from eabd0e7 JOBS. Preserve the main JOBS at merge.
+  M213/stages submitted 33061312 on ef7444c (4 checks, 384 GiB,
+  out/M213/stages). Get the stripped stage logs to the M213 worktree.
+  Both M209 and M213 have request(s) in the worktree JOBS, copied to
+  main. Preserve the main JOBS when integrating these branches.
   On scratch (`~/orcd/scratch/orch/`): `lean_X134f` (the base Lean build cache), `mhd` (the
   checkout), `mhd_m85a`, `mhd_m85c`, `final_tmp`, `out`, `gpool`, `in`. In home: `~/lean/final_dc8f180/`,
   `~/lean/mathlib_base` (home quota 195 GB, 1M files; about 65 GB, 407k used).
