@@ -1,4 +1,4 @@
-STATUS 17:22 | now: 17 depends only on exists_raw_core (local construction, no leaves) | since last: proved leaf coverage (exists_leaves) and change of units; check.sh PASS | next: split exists_raw_core into precise steps, derive redundant clauses
+STATUS 17:45 | now: 17 depends only on exists_local_disk (IsLocalDisk: no axis regularity, Jacobian, generator, primitive, sign, core) | since last: derived those clauses; leaves and change of units proved; check.sh PASS | next: derive curvature_pos, then split exists_local_disk
 
 ## Plan
 - `QS/Proofs/DefiniteDiskRaw.lean`: `IsRawDisk`, `RawCovers` (the disk in the original units, strength b̄ = |B| on the axis,
