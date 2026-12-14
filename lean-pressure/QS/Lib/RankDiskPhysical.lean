@@ -19,7 +19,11 @@ finite equations that hold on every gauged strength disk.
 * `hasRows_of_isStrengthDisk`: every strength disk in this gauge carries the rows of 12. The axial
   slope relation `central`, the periodicity and the regularity of the axial data including the free
   coefficients (RankDiskAxis) are proved, and the tilt law is reduced to the degree-one curl row
-  (RankDiskTilt). That row (`row_one`) and the cumulative reconstruction are named open lemmas. -/
+  (RankDiskTilt). That row (`row_one`) is proved (M244) from the physical tilt equation
+  `RankDisk.tilt_center` (RankDiskFrameCurl), built on the first-order frame of the chart at the axis
+  (RankDiskFrameAxis, RankDiskFrame); the degree-≤1 entries of the reconstruction are
+  `RankDisk.matches_linear` (RankDiskFrameMatch). The cumulative reconstruction through degree four
+  (`reconstructed`) and the rows `2 ≤ m ≤ 4` (`rows`) remain named open lemmas. -/
 
 @[expose] public section
 
