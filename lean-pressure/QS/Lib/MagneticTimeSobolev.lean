@@ -23,9 +23,12 @@ Proved here: the seminorm, congruence and monotonicity fields, smooth cutoffs (`
 and the div–curl field, by induction on `k` from the interior `L²` estimate `interior_divCurl`
 (`QS/Lib/MagneticTimeDivCurl.lean`; derivatives commute with div and curl by the symmetry of `D²v`).
 
-Open (named lemmas, classical real analysis, independent of MHD):
-* `sobN_sup` — `H⁶(B_{R/2}) ⊂ L^∞` (Sobolev embedding on a ball in `ℝ³`);
-* `sobN_mul` — `H⁶(B_r)` is an algebra, uniformly for `r ∈ [R/2, R]`. -/
+The supremum field `sobN_sup` and the algebra field `sobN_mul` are proved from one classical input,
+by the Leibniz rule in the recursive scale (`sobN_mul_split`: in each term of `∂^β (f g)`, `|β| ≤ 6`,
+one factor carries at most three derivatives and is bounded in supremum).
+
+Open (named lemma, classical real analysis, independent of MHD):
+* `sobN_sup_ball` — `H²(B_r) ⊂ C⁰(B_r)` on balls in `ℝ³`, uniformly for `r ∈ [R/2, R]`. -/
 
 public section
 
@@ -559,18 +562,300 @@ private theorem divCurl_succ (hU : IsOpen U) (hR : closedBall x₀ R ⊆ U) {K :
 
 end DivCurl
 
-/-! ### The classical Sobolev inputs and the assembly -/
+/-! ### Products: the Leibniz rule in the recursive scale -/
 
-/-- **Sobolev embedding** (open): `H⁶(B_{R/2}) ⊂ L^∞` on a ball in `ℝ³`. -/
+theorem sobN_le_succ (x₀ : E3) (R : ℝ) (k : ℕ) (r : ℝ) (f : E3 → ℝ) :
+    sobN x₀ R k r f ≤ sobN x₀ R (k + 1) r f := by
+  rw [sobN_succ]
+  have := Finset.sum_nonneg fun c (_ : c ∈ Finset.univ) =>
+    sobN_nonneg x₀ R k r (fun y => fderiv ℝ f y (EuclideanSpace.single c 1))
+  linarith
+
+theorem sobN_le_of_le (x₀ : E3) (R : ℝ) {k l : ℕ} (h : k ≤ l) (r : ℝ) (f : E3 → ℝ) :
+    sobN x₀ R k r f ≤ sobN x₀ R l r f :=
+  monotone_nat_of_le_succ (fun k => sobN_le_succ x₀ R k r f) h
+
+/-- The `C^k` scale on `closedBall x₀ (min r R)`, built like `sobN` from the supremum of `|f|`. -/
+private noncomputable def supN (x₀ : E3) (R : ℝ) : ℕ → ℝ → (E3 → ℝ) → ℝ
+  | 0 => fun r f => sSup ((fun y => |f y|) '' closedBall x₀ (min r R))
+  | k + 1 => fun r f => supN x₀ R k r f +
+      ∑ c : Fin 3, supN x₀ R k r (fun y => fderiv ℝ f y (EuclideanSpace.single c 1))
+
+private theorem supN_zero' (x₀ : E3) (R r : ℝ) (f : E3 → ℝ) :
+    supN x₀ R 0 r f = sSup ((fun y => |f y|) '' closedBall x₀ (min r R)) := rfl
+
+private theorem supN_succ' (x₀ : E3) (R : ℝ) (k : ℕ) (r : ℝ) (f : E3 → ℝ) :
+    supN x₀ R (k + 1) r f = supN x₀ R k r f +
+      ∑ c : Fin 3, supN x₀ R k r (fun y => fderiv ℝ f y (EuclideanSpace.single c 1)) := rfl
+
+private theorem supN_nonneg (x₀ : E3) (R : ℝ) (k : ℕ) (r : ℝ) (f : E3 → ℝ) :
+    0 ≤ supN x₀ R k r f := by
+  induction k generalizing f with
+  | zero =>
+    rw [supN_zero']
+    exact Real.sSup_nonneg fun t ⟨y, _, hy⟩ => hy ▸ abs_nonneg _
+  | succ k ih => exact add_nonneg (ih f) (Finset.sum_nonneg fun c _ => ih _)
+
+section Products
+
+variable {U : Set E3} {x₀ : E3} {R : ℝ}
+
+private theorem le_supN_zero (hR : closedBall x₀ R ⊆ U) {f : E3 → ℝ} (hf : ContinuousOn f U)
+    (r : ℝ) {y : E3} (hy : y ∈ closedBall x₀ (min r R)) : |f y| ≤ supN x₀ R 0 r f := by
+  rw [supN_zero']
+  exact le_csSup ((isCompact_closedBall x₀ (min r R)).bddAbove_image
+    ((hf.mono (ball_sub hR r)).abs)) (mem_image_of_mem _ hy)
+
+private theorem l2N_mul_le (hR : closedBall x₀ R ⊆ U) {f g : E3 → ℝ} (hf : ContinuousOn f U)
+    (hg : ContinuousOn g U) (r : ℝ) :
+    l2N x₀ R r (f * g) ≤ supN x₀ R 0 r f * l2N x₀ R r g := by
+  set S := supN x₀ R 0 r f with hSdef
+  have hS : 0 ≤ S := supN_nonneg x₀ R 0 r f
+  unfold l2N
+  have hfg : ContinuousOn (f * g) U := hf.mul hg
+  have hint : ∫ y in closedBall x₀ (min r R), (f * g) y ^ 2 ≤
+      ∫ y in closedBall x₀ (min r R), S ^ 2 * g y ^ 2 := by
+    refine setIntegral_mono_on (intOn_sq hR hfg r) ((intOn_sq hR hg r).const_mul (S ^ 2))
+      measurableSet_closedBall fun y hy => ?_
+    have h1 := le_supN_zero hR hf r hy
+    have h2 : f y ^ 2 ≤ S ^ 2 := by
+      rw [← sq_abs]
+      exact pow_le_pow_left₀ (abs_nonneg _) h1 2
+    simp only [Pi.mul_apply, mul_pow]
+    exact mul_le_mul_of_nonneg_right h2 (sq_nonneg _)
+  rw [integral_const_mul] at hint
+  calc Real.sqrt (∫ y in closedBall x₀ (min r R), (f * g) y ^ 2)
+      ≤ Real.sqrt (S ^ 2 * ∫ y in closedBall x₀ (min r R), g y ^ 2) := Real.sqrt_le_sqrt hint
+    _ = S * Real.sqrt (∫ y in closedBall x₀ (min r R), g y ^ 2) := by
+      rw [Real.sqrt_mul (sq_nonneg S), Real.sqrt_sq hS]
+
+private theorem supN_congr (hU : IsOpen U) (hR : closedBall x₀ R ⊆ U) (k : ℕ) (r : ℝ)
+    {f g : E3 → ℝ} (h : EqOn f g U) : supN x₀ R k r f = supN x₀ R k r g := by
+  induction k generalizing f g with
+  | zero =>
+    rw [supN_zero', supN_zero']
+    congr 1
+    exact image_congr fun y hy => by simp only [h (ball_sub hR r hy)]
+  | succ k ih =>
+    rw [supN_succ', supN_succ', ih h]
+    congr 1
+    exact Finset.sum_congr rfl fun c _ => ih (eqOn_deriv hU h c)
+
+/-- The product rule `∂_c (f g) = ∂_c f · g + f · ∂_c g` on `U`. -/
+private theorem eqOn_mul_deriv (hU : IsOpen U) {f g : E3 → ℝ} (hf : ContDiffOn ℝ ∞ f U)
+    (hg : ContDiffOn ℝ ∞ g U) (c : Fin 3) :
+    EqOn (fun y => fderiv ℝ (f * g) y (EuclideanSpace.single c 1))
+      ((fun y => fderiv ℝ f y (EuclideanSpace.single c 1)) * g +
+        f * (fun y => fderiv ℝ g y (EuclideanSpace.single c 1))) U := fun y hy => by
+  simp only [Pi.add_apply, Pi.mul_apply]
+  rw [fderiv_mul (diffAt hU hf hy) (diffAt hU hg hy)]
+  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, smul_eq_mul]
+  ring
+
+private theorem sobN_deriv_mul_le (hU : IsOpen U) (hR : closedBall x₀ R ⊆ U) (n : ℕ) (r : ℝ)
+    {f g : E3 → ℝ} (hf : ContDiffOn ℝ ∞ f U) (hg : ContDiffOn ℝ ∞ g U) (c : Fin 3) :
+    sobN x₀ R n r (fun y => fderiv ℝ (f * g) y (EuclideanSpace.single c 1)) ≤
+      sobN x₀ R n r ((fun y => fderiv ℝ f y (EuclideanSpace.single c 1)) * g) +
+        sobN x₀ R n r (f * (fun y => fderiv ℝ g y (EuclideanSpace.single c 1))) := by
+  rw [sobN_congr hU hR n r (eqOn_mul_deriv hU hf hg c)]
+  have hFg : ContDiffOn ℝ ∞ ((fun y => fderiv ℝ f y (EuclideanSpace.single c 1)) * g) U :=
+    (cdo_deriv hU hf c).mul hg
+  have hfG : ContDiffOn ℝ ∞ (f * (fun y => fderiv ℝ g y (EuclideanSpace.single c 1))) U :=
+    hf.mul (cdo_deriv hU hg c)
+  exact sobN_add hU hR n r hFg hfG
+
+/-- All derivatives on `g`: `N_n(f g) ≤ 3ⁿ ‖f‖_{Cⁿ} N_n g`. -/
+private theorem sobN_mul_crude (hU : IsOpen U) (hR : closedBall x₀ R ⊆ U) (r : ℝ) (n : ℕ) :
+    ∀ f g : E3 → ℝ, ContDiffOn ℝ ∞ f U → ContDiffOn ℝ ∞ g U →
+      sobN x₀ R n r (f * g) ≤ 3 ^ n * (supN x₀ R n r f * sobN x₀ R n r g) := by
+  induction n with
+  | zero =>
+    intro f g hf hg
+    have h := l2N_mul_le hR hf.continuousOn hg.continuousOn r
+    simpa only [sobN_zero, pow_zero, one_mul] using h
+  | succ n ih =>
+    intro f g hf hg
+    have hd : ∀ c : Fin 3,
+        sobN x₀ R n r (fun y => fderiv ℝ (f * g) y (EuclideanSpace.single c 1)) ≤
+          3 ^ n * (supN x₀ R n r (fun y => fderiv ℝ f y (EuclideanSpace.single c 1)) *
+            sobN x₀ R n r g) +
+          3 ^ n * (supN x₀ R n r f *
+            sobN x₀ R n r (fun y => fderiv ℝ g y (EuclideanSpace.single c 1))) := fun c =>
+      (sobN_deriv_mul_le hU hR n r hf hg c).trans
+        (add_le_add (ih _ _ (cdo_deriv hU hf c) hg) (ih _ _ hf (cdo_deriv hU hg c)))
+    have hsum : ∑ c : Fin 3,
+        sobN x₀ R n r (fun y => fderiv ℝ (f * g) y (EuclideanSpace.single c 1)) ≤
+          3 ^ n * ((∑ c : Fin 3,
+            supN x₀ R n r (fun y => fderiv ℝ f y (EuclideanSpace.single c 1))) *
+              sobN x₀ R n r g) +
+          3 ^ n * (supN x₀ R n r f * ∑ c : Fin 3,
+            sobN x₀ R n r (fun y => fderiv ℝ g y (EuclideanSpace.single c 1))) := by
+      refine (Finset.sum_le_sum fun c _ => hd c).trans (le_of_eq ?_)
+      simp only [mul_add, Finset.sum_add_distrib, Finset.mul_sum, Finset.sum_mul]
+    have h0 := ih f g hf hg
+    have hSf := supN_nonneg x₀ R n r f
+    have hSF : 0 ≤ ∑ c : Fin 3,
+        supN x₀ R n r (fun y => fderiv ℝ f y (EuclideanSpace.single c 1)) :=
+      Finset.sum_nonneg fun c _ => supN_nonneg x₀ R n r _
+    have hNg := sobN_nonneg x₀ R n r g
+    have hNG : 0 ≤ ∑ c : Fin 3,
+        sobN x₀ R n r (fun y => fderiv ℝ g y (EuclideanSpace.single c 1)) :=
+      Finset.sum_nonneg fun c _ => sobN_nonneg x₀ R n r _
+    have h3 : (0 : ℝ) ≤ 3 ^ n := by positivity
+    have q1 := mul_nonneg h3 (mul_nonneg hSf hNg)
+    have q2 := mul_nonneg h3 (mul_nonneg hSF hNg)
+    have q3 := mul_nonneg h3 (mul_nonneg hSf hNG)
+    have q4 := mul_nonneg h3 (mul_nonneg hSF hNG)
+    rw [sobN_succ x₀ R n r (f * g), supN_succ' x₀ R n r f, sobN_succ x₀ R n r g, pow_succ]
+    linarith
+
+/-- The Leibniz estimate with the derivatives split: `a` orders of supremum on `f`, `b` on `g`,
+`a + b = n`. -/
+private theorem sobN_mul_split (hU : IsOpen U) (hR : closedBall x₀ R ⊆ U) (r : ℝ) (n : ℕ) :
+    ∀ a b : ℕ, a + b = n → ∀ f g : E3 → ℝ, ContDiffOn ℝ ∞ f U → ContDiffOn ℝ ∞ g U →
+      sobN x₀ R n r (f * g) ≤
+        3 ^ n * (supN x₀ R a r f * sobN x₀ R n r g + sobN x₀ R n r f * supN x₀ R b r g) := by
+  induction n with
+  | zero =>
+    intro a b hab f g hf hg
+    obtain ⟨rfl, rfl⟩ : a = 0 ∧ b = 0 := by omega
+    have h := l2N_mul_le hR hf.continuousOn hg.continuousOn r
+    have h2 := mul_nonneg (sobN_nonneg x₀ R 0 r f) (supN_nonneg x₀ R 0 r g)
+    simp only [sobN_zero, pow_zero, one_mul] at h h2 ⊢
+    linarith
+  | succ n ih =>
+    intro a b hab f g hf hg
+    have h3 : (0 : ℝ) ≤ 3 ^ (n + 1) := by positivity
+    have hNf := sobN_nonneg x₀ R (n + 1) r f
+    have hNg := sobN_nonneg x₀ R (n + 1) r g
+    rcases a with _ | a'
+    · obtain rfl : b = n + 1 := by omega
+      have h := sobN_mul_crude hU hR r (n + 1) g f hg hf
+      rw [mul_comm g f] at h
+      have hS := mul_nonneg h3 (mul_nonneg (supN_nonneg x₀ R 0 r f) hNg)
+      linarith
+    rcases b with _ | b'
+    · obtain rfl : a' = n := by omega
+      have h := sobN_mul_crude hU hR r (a' + 1) f g hf hg
+      have hS := mul_nonneg h3 (mul_nonneg hNf (supN_nonneg x₀ R 0 r g))
+      linarith
+    have hab1 : a' + (b' + 1) = n := by omega
+    have hab2 : a' + 1 + b' = n := by omega
+    have h0 := ih a' (b' + 1) hab1 f g hf hg
+    have hd : ∀ c : Fin 3,
+        sobN x₀ R n r (fun y => fderiv ℝ (f * g) y (EuclideanSpace.single c 1)) ≤
+          3 ^ n * (supN x₀ R a' r (fun y => fderiv ℝ f y (EuclideanSpace.single c 1)) *
+              sobN x₀ R n r g +
+            sobN x₀ R n r (fun y => fderiv ℝ f y (EuclideanSpace.single c 1)) *
+              supN x₀ R (b' + 1) r g) +
+          3 ^ n * (supN x₀ R (a' + 1) r f *
+              sobN x₀ R n r (fun y => fderiv ℝ g y (EuclideanSpace.single c 1)) +
+            sobN x₀ R n r f *
+              supN x₀ R b' r (fun y => fderiv ℝ g y (EuclideanSpace.single c 1))) := fun c =>
+      (sobN_deriv_mul_le hU hR n r hf hg c).trans
+        (add_le_add (ih a' (b' + 1) hab1 _ _ (cdo_deriv hU hf c) hg)
+          (ih (a' + 1) b' hab2 _ _ hf (cdo_deriv hU hg c)))
+    have hsum : ∑ c : Fin 3,
+        sobN x₀ R n r (fun y => fderiv ℝ (f * g) y (EuclideanSpace.single c 1)) ≤
+          3 ^ n * ((∑ c : Fin 3,
+              supN x₀ R a' r (fun y => fderiv ℝ f y (EuclideanSpace.single c 1))) *
+              sobN x₀ R n r g +
+            (∑ c : Fin 3, sobN x₀ R n r (fun y => fderiv ℝ f y (EuclideanSpace.single c 1))) *
+              supN x₀ R (b' + 1) r g) +
+          3 ^ n * (supN x₀ R (a' + 1) r f *
+              (∑ c : Fin 3, sobN x₀ R n r (fun y => fderiv ℝ g y (EuclideanSpace.single c 1))) +
+            sobN x₀ R n r f *
+              ∑ c : Fin 3, supN x₀ R b' r (fun y => fderiv ℝ g y (EuclideanSpace.single c 1))) := by
+      refine (Finset.sum_le_sum fun c _ => hd c).trans (le_of_eq ?_)
+      simp only [mul_add, Finset.sum_add_distrib, Finset.mul_sum, Finset.sum_mul]
+    have hSa' := supN_nonneg x₀ R a' r f
+    have hSF : 0 ≤ ∑ c : Fin 3,
+        supN x₀ R a' r (fun y => fderiv ℝ f y (EuclideanSpace.single c 1)) :=
+      Finset.sum_nonneg fun c _ => supN_nonneg x₀ R a' r _
+    have hTb' := supN_nonneg x₀ R b' r g
+    have hTG : 0 ≤ ∑ c : Fin 3,
+        supN x₀ R b' r (fun y => fderiv ℝ g y (EuclideanSpace.single c 1)) :=
+      Finset.sum_nonneg fun c _ => supN_nonneg x₀ R b' r _
+    have hNf0 := sobN_nonneg x₀ R n r f
+    have hNF : 0 ≤ ∑ c : Fin 3,
+        sobN x₀ R n r (fun y => fderiv ℝ f y (EuclideanSpace.single c 1)) :=
+      Finset.sum_nonneg fun c _ => sobN_nonneg x₀ R n r _
+    have hNg0 := sobN_nonneg x₀ R n r g
+    have hNG : 0 ≤ ∑ c : Fin 3,
+        sobN x₀ R n r (fun y => fderiv ℝ g y (EuclideanSpace.single c 1)) :=
+      Finset.sum_nonneg fun c _ => sobN_nonneg x₀ R n r _
+    have h3n : (0 : ℝ) ≤ 3 ^ n := by positivity
+    rw [supN_succ' x₀ R a' r f, supN_succ' x₀ R b' r g] at hsum
+    rw [supN_succ' x₀ R b' r g] at h0
+    rw [sobN_succ x₀ R n r (f * g), supN_succ' x₀ R a' r f, supN_succ' x₀ R b' r g,
+      sobN_succ x₀ R n r f, sobN_succ x₀ R n r g, pow_succ]
+    have p1 := mul_nonneg h3n (mul_nonneg (add_nonneg hSa' hSF) (add_nonneg hNg0 hNG))
+    have p2 := mul_nonneg h3n (mul_nonneg (add_nonneg hNf0 hNF) (add_nonneg hTb' hTG))
+    have p3 := mul_nonneg h3n (mul_nonneg hNF (add_nonneg hTb' hTG))
+    have p4 := mul_nonneg h3n (mul_nonneg hNf0 hTb')
+    linarith
+
+end Products
+
+/-! ### The classical Sobolev input and the assembly -/
+
+/-- **Sobolev embedding** `H²(B_r) ⊂ C⁰(B_r)` on balls in `ℝ³`, uniformly for `r ∈ [R/2, R]`
+(open; classical, e.g. by the cone condition, or by scaling to the unit ball). -/
+theorem sobN_sup_ball {U : Set E3} {x₀ : E3} {R : ℝ} (hU : IsOpen U) (hR0 : 0 < R)
+    (hR : closedBall x₀ R ⊆ U) : ∃ K : ℝ, 0 ≤ K ∧ ∀ (r : ℝ) (f : E3 → ℝ), R / 2 ≤ r → r ≤ R →
+      ContDiffOn ℝ ∞ f U → ∀ y ∈ closedBall x₀ r, |f y| ≤ K * sobN x₀ R 2 r f := sorry
+
+private theorem supN_le_sobN {U : Set E3} {x₀ : E3} {R : ℝ} (hU : IsOpen U) {K : ℝ}
+    (hsb : ∀ (r : ℝ) (f : E3 → ℝ), R / 2 ≤ r → r ≤ R → ContDiffOn ℝ ∞ f U →
+      ∀ y ∈ closedBall x₀ r, |f y| ≤ K * sobN x₀ R 2 r f)
+    {r : ℝ} (hr1 : R / 2 ≤ r) (hr2 : r ≤ R) (hr0 : 0 ≤ r) (j : ℕ) :
+    ∀ f : E3 → ℝ, ContDiffOn ℝ ∞ f U → supN x₀ R j r f ≤ K * sobN x₀ R (j + 2) r f := by
+  induction j with
+  | zero =>
+    intro f hf
+    rw [supN_zero', min_eq_left hr2]
+    refine csSup_le ((nonempty_closedBall.2 hr0).image _) ?_
+    rintro t ⟨y, hy, rfl⟩
+    exact hsb r f hr1 hr2 hf y hy
+  | succ j ih =>
+    intro f hf
+    rw [supN_succ', show j + 1 + 2 = (j + 2) + 1 from rfl, sobN_succ, mul_add, Finset.mul_sum]
+    exact add_le_add (ih f hf) (Finset.sum_le_sum fun c _ => ih _ (cdo_deriv hU hf c))
+
+/-- `H⁶(B_{R/2}) ⊂ L^∞`, from `sobN_sup_ball`. -/
 theorem sobN_sup {U : Set E3} {x₀ : E3} {R : ℝ} (hU : IsOpen U) (hR0 : 0 < R)
     (hR : closedBall x₀ R ⊆ U) : ∃ K : ℝ, 0 ≤ K ∧ ∀ f : E3 → ℝ, ContDiffOn ℝ ∞ f U →
-      ∀ y ∈ ball x₀ (R / 2), |f y| ≤ K * sobN x₀ R 6 (R / 2) f := sorry
+      ∀ y ∈ ball x₀ (R / 2), |f y| ≤ K * sobN x₀ R 6 (R / 2) f := by
+  obtain ⟨K, hK, hsb⟩ := sobN_sup_ball hU hR0 hR
+  refine ⟨K, hK, fun f hf y hy => ?_⟩
+  have h := hsb (R / 2) f le_rfl (by linarith) hf y (ball_subset_closedBall hy)
+  exact h.trans (mul_le_mul_of_nonneg_left (sobN_le_of_le x₀ R (by norm_num) _ f) hK)
 
-/-- **Algebra property** (open): `H⁶(B_r)` is an algebra, uniformly for `r ∈ [R/2, R]`. -/
+/-- **Algebra property**: `H⁶(B_r)` is an algebra, uniformly for `r ∈ [R/2, R]` (Leibniz rule and
+`sobN_sup_ball` for the factor carrying at most three derivatives). -/
 theorem sobN_mul {U : Set E3} {x₀ : E3} {R : ℝ} (hU : IsOpen U) (hR0 : 0 < R)
     (hR : closedBall x₀ R ⊆ U) : ∃ K : ℝ, 0 ≤ K ∧ ∀ (r : ℝ) (f g : E3 → ℝ), R / 2 ≤ r → r ≤ R →
       ContDiffOn ℝ ∞ f U → ContDiffOn ℝ ∞ g U →
-      sobN x₀ R 6 r (f * g) ≤ K * sobN x₀ R 6 r f * sobN x₀ R 6 r g := sorry
+      sobN x₀ R 6 r (f * g) ≤ K * sobN x₀ R 6 r f * sobN x₀ R 6 r g := by
+  obtain ⟨K, hK, hsb⟩ := sobN_sup_ball hU hR0 hR
+  refine ⟨3 ^ 6 * (2 * K), by positivity, fun r f g hr1 hr2 hf hg => ?_⟩
+  have hr0 : 0 ≤ r := by linarith
+  have h := sobN_mul_split hU hR r 6 3 3 rfl f g hf hg
+  have hNf := sobN_nonneg x₀ R 6 r f
+  have hNg := sobN_nonneg x₀ R 6 r g
+  have a1 : supN x₀ R 3 r f ≤ K * sobN x₀ R 6 r f :=
+    (supN_le_sobN hU hsb hr1 hr2 hr0 3 f hf).trans
+      (mul_le_mul_of_nonneg_left (sobN_le_succ x₀ R 5 r f) hK)
+  have a2 : supN x₀ R 3 r g ≤ K * sobN x₀ R 6 r g :=
+    (supN_le_sobN hU hsb hr1 hr2 hr0 3 g hg).trans
+      (mul_le_mul_of_nonneg_left (sobN_le_succ x₀ R 5 r g) hK)
+  calc sobN x₀ R 6 r (f * g)
+      ≤ 3 ^ 6 * (supN x₀ R 3 r f * sobN x₀ R 6 r g + sobN x₀ R 6 r f * supN x₀ R 3 r g) := h
+    _ ≤ 3 ^ 6 * (K * sobN x₀ R 6 r f * sobN x₀ R 6 r g +
+        sobN x₀ R 6 r f * (K * sobN x₀ R 6 r g)) :=
+      mul_le_mul_of_nonneg_left (add_le_add (mul_le_mul_of_nonneg_right a1 hNg)
+        (mul_le_mul_of_nonneg_left a2 hNf)) (by norm_num)
+    _ = 3 ^ 6 * (2 * K) * sobN x₀ R 6 r f * sobN x₀ R 6 r g := by ring
 
 /-- The analysis interface of companion 31, from the Sobolev scale `sobN · · 6`. -/
 theorem exists_normScale {U : Set E3} (hU : IsOpen U) {x₀ : E3} (hx₀ : x₀ ∈ U) :
