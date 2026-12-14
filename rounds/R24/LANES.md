@@ -1,4 +1,4 @@
-Last updated 2026-12-14 04:32 by the orchestrator
+Last updated 2026-12-14 04:36 by the orchestrator
 
 # Round 24: lanes
 
@@ -62,7 +62,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X174 | the axis extension and singular Hessian ranks | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 02:36, 4 h | ENDED. [04–07 and four witnesses faithful](../../swarm/X174/REVIEW.md). 15 files frozen. Astra 11,691,598 tokens. Fable 5.2 xhigh 132 turns, 2,170,799 ms, $19.59 cumulative reported. |
 | M194 | the angular defect argument on a given action | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 02:47, 5 h | ENDED. [03 proved](../../swarm/M194/result.md), including zero speed. [All six replays passed](../../swarm/M194/evidence/replay.txt). 148 turns, 2,401,971 ms, $13.10 cumulative reported. |
 | M195 | closed curves with constant Frenet data | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 02:55, 5 h | ENDED. [08 and witness proved](../../swarm/M195/result.md), [all six replays passed](../../swarm/M195/evidence/replay.txt). 59 turns, 1,155,737 ms, $5.35 reported. |
-| M196 | joint Boozer charts and the primitive line | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 03:16, 5 h | REVIEWING. 01 uses one open ODE lemma. Witness proved. Astra xhigh proof referee at 5fe147d from 04:32. |
+| M196 | joint Boozer charts and the primitive line | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 03:16, 5 h | ENDED. [Witness and reduction accepted](../../swarm/M196/REVIEW.md). 01 open on flow_smooth. 200 turns, 4,506,004 ms, $20.89 reported. Astra xhigh 1,042,728 tokens. |
 | M197 | an exact eight-row determinant in Lean | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 03:30, 4 h | RUNNING. [Brief](../../swarm/M197/BRIEF.md). Compare direct and factored proofs of the same exact case for 34 with independent replay. |
 | X175 | the disk coordinates and pressure equations | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 03:33, 5 h | REVIEWING. Drafts 17–19 and witnesses at befe367. Astra 14,045,374 tokens. Fable 5.2 xhigh since 03:56. |
 | M200 | faster certificates for all three reduced pressure rows | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 03:52, 5 h | RUNNING. [Brief](../../swarm/M200/BRIEF.md). Separate multiplier data and test the original C, M and N statements against smaller certificates. |

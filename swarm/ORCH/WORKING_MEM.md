@@ -113,11 +113,13 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   swarm/ORCH/pressure_replay.sh on a completed proof worktree. For 36 and 40 see M195/result, orbit corollary.
 
 - X176 available for 09 and 11, uses unchanged 06, 08 and 10.
-  M198 reserved for smooth flows to support M196. Read the M196 notes.
   M199 available for the example of 43.
-  Use pressure_proof_review.sh for M196 if any new lemmas are open.
+  Use pressure_proof_review.sh for any completed proof lane with new open lemmas.
 
-- M196 proof review at 5fe147d since 04:32. 01 uses one open ODE lemma. Witness proved.
+- M196 merged d003c8c. Witness for 01 proved. The chart transition laws,
+  phase line and reduction to smooth flows passed review at 5fe147d. 01
+  still depends on JointBoozer.flow_smooth, now assigned to M198.
+  Integrated PASS on 2,173 declarations.
 
 - M197 started 2026-12-14 03:30 EST. Opus xhigh, 8-11, 4 GB, 4 h, worktree. an exact eight-row determinant in Lean. Compare direct and factored proofs of the same exact case for 34 with independent replay.
 
