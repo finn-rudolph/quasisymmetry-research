@@ -41,7 +41,7 @@ M230 reserved for [the trace in 09](../../swarm/M230/BRIEF.md), Opus xhigh after
 
 M234 reserved for [coefficients over infinity in 10](../../swarm/M234/BRIEF.md), Opus xhigh after M227 review.
 
-Next free IDs: M235 (Claude), X187 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M236 (Claude), X187 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -112,3 +112,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M232 | local rigidity for a mixed cubic | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 14:02, 5 h | RUNNING. [Brief](../../swarm/M232/BRIEF.md). Prove 14 on an arbitrary open interval, including the quartic equality case. |
 | X185 | the zero Hessian rotation and the circular core theorem | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 14:09, 5 h | RUNNING. [Brief](../../swarm/X185/BRIEF.md). Write 39–40 with witnesses, the dense and zero speed alternatives, and composition with 41. |
 | M233 | the binormal slice without the mixed cubic | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 14:13, 5 h | RUNNING. [Brief](../../swarm/M233/BRIEF.md). Prove the periodic and physical implications of 15, including a flat minimum. |
+| M235 | propagation of rotation on the regular interval | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-14 14:24, 5 h | RUNNING. [Brief](../../swarm/M235/BRIEF.md). Derive 35 from the two join statements 33 and 34 and prove the finite rotation conclusions. |
