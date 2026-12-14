@@ -24,6 +24,8 @@ namespace QS.PressureInput
 
 open QS QS.Cert
 
+attribute [local semireducible] Rep
+
 noncomputable section
 
 /-- Tables of the three components of a triple. -/

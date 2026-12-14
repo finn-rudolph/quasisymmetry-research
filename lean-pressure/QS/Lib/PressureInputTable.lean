@@ -1091,4 +1091,8 @@ theorem finalCheck_sound {x : ℕ → ℝ → ℝ} {J : Set ℝ} {n : ℕ} {f : 
 
 end
 
+/- `Rep` matches on its table, so `whnf` of `Rep … T` evaluates `T`. Downstream modules see it as
+irreducible; the soundness modules unseal it locally. -/
+attribute [irreducible] Rep
+
 end QS.PressureInput
