@@ -4,15 +4,20 @@ public import QS.Defs.CoreAction
 
 /-! Lane M208, companion 05. The step of the extension across the axis that remains open.
 
-It is stated in full. `QS.CoreActionExtension.proof` is derived from it and the frozen 04; the
-ratio primitive across the core (`CoreActionRatio`), the slice theorem `exists_orbitProduct'`
-(`CoreActionSlice`), the construction of the extended generator and action (`CoreActionExtend`)
-and the extension of the primitive across the core (`CoreActionPrimitive`) are proved. See
-`swarm/M208/result.md` for sources and the exact use.
+It is a statement about smooth flows near a periodic orbit, independent of the equilibrium.
+`QS.CoreActionExtension.proof` is derived from it and the frozen 04: the ratio primitive
+(`CoreActionRatio`), the pairing across the core from this lemma (`CoreActionPeriod`), the slice
+theorem (`CoreActionSlice`), the extended generator and action (`CoreActionExtend`) and the
+primitive across the core (`CoreActionPrimitive`) are proved. See `swarm/M208/result.md`.
 
-* `exists_core_pairing_extension` (X162/geometry §2, paragraph at L76; X162/REVIEW 2a third bullet): the pairing
-  `A(s)` extends smoothly across `Γ` (smooth one-turn time of `K/A` divided by `2π`), and one
-  turn on the axis takes `K/A`-time `2π|A₀|`, which is `|M| = 1`. -/
+* `exists_smooth_period` (X162/geometry §2, paragraph at L76; X162/REVIEW 2a third bullet):
+  near a periodic orbit `c` of a smooth field `V`, with least period `T₀`, along which a
+  `V`-invariant function has a noncritical point, if every orbit off `c` is periodic with least
+  period `T y` depending continuously on `y`, then `T` extends smoothly across `c` with value
+  `T₀` on it. Source route: the return map on a section at the noncritical point has finite order
+  `|M|`; its derivative has positive determinant and fixes the nonzero covector `dF`, hence is
+  the identity; by averaging the iterates the return map is the identity, so `|M| = 1` and the
+  period is the smooth one-turn time. -/
 
 public section
 
@@ -20,18 +25,23 @@ namespace QS.CoreAction
 
 open scoped ContDiff
 
-/-- **Open (H1b, core).** The pairing profile extends smoothly across the core, and on the axis,
-parametrized in magnetic time with least period `L`, one turn of `K/A = (A₀/F₀)⁻¹ K` takes time
-`L F₀ = 2π |A₀|`: the action winds once along the core. -/
-theorem exists_core_pairing_extension :
-    ∀ (U Γ : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ),
-      IsAngularFilling U Γ B p s I →
-        ∀ (Φ : ℝ → E3 → E3) (K : E3 → E3) (Ψ : E3 → ℝ) (A a : ℝ → ℝ),
-          IsRegularAngularAction (U \ Γ) B s I Φ K Ψ A a →
-            ∃ (N : Set E3) (Ã : E3 → ℝ), IsOpen N ∧ Γ ⊆ N ∧ N ⊆ U ∧ ContDiffOn ℝ ∞ Ã N ∧
-              (∀ y ∈ N \ Γ, Ã y = A (s y)) ∧
-              ∃ (γ : ℝ → E3) (L : ℝ), IsClosedCurve γ L ∧ Set.range γ = Γ ∧
-                (∀ t : ℝ, deriv γ t = B (γ t)) ∧
-                ∀ x ∈ Γ, 2 * Real.pi * |Ã x| = L * strengthSq B x := sorry
+/-- **Open (H1b-dyn).** The period of the orbits near a periodic orbit of a smooth field in
+`E3` extends smoothly across it, with the least period of the orbit on it, when all nearby orbits
+are periodic with a continuous least period and a first integral is noncritical somewhere on the
+orbit. Used for `exists_core_pairing_extension` (`CoreActionPeriod`) with `V = K/A`, `F = |B|²`,
+`T = 2π|A(s)|` and `c(t) = γ(t/F₀)`. -/
+theorem exists_smooth_period :
+    ∀ (N : Set E3) (V : E3 → E3) (F T : E3 → ℝ) (c : ℝ → E3) (T₀ : ℝ),
+      IsOpen N → ContDiffOn ℝ ∞ V N → ContDiffOn ℝ ∞ F N → 0 < T₀ →
+      (∀ t, HasDerivAt c (V (c t)) t) → Function.Periodic c T₀ → Set.InjOn c (Set.Ico 0 T₀) →
+      Set.range c ⊆ N →
+      (∀ y ∈ N, fderiv ℝ F y (V y) = 0) → (∃ x ∈ Set.range c, fderiv ℝ F x ≠ 0) →
+      ContinuousOn T (N \ Set.range c) →
+      (∀ y ∈ N \ Set.range c, 0 < T y ∧ ∃ φ : ℝ → E3, φ 0 = y ∧
+        (∀ t, φ t ∈ N \ Set.range c ∧ HasDerivAt φ (V (φ t)) t) ∧
+        ∀ t, φ t = y ↔ ∃ k : ℤ, t = k * T y) →
+      ∃ (N' : Set E3) (T' : E3 → ℝ), IsOpen N' ∧ Set.range c ⊆ N' ∧ N' ⊆ N ∧
+        ContDiffOn ℝ ∞ T' N' ∧ (∀ y ∈ N' \ Set.range c, T' y = T y) ∧
+        ∀ x ∈ Set.range c, T' x = T₀ := sorry
 
 end QS.CoreAction
