@@ -108,3 +108,4 @@ report).
 | 12-14 13:45 | ORCH/replayM228 | SUB | 33082736 | 870124b, four cores and 32 GiB on mit_preemptable, 2 h. |
 | 12-14 13:56 | ORCH/checkM223 | REQ | - | Verify 36–38, the newly completed witnesses with M228 geometry, and the shear flows of 31 at 5ec1852. |
 | 12-14 13:56 | ORCH/checkM223 | SUB | 33083803 | 5ec1852, eight cores and 32 GiB on mit_preemptable, 1 h. |
+| 12-14 14:00 | ORCH/replayM228 | OUT | 33082736 | COMPLETED (exit 0:0) on mit_preemptable, node1378, 4 cores, 32G; start 12-14 13:47, end 12-14 13:58, elapsed 684 s (limit 02:00:00); no restart; batch step peak 7.2 GB. No gen_solve output in the log; it ends: `All six kernels accepted M228 870124b521c583010a4a56caf5991c4139b5f150.`; shell_job rc=0. Logs `rounds/R24/cluster_out/ORCH_replayM228/replayM228_33082736.txt`. Both witness proofs for 06 and 07 passed all six kernels. |
