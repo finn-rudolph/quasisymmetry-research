@@ -52,9 +52,10 @@ form `RankRows.row_two_zero_closed` of `QS.RankOne.Data.row 2 0` for `b = 0` und
 coefficients and the differential ring `smooth J`), compared with `Data.fd2` in L. Used in `reducedRows_of`. -/
 theorem row20_identity : Row20Identity := row20_identity_proof
 
-/-- `R₃₁` after `R₂₀ = 0` (degree three). Open: the evaluation of `QS.RankOne.Data.row 3 1`.
-Same route at `n = 3`; `Df₂` is replaced by `fd₂` (by `R₂₀ = 0` and the pivot `2w`) before the comparison
-with `Data.r31`. Used in `reducedRows_of`. -/
+/-- `R₃₁` after `R₂₀ = 0` (degree three). Open here, but a full proof exists:
+`RankMixedLowThreeOne.row31_reduced_proof : Row31Reduced` (M245; outside M245's brief, so not substituted
+here). That proof compares `R₃₁` with `Data.r31` modulo `Df₂ = fd₂` (from `R₂₀ = 0` and the pivot `2w`) and its
+derivative. Used in `reducedRows_of`. -/
 theorem row31_reduced : Row31Reduced := sorry
 
 /-- `R₄₂`, `R₄₃` after `R₂₀ = R₃₀ = 0` (degree four). Open: the evaluation of `QS.RankOne.Data.row 4 2`,
