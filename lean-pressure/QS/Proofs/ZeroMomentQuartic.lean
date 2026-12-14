@@ -56,6 +56,19 @@ theorem jets_vanish {x : E3} (hx : x ∈ Γ) :
     rfl
   · exact H.zeroRank.cubic x hx
 
+/-- The third jet of `Ψ`, zero along the core, is stationary along `B` there. -/
+theorem cubic_stationary {η : ℝ → E3} {P : ℝ} (hη : IsAxisParam Γ B η P) (l : ℝ) :
+    fderiv ℝ (iteratedFDeriv ℝ 3 Ψ) (η l) (B (η l)) = 0 := by
+  have hx := H.subset (hη.mem l)
+  have hd : DifferentiableAt ℝ (iteratedFDeriv ℝ 3 Ψ) (η l) :=
+    ((H.core.extended.primitive.smooth.contDiffAt (H.equilibrium.isOpen.mem_nhds hx)).iteratedFDeriv_right
+      (m := 1) (i := 3) (by simp)).differentiableAt (by simp)
+  have h1 := hd.hasFDerivAt.comp_hasDerivAt l (hη.hasDerivAt l)
+  have h0 : (iteratedFDeriv ℝ 3 Ψ ∘ η) = fun _ => 0 :=
+    funext fun t => H.zeroRank.cubic _ (hη.mem t)
+  rw [h0] at h1
+  exact h1.unique (hasDerivAt_const l _)
+
 end Setting
 
 /-- Frame components of a solution of the variational equation along the core. -/
@@ -204,7 +217,8 @@ theorem exists_quartic (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) {η 
   have hQc := is_const_of_deriv_eq_zero (fun t => (hQ t).differentiableAt)
     (fun t => (hQ t).deriv)
   have htan := iteratedFDeriv_four_add_field hU hΨ hB hinv (H.subset (hη.mem l))
-    (H.jets_vanish (hη.mem l)) (inner ℝ (ξ l) (deriv η l)) (a₁ • N l + b₁ • L l)
+    (H.jets_vanish (hη.mem l)) (H.cubic_stationary hη l) (inner ℝ (ξ l) (deriv η l))
+    (a₁ • N l + b₁ • L l)
   rw [← htan, ← hdec, hQc l 0, hξ0, hc u v]
   ring
 
