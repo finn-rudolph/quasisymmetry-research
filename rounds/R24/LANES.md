@@ -1,4 +1,4 @@
-Last updated 2026-12-14 17:31 by the orchestrator
+Last updated 2026-12-14 17:32 by the orchestrator
 
 # Round 24: lanes
 
@@ -38,8 +38,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 - **Start rotation from one isodynamic torus.** Check [the referee’s argument](../../swarm/X186/review/one_leaf.md) for an infinitely flat isodynamic torus of revolution in a QS collar. At finite transverse order it is open whether one such torus suffices. No such input is needed in a filling.
 
 ## Lanes
-
-M248 reserved for [the planar meridian of 42](../../swarm/M248/BRIEF.md) after M238, Opus xhigh.
 
 M249 reserved for [the nonzero pairing in 33](../../swarm/M249/BRIEF.md), Opus xhigh.
 
@@ -128,8 +126,9 @@ this table: the ID in the first column, the State in the last, starting with END
 | M240 | the resonant band in 32 | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 15:58, 5 h | REVIEWING. 32 reduced to frenet_moment. Opus 219 turns, 5,243,557 ms, $19.24 reported. Review on 4–5. Astra xhigh since 17:28. |
 | M241 | rotation near a circular magnetic axis | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 16:00, 5 h | ENDED. [40 from 06, 08, 32, 33 and 36–39](../../swarm/M241/result.md). Opus 70 turns, 2,913,849 ms, $5.48 reported. |
 | M242 | the quartic terms of the moment equations | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 16:37, 5 h | ENDED. [Both quartic forcing identities for 09](../../swarm/M242/result.md). Opus 113 turns, 1,906,352 ms, $10.16 reported. |
-| M243 | the geometric terms of the moment equations | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 16:39, 5 h | RUNNING. [Brief](../../swarm/M243/BRIEF.md). Prove the geometric contributions separately from the quartic input in M242. |
+| M243 | the geometric terms of the moment equations | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 16:39, 5 h | ENDED. Integration pending. [Both transverse identities for 09 proved](../../swarm/M243/result.md). Opus 154 turns, 3,027,894 ms, $13.86 reported. |
 | M244 | the physical tilt equation of 12 | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-14 16:49, 5 h | ENDED. Integration pending. [Tilt equation in both orientations proved](../../swarm/M244/result.md). Opus 108 turns, 2,286,988 ms, $9.93 reported. |
 | M245 | the low degree identities for 14 | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 16:50, 5 h | RUNNING. [Brief](../../swarm/M245/BRIEF.md). Prove row20_identity and row32_identity from the rank one disk recurrence. |
 | M246 | the definite Boozer disk | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-14 16:51, 5 h | RUNNING. [Brief](../../swarm/M246/BRIEF.md). Construct the normalized disk for 17 on the given small leaves. |
 | M247 | variation identities for 37–39 | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 17:11, 5 h | RUNNING. [Brief](../../swarm/M247/BRIEF.md). Prove the shared differential identities for an arbitrary fixed comparison rotation. |
+| M248 | planar winding for 42 | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 17:32, 5 h | RUNNING. [Brief](../../swarm/M248/BRIEF.md). Prove the planar meridian lemma and complete preferred helicity. |

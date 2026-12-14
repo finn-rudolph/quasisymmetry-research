@@ -334,9 +334,10 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - M242 both quartic terms of 09 proved at 6459431. Combined at 2641a8b,
   passed job 33100418 after one preemption, merged 20c6ee8.
   See result for first_moment_of_traceRest and second_moment_of_traceRest.
-  M243 will prove the two remaining geometric identities.
+  M243 proved both remaining geometric identities.
 
-- M243 started 2026-12-14 16:39 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. the geometric terms of the moment equations. Prove the geometric contributions separately from the quartic input in M242.
+- M243 proved both transverse identities at c7b0053. Integration pending at 6f63a9d.
+  See result for equality by definition with the M242 frame expression.
 
 - M244 physical tilt of 12 proved for both kernel orientations. Integration pending at 846f5fc.
   Three open lemmas remain for 12. See result for the linear reconstruction.
@@ -346,6 +347,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - M246 started 2026-12-14 16:51 EST. Opus xhigh, 2-3, 4 GB, 5 h, worktree. the definite Boozer disk. Construct the normalized disk for 17 on the given small leaves.
 
 - M247 started 2026-12-14 17:11 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. variation identities for 37–39. Prove the shared differential identities for an arbitrary fixed comparison rotation.
+
+- M248 started 2026-12-14 17:32 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. planar winding for 42. Prove the planar meridian lemma and complete preferred helicity.
 
 ## Round 23
 
