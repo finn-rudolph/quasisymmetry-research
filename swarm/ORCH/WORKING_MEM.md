@@ -344,7 +344,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M245 started 2026-12-14 16:50 EST. Opus xhigh, 0-1, 4 GB, 5 h, worktree. the low degree identities for 14. Prove row20_identity and row32_identity from the rank one disk recurrence.
 
-- M246 proof review of cce3bba since 18:42. 17 reduced to exists_local_disk. Opus 215 turns, 6,567,802 ms, $19.97 reported.
+- M246 review accepted at 507b667. One open lemma exists_local_disk in 17.
+  Action time is fixed in the scaling. See REVIEW for the prose correction.
 
 - M247 proved all X154 identities (2)–(7) at 36235b3. Combined at d835009,
   passed job 33108748, merged 8d6ddf4.
@@ -362,8 +363,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M250 started 2026-12-14 17:58 EST. Opus xhigh, 4-5, 4 GB, 5 h, worktree. continuation at zero pairing. Develop 34 on regular tori and separate estimates for reuse.
 
-- Queue M254 for radial transport in 18, M255 and M256 for 37 and 38
-  after M247 merges, M257 for formal rotation in 36.
+- Queue M255 and M256 for 37 and 38, M257 for formal rotation in 36.
 
 - M252 started 2026-12-14 18:09 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. the Frenet moment on a resonant band. Complete the one remaining implication in 32.
 
