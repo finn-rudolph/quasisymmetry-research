@@ -1,4 +1,4 @@
-STATUS 07:43 | now: 05 open only in H1b-dyn `exists_smooth_period` (pure ODE: smooth period near a periodic orbit) | since last: H1b-core derived from it (CoreActionPeriod); ρ/V lemmas moved to CoreActionNormal; check PASS | next: prove pieces of H1b-dyn (finite-order linear algebra, return time IFT, Bochner); result.md
+STATUS 08:00 | now: 05 open only in H1b-lim `period_tendsto` (period T(y) → T₀ at one point of the orbit, i.e. |M| = 1) | since last: H1b-dyn `exists_smooth_period` proved from it (CoreActionReturn: IFT return time to a plane, transport around the orbit, glue); check PASS | next: attack H1b-lim (section, F-level arcs, monotone return map); result.md by 11:10
 
 # M208 notes
 
@@ -16,9 +16,15 @@ Open lemmas (named, `sorry`), everything else proved from them:
   extension to every axis point, and local extensions glue by limits along Γᶜ.
 - **H1b** `CoreAction.exists_core_extension` — PROVED in `CoreActionExtend.lean` from:
   - **H1b-core** `exists_core_pairing_extension` — PROVED in `CoreActionPeriod.lean` from
-    **H1b-dyn** `exists_smooth_period` (open, CoreActionOpen): near a periodic orbit c (least
-    period T₀) of smooth V with a V-invariant F noncritical somewhere on c, if all orbits off c
-    are periodic with continuous least period T, then T extends smoothly with T = T₀ on c.
+    **H1b-dyn** `exists_smooth_period` (PROVED, CoreActionReturn, from the open H1b-lim): near
+    a periodic orbit c (least period T₀) of smooth V with a V-invariant F noncritical somewhere
+    on c, if all orbits off c are periodic with continuous least period T and orbits near c stay
+    near c, then T extends smoothly with T = T₀ on c. Proof: at x₀ the return time τ(y) to the
+    plane y + V(x₀)^⊥ is smooth (IFT, ∂ₜ = |V(x₀)|² > 0); τ = T near x₀ once T → T₀ there
+    (uniqueness of the root in a box); T is constant along orbits (least periods agree), so
+    the flow transports τ to every point of c; local extensions glue by limits along cᶜ (dense).
+    **H1b-lim** `period_tendsto` (OPEN, CoreActionOpen): same hypotheses ⇒ ∃ x₀ ∈ range c,
+    T(y) → T₀ as y → x₀ off c (|M| = 1).
     Applied with V = (B+∇ρ×B)/F, orbits t ↦ Φ(t/A(s y)) y, T = 2π|A(s)|, c(t) = γ(t/F₀),
     T₀ = L F₀; sign of A constant near the core (IVT).
   - **H1b-psi** `exists_label_function_extension` — PROVED in `CoreActionPrimitive.lean`, in
