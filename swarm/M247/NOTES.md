@@ -1,4 +1,4 @@
-STATUS 17:35 | now: reading sources, planning QS/Proofs/CoreVariation* | since last: start | next: write the setting structure and identities (2)–(4)
+STATUS 17:40 | now: O_j framework and rows (5)–(7) | since last: X154 (2), (3), (4) proved for any fixed rotation; Setting from 05's data proved | next: coordinate calculus kit, (5) proof, (6)–(7) as named lemmas, check.sh
 
 # M247 notes
 
@@ -6,10 +6,18 @@ Target: the shared variation identities X154/continuation (2)–(7) for a fixed 
 `R = rotationField o e` (any o, e), in new modules `lean-pressure/QS/Proofs/CoreVariation*.lean`.
 Consumers 37, 38, 39 stay unchanged.
 
-Plan
-1. `CoreVariation.lean`: definitions (H, a, U, V, u, d), a local setting structure on an open W
-   (smoothness, div B = div K = 0, force balance, [K,B] = 0, KF = Kp = KA = 0, DA = 0, A ≠ 0),
-   pointwise identities (2), (3), Da = -u/A, DB B = ∇H.
-2. `CoreVariationLaplace.lean`: (4) Δu + 2 tr(M ∇V) = 0.
-3. `CoreVariationCore.lean`: the setting from IsAngularFilling + HasCoreData on an open W ⊇ Γ.
-4. (5)–(7): O_j remainder identities; named lemmas if not proved.
+## Done (all compile, no sorry)
+- `CoreVariation.lean`: definitions `totalPressure` (H), `coeff` (a), `varU` (U), `varV` (V),
+  `varu` (u), `vard` (d), `driftH` (DH); structure `Setting W B K p` (local hypotheses on open W);
+  (2) rows `fderiv_varU_field`, `inner_field_varU`, `inner_field_varV`,
+  `pairing_mul_divergence_varU`; `fderiv_coeff_field` (Da = -u/A), `field_accel` (DB B = ∇H),
+  `varu_eq` (u = -RH).
+- `CoreVariationSecond.lean`: (2) `fderiv_varV_field` (DV = -MV - ∇u), `divergence_varV`;
+  `driftH_killed` (K(DH) = 0); `gradient_varu`; (3) `vard_eq`, `fderiv_vard_field`.
+- `CoreVariationLaplace.lean`: (4) `laplacian_varu`: div ∇u + 2 tr(M ∇V) = 0.
+- `CoreVariationCore.lean`: `setting_of_coreData`: IsAngularFilling + HasCoreData ⇒
+  Setting on U ∩ {B·K > 0} ⊇ Γ (`core_subset_positive`, `exists_setting_near_core`).
+
+## Next
+- O_j predicate in coordinates (`pd`, `pds`, `IsLinOrder`), closure lemmas, (5)–(7).
+- check.sh at the end (X184 needed LEAN_NUM_THREADS=1, SW_TIMEOUT=3200).
