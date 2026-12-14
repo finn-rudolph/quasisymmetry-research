@@ -1,4 +1,4 @@
-STATUS 03:33 | now: replay of the core export, measurements | since last: Laurent check of row N proved, same statement as QS.RowLift.row_N (rfl), exports and replays, check.sh PASS on 42cc3d9 | next: core replay, rows C/M sizing, result.md
+STATUS 03:51 | now: done, result.md written | since last: core replay (all 6 accept), baseline replay at 4 GiB (4 of 6 OOM), export timings, generator timings, rows C/M sizing, part profile; check.sh PASS on 9b3d2b1 | next: none
 
 # M193 notes
 
@@ -13,3 +13,4 @@ See result.md for the measurements. Working log:
 - QS/Tests/RowLiftAltControls.lean: rfl equality with QS.RowLift.row_N, three corrupted specs, overflow control.
 - Exports and six kernels via gen/rowlift_alt_replay.py.
 - The Write tool is denied for swarm/M193/ (don't-ask mode); lane files are written by shell heredoc.
+- 03:31-03:51: re-measured each module standalone, the exports, both generators and the part profile; replayed the core export and the baseline at 4 GiB; sized rows C/M; rejected the graded split; wrote result.md.
