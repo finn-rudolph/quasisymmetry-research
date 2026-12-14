@@ -29,9 +29,11 @@ import Mathlib.Tactic.IntervalCases
 `c43_of_keys` (`PressureQuarticKeySound`, every link proved) and Boolean kernel computations, each by
 `decide +kernel` in its own declaration:
 
-- the keyed checks of M220 (`PressureQuarticKey{XN,XL,XT,PN,PL,PT,A,M,B,WN,WL}`), which replace M213's four whole-table
-  checks `a4_check`, `b4_check`, `pvWN_check`, `pvWL_check` (`PressureQuarticStage{A,B,PvWN,PvWL}`, 21-29 GB each):
-  none of those four modules is imported here;
+- the keyed checks of M220 (`PressureQuarticKey{XN,XL,XT,PN,PL,PT,A,M,B,WN,WL}`, at most 3.3 GB per module on the
+  workstation), which replace M213's four whole-table checks `a4_check`, `b4_check`, `pvWN_check`, `pvWL_check`
+  (21-29 GB each); their modules `PressureQuarticStage{A,B,PvWN,PvWL}` and M213's assembly `PressureQuarticChecks`
+  are no longer in `QS/` (cluster replays: `cert/M213/Stage*.lean`, and M213's whole route with `c43_identified`
+  in `cert/M220/RouteM213.lean`);
 - M213's eleven other checks, unchanged and on the same literals `a4L`, `b4L`, `wvNL`, `wvLL`: the pieces
   `pu{N,L,T,D}_check`, `pv{N,L,T,D}_check` (`PressureQuarticStagePu*`, `…StagePv{N,L,T,D}`), `puSum_check`,
   `pvSum_check` and `c43_final` (`PressureQuarticFinal`). -/

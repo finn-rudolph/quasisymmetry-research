@@ -23,7 +23,12 @@ import Mathlib.Algebra.MvPolynomial.CommRing
 
 Every hypothesis is a Boolean computation (`eqvO`, `finalCheck`) on explicit tables. The route used is
 `c43_of_checksU` (`PressureQuarticChainU`), which replaces the two checks of the full `Pu`, `Pv` of degree 4 here by
-checks modulo `u²`, `u³`; the checks themselves are in `PressureQuarticFinal` and `PressureQuarticChecks`. -/
+checks modulo `u²`, `u³`; the checks themselves are in `PressureQuarticFinal` and `PressureQuarticKey*`.
+
+M220: M213's route is `c43_of_checksS` (`PressureQuarticSplit`). Its four whole-table checks (`a4_check`, `b4_check`,
+`pvWN_check`, `pvWL_check`) and the assembly `PressureQuarticChecks` left `QS/` (cluster replays
+`cert/M213/Stage*.lean`, `cert/M220/RouteM213.lean`); `c43_input` now comes from the keyed route
+(`PressureQuarticKeySound`, `PressureQuarticKeyChecks`), which reuses `Yt`, `Zt`, `Ft`, `tt4` and `rep_x3` from here. -/
 
 @[expose] public section
 
