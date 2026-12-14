@@ -1,8 +1,8 @@
-STATUS 08:38 | now: §3 (m, w dependent) — splitting into named lemmas | since last: §2 PROVED from the open general lemma `exists_puiseux_order` (Newton–Puiseux at m=∞ with derivations): isAlgebraic_h (elimination), order library MomentFieldOrder, case lemmas MomentFieldValuation (bounded / non-tie / tie), instantiation MomentFieldDegree | next: §3/§4 pieces, check.sh, result.md
+STATUS 09:10 | now: §4 higher-pole case `pole_higher` (X156 (16)–(17)) | since last: §3 reduced to `false_of_place_mw` + general `exists_order_pole`; §4 reduced to places: `deriv_mem_stateField`, no-poles-constant glue, power-rule cases large/small/direct/w→0 PROVED; open there: `exists_power_rule`, `pole_higher`, `isAlgebraic_stateField` | next: pole_higher or isAlgebraic_stateField, check.sh by 11:45, result.md
 
 # M212 notes · formal mixed arcs (companion 10)
 
-## Chain (all compiled; check.sh PASS at b35c0c7)
+## Chain (all compiled; check.sh PASS at 7a96964; builds at b100f8d)
 `QS.PeriodicMomentRigidity.proof` → `no_mixed_arc` → `mixed_arc_S_const` (exact type kept)
 → `mixed_arc_S_const_of_formal` → `formal_mixed_arc_S_const` (ℝ⟦X⟧, arbitrary data)
 → [`realToLaurent` into ℂ⸨X⸩, `laurent_isComplexConstants`] → `field_mixed_arc_S_const`
@@ -10,8 +10,12 @@ STATUS 08:38 | now: §3 (m, w dependent) — splitting into named lemmas | since
 - `IsMixedArcState.isAlgebraic_h` (§2 first half) — proved (MomentFieldDimension)
 - `IsMixedArcState.not_algebraicIndependent_wpm` (§2) — proved (MomentFieldDegree) from the
   open general lemma `QS.MomentField.exists_puiseux_order` (QS/Lib/MomentFieldPuiseux)
-- `IsMixedArcState.not_algebraicIndependent_mw` (§3) — open
-- `IsMixedArcState.dS_eq_zero_of_dependent` (§4) — open
+- `IsMixedArcState.not_algebraicIndependent_mw` (§3) — proved (MomentFieldDependence) from the
+  open general `QS.MomentField.exists_order_pole` (QS/Lib/MomentFieldPlace) and the open
+  specific `IsMixedArcState.false_of_place_mw` (the X156 §3 place over m = ∞)
+- `IsMixedArcState.dS_eq_zero_of_dependent` (§4) — proved (MomentFieldPoles) from
+  `exists_order_pole`, open general `QS.MomentField.exists_power_rule` (QS/Lib/MomentFieldLocal),
+  open `IsMixedArcState.isAlgebraic_stateField` (elementary) and open `pole_higher` (θ < 0)
 
 ## Files
 - `QS/Lib/MomentFieldDeriv.lean`: `IsRealDeriv` (rules of a derivation), `IsComplexConstants`.
@@ -26,6 +30,10 @@ STATUS 08:38 | now: §3 (m, w dependent) — splitting into named lemmas | since
   (`false_of_bounded`, `tie_of_unbounded`, `false_of_tie`, `false_of_mixedOrder`).
 - `QS/Proofs/MomentFieldDegree.lean`: forcing orders by `deg P`, memberships, ∂_t computations,
   `not_algebraicIndependent_wpm`.
+- `QS/Lib/MomentFieldPlace.lean`: open `exists_order_pole`; constants via minimal polynomials,
+  "no poles ⇒ constant" (`IsComplexConstants.deriv_eq_zero_of_ordGe`).
+- `QS/Lib/MomentFieldLocal.lean`: `IsPowerRule` (D f ≈ ord f · u · f), open `exists_power_rule`.
+- `QS/Proofs/MomentFieldPoleCases.lean`: X156 §4 cases at a place (`PoleData`), open `pole_higher`.
 
 ## Done
 - M204's `mixed_arc_dependent`, `mixed_arc_S_const_of_dependent` deleted (no other uses).
