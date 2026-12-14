@@ -76,15 +76,15 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 ### Pressure proof progress
 
-- 35/44 frozen. See lean-pressure/STATEMENTS.md and rounds/R24/LANES.md.
+- 37/44 frozen. See lean-pressure/STATEMENTS.md and rounds/R24/LANES.md.
   X171 41–44, X172 01–03, X173 08, 10 and 31, X174 04–07, X175 17–19,
-  X176 09 and 11, X177 12–16, X178 20–23, X179 24–26, X180 27–28, X181 29–30.
+  X176 09 and 11, X177 12–16, X178 20–23, X179 24–26, X180 27–28, X181 29–30, X182 32–33.
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–08 and 31. Witnesses 01–04, 08, 10, 11, 41 (two) and 43 proved.
-  Ordinary check PASS, 7,544 declarations on 1cb7a0f. Six-kernel checks
-  passed 01–08, 31 and the first nine witnesses. See their evidence files.
+- Proved 01–08 and 31. Witnesses 01–04, 08, 10, 11, 32, 33, 41 (two) and 43 proved.
+  Ordinary check PASS, 7,556 declarations on 1f5df5f. Six-kernel checks
+  passed 01–08, 31 and ten witnesses (32–33 pending). See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -195,7 +195,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   namely 09 and three lemmas for 10. See result on the flat case.
   M224 for witness 09, M225 for 12, M226 for 16.
 
-- X182 faithful at 13d1674, blind packet and hash verified. Integration pending.
+- X182 merged 64e8ab8. Both witnesses proved. Blind packet and hash
+  verified, cluster 33074607 passed 1f5df5f. See REVIEW for unit axes
+  and open bands of zero speed. Prioritize X183 for 34–35.
 
 - M219 finished at e40fbd9 with all three coefficient claims. Integration pending.
 
@@ -311,7 +313,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   the per-attempt output before recording a result. A restart is private.
   M215 replay passed locally at 1349db7. Cluster attempts 33070847 and
   33071369 stopped before the kernels due to sandbox setup. See JOBS.
-  For M217 witness replay job 33071990, pressure_replay.sh in cluster/
+  M217 witness replay 33071990 passed. pressure_replay.sh in cluster/
   has the sandbox wrapper and real Mathlib packages in a private project
   under ~/lean/final_pressure_436, one job at a time. A readiness flag
   marks the reusable packages. Check active after an interruption.
