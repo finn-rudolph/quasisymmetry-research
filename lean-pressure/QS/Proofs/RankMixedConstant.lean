@@ -8,8 +8,8 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Algebra.Polynomial.Degree.Lemmas
 import Mathlib.Tactic.ComputeDegree
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Order.Interval.Set.Infinite
@@ -28,6 +28,8 @@ integral, and eliminating `m` gives a polynomial `P` of degree twelve in `y`, wi
 This replaces the Puiseux comparison at `y = ∞` of X157/lcurve by the same degree count on a polynomial:
 the top term `3 v w m²` of `φ` gives the unique degree-six term of `Λ`. Only `v ≠ 0` (hence the equality
 case `v = e²/8` of 14) is used; no division by `y`, `y'` or `G` occurs. -/
+
+@[expose] public section
 
 namespace QS.RankMixed
 
@@ -174,3 +176,5 @@ theorem const_of_ode {J : Set ℝ} (hJ : IsOpen J) (hc : IsPreconnected J)
 end
 
 end QS.RankMixed
+
+end
