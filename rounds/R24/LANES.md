@@ -1,4 +1,4 @@
-Last updated 2026-12-14 03:51 by the orchestrator
+Last updated 2026-12-14 03:52 by the orchestrator
 
 # Round 24: lanes
 
@@ -60,7 +60,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X172 | joint Boozer charts, angular action and defect | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 01:29, 4 h | ENDED. [01–03 and three witnesses faithful](../../swarm/X172/REVIEW.md). Nine files frozen, proofs open. Astra 8,500,580 tokens. Fable 5.2 xhigh 80 turns, 1,282,248 ms, $12.22 cumulative reported. |
 | M192 | proofs of the two explicit fillings | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 02:09, 5 h | ENDED. [Vacuum and varying-pressure witnesses proved](../../swarm/M192/result.md) with the three permitted axioms. [All six replays passed](../../swarm/M192/replay/verified.txt). Lane 75 turns, 2,085,509 ms, $10.17 reported. |
 | X173 | closed curves, periodic moments and magnetic time | worktree, Astra xhigh, 4-7, 4 GB | 2026-12-14 02:18, 4 h | ENDED. [08, 10, 31 and witnesses faithful](../../swarm/X173/REVIEW.md). Nine files frozen. Astra 9,840,051 tokens. Fable 5.2 xhigh 79 turns, 1,201,230 ms, $10.80 cumulative reported. |
-| M193 | optimize the largest guarded pressure identity | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 02:36, 4 h | RUNNING. [Brief](../../swarm/M193/BRIEF.md). Opus xhigh proof and replay benchmark. Keep the same inputs, guards and conclusion as M190. |
+| M193 | optimize the largest guarded pressure identity | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 02:36, 4 h | ENDED. [Smaller proof of the same guarded row N](../../swarm/M193/result.md), all six replays within 4 GiB address space. 225 turns, 4,497,242 ms, $14.71 reported. |
 | X174 | the axis extension and singular Hessian ranks | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 02:36, 4 h | ENDED. [04–07 and four witnesses faithful](../../swarm/X174/REVIEW.md). 15 files frozen. Astra 11,691,598 tokens. Fable 5.2 xhigh 132 turns, 2,170,799 ms, $19.59 cumulative reported. |
 | M194 | the angular defect argument on a given action | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 02:47, 5 h | ENDED. [03 proved](../../swarm/M194/result.md), including zero speed. [All six replays passed](../../swarm/M194/evidence/replay.txt). 148 turns, 2,401,971 ms, $13.10 cumulative reported. |
 | M195 | closed curves with constant Frenet data | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 02:55, 5 h | ENDED. [08 and witness proved](../../swarm/M195/result.md), [all six replays passed](../../swarm/M195/evidence/replay.txt). 59 turns, 1,155,737 ms, $5.35 reported. |

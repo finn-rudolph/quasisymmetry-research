@@ -93,7 +93,10 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   review at b77534a. Integrated check PASS on 1,397 declarations. Preserve the draft
   M190 data rows in all merges.
 
-- M193 started 2026-12-14 02:36 EST. Opus xhigh, 12-15, 4 GB, 4 h, worktree. optimize the largest guarded pressure identity. Opus xhigh proof and replay benchmark. Keep the same inputs, guards and conclusion as M190.
+- M193 merged ac420cd. 1,936 declarations checked, all 14 paper interfaces
+  identical, all 13 draft data hashes match. Same N identity and hypotheses.
+  Six replays at 4 GiB of address space. See M193/result. Preserve ac420cd as
+  the reproducible comparison when M200 reorganizes the active generators.
 
 - X174 merged 0381959. Companions 04–07 and witnesses frozen, 15
   matching hashes. 14/44 frozen, 03 and 08 proved. Integrated PASS on
@@ -111,7 +114,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X176 available for 09 and 11, uses unchanged 06, 08 and 10.
   M198 reserved for smooth flows to support M196. Read the M196 notes.
-  M199 available for the example of 43. M200 after M193 for C, M, N.
+  M199 available for the example of 43.
   Use pressure_proof_review.sh for M196 if any new lemmas are open.
 
 - M196 started 2026-12-14 03:16 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. joint Boozer charts and the primitive line. Prove companion 01 and its witness on the frozen definitions.
