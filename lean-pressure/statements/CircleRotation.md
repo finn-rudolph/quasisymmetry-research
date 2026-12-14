@@ -24,8 +24,9 @@ $$
 Either normal of the circle may be supplied. Write $S_t$ for the entire
 level of $s$ at $t\in I$ in $U\setminus\Gamma$.
 
-There are **one** $n\in\{e,-e\}$ and a cutoff $t_0\in I$ such that
-$D=I\cap(-\infty,t_0)$ is a nonempty open interval, the saturated tube
+There is a choice of normal $n\in\{e,-e\}$ and cutoff $t_0\in I$
+for which $D=I\cap(-\infty,t_0)$ is a nonempty open interval,
+the saturated tube
 $$
  W=\Gamma\cup\bigcup_{t\in D} S_t
 $$
@@ -33,8 +34,9 @@ is open, and
 $$
  K(x)=n\times(x-o)\qquad(x\in W).
 $$
+The same $n$ works on the core and on every torus in the tube.
 The right side generates right-handed rotation at unit angular speed.
-Its value on $\Gamma$ fixes the orientation, since $K$ never vanishes there.
+The value of $K$ on $\Gamma$ fixes the orientation, since $K$ never vanishes there.
 
 The only geometric input beyond the filling and action data is the circle.
 No agreement of derivatives on $\Gamma$ is assumed. Pressure may be constant.

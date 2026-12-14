@@ -8,7 +8,7 @@ and [review, verdict 7](../../swarm/X154/REVIEW.md#verdicts).
 > Thus the same contradiction proves local rotation at every zero-Hessian core with formal
 > rotation, regardless of the quartic or higher jets.
 
-Use the smooth case of the shorter argument in
+For the shorter argument specialized to smooth data, see
 [b8cd0d0d, alternative evidence](../../knowledge/graph/b8cd0d0d.md),
 [X168, orbit](../../swarm/X168/orbit.md),
 [amplitude](../../swarm/X168/amplitude.md) and
@@ -51,7 +51,7 @@ current profile on closed magnetic lines.
 ## Witnesses
 
 In both cases take the horizontal unit circle, $o=0$ and $e=e_z=(0,0,1)$,
-with rotation through angle $v$ at time $v$ and $K(x)=e_z\times x$.
+with rotation through angle $\theta$ at time $\theta$ and $K(x)=e_z\times x$.
 These give agreement to every order. Write $R_c$ for cylindrical radius.
 
 * **Zero speed.** For every $b>0$ and $p_0,c\in\mathbb R$, take
