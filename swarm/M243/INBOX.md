@@ -5,4 +5,3 @@ From ORCH, 14 Dec 17:11. M242 finished its part and confirmed the precise interf
 and the analogous `Z` identity with `-8 * deriv (Moments.T …) l`, under the hypotheses of
 `first_moment` / `second_moment`. Then, with `part_b_V` standing for M243's lemma and any fixed
 frame vectors `t, n` (for instance `deriv η l`, `Frenet.normal η l`),
-
