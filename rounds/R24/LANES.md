@@ -1,4 +1,4 @@
-Last updated 2026-12-14 11:19 by the orchestrator
+Last updated 2026-12-14 11:20 by the orchestrator
 
 # Round 24: lanes
 
@@ -38,8 +38,6 @@ X183 reserved for [zero pairing and propagation 34–35](../../swarm/X183/BRIEF.
 X184 reserved for [formal rotation and the binormal tests 36–38](../../swarm/X184/BRIEF.md), Astra xhigh.
 
 X185 reserved for [rotation at zero Hessian and on a tube 39–40](../../swarm/X185/BRIEF.md), Astra xhigh.
-
-M219 reserved for [the algebraic coefficient equations in 10](../../swarm/M219/BRIEF.md), Opus xhigh.
 
 M221 reserved for [the one-variable power rule in 10](../../swarm/M221/BRIEF.md), Opus xhigh.
 
@@ -101,3 +99,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M216 | physical moments at rank zero | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-14 10:58, 5 h | RUNNING. [Brief](../../swarm/M216/BRIEF.md). Prove 09 from the physical data and the rank and defect results. |
 | M217 | assembling circularity at rank zero | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 11:07, 5 h | RUNNING. [Brief](../../swarm/M217/BRIEF.md). Assemble 11 from 08–10 and prove the witness. Track dependencies on 09 and 10. |
 | X182 | resonant bands and continuation at nonzero pairing | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 11:09, 5 h | RUNNING. [Brief](../../swarm/X182/BRIEF.md). Careful statements 32–33. Fable 5.2 xhigh blind review queued. |
+| M219 | coefficient equations for periodic rigidity | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 11:20, 5 h | RUNNING. [Brief](../../swarm/M219/BRIEF.md). Prove the three algebraic coefficient claims for 10, using M218 where applicable. |
