@@ -1,0 +1,39 @@
+== paraboloidal member K'/K=2.5, iota=1/3: m=0.0061920026 k=0.07868928 kappa=2.50388354 u0=1.03054093; grid 36 x 48, rho_max=1.3
+   max |P^q a - a| over grid: 1.38e-12;  Phi advance / (q dPhi_turn) - 1: 8.1e-14
+   variation over the grid:
+     T=int dPhi/F     range [3.7500777, 6.0504826]
+     int F dPhi       range [9946.3028, 10541.256]
+     int log F dPhi   range [713.88639, 759.90929]
+     int F^2 dPhi     range [621515.05, 739061.53]
+     max F on line    range [76.765074, 135.41598]
+     min F on line    range [7.5382644, 32.950746]
+   T strictly monotone in rho on every ray: True
+   common T range over rays: [3.7500778, 5.4798125]
+   on the level curve T = c (around the axis): (max-min over the curve) / (range over grid)
+     c            rho_min  rho_max      int F dPhi  int log F dPhi    int F^2 dPhi   max F on line   min F on line   psi
+     3.82215012  0.2892  0.2906       2.226e-05       1.057e-06       3.483e-05       2.982e-02       6.368e-03   7.950e-08
+     3.96629468  0.4899  0.4968       5.430e-04       2.464e-05       8.487e-04       5.683e-02       8.129e-03   2.409e-07
+     4.11043923  0.6214  0.6357       2.304e-03       1.059e-04       3.585e-03       7.062e-02       9.697e-03   5.608e-07
+     4.25458379  0.7231  0.7461       5.897e-03       2.744e-04       9.141e-03       8.808e-02       1.121e-02   1.350e-06
+     4.39872834  0.8069  0.8394       1.166e-02       5.492e-04       1.800e-02       1.018e-01       1.278e-02   2.565e-06
+     4.54287290  0.8783  0.9210       1.982e-02       9.447e-04       3.047e-02       1.095e-01       1.442e-02   4.186e-06
+     4.68701746  0.9405  0.9939       3.050e-02       1.471e-03       4.671e-02       1.131e-01       1.617e-02   6.212e-06
+     4.83116201  0.9956  1.0599       4.375e-02       2.135e-03       6.674e-02       1.136e-01       1.794e-02   8.780e-06
+     4.97530657  1.0448  1.1204       5.954e-02       2.940e-03       9.047e-02       1.130e-01       1.977e-02   1.183e-05
+     5.11945112  1.0893  1.1763       7.800e-02       3.895e-03       1.181e-01       1.168e-01       2.158e-02   1.539e-05
+     5.26359568  1.1298  1.2282       9.894e-02       4.997e-03       1.492e-01       1.186e-01       2.336e-02   1.925e-05
+     5.40774024  1.1667  1.2768       1.216e-01       6.209e-03       1.827e-01       1.068e-01       2.512e-02   2.399e-05
+   smallest relative variation over the tested levels: int F dPhi: 2.23e-05, int log F dPhi: 1.06e-06, int F^2 dPhi: 3.48e-05, max F on line: 2.98e-02, min F on line: 6.37e-03
+   combined (max over functionals, min over levels) is printed per level above; a candidate needs all ~ 0
+   on the label curves psi = c: (max-min over the curve) / (range over grid)
+     c              T=int dPhi/F      int F dPhi  int log F dPhi    int F^2 dPhi   max F on line   min F on line
+     11.75445474       2.335e-08       3.044e-05       1.343e-06       4.781e-05       3.217e-02       6.732e-03
+     11.84564508       2.027e-07       8.082e-04       3.662e-05       1.262e-03       5.847e-02       8.504e-03
+     11.93683543       6.990e-07       3.783e-03       1.743e-04       5.878e-03       7.885e-02       1.041e-02
+     12.02802578       1.885e-06       1.055e-02       4.938e-04       1.629e-02       1.012e-01       1.252e-02
+     12.11921612       4.283e-06       2.269e-02       1.081e-03       3.485e-02       1.114e-01       1.494e-02
+     12.21040647       8.451e-06       4.196e-02       2.037e-03       6.406e-02       1.136e-01       1.772e-02
+     12.30159681       1.530e-05       7.019e-02       3.476e-03       1.065e-01       1.121e-01       2.086e-02
+     12.39278716       2.610e-05       1.098e-01       5.551e-03       1.653e-01       1.125e-01       2.421e-02
+exit status 0
+== paraboloidal member K'/K=2.5, iota=2/5: m=0.0061920026 k=0.07868928 kappa=2.50388354 u0=0.77589623; grid 36 x 48, rho_max=1.3
