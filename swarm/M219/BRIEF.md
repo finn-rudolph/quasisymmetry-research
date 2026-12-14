@@ -11,7 +11,8 @@ with the three one-variable coefficient claims in
 [M212, item 4](../M212/result.md#L47) needed for
 `IsMixedArcState.false_of_place_mw`. Read [X156 §3](../X156/rigidity.md#L172),
 [M212's review](../M212/REVIEW.md#L131) including its qualifications
-on the coefficients, and the existing `QS.MomentField` library.
+on the coefficients, and the existing `QS.MomentField` library. See
+[M218](../M218/result.md) for order extension and finite places.
 
 Use the hypotheses and constants available in this application, with
 all exceptional cases identified explicitly. The referee suggests a
@@ -27,3 +28,8 @@ module and the work of other lanes untouched. State precisely what each
 remaining open lemma needs and how it is used. Report any mathematical
 issue promptly. Run `swarm/sw lean-pressure M219 check.sh`, commit named
 files and use `swarm/sw sync M219` for the lane files.
+
+## Setup
+
+Opus xhigh, 4-7, 4 GB, worktree `~/Code/mhd_wt/M219`. Time limit
+5 hours from 2026-12-14 11:20 EST.

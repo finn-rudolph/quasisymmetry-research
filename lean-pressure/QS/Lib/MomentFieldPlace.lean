@@ -5,12 +5,14 @@ public import QS.Lib.MomentFieldDeriv
 public import Mathlib.FieldTheory.Minpoly.Field
 public import Mathlib.FieldTheory.Perfect
 public import Mathlib.RingTheory.Algebraic.Integral
+import QS.Lib.MomentFieldValuationPole
 
 /-!
 # Places at infinity and constants (field library, lane M212)
 
-* `exists_order_pole` (open): an element `z` transcendental over an intermediate field `k` has a
-  pole for some `ℚ`-valued order of the ambient field that is trivial on `k`.
+* `exists_order_pole`: an element `z` transcendental over an intermediate field `k` has a
+  pole for some `ℚ`-valued order of the ambient field that is trivial on `k` (lane M218, from
+  `exists_isOrder_pole` in `MomentFieldValuationPole`).
 * `IsComplexConstants.deriv_eq_zero_of_isAlgebraic`: an element algebraic over `ℝ(i)` is a
   constant (`D z = 0`), by differentiating its minimal polynomial (separable, characteristic
   zero).
@@ -32,13 +34,17 @@ variable {K : Type*} [Field K] [Algebra ℝ K]
 `ord : K → ℚ` of a valuation of `K` is trivial on `k` and has `ord z = -1`: the degree valuation
 of `k(z)` at `z = ∞`, extended to `K` (Gauss extension over a transcendence basis of `K/k(z)`,
 then an algebraic extension, Chevalley; the value group stays in `ℚ`, the divisible hull of
-`ℤ`).
+`ℤ`). `CharZero K` is not used.
 
-Open. Mathlib has no extension theorem for valuations with control of the value group. -/
+Proved by `exists_isOrder_pole` (lane M218, `MomentFieldValuationPole`), through the general
+extension `exists_isOrder_extend_general` (`MomentFieldValuationGeneral`). -/
 theorem exists_order_pole [CharZero K] {k : IntermediateField ℝ K} {z : K}
     (hz : Transcendental k z) :
-    ∃ ord : K → ℚ, IsOrder ord ∧ (∀ c ∈ k, c ≠ 0 → ord c = 0) ∧ ord z = -1 :=
-  sorry
+    ∃ ord : K → ℚ, IsOrder ord ∧ (∀ c ∈ k, c ≠ 0 → ord c = 0) ∧ ord z = -1 := by
+  obtain ⟨ord, ho, hk, hz1⟩ := exists_isOrder_pole hz
+  refine ⟨ord, ho, fun c hc hc0 => ?_, hz1⟩
+  have h := hk ⟨c, hc⟩ fun h0 => hc0 (congrArg Subtype.val h0)
+  rwa [IntermediateField.algebraMap_apply] at h
 
 variable {D : K → K}
 
