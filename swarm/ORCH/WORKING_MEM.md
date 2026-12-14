@@ -90,8 +90,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   See swarm/M192/replay/verified.txt and the challenge and solution modules.
 
 - X173 merged 0bb8b97. Nine frozen files on 08, 10 and 31 after faithful
-  review at b77534a. Integrated check PASS on 1,397 declarations. Preserve the draft
-  M190 data rows in all merges.
+  review at b77534a. Integrated check PASS on 1,397 declarations. M200 later replaces the M190 draft tables.
 
 - M193 merged ac420cd. 1,936 declarations checked, all 14 paper interfaces
   identical, all 13 draft data hashes match. Same N identity and hypotheses.
@@ -112,8 +111,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   1,531 declarations. Replayed with all six kernels, 315.71 s. Use
   swarm/ORCH/pressure_replay.sh on a completed proof worktree. For 36 and 40 see M195/result, orbit corollary.
 
-- After M200, M201 for the rate
-  model for 19, X177 for statements 12–16.
+- X177 for statements 12–16.
   Use pressure_proof_review.sh for any completed proof lane with new open lemmas.
 
 - M196 merged d003c8c. Witness for 01 proved. The chart transition laws,
@@ -128,7 +126,12 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X175 in review. Drafts 17–19 and witnesses at befe367. Astra 14,045,374 tokens. Fable 5.2 xhigh since 03:56. 17 draft files.
 
-- M200 started 2026-12-14 03:52 EST. Opus xhigh, 12-15, 4 GB, 5 h, worktree. faster certificates for all three reduced pressure rows. Separate multiplier data and test the original C, M and N statements against smaller certificates.
+- M200 merged 731507e. X151's C, M and N now use the Laurent method.
+  All 898 statement dependencies identical, combined export passed all
+  six kernels at 4 GiB address space. Build of changed modules 40–41 s,
+  max RSS 2.12–2.17 GB. Integrated check PASS on 2,882 declarations.
+  Use ac420cd for the old benchmark. Model and physical inputs remain
+  separate obligations.
 
 - M198 merged 3683d72. Smooth dependence and 01 proved with the standard
   axioms. Integrated PASS on 2,638 declarations. Companions 01, 03, 08 done.
