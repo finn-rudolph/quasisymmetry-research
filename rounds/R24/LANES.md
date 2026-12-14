@@ -41,8 +41,6 @@ M210 reserved for [analyticity in magnetic time](../../swarm/M210/BRIEF.md), Opu
 
 M211 reserved for [the transverse Hessian ranks](../../swarm/M211/BRIEF.md), Opus xhigh.
 
-M212 reserved for [the formal mixed-arc proof of 10](../../swarm/M212/BRIEF.md), Opus xhigh.
-
 M213 reserved for [the quartic sources and fourth input](../../swarm/M213/BRIEF.md) after M205, Opus xhigh.
 
 Next free IDs: M214 (Claude), X180 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
@@ -84,3 +82,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X178 | the particular pressure branch | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 06:39, 5 h | REVIEWING. Drafts 20–23 and witnesses at d716f6a. Astra 15,414,992 tokens. Fable 5.2 xhigh since 06:56. |
 | M208 | extension of the action across the axis | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 06:40, 5 h | RUNNING. [Brief](../../swarm/M208/BRIEF.md). Prove 05 using M203 and the core geometry. |
 | M206 | the action, defect and strength witnesses | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 07:03, 5 h | ENDED. [Witnesses 02–04 proved](../../swarm/M206/result.md). 140 turns, 1,619,802 ms, $10.45 reported. |
+| M212 | periodic rigidity through formal mixed arcs | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 07:33, 5 h | RUNNING. [Brief](../../swarm/M212/BRIEF.md). Use M207 on 10. Start the algebraic dimension bound of X156. |
