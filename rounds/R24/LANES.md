@@ -1,4 +1,4 @@
-Last updated 2026-12-14 02:09 by the orchestrator
+Last updated 2026-12-14 02:14 by the orchestrator
 
 # Round 24: lanes
 
@@ -47,7 +47,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | M187 | Spatial analyticity through the axis in X144 and X148 | repository, Opus xhigh, 8-11, 1 GB, cluster | 2026-12-13 20:52, 4 h | ENDED. [Analyticity of all four physical fields accepted with corrections](../../swarm/M187/REVIEW.md). Use the referee’s interior proof. Lane 105 turns, 4,355,715 ms, $16.33 reported. Referee 4,068,829 tokens. |
 | M188 | A transverse non-resonant QS torus in a non-axisymmetric vacuum filling | repository, Fable 5.2 xhigh, 12-15, 1 GB, cluster | 2026-12-13 20:55, 4 h | ENDED. [Special exclusions and conditional formal shear result accepted](../../swarm/M188/REVIEW.md). General question open. Lane 221 turns, 8,115,157 ms, $50.27 reported. Referee 9,920,865 tokens. |
 | X170 | Does an isolated angular QS torus force zero shear in an analytic filling? | repository, Astra persistent, 4-7, 1 GB, cluster | 2026-12-13 20:56, 5 h | REVIEWING. [Partial exclusions, general question open](../../swarm/X170/result.md). Lane 85,495,158 tokens. Astra xhigh since 01:54. |
-| X169 | Two isolated angular QS tori in one real-analytic filling | repository, Astra persistent, 0-3, 1 GB, cluster | 2026-12-13 21:14, 5 h | RUNNING. [Brief](../../swarm/X169/BRIEF.md) · [First test](../../swarm/X169/BRIEF_NOTES.md). Fresh Astra xhigh referee queued. |
+| X169 | Two isolated angular QS tori in one real-analytic filling | repository, Astra persistent, 0-3, 1 GB, cluster | 2026-12-13 21:14, 5 h | REVIEWING. [Partial rigidity and pair exclusions](../../swarm/X169/result.md). Lane 83,831,530 tokens. Astra xhigh since 02:13. |
 | M189 | Shorter analytic proof of Question 1, including invariance of the tori | repository, Fable 5.2 xhigh, 8-11, 1 GB, cluster | 2026-12-13 23:27, 4 h | ENDED. [Analytic shortcut accepted](../../swarm/M189/REVIEW.md), with further simplification if one line fails to close. Lane 75 turns, 4,153,041 ms, $21.08 reported. Referee 7,480,913 tokens. |
 | X171 | public statements of smooth pressure rigidity | worktree, Astra xhigh, 12-15, 2 GB raised to 4 GB | 2026-12-13 23:39, 4 h | ENDED. [41–44 and three witnesses faithful](../../swarm/X171/REVIEW.md). 15 files frozen, proofs open. Astra 10,613,576 tokens. Fable 5.2 xhigh 92 turns, 1,406,015 ms, $11.78 cumulative reported. |
 | M190 | finite pressure identities and certificate performance | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 00:20, 4 h | RUNNING. [Brief](../../swarm/M190/BRIEF.md). Opus xhigh proof pilot. Compare equivalent encodings and measure time and memory. |

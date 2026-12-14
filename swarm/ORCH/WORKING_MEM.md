@@ -21,7 +21,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   See rounds/R24/LANES.md. Each lane has an automatic Astra xhigh referee
   via launch_research.sh. Check swarm/.state/codex_referee_<ID>.log
   before any manual intervention. Leave further C⁶ work aside.
-  - X169, two isolated QS tori (Astra persistent, 0-3, 21:14, 5 h).
+  - X169 on pairs finished 02:13, Astra xhigh referee running on 0–3.
     M183's stronger referee extension still needs a referee grade.
   - X170 on shear finished 01:54, Astra xhigh referee running on 4–7.
     Partial exclusions only. Main question open.
