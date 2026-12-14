@@ -1,0 +1,692 @@
+diff --git a/lean-pressure/QS/Lib/PressureInputIdentification.lean b/lean-pressure/QS/Lib/PressureInputIdentification.lean
+index 0a241ec..bb7fe19 100644
+--- a/lean-pressure/QS/Lib/PressureInputIdentification.lean
++++ b/lean-pressure/QS/Lib/PressureInputIdentification.lean
+@@ -3,23 +3,26 @@ module
+ public import QS.Lib.PressureInputQ2
+ public import QS.Lib.PressureInputRow3
+ public import QS.Data.RowLiftJetC43
+-public import QS.Lib.PressureQuarticChecks
++public import QS.Lib.PressureQuarticKeyChecks
+ 
+-/-! M205, M213. **The input identification of M201's model** (`QS.PressureRowModel.InputIdentification`), from
++/-! M205, M213, M220. **The input identification of M201's model** (`QS.PressureRowModel.InputIdentification`), from
+ the four input rows:
+ 
+ - `Q₂`: `q2_input` (`QS/Lib/PressureInputQ2.lean`), proved;
+ - `C₃₂`, `Q₃`: `c32_input`, `q3_input` (`QS/Lib/PressureInputRow3.lean`), proved;
+-- `C₄₃`: `c43_input` below, from M213's `c43_identified` (`QS/Lib/PressureQuarticChecks.lean`), proved: every
+-  link, and Boolean kernel checks of degree 4 on literal tables; four of these checks (`a4_check`, `b4_check`,
+-  `pvWN_check`, `pvWL_check`) need 21-29 GB and were built on the cluster (`swarm/M213/cluster/README.md`).
++- `C₄₃`: `c43_input` below, from M220's `c43_identified_keys` (`QS/Lib/PressureQuarticKeyChecks.lean`), proved: every
++  link, and Boolean kernel checks of degree 4 on literal tables, each module within 3.3 GB on the workstation. M220's
++  keyed checks replace M213's four whole-table checks `a4_check`, `b4_check`, `pvWN_check`, `pvWL_check` (21-29 GB
++  each, cluster only), whose modules are no longer in `QS/`; M213's route stays available as the cluster replays
++  `cert/M213/Stage{A,B,PvWN,PvWL}.lean` and `cert/M220/RouteM213.lean` (`swarm/M220/result.md`).
+ 
+ All four hypotheses are only `RegularOn J`, `RatesOn J` and `PilotRegime d`; no row of 19 is assumed.
+ 
+ M213's route for `C₄₃` (`QS/Lib/PressureQuartic*.lean`): the shortcut `5 C₄₃ = [u v³] Pv d F - 4 [v⁴] Pu d F`,
+ `F = beforeFree d 4 (shape d 3)` (`five_C43`, proved for every `d`), so the terminal polynomial of degree 4 and
+ the cubic modes it contains are never needed; 44 variables (M201's 39 and `b 4 0`, `b₃₁`, `b₃₃`, `P7`, `T7`), the
+-sources through degree 4, a pilot instance of degree 4, and the two entries computed modulo `u²`, `u³`. -/
++sources through degree 4, a pilot instance of degree 4, and the two entries computed modulo `u²`, `u³`. M220 checks
++the corrections `a4`, `b4` of `F` modulo `u⁴`, `u³` and `W d F` modulo `u²` one coefficient at a time. -/
+ 
+ @[expose] public section
+ 
+@@ -27,10 +30,10 @@ namespace QS.PressureInput
+ 
+ open QS QS.PressureRowModel
+ 
+-/-- The input row `C₄₃` in the pilot regime: M213's `c43_identified` (see the module docstring). -/
++/-- The input row `C₄₃` in the pilot regime: M220's `c43_identified_keys` (see the module docstring). -/
+ theorem c43_input : ∀ (d : PressureData) (J : Set ℝ), d.RegularOn J → d.RatesOn J → PilotRegime d →
+     ∀ l ∈ J, inputValue d QS.RowLift.jet_C43_0 l = 360 * Pressure.C d 4 3 l :=
+-  QS.PressureQuartic.c43_identified
++  QS.PressureQuartic.c43_identified_keys
+ 
+ /-- **M201's remaining obligation**, from the four input rows. -/
+ theorem inputIdentification : InputIdentification := fun d J h hR hP l hl =>
+diff --git a/lean-pressure/QS/Lib/PressureQuarticChain.lean b/lean-pressure/QS/Lib/PressureQuarticChain.lean
+index 8d104c3..58bce57 100644
+--- a/lean-pressure/QS/Lib/PressureQuarticChain.lean
++++ b/lean-pressure/QS/Lib/PressureQuarticChain.lean
+@@ -23,7 +23,12 @@ import Mathlib.Algebra.MvPolynomial.CommRing
+ 
+ Every hypothesis is a Boolean computation (`eqvO`, `finalCheck`) on explicit tables. The route used is
+ `c43_of_checksU` (`PressureQuarticChainU`), which replaces the two checks of the full `Pu`, `Pv` of degree 4 here by
+-checks modulo `u²`, `u³`; the checks themselves are in `PressureQuarticFinal` and `PressureQuarticChecks`. -/
++checks modulo `u²`, `u³`; the checks themselves are in `PressureQuarticFinal` and `PressureQuarticKey*`.
++
++M220: M213's route is `c43_of_checksS` (`PressureQuarticSplit`). Its four whole-table checks (`a4_check`, `b4_check`,
++`pvWN_check`, `pvWL_check`) and the assembly `PressureQuarticChecks` left `QS/` (cluster replays
++`cert/M213/Stage*.lean`, `cert/M220/RouteM213.lean`); `c43_input` now comes from the keyed route
++(`PressureQuarticKeySound`, `PressureQuarticKeyChecks`), which reuses `Yt`, `Zt`, `Ft`, `tt4` and `rep_x3` from here. -/
+ 
+ @[expose] public section
+ 
+diff --git a/lean-pressure/QS/Lib/PressureQuarticChecks.lean b/lean-pressure/QS/Lib/PressureQuarticChecks.lean
+deleted file mode 100644
+index de2f468..0000000
+--- a/lean-pressure/QS/Lib/PressureQuarticChecks.lean
++++ /dev/null
+@@ -1,53 +0,0 @@
+-module
+-
+-public import QS.Lib.PressureQuarticFinal
+-public import QS.Lib.PressureQuarticStageA
+-public import QS.Lib.PressureQuarticStageB
+-public import QS.Lib.PressureQuarticStagePuN
+-public import QS.Lib.PressureQuarticStagePuL
+-public import QS.Lib.PressureQuarticStagePuT
+-public import QS.Lib.PressureQuarticStagePuD
+-public import QS.Lib.PressureQuarticStagePvWN
+-public import QS.Lib.PressureQuarticStagePvWL
+-public import QS.Lib.PressureQuarticStagePvN
+-public import QS.Lib.PressureQuarticStagePvL
+-public import QS.Lib.PressureQuarticStagePvT
+-public import QS.Lib.PressureQuarticStagePvD
+-
+-/-! M213. **The input row `C₄₃` from the checks of degree 4.**
+-
+-`c43_identified` is `QS.PressureInput.c43_input`'s statement, from `c43_of_checksS` (every link proved) and
+-Boolean kernel computations on the literal tables of `PressureQuarticTables`:
+-
+-- `c43_final`, `puSum_check`, `pvSum_check` (`PressureQuarticFinal`) and the eight pieces of the two entries
+-  `[v⁴] Pu d F`, `[u v³] Pv d F` (`PressureQuarticStagePu{N,L,T,D}`, `…StagePv{N,L,T,D}`), one per module: proved
+-  by `decide +kernel`, each within the workstation's 4 GB (7-44 s each);
+-- `a4_check`, `b4_check` (`PressureQuarticStage{A,B}`) and the two components of `W d F` modulo `u²` that the
+-  pieces `pvN_check`, `pvL_check` use (`pvWN_check`, `pvWL_check`, `PressureQuarticStagePvW{N,L}`): proved by
+-  `decide +kernel` (with `maxRecDepth` raised, and `maxHeartbeats` for `b4_check`), one evaluation each of 21-29 GB
+-  and 3-4 min, **above the workstation's 4 GB**: these four modules were built on the cluster (full project check,
+-  job 33064148, `swarm/M213/cluster/README.md`, request `full_check`) and their oleans installed in the lane's
+-  build; a 4 GB workstation without that build cannot rebuild them (killed for memory). Their module docstrings
+-  still describe the earlier `sorry` stubs: the sources are kept byte-identical to the versions the cluster
+-  checked. Replays of each statement alone: `lean-pressure/cert/M213/Stage{A,B,PvWN,PvWL}.lean`.
+-
+-The mirror `lean-pressure/gen/pressure_quartic_tables.py --check` evaluates the same stages in Python and confirms
+-that they hold (and that corrupted inputs break the final identity). -/
+-
+-@[expose] public section
+-
+-namespace QS.PressureQuartic
+-
+-open QS QS.Cert QS.PressureRowModel QS.PressureInput
+-
+-noncomputable section
+-
+-/-- **The input row `C₄₃`** (the statement of `QS.PressureInput.c43_input`). -/
+-theorem c43_identified : ∀ (d : PressureData) (J : Set ℝ), d.RegularOn J → d.RatesOn J → PilotRegime d →
+-    ∀ l ∈ J, inputValue d QS.RowLift.jet_C43_0 l = 360 * Pressure.C d 4 3 l := fun _ _ h hR hP =>
+-  c43_of_checksS h hR hP a4_check b4_check puN_check puL_check puT_check puD_check puSum_check pvWN_check
+-    pvN_check pvWL_check pvL_check pvT_check pvD_check pvSum_check c43_final
+-
+-end
+-
+-end QS.PressureQuartic
+diff --git a/lean-pressure/QS/Lib/PressureQuarticKeyChecks.lean b/lean-pressure/QS/Lib/PressureQuarticKeyChecks.lean
+index 72a2e38..9f8b6d8 100644
+--- a/lean-pressure/QS/Lib/PressureQuarticKeyChecks.lean
++++ b/lean-pressure/QS/Lib/PressureQuarticKeyChecks.lean
+@@ -29,9 +29,11 @@ import Mathlib.Tactic.IntervalCases
+ `c43_of_keys` (`PressureQuarticKeySound`, every link proved) and Boolean kernel computations, each by
+ `decide +kernel` in its own declaration:
+ 
+-- the keyed checks of M220 (`PressureQuarticKey{XN,XL,XT,PN,PL,PT,A,M,B,WN,WL}`), which replace M213's four whole-table
+-  checks `a4_check`, `b4_check`, `pvWN_check`, `pvWL_check` (`PressureQuarticStage{A,B,PvWN,PvWL}`, 21-29 GB each):
+-  none of those four modules is imported here;
++- the keyed checks of M220 (`PressureQuarticKey{XN,XL,XT,PN,PL,PT,A,M,B,WN,WL}`, at most 3.3 GB per module on the
++  workstation), which replace M213's four whole-table checks `a4_check`, `b4_check`, `pvWN_check`, `pvWL_check`
++  (21-29 GB each); their modules `PressureQuarticStage{A,B,PvWN,PvWL}` and M213's assembly `PressureQuarticChecks`
++  are no longer in `QS/` (cluster replays: `cert/M213/Stage*.lean`, and M213's whole route with `c43_identified`
++  in `cert/M220/RouteM213.lean`);
+ - M213's eleven other checks, unchanged and on the same literals `a4L`, `b4L`, `wvNL`, `wvLL`: the pieces
+   `pu{N,L,T,D}_check`, `pv{N,L,T,D}_check` (`PressureQuarticStagePu*`, `…StagePv{N,L,T,D}`), `puSum_check`,
+   `pvSum_check` and `c43_final` (`PressureQuarticFinal`). -/
+diff --git a/lean-pressure/QS/Lib/PressureQuarticKeyDefs.lean b/lean-pressure/QS/Lib/PressureQuarticKeyDefs.lean
+index a2268cc..dd868b9 100644
+--- a/lean-pressure/QS/Lib/PressureQuarticKeyDefs.lean
++++ b/lean-pressure/QS/Lib/PressureQuarticKeyDefs.lean
+@@ -27,7 +27,9 @@ checkpoints generated by `lean-pressure/gen/pressure_quartic_keys.py` (`QS/Data/
+ From these, `aKey i` (`a4` at `(i, 4 - i)`) and `bKey i` (`b4` at `(i, 4 - i)`; through degree 3, `Xl d Z` has the
+ coefficients of `Xl d Y`) are small comparisons with M213's literals `a4L`, `b4L`, and the two components `wFK` of
+ `W d F` modulo `u²` are compared key by key with M213's `wvNL`, `wvLL`. The soundness of every step is proved in
+-`PressureQuarticKeySound`; the checks are in `PressureQuarticKey{XN,XL,XT,A,M,B}`. -/
++`PressureQuarticKeySound`; the checks are in `PressureQuarticKey{XN,XL,XT,PN,PL,PT,A,M,B,WN,WL}`, assembled in
++`PressureQuarticKeyChecks`. Since M220's integration, M213's four whole-table modules are cluster replays only
++(`cert/M213/Stage*.lean`). -/
+ 
+ @[expose] public section
+ 
+diff --git a/lean-pressure/QS/Lib/PressureQuarticStageA.lean b/lean-pressure/QS/Lib/PressureQuarticStageA.lean
+deleted file mode 100644
+index 70a82d0..0000000
+--- a/lean-pressure/QS/Lib/PressureQuarticStageA.lean
++++ /dev/null
+@@ -1,27 +0,0 @@
+-module
+-
+-public import QS.Lib.PressureQuarticTables
+-
+-/-! M213. One heavy kernel check of degree 4 per module (`a4_check`), used by `c43_identified`
+-(`PressureQuarticChecks`). **Open on the workstation** (named `sorry`): the `decide +kernel` evaluation needs more
+-than the workstation's 4 GB (the import alone takes 3.2 GB). The cluster replay `lean-pressure/cert/M213/StageA.lean`
+-proves exactly this statement by `decide +kernel` (`maxRecDepth` raised); `swarm/M213/cluster/proofs.patch` puts
+-that proof here (for a full project check on the cluster). -/
+-
+-@[expose] public section
+-
+-namespace QS.PressureQuartic
+-
+-open QS QS.Cert QS.PressureInput
+-
+-noncomputable section
+-
+--- The evaluation recurses deeper than the default `maxRecDepth` (512): "(kernel) deep recursion detected".
+-set_option maxRecDepth 1000000 in
+-/-- **Stage `a4`.** The longitudinal correction of `beforeFree d 4 (shape d 3)` recomputed from the frozen operations
+-agrees with the literal `a4L`. Replay: `lean-pressure/cert/M213/StageA.lean`. -/
+-theorem a4_check : eqvO aStage a4L = true := by decide +kernel
+-
+-end
+-
+-end QS.PressureQuartic
+diff --git a/lean-pressure/QS/Lib/PressureQuarticStageB.lean b/lean-pressure/QS/Lib/PressureQuarticStageB.lean
+deleted file mode 100644
+index bc96dee..0000000
+--- a/lean-pressure/QS/Lib/PressureQuarticStageB.lean
++++ /dev/null
+@@ -1,30 +0,0 @@
+-module
+-
+-public import QS.Lib.PressureQuarticTables
+-
+-/-! M213. One heavy kernel check of degree 4 per module (`b4_check`), used by `c43_identified`
+-(`PressureQuarticChecks`). **Open on the workstation** (named `sorry`): the `decide +kernel` evaluation needs more
+-than the workstation's 4 GB (the import alone takes 3.2 GB). The cluster replay `lean-pressure/cert/M213/StageB.lean`
+-proves exactly this statement by `decide +kernel` (`maxRecDepth` raised); `swarm/M213/cluster/proofs.patch` puts
+-that proof here (for a full project check on the cluster). -/
+-
+-@[expose] public section
+-
+-namespace QS.PressureQuartic
+-
+-open QS QS.Cert QS.PressureInput
+-
+-noncomputable section
+-
+--- The evaluation recurses deeper than the default `maxRecDepth` (512): "(kernel) deep recursion detected".
+-set_option maxRecDepth 1000000 in
+--- The kernel evaluation of `b4` takes about 232 s and 29 GB on the cluster (job 33062416); the default
+--- `maxHeartbeats` (200000) stops it with "(kernel) deterministic timeout" (ORCH 09:12, 09:21).
+-set_option maxHeartbeats 4000000 in
+-/-- **Stage `b4`.** The Jacobian correction of `beforeFree d 4 (shape d 3)`, given `a4L`, agrees with the literal
+-`b4L`. Replay: `lean-pressure/cert/M213/StageB.lean`. -/
+-theorem b4_check : eqvO (bStage a4L) b4L = true := by decide +kernel
+-
+-end
+-
+-end QS.PressureQuartic
+diff --git a/lean-pressure/QS/Lib/PressureQuarticStagePuD.lean b/lean-pressure/QS/Lib/PressureQuarticStagePuD.lean
+index 79fc7a4..c2bd5ca 100644
+--- a/lean-pressure/QS/Lib/PressureQuarticStagePuD.lean
++++ b/lean-pressure/QS/Lib/PressureQuarticStagePuD.lean
+@@ -3,8 +3,8 @@ module
+ public import QS.Lib.PressureQuarticTables
+ 
+ /-! M213. One kernel check per module (puD_check): the density term of `[v⁴] Pu d F`, recomputed from the frozen
+-operations and compared with a literal table (`QS/Data/PressureQuarticDataSu.lean`). Used by `c43_identified`
+-(`PressureQuarticChecks`). -/
++operations and compared with a literal table (`QS/Data/PressureQuarticDataSu.lean`). Used by `c43_identified_keys`
++(`PressureQuarticKeyChecks`; M213's `c43_identified` is now the replay `cert/M220/RouteM213.lean`). -/
+ 
+ @[expose] public section
+ 
+diff --git a/lean-pressure/QS/Lib/PressureQuarticStagePuL.lean b/lean-pressure/QS/Lib/PressureQuarticStagePuL.lean
+index ca589f7..449b520 100644
+--- a/lean-pressure/QS/Lib/PressureQuarticStagePuL.lean
++++ b/lean-pressure/QS/Lib/PressureQuarticStagePuL.lean
+@@ -4,7 +4,8 @@ public import QS.Lib.PressureQuarticTables
+ 
+ /-! M213. One kernel check per module (puL_check): the term `W.L · ∂F.L` of `[v⁴] Pu d F`, recomputed from the
+ frozen operations and compared with a literal table (`QS/Data/PressureQuarticDataSu.lean`). Used by
+-`c43_identified` (`PressureQuarticChecks`). -/
++`c43_identified_keys` (`PressureQuarticKeyChecks`; M213's `c43_identified` is now the replay
++`cert/M220/RouteM213.lean`). -/
+ 
+ @[expose] public section
+ 
+diff --git a/lean-pressure/QS/Lib/PressureQuarticStagePuN.lean b/lean-pressure/QS/Lib/PressureQuarticStagePuN.lean
+index 67a6044..112e1ff 100644
+--- a/lean-pressure/QS/Lib/PressureQuarticStagePuN.lean
++++ b/lean-pressure/QS/Lib/PressureQuarticStagePuN.lean
+@@ -4,7 +4,8 @@ public import QS.Lib.PressureQuarticTables
+ 
+ /-! M213. One kernel check per module (puN_check): the term `W.N · ∂F.N` of `[v⁴] Pu d F`, recomputed from the
+ frozen operations and compared with a literal table (`QS/Data/PressureQuarticDataSu.lean`). Used by
+-`c43_identified` (`PressureQuarticChecks`). -/
++`c43_identified_keys` (`PressureQuarticKeyChecks`; M213's `c43_identified` is now the replay
++`cert/M220/RouteM213.lean`). -/
+ 
+ @[expose] public section
+ 
+diff --git a/lean-pressure/QS/Lib/PressureQuarticStagePuT.lean b/lean-pressure/QS/Lib/PressureQuarticStagePuT.lean
+index d6e6cfd..a8fa199 100644
+--- a/lean-pressure/QS/Lib/PressureQuarticStagePuT.lean
++++ b/lean-pressure/QS/Lib/PressureQuarticStagePuT.lean
+@@ -4,7 +4,8 @@ public import QS.Lib.PressureQuarticTables
+ 
+ /-! M213. One kernel check per module (puT_check): the term `W.T · ∂F.T` of `[v⁴] Pu d F`, recomputed from the
+ frozen operations and compared with a literal table (`QS/Data/PressureQuarticDataSu.lean`). Used by
+-`c43_identified` (`PressureQuarticChecks`). -/
++`c43_identified_keys` (`PressureQuarticKeyChecks`; M213's `c43_identified` is now the replay
++`cert/M220/RouteM213.lean`). -/
+ 
+ @[expose] public section
+ 
+diff --git a/lean-pressure/QS/Lib/PressureQuarticStagePvD.lean b/lean-pressure/QS/Lib/PressureQuarticStagePvD.lean
+index 33eb32e..b6ccd60 100644
+--- a/lean-pressure/QS/Lib/PressureQuarticStagePvD.lean
++++ b/lean-pressure/QS/Lib/PressureQuarticStagePvD.lean
+@@ -4,7 +4,8 @@ public import QS.Lib.PressureQuarticTables
+ 
+ /-! M213. One kernel check per module (pvD_check): the density term of `[u v³] Pv d F`, recomputed from the
+ frozen operations and compared with a literal table (`QS/Data/PressureQuarticDataSv.lean`). Used by
+-`c43_identified` (`PressureQuarticChecks`). -/
++`c43_identified_keys` (`PressureQuarticKeyChecks`; M213's `c43_identified` is now the replay
++`cert/M220/RouteM213.lean`). -/
+ 
+ @[expose] public section
+ 
+diff --git a/lean-pressure/QS/Lib/PressureQuarticStagePvL.lean b/lean-pressure/QS/Lib/PressureQuarticStagePvL.lean
+index c4faebd..191f9f5 100644
+--- a/lean-pressure/QS/Lib/PressureQuarticStagePvL.lean
++++ b/lean-pressure/QS/Lib/PressureQuarticStagePvL.lean
+@@ -4,7 +4,8 @@ public import QS.Lib.PressureQuarticTables
+ 
+ /-! M213. One kernel check per module (pvL_check): the term `W.L · ∂F.L` of `[u v³] Pv d F`, with `W.L` the
+ checked `wvLL`, recomputed from the frozen operations and compared with a literal table
+-(`QS/Data/PressureQuarticDataSv.lean`). Used by `c43_identified` (`PressureQuarticChecks`). -/
++(`QS/Data/PressureQuarticDataSv.lean`). Used by `c43_identified_keys` (`PressureQuarticKeyChecks`, where `wvLL` is
++checked by `wL_check`; M213's `c43_identified` is now the replay `cert/M220/RouteM213.lean`). -/
+ 
+ @[expose] public section
+ 
+diff --git a/lean-pressure/QS/Lib/PressureQuarticStagePvN.lean b/lean-pressure/QS/Lib/PressureQuarticStagePvN.lean
+index 19fb5cb..71bf24e 100644
+--- a/lean-pressure/QS/Lib/PressureQuarticStagePvN.lean
++++ b/lean-pressure/QS/Lib/PressureQuarticStagePvN.lean
+@@ -4,7 +4,8 @@ public import QS.Lib.PressureQuarticTables
+ 
+ /-! M213. One kernel check per module (pvN_check): the term `W.N · ∂F.N` of `[u v³] Pv d F`, with `W.N` the
+ checked `wvNL`, recomputed from the frozen operations and compared with a literal table
+-(`QS/Data/PressureQuarticDataSv.lean`). Used by `c43_identified` (`PressureQuarticChecks`). -/
++(`QS/Data/PressureQuarticDataSv.lean`). Used by `c43_identified_keys` (`PressureQuarticKeyChecks`, where `wvNL` is
++checked by `wN_check`; M213's `c43_identified` is now the replay `cert/M220/RouteM213.lean`). -/
+ 
+ @[expose] public section
+ 
+diff --git a/lean-pressure/QS/Lib/PressureQuarticStagePvT.lean b/lean-pressure/QS/Lib/PressureQuarticStagePvT.lean
+index 3b2aa62..f8479d5 100644
+--- a/lean-pressure/QS/Lib/PressureQuarticStagePvT.lean
++++ b/lean-pressure/QS/Lib/PressureQuarticStagePvT.lean
+@@ -4,7 +4,8 @@ public import QS.Lib.PressureQuarticTables
+ 
+ /-! M213. One kernel check per module (pvT_check): the term `W.T · ∂F.T` of `[u v³] Pv d F`, recomputed from the
+ frozen operations and compared with a literal table (`QS/Data/PressureQuarticDataSv.lean`). Used by
+-`c43_identified` (`PressureQuarticChecks`). -/
++`c43_identified_keys` (`PressureQuarticKeyChecks`; M213's `c43_identified` is now the replay
++`cert/M220/RouteM213.lean`). -/
+ 
+ @[expose] public section
+ 
+diff --git a/lean-pressure/QS/Lib/PressureQuarticStagePvWL.lean b/lean-pressure/QS/Lib/PressureQuarticStagePvWL.lean
+deleted file mode 100644
+index def33e1..0000000
+--- a/lean-pressure/QS/Lib/PressureQuarticStagePvWL.lean
++++ /dev/null
+@@ -1,29 +0,0 @@
+-module
+-
+-public import QS.Lib.PressureQuarticTables
+-
+-/-! M213. One kernel check per module (pvWL_check): the component `L` of `W d F` modulo `u²` (`wPv`), recomputed
+-from the frozen operations and compared with the literal table `wvLL` (`QS/Data/PressureQuarticDataWvL.lean`),
+-which the piece `pvL_check` uses. **Open on the workstation** (named `sorry`): the `decide +kernel` evaluation was
+-killed at the 4 GB cap after about 50 s (almost all of it is `Xl` of `F` modulo `u²`: 9.3k terms from 3k); the
+-same component evaluated alone (without the comparison) peaked at 3.84 GB. The cluster replay
+-`lean-pressure/cert/M213/StagePvWL.lean` proves exactly this statement by `decide +kernel` (`maxRecDepth`
+-raised); `swarm/M213/cluster/proofs.patch` puts that proof here. -/
+-
+-@[expose] public section
+-
+-namespace QS.PressureQuartic
+-
+-open QS QS.Cert QS.PressureInput
+-
+-noncomputable section
+-
+--- The evaluation recurses deeper than the default `maxRecDepth` (512): "(kernel) deep recursion detected".
+-set_option maxRecDepth 1000000 in
+-/-- **(open: kernel evaluation above 4 GB).** The component `L` of `W d F` modulo `u²` agrees with the literal
+-table. Replay: `lean-pressure/cert/M213/StagePvWL.lean`. -/
+-theorem pvWL_check : eqvO (comp (wPv a4L b4L) 1) wvLL = true := by decide +kernel
+-
+-end
+-
+-end QS.PressureQuartic
+diff --git a/lean-pressure/QS/Lib/PressureQuarticStagePvWN.lean b/lean-pressure/QS/Lib/PressureQuarticStagePvWN.lean
+deleted file mode 100644
+index f8923fd..0000000
+--- a/lean-pressure/QS/Lib/PressureQuarticStagePvWN.lean
++++ /dev/null
+@@ -1,29 +0,0 @@
+-module
+-
+-public import QS.Lib.PressureQuarticTables
+-
+-/-! M213. One kernel check per module (pvWN_check): the component `N` of `W d F` modulo `u²` (`wPv`), recomputed
+-from the frozen operations and compared with the literal table `wvNL` (`QS/Data/PressureQuarticDataWvN.lean`),
+-which the piece `pvN_check` uses. **Open on the workstation** (named `sorry`): the `decide +kernel` evaluation was
+-killed at the 4 GB cap after about 50 s (almost all of it is `Xl` of `F` modulo `u²`: 9.3k terms from 3k); the
+-same component evaluated alone (without the comparison) peaked at 3.84 GB. The cluster replay
+-`lean-pressure/cert/M213/StagePvWN.lean` proves exactly this statement by `decide +kernel` (`maxRecDepth`
+-raised); `swarm/M213/cluster/proofs.patch` puts that proof here. -/
+-
+-@[expose] public section
+-
+-namespace QS.PressureQuartic
+-
+-open QS QS.Cert QS.PressureInput
+-
+-noncomputable section
+-
+--- The evaluation recurses deeper than the default `maxRecDepth` (512): "(kernel) deep recursion detected".
+-set_option maxRecDepth 1000000 in
+-/-- **(open: kernel evaluation above 4 GB).** The component `N` of `W d F` modulo `u²` agrees with the literal
+-table. Replay: `lean-pressure/cert/M213/StagePvWN.lean`. -/
+-theorem pvWN_check : eqvO (comp (wPv a4L b4L) 0) wvNL = true := by decide +kernel
+-
+-end
+-
+-end QS.PressureQuartic
+diff --git a/lean-pressure/STATEMENTS.md b/lean-pressure/STATEMENTS.md
+index 32f14d2..c8e81bd 100644
+--- a/lean-pressure/STATEMENTS.md
++++ b/lean-pressure/STATEMENTS.md
+@@ -141,15 +141,15 @@ revision, verdict and file digest at each freeze.
+ | `QS/Statements/IndependentClockDimension_witness.lean` | `QS.IndependentClockDimension_witness` | `statements/IndependentClockDimension.md`, X165 examples and the Riccati test | careful (27) | frozen 2026-12-14, [FAITHFUL](../swarm/X180/REVIEW.md) at 77f6acf0a6 | 3b880273c35d921afd84b5e6051e99d08c8f69a4fdec83716546a11ced09c3bf |
+ | `QS/Statements/IndependentClockExclusion.lean` | `QS.IndependentClockExclusion` | [f7336e11, dd58d814], X161 theorem and rows, X165 high_spin, projection, endpoint, second and REVIEW_1 | careful (28) | frozen 2026-12-14, [FAITHFUL](../swarm/X180/REVIEW.md) at 77f6acf0a6 | e1c7b3972ae86e6d73cc78bd3b5c3da0163f5dc4e0473c56c186e37c6c001f19 |
+ | `QS/Statements/IndependentClockExclusion_witness.lean` | `QS.IndependentClockExclusion_witness` | `statements/IndependentClockExclusion.md`, X165 examples and X164 controls | careful (28) | frozen 2026-12-14, [FAITHFUL](../swarm/X180/REVIEW.md) at 77f6acf0a6 | 9e28205fc2bc54f25408d56108bcdf75404b124fa13146e1693b1897995d0825 |
+-| `QS/Data/PressureQuarticDataA1.lean` | `QS.PressureQuartic.Data`: the table `a4p1` (first keys of `a4`; `_N`, `_T`, and `_c` chunks) | `swarm/sw run M213 lean-pressure/gen/pressure_quartic_tables.py --emit` (mirror of `QS/Lib/PressureQuartic{Sources,Vars,Pilot,Chain,Trunc,ChainU,Split}.lean` over M205's generator) | none (generated literal stage; recomputed and compared by `decide +kernel` (`eqvO`) in `a4_check`, `QS/Lib/PressureQuarticStageA.lean`) | draft M213 | 9883fec3444fc324480e1c585c644dd91ed6fdad436901162dcc3b0fbaebe604 |
+-| `QS/Data/PressureQuarticDataA2.lean` | `QS.PressureQuartic.Data`: the table `a4p2` (last keys of `a4`, same scale) | `swarm/sw run M213 lean-pressure/gen/pressure_quartic_tables.py --emit` (as above) | none (as above, `a4_check`) | draft M213 | 5ef5be45b3797659ca2583eca58ba21b7728a27a1942a4be5f6d6fa647ae25ca |
+-| `QS/Data/PressureQuarticDataB1.lean` | `QS.PressureQuartic.Data`: the table `b4p1` (first keys of `b4`) | `swarm/sw run M213 lean-pressure/gen/pressure_quartic_tables.py --emit` (as above) | none (as above, `b4_check`, `QS/Lib/PressureQuarticStageB.lean`) | draft M213 | e41d83afe63e56d6f32adca29608607e3805a86b026762575251873f8aec6156 |
+-| `QS/Data/PressureQuarticDataB2.lean` | `QS.PressureQuartic.Data`: the table `b4p2` (last keys of `b4`, same scale) | `swarm/sw run M213 lean-pressure/gen/pressure_quartic_tables.py --emit` (as above) | none (as above, `b4_check`, `QS/Lib/PressureQuarticStageB.lean`) | draft M213 | 041a6d10e1795840c8432189cadfc52765de30558254db099922df5fbc27ef8c |
++| `QS/Data/PressureQuarticDataA1.lean` | `QS.PressureQuartic.Data`: the table `a4p1` (first keys of `a4`; `_N`, `_T`, and `_c` chunks) | `swarm/sw run M213 lean-pressure/gen/pressure_quartic_tables.py --emit` (mirror of `QS/Lib/PressureQuartic{Sources,Vars,Pilot,Chain,Trunc,ChainU,Split}.lean` over M205's generator) | none (generated literal stage; since M220 recomputed and compared modulo `u⁴`, key by key, by `decide +kernel` in `aKey0_check` … `aKey3_check` and `aEmpty_check`, `QS/Lib/PressureQuarticKeyA.lean`; M213's whole-table `a4_check` is the cluster replay `cert/M213/StageA.lean`) | draft M213 | 9883fec3444fc324480e1c585c644dd91ed6fdad436901162dcc3b0fbaebe604 |
++| `QS/Data/PressureQuarticDataA2.lean` | `QS.PressureQuartic.Data`: the table `a4p2` (last keys of `a4`, same scale) | `swarm/sw run M213 lean-pressure/gen/pressure_quartic_tables.py --emit` (as above) | none (as above: `aKey*_check`, `aEmpty_check`; replay `cert/M213/StageA.lean`) | draft M213 | 5ef5be45b3797659ca2583eca58ba21b7728a27a1942a4be5f6d6fa647ae25ca |
++| `QS/Data/PressureQuarticDataB1.lean` | `QS.PressureQuartic.Data`: the table `b4p1` (first keys of `b4`) | `swarm/sw run M213 lean-pressure/gen/pressure_quartic_tables.py --emit` (as above) | none (as above: since M220 modulo `u³` by `bKey0_check` … `bKey2_check` and `bEmpty_check`, `QS/Lib/PressureQuarticKeyB.lean`; M213's whole-table `b4_check` is the cluster replay `cert/M213/StageB.lean`) | draft M213 | e41d83afe63e56d6f32adca29608607e3805a86b026762575251873f8aec6156 |
++| `QS/Data/PressureQuarticDataB2.lean` | `QS.PressureQuartic.Data`: the table `b4p2` (last keys of `b4`, same scale) | `swarm/sw run M213 lean-pressure/gen/pressure_quartic_tables.py --emit` (as above) | none (as above: `bKey*_check`, `bEmpty_check`; replay `cert/M213/StageB.lean`) | draft M213 | 041a6d10e1795840c8432189cadfc52765de30558254db099922df5fbc27ef8c |
+ | `QS/Data/PressureQuarticDataE.lean` | `QS.PressureQuartic.Data`: the entries `pu04` (`[v⁴] Pu d F`), `pv13` (`[u v³] Pv d F`) | `swarm/sw run M213 lean-pressure/gen/pressure_quartic_tables.py --emit` (as above) | none (as above: `puSum_check`, `pvSum_check` and the final comparison `c43_final` by `decide +kernel` in `QS/Lib/PressureQuarticFinal.lean`) | draft M213 | 26543b3e31bd1f695e881ed9760db371fabc59e6703cb0b754ac8d7088ff63fd |
+ | `QS/Data/PressureQuarticDataSu.lean` | `QS.PressureQuartic.Data`: the pieces `puN`, `puL`, `puT`, `puD` of the entry `[v⁴] Pu d F` | `swarm/sw run M213 lean-pressure/gen/pressure_quartic_tables.py --emit` (as above) | none (as above: `puN_check`, …, `puD_check` in `QS/Lib/PressureQuarticStagePu{N,L,T,D}.lean`, `puSum_check`) | draft M213 | ef5690eefe2c5835be4e40095d809821c2bbe2f7a784dbdfadf282789577e371 |
+ | `QS/Data/PressureQuarticDataSv.lean` | `QS.PressureQuartic.Data`: the pieces `pvN`, `pvL`, `pvT`, `pvD` of the entry `[u v³] Pv d F` | `swarm/sw run M213 lean-pressure/gen/pressure_quartic_tables.py --emit` (as above) | none (as above: `pvN_check`, …, `pvD_check` in `QS/Lib/PressureQuarticStagePv{N,L,T,D}.lean`, `pvSum_check`) | draft M213 | 68734fa61259a163f704cf1349fd574e0424f07f05438f022243b98aca163bbb |
+-| `QS/Data/PressureQuarticDataWvN.lean` | `QS.PressureQuartic.Data`: the table `wvN`, the component `N` of `W d F` modulo `u²` | `swarm/sw run M213 lean-pressure/gen/pressure_quartic_tables.py --emit` (as above) | none (as above: `pvWN_check` in `QS/Lib/PressureQuarticStagePvWN.lean`; used by `pvN_check`) | draft M213 | 1b08c468834bab560e696afc7518959faaff026573551e406a6ca44543a7ab74 |
+-| `QS/Data/PressureQuarticDataWvL.lean` | `QS.PressureQuartic.Data`: the table `wvL`, the component `L` of `W d F` modulo `u²` | `swarm/sw run M213 lean-pressure/gen/pressure_quartic_tables.py --emit` (as above) | none (as above: `pvWL_check` in `QS/Lib/PressureQuarticStagePvWL.lean`; used by `pvL_check`) | draft M213 | f8fcf023f9f5db15cf8b1a5ceef007da97d243c5de1e56198fcb52311e502ceb |
++| `QS/Data/PressureQuarticDataWvN.lean` | `QS.PressureQuartic.Data`: the table `wvN`, the component `N` of `W d F` modulo `u²` | `swarm/sw run M213 lean-pressure/gen/pressure_quartic_tables.py --emit` (as above) | none (as above: since M220 key by key modulo `u²` by `wN_check`, `QS/Lib/PressureQuarticKeyWN.lean`; M213's whole-table `pvWN_check` is the cluster replay `cert/M213/StagePvWN.lean`; used by `pvN_check`) | draft M213 | 1b08c468834bab560e696afc7518959faaff026573551e406a6ca44543a7ab74 |
++| `QS/Data/PressureQuarticDataWvL.lean` | `QS.PressureQuartic.Data`: the table `wvL`, the component `L` of `W d F` modulo `u²` | `swarm/sw run M213 lean-pressure/gen/pressure_quartic_tables.py --emit` (as above) | none (as above: since M220 key by key modulo `u²` by `wL_check`, `QS/Lib/PressureQuarticKeyWL.lean`; M213's whole-table `pvWL_check` is the cluster replay `cert/M213/StagePvWL.lean`; used by `pvL_check`) | draft M213 | f8fcf023f9f5db15cf8b1a5ceef007da97d243c5de1e56198fcb52311e502ceb |
+ | `QS/Data/PressureQuarticKeyDataXN.lean` | `QS.PressureQuartic.KeyData`: the table `xlYN`, the component `N` of `Xl d Y` modulo `u⁴` (`Y` of `beforeFree d 4 (shape d 3)`), keys `i ≤ 3`, `i + j ≤ 4` | `swarm/sw run M220 lean-pressure/gen/pressure_quartic_keys.py --emit` (mirror of `QS/Lib/PressureQuarticKey{Defs,Lemmas}.lean` over M213's and M205's generators, both unchanged) | none (generated checkpoint; recomputed key by key and compared by `decide +kernel` (`keyChk`) in `xlN_check`, `QS/Lib/PressureQuarticKeyXN.lean`) | draft M220 | 4f3ade42f6a29a03ce9b91ccf8f00c55f0997c44d126e093a4c022e59d5074ca |
+ | `QS/Data/PressureQuarticKeyDataXL.lean` | `QS.PressureQuartic.KeyData`: the table `xlYL`, the component `L` of `Xl d Y` modulo `u⁴` | `swarm/sw run M220 lean-pressure/gen/pressure_quartic_keys.py --emit` (as above) | none (as above: `xlL_check`, `QS/Lib/PressureQuarticKeyXL.lean`) | draft M220 | 0e8a49ef74715fc44fa3b5b88100df948b4c981cf58761972106063d6d340e2c |
+ | `QS/Data/PressureQuarticKeyDataXT.lean` | `QS.PressureQuartic.KeyData`: the table `xlYT`, the component `T` of `Xl d Y` modulo `u⁴` | `swarm/sw run M220 lean-pressure/gen/pressure_quartic_keys.py --emit` (as above) | none (as above: `xlT_check1`, `xlT_check2`, `xlT_check3`, `QS/Lib/PressureQuarticKeyXT.lean`) | draft M220 | 1415d623cc0e45b45c325e80688cc81344ca309baae6552beb13bdef5b891b7a |
+diff --git a/lean-pressure/cert/M213/Axioms.lean b/lean-pressure/cert/M213/Axioms.lean
+index e49352a..3598f23 100644
+--- a/lean-pressure/cert/M213/Axioms.lean
++++ b/lean-pressure/cert/M213/Axioms.lean
+@@ -5,6 +5,9 @@ import QS.Lib.PressureInputIdentification
+ `propext`, `Classical.choice`, `Quot.sound` or fewer (cluster job 33064148 and the workstation with the cluster's
+ build of those four modules). Before, with `sorry` stubs there, the last three lines listed `sorryAx` and the
+ others did not. The last line (M201's physical statement, added after the cluster run) lists the same three.
++M220: since the keyed route replaced M213's four heavy checks, `c43_input` comes from `c43_identified_keys` (its line
++below replaces M213's `c43_identified`, now `QS.PressureQuartic.M213Replay.c43_identified` in the cluster replay
++`cert/M220/RouteM213.lean`, which prints its axioms); the keyed route's own audit is `cert/M220/Axioms.lean`.
+ Run from `lean-pressure/`:
+ `lake env lean cert/M213/Axioms.lean`. -/
+ 
+@@ -14,7 +17,7 @@ Run from `lean-pressure/`:
+ #print axioms QS.PressureQuartic.puN_check
+ #print axioms QS.PressureQuartic.pvT_check
+ #print axioms QS.PressureQuartic.pvSum_check
+-#print axioms QS.PressureQuartic.c43_identified
++#print axioms QS.PressureQuartic.c43_identified_keys
+ #print axioms QS.PressureInput.c43_input
+ #print axioms QS.PressureInput.inputIdentification
+ #print axioms QS.PressureInput.physical_reduced_identified
+diff --git a/lean-pressure/cert/M213/Baseline.lean b/lean-pressure/cert/M213/Baseline.lean
+index c16364d..43b0180 100644
+--- a/lean-pressure/cert/M213/Baseline.lean
++++ b/lean-pressure/cert/M213/Baseline.lean
+@@ -1,4 +1,6 @@
+-import QS.Lib.PressureQuarticChecks
++import QS.Lib.PressureQuarticTables
+ 
+ /-! M213, measurement baseline for the replays `Stage*.lean`: the same import and no check. Run from
+-`lean-pressure/`: `/usr/bin/time -v lake env lean cert/M213/Baseline.lean` (time and memory of the import alone). -/
++`lean-pressure/`: `/usr/bin/time -v lake env lean cert/M213/Baseline.lean` (time and memory of the import alone).
++M220: the import was `QS.Lib.PressureQuarticChecks` (which imported the four heavy modules); since the keyed route
++replaced them in `QS/`, the replays and this baseline import `QS.Lib.PressureQuarticTables`. -/
+diff --git a/lean-pressure/cert/M213/StageA.lean b/lean-pressure/cert/M213/StageA.lean
+index d242620..eec6664 100644
+--- a/lean-pressure/cert/M213/StageA.lean
++++ b/lean-pressure/cert/M213/StageA.lean
+@@ -1,17 +1,19 @@
+-import QS.Lib.PressureQuarticChecks
++import QS.Lib.PressureQuarticTables
+ 
+-/-! M213, replay of `QS.PressureQuartic.a4_check` alone (`QS/Lib/PressureQuarticStageA.lean`, proved there by
++/-! M213, replay of `QS.PressureQuartic.a4_check` alone (M213's `QS/Lib/PressureQuarticStageA.lean`, proved there by
+ the same `decide +kernel`; the evaluation exceeds the workstation's 4 GB, so it runs on the cluster).
+ Outside `QS/`, so `check.sh` does not build it. Run from
+-`lean-pressure/` (after `lake build QS.Lib.PressureQuarticChecks`):
++`lean-pressure/` (after `lake build QS.Lib.PressureQuarticTables`):
+ 
+     /usr/bin/time -v lake env lean cert/M213/StageA.lean
+ 
+-Exit 0 and no error: the statement holds (`decide +kernel`, no axiom beyond Lean's). The `example` has exactly the
+-type of `a4_check` (`type_of%`), so the replay cannot check a different statement. -/
++Exit 0 and no error: the statement holds (`decide +kernel`, no axiom beyond Lean's). M220: since the keyed route
++replaced this check in the ordinary build, the module `QS/Lib/PressureQuarticStageA.lean` is no longer in `QS/`, so
++the `example` states `a4_check`'s type verbatim (before: `type_of% @a4_check`); `cert/M220/RouteM213.lean` replays
++M213's whole route with the same statement. -/
+ 
+-open QS.PressureInput QS.PressureQuartic
++open QS.Cert QS.PressureInput QS.PressureQuartic
+ 
+ -- The evaluation recurses deeper than the default `maxRecDepth` (512): "(kernel) deep recursion detected".
+ set_option maxRecDepth 1000000 in
+-example : type_of% @a4_check := by decide +kernel
++example : eqvO aStage a4L = true := by decide +kernel
+diff --git a/lean-pressure/cert/M213/StageB.lean b/lean-pressure/cert/M213/StageB.lean
+index f30883e..15da0a9 100644
+--- a/lean-pressure/cert/M213/StageB.lean
++++ b/lean-pressure/cert/M213/StageB.lean
+@@ -1,19 +1,21 @@
+-import QS.Lib.PressureQuarticChecks
++import QS.Lib.PressureQuarticTables
+ 
+-/-! M213, replay of `QS.PressureQuartic.b4_check` alone (`QS/Lib/PressureQuarticStageB.lean`, proved there by
++/-! M213, replay of `QS.PressureQuartic.b4_check` alone (M213's `QS/Lib/PressureQuarticStageB.lean`, proved there by
+ the same `decide +kernel`; the evaluation exceeds the workstation's 4 GB, so it runs on the cluster).
+ Outside `QS/`, so `check.sh` does not build it. Run from
+-`lean-pressure/` (after `lake build QS.Lib.PressureQuarticChecks`):
++`lean-pressure/` (after `lake build QS.Lib.PressureQuarticTables`):
+ 
+     /usr/bin/time -v lake env lean cert/M213/StageB.lean
+ 
+-Exit 0 and no error: the statement holds. The `example` has exactly the type of `b4_check` (`type_of%`). -/
++Exit 0 and no error: the statement holds. M220: since the keyed route replaced this check in the ordinary build, the
++module `QS/Lib/PressureQuarticStageB.lean` is no longer in `QS/`, so the `example` states `b4_check`'s type verbatim
++(before: `type_of% @b4_check`); `cert/M220/RouteM213.lean` replays M213's whole route with the same statement. -/
+ 
+-open QS.PressureInput QS.PressureQuartic
++open QS.Cert QS.PressureInput QS.PressureQuartic
+ 
+ -- The evaluation recurses deeper than the default `maxRecDepth` (512): "(kernel) deep recursion detected".
+ set_option maxRecDepth 1000000 in
+ -- The kernel evaluation of `b4` takes about 232 s and 29 GB on the cluster (job 33062416); the default
+ -- `maxHeartbeats` (200000) stops it with "(kernel) deterministic timeout" (ORCH 09:12, 09:21).
+ set_option maxHeartbeats 4000000 in
+-example : type_of% @b4_check := by decide +kernel
++example : eqvO (bStage a4L) b4L = true := by decide +kernel
+diff --git a/lean-pressure/cert/M213/StagePvWL.lean b/lean-pressure/cert/M213/StagePvWL.lean
+index a2d3de3..e68b728 100644
+--- a/lean-pressure/cert/M213/StagePvWL.lean
++++ b/lean-pressure/cert/M213/StagePvWL.lean
+@@ -1,16 +1,19 @@
+-import QS.Lib.PressureQuarticChecks
++import QS.Lib.PressureQuarticTables
+ 
+-/-! M213, replay of `QS.PressureQuartic.pvWL_check` alone (`QS/Lib/PressureQuarticStagePvWL.lean`, proved there by
+-the same `decide +kernel`; the evaluation exceeds the workstation's 4 GB, so it runs on the cluster).
++/-! M213, replay of `QS.PressureQuartic.pvWL_check` alone (M213's `QS/Lib/PressureQuarticStagePvWL.lean`, proved there
++by the same `decide +kernel`; the evaluation exceeds the workstation's 4 GB, so it runs on the cluster).
+ Outside `QS/`, so `check.sh` does not build it. Run
+-from `lean-pressure/` (after `lake build QS.Lib.PressureQuarticChecks`):
++from `lean-pressure/` (after `lake build QS.Lib.PressureQuarticTables`):
+ 
+     /usr/bin/time -v lake env lean cert/M213/StagePvWL.lean
+ 
+-Exit 0 and no error: the statement holds. The `example` has exactly the type of `pvWL_check` (`type_of%`). -/
++Exit 0 and no error: the statement holds. M220: since the keyed route replaced this check in the ordinary build, the
++module `QS/Lib/PressureQuarticStagePvWL.lean` is no longer in `QS/`, so the `example` states `pvWL_check`'s type
++verbatim (before: `type_of% @pvWL_check`); `cert/M220/RouteM213.lean` replays M213's whole route with the same
++statement. -/
+ 
+-open QS.PressureInput QS.PressureQuartic
++open QS.Cert QS.PressureInput QS.PressureQuartic
+ 
+ -- The evaluation recurses deeper than the default `maxRecDepth` (512): "(kernel) deep recursion detected".
+ set_option maxRecDepth 1000000 in
+-example : type_of% @pvWL_check := by decide +kernel
++example : eqvO (comp (wPv a4L b4L) 1) wvLL = true := by decide +kernel
+diff --git a/lean-pressure/cert/M213/StagePvWN.lean b/lean-pressure/cert/M213/StagePvWN.lean
+index 1d3d7be..c4ffcc2 100644
+--- a/lean-pressure/cert/M213/StagePvWN.lean
++++ b/lean-pressure/cert/M213/StagePvWN.lean
+@@ -1,16 +1,19 @@
+-import QS.Lib.PressureQuarticChecks
++import QS.Lib.PressureQuarticTables
+ 
+-/-! M213, replay of `QS.PressureQuartic.pvWN_check` alone (`QS/Lib/PressureQuarticStagePvWN.lean`, proved there by
+-the same `decide +kernel`; the evaluation exceeds the workstation's 4 GB, so it runs on the cluster).
++/-! M213, replay of `QS.PressureQuartic.pvWN_check` alone (M213's `QS/Lib/PressureQuarticStagePvWN.lean`, proved there
++by the same `decide +kernel`; the evaluation exceeds the workstation's 4 GB, so it runs on the cluster).
+ Outside `QS/`, so `check.sh` does not build it. Run
+-from `lean-pressure/` (after `lake build QS.Lib.PressureQuarticChecks`):
++from `lean-pressure/` (after `lake build QS.Lib.PressureQuarticTables`):
+ 
+     /usr/bin/time -v lake env lean cert/M213/StagePvWN.lean
+ 
+-Exit 0 and no error: the statement holds. The `example` has exactly the type of `pvWN_check` (`type_of%`). -/
++Exit 0 and no error: the statement holds. M220: since the keyed route replaced this check in the ordinary build, the
++module `QS/Lib/PressureQuarticStagePvWN.lean` is no longer in `QS/`, so the `example` states `pvWN_check`'s type
++verbatim (before: `type_of% @pvWN_check`); `cert/M220/RouteM213.lean` replays M213's whole route with the same
++statement. -/
+ 
+-open QS.PressureInput QS.PressureQuartic
++open QS.Cert QS.PressureInput QS.PressureQuartic
+ 
+ -- The evaluation recurses deeper than the default `maxRecDepth` (512): "(kernel) deep recursion detected".
+ set_option maxRecDepth 1000000 in
+-example : type_of% @pvWN_check := by decide +kernel
++example : eqvO (comp (wPv a4L b4L) 0) wvNL = true := by decide +kernel
+diff --git a/lean-pressure/cert/M220/Axioms.lean b/lean-pressure/cert/M220/Axioms.lean
+new file mode 100644
+index 0000000..31605bc
+--- /dev/null
++++ b/lean-pressure/cert/M220/Axioms.lean
+@@ -0,0 +1,19 @@
++import QS.Lib.PressureInputIdentification
++import QS.Lib.PressureQuarticKeyChecks
++
++/-! M220, axiom audit of the keyed route for the input row `C₄₃`: the links (`c43_of_keys`), the keyed checks, the
++assembly `c43_identified_keys`, and the statements that use it (`c43_input`, M201's `inputIdentification` and
++physical statement). Every line should list only `propext`, `Classical.choice`, `Quot.sound` or fewer. Outside `QS/`,
++so `check.sh` does not build it; it needs only the ordinary build. Run from `lean-pressure/`:
++`lake env lean cert/M220/Axioms.lean`. -/
++
++#print axioms QS.PressureQuartic.c43_of_keys
++#print axioms QS.PressureQuartic.xlT_check
++#print axioms QS.PressureQuartic.paL3_check
++#print axioms QS.PressureQuartic.mn2_check
++#print axioms QS.PressureQuartic.bKey_checks
++#print axioms QS.PressureQuartic.wN_check
++#print axioms QS.PressureQuartic.c43_identified_keys
++#print axioms QS.PressureInput.c43_input
++#print axioms QS.PressureInput.inputIdentification
++#print axioms QS.PressureInput.physical_reduced_identified
+diff --git a/lean-pressure/cert/M220/RouteM213.lean b/lean-pressure/cert/M220/RouteM213.lean
+new file mode 100644
+index 0000000..9ae6bbc
+--- /dev/null
++++ b/lean-pressure/cert/M220/RouteM213.lean
+@@ -0,0 +1,61 @@
++import QS.Lib.PressureQuarticFinal
++import QS.Lib.PressureQuarticStagePuN
++import QS.Lib.PressureQuarticStagePuL
++import QS.Lib.PressureQuarticStagePuT
++import QS.Lib.PressureQuarticStagePuD
++import QS.Lib.PressureQuarticStagePvN
++import QS.Lib.PressureQuarticStagePvL
++import QS.Lib.PressureQuarticStagePvT
++import QS.Lib.PressureQuarticStagePvD
++
++/-! M220. **M213's whole-table route for `C₄₃`, as a replay outside `QS/`** (so `check.sh` does not build it; cluster
++only: about 30 GB for the largest declaration, 21-29 GB each, jobs 33061312, 33062416, 33064148).
++
++Since M220's integration, `QS.PressureInput.c43_input` comes from the keyed route (`c43_identified_keys`,
++`QS/Lib/PressureQuarticKeyChecks.lean`), and M213's four modules `QS/Lib/PressureQuarticStage{A,B,PvWN,PvWL}.lean`
++and their assembly `QS/Lib/PressureQuarticChecks.lean` left the ordinary build. This file keeps M213's route
++available unchanged: the same four statements, proved by the same `decide +kernel` with the same options, and
++M213's assembly `c43_identified` (here `M213Replay.c43_identified`) through `c43_of_checksS`, which stays in
++`QS/Lib/PressureQuarticSplit.lean`, with M213's eleven other checks, which stay in `QS/`. Run from `lean-pressure/`
++(after `lake build QS.Lib.PressureQuarticFinal QS.Lib.PressureQuarticStagePvD` and the other seven piece modules):
++
++    /usr/bin/time -v lake env lean cert/M220/RouteM213.lean
++
++Exit 0 and no `error:`: M213's route holds; the last line lists the axioms of `M213Replay.c43_identified`. -/
++
++namespace QS.PressureQuartic.M213Replay
++
++open QS QS.Cert QS.PressureRowModel QS.PressureInput QS.PressureQuartic
++
++-- The evaluation recurses deeper than the default `maxRecDepth` (512): "(kernel) deep recursion detected".
++set_option maxRecDepth 1000000 in
++/-- M213's `a4_check` (`QS/Lib/PressureQuarticStageA.lean` before M220's integration). -/
++theorem a4_check : eqvO aStage a4L = true := by decide +kernel
++
++-- The evaluation recurses deeper than the default `maxRecDepth` (512): "(kernel) deep recursion detected".
++set_option maxRecDepth 1000000 in
++-- The kernel evaluation of `b4` takes about 232 s and 29 GB on the cluster (job 33062416); the default
++-- `maxHeartbeats` (200000) stops it with "(kernel) deterministic timeout" (ORCH 09:12, 09:21).
++set_option maxHeartbeats 4000000 in
++/-- M213's `b4_check` (`QS/Lib/PressureQuarticStageB.lean` before M220's integration). -/
++theorem b4_check : eqvO (bStage a4L) b4L = true := by decide +kernel
++
++-- The evaluation recurses deeper than the default `maxRecDepth` (512): "(kernel) deep recursion detected".
++set_option maxRecDepth 1000000 in
++/-- M213's `pvWN_check` (`QS/Lib/PressureQuarticStagePvWN.lean` before M220's integration). -/
++theorem pvWN_check : eqvO (comp (wPv a4L b4L) 0) wvNL = true := by decide +kernel
++
++-- The evaluation recurses deeper than the default `maxRecDepth` (512): "(kernel) deep recursion detected".
++set_option maxRecDepth 1000000 in
++/-- M213's `pvWL_check` (`QS/Lib/PressureQuarticStagePvWL.lean` before M220's integration). -/
++theorem pvWL_check : eqvO (comp (wPv a4L b4L) 1) wvLL = true := by decide +kernel
++
++/-- M213's `c43_identified` (`QS/Lib/PressureQuarticChecks.lean` before M220's integration). -/
++theorem c43_identified : ∀ (d : PressureData) (J : Set ℝ), d.RegularOn J → d.RatesOn J → PilotRegime d →
++    ∀ l ∈ J, inputValue d QS.RowLift.jet_C43_0 l = 360 * Pressure.C d 4 3 l := fun _ _ h hR hP =>
++  c43_of_checksS h hR hP a4_check b4_check puN_check puL_check puT_check puD_check puSum_check pvWN_check
++    pvN_check pvWL_check pvL_check pvT_check pvD_check pvSum_check c43_final
++
++end QS.PressureQuartic.M213Replay
++
++#print axioms QS.PressureQuartic.M213Replay.c43_identified

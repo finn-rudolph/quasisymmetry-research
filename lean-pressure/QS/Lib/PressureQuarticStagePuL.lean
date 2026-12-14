@@ -4,7 +4,8 @@ public import QS.Lib.PressureQuarticTables
 
 /-! M213. One kernel check per module (puL_check): the term `W.L · ∂F.L` of `[v⁴] Pu d F`, recomputed from the
 frozen operations and compared with a literal table (`QS/Data/PressureQuarticDataSu.lean`). Used by
-`c43_identified` (`PressureQuarticChecks`). -/
+`c43_identified_keys` (`PressureQuarticKeyChecks`; M213's `c43_identified` is now the replay
+`cert/M220/RouteM213.lean`). -/
 
 @[expose] public section
 
