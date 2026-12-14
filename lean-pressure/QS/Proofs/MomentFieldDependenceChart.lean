@@ -379,6 +379,105 @@ theorem e_facts : OrdGe ord e (-2 * ord Y) ∧
   · exact absurd h (mul_ne_zero two_ne_zero (pow_ne_zero 2 hω))
   · linear_combination h
 
+/-- `Y - r Ẏ` keeps the order of `Y`; its coefficient is `G - ρ G'`. -/
+theorem ge_YrdY : OrdGe ord (Y - r * d Y) (ord Y) :=
+  hX.ho.ge_sub hX.ge_Y ((hX.ho.ge_mul hX.ge_r hX.ge_dY).mono (by linarith))
+
+theorem coef_YrdY : coef (ord Y) (Y - r * d Y) =
+    coef (ord Y) Y - coef 0 r * δ (coef (ord Y) Y) := by
+  rw [hX.hc.coef_sub, hX.hc.coef_mul_of hX.ge_r hX.ge_dY (zero_add _), hX.coef_dY]
+
+theorem neg_ord_Y : ord Y < 0 := hX.Y_neg
+
+/-- `J` has degree at most `2ℓ`. -/
+theorem ge_J : OrdGe ord (chartJ d (algebraMap ℝ L K₀) (algebraMap ℝ L σ) (algebraMap ℝ L μ)
+    I r Y N) (2 * ord Y) := by
+  have hq := hX.Y_neg
+  unfold chartJ
+  refine hX.ho.ge_add (hX.ho.ge_add (hX.ho.ge_add (hX.ho.ge_add
+    ((hX.ge_real K₀).mono (by linarith)) hX.ge_A)
+    ((hX.ho.ge_mul hX.ge_dY hX.ge_YrdY).mono (by linarith)))
+    ((hX.ho.ge_mul (hX.ge_real σ) hX.ge_YrdY).mono (by linarith)))
+    ((hX.ho.ge_mul (hX.ho.ge_mul (hX.ge_real μ) hX.ge_r) hX.ge_dY).mono (by linarith))
+
+/-- `J_{2ℓ} = r G G'' + G'(G - r G')` (X156 (9)). -/
+theorem coef_J : coef (2 * ord Y) (chartJ d (algebraMap ℝ L K₀) (algebraMap ℝ L σ)
+    (algebraMap ℝ L μ) I r Y N) =
+    coef 0 r * coef (ord Y) Y * δ (δ (coef (ord Y) Y)) +
+      δ (coef (ord Y) Y) * (coef (ord Y) Y - coef 0 r * δ (coef (ord Y) Y)) := by
+  have hq := hX.Y_neg
+  unfold chartJ
+  rw [hX.hc.add, hX.hc.add, hX.hc.add, hX.hc.add,
+    hX.hc.coef_eq_zero_of_ordGe (hX.ge_real K₀) (by linarith), hX.coef_A,
+    hX.hc.coef_mul_of hX.ge_dY hX.ge_YrdY (by ring), hX.coef_dY, hX.coef_YrdY,
+    hX.hc.coef_eq_zero_of_ordGe (hX.ho.ge_mul (hX.ge_real σ) hX.ge_YrdY) (by linarith),
+    hX.hc.coef_eq_zero_of_ordGe (hX.ho.ge_mul (hX.ho.ge_mul (hX.ge_real μ) hX.ge_r) hX.ge_dY)
+      (by linarith)]
+  ring
+
+theorem ge_Jw : OrdGe ord (chartJ d (algebraMap ℝ L K₀) (algebraMap ℝ L σ) (algebraMap ℝ L μ)
+    I r Y N / w) (2 * ord Y) := by
+  have := hX.ho.ge_div hX.ge_J hX.w_ne
+  rwa [hX.w_ord, sub_zero] at this
+
+theorem ge_IeAN : OrdGe ord (I * e * chartA d I r Y N * N) (ord Y) :=
+  (hX.ho.ge_mul (hX.ho.ge_mul (hX.ho.ge_mul hX.ge_I hX.e_facts.1) hX.ge_A) hX.ge_N).mono
+    (by linarith)
+
+theorem neg64_ne_ord : (-64 : L) ≠ 0 ∧ ord (-64 : L) = 0 := by
+  have h := hX.real (-64) (by norm_num)
+  rw [map_neg, map_ofNat] at h
+  exact ⟨by norm_num, h⟩
+
+theorem coef_neg64 : coef 0 (-64 : L) = -64 := by
+  rw [hX.hc.coef_neg, hX.hc.coef_ofNat]
+
+/-- `n ≤ 3ℓ` (X156: "Both `A, J` have degree at most `2ℓ` and `eA` has degree at most zero"). -/
+theorem three_le : 3 * ord Y ≤ -n := by
+  have hq := hX.Y_neg
+  have hL : OrdGe ord (d (chartJ d (algebraMap ℝ L K₀) (algebraMap ℝ L σ) (algebraMap ℝ L μ)
+      I r Y N / w) * N) (3 * ord Y) :=
+    (hX.ho.ge_mul (hX.dot.ge _ _ hX.ge_Jw) hX.ge_N).mono (by linarith)
+  have hW : -64 * W = d (chartJ d (algebraMap ℝ L K₀) (algebraMap ℝ L σ) (algebraMap ℝ L μ)
+      I r Y N / w) * N - I * e * chartA d I r Y N * N := by
+    linear_combination (-1 : L) * hX.J_eq
+  have hge : OrdGe ord (-64 * W) (3 * ord Y) := by
+    rw [hW]
+    exact hX.ho.ge_sub hL (hX.ge_IeAN.mono (by linarith))
+  obtain ⟨h64, h64o⟩ := hX.neg64_ne_ord
+  obtain ⟨hW0, hWo⟩ := hX.W_ne_ord
+  by_contra hlt
+  exact hge.false_of_exact (mul_ne_zero h64 hW0)
+    (by rw [hX.ho.mul _ _ h64 hW0, h64o, hWo, zero_add]) (lt_of_not_ge hlt)
+
+/-- X156 (9): `A_{2ℓ} = r G G''` is constant. -/
+theorem eq9 : δ (coef 0 r * coef (ord Y) Y * δ (δ (coef (ord Y) Y))) = 0 := by
+  have h3 := hX.three_le
+  have hA := congrArg (coef (3 * ord Y)) hX.A_eq
+  rw [hX.hc.coef_mul_of (hX.dot.ge _ _ hX.ge_A) hX.ge_N (by ring), hX.dot.top _ _ hX.ge_A,
+    hX.coef_A, hX.sign,
+    hX.hc.coef_eq_zero_of_ordGe ((hX.ho.ge_mul (hX.ho.ge_mul (hX.ge_ofNat 64) hX.ge_I)
+      hX.Φ_ge)) (by linarith)] at hA
+  rcases mul_eq_zero.mp hA with h | h
+  · exact h
+  · exact absurd h (mul_ne_zero hX.iota_ne hX.G_ne)
+
+/-- X156 (10) in degree `3ℓ`: `(J_{2ℓ}/ω)' · ι G = -64 W_{3ℓ}`. -/
+theorem eq10 : δ ((coef 0 r * coef (ord Y) Y * δ (δ (coef (ord Y) Y)) +
+      δ (coef (ord Y) Y) * (coef (ord Y) Y - coef 0 r * δ (coef (ord Y) Y))) * (coef 0 w)⁻¹) *
+      (coef 0 I * coef (ord Y) Y) = -64 * coef (3 * ord Y) W := by
+  have hq := hX.Y_neg
+  have h3 := hX.three_le
+  have hJ := congrArg (coef (3 * ord Y)) hX.J_eq
+  have hwi : OrdGe ord w⁻¹ 0 := OrdGe.of_eq (by rw [hX.ho.inv hX.w_ne, hX.w_ord, neg_zero])
+  rw [hX.hc.coef_mul_of (hX.dot.ge _ _ hX.ge_Jw) hX.ge_N (by ring), hX.dot.top _ _ hX.ge_Jw,
+    div_eq_mul_inv, hX.hc.coef_mul_of hX.ge_J hwi (add_zero _), hX.coef_J, hX.coef_w_inv,
+    hX.sign, hX.hc.add,
+    hX.hc.coef_eq_zero_of_ordGe hX.ge_IeAN (by linarith),
+    hX.hc.coef_mul_of (OrdGe.of_eq hX.neg64_ne_ord.2) (hX.W_ge.mono h3) (zero_add _),
+    hX.coef_neg64, add_zero] at hJ
+  exact hJ
+
 end IsChart
 
 end QS.PeriodicMoment
