@@ -1,4 +1,4 @@
-STATUS 14:43 | now: deciding between a Lean row evaluator (row32_identity, reduced_rows) and refining moving_arc_algebra | since last: generated reduced rows (Data), R32 identity = (w/6) D^2 R20 exactly, Lean rows = X157/disk.py rows (xcheck_disk) | next: commit+sync, then the chosen step; result.md by 18:30
+STATUS 15:10 | now: commit + sync of the formal reduction | since last: MovingArcAlgebra reduced to FormalMovingArc (real power series at one center, M207/M212 route, no analyticity), rows ring-generic; check.sh PASS | next: decide on the RankOne row evaluator vs stating X157's projection step formally; result.md by 18:30
 
 # M232 notes
 
@@ -36,3 +36,19 @@ STATUS 14:43 | now: deciding between a Lean row evaluator (row32_identity, reduc
 - `xcheck_disk.py` (output `xcheck_disk.txt`): Df2 and R31, R32, R42, R43 after the prescriptions agree exactly
   with X157/disk.py (the recurrence of X157/lflow, lproject, lsurface, lcurve) at random rational jets. So
   `MovingArcAlgebra` has exactly the inputs of X157/lproject (2).
+
+## Formal reduction of the moving arc (RankMixedFormal)
+- X157 argues with "complex meromorphic germs ... by (1) and the analytic ODE theorem". Mathlib (v4.36) has no
+  analytic ODE theory (Analysis/ODE has Picard-Lindelof, Gronwall only) and smooth germs have zero divisors.
+  M207/M212 solved the same problem for companion 10 (X156) with formal Taylor series at a real center
+  (`QS/Lib/TaylorField*`, `QS/Proofs/TaylorFieldMixedArc.lean`), and the field library `MomentField*` does the
+  Puiseux/place arguments in any differential field. Same route here:
+  * `IsMovingArc D c w iw m f x y` (any comm. R-algebra with D): w iw = 1, Dw = 2wx, Dm = 1 + 2y iw, Q = 0,
+    Da = phi, Df = fd2, r31 = r42 = r43 = 0 (jets D^i x, D^i y).
+  * `isMovingArc_taylor` (proved): Taylor series at any center of an arc as in MovingArcAlgebra satisfy it in
+    R[[X]] with d/dX.
+  * `FormalMovingArc` (open, named sorry `formal_moving_arc`): no real power series solution with w(0) > 0,
+    x(0) != 0, in L with e != 0.
+  * `movingArcAlgebra_of_formal` (proved): midpoint center.
+- The generated rows are now ring-generic (`algebraMap ℝ R (const) * monomial`) with `*_map` lemmas along
+  R-algebra homomorphisms; `taylorHom s0 : smoothAt s0 ->a[R] R[[X]]` moves them to Taylor series.

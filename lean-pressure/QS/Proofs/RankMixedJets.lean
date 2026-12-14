@@ -17,7 +17,8 @@ The open steps of 14 are recorded here as propositions with exact hypotheses:
 * `ReducedRows` (exact computation): `Df₂`, `R₃₁`, `R₄₂`, `R₄₃` after `R₂₀ = R₃₀ = 0` are the generated
   polynomials of `QS.Data.RankMixedRowData` in the state jets;
 * `MovingArcAlgebra` (X157/lproject, lsurface, lcurve): no open arc with `Dk ≠ 0` carries the undivided
-  equations and the reduced rows. It mentions no row of `RankOneRows`.
+  equations and the reduced rows. It mentions no row of `RankOneRows`. It follows from its formal version at
+  one center, `FormalMovingArc` (`RankMixedFormal`).
 `NoMovingArc`, the form used in the proof of 14, follows from these and 12 (`RankMixedMoving`).
 Both exact computations are checked on free jets by `lean-pressure/gen/rank_mixed_rows.py --check`, an
 independent transcription of `RankOneRows` and `RankOneSources`. -/
@@ -70,7 +71,8 @@ theorem E_eq_energy : E d = d.energy := rfl
 prescription of `Df₂` by `R₂₀`,
 `R₃₂ + 4(Da - φ) + 2 I DQ + (2y DQ - (2xy - Dy) Q)/3 = 0`.
 Here it is stated for the actual rows of `QS.RankOne.Data.row` on an open set of smooth data with the tilt
-law. The hypothesis `R₂₀ = 0` is included in case `R₃₂` contains `Df₂`; it holds in every use. -/
+law. The hypothesis `R₂₀ = 0` is needed: `R₃₂` contains `Df₂, D²f₂, D³f₂`, and on free jets the left side
+equals `(w/6) D² R₂₀` exactly (`lean-pressure/gen/rank_mixed_rows.py`, `multipliers`). -/
 def Row32Identity : Prop :=
   ∀ (d : RankOne.Data) (J : Set ℝ), d.c.InL → d.c.e ≠ 0 → d.RegularOn J → d.RiccatiOn J →
     (∀ l ∈ J, d.row 2 0 l = 0) →
