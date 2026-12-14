@@ -177,6 +177,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M216 started 2026-12-14 10:58 EST. Opus xhigh, 2-3, 4 GB, 5 h, worktree. physical moments at rank zero. Prove 09 from the physical data and the rank and defect results.
 
+- M217 started 2026-12-14 11:07 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. assembling circularity at rank zero. Assemble 11 from 08–10 and prove the witness. Track dependencies on 09 and 10.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a

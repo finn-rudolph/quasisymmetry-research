@@ -33,8 +33,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-M217 reserved for [circle assembly at rank zero in 11](../../swarm/M217/BRIEF.md), Opus xhigh.
-
 X182 reserved for [resonant bands and nonzero pairing 32–33](../../swarm/X182/BRIEF.md), Astra xhigh.
 
 X183 reserved for [zero pairing and propagation 34–35](../../swarm/X183/BRIEF.md), Astra xhigh.
@@ -103,3 +101,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M218 | extension of the valuation at infinity | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 10:14, 5 h | ENDED. Pole existence proved. Integration pending. Opus 117 turns, 3,108,539 ms, $10.95 reported. |
 | M214 | examples for the action and the two singular ranks | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 10:45, 5 h | RUNNING. [Brief](../../swarm/M214/BRIEF.md). Prove the witnesses for 05–07. |
 | M216 | physical moments at rank zero | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-14 10:58, 5 h | RUNNING. [Brief](../../swarm/M216/BRIEF.md). Prove 09 from the physical data and the rank and defect results. |
+| M217 | assembling circularity at rank zero | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 11:07, 5 h | RUNNING. [Brief](../../swarm/M217/BRIEF.md). Assemble 11 from 08–10 and prove the witness. Track dependencies on 09 and 10. |
