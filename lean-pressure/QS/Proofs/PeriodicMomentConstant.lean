@@ -5,6 +5,7 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Inverse
+import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
@@ -48,23 +49,26 @@ public theorem IsPeriodicMomentSolution.deriv_S_eq_zero_of_const
     periodic_const_deriv_eq_zero h.period_pos h.periodic_S hd0 hc
   rw [hc s, h0]
 
-/-- X156/rigidity §5 "period closure", for every forcing polynomial: periodic data with a
-stationary first moment `S' ≡ 0` have `x = y = 0`. Neither row of the system is used, only
-smoothness, positivity, `w' = 2wx`, `m' = 2y/w`, the energy relation and periodicity of `x`
-and `m`. -/
-public theorem IsPeriodicMomentSolution.rigid_of_stationary_S
-    (h : IsPeriodicMomentSolution L E g lam C α β p₀ p₁ p₂ p₃ w x y m)
-    (hS' : ∀ s, deriv (Moments.S E x y) s = 0) :
-    ∀ s, x s = 0 ∧ y s = 0 := by
-  by_contra hne
-  simp only [not_forall] at hne
-  obtain ⟨s₁, hs₁⟩ := hne
-  have hR₁ : Moments.r x y s₁ ≠ 0 := (r_pos_of_ne hs₁).ne'
-  have hw0 : ∀ s, w s ≠ 0 := fun s => (h.w_pos s).ne'
-  have hws := h.w_smooth
-  have hys := h.y_smooth
-  have hSs := h.smooth_S
-  have hrs := h.smooth_r
+/-- X156/rigidity §5 "period closure" without `m`: if the first moment is stationary and
+`r(s₁) ≠ 0` somewhere, a single pair of moving equations `x' = -w/4 + c y/w`, `y' = -c x/w`
+holds on the whole line, across every stop `r = 0`, and `2y = v + c/w` with constant `v`.
+Only smoothness, `w > 0`, `w' = 2wx` and the energy relation are used, so this also serves
+drifts other than `m' = 2y/w` (X157/constant (4), companion 15). -/
+public theorem PeriodicMoment.stationary_S_moving {E : ℝ} {w x y : ℝ → ℝ}
+    (hws : ContDiff ℝ ∞ w) (hxs : ContDiff ℝ ∞ x) (hys : ContDiff ℝ ∞ y)
+    (hpos : ∀ s, 0 < w s) (hwd : ∀ s, deriv w s = 2 * w s * x s)
+    (hen : ∀ s, Moments.r x y s = E - w s / 4)
+    (hS' : ∀ s, deriv (Moments.S E x y) s = 0) {s₁ : ℝ} (hR₁ : Moments.r x y s₁ ≠ 0) :
+    ∃ c v : ℝ, ∀ s, deriv x s = -(w s / 4) + c * y s / w s ∧
+      deriv y s = -(c * x s / w s) ∧ 2 * y s = v + c / w s := by
+  have hw0 : ∀ s, w s ≠ 0 := fun s => (hpos s).ne'
+  have hwd' : Differentiable ℝ w := hws.differentiable (by simp)
+  have hxd' : Differentiable ℝ x := hxs.differentiable (by simp)
+  have hyd' : Differentiable ℝ y := hys.differentiable (by simp)
+  have hSs : ContDiff ℝ ∞ (Moments.S E x y) := smooth_S_of hxs hys
+  have hxs1 : ContDiff ℝ ∞ (deriv x) := hxs.deriv'
+  have hys1 : ContDiff ℝ ∞ (deriv y) := hys.deriv'
+  have hrs : ContDiff ℝ ∞ (Moments.r x y) := smooth_r_of hxs hys
   obtain ⟨c, hc⟩ : ∃ c : ℝ, c = w s₁ * (2 * E * y s₁ - Moments.S E x y s₁) / Moments.r x y s₁ :=
     ⟨_, rfl⟩
   obtain ⟨ψ, hψ⟩ : ∃ ψ : ℝ → ℝ,
@@ -81,12 +85,12 @@ public theorem IsPeriodicMomentSolution.rigid_of_stationary_S
   have hwc : Continuous w := hws.continuous
   have hφc : Continuous φ := by
     rw [hφ]
-    exact (h.smooth_dx.continuous.add (hwc.div_const 4)).sub
+    exact (hxs1.continuous.add (hwc.div_const 4)).sub
       ((continuous_const.mul hys.continuous).div hwc hw0)
   have hχc : Continuous χ := by
     rw [hχ]
-    exact h.smooth_dy.continuous.add
-      ((continuous_const.mul h.x_smooth.continuous).div hwc hw0)
+    exact hys1.continuous.add
+      ((continuous_const.mul hxs.continuous).div hwc hw0)
   -- the Wronskian of `r` and `ψ` vanishes
   have hW : ∀ s, Moments.r x y s * deriv ψ s = deriv (Moments.r x y) s * ψ s := by
     intro s
@@ -94,24 +98,24 @@ public theorem IsPeriodicMomentSolution.rigid_of_stationary_S
         w s * (2 * E * deriv y s - deriv (Moments.S E x y) s) -
         c * deriv (Moments.r x y) s) s := by
       rw [hψ]
-      exact ((h.diff_w s).hasDerivAt.mul (((h.diff_y s).hasDerivAt.const_mul (2 * E)).sub
+      exact ((hwd' s).hasDerivAt.mul (((hyd' s).hasDerivAt.const_mul (2 * E)).sub
         (hSs.differentiable (by simp) s).hasDerivAt)).sub ((hRd s).hasDerivAt.const_mul c)
-    rw [hd.deriv, hψ, hS' s, h.w_deriv s, h.deriv_r s]
-    have hv := h.r_mul_v s
-    have hen := h.energy s
+    rw [hd.deriv, hψ, hS' s, hwd s, deriv_r_of hwd' hwd hen s]
+    have hv := r_mul_v_of hxd' hyd' hwd' hwd hen s
+    have hen := hen s
     linear_combination (2 * E * w s) * hv +
       (2 * w s * x s * (2 * E * y s - Moments.S E x y s)) * hen
   -- `r φ w = y ψ` and `r χ w = -x ψ`
   have hφid : ∀ s, Moments.r x y s * φ s * w s = y s * ψ s := by
     intro s
-    have hu := h.r_mul_u s
+    have hu := r_mul_u_of hxd' hyd' hwd' hwd hen s
     rw [hφ, hψ]
     simp only
     have : c * y s / w s * w s = c * y s := div_mul_cancel₀ _ (hw0 s)
     linear_combination (w s) * hu - Moments.r x y s * this
   have hχid : ∀ s, Moments.r x y s * χ s * w s = -(x s * ψ s) := by
     intro s
-    have hv := h.r_mul_v s
+    have hv := r_mul_v_of hxd' hyd' hwd' hwd hen s
     rw [hχ, hψ]
     simp only
     have : c * x s / w s * w s = c * x s := div_mul_cancel₀ _ (hw0 s)
@@ -163,18 +167,18 @@ public theorem IsPeriodicMomentSolution.rigid_of_stationary_S
       linarith
     have hdx0 : deriv x s ≠ 0 := by
       rw [hdx]
-      have := h.w_pos s
+      have := hpos s
       intro h0
       linarith
     constructor
-    · exact ((h.diff_x s).hasDerivAt.eventually_ne (c := 0) hdx0).mono
+    · exact ((hxd' s).hasDerivAt.eventually_ne (c := 0) hdx0).mono
         fun t ht => (r_pos_of_x_ne ht).ne'
-    · have hdr : deriv (Moments.r x y) = fun t => -(w t * x t) / 2 := funext h.deriv_r
+    · have hdr : deriv (Moments.r x y) = fun t => -(w t * x t) / 2 := funext (deriv_r_of hwd' hwd hen)
       have hd : HasDerivAt (fun t => -(w t * x t) / 2)
           (-(deriv w s * x s + w s * deriv x s) / 2) s :=
-        ((h.diff_w s).hasDerivAt.mul (h.diff_x s).hasDerivAt).neg.div_const 2
+        ((hwd' s).hasDerivAt.mul (hxd' s).hasDerivAt).neg.div_const 2
       rw [hdr, hd.deriv, hx0, hdx]
-      have := h.w_pos s
+      have := hpos s
       intro h0
       nlinarith
   have hψ₁ : ψ s₁ = 0 := by
@@ -183,16 +187,46 @@ public theorem IsPeriodicMomentSolution.rigid_of_stationary_S
     field_simp
     ring
   have hall := clopen_glue hRd hψd hR2 hψ2 hφc hχc hW hiff hstop hR₁ hψ₁
+  have hmov : ∀ s, deriv x s = -(w s / 4) + c * y s / w s ∧ deriv y s = -(c * x s / w s) := by
+    intro s
+    obtain ⟨h0, h1⟩ := hall s
+    rw [hφ] at h0
+    rw [hχ] at h1
+    simp only at h0 h1
+    constructor <;> linarith
+  -- `2y - c/w` is constant
+  have hk : ∀ s, 2 * y s - c / w s = 2 * y 0 - c / w 0 := by
+    have hd : ∀ t, HasDerivAt (fun t => 2 * y t - c / w t)
+        (2 * deriv y t - (0 * w t - c * deriv w t) / w t ^ 2) t := fun t =>
+      ((hyd' t).hasDerivAt.const_mul 2).sub ((hasDerivAt_const t c).div (hwd' t).hasDerivAt (hw0 t))
+    intro s
+    refine is_const_of_deriv_eq_zero (fun t => (hd t).differentiableAt) (fun t => ?_) s 0
+    rw [(hd t).deriv, (hmov t).2, hwd t]
+    field_simp
+    ring
+  refine ⟨c, 2 * y 0 - c / w 0, fun s => ⟨(hmov s).1, (hmov s).2, ?_⟩⟩
+  linarith [hk s]
+
+/-- X156/rigidity §5 "period closure", for every forcing polynomial: periodic data with a
+stationary first moment `S' ≡ 0` have `x = y = 0`. Neither row of the system is used, only
+smoothness, positivity, `w' = 2wx`, `m' = 2y/w`, the energy relation and periodicity of `x`
+and `m`. -/
+public theorem IsPeriodicMomentSolution.rigid_of_stationary_S
+    (h : IsPeriodicMomentSolution L E g lam C α β p₀ p₁ p₂ p₃ w x y m)
+    (hS' : ∀ s, deriv (Moments.S E x y) s = 0) :
+    ∀ s, x s = 0 ∧ y s = 0 := by
+  by_contra hne
+  simp only [not_forall] at hne
+  obtain ⟨s₁, hs₁⟩ := hne
+  obtain ⟨c, _, hmov⟩ := stationary_S_moving h.w_smooth h.x_smooth h.y_smooth h.w_pos h.w_deriv
+    h.energy hS' (r_pos_of_ne hs₁).ne'
   -- `x - c m / 2` is strictly decreasing and periodic
   have hG : ∀ s, HasDerivAt (fun t => x t - c / 2 * m t) (-(w s / 4)) s := by
     intro s
     have hd := (h.diff_x s).hasDerivAt.sub ((h.diff_m s).hasDerivAt.const_mul (c / 2))
     convert hd using 1
-    have h0 := (hall s).1
-    rw [hφ] at h0
-    simp only at h0
-    rw [h.m_deriv s]
-    linear_combination (-1 : ℝ) * h0
+    rw [h.m_deriv s, (hmov s).1]
+    ring
   have hanti : StrictAnti (fun t => x t - c / 2 * m t) := by
     apply strictAnti_of_deriv_neg
     intro s
