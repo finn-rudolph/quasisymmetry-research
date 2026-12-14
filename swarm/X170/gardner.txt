@@ -1,0 +1,9 @@
+sum J OK
+label p derivative OK
+label q derivative OK
+material derivative OK
+initial section OK
+longitudinal square OK
+two transverse squares OK
+axis H OK
+axis H prime OK
