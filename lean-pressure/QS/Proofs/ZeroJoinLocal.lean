@@ -1,6 +1,7 @@
 module
 
 public import QS.Proofs.ZeroJoinEstimates
+import QS.Proofs.ZeroJoinMean
 import Mathlib.Order.Filter.Finite
 import Mathlib.Topology.Order.LeftRightNhds
 import Mathlib.Topology.MetricSpace.Thickening
@@ -11,9 +12,10 @@ X155/continuation §4, last paragraph, and the local conclusion.
 `eq_zero_on_slab_of_modes` is the summation: the zero mode, the finitely many fixed modes
 `0 < |n| ≤ n₀` and the high modes `|n| > n₀`, each `o(F)` with the summable weight
 `1/(1+n²)`, give `sup_{D_ε} |v| ≤ F/2` for one small `ε`, hence `v = 0` there. It is stated
-for any field `v`, any invariant compact leaf and any slab family, with the three estimates as
-hypotheses. `zeroJoin_local` feeds it the open lemmas of `ZeroJoinEstimates` on both sides and
-returns an open neighbourhood of the joining leaf on which `K = R`. -/
+for any field `v` and any invariant compact leaf, with the three estimates as hypotheses.
+`zeroJoin_local` feeds it `zeroJoin_mean_mode` (`ZeroJoinMean`, proved from the open
+`zeroJoin_orbit_comparison`) and the open `zeroJoin_fixed_mode`, `zeroJoin_high_modes` on both
+sides, and returns an open neighbourhood of the joining leaf on which `K = R`. -/
 
 public section
 
@@ -86,7 +88,7 @@ variable {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {Φ : ℝ
   {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ} {o e : E3} {t₀ : ℝ}
 
 /-- **Local vanishing.** Under the hypotheses of 34, `K = R` on an open set containing the
-joining leaf (X155: "K = R on a whole collar"). Uses the open lemmas `zeroJoin_mean_mode`,
+joining leaf (X155: "K = R on a whole collar"). Uses `zeroJoin_mean_mode`,
 `zeroJoin_fixed_mode` and `zeroJoin_high_modes` on both sides. -/
 theorem zeroJoin_local (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀) :
     ∃ W : Set E3, IsOpen W ∧ leaf V s t₀ ⊆ W ∧ W ⊆ V ∧

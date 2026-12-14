@@ -9,7 +9,7 @@ import Mathlib.Topology.MetricSpace.Pseudo.Real
 /-! Lane M250, companion 34 (`statements/ZeroPairingJoin.md`). Assembly of the frozen theorem.
 
 `zeroJoin_local` gives `K = R` on an open set `W` around the joining leaf (X155/continuation
-§§1–4, with three open estimate lemmas in `ZeroJoinEstimates`). Leaf continuity
+§§1–4; open: `zeroJoin_orbit_comparison`, `zeroJoin_fixed_mode`, `zeroJoin_high_modes`). Leaf continuity
 (`leaves_subset_of_open`, proved from compact connected regular levels) puts every full leaf
 with label near `t₀` inside `W`. A symmetric interval around `t₀` inside `D` is the collar. -/
 

@@ -4,8 +4,9 @@ public import QS.Defs.AngularAction
 public import QS.Defs.RotationJets
 public import QS.Proofs.ZeroJoinSlab
 
-/-! Lane M250, companion 34 (`statements/ZeroPairingJoin.md`). The analytic estimates of
-X155/continuation §§1–4, stated on X155's slabs, and left open.
+/-! Lane M250, companion 34 (`statements/ZeroPairingJoin.md`). The analytic mode estimates of
+X155/continuation §§3–4, stated on X155's slabs, and left open. The zero mode (§1) is in
+`ZeroJoinMean`, proved from the exact zero-mean identity and the open orbit comparison.
 
 Notation: `S = S_{t₀}` is the joining leaf, `R = R_{o,e}`, `v = K - R`, `c` the value of `Ψ` on
 `S`, `ψ = orbitMean o e Ψ`, and `D_ε = joinSlab S o e Ψ c r τ ε = {x ∈ cthickening r S :
@@ -41,24 +42,6 @@ structure ZeroJoinSetting (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : S
 
 variable {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {Φ : ℝ → E3 → E3}
   {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ} {o e : E3} {t₀ : ℝ}
-
-/-- **Zero mode, X155/continuation §1 ("Zero mode"), REVIEW §1 last paragraph. OPEN.**
-The mean of `v` in the rotating frame is `o(F_ε)` uniformly on `D_ε`.
-
-Source proof: for `x ∈ D_ε` the `K`-orbit `x_u = Φ_u x` closes after `2π` (`action.free`,
-`add`, `velocity`), so `∫₀^{2π} Q_{-u} v(x_u) du = 0`; the `K`- and `R`-orbits differ by
-`O(F)` over one turn (Lipschitz bound on a fixed collar, `|v(T_u x)| ≤ F` by invariance of
-`D_ε`); Taylor expansion about `T_u x` costs `O(F^{2-τ})` by the interpolation estimate (1)
-for `Dv` and a bounded second derivative. Needs: (1), i.e. flatness of `v` on `S` and
-compactness of the collar; the free `2π` action. -/
-theorem zeroJoin_mean_mode (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀) {c : ℝ}
-    (hc : ∀ x ∈ leaf V s t₀, Ψ x = c) :
-    ∃ r₀ > 0, ∀ r ∈ Ioc 0 r₀, ∀ τ : ℝ, (τ = 1 ∨ τ = -1) →
-      ∀ η > 0, ∃ ε₀ > 0, ∀ ε ∈ Ioc 0 ε₀, ∀ M : ℝ,
-        (∀ y ∈ joinSlab (leaf V s t₀) o e Ψ c r τ ε, ∀ i,
-          |(K - rotationField o e) y i| ≤ M) →
-        ∀ x ∈ joinSlab (leaf V s t₀) o e Ψ c r τ ε, ∀ i,
-          ‖azimuthalMode o e (K - rotationField o e) x i 0‖ ≤ η * M := sorry
 
 /-- **Each fixed nonzero mode, X155/continuation §3, REVIEW §2. OPEN.**
 For each fixed `n ≠ 0` the `n`-th mode is `o(F_ε)` uniformly on `D_ε`.
