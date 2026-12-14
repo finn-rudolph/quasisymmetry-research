@@ -1,4 +1,4 @@
-STATUS 17:26 | now: final check.sh on 6596292, then result.md | since last: open lemma reduced twice: T-transverse → x=τ=λ=0 (Twist) → moment output x=0, 2τ=λ (closure proved via 08) | next: result.md; optional ODE endgame (S6 706–712) time-boxed
+STATUS 17:28 | now: done; result.md written | since last: check.sh PASS on 0f808d2 (only sorry: QS.ResonantBand.frenet_moment) | next: none (handoff: split frenet_moment into bracket identities along field lines + ODE endgame S6 706–712)
 
 # M240 notes · 32 `QS.ResonantAzimuthal`
 
@@ -42,7 +42,7 @@ Modules (lean-pressure/QS/Proofs/), all sorry-free except Frenet:
   (K = (c/(2|B|³/|∇F|)) L × (X − o) near each point).
 - `ResonantAzimuthal.lean`: assembly.
 
-Package check: `check.sh` PASS on 98c4dbc (≈ 20 min).
+Package check: `check.sh` PASS on 98c4dbc and on 0f808d2 (Lean = 6596292).
 
 Sources: S6 648–730, Q5 §§3a–b, review/moments.md, X164/audit §1, X182 result/review.
 Used: 03 (AngularDefect, for dp = 0 and dA = 0), 08 (ClosedFrenetCircle, closure). Not used: 35, 40, 41. PropagateFlow.lean (lane M235, for 35) has similar flow lemmas; restated with own
