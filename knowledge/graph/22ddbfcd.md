@@ -5,7 +5,7 @@ kind = "lemma"
 group = "Angular fillings"
 tags = ["MHS", "QS", "pressure"]
 status = "proved"
-updated = "2026-12-13 08:57 by the graph merge of round 22 (Codex)"
+updated = "2026-12-13 18:52 by the graph merge of round 23 (Claude Opus 5.5)"
 statement = """
 On the regular angular interval of [[5a3f3149|Angular action, axial regularity and phase periods]], if K agrees with
 one rotation on any open shell then K equals that rotation throughout the connected interval. B and each given leaf
@@ -32,3 +32,8 @@ depends_on = [
 +++
 This stops at the end of the angular hypotheses. See [[3899a3d5|Angular QS throughout an interior shell of a filled
 equilibrium]] for the separate interior-shell question.
+Round 23: across an isolated isodynamic torus see [[f78b2eda|A fixed rotation continues across an isolated isodynamic
+torus]]; across a regular torus without QS on the far side see [[ff24018c|Continuation of a Killing field across one
+regular torus without QS on the far side]]; finite differentiability: [[bdd533f4|Finite-order propagation of a fixed
+rotation]]. Beyond the interval, rotation can be lost: [[5a842a33|A smooth filling with a sheared QA interval that
+loses rotation outward]].

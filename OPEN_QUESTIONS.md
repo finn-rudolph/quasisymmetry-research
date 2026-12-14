@@ -26,7 +26,7 @@ at every point of $S_s$. The requirement that $b_s$ vary with its argument exclu
 
 If an MHD equilibrium is exactly quasisymmetric on every regular flux surface in $U$ with one fixed helicity $(M,N)$, must it be axisymmetric?
 
-**Yes.** For a smooth filling by nested regular magnetic tori throughout $U\setminus\Gamma$, the axis is a circle and one rotation group preserves $\mathbf B$ and every given torus. This includes degenerate axes, closed field lines and [constant pressure with nonzero current](swarm/X164/REVIEW.md#L5). [Proof](swarm/X162/proof.md) · [Hypotheses and review](swarm/X162/REVIEW.md#L13). In vacuum, [QS on a shell of positive thickness](swarm/X140/REVIEW.md#L184) already forces $\mathbf B=c\nabla\phi$ about a line. See also [theorem (N)](lean/statements/N.md#L15) and the [resonant-axis theorem](swarm/X140/REVIEW.md#L38).
+**Yes.** For a smooth filling by nested regular magnetic tori throughout $U\setminus\Gamma$, the axis is a circle and one rotation group preserves $\mathbf B$ and every given torus. This includes degenerate axes, closed field lines and [constant pressure with nonzero current](swarm/X164/REVIEW.md#L5). [Proof](swarm/X162/proof.md) · [Hypotheses and review](swarm/X162/REVIEW.md#L13). The conclusion still holds with [isolated exceptions where strength is constant on the torus](swarm/M186/REVIEW.md#L78), even when the angular variation vanishes to infinite order. In vacuum, [QS on a shell of positive thickness](swarm/X140/REVIEW.md#L184) already forces $\mathbf B=c\nabla\phi$ about a line. See also [theorem (N)](lean/statements/N.md#L15) and the [resonant-axis theorem](swarm/X140/REVIEW.md#L38).
 
 ## 2. Can a non-axisymmetric equilibrium be exactly quasisymmetric on one flux surface?
 
@@ -38,19 +38,19 @@ Does there exist a non-axisymmetric MHD equilibrium on $U$ and a regular value $
 
 If Question 2 has a positive answer, can one such equilibrium have $0<s_1<s_2<s_*$ and a single helicity $(M,N)$ for which **every** $S_s$ with $s_1<s<s_2$ is exactly quasisymmetric? This gives a toroidal shell of positive radial extent. The same equilibrium extends inward to the magnetic axis. Quasisymmetry is required only within the shell.
 
-**No in vacuum. Open in general.** In a vacuum filling, even distinct quasisymmetric tori accumulating at a regular interior level force the azimuthal field. The helicities may vary. [Shell and accumulation theorem](swarm/X140/REVIEW.md#L184)
+**Yes for smooth fields.** A [filled example](swarm/X167/REVIEW.md#L23) has a QA interval with nonzero shear and pressure gradient. Rotation is lost farther out, with infinite-order contact on a different torus in a band of constant rational transform. **No for real-analytic fields.** [A shell forces a rotation of the field](swarm/M180/REVIEW.md#L19) throughout the connected filling. In vacuum even [accumulation at a regular interior level](swarm/X140/REVIEW.md#L184) forces the azimuthal field, allowing different helicities.
 
 ### 2.b. Can several nested surfaces be exactly quasisymmetric?
 
 If Question 2 has a positive answer and 2.a has a negative answer, can the **same equilibrium** be exactly quasisymmetric on two distinct nested tori $S_{s_1}$ and $S_{s_2}$, with $0<s_1<s_2<s_*$? The intervening surfaces need only satisfy the equilibrium assumptions. One can ask this first allowing each torus its own helicity, and then with the additional requirement that the two helicities agree.
 
-**Both versions remain open.** Near the toroidal vacuum field, some pairs of surfaces admit [linearized deformations that fail at second order](swarm/X142/REVIEW.md#L5).
+**Yes if a shell counts.** The [smooth QA interval](swarm/X167/REVIEW.md#L23) supplies arbitrarily many tori of the same helicity, so the negative premise about 2.a fails in general. Two isolated QS tori and two genuinely different helicities remain open. See [vacuum exclusions in a special class](swarm/M183/REVIEW.md#L113) and [the perturbative obstruction](swarm/X142/REVIEW.md#L5).
 
 ### 2.c. Does quasisymmetry on one flux surface force zero magnetic shear there?
 
 In a non-axisymmetric equilibrium as in Question 2, let $\iota(s)$ be the rotational transform on $S_s$. If $S_{s_0}$ is exactly quasisymmetric, must $\iota'(s_0)=0$? We allow any helicity and make no assumption about quasisymmetry on neighboring tori.
 
-**Open.** All [exact examples from R21](rounds/R21/RESULTS.md#one-interior-torus) have constant $\iota$. [Formal expansions with nonzero shear](statements/KNOWN_THEOREMS.md#4-magnetic-shear-at-a-selected-torus) leave exact force balance throughout the solid torus unproved. In particular, an exact [non-resonant QH example with nonzero shear on the same torus](swarm/X150/REVIEW.md#L219) remains open.
+**No.** In the [smooth QA example](swarm/X167/REVIEW.md#L23), $\iota'(s)\ne0$ throughout the selected interval. The corresponding questions for an isolated QS torus and for a [non-resonant QH torus](swarm/X150/REVIEW.md#L219) remain open.
 
 ## 3. How large is the space of equilibria without imposing quasisymmetry?
 
@@ -60,7 +60,7 @@ Is the space of non-axisymmetric $C^1$ equilibria with nested flux tori locally 
 
 Force balance is quadratic in $\mathbf B$, so the solutions do not form a vector space. In 3 and 3.a, count $(\mathbf B,p)$ up to rigid motions and pressure shifts. Allow the axis and outer torus to move unless specified. Flux labels and coordinate choices do not count. Ask for the local manifold dimension where it exists. More generally, can smooth families of exact solutions through **one equilibrium** have arbitrarily many independent parameters?
 
-**Arbitrarily many parameters with nonconstant pressure.** With a moving boundary, smooth families through a single equilibrium have [arbitrarily large finite rank](swarm/X148/REVIEW.md#L25) even after removing rigid motions and pressure shifts. The fixed-boundary question remains open.
+**Arbitrarily many parameters, even at fixed boundary.** Through one smooth non-axisymmetric equilibrium with nonconstant pressure there are [smooth families of every finite rank](swarm/X167/REVIEW.md#L31) modulo rigid motions and pressure shifts. The construction fixes the outer torus, the axis and all geometric flux tori. It does not prescribe an arbitrary boundary or establish a manifold structure.
 
 <details>
 <summary>Why allowing vacuum and a moving boundary already gives arbitrarily many parameters</summary>
@@ -81,7 +81,7 @@ Fix a small $a_1\ne0$. Any continuous rotational symmetry would have to preserve
 
 If Question 2 has a positive answer, is the space of those smooth equilibria locally finite- or infinite-dimensional? Allow the quasisymmetric torus to move with the equilibrium and fix its helicity $(M,N)$. Count each equilibrium once, even if several surfaces qualify.
 
-**Arbitrarily many parameters at fixed helicity.** With a moving boundary, [the same conclusion holds for both QA and QH](swarm/X148/REVIEW.md#L62), even when the chosen torus is the only quasisymmetric pressure surface. The size of the parameter neighborhood may depend on the dimension.
+**Arbitrarily many parameters at fixed helicity.** The [fixed-boundary families](swarm/X167/REVIEW.md#L31) preserve an entire QA shell. With a moving boundary, [both QA and QH examples](swarm/X148/REVIEW.md#L62) allow arbitrarily large finite rank even when the chosen torus is the only quasisymmetric pressure surface.
 
 ## 4. What structure does the space of quasisymmetric solutions carry?
 

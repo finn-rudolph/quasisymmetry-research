@@ -1,4 +1,4 @@
-# Last updated 2026-12-13 09:01 by the graph merge of round 22 (Codex)
+# Last updated 2026-12-13 18:53 by the graph merge of round 23 (Claude Opus 5.5)
 # Layout of the overview rendered by `swarm/sw facts render` (sections, group order, group headings, header).
 # Groups not named here are rendered at the end of the section for the kind of their facts.
 
@@ -36,7 +36,7 @@ groups = ["Goal"]
 
 [[sections]]
 name = "Angular quasisymmetry throughout a filled solid"
-groups = ["Angular fillings", "Pressure disk", "Near-axis pressure"]
+groups = ["Angular fillings", "Pressure disk", "Near-axis pressure", "Finite differentiability"]
 
 [[sections]]
 name = "Main implications"
@@ -57,7 +57,8 @@ groups = ["One flux surface", "Vacuum continuation", "Vacuum phase tests", "Two 
 
 [[sections]]
 name = "Side results"
-groups = ["(W)", "One-torus test", "Early constructions", "Degenerate branches", "Physical reading"]
+groups = ["(W)", "One-torus test", "Early constructions", "Degenerate branches", "Physical reading",
+          "Orbit diagnostics"]
 
 [[sections]]
 name = "Open questions (guide Sec. 7 numbering)"
@@ -129,6 +130,8 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 "Q6 exceptional data" = "Q6: exceptional symmetric data (X17-X23) and exceptional tokamaks of class T (X79)"
 "Q5 class (b)" = "Q5: class (b) on U, rounds 3-5 (magnetic symmetry, rank strata, stage-L conditions, finite type, MHS)"
 "Degenerate branches" = "Degenerate branches closed by proof (rounds 1-3; their gaps: Q9)"
+"Finite differentiability" = "Angular fillings at finite differentiability (counts sufficient, not sharp)"
+"Orbit diagnostics" = "Orbit diagnostics of the symmetry residual (mirror and guiding-center models; X166, M182)"
 
 # Order of the facts in a group (ids; the overview lists the others after them by kind and title).
 [order]
@@ -145,14 +148,45 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "80be88ca",  # First transport forces dimension at most two already at P5
   "c2bc9c13",  # Necessary tilt poles with first transport in dimension two
   "dd58d814",  # Four longitudinal identities exclude first transport on an algebraic surface
+  "c85d154f",  # P4 bounds the dimension when an early transported pair is active
+  "f7336e11",  # Four rows force an active early transported pair onto a clock curve
   "497c0ed0",  # First-pair dimension reduction at P5 and exclusion at P6
   "cba99382",  # P5 rules out the first pair and determines the active quadratic pair
   "4211353a",  # P5 with zero pressure slope leaves four nonclosing geometries
   "b99627ae",  # Can any moving real P5 axis close at nonzero pressure slope?
   "41f4b452",  # First transport at P4 and closure of zero-pressure quadratic data
+  "2d1e44ec",  # Early transport passes P4 on a dependent clock curve
+  "bec5ac7b",  # Closed embedded P4 axes with an active early pair
+  "fec04cd5",  # First pair under three rows with independent curvature and clock
+  "f1667625",  # Closure of a P4 first pair at zero pressure
+]
+"Finite differentiability" = [
+  "606ceaad",  # Angular rigidity at finite differentiability (C^520 globally, C^64 near the axis)
+  "b8cd0d0d",  # Zero primitive Hessian at six derivatives
+  "d466bd3d",  # Definite primitive at C^5 and C^6: disk rows, circle and local rotation
+  "bdd533f4",  # Finite-order propagation of a fixed rotation
+  "d670831d",  # Angular data at low differentiability
+  "a6f16861",  # Magnetic time for C^1 equilibria
+  "e24a0109",  # A normalized commuting witness with current gives a local angular filling
+  "7e3500e3",  # Rough rotational fillings without a quadratic Taylor polynomial
+  "7f2c17ec",  # Linearized pressure tests at a support orbit admit high modes
+  "e328d187",  # Angular rigidity for C^1 fields
+  "52f24d5f",  # Lower differentiability counts for the angular filling
+]
+"Orbit diagnostics" = [
+  "6a379c13",  # Bounce drift response in the mirror model
+  "5e918e81",  # Mirror displacement and precession in guiding-center models
+  "dcc9af55",  # Single-well admissibility of strength data
+  "c65b5cc2",  # Response score as a design objective (numerical)
 ]
 "Angular fillings" = [
   "9bf982ee",  # Angular QS on a filled solid forces one rotation of the field and the given tori
+  "347df7d1",  # Angular fillings with isolated isodynamic tori are rotational
+  "da88e81d",  # Real-analytic fillings with an angular shell are rotational
+  "90812a34",  # Infinitely many angular tori in a compact part of an analytic filling
+  "c3193767",  # Analytic angular collars without an interior foliation
+  "9f1389bc",  # History-rank criteria and the identity (E) for angular shells
+  "d26e56f8",  # Angular tori accumulating at a flat axis in an analytic filling
   "5a3f3149",  # Angular action, axial regularity and phase periods
   "a2d18233",  # Smooth multiplier for the angular defect and averaged current profiles
   "b018fce0",  # A whole resonant angular interval is azimuthal
@@ -166,6 +200,8 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "b3bc4b4a",  # Finite slow order, smooth roots and analytic rotational controls
   "d6b9fd70",  # Can a flat primitive coexist with pressure variation arbitrarily near the core?
   "19da6db2",  # Continuation across one isodynamic leaf
+  "f78b2eda",  # A fixed rotation continues across an isolated isodynamic torus
+  "cb833b77",  # Rotation across accumulating isodynamic tori
   "68049543",  # Rigidity of the two current-dependent moment equations
   "fa7660ff",  # Zero primitive Hessian gives two mean-subtracted moments
   "fbde3d73",  # Zero primitive Hessian forces a circle and a round quartic
@@ -584,6 +620,8 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "e58c2c58",  # Separable and multipole axisymmetric vacuum profiles are non-exceptional on U (X23)
   "176e14b0",  # Symmetric isodynamic fields have infinite-dimensional V(B) (X81)
   "5057053f",  # Is there an isodynamic symmetric equilibrium with nested toroidal flux surfaces? (X81 open question 6)
+  "0eb11dc3",  # Analytic rotational isodynamic collars
+  "314b5ac2",  # Smooth flat perturbations of an analytic isodynamic shell
   "54ffed61",  # Exceptional tokamaks: E_all = E_15, and exceptional iff an actual non-Killing V(B) germ (X79)
   "cb872ec6",  # Q6 for tokamaks: does a member of class T carry an actual analytic non-Killing V(B) germ? (X79)
   "96de3ac4",  # X18's stage-L criterion in strain form: dim ker J_L = 4L - 1 + dim V_(L-1)(B) (X79)
@@ -608,7 +646,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "c8f41894",  # B.grad B = 0 with closed curved lines forces Euclidean symmetry (C3 Theorem B)
   "edee85c6",  # Vacuum fields with B.grad|B| = 0 are symmetric (C7)
   "fc1ac294",  # A non-degenerate elliptic zero-field axis forces axisymmetry (C2, C1)
-  "88a3983a",  # Gluing: shells with different symmetries are separated by B = 0 (C8)
+  "27fece59",  # Gluing: determinate symmetric shells with different symmetries are separated by B = 0 (C8)
   "de2cb6c8",  # J.B = 0 excludes nested pressure tori around a regular closed axis (X72 Section 8)
 ]
 "(N)" = [
@@ -789,6 +827,9 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "e9ddaa30",  # With pressure, closed non-planar axes pass third order (M23 Theorem 6, X31)
   "1c5c866f",  # Both explicit families of third-order closed axes with pressure fail at fifth order (M23, X31)
   "358b7994",  # Exact vacuum fields near precise QA stall at a near-axis floor (L1, M5, M13)
+  "365e972e",  # Finite-order symmetry residual on a regular core
+  "cb049dac",  # Uniform fourth-order vacuum residual on isolated tori
+  "1a143520",  # Two radii for the uniform vacuum residual
   "b328041e",  # Vacuum near-axis tower about a non-planar QA axis: third order not met (X8)
   "4c382de0",  # Levels 2 and 3 are first- and second-order quasisymmetry in vacuum Boozer coordinates (M151)
   "fb08a2be",  # JSL20b's printed second-order QS system: two typos, and agreement with C3 = 0 (M151)
@@ -860,6 +901,12 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "da2d4203",  # Rank of the transverse force-free examples
   "d4dd018b",  # Isolated transverse QA and QH pressure tori with arbitrary finite rank (X148)
   "3899a3d5",  # Angular QS throughout an interior shell of a filled equilibrium
+  "5a842a33",  # A smooth filling with a sheared QA interval that loses rotation outward
+  "ea11d2b1",  # Local loss of rotation, finite rank and the last QA torus
+  "ff24018c",  # Continuation of a Killing field across one regular torus without QS on the far side
+  "366eb6f1",  # Inward loss of rotation from a QA shell
+  "ae364b1c",  # Continuation through a pressure torus with sign-changing local shear
+  "32ab7bf8",  # Variants of the sheared QA shell
   "5d304aae",  # Arbitrary pressure rank with a fixed outer torus
 ]
 
@@ -871,6 +918,8 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "f870c0a6",  # Sheared cylindrical bending jets away from design resonances (X144)
   "7b714b57",  # Formal shear from either active-pressure example (X148)
   "6b43c62c",  # Exact transverse QH with nonzero shear on the selected torus
+  "9a2eb965",  # Flat resonant first variations in a periodic cylinder
+  "a50197fe",  # Flat outward first variations at an isolated toroidal resonance
   "77616434",  # Forced crossing identity in a frozen-flux cell (X150)
   "3a609811",  # Isolated matches and five certified second-order fits at negative shear (X150)
   "fa697b6a",  # Location of the pitch-one crossing and locking with prescribed jets (X150)
@@ -884,6 +933,12 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 
 "Two flux surfaces" = [
   "9e00924f",  # Two distinct nested angular QS leaves in the same equilibrium
+  "f0b0d07a",  # Two isolated angular QS tori in one filled equilibrium
+  "2229f7c4",  # Two angular tori in the single-chart harmonic-morphism vacuum
+  "ce40b8f3",  # Two angular tori in the general harmonic-morphism vacuum class
+  "93bf8dad",  # Selection of angular QS circles in a force-free one-turn product
+  "549111d3",  # First-order restrictions on two rapid-spin circles
+  "d63ddb2c",  # Harmonic disk maps with constant modulus on two circles
   "a182afb1",  # Two-surface criterion for branches from the toroidal vacuum (X142)
   "2edd558b",  # One circle, circular pairs and zero-loop exclusions (X142)
   "fa467271",  # Generic and special inner curves with zero simultaneous kernel (X142)

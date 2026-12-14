@@ -5,7 +5,7 @@ kind = "goal"
 group = "Goal"
 tags = []
 status = "proved"
-updated = "2026-12-13 08:57 by the graph merge of round 22 (Codex)"
+updated = "2026-12-13 18:52 by the graph merge of round 23 (Claude Opus 5.5)"
 statement = """
 Find an exact quasisymmetric MHD equilibrium that passes the acceptance tests of PROBLEM_STATEMENT.md, or prove that
 none exists."""
@@ -26,5 +26,10 @@ depends_on = ["9bf982ee|Angular QS on a filled solid forces one rotation of the 
 +++
 Nonexistence in the angular filling convention of PROBLEM_STATEMENT.md and OPEN_QUESTIONS.md, Question 1, by
 [[9bf982ee|Angular QS on a filled solid forces one rotation of the field and the given tori]]. This requires varying
-strength on every regular torus down to the axis. It does not settle weak QS alone, null axes, isodynamic exceptions
-or [[3899a3d5|Angular QS throughout an interior shell of a filled equilibrium]].
+strength on every regular torus down to the axis. Round 23: isolated isodynamic tori are allowed ([[347df7d1|Angular
+fillings with isolated isodynamic tori are rotational]]), and C^520 replaces smoothness ([[606ceaad|Angular rigidity
+at finite differentiability (C^520 globally, C^64 near the axis)]]). Not settled: weak QS alone, null axes,
+accumulating isodynamic tori ([[cb833b77|Rotation across accumulating isodynamic tori]]) and C^1 fields
+([[e328d187|Angular rigidity for C^1 fields]]). QS on an interior shell alone does not suffice: [[5a842a33|A smooth
+filling with a sheared QA interval that loses rotation outward]] has no continuous symmetry, while
+[[da88e81d|Real-analytic fillings with an angular shell are rotational]] covers analytic fields.

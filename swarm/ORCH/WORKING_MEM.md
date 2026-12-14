@@ -1,106 +1,74 @@
 # Orchestrator working memory
 
-Only the current state, rewritten at every change (`rules/ORCH.md`). R23 opened 13 Dec 2026 at 39eeb1f.
-Round files through R22 are frozen.
+Round 23 closed on 13 Dec 2026 after all lane and record reviews. The branch is `swarm`.
+Round files through R23 are frozen. No R24 aim has been agreed.
 
 ## Start of a session
 
-1. `git log --oneline -30`, this file, `rounds/R23/LANES.md`, the tail of `rounds/R23/JOBS.md`.
-2. Run `swarm/ORCH/watch_round.sh status` and start it if inactive. See HOWTO, Watcher.
-   Check the comparator, pending events, launcher logs and the status of each active lane.
-3. Cluster: `timeout 60 ssh -o BatchMode=yes engaging 'squeue --me'`. If access is denied, ask the user
-   for `! ssh engaging true` (Duo).
+1. Read `rules/ORCH.md`, `git log --oneline -30`, this file, `rounds/R23/LANES.md`
+   and the tail of `rounds/R23/JOBS.md`. Read the accepted summary in
+   `rounds/R23/RESULTS.md` with `RESULTS_REVIEW.md`.
+2. Run `swarm/ORCH/watch_round.sh status` and start it if inactive. See HOWTO.
+   Check pending events, the comparator and the status of any launchers.
+3. Check `timeout 60 ssh -o BatchMode=yes engaging 'squeue --me'`. If the
+   ControlMaster has expired, reconnect with the user's Duo login. The 13 Dec
+   session lost access on workstation sleep after the 13:34 poll.
+4. Ask the user for an aim before opening R24. Use the R23 closing commit as
+   the last merge. Carry the comparator separately if still unresolved.
+   No further regularity lanes requested. The user is happy with smooth data.
 
 ## Round 23
 
-- See rounds/R23/aim.md. The user asked for two parallel review lanes with short
-  briefs written by ORCH. Both have automatic fresh Astra xhigh referees.
-- X165’s common four-row projection for independent curvature and clock and its P4
-  examples were accepted. Split [41f4b452] at close. The P4 independent case and
-  P5 spatial closure remain open. The referee’s extra P4 calculation is CLAIM.
-  X161 review/test_poles.py uses duplicate symbols. X165's referee reproduced the
-  original results after disambiguation. Do not use the helper unmodified for extensions.
-  X165's regularity follow-up ended and was accepted at 12:05. See REVIEW.md
-  for a universal finite order (no numerical threshold), C⁸ for P5 and C⁹ for
-  definite local rotation. C¹ fields remain open. M184’s referee accepts C⁵/C⁶
-  for the definite case, including continuation at C⁶ on the adjacent A≠0 interval.
-  Keep the auxiliary kernel correction at beta=0 for singular cases. Keep the first result and REVIEW_1.md separate at close.
-- X166 accepted for conditional order bounds in a fixed regular disk and uniform
-  vacuum estimates under additional hypotheses. See REVIEW.md for quantifiers,
-  corrected scope and proposed entries. Keep 358b7994 open. The circular QA case
-  with zero transform allows arbitrarily late breaking in actual vacuum fields.
-  M182 reviewed the frozen score at 71e6ad3. Its referee independently confirmed
-  the X166 HSX correction. Use 16 of 38 fresh surfaces (14 pass the calculator guard).
-  Drop the threshold. No held-out benefit established. All numerical evidence is CLAIM.
-- M180 accepted for analytic B on a filling with a QS shell, all pressures. See
-  REVIEW.md for the accumulation result and corrections. Reject both global cylinder
-  examples. X167 verified the proposed replacements. At close repair the disputed
-  scope of [88a3983a] (finite decomposition, determinate symmetric shells). No
-  dependents at risk in revoke --dry-run. X166 and M181 do not use it.
-  User suggested stating vacuum finiteness on compact subsolids. Include the outer
-  boundary and axis hypotheses from [ff4c5d30] and the open flat-label exception.
-- The user authorized filling the four slots as available from the six recommendations
-  on 13 Dec. Use Astra persistent for long hard questions, Fable 5.2 xhigh for hard
-  research and Opus xhigh for routine work. Queue fresh Astra xhigh referees.
-  X166, M182 and X167 got 16 minutes back for system sleep at 13:35. See LANES.md.
-  M183 reviewed. Accepted vacuum pair exclusions in the single-chart harmonic-morphism
-  class and selection criterion. Resolve the rational part of fed719ab and c9eb1d1c at
-  close per REVIEW.md. Correct the rapid-spin exceptions. The general fibres.md
-  proposal is CLAIM. No isolated pair constructed.
-  X167's referee accepted a filled QA interval with nonzero shear and a fixed-boundary
-  family (2.a, 2.c, same-helicity 2.b, 3 and 3.a). Outward loss on a separate rational
-  plateau, nonanalytic, vacuum core. Update 3899a3d5, 9e00924f, 5d304aae and
-  OPEN_QUESTIONS at close. Keep QH with shear [6b43c62c] open. M183 notified.
-  Both replacement cylinder examples accepted. Keep M180's originals rejected.
-  X168 accepted at rank zero including flat primitives. Combined 6 locally at
-  ranks zero and two, 64 locally in all ranks and 520 globally. User wants no
-  more regularity work. Keep the smooth theorem central.
-  M185 dropped after first test and short review. Keep b99627ae open. The helix route
-  fails for the regular limit. Claims on genuine meetings and local finiteness in
-  M185/REVIEW.md require a new check. Both original scans timed out.
-  All R23 lanes and their referees finished. User requested closure. Follow
-  rules/close, last merge 39eeb1f. Update the numbered questions concisely.
-  The cluster login expired on sleep. Last comparator confirmation at 13:34.
-- M186 accepted both primitive-line and rotation continuation at isolated
-  infinite-order joins. Combine with M181 for the strengthened angular filling
-  theorem allowing isolated isodynamic tori. See M186/REVIEW.md for the exact
-  scope, reduced degree-37 coefficient and translation-invariance correction.
-  Accumulating isodynamic levels remain open. No graph change until close.
-- M180 and M181 used the explicit claude-fable-5-2 pin and fresh Astra xhigh referees.
-  Sandbox Python fallback installed in swarm/.state/claude-python. See HOWTO.
-- Keep proposals in rounds/R23/LANES.md. X165 resolved the fourth R22 proposal. Revisit closure at P5.
-  The comparator remains on the watch list.
+- All ten research or review lanes and their fresh referees finished. M185 was a
+  brief and a short referee only. X165 has two sessions with separate reviews.
+  No open R23 computations. Agent assignments and next proposals are in LANES.md.
+  The R23 launch authorization is complete.
+- R22 [9bf982ee] answers Question 1 for smooth full angular fillings at arbitrary
+  pressure. R23 adds isolated isodynamic exceptions (M181, M186), including
+  infinite transverse order. Arbitrary accumulations and intervals are separate.
+  For the proof, see X165's common projection and X168's short zero-Hessian
+  argument (swarm/X168/short.md, C¹⁶ variant, reviewed in X168/REVIEW.md).
+  M184 and X168 give sufficient finite orders within their scopes.
+- X167 answers 2.a positively in smooth MHD and 2.c negatively. A sheared QA
+  pressure interval in a nonaxisymmetric filling gives same-helicity pairs for
+  2.b. Loss of rotation is farther out, on a constant rational band. The field
+  is nonanalytic at the join. Fixed-boundary families have arbitrary finite rank
+  through one solution. M180 gives analytic-field rigidity for a shell.
+  X167 checks the replacement cylinders proposed by M180's referee.
+  M180's original examples were rejected.
+- Two isolated tori and sheared QH are open. M183 gives partial pair exclusions.
+  Its referee's stronger fibres.md requires another check. P5 closure with
+  nonzero pressure slope remains open. M185's short review supersedes the
+  brief's interpretation of the timed-out scans.
+- X166's fourth-order vacuum bounds require the stated disk or uniform sampling
+  hypotheses. Zero-transform circular QA can break arbitrarily late. On the
+  numerical design question M182 and X166 found no established held-out gain
+  for the frozen response score. Use 16 of 38 fresh surfaces after the HSX
+  correction, 14 with the calculator's original guard.
+- Preserve the numbered questions in OPEN_QUESTIONS.md and keep status notes
+  concise. For publication of (N), separate the one-point vacuum theorem
+  [2f15dd88] from the resonant-axis theorem [c6388bb6] and the shell and
+  accumulation theorem [ff4c5d30]. The vacuum finiteness statement on compact
+  subsolids needs the axis and outer boundary conditions in X140's review.
+- X161 review/test_poles.py uses duplicate symbols. See X165 REVIEW_1 for
+  disambiguation before reuse. Singular 4.4.1 saturation caution in HOWTO.
 
 ## Round 22
 
-- All fifteen lanes and their independent reviews are complete. X163 was a reserve
-  brief only. No outstanding R22 computations. The R20 comparator is still running.
-  S6 and Q5 are in rounds/R22/strategy. Corrections to the quartic coefficient and
-  smooth multiplier are in strategy.tex.
-- The reviewed answer to Question 1 is yes for smooth nested angular fillings.
-  See swarm/X162/proof.md, its review and swarm/X164/REVIEW.md. No pressure
-  variation required, including general force-free fields. The proof uses exact
-  computer algebra. It is independent of (N) and recovers (N) by either of the
-  routes in swarm/X164/vacuum.md, including its one-point, C¹ witness version.
-  This is distinct from the Lean proof of (N).
 - Reviewed results in rounds/R22/RESULTS.md, RESULTS_REVIEW.md and STATUS.md.
-  The graph records the angular theorem [9bf982ee] and project goal [8ecf4f4c] as proved.
-- See rounds/R22/LANES.md for proposals. Interior QS shells with current remain open
-  (Question 2.a). Keep separate from full angular fillings and vacuum shells.
-- Singular 4.4.1 saturation caution in HOWTO and X152 review. M178 review warns
-  about false closure flags. No accepted fact withdrawn.
-- The user is preparing a publication of (N). Separate the independent resonant-axis result
-  [c6388bb6] from the vacuum shell and accumulation theorem [ff4c5d30]. The latter's short proof
-  uses (N). See X140 REVIEW for the longer proof's corrections. Neither R21 result is a Lean proof.
-- The single-torus examples are recorded in [99f4cd15], [a808ac75], [987793c5], [8f47a28f] and
-  [d4dd018b]. The angular definition includes resonance even where a finite two-term coefficient
-  fails. Exact transverse QH at nonzero shear [6b43c62c] remains open. Two nested pressure tori [9e00924f] also remain open.
+  See X162/proof.md, X162/REVIEW.md and X164/REVIEW.md. The proof uses exact
+  computer algebra and is independent of (N). X164/vacuum.md recovers (N),
+  including its one-point C¹ witness version. This is distinct from Lean.
+  S6 and Q5 are in rounds/R22/strategy, with corrections in strategy.tex.
+- R21 single-torus examples are recorded in [99f4cd15], [a808ac75], [987793c5],
+  [8f47a28f] and [d4dd018b]. Angular QS allows resonance even where a finite
+  two-term coefficient fails. Exact QH at nonzero shear [6b43c62c] remains open.
 
-## The comparator on QS.N (running)
+## The comparator on QS.N (status unverified)
 
 - The user (12 Dec): one `lake comparator --paranoid` job on the cluster: **32790516**, `mit_preemptable`, 48 h, 8
   cores, 300G, fast nodes only. Started 12 Dec 10:58 on node3612; preempted about 12:29 and requeued by Slurm
-  (Restarts=1); running again from scratch since 12:35 on node2437 (13 Dec 10:06, lean4lean). A preemption restarts
+  (Restarts=1); restarted at 12:35 on node2437 (lean4lean seen 13 Dec 10:06, still running at 13:34). A preemption restarts
   all six kernels and the 48 h. If it keeps being preempted, ask the user (another partition, or parallel jobs, one
   kernel each, below). Exit 0 = all six kernels (Lean paranoid, lean4lean,
   nanoda, con-leche, con-ron, Lean default, one after another) accept `QS.N.proof` against the frozen statement with
@@ -135,7 +103,7 @@ Round files through R22 are frozen.
 
 ## Cluster
 
-- Our jobs: only 32790516. On scratch (`~/orcd/scratch/orch/`): `lean_X134f` (the base Lean build cache), `mhd` (the
+- Last known job 32790516, status unverified after 13:34 on 13 Dec. On scratch (`~/orcd/scratch/orch/`): `lean_X134f` (the base Lean build cache), `mhd` (the
   checkout), `mhd_m85a`, `mhd_m85c`, `final_tmp`, `out`, `gpool`, `in`. In home: `~/lean/final_dc8f180/`,
   `~/lean/mathlib_base` (home quota 195 GB, 1M files; about 65 GB, 407k used).
 - Scratch's quota is a file count (about 1M). A lane's Lean cluster worktree: lean-only, its build hard-linked from
@@ -160,9 +128,7 @@ Round files through R22 are frozen.
   writer. Lean briefs do not.
 - Always queue a fresh Astra xhigh referee at lane completion. Use `swarm/ORCH/launch_research.sh` for new
   main-checkout research lanes. See HOWTO for other launches and resumes.
-- The overnight R22 authorization covered work toward that round's aim. The two
-  approved Opus assignments were M178 and M179. Freezes and reopening frozen rows
-  need the user's go.
+- Freezing a lane and reopening a frozen row need the user's go.
 - Memory shares follow what is free (`free -m`); `swarm.slice` caps all runs at about 9 GB together. Checks over
   about 8 GB go to the cluster.
 - Codex lane prompts say only what the lane's rules do not. Watch the Codex usage: on 11 Dec the account hit its
