@@ -1,4 +1,4 @@
-STATUS 04:32 | now: reusable lemmas for 02 | since last: sign_const_of_family (one orientation sign along a joint family), result.md with flow_smooth verbatim; check PASS | next: final check, sync
+STATUS 04:33 | now: done; result.md final | since last: all 01 parts proved except named general lemma QS.JointBoozer.flow_smooth (M198); witness proved; lemmas for 02 (action vector, orientation sign, orbit smoothness, frame identities); check PASS on last commit | next: none (waiting for M198's flow_smooth to close 01)
 # M196 notes
 
 Plan (see result.md at the end):
