@@ -1,4 +1,4 @@
-STATUS 15:20 | now: coefficient layer MomentFieldCoefSeries (true Puiseux coefficients by approximation in t, t^e z = 1) | since last: read brief, M227 result/reviews, M222 library | next: derivations/chain rule, assembly, named Hensel lemma
+STATUS 15:26 | now: proving the named lemma exists_unramified_root (Hensel) | since last: exists_puiseux_coef proved except for exists_unramified_root (commit 3ba781f); modules MomentFieldCoefSeries/Assemble/Data | next: Hensel step, check.sh, result.md
 
 # M234 notes
 
