@@ -12,6 +12,7 @@ import QS.Proofs.CoreActionCongr
 import QS.Proofs.CoreActionDense
 import QS.Proofs.CoreActionAxis
 import QS.Proofs.CoreActionOpen
+import QS.Proofs.CoreActionRatio
 import QS.Proofs.CoreActionPrimitive
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Mul
@@ -327,7 +328,7 @@ theorem exists_core_extension :
   have hV := isOpen_diff_core hF
   obtain ⟨⟨F₀, hax⟩, -⟩ := QS.AxialStrength.proof U Γ B p s I hF Φ K Ψ A a hR
   obtain ⟨N₁, ρ, R, hN₁, hΓN₁, hN₁U, hρ, hρR⟩ :=
-    exists_core_ratio_primitive U Γ B p s I hF Φ K Ψ A a hR
+    exists_core_ratio_primitive hF hR
   obtain ⟨N₂, Ã, hN₂, hΓN₂, -, hÃ, hÃA, γ, L, hγ, hrange, hder, hnorm⟩ :=
     exists_core_pairing_extension U Γ B p s I hF Φ K Ψ A a hR
   have hNo : IsOpen (N₁ ∩ N₂) := hN₁.inter hN₂

@@ -4,6 +4,7 @@ public import QS.Statements.CoreActionExtension
 import QS.Proofs.AxialStrength
 import QS.Proofs.RegularActionReverse
 import QS.Proofs.CoreActionOpen
+import QS.Proofs.CoreActionRatio
 import QS.Proofs.CoreActionCongr
 import QS.Proofs.CoreActionDense
 import QS.Proofs.CoreActionCore
@@ -25,7 +26,7 @@ public theorem QS.CoreActionExtension.proof : QS.CoreActionExtension := by
   intro U Γ B p s I hF Φ K Ψ A a hR
   obtain ⟨⟨F₀, hax⟩, -⟩ := QS.AxialStrength.proof U Γ B p s I hF Φ K Ψ A a hR
   obtain ⟨N, ρ, R, hN, hΓN, hNU, hρ, hρR⟩ :=
-    exists_core_ratio_primitive U Γ B p s I hF Φ K Ψ A a hR
+    exists_core_ratio_primitive hF hR
   have hρd : ∀ y ∈ N \ Γ, A (s y) ≠ 0 ∧ fderiv ℝ ρ y = (a (s y) / A (s y)) • fderiv ℝ s y :=
     fun y hy => ⟨(hρR y hy).1, ratio_fderiv hF hN hΓN hNU hρ hρR y hy⟩
   obtain ⟨Φ', K', Ψ', hΦ, hK, hΨ, hA, hP⟩ :=
