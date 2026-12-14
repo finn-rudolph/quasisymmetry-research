@@ -3,6 +3,7 @@ module
 public import QS.Lib.MomentFieldOrder
 public import QS.Lib.MomentFieldDeriv
 public import Mathlib.RingTheory.Algebraic.Basic
+import QS.Lib.MomentFieldPowerPlace
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
@@ -15,9 +16,9 @@ terms by the power rule `D f = (ord f) u f + (order ≥ ord f - θ + σ)`, where
 `σ > 0`. At a place of a function field of one variable over `ℂ` with local parameter `τ`
 (`ord τ = σ`), `u = Dτ/(σ τ)`: writing `f = Σ a_k τ^k` (residue field `ℂ`), `D = Dτ · d/dτ`.
 
-* `exists_power_rule` (open): such data exist for any order of `K` trivial on `ℝ(i)` and
-  nontrivial on a finitely generated field `L ∋ i` closed under `D`, algebraic over `ℝ(i, z)`
-  with `D z ≠ 0`.
+* `exists_power_rule` (proved, lane M221, `MomentFieldPower*`): such data exist for any order of
+  `K` trivial on `ℝ(i)` and nontrivial on a finitely generated field `L ∋ i` closed under `D`,
+  algebraic over `ℝ(i, z)` with `D z ≠ 0`.
 * Consequences: `IsPowerRule.ord_deriv` (exact order `ord f - θ` if `ord f ≠ 0`),
   `IsPowerRule.ordGe_deriv` (`D` lowers lower bounds by `θ`), `IsPowerRule.ordGe_deriv_unit`.
 
@@ -48,9 +49,11 @@ local parameter `τ`, `σ = ord τ`, `u = Dτ/(στ)`, `θ = -ord u` the power r
 Finite generation is needed: on the Puiseux field `⋃ₙ ℂ(z^{1/n})` with `D = d/dz` at `z = 0`,
 `f = z^a + z^{a + 1/n}` gives `D f - a f/z` of order `ord f - 1 + 1/n`, so no `σ > 0` is uniform.
 
-Open. Needs: residue field `ℂ` and discreteness for places of function fields of one variable
-over `ℂ`, completion `ℂ((τ))`, unique extension of derivations along separable algebraic
-extensions. -/
+Proved (lane M221, `exists_power_rule_data` in `MomentFieldPowerPlace`), without completions:
+discreteness from the degree bound `[L : ℝ(i, t)] < ∞`, residue field `ℂ`, and the continuity
+`ord (D g) ≥ ord (D τ)` for `ord g = 0` from a separable relation of `g` over `ℝ(i, τ)` and
+approximations of `g` by polynomials in `τ` (`ordGe_deriv_of_relation`). Closure of `L` under `D`
+enters only as the field `closed`. -/
 theorem exists_power_rule [CharZero K] {D : K → K} (hD : IsRealDeriv D) {I : K} (hI : I ^ 2 = -1)
     (hDI : D I = 0) {L : IntermediateField ℝ K} (hIL : I ∈ L)
     (hfg : ∃ S : Set K, S.Finite ∧ L = IntermediateField.adjoin ℝ S) (hcl : ∀ f ∈ L, D f ∈ L)
@@ -60,8 +63,10 @@ theorem exists_power_rule [CharZero K] {D : K → K} (hD : IsRealDeriv D) {I : K
     {ord : K → ℚ} (ho : IsOrder ord)
     (hk : ∀ c ∈ IntermediateField.adjoin ℝ ({I} : Set K), c ≠ 0 → ord c = 0)
     (hnt : ∃ f ∈ L, f ≠ 0 ∧ ord f ≠ 0) :
-    ∃ (u : K) (θ σ : ℚ), IsPowerRule ord D L u θ σ :=
-  sorry
+    ∃ (u : K) (θ σ : ℚ), IsPowerRule ord D L u θ σ := by
+  obtain ⟨u, θ, σ, h1, h2, h3, h4⟩ :=
+    exists_power_rule_data hD hI hDI hIL hfg hzL hDz halg ho hk hnt
+  exact ⟨u, θ, σ, hcl, h1, h2, h3, h4⟩
 
 namespace IsPowerRule
 
