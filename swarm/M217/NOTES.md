@@ -1,4 +1,4 @@
-STATUS 11:30 | now: full check.sh | since last: 11 and its witness compile; witness axioms clean; main depends only on 09/10 sorry via zeroHessianCircle_of(08,09,10) | next: check, dependency table, result.md
+STATUS 11:40 | now: done | since last: check.sh PASS at 14314e5; 11 = zeroHessianCircle_of(08,09,10), open only through 09 sorry and 10 four lemmas; witness proved | next: none
 
 # M217 notes
 
