@@ -1,4 +1,4 @@
-STATUS 13:20 | now: R21 final step (derivative identity under Riccati, smooth ring of PressureRowModelRing) | since last: RankDiskSources (b=0 source coefficients), RankDiskRecenter stages 1-4: w, n, l of before 2 and curl_two_one (R21 = -2K n20' + K Hu11 - 2K(h+s')n11 + 4w02 - 2n02'/K + j/K) | next: Rep transfer to smooth J, then result
+STATUS 13:45 | now: profiling RankDiskRecenter (13 min build), then result.md | since last: FreeIdentitiesOn fully proved (recentered via smooth ring + tilt law); physical: regular, periodic, free proved; tilt law reduced to row 1 0 = 0 (any b); V selection and L time law proved from Reconstructed + rows | next: open only exists_gauged_disk, row_one, reconstructed, rows
 # M225 notes
 
 Plan: 12 = (physical existence ∧ HasRows) ∧ (free identities on Data).
@@ -25,3 +25,12 @@ Plan: 12 = (physical existence ∧ HasRows) ∧ (free identities on Data).
 - w₂: (-L/2K, K(h+s')/2, KL/2). n₂ with w-atoms; l₂₁₁ = 1 + 2 n₂₂₀, l₂₀₂ = n₂₁₁/2 (exact, no K).
 - `curl_two_one`: E₂(before 2)₁₁ - 2 E₁(before 2)₀₂ = -2K n20' + K Hu11 - 2K(h+s')n11 + 4w02 - 2n02'/K + j/K.
 - Build time of the module ≈ 13 min (stage 4 simp/field_simp); acceptable, optimise only if needed.
+
+## 13:45 state
+- Free identities: proved (RankDiskFree <- RankDiskChange, RankDiskRiccati <- RankDiskRecenter <- RankDiskSources <- RankDiskJet <- RankDiskOrder).
+- Physical (RankDiskPhysical): proved central, regular, periodic, free (RankDiskAxis, RankDiskFrenet),
+  riccati from row_one (RankDiskTilt: row 1 0 = K(s' + h + b(s²+K⁻²)) + 2(τ-I) for any b),
+  transverse from Reconstructed.binormal (RankDiskSelect.coeff_shape_four_L; no InV needed),
+  binormal from rows (row_zero_of_b).
+- Open: exists_gauged_disk (construction), row_one (degree-one row), reconstructed, rows (m = 2..4).
+- check.sh PASS at d246efe.
