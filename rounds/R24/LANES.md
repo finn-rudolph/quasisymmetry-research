@@ -43,8 +43,6 @@ M249 reserved for [the nonzero pairing in 33](../../swarm/M249/BRIEF.md), Opus x
 
 M250 reserved for [the zero pairing in 34](../../swarm/M250/BRIEF.md), Opus xhigh.
 
-M251 reserved for [the two final moment equations in 09](../../swarm/M251/BRIEF.md) after M242 and M243, Opus xhigh.
-
 Next free IDs: M252 (Claude), X187 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
@@ -132,3 +130,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M246 | the definite Boozer disk | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-14 16:51, 5 h | RUNNING. [Brief](../../swarm/M246/BRIEF.md). Construct the normalized disk for 17 on the given small leaves. |
 | M247 | variation identities for 37–39 | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 17:11, 5 h | RUNNING. [Brief](../../swarm/M247/BRIEF.md). Prove the shared differential identities for an arbitrary fixed comparison rotation. |
 | M248 | planar winding for 42 | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 17:32, 5 h | RUNNING. [Brief](../../swarm/M248/BRIEF.md). Prove the planar meridian lemma and complete preferred helicity. |
+| M251 | the last two moment equations in 09 | worktree, Opus xhigh, 4-5, 4 GB | 2026-12-14 17:46, 5 h | RUNNING. [Brief](../../swarm/M251/BRIEF.md). Use both inputs and check the complete implications for 09 and 11. |
