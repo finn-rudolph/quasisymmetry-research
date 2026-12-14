@@ -293,7 +293,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   passed job 33098738, merged at 3225e03.
   Replay of both 09 and 39 quartic examples in job 33099653.
 
-- M238 accepted f90418e. Integration pending at d73eaea. PreferredPlane_meridian
+- M238 accepted f90418e. Combined at 6bac875,
+  checking in job 33099683. PreferredPlane_meridian
   remains for 42. The review checks the planar proof and winding change.
 
 - M239 reserved for 43–44, M240 for 32, M241 for 40. Check that 39 remains independent of 40 and that 35 remains independent of 40–41.
@@ -312,7 +313,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M240 started 2026-12-14 15:58 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. the resonant band in 32. Prove the fixed line, current and pressure conclusions throughout a connected open band.
 
-- M241 assembled 40 from 06, 08, 32, 33, 36–39 at 7725c75. Integration pending at 5a6a5f1.
+- M241 assembled 40 from 06, 08, 32, 33, 36–39 at 7725c75. Combined at 6bac875,
+  checking in job 33099683.
   Avoid imports of CircleTube from its six remaining inputs.
 
 - M247 reserved for the variation identities shared by 37–39. M248 reserved
