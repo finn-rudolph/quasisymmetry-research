@@ -87,7 +87,8 @@ theorem IsRealDeriv.minpoly_coeff_eq (hD : IsRealDeriv D)
   rw [hP, minpoly.aeval, hD.zero, ← hP,
     sum_over_range _ (fun n => by simp [hD.zero]), ← hn] at e
   have hQx : aeval x Q = 0 := by
-    have hSx : aeval x S = r * ∑ i ∈ Finset.range (n + 1), D (algebraMap M F (P.coeff i)) * x ^ i := by
+    have hSx : aeval x S =
+        r * ∑ i ∈ Finset.range (n + 1), D (algebraMap M F (P.coeff i)) * x ^ i := by
       rw [hS, map_sum, Finset.mul_sum]
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [map_mul, aeval_C, map_pow, aeval_X, IntermediateField.algebraMap_apply, hδ,

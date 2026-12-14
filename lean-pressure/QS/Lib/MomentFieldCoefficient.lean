@@ -63,7 +63,8 @@ theorem natCast_mul_sqrt_two_half_ne {n : ℕ} (hn : 0 < n) (ε s m : ℤ) (hε 
     apply (algebraMap ℝ F).injective
     simpa using h
   rcases hε with rfl | rfl
-  · exact natCast_mul_sqrt_two_ne_intCast hn (2 * (m - n * s)) (by push_cast; linear_combination 2 * h')
+  · exact natCast_mul_sqrt_two_ne_intCast hn (2 * (m - n * s))
+      (by push_cast; linear_combination 2 * h')
   · exact natCast_mul_sqrt_two_ne_intCast hn (-2 * (m - n * s))
       (by push_cast; linear_combination -2 * h')
 

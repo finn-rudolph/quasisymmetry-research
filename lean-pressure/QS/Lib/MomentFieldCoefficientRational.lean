@@ -59,7 +59,8 @@ variable {F : Type*} [Field F] [Algebra ℝ F] {D : F → F}
 /-- The derivative of `p(z)` for `p` with coefficients in any `F`-algebra `A`. -/
 theorem IsRealDeriv.aeval_eq_sum (hD : IsRealDeriv D) {A : Type*} [CommRing A] [Algebra A F]
     (p : A[X]) (z : F) :
-    D (aeval z p) = p.sum (fun n a => D (algebraMap A F a) * z ^ n) + aeval z (derivative p) * D z := by
+    D (aeval z p) =
+      p.sum (fun n a => D (algebraMap A F a) * z ^ n) + aeval z (derivative p) * D z := by
   induction p using Polynomial.induction_on' with
   | add p q hp hq =>
     rw [map_add, hD.add, hp, hq, derivative_add, map_add, Polynomial.sum_add_index]

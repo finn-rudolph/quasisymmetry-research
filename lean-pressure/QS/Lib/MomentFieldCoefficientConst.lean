@@ -23,7 +23,8 @@ coefficient field). This file removes that hypothesis:
   `deriv_eq_zero_of_deriv_mul_deriv` (`(r B')' = 0` forces `B' = 0`), and the rational exponent
   `exists_rat_of_deriv_eq_zero`;
 * the leading coefficients of X156 (9): `affine_of_mul_deriv_deriv_eq_zero` (`c = 0`: `G = s + t r`,
-  `J = s t`) and `coeff_of_sq_eq` (`G² = -4 c r`: `r G G'' = c`, `J = 0`).
+  `J = s t`) and `coeff_of_sq_eq` (`G² = -4 c r`: `r G G'' = c`, `J = 0`), combined in
+  `leading_coeff_alternatives`; `sq_ne_mul_of_mem_adjoin`: the square-root shape is not in `k(r)`.
 
 Nothing here depends on a physical example.
 -/
@@ -211,6 +212,38 @@ theorem IsRealDeriv.coeff_of_sq_eq [hK : CharZero F] (hD : IsRealDeriv D) {r G c
   have e4 : r * G * D (D G) = c := by linear_combination r * e2 + e3
   refine ⟨e4, ?_⟩
   linear_combination e4 + e1 / 2 + e3
+
+/-- The square-root shape is not rational: no `g ∈ k(r)` has `g² = c r` with `c ∈ k`, `c ≠ 0`
+(otherwise `r g' = g/2`, and `1/2` would be an integer by `exists_int_of_mul_deriv_eq_mul`). -/
+theorem IsRealDeriv.sq_ne_mul_of_mem_adjoin [hK : CharZero F] (hD : IsRealDeriv D)
+    (hk : ∀ c ∈ k, D c = 0) {r : F} (hr : D r = 1) {g : F}
+    (hg : g ∈ IntermediateField.adjoin k {r}) {c : F} (hc : c ∈ k) (hc0 : c ≠ 0) :
+    g ^ 2 ≠ c * r := by
+  intro h
+  have hr0 : r ≠ 0 := by
+    rintro rfl
+    rw [hD.zero] at hr
+    exact zero_ne_one hr
+  have hg0 : g ≠ 0 := by
+    rintro rfl
+    exact mul_ne_zero hc0 hr0 (by rw [← h]; ring)
+  have e1 : 2 * g * D g = c := by
+    have := congrArg D h
+    rw [hD.sq, hD.mul, hk c hc, hr] at this
+    linear_combination this
+  have e2 : r * D g = (2 : F)⁻¹ * g := by
+    have h3 : g * (2 * (r * D g)) = g * g := by linear_combination r * e1 - h
+    have h4 := mul_left_cancel₀ hg0 h3
+    linear_combination h4 / 2
+  have hhalf : (2 : F)⁻¹ ∈ k := inv_mem (by simp)
+  obtain ⟨m, hm⟩ := hD.exists_int_of_mul_deriv_eq_mul hk hr hg hg0 (β := ⟨_, hhalf⟩) e2
+  have hm' : (2 : F)⁻¹ = m := by simpa using congrArg Subtype.val hm
+  have h1 : ((2 * m : ℤ) : F) = ((1 : ℤ) : F) := by
+    push_cast
+    rw [← hm']
+    norm_num
+  have h2 : (2 * m : ℤ) = 1 := Int.cast_injective h1
+  omega
 
 /-- **X156 (9), the two leading shapes.** Let `G ≠ 0` be algebraic over `k(r)` (`G = D(r)`, the
 leading coefficient of `Y`) with `(r G G'')' = 0` (`A_{2ℓ}` constant), and

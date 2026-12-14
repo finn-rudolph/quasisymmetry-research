@@ -18,7 +18,8 @@ open scoped LaurentSeries
 
 /-- The coordinate `X` of `ℂ⸨X⸩` has derivative `1`. -/
 theorem laurent_deriv_X :
-    LaurentSeries.derivative ℂ (V := ℂ) (HahnSeries.ofPowerSeries ℤ ℂ PowerSeries.X : ℂ⸨X⸩) = 1 := by
+    LaurentSeries.derivative ℂ (V := ℂ)
+      (HahnSeries.ofPowerSeries ℤ ℂ PowerSeries.X : ℂ⸨X⸩) = 1 := by
   rw [derivative_ofPowerSeries, PowerSeries.derivative_X, map_one]
 
 /-- (ii) in `ℂ⸨X⸩`: an algebraic function `f` of `X` with `X f' = c` constant has `c = 0`. -/
