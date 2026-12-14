@@ -1,0 +1,2 @@
+p 1 checks 72 matrix margin 1e-6, initial bound and slopes OK
+p 2 checks 76 matrix margin 1e-6, initial bound and slopes OK
