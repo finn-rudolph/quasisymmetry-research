@@ -33,8 +33,8 @@ open scoped ContDiff Topology
 variable {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {Φ : ℝ → E3 → E3}
   {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ} {F₀ A₀ Ψ₀ ε δ' : ℝ} {d : BoozerDisk}
 
-theorem boozerChart_withFlux (h : IsBoozerChart U Γ B p Φ d) (hδ0 : 0 < δ') (hδ : δ' ≤ d.δ) :
-    IsBoozerChart U Γ B p Φ (withFlux d δ') where
+theorem orientedChart_withFlux (h : IsOrientedChart U Γ B p Φ d) (hδ0 : 0 < δ') (hδ : δ' ≤ d.δ) :
+    IsOrientedChart U Γ B p Φ (withFlux d δ') where
   flux_pos := hδ0
   g_pos := h.g_pos
   smooth := h.smooth.mono (domain_withFlux_subset hδ)
@@ -57,7 +57,7 @@ theorem boozerChart_withFlux (h : IsBoozerChart U Γ B p Φ d) (hδ0 : 0 < δ') 
 /-- `ε w(0) > 0`, from the definite Hessian of the primitive on the core. -/
 theorem speed_zero_sign (hF : IsAngularFilling U Γ B p s I)
     (hC : HasCoreData U Γ B p s I Φ K Ψ A a F₀ A₀ Ψ₀) (hsig : HasPrimitiveSignature Γ K Ψ 2 ε)
-    (h : IsBoozerChart U Γ B p Φ d) : 0 < ε * d.w 0 := by
+    (h : IsOrientedChart U Γ B p Φ d) : 0 < ε * d.w 0 := by
   have hE := hF.equilibrium
   have hδ := h.flux_pos
   have hm0 : ((0, 0) : ℝ × ℝ × ℝ) ∈ d.domain := axis_mem_domain hδ 0
@@ -192,7 +192,7 @@ theorem speed_zero_sign (hF : IsAngularFilling U Γ B p s I)
 /-- On a smaller flux interval the speed has no zero. -/
 theorem exists_local_chart (hF : IsAngularFilling U Γ B p s I)
     (hC : HasCoreData U Γ B p s I Φ K Ψ A a F₀ A₀ Ψ₀) (hsig : HasPrimitiveSignature Γ K Ψ 2 ε)
-    (h : IsBoozerChart U Γ B p Φ d) : ∃ d' : BoozerDisk, IsLocalChart U Γ B p Φ d' := by
+    (h : IsOrientedChart U Γ B p Φ d) : ∃ d' : BoozerDisk, IsLocalChart U Γ B p Φ d' := by
   have h0 := speed_zero_sign hF hC hsig h
   have hc : ContinuousWithinAt (fun x => ε * d.w x) d.fluxes 0 :=
     (continuousOn_const.mul (continuousOn_const.mul h.smooth_speed.continuousOn)) 0
@@ -201,7 +201,7 @@ theorem exists_local_chart (hF : IsAngularFilling U Γ B p s I)
   obtain ⟨η, hη, hball⟩ := Metric.mem_nhdsWithin_iff.1 hev
   have hδ' : 0 < min η d.δ := lt_min hη h.flux_pos
   refine ⟨withFlux d (min η d.δ),
-    { toIsBoozerChart := boozerChart_withFlux h hδ' (min_le_right _ _), transverse := ?_ }⟩
+    { toIsOrientedChart := orientedChart_withFlux h hδ' (min_le_right _ _), transverse := ?_ }⟩
   intro x hx hw
   have hxb : x ∈ Metric.ball (0 : ℝ) η ∩ d.fluxes := by
     refine ⟨?_, hx.1, lt_of_lt_of_le hx.2 (min_le_right _ _)⟩
