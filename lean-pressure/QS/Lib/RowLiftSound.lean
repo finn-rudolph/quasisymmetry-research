@@ -1,0 +1,112 @@
+module
+
+public import QS.Lib.CertDeriv
+import Mathlib.Tactic.Ring
+
+/-! M190, pilot G (companion 19). The meaning of the generated reduced-row certificates
+(`lean-pressure/gen/rowlift_cert.py`, files `QS/Lib/RowLift*`).
+
+A certificate for a reduced row of X151 consists of jets `J(l, j)` and a list of pairs whose products sum to
+zero. Here:
+- `suppOk`: a kernel check that every variable of a code lies in a given list;
+- `derivStep`: if `checkDeriv 0 0 rates P Q` and the variables of `P` are rate variables or constants, then
+  `eval Q = δ (eval P)` for every derivation `δ` with `δ (x v) = eval (rate v)` and `δ (x c) = 0` on the
+  constants. Nothing is assumed about variables that do not occur in `P` (the top of a jet chain);
+- `eval_guard`, `eval_const`: the values of the guard `x a x b - 1` and of a constant. -/
+
+@[expose] public section
+
+namespace QS.RowLift
+
+open QS.Cert
+
+/-- `true` iff `j` is in the list. -/
+def memB (j : ℕ) (l : List ℕ) : Bool :=
+  List.rec (motive := fun _ => Bool) false (fun a _ r => Nat.beq a j || r) l
+
+/-- `true` iff every digit `j < n` of `N` is zero or `j` lies in `allowed`. -/
+def suppAll (allowed : List ℕ) (N : ℕ) (n : ℕ) : Bool :=
+  Nat.rec (motive := fun _ => Bool) true
+    (fun j r => (Nat.beq (Nat.mod (Nat.div N (Nat.pow 256 j)) 256) 0 || memB j allowed) && r) n
+
+/-- `true` iff `N < 256 ^ n` and every nonzero digit of `N` has its index in `allowed`. -/
+def suppOk (allowed : List ℕ) (n N : ℕ) : Bool :=
+  Nat.blt N (Nat.pow 256 n) && suppAll allowed N n
+
+theorem memB_spec {j : ℕ} {l : List ℕ} (h : memB j l = true) : j ∈ l := by
+  induction l with
+  | nil => exact absurd h (by simp [memB])
+  | cons a l ih =>
+    have h' : (Nat.beq a j || memB j l) = true := h
+    rw [Bool.or_eq_true] at h'
+    rcases h' with h1 | h1
+    · rw [Nat.eq_of_beq_eq_true h1]; exact List.mem_cons_self
+    · exact List.mem_cons_of_mem _ (ih h1)
+
+theorem suppAll_spec (allowed : List ℕ) (N : ℕ) :
+    ∀ n, suppAll allowed N n = true → ∀ j < n, digit N j = 0 ∨ j ∈ allowed := by
+  intro n
+  induction n with
+  | zero => intro _ j hj; omega
+  | succ n ih =>
+    intro h j hj
+    have h' : ((Nat.beq (Nat.mod (Nat.div N (Nat.pow 256 n)) 256) 0 || memB n allowed) &&
+        suppAll allowed N n) = true := h
+    rw [Bool.and_eq_true, Bool.or_eq_true] at h'
+    obtain ⟨h1, h2⟩ := h'
+    rcases Nat.lt_succ_iff_lt_or_eq.mp hj with hj | rfl
+    · exact ih h2 j hj
+    · rcases h1 with h1 | h1
+      · exact Or.inl (Nat.eq_of_beq_eq_true h1)
+      · exact Or.inr (memB_spec h1)
+
+/-- Every nonzero digit of `N` has its index in `allowed`. -/
+theorem suppOk_spec {allowed : List ℕ} {n N : ℕ} (h : suppOk allowed n N = true) (j : ℕ)
+    (hj : digit N j ≠ 0) : j ∈ allowed := by
+  have h' : (Nat.blt N (Nat.pow 256 n) && suppAll allowed N n) = true := h
+  rw [Bool.and_eq_true] at h'
+  obtain ⟨hlt, hall⟩ := h'
+  have hlt' : N < 256 ^ n := Nat.blt_eq.mp hlt
+  by_cases hjn : j < n
+  · rcases suppAll_spec allowed N n hall j hjn with h0 | h0
+    · exact absurd h0 hj
+    · exact h0
+  · exfalso
+    apply hj
+    have : N < 256 ^ j := lt_of_lt_of_le hlt' (Nat.pow_le_pow_right (by norm_num) (by omega))
+    simp [digit, Nat.div_eq_of_lt this]
+
+theorem dropVar_zero (j : ℕ) : dropVar 0 j = 0 := by
+  simp [dropVar, digit_zero_left]
+
+variable {A : Type*} [CommRing A]
+
+/-- **One jet step.** The checked derivative of `P` is the value of `δ` at `P`, for every derivation `δ` that
+acts on the rate variables by `rates` and kills the constants. -/
+theorem derivStep (rates : List (ℕ × CPoly)) (consts : List ℕ) (n : ℕ) {P Q : CPoly}
+    (hc : checkDeriv 0 0 rates P Q = true) (hs : suppOk (consts ++ rates.map Prod.fst) n (orAll P) = true)
+    (x : ℕ → A) (δ : Derivation ℤ A A)
+    (hrate : ∀ c ∈ rates, eval x c.2 = δ (x c.1)) (hconst : ∀ j ∈ consts, δ (x j) = 0) :
+    eval x Q = δ (eval x P) := by
+  have h := checkDeriv_sound_supp 0 0 rates P Q hc x δ
+    (fun c hc' => by rw [hrate c hc', dropVar_zero, mono_zero, one_mul]) (fun j hj hd => ?_)
+  · simpa [mono_zero] using h
+  · have hd' : digit (orAll P) j ≠ 0 := by simpa [digit_zero_left] using hd
+    rcases List.mem_append.mp (suppOk_spec hs j hd') with h | h
+    · exact hconst j h
+    · exact absurd h hj
+
+/-- The value of the guard polynomial `x a x b - 1`. -/
+theorem eval_guard (x : ℕ → A) {a b : ℕ} (hab : a ≠ b) :
+    eval x [(-1, 0), (1, 256 ^ a + 256 ^ b)] = x a * x b - 1 := by
+  have hd : digit (256 ^ a) b < 255 := by
+    simp [digit_unit a b, Ne.symm hab]
+  simp only [eval_cons, eval_nil, mono_zero, mono_add_unit x _ b hd, mono_unit]
+  push_cast
+  ring
+
+/-- The value of a constant. -/
+theorem eval_const (x : ℕ → A) (c : ℤ) : eval x [(c, 0)] = c := by
+  simp [mono_zero]
+
+end QS.RowLift

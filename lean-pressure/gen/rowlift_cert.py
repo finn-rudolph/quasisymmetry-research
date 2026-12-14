@@ -1,0 +1,327 @@
+"""M190 pilot G (companion 19). Kernel certificates for X151's guarded eliminations of the reduced disk rows.
+
+A producer only: Lean checks every identity by `decide +kernel` and proves its meaning (QS/Lib/RowLiftSound.lean).
+Run from the repository root:
+
+    swarm/sw run M190 lean-pressure/gen/rowlift_cert.py ORDER [ROWS] [--emit]
+
+ORDER is `natural` (the variable order of swarm/X162/cartesian.py) or `varied` (variables with the most distinct
+exponents in the low digits, for the low-64-bit test of M173). ROWS is a comma list from C,M,N (default C,M,N).
+
+Input: swarm/X162/cartesian.py `raw()` (rows Q2, C32, Q3, C43 of the plateau disk, top 4) and `reduced(width=4)`
+(X151's recipes swarm/X151/row_lifts.txt and drop43.txt). For each reduced row R with base row B and lifts
+(m_i, l_i, j_i) the generator checks the integer identity
+
+    sB * B + sum_i m_i * J(l_i, j_i) - sR * R = g1 * (k*ki - 1) + g2 * (nu*ni - 1)
+
+where J(l, 0) = d_l * row l (cleared of denominators) and J(l, j) = D J(l, j-1) for the derivation D of
+cartesian.py *without* reduction modulo the guards (the guards are D-constants). g1, g2 come from exact division.
+No step trusts Python: Lean rechecks each jet with `checkDeriv` and each identity with `checkSum`.
+"""
+import hashlib
+import math
+import re
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, "swarm/X162")
+import cartesian as X  # noqa: E402
+from flint import fmpq_mpoly, fmpz  # noqa: E402
+
+OUT = Path("lean-pressure/QS/Lib")
+SOURCES = ["swarm/X162/cartesian.py", "swarm/X151/row_lifts.txt", "swarm/X151/drop43.txt"]
+CHUNK = 256
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def den(f):
+    d = fmpz(1)
+    for c in f.coeffs():
+        d = d * c.q // math.gcd(int(d), int(c.q))
+    return int(d)
+
+
+def dfree(f):
+    """The derivation of cartesian.py without reduction."""
+    assert not (f.derivative("T12") or f.derivative("P12"))
+    deg = dict(zip(X.names, f.degrees()))
+    return sum((f.derivative(s) * r for s, r in X.rates.items() if deg[s] > 0), X.zero)
+
+
+def recipes():
+    """(base, [(sign, multiplier, label, order)]) for C, M, N, parsed as cartesian.reduced parses them."""
+    base = Path("swarm/X151")
+    rec = {"C": ("C32", []), "M": ("Q3", []), "N": ("C43", [])}
+    for line in (base / "row_lifts.txt").read_text().splitlines():
+        first, rest = line.split(" ", 1) if " " in line else (line, "")
+        if re.fullmatch("[CM][QC][0-2]", first):
+            label = {"C": "C32", "Q": "Q2"}[first[1]]
+            rec[first[0]][1].append((1, fmpq_mpoly(rest, X.ring), label, int(first[2])))
+    for line in (base / "drop43.txt").read_text().splitlines():
+        h = re.fullmatch(r"([QCM])(1*) (.*)", line)
+        if h:
+            label, j, mult = h[1], len(h[2]), h[3]
+        elif line.startswith("jet "):
+            _, j, mult = line.split(" ", 2)
+            label, j = "Q", int(j)
+        else:
+            continue
+        rec["N"][1].append((-1, fmpq_mpoly(mult, X.ring), label, int(j)))
+    return rec
+
+
+def main():
+    order = sys.argv[1]
+    assert order in ("natural", "varied")
+    rows_wanted = (sys.argv[2] if len(sys.argv) > 2 and not sys.argv[2].startswith("--") else "C,M,N").split(",")
+    emit = "--emit" in sys.argv
+    t0 = time.time()
+    src = X.raw()
+    t1 = time.time()
+    red = X.reduced(src, width=4)
+    t2 = time.time()
+    print(f"cartesian raw {t1 - t0:.1f} s, reduced {t2 - t1:.1f} s")
+    rows = dict(src)
+    rows.update({"Q": src["Q2"], "C": red["C"], "M": red["M"], "N": red["N"]})
+    alias = {"Q": "Q2"}  # the reduced row Q is the raw row Q2
+    rec = {r: v for r, v in recipes().items() if r in rows_wanted}
+
+    # jets: label -> max order needed
+    need = {}
+    for r, (b, terms) in rec.items():
+        need.setdefault(b, 0)
+        need.setdefault(r, 0)
+        for _, _, l, j in terms:
+            l = alias.get(l, l)
+            need[l] = max(need.get(l, 0), j)
+    scale = {l: den(rows[l]) for l in need}
+    jets = {}
+    for l, top in need.items():
+        jets[(l, 0)] = rows[l] * scale[l]
+        for j in range(1, top + 1):
+            jets[(l, j)] = dfree(jets[(l, j - 1)])
+    t3 = time.time()
+    print(f"jets {t3 - t2:.1f} s:", {f"{l}_{j}": len(f) for (l, j), f in sorted(jets.items())})
+
+    G1 = X.g["k"] * X.g["ki"] - 1
+    G2 = X.g["nu"] * X.g["ni"] - 1
+    certs = {}
+    for r, (b, terms) in rec.items():
+        ms = [(sg * m / scale[alias.get(l, l)], alias.get(l, l), j) for sg, m, l, j in terms]
+        S = 1
+        for d in [scale[b], scale[r]] + [den(m) for m, _, _ in ms]:
+            S = S * d // math.gcd(S, d)
+        pairs = [(X.ring.constant(S // scale[b]), (b, 0))]
+        pairs += [(m * S, (l, j)) for m, l, j in ms]
+        pairs.append((X.ring.constant(-(S // scale[r])), (r, 0)))
+        F = sum((m * jets[key] for m, key in pairs), X.zero)
+        g1, r1 = divmod(F, G1)
+        g2, r2 = divmod(r1, G2)
+        assert r2 == 0, (r, len(r2))
+        assert F == g1 * G1 + g2 * G2
+        assert all(c.q == 1 for m, _ in pairs for c in m.coeffs())
+        assert all(c.q == 1 for g in (g1, g2) for c in g.coeffs())
+        certs[r] = dict(S=S, pairs=pairs, g1=-g1, g2=-g2)
+        print(f"{r}: S={S} pairs={len(pairs)} mult terms={sum(len(m) for m, _ in pairs)} "
+              f"g1={len(g1)} g2={len(g2)} product terms<={sum(len(m) * len(jets[k]) for m, k in pairs)}")
+    t4 = time.time()
+    print(f"certificates {t4 - t3:.1f} s")
+
+    # differentiated polynomials, rates and constants
+    diffd = [(l, j) for (l, j) in jets if j < need[l]]
+    vars_diff = set()
+    for key in diffd:
+        vars_diff |= {s for s, e in zip(X.names, jets[key].degrees()) if e > 0}
+    rate_vars = sorted(vars_diff & set(X.rates), key=X.names.index)
+    const_vars = sorted(vars_diff - set(X.rates), key=X.names.index)
+    allpolys = list(jets.values()) + [X.rates[s] for s in rate_vars]
+    for c in certs.values():
+        allpolys += [m for m, _ in c["pairs"]] + [c["g1"], c["g2"]]
+    allpolys += [G1, G2]
+    used = set()
+    for f in allpolys:
+        used |= {s for s, e in zip(X.names, f.degrees()) if e > 0}
+    assert "u" not in used and "v" not in used
+    natural = [s for s in X.names if s in used]
+    # distinct exponents per variable over all monomials
+    spread = {s: set() for s in natural}
+    for f in allpolys:
+        for mon in f.monoms():
+            for s, e in zip(X.names, mon):
+                if s in spread:
+                    spread[s].add(e)
+    if order == "natural":
+        var = natural
+    else:
+        var = sorted(natural, key=lambda s: (-len(spread[s]), natural.index(s)))
+    idx = {s: i for i, s in enumerate(var)}
+    assert max(max(f.degrees()) for f in allpolys) < 256
+    print("variables", len(var), " ".join(var))
+
+    def code(mon):
+        return sum(e << (8 * idx[s]) for s, e in zip(X.names, mon) if e)
+
+    def terms(f):
+        t = sorted(((int(c), code(m)) for c, m in zip(f.coeffs(), f.monoms())), key=lambda p: p[1])
+        assert all(c != 0 for c, _ in t) and len({m for _, m in t}) == len(t)
+        return t
+
+    # low 64 bits (M173)
+    allcodes = set()
+    for f in allpolys:
+        allcodes |= {m for _, m in terms(f)}
+    low = {m & ((1 << 64) - 1) for m in allcodes}
+    print(f"low64: {len(allcodes)} distinct codes, {len(low)} distinct low 64 bits, "
+          f"largest code {max(allcodes).bit_length()} bits")
+    t5 = time.time()
+    print(f"encoding {t5 - t4:.1f} s")
+    if not emit:
+        return
+    write_lean(order, var, idx, rate_vars, const_vars, jets, need, certs, rec, terms, code, scale)
+    print(f"emit {time.time() - t5:.1f} s")
+
+
+def lit_int(c):
+    return f"Int.ofNat (nat_lit {c})" if c >= 0 else f"Int.negSucc (nat_lit {-c - 1})"
+
+
+def poly_defs(name, t):
+    """Definitions of a CPoly, chunked by CHUNK terms."""
+    def body(ts):
+        if not ts:
+            return "[]"
+        return "[" + ",\n    ".join(f"({lit_int(c)}, nat_lit {m})" for c, m in ts) + "]"
+    if len(t) <= CHUNK:
+        return f"def {name} : CPoly :=\n  {body(t)}\n"
+    out, names = [], []
+    for i in range(0, len(t), CHUNK):
+        names.append(f"{name}_c{i // CHUNK}")
+        out.append(f"def {names[-1]} : CPoly :=\n  {body(t[i:i + CHUNK])}\n")
+    out.append(f"def {name} : CPoly := List.flatten [{', '.join(names)}]\n")
+    return "\n".join(out)
+
+
+def header(imports, doc, sfx):
+    shas = "\n".join(f"{s} {sha(s)}" for s in SOURCES + ["lean-pressure/gen/rowlift_cert.py"])
+    imp = "\n".join(f"public import {m}" for m in imports)
+    return (f"module\n\n{imp}\n\n/-! {doc}\nGenerated by `lean-pressure/gen/rowlift_cert.py`; do not edit. "
+            f"Source SHA-256:\n{shas} -/\n\n@[expose] public section\n\nnamespace QS.RowLift{sfx}\n\n"
+            "noncomputable section\n\nopen QS.Cert\n\n")
+
+
+def write_lean(order, var, idx, rate_vars, const_vars, jets, need, certs, rec, terms, code, scale):
+    sfx = "" if order == "natural" else "V"
+    files = {}
+    # base: variables, rates, constants, guards
+    s = header(["QS.Lib.CertCheck"], f"Variables, rates and guards of the reduced-row certificates (order {order}).", sfx)
+    s += "/-- Variable `i` is digit `i` of a code:\n" + "\n".join(f"  {i}: {v}" for i, v in enumerate(var)) + " -/\n"
+    s += f"def nvars : ℕ := {len(var)}\n\n"
+    for v in ["k", "ki", "nu", "ni"]:
+        s += f"/-- The index of `{v}`. -/\ndef i_{v} : ℕ := {idx[v]}\n\n"
+    s += "/-- The derivation `D` of `swarm/X162/cartesian.py` on the variables that occur in a differentiated jet:\n"
+    s += "(variable, `D variable`). -/\n"
+    s += "def rates : List (ℕ × CPoly) :=\n  [" + ",\n   ".join(
+        f"({idx[v]}, [" + ", ".join(f"({lit_int(c)}, nat_lit {m})" for c, m in terms(X.rates[v])) + "])"
+        for v in sorted(rate_vars, key=lambda v: idx[v])) + "]\n\n"
+    s += ("/-- The other variables of the differentiated jets: profile constants, `nu = n`, `ni = 1/n`. -/\n"
+          "def consts : List ℕ := [" + ", ".join(str(idx[v]) for v in const_vars) + "]\n\n")
+    s += ("/-- The guard `k ki - 1`. -/\ndef guardK : CPoly := [(-1, 0), (1, 256 ^ i_k + 256 ^ i_ki)]\n\n"
+          "/-- The guard `nu ni - 1`. -/\ndef guardN : CPoly := [(-1, 0), (1, 256 ^ i_nu + 256 ^ i_ni)]\n\n")
+    s += "end\n\nend QS.RowLift" + sfx + "\n"
+    files[f"RowLift{sfx}Base"] = s
+    # jets, one file per label
+    for l, top in need.items():
+        s = header([f"QS.Lib.RowLift{sfx}Base"],
+                   f"Row `{l}` of `swarm/X162/cartesian.py` times {scale[l]} and its unreduced derivatives up to order {top}.",
+                   sfx)
+        for j in range(top + 1):
+            s += poly_defs(f"jet_{l}_{j}", terms(jets[(l, j)])) + "\n"
+        s += "end\n\nend QS.RowLift" + sfx + "\n"
+        files[f"RowLift{sfx}Jet{l}"] = s
+    # certificates
+    for r, c in certs.items():
+        labels = sorted({k[0] for _, k in c["pairs"]})
+        s = header([f"QS.Lib.RowLift{sfx}Jet{l}" for l in labels],
+                   f"Multipliers of the reduced row `{r}` (scale {c['S']}) and its guard multipliers.", sfx)
+        names = []
+        for i, (m, (l, j)) in enumerate(c["pairs"]):
+            s += poly_defs(f"mult_{r}_{i}", terms(m)) + "\n"
+            names.append((f"mult_{r}_{i}", f"jet_{l}_{j}"))
+        s += poly_defs(f"guard1_{r}", terms(c["g1"])) + "\n"
+        s += poly_defs(f"guard2_{r}", terms(c["g2"])) + "\n"
+        s += (f"/-- The certificate of row `{r}`: the sum of the products is zero. -/\n"
+              f"def cert_{r} : List (CPoly × CPoly) :=\n  [" + ",\n   ".join(f"({a}, {b})" for a, b in names)
+              + f",\n   (guardK, guard1_{r}),\n   (guardN, guard2_{r})]\n\n")
+        s += "end\n\nend QS.RowLift" + sfx + "\n"
+        files[f"RowLift{sfx}Cert{r}"] = s
+    # checks: jet steps per label
+    hyps = ("(hrate : ∀ c ∈ rates, eval x c.2 = δ (x c.1)) (hconst : ∀ j ∈ consts, δ (x j) = 0)")
+
+    def iterated(l, j):
+        e = f"eval x jet_{l}_0"
+        for _ in range(j):
+            e = f"δ ({e})"
+        return e
+
+    def chk_header(imports, doc, private=()):
+        imp = "\n".join([f"public import {m}" for m in imports] + [f"import {m}" for m in private])
+        return (f"module\n\n{imp}\n\n/-! {doc}\nGenerated by `lean-pressure/gen/rowlift_cert.py`; do not edit. -/\n\n"
+                f"public section\n\nnamespace QS.RowLift{sfx}\n\nopen QS.Cert QS.RowLift\n\n")
+    for l, top in need.items():
+        if top == 0:
+            continue
+        s = chk_header([f"QS.Lib.RowLift{sfx}Jet{l}", "QS.Lib.RowLiftSound"],
+                       f"The jets of row `{l}`: kernel checks and their values `δ^j`.")
+        for j in range(1, top + 1):
+            s += (f"theorem deriv_{l}_{j} : checkDeriv 0 0 rates jet_{l}_{j - 1} jet_{l}_{j} = true := by\n"
+                  f"  decide +kernel\n\n"
+                  f"theorem supp_{l}_{j - 1} :\n    suppOk (consts ++ rates.map Prod.fst) nvars (orAll jet_{l}_{j - 1}) = true := by\n"
+                  f"  decide +kernel\n\n")
+        for j in range(1, top + 1):
+            s += (f"theorem eval_jet_{l}_{j} {{A : Type*}} [CommRing A] (x : ℕ → A) (δ : Derivation ℤ A A)\n"
+                  f"    {hyps} :\n    eval x jet_{l}_{j} = {iterated(l, j)} := by\n"
+                  f"  rw [derivStep rates consts nvars deriv_{l}_{j} supp_{l}_{j - 1} x δ hrate hconst]")
+            s += f"\n  rw [eval_jet_{l}_{j - 1} x δ hrate hconst]\n\n" if j > 1 else "\n\n"
+        s += "end QS.RowLift" + sfx + "\n"
+        files[f"RowLift{sfx}Steps{l}"] = s
+    # checks: one sum and the semantic identity per row
+    for r, c in certs.items():
+        used = sorted({l for _, (l, j) in c["pairs"] if j > 0})
+        s = chk_header([f"QS.Lib.RowLift{sfx}Cert{r}"] + [f"QS.Lib.RowLift{sfx}Steps{l}" for l in used]
+                       + ["QS.Lib.RowLiftSound"],
+                       f"The reduced row `{r}` of X151 as a guarded elimination: kernel check and meaning.",
+                       private=["Mathlib.Tactic.LinearCombination"])
+        s += f"theorem sum_{r} : checkSum cert_{r} = true := by\n  decide +kernel\n\n"
+        lhs = " +\n      ".join(f"eval x mult_{r}_{i} * {iterated(l, j)}" for i, (_, (l, j)) in enumerate(c["pairs"]))
+        b, _ = rec[r]
+        s += (f"/-- **Row `{r}`** (scale {c['S']}). In every commutative ring with a derivation `δ` that acts on the\n"
+              f"variables by the rates of `swarm/X162/cartesian.py` and kills the constants, under the guards\n"
+              f"`k ki = 1`, `nu ni = 1`: the base row `{b}` and the derivatives of the lifted rows, times their\n"
+              f"multipliers, sum to the reduced row `{r}` (last term, multiplier `-{c['S']}/{scale[r]}` times the\n"
+              f"scaled row). -/\n"
+              f"theorem row_{r} {{A : Type*}} [CommRing A] (x : ℕ → A) (δ : Derivation ℤ A A)\n    {hyps}\n"
+              f"    (hk : x i_k * x i_ki = 1) (hn : x i_nu * x i_ni = 1) :\n"
+              f"    {lhs} = 0 := by\n"
+              f"  have h := checkSum_sound x cert_{r} sum_{r}\n"
+              f"  simp only [cert_{r}, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil] at h\n")
+        js = sorted({(l, j) for _, (l, j) in c["pairs"] if j > 0})
+        if js:
+            s += "  simp only [" + ", ".join(f"eval_jet_{l}_{j} x δ hrate hconst" for l, j in js) + "] at h\n"
+        s += ("  have gK : eval x guardK = x i_k * x i_ki - 1 := eval_guard x (by decide)\n"
+              "  have gN : eval x guardN = x i_nu * x i_ni - 1 := eval_guard x (by decide)\n"
+              "  rw [gK, gN] at h\n"
+              f"  linear_combination h - eval x guard1_{r} * hk - eval x guard2_{r} * hn\n\n")
+        s += "end QS.RowLift" + sfx + "\n"
+        files[f"RowLift{sfx}Row{r}"] = s
+    for name, text in files.items():
+        p = OUT / f"{name}.lean"
+        p.write_text(text)
+        print(f"wrote {p} {len(text.encode())} bytes sha256 {hashlib.sha256(text.encode()).hexdigest()}")
+
+
+if __name__ == "__main__":
+    main()

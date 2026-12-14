@@ -10,6 +10,8 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
 /-! Ported unchanged except imports from `lean/QS/Lib/CertDeriv.lean` at dcaa3f3 (checkout cc6ad25; M190, pilot G). Recursive closure: Mathlib and the ported `QS.Lib.Cert*` files only.
+M190 addition at the end, after the ported text: `checkDeriv_sound_supp`, the same soundness with the hypothesis
+`δ (x j) = 0` only for the variables `j` that occur in `P` or `B` (so the top of a jet chain may move).
 
 Soundness of the derivation check (`QS.CertDerivSound`): the product rule for monomials of codes,
 the partial derivative and the Euler operator of `derivP`, and the derivative at depth `k`. -/
@@ -351,6 +353,75 @@ theorem checkDeriv_sound (B k : ℕ) (comps : List (ℕ × CPoly)) (P Q : CPoly)
   rw [eval_addP, eval_negP, eval_nil, eval_derivD x B k comps P hnc, sum_derivVar] at h0
   simp only [monomial_identity δ x B k comps hnd hF hz] at h0
   rw [sum_terms δ x (mono x B) (δ (mono x B)) k P] at h0
+  linear_combination -h0
+
+/-! ### M190 addition: the hypothesis on constant variables only where they occur -/
+
+/-- `monomial_identity` with `δ (x j) = 0` required only where digit `j` of `m` or of `B` is nonzero. -/
+private theorem monomial_identity_supp (δ : Derivation ℤ A A) (x : ℕ → A) (B k : ℕ)
+    (comps : List (ℕ × CPoly)) (hnd : (comps.map Prod.fst).Nodup)
+    (hF : ∀ c ∈ comps, eval x c.2 = mono x (dropVar B c.1) * δ (x c.1)) (m : ℕ)
+    (hz : ∀ j, j ∉ comps.map Prod.fst → (digit m j ≠ 0 ∨ digit B j ≠ 0) → δ (x j) = 0) :
+    (comps.map fun c => (((m / 256 ^ c.1 % 256 : ℕ) : A) - (biasOf B k c.1 : A)) *
+        mono x (m - subOf B c.1) * eval x c.2).sum =
+      mono x B * δ (mono x m) - (k : A) * mono x m * δ (mono x B) := by
+  set g : ℕ → A := fun j => ((digit m j : A) * mono x B * mono x (dropVar m j) -
+    (k : A) * (digit B j : A) * mono x m * mono x (dropVar B j)) * δ (x j) with hg
+  have hl : (comps.map fun c => (((m / 256 ^ c.1 % 256 : ℕ) : A) - (biasOf B k c.1 : A)) *
+      mono x (m - subOf B c.1) * eval x c.2).sum = ((comps.map Prod.fst).map g).sum := by
+    rw [List.map_map]
+    congr 1
+    refine List.map_congr_left fun c hc => ?_
+    exact term_identity δ x B k c.1 m (eval x c.2) (hF c hc)
+  set S := (comps.map Prod.fst).toFinset
+  set T := Finset.range (m + B)
+  have hS : ((comps.map Prod.fst).map g).sum = ∑ j ∈ S, g j := (List.sum_toFinset g hnd).symm
+  have hT : mono x B * δ (mono x m) - (k : A) * mono x m * δ (mono x B) = ∑ j ∈ T, g j := by
+    rw [deriv_mono_of_le δ x (T := T) (Finset.range_subset_range.mpr (Nat.le_add_right m B)),
+      deriv_mono_of_le δ x (T := T) (Finset.range_subset_range.mpr (Nat.le_add_left B m)),
+      Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    simp only [hg]
+    ring
+  have hST : ∑ j ∈ S, g j = ∑ j ∈ S ∪ T, g j := by
+    refine Finset.sum_subset Finset.subset_union_left fun j _ hj => ?_
+    have hjS : j ∉ comps.map Prod.fst := by simpa [S] using hj
+    by_cases hd : digit m j = 0 ∧ digit B j = 0
+    · simp [hg, hd.1, hd.2]
+    · have : δ (x j) = 0 := hz j hjS (by omega)
+      simp [hg, this]
+  have hTS : ∑ j ∈ T, g j = ∑ j ∈ S ∪ T, g j := by
+    refine Finset.sum_subset Finset.subset_union_right fun j _ hj => ?_
+    have hj' : m + B ≤ j := by simpa [T] using hj
+    rw [hg]
+    simp only
+    rw [digit_eq_zero_of_le (by omega : m ≤ j), digit_eq_zero_of_le (by omega : B ≤ j)]
+    simp
+  rw [hl, hS, hT, hST, hTS]
+
+/-- **Soundness of the derivation check, with constants only where they occur.** As `checkDeriv_sound`,
+but `δ (x j) = 0` is needed only for the variables `j` outside the components that occur in `P` or in `B`
+(digit `j` of `orAll P` or of `B` nonzero). The other variables may have any derivative, as the top variable
+of a truncated jet chain does. -/
+theorem checkDeriv_sound_supp (B k : ℕ) (comps : List (ℕ × CPoly)) (P Q : CPoly)
+    (h : checkDeriv B k comps P Q = true) (x : ℕ → A) (δ : Derivation ℤ A A)
+    (hF : ∀ c ∈ comps, eval x c.2 = mono x (dropVar B c.1) * δ (x c.1))
+    (hz : ∀ j, j ∉ comps.map Prod.fst → (digit (orAll P) j ≠ 0 ∨ digit B j ≠ 0) → δ (x j) = 0) :
+    eval x Q = mono x B * δ (eval x P) - (k : A) * eval x P * δ (mono x B) := by
+  have h' : (compsOk P comps 0 && isNil (addP (derivD B k comps P) (negP Q))) = true := h
+  rw [Bool.and_eq_true] at h'
+  obtain ⟨_, hpw, hnc⟩ := compsOk_spec P comps 0 h'.1
+  have hnd : (comps.map Prod.fst).Nodup := hpw.imp (fun h => Nat.ne_of_lt h)
+  have h0 := congrArg (eval x) (isNil_eq_true h'.2)
+  rw [eval_addP, eval_negP, eval_nil, eval_derivD x B k comps P hnc, sum_derivVar] at h0
+  have hmap : (P.map fun t => (t.1 : A) * (comps.map fun c => (((t.2 / 256 ^ c.1 % 256 : ℕ) : A) -
+      (biasOf B k c.1 : A)) * mono x (t.2 - subOf B c.1) * eval x c.2).sum) =
+      P.map fun t => (t.1 : A) * (mono x B * δ (mono x t.2) - (k : A) * mono x t.2 * δ (mono x B)) := by
+    refine List.map_congr_left fun t ht => ?_
+    rw [monomial_identity_supp δ x B k comps hnd hF t.2 fun j hj hd => hz j hj ?_]
+    have := digit_le_orAll ht j
+    omega
+  rw [hmap, sum_terms δ x (mono x B) (δ (mono x B)) k P] at h0
   linear_combination -h0
 
 end QS.Cert
