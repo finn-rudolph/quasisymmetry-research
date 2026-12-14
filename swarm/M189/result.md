@@ -31,12 +31,17 @@ Lane's own work throughout: every grade below is **CLAIM, internally checked**, 
 | **§5.2.** Defect $h\not\equiv0$ ⇒ every line of $U$ closed with one rational transform. Hence: one non-closed line ⇒ $h\equiv0$ ⇒ only the last row of the X162 step-3 table occurs. In ranks zero and one, $h\equiv0$ always. | CLAIM, complete proof (uses M180 Lemma 3.2) | [proof.md §5.2](proof.md) |
 | **§5.3.** $\operatorname{Hess}\Psi(\mathbf b,\mathbf b)\ne0$ on the axis ⇔ $dF\wedge dG\ne0$ on the axis; then $K=\pm(T/2\pi)\nabla F\times\nabla G$, $A$, $\Psi$, $h$ are real analytic near the axis. Covers every definite case. No flat remainder. | CLAIM, complete proof | [proof.md §5.3](proof.md) |
 | **§5.4.** A flat primitive forces the azimuthal field. So flat-primitive branches concern only that field. | CLAIM, proof with one standard fact quoted (jets of return maps) | [proof.md §5.4](proof.md) |
-| **§5.5.** Łojasiewicz bound on the return displacement; its use against the flat residual minimum of rank one. | bound: CLAIM; application: **heuristic** | [proof.md §5.5](proof.md) |
+| **§5.5.** The primitive is not flat along any curve through the axis, outside the azimuthal case (analytic return map, Łojasiewicz, period bound). So at rank one the remaining one-variable minimum has finite order: the flat residual minimum of X157 is empty for analytic fields. This removes a case, not pages: X157's slice argument is insensitive to the order. | CLAIM, complete proof; X157's set-up read in constant.md §§1–2 and its referee's summary only | [proof.md §5.5](proof.md) |
 
-Exact checks, both exit 0 in a few seconds at 1 GB, commands in the file headers:
-[check_formal.py](checks/check_formal.py) (23 identities: the rows of the Lie derivative, the cross-derivative
-identity, (F4) for $m\le8$, (F5) for $2\le m\le8$) and [check_generic.py](checks/check_generic.py) (12
-identities: (F4) for $m\le6$ with generic higher-order terms in every series).
+Exact checks, all exit 0 at 1 GB on cores 8–11, commands in the file headers:
+
+- [check_formal.py](checks/check_formal.py), a few seconds: 23 identities (the rows of the Lie derivative, the
+  cross-derivative identity, (F4) for $m\le8$, (F5) for $2\le m\le8$).
+- [check_generic.py](checks/check_generic.py), 5 s: 12 identities ((F4) for $m\le6$ with generic higher-order
+  terms in every series).
+- [check_system.py](checks/check_system.py), 72 s: the whole induction step as one linear system without any hand
+  reduction, exact over $\mathbb Q(i)$, $m=2,\dots,5$, at 8 parameter cases (random and special loci) times 4
+  modes; Steps 1–3 for $m=1$. A check at sample parameters: it supports the proof, which covers all values.
 
 ## What this says about the structure of the problem
 
@@ -71,7 +76,8 @@ identities: (F4) for $m\le6$ with generic higher-order terms in every series).
 
 - No cluster request. No run is pending.
 - Two runs of an earlier, slower form of check_generic.py were stopped by time limits (one with no output, one
-  after passing $m\le4$). They are not results. The committed script is the faster form and finished with PASS.
+  after passing $m\le4$), and one run of an earlier form of check_system.py was stopped at 540 s after passing
+  $m\le3$. They are not results. The committed scripts are the faster forms and all finished with PASS.
 
 ## Not pursued, and next steps
 
@@ -84,6 +90,27 @@ identities: (F4) for $m\le6$ with generic higher-order terms in every series).
 5. **Round 24 use.** Corollary D and Theorem B(iv) are statements about single tori and about the pair $(F,G)$ in
    analytic fields; they may help the finitely-many-tori questions directly (which analytic fields have
    $dF\wedge dG\equiv0$?).
+
+## Proposed statements for the graph, if the referee accepts
+
+Not entered anywhere; the graph and the overview are unchanged.
+
+> **Analytic angular fillings: circle to rotation.** In the filling of 9bf982ee with $B$ real analytic, a circular
+> axis implies that the rotation $R$ about its normal line satisfies $[R,B]=0$ on $U$ and equals $\pm$ the
+> quasisymmetry generator on $U$; every given torus is a torus of revolution and $(M,N)=\pm(1,0)$. All ranks, flat
+> labels, resonance, closed lines, constant pressure. Depends on 5a3f3149 and b018fce0 only.
+>
+> **Analytic angular fillings: the resonant branch.** In the same filling, $M\iota=N$ on an interval iff
+> $B\cdot\nabla|B|^2\equiv0$ iff $d|B|^2\wedge d(B\cdot\nabla|B|^2)\equiv0$; then $B=c\nabla\phi$ and the axis is
+> a circle, with no near-axis input.
+>
+> **Analytic angular fillings: the defect.** In the same filling, a nonzero angular defect forces every field line
+> of $U$ to close with one rational transform. If one line is not closed, the defect and the transported remainder
+> vanish identically and circularity follows from X162 links 2–6.
+>
+> **Quasisymmetric tori of an analytic axisymmetric field.** If $[R,B]=0$ on a connected domain and
+> $d|B|^2\wedge d(B\cdot\nabla|B|^2)\not\equiv0$, every compact exactly quasisymmetric torus in the domain is a torus
+> of revolution.
 
 ## Source map
 

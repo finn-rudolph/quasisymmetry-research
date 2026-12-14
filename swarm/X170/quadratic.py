@@ -53,6 +53,9 @@ def thin_circle_check():
     Hv=3*x**2*J+x**3*(det(ywv,yv)+det(yw,yvv))
     # Delta_* = 4 partial_w partial_v - (2/x)(partial_w+partial_v)
     dH=4*D(Hv)-2/x*(D(H)+Hv)
+    assert s.factor(H+2*T*p*x*(2*p-1))==0
+    target=-16*p*(p-1)*(2*p-1)*(2*p+1)*T/(3*x)-8*c1*(p-1)*(2*p-1)*T*s.sqrt(x)
+    assert s.factor(dH-target)==0
     print("thin H, normalized by omitting -2i/8 =",s.factor(H))
     print("thin Delta_* H, leading coefficient of T/x =",s.factor(dH.subs({c1:0,c2:0})*x/T))
     print("thin Delta_* H, rest =",s.factor(dH-dH.subs({c1:0,c2:0})))
@@ -60,3 +63,4 @@ def thin_circle_check():
 if __name__=="__main__":
     meridional_checks()
     thin_circle_check()
+    print("ALL OK")

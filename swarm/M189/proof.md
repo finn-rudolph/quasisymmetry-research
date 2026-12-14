@@ -1,8 +1,9 @@
 # Real-analytic fields: from a circular axis to one rotation
 
 Evidence level of everything here: **CLAIM** (complete written proof, internally checked, exact checks of the
-identities of §3 in [checks/check_formal.py](checks/check_formal.py) and
-[checks/check_generic.py](checks/check_generic.py); not refereed).
+identities of §3 in [checks/check_formal.py](checks/check_formal.py),
+[checks/check_generic.py](checks/check_generic.py) and [checks/check_system.py](checks/check_system.py); not
+refereed).
 
 ## 0. Statements
 
@@ -61,7 +62,9 @@ other than tori of revolution. This removes the "non-symmetric choice of tori" f
 
 ## 1. Inputs and four short identities
 
-**Input 1** ([5a3f3149](../../knowledge/graph/5a3f3149.md); X162 links 1–2). There is a smooth vector field $K$ on
+**Input 1** ([5a3f3149](../../knowledge/graph/5a3f3149.md); [X162 REVIEW](../X162/REVIEW.md#L17) link 1 for the
+action on the regular tori, link 2 for the free smooth extension through the axis and positive curvature; for
+constant pressure [X164](../X164/REVIEW.md)). There is a smooth vector field $K$ on
 $U$, nowhere zero, generating a free action of $\mathbb R/2\pi\mathbb Z$ on $U$, tangent to every $S_s$, with
 $$
  [K,B]=0,\qquad \operatorname{div}K=0,\qquad KF=0,
@@ -253,7 +256,14 @@ extracts (F4) for $m=1,\dots,8$ and verifies (F5) with its three coefficients fo
 [checks/check_generic.py](checks/check_generic.py) repeats the extraction of (F4) for $m=1,\dots,6$ with one
 further generic homogeneous term in every series (background, $W$, $h$, $\eta$, and the first-order part of
 $B\times W$ for $m=1$) and confirms that none of them reaches degree $m-1$ of (F3) and that all lower degrees
-vanish. [Output](checks/check_generic.txt): 12 identities, PASS. For general $m$ the two computations behind (F4) and (F5)
+vanish. [Output](checks/check_generic.txt): 12 identities, PASS.
+[checks/check_system.py](checks/check_system.py) uses no reduction at all: for $m=2,\dots,5$ it writes every
+monomial coefficient of the three rows of (1.4), of $\operatorname{div}W=0$ and of $Bh=0$ in the relevant degrees
+as one linear system in all coefficients of $W_m,W_{m+1},h_{m-1},h_m$ on a mode $e^{ik\phi}$, and verifies by exact
+row reduction over $\mathbb Q(i)$ that every solution has $W_m=0$ and $h_{m-1}=0$; for $m=1$ it verifies Steps 1–3.
+This is at sample parameters (three random rational triples $(a,\beta,c)$ and the loci $\beta=0$, $a=0$,
+$a=\beta=0$, $a=\beta=c=0$, $c=0$; $k=1,2,3,-1$), so it supports the hand proof and does not replace it.
+[Output](checks/check_system.txt): PASS. For general $m$ the two computations behind (F4) and (F5)
 are the one-line expansions
 $\partial_x(s_1x^{m-1})+\partial_y(q_1x^{m-1})=(m+1)a\,x^{m-1}+(m-1)\beta\,x^{m-2}y$ and
 $\mathcal Lx^{m-1}=(m-1)x^{m-2}s_1$, $\mathcal L(x^{m-2}y)=(m-2)x^{m-3}y\,s_1-x^{m-2}q_1$.
@@ -316,8 +326,17 @@ continuous. $A=B\cdot K$ is constant on $S$ (the covariant Boozer form has const
 constant on $R$-orbits, which are the $K$-orbits. If $A\ne0$, $\chi=B\cdot R/A$ is constant on each orbit and the
 two least periods $2\pi$ give $|\chi|=1$. $\square$
 
-The hypothesis $dF\wedge dG\not\equiv0$ cannot be dropped for closed lines by this argument; the azimuthal field
-has $G\equiv0$ and there the conclusion holds for a different reason (every invariant torus is a union of circles).
+**Scope of Corollary D.**
+
+- *$B\cdot K=0$ on $S$.* Then $K\parallel R$ still holds when $S\setminus Z$ is dense, the lines on $S$ are closed
+  meridians, and $K=\pm R$ can fail: the contravariant Boozer form depends on the normal density of the chosen
+  label near $S$, and for a density that is not rotation invariant the toroidal Boozer angle is a nonlinear function
+  of the geometric one, so $K=R/g$ with $g$ a nonconstant function of the toroidal angle. With a rotation-invariant
+  density $K=\pm R$.
+- *$dF\wedge dG\equiv0$.* For the azimuthal field the conclusion holds for a different reason (every invariant
+  torus is a union of circles). In general the hypothesis looks necessary (**heuristic**, no example checked): on a
+  band of closed lines of an axisymmetric field whose strength is constant on its flux surfaces, a non-symmetric
+  union of closed lines across the band would be a resonant quasisymmetric torus.
 
 ## 5. What analyticity gives toward circularity
 
@@ -414,11 +433,52 @@ intersection number zero. So $a=0$ on all small tori, and Theorem B applies. $\s
 Consequence: the flat-primitive branches of the smooth proof (X154 flat.md and its five supports, the flat case in
 X162 link 3) concern only the azimuthal field when $B$ is analytic.
 
-**5.5 A finite-contact bound (not used above).** If $x_0$ is an isolated fixed point of $P$, the Łojasiewicz
-inequality for the analytic function $|P(z)-z|^2$ gives $|P(z)-z|\ge c\,|z-x_0|^m$ on $\Sigma$ for some $m$. So
-the return displacement cannot be flat along any curve through the axis. I expect this to dispose of the "flat
-residual minimum" of rank one ([X157 constant.md §§2–3](../X157/constant.md#L176)), where the displacement along
-the kernel curve would be flat; I did not check that dictionary line by line, so this application is **heuristic**.
+**5.5 The primitive is not flat along any curve through the axis.** Let $D_K$ be the quotient of a tube by the
+action of $K$, a smooth disk with centre $o$, and $Y_Q$ the projection of $Y=B/F$ as in §5.2(c);
+$|Y_Q|\le C|\eta|$. Let $c:[0,\epsilon)\to D_K$ be a smooth curve with $c(0)=o$, $c'(0)\ne0$. If
+$|Y_Q(c(t))|=O(t^j)$ for every $j$, then $G\equiv0$ (the resonant branch). §5.4 is the special case of a field
+$\eta$ flat on $\Gamma$, with a proof that avoids the inequality used here.
+
+*Proof.* Let $\Sigma$ be an analytic disk transverse to $\Gamma$ at $x_0$, identified with $D_K$ by the projection,
+and $P$ the analytic first-return map of $B$ on $\Sigma$.
+
+(1) *$P-\mathrm{id}$ is flat along $c$.* With $E$ as in §5.4, $Y=K/A-E$. The fields $K/A$ and $E$ commute
+($[K,Y]=0$ and $A$ is constant on tori), and $K/A$ projects to zero, so $-E$ projects to $Y_Q$ and the flow of $Y$
+covers the flow of $Y_Q$. So the projection of the $Y$-orbit of
+$z\in\Sigma$ is the $Y_Q$-orbit of its projection, and $P(z)$ is the point of $\Sigma$ over
+$\Phi^{Y_Q}_{\tau(z)}(z)$ for a bounded return time $\tau(z)$. If $L$ is a Lipschitz constant of $Y_Q$,
+$$
+ |\Phi^{Y_Q}_\tau(z)-z|\le |Y_Q(z)|\,(e^{L\tau}-1)/L . \tag{5.1}
+$$
+Hence $|P(c(t))-c(t)|=O(t^j)$ for every $j$.
+
+(2) *A curve of fixed points.* $|P(z)-z|^2$ is real analytic. If $x_0$ were an isolated zero, the Łojasiewicz
+inequality would give $|P(z)-z|\ge c_1|z-x_0|^m$ near $x_0$, against (1) and $|c(t)-x_0|\ge c_2t$. So the analytic
+set of fixed points of $P$ has positive dimension at $x_0$ and contains an analytic arc ending at $x_0$ (curve
+selection).
+
+(3) *An interval of tori with integer transform.* Along the arc the label takes every value in some $(0,s_1)$. A
+torus containing a fixed point of $P$ carries a line that closes after one toroidal turn; then all its lines do, in
+one class (the lines are straight in the Boozer angles). So $\iota$ is an integer on $(0,s_1)$, hence a constant by
+continuity, and $w=M\iota-N$ is a constant integer there.
+
+(4) *$w=0$.* If $w\ne0$, the projected tori are closed orbits of $Y_Q$ around $o$ of period
+$T_Q=2\pi|A+wI|/(|M||w|)\le T_0$ (§5.2(c)). By (5.1) with $\tau\le T_0$ the whole orbit through $c(t)$ lies in a
+ball about $c(t)$ whose radius is $O(t^j)$ for every $j$, so for small $t$ it does not encircle $o$. Contradiction.
+So $M\iota=N$ on $(0,s_1)$ and Theorem B(i) applies. $\square$
+
+Consequence: **for analytic fields the "flat residual minimum" of rank one is empty.** At rank one the primitive
+splits near the centre of the disk as a nondegenerate square in one coordinate plus a function $m$ of the other,
+and $m$ is the primitive along the smooth curve $\{H_x=0\}$ through the centre, in the notation of
+[X157 constant.md §2](../X157/constant.md#L176) ($H$ there is the primitive, $H_{xx}\ne0$). Along that curve
+$dH=m'\,dy$, and $|Y_Q|$ is comparable to $|dH|$. If $m$ were flat, §5.5 would give $G\equiv0$, the azimuthal
+field, where the primitive is constant and the rank is zero. So at rank one $m$ has finite order. The same applies
+to any branch of the smooth proof defined by infinite-order vanishing of $d\Psi$ along a curve through the axis.
+
+This removes a case from the statements, not pages from the proof: X157's slice argument does not split on the
+order of the minimum ([its referee](../X157/REVIEW.md#L107): "Neither an order of the residual minimum nor
+monotonicity of angular advance is used"). I read X157's set-up in constant.md §§1–2 and the referee's summary, not
+the whole lane.
 
 **5.6 What is untouched.** Ranks zero and one at finite order (X156, X157). In the definite case: the ten
 level-six rows and the quartic case (overview group 3) always, and transport in degrees one to three (group 4) when

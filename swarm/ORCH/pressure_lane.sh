@@ -51,6 +51,16 @@ echo "$wt" > "$s/$id.worktree"
 echo "$cores" > "$s/$id.cores"
 mkdir -p "$wt/lean-pressure/.lake"
 cp -a --reflink=always "${lake%/bin/lake}" "$wt/lean-pressure/.lake/toolchain"
+# Preserve the project Python environment inside the worktree. The main
+# checkout's venv/lib link points outside the worker's readable directory.
+if [[ -x $s/claude-python/venv/bin/python ]]; then
+  dest="$wt/swarm/.state/claude-python"
+  mkdir -p "$dest/venv"
+  cp -a --reflink=always "$s/claude-python/runtime" "$dest/"
+  cp -a --reflink=always "$s/claude-python/venv/bin" "$dest/venv/"
+  cp -a --reflink=always "$(realpath "$s/claude-python/venv/lib")" "$dest/venv/lib"
+  sed "s|^home = .*|home = $dest/runtime/bin|" "$s/claude-python/venv/pyvenv.cfg" > "$dest/venv/pyvenv.cfg"
+fi
 cp -a --reflink=always lean-pressure/.lake/packages "$wt/lean-pressure/.lake/"
 if [[ -d lean-pressure/.lake/build ]]; then
   cp -a --reflink=always lean-pressure/.lake/build "$wt/lean-pressure/.lake/"

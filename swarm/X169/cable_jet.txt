@@ -1,0 +1,6 @@
+1 0 terms, all traces zero True
+[]
+2 4 terms, all traces zero True
+[(0, 0, 3, '5/4'), (1, 1, 3, '-5/4')]
+3 32 terms, all traces zero True
+constant spatial coefficient [(2, '105/2'), (6, '-79/4'), (8, '165/16'), (10, '975/32')]

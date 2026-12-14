@@ -1,5 +1,7 @@
 # From rational monodromy to an irrational logarithmic projection
 
+**Update.** [escape.md, Lemma 3](escape.md) deals with moving translates near resonance by proving constancy of a sum in each integer alignment class. [bandwidth.md](bandwidth.md) uses these sums even when the individual residues can be unbounded.
+
 **CLAIM, internal proof.** This removes the simple-ramification and distinct-projected-value requirements of [twosides.md](twosides.md) for another large class. The main application below allows arbitrary finite Laurent bandwidth of the strength or its square, arbitrary changes of the bandwidth at the resonant torus, and arbitrary central multiplicities. The added assumption of algebraicity of the coefficients as functions of the **direction** can be weakened to the explicit no-alignment conditions in §6. All assertions concern the **scalar necessary conditions**, so no restrictions on the Fourier spectrum of the shape enter.
 
 ## 1. Results

@@ -1,5 +1,7 @@
 # Colliding poles at the resonant torus
 
+**Fixed degree extension.** [collisions.md](collisions.md) removes the tangency and smoothness requirements at fixed QS degree for simple central zeros, or algebraic coefficient dependence in direction, for every positive reciprocal power.
+
 **CLAIM, internal proof.** This extends [poles.md](poles.md) to multiple zeros of the central profile, including taking **strength itself** to be Laurent polynomial. It uses both sides of one resonant torus at fixed nonzero shear. The new points are a zero-exponential-type uniqueness argument and algebraic independence of distinct inverse branches of an irrational logarithmic projection. The method gives a necessary condition even for singular algebraic curves, with qualifications in the final exclusion.
 
 ## 1. Statement
@@ -42,7 +44,7 @@ The translation exception can be narrowed: in the coordinates of the cluster the
 $$
         W_2/W_1=\exp\big((\log(Z_2/\xi)-\log(Z_1/\xi))/q\big) .       \tag{4}
 $$
-In particular it is absent when the underlying central root of $P_0$ is simple, irrespective of $k$.
+Here the logarithms in (4) are **continued from the two initial cluster germs**, as in §§3 and 5, with possible integral turns along those paths. In particular the translation exception is absent when the underlying central root of $P_0$ is simple, irrespective of $k$.
 
 **Corollary 3.** If $D_x=d$, nonzero shear is impossible whenever for arbitrarily close real transcendental $q$ each visible nonvertical component satisfies the nontranslation test above and either of the pole-order tests of Theorem 2. It suffices to test exterior clusters by reality. This includes arbitrary finite $W$ bandwidth and arbitrary central multiplicities for a square-free neighbouring squared strength with no distinct translated nonvertical components at the same cluster. It includes finite strength with simple or multiple central zeros under the stated tangency and nontranslation conditions. The hypotheses concern the spectra, not the location of singularities of the actual field in Cartesian space. No corresponding assertion is made for arbitrary smooth or analytic spectra.
 

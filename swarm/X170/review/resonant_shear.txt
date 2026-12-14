@@ -1,0 +1,13 @@
+(M,N)=(1,0): G|_(s=0) = 0;  line integral of d_sG/Bphi = 2*pi*iota1*(-35*sin(theta0) - 15*sin(3*theta0) + 21*cos(2*theta0))/35
+   minus 2 pi M^2 iota'(0) F0'(M theta0) = 0   ->  OK
+   integral not identically zero for iota'(0)=1: True
+(M,N)=(1,1): G|_(s=0) = 0;  line integral of d_sG/Bphi = 2*pi*iota1*(-35*sin(theta0) - 15*sin(3*theta0) + 21*cos(2*theta0))/35
+   minus 2 pi M^2 iota'(0) F0'(M theta0) = 0   ->  OK
+   integral not identically zero for iota'(0)=1: True
+(M,N)=(2,1): G|_(s=0) = 0;  line integral of d_sG/Bphi = -8*pi*iota1*(60*sin(2*theta0)*cos(2*theta0)**2 - 120*sin(2*theta0)*cos(2*theta0) + 20*sin(2*theta0) + 60*sin(4*theta0) - 42*cos(2*theta0)**2 + 21)/35
+   minus 2 pi M^2 iota'(0) F0'(M theta0) = 0   ->  OK
+   integral not identically zero for iota'(0)=1: True
+(M,N)=(3,2): G|_(s=0) = 0;  line integral of d_sG/Bphi = 18*pi*iota1*(-3840*sin(theta0)**9 + 8640*sin(theta0)**7 - 6480*sin(theta0)**5 + 1940*sin(theta0)**3 - 240*sin(theta0) + 672*cos(theta0)**6 - 1008*cos(theta0)**4 + 378*cos(theta0)**2 - 21)/35
+   minus 2 pi M^2 iota'(0) F0'(M theta0) = 0   ->  OK
+   integral not identically zero for iota'(0)=1: True
+ALL OK

@@ -114,4 +114,33 @@ H=s.Matrix(3,3,s.symbols('H:9'))
 check('Jacobi factorization',
       (Vt-A*V).dot(Vt-A*V)-(
           Vt.dot(Vt)+V.dot(H*V)-2*Vt.dot(A*V)-V.dot((H-A*A)*V)))
+# Non-unit angular speed in radial.md.
+p,H,z,a,r,d,pt,Ht,zt=s.symbols('p H z a r d pt Ht zt')
+U=(p,(H-z**2)/p,z)
+W=(r*p,(2*a*H-2*z*(d+r*z)-r*(H-z**2))/p,d+r*z)
+rtab={p:pt,H:Ht,z:zt}
+Ut=tuple(deriv(x,rtab) for x in U)
+check('angular square and derivative',
+      dot(U,U)-H,dot(U,W)-a*H,dot(W,W)-d**2-H*(2*a*r-r*r),
+      dot(Ut,Ut)-p**2*deriv(z/p,rtab)**2-Ht*pt/p+H*(pt/p)**2)
+# Radial orthogonality, using U.V=0, D V = E U and Y perpendicular to both.
+ta,ft,Et,Ef,fa,Dt,beta,delta=s.symbols('tau ft Et Ef f Dt beta delta')
+U2,V2,V_DV,U_DV,V_DU,U_EV,Y_DV=s.symbols('U2 V2 V_DV U_DV V_DU U_EV Y_DV')
+dUV=(beta+Dt)*V2+ta*V_DV+fa*V_DU-Y_DV
+dVU=(delta+Ef)*U2+ta*U_EV+fa*U_DV-Y_DV
+check('radial derivative of orthogonality',
+      (dUV+dVU).subs({V_DU:-U_DV,U_EV:-V_DV})-
+      ((beta+Dt)*V2+(delta+Ef)*U2-2*Y_DV))
+H,p0,w0,s0=s.symbols('H p_m P_n s_star')
+Vtop=-H*w0**2/p0**2
+check('leading determinant square and ratio',
+      H*Vtop*p0**2*s0**2+H**2*w0**2*s0**2,
+      H*w0*s0/Vtop**2-s0*p0**4/(H*w0**3))
+# Wronskian comparison of stationary phases, clocks.md §7.
+u=s.Matrix(s.symbols('u:2'))
+y=s.Matrix(s.symbols('y:2'))
+yt=s.Matrix(s.symbols('yt:2'))
+def area(v,w):
+    return v[0]*w[1]-v[1]*w[0]
+check('planar variation',area(u,y)*area(y,yt)-u.dot(y)*y.dot(yt)+y.dot(y)*u.dot(yt))
 print('ALL OK')

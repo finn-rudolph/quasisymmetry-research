@@ -1,0 +1,8 @@
+ok   m=1 trial 0: u_1 = b_1 = 0, Z_1 = f x in every solution (kernel dim 6)
+ok   m=1 trial 1: u_1 = b_1 = 0, Z_1 = f x in every solution (kernel dim 6)
+ok   m=1 trial 2: u_1 = b_1 = 0, Z_1 = f x in every solution (kernel dim 6)
+ok   m=2: W_m = 0 and h_(m-1) = 0 in every solution; 8 parameter cases x 4 modes
+ok   m=3: W_m = 0 and h_(m-1) = 0 in every solution; 8 parameter cases x 4 modes
+ok   m=4: W_m = 0 and h_(m-1) = 0 in every solution; 8 parameter cases x 4 modes
+ok   m=5: W_m = 0 and h_(m-1) = 0 in every solution; 8 parameter cases x 4 modes
+PASS

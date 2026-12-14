@@ -1,0 +1,10 @@
+ok brackets from Cartesian Jacobians (9)
+ok curl, divergence, phase (4)
+ok vertical divergence (1)
+ok Z D d - D Z d yields (7) (1)
+ok Z C d yields (8) (1)
+ok Z of (7) after (8) yields (9) (1)
+ok homogeneous comparison (10) (2)
+ok constant axis C T and curvature (2)
+ok constant-rate oscillator cancellation (1)
+ALL OK

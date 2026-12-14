@@ -1,4 +1,4 @@
-"""Exact checks of clocks.md (3)-(6) on the two types of fold.
+"""Exact checks of clocks.md (3)-(6), (9)-(11) on folds and turns.
 From root: SW_MEM_GB=1 swarm/sw run X170 swarm/X170/turn.py
 """
 import sympy as s
@@ -52,4 +52,30 @@ check('fold compatibility',F-E)
 p0=s.symbols('p0')
 check('leading order of a double degeneracy',
       (2*a+b-a*p0)*p0**2+b-(a+2*b)*p0-(1-p0)**2*(b-a*p0))
+# clocks.md §§8-9. Upper-case J is the indicial variable of (10).
+nu,v,Vz,delta,L,J,e=s.symbols('nu v Vz delta L J e')
+Gp=(Vz*D-nu*D**2)/v+v*(h*b-delta*nu*(b**2+D**2)/r)
+check('unnormalized to normalized determinant',
+      (-nu*D*d+v*(h*nu*b-delta*nu**2*(b**2+D**2)/r))/nu
+        -Gp.subs(Vz,nu*D-v*d))
+G8=Gp.subs(delta,0)
+G8f=v*h*b
+check('variable speed fold',
+      G8.subs(D,0)-G8f,
+      dep(G8,{v:-Vz,D:G8,b:bp}).subs({D:0,bp:t*b})-G8f*t)
+Xs=V/(U-V)
+P8=a*b*(V-U)/(2*r*G8f)
+Pdiff=-P8*e/G8f
+Ydiff=(J*e+b*Pdiff)/r
+check('indicial coefficient at a minimum',
+      (Ydiff+Xs*Pdiff)*r/e-J-a*b*(b*U+a*V)/(2*r*G8f**2))
+f,fp,fpp,Ddot=s.symbols('f fp fpp Ddot')
+at={a:-L/nu,b:f+L/nu,ap:0,bp:fp,app:-2*Vz**2,bpp:fpp,D:Vz/nu}
+angle=N/(2*D*r)
+theta=-L*fp/(2*Vz*f)
+theta_dot=(-L*fpp+2*Vz**2*(nu*f+L))/(2*Vz*f)-theta*(Ddot*nu/Vz+fp/f)
+check('reversed line at a turn',
+      angle.subs(at)-theta,
+      dep(angle,{D:Ddot,a:ap,b:bp,ap:app,bp:bpp}).subs(at)-theta_dot,
+      theta_dot.subs(L,0)-Vz*nu)
 print('ALL OK')

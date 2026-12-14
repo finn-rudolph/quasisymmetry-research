@@ -1,4 +1,4 @@
-Last updated 2026-12-14 00:20 by the orchestrator
+Last updated 2026-12-14 02:33 by the orchestrator
 
 # Round 24: lanes
 
@@ -8,7 +8,7 @@ Status: opened 13 Dec 20:30 after round 23's close. The [aim](aim.md) is to dete
 
 ## Open items carried over
 
-- The separate [QS.N Lean comparator](JOBS.md) job 32790516 is still running. Five replay kernels have reported rejection at 23:20. The previous Lean build and axiom audit stand.
+- The [QS.N comparator](N_comparator.md) job 32790516 ended out of memory on 14 Dec. Statement match and axiom whitelist passed. No independent replay succeeded. [Logs and preserved exports](JOBS.md).
 
 ## Next lanes
 
@@ -24,19 +24,19 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
   See [X166’s referee](../../swarm/X166/REVIEW.md#next-steps) on the two-ellipse residual.
 - **Analyticity from a common return period.** Check the [M187 referee's proposed extension](../../swarm/M187/review/product.md) to force-free fields, including the resonant cable.
 - **Transverse vacuum traces.** Check the [six exceptional radii](../../swarm/M188/review/modes.md) and [mirror criterion](../../swarm/M188/review/paraboloid.md) from the M188 referee, then assess the nonlinear problem.
-- **Faster Lean certificates.** If [M190](../../swarm/M190/BRIEF.md) or [M191](../../swarm/M191/BRIEF.md) exposes an expensive step, optimize a real example keeping the proved identity fixed. The user authorized further optimization and research on 13 Dec. Use Opus xhigh for benchmarks.
+- **Analytic action and isolated tori.** Check [M189’s referee extensions](../../swarm/M189/review/extensions.md), especially the proposed removal of the rank condition in a filling.
+- **Early transport for closed lines.** [M189’s referee](../../swarm/M189/REVIEW.md#open-questions-and-next-steps) suggests a shorter argument for the all-closed case with a definite Hessian.
+- **Shear at a resonance.** [X170’s referee](../../swarm/X170/REVIEW.md#next-steps) suggests studying cancellation near a simple zero at the threshold of the bandwidth bound.
+- **From four to eight rows.** [M191 §5](../../swarm/M191/result.md#5-follow-up-experiments) proposes checking an exact truncated eight-row determinant against the factored formula for one jet.
+- **Formal derivation of the input rows.** [M190](../../swarm/M190/BRIEF.md) checks identities given the generated rows. Derive the rows from the recurrence of X162 and link them to 19.
 
 [Other R23 proposals](../R23/LANES.md#follow-ups-from-r23) remain in the closed round.
 
 ## Lanes
 
-M191 reserved for the [angular determinant certificate comparison](../../swarm/M191/BRIEF.md), Opus xhigh.
+M193 reserved for [reducing time and memory for the largest reduced row](../../swarm/M193/BRIEF.md), Opus xhigh after M190.
 
-X172 reserved for [regular angles, action and defect](../../swarm/X172/BRIEF.md), Astra xhigh after X171.
-
-X173 reserved for [three independent statements](../../swarm/X173/BRIEF.md), Astra xhigh.
-
-Next free IDs: M192 (Claude), X174 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M194 (Claude), X174 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -45,8 +45,12 @@ this table: the ID in the first column, the State in the last, starting with END
 |---|---|---|---|---|
 | M187 | Spatial analyticity through the axis in X144 and X148 | repository, Opus xhigh, 8-11, 1 GB, cluster | 2026-12-13 20:52, 4 h | ENDED. [Analyticity of all four physical fields accepted with corrections](../../swarm/M187/REVIEW.md). Use the referee’s interior proof. Lane 105 turns, 4,355,715 ms, $16.33 reported. Referee 4,068,829 tokens. |
 | M188 | A transverse non-resonant QS torus in a non-axisymmetric vacuum filling | repository, Fable 5.2 xhigh, 12-15, 1 GB, cluster | 2026-12-13 20:55, 4 h | ENDED. [Special exclusions and conditional formal shear result accepted](../../swarm/M188/REVIEW.md). General question open. Lane 221 turns, 8,115,157 ms, $50.27 reported. Referee 9,920,865 tokens. |
-| X170 | Does an isolated angular QS torus force zero shear in an analytic filling? | repository, Astra persistent, 4-7, 1 GB, cluster | 2026-12-13 20:56, 5 h | RUNNING. [Brief](../../swarm/X170/BRIEF.md) · [First test](../../swarm/X170/BRIEF_NOTES.md). Fresh Astra xhigh referee queued. |
-| X169 | Two isolated angular QS tori in one real-analytic filling | repository, Astra persistent, 0-3, 1 GB, cluster | 2026-12-13 21:14, 5 h | RUNNING. [Brief](../../swarm/X169/BRIEF.md) · [First test](../../swarm/X169/BRIEF_NOTES.md). Fresh Astra xhigh referee queued. |
-| M189 | Shorter analytic proof of Question 1, including invariance of the tori | repository, Fable 5.2 xhigh, 8-11, 1 GB, cluster | 2026-12-13 23:27, 4 h | RUNNING. [Review and proof](../../swarm/M189/BRIEF.md) following [Opus first test](../../swarm/M189/BRIEF_NOTES.md). Astra xhigh referee queued. |
+| X170 | Does an isolated angular QS torus force zero shear in an analytic filling? | repository, Astra persistent, 4-7, 1 GB, cluster | 2026-12-13 20:56, 5 h | ENDED. [Partial exclusions accepted](../../swarm/X170/REVIEW.md), including the Gardner family. General question open. Lane 85,495,158 tokens. Referee 10,725,392 tokens. |
+| X169 | Two isolated angular QS tori in one real-analytic filling | repository, Astra persistent, 0-3, 1 GB, cluster | 2026-12-13 21:14, 5 h | REVIEWING. [Partial rigidity and pair exclusions](../../swarm/X169/result.md). Lane 83,831,530 tokens. Astra xhigh since 02:13. |
+| M189 | Shorter analytic proof of Question 1, including invariance of the tori | repository, Fable 5.2 xhigh, 8-11, 1 GB, cluster | 2026-12-13 23:27, 4 h | ENDED. [Analytic shortcut accepted](../../swarm/M189/REVIEW.md), with further simplification if one line fails to close. Lane 75 turns, 4,153,041 ms, $21.08 reported. Referee 7,480,913 tokens. |
 | X171 | public statements of smooth pressure rigidity | worktree, Astra xhigh, 12-15, 2 GB raised to 4 GB | 2026-12-13 23:39, 4 h | ENDED. [41–44 and three witnesses faithful](../../swarm/X171/REVIEW.md). 15 files frozen, proofs open. Astra 10,613,576 tokens. Fable 5.2 xhigh 92 turns, 1,406,015 ms, $11.78 cumulative reported. |
-| M190 | finite pressure identities and certificate performance | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 00:20, 4 h | RUNNING. [Brief](../../swarm/M190/BRIEF.md). Opus xhigh proof pilot. Compare equivalent encodings and measure time and memory. |
+| M190 | finite pressure identities and certificate performance | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 00:20, 4 h | RUNNING. [Brief](../../swarm/M190/BRIEF.md). Pilot passed at 01c7ae7. Continuing with data registration and direct export replay. First pass 362 turns, 7,138,891 ms, $24.38. |
+| M191 | angular determinant for continuation at zero pairing | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 00:50, 4 h | ENDED. [Factored proofs](../../swarm/M191/result.md). All six kernels passed four first-factor theorems. No new placeholders or gap. Lane 186 turns, 2,159,328 ms, $9.47 reported. |
+| X172 | joint Boozer charts, angular action and defect | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 01:29, 4 h | ENDED. [01–03 and three witnesses faithful](../../swarm/X172/REVIEW.md). Nine files frozen, proofs open. Astra 8,500,580 tokens. Fable 5.2 xhigh 80 turns, 1,282,248 ms, $12.22 cumulative reported. |
+| M192 | proofs of the two explicit fillings | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 02:09, 5 h | RUNNING. [Brief](../../swarm/M192/BRIEF.md). Prove the resonant vacuum and varying-pressure witnesses from X171. |
+| X173 | closed curves, periodic moments and magnetic time | worktree, Astra xhigh, 4-7, 4 GB | 2026-12-14 02:18, 4 h | REVIEWING. Drafts 08, 10, 31 with witnesses at b77534a. Astra 9,840,051 tokens. Fable 5.2 xhigh since 02:32. |
