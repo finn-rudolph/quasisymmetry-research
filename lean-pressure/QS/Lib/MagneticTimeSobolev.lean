@@ -9,18 +9,21 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Algebra.QuadraticDiscriminant
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
 
 /-! Lane M210. A concrete instance of the analysis interface `NormScale`: the Sobolev scale
 `N_k` on the closed balls `B_r = closedBall x₀ (min r R)` inside `U`,
 
 `N₀ r f = ‖f‖_{L²(B_r)}`, `N_{k+1} r f = N_k r f + Σ_c N_k r (∂_c f)`, used with `k = 6`.
 
-Proved here: the seminorm, congruence and monotonicity fields, and the div–curl field, by induction
-on `k` from the interior `L²` estimate `interior_divCurl` (`QS/Lib/MagneticTimeDivCurl.lean`;
-derivatives commute with div and curl by the symmetry of `D²v`).
+Proved here: the seminorm, congruence and monotonicity fields, smooth cutoffs (`exists_cutoff`),
+and the div–curl field, by induction on `k` from the interior `L²` estimate `interior_divCurl`
+(`QS/Lib/MagneticTimeDivCurl.lean`; derivatives commute with div and curl by the symmetry of `D²v`).
 
 Open (named lemmas, classical real analysis, independent of MHD):
-* `exists_cutoff` — smooth cutoffs between `B_{r+δ/2}` and `B_{r+δ}` with `|∂χ| ≤ C₀/δ`;
 * `sobN_sup` — `H⁶(B_{R/2}) ⊂ L^∞` (Sobolev embedding on a ball in `ℝ³`);
 * `sobN_mul` — `H⁶(B_r)` is an algebra, uniformly for `r ∈ [R/2, R]`. -/
 
@@ -225,13 +228,126 @@ end Fields
 
 /-! ### The div–curl field -/
 
-/-- **Cutoff functions** (open, elementary): smooth, `|χ| ≤ 1`, `χ = 1` on `ball x₀ (r + δ/2)`,
-supported in `closedBall x₀ (r + δ)`, with `|∂_c χ| ≤ C₀/δ`. For instance
+private theorem smoothTransition_deriv_bound :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ t, |deriv Real.smoothTransition t| ≤ C := by
+  have hc : Continuous (deriv Real.smoothTransition) :=
+    (Real.smoothTransition.contDiff (n := 1)).continuous_deriv le_rfl
+  obtain ⟨C, hC⟩ := (isCompact_Icc (a := (0 : ℝ)) (b := 1)).exists_bound_of_continuousOn
+    hc.continuousOn
+  refine ⟨max C 0, le_max_right _ _, fun t => ?_⟩
+  rcases lt_or_ge t 0 with h0 | h0
+  · have he : Real.smoothTransition =ᶠ[nhds t] fun _ => 0 :=
+      Filter.eventually_of_mem (Iio_mem_nhds h0) fun s hs =>
+        Real.smoothTransition.zero_of_nonpos (le_of_lt hs)
+    rw [he.deriv_eq]
+    simp
+  rcases le_or_gt t 1 with h1 | h1
+  · have h := hC t ⟨h0, h1⟩
+    rw [Real.norm_eq_abs] at h
+    exact h.trans (le_max_left _ _)
+  · have he : Real.smoothTransition =ᶠ[nhds t] fun _ => 1 :=
+      Filter.eventually_of_mem (Ioi_mem_nhds h1) fun s hs =>
+        Real.smoothTransition.one_of_one_le (le_of_lt hs)
+    rw [he.deriv_eq]
+    simp
+
+/-- **Cutoff functions**: smooth, `|χ| ≤ 1`, `χ = 1` on `ball x₀ (r + δ/2)`, supported in
+`closedBall x₀ (r + δ)`, with `|∂_c χ| ≤ C₀/δ`:
 `χ y = smoothTransition ((ρ₂² − |y − x₀|²)/(ρ₂² − ρ₁²))` with `ρ₁ = r + δ/2`, `ρ₂ = r + 3δ/4`. -/
 theorem exists_cutoff : ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ (x₀ : E3) (r δ : ℝ), 0 ≤ r → 0 < δ →
     ∃ χ : E3 → ℝ, ContDiff ℝ ∞ χ ∧ (∀ y, |χ y| ≤ 1) ∧ (∀ y ∈ ball x₀ (r + δ / 2), χ y = 1) ∧
       tsupport χ ⊆ closedBall x₀ (r + δ) ∧
-      ∀ y (c : Fin 3), |fderiv ℝ χ y (EuclideanSpace.single c 1)| ≤ C₀ / δ := sorry
+      ∀ y (c : Fin 3), |fderiv ℝ χ y (EuclideanSpace.single c 1)| ≤ C₀ / δ := by
+  obtain ⟨C, hC0, hC⟩ := smoothTransition_deriv_bound
+  refine ⟨8 * C, by positivity, fun x₀ r δ hr hδ => ?_⟩
+  set ρ₁ := r + δ / 2 with hρ₁
+  set ρ₂ := r + 3 * δ / 4 with hρ₂
+  set d := ρ₂ ^ 2 - ρ₁ ^ 2 with hd
+  have hd0 : 0 < d := by
+    rw [hd, hρ₁, hρ₂]
+    nlinarith
+  set g : E3 → ℝ := fun y => (ρ₂ ^ 2 - ‖y - x₀‖ ^ 2) / d with hg
+  set χ : E3 → ℝ := fun y => Real.smoothTransition (g y) with hχ
+  have hgd : ∀ y, HasFDerivAt g ((-d⁻¹) • (2 • (innerSL ℝ (y - x₀)).comp
+      (ContinuousLinearMap.id ℝ E3))) y := by
+    intro y
+    have h1 : HasFDerivAt (fun y : E3 => ‖y - x₀‖ ^ 2)
+        (2 • (innerSL ℝ (y - x₀)).comp (ContinuousLinearMap.id ℝ E3)) y :=
+      ((hasFDerivAt_id y).sub_const x₀).norm_sq
+    have h2 := (h1.const_sub (ρ₂ ^ 2)).mul_const d⁻¹
+    refine (h2.congr_fderiv ?_).congr_of_eventuallyEq ?_
+    · ext w
+      simp
+    · exact Filter.Eventually.of_forall fun z => by simp [hg, div_eq_mul_inv]
+  have hgc : ContDiff ℝ ∞ g := by
+    have : ContDiff ℝ ∞ (fun y : E3 => ‖y - x₀‖ ^ 2) :=
+      (contDiff_norm_sq ℝ).comp (contDiff_id.sub contDiff_const)
+    exact (contDiff_const.sub this).div_const d
+  refine ⟨χ, (Real.smoothTransition.contDiff (n := ⊤)).comp hgc, fun y => ?_, fun y hy => ?_,
+    ?_, fun y c => ?_⟩
+  · rw [abs_le]
+    exact ⟨by linarith [Real.smoothTransition.nonneg (g y)], Real.smoothTransition.le_one _⟩
+  · apply Real.smoothTransition.one_of_one_le
+    rw [mem_ball, dist_eq_norm] at hy
+    have hn : ‖y - x₀‖ ^ 2 < ρ₁ ^ 2 := by
+      have := norm_nonneg (y - x₀)
+      nlinarith
+    rw [hg, le_div_iff₀ hd0, hd]
+    linarith
+  · refine closure_minimal (fun y hy => ?_) isClosed_closedBall
+    rw [mem_closedBall, dist_eq_norm]
+    by_contra hcon
+    push_neg at hcon
+    apply hy
+    apply Real.smoothTransition.zero_of_nonpos
+    have hn : ρ₂ ^ 2 ≤ ‖y - x₀‖ ^ 2 := by
+      have : ρ₂ ≤ ‖y - x₀‖ := by rw [hρ₂]; linarith
+      nlinarith [show (0 : ℝ) ≤ ρ₂ by rw [hρ₂]; positivity]
+    rw [hg]
+    exact div_nonpos_of_nonpos_of_nonneg (by linarith) hd0.le
+  · have hT : HasDerivAt Real.smoothTransition (deriv Real.smoothTransition (g y)) (g y) :=
+      (Real.smoothTransition.contDiff (n := 1)).differentiable one_ne_zero |>.differentiableAt
+        |>.hasDerivAt
+    have hF := hT.comp_hasFDerivAt y (hgd y)
+    rw [show χ = Real.smoothTransition ∘ g from rfl, hF.fderiv]
+    simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.coe_comp,
+      Function.comp_apply, ContinuousLinearMap.id_apply, innerSL_apply_apply, smul_eq_mul,
+      nsmul_eq_mul, Nat.cast_ofNat]
+    set e : E3 := EuclideanSpace.single c 1
+    have he : ‖e‖ = 1 := by simp [e]
+    have hin : |inner ℝ (y - x₀) e| ≤ ‖y - x₀‖ := by
+      have := abs_real_inner_le_norm (y - x₀) e
+      rwa [he, mul_one] at this
+    rcases le_or_gt ‖y - x₀‖ ρ₂ with hy | hy
+    · -- the inner factor is at most `2ρ₂/d ≤ 8/δ`
+      have hρ : 0 < ρ₂ := by rw [hρ₂]; positivity
+      have hdρ : δ / 4 * ρ₂ ≤ d := by
+        rw [hd, hρ₁, hρ₂]
+        nlinarith
+      have hfac : |d⁻¹ * (2 * inner ℝ (y - x₀) e)| ≤ 8 / δ := by
+        rw [abs_mul, abs_mul, abs_inv, abs_of_pos hd0, abs_two]
+        rw [inv_mul_le_iff₀ hd0]
+        calc 2 * |inner ℝ (y - x₀) e| ≤ 2 * ρ₂ := by linarith
+          _ = 8 / δ * (δ / 4 * ρ₂) := by field_simp; ring
+          _ ≤ 8 / δ * d := mul_le_mul_of_nonneg_left hdρ (by positivity)
+          _ = d * (8 / δ) := mul_comm _ _
+      calc |deriv Real.smoothTransition (g y) * (-d⁻¹ * (2 * inner ℝ (y - x₀) e))|
+          = |deriv Real.smoothTransition (g y)| * |d⁻¹ * (2 * inner ℝ (y - x₀) e)| := by
+            rw [abs_mul, neg_mul, abs_neg]
+        _ ≤ C * (8 / δ) := mul_le_mul (hC _) hfac (abs_nonneg _) hC0
+        _ = 8 * C / δ := by ring
+    · -- outside the support the derivative of the transition vanishes
+      have hneg : g y < 0 := by
+        have hn : ρ₂ ^ 2 < ‖y - x₀‖ ^ 2 := by
+          nlinarith [show (0 : ℝ) ≤ ρ₂ by rw [hρ₂]; positivity]
+        rw [hg]
+        exact div_neg_of_neg_of_pos (by linarith) hd0
+      have he0 : Real.smoothTransition =ᶠ[nhds (g y)] fun _ => 0 :=
+        Filter.eventually_of_mem (Iio_mem_nhds hneg) fun s hs =>
+          Real.smoothTransition.zero_of_nonpos (le_of_lt hs)
+      rw [he0.deriv_eq]
+      simp only [deriv_const', zero_mul, abs_zero]
+      positivity
 
 private theorem sqrt_bound (X C : Fin 3 → Fin 3 → ℝ) (D : ℝ) (V : Fin 3 → ℝ) (M : ℝ)
     (hX : ∀ a b, 0 ≤ X a b) (hC : ∀ a b, 0 ≤ C a b) (hD : 0 ≤ D) (hV : ∀ a, 0 ≤ V a)
