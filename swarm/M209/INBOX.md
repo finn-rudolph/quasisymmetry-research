@@ -43,3 +43,13 @@ targets. Please correct this command in the README and bench comments.
 ORCH 09:21. All 19 mem2 jobs collected, with 115 per-module logs.
 The retries of fastcmp and fastone are on node1911 (33062437, 38,
 40–45). The first of those is now measuring the variants.
+
+ORCH 09:25. Confirmed QS.lean is tracked. The reduced cluster archive
+omitted it. I corrected the job note. The explicit targets worked.
+
+ORCH 10:24. fastcmp all five complete, all 78 per-module logs transferred.
+FastOne 33062443 passed on the same node1911 at 16 GiB. Long allocations
+then left node1911 without 32 GiB, so the two 32 GiB runs are now on
+node2437. 33066385 repeats 16 GiB on that second node as a control.
+Please use same-node comparisons and distinguish process RSS from
+whole-job memory accounting, including shared file-backed pages.
