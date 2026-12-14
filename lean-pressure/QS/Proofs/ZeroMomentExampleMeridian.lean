@@ -8,6 +8,7 @@ import QS.Proofs.FillingExampleResonant
 import QS.Proofs.FillingExampleGeometry
 import QS.Proofs.RotationExampleAction
 import QS.Proofs.ZeroMomentExampleBalance
+import QS.Proofs.MeridianLabelExists
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.FDeriv.Prod
@@ -50,10 +51,14 @@ structure IsMeridianLabel (D : Set (ℝ × ℝ)) (f : ℝ × ℝ → ℝ) : Prop
   critical : fderiv ℝ f (1, 0) = 0
   hessian : ∀ a b : ℝ × ℝ, fderiv ℝ (fderiv ℝ f) (1, 0) a b = a.1 * b.1 / 2 + 2 * (a.2 * b.2)
 
-/-- **Open: X154 (87)–(89) at `k = 2`.** In `x = R - 1`, `y = z`, the unique formal solution
-`v = x² + y² + w` of X154 (89) with `G = 8 (1 + x)²` converges (majorant series and the analytic
-implicit function theorem); `f(t, z) = v(√t - 1, z)` on a small disk about `(1, 0)`. -/
-theorem exists_meridianLabel : ∃ (D : Set (ℝ × ℝ)) (f : ℝ × ℝ → ℝ), IsMeridianLabel D f := sorry
+/-- **X154 (87)–(89) at `k = 2`** (lane M236). In `x = R - 1`, `y = z`, the formal solution
+`v = x² + y² + w` of X154 (89) with `G = 8 (1 + x)²` is built coefficientwise in `ζ^a ζ̄^b`,
+`ζ = x + i y` (`QS.MeridianLabel.resid_coef`); its convergence (`QS.MeridianLabel.coef_bound`)
+and evaluation (`QS.MeridianLabel.isPlanarLabel_of_formal`) give a smooth planar label on a small
+ball, and `f(t, z) = v(√t - 1, z)` (`QS.MeridianLabel.IsPlanarLabel.meridian`). -/
+theorem exists_meridianLabel : ∃ (D : Set (ℝ × ℝ)) (f : ℝ × ℝ → ℝ), IsMeridianLabel D f := by
+  obtain ⟨D, f, h1, h2, h3, h4, h5, h6, h7, h8⟩ := QS.MeridianLabel.exists_meridian
+  exact ⟨D, f, ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩⟩
 
 /-! ### Calculus in meridian coordinates -/
 
