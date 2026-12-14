@@ -1,4 +1,4 @@
-STATUS 16:10 | now: second route (union of 35's band symmetry with the axis) | since last: 41 assembled (AngularAssembly.lean), implication axiom-clean, check.sh PASS, commit 1090d12 | next: axis-union lemma, interface test, result.md
+STATUS 15:45 | now: done; result.md written | since last: union route (AngularAssemblyAxis), both implications axiom-clean, check.sh PASS at a4f5ad1 | next: none (41 open only through 11, 16, 30, 40, 33, 34)
 
 # M237 notes
 
@@ -12,3 +12,7 @@ Route (41 = `QS.AngularRigidity`):
 7. `IsAxisCircle.neg` (CoreRotationBasics) for `n = -e`.
 
 Write tool is refused in this session; files are written with shell heredocs.
+
+Done (see result.md). Files: lean-pressure/QS/Proofs/AngularAssembly.lean, AngularAssemblyAxis.lean,
+AngularRigidity.lean. Route 2 (union of 35's band symmetry with the axis symmetry) is
+`angularRigidity_of_parts_union`. Correction: the 16:10 status line was written at about 15:40.
