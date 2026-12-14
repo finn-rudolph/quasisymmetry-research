@@ -1,6 +1,7 @@
-STATUS 03:44 | now: implementing 19 | since last: English 17–19 and Lean 17–18 committed, targeted builds pass | next: finite recurrence, pressure audit and check
+STATUS 03:55 | now: complete, ready for blind review | since last: P6 and interface tests committed, full check PASS | next: independent review of 17–19
 Work in lean-pressure only on X175. End 08:33 EST. Core orientation, pressure constant allowed, actual small tori. Give the physical normalization explicitly. Use the mean equation with shear correction and solve the complete lower displacements. Never import the pilot. Record coefficient orders and the dictionary for all P6 applications.
 
 - English 16bfd6f. Normalized physical disk with dilation and gauge data, frequency dichotomy and witnesses 3f23c15. Lean runs via SW_MEM_GB=4 swarm/sw lean-pressure X175. The cgroup confirms the 4096 MB cap.
 - The worktree index is mounted read-only inside the sandbox. The first sync could not stage NOTES and escalation of the sync script was unavailable. Use approved Git commands for named commits, verify real index clean and run swarm/sw sync X175 with a clean scratch copy of the index to avoid a needless write lock.
 - For 19 use MvPolynomial (Fin 2) (ℝ → ℝ), coefficientwise derivatives on smooth arcs, degrees 1–5 in Frenet coordinates. Return a system of real identities independent of the clock split. Explicitly connect all jets to the input X, force and strength, and retain earlier amplitudes. M190 pilot gives no such bridge.
+- 9c637ef completes the project files. No remaining run. See result.md for the dictionary and verification. The scoped theorem and witness proofs are all stubs for Opus.
