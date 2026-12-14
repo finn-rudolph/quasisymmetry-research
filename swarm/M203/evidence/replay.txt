@@ -1,0 +1,41 @@
+Tested worktree a9e85b08bf2999c26ab266d8998da3a64db3d40b
+swarm/ORCH/pressure_replay.sh M203 AxialStrength
+ReplayChallenge has one placeholder per target. ReplaySolution imports the actual proof modules.
+The elapsed time includes warm builds, export and six replays in the default sandbox.
+
+6eb2b52aa3149e78825e176b02cb1134f75b9215d4e8fbee529d27ce5d35896e  QS/Defs/AngularAction.lean
+0baf7981f732f3f5f2241c455d51c84c4d97b730dff930b52d57cf94e2043ad5  QS/Defs/AxialData.lean
+614cd52b0c46f90cd83f1819a5b11b0a9cfa3fb3bd7baedca88f4b003667fbed  QS/Defs/Curves.lean
+f53082a6a9ac564bccafc87b68744bcc2feab3bde3507965acf3c7604f4647d8  QS/Defs/Equilibrium.lean
+6a8baf74007113cb48d85fd18454ebd3a70bba4622b7b0fd30a0d9d9e0a64209  QS/Defs/Filling.lean
+ab034e2993c4ee28e49e82f005f75ce75a577e5091383d2ff807d4b4938fdf47  QS/Defs/LeafAngles.lean
+0b1e6a9d3b2cb763ce4d8e9778a08cd37cc9177eaad58ef8a7882d49f7115a3a  QS/Defs/RegularBand.lean
+488fec5a0037a8a150faae85705a541314ba022ada713e7b038618cf0118ad41  QS/Defs/Space.lean
+911a3ef92d27b32293d3fd038bdcf06fa9c2b670541ad35b550f43affc5fe6cd  QS/Statements/AxialStrength.lean
+
+Resolving dependencies
+Building QS.Tests.ReplayChallenge
+⚠ [5208/5209] Built QS.Tests.ReplayChallenge (3.2s)
+Build completed successfully (5209 jobs).
+Building QS.Tests.ReplaySolution
+✔ [5836/5837] Built QS.Tests.ReplaySolution (2.2s)
+Build completed successfully (5837 jobs).
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 46249 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 46248 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 46248 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Elapsed 447.40 s

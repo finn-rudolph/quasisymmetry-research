@@ -68,16 +68,15 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 ### Pressure proof progress
 
-- 19/44 frozen. See lean-pressure/STATEMENTS.md and rounds/R24/LANES.md.
+- 24/44 frozen. See lean-pressure/STATEMENTS.md and rounds/R24/LANES.md.
   X171 41–44, X172 01–03, X173 08, 10 and 31, X174 04–07, X175 17–19,
-  X176 09 and 11.
+  X176 09 and 11, X177 12–16.
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- 01 (M196 + M198, 3683d72), 02 (M202, a721127), 03 (M194, 34d2291)
-  and 08 (M195, bed5052) proved. The witnesses for 01, 08 and the two for 41 (M192) proved.
-  Ordinary check PASS, 2,921 declarations on a752356. Six-kernel checks
-  passed 01, 02, 03, 08 and all five examples. See their evidence files.
+- Proved 01–04 and 08. Witnesses 01, 08, 10, 41 (two) and 43 proved.
+  Ordinary check PASS, 3,841 declarations on 4d83e53. Six-kernel checks
+  passed 01–04, 08 and all six examples. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -93,21 +92,25 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M202 merged a721127. Companion 02 proved with 01 as input. Use
   exists_smooth_sign to lift smooth pairs given up to sign on an interval.
-  3,237 declarations checked. Companions 01, 02, 03, 08 proved.
 
 - M199 merged 09213fe. Force-free example of 43 proved with the field
   scaled by 1/4 to get unit speed. All six replays passed in 414.48 s.
-  Next M206 for the 02–04 witnesses, M207 field library after M204,
-  M208 core extension after M203. X178 for 20–23, then X179 for 24–26.
+  Next M206 for 02–04 witnesses, M209 for input memory after M205,
+  M210 for 31, M211 for 06. X179 for 24–26 after X178.
 
 - M201 merged 7b6b161. Smooth model follows from data of 19, no new
   open lemma. Physical existence still uses 19. Keep InputIdentification
   internal as its type names specific tables. Integrated check PASS on 3,357
   declarations.
 
-- X177 in review. Drafts 12–16 and witnesses at 1ce13da. Astra 17,411,510 tokens. Fable 5.2 xhigh since 05:59. 16 draft files.
+- X177 merged 4d83e53. Regenerated all 43 files in the blind packet,
+  identical to the reviewed version. See review O1 for a useful extra
+  test of negative scaling in 12. Add in tests in the witness lane.
+  Use 15(2) on the actual filling, 16 for circularity only.
 
-- M203 started 2026-12-14 05:35 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. strength and pairing near the axis. Prove 04 from the given action and the physical filling.
+- M203 merged a9e85b0. 04 proved without the coarea formula. Pairing first,
+  then a two-sign argument at curved points and potential along the flow at
+  straight arcs. See M203/result for reusable facts in 05–07.
 
 - M204 merged 64fc6a1. Witness and constant case of 10 proved. Two open
   lemmas on a mixed arc in PeriodicMomentMixedArc.lean (X156 §§2–4).
@@ -115,7 +118,11 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M205 started 2026-12-14 05:42 EST. Opus xhigh, 12-15, 4 GB, 5 h, worktree. input polynomials of the pressure equations. Derive the four table inputs from the recurrence in 19 using M201's model.
 
-- M207 started 2026-12-14 06:23 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. Taylor series of smooth pressure data. Begin the field library with the real and complex series operations and the mixed arc of 10.
+- M207 proof review at 38a9415 since 06:56. Taylor field library proved. Mixed arcs of 10 reduced to one open formal identity.
+
+- X178 in review. Drafts 20–23 and witnesses at d716f6a. Astra 15,414,992 tokens. Fable 5.2 xhigh since 06:56. 11 draft files.
+
+- M208 started 2026-12-14 06:40 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. extension of the action across the axis. Prove 05 using M203 and the core geometry.
 
 ## Round 23
 
@@ -243,4 +250,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X180 (Astra), M209 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X180 (Astra), M212 (Claude), S7 (strategy agents), Q6 (checking agents).
