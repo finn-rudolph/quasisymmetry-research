@@ -47,7 +47,7 @@ export row_C_wrong.ndjson, 26302439 bytes, sha256 0384f1f23c8d8366dd5211086c7f81
   lean4lean exit 1  wall 5.13 s  output 11 lines
   | uncaught exception: at _private.QS.Lib.RowLiftRowC.0.QS.RowLift.sum_C._proof_1_1: (kernel) application type mismatch
   |   [Error pretty printing expression: Unknown constant `ident`. Falling back to raw printer.]
-  |   id.{0} (Eq.{1} Bool (Decidable.decide (Eq.{1} Bool (QS.Cert.checkSum QS.RowLift.cert_C) Bool.true) (instDecidableEqBool (QS.Cert.checkSum QS.RowLift.cert_C) Bool.true)) Bool.true) (Eq.refl.{1} Bool 
+  |   id.{0} (Eq.{1} Bool (Decidable.decide (Eq.{1} Bool (QS.Cert.checkSum QS.RowLift.cert_C) Bool.true) (instDecidableEqBool (QS.Cert.checkSum QS.RowLift.cert_C) Bool.true)) Bool.true) (Eq.refl.{1} Bool
   | argument has type
   |   [Error pretty printing expression: Unknown constant `ident`. Falling back to raw printer.]
   |   Eq.{1} Bool Bool.true Bool.true
