@@ -255,6 +255,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M232 started 2026-12-14 14:02 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. local rigidity for a mixed cubic. Prove 14 on an arbitrary open interval, including the quartic equality case.
 
+- X185 started 2026-12-14 14:09 EST. Astra xhigh, 2-3, 4 GB, 5 h, worktree. the zero Hessian rotation and the circular core theorem. Write 39–40 with witnesses, the dense and zero speed alternatives, and composition with 41.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a

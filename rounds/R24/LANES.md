@@ -37,8 +37,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-X185 reserved for [rotation at zero Hessian and on a tube 39–40](../../swarm/X185/BRIEF.md), Astra xhigh.
-
 M230 reserved for [the trace in 09](../../swarm/M230/BRIEF.md), Opus xhigh after M229.
 
 M233 reserved for [the binormal slice without the mixed cubic in 15](../../swarm/M233/BRIEF.md), Opus xhigh.
@@ -114,3 +112,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M223 | the shear flow examples for magnetic time analyticity | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 13:28, 5 h | ENDED. [Witness 31 proved](../../swarm/M223/result.md). Opus 42 turns, 1,583,323 ms, $2.07 reported. |
 | M231 | the transverse kernel in the rank one disk | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 13:57, 5 h | RUNNING. [Brief](../../swarm/M231/BRIEF.md). Prove 13 from periodic transverse data, including constant and moving branches. |
 | M232 | local rigidity for a mixed cubic | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 14:02, 5 h | RUNNING. [Brief](../../swarm/M232/BRIEF.md). Prove 14 on an arbitrary open interval, including the quartic equality case. |
+| X185 | the zero Hessian rotation and the circular core theorem | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 14:09, 5 h | RUNNING. [Brief](../../swarm/X185/BRIEF.md). Write 39–40 with witnesses, the dense and zero speed alternatives, and composition with 41. |
