@@ -446,8 +446,16 @@ perturbation decouple; each mode $p\ge1$ is a system of 10 real equations for 10
   part outside the range, relative to the forcing, is $0.0042,\ 0.097,\ 0.29,\ 0.48,\ 0.48$ at
   $kr_0=0.1,\ 0.5,\ 1,\ 2,\ 6$ for $M=1$, $0.0039$ to $0.48$ for $M=2$ ($kr_0=0.2$ to $6$) and $0.0058$ to $0.45$ for
   $M=3$ ($kr_0=0.35$ to $6$). It grows monotonically up to $kr_0=3$ and shows no zero on the grid of 12 radii. It
-  does not depend on the truncation ($P=4,6,9$ give $0.2935$ at $M=1$, $kr_0=1$). At small radius it scales
-  like $(kr_0)^2$.
+  does not depend on the truncation ($P=4,6,9$ give $0.2935$ at $M=1$, $kr_0=1$), on the number of collocation
+  points ($15,28,56$) or on the finite-difference step ($10^{-4}$ to $10^{-7}$): six equal digits in three cases
+  (`manyper_rob.py`, `manyper_rob.txt`). At small radius it scales like $(kr_0)^2$.
+- The cokernel (`manyper_cok.py`, `manyper_cok.txt`). The left null vector of the mode-1 block of the same parity
+  as the forcing is real. Written as coefficients $(c_-,c_+)$ on $e^{i(M\mp1)\theta}$ for condition 1 and
+  $c_2,c_3,c_4$ on $\cos\theta$ for conditions 2, 3, 4, it has $c_4\ne0$ in all 12 cases ($M=1,2,3$,
+  $kr_0=0.5,1,2,4$), which is the obstruction, and $c_3=-(r_0^2/M)\,c_2$ to six digits. The last relation is the
+  elimination of the dipole of $h$: with $\beta_\tau=M/r_0$ it reads $c_2(\tilde\psi-r_0\partial_\nu\tilde\psi)$,
+  which vanishes on $h=x$. For $M=1$, $kr_0=1$: $(c_-,c_+,c_2,c_3,c_4)=(-0.3772,-2.1177,0.8228,-0.8228,1)$. A
+  closed form was not derived.
 - Nonlinear least squares from the helical solution: at $\tilde R^{-1}=0$ and a random start nearby it converges
   ($\le10^{-13}$); at $\tilde R^{-1}=0.02$ or $0.05$ it does not (residual $3\times10^{-4}$ to $6\times10^{-3}$) in the
   three cases run.

@@ -104,7 +104,8 @@ $\cos(\pi\delta/K')/[\cosh u_0\cosh v_0\cosh(\pi K/K')]$ for one period and zero
 - **Scope.** This is the periodic cylinder with a fixed number of periods. It is not a limit of the problem in
   $\mathbb R^3$: there the base field $c\nabla\phi$ has strength $1/R^2$, not constant on a closed section. In the
   many-period limit the full-turn return is the flow of $\tilde\psi=\psi_2+\text{harmonic}$, and finite return asks
-  only that $\tilde\psi$ be isochronous. Profiles with several harmonics are open even in the model.
+  that $\tilde\psi$ be isochronous, not that $\psi_2$ be harmonic (the other conditions of that regime are in
+  result 10). Profiles with several harmonics are open even in the model.
 
 - **Two harmonics: exploration, inconclusive** (`twoharm.py`, `twoharm.txt`; float64 least squares, crude). The
   pointwise statement of Proposition 8 is false for two harmonics: $\varphi_{N'}=\sinh kx$,
@@ -224,8 +225,13 @@ Found in the last two hours; checked less than the rest. proof.md §9.
 - **Curvature.** The term $x/\tilde R$ forces mode 1 of condition 4. It is not in the range of the linearization.
   The part outside the range, relative to the forcing: $0.0042,\ 0.097,\ 0.29,\ 0.48,\ 0.48$ at
   $kr_0=0.1,\ 0.5,\ 1,\ 2,\ 6$ ($M=1$); $0.0039$ to $0.48$ ($M=2$, $kr_0=0.2$ to $6$); $0.0058$ to $0.45$ ($M=3$,
-  $kr_0=0.35$ to $6$). No zero on a grid of 12 radii. Independent of the truncation ($P=4,6,9$: $0.2935$). It
+  $kr_0=0.35$ to $6$). No zero on a grid of 12 radii. Independent of the truncation ($P=4,6,9$: $0.2935$), of the
+  number of collocation points and of the finite-difference step (six equal digits, `manyper_rob.txt`). It
   scales like $(kr_0)^2$ at small radius, in line with the solvability of the near-axis theory at first order.
+- **Cokernel** (`manyper_cok.py`, `manyper_cok.txt`). The left null vector of the mode-1 block is real, its entry
+  on condition 4 is nonzero in all 12 cases printed ($M=1,2,3$; $kr_0=0.5,1,2,4$), and its entries on conditions 2
+  and 3 satisfy $c_3=-(r_0^2/M)c_2$ to six digits (the dipole of $h$ drops out). So the obstruction has a clean
+  analytic structure; a closed form was not derived.
 - **Nonlinear least squares** (three cases): at $\tilde R^{-1}=0$ from a random start near the helical solution it
   converges ($\le10^{-13}$). At $\tilde R^{-1}=0.02$ and $0.05$ it does not: residuals $3.2\times10^{-3}$,
   $5.9\times10^{-3}$, $3.4\times10^{-4}$.
@@ -306,10 +312,13 @@ Found in the last two hours; checked less than the rest. proof.md §9.
   to the final batch, up to 8 processes on the 4 cores for about 20 minutes, each run with the script version on
   disk when it started. Its early lines were lost when I emptied the output file; its six last lines are in
   `twoharm.txt`: lines 3, 4, 11, 12 are from an intermediate version (mean radius down to $0.4/k$) and are not in
-  the table; lines 19, 20 are from the final version.
+  the table; lines 19, 20 are from the final version and are repeated identically by the final batch (lines 29,
+  30).
 - **`swarm/sw` changed on disk at 23:14 during my last batch** (not by me). Two wrapper calls printed a shell
   syntax error (`line 428`) after their Python process had written its result line (`twoharm.txt`, lines 24–28).
-  The result lines are complete. The exit status of those two wrapper calls was not recorded.
+  The result lines are complete. The exit status of those two wrapper calls was not recorded. The messages
+  contained the absolute path of the wrapper, which went into the sync of 23:19; I shortened it to `swarm/sw` in
+  the file afterwards (the earlier commit still has it).
 - **Two Bash calls were denied by the harness** (a wait loop; an in-place edit chained with a status query). Not
   retried. No effect on results.
 - **`web_check.py`** printed its checks and then ended with an IndexError at a grid point outside the regular
@@ -317,7 +326,8 @@ Found in the last two hours; checked less than the rest. proof.md §9.
 
 ## Unfinished runs and cluster requests
 
-No run is unfinished. Two runs ended early and are listed under "What failed". No cluster request was made.
+No run is unfinished: every background batch has exited (the last one at 23:21). Runs that ended early or with an
+error message are listed under "What failed". No cluster request was made.
 
 ## Ideas not pursued, and what I would try next
 
@@ -329,7 +339,10 @@ No run is unfinished. Two runs ended early and are listed under "What failed". N
   $\Gamma$. A boundary-integral formulation with $\Gamma$ and $\beta$ as the only unknowns would be the clean
   numerical test; `twoharm.py` is a first, crude version (result 5).
 - **The many-period limit** (proof.md §9, result 10). (i) Derive the cokernel vector of the mode-1 block in closed
-  form; it should come from a translation identity, and then the non-solvability becomes a proof. (ii) Decide
+  form (numbers in `manyper_cok.txt`); it should come from a translation identity, and then the non-solvability
+  becomes a proof. The stress-tensor identity of the Helmholtz equation with conditions 1 and 4 gives
+  $\oint_\Gamma\beta_\tau\,(j_\nu\tau-j_\tau\nu)\,ds=\tfrac12\tilde R^{-1}|\Omega|\,e_x$, $j=\operatorname{Im}(\bar\varphi\nabla\varphi)$;
+  I could not close it with conditions 2 and 3 (not checked beyond the derivation). (ii) Decide
   whether the flat problem 1–4 has solutions other than the helical ones; conditions 1 and 4 are boundary
   conditions of Serrin type ($|\varphi|$ and $|\nabla\varphi|$ constant on $\Gamma$). (iii) Add slow modulation
   around the torus and see whether torsion of the axis enters the mode-1 solvability condition. (iv) For a

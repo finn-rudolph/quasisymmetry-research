@@ -1,4 +1,4 @@
-STATUS 23:19 | now: last two runs of the final twoharm batch still going (duplicates of two finished lines); write-up otherwise complete | since last: corrected the many-period formulation (condition 4 was missing), checked its formula (avg_check), linearized the corrected problem at the helical solution (manyper): curvature forcing not in the range; twoharm exploration tabulated (inconclusive); second batch finished | next: wait for the batch to end, final check of result.md, final sync, return
+STATUS 23:22 | now: finished; all runs have exited; result.md complete | since last: last exploration batch ended 23:21 (table in result 5, inconclusive); cokernel structure and robustness of the many-period linearization (manyper_cok, manyper_rob); path redacted in twoharm.txt | next: return
 
 # M188 notes
 
@@ -77,6 +77,9 @@ Started 2026-12-13 20:55. Deadline 2026-12-14 00:55.
     the final batch, each of its runs using the script version on disk at its start. In the small-$\Gamma$ limit
     ($kr_0\to0$) the obstruction of Prop 8 weakens like a power of $kr_0$ (at $k=0$ the linear map $\varphi=w$ is a
     solution), so the mean radius must be held fixed for the residual to mean anything.
+    Final batch (mean radius in $[0.8,1.1]/k$): end residuals $1.7$–$2.5\times10^{-2}$ (control, one harmonic),
+    $3.1$–$3.7\times10^{-2}$ ($c_2=0.3$), $0.12$–$0.13$ ($c_2=1$); 17 of 18 runs stopped at the evaluation limit.
+    Inconclusive; no sign of a solution.
 
 14. **`manyper.py`** (linearization of the corrected many-period problem at the helical solution, numerical).
     Mode 1 kernel = translations; modes 2–4 invertible; the curvature forcing is not in the range (part outside

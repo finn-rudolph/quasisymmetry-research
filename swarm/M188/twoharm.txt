@@ -21,8 +21,19 @@ c2=1.0 D=12 seed=1 scale=0.02: unknowns 122, equations 336; start max|res| 7.14e
 all done
 23:12
 c2=0.3 D=12 seed=1 scale=0.02: unknowns 122, equations 336; start max|res| 2.36e+01; end rms 3.143e-02, max closure 2.847e-02, max boundary 1.130e-01; r in [0.539,1.405]; min step of beta -0.003 (mean 0.131); |a_-1/a_1| = 0.0106; a_1/a_1(helical) = 1.4344; max|a| 1.81e+00 max|b| 7.68e-01; nfev 300 status 0
-/home/d92/Code/mhd/swarm/sw: line 428: syntax error near unexpected token `('
-/home/d92/Code/mhd/swarm/sw: line 428: `  stacks) die "the Stacks Project tooling (swarm/sw stacks, qslib.stacks) was removed on 28 Nov" ;;'
+swarm/sw: line 428: syntax error near unexpected token `('
+swarm/sw: line 428: `  stacks) die "the Stacks Project tooling (swarm/sw stacks, qslib.stacks) was removed on 28 Nov" ;;'
 c2=0.3 D=12 seed=2 scale=0.02: unknowns 122, equations 336; start max|res| 1.94e+01; end rms 3.136e-02, max closure 2.757e-02, max boundary 9.540e-02; r in [0.542,1.386]; min step of beta 0.004 (mean 0.131); |a_-1/a_1| = 0.0062; a_1/a_1(helical) = 1.4306; max|a| 1.81e+00 max|b| 7.74e-01; nfev 300 status 0
-/home/d92/Code/mhd/swarm/sw: line 428: syntax error near unexpected token `('
-/home/d92/Code/mhd/swarm/sw: line 428: `  stacks) die "the Stacks Project tooling (swarm/sw stacks, qslib.stacks) was removed on 28 Nov" ;;'
+swarm/sw: line 428: syntax error near unexpected token `('
+swarm/sw: line 428: `  stacks) die "the Stacks Project tooling (swarm/sw stacks, qslib.stacks) was removed on 28 Nov" ;;'
+c2=1.0 D=12 seed=2 scale=0.02: unknowns 122, equations 336; start max|res| 7.25e+01; end rms 1.343e-01, max closure 9.566e-02, max boundary 6.613e-01; r in [0.497,1.375]; min step of beta -0.077 (mean 0.131); |a_-1/a_1| = 0.2841; a_1/a_1(helical) = 1.4413; max|a| 1.82e+00 max|b| 2.00e+00; nfev 300 status 0
+c2=1.0 D=12 seed=1 scale=0.02: unknowns 122, equations 336; start max|res| 7.14e+01; end rms 1.225e-01, max closure 7.675e-02, max boundary 6.829e-01; r in [0.457,1.389]; min step of beta -0.071 (mean 0.131); |a_-1/a_1| = 0.3908; a_1/a_1(helical) = 1.4488; max|a| 1.83e+00 max|b| 2.00e+00; nfev 300 status 0
+batch 3 done
+23:21
+(note added by hand after the runs, 23:22. Two batches ran at the same time and wrote to this file. The older
+ batch wrote lines 3, 4, 11, 12, 19, 20 and its end marker, lines 21-22. The final batch wrote all other lines.
+ Lines 3, 4, 11, 12: older script version (mean radius of Gamma allowed down to 0.4), not used in result.md.
+ Lines 19, 20 and 29, 30: the same two runs done twice with the final version; identical output.
+ Lines 24, 25, 27, 28: messages of the run wrapper, which was changed on disk at 23:14 while these runs were going;
+ the Python result lines before them are complete. In these 4 lines the absolute path of the wrapper was shortened
+ to swarm/sw by hand; nothing else in this file was edited.)
