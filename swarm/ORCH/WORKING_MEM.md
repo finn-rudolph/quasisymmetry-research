@@ -23,6 +23,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   vacuum torus, Fable 5.2 xhigh 4h. Use launch_research.sh for paired fresh Astra
   xhigh referees. Leave further C⁶ work aside.
 - M187 launch 2026-12-13 20:52 (Opus xhigh). See R24 LANES and paired referee log.
+- M188 launch 2026-12-13 20:55 (Fable 5.2 xhigh). See R24 LANES and paired referee log.
 - Last merge 7ed0637. Prior summary and corrections in rounds/R23/RESULTS.md
   and RESULTS_REVIEW.md. Record prospective lanes in R24 LANES.
 

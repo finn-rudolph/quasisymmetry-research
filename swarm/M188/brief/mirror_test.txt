@@ -1,0 +1,12 @@
+== n=9, k=1.5, modulation at R0=1: delta=0.05
+   max |P(a)-a| over 12 points: 2.27e-12
+   T(R, 0): 5.481191 5.582581 5.686878 5.793869 5.903370 6.015224 6.129297 6.245473 6.363651 6.483744 6.605679 6.729388 6.854815 6.981911 7.110632
+   sign changes of dT/dR on z=0: 0
+   T increasing in R on this segment (no critical point here)
+== n=9, k=1.5, modulation at R0=1: delta=0.3
+   max |P(a)-a| over 12 points: 1.42e-12
+   T(R, 0): 7.351081 7.187564 7.079869 7.013091 6.977645 6.966977 6.976398 7.002435 7.042437 7.094339 7.156498 7.227588 7.306523 7.392404 7.484479
+   sign changes of dT/dR on z=0: 1
+   interior critical point of T at (R,z)=(0.969980,-1.69e-08), T=6.966977070, |grad T|=6.6e-04, Hessian eigenvalues 3.5274, 200.0310
+   min R*B_phi on lines through a circle of radius 0.02 about it: 0.527
+   potential period 6.283185307180; max |F(t)-F(-t)| / range F = 7.8e-12 (interpolation level)
