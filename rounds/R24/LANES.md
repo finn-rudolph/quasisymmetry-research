@@ -1,4 +1,4 @@
-Last updated 2026-12-14 02:21 by the orchestrator
+Last updated 2026-12-14 02:33 by the orchestrator
 
 # Round 24: lanes
 
@@ -53,4 +53,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M191 | angular determinant for continuation at zero pairing | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 00:50, 4 h | ENDED. [Factored proofs](../../swarm/M191/result.md). All six kernels passed four first-factor theorems. No new placeholders or gap. Lane 186 turns, 2,159,328 ms, $9.47 reported. |
 | X172 | joint Boozer charts, angular action and defect | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 01:29, 4 h | ENDED. [01–03 and three witnesses faithful](../../swarm/X172/REVIEW.md). Nine files frozen, proofs open. Astra 8,500,580 tokens. Fable 5.2 xhigh 80 turns, 1,282,248 ms, $12.22 cumulative reported. |
 | M192 | proofs of the two explicit fillings | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 02:09, 5 h | RUNNING. [Brief](../../swarm/M192/BRIEF.md). Prove the resonant vacuum and varying-pressure witnesses from X171. |
-| X173 | closed curves, periodic moments and magnetic time | worktree, Astra xhigh, 4-7, 4 GB | 2026-12-14 02:18, 4 h | RUNNING. [Brief](../../swarm/X173/BRIEF.md). Careful statements 08, 10 and 31. Fable 5.2 xhigh blind review queued. |
+| X173 | closed curves, periodic moments and magnetic time | worktree, Astra xhigh, 4-7, 4 GB | 2026-12-14 02:18, 4 h | REVIEWING. Drafts 08, 10, 31 with witnesses at b77534a. Astra 9,840,051 tokens. Fable 5.2 xhigh since 02:32. |
