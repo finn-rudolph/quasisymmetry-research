@@ -172,6 +172,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M218 started 2026-12-14 10:14 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. extension of the valuation at infinity. Prove the pole existence lemma required twice by 10.
 
+- M214 started 2026-12-14 10:45 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. examples for the action and the two singular ranks. Prove the witnesses for 05–07.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
