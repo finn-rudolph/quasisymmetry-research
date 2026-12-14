@@ -117,7 +117,7 @@ theorem fderiv_traceRest (l : ℝ) {t n : E3} (ht : ‖t‖ = 1) (hn : ‖n‖ =
       inner ℝ (fieldAccel B z) (laplacianFrame B t n z) := by
     filter_upwards [hU] with z hz
     exact traceRest_eq hE hz ht hn htn
-  rw [hev.fderiv_eq, fderiv_fun_sub hL hQ, ContinuousLinearMap.sub_apply,
+  rw [hev.fderiv_eq, fderiv_fun_sub hL hQ, sub_apply,
     fderiv_inner_accel_laplacianFrame_param H hη l ht hn htn v]
   ring
 
