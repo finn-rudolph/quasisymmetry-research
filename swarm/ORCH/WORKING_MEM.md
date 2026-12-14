@@ -85,7 +85,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–08 and 31. Witnesses 01–04, 08, 10, 11, 32, 33, 41 (two) and 43 proved.
   Ordinary check PASS, 7,556 declarations on 1f5df5f. Six-kernel checks
-  passed 01–08, 31 and ten witnesses (32–33 pending). See their evidence files.
+  passed 01–08, 31 and all twelve witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
