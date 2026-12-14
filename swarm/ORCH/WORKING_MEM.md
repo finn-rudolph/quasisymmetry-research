@@ -86,6 +86,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M192 merged 0f27fd0. Integrated check passes, both explicit X171
   witnesses (resonant and varying) proved with only standard axioms.
+  ORCH replayed both from source. All six kernels accepted, 418.83 s.
+  See swarm/M192/replay/verified.txt and the challenge and solution modules.
 
 - X173 merged 0bb8b97. Nine frozen files on 08, 10 and 31 after faithful
   review at b77534a. Integrated check PASS on 1,397 declarations. Ten

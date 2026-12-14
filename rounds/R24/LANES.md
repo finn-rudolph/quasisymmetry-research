@@ -1,4 +1,4 @@
-Last updated 2026-12-14 03:01 by the orchestrator
+Last updated 2026-12-14 03:08 by the orchestrator
 
 # Round 24: lanes
 
@@ -58,7 +58,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | M190 | finite pressure identities and certificate performance | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 00:20, 4 h | ENDED. [Guarded identities and replay](../../swarm/M190/result.md), no new placeholders. Physical derivation open. 432 turns, 7,847,645 ms, $28.07 cumulative reported. |
 | M191 | angular determinant for continuation at zero pairing | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 00:50, 4 h | ENDED. [Factored proofs](../../swarm/M191/result.md). All six kernels passed four first-factor theorems. No new placeholders or gap. Lane 186 turns, 2,159,328 ms, $9.47 reported. |
 | X172 | joint Boozer charts, angular action and defect | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 01:29, 4 h | ENDED. [01–03 and three witnesses faithful](../../swarm/X172/REVIEW.md). Nine files frozen, proofs open. Astra 8,500,580 tokens. Fable 5.2 xhigh 80 turns, 1,282,248 ms, $12.22 cumulative reported. |
-| M192 | proofs of the two explicit fillings | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 02:09, 5 h | ENDED. [Vacuum and varying-pressure witnesses proved](../../swarm/M192/result.md) with the three permitted axioms. No gap. Lane 75 turns, 2,085,509 ms, $10.17 reported. |
+| M192 | proofs of the two explicit fillings | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 02:09, 5 h | ENDED. [Vacuum and varying-pressure witnesses proved](../../swarm/M192/result.md) with the three permitted axioms. [All six replays passed](../../swarm/M192/replay/verified.txt). Lane 75 turns, 2,085,509 ms, $10.17 reported. |
 | X173 | closed curves, periodic moments and magnetic time | worktree, Astra xhigh, 4-7, 4 GB | 2026-12-14 02:18, 4 h | ENDED. [08, 10, 31 and witnesses faithful](../../swarm/X173/REVIEW.md). Nine files frozen. Astra 9,840,051 tokens. Fable 5.2 xhigh 79 turns, 1,201,230 ms, $10.80 cumulative reported. |
 | M193 | optimize the largest guarded pressure identity | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 02:36, 4 h | RUNNING. [Brief](../../swarm/M193/BRIEF.md). Opus xhigh proof and replay benchmark. Keep the same inputs, guards and conclusion as M190. |
 | X174 | the axis extension and singular Hessian ranks | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 02:36, 4 h | REVIEWING. Drafts 04–07 and witnesses at 9ac9370. Astra 11,691,598 tokens. Fable 5.2 xhigh since 02:55. |

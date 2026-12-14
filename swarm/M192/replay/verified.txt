@@ -1,0 +1,39 @@
+M192, two frozen witnesses of 41, 14 December 2026.
+Revision 0f27fd023e8879aaf81353ec21dca3d4484a19e1. Default comparator sandbox.
+Copy both .lean files beside this log to lean-pressure/QS/Tests/ in a disposable worktree.
+Run from that checkout, with the path to this comparator.json in CONFIG.
+SW_CORES=16-19 SW_MEM_GB=4 LEAN_NUM_THREADS=1 SW_TIMEOUT=1600 swarm/sw lean-pressure M192 lake comparator --config="$CONFIG" --paranoid
+The challenge supplies just the two frozen propositions. Its two expected placeholder warnings belong to the challenge only.
+Elapsed time includes the wrapper, warm builds, export and six replays. No memory estimate from this run.
+
+0ba4a4344334e36c7420725c312fa96940a0f0682ac4ff80f57d1cc4925c6ddb  lean-pressure/QS/Statements/AngularRigidity_witness_resonant.lean
+a65ed0373d367e2da2420a5d04293583d1d526e336c19ef4b86b3ff399318b4b  lean-pressure/QS/Statements/AngularRigidity_witness_varying.lean
+
+Resolving dependencies
+Building QS.Tests.Witness41Challenge
+⚠ [5154/5155] Built QS.Tests.Witness41Challenge (6.3s)
+warning: QS/Tests/Witness41Challenge.lean:6:15: declaration uses `sorry`
+warning: QS/Tests/Witness41Challenge.lean:7:15: declaration uses `sorry`
+Build completed successfully (5155 jobs).
+Building QS.Tests.Witness41Solution
+✔ [5732/5733] Built QS.Tests.Witness41Solution (2.3s)
+Build completed successfully (5733 jobs).
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 42890 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 42889 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 42889 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Elapsed 418.83 s.
