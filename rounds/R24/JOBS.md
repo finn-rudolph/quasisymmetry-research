@@ -113,3 +113,4 @@ report).
 | 12-14 14:09 | ORCH/replayM223 | REQ | - | Six-kernel replay of MagneticTimeAnalytic_witness FormalRotation_witness BinormalTraceRotation_witness BinormalKernelRotation_witness at 5ec1852 with build 33083803. |
 | 12-14 14:09 | ORCH/replayM223 | SUB | 33085250 | 5ec1852, four cores and 32 GiB on mit_preemptable, 2 h. |
 | 12-14 14:13 | ORCH/checkM225 | REQ | - | Verify the physical disk reduction for 12 and the vanishing bracket for 09 together at 942df3d. |
+| 12-14 14:13 | ORCH/checkM225 | SUB | 33085634 | 942df3d, eight cores and 32 GiB on mit_preemptable, 1 h. |

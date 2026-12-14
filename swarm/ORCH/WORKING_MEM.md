@@ -217,7 +217,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   Job 33077783 passed on 1de5ea5. Witness replay passed in job 33078781. Review confirms ambient flatness and preservation of
   the given leaves under each finite rotation, open shell required in 35.
 
-- M225 proof review of b00cdf8 since 14:04. Free identities proved, four open physical lemmas for 12. Opus 244 turns, 6,448,860 ms, $21.78 cumulative.
+- M225 free identities and physical reduction accepted at b00cdf8.
+  Four open steps for 12. Use M225/REVIEW for their derivations.
+  Combined build 942df3d with M229 pending.
 
 - M227 resuming for the nonzero hypothesis. Initial result 2d203ed.
   See REVIEW_initial in the worktree for the counterexample under ord 0
