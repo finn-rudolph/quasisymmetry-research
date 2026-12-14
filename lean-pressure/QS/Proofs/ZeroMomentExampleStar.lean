@@ -25,17 +25,14 @@ For a meridian label `f` (`IsMeridianLabel`), with `u = t - 1` and `z` about the
   strictly along every ray of the closed disk `u² + z² ≤ r²` (which lies in the domain), is
   positive off the core, and `f ≥ b` on the boundary circle (`IsStarData`). The proof is the
   Taylor estimate `df(c₀ + k) k ≥ ‖k‖²/4` from the Hessian, and `f(c₀ + k) ≥ ‖k‖²/8` along rays.
-* `signedSolid_of_star`: the solid `mSolid f r b = {0 < t, u² + z² < r², f < b}` (in `t = R²`) has
+* `IsStarData.signedSolid`: the solid `mSolid f r b = {0 < t, u² + z² < r², f < b}` (in `t = R²`) has
   every field of `SignedSolid` except two, which are hypotheses: it is an open solid torus, and
   its leaves are connected.
 
-The two open lemmas are M214's `meridian_*` and `rotChart_*` for this label (M228 proved them
-for M214's controls, `QS.CoreExample.Axi`):
-
-* `exists_meridianChart_of_star`: the meridian section is a smooth disk (`IsMeridianChart`), so
-  the solid is an open solid torus (`isOpenSolidTorus_revolve`);
-* `exists_signedCharts_of_star`: for small `r`, the Boozer charts on the leaves for both signs
-  (connectedness of the leaves follows from them). -/
+The meridian section is a smooth disk by `exists_meridianChart_of_star`
+(`ZeroMomentExampleChart`, after M228), so the solid is an open solid torus. The open lemma here
+is M214's `rotChart_*` for this label: `exists_signedCharts_of_star`, for small `r`, the Boozer
+charts on the leaves for both signs (connectedness of the leaves follows from them). -/
 
 @[expose] public section
 
@@ -68,15 +65,6 @@ variable {D : Set (ℝ × ℝ)} {f : ℝ × ℝ → ℝ}
 
 /-! ### The open lemmas -/
 
-/-- **Open: the meridian section is a smooth disk** (M214's `meridian_*`). The section is
-strictly star-shaped about `(1, 0)` (`IsStarData.star`) with boundary in the level `f = b` or the
-circle of radius `r`. M228's construction for M214's controls (`CoreControlMeridian`,
-`Axi.exists_meridianChart`) uses only these properties: `F(p) = (p - c₀)/√(|p - c₀|² + b - f(p))`
-maps the section bijectively onto the unit disk with injective derivative, and the chart is
-`F⁻¹` (inverse function theorem). -/
-theorem exists_meridianChart_of_star {r b : ℝ} (h : IsMeridianLabel D f)
-    (hs : IsStarData D f r b) : ∃ C : ℝ × ℝ → ℝ × ℝ, IsMeridianChart C (mSection f r b) := sorry
-
 /-- **Open: Boozer charts on the leaves** (M214's `rotChart_*`). For small `r` and each leaf
 `v = t`, `0 < t < b`, of the solid, an equivariant chart `X (θ, φ + w) = rot w (X (θ, φ))` with
 constant Boozer rows for `B = rankOneField (ε v²)` and the label `v`, and a nonconstant strength
@@ -85,7 +73,7 @@ primitive `2εt v`, so M228's construction (`CoreControlLeaf`, `Axi.exists_rotCh
 curve by its smooth polar radius, the poloidal angle by reparametrization, the toroidal drift
 by the mean) applies with the sign of the poloidal part given by `ε`. The strength
 `|B|² = (1 + 4t²|∇v|²)/R²` differs at the inner and outer midplane points of the leaf when `r` is
-small, because `|∇v| = O(r)` there while `1/R²` changes by about `4√t`. -/
+small: there `4t²|∇v|² = O(t³)`, while `1/R²` changes by about `4√t` between these points. -/
 theorem exists_signedCharts_of_star (h : IsMeridianLabel D f) :
     ∃ r₀ : ℝ, 0 < r₀ ∧ ∀ r b : ℝ, r ≤ r₀ → IsStarData D f r b →
       ∀ ε : ℝ, (ε = 1 ∨ ε = -1) → SignedCharts (fun x => f (mer x)) (mSolid f r b) b ε := sorry
@@ -258,7 +246,7 @@ theorem isOpen_mSolid (h : IsMeridianLabel D f) (hs : IsStarData D f r b) (t : �
   have := hc.isOpen_inter_preimage hO (isOpen_Iio (a := t))
   convert this using 1
   ext x
-  simp only [mSolid, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_preimage, Set.mem_Iio]
+  simp only [mSolid, Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_preimage, Set.mem_Iio]
   tauto
 
 /-- A leaf of the solid is a level of `v` in the closed meridian disk. -/
@@ -428,21 +416,5 @@ theorem signedSolid (h : IsMeridianLabel D f) (hs : IsStarData D f r b)
       linarith
 
 end IsStarData
-
-/-- **The small solid of the signed witness**, from the two open chart lemmas. -/
-theorem IsMeridianLabel.exists_signedSolid (h : IsMeridianLabel D f) :
-    ∃ (W : Set E3) (b : ℝ), W ⊆ mer ⁻¹' D ∧ SignedSolid (fun x => f (mer x)) W b ∧
-      ∀ ε : ℝ, (ε = 1 ∨ ε = -1) → SignedCharts (fun x => f (mer x)) W b ε := by
-  obtain ⟨r₀, hr₀, hch⟩ := exists_signedCharts_of_star h
-  obtain ⟨r, b, hr, hs⟩ := h.exists_starData hr₀
-  obtain ⟨C, hC⟩ := exists_meridianChart_of_star h hs
-  have hcharts := hch r b hr hs
-  have hsolid : IsOpenSolidTorus (mSolid f r b) :=
-    isOpenSolidTorus_revolve (S := mSection f r b) hC fun _ hp => hp.1
-  refine ⟨mSolid f r b, b, fun x hx => hs.mer_mem (le_of_lt hx.2.1),
-    hs.signedSolid h hsolid fun t ht => ?_, hcharts⟩
-  obtain ⟨X, M, N, c, ε₀, hX, -, -⟩ := hcharts 1 (Or.inl rfl) t ht
-  rw [← hX.1.range_eq]
-  exact isConnected_range hX.1.contDiff.continuous
 
 end QS.ZeroMomentExample

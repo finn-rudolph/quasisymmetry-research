@@ -4,7 +4,7 @@ public import QS.Statements.ZeroHessianMoments_witness
 import QS.Proofs.ZeroMomentExampleFilling
 import QS.Proofs.ZeroMomentExampleMoments
 import QS.Proofs.ZeroMomentExampleMeridian
-import QS.Proofs.ZeroMomentExampleStar
+import QS.Proofs.ZeroMomentExampleChart
 import QS.Proofs.FillingExampleCalculus
 import QS.Proofs.RotationExampleAction
 
