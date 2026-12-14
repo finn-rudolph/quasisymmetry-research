@@ -41,6 +41,10 @@ noncomputable def periodBlock : Set (ℝ × ℝ × ℝ) := Icc 0 (2 * Real.pi) �
 theorem isCompact_periodBlock : IsCompact periodBlock :=
   isCompact_Icc.prod (isCompact_closedBall _ _)
 
+theorem mem_periodBlock {v : ℝ} {z : ℝ × ℝ} (hv : v ∈ Icc 0 (2 * Real.pi)) (hz : ‖z‖ ≤ 1 / 2) :
+    ((v, z) : ℝ × ℝ × ℝ) ∈ periodBlock :=
+  ⟨hv, by simpa [mem_closedBall_zero_iff] using hz⟩
+
 theorem periodBlock_subset : periodBlock ⊆ solidCover := fun u hu =>
   mem_orbitDisk_of_norm_le (by simpa [mem_closedBall_zero_iff] using hu.2)
 
