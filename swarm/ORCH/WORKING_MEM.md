@@ -78,7 +78,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–05 and 08. Witnesses 01–04, 08, 10, 41 (two) and 43 proved.
-  Ordinary check PASS, 5,725 declarations on c0e5774. Six-kernel checks
+  Ordinary check PASS, 6,575 declarations on 990b93e. Six-kernel checks
   passed 01–05, 08 and all nine witnesses so far. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
@@ -121,7 +121,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M205 merged 3a42ddd. Three input identifications accepted. Use the
   referee’s smaller C₄₃ target for M213 and retain the symbolic test in
-  M205/REVIEW. C₄₃ open in Lean. 5,232 declarations checked.
+  M205/REVIEW. M213 later closed C₄₃.
 
 - M207 merged c1d6cec. The mixed-arc conclusion in 10 can be read at
   each Taylor center, avoiding analytic continuation. M212 to apply this
@@ -147,7 +147,11 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - X179 merged f922551. 15-file blind packet matched, 5,260 declarations
   checked. X179 review gives controls for the witnesses to 24–26.
 
-- M213 started 2026-12-14 07:46 EST. Opus xhigh, 12-13, 4 GB, 5 h, worktree. the quartic input for C₄₃. Extend sources and rates. Use M205 referee reductions and cluster for larger checks.
+- M213 merged 990b93e. InputIdentification and physical_reduced_identified
+  are proved. The production of the physical data in 19 is open.
+  Four expensive proof modules have the cluster build cached here.
+  Preserve the cache in all new worktrees. The literal patch has
+  context whitespace. Keep the four files in sync with their cache.
 
 - M210 started 2026-12-14 07:47 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. analyticity in magnetic time. Prove 31 with trajectories and first variations.
 
@@ -261,8 +265,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   passed 3a5e111 + patch with 42.44 GiB peak. Shipped the four built
   modules and logs, exact stage hashes confirmed at 7e428fb.
   M220 reserved for reducing the cost of these proofs.
-  Both M209 and M213 have request(s) in the worktree JOBS, copied to
-  main. Preserve the main JOBS when integrating these branches.
+  M209 has requests in the worktree JOBS, copied to main. Preserve
+  the main JOBS when integrating that branch.
   On scratch (`~/orcd/scratch/orch/`): `lean_X134f` (the base Lean build cache), `mhd` (the
   checkout), `mhd_m85a`, `mhd_m85c`, `final_tmp`, `out`, `gpool`, `in`. In home: `~/lean/final_dc8f180/`,
   `~/lean/mathlib_base` (home quota 195 GB, 1M files; about 65 GB, 407k used).
