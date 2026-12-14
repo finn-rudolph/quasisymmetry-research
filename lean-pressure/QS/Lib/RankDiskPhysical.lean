@@ -5,6 +5,8 @@ import QS.Lib.RankDiskFrenet
 import QS.Lib.RankDiskAxis
 import QS.Lib.RankDiskTilt
 import QS.Lib.RankDiskSelect
+import QS.Lib.RankDiskFrameJet
+import QS.Lib.RankDiskFrameCurl
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
@@ -92,12 +94,28 @@ theorem free (hd : IsStrengthDisk V B p d) : ∀ m : ℕ, 2 ≤ m → m ≤ 4 �
     ContDiff ℝ ∞ (d.data.f m) ∧ Function.Periodic (d.data.f m) d.period :=
   fun m h2 h4 => ⟨free_smooth hd m h2 h4, free_periodic hd m⟩
 
-/-- **Open.** The curl row at degree one vanishes on an actual disk in the diagonal gauge: the
-`m = 1` case of the rows of `reconstruction`. Needs the degree-one reconstruction (the actual linear
-shape in `(N/k, kL, T)` is `(x, z, 0)`, `q = 1 + O(2)`, `Λ = I + O(1)`; the diagonal gauge removes the
-`xz` term of `H`) and the vanishing of the actual curl at the axis. -/
+/-- The curl row at degree one vanishes on an actual disk in the diagonal gauge: the `m = 1` case of
+the rows of `reconstruction`, for either kernel orientation (no branch hypothesis). By
+`row_one_eq`, `row 1 0 = K (h + b s² + s' + τ/K) - I - (-(b/K) - τ + I)`, and this vanishes by the
+physical tilt equation `tilt_center` (M244, QS/Lib/RankDiskFrameCurl.lean): the first-order frame
+`X_x = N/k + s k L`, `X_y = k L` at the axis (QS/Lib/RankDiskFrameAxis.lean) and the curl of the
+covariant pairing at the center. -/
 theorem row_one (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 = 0) :
-    ∀ l : ℝ, d.data.row 1 0 l = 0 := sorry
+    ∀ l : ℝ, d.data.row 1 0 l = 0 := by
+  intro l
+  have hk := (hd.curvature_pos l).ne'
+  have ht := tilt_center hd hdiag l
+  have hh : 2 * BoozerDisk.jet d.H 2 0 = fderiv ℝ (fderiv ℝ d.H) 0 (1, 0) (1, 0) := by
+    rw [Frame.jet_two_zero (base_isOpen d) hd.H_smooth (zero_mem_base hd)]
+    ring
+  have hb : 2 * BoozerDisk.jet d.H 0 2 = fderiv ℝ (fderiv ℝ d.H) 0 (0, 1) (0, 1) := by
+    rw [Frame.jet_zero_two (base_isOpen d) hd.H_smooth (zero_mem_base hd)]
+    ring
+  have hKK : Frenet.curvature d.axis l ^ 2 * (Frenet.curvature d.axis l ^ 2)⁻¹ = 1 :=
+    mul_inv_cancel₀ (pow_ne_zero 2 hk)
+  rw [row_one_eq, cfg_E₂U₁_10, cfg_E₁U₁_01]
+  simp only [Data.K, Disk.data, Disk.profile, hh, hb]
+  linear_combination (-1 : ℝ) * ht + 2 * Frenet.torsion d.axis l * hKK
 
 /-- The tilt law (statements/RankOneDisk.md, the displayed `Ds`): `row 1 0 = K (s' - Ds)` for every
 `b` (`RankDisk.row_one_eq`), so it is the vanishing of the curl row at degree one. -/
