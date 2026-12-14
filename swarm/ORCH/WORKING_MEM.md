@@ -230,6 +230,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X184 started 2026-12-14 12:53 EST. Astra xhigh, 2-3, 4 GB, 5 h, worktree. formal rotation and the two binormal tests. Write the careful statements of 36–38 with witnesses and application tests.
 
+- M226 started 2026-12-14 12:54 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. assembling circularity at rank one. Derive 16 from the existing statements 08 and 12–15, keeping the assumptions of open lemmas explicit.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
