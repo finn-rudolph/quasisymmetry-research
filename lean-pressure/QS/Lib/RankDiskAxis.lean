@@ -107,4 +107,82 @@ theorem tilt_contDiff (hd : IsStrengthDisk V B p d) : ContDiff ℝ ∞ d.tilt :=
   exact (hXx.inner ℝ (binormal_contDiff hd.smooth_axis hd.curvature_pos)).div hk
     fun l => (hd.curvature_pos l).ne'
 
+/-! ### Parametric partial derivatives -/
+
+section param
+
+variable {G : ℝ × ℝ → ℝ} {W : Set (ℝ × ℝ)}
+
+/-- Iterated partial derivatives in the second variable. -/
+noncomputable def partialIter (G : ℝ × ℝ → ℝ) : ℕ → ℝ × ℝ → ℝ
+  | 0 => G
+  | k + 1 => fun q => fderiv ℝ (partialIter G k) q (0, 1)
+
+theorem partialIter_contDiffOn (hW : IsOpen W) (hG : ContDiffOn ℝ ∞ G W) :
+    ∀ k : ℕ, ContDiffOn ℝ ∞ (partialIter G k) W
+  | 0 => hG
+  | k + 1 =>
+    ((partialIter_contDiffOn hW hG k).fderiv_of_isOpen hW (by simp)).clm_apply contDiffOn_const
+
+theorem iteratedDeriv_eq_partialIter (hW : IsOpen W) (hG : ContDiffOn ℝ ∞ G W) (l : ℝ) :
+    ∀ k : ℕ, ∀ u : ℝ, (l, u) ∈ W →
+      iteratedDeriv k (fun u => G (l, u)) u = partialIter G k (l, u)
+  | 0, u, _ => by simp [partialIter]
+  | k + 1, u, hu => by
+    rw [iteratedDeriv_succ]
+    have hslice : IsOpen {v : ℝ | (l, v) ∈ W} := hW.preimage (by fun_prop)
+    have hev : iteratedDeriv k (fun u => G (l, u)) =ᶠ[𝓝 u] fun v => partialIter G k (l, v) := by
+      filter_upwards [hslice.mem_nhds hu] with v hv
+      exact iteratedDeriv_eq_partialIter hW hG l k v hv
+    rw [hev.deriv_eq]
+    have hdiff : DifferentiableAt ℝ (partialIter G k) (l, u) :=
+      ((partialIter_contDiffOn hW hG k).differentiableOn (by simp)).differentiableAt
+        (hW.mem_nhds hu)
+    have hp : HasDerivAt (fun v : ℝ => ((l, v) : ℝ × ℝ)) ((0 : ℝ), (1 : ℝ)) u :=
+      (hasDerivAt_const u l).prodMk (hasDerivAt_id u)
+    exact (hdiff.hasFDerivAt.comp_hasDerivAt u hp).deriv
+
+/-- The `m`-th partial derivative at `u = 0` of a function `C^∞` on an open set containing
+`ℝ × {0}` is `C^∞` in the parameter. -/
+theorem contDiff_iteratedDeriv_param (hW : IsOpen W) (hG : ContDiffOn ℝ ∞ G W)
+    (h0 : ∀ l, (l, (0 : ℝ)) ∈ W) (m : ℕ) :
+    ContDiff ℝ ∞ fun l => iteratedDeriv m (fun u => G (l, u)) 0 := by
+  have e : (fun l => iteratedDeriv m (fun u => G (l, u)) 0) = fun l => partialIter G m (l, 0) :=
+    funext fun l => iteratedDeriv_eq_partialIter hW hG l m 0 (h0 l)
+  rw [e, ← contDiffOn_univ]
+  exact (partialIter_contDiffOn hW hG m).comp
+    (by fun_prop : ContDiff ℝ ∞ fun l : ℝ => ((l, 0) : ℝ × ℝ)).contDiffOn fun l _ => h0 l
+
+end param
+
+/-- The binormal coefficients are smooth. -/
+theorem free_contDiff (hd : IsStrengthDisk V B p d) (m : ℕ) : ContDiff ℝ ∞ (d.data.f m) := by
+  have hts := tilt_contDiff hd
+  have hshear : ContDiff ℝ ∞ fun q : ℝ × ℝ => d.unshear (q.1, (q.2, (0 : ℝ))) := by
+    show ContDiff ℝ ∞ fun q : ℝ × ℝ => (q.2, (0 : ℝ) - d.tilt q.1 * q.2)
+    exact contDiff_snd.prodMk (contDiff_const.sub ((hts.comp contDiff_fst).mul contDiff_snd))
+  set W : Set (ℝ × ℝ) := {q | d.unshear (q.1, (q.2, (0 : ℝ))) ∈ d.base} with hWdef
+  have hW : IsOpen W := (base_isOpen d).preimage hshear.continuous
+  have h0 : ∀ l, (l, (0 : ℝ)) ∈ W := fun l => by
+    show d.unshear (l, ((0 : ℝ), (0 : ℝ))) ∈ d.base
+    have e : d.unshear (l, ((0 : ℝ), (0 : ℝ))) = 0 := by simp [Disk.unshear]
+    rw [e]
+    exact zero_mem_base' hd
+  have hXc : ContDiffOn ℝ ∞ (fun q : ℝ × ℝ => d.X (q.1, d.unshear (q.1, (q.2, (0 : ℝ))))) W :=
+    hd.smooth.comp (contDiff_fst.prodMk hshear).contDiffOn fun q hq => ⟨trivial, hq⟩
+  have hax : ContDiff ℝ ∞ fun q : ℝ × ℝ => d.axis q.1 := hd.smooth_axis.comp contDiff_fst
+  have hBn : ContDiff ℝ ∞ fun q : ℝ × ℝ => Frenet.binormal d.axis q.1 :=
+    (binormal_contDiff hd.smooth_axis hd.curvature_pos).comp contDiff_fst
+  have hk : ContDiff ℝ ∞ fun q : ℝ × ℝ => Frenet.curvature d.axis q.1 :=
+    (curvature_contDiff hd.smooth_axis hd.curvature_pos).comp contDiff_fst
+  have hG : ContDiffOn ℝ ∞ (fun q : ℝ × ℝ => d.binormal (q.1, (q.2, (0 : ℝ)))) W :=
+    ((hXc.sub hax.contDiffOn).inner ℝ hBn.contDiffOn).div hk.contDiffOn
+      fun q _ => (hd.curvature_pos q.1).ne'
+  have h := (contDiff_iteratedDeriv_param hW hG h0 m).div_const
+    ((m.factorial : ℝ) * ((0 : ℕ).factorial : ℝ))
+  convert h using 1
+  funext l
+  show BoozerDisk.jet (fun z => d.binormal (l, z)) m 0 = _
+  simp only [BoozerDisk.jet, iteratedDeriv_zero]
+
 end QS.RankDisk

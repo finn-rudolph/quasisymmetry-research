@@ -12,9 +12,9 @@ finite equations that hold on every gauged strength disk.
   pair of units and one actual strength and area chart (`RankOne.Covers`), in the diagonal gauge and
   in one of the two kernel orientations.
 * `hasRows_of_isStrengthDisk`: every strength disk in this gauge carries the rows of 12. The axial
-  slope relation `central`, the periodicity and the regularity of the axial data (RankDiskAxis) are
-  proved; the smoothness of the free coefficients, the tilt law and the cumulative reconstruction
-  are named open lemmas. -/
+  slope relation `central`, the periodicity and the regularity of the axial data including the free
+  coefficients (RankDiskAxis) are proved; the tilt law and the cumulative reconstruction are named
+  open lemmas. -/
 
 @[expose] public section
 
@@ -57,13 +57,11 @@ theorem central (hd : IsStrengthDisk V B p d) :
   rw [h1, div_one, one_mul] at h
   linarith
 
-/-- **Open.** The actual binormal coefficients `f m l = ∂ₓᵐ binormal(l, x, 0) / m!` are smooth in
-`l`. Needs: `(l, x) ↦ binormal (l, x, 0)` is `C^∞` on the open set `{(l, x) | (x, -s(l)x) ∈ base}`
-(from `smooth`, `tilt_contDiff` and the Frenet smoothness of RankDiskFrenet), and a parametric
-version of `ContDiff.iterate_deriv`: the `m`-th partial derivative in `x` at `x = 0` of a function
-`C^∞` on an open set containing `ℝ × {0}` is `C^∞` in `l`. Used in `regular` and `free`. -/
+/-- The actual binormal coefficients `f m l = ∂ₓᵐ binormal(l, x, 0) / m!` are smooth in `l`
+(`RankDisk.free_contDiff`, via `contDiff_iteratedDeriv_param`). -/
 theorem free_smooth (hd : IsStrengthDisk V B p d) :
-    ∀ m : ℕ, 2 ≤ m → m ≤ 4 → ContDiff ℝ ∞ (d.data.f m) := sorry
+    ∀ m : ℕ, 2 ≤ m → m ≤ 4 → ContDiff ℝ ∞ (d.data.f m) :=
+  fun m _ _ => free_contDiff hd m
 
 /-- Smoothness of the Frenet data, the tilt and the free coefficients of an actual disk. -/
 theorem regular (hd : IsStrengthDisk V B p d) : d.data.RegularOn Set.univ where
