@@ -89,7 +89,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–08, 10 and 31. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
   Ordinary check PASS, 12,327 declarations on 6bac875. Six-kernel checks
-  passed 01–08, 10, 31 and twenty-three of twenty-five proved witnesses. See their evidence files.
+  passed 01–08, 10, 31 and all twenty-five proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -291,7 +291,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M236 smooth meridian label and witness of 09 passed at 15c8675. Combined at 4ffe64a,
   passed job 33098738, merged at 3225e03.
-  Replay of both 09 and 39 quartic examples in job 33099653.
+  All six kernels passed both 09 and 39 quartic examples in job 33099653.
 
 - M238 accepted f90418e. Combined at 6bac875,
   passed job 33099683, merged 40f3437. PreferredPlane_meridian

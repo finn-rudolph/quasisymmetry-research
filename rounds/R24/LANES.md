@@ -1,4 +1,4 @@
-Last updated 2026-12-14 17:11 by the orchestrator
+Last updated 2026-12-14 17:16 by the orchestrator
 
 # Round 24: lanes
 
@@ -117,7 +117,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | M235 | propagation of rotation on the regular interval | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-14 14:24, 5 h | ENDED. [35 derived from 33 and 34](../../swarm/M235/result.md). Opus 56 turns, 2,083,486 ms, $3.98 reported. |
 | M230 | the trace identity on the magnetic axis | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 14:29, 5 h | ENDED. [Trace identity in 09 proved](../../swarm/M230/result.md). Opus 123 turns, 3,444,783 ms, $13.28 reported. |
 | M234 | coefficient construction at a place over infinity | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 14:49, 5 h | ENDED. [10 proved](../../swarm/M234/result.md). [All six replays passed](../../swarm/M234/evidence/replay.txt). Opus 225 turns, 4,053,787 ms, $15.94 reported. |
-| M236 | the meridian equation for the signed example | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-14 15:01, 5 h | ENDED. [Meridian label and witness for 09 proved](../../swarm/M236/result.md). Opus 195 turns, 6,373,487 ms, $17.34 reported. |
+| M236 | the meridian equation for the signed example | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-14 15:01, 5 h | ENDED. [Meridian label and witness for 09 proved](../../swarm/M236/result.md). [Six replays passed for 09 and 39 quartic](../../swarm/M236/evidence/replay.txt). Opus 195 turns, 6,373,487 ms, $17.34 reported. |
 | M238 | the preferred marking and helicity | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-14 15:06, 5 h | ENDED. [42 reduced to the planar meridian](../../swarm/M238/REVIEW.md). Opus 207 turns, 5,649,281 ms, $14.19 reported. Astra xhigh 2,214,174 tokens. |
 | M237 | the assembly of angular rigidity | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 15:28, 5 h | ENDED. [41 assembled with open inputs](../../swarm/M237/result.md). Opus 61 turns, 1,336,980 ms, $3.69 reported. |
 | M239 | the force-free multiplier and joint conclusion | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 15:52, 5 h | ENDED. [43 from 41 and 44 from 41–43](../../swarm/M239/result.md). Opus 73 turns, 2,537,077 ms, $5.90 reported. |
