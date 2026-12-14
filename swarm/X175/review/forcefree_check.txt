@@ -1,0 +1,2 @@
+PASS. Force-free with Psi = psi, core Hessian diag(2 kappa, 0, 2), strength gradient nonzero on the core.
+exit=0

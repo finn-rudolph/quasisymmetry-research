@@ -99,7 +99,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   the reproducible comparison when M200 reorganizes the active generators.
 
 - X174 merged 0381959. Companions 04–07 and witnesses frozen, 15
-  matching hashes. 14/44 frozen, 03 and 08 proved. Integrated PASS on
+  matching hashes. Integrated PASS on
   1,836 declarations. The geometric winding condition of 05 and the
   explicit marking in 42 are distinct. See X174/REVIEW.md, Important.
 
@@ -112,8 +112,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   1,531 declarations. Replayed with all six kernels, 315.71 s. Use
   swarm/ORCH/pressure_replay.sh on a completed proof worktree. For 36 and 40 see M195/result, orbit corollary.
 
-- X176 available for 09 and 11, uses unchanged 06, 08 and 10.
-  M199 available for the example of 43.
+- M199 available for the example of 43. After M200, M201 for the rate
+  model for 19, M202 for the action 02, X177 for statements 12–16.
   Use pressure_proof_review.sh for any completed proof lane with new open lemmas.
 
 - M196 merged d003c8c. Witness for 01 proved. The chart transition laws,
@@ -128,6 +128,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - M200 started 2026-12-14 03:52 EST. Opus xhigh, 12-15, 4 GB, 5 h, worktree. faster certificates for all three reduced pressure rows. Separate multiplier data and test the original C, M and N statements against smaller certificates.
 
 - M198 started 2026-12-14 04:36 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. smooth dependence of the flow on initial conditions. Prove the remaining ODE lemma in companion 01 and check the assembled atlas.
+
+- X176 in review. Drafts 09 and 11 and witnesses at c24f09c. Astra 9,045,565 tokens. Fable 5.2 xhigh since 04:55. 5 draft files.
 
 ## Round 23
 
@@ -255,4 +257,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X177 (Astra), M201 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X178 (Astra), M203 (Claude), S7 (strategy agents), Q6 (checking agents).

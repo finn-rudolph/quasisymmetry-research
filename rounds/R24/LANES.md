@@ -1,4 +1,4 @@
-Last updated 2026-12-14 04:36 by the orchestrator
+Last updated 2026-12-14 04:56 by the orchestrator
 
 # Round 24: lanes
 
@@ -34,11 +34,15 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-X176 reserved for [periodic data and circularity at rank zero](../../swarm/X176/BRIEF.md), Astra xhigh after X174.
-
 M199 reserved for [the force-free witness of 43](../../swarm/M199/BRIEF.md), Opus xhigh.
 
-Next free IDs: M201 (Claude), X177 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+M201 reserved for [the derivation and guards for the pressure rows](../../swarm/M201/BRIEF.md), Opus xhigh after M200.
+
+M202 reserved for [the angular action from the joint atlas](../../swarm/M202/BRIEF.md), Opus xhigh.
+
+X177 reserved for [the rank-one statements](../../swarm/X177/BRIEF.md), Astra xhigh.
+
+Next free IDs: M203 (Claude), X178 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -62,6 +66,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | M195 | closed curves with constant Frenet data | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 02:55, 5 h | ENDED. [08 and witness proved](../../swarm/M195/result.md), [all six replays passed](../../swarm/M195/evidence/replay.txt). 59 turns, 1,155,737 ms, $5.35 reported. |
 | M196 | joint Boozer charts and the primitive line | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 03:16, 5 h | ENDED. [Witness and reduction accepted](../../swarm/M196/REVIEW.md). 01 open on flow_smooth. 200 turns, 4,506,004 ms, $20.89 reported. Astra xhigh 1,042,728 tokens. |
 | M197 | an exact eight-row determinant in Lean | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 03:30, 4 h | RUNNING. [Brief](../../swarm/M197/BRIEF.md). Compare direct and factored proofs of the same exact case for 34 with independent replay. |
-| X175 | the disk coordinates and pressure equations | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 03:33, 5 h | REVIEWING. Drafts 17–19 and witnesses at befe367. Astra 14,045,374 tokens. Fable 5.2 xhigh since 03:56. |
+| X175 | the disk coordinates and pressure equations | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 03:33, 5 h | ENDED. [17–19 and three witnesses faithful](../../swarm/X175/REVIEW.md). 17 files frozen. Astra 14,045,374 tokens. Fable 5.2 xhigh 129 turns, 2,659,828 ms, $24.16 cumulative reported. |
 | M200 | faster certificates for all three reduced pressure rows | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 03:52, 5 h | RUNNING. [Brief](../../swarm/M200/BRIEF.md). Separate multiplier data and test the original C, M and N statements against smaller certificates. |
 | M198 | smooth dependence of the flow on initial conditions | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 04:36, 5 h | RUNNING. [Brief](../../swarm/M198/BRIEF.md). Prove the remaining ODE lemma in companion 01 and check the assembled atlas. |
+| X176 | periodic moments and circularity at rank zero | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 04:41, 5 h | REVIEWING. Drafts 09 and 11 and witnesses at c24f09c. Astra 9,045,565 tokens. Fable 5.2 xhigh since 04:55. |
