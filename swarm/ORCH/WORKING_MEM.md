@@ -324,7 +324,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   passed job 33099683, merged 40f3437.
   Avoid imports of CircleTube from its six remaining inputs.
 
-- M250 reserved for 34. Keep
+- For M249 and M250 keep
   estimates reusable where possible for a later X186 formalization. On 14 Dec at 16:25 the main
   local build cache was refreshed from 33094929 after a checksum comparison
   and a matching source tree. Check reuse in the next proof worktrees.
@@ -350,7 +350,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M248 started 2026-12-14 17:32 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. planar winding for 42. Prove the planar meridian lemma and complete preferred helicity.
 
-- M251 09 and 11 both proved at 25d4fee. Integration pending at 9569227.
+- M251 09 and 11 both proved at 25d4fee. Combined at 3b71cc3,
+  checking in job 33105656.
   Verify both with the comparator after the combined check.
 
 - M249 started 2026-12-14 17:48 EST. Opus xhigh, 6-7, 4 GB, 5 h, worktree. continuation at nonzero pairing. Prove 33 with both directions and arbitrary phase speed.
