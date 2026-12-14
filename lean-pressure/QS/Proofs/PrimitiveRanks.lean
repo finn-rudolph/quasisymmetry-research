@@ -5,6 +5,7 @@ import QS.Proofs.PrimitiveRankProjection
 import QS.Proofs.PrimitiveRankSignature
 import QS.Proofs.PrimitiveRankOpen
 import QS.Proofs.PrimitiveRankLabel
+import QS.Proofs.PrimitiveRankEstimates
 
 /-! Companion 06, lane M211: assembly of the five clauses. -/
 
