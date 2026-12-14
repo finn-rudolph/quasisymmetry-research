@@ -4,6 +4,7 @@ public import QS.Statements.AngularDefect
 import QS.Lib.Vector3
 import QS.Proofs.AngularDefectFlow
 import QS.Proofs.AngularDefectBand
+import QS.Proofs.AngularDefectCurrent
 import Mathlib.Topology.MetricSpace.HausdorffDimension
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.Deriv.Comp

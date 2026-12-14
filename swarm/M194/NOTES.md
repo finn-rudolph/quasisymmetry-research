@@ -1,4 +1,4 @@
-STATUS 03:20 | now: proving zero_speed_of_band, defect_transport_of_band | since last: Lib/Vector3, Lib/PeriodicMean, Proofs/AngularDefectFlow, Band, main proof all build; main theorem depends on these 2 named sorry lemmas | next: leaf-constant dp/ds lemma, Bλ formula
+STATUS 03:18 | now: running check.sh, then result | since last: zero_speed and B h = 0 proved; QS.AngularDefect.proof axioms = propext, Classical.choice, Quot.sound | next: check.sh, result.md
 
 # M194 notes
 

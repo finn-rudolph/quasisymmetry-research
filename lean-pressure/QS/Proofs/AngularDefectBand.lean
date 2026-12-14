@@ -4,6 +4,8 @@ public import QS.Defs.ActionAverage
 import QS.Lib.Vector3
 import QS.Lib.PeriodicMean
 import QS.Proofs.AngularDefectFlow
+import QS.Proofs.AngularDefectCurrent
+import QS.Lib.LevelDeriv
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.ContDiff.Operations
@@ -24,49 +26,6 @@ public section
 namespace QS
 
 open scoped ContDiff
-
-/-! ### An equilibrium on an open set -/
-
-section Equilibrium
-
-variable {U : Set E3} {B : E3 → E3} {p : E3 → ℝ} {x : E3}
-
-theorem IsEquilibrium.strengthSq_pos (hE : IsEquilibrium U B p) (hx : x ∈ U) :
-    0 < strengthSq B x := by
-  unfold strengthSq
-  have := norm_pos_iff.2 (hE.nonzero x hx)
-  positivity
-
-theorem IsEquilibrium.contDiffOn_strengthSq (hE : IsEquilibrium U B p) :
-    ContDiffOn ℝ ∞ (strengthSq B) U :=
-  (contDiff_norm_sq ℝ).comp_contDiffOn hE.field_smooth
-
-theorem IsEquilibrium.contDiffOn_parallelCurrentCoeff (hE : IsEquilibrium U B p) :
-    ContDiffOn ℝ ∞ (parallelCurrentCoeff B) U := by
-  have : parallelCurrentCoeff B = fun x => inner ℝ (curl B x) (B x) / strengthSq B x := rfl
-  rw [this]
-  exact ((contDiffOn_curl hE.field_smooth hE.isOpen).inner ℝ hE.field_smooth).div
-    hE.contDiffOn_strengthSq fun x hx => (hE.strengthSq_pos hx).ne'
-
-theorem IsEquilibrium.differentiableAt_field (hE : IsEquilibrium U B p) (hx : x ∈ U) :
-    DifferentiableAt ℝ B x :=
-  (hE.field_smooth.contDiffAt (hE.isOpen.mem_nhds hx)).differentiableAt (by simp)
-
-theorem IsEquilibrium.differentiableAt_pressure (hE : IsEquilibrium U B p) (hx : x ∈ U) :
-    DifferentiableAt ℝ p x :=
-  (hE.pressure_smooth.contDiffAt (hE.isOpen.mem_nhds hx)).differentiableAt (by simp)
-
-end Equilibrium
-
-theorem contDiffOn_angularPairing {U : Set E3} {B K : E3 → E3} (hB : ContDiffOn ℝ ∞ B U)
-    (hK : ContDiffOn ℝ ∞ K U) : ContDiffOn ℝ ∞ (angularPairing B K) U :=
-  hB.inner ℝ hK
-
-theorem differentiableAt_of_contDiffOn {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] {U : Set E} {f : E → F} (hf : ContDiffOn ℝ ∞ f U)
-    (hU : IsOpen U) {x : E}
-    (hx : x ∈ U) : DifferentiableAt ℝ f x :=
-  (hf.contDiffAt (hU.mem_nhds hx)).differentiableAt (by simp)
 
 /-- Cartan's formula `ℒ_K B♭ = dA + (A/F) dp + λ dΨ` at one point, from force balance,
 `K p = 0` and `∇Ψ = B × K`. -/
@@ -330,15 +289,242 @@ theorem potential_mean_of_action {U : Set E3} {p : E3 → ℝ} (hE : IsEquilibri
   field_simp
   ring
 
+theorem fderiv_primitive_eq (hR : IsRegularAngularAction V B s I Φ K Ψ A a) (hx : x ∈ V)
+    (w : E3) : fderiv ℝ Ψ x w = a (s x) * fderiv ℝ s x w := by
+  rw [fderiv_eq_inner_gradient, fderiv_eq_inner_gradient s, hR.speed x hx, real_inner_smul_left]
+
+/-- `dA = A'(s) ds` on the band. -/
+theorem fderiv_pairing_eq (hB : IsRegularBand V B p s I)
+    (hR : IsRegularAngularAction V B s I Φ K Ψ A a) {y : E3} (hy : y ∈ V) (w : E3) :
+    fderiv ℝ (angularPairing B K) y w = deriv A (s y) * fderiv ℝ s y w := by
+  have hV := hB.label.isOpen
+  have hev : angularPairing B K =ᶠ[nhds y] A ∘ s :=
+    Filter.eventually_of_mem (hV.mem_nhds hy) fun z hz => hR.pairing z hz
+  have hAd : DifferentiableAt ℝ A (s y) :=
+    differentiableAt_of_contDiffOn hR.pairing_smooth hB.label.interval_open (label_mem hB hy)
+  have hsd : DifferentiableAt ℝ s y := differentiableAt_of_contDiffOn hB.label.smooth hV hy
+  rw [hev.fderiv_eq, fderiv_comp y hAd hsd, ContinuousLinearMap.comp_apply, fderiv_eq_smul_deriv,
+    smul_eq_mul]
+  ring
+
+theorem pressure_level_const (hB : IsRegularBand V B p s I) :
+    ∀ y ∈ V, ∀ z ∈ V, s y = s z → p y = p z := fun y hy z hz hyz =>
+  hB.label.pressure (s y) (label_mem hB hy) y ⟨hy, rfl⟩ z ⟨hz, hyz.symm⟩
+
+/-- Two points of one leaf with different strengths, from the nonconstant primitive phase. -/
+theorem exists_two_strengths (hL : HasAngularLeaves V B s I) {t : ℝ} (ht : t ∈ I) :
+    ∃ y₁ ∈ V, s y₁ = t ∧ ∃ y₂ ∈ V, s y₂ = t ∧ strengthSq B y₁ ≠ strengthSq B y₂ := by
+  obtain ⟨X, M, N, b, hX, hcop, -, ⟨u, v, huv⟩, hb⟩ := hL t ht
+  have hphase : ∀ r : ℝ, ∃ q : ℝ × ℝ, (M : ℝ) * q.1 - (N : ℝ) * q.2 = r := by
+    intro r
+    by_cases hM : M = 0
+    · have hN : (N : ℝ) ≠ 0 := by
+        intro h
+        have hN0 : N = 0 := by exact_mod_cast h
+        rw [hM, hN0] at hcop
+        simp at hcop
+      refine ⟨(0, -r / N), ?_⟩
+      rw [hM]; push_cast; field_simp; ring
+    · have hM' : (M : ℝ) ≠ 0 := by exact_mod_cast hM
+      refine ⟨(r / M, 0), ?_⟩
+      rw [mul_zero, sub_zero]; field_simp
+  obtain ⟨qu, hqu⟩ := hphase u
+  obtain ⟨qv, hqv⟩ := hphase v
+  have hmem : ∀ q, X q ∈ leaf V s t := fun q => hX.range_eq ▸ Set.mem_range_self q
+  refine ⟨X qu, (hmem qu).1, (hmem qu).2, X qv, (hmem qv).1, (hmem qv).2, fun hF => huv ?_⟩
+  have h1 := hb qu
+  have h2 := hb qv
+  rw [hqu] at h1
+  rw [hqv] at h2
+  rw [← h1, ← h2]
+  unfold strengthSq at hF
+  exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 hF
+
+theorem gradient_eq_zero_of_fderiv {f : E3 → ℝ} {y : E3} (h : fderiv ℝ f y = 0) :
+    gradient f y = 0 := by
+  simp [gradient, h]
+
 /-- Zero speed: `dA = dp = 0` and `h = 0` at a point of a leaf with `a = 0`. -/
 theorem zero_speed_of_band (hB : IsRegularBand V B p s I) (hL : HasAngularLeaves V B s I)
     (hR : IsRegularAngularAction V B s I Φ K Ψ A a) (hx : x ∈ V) (ha : a (s x) = 0) :
-    fderiv ℝ (angularPairing B K) x = 0 ∧ fderiv ℝ p x = 0 ∧ currentDefect B Φ x = 0 := sorry
+    fderiv ℝ (angularPairing B K) x = 0 ∧ fderiv ℝ p x = 0 ∧ currentDefect B Φ x = 0 := by
+  have hV := hB.label.isOpen
+  have hΦ := hR.action
+  have hE := hB.equilibrium
+  have ht : s x ∈ I := label_mem hB hx
+  have hA0 : A (s x) ≠ 0 := (hR.no_common_zero _ ht).resolve_right (not_not.2 ha)
+  have hleaf : ∀ y ∈ V, s y = s x → ∀ w, deriv A (s x) * fderiv ℝ s y w +
+      (A (s x) / strengthSq B y) * fderiv ℝ p y w = 0 := by
+    intro y hy hyt w
+    have h := averaged_of_band hB hR hy w
+    rw [fderiv_primitive_eq hR hy, fderiv_pairing_eq hB hR hy, hR.pairing y hy, hyt, ha,
+      zero_mul, mul_zero, add_zero] at h
+    exact h
+  have hP : ∀ y ∈ V, s y = s x → deriv A (s x) + (A (s x) / strengthSq B y) *
+      (fderiv ℝ p y (gradient s y) / ‖gradient s y‖ ^ 2) = 0 := by
+    intro y hy hyt
+    have h := hleaf y hy hyt (gradient s y)
+    rw [fderiv_eq_inner_gradient s, real_inner_self_eq_norm_sq] at h
+    have hn : ‖gradient s y‖ ^ 2 ≠ 0 := by
+      have := norm_pos_iff.2 (hB.label.regular y hy); positivity
+    have hFy := (hE.strengthSq_pos hy).ne'
+    have e : deriv A (s x) + A (s x) / strengthSq B y *
+        (fderiv ℝ p y (gradient s y) / ‖gradient s y‖ ^ 2) =
+        (deriv A (s x) * ‖gradient s y‖ ^ 2 + A (s x) / strengthSq B y *
+          fderiv ℝ p y (gradient s y)) / ‖gradient s y‖ ^ 2 := by
+      rw [add_div, mul_div_cancel_right₀ _ hn, mul_div_assoc]
+    rw [e, h, zero_div]
+  obtain ⟨y₁, hy₁, hy₁t, y₂, hy₂, hy₂t, hF12⟩ := exists_two_strengths hL ht
+  have hPeq := level_deriv_eq hV hB.label.smooth hB.label.regular
+    (fun y hy => hE.differentiableAt_pressure hy) (pressure_level_const hB) hy₁ hy₂
+    (hy₁t.trans hy₂t.symm)
+  set P := fderiv ℝ p y₁ (gradient s y₁) / ‖gradient s y₁‖ ^ 2 with hPdef
+  have e1 := hP y₁ hy₁ hy₁t
+  rw [← hPdef] at e1
+  have e2 := hP y₂ hy₂ hy₂t
+  rw [← hPeq] at e2
+  have hF1 := hE.strengthSq_pos hy₁
+  have hF2 := hE.strengthSq_pos hy₂
+  have hP0 : P = 0 := by
+    by_contra hne
+    apply hF12
+    have h3 : A (s x) / strengthSq B y₁ * P = A (s x) / strengthSq B y₂ * P := by linarith
+    have h4 : A (s x) / strengthSq B y₁ = A (s x) / strengthSq B y₂ := mul_right_cancel₀ hne h3
+    rw [div_eq_div_iff hF1.ne' hF2.ne'] at h4
+    exact (mul_left_cancel₀ hA0 h4).symm
+  have hA' : deriv A (s x) = 0 := by rw [hP0, mul_zero, add_zero] at e1; exact e1
+  have hdp0 : ∀ y ∈ V, s y = s x → fderiv ℝ p y = 0 := by
+    intro y hy hyt
+    ext w
+    have h := hleaf y hy hyt w
+    rw [hA', zero_mul, zero_add] at h
+    have hne : A (s x) / strengthSq B y ≠ 0 := div_ne_zero hA0 (hE.strengthSq_pos hy).ne'
+    simpa using (mul_eq_zero.1 h).resolve_left hne
+  have hdA0 : fderiv ℝ (angularPairing B K) x = 0 := by
+    ext w; simp [fderiv_pairing_eq hB hR hx, hA']
+  refine ⟨hdA0, hdp0 x hx rfl, ?_⟩
+  have hBlam : ∀ y ∈ V, s y = s x → fderiv ℝ (parallelCurrentCoeff B) y (B y) = 0 := by
+    intro y hy hyt
+    rw [hE.fderiv_parallelCurrentCoeff hy, gradient_eq_zero_of_fderiv (hdp0 y hy hyt),
+      cross_zero_right, map_zero, zero_div]
+  have hKB : ∀ y ∈ V, s y = s x → K y = (A (s x) / strengthSq B y) • B y := by
+    intro y hy hyt
+    have hd := hR.decomposition y hy
+    rw [hyt, ha, zero_smul, add_zero] at hd
+    have hFy := (hE.strengthSq_pos hy).ne'
+    rw [div_eq_inv_mul, mul_smul, ← hd, smul_smul, inv_mul_cancel₀ hFy, one_smul]
+  have hderiv : ∀ v, HasDerivAt (fun v => parallelCurrentCoeff B (Φ v x)) 0 v := by
+    intro v
+    have hz := hΦ.mem hx v
+    have hzt : s (Φ v x) = s x := hR.label_invariant x hx v
+    have h := hΦ.hasDerivAt_comp hx
+      (differentiableAt_of_contDiffOn hE.contDiffOn_parallelCurrentCoeff hV hz)
+    rw [hKB _ hz hzt, map_smul, hBlam _ hz hzt, smul_zero] at h
+    exact h
+  have horb : ∀ v, parallelCurrentCoeff B (Φ v x) = parallelCurrentCoeff B x := by
+    intro v
+    have := is_const_of_deriv_eq_zero (fun v => (hderiv v).differentiableAt)
+      (fun v => (hderiv v).deriv) v 0
+    rw [this, hΦ.zero x hx]
+  rw [currentDefect_eq, IsFreeCircleAction.actionMean_of_orbit _ horb, sub_self]
+
+/-- Off zero speed, `B λ = P A (B F) / (a F²)` with `P = dp(∇s)/|∇s|²`. -/
+theorem fderiv_parallelCurrentCoeff_regular (hB : IsRegularBand V B p s I)
+    (hR : IsRegularAngularAction V B s I Φ K Ψ A a) {y : E3} (hy : y ∈ V) (ha : a (s y) ≠ 0) :
+    fderiv ℝ (parallelCurrentCoeff B) y (B y) =
+      (fderiv ℝ p y (gradient s y) / ‖gradient s y‖ ^ 2) * angularPairing B K y *
+        fderiv ℝ (strengthSq B) y (B y) / (a (s y) * strengthSq B y ^ 2) := by
+  have hE := hB.equilibrium
+  set n := gradient s y with hn
+  set P := fderiv ℝ p y n / ‖n‖ ^ 2 with hP
+  have hn0 : ‖n‖ ^ 2 ≠ 0 := by have := norm_pos_iff.2 (hB.label.regular y hy); positivity
+  have hBK : cross (B y) (K y) = a (s y) • n := by
+    rw [← hR.primitive.gradient_eq y hy, hR.speed y hy]
+  have hpB : inner ℝ (gradient p y) (B y) = 0 := by
+    rw [← hE.balance y hy, real_inner_comm]; exact inner_cross_self_right _ _
+  have hpK : inner ℝ (gradient p y) (K y) = 0 := by
+    rw [← fderiv_eq_inner_gradient]; exact pressure_deriv_generator hB hR hy
+  have h' : (a (s y) ^ 2 * ‖n‖ ^ 2) • gradient p y =
+      inner ℝ (gradient p y) (a (s y) • n) • (a (s y) • n) := by
+    have h := smul_of_inner_eq_zero hpB hpK
+    rwa [hBK, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs] at h
+  have hne : a (s y) ^ 2 * ‖n‖ ^ 2 ≠ 0 := mul_ne_zero (pow_ne_zero 2 ha) hn0
+  have hgp : gradient p y = P • n := by
+    calc gradient p y = (a (s y) ^ 2 * ‖n‖ ^ 2)⁻¹ • ((a (s y) ^ 2 * ‖n‖ ^ 2) • gradient p y) := by
+          rw [smul_smul, inv_mul_cancel₀ hne, one_smul]
+      _ = P • n := by
+          rw [h', real_inner_smul_right, smul_smul, smul_smul, hP, fderiv_eq_inner_gradient]
+          congr 1
+          field_simp
+  have hcr : a (s y) • cross (B y) n = angularPairing B K y • B y - strengthSq B y • K y := by
+    have hd := hR.decomposition y hy
+    rw [hR.pairing y hy, hd, cross_swap n (B y), smul_neg]
+    abel
+  have hX : fderiv ℝ (strengthSq B) y (cross (B y) n) =
+      angularPairing B K y * fderiv ℝ (strengthSq B) y (B y) / a (s y) := by
+    have h1 := congrArg (fderiv ℝ (strengthSq B) y) hcr
+    rw [map_smul, map_sub, map_smul, map_smul, hR.strength_deriv y hy, smul_zero, sub_zero,
+      smul_eq_mul, smul_eq_mul] at h1
+    field_simp
+    linarith
+  rw [hE.fderiv_parallelCurrentCoeff hy, hgp, cross_smul_right, map_smul, smul_eq_mul, hX]
+  have hF := (hE.strengthSq_pos hy).ne'
+  field_simp
+
+/-- `B λ` is constant along the orbits of the action. -/
+theorem fderiv_parallelCurrentCoeff_comp (hB : IsRegularBand V B p s I)
+    (hL : HasAngularLeaves V B s I) (hR : IsRegularAngularAction V B s I Φ K Ψ A a) {y : E3}
+    (hy : y ∈ V) (v : ℝ) :
+    fderiv ℝ (parallelCurrentCoeff B) (Φ v y) (B (Φ v y)) =
+      fderiv ℝ (parallelCurrentCoeff B) y (B y) := by
+  have hV := hB.label.isOpen
+  have hΦ := hR.action
+  have hE := hB.equilibrium
+  have hz := hΦ.mem hy v
+  have hzt : s (Φ v y) = s y := hR.label_invariant y hy v
+  by_cases ha : a (s y) = 0
+  · have h0 : ∀ z ∈ V, s z = s y → fderiv ℝ (parallelCurrentCoeff B) z (B z) = 0 := by
+      intro z hz' hzt'
+      have hdp := (zero_speed_of_band hB hL hR hz' (by rw [hzt']; exact ha)).2.1
+      rw [hE.fderiv_parallelCurrentCoeff hz', gradient_eq_zero_of_fderiv hdp, cross_zero_right,
+        map_zero, zero_div]
+    rw [h0 _ hz hzt, h0 y hy rfl]
+  · have ha' : a (s (Φ v y)) ≠ 0 := by rwa [hzt]
+    rw [fderiv_parallelCurrentCoeff_regular hB hR hz ha',
+      fderiv_parallelCurrentCoeff_regular hB hR hy ha]
+    have hPeq := level_deriv_eq hV hB.label.smooth hB.label.regular
+      (fun y hy => hE.differentiableAt_pressure hy) (pressure_level_const hB) hz hy hzt
+    have hFd : DifferentiableAt ℝ (strengthSq B) (Φ v y) :=
+      differentiableAt_of_contDiffOn hE.contDiffOn_strengthSq hV hz
+    have hBF : fderiv ℝ (strengthSq B) (Φ v y) (B (Φ v y)) =
+        fderiv ℝ (strengthSq B) y (B y) := by
+      rw [← hR.field_invariant y hy v]
+      exact hΦ.fderiv_invariant hV (fun z hz => hR.strength_invariant z hz v) hy hFd (B y)
+    rw [hPeq, pairing_comp hR hy v, hzt, hR.strength_invariant y hy v, hBF]
 
 /-- `B h = 0` on the band. -/
 theorem defect_transport_of_band (hB : IsRegularBand V B p s I) (hL : HasAngularLeaves V B s I)
     (hR : IsRegularAngularAction V B s I Φ K Ψ A a) (hx : x ∈ V) :
-    fderiv ℝ (currentDefect B Φ) x (B x) = 0 := sorry
+    fderiv ℝ (currentDefect B Φ) x (B x) = 0 := by
+  have hV := hB.label.isOpen
+  have hΦ := hR.action
+  have hE := hB.equilibrium
+  have hlam := hE.contDiffOn_parallelCurrentCoeff
+  have hmean : fderiv ℝ (actionMean Φ (parallelCurrentCoeff B)) x (B x) =
+      fderiv ℝ (parallelCurrentCoeff B) x (B x) := by
+    rw [hΦ.fderiv_actionMean hV hlam hx]
+    have : ∀ v, fderiv ℝ (parallelCurrentCoeff B) (Φ v x) (fderiv ℝ (Φ v) x (B x)) =
+        fderiv ℝ (parallelCurrentCoeff B) x (B x) := fun v => by
+      rw [hR.field_invariant x hx v, fderiv_parallelCurrentCoeff_comp hB hL hR hx v]
+    simp_rw [this]
+    rw [intervalIntegral.integral_const, smul_eq_mul, sub_zero]
+    have hpi : (2 * Real.pi) ≠ 0 := by positivity
+    field_simp
+  have dm := differentiableAt_of_contDiffOn (hΦ.contDiffOn_actionMean hV hlam) hV hx
+  have dl := differentiableAt_of_contDiffOn hlam hV hx
+  have : currentDefect B Φ = fun y =>
+      actionMean Φ (parallelCurrentCoeff B) y - parallelCurrentCoeff B y := rfl
+  rw [this, fderiv_fun_sub dm dl, sub_apply, hmean, sub_self]
 
 /-- `B r_h = 0` wherever `B h = 0` along the orbit and the action preserves `B`. -/
 theorem potential_transport_of_action {U : Set E3} {p : E3 → ℝ} (hE : IsEquilibrium U B p)
@@ -353,10 +539,6 @@ theorem potential_transport_of_action {U : Set E3} {p : E3 → ℝ} (hE : IsEqui
   have h0 : ∀ v, v * fderiv ℝ (currentDefect B Φ) (Φ v x) (fderiv ℝ (Φ v) x (B x)) = 0 := by
     intro v; rw [hfield x hx v, htr _ (hΦ.mem hx v), mul_zero]
   simp [h0]
-
-theorem fderiv_primitive_eq (hR : IsRegularAngularAction V B s I Φ K Ψ A a) (hx : x ∈ V)
-    (w : E3) : fderiv ℝ Ψ x w = a (s x) * fderiv ℝ s x w := by
-  rw [fderiv_eq_inner_gradient, fderiv_eq_inner_gradient s, hR.speed x hx, real_inner_smul_left]
 
 /-- The first part of companion 03. -/
 theorem regularDefect_of_band (hB : IsRegularBand V B p s I) (hL : HasAngularLeaves V B s I)
