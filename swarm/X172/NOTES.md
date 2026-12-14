@@ -1,7 +1,9 @@
-STATUS 01:31 | now: specify 01–03 in English | since last: read rules, contract, sources, reviews and frozen X171 interfaces | next: encode regular band, action and defect in lean-pressure
+STATUS 01:46 | now: done, result.md written | since last: drafted 01–03 and witnesses, checked composition and package | next: independent careful review
 
-Worktree X172, base 62dad17d5a. Assignment C only. Use the pressure wrapper with 4 GB, cores 8–11.
-No inbox at initial check. Reuse the reviewed filling's label, equilibrium and leaf chart conventions.
-Keep the phase choice inside the leaf quantifier. The atlas must handle changes of integral basis,
-the free action must choose one orientation on the interval, and the defect must use pullback
-including the spatial differential. At zero speed use two strengths, not division.
+Assignment C, worktree X172. The clean pressure tree at b618dab passed both required checks.
+The report in result.md links all six draft statements and the elementary interface tests.
+The three companion proofs and three witness proofs are whole named stubs for Opus.
+The 15 frozen rows remain intact. No inbox at the initial or final check. No runs pending.
+
+The real worktree index is read-only in the sandbox. Named commits used approved Git access.
+After committing, verify the clean tree with swarm/sw sync X172 using a scratch copy of that index.
