@@ -1,4 +1,4 @@
-STATUS 23:54 | now: remaining pressure mixed order and audit | since last: cubic stress excludes D1 inner D3 outer, reverse requires extra crossing, exponential separation and locked amplitude | next: seek full crossing obstruction, prioritize review
+STATUS 00:06 | now: arbitrary planar orbit deformations | since last: planar trace uniqueness and translated rotation theorem | next: develop general compatibility, check main proofs
 
 X169, 2026-12-13, finish by 02:14 EST Dec 14. No inbox at launch. Work in this directory only. One read-only branch/status check accompanied the initial read of LANE.md before seeing its no-git rule. Use only swarm/sw sync henceforth. Local computation via SW_MEM_GB=1 swarm/sw run X169. No runs or pending cluster requests.
 
@@ -53,3 +53,10 @@ Target: two nested nonconstant angular QS tori in one analytic nonsymmetric fill
 
 * [cubic.md](cubic.md) on the opposite edge of the pressure frequency polygon excludes the pair D1 inner, D3 outer in the full branch range (including the degree-two examples of mixed.md). In reverse order require an additional D3 Robin zero in the interval, limiting radius ratio above exp(4), equality of the bending order with the lower bound 2k1+k3 and real relative phase of prescribed sign. Radius merging also excluded. The stress tests must agree across the two tori at this order and include mean geometry via the true pressure spacing. [cubic_check.py](cubic_check.py) exact algebra and [cubic_cert.py](cubic_cert.py) rational differential bounds, each with .txt log. [cubic_search.py](cubic_search.py) (argument 7), [cubic_forward.py](cubic_forward.py) float64 searches only. Same run commands as above. No runs or pending cluster, no inbox at 23:54.
 * Remaining mixed order can be tested by the compatibility formula of mixed.md with a possible D2 term when 2k2=k1+k3. For D3 inner, D1 outer, cubic stress forces amplitude of W3 at inner small relative to H3 outer, with intervening crossing(s). Main difficulty is growth of H3 in prolonged subcritical plateau, slope only above .34 before D3 crossing. Need self-audit, broaden or pursue another structural route, summarize evidence. About 2h20 remaining.
+
+## 00:06. Planar trace and translated rotation
+
+* [unique.md](unique.md) **CLAIM** one transverse planar trace uniquely continues to an analytic field among planar-line equilibria, by comparing plane fields at first order of disagreement, then using commutation of the current. Thus a rotational trace gives a true symmetry of the field without any label or current comparison off the level.
+* [congruent.md](congruent.md) **CLAIM** if the transverse angular trace is swept by a fixed-rate rotation of a planar profile with an additional normal translation, planarity of nearby lines rules out the translation and forces global symmetry. This uses two coefficients of a rational continuation in translation speed and an algebraic support ODE. It excludes the nonsymmetric translated alternative from X170/rational.md under the additional orbit hypothesis here. No active jobs, requests or inbox.
+* Remaining 2h08. Pursue arbitrary rotations and deformations on the planar-line transverse level, recheck the force-free and pressure results, write result.md. 
+
