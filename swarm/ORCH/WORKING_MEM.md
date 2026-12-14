@@ -87,9 +87,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–08, 10 and 31. Witnesses 01–08, 10, 11, 31–38, 39 (one), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 11,860 declarations on 1cae0b9. Six-kernel checks
-  passed 01–08, 10, 31 and all twenty-three proved witnesses. See their evidence files.
+- Proved 01–08, 10 and 31. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
+  Ordinary check PASS, 12,218 declarations on 4ffe64a. Six-kernel checks
+  passed 01–08, 10, 31 and twenty-three of twenty-five proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -290,7 +290,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   the M232 generator digest with its blank final line. All six kernels passed in job 33096405.
 
 - M236 smooth meridian label and witness of 09 passed at 15c8675. Combined at 4ffe64a,
-  checking in job 33098738.
+  passed job 33098738, merged at 3225e03.
   Replay both 09 and 39 quartic examples once integrated with X185.
 
 - M238 accepted f90418e. Integration pending at d73eaea. PreferredPlane_meridian
