@@ -1,4 +1,4 @@
-Last updated 2026-12-14 17:37 by the orchestrator
+Last updated 2026-12-14 17:46 by the orchestrator
 
 # Round 24: lanes
 
@@ -126,8 +126,8 @@ this table: the ID in the first column, the State in the last, starting with END
 | M240 | the resonant band in 32 | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 15:58, 5 h | ENDED. Integration pending. [32 reduced to frenet_moment](../../swarm/M240/REVIEW.md). Opus 219 turns, 5,243,557 ms, $19.24 reported. Astra xhigh on 4–5, 2,587,983 tokens. |
 | M241 | rotation near a circular magnetic axis | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 16:00, 5 h | ENDED. [40 from 06, 08, 32, 33 and 36–39](../../swarm/M241/result.md). Opus 70 turns, 2,913,849 ms, $5.48 reported. |
 | M242 | the quartic terms of the moment equations | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 16:37, 5 h | ENDED. [Both quartic forcing identities for 09](../../swarm/M242/result.md). Opus 113 turns, 1,906,352 ms, $10.16 reported. |
-| M243 | the geometric terms of the moment equations | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 16:39, 5 h | ENDED. Integration pending. [Both transverse identities for 09 proved](../../swarm/M243/result.md). Opus 154 turns, 3,027,894 ms, $13.86 reported. |
-| M244 | the physical tilt equation of 12 | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-14 16:49, 5 h | ENDED. Integration pending. [Tilt equation in both orientations proved](../../swarm/M244/result.md). Opus 108 turns, 2,286,988 ms, $9.93 reported. |
+| M243 | the geometric terms of the moment equations | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 16:39, 5 h | ENDED. [Both transverse identities for 09 proved](../../swarm/M243/result.md). Opus 154 turns, 3,027,894 ms, $13.86 reported. |
+| M244 | the physical tilt equation of 12 | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-14 16:49, 5 h | ENDED. [Tilt equation in both orientations proved](../../swarm/M244/result.md). Opus 108 turns, 2,286,988 ms, $9.93 reported. |
 | M245 | the low degree identities for 14 | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 16:50, 5 h | RUNNING. [Brief](../../swarm/M245/BRIEF.md). Prove row20_identity and row32_identity from the rank one disk recurrence. |
 | M246 | the definite Boozer disk | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-14 16:51, 5 h | RUNNING. [Brief](../../swarm/M246/BRIEF.md). Construct the normalized disk for 17 on the given small leaves. |
 | M247 | variation identities for 37–39 | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 17:11, 5 h | RUNNING. [Brief](../../swarm/M247/BRIEF.md). Prove the shared differential identities for an arbitrary fixed comparison rotation. |

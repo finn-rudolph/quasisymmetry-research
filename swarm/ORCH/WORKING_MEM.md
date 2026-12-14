@@ -100,7 +100,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–08, 10 and 31. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 12,402 declarations on 2641a8b. Six-kernel checks
+  Ordinary check PASS, 12,602 declarations on d6e491a. Six-kernel checks
   passed 01–08, 10, 31 and all twenty-five proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
@@ -343,11 +343,11 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   M243 proved both remaining geometric identities.
 
 - M243 proved both transverse identities at c7b0053. Combined at d6e491a,
-  checking in job 33102458.
+  passed job 33102458, merged de9bfa4.
   See result for equality by definition with the M242 frame expression.
 
 - M244 physical tilt of 12 proved for both kernel orientations. Combined at d6e491a,
-  checking in job 33102458.
+  passed job 33102458, merged de9bfa4.
   Three open lemmas remain for 12. See result for the linear reconstruction.
 
 - M245 started 2026-12-14 16:50 EST. Opus xhigh, 0-1, 4 GB, 5 h, worktree. the low degree identities for 14. Prove row20_identity and row32_identity from the rank one disk recurrence.
