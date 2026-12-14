@@ -110,16 +110,14 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 ## The comparator on QS.N (running at R24 opening)
 
-- 23:26 Opus xhigh diagnostic assistant started as requested. SSH read access
-  to current comparator evidence. Report rounds/R24/N_comparator.md.
-  See swarm/.state/opus_N_comparator.jsonl. No change to the (N) project.
+- Read [the interim diagnosis](../../rounds/R24/N_comparator.md) by the Opus xhigh assistant and ORCH. No change to the (N) project. The comparator passed the frozen statement and axiom check. Lean4lean timed out at packed_supp.
 - Dec 13 23:20, comparator.txt shows rejection by the first five kernels.
   Con-leche and con-ron explicitly exhausted WHNF fuel at mixed_raw_mem.
   Lean default still running, Slurm batch MaxRSS 314572072 KiB. User notified.
   Preserve (N) unchanged. Check the default kernel and final verdict at job end.
 - The user (12 Dec): one `lake comparator --paranoid` job on the cluster: **32790516**, `mit_preemptable`, 48 h, 8
   cores, 300G, fast nodes only. Started 12 Dec 10:58 on node3612; preempted about 12:29 and requeued by Slurm
-  (Restarts=1); restarted at 12:35 on node2437 (lean4lean seen 13 Dec 10:06, still running at 13:34). A preemption restarts
+  (Restarts=1); restarted at 12:35 on node2437 (default Lean kernel running from around 09:59 Dec 13). A preemption restarts
   all six kernels and the 48 h. If it keeps being preempted, ask the user (another partition, or parallel jobs, one
   kernel each, below). Exit 0 = all six kernels (Lean paranoid, lean4lean,
   nanoda, con-leche, con-ron, Lean default, one after another) accept `QS.N.proof` against the frozen statement with
