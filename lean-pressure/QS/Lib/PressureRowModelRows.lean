@@ -20,7 +20,10 @@ caller uses them.
 
 The hypotheses on the data are those of the model (`RegularOn J`, `RatesOn J`); the input rows enter only
 through `inputValue`. Identifying `inputValue d jet_Q2_0` etc. with `3 Q₂, 24 C₃₂, 12 Q₃, 360 C₄₃` of the
-frozen recursion is the second, still open, obligation of M190 §2. -/
+frozen recursion is the second, still open, obligation of M190 §2. It is stated exactly as
+`InputsIdentifiedOn d J` (per data) and `InputIdentification` (closed, on `PilotRegime`), and used only as a
+hypothesis: `reduced_of_P5` (P5 ⇒ reduced rows on `J`) and `physical_reduced` (a gauged disk of 19 with zero
+shear jets ⇒ reduced rows on ℝ). -/
 
 @[expose] public section
 
@@ -157,6 +160,54 @@ theorem reduced_of_inputs (h : d.RegularOn J) (hR : d.RatesOn J)
   have hC := C_of_inputs h hR hQ2 hC32
   have hM := M_of_inputs h hR hQ2 hC32 hQ3
   exact ⟨hC, hM, N_of_inputs h hR hQ2 hC hM hC43⟩
+
+/-! ### The remaining obligation and the end-to-end consumer -/
+
+/-- The plateau regime of the M190 pilot (`swarm/X162/cartesian.py`, `data(plateau=True)`): no shear jets
+and no `v³` strength. The pilot's rows have no variable for `j₂`, `j₄`, `B₀₃`. -/
+def PilotRegime (d : PressureData) : Prop :=
+  d.profiles.j₂ = 0 ∧ d.profiles.j₄ = 0 ∧ d.profiles.b 0 3 = 0
+
+/-- The four input jets of the pilot are the frozen rows of 19 with M190's scales, at every point of `J`. -/
+def InputsIdentifiedOn (d : PressureData) (J : Set ℝ) : Prop :=
+  ∀ l ∈ J, inputValue d jet_Q2_0 l = 3 * Pressure.Q d 2 l ∧
+    inputValue d jet_C32_0 l = 24 * Pressure.C d 3 2 l ∧
+    inputValue d jet_Q3_0 l = 12 * Pressure.Q d 3 l ∧
+    inputValue d jet_C43_0 l = 360 * Pressure.C d 4 3 l
+
+/-- **The remaining obligation** (second half of M190 §2) as a closed proposition: in the pilot regime the
+four input rows are identified on every open set where the data are regular and the rates hold. It is not
+proved here and is used only as an explicit hypothesis; `swarm/M201/dict_check.py` tests it at random exact
+data (CLAIM). -/
+def InputIdentification : Prop :=
+  ∀ (d : PressureData) (J : Set ℝ), d.RegularOn J → d.RatesOn J → PilotRegime d → InputsIdentifiedOn d J
+
+/-- With the input rows identified, P5 (Riccati, `Q₂ = C₃₂ = Q₃ = 0`, `C₄₂ = C₄₃ = Q₄ = 0`) gives the three
+reduced rows on `J`. Only `Q₂, C₃₂, Q₃, C₄₃` of P5 are used. -/
+theorem reduced_of_P5 (h : d.RegularOn J) (hR : d.RatesOn J) (hI : InputsIdentifiedOn d J)
+    (hP : Pressure.P5 d J) :
+    (∀ l ∈ J, inputValue d jet_C_0 l = 0) ∧ (∀ l ∈ J, inputValue d jet_M_0 l = 0) ∧
+      ∀ l ∈ J, inputValue d jet_N_0 l = 0 := by
+  refine reduced_of_inputs h hR (fun l hl => ?_) (fun l hl => ?_) (fun l hl => ?_) (fun l hl => ?_)
+  · rw [(hI l hl).1, (hP.1.2 l hl).1, mul_zero]
+  · rw [(hI l hl).2.1, (hP.1.2 l hl).2.1, mul_zero]
+  · rw [(hI l hl).2.2.1, (hP.1.2 l hl).2.2, mul_zero]
+  · rw [(hI l hl).2.2.2, (hP.2 l hl).2.1, mul_zero]
+
+/-- **Physical end-to-end.** For a gauged disk with the pairs of 19 (`HasPressureRows`) and zero shear jets,
+the identification gives the three reduced rows on the whole arclength line. `B₀₃ = 0` comes from
+`CompatibleOn`; `j₂ = j₄ = 0` is automatic there when a tested pair is present, so `hj` restricts only the
+branch without pairs. -/
+theorem physical_reduced (hI : InputIdentification) {D : BoozerDisk} {c : TransportPairs}
+    (h : D.HasPressureRows c) (hj : D.profiles.j₂ = 0 ∧ D.profiles.j₄ = 0) :
+    (∀ l, inputValue (D.rowData c) jet_C_0 l = 0) ∧ (∀ l, inputValue (D.rowData c) jet_M_0 l = 0) ∧
+      ∀ l, inputValue (D.rowData c) jet_N_0 l = 0 := by
+  have hreg : (D.rowData c).RegularOn Set.univ := h.1
+  have hR : (D.rowData c).RatesOn Set.univ := h.2.2.2.2.2.1
+  have hP : Pressure.P5 (D.rowData c) Set.univ := h.2.2.2.2.2.2.2.1
+  have hregime : PilotRegime (D.rowData c) := ⟨hj.1, hj.2, h.2.1.2.1⟩
+  obtain ⟨h1, h2, h3⟩ := reduced_of_P5 hreg hR (hI _ _ hreg hR hregime) hP
+  exact ⟨fun l => h1 l trivial, fun l => h2 l trivial, fun l => h3 l trivial⟩
 
 end
 
