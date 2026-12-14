@@ -121,7 +121,7 @@ theorem tangent_variation_flow {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {
   · have := congrArg (fun L : E3 →L[ℝ] ℝ => L z) hs
     simpa [hz] using this
   · have := congrArg (fun L : E3 →L[ℝ] ℝ => L z) hF'
-    simp only [ContinuousLinearMap.coe_comp', Function.comp_apply] at this
+    simp only [ContinuousLinearMap.coe_comp, Function.comp_apply] at this
     rw [this]
     exact hF
 

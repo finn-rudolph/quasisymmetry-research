@@ -39,7 +39,7 @@ theorem cramer_plane (n b x y : E3) :
     inner ℝ n (cross b y) • x - inner ℝ n (cross b x) • y - inner ℝ n (cross x y) • b =
       -(inner ℝ b (cross x y)) • n := by
   apply E3.ext3 <;>
-  · simp only [PiLp.sub_apply, PiLp.smul_apply, PiLp.neg_apply, smul_eq_mul, inner_eq_sum3,
+  · simp only [PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul, inner_eq_sum3,
       cross_apply_zero, cross_apply_one, cross_apply_two]
     ring
 

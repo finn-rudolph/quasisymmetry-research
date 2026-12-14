@@ -202,7 +202,7 @@ theorem fderiv_apply_field {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F
     (hB : DifferentiableAt ℝ B x) (z : E3) :
     fderiv ℝ (fun y => c y (B y)) x z = fderiv ℝ c x z (B x) + c x (fderiv ℝ B x z) := by
   rw [fderiv_clm_apply hc hB]
-  simp only [add_apply, ContinuousLinearMap.coe_comp', Function.comp_apply,
+  simp only [add_apply, ContinuousLinearMap.coe_comp, Function.comp_apply,
     ContinuousLinearMap.flip_apply]
   abel
 
@@ -495,7 +495,7 @@ theorem normalized_system {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : S
     rw [inner_add_left, inner_add_left, inner_neg_left, ← fderiv_eq_inner_gradient,
       hu.fderiv_eq, inner_transposeE, inner_transposeE, hsc]
     simp only [add_apply, sub_apply, neg_apply, ContinuousLinearMap.smulRight_apply, smul_apply,
-      innerL_apply, ContinuousLinearMap.coe_comp', Function.comp_apply, smul_eq_mul,
+      innerL_apply, ContinuousLinearMap.coe_comp, Function.comp_apply, smul_eq_mul,
       inner_add_right, inner_sub_right, inner_neg_right, inner_smul_right]
     ring
 

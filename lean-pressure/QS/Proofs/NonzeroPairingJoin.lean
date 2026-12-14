@@ -30,7 +30,10 @@ Route (S6 lines 553–620, Q5 §5c, X162/geometry §5). `nonzeroPairingJoin_of` 
 5. on open intervals with `a = 0`, 32 gives one rotation, equal to `R` on the patch
    (`matches_of_zero_interval`);
 6. the labels where agreement fails form an open set (the label is open) inside `{a = 0}`, so by
-   5 there are none. -/
+   5 there are none.
+
+`local_cauchy` is proved from `normalized_system` (module `NonzeroJoinNormal`) and the one open
+lemma of this lane, `carleman_unique_continuation` (module `NonzeroJoinCarleman`, pure PDE). -/
 
 public section
 
