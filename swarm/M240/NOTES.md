@@ -1,17 +1,18 @@
-STATUS 17:12 | now: reducing the open lemma to the source's scalars x, τ, λ (time-boxed to 19:05) | since last: check PASS on 98c4dbc; k > 0 proved; direct finish (frame calculus) proved; open lemma narrowed to `unitField_transverse` (3abaa58) | next: frame components, then final check.sh, result.md
+STATUS 17:26 | now: final check.sh on 6596292, then result.md | since last: open lemma reduced twice: T-transverse → x=τ=λ=0 (Twist) → moment output x=0, 2τ=λ (closure proved via 08) | next: result.md; optional ODE endgame (S6 706–712) time-boxed
 
 # M240 notes · 32 `QS.ResonantAzimuthal`
 
-## State (commit 3abaa58)
+## State (commit 6596292)
 
 `QS.ResonantAzimuthal.proof` builds. Its only `sorry` is the named lemma
-`QS.ResonantBand.unitField_transverse` (`QS/Proofs/ResonantBandFrenet.lean`): on the band over D,
-`T = B/|B|` has no transverse derivative, `DT(w) = 0` for `w ⊥ B`. This is the output of the moment
-argument (x = y = 0) and closure (τ = λ = 0), S6 702–718, Q5 §3b ("Now T has no transverse
-derivatives").
+`QS.ResonantBand.frenet_moment` (`QS/Proofs/ResonantBandFrenet.lean`): on the band over D,
+`frenetRate (unitField B) (logStrength B) x = 0` (x = k'/k = 0) and
+`2 * frenetTorsion .. x = frenetTwist .. x` (y = τ − λ/2 = 0). This is exactly the output of the
+moment argument, S6 690–712 ("Thus x = y = 0 everywhere"), Q5 §3b.
 
 History of the open part: `local_rotation` (98c4dbc) → `frame_rigid` (138fd5e, direct finish proved)
-→ `frame_rigid` without `∇F ≠ 0` (720be6f) → `unitField_transverse` (3abaa58).
+→ `frame_rigid` without `∇F ≠ 0` (720be6f) → `unitField_transverse` (3abaa58) → x = τ = λ = 0
+(0597c95) → `frenet_moment` (6596292, closure proved via 08).
 
 Modules (lean-pressure/QS/Proofs/), all sorry-free except Frenet:
 - `ResonantBandPairing.lean`: dp = 0 and A' = 0 at zero speed from 03 `zero_speed`; A ≡ c ≠ 0 on D;
@@ -30,8 +31,13 @@ Modules (lean-pressure/QS/Proofs/), all sorry-free except Frenet:
   with Φ_{2π} = id).
 - `ResonantBandFrame.lean`: `FrameHyp W T f` (unit T, T ⊥ ∇f ≠ 0, DT(w) = ⟨T,w⟩∇f) ⇒ Hessian of f,
   `FrameHyp.rigid`: L fixed, centres project to one point ⊥ L, e^{2f}/|∇f|² constant (S6 719–724).
+- `ResonantBandTwist.lean`: `FrenetHyp` (unit, div-free T with ∇_T T = ∇f ⊥ T, ∇f ≠ 0); frame trace;
+  transverse components of ∇T are (−x, −τ; λ−τ, x); `toFrameHyp` from x = τ = λ = 0.
 - `ResonantBandFrenet.lean`: `unitField`, `logStrength`, B·∇F = 0, DB(B) = ∇F/2 (dp = 0),
-  ∇_T T = ∇f, `frameHyp_band`; the open lemma `unitField_transverse`.
+  ∇_T T = ∇f, div T = 0, `frenetHyp_band`; the open lemma `frenet_moment`.
+- `ResonantBandClosure.lean`: J = λB (dp = 0), Bλ = 0 (div J = 0), λ = curl T·T; the field line
+  γ(u) = Φ(μu) x0 (μ = |B(x0)|/c) is closed, unit speed, C³, with k and τ constant when x = 0,
+  2τ = λ; 08 (`ClosedFrenetCircle.proof`) gives τ = 0; `frenet_scalars_eq_zero`, `frameHyp_band`.
 - `ResonantBandLocal.lean`: `frame_rigid` (from `FrameHyp.rigid` + conversions), `local_rotation`
   (K = (c/(2|B|³/|∇F|)) L × (X − o) near each point).
 - `ResonantAzimuthal.lean`: assembly.
@@ -39,6 +45,6 @@ Modules (lean-pressure/QS/Proofs/), all sorry-free except Frenet:
 Package check: `check.sh` PASS on 98c4dbc (≈ 20 min).
 
 Sources: S6 648–730, Q5 §§3a–b, review/moments.md, X164/audit §1, X182 result/review.
-Not used: 35, 40, 41. PropagateFlow.lean (lane M235, for 35) has similar flow lemmas; restated with own
+Used: 03 (AngularDefect, for dp = 0 and dA = 0), 08 (ClosedFrenetCircle, closure). Not used: 35, 40, 41. PropagateFlow.lean (lane M235, for 35) has similar flow lemmas; restated with own
 names in ResonantBandFlow so 32 does not import the proof of 35.
 No GAP found: every formalized step agrees with S6 / Q5.
