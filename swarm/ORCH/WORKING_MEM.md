@@ -118,7 +118,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M205 started 2026-12-14 05:42 EST. Opus xhigh, 12-15, 4 GB, 5 h, worktree. input polynomials of the pressure equations. Derive the four table inputs from the recurrence in 19 using M201's model.
 
-- M207 proof review at 38a9415 since 06:56. Taylor field library proved. Mixed arcs of 10 reduced to one open formal identity.
+- M207 merged c1d6cec. The mixed-arc conclusion in 10 can be read at
+  each Taylor center, avoiding analytic continuation. M212 to apply this
+  change and work on X156 §§2–4. See M207/REVIEW on arbitrary series.
 
 - X178 in review. Drafts 20–23 and witnesses at d716f6a. Astra 15,414,992 tokens. Fable 5.2 xhigh since 06:56. 11 draft files.
 
@@ -250,4 +252,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X180 (Astra), M212 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X180 (Astra), M213 (Claude), S7 (strategy agents), Q6 (checking agents).
