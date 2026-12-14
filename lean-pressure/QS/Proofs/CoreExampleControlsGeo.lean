@@ -2,6 +2,7 @@ module
 
 public import QS.Proofs.CoreExampleControls
 public import QS.Proofs.CoreExampleStar
+public import QS.Proofs.CoreExampleBoozer
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
@@ -236,11 +237,44 @@ theorem rad_boundary : radAxi.IsBoundary (1 / 10) (1 / 20000) := by
   have hz4 : z ^ 4 = (1 / 100 - u ^ 2) ^ 2 := by rw [← hz2]; ring
   nlinarith [sq_nonneg u, sq_nonneg (u ^ 2)]
 
+/-! ### The midplane bound of `varying_star` -/
+
+theorem vert_d0 (s : ℝ) (h0 : 0 < s) (h1 : s < 1 / 20) :
+    4 * vertAxi.d0 (1 + s) ^ 2 ≤ s / (1 + s) := by
+  have hd : vertAxi.d0 (1 + s) = 4 * s ^ 3 := by simp only [vertAxi]; ring
+  rw [hd, le_div_iff₀ (by linarith)]
+  have h5 : s ^ 5 ≤ (1 / 20) ^ 5 := pow_le_pow_left₀ h0.le h1.le 5
+  have h6 : 64 * s ^ 5 * (1 + s) ≤ 1 := by
+    have := mul_le_mul h5 (show 1 + s ≤ 2 by linarith) (by linarith) (by norm_num)
+    norm_num at this ⊢
+    linarith
+  have e : 4 * (4 * s ^ 3) ^ 2 * (1 + s) = s * (64 * s ^ 5 * (1 + s)) := by ring
+  rw [e]
+  calc s * (64 * s ^ 5 * (1 + s)) ≤ s * 1 := mul_le_mul_of_nonneg_left h6 h0.le
+    _ = s := mul_one s
+
+theorem rad_d0 (s : ℝ) (h0 : 0 < s) (h1 : s < 1 / 10) :
+    4 * radAxi.d0 (1 + s) ^ 2 ≤ s / (1 + s) := by
+  have hd : radAxi.d0 (1 + s) = s / 4 + 3 / 2 * hp (1 + s) := by simp only [radAxi, hp]; ring
+  have hp0 : 0 ≤ hp (1 + s) :=
+    le_of_mul_le_mul_left (by rw [mul_zero]; exact u_hp_nonneg (by linarith)) h0
+  have hp1 : hp (1 + s) ≤ s ^ 2 := by
+    have hl := Real.log_le_sub_one_of_pos (show 0 < 1 + s by linarith)
+    simp only [hp]
+    nlinarith [mul_le_mul_of_nonneg_left hl (show 0 ≤ 1 + s + 1 by linarith)]
+  have hd0 : 0 ≤ radAxi.d0 (1 + s) := by rw [hd]; linarith
+  have hd1 : radAxi.d0 (1 + s) ≤ 2 / 5 * s := by rw [hd]; nlinarith
+  rw [le_div_iff₀ (by linarith)]
+  have hsq : radAxi.d0 (1 + s) ^ 2 ≤ (2 / 5 * s) ^ 2 := pow_le_pow_left₀ hd0 hd1 2
+  nlinarith [mul_le_mul_of_nonneg_right hsq (show 0 ≤ 1 + s by linarith),
+    mul_le_mul_of_nonneg_left h1.le h0.le, mul_le_mul_of_nonneg_right h1.le (sq_nonneg s)]
+
 /-! ### The fillings from their geometry
 
-What remains open for each control is the differential topology of its star-shaped solid and a
-Boozer chart on each of its leaves; everything else in `RankOneGeometry` comes from
-`Axi.rankOneGeometry_of_star` and the inequalities above. -/
+What remains open for each control is the differential topology of its star-shaped solid
+(`solid_*`) and an equivariant chart with constant poloidal Boozer row on each of its leaves
+(`rotChart_*`); everything else in `RankOneGeometry` comes from `Axi.rankOneGeometry_of_star`,
+`Axi.chart_of_rotChart` and the inequalities above. -/
 
 /-- The solid of the vertical control: `Ψ_v < 10⁻⁶` inside the meridian disk of radius `1/20`. -/
 noncomputable abbrev vertSolid : Set E3 := vertAxi.starSolid (1 / 20) (1 / 1000000)
@@ -255,24 +289,40 @@ by the implicit function theorem, gives a diffeomorphism of the open unit disk o
 about `north` gives `F`. -/
 theorem solid_vertical : IsOpenSolidTorus vertSolid := sorry
 
-/-- **Open.** A Boozer chart of `rankOneField Ψ_v` on each leaf, equivariant under the rotation
-(`X (θ, φ) = rotatePoint 0 north φ (X (θ, 0))`). Along the meridian curve of the leaf the two
-Boozer rows fix the poloidal speed `(b_θ - c_θ) √q / (|∇Ψ|² + 1)` and a toroidal drift; the
-constants come from closing the curve. `‖B‖² = (|∇Ψ|² + 1) / q` is a nonconstant function of `θ`
-alone. -/
+/-- **Open.** On each leaf of the vertical solid, an equivariant chart
+(`X (θ, φ + v) = rotatePoint 0 north v (X (θ, φ))`) with constant poloidal Boozer row
+(`Axi.IsRotChart`). The toroidal row and the strength phase are then automatic
+(`Axi.IsRotChart.rep`, `Axi.varying_star`). Writing `X (θ, φ) = rot (φ + ν θ) (R θ, 0, Z θ)`, the
+two Boozer rows fix the meridian part `λ (K × ∇Ψ) / √q` of `∂_θ X`, with
+`λ = (b_θ - c_θ) √q / (|∇Ψ|² + 1)`, and the drift `ν' = (b_θ - c_θ) / (|∇Ψ|² + 1) + c_θ`; the
+constants come from closing the meridian level curve after `2π` with zero net drift. The curve is the star-shaped meridian level of `vert_star`. -/
+theorem rotChart_vertical : ∀ t ∈ Set.Ioo (0 : ℝ) (1 / 1000000), ∃ X : ℝ × ℝ → E3,
+    vertAxi.IsRotChart (leaf (vertSolid \ Γ) vertAxi.psi t) X :=
+  sorry
+
 theorem chart_vertical : ∀ t ∈ Set.Ioo (0 : ℝ) (1 / 1000000), ∃ (X : ℝ × ℝ → E3) (c : ℝ → ℝ),
     IsPrimitiveRepresentation (leaf (vertSolid \ Γ) vertAxi.psi t) (rankOneField vertAxi.psi)
       vertAxi.psi X 1 0 c ∧ HasAngularOrbit (rotatePoint 0 north) (cross north) X 1 0 1 :=
-  sorry
+  fun t ht => by
+    obtain ⟨X, hX⟩ := rotChart_vertical t ht
+    exact Axi.chart_of_rotChart vertAxi_good (by simp [vertAxi]) (by norm_num) (by norm_num)
+      vert_star vert_boundary vert_d0 ht hX
 
 /-- **Open.** As `solid_vertical`, for the radial solid (`rad_star`, `rad_boundary`). -/
 theorem solid_radial : IsOpenSolidTorus radSolid := sorry
 
-/-- **Open.** As `chart_vertical`, for the radial control. -/
+/-- **Open.** As `rotChart_vertical`, for the radial control. -/
+theorem rotChart_radial : ∀ t ∈ Set.Ioo (0 : ℝ) (1 / 20000), ∃ X : ℝ × ℝ → E3,
+    radAxi.IsRotChart (leaf (radSolid \ Γ) radAxi.psi t) X :=
+  sorry
+
 theorem chart_radial : ∀ t ∈ Set.Ioo (0 : ℝ) (1 / 20000), ∃ (X : ℝ × ℝ → E3) (c : ℝ → ℝ),
     IsPrimitiveRepresentation (leaf (radSolid \ Γ) radAxi.psi t) (rankOneField radAxi.psi)
       radAxi.psi X 1 0 c ∧ HasAngularOrbit (rotatePoint 0 north) (cross north) X 1 0 1 :=
-  sorry
+  fun t ht => by
+    obtain ⟨X, hX⟩ := rotChart_radial t ht
+    exact Axi.chart_of_rotChart radAxi_good (by norm_num [radAxi]) (by norm_num) (by norm_num)
+      rad_star rad_boundary rad_d0 ht hX
 
 theorem rankOneGeometry_vertical : RankOneGeometry vertAxi.psi vertSolid (1 / 1000000) :=
   Axi.rankOneGeometry_of_star vertAxi_good (by simp [vertAxi]) (by norm_num) (by norm_num)
