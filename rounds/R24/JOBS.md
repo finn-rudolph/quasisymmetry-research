@@ -104,3 +104,4 @@ report).
 | 12-14 13:28 | ORCH/checkM228 | REQ | - | Combined check of the rank one assembly (M226) and witnesses 06 and 07 (M228) at 870124b. |
 | 12-14 13:28 | ORCH/checkM228 | SUB | 33081228 | 870124b, eight cores and 32 GiB on mit_preemptable, 1 h. |
 | 12-14 13:44 | ORCH/checkM228 | OUT | 33081228 | COMPLETED (exit 0:0) on mit_preemptable, node1904, 8 cores, 32G; start 12-14 13:32, end 12-14 13:40, elapsed 479 s (limit 01:00:00); no restart; batch step peak 8.1 GB. No gen_solve output in the log; it ends: `Integrated check M228 870124b521c583010a4a56caf5991c4139b5f150 passed.`; shell_job rc=0. Logs `rounds/R24/cluster_out/ORCH_checkM228/checkM228_33081228.txt`. The witnesses of 06 and 07 passed. The rank one implication is proved with 12–15 as inputs, all four still open. |
+| 12-14 13:45 | ORCH/replayM228 | REQ | - | Six-kernel replay of PrimitiveRanks_witness SingularDefectBounds_witness at 870124b with build 33081228. |
