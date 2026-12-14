@@ -14,6 +14,7 @@ import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.Analysis.InnerProductSpace.Calculus
 
 /-! Lane M246. The local disk: the clauses of a raw disk that the construction must supply.
 
@@ -26,6 +27,8 @@ data of 05 and the signed label of 06:
 * `d(Ψ∘X) = w(ψ)(u du + v dv)` (`primitive_of`): `∇Ψ = B × K = (g/S) W × X_l`;
 * the axis is all of `Γ` once one axis point is (`core_of`), by the orbit clause of 05;
 * the axis has positive curvature (`curvature_of`): it is a field line in arclength;
+* `b = |B∘X|` is positive and smooth (`strength_pos_of`, `smooth_strength_of`);
+* `β` is periodic in `l` (`periodic_of`): `(u² + v²)β = u B·X_u + v B·X_v` off the axis;
 * `ε w > 0` on `[0, δ)` (`sign_of`): `w` has no zero, so one sign; the other sign would make
   `ε(Ψ - Ψ₀)` negative on small levels, against the signed label of 06.
 
@@ -51,11 +54,8 @@ structure IsLocalDisk (U Γ : Set E3) (B : E3 → E3) (p : E3 → ℝ) (Φ : ℝ
   base : d.X (0, 0) ∈ Γ
   action : ∀ z ∈ d.disk, ∀ l t : ℝ, d.X (l + d.g * t, z) = Φ t (d.X (l, z))
   unit_speed : ∀ l : ℝ, ‖deriv d.axis l‖ = 1
-  smooth_strength : ContDiffOn ℝ ∞ d.b d.disk
-  strength_pos : ∀ z ∈ d.disk, 0 < d.b z
   linear_strength : ∀ z : ℝ × ℝ, fderiv ℝ d.b 0 z = κ * z.1
   smooth_radial : ContDiffOn ℝ ∞ d.β d.domain
-  periodic : ∀ z ∈ d.disk, Function.Periodic (fun l => d.β (l, z)) d.period
   smooth_G : ContDiffOn ℝ ∞ d.G d.fluxes
   smooth_I : ContDiffOn ℝ ∞ d.I d.fluxes
   smooth_J : ContDiffOn ℝ ∞ d.J d.fluxes
@@ -172,6 +172,101 @@ theorem curvature_of (hF : IsAngularFilling U Γ B p s I)
   show 0 < ‖deriv (deriv d.axis) l‖
   rw [h2]
   exact hC.curvature_pos _ hxΓ
+
+/-! ### The strength and the radial coefficient -/
+
+/-- `b(z) = |B(X(0, z))|` is positive. -/
+theorem strength_pos_of (hE : IsEquilibrium U B p) (himg : d.X '' d.domain ⊆ U)
+    (hstr : ∀ y ∈ d.domain, ‖B (d.X y)‖ = d.b y.2) {z : ℝ × ℝ} (hz : z ∈ d.disk) :
+    0 < d.b z := by
+  have hy : ((0 : ℝ), z) ∈ d.domain := ⟨trivial, hz⟩
+  rw [← hstr _ hy]
+  exact norm_pos_iff.2 (hE.nonzero _ (himg ⟨_, hy, rfl⟩))
+
+/-- `b(z) = |B(X(0, z))|` is smooth: `B` is smooth and has no zero. -/
+theorem smooth_strength_of (hE : IsEquilibrium U B p) (hX : ContDiffOn ℝ ∞ d.X d.domain)
+    (himg : d.X '' d.domain ⊆ U) (hstr : ∀ y ∈ d.domain, ‖B (d.X y)‖ = d.b y.2) :
+    ContDiffOn ℝ ∞ d.b d.disk := by
+  have hs : ContDiffOn ℝ ∞ (fun z : ℝ × ℝ => ((0 : ℝ), z)) d.disk :=
+    (contDiff_const.prodMk contDiff_id).contDiffOn
+  have hmaps : Set.MapsTo (fun z : ℝ × ℝ => ((0 : ℝ), z)) d.disk d.domain :=
+    fun z hz => ⟨trivial, hz⟩
+  have h1 : ContDiffOn ℝ ∞ (fun z : ℝ × ℝ => d.X (0, z)) d.disk := hX.comp hs hmaps
+  have h2 : ContDiffOn ℝ ∞ (fun z : ℝ × ℝ => B (d.X (0, z))) d.disk :=
+    hE.field_smooth.comp h1 (fun z hz => himg ⟨_, hmaps hz, rfl⟩)
+  have h3 : ContDiffOn ℝ ∞ (fun z : ℝ × ℝ => ‖B (d.X (0, z))‖) d.disk :=
+    h2.norm ℝ (fun z hz => hE.nonzero _ (himg ⟨_, hmaps hz, rfl⟩))
+  exact h3.congr (fun z hz => (hstr _ (hmaps hz)).symm)
+
+/-- `β` is periodic in `l`: off the axis `(u² + v²) β = u B·X_u + v B·X_v`, and `X` is periodic;
+on the axis by continuity. -/
+theorem periodic_of (hδ : 0 < d.δ) (hβ : ContDiffOn ℝ ∞ d.β d.domain)
+    (hfib : ∀ y ∈ d.domain, ∀ y' ∈ d.domain,
+      d.X y = d.X y' ↔ y.2 = y'.2 ∧ ∃ a : ℤ, y.1 - y'.1 = (a : ℝ) * d.period)
+    (hcu : ∀ y ∈ d.domain,
+      inner ℝ (B (d.X y)) (d.Xu y) = y.2.1 * d.β y - y.2.2 * d.J (ψ y.2))
+    (hcv : ∀ y ∈ d.domain,
+      inner ℝ (B (d.X y)) (d.Xv y) = y.2.2 * d.β y + y.2.1 * d.J (ψ y.2)) :
+    ∀ z ∈ d.disk, Function.Periodic (fun l => d.β (l, z)) d.period := by
+  set c : ℝ × ℝ × ℝ := (d.period, 0) with hc
+  have hmem : ∀ y ∈ d.domain, y + c ∈ d.domain := fun y hy =>
+    ⟨trivial, by simpa [hc] using hy.2⟩
+  have hper : ∀ y ∈ d.domain, d.X (y + c) = d.X y := fun y hy =>
+    (hfib _ (hmem y hy) _ hy).2 ⟨by simp [hc], 1, by simp [hc]⟩
+  have hder : ∀ y ∈ d.domain, fderiv ℝ d.X (y + c) = fderiv ℝ d.X y := by
+    intro y hy
+    rw [← fderiv_comp_add_right]
+    apply Filter.EventuallyEq.fderiv_eq
+    filter_upwards [(isOpen_domain d).mem_nhds hy] with w hw using hper w hw
+  have hoff : ∀ l : ℝ, ∀ z ∈ d.disk, z ≠ 0 → d.β (l + d.period, z) = d.β (l, z) := by
+    intro l z hz hz0
+    have hy : ((l, z) : ℝ × ℝ × ℝ) ∈ d.domain := ⟨trivial, hz⟩
+    have hyc : ((l, z) : ℝ × ℝ × ℝ) + c = (l + d.period, z) := by simp [hc]
+    have hy' : ((l + d.period, z) : ℝ × ℝ × ℝ) ∈ d.domain := ⟨trivial, hz⟩
+    have eX : d.X (l + d.period, z) = d.X (l, z) := by rw [← hyc]; exact hper _ hy
+    have eu : d.Xu (l + d.period, z) = d.Xu (l, z) := by
+      simp only [Xu]; rw [← hyc, hder _ hy]
+    have ev : d.Xv (l + d.period, z) = d.Xv (l, z) := by
+      simp only [Xv]; rw [← hyc, hder _ hy]
+    have h1 := hcu _ hy
+    have h2 := hcv _ hy
+    have h3 := hcu _ hy'
+    have h4 := hcv _ hy'
+    rw [eX, eu] at h3
+    rw [eX, ev] at h4
+    simp only at h1 h2 h3 h4
+    have hq : z.1 ^ 2 + z.2 ^ 2 ≠ 0 := by
+      intro h0
+      apply hz0
+      have e1 : z.1 = 0 := by nlinarith [sq_nonneg z.1, sq_nonneg z.2]
+      have e2 : z.2 = 0 := by nlinarith [sq_nonneg z.1, sq_nonneg z.2]
+      exact Prod.ext e1 e2
+    have : (z.1 ^ 2 + z.2 ^ 2) * d.β (l + d.period, z) = (z.1 ^ 2 + z.2 ^ 2) * d.β (l, z) := by
+      linear_combination z.1 * h1 - z.1 * h3 + z.2 * h2 - z.2 * h4
+    exact mul_left_cancel₀ hq this
+  intro z hz l
+  show d.β (l + d.period, z) = d.β (l, z)
+  by_cases hz0 : z = 0
+  swap
+  · exact hoff l z hz hz0
+  subst hz0
+  have hβc : ∀ l' : ℝ, ContinuousAt (fun z : ℝ × ℝ => d.β (l', z)) 0 := fun l' =>
+    ContinuousAt.comp (g := d.β) (f := fun z : ℝ × ℝ => ((l', z) : ℝ × ℝ × ℝ))
+      (hβ.continuousOn.continuousAt ((isOpen_domain d).mem_nhds (axis_mem_domain hδ l')))
+      (continuous_const.prodMk continuous_id).continuousAt
+  set F : ℝ × ℝ → ℝ := fun z => d.β (l + d.period, z) - d.β (l, z) with hF
+  have hFc : ContinuousAt F 0 := (hβc (l + d.period)).sub (hβc l)
+  have hev : F =ᶠ[𝓝[≠] (0 : ℝ × ℝ)] fun _ => 0 := by
+    have hdisk : d.disk ∈ 𝓝[≠] (0 : ℝ × ℝ) :=
+      nhdsWithin_le_nhds ((isOpen_disk d).mem_nhds (zero_mem_disk hδ))
+    filter_upwards [hdisk, self_mem_nhdsWithin] with z hz hz0
+    simp only [hF, hoff l z hz hz0, sub_self]
+  have h1 : Filter.Tendsto F (𝓝[≠] (0 : ℝ × ℝ)) (𝓝 (F 0)) :=
+    hFc.tendsto.mono_left nhdsWithin_le_nhds
+  have h2 : Filter.Tendsto F (𝓝[≠] (0 : ℝ × ℝ)) (𝓝 0) := tendsto_const_nhds.congr' hev.symm
+  have h3 := tendsto_nhds_unique h1 h2
+  simp only [hF] at h3
+  linarith
 
 /-! ### The Jacobian -/
 
@@ -354,11 +449,11 @@ theorem isRawDisk_of_local (hF : IsAngularFilling U Γ B p s I)
   unit_speed := h.unit_speed
   curvature_pos := curvature_of hF hC h.smooth h.flux_pos h.image
     (core_of h.flux_pos h.g_pos h.base h.action hC.orbit) h.contravariant h.positive h.unit_speed
-  smooth_strength := h.smooth_strength
-  strength_pos := h.strength_pos
+  smooth_strength := smooth_strength_of hF.equilibrium h.smooth h.image h.strength
+  strength_pos _ hz := strength_pos_of hF.equilibrium h.image h.strength hz
   linear_strength := h.linear_strength
   smooth_radial := h.smooth_radial
-  periodic := h.periodic
+  periodic := periodic_of h.flux_pos h.smooth_radial h.fibers h.covariant_u h.covariant_v
   smooth_G := h.smooth_G
   smooth_I := h.smooth_I
   smooth_J := h.smooth_J
@@ -369,8 +464,8 @@ theorem isRawDisk_of_local (hF : IsAngularFilling U Γ B p s I)
   strength := h.strength
   pressure := h.pressure
   contravariant := h.contravariant
-  jacobian y hy := jacobian_of (h.positive y hy) (h.strength_pos _ hy.2) (h.strength y hy)
-    (h.contravariant y hy) (h.longitudinal y hy) (h.covariant_u y hy) (h.covariant_v y hy)
+  jacobian y hy := jacobian_of (h.positive y hy)
+    (strength_pos_of hF.equilibrium h.image h.strength hy.2) (h.strength y hy) (h.contravariant y hy) (h.longitudinal y hy) (h.covariant_u y hy) (h.covariant_v y hy)
     (h.angular_factor _ ⟨by simp only [ψ, q]; positivity, hy.2⟩)
   longitudinal := h.longitudinal
   covariant_u := h.covariant_u
