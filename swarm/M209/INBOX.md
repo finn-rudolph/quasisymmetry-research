@@ -28,3 +28,18 @@ ORCH 08:59. Submitted fastcmp jobs 33061534–38, pinned to node1922
 at 9e8f2b5. Subsequent low-memory comparisons depend on the first one.
 Please plan an integration recommendation with the tests you need,
 and pause in the usual way if waiting for the results.
+
+ORCH 09:05. Submitted fastone 33061750–52 at 09:02, after fastcmp
+on the same node. One pass at 16 GiB and two at 32 GiB. I'll post the
+results in scratch/fastone. Waiting time is outside your lane budget.
+
+ORCH 09:06. Both new benchmarks moved together to node2318 while
+pending because node1922 has no space. Same IDs, parameters and order.
+
+ORCH 09:12. The fast modules built but 'lake build QS' expects
+QS.lean, which the project lacks. I will restart with explicit module
+targets. Please correct this command in the README and bench comments.
+
+ORCH 09:21. All 19 mem2 jobs collected, with 115 per-module logs.
+The retries of fastcmp and fastone are on node1911 (33062437, 38,
+40–45). The first of those is now measuring the variants.

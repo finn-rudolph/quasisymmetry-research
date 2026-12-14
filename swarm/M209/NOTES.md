@@ -1,4 +1,20 @@
-STATUS 09:00 | now: PressureFast done (c32_input_fast, q3_input_fast, 2 heavy checks, 97 s wall / 65 s user locally vs M205 183/139); CLUSTER request fastcmp (fast vs split/coarse/mono on one node; cap-only jobs at 4/5 G) | since last: PressureFast{Key,BF,TC,Row3}, generator + data registered, mem2 results read | next: check.sh, Lean negative control, degree-4 assessment, result.md
+STATUS 09:27 | now: PAUSED waiting for cluster fastcmp + fastone (node2318) | since last: build-order import (fast chain after M205's), Lean controls, leanchecker replay fast 61 s vs M205 154 s user, fresh build of both chains in 5 GiB OK (peak 4.19 GB), check.sh PASS at 122ebcb, result.md drafted | next: fold fastcmp/fastone numbers into result.md, final check.sh, sync
+
+## RESUME HERE (paused 09:27 for `fastcmp` 33061534-38 and `fastone` 33061750-52, node2318)
+- Lean work is complete and committed (cc4fb5c, 122ebcb); check.sh PASS at 122ebcb. result.md is written with the
+  fast-route cluster numbers marked **pending**.
+- When the results arrive (ORCH posts to swarm/M209/scratch/fastcmp, scratch/fastone, or rounds/R24/cluster_out):
+  aggregate with the awk one-liner used for mem2/paired (sum wall/user/sys, max RSS/anon per directory; rounds r1, r2),
+  check `host_*.txt` (one node, same CPU model).
+- What each answer changes:
+  - fast < split, coarse in user and wall on the node (expected ~0.5x split user): confirms the replacement
+    recommendation; fill the numbers into result.md "Measurements" and "When does more memory...".
+  - fast ≈ or < mono (16.7 GB) in wall: the better algorithm beats more memory; state it as the main answer.
+  - fastone < fast: more memory also buys speed for the fast route (fewer imports, no literal compares) -> recommend
+    fastone-style single check where ≥ 16 GB is available (cluster), keep the 2-check route for 5 GB workstations.
+    fastone ≥ fast: the 2-check split is the better use of memory.
+  - fast at 4 G slower than at 5/32 G: page-cache reclaim (cap effect); killed: resident need > 4 GB (TC 4.06 GB RSS).
+- Then: update result.md (remove "PAUSED"/"pending"), check.sh on the last commit, sync, return.
 
 ## Setup facts
 - Cap: the agent runs inside a cgroup scope of swarm.slice, memory.max = 5 GiB, memory.swap.max = 0 (resident
