@@ -1,4 +1,4 @@
-STATUS 16:02 | now: final check.sh on 76e4266, then result.md | since last: row_identities proved from the pure jet evaluation row_jets (open); 15 from the free identities alone (M225 swap checked); R30 not needed | next: check.sh, result.md, sync
+STATUS 16:10 | now: done; result.md written | since last: check.sh PASS on 4f79897 (sorry: RankOneDisk, drift_arc_S_const, row_jets, slice_vanishes); swap with M225 rechecked | next: none (lane finished)
 
 # M233 notes
 
