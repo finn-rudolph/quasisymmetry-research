@@ -38,3 +38,6 @@ revision, verdict and file digest at each freeze.
 | `QS/Defs/Frenet.lean` | `QS.Frenet.curvature`, `normal`, `binormal`, `torsion`, `QS.HasConstantFrenetData`, `IsConstantSpeedOrbit` | [9bf982ee], X162/geometry §§3 and 5 | careful (08) | draft X173 | — |
 | `QS/Statements/ClosedFrenetCircle.lean` | `QS.ClosedFrenetCircle` | [9bf982ee], X162/geometry §§3 and 5, overview p. 5 | careful (08) | draft X173 | — |
 | `QS/Statements/ClosedFrenetCircle_witness.lean` | `QS.ClosedFrenetCircle_witness` | `statements/ClosedFrenetCircle.md`, radius-two circle | careful (08) | draft X173 | — |
+| `QS/Defs/Moments.lean` | `QS.Moments.r`, `S`, `G`, `T`, `QS.IsPeriodicMomentSolution` | [68049543], X156/rigidity §1, X156/moments (8) | careful (10) | draft X173 | — |
+| `QS/Statements/PeriodicMomentRigidity.lean` | `QS.PeriodicMomentRigidity` | [68049543], X156/rigidity §1, X156/REVIEW verdict 5 | careful (10) | draft X173 | — |
+| `QS/Statements/PeriodicMomentRigidity_witness.lean` | `QS.PeriodicMomentRigidity_witness` | `statements/PeriodicMomentRigidity.md`, X156/REVIEW §2 | careful (10) | draft X173 | — |
