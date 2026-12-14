@@ -19,11 +19,12 @@ example (actions : RegularAngularAction) (axial : AxialStrength)
     (U Γ : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
     (h : IsAngularFilling U Γ B p s I) :
     ∃ (Φ : ℝ → E3 → E3) (K : E3 → E3) (Ψ : E3 → ℝ) (A a : ℝ → ℝ)
-      (F₀ A₀ Ψ₀ : ℝ),
-      HasCoreData U Γ B p s I Φ K Ψ A a F₀ A₀ Ψ₀ ∧
-      HasCoreProducts U Γ B Φ K Ψ ∧
+      (ε F₀ A₀ Ψ₀ : ℝ),
       (∃ t₀ ∈ I, ∀ t ∈ I, t < t₀ → A t ≠ 0) ∧
-      HasRegularDefect (U \ Γ) B p s Φ K Ψ a ∧
+      (ε = 1 ∨ ε = -1) ∧
+      HasCoreData U Γ B p s I Φ K Ψ (ε • A) (ε • a) F₀ A₀ Ψ₀ ∧
+      HasCoreProducts U Γ B Φ K Ψ ∧
+      HasRegularDefect (U \ Γ) B p s Φ K Ψ (ε • a) ∧
       HasAngularIdentities U B p Φ K Ψ := by
   have sub : U \ Γ ⊆ U := Set.sdiff_subset
   have e := h.equilibrium
@@ -32,12 +33,11 @@ example (actions : RegularAngularAction) (axial : AxialStrength)
       fun x hx => e.nonzero x (sub hx), fun x hx => e.solenoidal x (sub hx),
       fun x hx => e.balance x (sub hx)⟩, h.label⟩
   obtain ⟨Φ, K, Ψ, A, a, act, _⟩ := actions _ _ _ _ _ band h.angular
-  obtain ⟨ε, Φ', K', Ψ', F₀, A₀, Ψ₀, _, _, _, _, core, products⟩ :=
+  obtain ⟨_, innerBand⟩ := axial U Γ B p s I h Φ K Ψ A a act
+  obtain ⟨ε, Φ', K', Ψ', F₀, A₀, Ψ₀, sign, _, _, _, core, products⟩ :=
     extendAction U Γ B p s I h Φ K Ψ A a act
-  have reg := core.extended.regular
-  exact ⟨Φ', K', Ψ', ε • A, ε • a, F₀, A₀, Ψ₀, core, products,
-    (axial U Γ B p s I h _ _ _ _ _ reg).2,
-    defect.1 _ _ _ _ _ band h.angular _ _ _ _ _ reg,
+  exact ⟨Φ', K', Ψ', A, a, ε, F₀, A₀, Ψ₀, innerBand, sign, core, products,
+    defect.1 _ _ _ _ _ band h.angular _ _ _ _ _ core.extended.regular,
     (defect.2 _ _ _ _ _ _ h _ _ _ _ _ core.extended).1⟩
 
 -- A product from 05 supplies the base point and section for the disk of 06.
@@ -77,6 +77,28 @@ example (ranks : PrimitiveRanks) (bounds : SingularDefectBounds)
   · exact Or.inl ⟨sig, zero rfl, fun x hx => (small (by decide) x hx).1⟩
   · exact Or.inr (Or.inl ⟨sig, nonzero (by decide), small (by decide)⟩)
   · exact Or.inr (Or.inr ⟨sig, nonzero (by decide), sig.definite rfl⟩)
+
+-- The axis hypothesis supplies the period and parametrization in the
+-- transverse return. Applying this clause needs only the given orbit.
+example (U Γ : Set E3) (B : E3 → E3) (axis : IsMagneticAxis U Γ B)
+    (ret : HasIdentityTransverseReturn Γ B) :
+    ∃ (γ : ℝ → E3) (L : ℝ), IsClosedCurve γ L ∧ Set.range γ = Γ ∧
+      (∀ t, deriv γ t = B (γ t)) ∧ ∀ w : E3, ∃ ξ : ℝ → E3, ξ 0 = w ∧
+        (∀ t : ℝ, HasDerivAt ξ (fderiv ℝ B (γ t) (ξ t)) t) ∧
+        ∃ c : ℝ, ξ L - w = c • B (γ 0) := by
+  obtain ⟨γ, L, curve, image, velocity⟩ := axis.2
+  exact ⟨γ, L, curve, image, velocity, ret γ L curve image velocity⟩
+
+-- One application at a core point gives an estimate on an open set
+-- containing the entire axis, for any specified derivative order and power.
+example (U Γ : Set E3) (B : E3 → E3) (Φ : ℝ → E3 → E3) (Ψ : E3 → ℝ)
+    (x : E3) (orbit : Set.range (fun v => Φ v x) = Γ)
+    (bounds : HasRelativeDefectBounds U B Φ Ψ x) (m n : ℕ) :
+    ∃ W : Set E3, IsOpen W ∧ Γ ⊆ W ∧ W ⊆ U ∧ ∃ C : ℝ, 0 < C ∧ ∀ y ∈ W,
+      ‖iteratedFDeriv ℝ m (currentDefect B Φ) y‖ +
+        ‖iteratedFDeriv ℝ m (defectPotential B Φ) y‖ ≤ C * ‖fderiv ℝ Ψ y‖ ^ n := by
+  rw [← orbit]
+  exact bounds m n
 
 -- The same bound applies off the axis with no neighborhood of zero speeds.
 example (bounds : SingularDefectBounds) (U Γ : Set E3) (B : E3 → E3)
