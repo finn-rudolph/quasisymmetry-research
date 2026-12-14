@@ -1,8 +1,11 @@
 module
 
 import QS.Lib.AngularDetKrylov
+import QS.Lib.AngularDetSecond
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # M191 negative tests for the first factor of `a_21`
@@ -48,6 +51,24 @@ example : True := by
       simp [shiftedKrylov, fastBlock, duRow, fastDelta, krylovQuad, pow_succ, vecMul, dotProduct,
         Fin.sum_univ_succ, det_succ_row_zero, Fin.succAbove]
       ring
+  trivial
+
+/-- The second factor: the certificates of (21) and (19) reject a wrong coefficient and a wrong sign. -/
+example : True := by
+  fail_if_success
+    have : ∀ (D : Derivation ℤ ℚ ℚ) (G : ℚ),
+        (observability D (secondLeading G) ![1, 0, 0, 0]).det = 2 * D G ^ 2 - 2 * G * D (D G) := by
+      intro D G
+      rw [det_observability_secondLeading]; ring
+  fail_if_success
+    have : ∀ {A χ β J f c H B Cd Vu m pu Δ : ℚ}, J * c = β * f → H * c = χ →
+        Δ = β * J - A ^ 2 * χ ^ 2 * B → Δ ≠ 0 → J ≠ 0 →
+        (pu + Cd * (A ^ 2 * χ * H / Δ) + Vu * (-(A * β * H) / Δ)) - pu =
+          (H / J) * (A * (Vu * c * B * (A ^ 2 * χ * H / Δ) + Cd * f * (-(A * β * H) / Δ) + Vu - m) + A * m) := by
+      intro A χ β J f c H B Cd Vu m pu Δ hJc hHc hΔ hΔ0 hJ
+      field_simp
+      subst hHc
+      linear_combination (Cd * A ^ 2 * H ^ 2) * hJc + (A * H * Vu) * hΔ
   trivial
 
 end QS.AngularDetTests
