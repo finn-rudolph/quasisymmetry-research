@@ -1,0 +1,12 @@
+base lean-pressure/scratch/M200_replay/base_C.ndjson: 6501 declarations; new lean-pressure/scratch/M200_replay/new_C.ndjson: 6515 declarations
+1. statements
+   QS.RowLift.row_C: kind thm/thm, type identical, universe parameters identical, proof term different
+   QS.RowLift.row_C_model: kind thm/thm, type identical, universe parameters identical, proof term identical
+2. statement closure: 820 constants (base), 820 (new)
+   identical declarations: 820 of 820; different: 0; missing in an export: 0
+   project constants in the statement closure (45): QS.Cert.CPoly QS.Cert.digit QS.Cert.eval QS.Cert.mono QS.RowLift.Model QS.RowLift.Model.mk QS.RowLift.consts QS.RowLift.i_k QS.RowLift.i_ki QS.RowLift.i_ni QS.RowLift.i_nu QS.RowLift.jet_C32_0 QS.RowLift.jet_C32_0_c0 QS.RowLift.jet_C32_0_c1 QS.RowLift.jet_C_0 QS.RowLift.jet_C_0_c0 QS.RowLift.jet_C_0_c1 QS.RowLift.jet_Q2_0 QS.RowLift.mult_C_0 QS.RowLift.mult_C_1 QS.RowLift.mult_C_2 QS.RowLift.mult_C_3 QS.RowLift.mult_C_4 QS.RowLift.rate_P0 QS.RowLift.rate_P1 QS.RowLift.rate_P2 QS.RowLift.rate_P3 QS.RowLift.rate_P4 QS.RowLift.rate_P5 QS.RowLift.rate_T0 QS.RowLift.rate_T1 QS.RowLift.rate_T2 QS.RowLift.rate_T3 QS.RowLift.rate_T4 QS.RowLift.rate_T5 QS.RowLift.rate_a QS.RowLift.rate_b QS.RowLift.rate_c QS.RowLift.rate_d QS.RowLift.rate_k QS.RowLift.rate_ki QS.RowLift.rate_x QS.RowLift.rates QS.RowLift.row_C QS.RowLift.row_C_model
+3. whole exports: 23 declarations only in base, 37 only in new, 1 in both with a different declaration
+   only base (23; 9 in QS): QS.RowLift.cert_C QS.RowLift.eval_guard QS.RowLift.guard1_C QS.RowLift.guard1_C_c0 QS.RowLift.guard1_C_c1 QS.RowLift.guard2_C QS.RowLift.guardK QS.RowLift.guardN QS.RowLift.sum_C
+   only new (37; 21 in QS): QS.RowLift.lauS_C QS.RowLift.lauT_C QS.RowLift.spec_C QS.RowLift.sumL_C QS.RowLiftAlt.checkLaurent QS.RowLiftAlt.checkLaurent_sound QS.RowLiftAlt.elimCode QS.RowLiftAlt.eval_lauQ QS.RowLiftAlt.eval_lauSort QS.RowLiftAlt.lauAllOk QS.RowLiftAlt.lauBound QS.RowLiftAlt.lauBound_spec QS.RowLiftAlt.lauCode QS.RowLiftAlt.lauPairs QS.RowLiftAlt.lauPairs_sum QS.RowLiftAlt.lauQ QS.RowLiftAlt.lauSort QS.RowLiftAlt.mono_add_units QS.RowLiftAlt.mono_elimCode QS.RowLiftAlt.mono_lauCode QS.RowLiftAlt.mono_sub_units
+   different (1; 1 in QS): QS.RowLift.row_C
+RESULT: statements and statement closures IDENTICAL

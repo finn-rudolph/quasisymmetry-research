@@ -1,0 +1,98 @@
+replay new_C_wrong.ndjson, 28619785 bytes, sha256 d0bbc5ed9a06cd8aa6103441d7b0d2222c4e6ae0135e0fb7c272112fd268e05d; address-space limit (ulimit -v) 4.0 GiB
+  lean4lean             exit 1  wall   5.10 s  cpu   5.05 s  peak RSS 0.10 GB  peak VM 3.31 GB (sampled)  |   (Eq.{1} Bool (Decidable.decide (Eq.{1} Bool (QS.RowLiftAlt.checkLaurent QS.RowLift.i_k QS.RowLift.i_ki QS.Ro
+    | uncaught exception: at _private.QS.Lib.RowLiftRowC.0.QS.RowLift.sumL_C._proof_1_1: (kernel) application type mismatch
+    |   [Error pretty printing expression: Unknown constant `ident`. Falling back to raw printer.]
+    |   id.{0} (Eq.{1} Bool (Decidable.decide (Eq.{1} Bool (QS.RowLiftAlt.checkLaurent QS.RowLift.i_k QS.RowLift.i_ki QS.RowLift.i_nu QS.RowLift.i_ni QS.RowLift.lauS_C QS.RowLift.lauT_C QS.RowLift.spec_C) Bool.true) (instDecid
+    | argument has type
+    |   [Error pretty printing expression: Unknown constant `ident`. Falling back to raw printer.]
+    |   Eq.{1} Bool Bool.true Bool.true
+    | but function has type
+    |   [Error pretty printing expression: Unknown constant `ident`. Falling back to raw printer.]
+  nanoda                exit 101  wall   0.96 s  cpu   2.58 s  peak RSS 0.12 GB  peak VM 0.45 GB (sampled)  | A thread in `check_all_declars` panicked while being joined: Any { .. }
+    | thread 'thread_2' (29) panicked at src/tc.rs:955:71:
+    | assertion failed: self.def_eq(u, v)
+    | note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+    |
+    | thread 'main' (26) panicked at src/tc.rs:173:26:
+    | A thread in `check_all_declars` panicked while being joined: Any { .. }
+  leanchecker           exit 1  wall   4.18 s  cpu   4.08 s  peak RSS 0.18 GB  peak VM 3.52 GB (sampled)  |
+  leanchecker-paranoid  exit 1  wall   5.02 s  cpu   4.97 s  peak RSS 0.11 GB  peak VM 3.36 GB (sampled)  |
+  con-leche             exit 1  wall  10.65 s  cpu  10.59 s  peak RSS 0.11 GB  peak VM 3.36 GB (sampled)  | con-leche: invalid: application type mismatch [at theorem _private.QS.Lib.RowLiftRowC.0.QS.RowLift.sumL_C._pro
+    | con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+    | con-leche: invalid: application type mismatch [at theorem _private.QS.Lib.RowLiftRowC.0.QS.RowLift.sumL_C._proof_1_1, fold position 5344] (--verified) t=10.6s
+  con-ron               exit 1  wall  15.04 s  cpu  14.97 s  peak RSS 0.19 GB  peak VM 2.24 GB (sampled)  | con-ron: rejected: application type mismatch [at thm _private.QS.Lib.RowLiftRowC.0.QS.RowLift.sumL_C._proof_1_
+    | con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+    | con-ron: rejected: application type mismatch [at thm _private.QS.Lib.RowLiftRowC.0.QS.RowLift.sumL_C._proof_1_1, fold position 5344] (--verified) t=14.990s
+new_C_wrong: 6 kernel run(s) did not accept
+compare base_C vs new_C_wrong: exit 1
+replay new_M_wrong.ndjson, 29474261 bytes, sha256 e46829de38c5f8cb3bff915fdc07bf0d71dd37e6c25bec32bb71a5644d645f85; address-space limit (ulimit -v) 4.0 GiB
+  lean4lean             exit 1  wall  10.19 s  cpu  10.11 s  peak RSS 0.39 GB  peak VM 3.37 GB (sampled)  |   (Eq.{1} Bool (Decidable.decide (Eq.{1} Bool (QS.RowLiftAlt.checkLaurent QS.RowLift.i_k QS.RowLift.i_ki QS.Ro
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsC32.0.QS.RowLift.deriv_C32_1._proof_1_1: lean4lean took 1527
+    | [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsC32.0.QS.RowLift.deriv_C32_1._proof_1_1: lean4lean took 1527
+    | uncaught exception: at _private.QS.Lib.RowLiftRowM.0.QS.RowLift.sumL_M._proof_1_1: (kernel) application type mismatch
+    |   [Error pretty printing expression: Unknown constant `ident`. Falling back to raw printer.]
+    |   id.{0} (Eq.{1} Bool (Decidable.decide (Eq.{1} Bool (QS.RowLiftAlt.checkLaurent QS.RowLift.i_k QS.RowLift.i_ki QS.RowLift.i_nu QS.RowLift.i_ni QS.RowLift.lauS_M QS.RowLift.lauT_M QS.RowLift.spec_M) Bool.true) (instDecid
+    | argument has type
+    |   [Error pretty printing expression: Unknown constant `ident`. Falling back to raw printer.]
+    |   Eq.{1} Bool Bool.true Bool.true
+    | but function has type
+  nanoda                exit 101  wall   3.20 s  cpu   5.53 s  peak RSS 0.34 GB  peak VM 0.74 GB (sampled)  | A thread in `check_all_declars` panicked while being joined: Any { .. }
+    | thread 'thread_2' (84) panicked at src/tc.rs:955:71:
+    | assertion failed: self.def_eq(u, v)
+    | note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+    |
+    | thread 'main' (81) panicked at src/tc.rs:173:26:
+    | A thread in `check_all_declars` panicked while being joined: Any { .. }
+  leanchecker           exit 1  wall   8.08 s  cpu   7.94 s  peak RSS 0.46 GB  peak VM 3.52 GB (sampled)  |
+  leanchecker-paranoid  exit 1  wall  10.42 s  cpu  10.35 s  peak RSS 0.46 GB  peak VM 3.36 GB (sampled)  |
+  con-leche             exit 1  wall  16.47 s  cpu  16.36 s  peak RSS 0.46 GB  peak VM 3.36 GB (sampled)  | con-leche: invalid: application type mismatch [at theorem _private.QS.Lib.RowLiftRowM.0.QS.RowLift.sumL_M._pro
+    | con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+    | con-leche: invalid: application type mismatch [at theorem _private.QS.Lib.RowLiftRowM.0.QS.RowLift.sumL_M._proof_1_1, fold position 5361] (--verified) t=16.4s
+  con-ron               exit 1  wall  20.73 s  cpu  20.63 s  peak RSS 0.69 GB  peak VM 2.24 GB (sampled)  | con-ron: rejected: application type mismatch [at thm _private.QS.Lib.RowLiftRowM.0.QS.RowLift.sumL_M._proof_1_
+    | con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+    | con-ron: rejected: application type mismatch [at thm _private.QS.Lib.RowLiftRowM.0.QS.RowLift.sumL_M._proof_1_1, fold position 5361] (--verified) t=20.648s
+new_M_wrong: 6 kernel run(s) did not accept
+compare base_M vs new_M_wrong: exit 1
+replay new_N_wrong.ndjson, 32449853 bytes, sha256 a4637cd46e6eea4e1eb20b744caf64e30ae88a5c30fdf6b066f1548402ac13c0; address-space limit (ulimit -v) 4.0 GiB
+  lean4lean             exit 1  wall  25.52 s  cpu  25.36 s  peak RSS 1.10 GB  peak VM 3.44 GB (sampled)  |   (Eq.{1} Bool (Decidable.decide (Eq.{1} Bool (QS.RowLiftAlt.checkLaurent QS.RowLift.i_k QS.RowLift.i_ki QS.Ro
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsQ2.0.QS.RowLift.deriv_Q2_4._proof_1_1: lean4lean took 2261
+    [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsM.0.QS.RowLift.deriv_M_1._proof_1_1: lean4lean took 3323
+    | [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsQ2.0.QS.RowLift.deriv_Q2_4._proof_1_1: lean4lean took 2261
+    | [anonymous]:thmDecl _private.QS.Lib.RowLiftStepsM.0.QS.RowLift.deriv_M_1._proof_1_1: lean4lean took 3323
+    | uncaught exception: at _private.QS.Lib.RowLiftRowN.0.QS.RowLift.sumL_N._proof_1_1: (kernel) application type mismatch
+    |   [Error pretty printing expression: Unknown constant `ident`. Falling back to raw printer.]
+    |   id.{0} (Eq.{1} Bool (Decidable.decide (Eq.{1} Bool (QS.RowLiftAlt.checkLaurent QS.RowLift.i_k QS.RowLift.i_ki QS.RowLift.i_nu QS.RowLift.i_ni QS.RowLift.lauS_N QS.RowLift.lauT_N QS.RowLift.spec_N) Bool.true) (instDecid
+    | argument has type
+    |   [Error pretty printing expression: Unknown constant `ident`. Falling back to raw printer.]
+    |   Eq.{1} Bool Bool.true Bool.true
+  nanoda                exit 101  wall   9.31 s  cpu  16.62 s  peak RSS 0.77 GB  peak VM 1.14 GB (sampled)  | A thread in `check_all_declars` panicked while being joined: Any { .. }
+    | thread 'thread_1' (138) panicked at src/tc.rs:955:71:
+    | assertion failed: self.def_eq(u, v)
+    | note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+    |
+    | thread 'main' (136) panicked at src/tc.rs:173:26:
+    | A thread in `check_all_declars` panicked while being joined: Any { .. }
+  leanchecker           exit 1  wall  21.64 s  cpu  21.41 s  peak RSS 1.17 GB  peak VM 3.59 GB (sampled)  |
+  leanchecker-paranoid  exit 1  wall  27.70 s  cpu  27.54 s  peak RSS 1.33 GB  peak VM 3.56 GB (sampled)  |
+  con-leche             exit 1  wall  33.27 s  cpu  33.09 s  peak RSS 1.32 GB  peak VM 3.62 GB (sampled)  | con-leche: invalid: application type mismatch [at theorem _private.QS.Lib.RowLiftRowN.0.QS.RowLift.sumL_N._pro
+    | con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+    | con-leche: invalid: application type mismatch [at theorem _private.QS.Lib.RowLiftRowN.0.QS.RowLift.sumL_N._proof_1_1, fold position 5428] (--verified) t=33.1s
+  con-ron               exit 1  wall  35.68 s  cpu  35.51 s  peak RSS 2.04 GB  peak VM 3.35 GB (sampled)  | con-ron: rejected: application type mismatch [at thm _private.QS.Lib.RowLiftRowN.0.QS.RowLift.sumL_N._proof_1_
+    | con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+    | con-ron: rejected: application type mismatch [at thm _private.QS.Lib.RowLiftRowN.0.QS.RowLift.sumL_N._proof_1_1, fold position 5428] (--verified) t=35.523s
+new_N_wrong: 6 kernel run(s) did not accept
+compare base_N vs new_N_wrong: exit 1
+finished
+
+== 2026-12-14 05:02:44 leanchecker without --silent on new_N_wrong (names the rejected declaration)
+replay new_N_wrong.ndjson, 32449853 bytes, sha256 a4637cd46e6eea4e1eb20b744caf64e30ae88a5c30fdf6b066f1548402ac13c0; address-space limit (ulimit -v) 4.0 GiB
+  leanchecker-verbose   exit 1  wall  20.72 s  cpu  20.59 s  peak RSS 1.16 GB  peak VM 3.59 GB (sampled)  |       Bool.true
+    | Lean default kernel rejects the solution: while replaying declaration '_private.QS.Lib.RowLiftRowN.0.QS.RowLift.sumL_N._proof_1_1':
+    | (kernel) application type mismatch
+    |   id (Eq.refl Bool.true)
+    | argument has type
+    |   Eq Bool.true Bool.true
+    | but function has type
+    |   Eq
+    |       (Decidable.decide
+new_N_wrong: 1 kernel run(s) did not accept

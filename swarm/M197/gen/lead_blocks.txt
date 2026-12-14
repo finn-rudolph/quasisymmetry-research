@@ -1,0 +1,13 @@
+zero pattern of L (rows C_0..C_7, columns y d u e s w h r):
+  C_0  . . . . x . . .
+  C_1  . . . . x x x x
+  C_2  . . . . x x x x
+  C_3  . x x . x x x x
+  C_4  x x x x x x x x
+  C_5  . x x . . . x .
+  C_6  x x x x . . x .
+  C_7  . x x . . . x .
+nonzero entries: 34
+det L (integer rows) = 1932741289292089690570250352923679232423981771266842917364760375119320191818281558530761718750000000000000000000000000
+no block-triangular split of L into fast and slow columns
+det L / prod d_i = 559995524784507461118288338184356689453125/13716894848878387828709523850864308507050542229504
