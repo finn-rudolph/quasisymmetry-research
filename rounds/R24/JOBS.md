@@ -158,3 +158,4 @@ report).
 | 12-14 17:59 | ORCH/checkM251 | REQ | - | Verify both zero-Hessian conclusions 09 and 11 after assembling the geometric and quartic terms at 3b71cc3. |
 | 12-14 17:59 | ORCH/checkM251 | SUB | 33105656 | 3b71cc3, eight cores and 32 GiB on mit_preemptable, 1 h. |
 | 12-14 18:08 | ORCH/checkM251 | OUT | 33105656 | COMPLETED (exit 0:0) on mit_preemptable, node1913, 8 cores, 32G; start 12-14 18:01, end 12-14 18:08, elapsed 422 s (limit 01:00:00); no restart; batch step peak 7.3 GB. No gen_solve output in the log; it ends: `Integrated check M251 3b71cc3cf8623f43a4196c554a0fcf3c98518920 passed.`; shell_job rc=0. Logs `rounds/R24/cluster_out/ORCH_checkM251/checkM251_33105656.txt`. 09 and 11 passed with no open dependencies. The zero-Hessian branch of the proof of circularity is complete. |
+| 12-14 18:09 | ORCH/replayM251 | REQ | - | Six-kernel replay of ZeroHessianMoments ZeroHessianCircle at 3b71cc3 with build 33105656. |
