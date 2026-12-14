@@ -1,5 +1,7 @@
 # A horizontal projection test with separated total pressure
 
+**Update.** [clocks.md](clocks.md) removes the critical-point exception at irrational direction and gives stronger rational cases under the same assumptions. The locked-phase argument in §§2–3 here is used there.
+
 **CLAIM, internal proof.** A separate extension of the [vertical-energy calculation](vertical.md). Here assume separation of **total pressure** in some Cartesian direction,
 $$
           p+\tfrac12|B|^2=F(x,y)-V(z).                            \tag{1}

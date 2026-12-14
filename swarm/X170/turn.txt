@@ -1,0 +1,8 @@
+ok Jacobian derivative 1
+ok a_zero 4
+ok flow derivative along zero curve 2
+ok phase derivatives 3
+ok coefficient derivative 1
+ok fold compatibility 1
+ok leading order of a double degeneracy 1
+ALL OK
