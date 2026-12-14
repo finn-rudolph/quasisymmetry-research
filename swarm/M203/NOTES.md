@@ -1,4 +1,4 @@
-STATUS 06:30 | now: 04 PROVED sorry-free (axioms propext/choice/Quot.sound only); check PASS | since last: straight arcs of the axis by integral curves of Z_F (M198 flows), pairing lemma made independent of G, X72 v5 in potential form G = k(s) Z_F s | next: tidy, record observations, write result.md
+STATUS 06:36 | now: DONE: 04 proved sorry-free, check PASS on last commit, result.md written | since last: for 05: action_potential, ∫ a/A Cauchy and limit at the core | next: none (lane finished)
 
 # M203 notes
 
