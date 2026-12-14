@@ -65,9 +65,19 @@ on this slice. The three fixed tests and tangent energy estimate of
 for all small $|t|$, contradicting strictness. This argument requires
 no finite order in the kernel direction.
 
-## Witness
+## Witnesses
 
 For each pressure offset use the physical radial example of
 [12](RankOneDisk.md#witnesses), including the whole disk. It has
 $H_{04}=1$, $e=0$, $I=1/2$, $k=1$, $\tau=s=0$.
 In particular the drift cancels with $2y/w=-1$ and $r>0$.
+
+To test the travelling wave before imposing periodicity and strict
+nesting, use [X157's local test](../../swarm/X157/REVIEW.md#L110).
+On some open interval about zero there are smooth L data with
+$H=x_{\rm disk}^2/2$ through degree five, $I=0$, $P=-9$,
+$k(0)=1$, $x(0)=1$, $s(0)=0$, $Dk>0$, satisfying the tilt equation
+and all the rows through degree three. Take $v=0,c=1$, so
+$y=1/(2w)$ and $Dx=y/w-w/4$. The initial energy is $3/2$.
+The two free functions at degrees two and three obey their prescribed
+derivatives locally. No period, closure or filling is asserted for this test.
