@@ -43,8 +43,6 @@ M224 reserved for [the signed examples for 09](../../swarm/M224/BRIEF.md), Opus 
 
 M226 reserved for [the rank one assembly in 16](../../swarm/M226/BRIEF.md), Opus xhigh.
 
-M227 reserved for [dependence of shear and curvature for 10](../../swarm/M227/BRIEF.md), Opus xhigh.
-
 M228 reserved for [geometry of the rank one witnesses](../../swarm/M228/BRIEF.md), Opus xhigh.
 
 Next free IDs: M229 (Claude), X187 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
@@ -107,3 +105,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M222 | the differential order at infinity in three parameters | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 12:03, 5 h | RUNNING. [Brief](../../swarm/M222/BRIEF.md). Prove the coordinate derivation estimates for 10 using the order extension library. |
 | X183 | zero pairing and propagation of one rotation | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 12:11, 5 h | REVIEWING. Drafts 34–35 and witnesses at f4a6a59. Astra 8,123,958 tokens. Fable 5.2 xhigh since 12:21. |
 | M225 | the strength and area disk at rank one | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 12:13, 5 h | RUNNING. [Brief](../../swarm/M225/BRIEF.md). Derive 12 from 06 and 07, including both orientations and the finite equations. |
+| M227 | algebraic dependence of shear and curvature | worktree, Opus xhigh, 12-13, 5 GB | 2026-12-14 12:26, 5 h | RUNNING. [Brief](../../swarm/M227/BRIEF.md). Use M219 to prove the remaining mixed arc place contradiction in 10. |

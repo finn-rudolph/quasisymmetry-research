@@ -210,6 +210,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M225 started 2026-12-14 12:13 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. the strength and area disk at rank one. Derive 12 from 06 and 07, including both orientations and the finite equations.
 
+- M227 started 2026-12-14 12:26 EST. Opus xhigh, 12-13, 5 GB, 5 h, worktree. algebraic dependence of shear and curvature. Use M219 to prove the remaining mixed arc place contradiction in 10.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
