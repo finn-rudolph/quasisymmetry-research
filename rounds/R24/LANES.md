@@ -1,4 +1,4 @@
-Last updated 2026-12-14 14:17 by the orchestrator
+Last updated 2026-12-14 14:23 by the orchestrator
 
 # Round 24: lanes
 
@@ -103,7 +103,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | M225 | the strength and area disk at rank one | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 12:13, 5 h | ENDED. Reduction of 12 accepted, four physical lemmas open. Integration pending. Opus 244 turns, 6,448,860 ms, $21.78 cumulative. Astra review 3,111,274 tokens. |
 | M227 | algebraic dependence of shear and curvature | worktree, Opus xhigh, 12-13, 5 GB | 2026-12-14 12:26, 5 h | REVIEWING. Repaired nonzero premise. Coefficient construction open. Opus 228 turns, 6,106,721 ms, $23.69 cumulative. First Astra review 2,699,995 tokens. Astra xhigh since 14:17. |
 | M228 | geometry of the rank one witnesses | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 12:37, 5 h | ENDED. [06 and 07 witnesses proved](../../swarm/M228/result.md). [All six witness replays passed](../../swarm/M228/evidence/replay.txt). Opus 147 turns, 3,011,519 ms, $10.98 reported. |
-| M224 | the signed examples for rank zero | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 12:41, 5 h | RUNNING. [Brief](../../swarm/M224/BRIEF.md). Prove the witness of 09 with both signs and the convergent flux label. |
+| M224 | the signed examples for rank zero | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 12:41, 5 h | REVIEWING. 09 witness reduced to existence of the meridian label. Opus 285 turns, 5,980,432 ms, $26.54 reported. Astra xhigh since 14:23. |
 | X184 | formal rotation and the two binormal tests | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 12:53, 5 h | ENDED. [36–38 frozen](../../swarm/X184/REVIEW.md). All three witnesses proved with M228. Astra 19,250,451 tokens. Fable 5.2 xhigh 137 turns, 1,676,574 ms, $17.44 cumulative. |
 | M226 | assembling circularity at rank one | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 12:54, 5 h | ENDED. [16 derived from 08 and open 12–15](../../swarm/M226/result.md). Opus 97 turns, 1,741,825 ms, $4.61 reported. |
 | M229 | the bracket in the zero Hessian moment equations | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 13:25, 5 h | ENDED. Bracket in 09 proved. Integration pending. Opus 97 turns, 2,114,710 ms, $6.64 reported. |
