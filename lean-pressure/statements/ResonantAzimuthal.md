@@ -13,8 +13,9 @@ for constant pressure and the normalization of the rotation.
 ## Setting and orientation
 
 Take an [angular regular band](JointBoozerAtlas.md#setting) with domain
-$V$, field $B$, pressure $p$, regular label $s$, interval $I=s(V)$ and
-full tori $S_t=\{x\in V:s(x)=t\}$. Give it any action
+$V$, field $B$, current $J=\operatorname{curl}B$, pressure $p$, regular
+label $s$, interval $I=s(V)$ and full tori $S_t=\{x\in V:s(x)=t\}$.
+Give it any action
 $(\Phi,K,\Psi,A,a)$ satisfying [02](RegularAngularAction.md#theorem).
 In particular $K$ has least period $2\pi$ on each orbit, and
 $$
@@ -22,8 +23,10 @@ $$
 $$
 Here $A$ is the pairing and $a$ is the phase speed in the given label.
 Resonance means $a(t)=0$, equivalently the magnetic direction is parallel
-to $K$ on $S_t$. In toroidal flux coordinates this is $M\iota=N$.
-Pressure may be constant throughout. No current profile is prescribed.
+to $K$ on $S_t$. In joint angles with phase $M\theta-N\phi$ and
+finite rotational transform $\iota=d\theta/d\phi$ along the magnetic
+lines, this is $M\iota=N$. Pressure may be constant throughout.
+No current profile is prescribed.
 
 For $o\in\mathbb R^3$ and a unit vector $e$, orient the line
 $o+\mathbb R e$ by $e$. Its right-handed rotation of unit angular speed has
