@@ -1,4 +1,4 @@
-STATUS 06:01 | now: reviewing; considering proving the §5 mixed-arc step to narrow no_mixed_arc further | since last: nonconstant case reduced to the single open lemma PeriodicMoment.no_mixed_arc (X156 §§2–5 mixed arc); other directions proved; check.sh PASS | next: narrow the open lemma to "S constant on a mixed arc" (§§2–4)
+STATUS 06:06 | now: deciding whether §§2–4 can be narrowed further; writing notes | since last: §5 mixed-arc exclusion proved in Lean (uniform in p₃); single open lemma now PeriodicMoment.mixed_arc_S_const (X156 §§2–4: S constant on a mixed arc); check.sh PASS | next: notes, then try a narrower open step
 
 # M204 notes · periodic moment rigidity (companion 10)
 
