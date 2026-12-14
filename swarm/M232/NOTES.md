@@ -1,4 +1,4 @@
-STATUS 14:25 | now: Lean skeleton for 14 (glue, constant-w, named open lemmas) | since last: read brief, X157 lproject/lsurface/lcurve, X177 §14 | next: prove constant-w step, cross-check R32 identity
+STATUS 15:05 | now: cross-check of the R32 identity against the Lean row definitions | since last: 14 reduced (proved glue + constant-w step) to two named open lemmas row32_identity, no_moving_arc, plus 12 | next: Python transcription of RankOneRows, then decide on proving R32 in Lean
 
 # M232 notes
 
@@ -12,3 +12,10 @@ STATUS 14:25 | now: Lean skeleton for 14 (glue, constant-w, named open lemmas) |
 - R21 = 4 DE + 2ewm from 12 (`RankOneDisk.proof.2`, `FreeIdentitiesOn.recentered`).
 - R32 identity (X177 §14, X157 lpole.py): named open lemma unless the row evaluation can be done.
 - Moving arc (X157 lproject + lsurface + lcurve): named open lemma.
+
+## Done (commit 4ff7232)
+- `QS/Proofs/RankMixedConstant.lean`: `const_of_ode` (constant-w step), polynomial eliminant `elim`, proved.
+- `QS/Proofs/RankMixedJets.lean`: jets w,x,y,m,G,E,S,a,φ,Q; props `Row32Identity`, `NoMovingArc`.
+- `QS/Proofs/RankMixedRows.lean`: `row21_eq` proved from 12; `row32_identity`, `no_moving_arc` named sorry.
+- `QS/Proofs/RankMixedMain.lean`: `rigidity_of : RankOneDisk → Row32Identity → NoMovingArc → 14`, proved.
+- `QS/Proofs/BinormalMixedRigidity.lean`: the public proof.
