@@ -442,8 +442,9 @@ $\eta$ flat on $\Gamma$, with a proof that avoids the inequality used here.
 *Proof.* Let $\Sigma$ be an analytic disk transverse to $\Gamma$ at $x_0$, identified with $D_K$ by the projection,
 and $P$ the analytic first-return map of $B$ on $\Sigma$.
 
-(1) *$P-\mathrm{id}$ is flat along $c$.* With $E=Y-K/A$, the fields $K/A$ and $E$ commute ($A$ is constant on tori)
-and the flow of $K/A$ returns after time $2\pi|A|$. $E$ projects to $Y_Q$. So the projection of the $Y$-orbit of
+(1) *$P-\mathrm{id}$ is flat along $c$.* With $E$ as in §5.4, $Y=K/A-E$. The fields $K/A$ and $E$ commute
+($[K,Y]=0$ and $A$ is constant on tori), and $K/A$ projects to zero, so $-E$ projects to $Y_Q$ and the flow of $Y$
+covers the flow of $Y_Q$. So the projection of the $Y$-orbit of
 $z\in\Sigma$ is the $Y_Q$-orbit of its projection, and $P(z)$ is the point of $\Sigma$ over
 $\Phi^{Y_Q}_{\tau(z)}(z)$ for a bounded return time $\tau(z)$. If $L$ is a Lipschitz constant of $Y_Q$,
 $$
@@ -458,19 +459,26 @@ selection).
 
 (3) *An interval of tori with integer transform.* Along the arc the label takes every value in some $(0,s_1)$. A
 torus containing a fixed point of $P$ carries a line that closes after one toroidal turn; then all its lines do, in
-one class. So $\iota$ is an integer on $(0,s_1)$, hence a constant, and $w=M\iota-N$ is a constant integer there.
+one class (the lines are straight in the Boozer angles). So $\iota$ is an integer on $(0,s_1)$, hence a constant by
+continuity, and $w=M\iota-N$ is a constant integer there.
 
 (4) *$w=0$.* If $w\ne0$, the projected tori are closed orbits of $Y_Q$ around $o$ of period
 $T_Q=2\pi|A+wI|/(|M||w|)\le T_0$ (§5.2(c)). By (5.1) with $\tau\le T_0$ the whole orbit through $c(t)$ lies in a
 ball about $c(t)$ whose radius is $O(t^j)$ for every $j$, so for small $t$ it does not encircle $o$. Contradiction.
-So $a=0$ on $(0,s_1)$ and Theorem B applies. $\square$
+So $M\iota=N$ on $(0,s_1)$ and Theorem B(i) applies. $\square$
 
-Consequence: **for analytic fields the "flat residual minimum" of rank one is empty.** In
-[X157 constant.md §2](../X157/constant.md#L176) the residual is the primitive along the smooth curve $\{H_x=0\}$
-through the centre (the slice estimates are in $\delta_0,\delta_1$, the size of $H$, $H_x$, $H_y$ and their
-derivatives on the slice). A flat residual makes $dH$ flat along that curve, which §5.5 excludes at rank one, where
-$a\ne0$ near the axis. The same applies to any branch of the smooth proof defined by infinite-order vanishing of
-$d\Psi$ along a curve. I matched this to X157's set-up from its statement and §2, not line by line.
+Consequence: **for analytic fields the "flat residual minimum" of rank one is empty.** At rank one the primitive
+splits near the centre of the disk as a nondegenerate square in one coordinate plus a function $m$ of the other,
+and $m$ is the primitive along the smooth curve $\{H_x=0\}$ through the centre, in the notation of
+[X157 constant.md §2](../X157/constant.md#L176) ($H$ there is the primitive, $H_{xx}\ne0$). Along that curve
+$dH=m'\,dy$, and $|Y_Q|$ is comparable to $|dH|$. If $m$ were flat, §5.5 would give $G\equiv0$, the azimuthal
+field, where the primitive is constant and the rank is zero. So at rank one $m$ has finite order. The same applies
+to any branch of the smooth proof defined by infinite-order vanishing of $d\Psi$ along a curve through the axis.
+
+This removes a case from the statements, not pages from the proof: X157's slice argument does not split on the
+order of the minimum ([its referee](../X157/REVIEW.md#L107): "Neither an order of the residual minimum nor
+monotonicity of angular advance is used"). I read X157's set-up in constant.md §§1–2 and the referee's summary, not
+the whole lane.
 
 **5.6 What is untouched.** Ranks zero and one at finite order (X156, X157). In the definite case: the ten
 level-six rows and the quartic case (overview group 3) always, and transport in degrees one to three (group 4) when
