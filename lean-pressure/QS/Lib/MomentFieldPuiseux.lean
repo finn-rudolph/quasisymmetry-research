@@ -3,12 +3,14 @@ module
 public import QS.Lib.MomentFieldOrder
 public import QS.Lib.MomentFieldDeriv
 public import Mathlib.RingTheory.AlgebraicIndependent.Basic
+import QS.Lib.MomentFieldPuiseuxBound
+import QS.Lib.MomentFieldValuationCoords
 
 /-!
 # Newton–Puiseux at infinity with derivations (field library, lane M212)
 
 The one piece of field theory that X156 §2 needs beyond Mathlib, stated generally
-(`exists_puiseux_order`, open): a place at `z = ∞` of a finite extension of `k(z)`,
+(`exists_puiseux_order`, proved in lane M222): a place at `z = ∞` of a finite extension of `k(z)`,
 `k = ℝ(i, s, t)`, with the coordinate derivations `∂_s, ∂_t, ∂_z` and the chain rule for a
 derivation `D` of the ambient field. It is the content of X156/rigidity §2, "We recall the degree
 convention…", checked in X156 REVIEW §3 against Kedlaya's introduction. Nothing here depends on a
@@ -54,8 +56,13 @@ such that every derivation `D` of `K` killing `ℝ` and `i` satisfies the chain 
 the partials do not lower the order, `∂_z` raising it by at least one (termwise differentiation
 of Puiseux series: coefficients for `∂_s, ∂_t`, the exponent for `∂_z`).
 
-Open. Mathlib has no Newton–Puiseux theorem and no extension of valuations with control of the
-value group. Source: X156/rigidity §2 "We recall the degree convention", X156 REVIEW §3. -/
+Proved (lane M222). The order is M218's
+`exists_order_pole_of_algebraicIndependent`; the derivations are built along
+`ℝ(i) ⊆ ℝ(i, s) ⊆ ℝ(i, s, t) ⊆ ℝ(i, s, t, z) ⊆ F` (`exists_coordDeriv`); the chain rule is
+uniqueness (`chain_rule`); the bounds hold at every place over `z = ∞` trivial on `k`
+(`ordGe_coordDerivs`, from `ordGe_derivOn_of_isAlgebraic`: in place of Puiseux series, a
+uniformizer of `k̄(z, h)`, approximation over the residue field `k̄` and a bootstrap). Source: X156/rigidity §2 "We recall the degree convention",
+X156 REVIEW §3. -/
 theorem exists_puiseux_order [CharZero K] {D : K → K} (hD : IsRealDeriv D) {I s t z h : K}
     (hI : I ^ 2 = -1) (hDI : D I = 0) (hind : AlgebraicIndependent ℝ ![s, t, z])
     (halg : IsAlgebraic (IntermediateField.adjoin ℝ {I, s, t, z}) h) :
@@ -66,7 +73,17 @@ theorem exists_puiseux_order [CharZero K] {D : K → K} (hD : IsRealDeriv D) {I 
       (∀ f ∈ IntermediateField.adjoin ℝ ({I, s, t, z, h} : Set K),
         D f = D s * ds f + D t * dt f + D z * dz f) ∧
       (∀ f ∈ IntermediateField.adjoin ℝ ({I, s, t, z, h} : Set K), f ≠ 0 →
-        OrdGe ord (ds f) (ord f) ∧ OrdGe ord (dt f) (ord f) ∧ OrdGe ord (dz f) (ord f + 1)) :=
-  sorry
+        OrdGe ord (ds f) (ord f) ∧ OrdGe ord (dt f) (ord f) ∧ OrdGe ord (dz f) (ord f + 1)) := by
+  obtain ⟨ord, ho, hk, hz⟩ := exists_order_pole_of_algebraicIndependent hI hind
+  obtain ⟨ds, hds, hsI, hss, hst, hsz⟩ := exists_coordDeriv hI hind halg 1 0 0
+  obtain ⟨dt, hdt, htI, hts, htt, htz⟩ := exists_coordDeriv hI hind halg 0 1 0
+  obtain ⟨dz, hdz, hzI, hzs, hzt, hzz⟩ := exists_coordDeriv hI hind halg 0 0 1
+  simp only [map_one, map_zero] at hss hst hsz hts htt htz hzs hzt hzz
+  have hz0 : z ≠ 0 := by simpa using hind.ne_zero 2
+  exact ⟨ord, ds, dt, dz, ho, hk, hz,
+    ⟨hds, hdt, hdz, hsI, htI, hzI, hss, hst, hsz, hts, htt, htz, hzs, hzt, hzz⟩,
+    chain_rule hD hDI halg hds hdt hdz hsI htI hzI hss hst hsz hts htt htz hzs hzt hzz,
+    ordGe_coordDerivs halg ho hk hz hz0 hds hdt hdz hsI htI hzI hss hst hsz hts htt htz hzs hzt
+      hzz⟩
 
 end QS.MomentField
