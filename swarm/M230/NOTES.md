@@ -1,4 +1,4 @@
-STATUS 15:03 | now: full check.sh running; next refactor the summed identity to an exact field identity on U for the moment lanes | since last: trace_core PROVED (axioms propext, Classical.choice, Quot.sound), commit ae9f6e5 | next: check, refactor, result.md
+STATUS 15:26 | now: committing the current identity modules, then full check.sh | since last: exact field identity on U (laplacian_accel_field, 7225a2f); new ZeroMomentTraceCurl and ZeroMomentTraceCurrent: <beta, Delta B> exact on U and its derivative on the core, -d(V lambda)(v) - 3k<N,v>V lambda, all sorry-free | next: check.sh on the final commit, result.md
 
 # M230 notes
 
@@ -25,6 +25,14 @@ standard axioms. GAP: none.
 - ZeroMomentTraceField: identities on U for beta = D_B B. General (no core).
 - ZeroMomentTraceCore: the core-point lemmas and the summed identity.
 - ZeroMomentTrace: values along the curve and the final theorem.
+- ZeroMomentTraceCurl: curl_congr/add/smul, frame invariance of sum_u M(u,u), curl curl = -Laplacian
+  for divergence-free fields. General.
+- ZeroMomentTraceCurrent: B x beta = |B|^3 V; exact on U
+  <beta, Delta B> = -|B|^3 V lambda - lambda^2 <beta,B> - lambda <beta,G> - <beta, curl G> with
+  G = F^-1 B x grad p (`inner_fieldAccel_laplacianFrame`); on the core <beta,Delta B> + |B|^3 V lambda
+  is flat to first order (`Setting.flat_accel_laplacianFrame`), so
+  d<beta,Delta B>(v) = -d(V lambda)(v) - 3k<N,v> V lambda (`fderiv_inner_accel_laplacianFrame_param`).
+  For the moment lanes (X156 (4)).
 
 ## Running commands
 - build: `$TMPDIR/lb.sh QS.Proofs.ZeroMomentTrace` (wrapper of `swarm/sw lean-pressure M230 lake build`)
