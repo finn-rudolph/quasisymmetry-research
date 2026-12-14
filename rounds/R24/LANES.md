@@ -40,8 +40,6 @@ M198 reserved for [smooth dependence of local flows for 01](../../swarm/M198/BRI
 
 M199 reserved for [the force-free witness of 43](../../swarm/M199/BRIEF.md), Opus xhigh.
 
-M200 reserved for [deploying the smaller pressure checks](../../swarm/M200/BRIEF.md) after M193, Opus xhigh.
-
 Next free IDs: M201 (Claude), X177 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
@@ -67,3 +65,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M196 | joint Boozer charts and the primitive line | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 03:16, 5 h | RUNNING. [Brief](../../swarm/M196/BRIEF.md). Prove companion 01 and its witness on the frozen definitions. |
 | M197 | an exact eight-row determinant in Lean | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 03:30, 4 h | RUNNING. [Brief](../../swarm/M197/BRIEF.md). Compare direct and factored proofs of the same exact case for 34 with independent replay. |
 | X175 | the disk coordinates and pressure equations | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 03:33, 5 h | RUNNING. [Brief](../../swarm/X175/BRIEF.md). Careful statements 17–19. Fable 5.2 xhigh blind review queued. |
+| M200 | faster certificates for all three reduced pressure rows | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 03:52, 5 h | RUNNING. [Brief](../../swarm/M200/BRIEF.md). Separate multiplier data and test the original C, M and N statements against smaller certificates. |

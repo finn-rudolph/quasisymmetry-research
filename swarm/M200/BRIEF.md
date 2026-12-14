@@ -44,3 +44,8 @@ Distinguish virtual address space from peak resident memory. Report every
 failure and retain commands, hashes, revisions and measurements.
 Run `swarm/sw lean-pressure M200 check.sh`, commit named project files and
 use `swarm/sw sync M200` for lane files.
+
+## Setup
+
+Opus xhigh, 12-15, 4 GB, worktree `~/Code/mhd_wt/M200`. Time limit
+5 hours from 2026-12-14 03:52 EST.
