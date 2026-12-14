@@ -1,4 +1,4 @@
-STATUS 22:33 | now: horizontal projections of QS tori | since last: necessary planar critical points for separated total pressure incl force-free (CLAIM) | next: seek general obstruction or new construction without separation
+STATUS 23:01 | now: meromorphic generator orbits and uniform magnetic time | since last: single-torus finite K spectrum forces rotation at irrational transform, also high relative denominator (CLAIM) | next: seek removal of cutoff
 
 # X170 working record
 
@@ -44,3 +44,9 @@ Started 2026-12-13 20:56 EST. Finish before 2026-12-14 01:56 EST. Only write in 
 
 - [mechanical.md](mechanical.md) assumes the broader separation of **total** pressure $p+|B|^2/2=F(x,y)-V(z)$ on a collar, allowing vacuum and force-free. At irrational or resonant transform a sheared angular torus must have both planar critical point types of F on every vertical turning loop. In particular a nonvanishing horizontal gradient excludes shear. When the strength follows the vertical clock, the two projected lifts have equal circulation and norm. Their opposite normal and equal tangential components imply concentric circles by closedness of both forms. The resulting rotation of total pressure forces rotation of the field by scalar mechanics and the sheared collar. A zero-degree variable clock shift at a transverse rational is not excluded by this argument.
 - No inbox or unfinished runs. M188's web test uses the undeformed paraboloidal family of the X146 theorem. The Gardner-deformed ellipsoidal result here goes beyond the previously accepted X146 scope. Next seek other approaches to the main problem before the remaining quality checks.
+
+## 23:01. Fourier geometry (CLAIM)
+
+- [orbits.md](orbits.md) excludes a single angular QS torus with **any finite Cartesian generator bandwidth**, no complementary cutoff, at irrational transform, by a null-vector argument forcing intrinsic isometry and then by a scalar eikonal estimate forcing extrinsic isometry. Also excludes QH at rational transform $p_0/q_0$ with $J=|M p_0-N q_0|>m$ and $J\nmid 2m$ where m is the maximal orbit harmonic. This is the strongest unrestricted-bandwidth-direction result so far. No shear or pressure assumptions at irrational transform.
+- [embedding.md](embedding.md) gives a complementary pressure-active restriction at irrational leaves for finite Boozer support of the embedding and its radial derivative, a uniform first-harmonic collar exclusion, an alternative one-orbit-mode argument for any transverse transform and a planar-orbit test on the resonant vacuum branch. [azimuth.md](azimuth.md) excludes transverse QH on a surface of revolution for finite *physical* azimuthal spectrum up to the zero pairing case. Includes an automatic cutoff for constant Beltrami factor.
+- No inbox. No pending computations. Next look at meromorphic orbits (moving poles) and at the edge equations in finite Hamada charts, where the normal and tangential equations imply an isochrony requirement. Time remains until 01:56. Main question open.
