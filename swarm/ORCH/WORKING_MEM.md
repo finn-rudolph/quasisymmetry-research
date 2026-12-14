@@ -322,6 +322,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M243 started 2026-12-14 16:39 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. the geometric terms of the moment equations. Prove the geometric contributions separately from the quartic input in M242.
 
+- M244 started 2026-12-14 16:49 EST. Opus xhigh, 12-13, 4 GB, 5 h, worktree. the physical tilt equation of 12. Prove the tilt law in both orientations of the rank one disk.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a

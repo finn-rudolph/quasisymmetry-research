@@ -1,4 +1,4 @@
-Last updated 2026-12-14 16:48 by the orchestrator
+Last updated 2026-12-14 16:49 by the orchestrator
 
 # Round 24: lanes
 
@@ -36,8 +36,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 - **Start rotation from one isodynamic torus.** Check [the referee’s argument](../../swarm/X186/review/one_leaf.md) for an infinitely flat isodynamic torus of revolution in a QS collar. At finite transverse order it is open whether one such torus suffices. No such input is needed in a filling.
 
 ## Lanes
-
-M244 reserved for [the physical tilt equation of 12](../../swarm/M244/BRIEF.md), Opus xhigh.
 
 M245 reserved for [the first two identities of 14](../../swarm/M245/BRIEF.md), Opus xhigh.
 
@@ -127,3 +125,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M241 | rotation near a circular magnetic axis | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 16:00, 5 h | RUNNING. [Brief](../../swarm/M241/BRIEF.md). Derive 40 from the resonance and three rank cases, including the normal orientation and the entire tube. |
 | M242 | the quartic terms of the moment equations | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 16:37, 5 h | RUNNING. [Brief](../../swarm/M242/BRIEF.md). Prove both quartic contributions to the two remaining steps of 09. |
 | M243 | the geometric terms of the moment equations | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 16:39, 5 h | RUNNING. [Brief](../../swarm/M243/BRIEF.md). Prove the geometric contributions separately from the quartic input in M242. |
+| M244 | the physical tilt equation of 12 | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-14 16:49, 5 h | RUNNING. [Brief](../../swarm/M244/BRIEF.md). Prove the tilt law in both orientations of the rank one disk. |
