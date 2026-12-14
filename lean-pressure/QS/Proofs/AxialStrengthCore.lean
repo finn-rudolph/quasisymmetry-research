@@ -3,6 +3,7 @@ module
 public import QS.Defs.AxialData
 import QS.Proofs.AxialStrengthLeaves
 import QS.Proofs.AxialStrengthAxis
+import QS.Proofs.AxialStrengthTangent
 import QS.Lib.Vector3
 import QS.Lib.FrenetCross
 import Mathlib.Analysis.InnerProductSpace.Calculus
@@ -23,12 +24,11 @@ Notation: `F = |B|²`, `G = B·∇F = dF(B)`, `Z_F = B × ∇F`.
 * `field_strength_eq_zero_on_axis`: `G = 0` on `Γ`, from the previous case or from X72 v5
   (`field_strength_eq_zero_of_two_term`, open) with `C = -A/a`.
 * `pairing_eventually_ne_zero`: the pairing is nonzero on all sufficiently small leaves, from
-  the open tangency lemma `cross_field_eq_zero_of_tangent_leaves` applied to `Z_F`.
+  the tangency lemma `cross_field_eq_zero_of_tangent_leaves` (`AxialStrengthTangent`, proved)
+  applied to `Z_F`.
 
-Open (named, whole proof `sorry`):
-* `field_strength_eq_zero_of_two_term` (X72 v5, ACCEPTED in X72/REVIEW verdict 5);
-* `cross_field_eq_zero_of_tangent_leaves` (a smooth field tangent to arbitrarily small leaves is
-  tangent to the core: its flow preserves each such leaf, and the leaves shrink to `Γ`). -/
+Open (named, whole proof `sorry`): `field_strength_eq_zero_of_two_term` (X72 v5, ACCEPTED in
+X72/REVIEW verdict 5). -/
 
 public section
 
@@ -185,22 +185,6 @@ theorem field_strength_eq_zero_on_axis (h : IsAngularFilling U Γ B p s I)
 
 /-! ### The pairing near the core -/
 
-/-- A smooth field on the solid tangent to arbitrarily small leaves is tangent to the core.
-
-OPEN. Proof plan (X162 §2, S6 Appendix C, Q5 REVIEW 2a): the flow of `Z` preserves each compact
-regular leaf to which it is tangent; if `Z(x₀)` were transverse to the `C¹` curve `Γ` at
-`x₀ ∈ Γ`, the time-`τ` image of `x₀` would lie off `Γ` for small `τ > 0`, while the images of
-leaf points tending to `x₀` (`exists_leaf_near`) stay on leaves enclosed in arbitrarily small
-neighbourhoods of `Γ` (`eventually_disjoint_inside`), contradicting continuity of the flow.
-Needs: a local flow of `Z` continuous in the initial point (the `SmoothFlow` library of M198),
-invariance of a compact regular level set under the flow of a tangent field, and the local
-structure of the embedded closed curve `Γ` near one of its points. Used only in
-`pairing_eventually_ne_zero`, with `Z = Z_F`. -/
-theorem cross_field_eq_zero_of_tangent_leaves (h : IsAngularFilling U Γ B p s I) {Z : E3 → E3}
-    (hZ : ContDiffOn ℝ ∞ Z U)
-    (htan : ∀ t₀ ∈ I, ∃ t ∈ I, t < t₀ ∧ ∀ x ∈ leaf (U \ Γ) s t, fderiv ℝ s x (Z x) = 0) :
-    ∀ x ∈ Γ, cross (Z x) (B x) = 0 := sorry
-
 /-- The pairing is nonzero on all sufficiently small leaves: otherwise `Z_F` is tangent to
 arbitrarily small leaves, hence to `Γ`; at a curved point `Z_F = 2F₀ B × (DT T)` is nonzero and
 orthogonal to `B`. -/
@@ -220,7 +204,8 @@ theorem pairing_eventually_ne_zero (h : IsAngularFilling U Γ B p s I)
     rw [hx.2, hA, zero_mul, zero_add] at hid
     have ha : a t ≠ 0 := (hK.no_common_zero t ht).resolve_left (not_not.2 hA)
     exact (mul_eq_zero.1 hid).resolve_left ha
-  have hcross := cross_field_eq_zero_of_tangent_leaves h (contDiffOn_strength_drift h) htan
+  have hcross :=
+    cross_field_eq_zero_of_tangent_leaves h (contDiffOn_strength_drift h).continuousOn htan
   obtain ⟨x, hx, hκ⟩ := hS.curved
   have hne : B x ≠ 0 := h.equilibrium.nonzero x (h.axis.1 hx)
   -- `(B × ∇F) × B = |B|² ∇F - ⟨∇F, B⟩ B = |B|² ∇F`
