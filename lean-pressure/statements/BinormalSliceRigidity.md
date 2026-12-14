@@ -1,0 +1,73 @@
+# 15. Binormal rigidity on the true strength slice
+
+**Exact source.** [Companion 15](../../rounds/R24/formalization/companions.md#the-two-singular-ranks),
+[59416ee3](../../knowledge/graph/59416ee3.md),
+[X157, constant §§1–3](../../swarm/X157/constant.md),
+[review §3](../../swarm/X157/REVIEW.md#L86),
+[X162, geometry §2](../../swarm/X162/geometry.md#L78) and
+[X164, review](../../swarm/X164/REVIEW.md#L52).
+
+> For the actual filling, the slice estimate excludes this even for a flat residual.
+
+## Theorem
+
+Take any angular filling, oriented core data and rank-one signature
+as in [12](RankOneDisk.md), with any of its normalized physical disks
+and their reconstructed rows. Assume L with $e=0$. Thus $H_2=x^2/2$
+and $H_{xyy}(0)=H_{yyy}(0)=0$ in strength and area coordinates.
+Then the arclength curvature and torsion are constant.
+
+Here are the intermediate moment conclusions. The same conclusions
+about the moments and the necessary travelling wave hold for smooth
+periodic L data of 12 with $e=0$, using just the tilt equation and
+the rows through degree three. Use the state variables
+$$
+ w=k^2,\quad x=Dk/k,\quad y=\tau-I,\quad m=-s,\quad r=x^2+y^2 .
+$$
+Then $d_3=0$ and $E=r+w/4$ is a positive constant. With
+$g_*=2E^2-2I^2E$, $\lambda=2I$ and $C=2I-P$, use
+[$S,G,T$ of 10](PeriodicMomentRigidity.md) with $g=g_*$. In particular
+$T=G/w-Cy-mDS$. Set
+$$
+ (p_0,p_1,p_2,p_3)=(3H_{31}/4,H_{22}/2,3H_{13}/4,3H_{04}).
+$$
+We have $Dw=2wx,\ Dm=1+2y/w$ and on $r>0$,
+$$
+ \begin{aligned}
+ D^2 S &=w[p_1+2p_2m+p_3(m^2+w^{-2})],\\
+ DT &=w[p_0+2p_1m+p_2(m^2+w^{-2})]-DS .
+ \end{aligned}
+$$
+The extra drift in $Dm$ accounts for $-DS$.
+If $k$ varies, there are real constants $v,c$ on the whole line with
+$$
+ Dx=cy/w-w/4,\qquad Dy=-cx/w,\qquad 2y=v+c/w .
+$$
+
+## Scope of the physical conclusion
+
+The exclusion of this wave uses the actual disk, including the smooth
+mean-zero transported $\rho$ and the strict minimum of $H$.
+Return to disk coordinates $(x,y)$. On $x=0,y=t$ put
+$u=H_y,\ b_*=H_x,\ h_*=H_{xx}$ and
+$\delta_1=|H|+|u|+|b_*|+|u'|+|b_*'|$, with primes in $t$.
+On the recentered curves take the local radial gauge of
+[X157 §2](../../swarm/X157/constant.md#L176). With each curve's own
+arclength derivative and Frenet quantities the scalar estimate there is
+$$
+ 4\partial_l E+w\{h_*'-2s b_*''+(s^2+w^{-2})u''\}=O(\delta_1).
+$$
+The pure cubic now contributes $(ws^2+w^{-1})u''$. It cannot be
+discarded just because $j=0$ at the original center. The relative
+bounds of [07](SingularDefectBounds.md) supply the multiplier control
+on this slice. The three fixed tests and tangent energy estimate of
+[X157 §3](../../swarm/X157/constant.md#L295) would force $H(0,t)=0$
+for all small $|t|$, contradicting strictness. This argument requires
+no finite order in the kernel direction.
+
+## Witness
+
+For each pressure offset use the physical radial example of
+[12](RankOneDisk.md#witnesses), including the whole disk. It has
+$H_{04}=1$, $e=0$, $I=1/2$, $k=1$, $\tau=s=0$.
+In particular the drift cancels with $2y/w=-1$ and $r>0$.
