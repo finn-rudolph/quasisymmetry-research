@@ -1,4 +1,4 @@
-STATUS 12:08 | now: writing uniform source proof | since last: common-line milestone written, including closure over arbitrary sets | next: complete high and fixed mode estimates, audit proof
+STATUS 12:12 | now: auditing full proof | since last: CLAIM both versions incl arbitrary isodynamic sets and unbounded lines in proof.md, rotation.md, sources.md | next: adversarial check and report
 # X186 · Continuation through isodynamic leaves
 
 Workstation deadline 2026-12-14 17:00 EST. No INBOX at 12:05. Scope is the smooth R23 theorem as in BRIEF and BRIEF_NOTES. No computations needed so far.
@@ -9,3 +9,5 @@ Workstation deadline 2026-12-14 17:00 EST. No INBOX at 12:05. Scope is the smoot
 - For fixed n the only bounded slopes visible to σ_n form a finite list by nr integral. The low-mode integral estimate with at most one 1/ξ loss works as in M186. At unbounded slopes use the same three points since J_c/sqrt(1+r²) is nontrivial in the limit. Use the constraint to solve for s (imaginary part nJ) before the high derivative observation.
 
 12:08. [proof.md](proof.md) and [rotation.md](rotation.md) give the common-line version (CLAIM, internally checked) and reduction of the unrestricted case to the two scalar source estimates to be written in sources.md. The change of variables uses flow of the inner translation on an adjusted section. It leaves v in the ordinary rotating frame. The return-angle displacement for the common estimate is applied only after obtaining small sources on the entire slab.
+
+12:12. [sources.md](sources.md) completes a proof for arbitrary directions, CLAIM pending audit and independent review. Key refinements were the exact pullback giving rapid slope decay for the transport errors, using the same base curve for the exceptional two-point and Taylor estimates, and row 0 to bound s for fixed n when the slope is large. The generalization to changing directions is local on an arbitrary rotational collar, including when the inner interval is wholly isodynamic. Verify the differentiated limit, uniformity across short components, low-mode large-slope error and the weighted transverse estimate next.
