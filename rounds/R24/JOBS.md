@@ -76,3 +76,4 @@ report).
 | 12-14 11:43 | ORCH/replayM217 | REQ | - | Replay only ZeroHessianCircle_witness at 1cb7a0f using sandboxed comparator, private package copy, and build 33071447. Reuse the package copy for future jobs. |
 | 12-14 11:43 | ORCH/replayM217 | SUB | 33071990 | Four cores, 32 GiB, 4 h on mit_preemptable. Includes initial package copy. |
 | 12-14 12:01 | ORCH/checkX182 | REQ | - | Verify the frozen band statements 32–33 and their two completed witnesses at 1f5df5f. |
+| 12-14 12:01 | ORCH/checkX182 | SUB | 33074607 | 1f5df5f, eight cores and 32 GiB on mit_preemptable, 1 h. |
