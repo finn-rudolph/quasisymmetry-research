@@ -1,4 +1,4 @@
-Last updated 2026-12-14 12:13 by the orchestrator
+Last updated 2026-12-14 12:18 by the orchestrator
 
 # Round 24: lanes
 
@@ -91,7 +91,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | M211 | the transverse Hessian ranks | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 09:10, 5 h | ENDED. [06 proved](../../swarm/M211/result.md). [All six replays passed](../../swarm/M211/evidence/replay.txt). Opus 208 turns, 5,112,596 ms, $23.05 reported. |
 | M215 | defect estimates at a singular axis | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 09:48, 5 h | ENDED. [07 proved](../../swarm/M215/result.md). [All six replays passed](../../swarm/M215/evidence/replay.txt). Opus 158 turns, 5,092,800 ms, $16.72 reported. |
 | X181 | the definite branch and its circular axis | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 09:59, 5 h | ENDED. [29–30 and witnesses faithful](../../swarm/X181/REVIEW.md). Five files frozen. Astra 15,191,085 tokens. Fable 5.2 xhigh 151 turns, 1,813,444 ms, $17.13 cumulative reported. |
-| M220 | reducing the cost of the quartic proofs | worktree, Opus xhigh, 12-13, 5 GB | 2026-12-14 10:03, 5 h | RUNNING. [Brief](../../swarm/M220/BRIEF.md). Paused 11:56 for job 33071365. Local check passed. |
+| M220 | reducing the cost of the quartic proofs | worktree, Opus xhigh, 12-13, 5 GB | 2026-12-14 10:03, 5 h | RUNNING. [Brief](../../swarm/M220/BRIEF.md). Resumed 12:18 for 185 min with all matched results. |
 | M218 | extension of the valuation at infinity | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 10:14, 5 h | ENDED. [Pole existence proved](../../swarm/M218/result.md). Opus 117 turns, 3,108,539 ms, $10.95 reported. |
 | M214 | examples for the action and the two singular ranks | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 10:45, 5 h | ENDED. [05 witness accepted and 06–07 reduced](../../swarm/M214/REVIEW.md). Integration pending. Opus 181 turns, 4,677,163 ms, $15.44 reported. Astra 1,194,298 tokens. |
 | M216 | physical moments at rank zero | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-14 10:58, 5 h | RUNNING. [Brief](../../swarm/M216/BRIEF.md). Prove 09 from the physical data and the rank and defect results. |
@@ -99,7 +99,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X182 | resonant bands and continuation at nonzero pairing | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 11:09, 5 h | ENDED. [32–33 frozen](../../swarm/X182/REVIEW.md). Both witnesses proved. Astra 16,588,736 tokens. Fable 5.2 xhigh 82 turns, 1,453,911 ms, $11.72 reported. |
 | M219 | coefficient equations for periodic rigidity | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 11:20, 5 h | ENDED. Three coefficient claims proved. Integration pending. Opus 156 turns, 2,446,534 ms, $11.85 reported. |
 | M221 | the local power rule over a finite function field | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 11:37, 5 h | ENDED. Local power rule proved. Integration pending. Opus 72 turns, 1,984,644 ms, $7.75 reported. |
-| X186 | Angular rigidity with arbitrary isodynamic levels | repository, Astra xhigh, 0-1, 2 GB, cluster | 2026-12-14 12:00, 5 h | RUNNING. [Brief](../../swarm/X186/BRIEF.md). Smooth theorem, both common and changing helicities. Automatic Astra xhigh referee. |
+| X186 | Angular rigidity with arbitrary isodynamic levels | repository, Astra xhigh, 0-1, 2 GB, cluster | 2026-12-14 12:00, 5 h | REVIEWING. [Claim for both definitions](../../swarm/X186/result.md), 4,519,072 tokens. Fresh Astra xhigh since 12:17. |
 | M222 | the differential order at infinity in three parameters | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 12:03, 5 h | RUNNING. [Brief](../../swarm/M222/BRIEF.md). Prove the coordinate derivation estimates for 10 using the order extension library. |
 | X183 | zero pairing and propagation of one rotation | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 12:11, 5 h | RUNNING. [Brief](../../swarm/X183/BRIEF.md). Careful statements 34–35. Fable 5.2 xhigh blind review queued. |
 | M225 | the strength and area disk at rank one | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 12:13, 5 h | RUNNING. [Brief](../../swarm/M225/BRIEF.md). Derive 12 from 06 and 07, including both orientations and the finite equations. |

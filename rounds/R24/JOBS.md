@@ -82,3 +82,5 @@ report).
 | 12-14 12:10 | ORCH/replayX182 | REQ | - | Six-kernel replay of ResonantAzimuthal_witness NonzeroPairingJoin_witness at 1f5df5f with build 33074607. |
 | 12-14 12:10 | ORCH/replayX182 | SUB | 33075304 | 1f5df5f, four cores and 32 GiB on mit_preemptable, 2 h. |
 | 12-14 12:12 | ORCH/checkM214 | REQ | - | Check the combined M219 coefficient lemmas, M221 local power rule and M214 witnesses at bf173c6. |
+| 12-14 12:12 | ORCH/checkM214 | SUB | 33075483 | bf173c6, eight cores and 32 GiB on mit_preemptable, 1 h. |
+| 12-14 12:18 | M220/matched | OUT | 33071365 | COMPLETED (exit 0:0) on mit_preemptable, node2409, 8 cores, 128G; start 12-14 11:37, end 12-14 12:16, elapsed 39 min (limit 04:00:00); no restart; batch step peak 33.9 GB. No gen_solve output in the log; it ends: `Matched measurements, project check and both routes passed.`; shell_job rc=0. Logs `rounds/R24/cluster_out/M220_matched/matched_33071365.txt`. Both routes passed. On one node the largest process peaked at 27.88 GiB earlier and 4.67 GiB with keyed checks. Sum of individual wall times 540.26 s and 556.80 s. The batch peak includes the earlier route. |

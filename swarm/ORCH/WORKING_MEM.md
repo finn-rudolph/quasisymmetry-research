@@ -46,6 +46,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - X186 started 2026-12-14 12:00 EST. User requested Astra xhigh directly on
   extending the smooth Question 1 result through arbitrary isodynamic
   levels. Repository, 0-1, 2 GB, 5 h. Automatic Astra xhigh referee.
+  X186 claims both versions in 3d7c66f. Fresh referee began 12:17.
   Track cb833b77. No changes to frozen statements.
 
 ## Lean formalization of Question 1
@@ -178,9 +179,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X181 merged f7d1d46. Tested a00e314 on the cluster, job 33068069. Identical 25-file blind review packet. See X181/REVIEW for the conditional proof of 29 in tests, remaining reparametrization in 30 and the two witness caveats.
 
-- M220 started 10:03, paused 11:56 at f391309 after 639 turns, 6,736,258 ms,
-  $39.73. Awaiting matched job 33071365. Resume on cores 12-13 for
-  185 minutes with the final stripped logs. Preliminary report in result.md.
+- M220 resumed at 12:18 with 185 min after the matched tests. Report
+  in preliminary.md. First run 639 turns, 6,736,258 ms, $39.73.
 
 - M218 merged cba6e5b. Pole and general order-extension lemmas proved,
   triviality on algebraic elements and coordinate helpers available to M219,
@@ -321,8 +321,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   has the sandbox wrapper and real Mathlib packages in a private project
   under ~/lean/final_pressure_436, one job at a time. A readiness flag
   marks the reusable packages. Check active after an interruption.
-  M220/matched job 33071365 on 98bc418. Ship the stripped logs to M220
-  when ready. The per-file cgroup value is unavailable on node2409.
+  M220/matched job 33071365 on 98bc418 passed, 20 logs and accounting sent. The per-file cgroup value is unavailable on node2409.
   Use process RSS plus sacct for the whole job.
   On scratch (`~/orcd/scratch/orch/`): `lean_X134f` (the base Lean build cache), `mhd` (the
   checkout), `mhd_m85a`, `mhd_m85c`, `final_tmp`, `out`, `gpool`, `in`. In home: `~/lean/final_dc8f180/`,
