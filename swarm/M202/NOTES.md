@@ -1,4 +1,4 @@
-STATUS 05:40 | now: interface check against 03/04 inputs, then result.md | since last: QS.RegularAngularAction.proof proved (axioms: propext, Classical.choice, Quot.sound), check.sh PASS at 603ba53 | next: interface test, comparator, result.md
+STATUS 05:37 | now: done, result.md written | since last: 02 proved (axioms propext, Classical.choice, Quot.sound), interface test vs 03/04, check.sh PASS (2f43f54) | next: none (lane complete)
 
 ## State for a fresh agent
 
