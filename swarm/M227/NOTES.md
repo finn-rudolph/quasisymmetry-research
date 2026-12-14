@@ -1,4 +1,4 @@
-STATUS 13:59 | now: check.sh on the full chain | since last: affine case X156 (12) and square-root case X156 (13)-(15) proved; false_of_place_mw now rests only on the general open lemma exists_puiseux_coef | next: check.sh, result.md
+STATUS 14:12 | now: done; result.md written | since last: check.sh PASS on 06b0cee; statement 10 depends only on exists_puiseux_coef and exists_puiseux_order | next: none (INBOX empty)
 
 # M227 notes
 
