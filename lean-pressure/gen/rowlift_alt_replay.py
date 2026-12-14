@@ -27,7 +27,9 @@ OUT = os.path.abspath("lean-pressure/scratch/M193_replay")
 # one Lean worker thread: the default count cannot be created under the address-space cap of `swarm/sw run`
 ENV = dict(os.environ, PATH=BIN + os.pathsep + os.environ.get("PATH", ""), LEAN_ABORT_ON_PANIC="1",
            LEAN_NUM_THREADS="1")
-TARGETS = {"base": ("QS.Lib.RowLiftRowN", "QS.RowLift.row_N"), "alt": ("QS.Lib.RowLiftAltRowN", "QS.RowLiftAlt.row_N")}
+TARGETS = {"base": ("QS.Lib.RowLiftRowN", "QS.RowLift.row_N"),
+           "alt": ("QS.Lib.RowLiftAltRowNEq", "QS.RowLiftAlt.row_N"),
+           "core": ("QS.Lib.RowLiftAltRowN", "QS.RowLiftAlt.row_N_core")}
 LIMIT = 1800
 TIME = "/usr/bin/time"
 TFMT = "TIME wall %e s, cpu %U+%S s, peak RSS %M KB"
@@ -76,7 +78,10 @@ def kernels(exp, jobs=1):
 
 def replay(name, which):
     exp = os.path.join(OUT, f"{name}.ndjson")
-    print(f"replay {name}.ndjson, {os.path.getsize(exp)} bytes, sha256 {sha(exp)}", flush=True)
+    import resource
+    soft = resource.getrlimit(resource.RLIMIT_AS)[0]
+    print(f"replay {name}.ndjson, {os.path.getsize(exp)} bytes, sha256 {sha(exp)}; address-space limit "
+          + ("none" if soft == resource.RLIM_INFINITY else f"{soft / 2 ** 30:.1f} GiB"), flush=True)
     cfgname, ks = kernels(exp)
     bad = 0
     for k in which or list(ks):
@@ -108,20 +113,20 @@ def replay(name, which):
     print(f"{name}: " + ("all kernels accept" if bad == 0 else f"{bad} kernel run(s) did not accept"))
 
 
-def tamper():
-    src = os.path.join(OUT, "alt.ndjson")
+def tamper(name):
+    src = os.path.join(OUT, f"{name}.ndjson")
     text = open(src).read()
-    # the only term of mult_N_1 (QS/Data/RowLiftCertN.lean): (-6, 4328521732)
+    # the only term of mult_N_1 / multA_N_1: (-6, 4328521732); the export stores each literal once
     lit = "4328521732"
     hits = [m.start() for m in re.finditer(r'(?<![0-9])' + lit + r'(?![0-9])', text)]
-    print(f"literal {lit}: {len(hits)} occurrence(s) in alt.ndjson")
+    print(f"literal {lit}: {len(hits)} occurrence(s) in {name}.ndjson")
     assert len(hits) == 1, hits[:5]
     i = hits[0]
     print("  context: " + text[max(0, i - 80):i + 40].replace("\n", " "))
     bad = text[:i] + str(int(lit) + 1) + text[i + len(lit):]
-    dst = os.path.join(OUT, "alt_wrong.ndjson")
+    dst = os.path.join(OUT, f"{name}_wrong.ndjson")
     open(dst, "w").write(bad)
-    print(f"wrote alt_wrong.ndjson, {os.path.getsize(dst)} bytes, sha256 {sha(dst)}")
+    print(f"wrote {name}_wrong.ndjson, {os.path.getsize(dst)} bytes, sha256 {sha(dst)}")
 
 
 if __name__ == "__main__":
@@ -131,4 +136,4 @@ if __name__ == "__main__":
     elif cmd == "replay":
         replay(sys.argv[2], sys.argv[3:])
     elif cmd == "tamper":
-        tamper()
+        tamper(sys.argv[2])
