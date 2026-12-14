@@ -16,9 +16,10 @@ cylindrical formula `curl B = (Δ*Ψ) K / R²` (X154, "Checks on the actual fill
 rotation is an angular orbit. These are the geometric inputs of M214's `RankOneGeometry`,
 with label `v` instead of the primitive.
 
-Open (named `sorry` lemmas, see `swarm/M224/result.md`):
-* `exists_signedLabel`: existence of the convergent label (X154's majorant argument).
-* `exists_signedSolid`: a small solid with its torus leaves and Boozer charts for both signs. -/
+Open (named `sorry` lemma, see `swarm/M224/result.md`): `exists_signedSolid`, a small solid
+with its torus leaves and Boozer charts for both signs. The existence of a signed label
+(`exists_signedLabel`) is proved in `ZeroMomentExampleMeridian` from the open meridian PDE
+lemma `exists_meridianLabel`. -/
 
 @[expose] public section
 
@@ -41,11 +42,6 @@ structure IsSignedLabel (W : Set E3) (v : E3 → ℝ) : Prop where
   critical : ∀ x ∈ Γ, fderiv ℝ v x = 0
   hessian : ∀ x ∈ Γ, ∀ w₁ w₂ : E3,
     fderiv ℝ (fderiv ℝ v) x w₁ w₂ = 2 * (inner ℝ x w₁ * inner ℝ x w₂ + w₁ 2 * w₂ 2)
-
-/-- **Open: X154 (87)–(89) at `k = 2`.** The unique formal solution
-`v = R + w`, `R = x² + y²`, of X154 (89) with `G = 8 (1 + x)²` converges (majorant series and
-the analytic implicit function theorem), and `v` composed with `(√q - 1, z)` is the label. -/
-theorem exists_signedLabel : ∃ (W : Set E3) (v : E3 → ℝ), IsSignedLabel W v := sorry
 
 /-- The topology of the label `v` on a small solid `W` with interval `(0, b)`. -/
 structure SignedSolid (v : E3 → ℝ) (W : Set E3) (b : ℝ) : Prop where

@@ -3,13 +3,16 @@ module
 public import QS.Statements.ZeroHessianMoments_witness
 import QS.Proofs.ZeroMomentExampleFilling
 import QS.Proofs.ZeroMomentExampleMoments
+import QS.Proofs.ZeroMomentExampleMeridian
 import QS.Proofs.FillingExampleCalculus
 import QS.Proofs.RotationExampleAction
 
 /-! Lane M224. The signed witnesses of 09 (`statements/ZeroHessianMoments.md`, Witnesses).
 
 The label `v` of X154 (87) at `k = 2` and the small solid with its leaf charts are the two open
-lemmas `exists_signedLabel` and `exists_signedSolid` (`QS.Proofs.ZeroMomentExampleLabel`).
+lemmas `exists_meridianLabel` (`QS.Proofs.ZeroMomentExampleMeridian`, the Grad–Shafranov
+problem in meridian coordinates; it gives `exists_signedLabel`) and `exists_signedSolid`
+(`QS.Proofs.ZeroMomentExampleLabel`).
 Everything else is proved: the equilibrium, filling, core data and rank-zero signature
 (`ZeroMomentExampleFilling`), the axis orbit (`ZeroMomentExampleCircle`) and the moment data at
 shear one (`ZeroMomentExampleMoments`). -/
