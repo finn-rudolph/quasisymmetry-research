@@ -1,11 +1,16 @@
 {
   "challenge_module": "QS.Tests.AngularDetChallenge",
-  "solution_module": "QS.Lib.AngularDetKrylov",
+  "solution_module": "QS.Lib.AngularDetOrder",
   "theorem_names": [
     "QS.AngularDet.firstFactor_firstRow",
     "QS.AngularDet.det_shiftedKrylov_ne_zero",
-    "QS.AngularDet.firstFactor_firstRow_eq_zero_iff"
+    "QS.AngularDet.firstFactor_firstRow_eq_zero_iff",
+    "QS.AngularDet.firstFactor_order"
   ],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
   "enable_nanoda": false
 }

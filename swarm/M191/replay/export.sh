@@ -12,7 +12,7 @@ mkdir -p "$out"
 abs=$(cd "$out" && pwd)
 roots=(Quot Quot.mk Quot.lift Quot.ind
   QS.AngularDet.firstFactor_firstRow QS.AngularDet.det_shiftedKrylov_ne_zero
-  QS.AngularDet.firstFactor_firstRow_eq_zero_iff
+  QS.AngularDet.firstFactor_firstRow_eq_zero_iff QS.AngularDet.firstFactor_order
   propext Quot.sound Classical.choice
   Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor
   Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce Nat String String.mk Char
@@ -20,9 +20,9 @@ roots=(Quot Quot.mk Quot.lift Quot.ind
 ch=lean-pressure/QS/Tests/AngularDetChallenge.lean
 cp swarm/M191/replay/AngularDetChallenge.lean "$ch"
 trap 'rm -f "$ch"' EXIT
-swarm/sw lean-pressure "$id" lake build QS.Lib.AngularDetKrylov QS.Tests.AngularDetChallenge >/dev/null
+swarm/sw lean-pressure "$id" lake build QS.Lib.AngularDetOrder QS.Tests.AngularDetChallenge >/dev/null
 for side in challenge solution; do
-  mod=QS.Lib.AngularDetKrylov; [ "$side" = challenge ] && mod=QS.Tests.AngularDetChallenge
+  mod=QS.Lib.AngularDetOrder; [ "$side" = challenge ] && mod=QS.Tests.AngularDetChallenge
   /usr/bin/time -f "$side export: wall %e s, user %U s, max RSS %M KB" \
     swarm/sw lean-pressure "$id" lake env leanexport "$mod" -- "${roots[@]}" > "$abs/$side.raw"
   grep -v '^\[sw\]' "$abs/$side.raw" > "$abs/$side.export"; rm -f "$abs/$side.raw"
