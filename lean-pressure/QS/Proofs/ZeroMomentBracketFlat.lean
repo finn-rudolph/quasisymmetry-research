@@ -44,7 +44,7 @@ theorem exists_cubic_bounds {x : E3} (hx : x ∈ Γ) :
   dsimp only at hest
   obtain ⟨W, hWo, hΓW, hWU, C, hC, hb⟩ := hest
   have hBc : ContinuousAt (fun z => ‖B z‖) x :=
-    (differentiableAt_of_contDiffOn' hE hE.field_smooth hxU).continuousAt.norm
+    (differentiableAt_of_equilibrium hE hE.field_smooth hxU).continuousAt.norm
   have hBx : ‖B x‖ = 1 := IsAxisParam.norm_field H.unit hx
   have hnear : ∀ᶠ y in 𝓝 x, (1 : ℝ) / 2 < ‖B y‖ :=
     hBc.eventually (lt_mem_nhds (by show (1 : ℝ) / 2 < ‖B x‖; rw [hBx]; norm_num))
@@ -102,11 +102,11 @@ theorem bracket_flat {x : E3} (hx : x ∈ Γ) :
   obtain ⟨hρ1, hρ2⟩ := cubic_vec hE.isOpen hxU (contDiffOn_curvatureDefect hE) hW hC
     fun y hy => (hb y hy).2
   have hTd : DifferentiableAt ℝ (fieldTangent B) x :=
-    differentiableAt_of_contDiffOn' hE (contDiffOn_fieldTangent hE) hxU
+    differentiableAt_of_equilibrium hE (contDiffOn_fieldTangent hE) hxU
   have hDT : DifferentiableAt ℝ (fderiv ℝ (fieldTangent B)) x :=
-    differentiableAt_fderiv_of_contDiffOn hE (contDiffOn_fieldTangent hE) hxU
+    differentiableAt_fderiv_of_equilibrium hE (contDiffOn_fieldTangent hE) hxU
   have hgd : DifferentiableAt ℝ (gradient (logStrength B)) x :=
-    differentiableAt_of_contDiffOn' hE (contDiffOn_gradient_logStrength hE) hxU
+    differentiableAt_of_equilibrium hE (contDiffOn_gradient_logStrength hE) hxU
   have t1 := FlatTwo.cross_right hTd (FlatTwo.gradient hξ2)
   have t2 := FlatTwo.smul hξ1 (differentiableAt_cross hTd hgd)
   have t3 := FlatTwo.cross_right hTd (FlatTwo.clm_apply_left hρ2 hTd)

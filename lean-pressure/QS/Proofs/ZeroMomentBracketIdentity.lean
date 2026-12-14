@@ -101,11 +101,11 @@ section Equilibrium
 variable (hE : IsEquilibrium U B p)
 include hE
 
-theorem differentiableAt_of_contDiffOn' {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+theorem differentiableAt_of_equilibrium {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {h : E3 → F} (hh : ContDiffOn ℝ ∞ h U) {z : E3} (hz : z ∈ U) : DifferentiableAt ℝ h z :=
   (hh.contDiffAt (hE.isOpen.mem_nhds hz)).differentiableAt (by simp)
 
-theorem differentiableAt_fderiv_of_contDiffOn {F : Type*} [NormedAddCommGroup F]
+theorem differentiableAt_fderiv_of_equilibrium {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {h : E3 → F} (hh : ContDiffOn ℝ ∞ h U) {z : E3} (hz : z ∈ U) :
     DifferentiableAt ℝ (fderiv ℝ h) z :=
   ((hh.contDiffAt (hE.isOpen.mem_nhds hz)).fderiv_right (m := 1) (by simp)).differentiableAt
@@ -129,7 +129,7 @@ theorem contDiffOn_curvatureDefect : ContDiffOn ℝ ∞ (curvatureDefect B) U :=
 /-- `⟨DT v, T⟩ = 0`, since `|T| = 1` on `U`. -/
 theorem inner_fderiv_fieldTangent {z : E3} (hz : z ∈ U) (v : E3) :
     inner ℝ (fderiv ℝ (fieldTangent B) z v) (fieldTangent B z) = 0 := by
-  have hT := differentiableAt_of_contDiffOn' hE (contDiffOn_fieldTangent hE) hz
+  have hT := differentiableAt_of_equilibrium hE (contDiffOn_fieldTangent hE) hz
   have h := hT.hasFDerivAt.norm_sq
   have he : (fun y => ‖fieldTangent B y‖ ^ 2) =ᶠ[𝓝 z] fun _ => (1 : ℝ) := by
     filter_upwards [hE.isOpen.mem_nhds hz] with y hy
@@ -145,13 +145,13 @@ theorem inner_fderiv_fieldTangent {z : E3} (hz : z ∈ U) (v : E3) :
 /-- `df = |B|⁻¹ d|B|`. -/
 theorem fderiv_logStrength {z : E3} (hz : z ∈ U) :
     fderiv ℝ (logStrength B) z = ‖B z‖⁻¹ • fderiv ℝ (fun y => ‖B y‖) z :=
-  ((differentiableAt_of_contDiffOn' hE (contDiffOn_norm_field hE) hz).hasFDerivAt.log
+  ((differentiableAt_of_equilibrium hE (contDiffOn_norm_field hE) hz).hasFDerivAt.log
     (norm_ne_zero_iff.2 (hE.nonzero z hz))).fderiv
 
 /-- `dF = 2|B| d|B|` for `F = |B|²`. -/
 theorem fderiv_strengthSq_norm {z : E3} (hz : z ∈ U) (w : E3) :
     fderiv ℝ (strengthSq B) z w = 2 * ‖B z‖ * fderiv ℝ (fun y => ‖B y‖) z w := by
-  have hn := (differentiableAt_of_contDiffOn' hE (contDiffOn_norm_field hE) hz).hasFDerivAt
+  have hn := (differentiableAt_of_equilibrium hE (contDiffOn_norm_field hE) hz).hasFDerivAt
   have hF : HasFDerivAt (strengthSq B)
       (‖B z‖ • fderiv ℝ (fun y => ‖B y‖) z + ‖B z‖ • fderiv ℝ (fun y => ‖B y‖) z) z := by
     have h := hn.mul hn
@@ -173,8 +173,8 @@ theorem tangentLog_eq {z : E3} (hz : z ∈ U) :
 /-- `div T = -ξ`, from `div B = 0`. -/
 theorem divergence_fieldTangent {z : E3} (hz : z ∈ U) :
     divergence (fieldTangent B) z = -tangentLog B z := by
-  have hB := differentiableAt_of_contDiffOn' hE hE.field_smooth hz
-  have hn := differentiableAt_of_contDiffOn' hE (contDiffOn_norm_field hE) hz
+  have hB := differentiableAt_of_equilibrium hE hE.field_smooth hz
+  have hn := differentiableAt_of_equilibrium hE (contDiffOn_norm_field hE) hz
   have hmz : ‖B z‖ ≠ 0 := norm_ne_zero_iff.2 (hE.nonzero z hz)
   have hninv : HasFDerivAt (fun y => ‖B y‖⁻¹)
       ((-(‖B z‖ ^ 2)⁻¹) • fderiv ℝ (fun y => ‖B y‖) z) z :=
@@ -197,15 +197,15 @@ theorem bracket_eq {z : E3} (hz : z ∈ U) :
   set f := logStrength B with hfdef
   set g := gradient f with hgdef
   set ρ := curvatureDefect B with hρdef
-  have hTd : DifferentiableAt ℝ T z := differentiableAt_of_contDiffOn' hE (contDiffOn_fieldTangent hE) hz
+  have hTd : DifferentiableAt ℝ T z := differentiableAt_of_equilibrium hE (contDiffOn_fieldTangent hE) hz
   have hκd : DifferentiableAt ℝ (fieldCurvature B) z :=
-    differentiableAt_of_contDiffOn' hE (contDiffOn_fieldCurvature hE) hz
+    differentiableAt_of_equilibrium hE (contDiffOn_fieldCurvature hE) hz
   have hgd : DifferentiableAt ℝ g z :=
-    differentiableAt_of_contDiffOn' hE (contDiffOn_gradient_logStrength hE) hz
+    differentiableAt_of_equilibrium hE (contDiffOn_gradient_logStrength hE) hz
   have hρd : DifferentiableAt ℝ ρ z :=
-    differentiableAt_of_contDiffOn' hE (contDiffOn_curvatureDefect hE) hz
+    differentiableAt_of_equilibrium hE (contDiffOn_curvatureDefect hE) hz
   have hDf : DifferentiableAt ℝ (fderiv ℝ f) z :=
-    differentiableAt_fderiv_of_contDiffOn hE (contDiffOn_logStrength hE) hz
+    differentiableAt_fderiv_of_equilibrium hE (contDiffOn_logStrength hE) hz
   have hfz : ContDiffAt ℝ ∞ f z := (contDiffOn_logStrength hE).contDiffAt (hE.isOpen.mem_nhds hz)
   -- `κ = g + ρ`
   have hκ : fieldCurvature B = fun y => g y + ρ y := by
@@ -248,7 +248,7 @@ theorem bracket_eq {z : E3} (hz : z ∈ U) :
 theorem curvatureDefect_eq {z : E3} (hz : z ∈ U) :
     curvatureDefect B z =
       (strengthSq B z)⁻¹ • gradient p z - tangentLog B z • fieldTangent B z := by
-  have hB := differentiableAt_of_contDiffOn' hE hE.field_smooth hz
+  have hB := differentiableAt_of_equilibrium hE hE.field_smooth hz
   have h0 := hE.nonzero z hz
   have hn : ‖B z‖ ≠ 0 := norm_ne_zero_iff.2 h0
   apply ext_inner_right ℝ
