@@ -78,7 +78,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–06, 08 and 31. Witnesses 01–04, 08, 10, 41 (two) and 43 proved.
-  Ordinary check PASS, 7,137 declarations on a00e314. Six-kernel checks
+  Ordinary check PASS, 7,262 declarations on 5f7602b. Six-kernel checks
   passed 01–06, 08, 31 and all nine witnesses so far. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
@@ -136,13 +136,15 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - M206 merged 2f15254. 02–04 witnesses proved. Reuse RotationExample
   modules for later witnesses, particularly 05 and 06.
 
-- M212 merged 0fc3ace. Periodic moments 10 has four remaining tasks,
+- M212 merged 0fc3ace. Periodic moments 10 has three remaining tasks,
   see M212/REVIEW on orders, the power rule and §3. Keep the finite
-  generation hypothesis in the auxiliary power rule. M218 for the pole,
+  generation hypothesis in the auxiliary power rule. M218 proved pole existence,
   M219 for the coefficient equations of §3, M221 for the power rule,
   M222 for the differential order in §2. M223 has the 31 witness.
 
-- M209 finished at 6231192. All measurements complete. Integration pending after X181.
+- M209 merged cba6e5b with M218. Keep only PressureFastKey in the
+  default build as the quartic proof uses all M205 intermediate checks.
+  The 53 s single-evaluation test is reproducible under swarm/M209/bench.
 
 - X179 merged f922551. 15-file blind packet matched, 5,260 declarations
   checked. X179 review gives controls for the witnesses to 24–26.
@@ -170,7 +172,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M220 started 2026-12-14 10:03 EST. Opus xhigh, 12-13, 5 GB, 5 h, worktree. reducing the cost of the quartic proofs. Optimize the M213 checks. Use cluster measurements for the large cases.
 
-- M218 finished at e805fc5. Pole existence proved. Integration pending.
+- M218 merged cba6e5b. Pole and general order-extension lemmas proved,
+  triviality on algebraic elements and coordinate helpers available to M219,
+  M221 and M222. Combined check on 5f7602b passed in job 33069798.
 
 - M214 started 2026-12-14 10:45 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. examples for the action and the two singular ranks. Prove the witnesses for 05–07.
 
@@ -281,8 +285,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   with 4 million heartbeats (232 s, 27.8 GiB). M213/full_check 33064148
   passed 3a5e111 + patch with 42.44 GiB peak. Shipped the four built
   modules and logs, exact stage hashes confirmed at 7e428fb.
-  M209 has requests in the worktree JOBS, copied to main. Preserve
-  the main JOBS when integrating that branch.
+  Prior requests integrated. The warm cluster cache for new integrated
+  builds is out/ORCH/checkX181/run-33068069-1/project/lean-pressure.
+  Stopped the duplicate local X181 check after the cluster passed.
   On scratch (`~/orcd/scratch/orch/`): `lean_X134f` (the base Lean build cache), `mhd` (the
   checkout), `mhd_m85a`, `mhd_m85c`, `final_tmp`, `out`, `gpool`, `in`. In home: `~/lean/final_dc8f180/`,
   `~/lean/mathlib_base` (home quota 195 GB, 1M files; about 65 GB, 407k used).
