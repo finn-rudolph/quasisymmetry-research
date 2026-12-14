@@ -16,10 +16,10 @@ cylindrical formula `curl B = (Δ*Ψ) K / R²` (X154, "Checks on the actual fill
 rotation is an angular orbit. These are the geometric inputs of M214's `RankOneGeometry`,
 with label `v` instead of the primitive.
 
-Open (named `sorry` lemma, see `swarm/M224/result.md`): `exists_signedSolid`, a small solid
-with its torus leaves and Boozer charts for both signs. The existence of a signed label
-(`exists_signedLabel`) is proved in `ZeroMomentExampleMeridian` from the open meridian PDE
-lemma `exists_meridianLabel`. -/
+No `sorry` here. A signed label (`exists_signedLabel`) comes from the open meridian PDE lemma
+`exists_meridianLabel` (`ZeroMomentExampleMeridian`). The small solid and its charts
+(`IsMeridianLabel.exists_signedSolid`) come from the Taylor star data and the two open chart lemmas
+`exists_meridianChart_of_star` and `exists_signedCharts_of_star` (`ZeroMomentExampleStar`). -/
 
 @[expose] public section
 
@@ -63,15 +63,5 @@ def SignedCharts (v : E3 → ℝ) (W : Set E3) (b ε : ℝ) : Prop :=
   ∀ t ∈ Set.Ioo 0 b, ∃ (X : ℝ × ℝ → E3) (M N : ℤ) (c : ℝ → ℝ) (ε₀ : ℝ),
     IsPrimitiveRepresentation (leaf (W \ Γ) v t) (rankOneField fun x => ε * v x ^ 2) v X M N c ∧
     (ε₀ = 1 ∨ ε₀ = -1) ∧ HasAngularOrbit (rotatePoint 0 north) (cross north) X M N ε₀
-
-/-- **Open: the small solid and its Boozer charts.** The Hessian of `v` on `Γ` is positive on
-the normal planes, so small sublevels of `v` are solid tori of revolution with torus leaves
-(Morse lemma with parameters along `Γ`, as M214's `meridian_*`). On each leaf the rotational
-field has an equivariant chart with constant rows (M214's `rotChart_*`). The strength
-`(1 + 4 v² |∇v|²)/R²` differs at the inner and outer midplane points of a small leaf, which
-gives the primitive phase. -/
-theorem exists_signedSolid {W₀ : Set E3} {v : E3 → ℝ} (h : IsSignedLabel W₀ v) :
-    ∃ (W : Set E3) (b : ℝ), W ⊆ W₀ ∧ SignedSolid v W b ∧
-      ∀ ε : ℝ, (ε = 1 ∨ ε = -1) → SignedCharts v W b ε := sorry
 
 end QS.ZeroMomentExample
