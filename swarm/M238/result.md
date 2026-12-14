@@ -16,22 +16,27 @@ not use statement 41 (`AngularRigidity`). The nonconstant waveform hypothesis is
 theorem PreferredPlane_meridian {Ω : Set (ℝ × ℝ)} {σ : ℝ × ℝ → ℝ} {t : ℝ} (hΩ : IsOpen Ω)
     (h0 : (0 : ℝ × ℝ) ∉ Ω) (hσ : ContDiffOn ℝ 1 σ Ω)
     (hreg : ∀ w ∈ Ω, σ w = t → fderiv ℝ σ w ≠ 0)
+    (hconn : IsConnected {w | w ∈ Ω ∧ σ w = t})
     (hcpt : IsCompact (insert 0 {w | w ∈ Ω ∧ σ w ≤ t}))
     (hnhds : insert 0 {w | w ∈ Ω ∧ σ w ≤ t} ∈ nhds (0 : ℝ × ℝ)) :
     ∃ h : ℝ → ℝ × ℝ, Continuous h ∧ h (2 * π) = h 0 ∧ (∀ v, h v ∈ Ω ∧ σ (h v) = t) ∧
       (HasWinding h 1 ∨ HasWinding h (-1))
 ```
 
-This is pure planar topology with no reference to the filling. In words: if a regular level curve bounds a compact
-sublevel region that has the origin as an interior point, then it carries a closed loop winding ±1 about the
-origin.
+This is pure planar topology with no reference to the filling. In words: if a connected regular level curve bounds
+a compact sublevel region that has the origin as an interior point, then it carries a closed loop winding ±1 about
+the origin.
 
 **Why it is true.**
 - R = {0} ∪ {σ ≤ t} is compact and 0 is an interior point.
 - Points with σ < t are interior. Regularity shows that every point of the level set L = {σ = t} is a boundary
-  point. So ∂R = L, and L is a compact regular C¹ curve, i.e. finitely many C¹ Jordan curves.
-- The oriented boundary of R winds once about the interior point 0. So some component has nonzero winding, and a
-  Jordan curve winds 0 or ±1 about a point off it.
+  point. So ∂R = L.
+- L is a compact connected regular C¹ curve, i.e. one C¹ Jordan curve.
+- It bounds R, which contains 0 in its interior, so it winds ±1 about 0. This is the winding part of the Jordan
+  curve theorem.
+
+The connectivity hypothesis is not needed for the truth of the lemma. Without it, some component of L winds ±1.
+It is supplied because it makes the lemma weaker.
 
 **Why it is open.** Mathlib has no classification of compact 1-manifolds, no Jordan curve theorem, and no
 argument principle or degree theory for such boundaries. Building them was not feasible in the time.
@@ -44,7 +49,9 @@ argument principle or degree theory for such boundaries. Building them was not f
      - **compactness:** {0} ∪ {σ ≤ t} is the core projection of `inside U Γ s t` cut by the closed half-plane. This
        uses the `enclosed` field, offAxis below, and the fact that the half-plane meets Γ only at φ 0;
      - **neighbourhood:** Γ ⊆ interior (inside t);
-     - **regularity:** s is rotation invariant, so ∇s ⊥ e × d on the half-plane, and ∇s ≠ 0.
+     - **regularity:** s is rotation invariant, so ∇s ⊥ e × d on the half-plane, and ∇s ≠ 0;
+     - **connectivity:** L is the core projection of the connected leaf, because every rotation orbit meets the
+       open half-plane (`PreferredRot_toHalfPlane`, using offAxis).
    - The result is a closed loop on the leaf S_t whose core winding is ±1.
 2. `PreferredRep_main` lifts that loop through any chart X. This gives a k₁ + b k₂ = ±1, so the core windings
    (k₁, k₂) are coprime. With `M p = N q`, `p k₁ + q k₂ = 0` and `p n₁ + q n₂ = 1`, this forces
@@ -102,10 +109,10 @@ None.
 - Without the nonconstant waveform the step M p = N q fails, and with it the identification (k₁, k₂) = ±(M, -N).
 - Fields of `IsAngularFilling` that are used:
   - `axis`, `equilibrium.nonzero`, `enclosed` (at the given level only), `angular`;
-  - from `label`: `isOpen`, `image_eq`, `smooth`, `regular`, `tangent`.
+  - from `label`: `isOpen`, `image_eq`, `smooth`, `regular`, `tangent`, `connected`.
 
-  Not used: `solid`, `shrinking`, and the label's `compact`, `connected` and `pressure` fields. The leaf's
-  topology enters only through the representation's chart.
+  Not used: `solid`, `shrinking`, and the label's `compact` and `pressure` fields. Only the planar lemma's
+  connectivity hypothesis uses `connected`, and that hypothesis is dispensable.
 - Reusable lemmas, all non-public in this file and stated for general data:
   - `PreferredChart_covering`, `PreferredChart_lift`: a periodic chart of a leaf is a covering, with path lifting;
   - `PreferredArgument_exists`, `PreferredArgument_winding`: arguments and windings of doubly periodic maps;

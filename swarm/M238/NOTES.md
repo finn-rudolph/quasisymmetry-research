@@ -1,4 +1,4 @@
-STATUS 16:20 | now: PreferredHelicity.proof proved except one named lemma of planar topology (PreferredPlane_meridian) | since last: PreferredLeaf_meridian proved from the label on the meridian half-plane; check.sh PASS | next: result.md, commit, sync
+STATUS 16:45 | now: PreferredHelicity.proof proved except one named lemma of planar topology (PreferredPlane_meridian) | since last: PreferredLeaf_meridian proved from the label on the meridian half-plane; level curve shown connected; result.md written | next: final check.sh, commit, sync
 
 # M238 notes
 
@@ -7,9 +7,9 @@ Target: `lean-pressure/QS/Proofs/PreferredHelicity.lean`, `QS.PreferredHelicity.
 ## State
 
 `QS.PreferredHelicity.proof` depends on one `sorry`: `QS.PreferredPlane_meridian`. This is a
-statement of planar topology with no reference to the filling: a regular level curve of `σ` that
-bounds a compact sublevel region around the origin carries a closed loop winding ±1 about the
-origin. Everything else is proved.
+statement of planar topology with no reference to the filling: a connected regular level curve of
+`σ` that bounds a compact sublevel region around the origin carries a closed loop winding ±1 about
+the origin. Everything else is proved.
 
 ## Route (as implemented)
 
@@ -36,6 +36,8 @@ For one leaf S = S_t and one primitive representation (X, M, N, b):
      misses the rotation line on `inside` (offAxis) and meets Γ only at φ 0.
    - Neighbourhood: Γ ⊆ interior (inside t).
    - Regularity: s is rotation invariant, so ∇s ⊥ e × d on the half-plane, and ∇s ≠ 0.
+   - Connectivity: L = core projection of the connected leaf (`PreferredRot_toHalfPlane`: every orbit meets
+     the open half-plane).
 6. `PreferredInt_main`: (k₁, k₂) = ±(M, -N) and the winding matrix of (W_e, Z) is unimodular.
 7. Existence: re-mark by G = D⁻¹ diag(-1, 1) (`PreferredChart_remark`), and take f = ±e by the sign of
    B(o + r d)·(e × d) (`PreferredAxis_field`: B is tangent to the circle and nonzero). The hypotheses are

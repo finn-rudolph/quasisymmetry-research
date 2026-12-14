@@ -33,12 +33,13 @@ open Real
 
 /-! ### Topological input -/
 
-/-- **Open.** Planar topology: a regular level curve of `σ` that bounds a compact sublevel region
-around the origin carries a closed loop winding once about the origin. Here `Ω` is the open
-domain of `σ`, not containing the origin. -/
+/-- **Open.** Planar topology: a connected regular level curve of `σ` that bounds a compact
+sublevel region around the origin carries a closed loop winding once about the origin. Here `Ω`
+is the open domain of `σ`, not containing the origin. -/
 theorem PreferredPlane_meridian {Ω : Set (ℝ × ℝ)} {σ : ℝ × ℝ → ℝ} {t : ℝ} (hΩ : IsOpen Ω)
     (h0 : (0 : ℝ × ℝ) ∉ Ω) (hσ : ContDiffOn ℝ 1 σ Ω)
     (hreg : ∀ w ∈ Ω, σ w = t → fderiv ℝ σ w ≠ 0)
+    (hconn : IsConnected {w | w ∈ Ω ∧ σ w = t})
     (hcpt : IsCompact (insert 0 {w | w ∈ Ω ∧ σ w ≤ t}))
     (hnhds : insert 0 {w | w ∈ Ω ∧ σ w ≤ t} ∈ nhds (0 : ℝ × ℝ)) :
     ∃ h : ℝ → ℝ × ℝ, Continuous h ∧ h (2 * π) = h 0 ∧ (∀ v, h v ∈ Ω ∧ σ (h v) = t) ∧
@@ -786,6 +787,35 @@ theorem PreferredMeridian_core {o e d : E3} (he : ‖e‖ = 1) (hd : ‖d‖ = 1
   simp only [coreProjection, hy, hin, hn]
   ext <;> simp
 
+/-- Every rotation orbit off the line meets the open meridian half-plane through `d`. -/
+theorem PreferredRot_toHalfPlane {o e d : E3} (he : ‖e‖ = 1) (hde : inner ℝ d e = 0) {x : E3}
+    (hx : azimuthProjection o e d x ≠ 0) :
+    ∃ v : ℝ, 0 < (azimuthProjection o e d (rotatePoint o e v x)).1 ∧
+      (azimuthProjection o e d (rotatePoint o e v x)).2 = 0 := by
+  have key : ∀ a b : ℝ, (a, b) ≠ 0 →
+      ∃ v : ℝ, 0 < cos v * a - sin v * b ∧ sin v * a + cos v * b = 0 := by
+    intro a b hab
+    set z : ℂ := ⟨a, b⟩ with hz'
+    have hz : z ≠ 0 := by
+      intro h
+      apply hab
+      have h1 : a = 0 := by simpa [z] using congrArg Complex.re h
+      have h2 : b = 0 := by simpa [z] using congrArg Complex.im h
+      exact Prod.ext h1 h2
+    have hρ : 0 < ‖z‖ := norm_pos_iff.2 hz
+    have ha : a = ‖z‖ * cos (Complex.arg z) := (Complex.norm_mul_cos_arg z).symm
+    have hb : b = ‖z‖ * sin (Complex.arg z) := (Complex.norm_mul_sin_arg z).symm
+    refine ⟨-Complex.arg z, ?_, ?_⟩
+    · have e1 : cos (-Complex.arg z) * a - sin (-Complex.arg z) * b = ‖z‖ := by
+        rw [cos_neg, sin_neg, ha, hb]
+        linear_combination ‖z‖ * sin_sq_add_cos_sq (Complex.arg z)
+      rw [e1]; exact hρ
+    · rw [cos_neg, sin_neg, ha, hb]; ring
+  obtain ⟨v, h1, h2⟩ := key (azimuthProjection o e d x).1 (azimuthProjection o e d x).2
+    (by rwa [Prod.mk.eta])
+  exact ⟨v, by rw [PreferredRot_azimuth he hde]; exact h1,
+    by rw [PreferredRot_azimuth he hde]; exact h2⟩
+
 /-- The leaf carries a meridian: the planar lemma applied to the label on the meridian
 half-plane. The half-plane meets the circle only at `o + r d`, misses the rotation line on
 `inside`, and the label is regular there because its gradient is normal to the rotation. -/
@@ -956,7 +986,34 @@ theorem PreferredLeaf_meridian : ∀ (U Γ : Set E3) (B : E3 → E3) (p s : E3 �
     rcases interior_subset hwin with hwΓ | ⟨hwV, hwt⟩
     · exact Or.inl (hφΓ w hpos hwΓ)
     · exact Or.inr ⟨⟨hpos, hwV⟩, hwt⟩
-  obtain ⟨h, hhc, hh2π, hhΩ, hwind⟩ := PreferredPlane_meridian hΩo h0Ω hσd hreg hcpt hnhds
+  -- the level curve is the core projection of the leaf, hence connected
+  have hLeq : coreProjection o e r '' leaf V s t = {w | w ∈ Ω ∧ σ w = t} := by
+    ext w
+    constructor
+    · rintro ⟨x, hxS, rfl⟩
+      have hxaz := PreferredLeaf_offAxis U Γ B p s I hF o e r hΓ hR t ht d hd hde x hxS
+      obtain ⟨v, hv1, hv2⟩ := PreferredRot_toHalfPlane he hde hxaz
+      set y := rotatePoint o e v x with hy
+      have hyS : y ∈ leaf V s t := by
+        have h := (hR v).2.2 t ht
+        rw [← h]; exact ⟨x, hxS, rfl⟩
+      have hy2 : inner ℝ (y - o) (cross e d) = 0 := hv2
+      have hy1 : 0 < inner ℝ (y - o) d := hv1
+      have hyφ := hdecomp y hy2
+      have hpos : 0 < r + (inner ℝ (y - o) d - r) := by linarith
+      rw [← PreferredRot_core he r v x, ← hy, ← hyφ,
+        hcore (inner ℝ (y - o) d - r, inner ℝ (y - o) e) hpos]
+      refine ⟨⟨hpos, ?_⟩, ?_⟩
+      · rw [hyφ]; exact hyS.1
+      · show s (φ _) = t
+        rw [hyφ]; exact hyS.2
+    · rintro ⟨⟨hpos, hwV⟩, hwt⟩
+      exact ⟨φ w, ⟨hwV, hwt⟩, hcore w hpos⟩
+  have hconn : IsConnected {w | w ∈ Ω ∧ σ w = t} := by
+    rw [← hLeq]
+    exact (hF.label.connected t ht).image _ (PreferredCore_continuous o e r).continuousOn
+  obtain ⟨h, hhc, hh2π, hhΩ, hwind⟩ :=
+    PreferredPlane_meridian hΩo h0Ω hσd hreg hconn hcpt hnhds
   have hback : (fun v => coreProjection o e r (φ (h v))) = h :=
     funext fun v => hcore (h v) (hhΩ v).1.1
   refine ⟨fun v => φ (h v), hφc.comp hhc, fun v => ⟨(hhΩ v).1.2, (hhΩ v).2⟩,
