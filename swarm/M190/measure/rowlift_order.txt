@@ -1,0 +1,16 @@
+  StepsQ2   elapsed 3.99 s user 3.44 s maxrss 1367376 KB
+  StepsQ2   elapsed 4.26 s user 3.52 s maxrss 1365064 KB
+V StepsQ2   elapsed 4.38 s user 3.54 s maxrss 1368220 KB
+V StepsQ2   elapsed 4.19 s user 3.52 s maxrss 1371600 KB
+  StepsM    elapsed 3.96 s user 3.20 s maxrss 1448296 KB
+  StepsM    elapsed 4.39 s user 3.23 s maxrss 1444000 KB
+V StepsM    elapsed 3.97 s user 3.18 s maxrss 1451220 KB
+V StepsM    elapsed 4.22 s user 3.18 s maxrss 1448496 KB
+  RowM      elapsed 7.25 s user 5.43 s maxrss 1704856 KB
+  RowM      elapsed 6.97 s user 5.39 s maxrss 1706904 KB
+V RowM      elapsed 6.75 s user 5.33 s maxrss 1700672 KB
+V RowM      elapsed 6.66 s user 5.31 s maxrss 1701876 KB
+  RowN      elapsed 22.43 s user 17.39 s maxrss 2989528 KB
+  RowN      elapsed 21.74 s user 17.53 s maxrss 2990280 KB
+V RowN      elapsed 21.04 s user 17.24 s maxrss 2980748 KB
+V RowN      elapsed 20.12 s user 17.03 s maxrss 2992024 KB

@@ -1,4 +1,4 @@
-STATUS 00:52 | now: terminal projection lemma for the actual forms (Euler homogeneity), then result.md | since last: DiskTerminal (general m, table m=2..5, Riccati (3)), reduced-row M second-pair increment = X152 REVIEW formula, checker port; all build, check.sh PASS | next: result.md. BLOCKED: no project Python (.venv missing in sandbox, swarm/sw run fails); a Lean-side generator was denied by the permission mode, so no certificate data for the kernel replay
+STATUS 01:28 | now: block-size study on row N, then result.md | since last: Python available (ORCH 00:47); generator gen/rowlift_cert.py; reduced rows C, M, N of X151 kernel-checked as guarded eliminations (row_C/M/N, deeff70); replay by nanoda, con-leche, con-ron, leanchecker(-paranoid) all accept row_N; tampered export rejected; low-64-bit order test: no effect; check.sh PASS | next: blocks 64/256/1024 for N, result.md. lean4lean blocked (olean header mismatch)
 # M190 notes (pilot G, companion 19)
 
 Done (lean-pressure, committed):
@@ -13,5 +13,16 @@ Measurements (standalone `lake env /usr/bin/time lean <file>`, warm Mathlib, 4 G
 - scratch/M190_base (import + #print axioms) 1.14-1.27 s, 1.12 GB; reuse m=5 expansion 2.0 s; direct 3.1 s.
 - wrong table entry (sign of 9d in ΔQ4) fails at ring; correct copy compiles (1.3 s each).
 - check.sh 20.8 s, peak 3.27 GB.
-Blocked: certificate data (raw rows Q2..C43, reduced C/M/N) needs a generator. swarm/M190/draft_DiskRecurrence.lean.txt
+01:00-01:28 (after ORCH 00:47: project Python present):
+- gen/rowlift_cert.py -> QS/Lib/RowLift*.lean (18 files, 3.6 MB). Unreduced integer jets J(l,j), multipliers,
+  guard multipliers by exact division. Lean: deriv_*/supp_* (checkDeriv, suppOk), sum_C/M/N (checkSum),
+  row_C/M/N semantic (any CommRing + Derivation with the rates, constants, guards). Added
+  CertDeriv.checkDeriv_sound_supp (hz only for variables occurring in P) so the chain top may move.
+- standalone (measure/rowlift_natural.txt): RowN 23 s, 2.9 GB (kernel 22.1 s; bridge 0.3 s); RowM 6.5 s;
+  RowC 1.8 s; CertN data 9.5 s; StepsQ2 4.1 s (deriv checks 0.09/0.24/1.05/2.26 s).
+- order natural vs varied (low 64 bits 3998 vs 6964 distinct of 23513 codes): no effect (measure/rowlift_order.txt).
+- replay (measure/replay.txt): nanoda 19.9 s, con-leche 40 s, con-ron 42 s (3.77 GB), leanchecker 26 s,
+  paranoid 38 s on row_N; tampered sum_C export rejected by nanoda and con-leche. lean4lean: olean header mismatch.
+- controls (measure/M190_rowlift_wrong.lean): bumped jet / guard coefficient -> decide false; actual compile.
+Earlier block: certificate data (raw rows Q2..C43, reduced C/M/N) needs a generator (resolved above). swarm/M190/draft_DiskRecurrence.lean.txt
 is an unbuilt draft port of cartesian.py (not compiled; string API fixes pending).
