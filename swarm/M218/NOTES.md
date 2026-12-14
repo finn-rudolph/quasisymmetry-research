@@ -1,4 +1,4 @@
-STATUS 10:55 | now: extra general helpers (intermediate-field wrapper, triviality on algebraic elements) | since last: exists_order_pole PROVED; general extension of ℚ-orders along any field hom PROVED; check.sh PASS on dbba759 | next: helpers, final check, result.md
+STATUS 11:08 | now: done, finishing | since last: final check.sh PASS on 1f18a66; added bridge (orders as valuations, triviality on algebraic elements), intermediate-field extension, order part of exists_puiseux_order; result.md written | next: none (lane complete)
 
 # M218 notes
 
@@ -25,6 +25,9 @@ Pitfall (module system): `Localization.AtPrime I` for `I` an ideal of `MvPolynom
 `O : ValuationSubring` fails to unify the `CommSemiring` instances (`AddMonoidAlgebra.mul'` not
 exposed). Fix: state the localization step for an abstract local ring `O`
 (`exists_valuationSubring_mvPolynomial`) and avoid type ascriptions on `IsLocalization.lift`.
+
+Done (commits 3de9d68, 1f18a66): `MomentFieldValuationBridge.lean`, `MomentFieldValuationCoords.lean`,
+`exists_isOrder_extend_of_intermediateField`. Final check.sh PASS (exit 0) on 1f18a66. See result.md.
 
 Plan (done) for the general extension (K/M arbitrary): transcendence basis B of K/M, R = O_M[B]
 localized at the prime I = ker(O_M[B] → κ[B]); Chevalley for R; a polynomial with a unit
