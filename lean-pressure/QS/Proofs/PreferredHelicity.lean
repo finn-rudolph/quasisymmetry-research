@@ -112,13 +112,91 @@ theorem PreferredWinding_unique {h : ℝ → ℝ × ℝ} {k k' : ℤ} (hk : HasW
   have : (k : ℝ) * (2 * π) = (k' : ℝ) * (2 * π) := by linarith
   exact_mod_cast mul_right_cancel₀ (by positivity : (2 * π) ≠ 0) this
 
+/-- A continuous function on the plane with values in `2πℤ` is constant. -/
+theorem PreferredLattice_const {D : ℝ × ℝ → ℝ} (hD : Continuous D)
+    (hint : ∀ u, ∃ k : ℤ, D u = k * (2 * π)) (u : ℝ × ℝ) : D u = D 0 := by
+  have h := PreferredAngle_const (f := fun τ : ℝ => D (τ • u)) zero_le_one
+    (hD.comp (continuous_id.smul continuous_const)).continuousOn (fun v _ => hint _)
+  simpa using h
+
+/-- A constant increment along `w` gives integral multiples along `ℤ w`. -/
+theorem PreferredLattice_step {A : ℝ × ℝ → ℝ} {w : ℝ × ℝ} {k : ℝ}
+    (h : ∀ u, A (u + w) = A u + k) (a : ℤ) : ∀ u : ℝ × ℝ, A (u + (a : ℝ) • w) = A u + a * k := by
+  refine Int.induction_on a (fun u => by simp) (fun n ih u => ?_) (fun n ih u => ?_)
+  · have h1 := h (u + ((n : ℤ) : ℝ) • w)
+    have e : u + (((n : ℤ) + 1 : ℤ) : ℝ) • w = (u + ((n : ℤ) : ℝ) • w) + w := by
+      rw [Int.cast_add, Int.cast_one, add_smul, one_smul, add_assoc]
+    rw [e, h1, ih u]; push_cast; ring
+  · have h1 := h (u + ((-(n : ℤ) - 1 : ℤ) : ℝ) • w)
+    have e : u + ((-(n : ℤ) - 1 : ℤ) : ℝ) • w + w = u + ((-(n : ℤ) : ℤ) : ℝ) • w := by
+      rw [Int.cast_sub, Int.cast_one, sub_smul, one_smul]; abel
+    rw [e, ih u] at h1
+    push_cast at h1 ⊢
+    linarith
+
 /-- A nonvanishing doubly periodic planar map has a continuous argument with integral periods. -/
 theorem PreferredArgument_exists {g : ℝ × ℝ → ℝ × ℝ} (hg : Continuous g) (h0 : ∀ u, g u ≠ 0)
     (hper : ∀ (u : ℝ × ℝ) (a b : ℤ), g (u + ((a : ℝ) * (2 * π), (b : ℝ) * (2 * π))) = g u) :
     ∃ (A : ℝ × ℝ → ℝ) (k₁ k₂ : ℤ), Continuous A ∧
       (∀ u, ∃ ρ : ℝ, 0 < ρ ∧ g u = (ρ * cos (A u), ρ * sin (A u))) ∧
       ∀ (u : ℝ × ℝ) (a b : ℤ), A (u + ((a : ℝ) * (2 * π), (b : ℝ) * (2 * π))) =
-        A u + ((a * k₁ + b * k₂ : ℤ) : ℝ) * (2 * π) := sorry
+        A u + ((a * k₁ + b * k₂ : ℤ) : ℝ) * (2 * π) := by
+  set G : ℝ × ℝ → ℂ := fun u => ((g u).1 : ℂ) + ((g u).2 : ℂ) * Complex.I with hG
+  have hGc : Continuous G :=
+    (Complex.continuous_ofReal.comp (continuous_fst.comp hg)).add
+      ((Complex.continuous_ofReal.comp (continuous_snd.comp hg)).mul continuous_const)
+  have hG0 : ∀ u, G u ≠ 0 := by
+    intro u h
+    apply h0 u
+    have h1 := congrArg Complex.re h
+    have h2 := congrArg Complex.im h
+    simp [hG] at h1 h2
+    exact Prod.ext h1 h2
+  have hGp : ∀ (u : ℝ × ℝ) (a b : ℤ), G (u + ((a : ℝ) * (2 * π), (b : ℝ) * (2 * π))) = G u := by
+    intro u a b; simp only [hG, hper]
+  obtain ⟨F, ⟨-, hF⟩, -⟩ := Complex.isCoveringMapOn_exp.existsUnique_continuousMap_lifts
+    ⟨G, hGc⟩ (a₀ := 0) (e₀ := Complex.log (G 0)) (by simp [Complex.exp_log (hG0 0)])
+    (fun u => hG0 u)
+  have hFu : ∀ u, Complex.exp (F u) = G u := fun u => congrFun hF u
+  set A : ℝ × ℝ → ℝ := fun u => (F u).im with hA
+  have hAc : Continuous A := Complex.continuous_im.comp F.continuous
+  have hrep : ∀ u, ∃ ρ : ℝ, 0 < ρ ∧ g u = (ρ * cos (A u), ρ * sin (A u)) := by
+    intro u
+    refine ⟨Real.exp (F u).re, Real.exp_pos _, ?_⟩
+    have h1 := congrArg Complex.re (hFu u)
+    have h2 := congrArg Complex.im (hFu u)
+    rw [Complex.exp_re] at h1
+    rw [Complex.exp_im] at h2
+    simp [hG] at h1 h2
+    exact Prod.ext h1.symm h2.symm
+  have hstep : ∀ (a b : ℤ) (u : ℝ × ℝ), ∃ n : ℤ,
+      A (u + ((a : ℝ) * (2 * π), (b : ℝ) * (2 * π))) - A u = n * (2 * π) := by
+    intro a b u
+    obtain ⟨n, hn⟩ := Complex.exp_eq_exp_iff_exists_int.1
+      ((hFu _).trans ((hGp u a b).trans (hFu u).symm))
+    refine ⟨n, ?_⟩
+    have := congrArg Complex.im hn
+    simp at this
+    simp only [hA]
+    linarith
+  have hconst : ∀ (a b : ℤ), ∃ n : ℤ, ∀ u : ℝ × ℝ,
+      A (u + ((a : ℝ) * (2 * π), (b : ℝ) * (2 * π))) = A u + n * (2 * π) := by
+    intro a b
+    obtain ⟨n, hn⟩ := hstep a b 0
+    refine ⟨n, fun u => ?_⟩
+    have hc := PreferredLattice_const
+      (D := fun u => A (u + ((a : ℝ) * (2 * π), (b : ℝ) * (2 * π))) - A u)
+      ((hAc.comp (continuous_id.add continuous_const)).sub hAc) (hstep a b) u
+    linarith
+  obtain ⟨k₁, hk₁⟩ := hconst 1 0
+  obtain ⟨k₂, hk₂⟩ := hconst 0 1
+  simp only [Int.cast_one, Int.cast_zero, one_mul, zero_mul] at hk₁ hk₂
+  refine ⟨A, k₁, k₂, hAc, hrep, fun u a b => ?_⟩
+  have e : u + ((a : ℝ) * (2 * π), (b : ℝ) * (2 * π)) =
+      (u + (a : ℝ) • ((2 * π, 0) : ℝ × ℝ)) + (b : ℝ) • ((0, 2 * π) : ℝ × ℝ) := by
+    ext <;> simp
+  rw [e, PreferredLattice_step hk₂ b, PreferredLattice_step hk₁ a]
+  push_cast; ring
 
 /-- The winding along a closed lattice line is read off from the periods of the argument. -/
 theorem PreferredArgument_winding {g : ℝ × ℝ → ℝ × ℝ} {A : ℝ × ℝ → ℝ} {k₁ k₂ : ℤ}
@@ -211,13 +289,126 @@ theorem PreferredChart_periodic {S : Set E3} {B : E3 → E3} {s : E3 → ℝ} {X
     X (u + ((a : ℝ) * (2 * π), (b : ℝ) * (2 * π))) = X u := by
   refine (hX.fibers _ _).2 ⟨⟨a, ?_⟩, ⟨b, ?_⟩⟩ <;> simp
 
+/-- Solving an integral unimodular system modulo `2π`. -/
+theorem PreferredUnimod_solve {a b' c d : ℤ} (hdet : a * d - b' * c = 1 ∨ a * d - b' * c = -1)
+    {x y : ℝ} {m n : ℤ} (h1 : (a : ℝ) * x + (b' : ℝ) * y = m * (2 * π))
+    (h2 : (c : ℝ) * x + (d : ℝ) * y = n * (2 * π)) :
+    (∃ k : ℤ, x = k * (2 * π)) ∧ ∃ k : ℤ, y = k * (2 * π) := by
+  rcases hdet with h | h
+  · have h' : (a : ℝ) * d - b' * c = 1 := by exact_mod_cast h
+    refine ⟨⟨d * m - b' * n, ?_⟩, ⟨a * n - c * m, ?_⟩⟩ <;> push_cast
+    · linear_combination (d : ℝ) * h1 - (b' : ℝ) * h2 - x * h'
+    · linear_combination (-(c : ℝ)) * h1 + (a : ℝ) * h2 - y * h'
+  · have h' : (a : ℝ) * d - b' * c = -1 := by exact_mod_cast h
+    refine ⟨⟨-(d * m - b' * n), ?_⟩, ⟨-(a * n - c * m), ?_⟩⟩ <;> push_cast
+    · linear_combination (-(d : ℝ)) * h1 + (b' : ℝ) * h2 + x * h'
+    · linear_combination (c : ℝ) * h1 - (a : ℝ) * h2 + y * h'
+
+/-- Boozer rows in a combined direction. -/
+theorem PreferredBoozer_combine {B : E3 → E3} {s : E3 → ℝ} {X : ℝ × ℝ → E3} {b₁ c₁ b₂ c₂ : ℝ}
+    (h1 : HasBoozerCoefficients B s X (1, 0) b₁ c₁) (h2 : HasBoozerCoefficients B s X (0, 1) b₂ c₂)
+    (α β : ℝ) (u : ℝ × ℝ) :
+    inner ℝ (B (X u)) (fderiv ℝ X u (α, β)) = α * b₁ + β * b₂ ∧
+      inner ℝ (gradient s (X u)) (cross (B (X u)) (fderiv ℝ X u (α, β))) /
+        ‖gradient s (X u)‖ ^ 2 = α * c₁ + β * c₂ := by
+  have e : ((α, β) : ℝ × ℝ) = α • ((1, 0) : ℝ × ℝ) + β • ((0, 1) : ℝ × ℝ) := by
+    ext <;> simp
+  obtain ⟨h1b, h1c⟩ := h1 u
+  obtain ⟨h2b, h2c⟩ := h2 u
+  rw [e, map_add, map_smul, map_smul]
+  refine ⟨?_, ?_⟩
+  · rw [inner_add_right, real_inner_smul_right, real_inner_smul_right, h1b, h2b]
+  · rw [cross_add_right', cross_smul_right', cross_smul_right', inner_add_right,
+      real_inner_smul_right, real_inner_smul_right, add_div, mul_div_assoc, mul_div_assoc, h1c,
+      h2c]
+
 /-- An integral unimodular change of angles keeps a primitive representation. -/
 theorem PreferredChart_remark {S : Set E3} {B : E3 → E3} {s : E3 → ℝ} {X : ℝ × ℝ → E3}
     {M N : ℤ} {b : ℝ → ℝ} (h : IsPrimitiveRepresentation S B s X M N b) (a b' c d : ℤ)
     (hdet : a * d - b' * c = 1 ∨ a * d - b' * c = -1) :
     IsPrimitiveRepresentation S B s
       (fun u => X ((a : ℝ) * u.1 + (b' : ℝ) * u.2, (c : ℝ) * u.1 + (d : ℝ) * u.2))
-      (M * a - N * c) (N * d - M * b') b := sorry
+      (M * a - N * c) (N * d - M * b') b := by
+  obtain ⟨hX, hcop, hper, hnc, hval⟩ := h
+  set L : ℝ × ℝ →L[ℝ] ℝ × ℝ :=
+    ((a : ℝ) • ContinuousLinearMap.fst ℝ ℝ ℝ + (b' : ℝ) • ContinuousLinearMap.snd ℝ ℝ ℝ).prod
+      ((c : ℝ) • ContinuousLinearMap.fst ℝ ℝ ℝ + (d : ℝ) • ContinuousLinearMap.snd ℝ ℝ ℝ) with hL
+  have hLu : ∀ u : ℝ × ℝ,
+      L u = ((a : ℝ) * u.1 + (b' : ℝ) * u.2, (c : ℝ) * u.1 + (d : ℝ) * u.2) := by
+    intro u; simp [hL]
+  have hfun : (fun u : ℝ × ℝ => X ((a : ℝ) * u.1 + (b' : ℝ) * u.2, (c : ℝ) * u.1 + (d : ℝ) * u.2))
+      = X ∘ L := by
+    funext u; simp [hLu]
+  have hε : ((a * d - b' * c) * (a * d - b' * c) : ℤ) = 1 := by
+    rcases hdet with h | h <;> rw [h] <;> norm_num
+  have hε' : ((a : ℝ) * d - b' * c) * ((a : ℝ) * d - b' * c) = 1 := by exact_mod_cast hε
+  set ε : ℝ := (a : ℝ) * d - b' * c with hεdef
+  have hsurj : Function.Surjective L := by
+    intro v
+    refine ⟨ε • ((d : ℝ) * v.1 - (b' : ℝ) * v.2, (a : ℝ) * v.2 - (c : ℝ) * v.1), ?_⟩
+    rw [hLu]
+    ext <;> simp only [Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
+    · linear_combination v.1 * hε'
+    · linear_combination v.2 * hε'
+  have hinj : Function.Injective L := by
+    intro u u' huu
+    have h0 : L (u - u') = 0 := by rw [map_sub, huu, sub_self]
+    rw [hLu] at h0
+    have h1 : (a : ℝ) * (u - u').1 + (b' : ℝ) * (u - u').2 = 0 := congrArg Prod.fst h0
+    have h2 : (c : ℝ) * (u - u').1 + (d : ℝ) * (u - u').2 = 0 := congrArg Prod.snd h0
+    have e1 : (u - u').1 = 0 := by
+      linear_combination ε * (d : ℝ) * h1 - ε * (b' : ℝ) * h2 - (u - u').1 * hε'
+    have e2 : (u - u').2 = 0 := by
+      linear_combination -(ε * (c : ℝ)) * h1 + ε * (a : ℝ) * h2 - (u - u').2 * hε'
+    exact sub_eq_zero.1 (Prod.ext e1 e2)
+  have hXd : Differentiable ℝ X := hX.contDiff.differentiable one_ne_zero
+  have hD : ∀ u w : ℝ × ℝ, fderiv ℝ (X ∘ L) u w = fderiv ℝ X (L u) (L w) := by
+    intro u w
+    rw [fderiv_comp u (hXd (L u)) L.differentiableAt, L.fderiv]
+    rfl
+  have hMN : IsCoprime M N := by
+    rw [Int.isCoprime_iff_gcd_eq_one, Int.gcd_eq_natAbs]; exact hcop
+  have key : IsCoprime (M * a - N * c) (N * d - M * b') := by
+    obtain ⟨x, y, hxy⟩ := hMN
+    rcases hdet with h | h
+    · exact ⟨x * d + y * b', x * c + y * a, by linear_combination (a * d - b' * c) * hxy + h⟩
+    · exact ⟨-(x * d + y * b'), -(x * c + y * a),
+        by linear_combination -(a * d - b' * c) * hxy - h⟩
+  rw [Int.isCoprime_iff_gcd_eq_one, Int.gcd_eq_natAbs] at key
+  obtain ⟨bθ, bφ, cθ, cφ, hθ, hφ⟩ := hX.coefficients
+  rw [hfun]
+  refine ⟨⟨hX.contDiff.comp L.contDiff, ?_, ?_, ?_, ?_⟩, key, hper, hnc, ?_⟩
+  · rw [Set.range_comp, Set.range_eq_univ.mpr hsurj, Set.image_univ, hX.range_eq]
+  · intro u v
+    rw [Function.comp_apply, Function.comp_apply, hX.fibers, hLu, hLu]
+    simp only [SameAngle]
+    constructor
+    · rintro ⟨⟨m, hm⟩, ⟨n, hn⟩⟩
+      exact PreferredUnimod_solve hdet (x := u.1 - v.1) (y := u.2 - v.2) (m := m) (n := n)
+        (by linear_combination hm) (by linear_combination hn)
+    · rintro ⟨⟨m, hm⟩, ⟨n, hn⟩⟩
+      exact ⟨⟨a * m + b' * n, by push_cast; linear_combination (a : ℝ) * hm + (b' : ℝ) * hn⟩,
+        ⟨c * m + d * n, by push_cast; linear_combination (c : ℝ) * hm + (d : ℝ) * hn⟩⟩
+  · intro u
+    have : fderiv ℝ (X ∘ L) u = (fderiv ℝ X (L u)).comp L := by
+      ext w <;> simp [hD]
+    rw [this, ContinuousLinearMap.coe_comp]
+    exact (hX.immersion (L u)).comp hinj
+  · refine ⟨(a : ℝ) * bθ + (c : ℝ) * bφ, (b' : ℝ) * bθ + (d : ℝ) * bφ,
+      (a : ℝ) * cθ + (c : ℝ) * cφ, (b' : ℝ) * cθ + (d : ℝ) * cφ, fun u => ?_, fun u => ?_⟩
+    · have hL1 : L (1, 0) = ((a : ℝ), (c : ℝ)) := by rw [hLu]; simp
+      dsimp only
+      rw [hD, hL1, Function.comp_apply]
+      exact PreferredBoozer_combine hθ hφ a c (L u)
+    · have hL2 : L (0, 1) = ((b' : ℝ), (d : ℝ)) := by rw [hLu]; simp
+      dsimp only
+      rw [hD, hL2, Function.comp_apply]
+      exact PreferredBoozer_combine hθ hφ b' d (L u)
+  · intro u
+    rw [Function.comp_apply, hval (L u), hLu]
+    congr 1
+    push_cast
+    ring
 
 /-! ### Rotations and the two projections -/
 
@@ -323,7 +514,44 @@ theorem PreferredRotation_neg {U Γ : Set E3} {B : E3 → E3} {s : E3 → ℝ} {
 /-- On the circle the field is a nonzero multiple of the tangent `e × d`. -/
 theorem PreferredAxis_field {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {o e : E3}
     {r : ℝ} (hF : IsAngularFilling U Γ B p s I) (hΓ : IsAxisCircle Γ o e r) {d : E3}
-    (hd : ‖d‖ = 1) (hde : inner ℝ d e = 0) : inner ℝ (B (o + r • d)) (cross e d) ≠ 0 := sorry
+    (hd : ‖d‖ = 1) (hde : inner ℝ d e = 0) : inner ℝ (B (o + r • d)) (cross e d) ≠ 0 := by
+  obtain ⟨hΓU, γ, L, hγ, hrange, hder⟩ := hF.axis
+  obtain ⟨he, hr, hΓeq⟩ := hΓ
+  have hon : ∀ x ∈ Γ, inner ℝ (x - o) e = 0 ∧ ‖x - o‖ = r := by
+    intro x hx; rw [hΓeq] at hx; exact hx
+  have hx0 : o + r • d ∈ Γ := by
+    rw [hΓeq]
+    refine ⟨?_, ?_⟩
+    · rw [add_sub_cancel_left, real_inner_smul_left, hde, mul_zero]
+    · rw [add_sub_cancel_left, norm_smul, hd, mul_one, Real.norm_eq_abs, abs_of_pos hr]
+  have hγΓ : ∀ t, γ t ∈ Γ := fun t => hrange ▸ Set.mem_range_self t
+  obtain ⟨t₀, ht₀⟩ : o + r • d ∈ Set.range γ := hrange ▸ hx0
+  have hγd : HasDerivAt γ (deriv γ t₀) t₀ :=
+    ((hγ.contDiff.differentiable one_ne_zero) t₀).hasDerivAt
+  have h1 : inner ℝ (deriv γ t₀) e = 0 := by
+    have hd1 := (hγd.sub_const o).inner ℝ (hasDerivAt_const t₀ e)
+    have hz : (fun t => inner ℝ (γ t - o) e) = fun _ => (0 : ℝ) :=
+      funext fun t => (hon _ (hγΓ t)).1
+    rw [hz] at hd1
+    have := hd1.unique (hasDerivAt_const t₀ (0 : ℝ))
+    simpa using this
+  have h2 : inner ℝ (γ t₀ - o) (deriv γ t₀) = 0 := by
+    have hd2 := (hγd.sub_const o).inner ℝ (hγd.sub_const o)
+    have hz : (fun t => inner ℝ (γ t - o) (γ t - o)) = fun _ => r ^ 2 :=
+      funext fun t => by rw [real_inner_self_eq_norm_sq, (hon _ (hγΓ t)).2]
+    rw [hz] at hd2
+    have := hd2.unique (hasDerivAt_const t₀ (r ^ 2))
+    rw [real_inner_comm (deriv γ t₀)] at this
+    linarith [real_inner_comm (γ t₀ - o) (deriv γ t₀)]
+  rw [ht₀, add_sub_cancel_left, real_inner_smul_left] at h2
+  have h2' : inner ℝ (deriv γ t₀) d = 0 := by
+    rw [real_inner_comm]
+    exact (mul_eq_zero.1 h2).resolve_left hr.ne'
+  have hB : B (o + r • d) = deriv γ t₀ := by rw [hder t₀, ht₀]
+  intro hzero
+  have hframe := eq_frame_sum he hd (by rw [real_inner_comm]; exact hde) (B (o + r • d))
+  rw [hzero, hB, h1, h2', zero_smul, zero_smul, zero_smul, add_zero, add_zero] at hframe
+  exact hF.equilibrium.nonzero _ (hΓU hx0) (hB.trans hframe)
 
 /-- A unit vector normal to `e`, taken from the circle. -/
 theorem PreferredAxis_direction {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {o e : E3}
