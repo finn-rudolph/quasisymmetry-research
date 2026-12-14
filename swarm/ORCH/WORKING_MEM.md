@@ -318,13 +318,13 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   tori. Aim to reuse the estimates of 33 and 34 in that extension.
 
 - M240 reduction accepted at 94c8787. Only frenet_moment left in 32.
-  Integration pending at 2e15de9. See the review for the moment argument.
+  Combined at 7e5e5f6, checking in job 33104228. See the review for the moment argument.
 
 - M241 assembled 40 from 06, 08, 32, 33, 36–39 at 7725c75. Combined at 6bac875,
   passed job 33099683, merged 40f3437.
   Avoid imports of CircleTube from its six remaining inputs.
 
-- M249 reserved for 33 and M250 for 34. Keep
+- M250 reserved for 34. Keep
   estimates reusable where possible for a later X186 formalization. On 14 Dec at 16:25 the main
   local build cache was refreshed from 33094929 after a checksum comparison
   and a matching source tree. Check reuse in the next proof worktrees.
