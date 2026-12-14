@@ -348,7 +348,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M247 started 2026-12-14 17:11 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. variation identities for 37–39. Prove the shared differential identities for an arbitrary fixed comparison rotation.
 
-- M248 proved 42 via the winding-one meridian at 4b4f947. Integration pending at af90f65.
+- M248 proved 42 via the winding-one meridian at 4b4f947. Combined at 4f5e22f,
+  checking in job 33107053.
   Verify with the comparator after the 09 and 11 job finishes.
 
 - M251 09 and 11 both proved at 25d4fee. Combined at 3b71cc3,
@@ -359,7 +360,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M250 started 2026-12-14 17:58 EST. Opus xhigh, 4-5, 4 GB, 5 h, worktree. continuation at zero pairing. Develop 34 on regular tori and separate estimates for reuse.
 
-- M252 reserved for the last open lemma of 32, M253 for reconstruction
+- M253 reserved for reconstruction
   in 12 and M254 for the radial transport of 18.
 
 - M252 started 2026-12-14 18:09 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. the Frenet moment on a resonant band. Complete the one remaining implication in 32.

@@ -161,3 +161,4 @@ report).
 | 12-14 18:09 | ORCH/replayM251 | REQ | - | Six-kernel replay of ZeroHessianMoments ZeroHessianCircle at 3b71cc3 with build 33105656. |
 | 12-14 18:09 | ORCH/replayM251 | SUB | 33106954 | 3b71cc3, four cores and 32 GiB on mit_preemptable, 2 h. |
 | 12-14 18:09 | ORCH/checkM248 | REQ | - | Check 42 with the new winding-one meridian, zero-Hessian branch and all consumers at 4f5e22f. |
+| 12-14 18:09 | ORCH/checkM248 | SUB | 33107053 | 4f5e22f, eight cores and 32 GiB on mit_preemptable, 1 h. |
