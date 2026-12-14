@@ -5,6 +5,7 @@ public import QS.Defs.RotationMatch
 import QS.Proofs.ResonantBandPairing
 import QS.Proofs.ResonantBandFlow
 import QS.Proofs.ResonantBandCurvature
+public import QS.Proofs.ResonantBandFrenet
 import QS.Lib.Vector3
 import QS.Lib.FrenetCross
 import Mathlib.Tactic.FieldSimp
@@ -21,10 +22,13 @@ Notation of S6: `F = |B|²`, `f = log |B|`, `T = B/|B|`, `∇_T T = ∇f = k N`,
 `X + N/k = X + (2F/|∇F|²) ∇F` and `e^f / k = 2|B|³/|∇F|`.
 
 * `strengthGrad_ne_zero` (`ResonantBandCurvature.lean`, proved): `∇F ≠ 0` (S6: `k > 0`).
-* `frame_rigid` (**open**, named): near each point `L` is fixed, the centres
-  `X + N/k` project to one point perpendicular to `L`, and `|B|³/|∇F|` is constant. These are the
-  three conclusions of S6 lines 719–724 (“For a direct finish ...”), after the moment argument
-  gives `x = y = 0` and closure gives `τ = λ = 0` (S6 702–718, Q5 §3b).
+* `frame_rigid` (proved here): near each point `L` is fixed, the centres `X + N/k` project to one
+  point perpendicular to `L`, and `|B|³/|∇F|` is constant. These are the three conclusions of S6
+  lines 719–724 (“For a direct finish ...”). They follow from `FrameHyp.rigid`
+  (`ResonantBandFrame.lean`) applied to `T = B/|B|`, `f = ½ log F` (`frameHyp_band`,
+  `ResonantBandFrenet.lean`), whose one open input is the named lemma `unitField_transverse`:
+  `T` has no transverse derivative (the moment argument gives `x = y = 0` and closure gives
+  `τ = λ = 0`, S6 702–718, Q5 §3b).
 * `local_rotation` (proved here from `frame_rigid` and the pairing): with `F K = c B`, `B ⊥ ∇F`, the
   identity `L × ∇F = -(|∇F|/|B|) B` gives `L × (X - o) = (2|B|/|∇F|) B`, so
   `K = (c / (2 |B|³/|∇F|)) L × (X - o)` near each point, a constant multiple of one rotation field.
@@ -57,9 +61,54 @@ def frameRatio (B : E3 → E3) (y : E3) : ℝ := ‖B y‖ ^ 3 / ‖strengthGrad
 /-- The component of `z` perpendicular to `e` (for unit `e`). -/
 def perpPart (e z : E3) : E3 := z - inner ℝ z e • e
 
-/-- **Open (named) lemma.** S6 702–730, Q5 §3b: on the band over an open interval of zero phase
-speed, near every point the binormal `L`, the projection of the centre of curvature perpendicular
-to `L`, and `e^f/k` are constant. (`∇F ≠ 0` there is `strengthGrad_ne_zero`, proved.) -/
+/-! ### From the frame calculus to the band
+
+`ResonantBandFrame.lean` proves the direct finish for `T`, `f` with `FrameHyp`, in the variables
+`κ = ∇f = ∇F/(2F)`; `ResonantBandFrenet.lean` checks `FrameHyp` for `T = B/|B|`, `f = ½ log F` on
+the band over `D`, up to the named open lemma `unitField_transverse`. Here the three constant
+quantities are rewritten in terms of `B` and `∇F`. -/
+
+theorem binormal_eq {V : Set E3} {B : E3 → E3} {p : E3 → ℝ} (heq : IsEquilibrium V B p) {y : E3}
+    (hy : y ∈ V) (hg : gradient (strengthSq B) y ≠ 0) :
+    ‖gradient (logStrength B) y‖⁻¹ • cross (unitField B y) (gradient (logStrength B) y) =
+      frameBinormal B y := by
+  have hB0 : ‖B y‖ ≠ 0 := norm_ne_zero_iff.mpr (heq.nonzero y hy)
+  have hg0 : ‖gradient (strengthSq B) y‖ ≠ 0 := norm_ne_zero_iff.mpr hg
+  rw [gradient_logStrength heq hy, strengthSq_apply, unitField_apply, frameBinormal, strengthGrad,
+    cross_smul_left', cross_smul_right', smul_smul, smul_smul, norm_smul,
+    Real.norm_of_nonneg (by positivity : (0 : ℝ) ≤ (2 * ‖B y‖ ^ 2)⁻¹)]
+  congr 1
+  field_simp
+
+theorem center_eq {V : Set E3} {B : E3 → E3} {p : E3 → ℝ} (heq : IsEquilibrium V B p) {y : E3}
+    (hy : y ∈ V) (hg : gradient (strengthSq B) y ≠ 0) :
+    y + (‖gradient (logStrength B) y‖ ^ 2)⁻¹ • gradient (logStrength B) y = frameCenter B y := by
+  have hB0 : ‖B y‖ ≠ 0 := norm_ne_zero_iff.mpr (heq.nonzero y hy)
+  have hg0 : ‖gradient (strengthSq B) y‖ ≠ 0 := norm_ne_zero_iff.mpr hg
+  rw [gradient_logStrength heq hy, strengthSq_apply, frameCenter, strengthGrad, strengthSq_apply,
+    smul_smul, norm_smul, Real.norm_of_nonneg (by positivity : (0 : ℝ) ≤ (2 * ‖B y‖ ^ 2)⁻¹)]
+  congr 2
+  field_simp
+
+theorem ratio_eq {V : Set E3} {B : E3 → E3} {p : E3 → ℝ} (heq : IsEquilibrium V B p) {y : E3}
+    (hy : y ∈ V) (hg : gradient (strengthSq B) y ≠ 0) :
+    Real.exp (2 * logStrength B y) * (‖gradient (logStrength B) y‖ ^ 2)⁻¹ =
+      4 * frameRatio B y ^ 2 := by
+  have hB0 : ‖B y‖ ≠ 0 := norm_ne_zero_iff.mpr (heq.nonzero y hy)
+  have hg0 : ‖gradient (strengthSq B) y‖ ≠ 0 := norm_ne_zero_iff.mpr hg
+  have hpos : 0 < ‖B y‖ ^ 2 := pow_pos (norm_pos_iff.mpr (heq.nonzero y hy)) 2
+  rw [gradient_logStrength heq hy, logStrength_apply, strengthSq_apply, ← mul_assoc,
+    mul_inv_cancel₀ two_ne_zero, one_mul, Real.exp_log hpos, norm_smul,
+    Real.norm_of_nonneg (by positivity : (0 : ℝ) ≤ (2 * ‖B y‖ ^ 2)⁻¹), frameRatio, strengthGrad]
+  field_simp
+  ring
+
+theorem frameRatio_nonneg (B : E3 → E3) (y : E3) : 0 ≤ frameRatio B y :=
+  div_nonneg (pow_nonneg (norm_nonneg _) 3) (norm_nonneg _)
+
+/-- S6 719–724 (direct finish), from `FrameHyp.rigid`: on the band over an open interval of zero
+phase speed, near every point the binormal `L`, the projection of the centre of curvature
+perpendicular to `L`, and `e^f/k` are constant. The only open input is `unitField_transverse`. -/
 theorem frame_rigid : ∀ (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ),
     IsRegularBand V B p s I → HasAngularLeaves V B s I →
       ∀ (Φ : ℝ → E3 → E3) (K : E3 → E3) (Ψ : E3 → ℝ) (A a : ℝ → ℝ),
@@ -69,7 +118,21 @@ theorem frame_rigid : ∀ (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : S
               ∀ᶠ y in 𝓝 x, frameBinormal B y = frameBinormal B x ∧
                 perpPart (frameBinormal B x) (frameCenter B y) =
                   perpPart (frameBinormal B x) (frameCenter B x) ∧
-                frameRatio B y = frameRatio B x := sorry
+                frameRatio B y = frameRatio B x := by
+  intro V B p s I hband hleaves Φ K Ψ A a hact D hD hzero x hx hxD
+  have h := frameHyp_band hband hleaves hact hD hzero
+  have heq := hband.equilibrium
+  have hW : ∀ᶠ y in 𝓝 x, y ∈ {y | y ∈ V ∧ s y ∈ D} := h.isOpen.mem_nhds ⟨hx, hxD⟩
+  have hgx := strengthGrad_ne_zero hband hleaves hact hD hzero hx hxD
+  filter_upwards [h.rigid ⟨hx, hxD⟩, hW] with y hr hy
+  have hgy := strengthGrad_ne_zero hband hleaves hact hD hzero hy.1 hy.2
+  obtain ⟨h1, h2, h3⟩ := hr
+  rw [binormal_eq heq hy.1 hgy, binormal_eq heq hx hgx] at h1
+  rw [binormal_eq heq hx hgx, center_eq heq hy.1 hgy, center_eq heq hx hgx] at h2
+  rw [ratio_eq heq hy.1 hgy, ratio_eq heq hx hgx] at h3
+  refine ⟨h1, h2, ?_⟩
+  have h3' : frameRatio B y ^ 2 = frameRatio B x ^ 2 := by linarith
+  exact (pow_left_inj₀ (frameRatio_nonneg B y) (frameRatio_nonneg B x) two_ne_zero).mp h3'
 
 /-- Vector algebra of the direct finish: with `β ⊥ γ` nonzero, `e = β × γ / (|β||γ|)` and `o` the
 perpendicular part of `y + (2|β|²/|γ|²) γ`, one has `e × (y - o) = (2|β|/|γ|) β`. -/
