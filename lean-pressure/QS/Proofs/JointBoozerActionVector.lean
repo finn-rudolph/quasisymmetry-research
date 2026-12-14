@@ -3,6 +3,10 @@ module
 public import QS.Proofs.JointBoozerPhase
 public import QS.Proofs.JointBoozerCompose
 public import QS.Proofs.JointBoozerFamily
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import Mathlib.Analysis.Calculus.ContDiff.Basic
+import Mathlib.Analysis.Calculus.ContDiff.Comp
+import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 /-! Lane M196. The action vector of a primitive representation, toward companion 02
 (`statements/RegularAngularAction.md`, "Angular description and orientation").
@@ -13,11 +17,16 @@ leaf, it does not depend on the representation (`actionVector_change`). The proo
 `leaf_change`, `phase_change_pair`, `phase_unique` and the identity `L (N', M') = det L · (N, M)`
 for the transformed pair. `angular_description_transfer` moves a whole angular description
 (`K(X u) = DX(u) k`, `Φ_v(X u) = X(u + v k)`, `k = ε (N, M)`) from one primitive representation of
-the leaf to any other one, as needed for 02 and its witness. -/
+the leaf to any other one, as needed for 02 and its witness. `contDiffOn_orbit`: orbits that are
+straight lines in the charts of a joint family form a smooth map, via the smooth local inverse of
+`(t, u) ↦ X_t u` (`levelMap_of_family`, `LevelMap.exists_local_inverse`). -/
 
 @[expose] public section
 
 namespace QS.JointBoozer
+
+open scoped ContDiff Topology
+open Filter
 
 variable {V : Set E3} {B : E3 → E3} {s : E3 → ℝ} {t : ℝ}
 
@@ -124,5 +133,67 @@ theorem angular_description_transfer (hF : FrameHyp V B s) (hcpt : IsCompact (le
       rw [smul_smul, hvec (v * ε₀), smul_smul, hε, mul_assoc]
     rw [e]
     exact chart_eq_add hX.1 hu₀ _
+
+/-! ### Smooth orbit maps of a joint family -/
+
+/-- A joint family is a level map on `D × ℝ²`. -/
+theorem levelMap_of_family (hF : FrameHyp V B s) {D : Set ℝ} (hD : IsOpen D)
+    {X : ℝ → ℝ × ℝ → E3} (hX : IsJointFamily V B s D X) :
+    LevelMap s (Function.uncurry X) (D ×ˢ Set.univ) where
+  isOpen := hD.prod isOpen_univ
+  smooth q hq := family_contDiffAt hD hX hq.1 q.2
+  label q hq :=
+    (hF.contDiffAt_label (chart_mem (hX.chart q.1 hq.1) q.2).1).differentiableAt (by simp)
+  level q hq := (chart_mem (hX.chart q.1 hq.1) q.2).2
+  slice q hq := (hX.chart q.1 hq.1).immersion q.2
+
+/-- A smooth local inverse of a level map. -/
+theorem LevelMap.exists_local_inverse {F : ℝ × (ℝ × ℝ) → E3} {Ω : Set (ℝ × (ℝ × ℝ))}
+    (h : LevelMap s F Ω) {q : ℝ × (ℝ × ℝ)} (hq : q ∈ Ω) :
+    ∃ U ∈ 𝓝 (F q), ∃ g : E3 → ℝ × (ℝ × ℝ), g (F q) = q ∧
+      ∀ y ∈ U, F (g y) = y ∧ g y ∈ Ω ∧ ContDiffAt ℝ ∞ g y := by
+  have hFc := h.smooth q hq
+  set Φ := hFc.toOpenPartialHomeomorph F (h.hasFDerivAt hq) (by simp)
+  have hsrc : q ∈ Φ.source := hFc.mem_toOpenPartialHomeomorph_source _ _
+  have htgt : F q ∈ Φ.target :=
+    hFc.image_mem_toOpenPartialHomeomorph_target (h.hasFDerivAt hq) (by simp)
+  have hg0 : Φ.symm (F q) = q := Φ.left_inv hsrc
+  have hev1 : ∀ᶠ y in 𝓝 (F q), y ∈ Φ.target := Φ.open_target.mem_nhds htgt
+  have hev2 : ∀ᶠ y in 𝓝 (F q), Φ.symm y ∈ Ω :=
+    (Φ.continuousAt_symm htgt).preimage_mem_nhds (by rw [hg0]; exact h.isOpen.mem_nhds hq)
+  have hev : ∀ᶠ y in 𝓝 (F q), y ∈ Φ.target ∧ Φ.symm y ∈ Ω := hev1.and hev2
+  exact ⟨_, hev, Φ.symm, hg0, fun y hy => ⟨Φ.right_inv hy.1, hy.2,
+    Φ.contDiffAt_symm hy.1 (h.hasFDerivAt hy.2) (h.smooth _ hy.2)⟩⟩
+
+/-- Orbits that are straight lines `u ↦ u + v k` in the charts of a joint family form a smooth
+map on `ℝ × s⁻¹(D)` (toward the smoothness of the circle action in 02). -/
+theorem contDiffOn_orbit (hF : FrameHyp V B s) {D : Set ℝ} (hD : IsOpen D)
+    {X : ℝ → ℝ × ℝ → E3} (hX : IsJointFamily V B s D X) (k : ℝ × ℝ) {Φ : ℝ → E3 → E3}
+    (hΦ : ∀ t ∈ D, ∀ u : ℝ × ℝ, ∀ v : ℝ, Φ v (X t u) = X t (u + v • k)) :
+    ContDiffOn ℝ ∞ (fun p : ℝ × E3 => Φ p.1 p.2) (Set.univ ×ˢ {x | x ∈ V ∧ s x ∈ D}) := by
+  intro p hp
+  obtain ⟨-, hpV, hpD⟩ := hp
+  have hmem : p.2 ∈ Set.range (X (s p.2)) := by
+    rw [(hX.chart _ hpD).range_eq]; exact ⟨hpV, rfl⟩
+  obtain ⟨u₀, hu₀⟩ := hmem
+  obtain ⟨U, hU, g, -, hg⟩ :=
+    (levelMap_of_family hF hD hX).exists_local_inverse (q := (s p.2, u₀)) ⟨hpD, trivial⟩
+  have hFq : Function.uncurry X (s p.2, u₀) = p.2 := hu₀
+  rw [hFq] at hU
+  apply ContDiffAt.contDiffWithinAt
+  have heq : (fun p' : ℝ × E3 => Function.uncurry X ((g p'.2).1, (g p'.2).2 + p'.1 • k)) =ᶠ[𝓝 p]
+      fun p' => Φ p'.1 p'.2 := by
+    have : ∀ᶠ p' : ℝ × E3 in 𝓝 p, p'.2 ∈ U := continuousAt_snd.preimage_mem_nhds hU
+    filter_upwards [this] with p' hp'
+    obtain ⟨h1, h2, -⟩ := hg p'.2 hp'
+    conv_rhs => rw [← h1]
+    exact (hΦ _ h2.1 _ _).symm
+  refine ContDiffAt.congr_of_eventuallyEq ?_ heq.symm
+  obtain ⟨-, h2, h3⟩ := hg p.2 (mem_of_mem_nhds hU)
+  have hin : ContDiffAt ℝ ∞
+      (fun p' : ℝ × E3 => (((g p'.2).1, (g p'.2).2 + p'.1 • k) : ℝ × (ℝ × ℝ))) p :=
+    ((h3.comp p contDiffAt_snd).fst).prodMk
+      (((h3.comp p contDiffAt_snd).snd).add (contDiffAt_fst.smul contDiffAt_const))
+  exact ContDiffAt.comp p (family_contDiffAt hD hX h2.1 _) hin
 
 end QS.JointBoozer

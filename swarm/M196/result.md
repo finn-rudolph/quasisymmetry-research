@@ -95,7 +95,11 @@ Mathlib. No later result (02 onwards) is used.
     * `fderiv_angleStep`, `chart_fderiv`, `chart_rows` (canonical rows `rowB`/`rowC`).
     * `contDiffAt_rowB`, `contDiffAt_rowC`: the rows of a smooth family are smooth in `t`, as needed for
       the profiles `A, a`.
-    * `LevelMap` (inverse function theorem with label coordinate: `exists_section`, `exists_injOn`).
+    * `LevelMap` (`JointBoozerFamily`): the inverse function theorem with the label as a coordinate
+      (`exists_section`, `exists_injOn`, `exists_local_inverse`). `levelMap_of_family`.
+    * `contDiffOn_orbit`: if `Φ_v(X_t u) = X_t(u + v k)` in a joint family on `D`, then
+      `(v, x) ↦ Φ_v x` is `C^∞` on `ℝ × (V ∩ s⁻¹D)`. This is the smoothness of the action in 02,
+      given local families.
     * `eq_of_ode`, `exists_smooth_preimage`, `isJointChart_changeAngles`, `phase_unique`,
       `phase_change`, `phase_local`, `chart_has_phase`.
   * For witnesses: `isJointChart_changeAngles` with `shear`, `contDiffOn_paramIntegral_infty`, and

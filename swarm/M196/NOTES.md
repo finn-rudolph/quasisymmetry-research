@@ -1,4 +1,4 @@
-STATUS 04:27 | now: reusable lemmas for 02 | since last: angular_description_transfer (K = DX k and Φ_v(X u) = X(u+vk) move between primitive representations of a leaf), check PASS | next: final check, sync
+STATUS 04:29 | now: reusable lemmas for 02 | since last: LevelMap moved to JointBoozerFamily (sorry-free module); contDiffOn_orbit (smoothness of straight-line orbits of a joint family, for the action of 02); check PASS | next: final check, sync
 # M196 notes
 
 Plan (see result.md at the end):
