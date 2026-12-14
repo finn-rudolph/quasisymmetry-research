@@ -12,6 +12,7 @@ import QS.Proofs.CoreActionCongr
 import QS.Proofs.CoreActionDense
 import QS.Proofs.CoreActionAxis
 import QS.Proofs.CoreActionOpen
+import QS.Proofs.CoreActionPrimitive
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Add
@@ -29,8 +30,8 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
   smooth free action with generator `K'`, when `K' = c B` on the axis and `2π|c| = L`
   (smoothness by M198's `contDiffOn_infty_of_isFlow`).
 * `exists_core_extension`: the extension of action, generator and primitive (the former open
-  step H1b), from `exists_core_ratio_primitive`, `exists_core_pairing_extension` and
-  `exists_label_function_extension`. -/
+  step H1b), from `exists_core_ratio_primitive`, `exists_core_pairing_extension` and the
+  extension across a curve `exists_label_function_extension` (`CoreActionPrimitive`). -/
 
 public section
 
@@ -153,17 +154,7 @@ theorem normalized_generator :
 
 end Ratio
 
-/-! ### Gluing along the core -/
-
-theorem glue_of_mem {M : Type*} [AddMonoid M] {S : Set E3} {f g : E3 → M} {y : E3}
-    (hy : y ∈ S) : (S.indicator f + Sᶜ.indicator g) y = f y := by
-  rw [Pi.add_apply, Set.indicator_of_mem hy,
-    Set.indicator_of_notMem (show y ∉ Sᶜ from fun h => h hy), add_zero]
-
-theorem glue_of_not_mem {M : Type*} [AddMonoid M] {S : Set E3} {f g : E3 → M} {y : E3}
-    (hy : y ∉ S) : (S.indicator f + Sᶜ.indicator g) y = g y := by
-  rw [Pi.add_apply, Set.indicator_of_notMem hy, Set.indicator_of_mem (show y ∈ Sᶜ from hy),
-    zero_add]
+/-! ### Gluing along the core (`glue_of_mem`, `glue_of_not_mem` in `CoreActionPrimitive`) -/
 
 /-- A field equal to `K` off the core and to a smooth `W` near it is smooth on the solid. -/
 theorem contDiffOn_glue (hF : IsAngularFilling U Γ B p s I)
@@ -371,7 +362,6 @@ theorem exists_core_extension :
     field_simp [hax.positive.ne']
   have hA' := isFreeCircleAction_of_axis hF hR.action hK's hK'K hγ hrange hder hc hK'Γ
   -- the primitive
-  obtain ⟨ψ, -, -, hψ⟩ := hR.radial
   have hdfs : ContDiffOn ℝ ∞ (fun y => Ã y • fderiv ℝ ρ y) (N₁ ∩ N₂) :=
     (hÃ.mono inter_subset_right).smul
       ((hρ.fderiv_of_isOpen hN₁ (by simp)).mono inter_subset_left)
@@ -381,8 +371,7 @@ theorem exists_core_extension :
     rw [fderiv_primitive_eq hR y ⟨hN₁U hy.1.1, hy.2⟩,
       ratio_fderiv hF hN₁ hΓN₁ hN₁U hρ hρR y hy1, hÃA y ⟨hy.1.2, hy.2⟩, smul_smul,
       mul_div_cancel₀ _ (hρR y hy1).1]
-  obtain ⟨Ψ', hΨ's, hΨ'Ψ⟩ := exists_label_function_extension U Γ B p s I hF Ψ ψ (N₁ ∩ N₂)
-    (fun y => Ã y • fderiv ℝ ρ y) hR.primitive.smooth hψ hNo hΓN
+  obtain ⟨Ψ', hΨ's, hΨ'Ψ⟩ := exists_label_function_extension hF hR.primitive.smooth hNo hΓN
     (inter_subset_left.trans hN₁U) hdfs hdf
   have hP' : IsActionPrimitive U B (Γ.indicator W + Γᶜ.indicator K) Ψ' := by
     refine ⟨hΨ's, fun x hx => ?_⟩
