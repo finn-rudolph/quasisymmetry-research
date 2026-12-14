@@ -9,7 +9,7 @@ import QS.Proofs.AxialStrengthFlow
 import QS.Proofs.CoreActionCongr
 import QS.Proofs.CoreActionDense
 import QS.Proofs.CoreActionAxis
-import QS.Proofs.CoreActionOpen
+import QS.Proofs.CoreActionReturn
 import QS.Proofs.CoreActionRatio
 import QS.Proofs.CoreActionNormal
 import Mathlib.Analysis.Calculus.Deriv.Comp
