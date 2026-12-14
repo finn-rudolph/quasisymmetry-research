@@ -10,10 +10,18 @@ mkdir -p "$temp"/{bin,checkout}
 cd "$temp/checkout"
 mkdir -p rounds/R24 swarm/{.state,ORCH,X1,M2} lean-pressure/.lake/packages lean
 echo '/.lake/' >lean-pressure/.gitignore
+echo '/.state/' >swarm/.gitignore
 mkdir -p "$HOME"/{.elan/bin,test-toolchain/bin}
 printf '%s\n' '#!/bin/sh' 'echo "$HOME/test-toolchain/bin/lake"' >"$HOME/.elan/bin/elan"
 chmod +x "$HOME/.elan/bin/elan"
 for tool in lake lean; do cp /usr/bin/true "$HOME/test-toolchain/bin/$tool"; done
+p=swarm/.state/claude-python
+mkdir -p "$p"/{runtime/bin,venv/bin} "$HOME/site-lib"
+cp /usr/bin/true "$p/runtime/bin/python"
+ln -s ../../runtime/bin/python "$p/venv/bin/python"
+ln -s "$HOME/site-lib" "$p/venv/lib"
+echo sample > "$HOME/site-lib/probe"
+echo "home = $PWD/$p/runtime/bin" > "$p/venv/pyvenv.cfg"
 cp "$src"/swarm/ORCH/pressure_{lane,review}.sh swarm/ORCH/
 cp "$src/swarm/sw" swarm/sw
 cp "$src/lean/"{check.py,check.sh} lean/
@@ -48,6 +56,11 @@ test "$CLAUDE_EFFORT" = xhigh
 test "$CLAUDE_MODEL" = claude-opus-5-5
 test -f "$CLAUDE_WORKTREE/swarm/M2/BRIEF.md"
 test -x "$CLAUDE_WORKTREE/lean-pressure/.lake/toolchain/bin/lake"
+p="$CLAUDE_WORKTREE/swarm/.state/claude-python"
+test -x "$p/venv/bin/python"
+test ! -L "$p/venv/lib"
+test -f "$p/venv/lib/probe"
+grep -Fxq "home = $p/runtime/bin" "$p/venv/pyvenv.cfg"
 (
   cd "$CLAUDE_WORKTREE"
   HOME="$CLAUDE_WORKTREE" SW_CORES=4-7 swarm/sw lean-pressure M2 lake --version

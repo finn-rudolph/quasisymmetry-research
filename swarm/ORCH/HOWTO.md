@@ -334,6 +334,10 @@ memory and model) and `YYYY-MM-DD HH:MM, 4 h`. Run
 `swarm/ORCH/pressure_lane.sh <ID>` once from the main checkout. This prepares
 a worktree and private copy-on-write copies of the cache and pinned Lean
 toolchain. The wrapper uses the latter when the sandbox hides `~/.elan`.
+When the local `swarm/.state/claude-python` environment is present the
+launcher copies its runtime and project packages into the worktree too.
+Use `swarm/sw run <ID>` from that worktree to run generators. Return to
+the checkout root before editing if the tool's working directory changed.
 An X lane writes statements
 and hands off automatically to a fresh two-turn Fable reviewer. An M lane
 writes proofs under the ordinary proof review criteria. For a stopped or
