@@ -353,7 +353,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M251 09 and 11 both proved at 25d4fee. Combined at 3b71cc3,
   passed job 33105656, merged 8592007.
-  Verify both with the comparator after the combined check.
+  Replay both proofs in job 33106954.
 
 - M249 started 2026-12-14 17:48 EST. Opus xhigh, 6-7, 4 GB, 5 h, worktree. continuation at nonzero pairing. Prove 33 with both directions and arbitrary phase speed.
 
