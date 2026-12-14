@@ -118,6 +118,47 @@ theorem coef_one : coef 0 (1 : L) = 1 := by
   have := hc.const 1
   rwa [map_one, map_one] at this
 
+variable (ho : IsOrder ord)
+include ho
+
+/-- The leading coefficient of a polynomial of degree `≤ 3` in `m` (`ord m = -1`,
+`coef (-1) m = 1`) with coefficients of order `≥ 0`: the coefficient of `m^j` in order `-j`
+when the higher coefficients vanish. -/
+theorem coef_cubic {m c3 c2 c1 c0 : L} (hm : OrdGe ord m (-1)) (hm1 : coef (-1) m = 1)
+    (h3 : OrdGe ord c3 0) (h2 : OrdGe ord c2 0) (h1 : OrdGe ord c1 0) (h0 : OrdGe ord c0 0) :
+    (OrdGe ord (c3 * m ^ 3 + c2 * m ^ 2 + c1 * m + c0) (-3) ∧
+      coef (-3) (c3 * m ^ 3 + c2 * m ^ 2 + c1 * m + c0) = coef 0 c3) ∧
+    (c3 = 0 → OrdGe ord (c3 * m ^ 3 + c2 * m ^ 2 + c1 * m + c0) (-2) ∧
+      coef (-2) (c3 * m ^ 3 + c2 * m ^ 2 + c1 * m + c0) = coef 0 c2) ∧
+    (c3 = 0 → c2 = 0 → OrdGe ord (c3 * m ^ 3 + c2 * m ^ 2 + c1 * m + c0) (-1) ∧
+      coef (-1) (c3 * m ^ 3 + c2 * m ^ 2 + c1 * m + c0) = coef 0 c1) := by
+  have hm2 : OrdGe ord (m ^ 2) (-2) := (ho.ge_pow hm 2).mono (by norm_num)
+  have hm3 : OrdGe ord (m ^ 3) (-3) := (ho.ge_pow hm 3).mono (by norm_num)
+  have cm2 : coef (-2) (m ^ 2) = 1 := by
+    rw [pow_two, hc.coef_mul_of hm hm (by norm_num), hm1, one_mul]
+  have cm3 : coef (-3) (m ^ 3) = 1 := by
+    rw [pow_succ, hc.coef_mul_of hm2 hm (by norm_num), cm2, hm1, one_mul]
+  have t3 : OrdGe ord (c3 * m ^ 3) (-3) := (ho.ge_mul h3 hm3).mono (by norm_num)
+  have t2 : OrdGe ord (c2 * m ^ 2) (-2) := (ho.ge_mul h2 hm2).mono (by norm_num)
+  have t1 : OrdGe ord (c1 * m) (-1) := (ho.ge_mul h1 hm).mono (by norm_num)
+  have z3 : OrdGe ord (0 * m ^ 3) 0 := by rw [zero_mul]; exact OrdGe.zero 0
+  refine ⟨⟨ho.ge_add (ho.ge_add (ho.ge_add t3 (t2.mono (by norm_num))) (t1.mono (by norm_num)))
+      (h0.mono (by norm_num)), ?_⟩, fun e3 => ⟨?_, ?_⟩, fun e3 e2 => ⟨?_, ?_⟩⟩
+  · rw [hc.add, hc.add, hc.add, hc.coef_mul_of h3 hm3 (by norm_num), cm3,
+      hc.coef_eq_zero_of_ordGe t2 (by norm_num), hc.coef_eq_zero_of_ordGe t1 (by norm_num),
+      hc.coef_eq_zero_of_ordGe h0 (by norm_num)]
+    ring
+  · rw [e3, zero_mul, zero_add]
+    exact ho.ge_add (ho.ge_add t2 (t1.mono (by norm_num))) (h0.mono (by norm_num))
+  · rw [e3, zero_mul, zero_add, hc.add, hc.add, hc.coef_mul_of h2 hm2 (by norm_num), cm2,
+      hc.coef_eq_zero_of_ordGe t1 (by norm_num), hc.coef_eq_zero_of_ordGe h0 (by norm_num)]
+    ring
+  · rw [e3, e2, zero_mul, zero_mul, zero_add, zero_add]
+    exact ho.ge_add t1 (h0.mono (by norm_num))
+  · rw [e3, e2, zero_mul, zero_mul, zero_add, zero_add, hc.add,
+      hc.coef_mul_of h1 hm (by norm_num), hm1, hc.coef_eq_zero_of_ordGe h0 (by norm_num)]
+    ring
+
 end IsSeriesCoef
 
 end Coef
