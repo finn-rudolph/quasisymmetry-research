@@ -16,8 +16,8 @@ wave: (T' - rhs) + R31/8 - m R32/4 = 0
 PASS
 
 # swarm/sw run M233 swarm/M233/rowcheck.py size
-size: R20: 19 monomials over k0**2; highest jets k^(0), x^(1), y^(2), s^(0), fa^(1)
-size: R21: 7 monomials over k0**2; highest jets k^(0), x^(1), y^(1), s^(0)
-size: R30: 158 monomials over 6*k0**4; highest jets k^(0), x^(3), y^(4), s^(0), fa^(3), fb^(1)
-size: R31: 113 monomials over 3*k0**4; highest jets k^(0), x^(3), y^(3), s^(0), fa^(2)
-size: R32: 90 monomials over 6*k0**2; highest jets k^(0), x^(3), y^(4), s^(0), fa^(3)
+size: R20: 19 monomials over k0**2; highest jets k^(0), x^(1), y^(2), s^(0), fa^(1); constants I P a3 d3 e j
+size: R21: 7 monomials over k0**2; highest jets k^(0), x^(1), y^(1), s^(0); constants d3 e j
+size: R30: 158 monomials over 6*k0**4; highest jets k^(0), x^(3), y^(4), s^(0), fa^(3), fb^(1); constants A1 H04 H13 H22 H31 H40 I P P1 a3 d3 e j
+size: R31: 113 monomials over 3*k0**4; highest jets k^(0), x^(3), y^(3), s^(0), fa^(2); constants H04 H13 H22 H31 I P a3 d3 e j
+size: R32: 90 monomials over 6*k0**2; highest jets k^(0), x^(3), y^(4), s^(0), fa^(3); constants H04 H13 H22 I P a3 d3 e j

@@ -19,7 +19,7 @@ with (p0,p1,p2,p3) = (3 H31/4, H22/2, 3 H13/4, 3 H04), g = 2E^2 - 2 I^2 E, lam =
 
 Mode 'size' (sizing for a Lean evaluation): as 'free' but with Df2, Df3 left free (jets fa1, fb1, ...).
 Prints, for each of R20, R21, R30, R31, R32, the number of monomials of the numerator, the
-denominator and the highest jet of each function that occurs.
+denominator, the highest jet of each function and the profile constants that occur.
 
 Run from the repository root:  swarm/sw run M233 swarm/M233/rowcheck.py [free|wave|size|both]
 """
@@ -373,8 +373,10 @@ def main():
                 if mt:
                     top[mt.group(1)] = max(top.get(mt.group(1), -1), int(mt.group(2)))
             jets_s = ', '.join(f'{f}^({top[f]})' for f in fams if f in top)
+            consts = sorted(sym.name for sym in n.free_symbols
+                            if sym in {I, P, P1, A1, a3, d3s, es, js} or sym in HH.values())
             print(f'size: R{key[0]}{key[1]}: {len(sp.Add.make_args(n))} monomials over {d}; '
-                  f'highest jets {jets_s}', flush=True)
+                  f'highest jets {jets_s}; constants {" ".join(consts)}', flush=True)
         return
     print('PASS' if ok else 'FAIL')
     sys.exit(0 if ok else 1)
