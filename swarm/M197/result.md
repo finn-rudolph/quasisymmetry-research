@@ -1,5 +1,7 @@
 # M197 result · the actual eight-row determinant of X155 at one jet
 
+Use revision `7587e0c` to reproduce the calculations in this checkout. It includes the tested files from the local benchmark revisions cited below.
+
 **No GAP.** Every statement below is proved in Lean with no `sorry`. The only axioms are `propext`,
 `Quot.sound` and `Classical.choice`. All six kernels accept the proofs, through `lake comparator --paranoid` and
 through replay from exports. The test is M191 §5 item 3, for companion 34 [776ed0e6]. It takes the actual

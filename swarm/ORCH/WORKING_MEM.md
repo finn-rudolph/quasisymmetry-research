@@ -112,7 +112,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   1,531 declarations. Replayed with all six kernels, 315.71 s. Use
   swarm/ORCH/pressure_replay.sh on a completed proof worktree. For 36 and 40 see M195/result, orbit corollary.
 
-- M199 available for the example of 43. After M200, M201 for the rate
+- After M200, M201 for the rate
   model for 19, X177 for statements 12–16.
   Use pressure_proof_review.sh for any completed proof lane with new open lemmas.
 
@@ -121,7 +121,10 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   completed by the flow theorem in M198.
   Integrated PASS on 2,173 declarations.
 
-- M197 started 2026-12-14 03:30 EST. Opus xhigh, 8-11, 4 GB, 4 h, worktree. an exact eight-row determinant in Lean. Compare direct and factored proofs of the same exact case for 34 with independent replay.
+- M197 integrated 7587e0c, verified identical to a98e12f, 3,019 declarations.
+  Use 7587e0c to reproduce instead of the local benchmark commits. This
+  keeps a transient workstation path off the remote. No history rewrite.
+  One jet only. Reuse the weighted leading coefficient lemmas for 34.
 
 - X175 in review. Drafts 17–19 and witnesses at befe367. Astra 14,045,374 tokens. Fable 5.2 xhigh since 03:56. 17 draft files.
 
