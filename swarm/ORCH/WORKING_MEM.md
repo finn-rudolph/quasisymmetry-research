@@ -260,6 +260,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   with 4 million heartbeats (232 s, 27.8 GiB). M213/full_check 33064148
   passed 3a5e111 + patch with 42.44 GiB peak. Shipped the four built
   modules and logs, exact stage hashes confirmed at 7e428fb.
+  M220 reserved for reducing the cost of these proofs.
   Both M209 and M213 have request(s) in the worktree JOBS, copied to
   main. Preserve the main JOBS when integrating these branches.
   On scratch (`~/orcd/scratch/orch/`): `lean_X134f` (the base Lean build cache), `mhd` (the
@@ -306,4 +307,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X186 (Astra), M220 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X186 (Astra), M221 (Claude), S7 (strategy agents), Q6 (checking agents).
