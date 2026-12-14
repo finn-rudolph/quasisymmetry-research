@@ -21,8 +21,21 @@ This is general ODE theory, independent of the project. Mathlib has uniqueness (
 with smoothness in time (Picard–Lindelöf), but it lacks smooth dependence on the initial point. The lemma
 says that along a trajectory over `[0, T]` of a field `W` that is `C^∞` on an open `Ω` in a
 finite-dimensional space, the flow exists on `(-δ, T+δ) × N` for a neighbourhood `N` of the initial point.
-There it is jointly `C^∞`, stays in `Ω` and solves the ODE. The Lean statement is the one in
-`swarm/M196/NOTES.md`, verbatim. ORCH assigned it to lane M198. I proved no part of it.
+There it is jointly `C^∞`, stays in `Ω` and solves the ODE. ORCH assigned it to lane M198. I proved no
+part of it. The statement, verbatim from `swarm/M196/NOTES.md`:
+
+```lean
+theorem flow_smooth {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {Ω : Set E} (hΩ : IsOpen Ω) {W : E → E} (hW : ContDiffOn ℝ ∞ W Ω) {x₀ : E} {T : ℝ} (hT : 0 ≤ T)
+    {γ : ℝ → E} (hγ : ∀ τ ∈ Set.Icc 0 T, HasDerivWithinAt γ (W (γ τ)) (Set.Icc 0 T) τ ∧ γ τ ∈ Ω)
+    (h0 : γ 0 = x₀) :
+    ∃ N ∈ 𝓝 x₀, ∃ δ > 0, ∃ φ : ℝ × E → E, ContDiffOn ℝ ∞ φ (Set.Ioo (-δ) (T + δ) ×ˢ N) ∧
+      ∀ x ∈ N, φ (0, x) = x ∧ ∀ τ ∈ Set.Ioo (-δ) (T + δ),
+        φ (τ, x) ∈ Ω ∧ HasDerivAt (fun τ => φ (τ, x)) (W (φ (τ, x))) τ
+```
+
+Once M198 proves it, under any name, the `sorry` becomes a one-line application and nothing else in
+01 changes.
 
 Uses (both in `QS/Proofs/JointBoozerLocal.lean`):
 * `T = 1`, `E = ℝ² × E3`, `W(a, x) = (0, W_a x)` (`frameVec`, smooth on `ℝ² × V`). The transport
@@ -49,8 +62,8 @@ Frame (`JointBoozerFrame`): `W(β, γ) = (βB + γ ∇s×B)/|B|²` is the tangen
    then fixes the pair. Only continuity of the family is used.
 4. **local_family** (`JointBoozerLocal`). Source: "local choices of origins and transported cycles give
    smooth families." We take arbitrary charts `Y_t` on each leaf and the smooth base curve `x_t`. The
-   transport is `G(t, a) = Y_t(y_t + P_t⁻¹ a)`, the time-one flow of `W_a`, and it is smooth. Its zero
-   set `G(t, a) = x_t` is the lattice `P_t(2πℤ²)`. Then:
+   transport is `G(t, a) = Y_t(y_t + P_t⁻¹ a)`, the time-one flow of `W_a`, and it is smooth. Its set
+   of periods `{a : G(t, a) = x_t}` is the lattice `P_t(2πℤ²)`. Then:
    * The inverse function theorem (`LevelMap.exists_section`) continues a basis of the lattice at `t₀`
      to smooth periods `a₁(t), a₂(t)`.
    * They stay a basis by compactness of `[0,1]²` plus local injectivity of `G` near `(t₀, 0)`
