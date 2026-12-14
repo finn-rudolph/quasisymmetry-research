@@ -1,8 +1,8 @@
-STATUS 09:10 | now: §4 higher-pole case `pole_higher` (X156 (16)–(17)) | since last: §3 reduced to `false_of_place_mw` + general `exists_order_pole`; §4 reduced to places: `deriv_mem_stateField`, no-poles-constant glue, power-rule cases large/small/direct/w→0 PROVED; open there: `exists_power_rule`, `pole_higher`, `isAlgebraic_stateField` | next: pole_higher or isAlgebraic_stateField, check.sh by 11:45, result.md
+STATUS 09:38 | now: full check.sh running; then result.md | since last: §4 higher pole PROVED (MomentFieldHigherPole, X156 (16)–(17)); isAlgebraic_stateField PROVED (MomentFieldAlgebraic); exists_power_rule statement FIXED (needs finite generation; counterexample otherwise); open now: exists_puiseux_order, exists_order_pole, exists_power_rule (general), false_of_place_mw (§3) | next: check.sh result, result.md, sync
 
 # M212 notes · formal mixed arcs (companion 10)
 
-## Chain (all compiled; check.sh PASS at 7a96964; builds at b100f8d)
+## Chain (all compiled; check.sh PASS at 7a96964; builds at 6ca5af5)
 `QS.PeriodicMomentRigidity.proof` → `no_mixed_arc` → `mixed_arc_S_const` (exact type kept)
 → `mixed_arc_S_const_of_formal` → `formal_mixed_arc_S_const` (ℝ⟦X⟧, arbitrary data)
 → [`realToLaurent` into ℂ⸨X⸩, `laurent_isComplexConstants`] → `field_mixed_arc_S_const`
@@ -14,8 +14,12 @@ STATUS 09:10 | now: §4 higher-pole case `pole_higher` (X156 (16)–(17)) | sinc
   open general `QS.MomentField.exists_order_pole` (QS/Lib/MomentFieldPlace) and the open
   specific `IsMixedArcState.false_of_place_mw` (the X156 §3 place over m = ∞)
 - `IsMixedArcState.dS_eq_zero_of_dependent` (§4) — proved (MomentFieldPoles) from
-  `exists_order_pole`, open general `QS.MomentField.exists_power_rule` (QS/Lib/MomentFieldLocal),
-  open `IsMixedArcState.isAlgebraic_stateField` (elementary) and open `pole_higher` (θ < 0)
+  `exists_order_pole` and the open general `QS.MomentField.exists_power_rule`
+  (QS/Lib/MomentFieldLocal); all X156 §4 cases proved (MomentFieldPoleCases, MomentFieldHigherPole),
+  `isAlgebraic_stateField` proved.
+
+Open lemmas (4): general `exists_puiseux_order`, `exists_order_pole`, `exists_power_rule`;
+specific `IsMixedArcState.false_of_place_mw` (X156 §3).
 
 ## Files
 - `QS/Lib/MomentFieldDeriv.lean`: `IsRealDeriv` (rules of a derivation), `IsComplexConstants`.
@@ -33,10 +37,27 @@ STATUS 09:10 | now: §4 higher-pole case `pole_higher` (X156 (16)–(17)) | sinc
 - `QS/Lib/MomentFieldPlace.lean`: open `exists_order_pole`; constants via minimal polynomials,
   "no poles ⇒ constant" (`IsComplexConstants.deriv_eq_zero_of_ordGe`).
 - `QS/Lib/MomentFieldLocal.lean`: `IsPowerRule` (D f ≈ ord f · u · f), open `exists_power_rule`.
-- `QS/Proofs/MomentFieldPoleCases.lean`: X156 §4 cases at a place (`PoleData`), open `pole_higher`.
+- `QS/Proofs/MomentFieldPoleCases.lean`: X156 §4 cases at a place (`PoleData`): large / small /
+  direct / w → 0.
+- `QS/Proofs/MomentFieldHigherPole.lean`: higher pole of ω (X156 (16)–(17)): `higher_xi`
+  (Ξ/w = -(3a/8)u + o(u)), `xi_eq_cubic`, `ordGe_m_of_cubic`, `higher_a` (a < 2θ), `deriv_cubic`,
+  `false_of_higher` ((3/32)a(10θ - 9a)u² = o(u²)); `ordGe_S_of_powerRule` combines the cases.
+- `QS/Lib/MomentFieldAlgebraic.lean`: `IsRealDeriv.aeval_eq` (derivative of p(z), coefficients in
+  an intermediate field), `isAlgebraic_of_not_algebraicIndependent`, `mem_algebraicClosure_of_sq`.
 
 ## Done
 - M204's `mixed_arc_dependent`, `mixed_arc_S_const_of_dependent` deleted (no other uses).
+
+## Statement check of open lemmas (09:35)
+- `exists_power_rule` was false as first stated (L only algebraic over ℂ(z)): the Puiseux field
+  ⋃ℂ(z^{1/n}), D = d/dz, place z = 0: f = z^a + z^{a+1/n} gives D f - a f/z of order
+  ord f - 1 + 1/n, no uniform σ. Fixed by `hfg : ∃ S finite, L = ℝ(S)`; the use has
+  L = ℝ(i, w, m, x, y, h).
+- `exists_puiseux_order`: F = ℝ(i, s, t, z, h) embeds in k̄((z^{-1/e})), k = ℂ(s, t);
+  coefficientwise ∂_s, ∂_t and d/dz restrict to F by uniqueness of derivation extensions
+  (F/k(z) separable); ord extends to K with values in ℚ (Gauss + algebraic). True.
+- `exists_order_pole`: degree valuation of k(z), Gauss extension over a transcendence basis,
+  then algebraic extension (value group in ℚ). True.
 
 ## §2 valuation argument (done; no (5) needed)
 Tie, as formalized: N = y r² h⁵ + R² has order > -2n (identity N = D_*²(yh³+u²) - yh³(2rhδ+δ²)
