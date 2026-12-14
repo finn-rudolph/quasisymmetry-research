@@ -15,6 +15,8 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 /-! Lane M208, companion 05. The period tends to the period of the orbit (`|M| = 1`).
 
+* `exists_frame`, `exists_level_arcs`, `exists_no_short_return`: a frame adapted to `dF`, the
+  level arcs of `F` in a plane, and the absence of short returns near a point of the orbit.
 * `period_tendsto` (H1b-lim; X162/geometry §2, paragraph at L76; X162/REVIEW 2a third bullet):
   near a periodic orbit `c` of a smooth field `V` along which a first integral `F` is
   noncritical at `x₀`, if all orbits off `c` are periodic with continuous least period `T` and
@@ -46,8 +48,130 @@ theorem abs_inner_div_le {x v : E3} (hv : v ≠ 0) :
         gcongr; exact abs_real_inner_le_norm x v
     _ = ‖x‖ * ‖v‖ ^ 2 := by ring
 
--- The local return-map argument is one long proof with many intermediate radii.
-set_option maxHeartbeats 1600000 in
+/-- **A frame adapted to a covector.** For `e ≠ 0` and `L ≠ 0` with `L e = 0` there are `n ⊥ e`
+with `L n = 1` and `m = e × n ≠ 0`; every vector orthogonal to `e` is a combination of `n, m`. -/
+theorem exists_frame {e : E3} (he : e ≠ 0) {L : E3 →L[ℝ] ℝ} (hL : L ≠ 0) (hLe : L e = 0) :
+    ∃ n m : E3, L n = 1 ∧ inner ℝ e n = 0 ∧ inner ℝ e m = 0 ∧ n ≠ 0 ∧ m ≠ 0 ∧
+      ∀ w, inner ℝ e w = 0 →
+        w = (inner ℝ w n / inner ℝ n n) • n + (inner ℝ w m / inner ℝ m m) • m := by
+  have hee : 0 < inner ℝ e e := by
+    rw [real_inner_self_eq_norm_sq]; exact pow_pos (norm_pos_iff.2 he) 2
+  obtain ⟨v, hv⟩ : ∃ v, L v ≠ 0 := by
+    by_contra h
+    push Not at h
+    exact hL (ContinuousLinearMap.ext fun x => by simpa using h x)
+  obtain ⟨n, hn⟩ : ∃ n : E3, n = (L v)⁻¹ • (v - (inner ℝ e v / inner ℝ e e) • e) := ⟨_, rfl⟩
+  have hLn : L n = 1 := by
+    rw [hn, map_smul, map_sub, map_smul, hLe, smul_zero, sub_zero, smul_eq_mul,
+      inv_mul_cancel₀ hv]
+  have hen : inner ℝ e n = 0 := by
+    rw [hn, inner_smul_right, inner_sub_right, inner_smul_right, div_mul_cancel₀ _ hee.ne',
+      sub_self, mul_zero]
+  have hn0 : n ≠ 0 := by
+    intro h
+    rw [h, map_zero] at hLn
+    exact zero_ne_one hLn
+  have hnn : 0 < inner ℝ n n := by
+    rw [real_inner_self_eq_norm_sq]; exact pow_pos (norm_pos_iff.2 hn0) 2
+  obtain ⟨m, hm⟩ : ∃ m : E3, m = cross e n := ⟨_, rfl⟩
+  have hem : inner ℝ e m = 0 := hm ▸ inner_cross_self_left e n
+  have hne' : inner ℝ n e = 0 := by rw [real_inner_comm]; exact hen
+  have hmm : inner ℝ m m = inner ℝ e e * inner ℝ n n := by
+    rw [hm, inner_cross_eq, cross_cross_right, inner_sub_right, inner_smul_right,
+      inner_smul_right, hen]
+    ring
+  have hmm0 : 0 < inner ℝ m m := by rw [hmm]; exact mul_pos hee hnn
+  have hm0 : m ≠ 0 := by
+    intro h
+    rw [h, inner_zero_left] at hmm0
+    exact lt_irrefl _ hmm0
+  refine ⟨n, m, hLn, hen, hem, hn0, hm0, fun w hw => ?_⟩
+  have h1 := smul_eq_triple e n m w
+  have hc1 : cross n m = inner ℝ n n • e := by
+    rw [hm, cross_cross_right, hne', zero_smul, sub_zero]
+  have hc2 : cross m e = inner ℝ e e • n := by
+    rw [hm, cross_cross_eq_left, hne', zero_smul, sub_zero]
+  have hw' : inner ℝ w e = 0 := by rw [real_inner_comm]; exact hw
+  rw [hc1, hc2, ← hm] at h1
+  simp only [inner_smul_right, hw', mul_zero, zero_smul, zero_add] at h1
+  have hD : inner ℝ n n * inner ℝ e e ≠ 0 := (mul_pos hnn hee).ne'
+  apply smul_right_injective E3 hD
+  simp only
+  rw [h1, smul_add, smul_smul, smul_smul, hmm]
+  congr 1
+  · congr 1
+    field_simp
+  · congr 1
+    field_simp
+
+/-- **Level arcs.** If `dF(p) n = 1`, the level sets of `F` near `p` in the plane spanned by `n`
+and `m` through `p` are the arcs `b ↦ p + α(a, b) n + b m`, `α` smooth with `α(F p, 0) = 0`. -/
+theorem exists_level_arcs {N : Set E3} (hN : IsOpen N) {F : E3 → ℝ} (hF : ContDiffOn ℝ ∞ F N)
+    {p n m : E3} (hp : p ∈ N) (hn : fderiv ℝ F p n = 1) :
+    ∃ εA > 0, ∃ WA : Set (ℝ × ℝ), IsOpen WA ∧ (F p, 0) ∈ WA ∧ ∃ α : ℝ × ℝ → ℝ,
+      ContDiffOn ℝ ∞ α WA ∧ α (F p, 0) = 0 ∧ ∀ q ∈ WA, |α q| < εA ∧
+        F (p + α q • n + q.2 • m) = q.1 ∧ p + α q • n + q.2 • m ∈ N ∧
+        ∀ t, |t| < εA → F (p + t • n + q.2 • m) = q.1 → t = α q := by
+  have hFd : ∀ y ∈ N, HasFDerivAt F (fderiv ℝ F y) y := fun y hy =>
+    ((hF.contDiffAt (hN.mem_nhds hy)).differentiableAt (by simp)).hasFDerivAt
+  set fA : (ℝ × ℝ) × ℝ → ℝ := fun q => F (p + q.2 • n + q.1.2 • m) - q.1.1 with hfA
+  have hlin : ContDiff ℝ ∞ (fun q : (ℝ × ℝ) × ℝ => p + q.2 • n + q.1.2 • m) := by fun_prop
+  set OA : Set ((ℝ × ℝ) × ℝ) := (fun q : (ℝ × ℝ) × ℝ => p + q.2 • n + q.1.2 • m) ⁻¹' N
+    with hOA
+  have hOAo : IsOpen OA := hN.preimage hlin.continuous
+  have hfAs : ContDiffOn ℝ ∞ fA OA :=
+    (hF.comp hlin.contDiffOn fun q hq => hq).sub (contDiff_fst.comp contDiff_fst).contDiffOn
+  have hfAd : ∀ q : ℝ × ℝ, ∀ a : ℝ, p + a • n + q.2 • m ∈ N →
+      HasDerivAt (fun a => fA (q, a)) (fderiv ℝ F (p + a • n + q.2 • m) n) a := by
+    intro q a hq
+    have h1 : HasDerivAt (fun a : ℝ => p + a • n + q.2 • m) n a := by
+      simpa using (((hasDerivAt_id a).smul_const n).const_add p).add_const (q.2 • m)
+    exact ((hFd _ hq).comp_hasDerivAt a h1).sub_const q.1
+  have hbase : ((F p, (0 : ℝ)), (0 : ℝ)) ∈ OA := by
+    simp only [hOA, mem_preimage, zero_smul, add_zero]; exact hp
+  obtain ⟨εA, hεA, WA, hWA, hxWA, α, hαs, hα0, hα, hαO⟩ :=
+    exists_implicit_root hOAo hfAs (y₀ := (F p, 0)) (t₀ := 0) hbase
+      (by simp [hfA])
+      (by
+        rw [fderiv_apply_zero_one ((hfAs.contDiffAt (hOAo.mem_nhds hbase)).differentiableAt
+          (by simp)) (hfAd _ 0 (by simpa using hp))]
+        simp only [zero_smul, add_zero]
+        rw [hn]
+        exact one_pos)
+  refine ⟨εA, hεA, WA, hWA, hxWA, α, hαs, hα0, fun q hq => ⟨?_, ?_, ?_, ?_⟩⟩
+  · have := (hα q hq).1
+    rw [abs_lt]
+    constructor <;> linarith [this.1, this.2]
+  · have := (hα q hq).2.1
+    simp only [hfA, sub_eq_zero] at this
+    exact this
+  · exact hαO q hq _ (hα q hq).1
+  · intro t ht hFt
+    rw [abs_lt] at ht
+    exact (hα q hq).2.2 t ⟨by linarith [ht.1], by linarith [ht.2]⟩
+      (by simp only [hfA]; rw [hFt, sub_self])
+
+/-- **No short returns.** If `ψ(t, x₀) ≠ x₀` for `t ∈ [η, T₀ - η]` and `ψ` is continuous, the same
+holds for `y` near `x₀` (tube lemma). -/
+theorem exists_no_short_return {ψ : ℝ × E3 → E3} {a b η T₀ : ℝ} {N₀ : Set E3}
+    (hN₀ : IsOpen N₀) (hψ : ContinuousOn ψ (Ioo a b ×ˢ N₀)) {x₀ : E3} (hx₀ : x₀ ∈ N₀)
+    (hK : Icc η (T₀ - η) ⊆ Ioo a b) (hne : ∀ t ∈ Icc η (T₀ - η), ψ (t, x₀) ≠ x₀) :
+    ∃ U : Set E3, IsOpen U ∧ x₀ ∈ U ∧ ∀ y ∈ U, ∀ t ∈ Icc η (T₀ - η), ψ (t, y) ≠ y := by
+  have hG : IsOpen ((Ioo a b ×ˢ N₀) ∩ (fun q : ℝ × E3 => ψ q - q.2) ⁻¹' {0}ᶜ) :=
+    (hψ.sub continuousOn_snd).isOpen_inter_preimage (isOpen_Ioo.prod hN₀)
+      isOpen_compl_singleton
+  obtain ⟨U₁, U₂, -, hU₂, hKU₁, hxU₂, hU₁₂⟩ := generalized_tube_lemma
+    (isCompact_Icc (a := η) (b := T₀ - η)) (isCompact_singleton (x := x₀)) hG (by
+      rintro ⟨t, y⟩ ⟨ht, hy⟩
+      rw [mem_singleton_iff] at hy
+      subst hy
+      refine ⟨⟨hK ht, hx₀⟩, ?_⟩
+      simp only [mem_preimage, mem_compl_iff, mem_singleton_iff, sub_eq_zero]
+      exact hne t ht)
+  refine ⟨U₂, hU₂, hxU₂ (mem_singleton _), fun y hy t ht hψy => ?_⟩
+  have := hU₁₂ (mk_mem_prod (hKU₁ ht) hy)
+  exact this.2 (by simp [hψy])
+
 /-- **The period tends to `T₀` (H1b-lim, `|M| = 1`).** Under the hypotheses of
 `exists_smooth_period`, the least period `T y` of the orbits off the periodic orbit `c` tends to
 its least period `T₀` at a point `x₀` of `c` where `dF ≠ 0`. -/
@@ -93,51 +217,7 @@ theorem period_tendsto (N : Set E3) (V : E3 → E3) (F T : E3 → ℝ) (Θ : ℝ
   -- the orbits off the core
   have hΘsol : ∀ y ∈ N \ range c, ∀ t, HasDerivAt (fun t => Θ t y) (V (Θ t y)) t ∧ Θ t y ∈ N :=
     fun y hy t => ⟨((horb y hy).2.2.1 t).2, ((horb y hy).2.2.1 t).1.1⟩
-  have hΘshift : ∀ y ∈ N \ range c, ∀ s t, Θ t (Θ s y) = Θ (s + t) y := by
-    intro y hy s t
-    have hz := ((horb y hy).2.2.1 s).1
-    refine eq_of_ode hV1 (hΘsol _ hz) (fun t => ⟨?_, ((horb y hy).2.2.1 (s + t)).1.1⟩)
-      (t₀ := 0) (by rw [(horb _ hz).2.1, add_zero]) t
-    exact ((horb y hy).2.2.1 (s + t)).2.comp_const_add s t
-  have hΘret : ∀ y ∈ N \ range c, ∀ s t, Θ (s + t) y = Θ s y ↔ Θ t y = y := by
-    intro y hy s t
-    constructor
-    · intro h
-      have := eq_of_ode hV1 (f := fun r => Θ (r + t) y) (g := fun r => Θ r y)
-        (fun r => ⟨((horb y hy).2.2.1 (r + t)).2.comp_add_const r t,
-          ((horb y hy).2.2.1 (r + t)).1.1⟩) (hΘsol y hy) (t₀ := s)
-        h 0
-      simpa [(horb y hy).2.1] using this
-    · intro h
-      have := eq_of_ode hV1 (f := fun r => Θ (r + t) y) (g := fun r => Θ r y)
-        (fun r => ⟨((horb y hy).2.2.1 (r + t)).2.comp_add_const r t,
-          ((horb y hy).2.2.1 (r + t)).1.1⟩) (hΘsol y hy) (t₀ := 0)
-        (by simp only [zero_add, (horb y hy).2.1]; exact h) s
-      simpa [add_comm] using this
-  have hTinv : ∀ y ∈ N \ range c, ∀ s, T (Θ s y) = T y := by
-    intro y hy s
-    have hz := ((horb y hy).2.2.1 s).1
-    have hiff : ∀ t, Θ t (Θ s y) = Θ s y ↔ Θ t y = y := fun t => by
-      rw [hΘshift y hy, hΘret y hy]
-    have hTz := (horb _ hz).1
-    have hTy := (horb y hy).1
-    obtain ⟨k, hk⟩ := ((horb y hy).2.2.2 (T (Θ s y))).1
-      ((hiff _).1 (((horb _ hz).2.2.2 _).2 ⟨1, by simp⟩))
-    obtain ⟨k', hk'⟩ := ((horb _ hz).2.2.2 (T y)).1
-      ((hiff _).2 (((horb y hy).2.2.2 _).2 ⟨1, by simp⟩))
-    have hk1 : (1 : ℝ) ≤ k := by
-      have : (0 : ℝ) < k := by
-        by_contra h
-        push Not at h
-        nlinarith
-      exact_mod_cast (show (0 : ℤ) < k by exact_mod_cast this)
-    have hk'1 : (1 : ℝ) ≤ k' := by
-      have : (0 : ℝ) < k' := by
-        by_contra h
-        push Not at h
-        nlinarith
-      exact_mod_cast (show (0 : ℤ) < k' by exact_mod_cast this)
-    nlinarith
+  obtain ⟨hΘshift, hTinv⟩ := orbit_shift_period hV1 (S := N \ range c) (fun y hy => hy.1) horb
   have hNc : IsOpen (N \ range c) := hN.sdiff hΓc
   -- the flow along the orbit through `x₀ = c u` for one period
   obtain ⟨N₀, hN₀, hx₀N₀, δ, hδ, ψ, hψ, -⟩ := SmoothFlow.exists_flow_along 0 hN hV hT₀.le
@@ -247,17 +327,9 @@ theorem period_tendsto (N : Set E3) (V : E3 → E3) (F T : E3 → ℝ) (Θ : ℝ
   have hη0 : 0 < η := by have := lt_min hε₀ hε₁; positivity
   have hηε₀ : η < ε₀ := by have := min_le_left ε₀ ε₁; linarith
   have hηε₁ : η < ε₁ := by have := min_le_right ε₀ ε₁; linarith
-  have hG : IsOpen ((Ioo (-δ) (T₀ + δ) ×ˢ N₀) ∩ (fun q : ℝ × E3 => ψ q - q.2) ⁻¹' {0}ᶜ) :=
-    (hψs.continuousOn.sub continuousOn_snd).isOpen_inter_preimage hD isOpen_compl_singleton
-  obtain ⟨U₁, U₂, -, hU₂, hKU₁, hxU₂, hU₁₂⟩ := generalized_tube_lemma
-    (isCompact_Icc (a := η) (b := T₀ - η)) (isCompact_singleton (x := c u)) hG (by
-      rintro ⟨t, y⟩ ⟨ht, hy⟩
-      rw [mem_singleton_iff] at hy
-      subst hy
-      have htD : t ∈ Ioo (-δ) (T₀ + δ) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
-      refine ⟨⟨htD, hx₀N₀⟩, ?_⟩
-      simp only [mem_preimage, mem_compl_iff, mem_singleton_iff, sub_eq_zero]
-      rw [hψcu t htD]
+  obtain ⟨U₂, hU₂, hxU₂, hU₂ne⟩ := exists_no_short_return (η := η) (T₀ := T₀) hN₀
+    hψs.continuousOn hx₀N₀ (fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩) (fun t ht => by
+      rw [hψcu t ⟨by linarith [ht.1], by linarith [ht.2]⟩]
       exact hcne t ⟨by linarith [ht.1], by linarith [ht.2]⟩)
   have hshort : ∀ y ∈ W₀ ∩ U₂, inner ℝ e (y - c u) = 0 → ∀ t ∈ Ioc 0 (T₀ - ε₁),
       ψ (t, y) ≠ y := by
@@ -266,8 +338,7 @@ theorem period_tendsto (N : Set E3) (V : E3 → E3) (F T : E3 → ℝ) (Θ : ℝ
     · have := hs₀P y hy0 hyP t ⟨by linarith [ht.1], by linarith⟩
         (by simp only [hh₀]; rw [hψy]; exact hyP)
       linarith [ht.1]
-    · have := hU₁₂ (mk_mem_prod (hKU₁ ⟨htη, by linarith [ht.2]⟩) hy2)
-      exact this.2 (by simp [hψy])
+    · exact hU₂ne y hy2 t ⟨htη, by linarith [ht.2]⟩ hψy
   -- the orbit meets `Σ` near `x₀` only at `x₀`
   have hKc : IsCompact ((fun t => c (u + t)) '' Icc η (T₀ - η)) :=
     isCompact_Icc.image (hcd.continuous.comp (continuous_const.add continuous_id))
@@ -292,92 +363,17 @@ theorem period_tendsto (N : Set E3) (V : E3 → E3) (F T : E3 → ℝ) (Θ : ℝ
       rw [hct, h0, add_zero]
     · exact absurd ⟨_, ⟨hsη, by linarith [hs.2]⟩, hct.symm⟩ (hrdb ht)
   -- a frame `e, n, m` with `dF(x₀) n = 1`
-  set L := fderiv ℝ F (c u) with hL
-  obtain ⟨v, hv⟩ : ∃ v, L v ≠ 0 := by
-    by_contra h
-    push Not at h
-    exact hdF₁ (ContinuousLinearMap.ext fun x => by simpa using h x)
-  have hLe : L e = 0 := hFV _ (hcmem u)
-  obtain ⟨n, hn⟩ : ∃ n : E3, n = (L v)⁻¹ • (v - (inner ℝ e v / inner ℝ e e) • e) := ⟨_, rfl⟩
-  have hLn : L n = 1 := by
-    rw [hn, map_smul, map_sub, map_smul, hLe, smul_zero, sub_zero, smul_eq_mul,
-      inv_mul_cancel₀ hv]
-  have hen : inner ℝ e n = 0 := by
-    rw [hn, inner_smul_right, inner_sub_right, inner_smul_right, div_mul_cancel₀ _ hee.ne',
-      sub_self, mul_zero]
-  have hn0 : n ≠ 0 := by
-    intro h
-    rw [h, map_zero] at hLn
-    exact zero_ne_one hLn
-  have hnn : 0 < inner ℝ n n := by
-    rw [real_inner_self_eq_norm_sq]; exact pow_pos (norm_pos_iff.2 hn0) 2
-  obtain ⟨m, hm⟩ : ∃ m : E3, m = cross e n := ⟨_, rfl⟩
-  have hem : inner ℝ e m = 0 := hm ▸ inner_cross_self_left e n
-  have hne' : inner ℝ n e = 0 := by rw [real_inner_comm]; exact hen
-  have hmm : inner ℝ m m = inner ℝ e e * inner ℝ n n := by
-    rw [hm, inner_cross_eq, cross_cross_right, inner_sub_right, inner_smul_right,
-      inner_smul_right, hen]
-    ring
-  have hmm0 : 0 < inner ℝ m m := by rw [hmm]; exact mul_pos hee hnn
-  have hm0 : m ≠ 0 := by
-    intro h
-    rw [h, inner_zero_left] at hmm0
-    exact lt_irrefl _ hmm0
-  have hdec : ∀ w, inner ℝ e w = 0 →
-      w = (inner ℝ w n / inner ℝ n n) • n + (inner ℝ w m / inner ℝ m m) • m := by
-    intro w hw
-    have h1 := smul_eq_triple e n m w
-    have hc1 : cross n m = inner ℝ n n • e := by
-      rw [hm, cross_cross_right, hne', zero_smul, sub_zero]
-    have hc2 : cross m e = inner ℝ e e • n := by
-      rw [hm, cross_cross_eq_left, hne', zero_smul, sub_zero]
-    have hw' : inner ℝ w e = 0 := by rw [real_inner_comm]; exact hw
-    rw [hc1, hc2, ← hm] at h1
-    simp only [inner_smul_right, hw', mul_zero, zero_smul, zero_add] at h1
-    have hD : inner ℝ n n * inner ℝ e e ≠ 0 := (mul_pos hnn hee).ne'
-    apply smul_right_injective E3 hD
-    simp only
-    rw [h1, smul_add, smul_smul, smul_smul, hmm]
-    congr 1
-    · congr 1
-      field_simp
-    · congr 1
-      field_simp
+  obtain ⟨n, m, hLn, hen, hem, hn0, hm0, hdec⟩ := exists_frame he hdF₁ (hFV _ (hcmem u))
   -- the level arcs `b ↦ σ a b` of `F` in `Σ`
-  set fA : (ℝ × ℝ) × ℝ → ℝ := fun p => F (c u + p.2 • n + p.1.2 • m) - p.1.1 with hfA
-  have hlin : ContDiff ℝ ∞ (fun p : (ℝ × ℝ) × ℝ => c u + p.2 • n + p.1.2 • m) := by fun_prop
-  set OA : Set ((ℝ × ℝ) × ℝ) := (fun p : (ℝ × ℝ) × ℝ => c u + p.2 • n + p.1.2 • m) ⁻¹' N
-    with hOA
-  have hOAo : IsOpen OA := hN.preimage hlin.continuous
-  have hfAs : ContDiffOn ℝ ∞ fA OA :=
-    (hF.comp hlin.contDiffOn fun p hp => hp).sub (contDiff_fst.comp contDiff_fst).contDiffOn
-  have hfAd : ∀ q : ℝ × ℝ, ∀ a : ℝ, c u + a • n + q.2 • m ∈ N →
-      HasDerivAt (fun a => fA (q, a)) (fderiv ℝ F (c u + a • n + q.2 • m) n) a := by
-    intro q a hq
-    have h1 : HasDerivAt (fun a : ℝ => c u + a • n + q.2 • m) n a := by
-      simpa using (((hasDerivAt_id a).smul_const n).const_add (c u)).add_const (q.2 • m)
-    exact ((hFd _ hq).comp_hasDerivAt a h1).sub_const q.1
-  have hbase : ((F (c u), (0 : ℝ)), (0 : ℝ)) ∈ OA := by
-    simp only [hOA, mem_preimage, zero_smul, add_zero]; exact hcmem u
-  obtain ⟨εA, hεA, WA, hWA, hxWA, α, hαs, hα0, hα, hαO⟩ :=
-    exists_implicit_root hOAo hfAs (y₀ := (F (c u), 0)) (t₀ := 0) hbase
-      (by simp [hfA])
-      (by
-        rw [fderiv_apply_zero_one ((hfAs.contDiffAt (hOAo.mem_nhds hbase)).differentiableAt
-          (by simp)) (hfAd _ 0 (by simpa using hcmem u))]
-        simp only [zero_smul, add_zero]
-        rw [hLn]
-        exact one_pos)
+  obtain ⟨εA, hεA, WA, hWA, hxWA, α, hαs, hα0, hα⟩ :=
+    exists_level_arcs hN hF (hcmem u) (m := m) hLn
   obtain ⟨σ, hσ⟩ : ∃ σ : ℝ → ℝ → E3, σ = fun a b => c u + α (a, b) • n + b • m := ⟨_, rfl⟩
   have hσF : ∀ a b, (a, b) ∈ WA → F (σ a b) = a := by
     intro a b hab
-    have := (hα _ hab).2.1
-    simp only [hfA, sub_eq_zero] at this
-    rw [hσ]; exact this
+    rw [hσ]; exact (hα _ hab).2.1
   have hσN : ∀ a b, (a, b) ∈ WA → σ a b ∈ N := by
     intro a b hab
-    have := hαO _ hab (α (a, b)) (hα _ hab).1
-    rw [hσ]; exact this
+    rw [hσ]; exact (hα _ hab).2.2.1
   have hσP : ∀ a b, inner ℝ e (σ a b - c u) = 0 := by
     intro a b
     rw [hσ]
@@ -398,11 +394,10 @@ theorem period_tendsto (N : Set E3) (V : E3 → E3) (F T : E3 → ℝ) (Θ : ℝ
       w = σ (F w) (bc w) := by
     intro w hP hW hα'
     have hd := hdec _ hP
-    have hroot : fA ((F w, bc w), αc w) = 0 := by
-      simp only [hfA, hαc, hbc]
-      rw [add_assoc, ← hd, add_sub_cancel, sub_self]
-    have := (hα _ hW).2.2 (αc w) ⟨by rw [abs_lt] at hα'; linarith [hα'.1],
-      by rw [abs_lt] at hα'; linarith [hα'.2]⟩ hroot
+    have hroot : F (c u + αc w • n + (F w, bc w).2 • m) = (F w, bc w).1 := by
+      simp only [hαc, hbc]
+      rw [add_assoc, ← hd, add_sub_cancel]
+    have := (hα _ hW).2.2.2 (αc w) hα' hroot
     rw [hσ]
     simp only
     rw [← this, add_assoc]
@@ -435,7 +430,7 @@ theorem period_tendsto (N : Set E3) (V : E3 → E3) (F T : E3 → ℝ) (Θ : ℝ
       continuousOn_const).continuousAt (hN.mem_nhds (hcmem u))
   obtain ⟨rn, hrn, hrnb⟩ := Metric.continuousAt_iff.1 hFn (1 / 2) (by norm_num)
   obtain ⟨r0, hr0, hr0b⟩ := Metric.isOpen_iff.1 (hW₀.inter (hU₂.inter hW₁)) (c u)
-    ⟨hx₀W₀, hxU₂ (mem_singleton _), hx₀W₁⟩
+    ⟨hx₀W₀, hxU₂, hx₀W₁⟩
   set R0 := min (min r0 rd) (min rτ rn) with hR0def
   have hR0p : 0 < R0 := lt_min (lt_min hr0 hrd) (lt_min hrτ hrn)
   have hR0 : ∀ y, dist y (c u) < R0 → y ∈ W₀ ∧ y ∈ U₂ ∧ y ∈ W₁ ∧ dist y (c u) < rd ∧
@@ -448,8 +443,7 @@ theorem period_tendsto (N : Set E3) (V : E3 → E3) (F T : E3 → ℝ) (Θ : ℝ
     have h2 := hrnb (show dist y (c u) < rn from
       lt_of_lt_of_le hy ((min_le_right _ _).trans (min_le_right _ _)))
     rw [hτ0, Real.dist_eq] at h1
-    have hL1 : fderiv ℝ F (c u) n = 1 := hLn
-    rw [Real.dist_eq, hL1, abs_lt] at h2
+    rw [Real.dist_eq, hLn, abs_lt] at h2
     exact ⟨h0.1, h0.2.1, h0.2.2,
       lt_of_lt_of_le hy ((min_le_left _ _).trans (min_le_right _ _)), h1, by linarith [h2.1]⟩
   have hFca : ContinuousAt F (c u) := hF.continuousOn.continuousAt (hN.mem_nhds (hcmem u))
@@ -471,11 +465,11 @@ theorem period_tendsto (N : Set E3) (V : E3 → E3) (F T : E3 → ℝ) (Θ : ℝ
       · have h1 : |bc w| ≤ ‖w - c u‖ / ‖m‖ := by rw [hbc]; exact abs_inner_div_le hm0
         have h2 : r₃ ≤ ρA * ‖m‖ / 2 := (min_le_right _ _).trans (min_le_left _ _)
         refine lt_of_le_of_lt h1 ((div_lt_iff₀ hm').2 ?_)
-        nlinarith [mul_pos hρA hm']
+        linarith only [hwn, h2, mul_pos hρA hm']
     · have h1 : |αc w| ≤ ‖w - c u‖ / ‖n‖ := by rw [hαc]; exact abs_inner_div_le hn0
       have h2 : r₃ ≤ εA * ‖n‖ / 2 := (min_le_right _ _).trans (min_le_right _ _)
       refine lt_of_le_of_lt h1 ((div_lt_iff₀ hn').2 ?_)
-      nlinarith [mul_pos hεA hn']
+      linarith only [hwn, h2, mul_pos hεA hn']
   have hPca : ContinuousAt P (c u) := hPc.continuousAt (hW₁.mem_nhds hx₀W₁)
   obtain ⟨r₂', hr₂', hr₂b⟩ := Metric.continuousAt_iff.1 hPca r₃ hr₃p
   set r₂ := min r₂' r₃ with hr₂def
@@ -499,7 +493,7 @@ theorem period_tendsto (N : Set E3) (V : E3 → E3) (F T : E3 → ℝ) (Θ : ℝ
     intro a b ha hb
     have hβρ : β < ρ' := by
       rw [hβ, div_lt_iff₀ hm']
-      nlinarith [mul_pos hρ'p hm']
+      linarith only [hr₁ρ, mul_pos hρ'p hm']
     have hdist : dist (a, b) (F (c u), (0 : ℝ)) < ρ' := by
       rw [Prod.dist_eq, Real.dist_eq, Real.dist_eq, sub_zero]
       exact max_lt ha (lt_of_le_of_lt hb hβρ)
@@ -514,7 +508,7 @@ theorem period_tendsto (N : Set E3) (V : E3 → E3) (F T : E3 → ℝ) (Θ : ℝ
       have := mul_le_mul_of_nonneg_right hb hm'.le
       rwa [hβ, div_mul_cancel₀ _ hm'.ne'] at this
     rw [dist_eq_norm]
-    linarith [hσn a b]
+    linarith only [hσn a b, h1, h2, hr₁2]
   -- orbits starting near `x₀` stay away from the annulus `Q` of `Σ`
   set Q : Set E3 := {w | inner ℝ e (w - c u) = 0} ∩ closedBall (c u) r₃ ∩
     {w | r₁ ≤ dist w (c u)} with hQ
@@ -568,6 +562,9 @@ theorem period_tendsto (N : Set E3) (V : E3 → E3) (F T : E3 → ℝ) (Θ : ℝ
   have hkey1 : ∀ y, dist y (c u) < rk → inner ℝ e (y - c u) = 0 → y ∉ range c →
       F y ≠ F (c u) → T y = τ y := by
     intro y hy hyP hyc hFy
+    clear * - hy hyP hyc hFy hFc hN₀N hPF hPP hPc hPr hPΘ hR0 hTc hW' hW₁N₀ harc hbc hbcc hbox
+      hid' hlow hm' hm0 horb hrF'b hrWb hr₁R hΘshift hαs hβ hσ hσF hσN hσP hτ hτD
+      hT₀ hε₁ hR0p hr₃p hr₂p hr₁p hr₂3 hr₃R hr₁2
     have hyr₁ : dist y (c u) < r₁ := lt_of_lt_of_le hy (min_le_left _ _)
     have hyW' : y ∈ W' := hrWb (lt_of_lt_of_le hy (min_le_right _ _))
     have hyR := hr₁R y hyr₁
@@ -699,6 +696,7 @@ theorem period_tendsto (N : Set E3) (V : E3 → E3) (F T : E3 → ℝ) (Θ : ℝ
   have hkey : ∀ y, dist y (c u) < rk → inner ℝ e (y - c u) = 0 → y ∉ range c →
       T y = τ y := by
     intro y hy hyP hyc
+    clear * - hy hyP hyc hFc hFd hNc hN₀N hR0 hTc hW₁ hW₁N₀ hen hkey1 hrkR hτs hrk hR0p hn'
     by_cases hFy : F y = F (c u)
     swap
     · exact hkey1 y hy hyP hyc hFy

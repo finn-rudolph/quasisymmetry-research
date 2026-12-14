@@ -18,6 +18,7 @@ import QS.Lib.Vector3
 
 * `exists_implicit_root`: a smooth root `τ(y)` of `f(y, ·)` near a simple root, unique in a box.
 * `eq_of_ode`: two solutions of a `C¹` field that agree at one time agree everywhere.
+* `orbit_shift_period`: periodic solution curves compose along orbits, with constant period.
 * `exists_fixed_of_iterates`: a continuous map of an interval with an orbit inside it has a fixed
   point there.
 * `smul_eq_triple`, `cross_cross_right`: vector identities for a frame `e, n, e × n`.
@@ -162,6 +163,62 @@ theorem eq_of_ode {Ω : Set E3} {W : E3 → E3} (hW : ∀ x ∈ Ω, ContDiffAt �
     ⟨by linarith [neg_abs_le t₀, abs_nonneg t], by linarith [le_abs_self t₀, abs_nonneg t]⟩
     (fun s _ => hf s) (fun s _ => hg s) h0
     ⟨by linarith [neg_abs_le t, abs_nonneg t₀], by linarith [le_abs_self t, abs_nonneg t₀]⟩
+
+/-- **Orbits of a family of solution curves.** If each `Θ · y`, `y ∈ S ⊆ N`, solves a `C¹`
+field `V` on `N`, stays in `S`, starts at `y` and returns to `y` exactly at the multiples of
+`T y > 0`, then `Θ` composes along orbits and `T` is constant along them. -/
+theorem orbit_shift_period {N S : Set E3} {V : E3 → E3} (hV1 : ∀ y ∈ N, ContDiffAt ℝ 1 V y)
+    (hSN : S ⊆ N) {Θ : ℝ → E3 → E3} {T : E3 → ℝ}
+    (horb : ∀ y ∈ S, 0 < T y ∧ Θ 0 y = y ∧
+      (∀ t, Θ t y ∈ S ∧ HasDerivAt (fun t => Θ t y) (V (Θ t y)) t) ∧
+      ∀ t, Θ t y = y ↔ ∃ k : ℤ, t = k * T y) :
+    (∀ y ∈ S, ∀ s t, Θ t (Θ s y) = Θ (s + t) y) ∧ ∀ y ∈ S, ∀ s, T (Θ s y) = T y := by
+  have hΘsol : ∀ y ∈ S, ∀ t, HasDerivAt (fun t => Θ t y) (V (Θ t y)) t ∧ Θ t y ∈ N :=
+    fun y hy t => ⟨((horb y hy).2.2.1 t).2, hSN ((horb y hy).2.2.1 t).1⟩
+  have hΘshift : ∀ y ∈ S, ∀ s t, Θ t (Θ s y) = Θ (s + t) y := by
+    intro y hy s t
+    have hz := ((horb y hy).2.2.1 s).1
+    refine eq_of_ode hV1 (hΘsol _ hz) (fun t => ⟨?_, hSN ((horb y hy).2.2.1 (s + t)).1⟩)
+      (t₀ := 0) (by rw [(horb _ hz).2.1, add_zero]) t
+    exact ((horb y hy).2.2.1 (s + t)).2.comp_const_add s t
+  have hΘret : ∀ y ∈ S, ∀ s t, Θ (s + t) y = Θ s y ↔ Θ t y = y := by
+    intro y hy s t
+    constructor
+    · intro h
+      have := eq_of_ode hV1 (f := fun r => Θ (r + t) y) (g := fun r => Θ r y)
+        (fun r => ⟨((horb y hy).2.2.1 (r + t)).2.comp_add_const r t,
+          hSN ((horb y hy).2.2.1 (r + t)).1⟩) (hΘsol y hy) (t₀ := s)
+        h 0
+      simpa [(horb y hy).2.1] using this
+    · intro h
+      have := eq_of_ode hV1 (f := fun r => Θ (r + t) y) (g := fun r => Θ r y)
+        (fun r => ⟨((horb y hy).2.2.1 (r + t)).2.comp_add_const r t,
+          hSN ((horb y hy).2.2.1 (r + t)).1⟩) (hΘsol y hy) (t₀ := 0)
+        (by simp only [zero_add, (horb y hy).2.1]; exact h) s
+      simpa [add_comm] using this
+  refine ⟨hΘshift, fun y hy s => ?_⟩
+  have hz := ((horb y hy).2.2.1 s).1
+  have hiff : ∀ t, Θ t (Θ s y) = Θ s y ↔ Θ t y = y := fun t => by
+    rw [hΘshift y hy, hΘret y hy]
+  have hTz := (horb _ hz).1
+  have hTy := (horb y hy).1
+  obtain ⟨k, hk⟩ := ((horb y hy).2.2.2 (T (Θ s y))).1
+    ((hiff _).1 (((horb _ hz).2.2.2 _).2 ⟨1, by simp⟩))
+  obtain ⟨k', hk'⟩ := ((horb _ hz).2.2.2 (T y)).1
+    ((hiff _).2 (((horb y hy).2.2.2 _).2 ⟨1, by simp⟩))
+  have hk1 : (1 : ℝ) ≤ k := by
+    have : (0 : ℝ) < k := by
+      by_contra h
+      push Not at h
+      nlinarith
+    exact_mod_cast (show (0 : ℤ) < k by exact_mod_cast this)
+  have hk'1 : (1 : ℝ) ≤ k' := by
+    have : (0 : ℝ) < k' := by
+      by_contra h
+      push Not at h
+      nlinarith
+    exact_mod_cast (show (0 : ℤ) < k' by exact_mod_cast this)
+  nlinarith
 
 /-- The partial derivative in the last variable, from a derivative along the line. -/
 theorem fderiv_apply_zero_one {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

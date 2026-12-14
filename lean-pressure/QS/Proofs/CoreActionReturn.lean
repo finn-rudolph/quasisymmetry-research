@@ -145,51 +145,7 @@ theorem exists_smooth_period (N : Set E3) (V : E3 → E3) (F T : E3 → ℝ) (Θ
   -- the orbits off the core: uniqueness and invariance of the period
   have hΘsol : ∀ y ∈ N \ range c, ∀ t, HasDerivAt (fun t => Θ t y) (V (Θ t y)) t ∧ Θ t y ∈ N :=
     fun y hy t => ⟨((horb y hy).2.2.1 t).2, ((horb y hy).2.2.1 t).1.1⟩
-  have hΘshift : ∀ y ∈ N \ range c, ∀ s t, Θ t (Θ s y) = Θ (s + t) y := by
-    intro y hy s t
-    have hz := ((horb y hy).2.2.1 s).1
-    refine eq_of_ode hV1 (hΘsol _ hz) (fun t => ⟨?_, ((horb y hy).2.2.1 (s + t)).1.1⟩)
-      (t₀ := 0) (by rw [(horb _ hz).2.1, add_zero]) t
-    exact ((horb y hy).2.2.1 (s + t)).2.comp_const_add s t
-  have hΘret : ∀ y ∈ N \ range c, ∀ s t, Θ (s + t) y = Θ s y ↔ Θ t y = y := by
-    intro y hy s t
-    constructor
-    · intro h
-      have := eq_of_ode hV1 (f := fun r => Θ (r + t) y) (g := fun r => Θ r y)
-        (fun r => ⟨((horb y hy).2.2.1 (r + t)).2.comp_add_const r t,
-          ((horb y hy).2.2.1 (r + t)).1.1⟩) (hΘsol y hy) (t₀ := s)
-        h 0
-      simpa [(horb y hy).2.1] using this
-    · intro h
-      have := eq_of_ode hV1 (f := fun r => Θ (r + t) y) (g := fun r => Θ r y)
-        (fun r => ⟨((horb y hy).2.2.1 (r + t)).2.comp_add_const r t,
-          ((horb y hy).2.2.1 (r + t)).1.1⟩) (hΘsol y hy) (t₀ := 0)
-        (by simp only [zero_add, (horb y hy).2.1]; exact h) s
-      simpa [add_comm] using this
-  have hTinv : ∀ y ∈ N \ range c, ∀ s, T (Θ s y) = T y := by
-    intro y hy s
-    have hz := ((horb y hy).2.2.1 s).1
-    have hiff : ∀ t, Θ t (Θ s y) = Θ s y ↔ Θ t y = y := fun t => by
-      rw [hΘshift y hy, hΘret y hy]
-    have hTz := (horb _ hz).1
-    have hTy := (horb y hy).1
-    obtain ⟨k, hk⟩ := ((horb y hy).2.2.2 (T (Θ s y))).1
-      ((hiff _).1 (((horb _ hz).2.2.2 _).2 ⟨1, by simp⟩))
-    obtain ⟨k', hk'⟩ := ((horb _ hz).2.2.2 (T y)).1
-      ((hiff _).2 (((horb y hy).2.2.2 _).2 ⟨1, by simp⟩))
-    have hk1 : (1 : ℝ) ≤ k := by
-      have : (0 : ℝ) < k := by
-        by_contra h
-        push Not at h
-        nlinarith
-      exact_mod_cast (show (0 : ℤ) < k by exact_mod_cast this)
-    have hk'1 : (1 : ℝ) ≤ k' := by
-      have : (0 : ℝ) < k' := by
-        by_contra h
-        push Not at h
-        nlinarith
-      exact_mod_cast (show (0 : ℤ) < k' by exact_mod_cast this)
-    nlinarith
+  obtain ⟨hΘshift, hTinv⟩ := orbit_shift_period hV1 (S := N \ range c) (fun y hy => hy.1) horb
   -- the point `x₀` and the field there
   obtain ⟨u, rfl⟩ := hx₀
   obtain ⟨t₀', ht₀', hct⟩ := hper.exists_mem_Ico₀ hT₀ u
