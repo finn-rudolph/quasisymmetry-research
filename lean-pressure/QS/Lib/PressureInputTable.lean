@@ -161,6 +161,12 @@ def RT (T : Table) : Table := shiftUT (dvT T) ++ negT (shiftVT (duT T))
 
 def RO : OTab → OTab := Option.map fun a => (a.1, RT a.2)
 
+/-- Multiplication by `u` (degrees shift by one). -/
+def shiftUO : OTab → OTab := Option.map fun a => (a.1, shiftUT a.2)
+
+/-- Multiplication by `v`. -/
+def shiftVO : OTab → OTab := Option.map fun a => (a.1, shiftVT a.2)
+
 /-- The sum of `G 0, …, G (k - 1)`. -/
 def sumO (G : ℕ → OTab) : ℕ → OTab
   | 0 => some (1, [])
@@ -727,6 +733,26 @@ theorem rep_R (h : Rep x J n f t) : Rep x J n (Pressure.R f) (RO t) := by
     show TEq n _ (tpoly x l (RT T))
     rw [evl_R, ← Rr_C_mul, tpoly_RT]
     exact (h l hl).R
+
+theorem rep_shiftU (h : Rep x J n f t) : Rep x J (n + 1) (Pressure.u * f) (shiftUO t) := by
+  rcases t with _ | ⟨N, T⟩
+  · trivial
+  · intro l hl i j hij
+    show _ = (tpoly x l (shiftUT T)).coeff _
+    rw [tpoly_shiftUT, map_mul, Pressure.u, evl_X, mul_left_comm]
+    cases i with
+    | zero => rw [coeff_X0_mul_zero, coeff_X0_mul_zero]
+    | succ i => rw [coeff_X0_mul_succ, coeff_X0_mul_succ, h l hl i j (by omega)]
+
+theorem rep_shiftV (h : Rep x J n f t) : Rep x J (n + 1) (Pressure.v * f) (shiftVO t) := by
+  rcases t with _ | ⟨N, T⟩
+  · trivial
+  · intro l hl i j hij
+    show _ = (tpoly x l (shiftVT T)).coeff _
+    rw [tpoly_shiftVT, map_mul, Pressure.v, evl_X, mul_left_comm]
+    cases j with
+    | zero => rw [coeff_X1_mul_zero, coeff_X1_mul_zero]
+    | succ j => rw [coeff_X1_mul_succ, coeff_X1_mul_succ, h l hl i j (by omega)]
 
 theorem rep_sum_range (F : ℕ → Pressure.Poly) (G : ℕ → OTab) (k : ℕ)
     (h : ∀ a < k, Rep x J n (F a) (G a)) : Rep x J n (∑ a ∈ Finset.range k, F a) (sumO G k) := by
