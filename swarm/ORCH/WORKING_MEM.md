@@ -99,7 +99,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - M199 merged 09213fe. Force-free example of 43 proved with the field
   scaled by 1/4 to get unit speed. All six replays passed in 414.48 s.
   Next M214 for witnesses, M215 for 07, M216 and M217 for
-  09 and 11. X181 for 29–30.
+  09 and 11. X181 for 29–30. X182–185 cover 32–40.
 
 - M201 merged 7b6b161. Smooth model follows from data of 19, no new
   open lemma. Physical existence still uses 19. Keep InputIdentification
@@ -297,4 +297,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X182 (Astra), M218 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X186 (Astra), M218 (Claude), S7 (strategy agents), Q6 (checking agents).
