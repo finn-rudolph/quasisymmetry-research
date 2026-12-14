@@ -6,6 +6,7 @@ public import QS.Defs.PhysicalRankOneRows
 import QS.Proofs.RankSliceEnergy
 import QS.Proofs.RankSliceConic
 import QS.Proofs.RankSliceDrift
+public import QS.Proofs.RankSliceReference
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Topology.MetricSpace.Pseudo.Defs
 import Mathlib.Topology.Order.Real
@@ -69,9 +70,10 @@ slice `x = 0`.
 
 Route (X157/constant, ACCEPTED in X157/REVIEW §3):
 1. **Reference motion (5).** From the wave, `f = (w/2 - C_*)T + k'N + k(τ - 2A_*)L` is constant
-   (`A_* = I + v/2`, `C_* = E - v²/4 + A_*²`) and `(kL + 2A_*T)' = -f × T`; the Killing field
-   with linear part `-f×` gives the screw curves `X⁰(l,t) = R_t γ(l - 2A_*t)` with
-   `X⁰_t = k⁰L⁰` and constant energy.
+   (`A_* = I + v/2`, `C_* = E - v²/4 + A_*²`) and `(kL + 2A_*T)' = -f × T` (both proved:
+   `axis_reference`, `RankSliceReference.lean`); the Killing field with linear part `-f×` and
+   value `kL + 2A_*T` on the axis gives the screw curves `X⁰(l,t) = R_t γ(l - 2A_*t)` with
+   `X⁰_t = k⁰L⁰` and constant energy (not formalized).
 2. **Slice estimates (6).** On `(0,t)` put `u = H_y, b = H_x, h = H_xx`,
    `δ₀ = |H| + |u| + |b|`, `δ₁ = δ₀ + |u'| + |b'|`. The transport `Yρ = 0`, zero mean
    (`multiplier_mean`) and `RelativeBounds` give `ρ = O(δ₀)`, `ρ_x, ρ_y = O(δ₁)`, with any fixed
@@ -102,6 +104,22 @@ public theorem slice_vanishes {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ}
       (∀ l, α + β * d.data.s l + γ * (d.data.s l ^ 2 + (d.data.K l)⁻¹ ^ 2) = 0) →
         α = 0 ∧ β = 0 ∧ γ = 0) :
     ∃ δ > 0, ∀ t : ℝ, |t| < δ → d.H (0, t) = 0 := sorry
+
+/-- Step 1 of `slice_vanishes` on the actual axis (proved, `RankSliceReference.lean`): on the
+wave `(v, c)` the reference vector `f` of the normalized axis is constant and
+`(kL + 2A_*T)' = -f × T` with `A_* = I + v/2`. -/
+public theorem axis_reference {U : Set E3} {B : E3 → E3} {p : E3 → ℝ} {d : RankOne.Disk}
+    (disk : RankOne.IsStrengthDisk U B p d) (rows : d.HasRows) {E v c : ℝ}
+    (hE : ∀ l, d.data.energy l = E)
+    (hw : ∀ l, deriv d.data.L₀ l = c * d.data.y l / d.data.K l - d.data.K l / 4 ∧
+      deriv d.data.y l = -c * d.data.L₀ l / d.data.K l ∧ 2 * d.data.y l = v + c / d.data.K l) :
+    ∃ f : E3, ∀ l, refVector d.data d.axis E v l = f ∧
+      HasDerivAt (fun l => d.data.k l • Frenet.binormal d.axis l +
+        (2 * (d.data.c.I + v / 2)) • deriv d.axis l) (-cross f (deriv d.axis l)) l := by
+  refine ⟨refVector d.data d.axis E v 0, fun l => ⟨?_, ?_⟩⟩
+  · exact refVector_const disk.smooth_axis disk.unit_speed rfl rfl rows.regular hE hw l
+  · rw [← refVector_const disk.smooth_axis disk.unit_speed rfl rfl rows.regular hE hw l]
+    exact hasDerivAt_screw disk.smooth_axis disk.unit_speed rfl rfl rows.regular E v l
 
 /-- A strict minimum cannot vanish on a segment of the slice, however flat it is. -/
 public theorem not_slice_vanishes {U : Set E3} {B : E3 → E3} {p : E3 → ℝ} {d : RankOne.Disk}
