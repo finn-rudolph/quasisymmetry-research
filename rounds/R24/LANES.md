@@ -1,4 +1,4 @@
-Last updated 2026-12-14 09:48 by the orchestrator
+Last updated 2026-12-14 09:50 by the orchestrator
 
 # Round 24: lanes
 
@@ -49,7 +49,11 @@ X184 reserved for [formal rotation and the binormal tests 36–38](../../swarm/X
 
 X185 reserved for [rotation at zero Hessian and on a tube 39–40](../../swarm/X185/BRIEF.md), Astra xhigh.
 
-Next free IDs: M218 (Claude), X186 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+M218 reserved for [the pole lemma in 10](../../swarm/M218/BRIEF.md), Opus xhigh.
+
+M219 reserved for [the algebraic coefficient equations in 10](../../swarm/M219/BRIEF.md), Opus xhigh.
+
+Next free IDs: M220 (Claude), X186 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.

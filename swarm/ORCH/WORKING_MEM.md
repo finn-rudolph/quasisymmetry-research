@@ -139,7 +139,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M212 merged 0fc3ace. Periodic moments 10 has four remaining tasks,
   see M212/REVIEW on orders, the power rule and §3. Keep the finite
-  generation hypothesis in the auxiliary power rule.
+  generation hypothesis in the auxiliary power rule. M218 for the pole,
+  M219 for the coefficient equations of §3.
 
 - M209 paused 09:24 at d358843 pending fastcmp and fastone. First run 238 turns, 5,136,702 ms, $18.20. About 201 minutes left. Preserve result.md as preliminary on resume. Started 2026-12-14 07:45 EST. Opus xhigh, 2-3, 5 GB, 5 h, worktree. time and memory of degree-three input checks. Compare the M205 stages with fewer splits. Large tests on cluster.
 
@@ -301,4 +302,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X186 (Astra), M218 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X186 (Astra), M220 (Claude), S7 (strategy agents), Q6 (checking agents).
