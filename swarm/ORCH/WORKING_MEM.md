@@ -315,8 +315,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - M241 assembled 40 from 06, 08, 32, 33, 36–39 at 7725c75. Integration pending at 5a6a5f1.
   Avoid imports of CircleTube from its six remaining inputs.
 
-- M245 reserved for the two low-degree identities of 14, M246 for 17 and M247
-  for the variation identities shared by 37–39. On 14 Dec at 16:25 the main
+- M247 reserved for the variation identities shared by 37–39. M248 reserved
+  for 42 after M238 has merged. M249 for 33 and M250 for 34. Keep
+  estimates reusable where possible for a later X186 formalization. On 14 Dec at 16:25 the main
   local build cache was refreshed from 33094929 after a checksum comparison
   and a matching source tree. Check reuse in the next proof worktrees.
 
