@@ -8,6 +8,7 @@ import sympy as s
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "X157"))
 from disk import Disk
+from lrod import Rod
 
 
 def binormal():
@@ -64,6 +65,17 @@ def transverse():
     print("V G=0 moving arc: Riccati, R20=R32=0, R30=2/K")
 
 
+def wave():
+    d = Rod(3)
+    d.run()
+    vals = dict(I=0, H=0, E=3*d.one/2, c=1, P=-9, a=0)
+    vals.update({f"H{4-i}{i}": 0 for i in range(5)})
+    for pair in [(2, 1), (3, 1), (3, 2)]:
+        assert not d.sub(d.rows[pair], **vals)
+    print("L v=0 c=1 E=3/2 I=0 P=-9: R21=R31=R32=0 after Df solves")
+
+
 if __name__ == "__main__":
     binormal()
     transverse()
+    wave()

@@ -2,3 +2,4 @@
 Ψ at r=-2z²+a z⁴: 4*z**6/3 + O(z**8)
 H leading weighted part (x-y²)²/2: h=1 e=-2 H04=1/2
 V G=0 moving arc: Riccati, R20=R32=0, R30=2/K
+L v=0 c=1 E=3/2 I=0 P=-9: R21=R31=R32=0 after Df solves

@@ -1,4 +1,4 @@
-STATUS 05:41 | now: encoding the disk | since last: five English drafts, replayed transfers and checked equality witness | next: Lean definitions, statements and interface tests
+STATUS 05:51 | now: auditing free and reduced rows | since last: 12–16 with witnesses compile, first check passed, interface tests built | next: final check and report
 Work in lean-pressure/ only plus swarm/X177/. The branch X177 starts from 3109ef4.
 Use 06's signature for rank one, 07 near the entire orbit, and 08 on the actual unit-speed curve.
 The zero-mixed binormal case needs a true slice and modified moments. 10 itself has the wrong drift for it.
@@ -11,3 +11,8 @@ Replayed controls, geometry, review/derive, vcheck, momcheck and lpole byte-for-
 for review/derive, since the wrapper prepends X177. Flow().allrows() gave lengths B 154, C 448, D 520.
 The isolated pressure wrapper works. Git's worktree index is mounted read-only in the sandbox. Use approved git
 add/commit with named paths and verify clean status. The wrapper's own git add hits that lock even on a clean tree.
+
+Project commit 391f950. Tests apply 12 to 13, 14 and 15 with 08 on the same closed curve,
+and 06 to 16 on the original axis. The full package check passed before adding those tests.
+The witness checks also test a local travelling wave (no period or nesting) through shape degree three.
+After each named Git commit, sync can do its clean-tree check with a writable copy of the current index.
