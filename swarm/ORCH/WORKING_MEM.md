@@ -76,7 +76,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - 01 (M196 + M198, 3683d72), 03 (M194, 34d2291) and 08 (M195, bed5052)
   proved. The witnesses for 01, 08 and the two for 41 (M192) proved.
   Ordinary check PASS, 2,882 declarations on 731507e. Six-kernel checks
-  passed 03, 08 and the M192 examples. See their evidence files.
+  passed 01, 03, 08 and all four examples. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
