@@ -4,7 +4,8 @@ This Lake project concerns a smooth scalar-pressure equilibrium with nested
 magnetic tori around a closed field line. Pressure may be constant. The
 [mathematical overview](../rounds/R24/Q1_proof_overview/Q1_proof_overview.tex)
 specifies the hypotheses and the [formalization plan](../rounds/R24/formalization/)
-tracks the main arguments. The [register](STATEMENTS.md) records the status
+tracks the main arguments. The [dependency diagram](DEPENDENCIES.md) groups
+the 44 companion statements. The [register](STATEMENTS.md) records the status
 of each formal statement, definition and data file.
 
 ## Independence

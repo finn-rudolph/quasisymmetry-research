@@ -43,10 +43,11 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - User decision 13 Dec 23:10. Preserve the entire existing (N) project. Use a
   separate build for the smooth general pressure theorem with selective porting
   of clean general code only. The no-Boozer choice for (N) does not apply to Q1.
-- pressure_lean_plan (Astra xhigh planning support) started at 23:10 in
-  rounds/R24/formalization/. User requests a conceptual dependency tree where
-  practical, fewer than 50 careful paper-style English statements with graph
-  references, Lean line and compile estimates. Proceed directly after the plan.
+- Astra xhigh plan complete. Read rounds/R24/formalization/README.md,
+  companions.md and implementation.md. Use lean-pressure/DEPENDENCIES.md for
+  the conceptual structure. 44 statements, named aggregate QS.PressureRigidity.
+  Early estimates 615k–1.43M Lean lines plus 2–12M generated, 12–36 h and
+  30–100 GiB ordinary project-cold on cached Mathlib. Calibrate early.
   Astra xhigh writes statements with English, Fable 5.2 xhigh reviews carefully
   and Opus xhigh writes proofs. No further start approval needed.
 - X171 reserved for public statements 41–44 and witnesses. Add setup to BRIEF
@@ -107,6 +108,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 ## The comparator on QS.N (running at R24 opening)
 
+- 23:26 Opus xhigh diagnostic assistant started as requested. SSH read access
+  to current comparator evidence. Report rounds/R24/N_comparator.md.
+  See swarm/.state/opus_N_comparator.jsonl. No change to the (N) project.
 - Dec 13 23:20, comparator.txt shows rejection by the first five kernels.
   Con-leche and con-ron explicitly exhausted WHNF fuel at mixed_raw_mem.
   Lean default still running, Slurm batch MaxRSS 314572072 KiB. User notified.
