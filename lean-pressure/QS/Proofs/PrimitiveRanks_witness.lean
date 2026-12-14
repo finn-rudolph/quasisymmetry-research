@@ -4,10 +4,10 @@ public import QS.Statements.PrimitiveRanks_witness
 import QS.Proofs.FillingExampleFillings
 import QS.Proofs.RotationExampleCore
 import QS.Proofs.CoreExampleRanks
-import QS.Proofs.CoreExampleRankOne
+import QS.Proofs.CoreExampleControls
 
 /-! Lane M214. The witnesses of 06: ranks zero and two from `QS.Proofs.CoreExampleRanks`, the two
-rank-one controls from `QS.Proofs.CoreExampleRankOne`. -/
+rank-one controls from `QS.Proofs.CoreExampleControls`. -/
 
 open QS.FillingExample QS.RotationExample QS.CoreExample in
 public theorem QS.PrimitiveRanks_witness.proof : QS.PrimitiveRanks_witness := fun p₀ =>
