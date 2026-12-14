@@ -1,11 +1,17 @@
-STATUS 03:40 | now: witness QS.ClosedFrenetCircle_witness | since last: QS.ClosedFrenetCircle.proof complete, axioms propext/choice/Quot.sound only | next: witness, then check.sh
+STATUS 04:10 | now: done, result.md written | since last: both 08 declarations proved, check PASS at 2606e89, axioms propext/choice/Quot.sound | next: none
 # M195 notes
 
-Plan (shorter route than the source, same mathematics):
-- Frame identities on E3 in coordinates: cross_cross, |T×N|², orthonormal decomposition v = <v,T>T + <v,N>N + <v,L>L.
-- Frenet: T' = κN, N' = -κT + τL (decomposition), L' = -τN (derivative of cross via a bilinear CLM).
-- (τT+κL)' = 0, so <c, γ(s)> = <c, γ(0)> + τ s; periodicity gives τ = 0.
-- Then L ≡ e, γ + N/κ ≡ o, y = γ - o satisfies y' = κ e × y. Shared rotation-ODE lemma: y(s) = cos(ωs) y0 + sin(ωs) e×y0
-  (energy argument |y - z|² constant).
-- Corollary: y = η - o, y' = σ e×y with |σ| = c/r, σ continuous so constant (IVT), rotation ODE, periodicity gives
-  ω ∈ ℤ, injectivity gives |ω| = 1.
+Done. See result.md. Both `QS.ClosedFrenetCircle.proof` and `QS.ClosedFrenetCircle_witness.proof` are proved
+(no sorry); `swarm/sw lean-pressure M195 check.sh` PASS on 2606e89 (evidence/check.txt).
+
+Files (all new, no port from lean/):
+- lean-pressure/QS/Lib/FrenetCross.lean: coordinates, cross algebra, frame decomposition, Leibniz rule for cross.
+- lean-pressure/QS/Lib/FrenetPlanar.lean: rotation ODE, circle coverage, tangent on a circle.
+- lean-pressure/QS/Lib/FrenetFrame.lean: Frenet equations under HasConstantFrenetData.
+- lean-pressure/QS/Lib/FrenetVec3.lean: calculus of !₂[f, g, h].
+- lean-pressure/QS/Proofs/ClosedFrenetCircleClosure.lean: τ = 0, circle, P = 2π/κ, rotation form, whole turns.
+- lean-pressure/QS/Proofs/ClosedFrenetCircleOrbit.lean: corollary, rotation form of the orbit.
+- lean-pressure/QS/Proofs/ClosedFrenetCircle{,_witness}.lean: the two proofs.
+- lean-pressure/QS/Tests/ClosedFrenetCircleChecks.lean: orientation (−e selected) and period checks on the witness.
+
+No comparator.json in lean-pressure/, so --comparator was not run.
