@@ -100,6 +100,21 @@ theorem orbit_zero (hact : IsRegularAngularAction V B s I Φ K Ψ A a) {x0 : E3}
     (hx0 : x0 ∈ V) (μ : ℝ) : Φ (μ * 0) x0 = x0 := by
   rw [mul_zero, hact.action.zero x0 hx0]
 
+/-- The closed unit-speed field line through a point of the band over `D`. -/
+theorem exists_band_orbit (hband : IsRegularBand V B p s I)
+    (hleaves : HasAngularLeaves V B s I) (hact : IsRegularAngularAction V B s I Φ K Ψ A a)
+    {D : Set ℝ} (hD : IsBandInterval I D) (hzero : ∀ t ∈ D, a t = 0) {x0 : E3} (hx0 : x0 ∈ V)
+    (hx0D : s x0 ∈ D) :
+    ∃ (γ : ℝ → E3) (P : ℝ), 0 < P ∧ Function.Periodic γ P ∧ ContDiff ℝ ∞ γ ∧
+      (∀ u, γ u ∈ {z | z ∈ V ∧ s z ∈ D}) ∧ (∀ u, HasDerivAt γ (unitField B (γ u)) u) ∧
+        γ 0 = x0 := by
+  obtain ⟨c, hc, hAc⟩ := pairing_eq_const hband hleaves hact hD hzero
+  have hm0 : ‖B x0‖ ≠ 0 := norm_ne_zero_iff.mpr (hband.equilibrium.nonzero x0 hx0)
+  have hμ0 : ‖B x0‖ / c ≠ 0 := div_ne_zero hm0 hc
+  exact ⟨_, _, div_pos Real.two_pi_pos (abs_pos.mpr hμ0), orbit_periodic hact hx0 hμ0,
+    orbit_contDiff hband hact hx0 _, fun u => orbit_mem hact hx0 hx0D _,
+    orbit_hasDerivAt hband hact hzero hc hAc hx0 hx0D, orbit_zero hact hx0 _⟩
+
 end
 
 end QS.ResonantBand

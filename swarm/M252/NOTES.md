@@ -1,4 +1,4 @@
-STATUS 19:57 | now: frenet_moment proved from two named lemmas energy_const, moment_const (S6 700–705) | since last: endgame, orbit, zero integral proved (axiom-clean) | next: split the two constants into jet identities + periodicity, [T,V]=0
+STATUS 20:32 | now: frenet_moment reduced to two pointwise jet identities jet_energy (Vλ = 4E'), jet_moment (VE = S' where E' ≡ 0) | since last: constants proved from them via [T,V]=0 + periodicity | next: symbolic check of the two jet identities, then check.sh
 
 # M252 notes
 
@@ -24,5 +24,8 @@ Module plan: move `frenet_moment` out of `ResonantBandFrenet` into a new `Resona
 - `ResonantBandOrbit`: closed field line `γ(u) = Φ(μu)x₀`.
 - `ResonantBandRates`: pointwise `α' = 0`, `ζ' = (λ-2τ)α + 2xζ`.
 - `ResonantBandReturn.zero_integral`: `∫₀^P y/k² = 0`.
-- `ResonantBandMoment.frenet_moment`: from the above + `energy_const`, `moment_const` (open, in
-  `ResonantBandConstants`).
+- `ResonantBandCommute`: `[T,V] = 0` (`fderiv_V_T`), `T(Vg) = 0` when `Tg ≡ 0` (`along_V_along`),
+  `orbit_eq_zero` (periodicity).
+- `ResonantBandConstants.energy_const`, `moment_const`: proved from the two jet identities.
+- `ResonantBandMoment.frenet_moment`: proved except for `jet_energy`, `jet_moment`
+  (`ResonantBandJets`, open, pure local calculus).
