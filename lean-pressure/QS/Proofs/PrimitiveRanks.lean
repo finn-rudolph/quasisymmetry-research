@@ -3,7 +3,6 @@ module
 public import QS.Statements.PrimitiveRanks
 import QS.Proofs.PrimitiveRankProjection
 import QS.Proofs.PrimitiveRankSignature
-import QS.Proofs.PrimitiveRankOpen
 import QS.Proofs.PrimitiveRankLabel
 import QS.Proofs.PrimitiveRankEstimates
 import QS.Proofs.PrimitiveRankReturn

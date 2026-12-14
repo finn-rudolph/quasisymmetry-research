@@ -5,7 +5,7 @@ import QS.Lib.Vector3
 import QS.Proofs.AxialStrengthLeaves
 import QS.Proofs.PrimitiveRankHessian
 import QS.Proofs.PrimitiveRankSignature
-import QS.Proofs.PrimitiveRankOpen
+import QS.Proofs.PrimitiveRankProfile
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.FDeriv.Comp

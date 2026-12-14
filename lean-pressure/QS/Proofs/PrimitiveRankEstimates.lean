@@ -478,7 +478,7 @@ theorem coreEstimates_of (hF : IsAngularFilling U Γ B p s I)
     exact mul_le_mul_of_nonneg_right (hk.trans hC3) (abs_nonneg _)
   exact ⟨t₀, ht₀, C, hCpos, main, sec⟩
 
-/-- Companion 06, the uniform estimates, in the closed form of `PrimitiveRankOpen`. -/
+/-- Companion 06, the uniform estimates, in closed form. -/
 theorem coreEstimates :
     ∀ (U Γ : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ),
       IsAngularFilling U Γ B p s I →

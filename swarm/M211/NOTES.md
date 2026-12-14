@@ -1,4 +1,4 @@
-STATUS 10:25 | now: even_profile (1D Morse + Whitney), time-boxed to 13:15 | since last: rank-zero estimates and linear return proved; only even_profile open; check.sh PASS; result.md drafted | next: even_profile, final check, result.md
+STATUS 10:40 | now: done, 06 proved | since last: even_profile proved (Hadamard + Cauchy MVT + induction), Open module removed, check.sh PASS (06 proved) | next: commit, sync, return
 
 # M211 notes (06 `QS.PrimitiveRanks`)
 
@@ -14,7 +14,8 @@ STATUS 10:25 | now: even_profile (1D Morse + Whitney), time-boxed to 13:15 | sin
 | rank zero: cubic | `cubic_of` | `PrimitiveRankCubic` | proved |
 | rank zero: estimates | `zeroEstimates_of` | `PrimitiveRankZero` | proved |
 | rank zero: linear return | `linearReturn_of` (+ `zeroRankData`) | `PrimitiveRankReturn` | proved |
-| ranks one and two | `signedLabel` | `PrimitiveRankLabel` | proved modulo `even_profile` (1D Morse + Whitney even) |
+| ranks one and two | `signedLabel` | `PrimitiveRankLabel` | proved |
+| 1D even profile | `even_profile` | `PrimitiveRankProfile` | proved |
 
 ## Routes
 
@@ -45,3 +46,7 @@ STATUS 10:25 | now: even_profile (1D Morse + Whitney), time-boxed to 13:15 | sin
   the rest from `A B − F K = B × ∇Ψ`, `dF(K) = 0` and the uniform estimates.
 - 10:13 linear return: `axis_eq_orbit`, `DB = (F₀/A₀)DK + (dF/F₀)B` on Γ, explicit ξ; M194 `hasDerivAt_fderiv_apply`.
 - 10:20 check.sh PASS; 06 `sorry: QS.PrimitiveRank.even_profile` only.
+- 10:31 even_profile: `G = f ∘ r₊` with `r₊ = invFunOn φ (Icc 0 r₁)`; Hadamard division by a parametric
+  interval integral; `(g ∘ r₊)' = (Hg/Hφ) ∘ r₊` by Cauchy's MVT; class closed under `g ↦ Hg/Hφ` (Rolle for
+  `g'(0) = 0`, one-sided derivative uniqueness for the matching); induction on the order. No Morse coordinate.
+- 10:38 PrimitiveRankOpen removed; check.sh PASS with `QS.PrimitiveRanks.proof  frozen  proved`.

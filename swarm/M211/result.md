@@ -4,9 +4,8 @@ No GAP found. No proposed change to a frozen statement.
 
 ## Status
 
-`QS.PrimitiveRanks.proof` (`lean-pressure/QS/Proofs/PrimitiveRanks.lean`) is **proved except one named sorry lemma**,
-`QS.PrimitiveRank.even_profile` (a one-variable real-analysis fact, see below). `check.sh` reports
-`QS.PrimitiveRanks.proof  frozen  sorry: QS.PrimitiveRank.even_profile` and PASS.
+`QS.PrimitiveRanks.proof` (`lean-pressure/QS/Proofs/PrimitiveRanks.lean`) is **proved**, with no sorry and no
+named sorry lemma. `check.sh` reports `QS.PrimitiveRanks.proof  frozen  proved` and PASS.
 
 | clause of 06 | lemma | module | state |
 |---|---|---|---|
@@ -16,33 +15,11 @@ No GAP found. No proposed change to a frozen statement.
 | rank zero: cubic | `cubic_of` | `PrimitiveRankCubic` | proved |
 | rank zero: six cubic estimates | `zeroEstimates_of` | `PrimitiveRankZero` | proved |
 | rank zero: identity linear return | `linearReturn_of` | `PrimitiveRankReturn` | proved |
-| ranks one and two (`HasSignedLabel`) | `signedLabel` | `PrimitiveRankLabel` | proved modulo `even_profile` |
+| ranks one and two (`HasSignedLabel`) | `signedLabel` | `PrimitiveRankLabel` | proved |
+| one-variable even-profile step | `even_profile` | `PrimitiveRankProfile` | proved |
 
-All helper modules are `QS/Proofs/PrimitiveRank*.lean`; all lemmas are in namespace `QS.PrimitiveRank`.
-
-## The open lemma
-
-`QS.PrimitiveRank.even_profile` (`QS/Proofs/PrimitiveRankOpen.lean`), the even-function step of X162 §3 in one
-variable:
-
-    ∀ (f φ φ' : ℝ → ℝ) (r₀ c : ℝ), 0 < r₀ → 0 < c →
-      ContDiffOn ℝ ∞ f (Ioo (-r₀) r₀) → ContDiffOn ℝ ∞ φ (Ioo (-r₀) r₀) → φ 0 = 0 →
-      (∀ r ∈ Ioo (-r₀) r₀, HasDerivAt φ (φ' r) r) → φ' 0 = 0 → HasDerivAt φ' c 0 →
-      (∀ r ∈ Ioo (-r₀) r₀, ∀ r' ∈ Ioo (-r₀) r₀, φ r = φ r' → f r = f r') →
-        ∃ (G : ℝ → ℝ) (δ r₁ : ℝ), 0 < δ ∧ 0 < r₁ ∧ r₁ < r₀ ∧ ContDiffOn ℝ ∞ G (Ico 0 δ) ∧
-          ∀ r ∈ Icc 0 r₁, φ r < δ ∧ f r = G (φ r)
-
-- *Why it is true.* Morse in one variable: `φ = ρ²` with `ρ` smooth, `ρ(0) = 0 < ρ'(0)` (Hadamard division twice).
-  The matching hypothesis makes `f ∘ ρ⁻¹` even, and a smooth even function is a smooth function of the square on
-  `[0, δ)` (Whitney; in one variable by induction with `G' = (f'/r)/(φ'/r) ∘ r₊`, each quotient smooth by Hadamard).
-- *What it needs.* Only one-variable calculus: the Hadamard division lemma (`ContDiffOn.parametric_intervalIntegral`
-  gives `∫₀¹ g'(tr) dt` smooth), a smooth local inverse of `φ` on `[0, r₁]`, and an induction over
-  `contDiffOn_succ_iff_derivWithin` on `Ico 0 δ`. Not attempted to the end within the time limit (see NOTES).
-- *How it is used.* Twice in `signedLabel_of` (`PrimitiveRankLabel.lean`), on the diameter `r ↦ x + r b` through a
-  core point `x` with `σ D²Ψ(x)(b,b) = c > 0`: `φ(r) = σ(Ψ(x + r b) − Ψ₀)`, `φ' = σ dΨ(x + r b) b`, and `f` the
-  pairing `A` resp. the pressure `p` along the diameter. The matching hypothesis is supplied by the leaves: equal
-  values of `φ` on the diameter lie on one leaf (where `A` and `p` are constant) or both on `Γ`. The resulting `G`
-  are the profiles `AP`, `P` of `HasSignedLabel`.
+All helper modules are `QS/Proofs/PrimitiveRank*.lean`; all lemmas are in namespace `QS.PrimitiveRank`. No further
+proof task remains for 06 (the witness is a separate lane).
 
 ## Routes (and departures from the sources)
 
@@ -70,7 +47,16 @@ variable:
     `ξ(t) = DΦ_{F₀t/A₀}(γ 0)w + (t dF(w)/F₀) B(γ t)` solves the variational equation (M194 `hasDerivAt_fderiv_apply`)
     and `ξ(L) − w = (L dF(w)/F₀) B(γ 0)`, since `Φ` at the full period is the identity (`free`).
 - **Signed label.** `g = σ(ψ − Ψ₀)` from `radial`; `a ≠ 0` below a level because every small leaf meets a ray where
-  `σ ∂_rΨ > 0`; `σa > 0` from `g → 0` at the core end (`pos_of_limit`); profiles by `even_profile`.
+  `σ ∂_rΨ > 0`; `σa > 0` from `g → 0` at the core end (`pos_of_limit`); profiles by `even_profile`, applied on the
+  diameter `r ↦ x + r b` through a core point with `φ(r) = σ(Ψ(x + r b) − Ψ₀)` and `f` the pairing resp. the pressure
+  (equal values of `φ` lie on one leaf or on `Γ`).
+- **Even profile** (X162 §3 in one variable; departure: no Morse coordinate `ρ = √φ` and no Whitney theorem). With
+  `r₊` the inverse of `φ` on `[0, r₁]`, `G = f ∘ r₊` directly. Hadamard division (`hadamard`, via
+  `ContDiffOn.parametric_intervalIntegral` on `∫₀¹ h'(tr) dt`) gives `φ' = r Hφ`, `Hφ(0) = φ''(0) > 0`. Cauchy's mean
+  value theorem (`inverse_slope`) gives `(g ∘ r₊)' = Dg ∘ r₊` within `[0, δ)` with `Dg = Hg/Hφ`, `g' = r Hg`. The
+  class "smooth on `(−r₁, r₁)` and equal wherever `φ` is" is closed under `g ↦ Dg`: `g'(0) = 0` by Rolle between
+  the two roots of `φ = u`, and `Dg ∘ r₊ = Dg ∘ r₋` by uniqueness of the one-sided derivative of
+  `g ∘ r₊ = g ∘ r₋` (`r₋` by reflection). Induction over `contDiffOn_succ_iff_derivWithin` on `Ico 0 δ`.
 
 ## Applications in 09, 12, 17
 
@@ -90,4 +76,5 @@ open `W ⊇ Γ` with `0 < A` there, as 09 needs. No mismatch found.
 - Lean: under the module system `E3 →L E3 →L E3 →L ℝ` gets no `NormedAddCommGroup` instance (instance unification
   needs non-exposed bodies), so third derivatives are handled as `cubicForm` or through `iteratedFDeriv`.
 - Reusable: `ball_step`, `cubic_polarize`, `fderiv_dir_apply`, `iteratedFDeriv_three_apply`,
-  `fderiv_action_generator` (`DΦ_v K = K ∘ Φ_v`), `axis_eq_orbit`, `norm_cross_le`, `field_combination`.
+  `fderiv_action_generator` (`DΦ_v K = K ∘ Φ_v`), `axis_eq_orbit`, `norm_cross_le`, `field_combination`,
+  and the one-variable `hadamard`, `inverse_slope`, `even_profile` (`PrimitiveRankProfile`, Mathlib only).
