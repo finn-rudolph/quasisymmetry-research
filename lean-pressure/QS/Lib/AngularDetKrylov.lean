@@ -109,6 +109,14 @@ theorem firstFactor_firstRow (β a B J f S m : R) :
   rw [firstRow, firstFactor_eq, krylovQuad_firstRow]
   ring
 
+/-- **Homogeneity in `(Ŝ, m)`:** a common factor `t` of `Ŝ` and `m` comes out as `t^4`. With `t = ξ^a` this is
+the step "removing a common transverse power `a` of `m, Ŝ` gives order `4a`" of X155 §3 (REVIEW §3). -/
+theorem firstFactor_firstRow_homog (β a B J f S m t : R) :
+    (shiftedKrylov (fastBlock β a B J) (firstRow β a B J f (t * S) (t * m)) 3).det =
+      t ^ 4 * (shiftedKrylov (fastBlock β a B J) (firstRow β a B J f S m) 3).det := by
+  rw [firstFactor_firstRow, firstFactor_firstRow]
+  ring
+
 end QS.AngularDet
 
 namespace QS.AngularDet
