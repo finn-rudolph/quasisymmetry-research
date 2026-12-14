@@ -12,4 +12,8 @@ ok logarithmic radial test 1
 ok Hardy square with zero boundary values 1
 ok transverse current elimination 1
 ok Jacobi factorization 1
+ok angular square and derivative 4
+ok radial derivative of orthogonality 1
+ok leading determinant square and ratio 2
+ok planar variation 1
 ALL OK
