@@ -90,15 +90,15 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   See swarm/M192/replay/verified.txt and the challenge and solution modules.
 
 - X173 merged 0bb8b97. Nine frozen files on 08, 10 and 31 after faithful
-  review at b77534a. Integrated check PASS on 1,397 declarations. Ten
-  companions frozen, two example proofs complete. Preserve the draft
+  review at b77534a. Integrated check PASS on 1,397 declarations. Preserve the draft
   M190 data rows in all merges.
 
 - M193 started 2026-12-14 02:36 EST. Opus xhigh, 12-15, 4 GB, 4 h, worktree. optimize the largest guarded pressure identity. Opus xhigh proof and replay benchmark. Keep the same inputs, guards and conclusion as M190.
 
-- X174 worktree, cores 0–3, Fable 5.2 xhigh reviewing since 02:55,
-  writer 9ac9370, 15 draft rows, 04–07 and witnesses. Preserve X173 and M190
-  in the register on merge. Use the combined register for the final check.
+- X174 merged 0381959. Companions 04–07 and witnesses frozen, 15
+  matching hashes. 14/44 frozen, 03 and 08 proved. Integrated PASS on
+  1,836 declarations. The geometric winding condition of 05 and the
+  explicit marking in 42 are distinct. See X174/REVIEW.md, Important.
 
 - M194 merged 34d2291. Companion 03 proved. Reconciled the duplicate names
   in Vector3 and FrenetCross. Integrated check PASS on 1,699 declarations.
@@ -108,8 +108,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   1,531 declarations. Replayed with all six kernels, 315.71 s. Use
   swarm/ORCH/pressure_replay.sh on a completed proof worktree. For 36 and 40 see M195/result, orbit corollary.
 
-- Next X175 after X174, statements 17–19.
-  X176 to state 09 and 11.
+- X176 available for 09 and 11, uses unchanged 06, 08 and 10.
 
 - M196 started 2026-12-14 03:16 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. joint Boozer charts and the primitive line. Prove companion 01 and its witness on the frozen definitions.
 
