@@ -269,7 +269,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   job 33089303 passed. Merged 5a4c12a. Two witness replays passed
   in job 33091143.
 
-- M233 accepted 00ed9ae, three open lemmas for 15. Integration pending at 81e6149.
+- M233 accepted 00ed9ae, three open lemmas for 15. Combined with M239 at
+  1cae0b9, checking in job 33097999.
   Use M225 freeIdentitiesOn directly in a follow-up to remove dependence
   on the physical half of 12. See review for the reporting correction and
   the surviving coefficients in the second moment.
@@ -298,7 +299,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   inputs. Merged bd6f070. Keep the distinction between the proved
   implication and the open 41.
 
-- M239 43 from 41 and 44 from 41–43 passed at da85ff8. Integration pending at 68267f8.
+- M239 43 from 41 and 44 from 41–43 passed at da85ff8. Combined with M233 at
+  1cae0b9, checking in job 33097999.
   Keep the separate implications. The argument for 43 needs the rotation and
   the regular foliation with charts, independent of the primitive phase.
   For a later formalization of X186 keep the frozen 41 for an inner solid,
@@ -309,7 +311,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M241 started 2026-12-14 16:00 EST. Opus xhigh, 0-1, 4 GB, 5 h, worktree. rotation near a circular magnetic axis. Derive 40 from the resonance and three rank cases, including the normal orientation and the entire tube.
 
-- M242 and M243 reserved for the independent inputs to the final moment equations of 09. M244 for the physical tilt in 12.
+- M244 reserved for the physical tilt in 12.
   M245 reserved for the two low-degree identities of 14, M246 for 17 and M247
   for the variation identities shared by 37–39. On 14 Dec at 16:25 the main
   local build cache was refreshed from 33094929 after a checksum comparison
