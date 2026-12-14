@@ -1,0 +1,28 @@
+cartesian raw 1.7 s, reduced 0.0 s
+jets 0.0 s: {'C_0': 269, 'C_1': 641, 'C_2': 1571, 'C32_0': 402, 'C32_1': 1084, 'C43_0': 3576, 'M_0': 881, 'M_1': 2231, 'N_0': 2392, 'Q2_0': 48, 'Q2_1': 104, 'Q2_2': 272, 'Q2_3': 566, 'Q2_4': 1189, 'Q3_0': 1319}
+C: S=24 pairs=5 mult terms=6 jet terms=1095 g1=348 g2=206 product terms=2251 largest coefficient 10 bits
+M: S=12 pairs=7 mult terms=43 jet terms=4110 g1=2202 g2=1150 product terms=15470 largest coefficient 15 bits
+N: S=360 pairs=29 mult terms=84 jet terms=18044 g1=10308 g2=3311 product terms=52499 largest coefficient 20 bits
+certificates 0.0 s
+variables 39 k ki nu ni x P0 P1 P2 P3 P4 P5 P6 T0 T1 T2 T3 T4 T5 T6 a b c d a3 c3 b20 b11 b02 c30 c21 c12 e31 e22 e13 e04 I2 I4 pp pp2
+low64: 23513 distinct codes, 3998 distinct low 64 bits, largest code 305 bits
+encoding 1.1 s
+emit 0.6 s
+wrote lean-pressure/QS/Lib/RowLiftBase.lean 3492 bytes sha256 8b30d5a63ffaae854fd1723dec8fdb4f93658170b92eb89bb7048aa277673263
+wrote lean-pressure/QS/Lib/RowLiftJetC32.lean 148706 bytes sha256 61cce38f686db3bb94fec2dec8b35f320e0487f6e0421e89d5f7c7a45fb16294
+wrote lean-pressure/QS/Lib/RowLiftJetC.lean 270844 bytes sha256 80368eb2a2dcef57235fbb69b374b6214d7c8ce5a424a364205c8ebd26ae5b92
+wrote lean-pressure/QS/Lib/RowLiftJetQ2.lean 203018 bytes sha256 ff8a9d3f6cd8eb62952e355bed15104688cfab49def420034d8c0f554b1bb101
+wrote lean-pressure/QS/Lib/RowLiftJetQ3.lean 132233 bytes sha256 da28d96121e09a34dba6442701cfc25a1f2083ff7051baceee846073600a4ae6
+wrote lean-pressure/QS/Lib/RowLiftJetM.lean 345906 bytes sha256 31a5a06d02ebf4d60403337ed3f78480c1ec2364016fbb10cf5b7d8dc4df4e5b
+wrote lean-pressure/QS/Lib/RowLiftJetC43.lean 378908 bytes sha256 2db7ba56c915bfe1a9521ae05cba7310fdf5d210582babcf67782787e1e5c621
+wrote lean-pressure/QS/Lib/RowLiftJetN.lean 270349 bytes sha256 f85abca4677fdb46bac3a58b336ec854307292da13a11733a0c528d15f9273f5
+wrote lean-pressure/QS/Lib/RowLiftCertC.lean 53655 bytes sha256 519f8881195834336271b011a4a8025ad29a0c93381da1951fb699bb2f2b9c33
+wrote lean-pressure/QS/Lib/RowLiftCertM.lean 346284 bytes sha256 e3e146ae75b6d7fa08ba051ddf72fe899f9c90de07ed5caa3707303a99ad318b
+wrote lean-pressure/QS/Lib/RowLiftCertN.lean 1470845 bytes sha256 c17cd59ea880007c07638e982840b08248baedfa2f9d76d859a5ab88f944b12a
+wrote lean-pressure/QS/Lib/RowLiftStepsC32.lean 819 bytes sha256 d5161e9b2f82816d39db87c3476c504cdbd63fb70f1e571d1c8c2c30b10c21b0
+wrote lean-pressure/QS/Lib/RowLiftStepsC.lean 1348 bytes sha256 2d1a7fc18efb1724411f6a7aefb282d9919db4ee181d7867bd7f94128b94d0b7
+wrote lean-pressure/QS/Lib/RowLiftStepsQ2.lean 2514 bytes sha256 f590605ba8e4e74561c2e2205926e6293ccb4ab8d3feb13294e7ea6ccb2fb92a
+wrote lean-pressure/QS/Lib/RowLiftStepsM.lean 795 bytes sha256 8cddcf4f92efcb997568bd3c463fa67425bb76191da8fc46cc27250774151d4c
+wrote lean-pressure/QS/Lib/RowLiftRowC.lean 1745 bytes sha256 c6c6af7d174811feee9fd278f788536a951aef5e5bdbc86e419fff4aabb1fa75
+wrote lean-pressure/QS/Lib/RowLiftRowM.lean 1905 bytes sha256 0f3896673de5c7ce9e64d20c9111af19c9c1254c0f76dd98c73c55ae9f8d156a
+wrote lean-pressure/QS/Lib/RowLiftRowN.lean 3165 bytes sha256 5bf80fb7ad3b825b2cb5ed0146aa605931806d7fc6d42538688a74189d5dacad
