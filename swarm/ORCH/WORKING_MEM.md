@@ -94,7 +94,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M193 started 2026-12-14 02:36 EST. Opus xhigh, 12-15, 4 GB, 4 h, worktree. optimize the largest guarded pressure identity. Opus xhigh proof and replay benchmark. Keep the same inputs, guards and conclusion as M190.
 
-- X174 started 2026-12-14 02:36 EST. Astra xhigh, 0-3, 4 GB, 4 h, worktree. the axis extension and singular Hessian ranks. Careful statements 04–07 using the frozen angular action. Fable 5.2 xhigh blind review queued.
+- X174 worktree, cores 0–3, Fable 5.2 xhigh reviewing since 02:55,
+  writer 9ac9370, 15 draft rows, 04–07 and witnesses. Preserve X173 and M190
+  in the register on merge. Use the combined register for the final check.
 
 - M194 started 2026-12-14 02:47 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. the angular defect argument on a given action. Proof of companion 03 on the frozen definitions, including zero speed.
 
