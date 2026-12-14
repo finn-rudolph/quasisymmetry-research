@@ -75,7 +75,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   four-theorem comparator on saved exports, all six kernels. M191 §5
   proposes an eight-row determinant test. This pilot covers part of 34.
 
-- X172 started 2026-12-14 01:29 EST. Astra xhigh, 8-11, 4 GB, 4 h, worktree. joint Boozer charts, angular action and defect. Careful statements 01–03 with paper English. Fable 5.2 xhigh blind review queued.
+- X172 worktree, cores 8–11, Fable 5.2 xhigh reviewing since 01:47.
+  Writer 47742ae. Nine draft rows, three mathematical statements 01–03 and
+  three witness statements. Merge after faithful review and package checks.
 
 ## Round 23
 
