@@ -298,6 +298,17 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   Prior requests integrated. The warm cluster cache for new integrated
   builds is out/ORCH/checkX181/run-33068069-1/project/lean-pressure.
   Stopped the duplicate local X181 check after the cluster passed.
+  Use the cluster for integrated checks with pressure_merged.sh. Inspect
+  the per-attempt output before recording a result. A restart is private.
+  M215 replay running locally at 1349db7. Cluster attempts 33070847 and
+  33071369 stopped before the kernels due to sandbox setup. See JOBS.
+  For M217 witness replay job 33071990, pressure_replay.sh in cluster/
+  has the sandbox wrapper and real Mathlib packages in a private project
+  under ~/lean/final_pressure_436, one job at a time. A readiness flag
+  marks the reusable packages. Check active after an interruption.
+  M220/matched job 33071365 on 98bc418. Ship the stripped logs to M220
+  when ready. The per-file cgroup value is unavailable on node2409.
+  Use process RSS plus sacct for the whole job.
   On scratch (`~/orcd/scratch/orch/`): `lean_X134f` (the base Lean build cache), `mhd` (the
   checkout), `mhd_m85a`, `mhd_m85c`, `final_tmp`, `out`, `gpool`, `in`. In home: `~/lean/final_dc8f180/`,
   `~/lean/mathlib_base` (home quota 195 GB, 1M files; about 65 GB, 407k used).
