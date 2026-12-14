@@ -3,6 +3,7 @@ module
 public import QS.Proofs.CoreExampleControls
 public import QS.Proofs.CoreExampleStar
 public import QS.Proofs.CoreExampleBoozer
+public import QS.Proofs.CoreExampleMeridian
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
@@ -271,8 +272,8 @@ theorem rad_d0 (s : ℝ) (h0 : 0 < s) (h1 : s < 1 / 10) :
 
 /-! ### The fillings from their geometry
 
-What remains open for each control is the differential topology of its star-shaped solid
-(`solid_*`) and an equivariant chart with constant poloidal Boozer row on each of its leaves
+What remains open for each control is a smooth disk chart of its star-shaped meridian section
+(`meridian_*`; the revolution is `isOpenSolidTorus_revolve`) and an equivariant chart with constant poloidal Boozer row on each of its leaves
 (`rotChart_*`); everything else in `RankOneGeometry` comes from `Axi.rankOneGeometry_of_star`,
 `Axi.chart_of_rotChart` and the inequalities above. -/
 
@@ -282,12 +283,21 @@ noncomputable abbrev vertSolid : Set E3 := vertAxi.starSolid (1 / 20) (1 / 10000
 /-- The solid of the radial control: `Ψ_r < 1/20000` inside the meridian disk of radius `1/10`. -/
 noncomputable abbrev radSolid : Set E3 := radAxi.starSolid (1 / 10) (1 / 20000)
 
-/-- **Open.** The vertical solid is an embedded open solid torus. Its meridian section
-`{u² + z² < 1/400, g(1+u, z) < 10⁻⁶}` is strictly star-shaped about `(1, 0)` with smooth boundary
-(`vert_star`, `vert_boundary`), so the radius function of the boundary, smooth and `2π`-periodic
-by the implicit function theorem, gives a diffeomorphism of the open unit disk onto it; rotating
-about `north` gives `F`. -/
-theorem solid_vertical : IsOpenSolidTorus vertSolid := sorry
+/-- **Open.** The meridian section of the vertical solid,
+`{(t, z) : t > 0, (t - 1)² + z² < 1/400, g(t, z) < 10⁻⁶}` in `(t, z) = (R², z)`, is a smooth disk:
+the image of the open unit disk under an injective smooth map with bijective derivative. The
+section is strictly star-shaped about `(1, 0)` (`vert_star`) and its boundary is the level
+`g = 10⁻⁶` within the disk of radius `1/20` (`vert_boundary`), so the radius `ρ(α)` of the
+boundary in direction `α` is smooth and `2π`-periodic by the implicit function theorem, and
+`y ↦ (1, 0) + σ(|y|, α) (cos α, sin α)` works with `σ(τ, α) = τ (c + χ(τ) (ρ(α) - c))` for a
+constant `0 < c < min ρ` and a smooth cutoff `χ` (`0` near `0`, `1` near `1`, nondecreasing). -/
+theorem meridian_vertical :
+    ∃ D : ℝ × ℝ → ℝ × ℝ, IsMeridianChart D (vertAxi.meridianSection (1 / 20) (1 / 1000000)) :=
+  sorry
+
+theorem solid_vertical : IsOpenSolidTorus vertSolid := by
+  obtain ⟨D, hD⟩ := meridian_vertical
+  exact Axi.isOpenSolidTorus_starSolid hD
 
 /-- **Open.** On each leaf of the vertical solid, an equivariant chart
 (`X (θ, φ + v) = rotatePoint 0 north v (X (θ, φ))`) with constant poloidal Boozer row
@@ -308,8 +318,14 @@ theorem chart_vertical : ∀ t ∈ Set.Ioo (0 : ℝ) (1 / 1000000), ∃ (X : ℝ
     exact Axi.chart_of_rotChart vertAxi_good (by simp [vertAxi]) (by norm_num) (by norm_num)
       vert_star vert_boundary vert_d0 ht hX
 
-/-- **Open.** As `solid_vertical`, for the radial solid (`rad_star`, `rad_boundary`). -/
-theorem solid_radial : IsOpenSolidTorus radSolid := sorry
+/-- **Open.** As `meridian_vertical`, for the radial section (`rad_star`, `rad_boundary`). -/
+theorem meridian_radial :
+    ∃ D : ℝ × ℝ → ℝ × ℝ, IsMeridianChart D (radAxi.meridianSection (1 / 10) (1 / 20000)) :=
+  sorry
+
+theorem solid_radial : IsOpenSolidTorus radSolid := by
+  obtain ⟨D, hD⟩ := meridian_radial
+  exact Axi.isOpenSolidTorus_starSolid hD
 
 /-- **Open.** As `rotChart_vertical`, for the radial control. -/
 theorem rotChart_radial : ∀ t ∈ Set.Ioo (0 : ℝ) (1 / 20000), ∃ X : ℝ × ℝ → E3,
