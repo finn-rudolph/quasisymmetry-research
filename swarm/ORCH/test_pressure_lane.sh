@@ -22,7 +22,7 @@ ln -s ../../runtime/bin/python "$p/venv/bin/python"
 ln -s "$HOME/site-lib" "$p/venv/lib"
 echo sample > "$HOME/site-lib/probe"
 echo "home = $PWD/$p/runtime/bin" > "$p/venv/pyvenv.cfg"
-cp "$src"/swarm/ORCH/pressure_{lane,review}.sh swarm/ORCH/
+cp "$src"/swarm/ORCH/{pressure_lane,pressure_review,check_lane_slot}.sh swarm/ORCH/
 cp "$src/swarm/sw" swarm/sw
 cp "$src/lean/"{check.py,check.sh} lean/
 ln -s ../lean/check.py lean-pressure/check.py
@@ -95,6 +95,18 @@ git config user.email tester@example.invalid
 git config user.name Tester
 git add -- swarm lean-pressure lean rounds
 git commit -qm initial
+# Six disjoint blocks, a seventh entrant, overlapping subranges and ORCH cores.
+cp rounds/R24/LANES.md "$temp/original"
+for i in {1..6}; do
+  echo "$((2*i-2))-$((2*i-1))" >"swarm/.state/M$i.cores"
+  if (( i > 2 )); then echo "| M$i | test | test | today | RUNNING. |" >>rounds/R24/LANES.md; fi
+done
+echo 0-1 >swarm/.state/X1.cores
+swarm/ORCH/check_lane_slot.sh M6 10-11
+if swarm/ORCH/check_lane_slot.sh M7 12-13; then echo 'missed seventh agent'; exit 1; fi
+if swarm/ORCH/check_lane_slot.sh M6 8-11; then echo 'missed partial overlap'; exit 1; fi
+if swarm/ORCH/check_lane_slot.sh M6 16-19; then echo 'missed ORCH cores'; exit 1; fi
+cp "$temp/original" rounds/R24/LANES.md
 echo 0-3 >swarm/.state/M2.cores
 if swarm/ORCH/pressure_lane.sh X1 >/dev/null 2>&1; then echo 'missed core collision'; exit 1; fi
 sed -i 's/Opus xhigh, 0-3/Opus xhigh, 4-7/' rounds/R24/LANES.md

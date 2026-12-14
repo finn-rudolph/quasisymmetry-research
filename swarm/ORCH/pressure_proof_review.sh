@@ -22,9 +22,7 @@ cores=$(cat "$s/$id.cores")
 mem=${SW_MEM_GB:-4}
 [[ $mem =~ ^[1-9][0-9]*$ && $cores =~ ^[0-9]+-[0-9]+$ ]]
 peers=$(swarm/sw status --tsv | awk -v id="$id" '$1!=id && $3!="ended" {print $1}' | paste -sd ' ' -)
-for p in $peers; do
-  [[ $(cat "$s/$p.cores") != "$cores" ]] || fail "cores used by $p"
-done
+swarm/ORCH/check_lane_slot.sh "$id" "$cores"
 cd "$wt"
 lane=swarm/$id
 [[ $(git branch --show-current) == "$id" && -s "$lane/result.md" && ! -e "$lane/REVIEW.md" ]] || fail "check branch and result"

@@ -4,6 +4,12 @@ Commands only; the why is in `rules/ORCH.md`. The orchestrator keeps this file c
 
 ## Agents
 
+User update of 14 December 2026. Allow up to six parallel lanes. A reviewer
+keeps the slot of the finished writer. Use nonoverlapping ranges within
+0–15, for example 0–1, 2–3, 4–7, 8–11, 12–13, 14–15. Keep 16–19 for ORCH.
+Both launchers call `swarm/ORCH/check_lane_slot.sh <ID> <cores>` under
+the launch lock. Schedule larger tests on the cluster.
+
 Every agent: effort xhigh unless the user chose otherwise. Before launching any agent that runs under a lane's ID
 (the lane, its brief writer, its referee), write that agent's cores into `swarm/.state/<ID>.cores`; `swarm/sw run
 <ID>` pins to that file. So a referee gets the ended lane's own block; a late referee (a cluster result, a second
