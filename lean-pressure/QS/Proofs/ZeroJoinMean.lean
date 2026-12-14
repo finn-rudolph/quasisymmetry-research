@@ -1,6 +1,7 @@
 module
 
 public import QS.Proofs.ZeroJoinEstimates
+public import QS.Proofs.ZeroJoinCompare
 import QS.Lib.FrenetCross
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.InnerProductSpace.Calculus
@@ -15,7 +16,8 @@ Along the `K`-orbit `x_u = Φ_u x` the rotated-back position `Q_{-u}(x_u - o)` h
 `Q_{-u} v(x_u)`, `v = K - R`. The orbit closes after `2π`, so (exactly)
 `∫₀^{2π} Q_{-u} v(x_u) du = 0`. The zero mode at `x` is the same integral along the rotation
 orbit `T_u x`. Hence the zero mode is bounded by the difference of `v` on the two orbits,
-which is the open lemma `zeroJoin_orbit_comparison`. This proves `zeroJoin_mean_mode`. -/
+which is `zeroJoin_orbit_comparison` (proved in `ZeroJoinCompare`). This proves
+`zeroJoin_mean_mode`. -/
 
 public section
 
@@ -84,29 +86,8 @@ theorem integral_rotateBack_flow_eq_zero {V : Set E3} {Φ : ℝ → E3 → E3} {
 variable {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {Φ : ℝ → E3 → E3}
   {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ} {o e : E3} {t₀ : ℝ}
 
-/-- **Orbit comparison, X155/continuation §1 ("Zero mode"), REVIEW §1 last paragraph. OPEN.**
-Over one turn, `v = K - R` takes values on the `K`-orbit `Φ_u x` and on the rotation orbit
-`T_u x` that differ by `o(F_ε)`, uniformly for `x ∈ D_ε`.
-
-Source proof: `|T_u x - Φ_u x| = O(F)` for `0 ≤ u ≤ 2π` by comparison of the two flows
-(Lipschitz bound on a fixed collar and `|v(T_u x)| ≤ F`, since `D_ε` is invariant), then
-`|v(T_u x) - v(Φ_u x)| ≤ sup |Dv| · O(F)` near `T_u x`. Here `o(F)` only needs `Dv → 0`
-uniformly near `S` (flatness at order one and continuity) and `D_ε → S` as `ε → 0`; X155's
-sharper `O(F^{2-τ})` uses the interpolation estimate (1). Needs: the free `2π` action, `K`
-smooth on `V`, compactness of the collar, flatness at orders 0 and 1, and that the slabs
-shrink to `S`. -/
-theorem zeroJoin_orbit_comparison (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀) {c : ℝ}
-    (hc : ∀ x ∈ leaf V s t₀, Ψ x = c) :
-    ∃ r₀ > 0, ∀ r ∈ Ioc 0 r₀, ∀ τ : ℝ, (τ = 1 ∨ τ = -1) →
-      ∀ η > 0, ∃ ε₀ > 0, ∀ ε ∈ Ioc 0 ε₀, ∀ M : ℝ,
-        (∀ y ∈ joinSlab (leaf V s t₀) o e Ψ c r τ ε, ∀ i,
-          |(K - rotationField o e) y i| ≤ M) →
-        ∀ x ∈ joinSlab (leaf V s t₀) o e Ψ c r τ ε, ∀ u ∈ Icc 0 (2 * π),
-          ‖(K - rotationField o e) (rotatePoint o e u x) - (K - rotationField o e) (Φ u x)‖ ≤
-            η * M := sorry
-
-/-- **Zero mode, X155/continuation §1.** Proved from the exact identity and the open
-orbit comparison. -/
+/-- **Zero mode, X155/continuation §1.** Proved from the exact identity and the orbit
+comparison. -/
 theorem zeroJoin_mean_mode (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀) {c : ℝ}
     (hc : ∀ x ∈ leaf V s t₀, Ψ x = c) :
     ∃ r₀ > 0, ∀ r ∈ Ioc 0 r₀, ∀ τ : ℝ, (τ = 1 ∨ τ = -1) →
