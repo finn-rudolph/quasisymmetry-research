@@ -83,17 +83,37 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X172 merged 9c36a43. Statements 01–03 and three witnesses frozen.
   All nine hashes matched 47742ae. See X172/REVIEW.md for proof suggestions.
-  Seven paper statements, six witnesses and eleven definitions now frozen.
 
-- M192 started 2026-12-14 02:09 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. proofs of the two explicit fillings. Prove the resonant vacuum and varying-pressure witnesses from X171.
+- M192 merged 0f27fd0. Integrated check passes, both explicit X171
+  witnesses (resonant and varying) proved with only standard axioms.
+  ORCH replayed both from source. All six kernels accepted, 418.83 s.
+  See swarm/M192/replay/verified.txt and the challenge and solution modules.
 
-- X173 worktree, cores 4–7, Fable 5.2 xhigh reviewing since 02:32.
-  Writer b77534a, nine new rows for 08, 10, 31. Keep the M190 data rows
-  during the next freeze and merge, they are separate from X173.
+- X173 merged 0bb8b97. Nine frozen files on 08, 10 and 31 after faithful
+  review at b77534a. Integrated check PASS on 1,397 declarations. Ten
+  companions frozen, two example proofs complete. Preserve the draft
+  M190 data rows in all merges.
 
 - M193 started 2026-12-14 02:36 EST. Opus xhigh, 12-15, 4 GB, 4 h, worktree. optimize the largest guarded pressure identity. Opus xhigh proof and replay benchmark. Keep the same inputs, guards and conclusion as M190.
 
-- X174 started 2026-12-14 02:36 EST. Astra xhigh, 0-3, 4 GB, 4 h, worktree. the axis extension and singular Hessian ranks. Careful statements 04–07 using the frozen angular action. Fable 5.2 xhigh blind review queued.
+- X174 worktree, cores 0–3, Fable 5.2 xhigh reviewing since 02:55,
+  writer 9ac9370, 15 draft rows, 04–07 and witnesses. Preserve X173 and M190
+  in the register on merge. Use the combined register for the final check.
+
+- M194 merged 34d2291. Companion 03 proved. Reconciled the duplicate names
+  in Vector3 and FrenetCross. Integrated check PASS on 1,699 declarations.
+  Reuse the band lemmas and the dense complement theorem. Witness for 03 open.
+
+- M195 merged bed5052. Companion 08 and witness proved. Integrated check PASS,
+  1,531 declarations. Replayed with all six kernels, 315.71 s. Use
+  swarm/ORCH/pressure_replay.sh on a completed proof worktree. For 36 and 40 see M195/result, orbit corollary.
+
+- Next X175 after X174, statements 17–19.
+  X176 to state 09 and 11.
+
+- M196 started 2026-12-14 03:16 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. joint Boozer charts and the primitive line. Prove companion 01 and its witness on the frozen definitions.
+
+- M197 started 2026-12-14 03:30 EST. Opus xhigh, 8-11, 4 GB, 4 h, worktree. an exact eight-row determinant in Lean. Compare direct and factored proofs of the same exact case for 34 with independent replay.
 
 ## Round 23
 
@@ -221,4 +241,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X175 (Astra), M194 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X177 (Astra), M198 (Claude), S7 (strategy agents), Q6 (checking agents).

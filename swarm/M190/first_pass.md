@@ -1,5 +1,7 @@
 # M190 result · Pilot G: finite pressure identities and certificate performance
 
+> **ORCH update, 14 December.** The [continuation](result.md) moves the generated tables to `QS/Data` and resolves the lean4lean issue below by replaying plain exports.
+
 **No mathematical GAP found.** Every entry I checked holds as stated: X162/disk §3, X162/terminal.py, X152/REVIEW
 "Equations and pilot", and X151's reduced rows C, M, N.
 
@@ -172,8 +174,10 @@ and `reducedM_second_pair` (`measure/replay2.txt`).
   - con-leche: 48.2 s, 3.17 GB (×1.3, ×1.4).
   - con-ron: **killed by the 4 GB cgroup** after 41 s at 3.82 GB. This run is censored, not a pass.
 
-  Replay memory grows faster than time. A certificate 1.5 times the size of N already exceeds a 4 GB
-  budget for con-ron.
+  **ORCH correction.** In the [doubling experiment](measure/replay_double.txt)
+  con-ron exhausted the 4 GiB budget with twice the products and shared
+  input data. The experiment does not establish a failure threshold at
+  1.5 times the size of N or a general scaling law.
 
 **Deliberately wrong certificates:**
 
