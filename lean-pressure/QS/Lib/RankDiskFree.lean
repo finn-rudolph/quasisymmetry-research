@@ -1,8 +1,10 @@
 module
 
 public import QS.Statements.RankOneDisk
+import QS.Lib.RankDiskChange
 
-/-! M225. The free identities of companion 12 (statements/RankOneDisk.md, "Free identities"). -/
+/-! M225. The free identities of companion 12 (statements/RankOneDisk.md, "Free identities").
+`change` is `RankDisk.change_coeff` (exact for every `m ≥ 2`, no smoothness of `f` or tilt law). -/
 
 @[expose] public section
 
@@ -16,7 +18,8 @@ theorem change (d : RankOne.Data) (J : Set ℝ) :
     ∀ m : ℕ, 2 ≤ m → m ≤ 4 → ∀ f : ℝ → ℝ, ContDiffOn ℝ ∞ f J →
       ∀ i : ℕ, i < m → ∀ l ∈ J,
         coeff (d.residual (Data.addFree m (d.before m) f) m) (m - 1 - i) i l =
-          d.initial m i l + coeff (d.increment m f) (m - 1 - i) i l := sorry
+          d.initial m i l + coeff (d.increment m f) (m - 1 - i) i l :=
+  fun _ hm _ f _ _ hi l _ => change_coeff hm f hi l
 
 /-- The second column at degree two for `b = 0`. -/
 theorem recentered (d : RankOne.Data) (J : Set ℝ) (hreg : d.RegularOn J) (hric : d.RiccatiOn J) :
