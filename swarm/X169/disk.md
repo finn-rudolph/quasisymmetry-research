@@ -256,3 +256,40 @@ limiting X144 spacing as explained in [spin.md](spin.md).
 
 The estimates and the argument are local in $\delta$ for each fixed
 $r$. There is no analytic dependence claimed at $r=1$.
+
+## 6. Two additional restrictions on the bare test
+
+A nonmonomial necessarily has $k>1/3$. At a point of §2 with
+$C(z)=C(qz)$ we have $2k=|A(z)+f(qz)|>1-k$.
+In particular for nonzero winding the radius ratio must satisfy
+$r>3^{-1/|w|}$. Equivalently the bare test is rigid for
+$r^{|w|}\le1/3$, with no phase inequality needed.
+
+Suppose moreover that **both** circle phases are weakly monotone
+with positive winding $w$. Then the annulus $r<|z|<1$ maps by
+$f$ as a regular $w$-sheeted covering of $k<|\zeta|<1$.
+In fact at either boundary
+$\Re(\bar f\,\partial_r f)>0$ by the boundary maximum principle
+applied to $|f|^2$ on the appropriate filled disk. If the angular
+speed of the phase is $\omega\ge0$,
+$$
+       2zP'=r_z\partial_{r_z} f+\omega f
+$$
+there, where $r_z=|z|$. Thus $zP'$ has the same winding $w$
+and no zero on each boundary, and has no zeros between them.
+The Jacobian at the boundary is nonnegative by the same two
+derivatives, strictly positive at some point. Hence
+$|N'/P'|<1$ throughout the open annulus by the maximum principle.
+This makes $f$ a positive local diffeomorphism there. For an image
+point strictly inside $|\zeta|=k$ the difference of boundary
+degrees is zero, and for $k<|\zeta|<1$ it is $w$.
+The local inverse theorem and compactness therefore give
+the covering assertion, excluding points of modulus $k$ in
+the open annulus by openness. Conjugation treats negative windings.
+
+This last argument does not extend the degree-one proof through
+the entire disk. The bound on $N'/P'$ between the circles gives
+no control at the zeros of $P'$ **inside** the smaller disk.
+In the force-free equilibrium application the second-harmonic
+obstruction of [double.md](double.md) handles all such windings.
+
