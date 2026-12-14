@@ -1,0 +1,18 @@
+== case 1: generic Phi_1
+   eta=0.02: max |P - id - prediction| / |prediction| = 1.512e-01   (expected O(eta))
+   eta=0.01: max |P - id - prediction| / |prediction| = 7.060e-02   (expected O(eta))
+   eta=0.005: max |P - id - prediction| / |prediction| = 3.418e-02   (expected O(eta))
+   at (R,z)=(0.9,0.15), eta=0.005: P - id = [ 1.99915111e-05 -1.43676127e-05],  prediction = [ 1.98962618e-05 -1.37308458e-05]
+== case 2: Phi_1 = c1 sin(phi) + c2 cos(2 phi), c1 = I1(R)cos z + 0.5 I1(2R)cos(2z+0.9), c2 = 0.6 I2(1.5R)cos(1.5z+0.3)
+   psi2 at the test points: [np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)]
+   eta=0.04: max |P - id| = 3.6421e-02, /eta^3 = 569.07858
+   eta=0.02: max |P - id| = 1.2462e-03, /eta^3 = 155.77840, ratio to previous = 29.225 (8 for eta^3)
+   eta=0.01: max |P - id| = 1.0463e-04, /eta^3 = 104.63356, ratio to previous = 11.910 (8 for eta^3)
+   eta=0.005: max |P - id| = 1.1055e-05, /eta^3 = 88.44121, ratio to previous = 9.465 (8 for eta^3)
+   third-order coefficient (P - id)/eta^3 at the test points, eta=0.005:
+     (1.0,0.0): [ 1.17535761 33.93269697]
+     (0.9,0.15): [ 1.56763437 11.08682719]
+     (1.1,-0.2): [-8.38080932 88.04322875]
+     (1.05,0.3): [11.11025689 33.94533958]
+== case 3: mirror class, Phi_1 = c1 sin(phi) + c2 sin(2 phi)
+   eta=0.02: max |P - id| = 2.95e-15

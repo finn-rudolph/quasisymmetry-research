@@ -67,8 +67,8 @@ def line(rho):
     Fs = fld.F(y[0], y[1], te)
     psi = fld.psi(y[0], y[1], te)
     # rotation number from returns to zeta = 0 mod L (polar angle about the axis in scaled coordinates)
-    iu = np.arange(0, te.size, NS)
-    ang = np.unwrap(np.arctan2((y[1][iu] - fld.v0) / np.sqrt(fld.k), y[0][iu] - fld.u0))
+    # winding of the line about the axis (u0, v0), tracked continuously in zeta (no aliasing)
+    ang = np.unwrap(np.arctan2((y[1] - fld.v0) / np.sqrt(fld.k), y[0] - fld.u0))
     rot = (ang[-1] - ang[0]) / (2 * np.pi * turns)
     mid = Fs[1:-1]
     imax = np.where((mid > Fs[:-2]) & (mid >= Fs[2:]))[0] + 1

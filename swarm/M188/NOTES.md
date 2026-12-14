@@ -1,4 +1,4 @@
-STATUS 21:30 | now: single-torus tests on the exact web family (finite-return members any filling, irrational/sheared members), proofs of exclusion lemmas written | since last: proof.md (reversing isometries = mirror or half-turn; similarity symmetry excluded; 2nd-order closure at c grad phi); first T1 result: iota=1/3 member has no nonresonant QS torus (numerical) | next: T2 runs, 2nd-order numerical check, then finite-return theory
+STATUS 22:31 | now: T1 re-run with corrected normalization (member 5 of 7), then numerical test of Prop 8 (flat2.py) | since last: T2 finished (4 infinite-return/sheared members, no QS torus); closure2 check of Prop 5 done; proof.md sections 6-8 (no finite-order local obstruction; max of strength sits where S is concave; flat-model exclusion for single-harmonic profile); result.md draft | next: fill result tables, final sync before 00:30
 
 # M188 notes
 
@@ -33,6 +33,27 @@ Started 2026-12-13 20:55. Deadline 2026-12-14 00:55.
 4. **T1** (`web_test1.py`, output `web_test1.txt`): for $\iota=j/q$ members, $T=\oint dl/|B|$ is a function of the
    label, strictly monotone, so any candidate section for any filling is a label circle; on label circles
    $\max F$ along the line varies. No nonresonant QS torus (numerical, float64).
+
+5. **T2** (`web_test2.py`, `web_test2.txt`, finished): paraboloidal $\iota=1/\sqrt5$ and $K'/K=4$, $u_0=0.8$;
+   ellipsoidal reference member and the $\iota_0=\sqrt2/7$ member (sheared). On each of 24 label tori the local
+   maxima of $F$ along one line (150 turns) have a spread of at least 4% (mostly above 50%) of the range of $F$ on
+   the torus. A QS torus needs spread 0. Numerical, float64.
+6. **Prop 5 checked** (`closure2.py`): prediction error $\propto\eta$; a no-mirror $\Phi_1$ with $\psi_2=0$ has
+   $|P-\mathrm{id}|\propto\eta^3$.
+7. **Lemma 6** (proof.md §6): at a sheared rational leaf the first normal jet of $P^q$ is the shear integral; it
+   fixes the Boozer label; $P^q$ has a formal first integral to all orders. So no finite-order local obstruction for
+   infinite return. **Lemma 7**: $\{F=\max\}$ lies where $S$ is concave along $\mathbf B$.
+8. **Prop 8/9** (proof.md §8, found 22:10): for complex $\varphi$ with $(\Delta-k^2)\varphi=0$ and $J[\varphi]$
+   harmonic, $J=0$ at every zero of $\varphi$ (two Gram minors in $\mathbb C^{1,1}$). Hence in the flat weak-field
+   model a single-harmonic transverse profile on $\Gamma$ is incompatible with closure to second order. Model only:
+   not a limit of the $\mathbb R^3$ problem at fixed period number (scope in proof.md §8 remark 5).
+
+## Dead ends
+- A functional $A_g$ with no interior critical point in general: none ($\Delta\log|\nabla\Phi|$ has no sign in 3D).
+- The first status of T1 used a normalization by the range of $F$ over the whole grid, which is dominated by the
+  far corner for $\iota=1/2$. Re-run as `web_test1b.txt` with per-curve normalization.
+- Rotation numbers printed for `p5` at large $\rho$ and for `p:4.0:0.8` in `web_test2.txt` are aliased (per-turn
+  unwrapping; fixed in the script afterwards, members `eref`, `e7` use the fixed estimator... see result.md).
 
 ## Wall-clock note
 The first status time was wrong; real start 20:55, the clock runs slowly relative to the work, so check `date`.

@@ -180,5 +180,179 @@ integrability condition is $\Delta^*\psi_2=0$, and then $\chi$ is harmonic. $\sq
    $k\ge3$ the condition is linear in the nonaxisymmetric part of $\Phi_{k-1}$, through the polarized form of
    $\psi_2$, and its solvability is open (`result.md`).
 
-The flat analogue, $\Phi=z+\eta\Phi_1$ periodic in $z$, has $\psi_2=\tfrac12\langle\{\Phi_1,\partial_z^{-1}\Phi_1\}\rangle$
-and the condition $\Delta\psi_2=0$.
+**Flat analogue and its symplectic form.** For $\Phi=z+\eta\Phi_1+\dots$, periodic in $z$, with
+$\langle\Phi_1\rangle=0$, $W=\partial_z^{-1}\Phi_1$ and $\{a,b\}=a_xb_y-a_yb_x$, the same computation gives
+$P=\mathrm{id}+L\eta^2[(\partial_y\psi_2,-\partial_x\psi_2)+\nabla\langle\Phi_2\rangle]+O(\eta^3)$ with
+$\psi_2=\tfrac12\langle\{W_z,W\}\rangle$, and closure to second order iff $\Delta\psi_2=0$. Put $V=\nabla W$ (all
+three components). Using $\Delta_2\{a,b\}=\{\Delta_2a,b\}+\{a,\Delta_2b\}+2\sum_{i=x,y}\{a_i,b_i\}$, $\Delta_2W=-W_{zz}$
+and integration by parts in $z$,
+$$\Delta\psi_2=\sum_{i=1}^3\langle\{\partial_zV_i,V_i\}\rangle,\qquad
+\Delta\psi_2\,dx\wedge dy=d\,\Big\langle\sum_i\partial_zV_i\,dV_i\Big\rangle .$$
+So closure to second order holds iff the two-parameter family of loops $x_\perp\mapsto V(x_\perp,\cdot)$ is
+isotropic for the loop-space symplectic form $\Omega(\delta_1c,\delta_2c)=\oint\partial_z\delta_1c\cdot\delta_2c\,dz$.
+In Fourier modes $\nabla\Phi_1=\sum_n\beta_ne^{inkz}$, $\beta_n:\mathbb R^2\to\mathbb C^3$, this reads
+$\sum_{n>0}\beta_n^*\omega/n=0$ with $\omega$ the Kähler form of $\mathbb C^3$. The mirror class is the case where
+every $\beta_n$ is a real vector times a phase $e^{in\vartheta_0}$.
+
+## 6. Infinite return: what the first normal jet fixes, and why no finite-order local obstruction exists
+
+Let $S$ be an analytic invariant torus of a vacuum field with all lines closed after $q$ turns, section $\Gamma$, and
+$Q=P^q$. Take any parameter $\alpha'$ on $\Gamma$, carry it along the lines, and let $u$ be the coordinate on
+$\Sigma_0$ near $\Gamma$ with $u=0$ on $\Gamma$ and $\mu=du\wedge d\alpha'$. Lemma 1 holds without periodicity:
+$X(u,\alpha',t)$ solves $X_t=X_u\times X_{\alpha'}$ and $X(u,\alpha',t+2\pi q)=X(Q(u,\alpha'),t)$. On $S$ put
+$E=|X_{\alpha'}|^2$, $\nu$ the unit normal, and $\tau_g=\mathrm{II}(X_{\alpha'},X_t)\sqrt{F/E}$ the geodesic torsion of
+the lines.
+
+**Lemma 6.** (i) $Q(u,\alpha')=(u+O(u^2),\ \alpha'+u\,\sigma(\alpha')+O(u^2))$ with
+$$\sigma(\alpha')=\oint\frac{2\tau_g}{EF}\,dt=\oint\frac{2\tau_g|\mathbf B|}{|\nabla u|^2}\,dl .$$
+(ii) If $\sigma$ has no zero, $Q$ has a formal first integral $\hat\psi=u\sqrt{|\sigma(\alpha')|}\,(1+O(u))$, a formal
+power series in $u$ with analytic coefficients, and every smooth $Q$-invariant function is formally a function of
+$\hat\psi$. (iii) If $S$ is a leaf of a smooth filling with infinite return and $\sigma\ne0$, the Boozer field-line
+label on $S$ is $d\alpha=c\,|\sigma(\alpha')|^{-1/2}d\alpha'$.
+
+*Proof.* (i) On $S$, $X_t\perp X_{\alpha'}$ and $X_t=X_u\times X_{\alpha'}$ give $X_u=\rho\nu+\lambda X_{\alpha'}$ with
+$\rho=(EF)^{-1/2}=1/|\nabla u|$. Differentiating $X_{\alpha'}\cdot X_t=0$ in $u$ at $u=0$ and using
+$\nu_{\alpha'}\cdot X_t=\nu_t\cdot X_{\alpha'}=-\mathrm{II}(X_{\alpha'},X_t)$, $X_{\alpha'\alpha'}\cdot X_t=-E_t/2$:
+$$-2\rho\,\mathrm{II}(X_{\alpha'},X_t)+\lambda_tE=0 .$$
+After $q$ turns $X_u\mapsto X_u+(\partial_uQ^{\alpha'})X_{\alpha'}$, so $\sigma=\lambda(t+2\pi q)-\lambda(t)$.
+(ii) $Q^*-1$ raises the order in $u$ by one, so $\log Q^*$ is a formal Hamiltonian vector field with Hamiltonian
+$K=\tfrac12u^2\sigma+O(u^3)$ and $K\circ Q=K$; take $\hat\psi=\sqrt{2|K|}$. If $\psi\circ Q=\psi$ then
+$X_K\psi=0$ formally, because $(e^{X_K}-1)/X_K$ is formally invertible. (iii) A smooth label is formally $g(\hat\psi)$
+with $g'\ne0$, so $d\psi|_\Gamma\propto\sqrt{|\sigma|}\,du$, and the Boozer label on $\Gamma$ is the density
+$\mu/d\psi\propto d\alpha'/\sqrt{|\sigma|}$. $\square$
+
+**Consequences.**
+1. On a rational leaf the Boozer label is free when $Q=\mathrm{id}$ nearby (finite return, selection [3bb84886]) and is
+   fixed by the shear integral $\sigma$ when there is shear. The transverse condition at a sheared rational leaf is
+   then one equation on the surface data: $F=f(M\alpha+(M\iota-N)t)$ with $d\alpha\propto|\sigma|^{-1/2}d\alpha'$.
+2. Beyond that equation there is no local obstruction of finite order at a sheared rational vacuum leaf. Given
+   analytic surface data, the field near $S$ is the Cauchy–Kovalevskaya solution, and by (ii) it has an invariant
+   foliation near $S$ to every order in the distance. The same holds at a Diophantine leaf by the Birkhoff normal
+   form. Failure of an actual filling near $S$ is beyond all orders. This is why the vacuum form of [07660800] is
+   empty, and it holds at every order.
+3. Finite return is the opposite case: $Q=\mathrm{id}$ is one condition on the surface data at every order in $u$.
+
+## 7. Where the maximum of the strength sits (any return)
+
+Let $S$ be a nonresonant angular QS torus of a field that is vacuum on the solid torus $V_S$ (no filling is needed),
+$\nu$ the outward normal, and $C_{\max}=\{F=\max f\}\subset S$. $C_{\max}$ is a finite union of closed curves, each of
+the class $(M,N)/\gcd$ of the level curves of $M\vartheta_B-N\varphi_B$.
+
+**Lemma 7.** At every point of $C_{\max}$ the surface is strictly concave along the field:
+$\langle d\nu(\mathbf B),\mathbf B\rangle<0$. So $C_{\max}$ contains no locally convex point of $S$, and every closed
+curve of locally convex points of $S$ has homology class proportional to $(M,N)$ or zero.
+
+*Proof.* By (N2), $\partial_\nu F>0$ on $C_{\max}$. In vacuum $\nabla F=2(\mathbf B\cdot\nabla)\mathbf B$, and
+differentiating $\mathbf B\cdot\nu=0$ along $\mathbf B$ gives
+$\nu\cdot(\mathbf B\cdot\nabla)\mathbf B=-\langle d\nu(\mathbf B),\mathbf B\rangle$. Hence
+$\langle d\nu(\mathbf B),\mathbf B\rangle=-\tfrac12\partial_\nu F<0$. A locally convex point has $d\nu\ge0$. A closed
+curve disjoint from $C_{\max}$ has zero intersection number with it. $\square$
+
+**Reading.** If a curve of meridian class consists of locally convex points (a bead of a bumpy torus), then $M=0$:
+such a torus is not transverse. If a curve of longitude class does (the outboard ring of a tokamak-like torus), then
+$N=0$ for that longitude. The lemma restricts the helicity by the shape. It is not an exclusion.
+
+## 8. Flat weak-field model: closure to second order against a single-harmonic transverse profile
+
+This section is about a model, the periodic cylinder of §5 (flat analogue). It is not an asymptotic regime of the
+problem in $\mathbb R^3$; the scope is stated at the end.
+
+Notation. $w=x+iy$, $\partial=\partial_w$, $\bar\partial=\partial_{\bar w}$. For a complex function $\varphi$ of
+$(x,y)$, $J[\varphi]=|\partial\varphi|^2-|\bar\partial\varphi|^2$ is the Jacobian of $\varphi$ as a map of the plane.
+For $\Phi_1=\sum_{n\ne0}\varphi_n(x,y)e^{ink_1z}$, $\varphi_{-n}=\bar\varphi_n$, $(\Delta-n^2k_1^2)\varphi_n=0$, the
+stream function of §5 is
+$$\psi_2=\tfrac12\langle\{W_z,W\}\rangle=\sum_{n>0}\frac{2}{nk_1}\,J[\varphi_n].$$
+(Insert $W=\sum\varphi_ne^{ink_1z}/(ink_1)$ and $\{\varphi,\bar\varphi\}=-2iJ[\varphi]$.) $\psi_2(a)$ is, up to the
+factor $-\eta^{-2}/L$, the signed area enclosed by the projection of the line through $a$ on the transverse plane.
+
+**Proposition 8.** Let $\varphi$ be a complex solution of $(\Delta-k^2)\varphi=0$, $k\ne0$, on a connected open set
+of the plane, with $J[\varphi]$ harmonic. Then $J[\varphi]=0$ at every zero of $\varphi$.
+
+*Proof.* Scale $k=2$, so $\partial\bar\partial\varphi=\varphi$. Put $\varphi_n=\partial^n\varphi$ and
+$\varphi_{-n}=\bar\partial^n\varphi$ for $n\ge0$. Then $\partial\varphi_n=\varphi_{n+1}$ and
+$\bar\partial\varphi_n=\varphi_{n-1}$ for all $n\in\mathbb Z$. Put
+$$Q_{m,n}=\varphi_m\bar\varphi_n-\varphi_{-n}\bar\varphi_{-m},\qquad D_n=Q_{n,n}=|\varphi_n|^2-|\varphi_{-n}|^2 ,
+\qquad J=D_1 .$$
+$Q$ is Hermitian, $Q_{m,-m}=0$, and $Q_{m,n}=h(V_m,V_n)$ is the Gram matrix of the vectors
+$V_n=(\varphi_n,\bar\varphi_{-n})\in\mathbb C^2$ for the Hermitian form $h(V,V')=V_1\bar V_1'-V_2\bar V_2'$. So every
+$3\times3$ minor of $Q$ vanishes, at every point. The derivatives are
+$$\partial Q_{m,n}=Q_{m+1,n}+Q_{m,n-1},\qquad \partial\bar\partial D_n=D_{n+1}+2D_n+D_{n-1}.$$
+
+*Step 1.* $D_0=0$. $\partial\bar\partial D_1=0$ gives $D_2=-2D_1$. Then $\partial\bar\partial D_2=0$ gives
+$D_3=-2D_2-D_1=3D_1$, and by induction
+$$D_n=(-1)^{n+1}\,n\,J\qquad(n\ge1)$$
+as functions. All $D_n$ are harmonic.
+
+*Step 2.* Fix a zero of $\varphi$ and evaluate there. Put $c=J$, $\kappa=\partial J$, $\rho=\partial^2J$ at that
+point. $\varphi_0=0$ gives $Q_{1,0}=Q_{2,0}=0$, and $Q_{1,-1}=0$ always. Differentiating Step 1 once:
+$Q_{n+1,n}+Q_{n,n-1}=(-1)^{n+1}n\kappa$, so
+$$Q_{2,1}=\kappa,\qquad Q_{3,2}=-3\kappa,\qquad Q_{4,3}=6\kappa .$$
+Differentiating twice: $Q_{n+2,n}+2Q_{n+1,n-1}+Q_{n,n-2}=(-1)^{n+1}n\rho$, so
+$$Q_{3,1}=\rho,\qquad Q_{4,2}=-4\rho .$$
+
+*Step 3.* The Gram matrices of $(V_1,V_2,V_3)$ and of $(V_2,V_3,V_4)$ are
+$$\begin{pmatrix}c&\bar\kappa&\bar\rho\\ \kappa&-2c&-3\bar\kappa\\ \rho&-3\kappa&3c\end{pmatrix},\qquad
+\begin{pmatrix}-2c&-3\bar\kappa&-4\bar\rho\\ -3\kappa&3c&6\bar\kappa\\ -4\rho&6\kappa&-4c\end{pmatrix}.$$
+Their determinants are
+$$2c|\rho|^2-6\operatorname{Re}(\bar\kappa^2\rho)-12c|\kappa|^2-6c^3,\qquad
+-24\big[2c|\rho|^2-6\operatorname{Re}(\bar\kappa^2\rho)\big]+108c|\kappa|^2+24c^3 .$$
+Both vanish. Eliminating the bracket: $120c^3+180c|\kappa|^2=0$, that is $c\,(2c^2+3|\kappa|^2)=0$. So $c=0$.
+$\square$
+
+**Proposition 9 (model exclusion).** Let $D$ be a simply connected plane domain, $\Phi_1$ harmonic and $L$-periodic in
+$z$ on $D\times\mathbb R$ with $\langle\Phi_1\rangle=0$, $k_1=2\pi/L$. Let $\Gamma\subset D$ be a smooth closed curve
+bounding $\Omega\subset D$, $\alpha:\Gamma\to\mathbb R/2\pi$ a diffeomorphism, $M,N'$ nonzero integers, and suppose the
+first-order strength is transverse quasisymmetric on $\Gamma\times\mathbb R$ with a single-harmonic profile:
+$$2\,\partial_z\Phi_1(a,z)=A\cos\big(M\alpha(a)-N'k_1z-\chi_0\big)\quad(a\in\Gamma),\qquad A\ne0 .$$
+Then $\Delta\psi_2\not\equiv0$ on $\Omega$. So for no $\Phi_2$ is the return map of $\nabla(z+\eta\Phi_1+\eta^2\Phi_2)$
+equal to $\mathrm{id}+O(\eta^3)$ on $D$.
+
+*Proof.* On $\Gamma$ the Fourier coefficients in $z$ give $\varphi_n=0$ for $n\ne\pm N'$ and
+$\varphi:=\varphi_{N'}=Ce^{i\beta}$, $C\ne0$ constant, $\beta=\mp M\alpha+\text{const}$. The Dirichlet problem for
+$\Delta-n^2k_1^2$ on $\Omega$ is uniquely solvable, so $\varphi_n\equiv0$ on $\Omega$, and on $D$ by analyticity, for
+$n\ne\pm N'$. Hence $\psi_2=(2/k)J[\varphi]$ with $k=N'k_1$.
+
+(a) $\varphi|_\Gamma$ has winding number $\mp M\ne0$ about $0$, so $\varphi$ has a zero in $\Omega$.
+
+(b) $|\varphi|^2$ is not constant and $\Delta|\varphi|^2=2|\nabla\varphi|^2+2k^2|\varphi|^2\ge0$, so
+$|\varphi|<|C|$ in $\Omega$ and $\partial_\nu|\varphi|^2>0$ on $\Gamma$ (Hopf). With the unit tangent $\tau$ and
+outward normal $\nu$, $\partial_\tau\varphi=i\beta_\tau\varphi$ on $\Gamma$, so
+$J[\varphi]=\pm\operatorname{Im}(\overline{\partial_\nu\varphi}\,\partial_\tau\varphi)
+=\pm\tfrac12\beta_\tau\,\partial_\nu|\varphi|^2$, which has one strict sign on $\Gamma$ because $\beta_\tau$ has no
+zero.
+
+If $\Delta\psi_2\equiv0$ on $\Omega$, then on $D$ by analyticity; $J[\varphi]$ is harmonic with one strict sign on
+$\Gamma$, hence has no zero in $\bar\Omega$. By Proposition 8 it vanishes at the zero of $\varphi$ found in (a).
+Contradiction. The last sentence of the statement is the flat form of Proposition 5. $\square$
+
+**Remarks.**
+1. *What the two sides say.* Closure to second order with zero transform makes the signed area of the helical
+   excursion vanish on the line where the helical harmonic of the strength vanishes. A transverse torus around that
+   line needs all its lines to wind with one handedness, and harmonicity carries this to the centre.
+2. *Solutions of the closure equation that are not totally real exist.* Example:
+   $\varphi=Ae^{kx}+iy\,e^{-kx}$, $J=k\operatorname{Re}A$. Its zeros need $\operatorname{Re}A=0$, in agreement with
+   Proposition 8. For $\varphi=\int e^{k\,n(\theta)\cdot x}\,dm(\theta)$ with $m$ a complex distribution on the circle
+   of directions, $\Delta J=0$ holds iff $\Lambda=\operatorname{Im}\,m(\theta_1)\bar m(\theta_2)$ is annihilated by
+   $\sin(\theta_1-\theta_2)(1+\cos(\theta_1-\theta_2))\,h(n(\theta_1)+n(\theta_2))$ for every polynomial $h$. The
+   functions $h(n(\theta_1)+n(\theta_2))$ exhaust the symmetric test functions away from antipodal pairs, so
+   $\Lambda$ is supported on antipodal pairs. That leaves the totally real class $\varphi=c\rho$, $\rho$ real, which
+   is the mirror class with $J\equiv0$, and $\varphi=Cu_1+C'u_2$ with $u_1=P_1e^{k\,n\cdot x}$,
+   $u_2=P_2e^{-k\,n\cdot x}$ real, $\deg P_1+\deg P_2\le2$ (the top-degree part of $J$ is a multiple of
+   $\partial_s s^{\deg P_1+\deg P_2}$ in the coordinate $s$ across $n$). This classification is a sketch and is
+   for densities that are distributions; a general local solution has a density that is only a formal Fourier
+   series. Proposition 8 needs no such assumption.
+3. *A sharper form of Step 3, used as a numerical test.* If only the equations of order $\le3$ are imposed
+   ($D_2=-2c$, $D_3=3c$ and the off-diagonal relations), the vanishing of the two minors gives
+   $Q_{4,4}=-24c$, against $-4c$ from Step 1. `flat2.py` checks this ratio $6$.
+4. *Several harmonics.* The condition is $\sum_nJ[\varphi_{nN'}]/n$ harmonic. Step 1 then mixes the harmonics with
+   the weights $n^{2j+1}$ and the Gram matrix has rank up to twice the number of harmonics. The argument does not
+   extend as it stands. Each $J[\varphi_{nN'}]/n$ still has the same strict sign on $\Gamma$, so the sum is positive
+   in $\bar\Omega$. Open.
+5. *Scope.* The model has a fixed number of field periods and return $\mathrm{id}+O(\eta^2)$ per period, so finite
+   return means identity return. In $\mathbb R^3$ the base field is $c\nabla\phi$, whose strength $1/R^2$ is not
+   constant on any closed section, so a torus of fixed size is not quasisymmetric at order zero, and the model is
+   not a limit of the brief's problem at fixed period number. In the many-period limit ($\eta^{-2}$ periods,
+   aspect ratio $\eta^{-2}$) the return over a full turn is the time-one flow of the Hamiltonian
+   $\tilde\psi=\psi_2+\text{harmonic}$, and finite return asks that $\tilde\psi$ be isochronous, which is one
+   condition on a function of one variable (the area enclosed by a level is linear in the level), not
+   $\Delta\psi_2=0$. Proposition 9 says nothing there.
