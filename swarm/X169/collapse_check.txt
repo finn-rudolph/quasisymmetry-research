@@ -1,0 +1,4 @@
+quadratic, including all factors 16*m*n
+linear kappa coefficient 1 2
+linear kappa coefficient -1 2
+all checks passed
