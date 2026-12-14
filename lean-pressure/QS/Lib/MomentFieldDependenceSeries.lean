@@ -186,9 +186,9 @@ field of one variable over `k = ℂ(r)`; the restriction of `ord` is a place ove
 embedding `F → k̄((z^{-1/e}))` (Newton–Puiseux in characteristic zero) with `ord` the
 `z^{-1}`-adic order (`ord z = -1` fixes the normalization). `κ = k̄` with the unique extension `δ`
 of `d/dr`; `coef q f` is the coefficient of `z^{-q}`. The coordinate derivations `∂_r, ∂_z` of
-`k(z)` extend uniquely to the separable extension `F`; termwise `d/dr` and `d/dz` on `k̄((z^{-1/e}))`
-restrict to them by uniqueness, which gives the two order statements; the chain rule holds on
-`ℝ(i, r, z)` and extends by uniqueness. Mathlib has no Newton–Puiseux theorem. -/
+`k(z)` extend uniquely to the separable extension `F`; termwise `d/dr` and `d/dz` on
+`k̄((z^{-1/e}))` restrict to them by uniqueness, which gives the two order statements; the chain
+rule holds on `ℝ(i, r, z)` and extends by uniqueness. Mathlib has no Newton–Puiseux theorem. -/
 theorem exists_puiseux_coef [CharZero K] {I r z : K} (hI : I ^ 2 = -1)
     {F : IntermediateField ℝ K} (hfg : ∃ S : Set K, S.Finite ∧ F = IntermediateField.adjoin ℝ S)
     (hIF : I ∈ F) (hrF : r ∈ F) (hzF : z ∈ F) (hr : Transcendental ℝ r)

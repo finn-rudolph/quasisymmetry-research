@@ -81,8 +81,8 @@ section Poly
 variable {δ : κ → κ}
 
 /-- The derivative of a cubic in `ρ` with constant coefficients. -/
-theorem _root_.QS.MomentField.IsRealDeriv.deriv_cubic (hδ : IsRealDeriv δ) {ρ c3 c2 c1 c0 : κ} (hρ : δ ρ = 1)
-    (h3 : δ c3 = 0) (h2 : δ c2 = 0) (h1 : δ c1 = 0) (h0 : δ c0 = 0) :
+theorem _root_.QS.MomentField.IsRealDeriv.deriv_cubic (hδ : IsRealDeriv δ) {ρ c3 c2 c1 c0 : κ}
+    (hρ : δ ρ = 1) (h3 : δ c3 = 0) (h2 : δ c2 = 0) (h1 : δ c1 = 0) (h0 : δ c0 = 0) :
     δ (c3 * ρ ^ 3 + c2 * ρ ^ 2 + c1 * ρ + c0) = 3 * c3 * ρ ^ 2 + 2 * c2 * ρ + c1 := by
   rw [hδ.add, hδ.add, hδ.add, hδ.mul, hδ.mul, hδ.mul, hδ.cube, hδ.sq, hρ, h3, h2, h1, h0]
   ring
@@ -112,8 +112,9 @@ theorem _root_.QS.MomentField.IsRealDeriv.cubic_lead_eq_zero [CharZero κ] (hδ 
 
 /-- X156 (10) and the end of the affine case (12): `X (s + t ρ) = -64 (a + b ρ) ω²` with
 constants `X, s, t`, `ω = 4(E - ρ)` and `b ≠ 0` is impossible (degree three against one). -/
-theorem _root_.QS.MomentField.IsRealDeriv.affine_false [CharZero κ] (hδ : IsRealDeriv δ) {ρ X s t : κ} (hρ : δ ρ = 1)
-    (hX : δ X = 0) (hs : δ s = 0) (ht : δ t = 0) {E a b : ℝ} (hb : b ≠ 0)
+theorem _root_.QS.MomentField.IsRealDeriv.affine_false [CharZero κ] (hδ : IsRealDeriv δ)
+    {ρ X s t : κ} (hρ : δ ρ = 1) (hX : δ X = 0) (hs : δ s = 0) (ht : δ t = 0) {E a b : ℝ}
+    (hb : b ≠ 0)
     (h : X * (s + t * ρ) =
       -64 * (algebraMap ℝ κ a + algebraMap ℝ κ b * ρ) * (4 * (algebraMap ℝ κ E - ρ)) ^ 2) :
     False := by

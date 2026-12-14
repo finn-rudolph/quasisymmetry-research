@@ -4,6 +4,7 @@ public import QS.Proofs.MomentFieldDimension
 public import QS.Lib.MomentFieldPlace
 public import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
 public import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
+import QS.Proofs.MomentFieldDependenceState
 
 /-!
 # X156 §3: shear and curvature are dependent on a mixed arc (lane M212)
@@ -15,7 +16,9 @@ It is proved from
 
 * `exists_order_pole` (`MomentFieldPlace`, general, open): if `m` is transcendental over `ℝ(w)`
   there is a place over `m = ∞` trivial on `ℝ(w)`;
-* `IsMixedArcState.false_of_place_mw` (open): no such place exists (X156 §3).
+* `IsMixedArcState.false_of_place_mw`: no such place exists (X156 §3; lane M227, proved in
+  `MomentFieldDependenceState` from the open lemmas `exists_puiseux_coef`,
+  `IsChart.affine_false` and `IsChart.root_false`).
 -/
 
 @[expose] public section
@@ -30,15 +33,12 @@ variable {K : Type*} [Field K] [Algebra ℝ K] {D : K → K} {I : K}
 /-- X156 §3 (graph 68049543, ACCEPTED; X156 REVIEW §4): there is no place over `m = ∞` trivial
 on `ℝ(w)` (an order `ord` of `K` with `ord m = -1`, trivial on `ℝ(w)`, hence on `ℝ(i, w)`).
 
-Open. Source: the state is algebraic over `ℂ(m, w)` by §2 (inputs `hdim`, `halg`), so `ord`
-restricts to a place of a function field over `ℂ(r)`, `r = E - w/4`, over `m = ∞`. Needed beyond
-Mathlib: Puiseux expansions in `ζ = m - i/w` with coefficients in the algebraic closure of
-`ℂ(r)`, on which `d/dr` acts by `∂_r + e ∂_ζ` and, at the top degree, by differentiation of
-coefficients; and facts on algebraic functions of `r` (no algebraic solution of
-`D D_rr = c/r`, `c ≠ 0`, other than `D ∝ √r`; no algebraic `f` with `f_r = c/r`; no algebraic
-kernel of `𝓛 B = (rB + r²B_r)_r - B/2`). Then X156 §3: `Y = 2wy` has positive degree,
-`Y ~ D(r) ζ^ℓ`, the chart equations (7)–(8) and the leading coefficients (9) leave
-`D = d, dr, d√r`, excluded at `r = ∞` by (10), (12) and (15). -/
+Proof (lane M227, `IsMixedArcState.false_of_place_mw_chart`): the state field is algebraic over
+`ℂ(r, m)` by §2 (inputs `hdim`, `halg`), so `ord` has Puiseux coefficients over the algebraic
+closure of `ℂ(r)` (open: `exists_puiseux_coef`); `Y = 2wy` has a pole (by (4)), the chart
+equations (7)–(8) hold for the dot derivative, and the leading coefficients (9)–(10) leave the
+affine case (X156 (12), open: `IsChart.affine_false`) and the square-root case (X156 (14)–(15),
+open: `IsChart.root_false`). -/
 theorem IsMixedArcState.false_of_place_mw [hK : CharZero K]
     (hs : IsMixedArcState D E g lam Cc α β p₀ p₁ p₂ p₃ w x y m h) (hC : IsComplexConstants D I)
     (hE : 0 < E) (hx : x ≠ 0) (hy : y ≠ 0) (hr : x ^ 2 + y ^ 2 ≠ 0)
@@ -47,7 +47,8 @@ theorem IsMixedArcState.false_of_place_mw [hK : CharZero K]
     (halg : IsAlgebraic (IntermediateField.adjoin ℝ {I, w, x + I * y, m}) h)
     {ord : K → ℚ} (ho : IsOrder ord)
     (hk : ∀ c ∈ IntermediateField.adjoin ℝ ({w} : Set K), c ≠ 0 → ord c = 0)
-    (hm : ord m = -1) : False := sorry
+    (hm : ord m = -1) : False :=
+  hs.false_of_place_mw_chart hC hx hy hr hp hdim halg ho hk hm
 
 /-- X156 §3 (graph 68049543, ACCEPTED; X156 REVIEW §4): `m` and `w` are algebraically dependent
 over `ℝ`: otherwise `m` is transcendental over `ℝ(w)`, has a pole at a place trivial on `ℝ(w)`
