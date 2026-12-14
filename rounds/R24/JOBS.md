@@ -16,3 +16,4 @@ report).
 | 12-14 00:30 | ORCH/comparator | NOTE | 32790516 | Retained the identical first-run exports by hard link with SHA256SUMS at `out/ORCH/final/export-32790516/` on scratch. |
 | 12-14 07:48 | ORCH/cold | REQ | - | Measure the current pressure project with no local build cache at 3a42ddd. Use pinned Mathlib and include M205. No comparator. |
 | 12-14 07:48 | ORCH/cold | SUB | 33058341 | Pressure project at 3a42ddd with cached dependencies. mit_preemptable, 4 cores, 48 GiB, 2 h. |
+| 12-14 08:18 | M209/memspeed | REQ | - | Row-3 input check: M205 split vs coarse (3 checks) vs unsplit (1 check) at caps 4-64 GB, 2 cores each; does more memory buy speed (cap vs decomposition) (swarm/M209/cluster/README.md) |
