@@ -234,6 +234,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M229 started 2026-12-14 13:25 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. the bracket in the zero Hessian moment equations. Prove the bracket lemma identified in M216 using the shorter first derivative argument.
 
+- M223 started 2026-12-14 13:28 EST. Opus xhigh, 0-1, 4 GB, 5 h, worktree. the shear flow examples for magnetic time analyticity. Prove the witness of 31 with arbitrary smooth shear profiles and first spatial variations.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
