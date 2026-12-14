@@ -33,9 +33,10 @@ data of 05 and the signed label of 06:
   `ε(Ψ - Ψ₀)` negative on small levels, against the signed label of 06.
 
 `IsLocalChart` drops in addition the arclength, the strength row and the angular factor, which a
-rescaling of `l`, `b = |B∘X|` and `I = 2hJ` supply (`DefiniteDiskChart`). The normalization
-`db(0) = κ du` is a rotation (`DefiniteDiskRotate`). The open construction `exists_local_disk` and
-`exists_raw_core` are in `DefiniteDiskConstruction`. -/
+rescaling of `l`, `b = |B∘X|` and `I = 2hJ` supply (`DefiniteDiskChart`). `IsBoozerChart` also
+drops `w ≠ 0`, which holds near the axis by the definite Hessian (`DefiniteDiskTransverse`). The
+normalization `db(0) = κ du` is a rotation (`DefiniteDiskRotate`). The open construction
+`exists_local_disk` and `exists_raw_core` are in `DefiniteDiskConstruction`. -/
 
 @[expose] public section
 
@@ -45,8 +46,9 @@ open BoozerDisk
 open scoped ContDiff Topology
 
 /-- What the local construction of X162/geometry §4 must provide, in the original units, with any
-longitudinal scale, without `b` and `I` (see `DefiniteDiskChart`). -/
-structure IsLocalChart (U Γ : Set E3) (B : E3 → E3) (p : E3 → ℝ) (Φ : ℝ → E3 → E3)
+longitudinal scale, without `b`, `I` (see `DefiniteDiskChart`) and `w ≠ 0` (see
+`DefiniteDiskTransverse`). -/
+structure IsBoozerChart (U Γ : Set E3) (B : E3 → E3) (p : E3 → ℝ) (Φ : ℝ → E3 → E3)
     (d : BoozerDisk) : Prop where
   flux_pos : 0 < d.δ
   g_pos : 0 < d.g
@@ -62,7 +64,6 @@ structure IsLocalChart (U Γ : Set E3) (B : E3 → E3) (p : E3 → ℝ) (Φ : �
   smooth_J : ContDiffOn ℝ ∞ d.J d.fluxes
   smooth_speed : ContDiffOn ℝ ∞ d.omega d.fluxes
   smooth_pressure : ContDiffOn ℝ ∞ d.pPhys d.fluxes
-  transverse : ∀ h ∈ d.fluxes, d.w h ≠ 0
   pressure : ∀ y ∈ d.domain, p (d.X y) = d.pPhys (ψ y.2)
   contravariant : ∀ y ∈ d.domain, B (d.X y) = (d.S y)⁻¹ • d.W y
   longitudinal : ∀ y ∈ d.domain, inner ℝ (B (d.X y)) (d.Xl y) = d.G (ψ y.2)
@@ -70,6 +71,11 @@ structure IsLocalChart (U Γ : Set E3) (B : E3 → E3) (p : E3 → ℝ) (Φ : �
     inner ℝ (B (d.X y)) (d.Xu y) = y.2.1 * d.β y - y.2.2 * d.J (ψ y.2)
   covariant_v : ∀ y ∈ d.domain,
     inner ℝ (B (d.X y)) (d.Xv y) = y.2.2 * d.β y + y.2.1 * d.J (ψ y.2)
+
+/-- A Boozer chart whose speed `w = gω` has no zero. -/
+structure IsLocalChart (U Γ : Set E3) (B : E3 → E3) (p : E3 → ℝ) (Φ : ℝ → E3 → E3)
+    (d : BoozerDisk) : Prop extends IsBoozerChart U Γ B p Φ d where
+  transverse : ∀ h ∈ d.fluxes, d.w h ≠ 0
 
 /-- A local chart in arclength, with `b = |B∘X|` and `I = 2hJ`. -/
 structure IsLocalDisk (U Γ : Set E3) (B : E3 → E3) (p : E3 → ℝ) (Φ : ℝ → E3 → E3)

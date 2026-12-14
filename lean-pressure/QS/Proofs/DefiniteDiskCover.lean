@@ -6,10 +6,10 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-! Lane M246. The scaled raw disk covers the given core in the new units (`CoversCore` of 17).
 
-The action, generator, primitive and leaves of a raw disk (`RawCovers`) transfer to `scaled d m e r`:
-`X'(l + g't, z) = e Φ_t(X(l/e, z/r))`, `g' X'_l = e K(X)`, `d(Ψ'∘X') = (e²/m) dΨ∘X = w' dψ'`
-since `e²/m = r²`, and the level `ψ' = h` is the dilation of the raw level `ψ = h/r²`
-(`image_level`), so `t'(h) = t(h/r²)`. -/
+The action, generator, primitive and leaves of a raw disk (`RawCovers`) transfer to
+`scaled d m e r`: `X'(l + g't, z) = e Φ_t(X(l/e, z/r))`, `g' X'_l = e K(X)`,
+`d(Ψ'∘X') = (e²/m) dΨ∘X = w' dψ'` since `e²/m = r²`, and the level `ψ' = h` is the dilation of
+the raw level `ψ = h/r²` (`image_level`), so `t'(h) = t(h/r²)`. -/
 
 @[expose] public section
 
