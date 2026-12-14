@@ -32,3 +32,6 @@ revision, verdict and file digest at each freeze.
 | `QS/Defs/AngularAction.lean` | `QS.strengthSq`, `angularPairing`, `IsFreeCircleAction`, `IsActionPrimitive`, `HasRadialPrimitive`, `HasAngularOrbit`, `IsRegularAngularAction`, `IsExtendedAngularAction` | [5a3f3149], X162/geometry §§1–2, S6 lines 47–83 | careful (02–03) | draft X172 | |
 | `QS/Statements/RegularAngularAction.lean` | `QS.RegularAngularAction` | [5a3f3149], X162/geometry §1, S6 lines 47–83, X164/audit §1 | careful (02) | draft X172 | |
 | `QS/Statements/RegularAngularAction_witness.lean` | `QS.RegularAngularAction_witness` | `statements/RegularAngularAction.md`, poloidal example | careful (02) | draft X172 | |
+| `QS/Defs/ActionAverage.lean` | `QS.parallelCurrentCoeff`, `actionMean`, `meanMagneticForm`, `lieMagneticForm`, `currentDefect`, `defectPotential`, `labelDefect`, `HasAngularIdentities`, `HasRegularDefect` | [5a3f3149, a2d18233], X162/geometry §§1–2, X164/audit | careful (03) | draft X172 | |
+| `QS/Statements/AngularDefect.lean` | `QS.AngularDefect` | [5a3f3149, a2d18233], X162/geometry §§1–2, X165/fields §§1,6, X164/audit | careful (03) | draft X172 | |
+| `QS/Statements/AngularDefect_witness.lean` | `QS.AngularDefect_witness` | `statements/AngularDefect.md`, two fillings of 41 | careful (03) | draft X172 | |
