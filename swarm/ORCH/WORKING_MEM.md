@@ -81,15 +81,15 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 ### Pressure proof progress
 
-- 37/44 frozen. See lean-pressure/STATEMENTS.md and rounds/R24/LANES.md.
+- 39/44 frozen. See lean-pressure/STATEMENTS.md and rounds/R24/LANES.md.
   X171 41–44, X172 01–03, X173 08, 10 and 31, X174 04–07, X175 17–19,
-  X176 09 and 11, X177 12–16, X178 20–23, X179 24–26, X180 27–28, X181 29–30, X182 32–33.
+  X176 09 and 11, X177 12–16, X178 20–23, X179 24–26, X180 27–28, X181 29–30, X182 32–33, X183 34–35.
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–08 and 31. Witnesses 01–05, 08, 10, 11, 32, 33, 41 (two) and 43 proved.
-  Ordinary check PASS, 8,579 declarations on 02dd9c1. Six-kernel checks
-  passed 01–08, 31 and all thirteen proved witnesses. See their evidence files.
+- Proved 01–08 and 31. Witnesses 01–05, 08, 10, 11, 32–35, 41 (two) and 43 proved.
+  Ordinary check PASS, 8,593 declarations on 1de5ea5. Six-kernel checks
+  passed 01–08, 31 and thirteen witnesses (34–35 pending). See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -192,7 +192,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M214 witness 05 and reductions 06–07 accepted at 10e5b29. Merged dcfd89b. See review for four geometry lemmas.
 
-- M216 proof review of 8eac080 since 12:46. Four open lemmas for 09. Opus 312 turns, 6,333,124 ms, $26.29 reported.
+- M216 accepted reduction at 8eac080. No gap found. Proved shear closure
+  and quartic jet transport for 09. Four open lemmas remain. See the
+  reviewed bracket simplification. Integration pending.
 
 - M217 merged a5b561e. Assembly 11 from 08–10, witness proved.
   Checked in job 33071447 at 1cb7a0f. Four remaining premises for 11,
@@ -211,8 +213,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M222 started 2026-12-14 12:03 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. the differential order at infinity in three parameters. Prove the coordinate derivation estimates for 10 using the order extension library.
 
-- X183 34–35 and witnesses faithful at f4a6a59. Blind packet identical, five
-  files to freeze. Review confirms ambient flatness and preservation of
+- X183 merged 80eb6f6. Blind packet identical, five files frozen.
+  Job 33077783 passed on 1de5ea5. Review confirms ambient flatness and preservation of
   the given leaves under each finite rotation, open shell required in 35.
 
 - M225 started 2026-12-14 12:13 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. the strength and area disk at rank one. Derive 12 from 06 and 07, including both orientations and the finite equations.
@@ -224,7 +226,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - M224 started 2026-12-14 12:41 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. the signed examples for rank zero. Prove the witness of 09 with both signs and the convergent flux label.
 
 - M229 on the bracket in 09 after M216, then M230 on the trace
-  identity. They edit the same file. Both briefs provisional on review.
+  identity. They edit the same file. Use the M216 review of the bracket proof.
 
 ## Round 23
 
