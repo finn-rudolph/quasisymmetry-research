@@ -108,7 +108,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M203 started 2026-12-14 05:35 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. strength and pairing near the axis. Prove 04 from the given action and the physical filling.
 
-- M204 started 2026-12-14 05:39 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. periodic moment rigidity. Prove 10 and its witness for the entire family of forcing polynomials.
+- M204 proof review at 25551e8 since 06:18. 10 witness and constant case proved. Two mixed-arc lemmas open, covering X156 §§2–3 and §4.
 
 - M205 started 2026-12-14 05:42 EST. Opus xhigh, 12-15, 4 GB, 5 h, worktree. input polynomials of the pressure equations. Derive the four table inputs from the recurrence in 19 using M201's model.
 
