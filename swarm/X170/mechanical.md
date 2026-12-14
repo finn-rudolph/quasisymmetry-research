@@ -27,13 +27,13 @@ Indeed in the primitive Boozer phase the speed is a nonzero constant times $|B|^
 $$
         \beta=f(\chi)d\chi+\lambda,                             \tag{2}
 $$
-where $\lambda$ is a constant multiple of the other closed coframe form (which annihilates $B$). This follows in Boozer angles by subtracting the constant form $|B|^2d\chi$ from $\beta$. Thus $d\chi,\lambda$ are a closed coframe, even at rational transform. On $S$ we have
+where $\lambda=L\eta$ for a real constant $L$ and a nonvanishing closed coframe form $\eta$ annihilating $B$. This follows in Boozer angles by subtracting the constant form $|B|^2d\chi$ from $\beta$. Thus $d\chi,\eta$ are a closed coframe, even at rational transform. On $S$ we have
 $$
                     F(q)=p_S+f(\chi)/2+V(z(\alpha)).             \tag{3}
 $$
 The profile $f$ is analytic since a trajectory samples it in analytic time. All these phases can locally be taken analytic by regularity of $E$ and integration of the closed coframe.
 
-For irrational transform $d\alpha$ is a constant linear combination of $d\chi,\lambda$. Both $d\alpha$ and these forms are invariant under $B$ by Cartan's formula and constant evaluations, so their pointwise coefficients are constant by density. Thus either $d\alpha=d\chi$ or $(\alpha,\chi)$ is a covering of the product of the two phase circles. In the covering case $\chi$ traverses its entire circle on each connected turn loop. At its maxima and minima on that loop, (3) and regularity of the horizontal projection prove the two critical point assertions. In fact $V(z(\alpha))$ has a strict quadratic maximum there, and $f$ is nonconstant analytic. This reasoning for the two critical points also works at rational transform if the two phases are everywhere independent. In particular a regular point of their joint map on a turn with $f'=0$ has the corresponding type.
+For irrational transform $d\alpha$ is a constant linear combination of $d\chi,\eta$. Both $d\alpha$ and these forms are invariant under $B$ by Cartan's formula and constant evaluations, so their pointwise coefficients are constant by density. Thus either $d\alpha=d\chi$ or $(\alpha,\chi)$ is a covering of the product of the two phase circles. In the covering case $\chi$ traverses its entire circle on each connected turn loop. At its maxima and minima on that loop, (3) and regularity of the horizontal projection prove the two critical point assertions. In fact $V(z(\alpha))$ has a strict quadratic maximum there, and $f$ is nonconstant analytic. This reasoning for the two critical points also works at rational transform if the two phases are everywhere independent. In particular a regular point of their joint map on a turn with $f'=0$ has the corresponding type.
 
 ## 2. Two elementary properties of the mechanical projection
 
@@ -75,7 +75,7 @@ Thus the signed curvatures of the planar level curves are constant, so they are 
 
 ## 4. The rational exception and some other cases
 
-On a transverse rational torus take a line label $y$ with $\lambda=L\,dy$ as in (2), $L\ne0$. We have $d\chi-d\alpha=g(y)dy$ with a smooth line function $g$ since the two clocks have the same velocity and the difference of differentials is closed. If it is not identically zero, the two phases need not define a covering. Nevertheless:
+On a transverse rational torus take a line label $y$ with $\eta=dy$ after constant normalization in (2), allowing $L=0$. We have $d\chi-d\alpha=g(y)dy$ with a smooth line function $g$ since the two clocks have the same velocity and the difference of differentials is closed. If it is not identically zero, the two phases need not define a covering. Nevertheless:
 
 * If $\chi$ has nonzero degree on the horizontal turn loops, each such loop contains points with $f'=0$ at both extreme strengths. At all those points $\nabla F=0$ by (3), irrespective of independence. The type assertion of §1 at a maximum still follows from (3) for a non-strict maximum. If the degree is zero and the clocks are locked, §3 already excludes the strict-sign case, and excludes the remaining case under the no-critical-point condition on the projection.
 * For a resonant angular trace $\chi$ with normalized period fixed but $\dot\chi=0$, (3) still holds with the line label in place of the strength time. Its differential and $d\alpha$ are independent, since the latter evaluates to one on $B$. The same two critical point assertions hold, with no arithmetic qualification.
@@ -84,3 +84,9 @@ On a transverse rational torus take a line label $y$ with $\lambda=L\,dy$ as in 
 ## 5. What is and is not assumed about the axis
 
 In (1) nonzero shear on a collar suffices to make the vertical energy constant on its tori. Only that collar and (1) there were needed. If additionally $E$ is constant on **all** the given tori, it is critical on the axis by the same transverse-arc argument as for $p$ in [vertical.md](vertical.md). The axis is then horizontal at a strict well of $V$, and the meridional return argument of §2 there applies with $E$ in place of pressure whenever $\nabla v=0$ on the axis. These extra statements are not used for the projection theorem. An arbitrary analytic MHD filling is not known to satisfy (1).
+
+## 6. Two stronger consequences
+
+First, in the vacuum case the conclusion can be sharpened to **no shear anywhere on this collar**, even without QS and without excluding any critical points or rational phase shifts. See the factorization in [jacobi.md, §§1–3](jacobi.md). For arbitrary current (3) there gives a separate sign test.
+
+Second, the resonant case in §4 is actually impossible under shear at **any** pressure. The field $A_0=\operatorname{curl}(v e_3)$ satisfies $A_0\times B=-\nabla E$ and commutes with $B$ by solenoidality. The gradient of $E$ is nonzero on the torus by §1, so the two fields are independent. On a rational torus the commuting flow of $A_0$ carries lines to lines preserving primitive magnetic periods, which therefore are constant across the torus by transitivity of the two flows. But at resonance the common positive circulation of $B^\flat$ is that period times the linewise squared strength, contradicting nonconstancy. Thus the two critical point conditions recorded for resonance in §4 are superseded. This exclusion also works whenever there is a second solenoidal field whose cross product with $B$ is the gradient of a regular label, without the separation ansatz.

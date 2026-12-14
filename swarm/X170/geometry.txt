@@ -1,0 +1,15 @@
+ok orbit metric and logarithmic derivative 4
+ok time derivative of Delta 1
+ok congruence kernel 1
+ok Fermi coefficients and scalar root equation 1
+ok Hamada angular equation 1
+ok Hamada radial equation and edge derivative 2
+ok force-free edge norms 2
+ok centered conic ratio 1
+ok force-free differentiated edge 1
+ok axisymmetric virial 1
+ok logarithmic radial test 1
+ok Hardy square with zero boundary values 1
+ok transverse current elimination 1
+ok Jacobi factorization 1
+ALL OK
