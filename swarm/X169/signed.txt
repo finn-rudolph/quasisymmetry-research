@@ -1,0 +1,10 @@
+p 1
+L0 t*(-10*V*W*la + 2*V*W + 2*V*d + 3*W*e + 33*d*e)/10 L11 (W*d*t - 3*X + Y + d**2*t)/2
+corr Matrix([[0, 0, 0, 0, 0, la, 0, 0, 0, 0]]) M Matrix([[-la]]) sources Matrix([[-3/5, 11/10, 117/5, 9*la/2 + 11/10, 9*la/2, 2*la, -102/5, -11/10, 27/5, 11/10 - 5*la/4]])
+initial past forcing Matrix([[0]]) with pure square Matrix([[22/5]])
+checks passed
+p 2
+L0 t*(-15*V*W*la + 8*V*W + 12*V*d + 16*W*e + 114*d*e)/45 L11 (6*W*d*t - 80*X + 10*Y + 9*d**2*t)/40
+corr Matrix([[0, 0, 0, -la/5, 0, la/30, 0, 0, 0, 0], [0, 0, 0, 0, 0, la/6, 0, 0, 0, 0]]) M Matrix([[-3, 1], [-8, 3 - la]]) sources Matrix([[-81/10, 3/8 - 57*la/40, 53/15 - 3*la, 13/60 - 3*la/20, 2*la/9 - 2/45, 11*la/180 - 1/45, -24, -2*la - 1, la/9 + 7/3, la/18 + 1/4], [79/10, 11/10, 161/15, 8*la/5 + 7/15, 5*la/3 - 16/45, 13*la/20 - 8/45, -92/3, -10/3, 11/3, 5/6 - 5*la/12]])
+initial past forcing Matrix([[-1/45], [-8/45]]) with pure square Matrix([[2], [20/3]])
+checks passed
