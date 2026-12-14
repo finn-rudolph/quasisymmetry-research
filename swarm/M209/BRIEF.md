@@ -50,3 +50,20 @@ module and the work of other lanes untouched. State precisely what each
 remaining open lemma needs and how it is used. Report any mathematical
 issue promptly. Run `swarm/sw lean-pressure M209 check.sh`, commit named
 files and use `swarm/sw sync M209` for the lane files.
+
+## Larger tests
+
+The user requests that larger tests run on the cluster. Provide a
+reproducible matched comparison of the original unsplit or coarser
+calculation with the current split proof and your preferred variant.
+Prioritize an early test of whether more memory buys speed. For heavy
+runs, prepare the exact commands, commit and resources as in the Cluster
+section of `rules/LANE.md`, write the request to your lane directory
+and flag it in your status line. ORCH can provide the matched Lean
+toolchain and cached Mathlib in an isolated cluster checkout. Avoid
+large local runs while the other five lanes are active.
+
+## Setup
+
+Opus xhigh, 2-3, 5 GB, worktree `~/Code/mhd_wt/M209`. Time limit
+5 hours from 2026-12-14 07:45 EST.
