@@ -213,29 +213,6 @@ theorem hasPrimitiveSignature_radial :
   hasPrimitiveSignature_of_projection (n := id) (fun _ hx => radial_hessian hx)
     fun x _ => by rw [cross_north_apply, inner_eq3]; simp; ring
 
-/-! ### The fillings from their geometry -/
-
-/-- **Open.** The geometric data of the vertical control on some solid around `Γ`. -/
-theorem rankOneGeometry_vertical : ∃ (W : Set E3) (b : ℝ), RankOneGeometry verticalPrimitive W b :=
-  sorry
-
-/-- **Open.** The geometric data of the radial control on some solid around `Γ`. -/
-theorem rankOneGeometry_radial : ∃ (W : Set E3) (b : ℝ), RankOneGeometry radialPrimitive W b :=
-  sorry
-
-theorem hasRankOneFilling_vertical (p₀ : ℝ) :
-    HasRankOneFilling verticalPrimitive (fun _ => north) p₀ := by
-  obtain ⟨W, b, hgeo⟩ := rankOneGeometry_vertical
-  rw [← vertAxi_psi] at hgeo ⊢
-  exact Axi.hasRankOneFilling_of vertAxi_good vertAxi_gs (by simp [vertAxi]) (by simp [vertAxi])
-    hgeo _ (fun x hx => by rw [vertAxi_psi]; exact vertical_hessian hx) p₀
-
-theorem hasRankOneFilling_radial (p₀ : ℝ) : HasRankOneFilling radialPrimitive id p₀ := by
-  obtain ⟨W, b, hgeo⟩ := rankOneGeometry_radial
-  rw [← radAxi_psi] at hgeo ⊢
-  exact Axi.hasRankOneFilling_of radAxi_good radAxi_gs (by norm_num [radAxi]) (by norm_num [radAxi])
-    hgeo _ (fun x hx => by rw [radAxi_psi]; exact radial_hessian hx) p₀
-
 end
 
 end QS.CoreExample
