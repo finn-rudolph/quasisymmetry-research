@@ -2,6 +2,8 @@ module
 
 public import QS.Proofs.RankMixedJets
 public import QS.Lib.TaylorFieldSeries
+public import QS.Lib.TaylorFieldLaurent
+public import QS.Lib.TaylorFieldReal
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Mul
@@ -27,6 +29,11 @@ analyticity is needed.
   `ℝ⟦X⟧` with `D = d⁄dX`, and `w(s₀) > 0`, `x(s₀) ≠ 0`.
 * `FormalMovingArc` (open, X157): no real power series satisfy it with `w(0) > 0`, `x(0) ≠ 0`.
 * `movingArcAlgebra_of_formal`: `MovingArcAlgebra` from `FormalMovingArc`.
+* `IsMovingArc.flow` (`SixStateFlow`): in any field with a derivation and `x² + y² ≠ 0`, the six-state flow of
+  X157/lproject (1) for `w, m, x, y, T, A = S'`, from the undivided `R₂₁` and `R₃₂`.
+* `IsMovingArc.map`, `movingArc_laurent`, `movingArc_laurent_flow`: the formal system and the flow in the
+  Laurent field `ℂ⸨X⸩` (constants `ℂ`, conjugation fixing the data), where X157's projection, surface and
+  curve steps are field statements (field library `MomentField*`, M212/M218/M221/M222).
 
 The rows move along the Taylor map through the `ℝ`-algebra `smoothAt s₀` of functions smooth at `s₀` and
 the algebra homomorphism `taylorHom s₀`, using the `*_map` lemmas of `QS.Data.RankMixedRowData`. -/
@@ -368,6 +375,168 @@ theorem movingArcAlgebra_of_formal (hF : FormalMovingArc) : MovingArcAlgebra := 
     exact pow_pos (reg.positive _ hs₀) 2
   · rw [constantCoeff_taylorSeries]
     exact div_ne_zero (hk _ hs₀) (reg.positive _ hs₀).ne'
+
+/-! ### The six-state flow of X157/lproject (1) -/
+
+/-- **The six-state flow of X157/lproject (1)** for `w, m, x, y` and `T, J` in a field with a map `D`:
+`J = -e w m/4`, `T = (x Dy - y (Dx + w/4))/G + 2y` with `G = x² + y²`, and `Dw = 2wx`, `Dm = 1 + 2y/w`,
+`DG = 2J - wx/2`, `Dx = (2y - T) y - w/4 + Jx/G`, `Dy = (T - 2y) x + Jy/G`, `S = GT + wy/2`,
+`DT = (A - J(2T + wy/(2G)))/G` with `A = DS`, and `DA = φ - (3e/2) D(wmy - x)`. -/
+structure SixStateFlow {K : Type*} [Field K] [Algebra ℝ K] (D : K → K) (c : Profile) (w iw m x y T J : K) :
+    Prop where
+  J_def : J = -(algebraMap ℝ K c.e * w * m) / 4
+  T_def : T = (x * D y - y * (D x + w / 4)) / (x ^ 2 + y ^ 2) + 2 * y
+  dw : D w = 2 * w * x
+  dm : D m = 1 + 2 * y / w
+  dG : D (x ^ 2 + y ^ 2) = 2 * J - w * x / 2
+  dx : D x = (2 * y - T) * y - w / 4 + J * x / (x ^ 2 + y ^ 2)
+  dy : D y = (T - 2 * y) * x + J * y / (x ^ 2 + y ^ 2)
+  S : fS D w x y = (x ^ 2 + y ^ 2) * T + w * y / 2
+  dT : D T = (D (fS D w x y) - J * (2 * T + w * y / (2 * (x ^ 2 + y ^ 2)))) / (x ^ 2 + y ^ 2)
+  dA : D (D (fS D w x y)) = fφ c w iw m x y - algebraMap ℝ K (3 * c.e / 2) * D (w * m * y - x)
+
+/-- **X157/lproject (1) in any field with a derivation**: on the moving-arc system with `G = x² + y² ≠ 0`,
+the undivided `R₂₁` and `R₃₂` give the six-state flow. This is the first step of the projection lemma; the
+rows `Df = fd₂`, `r₃₁ = r₄₂ = r₄₃ = 0` are untouched. -/
+theorem IsMovingArc.flow {K : Type*} [Field K] [CharZero K] [Algebra ℝ K] {D : K → K}
+    (hadd : ∀ a b, D (a + b) = D a + D b) (hmul : ∀ a b, D (a * b) = D a * b + a * D b)
+    (hc : ∀ r : ℝ, D (algebraMap ℝ K r) = 0) {c : Profile} {w iw m f x y : K}
+    (h : IsMovingArc D c w iw m f x y) (hG : x ^ 2 + y ^ 2 ≠ 0) :
+    ∃ T J : K, SixStateFlow D c w iw m x y T J := by
+  have hsq : ∀ a, D (a ^ 2) = 2 * a * D a := fun a => by
+    rw [sq, hmul]
+    ring
+  have hcm : ∀ (r : ℝ) a, D (algebraMap ℝ K r * a) = algebraMap ℝ K r * D a := fun r a => by
+    rw [hmul, hc]
+    ring
+  have hmc : ∀ (r : ℝ) a, D (a * algebraMap ℝ K r) = D a * algebraMap ℝ K r := fun r a => by
+    rw [hmul, hc]
+    ring
+  have c4 : algebraMap ℝ K 4⁻¹ = (4 : K)⁻¹ := by rw [map_inv₀, map_ofNat]
+  have hw0 : w ≠ 0 := left_ne_zero_of_mul_eq_one h.inv
+  have hiw : iw = w⁻¹ := eq_inv_of_mul_eq_one_right h.inv
+  obtain ⟨J, hJ⟩ : ∃ J : K, J = -(algebraMap ℝ K c.e * w * m) / 4 := ⟨_, rfl⟩
+  -- `R₂₁`: `DG = 2J - wx/2`
+  have hDG : D (x ^ 2 + y ^ 2) = 2 * J - w * x / 2 := by
+    have h1 := h.q
+    simp only [fQ, fE, fG] at h1
+    rw [hadd, hmc, h.dw, c4, map_mul, map_ofNat] at h1
+    rw [hJ]
+    linear_combination h1 / 4
+  have hE : x * (D x + w / 4) + y * D y = J := by
+    have h1 := hDG
+    rw [hadd, hsq, hsq] at h1
+    linear_combination h1 / 2
+  obtain ⟨T, hT⟩ : ∃ T : K, T = (x * D y - y * (D x + w / 4)) / (x ^ 2 + y ^ 2) + 2 * y := ⟨_, rfl⟩
+  have hTG : T * (x ^ 2 + y ^ 2) = x * D y - y * (D x + w / 4) + 2 * y * (x ^ 2 + y ^ 2) := by
+    rw [hT, add_mul, div_mul_cancel₀ _ hG]
+  have hx' : D x = (2 * y - T) * y - w / 4 + J * x / (x ^ 2 + y ^ 2) := by
+    apply mul_right_cancel₀ hG
+    rw [add_mul, div_mul_cancel₀ _ hG]
+    linear_combination y * hTG + x * hE
+  have hy' : D y = (T - 2 * y) * x + J * y / (x ^ 2 + y ^ 2) := by
+    apply mul_right_cancel₀ hG
+    rw [add_mul, div_mul_cancel₀ _ hG]
+    linear_combination (-x) * hTG + y * hE
+  have hS : fS D w x y = (x ^ 2 + y ^ 2) * T + w * y / 2 := by
+    simp only [fS, fE, fG]
+    rw [c4]
+    linear_combination (-1 : K) * hTG
+  refine ⟨T, J, hJ, hT, h.dw, ?_, hDG, hx', hy', hS, ?_, ?_⟩
+  · rw [h.dm, hiw]
+    ring
+  · have c2 : (2 : K)⁻¹ = algebraMap ℝ K 2⁻¹ := by rw [map_inv₀, map_ofNat]
+    have h1 : D (fS D w x y) = D (x ^ 2 + y ^ 2) * T + (x ^ 2 + y ^ 2) * D T +
+        (D w * y + w * D y) / 2 := by
+      rw [hS, hadd, hmul, div_eq_mul_inv, c2, hmc, hmul, ← c2]
+      ring
+    rw [h1, hDG, h.dw, hy']
+    field_simp
+    ring
+  · have h1 := h.da
+    simp only [fa] at h1
+    rw [hadd, hcm] at h1
+    linear_combination h1
+
+/-! ### Transport to the Laurent field -/
+
+theorem iterate_map {R S : Type*} [CommRing R] [Algebra ℝ R] [CommRing S] [Algebra ℝ S]
+    (φ : R →ₐ[ℝ] S) {D : R → R} {D' : S → S} (hD : ∀ a, φ (D a) = D' (φ a)) (a : R) (i : ℕ) :
+    φ (D^[i] a) = D'^[i] (φ a) := by
+  induction i with
+  | zero => rfl
+  | succ i ih => rw [Function.iterate_succ_apply', Function.iterate_succ_apply', hD, ih]
+
+/-- The moving-arc system moves along `ℝ`-algebra homomorphisms commuting with the derivatives. -/
+theorem IsMovingArc.map {R S : Type*} [CommRing R] [Algebra ℝ R] [CommRing S] [Algebra ℝ S]
+    {D : R → R} {D' : S → S} {c : Profile} {w iw m f x y : R} (h : IsMovingArc D c w iw m f x y)
+    (φ : R →ₐ[ℝ] S) (hD : ∀ a, φ (D a) = D' (φ a)) :
+    IsMovingArc D' c (φ w) (φ iw) (φ m) (φ f) (φ x) (φ y) where
+  inv := by rw [← map_mul, h.inv, map_one]
+  dw := by
+    have := congrArg φ h.dw
+    simpa only [hD, map_mul, map_ofNat] using this
+  dm := by
+    have := congrArg φ h.dm
+    simpa only [hD, map_mul, map_add, map_one, map_ofNat] using this
+  q := by
+    have := congrArg φ h.q
+    simpa only [fQ, fE, fG, hD, map_add, map_mul, map_pow, map_ofNat, AlgHom.commutes, map_zero]
+      using this
+  da := by
+    have := congrArg φ h.da
+    simpa only [fa, fS, fE, fG, fφ, hD, map_add, map_sub, map_mul, map_pow, map_ofNat,
+      AlgHom.commutes] using this
+  df := by
+    have := congrArg φ h.df
+    rw [hD, Data.fd2_map] at this
+    simpa only [iterate_map φ hD] using this
+  r31 := by
+    have := congrArg φ h.r31
+    rw [Data.r31_map, map_zero] at this
+    simpa only [iterate_map φ hD] using this
+  r42 := by
+    have := congrArg φ h.r42
+    rw [Data.r42_map, map_zero] at this
+    simpa only [iterate_map φ hD] using this
+  r43 := by
+    have := congrArg φ h.r43
+    rw [Data.r43_map, map_zero] at this
+    simpa only [iterate_map φ hD] using this
+
+/-- `realToLaurent` as an `ℝ`-algebra homomorphism. -/
+def realToLaurentAlg : ℝ⟦X⟧ →ₐ[ℝ] LaurentSeries ℂ :=
+  { realToLaurent with commutes' := realToLaurent_algebraMap }
+
+/-- **The formal system in the Laurent field** (as M207's `mixedArc_laurent` for companion 10): the images in
+`ℂ⸨X⸩` satisfy it for the ordinary derivative, and `w`, `x` and `G = x² + y²` are nonzero there. They are
+fixed by conjugation (`laurentConj_realToLaurent`), and the constants of the derivative are `ℂ`. The flow of
+X157/lproject (1) then holds in `ℂ⸨X⸩` by `IsMovingArc.flow` (`map_add`, `derivative_mul`). -/
+theorem movingArc_laurent {c : Profile} {w iw m f x y : ℝ⟦X⟧}
+    (h : IsMovingArc (d⁄dX : Derivation ℝ ℝ⟦X⟧ ℝ⟦X⟧) c w iw m f x y) (hw : 0 < constantCoeff w)
+    (hx : constantCoeff x ≠ 0) :
+    IsMovingArc (LaurentSeries.derivative ℂ (V := ℂ)) c (realToLaurent w) (realToLaurent iw)
+      (realToLaurent m) (realToLaurent f) (realToLaurent x) (realToLaurent y) ∧
+    realToLaurent w ≠ 0 ∧ realToLaurent x ≠ 0 ∧ realToLaurent x ^ 2 + realToLaurent y ^ 2 ≠ 0 := by
+  have ne : ∀ {q : ℝ⟦X⟧}, constantCoeff q ≠ 0 → q ≠ 0 := fun hq h0 => hq (by rw [h0, map_zero])
+  exact ⟨h.map realToLaurentAlg (fun a => (derivative_realToLaurent a).symm),
+    realToLaurent_ne_zero (ne hw.ne'), realToLaurent_ne_zero (ne hx),
+    realToLaurent_sq_add_sq_ne_zero fun h0 => ne hx h0.1⟩
+
+/-- The six-state flow in `ℂ⸨X⸩` at one center of a formal moving arc. -/
+theorem movingArc_laurent_flow {c : Profile} {w iw m f x y : ℝ⟦X⟧}
+    (h : IsMovingArc (d⁄dX : Derivation ℝ ℝ⟦X⟧ ℝ⟦X⟧) c w iw m f x y) (hw : 0 < constantCoeff w)
+    (hx : constantCoeff x ≠ 0) :
+    ∃ T J : LaurentSeries ℂ, SixStateFlow (LaurentSeries.derivative ℂ (V := ℂ)) c (realToLaurent w)
+      (realToLaurent iw) (realToLaurent m) (realToLaurent x) (realToLaurent y) T J := by
+  obtain ⟨hsys, -, -, hG⟩ := movingArc_laurent h hw hx
+  have hK : CharZero (LaurentSeries ℂ) :=
+    charZero_of_injective_algebraMap (algebraMap ℂ (LaurentSeries ℂ)).injective
+  have hc : ∀ r : ℝ, LaurentSeries.derivative ℂ (V := ℂ) (algebraMap ℝ (LaurentSeries ℂ) r) = 0 := by
+    intro r
+    rw [← realToLaurent_algebraMap, derivative_realToLaurent, PowerSeries.algebraMap_eq,
+      PowerSeries.derivative_C, map_zero]
+  exact hsys.flow (fun a b => map_add _ a b) (fun a b => derivative_mul a b) hc hG
 
 end
 
