@@ -261,6 +261,7 @@ theorem dirB_vard (o e : E3) (hy : x ∈ W) :
   simp only [hc, hg, rowG, rowP, comp, Fin.sum_univ_three]
   ring
 
+omit hS in
 theorem dirB_varu (o e : E3) : dirB B (varu B K p o e) = vard B K p o e :=
   funext fun z => by rw [vard, fderiv_eq_dirB]
 
@@ -414,7 +415,7 @@ theorem row6 (o e : E3) :
           ∑ l : Fin 3, (pd i (pd j (comp B l)) y * pd l (varu B K p o e) y +
             pd j (comp B l) y * pd i (pd l (varu B K p o e)) y +
             pd i (comp B l) y * pd l (pd j (varu B K p o e)) y)) := by
-    rw [dirB_strainHess hW hB su hy, hS.dirB_varu o e]
+    rw [dirB_strainHess hW hB su hy, dirB_varu (B := B) (K := K) (p := p) o e]
     ring
   have e4 := hS.lap_dirB_vard o e hy
   simp only [lhs6]
