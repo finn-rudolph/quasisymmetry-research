@@ -1,4 +1,4 @@
-STATUS 06:58 | now: skeleton of 05 with three named open lemmas | since last: read brief, sources, M203 | next: glue lemmas (congruence/flip, density, core values, orbit, curvature, products)
+STATUS 07:04 | now: 05 reduced to H1a (ρ) and H1b (extension); slice theorem H2 proved | since last: glue + slice proved, check PASS | next: decompose H1b (V = K/A, smooth A, flow) and prove what is elementary
 
 # M208 notes
 
@@ -13,8 +13,8 @@ Open lemmas (named, `sorry`), everything else proved from them:
 - **H1b** `CoreAction.exists_core_extension` — the *given* action, generator and primitive
   (ε = 1) extend smoothly to U with a free 2π action and a primitive (X162 §2 para 3: V, |M| = 1,
   return map, A smooth). ε = 1 loses nothing: reversal is smooth.
-- **H2** `CoreAction.exists_orbitProduct` — tube lemma for any smooth free circle action
-  (general, not about the project).
+- **H2** slice theorem — PROVED as `CoreAction.exists_orbitProduct'` in `CoreActionSlice.lean`
+  (IFT at (0,0) via a complement L of K x, compactness of the orbit, freeness).
 
 Glue (proved here):
 - sign: A₀ = B·K' constant on Γ and nonzero; flip (Φ(-v), -K, -Ψ) when negative (ρ unchanged).

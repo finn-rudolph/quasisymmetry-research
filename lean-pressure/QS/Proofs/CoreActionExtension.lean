@@ -7,6 +7,7 @@ import QS.Proofs.CoreActionOpen
 import QS.Proofs.CoreActionCongr
 import QS.Proofs.CoreActionDense
 import QS.Proofs.CoreActionCore
+import QS.Proofs.CoreActionSlice
 import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-! Lane M208. Companion 05 from the frozen 04 and the open steps in `CoreActionOpen`.
@@ -15,7 +16,7 @@ The given data extend (`exists_core_extension`, no orientation chosen). The pair
 constant and nonzero on `Γ`; if it is negative the extension is reversed, `ε = -1`. The ratio
 primitive `ρ` (`exists_core_ratio_primitive`) is the same for both orientations. Then
 `core_of_extension` gives the core data and the products, with the slice theorem
-`exists_orbitProduct`. -/
+`exists_orbitProduct'` (`CoreActionSlice`). -/
 
 open QS QS.CoreAction
 
@@ -34,7 +35,7 @@ public theorem QS.CoreActionExtension.proof : QS.CoreActionExtension := by
   · -- `B·K' > 0` on the core: keep the orientation
     have hR' := IsRegularAngularAction.congr hV hR hΦ hK hΨ
     obtain ⟨A₀, Ψ₀, hD, hPr⟩ := core_of_extension hF hR' hA hP
-      (exists_orbitProduct U Φ' K' hU hA) hN hΓN hNU hρ hρd hx₀ hsign hax
+      (exists_orbitProduct' U Φ' K' hU hA) hN hΓN hNU hρ hρd hx₀ hsign hax
     refine ⟨1, Φ', K', Ψ', F₀, A₀, Ψ₀, Or.inl rfl, fun v y hy => ?_, fun y hy => ?_,
       fun y hy => ?_, ?_, hPr⟩
     · rw [one_mul]; exact hΦ v hy
@@ -61,7 +62,7 @@ public theorem QS.CoreActionExtension.proof : QS.CoreActionExtension := by
       simp only [angularPairing, Pi.neg_apply, inner_neg_right] at hsign ⊢
       linarith
     obtain ⟨A₀, Ψ₀, hD, hPr⟩ := core_of_extension hF hR' hA' hP'
-      (exists_orbitProduct U _ _ hU hA') hN hΓN hNU hρ hρd' hx₀ hsign' hax
+      (exists_orbitProduct' U _ _ hU hA') hN hΓN hNU hρ hρd' hx₀ hsign' hax
     refine ⟨-1, fun v => Φ' (-v), -K', fun x => 0 - Ψ' x, F₀, A₀, Ψ₀, Or.inr rfl,
       fun v y hy => ?_, fun y hy => ?_, fun y hy => ?_, ?_, hPr⟩
     · simp only [neg_one_mul]; exact hΦ (-v) hy

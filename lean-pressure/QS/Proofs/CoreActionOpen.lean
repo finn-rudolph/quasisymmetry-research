@@ -4,17 +4,16 @@ public import QS.Defs.CoreAction
 
 /-! Lane M208, companion 05. The steps of the extension across the axis that remain open.
 
-Each is stated in full; `QS.CoreActionExtension.proof` is derived from these three and the frozen
-04 in `CoreActionCore` and `CoreActionExtension`. See `swarm/M208/result.md` for sources and the
+Each is stated in full; `QS.CoreActionExtension.proof` is derived from these two, the frozen 04
+and the slice theorem `exists_orbitProduct'` (`CoreActionSlice`, proved) in `CoreActionCore` and
+`CoreActionExtension`. See `swarm/M208/result.md` for sources and the
 exact use of each.
 
 * `exists_core_ratio_primitive` (X162/geometry §2 ¶2, X162/REVIEW 2a second bullet): the closed
   form `(a/A)(s) ds` on the punctured small tube has a primitive `ρ` that is smooth across `Γ`.
 * `exists_core_extension` (X162/geometry §2 ¶3, X162/REVIEW 2a third bullet): the given action,
   generator and primitive extend smoothly to the solid, the action freely with period `2π`.
-  No orientation is chosen: reversal of a smooth extension is smooth.
-* `exists_orbitProduct`: slice theorem for a smooth free circle action in `E3`, a general fact
-  that is not about this project. -/
+  No orientation is chosen: reversal of a smooth extension is smooth. -/
 
 public section
 
@@ -45,12 +44,5 @@ theorem exists_core_extension :
               (∀ v : ℝ, Set.EqOn (Φ' v) (Φ v) (U \ Γ)) ∧ Set.EqOn K' K (U \ Γ) ∧
                 Set.EqOn Ψ' Ψ (U \ Γ) ∧ IsFreeCircleAction U Φ' K' ∧
                   IsActionPrimitive U B K' Ψ' := sorry
-
-/-- **Open (H2), general.** Slice theorem: every orbit of a smooth free circle action on an open
-subset of `E3` has an orbit product inside any given open neighbourhood of the orbit. -/
-theorem exists_orbitProduct :
-    ∀ (U : Set E3) (Φ : ℝ → E3 → E3) (K : E3 → E3), IsOpen U → IsFreeCircleAction U Φ K →
-      ∀ x ∈ U, ∀ N : Set E3, IsOpen N → (∀ v : ℝ, Φ v x ∈ N) →
-        ∃ X : ℝ × ℝ × ℝ → E3, IsOrbitProduct U Φ x X ∧ X '' solidCover ⊆ N := sorry
 
 end QS.CoreAction
