@@ -52,8 +52,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   30–100 GiB ordinary project-cold on cached Mathlib. Calibrate early.
   Astra xhigh writes statements with English, Fable 5.2 xhigh reviews carefully
   and Opus xhigh writes proofs. No further start approval needed.
-- M191 reserved for the independent
-  X155 determinant proof pilot. All certificate benchmarks run on Opus xhigh (user 23:28).
+- All certificate benchmarks run on Opus xhigh (user 23:28).
   User authorizes optimizations and creative research where the measurements
   support them. Keep certificates and their representations behind the mathematical
   statements. Use python3 lean-pressure/interfaces.py --files on statement worktrees.
@@ -72,7 +71,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M190 started 2026-12-14 00:20 EST. Opus xhigh, 12-15, 4 GB, 4 h, worktree. finite pressure identities and certificate performance. Opus xhigh proof pilot. Compare equivalent encodings and measure time and memory.
 
-- M191 started 2026-12-14 00:50 EST. Opus xhigh, 8-11, 4 GB, 4 h, worktree. the angular determinant for continuation at zero pairing. Opus xhigh comparison of representations of a required identity for statement 34.
+- M191 merged 3cd6bd8, no new sorry or gap, verified check and the
+  four-theorem comparator on saved exports, all six kernels. M191 §5
+  proposes an eight-row determinant test. This pilot covers part of 34.
 
 ## Round 23
 

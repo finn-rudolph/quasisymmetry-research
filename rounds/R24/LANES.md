@@ -1,4 +1,4 @@
-Last updated 2026-12-14 00:50 by the orchestrator
+Last updated 2026-12-14 01:29 by the orchestrator
 
 # Round 24: lanes
 
@@ -26,6 +26,7 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 - **Transverse vacuum traces.** Check the [six exceptional radii](../../swarm/M188/review/modes.md) and [mirror criterion](../../swarm/M188/review/paraboloid.md) from the M188 referee, then assess the nonlinear problem.
 - **Analytic action and isolated tori.** Check [M189’s referee extensions](../../swarm/M189/review/extensions.md), especially the proposed removal of the rank condition in a filling.
 - **Early transport for closed lines.** [M189’s referee](../../swarm/M189/REVIEW.md#open-questions-and-next-steps) suggests a shorter argument for the all-closed case with a definite Hessian.
+- **From four to eight rows.** [M191 §5](../../swarm/M191/result.md#5-follow-up-experiments) proposes checking an exact truncated eight-row determinant against the factored formula for one jet.
 - **Faster Lean certificates.** If [M190](../../swarm/M190/BRIEF.md) or [M191](../../swarm/M191/BRIEF.md) exposes an expensive step, optimize a real example keeping the proved identity fixed. The user authorized further optimization and research on 13 Dec. Use Opus xhigh for benchmarks.
 
 [Other R23 proposals](../R23/LANES.md#follow-ups-from-r23) remain in the closed round.
@@ -52,4 +53,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M189 | Shorter analytic proof of Question 1, including invariance of the tori | repository, Fable 5.2 xhigh, 8-11, 1 GB, cluster | 2026-12-13 23:27, 4 h | ENDED. [Analytic shortcut accepted](../../swarm/M189/REVIEW.md), with further simplification if one line fails to close. Lane 75 turns, 4,153,041 ms, $21.08 reported. Referee 7,480,913 tokens. |
 | X171 | public statements of smooth pressure rigidity | worktree, Astra xhigh, 12-15, 2 GB raised to 4 GB | 2026-12-13 23:39, 4 h | ENDED. [41–44 and three witnesses faithful](../../swarm/X171/REVIEW.md). 15 files frozen, proofs open. Astra 10,613,576 tokens. Fable 5.2 xhigh 92 turns, 1,406,015 ms, $11.78 cumulative reported. |
 | M190 | finite pressure identities and certificate performance | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 00:20, 4 h | RUNNING. [Brief](../../swarm/M190/BRIEF.md). Opus xhigh proof pilot. Compare equivalent encodings and measure time and memory. |
-| M191 | the angular determinant for continuation at zero pairing | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 00:50, 4 h | RUNNING. [Brief](../../swarm/M191/BRIEF.md). Opus xhigh comparison of representations of a required identity for statement 34. |
+| M191 | angular determinant for continuation at zero pairing | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 00:50, 4 h | ENDED. [Factored proofs](../../swarm/M191/result.md). All six kernels passed four first-factor theorems. No new placeholders or gap. Lane 186 turns, 2,159,328 ms, $9.47 reported. |

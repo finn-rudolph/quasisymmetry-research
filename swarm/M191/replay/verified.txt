@@ -1,0 +1,24 @@
+M191 four-theorem pilot, verified on 14 December 2026 at 01:29 EST.
+SHA256SUMS in the preserved M191_replay_v2 worktree directory
+c7f8340fa409a738fe7760ecf88969f7e04e48cd69280ee43709cc4af83660f6  challenge.export
+e0858fbae5d36c5496891b1fac32c58806c1d6359cbd4066fa455d343257bcae  solution.export
+
+lake comparator --paranoid from those exports
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 11681 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 11680 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 11680 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
