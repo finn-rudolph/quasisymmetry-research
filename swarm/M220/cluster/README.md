@@ -52,3 +52,6 @@ no longer contains them), 4 h, `mit_preemptable` (restart from scratch is fine: 
 
 **Return.** Everything under `../out/M220/matched/` (the 15 `*.log`, the `*.mem` samples may be dropped,
 `summary.txt`, `deps.log`, the three `M220_*.log`) and `sacct -j <job> --format=JobID,Elapsed,MaxRSS,TotalCPU`.
+
+**Done.** Job 33071365 (node2409, 38:47, COMPLETED): every file exit 0; results in `swarm/M220/result.md` §3.1.
+The logs are not committed (`swarm/M220/scratch/matched/`, from ORCH).

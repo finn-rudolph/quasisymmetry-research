@@ -1,4 +1,4 @@
-STATUS 11:57 | now: PAUSED for cluster request `matched` (job 33071365, ORCH 11:36) | since last: check.sh on the head exit 0 (11:56); local matched run of the eleven Key files (500 s user, max 3.34 GB per process); axioms printed (standard three); result.md preliminary with §8 (what each cluster answer changes) | next: on resume, fold the cluster numbers into result.md §3, see RESUME HERE
+STATUS 12:26 | now: done; final result.md written | since last: resumed 12:18 with job 33071365's logs (both routes on node2409: M213 445.5 s user, max 27.88 GiB; keyed 399.7 s, max 4.67 GiB; check.sh PASS 8 threads 5:24; M213 route replay 28.00 GiB exit 0; batch MaxRSS 32.30 GiB set by M213's replays); result.md §3 rewritten in GiB with parallelism and limitations; check.sh exit 0 on the head 12:24 | next: none (ORCH: merge 33d6edf; optional short jobs in result.md §8)
 
 ## Plan (for a fresh agent)
 - Target: lower the kernel cost of M213's four heavy checks (`a4_check`, `b4_check`, `pvWN_check`, `pvWL_check`,
@@ -51,6 +51,14 @@ STATUS 11:57 | now: PAUSED for cluster request `matched` (job 33071365, ORCH 11:
   x3T computed = advTOf .. bf3T (termOf 3 pu3L pv3L 3), wxL (wx_check), puxL (pux_check), pvxL (pvx_check).
 - The keyed checks evaluate x3T and tt4 (from puxL, pvxL) inside their kernel reductions.
 - INBOX 10:31 (ORCH): M209's degree-3 single evaluation passed (53 s, 7.8 GiB). Report exact M205 intermediates.
+
+## Resumed 12:18 and finished 12:26 (the RESUME note below is kept for the record)
+- ORCH moved the preliminary report to preliminary.md; result.md is the final report, from the matched logs
+  in swarm/M220/scratch/matched (job 33071365, not committed). Units: GNU time and sacct give KiB, so the
+  report uses GiB. The "GB" figures above (e.g. 3.31 GB) are KiB/1e6, i.e. 3.31 GB here = 3.16 GiB.
+- Findings: keyed process peaks on the cluster are 2.80-4.67 GiB, above the workstation's (≤ 3.18 GiB under
+  the 5 GiB cap; page cache). M213's pvWN/pvWL are only 7.0/7.1 GiB alone. No further cluster run is needed;
+  the optional short jobs are listed in result.md §8.
 
 ## RESUME HERE (paused 11:57 for cluster request `matched`, job 33071365, at 98bc418)
 - Local work is done: integrated revision 33d6edf (check.sh exit 0 on the workstation, twice: 11:29 and again on
