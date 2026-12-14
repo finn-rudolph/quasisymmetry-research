@@ -397,4 +397,30 @@ theorem omega_second {E : ℝ} (hE : ∀ l, Moments.r (xf η) (yf η lam) l = E 
 
 end Core
 
+/-- Part (b) of 09, first row, with the hypotheses of `first_moment`: `dΩ(V) = -8 S''` at `η l`
+for any fixed oriented orthonormal frame `(t, n, t × n)`. Here `omegaFrame B t n` is M242's
+`traceRest B t n` (the same definition). -/
+theorem transverse_first (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) {η : ℝ → E3} {P : ℝ}
+    (hη : IsAxisParam Γ B η P) {lam : ℝ} (hlam : ∀ x ∈ Γ, parallelCurrentCoeff B x = lam)
+    {E : ℝ} (hE : ∀ l, Moments.r (xf η) (yf η lam) l = E - wf η l / 4)
+    {t n : E3} (ht : ‖t‖ = 1) (hn : ‖n‖ = 1) (htn : inner ℝ t n = 0) (l : ℝ) :
+    fderiv ℝ (omegaFrame B t n) (η l) (Moments.V B (η l)) =
+      -8 * deriv (deriv (Moments.S E (xf η) (yf η lam))) l :=
+  omega_first H hη hlam hE ht hn htn l
+
+/-- Part (b) of 09, second row, with the hypotheses of `second_moment`: `dΩ(W - mV) = -8 𝒯'` at
+`η l` for any fixed oriented orthonormal frame `(t, n, t × n)`. -/
+theorem transverse_second (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) {η : ℝ → E3} {P : ℝ}
+    (hη : IsAxisParam Γ B η P) {lam : ℝ} (hlam : ∀ x ∈ Γ, parallelCurrentCoeff B x = lam)
+    {γ : ℝ} (hγ : ∀ x ∈ Γ, fderiv ℝ (parallelCurrentCoeff B) x (normalField B x) = γ)
+    {E : ℝ} (hE : ∀ l, Moments.r (xf η) (yf η lam) l = E - wf η l / 4)
+    {m : ℝ → ℝ} (hm : ∀ l, HasDerivAt m (2 * yf η lam l / wf η l) l)
+    {t n : E3} (ht : ‖t‖ = 1) (hn : ‖n‖ = 1) (htn : inner ℝ t n = 0) (l : ℝ) :
+    fderiv ℝ (omegaFrame B t n) (η l) (Moments.W η l - m l • Moments.V B (η l)) =
+      -8 * deriv (Moments.T E (2 * E ^ 2 - lam ^ 2 * E / 2) lam (lam - γ / 2) (wf η) (xf η)
+        (yf η lam) m) l := by
+  refine omega_second H hη hlam hE (fun l' => ?_) hm ht hn htn l
+  rw [hη.W_eq H.equilibrium H.subset H.unit l']
+  exact hγ _ (hη.mem l')
+
 end QS.ZeroMoment

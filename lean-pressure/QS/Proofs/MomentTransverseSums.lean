@@ -2,6 +2,7 @@ module
 
 public import QS.Proofs.MomentTransverseOmega
 public import QS.Proofs.MomentTransverseSecond
+public import QS.Proofs.MomentTransverseNormal
 import QS.Lib.Vector3
 import QS.Proofs.ZeroMomentTraceCalculus
 import QS.Proofs.ZeroMomentTraceField
