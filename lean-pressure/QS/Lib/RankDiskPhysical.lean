@@ -7,6 +7,7 @@ import QS.Lib.RankDiskTilt
 import QS.Lib.RankDiskSelect
 import QS.Lib.RankDiskFrameJet
 import QS.Lib.RankDiskFrameCurl
+import QS.Lib.RankDiskReconstructLinks
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
@@ -23,7 +24,11 @@ finite equations that hold on every gauged strength disk.
   `RankDisk.tilt_center` (RankDiskFrameCurl), built on the first-order frame of the chart at the axis
   (RankDiskFrameAxis, RankDiskFrame); the degree-≤1 entries of the reconstruction are
   `RankDisk.matches_linear` (RankDiskFrameMatch). The cumulative reconstruction through degree four
-  (`reconstructed`) and the rows `2 ≤ m ≤ 4` (`rows`) remain named open lemmas. -/
+  (`reconstructed`) is reduced (M253) by an induction on the degree (RankDiskReconstructInduction,
+  RankDiskReconstructStep) to six physical links on the actual jets (RankDiskReconstructLinks:
+  `jet_normalized`, `jet_force`, `jet_tangent`, `jet_norm`, `jet_area`, `jet_curl`), which remain
+  open. The rows `2 ≤ m ≤ 4` (`rows`) remain a named open lemma; `RankDisk.rows_of_links` derives
+  them from the same links. -/
 
 @[expose] public section
 
@@ -128,13 +133,17 @@ theorem riccati (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 = 
   riccatiOn_of_row_one (fun l _ => pow_ne_zero 2 (hd.curvature_pos l).ne')
     (fun l _ => row_one hd hdiag l)
 
-/-- **Open.** The cumulative reconstruction: the Taylor coefficients of `q ∘ unshear`,
-`Λ ∘ unshear` and of the three Frenet components of the actual displacement are those of the
-recurrence. Needs an induction on the degree: the actual coefficients solve the same tangent,
-normal and binormal pivots (from `velocity`, `strength`, `area`, `normalized`, `force`), and the
-actual binormal coefficient `f m` is the one added at degree `m`. -/
+/-- The cumulative reconstruction: the Taylor coefficients of `q ∘ unshear`, `Λ ∘ unshear` and of
+the three Frenet components of the actual displacement are those of the recurrence (M253,
+`RankDisk.reconstructed_of_links`). The induction on the degree is proved
+(`longitudinal_close`, `shape_close`): at each degree the actual coefficients solve the tangent,
+normal and binormal pivots of `triangular`, and the actual binormal coefficient `f m` is the one
+added at degree `m` (kept in L, selected by the curl column `i = 1` on the trial shape otherwise).
+It rests on the six open physical links of RankDiskReconstructLinks. The branch hypothesis is not
+used. -/
 theorem reconstructed (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 = 0)
-    (hbranch : d.data.c.InV ∨ d.data.c.InL) : d.Reconstructed := sorry
+    (_hbranch : d.data.c.InV ∨ d.data.c.InL) : d.Reconstructed :=
+  reconstructed_of_links hd hdiag
 
 /-- **Open.** The curl rows vanish for `2 ≤ m ≤ 4`: with `reconstructed`, the curl of the actual
 covariant pairing is `dρ ∧ dH`, flat at the axis by `bounds`, `transported` and `multiplier_mean`.
