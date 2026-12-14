@@ -8,7 +8,7 @@
 #            fastdata (M209's literal data module alone)
 #            fastone (swarm/M209/bench/lean/FastOne.lean: the fast route in one check, no literals)
 #            data   (M205's literal data modules alone: the export cost)
-# Prerequisite: `cd lean-pressure && lake build QS` (every import built). On the workstation set
+# Prerequisite: `cd lean-pressure && lake build QS.Lib.PressureInputRow3 QS.Lib.PressureFastRow3 QS.Lib.CertUnit QS.Lib.CertSum` (every import built; explicit targets). On the workstation set
 # LEANCMD="../swarm/sw lean-pressure <ID> lake env lean" (default: `lake env lean`). Every file is elaborated with
 # `lake env lean` (nothing written); per file: GNU time -v, and a 0.25 s sampler of the lean process
 # (VmRSS, RssAnon, RssFile, VmSize) and of the cgroup's memory.current. A run killed by the memory cap shows

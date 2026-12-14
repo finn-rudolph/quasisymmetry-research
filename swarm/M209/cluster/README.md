@@ -15,9 +15,9 @@ change of the decomposition)? Workstation numbers (5 GiB cgroup cap, 2 cores): `
 cached Mathlib, then build every import:
 
     mkdir -p ../out/M209/memspeed && cd lean-pressure && lake exe cache get && \
-      /usr/bin/time -v lake build QS > ../../out/M209/memspeed/setup_build.log 2>&1
+      /usr/bin/time -v lake build QS.Lib.PressureInputRow3 QS.Lib.PressureFastRow3 QS.Lib.CertUnit QS.Lib.CertSum > ../../out/M209/memspeed/setup_build.log 2>&1
 
-(this builds M205's chain under `lake build` as well; its log is a data point, keep it).
+(explicit targets: every import of every variant; M205's chain, M209's fast chain after it; the log is a data point, keep it).
 
 **Jobs.** One job per (variant, cap), each `--cpus-per-task=2 --mem=<cap>G`, time limit 1 h, run from the repository
 root, **no other job of this request on the same node at the same time if possible** (memory bandwidth); if that is
@@ -68,8 +68,8 @@ class and 110-151 s on the faster one. So the comparison of decompositions must 
 reading single coefficients, peak anonymous memory 3.24 GB; on the workstation (5 GiB cgroup, cores 2-3) the five
 files take 97 s wall, 65 s user (`swarm/M209/bench/local_fast/summary_fast.txt`) against `split` 183 s, 139 s user.
 
-**Commit.** Branch `M209`, the commit that adds this section or any later one (the `fast` modules are in `QS`, so
-`lake build QS` builds them).
+**Commit.** Branch `M209`, the commit that adds this section or any later one (build the explicit targets of the `memspeed` setup, which
+include `QS.Lib.PressureFastRow3`).
 
 **Setup** as for `memspeed`, output under `../out/M209/fastcmp/`.
 
