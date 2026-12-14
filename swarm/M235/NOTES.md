@@ -1,4 +1,4 @@
-STATUS 15:20 | now: running check.sh on the full package | since last: 35 proved from 33 and 34 (propagateRotation_of_joins, axioms clean); helpers PropagateInterval/Flat/Flow built | next: build PropagateCore (41 helpers), commit, sync, result.md
+STATUS 15:50 | now: done | since last: 35 proved from 33 and 34 (only sorry: the frozen 33, 34); 41 tube lemma in PropagateCore; check.sh PASS on 0463d04 | next: none, see result.md
 
 # M235 notes
 
@@ -9,3 +9,6 @@ Plan (lean-pressure/):
 - `QS/Proofs/PropagateFlow.lean`: K = R on V gives Φ v = T_v on V (ODE uniqueness), hence IsRotationSymmetry.
 - `QS/Proofs/PropagateRotation.lean`: `propagateRotation_of_joins (33) (34) : PropagateRotation`, then
   `PropagateRotation.proof` from `NonzeroPairingJoin.proof` and `ZeroPairingJoin.proof`.
+
+- `QS/Proofs/PropagateCore.lean`: for 41, a tube of agreement around Γ gives K = R on U and IsRotationSymmetry U Γ.
+- `QS/Tests/PropagateInterfaces.lean`: interface examples. Final check PASS (exit 0).
