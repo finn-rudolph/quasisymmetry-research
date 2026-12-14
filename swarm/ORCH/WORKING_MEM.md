@@ -201,6 +201,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M219 finished at e40fbd9 with all three coefficient claims. Integration pending.
 
+- After integrating M219, M221 and M214 launch M227 on the remaining
+  dependence proof for 10 and M228 on witness geometry when slots open.
 - M221 local power rule proved at 5201168, awaiting combined check with M219 and M214.
 
 - M222 started 2026-12-14 12:03 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. the differential order at infinity in three parameters. Prove the coordinate derivation estimates for 10 using the order extension library.
@@ -367,4 +369,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X187 (Astra), M227 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X187 (Astra), M229 (Claude), S7 (strategy agents), Q6 (checking agents).
