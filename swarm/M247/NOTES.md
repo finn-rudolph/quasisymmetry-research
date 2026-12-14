@@ -1,4 +1,4 @@
-STATUS 18:10 | now: interface check for 39, then check.sh and result.md | since last: X154 (5), (6), (7) proved (no sorry, standard axioms only); O_j kit in coordinates | next: check.sh, result.md
+STATUS 18:16 | now: done | since last: check.sh PASS on 36235b3; IsLinOrder.bound (O_j ≤ C·jet on compacts) added; result.md written | next: none (lane complete)
 
 # M247 notes
 
@@ -26,5 +26,8 @@ Consumers 37, 38, 39 stay unchanged. No INBOX so far.
   `dirB_vard`, (6) `row6`.
 - `CoreVariationSeventh.lean`: (7) `row7`: 4 c·∇(S u) ∈ O_2.
 
-## Next
-- check.sh (X184 needed LEAN_NUM_THREADS=1, SW_TIMEOUT=3200), result.md.
+- `CoreVariationBound.lean`: `jetNorm`, `IsLinOrder.bound` (|O_j| ≤ C·jetNorm j on compact S ⊆ W).
+
+## Status
+- check.sh PASS on 36235b3 (about 3 min when the build is cached). result.md written.
+- No GAP. No sorry lemmas.
