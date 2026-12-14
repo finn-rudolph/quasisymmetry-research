@@ -360,7 +360,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   passed job 33105656, merged 8592007.
   All six kernels accepted both proofs in job 33106954.
 
-- M249 started 2026-12-14 17:48 EST. Opus xhigh, 6-7, 4 GB, 5 h, worktree. continuation at nonzero pairing. Prove 33 with both directions and arbitrary phase speed.
+- M249 proof review of 3ca7df5 since 18:54. 33 reduced to the Carleman lemma and 32. Opus 161 turns, 3,908,173 ms, $17.25 reported.
 
 - M250 started 2026-12-14 17:58 EST. Opus xhigh, 4-5, 4 GB, 5 h, worktree. continuation at zero pairing. Develop 34 on regular tori and separate estimates for reuse.
 
