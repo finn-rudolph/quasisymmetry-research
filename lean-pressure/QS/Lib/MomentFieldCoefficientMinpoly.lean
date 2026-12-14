@@ -51,7 +51,7 @@ and `x` integral over `M` with `r D x = α x + c`. Then the coefficients `aᵢ` 
 polynomial `P` of `x` over `M` (degree `n`) satisfy `r D aᵢ + α (i - n) aᵢ + c (i+1) aᵢ₊₁ = 0`.
 Proof: `Q = Σ (r D aᵢ) Xⁱ + (α X + c) P' - α n P` vanishes at `x` (it is `r` times the
 derivative of `P(x) = 0`) and has degree `< n`. -/
-theorem IsRealDeriv.minpoly_coeff_eq [CharZero F] (hD : IsRealDeriv D)
+theorem IsRealDeriv.minpoly_coeff_eq (hD : IsRealDeriv D)
     {M : IntermediateField k F} (hM : ∀ y ∈ M, D y ∈ M) {r α c x : F} (hr : r ∈ M)
     (hα : α ∈ M) (hc : c ∈ M) (hx : IsIntegral M x) (h : r * D x = α * x + c) (i : ℕ) :
     r * D ((minpoly M x).coeff i : F) + α * ((i : F) - (minpoly M x).natDegree) *
@@ -131,7 +131,7 @@ theorem IsRealDeriv.adjoin_data (hD : IsRealDeriv D) (hk : ∀ c ∈ k, D c = 0)
 
 /-- **No algebraic logarithm.** If `f` is algebraic over `k(r)` and `r f' = c ∈ k`, then
 `c = 0` (`log r` is not algebraic). -/
-theorem IsRealDeriv.const_eq_zero_of_isAlgebraic [CharZero F] (hD : IsRealDeriv D)
+theorem IsRealDeriv.const_eq_zero_of_isAlgebraic [hK : CharZero F] (hD : IsRealDeriv D)
     (hk : ∀ c ∈ k, D c = 0) {r : F} (hr : D r = 1) {f : F}
     (hf : IsAlgebraic (IntermediateField.adjoin k {r}) f) {c : F} (hc : c ∈ k)
     (h : r * D f = c) : c = 0 := by
@@ -156,7 +156,7 @@ theorem IsRealDeriv.const_eq_zero_of_isAlgebraic [CharZero F] (hD : IsRealDeriv 
 
 /-- **Rational exponents.** If `B ≠ 0` is algebraic over `k(r)` and `r B' = α B` with `α ∈ k`,
 then `n α ∈ ℤ` for some `n ≥ 1` (`B` behaves like `r^α`, so `α` is rational). -/
-theorem IsRealDeriv.exists_rat_of_isAlgebraic [CharZero F] (hD : IsRealDeriv D)
+theorem IsRealDeriv.exists_rat_of_isAlgebraic [hK : CharZero F] (hD : IsRealDeriv D)
     (hk : ∀ c ∈ k, D c = 0) {r : F} (hr : D r = 1) {B : F}
     (hB : IsAlgebraic (IntermediateField.adjoin k {r}) B) (hB0 : B ≠ 0) {α : F} (hα : α ∈ k)
     (h : r * D B = α * B) : ∃ (n : ℕ) (m : ℤ), 0 < n ∧ (n : F) * α = m := by

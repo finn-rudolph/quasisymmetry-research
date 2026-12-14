@@ -81,7 +81,7 @@ theorem IsRealDeriv.aeval_eq_sum (hD : IsRealDeriv D) {A : Type*} [CommRing A] [
 variable {k : IntermediateField ℝ F}
 
 /-- An element algebraic over a field of constants is a constant (characteristic zero). -/
-theorem IsRealDeriv.deriv_eq_zero_of_isAlgebraic [CharZero F] (hD : IsRealDeriv D)
+theorem IsRealDeriv.deriv_eq_zero_of_isAlgebraic [hK : CharZero F] (hD : IsRealDeriv D)
     (hk : ∀ c ∈ k, D c = 0) {z : F} (hz : IsAlgebraic k z) : D z = 0 := by
   have hint := hz.isIntegral
   have hsep : (minpoly k z).Separable :=
@@ -91,7 +91,7 @@ theorem IsRealDeriv.deriv_eq_zero_of_isAlgebraic [CharZero F] (hD : IsRealDeriv 
   exact (mul_eq_zero.mp e.symm).resolve_left (hsep.aeval_derivative_ne_zero (minpoly.aeval k z))
 
 /-- A coordinate (`D r ≠ 0`) is transcendental over the constants. -/
-theorem IsRealDeriv.transcendental_of_deriv_ne_zero [CharZero F] (hD : IsRealDeriv D)
+theorem IsRealDeriv.transcendental_of_deriv_ne_zero [hK : CharZero F] (hD : IsRealDeriv D)
     (hk : ∀ c ∈ k, D c = 0) {r : F} (hr : D r ≠ 0) : Transcendental k r :=
   fun h => hr (hD.deriv_eq_zero_of_isAlgebraic hk h)
 
@@ -129,7 +129,7 @@ private theorem poly_identity (hD : IsRealDeriv D) (hk : ∀ c ∈ k, D c = 0) {
 
 /-- **Rational exponents.** In `k(r)`, `r g' = β g` with `g ≠ 0` and `β ∈ k` forces `β ∈ ℤ`
 (`β` is the order of `g` at `r = 0`). -/
-theorem IsRealDeriv.exists_int_of_mul_deriv_eq_mul [CharZero F] (hD : IsRealDeriv D)
+theorem IsRealDeriv.exists_int_of_mul_deriv_eq_mul [hK : CharZero F] (hD : IsRealDeriv D)
     (hk : ∀ c ∈ k, D c = 0) {r : F} (hr : D r = 1) {g : F}
     (hg : g ∈ IntermediateField.adjoin k {r}) (hg0 : g ≠ 0) {β : k} (h : r * D g = β * g) :
     ∃ m : ℤ, β = (m : k) := by
@@ -160,7 +160,7 @@ theorem IsRealDeriv.exists_int_of_mul_deriv_eq_mul [CharZero F] (hD : IsRealDeri
   linear_combination -h3
 
 /-- **No logarithm in `k(r)`.** In `k(r)`, `r g' = c` with `c ∈ k` forces `c = 0`. -/
-theorem IsRealDeriv.eq_zero_of_mul_deriv_eq_const [CharZero F] (hD : IsRealDeriv D)
+theorem IsRealDeriv.eq_zero_of_mul_deriv_eq_const [hK : CharZero F] (hD : IsRealDeriv D)
     (hk : ∀ c ∈ k, D c = 0) {r : F} (hr : D r = 1) {g : F}
     (hg : g ∈ IntermediateField.adjoin k {r}) {c : k} (h : r * D g = c) : c = 0 := by
   have hrt := hD.transcendental_of_deriv_ne_zero hk (hr ▸ one_ne_zero)
@@ -221,7 +221,7 @@ theorem IsRealDeriv.eq_zero_of_mul_deriv_eq_const [CharZero F] (hD : IsRealDeriv
 
 /-- `D` maps the algebraic closure of a `D`-stable intermediate field into itself
 (characteristic zero: differentiate the minimal polynomial). -/
-theorem IsRealDeriv.deriv_mem_algebraicClosure [CharZero F] (hD : IsRealDeriv D)
+theorem IsRealDeriv.deriv_mem_algebraicClosure [hK : CharZero F] (hD : IsRealDeriv D)
     {M : IntermediateField k F} (hM : ∀ y ∈ M, D y ∈ M) {x : F}
     (hx : x ∈ algebraicClosure M F) : D x ∈ algebraicClosure M F := by
   set L := algebraicClosure M F

@@ -68,7 +68,7 @@ theorem natCast_mul_sqrt_two_half_ne {n : ℕ} (hn : 0 < n) (ε s m : ℤ) (hε 
       (by push_cast; linear_combination -2 * h')
 
 /-- `r` and `k` lie in the algebraic closure of `k(r)`, which is `D`-stable. -/
-theorem IsRealDeriv.algebraicClosure_data [CharZero F] (hD : IsRealDeriv D)
+theorem IsRealDeriv.algebraicClosure_data [hK : CharZero F] (hD : IsRealDeriv D)
     (hk : ∀ c ∈ k, D c = 0) {r : F} (hr : D r = 1) :
     (∀ y ∈ algebraicClosure (IntermediateField.adjoin k {r}) F,
         D y ∈ algebraicClosure (IntermediateField.adjoin k {r}) F) ∧
@@ -82,7 +82,7 @@ theorem IsRealDeriv.algebraicClosure_data [CharZero F] (hD : IsRealDeriv D)
 
 /-- **(iii) No algebraic kernel of `𝓛`.** If `B` is algebraic over `k(r)` and
 `(r B + r² B')' - B/2 = 0`, then `B = 0` (the indicial roots `-1 ± √2/2` are irrational). -/
-theorem IsRealDeriv.eq_zero_of_euler [CharZero F] (hD : IsRealDeriv D)
+theorem IsRealDeriv.eq_zero_of_euler [hK : CharZero F] (hD : IsRealDeriv D)
     (hk : ∀ c ∈ k, D c = 0) {r : F} (hr : D r = 1) {B : F}
     (hB : IsAlgebraic (IntermediateField.adjoin k {r}) B)
     (h : D (r * B + r ^ 2 * D B) - B / 2 = 0) : B = 0 := by
@@ -118,7 +118,7 @@ theorem IsRealDeriv.eq_zero_of_euler [CharZero F] (hD : IsRealDeriv D)
       (by rw [← hnm]; simp [hκ, sub_eq_add_neg])).elim
 
 /-- **Uniqueness for `𝓛`.** Two algebraic solutions of `𝓛 B = ρ` coincide. -/
-theorem IsRealDeriv.eq_of_euler_eq [CharZero F] (hD : IsRealDeriv D)
+theorem IsRealDeriv.eq_of_euler_eq [hK : CharZero F] (hD : IsRealDeriv D)
     (hk : ∀ c ∈ k, D c = 0) {r : F} (hr : D r = 1) {B₁ B₂ : F}
     (hB₁ : IsAlgebraic (IntermediateField.adjoin k {r}) B₁)
     (hB₂ : IsAlgebraic (IntermediateField.adjoin k {r}) B₂)
@@ -137,7 +137,7 @@ theorem IsRealDeriv.eq_of_euler_eq [CharZero F] (hD : IsRealDeriv D)
 
 /-- X156 (15): the algebraic solution of `𝓛 B = 16(e - r)` (`= 4w` for `w = 4(E - r)`), `e` a
 constant, is `B = 32 e - 32 r / 7`. -/
-theorem IsRealDeriv.euler_linear [CharZero F] (hD : IsRealDeriv D)
+theorem IsRealDeriv.euler_linear [hK : CharZero F] (hD : IsRealDeriv D)
     (hk : ∀ c ∈ k, D c = 0) {r : F} (hr : D r = 1) {e : F} (he : e ∈ k) {B : F}
     (hB : IsAlgebraic (IntermediateField.adjoin k {r}) B)
     (h : D (r * B + r ^ 2 * D B) - B / 2 = 16 * (e - r)) : B = 32 * e - 32 * r / 7 := by
@@ -162,7 +162,7 @@ theorem IsRealDeriv.euler_linear [CharZero F] (hD : IsRealDeriv D)
 
 /-- **(i) The square-root alternative.** If `G` is algebraic over `k(r)` and `r G G'' = c ∈ k`,
 then `c = 0` or `G² = -4 c r`. -/
-theorem IsRealDeriv.sq_eq_of_mul_deriv_deriv [CharZero F] (hD : IsRealDeriv D)
+theorem IsRealDeriv.sq_eq_of_mul_deriv_deriv [hK : CharZero F] (hD : IsRealDeriv D)
     (hk : ∀ c ∈ k, D c = 0) {r : F} (hr : D r = 1) {G : F}
     (hG : IsAlgebraic (IntermediateField.adjoin k {r}) G) {c : F} (hc : c ∈ k)
     (h : r * G * D (D G) = c) : c = 0 ∨ G ^ 2 = -4 * c * r := by

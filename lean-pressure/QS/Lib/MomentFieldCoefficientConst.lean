@@ -88,7 +88,7 @@ theorem IsRealDeriv.forall_mem_adjoin_I (hD : IsRealDeriv D) {I : F} (hI : D I =
   hD.eq_zero_of_mem_adjoin (fun s hs => by rw [Set.mem_singleton_iff.mp hs]; exact hI) hc
 
 /-- The algebraic closure of `k` in `F`, as an intermediate field over `ℝ`, is killed by `D`. -/
-theorem IsRealDeriv.forall_mem_algebraicClosure [CharZero F] (hD : IsRealDeriv D)
+theorem IsRealDeriv.forall_mem_algebraicClosure [hK : CharZero F] (hD : IsRealDeriv D)
     (hk : ∀ c ∈ k, D c = 0) : ∀ c ∈ (algebraicClosure k F).restrictScalars ℝ, D c = 0 :=
   fun _ hc => hD.deriv_eq_zero_of_isAlgebraic hk (mem_algebraicClosure_iff.mp hc)
 
@@ -98,7 +98,7 @@ theorem le_algebraicClosure_restrictScalars : k ≤ (algebraicClosure k F).restr
 /-- **Constants are algebraic over `k`.** If `g` is algebraic over `k(r)` and `D g = 0`, then `g`
 is algebraic over `k`. Otherwise `r` is algebraic over `k(g)` (exchange), whose elements are
 constants, so `D r = 0`. -/
-theorem IsRealDeriv.isAlgebraic_of_deriv_eq_zero [CharZero F] (hD : IsRealDeriv D)
+theorem IsRealDeriv.isAlgebraic_of_deriv_eq_zero [hK : CharZero F] (hD : IsRealDeriv D)
     (hk : ∀ c ∈ k, D c = 0) {r : F} (hr : D r = 1) {g : F}
     (hg : IsAlgebraic (IntermediateField.adjoin k {r}) g) (hDg : D g = 0) : IsAlgebraic k g := by
   by_contra hgt
@@ -117,7 +117,7 @@ theorem IsRealDeriv.isAlgebraic_of_deriv_eq_zero [CharZero F] (hD : IsRealDeriv 
   exact one_ne_zero this
 
 /-- A constant algebraic over `k(r)` lies in the algebraic closure of `k`. -/
-theorem IsRealDeriv.mem_algebraicClosure_of_deriv_eq_zero [CharZero F] (hD : IsRealDeriv D)
+theorem IsRealDeriv.mem_algebraicClosure_of_deriv_eq_zero [hK : CharZero F] (hD : IsRealDeriv D)
     (hk : ∀ c ∈ k, D c = 0) {r : F} (hr : D r = 1) {g : F}
     (hg : g ∈ algebraicClosure (IntermediateField.adjoin k {r}) F) (hDg : D g = 0) :
     g ∈ (algebraicClosure k F).restrictScalars ℝ :=
@@ -125,7 +125,7 @@ theorem IsRealDeriv.mem_algebraicClosure_of_deriv_eq_zero [CharZero F] (hD : IsR
     (hD.isAlgebraic_of_deriv_eq_zero hk hr (mem_algebraicClosure_iff.mp hg) hDg)
 
 /-- **(ii), constant form.** If `f` is algebraic over `k(r)` and `(r f')' = 0`, then `r f' = 0`. -/
-theorem IsRealDeriv.mul_deriv_eq_zero_of_isAlgebraic [CharZero F] (hD : IsRealDeriv D)
+theorem IsRealDeriv.mul_deriv_eq_zero_of_isAlgebraic [hK : CharZero F] (hD : IsRealDeriv D)
     (hk : ∀ c ∈ k, D c = 0) {r : F} (hr : D r = 1) {f : F}
     (hf : IsAlgebraic (IntermediateField.adjoin k {r}) f) (h : D (r * D f) = 0) :
     r * D f = 0 := by
@@ -137,7 +137,7 @@ theorem IsRealDeriv.mul_deriv_eq_zero_of_isAlgebraic [CharZero F] (hD : IsRealDe
 
 /-- X156 §3, both affine cases: `(r B')' = 0` with `B` algebraic forces `B' = 0` (an algebraic
 function has no derivative `c/r`, `c ≠ 0`). -/
-theorem IsRealDeriv.deriv_eq_zero_of_deriv_mul_deriv [CharZero F] (hD : IsRealDeriv D)
+theorem IsRealDeriv.deriv_eq_zero_of_deriv_mul_deriv [hK : CharZero F] (hD : IsRealDeriv D)
     (hk : ∀ c ∈ k, D c = 0) {r : F} (hr : D r = 1) {B : F}
     (hB : IsAlgebraic (IntermediateField.adjoin k {r}) B) (h : D (r * D B) = 0) : D B = 0 := by
   have hr0 : r ≠ 0 := by
@@ -148,7 +148,7 @@ theorem IsRealDeriv.deriv_eq_zero_of_deriv_mul_deriv [CharZero F] (hD : IsRealDe
 
 /-- **(i), constant form.** If `G` is algebraic over `k(r)` and `c = r G G''` has `c' = 0`, then
 `c = 0` or `G² = -4 c r`. -/
-theorem IsRealDeriv.sq_eq_of_deriv_eq_zero [CharZero F] (hD : IsRealDeriv D)
+theorem IsRealDeriv.sq_eq_of_deriv_eq_zero [hK : CharZero F] (hD : IsRealDeriv D)
     (hk : ∀ c ∈ k, D c = 0) {r : F} (hr : D r = 1) {G : F}
     (hG : IsAlgebraic (IntermediateField.adjoin k {r}) G) (h : D (r * G * D (D G)) = 0) :
     r * G * D (D G) = 0 ∨ G ^ 2 = -4 * (r * G * D (D G)) * r := by
@@ -161,7 +161,7 @@ theorem IsRealDeriv.sq_eq_of_deriv_eq_zero [CharZero F] (hD : IsRealDeriv D)
 
 /-- **Rational exponents, constant form.** If `B ≠ 0` is algebraic over `k(r)`, `r B' = α B` and
 `α' = 0`, then `n α ∈ ℤ` for some `n ≥ 1`. -/
-theorem IsRealDeriv.exists_rat_of_deriv_eq_zero [CharZero F] (hD : IsRealDeriv D)
+theorem IsRealDeriv.exists_rat_of_deriv_eq_zero [hK : CharZero F] (hD : IsRealDeriv D)
     (hk : ∀ c ∈ k, D c = 0) {r : F} (hr : D r = 1) {B : F}
     (hB : IsAlgebraic (IntermediateField.adjoin k {r}) B) (hB0 : B ≠ 0) {α : F} (hα : D α = 0)
     (h : r * D B = α * B) : ∃ (n : ℕ) (m : ℤ), 0 < n ∧ (n : F) * α = m := by
@@ -190,7 +190,7 @@ theorem IsRealDeriv.affine_of_mul_deriv_deriv_eq_zero (hD : IsRealDeriv D) {r G 
 
 /-- X156 (9), `G² = -4 c r` (`G = d √r`, `d² = -4c`): then `r G G'' = c` and
 `J = r G G'' + G'(G - r G') = 0`. -/
-theorem IsRealDeriv.coeff_of_sq_eq [CharZero F] (hD : IsRealDeriv D) {r G c : F} (hr : D r = 1)
+theorem IsRealDeriv.coeff_of_sq_eq [hK : CharZero F] (hD : IsRealDeriv D) {r G c : F} (hr : D r = 1)
     (hc : D c = 0) (hc0 : c ≠ 0) (h : G ^ 2 = -4 * c * r) :
     r * G * D (D G) = c ∧ r * G * D (D G) + D G * (G - r * D G) = 0 := by
   have e1 : 2 * G * D G = -4 * c := by
@@ -211,3 +211,25 @@ theorem IsRealDeriv.coeff_of_sq_eq [CharZero F] (hD : IsRealDeriv D) {r G c : F}
   have e4 : r * G * D (D G) = c := by linear_combination r * e2 + e3
   refine ⟨e4, ?_⟩
   linear_combination e4 + e1 / 2 + e3
+
+/-- **X156 (9), the two leading shapes.** Let `G ≠ 0` be algebraic over `k(r)` (`G = D(r)`, the
+leading coefficient of `Y`) with `(r G G'')' = 0` (`A_{2ℓ}` constant), and
+`J = r G G'' + G'(G - r G')` (`J_{2ℓ}`). Either `G'' = 0`, so `G = s + t r` with constants
+`s = G - r G'`, `t = G'`, and `J = s t`; or `c = r G G'' ≠ 0`, `G² = -4 c r` and `J = 0`. -/
+theorem IsRealDeriv.leading_coeff_alternatives [hK : CharZero F] (hD : IsRealDeriv D)
+    (hk : ∀ c ∈ k, D c = 0) {r : F} (hr : D r = 1) {G : F}
+    (hG : IsAlgebraic (IntermediateField.adjoin k {r}) G) (hG0 : G ≠ 0)
+    (h : D (r * G * D (D G)) = 0) :
+    (D (D G) = 0 ∧ D (G - r * D G) = 0 ∧ G = (G - r * D G) + D G * r ∧
+        r * G * D (D G) + D G * (G - r * D G) = (G - r * D G) * D G) ∨
+      (r * G * D (D G) ≠ 0 ∧ G ^ 2 = -4 * (r * G * D (D G)) * r ∧
+        r * G * D (D G) + D G * (G - r * D G) = 0) := by
+  have hr0 : r ≠ 0 := by
+    rintro rfl
+    rw [hD.zero] at hr
+    exact zero_ne_one hr
+  rcases hD.sq_eq_of_deriv_eq_zero hk hr hG h with h0 | hsq
+  · exact Or.inl (hD.affine_of_mul_deriv_deriv_eq_zero hr hr0 hG0 h0)
+  · by_cases h0 : r * G * D (D G) = 0
+    · exact Or.inl (hD.affine_of_mul_deriv_deriv_eq_zero hr hr0 hG0 h0)
+    · exact Or.inr ⟨h0, hsq, (hD.coeff_of_sq_eq hr h h0 hsq).2⟩
