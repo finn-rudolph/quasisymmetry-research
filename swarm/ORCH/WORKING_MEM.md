@@ -43,6 +43,16 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - Last merge 7ed0637. Prior summary and corrections in rounds/R23/RESULTS.md
   and RESULTS_REVIEW.md. Record prospective lanes in R24 LANES.
 
+- X186, requested directly by the user. Both smooth versions accepted
+  14 Dec 12:33. See X186/REVIEW and result for paper wording. Close
+  cb833b77 at round merge with the initial field and leaf rotation explicit.
+  Extend 347df7d1 and 9bf982ee, qualify 8ecf4f4c and 5057053f. The two-ray
+  argument excludes a shrinking isodynamic sequence in the filling.
+  A local isodynamic shell without an axis remains possible. The referee
+  proposal for one torus needs independent review. No change to the frozen
+  Lean statements. X186 allows constant profiles on arbitrary sets and
+  separate primitive phases on varying tori. No existence claim for such sets.
+
 ## Lean formalization of Question 1
 
 - User decision 13 Dec 23:10. Preserve the entire existing (N) project. Use a
@@ -71,15 +81,15 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 ### Pressure proof progress
 
-- 33/44 frozen. See lean-pressure/STATEMENTS.md and rounds/R24/LANES.md.
+- 39/44 frozen. See lean-pressure/STATEMENTS.md and rounds/R24/LANES.md.
   X171 41–44, X172 01–03, X173 08, 10 and 31, X174 04–07, X175 17–19,
-  X176 09 and 11, X177 12–16, X178 20–23, X179 24–26, X180 27–28.
+  X176 09 and 11, X177 12–16, X178 20–23, X179 24–26, X180 27–28, X181 29–30, X182 32–33, X183 34–35.
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–06, 08 and 31. Witnesses 01–04, 08, 10, 41 (two) and 43 proved.
-  Ordinary check PASS, 7,114 declarations on 62d64dc. Six-kernel checks
-  passed 01–05, 08, 31 and all nine witnesses so far. See their evidence files.
+- Proved 01–08 and 31. Witnesses 01–05, 08, 10, 11, 32–35, 41 (two) and 43 proved.
+  Ordinary check PASS, 8,593 declarations on 1de5ea5. Six-kernel checks
+  passed 01–08, 31 and thirteen witnesses (34–35 pending). See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -98,8 +108,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M199 merged 09213fe. Force-free example of 43 proved with the field
   scaled by 1/4 to get unit speed. All six replays passed in 414.48 s.
-  Next M216 and M217 for
-  09 and 11. X181 for 29–30. X182–185 cover 32–40.
+  X182–185 cover 32–40.
 
 - M201 merged 7b6b161. Smooth model follows from data of 19, no new
   open lemma. Physical existence still uses 19. Keep InputIdentification
@@ -137,22 +146,23 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - M206 merged 2f15254. 02–04 witnesses proved. Reuse RotationExample
   modules for later witnesses, particularly 05 and 06.
 
-- M212 merged 0fc3ace. Periodic moments 10 has four remaining tasks,
+- M212 merged 0fc3ace. Periodic moments 10 has two remaining tasks,
   see M212/REVIEW on orders, the power rule and §3. Keep the finite
-  generation hypothesis in the auxiliary power rule. M218 for the pole,
+  generation hypothesis in the auxiliary power rule. M218 proved pole existence,
   M219 for the coefficient equations of §3, M221 for the power rule,
   M222 for the differential order in §2. M223 has the 31 witness.
 
-- M209 finished at 6231192. All measurements complete. Integration pending after X181.
+- M209 merged cba6e5b with M218. Keep only PressureFastKey in the
+  default build as the quartic proof uses all M205 intermediate checks.
+  The 53 s single-evaluation test is reproducible under swarm/M209/bench.
 
 - X179 merged f922551. 15-file blind packet matched, 5,260 declarations
   checked. X179 review gives controls for the witnesses to 24–26.
 
 - M213 merged 990b93e. InputIdentification and physical_reduced_identified
   are proved. The production of the physical data in 19 is open.
-  Four expensive proof modules have the cluster build cached here.
-  Preserve the cache in all new worktrees. The literal patch has
-  context whitespace. Keep the four files in sync with their cache.
+  The four expensive checks are preserved as replays in cert/M213
+  and cert/M220. See M220 for the current implementation.
 
 - M210 merged 2815c45. Trajectories and first spatial variations are
   analytic in magnetic time. See M210/result for reusable Sobolev
@@ -165,17 +175,60 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - M211 merged 62d64dc. The transverse ranks, zero-rank estimates,
   linear return and signed label are proved. See the even profile lemma.
 
-- M215 started 2026-12-14 09:48 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. defect estimates at a singular axis. Prove 07 for the two singular ranks, retaining the full derivative estimates.
+- M215 merged 2454934. Cluster check 33070391 passed at 1349db7.
+  Flatness estimates at rank at most one hold on and off the axis.
+  See M215/result for simplified induction on powers and derivatives.
+  Deduplicate its projection lemmas with M211 in the next cleanup.
 
-- X181 in review. Drafts 29–30 and witnesses at f402d1f. Astra 15,191,085 tokens. Fable 5.2 xhigh since 10:14. 5 draft files.
+- X181 merged f7d1d46. Tested a00e314 on the cluster, job 33068069. Identical 25-file blind review packet. See X181/REVIEW for the conditional proof of 29 in tests, remaining reparametrization in 30 and the two witness caveats.
 
-- M220 started 2026-12-14 10:03 EST. Opus xhigh, 12-13, 5 GB, 5 h, worktree. reducing the cost of the quartic proofs. Optimize the M213 checks. Use cluster measurements for the large cases.
+- M220 merged a390a18. Job 33076917 passed on 02dd9c1. See benchmarks.md.
+  The 37 small checks are now the default. Preserve the eleven modules
+  and their cached builds. The literal integration.patch has context spaces.
 
-- M218 started 2026-12-14 10:14 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. extension of the valuation at infinity. Prove the pole existence lemma required twice by 10.
+- M218 merged cba6e5b. Pole and general order-extension lemmas proved,
+  triviality on algebraic elements and coordinate helpers available to M219,
+  M221 and M222. Combined check on 5f7602b passed in job 33069798.
 
-- M214 started 2026-12-14 10:45 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. examples for the action and the two singular ranks. Prove the witnesses for 05–07.
+- M214 witness 05 and reductions 06–07 accepted at 10e5b29. Merged dcfd89b. See review for four geometry lemmas.
 
-- M216 started 2026-12-14 10:58 EST. Opus xhigh, 2-3, 4 GB, 5 h, worktree. physical moments at rank zero. Prove 09 from the physical data and the rank and defect results.
+- M216 accepted reduction at 8eac080. No gap found. Proved shear closure
+  and quartic jet transport for 09. Four open lemmas remain. See the
+  reviewed bracket simplification. Integration pending.
+
+- M217 merged a5b561e. Assembly 11 from 08–10, witness proved.
+  Checked in job 33071447 at 1cb7a0f. Four remaining premises for 11,
+  namely 09 and three lemmas for 10. See result on the flat case.
+  M224 for witness 09, M225 for 12, M226 for 16.
+
+- X182 merged 64e8ab8. Both witnesses proved. Blind packet and hash
+  verified, cluster 33074607 passed 1f5df5f. See REVIEW for unit axes
+  and open bands of zero speed. Prioritize X183 for 34–35.
+
+- M219 merged dcfd89b with all three coefficient claims.
+
+- M219, M221 and M214 passed job 33075483. Replay of 05 witness
+  passed in job 33076687.
+- M221 local power rule proved at 5201168, merged dcfd89b.
+
+- M222 started 2026-12-14 12:03 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. the differential order at infinity in three parameters. Prove the coordinate derivation estimates for 10 using the order extension library.
+
+- X183 merged 80eb6f6. Blind packet identical, five files frozen.
+  Job 33077783 passed on 1de5ea5. Review confirms ambient flatness and preservation of
+  the given leaves under each finite rotation, open shell required in 35.
+
+- M225 started 2026-12-14 12:13 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. the strength and area disk at rank one. Derive 12 from 06 and 07, including both orientations and the finite equations.
+
+- M227 started 2026-12-14 12:26 EST. Opus xhigh, 12-13, 5 GB, 5 h, worktree. algebraic dependence of shear and curvature. Use M219 to prove the remaining mixed arc place contradiction in 10.
+
+- M228 started 2026-12-14 12:37 EST. Opus xhigh, 0-1, 4 GB, 5 h, worktree. geometry of the rank one witnesses. Complete the meridian and joint chart lemmas for the witnesses of 06 and 07.
+
+- M224 started 2026-12-14 12:41 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. the signed examples for rank zero. Prove the witness of 09 with both signs and the convergent flux label.
+
+- M229 on the bracket in 09 after M216, then M230 on the trace
+  identity. They edit the same file. Use the M216 review of the bracket proof.
+
+- X184 started 2026-12-14 12:53 EST. Astra xhigh, 2-3, 4 GB, 5 h, worktree. formal rotation and the two binormal tests. Write the careful statements of 36–38 with witnesses and application tests.
 
 ## Round 23
 
@@ -278,8 +331,19 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   with 4 million heartbeats (232 s, 27.8 GiB). M213/full_check 33064148
   passed 3a5e111 + patch with 42.44 GiB peak. Shipped the four built
   modules and logs, exact stage hashes confirmed at 7e428fb.
-  M209 has requests in the worktree JOBS, copied to main. Preserve
-  the main JOBS when integrating that branch.
+  Prior requests integrated. The warm cluster cache for new integrated
+  builds is out/M220/matched/run-33071365-0/src/lean-pressure.
+  Stopped the duplicate local X181 check after the cluster passed.
+  Use the cluster for integrated checks with pressure_merged.sh. Inspect
+  the per-attempt output before recording a result. A restart is private.
+  M215 replay passed locally at 1349db7. Cluster attempts 33070847 and
+  33071369 stopped before the kernels due to sandbox setup. See JOBS.
+  M217 witness replay 33071990 passed. pressure_replay.sh in cluster/
+  has the sandbox wrapper and real Mathlib packages in a private project
+  under ~/lean/final_pressure_436, one job at a time. A readiness flag
+  marks the reusable packages. Check active after an interruption.
+  M220/matched job 33071365 on 98bc418 passed, 20 logs and accounting sent. The per-file cgroup value is unavailable on node2409.
+  Use process RSS plus sacct for the whole job.
   On scratch (`~/orcd/scratch/orch/`): `lean_X134f` (the base Lean build cache), `mhd` (the
   checkout), `mhd_m85a`, `mhd_m85c`, `final_tmp`, `out`, `gpool`, `in`. In home: `~/lean/final_dc8f180/`,
   `~/lean/mathlib_base` (home quota 195 GB, 1M files; about 65 GB, 407k used).
@@ -324,4 +388,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X186 (Astra), M224 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X187 (Astra), M231 (Claude), S7 (strategy agents), Q6 (checking agents).

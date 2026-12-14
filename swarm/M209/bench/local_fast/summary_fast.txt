@@ -1,0 +1,5 @@
+fast PressureInputRow3X2 rc=0 wall=0:17.31 user=7.39 sys=2.92 maxrss_kB=2671492 sampled_kB: rss=2671440 anon=1207524 file=1499352 vmsize=18956128 cgroup_peak_MB=4437 error_lines=0
+fast PressureFastKey rc=0 wall=0:04.06 user=4.00 sys=0.99 maxrss_kB=1708572 sampled_kB: rss=1704300 anon=196712 file=1507588 vmsize=24524608 cgroup_peak_MB=3514 error_lines=0
+fast PressureFastBF rc=0 wall=0:16.46 user=13.79 sys=2.65 maxrss_kB=3662208 sampled_kB: rss=3661464 anon=2174632 file=1508644 vmsize=21119932 cgroup_peak_MB=4324 error_lines=0
+fast PressureFastTC rc=0 wall=0:25.89 user=21.16 sys=4.51 maxrss_kB=4056804 sampled_kB: rss=4051876 anon=3239324 file=1502188 vmsize=24414928 cgroup_peak_MB=4678 error_lines=0
+fast PressureFastRow3 rc=0 wall=0:33.17 user=18.42 sys=5.67 maxrss_kB=2453660 sampled_kB: rss=2433640 anon=2424816 file=1398048 vmsize=18909820 cgroup_peak_MB=2728 error_lines=0
