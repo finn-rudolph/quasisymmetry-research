@@ -1,4 +1,4 @@
-STATUS 04:10 | now: done, result.md written | since last: both 08 declarations proved, check PASS at 2606e89, axioms propext/choice/Quot.sound | next: none
+STATUS 03:14 | now: done, result.md written | since last: both 08 declarations proved, check PASS at 2606e89, axioms propext/choice/Quot.sound | next: none
 # M195 notes
 
 Done. See result.md. Both `QS.ClosedFrenetCircle.proof` and `QS.ClosedFrenetCircle_witness.proof` are proved
