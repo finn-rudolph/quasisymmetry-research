@@ -14,7 +14,7 @@ import Mathlib.Tactic.Ring
 At an order `ord` of `K` trivial on `ℝ(i)` with the power rule `IsPowerRule ord D L u θ σ` on a
 field `L` containing the state (`PoleData`), `θ = σ·ord_τ(∫ω)` measures the time differential
 `ω` (`θ > 0`: `ω` regular, `θ = 0`: simple pole, `θ < 0`: higher pole) and `a = ord w`.
-`IsMixedArcState.ordGe_S_of_powerRule`: `S` has no pole. Proved cases:
+Proved cases (`S` has no pole):
 
 * `pole_large`: `a < min(0, -2θ, 2θ, 4θ)` (X156: `w ~ W t^{-j}`, `j > 2`; the pole of `w` at a
   simple pole of `ω`; part of the higher-pole case): `y² ~ -w/4`, `S ~ -wy/4`, `m` bounded, and
@@ -23,8 +23,10 @@ field `L` containing the state (`PoleData`), `θ = σ·ord_τ(∫ω)` measures t
   of `S` gives `ord S'' < -2θ ≤ ord Φ`;
 * `pole_direct`: `θ ≤ 0 ≤ a`: `x, y` and their derivatives are bounded.
 
-Open: `pole_zero_w` (`θ > 0 < a`, X156 "`w ~ W t^j`, `j > 2`") and `pole_higher`
-(`θ < 0`, `4θ ≤ a < 0`, X156 (16)–(17)).
+* `pole_zero_w`: `θ > 0 < a` (X156 "`w ~ W t^j`, `j > 0`"), via `pole_zero_w_large` for `j > 2`.
+
+The remaining case `θ < 0`, `4θ ≤ a < 0` (X156 (16)–(17)) and the combination
+`ordGe_S_of_powerRule` are in `MomentFieldHigherPole`.
 -/
 
 @[expose] public section
@@ -311,7 +313,7 @@ second row. -/
 theorem IsMixedArcState.pole_zero_w_large
     (hs : IsMixedArcState D E g lam Cc α β p₀ p₁ p₂ p₃ w x y m h) (hE : 0 < E) (hx : x ≠ 0)
     (hd : PoleData D I ord L u θ σ w x y m h) (hθ : 0 < θ) (ha : 2 * θ < ord w) {J η : K}
-    (hJ : J ^ 2 = -1) (hJk : J ∈ IntermediateField.adjoin ℝ ({I} : Set K)) (hJL : J ∈ L)
+    (hJ : J ^ 2 = -1) (hJk : J ∈ IntermediateField.adjoin ℝ ({I} : Set K))
     (hyJ : y = J * x + η) (hη : OrdGe ord η θ)
     (hM : OrdGe ord (m + J * w⁻¹) (2 * θ - ord w)) : False := by
   have ho := hd.ho
@@ -467,7 +469,7 @@ theorem IsMixedArcState.pole_zero_w_large
       ((ho.ge_mul (hd.ordGe_real Cc) hyb).mono ?_))
       ((ho.ge_mul hM (OrdGe.of_eq hDSo)).mono ?_))
       ((ho.ge_mul (ho.ge_mul hJg hwi) hin2).mono ?_)
-    all_goals (try rw [hSo]) <;> linarith
+    all_goals ((try rw [hSo]); linarith)
   have hlT : algebraMap ℝ K E * (ord w : K) * ((ord w : K) - (θ : K)) * u ^ 2 * w⁻¹ ≠ 0 :=
     mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero hcE0 hA0) hB0) (pow_ne_zero 2 hd.pr.u_ne))
       (inv_ne_zero hw0)
@@ -505,8 +507,8 @@ theorem IsMixedArcState.pole_zero_w_large
 contradicts the first row; for `a > 2θ`, `pole_zero_w_large`. -/
 theorem IsMixedArcState.pole_zero_w
     (hs : IsMixedArcState D E g lam Cc α β p₀ p₁ p₂ p₃ w x y m h) (hC : IsComplexConstants D I)
-    (hE : 0 < E) (hx : x ≠ 0) (hy : y ≠ 0) (hr : x ^ 2 + y ^ 2 ≠ 0)
-    (hp : ¬(p₁ = 0 ∧ p₂ = 0 ∧ p₃ = 0)) (hd : PoleData D I ord L u θ σ w x y m h) (hθ : 0 < θ)
+    (hE : 0 < E) (hx : x ≠ 0) (hr : x ^ 2 + y ^ 2 ≠ 0)
+    (hd : PoleData D I ord L u θ σ w x y m h) (hθ : 0 < θ)
     (ha : 0 < ord w) : OrdGe ord (fS D E x y) 0 := by
   have ho := hd.ho
   have hD := hs.deriv
@@ -540,7 +542,7 @@ theorem IsMixedArcState.pole_zero_w
     ring
   have hcase : θ ≤ ord (y - I * x) ∨ θ ≤ ord (y + I * x) := by
     by_contra hc
-    push_neg at hc
+    simp only [not_or, not_le] at hc
     have hge : OrdGe ord ((y + I * x) - (y - I * x)) (min (ord (y + I * x)) (ord (y - I * x))) :=
       ho.ge_sub ((OrdGe.of_eq rfl).mono (min_le_left _ _)) ((OrdGe.of_eq rfl).mono (min_le_right _ _))
     rw [show (y + I * x) - (y - I * x) = 2 * I * x by ring] at hge
@@ -583,40 +585,10 @@ theorem IsMixedArcState.pole_zero_w
       exact hΦ.false_of_exact hD0 hDo (by linarith)
     · have hμ : min 0 (2 * θ - ord w) = 2 * θ - ord w := min_eq_right (by linarith)
       rw [hμ] at hM
-      exact (hs.pole_zero_w_large hE hx hd hθ hgt hJ hJk hJL hyJ hη hM).elim
+      exact (hs.pole_zero_w_large hE hx hd hθ hgt hJ hJk hyJ hη hM).elim
   rcases hcase with hc | hc
   · exact core I (y - I * x) hI hIk hd.IL hC.deriv_I (by ring) (Or.inr hc)
   · refine core (-I) (y + I * x) (by rw [neg_sq]; exact hI) (neg_mem hIk) (neg_mem hd.IL)
       (by rw [hD.neg, hC.deriv_I, neg_zero]) (by ring) (Or.inr hc)
-
-/-- X156 §4 at a higher pole of `ω` where `w` has a pole of order `-a ≤ -4θ` (`j ≤ 4` in X156's
-`v`-units; larger `j` is `pole_large`): (16) `Ξ/w ~ -3j/(8v)`, `m` bounded, `j > 2`, and (17)
-forces `j = 10/9`.
-
-Open. Needs X156 (3) (the cubic Taylor identity for `Ξ`) and the leading coefficients in (16),
-(17). -/
-theorem IsMixedArcState.pole_higher
-    (hs : IsMixedArcState D E g lam Cc α β p₀ p₁ p₂ p₃ w x y m h) (hC : IsComplexConstants D I)
-    (hE : 0 < E) (hx : x ≠ 0) (hy : y ≠ 0) (hr : x ^ 2 + y ^ 2 ≠ 0)
-    (hp : ¬(p₁ = 0 ∧ p₂ = 0 ∧ p₃ = 0)) (hd : PoleData D I ord L u θ σ w x y m h) (hθ : θ < 0)
-    (ha3 : 4 * θ ≤ ord w) (ha : ord w < 0) : OrdGe ord (fS D E x y) 0 := sorry
-
-/-- X156 §4 at one place: `S` has no pole. -/
-theorem IsMixedArcState.ordGe_S_of_powerRule
-    (hs : IsMixedArcState D E g lam Cc α β p₀ p₁ p₂ p₃ w x y m h) (hC : IsComplexConstants D I)
-    (hE : 0 < E) (hx : x ≠ 0) (hy : y ≠ 0) (hr : x ^ 2 + y ^ 2 ≠ 0)
-    (hp : ¬(p₁ = 0 ∧ p₂ = 0 ∧ p₃ = 0)) (hd : PoleData D I ord L u θ σ w x y m h) :
-    OrdGe ord (fS D E x y) 0 := by
-  rcases lt_or_ge 0 θ with hθ | hθ
-  · rcases lt_or_ge 0 (ord w) with ha | ha
-    · exact hs.pole_zero_w hC hE hx hy hr hp hd hθ ha
-    · rcases lt_or_ge (ord w) (-2 * θ) with ha1 | ha1
-      · exact (hs.pole_large hx hy hd (by linarith) ha1 (by linarith) (by linarith)).elim
-      · exact hs.pole_small hx hy hd hθ ha1 ha
-  · rcases le_or_gt 0 (ord w) with ha | ha
-    · exact hs.pole_direct hx hy hd hθ ha
-    · rcases lt_or_ge (ord w) (4 * θ) with ha3 | ha3
-      · exact (hs.pole_large hx hy hd ha (by linarith) (by linarith) ha3).elim
-      · exact hs.pole_higher hC hE hx hy hr hp hd (by linarith) ha3 ha
 
 end QS.PeriodicMoment

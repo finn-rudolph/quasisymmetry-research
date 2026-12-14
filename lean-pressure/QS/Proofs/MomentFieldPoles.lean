@@ -1,7 +1,7 @@
 module
 
 public import QS.Proofs.MomentFieldDimension
-public import QS.Proofs.MomentFieldPoleCases
+public import QS.Proofs.MomentFieldHigherPole
 public import QS.Lib.MomentFieldPlace
 public import Mathlib.RingTheory.AlgebraicIndependent.Basic
 
@@ -15,7 +15,7 @@ moment is constant, `D S = 0`. It is proved from
   `ℝ(i)` (X156 §4, "We show `S` is holomorphic"), from the field `L = ℝ(i, w, m, x, y, h)`
   (closed under `D`, `IsMixedArcState.deriv_mem_stateField`; algebraic over `ℝ(i, w)`, open
   `IsMixedArcState.isAlgebraic_stateField`), the general open `exists_power_rule`, and the
-  cases of `MomentFieldPoleCases`;
+  cases of `MomentFieldPoleCases` and `MomentFieldHigherPole` (all proved);
 * `IsComplexConstants.deriv_eq_zero_of_ordGe` (`MomentFieldPlace`): no poles, constant (X156 §4,
   "Compactness implies `S` is constant"), from the general open `exists_order_pole`.
 -/
