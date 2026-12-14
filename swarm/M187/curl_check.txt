@@ -1,0 +1,26 @@
+PASS b_i = A(X_t).X_i with common A
+PASS curl_y b has no second y-derivative of X   orders=[(0, 1), (1, 0), (1, 1)]
+PASS curl_y b involves T d_y X
+   alpha=(1, 0): r_alpha identically zero (chain rule)
+PASS alpha=(1, 0): r_alpha has y-order <= |alpha|, no t-derivative at y-order |alpha|   top=[]
+PASS alpha=(1, 0): curl r_alpha has y-order <= |alpha|   top=[]
+PASS alpha=(1, 0): in curl r_alpha, y-order |alpha| terms have t-order <= 1
+   alpha=(0, 1): r_alpha identically zero (chain rule)
+PASS alpha=(0, 1): r_alpha has y-order <= |alpha|, no t-derivative at y-order |alpha|   top=[]
+PASS alpha=(0, 1): curl r_alpha has y-order <= |alpha|   top=[]
+PASS alpha=(0, 1): in curl r_alpha, y-order |alpha| terms have t-order <= 1
+   alpha=(2, 0): r_alpha nonzero
+PASS alpha=(2, 0): r_alpha has y-order <= |alpha|, no t-derivative at y-order |alpha|   top=[(2, 0)]
+PASS alpha=(2, 0): curl r_alpha has y-order <= |alpha|   top=[(2, 0), (2, 1)]
+PASS alpha=(2, 0): in curl r_alpha, y-order |alpha| terms have t-order <= 1
+   alpha=(1, 1): r_alpha nonzero
+PASS alpha=(1, 1): r_alpha has y-order <= |alpha|, no t-derivative at y-order |alpha|   top=[(2, 0)]
+PASS alpha=(1, 1): curl r_alpha has y-order <= |alpha|   top=[(2, 0), (2, 1)]
+PASS alpha=(1, 1): in curl r_alpha, y-order |alpha| terms have t-order <= 1
+   alpha=(0, 2): r_alpha nonzero
+PASS alpha=(0, 2): r_alpha has y-order <= |alpha|, no t-derivative at y-order |alpha|   top=[(2, 0)]
+PASS alpha=(0, 2): curl r_alpha has y-order <= |alpha|   top=[(2, 0), (2, 1)]
+PASS alpha=(0, 2): in curl r_alpha, y-order |alpha| terms have t-order <= 1
+PASS curl(c(S) P grad S) = c(S) grad P ^ grad S
+PASS mu uses first derivatives only
+ALL PASS
