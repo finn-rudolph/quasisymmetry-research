@@ -34,8 +34,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-X176 reserved for [periodic data and circularity at rank zero](../../swarm/X176/BRIEF.md), Astra xhigh after X174.
-
 M199 reserved for [the force-free witness of 43](../../swarm/M199/BRIEF.md), Opus xhigh.
 
 Next free IDs: M201 (Claude), X177 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
@@ -65,3 +63,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X175 | the disk coordinates and pressure equations | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 03:33, 5 h | ENDED. [17–19 and three witnesses faithful](../../swarm/X175/REVIEW.md). 17 files frozen. Astra 14,045,374 tokens. Fable 5.2 xhigh 129 turns, 2,659,828 ms, $24.16 cumulative reported. |
 | M200 | faster certificates for all three reduced pressure rows | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 03:52, 5 h | RUNNING. [Brief](../../swarm/M200/BRIEF.md). Separate multiplier data and test the original C, M and N statements against smaller certificates. |
 | M198 | smooth dependence of the flow on initial conditions | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 04:36, 5 h | RUNNING. [Brief](../../swarm/M198/BRIEF.md). Prove the remaining ODE lemma in companion 01 and check the assembled atlas. |
+| X176 | periodic moments and circularity at rank zero | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 04:41, 5 h | RUNNING. [Brief](../../swarm/X176/BRIEF.md). Careful statements 09 and 11. Fable 5.2 xhigh blind review queued. |
