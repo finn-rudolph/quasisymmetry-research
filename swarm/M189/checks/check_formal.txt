@@ -1,0 +1,24 @@
+ok   A1 rho row  = Bphi (2 s u_x + S_rp - q S_ry)
+ok   A1 y row    = Bphi (s S_ry + S_py - 2 q Z_y)
+ok   A1 phi row  = Bphi (s S_rp + 2 (b_phi + u)/rho - q S_py)
+ok   A2 cross-derivative identity (F3)
+ok   A1 divergence = u_x + u/rho + b_phi/rho + Z_y
+ok   B1 m=1: degree 0 of (F3) is  m fhat{(l+(m+1)a)x^(m-1)+(m-1)beta x^(m-2)y} + L phat = 0
+ok   B1 m=2: degree 1 of (F3) is  m fhat{(l+(m+1)a)x^(m-1)+(m-1)beta x^(m-2)y} + L phat = 0
+ok   B2 m=2: (l+L)Q = c0 x^(m-1) + c1 x^(m-2) y + c2 x^(m-3) y^2
+ok   B1 m=3: degree 2 of (F3) is  m fhat{(l+(m+1)a)x^(m-1)+(m-1)beta x^(m-2)y} + L phat = 0
+ok   B2 m=3: (l+L)Q = c0 x^(m-1) + c1 x^(m-2) y + c2 x^(m-3) y^2
+ok   B1 m=4: degree 3 of (F3) is  m fhat{(l+(m+1)a)x^(m-1)+(m-1)beta x^(m-2)y} + L phat = 0
+ok   B2 m=4: (l+L)Q = c0 x^(m-1) + c1 x^(m-2) y + c2 x^(m-3) y^2
+ok   B1 m=5: degree 4 of (F3) is  m fhat{(l+(m+1)a)x^(m-1)+(m-1)beta x^(m-2)y} + L phat = 0
+ok   B2 m=5: (l+L)Q = c0 x^(m-1) + c1 x^(m-2) y + c2 x^(m-3) y^2
+ok   B1 m=6: degree 5 of (F3) is  m fhat{(l+(m+1)a)x^(m-1)+(m-1)beta x^(m-2)y} + L phat = 0
+ok   B2 m=6: (l+L)Q = c0 x^(m-1) + c1 x^(m-2) y + c2 x^(m-3) y^2
+ok   B1 m=7: degree 6 of (F3) is  m fhat{(l+(m+1)a)x^(m-1)+(m-1)beta x^(m-2)y} + L phat = 0
+ok   B2 m=7: (l+L)Q = c0 x^(m-1) + c1 x^(m-2) y + c2 x^(m-3) y^2
+ok   B1 m=8: degree 7 of (F3) is  m fhat{(l+(m+1)a)x^(m-1)+(m-1)beta x^(m-2)y} + L phat = 0
+ok   B2 m=8: (l+L)Q = c0 x^(m-1) + c1 x^(m-2) y + c2 x^(m-3) y^2
+ok   C  beta = 0: c0 = (ik+(m+1)a)(ik+(m-1)a), real part -k^2+(m^2-1)a^2, imaginary part 2 m a k
+ok   C  beta = 0: c0 has no zero with k != 0
+ok   C  beta != 0, m = 2: c1 = 2 beta (ik + a), modulus^2 = 4 beta^2 (k^2 + a^2)
+PASS
