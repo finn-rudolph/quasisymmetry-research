@@ -96,6 +96,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X174 started 2026-12-14 02:36 EST. Astra xhigh, 0-3, 4 GB, 4 h, worktree. the axis extension and singular Hessian ranks. Careful statements 04–07 using the frozen angular action. Fable 5.2 xhigh blind review queued.
 
+- M194 started 2026-12-14 02:47 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. the angular defect argument on a given action. Proof of companion 03 on the frozen definitions, including zero speed.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a

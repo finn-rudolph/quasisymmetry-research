@@ -30,3 +30,8 @@ the strongest coherent library and isolate precise smaller obligations in
 the format prescribed by the proof rules. Run `swarm/sw lean-pressure M194 check.sh`.
 Report the true transitive axiom status. Commit named project files and use
 `swarm/sw sync M194` for your lane files.
+
+## Setup
+
+Opus xhigh, 8-11, 4 GB, worktree `~/Code/mhd_wt/M194`. Time limit
+5 hours from 2026-12-14 02:47 EST.
