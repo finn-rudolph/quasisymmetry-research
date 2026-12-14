@@ -1,4 +1,4 @@
-STATUS 04:30 | now: reusable lemmas for 02 | since last: frame identities B×K = a∇s, ∇s·K = 0, |B|²K = AB + a∇s×B; |B| invariant along (N,M); check PASS | next: final check, sync
+STATUS 04:32 | now: reusable lemmas for 02 | since last: sign_const_of_family (one orientation sign along a joint family), result.md with flow_smooth verbatim; check PASS | next: final check, sync
 # M196 notes
 
 Plan (see result.md at the end):

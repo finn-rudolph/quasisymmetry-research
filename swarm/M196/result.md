@@ -105,6 +105,8 @@ Mathlib. No later result (02 onwards) is used.
     * Frame identities (`JointBoozerFrame`): `inner_frameField` (`B·K = A`),
       `cross_frameField` (`B × K = a ∇s`), `inner_gradient_frameField` (`K s = 0`),
       `normSq_smul_frameField` (`F K = A B + a ∇s × B`), for `K = W(A, a)`.
+    * `sign_const_of_family`: if a continuous `K` is `± DX_t(u) k` on every leaf of a joint family on
+      a connected open set, one sign works on the whole set (the orientation clause of 02).
     * `strength_add_actionVector`: `|B|` is invariant along `(N, M)` in a chart with primitive
       phase `(M, N)`.
     * `phase_change_pair`: the explicit pair `(M L₀₀ - N L₁₀, N L₁₁ - M L₀₁)` after a change.

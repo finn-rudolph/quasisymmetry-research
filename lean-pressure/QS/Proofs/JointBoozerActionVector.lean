@@ -144,6 +144,48 @@ theorem strength_add_actionVector {X : ℝ × ℝ → E3} {M N : ℤ} {b : ℝ �
   simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
   ring
 
+/-- One sign along a family: if a continuous field `K` is `± DX_t(u) k` on every leaf of a joint
+family on a connected open set, the sign does not depend on the leaf (the orientation clause of
+02). -/
+theorem sign_const_of_family {D : Set ℝ} (hD : IsOpen D)
+    (hDc : IsPreconnected D) {X : ℝ → ℝ × ℝ → E3} (hX : IsJointFamily V B s D X)
+    {K : E3 → E3} (hK : ContinuousOn K V) {k : ℝ × ℝ} (hk : k ≠ 0)
+    (hε : ∀ t ∈ D, ∃ ε : ℝ, (ε = 1 ∨ ε = -1) ∧ ∀ u, K (X t u) = fderiv ℝ (X t) u (ε • k))
+    {t₀ : ℝ} (ht₀ : t₀ ∈ D) :
+    ∃ ε : ℝ, (ε = 1 ∨ ε = -1) ∧ ∀ t ∈ D, ∀ u, K (X t u) = fderiv ℝ (X t) u (ε • k) := by
+  set g : ℝ → E3 := fun t => fderiv ℝ (X t) 0 k
+  have hg : ContinuousOn g D := continuousOn_fderiv_slice hD hX 0 k
+  have hg0 : ∀ t ∈ D, g t ≠ 0 := fun t ht h0 =>
+    hk ((hX.chart t ht).immersion 0 (by rw [map_zero]; exact h0))
+  have hm : Set.MapsTo (fun t => X t 0) D V := fun t ht => (chart_mem (hX.chart t ht) 0).1
+  have hKc : ContinuousOn (fun t => K (X t 0)) D := hK.comp (continuousOn_base hX 0) hm
+  set f : ℝ → ℝ := fun t => inner ℝ (K (X t 0)) (g t) / ‖g t‖ ^ 2
+  have hf : ContinuousOn f D :=
+    (ContinuousOn.inner (𝕜 := ℝ) hKc hg).div (hg.norm.pow 2)
+      fun t ht => pow_ne_zero 2 (norm_ne_zero_iff.2 (hg0 t ht))
+  have hfε : ∀ t ∈ D, ∀ ε : ℝ, (∀ u, K (X t u) = fderiv ℝ (X t) u (ε • k)) → f t = ε := by
+    intro t ht ε hu
+    have : ‖g t‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.2 (hg0 t ht))
+    simp only [f, hu 0, map_smul, inner_smul_left]
+    simp only [g] at this ⊢
+    field_simp
+    simp only [conj_trivial, real_inner_self_eq_norm_sq]
+    exact mul_div_cancel_right₀ ε this
+  obtain ⟨ε₀, hε₀, hu₀⟩ := hε t₀ ht₀
+  refine ⟨ε₀, hε₀, fun t ht => ?_⟩
+  obtain ⟨ε, hε', hu⟩ := hε t ht
+  have hint : ∀ r ∈ D, ∃ m : ℤ, f r = m := by
+    intro r hr
+    obtain ⟨ε', hε'', hu'⟩ := hε r hr
+    rw [hfε r hr ε' hu']
+    rcases hε'' with rfl | rfl
+    · exact ⟨1, by simp⟩
+    · exact ⟨-1, by simp⟩
+  have := eq_of_int_valued hD hDc hf hint ht₀ ht
+  rw [hfε t ht ε hu, hfε t₀ ht₀ ε₀ hu₀] at this
+  rw [← this]
+  exact hu
+
 /-! ### Smooth orbit maps of a joint family -/
 
 /-- A joint family is a level map on `D × ℝ²`. -/
