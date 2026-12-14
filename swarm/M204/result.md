@@ -4,8 +4,9 @@
 differential-algebraic core of X156/rigidity §§2–4: with a nonconstant forcing polynomial, `S`
 is constant on an arc with `xy ≠ 0` (`QS.PeriodicMoment.mixed_arc_S_const`). That lemma is
 proved from two named open lemmas, which follow the source's two toolsets:
-`mixed_arc_dependent` (§§2–3) and `mixed_arc_S_const_of_dependent` (§4). All other steps are proved in Lean, including the whole constant-polynomial case
-and X156 §5 ("A mixed arc", "Other directions", period closure). `lean-pressure/check.sh`
+`mixed_arc_dependent` (§§2–3) and `mixed_arc_S_const_of_dependent` (§4). All other steps are
+proved in Lean, including the whole constant-polynomial case and X156 §5 ("A mixed arc",
+"Other directions", period closure). `lean-pressure/check.sh`
 passes on the last commit. The status table reads
 `QS.PeriodicMomentRigidity.proof  sorry: QS.PeriodicMoment.mixed_arc_S_const_of_dependent,
 QS.PeriodicMoment.mixed_arc_dependent` and
@@ -106,7 +107,11 @@ forcing polynomial, including the constant one, are admissible.
   whole line from `S' ≡ 0` and one point with `r ≠ 0`: `x' = -w/4 + cy/w`, `y' = -cx/w`,
   `2y = v + c/w`. The identities `*_of` and `clopen_glue` are also `m`-free. 15 cannot use
   `mixed_arc_S_const` as stated, because its drift and its `T'` row differ (X157/constant (3)).
-  It needs its own variant of §§2–4.
+  It needs its own variant of §§2–4. The mixed-arc exclusion of step 3 does carry over, and it
+  becomes simpler. The identity `K m'² = Π_ν²(m'² + ν'²)` holds for any drift when `Π = 0` and
+  `Π_m m' + Π_ν ν' = 0`. With `m' = 1 + ν(k + cν)` and `α = 0` one has
+  `m'² + ν'² = 2m' - 1 + 4Eν² - ν`. The constant coefficient gives `K = 0`, and then
+  `p₃ = p₂ = p₁ = 0`.
 * **Reusable general lemmas:** `periodic_deriv`, `periodic_const_deriv_eq_zero`,
   `div_const_of_wronskian`, `deriv2_eq_of_eqOn`, `clopen_glue`, `quartic_coeffs_zero` and
   `injOn_of_deriv_ne`.

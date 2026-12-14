@@ -1,4 +1,4 @@
-STATUS 06:15 | now: optional extras | since last: open step split along the source into mixed_arc_dependent (§§2–3) and mixed_arc_S_const_of_dependent (§4); result.md written; check.sh PASS | next: final check and sync
+STATUS 06:20 | now: done; final sync | since last: result.md complete (open: mixed_arc_dependent §§2–3, mixed_arc_S_const_of_dependent §4); check.sh PASS | next: none
 
 # M204 notes · periodic moment rigidity (companion 10)
 
