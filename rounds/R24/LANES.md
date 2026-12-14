@@ -1,4 +1,4 @@
-Last updated 2026-12-14 05:35 by the orchestrator
+Last updated 2026-12-14 06:26 by the orchestrator
 
 # Round 24: lanes
 
@@ -28,15 +28,20 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 - **Early transport for closed lines.** [M189’s referee](../../swarm/M189/REVIEW.md#open-questions-and-next-steps) suggests a shorter argument for the all-closed case with a definite Hessian.
 - **Shear at a resonance.** [X170’s referee](../../swarm/X170/REVIEW.md#next-steps) suggests studying cancellation near a simple zero at the threshold of the bandwidth bound.
 - **Two pressure tori.** [X169’s referee](../../swarm/X169/REVIEW.md#next-steps) proposes searching for profiles satisfying the simultaneous mixed and signed constraints of R11.
-- **Physical input rows.** After the rate model, identify the four polynomial inputs in [X175](../../swarm/X175/result.md#proof-and-certificate-obligations) with the recurrence in 19.
 
 [Other R23 proposals](../R23/LANES.md#follow-ups-from-r23) remain in the closed round.
 
 ## Lanes
 
-M204 reserved for [periodic moment rigidity](../../swarm/M204/BRIEF.md), Opus xhigh.
+M206 reserved for [the action, defect and strength witnesses](../../swarm/M206/BRIEF.md), Opus xhigh.
 
-Next free IDs: M205 (Claude), X178 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X178 reserved for [the particular branch 20–23](../../swarm/X178/BRIEF.md), Astra xhigh.
+
+M208 reserved for [extension of the action in 05](../../swarm/M208/BRIEF.md), Opus xhigh.
+
+X179 reserved for [the active clock branch 24–26](../../swarm/X179/BRIEF.md), Astra xhigh.
+
+Next free IDs: M209 (Claude), X180 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -64,8 +69,11 @@ this table: the ID in the first column, the State in the last, starting with END
 | M200 | faster certificates for all three reduced pressure rows | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 03:52, 5 h | ENDED. [Three rows optimized](../../swarm/M200/result.md), six kernels passed combined export. All 898 statement dependencies matched. 220 turns, 4,865,692 ms, $15.44 reported. |
 | M198 | smooth dependence of the flow on initial conditions | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 04:36, 5 h | ENDED. [Smooth flow theorem and 01 proved](../../swarm/M198/result.md). [All six replays passed](../../swarm/M198/evidence/replay.txt). 135 turns, 1,838,903 ms, $10.88 reported. |
 | X176 | periodic moments and circularity at rank zero | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 04:41, 5 h | ENDED. [09, 11 and their witnesses faithful](../../swarm/X176/REVIEW.md). Five files frozen. Astra 9,045,565 tokens. Fable 5.2 xhigh 126 turns, 2,071,867 ms, $15.67 cumulative reported. |
-| M202 | the smooth angular action on a regular band | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 05:09, 5 h | RUNNING. [Brief](../../swarm/M202/BRIEF.md). Prove 02 using the atlas of 01 now verified. |
-| M199 | a force-free example with nonconstant multiplier | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 05:11, 5 h | ENDED. [Non-vacuum force-free witness proved](../../swarm/M199/result.md) with field scaled by 1/4. 64 turns, 1,226,152 ms, $6.56 reported. |
-| M201 | the algebraic model from smooth pressure profiles | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 05:15, 5 h | RUNNING. [Brief](../../swarm/M201/BRIEF.md). Link the rates and inverse relations of the optimized proofs to 19. |
-| X177 | the rank-one disk and its two kernel orientations | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 05:32, 5 h | RUNNING. [Brief](../../swarm/X177/BRIEF.md). Careful statements 12–16. Fable 5.2 xhigh blind review queued. |
+| M202 | the smooth angular action on a regular band | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 05:09, 5 h | ENDED. [Angular action 02 proved](../../swarm/M202/result.md) using 01. [All six replays passed](../../swarm/M202/evidence/replay.txt). 148 turns, 1,648,713 ms, $10.16 reported. |
+| M199 | a force-free example with nonconstant multiplier | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 05:11, 5 h | ENDED. [Non-vacuum force-free witness proved](../../swarm/M199/result.md) with field scaled by 1/4. [All six replays passed](../../swarm/M199/evidence/replay.txt). 64 turns, 1,226,152 ms, $6.56 reported. |
+| M201 | the algebraic model from smooth pressure profiles | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 05:15, 5 h | ENDED. [Smooth model proved from data of 19](../../swarm/M201/result.md). Identification of four input rows open. 122 turns, 1,509,438 ms, $9.08 reported. |
+| X177 | the rank-one disk and its two kernel orientations | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 05:32, 5 h | REVIEWING. Drafts 12–16 and witnesses at 1ce13da. Astra 17,411,510 tokens. Fable 5.2 xhigh since 05:59. |
 | M203 | strength and pairing near the axis | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 05:35, 5 h | RUNNING. [Brief](../../swarm/M203/BRIEF.md). Prove 04 from the given action and the physical filling. |
+| M204 | periodic moment rigidity | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 05:39, 5 h | ENDED. [Witness and constant case accepted](../../swarm/M204/REVIEW.md). Two mixed-arc lemmas open in 10. [All six witness replays passed](../../swarm/M204/evidence/replay.txt). 112 turns, 2,184,969 ms, $11.19 reported. Astra xhigh 1,316,569 tokens. |
+| M205 | input polynomials of the pressure equations | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 05:42, 5 h | RUNNING. [Brief](../../swarm/M205/BRIEF.md). Derive the four table inputs from the recurrence in 19 using M201's model. |
+| M207 | Taylor series of smooth pressure data | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 06:23, 5 h | RUNNING. [Brief](../../swarm/M207/BRIEF.md). Begin the field library with the real and complex series operations and the mixed arc of 10. |
