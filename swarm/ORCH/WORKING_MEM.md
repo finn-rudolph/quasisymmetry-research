@@ -16,21 +16,21 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - The agreed aim is to determine the restrictions imposed by exact QS on finitely
   many flux surfaces of a real-analytic MHD equilibrium. Spatial analyticity of B
   includes the axis. Smooth nested regular tori fill the punctured solid.
-- Four authorized repository lanes. Opus xhigh brief writers started 20:31.
-  Check swarm/.state/brief_<ID>.{pid,jsonl,err} before the research launches. X169 (0-3)
-  two isolated QS tori, X170 (4-7) shear, both Astra persistent 5h. M187 (8-11)
-  analytic regularity of X144 and X148, Opus xhigh 4h. M188 (12-15) one transverse
-  vacuum torus, Fable 5.2 xhigh 4h. Use launch_research.sh for paired fresh Astra
-  xhigh referees. Leave further C⁶ work aside.
-- M187 launch 2026-12-13 20:52 (Opus xhigh). See R24 LANES and paired referee log.
-- M188 launch 2026-12-13 20:55 (Fable 5.2 xhigh). See R24 LANES and paired referee log.
+- All four Opus xhigh briefs passed the launch check. The repository lanes
+  started 13 Dec 2026, each capped at 1 GB locally with cluster access.
+  See rounds/R24/LANES.md. One fresh Astra xhigh referee is already queued per
+  lane via launch_research.sh. Check swarm/.state/codex_referee_<ID>.log
+  before any manual intervention. Leave further C⁶ work aside.
+  - X169, two isolated QS tori (Astra persistent, 0-3, 21:14, 5 h).
+    M183's stronger referee extension still needs a referee grade.
+  - X170, shear on one QS torus (Astra persistent, 4-7, 20:56, 5 h).
+  - M187, spatial analyticity of X144 and X148 (Opus xhigh, 8-11, 20:52, 4 h).
+  - M188, transverse vacuum torus (Fable 5.2 xhigh, 12-15, 20:55, 4 h).
 - Separate Astra overview (user request, not a lane) in
   rounds/R24/Q1_proof_overview/Q1_proof_overview.tex. Six pages, including
   the reader's guide to methods, estimates (200–300 pages at current detail) and
   history of (N). Verified 82 source files and clean two-pass rebuild. PDF local,
   ignored by git.
-- X170 launch 2026-12-13 20:56 (Astra persistent). See R24 LANES and paired referee log.
-- X169 launch 2026-12-13 21:14 (Astra persistent). See R24 LANES and paired referee log.
 - Last merge 7ed0637. Prior summary and corrections in rounds/R23/RESULTS.md
   and RESULTS_REVIEW.md. Record prospective lanes in R24 LANES.
 
