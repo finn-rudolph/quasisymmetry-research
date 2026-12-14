@@ -1,4 +1,4 @@
-STATUS 10:16 | now: 07 proved except two pure-analysis lemmas (jet flatness for the transport equation on ℝ×D; derivative transfer through an orbit product) | since last: pullback, |V|≤C|dΨ|, neighbourhood assembly proved; check PASS | next: attempt the derivative transfer lemma
+STATUS 10:21 | now: 07 proved except one pure-analysis lemma (jet_flat_of_transport: jet flatness for (∂_v+V·∂_z)g=0 on ℝ×D) | since last: derivative transfer through the orbit product proved; check PASS | next: attack jet_flat_of_transport
 
 # M215 notes
 
