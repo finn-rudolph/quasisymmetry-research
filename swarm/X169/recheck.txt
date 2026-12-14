@@ -15,4 +15,5 @@ axis_zero exit 0, identical
 signed exit 0, identical
 signed_cert exit 0, identical
 bounds_check exit 0, identical
+free_cert exit 0, identical
 All runs finished.

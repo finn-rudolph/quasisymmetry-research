@@ -1,0 +1,3 @@
+p 1 gamma 63/100 eight inequalities with 9e-6 margin, gap 2395529619/1000000000000
+p 2 gamma 60613/100000 eight inequalities with 9e-6 margin, gap 936732273/1000000000000
+D3 first threshold strictly below .60613, all tests passed

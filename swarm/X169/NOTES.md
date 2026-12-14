@@ -1,4 +1,4 @@
-STATUS 02:04 | now: scope and consistency review | since last: M187 alert resolved by prior supplement, result drafted, 17 exact reruns identical | next: final audit and sync
+STATUS 02:13 | now: final handoff, general I and C open | since last: fifth-order and nonmonotone pressure theorems, 18 exact checks reproduced | next: independent review, see result.md
 
 X169, 2026-12-13, finish by 02:14 EST Dec 14. No inbox at launch. Work in this directory only. One read-only branch/status check accompanied the initial read of LANE.md before seeing its no-git rule. Use only swarm/sw sync henceforth. Local computation via SW_MEM_GB=1 swarm/sw run X169. No runs or pending cluster requests.
 
@@ -120,4 +120,11 @@ Target: two nested nonconstant angular QS tori in one analytic nonsymmetric fill
 
 * [INBOX.md](INBOX.md) received. The [M187 review](../M187/REVIEW.md) with [supplement](../M187/review/interior.md) already handles the QH constants $.63$ and $\sqrt u$ and independently proves the corrected statement, including the pressure estimates. Alert resolved. [result.md](result.md) cites the review and the supplement with the original.
 * Wrote [result.md](result.md) with classes, assumptions, proof index, remaining locations, evidence and follow-ups. Added [bounds_check.py](bounds_check.py) and [log](bounds_check.txt) **exact** Arb to verify the scalar constants of reverse.md. Corrected one written denominator in the low-slope integral through log-radius 16 to use the actual local slope upper bound .43, giving .06887. The weaker global .63 bound gives .07543, which would also suffice. Used explicit multiplication for the Arb square with argument containing zero. [Rerun record](recheck.txt) for 17 exact scripts gives exit zero and byte-identical logs by cmp. No active runs or requests. Remaining time about 10 minutes, doing a final scope and consistency review.
+
+
+## 02:13. Final pressure refinements and handoff
+
+* [free.md](free.md) **CLAIM** removes monotonicity through $\lambda\le30-12\sqrt6$ inclusive, deleting $D_3$. For $\lambda\le16-4\sqrt{15}$ delete $D_2$ too, giving the arbitrary-power theorem there. [free_cert.py](free_cert.py) and [output](free_cert.txt) **exact rational** with byte-identical rerun. [free_sdp.py](free_sdp.py) and [log](free_sdp.txt) **float64 only**, found a strict test for p=1 through .63 and p=2 through .60613. The simple constant matrices for 2 failed at .63 in that search. No conclusion about better tests.
+* [fifth.md](fifth.md) **CLAIM** proves all pressure pairs with size exponent above $1/5$ in $C^{20}$ require a 13 crossing between the two levels, without waveform constraints. Thus none in the entire range of free.md. Use an outer off-line projection to fix the entire inner waveform from harmonic three up at cubic size. Each translated outer line hits the inner line only once, leaving just fixed-index partners. Then switch to the inner chart, where this waveform is an input, and count the cost of its stress partner. [escape §4](escape.md) **CLAIM** also gains 598 log powers at the cubic threshold by direct Fourier summation. Updated [result.md](result.md) with all statements and evidence. Recheck record now 18 identical reruns.
+* No new inbox action, no active runs or pending requests. End of five-hour lane. Both general versions remain open. My priority if continuing would be a coupled test for the remaining adjacent pairs as detailed in result §7, then control the high-frequency outer stress for the reverse 13 order. Independent review priorities in result §6.
 
