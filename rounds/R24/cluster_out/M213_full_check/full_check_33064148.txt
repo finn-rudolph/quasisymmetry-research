@@ -1,0 +1,71 @@
+cluster_out.py copy of job 33064148 (request M213/full_check), 12-14 09:51 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33064148|M213-full_check|mit_preemptable|COMPLETED|0:0|00:08:10|04:00:00|2026-12-14T09:42:57|2026-12-14T09:51:07|0|node2103|8|128G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M213/full_check/slurm-%j.out
+33064148.batch|batch||COMPLETED|0:0|00:08:10||2026-12-14T09:42:57|2026-12-14T09:51:07||node2103|8||44497960K||
+33064148.extern|extern||COMPLETED|0:0|00:08:12||2026-12-14T09:42:57|2026-12-14T09:51:09||node2103|8||||
+
+== Slurm log slurm-33064148.out (3775 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M213/full_check/slurm-33064148.out
+host node2103 job 33064148 restart 0 start 2026-12-14T09:43:00-05:00 checkout 79fce0d34: swarm/ORCH/cluster/pressure_full.sh M213-3a5e111
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+M213 full check M213-3a5e111, attempt run-33064148-0
+a5e52f62310d6dc9bd1bb1cbeb99762c27b3e51e9e27b0cc329aadcd2ec2525d  swarm/M213/cluster/proofs.patch
+2678155816d135e8d8498cfee84c5dafebee8be5a53dbeb0a3551f6ce212c159  QS/Lib/PressureQuarticStageA.lean
+cf6d91d7bccc3e8ea963666dbb47d40af20e78ea78ea309129d46ea2d91efc75  QS/Lib/PressureQuarticStageB.lean
+83a659e14ea55fe22d7d3b44902549adf10488f088c9b4d26a97dc72482aa16a  QS/Lib/PressureQuarticStagePuD.lean
+3fe329dc6b859f9deba62b529a9a7d1c2746752b70bc5b09955b247f75beccd3  QS/Lib/PressureQuarticStagePuL.lean
+85b89b709f0cd4b58d679680e672d6deee0fd282412e60a3d53dd0c33dbe7e31  QS/Lib/PressureQuarticStagePuN.lean
+0feca5b74d2cfc8ba22b0886cc9d30a872fb536f39807e0f6b189bc1ec23f616  QS/Lib/PressureQuarticStagePuT.lean
+e520b43c05b99dbc3049f17ee799cc8f2587e8f991a5d7e84b76c421750a337e  QS/Lib/PressureQuarticStagePvD.lean
+e39ababb3c38119e729c05110d1ceb1bdae9219d82965a0754ab27b4b57f13b4  QS/Lib/PressureQuarticStagePvL.lean
+877861a80da58367af96b95977efb8d1f0b48edf4f1f1d48ee27b6dafa3ac902  QS/Lib/PressureQuarticStagePvN.lean
+cffe68e613c8599e6548bee5430c92e0c369e1cb22320d8a2b18d5a25938f48f  QS/Lib/PressureQuarticStagePvT.lean
+73ade96c2eca577557a30403d03f433479fe850abe6deca92844102b4c2e342e  QS/Lib/PressureQuarticStagePvWL.lean
+8c3c7562feda251837cbdf33d0466d6f47826362b8295c2f43ca35b5e1043b41  QS/Lib/PressureQuarticStagePvWN.lean
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 3a42ddd, 8 threads, address limit (KiB) unlimited
+  QS.TransverseKernelRigidity_witness.proof frozen   sorry: QS.TransverseKernelRigidity_witness
+  QS.ZeroHessianCircle.proof               frozen   sorry: QS.ZeroHessianCircle
+  QS.ZeroHessianCircle_witness.proof       frozen   sorry: QS.ZeroHessianCircle_witness
+  QS.ZeroHessianMoments.proof              frozen   sorry: QS.ZeroHessianMoments
+  QS.ZeroHessianMoments_witness.proof      frozen   sorry: QS.ZeroHessianMoments_witness
+
+== result
+  PASS
+	Command being timed: "./check.sh"
+	User time (seconds): 610.96
+	System time (seconds): 51.56
+	Percent of CPU this job got: 146%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:31.15
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 27480264
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 119434
+	Minor (reclaiming a frame) page faults: 1960807
+	Voluntary context switches: 1203258
+	Involuntary context switches: 9479
+	Swaps: 0
+	File system inputs: 9938184
+	File system outputs: 971672
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0
+'QS.PressureQuartic.c43_of_checksS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureQuartic.five_C43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureQuartic.c43_final' depends on axioms: [propext]
+'QS.PressureQuartic.puN_check' depends on axioms: [propext]
+'QS.PressureQuartic.pvT_check' depends on axioms: [propext]
+'QS.PressureQuartic.pvSum_check' depends on axioms: [propext]
+'QS.PressureQuartic.c43_identified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureInput.c43_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureInput.inputIdentification' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+Project and quartic input axiom checks passed.
+rc=0 end 2026-12-14T09:51:07-05:00

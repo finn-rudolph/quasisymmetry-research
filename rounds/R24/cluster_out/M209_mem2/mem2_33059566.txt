@@ -1,0 +1,25 @@
+cluster_out.py copy of job 33059566 (request M209/mem2), 12-14 09:21 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33059566|M209-split_64|mit_preemptable|COMPLETED|0:0|00:04:41|01:00:00|2026-12-14T08:27:07|2026-12-14T08:31:48|0|node1904|2|64G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M209/mem2/slurm-%j.out
+33059566.batch|batch||COMPLETED|0:0|00:04:41||2026-12-14T08:27:07|2026-12-14T08:31:48||node1904|2||6358168K||
+33059566.extern|extern||COMPLETED|0:0|00:04:41||2026-12-14T08:27:07|2026-12-14T08:31:48||node1904|2||||
+
+== Slurm log slurm-33059566.out (2301 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M209/mem2/slurm-33059566.out
+host node1904 job 33059566 restart 0 start 2026-12-14T08:27:10-05:00 checkout 06c5fee68: swarm/ORCH/cluster/pressure_memory.sh M209-eabd0e7 mem2 split split_64
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+Measuring split in split_64-33059566-0 at 2026-12-14T08:27:10-05:00, mem 65536 MiB, no address-space limit
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+split PressureInputRow3X2 rc=0 wall=0:51.52 user=6.85 sys=2.49 maxrss_kB=2544900 sampled_kB: rss=2544900 anon=1235160 file=1310132 vmsize=20080880 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3EU rc=0 wall=0:22.89 user=9.34 sys=1.46 maxrss_kB=3085900 sampled_kB: rss=3085832 anon=1700872 file=1384964 vmsize=11168088 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3LO rc=0 wall=0:17.80 user=5.84 sys=1.30 maxrss_kB=2445228 sampled_kB: rss=2445228 anon=1056664 file=1388564 vmsize=15624452 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3BF rc=0 wall=0:19.63 user=7.60 sys=1.33 maxrss_kB=2753772 sampled_kB: rss=2753772 anon=1367720 file=1386052 vmsize=13396308 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3PU rc=0 wall=0:35.18 user=22.66 sys=1.46 maxrss_kB=5273580 sampled_kB: rss=5273580 anon=3884504 file=1389076 vmsize=21064300 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3X3 rc=0 wall=0:30.69 user=18.08 sys=1.47 maxrss_kB=4574320 sampled_kB: rss=4574320 anon=3185124 file=1389200 vmsize=47822476 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3PUX rc=0 wall=0:30.35 user=17.81 sys=1.56 maxrss_kB=4599268 sampled_kB: rss=4599268 anon=3206880 file=1392388 vmsize=15532432 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3T rc=0 wall=0:27.98 user=15.63 sys=1.48 maxrss_kB=4258588 sampled_kB: rss=4258588 anon=2870124 file=1388464 vmsize=35652152 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3TV rc=0 wall=0:23.16 user=11.32 sys=1.17 maxrss_kB=3400480 sampled_kB: rss=3400480 anon=2010876 file=1389604 vmsize=19005780 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3 rc=0 wall=0:16.06 user=3.98 sys=1.37 maxrss_kB=1877912 sampled_kB: rss=1873424 anon=476224 file=1397200 vmsize=27984080 cgroup_peak_MB=0 error_lines=0
+Every measured file passed.
+rc=0 end 2026-12-14T08:31:48-05:00

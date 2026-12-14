@@ -1,0 +1,46 @@
+helix (k = tau = n = 1, sigma = 0, I2 = 2, pp = 1, j2 = 1/4, j4 = -4235/32, b03 = 0, no pairs):
+    Riccati = 0
+    pivots C21 C31 C41 C51 = [0, 0, 0, 0]
+    Q2 = 0
+    C32 = 0
+    Q3 = 0
+    C42 = 0
+    C43 = 0
+    Q4 = 0
+    C52 = 0
+    C53 = 0
+    C54 = 0
+    Q5 = 0
+  all rows zero: True
+control: the same with j4 = 0:
+    Riccati = 0
+    pivots C21 C31 C41 C51 = [0, 0, 0, 0]
+    Q2 = 0
+    C32 = 0
+    Q3 = 0
+    C42 = 0
+    C43 = 0
+    Q4 = 0
+    C52 = 4235/16
+    C53 = 0
+    C54 = 4235/32
+    Q5 = 4235/8
+  all rows zero: False
+HELIX_P6 PASS
+conic witness (n < 0): n = -2*sqrt(2), g = sqrt(2)/8, g*n = -1/2, V = -sqrt(2)/18
+    Riccati residual = 0 ; oscillator residuals = (0, 0) ; pD = 0 ; Yc = 0
+    a22^2 + b22^2 = 1/54 ; pivots C21, C31 = [0, 0]
+    coefficient equations: 17 ; solutions: [{I4: sqrt(2)/36, b02: 1/36, b11: 0, b12: 13/54, b20: 19/36, b21: 0, b30: 11/27}]
+    rows Q2, C32, Q3 after substitution: [0, 0, 0]
+  CONIC_P4_WITNESS PASS (squared amplitude 1/54 )
+conic control: pair with the opposite sign: n = -2*sqrt(2), g = sqrt(2)/8, g*n = -1/2, V = sqrt(2)/18
+    Riccati residual = 0 ; oscillator residuals = (0, 0) ; pD = 0 ; Yc = 0
+    a22^2 + b22^2 = 1/54 ; pivots C21, C31 = [0, 0]
+    coefficient equations: 17 ; solutions: []
+  CONTROL_OPPOSITE_SIGN PASS (no solution)
+conic control: amplitude factor 36/35: n = -2*sqrt(2), g = sqrt(2)/8, g*n = -1/2, V = -2*sqrt(2)/35
+    Riccati residual = 0 ; oscillator residuals = (0, 0) ; pD = 0 ; Yc = 0
+    a22^2 + b22^2 = 24/1225 ; pivots C21, C31 = [0, 0]
+    coefficient equations: 17 ; solutions: []
+  CONTROL_OTHER_AMPLITUDE PASS (no solution)
+RESULT PASS
