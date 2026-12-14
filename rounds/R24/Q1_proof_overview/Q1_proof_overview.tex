@@ -1,0 +1,412 @@
+% Build with pdfLaTeX twice. References are to the reviewed proofs in this repository.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,top=0.97in,bottom=0.98in,headheight=23pt,
+            headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath}
+\usepackage{newpxtext,newpxmath}
+\usepackage{microtype,xcolor,fancyhdr}
+\usepackage[bookmarksopen,hidelinks]{hyperref}
+\hypersetup{pdftitle={Why quasisymmetry throughout a solid torus forces axisymmetry},
+            pdfsubject={Question 1. Proof overview for scalar-pressure MHD}}
+\definecolor{accent}{HTML}{0D5D61}
+\definecolor{ink}{HTML}{203746}
+\definecolor{rulegray}{HTML}{ADBFC1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\textcolor{accent}{\bfseries QUESTION 1}\enspace
+  \textcolor{ink}{/ \enspace Scalar-pressure MHD}}
+\fancyhead[R]{\sffamily\small\textcolor{ink}{Proof overview}}
+\fancyfoot[R]{\sffamily\small\textcolor{ink}{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule
+  height .45pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom
+\newcommand{\topic}[2]{\pdfbookmark[1]{#2}{sec.#1}%
+  {\sffamily\bfseries\LARGE\color{ink}\textcolor{accent}{#1}\quad #2\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{accent}{\sffamily\bfseries #1}\enspace}
+\newcommand{\details}[1]{\par\vfill\smallskip
+  {\color{rulegray}\hrule height .45pt}\nobreak\vspace{4pt}%
+  {\sffamily\small\color{ink}\raggedright\textbf{Proof details}\enspace #1\par}}
+\newcommand{\B}{\mathbf B}
+\newcommand{\J}{\mathbf J}
+\newcommand{\R}{\mathbb R}
+
+\newcommand{\thB}{\vartheta_{\!B}}
+\newcommand{\phB}{\varphi_{\!B}}
+\newcommand{\Lie}{\mathcal L}
+\newcommand{\ave}[1]{\langle #1\rangle}
+
+\begin{document}
+
+\pdfbookmark[1]{The theorem and its hypotheses}{sec.1}
+{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}
+Why quasisymmetry throughout a solid torus\\
+forces axisymmetry\par}
+\medskip
+
+\lead{Theorem.}
+Under the hypotheses below, the magnetic axis \(\Gamma\) is a circle.
+Every rotation about the line through its center perpendicular to its plane
+preserves \(\B\) and \emph{each of the prescribed flux tori}. In the preferred
+marking the primitive helicity is \((M,N)=\pm(1,0)\).
+
+\lead{Equilibrium and axis.}
+For static magnetohydrodynamics (MHD) on a Euclidean solid torus
+\(U\subset\R^3\), take a nowhere vanishing vector field \(\B\) and a scalar pressure \(p\), both \(C^\infty\)
+in physical space, including at the axis. Assume
+\[
+       \nabla\cdot\B=0,\qquad \J=\nabla\times\B,\qquad
+       \J\times\B=\nabla p .
+\]
+Take \(\Gamma\) to be an embedded closed field line. We impose no condition on
+its shape, curvature or transverse linear return.
+
+\lead{Filling and pressure.}
+On all of \(U\setminus\Gamma\) take a smooth submersion \(s\) with
+\(\B s=0\). Its levels \(S_s\) are compact connected embedded tori, nested
+outwards and shrinking to \(\Gamma\) at the inner end. We write \(Xf=X\cdot\nabla f\).
+The label need only be regular off the axis. It can be reparametrized to extend
+smoothly and even vanish to infinite order there. Interior critical points of a
+supplied parameter are harmless if the same foliation admits a regular label.
+
+Assume \(p\) is constant on each torus. Thus \(p=P(s)\) with \(P\) smooth on
+regular bands by restriction to a transverse curve. No endpoint regularity in a
+degenerate label is required. Pressure may be nonmonotone, constant on bands or
+constant everywhere. In the last case \(\J=\lambda\B\) and \(\B\lambda=0\).
+Constancy of \(\lambda\) on each torus will follow from the theorem.
+
+\lead{Angular hypothesis.}
+Mark the tori by the positively linking meridian and the zero-linking longitude
+oriented along the core. On \emph{every} torus require, in the joint covariant
+and contravariant Boozer angles defined on page~2,
+\[
+   |\B|=b_s(M\thB-N\phB),\qquad
+   (M,N)\in\mathbb Z^2,\quad \gcd(M,N)=1 .
+\]
+The angles are \(2\pi\)-periodic and \(b_s\) is nonconstant and \(2\pi\)-periodic.
+One pair works throughout. In fact, the proof recovers a common pair even from
+separate choices. The angular data can be given one torus at a time.
+The proof allows zero shear, rational winding on entire bands and zeros of
+the phase speed. It requires no prescribed parallel current profile.
+
+\lead{Strategy.}
+Translations preserving the strength give a circle action. Extending its
+generator to the axis yields a scalar whose transverse Hessian separates three
+proofs of circularity. A second argument turns a circular axis into a rotation
+on an open tube. A third continues that rotation across the whole filling.
+
+\lead{Finite differentiability.}
+A later argument proves the global statement for \(\B\in C^{520}(U)\) and
+\(s\in C^{520}(U\setminus\Gamma)\). The force equation gives
+the same regularity for \(p\) in space. For rotation near the axis,
+\(C^{64}\) suffices in all three ranks, and \(C^6\) suffices in ranks zero and
+two. These local conclusions extend along the adjoining interval where the
+pairing \(A\) defined below stays nonzero. The sharp bound is unknown.
+The case of a general \(C^1\) magnetic field remains open.
+
+\details{Paths below are relative to \texttt{swarm/} unless indicated otherwise.
+See \texttt{X162/proof.md} and \texttt{X162/REVIEW.md}, items 1--13.
+See \texttt{X164/audit.md} for constant pressure,
+and \texttt{X168/REVIEW.md} with \texttt{M184/REVIEW.md} and
+\texttt{X165/REVIEW.md} for the differentiability bounds.}
+\newpage
+
+\topic{2}{From leafwise angles to a smooth action}
+\lead{The two Boozer conditions.}
+Write \(F=|\B|^2\), \(\alpha=\B^\flat=\B\cdot d\mathbf x\) and
+\(\Omega=ds\wedge\nu_s\) for Euclidean volume, so that
+\(\nu_s=dS/|\nabla s|\) on the outward oriented leaf. Require both forms
+\[
+       b=\alpha|_{TS_s},\qquad c=\iota_{\B}\nu_s
+       \qquad\text{to have constant coefficients in }(d\thB,d\phB)
+\]
+on that torus. Here \(\iota_X\) denotes contraction. This convention includes
+the contravariant density. Straight field lines and constant coefficients of
+\(b\) alone can leave a nonlinear choice of line label when the lines close.
+When \(s\) is toroidal flux divided by \(2\pi\), \(c=\iota\,d\phB-d\thB\)
+with rotational transform \(\iota\). A regular relabeling only rescales \(c\)
+by a leaf constant.
+
+\lead{What regularity is needed?}
+It suffices to give \(C^1\) angular diffeomorphisms on individual tori satisfying
+both conditions. No regularity across tori is imposed on the supplied origins,
+phases or waveforms. In fact the angles can be constructed from the physical data.
+The current is tangent by force balance, including at \(dp=0\), where it is
+parallel to \(\B\). Thus \(d\alpha=\iota_{\J}\Omega\) gives \(d_S b=0\).
+Solenoidality and tangency give \(d_S c=0\), and
+\[
+              b\wedge c=F\nu_s .
+\]
+The wedge integral is nonzero, so the period matrix is invertible. Normalize the
+forms to periods \(2\pi\) times the identity on the marked cycles and integrate
+modulo \(2\pi\). The resulting local diffeomorphism has degree one, hence is
+global. At fixed marking these differentials are unique. Only translations
+remain, and a change of marking acts by an integral change of basis.
+
+Transporting the cycles and choosing smooth origins gives smooth angle maps and
+inverses on regular bands. Some nonzero frequency of \(F\) has a coefficient
+that stays nonzero locally. Since all frequencies lie on \(\mathbb Z(M,-N)\),
+this determines the primitive line up to sign, even for a waveform of smaller
+period. Connectedness fixes the line globally. Restriction to a section of the
+primitive phase gives a smooth profile in these choices.
+
+\lead{The translation and the current.}
+Choose one sign and set
+\[
+ K=N\partial_{\thB}+M\partial_{\phB},\quad
+ A=b(K),\quad a=c(K),\quad d\Psi=(\B\times K)^\flat=a\,ds .
+\]
+Both \(A,a\) are leaf constants, never simultaneously zero.
+The dual frame gives \(FK=A\B+a(\nabla s\times\B)\).
+The flow of \(K\) has least period \(2\pi\) and preserves \(F\), the constant angular vector
+\(\B/F\), and \(b\wedge c/F\). Thus \([K,\B]=0\) and \(\nabla\cdot K=0\).
+Put \(\lambda=\J\cdot\B/F\) and let a bar denote the \(K\)-average by pullback.
+Substitution of \(\J=(\B\times\nabla p)/F+\lambda\B\) in Cartan's formula
+gives \(\Lie_K\alpha=dA+(A/F)\,dp+\lambda\,d\Psi\). Taking the mean and
+the fluctuation gives
+\[
+ dA+(A/F)\,dp+\bar\lambda\,d\Psi=0,\qquad
+ \Lie_K\alpha=-h\,d\Psi,\qquad h=\bar\lambda-\lambda .
+\]
+For \(a\ne0\), \(\J=-p_\Psi K-(A_\Psi+h)\B\), so divergence gives \(\B h=0\).
+For \(a=0\), two strengths force \(dp=dA=0\). Then \(\B\lambda=0\) by
+divergence and \(K\parallel\B\), so \(h=0\). In general, transport permits
+\(h\) to vary \emph{between} closed field lines.
+
+The zero-mean solution of \(Kr_h=-h\) is smooth by periodic integration.
+It satisfies \(\B r_h=0\) by commutation, and
+\(\alpha-\bar\alpha=r_h\,d\Psi\) since the difference of the two sides is
+invariant with zero mean. This controls the fluctuation without dividing by
+\(a\), even where \(d\Psi\) vanishes.
+
+\details{\texttt{X162/geometry.md} \S1 and \texttt{X165/fields.md} \S\S1, 6,
+with \texttt{X165/REVIEW.md}. A commuting solenoidal symmetry field alone
+would omit the required leafwise constancy of its pairing with \(\B\).}
+\newpage
+
+\topic{3}{Extending the action and testing the axis}
+\lead{Axial strength.}
+Opposite normal rays through a core point meet the same shrinking tori,
+so constancy of pressure on them gives \(dp=0\) on \(\Gamma\).
+Put \(G=\B F\), \(Z=\B\times\nabla F\) and let \(v(s)\) be enclosed volume.
+The identity \(KF=0\) gives \(AG+aZs=0\). If \(F\) varied along the core,
+integration of \(G^2\) over one magnetic period would have a uniform positive
+lower bound nearby. Invariance of \(\nu_s\) under \(\B\) would then give
+\(\int_{S_s}G^2\nu_s\ge c_0 v'(s)\). Multiply the identity by \(G\) and integrate.
+The divergence theorem gives
+\[
+ c_0|A|v'(s)\le |a|\left|\int_{\mathrm{inside}\ S_s}
+            \nabla\cdot(GZ)\,\Omega\right|\le C|a|v(s).
+\]
+Thus \(a\ne0\) and \(|Zv|\le C'v\). The flow of \(Z\) preserves \(v=0\), so
+\(Z\) is tangent to the core and, by orthogonality, zero there.
+Then \(\nabla_{\B}\B=\nabla(p+F/2)\) would make the core straight.
+Consequently \(F\) is constant there, and at a point of positive curvature
+\(k\) we have \(\nabla F=2Fk\,\mathbf n\) for the principal normal \(\mathbf n\).
+
+\lead{Return to a transverse disk.}
+At such a point \(Z\) is transverse to the axis. Shrinking tori with \(A=0\)
+would be invariant under \(Z\), which is impossible. Near the core define
+\(d\rho=d\Psi/A\). Integrating \(Z\rho=-G\) for a fixed time to a point off the axis gives
+a smooth extension since segments meeting the axis start in a set of empty
+interior. Transport by \(\B\) covers the core. Opposite rays give \(d\rho=0\)
+there. Hence
+\[
+                 K/A=(\B+\nabla\rho\times\B)/F
+\]
+extends smoothly. Positive longitude speed gives a return of order dividing the winding
+\(|M|>0\). Its derivative at the curved point preserves orientation and fixes
+\(dF\ne0\), so finite order forces identity derivative. Averaging coordinates
+over the iterates gives identity return. Thus \(|M|=1\). Choose \(M=1\).
+The smooth one-turn time \(2\pi A\) recovers \(A\) with \(A|_\Gamma>0\).
+Thus \(K\) extends as a smooth free action. The form \(A\,d\rho\) gives a smooth \(\Psi\) critical
+on the axis. Transport of \(dF\) gives \(k>0\) everywhere on it.
+
+\lead{The transverse Hessian of \(\Psi\).}
+Its rank is constant by the action. A saddle contradicts equal values on rays
+meeting the same leaf. On the quotient disk the projection of \(\B/F\)
+contracts the area form induced by \(\iota_K(F\Omega)\) to \(-d\Psi\).
+In ranks zero and one the linearization is nilpotent by zero trace and
+determinant. On each nonzero \(K\)-frequency the transport equation for the
+leading term of \(h\) adds a nonzero scalar to a nilpotent operator. Thus
+\(h\) vanishes to every order.
+
+\lead{Rank zero.}
+The same ray argument excludes a leading cubic. With \(d\Psi\) of order at
+least three, \(\B/F\) agrees with \(K/A\) through second order and the
+linear magnetic return is identity. The Frenet equations and force balance
+give a constant \(((\log k)')^2+(\tau-\lambda/2)^2+k^2/4\) on the axis,
+where prime denotes arclength differentiation, \(\tau\) is torsion and
+\(\lambda\) is constant there. Differentiating the underlying trace equation
+in two independent transverse directions gives two periodic equations.
+Retaining both mean subtractions, the rigidity lemma for these equations
+forces \((\log k)'=\tau-\lambda/2=0\), even if the quartic term vanishes.
+
+\lead{Rank one.}
+A ray with nonzero quadratic term meets every small leaf, so \(d\Psi\ne0\)
+near the axis off the core. In disk coordinates using strength, the embedding equations
+treat both possible positions of the kernel relative to the binormal.
+For a binormal kernel with vanishing mixed cubic, a further estimate on actual
+strength levels excludes a varying solution even when the residual minimum is
+flat. Both singular ranks give a circle by closure.
+
+\details{\texttt{X162/geometry.md} \S\S2--3, \texttt{X156/moments.md} and
+\texttt{rigidity.md}, \texttt{X157/REVIEW.md} \S\S2--4 and
+\texttt{X157/constant.md} \S\S2--3.}
+\newpage
+
+\topic{4}{The definite case and the role of exact algebra}
+\lead{Constructing the smooth Boozer disk.}
+If the transverse Hessian has rank two, the signed primitive labels the same
+small tori. Use Morse coordinates on the quotient disk to write
+\(\Psi-\Psi_0=\pm |z|^2/2\). Two periodic integrations make the quotient
+area density radial and then the longitudinal speed of \(\B/F\) radial.
+A zero-mean source \(f\) has angular primitive
+\((2\pi)^{-1}\int_0^{2\pi}t f(\mathrm{Rot}_t z)\,dt\),
+smooth even at the center.
+
+This gives a smooth coordinate map \(X(u,v,\phi)\) in the variables
+\[
+ \phi=\phB,\qquad \theta=\thB-N\phB,\qquad
+ (u,v)=\sqrt{2\psi}\,(\cos\theta,\sin\theta).
+\]
+Here \(\psi\) is toroidal flux divided by \(2\pi\), and angles are understood
+up to suitable flux-dependent translations. It is the \emph{Cartesian pair}
+\((u,v)\) that is regular at the axis. With \(K=\partial_\phi\) we have
+\[
+ \iota_{\B}\Omega=d\psi\wedge(d\theta-w\,d\phi),\qquad
+ d\Psi=w\,d\psi,\qquad w=\iota-N,\qquad w(0)\ne0 .
+\]
+Smooth radial functions such as
+\(p\) are smooth in \(\psi\) by evenness on a diameter.
+Normalize the strength and length units and translate the phase so that
+\(|\B|=1+u+O(u^2+v^2)\), possible since \(dF\ne0\) at the axis.
+
+\lead{The freedom on closed lines.}
+Set \(L=\partial_\phi+w\partial_\theta\). In these variables
+\[
+ \alpha=A\,d\phi+I\,d\theta+\beta\,d\psi,\qquad
+ \B=\frac{LX}{S},\qquad S=\det(X_u,X_v,X_\phi)=\frac{A+w I}{F}.
+\]
+Here \(I=I(\psi)\), \(I(0)=0\), and \(\beta\) is smooth in the disk.
+The radial component of \(\iota_{\B}d\alpha=dp\) and its mean give
+\[
+ L\beta=A_\psi+w I_\psi+p_\psi S,\qquad
+ A_\psi+w I_\psi=-p_\psi\ave{S}_\theta .
+\]
+Center \(\beta\) by shifting the origin of \(\phi\). Subtract the zero-mean,
+\(\phi\)-independent particular solution of
+\(w\partial_\theta\beta_{\rm p}=p_\psi(S-\ave S_\theta)\).
+The remainder \(H=w r_h\) satisfies \(LH=0\). At constant pressure this leaves the
+\emph{entire} centered \(\beta\). A Fourier mode \((m,j)\) of \(H\) requires
+\(mw+j=0\) with \(m\ne0\). A first nonzero Taylor term makes some fixed mode
+persist at all small radii. Thus \(w\) is a nonzero constant rational on a
+whole interval reaching the core.
+
+\lead{The finite calculation.}
+Matching the metric pairings of \(LX\) and the Jacobian order by order
+eliminates successive shape coefficients. The first disk curl gives a Riccati
+equation for the tilt of the linear ellipse. Higher curls remove the next
+unknown gradient and leave \(1+2+3+4=10\) scalar differential identities in
+arclength, through fifth physical order (P6). Exact computer algebra checks the polynomial eliminations and comparisons
+at complex poles of algebraic functions for unrestricted real pressure
+coefficients. Both phases of each permitted mode enter the calculation.
+
+For instance, linear transport requires integer \(w\) and quadratic transport
+requires \(2w\in\mathbb Z\). In formal Taylor series at a real point of
+the axis, four identities exclude both when \(k\) and \(e^{i|w|\phi}\) are algebraically
+independent. One compares the equations at a pole of \(k\) with the phase
+free. The dependent case requires separate tests on algebraic curves.
+
+Together the P6 tests exclude a first term of \(H\) in degree one, two or three. With no such
+term the identities force constant curvature, torsion and tilt, allowing
+quartic modes, a flat remainder or a varying transform. No convergence of
+transverse Taylor series is used.
+
+\details{\texttt{X162/geometry.md} \S4, \texttt{X162/disk.md} \S\S1--3 and
+\texttt{X162/REVIEW.md}, items 5--11. For shorter tests of the first two
+degrees see \texttt{X165/REVIEW\_1.md} and \texttt{X164/REVIEW.md}.}
+\newpage
+
+\topic{5}{From a circle to one spatial rotation}
+\lead{Closure.}
+When curvature \(k>0\) and torsion \(\tau\) are constant, the Frenet
+equations make \(\tau\mathbf t+k\mathbf b_f\) constant, where \(\mathbf t\)
+and \(\mathbf b_f\) are the tangent and binormal. Its dot product with the
+total displacement equals \(\tau\,\mathrm{length}(\Gamma)\). Closure gives
+\(\tau=0\), hence a circle. Its normal line through the center determines the
+unit angular speed rotation generator \(R\), oriented to agree with \(K\)
+on the axis. This agreement in value follows from \(K=A\B/F\) there and
+the least period \(2\pi\).
+
+\lead{Equality on an open tube.}
+The next issue is whether the action could depart from that rotation by an
+amount invisible to every Taylor coefficient. With \(g\) the Euclidean metric,
+the equations available for the comparison include
+\[
+    (\Lie_{K-R} g)(\B,\cdot)=-h\,d\Psi,\qquad
+    [K,\B]=0,\qquad \nabla\cdot K=0 .
+\]
+When the tori with \(a\ne0\) are dense near the core, the first possible nonzero
+term of \(K-R\) is excluded successively in each degree by these equations,
+force balance and periodicity. This proves agreement to all orders.
+
+To pass to equality, consider the variations
+\(W=(\B\cdot R/A)K-R\) and \(V=[R,\B]\).
+When the binormal entry of the Hessian of \(\Psi\) is nonzero, the
+differentiated equations give a bound
+\(|\Delta Y|\le C(|Y|+|\nabla Y|)\) for the array \(Y\) of their derivatives
+through order three. Strong unique continuation forces both variations to
+vanish. A zero binormal entry requires separate estimates on total-pressure levels
+and along nearby periodic orbits. These also exclude flat departures.
+Once \(R\) is proportional to \(K\), divergence makes the factor constant on
+each orbit and the common primitive period makes it one.
+
+\lead{Propagation across a regular torus.}
+Take the maximal interval on which \(K=R\).
+At any interior endpoint \(K-R\) vanishes to all orders on the entire torus.
+
+
+If \(A\ne0\), choose a \(K\)-circle with \(d_S F\ne0\). Since \(KF=0\)
+and \(A\ne0\), \((\B\times\nabla F)\cdot\nabla s\ne0\) there.
+Thus the field-line binormal is transverse. A weighted unique continuation
+estimate gives proportionality on a patch containing the circle. By compactness
+the patch contains whole \(K\)-circles on nearby tori, so the periods again
+give equality. For \(a\ne0\) every straight magnetic line meets such a circle.
+The trajectory and
+its first spatial variation are analytic in magnetic time by the equilibrium
+equations. Since the magnetic flow transports \(K\), equality continues along
+each line. This uses no spatial analyticity.
+
+On any open band with \(a=0\), the common return of \(\B/F\) and force
+balance imply \(\B=c_0\nabla\phi_{\rm az}\) about a fixed line. This supplies
+a rotational band even near the core, and agreement on a patch identifies
+the rotation. Other zeros of \(a\) follow by continuity.
+
+If \(A=0\), then \(a\ne0\) and \(\Psi\) is regular. A separate collar estimate
+compares with a rotational field and controls the azimuthal Fourier modes,
+including arbitrarily high ones. It extends equality without any restriction
+on the order or accumulation of zeros of \(A\).
+
+Thus no interior endpoint exists. Tangency and commutation give both
+invariances. Nearby rotational orbits link the core zero times, so \(N=0\).
+In the force-free case \(\lambda\) is now invariant under both \(K\) and \(\B\),
+which span each torus with \(a\ne0\). On open bands with \(a=0\) the current
+vanishes. Continuity gives leafwise constancy everywhere.
+
+\lead{Scope.}
+A separate smooth continuation theorem allows isolated tori of constant
+strength, even at infinite order of contact. Requiring quasisymmetry only on
+an interior shell does not give the global conclusion for smooth fields.
+
+\details{\texttt{X154/REVIEW.md}, items 1--7, \texttt{X155/continuation.md}
+\S\S1--5 and \texttt{rounds/R22/strategy/REVIEW.md} \S\S3b, 5c--d
+from the repository root. For isolated exceptions and the smooth shell
+example see \texttt{M186/REVIEW.md} and \texttt{X167/REVIEW.md}.}
+\end{document}
