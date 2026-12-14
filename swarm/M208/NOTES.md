@@ -1,4 +1,4 @@
-STATUS 07:35 | now: 05 open only in H1b-core (smooth A across Γ, |M|=1) | since last: H1a proved (CoreActionRatio: Z_F-drift local extension at a curved point, B-transport, glue); check PASS; committed 1cadde6 | next: analyse H1b-core (return map), split into named lemmas, prove pieces; result.md
+STATUS 07:43 | now: 05 open only in H1b-dyn `exists_smooth_period` (pure ODE: smooth period near a periodic orbit) | since last: H1b-core derived from it (CoreActionPeriod); ρ/V lemmas moved to CoreActionNormal; check PASS | next: prove pieces of H1b-dyn (finite-order linear algebra, return time IFT, Bochner); result.md
 
 # M208 notes
 
@@ -15,8 +15,12 @@ Open lemmas (named, `sorry`), everything else proved from them:
   equals ρ off a 2-dim sweep (dimH), hence off Γ by continuity. Then the flow of -B carries the
   extension to every axis point, and local extensions glue by limits along Γᶜ.
 - **H1b** `CoreAction.exists_core_extension` — PROVED in `CoreActionExtend.lean` from:
-  - **H1b-core** `exists_core_pairing_extension` (open): Ã smooth near Γ, Ã = A(s) off Γ, and
-    2π|Ã| = L·F on Γ (one turn on the axis; |M| = 1).
+  - **H1b-core** `exists_core_pairing_extension` — PROVED in `CoreActionPeriod.lean` from
+    **H1b-dyn** `exists_smooth_period` (open, CoreActionOpen): near a periodic orbit c (least
+    period T₀) of smooth V with a V-invariant F noncritical somewhere on c, if all orbits off c
+    are periodic with continuous least period T, then T extends smoothly with T = T₀ on c.
+    Applied with V = (B+∇ρ×B)/F, orbits t ↦ Φ(t/A(s y)) y, T = 2π|A(s)|, c(t) = γ(t/F₀),
+    T₀ = L F₀; sign of A constant near the core (IVT).
   - **H1b-psi** `exists_label_function_extension` — PROVED in `CoreActionPrimitive.lean`, in
     general (no label hypothesis): f smooth off a closed C¹ curve with df extending smoothly
     extends smoothly. Mean value inequality on segments avoiding the curve (dense, since the bad
