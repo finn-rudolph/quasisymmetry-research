@@ -1,0 +1,66 @@
+diff --git a/lean-pressure/QS/Lib/PressureQuarticStageA.lean b/lean-pressure/QS/Lib/PressureQuarticStageA.lean
+index 7d6f826..70a82d0 100644
+--- a/lean-pressure/QS/Lib/PressureQuarticStageA.lean
++++ b/lean-pressure/QS/Lib/PressureQuarticStageA.lean
+@@ -16,9 +16,11 @@ open QS QS.Cert QS.PressureInput
+ 
+ noncomputable section
+ 
++-- The evaluation recurses deeper than the default `maxRecDepth` (512): "(kernel) deep recursion detected".
++set_option maxRecDepth 1000000 in
+ /-- **Stage `a4`.** The longitudinal correction of `beforeFree d 4 (shape d 3)` recomputed from the frozen operations
+ agrees with the literal `a4L`. Replay: `lean-pressure/cert/M213/StageA.lean`. -/
+-theorem a4_check : eqvO aStage a4L = true := sorry
++theorem a4_check : eqvO aStage a4L = true := by decide +kernel
+ 
+ end
+ 
+diff --git a/lean-pressure/QS/Lib/PressureQuarticStageB.lean b/lean-pressure/QS/Lib/PressureQuarticStageB.lean
+index 46ccd14..dd79e36 100644
+--- a/lean-pressure/QS/Lib/PressureQuarticStageB.lean
++++ b/lean-pressure/QS/Lib/PressureQuarticStageB.lean
+@@ -16,9 +16,11 @@ open QS QS.Cert QS.PressureInput
+ 
+ noncomputable section
+ 
++-- The evaluation recurses deeper than the default `maxRecDepth` (512): "(kernel) deep recursion detected".
++set_option maxRecDepth 1000000 in
+ /-- **Stage `b4`.** The Jacobian correction of `beforeFree d 4 (shape d 3)`, given `a4L`, agrees with the literal
+ `b4L`. Replay: `lean-pressure/cert/M213/StageB.lean`. -/
+-theorem b4_check : eqvO (bStage a4L) b4L = true := sorry
++theorem b4_check : eqvO (bStage a4L) b4L = true := by decide +kernel
+ 
+ end
+ 
+diff --git a/lean-pressure/QS/Lib/PressureQuarticStagePu.lean b/lean-pressure/QS/Lib/PressureQuarticStagePu.lean
+index a9e02da..ab809a8 100644
+--- a/lean-pressure/QS/Lib/PressureQuarticStagePu.lean
++++ b/lean-pressure/QS/Lib/PressureQuarticStagePu.lean
+@@ -16,8 +16,10 @@ open QS QS.Cert QS.PressureInput
+ 
+ noncomputable section
+ 
++-- The evaluation recurses deeper than the default `maxRecDepth` (512): "(kernel) deep recursion detected".
++set_option maxRecDepth 1000000 in
+ /-- **Stage `pu04`.** `[v⁴] Pu d F` computed from `F` modulo `u²` agrees with the literal `pu04L`. Replay: `lean-pressure/cert/M213/StagePu.lean`. -/
+-theorem pu_check : eqvO (puStage a4L b4L) pu04L = true := sorry
++theorem pu_check : eqvO (puStage a4L b4L) pu04L = true := by decide +kernel
+ 
+ end
+ 
+diff --git a/lean-pressure/QS/Lib/PressureQuarticStagePv.lean b/lean-pressure/QS/Lib/PressureQuarticStagePv.lean
+index bc0a82d..8a2ac69 100644
+--- a/lean-pressure/QS/Lib/PressureQuarticStagePv.lean
++++ b/lean-pressure/QS/Lib/PressureQuarticStagePv.lean
+@@ -16,8 +16,10 @@ open QS QS.Cert QS.PressureInput
+ 
+ noncomputable section
+ 
++-- The evaluation recurses deeper than the default `maxRecDepth` (512): "(kernel) deep recursion detected".
++set_option maxRecDepth 1000000 in
+ /-- **Stage `pv13`.** `[u v³] Pv d F` computed from `F` modulo `u³` agrees with the literal `pv13L`. Replay: `lean-pressure/cert/M213/StagePv.lean`. -/
+-theorem pv_check : eqvO (pvStage a4L b4L) pv13L = true := sorry
++theorem pv_check : eqvO (pvStage a4L b4L) pv13L = true := by decide +kernel
+ 
+ end
+ 
