@@ -1,20 +1,16 @@
-STATUS 10:42 | now: resumed; head trimmed (f15dad8: only PressureFastKey stays in lean-pressure; fast BF/TC/Row3+data+generator+controls in history at 122ebcb), check.sh PASS | since last: fastcmp/fastone read (node1911 same-node: fast 54 s user vs split 117-119, mono 90-94, fastone 39), M213 audit (rep_x3 uses all 9 M205 stages) | next: verify restore recipe + bench at head, result.md
+STATUS 10:49 | now: DONE (result.md final) | since last: cluster results integrated (same-node node1911/node2437: cap 4-32 GiB no effect; algorithm halves kernel work), M213 audit (all 9 M205 stages needed), head f15dad8 keeps only PressureFastKey, restore recipe tested on f15dad8, check.sh PASS | next: none
 
-## RESUME HERE (paused 09:27 for `fastcmp` 33061534-38 and `fastone` 33061750-52, node2318)
-- Lean work is complete and committed (cc4fb5c, 122ebcb); check.sh PASS at 122ebcb. result.md is written with the
-  fast-route cluster numbers marked **pending**.
-- When the results arrive (ORCH posts to swarm/M209/scratch/fastcmp, scratch/fastone, or rounds/R24/cluster_out):
-  aggregate with the awk one-liner used for mem2/paired (sum wall/user/sys, max RSS/anon per directory; rounds r1, r2),
-  check `host_*.txt` (one node, same CPU model).
-- What each answer changes:
-  - fast < split, coarse in user and wall on the node (expected ~0.5x split user): confirms the replacement
-    recommendation; fill the numbers into result.md "Measurements" and "When does more memory...".
-  - fast ≈ or < mono (16.7 GB) in wall: the better algorithm beats more memory; state it as the main answer.
-  - fastone < fast: more memory also buys speed for the fast route (fewer imports, no literal compares) -> recommend
-    fastone-style single check where ≥ 16 GB is available (cluster), keep the 2-check route for 5 GB workstations.
-    fastone ≥ fast: the 2-check split is the better use of memory.
-  - fast at 4 G slower than at 5/32 G: page-cache reclaim (cap effect); killed: resident need > 4 GB (TC 4.06 GB RSS).
-- Then: update result.md (remove "PAUSED"/"pending"), check.sh on the last commit, sync, return.
+## Continuation (10:33-) — done
+- Cluster: fastcmp (node1911: fast, split, coarse, mono, data; fast/split at 4, 5 GiB) and fastone (node1911 16 GiB,
+  node2437 16/32/32 GiB) read with ORCH's sacct copies (batch MaxRSS); tables in result.md §2.
+- M213 (990b93e): PressureQuarticChain.rep_x3 uses x2/tt/a/b/pu3/pv3/wx/pux/pvx checks and imports M205's final
+  module -> all of M205's chain stays; the fast route only duplicates degree three.
+- Head f15dad8: removed PressureFast{BF,TC,Row3}, PressureFastRow3Data (+ register row), gen/pressure_fast_tables.py,
+  QS/Tests/PressureFastControls; kept PressureFastKey (docstring pointer). Keyed Q2 controls moved to
+  bench/lean/FastKeyControls.lean (12 s user, exit 0 at head). Recipe bench/README.md (restore from 122ebcb, tested
+  on f15dad8: --check PASS, build PASS 163 s). check.sh PASS at f15dad8 (twice).
+- Stale .olean of the restored modules remain in this worktree's .lake (not in the glob; a cleanup command was
+  refused); check.sh passes with them.
 
 ## Setup facts
 - Cap: the agent runs inside a cgroup scope of swarm.slice, memory.max = 5 GiB, memory.swap.max = 0 (resident

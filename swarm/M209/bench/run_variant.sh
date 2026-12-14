@@ -4,8 +4,9 @@
 #   variant: split  (M205's nine stage modules and its final module, as built by `lake build`)
 #            coarse (swarm/M209/bench/lean/Coarse{A,B,C,Final}.lean: three heavy checks, M205's literals)
 #            mono   (swarm/M209/bench/lean/Mono.lean: the unsplit check, no literals)
-#            fast   (M205's X2 stage, which the fast route shares, then M209's PressureFast{Key,BF,TC,Row3})
-#            fastdata (M209's literal data module alone)
+#            fast   (M205's X2 stage, which the fast route shares, then M209's PressureFast{Key,BF,TC,Row3};
+#                    BF, TC, Row3 are not in the head after f15dad8: restore them from 122ebcb, bench/README.md)
+#            fastdata (M209's literal data module alone; restore as for fast)
 #            fastone (swarm/M209/bench/lean/FastOne.lean: the fast route in one check, no literals)
 #            data   (M205's literal data modules alone: the export cost)
 # Prerequisite: `cd lean-pressure && lake build QS.Lib.PressureInputRow3 QS.Lib.PressureFastRow3 QS.Lib.CertUnit QS.Lib.CertSum` (every import built; explicit targets). On the workstation set
