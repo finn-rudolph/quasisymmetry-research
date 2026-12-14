@@ -168,15 +168,15 @@ theorem exists_core_pairing_extension (hF : IsAngularFilling U Γ B p s I)
     exact hR.pairing_smooth.continuousOn.comp
       (hF.label.smooth.continuousOn.mono fun y hy => ⟨hNU hy.1, hy.2⟩)
       fun y hy => hsI y ⟨hNU hy.1, hy.2⟩
-  have horb : ∀ y ∈ N \ range c, 0 < 2 * Real.pi * |A (s y)| ∧ ∃ φ : ℝ → E3, φ 0 = y ∧
-      (∀ t, φ t ∈ N \ range c ∧ HasDerivAt φ (V (φ t)) t) ∧
-      ∀ t, φ t = y ↔ ∃ k : ℤ, t = k * (2 * Real.pi * |A (s y)|) := by
+  have horb : ∀ y ∈ N \ range c, 0 < 2 * Real.pi * |A (s y)| ∧ Φ (0 / A (s y)) y = y ∧
+      (∀ t, Φ (t / A (s y)) y ∈ N \ range c ∧
+        HasDerivAt (fun t => Φ (t / A (s y)) y) (V (Φ (t / A (s y)) y)) t) ∧
+      ∀ t, Φ (t / A (s y)) y = y ↔ ∃ k : ℤ, t = k * (2 * Real.pi * |A (s y)|) := by
     intro y hy
     rw [hrc] at hy
     obtain ⟨hyU, hys⟩ := hNoff y hy.1 hy.2
     have hA := hA0 y hy.1 hy.2
-    refine ⟨by positivity, fun t => Φ (t / A (s y)) y,
-      by show Φ (0 / A (s y)) y = y; rw [zero_div]; exact hR.action.zero y hyU, fun t => ?_,
+    refine ⟨by positivity, by rw [zero_div]; exact hR.action.zero y hyU, fun t => ?_,
       fun t => ?_⟩
     · have hmem := IsFreeCircleAction.mapsTo hR.action (t / A (s y)) hyU
       have hsΦ : s (Φ (t / A (s y)) y) = s y := hR.label_invariant y hyU _
@@ -208,11 +208,21 @@ theorem exists_core_pairing_extension (hF : IsAngularFilling U Γ B p s I)
         · refine ⟨k, ?_⟩
           rw [sub_zero, div_eq_iff hA, hk, abs_of_pos hpos]
           ring
+  -- orbits starting near the core stay near it
+  have hstab : ∀ W : Set E3, IsOpen W → range c ⊆ W → ∃ W' : Set E3, IsOpen W' ∧
+      range c ⊆ W' ∧ ∀ y ∈ W' ∩ N, y ∉ range c → ∀ t, Φ (t / A (s y)) y ∈ W := by
+    intro W hW hcW
+    rw [hrc] at hcW ⊢
+    obtain ⟨t₅, ht₅, hsub₅⟩ := hF.shrinking W hW hcW
+    refine ⟨interior (inside U Γ s t₅), isOpen_interior, (hF.enclosed t₅ ht₅).2,
+      fun y hy hyΓ t => hsub₅ (Or.inr ⟨IsFreeCircleAction.mapsTo hR.action _ ⟨hNU hy.2, hyΓ⟩, ?_⟩)⟩
+    rw [hR.label_invariant y ⟨hNU hy.2, hyΓ⟩]
+    exact ((interior_subset hy.1 : y ∈ inside U Γ s t₅).resolve_left hyΓ).2
   -- the smooth period
   obtain ⟨N', T', hN', hcN', hN'N, hT's, hT'T, hT'0⟩ := exists_smooth_period N V
-    (strengthSq B) (fun y => 2 * Real.pi * |A (s y)|) c (L * F₀) hNo (hVs.mono hNN₁)
-    ((Axial.contDiffOn_strengthSq hF).mono hNU) (mul_pos hγ.period_pos hF₀) hc hper hinj
-    (hrc ▸ hΓN) hFV hdF hTc horb
+    (strengthSq B) (fun y => 2 * Real.pi * |A (s y)|) (fun t y => Φ (t / A (s y)) y) c (L * F₀)
+    hNo (hVs.mono hNN₁) ((Axial.contDiffOn_strengthSq hF).mono hNU) (mul_pos hγ.period_pos hF₀)
+    hc hper hinj (hrc ▸ hΓN) hFV hdF hTc horb hstab
   -- the sign of the pairing near the core
   have hJ : (I ∩ Iio t₃).OrdConnected := hF.label.interval_connected.inter ordConnected_Iio
   have hAJ : ∀ t ∈ I ∩ Iio t₃, A t ≠ 0 := by
