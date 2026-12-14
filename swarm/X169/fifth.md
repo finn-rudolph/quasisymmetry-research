@@ -130,7 +130,7 @@ Here $R>0$ is still automatic by inner and tiny. Replace 5 by
 $J=7,6$ respectively, $u$ by $\sigma^{1/J}$, and prove the
 cost estimates through $J-1$. Nothing changes in (1) or in the
 linear and fixed-index arguments. In the finite projections,
-words of total cost below $J$ can use at most one infinite
+words of total cost below $J$ can use at most two factors from the infinite
 family of harmonics of cost three, since $J\le7$ and at cost
 six two such factors just give a subset of the same line
 (in fact the whole line, by taking opposite large indices).
