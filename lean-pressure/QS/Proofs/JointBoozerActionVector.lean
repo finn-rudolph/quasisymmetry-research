@@ -134,6 +134,16 @@ theorem angular_description_transfer (hF : FrameHyp V B s) (hcpt : IsCompact (le
     rw [e]
     exact chart_eq_add hX.1 hu₀ _
 
+/-- The field strength is invariant along the action vector `(N, M)` of a primitive phase
+(`F(Φ_v x) = F(x)` in 02). -/
+theorem strength_add_actionVector {X : ℝ × ℝ → E3} {M N : ℤ} {b : ℝ → ℝ}
+    (h : HasPrimitivePhase B X M N b) (u : ℝ × ℝ) (c : ℝ) :
+    ‖B (X (u + c • ((N : ℝ), (M : ℝ))))‖ = ‖B (X u)‖ := by
+  rw [h.2.2.2, h.2.2.2]
+  congr 1
+  simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
+  ring
+
 /-! ### Smooth orbit maps of a joint family -/
 
 /-- A joint family is a level map on `D × ℝ²`. -/

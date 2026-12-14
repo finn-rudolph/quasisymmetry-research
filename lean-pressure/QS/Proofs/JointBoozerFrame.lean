@@ -87,6 +87,41 @@ theorem inner_frameField {B : E3 → E3} {s : E3 → ℝ} {x : E3} (hB : B x ≠
   field_simp
   ring
 
+/-- The frame field is tangent to the level: `∇s · W(β, γ) = 0` (so `K s = 0` in 02). -/
+theorem inner_gradient_frameField {B : E3 → E3} {s : E3 → ℝ} {x : E3}
+    (hBn : inner ℝ (B x) (gradient s x) = 0) (β γ : ℝ) :
+    inner ℝ (gradient s x) (frameField B s β γ x) = 0 := by
+  unfold frameField
+  rw [inner_eq3] at hBn
+  simp only [inner_eq3, PiLp.smul_apply, PiLp.add_apply, smul_eq_mul, cross_apply0, cross_apply1,
+    cross_apply2, norm_sq_eq3]
+  linear_combination ((B x 0 ^ 2 + B x 1 ^ 2 + B x 2 ^ 2)⁻¹ * β) * hBn
+
+/-- `B × W(β, γ) = γ ∇s` (the identity `∇Ψ = B × K = a(s) ∇s` of 02). -/
+theorem cross_frameField {B : E3 → E3} {s : E3 → ℝ} {x : E3} (hB : B x ≠ 0)
+    (hBn : inner ℝ (B x) (gradient s x) = 0) (β γ : ℝ) :
+    cross (B x) (frameField B s β γ x) = γ • gradient s x := by
+  unfold frameField
+  have hb2 : (B x) 0 ^ 2 + (B x) 1 ^ 2 + (B x) 2 ^ 2 ≠ 0 := by
+    rw [← norm_sq_eq3]; exact pow_ne_zero 2 (norm_ne_zero_iff.2 hB)
+  have key := mul_inv_cancel₀ hb2
+  rw [inner_eq3] at hBn
+  apply ext3 <;>
+  simp only [PiLp.smul_apply, PiLp.add_apply, smul_eq_mul, cross_apply0, cross_apply1,
+    cross_apply2, norm_sq_eq3]
+  · linear_combination (γ * gradient s x 0) * key -
+      ((B x 0 ^ 2 + B x 1 ^ 2 + B x 2 ^ 2)⁻¹ * γ * B x 0) * hBn
+  · linear_combination (γ * gradient s x 1) * key -
+      ((B x 0 ^ 2 + B x 1 ^ 2 + B x 2 ^ 2)⁻¹ * γ * B x 1) * hBn
+  · linear_combination (γ * gradient s x 2) * key -
+      ((B x 0 ^ 2 + B x 1 ^ 2 + B x 2 ^ 2)⁻¹ * γ * B x 2) * hBn
+
+/-- `|B|² W(β, γ) = β B + γ ∇s × B` (the identity `F K = A B + a ∇s × B` of 02). -/
+theorem normSq_smul_frameField {B : E3 → E3} {s : E3 → ℝ} {x : E3} (hB : B x ≠ 0) (β γ : ℝ) :
+    ‖B x‖ ^ 2 • frameField B s β γ x = β • B x + γ • cross (gradient s x) (B x) := by
+  unfold frameField
+  rw [smul_smul, mul_inv_cancel₀ (pow_ne_zero 2 (norm_ne_zero_iff.2 hB)), one_smul]
+
 /-! ### Smoothness -/
 
 theorem contDiffAt_cross {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {f g : H → E3}

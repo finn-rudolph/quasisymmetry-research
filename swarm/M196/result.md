@@ -89,6 +89,11 @@ Mathlib. No later result (02 onwards) is used.
       `k₀ = ε₀(N₀, M₀)` for one primitive representation, then the same holds for every primitive
       representation `(X, M, N)` of the leaf with `k = ε(N, M)`, `ε = ±1`. This reduces the
       "Angular description" of 02, and its check in the witness, to a single chart per leaf.
+    * Frame identities (`JointBoozerFrame`): `inner_frameField` (`B·K = A`),
+      `cross_frameField` (`B × K = a ∇s`), `inner_gradient_frameField` (`K s = 0`),
+      `normSq_smul_frameField` (`F K = A B + a ∇s × B`), for `K = W(A, a)`.
+    * `strength_add_actionVector`: `|B|` is invariant along `(N, M)` in a chart with primitive
+      phase `(M, N)`.
     * `phase_change_pair`: the explicit pair `(M L₀₀ - N L₁₀, N L₁₁ - M L₀₁)` after a change.
     * `hasDerivAt_chartFlow`: in a chart, the flow of `W_a` is `u ↦ u + τP⁻¹a`. This is the action
       `Φ_v(X u) = X(u + v k)`.

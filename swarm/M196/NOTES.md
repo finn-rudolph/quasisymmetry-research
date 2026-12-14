@@ -1,4 +1,4 @@
-STATUS 04:29 | now: reusable lemmas for 02 | since last: LevelMap moved to JointBoozerFamily (sorry-free module); contDiffOn_orbit (smoothness of straight-line orbits of a joint family, for the action of 02); check PASS | next: final check, sync
+STATUS 04:30 | now: reusable lemmas for 02 | since last: frame identities B×K = a∇s, ∇s·K = 0, |B|²K = AB + a∇s×B; |B| invariant along (N,M); check PASS | next: final check, sync
 # M196 notes
 
 Plan (see result.md at the end):
