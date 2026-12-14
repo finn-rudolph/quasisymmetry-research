@@ -7,11 +7,13 @@ import QS.Lib.RowLiftRowN
 
 1. **Same statement.** `QS.RowLiftAlt.row_N` and `row_N_model` have exactly the types of M190's
    `QS.RowLift.row_N` and `row_N_model` (`rfl` by proof irrelevance; it fails to elaborate if the types differ).
-2. **Negative controls.** `#guard_msgs` requires that the kernel check evaluates to `false` for
+2. **Negative controls.** The kernel proves that the check evaluates to `false` for
    - one coefficient of `jet_Q2_4` changed by one (this jet occurs in one pair only, so the identity is false);
    - the multiplier `mult_N_20` dropped from the pair of `jet_Q2_3` (the identity is false);
-   - the bound of the substitution violated: the jet `jet_Q2_4` (degree 12 in `ki`) gets the shift 0, so
-     `ki = k⁻¹` cannot be cleared and `lauAllOk` fails before any product is formed. -/
+   - the jet `jet_Q2_4` (degree 12 in `ki`) given the shift 0: the substitution is still sound, but `ki` is
+     not cleared, so the sum does not cancel;
+   - the overflow bound violated (`S = 250`: digit `k` plus `S` reaches 256), where `lauAllOk` fails.
+   For the corrupted jet, `#guard_msgs` also requires the kernel's rejection of the false claim `= true`. -/
 
 open QS.Cert QS.RowLift QS.RowLiftAlt
 
@@ -70,20 +72,23 @@ noncomputable def badShiftSpecN : List ((ℕ × ℕ) × CPoly × CPoly) :=
    ((4, 0), mult_N_28, jet_N_0)]
 
 /-! The kernel proves that each corrupted check evaluates to `false` (a proof of `= false`, not only a failure
-to prove `= true`). The bounds of the corrupted jet and of the dropped multiplier still pass, so these two fail
-in the product sum itself. -/
+to prove `= true`). The bounds of the first three still pass, so they fail in the product sum itself. -/
 
-example : lauAllOk i_k i_ki i_nu i_ni lauS_N lauT_N badJetSpecN = true := by decide +kernel
+example : lauAllOk i_k i_nu lauS_N lauT_N badJetSpecN = true := by decide +kernel
 
 example : checkLaurent i_k i_ki i_nu i_ni lauS_N lauT_N badJetSpecN = false := by decide +kernel
 
-example : lauAllOk i_k i_ki i_nu i_ni lauS_N lauT_N dropSpecN = true := by decide +kernel
+example : lauAllOk i_k i_nu lauS_N lauT_N dropSpecN = true := by decide +kernel
 
 example : checkLaurent i_k i_ki i_nu i_ni lauS_N lauT_N dropSpecN = false := by decide +kernel
 
-example : lauAllOk i_k i_ki i_nu i_ni lauS_N lauT_N badShiftSpecN = false := by decide +kernel
+example : lauAllOk i_k i_nu lauS_N lauT_N badShiftSpecN = true := by decide +kernel
 
 example : checkLaurent i_k i_ki i_nu i_ni lauS_N lauT_N badShiftSpecN = false := by decide +kernel
+
+example : lauAllOk i_k i_nu 250 lauT_N spec_N = false := by decide +kernel
+
+example : checkLaurent i_k i_ki i_nu i_ni 250 lauT_N spec_N = false := by decide +kernel
 
 -- The false claim `= true` for the corrupted jet: `#guard_msgs` requires the kernel's rejection.
 /--

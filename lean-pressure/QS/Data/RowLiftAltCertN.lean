@@ -16,7 +16,7 @@ lean-pressure/QS/Data/RowLiftJetN.lean fc44d21a7b3a2ca426ee18387e9e48b562c0b8f4d
 lean-pressure/QS/Data/RowLiftJetQ2.lean c53947175e77a435fa4098e4477082f0c734173f6bb14332a696872f6898e844
 lean-pressure/QS/Data/RowLiftJetQ3.lean dc2eebd9e98e8f9009d25005bd516f197d0ac527ad4e957ca04719e4eeba6a8f
 lean-pressure/QS/Data/RowLiftCertN.lean f204a0905f1218ac207141697051bbdb1cab9ba814aa5cc9d02f28c9212d5e67
-lean-pressure/gen/rowlift_alt.py 7b6d9defba76c2da4c62f671ebf3aedd4f9f4e36ea61606114f4b2a10be36b8c -/
+lean-pressure/gen/rowlift_alt.py f867f96fb2adae4e204d83f33203fa20dc0be8eca39948b206ce82dca2502792 -/
 
 @[expose] public section
 
@@ -34,18 +34,18 @@ def lauT_N : ℕ := 2
 
 /-- The pairs of row `N`: (shifts of the multiplier, joined multipliers, jet). -/
 def spec_N : List ((ℕ × ℕ) × CPoly × CPoly) :=
-  [((4, 0), mult_N_0, jet_C43_0),
+  [((4, 2), mult_N_2 ++ mult_N_6 ++ mult_N_16 ++ mult_N_20, jet_Q2_3),
    ((0, 2), mult_N_1, jet_Q2_4),
-   ((4, 2), mult_N_2 ++ mult_N_6 ++ mult_N_16 ++ mult_N_20, jet_Q2_3),
+   ((4, 0), mult_N_0, jet_C43_0),
    ((4, 2), mult_N_3 ++ mult_N_7 ++ mult_N_14 ++ mult_N_19 ++ mult_N_23, jet_Q2_2),
    ((8, 2), mult_N_4 ++ mult_N_8 ++ mult_N_13 ++ mult_N_18 ++ mult_N_22, jet_Q2_1),
    ((8, 2), mult_N_5 ++ mult_N_9 ++ mult_N_11 ++ mult_N_17 ++ mult_N_21, jet_Q2_0),
    ((6, 1), mult_N_10 ++ mult_N_27, jet_C_1),
-   ((6, 1), mult_N_12 ++ mult_N_26, jet_C_0),
    ((2, 1), mult_N_15, jet_C_2),
+   ((4, 0), mult_N_28, jet_N_0),
    ((2, 0), mult_N_24, jet_M_1),
    ((2, 0), mult_N_25, jet_M_0),
-   ((4, 0), mult_N_28, jet_N_0)]
+   ((6, 1), mult_N_12 ++ mult_N_26, jet_C_0)]
 
 end
 

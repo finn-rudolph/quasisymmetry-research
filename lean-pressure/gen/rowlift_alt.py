@@ -100,15 +100,12 @@ def addto(acc, d):
 
 def elim_code(ui, uj, S, m):
     b = m // uj % 256
-    return (m - b * uj) + max(S - b, 0) * ui
+    c = b - max(b - S, 0)  # min (b, S), as Nat.sub b (Nat.sub b S)
+    return (m - c * uj) + (S - c) * ui
 
 
 def elim_p(ui, uj, S, p):
     return [(c, elim_code(ui, uj, S, m)) for c, m in p]
-
-
-def elim_ok(ui, uj, S, p):
-    return all(m // uj % 256 <= S and m // ui % 256 + S < 256 for _, m in p)
 
 
 def insert_sort(p):
@@ -128,6 +125,46 @@ def insert_sort(p):
         else:
             res.insert(i, (c, m))
     return res, steps
+
+
+def sum_all_cost(prods):
+    """Steps of `sumAll` (balanced rounds of `pairUp`, merge cost |xs| + |ys|) on the products in this order."""
+    ps, cost = list(prods), 0
+    while len(ps) > 1:
+        nxt = []
+        for i in range(0, len(ps) - 1, 2):
+            a, b = ps[i], ps[i + 1]
+            cost += len(a) + len(b)
+            s = dict(b)
+            for m, c in a.items():
+                s[m] = s.get(m, 0) + c
+                if s[m] == 0:
+                    del s[m]
+            nxt.append(s)
+        if len(ps) % 2:
+            nxt.append(ps[-1])
+        ps = nxt
+    assert not ps or not ps[0]
+    return cost
+
+
+def best_order(prods):
+    """Deterministic local search over swaps for the order of the pairs with the cheapest final `sumAll`."""
+    order = list(range(len(prods)))
+    cost = sum_all_cost([prods[i] for i in order])
+    first = cost
+    while True:
+        best = None
+        for i in range(len(order)):
+            for j in range(i + 1, len(order)):
+                o = order[:]
+                o[i], o[j] = o[j], o[i]
+                c = sum_all_cost([prods[k] for k in o])
+                if c < cost and (best is None or c < best[0]):
+                    best = (c, o)
+        if best is None:
+            return order, first, cost
+        cost, order = best
 
 
 def main():
@@ -182,19 +219,23 @@ def main():
     def lau(a, b, p):
         return elim_p(unu, uni, b, elim_p(uk, uki, a, p))
 
-    def lau_ok(a, b, p):
-        return elim_ok(uk, uki, a, p) and elim_ok(unu, uni, b, elim_p(uk, uki, a, p))
+    def lau_bound(p):
+        """`lauBound ik inu S T (orAll p)`."""
+        o = orall(p)
+        return digit(o, ik) + S < 256 and digit(o, inu) + T < 256
 
-    acc, nprod, nsort, rows = {}, 0, 0, []
+    acc, nprod, nsort, rows, prods = {}, 0, 0, [], []
     for j, ms in groups.items():
         a, b = shifts[j]
         M = [t for m in ms for t in polys[m]]
         J = polys[j]
-        assert a <= S and b <= T and lau_ok(a, b, M) and lau_ok(S - a, T - b, J)
+        assert a <= S and b <= T and lau_bound(M) and lau_bound(J)
         q = lau(a, b, M)
         p, steps = insert_sort(lau(S - a, T - b, J))
         assert all(p[i][1] < p[i + 1][1] for i in range(len(p) - 1))
-        addto(acc, mul(q, p))
+        prod = {m: c for m, c in mul(q, p).items() if c}
+        prods.append(prod)
+        addto(acc, prod)
         nprod += len(q) * len(p)
         nsort += steps
         rows.append((j, ms, a, b, len(M), len(J), len(p), steps))
@@ -203,6 +244,11 @@ def main():
     assert all(c == 0 for c in acc.values()), "the Laurent identity fails"
     print(f"Laurent: {len(groups)} pairs, {nprod} product terms, {nsort} insertion steps, identity holds "
           f"without guards ({sum(1 for c in acc.values() if c == 0)} output monomials cancel)")
+    order, c0, c1 = best_order(prods)
+    print(f"final sumAll merge steps: natural order {c0}, best order {c1}: "
+          + " ".join(rows[i][0] for i in order))
+    if "--natural" not in sys.argv:
+        rows = [rows[i] for i in order]
     t2 = time.time()
     print(f"emulation {t2 - t1:.1f} s")
     if not emit:
@@ -257,7 +303,7 @@ def main():
         f"theorem row_N {{A : Type*}} [CommRing A] (x : ℕ → A) (δ : Derivation ℤ A A)\n    {hyps}\n"
         "    (hk : x i_k * x i_ki = 1) (hn : x i_nu * x i_ni = 1) :\n"
         f"    {lhs} = 0 := by\n"
-        "  have h := checkLaurent_sound x spec_N sumL_N (by decide) (by decide) hk hn\n"
+        "  have h := checkLaurent_sound x (by decide) (by decide) (by decide) (by decide) hk hn spec_N sumL_N\n"
         "  simp only [spec_N, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, eval_append] at h\n"
         "  simp only [" + ", ".join(f"eval_{b} x δ hrate hconst" for b in steps_used) + "] at h\n"
         "  linear_combination h\n\n"

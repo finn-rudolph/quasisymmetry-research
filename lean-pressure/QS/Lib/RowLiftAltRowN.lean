@@ -59,7 +59,7 @@ theorem row_N {A : Type*} [CommRing A] (x : ℕ → A) (δ : Derivation ℤ A A)
       eval x mult_N_26 * eval x jet_C_0 +
       eval x mult_N_27 * δ (eval x jet_C_0) +
       eval x mult_N_28 * eval x jet_N_0 = 0 := by
-  have h := checkLaurent_sound x spec_N sumL_N (by decide) (by decide) hk hn
+  have h := checkLaurent_sound x (by decide) (by decide) (by decide) (by decide) hk hn spec_N sumL_N
   simp only [spec_N, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, eval_append] at h
   simp only [eval_jet_C_1 x δ hrate hconst, eval_jet_C_2 x δ hrate hconst, eval_jet_M_1 x δ hrate hconst, eval_jet_Q2_1 x δ hrate hconst, eval_jet_Q2_2 x δ hrate hconst, eval_jet_Q2_3 x δ hrate hconst, eval_jet_Q2_4 x δ hrate hconst] at h
   linear_combination h
