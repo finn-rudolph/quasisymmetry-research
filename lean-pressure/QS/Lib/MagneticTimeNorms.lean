@@ -20,7 +20,8 @@ The intended instance is `N r f = Σ_{|β| ≤ 6} ‖∂^β f‖_{L²(Q(x₀, r)
 Then the algebra and supremum bounds follow from the one-dimensional bound
 `|h| ≤ |mean h| + ∫|h'|` iterated in three coordinates, and the div–curl estimate from
 `‖Dw‖₂² = ‖div w‖₂² + ‖curl w‖₂²` for `w = χ ∂^β v` with a cutoff `χ`, `|Dχ| ≤ C/δ`.
-`exists_normScale` states this; it is the open analysis input. -/
+`exists_normScale` states this; it is the open analysis input. The `L²` identity behind the div–curl
+field is proved in `QS/Lib/MagneticTimeDivCurl.lean` (`integral_divCurl`). -/
 
 public section
 
