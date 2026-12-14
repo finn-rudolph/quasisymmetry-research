@@ -89,7 +89,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–08 and 31. Witnesses 01–08, 10, 11, 31–38, 39 (one), 40, 41 (two) and 43 proved.
   Ordinary check PASS, 10,718 declarations on 1e869e3. Six-kernel checks
-  passed 01–08, 31 and twenty-one witnesses (39–40 pending). See their evidence files.
+  passed 01–08, 31 and all twenty-three proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -265,7 +265,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   files frozen in the main checkout. 22-file blind packet identical. The
   signed quartic example needs M236. See REVIEW on the order 36 to
   37–39 to 40 and on sign. Combined with M231 and M235 at 1e869e3,
-  job 33089303 passed. Merged 5a4c12a.
+  job 33089303 passed. Merged 5a4c12a. Two witness replays passed
+  in job 33091143.
 
 - M233 started 2026-12-14 14:13 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. the binormal slice without the mixed cubic. Prove the periodic and physical implications of 15, including a flat minimum.
 

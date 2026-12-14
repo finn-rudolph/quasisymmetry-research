@@ -126,3 +126,4 @@ report).
 | 12-14 15:22 | ORCH/replayX185 | SUB | 33091143 | 1e869e3, four cores and 32 GiB on mit_preemptable, 2 h. |
 | 12-14 15:28 | ORCH/checkM230 | REQ | - | Verify the trace identity and field calculus for 09 with all reviewed pressure statements at 98e9ad5. |
 | 12-14 15:28 | ORCH/checkM230 | SUB | 33091768 | 98e9ad5, eight cores and 32 GiB on mit_preemptable, 1 h. |
+| 12-14 15:38 | ORCH/replayX185 | OUT | 33091143 | COMPLETED (exit 0:0) on mit_preemptable, node1397, 4 cores, 32G; start 12-14 15:25, end 12-14 15:34, elapsed 564 s (limit 02:00:00); no restart; batch step peak 5.9 GB. No gen_solve output in the log; it ends: `All six kernels accepted X185 1e869e3aedc024abf568d1946d70a5d5461982d1.`; shell_job rc=0. Logs `rounds/R24/cluster_out/ORCH_replayX185/replayX185_33091143.txt`. All six kernels accepted the zero speed example for 39 and the example for 40. The separate quartic test in 39 remains open. |
