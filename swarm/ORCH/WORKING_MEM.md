@@ -89,7 +89,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–08 and 31. Witnesses 01–08, 10, 11, 31–38, 41 (two) and 43 proved.
   Ordinary check PASS, 9,291 declarations on 5ec1852. Six-kernel checks
-  passed 01–08, 31 and seventeen witnesses (31 and 36–38 pending). See their evidence files.
+  passed 01–08, 31 and all twenty-one proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -237,7 +237,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - X184 statements 36–38, definitions and witnesses faithful at 177ece8.
   Identical blind packet. Seven files frozen. M228 already merged
   supplies all four chart lemmas for 37 and 38. See review at the end
-  for a possible simplification of 36. Merged with M223 at 5039578.
+  for a possible simplification of 36. Merged with M223 at 5039578. Six kernels passed 31 and 36–38 witnesses in job 33085250.
 
 - M226 derived 16 from 08 and open 12–15 at 209f956. Merged 4df0d52 with M228.
 

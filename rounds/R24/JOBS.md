@@ -114,3 +114,4 @@ report).
 | 12-14 14:09 | ORCH/replayM223 | SUB | 33085250 | 5ec1852, four cores and 32 GiB on mit_preemptable, 2 h. |
 | 12-14 14:13 | ORCH/checkM225 | REQ | - | Verify the physical disk reduction for 12 and the vanishing bracket for 09 together at 942df3d. |
 | 12-14 14:13 | ORCH/checkM225 | SUB | 33085634 | 942df3d, eight cores and 32 GiB on mit_preemptable, 1 h. |
+| 12-14 14:23 | ORCH/replayM223 | OUT | 33085250 | COMPLETED (exit 0:0) on mit_preemptable, node2310, 4 cores, 32G; start 12-14 14:14, end 12-14 14:22, elapsed 490 s (limit 02:00:00); no restart; batch step peak 9.5 GB. No gen_solve output in the log; it ends: `All six kernels accepted M223 5ec1852b8a5b5cd6fa8b88f0aa93f5748c53dfb9.`; shell_job rc=0. Logs `rounds/R24/cluster_out/ORCH_replayM223/replayM223_33085250.txt`. All six kernels accepted the witness of 31 and the three witnesses of 36–38. |
