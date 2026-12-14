@@ -6,6 +6,7 @@
 #            mono   (swarm/M209/bench/lean/Mono.lean: the unsplit check, no literals)
 #            fast   (M205's X2 stage, which the fast route shares, then M209's PressureFast{Key,BF,TC,Row3})
 #            fastdata (M209's literal data module alone)
+#            fastone (swarm/M209/bench/lean/FastOne.lean: the fast route in one check, no literals)
 #            data   (M205's literal data modules alone: the export cost)
 # Prerequisite: `cd lean-pressure && lake build QS` (every import built). On the workstation set
 # LEANCMD="../swarm/sw lean-pressure <ID> lake env lean" (default: `lake env lean`). Every file is elaborated with
@@ -24,6 +25,7 @@ case $variant in
   mono) files="../swarm/M209/bench/lean/Mono.lean" ;;
   fast) files="QS/Lib/PressureInputRow3X2.lean QS/Lib/PressureFastKey.lean QS/Lib/PressureFastBF.lean QS/Lib/PressureFastTC.lean QS/Lib/PressureFastRow3.lean" ;;
   fastdata) files="QS/Data/PressureFastRow3Data.lean" ;;
+  fastone) files="../swarm/M209/bench/lean/FastOne.lean" ;;
   data) files="QS/Data/PressureInputRow3Data.lean QS/Data/PressureInputRow3DataW.lean QS/Data/PressureInputRow3DataX.lean" ;;
   *) echo "unknown variant $variant"; exit 2 ;;
 esac

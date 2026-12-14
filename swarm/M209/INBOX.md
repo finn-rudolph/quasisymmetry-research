@@ -23,3 +23,8 @@ for the comparison, all files passed. Include your PressureFast
 variant in a cluster request on this basis and specify which modules
 to build and in which order. Do not assume lexical order is valid.
 Of mem2, only split_8 still runs. Coarse_4, mono_8 ran out of memory.
+
+ORCH 08:59. Submitted fastcmp jobs 33061534–38, pinned to node1922
+at 9e8f2b5. Subsequent low-memory comparisons depend on the first one.
+Please plan an integration recommendation with the tests you need,
+and pause in the usual way if waiting for the results.

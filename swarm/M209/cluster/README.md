@@ -94,3 +94,21 @@ Compared with job 1, these differ only in the cap.
 (which needs 16 GB), peak RSS ≤ 4.1 GB (anon ≤ 3.3 GB). At 4 G, `fast` may lose some time to page-cache reclaim in
 `PressureFastTC` (RSS 4.06 GB with the `.olean` maps); a kill there means its resident need is above 4 GB.
 `summary_*.txt` and `host_*.txt` (node, CPU model) per directory. Strip user names and home paths.
+
+## Request `fastone`: does more memory make the fast route faster too?
+
+**Question.** `fast` (two heavy checks at literal checkpoints `w3`, `tc3`, plus M205's `x2` and BF literals) fits
+4-5 GB. `swarm/M209/bench/lean/FastOne.lean` is the same algorithm in **one** kernel evaluation from `pilotIns 3`,
+no literal at all (also the shape of degree 2 is recomputed), with complete glue `c32_fastone`, `q3_fastone`
+(compiled locally with the check as a hypothesis, exit 0; the evaluation itself not run locally: expected 6-9 GB).
+
+**Jobs.** If possible on the node of `fastcmp` job 1 (`--nodelist`), after it; else one node of the faster class for
+all three: `fastone` at `--mem=16G` and `--mem=32G`, and `fastone` at `--mem=32G` again (noise), each
+`--cpus-per-task=2`, time limit 30 min:
+
+    export LEAN_NUM_THREADS=2
+    swarm/M209/bench/run_variant.sh fastone ../out/M209/fastone/fastone_<cap>G[r]
+
+**Meaning.** Compare with `fast` and `mono` of `fastcmp` job 1 (same node): `fastone` faster than `fast` means more
+memory buys speed also for the fast algorithm (fewer imports, no literal comparisons, `W` shared in one cache);
+slower or equal means the two-check split is the better use of memory. A kill at 16 G gives its resident need.
