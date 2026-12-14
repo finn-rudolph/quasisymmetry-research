@@ -4,6 +4,7 @@ public import QS.Proofs.ZeroMomentCore
 import QS.Proofs.ZeroMomentFields
 import QS.Proofs.ZeroMomentPeriodic
 import QS.Proofs.ZeroMomentPhysics
+import QS.Proofs.ZeroMomentCurrents
 import QS.Proofs.ZeroMomentBracket
 import QS.Proofs.ZeroMomentFrame
 import QS.Proofs.ZeroMomentFrenet

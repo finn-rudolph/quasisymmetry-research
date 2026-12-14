@@ -12,8 +12,9 @@ one-turn magnetic parametrization `η` of the core (`IsAxisParam`) and the core 
 `V = T × D_T T` (`= kL` on `Γ`), `W = N/k` (`normalField` spatially), `ν = 1/w`.
 
 * `trace_core`: X156 (3) on `Γ`, `4E' = Vλ` along `η` for `E = x² + y² + w/4`.
-* `first_transport`: `T(V(Vλ))` vanishes on `Γ` (X156 lines 114–119).
-* `second_transport`: `T(W(Vλ)) = m' V(Vλ)` along `η` for `m' = 2y/w`, i.e. `T(Z(Vλ)) = 0`.
+* `transport_second_order`: `T(Vλ) = O₂`, i.e. `d(B(Vλ)) = 0` on `Γ`. From it
+  `ZeroMomentCurrents` proves `first_transport` (`T(V(Vλ)) = 0`) and `second_transport`
+  (`T(Z(Vλ)) = 0`) with the brackets `[B, V] = 0` and `[B, W] = -2B + (2y/w)V` on `Γ`.
 * (`exists_quartic` is proved in `ZeroMomentQuartic` from the two jet lemmas of
   `ZeroMomentJets`.)
 * `first_moment`, `second_moment`: the two equations X156 (8), from (4), (6), (7). -/
@@ -34,18 +35,11 @@ theorem trace_core (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) {η : �
     4 * deriv (fun l => Moments.r (xf η) (yf η lam) l + wf η l / 4) l =
       Moments.Vlambda B (η l) := sorry
 
-/-- `T(V(Vλ)) = 0` on the core: `[T, V] = O₂` and `T(Vλ) = O₂`. Open. -/
-theorem first_transport (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) :
-    ∀ x ∈ Γ, fderiv ℝ (fun z => fderiv ℝ (Moments.Vlambda B) z (Moments.V B z)) x (B x) = 0 :=
-  sorry
-
-/-- `T(W(Vλ)) = m' V(Vλ)` on the core for `m' = 2νy`, i.e. `T(Z(Vλ)) = 0` for `Z = W - mV`:
-`[T, Z] = -T` and `T(Vλ) = O₂` there. Open. -/
-theorem second_transport (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) {η : ℝ → E3} {P : ℝ}
-    (hη : IsAxisParam Γ B η P) {lam : ℝ} (hlam : ∀ x ∈ Γ, parallelCurrentCoeff B x = lam)
-    (l : ℝ) :
-    fderiv ℝ (fun z => fderiv ℝ (Moments.Vlambda B) z (normalField B z)) (η l) (B (η l)) =
-      2 * yf η lam l / wf η l * fderiv ℝ (Moments.Vlambda B) (η l) (Moments.V B (η l)) := sorry
+/-- `T(Vλ) = O₂`: the derivative of `B(Vλ)` vanishes on the core (X156 lines 103–106,
+`T(Vλ) = [T, V]λ + V(Tλ)` with `[T, V] = O₂` and `Tλ = O₃`). Open: it needs the second-order
+transverse jet of `B` on the core (X156 (2)). -/
+theorem transport_second_order (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) :
+    ∀ x ∈ Γ, fderiv ℝ (fun z => fderiv ℝ (Moments.Vlambda B) z (B z)) x = 0 := sorry
 
 /-- X156 (8), first row: `4(VE)' = V²λ + VΔξ`, `VE = -2S'` and (7). Open. -/
 theorem first_moment (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) {η : ℝ → E3} {P : ℝ}
