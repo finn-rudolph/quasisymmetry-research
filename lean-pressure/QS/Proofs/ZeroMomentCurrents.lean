@@ -13,10 +13,10 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Mul
 
 /-! Transport of `V(Vλ)` and `W(Vλ)` along the core (lane M216, companion 09; X156 lines
-107–119).
+114–119).
 
 By the commutator identity, `B(X g) = X(B g) + g'([B, X])` for `g = Vλ`. On the core
-`d(B g) = 0` (`transport_second_order`), `[B, V] = 0` and `[B, W] = -2B + (2y/w) V` with
+`d(B g) = 0` (`transport_second_order`), `[B, V] = 0` (`bracket_binormal`) and `[B, W] = -2B + (2y/w) V` with
 `W = N/k` (`bracket_normal`, from `frame_core` and the Frenet equations), and `B g = 0`
 (`binormal_transport`). Hence `T(V(Vλ)) = 0` and `T(W(Vλ)) = (2y/w) V(Vλ)`. -/
 

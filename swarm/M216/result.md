@@ -30,9 +30,21 @@ The named open lemmas, what each needs, and where it is used:
 2. `QS.ZeroMoment.bracket_second_order`: `[T, V] = O₂`, stated as
    `fderiv (fun z => DV(z)·T(z) − DT(z)·V(z)) x = 0` for `x ∈ Γ` (`T = B/|B|`, `V = T × D_T T`).
    The bracket's value on Γ is proved (`bracket_tangent`); only its first derivative is open.
-   - **Needs:** X156 line 66, "the frame gives `[T, V] = O₂`". That is the matrix
-     `(−x, −τ; λ−τ, x)` of `DT` on span{N, L} (proved on Γ as `frame_core`), holding in the tube
-     with an O₂ error, using the tube Frenet frame. So it needs the second-order jet of `B` on Γ.
+   - **Needs:** X156 line 75, "the frame gives `[T, V] = O₂`". I checked that this needs
+     less than the second-order frame (2). Put `f = log|B|`, `ξ = Tf`, `κ = D_T T` and
+     `ρ = κ − ∇f`. Then in U there is an exact identity
+     `[T, V] = T × ∇ξ + ξ (T × ∇f) + T × ∇_T ρ − DT(T × ρ)`.
+     It follows from:
+     - `DV·T = T × ∇_T κ`;
+     - Hessian symmetry `∇²f(T, u) = uξ − ⟨∇f, DT u⟩`;
+     - `div T = −ξ` (from `div B = 0`) and `⟨T, DT u⟩ = 0`;
+     - the 2D identity `⟨g, AJe⟩ − ⟨e, AJg⟩ = −tr(A)⟨Jg, e⟩` on `T^⊥`, where `J = T × ·`.
+
+     Force balance gives `ρ = ∇p/|B|² − ξT`. 06 gives `|BF|, ‖∇p‖ ≤ C·dist³`, so `ξ` and
+     `ρ` are O₃ by `fderiv_fderiv_zero_of_cubic` (vector form for `∇p`). Every term of the
+     identity is then O₂. Formalizing it needs three more tools: the cross-product rule for
+     fields, Hessian symmetry of a gradient field, and the vector cubic lemma. I estimate
+     about 400 lines; it did not fit in the time.
    - **Used in:** `transport_second_order` (`T(Vλ) = O₂`, now proved in
      `ZeroMomentSecondOrder`). That gives `first_transport` and `second_transport`
      (`ZeroMomentCurrents`), hence `exists_first_current` (α constant) and
@@ -122,5 +134,8 @@ None.
     give directional-derivative words, their commutation, the one-linear-factor Leibniz
     rule, and `D⁴Ψ(v⁴) = ∂_v⁴Ψ`. They avoid the missing Mathlib symmetry of higher
     derivatives of C^∞ maps.
-- Lemmas 1–4 all need the second-order transverse jet of `B` on Γ (X156 (2)), which
-  nothing in 01–08 supplies. That is the main remaining formalization cost.
+- Lemmas 1, 3 and 4 need the second-order transverse jet of `B` on Γ (X156 (2)), which
+  nothing in 01–08 supplies. That is the main remaining formalization cost. Lemma 2 needs only
+  the first-order identities above and 06's cubic bounds.
+- `fderiv_fderiv_zero_of_cubic` (`ZeroMomentSecondOrder`) is general: a smooth function with
+  `|f y| ≤ C‖y − x‖³` near `x` has zero first and second derivatives at `x`.

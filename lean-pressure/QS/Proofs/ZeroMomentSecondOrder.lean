@@ -17,7 +17,7 @@ import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.LHopital
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
-/-! `T(Vλ) = O₂` on the core (lane M216, companion 09; X156 lines 103–106).
+/-! `T(Vλ) = O₂` on the core (lane M216, companion 09; X156 lines 111–113).
 
 `T(Vλ) = [T, V]λ + V(Tλ)` by the commutator identity. On the core:
 * `Tλ = O₃`: 06 bounds `|Bλ|` by `C·dist³`, so `Tλ` and its first two derivatives vanish there

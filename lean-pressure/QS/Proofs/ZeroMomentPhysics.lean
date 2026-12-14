@@ -35,7 +35,7 @@ theorem trace_core (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) {η : �
     4 * deriv (fun l => Moments.r (xf η) (yf η lam) l + wf η l / 4) l =
       Moments.Vlambda B (η l) := sorry
 
-/-- `[T, V] = O₂` (X156 line 66, "the frame gives `[T, V] = O₂`"): the first derivative of the
+/-- `[T, V] = O₂` (X156 line 75, "the frame gives `[T, V] = O₂`"): the first derivative of the
 bracket `[T, V] = DV·T - DT·V` vanishes on the core. Its value there is zero
 (`bracket_tangent`). Open: it needs the frame matrix `DT|_{N,L}` of `frame_core` in the tube
 to first transverse order, i.e. the second-order jet of `B` on the core. -/

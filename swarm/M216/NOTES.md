@@ -1,4 +1,4 @@
-STATUS 12:42 | now: check of the split | since last: T(Vλ)=O₂ proved from [T,V]=O₂ (bracket_second_order, open) + Tλ=O₃ (cubic bound ⇒ zero 2-jet) in ZeroMomentSecondOrder | next: commit, sync, final result.md
+STATUS 12:55 | now: final write-up | since last: open lemma now [T,V]=O₂ (bracket_second_order); check PASS (96d2834); found exact tube identity for [T,V] (needs only first-order facts + cubic bounds), recorded in result.md | next: final check, commit, sync
 # M216 notes
 
 Target: `QS.ZeroHessianMoments.proof` in `lean-pressure/QS/Proofs/ZeroHessianMoments.lean` (assembly).
@@ -37,3 +37,5 @@ Log:
 - 12:27 commit 92b991e: jet transport proved; exists_quartic sorry-free (5 sorries).
 - 12:31 ZeroMomentCurrents: first/second_transport from transport_second_order (4 sorries).
 - 12:40 commit eb591cb: check PASS, 4 sorries. Then ZeroMomentSecondOrder: open lemma now [T,V]=O₂.
+- 12:50 commit 96d2834: check PASS; 4 sorries: trace_core, bracket_second_order, first_moment, second_moment.
+- 12:55 [T,V] = T×∇ξ + ξ(T×∇f) + T×∇_Tρ − DT(T×ρ) exactly (ρ = κ − ∇f); not formalized (≈400 lines).
