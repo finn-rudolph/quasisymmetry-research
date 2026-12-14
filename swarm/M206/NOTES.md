@@ -1,4 +1,4 @@
-STATUS 07:21 | now: all three witnesses (02, 03, 04) PROVED, no sorry, check.sh PASS at 51c6a0e | since last: RotationExample{Action,Orbit,Fillings,Poloidal} | next: HasCoreData/orbit products of the rotation for later witnesses (06, 05)
+STATUS 07:31 | now: DONE, all three witnesses (02, 03, 04) PROVED, no sorry, no GAP, check.sh PASS at 29b46c5, result.md written | since last: hasCoreData_rot_smul (F₀ = μ², A₀ = μ), 41 fit test | next: none
 
 # M206 notes
 
@@ -19,6 +19,11 @@ Assignment: prove `QS.RegularAngularAction_witness`, `QS.AngularDefect_witness`,
   `gdenom/ρ³`, rows `(-κ/4, 0)`, `(0, -1)`, phase `(1, 0)`), `regular_poloidal`.
 - Axioms of the three `X.proof`: propext, Classical.choice, Quot.sound.
 
+- `RotationExampleCore` (fa8d11c, 29b46c5): `hasCoreData_rot_smul` / `hasCoreData_rot`,
+  `hasCoreProducts_rot`, `hasCoreProducts_varying_sub`; fit to 05/06/07/41 conjuncts typechecked in
+  `QS/Tests/RotationExampleInterfaces.lean`.
+
 ## Checks
 - `swarm/sw lean-pressure M206 check.sh` at 51c6a0e: PASS, 115 rows, 86 frozen, 0 forbidden, 4121 decls.
+- Again at 29b46c5 (final): PASS, 287 files, 0 forbidden, 4145 decls; output in `check.txt`.
 - `#print axioms` via `lean-pressure/scratch/M206.lean` (not in git).
