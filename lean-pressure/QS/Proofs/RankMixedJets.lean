@@ -1,6 +1,7 @@
 module
 
 public import QS.Defs.RankOneRows
+public import QS.Data.RankMixedRowData
 
 /-! M232. The state variables and the undivided equations of companion 14
 (`statements/BinormalMixedRigidity.md`, "To specify the reduction"; X157/lcurve (1); X177/result §14).
@@ -10,11 +11,16 @@ For data `d` in L: `w = k²`, `x = Dk/k`, `y = τ - I`, `m = -s`, `G = x² + y²
 and `Q = 4 DE + 2 e w m`, which is `R₂₁` in L with `e ≠ 0` (`RankMixedRows.row21_eq`).
 All are functions of arclength; `D` is `deriv`, meaningful on the open set of the hypotheses.
 
-The two open steps of 14 are recorded here as propositions with exact hypotheses:
-* `Row32Identity`: the identity of X177/result §14 (checked on free jets by X157/lpole.py `energy`)
-  expressing the actual row `R₃₂` of `QS.RankOne.Data.row` through `Da - φ`, `Q` and `DQ`;
-* `NoMovingArc`: X157/lproject, lsurface and lcurve ("This rules out even one moving arc"), on an open
-  interval where `Dk` never vanishes, with the actual rows of 14. -/
+The open steps of 14 are recorded here as propositions with exact hypotheses:
+* `Row32Identity` (exact computation): the identity of X177/result §14 (X157/lpole.py `energy`) expressing the
+  actual row `R₃₂` of `QS.RankOne.Data.row` through `Da - φ`, `Q` and `DQ`, after `R₂₀ = 0`;
+* `ReducedRows` (exact computation): `Df₂`, `R₃₁`, `R₄₂`, `R₄₃` after `R₂₀ = R₃₀ = 0` are the generated
+  polynomials of `QS.Data.RankMixedRowData` in the state jets;
+* `MovingArcAlgebra` (X157/lproject, lsurface, lcurve): no open arc with `Dk ≠ 0` carries the undivided
+  equations and the reduced rows. It mentions no row of `RankOneRows`.
+`NoMovingArc`, the form used in the proof of 14, follows from these and 12 (`RankMixedMoving`).
+Both exact computations are checked on free jets by `lean-pressure/gen/rank_mixed_rows.py --check`, an
+independent transcription of `RankOneRows` and `RankOneSources`. -/
 
 @[expose] public section
 
@@ -70,6 +76,42 @@ def Row32Identity : Prop :=
     (∀ l ∈ J, d.row 2 0 l = 0) →
     ∀ l ∈ J, d.row 3 2 l + 4 * (deriv (a d) l - φ d l) + 2 * d.c.I * deriv (Q d) l +
       (2 * y d l * deriv (Q d) l - (2 * x d l * y d l - deriv (y d) l) * Q d l) / 3 = 0
+
+/-- The `i`-th derivative of `x` at `l`. -/
+def xj (l : ℝ) (i : ℕ) : ℝ := deriv^[i] (x d) l
+
+/-- The `i`-th derivative of `y` at `l`. -/
+def yj (l : ℝ) (i : ℕ) : ℝ := deriv^[i] (y d) l
+
+/-- The rows used on a moving arc, after the prescriptions `R₂₀ = R₃₀ = 0` of `Df₂, Df₃`, are the generated
+polynomials in the state jets (`lean-pressure/gen/rank_mixed_rows.py`). In particular `R₃₁` is affine in `f₂`
+with pivot `-6 w e`, and `R₄₂, R₄₃` are affine in `f₂` and free of `f₃, f₄`. -/
+def ReducedRows : Prop :=
+  ∀ (d : RankOne.Data) (J : Set ℝ), d.c.InL → d.c.e ≠ 0 → d.RegularOn J → d.RiccatiOn J →
+    (∀ l ∈ J, d.row 2 0 l = 0) → (∀ l ∈ J, d.row 3 0 l = 0) → ∀ l ∈ J,
+      deriv (d.f 2) l = Data.fd2 d.c (w d l) (w d l)⁻¹ (m d l) (d.f 2 l) (xj d l) (yj d l) ∧
+      d.row 3 1 l = Data.r31 d.c (w d l) (w d l)⁻¹ (m d l) (d.f 2 l) (xj d l) (yj d l) ∧
+      d.row 4 2 l = Data.r42 d.c (w d l) (w d l)⁻¹ (m d l) (d.f 2 l) (xj d l) (yj d l) ∧
+      d.row 4 3 l = Data.r43 d.c (w d l) (w d l)⁻¹ (m d l) (d.f 2 l) (xj d l) (yj d l)
+
+/-- The algebraic part of the moving arc (X157/lproject, lsurface, lcurve; X157/REVIEW §4): on an open
+interval with `Dk ≠ 0` everywhere, the undivided equations `Q = 0` (`R₂₁`), `Da = φ` (`R₃₂`), the
+prescription `Df₂ = fd₂` (`R₂₀`) and the reduced rows `r₃₁ = r₄₂ = r₄₃ = 0` have no solution.
+Here `r₃₁ = 0` determines `f₂` (pivot `-6we`); X157's rows `(B, C₀, D₀, b₀)` of lproject (2) are
+`Df₂ - fd₂`, `r₄₃`, `r₄₂` and `D(Df₂ - fd₂)` after that solve. -/
+def MovingArcAlgebra : Prop :=
+  ∀ (d : RankOne.Data) (a b : ℝ), a < b → d.c.InL → d.c.e ≠ 0 →
+    d.RegularOn (Set.Ioo a b) → d.RiccatiOn (Set.Ioo a b) →
+    (∀ l ∈ Set.Ioo a b, deriv d.k l ≠ 0) →
+    (∀ l ∈ Set.Ioo a b, Q d l = 0) →
+    (∀ l ∈ Set.Ioo a b, deriv (RankMixed.a d) l = φ d l) →
+    (∀ l ∈ Set.Ioo a b,
+      deriv (d.f 2) l = Data.fd2 d.c (w d l) (w d l)⁻¹ (m d l) (d.f 2 l) (xj d l) (yj d l)) →
+    (∀ l ∈ Set.Ioo a b,
+      Data.r31 d.c (w d l) (w d l)⁻¹ (m d l) (d.f 2 l) (xj d l) (yj d l) = 0 ∧
+      Data.r42 d.c (w d l) (w d l)⁻¹ (m d l) (d.f 2 l) (xj d l) (yj d l) = 0 ∧
+      Data.r43 d.c (w d l) (w d l)⁻¹ (m d l) (d.f 2 l) (xj d l) (yj d l) = 0) →
+    False
 
 /-- X157/lproject (projection lemma), lsurface (no surface) and lcurve ("A pole of `w` on a moving arc"):
 there is no open arc on which `Dk ≠ 0` everywhere and the rows of 14 vanish. -/

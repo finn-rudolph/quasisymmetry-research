@@ -7,8 +7,11 @@ import Mathlib.Tactic.Ring
 /-! M232. The rows of companion 14 as undivided equations.
 
 * `row21_eq` (proved from the free identities of 12): `R₂₁ = Q = 4 DE + 2 e w m` in L with `e ≠ 0`.
-* `row32_identity` (open): `RankMixed.Row32Identity`, the exact evaluation of `R₃₂` needed for `Da = φ`.
-* `no_moving_arc` (open): `RankMixed.NoMovingArc`, X157's projection, surface and curve steps. -/
+* `row32_identity` (open, exact computation): `RankMixed.Row32Identity`, the evaluation of `R₃₂` giving `Da = φ`.
+* `reduced_rows` (open, exact computation): `RankMixed.ReducedRows`, the evaluation of `R₂₀, R₃₁, R₄₂, R₄₃`.
+* `moving_arc_algebra` (open): `RankMixed.MovingArcAlgebra`, X157's projection, surface and curve steps.
+The two exact computations are checked on free jets by `lean-pressure/gen/rank_mixed_rows.py --check`
+(`swarm/M232/rank_mixed_rows_check.txt`). -/
 
 public section
 
@@ -32,7 +35,12 @@ Open: it needs the evaluation of `QS.RankOne.Data.row 3 2` from the definitions 
 `RankOneSources` (shape through degree three, sources through degree three). -/
 theorem row32_identity : Row32Identity := sorry
 
-/-- No moving arc (X157/lproject, lsurface, lcurve; X157/REVIEW §4). Open: see `swarm/M232/result.md`. -/
-theorem no_moving_arc : NoMovingArc := sorry
+/-- The evaluation of `Df₂` (from `R₂₀`), `R₃₁`, `R₄₂`, `R₄₃` after `R₂₀ = R₃₀ = 0` in the state jets.
+Open: the same row evaluation as `row32_identity`, through degree four. -/
+theorem reduced_rows : ReducedRows := sorry
+
+/-- X157's moving-arc exclusion (lproject, lsurface, lcurve; REVIEW §4) on explicit equations.
+Open: see `swarm/M232/result.md`. -/
+theorem moving_arc_algebra : MovingArcAlgebra := sorry
 
 end QS.RankMixed
