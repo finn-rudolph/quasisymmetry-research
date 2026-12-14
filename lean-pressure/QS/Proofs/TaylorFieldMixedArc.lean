@@ -1,6 +1,7 @@
 module
 
 public import QS.Lib.TaylorFieldLaurent
+public import QS.Lib.TaylorFieldAnalytic
 public import QS.Defs.Moments
 import QS.Proofs.PeriodicMomentIdentities
 import Mathlib.Analysis.Calculus.ContDiff.Operations
@@ -241,6 +242,30 @@ theorem mixed_arc_S_const_of_formal (E g lam Cc α β p₀ p₁ p₂ p₃ : ℝ)
     (by simpa using (hxy s hs).1) (by simpa using (hxy s hs).2) hp
   rw [← taylorSeries_S hx.contDiffAt hy.contDiffAt, ← taylorSeries_deriv] at h
   exact eq_zero_of_taylorSeries_eq_zero h
+
+/-- The form of M204's `mixed_arc_dependent` from a formal relation at one center: what it needs
+beyond formal algebra is real analyticity of `m` and `w` on the arc (true for solutions of the
+analytic system, not proved here; Mathlib has no analytic ODE theory). The route through
+`mixed_arc_S_const_of_formal` does not need it. -/
+theorem mixed_arc_relation_of_formal {a b : ℝ} (hm : AnalyticOnNhd ℝ m (Set.Ioo a b))
+    (hw : AnalyticOnNhd ℝ w (Set.Ioo a b)) (hs₀ : s₀ ∈ Set.Ioo a b) (q : MvPolynomial (Fin 2) ℝ)
+    (hq : MvPolynomial.eval₂ C ![taylorSeries m s₀, taylorSeries w s₀] q = 0) :
+    ∀ s ∈ Set.Ioo a b, MvPolynomial.eval ![m s, w s] q = 0 := by
+  have hF : ∀ i, AnalyticOnNhd ℝ (![m, w] i) (Set.Ioo a b) := by
+    intro i
+    fin_cases i
+    · exact hm
+    · exact hw
+  have hT : (fun i => taylorSeries (![m, w] i) s₀) = ![taylorSeries m s₀, taylorSeries w s₀] := by
+    funext i
+    fin_cases i <;> rfl
+  have h := eqOn_eval_of_formal q hF isPreconnected_Ioo hs₀ (by rw [hT]; exact hq)
+  intro s hs
+  have hs' : (fun i => ![m, w] i s) = ![m s, w s] := by
+    funext i
+    fin_cases i <;> rfl
+  rw [← hs']
+  exact h s hs
 
 end Taylor
 
