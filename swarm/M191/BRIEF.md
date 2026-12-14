@@ -51,3 +51,8 @@ The [(N) comparator](../../rounds/R24/N_comparator.md) ended with three
 memory kills. Name the exact declarations, imports and suggested budgets
 for an isolated replay of the real pilot. Preserve both export inputs
 and the procedure for regenerating them.
+
+## Setup
+
+Opus xhigh, 8-11, 4 GB, worktree `~/Code/mhd_wt/M191`. Time limit
+4 hours from 2026-12-14 00:50 EST.

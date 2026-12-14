@@ -32,8 +32,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-M191 reserved for the [angular determinant certificate comparison](../../swarm/M191/BRIEF.md), Opus xhigh.
-
 X172 reserved for [regular angles, action and defect](../../swarm/X172/BRIEF.md), Astra xhigh after X171.
 
 X173 reserved for [three independent statements](../../swarm/X173/BRIEF.md), Astra xhigh.
@@ -54,3 +52,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M189 | Shorter analytic proof of Question 1, including invariance of the tori | repository, Fable 5.2 xhigh, 8-11, 1 GB, cluster | 2026-12-13 23:27, 4 h | ENDED. [Analytic shortcut accepted](../../swarm/M189/REVIEW.md), with further simplification if one line fails to close. Lane 75 turns, 4,153,041 ms, $21.08 reported. Referee 7,480,913 tokens. |
 | X171 | public statements of smooth pressure rigidity | worktree, Astra xhigh, 12-15, 2 GB raised to 4 GB | 2026-12-13 23:39, 4 h | ENDED. [41–44 and three witnesses faithful](../../swarm/X171/REVIEW.md). 15 files frozen, proofs open. Astra 10,613,576 tokens. Fable 5.2 xhigh 92 turns, 1,406,015 ms, $11.78 cumulative reported. |
 | M190 | finite pressure identities and certificate performance | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 00:20, 4 h | RUNNING. [Brief](../../swarm/M190/BRIEF.md). Opus xhigh proof pilot. Compare equivalent encodings and measure time and memory. |
+| M191 | the angular determinant for continuation at zero pairing | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 00:50, 4 h | RUNNING. [Brief](../../swarm/M191/BRIEF.md). Opus xhigh comparison of representations of a required identity for statement 34. |
