@@ -628,7 +628,7 @@ theorem IsMixedArcState.false_of_place_mw_chart [hK : CharZero K]
   obtain ⟨κ, instκ, instAκ, δ, coef, dr, dz, hδ, hc, hz1, -, halgc, hchain, hdr, hdz⟩ :=
     exists_puiseux_coef hI (F := F) ⟨_, Set.toFinite _, rfl⟩ hIF hrF hmF hrt
       (fun f hf => hs.isAlgebraic_over hI hr hdim halg hwt hmt hf) ho
-      (hs.ord_trivial_adjoin_I hI ho hk) hm
+      (hs.ord_trivial_adjoin_I hI ho hk) hm0 hm
   have hδ0 : δ 0 = 0 := hδ.zero
   have hcD : ∀ f : F, D f = D (x ^ 2 + y ^ 2) * (dr f : K) + D m * (dz f : K) :=
     hchain D hD hDI

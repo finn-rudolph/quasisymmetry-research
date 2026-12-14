@@ -14,8 +14,8 @@ are algebraically dependent. Its inputs from §2 are exactly the two conclusions
 `MomentFieldDimension` (the state is algebraic over `ℝ(i, w, m)` if `m, w` are independent).
 It is proved from
 
-* `exists_order_pole` (`MomentFieldPlace`, general, open): if `m` is transcendental over `ℝ(w)`
-  there is a place over `m = ∞` trivial on `ℝ(w)`;
+* `exists_order_pole` (`MomentFieldPlace`, general, proved by lane M218): if `m` is
+  transcendental over `ℝ(w)` there is a place over `m = ∞` trivial on `ℝ(w)`;
 * `IsMixedArcState.false_of_place_mw`: no such place exists (X156 §3; lane M227, proved in
   `MomentFieldDependenceState` from the open general lemma `exists_puiseux_coef`, Puiseux
   coefficients with the coefficient derivation, `MomentFieldDependenceSeries`).

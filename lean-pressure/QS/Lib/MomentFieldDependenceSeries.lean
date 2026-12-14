@@ -17,9 +17,10 @@ file states that structure abstractly and derives its calculus.
 * `IsSeriesCoef ord coef`: `coef q f ∈ κ` is the coefficient of `z^{-q}` (order `q`) of `f`:
   additive, the coefficient of a product at the sum of two lower bounds is the product of the
   coefficients, nonzero at the order of `f ≠ 0`, zero below it, `coef 0 c = c` on `ℝ`.
-* `exists_puiseux_coef` (**open**, general): Newton–Puiseux at `z = ∞` over the algebraic closure
-  `κ` of `ℂ(r)`, with `∂_r` acting termwise (`coef q (∂_r f) = δ (coef q f)`), `∂_z` raising
-  orders by one, and the chain rule `D = D r · ∂_r + D z · ∂_z` on `F`.
+* `exists_puiseux_coef` (**open**, general): Newton–Puiseux at `z = ∞` (`z ≠ 0`, `ord z = -1`)
+  over the algebraic closure `κ` of `ℂ(r)`, with `∂_r` acting termwise
+  (`coef q (∂_r f) = δ (coef q f)`), `∂_z` raising orders by one, and the chain rule
+  `D = D r · ∂_r + D z · ∂_z` on `F`.
 * `IsSeriesCoef` calculus: `coef_zero`, `coef_neg`, `coef_sub`, `ord_eq_of_coef`, ….
 * `IsDotCoef`: a derivation `d` of the field that does not lower orders and acts at every lower
   bound by `δ` (for `d = D / D r` with `D z / D r` of order `≥ 0` it follows from the chain rule,
@@ -168,34 +169,55 @@ section Open
 variable {K : Type*} [Field K] [Algebra ℝ K]
 
 /-- **Newton–Puiseux at `z = ∞` with the coefficient derivation (open).** Let `F` be finitely
-generated over `ℝ`, containing `i` (`i² = -1`), `r` (transcendental over `ℝ`) and `z`, with every
-element algebraic over `ℝ(i, r, z)`. Let `ord` be an order of `K`, trivial on `ℝ(i, r)`, with
-`ord z = -1`. Then there are a field `κ ⊇ ℝ` with a derivation `δ` and coefficient maps
-`coef : ℚ → F → κ` (`IsSeriesCoef`), normalized by `coef (-1) z = 1`, with `δ (coef 0 r) = 1` and
-every coefficient algebraic over `ℝ(coef 0 i, coef 0 r)`, and maps `∂_r, ∂_z : F → F` with
+generated over `ℝ`, containing `i` (`i² = -1`), `r` (transcendental over `ℝ`) and `z ≠ 0`, with
+every element algebraic over `ℝ(i, r, z)`. Let `ord` be an order of `K`, trivial on the nonzero
+elements of `ℝ(i, r)`, with `ord z = -1`. Then there are a field `κ ⊇ ℝ` with a derivation `δ`
+and coefficient maps `coef : ℚ → F → κ` (`IsSeriesCoef`), normalized by `coef (-1) z = 1`, with
+`δ (coef 0 r) = 1` and every coefficient algebraic over `ℝ(coef 0 i, coef 0 r)`, and maps
+`∂_r, ∂_z : F → F` with
 
 * the chain rule `D f = D r · ∂_r f + D z · ∂_z f` on `F` for every derivation `D` of `K`
   killing `ℝ` and `i`;
 * termwise differentiation of coefficients: `coef q (∂_r f) = δ (coef q f)`;
-* `∂_z` raises orders by at least one.
+* `∂_z` raises orders by at least one (`∂_z f = 0` allowed).
+
+`z ≠ 0` is needed: `IsOrder` constrains only nonzero arguments, so `ord 0 = -1` is possible, and
+for `z = 0` the normalization contradicts `coef (-1) 0 = 0` (counterexample in
+`swarm/M227/REVIEW_initial.md`).
 
 Source: X156/rigidity §2 "We recall the degree convention" and §3 ("at a place over `m = ∞` with
 coefficient field `\overline{ℂ(r)}` … the dot derivative … acts at the top degree by ordinary
-coefficient differentiation in `r`"), X156 REVIEW §3 (Kedlaya). Proof outline: `F` is a function
-field of one variable over `k = ℂ(r)`; the restriction of `ord` is a place over `z = ∞`, given by an
-embedding `F → k̄((z^{-1/e}))` (Newton–Puiseux in characteristic zero) with `ord` the
-`z^{-1}`-adic order (`ord z = -1` fixes the normalization). `κ = k̄` with the unique extension `δ`
-of `d/dr`; `coef q f` is the coefficient of `z^{-q}`. The coordinate derivations `∂_r, ∂_z` of
-`k(z)` extend uniquely to the separable extension `F`; termwise `d/dr` and `d/dz` on
-`k̄((z^{-1/e}))` restrict to them by uniqueness, which gives the two order statements; the chain
-rule holds on `ℝ(i, r, z)` and extends by uniqueness. Mathlib has no Newton–Puiseux theorem. -/
+coefficient differentiation in `r`"), X156 REVIEW §3 (Kedlaya). Mathlib has no Newton–Puiseux
+theorem. Proof outline, with `k = ℝ(i, r) ≅ ℂ(r)`:
+
+1. `z` is transcendental over `k`: a nonzero element algebraic over `k` has order `0`
+   (`IsOrder.ord_eq_zero_of_isAlgebraic_of_mem`). So `k(z) = ℝ(i, r, z)` is a rational function
+   field in `r, z` over `ℂ`, and `F/k(z)` is finite (finitely generated and algebraic) and
+   separable (characteristic zero): `F` is a function field of one variable over `k`.
+2. On `F` the order is a valuation trivial on `k` and nontrivial, hence discrete with value group
+   `(1/e)ℤ` for some `e ≥ 1` (it contains `ord z = -1`). The completion is `k_v((π))`, with the
+   finite extension `k_v` of `k` as coefficient field over `k` (characteristic zero). Writing
+   `z⁻¹ = u π^e` with a unit `u`, an `e`-th root of `u` in `k̄[[π]]` gives `t` with `t^e = z⁻¹`
+   and an embedding of `F` over `k` into `k̄((t))`, in which `ord f` is the `t`-adic order
+   divided by `e`.
+3. `κ = k̄`; `coef q f` is the coefficient of `t^{eq} = z^{-q}` (zero unless `eq ∈ ℤ`). This gives
+   `IsSeriesCoef`, `coef (-1) z = 1`, `coef 0 i = i`, `coef 0 r = r`, and the algebraicity. `δ`
+   is the unique extension of `d/dr` from `k` to `k̄`, so `δ (coef 0 r) = 1`.
+4. The coordinate derivations `∂_r, ∂_z` of `k(z)` (killing `i`) extend uniquely to the finite
+   separable extension `F`. Termwise `δ` on `k̄((t))` and `d/dz = -(1/e) t^{e+1} d/dt` are
+   derivations of `k̄((t))` that agree with `∂_r, ∂_z` on `i, r, z`, hence on `F` (two
+   derivations of `F` into a field extension that agree on `k(z)` agree on `F`, by separability).
+   This gives the coefficient formula for `∂_r` and the order bound for `∂_z` (`d/dz` raises the
+   `t`-adic order by at least `e`).
+5. For `D` as above, `D|_F` and `D r · ∂_r + D z · ∂_z` are derivations `F → K` that agree on
+   `i, r, z` and `ℝ`, hence on `k(z)` and then on `F`: the chain rule. -/
 theorem exists_puiseux_coef [CharZero K] {I r z : K} (hI : I ^ 2 = -1)
     {F : IntermediateField ℝ K} (hfg : ∃ S : Set K, S.Finite ∧ F = IntermediateField.adjoin ℝ S)
     (hIF : I ∈ F) (hrF : r ∈ F) (hzF : z ∈ F) (hr : Transcendental ℝ r)
     (halg : ∀ f ∈ F, IsAlgebraic (IntermediateField.adjoin ℝ ({I, r, z} : Set K)) f)
     {ord : K → ℚ} (ho : IsOrder ord)
     (hk : ∀ c ∈ IntermediateField.adjoin ℝ ({I, r} : Set K), c ≠ 0 → ord c = 0)
-    (hz : ord z = -1) :
+    (hz0 : z ≠ 0) (hz : ord z = -1) :
     ∃ (κ : Type) (_ : Field κ) (_ : Algebra ℝ κ) (δ : κ → κ) (coef : ℚ → F → κ)
       (dr dz : F → F),
       IsRealDeriv δ ∧ IsSeriesCoef (fun f : F => ord f) coef ∧

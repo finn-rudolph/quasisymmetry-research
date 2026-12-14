@@ -1,4 +1,4 @@
-STATUS 14:01 | now: done; result.md written | since last: check.sh PASS on 06b0cee; statement 10 depends only on exists_puiseux_coef and exists_puiseux_order | next: none (INBOX empty)
+STATUS 14:14 | now: full check.sh (LEAN_NUM_THREADS=1) running on the z ≠ 0 repair | since last: REVIEW_initial repair applied (hz0 : z ≠ 0 in exists_puiseux_coef, caller passes hm0 hm); target module builds | next: commit, result.md (INBOX absent)
 
 # M227 notes
 
@@ -41,3 +41,17 @@ q = ord Y < 0, τ = min(0, 1 - n - q). (14) gives ord B ≥ τ. In the second eq
 -(σ+μ)ιc(ω+8ρ)/ω², nonzero unless σ+μ = 0), rBN/(Yw) ≥ τ, ieAN ≥ q (coefficient 2ιG), W = -n.
 2q < -n ⇒ σ+μ = 0 (order 2q). q > -n impossible (order -n; subcase 2q = -n is a degree count in ρ).
 So q ≤ -n, τ = 0, σ+μ = 0; then B₀ = 32E - 32ρ/7 and P ιG = -64 W_q ω², P = -192/7 ρ² + ….
+
+## Session 2 (repair after REVIEW_initial)
+
+- Review: `exists_puiseux_coef` was false as stated, since `IsOrder` leaves `ord 0` free
+  (`z = 0`, `ord 0 = -1` contradicts `coef (-1) z = 1`). The initial report wrongly inferred
+  transcendence of `z` from `ord z = -1`.
+- Repair: `(hz0 : z ≠ 0)` before `hz`; the caller in `false_of_place_mw_chart` passes `hm0 hm`
+  (`hm0` was already proved there). Docstring rewritten as a five-step outline: transcendence via
+  `ord_eq_zero_of_isAlgebraic_of_mem`, discrete place `(1/e)ℤ`, completion `k_v((π))` → `k̄((t))`
+  with `t^e = z⁻¹`, uniqueness of derivations on the separable extension, chain rule.
+- Re-checked the outline against `IsSeriesCoef`: `mul` holds for `ea, eb ∉ ℤ` (both sides 0);
+  `d/dz = -(1/e) t^{e+1} d/dt` raises `ord` by at least 1; the coefficient field may be chosen
+  over `k` (char 0). No gap found. Proof is M234's.
+- Stale comment fixed: `exists_order_pole` is proved (M218), not open.
