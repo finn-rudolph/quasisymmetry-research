@@ -99,6 +99,8 @@ theorem shear_det (m : ℤ) : IsUnit (shear m).det := by
 theorem changeAngles_shear (m : ℤ) (u : ℝ × ℝ) :
     changeAngles (shear m) 0 u = (u.1 - (m : ℝ) * u.2, u.2) := by
   simp only [changeAngles, shear]
-  ext <;> simp <;> ring
+  ext
+  · simp; ring
+  · simp
 
 end QS.JointBoozer

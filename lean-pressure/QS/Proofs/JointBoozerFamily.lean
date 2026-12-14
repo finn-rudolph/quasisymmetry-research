@@ -90,7 +90,7 @@ theorem continuousOn_rowB (hF : FrameHyp V B s) (hD : IsOpen D) (hX : IsJointFam
     hF.field.continuousOn.comp (continuousOn_base hX 0) fun t ht => (chart_mem (hX.chart t ht) 0).1
   exact ContinuousOn.inner (𝕜 := ℝ) h1 (continuousOn_fderiv_slice hD hX 0 v)
 
-theorem continuousOn_gradient (hF : FrameHyp V B s) : ContinuousOn (gradient s) V := fun x hx =>
+theorem continuousOn_gradient (hF : FrameHyp V B s) : ContinuousOn (gradient s) V := fun _ hx =>
   (contDiffAt_gradient (n := 0) ((hF.contDiffAt_label hx).of_le
     (WithTop.coe_le_coe.2 le_top))).continuousAt.continuousWithinAt
 

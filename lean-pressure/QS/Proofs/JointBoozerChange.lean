@@ -109,7 +109,7 @@ theorem chart_tangent (hF : FrameHyp V B s) (hX : IsJointChart (leaf V s t) B s 
   have hcomp := fderiv_comp u hsd (chart_differentiable hX u)
   rw [hconst] at hcomp
   have := congrArg (fun L => L v) hcomp
-  simp only [fderiv_fun_const, Pi.zero_apply, ContinuousLinearMap.zero_apply,
+  simp only [fderiv_fun_const, Pi.zero_apply, zero_apply,
     ContinuousLinearMap.coe_comp, Function.comp_apply] at this
   rw [gradient, InnerProductSpace.toDual_symm_apply]
   exact this.symm
@@ -271,11 +271,10 @@ theorem chart_change (hF : FrameHyp V B s) (hcpt : IsCompact (leaf V s t))
   · intro u
     rw [hYZ]
     simp only [Z, changeAngles_eq, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_cons,
-      Matrix.head_fin_const, ← hk00, ← hk01, ← hk10, ← hk11]
-  · simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_cons, Matrix.head_fin_const,
+      Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one,
       ← hk00, ← hk01, ← hk10, ← hk11]
+  · simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.empty_val', Matrix.cons_val_fin_one, ← hk00, ← hk01, ← hk10, ← hk11]
     exact ⟨r1, r2, r3, r4⟩
 
 /-- An integral matrix relating the rows of two joint charts of one leaf is unimodular. -/

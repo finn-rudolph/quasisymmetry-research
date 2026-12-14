@@ -93,7 +93,7 @@ theorem fderiv_resTheta_snd {p : ℝ × ℝ} (hp : p ∈ resDom) (v : ℝ) :
   rw [e] at h1
   have := congrArg (fun L : ℝ →L[ℝ] ℝ => L v) (h1.unique h2)
   simp only [ContinuousLinearMap.coe_comp, Function.comp_apply, ContinuousLinearMap.prod_apply,
-    ContinuousLinearMap.zero_apply, ContinuousLinearMap.id_apply,
+    zero_apply, ContinuousLinearMap.id_apply,
     ContinuousLinearMap.toSpanSingleton_apply, smul_eq_mul] at this
   rw [this]
 
@@ -127,7 +127,7 @@ theorem hasFDerivAt_resStraight {p : ℝ × ℝ} (hp : p ∈ resDom) :
       p := by
   have h : ((resStraightEquiv hp : (ℝ × ℝ) ≃L[ℝ] (ℝ × ℝ)) : (ℝ × ℝ) →L[ℝ] ℝ × ℝ) =
       (ContinuousLinearMap.fst ℝ ℝ ℝ).prod (fderiv ℝ resTheta p) := by
-    ext w <;> rfl
+    ext <;> rfl
   rw [h]
   exact hasFDerivAt_fst.prodMk ((contDiffAt_resTheta hp).differentiableAt (by simp)).hasFDerivAt
 

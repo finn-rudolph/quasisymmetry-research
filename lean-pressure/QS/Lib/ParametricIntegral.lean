@@ -68,6 +68,7 @@ theorem hasFDerivAt_paramIntegral {U : Set H} (hU : IsOpen U) {F : Type u}
       (hasFDerivAt_id p).prodMk (hasFDerivAt_const τ p)
     exact hd.hasFDerivAt.comp p hin
 
+omit [ProperSpace H] in
 theorem contDiffOn_paramDeriv {U : Set H} (hU : IsOpen U) {F : Type u} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {k : H × ℝ → F} (hk : ContDiffOn ℝ ∞ k (U ×ˢ Set.univ)) :
     ContDiffOn ℝ ∞ (paramDeriv k) (U ×ˢ Set.univ) :=
