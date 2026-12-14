@@ -41,3 +41,6 @@ revision, verdict and file digest at each freeze.
 | `QS/Defs/Moments.lean` | `QS.Moments.r`, `S`, `G`, `T`, `QS.IsPeriodicMomentSolution` | [68049543], X156/rigidity §1, X156/moments (8) | careful (10) | draft X173 | — |
 | `QS/Statements/PeriodicMomentRigidity.lean` | `QS.PeriodicMomentRigidity` | [68049543], X156/rigidity §1, X156/REVIEW verdict 5 | careful (10) | draft X173 | — |
 | `QS/Statements/PeriodicMomentRigidity_witness.lean` | `QS.PeriodicMomentRigidity_witness` | `statements/PeriodicMomentRigidity.md`, X156/REVIEW §2 | careful (10) | draft X173 | — |
+| `QS/Defs/MagneticTime.lean` | `QS.IsScalarMHD`, `IsMagneticTrajectory`, `magneticTimes`, `IsLocalMagneticFlow` | [6102a54e], S6 lines 622–646, Q5 §5d | careful (31) | draft X173 | — |
+| `QS/Statements/MagneticTimeAnalytic.lean` | `QS.MagneticTimeAnalytic` | [6102a54e], S6 lines 622–646, Q5 §5d | careful (31) | draft X173 | — |
+| `QS/Statements/MagneticTimeAnalytic_witness.lean` | `QS.MagneticTimeAnalytic_witness` | `statements/MagneticTimeAnalytic.md`, two shear profiles | careful (31) | draft X173 | — |
