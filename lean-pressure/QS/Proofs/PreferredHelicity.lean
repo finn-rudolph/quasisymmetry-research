@@ -8,6 +8,7 @@ import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import Mathlib.Topology.Covering.Quotient
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import QS.Lib.FrenetCross
 
 /-! Proof of companion 42, `statements/PreferredHelicity.md`.
@@ -22,22 +23,26 @@ For one leaf `S` and one primitive representation `(X, M, N, b)`:
 * With coprime core windings `(k₁, k₂)` (a meridian exists) this forces `(k₁, k₂) = ±(M, -N)`
   and a unimodular winding matrix, so an integral change of basis gives the preferred marking.
 
-The two topological inputs on the leaf are the named lemmas `PreferredLeaf_offAxis` and
-`PreferredLeaf_meridian`. -/
+The two topological inputs on the leaf are `PreferredLeaf_offAxis` (proved by a half-turn) and
+`PreferredLeaf_meridian` (proved from the label on the meridian half-plane). The latter rests
+on one open lemma of planar topology, `PreferredPlane_meridian`. -/
 
 namespace QS
 
 open Real
 
-/-! ### Topological input on a leaf -/
+/-! ### Topological input -/
 
-/-- **Open.** A leaf carries a meridian: a closed loop on it winding once about the core. -/
-theorem PreferredLeaf_meridian : ∀ (U Γ : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ),
-    IsAngularFilling U Γ B p s I →
-      ∀ (o e : E3) (r : ℝ), IsAxisCircle Γ o e r → IsRotationSymmetry U Γ B s I o e →
-        ∀ t ∈ I, ∃ h : ℝ → E3, Continuous h ∧ (∀ v, h v ∈ leaf (U \ Γ) s t) ∧
-          h (2 * π) = h 0 ∧ (HasWinding (fun v => coreProjection o e r (h v)) 1 ∨
-            HasWinding (fun v => coreProjection o e r (h v)) (-1)) := sorry
+/-- **Open.** Planar topology: a regular level curve of `σ` that bounds a compact sublevel region
+around the origin carries a closed loop winding once about the origin. Here `Ω` is the open
+domain of `σ`, not containing the origin. -/
+theorem PreferredPlane_meridian {Ω : Set (ℝ × ℝ)} {σ : ℝ × ℝ → ℝ} {t : ℝ} (hΩ : IsOpen Ω)
+    (h0 : (0 : ℝ × ℝ) ∉ Ω) (hσ : ContDiffOn ℝ 1 σ Ω)
+    (hreg : ∀ w ∈ Ω, σ w = t → fderiv ℝ σ w ≠ 0)
+    (hcpt : IsCompact (insert 0 {w | w ∈ Ω ∧ σ w ≤ t}))
+    (hnhds : insert 0 {w | w ∈ Ω ∧ σ w ≤ t} ∈ nhds (0 : ℝ × ℝ)) :
+    ∃ h : ℝ → ℝ × ℝ, Continuous h ∧ h (2 * π) = h 0 ∧ (∀ v, h v ∈ Ω ∧ σ (h v) = t) ∧
+      (HasWinding h 1 ∨ HasWinding h (-1)) := sorry
 
 /-- The half-turn about the line through `o` in direction `e`. -/
 theorem PreferredHalfTurn_vec (e y : E3) : rotateVector e π y = (2 * inner ℝ y e) • e - y := by
@@ -764,6 +769,201 @@ theorem PreferredAxis_direction {U Γ : Set E3} {B : E3 → E3} {p s : E3 → �
   refine ⟨r⁻¹ • (γ 0 - o), ?_, ?_⟩
   · rw [norm_smul, hx2, norm_inv, Real.norm_eq_abs, abs_of_pos hr, inv_mul_cancel₀ hr.ne']
   · rw [real_inner_smul_left, hx1, mul_zero]
+
+/-! ### The meridian half-plane -/
+
+/-- On the half-plane through `o + r d` spanned by `d` and `e`, the core projection is the
+planar coordinate. -/
+theorem PreferredMeridian_core {o e d : E3} (he : ‖e‖ = 1) (hd : ‖d‖ = 1)
+    (hde : inner ℝ d e = 0) {r : ℝ} {w : ℝ × ℝ} (hw : 0 < r + w.1) :
+    coreProjection o e r (o + (r + w.1) • d + w.2 • e) = w := by
+  have hee : inner ℝ e e = (1 : ℝ) := by rw [real_inner_self_eq_norm_sq, he, one_pow]
+  have hy : o + (r + w.1) • d + w.2 • e - o = (r + w.1) • d + w.2 • e := by abel
+  have hin : inner ℝ ((r + w.1) • d + w.2 • e) e = w.2 := by
+    rw [inner_add_left, real_inner_smul_left, real_inner_smul_left, hde, hee]; ring
+  have hn : ‖(r + w.1) • d + w.2 • e - w.2 • e‖ = r + w.1 := by
+    rw [add_sub_cancel_right, norm_smul, hd, Real.norm_eq_abs, abs_of_pos hw, mul_one]
+  simp only [coreProjection, hy, hin, hn]
+  ext <;> simp
+
+/-- The leaf carries a meridian: the planar lemma applied to the label on the meridian
+half-plane. The half-plane meets the circle only at `o + r d`, misses the rotation line on
+`inside`, and the label is regular there because its gradient is normal to the rotation. -/
+theorem PreferredLeaf_meridian : ∀ (U Γ : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ),
+    IsAngularFilling U Γ B p s I →
+      ∀ (o e : E3) (r : ℝ), IsAxisCircle Γ o e r → IsRotationSymmetry U Γ B s I o e →
+        ∀ t ∈ I, ∃ h : ℝ → E3, Continuous h ∧ (∀ v, h v ∈ leaf (U \ Γ) s t) ∧
+          h (2 * π) = h 0 ∧ (HasWinding (fun v => coreProjection o e r (h v)) 1 ∨
+            HasWinding (fun v => coreProjection o e r (h v)) (-1)) := by
+  intro U Γ B p s I hF o e r hΓ hR t ht
+  obtain ⟨d, hd, hde⟩ := PreferredAxis_direction hF hΓ
+  have he : ‖e‖ = 1 := hΓ.1
+  have hr : 0 < r := hΓ.2.1
+  have hee : inner ℝ e e = (1 : ℝ) := by rw [real_inner_self_eq_norm_sq, he, one_pow]
+  have hdd : inner ℝ d d = (1 : ℝ) := by rw [real_inner_self_eq_norm_sq, hd, one_pow]
+  have hed : inner ℝ e d = 0 := by rw [real_inner_comm]; exact hde
+  have hdc : inner ℝ d (cross e d) = 0 := by rw [real_inner_comm]; exact inner_cross_self_right e d
+  have hec : inner ℝ e (cross e d) = 0 := by rw [real_inner_comm]; exact inner_cross_self_left e d
+  set V := U \ Γ with hV
+  have hVo : IsOpen V := hF.label.isOpen
+  have hsI : ∀ x ∈ V, s x ∈ I := fun x hx => by rw [← hF.label.image_eq]; exact ⟨x, hx, rfl⟩
+  -- the half-plane
+  set L : ℝ × ℝ →L[ℝ] E3 :=
+    (ContinuousLinearMap.fst ℝ ℝ ℝ).smulRight d + (ContinuousLinearMap.snd ℝ ℝ ℝ).smulRight e
+    with hL
+  set φ : ℝ × ℝ → E3 := fun w => o + (r + w.1) • d + w.2 • e with hφ
+  have hLw : ∀ w : ℝ × ℝ, L w = w.1 • d + w.2 • e := fun w => by simp [hL]
+  have hφL : ∀ w, φ w = (o + r • d) + L w := by
+    intro w
+    simp only [hφ, hLw, add_smul]
+    abel
+  have hφc : Continuous φ := by
+    have : φ = fun w => (o + r • d) + L w := funext hφL
+    rw [this]; fun_prop
+  have hφd : ContDiff ℝ 1 φ := by
+    have : φ = fun w => (o + r • d) + L w := funext hφL
+    rw [this]; exact contDiff_const.add L.contDiff
+  have hcore : ∀ w : ℝ × ℝ, 0 < r + w.1 → coreProjection o e r (φ w) = w :=
+    fun w hw => PreferredMeridian_core he hd hde hw
+  have hφin : ∀ w : ℝ × ℝ,
+      inner ℝ (φ w - o) (cross e d) = 0 ∧ inner ℝ (φ w - o) d = r + w.1 := by
+    intro w
+    have hy : φ w - o = (r + w.1) • d + w.2 • e := by simp only [hφ]; abel
+    rw [hy]
+    simp only [inner_add_left, real_inner_smul_left, hdc, hec, hdd, hed]
+    constructor <;> ring
+  have hφ0 : φ 0 ∈ Γ := by
+    have h0 : φ 0 - o = r • d := by simp only [hφ]; simp
+    rw [hΓ.2.2]
+    refine ⟨?_, ?_⟩
+    · rw [h0, real_inner_smul_left, hde, mul_zero]
+    · rw [h0, norm_smul, hd, mul_one, Real.norm_eq_abs, abs_of_pos hr]
+  have hΓcore : ∀ x ∈ Γ, coreProjection o e r x = 0 := by
+    intro x hx
+    rw [hΓ.2.2] at hx
+    obtain ⟨h1, h2⟩ := hx
+    simp only [coreProjection, h1, zero_smul, sub_zero, h2, sub_self, Prod.mk_zero_zero]
+  have hφΓ : ∀ w : ℝ × ℝ, 0 < r + w.1 → φ w ∈ Γ → w = 0 := fun w hw hwΓ => by
+    rw [← hcore w hw, hΓcore _ hwΓ]
+  have hoff : ∀ x ∈ V, inner ℝ (x - o) d = 0 → inner ℝ (x - o) (cross e d) = 0 → False := by
+    intro x hx h1 h2
+    exact PreferredLeaf_offAxis U Γ B p s I hF o e r hΓ hR (s x) (hsI x hx) d hd hde x ⟨hx, rfl⟩
+      (by simp only [azimuthProjection, h1, h2, Prod.mk_zero_zero])
+  have hdecomp : ∀ x : E3, inner ℝ (x - o) (cross e d) = 0 →
+      φ (inner ℝ (x - o) d - r, inner ℝ (x - o) e) = x := by
+    intro x hx
+    have hf := eq_frame_sum he hd hed (x - o)
+    rw [hx, zero_smul, add_zero] at hf
+    have h3 : x - o = inner ℝ (x - o) d • d + inner ℝ (x - o) e • e := hf.trans (add_comm _ _)
+    have h2 : r + (inner ℝ (x - o) d - r) = inner ℝ (x - o) d := by ring
+    simp only [hφ, h2]
+    rw [add_assoc, ← h3]
+    abel
+  -- the planar data
+  set Ω : Set (ℝ × ℝ) := {w | 0 < r + w.1 ∧ φ w ∈ V} with hΩ
+  set σ : ℝ × ℝ → ℝ := fun w => s (φ w) with hσ
+  have hpo : IsOpen {w : ℝ × ℝ | 0 < r + w.1} :=
+    isOpen_lt continuous_const (continuous_const.add continuous_fst)
+  have hΩo : IsOpen Ω := hpo.inter (hVo.preimage hφc)
+  have h0Ω : (0 : ℝ × ℝ) ∉ Ω := fun h => h.2.2 hφ0
+  have hσd : ContDiffOn ℝ 1 σ Ω :=
+    (hF.label.smooth.of_le (by simp)).comp hφd.contDiffOn (fun w hw => hw.2)
+  have hreg : ∀ w ∈ Ω, σ w = t → fderiv ℝ σ w ≠ 0 := by
+    intro w hw _ hzero
+    have hxV : φ w ∈ V := hw.2
+    have hsd : DifferentiableAt ℝ s (φ w) :=
+      (hF.label.smooth.contDiffAt (hVo.mem_nhds hxV)).differentiableAt (by simp)
+    have hφD : HasFDerivAt φ L w := by
+      have : φ = fun w => (o + r • d) + L w := funext hφL
+      rw [this]; exact L.hasFDerivAt.const_add _
+    have hσD : HasFDerivAt σ ((fderiv ℝ s (φ w)).comp L) w := hsd.hasFDerivAt.comp w hφD
+    rw [hσD.fderiv] at hzero
+    have h1 : fderiv ℝ s (φ w) d = 0 := by
+      have := congrArg (fun T : ℝ × ℝ →L[ℝ] ℝ => T (1, 0)) hzero
+      simpa [hLw] using this
+    have h2 : fderiv ℝ s (φ w) e = 0 := by
+      have := congrArg (fun T : ℝ × ℝ →L[ℝ] ℝ => T (0, 1)) hzero
+      simpa [hLw] using this
+    -- the derivative along the rotation vanishes
+    set x := φ w with hx
+    have hrotD : HasDerivAt (fun v : ℝ => rotatePoint o e v x) (cross e (x - o)) 0 := by
+      have h := ((((hasDerivAt_cos 0).smul_const (x - o)).add
+        ((hasDerivAt_sin 0).smul_const (cross e (x - o)))).add
+        ((((hasDerivAt_const (0 : ℝ) (1 : ℝ)).sub (hasDerivAt_cos 0)).mul_const
+          (inner ℝ (x - o) e)).smul_const e)).const_add o
+      convert h using 1 <;> simp [rotatePoint, rotateVector]
+    have hconst : ∀ v, s (rotatePoint o e v x) = s x := by
+      intro v
+      have h := (hR v).2.2 (s x) (hsI x hxV)
+      have hmem : rotatePoint o e v x ∈ leaf V s (s x) := by
+        rw [← h]; exact ⟨x, ⟨hxV, rfl⟩, rfl⟩
+      exact hmem.2
+    have hg : HasDerivAt (fun v => s (rotatePoint o e v x)) (fderiv ℝ s x (cross e (x - o))) 0 :=
+      hsd.hasFDerivAt.comp_hasDerivAt_of_eq 0 hrotD (by simp [rotatePoint, rotateVector])
+    have hg0 : fderiv ℝ s x (cross e (x - o)) = 0 := by
+      have heq : (fun v => s (rotatePoint o e v x)) = fun _ => s x := funext hconst
+      rw [heq] at hg
+      exact hg.unique (hasDerivAt_const 0 (s x))
+    have hy : x - o = (r + w.1) • d + w.2 • e := by simp only [hx, hφ]; abel
+    rw [hy, cross_add_right', cross_smul_right', cross_smul_right', cross_self_eq_zero, smul_zero,
+      add_zero, map_smul, smul_eq_mul] at hg0
+    have h3 : fderiv ℝ s x (cross e d) = 0 :=
+      (mul_eq_zero.1 hg0).resolve_left hw.1.ne'
+    have hG : ∀ y : E3, inner ℝ (gradient s x) y = fderiv ℝ s x y := by
+      intro y; rw [gradient, InnerProductSpace.toDual_symm_apply]
+    have hframe := eq_frame_sum he hd hed (gradient s x)
+    rw [hG, hG, hG, h1, h2, h3, zero_smul, zero_smul, zero_smul, add_zero, add_zero] at hframe
+    exact hF.label.regular x hxV hframe
+  -- compactness from `inside`, cut by the closed half-plane
+  set P : Set E3 := {x | inner ℝ (x - o) (cross e d) = 0 ∧ 0 ≤ inner ℝ (x - o) d} with hP
+  have hc1 : Continuous fun x : E3 => inner ℝ (x - o) (cross e d) :=
+    (continuous_id.sub continuous_const).inner continuous_const
+  have hc2 : Continuous fun x : E3 => inner ℝ (x - o) d :=
+    (continuous_id.sub continuous_const).inner continuous_const
+  have hPc : IsClosed P := (isClosed_eq hc1 continuous_const).inter (isClosed_le continuous_const hc2)
+  have hReq : coreProjection o e r '' (inside U Γ s t ∩ P) = insert 0 {w | w ∈ Ω ∧ σ w ≤ t} := by
+    ext w
+    constructor
+    · rintro ⟨x, ⟨hxin, hx1, hx2⟩, rfl⟩
+      rcases hxin with hxΓ | ⟨hxV, hxt⟩
+      · exact Or.inl (hΓcore x hxΓ)
+      · have hpos : 0 < r + (inner ℝ (x - o) d - r) := by
+          have hne : inner ℝ (x - o) d ≠ 0 := fun h0 => hoff x hxV h0 hx1
+          have := lt_of_le_of_ne hx2 (Ne.symm hne)
+          linarith
+        have hxφ := hdecomp x hx1
+        refine Or.inr ?_
+        rw [← hxφ, hcore _ hpos]
+        refine ⟨⟨hpos, ?_⟩, ?_⟩
+        · rw [hxφ]; exact hxV
+        · show s (φ _) ≤ t
+          rw [hxφ]; exact hxt
+    · rintro (rfl | ⟨⟨hpos, hwV⟩, hwt⟩)
+      · refine ⟨φ 0, ⟨Or.inl hφ0, (hφin 0).1, ?_⟩, hΓcore _ hφ0⟩
+        rw [(hφin 0).2]; simpa using hr.le
+      · refine ⟨φ w, ⟨Or.inr ⟨hwV, hwt⟩, (hφin w).1, ?_⟩, hcore w hpos⟩
+        rw [(hφin w).2]; exact hpos.le
+  have hcpt : IsCompact (insert 0 {w | w ∈ Ω ∧ σ w ≤ t}) := by
+    rw [← hReq]
+    exact ((hF.enclosed t ht).1.inter_right hPc).image (PreferredCore_continuous o e r)
+  have hnhds : insert 0 {w | w ∈ Ω ∧ σ w ≤ t} ∈ nhds (0 : ℝ × ℝ) := by
+    have hopen : IsOpen {w : ℝ × ℝ | 0 < r + w.1 ∧ φ w ∈ interior (inside U Γ s t)} :=
+      hpo.inter (isOpen_interior.preimage hφc)
+    have h0mem : (0 : ℝ × ℝ) ∈ {w : ℝ × ℝ | 0 < r + w.1 ∧ φ w ∈ interior (inside U Γ s t)} :=
+      ⟨by simpa using hr, (hF.enclosed t ht).2 hφ0⟩
+    refine Filter.mem_of_superset (hopen.mem_nhds h0mem) ?_
+    rintro w ⟨hpos, hwin⟩
+    rcases interior_subset hwin with hwΓ | ⟨hwV, hwt⟩
+    · exact Or.inl (hφΓ w hpos hwΓ)
+    · exact Or.inr ⟨⟨hpos, hwV⟩, hwt⟩
+  obtain ⟨h, hhc, hh2π, hhΩ, hwind⟩ := PreferredPlane_meridian hΩo h0Ω hσd hreg hcpt hnhds
+  have hback : (fun v => coreProjection o e r (φ (h v))) = h :=
+    funext fun v => hcore (h v) (hhΩ v).1.1
+  refine ⟨fun v => φ (h v), hφc.comp hhc, fun v => ⟨(hhΩ v).1.2, (hhΩ v).2⟩,
+    by simp only [hh2π], ?_⟩
+  beta_reduce
+  rw [hback]
+  exact hwind
 
 /-! ### Integer algebra -/
 
