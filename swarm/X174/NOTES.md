@@ -1,5 +1,5 @@
-STATUS 02:50 | now: audit statements against source and applications | since last: English 63c3609 and Lean 85f309e, interfaces and package passed, 131 example checks | next: comment-free reread and final report
+STATUS 02:54 | now: complete | since last: checked the three branches, reread comment-free packet and passed package at 27ff557 | next: independent statement review
 
-Use lean-pressure/ only and swarm/sw lean-pressure X174, 0–3, 4 GB. Deadline 06:37 EST. Branch X174 from daf4229. Read BRIEF.md. No changes to frozen files. The core geometry of 05 includes a free extension and axial values. Its local products supply 06. Statement 07 needs only an extended action in the filling. Tests/CoreInterfaces.lean checks these uses. Mathematical proofs and witnesses are still stubs. The register names nine X173 review files absent in this base tree. The checker notes these and passes.
+Companions 04–07 and their witnesses are ready for careful review. See result.md for the sign, rank, return and endpoint choices, the interface audit and exact example checks. The statements and definition closure are at 85f309e, final package and tests at 27ff557. Eight new mathematical proof stubs remain for Opus. No frozen changes.
 
-The real worktree index is mounted read-only in the sandbox. The direct sync could not stage and escalation of the helper was declined. Use approved Git commands to commit the named paths on the actual index, then swarm/sw sync X174 with a scratch copy of that clean index, as in X172.
+Direct sync could not stage in the read-only worktree index. Used approved Git commands on named paths and checked sync with a scratch copy of the clean index.
