@@ -1,4 +1,4 @@
-STATUS 00:32 | now: finished; result.md final | since last: verdict and result consistency pass; proposed graph statements added to result.md; checked that the ten rows with zero remainder do not draw on the transport files | next: none (awaiting referee)
+STATUS 00:40 | now: finished; result.md final | since last: §5.5 upgraded from heuristic to a complete proof (no flat residual minimum for analytic fields) | next: none (awaiting referee)
 
 # M189 notes
 
@@ -61,5 +61,6 @@ A fresh agent would start from result.md "Not pursued, and next steps".
   (equivalent to K|grad Psi| = 0, the known area condition).
 - No soft exclusion of a nonzero defect when all lines close (it is consistent with (B, B^flat, volume);
   flatness of the metric must enter).
-- §5.5 (Łojasiewicz against the flat residual minimum of rank one): application to X157 constant.md not checked
-  line by line; marked heuristic.
+- §5.5 now has a complete proof (flat dPsi along a curve => flat return displacement => Łojasiewicz gives a curve
+  of fixed points => integer transform on an interval => bounded periods contradict the flat speed, unless
+  resonant). Its match to X157 constant.md §2 is from the statement and §2 only.

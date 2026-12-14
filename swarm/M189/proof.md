@@ -433,11 +433,44 @@ intersection number zero. So $a=0$ on all small tori, and Theorem B applies. $\s
 Consequence: the flat-primitive branches of the smooth proof (X154 flat.md and its five supports, the flat case in
 X162 link 3) concern only the azimuthal field when $B$ is analytic.
 
-**5.5 A finite-contact bound (not used above).** If $x_0$ is an isolated fixed point of $P$, the Łojasiewicz
-inequality for the analytic function $|P(z)-z|^2$ gives $|P(z)-z|\ge c\,|z-x_0|^m$ on $\Sigma$ for some $m$. So
-the return displacement cannot be flat along any curve through the axis. I expect this to dispose of the "flat
-residual minimum" of rank one ([X157 constant.md §§2–3](../X157/constant.md#L176)), where the displacement along
-the kernel curve would be flat; I did not check that dictionary line by line, so this application is **heuristic**.
+**5.5 The primitive is not flat along any curve through the axis.** Let $D_K$ be the quotient of a tube by the
+action of $K$, a smooth disk with centre $o$, and $Y_Q$ the projection of $Y=B/F$ as in §5.2(c);
+$|Y_Q|\le C|\eta|$. Let $c:[0,\epsilon)\to D_K$ be a smooth curve with $c(0)=o$, $c'(0)\ne0$. If
+$|Y_Q(c(t))|=O(t^j)$ for every $j$, then $G\equiv0$ (the resonant branch). §5.4 is the special case of a field
+$\eta$ flat on $\Gamma$, with a proof that avoids the inequality used here.
+
+*Proof.* Let $\Sigma$ be an analytic disk transverse to $\Gamma$ at $x_0$, identified with $D_K$ by the projection,
+and $P$ the analytic first-return map of $B$ on $\Sigma$.
+
+(1) *$P-\mathrm{id}$ is flat along $c$.* With $E=Y-K/A$, the fields $K/A$ and $E$ commute ($A$ is constant on tori)
+and the flow of $K/A$ returns after time $2\pi|A|$. $E$ projects to $Y_Q$. So the projection of the $Y$-orbit of
+$z\in\Sigma$ is the $Y_Q$-orbit of its projection, and $P(z)$ is the point of $\Sigma$ over
+$\Phi^{Y_Q}_{\tau(z)}(z)$ for a bounded return time $\tau(z)$. If $L$ is a Lipschitz constant of $Y_Q$,
+$$
+ |\Phi^{Y_Q}_\tau(z)-z|\le |Y_Q(z)|\,(e^{L\tau}-1)/L . \tag{5.1}
+$$
+Hence $|P(c(t))-c(t)|=O(t^j)$ for every $j$.
+
+(2) *A curve of fixed points.* $|P(z)-z|^2$ is real analytic. If $x_0$ were an isolated zero, the Łojasiewicz
+inequality would give $|P(z)-z|\ge c_1|z-x_0|^m$ near $x_0$, against (1) and $|c(t)-x_0|\ge c_2t$. So the analytic
+set of fixed points of $P$ has positive dimension at $x_0$ and contains an analytic arc ending at $x_0$ (curve
+selection).
+
+(3) *An interval of tori with integer transform.* Along the arc the label takes every value in some $(0,s_1)$. A
+torus containing a fixed point of $P$ carries a line that closes after one toroidal turn; then all its lines do, in
+one class. So $\iota$ is an integer on $(0,s_1)$, hence a constant, and $w=M\iota-N$ is a constant integer there.
+
+(4) *$w=0$.* If $w\ne0$, the projected tori are closed orbits of $Y_Q$ around $o$ of period
+$T_Q=2\pi|A+wI|/(|M||w|)\le T_0$ (§5.2(c)). By (5.1) with $\tau\le T_0$ the whole orbit through $c(t)$ lies in a
+ball about $c(t)$ whose radius is $O(t^j)$ for every $j$, so for small $t$ it does not encircle $o$. Contradiction.
+So $a=0$ on $(0,s_1)$ and Theorem B applies. $\square$
+
+Consequence: **for analytic fields the "flat residual minimum" of rank one is empty.** In
+[X157 constant.md §2](../X157/constant.md#L176) the residual is the primitive along the smooth curve $\{H_x=0\}$
+through the centre (the slice estimates are in $\delta_0,\delta_1$, the size of $H$, $H_x$, $H_y$ and their
+derivatives on the slice). A flat residual makes $dH$ flat along that curve, which §5.5 excludes at rank one, where
+$a\ne0$ near the axis. The same applies to any branch of the smooth proof defined by infinite-order vanishing of
+$d\Psi$ along a curve. I matched this to X157's set-up from its statement and §2, not line by line.
 
 **5.6 What is untouched.** Ranks zero and one at finite order (X156, X157). In the definite case: the ten
 level-six rows and the quartic case (overview group 3) always, and transport in degrees one to three (group 4) when
