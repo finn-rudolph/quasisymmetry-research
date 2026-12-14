@@ -340,6 +340,9 @@ memory and model) and `YYYY-MM-DD HH:MM, 4 h`. Run
 `swarm/ORCH/pressure_lane.sh <ID>` once from the main checkout. This prepares
 a worktree and private copy-on-write copies of the cache and pinned Lean
 toolchain. The wrapper uses the latter when the sandbox hides `~/.elan`.
+New worktrees share an empty `swarm/.state/pressure-check.lock` by hard
+link. Full local checks queue before the command timeout starts. Targeted
+builds, blind packets, self-tests and cluster checks can still run in parallel.
 When the local `swarm/.state/claude-python` environment is present the
 launcher copies its runtime and project packages into the worktree too.
 Use `swarm/sw run <ID>` from that worktree to run generators. Return to
