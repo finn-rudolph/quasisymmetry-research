@@ -81,3 +81,4 @@ report).
 | 12-14 12:09 | ORCH/replayM217 | OUT | 33071990 | COMPLETED (exit 0:0) on mit_preemptable, node1394, 4 cores, 32G; start 12-14 11:46, end 12-14 12:08, elapsed 22 min (limit 04:00:00); no restart; batch step peak 20.3 GB. No gen_solve output in the log; it ends: `All six kernels accepted M217 1cb7a0f197bd69c4e27e714e64acb5b79f9804b2.`; shell_job rc=0. Logs `rounds/R24/cluster_out/ORCH_replayM217/replayM217_33071990.txt`. All six kernels accepted the witness of 11. The main statement still depends on 09 and 10. |
 | 12-14 12:10 | ORCH/replayX182 | REQ | - | Six-kernel replay of ResonantAzimuthal_witness NonzeroPairingJoin_witness at 1f5df5f with build 33074607. |
 | 12-14 12:10 | ORCH/replayX182 | SUB | 33075304 | 1f5df5f, four cores and 32 GiB on mit_preemptable, 2 h. |
+| 12-14 12:12 | ORCH/checkM214 | REQ | - | Check the combined M219 coefficient lemmas, M221 local power rule and M214 witnesses at bf173c6. |
