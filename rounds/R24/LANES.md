@@ -1,4 +1,4 @@
-Last updated 2026-12-14 05:39 by the orchestrator
+Last updated 2026-12-14 05:42 by the orchestrator
 
 # Round 24: lanes
 
@@ -28,7 +28,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 - **Early transport for closed lines.** [M189’s referee](../../swarm/M189/REVIEW.md#open-questions-and-next-steps) suggests a shorter argument for the all-closed case with a definite Hessian.
 - **Shear at a resonance.** [X170’s referee](../../swarm/X170/REVIEW.md#next-steps) suggests studying cancellation near a simple zero at the threshold of the bandwidth bound.
 - **Two pressure tori.** [X169’s referee](../../swarm/X169/REVIEW.md#next-steps) proposes searching for profiles satisfying the simultaneous mixed and signed constraints of R11.
-- **Physical input rows.** After the rate model, identify the four polynomial inputs in [X175](../../swarm/X175/result.md#proof-and-certificate-obligations) with the recurrence in 19.
 
 [Other R23 proposals](../R23/LANES.md#follow-ups-from-r23) remain in the closed round.
 
@@ -70,7 +69,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X176 | periodic moments and circularity at rank zero | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 04:41, 5 h | ENDED. [09, 11 and their witnesses faithful](../../swarm/X176/REVIEW.md). Five files frozen. Astra 9,045,565 tokens. Fable 5.2 xhigh 126 turns, 2,071,867 ms, $15.67 cumulative reported. |
 | M202 | the smooth angular action on a regular band | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 05:09, 5 h | ENDED. [Angular action 02 proved](../../swarm/M202/result.md) using the now complete 01. 148 turns, 1,648,713 ms, $10.16 reported. |
 | M199 | a force-free example with nonconstant multiplier | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 05:11, 5 h | ENDED. [Non-vacuum force-free witness proved](../../swarm/M199/result.md) with field scaled by 1/4. 64 turns, 1,226,152 ms, $6.56 reported. |
-| M201 | the algebraic model from smooth pressure profiles | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 05:15, 5 h | RUNNING. [Brief](../../swarm/M201/BRIEF.md). Link the rates and inverse relations of the optimized proofs to 19. |
+| M201 | the algebraic model from smooth pressure profiles | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 05:15, 5 h | ENDED. [Smooth model proved from data of 19](../../swarm/M201/result.md). Identification of four input rows open. 122 turns, 1,509,438 ms, $9.08 reported. |
 | X177 | the rank-one disk and its two kernel orientations | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 05:32, 5 h | RUNNING. [Brief](../../swarm/X177/BRIEF.md). Careful statements 12–16. Fable 5.2 xhigh blind review queued. |
 | M203 | strength and pairing near the axis | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 05:35, 5 h | RUNNING. [Brief](../../swarm/M203/BRIEF.md). Prove 04 from the given action and the physical filling. |
 | M204 | periodic moment rigidity | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 05:39, 5 h | RUNNING. [Brief](../../swarm/M204/BRIEF.md). Prove 10 and its witness for the entire family of forcing polynomials. |
