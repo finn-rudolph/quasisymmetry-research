@@ -14,6 +14,8 @@ X145/surface §1, S6, Q5 §1, X172/result and REVIEW. See also the
 [extension to the axis](../../lean-pressure/statements/CoreActionExtension.md)
 and references there.
 
+See [the precise request from M196](flow_request.md), including the application.
+
 Prove a reusable smooth local flow theorem with time and initial data
 varying jointly for a smooth vector field on an open set. Aim to include
 finite-time continuation along compact trajectory segments and the variational

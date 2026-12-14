@@ -111,7 +111,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X176 available for 09 and 11, uses unchanged 06, 08 and 10.
   M198 reserved for smooth flows to support M196. Read the M196 notes.
-  M199 available for the example of 43.
+  M199 available for the example of 43. M200 after M193 for C, M, N.
+  Use pressure_proof_review.sh for M196 if any new lemmas are open.
 
 - M196 started 2026-12-14 03:16 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. joint Boozer charts and the primitive line. Prove companion 01 and its witness on the frozen definitions.
 
@@ -245,4 +246,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X177 (Astra), M200 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X177 (Astra), M201 (Claude), S7 (strategy agents), Q6 (checking agents).
