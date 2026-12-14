@@ -1,0 +1,2 @@
+STATUS 03:34 | now: checking disk and P6 conventions | since last: read brief, rules, 05–06, X162, X164 and M190 | next: write companions 17–19 in English before Lean
+Work in lean-pressure only on X175. End 08:33 EST. Core orientation, pressure constant allowed, actual small tori. Give the physical normalization explicitly. Use the mean equation with shear correction and solve the complete lower displacements. Never import the pilot. Record coefficient orders and the dictionary for all P6 applications.
