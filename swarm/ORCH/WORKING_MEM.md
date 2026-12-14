@@ -93,8 +93,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–08, 10 and 31. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 12,841 declarations on 7e5e5f6. Six-kernel checks
+- Proved 01–11 and 31. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
+  Ordinary check PASS, 12,844 declarations on 3b71cc3. Six-kernel checks
   passed 01–08, 10, 31 and all twenty-five proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
@@ -348,10 +348,11 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M247 started 2026-12-14 17:11 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. variation identities for 37–39. Prove the shared differential identities for an arbitrary fixed comparison rotation.
 
-- M248 started 2026-12-14 17:32 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. planar winding for 42. Prove the planar meridian lemma and complete preferred helicity.
+- M248 proved 42 via the winding-one meridian at 4b4f947. Integration pending at af90f65.
+  Verify with the comparator after the 09 and 11 job finishes.
 
 - M251 09 and 11 both proved at 25d4fee. Combined at 3b71cc3,
-  checking in job 33105656.
+  passed job 33105656, merged 8592007.
   Verify both with the comparator after the combined check.
 
 - M249 started 2026-12-14 17:48 EST. Opus xhigh, 6-7, 4 GB, 5 h, worktree. continuation at nonzero pairing. Prove 33 with both directions and arbitrary phase speed.
