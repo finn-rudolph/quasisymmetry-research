@@ -68,14 +68,15 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 ### Pressure proof progress
 
-- 17/44 frozen. See lean-pressure/STATEMENTS.md and rounds/R24/LANES.md.
-  X171 41–44, X172 01–03, X173 08, 10 and 31, X174 04–07, X175 17–19.
+- 19/44 frozen. See lean-pressure/STATEMENTS.md and rounds/R24/LANES.md.
+  X171 41–44, X172 01–03, X173 08, 10 and 31, X174 04–07, X175 17–19,
+  X176 09 and 11.
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
 - 01 (M196 + M198, 3683d72), 03 (M194, 34d2291) and 08 (M195, bed5052)
   proved. The witnesses for 01, 08 and the two for 41 (M192) proved.
-  Ordinary check PASS, 2,882 declarations on 731507e. Six-kernel checks
+  Ordinary check PASS, 2,921 declarations on a752356. Six-kernel checks
   passed 01, 03, 08 and all four examples. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
@@ -87,9 +88,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   M191 first factor and M197 one jet (7587e0c) of 34. Both challenges
   accepted with default sandbox, wrong sign rejected. Reuse the weighted
   leading coefficient lemmas. Keep M197 local branch history off the remote.
-- X177 reserved for statements 12–16.
-
-- X176 in review. Drafts 09 and 11 and witnesses at c24f09c. Astra 9,045,565 tokens. Fable 5.2 xhigh since 04:55. 5 draft files.
+- X176 signed witness of 09 uses a convergent series. See X176/REVIEW
+  on provenance and scope. The round quartic and smooth root are optional.
 
 - M202 started 2026-12-14 05:09 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. the smooth angular action on a regular band. Prove 02 using the atlas of 01 now verified.
 
