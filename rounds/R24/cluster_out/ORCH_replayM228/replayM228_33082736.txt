@@ -1,0 +1,255 @@
+cluster_out.py copy of job 33082736 (request ORCH/replayM228), 12-14 14:00 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33082736|ORCH-replayM228|mit_preemptable|COMPLETED|0:0|00:11:24|02:00:00|2026-12-14T13:47:32|2026-12-14T13:58:56|0|node1378|4|32G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/ORCH/replayM228/slurm-%j.out
+33082736.batch|batch||COMPLETED|0:0|00:11:24||2026-12-14T13:47:32|2026-12-14T13:58:56||node1378|4||7171540K||
+33082736.extern|extern||COMPLETED|0:0|00:11:24||2026-12-14T13:47:32|2026-12-14T13:58:56||node1378|4||||
+
+== Slurm log slurm-33082736.out (12767 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/ORCH/replayM228/slurm-33082736.out
+host node1378 job 33082736 restart 0 start 2026-12-14T13:47:36-05:00 checkout 9ac4a0f09: swarm/ORCH/cluster/pressure_replay.sh M228 870124b521c583010a4a56caf5991c4139b5f150 33081228 0 PrimitiveRanks_witness SingularDefectBounds_witness
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+Replay M228 870124b521c583010a4a56caf5991c4139b5f150, attempt run-33082736-0, targets PrimitiveRanks_witness SingularDefectBounds_witness
+15 frozen inputs, 2 proofs
+QS/Defs/AngularAction.lean: OK
+QS/Defs/AxialData.lean: OK
+QS/Defs/CoreAction.lean: OK
+QS/Defs/Curves.lean: OK
+QS/Defs/Equilibrium.lean: OK
+QS/Defs/Filling.lean: OK
+QS/Defs/FillingExamples.lean: OK
+QS/Defs/LeafAngles.lean: OK
+QS/Defs/NormalJets.lean: OK
+QS/Defs/RankExamples.lean: OK
+QS/Defs/RegularBand.lean: OK
+QS/Defs/Rotation.lean: OK
+QS/Defs/Space.lean: OK
+QS/Statements/PrimitiveRanks_witness.lean: OK
+QS/Statements/SingularDefectBounds_witness.lean: OK
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Resolving dependencies
+Building QS.Tests.ReplayChallenge
+⚠ [5220/5221] Built QS.Tests.ReplayChallenge (25s)
+warning: QS/Tests/ReplayChallenge.lean:5:15: declaration uses `sorry`
+warning: QS/Tests/ReplayChallenge.lean:6:15: declaration uses `sorry`
+Build completed successfully (5221 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, QS.PrimitiveRanks_witness.proof, QS.SingularDefectBounds_witness.proof, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from QS.Tests.ReplayChallenge
+Building QS.Tests.ReplaySolution
+⚠ [5884/5917] Replayed QS.Proofs.CoreExampleAxisym
+warning: QS/Proofs/CoreExampleAxisym.lean:180:64: This simp argument is unused:
+  vec3_apply0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [field, cross_apply0, cross_apply1, cross_apply2, vec3_apply1, vec3_apply2, fin3_apply0,
+    fin3_apply1, fin3_apply2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleAxisym.lean:180:77: This simp argument is unused:
+  vec3_apply1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [field, cross_apply0, cross_apply1, cross_apply2, vec3_apply0, vec3_apply2, fin3_apply0,
+    fin3_apply1, fin3_apply2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleAxisym.lean:181:6: This simp argument is unused:
+  vec3_apply2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [field, cross_apply0, cross_apply1, cross_apply2, vec3_apply0, vec3_apply1, fin3_apply0,
+    fin3_apply1, fin3_apply2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleAxisym.lean:222:28: This simp argument is unused:
+  vec3_apply0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec3_apply1, vec3_apply2, rotatePoint_apply0, rotatePoint_apply1, rotatePoint_apply2, fin3_apply0,
+    fin3_apply1, fin3_apply2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleAxisym.lean:222:41: This simp argument is unused:
+  vec3_apply1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec3_apply0, vec3_apply2, rotatePoint_apply0, rotatePoint_apply1, rotatePoint_apply2, fin3_apply0,
+    fin3_apply1, fin3_apply2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleAxisym.lean:222:54: This simp argument is unused:
+  vec3_apply2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec3_apply0, vec3_apply1, rotatePoint_apply0, rotatePoint_apply1, rotatePoint_apply2, fin3_apply0,
+    fin3_apply1, fin3_apply2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleAxisym.lean:223:24: This simp argument is unused:
+  rotatePoint_apply2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec3_apply0, vec3_apply1, vec3_apply2, rotatePoint_apply0, rotatePoint_apply1, fin3_apply0,
+    fin3_apply1, fin3_apply2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleAxisym.lean:287:15: This simp argument is unused:
+  vec3_apply0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [fin3_apply0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleAxisym.lean:290:15: This simp argument is unused:
+  vec3_apply1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [fin3_apply1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleAxisym.lean:293:15: This simp argument is unused:
+  vec3_apply2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [fin3_apply2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [5896/5917] Replayed QS.Proofs.CoreExampleControls
+warning: QS/Proofs/CoreExampleControls.lean:69:72: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/CoreExampleControls.lean:69:76: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/CoreExampleControls.lean:71:31: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/CoreExampleControls.lean:72:97: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/CoreExampleControls.lean:77:86: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/CoreExampleControls.lean:79:68: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/CoreExampleControls.lean:69:76: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/CoreExampleControls.lean:71:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QS/Proofs/CoreExampleControls.lean:72:97: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QS/Proofs/CoreExampleControls.lean:77:86: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QS/Proofs/CoreExampleControls.lean:79:68: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [5898/5917] Replayed QS.Proofs.CoreExampleStar
+warning: QS/Proofs/CoreExampleStar.lean:297:15: This simp argument is unused:
+  vec3_apply0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec3_apply1, vec3_apply2, fin3_apply0, fin3_apply1, fin3_apply2, PiLp.zero_apply] at h0' h1' h2'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleStar.lean:297:28: This simp argument is unused:
+  vec3_apply1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec3_apply0, vec3_apply2, fin3_apply0, fin3_apply1, fin3_apply2, PiLp.zero_apply] at h0' h1' h2'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleStar.lean:297:41: This simp argument is unused:
+  vec3_apply2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec3_apply0, vec3_apply1, fin3_apply0, fin3_apply1, fin3_apply2, PiLp.zero_apply] at h0' h1' h2'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [5900/5917] Replayed QS.Proofs.CoreExampleBoozer
+warning: QS/Proofs/CoreExampleBoozer.lean:55:15: This simp argument is unused:
+  vec3_apply0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec3_apply1, vec3_apply2, fin3_apply0, fin3_apply1, fin3_apply2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleBoozer.lean:55:28: This simp argument is unused:
+  vec3_apply1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec3_apply0, vec3_apply2, fin3_apply0, fin3_apply1, fin3_apply2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleBoozer.lean:55:41: This simp argument is unused:
+  vec3_apply2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec3_apply0, vec3_apply1, fin3_apply0, fin3_apply1, fin3_apply2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleBoozer.lean:118:13: This simp argument is unused:
+  vec3_apply0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec3_apply1, vec3_apply2, fin3_apply0, fin3_apply1, fin3_apply2, PiLp.zero_apply] at h0' h1' h2'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleBoozer.lean:118:26: This simp argument is unused:
+  vec3_apply1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec3_apply0, vec3_apply2, fin3_apply0, fin3_apply1, fin3_apply2, PiLp.zero_apply] at h0' h1' h2'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleBoozer.lean:118:39: This simp argument is unused:
+  vec3_apply2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec3_apply0, vec3_apply1, fin3_apply0, fin3_apply1, fin3_apply2, PiLp.zero_apply] at h0' h1' h2'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleBoozer.lean:143:4: This simp argument is unused:
+  fin3_apply2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [field, hZ, hP, hqx, vec3_apply0, vec3_apply1, vec3_apply2, fin3_apply0, fin3_apply1, mul_zero,
+    zero_mul, sub_zero, zero_add, zero_div]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/CoreExampleBoozer.lean:143:27: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [field, hZ, hP, hqx, vec3_apply0, vec3_apply1, vec3_apply2, fin3_apply0, fin3_apply1, fin3_apply2,
+    mul_zero, sub_zero, zero_add, zero_div]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [5916/5917] Built QS.Tests.ReplaySolution (7.0s)
+Build completed successfully (5917 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, QS.PrimitiveRanks_witness.proof, QS.SingularDefectBounds_witness.proof, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from QS.Tests.ReplaySolution
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+[anonymous]:thmDecl _private.Mathlib.Analysis.ODE.ExistUnique.0.ODE_solution_unique_univ._proof_1_2: lean4lean took 1009
+checked 45845 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 45844 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 45844 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Elapsed 622.63 s
+All six kernels accepted M228 870124b521c583010a4a56caf5991c4139b5f150.
+rc=0 end 2026-12-14T13:58:54-05:00
