@@ -1,0 +1,2 @@
+algebra OK identical 2892 ms
+check_forms OK identical 1567 ms

@@ -11,8 +11,10 @@ The existing vacuum project stays intact.
 Find and prove a faster or lower-memory way of checking the actual identity
 behind `QS.RowLift.row_N`. This is the row called N in X151, unrelated to
 the vacuum theorem (N). The baseline, replay commands, corrections and
-suggested approaches are in [M190](../M190/result.md), especially the
-block-size experiment, the discussion of guards and the measurement files.
+suggested approaches are in [M190](../M190/result.md) and
+[the original measurements](../M190/first_pass.md), especially the
+block-size experiment and the discussion of guards. The final data are
+in `QS/Data/`. The direct replay uses `lean4lean --import` with a plain export.
 See the [M190 brief](../M190/BRIEF.md), [M191](../M191/result.md) and the
 [companion 19 plan](../../rounds/R24/formalization/companions.md)
 for scope and provenance. Use X151 and X162's sources and reviews.
