@@ -2,6 +2,10 @@ module
 
 public import QS.Lib.PressureFastKey
 public import QS.Lib.PressureInputRow3X2
+-- Build order only (nothing of it is used): `lake build` runs two modules side by side under a 5 GB share, and
+-- `PressureFastTC` (3.2 GB anonymous) next to M205's `PressureInputRow3PU` (3.9 GB) would exceed it. This import
+-- makes the fast chain start after M205's. Drop it if M205's row-3 stages are removed.
+import QS.Lib.PressureInputRow3
 
 /-! M209. Row 3, the three corrections of `beforeFree d 3` in **one** kernel check (M205: three modules
 `PressureInputRow3{EU,LO,BF}`), against M205's literals `tt`, `a3`, `b3`
