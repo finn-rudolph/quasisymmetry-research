@@ -1,7 +1,7 @@
 module
 
-public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-public import Mathlib.LinearAlgebra.Matrix.Notation
+public import QS.Lib.AngularDetDefs
+public import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -26,39 +26,16 @@ for every row `L = (0, x, z, 0)`, and with (18) `Q(L_f) = 16 Δ B (β B f^2 Ŝ^2
 Over an ordered field with `B < 0 < β J` the row determinant (`s = 0`) vanishes only at `x = z = 0`: this is the
 cyclicity claim of §3, with an explicit value. The proof factors through `det_mul` (the shift by `M^s`) and the
 block structure of the Krylov rows (`(d,u)` rows and `(y,e)` rows alternate), so its cost does not depend on how
-the entries are represented.
+the entries are represented. The definitions are in `QS/Lib/AngularDetDefs.lean`.
 -/
 
-@[expose] public section
+public section
 
 namespace QS.AngularDet
 
 open Matrix
 
 variable {R : Type*} [CommRing R]
-
-/-- The fast block `M_f` of X155 (17) in the columns `(y, d, u, e)`, acting on rows on the right. -/
-def fastBlock (β a B J : R) : Matrix (Fin 4) (Fin 4) R :=
-  !![0, β, a, 0;
-     0, 0, 0, 1;
-     B, 0, 0, 0;
-     0, a * B, J, 0]
-
-/-- A row supported on the `(d, u)` columns. -/
-def duRow (x z : R) : Fin 4 → R := ![0, x, z, 0]
-
-/-- A row supported on the `(y, e)` columns. -/
-def yeRow (p q : R) : Fin 4 → R := ![p, 0, 0, q]
-
-/-- The quadratic form `Q(x, z) = J x^2 - β B z^2`: the `2 × 2` Krylov determinant of `M_f^2` on `(d, u)`. -/
-def krylovQuad (β B J x z : R) : R := J * x ^ 2 - β * B * z ^ 2
-
-/-- `Δ = β J - a^2 B` of X155 §2. -/
-def fastDelta (β a B J : R) : R := β * J - a ^ 2 * B
-
-/-- The matrix with rows `L M^(s+i)`, `i = 0, 1, 2, 3`. -/
-def shiftedKrylov (M : Matrix (Fin 4) (Fin 4) R) (L : Fin 4 → R) (s : ℕ) : Matrix (Fin 4) (Fin 4) R :=
-  Matrix.of fun i => L ᵥ* M ^ (s + (i : ℕ))
 
 /-- Shifting the rows by `s` powers is right multiplication by `M^s`. -/
 theorem shiftedKrylov_eq_mul (M : Matrix (Fin 4) (Fin 4) R) (L : Fin 4 → R) (s : ℕ) :
@@ -117,10 +94,6 @@ theorem firstFactor_eq (β a B J x z : R) :
       -(B ^ 4 * fastDelta β a B J ^ 3 * krylovQuad β B J x z ^ 2) := by
   rw [det_shiftedKrylov_fastBlock]
   ring
-
-/-- The first fast row (18): `L_f = -4 (f B Ŝ (β, a) + m (a B, J))` on `(d, u)`. -/
-def firstRow (β a B J f S m : R) : Fin 4 → R :=
-  duRow (-4 * (f * B * S * β + m * (a * B))) (-4 * (f * B * S * a + m * J))
 
 /-- `Q(L_f) = 16 Δ B (β B f^2 Ŝ^2 - J m^2)`: the cross terms cancel. -/
 theorem krylovQuad_firstRow (β a B J f S m : R) :
