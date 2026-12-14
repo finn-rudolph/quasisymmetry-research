@@ -283,7 +283,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - M236 reserved for the signed meridian PDE, M237 for assembly of 41
   after 40 is frozen, M238 for preferred marking and winding in 42.
 
-- M234 started 2026-12-14 14:49 EST. Opus xhigh, 0-1, 4 GB, 5 h, worktree. coefficient construction at a place over infinity. Prove the remaining coefficient lemma of 10 using the corrected nonzero hypothesis.
+- M234 proved the corrected coefficient lemma and hence 10 at 1647712.
+  Combined at b9fecbf with M232 and M237 for a cluster check. Preserve
+  the M232 generator digest with its blank final line. Replay 10.
 
 - M236 started 2026-12-14 15:01 EST. Opus xhigh, 12-13, 4 GB, 5 h, worktree. the meridian equation for the signed example. Construct the smooth local label with the specified Hessian needed by the 09 and 39 examples.
 
