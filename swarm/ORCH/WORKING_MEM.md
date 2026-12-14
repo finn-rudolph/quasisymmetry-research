@@ -242,6 +242,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   The first is a two-pass comparison, then four lower-cap jobs. Get
   stripped logs from out/M209/fastcmp to the worktree including host and
   per-file reports. Do not copy the private build folder.
+  M209/fastone 33061750–52 on df9c161 follow the five jobs on the
+  same node. Compare one reduced evaluation at 16 and twice at 32 GiB.
   M213/stages submitted 33061312 on ef7444c (4 checks, 384 GiB,
   out/M213/stages). Get the stripped stage logs to the M213 worktree.
   Both M209 and M213 have request(s) in the worktree JOBS, copied to
