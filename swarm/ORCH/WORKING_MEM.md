@@ -93,6 +93,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M193 started 2026-12-14 02:36 EST. Opus xhigh, 12-15, 4 GB, 4 h, worktree. optimize the largest guarded pressure identity. Opus xhigh proof and replay benchmark. Keep the same inputs, guards and conclusion as M190.
 
+- X174 started 2026-12-14 02:36 EST. Astra xhigh, 0-3, 4 GB, 4 h, worktree. the axis extension and singular Hessian ranks. Careful statements 04–07 using the frozen angular action. Fable 5.2 xhigh blind review queued.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a

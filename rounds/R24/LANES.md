@@ -35,8 +35,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-X174 reserved for [extension across the axis and singular ranks](../../swarm/X174/BRIEF.md), Astra xhigh.
-
 Next free IDs: M194 (Claude), X175 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
@@ -56,3 +54,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M192 | proofs of the two explicit fillings | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 02:09, 5 h | RUNNING. [Brief](../../swarm/M192/BRIEF.md). Prove the resonant vacuum and varying-pressure witnesses from X171. |
 | X173 | closed curves, periodic moments and magnetic time | worktree, Astra xhigh, 4-7, 4 GB | 2026-12-14 02:18, 4 h | REVIEWING. Drafts 08, 10, 31 with witnesses at b77534a. Astra 9,840,051 tokens. Fable 5.2 xhigh since 02:32. |
 | M193 | optimize the largest guarded pressure identity | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 02:36, 4 h | RUNNING. [Brief](../../swarm/M193/BRIEF.md). Opus xhigh proof and replay benchmark. Keep the same inputs, guards and conclusion as M190. |
+| X174 | the axis extension and singular Hessian ranks | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-14 02:36, 4 h | RUNNING. [Brief](../../swarm/X174/BRIEF.md). Careful statements 04–07 using the frozen angular action. Fable 5.2 xhigh blind review queued. |
