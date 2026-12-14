@@ -16,7 +16,8 @@ terms by the power rule `D f = (ord f) u f + (order ≥ ord f - θ + σ)`, where
 (`ord τ = σ`), `u = Dτ/(σ τ)`: writing `f = Σ a_k τ^k` (residue field `ℂ`), `D = Dτ · d/dτ`.
 
 * `exists_power_rule` (open): such data exist for any order of `K` trivial on `ℝ(i)` and
-  nontrivial on a field `L ∋ i` closed under `D`, algebraic over `ℝ(i, z)` with `D z ≠ 0`.
+  nontrivial on a finitely generated field `L ∋ i` closed under `D`, algebraic over `ℝ(i, z)`
+  with `D z ≠ 0`.
 * Consequences: `IsPowerRule.ord_deriv` (exact order `ord f - θ` if `ord f ≠ 0`),
   `IsPowerRule.ordGe_deriv` (`D` lowers lower bounds by `θ`), `IsPowerRule.ordGe_deriv_unit`.
 
@@ -38,17 +39,22 @@ structure IsPowerRule (ord : K → ℚ) (D : K → K) (L : IntermediateField ℝ
   u_ord : ord u = -θ
   rule : ∀ f ∈ L, f ≠ 0 → OrdGe ord (D f - (ord f : K) * u * f) (ord f - θ + σ)
 
-/-- **Power rule at a place.** Let `L ∋ i` be closed under `D`, with every element algebraic over
-`ℝ(i, z)`, `D z ≠ 0`, and let `ord` be trivial on `ℝ(i)` and nontrivial on `L`. Then `ord`
-restricts to a place of the function field `L` of one variable over `ℂ`, and with a local
-parameter `τ`, `σ = ord τ`, `u = Dτ/(στ)`, `θ = -ord u` the power rule holds: expansion in
+/-- **Power rule at a place.** Let `L ∋ i` be finitely generated and closed under `D`, with every
+element algebraic over `ℝ(i, z)`, `D z ≠ 0`, and let `ord` be trivial on `ℝ(i)` and nontrivial on
+`L`. Then `ord` restricts to a place of the function field `L` of one variable over `ℂ`, and with a
+local parameter `τ`, `σ = ord τ`, `u = Dτ/(στ)`, `θ = -ord u` the power rule holds: expansion in
 `ℂ((τ))` and `D = Dτ · d/dτ` (both sides are derivations of `L` agreeing on `ℂ(τ)`).
+
+Finite generation is needed: on the Puiseux field `⋃ₙ ℂ(z^{1/n})` with `D = d/dz` at `z = 0`,
+`f = z^a + z^{a + 1/n}` gives `D f - a f/z` of order `ord f - 1 + 1/n`, so no `σ > 0` is uniform.
 
 Open. Needs: residue field `ℂ` and discreteness for places of function fields of one variable
 over `ℂ`, completion `ℂ((τ))`, unique extension of derivations along separable algebraic
 extensions. -/
 theorem exists_power_rule [CharZero K] {D : K → K} (hD : IsRealDeriv D) {I : K} (hI : I ^ 2 = -1)
-    (hDI : D I = 0) {L : IntermediateField ℝ K} (hIL : I ∈ L) (hcl : ∀ f ∈ L, D f ∈ L) {z : K}
+    (hDI : D I = 0) {L : IntermediateField ℝ K} (hIL : I ∈ L)
+    (hfg : ∃ S : Set K, S.Finite ∧ L = IntermediateField.adjoin ℝ S) (hcl : ∀ f ∈ L, D f ∈ L)
+    {z : K}
     (hzL : z ∈ L) (hDz : D z ≠ 0)
     (halg : ∀ f ∈ L, IsAlgebraic (IntermediateField.adjoin ℝ ({I, z} : Set K)) f)
     {ord : K → ℚ} (ho : IsOrder ord)
