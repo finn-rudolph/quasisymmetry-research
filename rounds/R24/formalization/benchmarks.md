@@ -229,3 +229,24 @@ peaked at 7.88–7.89 GiB process RSS and had the same Slurm warning
 about simultaneous multithreading. These observations give little
 reason to double the allocation for a single evaluation. They do
 show a substantial advantage to changing what gets computed together.
+
+## Smaller quartic checks (M220)
+
+[Matched run on one node](../../../swarm/M220/result.md) in
+[job 33071365](../cluster_out/M220_matched/matched_33071365.txt).
+The same quartic input now follows from 37 small evaluations at the
+keys used in the proof. Lean verifies how they combine. The two
+earlier routes remain available as replays.
+
+| Standalone tests, one thread each | Four whole tables | Eleven modules of smaller checks |
+|---|---:|---:|
+| Largest process RSS | 27.88 GiB | 4.67 GiB |
+| Total user CPU | 445.5 s | 399.7 s |
+| Sum of elapsed times | 540.3 s | 556.8 s |
+| Longest single file | 244 s | 97 s |
+
+The largest process used about a sixth as much memory. The extra imports
+cost time sequentially. The longest single file gives a lower bound on
+the elapsed time for a parallel run. The batch peak includes the old route.
+The separate eight-thread project check with dependencies cached took
+5 min 24 s. A cold comparison of both complete builds remains unmeasured.

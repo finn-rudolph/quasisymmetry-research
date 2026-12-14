@@ -88,8 +88,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–08 and 31. Witnesses 01–05, 08, 10, 11, 32, 33, 41 (two) and 43 proved.
-  Ordinary check PASS, 8,060 declarations on bf173c6. Six-kernel checks
-  passed 01–08, 31 and twelve witnesses (05 pending). See their evidence files.
+  Ordinary check PASS, 8,579 declarations on 02dd9c1. Six-kernel checks
+  passed 01–08, 31 and all thirteen proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -161,9 +161,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M213 merged 990b93e. InputIdentification and physical_reduced_identified
   are proved. The production of the physical data in 19 is open.
-  Four expensive proof modules have the cluster build cached here.
-  Preserve the cache in all new worktrees. The literal patch has
-  context whitespace. Keep the four files in sync with their cache.
+  The four expensive checks are preserved as replays in cert/M213
+  and cert/M220. See M220 for the current implementation.
 
 - M210 merged 2815c45. Trajectories and first spatial variations are
   analytic in magnetic time. See M210/result for reusable Sobolev
@@ -183,7 +182,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X181 merged f7d1d46. Tested a00e314 on the cluster, job 33068069. Identical 25-file blind review packet. See X181/REVIEW for the conditional proof of 29 in tests, remaining reparametrization in 30 and the two witness caveats.
 
-- M220 finished at b89b000. Matched run successful. Integration pending.
+- M220 merged a390a18. Job 33076917 passed on 02dd9c1. See benchmarks.md.
+  The 37 small checks are now the default. Preserve the eleven modules
+  and their cached builds. The literal integration.patch has context spaces.
 
 - M218 merged cba6e5b. Pole and general order-extension lemmas proved,
   triviality on algebraic elements and coordinate helpers available to M219,
@@ -204,13 +205,15 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M219 merged dcfd89b with all three coefficient claims.
 
-- M219, M221 and M214 passed job 33075483. Launch M227 on the remaining
-  dependence proof for 10 and M228 on witness geometry when slots open.
+- M219, M221 and M214 passed job 33075483. Replay of 05 witness
+  passed in job 33076687.
 - M221 local power rule proved at 5201168, merged dcfd89b.
 
 - M222 started 2026-12-14 12:03 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. the differential order at infinity in three parameters. Prove the coordinate derivation estimates for 10 using the order extension library.
 
-- X183 in review. Drafts 34–35 and witnesses at f4a6a59. Astra 8,123,958 tokens. Fable 5.2 xhigh since 12:21. 5 draft files.
+- X183 34–35 and witnesses faithful at f4a6a59. Blind packet identical, five
+  files to freeze. Review confirms ambient flatness and preservation of
+  the given leaves under each finite rotation, open shell required in 35.
 
 - M225 started 2026-12-14 12:13 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. the strength and area disk at rank one. Derive 12 from 06 and 07, including both orientations and the finite equations.
 
@@ -320,7 +323,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   passed 3a5e111 + patch with 42.44 GiB peak. Shipped the four built
   modules and logs, exact stage hashes confirmed at 7e428fb.
   Prior requests integrated. The warm cluster cache for new integrated
-  builds is out/ORCH/checkX181/run-33068069-1/project/lean-pressure.
+  builds is out/M220/matched/run-33071365-0/src/lean-pressure.
   Stopped the duplicate local X181 check after the cluster passed.
   Use the cluster for integrated checks with pressure_merged.sh. Inspect
   the per-attempt output before recording a result. A restart is private.
