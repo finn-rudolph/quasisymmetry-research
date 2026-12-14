@@ -27,8 +27,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   - M187 ended 22:34. Analyticity of the four X144 and X148 physical examples accepted
     with corrections. Use M187/review/interior.md. The general form of Prop 6.1 fails.
     review/product.md needs another referee.
-  - M189, Fable 5.2 xhigh from 23:27, 8-11, 1 GB, 4 h. Review and develop the
-    analytic shortcut in the Opus first test (R24 proposal 5). Fresh Astra queued.
+  - M189 finished 14 Dec 00:36. Astra xhigh referee running 8–11, 1 GB.
+    Review the analytic shortcut, defect dichotomy and new §5.5 before use.
   - M188 ended 23:39. Partial exclusions and conditional formal shear accepted. Keep 3c2a0e8c open. The two referee extensions need review.
 - Separate Astra overview (user request, not a lane) in
   rounds/R24/Q1_proof_overview/Q1_proof_overview.tex. Six pages, including
