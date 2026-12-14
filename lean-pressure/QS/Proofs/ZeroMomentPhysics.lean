@@ -14,8 +14,8 @@ one-turn magnetic parametrization `η` of the core (`IsAxisParam`) and the core 
 * `trace_core`: X156 (3) on `Γ`, `4E' = Vλ` along `η` for `E = x² + y² + w/4`.
 * `first_transport`: `T(V(Vλ))` vanishes on `Γ` (X156 lines 114–119).
 * `second_transport`: `T(W(Vλ)) = m' V(Vλ)` along `η` for `m' = 2y/w`, i.e. `T(Z(Vλ)) = 0`.
-* `exists_quartic`: the fourth Taylor term of `Ψ` in `u = k a₁`, `v = b₁/k + m u` has constant
-  coefficients (X156 lines 174–178).
+* (`exists_quartic` is proved in `ZeroMomentQuartic` from the two jet lemmas of
+  `ZeroMomentJets`.)
 * `first_moment`, `second_moment`: the two equations X156 (8), from (4), (6), (7). -/
 
 public section
@@ -46,13 +46,6 @@ theorem second_transport (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) {�
     (l : ℝ) :
     fderiv ℝ (fun z => fderiv ℝ (Moments.Vlambda B) z (normalField B z)) (η l) (B (η l)) =
       2 * yf η lam l / wf η l * fderiv ℝ (Moments.Vlambda B) (η l) (Moments.V B (η l)) := sorry
-
-/-- `BΨ = 0` and the vanishing of the jets below four transport the quartic with the conserved
-`u = k a₁`, `v = b₁/k + m u`. Open. -/
-theorem exists_quartic (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) {η : ℝ → E3} {P : ℝ}
-    (hη : IsAxisParam Γ B η P) {lam : ℝ} (hlam : ∀ x ∈ Γ, parallelCurrentCoeff B x = lam)
-    {m : ℝ → ℝ} (hm : ∀ l, HasDerivAt m (2 * yf η lam l / wf η l) l) :
-    ∃ a₄ b₄ c₄ d₄ e₄ : ℝ, Moments.HasQuartic Ψ η m a₄ b₄ c₄ d₄ e₄ := sorry
 
 /-- X156 (8), first row: `4(VE)' = V²λ + VΔξ`, `VE = -2S'` and (7). Open. -/
 theorem first_moment (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) {η : ℝ → E3} {P : ℝ}

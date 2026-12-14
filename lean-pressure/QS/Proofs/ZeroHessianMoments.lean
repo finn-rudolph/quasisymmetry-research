@@ -8,6 +8,7 @@ import QS.Proofs.ZeroMomentMeans
 import QS.Proofs.ZeroMomentPhysics
 import QS.Proofs.ZeroMomentTransport
 import QS.Proofs.ZeroMomentReturn
+import QS.Proofs.ZeroMomentQuartic
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.Deriv.Pow
 
