@@ -1,4 +1,4 @@
-STATUS 14:40 | now: final check and result.md | since last: spec module, bridges from X157's invariant forms (bounded.md (3), constant T) proved; 13 depends only on movingInvariants, constantInvariants | next: check.sh, result.md, sync
+STATUS 14:31 | now: result.md written; considering further reductions of the open lemmas | since last: check.sh PASS at 2334efd; 13 depends only on movingInvariants, constantInvariants | next: final sync
 # M231 notes
 
 ## State
