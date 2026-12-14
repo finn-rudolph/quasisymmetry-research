@@ -15,8 +15,8 @@ generator, primitive and leaves themselves. The speed `g = A₀/b(0)` and `b(0)�
 (`DefiniteDiskScale`).
 
 `RawCore` is `RawCovers` without the leaves. The local geometric construction of X162/geometry §4
-and X164/audit §3 is the open lemma `exists_local_disk` (`DefiniteDiskLocal`), which yields a raw
-disk with its `RawCore`; the leaves are added in `DefiniteDiskLeaves` after shrinking the disk. -/
+and X164/audit §3 is the open lemma `exists_local_disk` (`DefiniteDiskConstruction`), which yields
+a raw disk with its `RawCore`; the leaves are added in `DefiniteDiskLeaves` after shrinking the disk. -/
 
 @[expose] public section
 

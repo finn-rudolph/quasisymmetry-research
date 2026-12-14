@@ -32,7 +32,8 @@ data of 05 and the signed label of 06:
 * `ε w > 0` on `[0, δ)` (`sign_of`): `w` has no zero, so one sign; the other sign would make
   `ε(Ψ - Ψ₀)` negative on small levels, against the signed label of 06.
 
-`exists_local_disk` is the open construction; `exists_raw_core` follows. -/
+The normalization `db(0) = κ du` is a rotation (`DefiniteDiskRotate`); the open construction
+`exists_local_disk` and `exists_raw_core` are in `DefiniteDiskConstruction`. -/
 
 @[expose] public section
 
@@ -42,7 +43,7 @@ open BoozerDisk
 open scoped ContDiff Topology
 
 /-- What the local construction of X162/geometry §4 must provide, in the original units. -/
-structure IsLocalDisk (U Γ : Set E3) (B : E3 → E3) (p : E3 → ℝ) (Φ : ℝ → E3 → E3) (κ : ℝ)
+structure IsLocalDisk (U Γ : Set E3) (B : E3 → E3) (p : E3 → ℝ) (Φ : ℝ → E3 → E3)
     (d : BoozerDisk) : Prop where
   flux_pos : 0 < d.δ
   g_pos : 0 < d.g
@@ -54,7 +55,6 @@ structure IsLocalDisk (U Γ : Set E3) (B : E3 → E3) (p : E3 → ℝ) (Φ : ℝ
   base : d.X (0, 0) ∈ Γ
   action : ∀ z ∈ d.disk, ∀ l t : ℝ, d.X (l + d.g * t, z) = Φ t (d.X (l, z))
   unit_speed : ∀ l : ℝ, ‖deriv d.axis l‖ = 1
-  linear_strength : ∀ z : ℝ × ℝ, fderiv ℝ d.b 0 z = κ * z.1
   smooth_radial : ContDiffOn ℝ ∞ d.β d.domain
   smooth_G : ContDiffOn ℝ ∞ d.G d.fluxes
   smooth_I : ContDiffOn ℝ ∞ d.I d.fluxes
@@ -436,8 +436,8 @@ theorem sign_of (hF : IsAngularFilling U Γ B p s I)
 /-! ### From the local disk to the raw disk -/
 
 theorem isRawDisk_of_local (hF : IsAngularFilling U Γ B p s I)
-    (hC : HasCoreData U Γ B p s I Φ K Ψ A a F₀ A₀ Ψ₀) (h : IsLocalDisk U Γ B p Φ κ d) :
-    IsRawDisk U B p κ d where
+    (hC : HasCoreData U Γ B p s I Φ K Ψ A a F₀ A₀ Ψ₀) (h : IsLocalDisk U Γ B p Φ d)
+    (hlin : ∀ z : ℝ × ℝ, fderiv ℝ d.b 0 z = κ * z.1) : IsRawDisk U B p κ d where
   flux_pos := h.flux_pos
   g_pos := h.g_pos
   smooth := h.smooth
@@ -451,7 +451,7 @@ theorem isRawDisk_of_local (hF : IsAngularFilling U Γ B p s I)
     (core_of h.flux_pos h.g_pos h.base h.action hC.orbit) h.contravariant h.positive h.unit_speed
   smooth_strength := smooth_strength_of hF.equilibrium h.smooth h.image h.strength
   strength_pos _ hz := strength_pos_of hF.equilibrium h.image h.strength hz
-  linear_strength := h.linear_strength
+  linear_strength := hlin
   smooth_radial := h.smooth_radial
   periodic := periodic_of h.flux_pos h.smooth_radial h.fibers h.covariant_u h.covariant_v
   smooth_G := h.smooth_G
@@ -465,7 +465,8 @@ theorem isRawDisk_of_local (hF : IsAngularFilling U Γ B p s I)
   pressure := h.pressure
   contravariant := h.contravariant
   jacobian y hy := jacobian_of (h.positive y hy)
-    (strength_pos_of hF.equilibrium h.image h.strength hy.2) (h.strength y hy) (h.contravariant y hy) (h.longitudinal y hy) (h.covariant_u y hy) (h.covariant_v y hy)
+    (strength_pos_of hF.equilibrium h.image h.strength hy.2) (h.strength y hy)
+    (h.contravariant y hy) (h.longitudinal y hy) (h.covariant_u y hy) (h.covariant_v y hy)
     (h.angular_factor _ ⟨by simp only [ψ, q]; positivity, hy.2⟩)
   longitudinal := h.longitudinal
   covariant_u := h.covariant_u
@@ -473,7 +474,8 @@ theorem isRawDisk_of_local (hF : IsAngularFilling U Γ B p s I)
 
 theorem rawCore_of_local (hF : IsAngularFilling U Γ B p s I)
     (hC : HasCoreData U Γ B p s I Φ K Ψ A a F₀ A₀ Ψ₀) (hsig : HasPrimitiveSignature Γ K Ψ 2 ε)
-    (h : IsLocalDisk U Γ B p Φ κ d) : RawCore Γ Φ K Ψ ε d := by
+    (h : IsLocalDisk U Γ B p Φ d) (hlin : ∀ z : ℝ × ℝ, fderiv ℝ d.b 0 z = κ * z.1) :
+    RawCore Γ Φ K Ψ ε d := by
   have hcore := core_of h.flux_pos h.g_pos h.base h.action hC.orbit
   have hgen : ∀ y ∈ d.domain, d.g • d.Xl y = K (d.X y) := fun y hy =>
     generator_of h.smooth hC.extended.action h.image h.action hy
@@ -482,31 +484,6 @@ theorem rawCore_of_local (hF : IsAngularFilling U Γ B p s I)
     primitive_of hC.extended.primitive hF.equilibrium.isOpen h.smooth h.image hgen
       h.contravariant h.positive hy v
   exact ⟨hcore, h.action, hgen, hprim,
-    sign_of hF hC hsig (isRawDisk_of_local hF hC h) hcore hprim⟩
-
-/-- **Open.** The local construction of X162/geometry §4 and X164/audit §3 in the original units:
-a product section with `K = ∂_φ`, Morse coordinates with `Ψ - Ψ₀ = ε|z|²/2`, the angular
-corrections of density and longitudinal velocity by rotation integrals, the flux radius
-`√(2ψ)(cos θ, sin θ)`, the arclength `l = gφ`, the smooth division `β` of the covariant form, and
-a constant rotation of `z` making `db(0)` a positive multiple of `du`. -/
-theorem exists_local_disk :
-    ∀ (U Γ : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ),
-      IsAngularFilling U Γ B p s I →
-        ∀ (Φ : ℝ → E3 → E3) (K : E3 → E3) (Ψ : E3 → ℝ) (A a : ℝ → ℝ) (F₀ A₀ Ψ₀ ε : ℝ),
-          HasCoreData U Γ B p s I Φ K Ψ A a F₀ A₀ Ψ₀ →
-          HasPrimitiveSignature Γ K Ψ 2 ε →
-            ∃ (κ : ℝ) (d : BoozerDisk), 0 < κ ∧ IsLocalDisk U Γ B p Φ κ d := sorry
-
-/-- The raw disk with its local covering data, from the local construction. -/
-theorem exists_raw_core :
-    ∀ (U Γ : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ),
-      IsAngularFilling U Γ B p s I →
-        ∀ (Φ : ℝ → E3 → E3) (K : E3 → E3) (Ψ : E3 → ℝ) (A a : ℝ → ℝ) (F₀ A₀ Ψ₀ ε : ℝ),
-          HasCoreData U Γ B p s I Φ K Ψ A a F₀ A₀ Ψ₀ →
-          HasPrimitiveSignature Γ K Ψ 2 ε →
-            ∃ (κ : ℝ) (d : BoozerDisk), 0 < κ ∧ IsRawDisk U B p κ d ∧ RawCore Γ Φ K Ψ ε d := by
-  intro U Γ B p s I hF Φ K Ψ A a F₀ A₀ Ψ₀ ε hC hsig
-  obtain ⟨κ, d, hκ, h⟩ := exists_local_disk U Γ B p s I hF Φ K Ψ A a F₀ A₀ Ψ₀ ε hC hsig
-  exact ⟨κ, d, hκ, isRawDisk_of_local hF hC h, rawCore_of_local hF hC hsig h⟩
+    sign_of hF hC hsig (isRawDisk_of_local hF hC h hlin) hcore hprim⟩
 
 end QS.DefiniteDisk

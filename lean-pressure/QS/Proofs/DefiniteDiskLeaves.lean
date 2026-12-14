@@ -6,6 +6,7 @@ import QS.Proofs.DefiniteDiskScale
 import QS.Proofs.DefiniteDiskTopology
 import QS.Proofs.PrimitiveRankLabel
 import QS.Proofs.DefiniteDiskLocal
+import QS.Proofs.DefiniteDiskConstruction
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Topology.Connected.Basic
@@ -25,8 +26,8 @@ after shrinking the flux interval to `[0, δ')`. The ingredients:
 * `t` is onto `I ∩ (-∞, t(δ'))` by the intermediate value theorem, since small flux lies in
   `inside τ'` for every `τ' ∈ I` (`shrinking` in the form `enclosed`).
 
-`exists_raw_disk` then follows from `exists_raw_core` (`DefiniteDiskLocal`), that is from the open
-local construction `exists_local_disk`. -/
+`exists_raw_disk` then follows from `exists_raw_core` (`DefiniteDiskConstruction`), that is from
+the open local construction `exists_local_disk`. -/
 
 @[expose] public section
 
