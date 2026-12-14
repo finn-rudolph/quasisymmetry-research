@@ -38,17 +38,28 @@ theorem row21_eq (disk : RankOneDisk) (d : RankOne.Data) (J : Set ℝ) (hL : d.c
 On free jets the left side equals `(w/6) D² R₂₀` exactly (`gen/rank_mixed_rows.py`, `multipliers`), so it
 vanishes where `R₂₀ = 0` on an open set.
 Open: it needs the evaluation of `QS.RankOne.Data.row 3 2` from the definitions of `RankOneRows`,
-`RankOneSources` (shape through degree three, sources through degree three). -/
+`RankOneSources` (shape through degree three, sources through degree three).
+Inputs: `RegularOn` (smoothness, `k > 0`), `RiccatiOn` (`Ds = -1 - 2y/w` with `h = 1`, `b = 0`), `InL` with
+`e ≠ 0` (`b = j = d₃ = 0`). Route: `RankMixedTable.rep_row` at `n = 3` on an instance of `RIns`/`CIns` with
+the state jets `k, 1/k, x⁽ⁱ⁾, y⁽ⁱ⁾, m, f₂⁽ⁱ⁾` and the profile constants as variables, then a kernel
+comparison (`finalCheck`) with the table of `(w/6) D² R₂₀ - 4(Da - φ) - …`, staged as M205's
+`PressureInputRow3`. Used in `RankMixedMain.constant_ode` and `RankMixedMoving.noMovingArc_of`. -/
 theorem row32_identity : Row32Identity := sorry
 
-/-- `R₂₀ = 2w (Df₂ - fd₂)` (degree two). Open: the evaluation of `QS.RankOne.Data.row 2 0`. -/
+/-- `R₂₀ = 2w (Df₂ - fd₂)` (degree two). Open: the evaluation of `QS.RankOne.Data.row 2 0`.
+Same inputs and route as `row32_identity` at `n = 2` (one kernel check, as M205's `PressureInputQ2`);
+`fd₂` is `Data.fd2` (`gen/rank_mixed_rows.py`), cross-checked with X157/disk.py. Used in `reducedRows_of`. -/
 theorem row20_identity : Row20Identity := sorry
 
-/-- `R₃₁` after `R₂₀ = 0` (degree three). Open: the evaluation of `QS.RankOne.Data.row 3 1`. -/
+/-- `R₃₁` after `R₂₀ = 0` (degree three). Open: the evaluation of `QS.RankOne.Data.row 3 1`.
+Same route at `n = 3`; `Df₂` is replaced by `fd₂` (by `R₂₀ = 0` and the pivot `2w`) before the comparison
+with `Data.r31`. Used in `reducedRows_of`. -/
 theorem row31_reduced : Row31Reduced := sorry
 
 /-- `R₄₂`, `R₄₃` after `R₂₀ = R₃₀ = 0` (degree four). Open: the evaluation of `QS.RankOne.Data.row 4 2`,
-`row 4 3`, through the sources and the shape of degree four. -/
+`row 4 3`, through the sources and the shape of degree four. Same route at `n = 4` (staged); `Df₂, Df₃` are
+replaced through `R₂₀ = R₃₀ = 0` (pivots `2w`, `3w`); `f₃` cancels and `f₄` does not occur. Used in
+`reducedRows_of`. -/
 theorem row4_reduced : Row4Reduced := sorry
 
 /-- The reduced rows from the three evaluations: `R₂₀ = 0` and the pivot `2w ≠ 0` give `Df₂ = fd₂`. -/
@@ -69,7 +80,13 @@ theorem reduced_rows : ReducedRows := reducedRows_of row20_identity row31_reduce
 
 /-- X157's moving-arc exclusion (lproject, lsurface, lcurve; REVIEW §4) for real power series at one center
 of the arc, as in the route of M207/M212 for companion 10 (`formal_mixed_arc_S_const`).
-Open: see `swarm/M232/result.md`. -/
+Open. Available: the system in `ℂ⸨X⸩` (`movingArc_laurent`) with X157's six-state flow (1)
+(`movingArc_laurent_flow`, `x(0) ≠ 0` makes `G` a unit). Needed: lproject (all states algebraic over
+`ℂ(w, G)`; rows `(B, C₀, D₀, b₀)` = `Df₂ - fd₂, r₄₃, r₄₂, D(Df₂ - fd₂)` after `r₃₁ = 0` solves `f₂`),
+lsurface (transcendence degree one), lcurve (Puiseux degrees at a pole of `w`: the simple pole of `dl`, the
+higher pole (`38u² + 19u + 2 = 0` against `v > 0`), the regular `dl` (`-160c ≠ 0`)), with places from
+`QS/Lib/MomentField*`. The statement is equivalent to X157's analytic claim (formal solutions of the
+explicit flow converge). Used in `moving_arc_algebra`; see `swarm/M232/result.md`. -/
 theorem formal_moving_arc : FormalMovingArc := sorry
 
 /-- X157's moving-arc exclusion on explicit equations, from the formal statement at the midpoint. -/
