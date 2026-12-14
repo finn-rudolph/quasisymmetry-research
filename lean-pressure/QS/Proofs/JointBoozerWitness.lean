@@ -3,15 +3,16 @@ module
 public import QS.Proofs.JointBoozerCompose
 public import QS.Proofs.FillingExampleFillings
 public import QS.Proofs.FillingExampleResonantChart
+public import QS.Proofs.JointBoozerReparam
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 
 /-! Lane M196. The resonant witness of companion 01 (`statements/JointBoozerAtlas.md`, Witness).
 
-The family is M192's chart on the level `t`, `X t = resChart (√t)`. Its joint smoothness is
-reduced to the smoothness of the meridian reparametrization in the radius
-(`contDiffOn_reparam_res`), the inverse in `α` of
+The family is M192's chart on the level `t`, `X t = resChart (√t)`. Its joint smoothness
+follows from the smoothness of the meridian reparametrization in the radius
+(`contDiffOn_reparam_res`, proved in `JointBoozerReparam`), the inverse in `α` of
 `(2π / ∫₀^{2π} ρ⁻³) ∫₀^α ρ⁻³`, `ρ = √(1 + r cos α)`. -/
 
 @[expose] public section
@@ -25,7 +26,7 @@ open scoped ContDiff
 angle. -/
 theorem contDiffOn_reparam_res :
     ContDiffOn ℝ ∞ (fun p : ℝ × ℝ => reparam (resWeight p.1) p.2) (Set.Ioo 0 1 ×ˢ Set.univ) :=
-  sorry
+  contDiffOn_reparam_resDom
 
 theorem contDiffAt_resFamily {t : ℝ} (ht : t ∈ I) (u : ℝ × ℝ) :
     ContDiffAt ℝ ∞ (Function.uncurry fun t => resChart (√t)) (t, u) := by

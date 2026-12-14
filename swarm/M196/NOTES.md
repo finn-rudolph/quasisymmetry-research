@@ -1,4 +1,4 @@
-STATUS 03:41 | now: witness of 01 (joint smoothness of the resonant family) | since last: parts 2 and 3 of 01 proved sorry-free (leaf_change, family_change, fixedPhaseLine); part 1 = named sorry JointBoozer.local_family (needs smooth flows, not in Mathlib); check.sh PASS | next: witness, reusable chart-composition lemma, result.md
+STATUS 03:53 | now: deciding on local_family (flows) and cleanup | since last: witness of 01 PROVED (smooth resonant family via new QS/Lib/ParametricIntegral + IFT), JointBoozerCompose (charts stable under GL2Z changes); check PASS, 01 depends only on named sorry local_family | next: try a flow-free route or partial flow lib for local_family, result.md
 # M196 notes
 
 Plan (see result.md at the end):

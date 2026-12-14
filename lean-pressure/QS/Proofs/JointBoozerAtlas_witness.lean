@@ -3,9 +3,9 @@ module
 public import QS.Statements.JointBoozerAtlas_witness
 import QS.Proofs.JointBoozerWitness
 
-/-! Lane M196. The resonant witness of companion 01. The only open input is the named lemma
-`QS.JointBoozer.contDiffOn_reparam_res` (smoothness of the meridian reparametrization in the
-radius). -/
+/-! Lane M196. The resonant witness of companion 01: M192's charts `resChart (√t)` form a smooth
+joint family on `I` (`JointBoozerWitness`, `JointBoozerReparam`), and the shears
+`(θ, φ) ↦ (θ - m φ, φ)` keep the waveform and move the pair `(1, 0)` to `(1, m)`. -/
 
 open QS QS.FillingExample QS.JointBoozer
 
