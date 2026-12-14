@@ -9,7 +9,6 @@ import QS.Proofs.PrimitiveRankHessian
 import QS.Proofs.PrimitiveRankProjection
 import QS.Proofs.PrimitiveRankEstimates
 import QS.Proofs.PrimitiveRankCubic
-import QS.Proofs.PrimitiveRankOpen
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
 import Mathlib.Analysis.Normed.Operator.NormedSpace
@@ -270,18 +269,6 @@ theorem zeroEstimates_of (hF : IsAngularFilling U Γ B p s I)
       ‖boozerField B x - (angularPairing B K x)⁻¹ • K x‖ ≤ k * g := hsum
     _ ≤ k * (|M| * d ^ 3) := mul_le_mul_of_nonneg_left hg hk0
     _ ≤ (k * |M| + 1) * d ^ 3 := by nlinarith [pow_nonneg hd0 3]
-
-/-- Companion 06 at rank zero, in the closed form of the assembly. -/
-theorem zeroRankData :
-    ∀ (U Γ : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ),
-      IsAngularFilling U Γ B p s I →
-        ∀ (Φ : ℝ → E3 → E3) (K : E3 → E3) (Ψ : E3 → ℝ) (A a : ℝ → ℝ) (F₀ A₀ Ψ₀ : ℝ),
-          HasCoreData U Γ B p s I Φ K Ψ A a F₀ A₀ Ψ₀ →
-            ∀ σ : ℝ, HasPrimitiveSignature Γ K Ψ 0 σ → HasZeroRankData U Γ B p K Ψ :=
-  fun U Γ B p s I hF Φ K Ψ A a F₀ A₀ Ψ₀ hC σ hS =>
-    { cubic := cubic_of hF hC hS
-      estimates := zeroEstimates_of hF hC hS
-      linear_return := linearReturn U Γ B p s I hF Φ K Ψ A a F₀ A₀ Ψ₀ hC σ hS }
 
 end Zero
 
