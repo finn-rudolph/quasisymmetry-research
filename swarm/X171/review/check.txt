@@ -1,0 +1,4 @@
+[sw] no systemd user scope here (a sandbox): running inside [worker scope], whose cap of 4096 MB is the share (SW_MEM_GB does not apply)
+== lean/check.sh in X171/lean-pressure
+no lake on the path: run through swarm/sw lean (or export PATH=$HOME/.elan/bin:$PATH)
+exit 2
