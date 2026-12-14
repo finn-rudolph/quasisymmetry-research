@@ -33,8 +33,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-X172 reserved for [regular angles, action and defect](../../swarm/X172/BRIEF.md), Astra xhigh after X171.
-
 X173 reserved for [three independent statements](../../swarm/X173/BRIEF.md), Astra xhigh.
 
 M192 reserved for [proofs of the two explicit fillings](../../swarm/M192/BRIEF.md), Opus xhigh.
@@ -54,3 +52,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X171 | public statements of smooth pressure rigidity | worktree, Astra xhigh, 12-15, 2 GB raised to 4 GB | 2026-12-13 23:39, 4 h | ENDED. [41–44 and three witnesses faithful](../../swarm/X171/REVIEW.md). 15 files frozen, proofs open. Astra 10,613,576 tokens. Fable 5.2 xhigh 92 turns, 1,406,015 ms, $11.78 cumulative reported. |
 | M190 | finite pressure identities and certificate performance | worktree, Opus xhigh, 12-15, 4 GB | 2026-12-14 00:20, 4 h | RUNNING. [Brief](../../swarm/M190/BRIEF.md). Opus xhigh proof pilot. Compare equivalent encodings and measure time and memory. |
 | M191 | angular determinant for continuation at zero pairing | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 00:50, 4 h | ENDED. [Factored proofs](../../swarm/M191/result.md). All six kernels passed four first-factor theorems. No new placeholders or gap. Lane 186 turns, 2,159,328 ms, $9.47 reported. |
+| X172 | joint Boozer charts, angular action and defect | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 01:29, 4 h | RUNNING. [Brief](../../swarm/X172/BRIEF.md). Careful statements 01–03 with paper English. Fable 5.2 xhigh blind review queued. |
