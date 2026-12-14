@@ -3,6 +3,7 @@ module
 public import QS.Statements.RankOneDisk
 import QS.Lib.RankDiskFrenet
 import QS.Lib.RankDiskAxis
+import QS.Lib.RankDiskTilt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-! M225. The physical half of companion 12, split into the construction of the gauged disk and the
@@ -13,8 +14,8 @@ finite equations that hold on every gauged strength disk.
   in one of the two kernel orientations.
 * `hasRows_of_isStrengthDisk`: every strength disk in this gauge carries the rows of 12. The axial
   slope relation `central`, the periodicity and the regularity of the axial data including the free
-  coefficients (RankDiskAxis) are proved; the tilt law and the cumulative reconstruction are named
-  open lemmas. -/
+  coefficients (RankDiskAxis) are proved, and the tilt law is reduced to the degree-one curl row
+  (RankDiskTilt). That row (`row_one`) and the cumulative reconstruction are named open lemmas. -/
 
 @[expose] public section
 
@@ -89,10 +90,19 @@ theorem free (hd : IsStrengthDisk V B p d) : ∀ m : ℕ, 2 ≤ m → m ≤ 4 �
     ContDiff ℝ ∞ (d.data.f m) ∧ Function.Periodic (d.data.f m) d.period :=
   fun m h2 h4 => ⟨free_smooth hd m h2 h4, free_periodic hd m⟩
 
-/-- **Open.** The tilt law (statements/RankOneDisk.md, the displayed `Ds`), from the curl at
-degree one in the diagonal gauge. -/
+/-- **Open.** The curl row at degree one vanishes on an actual disk in the diagonal gauge: the
+`m = 1` case of the rows of `reconstruction`. Needs the degree-one reconstruction (the actual linear
+shape in `(N/k, kL, T)` is `(x, z, 0)`, `q = 1 + O(2)`, `Λ = I + O(1)`; the diagonal gauge removes the
+`xz` term of `H`) and the vanishing of the actual curl at the axis. -/
+theorem row_one (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 = 0) :
+    ∀ l : ℝ, d.data.row 1 0 l = 0 := sorry
+
+/-- The tilt law (statements/RankOneDisk.md, the displayed `Ds`): `row 1 0 = K (s' - Ds)` for every
+`b` (`RankDisk.row_one_eq`), so it is the vanishing of the curl row at degree one. -/
 theorem riccati (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 = 0) :
-    d.data.RiccatiOn Set.univ := sorry
+    d.data.RiccatiOn Set.univ :=
+  riccatiOn_of_row_one (fun l _ => pow_ne_zero 2 (hd.curvature_pos l).ne')
+    (fun l _ => row_one hd hdiag l)
 
 /-- **Open.** The cumulative reconstruction and the vanishing rows, by induction on the degree:
 the actual Taylor coefficients solve the same triangular equations, the curl of the actual pairing
