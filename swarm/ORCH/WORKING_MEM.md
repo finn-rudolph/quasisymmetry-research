@@ -236,7 +236,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   08:24 use the same eabd0e7 with the corrected version query,
   using in/M209-eabd0e7 with that build. Get the stripped Slurm outputs
   and the per-file logs from out/M209/mem2 to the M209 worktree.
-  Same-node control job 33059898 submitted at 08:32, out/M209/paired.
+  Same-node control 33059898 passed, totals in benchmarks.md. M209 has
+  the 30 per-file logs in swarm/M209/scratch/paired and a note in INBOX.
   Request taken from eabd0e7 JOBS. Preserve the main JOBS at merge.
   On scratch (`~/orcd/scratch/orch/`): `lean_X134f` (the base Lean build cache), `mhd` (the
   checkout), `mhd_m85a`, `mhd_m85c`, `final_tmp`, `out`, `gpool`, `in`. In home: `~/lean/final_dc8f180/`,

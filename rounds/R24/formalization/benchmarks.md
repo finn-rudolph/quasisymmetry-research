@@ -133,3 +133,31 @@ witnesses are also proved. This measurement includes named open lemmas
 and excludes comparator replay. Much of the algebra and continuation
 proofs is still missing. The final build time and peak memory remain
 uncertain.
+
+## Time and memory in the degree-three input calculation
+
+[Job 33059898](../cluster_out/M209_paired/paired_33059898.txt) ran
+M209's three variants at `eabd0e7` twice on the same node, in opposite
+orders. Each run had two CPUs and a 32 GiB job limit. All files passed.
+Each row below covers the tests for $C_{32}$ and $Q_3$ together.
+
+| Division of the work | First pass, wall s | Reverse pass, wall s | CPU s, first and reverse | Peak process RSS, GiB |
+|---|---:|---:|---:|---:|
+| 9 stages and the final comparison | 265.52 | 240.97 | 154.13 and 145.14 | 5.03 |
+| 3 stages and the final comparison | 158.01 | 153.47 | 118.65 and 114.42 | 7.99–8.00 |
+| 1 check | 124.01 | 122.04 | 114.10 and 111.08 | 16.74–16.75 |
+
+Each file was checked by a separate `lake env lean` process with the
+same prebuilt dependencies. Wall times add the per-file timings,
+including repeated loading of imports. Data generation, the initial
+import builds, writing compiled modules and independent replay are
+outside this comparison. The coarse files test the stages separately
+and check the final implications with those stages as premises.
+Integration into the full package requires a separate test.
+
+The coarser split saves roughly three quarters of the wall time that
+combining all ten files would save. The last 31–34 seconds of savings
+cost another 8.75 GiB of peak memory. The gain here comes from changing
+the calculation. A larger allocation by itself cannot eliminate a
+repeated computation. The earlier three-row replay also showed that
+an algebraic simplification can lower both costs.

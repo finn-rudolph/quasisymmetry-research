@@ -1,0 +1,61 @@
+cluster_out.py copy of job 33059898 (request M209/paired), 12-14 08:53 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33059898|M209-paired|mit_preemptable|COMPLETED|0:0|00:17:54|01:50:00|2026-12-14T08:35:35|2026-12-14T08:53:29|0|node1802|2|32G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M209/paired/slurm-%j.out
+33059898.batch|batch||COMPLETED|0:0|00:17:54||2026-12-14T08:35:35|2026-12-14T08:53:29||node1802|2||18516888K||
+33059898.extern|extern||COMPLETED|0:0|00:17:54||2026-12-14T08:35:35|2026-12-14T08:53:29||node1802|2||||
+
+== Slurm log slurm-33059898.out (7502 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M209/paired/slurm-33059898.out
+host node1802 job 33059898 restart 0 start 2026-12-14T08:35:38-05:00 checkout c5ddfc796: set -e; swarm/ORCH/cluster/pressure_memory.sh M209-eabd0e7 paired split split_a; swarm/ORCH/cluster/pressure_memory.sh M209-eabd0e7 paired coarse coarse_a; swarm/ORCH/cluster/pressure_memory.sh M209-eabd0e7 paired mono mono_a; swarm/ORCH/cluster/pressure_memory.sh M209-eabd0e7 paired mono mono_b; swarm/ORCH/cluster/pressure_memory.sh M209-eabd0e7 paired coarse coarse_b; swarm/ORCH/cluster/pressure_memory.sh M209-eabd0e7 paired split split_b
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node1802: 1 CPUs are second threads of a core already in the allocation: workers beyond 1 share cores (sbatch --hint=nomultithread asks for whole cores)
+Measuring split in split_a-33059898-0 at 2026-12-14T08:35:38-05:00, mem 32768 MiB, no address-space limit
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+split PressureInputRow3X2 rc=0 wall=0:33.78 user=7.64 sys=2.57 maxrss_kB=2545688 sampled_kB: rss=2545560 anon=1242108 file=1303452 vmsize=17852632 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3EU rc=0 wall=0:22.70 user=10.56 sys=1.73 maxrss_kB=3092652 sampled_kB: rss=3092652 anon=1708576 file=1384076 vmsize=20080956 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3LO rc=0 wall=0:18.02 user=6.73 sys=1.47 maxrss_kB=2446168 sampled_kB: rss=2446168 anon=1057192 file=1388976 vmsize=26765676 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3BF rc=0 wall=0:19.54 user=8.61 sys=1.41 maxrss_kB=2758760 sampled_kB: rss=2758760 anon=1372888 file=1385872 vmsize=16738624 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3PU rc=0 wall=0:36.45 user=25.31 sys=1.72 maxrss_kB=5273820 sampled_kB: rss=5273820 anon=3887452 file=1386368 vmsize=22178500 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3X3 rc=0 wall=0:31.23 user=19.55 sys=1.76 maxrss_kB=4578248 sampled_kB: rss=4578248 anon=3188440 file=1389808 vmsize=19969576 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3PUX rc=0 wall=0:32.33 user=21.10 sys=1.76 maxrss_kB=4607872 sampled_kB: rss=4607872 anon=3219188 file=1388684 vmsize=23331184 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3T rc=0 wall=0:31.20 user=19.71 sys=1.77 maxrss_kB=4243092 sampled_kB: rss=4243092 anon=2851728 file=1391364 vmsize=21168428 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3TV rc=0 wall=0:24.85 user=13.85 sys=1.52 maxrss_kB=3412184 sampled_kB: rss=3412184 anon=2022620 file=1389564 vmsize=17891664 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3 rc=0 wall=0:15.42 user=4.20 sys=1.16 maxrss_kB=1871096 sampled_kB: rss=1866468 anon=472596 file=1393872 vmsize=20185200 cgroup_peak_MB=0 error_lines=0
+Every measured file passed.
+Measuring coarse in coarse_a-33059898-0 at 2026-12-14T08:40:06-05:00, mem 32768 MiB, no address-space limit
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+coarse CoarseA rc=0 wall=0:39.56 user=27.90 sys=1.89 maxrss_kB=5743992 sampled_kB: rss=5743992 anon=4351076 file=1392916 vmsize=17695172 cgroup_peak_MB=0 error_lines=0
+coarse CoarseB rc=0 wall=0:44.27 user=32.42 sys=1.94 maxrss_kB=6541336 sampled_kB: rss=6541336 anon=5149072 file=1392264 vmsize=17695196 cgroup_peak_MB=0 error_lines=0
+coarse CoarseC rc=0 wall=0:59.79 user=47.33 sys=2.43 maxrss_kB=8383576 sampled_kB: rss=8383576 anon=6993016 file=1390560 vmsize=22020940 cgroup_peak_MB=0 error_lines=0
+coarse CoarseFinal rc=0 wall=0:14.39 user=3.33 sys=1.41 maxrss_kB=1928324 sampled_kB: rss=1923260 anon=523220 file=1400040 vmsize=52494416 cgroup_peak_MB=0 error_lines=0
+Every measured file passed.
+Measuring mono in mono_a-33059898-0 at 2026-12-14T08:42:45-05:00, mem 32768 MiB, no address-space limit
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mono Mono rc=0 wall=2:04.01 user=110.07 sys=4.03 maxrss_kB=17558128 sampled_kB: rss=17558128 anon=16167688 file=1392236 vmsize=39261900 cgroup_peak_MB=0 error_lines=0
+Every measured file passed.
+Measuring mono in mono_b-33059898-0 at 2026-12-14T08:44:49-05:00, mem 32768 MiB, no address-space limit
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mono Mono rc=0 wall=2:02.04 user=106.86 sys=4.22 maxrss_kB=17560780 sampled_kB: rss=17560780 anon=16167928 file=1393616 vmsize=39261912 cgroup_peak_MB=0 error_lines=0
+Every measured file passed.
+Measuring coarse in coarse_b-33059898-0 at 2026-12-14T08:46:51-05:00, mem 32768 MiB, no address-space limit
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+coarse CoarseA rc=0 wall=0:38.25 user=26.63 sys=1.89 maxrss_kB=5743812 sampled_kB: rss=5743812 anon=4351088 file=1392724 vmsize=19923404 cgroup_peak_MB=0 error_lines=0
+coarse CoarseB rc=0 wall=0:43.14 user=31.83 sys=1.80 maxrss_kB=6533948 sampled_kB: rss=6533948 anon=5140956 file=1392992 vmsize=15467132 cgroup_peak_MB=0 error_lines=0
+coarse CoarseC rc=0 wall=0:58.07 user=45.35 sys=2.44 maxrss_kB=8377780 sampled_kB: rss=8377780 anon=6987424 file=1390356 vmsize=17564412 cgroup_peak_MB=0 error_lines=0
+coarse CoarseFinal rc=0 wall=0:14.01 user=3.24 sys=1.24 maxrss_kB=1927140 sampled_kB: rss=1922488 anon=522084 file=1400404 vmsize=36896792 cgroup_peak_MB=0 error_lines=0
+Every measured file passed.
+Measuring split in split_b-33059898-0 at 2026-12-14T08:49:25-05:00, mem 32768 MiB, no address-space limit
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+split PressureInputRow3X2 rc=0 wall=0:18.61 user=7.45 sys=1.42 maxrss_kB=2618944 sampled_kB: rss=2618944 anon=1233044 file=1385900 vmsize=13396232 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3EU rc=0 wall=0:21.07 user=10.18 sys=1.34 maxrss_kB=3093928 sampled_kB: rss=3093928 anon=1705064 file=1388864 vmsize=26765652 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3LO rc=0 wall=0:17.41 user=6.71 sys=1.28 maxrss_kB=2451316 sampled_kB: rss=2451316 anon=1064788 file=1386528 vmsize=21195096 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3BF rc=0 wall=0:19.55 user=8.63 sys=1.30 maxrss_kB=2748572 sampled_kB: rss=2748572 anon=1359480 file=1389092 vmsize=11168076 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3PU rc=0 wall=0:35.94 user=24.29 sys=1.80 maxrss_kB=5271472 sampled_kB: rss=5271472 anon=3887988 file=1383484 vmsize=27749016 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3X3 rc=0 wall=0:30.92 user=19.89 sys=1.59 maxrss_kB=4583764 sampled_kB: rss=4583764 anon=3198688 file=1385076 vmsize=19969704 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3PUX rc=0 wall=0:31.02 user=19.53 sys=1.73 maxrss_kB=4603128 sampled_kB: rss=4603128 anon=3210536 file=1392592 vmsize=36700636 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3T rc=0 wall=0:28.84 user=17.27 sys=1.49 maxrss_kB=4247632 sampled_kB: rss=4247632 anon=2856132 file=1391500 vmsize=20054464 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3TV rc=0 wall=0:23.38 user=12.39 sys=1.48 maxrss_kB=3414984 sampled_kB: rss=3414984 anon=2024532 file=1390452 vmsize=24576360 cgroup_peak_MB=0 error_lines=0
+split PressureInputRow3 rc=0 wall=0:14.23 user=4.18 sys=1.19 maxrss_kB=1872324 sampled_kB: rss=1867680 anon=470132 file=1397548 vmsize=21299384 cgroup_peak_MB=0 error_lines=0
+Every measured file passed.
+rc=0 end 2026-12-14T08:53:28-05:00
