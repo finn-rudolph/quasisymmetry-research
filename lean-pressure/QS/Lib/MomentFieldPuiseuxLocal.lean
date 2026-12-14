@@ -206,7 +206,7 @@ variable {E k' : IntermediateField ℝ K} {d : K → K} (hd : IsDerivOn E d) (hk
   (hdk' : ∀ c ∈ k', d c ∈ k') {ord : K → ℚ} (ho : IsOrder ord)
   (hk' : ∀ c ∈ k', c ≠ 0 → ord c = 0) {π : K} (hπE : π ∈ E) (hπ0 : π ≠ 0) (hσ : 0 < ord π)
 
-include ho hk' in
+include hk' in
 theorem ge_of_mem {c : K} (hc : c ∈ k') : OrdGe ord c 0 := by
   by_cases h0 : c = 0
   · exact Or.inl h0
@@ -217,13 +217,13 @@ theorem ge_aeval_pi (p : k'[X]) : OrdGe ord (aeval π p) 0 := by
   rw [aeval_eq_sum_range]
   refine ho.ge_sum _ _ fun i _ => ?_
   rw [Algebra.smul_def, IntermediateField.algebraMap_apply]
-  exact (ho.ge_mul (ge_of_mem ho hk' (p.coeff i).2) (ho.ge_pow (Or.inr hσ.le) i)).mono (by simp)
+  exact (ho.ge_mul (ge_of_mem hk' (p.coeff i).2) (ho.ge_pow (Or.inr hσ.le) i)).mono (by simp)
 
 include ho hk' hσ hdk' in
 theorem ge_coeffDeriv_pi (p : k'[X]) : OrdGe ord (coeffDeriv d π p) 0 := by
   unfold coeffDeriv Polynomial.sum
   refine ho.ge_sum _ _ fun i _ => ?_
-  exact (ho.ge_mul (ge_of_mem ho hk' (hdk' _ (p.coeff i).2)) (ho.ge_pow (Or.inr hσ.le) i)).mono
+  exact (ho.ge_mul (ge_of_mem hk' (hdk' _ (p.coeff i).2)) (ho.ge_pow (Or.inr hσ.le) i)).mono
     (by simp)
 
 include ho hk' hσ in
@@ -238,7 +238,7 @@ theorem aeval_pi_unit {p : k'[X]} (hp : p.coeff 0 ≠ 0) :
   refine ho.add_exact hc0 (hk' _ (p.coeff 0).2 hc0) (q' := ord π) ?_ hσ
   refine ho.ge_sum _ _ fun i _ => ?_
   rw [Algebra.smul_def, IntermediateField.algebraMap_apply, pow_succ]
-  refine (ho.ge_mul (ge_of_mem ho hk' (p.coeff (i + 1)).2)
+  refine (ho.ge_mul (ge_of_mem hk' (p.coeff (i + 1)).2)
     (ho.ge_mul (ho.ge_pow (Or.inr hσ.le) i) (OrdGe.of_eq rfl))).mono ?_
   simp
 
@@ -249,8 +249,8 @@ theorem ge_deriv_aeval_pi {δ : ℚ} (hδ : δ ≤ 0) (hdπ : OrdGe ord (d π) �
   exact ho.ge_add ((ge_coeffDeriv_pi hdk' ho hk' hσ p).mono hδ)
     ((ho.ge_mul (ge_aeval_pi ho hk' hσ _) hdπ).mono (by simp))
 
-include hd hk'E hdk' ho hk' hπE hπ0 hσ in
-theorem ge_deriv_pow_mul {δ : ℚ} (hδ : δ ≤ 0) (hdπ : OrdGe ord (d π) δ) {A : K} (hA : A ∈ E)
+include hd ho hπE hπ0 hσ in
+theorem ge_deriv_pow_mul {δ : ℚ} (hdπ : OrdGe ord (d π) δ) {A : K} (hA : A ∈ E)
     (hA0 : OrdGe ord A 0) (hdA : OrdGe ord (d A) δ) (i : ℕ) :
     OrdGe ord (d (π ^ i * A)) (i * ord π - ord π + δ) := by
   rw [hd.mul _ (pow_mem hπE i) _ hA, derivOn_pow' hd hπE i]
@@ -290,9 +290,9 @@ theorem ordGe_derivOn_base {δ : ℚ} (hδ : δ ≤ 0) (hdπ : OrdGe ord (d π) 
   set Q := aeval π q₁
   have hdP := ge_deriv_aeval_pi hd hk'E hdk' ho hk' hπE hσ hδ hdπ p₁
   have hdQ := ge_deriv_aeval_pi hd hk'E hdk' ho hk' hπE hσ hδ hdπ q₁
-  have hA := ge_deriv_pow_mul hd hk'E hdk' ho hk' hπE hπ0 hσ hδ hdπ (hmem p₁) (Or.inr hPo.ge)
+  have hA := ge_deriv_pow_mul hd ho hπE hπ0 hσ hdπ (hmem p₁) (Or.inr hPo.ge)
     hdP i
-  have hB := ge_deriv_pow_mul hd hk'E hdk' ho hk' hπE hπ0 hσ hδ hdπ (hmem q₁) (Or.inr hQo.ge)
+  have hB := ge_deriv_pow_mul hd ho hπE hπ0 hσ hdπ (hmem q₁) (Or.inr hQo.ge)
     hdQ j
   have hA0 : π ^ i * P ≠ 0 := mul_ne_zero (pow_ne_zero _ hπ0) hP0
   have hAo : ord (π ^ i * P) = i * ord π := by

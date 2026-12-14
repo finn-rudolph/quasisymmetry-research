@@ -10,7 +10,7 @@ import QS.Lib.MomentFieldValuationCoords
 # Newton–Puiseux at infinity with derivations (field library, lane M212)
 
 The one piece of field theory that X156 §2 needs beyond Mathlib, stated generally
-(`exists_puiseux_order`, open): a place at `z = ∞` of a finite extension of `k(z)`,
+(`exists_puiseux_order`, proved in lane M222): a place at `z = ∞` of a finite extension of `k(z)`,
 `k = ℝ(i, s, t)`, with the coordinate derivations `∂_s, ∂_t, ∂_z` and the chain rule for a
 derivation `D` of the ambient field. It is the content of X156/rigidity §2, "We recall the degree
 convention…", checked in X156 REVIEW §3 against Kedlaya's introduction. Nothing here depends on a
@@ -56,12 +56,12 @@ such that every derivation `D` of `K` killing `ℝ` and `i` satisfies the chain 
 the partials do not lower the order, `∂_z` raising it by at least one (termwise differentiation
 of Puiseux series: coefficients for `∂_s, ∂_t`, the exponent for `∂_z`).
 
-Proved (lane M222) except for the order bound `ordGe_derivOn_of_isAlgebraic`
-(`MomentFieldPuiseuxBound`, open: Newton–Puiseux). The order is M218's
+Proved (lane M222). The order is M218's
 `exists_order_pole_of_algebraicIndependent`; the derivations are built along
 `ℝ(i) ⊆ ℝ(i, s) ⊆ ℝ(i, s, t) ⊆ ℝ(i, s, t, z) ⊆ F` (`exists_coordDeriv`); the chain rule is
 uniqueness (`chain_rule`); the bounds hold at every place over `z = ∞` trivial on `k`
-(`ordGe_coordDerivs`). Source: X156/rigidity §2 "We recall the degree convention",
+(`ordGe_coordDerivs`, from `ordGe_derivOn_of_isAlgebraic`: in place of Puiseux series, a
+uniformizer of `k̄(z, h)`, approximation over the residue field `k̄` and a bootstrap). Source: X156/rigidity §2 "We recall the degree convention",
 X156 REVIEW §3. -/
 theorem exists_puiseux_order [CharZero K] {D : K → K} (hD : IsRealDeriv D) {I s t z h : K}
     (hI : I ^ 2 = -1) (hDI : D I = 0) (hind : AlgebraicIndependent ℝ ![s, t, z])

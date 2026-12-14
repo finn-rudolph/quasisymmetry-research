@@ -2,8 +2,7 @@ module
 
 public import QS.Lib.MomentFieldPuiseuxLocal
 public import QS.Lib.MomentFieldPuiseuxCoords
-public import Mathlib.FieldTheory.AlgebraicClosure
-public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import QS.Lib.MomentFieldPuiseuxPlace
 import QS.Lib.MomentFieldValuationBridge
 import QS.Lib.MomentFieldValuationPole
 import Mathlib.Algebra.Order.Floor.Semiring
@@ -25,10 +24,10 @@ is trivial on `k`, `ord z = -1`, `h` is algebraic over `k(z)`, `F = k(z, h)`, `d
 `E₁ = k̄(z, h)`.
 
 1. `E₁` is discretely valued: a uniformizer `π`, `ord π = 1/e` (`exists_uniformizer_core`), and
-   its residue field is `k̄` (`exists_residue_core`); so every `g ∈ E₁` of order `≥ 0` is
-   approximated by polynomials in `π` over `k̄` (`exists_approx`).
+   its residue field is `k̄` (`exists_residue_core`, both in `MomentFieldPuiseuxPlace`); so every
+   `g ∈ E₁` of order `≥ 0` is approximated by polynomials in `π` over `k̄` (`exists_approx`).
 2. Every `g ∈ E₁` is a simple root of a polynomial with coefficients of order `≥ 0` in `k(π)`
-   (`exists_relation_core`).
+   (`exists_relation_core`, `MomentFieldPuiseuxPlace`).
 3. Only finitely many constants `T ⊆ k̄` enter: `d` extends to `E' = F(T)`
    (`exists_derivOn_finset`), keeps `k' = k(T)` (`derivOn_mem_adjoin_algebraic`), and the local
    calculus of `MomentFieldPuiseuxLocal` applies on `F₀ = k'(π)`.
@@ -36,8 +35,6 @@ is trivial on `k`, `ord z = -1`, `h` is algebraic over `k(z)`, `F = k(z, h)`, `d
    `U = z⁻¹/πᵉ`; from `e dπ/π = -μ - dU/U` follows `ord dπ ≥ ord π`. Then continuity with `δ = 0`
    gives `ord (du) ≥ 0` for `u = f/πʲ`, hence `ord (df) ≥ ord f`.
 
-Open here: steps 1 and 2 (`exists_uniformizer_core`, `exists_residue_core`,
-`exists_relation_core`), standard valuation theory of the finite extension `E₁/k̄(z)`.
 Nothing here depends on a physical example.
 -/
 
@@ -48,25 +45,6 @@ namespace QS.MomentField.Puiseux
 open Finset Polynomial
 
 variable {K : Type*} [Field K] [Algebra ℝ K]
-
-/-- The elements of `K` algebraic over `k`. -/
-noncomputable abbrev algClosure (k : IntermediateField ℝ K) : IntermediateField ℝ K :=
-  (algebraicClosure k K).restrictScalars ℝ
-
-theorem mem_algClosure {k : IntermediateField ℝ K} {x : K} :
-    x ∈ algClosure k ↔ IsAlgebraic k x := by
-  rw [IntermediateField.mem_restrictScalars, mem_algebraicClosure_iff]
-
-theorem le_algClosure (k : IntermediateField ℝ K) : k ≤ algClosure k := fun x hx =>
-  mem_algClosure.mpr (by simpa using isAlgebraic_algebraMap (R := k) (A := K) ⟨x, hx⟩)
-
-theorem isAlgebraic_of_le {k L : IntermediateField ℝ K} (hle : k ≤ L) {x : K}
-    (hx : IsAlgebraic k x) : IsAlgebraic L x := by
-  obtain ⟨p, hp0, hpx⟩ := hx
-  refine ⟨p.map (IntermediateField.inclusion hle).toRingHom,
-    (Polynomial.map_ne_zero_iff (IntermediateField.inclusion hle).toRingHom.injective).mpr hp0, ?_⟩
-  rw [aeval_def, eval₂_map]
-  exact hpx
 
 /-- `d` extends along finitely many elements algebraic over `k ≤ F`. -/
 theorem exists_derivOn_finset [CharZero K] {k F : IntermediateField ℝ K} (hkF : k ≤ F)
@@ -125,7 +103,7 @@ theorem derivOn_mem_adjoin_algebraic [CharZero K] {k E : IntermediateField ℝ K
 
 /-- Approximation by polynomials in a uniformizer with coefficients in a residue field. -/
 theorem exists_approx {E₁ kb : IntermediateField ℝ K} (hkE : kb ≤ E₁) {ord : K → ℚ}
-    (ho : IsOrder ord) {π : K} (hπE : π ∈ E₁) (hπ0 : π ≠ 0) (hσ : 0 < ord π)
+    (ho : IsOrder ord) {π : K} (hπE : π ∈ E₁) (hπ0 : π ≠ 0)
     (hdisc : ∀ g ∈ E₁, g ≠ 0 → 0 < ord g → ord π ≤ ord g)
     (hres : ∀ g ∈ E₁, OrdGe ord g 0 → ∃ c ∈ kb, g - c = 0 ∨ 0 < ord (g - c)) :
     ∀ N : ℕ, ∀ g ∈ E₁, OrdGe ord g 0 → ∃ p : kb[X], OrdGe ord (g - aeval π p) (N * ord π) := by
@@ -180,61 +158,6 @@ theorem derivOn_zpow {E : IntermediateField ℝ K} {d : K → K} (hd : IsDerivOn
       field_simp
       ring
 
-theorem ord_zpow {ord : K → ℚ} (ho : IsOrder ord) {a : K} (ha : a ≠ 0) (j : ℤ) :
-    ord (a ^ j) = j * ord a := by
-  obtain ⟨n, rfl | rfl⟩ := Int.eq_nat_or_neg j
-  · rw [zpow_natCast, ho.pow ha]
-    push_cast
-    ring
-  · rw [zpow_neg, zpow_natCast, ho.inv (pow_ne_zero _ ha), ho.pow ha]
-    push_cast
-    ring
-
-/-! ### The open valuation-theoretic input -/
-
-/-- **Discreteness of `k̄(z, h)`** (open). A uniformizer `π` with `ord π = 1/e`; every order is a
-multiple of `ord π`. Proof: by the tie lemma with degree bound
-(`Valuation.exists_map_pow_eq_map_algebraMap_of_isAlgebraic`, `n ≤ [k̄(z,h) : k̄(z)]`) every order
-lies in `(1/n!)ℤ`, since orders on `k̄(z)` are integers (`IsOrder.ord_aeval`); take an element of
-least positive order; `ord z⁻¹ = 1` is a multiple of it. -/
-theorem exists_uniformizer_core [CharZero K] {k : IntermediateField ℝ K} {z h : K}
-    (halg : IsAlgebraic (IntermediateField.adjoin ℝ (insert z (k : Set K))) h)
-    {ord : K → ℚ} (ho : IsOrder ord) (hk : ∀ c ∈ k, c ≠ 0 → ord c = 0) (hz : ord z = -1)
-    (hz0 : z ≠ 0) :
-    ∃ π ∈ IntermediateField.adjoin ℝ (insert h (insert z (algClosure k : Set K))), π ≠ 0 ∧
-      ∃ e : ℕ, 0 < e ∧ ord π = 1 / e ∧
-        ∀ g ∈ IntermediateField.adjoin ℝ (insert h (insert z (algClosure k : Set K))), g ≠ 0 →
-          ∃ j : ℤ, ord g = j * ord π :=
-  sorry
-
-/-- **The residue field of `k̄(z, h)` is `k̄`** (open). Proof: on `k̄(z)`, `p(z)/q(z)` of order `≥ 0`
-is congruent to the quotient of the leading coefficients (or to `0`) (`IsOrder.ord_aeval`). For
-`g` algebraic over `k̄(z)`, scale its minimal polynomial so that its coefficients have order `≥ 0`
-and one has order `0`; its reduction `P̄ ∈ k̄[X]` is not constant and splits in `K`, with roots in
-`k̄`; `ord P̄(g) > 0` forces `ord (g - c) > 0` for a root `c`. -/
-theorem exists_residue_core [IsAlgClosed K] [CharZero K] {k : IntermediateField ℝ K} {z h : K}
-    (halg : IsAlgebraic (IntermediateField.adjoin ℝ (insert z (k : Set K))) h)
-    {ord : K → ℚ} (ho : IsOrder ord) (hk : ∀ c ∈ k, c ≠ 0 → ord c = 0) (hz : ord z = -1)
-    (hz0 : z ≠ 0) :
-    ∀ g ∈ IntermediateField.adjoin ℝ (insert h (insert z (algClosure k : Set K))),
-      OrdGe ord g 0 → ∃ c ∈ algClosure k, g - c = 0 ∨ 0 < ord (g - c) :=
-  sorry
-
-/-- **A separable relation over `k(π)`** (open). Proof: `π` is transcendental over `k` (positive
-order, `IsOrder.ord_eq_zero_of_isAlgebraic_of_mem`) and algebraic over `k(z)`, so `z` is algebraic
-over `k(π)` (exchange); hence so is every `g ∈ k̄(z, h)`. Take the minimal polynomial (separable,
-characteristic zero) and multiply it by a power of `π` so that its coefficients have order `≥ 0`. -/
-theorem exists_relation_core [CharZero K] {k : IntermediateField ℝ K} {z h : K}
-    (halg : IsAlgebraic (IntermediateField.adjoin ℝ (insert z (k : Set K))) h)
-    {ord : K → ℚ} (ho : IsOrder ord) (hk : ∀ c ∈ k, c ≠ 0 → ord c = 0) {π : K}
-    (hπ : π ∈ IntermediateField.adjoin ℝ (insert h (insert z (algClosure k : Set K))))
-    (hπ0 : π ≠ 0) (hσ : 0 < ord π) :
-    ∀ g ∈ IntermediateField.adjoin ℝ (insert h (insert z (algClosure k : Set K))),
-      ∃ (n : ℕ) (a : ℕ → K), (∀ i, a i ∈ IntermediateField.adjoin ℝ (insert π (k : Set K))) ∧
-        (∀ i, OrdGe ord (a i) 0) ∧ ∑ i ∈ range n, a i * g ^ i = 0 ∧
-        ∑ i ∈ range n, (i : K) * a i * g ^ (i - 1) ≠ 0 :=
-  sorry
-
 /-- **The bound in an algebraically closed field.** See the module docstring. -/
 theorem ordGe_derivOn_core [IsAlgClosed K] [CharZero K] {k : IntermediateField ℝ K} {z h : K}
     (halg : IsAlgebraic (IntermediateField.adjoin ℝ (insert z (k : Set K))) h)
@@ -279,7 +202,7 @@ theorem ordGe_derivOn_core [IsAlgClosed K] [CharZero K] {k : IntermediateField �
   have happrox : ∀ Q : ℚ, ∀ g ∈ E₁, OrdGe ord g 0 →
       ∃ p : kb[X], OrdGe ord (g - aeval π p) Q := by
     intro Q g hg hg0
-    obtain ⟨p, hp⟩ := exists_approx hkbE₁ ho hπE₁ hπ0 hσ hdisc' hres ⌈Q / ord π⌉₊ g hg hg0
+    obtain ⟨p, hp⟩ := exists_approx hkbE₁ ho hπE₁ hπ0 hdisc' hres ⌈Q / ord π⌉₊ g hg hg0
     refine ⟨p, hp.mono ?_⟩
     have h1 : Q / ord π ≤ ⌈Q / ord π⌉₊ := Nat.le_ceil _
     exact (div_le_iff₀ hσ).mp h1
@@ -301,7 +224,6 @@ theorem ordGe_derivOn_core [IsAlgClosed K] [CharZero K] {k : IntermediateField �
   have hUo : ord U = 0 := by
     rw [hU, ho.div (inv_ne_zero hz0) hπe, ho.inv hz0, ho.pow hπ0, hz, hπo]
     field_simp
-    push_cast
     ring
   -- step 2: relations
   obtain ⟨nu, au, hauF, hau0, hPu, hPu'⟩ :=
@@ -391,7 +313,7 @@ theorem ordGe_derivOn_core [IsAlgClosed K] [CharZero K] {k : IntermediateField �
     by_cases h0 : d' π = 0
     · exact Or.inl h0
     · right
-      simp only [hδ₀, h0, if_false]
+      simp only [hδ₀, h0, ite_false]
       exact min_le_right _ _
   have hUE' : U ∈ E' := div_mem (hFE' hzi) (pow_mem hπE' _)
   have hdU : OrdGe ord (d' U) δ₀ :=
@@ -410,7 +332,7 @@ theorem ordGe_derivOn_core [IsAlgClosed K] [CharZero K] {k : IntermediateField �
     field_simp
     push_cast
     ring
-  have hμ0 : OrdGe ord μ 0 := ge_of_mem ho hk hμ
+  have hμ0 : OrdGe ord μ 0 := ge_of_mem hk hμ
   have hecast : ord ((e₁ + 1 : ℕ) : K) = 0 :=
     hk _ (natCast_mem k _) (Nat.cast_ne_zero.mpr (Nat.succ_ne_zero e₁))
   have hdπσ' : OrdGe ord (d' π) (ord π + δ₀) := by
@@ -425,7 +347,7 @@ theorem ordGe_derivOn_core [IsAlgClosed K] [CharZero K] {k : IntermediateField �
   have hdπσ : OrdGe ord (d' π) (ord π) := by
     by_cases h0 : d' π = 0
     · exact Or.inl h0
-    · have hδ : δ₀ = min 0 (ord (d' π)) := by simp only [hδ₀, h0, if_false]
+    · have hδ : δ₀ = min 0 (ord (d' π)) := by simp only [hδ₀, h0, ite_false]
       rcases hdπσ' with h | h
       · exact absurd h h0
       · right
@@ -445,7 +367,7 @@ theorem ordGe_derivOn_core [IsAlgClosed K] [CharZero K] {k : IntermediateField �
     rw [hu]
     field_simp
   rw [hj, ← hd'F f hf, hff, hd'.mul _ (zpow_mem hπE' j) _ huE', derivOn_zpow hd' hπE' hπ0 j]
-  have hjK : OrdGe ord (j : K) 0 := ge_of_mem ho hk (intCast_mem k j)
+  have hjK : OrdGe ord (j : K) 0 := ge_of_mem hk (intCast_mem k j)
   refine ho.ge_add ?_ ?_
   · have h1 := ho.ge_div (ho.ge_mul hjK (OrdGe.of_eq (ord_zpow ho hπ0 j))) hπ0
     have h2 := ho.ge_mul (ho.ge_mul h1 hdπσ) (OrdGe.of_eq huo)

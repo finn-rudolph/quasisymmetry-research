@@ -12,11 +12,11 @@ import Mathlib.Tactic.Ring
 
 For `exists_puiseux_order` (`MomentFieldPuiseux`).
 
-* `ordGe_derivOn_of_isAlgebraic` (**open**): let `ord` be an order of `K`, trivial on a subfield
-  `k`, with `ord z = -1`, and `h` algebraic over `k(z)`. A derivation `d` of `F = k(z, h)` with
-  `d(k) ⊆ k` and `d z = μ z`, `μ ∈ k`, does not lower the order on `F`. This is the content of
-  Newton–Puiseux: at the place, `F ⊆ k̄((w^{1/e}))`, `w = 1/z`, and `d` acts on
-  `Σ c_q w^q` as `Σ (d c_q - q μ c_q) w^q` with `d c_q ∈ k̄`.
+* `ordGe_derivOn_of_isAlgebraic`: let `ord` be an order of `K`, trivial on a subfield `k`, with
+  `ord z = -1`, and `h` algebraic over `k(z)`. A derivation `d` of `F = k(z, h)` with `d(k) ⊆ k`
+  and `d z = μ z`, `μ ∈ k`, does not lower the order on `F`. This is the content of
+  Newton–Puiseux (at the place, `F ⊆ k̄((w^{1/e}))`, `w = 1/z`, and `d` acts on `Σ c_q w^q` as
+  `Σ (d c_q - q μ c_q) w^q` with `d c_q ∈ k̄`); the proof here avoids Puiseux series.
 * `ordGe_coordDerivs`: hence the three bounds of `exists_puiseux_order`, `∂_s, ∂_t` (with `μ = 0`)
   and `∂_z = θ/z` with `θ = z ∂_z` (`μ = 1`), at *every* place over `z = ∞` trivial on
   `ℝ(i, s, t)`.
