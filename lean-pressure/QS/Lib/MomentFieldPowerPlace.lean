@@ -20,6 +20,7 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
 
 /-!
 # The power rule at a place of a function field of one variable over `ℂ` (lane M221)
@@ -344,6 +345,16 @@ theorem deriv_ne_zero_of_isAlgebraic [CharZero K] (hD : IsRealDeriv D) {I τ z :
   rw [minpoly.aeval, hD.zero] at e
   exact hDz ((mul_eq_zero.mp e.symm).resolve_left
     (hsep.aeval_derivative_ne_zero (minpoly.aeval E z)))
+
+/-- The hypothesis `D I = 0` of `exists_power_rule` is redundant: `2 I · D I = D(I²) = D(-1) = 0`. -/
+theorem IsRealDeriv.deriv_eq_zero_of_sq_eq_neg_one [CharZero K] (hD : IsRealDeriv D) {I : K}
+    (hI : I ^ 2 = -1) : D I = 0 := by
+  have h := hD.sq I
+  rw [hI, hD.neg, hD.one, neg_zero] at h
+  have hI0 : I ≠ 0 := by
+    rintro rfl
+    norm_num at hI
+  exact (mul_eq_zero.mp h.symm).resolve_left (mul_ne_zero two_ne_zero hI0)
 
 /-- **The power rule at a place** (the content of `exists_power_rule`). -/
 theorem exists_power_rule_data [CharZero K] (hD : IsRealDeriv D) {I : K} (hI : I ^ 2 = -1)
