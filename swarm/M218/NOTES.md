@@ -1,4 +1,4 @@
-STATUS 11:00 | now: general helpers (place at a finite point, degree formula, extension from any subfield) | since last: exists_order_pole PROVED (3 axioms), commit 820a1bd | next: general extension without algebraicity for the Puiseux problem
+STATUS 10:55 | now: extra general helpers (intermediate-field wrapper, triviality on algebraic elements) | since last: exists_order_pole PROVED; general extension of ℚ-orders along any field hom PROVED; check.sh PASS on dbba759 | next: helpers, final check, result.md
 
 # M218 notes
 
@@ -15,7 +15,18 @@ Done (commit 820a1bd): `QS/Lib/MomentFieldValuationExtend.lean` (`IsOrder.valuat
 `exists_isOrder_pole`), `exists_order_pole` proved in `MomentFieldPlace.lean` (only the proof,
 docstrings and one plain import changed). Axioms: propext, Classical.choice, Quot.sound.
 
-Plan for the general extension (K/M arbitrary): transcendence basis B of K/M, R = O_M[B]
+Done (commit dbba759): `QS/Lib/MomentFieldValuationGeneral.lean`
+(`exists_valuationSubring_mvPolynomial`, `exists_isOrder_extend_general`); the pole file now
+proves `exists_isOrder_pole` through the general extension and adds `exists_isOrder_zero`,
+`IsOrder.ge_sum`, `ge_aeval`, `ord_aeval`. check.sh PASS (exit 0): 10's proof now needs
+exists_power_rule, exists_puiseux_order, false_of_place_mw only. Draft result in result.md.
+
+Pitfall (module system): `Localization.AtPrime I` for `I` an ideal of `MvPolynomial B ↥O` with
+`O : ValuationSubring` fails to unify the `CommSemiring` instances (`AddMonoidAlgebra.mul'` not
+exposed). Fix: state the localization step for an abstract local ring `O`
+(`exists_valuationSubring_mvPolynomial`) and avoid type ascriptions on `IsLocalization.lift`.
+
+Plan (done) for the general extension (K/M arbitrary): transcendence basis B of K/M, R = O_M[B]
 localized at the prime I = ker(O_M[B] → κ[B]); Chevalley for R; a polynomial with a unit
 coefficient is a unit of R, so v(F[B]) = v(M) (Gauss content without Gauss's lemma); then
 the algebraic step as before.
