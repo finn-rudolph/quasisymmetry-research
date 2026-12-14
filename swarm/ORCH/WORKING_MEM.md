@@ -88,7 +88,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–08 and 31. Witnesses 01–08, 10, 11, 31–38, 39 (one), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 10,718 declarations on 1e869e3. Six-kernel checks
+  Ordinary check PASS, 10,836 declarations on 98e9ad5. Six-kernel checks
   passed 01–08, 31 and all twenty-three proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
@@ -259,7 +259,10 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M234 reserved for the final coefficient lemma of 10 after review of M227. Check the brief against the referee comments.
 
-- M232 proof review of ba45830 since 15:46. Five local lemmas open for 14. New draft data row. Opus 234 turns, 6,093,510 ms, $22.91 reported.
+- M232 reduction accepted at ba45830. Five open local steps remain.
+  See REVIEW for the precise criterion involving the second derivative
+  of R20. One new draft data row. Preserve the generator digest,
+  including its blank final line. Integration pending.
 
 - X185, 39–40 and three examples faithful at 88bbb5f. The five
   files frozen in the main checkout. 22-file blind packet identical. The
@@ -274,7 +277,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   for 41. Merged 5a4c12a with M231 and X185.
 
 - M230 proved trace_core without using 10 or the quartic at 1ed4590.
-  Combined check pending. See result §Reusable field identities for
+  Merged a169ce3 after job 33091768. See result §Reusable field identities for
   first_moment and second_moment, the two remaining steps of 09.
 
 - M236 reserved for the signed meridian PDE, M237 for assembly of 41
