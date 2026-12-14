@@ -50,9 +50,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   30–100 GiB ordinary project-cold on cached Mathlib. Calibrate early.
   Astra xhigh writes statements with English, Fable 5.2 xhigh reviews carefully
   and Opus xhigh writes proofs. No further start approval needed.
-- X171 reserved for public statements 41–44 and witnesses. Add setup to BRIEF
-  at launch. M190 reserved for the finite computation pilot after X171 launches. M191 reserved for the independent X155 determinant
-  proof pilot. All certificate benchmarks run on Opus xhigh (user 23:28).
+- M190 reserved for the finite computation pilot. M191 reserved for the independent
+  X155 determinant proof pilot. All certificate benchmarks run on Opus xhigh (user 23:28).
   See swarm/ORCH/HOWTO.md, Pressure formalization. The scripts
   launch a writer and automatic blind review in a private worktree. A
   statement review belongs to the writer's lane. Worktrees are tracked in
@@ -60,7 +59,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   vacuum imports. The user asked for time and memory estimates, costs of
   smaller certificates and improvements over (N).
 
-- X171 started 2026-12-13 23:39 EST. Astra xhigh, 12-15, 2 GB, 4 h, worktree. public statements of smooth pressure rigidity. Fable 5.2 xhigh blind review queued.
+- X171 started 13 Dec 23:40 EST. Astra xhigh, 12-15, 2 GB, 4 h, worktree.
+  Careful statements 41–44 and witnesses. Fable 5.2 xhigh blind review queued.
 
 ## Round 23
 
@@ -195,4 +195,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X171 (Astra), M189 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X172 (Astra), M192 (Claude), S7 (strategy agents), Q6 (checking agents).
