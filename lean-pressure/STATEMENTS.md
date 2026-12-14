@@ -121,7 +121,7 @@ revision, verdict and file digest at each freeze.
 | `QS/Statements/ParticularAlgebraicity.lean` | `QS.ParticularAlgebraicity` | [158f9204, 40380b5f], X153 theorem, X152 cubic, X158 algebraicity and reviews | careful (20) | draft X178 | — |
 | `QS/Statements/ParticularAlgebraicity_witness.lean` | `QS.ParticularAlgebraicity_witness` | `statements/ParticularAlgebraicity.md`, X164 controls and X158 sharpness | careful (20) | draft X178 | — |
 | `QS/Statements/ParticularPlaces.lean` | `QS.ParticularPlaces` | [8760daf8], X151 D, H, I–L, P, REVIEW §§2–5 and X87 zeros, poles | careful (21) | draft X178 | — |
-| `QS/Statements/ParticularPlaces_witness.lean` | `QS.ParticularPlaces_witness` | `statements/ParticularPlaces.md`, X31 C and X87 exporter | careful (21) | draft X178 | — |
+| `QS/Statements/ParticularPlaces_witness.lean` | `QS.ParticularPlaces_witness` | `statements/ParticularPlaces.md`, X31 C, X87 exporter and X151 B | careful (21) | draft X178 | — |
 | `QS/Statements/ParticularConics.lean` | `QS.ParticularConics` | [3a5e47e5], X151 level5 and REVIEW §5 | careful (22) | draft X178 | — |
 | `QS/Statements/ParticularConics_witness.lean` | `QS.ParticularConics_witness` | `statements/ParticularConics.md`, X164 controls and X31 C | careful (22) | draft X178 | — |
 | `QS/Statements/QuarticRigidity.lean` | `QS.QuarticRigidity` | [b2332274, 121e6f10], X85 constant_curvature, X151 ellipses, quartic, closed and reviews | careful (23) | draft X178 | — |
