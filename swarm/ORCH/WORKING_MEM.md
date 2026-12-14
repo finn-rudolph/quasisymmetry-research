@@ -114,6 +114,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M197 started 2026-12-14 03:30 EST. Opus xhigh, 8-11, 4 GB, 4 h, worktree. an exact eight-row determinant in Lean. Compare direct and factored proofs of the same exact case for 34 with independent replay.
 
+- X175 started 2026-12-14 03:33 EST. Astra xhigh, 0-3, 4 GB, 5 h, worktree. the disk coordinates and pressure equations. Careful statements 17–19. Fable 5.2 xhigh blind review queued.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
