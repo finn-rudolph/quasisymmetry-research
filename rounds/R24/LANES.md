@@ -37,8 +37,6 @@ X181 reserved for [the definite branch conclusion 29–30](../../swarm/X181/BRIE
 
 M214 reserved for [the 05–07 witnesses](../../swarm/M214/BRIEF.md), Opus xhigh.
 
-M215 reserved for [singular defect estimates in 07](../../swarm/M215/BRIEF.md), Opus xhigh.
-
 M216 reserved for [physical moments at rank zero in 09](../../swarm/M216/BRIEF.md), Opus xhigh.
 
 M217 reserved for [circle assembly at rank zero in 11](../../swarm/M217/BRIEF.md), Opus xhigh.
@@ -97,3 +95,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M210 | analyticity in magnetic time | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 07:47, 5 h | RUNNING. [Brief](../../swarm/M210/BRIEF.md). Prove 31 with trajectories and first variations. |
 | X180 | the independent clock | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 09:07, 5 h | REVIEWING. Drafts 27–28 and witnesses at 77f6acf. Astra 11,506,376 tokens. Fable 5.2 xhigh since 09:21. |
 | M211 | the transverse Hessian ranks | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 09:10, 5 h | RUNNING. [Brief](../../swarm/M211/BRIEF.md). Prove 06 from the extended action and the primitive representation. |
+| M215 | defect estimates at a singular axis | worktree, Opus xhigh, 4-7, 4 GB | 2026-12-14 09:48, 5 h | RUNNING. [Brief](../../swarm/M215/BRIEF.md). Prove 07 for the two singular ranks, retaining the full derivative estimates. |
