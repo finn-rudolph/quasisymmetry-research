@@ -50,7 +50,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   30–100 GiB ordinary project-cold on cached Mathlib. Calibrate early.
   Astra xhigh writes statements with English, Fable 5.2 xhigh reviews carefully
   and Opus xhigh writes proofs. No further start approval needed.
-- M190 reserved for the finite computation pilot. M191 reserved for the independent
+- M191 reserved for the independent
   X155 determinant proof pilot. All certificate benchmarks run on Opus xhigh (user 23:28).
   User authorizes optimizations and creative research where the measurements
   support them. Keep certificates and their representations behind the mathematical
@@ -63,7 +63,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   smaller certificates and improvements over (N).
 
 - X171 merged 7e30846. Statements 41–44 and three witnesses frozen at 64c1fcc24b,
-  15 matching hashes, seven open proofs. X172 and X173 briefs prepared.
+  15 matching hashes, seven open proofs. X172, X173 and M192 briefs prepared.
   The Fable sandbox hides ~/.elan. ORCH reran the actual check twice, both
   passed. The launcher now supplies a private Lean toolchain to each worktree.
   See the proposed witness charts and conventions in X171/REVIEW.md.
