@@ -1,0 +1,2 @@
+STATUS 09:08 | now: auditing the source equations and clock convention | since last: read rules and X180 brief | next: English statements for 27–28
+Work in lean-pressure only and this lane. The worktree branch X180 starts at ae33123. Read 19, 20 and 24–26 before fixing real Taylor hypotheses. Check both finite-field readings against the source papers, and record the arclength sign choice for use in 29. End by 14:07 EST.
