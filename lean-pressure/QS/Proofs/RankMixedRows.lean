@@ -9,7 +9,8 @@ import Mathlib.Tactic.Ring
 
 * `row21_eq` (proved from the free identities of 12): `R₂₁ = Q = 4 DE + 2 e w m` in L with `e ≠ 0`.
 * `row32_identity` (open, exact computation): `RankMixed.Row32Identity`, the evaluation of `R₃₂` giving `Da = φ`.
-* `reduced_rows` (open, exact computation): `RankMixed.ReducedRows`, the evaluation of `R₂₀, R₃₁, R₄₂, R₄₃`.
+* `row20_identity`, `row31_reduced`, `row4_reduced` (open, exact computations at degrees two, three, four):
+  the evaluations of `R₂₀`, `R₃₁` and `R₄₂, R₄₃`; `reduced_rows` (`RankMixed.ReducedRows`) follows.
 * `formal_moving_arc` (open): `RankMixed.FormalMovingArc`, X157's projection, surface and curve steps for
   real power series at one center; `moving_arc_algebra` follows (`RankMixedFormal`, no analyticity).
 The two exact computations are checked on free jets by `lean-pressure/gen/rank_mixed_rows.py --check`
@@ -40,9 +41,31 @@ Open: it needs the evaluation of `QS.RankOne.Data.row 3 2` from the definitions 
 `RankOneSources` (shape through degree three, sources through degree three). -/
 theorem row32_identity : Row32Identity := sorry
 
-/-- The evaluation of `Df₂` (from `R₂₀`), `R₃₁`, `R₄₂`, `R₄₃` after `R₂₀ = R₃₀ = 0` in the state jets.
-Open: the same row evaluation as `row32_identity`, through degree four. -/
-theorem reduced_rows : ReducedRows := sorry
+/-- `R₂₀ = 2w (Df₂ - fd₂)` (degree two). Open: the evaluation of `QS.RankOne.Data.row 2 0`. -/
+theorem row20_identity : Row20Identity := sorry
+
+/-- `R₃₁` after `R₂₀ = 0` (degree three). Open: the evaluation of `QS.RankOne.Data.row 3 1`. -/
+theorem row31_reduced : Row31Reduced := sorry
+
+/-- `R₄₂`, `R₄₃` after `R₂₀ = R₃₀ = 0` (degree four). Open: the evaluation of `QS.RankOne.Data.row 4 2`,
+`row 4 3`, through the sources and the shape of degree four. -/
+theorem row4_reduced : Row4Reduced := sorry
+
+/-- The reduced rows from the three evaluations: `R₂₀ = 0` and the pivot `2w ≠ 0` give `Df₂ = fd₂`. -/
+theorem reducedRows_of (r20 : Row20Identity) (r31 : Row31Reduced) (r4 : Row4Reduced) : ReducedRows := by
+  intro d J hL he reg ric h20 h30 l hl
+  have hw : w d l ≠ 0 := pow_ne_zero 2 (reg.positive l hl).ne'
+  have e20 := r20 d J hL he reg ric l hl
+  rw [h20 l hl] at e20
+  have hf : deriv (d.f 2) l = Data.fd2 d.c (w d l) (w d l)⁻¹ (m d l) (d.f 2 l) (xj d l) (yj d l) := by
+    rcases mul_eq_zero.mp e20.symm with h | h
+    · exact absurd h (mul_ne_zero two_ne_zero hw)
+    · exact sub_eq_zero.mp h
+  exact ⟨hf, r31 d J hL he reg ric h20 l hl, (r4 d J hL he reg ric h20 h30 l hl).1,
+    (r4 d J hL he reg ric h20 h30 l hl).2⟩
+
+/-- The evaluation of `Df₂` (from `R₂₀`), `R₃₁`, `R₄₂`, `R₄₃` after `R₂₀ = R₃₀ = 0` in the state jets. -/
+theorem reduced_rows : ReducedRows := reducedRows_of row20_identity row31_reduced row4_reduced
 
 /-- X157's moving-arc exclusion (lproject, lsurface, lcurve; REVIEW §4) for real power series at one center
 of the arc, as in the route of M207/M212 for companion 10 (`formal_mixed_arc_S_const`).

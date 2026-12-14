@@ -15,7 +15,8 @@ The open steps of 14 are recorded here as propositions with exact hypotheses:
 * `Row32Identity` (exact computation): the identity of X177/result §14 (X157/lpole.py `energy`) expressing the
   actual row `R₃₂` of `QS.RankOne.Data.row` through `Da - φ`, `Q` and `DQ`, after `R₂₀ = 0`;
 * `ReducedRows` (exact computation): `Df₂`, `R₃₁`, `R₄₂`, `R₄₃` after `R₂₀ = R₃₀ = 0` are the generated
-  polynomials of `QS.Data.RankMixedRowData` in the state jets;
+  polynomials of `QS.Data.RankMixedRowData` in the state jets; it follows from `Row20Identity` (degree two),
+  `Row31Reduced` (degree three) and `Row4Reduced` (degree four);
 * `MovingArcAlgebra` (X157/lproject, lsurface, lcurve): no open arc with `Dk ≠ 0` carries the undivided
   equations and the reduced rows. It mentions no row of `RankOneRows`. It follows from its formal version at
   one center, `FormalMovingArc` (`RankMixedFormal`).
@@ -93,6 +94,26 @@ def ReducedRows : Prop :=
     (∀ l ∈ J, d.row 2 0 l = 0) → (∀ l ∈ J, d.row 3 0 l = 0) → ∀ l ∈ J,
       deriv (d.f 2) l = Data.fd2 d.c (w d l) (w d l)⁻¹ (m d l) (d.f 2 l) (xj d l) (yj d l) ∧
       d.row 3 1 l = Data.r31 d.c (w d l) (w d l)⁻¹ (m d l) (d.f 2 l) (xj d l) (yj d l) ∧
+      d.row 4 2 l = Data.r42 d.c (w d l) (w d l)⁻¹ (m d l) (d.f 2 l) (xj d l) (yj d l) ∧
+      d.row 4 3 l = Data.r43 d.c (w d l) (w d l)⁻¹ (m d l) (d.f 2 l) (xj d l) (yj d l)
+
+/-- `R₂₀ = 2w (Df₂ - fd₂)` on smooth data with the tilt law (degree two): the prescription of `Df₂` with
+pivot `2k²`. -/
+def Row20Identity : Prop :=
+  ∀ (d : RankOne.Data) (J : Set ℝ), d.c.InL → d.c.e ≠ 0 → d.RegularOn J → d.RiccatiOn J → ∀ l ∈ J,
+    d.row 2 0 l =
+      2 * w d l * (deriv (d.f 2) l - Data.fd2 d.c (w d l) (w d l)⁻¹ (m d l) (d.f 2 l) (xj d l) (yj d l))
+
+/-- `R₃₁` after `R₂₀ = 0` (degree three). -/
+def Row31Reduced : Prop :=
+  ∀ (d : RankOne.Data) (J : Set ℝ), d.c.InL → d.c.e ≠ 0 → d.RegularOn J → d.RiccatiOn J →
+    (∀ l ∈ J, d.row 2 0 l = 0) → ∀ l ∈ J,
+      d.row 3 1 l = Data.r31 d.c (w d l) (w d l)⁻¹ (m d l) (d.f 2 l) (xj d l) (yj d l)
+
+/-- `R₄₂`, `R₄₃` after `R₂₀ = R₃₀ = 0` (degree four). -/
+def Row4Reduced : Prop :=
+  ∀ (d : RankOne.Data) (J : Set ℝ), d.c.InL → d.c.e ≠ 0 → d.RegularOn J → d.RiccatiOn J →
+    (∀ l ∈ J, d.row 2 0 l = 0) → (∀ l ∈ J, d.row 3 0 l = 0) → ∀ l ∈ J,
       d.row 4 2 l = Data.r42 d.c (w d l) (w d l)⁻¹ (m d l) (d.f 2 l) (xj d l) (yj d l) ∧
       d.row 4 3 l = Data.r43 d.c (w d l) (w d l)⁻¹ (m d l) (d.f 2 l) (xj d l) (yj d l)
 
