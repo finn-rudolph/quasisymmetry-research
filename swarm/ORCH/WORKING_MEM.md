@@ -179,7 +179,11 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   writer. Lean briefs do not.
 - Always queue a fresh Astra xhigh referee at lane completion. Use `swarm/ORCH/launch_research.sh` for new
   main-checkout research lanes. See HOWTO for other launches and resumes.
-- Freezing a lane and reopening a frozen row need the user's go.
+- Standing user authorization, 13 Dec 2026. Freeze faithful Lean statements
+  and their reviewed definitions after the required checks, including the
+  SHA-256 register update, without asking for a separate go. This applies
+  across projects and rounds. Reopening an already frozen careful row is
+  a separate decision under rules/ORCH.md.
 - Memory shares follow what is free (`free -m`); `swarm.slice` caps all runs at about 9 GB together. Checks over
   about 8 GB go to the cluster.
 - Codex lane prompts say only what the lane's rules do not. Watch the Codex usage: on 11 Dec the account hit its
