@@ -1,4 +1,4 @@
-STATUS 14:25 | now: skeleton of 13 in RankTransverse* modules | since last: read sources (X157 transverse/disk/REVIEW §2, X177) | next: prove smooth finish, zero arcs, constant state
+STATUS 14:10 | now: 13 assembled from two named open local lemmas (movingLaw, constantState) | since last: proved smooth periodic finish, zero-norm arcs, constant torsion by density | next: check.sh, row-reduction interface, examine constant-state step
 # M231 notes
 
 Route (X157/transverse steps 2-5, REVIEW §2 item 5):
