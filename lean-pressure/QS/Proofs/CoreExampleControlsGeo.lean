@@ -6,6 +6,7 @@ public import QS.Proofs.CoreExampleBoozer
 public import QS.Proofs.CoreExampleMeridian
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import QS.Proofs.CoreControlMeridian
 
 /-! Lane M214. Star-shaped meridian levels of the two S6 controls
 (`QS.CoreExample.Axi.IsStar`, `Axi.IsBoundary`):
@@ -283,17 +284,16 @@ noncomputable abbrev vertSolid : Set E3 := vertAxi.starSolid (1 / 20) (1 / 10000
 /-- The solid of the radial control: `Ψ_r < 1/20000` inside the meridian disk of radius `1/10`. -/
 noncomputable abbrev radSolid : Set E3 := radAxi.starSolid (1 / 10) (1 / 20000)
 
-/-- **Open.** The meridian section of the vertical solid,
+/-- The meridian section of the vertical solid,
 `{(t, z) : t > 0, (t - 1)² + z² < 1/400, g(t, z) < 10⁻⁶}` in `(t, z) = (R², z)`, is a smooth disk:
 the image of the open unit disk under an injective smooth map with bijective derivative. The
 section is strictly star-shaped about `(1, 0)` (`vert_star`) and its boundary is the level
-`g = 10⁻⁶` within the disk of radius `1/20` (`vert_boundary`), so the radius `ρ(α)` of the
-boundary in direction `α` is smooth and `2π`-periodic by the implicit function theorem, and
-`y ↦ (1, 0) + σ(|y|, α) (cos α, sin α)` works with `σ(τ, α) = τ (c + χ(τ) (ρ(α) - c))` for a
-constant `0 < c < min ρ` and a smooth cutoff `χ` (`0` near `0`, `1` near `1`, nondecreasing). -/
+`g = 10⁻⁶` within the disk of radius `1/20` (`vert_boundary`); the chart is the inverse of
+`v ↦ v / √(|v|² + b - g)` (lane M228, `Axi.exists_meridianChart`). -/
 theorem meridian_vertical :
     ∃ D : ℝ × ℝ → ℝ × ℝ, IsMeridianChart D (vertAxi.meridianSection (1 / 20) (1 / 1000000)) :=
-  sorry
+  Axi.exists_meridianChart vertAxi_good (by simp [vertAxi]) (by norm_num) (by norm_num)
+    (by norm_num) vert_star vert_boundary
 
 theorem solid_vertical : IsOpenSolidTorus vertSolid := by
   obtain ⟨D, hD⟩ := meridian_vertical
@@ -318,10 +318,11 @@ theorem chart_vertical : ∀ t ∈ Set.Ioo (0 : ℝ) (1 / 1000000), ∃ (X : ℝ
     exact Axi.chart_of_rotChart vertAxi_good (by simp [vertAxi]) (by norm_num) (by norm_num)
       vert_star vert_boundary vert_d0 ht hX
 
-/-- **Open.** As `meridian_vertical`, for the radial section (`rad_star`, `rad_boundary`). -/
+/-- As `meridian_vertical`, for the radial section (`rad_star`, `rad_boundary`). -/
 theorem meridian_radial :
     ∃ D : ℝ × ℝ → ℝ × ℝ, IsMeridianChart D (radAxi.meridianSection (1 / 10) (1 / 20000)) :=
-  sorry
+  Axi.exists_meridianChart radAxi_good (by norm_num [radAxi]) (by norm_num) (by norm_num)
+    (by norm_num) rad_star rad_boundary
 
 theorem solid_radial : IsOpenSolidTorus radSolid := by
   obtain ⟨D, hD⟩ := meridian_radial
