@@ -1,4 +1,4 @@
-STATUS 01:53 | now: symbolic form of the rate hypotheses of row_C/M/N (readability) | since last: blocks 64/256/1024 on N (no gain: final merge = whole sum), reduced-jet sizing (-12% only), project-cold build 84 s, data-shard edit 42.8 s, replay of row_C/row_M/symbolic in nanoda/con-leche/con-ron/leanchecker (all accept), #guard_msgs negative controls in QS/Tests; result.md rewritten; check.sh PASS | next: final check, result.md, sync. lean4lean blocked (olean header mismatch)
+STATUS 02:03 | now: final checks and result.md | since last: Model x δ with symbolic rate fields and row_C/M/N_model (7fc0d82); kernel cost per size (0.4 ms/product term); Lean data rows = X152 transfer.py rows exactly (crosscheck.py); blocks/reduced-jet/cold-build/replay as before; check.sh PASS (711 decls) | next: final check.sh, sync, return. lean4lean blocked (olean header mismatch)
 # M190 notes (pilot G, companion 19)
 
 Done (lean-pressure, committed):

@@ -10,6 +10,10 @@ The symbolic part (§1a) proves the increments and terminal projection of the sa
 complete rows. Replacing all row data by empty lists would therefore make `row_C/M/N` trivial; the plan's
 input-link requirement is not met yet.
 
+What is checked outside Lean: `swarm/M190/crosscheck.py` parses the committed Lean files, decodes the packed
+codes and compares the seven rows exactly with the second, independent exporter `swarm/X152/transfer.py`.
+All residuals are zero (`measure/crosscheck.txt`). This covers raw Q2, C32, Q3, C43 and reduced C, M, N.
+
 Everything is in `lean-pressure/` at this lane's last commit. Nothing uses `sorry`, and the axioms are only
 `propext`, `Classical.choice` and `Quot.sound`. `swarm/sw lean-pressure M190 check.sh` passes: 711
 declarations audited, and the only `sorry`s are the seven pre-existing frozen `X.proof` stubs of other lanes.
@@ -130,6 +134,18 @@ each run twice. Raw logs are in `swarm/M190/measure/`.
 - **Profile of `StepsQ2`:** the four derivation checks take 0.09, 0.24, 1.05 and 2.26 s for jets of 104, 272,
   566 and 1,189 terms, roughly proportional to output size times the number of rates.
 - Importing all three row modules costs 5.7 s and 2.1 GB.
+- **Kernel cost against size** (`rowlift_kernel.txt`):
+
+  | check | size | kernel time | per term |
+  |---|---|---|---|
+  | `sum_C` | 2,251 product terms | 0.55 s | 0.24 ms |
+  | `sum_M` | 15,470 product terms | 5.4 s | 0.35 ms |
+  | `sum_N` | 52,499 product terms | 20 s | 0.38 ms |
+  | `deriv_*` (19 rate components) | 104–2,231 output terms | 0.09–3.3 s | about 1.5–2 ms |
+  | `supp_*` | — | 19–48 ms | — |
+
+  Growth is mildly superlinear. For forecasting I would use about 0.4 ms per product term for sums and 2 ms
+  per output term for derivations, then measure again for codes much longer than 305 bits.
 
 **Independent replay** (`replay.txt`; separate processes, not Lake). The table check `sum_N` alone takes
 12.2 s in nanoda and 37.2 s in con-leche. The generic soundness closure (`checkSum_sound`,
