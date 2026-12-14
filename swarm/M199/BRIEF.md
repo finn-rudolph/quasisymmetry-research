@@ -24,3 +24,8 @@ Keep all frozen files and other lanes' work intact.
 
 Run `swarm/sw lean-pressure M199 check.sh`, commit named files and
 use `swarm/sw sync M199` for the lane files.
+
+## Setup
+
+Opus xhigh, 8-11, 4 GB, worktree `~/Code/mhd_wt/M199`. Time limit
+5 hours from 2026-12-14 05:11 EST.

@@ -137,6 +137,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M202 started 2026-12-14 05:09 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. the smooth angular action on a regular band. Prove 02 using the atlas of 01 now verified.
 
+- M199 started 2026-12-14 05:11 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. a force-free example with nonconstant multiplier. Prove the witness for 43 and 44, including the charts and physical hypotheses.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
