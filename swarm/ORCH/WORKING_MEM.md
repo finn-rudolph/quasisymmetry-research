@@ -238,6 +238,10 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   and the per-file logs from out/M209/mem2 to the M209 worktree.
   Same-node control 33059898 passed, totals in benchmarks.md. M209 has
   the 30 per-file logs in swarm/M209/scratch/paired and a note in INBOX.
+  M209/fastcmp jobs 33061534–38 submitted on 9e8f2b5 to node1922.
+  The first is a two-pass comparison, then four lower-cap jobs. Get
+  stripped logs from out/M209/fastcmp to the worktree including host and
+  per-file reports. Do not copy the private build folder.
   M213/stages submitted 33061312 on ef7444c (4 checks, 384 GiB,
   out/M213/stages). Get the stripped stage logs to the M213 worktree.
   Both M209 and M213 have request(s) in the worktree JOBS, copied to
