@@ -164,7 +164,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - M211 merged 62d64dc. The transverse ranks, zero-rank estimates,
   linear return and signed label are proved. See the even profile lemma.
 
-- M215 started 2026-12-14 09:48 EST. Opus xhigh, 4-7, 4 GB, 5 h, worktree. defect estimates at a singular axis. Prove 07 for the two singular ranks, retaining the full derivative estimates.
+- M215 finished at 07c7825. Defect bounds for both singular ranks proved. Integration pending.
 
 - X181 merged f7d1d46. Tested a00e314 on the cluster, job 33068069. Identical 25-file blind review packet. See X181/REVIEW for the conditional proof of 29 in tests, remaining reparametrization in 30 and the two witness caveats.
 
