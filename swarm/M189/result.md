@@ -33,10 +33,15 @@ Lane's own work throughout: every grade below is **CLAIM, internally checked**, 
 | **§5.4.** A flat primitive forces the azimuthal field. So flat-primitive branches concern only that field. | CLAIM, proof with one standard fact quoted (jets of return maps) | [proof.md §5.4](proof.md) |
 | **§5.5.** Łojasiewicz bound on the return displacement; its use against the flat residual minimum of rank one. | bound: CLAIM; application: **heuristic** | [proof.md §5.5](proof.md) |
 
-Exact checks, both exit 0 in a few seconds at 1 GB, commands in the file headers:
-[check_formal.py](checks/check_formal.py) (23 identities: the rows of the Lie derivative, the cross-derivative
-identity, (F4) for $m\le8$, (F5) for $2\le m\le8$) and [check_generic.py](checks/check_generic.py) (12
-identities: (F4) for $m\le6$ with generic higher-order terms in every series).
+Exact checks, all exit 0 at 1 GB on cores 8–11, commands in the file headers:
+
+- [check_formal.py](checks/check_formal.py), a few seconds: 23 identities (the rows of the Lie derivative, the
+  cross-derivative identity, (F4) for $m\le8$, (F5) for $2\le m\le8$).
+- [check_generic.py](checks/check_generic.py), 5 s: 12 identities ((F4) for $m\le6$ with generic higher-order
+  terms in every series).
+- [check_system.py](checks/check_system.py), 72 s: the whole induction step as one linear system without any hand
+  reduction, exact over $\mathbb Q(i)$, $m=2,\dots,5$, at 8 parameter cases (random and special loci) times 4
+  modes; Steps 1–3 for $m=1$. A check at sample parameters: it supports the proof, which covers all values.
 
 ## What this says about the structure of the problem
 
@@ -71,7 +76,8 @@ identities: (F4) for $m\le6$ with generic higher-order terms in every series).
 
 - No cluster request. No run is pending.
 - Two runs of an earlier, slower form of check_generic.py were stopped by time limits (one with no output, one
-  after passing $m\le4$). They are not results. The committed script is the faster form and finished with PASS.
+  after passing $m\le4$), and one run of an earlier form of check_system.py was stopped at 540 s after passing
+  $m\le3$. They are not results. The committed scripts are the faster forms and all finished with PASS.
 
 ## Not pursued, and next steps
 

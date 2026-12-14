@@ -1,4 +1,4 @@
-STATUS 00:12 | now: last review pass of proof.md §5, then final result.md | since last: Lemma F made unconditional; Corollaries D (no density hypothesis) and E; §5.2: one non-closed line => defect zero => X162 links 7-11 (82 pages) not needed; second exact check check_generic.py PASS | next: final sync by 03:00
+STATUS 00:25 | now: final consistency pass over first_test.md, proof.md, result.md | since last: third exact check check_system.py PASS (whole induction step as a linear system, m<=5); page counts corrected (X87 stays) | next: final sync; then stop unless a new idea on the all-lines-closed case appears
 
 # M189 notes
 
@@ -29,6 +29,14 @@ Deadline 03:27 EST (launch 23:27, 4 h). Inbox empty at 23:55 and 00:12.
 - **checks/check_generic.py** -> check_generic.txt: 12 identities, PASS, exit 0, 5 s. (F4) for m <= 6 with generic
   higher-order terms. Two earlier slower forms were stopped by time limits (sympy series; then truncation degree
   m+3 passed m <= 4 in 100 s). The committed form truncates at degree m+1.
+- **checks/check_system.py** -> check_system.txt: PASS, exit 0, 72 s. Whole induction step of Lemma F as one linear
+  system (no hand reduction), exact RREF over Q(i), m = 2..5, 8 parameter cases x 4 modes; m = 1 Steps 1-3.
+  An earlier form using sympy nullspace was stopped at 540 s after m <= 3 (not a result).
+- Page counts: link 6 (X151, X153) cites X87 zeros.md/poles.md (counted in overview group 4), and none of X152,
+  X159, X160, X161, X165, X158 except one "compare". So with a non-closed line about 77 of group 4's 82 pages
+  drop, plus X151 quartic.md. Text search only; proofs not re-read for hidden dependence.
+- Observation: during one run `swarm/sw` printed "line 425: syntax error" after its timeout message; the script
+  seems to have been edited while running. Not touched.
 
 ## Key ideas (for a fresh agent)
 

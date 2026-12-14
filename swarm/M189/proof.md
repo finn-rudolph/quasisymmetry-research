@@ -1,8 +1,9 @@
 # Real-analytic fields: from a circular axis to one rotation
 
 Evidence level of everything here: **CLAIM** (complete written proof, internally checked, exact checks of the
-identities of §3 in [checks/check_formal.py](checks/check_formal.py) and
-[checks/check_generic.py](checks/check_generic.py); not refereed).
+identities of §3 in [checks/check_formal.py](checks/check_formal.py),
+[checks/check_generic.py](checks/check_generic.py) and [checks/check_system.py](checks/check_system.py); not
+refereed).
 
 ## 0. Statements
 
@@ -61,7 +62,9 @@ other than tori of revolution. This removes the "non-symmetric choice of tori" f
 
 ## 1. Inputs and four short identities
 
-**Input 1** ([5a3f3149](../../knowledge/graph/5a3f3149.md); X162 links 1–2). There is a smooth vector field $K$ on
+**Input 1** ([5a3f3149](../../knowledge/graph/5a3f3149.md); [X162 REVIEW](../X162/REVIEW.md#L17) link 1 for the
+action on the regular tori, link 2 for the free smooth extension through the axis and positive curvature; for
+constant pressure [X164](../X164/REVIEW.md)). There is a smooth vector field $K$ on
 $U$, nowhere zero, generating a free action of $\mathbb R/2\pi\mathbb Z$ on $U$, tangent to every $S_s$, with
 $$
  [K,B]=0,\qquad \operatorname{div}K=0,\qquad KF=0,
@@ -253,7 +256,14 @@ extracts (F4) for $m=1,\dots,8$ and verifies (F5) with its three coefficients fo
 [checks/check_generic.py](checks/check_generic.py) repeats the extraction of (F4) for $m=1,\dots,6$ with one
 further generic homogeneous term in every series (background, $W$, $h$, $\eta$, and the first-order part of
 $B\times W$ for $m=1$) and confirms that none of them reaches degree $m-1$ of (F3) and that all lower degrees
-vanish. [Output](checks/check_generic.txt): 12 identities, PASS. For general $m$ the two computations behind (F4) and (F5)
+vanish. [Output](checks/check_generic.txt): 12 identities, PASS.
+[checks/check_system.py](checks/check_system.py) uses no reduction at all: for $m=2,\dots,5$ it writes every
+monomial coefficient of the three rows of (1.4), of $\operatorname{div}W=0$ and of $Bh=0$ in the relevant degrees
+as one linear system in all coefficients of $W_m,W_{m+1},h_{m-1},h_m$ on a mode $e^{ik\phi}$, and verifies by exact
+row reduction over $\mathbb Q(i)$ that every solution has $W_m=0$ and $h_{m-1}=0$; for $m=1$ it verifies Steps 1–3.
+This is at sample parameters (three random rational triples $(a,\beta,c)$ and the loci $\beta=0$, $a=0$,
+$a=\beta=0$, $a=\beta=c=0$, $c=0$; $k=1,2,3,-1$), so it supports the hand proof and does not replace it.
+[Output](checks/check_system.txt): PASS. For general $m$ the two computations behind (F4) and (F5)
 are the one-line expansions
 $\partial_x(s_1x^{m-1})+\partial_y(q_1x^{m-1})=(m+1)a\,x^{m-1}+(m-1)\beta\,x^{m-2}y$ and
 $\mathcal Lx^{m-1}=(m-1)x^{m-2}s_1$, $\mathcal L(x^{m-2}y)=(m-2)x^{m-3}y\,s_1-x^{m-2}q_1$.
@@ -316,8 +326,17 @@ continuous. $A=B\cdot K$ is constant on $S$ (the covariant Boozer form has const
 constant on $R$-orbits, which are the $K$-orbits. If $A\ne0$, $\chi=B\cdot R/A$ is constant on each orbit and the
 two least periods $2\pi$ give $|\chi|=1$. $\square$
 
-The hypothesis $dF\wedge dG\not\equiv0$ cannot be dropped for closed lines by this argument; the azimuthal field
-has $G\equiv0$ and there the conclusion holds for a different reason (every invariant torus is a union of circles).
+**Scope of Corollary D.**
+
+- *$B\cdot K=0$ on $S$.* Then $K\parallel R$ still holds when $S\setminus Z$ is dense, the lines on $S$ are closed
+  meridians, and $K=\pm R$ can fail: the contravariant Boozer form depends on the normal density of the chosen
+  label near $S$, and for a density that is not rotation invariant the toroidal Boozer angle is a nonlinear function
+  of the geometric one, so $K=R/g$ with $g$ a nonconstant function of the toroidal angle. With a rotation-invariant
+  density $K=\pm R$.
+- *$dF\wedge dG\equiv0$.* For the azimuthal field the conclusion holds for a different reason (every invariant
+  torus is a union of circles). In general the hypothesis looks necessary (**heuristic**, no example checked): on a
+  band of closed lines of an axisymmetric field whose strength is constant on its flux surfaces, a non-symmetric
+  union of closed lines across the band would be a resonant quasisymmetric torus.
 
 ## 5. What analyticity gives toward circularity
 
