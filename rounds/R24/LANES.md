@@ -39,8 +39,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-M252 reserved for [the Frenet moments of 32](../../swarm/M252/BRIEF.md), Opus xhigh.
-
 M253 reserved for [higher order reconstruction in 12](../../swarm/M253/BRIEF.md), Opus xhigh.
 
 M254 reserved for [radial transport in 18](../../swarm/M254/BRIEF.md), Opus xhigh.
@@ -135,3 +133,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M251 | the last two moment equations in 09 | worktree, Opus xhigh, 4-5, 4 GB | 2026-12-14 17:46, 5 h | ENDED. [09 and 11 proved](../../swarm/M251/result.md). Opus 45 turns, 593,618 ms, $2.24 reported. |
 | M249 | continuation at nonzero pairing | worktree, Opus xhigh, 6-7, 4 GB | 2026-12-14 17:48, 5 h | RUNNING. [Brief](../../swarm/M249/BRIEF.md). Prove 33 with both directions and arbitrary phase speed. |
 | M250 | continuation at zero pairing | worktree, Opus xhigh, 4-5, 4 GB | 2026-12-14 17:58, 5 h | RUNNING. [Brief](../../swarm/M250/BRIEF.md). Develop 34 on regular tori and separate estimates for reuse. |
+| M252 | the Frenet moment on a resonant band | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 18:09, 5 h | RUNNING. [Brief](../../swarm/M252/BRIEF.md). Complete the one remaining implication in 32. |
