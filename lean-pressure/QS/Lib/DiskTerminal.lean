@@ -32,6 +32,9 @@ Main results.
 * `variation_curl`: for every shape degree `m = j + 2 ≥ 2`, the curl of the variation of the covariant
   pairing by the free binormal term `f xᵐ L` and a new radial difference `h` is
   `m k ((Df + (2nσ - D log k) f) xᵐ⁻¹ - (m-1) n f xᵐ⁻² y) + R h` (disk.md §3, display after (4)).
+* `terminal_projection`: for `h` homogeneous of degree `m - 1` the actual variation covector is homogeneous of
+  degree `m`, so the terminal projection `(m+1) E_θ - R E` of disk.md (4) is `q` times that curl.
+* `riccati_forced`: Riccati in the forced variables, disk.md (3).
 * `solve_increment`: after solving the `xᵐ⁻² y` coefficient for `f`, the row `Q_m = (m-1) n c₀` changes by
   `(m-1) n δ₀ + D δ₁ - 2 p δ₁`, `p = D log k - n σ`, with `δᵢ` the coefficients of `R h / (m+1)`.
 * `increments_two`, ..., `increments_five`: the four lines of the table of disk.md §3, with all phases.
@@ -175,6 +178,65 @@ theorem variation_curl (j : ℕ) {n k ki τ σ L s1 f f1 h : A} (hk : k * ki = 1
     hDf, hnx, hny, hkx, hky, hkix, hkiy, hτx, hτy, hσx, hσy, hLx, hLy, hs1x, hs1y, hfx, hfy, hf1x, hf1y,
     Nat.cast_add, Nat.cast_ofNat, Nat.cast_one]
   ring
+
+/-- The first component `P_x` of the variation covector of `varCurl`. -/
+def varPx (n k ki τ σ f h : A) (m : ℕ) : A :=
+  let bN := S.x * ki
+  let bL := k * (σ * S.x + S.y)
+  let vL := f * S.x ^ m
+  dot3 (S.velN n k τ 0 vL 0) (S.velL n τ 0 vL) (S.velT n k 0 0) (S.dx bN) (S.dx bL) 0
+    + dot3 (S.velN n k τ bN bL 0) (S.velL n τ bN bL) (S.velT n k bN 0) 0 (S.dx vL) 0 - S.x * h
+
+/-- The second component `P_y` of the variation covector of `varCurl`. -/
+def varPy (n k ki τ σ f h : A) (m : ℕ) : A :=
+  let bN := S.x * ki
+  let bL := k * (σ * S.x + S.y)
+  let vL := f * S.x ^ m
+  dot3 (S.velN n k τ 0 vL 0) (S.velL n τ 0 vL) (S.velT n k 0 0) (S.dy bN) (S.dy bL) 0
+    + dot3 (S.velN n k τ bN bL 0) (S.velL n τ bN bL) (S.velT n k bN 0) 0 (S.dy vL) 0 - S.y * h
+
+theorem varCurl_eq (n k ki τ σ f h : A) (m : ℕ) :
+    varCurl S n k ki τ σ f h m = S.dx (varPy S n k ki τ σ f h m) - S.dy (varPx S n k ki τ σ f h m) := rfl
+
+/-- **Terminal projection of the actual covector** (disk.md (4)): if the new radial difference `h` is
+homogeneous of degree `m - 1`, the variation covector `P` is homogeneous of degree `m`, hence with
+`E = x P_x + y P_y`, `E_θ = x P_y - y P_x`: `(m+1) E_θ - R E = (x² + y²) varCurl`. -/
+theorem terminal_projection (j : ℕ) {n k ki τ σ L s1 f f1 h : A} (hk : k * ki = 1)
+    (hn : S.IsAxial n) (hkc : S.IsAxial k) (hkic : S.IsAxial ki) (hτ : S.IsAxial τ)
+    (hσ : S.IsAxial σ) (hL : S.IsAxial L) (hs1 : S.IsAxial s1) (hf : S.IsAxial f)
+    (hf1 : S.IsAxial f1) (hDk : S.D k = k * L) (hDσ : S.D σ = s1) (hDf : S.D f = f1)
+    (hh : S.x * S.dx h + S.y * S.dy h = ((j : A) + 1) * h) :
+    ((j : A) + 3) * (S.x * varPy S n k ki τ σ f h (j + 2) - S.y * varPx S n k ki τ σ f h (j + 2))
+      - S.rot (S.x * varPx S n k ki τ σ f h (j + 2) + S.y * varPy S n k ki τ σ f h (j + 2)) =
+      (S.x ^ 2 + S.y ^ 2) * varCurl S n k ki τ σ f h (j + 2) := by
+  have hDki := D_inv S hk hDk
+  obtain ⟨hnx, hny⟩ := hn; obtain ⟨hkx, hky⟩ := hkc; obtain ⟨hkix, hkiy⟩ := hkic
+  obtain ⟨hτx, hτy⟩ := hτ; obtain ⟨hσx, hσy⟩ := hσ; obtain ⟨hLx, hLy⟩ := hL
+  obtain ⟨hs1x, hs1y⟩ := hs1; obtain ⟨hfx, hfy⟩ := hf; obtain ⟨hf1x, hf1y⟩ := hf1
+  have e1 : j + 2 - 1 = j + 1 := by omega
+  have e2 : j + 1 - 1 = j := by omega
+  have h2 : ∀ d : Derivation ℤ A A, d 2 = 0 := fun d => by
+    simpa using d.map_natCast 2
+  have homog : ∀ (P : A), (P = varPx S n k ki τ σ f h (j + 2) ∨ P = varPy S n k ki τ σ f h (j + 2)) →
+      S.x * S.dx P + S.y * S.dy P = ((j : A) + 2) * P := by
+    rintro P (rfl | rfl)
+    · simp only [varPx, dot3, velN, velL, velT, rot, map_add, map_sub, map_neg, map_zero,
+        Derivation.map_natCast, h2, Derivation.leibniz, Derivation.leibniz_pow,
+        Derivation.map_one_eq_zero, smul_eq_mul, nsmul_eq_mul, smul_zero, mul_zero, e1, e2, S.dx_x,
+        S.dx_y, S.dy_x, S.dy_y, S.D_x, S.D_y, hDk, hDki, hDσ, hDf, hnx, hny, hkx, hky, hkix, hkiy, hτx,
+        hτy, hσx, hσy, hLx, hLy, hs1x, hs1y, hfx, hfy, hf1x, hf1y, Nat.cast_add, Nat.cast_ofNat,
+        Nat.cast_one]
+      linear_combination (-S.x) * hh
+    · simp only [varPy, dot3, velN, velL, velT, rot, map_add, map_sub, map_neg, map_zero,
+        Derivation.map_natCast, h2, Derivation.leibniz, Derivation.leibniz_pow,
+        Derivation.map_one_eq_zero, smul_eq_mul, nsmul_eq_mul, smul_zero, mul_zero, e1, e2, S.dx_x,
+        S.dx_y, S.dy_x, S.dy_y, S.D_x, S.D_y, hDk, hDki, hDσ, hDf, hnx, hny, hkx, hky, hkix, hkiy, hτx,
+        hτy, hσx, hσy, hLx, hLy, hs1x, hs1y, hfx, hfy, hf1x, hf1y, Nat.cast_add, Nat.cast_ofNat,
+        Nat.cast_one]
+      linear_combination (-S.y) * hh
+  have := euler_projection S ((j : A) + 2) (homog _ (Or.inl rfl)) (homog _ (Or.inr rfl))
+  rw [varCurl_eq]
+  linear_combination this
 
 /-- **Solve and increment.** Write the curl as `e₀ xᵐ⁻¹ + e₁ xᵐ⁻² y + …` with `e₀ = m k (Df + (2nσ - L) f) + ρ₀`
 and `e₁ = -m(m-1) n k f + ρ₁`, where `ρᵢ` are the coefficients of `R h`. If `f` solves `e₁ = 0`, then
