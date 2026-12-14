@@ -69,7 +69,7 @@ theorem curl_field {x : E3} (hx : x ∈ dom) : curl field x = mult x • field x
     -2 * (2 - q y) * y 2 * y 1 / q y + swirl y * y 0 / q y, q y - 1 - 2 * y 2 ^ 2]) x = _
   rw [curl_vec3 h0 h1 h2]
   apply ext3 <;> simp only [fin3_apply0, fin3_apply1, fin3_apply2, PiLp.smul_apply, smul_eq_mul,
-    field, mult, Kz, vec3_apply0, vec3_apply1, vec3_apply2, hqd] <;> field_simp <;> ring
+    field, mult, Kz, hqd] <;> field_simp <;> ring
 
 theorem divergence_field {x : E3} (hx : x ∈ dom) : divergence field x = 0 := by
   have hq : q x ≠ 0 := (q_pos_of_mem_dom hx).ne'
