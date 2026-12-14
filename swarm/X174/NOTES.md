@@ -1,0 +1,3 @@
+STATUS 02:38 | now: map 04–07 and witnesses | since last: read brief, rules, frozen interfaces, geometric sources and reviews | next: write English before Lean, test assembly from 41
+
+Use lean-pressure/ only and swarm/sw lean-pressure X174, 0–3, 4 GB. Deadline 06:37 EST. Branch X174 from daf4229. The sign in 05 must relate a given 02 action on U minus Γ to a free solid action and its primitive, without assuming any value of the label at Γ. In 06 test all three ranks of Ψ. In 07 include regular zero-speed orbits and estimates on open neighborhoods with both orders fixed. Sources and commands in BRIEF.md.
