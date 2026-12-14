@@ -1,4 +1,4 @@
-STATUS 09:02 | now: 05 PROVED sorry-free (axioms propext/choice/Quot.sound); check PASS; result.md written | since last: split period_tendsto into lemmas (frame, level arcs, no short return, orbit invariance), default heartbeats, Limit builds in 13 s | next: final check before deadline; small cleanups only
+STATUS 09:06 | now: DONE: 05 PROVED sorry-free (axioms propext/choice/Quot.sound); check PASS on last commit; result.md written | since last: lint cleanups (unused section variables), fit to 06/07 recorded | next: none (final check before return)
 
 # M208 notes
 

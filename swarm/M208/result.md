@@ -13,10 +13,16 @@ None. No mathematical issue found in the source or in the frozen statements.
 
 ## Fit to 06 and 07
 
-`QS/Tests/CoreInterfaces.lean` composes 05 with the neighbouring statements (`CoreActionExtension`
-as an argument next to `RegularAngularAction`, `AxialStrength`, `AngularDefect`, ...). It builds
-in `check.sh` with the proved 05. The `*_solid` lemmas in `CoreActionDense` (invariances on U by
-density of U \ Γ) are the form 06/07 need when they pass from the punctured solid to U.
+`QS/Tests/CoreInterfaces.lean` builds in `check.sh`. It checks the following compositions:
+- 05's output `HasCoreData` and `HasCoreProducts` is fed into 06 (`PrimitiveRanks`): a product
+  gives the base point and section of the disk.
+- `HasCoreData.extended` is fed into 07 (`SingularDefectBounds`): the estimates on both singular
+  ranks.
+- 05 is chained after 02 and 04, and 03 is applied to the oriented extension.
+
+The conclusion of the proved `QS.CoreActionExtension.proof` is exactly the frozen statement, so
+these compositions apply to it unchanged. The `*_solid` lemmas in `CoreActionDense` (invariances
+on U by density of U \ Γ) are the form 06/07 need when they pass from the punctured solid to U.
 
 ## Route (all in `lean-pressure/QS/Proofs/`, prefix `CoreAction*`)
 
