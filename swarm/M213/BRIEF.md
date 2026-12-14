@@ -8,9 +8,9 @@ and `lean/README.md` for conventions. Work in `lean-pressure/` through
 
 Continue M205 on the last missing input for
 `QS.PressureRowModel.InputIdentification` in [19](../../lean-pressure/statements/PressureRows.md).
-The target is `QS.PressureInput.c43_input`. First prove the source,
-variable and rate extensions listed in [M205 §3](../M205/result.md)
-after taking into account M205/REVIEW. See M205's brief for the sources
+The target is `QS.PressureInput.c43_input`. Use the [corrections and smaller coefficient check](../M205/REVIEW.md#new-sorry-and-gap)
+from the referee to guide which source, variable and rate extensions
+are needed from [M205 §3](../M205/result.md). See M205's brief for the sources
 and its result for the existing lower stages. Check the actual variable
 dependencies of the requested coefficient. Use the earlier M201 smooth
 model and the frozen equations, with all necessary guards.
@@ -23,7 +23,9 @@ stages. Use the existing library, with new files for any generators or
 data. Do not wait for M209. Prove the links even if the final calculation
 needs another lane. Keep the data reproducible with negative controls
 and measure time, memory, and the checkable portion of any larger run.
-The [certificate plan](../../rounds/R24/formalization/implementation.md#certificate-policy-and-size-reduction)
+Address the referee's minor test weakness in the M205 generator as
+a separate commit. Do not change the generated M205 data or their
+certificate interface. The [certificate plan](../../rounds/R24/formalization/implementation.md#certificate-policy-and-size-reduction)
 applies. Request cluster runs when needed.
 
 All small proofs within the assignment are allowed. Leave every frozen

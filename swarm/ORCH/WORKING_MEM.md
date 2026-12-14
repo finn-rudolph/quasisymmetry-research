@@ -119,7 +119,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   lemmas on a mixed arc in PeriodicMomentMixedArc.lean (X156 §§2–4).
   See review and note the differing drift for 15. No mathematical gap found.
 
-- M205 proof review at e8337ca since 07:31. Three input identities proved for the pilot in 19. The fourth, C₄₃, needs additional data.
+- M205 merged 3a42ddd. Three input identifications accepted. Use the
+  referee’s smaller C₄₃ target for M213 and retain the symbolic test in
+  M205/REVIEW. C₄₃ open in Lean. 5,232 declarations checked.
 
 - M207 merged c1d6cec. The mixed-arc conclusion in 10 can be read at
   each Taylor center, avoiding analytic continuation. M212 to apply this
