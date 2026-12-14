@@ -1,4 +1,4 @@
-STATUS 10:03 | now: encoding 29 and 30 | since last: sources, case audit and English complete | next: witnesses and Lean interface checks
+STATUS 10:14 | now: done | since last: 29 and 30 drafted, witnesses and interfaces checked, full PASS | next: independent review
 
 Work only in lean-pressure/ and this lane. Deadline 14:59 EST. Cores 0–1, 4 GB.
 No jobs running. The English files under lean-pressure/statements/ are the starting point.
@@ -19,3 +19,8 @@ The worktree index is read-only in the sandbox. Direct sync could not stage
 NOTES, and its approval request failed. Use approved Git for named commits,
 verify the real index clean and run the wrapper on a scratch copy for a clean
 sync, as in X180.
+
+English 4b3b79f, project 799d1b4. Both tests, interface audit and full
+pressure check passed. The report in result.md includes the smooth case
+split, change of units, witnesses and outstanding proof obligations.
+No running commands or inbox requests remain.
