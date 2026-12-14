@@ -4,7 +4,7 @@ public import QS.Statements.SingularDefectBounds
 import QS.Proofs.AngularDefect
 import QS.Proofs.SingularDefectRank
 import QS.Proofs.SingularDefectNilpotent
-import QS.Proofs.SingularDefectFlat
+import QS.Proofs.SingularDefectRelative
 
 /-! Lane M215. Companion 07: defect bounds near a singular critical orbit.
 
@@ -27,14 +27,12 @@ public theorem QS.SingularDefectBounds.proof : QS.SingularDefectBounds := by
   obtain ⟨X, q, j, Z, hXp, hP, hq, hnil⟩ := hN
   have hId := (QS.AngularDefect.proof.2 U Γ B p s I hF Φ K Ψ A a hX).1
   have hU : IsOpen U := hF.equilibrium.isOpen
-  have hB := hF.equilibrium.field_smooth
-  have hB0 := hF.equilibrium.nonzero
   intro m n
   obtain ⟨W₁, hW₁, hO₁, hW₁U, C₁, hC₁, hb₁⟩ :=
-    relative_bound_of_product hU hB hB0 hX.action hX.primitive hXp hP hq hnil
+    relative_bound_of_product hU hX.action hX.primitive hXp hP hq hnil
       hId.defect_smooth hId.defect_transport hId.defect_mean m n
   obtain ⟨W₂, hW₂, hO₂, -, C₂, hC₂, hb₂⟩ :=
-    relative_bound_of_product hU hB hB0 hX.action hX.primitive hXp hP hq hnil
+    relative_bound_of_product hU hX.action hX.primitive hXp hP hq hnil
       hId.potential_smooth hId.potential_transport hId.potential_mean m n
   refine ⟨W₁ ∩ W₂, hW₁.inter hW₂, Set.subset_inter hO₁ hO₂,
     Set.inter_subset_left.trans hW₁U, C₁ + C₂, add_pos hC₁ hC₂, fun y hy => ?_⟩
