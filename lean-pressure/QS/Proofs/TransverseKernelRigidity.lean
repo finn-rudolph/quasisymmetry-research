@@ -1,5 +1,13 @@
 module
 
 public import QS.Statements.TransverseKernelRigidity
+import QS.Proofs.RankTransverseMain
+import QS.Proofs.RankTransverseOpen
 
-public theorem QS.TransverseKernelRigidity.proof : QS.TransverseKernelRigidity := sorry
+/-! Lane M231. 13 from the smooth periodic finish (`RankTransverseLaw`), the zero
+arcs (`RankTransverseData`), the invariant laws (`RankTransverseInvariant`) and the
+two open local steps (`RankTransverseOpen`). -/
+
+public theorem QS.TransverseKernelRigidity.proof : QS.TransverseKernelRigidity :=
+  QS.RankTransverse.rigidity_of_invariants QS.RankTransverse.movingInvariants
+    QS.RankTransverse.constantInvariants
