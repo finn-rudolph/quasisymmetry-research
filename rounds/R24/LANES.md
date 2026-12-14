@@ -1,4 +1,4 @@
-Last updated 2026-12-14 14:37 by the orchestrator
+Last updated 2026-12-14 14:38 by the orchestrator
 
 # Round 24: lanes
 
@@ -39,7 +39,13 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 M234 reserved for [coefficients over infinity in 10](../../swarm/M234/BRIEF.md), Opus xhigh after M227 review.
 
-Next free IDs: M236 (Claude), X187 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+M236 reserved for [the meridian PDE of the 09 witness](../../swarm/M236/BRIEF.md), Opus xhigh.
+
+M237 reserved for [the assembly of 41](../../swarm/M237/BRIEF.md), Opus xhigh after 40 is frozen.
+
+M238 reserved for [the preferred helicity of 42](../../swarm/M238/BRIEF.md), Opus xhigh.
+
+Next free IDs: M239 (Claude), X187 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
