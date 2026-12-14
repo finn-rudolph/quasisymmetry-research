@@ -8,11 +8,12 @@ import QS.Proofs.CoreActionCongr
 import QS.Proofs.CoreActionDense
 import QS.Proofs.CoreActionCore
 import QS.Proofs.CoreActionSlice
+import QS.Proofs.CoreActionExtend
 import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-! Lane M208. Companion 05 from the frozen 04 and the open steps in `CoreActionOpen`.
 
-The given data extend (`exists_core_extension`, no orientation chosen). The pairing `B·K'` is
+The given data extend (`exists_core_extension` in `CoreActionExtend`, no orientation chosen). The pairing `B·K'` is
 constant and nonzero on `Γ`; if it is negative the extension is reversed, `ε = -1`. The ratio
 primitive `ρ` (`exists_core_ratio_primitive`) is the same for both orientations. Then
 `core_of_extension` gives the core data and the products, with the slice theorem
@@ -23,8 +24,10 @@ open QS QS.CoreAction
 public theorem QS.CoreActionExtension.proof : QS.CoreActionExtension := by
   intro U Γ B p s I hF Φ K Ψ A a hR
   obtain ⟨⟨F₀, hax⟩, -⟩ := QS.AxialStrength.proof U Γ B p s I hF Φ K Ψ A a hR
-  obtain ⟨N, ρ, hN, hΓN, hNU, hρ, hρd⟩ :=
+  obtain ⟨N, ρ, R, hN, hΓN, hNU, hρ, hρR⟩ :=
     exists_core_ratio_primitive U Γ B p s I hF Φ K Ψ A a hR
+  have hρd : ∀ y ∈ N \ Γ, A (s y) ≠ 0 ∧ fderiv ℝ ρ y = (a (s y) / A (s y)) • fderiv ℝ s y :=
+    fun y hy => ⟨(hρR y hy).1, ratio_fderiv hF hN hΓN hNU hρ hρR y hy⟩
   obtain ⟨Φ', K', Ψ', hΦ, hK, hΨ, hA, hP⟩ :=
     exists_core_extension U Γ B p s I hF Φ K Ψ A a hR
   have hU := isOpen_solid hF

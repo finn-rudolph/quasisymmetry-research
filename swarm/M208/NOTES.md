@@ -1,4 +1,4 @@
-STATUS 07:04 | now: 05 reduced to H1a (ρ) and H1b (extension); slice theorem H2 proved | since last: glue + slice proved, check PASS | next: decompose H1b (V = K/A, smooth A, flow) and prove what is elementary
+STATUS 07:12 | now: 05 open only in H1a (ρ), H1b-core (smooth A, |M|=1), H1b-psi (label-function extension) | since last: H1b reduced; V, K', extended action (M198 flows) proved; check PASS | next: attack H1b-psi or H1a; result.md
 
 # M208 notes
 
@@ -10,9 +10,14 @@ Open lemmas (named, `sorry`), everything else proved from them:
 
 - **H1a** `CoreAction.exists_core_ratio_primitive` — smooth ρ on an open N ⊇ Γ with
   dρ = (a/A)(s) ds on N \ Γ (X162 §2 para 2; REVIEW 2a bullet 2).
-- **H1b** `CoreAction.exists_core_extension` — the *given* action, generator and primitive
-  (ε = 1) extend smoothly to U with a free 2π action and a primitive (X162 §2 para 3: V, |M| = 1,
-  return map, A smooth). ε = 1 loses nothing: reversal is smooth.
+- **H1b** `CoreAction.exists_core_extension` — PROVED in `CoreActionExtend.lean` from:
+  - **H1b-core** `exists_core_pairing_extension` (open): Ã smooth near Γ, Ã = A(s) off Γ, and
+    2π|Ã| = L·F on Γ (one turn on the axis; |M| = 1).
+  - **H1b-psi** `exists_label_function_extension` (open, elementary): f = g(s) smooth off Γ with
+    df extending smoothly near Γ extends smoothly.
+  - proved: V = (B + ∇ρ×B)/F smooth, K = A(s)V; K' = ÃV glued with K; action = Φ off Γ and
+    reparametrized axis on Γ, smooth by M198 `contDiffOn_infty_of_isFlow`; Ψ' gradient by density.
+- H1a restated as ρ = R(s), R' = a/A (source form); dρ form derived (`ratio_fderiv`).
 - **H2** slice theorem — PROVED as `CoreAction.exists_orbitProduct'` in `CoreActionSlice.lean`
   (IFT at (0,0) via a complement L of K x, compactness of the orbit, freeness).
 
