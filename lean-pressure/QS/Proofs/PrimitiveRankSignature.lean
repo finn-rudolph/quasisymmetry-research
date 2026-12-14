@@ -88,6 +88,32 @@ theorem pos_on_ray {f : E3 → ℝ} {x a : E3} {σ : ℝ}
   simp only [zero_smul, add_zero, sub_self, mul_zero, sub_zero] at hcpos
   exact (div_pos_iff_of_pos_right hr.1).1 hcpos
 
+/-- A positive second derivative at a critical point gives positive directional derivatives on a
+short ray. -/
+theorem deriv_pos_on_ray {f : E3 → ℝ} {x a : E3} {σ : ℝ}
+    (hf2 : DifferentiableAt ℝ (fderiv ℝ f) x) (hcrit : fderiv ℝ f x = 0)
+    (hpos : 0 < σ * fderiv ℝ (fderiv ℝ f) x a a) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ r ∈ Ioo (0 : ℝ) ε, 0 < σ * fderiv ℝ f (x + r • a) a := by
+  have hline : HasDerivAt (fun r : ℝ => x + r • a) a 0 := by
+    simpa using ((hasDerivAt_id (0 : ℝ)).smul_const a).const_add x
+  have hh : HasDerivAt (fun r : ℝ => σ * fderiv ℝ f (x + r • a) a)
+      (σ * fderiv ℝ (fderiv ℝ f) x a a) 0 := by
+    have h1 : HasDerivAt (fun r : ℝ => fderiv ℝ f (x + r • a)) (fderiv ℝ (fderiv ℝ f) x a) 0 :=
+      hf2.hasFDerivAt.comp_hasDerivAt_of_eq (0 : ℝ) hline (by simp)
+    have h2 := (h1.clm_apply (hasDerivAt_const (0 : ℝ) a)).const_mul σ
+    simpa using h2
+  have hev : ∀ᶠ r in 𝓝[≠] (0 : ℝ),
+      0 < slope (fun r : ℝ => σ * fderiv ℝ f (x + r • a) a) 0 r :=
+    (hasDerivAt_iff_tendsto_slope.1 hh).eventually (isOpen_Ioi.mem_nhds hpos)
+  rw [eventually_nhdsWithin_iff, Metric.eventually_nhds_iff] at hev
+  obtain ⟨ε, hε, hεr⟩ := hev
+  refine ⟨ε, hε, fun r hr => ?_⟩
+  have hrd : dist r 0 < ε := by rw [Real.dist_eq, sub_zero, abs_of_pos hr.1]; exact hr.2
+  have := hεr hrd hr.1.ne'
+  rw [slope_def_field] at this
+  have h' : 0 < σ * fderiv ℝ f (x + r • a) a / r := by simpa [hcrit] using this
+  exact (div_pos_iff_of_pos_right hr.1).1 h'
+
 /-! ### Signs and ranks on the core -/
 
 section Core
