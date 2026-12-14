@@ -1,0 +1,5 @@
+trigonometric residual factorization 0
+constant and x combination 0
+nonzero sine case 0
+zero sine case 0
+all checks passed
