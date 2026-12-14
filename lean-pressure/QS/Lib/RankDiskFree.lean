@@ -2,9 +2,12 @@ module
 
 public import QS.Statements.RankOneDisk
 import QS.Lib.RankDiskChange
+import QS.Lib.RankDiskRiccati
 
 /-! M225. The free identities of companion 12 (statements/RankOneDisk.md, "Free identities").
-`change` is `RankDisk.change_coeff` (exact for every `m ≥ 2`, no smoothness of `f` or tilt law). -/
+`change` is `RankDisk.change_coeff` (exact for every `m ≥ 2`, no smoothness of `f` or tilt law).
+`recentered` is `RankDisk.recentered_row`: the coefficients of `before 2` (RankDiskRecenter) moved
+into the differential ring `smooth J`, where the tilt law cancels the third derivatives of `k`. -/
 
 @[expose] public section
 
@@ -25,7 +28,8 @@ theorem change (d : RankOne.Data) (J : Set ℝ) :
 theorem recentered (d : RankOne.Data) (J : Set ℝ) (hreg : d.RegularOn J) (hric : d.RiccatiOn J) :
     d.c.b = 0 → ∀ l ∈ J,
       d.row 2 1 l = 4 * deriv d.energy l +
-        d.K l * (d.c.d₃ - 2 * d.s l * d.c.e + d.s l ^ 2 * d.c.j) + d.c.j / d.K l := sorry
+        d.K l * (d.c.d₃ - 2 * d.s l * d.c.e + d.s l ^ 2 * d.c.j) + d.c.j / d.K l :=
+  fun hb l hl => recentered_row hreg hric hb l hl
 
 theorem freeIdentitiesOn (d : RankOne.Data) (J : Set ℝ) (hreg : d.RegularOn J)
     (hric : d.RiccatiOn J) : d.FreeIdentitiesOn J :=
