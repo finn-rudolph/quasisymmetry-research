@@ -466,6 +466,11 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X208 started 2026-12-14 22:11 EST. Astra xhigh, 0-1, 4 GB, 5 h, worktree. the two moving conics at P5. Prove 22 across the whole arclength interval.
 
+- Slurm maintenance reservation 15 Dec 00:00–21:00 EST, 1322 nodes.
+  Reduced the pending X193 replay to 45 min. For further jobs check
+  the available window. Use local serialized pressure checks if necessary
+  and gather the outstanding six-kernel replays when capacity returns.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
