@@ -1,4 +1,4 @@
-STATUS 23:38 | now: large torsion and rate projections | since last: tilt and full clock-infinity projection proved | next: differential order bounds, symbolic cancellations
+STATUS 00:04 | now: radial chart of the rates proof | since last: derived forced polar flow, quartic and angular chart | next: differential residue and first correction
 
 Working on companion 24 in lean-pressure only, branch X210. Source selection as in
 X179 and its review. The center is formal, with no use of a smooth Riccati or
@@ -61,3 +61,18 @@ QS/Proofs/ActiveClockFieldProjection.lean, plus the stated dependency on 19.
 * Open X152 D §§1–3 large Y projection, and X152 rates for nonzero G.
   Considering differential ring methods to avoid Puiseux in both steps.
   No gaps spotted and no INBOX.md.
+
+Through bc0cf27, the main proof now depends on radial_chart and
+torsion_projection plus the pressure increment statement in 19.
+* Packed through Orbit derive the two polar pivots and the M equation from
+  the M190 rows. All expanded row calculations are done by kernel checks
+  on polynomials derived in Lean. The orbit includes convenient dependent
+  slots 44..48 for L=DA+2A², B=DH+4AH, DL, DB and D²L.
+* Layers through Angular prove all pole bounds and close the W-dominant
+  chart, including p≠0 there. Slots 40,41,42,43 are A,W,H,1/(24G).
+  Principal transports the leading equations through the triangular frame.
+  Thus a joint pole of A or W now requires A dominant.
+* Control develops a subring of bounded elements with bounded iterated
+  derivatives for the next part. Plan to use its quotient by e=1/A with
+  derivative eD, then use a determinant on (1) of X152 rates and the
+  two corrected equations. No mathematical GAP identified. No inbox.
