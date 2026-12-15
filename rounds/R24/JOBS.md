@@ -326,3 +326,4 @@ report).
 | 12-15 15:10 | X240/profiles | REQ | - | Driver 40ec95c. Remaining 13/14 weighted rows and N profile recombinations, no tuning. 8 cores 192 GiB 4h. Same archive as columns. (swarm/X240/cluster/README.md) |
 | 12-15 15:11 | X240/profiles | SUB | 33145228 | Driver 40ec95c, private pressure comparison, 8 cores and 192 GiB, 4 h on mit_preemptable. |
 | 12-15 15:11 | X224/model | REQ | - | 4e7bd58, ordinary direct build of QS.Proofs.AlgFastRowsModel. 24 GiB requested by X224 in NOTES at daf9287. Two CPUs and 90 min allocated. |
+| 12-15 15:12 | X224/model | SUB | 33145283 | 4e7bd58, targeted cached pressure build, 2 cores and 24 GiB, 01:30:00 on mit_preemptable. |
