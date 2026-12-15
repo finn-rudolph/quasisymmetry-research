@@ -68,8 +68,6 @@ X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md
 
 X238 reserved for [Linear and quadratic ideal membership on the fixed section (27)](../../swarm/X238/BRIEF.md), Astra xhigh, after X213.
 
-X239 reserved for [The moving projective directions from ten jets (27)](../../swarm/X239/BRIEF.md), Astra xhigh, after X213.
-
 X240 reserved for [split and unsplit generated Lean checks](../../swarm/X240/BRIEF.md), Astra xhigh, when the cluster returns after maintenance.
 
 X242 reserved for [Mixed ordinary pole comparisons (25)](../../swarm/X242/BRIEF.md), Astra xhigh, after X211.
@@ -227,3 +225,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X248 | the radial disk and local travelling wave | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 13:11, 5 h | ENDED. Integration pending. [Witness 15 proved](../../swarm/X248/result.md). Astra 11,106,857 tokens. |
 | X247 | the vertical control and moving transverse arc | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 13:23, 5 h | RUNNING. [Brief](../../swarm/X247/BRIEF.md). Prove both examples in witness 13 without the open main statement. |
 | X250 | mathematical simplifications in the pressure proof | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-15 13:26, 5 h | RUNNING. [Brief](../../swarm/X250/BRIEF.md). Survey all branches and rank opportunities for shorter arguments. Read-only Lean review. |
+| X239 | the geometric classification of projective directions | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 13:29, 5 h | RUNNING. [Brief](../../swarm/X239/BRIEF.md). Prove the passage from the section to the cone in 27 and isolate any common calculation for 13 and 20. |
