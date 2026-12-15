@@ -1,6 +1,9 @@
 module
 
-public import QS.Lib.IndependentClockExclusionBoundaryEnd
+public import QS.Lib.IndependentClockExclusionSteepEnd
+public import QS.Lib.IndependentClockExclusionJointEnd
+public import QS.Lib.IndependentClockExclusionMixedResult
+public import QS.Lib.IndependentClockExclusionReality
 public import QS.Lib.IndependentClockExclusionMiddle
 public import QS.Lib.IndependentClockExclusionLine
 
@@ -16,21 +19,6 @@ open ActiveClock MomentField Edge
 
 variable {u : Site} {a : ℚ} {j : ℂ}
 
-/-- X165 second §1 and X161 slopes. The N face at 2+5a divided by
-the fifth power of P and k². Its scalar part is independent of j. -/
-theorem steep_N (h : Boundary u a j true) (hd : u.d₀ = (d₁ a:ℂ))
-    (hg : Higher u.o (zone u j-(z₀ a:Ser)) 0) :
-    Higher u.o (u.test ((-steepNum a / steepDen a : ℚ):ℂ)
-      (-j*a^2*((a:ℂ)-2)*((a:ℂ)+1)*((a:ℂ)+2)/(5*u.N)) 0 0 0) 0 := sorry
-
-/-- X161 slopes, combined M,N after the top M elimination. -/
-theorem shallow_NM (h : u.Growing a) (ha : a < 1) :
-    shallow₀ (1/a) = 0 ∨ shallow₁ (1/a) = 0 := sorry
-
-/-- X161 slopes, the three linear-tilt roots. Both signs of the
-mixed spin are allowed. -/
-theorem linear_list (h : u.Growing 1) : ∃ i, u.Line i := sorry
-
 /-- X161 growing, fast case. Q,C,M,N through N₅-8(M₆+AM₅)/5.
 The first tilt coefficient is a scalar by the second N equation. -/
 theorem fast_jet (h : u.BoundedLine)
@@ -40,11 +28,6 @@ theorem fast_jet (h : u.BoundedLine)
 /-- X161 growing, linear-tilt table, through order two. -/
 theorem linear_jet {i : Bool} (h : u.Line (.bounded i)) (ha : u.present 1 1)
     (hi : (LinearSpin.bounded i).stable) : u.LinearResult i u.offset := sorry
-
-/-- X161 growing, mixed case, weight four of M before any recursion. -/
-theorem mixed_jet {S : ℂ} (h : u.Line .large)
-    (hs : S^2 = 29/(16*mixed)-4) (he : Higher u.o (u.Y/u.P - c S) 0) :
-    ∃ z, Higher u.o (u.test z (9*S/(2*u.N)) 0 0 0) 0 := sorry
 
 /-- X165 second §1. Only Riccati,Q,C and then [z²] of nz⁴M are
 needed for this test, including at the mixed slope. -/
@@ -57,7 +40,7 @@ theorem Line.impossible {i : LinearSpin} (h : u.Line i) : False := by
     | bounded j => exact u.no_linear (linear_jet h ha (LinearSpin.nonresonant _)) ha
     | large =>
       obtain ⟨S,hs,he⟩ := h.large rfl
-      obtain ⟨z,hz⟩ := mixed_jet h hs he
+      obtain ⟨z,hz⟩ := mixed_jet h he
       exact u.no_mixed (Line.mixed_ne hs) hz ha
   obtain ⟨z,hz⟩ := second_jet h ha i.nonresonant
   exact u.no_second hz (u.data.pairs.resolve_left ha)

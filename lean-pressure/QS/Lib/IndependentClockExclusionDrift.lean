@@ -40,7 +40,7 @@ theorem normalized_H : u.normalized r u.H = (u.X r - u.U r)*u.H := by
   rw [normalized,H,derivative_inv u.kn,u.dk]
   unfold U X P rate
   field_simp [u.kn]
-  <;> ring
+  ring
 
 theorem normalized_X :
     u.normalized r (u.X r) = (u.X r)^2-1+u.H^4-2*u.H*u.T/u.n := by
@@ -49,7 +49,7 @@ theorem normalized_X :
   change derivative ℂ (u.x/u.rate r)/u.rate r =
     (u.x/u.rate r)^2-1+u.H^4-2*u.H*u.T/u.n
   rw [div_eq_mul_inv u.x,derivative_mul,derivative_inv hn,hd,neg_zero,zero_mul,mul_zero,add_zero,
-    show derivative ℂ u.x*(u.rate r)⁻¹/u.rate r = derivative ℂ u.x/(u.rate r)^2 by ring,div_pow]
+    show derivative ℂ u.x*(u.rate r)⁻¹/u.rate r = derivative ℂ u.x/(u.rate r)^2 by ring,← div_eq_mul_inv u.x,div_pow]
   rw [u.rate_sq,u.dx]
   unfold T H
   field_simp [u.kn,u.nz]

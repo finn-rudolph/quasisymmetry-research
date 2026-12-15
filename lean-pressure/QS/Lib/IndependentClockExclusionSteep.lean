@@ -68,7 +68,8 @@ theorem Ordinary.sign (h : u.Ordinary a) (ha : 1 < a)
   have hh := h.squares ha hx
   have he : c Complex.I^2 = -1 := by rw [← map_pow,Complex.I_sq,map_neg,map_one]
   have hz : (u.p-c Complex.I*u.Y)*(u.p+c Complex.I*u.Y) = u.p^2+u.Y^2 := by
-    rw [mul_comm,← sq_sub_sq,mul_pow,he,neg_one_mul,sub_neg_eq_add]
+    rw [mul_comm,← sq_sub_sq,mul_pow,he]
+    ring
   rw [← hz,show -(2*a) = -a + -a by ring] at hh
   rcases alternative hh with ht | ht
   · exact ⟨_,Complex.I_sq,ht⟩

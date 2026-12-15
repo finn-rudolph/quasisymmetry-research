@@ -37,11 +37,23 @@ def ce (A g r : Formula) :=
     prod [l,g,k2],mul q (power g 2),
     mul (add (mul (.c 768) k2) (mul (.c (-67812)) g)) r]
 
-def joint (A : Formula) (linear : Bool) :=
+def cleanJoint (A : Formula) (linear : Bool) :=
   let g := gForm linear
   let r := rForm linear
   prod [.c 2,power (x 5) 3,
     add (mul (.c 2) (ce A g r)) (mul (qc A g) (qm A g r))]
+
+/-- Slots 0 and 1 are independent while checking polynomials. -/
+def inverseTerm := add (mul k2 (power (x 1) 2)) (.c (-1))
+
+def inverseCoefficient (A : Formula) (linear : Bool) :=
+  if linear then prod [.c 16,power (x 5) 3,norm,
+    add (mul (.c 937) p2) (mul (.c (-951)) y2)]
+  else prod [.c (-48),power (x 5) 3,power y2 2,A,
+    sum [mul (.c 79) (power A 2),mul (.c 286) A,.c (-48)]]
+
+def joint (A : Formula) (linear : Bool) :=
+  add (cleanJoint A linear) (mul inverseTerm (inverseCoefficient A linear))
 
 def scaleM (A : Formula) := prod [.c 4,A,x 5,k2]
 

@@ -1,6 +1,7 @@
 module
 
 public import QS.Lib.IndependentClockExclusionJointRows
+import QS.Lib.ActiveClockFieldBounds
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
@@ -30,14 +31,15 @@ variable {u : Site} {a : ℚ} {A : Formula}
 theorem gv : (g a).val (environment u a 1) = u.G a*u.k^2 := by
   by_cases he : a = 1 <;>
     simp [g,gForm,he,norm,p2,y2,val_power,Formula.val,Site.G,Site.square,Site.T,
-      show environment u a 1 5 = u.P from rfl,show environment u a 1 12 = u.Y from rfl,
+      show environment u a 1 12 = u.Y from rfl,
       show environment u 1 1 5 = u.P from rfl,show environment u 1 1 12 = u.Y from rfl] <;>
-    field_simp [u.kn] <;> ring
+    field_simp [u.kn]
 
 theorem sv : (s a).val (environment u a 1) = R u a*u.k^2 := by
   by_cases he : a = 1 <;>
     simp [s,rForm,he,p2,zeroF,val_power,Formula.val,R,Site.square,
-      show environment u 1 1 5 = u.P from rfl] <;> field_simp [u.kn]
+      show environment u 1 1 5 = u.P from rfl]
+  field_simp [u.kn]
 
 theorem r_bound (h : u.Growing a) : OrdGe u.o (R u a) 0 := by
   unfold R
@@ -71,6 +73,7 @@ theorem qm_bound (h : u.Growing a) (ha : a ≤ 1)
       (aux (intCast_mem _ _) ((u.ho.ge_mul (r_bound h) hk).mono (by norm_num))))
   all_goals
     repeat' first
+      | exact pow_mem (u.rational a) 2
       | exact u.rational a
       | exact C_mem _ u.d₀
       | exact intCast_mem _ _
@@ -80,7 +83,6 @@ theorem qm_bound (h : u.Growing a) (ha : a ≤ 1)
       | exact u.extra 35 (by decide)
       | apply mul_mem
       | apply add_mem
-      | apply pow_mem
 
 theorem qc_small (h : u.Growing a) (ha : a ≤ 1)
     (hx : A.val (environment u a 1) = (a:Ser)) :
@@ -96,13 +98,19 @@ theorem discrepancy_small (h : u.Growing a) (ha : a ≤ 1) :
     Higher u.o (discrepancy (a:Ser) (u.G a) (R u a)) 0 := by
   let := charZero_of_injective_algebraMap (algebraMap ℂ Ser).injective
   obtain ⟨A,hx,ht⟩ := joint_value h ha
+  have hz : inverseTerm.val (environment u a 1) = 0 := by
+    have hk : environment u a 1 1 = u.k⁻¹ := jet_k_inv u.data.regular u.data.center
+    simp only [inverseTerm,k2,Formula.val,val_power,hk,
+      show environment u a 1 0 = u.k from rfl,inv_pow,mul_inv_cancel₀ (pow_ne_zero 2 u.kn)]
+    norm_num
+  rw [joint,Formula.val,Formula.val,hz,zero_mul,add_zero] at ht
   have hb : Higher u.o (2 * (ce A (g a) (s a)).val (environment u a 1) +
       (qc A (g a)).val (environment u a 1) * (qm A (g a) (s a)).val (environment u a 1)) (-4) := by
     have he : Higher u.o ((2 * (ce A (g a) (s a)).val (environment u a 1) +
         (qc A (g a)).val (environment u a 1) * (qm A (g a) (s a)).val (environment u a 1)) *
         u.P^3) (-(4+3*a)) := by
       apply Site.kill (ofNat_mem _ 2) two_ne
-      simp only [joint,prod,Formula.val,val_power,show environment u a 1 5 = u.P from rfl] at ht
+      simp only [cleanJoint,prod,Formula.val,val_power,show environment u a 1 5 = u.P from rfl] at ht
       push_cast at ht
       rw [mul_comm _ (u.P^3)]
       exact ht

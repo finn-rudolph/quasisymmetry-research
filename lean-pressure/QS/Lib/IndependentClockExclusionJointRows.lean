@@ -47,7 +47,7 @@ theorem Between.joint_row (he : Between v point l r a 1)
   have hb : unit.val (environment u a 1) = ((1:ℚ):Ser) := by simp [unit,Formula.val]
   rw [← sum_formula ht,funext (agree (environment u a 1) A unit hx hb true),
     mul_comm ((scaleM A).val _)]
-  apply Higher.add u.ho
+  refine Higher.add ?_ u.ho ?_
   · exact (he.compare ht' hp hn).mono (by push_cast; linarith)
   exact ((he.compare ht' hq hm).mul_ge u.ho (scale_ge h hx)).mono (by push_cast; linarith)
 

@@ -1,6 +1,6 @@
 module
 
-public import QS.Lib.IndependentClockExclusionCross
+public import QS.Lib.IndependentClockExclusionHeavyEnd
 
 /-! The remaining two-stage comparison statements. All equations refer
 to the same Site. In particular the extra motion in dimension three,
@@ -13,10 +13,6 @@ namespace QS.ClockExclusion.Site
 open ActiveClock MomentField Corner
 
 variable {u : Site}
-
-/-- X161 slow, high residue equations and their first four derivatives.
-The first limit is at H = 0 with generic clock. -/
-theorem slow_spin (h : u.Slow) : OrdGe u.o u.Y (-1) := sorry
 
 /-- X161 slow, taking a clock endpoint. X165 projection §§1–2 for
 the extra tilt. The terminal N comparison includes the real profiles. -/

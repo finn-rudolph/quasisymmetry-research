@@ -54,10 +54,8 @@ theorem pi_mem (u : Site) : piFactor.val u.jets ∈ u.F := by
 
 theorem head_val (u : Site) : eval u.jets headM = piFactor.val u.jets * (u.k^2 * u.x^3) := by
   have he := formula head_m u.jets
-  simp only [prod,k2,power,Formula.val] at he
-  change _ = piFactor.val u.jets * ((1*u.k*u.k) * (1*u.x*u.x*u.x)) at he
-  rw [he]
-  ring
+  simp only [prod,k2,val_power,Formula.val] at he
+  exact he
 
 /-- Non-strict version for a closed cone, also at a=1. -/
 theorem closed_bound {p : CPoly} {l r : ℤ} (h : u.Growing a) (ha : a ≤ 1)

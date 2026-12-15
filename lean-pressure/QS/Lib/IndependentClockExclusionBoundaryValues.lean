@@ -30,7 +30,6 @@ theorem cold_q (h : Boundary u a j false) : Higher u.o (8*zone u j + 1) 0 := by
   · unfold zone
     push_cast
     field_simp [u.kn]
-    <;> ring
   push_cast
   ring
 

@@ -41,14 +41,13 @@ theorem zone_limit (h : Boundary u a j true) :
   have hf : 0 < 4*a^2-a-2 := by nlinarith [h.steep]
   have hn : 32*(a+1)*(4*a^2-a-2) ≠ 0 :=
     mul_ne_zero (mul_ne_zero (by norm_num) (by linarith [h.steep])) hf.ne'
-  have hm : (a:Ser)+1 ≠ 0 := by exact_mod_cast (show a+1 ≠ 0 by linarith [h.steep])
-  have hh : (4:Ser)*a^2-a-2 ≠ 0 := by exact_mod_cast hf.ne'
+  have hh : 32*((a:Ser)+1)*(4*(a:Ser)^2-a-2) ≠ 0 := by exact_mod_cast hn
   have he := h.hot_q.mul_ge u.ho (u.bounded (u.rational (3*a)))
   apply Site.cancelRat hn
   convert h.hot_c.add u.ho (he.mono (by norm_num)) using 1
   unfold z₀
   push_cast
-  field_simp
+  rw [mul_sub,← mul_div_assoc,mul_div_cancel_left₀ _ hh]
   ring
 
 theorem profile (h : Boundary u a j true) : u.d₀ = (d₁ a:ℂ) := by
