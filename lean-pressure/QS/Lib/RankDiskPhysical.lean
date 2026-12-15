@@ -27,9 +27,9 @@ finite equations that hold on every gauged strength disk.
   (`reconstructed`) is reduced (M253) by an induction on the degree (RankDiskReconstructInduction,
   RankDiskReconstructStep) to six physical links on the actual jets (RankDiskReconstructLinks:
   `jet_normalized`, `jet_force`, `jet_tangent`, `jet_norm`, `jet_area`, `jet_curl`). These are
-  proved from the physical equations except for one named open lemma, the frame link
-  `RankDisk.jet_velocity` (RankDiskReconstructVelocity). The rows `2 ≤ m ≤ 4` (`rows`) remain a
-  named open lemma; `RankDisk.rows_of_links` derives them from the same links. -/
+  proved from the physical equations using X195's frame link `RankDisk.jet_velocity`
+  (RankDiskReconstructVelocity). The rows `2 ≤ m ≤ 4` follow from the same links by
+  `RankDisk.rows_of_links`. -/
 
 @[expose] public section
 
@@ -146,12 +146,16 @@ theorem reconstructed (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 
     (_hbranch : d.data.c.InV ∨ d.data.c.InL) : d.Reconstructed :=
   reconstructed_of_links hd hdiag
 
-/-- **Open.** The curl rows vanish for `2 ≤ m ≤ 4`: with `reconstructed`, the curl of the actual
-covariant pairing is `dρ ∧ dH`, flat at the axis by `bounds`, `transported` and `multiplier_mean`.
-Together with `row_one` this is the vanishing of the rows for `1 ≤ m ≤ 4`. -/
+/-- At fixed longitude the physical residual is `E₁ dx + E₂ dz = (ρ/F) dH̃` in moving
+coordinates. The power-one bounds and criticality give flatness of `ρ` at the center.
+Thus `jet_curl` gives zero curl in degrees `m - 1` for `2 ≤ m ≤ 4` on the actual jets.
+`rows_of_links` transfers this to `shape m` after the free addition by `curl_step`,
+since the degree-`m + 1` tangent term contributes only a gradient. This works in both
+orientations without using the branch hypothesis. -/
 theorem rows (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 = 0)
-    (hbranch : d.data.c.InV ∨ d.data.c.InL) :
-    ∀ m : ℕ, 2 ≤ m → m ≤ 4 → ∀ i : ℕ, i < m → ∀ l : ℝ, d.data.row m i l = 0 := sorry
+    (_hbranch : d.data.c.InV ∨ d.data.c.InL) :
+    ∀ m : ℕ, 2 ≤ m → m ≤ 4 → ∀ i : ℕ, i < m → ∀ l : ℝ, d.data.row m i l = 0 :=
+  rows_of_links hd hdiag
 
 /-- The cumulative reconstruction and the vanishing rows. The selection in `V` follows from
 `Reconstructed.binormal` (`RankDisk.coeff_shape_four_L`), and the time law in `L` from the row

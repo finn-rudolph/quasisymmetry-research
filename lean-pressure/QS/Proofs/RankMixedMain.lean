@@ -3,7 +3,7 @@ module
 public import QS.Proofs.RankMixedJets
 public import QS.Statements.RankOneDisk
 public import QS.Statements.BinormalMixedRigidity
-import QS.Proofs.RankMixedRows
+public import QS.Proofs.RankMixedRows
 import QS.Proofs.RankMixedConstant
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Mul
@@ -15,7 +15,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 
-/-! M232. Companion 14 from the two open steps `Row32Identity`, `NoMovingArc` and the free identities of 12.
+/-! M232. Companion 14 from `Row32Identity`, `NoMovingArc` and the free identities of 12.
 
 1. **No moving arc.** If `Dk(l) ≠ 0` at some `l ∈ J`, then `Dk ≠ 0` on an interval around `l` inside the
    open set `J`, where all hypotheses of 14 restrict; `NoMovingArc` excludes it. So `Dk = 0` on `J`, and
@@ -62,16 +62,18 @@ theorem deriv_k_eq_zero (moving : NoMovingArc) {d : RankOne.Data} {J : Set ℝ} 
     (fun t ht => ric t (hsub ht)) (mixedRowsOn_mono rows hsub) fun t ht => (hmem t ht).2
 
 /-- The equations of 14 at constant curvature, in the form of `const_of_ode`. -/
-theorem constant_ode (disk : RankOneDisk) (r32 : Row32Identity) {d : RankOne.Data} {J : Set ℝ}
-    (hL : d.c.InL) (he : d.c.e ≠ 0) (reg : d.RegularOn J) (ric : d.RiccatiOn J)
-    (rows : d.MixedRowsOn J) {κ : ℝ} (hkc : ∀ l ∈ J, d.k l = κ) :
+abbrev ConstantEquations (d : RankOne.Data) (J : Set ℝ) (κ : ℝ) : Prop :=
     (∀ l ∈ J, y d l * deriv (y d) l = -d.c.e * κ ^ 2 * m d l / 4) ∧
     (∀ l ∈ J, deriv (m d) l = 1 + 2 * y d l / κ ^ 2) ∧
     (∀ l ∈ J, κ ^ 2 / 4 * deriv (deriv (y d)) l =
       (κ ^ 2 * d.c.higher 2 2 / 2 + 3 * d.c.higher 0 4 / κ ^ 2 +
           d.c.e * (κ ^ 2 * (2 * d.c.I + d.c.P / 2 - 1 / 2) - d.c.I ^ 2) / 4) +
         d.c.e * κ ^ 2 / 2 * y d l + d.c.e / 4 * y d l ^ 2 +
-        3 * κ ^ 2 * d.c.higher 1 3 / 2 * m d l + 3 * d.c.higher 0 4 * κ ^ 2 * m d l ^ 2) := by
+        3 * κ ^ 2 * d.c.higher 1 3 / 2 * m d l + 3 * d.c.higher 0 4 * κ ^ 2 * m d l ^ 2)
+
+theorem constant_ode_free (free : FreeRows) (r32 : Row32Identity) {d : RankOne.Data} {J : Set ℝ}
+    (hL : d.c.InL) (he : d.c.e ≠ 0) (reg : d.RegularOn J) (ric : d.RiccatiOn J)
+    (rows : d.MixedRowsOn J) {κ : ℝ} (hkc : ∀ l ∈ J, d.k l = κ) : ConstantEquations d J κ := by
   have hJ := reg.isOpen
   have hL' := hL
   obtain ⟨hh, hb, _, _, _⟩ := hL'
@@ -91,7 +93,7 @@ theorem constant_ode (disk : RankOneDisk) (r32 : Row32Identity) {d : RankOne.Dat
     rw [congr hx l hl, deriv_const]
   -- R₂₁: y y' = -e w m / 4
   have hQ : ∀ l ∈ J, Q d l = 0 := fun l hl =>
-    (row21_eq disk d J hL he reg ric l hl).symm.trans (rows.1 l hl).2.1
+    (row21_eq_free free d J hL he reg ric l hl).symm.trans (rows.1 l hl).2.1
   have hE : ∀ t ∈ J, E d t = y d t ^ 2 + κ ^ 2 / 4 := fun t ht => by
     simp only [E, G, hx t ht, hw t ht]
     ring
@@ -140,8 +142,14 @@ theorem constant_ode (disk : RankOneDisk) (r32 : Row32Identity) {d : RankOne.Dat
   simp only [φ, hw l hl, hG] at hr
   linear_combination hr / 4
 
-/-- Companion 14 from the free identities of 12 and the two open steps. -/
-theorem rigidity_of (disk : RankOneDisk) (r32 : Row32Identity) (moving : NoMovingArc) :
+/-- Original interface with the full disk theorem as an assumption. -/
+theorem constant_ode (disk : RankOneDisk) (r32 : Row32Identity) {d : RankOne.Data} {J : Set ℝ}
+    (hL : d.c.InL) (he : d.c.e ≠ 0) (reg : d.RegularOn J) (ric : d.RiccatiOn J)
+    (rows : d.MixedRowsOn J) {κ : ℝ} (hkc : ∀ l ∈ J, d.k l = κ) : ConstantEquations d J κ :=
+  constant_ode_free disk.2 r32 hL he reg ric rows hkc
+
+/-- Companion 14 from the free identities of 12, the third-degree row and moving-arc exclusion. -/
+theorem rigidity_of_free (free : FreeRows) (r32 : Row32Identity) (moving : NoMovingArc) :
     BinormalMixedRigidity := by
   intro d J hne hpc hL he reg ric rows
   have hJ := reg.isOpen
@@ -151,7 +159,7 @@ theorem rigidity_of (disk : RankOneDisk) (r32 : Row32Identity) (moving : NoMovin
     hJ.is_const_of_deriv_eq_zero hpc (reg.curvature.differentiableOn (by simp)) (fun t ht => hk0 t ht)
       hl hl₀
   have hκ : 0 < d.k l₀ := reg.positive l₀ hl₀
-  obtain ⟨h1, h2, h3⟩ := constant_ode disk r32 hL he reg ric rows hkc
+  obtain ⟨h1, h2, h3⟩ := constant_ode_free free r32 hL he reg ric rows hkc
   have hv : 0 < d.c.higher 0 4 := lt_of_lt_of_le (by positivity) hL.2.2.2.1
   have hy := const_of_ode hJ hpc (y := y d) (m := m d) he (pow_ne_zero 2 hκ.ne')
     (γ := 3 * d.c.higher 0 4 * d.k l₀ ^ 2) (by positivity)
@@ -161,5 +169,9 @@ theorem rigidity_of (disk : RankOneDisk) (r32 : Row32Identity) (moving : NoMovin
   have := hy l hl l₀ hl₀
   simp only [y] at this
   linarith
+
+theorem rigidity_of (disk : RankOneDisk) (r32 : Row32Identity) (moving : NoMovingArc) :
+    BinormalMixedRigidity :=
+  rigidity_of_free disk.2 r32 moving
 
 end QS.RankMixed

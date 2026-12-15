@@ -2,7 +2,7 @@ module
 
 public import QS.Proofs.RankMixedJets
 public import QS.Statements.RankOneDisk
-import QS.Proofs.RankMixedRows
+public import QS.Proofs.RankMixedRows
 
 /-! M232. `NoMovingArc` from the free identities of 12, the two row evaluations `Row32Identity`,
 `ReducedRows` and the algebraic exclusion `MovingArcAlgebra`. On the arc, `R₂₁ = 0` gives `Q = 0`
@@ -15,12 +15,12 @@ namespace QS.RankMixed
 
 open QS.RankOne
 
-theorem noMovingArc_of (disk : RankOneDisk) (r32 : Row32Identity) (red : ReducedRows)
+theorem noMovingArc_of_free (free : FreeRows) (r32 : Row32Identity) (red : ReducedRows)
     (alg : MovingArcAlgebra) : NoMovingArc := by
   intro d a b hab hL he reg ric rows hk
   have hJ := reg.isOpen
   have hQ : ∀ l ∈ Set.Ioo a b, Q d l = 0 := fun l hl =>
-    (row21_eq disk d _ hL he reg ric l hl).symm.trans (rows.1 l hl).2.1
+    (row21_eq_free free d _ hL he reg ric l hl).symm.trans (rows.1 l hl).2.1
   have hQd : ∀ l ∈ Set.Ioo a b, deriv (Q d) l = 0 := fun l hl => by
     rw [(Filter.eventuallyEq_of_mem (hJ.mem_nhds hl) hQ).deriv_eq, deriv_const]
   have hDa : ∀ l ∈ Set.Ioo a b, deriv (RankMixed.a d) l = φ d l := fun l hl => by
@@ -32,8 +32,15 @@ theorem noMovingArc_of (disk : RankOneDisk) (r32 : Row32Identity) (red : Reduced
   obtain ⟨_, h31, h42, h43⟩ := hred l hl
   exact ⟨h31 ▸ (rows.1 l hl).2.2.2.1, h42 ▸ (rows.2 l hl).1, h43 ▸ (rows.2 l hl).2⟩
 
-/-- No moving arc, from the open steps of `RankMixedRows` and 12. -/
+theorem noMovingArc_of (disk : RankOneDisk) (r32 : Row32Identity) (red : ReducedRows)
+    (alg : MovingArcAlgebra) : NoMovingArc :=
+  noMovingArc_of_free disk.2 r32 red alg
+
+theorem no_moving_arc_free (free : FreeRows) : NoMovingArc :=
+  noMovingArc_of_free free row32_identity reduced_rows moving_arc_algebra
+
+/-- Original interface with the full disk theorem as an assumption. -/
 theorem no_moving_arc (disk : RankOneDisk) : NoMovingArc :=
-  noMovingArc_of disk row32_identity reduced_rows moving_arc_algebra
+  no_moving_arc_free disk.2
 
 end QS.RankMixed
