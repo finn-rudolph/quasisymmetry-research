@@ -1,4 +1,4 @@
-STATUS 08:48 | now: checking axioms and package | since last: witness 12 and both public controls built at 41351c7 | next: report verification and sync
+STATUS 09:15 | now: finished | since last: package PASS, witness 12 frozen proved, only the three standard axioms | next: review and reuse in 13, 15 and 16
 
 Work in lean-pressure only. Import QS.Proofs.RankOneDisk_witness for QS.RankOneDiskWitness.vertical and QS.RankOneDiskWitness.radial, each quantified over every real pressure offset. The free example in QS/Proofs/RankOneDiskWitnessFree uses 12(2) at constant energy. The physical examples use the controls of 06, X203's product and longitude shift, and X202's hasRows_of_isStrengthDisk. Choosing the remaining translation of y by a function of x puts the chart at y = 0 in the midplane. At the center t = q = 1, t_x = -2 and t_y = 0 by the strength equation, and z_y = 1 by area. In the radial example t_yy = 0 by the same strength equation. The jet product rule gives the quartics using just these derivatives, the midplane condition and Hadamard division. No mathematical issue.
 
