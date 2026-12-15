@@ -504,6 +504,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - X196 in the local combined audit at 898618b during the cluster outage.
   X216 and X217 ready for the two open lemmas. Serialize, shared CoreZeroOpen.
 
+- X201 started 2026-12-15 02:03 EST. Astra xhigh, 0-1, 4 GB, 5 h, worktree. formal moving arcs in the mixed case. Prove the final local implication about the moving arc in 14.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
