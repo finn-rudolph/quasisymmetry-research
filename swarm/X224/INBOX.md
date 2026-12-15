@@ -6,3 +6,7 @@ User clarification, 15 Dec 14:49. Choose the simplest version that passes. Optim
 ## 2026-12-15 14:56 EST · Referee of X250
 
 Read section 2 at git show 61b343a:swarm/X250/REVIEW.md, including normalization and scope. The mathematical argument was accepted in that scope. Use the stated caveats in your assigned work. Stay on X225 for 23, no projection implementation.
+
+## 2026-12-15 15:07 EST · AlgFastRowsModel
+
+Ready for a direct cluster check. If there is no immediate proof bug in the current setup, send the target revision and requested allocation for the ordinary build right away. Keep the direct argument and use what memory it needs.
