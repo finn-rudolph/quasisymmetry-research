@@ -1,4 +1,4 @@
-Last updated 2026-12-15 14:30 by the orchestrator
+Last updated 2026-12-15 14:31 by the orchestrator
 
 # Round 24: lanes
 
@@ -222,8 +222,8 @@ this table: the ID in the first column, the State in the last, starting with END
 | X233 | both signs of the definite primitive | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 12:42, 5 h | ENDED. [Witness 17 proved](../../swarm/X233/result.md). Astra 8,195,455 tokens. |
 | X249 | reflected rank one examples and scaling | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 12:52, 5 h | ENDED. [Witness 16 and the signed disk controls proved](../../swarm/X249/result.md). Astra 12,310,719 tokens. |
 | X244 | order two and slow variations on the clock curve | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-15 13:01, 5 h | ENDED. Integration pending. [Order two and slow variations proved](../../swarm/X244/result.md). Astra 35,597,841 tokens. |
-| X248 | the radial disk and local travelling wave | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 13:11, 5 h | ENDED. Integration pending. [Witness 15 proved](../../swarm/X248/result.md). Astra 11,106,857 tokens. |
-| X247 | the vertical control and moving transverse arc | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 13:23, 5 h | ENDED. Integration pending. [Witness 13 proved](../../swarm/X247/result.md). Astra 9,403,261 tokens. |
+| X248 | the radial disk and local travelling wave | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 13:11, 5 h | ENDED. [Witness 15 proved](../../swarm/X248/result.md). Astra 11,106,857 tokens. |
+| X247 | the vertical control and moving transverse arc | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 13:23, 5 h | ENDED. [Witness 13 proved](../../swarm/X247/result.md). Astra 9,403,261 tokens. |
 | X250 | mathematical simplifications in the pressure proof | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-15 13:26, 5 h | RUNNING. [Brief](../../swarm/X250/BRIEF.md). Survey all branches and rank opportunities for shorter arguments. Read-only Lean review. |
 | X239 | the geometric classification of projective directions | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 13:29, 5 h | REVIEWING. [Geometry reduced to one finite lemma](../../swarm/X239/result.md) for X251. Astra 15,763,746 tokens. Astra xhigh since 14:27. |
 | X251 | the weighted section for three projective arguments | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 13:37, 5 h | RUNNING. [Brief](../../swarm/X251/BRIEF.md). Implement X250’s smaller calculation for X239 and statements 13, 20 and 27. |

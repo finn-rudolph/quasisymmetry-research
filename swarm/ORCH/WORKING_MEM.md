@@ -159,8 +159,8 @@ Read in separate calls so no file is truncated.
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–12, 14–15, 17–19, 24, 31–40 and 42. Witnesses 01–12, 14, 16–17, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 91,391 declarations on 344b293, merged 2a0a091. Six-kernel checks
+- Proved 01–12, 14–15, 17–19, 24, 31–40 and 42. Witnesses 01–17, 31–38, 39 (two), 40, 41 (two) and 43 proved.
+  Ordinary check PASS, 91,700 declarations on 612ef83, merged c320ade. Six-kernel checks
   passed 01–11, 17–19, 31–33, 36–38, 42 and the first twenty-five proved witnesses, excluding witness 12. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check, new open lemmas or unfamiliar
@@ -714,11 +714,7 @@ Read in separate calls so no file is truncated.
   two cores, 32 GiB, 1 h. Writer notified and working on independent
   estimates. At integration keep main JOBS including the identical REQ.
 
-- X244 at 538c617 proved NoEarly.order_two and Slow.estimates. No GAP or new open lemma. Integrate after X247.
-
-- X248 proved witness 15 at 60c36b8. Targeted build, tests and axiom checks passed. No new open lemma or GAP. Next batch.
-
-- X247 proved witness 13 at e038052. Targeted build, tests and axioms passed. No new open lemma or GAP. Batch with X248.
+- X244 at 538c617 proved NoEarly.order_two and Slow.estimates. No GAP or new open lemma. Batch with the next ready proofs.
 
 - X250 at 23d91c1 proposes a direct contradiction at the fast point of
   statement 20. X224 reassigned to this implementation in its brief.
@@ -726,8 +722,8 @@ Read in separate calls so no file is truncated.
   any correction since. Preserve frozen targets.
 - X250 at 88c01ef gave initial modular evidence for a smaller cut and
   a proposed shortcut to the bounded-speed argument of 28. Passed to
-  X251 and assigned to X214 via INBOX at 13:39. Check X214's response
-  and launch a dedicated follow-up if needed. Watch for X250 updates.
+  X251 and assigned to X214 via INBOX at 13:39. X214 integrated it at e6c24e8
+  and reports a successful targeted build. Watch for X250 updates.
 - X250 started 2026-12-15 13:26 EST. Astra xhigh, 8-11, 4 GB, 5 h, worktree. mathematical simplifications in the pressure proof. Survey all branches and rank opportunities for shorter arguments. Read-only Lean review.
 
 - X239 has picked up X250's proposed cut and direct descent. The finite
