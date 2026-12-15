@@ -7,13 +7,13 @@ import QS.Proofs.CoreTraceLocal
 import QS.Proofs.CoreTraceTransport
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 
-/-! Proof of 37 (lane M255), X154/continuation §§1–4.
+/-! Proof of 37 (M255 and X192), X154/continuation §§1–4.
 
 1. `exists_setting_near_core` (M247): an open `W ⊇ Γ` in `U` with `B·K > 0` and the local
    hypotheses of X154 §1.
 2. `CoreTrace.entry_ne_zero`: the binormal entry at one core point is nonzero at every core point.
 3. `CoreTrace.local_vanishing`: at each core point `U = aK - R` vanishes nearby
-   (trace estimate (8) and unique continuation (12)).
+   (trace estimate (8) and strong unique continuation via a radial multiplier).
 4. The union of these neighborhoods is an open `W₁ ⊇ Γ` with `U = 0`;
    `CoreTrace.matchesRotationNearCore_of_varU` turns this into `K = R` near `Γ`. -/
 

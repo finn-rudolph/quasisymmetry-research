@@ -11,22 +11,23 @@ import QS.Proofs.CoreVariationLaplace
 import QS.Proofs.CoreVariationMod
 import QS.Proofs.CoreTraceFlat
 import QS.Proofs.CoreTraceEstimate
+public import QS.Proofs.CoreTraceContinuation
 import QS.Proofs.CoreVariationSixth
 import Mathlib.Topology.MetricSpace.ProperSpace
 
-/-! Local vanishing of the variations at a core point with nonzero binormal entry (lane M255).
+/-! Local vanishing of the variations at a core point with nonzero binormal entry (M255 and X192).
 
 X154/continuation §§3–4. Fix a core point `x₀` with `e · H_{x₀} e ≠ 0`, where `H = D∇Ψ`.
 
 * `trace_estimate` (X154 (8)–(11)): near `x₀`, `|∇³Δ(U, V)| ≤ C |j⁴(U, V)|`. Assembled from
   `trace_strain` ((9): `∂³(Su)` bounded), `trace_lap_vard` ((9) for `Δd`, from (5)) and
   `trace_from_strain` ((10)–(11) and the kernel at the core).
-* `unique_continuation` (**open**, X154 (12)): a smooth array flat at a point with
-  `|ΔY| ≤ C(|Y| + |∇Y|)` vanishes near the point. General; nothing about MHD.
+* `unique_continuation` (X154 §4): a smooth array flat at a point with
+  `|ΔY| ≤ C(|Y| + |∇Y|)` vanishes near the point. This applies to general smooth arrays.
 * `flat_varUV` (flatness of `U, V` on the core, from flat agreement and `[K,B] = 0`).
 * `jet_system`, `jetArray_flat`: bookkeeping turning (8) for `Y = j³(U, V)` into the
   hypothesis of `unique_continuation`.
-* `local_vanishing`: `U = V = 0` near `x₀`, proved from the above. -/
+* `local_vanishing`: `U = 0` near `x₀`, obtained from the vanishing of the array. -/
 
 public section
 
@@ -136,20 +137,6 @@ theorem trace_estimate {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : S
   obtain ⟨O'', hO'', hx₀O'', hO''O', C, h8⟩ :=
     trace_from_strain (hS.mono hO' (hO'O.trans hOW)) o hx₀O' hg h9b
   exact ⟨O'', hO'', hx₀O'', hO''O'.trans (hO'O.trans hOW), C, h8⟩
-
-/-- **X154 (12), unique continuation from a flat point (open).** A finite array of smooth
-functions, flat at `x₀`, with `Σ|ΔYᵢ| ≤ C Σ(|Yᵢ| + |∇Yᵢ|)` near `x₀`, vanishes near `x₀`.
-
-Source proof (X154/continuation §4): the Carleman estimate
-`t‖r^{-t}v‖ + ‖r^{-t} r∇v‖ ≤ C₁‖r^{-t} r²Δv‖` for half-integer `t` in the measure `dr dω / r`,
-from the factorization `(iξ + t - l)(iξ + t + l + 1)` of the conjugated `r²Δ`, applied to `Y`
-times a cutoff; flatness removes the inner cutoff and `t → ∞` gives `Y = 0` near `x₀`. -/
-theorem unique_continuation {ι : Type} [Fintype ι] (Y : ι → E3 → ℝ) {O : Set E3}
-    (hO : IsOpen O) {x₀ : E3} (hx₀ : x₀ ∈ O) (hY : ∀ i, ContDiffOn ℝ ∞ (Y i) O)
-    (hflat : ∀ i (m : ℕ), iteratedFDeriv ℝ m (Y i) x₀ = 0) (C : ℝ)
-    (hineq : ∀ y ∈ O,
-      ∑ i, |lap (Y i) y| ≤ C * ∑ i, (|Y i y| + ∑ j : Fin 3, |pd j (Y i) y|)) :
-    ∃ O' : Set E3, IsOpen O' ∧ x₀ ∈ O' ∧ O' ⊆ O ∧ ∀ y ∈ O', ∀ i, Y i y = 0 := sorry
 
 /-- Both variations are flat at every core point: `U = a(K - R) - (B·(K - R)/A) R` and
 `V = [B, K - R]` near the core, with `K - R` flat there (`CoreTraceFlat`). -/
