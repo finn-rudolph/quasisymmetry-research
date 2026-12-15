@@ -134,9 +134,11 @@ The last four are not imported by the proof of 34. They are ready-made inputs to
 
 ## Observations
 
-- `HasAngularLeaves` is not used by the proved part. `A t₀ = 0` is used once, for `a(t₀) ≠ 0` via
-  `no_common_zero` (slab shrinking and `Dv = 0` on `S`). The open lemmas would use both, through the meridional
-  frame and the join's geometry.
+- `HasAngularLeaves` is not used by the proved part. It gives nonconstant strength on every leaf
+  (`HasPrimitivePhase`: `∃ u v, b u ≠ b v`), so the joining torus is not isodynamic. The open
+  `zeroJoin_high_modes` needs exactly this at `t₀`: geometry.md §3 gets `C₀ ≠ 0` "contrary to varying strength".
+  `A t₀ = 0` is used once, for `a(t₀) ≠ 0` via `no_common_zero`, which gives slab shrinking and `Dv = 0` on `S`.
+  The open lemmas also use it through the join's geometry.
 - Reusable, general lemmas:
   - `leaves_subset_of_open` (leaf continuity for a regular band);
   - `norm_le_of_modeWeight_bound` (Fourier inversion with `1/(1+n²)` weights);
@@ -147,7 +149,10 @@ The last four are not imported by the proof of 34. They are ready-made inputs to
   - `exists_curvature_ne_zero` (closed regular plane curves are somewhere curved);
   - `integral_rotateBack_flow_eq_zero` (exact zero mean of any free `2π` action against a rotation);
   - `zeroJoin_orbit_comparison`, a template for comparing a flow with the rotation over one turn.
-- Isodynamic levels: nothing proved here bears on them. In X155 §4 the only place a lower bound on `A` might enter
-  is avoided ("costs no lower bound on `A`"). X186's `rotation.md` gives an alternative high-mode route without the
-  polynomial. It needs small scalar sources on the whole slab, which (3) supplies here. Either route needs the same
-  meridional frame, which is the natural next formalization step.
+- **Isodynamic levels (report only, no change proposed).** 34 excludes isodynamic joins through
+  `HasAngularLeaves`. As far as I can see, only §4's finite order of `a_21` uses nonconstant strength on `S`. The
+  assembly, the zero mode (proved here) and §3 do not. An extension of 34 to an isodynamic joining level would
+  replace §4. X186's `rotation.md` is a candidate: its high-mode estimate needs no polynomial, holds "including
+  when `H ≡ 0`" (`H = ρ T|B_*|²/(2b²)`) and puts no condition on the isodynamic levels. It needs small scalar
+  sources on the whole slab, which (3) supplies here. Either route needs the meridional frame of X155 §2, which
+  is the natural next formalization step.
