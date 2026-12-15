@@ -111,9 +111,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–12, 14–15, 17–19, 24, 31–38 and 42. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 80,491 declarations on 4199c51. Six-kernel checks
-  passed 01–11, 17–19, 31–33, 36–38, 42 and all twenty-five proved witnesses. See their evidence files.
+- Proved 01–12, 14–15, 17–19, 24, 31–38 and 42. Witnesses 01–12, 31–38, 39 (two), 40, 41 (two) and 43 proved.
+  Ordinary check PASS, 80,612 declarations on 1c3ec25. Six-kernel checks
+  passed 01–11, 17–19, 31–33, 36–38, 42 and the first twenty-five proved witnesses, excluding witness 12. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   at the end for the comparator checks.
@@ -619,6 +619,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - X237–X239 ready for 27. See LANES and respect shared files.
 
 - X231 proved witness 12 at 3c45022. No new open lemma or GAP. Reuse the vertical and radial controls in witnesses 13, 15 and 16.
+  Incremental check 1c3ec25 passed in 1,916 s, merged 7212946.
 
 - X222 started 2026-12-15 08:34 EST. Astra xhigh, 2-3, 5 GB, 5 h, worktree. signed limits on the pressure conic. Prove the signed asymptotic limits for 20.
 
@@ -626,7 +627,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X241–X246 ready for 25. See LANES and respect shared files.
 
-- X215 started 2026-12-15 09:17 EST. Astra xhigh, 4-5, 5 GB, 5 h, worktree. level six rigidity and a definite axis. Assemble 29 and 30, including the arclength argument. Track dependencies.
+- X215 at e2c9408 assembled 29 and 30 with no new open lemma or GAP. Outstanding dependencies through 23, 25, 26 and 28. Batch with X222.
+
+- X247–X249 briefs ready for witnesses 13, 15, 16. See LANES.
 
 ## Round 23
 
@@ -810,4 +813,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X247 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X250 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
