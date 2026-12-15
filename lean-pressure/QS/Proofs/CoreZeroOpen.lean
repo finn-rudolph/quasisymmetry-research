@@ -2,6 +2,7 @@ module
 
 public import QS.Proofs.CoreZeroReduction
 public import QS.Proofs.CoreZeroControl
+public import QS.Proofs.CoreZeroRecovery
 import QS.Proofs.CoreZeroPropagate
 
 /-! X196. Remaining analytic inputs to the zero-Hessian proof.
@@ -12,10 +13,6 @@ public section
 namespace QS.CoreZero.Background
 
 variable {b : Background} {W : Set E3} {t : ℝ}
-
-/-- X168/orbit (O3). Local L² recovery at levels 6 and 16. -/
-theorem fit_recovery (hw : b.Ready W) :
-    ∃ V C, b.Ready V ∧ b.Recovery V C := sorry
 
 /-- X168/orbit (O4)–(O5). No critical point selection here. -/
 theorem first_descent {C : ℝ} (hw : b.Ready W) (recov : b.Recovery W C) :
