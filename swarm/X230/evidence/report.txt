@@ -1,0 +1,286 @@
+stock raw bytes 6435962 sha256 44952de24b636cd82b50385451d9d6881a5ae3b15fbed16a88c3e8b65a37b66a
+profile raw bytes 6435962 sha256 44952de24b636cd82b50385451d9d6881a5ae3b15fbed16a88c3e8b65a37b66a
+check.py sha256 d08e19bd2418154ba428a6d87f2e54b544df46505a018351faf06c0b63df4bc5
+import list sha256 d1f5b43ea4ede6e004df8b654f6df74c866d685c22afa266ccdf3602ccac9f4f
+AXIOMS_LEAN sha256 e094e81efe609ca14ee4689ccce2f610771d1482e777007cc0b647886e5c3a33
+module inputs 2177
+AX 67574 distinct printed names 67178 distinct modules with declarations 2176 containing sorryAx 127
+names occurring in multiple modules 239
+PROOF 88 proved 48 raw named links 147 distinct raw dependencies 58
+contains 'witness' False proved 23 of 44
+contains 'witness' True proved 25 of 44
+status text sha256 e4e6a461963f97042163e353b14b066d17a4d98a2c4fa02e76bc1233aa9ba3e7
+PASS all rows, order, names, status text and axiom sets
+PASS graph replays every ordered PROOF dependency list
+getUsedConstantsAsSet calls in proof walks 243157 distinct 53710
+2026-12-15 05:09:00 EST
+wall=733.05 user=414.04 sys=144.55 maxrssKiB=3440356 majflt=240358 inputs=78868288 exit=0
+2026-12-15 05:21:13 EST
+launcher birth to output mtime, s 474.451
+Lean start (monotonic seconds) 397138.709, boot-minus-monotonic 25364.521
+observer timeout start 422502.130 last sample 423234.988
+observer env start 422502.130 last sample 423234.989
+observer lock start 422503.220 last sample 423234.989
+observer audit start 422503.230 last sample 423234.785
+Phase counters through marks, CPU at clock tick resolution
+phase wall_s cpu_s read_MiB major minor ending_HWM_KiB RSS_KiB anon_KiB file_KiB virtual_KiB
+start 274.0351 126.87 28937.129 209368 368452 3440356 1952516 348616 1603900 21204400
+after QS.ActiveClockField.proof 2.4281 2.19 26.484 300 4435 3440356 1843920 365652 1478268 21204400
+after QS.ActiveClockField_witness.proof 0.0063 0.01 0.012 1 1 3440356 1843904 365656 1478248 21204400
+after QS.AngularDefect.proof 0.1109 0.10 1.602 18 139 3440356 1846048 366068 1479980 21204400
+after QS.AngularDefect_witness.proof 0.4700 0.42 7.398 59 1095 3440356 1868300 369460 1498840 21204400
+after QS.AngularRigidity.proof 152.5447 145.37 2405.152 6247 795230 3440356 2260432 469308 1791124 21204400
+after QS.AngularRigidity_witness_resonant.proof 0.7270 0.32 80.125 483 218 3440356 2270000 440308 1829692 21204400
+after QS.AngularRigidity_witness_varying.proof 0.0704 0.07 1.062 7 37 3440356 2272420 440308 1832112 21204400
+after QS.AxialStrength.proof 0.3229 0.18 23.332 174 114 3440356 2284740 440308 1844432 21204400
+after QS.AxialStrength_witness.proof 0.2581 0.21 12.441 65 93 3440356 2292632 440312 1852320 21204400
+after QS.BinormalKernelRotation.proof 0.6215 0.41 31.078 307 345 3440356 2303256 440204 1863052 21204400
+after QS.BinormalKernelRotation_witness.proof 0.4448 0.41 9.121 48 338 3440356 2312384 440772 1871612 21204400
+after QS.BinormalMixedRigidity.proof 0.9507 0.72 90.613 232 756 3440356 2363108 440324 1922784 21204400
+after QS.BinormalMixedRigidity_witness.proof 0.0301 0.03 0.605 11 6 3440356 2363420 440336 1923084 21204400
+after QS.BinormalSliceRigidity.proof 0.7360 0.62 19.418 179 367 3440356 2375712 440336 1935376 21204400
+after QS.BinormalSliceRigidity_witness.proof 0.0151 0.01 0.078 3 0 3440356 2375468 440336 1935132 21204400
+after QS.BinormalTraceRotation.proof 0.2402 0.19 8.465 80 100 3440356 2365504 440324 1925180 21204400
+after QS.BinormalTraceRotation_witness.proof 0.2522 0.25 0.496 7 386 3440356 2358124 441760 1916364 21204400
+after QS.CircleRotation.proof 1.5522 1.23 63.488 509 897 3440356 2340316 440724 1899592 21204400
+after QS.CircleRotation_witness.proof 0.0932 0.09 0.008 1 0 3440356 2338112 440728 1897384 21204400
+after QS.ClockCurveExclusion.proof 0.0217 0.01 1.785 21 3 3440356 2337828 440728 1897100 21204400
+after QS.ClockCurveExclusion_witness.proof 0.0066 0.01 0.023 3 0 3440356 2337656 440728 1896928 21204400
+after QS.ClosedFrenetCircle.proof 0.0177 0.02 0.000 0 0 3440356 2337144 440728 1896416 21204400
+after QS.ClosedFrenetCircle_witness.proof 0.0449 0.05 0.172 4 1 3440356 2337356 440736 1896620 21204400
+after QS.CoreActionExtension.proof 0.1001 0.09 1.969 19 84 3440356 2337396 440748 1896648 21204400
+after QS.CoreActionExtension_witness.proof 0.1427 0.13 1.020 12 60 3440356 2327704 440924 1886780 21204400
+after QS.CubicFirstExclusion.proof 0.0053 0.00 0.004 1 2 3440356 2323728 441660 1882068 21204400
+after QS.CubicFirstExclusion_witness.proof 0.0055 0.00 0.008 2 0 3440356 2323760 441660 1882100 21204400
+after QS.DefiniteBoozerDisk.proof 0.3444 0.30 6.387 70 754 3440356 2309676 444052 1865624 21204400
+after QS.DefiniteBoozerDisk_witness.proof 0.0079 0.01 0.008 2 0 3440356 2309452 444052 1865400 21204400
+after QS.DefiniteCircle.proof 0.0048 0.00 0.000 0 0 3440356 2308116 444056 1864060 21204400
+after QS.DefiniteCircle_witness.proof 0.0065 0.01 0.020 3 0 3440356 2307680 444056 1863624 21204400
+after QS.ForceFreeProfile.proof 6.3525 5.37 440.949 1094 4887 3440356 2280440 445856 1834584 21204400
+after QS.ForceFreeProfile_witness.proof 0.2017 0.20 1.848 3 261 3440356 2286668 446564 1840104 21204400
+after QS.FormalRotation.proof 0.1184 0.12 0.000 0 3 3440356 2286756 446564 1840192 21204400
+after QS.FormalRotation_witness.proof 0.1033 0.10 0.176 3 4 3440356 2286980 446564 1840416 21204400
+after QS.IndependentClockDimension.proof 0.0107 0.01 0.316 5 0 3440356 2287224 446564 1840660 21204400
+after QS.IndependentClockDimension_witness.proof 0.0063 0.01 0.012 1 0 3440356 2287260 446564 1840696 21204400
+after QS.IndependentClockExclusion.proof 0.0058 0.00 0.008 1 0 3440356 2287280 446564 1840716 21204400
+after QS.IndependentClockExclusion_witness.proof 0.0055 0.01 0.012 2 0 3440356 2287320 446564 1840756 21204400
+after QS.JointBoozerAtlas.proof 0.0443 0.04 0.344 2 4 3440356 2290568 446568 1844000 21204400
+after QS.JointBoozerAtlas_witness.proof 0.0843 0.08 0.148 4 7 3440356 2291116 446568 1844548 21204400
+after QS.MagneticTimeAnalytic.proof 0.0743 0.08 0.000 0 2 3440356 2291868 446576 1845292 21204400
+after QS.MagneticTimeAnalytic_witness.proof 0.0207 0.02 0.012 2 0 3440356 2292684 446576 1846108 21204400
+after QS.NonzeroPairingJoin.proof 0.3037 0.30 0.270 3 41 3440356 2299508 445560 1853948 21204400
+after QS.NonzeroPairingJoin_witness.proof 0.0991 0.10 0.453 6 0 3440356 2290608 445560 1845048 21204400
+after QS.ParticularAlgebraicity.proof 1.9204 1.63 65.914 461 2969 3440356 2014356 453308 1561048 21204400
+after QS.ParticularAlgebraicity_witness.proof 0.0067 0.00 0.008 2 0 3440356 2014384 453308 1561076 21204400
+after QS.ParticularConics.proof 2.6674 2.29 53.125 608 3357 3440356 2107660 461424 1646236 21204400
+after QS.ParticularConics_witness.proof 0.0054 0.01 0.004 2 0 3440356 2107920 461424 1646496 21204400
+after QS.ParticularPlaces.proof 0.4660 0.46 0.000 0 5 3440356 2107904 461296 1646608 21204400
+after QS.ParticularPlaces_witness.proof 0.0093 0.01 0.020 2 3 3440356 2107976 461308 1646668 21204400
+after QS.PeriodicMomentRigidity.proof 0.2004 0.19 2.117 11 34 3440356 2111336 462268 1649068 21204400
+after QS.PeriodicMomentRigidity_witness.proof 0.0054 0.01 0.008 2 0 3440356 2111492 462268 1649224 21204400
+after QS.PreferredHelicity.proof 0.1886 0.17 3.832 26 53 3440356 2123064 462824 1660240 21204400
+after QS.PressureP6Rigidity.proof 0.0049 0.01 0.004 1 0 3440356 2122992 461904 1661088 21204400
+after QS.PressureP6Rigidity_witness.proof 0.0049 0.00 0.008 2 0 3440356 2123024 461904 1661120 21204400
+after QS.PressureRigidity.proof 3.4754 3.42 20.238 69 615 3440356 2134788 463092 1671696 21204400
+after QS.PressureRows.proof 0.1705 0.17 0.168 1 10 3440356 2135164 463092 1672072 21204400
+after QS.PressureRows_witness.proof 0.0055 0.01 0.008 1 0 3440356 2135188 463092 1672096 21204400
+after QS.PrimitiveRanks.proof 0.0718 0.07 0.000 0 0 3440356 2136132 463092 1673040 21204400
+after QS.PrimitiveRanks_witness.proof 0.1607 0.16 0.266 6 14 3440356 2136792 463092 1673700 21204400
+after QS.PropagateRotation.proof 0.3550 0.35 0.000 0 0 3440356 2136912 463092 1673820 21204400
+after QS.PropagateRotation_witness.proof 0.1111 0.11 0.461 7 20 3440356 2137972 463092 1674880 21204400
+after QS.QuarticRigidity.proof 4.4098 3.86 239.758 771 4966 3440356 2291612 469336 1822276 21204400
+after QS.QuarticRigidity_witness.proof 0.0062 0.00 0.008 2 0 3440356 2098356 470632 1627724 21204400
+after QS.RadialTransport.proof 0.0552 0.06 0.000 0 16 3440356 2091872 470692 1621180 21204400
+after QS.RadialTransport_witness.proof 0.0046 0.00 0.008 2 0 3440356 2091396 470692 1620704 21204400
+after QS.RankOneCircle.proof 2.2145 2.18 18.660 37 230 3440356 1983324 471252 1512072 21204400
+after QS.RankOneCircle_witness.proof 0.0149 0.02 0.027 3 0 3440356 1983000 471252 1511748 21204400
+after QS.RankOneDisk.proof 0.3438 0.34 0.000 0 1 3440356 1981236 471252 1509984 21204400
+after QS.RankOneDisk_witness.proof 0.0141 0.01 0.008 2 0 3440356 1981264 471252 1510012 21204400
+after QS.RegularAngularAction.proof 0.0708 0.07 0.074 2 0 3440356 1981944 471252 1510692 21204400
+after QS.RegularAngularAction_witness.proof 0.0640 0.07 0.000 0 1 3440356 1981552 471252 1510300 21204400
+after QS.ResonantAzimuthal.proof 0.1223 0.12 0.285 1 0 3440356 1980692 471124 1509568 21204400
+after QS.ResonantAzimuthal_witness.proof 0.0726 0.07 0.000 0 0 3440356 1980396 471124 1509272 21204400
+after QS.SingularDefectBounds.proof 0.0786 0.08 0.000 0 0 3440356 1980880 471200 1509680 21204400
+after QS.SingularDefectBounds_witness.proof 0.1631 0.16 3.059 4 14 3440356 1980776 471200 1509576 21204400
+after QS.TransverseKernelRigidity.proof 1.3556 1.35 0.246 6 72 3440356 1990980 476576 1514404 21204400
+after QS.TransverseKernelRigidity_witness.proof 0.0133 0.01 0.008 2 0 3440356 1991016 476576 1514440 21204400
+after QS.ZeroHessianCircle.proof 0.3870 0.38 5.727 6 25 3440356 1992160 476840 1515320 21204400
+after QS.ZeroHessianCircle_witness.proof 0.1025 0.10 0.008 1 0 3440356 1992312 476844 1515468 21204400
+after QS.ZeroHessianMoments.proof 0.1886 0.19 0.000 0 0 3440356 1992360 476844 1515516 21204400
+after QS.ZeroHessianMoments_witness.proof 0.4733 0.44 7.523 51 1115 3440356 1995732 478768 1516964 21204400
+after QS.ZeroHessianRotation.proof 0.7160 0.71 0.277 1 52 3440356 1947276 478440 1468836 21204400
+after QS.ZeroHessianRotation_witness.proof 0.1056 0.10 0.008 1 0 3440356 1946396 478440 1467956 21204400
+after QS.ZeroHessianRotation_witness_quartic.proof 0.2317 0.22 1.840 8 19 3440356 1945452 478484 1466968 21204400
+after QS.ZeroPairingJoin.proof 0.1833 0.18 0.453 1 5 3440356 1951496 478964 1472532 21204400
+after QS.ZeroPairingJoin_witness.proof 0.0778 0.07 0.051 3 1 3440356 1951652 478964 1472688 21204400
+last loop segment 0.0231 0.02 0.273 90 3 3440356 1952380 478968 1473412 21204400
+file write 0.0891 0.09 0.000 0 3404 3440356 1965804 492580 1473224 21204400
+reference QS.DefiniteCircle.proof 0.0371 0.02 1.910 17 12 3440356 1941284 466720 1474564 21204400
+reused QS.DefiniteCircle.proof 0.0066 0.01 0.000 0 0 3440356 1941284 466720 1474564 21204400
+reference QS.PressureRigidity.proof 127.1577 122.59 1947.258 3909 644924 3440356 2777164 469728 2307436 21204400
+reused QS.PressureRigidity.proof 8.6597 5.87 785.496 3955 6909 3440356 2693424 468020 2225404 21204400
+reference QS.QuarticRigidity.proof 6.7080 5.92 251.566 1208 6899 3440356 2483132 467264 2015868 21204400
+reused QS.QuarticRigidity.proof 1.2331 1.19 5.035 52 119 3440356 2481608 467232 2014376 21204400
+reference QS.TransverseKernelRigidity.proof 98.8298 96.56 1254.410 1700 567479 3440356 3279184 517952 2761232 21204400
+reused QS.TransverseKernelRigidity.proof 4.9002 3.36 579.645 2583 2918 3440356 2768680 467300 2301380 21204400
+graph 10.6008 8.81 517.344 2752 8138 3440356 2551460 466732 2084728 21204400
+sum setup 274.0351 126.87 28937.129 209368 368452
+sum other loop 7.8515 5.93 536.820 2461 8214
+sum walks 191.3116 179.76 3661.129 12099 824267
+sum write 0.0891 0.09 0.000 0 3404
+sum extra 10.6076 8.81 517.613 2755 8139
+sum ref trials 232.7325 225.09 3455.145 6834 1219314
+sum hit trials 14.7996 10.43 1370.176 6590 9946
+seconds through output 473.2873
+observer lane deltas (nearest audit samples), pg refaults, pages reclaimed, PSI seconds
+setup 397138.885 397412.816 16018498 16075033 85.276 40.468 2.005
+loop+write 397412.816 397611.936 3043687 3248021 8.090 8.457 0.279
+post 397611.936 397870.059 3715971 3427544 8.705 12.144 0.351
+highest RSS sample, elapsed seconds, RSS, anon and file KiB 43.815 3430396 172680 3257716
+largest observer gap through output, s 0.223
+sampled max VmRSS 3430396
+sampled max RssAnon 549632
+sampled max RssFile 3257716
+sampled max cgbytes 5336981504
+sampled max cgfile 4535668736
+sampled min available KiB 7246608
+
+Groups by module basename, then by directory, no overlaps
+group modules AX ax_ns .olean .olean.private .olean.server nodes arcs allArcs visits
+Data 37 1050 167137114 43253752 415888344 329440 263 467 2551 1293
+Defs 48 1239 52679207 3257904 629744 238784 870 3159 20670 13331
+Lib 651 15033 1673837890 58522008 238889888 2916832 10074 67661 635528 39824
+Proofs 744 14020 1890415823 39657440 349031760 3521272 10866 92567 955337 58832
+QuarticRigidity 382 7506 260868865 206034624 1878519312 1826952 7068 27692 131950 7068
+RankMixed 27 1678 44838135 3411088 390109192 160784 1258 10816 46335 6304
+RankRows 16 544 17903467 1506208 122516544 99744 414 10484 45763 2431
+Statements 86 156 11102105 1549752 145344 83000 156 1039 5276 369
+TransverseInv 185 26348 587050418 117262072 3003896488 1310144 22741 165372 574121 113705
+root 1 0 0 1128 96 864 0 0 0 0
+TOTAL 2177 67574 4705833024 474455976 6399626712 10487816 53710 379257 2417531 243157
+histogram distinct declarations by number of root walks [(1, 10089), (2, 1046), (3, 5034), (4, 1308), (5, 30953), (6, 1487), (7, 891), (8, 723), (9, 396), (10, 316), (11, 207), (12, 164), (13, 219), (14, 31), (15, 27), (16, 32), (17, 20), (18, 107), (19, 142), (20, 26), (21, 58), (22, 102), (23, 96), (24, 18), (25, 9), (26, 3), (27, 9), (28, 29), (29, 14), (30, 7), (31, 25), (32, 4), (33, 7), (34, 21), (35, 2), (37, 5), (38, 4), (39, 5), (40, 7), (41, 5), (42, 3), (43, 1), (44, 5), (45, 2), (46, 1), (47, 4), (49, 1), (50, 12), (51, 2), (52, 8), (56, 11), (61, 2), (63, 2), (65, 4), (67, 4)]
+TransverseInv root multiplicities [(5, 22741)]
+QuarticRigidity root multiplicities [(1, 7068)]
+total emitted dependency edges with repeats 12004650
+sum walk seconds 191.272739063
+sum collectAxioms seconds 4.705833024
+private printed name count, time in collectAxioms, seconds 8906 3.388601057
+
+Top 20 collectAxioms calls, ns
+76956077 QS.Proofs.PreferredHelicity _private.QS.Proofs.PreferredHelicity.0.QS.PreferredRep_windings
+74548568 QS.Proofs.PreferredHelicity _private.QS.Proofs.PreferredHelicity.0.QS.PreferredLeaf_exists
+69713654 QS.Proofs.PreferredHelicity _private.QS.Proofs.PreferredHelicity.0.QS.PreferredRep_marked
+65272868 QS.Proofs.PreferredHelicity _private.QS.Proofs.PreferredHelicity.0.QS.PreferredRep_main
+49946074 QS.Proofs.PreferredHelicity _private.QS.Proofs.PreferredHelicity.0.QS.PreferredLeaf_meridian
+29277393 QS.Lib.MagneticTimeDivCurl _private.QS.Lib.MagneticTimeDivCurl.0.QS.MagneticTime.integral_fderiv_mul_eq
+24606084 QS.Proofs.PreferredHelicity _private.QS.Proofs.PreferredHelicity.0.QS.PreferredRot_core
+21798203 QS.Proofs.PlaneMeridian _private.QS.Proofs.PlaneMeridian.0.QS.PlaneMeridian_step
+20037124 QS.Lib.ActiveClockFieldModes _private.QS.Lib.ActiveClockFieldModes.0.QS.ActiveClock.eigen_zpow
+17749866 QS.Proofs.PeriodicMomentNonconstant _private.QS.Proofs.PeriodicMomentNonconstant.0.QS.const_of_x_arc
+17583845 QS.Proofs.QuarticRigidityConstancy _private.QS.Proofs.QuarticRigidityConstancy.0.QS.Quartic.StaticTriple.of_shape
+17149378 QS.Lib.CertDeriv _private.QS.Lib.CertDeriv.0.QS.Cert.monomial_identity_supp
+16905103 QS.Proofs.JoinCarlemanLocal _private.QS.Proofs.JoinCarlemanLocal.0.QS.JoinCarleman.integrate
+15137780 QS.Lib.MagneticTimeFormal _private.QS.Lib.MagneticTimeFormal.0.QS.MagneticTime.detCoeff_succ
+14716954 QS.Proofs.ParticularAlgScaled _private.QS.Proofs.ParticularAlgScaled.0.QS.ParticularAlg.Fast.Scaled.mono_scaled
+14664081 QS.Data.PressureQuarticDataSv QS.PressureQuartic.Data.pvL_0_0_c3
+14271593 QS.Proofs.PreferredHelicity _private.QS.Proofs.PreferredHelicity.0.QS.PreferredRot_norm
+13521774 QS.Proofs.PreferredHelicity _private.QS.Proofs.PreferredHelicity.0.QS.PreferredWinding_unique
+13371939 QS.Lib.ActiveClockFieldEulerOrder _private.QS.Lib.ActiveClockFieldEulerOrder.0.QS.ActiveClock.LogOrder.AtInfinity.eval_high._proof_1_2
+13310581 QS.Lib.ActiveClockFieldCongruence _private.QS.Lib.ActiveClockFieldCongruence.0.QS.ActiveClock.SamePoly.integral_succ
+
+Proof walk scaling (exact counts, instrumented timings)
+root,visited,first_visits,TransverseInv,QuarticRigidity,all_edges,walk_ns
+QS.ActiveClockField.proof,4839,4839,0,0,259286,2427278519
+QS.ActiveClockField_witness.proof,117,6,0,0,2341,5921118
+QS.AngularDefect.proof,252,214,0,0,18272,110502141
+QS.AngularDefect_witness.proof,541,472,0,0,47052,469488892
+QS.AngularRigidity.proof,34645,33628,22741,0,1528066,152542976342
+QS.AngularRigidity_witness_resonant.proof,306,4,0,0,26774,726574687
+QS.AngularRigidity_witness_varying.proof,308,6,0,0,26142,69957353
+QS.AxialStrength.proof,187,0,0,0,15969,322392977
+QS.AxialStrength_witness.proof,560,15,0,0,49423,257558067
+QS.BinormalKernelRotation.proof,1358,0,0,0,108508,621021668
+QS.BinormalKernelRotation_witness.proof,743,371,0,0,58706,444361142
+QS.BinormalMixedRigidity.proof,2084,0,0,0,122223,950289502
+QS.BinormalMixedRigidity_witness.proof,235,13,0,0,5354,29491056
+QS.BinormalSliceRigidity.proof,2893,0,0,0,222806,735616303
+QS.BinormalSliceRigidity_witness.proof,231,6,0,0,5291,14716823
+QS.BinormalTraceRotation.proof,811,0,0,0,59068,239776238
+QS.BinormalTraceRotation_witness.proof,912,45,0,0,76032,251763534
+QS.CircleRotation.proof,5863,0,0,0,469683,1551750697
+QS.CircleRotation_witness.proof,574,3,0,0,50371,92820324
+QS.ClockCurveExclusion.proof,110,2,0,0,2211,21333678
+QS.ClockCurveExclusion_witness.proof,114,4,0,0,2283,6319516
+QS.ClosedFrenetCircle.proof,109,0,0,0,9582,17422693
+QS.ClosedFrenetCircle_witness.proof,149,40,0,0,14029,44533769
+QS.CoreActionExtension.proof,394,0,0,0,41086,99669873
+QS.CoreActionExtension_witness.proof,644,65,0,0,51462,142283735
+QS.CubicFirstExclusion.proof,109,3,0,0,2069,4875203
+QS.CubicFirstExclusion_witness.proof,115,3,0,0,2187,5199605
+QS.DefiniteBoozerDisk.proof,802,449,0,0,57565,344048216
+QS.DefiniteBoozerDisk_witness.proof,77,3,0,0,2222,7470061
+QS.DefiniteCircle.proof,69,0,0,0,2164,4490976
+QS.DefiniteCircle_witness.proof,83,16,0,0,2264,6138861
+QS.ForceFreeProfile.proof,34690,45,22741,0,1532651,6352011295
+QS.ForceFreeProfile_witness.proof,349,166,0,0,30497,201127668
+QS.FormalRotation.proof,795,0,0,0,61414,117886272
+QS.FormalRotation_witness.proof,654,4,0,0,52178,102879147
+QS.IndependentClockDimension.proof,122,9,0,0,2537,10340122
+QS.IndependentClockDimension_witness.proof,115,2,0,0,2326,5971277
+QS.IndependentClockExclusion.proof,112,2,0,0,2297,5343635
+QS.IndependentClockExclusion_witness.proof,119,3,0,0,2419,5252419
+QS.JointBoozerAtlas.proof,249,0,0,0,20286,43887425
+QS.JointBoozerAtlas_witness.proof,368,34,0,0,29884,83724374
+QS.MagneticTimeAnalytic.proof,295,0,0,0,32704,73823991
+QS.MagneticTimeAnalytic_witness.proof,64,19,0,0,4679,20175247
+QS.NonzeroPairingJoin.proof,1372,0,0,0,138786,303164175
+QS.NonzeroPairingJoin_witness.proof,589,5,0,0,49023,98696945
+QS.ParticularAlgebraicity.proof,3685,2392,0,0,205294,1919999286
+QS.ParticularAlgebraicity_witness.proof,115,3,0,0,2167,6328561
+QS.ParticularConics.proof,7913,2766,0,0,470104,2666881437
+QS.ParticularConics_witness.proof,113,3,0,0,2165,5029913
+QS.ParticularPlaces.proof,4121,0,0,0,207926,465551236
+QS.ParticularPlaces_witness.proof,131,7,0,0,2896,8900821
+QS.PeriodicMomentRigidity.proof,789,0,0,0,74286,199920754
+QS.PeriodicMomentRigidity_witness.proof,14,6,0,0,625,4873513
+QS.PreferredHelicity.proof,167,95,0,0,16786,187967263
+QS.PressureP6Rigidity.proof,109,3,0,0,2068,4504357
+QS.PressureP6Rigidity_witness.proof,110,3,0,0,2116,4599770
+QS.PressureRigidity.proof,34794,3,22741,0,1546867,3475061161
+QS.PressureRows.proof,1462,0,0,0,97762,170204861
+QS.PressureRows_witness.proof,83,2,0,0,1302,4986031
+QS.PrimitiveRanks.proof,496,0,0,0,41228,71392233
+QS.PrimitiveRanks_witness.proof,983,6,0,0,85497,160360450
+QS.PropagateRotation.proof,2113,0,0,0,200999,354529588
+QS.PropagateRotation_witness.proof,589,42,0,0,48739,110669983
+QS.QuarticRigidity.proof,15089,7167,0,7065,607838,4409416994
+QS.QuarticRigidity_witness.proof,108,3,0,3,2060,5732992
+QS.RadialTransport.proof,339,0,0,0,26292,54831833
+QS.RadialTransport_witness.proof,57,3,0,0,1188,4291768
+QS.RankOneCircle.proof,27196,0,22741,0,885876,2213844995
+QS.RankOneCircle_witness.proof,235,5,0,0,5355,14428544
+QS.RankOneDisk.proof,2341,0,0,0,178160,343543314
+QS.RankOneDisk_witness.proof,233,3,0,0,5312,13722809
+QS.RegularAngularAction.proof,443,0,0,0,34934,70329915
+QS.RegularAngularAction_witness.proof,440,0,0,0,35561,63749973
+QS.ResonantAzimuthal.proof,715,0,0,0,68491,121753267
+QS.ResonantAzimuthal_witness.proof,523,0,0,0,41929,72336957
+QS.SingularDefectBounds.proof,502,0,0,0,41080,78153541
+QS.SingularDefectBounds_witness.proof,885,2,0,0,74552,162648512
+QS.TransverseKernelRigidity.proof,23228,0,22741,0,607912,1354866395
+QS.TransverseKernelRigidity_witness.proof,234,4,0,0,5327,13001003
+QS.ZeroHessianCircle.proof,1951,0,0,0,192040,386625937
+QS.ZeroHessianCircle_witness.proof,620,4,0,0,48731,102038697
+QS.ZeroHessianMoments.proof,1049,0,0,0,106694,188008229
+QS.ZeroHessianMoments_witness.proof,1143,680,0,0,91081,472914352
+QS.ZeroHessianRotation.proof,4626,0,0,0,371890,715670610
+QS.ZeroHessianRotation_witness.proof,629,2,0,0,49360,105257954
+QS.ZeroHessianRotation_witness_quartic.proof,1162,7,0,0,92113,231186734
+QS.ZeroPairingJoin.proof,1043,0,0,0,83601,182894280
+QS.ZeroPairingJoin_witness.proof,452,3,0,0,36274,77400679
+
+Matched original and cached repeat (ns)
+QS.DefiniteCircle.proof 31399669 6050776
+QS.PressureRigidity.proof 127153621462 8655905540
+QS.QuarticRigidity.proof 6707355691 1232278596
+QS.TransverseKernelRigidity.proof 98829429118 4899188959

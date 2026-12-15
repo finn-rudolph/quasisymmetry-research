@@ -1,0 +1,34 @@
+Verified stock template and candidate diff (one stripped context space in evidence).
+fixture/Other.lean:2:15: warning: declaration uses `sorry`
+fixture/QS/Lib/Origin.lean:3:16: warning: declaration uses `sorry`
+Matched stock and candidate, order ['QS.Lib.Origin', 'QS.Proofs.Use']
+AX	QS.Lib.Origin	Fixture.Loop.casesOn	sorryAx
+AX	QS.Lib.Origin	_private.QS.Lib.Origin.0.Fixture.hidden	sorryAx
+AX	QS.Lib.Origin	Fixture.Loop.tagged	sorryAx
+AX	QS.Lib.Origin	Fixture.exposed	sorryAx
+AX	QS.Lib.Origin	Fixture.Loop.bare	<empty>
+AX	QS.Lib.Origin	Fixture.Loop	sorryAx
+AX	QS.Proofs.Use	QS.D.proof	sorryAx
+PROOF	QS.D.proof	<empty>
+AX	QS.Proofs.Use	QS.E.proof	<empty>
+PROOF	QS.E.proof	<empty>
+AX	QS.Proofs.Use	QS.B.proof	sorryAx
+PROOF	QS.B.proof	_private.QS.Lib.Origin.0.Fixture.hidden
+AX	QS.Proofs.Use	QS.A.proof	sorryAx
+PROOF	QS.A.proof	_private.QS.Lib.Origin.0.Fixture.hidden
+AX	QS.Proofs.Use	QS.C.proof	sorryAx
+PROOF	QS.C.proof	_private.QS.Lib.Origin.0.Fixture.hidden
+private and cycle results, non-QS boundary and closed control verified
+Matched stock and candidate, order ['QS.Proofs.Use', 'QS.Lib.Origin']
+private and cycle results, non-QS boundary and closed control verified
+Independent lookup in the fixture
+Fixture.Loop usual=#[sorryAx]
+fresh=[sorryAx] visited=330
+Fixture.Loop.bare usual=#[]
+fresh=[sorryAx] visited=330
+Fixture.Loop.tagged usual=#[sorryAx]
+fresh=[sorryAx] visited=330
+QS.A.proof usual=#[sorryAx]
+fresh=[sorryAx] visited=331
+QS.D.proof usual=#[sorryAx]
+fresh=[sorryAx] visited=327
