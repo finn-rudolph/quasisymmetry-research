@@ -620,6 +620,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X231 started 2026-12-15 08:32 EST. Astra xhigh, 4-5, 5 GB, 5 h, worktree. the vertical and radial rank one examples. Prove the witness of 12 and both controls used in later examples.
 
+- X222 started 2026-12-15 08:34 EST. Astra xhigh, 2-3, 5 GB, 5 h, worktree. signed limits on the pressure conic. Prove the signed asymptotic limits for 20.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
