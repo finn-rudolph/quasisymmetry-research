@@ -34,12 +34,14 @@ theorem liftRep {o : OTab} {f : Pressure.Poly} (hs : tableSmall o = true)
     (hr : Rep (vars (auxData d)) J B f o) : Rep (varsE d) J B f o := by
   rcases o with _ | ⟨N,T⟩
   · trivial
+  rw [Rep] at hr ⊢
+  rw [tableSmall, List.all_eq_true] at hs
   intro l hl
   have he : tpoly (varsE d) l T = tpoly (vars (auxData d)) l T := by
     unfold tpoly
     congr 1
     refine List.map_congr_left fun t ht => ?_
-    rw [val_short l (List.all_eq_true.mp hs t ht)
+    rw [val_short l (hs t ht)
       (fun i hi => (varsE_lt (d := d) (i := i) (by omega)).trans (vars4_lt hi))]
   rw [he]
   exact hr l hl

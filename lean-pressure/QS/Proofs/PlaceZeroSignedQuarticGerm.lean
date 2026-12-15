@@ -40,7 +40,7 @@ theorem taylorE (h : d.RegularOn U) (hs : s ∈ U) (hp : d.ParticularThrough U 3
     | 2 | 3 => rfl
     | i + 25 =>
       change ((algebraMap ℂ _ (extra d s (i+25))) : ℂ⸨X⸩) = _
-      rw [extra, if_pos h0]
+      rw [extra, ite_eq_left h0]
       rfl
   obtain ⟨i,rfl⟩ := Nat.exists_eq_add_of_le (le_of_not_gt h0)
   rw [Nat.add_comm] at hi hj ⊢
@@ -85,6 +85,8 @@ theorem jetE_zero (h : d.RegularOn U) (hr : d.RatesOn U) (hs : s ∈ U)
     ((envE h hr).smooth i).contDiffAt (h.isOpen.mem_nhds hs)
   have he := taylor_congr (f := fun l => eval (fun i => varsE d i l) P)
     (g := fun _ => 0) (Filter.eventually_of_mem (h.isOpen.mem_nhds hs) hz)
+  change eval (fun i =>
+    (jet c (d.germX s) (d.coord s 2) (d.coord s 3) (extra d s) i : ℂ⸨X⸩)) P = 0
   rw [ignoreSeven h7 (taylorE h hs hp c)]
   rwa [(transfer_eval hu P).2, taylor_const, Complex.ofReal_zero, map_zero] at he
 

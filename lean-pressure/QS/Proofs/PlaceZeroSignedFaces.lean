@@ -35,11 +35,38 @@ theorem inside_ok {u : ℕ → ℂ} {J : ℂ} {e : ℤ} {p : CPoly} {f : Formula
   rw [← checked_ok h (args u 1 J a b T) (by simp [args]) hc hj, insideModel, model_eval]
   norm_num [atEdge, jn, val, args]
 
+/-- In particular, jetF contains a zero multiple of the step at j = 0.
+A zero term can survive a sparse sum if it never meets another term. -/
+def strip (p : CPoly) := p.filter fun t => decide (t.1 ≠ 0)
+
+theorem eval_strip (z : ℕ → ℂ) (p : CPoly) : eval z (strip p) = eval z p := by
+  induction p with
+  | nil => rfl
+  | cons t p ih =>
+    simp only [strip, List.filter_cons, decide_eq_true_eq] at ih ⊢
+    split
+    · rw [eval_cons, eval_cons, ih]
+    · rename_i h
+      rw [ih, eval_cons z t, not_ne_iff.mp h, Int.cast_zero, zero_mul, zero_add]
+
+noncomputable def sparseCheck (σ : ℕ → Formula) (p : CPoly) (f : Formula) : Bool :=
+  let q := substitute σ 39 p
+  p.all (fun t => decide (t.2 < 256 ^ 39)) && q.safe && f.safe &&
+    decide (strip (reduce q.poly) = strip (reduce f.poly))
+
+theorem sparse_ok {σ : ℕ → Formula} {p : CPoly} {e : Formula}
+    (h : sparseCheck σ p e = true) (y : ℕ → ℂ) (hk : y 0 * y 1 = 1) (hn : y 2 * y 3 = 1)
+    (hj : y 19 ^ 2 = -1) : eval (fun i => (σ i).val y) p = e.val y := by
+  simp only [sparseCheck, Bool.and_eq_true, decide_eq_true_eq] at h
+  rw [← val_substitute y σ h.1.1.1, ← Formula.eval_poly _ h.1.1.2,
+    ← Formula.eval_poly _ h.1.2, ← reduce_eval y hk hn hj, ← eval_strip, h.2,
+    eval_strip, reduce_eval y hk hn hj]
+
 theorem boundary_ok {u : ℕ → ℂ} {J : ℂ} {e b : ℤ} {p : CPoly} {f : Formula}
-    (h : checked (boundaryModel e b) p f = true) (hc : u 2 * u 3 = 1)
+    (h : sparseCheck (boundaryModel e b) p f = true) (hc : u 2 * u 3 = 1)
     (hj : J ^ 2 = -1) (a T Z : ℂ) :
     eval (atEdge u J (e * (J * u 2)) T a b Z) p = f.val (args u 1 J a T Z) := by
-  rw [← checked_ok h (args u 1 J a T Z) (by simp [args]) hc hj, boundaryModel, model_eval]
+  rw [← sparse_ok h (args u 1 J a T Z) (by simp [args]) hc hj, boundaryModel, model_eval]
   norm_num [atEdge, jn, val, args]
 
 def diffBA := add (x 5) (mul (c (-1)) (x 4))
@@ -103,10 +130,10 @@ noncomputable def checkOpen (P : CPoly) (e D : ℤ) (f : Formula) :=
 
 noncomputable def checkTwo (P : CPoly) (D : ℤ) (f : Formula) :=
   ends (baseW 2) (rateW 1) D 1 2 (moved (-1) P) &&
-    checked (boundaryModel (-1) 2) (top (baseW 2) (rateW 1) D 1 (moved (-1) P)) f
+    sparseCheck (boundaryModel (-1) 2) (top (baseW 2) (rateW 1) D 1 (moved (-1) P)) f
 
 noncomputable def checkFour (P : CPoly) (e D : ℤ) (f : Formula) :=
   ends (baseW 4) (rateW (idx e)) D 1 2 (poly e P) &&
-    checked (boundaryModel e 4) (top (baseW 4) (rateW (idx e)) D 1 (poly e P)) f
+    sparseCheck (boundaryModel e 4) (top (baseW 4) (rateW (idx e)) D 1 (poly e P)) f
 
 end QS.PressurePlace.SignedZero

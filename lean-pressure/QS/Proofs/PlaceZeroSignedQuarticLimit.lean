@@ -55,7 +55,7 @@ theorem answer_ne {N : ℕ} (hN : N ≠ 0) (hn : u 2 * u 3 = 1) (hj : J ^ 2 = -1
   apply mul_ne_zero
   · norm_num [val, args, val_power, hN, ha, left_ne_zero_of_mul_eq_one hn]
   · norm_num [val, args]
-    exact nz
+    simpa only [neg_mul] using nz
 
 theorem candidate_chart (nk : k ≠ 0) (hv : IsPlace v) (hk : v k < 1)
     (hs : HasLimit v (k ^ 2 * (h.diff k / k)) (J * u 2))

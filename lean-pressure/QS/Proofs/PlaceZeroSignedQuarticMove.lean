@@ -54,7 +54,7 @@ theorem special_eval (hb : u 26 = 0) (hi : u 35 = 0) (ha : 2*u 27-4*u 25-u 37 = 
     rcases hh with rfl | rfl | rfl | rfl <;> norm_num [zeroF, val, jet, hb, hi, hc, hd]
   split
   · subst i
-    norm_num [val, jet, ← sub_eq_zero.mp ha, map_sub, map_mul, sub_eq_add_neg]
+    norm_num [val, jet, ← sub_eq_zero.mp ha, map_sub, map_mul, map_ofNat, sub_eq_add_neg]
   rfl
 
 theorem project_zero {P : CPoly} (nk : k ≠ 0) (hn : u 2 * u 3 = 1) (hj : J ^ 2 = -1)

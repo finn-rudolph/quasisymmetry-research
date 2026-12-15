@@ -47,8 +47,8 @@ theorem inside_test
   have hc' := (mul_eq_zero.mp hc).resolve_left (by norm_num [val, args, val_power, hn])
   norm_num only [val, args, val_power, diffBA, firstExp] at hq' hc'
   apply inside_false (sub_pos.mpr hab) hα
-  · split_ifs at * <;> push_cast <;> linear_combination hq'
-  · split_ifs at * <;> push_cast <;> linear_combination hc'
+  · split_ifs at * <;> norm_num [val, args] at hq' ⊢ <;> linear_combination hq'
+  · split_ifs at * <;> norm_num [val, args] at hc' ⊢ <;> linear_combination hc'
 
 theorem order_four
     (hn : u 2 * u 3 = 1) (hj : J ^ 2 = -1)
@@ -80,7 +80,6 @@ theorem first_test (hn : u 2 * u 3 = 1) (hj : J ^ 2 = -1)
   norm_num at chart hq' hc'
   have E := chart.interval c.interval eq.1 hq
   have H := chart.interval c.interval ec.1 hc
-  norm_num at E H
   rw [hq'] at E
   rw [hc'] at H
   have nn := left_ne_zero_of_mul_eq_one hn
