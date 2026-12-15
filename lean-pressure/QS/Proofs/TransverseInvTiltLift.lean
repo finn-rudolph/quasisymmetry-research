@@ -2,6 +2,7 @@ module
 
 public import QS.Proofs.TransverseInvRoot
 public import QS.Proofs.TransverseInvDrift
+public import QS.Proofs.TransverseInvDominant
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
@@ -91,8 +92,8 @@ theorem Path.tilt_lift (h : Path z) (p : PlaceData z o J u θ σ)
     rw [Jet.offset,sub_add_cancel] at off
     have i := r.ge_sub (reg.mono hv.le) (r.times off lb)
     have j := r.ge_mul (r.times (r.num 2) R) i
-    rw [← h.offset y] at j
-    exact (p.improve m0 b0 j).mono (by linarith)
+    have dj : OrdGe o (z.D (z.offset y)) (-o z.K + o v) := by rw [h.offset y]; exact j
+    exact (p.improve m0 b0 dj).mono (by linarith)
   have half : OrdGe o (z.X-v) (-o v) := by
     have e2 := r.add_exact (mul_ne_zero two_ne_zero b.nz)
       (show o (2*v) = o v by rw [r.mul _ _ two_ne_zero b.nz,r.numOrd 2,zero_add]) d e
@@ -110,14 +111,16 @@ theorem Path.tilt_lift (h : Path z) (p : PlaceData z o J u θ σ)
     have i := r.ge_sub reg ((r.ge_mul first lb).mono (by linarith))
     have j := r.ge_add (r.ge_sub i (r.mul0 (r.ge y) l)) (r.mul0 (r.ge (y*w.d)) L)
     have d2 := r.ge_mul (r.times (r.num 2) R) j
-    rw [← h.offset_next y w.d v] at d2
+    have dd : OrdGe o (z.D (z.offset y-z.r*algebraMap ℝ LField (y*w.d))) (-o z.K + 0) := by
+      rw [h.offset_next y w.d v]
+      exact d2
     have small : Higher o (-(z.r*c (y*w.d))) 0 :=
       ⟨_,by linarith,r.ge_neg (r.ge_mul R (r.ge (y*w.d)))⟩
     have sm : Higher o (z.offset y-z.r*c (y*w.d)) 0 := by
       rw [sub_eq_add_neg]
       exact b0.add r small
     exact (p.improve (sub_mem m0 (mul_mem p.reciprocal ((z.curve J).algebraMap_mem _)))
-      sm d2).mono (by linarith)
+      sm dd).mono (by linarith)
   have i := r.ge_mul second (show OrdGe o z.K (o z.K) from Or.inr le_rfl)
   have j := r.ge_sub (i.mono (by linarith : -o v ≤ -(3*o v)+o z.K))
     ((r.square half).mono (by linarith))

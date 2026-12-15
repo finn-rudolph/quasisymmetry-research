@@ -1,4 +1,6 @@
-STATUS 01:58 | now: checking remaining resonant pole tests | since last: Constant compiled in full, bounded X at finite nonzero K and linear parameter verified | next: assemble, audit and write result
+STATUS 02:40 | now: ordinary N at the resonant place | since last: signed M N and all four initial polynomials passed, double pole excluded | next: finish wiring, run full check.sh and record outcome
+
+P11 log /tmp/X204-p11.log. Both signed rows and all their initial values passed. Two rewrites in TiltLift changed to forward applications pending retest. Final check still needed. Script hashes recorded in ROUTE.md. Current seven open obligations in Path and Tests. Draft in lean-pressure/scratch/X204result.md.
 
 The constant proof passes in /tmp/X204-p6.log through formalConstant. Moving through Indicial, Small, Root, Weighted, Decay passes. P10 waiting on slot 1 since 01:56, checking Double, TiltLift and SignedM. Signed M now uses U powers separately. Then build QS.Proofs.RankTransverseOpen. The ordinary and signed jet identities plus TiltLift still need compilation, followed by full project audit and per-theorem axioms. The generator checks under --check and sha256sum match the updated 141 files.
 
