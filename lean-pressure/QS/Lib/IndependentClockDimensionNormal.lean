@@ -21,7 +21,7 @@ def row [CommRing K] (t b a l c x n i : K) :=
   (20-20*t^2-54*t*b-2*b^2)*x+(-88*t^2*b-60*t*b^2-424*t-8*b^3-134*b)*n+
   (16*t^2*b+8*t*b^2+64*t+32*b)*i
 
-variable [Field K] [CharZero K] {D : Derivation ℤ K K}
+variable [CommRing K] {D : Derivation ℤ K K}
 
 structure Normal (D : Derivation ℤ K K) (t b μ a l c x n i : K) : Prop where
   conic : (b+2*t)^2 = 2*(1+t^2)
@@ -37,11 +37,10 @@ structure Normal (D : Derivation ℤ K K) (t b μ a l c x n i : K) : Prop where
 
 namespace Normal
 
-variable {t b μ a l c x n i : K} {o : K → ℚ} (r : Normal D t b μ a l c x n i)
+variable {t b μ a l c x n i : K} {o : K → ℚ → Prop} (r : Normal D t b μ a l c x n i)
 
 include r
 
-omit [CharZero K] in
 theorem change :
     Triangular D (2*μ-4*t*b) (4*(b+2*t)) (-4*(b+2*t)*b) (b+3*t) (2*(b+2*t)*t-31)
       (t+b) (4-2*t*b) (2+t^2) (12*t)
@@ -65,7 +64,6 @@ theorem change :
   · simp only [Derivation.leibniz,smul_eq_mul,d₄,r.db]
     linear_combination 8*b*r.dn
 
-omit [CharZero K] in
 theorem constraint :
     (16+4*(t*b))*(4*c+8*(b+2*t)*i-2*x-30*t*n)+(-64*t-20*b)*(4*l+20*n)+
     (4*(22-14*t^2-40*(t*b)+b^2))*(4*a+x+2*t*n)+0*(4*b*x-16*n)+
@@ -75,37 +73,46 @@ theorem constraint :
   linear_combination 4*hr+(12*x-56*t*n)*r.conic
 
 omit r in
-theorem limits (h : Horizon D o) {T : ℚ} (hT : T^2 = 1) (ht : Near o t T)
-    (hb : Near o b 0) :
+theorem limits (h : Probe D o) {T : ℚ} (hT : T^2 = 1) (ht : At o t T)
+    (hb : At o b 0) :
     Limit o T (4*(b+2*t)) (-4*(b+2*t)*b) (b+3*t) (2*(b+2*t)*t-31)
       (t+b) (4-2*t*b) (2+t^2) (12*t) := by
-  have hz := hb.add h ((Near.num o 2).mul h ht)
-  refine ⟨hT,?_,?_,?_,?_,?_,?_,?_,(Near.num o 12).mul h ht⟩
-  · convert (Near.num o 4).mul h hz using 1; ring
-  · simpa only [mul_zero] using (((Near.num o 4).neg h).mul h hz).mul h hb
-  · simpa only [zero_add] using hb.add h ((Near.num o 3).mul h ht)
-  · convert ((((Near.num o 2).mul h hz).mul h ht).sub h (Near.num o 31)) using 1
+  have hz := hb.add h ((h.num 2).mul h ht)
+  refine ⟨hT,?_,?_,?_,?_,?_,?_,?_,(h.num 12).mul h ht⟩
+  · convert (h.num 4).mul h hz using 1; ring
+  · simpa only [mul_zero] using (((h.num 4).neg h).mul h hz).mul h hb
+  · simpa only [zero_add] using hb.add h ((h.num 3).mul h ht)
+  · convert ((((h.num 2).mul h hz).mul h ht).sub h (h.num 31)) using 1
     linear_combination -4*hT
   · simpa only [add_zero] using ht.add h hb
-  · simpa only [mul_zero,sub_zero] using (Near.num o 4).sub h (((Near.num o 2).mul h ht).mul h hb)
-  · convert (Near.num o 2).add h (ht.pow h 2) using 1; linear_combination -hT
+  · simpa only [mul_zero,sub_zero] using (h.num 4).sub h (((h.num 2).mul h ht).mul h hb)
+  · convert (h.num 2).add h (ht.square h) using 1; linear_combination -hT
 
-theorem vanish (h : Horizon D o) {T : ℚ} (hT : T^2 = 1) (ht : Near o t T)
-    (hb : Near o b 0) :
-    n = 0 ∧ (x = 0 → i = 0 → a = 0 ∧ l = 0 ∧ c = 0) := by
+theorem vanish_all (h : Probe D o) {T : ℚ} (hT : T^2 = 1) (ht : At o t T)
+    (hb : At o b 0) :
+    4*c+8*(b+2*t)*i-2*x-30*t*n = 0 ∧ 4*l+20*n = 0 ∧
+      4*a+x+2*t*n = 0 ∧ 4*b*x-16*n = 0 ∧ 4*b*n = 0 := by
   have hv := ht.mul h hb
   rw [mul_zero] at hv
-  have hu := ht.pow h 2
+  have hu := ht.square h
   rw [hT] at hu
-  have hx := (Near.num o 16).add h ((Near.num o 4).mul h hv)
-  have hy := (((Near.num o 64).neg h).mul h ht).sub h ((Near.num o 20).mul h hb)
-  have ha := (Near.num o 4).mul h ((((Near.num o 22).sub h ((Near.num o 14).mul h hu)).sub h
-    ((Near.num o 40).mul h hv)).add h (hb.pow h 2))
-  have hm := (((((Near.num o 34).neg h).sub h ((Near.num o 34).mul h hu)).sub h
-    ((Near.num o 76).mul h hv)).sub h ((Near.num o 8).mul h (hb.pow h 2)))
-  obtain ⟨hq,hl,ha',hz,hm'⟩ := r.change.five h (limits h hT ht hb)
+  have hx := (h.num 16).add h ((h.num 4).mul h hv)
+  have hy := (((h.num 64).neg h).mul h ht).sub h ((h.num 20).mul h hb)
+  have ha := (h.num 4).mul h ((((h.num 22).sub h ((h.num 14).mul h hu)).sub h
+    ((h.num 40).mul h hv)).add h (hb.square h))
+  have hm := (((((h.num 34).neg h).sub h ((h.num 34).mul h hu)).sub h
+    ((h.num 76).mul h hv)).sub h ((h.num 8).mul h (hb.square h)))
+  exact r.change.five h (limits h hT ht hb)
     (by convert hx using 1; norm_num) (by convert hy using 1; ring)
-    (by convert ha using 1; norm_num) (.zero _) (by convert hm using 1; norm_num) r.constraint
+    (by convert ha using 1; norm_num) h.zero (by convert hm using 1; norm_num) r.constraint
+
+omit r in
+theorem vanish {L : Type*} [Field L] [CharZero L] {δ : Derivation ℤ L L}
+    {t b μ a l c x n i : L} (q : Normal δ t b μ a l c x n i)
+    {o : L → ℚ} (h : Horizon δ o) {T : ℚ} (hT : T^2 = 1) (ht : Near o t T)
+    (hb : Near o b 0) :
+    n = 0 ∧ (x = 0 → i = 0 → a = 0 ∧ l = 0 ∧ c = 0) := by
+  obtain ⟨hq,hl,ha',hz,hm'⟩ := q.vanish_all (probe h) hT ht hb
   have hn : n = 0 := by
     by_cases hh : b = 0
     · rw [hh] at hz
