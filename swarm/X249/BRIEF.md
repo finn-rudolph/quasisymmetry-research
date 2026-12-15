@@ -11,7 +11,7 @@ Prove the witness of 16 in
 Read [X177/result](../X177/result.md), its [review](../X177/REVIEW.md)
 and the matching English accounts in `lean-pressure/statements/`.
 Use [X231's two controls](../X231/result.md#reuse) for the
-positive cases. Read [M226's remarks](../M226/result.md#noticed)
+positive cases. Read [M226's remarks](../M226/result.md#what-i-noticed)
 on similarity. Verify the angular filling, core data and signature
 for both reflected controls and arbitrary pressure offset. Check the
 factors in the label speed and the sign in physical coordinates.
