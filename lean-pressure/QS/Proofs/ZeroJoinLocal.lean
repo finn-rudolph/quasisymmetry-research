@@ -1,6 +1,8 @@
 module
 
 public import QS.Proofs.ZeroJoinEstimates
+public import QS.Proofs.ZeroJoinFixed
+public import QS.Proofs.ZeroJoinHigh
 import QS.Proofs.ZeroJoinMean
 import Mathlib.Order.Filter.Finite
 import Mathlib.Topology.Order.LeftRightNhds
@@ -13,8 +15,8 @@ X155/continuation §4, last paragraph, and the local conclusion.
 `0 < |n| ≤ n₀` and the high modes `|n| > n₀`, each `o(F)` with the summable weight
 `1/(1+n²)`, give `sup_{D_ε} |v| ≤ F/2` for one small `ε`, hence `v = 0` there. It is stated
 for any field `v` and any invariant compact leaf, with the three estimates as hypotheses.
-`zeroJoin_local` feeds it `zeroJoin_mean_mode` (`ZeroJoinMean`, proved from the open
-`zeroJoin_orbit_comparison`) and the open `zeroJoin_fixed_mode`, `zeroJoin_high_modes` on both
+`zeroJoin_local` feeds it `zeroJoin_mean_mode` (`ZeroJoinMean`, proved from
+`zeroJoin_orbit_comparison`) and `zeroJoin_fixed_mode`, `zeroJoin_high_modes` on both
 sides, and returns an open neighbourhood of the joining leaf on which `K = R`. -/
 
 public section
