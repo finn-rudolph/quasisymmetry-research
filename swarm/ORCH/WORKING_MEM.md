@@ -766,7 +766,7 @@ Read in separate calls so no file is truncated.
 
 - X251/section at cddfb51, 33141005, 192 GiB 90 min, two modules and five roots. Keep main JOBS at integration.
 
-- X251 resumed at 15:03 with 272 min left. Direct check PASSED on cddfb51, five roots. Await report then referee. Preserve the private cache of 33141005 for the integrated batch.
+- X251 fresh referee on 1557652 at 15:05. Direct check PASSED on cddfb51, five roots. Preserve the private cache of 33141005. Local copy in swarm/.state/X251.artifacts, nine module hashes and output.tar.gz. Integrate with X234 fda6a39, keep main JOBS and X251 version of ShellDirectionCut.
 
 - X253 prepared for X250's atlas argument in 42 after review.
   X241/certificates.md on its branch identifies separate disk identities
