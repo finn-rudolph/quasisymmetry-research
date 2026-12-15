@@ -1,0 +1,7 @@
+STATUS 08:27 | now: scalar calculus and differentiated bounds | since last: read sources, checked dual division, domain module builds | next: test estimates, assemble the five contracted rows and gradient
+
+Worktree branch X217. Use SW_MEM_GB=5 swarm/sw lean-pressure X217 lake build QS.Proofs.CoreZeroElim... and check.sh. The shared build queue can take minutes. Files past Domain are in development.
+
+I use complex scalar fields in x and families indexed by the fixed fit z. All identities and bounds hold on neighborhoods of the entire core, so a finite intersection gives one working tube. Order n means smooth scalar multiples of derivatives in M247's Cartesian list, uniform in z. Natural n means a scalar coefficient whose K derivative is an order n row of the departure from an arbitrary frozen fit. Lag n denotes a row of order n plus small coefficients O(size) times rows of order n+1. This lets spatial differentiation increase n once without assuming smallness of differentiated coefficients.
+
+The dual division in X196 works. Normalizing Y by -i, write T=-iY and P=(X+T)/2. Then Δ=4P(P-T), and X=2P-T. In a top symbol a single Laplacian trades one P against T. When exchanging moving operators P,T a commutator costs one P and one T and reduces total order by one. Differentiating coefficients has no worse effect. These losses agree with the table in X196/continuation. No shear inverse is needed.
