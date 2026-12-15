@@ -39,8 +39,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-M257 reserved for [formal rotation in 36](../../swarm/M257/BRIEF.md), Opus xhigh.
-
 M258 reserved for [the last two Frenet identities in 32](../../swarm/M258/BRIEF.md), Opus xhigh.
 
 M259 reserved for [the local Boozer chart in 17](../../swarm/M259/BRIEF.md), Opus xhigh.
@@ -142,3 +140,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M254 | radial transport for the definite disk | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-14 18:48, 5 h | RUNNING. [Brief](../../swarm/M254/BRIEF.md). Prove the force, gauge and splitting assertions of 18. |
 | M255 | rotation from the binormal trace | worktree, Opus xhigh, 6-7, 4 GB | 2026-12-14 19:00, 5 h | RUNNING. [Brief](../../swarm/M255/BRIEF.md). Prove 37 from the one-point test with the variation identities of M247. |
 | M256 | rotation with the binormal in the kernel | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 19:02, 5 h | RUNNING. [Brief](../../swarm/M256/BRIEF.md). Prove 38 using the shared local identities of M247. |
+| M257 | formal rotation near a circular core | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 19:23, 5 h | RUNNING. [Brief](../../swarm/M257/BRIEF.md). Prove both all-orders conclusions of 36. |
