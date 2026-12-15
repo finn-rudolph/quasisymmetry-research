@@ -1,2 +1,3 @@
-STATUS 11:17 | now: checking signed rows at the two residue edges | since last: read X200, D and the reviews | next: test if P4 handles the exceptional exponent
-Working on zero_slow and zero_one_sided in the pressure worktree. Retain both half-signed components R=(p+JY)/2, q=(p-JY)/2 of ParticularPlacePair.
+STATUS 12:19 | now: resuming after workstation outage | since last: 24 proof modules drafted, Base/Jets/Region/Edge/Eliminate/SlowForms etc built | next: fix four-power boundary C32, check slow and exceptional quartic
+Working on zero_slow and zero_one_sided in lean-pressure. Retain both half-signed components R=(p+JY)/2, q=(p-JY)/2 of ParticularPlacePair. Use k, R⁻¹, k⁴/q where 2 ≤ ord_k q < 4. Slow scale after bounding W=(p−JY)/k² is reciprocal shifted tilt, giving Dt → −1. Exceptional coefficient will require the unrestricted quartic pressure row C42 or C43, unimplemented.
+At 11:45 workstation stopped responding for half an hour, missing 12:17 status. Build log empty, checking queue. Do not merge checkpoint.
