@@ -19,7 +19,7 @@ namespace QS.CoreZero
 open Filter Topology Set
 
 /-- A regular shell with an arbitrary unit rotation, below a given cutoff. -/
-def Shell (U Γ : Set E3) (s : E3 → ℝ) (I : Set ℝ) (K : E3 → E3) (t : ℝ) : Prop :=
+@[expose] def Shell (U Γ : Set E3) (s : E3 → ℝ) (I : Set ℝ) (K : E3 → E3) (t : ℝ) : Prop :=
   ∃ D : Set ℝ, IsBandInterval (I ∩ Iio t) D ∧
     ∃ o e : E3, ‖e‖ = 1 ∧ MatchesRotationOn (U \ Γ) s D K o e
 
