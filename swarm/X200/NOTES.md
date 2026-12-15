@@ -1,4 +1,4 @@
-STATUS 22:35 | now: weighted faces of cubic C | since last: assembled 21, proved scaled Q, zero and finite reductions | next: close finite C faces, global exclusions
+STATUS 22:59 | now: signed and infinity faces | since last: unrestricted Q3 and M, C finite faces, all weak-zero cofactors closed | next: finite signed tests, infinity and global comparison
 
 Worktree X200, pressure project only, companion 21. The witness, vacuum
 package and frozen files are outside the assignment. No gap seen in
@@ -32,3 +32,13 @@ rational indicial exclusion and signed tests. Selectively ported the
 unrestricted C calculation from pressure X199 5ebae95. The C modules
 rebuild against the local frozen data. Eval, Model transfer any Cert
 polynomial to the actual germ field. No new data files. Still no GAP.
+
+CubicU,V,W,Pu,Pv,Q give the full corrections to M205, reusing its
+single-coefficient M209 checker after the full-column version hit 4 GB.
+QThree, M connect these to the actual data. No pilot specialization.
+Weight, Face, Substitute allow two weights, using the original kernel
+checker after a verified substitution. Jet, Chart give the full scaled
+derivative rule over any finite extension. CFinite and CResonant prove
+all C tests for a pole of G with x a pole. CZeroValue proves both C,M
+factors at weak zeros. Build of QS.Proofs.ParticularPlaces now has 10
+named tests (5 zero, 3 finite, 2 infinity). No mathematical gap found.
