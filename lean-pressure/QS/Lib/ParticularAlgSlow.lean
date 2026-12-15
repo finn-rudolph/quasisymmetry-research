@@ -79,7 +79,7 @@ theorem remainder :
   rw [show -12*n*b*p*k⁻¹^2*p⁻¹ = -12*n*b*k⁻¹^2 by field_simp]
   exact ⟨_,ht⟩
 
-theorem first (ha : IsAlgebraic (extended k x) p) (he : g=x*p⁻¹) :
+theorem first (ha : IsAlgebraic (extended k x) p) (he : g=x*p⁻¹ ∨ d=3) :
     i^2=H ∧ b=0 := by
   let _ := charZero_of_injective_algebraMap (algebraMap ℂ Germ).injective
   have hp := h.pn
@@ -104,10 +104,11 @@ theorem first (ha : IsAlgebraic (extended k x) p) (he : g=x*p⁻¹) :
     have hz := (h.base (mul_mem (mul_mem (mul_mem (ofNat_mem _ 6) r.hm)
       (pow_mem (self_mem k) 2)) (r.rb.fixed.mem k))).mul h.c
     have hc := ((hg.add (hd.add hz)).add (hu.mul h.l))
+    have he' : (d-3)*k^2*g = (d-3)*k^2*(x*p⁻¹) := by rcases he with he|he <;> simp [he]
     rw [show torque k n p T/(p*x) =
       (d-3)*k^2*g+(4*(i^2-H)+12*b*(T*p⁻¹)+6*n*k^2*b*p⁻¹)+
         Speed.offset k n p T i b pp d f*p⁻¹*x⁻¹ by
-        rw [r.rot,he,slope]
+        rw [r.rot,he',slope]
         field_simp]
     simpa only [mul_zero,zero_add,add_zero] using hc
   have hh : i^2-H = j*(3*b) := by linear_combination hc/4
@@ -135,6 +136,34 @@ theorem second (ha : IsAlgebraic (extended k x) p) (he : g=p*x⁻¹^2)
       ring]
     simpa only [mul_zero,add_zero] using (h.base hm).add (hu.mul h.z)
   exact sub_eq_zero.mp ((mul_eq_zero.mp hz).resolve_right (pow_ne_zero _ r.hk.ne_zero))
+
+theorem third (ha : IsAlgebraic (extended k x) p) (he : g=p*x⁻¹) :
+    d=3 ∧ i^2=H ∧ b=0 := by
+  have hx := h.pole.x_ne
+  have hp := h.pn
+  have hr : Read (cone k x p T g) V (p/(x^2)) 0 := by
+    rw [show p/x^2=g*x⁻¹ by rw [he];field_simp]
+    simpa only [zero_mul] using h.z.mul h.l
+  have hs : Read (cone k x p T g) V (x/(x^2)) 0 := by
+    rw [show x/(x^2) = x⁻¹ by field_simp]
+    exact h.l
+  obtain ⟨u,hu⟩ := h.remainder r
+  have hm := mul_mem (sub_mem (r.rd.fixed.mem k) (ofNat_mem _ 3)) (pow_mem (self_mem k) 2)
+  have hz : (d-3)*k^2 = 0 := by
+    apply h.excludes r hr hs ha hm
+    have hi := h.base (mul_mem (ofNat_mem _ 4)
+      (sub_mem (pow_mem (r.ri.fixed.mem k) 2) (r.rH.fixed.mem k)))
+    have hb := h.base (mul_mem (ofNat_mem _ 12) (r.rb.fixed.mem k))
+    have hc := h.base (mul_mem (mul_mem (mul_mem (ofNat_mem _ 6) r.hm)
+      (pow_mem (self_mem k) 2)) (r.rb.fixed.mem k))
+    rw [show torque k n p T/x^2 = (d-3)*k^2 +
+        (4*(i^2-H)*g+12*b*(T*p⁻¹)*g+6*n*k^2*b*x⁻¹)+Speed.offset k n p T i b pp d f*p⁻¹*(p/x^2) by
+      rw [r.rot,he,slope]
+      field_simp]
+    simpa only [mul_zero,add_zero] using ((h.base hm).add (((hi.mul h.z).add
+      ((hb.mul h.t).mul h.z)).add (hc.mul h.l))).add (hu.mul hr)
+  have hd := sub_eq_zero.mp ((mul_eq_zero.mp hz).resolve_right (pow_ne_zero _ r.hk.ne_zero))
+  exact ⟨hd,h.first r ha (.inr hd)⟩
 
 end Cone
 

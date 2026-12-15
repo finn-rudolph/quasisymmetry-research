@@ -1,4 +1,4 @@
-STATUS 00:22 | now: signed pressure specialization | since last: proved signed.md shortcuts in Lean | next: verify leading C,M at X/p=0
+STATUS 01:15 | now: cubic test for X≫p | since last: closed signed section at X/p=0, rotation bound and independent case | next: finish unequal orders, check package
 
 X199 works on 20 in lean-pressure only. Use its TaylorField modules and
 PressureRowModelVars for RatesOn and smoothness. The four-row pilot
@@ -109,3 +109,16 @@ general four-variable Gröbner exploration in scratch also timed out after
 120 s before the shortcuts, not used. Sample.lean takes the corresponding
 valuation comparisons to Contact. Next specialize the actual C and M rows
 using p Tᵢ = (p Tᵢ−T pᵢ)+T pᵢ, with T²=G−p².
+
+01:15. At 0012783 the main target builds with signed_limits,
+signed_dependent, fast_branch, fast_early and fast_pair open. See
+signed.md for the signed boundary, independent free-X calculation and
+the dependent comparison via Fading. Current in-progress extension
+through StretchRate builds. StretchJets, StretchEnd and updated Radial
+are awaiting a scratch result, unusually long shared disk delays
+during Lean import. In the X≫p subcase of signed_dependent, scaled
+logarithmic rates first force d=3, I²=H and b=0. Then the M corner
+at weights (6,4), after multiplying M by p², reduces to a nonzero
+quadratic in Y=k²/(4G) times a unit. This should leave signed_equal
+instead of signed_dependent. No GAP. The pressure check is still
+required on the final state.

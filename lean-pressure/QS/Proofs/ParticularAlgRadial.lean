@@ -6,7 +6,7 @@ public import QS.Lib.ParticularAlgJoint
 public import QS.Lib.ParticularAlgBoundary
 public import QS.Proofs.ParticularAlgNorm
 public import QS.Lib.ParticularAlgFreeBound
-public import QS.Lib.ParticularAlgBound
+public import QS.Lib.ParticularAlgStretchEnd
 import Mathlib.Tactic.Ring
 
 /-! Proposition G and the signed endpoints in X158 §2.
@@ -91,26 +91,31 @@ together with (1) after clearing its denominator. -/
 theorem signed_limits (h : Chart d J s) (hv : PoleBound (residual d s))
     (w : Conic d s) : Signed.limit d s := sorry
 
-/-- The pole sizes from the signed leading equations in X153 G.
-In the dependent case only X/p → 0 is needed here.
-Comparison of logarithmic derivatives gives the growth bound. -/
-theorem signed_dependent (h : Chart d J s) (hv : PoleBound (residual d s))
+/-- The remaining dependent case in X153 G when the pole
+orders coincide. The unequal orders are settled by the lower
+pressure rows, including the case X grows faster than p. -/
+theorem signed_equal (h : Chart d J s) (hv : PoleBound (residual d s))
     {H : Germ} (w : ForcedAt d s H) {v : ValuationSubring Germ}
     (hp : AtPole d s v) (hl : 1 < v.valuation (taylorAt d.pD s))
-    (ha : IsAlgebraic (Signed.extended (taylorAt d.k s) (taylorAt d.x s)) (taylorAt d.pD s)) :
-    Near v.valuation (taylorAt d.x s*(taylorAt d.pD s)⁻¹) 0 := sorry
+    (ha : IsAlgebraic (Signed.extended (taylorAt d.k s) (taylorAt d.x s)) (taylorAt d.pD s))
+    (he : v.valuation (taylorAt d.x s) = v.valuation (taylorAt d.pD s)) : False := sorry
 
 theorem signed_sizes (h : Chart d J s) (hv : PoleBound (residual d s))
     {H : Germ} (w : ForcedAt d s H) {v : ValuationSubring Germ}
     (hp : AtPole d s v) (hl : 1 < v.valuation (taylorAt d.pD s)) :
     Near v.valuation (taylorAt d.x s*(taylorAt d.pD s)⁻¹) 0 ∧
       v.valuation (Joint.spin (taylorAt d.pD s) (taylorAt d.Yc s) * (taylorAt d.pD s)⁻¹) ≤ 1 := by
-  by_cases ha : IsAlgebraic (Signed.extended (taylorAt d.k s) (taylorAt d.x s)) (taylorAt d.pD s)
-  · have hx := signed_dependent h hv w hp hl ha
-    exact ⟨hx,Signed.dependent_bound w hp.toPole hl ha hx⟩
-  have hC := (lift_rows h.regular h.center h.particular h.rows).2
   have hM := taylor_of_input_zero (Rows.auxRegular h.regular) h.center Rows.M_slots
     (lift_spec h.regular h.center h.particular) (fun _ => Rows.reduced_M h.regular h.rows)
+  by_cases ha : IsAlgebraic (Signed.extended (taylorAt d.k s) (taylorAt d.x s)) (taylorAt d.pD s)
+  · have hs := Signed.Stretch.no_faster (c := constants d s) w hp.toPole hl ha hM
+    have hh := hs.lt_of_ne (signed_equal h hv w hp hl ha)
+    have hx : Near v.valuation (taylorAt d.x s*(taylorAt d.pD s)⁻¹) 0 := by
+      apply Near.zero
+      rw [map_mul,map_inv₀,← div_eq_mul_inv]
+      exact (div_lt_one₀ (zero_lt_one.trans hl)).mpr hh
+    exact ⟨hx,Signed.dependent_bound w hp.toPole hl ha hx⟩
+  have hC := (lift_rows h.regular h.center h.particular h.rows).2
   exact Signed.independent (c := constants d s) w hp.toPole ha hl
     (Signed.at_cube hp ha) hC hM
 

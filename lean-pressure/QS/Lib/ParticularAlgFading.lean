@@ -55,7 +55,7 @@ structure Cone (V : ValuationSubring Germ) (k x p T j g : Germ) : Prop where
   large : 1 < V.valuation p
   polar : Near V.valuation (T*p⁻¹) (-j)
   small : Near V.valuation g 0
-  form : g=x*p⁻¹ ∨ g=p*x⁻¹^2
+  form : g=x*p⁻¹ ∨ g=p*x⁻¹^2 ∨ g=p*x⁻¹
 
 namespace Cone
 
@@ -111,7 +111,7 @@ theorem fading {L U : Germ} (hx : δ x = L*x) (hp : δ p = U*p)
         simpa only [zero_mul,neg_zero] using (h.c.mul hu).neg
       · subst z; exact ⟨⟨h.t.mem,Near.refl h.t.near.le⟩,ht⟩
       · subst z; refine ⟨⟨h.z.mem,Near.refl h.z.near.le⟩,?_⟩
-        rcases h.form with he | he
+        rcases h.form with he | he | he
         · have hh : δ g = g*(L-U) := by
             rw [he,δ.leibniz,smul_eq_mul,smul_eq_mul,hx,dc]
             ring
@@ -122,6 +122,11 @@ theorem fading {L U : Germ} (hx : δ x = L*x) (hp : δ p = U*p)
             ring
           rw [hh]
           simpa only [zero_mul] using h.z.mul (hu.sub ((Read.num 2).mul hl))
+        · have hh : δ g = g*(U-L) := by
+            rw [he,δ.leibniz,smul_eq_mul,smul_eq_mul,hp,dl]
+            ring
+          rw [hh]
+          simpa only [zero_mul] using h.z.mul (hu.sub hl)
     | algebraMap a =>
       rw [δ.map_algebraMap]
       exact ⟨h.base (const_mem k _),h.base (zero_mem _)⟩
