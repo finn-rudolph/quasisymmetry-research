@@ -1,0 +1,3 @@
+STATUS 02:42 | now: fixed mode calculus | since last: split mode modules and checked source | next: normalized transport, extrema on meridional slices
+
+Working in lean-pressure. X197 inputs. Use a,d,u,w=Xa,h,U=A Xu as the six modes. X controls a,d directly. Commuting X,T gives Tw and Ts (s=Xu). At the join with a=d=0, Td=-ρ(bw+h+U), Tw=-ℓ k i n u. Once Td vanishes, Ts=i n I′(h-U-2α′u). Normalize the six variables together. T derivatives of u,h,U tend to zero. Use extrema on compact meridian components for Ts and T(s h) to obtain the two period constraints, including the return condition hU=0, without ever bounding normalized s. The error s·errH is negligible before taking the limit by the orders of X197. Maximize x·T for nonzero curvature.
