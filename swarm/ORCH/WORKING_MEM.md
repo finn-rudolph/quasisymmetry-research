@@ -77,9 +77,15 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   Include this direction in every new pressure lane. See the standing
   policy and the M220 comparison in rounds/R24/formalization/benchmarks.md.
 
-- User, 15 Dec 08:05. Trust ordinary incremental builds for ongoing work.
-  Do not do a clean build locally. Do not invest significant time in cluster
-  workarounds or rush to finish today. No routine interim comparator jobs.
+- User, 15 Dec 13:16. Follow lean-pressure/README.md#proof-checks in
+  place of generic proof end checks. Writers use cached Lake builds of
+  affected modules and relevant tests, check affected axioms and report
+  named obligations. Fresh Astra xhigh review for new open lemmas, GAPs,
+  changed meaning or unfamiliar certificate methods. Reviewers check
+  targeted evidence. Run one incremental check.sh on the combined
+  revision before merging a batch. Trust cached dependencies unless
+  something anomalous suggests otherwise. No local clean build, no
+  costly workarounds for downtime, no interim comparator jobs.
   Use the cluster at the end for a full --paranoid comparison covering all
   44 proofs and 44 witnesses at the final revision, including the public
   pressure theorem against its frozen statement. Retain the six kernel
@@ -817,17 +823,17 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   leave short applications in Proofs. Regenerate imports and register rows.
   Data must have no unfinished dependencies. Keep all frozen hashes intact.
 
-- User, 15 Dec 08:18–13:05. The public deliverable accompanies a short
+- User, 15 Dec 08:18–13:16. The public deliverable accompanies a short
   paper and website. Assume one full verification per reader on an
   academic cluster. A few hundred GB per job is acceptable. Local caps
-  are for scheduling only. About 64 GB is a rough signal to look at the
-  measurements, never a target. If a high peak is difficult to reduce,
-  tell the user with measurements and options before investing hours.
+  are for scheduling only. No memory optimization threshold. Only
+  consider memory work if there is a real obstacle on the cluster.
 - Keep enough structure for a fresh agent to trace a mathematical claim
   through the named lemmas and explain the details. Human readers have
   the paper, 44 companions and dependency map. Avoid costly polishing
-  of individual tactic scripts. For calculations keep the identity,
-  its mathematical use and the generator easy to locate.
+  of individual tactic scripts. For each large calculation put a named
+  mathematical lemma in Proofs and link its inputs, identity and use to
+  the check in Data and the generator in gen/. See lean-pressure/README.md.
 - Repeated builds and comparator runs matter for future extensions.
   Take simple speedups that add no complexity. Any added complexity must
   be justified by a measured gain of sufficient size. Defer substantial
