@@ -1,4 +1,4 @@
-Last updated 2026-12-15 08:35 by the orchestrator
+Last updated 2026-12-15 08:37 by the orchestrator
 
 # Round 24: lanes
 
@@ -75,7 +75,19 @@ X239 reserved for [The moving projective directions from ten jets (27)](../../sw
 
 X240 reserved for [split and unsplit generated Lean checks](../../swarm/X240/BRIEF.md), Astra xhigh, when the cluster returns after maintenance.
 
-Next free IDs: M262 (Claude, on hold), X241 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X241 reserved for [Logarithmic balances at a curvature pole (25)](../../swarm/X241/BRIEF.md), Astra xhigh, after X211.
+
+X242 reserved for [Mixed ordinary pole comparisons (25)](../../swarm/X242/BRIEF.md), Astra xhigh, after X211.
+
+X243 reserved for [First branch and fractional lift on the clock curve (25)](../../swarm/X243/BRIEF.md), Astra xhigh, after X211.
+
+X244 reserved for [Order two and slow variations (25)](../../swarm/X244/BRIEF.md), Astra xhigh, after X211.
+
+X245 reserved for [The two final harmonic filters (25)](../../swarm/X245/BRIEF.md), Astra xhigh, after X211.
+
+X246 reserved for [Two rational-function obstructions on the clock curve (25)](../../swarm/X246/BRIEF.md), Astra xhigh, after X211.
+
+Next free IDs: M262 (Claude, on hold), X247 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
