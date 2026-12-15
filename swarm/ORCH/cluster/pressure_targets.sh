@@ -34,7 +34,7 @@ case "$lane:${revision:0:7}" in
     build_targets QS.Proofs.TransverseEndFastGlobal QS.Proofs.TransverseEndForceLast
     targets=(QS.Proofs.TransverseInvTests)
     roots=(QS.RankTransverse.V.Path.{zero_bounds,bounded_decay,fast_test,linear_test,lift_test}) ;;
-  X241:98c73e7)
+  X241:98c73e7|X241:dd89b11)
     targets=(QS.Lib.ClockEndBalanceStationaryLarge)
     roots=(QS.ClockCurve.Curve.Rates.Stationary.{third_growth,third_leading}) ;;
   X241:e373088)

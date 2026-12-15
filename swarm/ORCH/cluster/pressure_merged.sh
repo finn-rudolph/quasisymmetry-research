@@ -17,6 +17,13 @@ case ${3:-audit} in
   targets) job=ORCH/targets$1
            case "$1:${2:0:7}" in
              X241:98c73e7) job=X241/third ;;
+             X241:dd89b11)
+               job=X241/third2
+               # Reuse dependencies of the failed target. Lake checks the revised sources.
+               cache_job=33138838
+               cache_root=$repo/../out/X241/third
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "ClockEndBalanceStationaryLarge.lean:14:43:" "$cache_root/slurm-$cache_job.out" ;;
              X241:e373088) job=X241/waves ;;
              X241:951d220) job=X241/even ;;
              X241:0ab2a7f) job=X241/reverse ;;
