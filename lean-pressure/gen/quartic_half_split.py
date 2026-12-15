@@ -343,6 +343,11 @@ def wind(g, I, bf):
     g.emit('Checks',SPLIT+'Scale')
     reduced_l = contract(g,'B','bf.L',l)
     g.emit('Support')
+    # Separate the two largest terms of xlP. The degree-five binormal
+    # jet occurs in both the torsion product and the derivative.
+    g.patch('torsionL','product 5 (fifth 2).τ bf.L',b.hcO(5,b.mulO(5,I.tau,l))[1],
+            'mulO 5 (fifth 2).τ bf.L','product_eq (n := 5) rfl rfl checktl')
+    g.emit('TorsionL')
     xl = [b.subO(b.addO(b.DO(n),b.mulO(5,I.k,t)),b.mulO(5,I.tau,l)),
           b.addO(b.DO(l),b.mulO(5,I.tau,n)),
           b.subO(b.addO(b.ONE,b.DO(t)),b.mulO(5,I.k,n))]
@@ -351,10 +356,15 @@ def wind(g, I, bf):
         w = b.addO(dx, b.mulO(5,I.speed,b.RO(component)))
         d = f'(rate (fifth 2).rs bf.{m})'
         dh = f'(rate_eq rfl rfl checkD{m})'
+        if m == 'L':
+            g.patch('derivativeL',d,b.hcO(5,b.DO(l))[1],
+                    'DO (fifth 2).rs (fifth 2).cs bf.L',dh)
+            g.emit('DerivativeL')
+            d, dh = 'derivativeL', 'derivativeL_eq'
         cfg = {
-          'N': (f'subO (addO {d} (product 5 (fifth 2).k bf.T)) (product 5 (fifth 2).τ bf.L)',
+          'N': (f'subO (addO {d} (product 5 (fifth 2).k bf.T)) torsionL',
                 f'congrArg₂ subO (congrArg₂ addO {dh} (product_eq (n := 5) rfl rfl checkkt))\n'
-                 '      (product_eq (n := 5) rfl rfl checktl)'),
+                 '      torsionL_eq'),
           'L': (f'addO {d} (product 5 (fifth 2).τ bf.N)',
                 f'congrArg₂ addO {dh} (product_eq (n := 5) rfl rfl checktn)'),
           'T': (f'subO (addO oneO {d}) (product 5 (fifth 2).k bf.N)',
@@ -366,6 +376,11 @@ def wind(g, I, bf):
         raw = {'N':'subO (addO (DO I.rs I.cs t.N) (mulO 5 I.k t.T)) (mulO 5 I.τ t.L)',
                'L':'addO (DO I.rs I.cs t.L) (mulO 5 I.τ t.N)',
                'T':'subO (addO oneO (DO I.rs I.cs t.T)) (mulO 5 I.k t.N)'}[m]
+        if m != 'T':
+            g.patch('along'+m,ds,b.hcO(5,dx)[1],
+                    raw.replace('I.', '(fifth 2).').replace('t.', 'bf.'),hp)
+            g.emit('Along'+m)
+            ds,hp = 'along'+m, 'along'+m+'_eq'
         g.put(f'''theorem {name}Form (I : Ins) (t : TTab) : (wP 5 I t).{m} =
     addO ({raw})
       (mulO 5 I.speed (RO t.{m})) := rfl''')
