@@ -4,6 +4,7 @@ public import QS.Proofs.CoreZeroReduction
 public import QS.Proofs.CoreZeroControl
 public import QS.Proofs.CoreZeroRecovery
 public import QS.Proofs.CoreZeroCombine
+public import QS.Proofs.CoreZeroRecords
 import QS.Proofs.CoreZeroPropagate
 
 /-! X196. Remaining analytic inputs to the zero-Hessian proof.
@@ -28,10 +29,14 @@ theorem fit_descent (hw : b.Ready W) :
       fun z hz => hr.linear z (sub hz), fun z hz => hr.quadratic z (sub hz)⟩
   exact ⟨V, hv, recov.square hg hv, recov.fixed hv⟩
 
-/-- X154/flat_record with the rank-zero changes. Includes the small
-open arcs of nonzero speed and all the comparisons (R1). -/
-theorem support_arcs (hw : b.Ready W) (hs : b.SmallFit W) (hn : b.NoShell t) :
-    ∃ D c, b.Arcs W t D c := sorry
+/-- The pointwise estimates from X154/flat_record with the rank-zero
+changes. Only one support orbit per scale is needed. -/
+theorem support_records (hw : b.Ready W) (hs : b.SmallFit W) (hn : b.NoShell t) :
+    b.Records t := sorry
+
+theorem support_arcs (ha : MagneticTimeAnalytic) (hw : b.Ready W)
+    (hs : b.SmallFit W) (hn : b.NoShell t) : ∃ D c, b.Arcs W t D c :=
+  (support_records hw hs hn).arcs ha hw
 
 /-- X168/orbit (O6)–(O8) on the selected orbits, including degree
 16 dominance for the particular functional Π₁₆. -/
@@ -56,7 +61,7 @@ theorem exclude (ha : MagneticTimeAnalytic) (b : Background) (W : Set E3) (t : �
   obtain ⟨T, sub, op, around, he⟩ := pressure_elimination hv hs
   have ht := hv.restrict op around sub
   have hf := hs.restrict op around
-  exact contradiction ht hn (support_arcs ht hf hn) ((hi t).restrict sub)
+  exact contradiction ht hn (support_arcs ha ht hf hn) ((hi t).restrict sub)
     (propagate ha ht hn) (critical_gain ht hf) (differentiated_traces ht hf) he
 
 end QS.CoreZero.Background
