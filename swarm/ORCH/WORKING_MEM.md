@@ -512,6 +512,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X201 started 2026-12-15 02:03 EST. Astra xhigh, 0-1, 4 GB, 5 h, worktree. formal moving arcs in the mixed case. Prove the final local implication about the moving arc in 14.
 
+- X206 started 2026-12-15 02:35 EST. Astra xhigh, 14-15, 4 GB, 5 h, worktree. fixed nonzero modes at zero pairing. Prove the fixed mode estimate and separate the two mode arguments in 34.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a

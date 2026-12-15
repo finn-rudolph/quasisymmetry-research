@@ -43,8 +43,6 @@ From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The fo
 
 X205 reserved for [the binormal slice of 15](../../swarm/X205/BRIEF.md), Astra xhigh, after X190.
 
-X206 reserved for [fixed modes of 34](../../swarm/X206/BRIEF.md), Astra xhigh, after X197.
-
 X207 reserved for [high modes of 34](../../swarm/X207/BRIEF.md), Astra xhigh, after X206.
 
 X211 reserved for [Exclusion of algebraic curvature over the clock (25)](../../swarm/X211/BRIEF.md), Astra xhigh.
@@ -178,3 +176,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X210 | the clock and the curvature field | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 22:39, 5 h | ENDED. [All seven claims of 24 from 19](../../swarm/X210/result.md). Astra 123,045,209 tokens. |
 | X203 | the gauged disk in the rank one case | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-15 01:47, 5 h | RUNNING. [Brief](../../swarm/X203/BRIEF.md). Prove the last local lemma of 12 in both orientations. |
 | X201 | formal moving arcs in the mixed case | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-15 02:03, 5 h | RUNNING. [Brief](../../swarm/X201/BRIEF.md). Prove the final local implication about the moving arc in 14. |
+| X206 | fixed nonzero modes at zero pairing | worktree, Astra xhigh, 14-15, 4 GB | 2026-12-15 02:35, 5 h | RUNNING. [Brief](../../swarm/X206/BRIEF.md). Prove the fixed mode estimate and separate the two mode arguments in 34. |
