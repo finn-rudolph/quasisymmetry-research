@@ -2,13 +2,21 @@
 
 R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds are frozen.
 
-## Start of a session
+## First action after every context compaction or fresh start
 
-1. Read `rules/ORCH.md`, `git log --oneline -30`, this file, `rounds/R24/aim.md`,
+User instruction, 15 Dec. Before making decisions or giving instructions,
+reread the actual files below. Include this step at the top of every handoff.
+Read in separate calls so no file is truncated.
+
+1. Read `rules/ORCH.md`, `rules/COMMON.md`, `rules/CLUSTER.md` and the
+   applicable role rules. For Lean read `rules/lean/*.md`,
+   **all of `lean/README.md`**, and `lean-pressure/README.md`. Apply the
+   user's latest instructions, including Decisions of the user below.
+2. Check `git log --oneline -30`, this file, `rounds/R24/aim.md`,
    `rounds/R24/LANES.md` and the tail of `rounds/R24/JOBS.md`.
-2. Check `swarm/ORCH/watch_round.sh status` and start it if inactive. See HOWTO.
+3. Check `swarm/ORCH/watch_round.sh status` and start it if inactive. See HOWTO.
    Check pending events, brief writers, lanes, referees and the comparator.
-3. Check `timeout 60 ssh -o BatchMode=yes engaging 'squeue --me'`. Login was
+4. Check `timeout 60 ssh -o BatchMode=yes engaging 'squeue --me'`. Login was
    available at R24 opening.
 
 ## Round 24
@@ -60,6 +68,23 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   separate primitive phases on varying tori. No existence claim for such sets.
 
 ## Lean formalization of Question 1
+
+- User, 15 Dec 13:25. Follow the four practices from R20. Separate
+  large certificate work from the mathematics. First prove how a named
+  identity is used and specify the inputs, guards, source and test.
+  Assign bulk generation and kernel checks to a dedicated lane. Keep
+  ordinary small arithmetic with the proof. See the X106/X112 example.
+  Before expanding cases, consider a shorter mathematical argument.
+  X250 surveys the existing proof. User, 13:30. Assign promising
+  simplifications to Astra xhigh implementation agents as slots open.
+  Act on early actionable findings, track in LANES and referee. Preserve
+  the frozen statements and verify each replacement on the same target.
+  Use the cluster for large ordinary builds with matching private caches
+  and reuse verified outputs. Only optimize
+  a measured bottleneck that matters for verification. See X134/result.
+  X219, X225, X227 and X241 queued in JOBS during maintenance, no SUB yet.
+  Use pressure_merged.sh <ID> <full revision> targets per HOWTO.
+  Driver dispatch and manifest tested with fake Lake only.
 
 - When the cluster returns after maintenance, launch X240, Astra xhigh,
   on the split versus unsplit time and peak memory of the X209
@@ -121,12 +146,12 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–12, 14–15, 17–19, 24, 31–40 and 42. Witnesses 01–12, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 86,627 declarations on 8f0b070. Six-kernel checks
+- Proved 01–12, 14–15, 17–19, 24, 31–40 and 42. Witnesses 01–12, 14, 16–17, 31–38, 39 (two), 40, 41 (two) and 43 proved.
+  Ordinary check PASS, 91,391 declarations on 344b293, merged 2a0a091. Six-kernel checks
   passed 01–11, 17–19, 31–33, 36–38, 42 and the first twenty-five proved witnesses, excluding witness 12. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
-  reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
-  at the end for the comparator checks.
+  reporting a GAP, a failed check, new open lemmas or unfamiliar
+  certificate methods. Reserve full comparison for the final release.
 - See rounds/R24/formalization/benchmarks.md. M190, M193 and M200 optimized
   X151 C/M/N. M200 merged 731507e. All 898 inputs to the statements identical.
   Combined export all six kernels at 4 GiB of virtual address space. Use
@@ -599,7 +624,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   When cluster returns, use the pinned X225 revision and instructions
   in X225:swarm/X225/NOTES.md. Request 2 CPUs, 32 GiB, 5 h, one
   Lean thread. Include X225/generated.txt in the archive. Check target,
-  23 and the ordinary check there. Resume with remaining time (~132 min)
+  23 and the three affected axiom reports there. Resume with remaining time (~132 min)
   in a free slot and then referee. No additional local splitting.
   The two earlier commits listed in NOTES preserve coarser options for X240.
 
@@ -617,7 +642,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X226 at 64a6e3b accepted. Final ordinary package check passed in
   review. Tilt from norm proved. Six open tasks for the norm, see
-  REVIEW for common calculations with 20 and 27. No GAP. Combine with X232.
+  REVIEW for common calculations with 20 and 27. No GAP. Integrated 2a0a091.
 
 - 15 Dec 07:55. Three audits occupied all the workstation slots, two
   waiting for the third. New worktrees queue full audits on a separate
@@ -641,7 +666,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   file refaults across its session, no OOM, no per-file I/O attribution.
   Five end tests drafted at be732a7. Do not count as verified. Use
   X227:swarm/X227/cluster/README.md after maintenance. Suggested 8 cores,
-  64 GB, 4 h. Resume with ~76 min in a free slot after results, then
+  64 GB, 4 h for targeted builds. Resume with ~76 min in a free slot after results, then
   review. X226 on the same statement has separate targets.
   Keep capacity free during heavy contention.
 
@@ -663,27 +688,41 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - X219 paused at 3e8e1e5 at 13:00 after ~105 min. The ordinary
   pressure audit passed. Eight closed identities open in four modules.
   Cluster instructions in X219:swarm/X219/result.md for 7013569.
-  Supersedes aa250dd. Use an isolated pressure build, 64 GB, one Lean
+  Supersedes aa250dd. Use an isolated pressure build, 128 GB, one Lean
   thread, one calculation at a time. Include swarm/X219/cluster in the
   archive. On return resume the writer with ~195 min in a free slot
   to apply verified files and finish the two proofs, then referee.
 
 - X232 at 329d92b proved the mixed witness 14 at every pressure offset. No new open lemma or GAP. Combine with X226 and X233.
 
+- X241/waves registered at 13:38, e373088, two cores, 100 GiB, 90 min.
+  Held during maintenance. See pressure_targets.sh and X241/cluster/README.md
+  on its branch. Keep the main register at integration.
 - X241/third deferred, recorded REQ from 4af7564 and NOTE in JOBS.
   Use 98c73e7 and X241:swarm/X241/cluster/README.md after maintenance,
   two cores, 32 GiB, 1 h. Writer notified and working on independent
   estimates. At integration keep main JOBS including the identical REQ.
 
-- X233 proved witness 17 for both signs at 294be5a. No new open lemma or GAP. Combine with X226, X232 and X249.
-
-- X249 proved witness 16 at af95bdc, including both reflected examples. No new open lemma or GAP. Combine with X226, X232 and X233.
-
 - X244 started 2026-12-15 13:01 EST. Astra xhigh, 6-7, 5 GB, 5 h, worktree. order two and slow variations on the clock curve. Prove two estimates for 25 under their precise mode assumptions.
 
-- X248 started 2026-12-15 13:11 EST. Astra xhigh, 0-1, 5 GB, 5 h, worktree. the radial disk and local travelling wave. Prove the geometric examples in witness 15.
+- X248 proved witness 15 at 60c36b8. Targeted build, tests and axiom checks passed. No new open lemma or GAP. Next batch.
 
-- X247 started 2026-12-15 13:23 EST. Astra xhigh, 2-3, 5 GB, 5 h, worktree. the vertical control and moving transverse arc. Prove both examples in witness 13 without the open main statement.
+- X247 proved witness 13 at e038052. Targeted build, tests and axioms passed. No new open lemma or GAP. Batch with X248.
+
+- X250 at 88c01ef gave initial modular evidence for a smaller cut and
+  a proposed shortcut to the bounded-speed argument of 28. Passed to
+  X251 and assigned to X214 via INBOX at 13:39. Check X214's response
+  and launch a dedicated follow-up if needed. Watch for X250 updates.
+- X250 started 2026-12-15 13:26 EST. Astra xhigh, 8-11, 4 GB, 5 h, worktree. mathematical simplifications in the pressure proof. Survey all branches and rank opportunities for shorter arguments. Read-only Lean review.
+
+- X239 has picked up X250's proposed cut and direct descent. The finite
+  target is ready at e507cf0 with instructions in 5d77d13. X251 to own
+  ShellDirectionCut.lean. On merge compare against the handoff version
+  and preserve X251's extension. One shared result for 13, 20 and 27.
+
+- X239 started 2026-12-15 13:29 EST. Astra xhigh, 0-1, 5 GB, 5 h, worktree. the geometric classification of projective directions. Prove the passage from the section to the cone in 27 and isolate any common calculation for 13 and 20.
+
+- X251 started 2026-12-15 13:37 EST. Astra xhigh, 2-3, 5 GB, 5 h, worktree. the weighted section for three projective arguments. Implement X250’s smaller calculation for X239 and statements 13, 20 and 27.
 
 ## Round 23
 
@@ -880,4 +919,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X250 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X252 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).

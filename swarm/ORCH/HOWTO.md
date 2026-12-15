@@ -378,6 +378,26 @@ before merging. Record the revision, changes in open dependencies and result.
 Keep comparator runs for the final revision on the cluster. The older
 `pressure_replay.sh` tests named proofs only.
 
+For the pressure builds deferred during maintenance, archive the
+full revision specified below with `git archive <rev> lean-pressure` plus
+any named inputs. Stage it as `../in/ORCH-<ID>-<rev>.tar` and create
+the job output directory. Submit the shell job from the cluster checkout
+with `swarm/ORCH/cluster/pressure_merged.sh <ID> <rev> targets`.
+Each job gets a private copy of the last verified pressure build.
+[The target commands](cluster/pressure_targets.sh) report per-build
+times, peak RSS and the affected axioms. Inspect each job's log and
+record the outcome in JOBS. Save the matching compiled modules, including
+their Lake traces, for the next combined check. Reuse only with matching
+sources and pinned dependencies. Let Lake check freshness.
+
+| Lane | Revision prefix | Additional files to archive | Output under `../out/` |
+|---|---|---|---|
+| X219 | 7013569 | `swarm/X219/cluster` | ORCH/targetsX219 |
+| X225 | 5483043 | `swarm/X225/generated.txt` | ORCH/targetsX225 |
+| X227 | be732a7 | none | ORCH/targetsX227 |
+| X241 | 98c73e7 | none | X241/third |
+| X241 | e373088 | none | X241/waves |
+
 For a completed proof lane requiring a referee,
 keep the lane's slot, mark it REVIEWING and run from the main checkout
 `setsid nohup swarm/ORCH/pressure_proof_review.sh M196 </dev/null >swarm/.state/M196.review.launcher.log 2>&1 &`
