@@ -34,3 +34,8 @@ module and the work of other lanes untouched. State precisely what each
 remaining open lemma needs and how it is used. Report any mathematical
 issue promptly. Run `swarm/sw lean-pressure X235 check.sh`, commit named
 files and use `swarm/sw sync X235` for the lane files.
+
+## Setup
+
+Astra xhigh, 2-3, 5 GB, worktree `~/Code/mhd_wt/X235`. Time limit
+5 hours from 2026-12-15 06:44 EST.
