@@ -17,23 +17,26 @@ open Weight
 
 variable (u : Site) {a b t : ℚ}
 
-theorem extra (i : ℕ) (hi : i = 2 ∨ i = 3 ∨ 19 ≤ i) : u.jets i ∈ u.F := by
+theorem extra_clock (i : ℕ) (hi : i = 2 ∨ i = 3 ∨ 19 ≤ i) : u.jets i ∈ u.d.pairClockField u.s := by
   by_cases ht : i = 2 ∨ i = 3 ∨ 25 ≤ i
-  · exact jet_const u.F _ _ _ ht
+  · exact jet_const _ _ _ _ ht
   rcases (show i = 19 ∨ i = 20 ∨ i = 21 ∨ i = 22 ∨ i = 23 ∨ i = 24 by omega) with
     rfl|rfl|rfl|rfl|rfl|rfl
-  · exact (u.modes (by decide : 1 ≤ 4) (by unfold TransportPairs.slot; decide :
+  · exact (pair_phases_mem u.data.regular u.data.center (by decide : 1 ≤ 4) (by unfold TransportPairs.slot; decide :
       TransportPairs.slot 1 1)).1
-  · exact (u.modes (by decide : 1 ≤ 4) (by unfold TransportPairs.slot; decide :
+  · exact (pair_phases_mem u.data.regular u.data.center (by decide : 1 ≤ 4) (by unfold TransportPairs.slot; decide :
       TransportPairs.slot 1 1)).2
-  · exact (u.modes (by decide : 2 ≤ 4) (by unfold TransportPairs.slot; decide :
+  · exact (pair_phases_mem u.data.regular u.data.center (by decide : 2 ≤ 4) (by unfold TransportPairs.slot; decide :
       TransportPairs.slot 2 2)).1
-  · exact (u.modes (by decide : 2 ≤ 4) (by unfold TransportPairs.slot; decide :
+  · exact (pair_phases_mem u.data.regular u.data.center (by decide : 2 ≤ 4) (by unfold TransportPairs.slot; decide :
       TransportPairs.slot 2 2)).2
-  · exact (u.modes (by decide : 3 ≤ 4) (by unfold TransportPairs.slot; decide :
+  · exact (pair_phases_mem u.data.regular u.data.center (by decide : 3 ≤ 4) (by unfold TransportPairs.slot; decide :
       TransportPairs.slot 3 1)).1
-  · exact (u.modes (by decide : 3 ≤ 4) (by unfold TransportPairs.slot; decide :
+  · exact (pair_phases_mem u.data.regular u.data.center (by decide : 3 ≤ 4) (by unfold TransportPairs.slot; decide :
       TransportPairs.slot 3 3)).1
+
+theorem extra (i : ℕ) (hi : i = 2 ∨ i = 3 ∨ 19 ≤ i) : u.jets i ∈ u.F :=
+  u.overClock (u.extra_clock i hi)
 
 theorem jet_ge (ha : 0 ≤ a) (hv : OrdGe u.o u.v (-a)) (hp : OrdGe u.o u.P (-a))
     {f : ℝ → ℝ} (hf : taylorAt f u.s ∈ u.E) (hh : OrdGe u.o (taylorAt f u.s) t) (i : ℕ) :
