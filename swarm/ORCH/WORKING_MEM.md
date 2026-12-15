@@ -482,7 +482,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - X202 proved the nine physical rows of 12 in both gauges at 602bd77.
   No new lemma left open or GAP. Integrated with 19. Only exists_gauged_disk remains.
 
-- X209 started 2026-12-14 22:19 EST. Astra xhigh, 4-5, 4 GB, 5 h, worktree. quartic transport and rigidity at P6. Prove 23 allowing both phases and both fourth degree modes.
+- X209 proof review of ef3a260 since 03:29. 23 reduced to 22 and three finite half-speed checks. Astra 171,174,563 tokens.
 
 - X210–X212 briefs ready for 24, 25, 26. See LANES.
 
