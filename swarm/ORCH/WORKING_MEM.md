@@ -731,7 +731,7 @@ Read in separate calls so no file is truncated.
   ShellDirectionCut.lean. On merge compare against the handoff version
   and preserve X251's extension. One shared result for 13, 20 and 27.
 
-- X239 proof review of ba93b2d since 14:27. [Geometry reduced to one finite lemma](../../swarm/X239/result.md) for X251. Astra 15,763,746 tokens.
+- X239 geometry accepted at 37c4dc4, modulo X251. Batch with X244. Keep the algebraic exceptions in 13 and 20.
 
 - X251 started 2026-12-15 13:37 EST. Astra xhigh, 2-3, 5 GB, 5 h, worktree. the weighted section for three projective arguments. Implement X250’s smaller calculation for X239 and statements 13, 20 and 27.
 
