@@ -11,7 +11,7 @@ with invertible derivative is regular modulo any differential ideal.
 This lets us pass from the fixed section to a moving specialization
 without constructing a local analytic flow. -/
 
-public section
+@[expose] public section
 
 namespace QS.IndependentClock.Section
 

@@ -1,14 +1,14 @@
 module
 
-public import QS.Lib.IndependentClockDimensionTangent
-public import QS.Lib.IndependentClockDimensionAngular
+public import QS.Lib.IndependentClockDimensionFiniteRing
+import QS.Lib.IndependentClockDimensionPartial
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 
-/-! The two outstanding H1 comparisons only require the polar
-flow at a refined place of a differential field. No analytic germ,
-projective dimension, or constraint on the speed of approach to
-the phase zero enters these hypotheses. -/
+/-! The two H1 calculations left are regularity in the tilt chart and
+linear and quadratic ideal membership at the fixed section u=1.
+Section.cancel transfers these memberships to the actual moving
+specialization. The two constraints on the profile are coprime. -/
 
 @[expose] public section
 
@@ -19,17 +19,9 @@ open ActiveClock ActiveClock.Polar
 variable {K : Type*} [Field K] {D : Derivation ℤ K K} {x : ℕ → K}
   {V : ValuationSubring K} {r : K}
 
-structure Locus (D : Derivation ℤ K K) (x : ℕ → K) (V : ValuationSubring K) : Prop where
-  orbit : Orbit x D
-  constants : ∀ t, D t = 0 → t ∈ V
-  tilt : x 4 ≠ 0
-  ratio : u x-1 ∈ V.nonunits
-  inverse : (x 0)⁻¹ ∈ V.nonunits
-  high : x 0^2*c x ∈ V.nonunits
-  zero : x 19 ∈ V.nonunits
-  first : x 20 ∈ V
-  second : x 21 ∈ V
-  last : x 22 ∈ V
+def P (z : K) := 168096940864*z^2 + 480201974100*z + 235197037281
+
+def Q (z : K) := 227240713397184*z^2 + 649687482039196*z + 318167615745387
 
 variable [CharZero K]
 
@@ -42,30 +34,51 @@ theorem incompatible {z : K}
   rw [he] at h
   norm_num at h
 
-/-- X153, lifts H1 normal rank, and X165, norm §1. When the y
-component of a limiting direction vanishes, the four columns of
-the unforced principal linearization in A,B,S,G have full rank.
-Here c/r is already small by the conic equation. -/
-theorem h1_tangent (p : Locus D x V) (l : Direction V x r)
-    (hy : y x/r ∈ V.nonunits) :
-    A x/r ∈ V.nonunits ∧ B x/r ∈ V.nonunits ∧ S x/r ∈ V.nonunits ∧
-      G x/r ∈ V.nonunits := sorry
+/-- X153 lifts H1, X165 §1 phase zero. In the fixed fiber, the
+linear rank gives the first four memberships. The projection off
+the five old columns, applied to the first eight rows, gives the
+last two. The identities are needed modulo the indicated ideals,
+including the changes to the y column at arbitrary nearby phases. -/
+theorem h1_section (p : Locus D x V) {R : Subring K} {δ : Derivation ℤ R R} {t : R}
+    (h : Patch D x V R δ t) :
+    let N := normal R x
+    let E := errors R x
+    (∀ z ∈ [A x,B x,S x,G x], OnSection t N (E ⊔ ideal R [y x]) z) ∧
+    OnSection t (N*N) (E*N) (P (Conic.d x)*y x^2) ∧
+    OnSection t (N*N) (E*N) (Q (Conic.d x)*y x^2) := sorry
 
-/-- X165, norm §1, phase zero and X153, lifts H1. The first two
-projected quadratic constraints after removing the linear columns.
-The projection must cancel the forced linear term before passing
-to the limiting phase, including when u merely tends to 1. -/
-theorem h1_quadratic (p : Locus D x V) (l : Direction V x r)
-    (hy : y x/r ∉ V.nonunits) :
-    let z := Conic.d x
-    168096940864*z^2 + 480201974100*z + 235197037281 = 0 ∧
-    227240713397184*z^2 + 649687482039196*z + 318167615745387 = 0 := sorry
+omit [CharZero K] in
+private theorem coeff (p : Locus D x V) {a : K} (ha : D a = 0)
+    (hy : y x/r ∉ V.nonunits) (hz : a*y x^2/r^2 ∈ V.nonunits) : a = 0 := by
+  by_contra hn
+  have hi := p.constants a⁻¹ (by rw [Derivation.leibniz_inv,ha,smul_zero])
+  rw [mul_div_assoc,← div_pow] at hz
+  have hh := Lift.mul_small hi hz
+  rw [inv_mul_cancel_left₀ hn,V.mem_nonunits_iff,map_pow] at hh
+  rw [V.mem_nonunits_iff] at hy
+  exact (not_lt.mpr (one_le_pow₀ (le_of_not_gt hy))) hh
 
 theorem exclude (p : Locus D x V) (l : Direction V x r) : False := by
+  obtain ⟨R,_,δ,t,h⟩ := h1_chart p l
+  obtain ⟨h₀,h₁,h₂⟩ := h1_section p h
+  have ht : t.val ∈ V.nonunits := h.section_eq.symm ▸ p.ratio
+  have hi := l.bound p h.bounded
   by_cases hy : y x/r ∈ V.nonunits
-  · obtain ⟨ha,hb,hs,hg⟩ := h1_tangent p l hy
-    exact l.nonzero hy ha hb hs hg
-  obtain ⟨h₁,h₂⟩ := h1_quadratic p l hy
-  exact incompatible h₁ h₂
+  · have hz (z) (hm : z ∈ [A x,B x,S x,G x]) : z/r ∈ V.nonunits :=
+      (h₀ z hm).small h.transverse h.number h.stable hi (l.first p h.bounded hy) ht
+    exact l.nonzero hy (hz _ (by simp)) (hz _ (by simp)) (hz _ (by simp)) (hz _ (by simp))
+  have hc := Bounds.square hi
+  have hj := l.second p h.bounded
+  have hp := h₁.small h.transverse h.number h.stable.square hc hj ht
+  have hq := h₂.small h.transverse h.number h.stable.square hc hj ht
+  have hd := Conic.constant_d p.orbit
+  have hc' (n : ℕ) [n.AtLeastTwo] : D (OfNat.ofNat n) = 0 := D.map_natCast n
+  apply incompatible (z := Conic.d x)
+  · change P (Conic.d x) = 0
+    apply coeff p _ hy hp
+    simp [P,Derivation.leibniz,Derivation.leibniz_pow,hd,hc']
+  change Q (Conic.d x) = 0
+  apply coeff p _ hy hq
+  simp [Q,Derivation.leibniz,Derivation.leibniz_pow,hd,hc']
 
 end QS.IndependentClock.Horizon
