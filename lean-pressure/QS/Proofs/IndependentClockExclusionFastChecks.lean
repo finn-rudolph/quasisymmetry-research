@@ -1,6 +1,6 @@
 module
 
-public import QS.Lib.IndependentClockExclusionSeriesApply
+public import QS.Lib.IndependentClockExclusionSeriesFourth
 
 /-! Finite obligations for X161 growing, fast branch. The input
 `Series.model` uses the actual four forced rows. All indices below
@@ -40,11 +40,13 @@ theorem start (h : Kinematics y) (e : Early y) : Start y :=
   ⟨Initial.vel h e,Initial.spin h e,Initial.tilt h e,Initial.offset h e⟩
 
 /-- The pivot for c₃₀ in the unscaled M₃ is −30 n². -/
-theorem m_three (h : Kinematics y) (e : FiniteRows y) (r : Third y) : relation y := sorry
+theorem m_three (h : Kinematics y) (e : FiniteRows y) (r : Third y) : relation y :=
+  Cubic.pivot h e r.b r.d
 
-/-- Use the C₃,N₃ pivots in spin and speed to eliminate U₁,V₂. -/
+/-- Use C₃ and C₄−3((−8E−5)/n + 2I₂ + 4U₁)Q₃. This avoids N₃. -/
 theorem c_four (h : Kinematics y) (e : FiniteRows y) (r : Fourth y) :
-    3648*E y^3 + 2744*E y^2 - (120*E y+110)*T y - 1902*E y - 1315 = 0 := sorry
+    3648*E y^3 + 2744*E y^2 - (120*E y+110)*T y - 1902*E y - 1315 = 0 :=
+  Cubic.cubic h e r.b r.d r.c
 
 /-- Moving part in N₅−8(M₆+X₁ M₅)/5 in the unscaled normalization.
 The two free coefficients U₃,U₄ must cancel, as must V₃,V₄ if

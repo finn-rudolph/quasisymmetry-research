@@ -39,6 +39,7 @@ theorem spin (h : Kinematics y) (r : Early y) : u₂ y = 0 := by
     ((num y 48).mul (Packed.var y 50))
   exact (mul_eq_zero.mp he).resolve_left (by norm_num)
 
+omit [CharZero K] in
 theorem diff (r : Early y) : Gives y difference 0 := by
   have hc : Gives y cofactor (val y cofactor) := fun _ => rfl
   simpa only [mul_zero,neg_zero,add_zero] using!

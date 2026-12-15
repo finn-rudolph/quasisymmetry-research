@@ -43,3 +43,7 @@ job register as needed. Continue to trust the normal cached build.
 The workstation was suspended 13:46–14:17. You retain the lost 31 min
 of active time if needed. If the launcher stops earlier, leave a
 handoff and ORCH will grant the balance on resume.
+
+## 2026-12-15 14:51 EST · Publication priorities
+
+User clarification, 15 Dec 14:49. Choose the simplest version that passes. Optimize only when a real obstacle appears. Direct checks that need more than the local share go to the cluster before any further subdivision. Keep existing work intact. Prefer short named applications and separate bulky data. Follow lean-pressure/README.md in 904e7e4 for targeted cached checks without an interim comparator or package audit.

@@ -1,4 +1,6 @@
-STATUS 14:49 | now: fast coefficient three | since last: proved slow_limits and Series.start, 8 named sorries | next: short M₃ test
+STATUS 14:56 | now: final ordinary comparison | since last: proved m_three and c_four | next: try one direct short residual check
+
+No GAP. SeriesClear through SeriesFourth close both cubic comparisons, including a shorter pivot independent of the N₃ calculation. Subtract 3((−8E−5)/n + 2I₂ + 4U₁)Q₃ from C₄, cancel speed jets and first oscillator, and combine with C₃. Cached main proof builds at this checkpoint. Just one remaining ordinary calculation Series.moving, plus the five obligations in Projection. Found one direct linear combination which can remove all the free jets. Checking it in the kernel, no generated data. Read 904e7e4 publication workflow.
 
 No GAP. Main module built with both new proofs. SeriesRoot through SeriesApply give short kernel checks on the existing integer rows through order 2 (37s for all four). The first test for a separate certificate lane is now higher order. Keep all X161 moving inputs as detailed below. Trying the same method at M₃ as a small hand-written scalar identity.
 
