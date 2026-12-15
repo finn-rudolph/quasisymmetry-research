@@ -44,9 +44,9 @@ theorem rate (ho : u.Clean) (hd : u.RatesOrd) : u.spinDiff r v = 0 := by
   rw [h₁,hz,map_zero]
 
 theorem quadratic (ho : u.Clean) (hd : u.RatesOrd) :
-    ∃ s w Z, u.Quadratic r a v s w Z := by
+    ∃ s w Z, conj s = s ∧ conj w = w ∧ u.Quadratic r a v s w Z := by
   let _ := charZero_of_injective_algebraMap (algebraMap ℂ Ser).injective
-  obtain ⟨d,he,_⟩ := h.constant ho
+  obtain ⟨d,he,hc⟩ := h.constant ho
   have hh := h.rate ho hd
   let l := v/(2*a)
   let Z := c a * derivative ℂ u.f / c (u.n*r)
@@ -57,7 +57,10 @@ theorem quadratic (ho : u.Clean) (hd : u.RatesOrd) :
   have hf (s : ℂ) : derivative ℂ (u.offset s) = derivative ℂ u.f := by
     change derivative ℂ (u.f-c s) = _
     rw [map_sub,derivative_C,sub_zero]
-  refine ⟨b+l,d+a*l^2,Z,h.nr,h.na,?_,?_,?_,?_⟩
+  have hℓ : conj l = l := by rw [show l = v/(2*a) from rfl,map_div₀,map_mul,map_ofNat,h.cv,h.ca]
+  refine ⟨b+l,d+a*l^2,Z,?_,?_,h.nr,h.na,?_,?_,?_,?_⟩
+  · rw [map_add,h.cb,hℓ]
+  · rw [map_add,map_mul,map_pow,hc,h.ca,hℓ]
   · rw [hf]
     exact (mul_div_cancel₀ _ hn).symm
   · simp only [spinDef,offset] at he
@@ -76,8 +79,9 @@ theorem quadratic (ho : u.Clean) (hd : u.RatesOrd) :
         p.reg.add_mem (show u.f-c (b+l) ∈ p.reg from hp.regular) (p.const (b+l))
     exact p.div_const (p.reg.mul_mem (p.const a) (u.f_rate hd.2 hr)) _
 
-theorem orbit (ho : u.Clean) (hd : u.RatesOrd) : ∃ m t Z, u.Orbit r a v m t Z := by
-  obtain ⟨_,_,_,hq⟩ := h.quadratic ho hd
-  exact ⟨_,_,_,hq.orbit rfl⟩
+theorem orbit (ho : u.Clean) (hd : u.RatesOrd) : ∃ m t Z, conj m = m ∧ u.Orbit r a v m t Z := by
+  obtain ⟨s,w,Z,hs,hw,hq⟩ := h.quadratic ho hd
+  refine ⟨_,_,_,?_,hq.orbit rfl⟩
+  rw [map_mul,map_sub,map_mul,map_ofNat,h.ca,hs,hw]
 
 end QS.ClockCurve.Curve.SpinTop

@@ -5,6 +5,7 @@ public import QS.Lib.ClockCurveExclusionUnit
 public import QS.Lib.ClockCurveExclusionFrameEnd
 public import QS.Lib.ClockCurveExclusionShiftEnd
 public import QS.Lib.ClockCurveExclusionMissing
+public import QS.Lib.ClockCurveExclusionOrdBounds
 
 /-!
 # Local tests used in the comparison on the curve
@@ -78,17 +79,35 @@ theorem local_type (hi : HasIncrementsOn u.d u.J) : LocalType v := by
 
 end EndPlace
 
-/-- J §1 and M part 1. -/
-theorem finite_zero (v : Place) (hv : v.o u.z = 0) (hk : 0 < v.o u.k) :
+/-- J §1 at zero. X151 D with the bounded forced additions. -/
+theorem finite_zero (ha : ¬u.present 1 1) (v : Place) (hv : v.o u.z = 0)
+    (hk : 0 < v.o u.k) : ∃ j, ZeroOrd u v j := sorry
+
+/-- J §1 at finite nonzero curvature. X151 C and E with the
+bounded forced additions. Trivial restrictions are allowed. -/
+theorem finite_unit (ha : ¬u.present 1 1) (v : Place) (hv : v.o u.z = 0)
+    (hk : v.o u.k = 0) : u.x ∈ v.reg ∧ u.p ∈ v.reg ∧ u.Y ∈ v.reg := sorry
+
+theorem finite_ord (ha : ¬u.present 1 1) : u.FiniteOrd := by
+  intro v hv hk
+  rcases hk.eq_or_lt with he | he
+  · exact Or.inl ⟨he.symm,u.finite_unit ha v hv he.symm⟩
+  exact Or.inr (u.finite_zero ha v hv he)
+
+/-- M part 1, including the exceptional shift 33/16. -/
+theorem first_zero (ha : u.present 1 1) (v : Place) (hv : v.o u.z = 0) (hk : 0 < v.o u.k) :
     u.G ∈ v.reg ∧ (u.F ∈ v.reg ∨ u.IrregularAt v) := sorry
 
-/-- J §1 and M part 2. Trivial restrictions of v are allowed. -/
-theorem finite_unit (v : Place) (hv : v.o u.z = 0) (hk : v.o u.k = 0) :
+/-- M part 2, including the exceptional shift 3. -/
+theorem first_unit (ha : u.present 1 1) (v : Place) (hv : v.o u.z = 0) (hk : v.o u.k = 0) :
     u.G ∈ v.reg ∧ (u.F ∈ v.reg ∨ u.IrregularAt v) := sorry
 
 theorem finite_bounds : u.FiniteBounds := by
+  by_cases ha : u.present 1 1
+  swap
+  · exact (u.finite_ord ha).bounds
   intro v hv hk
-  exact hk.eq_or_lt.elim (fun h => u.finite_unit v hv h.symm) (u.finite_zero v hv)
+  exact hk.eq_or_lt.elim (fun h => u.first_unit ha v hv h.symm) (u.first_zero ha v hv)
 
 /-- J §1, including the three linear rows before the mixed test. -/
 theorem ordinary_table (ha : ¬ u.present 1 1) (hb : u.B = 0) (hc : u.C₂₁ = 0)

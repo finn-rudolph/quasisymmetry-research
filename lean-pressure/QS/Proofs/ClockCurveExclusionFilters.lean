@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.ClockCurveExclusionBranch
+public import QS.Proofs.ClockCurveExclusionSpin
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 
@@ -40,23 +40,6 @@ theorem Matched.exclude (h : u.Matched) (hb : ∀ v : EndPlace u, BoundedAt v 0)
   obtain ⟨_,hn,hv,hm⟩ := hc.wave (m := 2) (by norm_num)
   nlinarith [h.filter hc hc.positive hn hv hm]
 
-/-- J §3, X151 J with fixed spin g=−1. -/
-theorem Slow.filter (h : u.Slow) (hk : u.NoPole) (ho : u.Clean)
-    (hg : Ordinary u.z u.G) : False := sorry
-
-/-- J §3, X151 J with ratio one. The (3,1) contribution is below
-the tested orders even when active. -/
-theorem Full.filter (h : u.Full) (ha : u.NoEarly) (hk : u.NoPole)
-    (ho : u.Clean) (hg : Ordinary u.z u.G) : False := sorry
-
-/-- O nonreal calculation, from Q,C. -/
-theorem Chart.nonreal_filter (h : u.Chart r L) (hg : conj u.g ≠ u.g) : False := sorry
-
-/-- O real calculation, from Q,C,M. The formula for the first sine
-also specializes to zero, covering K. -/
-theorem Chart.real_filter (h : u.Chart r L) (hb : u.B = 0) (hc : u.C₂₁ = 0) :
-    False := sorry
-
 theorem Full.exclude (h : u.Full) : False := by
   by_cases ha : u.present 1 1 ∨ u.present 2 2
   · obtain ⟨r',L',hc⟩ := h.shared ha
@@ -77,7 +60,7 @@ theorem exclude (u : Curve) (hi : Pressure.HasIncrementsOn u.d u.J) : False := b
   · exact h.exclude hb
   · have hk := u.small_regular (Or.inr (Or.inl h.1)) h.2.1.1
     have ho := hk.clean u.finite_bounds fun _ _ he => (h.2.1.1 he.1).elim
-    exact h.filter hk ho (hk.G_ord u.finite_bounds)
+    exact h.filter hk ho (fun w => w.k_pole hi)
   · exact h.exclude
 
 end QS.ClockCurve.Curve
