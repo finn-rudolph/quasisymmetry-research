@@ -237,3 +237,4 @@ report).
 | 12-15 14:33 | X251/section | REQ | - | Pressure cddfb51 direct 2160-column modular test for 13, 20, 27. Two cores, 192 GiB, 90 min. Please check cut_span axioms. (swarm/X251/cluster/README.md) |
 | 12-15 14:35 | X251/section | SUB | 33141005 | cddfb51, targeted cached pressure build, 2 cores and 192 GiB, 01:30:00 on mit_preemptable. |
 | 12-15 14:32 | X241/reverse | REQ | - | Pressure Lean one remaining N combination on 0ab2a7f eliminates Q4 at both negative stationary matches. 2 cores 100 GiB 90 min. See swarm/X241/cluster/README.md. (swarm/X241/cluster/README.md) |
+| 12-15 14:39 | X241/reverse | SUB | 33141842 | 0ab2a7f, targeted cached pressure build, 2 cores and 100 GiB, 01:30:00 on mit_preemptable. |

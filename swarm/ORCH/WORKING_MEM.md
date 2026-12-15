@@ -94,7 +94,8 @@ Read in separate calls so no file is truncated.
   in JOBS. X241/third 33138838, X241/waves 33138839, X227 33138840,
   X219 33138849 and X225 33138882. All five building as of 14:26.
   X241/even 33139890 at 951d220 submitted 14:28, 100 GiB, 90 min.
-  No result yet. Monitor all.
+  X241/reverse 33141842 at 0ab2a7f submitted 14:39, 100 GiB 90 min.
+  Monitor all.
   Workstation suspension 13:46–14:17. Grant 31 minutes remaining if
   needed to X214, X241, X244, X250, X239 and X251. All notified.
   Use pressure_merged.sh <ID> <full revision> targets per HOWTO.
