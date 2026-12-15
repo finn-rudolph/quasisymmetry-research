@@ -94,7 +94,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–11, 31 and 42. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 13,227 declarations on d835009. Six-kernel checks
+  Ordinary check PASS, 13,672 declarations on fbba194. Six-kernel checks
   passed 01–11, 31, 42 and all twenty-five proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
@@ -345,7 +345,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - M245 started 2026-12-14 16:50 EST. Opus xhigh, 0-1, 4 GB, 5 h, worktree. the low degree identities for 14. Prove row20_identity and row32_identity from the rank one disk recurrence.
 
 - M246 review accepted at 507b667. One open lemma exists_local_disk in 17.
-  Combined at fbba194, checking in job 33110400.
+  Combined at fbba194, passed job 33110400, merged ea5be0f.
   Action time is fixed in the scaling. See REVIEW for the prose correction.
 
 - M247 proved all X154 identities (2)–(7) at 36235b3. Combined at d835009,
@@ -360,11 +360,12 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   passed job 33105656, merged 8592007.
   All six kernels accepted both proofs in job 33106954.
 
-- M249 proof review of 3ca7df5 since 18:54. 33 reduced to the Carleman lemma and 32. Opus 161 turns, 3,908,173 ms, $17.25 reported.
+- M249 review accepted at e97a208. One new Carleman lemma in 33 besides 32.
+  Both nonzeroPairingJoin_of and local_cauchy still depend on it.
 
 - M250 started 2026-12-14 17:58 EST. Opus xhigh, 4-5, 4 GB, 5 h, worktree. continuation at zero pairing. Develop 34 on regular tori and separate estimates for reuse.
 
-- Queue M255 and M256 for 37 and 38, M257 for formal rotation in 36.
+- Queue M256 for 38, M257 for formal rotation in 36.
   M258 follows M252 in 32, M259 follows M246 in 17, M260 follows M249 in 33.
   Check for referee qualifications and integrate the predecessors first.
 
