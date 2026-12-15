@@ -93,9 +93,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–11 and 31. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 12,844 declarations on 3b71cc3. Six-kernel checks
-  passed 01–08, 10, 31 and all twenty-five proved witnesses. See their evidence files.
+- Proved 01–11, 31 and 42. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
+  Ordinary check PASS, 13,672 declarations on fbba194. Six-kernel checks
+  passed 01–11, 31, 42 and all twenty-five proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -344,25 +344,38 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M245 started 2026-12-14 16:50 EST. Opus xhigh, 0-1, 4 GB, 5 h, worktree. the low degree identities for 14. Prove row20_identity and row32_identity from the rank one disk recurrence.
 
-- M246 started 2026-12-14 16:51 EST. Opus xhigh, 2-3, 4 GB, 5 h, worktree. the definite Boozer disk. Construct the normalized disk for 17 on the given small leaves.
+- M246 review accepted at 507b667. One open lemma exists_local_disk in 17.
+  Combined at fbba194, passed job 33110400, merged ea5be0f.
+  Action time is fixed in the scaling. See REVIEW for the prose correction.
 
-- M247 started 2026-12-14 17:11 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. variation identities for 37–39. Prove the shared differential identities for an arbitrary fixed comparison rotation.
+- M247 proved all X154 identities (2)–(7) at 36235b3. Combined at d835009,
+  passed job 33108748, merged 8d6ddf4.
+  See result for the shared inputs to 37–39.
 
-- M248 proved 42 via the winding-one meridian at 4b4f947. Integration pending at af90f65.
-  Verify with the comparator after the 09 and 11 job finishes.
+- M248 proved 42 via the winding-one meridian at 4b4f947. Combined at 4f5e22f,
+  passed job 33107053, merged 0f0e836.
+  All six kernels accepted 42 in job 33108700.
 
 - M251 09 and 11 both proved at 25d4fee. Combined at 3b71cc3,
   passed job 33105656, merged 8592007.
-  Replay both proofs in job 33106954.
+  All six kernels accepted both proofs in job 33106954.
 
-- M249 started 2026-12-14 17:48 EST. Opus xhigh, 6-7, 4 GB, 5 h, worktree. continuation at nonzero pairing. Prove 33 with both directions and arbitrary phase speed.
+- M249 review accepted at e97a208. One new Carleman lemma in 33 besides 32.
+  Both nonzeroPairingJoin_of and local_cauchy still depend on it.
 
 - M250 started 2026-12-14 17:58 EST. Opus xhigh, 4-5, 4 GB, 5 h, worktree. continuation at zero pairing. Develop 34 on regular tori and separate estimates for reuse.
 
-- M252 reserved for the last open lemma of 32, M253 for reconstruction
-  in 12 and M254 for the radial transport of 18.
+- Queue M256 for 38, M257 for formal rotation in 36.
+  M258 follows M252 in 32, M259 follows M246 in 17, M260 follows M249 in 33.
+  Check for referee qualifications and integrate the predecessors first.
 
-- M252 started 2026-12-14 18:09 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. the Frenet moment on a resonant band. Complete the one remaining implication in 32.
+- M252 proof review of c6ffa0d since 18:55. 32 reduced to jet_energy and jet_moment. Opus 80 turns, 2,684,336 ms, $8.16 reported.
+
+- M253 started 2026-12-14 18:19 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. higher order reconstruction in 12. Prove reconstruction using the frame and tilt results of M244.
+
+- M254 started 2026-12-14 18:48 EST. Opus xhigh, 2-3, 4 GB, 5 h, worktree. radial transport for the definite disk. Prove the force, gauge and splitting assertions of 18.
+
+- M255 started 2026-12-14 19:00 EST. Opus xhigh, 6-7, 4 GB, 5 h, worktree. rotation from the binormal trace. Prove 37 from the one-point test with the variation identities of M247.
 
 ## Round 23
 
@@ -523,4 +536,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X187 (Astra), M245 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X187 (Astra), M261 (Claude), S7 (strategy agents), Q6 (checking agents).

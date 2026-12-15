@@ -1,0 +1,560 @@
+cluster_out.py copy of job 33106954 (request ORCH/replayM251), 12-14 18:28 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33106954|ORCH-replayM251|mit_preemptable|COMPLETED|0:0|00:11:28|02:00:00|2026-12-14T18:11:56|2026-12-14T18:23:24|0|node1629|4|32G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/ORCH/replayM251/slurm-%j.out
+33106954.batch|batch||COMPLETED|0:0|00:11:28||2026-12-14T18:11:56|2026-12-14T18:23:24||node1629|4||12568372K||
+33106954.extern|extern||COMPLETED|0:0|00:11:28||2026-12-14T18:11:56|2026-12-14T18:23:24||node1629|4||||
+
+== Slurm log slurm-33106954.out (32524 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/ORCH/replayM251/slurm-33106954.out
+host node1629 job 33106954 restart 0 start 2026-12-14T18:11:59-05:00 checkout f26cc0464: swarm/ORCH/cluster/pressure_replay.sh M251 3b71cc3cf8623f43a4196c554a0fcf3c98518920 33105656 0 ZeroHessianMoments ZeroHessianCircle
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node1629: 4 CPUs are second threads of a core already in the allocation: workers beyond 4 share cores (sbatch --hint=nomultithread asks for whole cores)
+Replay M251 3b71cc3cf8623f43a4196c554a0fcf3c98518920, attempt run-33106954-0, targets ZeroHessianMoments ZeroHessianCircle
+19 frozen inputs, 2 proofs
+QS/Defs/ActionAverage.lean: OK
+QS/Defs/AngularAction.lean: OK
+QS/Defs/AxialData.lean: OK
+QS/Defs/CoreAction.lean: OK
+QS/Defs/Curves.lean: OK
+QS/Defs/Equilibrium.lean: OK
+QS/Defs/Filling.lean: OK
+QS/Defs/Frenet.lean: OK
+QS/Defs/LeafAngles.lean: OK
+QS/Defs/Moments.lean: OK
+QS/Defs/NormalJets.lean: OK
+QS/Defs/OrbitDisk.lean: OK
+QS/Defs/PhysicalMoments.lean: OK
+QS/Defs/RankEstimates.lean: OK
+QS/Defs/RegularBand.lean: OK
+QS/Defs/Rotation.lean: OK
+QS/Defs/Space.lean: OK
+QS/Statements/ZeroHessianCircle.lean: OK
+QS/Statements/ZeroHessianMoments.lean: OK
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Resolving dependencies
+Building QS.Tests.ReplayChallenge
+⚠ [5634/5635] Built QS.Tests.ReplayChallenge (28s)
+warning: QS/Tests/ReplayChallenge.lean:5:15: declaration uses `sorry`
+warning: QS/Tests/ReplayChallenge.lean:6:15: declaration uses `sorry`
+Build completed successfully (5635 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, QS.ZeroHessianMoments.proof, QS.ZeroHessianCircle.proof, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from QS.Tests.ReplayChallenge
+Building QS.Tests.ReplaySolution
+⚠ [5877/6055] Replayed QS.Proofs.ZeroMomentJetTransport
+warning: QS/Proofs/ZeroMomentJetTransport.lean:180:13: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/ZeroMomentJetTransport.lean:180:44: `ContinuousLinearMap.coe_comp'` has been deprecated: Use `ContinuousLinearMap.coe_comp` instead
+
+Hint: Replace the deprecated name:
+  ContinuousLinearMap.coe_comp'̵
+⚠ [6047/6179] Replayed QS.Proofs.MomentTransverseJets
+warning: QS/Proofs/MomentTransverseJets.lean:48:0: automatically included section variable(s) unused in theorem `QS.ZeroMoment.deriv_curvature_eq`:
+  hs
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hs in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6099/6215] Replayed QS.Proofs.ZeroMomentFrame
+warning: QS/Proofs/ZeroMomentFrame.lean:118:28: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+warning: QS/Proofs/ZeroMomentFrame.lean:233:13: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/ZeroMomentFrame.lean:233:44: `ContinuousLinearMap.coe_comp'` has been deprecated: Use `ContinuousLinearMap.coe_comp` instead
+
+Hint: Replace the deprecated name:
+  ContinuousLinearMap.coe_comp'̵
+warning: QS/Proofs/ZeroMomentFrame.lean:234:36: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+warning: QS/Proofs/ZeroMomentFrame.lean:239:2: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [6155/6263] Replayed QS.Proofs.ZeroMomentTraceCalculus
+warning: QS/Proofs/ZeroMomentTraceCalculus.lean:200:58: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+⚠ [6159/6263] Replayed QS.Proofs.ZeroMomentBracket
+warning: QS/Proofs/ZeroMomentBracket.lean:42:13: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/ZeroMomentBracket.lean:42:44: `ContinuousLinearMap.coe_comp'` has been deprecated: Use `ContinuousLinearMap.coe_comp` instead
+
+Hint: Replace the deprecated name:
+  ContinuousLinearMap.coe_comp'̵
+warning: QS/Proofs/ZeroMomentBracket.lean:103:0: automatically included section variable(s) unused in theorem `QS.ZeroMoment.fderiv_V_field`:
+  hlam
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hlam in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6175/6263] Replayed QS.Proofs.ZeroMomentTraceCurrent
+warning: QS/Proofs/ZeroMomentTraceCurrent.lean:261:15: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/ZeroMomentTraceCurrent.lean:261:46: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/ZeroMomentTraceCurrent.lean:265:6: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+warning: QS/Proofs/ZeroMomentTraceCurrent.lean:275:13: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/ZeroMomentTraceCurrent.lean:275:44: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/ZeroMomentTraceCurrent.lean:276:4: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/ZeroMomentTraceCurrent.lean:276:36: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+⚠ [6213/6301] Replayed QS.Proofs.MomentTransverseOmega
+warning: QS/Proofs/MomentTransverseOmega.lean:79:13: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/MomentTransverseOmega.lean:96:13: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/MomentTransverseOmega.lean:185:43: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/MomentTransverseOmega.lean:210:13: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/MomentTransverseOmega.lean:222:6: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/MomentTransverseOmega.lean:222:37: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/MomentTransverseOmega.lean:225:13: `ContinuousLinearMap.coe_comp'` has been deprecated: Use `ContinuousLinearMap.coe_comp` instead
+
+Hint: Replace the deprecated name:
+  ContinuousLinearMap.coe_comp'̵
+warning: QS/Proofs/MomentTransverseOmega.lean:250:4: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/MomentTransverseOmega.lean:250:35: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/MomentTransverseOmega.lean:284:4: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/MomentTransverseOmega.lean:284:56: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/MomentTransverseOmega.lean:307:42: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+⚠ [6215/6301] Replayed QS.Proofs.MomentTransverseSecond
+warning: QS/Proofs/MomentTransverseSecond.lean:108:25: This simp argument is unused:
+  map_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_smul, map_neg, hMT, hMN, hML, hkx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/MomentTransverseSecond.lean:108:34: This simp argument is unused:
+  map_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_smul, map_add, hMT, hMN, hML, hkx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/MomentTransverseSecond.lean:108:43: This simp argument is unused:
+  hMT
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_smul, map_add, map_neg, hMN, hML, hkx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/MomentTransverseSecond.lean:108:53: This simp argument is unused:
+  hML
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_smul, map_add, map_neg, hMT, hMN, hkx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/MomentTransverseSecond.lean:111:34: This simp argument is unused:
+  map_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_smul, map_add, hMT, hMN, hML, hkx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/MomentTransverseSecond.lean:111:48: This simp argument is unused:
+  hMN
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_smul, map_add, map_neg, hMT, hML, hkx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/MomentTransverseSecond.lean:114:25: This simp argument is unused:
+  map_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_smul, map_neg, hMT, hMN, hML, hkx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/MomentTransverseSecond.lean:114:34: This simp argument is unused:
+  map_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_smul, map_add, hMT, hMN, hML, hkx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/MomentTransverseSecond.lean:114:43: This simp argument is unused:
+  hMT
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_smul, map_add, map_neg, hMN, hML, hkx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/MomentTransverseSecond.lean:114:53: This simp argument is unused:
+  hML
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_smul, map_add, map_neg, hMT, hMN, hkx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/MomentTransverseSecond.lean:114:58: This simp argument is unused:
+  hkx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_smul, map_add, map_neg, hMT, hMN, hML]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/MomentTransverseSecond.lean:109:22: Unused tactic linter: `(try simp only [Pi.neg_apply])` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [6217/6301] Replayed QS.Proofs.MomentTransverseNormal
+warning: QS/Proofs/MomentTransverseNormal.lean:343:28: This simp argument is unused:
+  hMT
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hβT, hβN, hβL, hMN, hML, hTN2, hTL2, hkx, map_add, map_smul, map_neg, inner_add_left,
+    inner_add_right, inner_sub_left, inner_neg_left, real_inner_smul_left, real_inner_smul_right, f1, f2, f3, f4, f5,
+    f6, f7, f8, f9, Pi.neg_apply, smul_eq_mul] at sNN sNL sLL cTN cNN cLN cNLL dN dL
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/MomentTransverseNormal.lean:343:79: This simp argument is unused:
+  map_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hβT, hβN, hβL, hMT, hMN, hML, hTN2, hTL2, hkx, map_add, map_smul, inner_add_left, inner_add_right,
+    inner_sub_left, inner_neg_left, real_inner_smul_left, real_inner_smul_right, f1, f2, f3, f4, f5, f6, f7, f8, f9,
+    Pi.neg_apply, smul_eq_mul] at sNN sNL sLL cTN cNN cLN cNLL dN dL
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/MomentTransverseNormal.lean:344:53: This simp argument is unused:
+  inner_neg_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hβT, hβN, hβL, hMT, hMN, hML, hTN2, hTL2, hkx, map_add, map_smul, map_neg, inner_add_left,
+    inner_add_right, inner_sub_left, real_inner_smul_left, real_inner_smul_right, f1, f2, f3, f4, f5, f6, f7, f8, f9,
+    Pi.neg_apply, smul_eq_mul] at sNN sNL sLL cTN cNN cLN cNLL dN dL
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/MomentTransverseNormal.lean:345:63: This simp argument is unused:
+  Pi.neg_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hβT, hβN, hβL, hMT, hMN, hML, hTN2, hTL2, hkx, map_add, map_smul, map_neg, inner_add_left,
+    inner_add_right, inner_sub_left, inner_neg_left, real_inner_smul_left, real_inner_smul_right, f1, f2, f3, f4, f5,
+    f6, f7, f8, f9, smul_eq_mul] at sNN sNL sLL cTN cNN cLN cNLL dN dL
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/MomentTransverseNormal.lean:345:77: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hβT, hβN, hβL, hMT, hMN, hML, hTN2, hTL2, hkx, map_add, map_smul, map_neg, inner_add_left,
+    inner_add_right, inner_sub_left, inner_neg_left, real_inner_smul_left, real_inner_smul_right, f1, f2, f3, f4, f5,
+    f6, f7, f8, f9, Pi.neg_apply] at sNN sNL sLL cTN cNN cLN cNLL dN dL
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [6221/6301] Replayed QS.Proofs.MomentTransverseRows
+warning: QS/Proofs/MomentTransverseRows.lean:143:0: automatically included section variable(s) unused in theorem `QS.ZeroMoment.energy_relations`:
+  hlam
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hlam in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/MomentTransverseRows.lean:237:0: automatically included section variable(s) unused in theorem `QS.ZeroMoment.contDiff_secondPart`:
+  hlam
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hlam in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6271/6341] Replayed QS.Proofs.ZeroMomentPhysics
+warning: QS/Proofs/ZeroMomentPhysics.lean:72:17: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6277/6341] Replayed QS.Proofs.ZeroMomentTransport
+warning: QS/Proofs/ZeroMomentTransport.lean:109:10: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+⚠ [7143/7249] Replayed QS.Lib.MomentFieldCoefSeries
+warning: QS/Lib/MomentFieldCoefSeries.lean:80:0: automatically included section variable(s) unused in theorem `QS.MomentField.CoefSeries.ord_zpow_t`:
+  [Algebra ℝ Ω]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℝ Ω] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Lib/MomentFieldCoefSeries.lean:277:0: automatically included section variable(s) unused in theorem `QS.MomentField.CoefSeries.exists_approx_aux`:
+  hC
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hC in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Lib/MomentFieldCoefSeries.lean:416:0: automatically included section variable(s) unused in theorem `QS.MomentField.CoefSeries.coefQ_zero`:
+  hCE
+  htE
+  hres
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hCE htE hres in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Lib/MomentFieldCoefSeries.lean:424:0: automatically included section variable(s) unused in theorem `QS.MomentField.CoefSeries.coefQ_eq_zero_of_lt`:
+  hCE
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hCE in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Lib/MomentFieldCoefSeries.lean:492:0: automatically included section variable(s) unused in theorem `QS.MomentField.CoefSeries.coefQ_const`:
+  hCE
+  htE
+  hres
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hCE htE hres in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Lib/MomentFieldCoefSeries.lean:499:0: automatically included section variable(s) unused in theorem `QS.MomentField.CoefSeries.coefQ_zpow`:
+  hCE
+  htE
+  hres
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hCE htE hres in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [7190/7277] Replayed QS.Lib.MomentFieldCoefData
+warning: QS/Lib/MomentFieldCoefData.lean:175:0: automatically included section variable(s) unused in theorem `QS.MomentField.CoefSeries.isOrder_scale`:
+  [Algebra ℝ Ω]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℝ Ω] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [7226/7277] Replayed QS.Proofs.MomentFieldDependenceEquations
+warning: QS/Proofs/MomentFieldDependenceEquations.lean:93:44: Variable name `hDI` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hDI
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7242/7277] Replayed QS.Proofs.MomentFieldDependenceChart
+warning: QS/Proofs/MomentFieldDependenceChart.lean:147:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.ge_real`:
+  hL
+  hκ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hL hκ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/MomentFieldDependenceChart.lean:156:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.I_ne`:
+  hκ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hκ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/MomentFieldDependenceChart.lean:169:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.ge_r`:
+  hL
+  hκ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hL hκ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/MomentFieldDependenceChart.lean:171:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.ge_w`:
+  hL
+  hκ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hL hκ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/MomentFieldDependenceChart.lean:173:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.ge_Y`:
+  [Algebra ℝ L]
+  [Field κ]
+  [Algebra ℝ κ]
+  hL
+  hκ
+  hX
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℝ L] [Field κ] [Algebra ℝ κ] hL hκ hX in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/MomentFieldDependenceChart.lean:216:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.coef_w_ne`:
+  hL
+  hκ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hL hκ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/MomentFieldDependenceChart.lean:231:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.G_ne`:
+  hL
+  hκ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hL hκ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/MomentFieldDependenceChart.lean:271:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.coef_negI`:
+  hL
+  hκ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hL hκ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/MomentFieldDependenceChart.lean:301:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.ord_num`:
+  hL
+  hκ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hL hκ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/MomentFieldDependenceChart.lean:304:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.four_ord`:
+  hL
+  hκ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hL hκ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/MomentFieldDependenceChart.lean:391:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.neg_ord_Y`:
+  hL
+  hκ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hL hκ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/MomentFieldDependenceChart.lean:428:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.neg64_ne_ord`:
+  hκ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hκ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/MomentFieldDependenceChart.lean:433:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.coef_neg64`:
+  hL
+  hκ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hL hκ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [7262/7277] Replayed QS.Proofs.MomentFieldDependence
+warning: QS/Proofs/MomentFieldDependence.lean:44:5: Variable name `hE` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hE
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [7276/7277] Built QS.Tests.ReplaySolution (6.4s)
+Build completed successfully (7277 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, QS.ZeroHessianMoments.proof, QS.ZeroHessianCircle.proof, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from QS.Tests.ReplaySolution
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 62157 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 62156 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 62156 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Elapsed 647.07 s
+All six kernels accepted M251 3b71cc3cf8623f43a4196c554a0fcf3c98518920.
+rc=0 end 2026-12-14T18:23:23-05:00
