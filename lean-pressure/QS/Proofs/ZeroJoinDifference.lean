@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Algebra.Group.ForwardDiff
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.ContDiff.Operations
@@ -87,5 +88,45 @@ theorem exists_node_le_abs {g : ℝ → ℝ} {j : ℕ} (hg : ContDiff ℝ j g) {
     congr 1
     exact_mod_cast Nat.sum_range_choose j
   linarith
+
+/-- **Node transfer, X155/continuation (11).** Along a segment `t ↦ x₀ + t ξ`, let `p` be the
+normalized angular polynomial `p_n = (in)^{-21} 𝒟(in)` and `m` a mode with `p m = e` at the
+nodes `k d`, `k ≤ j`. If `(Re p)^{(j)} ≥ c > 0` on `[0, j d]`, `|e| ≤ E` at the nodes and
+`|m(t) - m(0)| ≤ L t`, then `|m(0)| ≤ 2^j E / (c d^j) + L j d`. With `d = F^δ`,
+`E ≍ |n|^{-2} F^{2-τ}` and `L ≍ |n|^{-2} F^{1-τ}` this is (11). (For `(Re p)^{(j)} ≤ -c`
+apply it to `-p`, `-e`.) -/
+theorem norm_le_of_node {p m e : ℝ → ℂ} {j : ℕ} {d c E L : ℝ} (hd : 0 < d) (hc : 0 < c)
+    (hL : 0 ≤ L) (hg : ContDiff ℝ j fun t => (p t).re)
+    (hder : ∀ t ∈ Icc 0 (0 + j * d), c ≤ iteratedDeriv j (fun t => (p t).re) t)
+    (hpm : ∀ k ≤ j, p (k * d) * m (k * d) = e (k * d)) (hE : ∀ k ≤ j, ‖e (k * d)‖ ≤ E)
+    (hLip : ∀ k ≤ j, ‖m (k * d) - m 0‖ ≤ L * (k * d)) :
+    ‖m 0‖ ≤ 2 ^ j * E / (c * d ^ j) + L * (j * d) := by
+  obtain ⟨k, hk, hnode⟩ := exists_node_le_abs hg hd.le hder
+  rw [zero_add] at hnode
+  have hcd : 0 < c * d ^ j := mul_pos hc (pow_pos hd j)
+  have hre : |(p (k * d)).re| ≤ ‖p (k * d)‖ := Complex.abs_re_le_norm _
+  have hp : c * d ^ j ≤ 2 ^ j * ‖p (k * d)‖ :=
+    hnode.trans (mul_le_mul_of_nonneg_left hre (by positivity))
+  have hpos : 0 < ‖p (k * d)‖ := by
+    by_contra h0
+    push Not at h0
+    have : ‖p (k * d)‖ = 0 := le_antisymm h0 (norm_nonneg _)
+    rw [this, mul_zero] at hp
+    linarith
+  have hm : ‖m (k * d)‖ ≤ 2 ^ j * E / (c * d ^ j) := by
+    have h1 : ‖p (k * d)‖ * ‖m (k * d)‖ ≤ E := by rw [← norm_mul, hpm k hk]; exact hE k hk
+    rw [le_div_iff₀ hcd]
+    have hm0 := norm_nonneg (m (k * d))
+    calc ‖m (k * d)‖ * (c * d ^ j) ≤ ‖m (k * d)‖ * (2 ^ j * ‖p (k * d)‖) :=
+          mul_le_mul_of_nonneg_left hp hm0
+      _ = 2 ^ j * (‖p (k * d)‖ * ‖m (k * d)‖) := by ring
+      _ ≤ 2 ^ j * E := mul_le_mul_of_nonneg_left h1 (by positivity)
+  have hkd : L * (k * d) ≤ L * (j * d) :=
+    mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (by exact_mod_cast hk) hd.le) hL
+  calc ‖m 0‖ ≤ ‖m (k * d)‖ + ‖m (k * d) - m 0‖ := by
+        have := norm_sub_norm_le (m 0) (m (k * d))
+        rw [norm_sub_rev] at this
+        linarith [norm_sub_rev (m (k * d)) (m 0)]
+    _ ≤ 2 ^ j * E / (c * d ^ j) + L * (j * d) := add_le_add hm ((hLip k hk).trans hkd)
 
 end QS
