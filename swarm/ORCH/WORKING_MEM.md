@@ -94,7 +94,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–11, 31 and 42. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 13,672 declarations on fbba194. Six-kernel checks
+  Ordinary check PASS, 13,871 declarations on 9e107fc. Six-kernel checks
   passed 01–11, 31, 42 and all twenty-five proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
@@ -367,11 +367,11 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Queue M257 for formal rotation in 36.
   M258 follows M252 in 32, M259 follows M246 in 17, M260 follows M249 in 33.
-  Check for referee qualifications and integrate the predecessors first.
+  All three reductions reviewed and integrated. Respect the reporting corrections in the reviews.
 
 - M252 accepted at 4c0024b. Only jet_energy and jet_moment remain in 32.
   M258 should use the explicit calculation in the review.
-  Combined M249 and M252 at 9e107fc, checking in job 33111459.
+  Combined M249 and M252 at 9e107fc, passed job 33111459, merged 6509ff9.
 
 - M253 started 2026-12-14 18:19 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. higher order reconstruction in 12. Prove reconstruction using the frame and tilt results of M244.
 
