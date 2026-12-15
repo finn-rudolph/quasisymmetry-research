@@ -443,7 +443,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   for dependencies. X202 and X203 edit the same module, serialize.
 
 - X193 proved 38 at d8a828e with M256's preserved work. No GAP or open lemma.
-  Integrate with M256. Replay BinormalKernelRotation.
+  Combined at 4a2f3ce, job 33125131. Merge with M256. Replay BinormalKernelRotation.
 
 ## Round 23
 
