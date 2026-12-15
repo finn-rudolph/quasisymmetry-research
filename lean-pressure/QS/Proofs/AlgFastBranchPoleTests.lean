@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.AlgFastBranchFaces
+public import QS.Proofs.AlgFastBranchVertical
 
 /-! Outstanding projective tests for X153 P, with precisely the
 two stationary leading terms changed as in X158 §2. All the
@@ -47,10 +47,20 @@ theorem Vertical.line (g : Vertical (polar h) v (polar h).α) (j : ℂ) (hj : j^
     (hs : v.At (LaurentSeries.derivative ℂ (polar h).β/(polar h).α^2) (2*j))
     (hb : ¬ v.At ((polar h).β/(polar h).α) (-j)) : False := sorry
 
-/-- Residue logarithmic rates 2 and 4 at the exceptional point. -/
+/-- Isolate the vertical y-axis over the place and restrict the
+scaled derivation to its local ring. Here the other branches through
+the axis must already be excluded by the moving and isotropic tests. -/
+theorem Vertical.axis (g : Vertical (polar h) v (polar h).α) (j : ℂ) (hj : j^2 = -1)
+    (hs : v.At (LaurentSeries.derivative ℂ (polar h).β/(polar h).α^2) (2*j))
+    (hb : v.At ((polar h).β/(polar h).α) (-j)) :
+    ∃ (A : Subalgebra ℂ Germ) (_ : IsNoetherianRing A), Nonempty (VerticalAxis (polar h) v A) := sorry
+
+/-- The rates of 1/G and 1/α have opposite signs at the fixed point. -/
 theorem Vertical.fixed (g : Vertical (polar h) v (polar h).α) (j : ℂ) (hj : j^2 = -1)
     (hs : v.At (LaurentSeries.derivative ℂ (polar h).β/(polar h).α^2) (2*j))
-    (hb : v.At ((polar h).β/(polar h).α) (-j)) : False := sorry
+    (hb : v.At ((polar h).β/(polar h).α) (-j)) : False := by
+  obtain ⟨A,hA,⟨a⟩⟩ := g.axis j hj hs hb
+  exact a.exclude g.nonzero
 
 /-- The cyclic leading equations at the pure beta direction. -/
 theorem Vertical.beta (g : Vertical (polar h) v (polar h).β)
