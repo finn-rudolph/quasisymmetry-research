@@ -731,11 +731,11 @@ Read in separate calls so no file is truncated.
   ShellDirectionCut.lean. On merge compare against the handoff version
   and preserve X251's extension. One shared result for 13, 20 and 27.
 
-- X239 geometry accepted at 37c4dc4, modulo X251. Batch with X244. Keep the algebraic exceptions in 13 and 20.
+- X239 geometry accepted at 37c4dc4, modulo X251. Incremental batch with X244 on e9ca0be. Keep the algebraic exceptions in 13 and 20.
 
 - X251/section at cddfb51, 33141005, 192 GiB 90 min, two modules and five roots. Keep main JOBS at integration.
 
-- X251 started 2026-12-15 13:37 EST. Astra xhigh, 2-3, 5 GB, 5 h, worktree. the weighted section for three projective arguments. Implement X250’s smaller calculation for X239 and statements 13, 20 and 27.
+- X251 paused at ef25fad, 14:35. Preserve ~272 min after suspension. Check five axiom outputs and resume with the branch instructions in NOTES.md.
 
 - X253 prepared for X250's atlas argument in 42 after review.
   X241/certificates.md on its branch identifies separate disk identities
