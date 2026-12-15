@@ -112,42 +112,43 @@ def term(m,c):
         items.append((f,q))
     f,q=items[0]
     for t,u in items[1:]:f,q=f'{f} * {t}',f'({q}.mul {u})'
-    return f,f'({q}.mono (by norm_num <;> linarith only [h.large]))'
+    cast='push_cast; ' if any(e>1 for e in m) else ''
+    return f,f'({q}.mono (by {cast}linarith only [h.large]))'
 def add(ts):
     if len(ts)==1:return ts[0]
     a,b=add(ts[:len(ts)//2])
     c,d=add(ts[len(ts)//2:])
     return f'({a} +\n    {c})',f'(QS.MixedArc.Place.Bound.add {b}\n    {d})'
-ts=[term(m,c) for m,c in rem.terms()]
-names=[]
-for i in range(0,len(ts),20):
-    name='rest'+str(i//20)
-    names.append(name)
-    f,q=add(ts[i:i+20])
+for name,degree,bound in [('tailC',False,'-2*w'),('middleC',True,'-2*w-1')]:
+    ts=[term(m,c) for m,c in rem.terms() if (sum(size(r,m))==3)==degree]
+    f,q=add(ts)
     src+=f'''def {name} (z : Jet F) : F :=
     {f}
 
-set_option maxHeartbeats 1700000 in -- check signed weights of one block of C
-theorem Size.{name}_bound (h : Size v w z) : v.Bound ({name} z) (-2*w-1) := by
+set_option maxHeartbeats 4600000 in -- verify all terms of one signed weight range
+theorem Size.{name}_bound (h : Size v w z) : v.Bound ({name} z) ({bound}) := by
   exact {q}
 
 '''
-src+='def rest (z : Jet F) : F := '+' + '.join(n+' z' for n in names)+'\n\n'
 src+='''set_option maxHeartbeats 4000000 in -- compare all terms with the original C
-theorem decomposition (h : Flow z) : z.C = leading z + rest z := by
-  simp only [Jet.C,Jet.C_0,Jet.C_1,Jet.C_2,Jet.C_3,Jet.C_4,Jet.C_5,rest,
-    '''+','.join(names)+''',leading,radial,area,speed,Jet.G,h.der.add,h.der.sub,h.der.mul]
+theorem decomposition (h : Flow z) : z.C = leading z + middleC z + tailC z := by
+  simp only [Jet.C,Jet.C_0,Jet.C_1,Jet.C_2,Jet.C_3,Jet.C_4,Jet.C_5,
+    middleC,tailC,leading,radial,area,speed,Jet.G,h.der.add,h.der.sub,h.der.mul]
   ring
 
+theorem Size.middle (h : Size v w z) (q : Correct z) :
+    v.Bound (leading z + middleC z) (-2*w) := by
+  rw [show leading z + middleC z = -tailC z by linear_combination q.C - decomposition q.toFlow]
+  exact h.tailC_bound.neg
+
 theorem Size.compare (h : Size v w z) (q : Correct z) : v.Bound (leading z) (-2*w-1) := by
-  rw [show leading z = -rest z by linear_combination q.C - decomposition q.toFlow]
-  apply QS.MixedArc.Place.Bound.neg
+  simpa only [add_sub_cancel_right] using
+    ((h.middle q).mono (by linarith : -2*w-1 ≤ -2*w)).sub h.middleC_bound
+
+end
+
+end QS.RankTransverse.V.Joint
 '''
-expr="h."+names[0]+"_bound"
-for n in names[1:]:
-    expr=f'({expr}.add h.{n}_bound)'
-src+="  exact "+expr+"\n"
-src+='\nend\n\nend QS.RankTransverse.V.Joint\n'
 if '--check' in sys.argv: assert dest.read_text()==src
 else: dest.write_text(src)
 print(sha256(src.encode()).hexdigest(), dest)

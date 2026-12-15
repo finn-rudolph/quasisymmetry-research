@@ -102,3 +102,14 @@ The monic quadratic gives ord Z≥−2, and M₆ gives ord H≥1. The
 determinant forces ord t⁵≥−4, impossible. Thus t is scalar. The
 formula for R is affine in Z over the scalars. Apply the angular
 nondivisibility test of QS.ParticularAlg.Fast.Angular.
+
+## Bounded p/X with both coordinates divergent after forcing
+
+Here Q and C suffice. See the 08:16 entry in NOTES and the proof
+from AlgPoint to AlgEqualC. Use D/X throughout. The case d≠3 makes
+p/X a unit. The case d=3 requires the more precise Q comparison at pX,
+which fixes the two real coefficients without using m=1. In either
+case C is read on the scale KpX². Thus m<1 works in the same argument
+as m=1. The residue exclusions in AlgBalance use differentiation and
+ordinary polynomial arithmetic. After this step no further comparison
+of sizes is needed on the forced locus.

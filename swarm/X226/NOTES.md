@@ -1,4 +1,4 @@
-STATUS 08:16 | now: signed sizes at joint poles with p/X bounded | since last: Path builds, joint_contact proved including the independent case | next: transfer the residue equations of Q and C
+STATUS 08:31 | now: signed limits | since last: Path.signed_sizes proved by Q and C | next: specialize the signed initial forms
 
 Use the X226 pressure worktree and the wrapper from BRIEF. No mathematical GAP found.
 The first Lean invocation is waiting for a pressure slot (build.log in lean-pressure/scratch).
@@ -65,3 +65,22 @@ H=I². Then l=−2r−9/4, w=−2y+(1−12y)/(4r−1). In both cases the
 residue of C divided by −j K p X² suffices. See row and Balance in
 AlgBalance. Both residue contradictions are proved there. It remains
 to deduce Balance from an actual pole. Thin has the order estimates.
+
+08:31 No GAP. Saw ORCH messages through 08:20. The Path build now passes
+at f897d8a with signed_sizes proved as planned. Six obligations remain,
+five on norm and signed_limits on tilt. The next goal is the signed
+table. The draft face.py uses a division by dot and area products on
+ordinary degrees ≥m of row m. Each pair saves two orders and leaves
+ordinary degree at most m. Put W=p if X is no larger, W=X otherwise,
+x=X/W, y=p/W, s=lim T/p. Write uᵢ for Dⁱp/(pWⁱ), vᵢ for
+Dⁱ(p+sT)p/(GWⁱ). In the initial polynomial, a dot product divided
+by Wⁱ⁺ʲ gives G(uᵢvⱼ+uⱼvᵢ), an area gives sG(vᵢuⱼ-uᵢvⱼ).
+At infinity rescale by L=1 or x so both x/L and y/L are bounded.
+Normalize the four parameters G, dK, Ky/L and (I²+sj)y/L by the
+largest of the first three. The last has zero limit. This covers
+the escaping branch when G/K and y/L both vanish. Use
+MixedArcReduceAlg.Units.algebraic to restrict to a curve after
+the first residue when the tilt depends on p. Otherwise take X as
+a second unit, hence x=0 and w algebraic via Q when A≠0. Check
+the draft calculations by running face.py --laws under the same
+wrapper as head.py.
