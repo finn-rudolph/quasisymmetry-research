@@ -1,0 +1,5 @@
+STATUS 19:49 | now: building all-order calculus in commuting cylindrical directions | since last: read handoff, repaired and built CoreFormalFirstJets | next: transverse product and transport formulas
+
+X194 continues the M257 checkout on branch X194. Work only in lean-pressure. The inherited assembly builds with two named step holes. The inherited first shear calculation had five elaboration errors, now fixed.
+
+Use X = horizontal radial dilation, Y = n, D = R. They commute. Take scalar projections U,V,Z of W = K-R onto X,D,Y and P,T,Q of B. Write g = X·X. Induct on X^i Y^j jets. At degree m of W the strain and trace force only X^m Z to survive. Compare the two mixed strain rows at degree m to get the relations with D applied to h at degree m-1. Use real periodic ODEs instead of Fourier. Each h jet of that order is a D derivative by 03's defect potential, and the shear is a D derivative using an invariant averaged height with vertical derivative 1. Vanishing of transverse jets suffices for ambient flatness by the frame decomposition. 03 holds on the entire solid, so density appears unnecessary.
