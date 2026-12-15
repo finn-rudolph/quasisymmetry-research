@@ -103,4 +103,21 @@ theorem forced {K G U V d I : F} (hk : K ≠ 0) (hg : G ≠ 0)
   rw [hd₀] at hv0
   exact ⟨hd₀, by linear_combination hcn / 288, by linear_combination hv0 / 6⟩
 
+/-- Apply the dichotomy from the acceleration row. In the second branch
+the Euler derivative of the vanishing slope supplies V directly. -/
+theorem special {K G U V d I : F} (hk : K ≠ 0) (hg : G ≠ 0)
+    (hK : D K = 2*K) (hd : D d = 0) (hi : D I = 0)
+    (hG : D G = U) (hU : D U = V)
+    (hP : -8*V + 6*U - 4*G + 4*I - 6*K - (2*U+K)*(U/G) = 0)
+    (h : 4*V - 2*U + d*K = 0 ∨ 4*U + 2*K = 0) : G = I - K/4 := by
+  rcases h with hΓ | hs
+  · exact (forced (D+D) hk hg (by change D K + D K = _; rw [hK]; ring)
+      (by change D d + D d = _; rw [hd, add_zero]) (by change D I + D I = _; rw [hi, add_zero])
+      (by change D G + D G = _; rw [hG]; ring)
+      (by change D U + D U = _; rw [hU]; ring) hΓ hP).2.1
+  have ht := congrArg D hs
+  simp only [map_add, map_zero, Derivation.leibniz, smul_eq_mul, D_num D 4, D_num D 2, hU, hK] at ht
+  rw [show 2*U+K = 0 by linear_combination hs / 2, zero_mul, sub_zero] at hP
+  linear_combination -hP/4 - ht/2 + 3*hs/8
+
 end QS.IndependentClock.Euler
