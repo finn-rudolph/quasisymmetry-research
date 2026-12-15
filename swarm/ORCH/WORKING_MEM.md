@@ -112,7 +112,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–12, 14–15, 17–19, 24, 31–38 and 42. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 75,346 declarations on fd758fa. Six-kernel checks
+  Ordinary check PASS, 80,491 declarations on 4199c51. Six-kernel checks
   passed 01–11, 17–19, 31–33, 36–38, 42 and all twenty-five proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
@@ -557,9 +557,12 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X222–X224 ready for 20. X223 and X224 edit the same module, serialize.
 
-- X213 accepted at 754498f. No GAP. Three open steps in 27. Batch with X211 after review.
+- X213 accepted at 754498f. No GAP. Three open steps in 27. Combined with X211 at 4199c51.
 
 - X211 accepted at c0481bb. No GAP. 24 open lemmas in 25. See result for division of work.
+  Incremental combined check passed in 959 s. Merged a5560f9.
+  X241–246 are the first wave on 25. Local and Branch will need
+  follow-ups for ordinary places and the remaining two exceptional tests.
 
 - X225–X229 ready for 23 and 13 and 21. See LANES and respect shared files.
 
