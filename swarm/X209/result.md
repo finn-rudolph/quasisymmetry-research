@@ -62,7 +62,7 @@ To continue, use a separate worktree and run `swarm/sw run X209 lean-pressure/ge
 
 ## Build and audit
 
-At code commit `7b1f427`, `lake build QS.Proofs.QuarticRigidity` passed (7,849 jobs). The initial package audit built all 10,000 jobs and listed the five dependencies above. It flagged a scoped characteristic-zero declaration in Arc. Commit `9092506` replaced it with a theorem and a proof-local `letI`. The corrected main build passed with 7,849 jobs. The corrected package audit is queued. The local commands use the assigned 4 GB share and the inbox lock.
+At code commit `7b1f427`, `lake build QS.Proofs.QuarticRigidity` passed (7,849 jobs). The initial package audit built all 10,000 jobs and listed the five dependencies above. It flagged a scoped characteristic-zero declaration in Arc. Commit `9092506` replaced it with a theorem and a proof-local `letI`. The corrected main build passed with 7,849 jobs. The package audit passed on commit `7af8d79` with that same code (10,000 build jobs, 25,154 declarations checked, zero forbidden constructs). It lists precisely the three local checks and the two external dependencies for `QS.QuarticRigidity.proof`. The local commands use the assigned 4 GB share and the inbox lock.
 
 ```sh
 SW_MEM_GB=4 LEAN_NUM_THREADS=1 SW_TIMEOUT=550 flock swarm/.state/pressure-slot-2.lock swarm/sw lean-pressure X209 check.sh
