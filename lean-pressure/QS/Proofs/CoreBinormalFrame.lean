@@ -56,7 +56,7 @@ variable {W Γ : Set E3} {B K : E3 → E3} {p Ψ : E3 → ℝ} {o e : E3} {r c :
 theorem generator_eq_of_matches (hM : MatchesRotationToAllOrders Γ K o e) (hx : x ∈ Γ) :
     K x = rotationField o e x := by
   have h := congrArg (fun T => T 0) (hM x hx 0)
-  simp only [iteratedFDeriv_zero_apply, ContinuousMultilinearMap.zero_apply, Pi.sub_apply,
+  simp only [iteratedFDeriv_zero_apply, zero_apply, Pi.sub_apply,
     sub_eq_zero] at h
   exact h
 
@@ -64,8 +64,8 @@ theorem generator_eq_of_matches (hM : MatchesRotationToAllOrders Γ K o e) (hx :
 theorem fderiv_generator_of_matches (hM : MatchesRotationToAllOrders Γ K o e) (hx : x ∈ Γ)
     (hK : DifferentiableAt ℝ K x) (w : E3) : fderiv ℝ K x w = cross e w := by
   have h := congrArg (fun T => T (fun _ => w)) (hM x hx 1)
-  simp only [iteratedFDeriv_one_apply, ContinuousMultilinearMap.zero_apply] at h
-  rw [fderiv_sub hK (differentiableAt_rot o e x), ContinuousLinearMap.sub_apply,
+  simp only [iteratedFDeriv_one_apply, zero_apply] at h
+  rw [fderiv_sub hK (differentiableAt_rot o e x), sub_apply,
     fderiv_rot_apply, sub_eq_zero] at h
   exact h
 
@@ -125,7 +125,7 @@ theorem isKernelFrame (hS : Setting W B K p) (hxW : x ∈ W) (hΓ : IsAxisCircle
   -- `M e = 0`
   have hBMe : inner ℝ (B x) (fderiv ℝ B x e) = 0 := by
     have h := hS.fderiv_H hxW e
-    rw [hp, ContinuousLinearMap.zero_apply, zero_add, fderiv_eq_inner_gradient, hgradH,
+    rw [hp, zero_apply, zero_add, fderiv_eq_inner_gradient, hgradH,
       inner_smul_left, ← neg_sub, inner_neg_left, real_inner_comm, hex] at h
     simp only [neg_zero, mul_zero] at h
     exact h.symm
@@ -198,11 +198,11 @@ theorem isKernelFrame (hS : Setting W B K p) (hxW : x ∈ W) (hΓ : IsAxisCircle
     intro h0
     have hzero : primitiveHessian Ψ x = 0 := by
       ext1 w
-      rw [hform w, h0, zero_mul, zero_div, zero_smul, ContinuousLinearMap.zero_apply]
+      rw [hform w, h0, zero_mul, zero_div, zero_smul, zero_apply]
     have hbot : LinearMap.range (primitiveHessian Ψ x).toLinearMap = ⊥ := by
       rw [Submodule.eq_bot_iff]
       rintro _ ⟨w, rfl⟩
-      rw [ContinuousLinearMap.coe_coe, hzero, ContinuousLinearMap.zero_apply]
+      rw [ContinuousLinearMap.coe_coe, hzero, zero_apply]
     rw [primitiveRank, hbot, finrank_bot] at hrank
     exact absurd hrank (by norm_num)
   exact

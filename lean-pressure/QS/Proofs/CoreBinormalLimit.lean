@@ -1,19 +1,20 @@
 module
 
 public import QS.Proofs.CoreBinormalEstimate
-public import QS.Proofs.CoreBinormalPaths
+public import QS.Proofs.CoreBinormalLower
 public import QS.Defs.CoreAction
 public import QS.Defs.RotationJets
 
 /-! The normalized limit X154/rank_one (15)–(17) (lane M256, companion 38). **Open.**
 
-`varU_eq_zero_of_estimates` is the rest of X154/rank_one after (13), (14) and the short paths:
-`U = 0` on an open neighborhood of the core. Write `E_t = inside U Γ s t`, `m = 5` and, if
-`(U, V)` does not vanish near the core, `C_t = sup_{E_t} |j^5(U, V)| > 0`; divide `U, V, u, d`
-by `C_t`. The source's steps, with what each uses:
+`varU_eq_zero_of_estimates` is the rest of X154/rank_one after (13), (14) and the lower-jet
+bound: `U = 0` on an open neighborhood of the core. Write `E_t = inside U Γ s t`, `m = 5` and,
+if `(U, V)` does not vanish near the core, `C_t = sup_{E_t} |j^5(U, V)| > 0`; divide
+`U, V, u, d` by `C_t`. The source's steps, with what each uses:
 
-1. **Lower jets.** `j^4(U, V) = o(1)` uniformly on `E_t` as `t` decreases: flatness on the core
-   (`hflat`) and the short paths (`hpaths`).
+1. **Lower jets.** `j^4(U, V) = o(1)` uniformly on `E_t` as `t` decreases. This is the
+   hypothesis `hlower`, proved as `small_lower_jets` (`CoreBinormalLower`) from flatness on
+   the core and the short paths of `short_core_paths`.
 2. **(15) limiting form.** `∇⁵U = e L ⊗ N^{⊗5} + o(1)` and `∇⁵V = f L ⊗ N^{⊗5} + o(1)` with
    `e = L·(∇⁵U)(N,…,N)`, `f` likewise: compactness of normalized jets, the frozen identities
    (2), (5), (6) of M247 on the top homogeneous polynomials, (14) with `m = 4` (`u₅ = 0`), and
@@ -38,8 +39,8 @@ by `C_t`. The source's steps, with what each uses:
 
 **What it needs.** The data of 38 as stated (filling, core data, circle, flat agreement, rank
 one with kernel `e` on the whole circle), the variation setting, flatness of `U, V`
-(`flat_variations`), (13) (`isKernelFrame`), (14) (`jet_estimate`) and short paths
-(`short_core_paths`). No sign of the eigenvalue, no mixed cubic and no pressure gradient are
+(`flat_variations`), (13) (`isKernelFrame`), (14) (`jet_estimate`) and the lower-jet bound
+(`small_lower_jets`). No sign of the eigenvalue, no mixed cubic and no pressure gradient are
 assumed; the pressure may be constant (`dH = dF/2 ≠ 0` on the core).
 
 **How it is used.** `QS.BinormalKernelRotation.proof` passes its output to
@@ -63,7 +64,7 @@ theorem varU_eq_zero_of_estimates {U Γ : Set E3} {B : E3 → E3} {p s : E3 → 
       iteratedFDeriv ℝ n (varU B K o e) x = 0 ∧ iteratedFDeriv ℝ n (varV B o e) x = 0)
     (hframe : ∀ x ∈ Γ, IsKernelFrame B K p Ψ o e r (F₀ / A₀) x)
     (hW₁ : IsOpen W₁) (hΓW₁ : Γ ⊆ W₁) (hW₁W₀ : W₁ ⊆ W₀) (hest : HasJetEstimate W₁ B K p o e)
-    (hpaths : HasShortCorePaths U Γ s I) :
+    (hlower : HasSmallLowerJets U Γ s I (varU B K o e) (varV B o e)) :
     ∃ V : Set E3, IsOpen V ∧ Γ ⊆ V ∧ ∀ y ∈ V, varU B K o e y = 0 := sorry
 
 end QS.CoreBinormal

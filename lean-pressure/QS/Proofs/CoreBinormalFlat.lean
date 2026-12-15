@@ -151,7 +151,7 @@ theorem flat_variations (hS : Setting W B K p) (hM : MatchesRotationToAllOrders 
     rw [VectorField.lieBracket, sub_eq_zero] at hc
     simp only [ContinuousLinearMap.apply_apply]
     rw [varV, VectorField.lieBracket,
-      fderiv_fun_sub (hS.dK hy) (differentiableAt_rot o e y), ContinuousLinearMap.sub_apply,
+      fderiv_fun_sub (hS.dK hy) (differentiableAt_rot o e y), sub_apply,
       map_sub, hc]
     abel
 
