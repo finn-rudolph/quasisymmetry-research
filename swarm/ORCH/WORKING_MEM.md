@@ -766,13 +766,13 @@ Read in separate calls so no file is truncated.
 
 - X251/section at cddfb51, 33141005, 192 GiB 90 min, two modules and five roots. Keep main JOBS at integration.
 
-- X251 accepted at e1c0814, no open lemma or GAP. H1 section still open in 27. Direct check PASSED on cddfb51, five roots. Preserve the private cache of 33141005. Local copy in swarm/.state/X251.artifacts, nine module hashes and output.tar.gz. Integrate with X234 fda6a39, keep main JOBS and X251 version of ShellDirectionCut.
+- X251 accepted at e1c0814, no open lemma or GAP. H1 section still open in 27. Direct check PASSED on cddfb51, five roots. Preserve the private cache of 33141005. Local copy in swarm/.state/X251.artifacts, nine module hashes and output.tar.gz. Combined with X234 fda6a39 at 727d7f0, main JOBS and X251 version of ShellDirectionCut. Lake --no-build confirmed all 7205 jobs current. Incremental audit started 15:14.
 
 - X253 prepared for X250's atlas argument in 42 after review.
   X241/certificates.md on its branch identifies separate disk identities
   in 25 for dedicated certificate lanes. Check overlaps before assigning.
 
-- X224/model 33145283 at 4e7bd58, 24 GiB requested in NOTES. Agent notified.
+- X224/model 33145283 cancelled while pending. Agent solved directly after fixing tilt_series.
 
 - X224 started 2026-12-15 14:36 EST. Astra xhigh, 0-1, 5 GB, 5 h, worktree. the shorter fast point argument in 20. Implement X250’s direct contradiction at the fast point in 20.
 
@@ -780,7 +780,7 @@ Read in separate calls so no file is truncated.
 
 - X234 proved witnesses 18 and 19 at badd9e5. No new admissions or GAP. Integrate with next batch.
 
-- X253 started 2026-12-15 14:56 EST. Astra xhigh, 8-11, 5 GB, 5 h, worktree. the meridian via the joint atlas in 42. Implement the reviewed topological simplification in section 3 of X250.
+- X253 at 1e187a0 proved 42 via 01 with no new admission or GAP. Integrate next batch.
 
 ## Round 23
 
