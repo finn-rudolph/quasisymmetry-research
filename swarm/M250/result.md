@@ -39,7 +39,11 @@ combination of the modes of `y, d, u`.
   - the normalized limit on a maximizing meridian, the period conditions (9) and `hU = 0`, and a point with
     `k ≠ 0`.
 
-  Proved general inputs:
+  Proved inputs:
+  - in the setting (`ZeroJoinStrain`, from 03's `AngularDefect.proof`, which is proved): the exact form of (3)
+    with `B` in place of `B_*`. That is `div v = 0`, `(𝓛_v g)(B, ·) = −h dΨ` and `Bh = 0`, plus
+    `|h| |∇Ψ| ≤ 2|B| |Dv|`, so `h = 0` on `S`. The remaining step to (3) is the replacement `B → B_*`,
+    `Ψ → ψ` with quadratic errors.
   - `abs_iteratedDeriv_le_rpow`, (1) in one variable;
   - `norm_exp_mul_I_sub_one_mul_le`, the return lemma for `Th + inωh = ℰ_n` over a closed meridian. This gives
     the phase-shift bound `|A| sup|h| ≤ C_n F^{2−τ}`.
@@ -54,7 +58,8 @@ combination of the modes of `y, d, u`.
   - the angular polynomial identity (10), `𝒟(D)(y, d, u) = ℰ` of degree 21;
   - finite order of `a_21` at every point of the joining meridian. This is geometry.md §§2–4, from the two
     `4 × 4` factors of `a_21` (determinant.md §§2–4) and magnetic-time analyticity 31 along the join.
-  - the displacement `d_* = F^δ` and the node lemma.
+  - the displacement `d_* = F^δ` and the node lemma;
+  - Fourier decay from two angular derivatives, proved as `norm_fourierCoeffOn_le_div_pow`.
 
   The node argument is proved here. `exists_node_le_abs` finds the node. `norm_le_of_node` gives
   `|m(0)| ≤ 2^j E/(c d^j) + L j d`, which is (11) with `d = F^δ`, `E ≍ |n|^{−2}F^{2−τ}` and
@@ -100,8 +105,11 @@ They do not give the analytic estimate. That also needs:
 | `ZeroJoinInterpolate.lean` | one-variable interpolation estimate (1): `|g^{(j)}| ≤ K (1+C) F^{1−j/m}` on a grid of mesh `F^{1/m}`, both ends | proved, general |
 | `ZeroJoinReturn.lean` | return lemma: `y' = qy + E` periodic over `[0, P]` gives `|e^{∫q} − 1| |y(0)| ≤ ϱ ε P`; pure-phase form | proved, general |
 | `ZeroJoinCurve.lean` | a closed regular `C²` plane curve has a point with `x'y'' − y'x'' ≠ 0` | proved, general |
+| `ZeroJoinDecay.lean` | Fourier decay: `|ĝ(n)| |n|^k = |(g^{(k)})^(n)|`, so `|ĝ(n)| ≤ C/|n|^k` | proved, general |
+| `ZeroJoinStrain.lean` | exact (3) with `B`: `div v = 0`, `(𝓛_v g)(B,·) = −h dΨ`, `Bh = 0`, `|h||∇Ψ| ≤ 2|B||Dv|`, `h = 0` on `S` (uses 03) | proved |
 
-The last four are not imported by the proof of 34. They are ready-made inputs to the two open lemmas, and
+The last six are not imported by the proof of 34. They are inputs ready for the two open lemmas, and `check.sh`
+builds them. `#print axioms` on their main lemmas gives only `propext`, `Classical.choice` and `Quot.sound`. They are ready-made inputs to the two open lemmas, and
 `check.sh` builds them.
 
 ## Route and departures from the source
@@ -147,6 +155,9 @@ The last four are not imported by the proof of 34. They are ready-made inputs to
   - `norm_exp_sub_one_mul_le` and `norm_exp_mul_I_sub_one_mul_le` (return multiplier of a periodic linear
     equation, as in X155 §3 and X186 `rotation.md` §4);
   - `exists_curvature_ne_zero` (closed regular plane curves are somewhere curved);
+  - `norm_fourierCoeffOn_le_div_pow` (Fourier decay from `k` derivatives over one period);
+  - `ZeroJoinSetting.strain_eq`, `divergence_departure` and `abs_defect_mul_le` (the exact strain equations
+    for the departure from any Euclidean rotation, from 03);
   - `integral_rotateBack_flow_eq_zero` (exact zero mean of any free `2π` action against a rotation);
   - `zeroJoin_orbit_comparison`, a template for comparing a flow with the rotation over one turn.
 - **Isodynamic levels (report only, no change proposed).** 34 excludes isodynamic joins through
