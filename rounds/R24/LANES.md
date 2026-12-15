@@ -19,7 +19,7 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ### Lean proof organization
 
-- [X252](../../swarm/X252/BRIEF.md) will review X209 and the other
+- [X252](../../swarm/X252/result.md) reviewed X209 and the other
   generated files in `lean-pressure/QS/Proofs/`. **Await the user's
   decision after the review before changing these files.** X240 is
   a separate timing comparison using private copies only.
@@ -225,5 +225,5 @@ this table: the ID in the first column, the State in the last, starting with END
 | X250 | mathematical simplifications in the pressure proof | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-15 13:26, 5 h | RUNNING. [Brief](../../swarm/X250/BRIEF.md). Survey all branches and rank opportunities for shorter arguments. Read-only Lean review. |
 | X239 | the geometric classification of projective directions | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 13:29, 5 h | ENDED. Integration pending. [Geometry accepted modulo the finite span](../../swarm/X239/REVIEW.md). Astra 15,763,746 tokens. Referee 2,067,801 tokens. |
 | X251 | the weighted section for three projective arguments | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 13:37, 5 h | PAUSED. Awaiting [X251/section](JOBS.md) for the weighted test. Resume from ef25fad. |
-| X252 | publication choices for generated algebra | repository, Astra xhigh, 6-7, 3 GB | 2026-12-15 14:25, 1 h | RUNNING. [Review brief](../../swarm/X252/BRIEF.md). Read-only assessment for the user. |
+| X252 | publication choices for generated algebra | repository, Astra xhigh, 6-7, 3 GB | 2026-12-15 14:25, 1 h | ENDED. [Generated file review and choices](../../swarm/X252/result.md) sent to the user. Direct Astra review, no edits to Lean. |
 | X224 | the shorter fast point argument in 20 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 14:36, 5 h | RUNNING. [Brief](../../swarm/X224/BRIEF.md). Implement X250’s direct contradiction at the fast point in 20. |

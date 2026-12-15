@@ -70,9 +70,10 @@ Read in separate calls so no file is truncated.
 ## Lean formalization of Question 1
 
 - User, 15 Dec 14:22. X252 to review X209 and all other generated files
-  in Proofs under the new policy. Direct Astra xhigh review started 2026-12-15 14:25, cores 6–7, 1 h.
-  Report the recommendations to the user and **ask them to decide how
-  to proceed before any cleanup**. Hold changes to these files, including
+  in Proofs under the new policy. Direct Astra xhigh report complete.
+  See swarm/X252/result.md. Asked the user to decide at 14:37.
+  Never regenerate the two X225 proof tails in place using X209.
+  Until the user decides, hold changes to these files, including
   X250's proposed shortcut to 23. Existing builds and the separately
   authorized X240 measurements in private copies may continue.
 
