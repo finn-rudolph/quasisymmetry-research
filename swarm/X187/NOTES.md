@@ -1,12 +1,7 @@
-STATUS 20:11 | now: full pressure check | since last: both local jets build, including VE + λE' = S' | next: verify axioms of 32 and report
+STATUS 20:36 | now: done | since last: full pressure check passed, 32 and witness proved | next: independent review
 
-The Lean tree at 5ba63c7 builds QS.Proofs.ResonantBandJets. No GAP found.
-The two signatures are unchanged. Six ResonantJet helper modules derive
-the unscaled frame equations, Jacobi with K = ∇f and both variations.
-Hessian symmetry itself gives Tλ = 0. The only statement imports of
-32 are 03, 08 and 32. No inbox through this update.
-
-Use swarm/sw lean-pressure X187 check.sh for the final package audit.
-Check the AX records in lean-pressure/.lake/check/axioms.out afterward.
-The sandbox made the worktree index read-only for the sync wrapper.
-Separate git add and git commit commands on named files work.
+See result.md for proof map and check.txt for the axiom list.
+Lean sources at 5ba63c7. The full check passed on 0d29085.
+No GAP, no open lemmas, no inbox at final update, no running jobs.
+Direct git commands recorded the commits because the sync wrapper saw
+a read-only worktree index. No further Lean changes after the check.
