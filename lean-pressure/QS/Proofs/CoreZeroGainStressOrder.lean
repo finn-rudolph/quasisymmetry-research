@@ -34,7 +34,8 @@ theorem secondProduct (p : r.Order 1 f) (s : r.Sm g) (t : r.frame.Smooth X)
     (u : r.frame.Smooth Y) :
     r.Order 2 (act X (act Y (g*f))-g*act X (act Y f)) := by
   have m := firstProduct p s u
-  have k := (m.act t).eq ((smAct t (smAct u (p.mul s).sm)).sub
+  have k : r.Order 2 (act X (act Y (g*f))-act X (g*act Y f)) :=
+    (m.act t).eq ((smAct t (smAct u (p.mul s).sm)).sub
     (smAct t ((p.act u).mul s).sm))
     (r.act_sub _ (smAct u (p.mul s).sm) ((p.act u).mul s).sm)
   simpa only [sub_add_sub_cancel] using k.add (firstProduct (p.act u) s t)

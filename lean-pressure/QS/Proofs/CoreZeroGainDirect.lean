@@ -1,6 +1,7 @@
 module
 
 public import QS.Proofs.CoreZeroGainDriftVelocity
+import QS.Proofs.CoreZeroGainStressRate
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring

@@ -91,7 +91,7 @@ theorem derive_input (hw : b.Ready W) (i : Fin 3) (k : ι) (l : List (Fin 3)) (l
   let G := pds l (F.val k z)
   have hf : ContDiffOn ℝ ∞ G b.region :=
     contDiffOn_pds hw.setting.isOpen (F.sm k z) l
-  have df : DifferentiableAt ℝ G (sectionAt P z t x) := 
+  have df : DifferentiableAt ℝ G (sectionAt P z t x) :=
     (hf.contDiffAt (hw.setting.isOpen.mem_nhds (path_mem (hw.within hx) t))).differentiableAt (by simp)
   have dg := ((section_smooth hp hz t).contDiffAt
     (hw.open_fit.mem_nhds hx)).differentiableAt (by simp)

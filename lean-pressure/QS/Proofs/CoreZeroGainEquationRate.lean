@@ -85,7 +85,9 @@ theorem rateDiag (p : r.Vanish a) (q : r.Vanish b) : r.Rate (r.diag a b) 0 := by
     (fadedDir r.ordU r.ordDU n n p)
   have b := Rate.of_weak (((r.ordU.act l).act n).mul (r.fixed_sm q.sm)).sm
     (fadedDir r.ordU r.ordDU n l q)
-  simpa only [add_zero] using a.add b
+  have e := a.add b
+  rw [add_zero] at e
+  exact e
 
 def seventhRow := 4*r.highTerm+2*(fixed r.pivot*(fixed r.c*r.x (r.x r.chi)))
 
