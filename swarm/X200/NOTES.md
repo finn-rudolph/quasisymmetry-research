@@ -1,4 +1,4 @@
-STATUS 01:00 | now: signed determinant and tilt edges | since last: excess speed at zero excluded, tilt normalization and spin bounds proved | next: finish growth lemma and reduce the pole test
+STATUS 01:47 | now: linear tilt ratios and final integration | since last: proved growth at zero and exact linear exponent at infinity modulo N | next: check linear coefficients, complete P1 and audit
 
 Worktree X200, pressure project only, companion 21. The witness, vacuum
 package and frozen files are outside the assignment. No gap seen in
@@ -98,3 +98,16 @@ indicial subdivision. The same test at zero for a pole of G gives
 ord G=2 ord x+2 ord k. High* signed charts and the end determinant
 are in build. Pressure from concurrent builds slowed checks substantially
 at 00:30—00:50 but no increase to the lane's cap is necessary.
+
+7fd90ac and 13d0de6. Growth at zero and all tilt bounds through the
+quadratic test are proved, modulo the N projection in the quadratic
+case. The common Q,C determinant works at both ends. PairFinal reduces
+D §3 to zero_one_sided for q = O(k²), and D §2 is zero_slow. The
+current 13 open statements include one N bridge and these two zero
+cases. b6c6d18 and 09e5091 give High.exact_linear by combining M and
+N at weights (4,2) and (7,4) in the chart L⁻¹,L/k. This works also if
+Y/k → 0 without a preliminary split by its order. The resulting quartic
+has positive coefficients. Linear* and Half* under test. No GAP.
+Received ORCH's slot note and am using flock on pressure-slot-3.lock
+for each build and check. Pressure has fallen but each large kernel
+comparison can still take 1–3 minutes.
