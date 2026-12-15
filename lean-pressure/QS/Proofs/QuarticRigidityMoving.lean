@@ -1,7 +1,9 @@
 module
 
 public import QS.Proofs.QuarticRigidityFullSummary
+public import QS.Proofs.QuarticRigidityFullLower
 public import QS.Proofs.QuarticRigidityHalfSummary
+public import QS.Proofs.QuarticRigidityHalfLower
 import Mathlib.Tactic.LinearCombination
 
 /-! Combining the polynomial eliminations and the quartic transport
@@ -21,13 +23,13 @@ theorem conicInput_without (h : d.RegularOn J) (hj : IsPreconnected J) (hm : d.M
   ⟨regular_without h, hj, hm, particular_without hp, (lower_P5 d J).mp h5, hc⟩
 
 /-- Unforced expansions Q₂, C₃₂, Q₃, C₄₂, C₄₃, Q₄ of X151 Q. -/
-theorem full_lower (h : ConicInput d J 1 A ω l₀) : RawFull.Lower d J A ω := sorry
+theorem full_lower (h : ConicInput d J 1 A ω l₀) : RawFull.Lower d J A ω := Ellipse.Full.lower h
 
 /-- Unforced expansions C₅₂, C₅₃, C₅₄, Q₅ before any substitutions. -/
 theorem full_last (h : ConicInput d J 1 A ω l₀) : RawFull.Last d J A ω := sorry
 
 /-- Same six lower rows at half speed. -/
-theorem half_lower (h : ConicInput d J 2 A ω l₀) : RawHalf.Lower d J A ω := sorry
+theorem half_lower (h : ConicInput d J 2 A ω l₀) : RawHalf.Lower d J A ω := Ellipse.Half.lower h
 
 /-- Unforced expansion C₅₂ alone at half speed. -/
 theorem half_last (h : ConicInput d J 2 A ω l₀) : RawHalf.Last d J A ω := sorry
