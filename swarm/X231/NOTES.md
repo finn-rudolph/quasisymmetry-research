@@ -1,0 +1,3 @@
+STATUS 08:35 | now: physical disks of 12 | since last: free test builds via 12(2) | next: center strength and area coordinates on the midplane and check both quartic jets
+
+Work in lean-pressure only. The free example in QS/Proofs/RankOneDiskWitnessFree uses the recentered identity with constant energy. For the physical examples use the controls of 06, X203's product and longitude shift, and X202's hasRows_of_isStrengthDisk. Choose the remaining translation of y by a function of x so the chart at y = 0 lies in the midplane. At the center t = q = 1, t_x = -2 and t_y = 0 by the strength equation, and z_y = 1 by area. In the radial example t_yy = 0 by the same strength equation. These low derivatives should suffice by the jet product rule. No mathematical issue so far.
