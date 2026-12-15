@@ -1,4 +1,4 @@
-STATUS 07:49 | now: checking the signed and fast reductions | since last: Head and Q,C,M certificates passed, drafted Path wiring and joint elimination | next: fix remaining elaboration errors and derive the C contact
+STATUS 08:16 | now: signed sizes at joint poles with p/X bounded | since last: Path builds, joint_contact proved including the independent case | next: transfer the residue equations of Q and C
 
 Use the X226 pressure worktree and the wrapper from BRIEF. No mathematical GAP found.
 The first Lean invocation is waiting for a pressure slot (build.log in lean-pressure/scratch).
@@ -44,3 +44,24 @@ arguments remain Path.fast_center and Path.fast_grading. Fast.first, second,
 pair are the three graded coefficient comparisons of X157/fast. The signed
 limit step is reduced via X199/signed at K infinity. No power rule on the
 ambient orbit is permitted in this argument.
+
+08:16 No GAP. ORCH message at 08:13 noted. Ordinary incremental builds only.
+The cached module QS.Proofs.TransverseInvPath built at b24fbd3. At the
+same time the provisional AlgBalance with uncommuted factors failed.
+Fixed that and built AlgThin and AlgImage successfully. All statements
+through joint_contact from the previous note are now Lean proofs, with
+the seven named obligations Path.fast_center, Path.fast_grading,
+Fast.first, Fast.second, Fast.pair, Path.signed_limits, Path.signed_sizes
+remaining in the two dependency closures. See ROUTE.md for the math.
+Generate AlgContact via the same PYTHONPATH and wrapper as head.py
+with the script name contact.py instead. Both accept --check.
+
+For signed_sizes it looks possible to use Q and C alone. Put y=p/X,
+r=H/K, w=Dp/(pX), l=j S/(pK), b=(I²−j b₀)/K at the residue with
+T/p near −j. Use the derivative D/X, written E inside the Equal namespace.
+Then E r=2(1−y)r and E y=y(w−1). Q gives d−3+4(b−r)y=0.
+If d≠3, w=2y−1 and E(ry)=0. If d=3, reality gives b₀=0 and
+H=I². Then l=−2r−9/4, w=−2y+(1−12y)/(4r−1). In both cases the
+residue of C divided by −j K p X² suffices. See row and Balance in
+AlgBalance. Both residue contradictions are proved there. It remains
+to deduce Balance from an actual pole. Thin has the order estimates.
