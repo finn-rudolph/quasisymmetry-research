@@ -94,7 +94,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–11, 17–19, 31–33, 36–38 and 42. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
   Ordinary check PASS, 19,829 declarations on d3be304. Six-kernel checks
-  passed 01–11, 17–18, 31–33, 36–38, 42 and all twenty-five proved witnesses. See their evidence files.
+  passed 01–11, 17–19, 31–33, 36–38, 42 and all twenty-five proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -461,7 +461,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - X198 proved both clauses of 19 at f8b4d61. No open lemma or GAP.
   Joint build X197 72f8e41, X202 8471941, X208 0a273bb, X198 d3be304
   passed 33130078 after a mode failure before Lean in 33129366. Merged
-  40f47f9. Replay PressureRows in 33130975. X203 and X206 ready.
+  40f47f9. All six kernels accepted 19 in 33130975. X203 and X206 ready.
 
 - X206–208 briefs ready for both mode estimates in 34 and the two conics in 22.
   Serialize X197, X206 and X207 because of their shared imports.
