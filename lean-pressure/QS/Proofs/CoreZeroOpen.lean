@@ -4,7 +4,7 @@ public import QS.Proofs.CoreZeroReduction
 public import QS.Proofs.CoreZeroControl
 public import QS.Proofs.CoreZeroRecovery
 public import QS.Proofs.CoreZeroCombine
-public import QS.Proofs.CoreZeroRealize
+public import QS.Proofs.CoreZeroLocal
 import QS.Proofs.CoreZeroPropagate
 
 /-! X196. Remaining analytic inputs to the zero-Hessian proof.
@@ -28,10 +28,6 @@ theorem fit_descent (hw : b.Ready W) :
     ⟨hr.pos, fun z hz => hr.low z (sub hz), fun z hz => hr.value z (sub hz),
       fun z hz => hr.linear z (sub hz), fun z hz => hr.quadratic z (sub hz)⟩
   exact ⟨V, hv, recov.square hg hv, recov.fixed hv⟩
-
-/-- Local trace estimate and its use at a touching quadratic in X. -/
-theorem local_layer (hw : b.Ready W) (hs : b.SmallFit W) (hn : b.NoShell t) :
-    ∃ u C, u ≤ t ∧ b.Layer u C := sorry
 
 /-- The pointwise estimates from X154/flat_record with the rank-zero
 changes. Only one support orbit per scale is needed. -/
