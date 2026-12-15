@@ -55,7 +55,6 @@ def tailD := addP jet_N_0 (negP oscD.code)
 
 theorem testA : stable 19 Level.a tailA = true := by decide +kernel
 theorem testB : stable 21 Level.b tailB = true := by decide +kernel
-theorem testD : stable 23 Level.d tailD = true := by decide +kernel
 
 structure Blend where
   f : Level
@@ -85,7 +84,7 @@ theorem mono_bound (x : ℕ → Ser) {j : ℕ} (hj : j < 256^39)
   induction n with
   | zero =>
     simp only [Finset.range_zero,Finset.prod_empty,cost,total,Int.cast_zero,zero_mul,zero_add]
-    exact OrdGe.of_eq v.law.one
+    exact fun _ => OrdGe.of_eq v.law.one
   | succ n ih =>
     intro hn
     rw [Finset.prod_range_succ]

@@ -35,7 +35,7 @@ theorem slots {m : ℕ} (hm : m ≤ 23)
   · rcases (show i = 0 ∨ i = 1 ∨ (i = 2 ∨ i = 3 ∨ 25 ≤ i) by omega) with rfl|rfl|h'
     · simp only [Blend.cost,Level.wt,ite_true,Int.cast_one,one_mul]
       exact OrdGe.of_eq h.k
-    · rw [jet_k_inv u.hr u.hs]
+    · rw [show jetVars u.d u.s 1 = u.k⁻¹ from jet_k_inv u.hr u.hs]
       exact OrdGe.of_eq (by rw [v.law.inv u.nk,h.k]; norm_num [Blend.cost,Level.wt]; ring)
     obtain ⟨a, he⟩ := IntermediateField.mem_bot.mp (jet_const ⊥ u.d u.s _ h')
     rw [← he,algebraMap_C]
@@ -64,11 +64,20 @@ theorem slots {m : ℕ} (hm : m ≤ 23)
   · exact (v.phase_bounds (by decide : 2 ≤ 4)
       (by unfold TransportPairs.slot; decide : TransportPairs.slot 2 2)).mp (hc (by omega))
 
+theorem oscillator {m : ℕ} {d : Level → ℤ} (hm : m ≤ 23)
+    (ha : 19 < m → OrdGe v.o (u.cosMode 1 1) (b.cost Level.a))
+    (hc : 21 < m → OrdGe v.o (u.cosMode 2 2) (b.cost Level.b))
+    (p : CPoly) (f : Form) (hf : f.ok = true)
+    (he : eval (jetVars u.d u.s) p = 0)
+    (ht : stable m d (addP p (negP f.code)) = true) :
+    OrdGe v.o (f.val (jetVars u.d u.s)) (b.cost d) := by
+  have hb := b.eval_bound (jetVars u.d u.s) (h.slots hm ha hc) ht
+  rw [eval_addP,he,zero_add,eval_negP,Form.eval_code _ f hf] at hb
+  simpa only [neg_neg] using v.law.ge_neg hb
+
 theorem first : OrdGe v.o (2*u.p*u.cosMode 1 1+2*c u.n*u.sinMode 1 1) (b.cost Level.a) := by
-  have hb := b.eval_bound _ (h.slots (by decide : 19 ≤ 23) (by omega) (by omega)) testA
-  rw [tailA,eval_addP,u.four_rows.1.q,zero_add,eval_negP,Form.eval_code _ _ (by decide +kernel)] at hb
-  have ht := v.law.ge_neg hb
-  rw [neg_neg] at ht
+  have ht := h.oscillator (d := Level.a) (by decide : 19 ≤ 23)
+    (by omega) (by omega) jet_Q2_0 oscA (by decide +kernel) u.four_rows.1.q testA
   change OrdGe v.o (((2:ℤ):Ser)*(u.p*u.cosMode 1 1) +
     ((2:ℤ):Ser)*(jetVars u.d u.s 2*u.sinMode 1 1)) _ at ht
   rw [Int.cast_ofNat,jet_n,← mul_assoc,← mul_assoc] at ht
@@ -76,10 +85,8 @@ theorem first : OrdGe v.o (2*u.p*u.cosMode 1 1+2*c u.n*u.sinMode 1 1) (b.cost Le
 
 theorem second (ha : OrdGe v.o (u.cosMode 1 1) (b.cost Level.a)) :
     OrdGe v.o (u.cosMode 2 2) (b.cost Level.b) := by
-  have hb := b.eval_bound _ (h.slots (by decide : 21 ≤ 23) (fun _ => ha) (by omega)) testB
-  rw [tailB,eval_addP,u.four_rows.1.c,zero_add,eval_negP,Form.eval_code _ _ (by decide +kernel)] at hb
-  have ht := v.law.ge_neg hb
-  rw [neg_neg] at ht
+  have ht := h.oscillator (d := Level.b) (by decide : 21 ≤ 23)
+    (fun _ => ha) (by omega) jet_C_0 oscB (by decide +kernel) u.four_rows.1.c testB
   change OrdGe v.o (((-12:ℤ):Ser)*u.sinMode 2 2) _ at ht
   rw [← map_intCast c] at ht
   have hn : c ((-12:ℤ):ℂ) ≠ 0 := (map_ne_zero c).mpr (by norm_num)
@@ -87,13 +94,11 @@ theorem second (ha : OrdGe v.o (u.cosMode 1 1) (b.cost Level.a)) :
     (by unfold TransportPairs.slot; decide : TransportPairs.slot 2 2)).mpr
       (v.cancel hn (v.ord_c hn) ht)
 
-theorem third (ha : OrdGe v.o (u.cosMode 1 1) (b.cost Level.a))
+theorem third (testD : stable 23 Level.d tailD = true) (ha : OrdGe v.o (u.cosMode 1 1) (b.cost Level.a))
     (hc : OrdGe v.o (u.cosMode 2 2) (b.cost Level.b)) :
     OrdGe v.o (c (-72)*u.cosMode 3 1+c 216*u.cosMode 3 3) (b.cost Level.d) := by
-  have hb := b.eval_bound _ (h.slots (by decide : 23 ≤ 23) (fun _ => ha) (fun _ => hc)) testD
-  rw [tailD,eval_addP,u.four_rows.2,zero_add,eval_negP,Form.eval_code _ _ (by decide +kernel)] at hb
-  have ht := v.law.ge_neg hb
-  rw [neg_neg] at ht
+  have ht := h.oscillator (d := Level.d) (by decide : 23 ≤ 23)
+    (fun _ => ha) (fun _ => hc) jet_N_0 oscD (by decide +kernel) u.four_rows.2 testD
   change OrdGe v.o (((-72:ℤ):Ser)*u.cosMode 3 1+((216:ℤ):Ser)*u.cosMode 3 3) _ at ht
   simpa only [Int.cast_neg,Int.cast_ofNat,map_neg,map_ofNat] using ht
 

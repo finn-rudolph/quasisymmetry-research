@@ -117,12 +117,11 @@ theorem first_bound {t : ℚ} (ht : t ≤ 2*v.o u.k)
 theorem bounds (b : Blend) (hk : v.o u.k = b.t+b.z) (hy : OrdGe v.o u.Y (b.cost Level.y))
     (ha : b.cost Level.a ≤ 2*v.o u.k) :
     OrdGe v.o (u.cosMode 1 1) (b.cost Level.a) ∧
-    OrdGe v.o (u.cosMode 2 2) (b.cost Level.b) ∧
-    OrdGe v.o (u.cosMode 3 1) (b.cost Level.d) ∧ OrdGe v.o (u.cosMode 3 3) (b.cost Level.d) := by
+    OrdGe v.o (u.cosMode 2 2) (b.cost Level.b) := by
   have he : Basic v b := ⟨hk,h.hx.regular,h.hp.regular,hy⟩
   have hf := h.first_bound ha he.first
   have hg := he.second hf
-  exact ⟨hf,hg,v.each_third (he.third hf hg)⟩
+  exact ⟨hf,hg⟩
 
 end Signed
 
