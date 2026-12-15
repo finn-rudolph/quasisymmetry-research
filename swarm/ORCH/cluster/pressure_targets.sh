@@ -27,6 +27,10 @@ case "$lane:${revision:0:7}" in
     if ((failed)); then exit 3; fi
     targets=(QS.Proofs.ParticularPlaceZero)
     roots=(QS.PressurePlace.Orbit.{zero_slow,zero_one_sided}) ;;
+  X224:4e7bd58)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.AlgFastRowsModel)
+    roots=(QS.ParticularAlg.Fast.Rows.Code.{model,ric}) ;;
   X225:5483043)
     export LEAN_NUM_THREADS=1
     (cd .. && sha256sum --check --quiet swarm/X225/generated.txt)
