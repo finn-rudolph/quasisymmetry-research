@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Run by pressure_merged.sh in a private copy of the pressure package.
+# Each source archive contains the lane inputs from its own pinned revision.
+set -euo pipefail
+lane=$1
+revision=$2
+out=$3
+build_targets() {
+  local log="$out/$1.log"
+  echo "Building $*"
+  /usr/bin/time -f 'wall %e s, user %U s, system %S s, largest process RSS %M KiB' \
+    lake build "$@" >"$log" 2>&1 || { tail -60 "$log"; return 1; }
+  tail -2 "$log"
+}
+case "$lane:${revision:0:7}" in
+  X219:7013569)
+    export LEAN_NUM_THREADS=1
+    failed=0
+    for suffix in SlowH Highplus Highminus QuarticCheck; do
+      name=PlaceZeroSigned$suffix
+      cp "../swarm/X219/cluster/$name.lean" "QS/Proofs/$name.lean"
+      build_targets "QS.Proofs.$name" || failed=1
+    done
+    if ((failed)); then exit 3; fi
+    targets=(QS.Proofs.ParticularPlaceZero)
+    roots=(QS.PressurePlace.Orbit.{zero_slow,zero_one_sided}) ;;
+  X225:5483043)
+    export LEAN_NUM_THREADS=1
+    (cd .. && sha256sum --check --quiet swarm/X225/generated.txt)
+    build_targets QS.Proofs.QuarticRigidityHalfSplitOUTULData0
+    targets=(QS.Proofs.QuarticRigidity)
+    roots=(QS.Quartic.Ellipse.Half.{pu23_check,pv32_check,transferRemainder}) ;;
+  X227:be732a7)
+    build_targets QS.Proofs.TransverseEndFastGlobal QS.Proofs.TransverseEndForceLast
+    targets=(QS.Proofs.TransverseInvTests)
+    roots=(QS.RankTransverse.V.Path.{zero_bounds,bounded_decay,fast_test,linear_test,lift_test}) ;;
+  X241:98c73e7)
+    targets=(QS.Lib.ClockEndBalanceStationaryLarge)
+    roots=(QS.ClockCurve.Curve.Rates.Stationary.{third_growth,third_leading}) ;;
+  *) echo "Unregistered target revision $lane $revision" >&2; exit 2 ;;
+esac
+build_targets "${targets[@]}"
+mkdir -p scratch
+# The top-level theorem may still depend on other lanes. Inspect these roots directly.
+{
+  echo module
+  printf 'import %s\n' "${targets[@]}"
+  if [[ $lane == X225 ]]; then
+    echo 'import QS.Proofs.QuarticRigidityHalfPU23'
+    echo 'import QS.Proofs.QuarticRigidityHalfPV32'
+    echo 'import QS.Proofs.QuarticRigidityHalfBasisC52'
+  fi
+  printf '#print axioms %s\n' "${roots[@]}"
+} >scratch/TargetAxioms.lean
+lake lean scratch/TargetAxioms.lean | tee "$out/axioms.log"
+if grep -q 'sorryAx' "$out/axioms.log"; then exit 1; fi
+for root in "${roots[@]}"; do grep -Fq "'$root'" "$out/axioms.log"; done
+echo "Target checks $lane $revision passed."

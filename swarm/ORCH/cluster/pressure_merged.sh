@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # From the cluster checkout, via shell_job.sbatch. Take a private git archive
 # of the indicated revision, including lean-pressure and both lean/check files.
+# For an individual lane, add "targets" and include its inputs in the archive.
 set -euo pipefail
+repo=$PWD
 [[ ${1:-} =~ ^(M|X)[0-9]+$ && ${2:-} =~ ^[0-9a-f]{7,40}$ ]]
 test -n "${SLURM_JOB_ID:-}"
 input=$PWD/../in/ORCH-$1-$2
@@ -10,9 +12,15 @@ cache_root=$PWD/../out/ORCH/checkX190
 cache=$cache_root/run-$cache_job-0/project/lean-pressure
 grep -Fqx "Integrated check X190 e24390a8445dc273042534fe5c982b09494e696e passed." "$cache_root/slurm-$cache_job.out"
 grep -qx '  PASS' "$cache/../../check.log"
-out=$PWD/../out/ORCH/check$1/run-$SLURM_JOB_ID-${SLURM_RESTART_COUNT:-0}
+case ${3:-audit} in
+  audit) job=ORCH/check$1 ;;
+  targets) job=ORCH/targets$1
+           if [[ $1 == X241 ]]; then job=X241/third; fi ;;
+  *) exit 2 ;;
+esac
+out=$repo/../out/$job/run-$SLURM_JOB_ID-${SLURM_RESTART_COUNT:-0}
 mkdir "$out"
-echo "Integrated check $1 $2, attempt $(basename "$out")"
+echo "$job $2, attempt $(basename "$out")"
 cd "$out"
 test "$(git get-tar-commit-id <"$input.tar")" = "$2"
 mkdir project
@@ -26,6 +34,9 @@ cp -a "$cache/.lake/build" .lake/
 export PATH="$HOME/.elan/bin:$PATH" LEAN_NUM_THREADS="${SLURM_CPUS_PER_TASK:-4}"
 lean --version
 echo "Project cache $cache_job, $LEAN_NUM_THREADS threads, address limit (KiB) $(ulimit -v)"
+if [[ ${3:-audit} == targets ]]; then
+  exec bash "$repo/swarm/ORCH/cluster/pressure_targets.sh" "$1" "$2" "$out"
+fi
 rc=0
 /usr/bin/time -f 'check wall %e s, user %U s, system %S s, largest process RSS %M KiB' ./check.sh >"$out/check.log" 2>&1 || rc=$?
 cat "$out/check.log"

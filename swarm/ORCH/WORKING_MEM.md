@@ -78,10 +78,13 @@ Read in separate calls so no file is truncated.
   X250 surveys the existing proof. User, 13:30. Assign promising
   simplifications to Astra xhigh implementation agents as slots open.
   Act on early actionable findings, track in LANES and referee. Preserve
-  the frozen statements and verify each replacement on the same target. Use the cluster for large ordinary builds
-  with matching private caches and reuse verified outputs. Only optimize
+  the frozen statements and verify each replacement on the same target.
+  Use the cluster for large ordinary builds with matching private caches
+  and reuse verified outputs. Only optimize
   a measured bottleneck that matters for verification. See X134/result.
   X219, X225, X227 and X241 queued in JOBS during maintenance, no SUB yet.
+  Use pressure_merged.sh <ID> <full revision> targets per HOWTO.
+  Driver dispatch and manifest tested with fake Lake only.
 
 - When the cluster returns after maintenance, launch X240, Astra xhigh,
   on the split versus unsplit time and peak memory of the X209
@@ -712,6 +715,9 @@ Read in separate calls so no file is truncated.
 - Reserve X251 only for the shared certificate if X239 requires it.
   Read X250's suggestions, X213/REVIEW, X223/REVIEW and X226/REVIEW
   before launch. Never launch three versions for 13, 20 and 27.
+  X250 at 0b1aac0 suggests a weighted cut and direct descent.
+  Assigned to X239 at 13:32 via INBOX. Treat as a proposal, including
+  the 1368 minor size, pending proof. X250 continues the survey.
 
 - X239 started 2026-12-15 13:29 EST. Astra xhigh, 0-1, 5 GB, 5 h, worktree. the geometric classification of projective directions. Prove the passage from the section to the cone in 27 and isolate any common calculation for 13 and 20.
 
