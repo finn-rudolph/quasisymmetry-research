@@ -1,0 +1,2 @@
+STATUS 21:14 | now: degree calculus for companion 19 | since last: read disk proofs, reviewed RankDisk library and built dependencies | next: terminal variation, increments, reconstruction
+Work in lean-pressure on X198. RadialTransport.proof supplies the split and force. Reuse RankDisk.Close, HighOrder, jetPoly, JetEq and the Frenet frame. Derive the terminal variation from the curl to avoid any commutation of axial derivatives on arbitrary functions. Separate physical and abstract smooth data as required. No GAP found.
