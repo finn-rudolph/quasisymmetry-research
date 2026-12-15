@@ -719,6 +719,8 @@ Read in separate calls so no file is truncated.
 
 - X239 started 2026-12-15 13:29 EST. Astra xhigh, 0-1, 5 GB, 5 h, worktree. the geometric classification of projective directions. Prove the passage from the section to the cone in 27 and isolate any common calculation for 13 and 20.
 
+- X251 started 2026-12-15 13:37 EST. Astra xhigh, 2-3, 5 GB, 5 h, worktree. the weighted section for three projective arguments. Implement X250’s smaller calculation for X239 and statements 13, 20 and 27.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a

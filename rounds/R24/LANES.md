@@ -78,8 +78,6 @@ X245 reserved for [The two final harmonic filters (25)](../../swarm/X245/BRIEF.m
 
 X246 reserved for [Two rational-function obstructions on the clock curve (25)](../../swarm/X246/BRIEF.md), Astra xhigh, after X211.
 
-X251 reserved for a shared certificate for 13, 20 and 27, only if [X239](../../swarm/X239/BRIEF.md) needs it after mathematical simplification. Wait for the precise lemma and consult X250 first.
-
 Next free IDs: M262 (Claude, on hold), X252 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
@@ -226,3 +224,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X247 | the vertical control and moving transverse arc | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 13:23, 5 h | ENDED. Integration pending. [Witness 13 proved](../../swarm/X247/result.md). Astra 9,403,261 tokens. |
 | X250 | mathematical simplifications in the pressure proof | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-15 13:26, 5 h | RUNNING. [Brief](../../swarm/X250/BRIEF.md). Survey all branches and rank opportunities for shorter arguments. Read-only Lean review. |
 | X239 | the geometric classification of projective directions | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 13:29, 5 h | RUNNING. [Brief](../../swarm/X239/BRIEF.md). Prove the passage from the section to the cone in 27 and isolate any common calculation for 13 and 20. |
+| X251 | the weighted section for three projective arguments | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 13:37, 5 h | RUNNING. [Brief](../../swarm/X251/BRIEF.md). Implement X250’s smaller calculation for X239 and statements 13, 20 and 27. |
