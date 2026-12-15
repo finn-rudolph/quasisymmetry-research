@@ -86,8 +86,6 @@ X247 reserved for [Physical vertical control and moving transverse arc (13)](../
 
 X248 reserved for [The radial example and the local travelling wave (15)](../../swarm/X248/BRIEF.md), Astra xhigh, after X231.
 
-X249 reserved for [Reflected rank one examples under scaling (16)](../../swarm/X249/BRIEF.md), Astra xhigh, after X231.
-
 Next free IDs: M262 (Claude, on hold), X250 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
@@ -228,3 +226,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X219 | signed limits at zero curvature | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-15 11:14, 5 h | RUNNING. [Brief](../../swarm/X219/BRIEF.md). Prove the two local zero-curvature comparisons of 21. |
 | X232 | the mixed equilibrium at the quartic threshold | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 11:24, 5 h | ENDED. Integration pending. [Witness 14 proved](../../swarm/X232/result.md). Astra 28,471,750 tokens. |
 | X233 | both signs of the definite primitive | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 12:42, 5 h | RUNNING. [Brief](../../swarm/X233/BRIEF.md). Prove the example for 17 using the varying pressure reflection. |
+| X249 | reflected rank one examples and scaling | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 12:52, 5 h | RUNNING. [Brief](../../swarm/X249/BRIEF.md). Check the rescaled controls of 16 and the negative signature. |

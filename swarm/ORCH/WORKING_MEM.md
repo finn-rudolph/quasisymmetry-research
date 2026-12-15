@@ -671,6 +671,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X233 started 2026-12-15 12:42 EST. Astra xhigh, 0-1, 5 GB, 5 h, worktree. both signs of the definite primitive. Prove the example for 17 using the varying pressure reflection.
 
+- X249 started 2026-12-15 12:52 EST. Astra xhigh, 2-3, 5 GB, 5 h, worktree. reflected rank one examples and scaling. Check the rescaled controls of 16 and the negative signature.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
