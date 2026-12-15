@@ -27,3 +27,20 @@ module and the work of other lanes untouched. State precisely what each
 remaining open lemma needs and how it is used. Report any mathematical
 issue promptly. Run `swarm/sw lean-pressure X249 check.sh`, commit named
 files and use `swarm/sw sync X249` for the lane files.
+
+## Setup
+
+Astra xhigh, 2-3, 5 GB, worktree `~/Code/mhd_wt/X249`. Time limit
+5 hours from 2026-12-15 12:52 EST.
+
+Prefer lean-pressure/QS/Data/ for any new bulky generated output. Include
+register rows for new Data files and coordinate them with ORCH. Keep
+the mathematical steps in Proofs. Avoid moving existing files in this lane.
+Use incremental checks only on the workstation. Work on the conceptual
+proof and certificates that naturally fit. Do no memory engineering for
+local limits. For larger builds preserve sources and exact commands,
+commit your work, request a cluster run and return PAUSED if blocked.
+Use judgment around 64 GB peak memory on the cluster. If a large peak
+looks hard to reduce, alert ORCH before investing hours. Keep code simple.
+Any extra complexity for speed needs a measured gain that justifies it.
+Defer substantial optimization until the complete proof is profiled.
