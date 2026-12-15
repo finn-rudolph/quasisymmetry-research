@@ -131,4 +131,61 @@ theorem ZeroJoinSetting.defect_eq_zero_on_leaf
   have := nonpos_of_mul_nonpos_left hb hpos
   exact abs_eq_zero.1 (le_antisymm (by linarith [this]) (abs_nonneg _))
 
+/-- **Replacing the coefficients by a reference costs quadratic errors** (X155 §1: "Replacing
+coefficients in the strain equations for `v` by a rotational reference determined by the
+solution itself costs quadratic errors"). For any field `B_*` and scalar `ψ`,
+`|(𝓛_v g)(B_*, w) + h dψ(w)| ≤ (2 |Dv| |B - B_*| + |h| |∇Ψ - ∇ψ|) |w|`. -/
+theorem ZeroJoinSetting.strain_reference_error
+    (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀) {Bs : E3 → E3} {ψ : E3 → ℝ} :
+    ∀ x ∈ V, ∀ w : E3,
+      |inner ℝ (fderiv ℝ (K - rotationField o e) x (Bs x)) w +
+          inner ℝ (Bs x) (fderiv ℝ (K - rotationField o e) x w) +
+          currentDefect B Φ x * fderiv ℝ ψ x w| ≤
+        (2 * ‖fderiv ℝ (K - rotationField o e) x‖ * ‖B x - Bs x‖ +
+          |currentDefect B Φ x| * ‖gradient Ψ x - gradient ψ x‖) * ‖w‖ := by
+  intro x hx w
+  set L := fderiv ℝ (K - rotationField o e) x
+  set c := currentDefect B Φ x
+  have hs : inner ℝ (L (B x)) w + inner ℝ (B x) (L w) = -c * fderiv ℝ Ψ x w :=
+    h.strain_eq x hx w
+  have key : inner ℝ (L (Bs x)) w + inner ℝ (Bs x) (L w) + c * fderiv ℝ ψ x w =
+      -(inner ℝ (L (B x - Bs x)) w + inner ℝ (B x - Bs x) (L w)) -
+        c * inner ℝ (gradient Ψ x - gradient ψ x) w := by
+    rw [fderiv_eq_inner_gradient] at hs ⊢
+    rw [map_sub, inner_sub_left, inner_sub_left, inner_sub_left]
+    linear_combination hs
+  rw [key]
+  have h1 : |inner ℝ (L (B x - Bs x)) w| ≤ ‖L‖ * ‖B x - Bs x‖ * ‖w‖ :=
+    (abs_real_inner_le_norm _ _).trans
+      (mul_le_mul_of_nonneg_right (L.le_opNorm _) (norm_nonneg _))
+  have h2 : |inner ℝ (B x - Bs x) (L w)| ≤ ‖B x - Bs x‖ * (‖L‖ * ‖w‖) :=
+    (abs_real_inner_le_norm _ _).trans
+      (mul_le_mul_of_nonneg_left (L.le_opNorm _) (norm_nonneg _))
+  have h3 : |c * inner ℝ (gradient Ψ x - gradient ψ x) w| ≤
+      |c| * (‖gradient Ψ x - gradient ψ x‖ * ‖w‖) := by
+    rw [abs_mul]
+    exact mul_le_mul_of_nonneg_left (abs_real_inner_le_norm _ _) (abs_nonneg _)
+  calc |-(inner ℝ (L (B x - Bs x)) w + inner ℝ (B x - Bs x) (L w)) -
+          c * inner ℝ (gradient Ψ x - gradient ψ x) w|
+      ≤ |inner ℝ (L (B x - Bs x)) w| + |inner ℝ (B x - Bs x) (L w)| +
+          |c * inner ℝ (gradient Ψ x - gradient ψ x) w| := by
+        have a1 := abs_le.1 (le_refl |inner ℝ (L (B x - Bs x)) w|)
+        have a2 := abs_le.1 (le_refl |inner ℝ (B x - Bs x) (L w)|)
+        have a3 := abs_le.1 (le_refl |c * inner ℝ (gradient Ψ x - gradient ψ x) w|)
+        rw [abs_le]
+        constructor <;> linarith [a1.1, a1.2, a2.1, a2.2, a3.1, a3.2]
+    _ ≤ ‖L‖ * ‖B x - Bs x‖ * ‖w‖ + ‖B x - Bs x‖ * (‖L‖ * ‖w‖) +
+          |c| * (‖gradient Ψ x - gradient ψ x‖ * ‖w‖) := add_le_add (add_le_add h1 h2) h3
+    _ = (2 * ‖L‖ * ‖B x - Bs x‖ + |c| * ‖gradient Ψ x - gradient ψ x‖) * ‖w‖ := by ring
+
+/-- **Reconstruction of the field** (X155 §1: "`B = (K × ∇Ψ + A(Ψ) K)/|K|²`"):
+`|K|² B = K × ∇Ψ + A K` on `V`. -/
+theorem ZeroJoinSetting.field_reconstruction
+    (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀) :
+    ∀ x ∈ V, ‖K x‖ ^ 2 • B x = cross (K x) (gradient Ψ x) + A (s x) • K x := by
+  intro x hx
+  rw [h.action.primitive.gradient_eq x hx, cross_cross_eq, ← h.action.pairing x hx,
+    angularPairing, real_inner_self_eq_norm_sq, real_inner_comm]
+  abel
+
 end QS
