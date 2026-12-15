@@ -189,6 +189,29 @@ theorem AtPole.{m} (h : AtPole z E A B) :
     v+=simp(dto+(['h.dB'] if m!='p2' else []))
     return v+lc(cf)
 
+# Avoid type-class inference across large theorem statements.
+def hom_args(k):
+    return ['Jet.wt'+k]+['Jet.wt'+k+'_'+str(i//22) for i in range(0,len(rows[k]),22)]
+
+def typed_homogeneous(k):
+    terms=[]
+    w=wt(k[0])
+    for m,c in rows[k].terms():
+        extra=w-sum(weight(n)*d for n,d in zip(r.names,m))
+        term=poly(r,r.ctx.from_dict({m:c}),scaled_key)
+        if extra:term='E'+(' ^ '+str(extra) if extra>1 else '')+' * ('+term+')'
+        terms.append(term)
+    main,*pieces=hom_args(k)
+    body=''
+    for i,t in enumerate(pieces):
+        body+=f'def {t} (z : Jet F) (E A : F) : F :=\n    '+balanced(terms[22*i:22*i+22])+'\n\n'
+    body+=f'def {main} (z : Jet F) (E A : F) : F :=\n    '+balanced([p+' z E A' for p in pieces])+'\n\n'
+    return body+f'''set_option maxRecDepth 8192 in
+set_option maxHeartbeats 8000000 in -- homogenize each jet by its differential weight
+theorem AtPole.hom_{k} (h : AtPole z E A B) :
+    {main} z E A = E ^ {w} * z.{k} := by
+  rw [← h.a]
+'''+simp(unfold(k)+hom_args(k))+'  ring\n\n'
 def solve(k):
     n=k[0]
     w=wt(n)
@@ -202,13 +225,14 @@ def solve(k):
         define=''
     c,cf=pc1(k+'fix',rhs-f)
     mul=str(den[n])+(' * z.K' if k=='M' else '')
-    body=homogeneous(k)+define+c
+    body=(homogeneous(k) if k=='C' else typed_homogeneous(k))+define+c
     body+=f'''set_option maxRecDepth 8192 in
 set_option maxHeartbeats 16000000 in -- substitute the five scaled jets into the corrected row
 theorem AtPole.val_{k} (h : AtPole z E A B) :
     pole{k} z.params E A B = {mul} * (E ^ {w} * z.{k}) := by
   have hx := h.hom_{k}
 '''
+    if k!='C':body+=simp(hom_args(k),more=' at hx')
     body+=subst_at(k)
     if k=="Ng0":body+=simp(exp("scaledp5")+exp("scaledt5")+["Jet.params"],more=" at hx")
     body+=simp(exp('pole'+k)+['Jet.params'])

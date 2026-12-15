@@ -1,4 +1,6 @@
-STATUS 00:26 | now: checking pole substitutions | since last: fifth derivatives and C checked, nonresonant finite poles excluded, algebraicity reduced to G and X | next: finish Scale equations and remaining resonant comparisons
+STATUS 01:15 | now: constant pole N groups | since last: Lean verified M both derivatives and Ng0 | next: remaining groups and moving proof build with ORCH flock, project check
+
+The M and Ng substitutions use separately typed blocks for elaboration. M timed out with the single giant left side, then passed with these blocks. See /tmp/X204-c9.log. C9 began before the 01:15 INBOX request for flock. All further Lean commands use LEAN_NUM_THREADS=1 SW_MEM_GB=4 SW_TIMEOUT=3600 flock swarm/.state/pressure-slot-1.lock swarm/sw lean-pressure X204 ... from this worktree.
 
 Scale4 passed and the large fifth jets passed in pieces after a memory failure on the full calculation. See /tmp/X204-c8.log. Conic, PlaceData, Falling, Dominant, Unit, Drift pass. Next run lake build QS.Proofs.TransverseInvSmall QS.Proofs.TransverseInvDecay QS.Proofs.TransverseInvBranches and then QS.Proofs.TransverseInvTerminal. Moving depends on the remaining place lemmas in Tests and Path. Time limit remains 03:09.
 

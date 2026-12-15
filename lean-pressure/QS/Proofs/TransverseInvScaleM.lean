@@ -27,141 +27,233 @@ variable {F : Type*} [Field F] [CharZero F] [Algebra ℝ F] {z : Jet F}
 
 variable {R : Type*} [Field R] [CharZero R] {E A B : F}
 
+def Jet.wtM_0 (z : Jet F) (E A : F) : F :=
+    (((E ^ 3 * ((3/4) * z.K * A ^ 3 * algebraMap ℝ F (z.c.e) * algebraMap ℝ F (z.c.j)) + E ^ 3 * ((-3) * z.K * A ^ 3 * algebraMap ℝ F (z.c.higher 1 3))
+      + E ^ 4 * ((3/4) * z.K * A ^ 2 * algebraMap ℝ F (z.c.e) ^ 2) + E ^ 4 * ((-5/4) * z.K * A ^ 2 * algebraMap ℝ F (z.c.e)) + E ^ 4 * ((-3) * z.K * A ^ 2 * algebraMap ℝ F (z.c.higher 2 2)))
+      + (E ^ 4 * (z.K * A ^ 2) + E ^ 4 * ((3/2) * z.K * A * algebraMap ℝ F (z.c.e) * (E * z.p)) + E ^ 4 * ((-2) * z.K * A * (E * z.p))
+      + E ^ 6 * (6 * z.K * algebraMap ℝ F (z.c.higher 4 0)) + E ^ 4 * (3 * z.K * (E * z.p) ^ 2) + E ^ 4 * ((412/3) * z.r ^ 5 * (E * z.p) ^ 2)))
+      + ((E ^ 4 * ((412/3) * z.r ^ 5 * (E * z.T) ^ 2) + E ^ 5 * ((26/3) * z.r ^ 4 * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.T))
+      + E ^ 4 * ((-232) * z.r ^ 4 * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 2) + E ^ 4 * ((-232) * z.r ^ 4 * algebraMap ℝ F (z.c.I) * (E * z.T) ^ 2) + E ^ 4 * ((-14) * z.r ^ 4 * algebraMap ℝ F (z.c.P) * (E * z.p) ^ 2))
+      + (E ^ 4 * ((-14) * z.r ^ 4 * algebraMap ℝ F (z.c.P) * (E * z.T) ^ 2) + E ^ 6 * ((-35/12) * z.r ^ 4 * algebraMap ℝ F (z.c.e)) + E ^ 5 * ((-26/3) * z.r ^ 4 * algebraMap ℝ F (z.c.j) * (E * z.p))
+      + E ^ 3 * ((-1418/3) * z.r ^ 4 * (E * z.p) ^ 2 * (E * z.T)) + E ^ 3 * ((-284/3) * z.r ^ 4 * (E * z.p) * (E ^ 2 * z.D (z.T))) + E ^ 3 * ((284/3) * z.r ^ 4 * (E ^ 2 * z.D (z.p)) * (E * z.T)))))
+
+def Jet.wtM_1 (z : Jet F) (E A : F) : F :=
+    (((E ^ 3 * ((-1418/3) * z.r ^ 4 * (E * z.T) ^ 3) + E ^ 6 * ((35/6) * z.r ^ 4)
+      + E ^ 2 * (106 * z.r ^ 3 * A ^ 2 * (E * z.p) ^ 2) + E ^ 2 * (106 * z.r ^ 3 * A ^ 2 * (E * z.T) ^ 2) + E ^ 4 * ((-88/3) * z.r ^ 3 * A * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p)))
+      + (E ^ 4 * ((-88/3) * z.r ^ 3 * A * algebraMap ℝ F (z.c.j) * (E * z.T)) + E ^ 2 * ((-1948/3) * z.r ^ 3 * A * (E * z.p) ^ 3) + E ^ 2 * ((-128/3) * z.r ^ 3 * A * (E * z.p) * (E ^ 2 * z.D (z.p)))
+      + E ^ 2 * ((-1948/3) * z.r ^ 3 * A * (E * z.p) * (E * z.T) ^ 2) + E ^ 2 * ((-128/3) * z.r ^ 3 * A * (E * z.T) * (E ^ 2 * z.D (z.T))) + E ^ 6 * (z.r ^ 3 * algebraMap ℝ F (z.c.I) ^ 4)))
+      + ((E ^ 5 * ((-76/3) * z.r ^ 3 * algebraMap ℝ F (z.c.I) ^ 3 * (E * z.T)) + E ^ 5 * ((-7) * z.r ^ 3 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P) * (E * z.T))
+      + E ^ 4 * ((530/3) * z.r ^ 3 * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p) ^ 2) + E ^ 4 * ((-17) * z.r ^ 3 * algebraMap ℝ F (z.c.I) ^ 2 * (E ^ 2 * z.D (z.p))) + E ^ 4 * ((370/3) * z.r ^ 3 * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.T) ^ 2))
+      + (E ^ 4 * (18 * z.r ^ 3 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E * z.p) ^ 2) + E ^ 4 * (18 * z.r ^ 3 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E * z.T) ^ 2) + E ^ 6 * ((47/6) * z.r ^ 3 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e))
+      + E ^ 5 * ((76/3) * z.r ^ 3 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * (E * z.p)) + E ^ 3 * ((1700/3) * z.r ^ 3 * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 2 * (E * z.T)) + E ^ 3 * ((316/3) * z.r ^ 3 * algebraMap ℝ F (z.c.I) * (E * z.p) * (E ^ 2 * z.D (z.T))))))
+
+def Jet.wtM_2 (z : Jet F) (E A : F) : F :=
+    (((E ^ 3 * ((-316/3) * z.r ^ 3 * algebraMap ℝ F (z.c.I) * (E ^ 2 * z.D (z.p)) * (E * z.T)) + E ^ 3 * ((1700/3) * z.r ^ 3 * algebraMap ℝ F (z.c.I) * (E * z.T) ^ 3)
+      + E ^ 6 * ((-15/2) * z.r ^ 3 * algebraMap ℝ F (z.c.I)) + E ^ 6 * ((21/4) * z.r ^ 3 * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e)) + E ^ 5 * (7 * z.r ^ 3 * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.j) * (E * z.p)))
+      + (E ^ 3 * (37 * z.r ^ 3 * algebraMap ℝ F (z.c.P) * (E * z.p) ^ 2 * (E * z.T)) + E ^ 3 * (7 * z.r ^ 3 * algebraMap ℝ F (z.c.P) * (E * z.p) * (E ^ 2 * z.D (z.T))) + E ^ 3 * ((-7) * z.r ^ 3 * algebraMap ℝ F (z.c.P) * (E ^ 2 * z.D (z.p)) * (E * z.T))
+      + E ^ 3 * (37 * z.r ^ 3 * algebraMap ℝ F (z.c.P) * (E * z.T) ^ 3) + E ^ 6 * ((35/12) * z.r ^ 3 * algebraMap ℝ F (z.c.P)) + E ^ 5 * ((83/2) * z.r ^ 3 * algebraMap ℝ F (z.c.e) * (E * z.T))))
+      + ((E ^ 6 * ((11/4) * z.r ^ 3 * algebraMap ℝ F (z.c.j) ^ 2) + E ^ 4 * ((160/3) * z.r ^ 3 * algebraMap ℝ F (z.c.j) * (E * z.p) * (E * z.T))
+      + E ^ 4 * ((-17) * z.r ^ 3 * algebraMap ℝ F (z.c.j) * (E ^ 2 * z.D (z.T))) + E ^ 6 * ((-42) * z.r ^ 3 * algebraMap ℝ F (z.c.higher 0 4)) + E ^ 2 * (485 * z.r ^ 3 * (E * z.p) ^ 4))
+      + (E ^ 2 * ((-1031/3) * z.r ^ 3 * (E * z.p) ^ 2 * (E ^ 2 * z.D (z.p))) + E ^ 2 * (998 * z.r ^ 3 * (E * z.p) ^ 2 * (E * z.T) ^ 2) + E ^ 2 * ((-59/3) * z.r ^ 3 * (E * z.p) * (E ^ 3 * z.D (z.D (z.p))))
+      + E ^ 2 * ((-334/3) * z.r ^ 3 * (E * z.p) * (E * z.T) * (E ^ 2 * z.D (z.T))) + E ^ 2 * ((16/3) * z.r ^ 3 * (E ^ 2 * z.D (z.p)) ^ 2) + E ^ 2 * ((-697/3) * z.r ^ 3 * (E ^ 2 * z.D (z.p)) * (E * z.T) ^ 2))))
+
+def Jet.wtM_3 (z : Jet F) (E A : F) : F :=
+    (((E ^ 2 * (513 * z.r ^ 3 * (E * z.T) ^ 4) + E ^ 2 * ((-59/3) * z.r ^ 3 * (E * z.T) * (E ^ 3 * z.D (z.D (z.T))))
+      + E ^ 5 * ((-389/3) * z.r ^ 3 * (E * z.T)) + E ^ 2 * ((16/3) * z.r ^ 3 * (E ^ 2 * z.D (z.T)) ^ 2) + E ^ 3 * (53 * z.r ^ 2 * A ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.T)))
+      + (E ^ 2 * (10 * z.r ^ 2 * A ^ 2 * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 2) + E ^ 2 * (10 * z.r ^ 2 * A ^ 2 * algebraMap ℝ F (z.c.I) * (E * z.T) ^ 2) + E ^ 4 * ((-35/12) * z.r ^ 2 * A ^ 2 * algebraMap ℝ F (z.c.e))
+      + E ^ 3 * ((-53) * z.r ^ 2 * A ^ 2 * algebraMap ℝ F (z.c.j) * (E * z.p)) + E * (17 * z.r ^ 2 * A ^ 2 * (E * z.p) ^ 2 * (E * z.T)) + E * ((-91) * z.r ^ 2 * A ^ 2 * (E * z.p) * (E ^ 2 * z.D (z.T)))))
+      + ((E * (91 * z.r ^ 2 * A ^ 2 * (E ^ 2 * z.D (z.p)) * (E * z.T)) + E * (17 * z.r ^ 2 * A ^ 2 * (E * z.T) ^ 3)
+      + E ^ 4 * ((35/6) * z.r ^ 2 * A ^ 2) + E ^ 4 * ((-52/3) * z.r ^ 2 * A * algebraMap ℝ F (z.c.I) ^ 3 * (E * z.p)) + E ^ 4 * ((-7) * z.r ^ 2 * A * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P) * (E * z.p)))
+      + (E ^ 3 * ((-152/3) * z.r ^ 2 * A * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p) * (E * z.T)) + E ^ 3 * (28 * z.r ^ 2 * A * algebraMap ℝ F (z.c.I) ^ 2 * (E ^ 2 * z.D (z.T))) + E ^ 4 * ((-52/3) * z.r ^ 2 * A * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * (E * z.T))
+      + E ^ 2 * (304 * z.r ^ 2 * A * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 3) + E ^ 2 * ((208/3) * z.r ^ 2 * A * algebraMap ℝ F (z.c.I) * (E * z.p) * (E ^ 2 * z.D (z.p))) + E ^ 2 * (304 * z.r ^ 2 * A * algebraMap ℝ F (z.c.I) * (E * z.p) * (E * z.T) ^ 2))))
+
+def Jet.wtM_4 (z : Jet F) (E A : F) : F :=
+    (((E ^ 2 * ((208/3) * z.r ^ 2 * A * algebraMap ℝ F (z.c.I) * (E * z.T) * (E ^ 2 * z.D (z.T))) + E ^ 4 * ((-7) * z.r ^ 2 * A * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.j) * (E * z.T))
+      + E ^ 2 * (7 * z.r ^ 2 * A * algebraMap ℝ F (z.c.P) * (E * z.p) ^ 3) + E ^ 2 * (7 * z.r ^ 2 * A * algebraMap ℝ F (z.c.P) * (E * z.p) * (E ^ 2 * z.D (z.p))) + E ^ 2 * (7 * z.r ^ 2 * A * algebraMap ℝ F (z.c.P) * (E * z.p) * (E * z.T) ^ 2))
+      + (E ^ 2 * (7 * z.r ^ 2 * A * algebraMap ℝ F (z.c.P) * (E * z.T) * (E ^ 2 * z.D (z.T))) + E ^ 4 * ((-49/6) * z.r ^ 2 * A * algebraMap ℝ F (z.c.e) * (E * z.p)) + E ^ 3 * ((160/3) * z.r ^ 2 * A * algebraMap ℝ F (z.c.j) * (E * z.p) ^ 2)
+      + E ^ 3 * ((-28) * z.r ^ 2 * A * algebraMap ℝ F (z.c.j) * (E ^ 2 * z.D (z.p))) + E ^ 3 * ((8/3) * z.r ^ 2 * A * algebraMap ℝ F (z.c.j) * (E * z.T) ^ 2) + E * ((1612/3) * z.r ^ 2 * A * (E * z.p) ^ 3 * (E * z.T))))
+      + ((E * ((562/3) * z.r ^ 2 * A * (E * z.p) ^ 2 * (E ^ 2 * z.D (z.T))) + E * ((-236) * z.r ^ 2 * A * (E * z.p) * (E ^ 2 * z.D (z.p)) * (E * z.T))
+      + E * ((1612/3) * z.r ^ 2 * A * (E * z.p) * (E * z.T) ^ 3) + E * ((-36) * z.r ^ 2 * A * (E * z.p) * (E ^ 3 * z.D (z.D (z.T)))) + E ^ 4 * ((-47/3) * z.r ^ 2 * A * (E * z.p)))
+      + (E * (36 * z.r ^ 2 * A * (E ^ 3 * z.D (z.D (z.p))) * (E * z.T)) + E * ((-146/3) * z.r ^ 2 * A * (E * z.T) ^ 2 * (E ^ 2 * z.D (z.T))) + E ^ 5 * (6 * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 4 * (E * z.T))
+      + E ^ 5 * (2 * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 3 * algebraMap ℝ F (z.c.P) * (E * z.T)) + E ^ 4 * ((-36) * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 3 * (E * z.p) ^ 2) + E ^ 4 * (4 * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 3 * (E ^ 2 * z.D (z.p))))))
+
+def Jet.wtM_5 (z : Jet F) (E A : F) : F :=
+    (((E ^ 4 * ((-4) * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P) * (E * z.p) ^ 2) + E ^ 4 * (4 * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P) * (E * z.T) ^ 2)
+      + E ^ 6 * ((7/2) * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.e)) + E ^ 5 * ((-7) * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.j) * (E * z.p)) + E ^ 3 * ((-168) * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p) ^ 2 * (E * z.T)))
+      + (E ^ 3 * ((-48) * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p) * (E ^ 2 * z.D (z.T))) + E ^ 3 * (38 * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * (E ^ 2 * z.D (z.p)) * (E * z.T)) + E ^ 3 * ((-156) * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.T) ^ 3)
+      + E ^ 3 * (2 * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * (E ^ 3 * z.D (z.D (z.T)))) + E ^ 6 * ((-76/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2) + E ^ 6 * ((-3/2) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e))))
+      + ((E ^ 5 * ((-2) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.j) * (E * z.p)) + E ^ 3 * ((-22) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E * z.p) ^ 2 * (E * z.T))
+      + E ^ 3 * ((-2) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E * z.p) * (E ^ 2 * z.D (z.T))) + E ^ 3 * (2 * z.r ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E ^ 2 * z.D (z.p)) * (E * z.T)) + E ^ 3 * ((-22) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E * z.T) ^ 3))
+      + (E ^ 6 * ((-13/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P)) + E ^ 5 * ((-127/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * (E * z.T)) + E ^ 6 * ((-1/2) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) ^ 2)
+      + E ^ 4 * ((-36) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * (E * z.p) * (E * z.T)) + E ^ 4 * (4 * z.r ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * (E ^ 2 * z.D (z.T))) + E ^ 6 * (12 * z.r ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.higher 0 4)))))
+
+def Jet.wtM_6 (z : Jet F) (E A : F) : F :=
+    (((E ^ 2 * ((-236) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 4) + E ^ 2 * ((1048/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 2 * (E ^ 2 * z.D (z.p)))
+      + E ^ 2 * ((-572) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 2 * (E * z.T) ^ 2) + E ^ 2 * ((-116/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * (E * z.p) * (E ^ 3 * z.D (z.D (z.p)))) + E ^ 2 * ((604/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * (E * z.p) * (E * z.T) * (E ^ 2 * z.D (z.T))))
+      + (E ^ 2 * ((-152/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * (E ^ 2 * z.D (z.p)) ^ 2) + E ^ 2 * (148 * z.r ^ 2 * algebraMap ℝ F (z.c.I) * (E ^ 2 * z.D (z.p)) * (E * z.T) ^ 2) + E ^ 2 * ((-336) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * (E * z.T) ^ 4)
+      + E ^ 2 * ((-116/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * (E * z.T) * (E ^ 3 * z.D (z.D (z.T)))) + E ^ 5 * ((410/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * (E * z.T)) + E ^ 2 * ((-152/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * (E ^ 2 * z.D (z.T)) ^ 2)))
+      + ((E ^ 6 * ((7/4) * z.r ^ 2 * algebraMap ℝ F (z.c.P) ^ 2) + E ^ 5 * ((-13) * z.r ^ 2 * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) * (E * z.T))
+      + E ^ 4 * ((-8) * z.r ^ 2 * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.j) * (E * z.p) * (E * z.T)) + E ^ 2 * (28 * z.r ^ 2 * algebraMap ℝ F (z.c.P) * (E * z.p) ^ 2 * (E ^ 2 * z.D (z.p))) + E ^ 2 * ((-24) * z.r ^ 2 * algebraMap ℝ F (z.c.P) * (E * z.p) ^ 2 * (E * z.T) ^ 2))
+      + (E ^ 2 * ((-14) * z.r ^ 2 * algebraMap ℝ F (z.c.P) * (E * z.p) * (E ^ 3 * z.D (z.D (z.p)))) + E ^ 2 * (20 * z.r ^ 2 * algebraMap ℝ F (z.c.P) * (E * z.p) * (E * z.T) * (E ^ 2 * z.D (z.T))) + E ^ 2 * ((-14) * z.r ^ 2 * algebraMap ℝ F (z.c.P) * (E ^ 2 * z.D (z.p)) ^ 2)
+      + E ^ 2 * (8 * z.r ^ 2 * algebraMap ℝ F (z.c.P) * (E ^ 2 * z.D (z.p)) * (E * z.T) ^ 2) + E ^ 2 * ((-24) * z.r ^ 2 * algebraMap ℝ F (z.c.P) * (E * z.T) ^ 4) + E ^ 2 * ((-14) * z.r ^ 2 * algebraMap ℝ F (z.c.P) * (E * z.T) * (E ^ 3 * z.D (z.D (z.T)))))))
+
+def Jet.wtM_7 (z : Jet F) (E A : F) : F :=
+    (((E ^ 5 * ((53/3) * z.r ^ 2 * algebraMap ℝ F (z.c.P) * (E * z.T)) + E ^ 2 * ((-14) * z.r ^ 2 * algebraMap ℝ F (z.c.P) * (E ^ 2 * z.D (z.T)) ^ 2)
+      + E ^ 6 * ((-7/4) * z.r ^ 2 * algebraMap ℝ F (z.c.P₁)) + E ^ 6 * ((-7/4) * z.r ^ 2 * algebraMap ℝ F (z.c.A₁)) + E ^ 4 * ((-45/2) * z.r ^ 2 * algebraMap ℝ F (z.c.e) * (E * z.p) ^ 2))
+      + (E ^ 4 * ((-21/2) * z.r ^ 2 * algebraMap ℝ F (z.c.e) * (E ^ 2 * z.D (z.p))) + E ^ 4 * ((-521/6) * z.r ^ 2 * algebraMap ℝ F (z.c.e) * (E * z.T) ^ 2) + E ^ 5 * ((-3) * z.r ^ 2 * algebraMap ℝ F (z.c.j) ^ 2 * (E * z.T))
+      + E ^ 3 * ((-49) * z.r ^ 2 * algebraMap ℝ F (z.c.j) * (E * z.p) ^ 3) + E ^ 3 * (57 * z.r ^ 2 * algebraMap ℝ F (z.c.j) * (E * z.p) * (E ^ 2 * z.D (z.p))) + E ^ 3 * ((-61) * z.r ^ 2 * algebraMap ℝ F (z.c.j) * (E * z.p) * (E * z.T) ^ 2)))
+      + ((E ^ 3 * ((-2) * z.r ^ 2 * algebraMap ℝ F (z.c.j) * (E ^ 3 * z.D (z.D (z.p)))) + E ^ 3 * (47 * z.r ^ 2 * algebraMap ℝ F (z.c.j) * (E * z.T) * (E ^ 2 * z.D (z.T)))
+      + E ^ 5 * (48 * z.r ^ 2 * algebraMap ℝ F (z.c.higher 0 4) * (E * z.T)) + E * ((-454) * z.r ^ 2 * (E * z.p) ^ 4 * (E * z.T)) + E * (28 * z.r ^ 2 * (E * z.p) ^ 3 * (E ^ 2 * z.D (z.T))))
+      + (E * ((2746/3) * z.r ^ 2 * (E * z.p) ^ 2 * (E ^ 2 * z.D (z.p)) * (E * z.T)) + E * ((-640) * z.r ^ 2 * (E * z.p) ^ 2 * (E * z.T) ^ 3) + E * (112 * z.r ^ 2 * (E * z.p) ^ 2 * (E ^ 3 * z.D (z.D (z.T))))
+      + E ^ 4 * ((-1) * z.r ^ 2 * (E * z.p) ^ 2) + E * ((-42) * z.r ^ 2 * (E * z.p) * (E ^ 2 * z.D (z.p)) * (E ^ 2 * z.D (z.T))) + E * ((-716/3) * z.r ^ 2 * (E * z.p) * (E ^ 3 * z.D (z.D (z.p))) * (E * z.T)))))
+
+def Jet.wtM_8 (z : Jet F) (E A : F) : F :=
+    (((E * ((2296/3) * z.r ^ 2 * (E * z.p) * (E * z.T) ^ 2 * (E ^ 2 * z.D (z.T))) + E * ((-572/3) * z.r ^ 2 * (E ^ 2 * z.D (z.p)) ^ 2 * (E * z.T))
+      + E * (178 * z.r ^ 2 * (E ^ 2 * z.D (z.p)) * (E * z.T) ^ 3) + E * ((-2) * z.r ^ 2 * (E ^ 2 * z.D (z.p)) * (E ^ 3 * z.D (z.D (z.T)))) + E ^ 4 * ((143/6) * z.r ^ 2 * (E ^ 2 * z.D (z.p))))
+      + (E * (2 * z.r ^ 2 * (E ^ 3 * z.D (z.D (z.p))) * (E ^ 2 * z.D (z.T))) + E * ((-186) * z.r ^ 2 * (E * z.T) ^ 5) + E * ((-380/3) * z.r ^ 2 * (E * z.T) ^ 2 * (E ^ 3 * z.D (z.D (z.T))))
+      + E ^ 4 * (269 * z.r ^ 2 * (E * z.T) ^ 2) + E * ((-698/3) * z.r ^ 2 * (E * z.T) * (E ^ 2 * z.D (z.T)) ^ 2) + E ^ 2 * (15 * z.r * A ^ 3 * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p))))
+      + ((E ^ 2 * (15 * z.r * A ^ 3 * algebraMap ℝ F (z.c.j) * (E * z.T)) + (-15) * z.r * A ^ 3 * (E * z.p) ^ 3
+      + (-15) * z.r * A ^ 3 * (E * z.p) * (E ^ 2 * z.D (z.p)) + (-15) * z.r * A ^ 3 * (E * z.p) * (E * z.T) ^ 2 + (-15) * z.r * A ^ 3 * (E * z.T) * (E ^ 2 * z.D (z.T)))
+      + (E ^ 4 * (z.r * A ^ 2 * algebraMap ℝ F (z.c.I) ^ 4) + E ^ 3 * ((-8) * z.r * A ^ 2 * algebraMap ℝ F (z.c.I) ^ 3 * (E * z.T)) + E ^ 2 * ((-112/3) * z.r * A ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p) ^ 2)
+      + E ^ 2 * (11 * z.r * A ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * (E ^ 2 * z.D (z.p))) + E ^ 2 * ((-40) * z.r * A ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.T) ^ 2) + E ^ 4 * ((47/6) * z.r * A ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e)))))
+
+def Jet.wtM_9 (z : Jet F) (E A : F) : F :=
+    (((E ^ 3 * (8 * z.r * A ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * (E * z.p)) + E * ((-52) * z.r * A ^ 2 * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 2 * (E * z.T))
+      + E * ((-4) * z.r * A ^ 2 * algebraMap ℝ F (z.c.I) * (E * z.p) * (E ^ 2 * z.D (z.T))) + E * (4 * z.r * A ^ 2 * algebraMap ℝ F (z.c.I) * (E ^ 2 * z.D (z.p)) * (E * z.T)) + E * ((-52) * z.r * A ^ 2 * algebraMap ℝ F (z.c.I) * (E * z.T) ^ 3))
+      + (E ^ 4 * ((-115/6) * z.r * A ^ 2 * algebraMap ℝ F (z.c.I)) + E ^ 4 * ((21/4) * z.r * A ^ 2 * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e)) + E ^ 4 * ((35/4) * z.r * A ^ 2 * algebraMap ℝ F (z.c.P))
+      + E ^ 3 * ((95/6) * z.r * A ^ 2 * algebraMap ℝ F (z.c.e) * (E * z.T)) + E ^ 4 * ((11/4) * z.r * A ^ 2 * algebraMap ℝ F (z.c.j) ^ 2) + E ^ 2 * ((8/3) * z.r * A ^ 2 * algebraMap ℝ F (z.c.j) * (E * z.p) * (E * z.T))))
+      + ((E ^ 2 * (11 * z.r * A ^ 2 * algebraMap ℝ F (z.c.j) * (E ^ 2 * z.D (z.T))) + E ^ 4 * ((-42) * z.r * A ^ 2 * algebraMap ℝ F (z.c.higher 0 4))
+      + (49/3) * z.r * A ^ 2 * (E * z.p) ^ 4 + (-77/3) * z.r * A ^ 2 * (E * z.p) ^ 2 * (E ^ 2 * z.D (z.p)) + (-14/3) * z.r * A ^ 2 * (E * z.p) ^ 2 * (E * z.T) ^ 2)
+      + ((-15) * z.r * A ^ 2 * (E * z.p) * (E ^ 3 * z.D (z.D (z.p))) + (-86/3) * z.r * A ^ 2 * (E * z.p) * (E * z.T) * (E ^ 2 * z.D (z.T)) + (-12) * z.r * A ^ 2 * (E ^ 2 * z.D (z.p)) ^ 2
+      + 3 * z.r * A ^ 2 * (E ^ 2 * z.D (z.p)) * (E * z.T) ^ 2 + (-21) * z.r * A ^ 2 * (E * z.T) ^ 4 + (-15) * z.r * A ^ 2 * (E * z.T) * (E ^ 3 * z.D (z.D (z.T))))))
+
+def Jet.wtM_10 (z : Jet F) (E A : F) : F :=
+    (((E ^ 3 * ((-113/3) * z.r * A ^ 2 * (E * z.T)) + (-12) * z.r * A ^ 2 * (E ^ 2 * z.D (z.T)) ^ 2
+      + E ^ 4 * (6 * z.r * A * algebraMap ℝ F (z.c.I) ^ 4 * (E * z.p)) + E ^ 4 * (2 * z.r * A * algebraMap ℝ F (z.c.I) ^ 3 * algebraMap ℝ F (z.c.P) * (E * z.p)) + E ^ 3 * (36 * z.r * A * algebraMap ℝ F (z.c.I) ^ 3 * (E * z.p) * (E * z.T)))
+      + (E ^ 3 * ((-4) * z.r * A * algebraMap ℝ F (z.c.I) ^ 3 * (E ^ 2 * z.D (z.T))) + E ^ 3 * (8 * z.r * A * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P) * (E * z.p) * (E * z.T)) + E ^ 4 * (7 * z.r * A * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.j) * (E * z.T))
+      + E ^ 2 * ((-16) * z.r * A * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p) ^ 3) + E ^ 2 * ((-50) * z.r * A * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p) * (E ^ 2 * z.D (z.p))) + E ^ 2 * ((-4) * z.r * A * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p) * (E * z.T) ^ 2)))
+      + ((E ^ 2 * (2 * z.r * A * algebraMap ℝ F (z.c.I) ^ 2 * (E ^ 3 * z.D (z.D (z.p)))) + E ^ 2 * ((-40) * z.r * A * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.T) * (E ^ 2 * z.D (z.T)))
+      + E ^ 4 * (2 * z.r * A * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.j) * (E * z.T)) + E ^ 2 * ((-2) * z.r * A * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E * z.p) ^ 3) + E ^ 2 * ((-2) * z.r * A * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E * z.p) * (E ^ 2 * z.D (z.p))))
+      + (E ^ 2 * ((-2) * z.r * A * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E * z.p) * (E * z.T) ^ 2) + E ^ 2 * ((-2) * z.r * A * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E * z.T) * (E ^ 2 * z.D (z.T))) + E ^ 4 * (6 * z.r * A * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * (E * z.p))
+      + E ^ 3 * (2 * z.r * A * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * (E * z.p) ^ 2) + E ^ 3 * (4 * z.r * A * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * (E ^ 2 * z.D (z.p))) + E ^ 3 * (38 * z.r * A * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * (E * z.T) ^ 2))))
+
+def Jet.wtM_11 (z : Jet F) (E A : F) : F :=
+    (((E * ((-116) * z.r * A * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 3 * (E * z.T)) + E * ((-20) * z.r * A * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 2 * (E ^ 2 * z.D (z.T)))
+      + E * ((-92) * z.r * A * algebraMap ℝ F (z.c.I) * (E * z.p) * (E ^ 2 * z.D (z.p)) * (E * z.T)) + E * ((-116) * z.r * A * algebraMap ℝ F (z.c.I) * (E * z.p) * (E * z.T) ^ 3) + E * ((-4) * z.r * A * algebraMap ℝ F (z.c.I) * (E * z.p) * (E ^ 3 * z.D (z.D (z.T)))))
+      + (E ^ 4 * ((170/3) * z.r * A * algebraMap ℝ F (z.c.I) * (E * z.p)) + E * (4 * z.r * A * algebraMap ℝ F (z.c.I) * (E ^ 3 * z.D (z.D (z.p))) * (E * z.T)) + E * ((-112) * z.r * A * algebraMap ℝ F (z.c.I) * (E * z.T) ^ 2 * (E ^ 2 * z.D (z.T)))
+      + E ^ 4 * (2 * z.r * A * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) * (E * z.p)) + E ^ 3 * (8 * z.r * A * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.j) * (E * z.T) ^ 2) + E * ((-8) * z.r * A * algebraMap ℝ F (z.c.P) * (E * z.p) ^ 3 * (E * z.T))))
+      + ((E * ((-8) * z.r * A * algebraMap ℝ F (z.c.P) * (E * z.p) * (E ^ 2 * z.D (z.p)) * (E * z.T)) + E * ((-8) * z.r * A * algebraMap ℝ F (z.c.P) * (E * z.p) * (E * z.T) ^ 3)
+      + E ^ 4 * ((85/6) * z.r * A * algebraMap ℝ F (z.c.P) * (E * z.p)) + E * ((-8) * z.r * A * algebraMap ℝ F (z.c.P) * (E * z.T) ^ 2 * (E ^ 2 * z.D (z.T))) + E ^ 5 * ((25/4) * z.r * A * algebraMap ℝ F (z.c.e) * algebraMap ℝ F (z.c.j)))
+      + (E ^ 3 * ((20/3) * z.r * A * algebraMap ℝ F (z.c.e) * (E * z.p) * (E * z.T)) + E ^ 3 * (5 * z.r * A * algebraMap ℝ F (z.c.e) * (E ^ 2 * z.D (z.T))) + E ^ 2 * (31 * z.r * A * algebraMap ℝ F (z.c.j) * (E * z.p) ^ 2 * (E * z.T))
+      + E ^ 2 * ((-17) * z.r * A * algebraMap ℝ F (z.c.j) * (E * z.p) * (E ^ 2 * z.D (z.T))) + E ^ 2 * (7 * z.r * A * algebraMap ℝ F (z.c.j) * (E ^ 2 * z.D (z.p)) * (E * z.T)) + E ^ 2 * (43 * z.r * A * algebraMap ℝ F (z.c.j) * (E * z.T) ^ 3))))
+
+def Jet.wtM_12 (z : Jet F) (E A : F) : F :=
+    (((E ^ 2 * (2 * z.r * A * algebraMap ℝ F (z.c.j) * (E ^ 3 * z.D (z.D (z.T)))) + E ^ 5 * ((-5) * z.r * A * algebraMap ℝ F (z.c.j))
+      + E ^ 5 * ((-24) * z.r * A * algebraMap ℝ F (z.c.higher 1 3)) + E ^ 4 * ((-24) * z.r * A * algebraMap ℝ F (z.c.higher 0 4) * (E * z.p)) + 10 * z.r * A * (E * z.p) ^ 5)
+      + ((142/3) * z.r * A * (E * z.p) ^ 3 * (E ^ 2 * z.D (z.p)) + (-72) * z.r * A * (E * z.p) ^ 3 * (E * z.T) ^ 2 + (-8/3) * z.r * A * (E * z.p) ^ 2 * (E ^ 3 * z.D (z.D (z.p)))
+      + (-140/3) * z.r * A * (E * z.p) ^ 2 * (E * z.T) * (E ^ 2 * z.D (z.T)) + (-116/3) * z.r * A * (E * z.p) * (E ^ 2 * z.D (z.p)) ^ 2 + 6 * z.r * A * (E * z.p) * (E ^ 2 * z.D (z.p)) * (E * z.T) ^ 2))
+      + (((-82) * z.r * A * (E * z.p) * (E * z.T) ^ 4 + (-44/3) * z.r * A * (E * z.p) * (E * z.T) * (E ^ 3 * z.D (z.D (z.T)))
+      + E ^ 3 * (142 * z.r * A * (E * z.p) * (E * z.T)) + (10/3) * z.r * A * (E * z.p) * (E ^ 2 * z.D (z.T)) ^ 2 + 6 * z.r * A * (E ^ 2 * z.D (z.p)) * (E ^ 3 * z.D (z.D (z.p))))
+      + ((-42) * z.r * A * (E ^ 2 * z.D (z.p)) * (E * z.T) * (E ^ 2 * z.D (z.T)) + 12 * z.r * A * (E ^ 3 * z.D (z.D (z.p))) * (E * z.T) ^ 2 + (-88) * z.r * A * (E * z.T) ^ 3 * (E ^ 2 * z.D (z.T))
+      + 6 * z.r * A * (E ^ 2 * z.D (z.T)) * (E ^ 3 * z.D (z.D (z.T))) + E ^ 3 * ((-29/2) * z.r * A * (E ^ 2 * z.D (z.T))) + E ^ 6 * ((-1) * z.r * algebraMap ℝ F (z.c.I) ^ 3 * algebraMap ℝ F (z.c.e)))))
+
+def Jet.wtM_13 (z : Jet F) (E A : F) : F :=
+    (((E ^ 6 * (6 * z.r * algebraMap ℝ F (z.c.I) ^ 3) + E ^ 6 * (z.r * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P))
+      + E ^ 5 * (z.r * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.e) * (E * z.T)) + E ^ 2 * (32 * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p) ^ 4) + E ^ 2 * ((-80) * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p) ^ 2 * (E ^ 2 * z.D (z.p))))
+      + (E ^ 2 * (32 * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p) ^ 2 * (E * z.T) ^ 2) + E ^ 2 * (12 * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p) * (E ^ 3 * z.D (z.D (z.p)))) + E ^ 2 * ((-72) * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p) * (E * z.T) * (E ^ 2 * z.D (z.T)))
+      + E ^ 2 * (12 * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (E ^ 2 * z.D (z.p)) ^ 2) + E ^ 2 * ((-8) * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (E ^ 2 * z.D (z.p)) * (E * z.T) ^ 2) + E ^ 2 * (12 * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.T) * (E ^ 3 * z.D (z.D (z.T))))))
+      + ((E ^ 5 * (4 * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.T)) + E ^ 2 * (12 * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (E ^ 2 * z.D (z.T)) ^ 2)
+      + E ^ 6 * ((-1/2) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) ^ 2) + E ^ 5 * (2 * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) * (E * z.T)) + E ^ 2 * ((-8) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E * z.p) ^ 2 * (E ^ 2 * z.D (z.p))))
+      + (E ^ 2 * (4 * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E * z.p) * (E ^ 3 * z.D (z.D (z.p)))) + E ^ 2 * ((-8) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E * z.p) * (E * z.T) * (E ^ 2 * z.D (z.T))) + E ^ 2 * (4 * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E ^ 2 * z.D (z.p)) ^ 2)
+      + E ^ 2 * (4 * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E * z.T) * (E ^ 3 * z.D (z.D (z.T)))) + E ^ 5 * ((-2) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E * z.T)) + E ^ 2 * (4 * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E ^ 2 * z.D (z.T)) ^ 2))))
+
+def Jet.wtM_14 (z : Jet F) (E A : F) : F :=
+    (((E ^ 6 * ((1/2) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P₁)) + E ^ 6 * ((1/2) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.A₁))
+      + E ^ 4 * (3 * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * (E * z.p) ^ 2) + E ^ 4 * (4 * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * (E ^ 2 * z.D (z.p))) + E ^ 4 * (39 * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * (E * z.T) ^ 2))
+      + (E ^ 3 * ((-4) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * (E * z.p) * (E ^ 2 * z.D (z.p))) + E ^ 3 * ((-4) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * (E * z.T) * (E ^ 2 * z.D (z.T))) + E * (64 * z.r * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 4 * (E * z.T))
+      + E * ((-16) * z.r * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 3 * (E ^ 2 * z.D (z.T))) + E * ((-320) * z.r * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 2 * (E ^ 2 * z.D (z.p)) * (E * z.T)) + E * (64 * z.r * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 2 * (E * z.T) ^ 3)))
+      + ((E * ((-24) * z.r * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 2 * (E ^ 3 * z.D (z.D (z.T)))) + E ^ 4 * (18 * z.r * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 2)
+      + E * (16 * z.r * algebraMap ℝ F (z.c.I) * (E * z.p) * (E ^ 2 * z.D (z.p)) * (E ^ 2 * z.D (z.T))) + E * (136 * z.r * algebraMap ℝ F (z.c.I) * (E * z.p) * (E ^ 3 * z.D (z.D (z.p))) * (E * z.T)) + E * ((-320) * z.r * algebraMap ℝ F (z.c.I) * (E * z.p) * (E * z.T) ^ 2 * (E ^ 2 * z.D (z.T))))
+      + (E * (120 * z.r * algebraMap ℝ F (z.c.I) * (E ^ 2 * z.D (z.p)) ^ 2 * (E * z.T)) + E * ((-16) * z.r * algebraMap ℝ F (z.c.I) * (E ^ 2 * z.D (z.p)) * (E * z.T) ^ 3) + E ^ 4 * ((-50/3) * z.r * algebraMap ℝ F (z.c.I) * (E ^ 2 * z.D (z.p)))
+      + E * (112 * z.r * algebraMap ℝ F (z.c.I) * (E * z.T) ^ 2 * (E ^ 3 * z.D (z.D (z.T)))) + E ^ 4 * ((-146) * z.r * algebraMap ℝ F (z.c.I) * (E * z.T) ^ 2) + E * (136 * z.r * algebraMap ℝ F (z.c.I) * (E * z.T) * (E ^ 2 * z.D (z.T)) ^ 2))))
+
+def Jet.wtM_15 (z : Jet F) (E A : F) : F :=
+    (((E ^ 5 * ((-2) * z.r * algebraMap ℝ F (z.c.P) ^ 2 * (E * z.T)) + E ^ 4 * (8 * z.r * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) * (E * z.T) ^ 2)
+      + E * ((-32) * z.r * algebraMap ℝ F (z.c.P) * (E * z.p) ^ 2 * (E ^ 2 * z.D (z.p)) * (E * z.T)) + E * (16 * z.r * algebraMap ℝ F (z.c.P) * (E * z.p) * (E ^ 3 * z.D (z.D (z.p))) * (E * z.T)) + E * ((-32) * z.r * algebraMap ℝ F (z.c.P) * (E * z.p) * (E * z.T) ^ 2 * (E ^ 2 * z.D (z.T))))
+      + (E * (16 * z.r * algebraMap ℝ F (z.c.P) * (E ^ 2 * z.D (z.p)) ^ 2 * (E * z.T)) + E ^ 4 * ((-7/2) * z.r * algebraMap ℝ F (z.c.P) * (E ^ 2 * z.D (z.p))) + E * (16 * z.r * algebraMap ℝ F (z.c.P) * (E * z.T) ^ 2 * (E ^ 3 * z.D (z.D (z.T))))
+      + E ^ 4 * ((-24) * z.r * algebraMap ℝ F (z.c.P) * (E * z.T) ^ 2) + E * (16 * z.r * algebraMap ℝ F (z.c.P) * (E * z.T) * (E ^ 2 * z.D (z.T)) ^ 2) + E ^ 5 * (2 * z.r * algebraMap ℝ F (z.c.P₁) * (E * z.T))))
+      + ((E ^ 5 * (2 * z.r * algebraMap ℝ F (z.c.A₁) * (E * z.T)) + E ^ 6 * ((3/4) * z.r * algebraMap ℝ F (z.c.e) ^ 2)
+      + E ^ 3 * (37 * z.r * algebraMap ℝ F (z.c.e) * (E * z.p) ^ 2 * (E * z.T)) + E ^ 3 * ((-17) * z.r * algebraMap ℝ F (z.c.e) * (E * z.p) * (E ^ 2 * z.D (z.T))) + E ^ 3 * (7 * z.r * algebraMap ℝ F (z.c.e) * (E ^ 2 * z.D (z.p)) * (E * z.T)))
+      + (E ^ 3 * (49 * z.r * algebraMap ℝ F (z.c.e) * (E * z.T) ^ 3) + E ^ 3 * (2 * z.r * algebraMap ℝ F (z.c.e) * (E ^ 3 * z.D (z.D (z.T)))) + E ^ 6 * ((-2) * z.r * algebraMap ℝ F (z.c.e))
+      + E ^ 2 * ((-24) * z.r * algebraMap ℝ F (z.c.j) * (E * z.p) * (E ^ 2 * z.D (z.p)) * (E * z.T)) + E ^ 5 * (12 * z.r * algebraMap ℝ F (z.c.j) * (E * z.p)) + E ^ 2 * ((-24) * z.r * algebraMap ℝ F (z.c.j) * (E * z.T) ^ 2 * (E ^ 2 * z.D (z.T))))))
+
+def Jet.wtM_16 (z : Jet F) (E A : F) : F :=
+    (((E ^ 6 * ((-8) * z.r * algebraMap ℝ F (z.c.higher 2 2)) + E ^ 5 * ((-6) * z.r * algebraMap ℝ F (z.c.higher 1 3) * (E * z.p))
+      + (-32) * z.r * (E * z.p) ^ 6 + 48 * z.r * (E * z.p) ^ 4 * (E ^ 2 * z.D (z.p)) + 20 * z.r * (E * z.p) ^ 3 * (E ^ 3 * z.D (z.D (z.p))))
+      + ((-24) * z.r * (E * z.p) ^ 3 * (E * z.T) * (E ^ 2 * z.D (z.T)) + 100 * z.r * (E * z.p) ^ 2 * (E ^ 2 * z.D (z.p)) ^ 2 + (-232) * z.r * (E * z.p) ^ 2 * (E ^ 2 * z.D (z.p)) * (E * z.T) ^ 2
+      + 32 * z.r * (E * z.p) ^ 2 * (E * z.T) ^ 4 + (-44) * z.r * (E * z.p) ^ 2 * (E * z.T) * (E ^ 3 * z.D (z.D (z.T))) + E ^ 3 * ((-80) * z.r * (E * z.p) ^ 2 * (E * z.T))))
+      + ((12 * z.r * (E * z.p) ^ 2 * (E ^ 2 * z.D (z.T)) ^ 2 + (-56) * z.r * (E * z.p) * (E ^ 2 * z.D (z.p)) * (E ^ 3 * z.D (z.D (z.p)))
+      + 136 * z.r * (E * z.p) * (E ^ 2 * z.D (z.p)) * (E * z.T) * (E ^ 2 * z.D (z.T)) + 188 * z.r * (E * z.p) * (E ^ 3 * z.D (z.D (z.p))) * (E * z.T) ^ 2 + (-296) * z.r * (E * z.p) * (E * z.T) ^ 3 * (E ^ 2 * z.D (z.T)))
+      + (4 * z.r * (E * z.p) * (E ^ 2 * z.D (z.T)) * (E ^ 3 * z.D (z.D (z.T))) + E ^ 3 * (53 * z.r * (E * z.p) * (E ^ 2 * z.D (z.T))) + (-28) * z.r * (E ^ 2 * z.D (z.p)) ^ 3
+      + 140 * z.r * (E ^ 2 * z.D (z.p)) ^ 2 * (E * z.T) ^ 2 + 4 * z.r * (E ^ 2 * z.D (z.p)) * (E ^ 4 * z.D (z.D (z.D (z.p)))) + (-8) * z.r * (E ^ 2 * z.D (z.p)) * (E * z.T) ^ 4)))
+
+def Jet.wtM_17 (z : Jet F) (E A : F) : F :=
+    ((((-32) * z.r * (E ^ 2 * z.D (z.p)) * (E * z.T) * (E ^ 3 * z.D (z.D (z.T))) + E ^ 3 * ((-152/3) * z.r * (E ^ 2 * z.D (z.p)) * (E * z.T))
+      + (-28) * z.r * (E ^ 2 * z.D (z.p)) * (E ^ 2 * z.D (z.T)) ^ 2 + 4 * z.r * (E ^ 3 * z.D (z.D (z.p))) ^ 2 + (-28) * z.r * (E ^ 3 * z.D (z.D (z.p))) * (E * z.T) * (E ^ 2 * z.D (z.T)))
+      + (124 * z.r * (E * z.T) ^ 3 * (E ^ 3 * z.D (z.D (z.T))) + E ^ 3 * ((-148) * z.r * (E * z.T) ^ 3) + 188 * z.r * (E * z.T) ^ 2 * (E ^ 2 * z.D (z.T)) ^ 2
+      + 4 * z.r * (E ^ 2 * z.D (z.T)) * (E ^ 4 * z.D (z.D (z.D (z.T)))) + 4 * z.r * (E ^ 3 * z.D (z.D (z.T))) ^ 2 + E ^ 3 * ((-11/2) * z.r * (E ^ 3 * z.D (z.D (z.T))))))
+      + ((E ^ 6 * (6 * z.r) + E ^ 2 * ((-13/6) * A ^ 3 * algebraMap ℝ F (z.c.e) * (E * z.p))
+      + E ^ 2 * ((53/6) * A ^ 3 * (E * z.p)) + E ^ 4 * ((-2) * A ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.e)) + E ^ 4 * (4 * A ^ 2 * algebraMap ℝ F (z.c.I) ^ 2))
+      + (E ^ 4 * ((-3/2) * A ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e)) + E ^ 4 * ((-5/2) * A ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P)) + E ^ 3 * ((-15) * A ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * (E * z.T))
+      + E ^ 4 * ((-1/2) * A ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) ^ 2) + E ^ 4 * (12 * A ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.higher 0 4)) + E ^ 3 * (34 * A ^ 2 * algebraMap ℝ F (z.c.I) * (E * z.T)))))
+
+def Jet.wtM_18 (z : Jet F) (E A : F) : F :=
+    (((E ^ 3 * ((-8) * A ^ 2 * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) * (E * z.T)) + E ^ 3 * ((-17) * A ^ 2 * algebraMap ℝ F (z.c.P) * (E * z.T))
+      + E ^ 2 * ((-1) * A ^ 2 * algebraMap ℝ F (z.c.e) * (E * z.p) ^ 2) + E ^ 2 * ((1/2) * A ^ 2 * algebraMap ℝ F (z.c.e) * (E ^ 2 * z.D (z.p))) + E ^ 2 * ((-16) * A ^ 2 * algebraMap ℝ F (z.c.e) * (E * z.T) ^ 2))
+      + (E ^ 3 * ((-3) * A ^ 2 * algebraMap ℝ F (z.c.j) ^ 2 * (E * z.T)) + E ^ 3 * (72 * A ^ 2 * algebraMap ℝ F (z.c.higher 0 4) * (E * z.T)) + E ^ 2 * ((-5) * A ^ 2 * (E * z.p) ^ 2)
+      + E ^ 2 * ((-7/2) * A ^ 2 * (E ^ 2 * z.D (z.p))) + E ^ 2 * (31 * A ^ 2 * (E * z.T) ^ 2) + E ^ 4 * ((-15) * A * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p))))
+      + ((E ^ 4 * ((-2) * A * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E * z.p)) + E ^ 5 * ((-1) * A * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * algebraMap ℝ F (z.c.j))
+      + E ^ 5 * (3 * A * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j)) + E ^ 5 * (6 * A * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.higher 1 3)) + E ^ 3 * ((-98) * A * algebraMap ℝ F (z.c.I) * (E * z.p) * (E * z.T)))
+      + (E ^ 3 * ((-12) * A * algebraMap ℝ F (z.c.I) * (E ^ 2 * z.D (z.T))) + E ^ 4 * ((-1/2) * A * algebraMap ℝ F (z.c.P) ^ 2 * (E * z.p)) + E ^ 5 * ((-3/2) * A * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.j))
+      + E ^ 3 * ((-14) * A * algebraMap ℝ F (z.c.P) * (E * z.p) * (E * z.T)) + E ^ 3 * (5 * A * algebraMap ℝ F (z.c.P) * (E ^ 2 * z.D (z.T))) + E ^ 4 * ((-1/2) * A * algebraMap ℝ F (z.c.P₁) * (E * z.p)))))
+
+def Jet.wtM_19 (z : Jet F) (E A : F) : F :=
+    (((E ^ 4 * ((-1/2) * A * algebraMap ℝ F (z.c.A₁) * (E * z.p)) + E ^ 4 * ((-6) * A * algebraMap ℝ F (z.c.e) * algebraMap ℝ F (z.c.j) * (E * z.T))
+      + E ^ 2 * (6 * A * algebraMap ℝ F (z.c.e) * (E * z.p) * (E ^ 2 * z.D (z.p))) + E ^ 2 * (6 * A * algebraMap ℝ F (z.c.e) * (E * z.T) * (E ^ 2 * z.D (z.T))) + E ^ 4 * ((-4) * A * algebraMap ℝ F (z.c.j) * (E * z.T)))
+      + (E ^ 4 * (36 * A * algebraMap ℝ F (z.c.higher 1 3) * (E * z.T)) + E ^ 2 * ((-9) * A * (E * z.p) ^ 3) + E ^ 2 * ((25/3) * A * (E * z.p) * (E ^ 2 * z.D (z.p)))
+      + E ^ 2 * ((-103) * A * (E * z.p) * (E * z.T) ^ 2) + E ^ 2 * ((-5/2) * A * (E ^ 3 * z.D (z.D (z.p)))) + E ^ 2 * ((-7) * A * (E * z.T) * (E ^ 2 * z.D (z.T)))))
+      + ((E ^ 4 * ((-4) * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p) ^ 2) + E ^ 4 * (algebraMap ℝ F (z.c.I) ^ 2 * (E ^ 2 * z.D (z.p)))
+      + E ^ 4 * (algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E ^ 2 * z.D (z.p))) + E ^ 6 * ((5/2) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e)) + E ^ 5 * ((-1) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * (E * z.p)))
+      + (E ^ 6 * (2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.higher 2 2)) + E ^ 3 * (8 * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 2 * (E * z.T)) + E ^ 3 * ((-8) * algebraMap ℝ F (z.c.I) * (E * z.p) * (E ^ 2 * z.D (z.T)))
+      + E ^ 3 * (26 * algebraMap ℝ F (z.c.I) * (E ^ 2 * z.D (z.p)) * (E * z.T)) + E ^ 3 * (4 * algebraMap ℝ F (z.c.I) * (E ^ 3 * z.D (z.D (z.T)))) + E ^ 6 * ((-8) * algebraMap ℝ F (z.c.I)))))
+
+def Jet.wtM_20 (z : Jet F) (E A : F) : F :=
+    ((E ^ 6 * ((-3/2) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e)) + E ^ 3 * (4 * algebraMap ℝ F (z.c.P) * (E * z.p) * (E ^ 2 * z.D (z.T))) + E ^ 3 * (4 * algebraMap ℝ F (z.c.P) * (E ^ 2 * z.D (z.p)) * (E * z.T)) + E ^ 3 * ((-2) * algebraMap ℝ F (z.c.P) * (E ^ 3 * z.D (z.D (z.T))))
+      + E ^ 6 * (6 * algebraMap ℝ F (z.c.P)) + E ^ 5 * ((-7) * algebraMap ℝ F (z.c.e) * (E * z.T)) + E ^ 4 * ((-6) * algebraMap ℝ F (z.c.j) * (E * z.p) * (E * z.T)) + E ^ 5 * (12 * algebraMap ℝ F (z.c.higher 2 2) * (E * z.T)))
+      + (E ^ 2 * (4 * (E * z.p) ^ 4) + E ^ 2 * (35 * (E * z.p) ^ 2 * (E ^ 2 * z.D (z.p))) + E ^ 2 * (36 * (E * z.p) ^ 2 * (E * z.T) ^ 2) + E ^ 2 * ((-3) * (E * z.p) * (E ^ 3 * z.D (z.D (z.p))))
+      + (E ^ 2 * (18 * (E * z.p) * (E * z.T) * (E ^ 2 * z.D (z.T))) + E ^ 2 * ((-7) * (E ^ 2 * z.D (z.p)) ^ 2)
+      + E ^ 2 * (35 * (E ^ 2 * z.D (z.p)) * (E * z.T) ^ 2) + E ^ 2 * ((-3) * (E * z.T) * (E ^ 3 * z.D (z.D (z.T)))) + E ^ 5 * (8 * (E * z.T)))))
+
+def Jet.wtM (z : Jet F) (E A : F) : F :=
+    (((Jet.wtM_0 z E A + Jet.wtM_1 z E A
+      + Jet.wtM_2 z E A + Jet.wtM_3 z E A + Jet.wtM_4 z E A)
+      + (Jet.wtM_5 z E A + Jet.wtM_6 z E A
+      + Jet.wtM_7 z E A + Jet.wtM_8 z E A + Jet.wtM_9 z E A))
+      + ((Jet.wtM_10 z E A + Jet.wtM_11 z E A
+      + Jet.wtM_12 z E A + Jet.wtM_13 z E A + Jet.wtM_14 z E A)
+      + (Jet.wtM_15 z E A + Jet.wtM_16 z E A + Jet.wtM_17 z E A
+      + Jet.wtM_18 z E A + Jet.wtM_19 z E A + Jet.wtM_20 z E A)))
+
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 8000000 in -- homogenize each jet by its differential weight
 theorem AtPole.hom_M (h : AtPole z E A B) :
-    (((((((E ^ 3 * ((3/4) * z.K * A ^ 3 * algebraMap ℝ F (z.c.e) * algebraMap ℝ F (z.c.j)) + E ^ 3 * ((-3) * z.K * A ^ 3 * algebraMap ℝ F (z.c.higher 1 3)) + E ^ 4 * ((3/4) * z.K * A ^ 2 * algebraMap ℝ F (z.c.e) ^ 2)
-      + E ^ 4 * ((-5/4) * z.K * A ^ 2 * algebraMap ℝ F (z.c.e)) + E ^ 4 * ((-3) * z.K * A ^ 2 * algebraMap ℝ F (z.c.higher 2 2)) + E ^ 4 * (z.K * A ^ 2) + E ^ 4 * ((3/2) * z.K * A * algebraMap ℝ F (z.c.e) * (E * z.p)))
-      + (E ^ 4 * ((-2) * z.K * A * (E * z.p)) + E ^ 6 * (6 * z.K * algebraMap ℝ F (z.c.higher 4 0)) + E ^ 4 * (3 * z.K * (E * z.p) ^ 2)
-      + E ^ 4 * ((412/3) * z.r ^ 5 * (E * z.p) ^ 2) + E ^ 4 * ((412/3) * z.r ^ 5 * (E * z.T) ^ 2) + E ^ 5 * ((26/3) * z.r ^ 4 * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.T)) + E ^ 4 * ((-232) * z.r ^ 4 * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 2)))
-      + ((E ^ 4 * ((-232) * z.r ^ 4 * algebraMap ℝ F (z.c.I) * (E * z.T) ^ 2) + E ^ 4 * ((-14) * z.r ^ 4 * algebraMap ℝ F (z.c.P) * (E * z.p) ^ 2) + E ^ 4 * ((-14) * z.r ^ 4 * algebraMap ℝ F (z.c.P) * (E * z.T) ^ 2)
-      + E ^ 6 * ((-35/12) * z.r ^ 4 * algebraMap ℝ F (z.c.e)) + E ^ 5 * ((-26/3) * z.r ^ 4 * algebraMap ℝ F (z.c.j) * (E * z.p)) + E ^ 3 * ((-1418/3) * z.r ^ 4 * (E * z.p) ^ 2 * (E * z.T)) + E ^ 3 * ((-284/3) * z.r ^ 4 * (E * z.p) * (E ^ 2 * z.D (z.T))))
-      + (E ^ 3 * ((284/3) * z.r ^ 4 * (E ^ 2 * z.D (z.p)) * (E * z.T)) + E ^ 3 * ((-1418/3) * z.r ^ 4 * (E * z.T) ^ 3) + E ^ 6 * ((35/6) * z.r ^ 4)
-      + E ^ 2 * (106 * z.r ^ 3 * A ^ 2 * (E * z.p) ^ 2) + E ^ 2 * (106 * z.r ^ 3 * A ^ 2 * (E * z.T) ^ 2) + E ^ 4 * ((-88/3) * z.r ^ 3 * A * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p)) + E ^ 4 * ((-88/3) * z.r ^ 3 * A * algebraMap ℝ F (z.c.j) * (E * z.T)))))
-      + (((E ^ 2 * ((-1948/3) * z.r ^ 3 * A * (E * z.p) ^ 3) + E ^ 2 * ((-128/3) * z.r ^ 3 * A * (E * z.p) * (E ^ 2 * z.D (z.p))) + E ^ 2 * ((-1948/3) * z.r ^ 3 * A * (E * z.p) * (E * z.T) ^ 2)
-      + E ^ 2 * ((-128/3) * z.r ^ 3 * A * (E * z.T) * (E ^ 2 * z.D (z.T))) + E ^ 6 * (z.r ^ 3 * algebraMap ℝ F (z.c.I) ^ 4) + E ^ 5 * ((-76/3) * z.r ^ 3 * algebraMap ℝ F (z.c.I) ^ 3 * (E * z.T)) + E ^ 5 * ((-7) * z.r ^ 3 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P) * (E * z.T)))
-      + (E ^ 4 * ((530/3) * z.r ^ 3 * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p) ^ 2) + E ^ 4 * ((-17) * z.r ^ 3 * algebraMap ℝ F (z.c.I) ^ 2 * (E ^ 2 * z.D (z.p))) + E ^ 4 * ((370/3) * z.r ^ 3 * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.T) ^ 2)
-      + E ^ 4 * (18 * z.r ^ 3 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E * z.p) ^ 2) + E ^ 4 * (18 * z.r ^ 3 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E * z.T) ^ 2) + E ^ 6 * ((47/6) * z.r ^ 3 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e)) + E ^ 5 * ((76/3) * z.r ^ 3 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * (E * z.p))))
-      + ((E ^ 3 * ((1700/3) * z.r ^ 3 * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 2 * (E * z.T)) + E ^ 3 * ((316/3) * z.r ^ 3 * algebraMap ℝ F (z.c.I) * (E * z.p) * (E ^ 2 * z.D (z.T))) + E ^ 3 * ((-316/3) * z.r ^ 3 * algebraMap ℝ F (z.c.I) * (E ^ 2 * z.D (z.p)) * (E * z.T))
-      + E ^ 3 * ((1700/3) * z.r ^ 3 * algebraMap ℝ F (z.c.I) * (E * z.T) ^ 3) + E ^ 6 * ((-15/2) * z.r ^ 3 * algebraMap ℝ F (z.c.I)) + E ^ 6 * ((21/4) * z.r ^ 3 * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e)) + E ^ 5 * (7 * z.r ^ 3 * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.j) * (E * z.p)))
-      + (E ^ 3 * (37 * z.r ^ 3 * algebraMap ℝ F (z.c.P) * (E * z.p) ^ 2 * (E * z.T)) + E ^ 3 * (7 * z.r ^ 3 * algebraMap ℝ F (z.c.P) * (E * z.p) * (E ^ 2 * z.D (z.T))) + E ^ 3 * ((-7) * z.r ^ 3 * algebraMap ℝ F (z.c.P) * (E ^ 2 * z.D (z.p)) * (E * z.T)) + E ^ 3 * (37 * z.r ^ 3 * algebraMap ℝ F (z.c.P) * (E * z.T) ^ 3)
-      + E ^ 6 * ((35/12) * z.r ^ 3 * algebraMap ℝ F (z.c.P)) + E ^ 5 * ((83/2) * z.r ^ 3 * algebraMap ℝ F (z.c.e) * (E * z.T)) + E ^ 6 * ((11/4) * z.r ^ 3 * algebraMap ℝ F (z.c.j) ^ 2) + E ^ 4 * ((160/3) * z.r ^ 3 * algebraMap ℝ F (z.c.j) * (E * z.p) * (E * z.T))))))
-      + ((((E ^ 4 * ((-17) * z.r ^ 3 * algebraMap ℝ F (z.c.j) * (E ^ 2 * z.D (z.T))) + E ^ 6 * ((-42) * z.r ^ 3 * algebraMap ℝ F (z.c.higher 0 4)) + E ^ 2 * (485 * z.r ^ 3 * (E * z.p) ^ 4)
-      + E ^ 2 * ((-1031/3) * z.r ^ 3 * (E * z.p) ^ 2 * (E ^ 2 * z.D (z.p))) + E ^ 2 * (998 * z.r ^ 3 * (E * z.p) ^ 2 * (E * z.T) ^ 2) + E ^ 2 * ((-59/3) * z.r ^ 3 * (E * z.p) * (E ^ 3 * z.D (z.D (z.p)))) + E ^ 2 * ((-334/3) * z.r ^ 3 * (E * z.p) * (E * z.T) * (E ^ 2 * z.D (z.T))))
-      + (E ^ 2 * ((16/3) * z.r ^ 3 * (E ^ 2 * z.D (z.p)) ^ 2) + E ^ 2 * ((-697/3) * z.r ^ 3 * (E ^ 2 * z.D (z.p)) * (E * z.T) ^ 2) + E ^ 2 * (513 * z.r ^ 3 * (E * z.T) ^ 4)
-      + E ^ 2 * ((-59/3) * z.r ^ 3 * (E * z.T) * (E ^ 3 * z.D (z.D (z.T)))) + E ^ 5 * ((-389/3) * z.r ^ 3 * (E * z.T)) + E ^ 2 * ((16/3) * z.r ^ 3 * (E ^ 2 * z.D (z.T)) ^ 2) + E ^ 3 * (53 * z.r ^ 2 * A ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.T))))
-      + ((E ^ 2 * (10 * z.r ^ 2 * A ^ 2 * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 2) + E ^ 2 * (10 * z.r ^ 2 * A ^ 2 * algebraMap ℝ F (z.c.I) * (E * z.T) ^ 2) + E ^ 4 * ((-35/12) * z.r ^ 2 * A ^ 2 * algebraMap ℝ F (z.c.e))
-      + E ^ 3 * ((-53) * z.r ^ 2 * A ^ 2 * algebraMap ℝ F (z.c.j) * (E * z.p)) + E * (17 * z.r ^ 2 * A ^ 2 * (E * z.p) ^ 2 * (E * z.T)) + E * ((-91) * z.r ^ 2 * A ^ 2 * (E * z.p) * (E ^ 2 * z.D (z.T))) + E * (91 * z.r ^ 2 * A ^ 2 * (E ^ 2 * z.D (z.p)) * (E * z.T)))
-      + (E * (17 * z.r ^ 2 * A ^ 2 * (E * z.T) ^ 3) + E ^ 4 * ((35/6) * z.r ^ 2 * A ^ 2) + E ^ 4 * ((-52/3) * z.r ^ 2 * A * algebraMap ℝ F (z.c.I) ^ 3 * (E * z.p))
-      + E ^ 4 * ((-7) * z.r ^ 2 * A * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P) * (E * z.p)) + E ^ 3 * ((-152/3) * z.r ^ 2 * A * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p) * (E * z.T)) + E ^ 3 * (28 * z.r ^ 2 * A * algebraMap ℝ F (z.c.I) ^ 2 * (E ^ 2 * z.D (z.T))) + E ^ 4 * ((-52/3) * z.r ^ 2 * A * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * (E * z.T)))))
-      + (((E ^ 2 * (304 * z.r ^ 2 * A * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 3) + E ^ 2 * ((208/3) * z.r ^ 2 * A * algebraMap ℝ F (z.c.I) * (E * z.p) * (E ^ 2 * z.D (z.p))) + E ^ 2 * (304 * z.r ^ 2 * A * algebraMap ℝ F (z.c.I) * (E * z.p) * (E * z.T) ^ 2)
-      + E ^ 2 * ((208/3) * z.r ^ 2 * A * algebraMap ℝ F (z.c.I) * (E * z.T) * (E ^ 2 * z.D (z.T))) + E ^ 4 * ((-7) * z.r ^ 2 * A * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.j) * (E * z.T)) + E ^ 2 * (7 * z.r ^ 2 * A * algebraMap ℝ F (z.c.P) * (E * z.p) ^ 3) + E ^ 2 * (7 * z.r ^ 2 * A * algebraMap ℝ F (z.c.P) * (E * z.p) * (E ^ 2 * z.D (z.p))))
-      + (E ^ 2 * (7 * z.r ^ 2 * A * algebraMap ℝ F (z.c.P) * (E * z.p) * (E * z.T) ^ 2) + E ^ 2 * (7 * z.r ^ 2 * A * algebraMap ℝ F (z.c.P) * (E * z.T) * (E ^ 2 * z.D (z.T))) + E ^ 4 * ((-49/6) * z.r ^ 2 * A * algebraMap ℝ F (z.c.e) * (E * z.p))
-      + E ^ 3 * ((160/3) * z.r ^ 2 * A * algebraMap ℝ F (z.c.j) * (E * z.p) ^ 2) + E ^ 3 * ((-28) * z.r ^ 2 * A * algebraMap ℝ F (z.c.j) * (E ^ 2 * z.D (z.p))) + E ^ 3 * ((8/3) * z.r ^ 2 * A * algebraMap ℝ F (z.c.j) * (E * z.T) ^ 2) + E * ((1612/3) * z.r ^ 2 * A * (E * z.p) ^ 3 * (E * z.T))))
-      + ((E * ((562/3) * z.r ^ 2 * A * (E * z.p) ^ 2 * (E ^ 2 * z.D (z.T))) + E * ((-236) * z.r ^ 2 * A * (E * z.p) * (E ^ 2 * z.D (z.p)) * (E * z.T)) + E * ((1612/3) * z.r ^ 2 * A * (E * z.p) * (E * z.T) ^ 3)
-      + E * ((-36) * z.r ^ 2 * A * (E * z.p) * (E ^ 3 * z.D (z.D (z.T)))) + E ^ 4 * ((-47/3) * z.r ^ 2 * A * (E * z.p)) + E * (36 * z.r ^ 2 * A * (E ^ 3 * z.D (z.D (z.p))) * (E * z.T)) + E * ((-146/3) * z.r ^ 2 * A * (E * z.T) ^ 2 * (E ^ 2 * z.D (z.T))))
-      + (E ^ 5 * (6 * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 4 * (E * z.T)) + E ^ 5 * (2 * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 3 * algebraMap ℝ F (z.c.P) * (E * z.T)) + E ^ 4 * ((-36) * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 3 * (E * z.p) ^ 2) + E ^ 4 * (4 * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 3 * (E ^ 2 * z.D (z.p)))
-      + E ^ 4 * ((-4) * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P) * (E * z.p) ^ 2) + E ^ 4 * (4 * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P) * (E * z.T) ^ 2) + E ^ 6 * ((7/2) * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.e)) + E ^ 5 * ((-7) * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.j) * (E * z.p)))))))
-      + (((((E ^ 3 * ((-168) * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p) ^ 2 * (E * z.T)) + E ^ 3 * ((-48) * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p) * (E ^ 2 * z.D (z.T))) + E ^ 3 * (38 * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * (E ^ 2 * z.D (z.p)) * (E * z.T))
-      + E ^ 3 * ((-156) * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.T) ^ 3) + E ^ 3 * (2 * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * (E ^ 3 * z.D (z.D (z.T)))) + E ^ 6 * ((-76/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2) + E ^ 6 * ((-3/2) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e)))
-      + (E ^ 5 * ((-2) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.j) * (E * z.p)) + E ^ 3 * ((-22) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E * z.p) ^ 2 * (E * z.T)) + E ^ 3 * ((-2) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E * z.p) * (E ^ 2 * z.D (z.T)))
-      + E ^ 3 * (2 * z.r ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E ^ 2 * z.D (z.p)) * (E * z.T)) + E ^ 3 * ((-22) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E * z.T) ^ 3) + E ^ 6 * ((-13/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P)) + E ^ 5 * ((-127/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * (E * z.T))))
-      + ((E ^ 6 * ((-1/2) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) ^ 2) + E ^ 4 * ((-36) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * (E * z.p) * (E * z.T)) + E ^ 4 * (4 * z.r ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * (E ^ 2 * z.D (z.T)))
-      + E ^ 6 * (12 * z.r ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.higher 0 4)) + E ^ 2 * ((-236) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 4) + E ^ 2 * ((1048/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 2 * (E ^ 2 * z.D (z.p))) + E ^ 2 * ((-572) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 2 * (E * z.T) ^ 2))
-      + (E ^ 2 * ((-116/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * (E * z.p) * (E ^ 3 * z.D (z.D (z.p)))) + E ^ 2 * ((604/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * (E * z.p) * (E * z.T) * (E ^ 2 * z.D (z.T))) + E ^ 2 * ((-152/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * (E ^ 2 * z.D (z.p)) ^ 2)
-      + E ^ 2 * (148 * z.r ^ 2 * algebraMap ℝ F (z.c.I) * (E ^ 2 * z.D (z.p)) * (E * z.T) ^ 2) + E ^ 2 * ((-336) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * (E * z.T) ^ 4) + E ^ 2 * ((-116/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * (E * z.T) * (E ^ 3 * z.D (z.D (z.T)))) + E ^ 5 * ((410/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * (E * z.T)))))
-      + (((E ^ 2 * ((-152/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * (E ^ 2 * z.D (z.T)) ^ 2) + E ^ 6 * ((7/4) * z.r ^ 2 * algebraMap ℝ F (z.c.P) ^ 2) + E ^ 5 * ((-13) * z.r ^ 2 * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) * (E * z.T))
-      + E ^ 4 * ((-8) * z.r ^ 2 * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.j) * (E * z.p) * (E * z.T)) + E ^ 2 * (28 * z.r ^ 2 * algebraMap ℝ F (z.c.P) * (E * z.p) ^ 2 * (E ^ 2 * z.D (z.p))) + E ^ 2 * ((-24) * z.r ^ 2 * algebraMap ℝ F (z.c.P) * (E * z.p) ^ 2 * (E * z.T) ^ 2) + E ^ 2 * ((-14) * z.r ^ 2 * algebraMap ℝ F (z.c.P) * (E * z.p) * (E ^ 3 * z.D (z.D (z.p)))))
-      + (E ^ 2 * (20 * z.r ^ 2 * algebraMap ℝ F (z.c.P) * (E * z.p) * (E * z.T) * (E ^ 2 * z.D (z.T))) + E ^ 2 * ((-14) * z.r ^ 2 * algebraMap ℝ F (z.c.P) * (E ^ 2 * z.D (z.p)) ^ 2) + E ^ 2 * (8 * z.r ^ 2 * algebraMap ℝ F (z.c.P) * (E ^ 2 * z.D (z.p)) * (E * z.T) ^ 2)
-      + E ^ 2 * ((-24) * z.r ^ 2 * algebraMap ℝ F (z.c.P) * (E * z.T) ^ 4) + E ^ 2 * ((-14) * z.r ^ 2 * algebraMap ℝ F (z.c.P) * (E * z.T) * (E ^ 3 * z.D (z.D (z.T)))) + E ^ 5 * ((53/3) * z.r ^ 2 * algebraMap ℝ F (z.c.P) * (E * z.T)) + E ^ 2 * ((-14) * z.r ^ 2 * algebraMap ℝ F (z.c.P) * (E ^ 2 * z.D (z.T)) ^ 2)))
-      + ((E ^ 6 * ((-7/4) * z.r ^ 2 * algebraMap ℝ F (z.c.P₁)) + E ^ 6 * ((-7/4) * z.r ^ 2 * algebraMap ℝ F (z.c.A₁)) + E ^ 4 * ((-45/2) * z.r ^ 2 * algebraMap ℝ F (z.c.e) * (E * z.p) ^ 2)
-      + E ^ 4 * ((-21/2) * z.r ^ 2 * algebraMap ℝ F (z.c.e) * (E ^ 2 * z.D (z.p))) + E ^ 4 * ((-521/6) * z.r ^ 2 * algebraMap ℝ F (z.c.e) * (E * z.T) ^ 2) + E ^ 5 * ((-3) * z.r ^ 2 * algebraMap ℝ F (z.c.j) ^ 2 * (E * z.T)) + E ^ 3 * ((-49) * z.r ^ 2 * algebraMap ℝ F (z.c.j) * (E * z.p) ^ 3))
-      + (E ^ 3 * (57 * z.r ^ 2 * algebraMap ℝ F (z.c.j) * (E * z.p) * (E ^ 2 * z.D (z.p))) + E ^ 3 * ((-61) * z.r ^ 2 * algebraMap ℝ F (z.c.j) * (E * z.p) * (E * z.T) ^ 2) + E ^ 3 * ((-2) * z.r ^ 2 * algebraMap ℝ F (z.c.j) * (E ^ 3 * z.D (z.D (z.p)))) + E ^ 3 * (47 * z.r ^ 2 * algebraMap ℝ F (z.c.j) * (E * z.T) * (E ^ 2 * z.D (z.T)))
-      + E ^ 5 * (48 * z.r ^ 2 * algebraMap ℝ F (z.c.higher 0 4) * (E * z.T)) + E * ((-454) * z.r ^ 2 * (E * z.p) ^ 4 * (E * z.T)) + E * (28 * z.r ^ 2 * (E * z.p) ^ 3 * (E ^ 2 * z.D (z.T))) + E * ((2746/3) * z.r ^ 2 * (E * z.p) ^ 2 * (E ^ 2 * z.D (z.p)) * (E * z.T))))))
-      + ((((E * ((-640) * z.r ^ 2 * (E * z.p) ^ 2 * (E * z.T) ^ 3) + E * (112 * z.r ^ 2 * (E * z.p) ^ 2 * (E ^ 3 * z.D (z.D (z.T)))) + E ^ 4 * ((-1) * z.r ^ 2 * (E * z.p) ^ 2)
-      + E * ((-42) * z.r ^ 2 * (E * z.p) * (E ^ 2 * z.D (z.p)) * (E ^ 2 * z.D (z.T))) + E * ((-716/3) * z.r ^ 2 * (E * z.p) * (E ^ 3 * z.D (z.D (z.p))) * (E * z.T)) + E * ((2296/3) * z.r ^ 2 * (E * z.p) * (E * z.T) ^ 2 * (E ^ 2 * z.D (z.T))) + E * ((-572/3) * z.r ^ 2 * (E ^ 2 * z.D (z.p)) ^ 2 * (E * z.T)))
-      + (E * (178 * z.r ^ 2 * (E ^ 2 * z.D (z.p)) * (E * z.T) ^ 3) + E * ((-2) * z.r ^ 2 * (E ^ 2 * z.D (z.p)) * (E ^ 3 * z.D (z.D (z.T)))) + E ^ 4 * ((143/6) * z.r ^ 2 * (E ^ 2 * z.D (z.p)))
-      + E * (2 * z.r ^ 2 * (E ^ 3 * z.D (z.D (z.p))) * (E ^ 2 * z.D (z.T))) + E * ((-186) * z.r ^ 2 * (E * z.T) ^ 5) + E * ((-380/3) * z.r ^ 2 * (E * z.T) ^ 2 * (E ^ 3 * z.D (z.D (z.T)))) + E ^ 4 * (269 * z.r ^ 2 * (E * z.T) ^ 2)))
-      + ((E * ((-698/3) * z.r ^ 2 * (E * z.T) * (E ^ 2 * z.D (z.T)) ^ 2) + E ^ 2 * (15 * z.r * A ^ 3 * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p)) + E ^ 2 * (15 * z.r * A ^ 3 * algebraMap ℝ F (z.c.j) * (E * z.T))
-      + (-15) * z.r * A ^ 3 * (E * z.p) ^ 3 + (-15) * z.r * A ^ 3 * (E * z.p) * (E ^ 2 * z.D (z.p)) + (-15) * z.r * A ^ 3 * (E * z.p) * (E * z.T) ^ 2 + (-15) * z.r * A ^ 3 * (E * z.T) * (E ^ 2 * z.D (z.T)))
-      + (E ^ 4 * (z.r * A ^ 2 * algebraMap ℝ F (z.c.I) ^ 4) + E ^ 3 * ((-8) * z.r * A ^ 2 * algebraMap ℝ F (z.c.I) ^ 3 * (E * z.T)) + E ^ 2 * ((-112/3) * z.r * A ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p) ^ 2)
-      + E ^ 2 * (11 * z.r * A ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * (E ^ 2 * z.D (z.p))) + E ^ 2 * ((-40) * z.r * A ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.T) ^ 2) + E ^ 4 * ((47/6) * z.r * A ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e)) + E ^ 3 * (8 * z.r * A ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * (E * z.p)))))
-      + (((E * ((-52) * z.r * A ^ 2 * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 2 * (E * z.T)) + E * ((-4) * z.r * A ^ 2 * algebraMap ℝ F (z.c.I) * (E * z.p) * (E ^ 2 * z.D (z.T))) + E * (4 * z.r * A ^ 2 * algebraMap ℝ F (z.c.I) * (E ^ 2 * z.D (z.p)) * (E * z.T))
-      + E * ((-52) * z.r * A ^ 2 * algebraMap ℝ F (z.c.I) * (E * z.T) ^ 3) + E ^ 4 * ((-115/6) * z.r * A ^ 2 * algebraMap ℝ F (z.c.I)) + E ^ 4 * ((21/4) * z.r * A ^ 2 * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e)) + E ^ 4 * ((35/4) * z.r * A ^ 2 * algebraMap ℝ F (z.c.P)))
-      + (E ^ 3 * ((95/6) * z.r * A ^ 2 * algebraMap ℝ F (z.c.e) * (E * z.T)) + E ^ 4 * ((11/4) * z.r * A ^ 2 * algebraMap ℝ F (z.c.j) ^ 2) + E ^ 2 * ((8/3) * z.r * A ^ 2 * algebraMap ℝ F (z.c.j) * (E * z.p) * (E * z.T))
-      + E ^ 2 * (11 * z.r * A ^ 2 * algebraMap ℝ F (z.c.j) * (E ^ 2 * z.D (z.T))) + E ^ 4 * ((-42) * z.r * A ^ 2 * algebraMap ℝ F (z.c.higher 0 4)) + (49/3) * z.r * A ^ 2 * (E * z.p) ^ 4 + (-77/3) * z.r * A ^ 2 * (E * z.p) ^ 2 * (E ^ 2 * z.D (z.p))))
-      + (((-14/3) * z.r * A ^ 2 * (E * z.p) ^ 2 * (E * z.T) ^ 2 + (-15) * z.r * A ^ 2 * (E * z.p) * (E ^ 3 * z.D (z.D (z.p))) + (-86/3) * z.r * A ^ 2 * (E * z.p) * (E * z.T) * (E ^ 2 * z.D (z.T))
-      + (-12) * z.r * A ^ 2 * (E ^ 2 * z.D (z.p)) ^ 2 + 3 * z.r * A ^ 2 * (E ^ 2 * z.D (z.p)) * (E * z.T) ^ 2 + (-21) * z.r * A ^ 2 * (E * z.T) ^ 4 + (-15) * z.r * A ^ 2 * (E * z.T) * (E ^ 3 * z.D (z.D (z.T))))
-      + (E ^ 3 * ((-113/3) * z.r * A ^ 2 * (E * z.T)) + (-12) * z.r * A ^ 2 * (E ^ 2 * z.D (z.T)) ^ 2 + E ^ 4 * (6 * z.r * A * algebraMap ℝ F (z.c.I) ^ 4 * (E * z.p)) + E ^ 4 * (2 * z.r * A * algebraMap ℝ F (z.c.I) ^ 3 * algebraMap ℝ F (z.c.P) * (E * z.p))
-      + E ^ 3 * (36 * z.r * A * algebraMap ℝ F (z.c.I) ^ 3 * (E * z.p) * (E * z.T)) + E ^ 3 * ((-4) * z.r * A * algebraMap ℝ F (z.c.I) ^ 3 * (E ^ 2 * z.D (z.T))) + E ^ 3 * (8 * z.r * A * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P) * (E * z.p) * (E * z.T)) + E ^ 4 * (7 * z.r * A * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.j) * (E * z.T))))))))
-      + ((((((E ^ 2 * ((-16) * z.r * A * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p) ^ 3) + E ^ 2 * ((-50) * z.r * A * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p) * (E ^ 2 * z.D (z.p))) + E ^ 2 * ((-4) * z.r * A * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p) * (E * z.T) ^ 2)
-      + E ^ 2 * (2 * z.r * A * algebraMap ℝ F (z.c.I) ^ 2 * (E ^ 3 * z.D (z.D (z.p)))) + E ^ 2 * ((-40) * z.r * A * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.T) * (E ^ 2 * z.D (z.T))) + E ^ 4 * (2 * z.r * A * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.j) * (E * z.T)) + E ^ 2 * ((-2) * z.r * A * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E * z.p) ^ 3))
-      + (E ^ 2 * ((-2) * z.r * A * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E * z.p) * (E ^ 2 * z.D (z.p))) + E ^ 2 * ((-2) * z.r * A * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E * z.p) * (E * z.T) ^ 2) + E ^ 2 * ((-2) * z.r * A * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E * z.T) * (E ^ 2 * z.D (z.T)))
-      + E ^ 4 * (6 * z.r * A * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * (E * z.p)) + E ^ 3 * (2 * z.r * A * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * (E * z.p) ^ 2) + E ^ 3 * (4 * z.r * A * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * (E ^ 2 * z.D (z.p))) + E ^ 3 * (38 * z.r * A * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * (E * z.T) ^ 2)))
-      + ((E * ((-116) * z.r * A * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 3 * (E * z.T)) + E * ((-20) * z.r * A * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 2 * (E ^ 2 * z.D (z.T))) + E * ((-92) * z.r * A * algebraMap ℝ F (z.c.I) * (E * z.p) * (E ^ 2 * z.D (z.p)) * (E * z.T))
-      + E * ((-116) * z.r * A * algebraMap ℝ F (z.c.I) * (E * z.p) * (E * z.T) ^ 3) + E * ((-4) * z.r * A * algebraMap ℝ F (z.c.I) * (E * z.p) * (E ^ 3 * z.D (z.D (z.T)))) + E ^ 4 * ((170/3) * z.r * A * algebraMap ℝ F (z.c.I) * (E * z.p)) + E * (4 * z.r * A * algebraMap ℝ F (z.c.I) * (E ^ 3 * z.D (z.D (z.p))) * (E * z.T)))
-      + (E * ((-112) * z.r * A * algebraMap ℝ F (z.c.I) * (E * z.T) ^ 2 * (E ^ 2 * z.D (z.T))) + E ^ 4 * (2 * z.r * A * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) * (E * z.p)) + E ^ 3 * (8 * z.r * A * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.j) * (E * z.T) ^ 2)
-      + E * ((-8) * z.r * A * algebraMap ℝ F (z.c.P) * (E * z.p) ^ 3 * (E * z.T)) + E * ((-8) * z.r * A * algebraMap ℝ F (z.c.P) * (E * z.p) * (E ^ 2 * z.D (z.p)) * (E * z.T)) + E * ((-8) * z.r * A * algebraMap ℝ F (z.c.P) * (E * z.p) * (E * z.T) ^ 3) + E ^ 4 * ((85/6) * z.r * A * algebraMap ℝ F (z.c.P) * (E * z.p)))))
-      + (((E * ((-8) * z.r * A * algebraMap ℝ F (z.c.P) * (E * z.T) ^ 2 * (E ^ 2 * z.D (z.T))) + E ^ 5 * ((25/4) * z.r * A * algebraMap ℝ F (z.c.e) * algebraMap ℝ F (z.c.j)) + E ^ 3 * ((20/3) * z.r * A * algebraMap ℝ F (z.c.e) * (E * z.p) * (E * z.T))
-      + E ^ 3 * (5 * z.r * A * algebraMap ℝ F (z.c.e) * (E ^ 2 * z.D (z.T))) + E ^ 2 * (31 * z.r * A * algebraMap ℝ F (z.c.j) * (E * z.p) ^ 2 * (E * z.T)) + E ^ 2 * ((-17) * z.r * A * algebraMap ℝ F (z.c.j) * (E * z.p) * (E ^ 2 * z.D (z.T))) + E ^ 2 * (7 * z.r * A * algebraMap ℝ F (z.c.j) * (E ^ 2 * z.D (z.p)) * (E * z.T)))
-      + (E ^ 2 * (43 * z.r * A * algebraMap ℝ F (z.c.j) * (E * z.T) ^ 3) + E ^ 2 * (2 * z.r * A * algebraMap ℝ F (z.c.j) * (E ^ 3 * z.D (z.D (z.T)))) + E ^ 5 * ((-5) * z.r * A * algebraMap ℝ F (z.c.j))
-      + E ^ 5 * ((-24) * z.r * A * algebraMap ℝ F (z.c.higher 1 3)) + E ^ 4 * ((-24) * z.r * A * algebraMap ℝ F (z.c.higher 0 4) * (E * z.p)) + 10 * z.r * A * (E * z.p) ^ 5 + (142/3) * z.r * A * (E * z.p) ^ 3 * (E ^ 2 * z.D (z.p))))
-      + (((-72) * z.r * A * (E * z.p) ^ 3 * (E * z.T) ^ 2 + (-8/3) * z.r * A * (E * z.p) ^ 2 * (E ^ 3 * z.D (z.D (z.p))) + (-140/3) * z.r * A * (E * z.p) ^ 2 * (E * z.T) * (E ^ 2 * z.D (z.T))
-      + (-116/3) * z.r * A * (E * z.p) * (E ^ 2 * z.D (z.p)) ^ 2 + 6 * z.r * A * (E * z.p) * (E ^ 2 * z.D (z.p)) * (E * z.T) ^ 2 + (-82) * z.r * A * (E * z.p) * (E * z.T) ^ 4 + (-44/3) * z.r * A * (E * z.p) * (E * z.T) * (E ^ 3 * z.D (z.D (z.T))))
-      + (E ^ 3 * (142 * z.r * A * (E * z.p) * (E * z.T)) + (10/3) * z.r * A * (E * z.p) * (E ^ 2 * z.D (z.T)) ^ 2 + 6 * z.r * A * (E ^ 2 * z.D (z.p)) * (E ^ 3 * z.D (z.D (z.p))) + (-42) * z.r * A * (E ^ 2 * z.D (z.p)) * (E * z.T) * (E ^ 2 * z.D (z.T))
-      + 12 * z.r * A * (E ^ 3 * z.D (z.D (z.p))) * (E * z.T) ^ 2 + (-88) * z.r * A * (E * z.T) ^ 3 * (E ^ 2 * z.D (z.T)) + 6 * z.r * A * (E ^ 2 * z.D (z.T)) * (E ^ 3 * z.D (z.D (z.T))) + E ^ 3 * ((-29/2) * z.r * A * (E ^ 2 * z.D (z.T)))))))
-      + ((((E ^ 6 * ((-1) * z.r * algebraMap ℝ F (z.c.I) ^ 3 * algebraMap ℝ F (z.c.e)) + E ^ 6 * (6 * z.r * algebraMap ℝ F (z.c.I) ^ 3) + E ^ 6 * (z.r * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P))
-      + E ^ 5 * (z.r * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.e) * (E * z.T)) + E ^ 2 * (32 * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p) ^ 4) + E ^ 2 * ((-80) * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p) ^ 2 * (E ^ 2 * z.D (z.p))) + E ^ 2 * (32 * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p) ^ 2 * (E * z.T) ^ 2))
-      + (E ^ 2 * (12 * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p) * (E ^ 3 * z.D (z.D (z.p)))) + E ^ 2 * ((-72) * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p) * (E * z.T) * (E ^ 2 * z.D (z.T))) + E ^ 2 * (12 * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (E ^ 2 * z.D (z.p)) ^ 2)
-      + E ^ 2 * ((-8) * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (E ^ 2 * z.D (z.p)) * (E * z.T) ^ 2) + E ^ 2 * (12 * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.T) * (E ^ 3 * z.D (z.D (z.T)))) + E ^ 5 * (4 * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.T)) + E ^ 2 * (12 * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (E ^ 2 * z.D (z.T)) ^ 2)))
-      + ((E ^ 6 * ((-1/2) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) ^ 2) + E ^ 5 * (2 * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) * (E * z.T)) + E ^ 2 * ((-8) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E * z.p) ^ 2 * (E ^ 2 * z.D (z.p)))
-      + E ^ 2 * (4 * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E * z.p) * (E ^ 3 * z.D (z.D (z.p)))) + E ^ 2 * ((-8) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E * z.p) * (E * z.T) * (E ^ 2 * z.D (z.T))) + E ^ 2 * (4 * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E ^ 2 * z.D (z.p)) ^ 2) + E ^ 2 * (4 * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E * z.T) * (E ^ 3 * z.D (z.D (z.T)))))
-      + (E ^ 5 * ((-2) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E * z.T)) + E ^ 2 * (4 * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E ^ 2 * z.D (z.T)) ^ 2) + E ^ 6 * ((1/2) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P₁))
-      + E ^ 6 * ((1/2) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.A₁)) + E ^ 4 * (3 * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * (E * z.p) ^ 2) + E ^ 4 * (4 * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * (E ^ 2 * z.D (z.p))) + E ^ 4 * (39 * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * (E * z.T) ^ 2))))
-      + (((E ^ 3 * ((-4) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * (E * z.p) * (E ^ 2 * z.D (z.p))) + E ^ 3 * ((-4) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * (E * z.T) * (E ^ 2 * z.D (z.T))) + E * (64 * z.r * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 4 * (E * z.T))
-      + E * ((-16) * z.r * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 3 * (E ^ 2 * z.D (z.T))) + E * ((-320) * z.r * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 2 * (E ^ 2 * z.D (z.p)) * (E * z.T)) + E * (64 * z.r * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 2 * (E * z.T) ^ 3) + E * ((-24) * z.r * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 2 * (E ^ 3 * z.D (z.D (z.T)))))
-      + (E ^ 4 * (18 * z.r * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 2) + E * (16 * z.r * algebraMap ℝ F (z.c.I) * (E * z.p) * (E ^ 2 * z.D (z.p)) * (E ^ 2 * z.D (z.T))) + E * (136 * z.r * algebraMap ℝ F (z.c.I) * (E * z.p) * (E ^ 3 * z.D (z.D (z.p))) * (E * z.T))
-      + E * ((-320) * z.r * algebraMap ℝ F (z.c.I) * (E * z.p) * (E * z.T) ^ 2 * (E ^ 2 * z.D (z.T))) + E * (120 * z.r * algebraMap ℝ F (z.c.I) * (E ^ 2 * z.D (z.p)) ^ 2 * (E * z.T)) + E * ((-16) * z.r * algebraMap ℝ F (z.c.I) * (E ^ 2 * z.D (z.p)) * (E * z.T) ^ 3) + E ^ 4 * ((-50/3) * z.r * algebraMap ℝ F (z.c.I) * (E ^ 2 * z.D (z.p)))))
-      + ((E * (112 * z.r * algebraMap ℝ F (z.c.I) * (E * z.T) ^ 2 * (E ^ 3 * z.D (z.D (z.T)))) + E ^ 4 * ((-146) * z.r * algebraMap ℝ F (z.c.I) * (E * z.T) ^ 2) + E * (136 * z.r * algebraMap ℝ F (z.c.I) * (E * z.T) * (E ^ 2 * z.D (z.T)) ^ 2)
-      + E ^ 5 * ((-2) * z.r * algebraMap ℝ F (z.c.P) ^ 2 * (E * z.T)) + E ^ 4 * (8 * z.r * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) * (E * z.T) ^ 2) + E * ((-32) * z.r * algebraMap ℝ F (z.c.P) * (E * z.p) ^ 2 * (E ^ 2 * z.D (z.p)) * (E * z.T)) + E * (16 * z.r * algebraMap ℝ F (z.c.P) * (E * z.p) * (E ^ 3 * z.D (z.D (z.p))) * (E * z.T)))
-      + (E * ((-32) * z.r * algebraMap ℝ F (z.c.P) * (E * z.p) * (E * z.T) ^ 2 * (E ^ 2 * z.D (z.T))) + E * (16 * z.r * algebraMap ℝ F (z.c.P) * (E ^ 2 * z.D (z.p)) ^ 2 * (E * z.T)) + E ^ 4 * ((-7/2) * z.r * algebraMap ℝ F (z.c.P) * (E ^ 2 * z.D (z.p))) + E * (16 * z.r * algebraMap ℝ F (z.c.P) * (E * z.T) ^ 2 * (E ^ 3 * z.D (z.D (z.T))))
-      + E ^ 4 * ((-24) * z.r * algebraMap ℝ F (z.c.P) * (E * z.T) ^ 2) + E * (16 * z.r * algebraMap ℝ F (z.c.P) * (E * z.T) * (E ^ 2 * z.D (z.T)) ^ 2) + E ^ 5 * (2 * z.r * algebraMap ℝ F (z.c.P₁) * (E * z.T)) + E ^ 5 * (2 * z.r * algebraMap ℝ F (z.c.A₁) * (E * z.T)))))))
-      + (((((E ^ 6 * ((3/4) * z.r * algebraMap ℝ F (z.c.e) ^ 2) + E ^ 3 * (37 * z.r * algebraMap ℝ F (z.c.e) * (E * z.p) ^ 2 * (E * z.T)) + E ^ 3 * ((-17) * z.r * algebraMap ℝ F (z.c.e) * (E * z.p) * (E ^ 2 * z.D (z.T)))
-      + E ^ 3 * (7 * z.r * algebraMap ℝ F (z.c.e) * (E ^ 2 * z.D (z.p)) * (E * z.T)) + E ^ 3 * (49 * z.r * algebraMap ℝ F (z.c.e) * (E * z.T) ^ 3) + E ^ 3 * (2 * z.r * algebraMap ℝ F (z.c.e) * (E ^ 3 * z.D (z.D (z.T)))) + E ^ 6 * ((-2) * z.r * algebraMap ℝ F (z.c.e)))
-      + (E ^ 2 * ((-24) * z.r * algebraMap ℝ F (z.c.j) * (E * z.p) * (E ^ 2 * z.D (z.p)) * (E * z.T)) + E ^ 5 * (12 * z.r * algebraMap ℝ F (z.c.j) * (E * z.p)) + E ^ 2 * ((-24) * z.r * algebraMap ℝ F (z.c.j) * (E * z.T) ^ 2 * (E ^ 2 * z.D (z.T)))
-      + E ^ 6 * ((-8) * z.r * algebraMap ℝ F (z.c.higher 2 2)) + E ^ 5 * ((-6) * z.r * algebraMap ℝ F (z.c.higher 1 3) * (E * z.p)) + (-32) * z.r * (E * z.p) ^ 6 + 48 * z.r * (E * z.p) ^ 4 * (E ^ 2 * z.D (z.p))))
-      + ((20 * z.r * (E * z.p) ^ 3 * (E ^ 3 * z.D (z.D (z.p))) + (-24) * z.r * (E * z.p) ^ 3 * (E * z.T) * (E ^ 2 * z.D (z.T)) + 100 * z.r * (E * z.p) ^ 2 * (E ^ 2 * z.D (z.p)) ^ 2
-      + (-232) * z.r * (E * z.p) ^ 2 * (E ^ 2 * z.D (z.p)) * (E * z.T) ^ 2 + 32 * z.r * (E * z.p) ^ 2 * (E * z.T) ^ 4 + (-44) * z.r * (E * z.p) ^ 2 * (E * z.T) * (E ^ 3 * z.D (z.D (z.T))) + E ^ 3 * ((-80) * z.r * (E * z.p) ^ 2 * (E * z.T)))
-      + (12 * z.r * (E * z.p) ^ 2 * (E ^ 2 * z.D (z.T)) ^ 2 + (-56) * z.r * (E * z.p) * (E ^ 2 * z.D (z.p)) * (E ^ 3 * z.D (z.D (z.p))) + 136 * z.r * (E * z.p) * (E ^ 2 * z.D (z.p)) * (E * z.T) * (E ^ 2 * z.D (z.T))
-      + 188 * z.r * (E * z.p) * (E ^ 3 * z.D (z.D (z.p))) * (E * z.T) ^ 2 + (-296) * z.r * (E * z.p) * (E * z.T) ^ 3 * (E ^ 2 * z.D (z.T)) + 4 * z.r * (E * z.p) * (E ^ 2 * z.D (z.T)) * (E ^ 3 * z.D (z.D (z.T))) + E ^ 3 * (53 * z.r * (E * z.p) * (E ^ 2 * z.D (z.T))))))
-      + ((((-28) * z.r * (E ^ 2 * z.D (z.p)) ^ 3 + 140 * z.r * (E ^ 2 * z.D (z.p)) ^ 2 * (E * z.T) ^ 2 + 4 * z.r * (E ^ 2 * z.D (z.p)) * (E ^ 4 * z.D (z.D (z.D (z.p))))
-      + (-8) * z.r * (E ^ 2 * z.D (z.p)) * (E * z.T) ^ 4 + (-32) * z.r * (E ^ 2 * z.D (z.p)) * (E * z.T) * (E ^ 3 * z.D (z.D (z.T))) + E ^ 3 * ((-152/3) * z.r * (E ^ 2 * z.D (z.p)) * (E * z.T)) + (-28) * z.r * (E ^ 2 * z.D (z.p)) * (E ^ 2 * z.D (z.T)) ^ 2)
-      + (4 * z.r * (E ^ 3 * z.D (z.D (z.p))) ^ 2 + (-28) * z.r * (E ^ 3 * z.D (z.D (z.p))) * (E * z.T) * (E ^ 2 * z.D (z.T)) + 124 * z.r * (E * z.T) ^ 3 * (E ^ 3 * z.D (z.D (z.T)))
-      + E ^ 3 * ((-148) * z.r * (E * z.T) ^ 3) + 188 * z.r * (E * z.T) ^ 2 * (E ^ 2 * z.D (z.T)) ^ 2 + 4 * z.r * (E ^ 2 * z.D (z.T)) * (E ^ 4 * z.D (z.D (z.D (z.T)))) + 4 * z.r * (E ^ 3 * z.D (z.D (z.T))) ^ 2))
-      + ((E ^ 3 * ((-11/2) * z.r * (E ^ 3 * z.D (z.D (z.T)))) + E ^ 6 * (6 * z.r) + E ^ 2 * ((-13/6) * A ^ 3 * algebraMap ℝ F (z.c.e) * (E * z.p))
-      + E ^ 2 * ((53/6) * A ^ 3 * (E * z.p)) + E ^ 4 * ((-2) * A ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.e)) + E ^ 4 * (4 * A ^ 2 * algebraMap ℝ F (z.c.I) ^ 2) + E ^ 4 * ((-3/2) * A ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e)))
-      + (E ^ 4 * ((-5/2) * A ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P)) + E ^ 3 * ((-15) * A ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * (E * z.T)) + E ^ 4 * ((-1/2) * A ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) ^ 2) + E ^ 4 * (12 * A ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.higher 0 4))
-      + E ^ 3 * (34 * A ^ 2 * algebraMap ℝ F (z.c.I) * (E * z.T)) + E ^ 3 * ((-8) * A ^ 2 * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) * (E * z.T)) + E ^ 3 * ((-17) * A ^ 2 * algebraMap ℝ F (z.c.P) * (E * z.T)) + E ^ 2 * ((-1) * A ^ 2 * algebraMap ℝ F (z.c.e) * (E * z.p) ^ 2)))))
-      + ((((E ^ 2 * ((1/2) * A ^ 2 * algebraMap ℝ F (z.c.e) * (E ^ 2 * z.D (z.p))) + E ^ 2 * ((-16) * A ^ 2 * algebraMap ℝ F (z.c.e) * (E * z.T) ^ 2) + E ^ 3 * ((-3) * A ^ 2 * algebraMap ℝ F (z.c.j) ^ 2 * (E * z.T))
-      + E ^ 3 * (72 * A ^ 2 * algebraMap ℝ F (z.c.higher 0 4) * (E * z.T)) + E ^ 2 * ((-5) * A ^ 2 * (E * z.p) ^ 2) + E ^ 2 * ((-7/2) * A ^ 2 * (E ^ 2 * z.D (z.p))) + E ^ 2 * (31 * A ^ 2 * (E * z.T) ^ 2))
-      + (E ^ 4 * ((-15) * A * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p)) + E ^ 4 * ((-2) * A * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E * z.p)) + E ^ 5 * ((-1) * A * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * algebraMap ℝ F (z.c.j))
-      + E ^ 5 * (3 * A * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j)) + E ^ 5 * (6 * A * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.higher 1 3)) + E ^ 3 * ((-98) * A * algebraMap ℝ F (z.c.I) * (E * z.p) * (E * z.T)) + E ^ 3 * ((-12) * A * algebraMap ℝ F (z.c.I) * (E ^ 2 * z.D (z.T)))))
-      + ((E ^ 4 * ((-1/2) * A * algebraMap ℝ F (z.c.P) ^ 2 * (E * z.p)) + E ^ 5 * ((-3/2) * A * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.j)) + E ^ 3 * ((-14) * A * algebraMap ℝ F (z.c.P) * (E * z.p) * (E * z.T))
-      + E ^ 3 * (5 * A * algebraMap ℝ F (z.c.P) * (E ^ 2 * z.D (z.T))) + E ^ 4 * ((-1/2) * A * algebraMap ℝ F (z.c.P₁) * (E * z.p)) + E ^ 4 * ((-1/2) * A * algebraMap ℝ F (z.c.A₁) * (E * z.p)) + E ^ 4 * ((-6) * A * algebraMap ℝ F (z.c.e) * algebraMap ℝ F (z.c.j) * (E * z.T)))
-      + (E ^ 2 * (6 * A * algebraMap ℝ F (z.c.e) * (E * z.p) * (E ^ 2 * z.D (z.p))) + E ^ 2 * (6 * A * algebraMap ℝ F (z.c.e) * (E * z.T) * (E ^ 2 * z.D (z.T))) + E ^ 4 * ((-4) * A * algebraMap ℝ F (z.c.j) * (E * z.T)) + E ^ 4 * (36 * A * algebraMap ℝ F (z.c.higher 1 3) * (E * z.T))
-      + E ^ 2 * ((-9) * A * (E * z.p) ^ 3) + E ^ 2 * ((25/3) * A * (E * z.p) * (E ^ 2 * z.D (z.p))) + E ^ 2 * ((-103) * A * (E * z.p) * (E * z.T) ^ 2) + E ^ 2 * ((-5/2) * A * (E ^ 3 * z.D (z.D (z.p)))))))
-      + (((E ^ 2 * ((-7) * A * (E * z.T) * (E ^ 2 * z.D (z.T))) + E ^ 4 * ((-4) * algebraMap ℝ F (z.c.I) ^ 2 * (E * z.p) ^ 2) + E ^ 4 * (algebraMap ℝ F (z.c.I) ^ 2 * (E ^ 2 * z.D (z.p)))
-      + E ^ 4 * (algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (E ^ 2 * z.D (z.p))) + E ^ 6 * ((5/2) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e)) + E ^ 5 * ((-1) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * (E * z.p)) + E ^ 6 * (2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.higher 2 2)))
-      + (E ^ 3 * (8 * algebraMap ℝ F (z.c.I) * (E * z.p) ^ 2 * (E * z.T)) + E ^ 3 * ((-8) * algebraMap ℝ F (z.c.I) * (E * z.p) * (E ^ 2 * z.D (z.T))) + E ^ 3 * (26 * algebraMap ℝ F (z.c.I) * (E ^ 2 * z.D (z.p)) * (E * z.T))
-      + E ^ 3 * (4 * algebraMap ℝ F (z.c.I) * (E ^ 3 * z.D (z.D (z.T)))) + E ^ 6 * ((-8) * algebraMap ℝ F (z.c.I)) + E ^ 6 * ((-3/2) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e)) + E ^ 3 * (4 * algebraMap ℝ F (z.c.P) * (E * z.p) * (E ^ 2 * z.D (z.T)))))
-      + ((E ^ 3 * (4 * algebraMap ℝ F (z.c.P) * (E ^ 2 * z.D (z.p)) * (E * z.T)) + E ^ 3 * ((-2) * algebraMap ℝ F (z.c.P) * (E ^ 3 * z.D (z.D (z.T)))) + E ^ 6 * (6 * algebraMap ℝ F (z.c.P))
-      + E ^ 5 * ((-7) * algebraMap ℝ F (z.c.e) * (E * z.T)) + E ^ 4 * ((-6) * algebraMap ℝ F (z.c.j) * (E * z.p) * (E * z.T)) + E ^ 5 * (12 * algebraMap ℝ F (z.c.higher 2 2) * (E * z.T)) + E ^ 2 * (4 * (E * z.p) ^ 4))
-      + (E ^ 2 * (35 * (E * z.p) ^ 2 * (E ^ 2 * z.D (z.p))) + E ^ 2 * (36 * (E * z.p) ^ 2 * (E * z.T) ^ 2) + E ^ 2 * ((-3) * (E * z.p) * (E ^ 3 * z.D (z.D (z.p)))) + E ^ 2 * (18 * (E * z.p) * (E * z.T) * (E ^ 2 * z.D (z.T)))
-      + E ^ 2 * ((-7) * (E ^ 2 * z.D (z.p)) ^ 2) + E ^ 2 * (35 * (E ^ 2 * z.D (z.p)) * (E * z.T) ^ 2) + E ^ 2 * ((-3) * (E * z.T) * (E ^ 3 * z.D (z.D (z.T)))) + E ^ 5 * (8 * (E * z.T)))))))))
-    = E ^ 6 * z.M := by
+    Jet.wtM z E A = E ^ 6 * z.M := by
   rw [← h.a]
   simp only [Jet.M, Jet.M_0, Jet.M_1, Jet.M_2, Jet.M_3, Jet.M_4, Jet.M_5, Jet.M_6, Jet.M_7, Jet.M_8,
-    Jet.M_9, Jet.M_10, Jet.M_11, Jet.M_12, Jet.M_13, Jet.M_14, Jet.M_15, Jet.M_16]
+    Jet.M_9, Jet.M_10, Jet.M_11, Jet.M_12, Jet.M_13, Jet.M_14, Jet.M_15, Jet.M_16, Jet.wtM, Jet.wtM_0,
+    Jet.wtM_1, Jet.wtM_2, Jet.wtM_3, Jet.wtM_4, Jet.wtM_5, Jet.wtM_6, Jet.wtM_7, Jet.wtM_8, Jet.wtM_9,
+    Jet.wtM_10, Jet.wtM_11, Jet.wtM_12, Jet.wtM_13, Jet.wtM_14, Jet.wtM_15, Jet.wtM_16, Jet.wtM_17,
+    Jet.wtM_18, Jet.wtM_19, Jet.wtM_20]
   ring
 
 def coefMfix_0 (d : Params R) (E A B : R) : R :=
@@ -278,6 +370,9 @@ set_option maxHeartbeats 16000000 in -- substitute the five scaled jets into the
 theorem AtPole.val_M (h : AtPole z E A B) :
     poleM z.params E A B = 16 * z.K * (E ^ 6 * z.M) := by
   have hx := h.hom_M
+  simp only [Jet.wtM, Jet.wtM_0, Jet.wtM_1, Jet.wtM_2, Jet.wtM_3, Jet.wtM_4, Jet.wtM_5, Jet.wtM_6,
+    Jet.wtM_7, Jet.wtM_8, Jet.wtM_9, Jet.wtM_10, Jet.wtM_11, Jet.wtM_12, Jet.wtM_13, Jet.wtM_14,
+    Jet.wtM_15, Jet.wtM_16, Jet.wtM_17, Jet.wtM_18, Jet.wtM_19, Jet.wtM_20] at hx
   simp only [h.p0, h.p1, h.p2, h.p3, h.e, h.b, h.t2, h.t3] at hx
   simp only [poleM, poleM_0, poleM_1, poleM_2, poleM_3, poleM_4, poleM_5, poleM_6, poleM_7, poleM_8,
     poleM_9, poleM_10, Jet.params]
