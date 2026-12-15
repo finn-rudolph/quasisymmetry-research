@@ -431,6 +431,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - X195 closed jet_velocity and reconstructed in 12 at a3c8da6,
   no GAP, no new open lemma. Two other lemmas remain for 12.
 
+- X198 started 2026-12-14 21:11 EST. Astra xhigh, 0-1, 4 GB, 5 h, worktree. the pressure row equations. Prove the physical reconstruction and independent row assertions of 19.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a

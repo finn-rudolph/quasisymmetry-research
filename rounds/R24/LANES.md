@@ -41,8 +41,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The four unstarted proof briefs moved from M258–M261 to X187–X190.
 
-X198 reserved for [the pressure rows in 19](../../swarm/X198/BRIEF.md), Astra xhigh.
-
 Next free IDs: M262 (Claude, on hold), X199 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
@@ -150,3 +148,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X195 | the velocity jet in the rank one disk | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 20:47, 5 h | ENDED. Integration pending. [Reconstruction in 12 proved](../../swarm/X195/result.md). Astra 9,400,557 tokens. |
 | X196 | rotation when the primitive Hessian vanishes | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-14 20:59, 5 h | RUNNING. [Brief](../../swarm/X196/BRIEF.md). Prove 39 allowing arbitrary quartic and higher terms. |
 | X197 | meridional geometry at a zero pairing torus | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 21:02, 5 h | RUNNING. [Brief](../../swarm/X197/BRIEF.md). Supply the common frame and estimates for both mode bounds of 34. |
+| X198 | the pressure row equations | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 21:11, 5 h | RUNNING. [Brief](../../swarm/X198/BRIEF.md). Prove the physical reconstruction and independent row assertions of 19. |
