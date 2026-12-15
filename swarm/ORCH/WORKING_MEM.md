@@ -365,11 +365,12 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M250 started 2026-12-14 17:58 EST. Opus xhigh, 4-5, 4 GB, 5 h, worktree. continuation at zero pairing. Develop 34 on regular tori and separate estimates for reuse.
 
-- Queue M256 for 38, M257 for formal rotation in 36.
+- Queue M257 for formal rotation in 36.
   M258 follows M252 in 32, M259 follows M246 in 17, M260 follows M249 in 33.
   Check for referee qualifications and integrate the predecessors first.
 
-- M252 proof review of c6ffa0d since 18:55. 32 reduced to jet_energy and jet_moment. Opus 80 turns, 2,684,336 ms, $8.16 reported.
+- M252 accepted at 4c0024b. Only jet_energy and jet_moment remain in 32.
+  M258 should use the explicit calculation in the review.
 
 - M253 started 2026-12-14 18:19 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. higher order reconstruction in 12. Prove reconstruction using the frame and tilt results of M244.
 
