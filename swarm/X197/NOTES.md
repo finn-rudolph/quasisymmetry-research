@@ -1,4 +1,4 @@
-STATUS 21:14 | now: uniform derivative estimates | since last: (4), collar, pointwise reference and residual bounds built | next: straight segments, flatness and interpolation
+STATUS 21:23 | now: common frame rows and mode conversion | since last: full (1)–(3), including all derivatives, built on both sides | next: central jets and (5)–(6) with explicit residuals
 
 Worktree X197, pressure project only. X155 uses E × N = T, so T × E = N. The two mode estimates in ZeroJoinEstimates are separate tasks. Aim for a common collar from the inverse of the radial primitive, the signed frame and (4), and bounds on both residuals in (3). For a possible extension to all derivatives, try interpolating smooth residuals themselves along straight segments pointing to the longer side of the slab.
 
@@ -7,3 +7,5 @@ d9f307b builds. See ZeroJoinMeridian{,Equiv,Calculus,Collar,Reference} in pressu
 Try proving (1) and (2) directly with the mean value inequality. On a smaller closed collar, move from x along ±X(x) to the central level in distance O(ε). To interpolate, perturb the same direction by a small multiple of any unit vector, choosing the sign toward the longer half of the slab. A second derivative bound gives a first derivative estimate by a difference quotient. Bootstrap the exponent loss for general target spaces, then interpolate smooth residuals after proving order zero. This avoids differentiating the orbit mean under an integral.
 
 The sandbox makes the linked index read-only in swarm/sw sync. Use individual approved git add and git commit commands on named paths beforehand, then run sync and verify the tree is clean.
+
+ZeroJoinMeridianErrors.lean proves ZeroJoinSetting.meridian_estimates. Its Estimates conclusion gives the exact divergence and all ambient derivative estimates with arbitrarily small exponent loss. The scale is the true supremum of ‖v‖, including 0. ZeroJoinMeridianSegments proves uniform straight segments from the submersion, handling both sign choices and both boundaries. Scale gives flatness. Interpolation uses first differences in a cone and bootstraps the retained fraction r of the exponent to (1+r²)/2, hence at least n/(n+2) after n iterations. This works for arbitrary normed target spaces, including the strain covector. No interpolation chart needed.
