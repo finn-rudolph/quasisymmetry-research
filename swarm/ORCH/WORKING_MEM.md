@@ -562,7 +562,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X213 accepted at 754498f. No GAP. Three open steps in 27. Batch with X211 after review.
 
-- X211 started 2026-12-15 03:42 EST. Astra xhigh, 8-11, 4 GB, 5 h, worktree. excluding curvature algebraic over the clock. Prove 25 at one Taylor center, using 24 and the forced pressure rows.
+- X211 proof review of ed4c951 since 08:19. 24 named lemmas remain in 25. Astra 192,155,729 tokens.
 
 - X225–X229 ready for 23 and 13 and 21. See LANES and respect shared files.
 
