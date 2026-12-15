@@ -421,7 +421,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X187, X194 and X192 combined at f6f0162, passed job 33121699, merged 918fbdb.
   All six kernels accepted 32, 36 and 37 in 33122601.
 
-- X196 started 2026-12-14 20:59 EST. Astra xhigh, 6-7, 4 GB, 5 h, worktree. rotation when the primitive Hessian vanishes. Prove 39 allowing arbitrary quartic and higher terms.
+- X196 proof review of ec7bc23 since 01:36. 39 reduced to two local estimates besides 32 and 33. Astra 179,753,727 tokens.
 
 - X188 proved the local chart, closing 17, at 7c5ea8e. No new open lemma
   or GAP. Included in the X189 check.
