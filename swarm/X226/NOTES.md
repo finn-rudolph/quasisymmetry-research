@@ -1,4 +1,4 @@
-STATUS 10:54 | now: studying the stationary angular residues | since last: Lean verified fast exclusion and nonstationary angular exclusion from the disk | next: reduce remaining fixed or projective tests, incremental check
+STATUS 11:19 | now: full incremental pressure check | since last: closed stationary conic, bounded exchange and stationary projective classification | next: evaluate remaining geometric obligations, record check and handoff
 
 Use the X226 pressure worktree and the wrapper from BRIEF. No mathematical GAP found.
 The first Lean invocation is waiting for a pressure slot (build.log in lean-pressure/scratch).
@@ -146,3 +146,16 @@ fast_higher.py to avoid a collision with a source dependency.
 All eight --check commands succeeded. The scripts emit only proof
 modules in the assigned namespace.
 
+
+11:19 No GAP. INBOX through 08:44. Last Lean commit 8fc78a5. Incremental
+build of QS.Proofs.TransverseInvPath passed. The scratch Axioms.lean
+uses #print axioms after importing that module. For Path.tilt_algebraic,
+Path.conic_limit, Fast.Projective.listed, Fast.surface and Fast.exclude
+the list is propext, Classical.choice, Quot.sound. Path.norm_algebraic
+still uses sorryAx. There are six named obligations, one in
+TransverseAlgFamilies.lean and five in TransverseInvPath.lean. Use
+ROUTE.md, especially its closing sections. Ten generator checks have
+passed, with commands and hashes in checks.txt. The full check command
+is running or queued, with output in lean-pressure/scratch/final-check.log.
+
+    SW_MEM_GB=5 SW_TIMEOUT=3600 swarm/sw lean-pressure X226 check.sh

@@ -38,13 +38,13 @@ On that end B=4E(G/K)+8G/K+2 has positive order or is zero, and
 E B=−wB where w has nonpositive limit. For a nonzero algebraic f at
 ord K=−1, E log f has residue −2 ord f. This uses power rule data for
 the finitely generated field of J,K,f only. Taking f=B forces B=0.
-Then G=H−K/4 with H real and nonzero. The remaining input from X153 G
-is the signed table with X/p vanishing. The table uses two valuations.
+Then G=H−K/4 with H real and nonzero. The full signed table
+below uses two valuations.
 
 If X,p are independent, pick a tilt pole over K with ord p=−3 by keeping
 p/X³ a unit. Exchange in the algebraic matroid verifies that X is free
 over the required field. In the dependent case the remaining comparison
-of sizes should give m=−ord p>1 whenever p has a pole, as ord X=−1.
+of sizes gives m=−ord p>1 whenever p has a pole, as ord X=−1.
 Take j²=−1 with T/p near −j. Put R=p Dp+T DT and S=p DT−T Dp.
 For the corrected transverse equation,
 
@@ -88,20 +88,6 @@ formula for simultaneous quadratic roots. Since E u cannot vanish,
 the quartic is impossible by four differentiations. At d=1/2 the
 first equation gives a=1+2u, also impossible. This replaces the
 boundary slope classification in the joint-pole case.
-
-## Fast point
-
-The two geometric inputs are reaching the fast point over generic
-curvature and the construction of a graded branch, with an angular
-coordinate surviving on z=0. See X157/algebraic and X153 Lemma F.
-On a graded frame, X157/fast gives three finite comparisons, through
-N₃, then L₆, then N₈ and M₉. Their elimination leaves two linear
-forms in t³Z and t⁵ with invertible coefficient matrix, each of weight
-at most four. If t is transcendental, choose any pole with ord t=−1.
-The monic quadratic gives ord Z≥−2, and M₆ gives ord H≥1. The
-determinant forces ord t⁵≥−4, impossible. Thus t is scalar. The
-formula for R is affine in Z over the scalars. Apply the angular
-nondivisibility test of QS.ParticularAlg.Fast.Angular.
 
 ## Bounded p/X with both coordinates divergent after forcing
 
@@ -241,19 +227,23 @@ all 14 eliminations. No bound on the log degree of an unknown slot
 is used in the proof. The solved candidates are killed by L³. At
 order four in C the free constant is kept, with L U₄=0.
 
-## Passing from a principal direction to a surface
+## Passing from bounded ratios to a surface
 
 In AlgDimension the order used in (P) lives on the full formal field.
 If a function y vanishes at all such poles, it is algebraic over
 ℝ(J,K,G). Otherwise exchange G and y over ℝ(J,K). Extend the pole of
 G fixing ℝ(J,K,y) with order zero on all its nonzero elements. This
-contradicts the vanishing of y. In particular p⁻¹, X/p, DG/(2Gp)
+contradicts the vanishing of y. If y is bounded at every such pole,
+apply this to y/G, then multiply by G in the algebraic closure. In
+particular p⁻¹, X/p, DG/(2Gp)
 are algebraic. Hence p, X, DK, DG are algebraic and so is T by the
 norm equation. The derivation preserves the relative algebraic closure
 by the minimal polynomial argument in TransverseInvCurve. It follows
 that the entire seven-generator field lies there. This replaces the
 dimension count via the principal section in X157/algebraic. The
-principal directions themselves remain a separate problem.
+principal directions themselves remain a separate problem. This
+form of the argument only needs dominance of p, before either the
+conic or the isotropic boundary restriction.
 
 The invariant section target Fast.Center is parametrized by a curve.
 Use its uniformizer at F after linearizing the nonzero speed of Δ.
@@ -294,24 +284,44 @@ points. In the smaller-p case choose W among X,T,α,β. The
 isolated point, tilt and vertical directions, or the conic at u=0
 are the remaining possibilities. A point with only Dβ in the
 leading form is ruled out by the quartic. This classification is
-the target Path.projective. All comparisons use strict order
-inequalities on the polynomials themselves.
+now proved as Path.projective given Path.compact and
+Fast.Projective.curves. The first handles the actual weighted chart
+including the bound on Dβ. The second is the homogeneous degree
+bound of X153 and uses no information about the disk. The motion
+there is a formal series in one time variable over an arbitrary
+characteristic-zero field containing the reals. The given initial
+point is the constant term. All comparisons on the resulting list
+use strict order inequalities on the polynomials themselves.
 
-The other local targets are Path.no_other (rule out the smaller-p
-cases), Path.conic_limit (rule out 1+t² nonzero in the residue on
-the conic), Path.iso_limit (rule out nonzero x on the isotropic
+AlgMotion defines the class of weighted-homogeneous expressions along
+this formal motion. Differentiation increases the weight by one, and
+at an equilibrium the initial derivative multiplies the initial value
+by the product of the rate and the weight. Thus D₀ⁱ on u,t gives
+i! times the i-th power of the rate times u,t respectively.
+AlgFamilies translates this into the input to AlgStill, where the
+N row specializes at weight seven. Its value for (x,a)=(0,2/3) and
+(1,1) is respectively −4096(1+t²)/243 and −36t⁴−420t²−384, as
+expected. AlgStationaryList excludes both points and classifies
+the remaining equilibria with explicit univariate Bézout identities
+from AlgQuartic and AlgSmallP. This calculation only needs the
+leading jets through i=5. In particular the N row is required
+only when p is maximal and b=0.
+
+The other open local targets are Path.no_other (rule out the smaller-p
+cases) and Path.iso_limit (rule out nonzero x on the isotropic
 family). They involve the exceptional lifts of H and L as in
 X157/algebraic. The remaining implications are elementary. On the
 conic, 1+t²=0 implies (b+2t)²=0 and s=−2b. On the isotropic family,
 x=0 implies 4a=0, b=j(a+2) and s=j(D₀a−4)=−4j. In both cases
 the vanishing relations hold together for one sign of j.
+Path.conic_limit below proves the conic restriction.
 
 
 ## Nonstationary angular directions
 
 It is enough for the exchange proof of the surface bound that
-1/p, X/p and α/p vanish on every norm end. This holds also on the
-angular conic before ruling out any of its points. Apply the bound
+1/p, X/p and α/p are bounded on every norm end. This holds also on
+the angular conic before ruling out any of its points. Apply the bound
 first to see that the whole orbit is algebraic over ℝ(J,K,G). On
 the conic E K and E log G are bounded, so E preserves the order
 filtration on that relative algebraic closure by X201. Work with
@@ -357,3 +367,41 @@ All arithmetic in this argument is in Lean, including the link between
 the X153 columns and the corrected V definitions. Generator commands
 and hashes are in [checks.txt](checks.txt).
 
+
+## Stationary angles without the section at K = 0
+
+The same first difference argument also applies at b=0, t²=1.
+Three derivatives of its first linear constraint give precisely
+X₀=−4A, Z=0, Y₁=0, with A≠0. In particular X (the unnormalized
+tilt here) has a pole, since 1/p is smaller than W, whereas x=X/p
+has order w=ord W>0. Put L=EG/G. Then L has order w, EL has order
+strictly greater than w, and x+2L has order strictly greater than w.
+This is proved in AlgFixedAngle and AlgSlow.
+
+Here is how to account for the lower Riccati term 2rt, r=1/K.
+Modulo order w the equations are
+
+    E r = −2r,     E t = b(1+t²),     E b = b(bt−2).
+
+The b coordinate vanishes. On r bⁿ P(t) the Euler operator is
+−2(n+1) times the identity plus a term r bⁿ⁺¹ Q(t) modulo order w.
+Thus a finite recursion gives a bounded primitive h of 2rt to
+order w. This works with no lower bound on the order of b except
+positivity. Taking U=X−h, the Riccati equation gives EU+2LU
+of order strictly greater than w+ord X, which is less than w.
+So Z=UG² is a pole, with EZ/Z of order strictly greater than w.
+
+Exchange G with Z on the algebraic surface over K. At this pole
+use the Puiseux coefficients of MomentFieldDependenceSeries, with
+K as coefficient variable and Z as the pole variable, rescaling
+all orders so that Z has order −1. Take the coefficient at
+q=ord(EG)=ord G+w in original units. If g and u denote this
+coefficient for G and EG, then u≠0 and u=2K ∂g/∂K by the chain
+rule. Indeed the term containing EZ is of strictly higher order.
+The same argument on EG gives ∂u/∂K=0 since E²G has order above q.
+This is the excluded algebraic logarithm. AlgNoLog isolates the
+argument for possible reuse. AlgCancelRate completes the proof.
+This bypasses the local branch and implicit function steps at
+K=0 in X153. It is specific to the angular points where 1+t²
+is nonzero. None of these calculations presupposes the final
+one-variable algebraicity.

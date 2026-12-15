@@ -25,3 +25,7 @@ cfa5ff732cabba8641362212f9c11ef5cb5968e230e945973e1469595f66ee8e lean-pressure/Q
 ff447c7bbe3d41398e964f33f6a92920c90d78452b89eca8c1274ec1d15b7da5 lean-pressure/QS/Proofs/TransverseAlgNormal.lean
 PYTHONPATH="$PWD/swarm/X204:$PWD/swarm/X157" swarm/sw run X226 swarm/X226/lifted.py --check
 8475a418a17cad52db9cdcc2d36c340f42c1a4b43c3e617638339f638832c698 lean-pressure/QS/Proofs/TransverseAlgLifted.lean
+PYTHONPATH="$PWD/swarm/X153" swarm/sw run X226 swarm/X226/quartic.py --check
+676e42a73cf9df93bbe97adfe6d093bf15db6381e30d953b4f68db6a0e8616d9 lean-pressure/QS/Proofs/TransverseAlgQuartic.lean
+PYTHONPATH="$PWD/swarm/X204:$PWD/swarm/X157" swarm/sw run X226 swarm/X226/still.py --check
+91374eae973121ca1163bdcd86efeda23487b3b7ce14f8ee08c0c36029873c18 lean-pressure/QS/Proofs/TransverseAlgStill.lean
