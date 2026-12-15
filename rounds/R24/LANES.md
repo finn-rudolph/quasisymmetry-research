@@ -1,4 +1,4 @@
-Last updated 2026-12-15 06:04 by the orchestrator
+Last updated 2026-12-15 06:05 by the orchestrator
 
 # Round 24: lanes
 
@@ -40,8 +40,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 ## Lanes
 
 From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The four unstarted proof briefs moved from M258–M261 to X187–X190.
-
-X212 reserved for [Excluding the first cubic (26)](../../swarm/X212/BRIEF.md), Astra xhigh.
 
 X214 reserved for [Four rows with an independent clock (28)](../../swarm/X214/BRIEF.md), Astra xhigh.
 
@@ -204,3 +202,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X207 | the high mode bound for propagation across zero pairing | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-15 03:54, 5 h | ENDED. Integration pending. [Uniform high modes and 34 proved](../../swarm/X207/result.md). Astra 65,494,170 tokens. |
 | X230 | audit costs of the pressure proof certificates | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 04:26, 5 h | REVIEWING. Audit prototype in 474 s against 1,069 s, byte-identical output. Astra 12,174,253 tokens. Astra xhigh since 05:27. |
 | X225 | the last three half-speed certificate proofs in 23 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 05:43, 5 h | RUNNING. [Brief](../../swarm/X225/BRIEF.md). Close the three finite checks verified independently in the X209 review. |
+| X212 | the first cubic pair | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 06:05, 5 h | RUNNING. [Brief](../../swarm/X212/BRIEF.md). Prove 26 using the residual and curve exclusion. |
