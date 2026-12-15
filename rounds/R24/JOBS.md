@@ -217,3 +217,4 @@ report).
 | 12-14 22:53 | ORCH/checkX198 | SUB | 33130078 | d3be304, eight cores and 32 GiB on mit_preemptable, 45 min. |
 | 12-14 23:03 | ORCH/checkX198 | OUT | 33130078 | COMPLETED (exit 0:0) on mit_preemptable, node1363, 8 cores, 32G; start 12-14 22:56, end 12-14 23:02, elapsed 372 s (limit 00:45:00); no restart; batch step peak 9.7 GB. No gen_solve output in the log; it ends: `Integrated check X198 d3be3045bfd5c75718e6f31b364256ac3856e854 passed.`; shell_job rc=0. Logs `rounds/R24/cluster_out/ORCH_checkX198/checkX198_33130078.txt`. 19 fully proved. 22 now depends on 20 and 21. Only the gauged disk remains in 12. Common inputs for both mode estimates of 34 passed. |
 | 12-14 23:03 | ORCH/replayX198 | REQ | - | Six-kernel replay of PressureRows at d3be304 with build 33130078. |
+| 12-14 23:03 | ORCH/replayX198 | SUB | 33130975 | d3be304, four cores and 32 GiB on mit_preemptable, 35 min. |
