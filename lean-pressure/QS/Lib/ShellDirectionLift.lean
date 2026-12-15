@@ -107,7 +107,14 @@ private theorem homogeneous_restrict {p : Poly} (hp : Hom p 15) :
     apply IsWeightedHomogeneous.C_mul
     exact IsWeightedHomogeneous.prod d.support _ _ fun i _ => (hv i).pow _
 
-private theorem span {p : Cut} (hp : IsWeightedHomogeneous weight p 15) :
+/-- The exact input from `cut_span`, kept explicit so that the geometric
+implication can be audited independently of the matrix check. -/
+def CutSpans : Prop :=
+  ∀ d : Fin 5 →₀ ℕ, Finsupp.weight weight d = 15 →
+    ∃ c : Fin 8 → ℚ, monomial d (1 : ℚ) - rest c (X 0) (X 1) (X 2) (X 3) (X 4) ∈
+      Ideal.span (Set.range cutJet)
+
+private theorem span (hc₀ : CutSpans) {p : Cut} (hp : IsWeightedHomogeneous weight p 15) :
     ∃ c, p - restrict (remainder c) ∈ Ideal.span (Set.range cutJet) := by
   induction hp using IsWeightedHomogeneous.induction_on with
   | zero =>
@@ -121,7 +128,7 @@ private theorem span {p : Cut} (hp : IsWeightedHomogeneous weight p 15) :
       ring
     exact ⟨c+d,by rw [he,map_add,add_sub_add_comm];exact Ideal.add_mem _ hc hd⟩
   | monomial d r hd =>
-    obtain ⟨c,hc⟩ := cut_span d hd
+    obtain ⟨c,hc⟩ := hc₀ d hd
     have he : remainder (r • c) = C r * remainder c := by
       simp only [remainder,rest,Pi.smul_apply,smul_eq_mul,map_mul,algebraMap_eq]
       ring
@@ -133,9 +140,9 @@ private theorem span {p : Cut} (hp : IsWeightedHomogeneous weight p 15) :
     rw [eval_remainder]
     exact hr
 
-theorem lift {p : Poly} (hp : Hom p 15) :
+theorem lift (hc₀ : CutSpans) {p : Poly} (hp : Hom p 15) :
     ∃ c g, ∃ q : Fin 10 → Poly, p - remainder c = g * H + ∑ i, q i * J i := by
-  obtain ⟨c,hc⟩ := span (homogeneous_restrict hp)
+  obtain ⟨c,hc⟩ := span hc₀ (homogeneous_restrict hp)
   obtain ⟨r,hr⟩ := Ideal.mem_span_range_iff_exists_fun.mp hc
   have hJ (i) : restrict (J i) = cutJet i := eval_J _ _
   have hq (i) : restrict (extend (r i)) = r i :=
@@ -144,7 +151,6 @@ theorem lift {p : Poly} (hp : Hom p 15) :
     simp only [map_sub,map_sum,map_mul,hq,hJ,hr,sub_self]
   obtain ⟨g,hg⟩ := kernel _ hk
   exact ⟨c,g,fun i => extend (r i),sub_eq_iff_eq_add.mp hg⟩
-
 
 end
 end QS.IndependentClock.Shell.Direction

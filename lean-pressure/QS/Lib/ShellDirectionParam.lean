@@ -73,6 +73,5 @@ theorem quartic_I (j x' u a' : R) (hj : j^2+1 = 0)
       64*u^4 + 160*u^3*x' - 46*u^2*x'^2)*hj -
     (16*a'^2+24*a'*u-34*a'*x'+120*u^2-78*u*x'+45*x'^2)*h
 
-
 end
 end QS.IndependentClock.Shell.Direction

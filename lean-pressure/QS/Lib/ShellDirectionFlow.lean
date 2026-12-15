@@ -73,6 +73,5 @@ theorem jets_vanish (i : Fin 10) : Vanishes (J i) := by
   rw [eval_J]
   exact Lie.zero (iso_flow j hj) _
 
-
 end
 end QS.IndependentClock.Shell.Direction

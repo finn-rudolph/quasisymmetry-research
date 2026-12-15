@@ -45,14 +45,14 @@ private theorem hom_value (f : Term) {n} (h : Lie.homogeneous f n) :
     rw [value,pow_two]
     exact (hp ha).mul (hp ha)
 
-theorem hom_J (i : Fin 10) : Hom (J i) (4+i.val) := by
-  have hh (n : ℕ) : Lie.homogeneous (Lie.jet n) (4+n) := by
-    induction n with
-    | zero => exact Lie.check (by decide +kernel)
-    | succ n ih =>
-      rw [Lie.jet,Function.iterate_succ_apply']
-      exact Lie.shift _ ih
-  exact hom_value _ (hh _)
+theorem shape_jet (n : ℕ) : Lie.homogeneous (Lie.jet n) (4+n) := by
+  induction n with
+  | zero => exact Lie.check (by decide +kernel)
+  | succ n ih =>
+    rw [Lie.jet,Function.iterate_succ_apply']
+    exact Lie.shift _ ih
+
+theorem hom_J (i : Fin 10) : Hom (J i) (4+i.val) := hom_value _ (shape_jet _)
 
 theorem component {p g : Poly} {q : Fin 10 → Poly} (hp : Hom p 15)
     (he : p = g * H + ∑ i, q i * J i) :
@@ -62,7 +62,8 @@ theorem component {p g : Poly} {q : Fin 10 → Poly} (hp : Hom p 15)
     fun i => π (15-(4+i.val)) (q i),?_⟩
   have hh := congrArg (π 15) he
   have hJ (i : Fin 10) : π 15 (q i * J i) = π (15-(4+i.val)) (q i) * J i :=
-    weightedHomogeneousComponent_mul_of_isWeightedHomogeneous_right (n := 15) (f := q i) (hom_J i) (by omega)
+    weightedHomogeneousComponent_mul_of_isWeightedHomogeneous_right
+      (n := 15) (f := q i) (hom_J i) (by omega)
   have hH := weightedHomogeneousComponent_mul_of_isWeightedHomogeneous_right
     (n := 15) (f := g) hom_H (by decide)
   rw [show 15 - 1 = (14 : ℕ) by decide] at hH
@@ -71,7 +72,6 @@ theorem component {p g : Poly} {q : Fin 10 → Poly} (hp : Hom p 15)
   unfold π at hJ
   simp_rw [hJ] at hh
   exact hh
-
 
 end
 end QS.IndependentClock.Shell.Direction

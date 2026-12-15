@@ -4,7 +4,6 @@ public import QS.Lib.ShellDirectionParam
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
 
 /-! Independence of the eight remainders on H = 0. Evaluate first on
@@ -137,7 +136,6 @@ theorem independent (h : Vanishes (remainder c + g * H)) : remainder c = 0 := by
   obtain ⟨h₂,h₃⟩ := second h.A
   obtain ⟨h₄,h₅,h₆,h₇⟩ := third h.I h₀ h₁ h₂ h₃
   simp [remainder,rest,h₀,h₁,h₂,h₃,h₄,h₅,h₆,h₇]
-
 
 end
 end QS.IndependentClock.Shell.Direction

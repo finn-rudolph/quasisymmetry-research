@@ -60,16 +60,15 @@ private theorem Vanishes.reduce {q : Fin 10 → Poly}
 
 /-- A weight-15 equation of the three curves is H times a weight-14
 equation of the same curves, modulo the jets. -/
-theorem divide (hp : Hom p 15) (hv : Vanishes p) :
+theorem divide (hc₀ : CutSpans) (hp : Hom p 15) (hv : Vanishes p) :
     ∃ k, Hom k 14 ∧ Vanishes k ∧ ∃ r : Fin 10 → Poly, p = k * H + ∑ i, r i * J i := by
-  obtain ⟨c,g,q,he⟩ := lift hp
+  obtain ⟨c,g,q,he⟩ := lift hc₀ hp
   have h₁ := sub_eq_iff_eq_add'.mp he
   rw [← add_assoc] at h₁
   have hc := independent (hv.reduce h₁)
   rw [hc,sub_zero] at he
   obtain ⟨k,hk,r,hr⟩ := component hp he
   exact ⟨k,hk,(hv.reduce hr).cancel,r,hr⟩
-
 
 end
 end QS.IndependentClock.Shell.Direction
