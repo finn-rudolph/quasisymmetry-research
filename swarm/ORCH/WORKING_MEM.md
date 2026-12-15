@@ -65,7 +65,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   on the split versus unsplit time and peak memory of the X209
   certificates and other generated pressure files. See swarm/X240/BRIEF.md.
   Include the generated transverse arguments, X226 and X227. Measurement
-  only. Follow the 64 GB and timing policy under Decisions of the user.
+  only. Follow the publication priorities under Decisions of the user.
   Defer X236 until complete-proof profiling. After the proof is complete,
   assess cleanup of generated arithmetic against those measurements.
   Keep the mathematical chain visible. Compare first-time verification
@@ -815,12 +815,17 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   leave short applications in Proofs. Regenerate imports and register rows.
   Data must have no unfinished dependencies. Keep all frozen hashes intact.
 
-- User, 15 Dec 08:18–08:44. Assume one full verification per reader,
-  with cluster access. Do no memory engineering for workstation limits.
-  Preserve a clear proof and simple reproducible builds. About 64 GB peak
-  memory is a guideline for considering optimization on the cluster.
-  If a high peak looks difficult to reduce, tell the user promptly with
-  measurements and options before anyone invests hours.
+- User, 15 Dec 08:18–13:05. The public deliverable accompanies a short
+  paper and website. Assume one full verification per reader on an
+  academic cluster. A few hundred GB per job is acceptable. Local caps
+  are for scheduling only. About 64 GB is a rough signal to look at the
+  measurements, never a target. If a high peak is difficult to reduce,
+  tell the user with measurements and options before investing hours.
+- Keep enough structure for a fresh agent to trace a mathematical claim
+  through the named lemmas and explain the details. Human readers have
+  the paper, 44 companions and dependency map. Avoid costly polishing
+  of individual tactic scripts. For calculations keep the identity,
+  its mathematical use and the generator easy to locate.
 - Repeated builds and comparator runs matter for future extensions.
   Take simple speedups that add no complexity. Any added complexity must
   be justified by a measured gain of sufficient size. Defer substantial
