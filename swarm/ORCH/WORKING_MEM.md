@@ -503,7 +503,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   Their wrappers predate the automatic queue. Do not add an extra flock
   to commands in new worktrees. All memory limits remain unchanged.
 
-- X203 started 2026-12-15 01:47 EST. Astra xhigh, 6-7, 4 GB, 5 h, worktree. the gauged disk in the rank one case. Prove the last local lemma of 12 in both orientations.
+- X203 at 985a996 proved the remaining lemma of 12 and a version with the
+  full original leaves. No new open lemma or GAP. Integrate with 20 and 21.
 
 - X196 passed the combined audit at 898618b on the workstation and merged
   3a39e24. Refreshed the local cache using identical sources. Only critical_gain
