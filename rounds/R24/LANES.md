@@ -1,4 +1,4 @@
-Last updated 2026-12-15 03:03 by the orchestrator
+Last updated 2026-12-15 03:04 by the orchestrator
 
 # Round 24: lanes
 
@@ -40,8 +40,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 ## Lanes
 
 From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The four unstarted proof briefs moved from M258–M261 to X187–X190.
-
-X205 reserved for [the binormal slice of 15](../../swarm/X205/BRIEF.md), Astra xhigh, after X190.
 
 X207 reserved for [high modes of 34](../../swarm/X207/BRIEF.md), Astra xhigh, after X206.
 
@@ -184,3 +182,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X201 | formal moving arcs in the mixed case | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-15 02:03, 5 h | RUNNING. [Brief](../../swarm/X201/BRIEF.md). Prove the final local implication about the moving arc in 14. |
 | X206 | fixed nonzero modes at zero pairing | worktree, Astra xhigh, 14-15, 4 GB | 2026-12-15 02:35, 5 h | RUNNING. [Brief](../../swarm/X206/BRIEF.md). Prove the fixed mode estimate and separate the two mode arguments in 34. |
 | X216 | the critical mode estimate at a zero Hessian core | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-15 02:59, 5 h | RUNNING. [Brief](../../swarm/X216/BRIEF.md). Prove critical_gain of 39, accounting for the point fit. |
+| X205 | binormal slice rigidity | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-15 03:04, 5 h | RUNNING. [Brief](../../swarm/X205/BRIEF.md). Prove both remaining local steps of 15 in the absence of a mixed cubic. |
