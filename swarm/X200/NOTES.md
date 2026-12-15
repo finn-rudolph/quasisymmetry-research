@@ -1,4 +1,4 @@
-STATUS 22:59 | now: signed and infinity faces | since last: unrestricted Q3 and M, C finite faces, all weak-zero cofactors closed | next: finite signed tests, infinity and global comparison
+STATUS 23:27 | now: poles and common profiles | since last: X151 D §1 proved, finite polar exclusion proved, both finite signed C,M proved | next: split and prove the comparison and compact-curve exclusions
 
 Worktree X200, pressure project only, companion 21. The witness, vacuum
 package and frozen files are outside the assignment. No gap seen in
@@ -42,3 +42,11 @@ derivative rule over any finite extension. CFinite and CResonant prove
 all C tests for a pole of G with x a pole. CZeroValue proves both C,M
 factors at weak zeros. Build of QS.Proofs.ParticularPlaces now has 10
 named tests (5 zero, 3 finite, 2 infinity). No mathematical gap found.
+
+82d1702. Signed substitution on actual raw and reduced rows. Open scaling
+intervals and boundary charts, including vanishing amplitudes. Finite
+unit-curvature analysis now needs only Q4 and N, two coefficients.
+D §1 proved. The two raw rows Q2 and C32 suffice in the open intervals
+by rational roots of a cubic. D §1 uses Q3 only at d=6. Seven named
+open steps in the current frozen proof. No mathematical gap found.
+All builds in this worktree via SW_MEM_GB=4 swarm/sw lean-pressure X200.
