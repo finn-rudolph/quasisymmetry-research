@@ -1,11 +1,11 @@
-STATUS 19:25 | now: optional extras (gradient of the rotation average) | since last: proved inputs of §§3-4 in the setting: exact strain equations from 03 + reference error bound, field reconstruction, |Ψ-ψ| bound, Fourier decay, node transfer (11); check PASS at 53b09ac; result.md current | next: final check, result.md, sync before 22:30
+STATUS 19:41 | now: wrapping up; optional extras only | since last: frame bridge (modes in equivariant frames; R, grad psi, cross products equivariant), psi smooth and close to Psi to first order, strain error for any reference; check PASS at 73c7ff5; result.md current | next: final check, sync
 
 # M250 notes · 34 ZeroPairingJoin
 
 Run Lean with `../swarm/sw lean-pressure M250 ...` from `lean-pressure/` (the sandbox scope caps at 4 GB;
 env-var prefixes on the command line are refused by the permission layer). Deadline 22:58 EST.
 
-## State at 53b09ac
+## State at 73c7ff5
 
 `QS.ZeroPairingJoin.proof` (in `QS/Proofs/ZeroPairingJoin.lean`) depends on exactly
 `QS.zeroJoin_fixed_mode`, `QS.zeroJoin_high_modes` (`QS/Proofs/ZeroJoinEstimates.lean`).
@@ -30,6 +30,9 @@ Everything else is proved:
 | `ZeroJoinDecay` | Fourier decay `|ĝ(n)| ≤ C/|n|^k` from `k` derivatives |
 | `ZeroJoinAverage` | `|Ψ - ψ| ≤ 2π sup|∇Ψ| sup|v|` on a rotation orbit |
 | `ZeroJoinStrain` | exact strain eqs for v (from 03, proved): div v = 0, (L_v g)(B,·) = -h dΨ, Bh = 0, h ≤ C|Dv|; error for any reference; |K|²B = K×∇Ψ + AK |
+
+| `ZeroJoinReference` | rotation jointly smooth; psi smooth on every collar; ‖dΨ - dψ‖ ≤ 2πL |
+| `ZeroJoinFrame` | modes of Σ f_k W_k for equivariant W_k; R, ∇ψ, cross products, invariant multiples equivariant |
 
 These are inputs of the open lemmas (all sorry-free, checked with #print axioms); `check.sh` builds every file under `QS/`.
 `result.md` (draft, committed) has the full account; keep it in sync.
