@@ -60,7 +60,7 @@ theorem pair (v : s.Top (z.slowV I) c T) :
   exact ⟨w.K,w.K.recip w.data.flow.unit,w.tilt,w.data.jets (sub_mem w.data.p w.data.X)
     (w.data.speedZero w.K),w.data.jets u v⟩
 
-theorem top (h : Correct z) : (b:E)*Y*X-X^2 = 0 := by
+theorem cancelLead (h : Correct z) : (b:E)*Y*X-X^2 = 0 := by
   by_contra n
   have nx : X ≠ 0 := by intro e;apply n;rw [e];ring
   have d := w.pair (w.data.slowV_top w.toSignAt w.tilt)
@@ -72,7 +72,7 @@ theorem top (h : Correct z) : (b:E)*Y*X-X^2 = 0 := by
   linear_combination (2*r-31*X*q)/29
 
 theorem boundedV (h : Correct z) : ∃ T, s.Top (z.slowV I) 0 T := by
-  have v := (w.data.slowV_top w.toSignAt w.tilt).trans (w.top h)
+  have v := (w.data.slowV_top w.toSignAt w.tilt).trans (w.cancelLead h)
   rcases v.strict_or 0 with f|⟨c,Z,l,u,n,t⟩
   · exact f
   have d := w.pair t
@@ -112,7 +112,7 @@ theorem bottom (h : Correct z) (n : X ≠ 0) :
     w.data.flow w.top w.sq)).resolve_left (mul_ne_zero (mul_ne_zero (by norm_num) w.toSignAt.ne) k)
   have e : (b:E)*Y = X := by
     apply mul_right_cancel₀ n
-    linear_combination w.top h
+    linear_combination w.cancelLead h
   have ny : Y ≠ 0 := by intro v;apply n;rw [← e,v,mul_zero]
   have f : ((b:E)-3*(c:E))*Y = 0 := by linear_combination e - q
   exact (mul_ne_zero (by exact_mod_cast (show b-3*c ≠ 0 by linarith [w.pos])) ny f).elim
@@ -129,7 +129,7 @@ theorem vanish (h : Correct z) : X = 0 := by
     (mul_ne_zero (by norm_num) (pow_ne_zero _ n))
   have e : (b:E)*Y = X := by
     apply mul_right_cancel₀ n
-    linear_combination w.top h
+    linear_combination w.cancelLead h
   rw [i,j,map_zero] at r
   have v : 8*L*T*X + 2*s.real z.c.e - 3 = 0 := by linear_combination q - 6*L*T*e
   have g : s.real z.c.e = 4/5 := by linear_combination (69*v-r)/90

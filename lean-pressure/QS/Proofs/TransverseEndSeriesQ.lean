@@ -45,8 +45,8 @@ private theorem trialQ0 :
   unfold layerQ0
   apply ((((((f.win.one.neg).mul f.kg).mul (f.xg.square)).mul (f.win.const (z.c.e))).add (((f.win.number 2).mul f.kg).mul (f.xg.square)))).congr rfl
   · try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin]
-    all_goals try norm_num
-    all_goals repeat' first | apply And.intro | ring1
+    all_goals try simp only [zero_add,add_zero,mul_zero,zero_mul,one_mul,mul_one,neg_zero]
+    all_goals repeat' first | apply And.intro | exact True.intro | ring1
   try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,map_add,map_mul,map_neg,map_ofNat,map_one,map_zero,map_sub,map_pow,map_div₀,Nat.cast_ofNat,Nat.cast_one]
   all_goals ring
 
@@ -61,8 +61,8 @@ private theorem trialQ1 :
   unfold layerQ1
   apply ((((((f.win.number 6).neg).mul f.kg).mul f.xg).mul f.pg)).congr rfl
   · try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin]
-    all_goals try norm_num
-    all_goals repeat' first | apply And.intro | ring1
+    all_goals try simp only [zero_add,add_zero,mul_zero,zero_mul,one_mul,mul_one,neg_zero]
+    all_goals repeat' first | apply And.intro | exact True.intro | ring1
   try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,map_add,map_mul,map_neg,map_ofNat,map_one,map_zero,map_sub,map_pow,map_div₀,Nat.cast_ofNat,Nat.cast_one]
   all_goals ring
 
@@ -77,8 +77,8 @@ private theorem trialQ2 :
   unfold layerQ2
   apply ((((f.win.number 2).mul f.kg).mul f.p1)).congr rfl
   · try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin]
-    all_goals try norm_num
-    all_goals repeat' first | apply And.intro | ring1
+    all_goals try simp only [zero_add,add_zero,mul_zero,zero_mul,one_mul,mul_one,neg_zero]
+    all_goals repeat' first | apply And.intro | exact True.intro | ring1
   try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,map_add,map_mul,map_neg,map_ofNat,map_one,map_zero,map_sub,map_pow,map_div₀,Nat.cast_ofNat,Nat.cast_one]
   all_goals ring
 
@@ -93,8 +93,8 @@ private theorem trialQ3 :
   unfold layerQ3
   apply ((((((f.win.number 4).neg).mul f.xg).mul f.pg).mul f.p1)).congr rfl
   · try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin]
-    all_goals try norm_num
-    all_goals repeat' first | apply And.intro | ring1
+    all_goals try simp only [zero_add,add_zero,mul_zero,zero_mul,one_mul,mul_one,neg_zero]
+    all_goals repeat' first | apply And.intro | exact True.intro | ring1
   try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,map_add,map_mul,map_neg,map_ofNat,map_one,map_zero,map_sub,map_pow,map_div₀,Nat.cast_ofNat,Nat.cast_one]
   all_goals ring
 
@@ -109,8 +109,8 @@ private theorem trialQ4 :
   unfold layerQ4
   apply ((((((f.win.number 4).neg).mul f.xg).mul f.tg).mul f.t1)).congr rfl
   · try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin]
-    all_goals try norm_num
-    all_goals repeat' first | apply And.intro | ring1
+    all_goals try simp only [zero_add,add_zero,mul_zero,zero_mul,one_mul,mul_one,neg_zero]
+    all_goals repeat' first | apply And.intro | exact True.intro | ring1
   try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,map_add,map_mul,map_neg,map_ofNat,map_one,map_zero,map_sub,map_pow,map_div₀,Nat.cast_ofNat,Nat.cast_one]
   all_goals ring
 
@@ -125,8 +125,8 @@ private theorem trialQ5 :
   unfold layerQ5
   apply (((((f.win.number 4).neg).mul f.xg).mul ((f.pg.square).more f.pg))).congr rfl
   · try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin]
-    all_goals try norm_num
-    all_goals repeat' first | apply And.intro | ring1
+    all_goals try simp only [zero_add,add_zero,mul_zero,zero_mul,one_mul,mul_one,neg_zero]
+    all_goals repeat' first | apply And.intro | exact True.intro | ring1
   try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,map_add,map_mul,map_neg,map_ofNat,map_one,map_zero,map_sub,map_pow,map_div₀,Nat.cast_ofNat,Nat.cast_one]
   all_goals ring
 
@@ -141,8 +141,8 @@ private theorem trialQ6 :
   unfold layerQ6
   apply ((((((f.win.number 4).neg).mul f.xg).mul f.pg).mul (f.tg.square))).congr rfl
   · try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin]
-    all_goals try norm_num
-    all_goals repeat' first | apply And.intro | ring1
+    all_goals try simp only [zero_add,add_zero,mul_zero,zero_mul,one_mul,mul_one,neg_zero]
+    all_goals repeat' first | apply And.intro | exact True.intro | ring1
   try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,map_add,map_mul,map_neg,map_ofNat,map_one,map_zero,map_sub,map_pow,map_div₀,Nat.cast_ofNat,Nat.cast_one]
   all_goals ring
 
@@ -157,8 +157,8 @@ private theorem trialQ7 :
   unfold layerQ7
   apply (((((f.win.number 4).mul f.xg).mul ((f.win.const (z.c.I)).square)).mul f.pg).higher.higher).congr rfl
   · try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin]
-    all_goals try norm_num
-    all_goals repeat' first | apply And.intro | ring1
+    all_goals try simp only [zero_add,add_zero,mul_zero,zero_mul,one_mul,mul_one,neg_zero]
+    all_goals repeat' first | apply And.intro | exact True.intro | ring1
   try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,map_add,map_mul,map_neg,map_ofNat,map_one,map_zero,map_sub,map_pow,map_div₀,Nat.cast_ofNat,Nat.cast_one]
   all_goals ring
 
@@ -173,8 +173,8 @@ private theorem trialQ8 :
   unfold layerQ8
   apply (((((f.win.number 4).mul f.xg).mul (f.win.const (z.c.j))).mul f.tg).higher.higher).congr rfl
   · try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin]
-    all_goals try norm_num
-    all_goals repeat' first | apply And.intro | ring1
+    all_goals try simp only [zero_add,add_zero,mul_zero,zero_mul,one_mul,mul_one,neg_zero]
+    all_goals repeat' first | apply And.intro | exact True.intro | ring1
   try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,map_add,map_mul,map_neg,map_ofNat,map_one,map_zero,map_sub,map_pow,map_div₀,Nat.cast_ofNat,Nat.cast_one]
   all_goals ring
 
@@ -189,8 +189,8 @@ private theorem trialQ9 :
   unfold layerQ9
   apply (((((f.win.number 8).mul f.pg).mul f.p2).add ((f.win.number 8).mul (f.p1.square)))).congr rfl
   · try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin]
-    all_goals try norm_num
-    all_goals repeat' first | apply And.intro | ring1
+    all_goals try simp only [zero_add,add_zero,mul_zero,zero_mul,one_mul,mul_one,neg_zero]
+    all_goals repeat' first | apply And.intro | exact True.intro | ring1
   try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,map_add,map_mul,map_neg,map_ofNat,map_one,map_zero,map_sub,map_pow,map_div₀,Nat.cast_ofNat,Nat.cast_one]
   all_goals ring
 
@@ -205,8 +205,8 @@ private theorem trialQ10 :
   unfold layerQ10
   apply (((((f.win.number 8).mul f.tg).mul f.t2).add ((f.win.number 8).mul (f.t1.square)))).congr rfl
   · try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin]
-    all_goals try norm_num
-    all_goals repeat' first | apply And.intro | ring1
+    all_goals try simp only [zero_add,add_zero,mul_zero,zero_mul,one_mul,mul_one,neg_zero]
+    all_goals repeat' first | apply And.intro | exact True.intro | ring1
   try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,map_add,map_mul,map_neg,map_ofNat,map_one,map_zero,map_sub,map_pow,map_div₀,Nat.cast_ofNat,Nat.cast_one]
   all_goals ring
 
@@ -221,8 +221,8 @@ private theorem trialQ11 :
   unfold layerQ11
   apply (((((f.win.number 16).neg).mul (f.pg.square)).mul f.p1)).congr rfl
   · try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin]
-    all_goals try norm_num
-    all_goals repeat' first | apply And.intro | ring1
+    all_goals try simp only [zero_add,add_zero,mul_zero,zero_mul,one_mul,mul_one,neg_zero]
+    all_goals repeat' first | apply And.intro | exact True.intro | ring1
   try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,map_add,map_mul,map_neg,map_ofNat,map_one,map_zero,map_sub,map_pow,map_div₀,Nat.cast_ofNat,Nat.cast_one]
   all_goals ring
 
@@ -237,8 +237,8 @@ private theorem trialQ12 :
   unfold layerQ12
   apply ((((((f.win.number 16).neg).mul f.pg).mul f.tg).mul f.t1)).congr rfl
   · try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin]
-    all_goals try norm_num
-    all_goals repeat' first | apply And.intro | ring1
+    all_goals try simp only [zero_add,add_zero,mul_zero,zero_mul,one_mul,mul_one,neg_zero]
+    all_goals repeat' first | apply And.intro | exact True.intro | ring1
   try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,map_add,map_mul,map_neg,map_ofNat,map_one,map_zero,map_sub,map_pow,map_div₀,Nat.cast_ofNat,Nat.cast_one]
   all_goals ring
 
@@ -253,8 +253,8 @@ private theorem trialQ13 :
   unfold layerQ13
   apply (((((f.win.number 4).mul (f.win.const (z.c.e))).mul f.tg).add (((f.win.number 12).neg).mul f.tg)).higher.higher.higher).congr rfl
   · try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin]
-    all_goals try norm_num
-    all_goals repeat' first | apply And.intro | ring1
+    all_goals try simp only [zero_add,add_zero,mul_zero,zero_mul,one_mul,mul_one,neg_zero]
+    all_goals repeat' first | apply And.intro | exact True.intro | ring1
   try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,map_add,map_mul,map_neg,map_ofNat,map_one,map_zero,map_sub,map_pow,map_div₀,Nat.cast_ofNat,Nat.cast_one]
   all_goals ring
 
@@ -269,8 +269,8 @@ private theorem trialQ14 :
   unfold layerQ14
   apply ((((f.win.number 4).mul (f.win.const (z.c.I))).add (((f.win.number 2).neg).mul (f.win.const (z.c.P)))).higher.higher.higher.higher).congr rfl
   · try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin]
-    all_goals try norm_num
-    all_goals repeat' first | apply And.intro | ring1
+    all_goals try simp only [zero_add,add_zero,mul_zero,zero_mul,one_mul,mul_one,neg_zero]
+    all_goals repeat' first | apply And.intro | exact True.intro | ring1
   try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,map_add,map_mul,map_neg,map_ofNat,map_one,map_zero,map_sub,map_pow,map_div₀,Nat.cast_ofNat,Nat.cast_one]
   all_goals ring
 
@@ -285,8 +285,8 @@ private theorem trialQ15 :
   unfold layerQ15
   apply (((((((f.win.number 4).neg).mul f.rg).mul f.pg).mul f.t1).add ((((f.win.number 4).mul f.rg).mul f.p1).mul f.tg)).higher.higher.higher).congr rfl
   · try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin]
-    all_goals try norm_num
-    all_goals repeat' first | apply And.intro | ring1
+    all_goals try simp only [zero_add,add_zero,mul_zero,zero_mul,one_mul,mul_one,neg_zero]
+    all_goals repeat' first | apply And.intro | exact True.intro | ring1
   try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,map_add,map_mul,map_neg,map_ofNat,map_one,map_zero,map_sub,map_pow,map_div₀,Nat.cast_ofNat,Nat.cast_one]
   all_goals ring
 
@@ -301,8 +301,8 @@ private theorem trialQ16 :
   unfold layerQ16
   apply ((((((f.win.number 12).neg).mul f.rg).mul (f.pg.square)).mul f.tg).higher.higher.higher).congr rfl
   · try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin]
-    all_goals try norm_num
-    all_goals repeat' first | apply And.intro | ring1
+    all_goals try simp only [zero_add,add_zero,mul_zero,zero_mul,one_mul,mul_one,neg_zero]
+    all_goals repeat' first | apply And.intro | exact True.intro | ring1
   try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,map_add,map_mul,map_neg,map_ofNat,map_one,map_zero,map_sub,map_pow,map_div₀,Nat.cast_ofNat,Nat.cast_one]
   all_goals ring
 
@@ -317,8 +317,8 @@ private theorem trialQ17 :
   unfold layerQ17
   apply ((((((f.win.number 8).neg).mul f.rg).mul (f.win.const (z.c.I))).mul (f.pg.square)).higher.higher.higher.higher).congr rfl
   · try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin]
-    all_goals try norm_num
-    all_goals repeat' first | apply And.intro | ring1
+    all_goals try simp only [zero_add,add_zero,mul_zero,zero_mul,one_mul,mul_one,neg_zero]
+    all_goals repeat' first | apply And.intro | exact True.intro | ring1
   try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,map_add,map_mul,map_neg,map_ofNat,map_one,map_zero,map_sub,map_pow,map_div₀,Nat.cast_ofNat,Nat.cast_one]
   all_goals ring
 
@@ -333,8 +333,8 @@ private theorem trialQ19 :
   unfold layerQ19
   apply (((((f.win.number 12).neg).mul f.rg).mul ((f.tg.square).more f.tg)).higher.higher.higher).congr rfl
   · try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin]
-    all_goals try norm_num
-    all_goals repeat' first | apply And.intro | ring1
+    all_goals try simp only [zero_add,add_zero,mul_zero,zero_mul,one_mul,mul_one,neg_zero]
+    all_goals repeat' first | apply And.intro | exact True.intro | ring1
   try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,map_add,map_mul,map_neg,map_ofNat,map_one,map_zero,map_sub,map_pow,map_div₀,Nat.cast_ofNat,Nat.cast_one]
   all_goals ring
 
@@ -349,8 +349,8 @@ private theorem trialQ20 :
   unfold layerQ20
   apply ((((((f.win.number 8).neg).mul f.rg).mul (f.win.const (z.c.I))).mul (f.tg.square)).higher.higher.higher.higher).congr rfl
   · try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin]
-    all_goals try norm_num
-    all_goals repeat' first | apply And.intro | ring1
+    all_goals try simp only [zero_add,add_zero,mul_zero,zero_mul,one_mul,mul_one,neg_zero]
+    all_goals repeat' first | apply And.intro | exact True.intro | ring1
   try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,map_add,map_mul,map_neg,map_ofNat,map_one,map_zero,map_sub,map_pow,map_div₀,Nat.cast_ofNat,Nat.cast_one]
   all_goals ring
 
@@ -385,8 +385,8 @@ theorem seriesQ :
     ((((f.win.drop (n := 4) (top_layerQ18 (f.toGrowing.linearPair f.spin)) (by push_cast;linarith only [lim]) (by norm_num)).add f.trialQ19).add f.trialQ20).add
     ((((f.win.drop (n := 4) (top_layerQ21 (f.toGrowing.linearPair f.spin)) (by push_cast;linarith only [lim]) (by norm_num)).add (f.win.drop (n := 4) (top_layerQ22 (f.toGrowing.linearPair f.spin)) (by push_cast;linarith only [lim]) (by norm_num))).add (f.win.drop (n := 4) (top_layerQ23 (f.toGrowing.linearPair f.spin)) (by push_cast;linarith only [lim]) (by norm_num))).add (f.win.drop (n := 4) (top_layerQ24 (f.toGrowing.linearPair f.spin)) (by push_cast;linarith only [lim]) (by norm_num)))))).congr rfl
   · try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin]
-    all_goals try norm_num
-    all_goals repeat' first | apply And.intro | ring1
+    all_goals try simp only [zero_add,add_zero,mul_zero,zero_mul,one_mul,mul_one,neg_zero]
+    all_goals repeat' first | apply And.intro | exact True.intro | ring1
   try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,map_add,map_mul,map_neg,map_ofNat,map_one,map_zero,map_sub,map_pow,map_div₀,Nat.cast_ofNat,Nat.cast_one]
   all_goals ring
 

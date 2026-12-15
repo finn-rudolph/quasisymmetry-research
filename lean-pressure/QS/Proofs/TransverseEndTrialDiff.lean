@@ -35,7 +35,7 @@ theorem rg : f.win.Scaled z.r (-2) d.recip (-s.real d.y*(U*s.real d.y)) := by
   have p := k.mul (f.win.exactVal d.recip)
   unfold Window.Fits at p
   rw [d.prod f.inv] at p
-  simp only [Series4.val,Series4.pure,map_one,map_zero,zero_mul,add_zero,mul_zero] at p
+  rw [show (Series4.pure 1).val z.X⁻¹ = 1 by simp [Series4.val,Series4.pure],mul_zero,add_zero] at p
   have r := f.normalizedR.neg.times p
   have e : -(z.X⁻¹^(-2:ℤ)*z.r) * (z.X⁻¹^(2:ℤ)*z.K*d.recip.val z.X⁻¹ - 1) =
       z.X⁻¹^(-2:ℤ)*z.r-d.recip.val z.X⁻¹ := by

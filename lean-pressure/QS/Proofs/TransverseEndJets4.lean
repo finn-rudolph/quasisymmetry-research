@@ -47,8 +47,8 @@ theorem p1 :
   have v := f.diff (n := 1) f.pg mem
   apply v.congr rfl
   · try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,Series4.step,Series4.euler,Trial.drift,Nat.cast_one,Nat.cast_ofNat]
-    all_goals try norm_num
-    all_goals repeat' first | apply And.intro | ring1
+    all_goals try simp only [zero_add,add_zero,mul_zero,zero_mul,one_mul,mul_one,neg_zero]
+    all_goals repeat' first | apply And.intro | exact True.intro | ring1
   try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,map_add,map_mul,map_neg,map_ofNat,map_one,map_zero,map_sub,map_pow,map_div₀,Nat.cast_ofNat,Nat.cast_one,Series4.step,Series4.euler,Trial.drift,Nat.cast_one,Nat.cast_ofNat]
   all_goals ring
 
@@ -68,8 +68,8 @@ theorem p2 :
   have v := f.diff (n := 2) f.p1 mem
   apply v.congr rfl
   · try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,Series4.step,Series4.euler,Trial.drift,Nat.cast_one,Nat.cast_ofNat]
-    all_goals try norm_num
-    all_goals repeat' first | apply And.intro | ring1
+    all_goals try simp only [zero_add,add_zero,mul_zero,zero_mul,one_mul,mul_one,neg_zero]
+    all_goals repeat' first | apply And.intro | exact True.intro | ring1
   try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,map_add,map_mul,map_neg,map_ofNat,map_one,map_zero,map_sub,map_pow,map_div₀,Nat.cast_ofNat,Nat.cast_one,Series4.step,Series4.euler,Trial.drift,Nat.cast_one,Nat.cast_ofNat]
   all_goals ring
 
@@ -89,8 +89,8 @@ theorem p3 :
   have v := f.diff (n := 3) f.p2 mem
   apply v.congr rfl
   · try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,Series4.step,Series4.euler,Trial.drift,Nat.cast_one,Nat.cast_ofNat]
-    all_goals try norm_num
-    all_goals repeat' first | apply And.intro | ring1
+    all_goals try simp only [zero_add,add_zero,mul_zero,zero_mul,one_mul,mul_one,neg_zero]
+    all_goals repeat' first | apply And.intro | exact True.intro | ring1
   try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,map_add,map_mul,map_neg,map_ofNat,map_one,map_zero,map_sub,map_pow,map_div₀,Nat.cast_ofNat,Nat.cast_one,Series4.step,Series4.euler,Trial.drift,Nat.cast_one,Nat.cast_ofNat]
   all_goals ring
 
@@ -111,8 +111,8 @@ theorem p4 :
   have v := f.diff (n := 4) f.p3 mem
   apply v.congr rfl
   · try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,Series4.step,Series4.euler,Trial.drift,Nat.cast_one,Nat.cast_ofNat]
-    all_goals try norm_num
-    all_goals repeat' first | apply And.intro | ring1
+    all_goals try simp only [zero_add,add_zero,mul_zero,zero_mul,one_mul,mul_one,neg_zero]
+    all_goals repeat' first | apply And.intro | exact True.intro | ring1
   try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,map_add,map_mul,map_neg,map_ofNat,map_one,map_zero,map_sub,map_pow,map_div₀,Nat.cast_ofNat,Nat.cast_one,Series4.step,Series4.euler,Trial.drift,Nat.cast_one,Nat.cast_ofNat]
   all_goals ring
 
@@ -133,8 +133,8 @@ theorem p5 :
   have v := f.diff (n := 5) f.p4 mem
   apply v.congr rfl
   · try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,Series4.step,Series4.euler,Trial.drift,Nat.cast_one,Nat.cast_ofNat]
-    all_goals try norm_num
-    all_goals repeat' first | apply And.intro | ring1
+    all_goals try simp only [zero_add,add_zero,mul_zero,zero_mul,one_mul,mul_one,neg_zero]
+    all_goals repeat' first | apply And.intro | exact True.intro | ring1
   try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,map_add,map_mul,map_neg,map_ofNat,map_one,map_zero,map_sub,map_pow,map_div₀,Nat.cast_ofNat,Nat.cast_one,Series4.step,Series4.euler,Trial.drift,Nat.cast_one,Nat.cast_ofNat]
   all_goals ring
 
@@ -154,8 +154,8 @@ theorem t1 :
   have v := f.diff (n := 1) f.tg mem
   apply v.congr rfl
   · try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,Series4.step,Series4.euler,Trial.drift,Nat.cast_one,Nat.cast_ofNat]
-    all_goals try norm_num
-    all_goals repeat' first | apply And.intro | ring1
+    all_goals try simp only [zero_add,add_zero,mul_zero,zero_mul,one_mul,mul_one,neg_zero]
+    all_goals repeat' first | apply And.intro | exact True.intro | ring1
   try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,map_add,map_mul,map_neg,map_ofNat,map_one,map_zero,map_sub,map_pow,map_div₀,Nat.cast_ofNat,Nat.cast_one,Series4.step,Series4.euler,Trial.drift,Nat.cast_one,Nat.cast_ofNat]
   all_goals ring
 
@@ -175,8 +175,8 @@ theorem t2 :
   have v := f.diff (n := 2) f.t1 mem
   apply v.congr rfl
   · try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,Series4.step,Series4.euler,Trial.drift,Nat.cast_one,Nat.cast_ofNat]
-    all_goals try norm_num
-    all_goals repeat' first | apply And.intro | ring1
+    all_goals try simp only [zero_add,add_zero,mul_zero,zero_mul,one_mul,mul_one,neg_zero]
+    all_goals repeat' first | apply And.intro | exact True.intro | ring1
   try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,map_add,map_mul,map_neg,map_ofNat,map_one,map_zero,map_sub,map_pow,map_div₀,Nat.cast_ofNat,Nat.cast_one,Series4.step,Series4.euler,Trial.drift,Nat.cast_one,Nat.cast_ofNat]
   all_goals ring
 
@@ -196,8 +196,8 @@ theorem t3 :
   have v := f.diff (n := 3) f.t2 mem
   apply v.congr rfl
   · try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,Series4.step,Series4.euler,Trial.drift,Nat.cast_one,Nat.cast_ofNat]
-    all_goals try norm_num
-    all_goals repeat' first | apply And.intro | ring1
+    all_goals try simp only [zero_add,add_zero,mul_zero,zero_mul,one_mul,mul_one,neg_zero]
+    all_goals repeat' first | apply And.intro | exact True.intro | ring1
   try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,map_add,map_mul,map_neg,map_ofNat,map_one,map_zero,map_sub,map_pow,map_div₀,Nat.cast_ofNat,Nat.cast_one,Series4.step,Series4.euler,Trial.drift,Nat.cast_one,Nat.cast_ofNat]
   all_goals ring
 
@@ -218,8 +218,8 @@ theorem t4 :
   have v := f.diff (n := 4) f.t3 mem
   apply v.congr rfl
   · try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,Series4.step,Series4.euler,Trial.drift,Nat.cast_one,Nat.cast_ofNat]
-    all_goals try norm_num
-    all_goals repeat' first | apply And.intro | ring1
+    all_goals try simp only [zero_add,add_zero,mul_zero,zero_mul,one_mul,mul_one,neg_zero]
+    all_goals repeat' first | apply And.intro | exact True.intro | ring1
   try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,map_add,map_mul,map_neg,map_ofNat,map_one,map_zero,map_sub,map_pow,map_div₀,Nat.cast_ofNat,Nat.cast_one,Series4.step,Series4.euler,Trial.drift,Nat.cast_one,Nat.cast_ofNat]
   all_goals ring
 
@@ -240,8 +240,8 @@ theorem t5 :
   have v := f.diff (n := 5) f.t4 mem
   apply v.congr rfl
   · try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,Series4.step,Series4.euler,Trial.drift,Nat.cast_one,Nat.cast_ofNat]
-    all_goals try norm_num
-    all_goals repeat' first | apply And.intro | ring1
+    all_goals try simp only [zero_add,add_zero,mul_zero,zero_mul,one_mul,mul_one,neg_zero]
+    all_goals repeat' first | apply And.intro | exact True.intro | ring1
   try simp only [Series4.mk.injEq,Series4.var,Series4.pure,Series4.neg,Series4.plus,Series4.prod,Trial.curv,Trial.recip,Trial.velo,Trial.spin,map_add,map_mul,map_neg,map_ofNat,map_one,map_zero,map_sub,map_pow,map_div₀,Nat.cast_ofNat,Nat.cast_one,Series4.step,Series4.euler,Trial.drift,Nat.cast_one,Nat.cast_ofNat]
   all_goals ring
 

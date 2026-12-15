@@ -1,6 +1,10 @@
 module
 
-public import QS.Proofs.TransverseEndTie
+public import QS.Proofs.TransverseEndTieLast
+public import QS.Proofs.TransverseEndInteriorQ
+public import QS.Proofs.TransverseEndInteriorM
+public import QS.Proofs.TransverseEndInteriorN
+public import QS.Proofs.TransverseEndInteriorAlg
 public import QS.Proofs.TransverseInvEnds
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
@@ -30,21 +34,41 @@ structure Matching (z : Jet F) (s : Scale o z.K E) (J : F) (b : ℚ) (X Y : E) :
   first : X ≠ 0
   gap : (b:E)*Y-X ≠ 0
 
-/-- X157/bounded, elimination with the interior weights of rows 40, 42.
-The spin exponent is 2+2b in (0,1). -/
+/-- The pure K term of N can interfere at this single interior weight. -/
+theorem Matching.third (w : Matching z s J (-2/3) X Y) (h : Correct z)
+    (e : z.c.higher 2 2 = z.c.e/4) : False := sorry
+
+-- Normalize by X and expand N's leading coefficient in the residue field.
+set_option maxHeartbeats 1800000 in
 theorem Matching.inside (w : Matching z s J b X Y) (h : Correct z)
-    (l : b < -(1/2:ℚ)) (e : z.c.higher 2 2 = z.c.e/4) : False := sorry
+    (l : b < -(1/2:ℚ)) (e : z.c.higher 2 2 = z.c.e/4) : False := by
+  by_cases ne : b = -2/3
+  · subst b
+    exact w.third h e
+  let U := Y/X
+  have eq : X*U = Y := mul_div_cancel₀ _ w.first
+  have d : PairTop z s z.X z.p z.T 2 b b b (2*b + 2) X (X*U) (X*(U + 1))
+      (X^2*(U*(b:E) - 1)/2) := by
+    rw [show X*(U+1) = X+Y by rw [← eq];ring,
+      show X^2*(U*(b:E) - 1)/2 = X*((b:E)*Y-X)/2 by rw [← eq];ring,eq]
+    exact w.pair w.rTop
+  have q := (mul_eq_zero.mp (edge_InteriorQ w.above l h.Q d)).resolve_left
+    (pow_ne_zero _ w.first)
+  have m := (mul_eq_zero.mp (edge_InteriorM w.above l w.h4 w.h5 h.M d)).resolve_left
+    (mul_ne_zero (by norm_num) (pow_ne_zero _ w.first))
+  have n := (mul_eq_zero.mp (edge_InteriorN w.above l w.h4 w.h5 ne h.N d)).resolve_left
+    (mul_ne_zero (by norm_num) (pow_ne_zero _ w.first))
+  simp only [e,map_div₀,map_ofNat] at m n
+  exact interiorFalse U (s.real z.c.e) w.above l (by linear_combination q)
+    (by linear_combination -m) (by linear_combination n)
 
 /-- X157/bounded, the separate corner system, which also needs 43. -/
 theorem Matching.corner (w : Matching z s J (-1/2) X Y) (h : Correct z) : False := sorry
 
-/-- X157/bounded, lift the power 8/7 system to relative loss 2/7. -/
-theorem SpinTie.excluded (w : SpinTie z s J X Y T) (h : Correct z) : False := sorry
-
 theorem DecayRange.excluded (w : DecayRange z s J b X Y) (h : Correct z) : False := by
   rcases lt_or_ge (-(1/2:ℚ)) b with l|l
   · obtain ⟨Z,T,t⟩ := w.tie h l
-    exact t.excluded h
+    exact t.impossible h
   by_cases g : X*((b:E)*Y-X)/2 = 0
   · exact w.cool h l (w.rTop.trans g)
   have n : X ≠ 0 := by intro r;apply g;rw [r];ring

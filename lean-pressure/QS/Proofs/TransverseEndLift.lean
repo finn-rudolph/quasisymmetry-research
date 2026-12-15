@@ -3,6 +3,8 @@ module
 public import QS.Proofs.TransverseEndPure
 public import QS.Proofs.TransverseEndTransport
 public import QS.Proofs.TransverseEndSolutions
+public import QS.Proofs.TransverseEndSecondM
+public import QS.Proofs.TransverseEndSecondN
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
@@ -27,13 +29,32 @@ def Trial.OrderTwo (d : Trial) (z : Jet F) : Prop :=
   (d.y = -1/9 ∧ (z.c.I+d.t)*(379*z.c.I+131*d.t) = 0) ∨
   (d.y = 5/583 ∧ (z.c.I+d.t)*(973973*z.c.I+9943617*d.t) = 0)
 
-/-- Only precision strictly between orders two and three is needed here.
+/- Only precision strictly between orders two and three is needed here.
 The two degree-two equations remove the fourth-profile coefficient. -/
+set_option maxHeartbeats 3000000 in -- second-order M,N after eliminating the first C coefficient
 theorem TestJet.orderTwo (f : TestJet z s J Y d (5/2) 0 0 0) (h : Correct z)
     (l : d.Laws z) (u : d.Fixed z)
     (h22 : (d.y = -1/9 ∧ z.c.higher 2 2 = 3*(79/162)) ∨
       (d.y = 5/583 ∧ z.c.higher 2 2 = 3*(2414751/679778))) :
-    d.OrderTwo z := sorry
+    d.OrderTwo z := by
+  have m := f.coeffM h (by norm_num) (by norm_num)
+  have n := f.coeffN h (by norm_num) (by norm_num)
+  have c := congrArg Series4.b l.C
+  simp only [TestJet.shapeC,Series4.pure] at c
+  have e := l.e
+  rcases u with ⟨y,p,_⟩|⟨y,p,_⟩
+  · have b : d.B = -9 := by have i := l.inv;rw [y] at i;linarith
+    have r : z.c.higher 2 2 = 3*(79/162) := h22.elim And.right (by intro q; linarith [q.1])
+    refine Or.inl ⟨y,?_⟩
+    rw [e,y,b] at c
+    rw [e,y,b,p,r] at m n
+    linear_combination 5*(n-54*m+(36*z.c.I+16*d.t)*c)/96
+  have b : d.B = 583/5 := by have i := l.inv;rw [y] at i;linarith
+  have r : z.c.higher 2 2 = 3*(2414751/679778) := h22.elim (by intro q; linarith [q.1]) And.right
+  refine Or.inr ⟨y,?_⟩
+  rw [e,y,b] at c
+  rw [e,y,b,p,r] at m n
+  linear_combination -3515*(n+3498*m/5+(36*z.c.I+16*d.t)*c)/288
 
 variable [CharZero LField] {w : Jet LField} {r : ℝ}
 
