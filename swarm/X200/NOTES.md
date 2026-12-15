@@ -1,4 +1,4 @@
-STATUS 23:27 | now: poles and common profiles | since last: X151 D §1 proved, finite polar exclusion proved, both finite signed C,M proved | next: split and prove the comparison and compact-curve exclusions
+STATUS 23:48 | now: leading pole equations | since last: common profile comparison and new pure fast exclusion | next: bounded shifts, quartic input and remaining local steps
 
 Worktree X200, pressure project only, companion 21. The witness, vacuum
 package and frozen files are outside the assignment. No gap seen in
@@ -50,3 +50,18 @@ D §1 proved. The two raw rows Q2 and C32 suffice in the open intervals
 by rational roots of a cubic. D §1 uses Q3 only at d=6. Seven named
 open steps in the current frozen proof. No mathematical gap found.
 All builds in this worktree via SW_MEM_GB=4 swarm/sw lean-pressure X200.
+
+0353882. No GAP. Fast.exclude is a new argument from the fast expansion
+X151 I up to (I1), independent of Dp at finite places, b≠0 or continuation.
+Put N=n², z=K(x²/N+1/2)+1/K−N, W=p−bx, U=Kx with Y=t+bn/K. The four
+global constants are z²−2NK, U−(2bN−z)W, 4W²+K−2(1−b)z, 4G+K−2z.
+Riccati gives enough terms of x at every fast pole. U² is a quartic in z
+which is not a square, so the second constant vanishes. Coefficient
+comparison gives a contradiction. This may be useful for other proofs.
+
+Global assembly is now by Cases at infinity. Shifts, Compare, Types
+handle mixtures except the three half-speed comparisons from X151 P
+and the two finite-spin comparisons of K. TiltGlobal gets (L1) and
+the separate b=2 case. Spin gives J1. Named remaining open statements
+are in Proofs Zero, Local, Options, Tilts, Pole. Builds through
+QS.Proofs.ParticularPlaces pass.
