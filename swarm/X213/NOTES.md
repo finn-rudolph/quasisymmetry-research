@@ -1,4 +1,4 @@
-STATUS 07:12 | now: verifying final H1 modules | since last: target wired, vertical and transverse proofs, three named open calculations | next: full pressure check and report
+STATUS 07:53 | now: finished, pressure check PASS | since last: final build and audit confirm three named open lemmas for 27 | next: ten_jets and two H1 calculations in result.md
 Working on companion 27 in the X213 worktree, lean-pressure only. Deadline 08:26 EST. No inbox yet.
 Read X180 result and review, X165 norm and review. No mathematical GAP found.
 The two clocks have a common power with the correct phase at the center by the Taylor power rule.
@@ -156,3 +156,11 @@ speed relative to the normal scale. The separate H1 modules through AtOne
 passed. The restriction of the derivation and final assembly are rebuilding
 after making Section.Stable visible across modules. Queue waits have reached
 13 minutes, with the audits serialized separately. Next is the full check.
+
+07:53. No INBOX.md or mathematical GAP. The committed source through
+c1105ab passed both the companion build and the full pressure check.
+The exact audit dependencies for 27 are Shell.ten_jets, Horizon.h1_velocities
+and Horizon.h1_section. See result.md for references and a proposed finite
+rank argument using only the degree-16 homogeneous component of the cut.
+This last idea still needs a verified rank certificate and formalization.
+I left the three resistant steps as named lemmas under the lane rule.
