@@ -203,3 +203,4 @@ report).
 | 12-14 21:41 | ORCH/checkX193 | REQ | - | Check statement 38 for rank-one rotation with binormal kernel at 4a2f3ce. |
 | 12-14 21:41 | ORCH/checkX193 | SUB | 33125131 | 4a2f3ce, eight cores and 32 GiB on mit_preemptable, 1 h. |
 | 12-14 22:04 | ORCH/checkX193 | OUT | 33125131 | COMPLETED (exit 0:0) on mit_preemptable, node1410, 8 cores, 32G; last start 12-14 21:53, end 12-14 22:04, elapsed 613 s (limit 01:00:00); Restarts=1 (preempted or requeued; each restart from scratch); batch step peak 10.7 GB. No gen_solve output in the log; it ends: `Integrated check X193 4a2f3cee601dd9190e53734e360713034512fad3 passed.`; shell_job rc=0. Logs `rounds/R24/cluster_out/ORCH_checkX193/checkX193_33125131.txt`. The proof of 38 passed following one restart. |
+| 12-14 22:04 | ORCH/replayX193 | REQ | - | Six-kernel replay of BinormalKernelRotation at 4a2f3ce with build 33125131. |
