@@ -316,3 +316,10 @@ report).
 | 12-15 15:02 | ORCH/checkX198 | NOTE | 33130078 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (3375 MiB). Preserved sources and logs. |
 | 12-15 15:03 | X251/section | OUT | 33141005 | COMPLETED (exit 0:0) on mit_preemptable, node2414, 2 cores, 192G; start 12-15 14:40, end 12-15 15:02, elapsed 22 min (limit 01:30:00); no restart; batch step peak 79.2 GB. No gen_solve output in the log; it ends: `Target checks X251 cddfb513481b02e80b557abcde4ad96ab7bf0a5a passed.`; shell_job rc=0. Logs `rounds/R24/cluster_out/X251_section/section_33141005.txt`. cddfb51 passed the direct 2160-column kernel test. All five roots including Direction.cut_span have only standard axioms. |
 | 12-15 15:04 | X240/before | REQ | - | Driver cb34c76. Additional X209 derivative/minor splits vs existing direct rep_beforeP. 8 cores 256 GiB 4h. Same archive recipe as columns. Submit after quota recovery. (swarm/X240/cluster/README.md) |
+| 12-15 15:06 | X240/before | SUB | 33144784 | Driver cb34c76, private pressure comparison, 8 cores and 256 GiB, 4 h on mit_preemptable. |
+| 12-15 15:06 | X240/Bound | NOTE | 33142749 | Removed redundant .lake/build (3532 MiB) for interrupted job kughsC29 with cluster_rm.sh. Preserved logs and sources. |
+| 12-15 15:06 | X240/Full | NOTE | 33142751 | Removed redundant .lake/build (3591 MiB) for interrupted job g8a8MasM with cluster_rm.sh. Preserved logs and sources. |
+| 12-15 15:06 | X240/Half | NOTE | 33142753 | Removed redundant .lake/build (3354 MiB) for interrupted job hbcqI1RZ with cluster_rm.sh. Preserved logs and sources. |
+| 12-15 15:06 | X240/half | NOTE | 33142747 | Removed redundant .lake/build (3551 MiB) for interrupted job TDQglaBT with cluster_rm.sh. Preserved logs and sources. |
+| 12-15 15:06 | X241/even | NOTE | 33139890 | Removed redundant .lake/build (3473 MiB) for interrupted run 0 with cluster_rm.sh. Preserved logs and sources. |
+| 12-15 15:06 | X241/even | NOTE | 33139890 | Removed redundant .lake/build (2422 MiB) for interrupted run 1 with cluster_rm.sh. Preserved logs and sources. |
