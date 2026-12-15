@@ -3,6 +3,8 @@ module
 public import QS.Proofs.ClockCurveExclusionAngular
 public import QS.Proofs.ClockCurveExclusionBranch
 public import QS.Lib.ClockCurveExclusionOrder
+public import QS.Lib.ClockSpinCommon
+public import QS.Lib.ClockSpinEstimates
 public import QS.Lib.ClockCurveExclusionSlowEnd
 public import QS.Lib.ClockCurveExclusionMixedRate
 import Mathlib.Tactic.LinearCombination
@@ -55,7 +57,7 @@ Only the common real constant of F is needed. -/
 theorem NoEarly.order_two (ha : u.NoEarly) (he : u.Affine L)
     (hi : ∀ p : EndPlace u, ∃ r, FullAt p r L ∧ IntegralTop p r L) :
     ∃ B, conj B = B ∧ ∀ (p : EndPlace u) (r : ℂ), FullAt p r L →
-      p.small (u.errF r B) := sorry
+      p.small (u.errF r B) := SpinJet.common ha he hi
 
 theorem NoEarly.refine_all (ha : u.NoEarly) (he : u.Affine L) (hL : conj L = L)
     (hi : ∀ p : EndPlace u, ∃ r, FullAt p r L ∧ IntegralTop p r L) :
@@ -98,11 +100,11 @@ def slow_v (u : Curve) := (28*u.W-91*u.d₀+620)/252
 
 def slow_a (u : Curve) := -u.n^2/9
 
-/-- X151 J at r=−2/3. The first lift and unique Q,C order-two
-solution, followed by the noninteger power exclusion up to three. -/
+/-- X151 J at r=−2/3. The first lift fixes the profile. Riccati controls
+the third tilt error. The order-two Q,C system forces reality. -/
 theorem Slow.estimates (h : u.Slow) (hp : ∀ w : EndPlace u, w.o u.k < 0) :
     196*(u.d.profiles.b 2 0 : ℂ) = -(70*u.W+160*u.d₀-932) ∧
-    ∃ B, u.SpinTop (-2/3) u.slow_a u.slow_v B := sorry
+    ∃ B, u.SpinTop (-2/3) u.slow_a u.slow_v B := SpinJet.estimates h hp
 
 theorem Slow.filter (h : u.Slow) (hk : u.NoPole) (ho : u.Clean)
     (hp : ∀ w : EndPlace u, w.o u.k < 0) : False := by

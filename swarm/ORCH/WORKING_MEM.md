@@ -99,7 +99,7 @@ Read in separate calls so no file is truncated.
   in JOBS. X241/third 33138838, X241/waves 33138839, X227 33138840,
   X219 33138849 and X225 33138882. All five building as of 14:26.
   X241/even 33139890 at 951d220 submitted 14:28, 100 GiB, 90 min.
-  X241/reverse 33141842 at 0ab2a7f submitted 14:39, 100 GiB 90 min.
+  X241/reverse 33141842 passed at 0ab2a7f. Awaiting X241/even after restart.
   X241/third FAILED at third_leading, testN = true. X241 finds the exact discrepancy is
   497664 n³ c₂₁ (1+i²). The right side also needs i² = −1.
   X241/third2 on dd89b11, job 33142566, confirmed the correction.
@@ -119,9 +119,15 @@ Read in separate calls so no file is truncated.
   File size and distinct mathematical steps are separate questions.
   Compare direct checks, coarser checks and existing ones before moving
   23. Do not assume that joining files means doing the check in one step.
+- X254 reserved for 23 after X225 and the relevant X240 comparisons.
+  Brief in swarm/X254. Allow a fresh replacement where it is simplest.
+  Update the next briefs for 13 and 14 after learning from that step.
 - X240 submitted 14:45. Lowercase half 33142747 (X225 actual and direct
   checks), Bound 33142749, Full 33142751, Half 33142753 (31 ranges).
   Driver 027ce04. Keep main JOBS. Give stripped stdout to X240.
+  00578b6 driver at 14:53, columns 33143664, algebra 33143668,
+  slices 33143670. X240 requests early 33142747 output to assess
+  whether to try its direct checks on longer runs.
 - X240 launched after maintenance, Astra xhigh,
   on the split versus unsplit time and peak memory of the X209
   certificates and other generated pressure files. See swarm/X240/BRIEF.md.
@@ -183,7 +189,7 @@ Read in separate calls so no file is truncated.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–12, 14–15, 17–19, 24, 31–40 and 42. Witnesses 01–17, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 91,700 declarations on 612ef83, merged c320ade. Six-kernel checks
+  Ordinary check PASS, 92,713 declarations on e9ca0be, merged c0a6f49. Six-kernel checks
   passed 01–11, 17–19, 31–33, 36–38, 42 and the first twenty-five proved witnesses, excluding witness 12. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check, new open lemmas or unfamiliar
@@ -737,7 +743,7 @@ Read in separate calls so no file is truncated.
   two cores, 32 GiB, 1 h. Writer notified and working on independent
   estimates. At integration keep main JOBS including the identical REQ.
 
-- X244 at 538c617 proved NoEarly.order_two and Slow.estimates. No GAP or new open lemma. Batch with the next ready proofs.
+- X244 at 538c617 proved NoEarly.order_two and Slow.estimates. No GAP or new open lemma. Integrated with X239 on c0a6f49.
 
 - X250 at 23d91c1 proposes a direct contradiction at the fast point of
   statement 20. X224 reassigned to this implementation in its brief.
@@ -747,18 +753,20 @@ Read in separate calls so no file is truncated.
   a proposed shortcut to the bounded-speed argument of 28. Passed to
   X251 and assigned to X214 via INBOX at 13:39. X214 integrated it at e6c24e8
   and reports a successful targeted build. Watch for X250 updates.
-- X250 proof review of 08b56a1 since 14:39. [Five proposed simplifications](../../swarm/X250/result.md). Astra 29,786,859 tokens.
+- X250 accepted at 61b343a (survey 08b56a1), merged d2d15bf. See REVIEW §§1–5 and graph proposals. Caveats sent to X224, X214, X251, X225, X240. X253 next. Keep 23 projection deferred per user.
 
 - X239 has picked up X250's proposed cut and direct descent. The finite
   target is ready at e507cf0 with instructions in 5d77d13. X251 to own
   ShellDirectionCut.lean. On merge compare against the handoff version
   and preserve X251's extension. One shared result for 13, 20 and 27.
 
-- X239 geometry accepted at 37c4dc4, modulo X251. Incremental batch with X244 on e9ca0be. Keep the algebraic exceptions in 13 and 20.
+- X239 geometry accepted at 37c4dc4, modulo X251. Integrated with X244 at c0a6f49.
+  Incremental check e9ca0be passed in 954 s. Statement 27 needs
+  cut_span and h1_section. The two X244 estimates closed. Keep the algebraic exceptions in 13 and 20.
 
 - X251/section at cddfb51, 33141005, 192 GiB 90 min, two modules and five roots. Keep main JOBS at integration.
 
-- X251 paused at ef25fad, 14:35. Preserve ~272 min after suspension. Check five axiom outputs and resume with the branch instructions in NOTES.md.
+- X251 resumed at 15:03 with 272 min left. Direct check PASSED on cddfb51, five roots. Await report then referee. Preserve the private cache of 33141005 for the integrated batch.
 
 - X253 prepared for X250's atlas argument in 42 after review.
   X241/certificates.md on its branch identifies separate disk identities
@@ -768,7 +776,9 @@ Read in separate calls so no file is truncated.
 
 - X240 started 2026-12-15 14:37 EST. Astra xhigh, 6-7, 4 GB, 5 h, worktree. matched timings for the generated pressure checks. Compare the same checks with and without splitting in private cluster copies.
 
-- X234 started 2026-12-15 14:51 EST. Astra xhigh, 12-13, 5 GB, 5 h, worktree. pressure disk examples for 18 and 19. Prove both witnesses using a shared disk and the existing pressure equations.
+- X234 proved witnesses 18 and 19 at badd9e5. No new admissions or GAP. Integrate with next batch.
+
+- X253 started 2026-12-15 14:56 EST. Astra xhigh, 8-11, 5 GB, 5 h, worktree. the meridian via the joint atlas in 42. Implement the reviewed topological simplification in section 3 of X250.
 
 ## Round 23
 
@@ -853,6 +863,19 @@ Read in separate calls so no file is truncated.
   at 7373d11 (`git show 7373d11:swarm/ORCH/WORKING_MEM.md`) and `swarm/ORCH/HOWTO.md`.
 
 ## Cluster
+
+- Scratch file quota interrupted seven builds at 14:57. See JOBS. No
+  mathematical inference. Use retry-quota mode for X225, X227, X241/even
+  to reuse previous dependencies. Keep X190 cache and logs. Follow
+  actual quota via ~/orcd/.quota. X225 33144386, X227 33144391,
+  X241/even 33144357, X240/pilot 33144395, X240/half 33144404,
+  Bound 33144405, Full 33144407, Half 33144409. All submitted 15:01.
+  These supersede the interrupted jobs. Send 33144404 early results.
+  X214/pulse at 1b83231 submitted 15:02, job 33144452.
+  Removed 27 checkM and 11 checkX inactive cache copies, keeping sources and
+  logs, current cache X190 and all active attempts.
+  Retire only reproducible build caches
+  of ended jobs, via cluster_rm.sh and NOTE rows.
 
 - ORCH/cold job 33058341 at 3a42ddd passed, 1,587 s. See benchmarks.md.
   Built tree in out/ORCH/cold/run-33058341.1zOS6Eg2. Keep for M209.
@@ -964,4 +987,4 @@ Read in separate calls so no file is truncated.
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X254 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X255 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
