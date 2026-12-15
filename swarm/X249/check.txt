@@ -1,0 +1,43 @@
+X249 internal checks, Lean sources at 97d5984
+
+SW_MEM_GB=5 swarm/sw lean-pressure X249 lake build QS.Proofs.RankOneCircle_witness
+✔ [6334/6335] Built QS.Proofs.RankOneCircle_witness (8.0s)
+Build completed successfully (6335 jobs).
+Exit 0
+
+lean-pressure/scratch/X249Axioms.lean
+module
+import QS.Proofs.RankOneCircle_witness
+import QS.Proofs.RankOneDisk_witness
+
+open QS
+#print axioms RankOneDiskWitness.vertical
+#print axioms RankOneDiskWitness.radial
+#print axioms RankOneCircleWitness.filling
+#print axioms RankOneCircleWitness.core
+#print axioms RankOneCircleWitness.signature
+#print axioms RankOneCircleWitness.cover
+#print axioms RankOneCircleWitness.reflected
+#print axioms RankOneCircleWitness.doubled
+#print axioms RankOneCircle_witness.proof
+
+open QS.FillingExample
+example (p₀ : ℝ) : DoubledControl verticalPrimitive p₀ := by
+  obtain ⟨_, h⟩ := RankOneDiskWitness.vertical p₀
+  exact RankOneCircleWitness.doubled h.1
+
+example (p₀ : ℝ) : DoubledControl radialPrimitive p₀ := by
+  obtain ⟨_, h⟩ := RankOneDiskWitness.radial p₀
+  exact RankOneCircleWitness.doubled h.1
+
+SW_MEM_GB=5 swarm/sw lean-pressure X249 lake lean scratch/X249Axioms.lean
+'QS.RankOneDiskWitness.vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankOneDiskWitness.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankOneCircleWitness.filling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankOneCircleWitness.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankOneCircleWitness.signature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankOneCircleWitness.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankOneCircleWitness.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankOneCircleWitness.doubled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankOneCircle_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0

@@ -1,8 +1,9 @@
-STATUS 12:55 | now: transport X231 controls by x ↦ −2x | since last: reviewed statement, source, reusable rotation lemmas | next: calculus, chart and filling transport
+STATUS 13:08 | now: queued for pressure check | since last: proved witness 16 and signed Covers, axioms clean | next: collect audit and report
 
-Work in lean-pressure/ only, on the X249 worktree branch. The frozen statement is RankOneCircle_witness.
-Use X231 vertical/radial for the positive controls. Transport either UnitControl by the same
-linear similarity. The primitive, pressure, label and strength coefficients follow by the chain rule.
-The two Boozer rows scale by 4 and −8, the waveform by 2 and the Hessian by −2.
-For regular actions use RotationExample.isRegularAngularAction_rot with one transported
-chart per leaf, then check the core in physical coordinates. No GAP identified.
+Lean commits da2fea1 and 97d5984. The two import tests and #print axioms passed (check.txt).
+The proof of QS.RankOneCircle_witness uses X231's vertical/radial examples at any p₀.
+RankOneCircleWitness.reflected also gives X177's optional O1 cover, retaining the same
+disk and rows with units (2, 1/2) and sign −1. No GAP and no frozen edits.
+
+Started SW_TIMEOUT=3600 SW_MEM_GB=5 swarm/sw lean-pressure X249 check.sh at 13:02.
+The full audit waits for its shared slot. Output in lean-pressure/scratch/check.log.
