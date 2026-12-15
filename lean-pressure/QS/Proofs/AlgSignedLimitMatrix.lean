@@ -49,7 +49,7 @@ theorem reduce_q {x g d L X Y Z : ℂ} (hx : x ≠ 0) (hg : g ≠ 0)
     + 22*L*Y*x^2 - 8*L*Y*x - 2*X*d*x^2 - 24*X*g*x^2 + 16*X*g*x + 4*X*x - 12*Y*x^3 + 16*Y*x^2
     - 4*Z*x^2 = 0 := by
     unfold linq at e
-    simp only [p₃,p₂,s₃,s₂,r₁,r₀,j₁,w₁,h₁] at e
+    simp only [j₁,w₁,h₁] at e
     apply mul_left_cancel₀ hg
     apply mul_left_cancel₀ hx
     rw [mul_zero,mul_zero]
@@ -72,7 +72,7 @@ theorem reduce_c {x g d L X Y Z : ℂ} (hx : x ≠ 0) (hg : g ≠ 0)
     + 6*X*d*x^2 - 24*X*g*x^2 - 96*X*g*x - 6*X*x^2 - 12*X*x - 12*Y*x^3 - 96*Y*x^2 + 32*Y*x - 16*Z*x^3
     + 8*Z*x^2 = 0 := by
     unfold linc at e
-    simp only [p₃,p₂,s₃,s₂,r₁,r₀,j₁,w₁,h₁] at e
+    simp only [p₃,p₂,s₃,s₂,r₁,r₀,w₁,h₁] at e
     apply mul_left_cancel₀ hg
     apply mul_left_cancel₀ hx
     rw [mul_zero,mul_zero]
@@ -99,7 +99,7 @@ theorem reduce_m {x g d L X Y Z : ℂ} (hx : x ≠ 0) (hg : g ≠ 0)
     + 28*X*x^2 + 456*X*x - 54*Y*x^5 + 192*Y*x^4 - 592*Y*x^3 + 2976*Y*x^2 - 768*Y*x + 180*Z*x^4
     - 44*Z*x^3 - 72*Z*x^2 = 0 := by
     unfold linm at e
-    simp only [p₃,p₂,s₃,s₂,r₁,r₀,j₁,w₁,h₁] at e
+    simp only [p₃,p₂,s₃,s₂,r₁,r₀,w₁,h₁] at e
     apply mul_left_cancel₀ hg
     apply mul_left_cancel₀ hx
     rw [mul_zero,mul_zero]

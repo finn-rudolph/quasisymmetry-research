@@ -20,6 +20,7 @@ open MomentField ActiveClock
 variable {R : Type} [Field R] [Algebra ℂ R] {K ε x y z : R} {o : R → ℚ}
   {E : Derivation ℂ R R} {a b L : ℂ} {p : Clock K E o}
 
+omit [Algebra ℂ R] in
 private theorem choose_three (x y z : R) (h : x ≠ 0) (o : R → ℚ) :
     ∃ ε : R, ε ≠ 0 ∧ (ε=x ∨ ε=y ∨ ε=z) ∧
       OrdGe o x (o ε) ∧ OrdGe o y (o ε) ∧ OrdGe o z (o ε) := by

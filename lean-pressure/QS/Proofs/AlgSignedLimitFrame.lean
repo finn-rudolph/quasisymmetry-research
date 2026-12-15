@@ -67,7 +67,7 @@ theorem get_frame (pl : Place V k p T z) (ho : Over q) (hc : Image q p⁻¹ 0)
       simpa only [mul_right_comm p x⁻¹ p⁻¹,mul_inv_cancel₀ h.pn,one_mul,mul_zero] using ha.mul hc
     have hv : Image q (speed x x) 1 := by
       have he : speed x x = logX k n x p T x := by
-        rw [speed,mul_right_comm,← div_eq_mul_inv,←relative_apply,dx h,mul_assoc,
+        rw [speed,← div_eq_mul_inv (derivative ℂ x) x,←relative_apply,dx h,mul_assoc,
           mul_inv_cancel₀ h.xn,mul_one]
       rw [he]
       simpa only [logX,mul_zero,add_zero] using hb.add (((q.read (tail_mem h)).mul ha).mul mr)

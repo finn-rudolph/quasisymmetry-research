@@ -24,17 +24,17 @@ theorem positive {d : PressureData} {J : Set ℝ} {s : ℝ} (h : Chart d J s)
     Positive (normed (taylorAt d.k s) (norm (taylorAt d.pD s) (taylorAt d.Yc s))) := by
   intro c he
   rw [normed,Tilt.norm,←taylor_Gc h.regular h.center,
-    div_eq_iff (pow_ne_zero _ hk),← Algebra.smul_def,
+    div_eq_iff (pow_ne_zero _ hk),LaurentSeries.algebraMap_apply,
     ← taylor_pow (h.regular.curvature.contDiffAt (h.regular.isOpen.mem_nhds h.center))] at he
   have he' := congrArg (fun y : Germ => y.coeff 0) he
-  change (taylorAt d.Gc s).coeff 0 = c * (taylorAt (fun l => d.k l ^ 2) s).coeff 0 at he'
-  rw [ActiveClock.taylor_coeff_zero,ActiveClock.taylor_coeff_zero] at he'
+  change (taylorAt d.Gc s).coeff 0 = (HahnSeries.single (0:ℤ) c * taylorAt (fun l => d.k l ^ 2) s).coeff 0 at he'
+  rw [HahnSeries.coeff_single_mul,sub_zero,ActiveClock.taylor_coeff_zero,ActiveClock.taylor_coeff_zero] at he'
   have h₀ := congrArg Complex.re he'
   simp only [Complex.ofReal_re,Complex.mul_re,Complex.ofReal_im,mul_zero,sub_zero] at h₀
   have hp := h.positive _ h.center
   rw [h₀] at hp
   have h₁ := congrArg Complex.im he'
-  simp only [Complex.ofReal_re,Complex.mul_im,Complex.ofReal_im,mul_zero,add_zero,zero_add] at h₁
+  simp only [Complex.ofReal_re,Complex.mul_im,Complex.ofReal_im,mul_zero,zero_add] at h₁
   have hn : d.k s ^ 2 ≠ 0 := fun hz => by rw [hz,mul_zero] at hp;exact lt_irrefl _ hp
   exact ⟨pos_of_mul_pos_left hp (sq_nonneg _),(mul_eq_zero.mp h₁.symm).resolve_right hn⟩
 

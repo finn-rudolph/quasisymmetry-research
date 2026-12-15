@@ -69,7 +69,7 @@ theorem vary_c {F : Type} [Field F] [Algebra ℂ F] {K ε b w G : F} {o : F → 
     {E : Derivation ℂ F F} {x g L X Y Z d c : ℂ} {p : Clock K E o} {s : Scale p ε L}
     (e : Equations E 1 b w w (radial E G) (accel E G) (normed K G)
       (algebraMap ℂ F d) (direction K c))
-    (hn : G ≠ 0) (hg : g ≠ 0) (vb : Var s b x X)
+    (_hn : G ≠ 0) (hg : g ≠ 0) (vb : Var s b x X)
     (vw : Var s w x (w₁ x L X)) (vg : Var s (normed K G) g Y)
     (vZ : Var s (direction K c) 0 Z) :
     linc x g d X Y Z (w₁ x L X) (p₂ x L X) (p₃ x L X) (r₁ x g L X Y) (s₂ x g L X Y) (s₃ x g L X Y) = 0 := by
@@ -123,7 +123,7 @@ theorem vary_m {F : Type} [Field F] [Algebra ℂ F] {K ε b w G : F} {o : F → 
     {E : Derivation ℂ F F} {x g L X Y Z d c : ℂ} {p : Clock K E o} {s : Scale p ε L}
     (e : Equations E 1 b w w (radial E G) (accel E G) (normed K G)
       (algebraMap ℂ F d) (direction K c))
-    (hn : G ≠ 0) (hg : g ≠ 0) (vb : Var s b x X)
+    (_hn : G ≠ 0) (hg : g ≠ 0) (vb : Var s b x X)
     (vw : Var s w x (w₁ x L X)) (vg : Var s (normed K G) g Y)
     (vZ : Var s (direction K c) 0 Z) :
     linm x g d X Y Z (w₁ x L X) (p₂ x L X) (p₃ x L X) (r₁ x g L X Y) (s₂ x g L X Y) (s₃ x g L X Y) = 0 := by

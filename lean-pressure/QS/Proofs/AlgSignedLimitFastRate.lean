@@ -47,16 +47,20 @@ theorem fast_euler (hn : G ≠ 0)
     unfold bigA
     field_simp at ex
     linear_combination ex+2*hγ
+  have e₂ : E 2 = 0 := numerals E 2
+  have e₃ : E 3 = 0 := numerals E 3
+  have e₄ : E 4 = 0 := numerals E 4
+  have e₆ : E 6 = 0 := numerals E 6
   have ha : 2*E (bigA K E G) = bigA K E G + 2*(3-algebraMap ℂ R d)*K^2 := by
     unfold bigA
-    simp only [map_add,pow_two,E.leibniz,smul_eq_mul,p.euler,numerals]
+    simp only [map_add,pow_two,E.leibniz,smul_eq_mul,p.euler,e₂,e₄]
     linear_combination 2*hγ
   constructor
   · have hh := congrArg E ha
-    simp only [map_add,map_sub,pow_two,E.leibniz,smul_eq_mul,p.euler,numerals,E.map_algebraMap] at hh
+    simp only [map_add,map_sub,pow_two,E.leibniz,smul_eq_mul,p.euler,e₂,e₃,E.map_algebraMap] at hh
     linear_combination hh-2*ha
   · rw [hx]
-    simp only [map_add,map_neg,map_sub,pow_two,E.leibniz,smul_eq_mul,p.euler,numerals,
+    simp only [map_add,map_neg,map_sub,pow_two,E.leibniz,smul_eq_mul,p.euler,e₂,e₄,e₆,
       E.map_algebraMap,bigA]
     linear_combination -8*hγ
 
@@ -67,7 +71,7 @@ theorem rate_roots (ha : A ≠ 0) (he : 2*E (E A) - 5*E A + 2*A = 0) :
   have hi : 2*accel E A - 5*radial E A + 2 = 0 := by
     unfold accel radial
     field_simp
-    exact he
+    linear_combination he
   have hh := ((((Tend.num p 2).mul h₂).sub ((Tend.num p 5).mul h₁)).add
     (Tend.num p 2)).transfer (Tend.zero p) hi
   exact (mul_eq_zero.mp (show ((growth o A:ℂ)-2)*((growth o A:ℂ)-1/2) = 0 by
@@ -91,7 +95,7 @@ theorem fast_rate (ha : A ≠ 0) (he : 2*E (E A) - 5*E A + 2*A = 0)
     have hr : 2*(E w / w + radial E A) = (7*radial E A-2)*w⁻¹ := by
       rw [←div_eq_mul_inv (7*radial E A-2)]
       field_simp
-      exact hi
+      linear_combination hi
     have hh := ((Tend.num p 2).mul ((p.log wn).add h₁)).transfer
       ((((Tend.num p 7).mul h₁).sub (Tend.num p 2)).mul hz) hr
     rw [mul_zero] at hh
@@ -100,7 +104,8 @@ theorem fast_rate (ha : A ≠ 0) (he : 2*E (E A) - 5*E A + 2*A = 0)
     rcases ht with h₂|h₂
     · have : o w = 2 := by exact_mod_cast h₂
       linarith
-    · have : o w = 1/2 := by exact_mod_cast h₂
+    · have : 2*o w = 1 := by
+        exact_mod_cast (show (2:ℂ)*o w = 1 by linear_combination 2*h₂)
       linarith
   obtain ⟨W,hW⟩ := p.ring_mem hn
   have hh := ((Tend.num p 2).mul (hW.diff.add (h₁.mul hW))).transfer

@@ -47,8 +47,10 @@ g[(8h-4j)a^2+(8j-6h+4)ab-(4j-2h)b^2-4haw]+a[(6-4Z)b-2w]-db^2=0.
 $$
 In the faster chart retain also
 $(4hg+2)w=(8j-6h+4)g-4Z+6$.
-If $a=b$, the projected $U,H$ are only known up to their multiples
-by $a-b$, but all the corresponding terms cancel (Extract).
+If $a=b$, comparison of the projected $U,H$ to the Euler jets only
+gives their multiples by $a-b$. This happens in the ordinary chart
+with $a=b=1$. The tilt equation then forces $w=1$ and all the
+corresponding terms cancel (Extract).
 
 For the higher rows let $P_0=S_0=1$ and
 $$

@@ -53,7 +53,7 @@ theorem cast_algebraic (ha : ∀ a ∈ alg k, a ∈ A) {c u : Germ} {U : R}
     IsAlgebraic (alg k) U := by
   obtain ⟨P,hP,t,mt,he⟩ := specialize (A := A.toSubring) (fun b => ha _ b.property)
     hc.mem hu.mem hn h
-  letI := (castBase q ha).toAlgebra
+  let := (castBase q ha).toAlgebra
   refine ⟨P,hP,?_⟩
   rw [aeval_def]
   exact ((cast_aeval ha hu P).transfer (hc.mul (q.read mt)) he).trans (zero_mul _)
@@ -62,8 +62,8 @@ theorem cast_field [IsDomain R] (q : Collapse A V D R) (hπ : Function.Surjectiv
     (ha : ∀ a ∈ alg k, a ∈ A)
     (hh : letI := (castBase q ha).toAlgebra
           ∀ (a : Germ) (ma : a ∈ A), IsAlgebraic (alg k) (q.proj ⟨a,ma⟩)) : IsField R := by
-  letI := (castBase q ha).toAlgebra
-  letI : Algebra.IsIntegral (alg k) R := ⟨fun r => by
+  let := (castBase q ha).toAlgebra
+  let : Algebra.IsIntegral (alg k) R := ⟨fun r => by
     obtain ⟨x,rfl⟩ := hπ r
     exact (hh x x.property).isIntegral⟩
   exact isField_of_isIntegral_of_isField' (Field.toIsField (alg k))

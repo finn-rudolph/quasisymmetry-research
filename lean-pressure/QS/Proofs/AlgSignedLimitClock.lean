@@ -50,6 +50,7 @@ variable [Algebra ℝ R] [IsScalarTower ℝ ℂ R] [CharZero R]
 abbrev coefficients (R : Type) [Field R] [Algebra ℂ R] [Algebra ℝ R] [IsScalarTower ℝ ℂ R] :=
   (⊥ : IntermediateField ℂ R).restrictScalars ℝ
 
+omit [CharZero R] in
 theorem complex_base (K : R) : Extension (coefficients R) K =
     (IntermediateField.adjoin ℂ {K}).restrictScalars ℝ := by
   apply le_antisymm

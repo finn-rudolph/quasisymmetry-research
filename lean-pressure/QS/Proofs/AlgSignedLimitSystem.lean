@@ -7,7 +7,7 @@ import Mathlib.Tactic.Ring
 
 /-! Differential equations remaining after the first specialization.
 The forward rate w has the sign of Dp/(pr). Only in the faster chart
-is the unmultipled speed equation needed as well. -/
+is the unmultiplied speed equation needed as well. -/
 
 @[expose] public section
 

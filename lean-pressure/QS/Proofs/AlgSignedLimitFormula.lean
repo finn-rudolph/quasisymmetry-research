@@ -65,7 +65,7 @@ theorem normal_m :
       2*M 1 b (P 1) (P 2) (P 3) (S 1) (S 2) (S 3) (G/K^2)
         (prof R c) (twist c t/K^2) := by
   let _ := charZero_of_injective_algebraMap (algebraMap ℂ R).injective
-  simp only [BandM.face,BandM.rest,value,scale,slot,raw,M,pm,sm,prof,twist,h₀,map_zero,mul_zero,zero_mul]
+  simp only [BandM.face,BandM.rest,value,scale,slot,raw,M,pm,sm,prof,twist,h₀,map_zero,mul_zero]
   field_simp
   ring_nf
   rw [ht]

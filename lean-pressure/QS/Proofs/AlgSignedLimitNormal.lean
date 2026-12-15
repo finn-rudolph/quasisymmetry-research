@@ -30,7 +30,7 @@ theorem coeffA_lim (p : Clock K E o) (hn : G ≠ 0) (hg : Tend p (normed K G) g)
     Tend p (coeffA K E G) (4*(growth o G:ℂ)*g+2) := by
   have hk := p.trans.ne_zero
   rw [show coeffA K E G = 4*radial E G * normed K G + 2 by
-    unfold coeffA radial normed;field_simp;ring]
+    unfold coeffA radial normed;field_simp]
   exact (((Tend.num p 4).mul (p.hlim hn)).mul hg).add (Tend.num p 2)
 
 theorem zero_log (s : System K E o G 1 0 w w d c) :
@@ -47,14 +47,15 @@ theorem zero_log (s : System K E o G 1 0 w w d c) :
   have h₂ : E 2 = 0 := by simpa only [map_ofNat] using E.map_algebraMap (2:ℂ)
   have h₄ : E 4 = 0 := by simpa only [map_ofNat] using E.map_algebraMap (4:ℂ)
   rw [←neg_div,
-    eq_div_iff (div_ne_zero ha (pow_ne_zero 2 hk))]
+    eq_div_iff (show coeffA K E G ≠ 0 from div_ne_zero ha (pow_ne_zero 2 hk))]
   unfold coeffA
-  simp only [div_eq_mul_inv]
-  rw [E.leibniz,map_add,E.leibniz _ (4:R),E.leibniz _ (2:R),
-    E.leibniz_inv,h₂,h₄,pow_two K,E.leibniz _ K,s.euler]
-  simp only [smul_eq_mul]
-  field_simp
-  linear_combination he
+  have hi : E (K^2)⁻¹ = -2*(K^2)⁻¹ := by
+    simp only [pow_two,E.leibniz_inv,E.leibniz,smul_eq_mul,s.euler]
+    field_simp
+    ring
+  simp only [div_eq_mul_inv,E.leibniz,hi,map_add,smul_eq_mul,h₂,h₄]
+  rw [pow_two K,E.leibniz K K,smul_eq_mul,s.euler]
+  linear_combination (K*K)⁻¹*he
 
 include s in
 theorem normal_rate (hd : (1-b)*E b = b*(b-w)) (hb : Tend s.toClock b B) :
@@ -65,8 +66,8 @@ theorem normal_rate (hd : (1-b)*E b = b*(b-w)) (hb : Tend s.toClock b B) :
     have hB : B = 0 := hb.unique (Tend.zero _)
     have ha : coeffA K E G ≠ 0 := div_ne_zero (s.reg one_ne_zero) (pow_ne_zero _ s.trans.ne_zero)
     refine ⟨(o (coeffA K E G) : ℂ),?_,fun ne => (ne hB).elim,?_⟩
-    · rw [zero_log s]
-      simpa only [neg_neg] using (s.toClock.log ha).neg
+    · rw [Tend,zero_log s]
+      simpa only [Tend,neg_neg] using (s.toClock.log ha).neg
     · intro _ hh g hg he
       have hs := coeffA_lim s.toClock s.nonzero hg
       rw [hh,Rat.cast_ofNat,show 4*(2:ℂ)*g+2 = 0 by linear_combination 2*he] at hs
@@ -76,7 +77,7 @@ theorem normal_rate (hd : (1-b)*E b = b*(b-w)) (hb : Tend s.toClock b B) :
     field_simp
     linear_combination hd
   refine ⟨B-(1-B)*(-(o b:ℂ)),?_,?_,?_⟩
-  · rw [he]
+  · rw [Tend,he]
     exact hb.sub (((Tend.one _).sub hb).mul (s.toClock.log hn))
   · intro hB
     rw [(hb.order hB).2]
@@ -142,7 +143,10 @@ theorem normal_select (hd : (1-b)*E b = b*(b-w)) (hb : Tend s.toClock b B) :
       exact zero_grows (Rat.cast_ne_zero.mpr (by linarith)) ht
     rw [hb' hB] at ht
     apply finite_grows _ hB ht
-    exact_mod_cast (show growth o G ≠ 2/3 by linarith)
+    intro hf
+    have : 3*growth o G = 2 := by
+      exact_mod_cast (show (3:ℂ)*growth o G = 2 by linear_combination 3*hf)
+    linarith
 
 
 end

@@ -10,7 +10,6 @@ import ast
 base=Path("lean-pressure/QS/Proofs")
 src=(base/"AlgSignedLimitPoly.lean").read_text()
 x,g,d,L,X,Y,Z=s.symbols("x g d L X Y Z")
-u=s.Symbol("u")
 def expr(name):
  return src.split("def "+name+" ")[1].split(":=")[1].split("\n\n")[0].strip().replace("\n","")
 def get(name):
@@ -208,14 +207,14 @@ theorem vary_"""+names[i]+""" {F : Type} [Field F] [Algebra ℂ F] {K ε b w G :
     {E : Derivation ℂ F F} {x g L X Y Z d c : ℂ} {p : Clock K E o} {s : Scale p ε L}
     (e : Equations E 1 b w w (radial E G) (accel E G) (normed K G)
       (algebraMap ℂ F d) (direction K c))
-    (hn : G ≠ 0) (hg : g ≠ 0) (vb : Var s b x X)
+    ("""+("_hn" if i else "hn")+""" : G ≠ 0) (hg : g ≠ 0) (vb : Var s b x X)
     (vw : Var s w x (w₁ x L X)) (vg : Var s (normed K G) g Y)
     (vZ : Var s (direction K c) 0 Z) :
     """+form(i)+""" = 0 := by
   have va := Var.one s
   have vd := Var.const s d
   have vh := var_h vg hg
-""".replace("    (hn : G ≠ 0)","    (_hn : G ≠ 0)" if i else "    (hn : G ≠ 0)")
+"""
  if i==0:
   lin+="  have vj := var_j hn vh\n"
  else:
@@ -278,7 +277,7 @@ theorem reduce_{N} {{x g d L X Y Z : ℂ}} (hx : x ≠ 0) (hg : g ≠ 0)
     (e : {form(i)} = 0) : lin_{N} x L X Y Z = 0 := by
   have hh : {fp(q)} = 0 := by
     unfold lin{N} at e
-    simp only [p₃,p₂,s₃,s₂,r₁,r₀,j₁,w₁,h₁] at e
+    simp only [{"p₃,p₂,s₃,s₂,r₁,r₀" if i else "j₁"},w₁,h₁] at e
     apply mul_left_cancel₀ hg
     apply mul_left_cancel₀ hx
     rw [mul_zero,mul_zero]

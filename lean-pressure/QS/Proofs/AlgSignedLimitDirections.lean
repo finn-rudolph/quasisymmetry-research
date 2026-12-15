@@ -53,7 +53,8 @@ theorem var_j (hn : G ≠ 0) (hv : Var s (radial E G) 2 (h₁ g L Y)) :
     field_simp
     ring
   rw [he]
-  convert hv.diff.add hv.sq using 1 <;> simp only [j₁] <;> ring
+  unfold j₁
+  convert hv.diff.add hv.sq using 1 <;> ring
 
 theorem var_w (hx : x ≠ 0) (hb : Var s b x X) (hd : (1-b)*E b=b*(b-w)) :
     Var s w x (w₁ x L X) := by

@@ -61,6 +61,12 @@ theorem extract_at (h₀ : c 19 = 0) (hp : Positive (normed k (norm p T)))
   refine ⟨E,o,d,c₀,e,Frame.gn h s,Frame.pos h s hp,⟨?_,?_⟩,?_,?_⟩
   · by_cases he : a = b
     · subst b
+      have hw : w = a := by
+        rcases hr with ⟨_,ha,_,ht⟩|⟨_,ha,hb,_,_⟩
+        · rw [ha,q.δ.map_one_eq_zero,one_mul] at ht
+          exact (sub_eq_zero.mp ht.symm).symm.trans ha.symm
+        exact (zero_ne_one (ha.symm.trans hb)).elim
+      rw [hw] at hq ⊢
       unfold Q pq sq normed direction
       unfold Q pq sq at hq
       convert hq using 1
@@ -90,7 +96,7 @@ include h in
 theorem extract (h₀ : c 19 = 0) (hp : Positive (normed k (norm p T)))
     (hC : eval (initial c k n x p T) angularRow = 0)
     (hM : eval (initial c k n x p T) Mrow = 0) :
-    ∃ (F : Type) (_ : Field F) (_ : Algebra ℂ F) (K : F) E o G a b v w d z,
+    ∃ (F : Type) (_ : Field F) (_ : Algebra ℂ F) (K : F), ∃ E o G a b v w d z,
       System K E o G a b v w d z := by
   obtain ⟨V,r,z,F,_,_,q,pl,ho,hc,mw,hr⟩ := first h
   obtain ⟨K,G,u,l,t,a,b,v,w,s,hs⟩ := get_frame h pl ho hc mw hr
