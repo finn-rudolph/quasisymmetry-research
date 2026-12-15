@@ -168,7 +168,7 @@ public theorem input_of_core {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} 
   refine ⟨n, sign, ⟨hU, hcirc, fill.axis.1, fill.equilibrium.field_smooth,
     fill.equilibrium.solenoidal, core.extended.action, core.commute, core.solenoidal,
     core.extended.primitive, ids.defect_smooth, ?_, ids.defect_transport, ids.defect_mean, value,
-    ⟨F₀ / A₀, by positivity, ?_⟩, fun x hx => (onCore x hx).1⟩⟩
+    ⟨F₀ / A₀, by positivity, ?_⟩, fun x hx => (onCore x hx).1, ?_⟩⟩
   · intro x hx w
     exact strain_eq
       ((core.extended.action.generator_smooth.contDiffAt (hU.mem_nhds hx)).differentiableAt
@@ -177,6 +177,9 @@ public theorem input_of_core {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} 
   · intro x hx
     rw [core.generator x hx, smul_smul, div_mul_div_comm, mul_comm F₀ A₀,
       div_self (by positivity), one_smul]
+  · intro x hx v
+    rw [← core.orbit x hx]
+    exact Set.mem_range_self v
 
 end CoreFormal
 

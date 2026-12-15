@@ -12,7 +12,8 @@ hypotheses. Pressure, the label, the tori and the density of nonzero speed do no
 
 * `strain` is (80): the strain of `K − R` paired with `B` is `−h dΨ`.
 * `transport` and `mean` are `Bh = 0` and `⟨h⟩_K = 0`.
-* `core_value`, `core_parallel` and `core_defect` are the order-zero facts on the core.
+* `core_value`, `core_parallel` and `core_defect` are the order-zero facts on the core, and
+  `core_orbit` says that the action keeps the core.
 
 `CoreFormal.VanishesToOrder S f m` says that all derivatives of `f` of order `< m` vanish on `S`:
 the order `O_m` of X154/circle, with ambient instead of transverse Taylor degrees. -/
@@ -52,6 +53,7 @@ structure Input (U Γ : Set E3) (o n : E3) (r : ℝ) (B K : E3 → E3) (Ψ h : E
   core_value : ∀ x ∈ Γ, K x = rotationField o n x
   core_parallel : ∃ c : ℝ, 0 < c ∧ ∀ x ∈ Γ, B x = c • K x
   core_defect : ∀ x ∈ Γ, h x = 0
+  core_orbit : ∀ x ∈ Γ, ∀ v : ℝ, Φ v x ∈ Γ
 
 end CoreFormal
 
