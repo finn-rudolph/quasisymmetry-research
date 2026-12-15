@@ -33,3 +33,8 @@ module and the work of other lanes untouched. State precisely what each
 remaining open lemma needs and how it is used. Report any mathematical
 issue promptly. Run `swarm/sw lean-pressure X230 check.sh`, commit named
 files and use `swarm/sw sync X230` for the lane files.
+
+## Setup
+
+Astra xhigh, 2-3, 5 GB, worktree `~/Code/mhd_wt/X230`. Time limit
+5 hours from 2026-12-15 04:26 EST.

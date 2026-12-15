@@ -1,4 +1,4 @@
-Last updated 2026-12-15 04:25 by the orchestrator
+Last updated 2026-12-15 04:26 by the orchestrator
 
 # Round 24: lanes
 
@@ -72,8 +72,6 @@ X227 reserved for [End behavior for a moving transverse kernel (13)](../../swarm
 X228 reserved for [Two affine pole tests (21)](../../swarm/X228/BRIEF.md), Astra xhigh, after X200.
 
 X229 reserved for [Pole classes and mixtures in the pressure equations (21)](../../swarm/X229/BRIEF.md), Astra xhigh, after X200.
-
-X230 reserved for [certificate audit costs](../../swarm/X230/BRIEF.md), Astra xhigh, after X209.
 
 Next free IDs: M262 (Claude, on hold), X231 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
@@ -198,3 +196,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X213 | dimension with an independent clock | worktree, Astra xhigh, 14-15, 4 GB | 2026-12-15 03:24, 5 h | RUNNING. [Brief](../../swarm/X213/BRIEF.md). Prove 27, including the zero norm and dimension three cases. |
 | X211 | excluding curvature algebraic over the clock | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-15 03:42, 5 h | RUNNING. [Brief](../../swarm/X211/BRIEF.md). Prove 25 at one Taylor center, using 24 and the forced pressure rows. |
 | X207 | the high mode bound for propagation across zero pairing | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-15 03:54, 5 h | RUNNING. [Brief](../../swarm/X207/BRIEF.md). Complete the last estimate needed for 34 and 35. |
+| X230 | audit costs of the pressure proof certificates | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 04:26, 5 h | RUNNING. [Brief](../../swarm/X230/BRIEF.md). Benchmark the Lean axiom audit on these certificates without modifying the checker. |

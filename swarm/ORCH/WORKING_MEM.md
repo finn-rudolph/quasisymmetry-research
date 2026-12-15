@@ -548,6 +548,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   phase alone exceeded 18 min. X230 brief ready for the cost of
   auditing certificates without editing either project's check.
 
+- X230 started 2026-12-15 04:26 EST. Astra xhigh, 2-3, 5 GB, 5 h, worktree. audit costs of the pressure proof certificates. Benchmark the Lean axiom audit on these certificates without modifying the checker.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
