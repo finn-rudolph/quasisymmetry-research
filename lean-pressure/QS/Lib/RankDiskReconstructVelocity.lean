@@ -70,7 +70,7 @@ degree four are `velocity` of the actual shape. Needs: the displacement
 `X(l, x, z - s x) - γ(l) = (n/k) N + k v L + w T` (orthonormal frame), so that
 `dX(Y)` with `Y = q ∂ₗ - H̃_z ∂ₓ + (H̃ₓ + q s' x) ∂_z` in the moving variables (`H̃ = H ∘ unshear`)
 has the components of `velocity`, by Frenet–Serret (`RankDiskFrame`: `T' = kN`, `N' = -kT + τL`,
-`L' = -τN`, and `(kL)' = k'L - kτN`, `(N/k)' = -(k'/k)(N/k) - K T + (τ/K)(kL)`); then the jet
+`L' = -τN`, and `(kL)' = k'L - kτN`, `(N/k)' = -(k'/k)(N/k) - T + (τ/K)(kL)`); then the jet
 calculus with the `l`-derivative of the jets (`D`, needs joint smoothness of `X` in `(l, x, z)`),
 `longitudinal ≡ q` (`longitudinal_close`) and `jet_potential`. Used for all four shape pivots. -/
 theorem jet_velocity (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 = 0) :
