@@ -1,7 +1,8 @@
 module
 
 public import QS.Proofs.MixedArcHigh
-public import QS.Proofs.MixedArcMassEnd
+public import QS.Proofs.MixedArcLastEnd
+public import QS.Proofs.MixedArcLineEnd
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
@@ -20,7 +21,7 @@ noncomputable section
 
 variable {K : Type*} [Field K] [CharZero K] [Algebra ℝ K]
 
-variable {v : Place K} {I L N w G iw m f x y : K} {D : K → K} {c : Profile}
+variable {v : Place K} {I L N w iw m f x y : K} {D : K → K} {c : Profile}
 
 /-- High-angle projection chart. Here L = w/G, N = G/m² are independent
 and have order zero, while ord m = −1. The two components of the angular
@@ -37,25 +38,14 @@ theorem System.algebraic_m (s : System D I c w iw m f x y) :
 
 variable {F : IntermediateField ℝ K}
 
-/-- At w = 0, x has a simple pole and m + i/w, T, DS are regular. -/
-theorem simple_fiber_false {i T J g k : K}
-    (hfg : ∃ S : Set K, S.Finite ∧ F = IntermediateField.adjoin ℝ S)
-    (sf : SimpleFiber v I c w iw m f x y F i T J G g k) : False := sorry
-
-/-- At w = 0, wm has a pole dominating x. -/
-theorem mass_fiber_false {d : ℚ}
-    (hfg : ∃ S : Set K, S.Finite ∧ F = IntermediateField.adjoin ℝ S)
-    (hf : MassFiber v I c w iw m f x y F d) (hd : d ≤ -2) : False := sorry
-
-/-- Choose a place over generic G with w of order one. -/
+/-- At a pole of w over a free second coordinate, test m first.
+If m is algebraic over w, use the line y = Bx − w/2 and test x/w² or x. -/
 theorem surface_false (s : System D I c w iw m f x y)
     (hfg : ∃ S : Set K, S.Finite ∧ F = IntermediateField.adjoin ℝ S)
     (h : ClosedArc D I w m f x y F) (ha : ∀ a ∈ F, IsAlgebraic (base I w (x^2+y^2)) a) :
     False := by
-  obtain ⟨v,_,hq⟩ := at_zero s h ha
-  rcases hq.cases with ⟨i,T,J,G,g,k,sf⟩|⟨d,hf⟩
-  · exact simple_fiber_false hfg sf
-  · exact mass_fiber_false hfg hf hf.high
+  obtain ⟨B,R,l⟩ := line_exists s h ha (s.mass_algebraic h ha hfg)
+  exact l.impossible
 
 theorem exclude (s : System D I c w iw m f x y) : False := by
   obtain ⟨F,hfg,hi,hw,hm,hx,hy,hf,hcl,ha⟩ := s.surface_field s.algebraic_m
