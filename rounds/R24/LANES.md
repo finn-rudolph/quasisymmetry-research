@@ -43,8 +43,6 @@ From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The fo
 
 X207 reserved for [high modes of 34](../../swarm/X207/BRIEF.md), Astra xhigh, after X206.
 
-X211 reserved for [Exclusion of algebraic curvature over the clock (25)](../../swarm/X211/BRIEF.md), Astra xhigh.
-
 X212 reserved for [Excluding the first cubic (26)](../../swarm/X212/BRIEF.md), Astra xhigh.
 
 X214 reserved for [Four rows with an independent clock (28)](../../swarm/X214/BRIEF.md), Astra xhigh.
@@ -188,3 +186,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X216 | the critical mode estimate at a zero Hessian core | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-15 02:59, 5 h | RUNNING. [Brief](../../swarm/X216/BRIEF.md). Prove critical_gain of 39, accounting for the point fit. |
 | X205 | binormal slice rigidity | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-15 03:04, 5 h | RUNNING. [Brief](../../swarm/X205/BRIEF.md). Prove both remaining local steps of 15 in the absence of a mixed cubic. |
 | X213 | dimension with an independent clock | worktree, Astra xhigh, 14-15, 4 GB | 2026-12-15 03:24, 5 h | RUNNING. [Brief](../../swarm/X213/BRIEF.md). Prove 27, including the zero norm and dimension three cases. |
+| X211 | excluding curvature algebraic over the clock | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-15 03:42, 5 h | RUNNING. [Brief](../../swarm/X211/BRIEF.md). Prove 25 at one Taylor center, using 24 and the forced pressure rows. |

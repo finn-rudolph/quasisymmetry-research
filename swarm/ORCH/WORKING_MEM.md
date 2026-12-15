@@ -530,6 +530,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X213 started 2026-12-15 03:24 EST. Astra xhigh, 14-15, 4 GB, 5 h, worktree. dimension with an independent clock. Prove 27, including the zero norm and dimension three cases.
 
+- X211 started 2026-12-15 03:42 EST. Astra xhigh, 8-11, 4 GB, 5 h, worktree. excluding curvature algebraic over the clock. Prove 25 at one Taylor center, using 24 and the forced pressure rows.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
