@@ -24,7 +24,7 @@ variable {o : F → ℚ} {K x y : F} {a b : ℚ} {A B : E}
 variable {z : Jet F} {s : Scale o z.K E} {J I : F}
 variable {k c : ℚ} {Y X P T L : E}
 
-private theorem sub_R {B U D H : E}
+theorem sub_R {B U D H : E}
     (q : 4*U*B+16*U+B*D+2*B+4 = 0)
     (m : 316*U^2*B^2+1144*U^2*B-192*U^2+64*U*B^2*D+4*U*B^2-24*U*B*D-
       48*U*B-204*U+12*B^2*H-3*B^2*D^2-B^2*D-8*B^2-6*B*D-16*B-12 = 0)
@@ -36,7 +36,7 @@ private theorem sub_R {B U D H : E}
   linear_combination n-3*B*m-(-216*B^2*U+58*B^2+208*B*U+26*B+D*(-27*B^2-21*B))*q
 
 set_option maxHeartbeats 800000 in -- eliminate U by the affine C equation
-private theorem sub_bad {U : E} (p : 0 < b)
+theorem sub_bad {U : E} (p : -(1/2:ℚ) < b) (nb : b ≠ 0)
     (r : -12*(5*(b:E)^3*U^2+52*(b:E)^3*U-(b:E)^3-36*(b:E)^2*U^2+186*(b:E)^2*U-6*(b:E)^2-
           70*(b:E)*U^2+221*(b:E)*U-9*(b:E)+95*U-4) = 0)
     (l : U = 0 ∨ 6*(b:E)^2*U-6*(b:E)^2+10*(b:E)*U-14*(b:E)-9 = 0) : False := by
@@ -44,7 +44,7 @@ private theorem sub_bad {U : E} (p : 0 < b)
   · rw [e] at r
     have v : 12*((b:E)+1)^2*((b:E)+4) = 0 := by linear_combination r
     have u : 12*(b+1)^2*(b+4) = 0 := by exact_mod_cast v
-    exact (show 0 < 12*(b+1)^2*(b+4) by positivity).ne' u
+    exact (mul_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero _ (by linarith))) (by linarith)) u
   have v : -36*(b:E)*(2*(b:E)+1)*(2*(b:E)+3)*
       (168*(b:E)^4+780*(b:E)^3+1367*(b:E)^2+1076*(b:E)+320) = 0 := by
     linear_combination (6*(b:E)^2+10*(b:E))^2*r -
@@ -52,8 +52,11 @@ private theorem sub_bad {U : E} (p : 0 < b)
         U*(-360*(b:E)^5+1992*(b:E)^4+9360*(b:E)^3+8400*(b:E)^2))*e
   have u : -36*b*(2*b+1)*(2*b+3)*(168*b^4+780*b^3+1367*b^2+1076*b+320) = 0 := by
     exact_mod_cast v
-  exact (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) p.ne')
-    (by positivity)) (by positivity)) (by positivity)) u
+  have g : 0 < b+1/2 := by linarith
+  have z : 0 < 168*b^4+780*b^3+1367*b^2+1076*b+320 := by
+    linarith only [pow_pos g 4,pow_pos g 3,pow_pos g 2,g]
+  exact (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) nb)
+    (by linarith)) (by linarith)) z.ne') u
 
 theorem Growing.notSub (w : Growing z s J b Y) (h : Correct z) (l : b < 1) : False := by
   obtain ⟨T,t⟩ := w.of_first h l.le
@@ -67,7 +70,7 @@ theorem Growing.notSub (w : Growing z s J b Y) (h : Correct z) (l : b < 1) : Fal
     (mul_ne_zero (by norm_num) (pow_ne_zero _ w.nz))
   have r := sub_R (B := (b:E)) (U := T^2) (D := s.real z.c.e) (H := s.real (z.c.higher 2 2))
     q (by linear_combination m) (by linear_combination n)
-  apply sub_bad p r
+  apply sub_bad (by linarith : -(1/2:ℚ) < b) p.ne' r
   by_cases nt : T = 0
   · exact Or.inl (by rw [nt];ring)
   have c := (mul_eq_zero.mp (edge_SubTiltC p l h.C d)).resolve_left
