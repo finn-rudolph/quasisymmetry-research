@@ -143,7 +143,7 @@ private theorem independent {x y a b : A} (D : Derivation ℂ A A) (χ : A →�
     simp only [u,map_mul,map_pow] at hval
     simp only [L,map_add,map_mul,map_natCast]
     exact distinct hx ((hc _).mpr hx') hy ((hc _).mpr hy') hs hji hval
-  · rw [χ.commutes,Algebra.id.map_eq_id]
+  · rw [χ.commutes]
     exact MvPolynomial.mem_support_iff.mp hi
 
 theorem separate_absurd (hd : DegreeOne K) {R : Subalgebra ℂ K} (D : Derivation ℂ R R)

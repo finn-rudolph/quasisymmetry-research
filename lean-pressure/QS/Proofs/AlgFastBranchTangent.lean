@@ -46,15 +46,17 @@ private theorem Good.eigen {x : A} (i : ℕ) (hi : 1 ≤ i)
     rw [hw.proj_same,he,one_smul]
   rw [hw.proj_ne (by exact_mod_cast hne),map_zero]
 
-private theorem positive_of_span (S : Set A) (hS : Ideal.span S = p.m)
+private theorem positive_of_span (S : Set A) (hS : Ideal.span S ≤ p.m)
+    (hc : p.m ≤ Ideal.span S ⊔ p.m^2)
     (he : ∀ x ∈ S, Good p x) : p.Positive := by
   have hg (x : A) (hx : x ∈ p.m) : Good p x := by
-    rw [← hS] at hx
-    have hh : x ∈ Submodule.span A S := hx
-    clear hx
-    suffices x ∈ p.m ∧ Good p x from this.2
+    obtain ⟨y,hy,t,ht,rfl⟩ := Submodule.mem_sup.mp (hc hx)
+    suffices hh : Good p y by unfold Good; rw [map_add,p.vanish.mpr ht,add_zero]; exact hh
+    have hh : y ∈ Submodule.span A S := hy
+    clear hx hy
+    suffices y ∈ p.m ∧ Good p y from this.2
     induction hh using Submodule.span_induction with
-    | mem x hx => exact ⟨hS ▸ Ideal.subset_span hx,he x hx⟩
+    | mem x hx => exact ⟨hS (Ideal.subset_span hx),he x hx⟩
     | zero => exact ⟨zero_mem _,Good.eigen 1 le_rfl (by simp)⟩
     | add _ _ _ _ ih jh => exact ⟨add_mem ih.1 jh.1,ih.2.add jh.2⟩
     | smul a x _ ih =>
@@ -78,7 +80,8 @@ private theorem positive_of_span (S : Set A) (hS : Ideal.span S = p.m)
 /-- The seven coordinates here are centered x,t,a-1,b,s,Y+4,c
 of X153 F with signed angular variables as in end2.py. The last coordinate can equally be the parameter z. -/
 structure Matrix (p : Fixed A) (x v a b s y c : A) : Prop where
-  generate : Ideal.span {x,v,a,b,s,y,c} = p.m
+  members : Ideal.span {x,v,a,b,s,y,c} ≤ p.m
+  generate : p.m ≤ Ideal.span {x,v,a,b,s,y,c} ⊔ p.m^2
   dx : p.jet 2 (p.q 2 x) = p.q 2 x
   dv : p.jet 2 (p.q 2 v) = p.q 2 b
   da : 4 * p.jet 2 (p.q 2 a) = 8 * p.q 2 x + 12 * p.q 2 a + p.q 2 y
@@ -148,7 +151,7 @@ theorem Matrix.positive {x v a b s y c : A} (w : Matrix p x v a b s y c) : p.Pos
     convert (hv₄.add (hv.mult 3)).sub (hb.mult 3) using 1
     push_cast
     ring
-  apply positive_of_span _ w.generate
+  apply positive_of_span _ w.members w.generate
   intro t ht
   simp only [Set.mem_insert_iff,Set.mem_singleton_iff] at ht
   rcases ht with rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> assumption

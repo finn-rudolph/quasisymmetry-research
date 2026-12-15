@@ -2,6 +2,7 @@ module
 
 public import QS.Proofs.AlgFastBranchRates
 public import Mathlib.RingTheory.FiniteType
+import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.RingTheory.Jacobson.Ring
 import Mathlib.RingTheory.Valuation.LocalSubring
 import Mathlib.FieldTheory.IsAlgClosed.Basic
@@ -61,12 +62,12 @@ theorem zero_on_generators {S : Set K} (hg : R = Algebra.adjoin ℂ S)
         add_zero]
   exact fun x => hh x x.property
 
-theorem point [Algebra.FiniteType ℂ R] (I : Ideal R) (h : I ≠ ⊤) :
-    ∃ χ : R →ₐ[ℂ] ℂ, ∀ x ∈ I, χ x = 0 := by
+theorem point {A : Type} [CommRing A] [Algebra ℂ A] [Algebra.FiniteType ℂ A] (I : Ideal A) (h : I ≠ ⊤) :
+    ∃ χ : A →ₐ[ℂ] ℂ, ∀ x ∈ I, χ x = 0 := by
   obtain ⟨M,hM,hle⟩ := I.exists_le_maximal h
-  let _ : Field (R ⧸ M) := Ideal.Quotient.field M
-  let _ := finite_of_finite_type_of_isJacobsonRing ℂ (R ⧸ M)
-  let φ : R ⧸ M →ₐ[ℂ] ℂ := IsAlgClosed.lift
+  let _ : Field (A ⧸ M) := Ideal.Quotient.field M
+  let _ := finite_of_finite_type_of_isJacobsonRing ℂ (A ⧸ M)
+  let φ : A ⧸ M →ₐ[ℂ] ℂ := IsAlgClosed.lift
   refine ⟨φ.comp (Ideal.Quotient.mkₐ ℂ M),fun x hx => ?_⟩
   change φ (Ideal.Quotient.mk M x) = 0
   rw [Ideal.Quotient.eq_zero_iff_mem.mpr (hle hx),map_zero]
@@ -97,7 +98,10 @@ theorem over_zero {x : K} (ht : Transcendental ℂ x) :
   have ht' : ¬ IsUnit t := by
     intro h
     obtain ⟨u, hu⟩ := isUnit_iff_exists_inv.mp h
-    obtain ⟨p,hp⟩ := Algebra.mem_adjoin_singleton.mp u.property
+    have hh : u.val ∈ Algebra.adjoin ℂ {x} := u.property
+    rw [Algebra.adjoin_singleton_eq_range_aeval] at hh
+    obtain ⟨p,hp⟩ := hh
+    change Polynomial.aeval x p = u.val at hp
     have he : Polynomial.X * p = 1 := by
       apply transcendental_iff_injective.mp ht
       rw [map_mul, Polynomial.aeval_X, hp, map_one]
@@ -117,7 +121,7 @@ theorem bounded_generators {S : Set K} {Γ : Type} [LinearOrderedCommGroupWithZe
   | mem x hx => exact h x hx
   | algebraMap c => exact hc c
   | add _ _ _ _ ih jh => exact v.map_add_le ih jh
-  | mul _ _ _ _ ih jh => rw [map_mul]; exact mul_le_one₀ ih zero_le jh
+  | mul _ _ _ _ ih jh => rw [map_mul]; exact (mul_le_of_le_one_left zero_le ih).trans jh
 
 end
 

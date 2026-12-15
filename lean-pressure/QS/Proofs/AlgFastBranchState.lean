@@ -104,6 +104,7 @@ omit [Algebra ℂ F] in
 theorem mon_unit : mon F 1 * mon F (-1) = 1 := by
   rw [mon,mon,single_mul_single,add_neg_cancel,one_mul,single_zero_one]
 
+omit [Algebra ℂ F] in
 theorem mon_ne : mon F 1 ≠ 0 := left_ne_zero_of_mul_eq_one (mon_unit (F := F))
 
 variable (χ : A →ₐ[ℂ] F⸨X⸩)

@@ -29,9 +29,9 @@ private theorem reciprocal {h l : K} (ht : h*g.t = 1) (hb : l = g.b*h) :
   refine ⟨?_,?_,?_⟩
   · linear_combination h^2*g.conic +
       (64*g.b*h+(-64+3*g.y^2+16*g.y+32)*(h*g.t+1))*ht
-  · rw [Derivation.smul_apply,smul_eq_mul,hdh]
+  · rw [smul_apply,smul_eq_mul,hdh]
     ring
-  rw [Derivation.smul_apply,smul_eq_mul,g.D.leibniz,hdh,g.db,smul_eq_mul,smul_eq_mul]
+  rw [smul_apply,smul_eq_mul,g.D.leibniz,hdh,g.db,smul_eq_mul,smul_eq_mul]
   linear_combination h^2*(16*g.b^2-(g.y^2+16*g.y))*ht
 
 private theorem at_infinity (hne : g.y + 4 ≠ 0) {h l : K}
@@ -48,12 +48,13 @@ private theorem at_infinity (hne : g.y + 4 ≠ 0) {h l : K}
     have eq := congrArg χ hE
     change χ Y = -4 at hy
     change χ H = 0 at hh
-    norm_num [hy,hh,hz] at eq
+    simp only [map_add,map_mul,map_sub,map_ofNat,map_pow,hy,hh,hz] at eq
+    norm_num at eq
   obtain ⟨δ,dy,dh,dl⟩ := Triple.acts g.y h l (h^2 • g.D)
     ((H^2*(8*Y))*(Y+4)) ((-16*L*(1-H^2))*H)
     (H^2*((8*Y-32)*L+16*L^2-(Y^2+16*Y))) (by
       change h^2*g.D g.y = h^2*(8*g.y)*(g.y+4)
-      rw [g.dy,mul_assoc]) hdh hdl
+      rw [g.dy,← mul_assoc]) hdh hdl
   change χ Y = -4 at hy
   change χ H = 0 at hh
   have hz : ∀ x, χ (δ x) = 0 := by
@@ -74,13 +75,13 @@ private theorem at_infinity (hne : g.y + 4 ≠ 0) {h l : K}
 private theorem bounded_b {V : ValuationSubring K} (hc : ∀ c : ℂ, V.valuation (algebraMap ℂ K c) ≤ 1)
     {b t : K} (ht : t ∈ V) (h : 16*(b-2*t)^2 ∈ V) : b ∈ V := by
   have he : V.valuation 16 = 1 := by
-    simpa using Spectrum.val_const V.valuation hc (by norm_num : (16:ℂ) ≠ 0)
+    simpa only [map_ofNat] using Spectrum.val_const V.valuation hc (by norm_num : (16:ℂ) ≠ 0)
   have hb := (V.valuation_le_one_iff _).mpr h
   rw [map_mul,he,one_mul,map_pow] at hb
   have hh : V.valuation (b-2*t) ≤ 1 := by
     by_contra! hlt
     exact (one_lt_pow₀ hlt (by decide : (2:ℕ) ≠ 0)).not_ge hb
-  simpa using V.add_mem ((V.valuation_le_one_iff _).mp hh) (V.mul_mem (ofNat_mem _ 2) ht)
+  simpa using add_mem ((V.valuation_le_one_iff _).mp hh) (mul_mem (ofNat_mem _ 2) ht)
 
 private theorem finite_t (hne : g.y + 4 ≠ 0) (V : ValuationSubring K)
     (hc : ∀ c : ℂ, V.valuation (algebraMap ℂ K c) ≤ 1) (hy : V.valuation (g.y+4) < 1)
@@ -98,10 +99,10 @@ private theorem finite_t (hne : g.y + 4 ≠ 0) (V : ValuationSubring K)
   have hl : l ∈ V := by
     apply bounded_b hc (t := 1) V.one_mem
     rw [mul_one,(g.reciprocal ht0 (show l = _ from rfl)).1]
-    exact V.sub_mem (V.add_mem (V.add_mem (V.mul_mem (ofNat_mem _ 3) (V.pow_mem hy' _))
-      (V.mul_mem (ofNat_mem _ 16) hy')) (ofNat_mem _ 32))
-      (V.mul_mem (V.mul_mem (ofNat_mem _ 2) (V.pow_mem (V.add_mem hy' (ofNat_mem _ 4)) _))
-        (V.pow_mem hh _))
+    exact sub_mem (add_mem (add_mem (mul_mem (ofNat_mem _ 3) (pow_mem hy' _))
+      (mul_mem (ofNat_mem _ 16) hy')) (ofNat_mem _ 32))
+      (mul_mem (mul_mem (ofNat_mem _ 2) (pow_mem (add_mem hy' (ofNat_mem _ 4)) _))
+        (pow_mem hh _))
   obtain ⟨χ,hχ⟩ := Triple.specialize g.y h l V.valuation hc ((V.valuation_le_one_iff _).mpr hy')
     hsmall.le ((V.valuation_le_one_iff _).mpr hl)
   apply g.at_infinity hne ht0 (show l = _ from rfl) χ _ (hχ _ hsmall)
@@ -120,15 +121,15 @@ theorem endpoint : ∃ χ : g.R →ₐ[ℂ] ℂ, χ g.Y = -4 ∧ χ g.T = 0 ∧ 
         (V.valuation_le_one_iff _).mp ht.le,.inl ⟨h,ht⟩⟩
     obtain ⟨V,hc,hy⟩ := over_zero h
     have hy' : g.y ∈ V := by
-      simpa using V.sub_mem ((V.valuation_le_one_iff _).mp hy.le) (ofNat_mem _ 4)
+      simpa using sub_mem ((V.valuation_le_one_iff _).mp hy.le) (ofNat_mem _ 4)
     exact ⟨V,hc,hy',g.finite_t h.ne_zero V hc hy hy',.inr ⟨h.ne_zero,hy⟩⟩
   obtain ⟨V,hc,hy,ht,hv⟩ := hv
   have hb : g.b ∈ V := by
     apply bounded_b hc ht
     rw [g.conic]
-    exact V.sub_mem (V.mul_mem (V.add_mem (V.add_mem (V.mul_mem (ofNat_mem _ 3) (V.pow_mem hy _))
-      (V.mul_mem (ofNat_mem _ 16) hy)) (ofNat_mem _ 32)) (V.pow_mem ht _))
-      (V.mul_mem (ofNat_mem _ 2) (V.pow_mem (V.add_mem hy (ofNat_mem _ 4)) _))
+    exact sub_mem (mul_mem (add_mem (add_mem (mul_mem (ofNat_mem _ 3) (pow_mem hy _))
+      (mul_mem (ofNat_mem _ 16) hy)) (ofNat_mem _ 32)) (pow_mem ht _))
+      (mul_mem (ofNat_mem _ 2) (pow_mem (add_mem hy (ofNat_mem _ 4)) _))
   obtain ⟨χ,hχ⟩ := Triple.specialize g.y g.t g.b V.valuation hc
     ((V.valuation_le_one_iff _).mpr hy) ((V.valuation_le_one_iff _).mpr ht)
     ((V.valuation_le_one_iff _).mpr hb)
@@ -140,7 +141,8 @@ theorem endpoint : ∃ χ : g.R →ₐ[ℂ] ℂ, χ g.Y = -4 ∧ χ g.T = 0 ∧ 
     exact ⟨he,g.finite_limit χ he h⟩
   refine ⟨χ,hYT.1,hYT.2,?_⟩
   have he := congrArg χ g.relation
-  norm_num [hYT.1,hYT.2] at he
+  simp only [map_mul,map_sub,map_add,map_pow,map_ofNat,hYT.1,hYT.2] at he
+  norm_num at he
   exact he
 
 end

@@ -158,7 +158,7 @@ theorem step (x : A) : g.series (p.D x) = delta g.b.L (g.series x) := by
   change (g.coeff (p.D x) i : K) = (i:K) * (g.coeff x i : K) +
     (g.b.norm _ (g.weight x i).down : K)
   simp only [coeff_val, g.b.coe_norm,lower_apply, g.deriv,
-    p.piece_diff, map_sub,map_smul,Algebra.smul_def,map_natCast]
+    p.piece_diff, map_sub,map_mul,Algebra.smul_def,map_natCast]
   ring
 
 theorem parameter (z : A) (hz : p.embed z = g.b.z) (he : p.D z = z) :

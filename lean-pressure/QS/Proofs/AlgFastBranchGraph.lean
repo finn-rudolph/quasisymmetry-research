@@ -111,14 +111,14 @@ theorem scaled (χ : g.R →ₐ[ℂ] ℂ) (δ : Derivation ℂ g.R g.R) (hy : χ
   let u := g.T - algebraMap ℂ g.R (χ g.T)
   have hu : χ u = 0 := by simp [u]
   have hne' : u.val ≠ 0 := sub_ne_zero.mpr (fun e => g.moves
-    (e.symm ▸ isAlgebraic_algebraMap (R := ℂ) (A := K) (χ g.T)))
+    (by rw [show g.t = algebraMap ℂ K (χ g.T) from e]; exact isAlgebraic_algebraMap _))
   have hc : χ (g.Y+4) = 0 := by rw [map_add,map_ofNat,hy,neg_add_cancel]
   apply separate_absurd g.degree (u • δ) χ (fun x => by
-    rw [Derivation.smul_apply,smul_eq_mul,map_mul,hu,zero_mul]) (x := g.Y+4)
+    rw [smul_apply,smul_eq_mul,map_mul,hu,zero_mul]) (x := g.Y+4)
       (y := u) (a := u*(8*g.Y)) (b := δ g.T) hne hne' hc hu
-  · rw [Derivation.smul_apply,smul_eq_mul,map_add,dy,
-      show δ 4 = 0 from δ.map_natCast 4,add_zero,mul_assoc]
-  · rw [Derivation.smul_apply,smul_eq_mul,mul_comm]
+  · rw [smul_apply,smul_eq_mul,map_add,dy,
+      show δ 4 = 0 from δ.map_natCast 4,add_zero,← mul_assoc]
+  · rw [smul_apply,smul_eq_mul,mul_comm]
     congr 1
     simp [u]
   rw [map_mul,hu,zero_mul]
@@ -166,6 +166,8 @@ theorem finite_limit (χ : g.R →ₐ[ℂ] ℂ) (hy : χ g.Y = -4) (hne : g.y+4 
   simp only [map_mul,map_ofNat,hy,hb,mul_assoc,← sq,ht2,mul_one]
   intro m n hm hn he'
   have hor := congrArg Complex.re he'
+  have hm' : (0:ℝ) < m := by exact_mod_cast hm
+  have hn' : (0:ℝ) < n := by exact_mod_cast hn
   rcases hr with rfl|rfl <;> norm_num at hor <;> linarith
 
 end Graph

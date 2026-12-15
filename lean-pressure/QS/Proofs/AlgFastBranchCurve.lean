@@ -47,6 +47,7 @@ namespace Boundary
 
 variable {z U : A} (g : Boundary p z U)
 
+omit [Algebra ℂ A] in
 private theorem descend {I J K : Ideal A} (h : J ≤ K ⊔ I * J) (n : ℕ) : J ≤ K ⊔ I^n := by
   induction n with
   | zero => simp
@@ -164,9 +165,9 @@ theorem generate (n : ℕ) {a b : A} (ha : p.q n a = p.ev n (p.piece 1 U))
   let K := (g.P ⊔ p.m^n) ⊔ Ideal.span {a,b}
   have hi : ∀ x ∈ I ⊔ p.m^n, p.D x ∈ I ⊔ p.m^n := by
     intro x hx
-    obtain ⟨x,hx,y,hy,rfl⟩ := Submodule.mem_sup.mp hx
+    obtain ⟨a,ha,y,hy,rfl⟩ := Submodule.mem_sup.mp hx
     rw [map_add]
-    exact Submodule.add_mem_sup (stable_pair g.stable g.du g.dw _ hx) (p.preserves n hy)
+    exact Submodule.add_mem_sup (stable_pair g.stable g.du g.dw _ ha) (p.preserves n hy)
   have hI : I ≤ I ⊔ p.m^n := le_sup_left
   obtain ⟨hs,ht⟩ := congruent hi le_sup_right (hI g.du) (hI g.dw) ha hb
   have hl : I ⊔ p.m^n ≤ K ⊔ p.m*J := by
@@ -228,6 +229,7 @@ theorem survives [IsNoetherianRing A] :
   obtain ⟨b,hb⟩ := p.onto n (p.ev n (p.piece 3 U))
   obtain ⟨w,hw,t,ht,he⟩ := Submodule.mem_sup.mp (g.generate n ha hb)
   obtain ⟨r,s,rfl⟩ := Ideal.mem_span_pair.mp ht
+  change U^(i+j) ∈ I
   rw [← he]
   exact I.add_pow_mem_of_pow_mem_of_le (show w^1 ∈ I by simpa using hw)
     (I.add_pow_mem_of_pow_mem_of_le (m := i) (n := j) (k := i+j) (by

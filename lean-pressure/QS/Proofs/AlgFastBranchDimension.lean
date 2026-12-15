@@ -3,6 +3,7 @@ module
 public import QS.Proofs.AlgFastBranchPlane
 public import QS.Lib.MomentFieldValuationPole
 public import QS.Lib.ParticularAlgDeriv
+public import QS.Lib.ParticularAlgResidues
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
 import Mathlib.Tactic.NormNum
