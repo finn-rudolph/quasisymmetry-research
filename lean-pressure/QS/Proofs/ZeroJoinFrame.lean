@@ -47,7 +47,7 @@ theorem rotateVector_add (e : E3) (φ : ℝ) (y z : E3) :
   module
 
 /-- A field equivariant along the rotation orbit of `x`. -/
-def IsEquivariantAlong (o e : E3) (W : E3 → E3) (x : E3) : Prop :=
+@[expose] def IsEquivariantAlong (o e : E3) (W : E3 → E3) (x : E3) : Prop :=
   ∀ φ, W (rotatePoint o e φ x) = rotateVector e φ (W x)
 
 /-- The rotating pullback of `f W` with `W` equivariant is `f(Rot_φ x) W(x)`. -/
