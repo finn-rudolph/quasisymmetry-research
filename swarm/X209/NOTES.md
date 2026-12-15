@@ -1,0 +1,4 @@
+STATUS 22:26 | now: moving conic phases | since last: proved P5 invariant, particular constant rows, both modes absent on constant geometry | next: polynomial coefficient tests and eliminations
+Worktree X209 at launch 0971488. All work in lean-pressure/QS/Proofs/QuarticRigidity*.lean. No inbox yet.
+Lower uses PressureInputSources.LowZero tools. Through degree 4 the shapes and columns are unchanged globally. BeforeFree at 5 is also unchanged. Constancy uses PressureInputTable evl, D and integralV coefficient identities. Transport derives the four changes from HasIncrementsOn (to be supplied by 19) and uses C52 then C54 to separate the two oscillators on constant data. Each module builds.
+Plan for motion uses 22 at P5, then X151 Q/R on both conics. The verified pilot reductions have a zero-shear and gauge hypothesis unavailable here. X85 at P5 is a separate substantial proof for constant k and varying tilt, including valuation arguments.
