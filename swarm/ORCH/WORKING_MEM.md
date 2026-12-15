@@ -776,7 +776,7 @@ Read in separate calls so no file is truncated.
 
 - X240 started 2026-12-15 14:37 EST. Astra xhigh, 6-7, 4 GB, 5 h, worktree. matched timings for the generated pressure checks. Compare the same checks with and without splitting in private cluster copies.
 
-- X234 started 2026-12-15 14:51 EST. Astra xhigh, 12-13, 5 GB, 5 h, worktree. pressure disk examples for 18 and 19. Prove both witnesses using a shared disk and the existing pressure equations.
+- X234 proved witnesses 18 and 19 at badd9e5. No new admissions or GAP. Integrate with next batch.
 
 - X253 started 2026-12-15 14:56 EST. Astra xhigh, 8-11, 5 GB, 5 h, worktree. the meridian via the joint atlas in 42. Implement the reviewed topological simplification in section 3 of X250.
 
@@ -863,6 +863,12 @@ Read in separate calls so no file is truncated.
   at 7373d11 (`git show 7373d11:swarm/ORCH/WORKING_MEM.md`) and `swarm/ORCH/HOWTO.md`.
 
 ## Cluster
+
+- Scratch file quota interrupted seven builds at 14:57. See JOBS. No
+  mathematical inference. Use retry-quota mode for X225, X227, X241/even
+  to reuse previous dependencies. Keep X190 cache and logs. Follow
+  actual quota via ~/orcd/.quota. Retire only reproducible build caches
+  of ended jobs, via cluster_rm.sh and NOTE rows.
 
 - ORCH/cold job 33058341 at 3a42ddd passed, 1,587 s. See benchmarks.md.
   Built tree in out/ORCH/cold/run-33058341.1zOS6Eg2. Keep for M209.

@@ -1,0 +1,76 @@
+cluster_out.py copy of job 33138882 (request ORCH/targetsX225), 12-15 15:00 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33138882|ORCH-targetsX225|mit_preemptable|FAILED|1:0|00:32:01|05:00:00|2026-12-15T14:25:15|2026-12-15T14:57:16|0|node2614|2|32G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/ORCH/targetsX225/slurm-%j.out
+33138882.batch|batch||FAILED|1:0|00:32:01||2026-12-15T14:25:15|2026-12-15T14:57:16||node2614|2||14192044K||
+33138882.extern|extern||COMPLETED|0:0|00:32:01||2026-12-15T14:25:15|2026-12-15T14:57:16||node2614|2||||
+
+== Slurm log slurm-33138882.out (5961 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/ORCH/targetsX225/slurm-33138882.out
+host node2614 job 33138882 restart 0 start 2026-12-15T14:25:18-05:00 checkout 7ee31c7bc: swarm/ORCH/cluster/pressure_merged.sh X225 54830432b243ebbfb0060cfe10508890216a7c57 targets
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+ORCH/targetsX225 54830432b243ebbfb0060cfe10508890216a7c57, attempt run-33138882-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 2 threads, address limit (KiB) unlimited
+Building QS.Proofs.QuarticRigidityHalfSplitOUTULData0
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:135:22: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:135:24: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [5935/6101] Built QS.Proofs.QuarticRigidityHalfEntryxv40 (27s)
+✔ [5938/6101] Built QS.Lib.QuarticRigidityGrade (7.9s)
+✔ [5939/6101] Built QS.Proofs.QuarticRigidityHalfRow0 (10s)
+✔ [5942/6101] Built QS.Proofs.QuarticRigidityDisplacement (9.3s)
+✔ [5943/6101] Built QS.Proofs.QuarticRigidityHalfEntryxu13 (28s)
+✔ [5946/6101] Built QS.Proofs.QuarticRigidityHalfEntryxv22 (32s)
+✔ [5948/6101] Built QS.Proofs.QuarticRigidityHalfRow2 (8.6s)
+✔ [5950/6101] Built QS.Proofs.QuarticRigidityHalfEntryxu04 (20s)
+✔ [5952/6101] Built QS.Proofs.QuarticRigidityHalfEntryxv13 (26s)
+✔ [5954/6101] Built QS.Proofs.QuarticRigidityHalfRow3 (7.9s)
+✔ [5956/6101] Built QS.Proofs.QuarticRigidityHalfBasis (25s)
+✔ [5958/6101] Built QS.Proofs.QuarticRigidityHalfLower (6.6s)
+✔ [5960/6101] Built QS.Proofs.QuarticRigidityHalfEntryxu22 (40s)
+✔ [5962/6101] Built QS.Proofs.QuarticRigidityHalfEntryxu40 (31s)
+✔ [5964/6101] Built QS.Proofs.QuarticRigidityHalfEntryxv04 (19s)
+✔ [5966/6101] Built QS.Proofs.QuarticRigidityHalfEntryxv31 (32s)
+✔ [5968/6101] Built QS.Proofs.QuarticRigidityHalfEuler5 (26s)
+✔ [5970/6101] Built QS.Proofs.QuarticRigidityHalfTop5 (9.4s)
+✔ [5972/6101] Built QS.Proofs.QuarticRigidityHalfArcNPart0 (31s)
+✔ [5974/6101] Built QS.Proofs.QuarticRigidityHalfArcNPart1 (20s)
+✔ [5976/6101] Built QS.Proofs.QuarticRigidityHalfArcN (18s)
+✔ [5978/6101] Built QS.Proofs.QuarticRigidityHalfArcL (28s)
+✔ [5980/6101] Built QS.Proofs.QuarticRigidityHalfArcTPart0 (31s)
+✔ [5982/6101] Built QS.Proofs.QuarticRigidityHalfArcTPart1 (18s)
+✔ [5984/6101] Built QS.Proofs.QuarticRigidityHalfArcT (17s)
+✔ [5986/6101] Built QS.Proofs.QuarticRigidityHalfWindNPart0 (39s)
+✔ [5988/6101] Built QS.Proofs.QuarticRigidityHalfWindNPart1 (24s)
+✔ [5990/6101] Built QS.Proofs.QuarticRigidityHalfWindN (18s)
+✔ [5992/6101] Built QS.Proofs.QuarticRigidityHalfWindL (35s)
+✔ [5994/6101] Built QS.Proofs.QuarticRigidityHalfWindTPart0 (35s)
+✔ [5996/6101] Built QS.Proofs.QuarticRigidityHalfWindTPart1 (24s)
+✔ [5998/6101] Built QS.Proofs.QuarticRigidityHalfWindT (24s)
+✔ [6000/6101] Built QS.Proofs.QuarticRigidityHalfY5 (7.3s)
+✔ [6002/6101] Built QS.Proofs.QuarticRigidityHalfLong5Part0 (49s)
+✔ [6004/6101] Built QS.Proofs.QuarticRigidityHalfDirect (7.7s)
+✖ [6006/6101] Building QS.Proofs.QuarticRigidityHalfSplitLongN (122s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/ORCH/targetsX225/run-33138882-0/project/lean-pressure/QS/Proofs/QuarticRigidityHalfSplitLongN.lean -o ~/orcd/scratch/orch/out/ORCH/targetsX225/run-33138882-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/QuarticRigidityHalfSplitLongN.olean -i ~/orcd/scratch/orch/out/ORCH/targetsX225/run-33138882-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/QuarticRigidityHalfSplitLongN.ilean -c ~/orcd/scratch/orch/out/ORCH/targetsX225/run-33138882-0/project/lean-pressure/.lake/build/ir/QS/Proofs/QuarticRigidityHalfSplitLongN.c --setup ~/orcd/scratch/orch/out/ORCH/targetsX225/run-33138882-0/project/lean-pressure/.lake/build/ir/QS/Proofs/QuarticRigidityHalfSplitLongN.setup.json --json
+info: stderr:
+failed to write '~/orcd/scratch/orch/out/ORCH/targetsX225/run-33138882-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/QuarticRigidityHalfSplitLongN.olean': failed to create file
+error: Lean exited with code 1
+Some required targets logged failures:
+- QS.Proofs.QuarticRigidityHalfSplitLongN
+error: build failed
+Command exited with non-zero status 1
+wall 1862.30 s, user 1373.25 s, system 90.93 s, largest process RSS 4792436 KiB
+rc=1 end 2026-12-15T14:57:15-05:00

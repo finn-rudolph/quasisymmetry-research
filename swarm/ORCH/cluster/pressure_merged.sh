@@ -31,6 +31,24 @@ case ${3:-audit} in
            esac ;;
   *) exit 2 ;;
 esac
+# Retry after the scratch file quota interrupted three builds. Reuse
+# completed dependencies in a private copy and let Lake check freshness.
+if [[ ${4:-} == retry-quota ]]; then
+  case "$1:${2:0:7}" in
+    X225:5483043) cache_job=33138882 ;;
+    X227:be732a7) cache_job=33138840 ;;
+    X241:951d220) cache_job=33138839 ;;
+    *) exit 2 ;;
+  esac
+  cache_root=$repo/../out/$job
+  if [[ $1 == X241 ]]; then
+    cache_root=$repo/../out/X241/waves
+    grep -Fq "Target checks X241 e373088" "$cache_root/slurm-$cache_job.out"
+  else
+    grep -Fq "$job $2, attempt run-$cache_job-0" "$cache_root/slurm-$cache_job.out"
+  fi
+  cache=$cache_root/run-$cache_job-0/project/lean-pressure
+fi
 out=$repo/../out/$job/run-$SLURM_JOB_ID-${SLURM_RESTART_COUNT:-0}
 mkdir "$out"
 echo "$job $2, attempt $(basename "$out")"
