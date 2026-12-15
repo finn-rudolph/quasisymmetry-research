@@ -1,0 +1,27 @@
+PYTHONPATH="$PWD/swarm/X204:$PWD/swarm/X157" swarm/sw run X226 swarm/X226/head.py --check
+95095e2bdcee6339bc0c9cf06420ff9a0a9c1c185b2499812e26e92a662c3eae lean-pressure/QS/Proofs/TransverseAlgRows.lean
+PYTHONPATH="$PWD/swarm/X204:$PWD/swarm/X157" swarm/sw run X226 swarm/X226/contact.py --check
+d9d6afab66f13891626da5a25ef37dae89817add480de3f915365f2b9913b8c9 lean-pressure/QS/Proofs/TransverseAlgContact.lean
+PYTHONPATH="$PWD/swarm/X204:$PWD/swarm/X157" swarm/sw run X226 swarm/X226/at_infinity.py --check
+eecea70a05c11f754cca322ef54300bdb093193ef6e2776d882887d00fba8b9d lean-pressure/QS/Proofs/TransverseAlgLaws.lean
+54d2e4c3e63bb9fa1d8d6eeb78ed319653264922c9f216dbaf8fd8a929e525d8 lean-pressure/QS/Proofs/TransverseAlgSignedRows.lean
+a36036a5318908e9d24e7536997c77cb26762ec30ac585e23a86f3b70a1c333e lean-pressure/QS/Proofs/TransverseAlgMap.lean
+bb2aefa303450db570e494ac06c9c1d46fcb19572108ee0d1361838890a6e5c5 lean-pressure/QS/Proofs/TransverseAlgEdges.lean
+PYTHONPATH="$PWD/swarm/X204:$PWD/swarm/X157" swarm/sw run X226 swarm/X226/early.py --check
+cc55ea515fce4043944cf0dce63048faa362b3fdd83bee2ac537ecd32800e625 lean-pressure/QS/Proofs/TransverseAlgFastJets.lean
+745f2c985fcb0634608e031340d818c492aab755a33703b9ba39ca23dc722e38 lean-pressure/QS/Proofs/TransverseAlgEarly.lean
+PYTHONPATH="$PWD/swarm/X157:$PWD/swarm/X226" swarm/sw run X226 swarm/X226/late.py --check
+0386ee9845c3673bc2eaac64dd227afd25274b312db2850047976180c518385a lean-pressure/QS/Proofs/TransverseAlgBook.lean
+b846dda3cf5f61316c40ecb97692cad1eaff7e9267867ee6a5236a5a5e3eeb0a lean-pressure/QS/Proofs/TransverseAlgEliminate.lean
+PYTHONPATH="$PWD/swarm/X157:$PWD/swarm/X226" swarm/sw run X226 swarm/X226/table.py --check
+bd0e6db275307915e8ef5ae12111f1a8ac61a7c1b1ef825e713b3ecda0dfd17b lean-pressure/QS/Proofs/TransverseAlgMoments.lean
+59be0f0869f23e1386f2453a1766e5c3b7c3a7554a8024e2c1fb6819e1921dc3 lean-pressure/QS/Proofs/TransverseAlgSolve.lean
+82b2be108b4cb4e19a6a6d0f8906f935fde574834baaf6af7b101370a1059f6d lean-pressure/QS/Proofs/TransverseAlgResiduals.lean
+63e6bbda593dea01d98faaf34de2e770c6b7a844b74c0091685e3a775a259f80 lean-pressure/QS/Proofs/TransverseAlgConvolution.lean
+e8c9eab1c1e9329c5cdc423f82d2f16a69ad15d43728464c42a9292ba5f3b7b0 lean-pressure/QS/Proofs/TransverseAlgTableJets.lean
+89f2250d8b9a19c7a2a83d170e24536b5c749de826bb73b135eb8cd3af611963 lean-pressure/QS/Proofs/TransverseAlgTableRows.lean
+PYTHONPATH="$PWD/swarm/X153" swarm/sw run X226 swarm/X226/normal.py --check
+cfa5ff732cabba8641362212f9c11ef5cb5968e230e945973e1469595f66ee8e lean-pressure/QS/Proofs/TransverseAlgJacobian.lean
+ff447c7bbe3d41398e964f33f6a92920c90d78452b89eca8c1274ec1d15b7da5 lean-pressure/QS/Proofs/TransverseAlgNormal.lean
+PYTHONPATH="$PWD/swarm/X204:$PWD/swarm/X157" swarm/sw run X226 swarm/X226/lifted.py --check
+8475a418a17cad52db9cdcc2d36c340f42c1a4b43c3e617638339f638832c698 lean-pressure/QS/Proofs/TransverseAlgLifted.lean

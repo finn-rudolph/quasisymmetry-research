@@ -2,7 +2,7 @@
 swarm/sw run X226 swarm/X226/table.py with optional --check.
 """
 from generate_high import render,indices,extra
-from higher import out,wt,jets,calc,r,rows
+from fast_higher import out,wt,jets,calc,r,rows
 from late import file,maps
 from reduce import jet
 from grade import blocks
@@ -85,7 +85,7 @@ theorem coeff{n} :
       {center},{arith}]
   simp only [{logs},{arith}]
   simp only [defect,{maps},Int.cast_sub,Int.cast_ofNat,Int.cast_zero,Int.cast_one,{arith}]
-  refine ⟨{','.join('?_ ' for _ in parts)}⟩ <;> ring
+  refine ⟨{','.join('?_ ' for _ in parts)}⟩ <;> first | exact True.intro | ring
 
 '''
     file('TableJets','Convolution Resonance',s+'end Frame\n\n')
@@ -191,7 +191,7 @@ theorem last{i} :
       {', '.join('Frame.coeff'+t+str(i)+' s' for t in 'pt' for i in range(1,6))},
       {center},s.flat,{arith}]
   simp only [profile,{maps},{arith}]
-  constructor <;> ring
+  constructor <;> first | exact True.intro | ring
 
 '''
     s+=f'''set_option maxHeartbeats 4000000 in -- recombine the four profile degrees
@@ -220,7 +220,8 @@ include h s
 '''
     for k in ['Ric','Q','C','M']:s+=mainrow(k)
     s+=lastrow()
-    s+='''theorem moments : Moments w c := by
+    s+='''set_option maxHeartbeats 4000000 in -- assemble the five rows in recurrence order
+theorem moments : Moments w c := by
 '''
     for k in ['Ric','Q','C','M','N']:s+='  obtain ⟨'+','.join(k+str(i) for i in equations(k))+'⟩ := h.row'+k+' s\n'
     s+='  exact ⟨'+','.join(k+str(i) for k,i in [(q,i) for q,t,i in indices]+extra)+'⟩\n\n'

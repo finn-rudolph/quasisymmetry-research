@@ -1,4 +1,5 @@
 """X226. Graded residuals and exact resultant at the fast point.
+The generators in generate_high.py and table.py reuse file() below.
 Run via PYTHONPATH="$PWD/swarm/X157" swarm/sw run X226 swarm/X226/late.py
 or append --check. Uses the X157 comparisons and X204 profile convention.
 """

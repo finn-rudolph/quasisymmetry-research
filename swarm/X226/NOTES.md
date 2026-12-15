@@ -1,4 +1,4 @@
-STATUS 10:00 | now: checking the higher coefficients and two successive specializations | since last: Lean verified low row extraction, M9 determinant, differential transfer | next: hook TableRows into the norm proof
+STATUS 10:54 | now: studying the stationary angular residues | since last: Lean verified fast exclusion and nonstationary angular exclusion from the disk | next: reduce remaining fixed or projective tests, incremental check
 
 Use the X226 pressure worktree and the wrapper from BRIEF. No mathematical GAP found.
 The first Lean invocation is waiting for a pressure slot (build.log in lean-pressure/scratch).
@@ -122,7 +122,7 @@ AlgTableRows and using h.moments s. Regenerate the fast files via
 
 The latter includes generate_high.py, using the X204 row conventions,
 the solved jets of X157, and independent exact jet calculations in
-higher.py. All 14 substitutions and 6 residuals agree exactly, the
+fast_higher.py. All 14 substitutions and 6 residuals agree exactly, the
 formal verification is ongoing. See ROUTE for the simpler determinant,
 the projection argument, the dimension bound and specialization at
 the axis endpoint. The remaining geometric obligations are now
@@ -130,4 +130,19 @@ principal_direction (X153 P including exceptional H,L cases),
 fast_center (X153 S starting at the axis) and fast_grading (X153 F).
 No need for a degree bound on the coefficient field. The fast_center
 target includes the normalized angular curve, not merely its limit.
+
+
+10:54 No GAP. INBOX through 08:44. At 050092d, the incremental build
+of QS.Proofs.TransverseInvPath passes. The fast-branch calculation
+including all remaining moment comparisons passed at b3149bc. Tilt
+is proved with standard axioms only. Six open geometric targets in
+TransverseInvPath feed Path.norm_algebraic. See ROUTE for their
+roles and for the valuation argument replacing the generic angular
+implicit function step. In particular, this step uses the V disk
+rows directly, does not assume algebraicity, and is finished for
+every nonstationary point at the initial place. Use checks.txt for
+all generated code, including the rename of higher.py to
+fast_higher.py to avoid a collision with a source dependency.
+All eight --check commands succeeded. The scripts emit only proof
+modules in the assigned namespace.
 

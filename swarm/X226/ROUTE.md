@@ -234,7 +234,7 @@ computed by late.py and checked in AlgEliminate are
     d=0     21953159/245760     23776247/491520        −13/576   323/1152    −241919263/47185920
     d=−7/8  484605371/8192000   2066017649/49152000    −197/320  977/1920    145772818786871/94371840000
 
-Use d=2−e, h_*=(4−9d−8H₂₂)/8. The second generator higher.py
+Use d=2−e, h_*=(4−9d−8H₂₂)/8. The second generator fast_higher.py
 computes the rows using independent high slots and logarithmic
 derivatives, then checks the formulas against vfast.py, including
 all 14 eliminations. No bound on the log degree of an unknown slot
@@ -283,4 +283,77 @@ with the evaluation at a pole of K over ℝ(J). This puts the point
 with ℓ=0 in the closure by ordinary polynomial relations. No
 power rule, nor any prior extension of the vector field to that
 point, is used for these two specializations.
+
+
+## Remaining projective tests
+
+AlgProjective uses the normalization u=1 whenever p has maximal
+size. The list of X153 P has the conic and the two isotropic
+families there after applying N at the exceptional stationary
+points. In the smaller-p case choose W among X,T,α,β. The
+isolated point, tilt and vertical directions, or the conic at u=0
+are the remaining possibilities. A point with only Dβ in the
+leading form is ruled out by the quartic. This classification is
+the target Path.projective. All comparisons use strict order
+inequalities on the polynomials themselves.
+
+The other local targets are Path.no_other (rule out the smaller-p
+cases), Path.conic_limit (rule out 1+t² nonzero in the residue on
+the conic), Path.iso_limit (rule out nonzero x on the isotropic
+family). They involve the exceptional lifts of H and L as in
+X157/algebraic. The remaining implications are elementary. On the
+conic, 1+t²=0 implies (b+2t)²=0 and s=−2b. On the isotropic family,
+x=0 implies 4a=0, b=j(a+2) and s=j(D₀a−4)=−4j. In both cases
+the vanishing relations hold together for one sign of j.
+
+
+## Nonstationary angular directions
+
+It is enough for the exchange proof of the surface bound that
+1/p, X/p and α/p vanish on every norm end. This holds also on the
+angular conic before ruling out any of its points. Apply the bound
+first to see that the whole orbit is algebraic over ℝ(J,K,G). On
+the conic E K and E log G are bounded, so E preserves the order
+filtration on that relative algebraic closure by X201. Work with
+the subfield z.orbit and descend E there. The exact identities for
+E t and E b give t'=b(1+t²) and b'=b(bt−2) on the conic. Thus if
+1+t² is a unit, either t is transcendental over ℝ in the residue
+field or t=±1 and b=0.
+
+For transcendental t, use the following replacement for the
+implicit function step of X153. Set c=1/p, z=c/K, B=b+Ic and
+q=((B+2t)²−2(1+t²))/(2(B+2t)). Use W any largest of x,a,q,s+2b−2q,z.
+Write X,A,B₁,S,Z for their ratios to W in the residue, and Yᵢ for
+the derivatives of the five coordinates divided by W. Then
+Yᵢ=Xᵢ'+kXᵢ with common k=EW/W in the residue. Here the rate
+D/p=(1−x)E gives the same residues since x vanishes. The choice
+of W makes at least one ratio equal to 1.
+
+A Slice of degree n for f retains a reference u, its residue and
+the residue of (f/pⁿ−u)/W. This description is closed under
+weighted polynomial operations. Use the actual t,b as reference
+variables. Their D/p rates are exactly b(1+t²) and
+b(tb−2) + (s+2b−ab). Thus the latter rate differs from the
+reference field by W times a regular quantity. For the next jet
+differentiate the reference at these rates, add n(a−tb)u, and
+differentiate the first difference with the common correction k.
+See AlgDifferentiate and AlgVelocity. This avoids a lift of the
+residue field and avoids building a separate polar vector field
+in a localization.
+
+AlgLifted applies Slice to the V polynomials. The references
+for Q,C vanish. That for M is
+4r(1+t²)(bt+4)((b+2t)²−2(1+t²)). Its quotient by W cancels the
+I/p column in the first variation of M, leaving the B₁ column.
+The result is the system Variation in AlgVariation. Just the
+first linear constraint is needed. After substituting
+w=3b/(t−1)+4, Δ=w²+4w−14, take 6Δ² times the residue derivation.
+The differentiated constraints are the rows of AlgJacobian.
+Their normalization in row i, starting at zero, is Δ^(2i+3)/2^(i+3)
+relative to the X153 angular calculation. The constant term at
+w=0 (t=1/7, b=8/7) is invertible by an integer matrix certificate.
+As w is transcendental this contradicts the nonzero first variation.
+All arithmetic in this argument is in Lean, including the link between
+the X153 columns and the corrected V definitions. Generator commands
+and hashes are in [checks.txt](checks.txt).
 

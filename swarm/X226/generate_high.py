@@ -1,8 +1,8 @@
 """X226. Higher equations of the fast point and their triangular solution.
 Run via PYTHONPATH="$PWD/swarm/X157" swarm/sw run X226 swarm/X226/generate_high.py
-or append --check. Source arithmetic in higher.py, Lean emitter in late.py.
+or append --check. Source arithmetic in fast_higher.py, Lean emitter in late.py.
 """
-from higher import a,B,b,names,slot,out,pull,pats,low,solv,g
+from fast_higher import a,B,b,names,slot,out,pull,pats,low,solv,g
 from late import bal, const, fmt, raw, power, file, maps
 from collections import defaultdict
 import sys
@@ -59,7 +59,7 @@ def solve():
     s=context()
     done={}
     slog='''map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃'''
     def deps(f):
