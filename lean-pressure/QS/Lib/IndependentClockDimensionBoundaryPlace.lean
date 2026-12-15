@@ -15,6 +15,7 @@ open ActiveClock MomentField
 variable {K : Type*} [Field K] [Algebra ℝ K] {B : IntermediateField ℝ K}
   {o : K → ℚ} {z k u t : K} {A R : Subring K}
 
+omit [Algebra ℝ K] in
 private theorem restrict {R S : Subring K} (h : R ≤ S)
     (hz : Transcendental S z) : Transcendental R z :=
   Transcendental.of_ringHom_of_comp_eq (Subring.inclusion h) (RingHom.id K) hz
