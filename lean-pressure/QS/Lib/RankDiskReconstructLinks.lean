@@ -3,7 +3,7 @@ module
 public import QS.Statements.RankOneDisk
 public import QS.Lib.RankDiskReconstructInduction
 public import QS.Lib.RankDiskReconstructJet
-public import QS.Lib.RankDiskReconstructVelocity
+public import QS.Lib.RankDiskReconstructArea
 import QS.Lib.RankDiskFrameLinear
 import QS.Lib.RankDiskSources
 import QS.Lib.RankDiskJet
@@ -78,13 +78,6 @@ theorem jet_norm (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 =
     ∀ m : ℕ, 2 ≤ m → m ≤ 4 → degreePart (d.data.normResidual (actualShape d)) m = 0 :=
   norm_of_velocity hd (jet_velocity hd hdiag)
 
-/-- **Open.** The binormal pivot on the actual jets: `det(∂ₓX, ∂_z X, B/F) - q/F` vanishes in
-degrees `1..3` (`area`, and `B/F = q X_l - H_y X_x + H_x X_y` by `velocity`; the basis `(N/k, kL, T)`
-has determinant one). Needs the frame form of `B/F` as in `jet_tangent`. -/
-theorem jet_area (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 = 0) :
-    ∀ m : ℕ, 2 ≤ m → m ≤ 4 →
-      degreePart (d.data.areaResidual (actualShape d)) (m - 1) = 0 := sorry
-
 /-- **Open.** The curl of the actual covariant pairing is flat: the curl residual of the actual
 jets vanishes in degrees `1..3`. Physically `E₁ dx + E₂ dz = (ρ/F) dH` (`covariant_x`,
 `covariant_y`), so its curl is `d(ρ/F) ∧ dH`, flat at the axis (`bounds`). With degree-five jets
@@ -146,6 +139,15 @@ theorem sourcePivots_of_links (hd : IsStrengthDisk V B p d)
     (hdiag : BoozerDisk.jet d.H 1 1 = 0) :
     SourcePivots d.data (actualSpeed d) (actualLambda d) :=
   ⟨actualSpeed_zero hd, actualLambda_zero, jet_normalized hd hdiag, jet_force hd hdiag⟩
+
+/-- The binormal pivot on the actual jets: `det(∂ₓX, ∂_z X, B/F) - q/F` vanishes in degrees
+`1..3` (`RankDiskReconstructArea.area_of_velocity`, from the frame link `jet_velocity` and the
+source induction for `q`). -/
+theorem jet_area (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 = 0) :
+    ∀ m : ℕ, 2 ≤ m → m ≤ 4 →
+      degreePart (d.data.areaResidual (actualShape d)) (m - 1) = 0 :=
+  area_of_velocity hd (jet_velocity hd hdiag)
+    (longitudinal_close d.data (sourcePivots_of_links hd hdiag)).1
 
 theorem shapePivots_of_links (hd : IsStrengthDisk V B p d)
     (hdiag : BoozerDisk.jet d.H 1 1 = 0) :
