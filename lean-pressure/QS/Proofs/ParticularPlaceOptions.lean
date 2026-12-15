@@ -1,7 +1,6 @@
 module
 
-public import QS.Proofs.ParticularPlaceLocal
-public import QS.Lib.ParticularPlaceTypes
+public import QS.Proofs.ParticularPlaceBound
 
 /-! Local obligations at poles of k. -/
 
@@ -17,19 +16,6 @@ variable {d : PressureData} {U : Set ℝ} {s : ℝ} (a : Orbit d U s)
 include a
 
 open Pole
-
-theorem speed_test (hv : IsPlace v) (hk : 1 < v (d.coord s 0))
-    (hx : v (d.germX s) ≤ 1) (hl : v (d.coord s 2 - d.germX s) ≤ 1)
-    (hy : v (d.coord s 3) ≤ 1) (j t : ℂ) (hj : j ^ 2 = -1)
-    (hjx : HasLimit v (d.germX s) (j * d.profiles.n))
-    (hjl : HasLimit v (d.coord s 2 - d.germX s) (j * d.profiles.n * t)) :
-    (t + 1) ^ 2 * (2 * t + 1) = 0 := sorry
-
-/-- The two bounded shifts of X151 P, table P1. -/
-theorem bounded_shift (hv : IsPlace v) (hk : 1 < v (d.coord s 0))
-    (h : BoundedInfinity v d.profiles (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3)) :
-    Full (delta d.profiles) (dCoef d.profiles) (Hcoef d.profiles) (Ccoef d.profiles) ∨
-      Half (delta d.profiles) (Ccoef d.profiles) := sorry
 
 /-- X151 H fast branch, with the d and cubic shifts of I. -/
 theorem speed_pole (hv : IsPlace v) (hk : 1 < v (d.coord s 0))
