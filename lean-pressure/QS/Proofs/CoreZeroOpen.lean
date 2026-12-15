@@ -8,6 +8,7 @@ public import QS.Proofs.CoreZeroLocal
 public import QS.Proofs.CoreZeroFitMeans
 public import QS.Proofs.CoreZeroFitTilt
 public import QS.Proofs.CoreZeroModal
+public import QS.Proofs.CoreZeroResponse
 import QS.Proofs.CoreZeroPropagate
 
 /-! X196. Remaining analytic inputs to the zero-Hessian proof.
@@ -42,9 +43,9 @@ theorem support_arcs (ha : MagneticTimeAnalytic) (hw : b.Ready W)
     (hs : b.SmallFit W) (hn : b.NoShell t) : ∃ D c, b.Arcs W t D c :=
   (support_records hw hs hn).arcs ha hw
 
-/-- X168/orbit (O6) and the nonvanishing and phase comparison after
-(O8), including degree 16 dominance for the actual functional Π₁₆. -/
-theorem critical_gain (hw : b.Ready W) (hs : b.SmallFit W) : b.Modal W := sorry
+/-- X168/orbit (O6) with the maximum shear. Only orders 14, 15 and
+16 and degree 16 dominance for Π₁₆ are requested. -/
+theorem critical_gain (hw : b.Ready W) (hs : b.SmallFit W) : b.HighModes W := sorry
 
 /-- Contracted (R8) by commuting the moving frame on NΨ and LΨ. -/
 theorem differentiated_traces (hw : b.Ready W) (hs : b.SmallFit W) :
@@ -53,11 +54,12 @@ theorem differentiated_traces (hw : b.Ready W) (hs : b.SmallFit W) :
   let c : Frame := ⟨b, W, hw, hs, p, hc⟩
   exact ⟨c.coeff, c.trace_bounds v⟩
 
-/-- X168/amplitude (A1)–(A2), with quantitative lower rows,
-rigid covariance, and the two derivatives of the angular slot.
+/-- X168/amplitude (A1)–(A2), with quantitative lower rows, the
+pointwise bound from rigid covariance and the undifferentiated
+angular slot. The angular derivatives will be estimated separately.
 The working tube may be shrunk before support selection. -/
 theorem pressure_elimination (hw : b.Ready W) (hs : b.SmallFit W)
-    : ∃ V, V ⊆ W ∧ IsOpen V ∧ b.Γ ⊆ V ∧ ∃ w, b.Estimates V w := sorry
+    : ∃ V, V ⊆ W ∧ IsOpen V ∧ b.Γ ⊆ V ∧ ∃ w, b.Elimination V w := sorry
 
 theorem exclude (ha : MagneticTimeAnalytic) (b : Background) (W : Set E3) (t : ℝ)
     (hw : b.Ready W) (hn : b.NoShell t) : False := by
@@ -65,8 +67,10 @@ theorem exclude (ha : MagneticTimeAnalytic) (b : Background) (W : Set E3) (t : �
   obtain ⟨T, sub, op, around, he⟩ := pressure_elimination hv hs
   have ht := hv.restrict op around sub
   have hf := hs.restrict op around
-  obtain ⟨w, estimates⟩ := he
-  have desc := (critical_gain ht hf).descent ht hf estimates.expansion
+  obtain ⟨w, h⟩ := he
+  have estimates := h.estimates ht hf
+  have modal := (critical_gain ht hf).modal ht hf estimates.expansion
+  have desc := modal.descent ht hf estimates.expansion
   exact contradiction ht hn (support_arcs ha ht hf hn) ((hi t).restrict sub)
     (propagate ha ht hn) desc (differentiated_traces ht hf) ⟨w, estimates⟩
 

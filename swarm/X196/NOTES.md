@@ -1,4 +1,4 @@
-STATUS 00:52 | now: angular pressure and shear estimates | since last: square_fit proved and critical_gain reduced to modal estimates, 39 builds | next: shrink pressure_elimination and audit
+STATUS 01:19 | now: audit and continuation guide | since last: 39 builds with two smaller named holes HighModes and Elimination | next: check full pressure project
 Worktree X196. Only lean-pressure/QS/Proofs/CoreZero*.lean and ZeroHessianRotation.lean.
 See BRIEF.md. Workstation deadline 02:00 EST. No source GAP seen.
 CoreZeroShell.near_of_shell uses 33 under positive pairing, order zero, and
@@ -233,3 +233,23 @@ the second using Frame.along_R and along_I. From M14 it proves the
 uniform estimate for fitted jets through 13 by O3. Amplitude and
 shear continuity along the orbit follow from the regularity already
 required in the other open step pressure_elimination.
+
+01:19. Read 01:15 INBOX, using the slot lock for all subsequent Lean
+commands. Build of 39 passed (6517 jobs). CoreZeroHighModes now shifts
+all comparisons of the shear at different phases into the proved part.
+Assume only HighModes, the three undivided inequalities for the maximum
+shear and dominance in degree 16. Use the last index 16 to exclude zero
+maximum. Frame.JetCost.spinBound controls the action derivative of the
+physical shear and its L derivative at an arbitrary scale, via commutation
+with B and approximate covariance under the axial projection of DK.
+Use the O3 recovery with M14 and the uniform bound on M16. Even for
+arbitrarily small positive maximum a the oscillation is O(a²).
+CoreZeroResponse changes the pressure input to a local field identity
+and pointwise bounds on a tube. See Background.Elimination. There is
+no selected sequence or gain in this input. SpinRow is the exact
+angular expansion by two smooth multiples of NΨ and LΨ. Response
+is a bound on the action Lie derivative of the principal form and
+one L derivative in units of the fitted error through 13. Remainder
+is in unscaled Cartesian jets 14,15,16. The drift estimates, Cartan
+formula, normalization, relative bounds and contradiction are proved.
+No source GAP identified. Two holes in CoreZeroOpen.lean only.
