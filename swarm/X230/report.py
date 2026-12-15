@@ -3,6 +3,7 @@ import csv
 import os
 from collections import Counter, defaultdict
 
+from baseline import born
 from generate import input_modules, project, scratch
 from verify import compare, graph, require
 
@@ -51,6 +52,8 @@ def show_time(marks):
     require(abs(offset - float(audit[-1]['sec']) + float(audit[-1]['mono'])) < .01, "suspend during run")
     start = marks['start']['start'] - offset
     print((scratch / 'profile.time').read_text().strip())
+    print("launcher birth to output mtime, s",
+          "%.3f" % ((scratch/'profile.out').stat().st_mtime - born(scratch/'profile.time')))
     print(f"Lean start (monotonic seconds) {start:.3f}, boot-minus-monotonic {offset:.3f}")
     for kind in ('timeout','env','lock','audit'):
         rows = [r for r in samples if r["kind"] == kind]
@@ -78,7 +81,9 @@ def show_time(marks):
             cat = "other loop"
         phases[cat] = [x+y for x,y in zip(phases[cat], delta)]
         if label in ("start", "write", "end", "graph") or cat in ("walks", "ref trials", "hit trials"):
-            print(label, "%.4f %.2f %.3f %d %d" % (*delta[:2], delta[2]/2**20, *delta[3:]),
+            interval = {"write": "last loop segment", "end": "file write"}.get(label, label)
+            interval = interval.replace("hit ", "reference ").replace("done ", "reused ")
+            print(interval, "%.4f %.2f %.3f %d %d" % (*delta[:2], delta[2]/2**20, *delta[3:]),
                   *(m[k] for k in ["VmHWM","VmRSS","RssAnon","RssFile","VmSize"]))
         last = m
     for label, d in phases.items():
@@ -94,6 +99,11 @@ def show_time(marks):
               *(int(y[k])-int(x[k]) for k in ['refault','steal']),
               *('%.3f' % ((int(y[k])-int(x[k]))/1e6) for k in ['io','memory','cpu_wait']))
     loop = [r for r in audit if float(r['mono']) <= marks['end']['t']]
+    peak = max(loop, key=lambda r: int(r["VmRSS"]))
+    print("highest RSS sample, elapsed seconds, RSS, anon and file KiB",
+          "%.3f" % (float(peak['mono'])-start), peak['VmRSS'], peak['RssAnon'], peak['RssFile'])
+    print("largest observer gap through output, s",
+          "%.3f" % max(float(b['mono'])-float(a['mono']) for a,b in zip(loop,loop[1:])))
     for key in ['VmRSS','RssAnon','RssFile','cgbytes','cgfile']:
         print("sampled max", key, max(int(r[key]) for r in loop))
     print('sampled min available KiB', min(int(r['avail']) for r in loop))
@@ -126,15 +136,18 @@ def counts(nodes, walks, modules, ax, durations, pairs):
     for label,v in [*sorted(vals.items()), ('TOTAL',sum(vals.values(),Counter()))]:
         print(label, *(v[k] for k in fields))
     print('histogram distinct declarations by number of root walks', sorted(Counter(hits.values()).items()))
+    for prefix in ('TransverseInv','QuarticRigidity'):
+        print(prefix, "root multiplicities", sorted(Counter(
+            hits[n] for n,row in nodes.items() if family(row[0]) == prefix).items()))
     print("total emitted dependency edges with repeats", sum(hits[n]*row[1] for n,row in nodes.items()))
     print("sum walk seconds", sum(durations.values())/1e9)
     print("sum collectAxioms seconds", sum(ax.values())/1e9)
     print("private printed name count, time in collectAxioms, seconds",
-          sum(n.startswith('_private.') for n in ax),
-          sum(t for n,t in ax.items() if n.startswith('_private.'))/1e9)
+          sum(n.startswith('_private.') for m,n in ax),
+          sum(t for (m,n),t in ax.items() if n.startswith('_private.'))/1e9)
     print("\nTop 20 collectAxioms calls, ns")
-    for n,t in Counter(ax).most_common(20):
-        print(t, n)
+    for (m,n),t in Counter(ax).most_common(20):
+        print(t, m, n)
     print("\nProof walk scaling (exact counts, instrumented timings)")
     print("root,visited,first_visits,TransverseInv,QuarticRigidity,all_edges,walk_ns")
     for n, (vis, new) in walks.items():
@@ -147,14 +160,14 @@ def counts(nodes, walks, modules, ax, durations, pairs):
 
 
 def main():
-    proof, module_of, totals = compare(["profile"])
-    nodes, walks = graph(proof, module_of)
+    proof, rows, totals = compare(["profile"])
+    nodes, walks = graph(proof, rows)
     marks, durations, pairs, modules, axs = detail()
-    require(len(axs) == len(module_of), "AX clock count")
-    ax = dict(zip(module_of, axs))
+    require(len(axs) == len(rows), "AX clock count")
+    ax = dict(zip(rows, axs))
     t = Counter()
-    for name, value in ax.items():
-        t[module_of[name]] += value
+    for (m, name), value in ax.items():
+        t[m] += value
     for m, (n, ns, _, _, *_) in modules.items():
         require(n == totals[m] and ns == t[m], "AX time alignment " + m)
     show_time(marks)

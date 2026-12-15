@@ -154,7 +154,7 @@ def main():
     stock = check["AXIOMS_LEAN"]
     cached = cache_change(stock)
     (scratch / "cache.diff").write_text("".join(difflib.unified_diff(
-        stock.splitlines(True), cached.splitlines(True), "AXIOMS_LEAN", "cached")))
+        stock.splitlines(True), cached.splitlines(True), "AXIOMS_LEAN", "cached", n=1)))
     path = Path("scratch/X230") / mode
     if mode == "pilot":
         mods = ["QS", "QS.Statements.DefiniteCircle", "QS.Proofs.DefiniteCircle"]

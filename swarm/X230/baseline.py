@@ -37,7 +37,7 @@ def show():
         print(f"{label:20s} {t:.3f} {t-prev:9.3f}")
         prev = t
     watch = scratch / 'scope.csv'
-    if not watch.exists():
+    if not watch.exists() or not watch.stat().st_size:
         print("No fallback lane scope samples")
         return
     with watch.open() as f:
