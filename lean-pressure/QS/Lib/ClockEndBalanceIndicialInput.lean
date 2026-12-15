@@ -19,13 +19,13 @@ open ActiveClock LaurentSeries TaylorField Slice.Lift Cap.Boundary Envelope Slow
 
 noncomputable section
 
-variable {u : Curve} {w : EndPlace u} {f : Grid w} {s : ℚ} {t a b x v : ℂ}
+variable {u : Curve} {w : EndPlace u} {f : Grid w} {s : ℚ} {t a b x v y : ℂ}
 
-def env (f : Grid w) (s : ℚ) (t a b x v : ℂ) (i : ℕ) : ℂ :=
+def env (f : Grid w) (s : ℚ) (t a b x v y : ℂ) (i : ℕ) : ℂ :=
   if i = 52 then v else if i = 50 then a else if i = 51 then b else if i = 48 then x
-  else if i = 49 then w.index f.e else (rapid w s t 0 0).env i
+  else if i = 49 then w.index f.e else (rapid w s t 0 y).env i
 
-theorem resp (j : ℕ) : (response j).val (env f s t a b x v) =
+theorem resp (j : ℕ) : (response j).val (env f s t a b x v y) =
     Fraction.response (EndPlace.rate u (w.index u.k)) f.speed t (Complex.I*u.n*a) (t*b) j := by
   induction j with
   | zero => rfl
@@ -34,18 +34,34 @@ theorem resp (j : ℕ) : (response j).val (env f s t a b x v) =
       Form.val,Form.val,ih,Cap.raised_val]
     rfl
 
-namespace Fit
+/-- Include the matched second harmonic y in the base values. -/
+structure Sample (f : Grid w) (s : ℚ) (t a b x v y : ℂ) : Prop where
+  fast : Fast w s t 0 y
+  real_B : u.B = 0
+  tilt : f.Has u.x (EndPlace.rate u (-s)) 0
+  rate : f.Has u.P (EndPlace.rate u (w.index u.k)) (Complex.I*u.n*a)
+  spin : f.Has (u.Y/u.k) t (t*b)
+  hcos : f.Has (u.cosMode 1 1/u.K) 0 (Complex.I*u.n*x)
+  hsin : f.Has (u.sinMode 1 1/u.K) 0 (u.n*x)
+  vcos : f.Has (u.cosMode 2 2/(u.K*u.k)) (Complex.I*(u.n^2*y)) (Complex.I*u.n^2*(t*v))
+  vsin : f.Has (u.sinMode 2 2/(u.K*u.k)) (u.n^2*y) (u.n^2*(t*v))
 
-variable (h : Fit f s t a b x v)
+theorem Fit.sample (h : Fit f s t a b x v) : Sample f s t a b x v 0 :=
+  ⟨h.branch.fast,h.branch.real_B,h.tilt,h.rate,h.spin,h.hcos,h.hsin,
+    by simpa only [mul_zero] using h.vcos,by simpa only [mul_zero] using h.vsin⟩
+
+namespace Sample
+
+variable (h : Sample f s t a b x v y)
 include h
 
 /- Finite case split across the 39 jet variables of a packed row. -/
 set_option maxHeartbeats 520000 in
 theorem slot (i : ℕ) (hi : i < 39) :
-    f.Has (Slice.scale u (mid.wt i) ((rapid w s t 0 0).jets i))
-      ((Chart.fast.src i).val (env f s t a b x v)) ((change i).val (env f s t a b x v)) := by
-  let z := rapid w s t 0 0
-  let X := env f s t a b x v
+    f.Has (Slice.scale u (mid.wt i) ((rapid w s t 0 y).jets i))
+      ((Chart.fast.src i).val (env f s t a b x v y)) ((change i).val (env f s t a b x v y)) := by
+  let z := rapid w s t 0 y
+  let X := env f s t a b x v y
   have hz : nilSlot.val X = 0 := by simp [nilSlot,Form.val]
   have scaled (y : Ser) : Slice.scale u (mid.wt i) y = z.divide i y := by
     unfold Level.wt Point.divide
@@ -64,7 +80,7 @@ theorem slot (i : ℕ) (hi : i < 39) :
       rwa [hz,mul_zero,mul_zero,zero_div]
     · change f.Has (0/(u.k^4*u.k)) (Complex.I*((u.n*(u.n*(u.n*((1:ℤ):ℂ))))*0)) (nilSlot.val X)
       rwa [hz,mul_zero,mul_zero,zero_div]
-  rw [Point.jets_eq _ (by omega),show (rapid w s t 0 0).u = u from rfl]
+  rw [Point.jets_eq _ (by omega),show (rapid w s t 0 y).u = u from rfl]
   by_cases h₅ : i < 5
   · rw [change,ite_eq_right (by omega),ite_eq_right (by omega),SlowCase.Linear.changeOf,ite_eq_left h₅,hz]
     interval_cases i
@@ -83,16 +99,12 @@ theorem slot (i : ℕ) (hi : i < 39) :
       simpa [EndPlace.rate] using h.tilt
   by_cases h₂₁ : i = 21
   · subst i
-    change f.Has (u.cosMode 2 2/(u.K*u.k)) (Complex.I*(u.n*(u.n*((1:ℤ):ℂ))*0)) (Complex.I*(u.n*u.n*(t*v)))
-    rw [mul_zero,mul_zero]
-    convert h.vcos using 1
-    ring
+    change f.Has (u.cosMode 2 2/(u.K*u.k)) (Complex.I*(u.n*(u.n*((1:ℤ):ℂ))*y)) (Complex.I*(u.n*u.n*(t*v)))
+    convert h.vcos using 1 <;> ring
   by_cases h₂₂ : i = 22
   · subst i
-    change f.Has (u.sinMode 2 2/(u.K*u.k)) (u.n*(u.n*((1:ℤ):ℂ))*0) (u.n*u.n*(t*v))
-    rw [mul_zero]
-    convert h.vsin using 1
-    ring
+    change f.Has (u.sinMode 2 2/(u.K*u.k)) (u.n*(u.n*((1:ℤ):ℂ))*y) (u.n*u.n*(t*v))
+    convert h.vsin using 1 <;> ring
   rw [change,ite_eq_right h₂₁,ite_eq_right h₂₂,SlowCase.Linear.changeOf,ite_eq_right h₅]
   by_cases h₁₂ : i < 12
   · have he := jet_p u.d u.s (i-5) (by omega)
@@ -137,14 +149,14 @@ theorem slot (i : ℕ) (hi : i < 39) :
     rw [mul_zero]
     exact h.hsin
 
-theorem input : Layer.Input f.window (env f s t a b x v) pair mid.wt (rapid w s t 0 0).jets := by
+theorem input : Layer.Input f.window (env f s t a b x v y) pair mid.wt (rapid w s t 0 y).jets := by
   refine ⟨f.pole,rfl,?_⟩
   intro i hi
   obtain ⟨h₁,h₂⟩ := Bool.and_eq_true_iff.mp (List.all_eq_true.mp checkedSlots i (List.mem_range.mpr hi))
   erw [embed _ _ h₁,embed _ _ h₂]
   exact h.slot i hi
 
-end Fit
+end Sample
 
 end
 

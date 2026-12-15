@@ -35,17 +35,16 @@ could also supply the leading divergent test below.
 
 ## Integer coefficients
 
-* ClockEndBalanceDivergent. Fast.negative_raw, third_raw,
-  second_integer and seven_raw. See X152/poles.md §3 and
-  X152/slowjet.py. First try the negative orientation through order
-  two in H = 1/k, with residual 552 n³, then the three positive
-  cases through order three. Indicial.Branch.precision now excludes
-  fractional terms up to the required order in all three cases with
-  zero leading second pair. For 3/4 and 7/16, Indicial.Branch.absent
-  also supplies the two missing pairs. This leaves the matched
-  second case at 2/3, t²=−1/6 with a potential first input, and
-  the integer projections and disk coefficients in all four cases.
-  Consumer Fast.classify.
+* ClockEndBalanceDivergent. Fast.third_raw, second_integer and
+  seven_raw. See X152/poles.md §3 and X152/slowjet.py. All three
+  positive cases need order three in H = 1/k. The negative case
+  is now proved by Coupled.Data.opposite, directly from N+12in M.
+  No negative integer calculation is requested. The positive cases
+  all have the needed integral precision through power 3/2.
+  Indicial.Branch.absent handles the first and second harmonics at
+  3/4 and 7/16. Indicial.Matched.absent removes the first at 2/3
+  and Indicial.Matched.second gives the normalized second harmonic
+  with the same precision. Consumer Fast.classify.
 * ClockEndBalanceBounded. Stationary.half_four_raw, half_two_raw,
   three_quarters_raw and full_four_raw. See X152/poles.md §4 and
   X152/bounded.py. Start with the direct quartic in h⁵ C54 at h¹

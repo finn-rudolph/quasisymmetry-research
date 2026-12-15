@@ -3,7 +3,7 @@ module
 public import QS.Lib.ClockEndBalanceSlowLinearCode
 
 /-! The first possibly non-integral variation in the exceptional
-integer cases with zero leading amplitudes of the two pilot pairs.
+integer cases with zero leading first harmonic.
 The four variables A, B, X, V have units in, t, in and in²t. -/
 
 @[expose] public section
@@ -31,7 +31,7 @@ def change (i : ℕ) :=
 def pair (i : ℕ) : Slice.Pair := ⟨asPacked (Chart.fast.src i),asPacked (change i)⟩
 
 def laws := [prof u₁,prof u₁] ++ List.replicate 5 SlowCase.da ++
-  List.replicate 4 SlowCase.db ++ List.replicate 4 SlowCase.dc ++ standard
+  List.replicate 4 SlowCase.dc ++ standard
 def positive := laws ++ [SlowCase.ds]
 
 def check (d : ℤ) (l : CPoly) (rs : List Packed.Rule) (goal : Form) :=
@@ -65,7 +65,8 @@ def m := sum [
     times (num (-54)) (sq R),prod [num (-864),R,g],times (num 134) R,times (num 202) g,num (-58)]],
   prod [num 3,X,sum [prod [num (-16),sq R,g],times (num (-4)) (sq R),
     prod [num (-12),R,g],times (num 18) R,times (num 190) g,num (-22)]],
-  prod [num (-96),g,Indicial.V],prod [num 9,Form.plus (times (num 2) (v 27)) (v 37),pivot]]
+  prod [num (-96),g,Indicial.V],prod [num (-96),v 43,T,B],
+  prod [num 9,Form.plus (times (num 2) (v 27)) (v 37),pivot]]
 
 def goalQ := prod [num (-72),sq Slice.Lift.n,q]
 def goalC := prod [num (-216),sq Slice.Lift.n,T,col]

@@ -1,14 +1,16 @@
 module
 
-public import QS.Lib.ClockEndBalanceIndicialPrecision
+public import QS.Lib.ClockEndBalanceMatchedPrecision
 public import QS.Lib.ClockEndBalanceInner
+public import QS.Lib.ClockEndBalanceOpposite
 public import QS.Lib.ClockEndBalanceMiddleRows
 public import QS.Lib.ClockEndBalanceSlowLast
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
 /-! Selection of the pole with nonzero limiting spin ratio. The
-obstructions in the four exceptional integer expansions are the last
+obstructions in the three positive exceptional integer expansions are the last
 entries of X152 slowjet, in the powers of H=1/k. -/
 
 public section
@@ -24,11 +26,6 @@ namespace Rates.Fast
 variable (h : Fast w s t a b)
 include h
 
-/-- X152 I §3, H² in H⁶ C₄₂, negative polarization. -/
-theorem negative_raw (hr : w.index u.k*s = -1) (ht : t^2 = 13/2)
-    (hp : u.present 1 1 ∨ u.present 2 2) (hjet : Indicial.Precision w (-1) t) :
-    552*u.n^3 = 0 := sorry
-
 /-- X152 I §3, H³ in H⁶ C₄₂, third match. -/
 theorem third_raw (hs : s = 1) (hr : w.index u.k = 3/4) (ht : t^2 = -11/8)
     (hjet : Indicial.Precision w 1 t) (hm : ¬u.present 1 1 ∧ ¬u.present 2 2) :
@@ -36,7 +33,10 @@ theorem third_raw (hs : s = 1) (hr : w.index u.k = 3/4) (ht : t^2 = -11/8)
 
 /-- X152 I §3, H³ in H⁶ C₄₂, second match. -/
 theorem second_integer (hs : s = 1) (hr : w.index u.k = 2/3) (ht : t^2 = -1/6)
-    (hb : b ≠ 0) (he : 3*b = t*(t^2+1)) : 31*t*u.n^2/162 = 0 := sorry
+    (hb : b ≠ 0) (he : 3*b = t*(t^2+1))
+    (hjet : Indicial.Precision w 1 t) (hm : ¬u.present 1 1)
+    (h₂ : Indicial.Approx w 1 (u.cosMode 2 2/(u.K*u.k)) (Complex.I*(u.n^2*b))) :
+    31*t*u.n^2/162 = 0 := sorry
 
 /-- X152 I §3, H³ in H⁶ C₄₂, exceptional unmatched rate. -/
 theorem seven_raw (hs : s = 1) (hr : w.index u.k = 7/16) (ht : t^2 = 1/32)
@@ -50,18 +50,24 @@ theorem classify (hc : Coupled.test = true) : u.Slow ∨ (w.index u.k = 1 ∧ s 
   by_cases hb : b = 0
   swap
   · obtain ⟨hs,hr,ht⟩ := h.matched_second hc hb
-    exact absurd (h.second_integer hs hr ht hb (h.eqs.fast_matched hb rfl rfl).2.2)
+    obtain rfl := h.no_first hc
+    subst s
+    have he := (h.eqs.fast_matched hb rfl rfl).2.2
+    have hh : b = 5*t/18 := by rw [ht] at he; linear_combination he/3
+    subst b
+    have hv : Indicial.Matched w t := ⟨h,hr,ht⟩
+    exact absurd (h.second_integer rfl hr ht hb he hv.precision hv.absent hv.second)
       (h.exclude (by norm_num) (by norm_num))
   by_cases hr : w.index u.k*s = 1
   · have hs := h.orientation (by linarith)
     exact Or.inr ⟨by simpa [hs] using hr,hs⟩
   obtain rfl := h.no_first hc
   subst b
-  rcases h.table hc rfl hr with ⟨he,ht,hp⟩ | ⟨he,ht⟩ | ⟨he,ht⟩ | ⟨he,ht⟩
+  rcases h.table hc rfl hr with ⟨he,ht,_⟩ | ⟨he,ht⟩ | ⟨he,ht⟩ | ⟨he,ht⟩
   · have hs : s = -1 := h.sign.sign.resolve_left (by intro hz; rw [hz] at he; linarith [h.pos])
     subst s
-    have hh : Indicial.Branch w (-1) t := ⟨h,Or.inl ⟨by linarith,rfl,ht⟩⟩
-    exact absurd (h.negative_raw he ht hp hh.precision) (mul_ne_zero (by norm_num) (pow_ne_zero 3 u.nn))
+    exact absurd (h.coupled.opposite hc (by linarith) ht)
+      (mul_ne_zero (by norm_num) (pow_ne_zero 3 u.nn))
   · have hs := h.orientation (by linarith)
     subst s
     rw [mul_one] at he
