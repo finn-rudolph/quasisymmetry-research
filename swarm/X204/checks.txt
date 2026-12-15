@@ -1,0 +1,43 @@
+Proof commit 115577c2e4ad33f5acb76ee369fb5078723e0c1a
+
+LEAN_NUM_THREADS=1 SW_MEM_GB=4 SW_TIMEOUT=2400 flock swarm/.state/pressure-slot-1.lock swarm/sw lean-pressure X204 lake build QS.Proofs.RankTransverseOpen
+warning: QS/Proofs/TransverseInvPath.lean:45:8: declaration uses `sorry`
+warning: QS/Proofs/TransverseInvPath.lean:49:8: declaration uses `sorry`
+warning: QS/Proofs/TransverseInvTests.lean:33:8: declaration uses `sorry`
+warning: QS/Proofs/TransverseInvTests.lean:45:8: declaration uses `sorry`
+warning: QS/Proofs/TransverseInvTests.lean:56:8: declaration uses `sorry`
+warning: QS/Proofs/TransverseInvTests.lean:62:8: declaration uses `sorry`
+warning: QS/Proofs/TransverseInvTests.lean:75:8: declaration uses `sorry`
+✔ [7358/7359] Built QS.Proofs.RankTransverseOpen (3.1s)
+Build completed successfully (7359 jobs).
+
+Source of lean-pressure/scratch/X204status.lean
+import QS.Proofs.RankTransverseOpen
+#print axioms QS.RankTransverse.constantInvariants
+#print axioms QS.RankTransverse.movingInvariants
+#print axioms QS.RankTransverse.V.Flow.correct
+#print axioms QS.RankTransverse.V.Correct.constant
+#print axioms QS.RankTransverse.V.Path.unit_test
+
+LEAN_NUM_THREADS=1 SW_MEM_GB=4 SW_TIMEOUT=3600 flock swarm/.state/pressure-slot-1.lock swarm/sw lean-pressure X204 lake lean scratch/X204status.lean
+'QS.RankTransverse.constantInvariants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.movingInvariants' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Flow.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Correct.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.unit_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Full check, selected output
+PYTHONUNBUFFERED=1 LEAN_NUM_THREADS=2 SW_MEM_GB=4 SW_TIMEOUT=419 timeout 419 flock swarm/.state/pressure-slot-1.lock swarm/sw lean-pressure X204 check.sh
+== lean/check.sh in X204/lean-pressure
+
+== 1. register and hashes
+  174 rows, 136 frozen; 1125 project files
+
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 49
+Build completed successfully (9648 jobs).
+== 4. axioms (every declaration outside QS/Tests/)
+Outer timeout exit 124 at 2026-12-15 03:07:55 EST. No global audit result.

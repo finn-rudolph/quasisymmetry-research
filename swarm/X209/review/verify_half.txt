@@ -1,0 +1,5 @@
+transferRemainder PASS. Raw, quotient, jet terms 3125 3335 3357
+Before reciprocal reduction, terms, groups by slots ≥ 7, largest group 9144 346 460
+pu23_check PASS. Computed terms, target terms, target denominator 32755 5679 2764800
+pv32_check PASS. Computed terms, target terms, target denominator 32903 5613 2764800
+Largest byte in the bitwise OR of all table codes 31
