@@ -599,7 +599,11 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X223 started 2026-12-15 06:12 EST. Astra xhigh, 6-7, 5 GB, 5 h, worktree. the boundary curve for transcendental norm. Prove fast_branch for 20. X224 follows on the same module.
 
-- X235 proof review of b063dca since 08:16. Direct check agrees on all 88 roots. Astra 11,036,948 tokens.
+- X235 accepted at 57f4ddd, merged ea5cacf. No hidden unfinished or
+  forbidden axioms on the 52 complete roots. All 88 classifications
+  match. Three subordinate summaries omit only permitted axioms.
+  See REVIEW about a diagnostic failure for a planted alternative
+  body, no false pass. This is an audit, no kernel replay.
 
 - X226 started 2026-12-15 07:04 EST. Astra xhigh, 0-1, 5 GB, 5 h, worktree. algebraicity in the transverse kernel case. Prove the norm and tilt steps of 13.
 

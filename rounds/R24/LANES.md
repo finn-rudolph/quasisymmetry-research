@@ -1,4 +1,4 @@
-Last updated 2026-12-15 08:32 by the orchestrator
+Last updated 2026-12-15 08:34 by the orchestrator
 
 # Round 24: lanes
 
@@ -206,7 +206,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X225 | the last three half-speed certificate proofs in 23 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 05:43, 5 h | PAUSED. Cluster needed after 5 GiB OOM. Restart in `X225:swarm/X225/NOTES.md`. One of three checks passed locally. |
 | X212 | the first cubic pair | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 06:05, 5 h | ENDED. [26 follows from 20 and 25](../../swarm/X212/result.md). Astra 13,999,145 tokens. |
 | X223 | the boundary curve for transcendental norm | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-15 06:12, 5 h | RUNNING. [Brief](../../swarm/X223/BRIEF.md). Prove fast_branch for 20. X224 follows on the same module. |
-| X235 | full axiom dependencies of all pressure proofs | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 06:44, 5 h | REVIEWING. Direct check agrees on all 88 roots. Astra 11,036,948 tokens. Astra xhigh since 08:16. |
+| X235 | full axiom dependencies of all pressure proofs | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 06:44, 5 h | ENDED. [All 88 classifications accepted](../../swarm/X235/REVIEW.md). Astra 11,036,948 tokens. Referee 5,570,352 tokens. |
 | X226 | algebraicity in the transverse kernel case | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 07:04, 5 h | RUNNING. [Brief](../../swarm/X226/BRIEF.md). Prove the norm and tilt steps of 13. |
 | X217 | pressure elimination at a zero Hessian core | worktree, Astra xhigh, 14-15, 5 GB | 2026-12-15 08:14, 5 h | RUNNING. [Brief](../../swarm/X217/BRIEF.md). Prove the last open lemma for both 39 and 40. |
 | X231 | the vertical and radial rank one examples | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 08:32, 5 h | RUNNING. [Brief](../../swarm/X231/BRIEF.md). Prove the witness of 12 and both controls used in later examples. |
