@@ -1,4 +1,4 @@
-STATUS 18:44 | now: degree four (row4_reduced): building RankRowsRing4Elem/42/43 | since last: 15's row_jets proved in helper RankMixedLowSlice; degree-four calculus built (Jet4, Src4, Shape4, Coeff4, Ring4); sympy: R42 = r42, R43 = r43 mod R20, R30, K K⁻¹ = 1 | next: final RankMixedLowFour, result.md
+STATUS 19:21 | now: done, result.md written | since last: degree four stopped (Rep modules OOM under 4 GB; infrastructure Jet4/Src4/Shape4/Coeff4/Ring4 committed, sympy identity R42/R43 verified); check PASS | next: none (row4_reduced for a later lane, see result.md)
 # M245 notes
 
 Route: `row 2 0 = 2·coeff(E₂ B₂) 2 0 - coeff(E₁ B₂) 1 1 + 2K·Df₂` (change_coeff, b = 0), the two coefficients by
@@ -29,4 +29,6 @@ M225's simp calculus (RankDiskRecenter), then the identity in `smooth J` (RankDi
   (`scripts/gen_src4.py`), `RankRowsShape4` (shape 3, before 4, row_three_zero, row_four_two/three for any b),
   `RankRowsCoeff4` (`scripts/gen_stage4.py`), `RankRowsRing4` (f₃ jets); `scripts/gen_ring4.py` (sympy check,
   element modules split by cost, final module).
+- Degree-four Rep modules (gen_ring4.py emit/emit2/final) not built: RankRowsRing4ElemN (13 parts) killed for
+  memory (exit 137, 4 GB cap, a sympy job running at the same time); removed, not committed.
 - Pitfalls: simp's product rule leaves `δ 2`, `δ 3` (numerals) and `ev 0`, `δ 0`; `δ_ofNat` and `map_zero` fix.
