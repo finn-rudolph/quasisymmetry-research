@@ -70,7 +70,7 @@ private theorem smaller (w : DecayRange z s J (2-2*c) 0 Y) (p : 1 < c) (u : c < 
   have q := w.data.spinTop w.K v r.le (by linarith)
   rw [if_neg r.ne,sub_zero] at q
   have f := q.le t (div_ne_zero (mul_ne_zero
-    (mul_ne_zero n (Rat.cast_ne_zero.mpr (by linarith))) m) two_ne_zero)
+    n (mul_ne_zero (Rat.cast_ne_zero.mpr (by linarith)) m)) two_ne_zero)
   exfalso
   linarith
 

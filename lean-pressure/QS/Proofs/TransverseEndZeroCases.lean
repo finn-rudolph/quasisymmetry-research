@@ -28,7 +28,7 @@ theorem ZeroFace.vanishing (w : ZeroFace z s J I L X Y 0) (h : Correct z) : Smal
   · subst X
     exact w.smallZero h
   have f : X = -L := by rw [v];ring
-  subst X
+  rw [f] at w
   exact w.flip.smallZero h
 
 theorem ZeroFace.reduce (w : ZeroFace z s J I L X Y T) (h : Correct z) :
