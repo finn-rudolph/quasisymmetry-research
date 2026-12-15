@@ -1,7 +1,6 @@
-STATUS 14:59 | now: gluing charts on a closed label interval | since last: checked 01 inputs and import direction | next: descend continuous transport and prove winding +1
-X253 on 42. Read the brief, X250 §3 and its referee report. The filling restricts to
-a regular band on U \\ Γ. Each primitive representation supplies the joint chart.
-Use 01 and the affine precomposition lemma to paste over a finite subdivision.
-Aim to descend transport with the target label as a parameter, then lift the
-argument on the moving loop itself. Keep the original proof until checks pass.
-Run targeted builds through swarm/sw lean-pressure X253. No GAP identified.
+STATUS 15:12 | now: DONE | since last: 42 via 01 checked at a9e7e53 with standard axioms, plane modules outside imports | next: ORCH combined audit
+See result.md and checks.txt. No GAP or named open lemma. The proof in
+65a73b0 uses a periodic homotopy, then a9e7e53 reuses the chart and phase
+lemmas from 01 for the preferred marking. The frozen files are unchanged.
+Git commits use the approved Git commands because the sync wrapper sees
+a read-only worktree index.
