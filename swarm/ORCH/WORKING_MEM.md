@@ -733,7 +733,7 @@ Read in separate calls so no file is truncated.
   ShellDirectionCut.lean. On merge compare against the handoff version
   and preserve X251's extension. One shared result for 13, 20 and 27.
 
-- X239 started 2026-12-15 13:29 EST. Astra xhigh, 0-1, 5 GB, 5 h, worktree. the geometric classification of projective directions. Prove the passage from the section to the cone in 27 and isolate any common calculation for 13 and 20.
+- X239 proof review of ba93b2d since 14:27. [Geometry reduced to one finite lemma](../../swarm/X239/result.md) for X251. Astra 15,763,746 tokens.
 
 - X251 started 2026-12-15 13:37 EST. Astra xhigh, 2-3, 5 GB, 5 h, worktree. the weighted section for three projective arguments. Implement X250’s smaller calculation for X239 and statements 13, 20 and 27.
 
