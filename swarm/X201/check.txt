@@ -1,0 +1,38 @@
+PYTHONUNBUFFERED=1 SW_MEM_GB=4 SW_TIMEOUT=3600 swarm/sw lean-pressure X201 check.sh
+Selected output on 1368c7e8b1db028bf4c09043bc94df0240fdf893, exit 0
+== lean/check.sh in X201/lean-pressure
+
+== 1. register and hashes
+  174 rows, 136 frozen; 1143 project files
+
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 37
+== 4. axioms (every declaration outside QS/Tests/)
+  22348 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+
+== status of the statements (X.proof)
+  QS.BinormalMixedRigidity.proof           frozen   proved
+  QS.BinormalMixedRigidity_witness.proof   frozen   sorry: QS.BinormalMixedRigidity_witness
+== result
+  PASS
+
+Selected rows of lean-pressure/.lake/check/axioms.out
+AX	QS.Proofs.BinormalMixedRigidity	QS.BinormalMixedRigidity.proof	propext,Classical.choice,Quot.sound
+AX	QS.Proofs.RankMixedRows	QS.RankMixed.moving_arc_algebra	propext,Classical.choice,Quot.sound
+AX	QS.Proofs.RankMixedRows	QS.RankMixed.formal_moving_arc	propext,Classical.choice,Quot.sound
+
+The following commands each exited 0 with --check.
+swarm/sw run X201 swarm/X201/weights.py --check
+swarm/sw run X201 swarm/X201/face.py --check
+swarm/sw run X201 swarm/X201/narrow.py --check
+swarm/sw run X201 swarm/X201/rise.py --check
+swarm/sw run X201 swarm/X201/last.py --check
+swarm/sw run X201 swarm/X201/half.py --check
+swarm/sw run X201 swarm/X201/branches.py --check
+
+Digest of the 136 new Lean modules (from repository root)
+git ls-files -z 'lean-pressure/QS/*/MixedArc*.lean' | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum
+d8ac7107533ee52278baa7b0f7f84afc071ba9657baa9afa6574cdbedc7920b2  -
