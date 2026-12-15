@@ -46,13 +46,13 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpieceW02_3 :
     Weight z s J (3) (pieceW02_3 z) := by
   rw [← d.eq_termsW02_3]
-  exact (((d.wC ((1/2))).mul d.wK).mul d.wp0)
+  exact ((((d.wC ((1/2))).mul d.wK).mul d.wp0).lift (3) (by decide))
 
 set_option maxRecDepth 16384 in
 set_option maxHeartbeats 4000000 in -- collect retained products by weight and estimate the original recurrence
 theorem mainW02 :
     Trim z s J (-9) z.W02 (pieceW02_3 z) := by
-  have p := (((d.wp0.keep (-13)).left d.wK).left (d.wC ((1/2))))
+  have p := ((((d.wp0.keep (-13)).left d.wK).left (d.wC ((1/2)))).weaken (-9) (by decide))
   apply p.change
   · simp only [Jet.W02,d.h4,d.h5,d.reassemble,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero]
     all_goals ring
@@ -68,12 +68,12 @@ theorem wW02 : Weight z s J (3) z.W02 :=
 theorem trimDW02_m4 : Trim z s J (-4) (z.D (z.W02)) (z.D (pieceW02_3 z)) :=
   by
   have t := (d.mainW02.weaken (-3) (by decide)).diff d
-  simpa only [d.data.flow.der.add] using t
+  simpa only [d.data.flow.der.add] using t.weaken (-4) (by decide)
 
 theorem trimDW02_2 : Trim z s J (2) (z.D (z.W02)) (z.D (pieceW02_3 z)) :=
   by
   have t := (d.mainW02.weaken (3) (by decide)).diff d
-  simpa only [d.data.flow.der.add] using t
+  simpa only [d.data.flow.der.add] using t.weaken (2) (by decide)
 
 theorem trimW02_m9 : Trim z s J (-9) (z.W02) (pieceW02_3 z) :=
   d.mainW02

@@ -65,9 +65,9 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpiecef2_m1 :
     Weight z s J (-1) (piecef2_m1 z) := by
   rw [← d.eq_termsf2_m1]
-  exact ((((((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpieceN11_1).add ((((((d.wC ((2))).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpieceL02_1)).add (((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wr).mul d.boundpieceW02_3)).add ((((d.wC (z.c.e)).mul d.wK).mul d.wr).mul d.wX)).add
-    (((((((d.wC ((1/2))).mul d.wK).mul d.wr).mul d.wX).mul d.boundpieceL11_0).add ((((d.wC ((-1/2))).mul d.wK).mul d.wr).mul (d.boundpieceL11_0.diff d))).add
-    (((((((d.wC ((-3))).mul d.wr).mul d.wr).mul d.wX).mul d.boundpieceN02_8).add ((((d.wC ((-1))).mul d.wr).mul d.wr).mul (d.boundpieceN02_8.diff d))).add (((d.wC ((1))).mul d.wr).mul d.boundpieceW02_3))))
+  exact (((((((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpieceN11_1).lift (-1) (by decide)).add (((((((d.wC ((2))).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpieceL02_1).lift (-1) (by decide))).add ((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wr).mul d.boundpieceW02_3).lift (-1) (by decide))).add (((((d.wC (z.c.e)).mul d.wK).mul d.wr).mul d.wX).lift (-1) (by decide))).add
+    ((((((((d.wC ((1/2))).mul d.wK).mul d.wr).mul d.wX).mul d.boundpieceL11_0).lift (-1) (by decide)).add (((((d.wC ((-1/2))).mul d.wK).mul d.wr).mul (d.boundpieceL11_0.diff d)).lift (-1) (by decide))).add
+    ((((((((d.wC ((-3))).mul d.wr).mul d.wr).mul d.wX).mul d.boundpieceN02_8).lift (-1) (by decide)).add (((((d.wC ((-1))).mul d.wr).mul d.wr).mul (d.boundpieceN02_8.diff d)).lift (-1) (by decide))).add ((((d.wC ((1))).mul d.wr).mul d.boundpieceW02_3).lift (-1) (by decide)))))
 
 def termsf2_m2 (z : Jet F) : F := algebraMap ℝ F ((1/2) * z.c.j) * z.K * z.r * z.X * z.X
 
@@ -82,7 +82,7 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpiecef2_m2 :
     Weight z s J (-2) (piecef2_m2 z) := by
   rw [← d.eq_termsf2_m2]
-  exact (((((d.wC ((1/2) * z.c.j)).mul d.wK).mul d.wr).mul d.wX).mul d.wX)
+  exact ((((((d.wC ((1/2) * z.c.j)).mul d.wK).mul d.wr).mul d.wX).mul d.wX).lift (-2) (by decide))
 
 def termsf2_m3 (z : Jet F) : F := ((algebraMap ℝ F (z.c.I) * z.K * z.r * z.r * pieceN11_1 z + algebraMap ℝ F ((-2) * z.c.I) * z.K * z.r * z.r * pieceL02_1 z + algebraMap ℝ F ((1)) * z.K * z.r * z.r * z.adjust * pieceN11_m1 z + algebraMap ℝ F ((2)) * z.K * z.r * z.r * z.adjust * pieceL02_m1 z) +
     (algebraMap ℝ F ((1/2)) * z.K * z.r * z.X * pieceL11_m2 z + algebraMap ℝ F ((-1/2)) * z.K * z.r * z.D (pieceL11_m2 z) + algebraMap ℝ F ((-3)) * z.r * z.r * z.X * pieceN02_6 z + algebraMap ℝ F ((-1)) * z.r * z.r * z.D (pieceN02_6 z)))
@@ -98,8 +98,8 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpiecef2_m3 :
     Weight z s J (-3) (piecef2_m3 z) := by
   rw [← d.eq_termsf2_m3]
-  exact (((((((((d.wC (z.c.I)).mul d.wK).mul d.wr).mul d.wr).mul d.boundpieceN11_1).add (((((d.wC ((-2) * z.c.I)).mul d.wK).mul d.wr).mul d.wr).mul d.boundpieceL02_1)).add ((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpieceN11_m1)).add ((((((d.wC ((2))).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpieceL02_m1)).add
-    ((((((((d.wC ((1/2))).mul d.wK).mul d.wr).mul d.wX).mul d.boundpieceL11_m2).add ((((d.wC ((-1/2))).mul d.wK).mul d.wr).mul (d.boundpieceL11_m2.diff d))).add (((((d.wC ((-3))).mul d.wr).mul d.wr).mul d.wX).mul d.boundpieceN02_6)).add ((((d.wC ((-1))).mul d.wr).mul d.wr).mul (d.boundpieceN02_6.diff d))))
+  exact ((((((((((d.wC (z.c.I)).mul d.wK).mul d.wr).mul d.wr).mul d.boundpieceN11_1).lift (-3) (by decide)).add ((((((d.wC ((-2) * z.c.I)).mul d.wK).mul d.wr).mul d.wr).mul d.boundpieceL02_1).lift (-3) (by decide))).add (((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpieceN11_m1).lift (-3) (by decide))).add (((((((d.wC ((2))).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpieceL02_m1).lift (-3) (by decide))).add
+    (((((((((d.wC ((1/2))).mul d.wK).mul d.wr).mul d.wX).mul d.boundpieceL11_m2).lift (-3) (by decide)).add (((((d.wC ((-1/2))).mul d.wK).mul d.wr).mul (d.boundpieceL11_m2.diff d)).lift (-3) (by decide))).add ((((((d.wC ((-3))).mul d.wr).mul d.wr).mul d.wX).mul d.boundpieceN02_6).lift (-3) (by decide))).add (((((d.wC ((-1))).mul d.wr).mul d.wr).mul (d.boundpieceN02_6.diff d)).lift (-3) (by decide))))
 
 def termsf2_m5 (z : Jet F) : F := ((algebraMap ℝ F (z.c.I) * z.K * z.r * z.r * pieceN11_m1 z + algebraMap ℝ F ((-2) * z.c.I) * z.K * z.r * z.r * pieceL02_m1 z + algebraMap ℝ F ((1/2)) * z.K * z.r * z.X * pieceL11_m4 z) +
     (algebraMap ℝ F ((-1/2)) * z.K * z.r * z.D (pieceL11_m4 z) + algebraMap ℝ F ((-3)) * z.r * z.r * z.X * pieceN02_4 z + algebraMap ℝ F ((-1)) * z.r * z.r * z.D (pieceN02_4 z)))
@@ -115,8 +115,8 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpiecef2_m5 :
     Weight z s J (-5) (piecef2_m5 z) := by
   rw [← d.eq_termsf2_m5]
-  exact ((((((((d.wC (z.c.I)).mul d.wK).mul d.wr).mul d.wr).mul d.boundpieceN11_m1).add (((((d.wC ((-2) * z.c.I)).mul d.wK).mul d.wr).mul d.wr).mul d.boundpieceL02_m1)).add (((((d.wC ((1/2))).mul d.wK).mul d.wr).mul d.wX).mul d.boundpieceL11_m4)).add
-    ((((((d.wC ((-1/2))).mul d.wK).mul d.wr).mul (d.boundpieceL11_m4.diff d)).add (((((d.wC ((-3))).mul d.wr).mul d.wr).mul d.wX).mul d.boundpieceN02_4)).add ((((d.wC ((-1))).mul d.wr).mul d.wr).mul (d.boundpieceN02_4.diff d))))
+  exact (((((((((d.wC (z.c.I)).mul d.wK).mul d.wr).mul d.wr).mul d.boundpieceN11_m1).lift (-5) (by decide)).add ((((((d.wC ((-2) * z.c.I)).mul d.wK).mul d.wr).mul d.wr).mul d.boundpieceL02_m1).lift (-5) (by decide))).add ((((((d.wC ((1/2))).mul d.wK).mul d.wr).mul d.wX).mul d.boundpieceL11_m4).lift (-5) (by decide))).add
+    (((((((d.wC ((-1/2))).mul d.wK).mul d.wr).mul (d.boundpieceL11_m4.diff d)).lift (-5) (by decide)).add ((((((d.wC ((-3))).mul d.wr).mul d.wr).mul d.wX).mul d.boundpieceN02_4).lift (-5) (by decide))).add (((((d.wC ((-1))).mul d.wr).mul d.wr).mul (d.boundpieceN02_4.diff d)).lift (-5) (by decide))))
 
 def termsf2_m7 (z : Jet F) : F := ((algebraMap ℝ F ((-1/2)) * z.K * z.r * z.r * z.r * pieceN11_1 z + algebraMap ℝ F ((1)) * z.K * z.r * z.r * z.r * pieceL02_1 z + algebraMap ℝ F ((1)) * z.K * z.r * z.r * z.adjust * pieceN11_m5 z + algebraMap ℝ F ((2)) * z.K * z.r * z.r * z.adjust * pieceL02_m5 z) +
     ((algebraMap ℝ F ((1/2)) * z.K * z.r * z.X * pieceL11_m6 z + algebraMap ℝ F ((-1/2)) * z.K * z.r * z.D (pieceL11_m6 z)) +
@@ -134,9 +134,9 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpiecef2_m7 :
     Weight z s J (-7) (piecef2_m7 z) := by
   rw [← d.eq_termsf2_m7]
-  exact ((((((((((d.wC ((-1/2))).mul d.wK).mul d.wr).mul d.wr).mul d.wr).mul d.boundpieceN11_1).add ((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wr).mul d.wr).mul d.boundpieceL02_1)).add ((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpieceN11_m5)).add ((((((d.wC ((2))).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpieceL02_m5)).add
-    (((((((d.wC ((1/2))).mul d.wK).mul d.wr).mul d.wX).mul d.boundpieceL11_m6).add ((((d.wC ((-1/2))).mul d.wK).mul d.wr).mul (d.boundpieceL11_m6.diff d))).add
-    (((((((d.wC ((-3))).mul d.wr).mul d.wr).mul d.wX).mul d.boundpieceN02_2).add ((((d.wC ((3/2))).mul d.wr).mul d.wr).mul d.boundpieceN11_1)).add ((((d.wC ((-1))).mul d.wr).mul d.wr).mul (d.boundpieceN02_2.diff d)))))
+  exact (((((((((((d.wC ((-1/2))).mul d.wK).mul d.wr).mul d.wr).mul d.wr).mul d.boundpieceN11_1).lift (-7) (by decide)).add (((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wr).mul d.wr).mul d.boundpieceL02_1).lift (-7) (by decide))).add (((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpieceN11_m5).lift (-7) (by decide))).add (((((((d.wC ((2))).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpieceL02_m5).lift (-7) (by decide))).add
+    ((((((((d.wC ((1/2))).mul d.wK).mul d.wr).mul d.wX).mul d.boundpieceL11_m6).lift (-7) (by decide)).add (((((d.wC ((-1/2))).mul d.wK).mul d.wr).mul (d.boundpieceL11_m6.diff d)).lift (-7) (by decide))).add
+    ((((((((d.wC ((-3))).mul d.wr).mul d.wr).mul d.wX).mul d.boundpieceN02_2).lift (-7) (by decide)).add (((((d.wC ((3/2))).mul d.wr).mul d.wr).mul d.boundpieceN11_1).lift (-7) (by decide))).add (((((d.wC ((-1))).mul d.wr).mul d.wr).mul (d.boundpieceN02_2.diff d)).lift (-7) (by decide)))))
 
 def termsf2_m8 (z : Jet F) : F := algebraMap ℝ F ((1/2) * z.c.j) * z.r * z.r
 
@@ -151,7 +151,7 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpiecef2_m8 :
     Weight z s J (-8) (piecef2_m8 z) := by
   rw [← d.eq_termsf2_m8]
-  exact (((d.wC ((1/2) * z.c.j)).mul d.wr).mul d.wr)
+  exact ((((d.wC ((1/2) * z.c.j)).mul d.wr).mul d.wr).lift (-8) (by decide))
 
 def termsf2_m9 (z : Jet F) : F := ((algebraMap ℝ F ((-1/2)) * z.K * z.r * z.r * z.r * pieceN11_m1 z + algebraMap ℝ F ((1)) * z.K * z.r * z.r * z.r * pieceL02_m1 z + algebraMap ℝ F (z.c.I) * z.K * z.r * z.r * pieceN11_m5 z + algebraMap ℝ F ((-2) * z.c.I) * z.K * z.r * z.r * pieceL02_m5 z) +
     ((algebraMap ℝ F ((1/2)) * z.K * z.r * z.X * pieceL11_m8 z + algebraMap ℝ F ((-1/2)) * z.K * z.r * z.D (pieceL11_m8 z)) +
@@ -168,9 +168,9 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpiecef2_m9 :
     Weight z s J (-9) (piecef2_m9 z) := by
   rw [← d.eq_termsf2_m9]
-  exact ((((((((((d.wC ((-1/2))).mul d.wK).mul d.wr).mul d.wr).mul d.wr).mul d.boundpieceN11_m1).add ((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wr).mul d.wr).mul d.boundpieceL02_m1)).add (((((d.wC (z.c.I)).mul d.wK).mul d.wr).mul d.wr).mul d.boundpieceN11_m5)).add (((((d.wC ((-2) * z.c.I)).mul d.wK).mul d.wr).mul d.wr).mul d.boundpieceL02_m5)).add
-    (((((((d.wC ((1/2))).mul d.wK).mul d.wr).mul d.wX).mul d.boundpieceL11_m8).add ((((d.wC ((-1/2))).mul d.wK).mul d.wr).mul (d.boundpieceL11_m8.diff d))).add
-    (((((((d.wC ((-3))).mul d.wr).mul d.wr).mul d.wX).mul d.boundpieceN02_0).add ((((d.wC ((3/2))).mul d.wr).mul d.wr).mul d.boundpieceN11_m1)).add ((((d.wC ((-1))).mul d.wr).mul d.wr).mul (d.boundpieceN02_0.diff d)))))
+  exact (((((((((((d.wC ((-1/2))).mul d.wK).mul d.wr).mul d.wr).mul d.wr).mul d.boundpieceN11_m1).lift (-9) (by decide)).add (((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wr).mul d.wr).mul d.boundpieceL02_m1).lift (-9) (by decide))).add ((((((d.wC (z.c.I)).mul d.wK).mul d.wr).mul d.wr).mul d.boundpieceN11_m5).lift (-9) (by decide))).add ((((((d.wC ((-2) * z.c.I)).mul d.wK).mul d.wr).mul d.wr).mul d.boundpieceL02_m5).lift (-9) (by decide))).add
+    ((((((((d.wC ((1/2))).mul d.wK).mul d.wr).mul d.wX).mul d.boundpieceL11_m8).lift (-9) (by decide)).add (((((d.wC ((-1/2))).mul d.wK).mul d.wr).mul (d.boundpieceL11_m8.diff d)).lift (-9) (by decide))).add
+    ((((((((d.wC ((-3))).mul d.wr).mul d.wr).mul d.wX).mul d.boundpieceN02_0).lift (-9) (by decide)).add (((((d.wC ((3/2))).mul d.wr).mul d.wr).mul d.boundpieceN11_m1).lift (-9) (by decide))).add (((((d.wC ((-1))).mul d.wr).mul d.wr).mul (d.boundpieceN02_0.diff d)).lift (-9) (by decide)))))
 
 def termsf2_m13 (z : Jet F) : F := ((algebraMap ℝ F ((-1/2)) * z.K * z.r * z.r * z.r * pieceN11_m5 z + algebraMap ℝ F ((1)) * z.K * z.r * z.r * z.r * pieceL02_m5 z + algebraMap ℝ F ((1/2)) * z.K * z.r * z.X * pieceL11_m12 z) +
     (algebraMap ℝ F ((-1/2)) * z.K * z.r * z.D (pieceL11_m12 z) + algebraMap ℝ F ((-3)) * z.r * z.r * z.X * pieceN02_m4 z + algebraMap ℝ F ((3/2)) * z.r * z.r * pieceN11_m5 z + algebraMap ℝ F ((-1)) * z.r * z.r * z.D (pieceN02_m4 z)))
@@ -186,18 +186,18 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpiecef2_m13 :
     Weight z s J (-13) (piecef2_m13 z) := by
   rw [← d.eq_termsf2_m13]
-  exact (((((((((d.wC ((-1/2))).mul d.wK).mul d.wr).mul d.wr).mul d.wr).mul d.boundpieceN11_m5).add ((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wr).mul d.wr).mul d.boundpieceL02_m5)).add (((((d.wC ((1/2))).mul d.wK).mul d.wr).mul d.wX).mul d.boundpieceL11_m12)).add
-    (((((((d.wC ((-1/2))).mul d.wK).mul d.wr).mul (d.boundpieceL11_m12.diff d)).add (((((d.wC ((-3))).mul d.wr).mul d.wr).mul d.wX).mul d.boundpieceN02_m4)).add ((((d.wC ((3/2))).mul d.wr).mul d.wr).mul d.boundpieceN11_m5)).add ((((d.wC ((-1))).mul d.wr).mul d.wr).mul (d.boundpieceN02_m4.diff d))))
+  exact ((((((((((d.wC ((-1/2))).mul d.wK).mul d.wr).mul d.wr).mul d.wr).mul d.boundpieceN11_m5).lift (-13) (by decide)).add (((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wr).mul d.wr).mul d.boundpieceL02_m5).lift (-13) (by decide))).add ((((((d.wC ((1/2))).mul d.wK).mul d.wr).mul d.wX).mul d.boundpieceL11_m12).lift (-13) (by decide))).add
+    ((((((((d.wC ((-1/2))).mul d.wK).mul d.wr).mul (d.boundpieceL11_m12.diff d)).lift (-13) (by decide)).add ((((((d.wC ((-3))).mul d.wr).mul d.wr).mul d.wX).mul d.boundpieceN02_m4).lift (-13) (by decide))).add (((((d.wC ((3/2))).mul d.wr).mul d.wr).mul d.boundpieceN11_m5).lift (-13) (by decide))).add (((((d.wC ((-1))).mul d.wr).mul d.wr).mul (d.boundpieceN02_m4.diff d)).lift (-13) (by decide))))
 
 set_option maxRecDepth 16384 in
 set_option maxHeartbeats 8000000 in -- collect retained products by weight and estimate the original recurrence
 theorem mainf2 :
     Trim z s J (-13) z.f2 (((piecef2_m1 z + piecef2_m2 z + piecef2_m3 z + piecef2_m5 z) +
     (piecef2_m7 z + piecef2_m8 z + piecef2_m9 z + piecef2_m13 z))) := by
-  have p := ((((((((((d.trimN11_m5.left d.wr).left d.wr).left d.wr).left d.wK).left (d.wC ((-1/2)))).add (((((d.trimL02_m5.left d.wr).left d.wr).left d.wr).left d.wK).left (d.wC ((1))))).add ((((d.trimN11_m9.left d.wr).left d.wr).left d.wK).left (d.wC (z.c.I)))).add ((((d.trimL02_m9.left d.wr).left d.wr).left d.wK).left (d.wC ((-2) * z.c.I)))).add
-    ((((((((d.trimN11_m11.left d.wt0).left d.wr).left d.wr).left d.wK).left (d.wC ((1)))).add (((((d.trimL02_m11.left d.wt0).left d.wr).left d.wr).left d.wK).left (d.wC ((2))))).add ((((d.trimW02_m9.left d.wr).left d.wr).left d.wK).left (d.wC ((1))))).add (((((d.wX.keep (-12)).left d.wX).left d.wr).left d.wK).left (d.wC ((1/2) * z.c.j))))).add
-    ((((((((d.wX.keep (-13)).left d.wr).left d.wK).left (d.wC (z.c.e))).add ((((d.trimL11_m12.left d.wX).left d.wr).left d.wK).left (d.wC ((1/2))))).add (((d.trimDL11_m13.left d.wr).left d.wK).left (d.wC ((-1/2))))).add ((((d.trimN02_m4.left d.wX).left d.wr).left d.wr).left (d.wC ((-3))))).add
-    ((((((d.wr.keep (-9)).left d.wr).left (d.wC ((1/2) * z.c.j))).add (((d.trimN11_m5.left d.wr).left d.wr).left (d.wC ((3/2))))).add (((d.trimDN02_m5.left d.wr).left d.wr).left (d.wC ((-1))))).add ((d.trimW02_m9.left d.wr).left (d.wC ((1)))))))
+  have p := (((((((((((d.trimN11_m5.left d.wr).left d.wr).left d.wr).left d.wK).left (d.wC ((-1/2)))).weaken (-13) (by decide)).add ((((((d.trimL02_m5.left d.wr).left d.wr).left d.wr).left d.wK).left (d.wC ((1)))).weaken (-13) (by decide))).add (((((d.trimN11_m9.left d.wr).left d.wr).left d.wK).left (d.wC (z.c.I))).weaken (-13) (by decide))).add (((((d.trimL02_m9.left d.wr).left d.wr).left d.wK).left (d.wC ((-2) * z.c.I))).weaken (-13) (by decide))).add
+    (((((((((d.trimN11_m11.left d.wt0).left d.wr).left d.wr).left d.wK).left (d.wC ((1)))).weaken (-13) (by decide)).add ((((((d.trimL02_m11.left d.wt0).left d.wr).left d.wr).left d.wK).left (d.wC ((2)))).weaken (-13) (by decide))).add (((((d.trimW02_m9.left d.wr).left d.wr).left d.wK).left (d.wC ((1)))).weaken (-13) (by decide))).add ((((((d.wX.keep (-12)).left d.wX).left d.wr).left d.wK).left (d.wC ((1/2) * z.c.j))).weaken (-13) (by decide)))).add
+    (((((((((d.wX.keep (-13)).left d.wr).left d.wK).left (d.wC (z.c.e))).weaken (-13) (by decide)).add (((((d.trimL11_m12.left d.wX).left d.wr).left d.wK).left (d.wC ((1/2)))).weaken (-13) (by decide))).add ((((d.trimDL11_m13.left d.wr).left d.wK).left (d.wC ((-1/2)))).weaken (-13) (by decide))).add (((((d.trimN02_m4.left d.wX).left d.wr).left d.wr).left (d.wC ((-3)))).weaken (-13) (by decide))).add
+    (((((((d.wr.keep (-9)).left d.wr).left (d.wC ((1/2) * z.c.j))).weaken (-13) (by decide)).add ((((d.trimN11_m5.left d.wr).left d.wr).left (d.wC ((3/2)))).weaken (-13) (by decide))).add ((((d.trimDN02_m5.left d.wr).left d.wr).left (d.wC ((-1)))).weaken (-13) (by decide))).add (((d.trimW02_m9.left d.wr).left (d.wC ((1)))).weaken (-13) (by decide)))))
   apply p.change
   · simp only [Jet.f2,d.h4,d.h5,d.reassemble,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero]
     all_goals ring
@@ -215,26 +215,26 @@ theorem wf2 : Weight z s J (-1) z.f2 :=
 theorem trimDf2_m8 : Trim z s J (-8) (z.D (z.f2)) (((z.D (piecef2_m1 z) + z.D (piecef2_m2 z)) +
     (z.D (piecef2_m3 z) + z.D (piecef2_m5 z) + z.D (piecef2_m7 z)))) :=
   by
-  have t := (d.mainf2.relax (-7) (by decide) (((d.boundpiecef2_m8.lift (-8) (by decide)).add (d.boundpiecef2_m9.lift (-8) (by decide))).add (d.boundpiecef2_m13.lift (-8) (by decide))) (u := ((piecef2_m1 z + piecef2_m2 z) +
+  have t := (d.mainf2.relax (-7) (by decide) (((d.boundpiecef2_m8.lift (-7 - 1) (by decide)).add (d.boundpiecef2_m9.lift (-7 - 1) (by decide))).add (d.boundpiecef2_m13.lift (-7 - 1) (by decide))) (u := ((piecef2_m1 z + piecef2_m2 z) +
     (piecef2_m3 z + piecef2_m5 z + piecef2_m7 z))) (by ring)).diff d
-  simpa only [d.data.flow.der.add] using t
+  simpa only [d.data.flow.der.add] using t.weaken (-8) (by decide)
 
 theorem trimDf2_m6 : Trim z s J (-6) (z.D (z.f2)) ((z.D (piecef2_m1 z) + z.D (piecef2_m2 z) + z.D (piecef2_m3 z) + z.D (piecef2_m5 z))) :=
   by
-  have t := (d.mainf2.relax (-5) (by decide) ((((d.boundpiecef2_m7.lift (-6) (by decide)).add (d.boundpiecef2_m8.lift (-6) (by decide))).add (d.boundpiecef2_m9.lift (-6) (by decide))).add (d.boundpiecef2_m13.lift (-6) (by decide))) (u := (piecef2_m1 z + piecef2_m2 z + piecef2_m3 z + piecef2_m5 z)) (by ring)).diff d
-  simpa only [d.data.flow.der.add] using t
+  have t := (d.mainf2.relax (-5) (by decide) ((((d.boundpiecef2_m7.lift (-5 - 1) (by decide)).add (d.boundpiecef2_m8.lift (-5 - 1) (by decide))).add (d.boundpiecef2_m9.lift (-5 - 1) (by decide))).add (d.boundpiecef2_m13.lift (-5 - 1) (by decide))) (u := (piecef2_m1 z + piecef2_m2 z + piecef2_m3 z + piecef2_m5 z)) (by ring)).diff d
+  simpa only [d.data.flow.der.add] using t.weaken (-6) (by decide)
 
 theorem trimDf2_m4 : Trim z s J (-4) (z.D (z.f2)) ((z.D (piecef2_m1 z) + z.D (piecef2_m2 z) + z.D (piecef2_m3 z))) :=
   by
-  have t := (d.mainf2.relax (-3) (by decide) (((d.boundpiecef2_m5.lift (-4) (by decide)).add (d.boundpiecef2_m7.lift (-4) (by decide))).add
-    (((d.boundpiecef2_m8.lift (-4) (by decide)).add (d.boundpiecef2_m9.lift (-4) (by decide))).add (d.boundpiecef2_m13.lift (-4) (by decide)))) (u := (piecef2_m1 z + piecef2_m2 z + piecef2_m3 z)) (by ring)).diff d
-  simpa only [d.data.flow.der.add] using t
+  have t := (d.mainf2.relax (-3) (by decide) (((d.boundpiecef2_m5.lift (-3 - 1) (by decide)).add (d.boundpiecef2_m7.lift (-3 - 1) (by decide))).add
+    (((d.boundpiecef2_m8.lift (-3 - 1) (by decide)).add (d.boundpiecef2_m9.lift (-3 - 1) (by decide))).add (d.boundpiecef2_m13.lift (-3 - 1) (by decide)))) (u := (piecef2_m1 z + piecef2_m2 z + piecef2_m3 z)) (by ring)).diff d
+  simpa only [d.data.flow.der.add] using t.weaken (-4) (by decide)
 
 theorem trimDf2_m2 : Trim z s J (-2) (z.D (z.f2)) (z.D (piecef2_m1 z)) :=
   by
-  have t := (d.mainf2.relax (-1) (by decide) ((((d.boundpiecef2_m2.lift (-2) (by decide)).add (d.boundpiecef2_m3.lift (-2) (by decide))).add (d.boundpiecef2_m5.lift (-2) (by decide))).add
-    ((((d.boundpiecef2_m7.lift (-2) (by decide)).add (d.boundpiecef2_m8.lift (-2) (by decide))).add (d.boundpiecef2_m9.lift (-2) (by decide))).add (d.boundpiecef2_m13.lift (-2) (by decide)))) (u := piecef2_m1 z) (by ring)).diff d
-  simpa only [d.data.flow.der.add] using t
+  have t := (d.mainf2.relax (-1) (by decide) ((((d.boundpiecef2_m2.lift (-1 - 1) (by decide)).add (d.boundpiecef2_m3.lift (-1 - 1) (by decide))).add (d.boundpiecef2_m5.lift (-1 - 1) (by decide))).add
+    ((((d.boundpiecef2_m7.lift (-1 - 1) (by decide)).add (d.boundpiecef2_m8.lift (-1 - 1) (by decide))).add (d.boundpiecef2_m9.lift (-1 - 1) (by decide))).add (d.boundpiecef2_m13.lift (-1 - 1) (by decide)))) (u := piecef2_m1 z) (by ring)).diff d
+  simpa only [d.data.flow.der.add] using t.weaken (-2) (by decide)
 
 theorem trimf2_m13 : Trim z s J (-13) (z.f2) (((piecef2_m1 z + piecef2_m2 z + piecef2_m3 z + piecef2_m5 z) +
     (piecef2_m7 z + piecef2_m8 z + piecef2_m9 z + piecef2_m13 z))) :=
@@ -242,40 +242,40 @@ theorem trimf2_m13 : Trim z s J (-13) (z.f2) (((piecef2_m1 z + piecef2_m2 z + pi
 
 theorem trimf2_m11 : Trim z s J (-11) (z.f2) (((piecef2_m1 z + piecef2_m2 z + piecef2_m3 z) +
     (piecef2_m5 z + piecef2_m7 z + piecef2_m8 z + piecef2_m9 z))) :=
-  d.mainf2.relax (-11) (by decide) (d.boundpiecef2_m13.lift (-12) (by decide)) (u := ((piecef2_m1 z + piecef2_m2 z + piecef2_m3 z) +
+  d.mainf2.relax (-11) (by decide) (d.boundpiecef2_m13.lift (-11 - 1) (by decide)) (u := ((piecef2_m1 z + piecef2_m2 z + piecef2_m3 z) +
     (piecef2_m5 z + piecef2_m7 z + piecef2_m8 z + piecef2_m9 z))) (by ring)
 
 theorem trimf2_m9 : Trim z s J (-9) (z.f2) (((piecef2_m1 z + piecef2_m2 z + piecef2_m3 z) +
     (piecef2_m5 z + piecef2_m7 z + piecef2_m8 z + piecef2_m9 z))) :=
-  d.mainf2.relax (-9) (by decide) (d.boundpiecef2_m13.lift (-10) (by decide)) (u := ((piecef2_m1 z + piecef2_m2 z + piecef2_m3 z) +
+  d.mainf2.relax (-9) (by decide) (d.boundpiecef2_m13.lift (-9 - 1) (by decide)) (u := ((piecef2_m1 z + piecef2_m2 z + piecef2_m3 z) +
     (piecef2_m5 z + piecef2_m7 z + piecef2_m8 z + piecef2_m9 z))) (by ring)
 
 theorem trimf2_m7 : Trim z s J (-7) (z.f2) (((piecef2_m1 z + piecef2_m2 z) +
     (piecef2_m3 z + piecef2_m5 z + piecef2_m7 z))) :=
-  d.mainf2.relax (-7) (by decide) (((d.boundpiecef2_m8.lift (-8) (by decide)).add (d.boundpiecef2_m9.lift (-8) (by decide))).add (d.boundpiecef2_m13.lift (-8) (by decide))) (u := ((piecef2_m1 z + piecef2_m2 z) +
+  d.mainf2.relax (-7) (by decide) (((d.boundpiecef2_m8.lift (-7 - 1) (by decide)).add (d.boundpiecef2_m9.lift (-7 - 1) (by decide))).add (d.boundpiecef2_m13.lift (-7 - 1) (by decide))) (u := ((piecef2_m1 z + piecef2_m2 z) +
     (piecef2_m3 z + piecef2_m5 z + piecef2_m7 z))) (by ring)
 
 theorem trimf2_m6 : Trim z s J (-6) (z.f2) ((piecef2_m1 z + piecef2_m2 z + piecef2_m3 z + piecef2_m5 z)) :=
-  d.mainf2.relax (-6) (by decide) ((((d.boundpiecef2_m7.lift (-7) (by decide)).add (d.boundpiecef2_m8.lift (-7) (by decide))).add (d.boundpiecef2_m9.lift (-7) (by decide))).add (d.boundpiecef2_m13.lift (-7) (by decide))) (u := (piecef2_m1 z + piecef2_m2 z + piecef2_m3 z + piecef2_m5 z)) (by ring)
+  d.mainf2.relax (-6) (by decide) ((((d.boundpiecef2_m7.lift (-6 - 1) (by decide)).add (d.boundpiecef2_m8.lift (-6 - 1) (by decide))).add (d.boundpiecef2_m9.lift (-6 - 1) (by decide))).add (d.boundpiecef2_m13.lift (-6 - 1) (by decide))) (u := (piecef2_m1 z + piecef2_m2 z + piecef2_m3 z + piecef2_m5 z)) (by ring)
 
 theorem trimf2_m5 : Trim z s J (-5) (z.f2) ((piecef2_m1 z + piecef2_m2 z + piecef2_m3 z + piecef2_m5 z)) :=
-  d.mainf2.relax (-5) (by decide) ((((d.boundpiecef2_m7.lift (-6) (by decide)).add (d.boundpiecef2_m8.lift (-6) (by decide))).add (d.boundpiecef2_m9.lift (-6) (by decide))).add (d.boundpiecef2_m13.lift (-6) (by decide))) (u := (piecef2_m1 z + piecef2_m2 z + piecef2_m3 z + piecef2_m5 z)) (by ring)
+  d.mainf2.relax (-5) (by decide) ((((d.boundpiecef2_m7.lift (-5 - 1) (by decide)).add (d.boundpiecef2_m8.lift (-5 - 1) (by decide))).add (d.boundpiecef2_m9.lift (-5 - 1) (by decide))).add (d.boundpiecef2_m13.lift (-5 - 1) (by decide))) (u := (piecef2_m1 z + piecef2_m2 z + piecef2_m3 z + piecef2_m5 z)) (by ring)
 
 theorem trimf2_m4 : Trim z s J (-4) (z.f2) ((piecef2_m1 z + piecef2_m2 z + piecef2_m3 z)) :=
-  d.mainf2.relax (-4) (by decide) (((d.boundpiecef2_m5.lift (-5) (by decide)).add (d.boundpiecef2_m7.lift (-5) (by decide))).add
-    (((d.boundpiecef2_m8.lift (-5) (by decide)).add (d.boundpiecef2_m9.lift (-5) (by decide))).add (d.boundpiecef2_m13.lift (-5) (by decide)))) (u := (piecef2_m1 z + piecef2_m2 z + piecef2_m3 z)) (by ring)
+  d.mainf2.relax (-4) (by decide) (((d.boundpiecef2_m5.lift (-4 - 1) (by decide)).add (d.boundpiecef2_m7.lift (-4 - 1) (by decide))).add
+    (((d.boundpiecef2_m8.lift (-4 - 1) (by decide)).add (d.boundpiecef2_m9.lift (-4 - 1) (by decide))).add (d.boundpiecef2_m13.lift (-4 - 1) (by decide)))) (u := (piecef2_m1 z + piecef2_m2 z + piecef2_m3 z)) (by ring)
 
 theorem trimf2_m3 : Trim z s J (-3) (z.f2) ((piecef2_m1 z + piecef2_m2 z + piecef2_m3 z)) :=
-  d.mainf2.relax (-3) (by decide) (((d.boundpiecef2_m5.lift (-4) (by decide)).add (d.boundpiecef2_m7.lift (-4) (by decide))).add
-    (((d.boundpiecef2_m8.lift (-4) (by decide)).add (d.boundpiecef2_m9.lift (-4) (by decide))).add (d.boundpiecef2_m13.lift (-4) (by decide)))) (u := (piecef2_m1 z + piecef2_m2 z + piecef2_m3 z)) (by ring)
+  d.mainf2.relax (-3) (by decide) (((d.boundpiecef2_m5.lift (-3 - 1) (by decide)).add (d.boundpiecef2_m7.lift (-3 - 1) (by decide))).add
+    (((d.boundpiecef2_m8.lift (-3 - 1) (by decide)).add (d.boundpiecef2_m9.lift (-3 - 1) (by decide))).add (d.boundpiecef2_m13.lift (-3 - 1) (by decide)))) (u := (piecef2_m1 z + piecef2_m2 z + piecef2_m3 z)) (by ring)
 
 theorem trimf2_m2 : Trim z s J (-2) (z.f2) ((piecef2_m1 z + piecef2_m2 z)) :=
-  d.mainf2.relax (-2) (by decide) ((((d.boundpiecef2_m3.lift (-3) (by decide)).add (d.boundpiecef2_m5.lift (-3) (by decide))).add (d.boundpiecef2_m7.lift (-3) (by decide))).add
-    (((d.boundpiecef2_m8.lift (-3) (by decide)).add (d.boundpiecef2_m9.lift (-3) (by decide))).add (d.boundpiecef2_m13.lift (-3) (by decide)))) (u := (piecef2_m1 z + piecef2_m2 z)) (by ring)
+  d.mainf2.relax (-2) (by decide) ((((d.boundpiecef2_m3.lift (-2 - 1) (by decide)).add (d.boundpiecef2_m5.lift (-2 - 1) (by decide))).add (d.boundpiecef2_m7.lift (-2 - 1) (by decide))).add
+    (((d.boundpiecef2_m8.lift (-2 - 1) (by decide)).add (d.boundpiecef2_m9.lift (-2 - 1) (by decide))).add (d.boundpiecef2_m13.lift (-2 - 1) (by decide)))) (u := (piecef2_m1 z + piecef2_m2 z)) (by ring)
 
 theorem trimf2_m1 : Trim z s J (-1) (z.f2) (piecef2_m1 z) :=
-  d.mainf2.relax (-1) (by decide) ((((d.boundpiecef2_m2.lift (-2) (by decide)).add (d.boundpiecef2_m3.lift (-2) (by decide))).add (d.boundpiecef2_m5.lift (-2) (by decide))).add
-    ((((d.boundpiecef2_m7.lift (-2) (by decide)).add (d.boundpiecef2_m8.lift (-2) (by decide))).add (d.boundpiecef2_m9.lift (-2) (by decide))).add (d.boundpiecef2_m13.lift (-2) (by decide)))) (u := piecef2_m1 z) (by ring)
+  d.mainf2.relax (-1) (by decide) ((((d.boundpiecef2_m2.lift (-1 - 1) (by decide)).add (d.boundpiecef2_m3.lift (-1 - 1) (by decide))).add (d.boundpiecef2_m5.lift (-1 - 1) (by decide))).add
+    ((((d.boundpiecef2_m7.lift (-1 - 1) (by decide)).add (d.boundpiecef2_m8.lift (-1 - 1) (by decide))).add (d.boundpiecef2_m9.lift (-1 - 1) (by decide))).add (d.boundpiecef2_m13.lift (-1 - 1) (by decide)))) (u := piecef2_m1 z) (by ring)
 
 end Survey
 

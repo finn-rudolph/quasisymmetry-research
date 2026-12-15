@@ -56,7 +56,7 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpieceN20_0 :
     Weight z s J (0) (pieceN20_0 z) := by
   rw [← d.eq_termsN20_0]
-  exact ((((((((d.wC ((1/2))).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.wt0).add ((((d.wC ((2))).mul d.wr).mul d.wt0).mul d.boundpieceW11_2)).add (d.wC ((-1))))
+  exact (((((((((d.wC ((1/2))).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.wt0).lift (0) (by decide)).add (((((d.wC ((2))).mul d.wr).mul d.wt0).mul d.boundpieceW11_2).lift (0) (by decide))).add ((d.wC ((-1))).lift (0) (by decide)))
 
 def termsN20_m2 (z : Jet F) : F := (algebraMap ℝ F ((-1) * z.c.I) * z.K * z.r * z.r * z.adjust + algebraMap ℝ F ((1/2) * z.c.P) * z.X * z.X)
 
@@ -71,7 +71,7 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpieceN20_m2 :
     Weight z s J (-2) (pieceN20_m2 z) := by
   rw [← d.eq_termsN20_m2]
-  exact ((((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).add (((d.wC ((1/2) * z.c.P)).mul d.wX).mul d.wX))
+  exact (((((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).lift (-2) (by decide)).add ((((d.wC ((1/2) * z.c.P)).mul d.wX).mul d.wX).lift (-2) (by decide)))
 
 def termsN20_m4 (z : Jet F) : F := algebraMap ℝ F ((1/2) * z.c.I ^ 2) * z.K * z.r * z.r
 
@@ -86,7 +86,7 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpieceN20_m4 :
     Weight z s J (-4) (pieceN20_m4 z) := by
   rw [← d.eq_termsN20_m4]
-  exact ((((d.wC ((1/2) * z.c.I ^ 2)).mul d.wK).mul d.wr).mul d.wr)
+  exact (((((d.wC ((1/2) * z.c.I ^ 2)).mul d.wK).mul d.wr).mul d.wr).lift (-4) (by decide))
 
 def termsN20_m6 (z : Jet F) : F := ((algebraMap ℝ F ((1/2)) * z.K * z.r * z.r * z.r * z.adjust + algebraMap ℝ F ((1/2)) * z.r * z.p * z.p) +
     (algebraMap ℝ F ((2)) * z.r * z.adjust * pieceW11_m4 z + algebraMap ℝ F ((2)) * z.X * pieceW20_m5 z + algebraMap ℝ F ((-1)) * z.D (pieceW20_m5 z)))
@@ -102,8 +102,8 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpieceN20_m6 :
     Weight z s J (-6) (pieceN20_m6 z) := by
   rw [← d.eq_termsN20_m6]
-  exact ((((((((d.wC ((1/2))).mul d.wK).mul d.wr).mul d.wr).mul d.wr).mul d.wt0).add ((((d.wC ((1/2))).mul d.wr).mul d.wp0).mul d.wp0)).add
-    ((((((d.wC ((2))).mul d.wr).mul d.wt0).mul d.boundpieceW11_m4).add (((d.wC ((2))).mul d.wX).mul d.boundpieceW20_m5)).add ((d.wC ((-1))).mul (d.boundpieceW20_m5.diff d))))
+  exact (((((((((d.wC ((1/2))).mul d.wK).mul d.wr).mul d.wr).mul d.wr).mul d.wt0).lift (-6) (by decide)).add (((((d.wC ((1/2))).mul d.wr).mul d.wp0).mul d.wp0).lift (-6) (by decide))).add
+    (((((((d.wC ((2))).mul d.wr).mul d.wt0).mul d.boundpieceW11_m4).lift (-6) (by decide)).add ((((d.wC ((2))).mul d.wX).mul d.boundpieceW20_m5).lift (-6) (by decide))).add (((d.wC ((-1))).mul (d.boundpieceW20_m5.diff d)).lift (-6) (by decide))))
 
 def termsN20_m8 (z : Jet F) : F := algebraMap ℝ F ((-1/2) * z.c.I) * z.K * z.r * z.r * z.r
 
@@ -118,7 +118,7 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpieceN20_m8 :
     Weight z s J (-8) (pieceN20_m8 z) := by
   rw [← d.eq_termsN20_m8]
-  exact (((((d.wC ((-1/2) * z.c.I)).mul d.wK).mul d.wr).mul d.wr).mul d.wr)
+  exact ((((((d.wC ((-1/2) * z.c.I)).mul d.wK).mul d.wr).mul d.wr).mul d.wr).lift (-8) (by decide))
 
 def termsN20_m12 (z : Jet F) : F := algebraMap ℝ F ((1/8)) * z.K * z.r * z.r * z.r * z.r
 
@@ -133,17 +133,17 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpieceN20_m12 :
     Weight z s J (-12) (pieceN20_m12 z) := by
   rw [← d.eq_termsN20_m12]
-  exact ((((((d.wC ((1/8))).mul d.wK).mul d.wr).mul d.wr).mul d.wr).mul d.wr)
+  exact (((((((d.wC ((1/8))).mul d.wK).mul d.wr).mul d.wr).mul d.wr).mul d.wr).lift (-12) (by decide))
 
 set_option maxRecDepth 16384 in
 set_option maxHeartbeats 5000000 in -- collect retained products by weight and estimate the original recurrence
 theorem mainN20 :
     Trim z s J (-12) z.N20 (((pieceN20_0 z + pieceN20_m2 z + pieceN20_m4 z) +
     (pieceN20_m6 z + pieceN20_m8 z + pieceN20_m12 z))) := by
-  have p := ((((((((((d.wr.keep (-4)).left d.wr).left d.wr).left d.wr).left d.wK).left (d.wC ((1/8)))).add (((((d.wr.keep (-8)).left d.wr).left d.wr).left d.wK).left (d.wC ((-1/2) * z.c.I)))).add ((((((d.wt0.keep (-4)).left d.wr).left d.wr).left d.wr).left d.wK).left (d.wC ((1/2))))).add
-    ((((((d.wr.keep (-12)).left d.wr).left d.wK).left (d.wC ((1/2) * z.c.I ^ 2))).add (((((d.wt0.keep (-8)).left d.wr).left d.wr).left d.wK).left (d.wC ((-1) * z.c.I)))).add ((((((d.wt0.keep (-10)).left d.wt0).left d.wr).left d.wr).left d.wK).left (d.wC ((1/2)))))).add
-    (((((((d.wp0.keep (-7)).left d.wp0).left d.wr).left (d.wC ((1/2)))).add (((d.trimW11_m10.left d.wt0).left d.wr).left (d.wC ((2))))).add (((d.wX.keep (-11)).left d.wX).left (d.wC ((1/2) * z.c.P)))).add
-    ((((d.trimW20_m11.left d.wX).left (d.wC ((2)))).add (d.trimDW20_m12.left (d.wC ((-1))))).add ((d.wC ((-1))).keep (-12)))))
+  have p := (((((((((((d.wr.keep (-4)).left d.wr).left d.wr).left d.wr).left d.wK).left (d.wC ((1/8)))).weaken (-12) (by decide)).add ((((((d.wr.keep (-8)).left d.wr).left d.wr).left d.wK).left (d.wC ((-1/2) * z.c.I))).weaken (-12) (by decide))).add (((((((d.wt0.keep (-4)).left d.wr).left d.wr).left d.wr).left d.wK).left (d.wC ((1/2)))).weaken (-12) (by decide))).add
+    (((((((d.wr.keep (-12)).left d.wr).left d.wK).left (d.wC ((1/2) * z.c.I ^ 2))).weaken (-12) (by decide)).add ((((((d.wt0.keep (-8)).left d.wr).left d.wr).left d.wK).left (d.wC ((-1) * z.c.I))).weaken (-12) (by decide))).add (((((((d.wt0.keep (-10)).left d.wt0).left d.wr).left d.wr).left d.wK).left (d.wC ((1/2)))).weaken (-12) (by decide)))).add
+    ((((((((d.wp0.keep (-7)).left d.wp0).left d.wr).left (d.wC ((1/2)))).weaken (-12) (by decide)).add ((((d.trimW11_m10.left d.wt0).left d.wr).left (d.wC ((2)))).weaken (-12) (by decide))).add ((((d.wX.keep (-11)).left d.wX).left (d.wC ((1/2) * z.c.P))).weaken (-12) (by decide))).add
+    (((((d.trimW20_m11.left d.wX).left (d.wC ((2)))).weaken (-12) (by decide)).add ((d.trimDW20_m12.left (d.wC ((-1)))).weaken (-12) (by decide))).add (((d.wC ((-1))).keep (-12)).weaken (-12) (by decide)))))
   apply p.change
   · simp only [Jet.N20,d.h4,d.h5,d.reassemble,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero]
     all_goals ring
@@ -160,41 +160,41 @@ theorem wN20 : Weight z s J (0) z.N20 :=
 
 theorem trimDN20_m7 : Trim z s J (-7) (z.D (z.N20)) ((z.D (pieceN20_0 z) + z.D (pieceN20_m2 z) + z.D (pieceN20_m4 z) + z.D (pieceN20_m6 z))) :=
   by
-  have t := (d.mainN20.relax (-6) (by decide) ((d.boundpieceN20_m8.lift (-7) (by decide)).add (d.boundpieceN20_m12.lift (-7) (by decide))) (u := (pieceN20_0 z + pieceN20_m2 z + pieceN20_m4 z + pieceN20_m6 z)) (by ring)).diff d
-  simpa only [d.data.flow.der.add] using t
+  have t := (d.mainN20.relax (-6) (by decide) ((d.boundpieceN20_m8.lift (-6 - 1) (by decide)).add (d.boundpieceN20_m12.lift (-6 - 1) (by decide))) (u := (pieceN20_0 z + pieceN20_m2 z + pieceN20_m4 z + pieceN20_m6 z)) (by ring)).diff d
+  simpa only [d.data.flow.der.add] using t.weaken (-7) (by decide)
 
 theorem trimDN20_m5 : Trim z s J (-5) (z.D (z.N20)) ((z.D (pieceN20_0 z) + z.D (pieceN20_m2 z) + z.D (pieceN20_m4 z))) :=
   by
-  have t := (d.mainN20.relax (-4) (by decide) (((d.boundpieceN20_m6.lift (-5) (by decide)).add (d.boundpieceN20_m8.lift (-5) (by decide))).add (d.boundpieceN20_m12.lift (-5) (by decide))) (u := (pieceN20_0 z + pieceN20_m2 z + pieceN20_m4 z)) (by ring)).diff d
-  simpa only [d.data.flow.der.add] using t
+  have t := (d.mainN20.relax (-4) (by decide) (((d.boundpieceN20_m6.lift (-4 - 1) (by decide)).add (d.boundpieceN20_m8.lift (-4 - 1) (by decide))).add (d.boundpieceN20_m12.lift (-4 - 1) (by decide))) (u := (pieceN20_0 z + pieceN20_m2 z + pieceN20_m4 z)) (by ring)).diff d
+  simpa only [d.data.flow.der.add] using t.weaken (-5) (by decide)
 
 theorem trimDN20_m3 : Trim z s J (-3) (z.D (z.N20)) ((z.D (pieceN20_0 z) + z.D (pieceN20_m2 z))) :=
   by
-  have t := (d.mainN20.relax (-2) (by decide) ((((d.boundpieceN20_m4.lift (-3) (by decide)).add (d.boundpieceN20_m6.lift (-3) (by decide))).add (d.boundpieceN20_m8.lift (-3) (by decide))).add (d.boundpieceN20_m12.lift (-3) (by decide))) (u := (pieceN20_0 z + pieceN20_m2 z)) (by ring)).diff d
-  simpa only [d.data.flow.der.add] using t
+  have t := (d.mainN20.relax (-2) (by decide) ((((d.boundpieceN20_m4.lift (-2 - 1) (by decide)).add (d.boundpieceN20_m6.lift (-2 - 1) (by decide))).add (d.boundpieceN20_m8.lift (-2 - 1) (by decide))).add (d.boundpieceN20_m12.lift (-2 - 1) (by decide))) (u := (pieceN20_0 z + pieceN20_m2 z)) (by ring)).diff d
+  simpa only [d.data.flow.der.add] using t.weaken (-3) (by decide)
 
 theorem trimDN20_m1 : Trim z s J (-1) (z.D (z.N20)) (z.D (pieceN20_0 z)) :=
   by
-  have t := (d.mainN20.relax (0) (by decide) (((d.boundpieceN20_m2.lift (-1) (by decide)).add (d.boundpieceN20_m4.lift (-1) (by decide))).add
-    (((d.boundpieceN20_m6.lift (-1) (by decide)).add (d.boundpieceN20_m8.lift (-1) (by decide))).add (d.boundpieceN20_m12.lift (-1) (by decide)))) (u := pieceN20_0 z) (by ring)).diff d
-  simpa only [d.data.flow.der.add] using t
+  have t := (d.mainN20.relax (0) (by decide) (((d.boundpieceN20_m2.lift (0 - 1) (by decide)).add (d.boundpieceN20_m4.lift (0 - 1) (by decide))).add
+    (((d.boundpieceN20_m6.lift (0 - 1) (by decide)).add (d.boundpieceN20_m8.lift (0 - 1) (by decide))).add (d.boundpieceN20_m12.lift (0 - 1) (by decide)))) (u := pieceN20_0 z) (by ring)).diff d
+  simpa only [d.data.flow.der.add] using t.weaken (-1) (by decide)
 
 theorem trimN20_m12 : Trim z s J (-12) (z.N20) (((pieceN20_0 z + pieceN20_m2 z + pieceN20_m4 z) +
     (pieceN20_m6 z + pieceN20_m8 z + pieceN20_m12 z))) :=
   d.mainN20
 
 theorem trimN20_m6 : Trim z s J (-6) (z.N20) ((pieceN20_0 z + pieceN20_m2 z + pieceN20_m4 z + pieceN20_m6 z)) :=
-  d.mainN20.relax (-6) (by decide) ((d.boundpieceN20_m8.lift (-7) (by decide)).add (d.boundpieceN20_m12.lift (-7) (by decide))) (u := (pieceN20_0 z + pieceN20_m2 z + pieceN20_m4 z + pieceN20_m6 z)) (by ring)
+  d.mainN20.relax (-6) (by decide) ((d.boundpieceN20_m8.lift (-6 - 1) (by decide)).add (d.boundpieceN20_m12.lift (-6 - 1) (by decide))) (u := (pieceN20_0 z + pieceN20_m2 z + pieceN20_m4 z + pieceN20_m6 z)) (by ring)
 
 theorem trimN20_m4 : Trim z s J (-4) (z.N20) ((pieceN20_0 z + pieceN20_m2 z + pieceN20_m4 z)) :=
-  d.mainN20.relax (-4) (by decide) (((d.boundpieceN20_m6.lift (-5) (by decide)).add (d.boundpieceN20_m8.lift (-5) (by decide))).add (d.boundpieceN20_m12.lift (-5) (by decide))) (u := (pieceN20_0 z + pieceN20_m2 z + pieceN20_m4 z)) (by ring)
+  d.mainN20.relax (-4) (by decide) (((d.boundpieceN20_m6.lift (-4 - 1) (by decide)).add (d.boundpieceN20_m8.lift (-4 - 1) (by decide))).add (d.boundpieceN20_m12.lift (-4 - 1) (by decide))) (u := (pieceN20_0 z + pieceN20_m2 z + pieceN20_m4 z)) (by ring)
 
 theorem trimN20_m2 : Trim z s J (-2) (z.N20) ((pieceN20_0 z + pieceN20_m2 z)) :=
-  d.mainN20.relax (-2) (by decide) ((((d.boundpieceN20_m4.lift (-3) (by decide)).add (d.boundpieceN20_m6.lift (-3) (by decide))).add (d.boundpieceN20_m8.lift (-3) (by decide))).add (d.boundpieceN20_m12.lift (-3) (by decide))) (u := (pieceN20_0 z + pieceN20_m2 z)) (by ring)
+  d.mainN20.relax (-2) (by decide) ((((d.boundpieceN20_m4.lift (-2 - 1) (by decide)).add (d.boundpieceN20_m6.lift (-2 - 1) (by decide))).add (d.boundpieceN20_m8.lift (-2 - 1) (by decide))).add (d.boundpieceN20_m12.lift (-2 - 1) (by decide))) (u := (pieceN20_0 z + pieceN20_m2 z)) (by ring)
 
 theorem trimN20_0 : Trim z s J (0) (z.N20) (pieceN20_0 z) :=
-  d.mainN20.relax (0) (by decide) (((d.boundpieceN20_m2.lift (-1) (by decide)).add (d.boundpieceN20_m4.lift (-1) (by decide))).add
-    (((d.boundpieceN20_m6.lift (-1) (by decide)).add (d.boundpieceN20_m8.lift (-1) (by decide))).add (d.boundpieceN20_m12.lift (-1) (by decide)))) (u := pieceN20_0 z) (by ring)
+  d.mainN20.relax (0) (by decide) (((d.boundpieceN20_m2.lift (0 - 1) (by decide)).add (d.boundpieceN20_m4.lift (0 - 1) (by decide))).add
+    (((d.boundpieceN20_m6.lift (0 - 1) (by decide)).add (d.boundpieceN20_m8.lift (0 - 1) (by decide))).add (d.boundpieceN20_m12.lift (0 - 1) (by decide)))) (u := pieceN20_0 z) (by ring)
 
 end Survey
 

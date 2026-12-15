@@ -50,7 +50,7 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpieceN11_1 :
     Weight z s J (1) (pieceN11_1 z) := by
   rw [← d.eq_termsN11_1]
-  exact (((((d.wC ((4))).mul d.wr).mul d.wt0).mul d.boundpieceW02_3).add ((d.wC ((-1))).mul (d.boundpieceW11_2.diff d)))
+  exact ((((((d.wC ((4))).mul d.wr).mul d.wt0).mul d.boundpieceW02_3).lift (1) (by decide)).add (((d.wC ((-1))).mul (d.boundpieceW11_2.diff d)).lift (1) (by decide)))
 
 def termsN11_m1 (z : Jet F) : F := (algebraMap ℝ F ((2) * z.c.I) * z.K * z.r * z.p + algebraMap ℝ F (z.c.P) * z.X)
 
@@ -65,7 +65,7 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpieceN11_m1 :
     Weight z s J (-1) (pieceN11_m1 z) := by
   rw [← d.eq_termsN11_m1]
-  exact (((((d.wC ((2) * z.c.I)).mul d.wK).mul d.wr).mul d.wp0).add ((d.wC (z.c.P)).mul d.wX))
+  exact ((((((d.wC ((2) * z.c.I)).mul d.wK).mul d.wr).mul d.wp0).lift (-1) (by decide)).add (((d.wC (z.c.P)).mul d.wX).lift (-1) (by decide)))
 
 def termsN11_m5 (z : Jet F) : F := (algebraMap ℝ F ((-1)) * z.K * z.r * z.r * z.p + algebraMap ℝ F ((1)) * z.r * z.p + algebraMap ℝ F ((2)) * pieceW20_m5 z + algebraMap ℝ F ((-1)) * z.D (pieceW11_m4 z))
 
@@ -80,14 +80,14 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpieceN11_m5 :
     Weight z s J (-5) (pieceN11_m5 z) := by
   rw [← d.eq_termsN11_m5]
-  exact ((((((((d.wC ((-1))).mul d.wK).mul d.wr).mul d.wr).mul d.wp0).add (((d.wC ((1))).mul d.wr).mul d.wp0)).add ((d.wC ((2))).mul d.boundpieceW20_m5)).add ((d.wC ((-1))).mul (d.boundpieceW11_m4.diff d)))
+  exact (((((((((d.wC ((-1))).mul d.wK).mul d.wr).mul d.wr).mul d.wp0).lift (-5) (by decide)).add ((((d.wC ((1))).mul d.wr).mul d.wp0).lift (-5) (by decide))).add (((d.wC ((2))).mul d.boundpieceW20_m5).lift (-5) (by decide))).add (((d.wC ((-1))).mul (d.boundpieceW11_m4.diff d)).lift (-5) (by decide)))
 
 set_option maxRecDepth 16384 in
 set_option maxHeartbeats 4000000 in -- collect retained products by weight and estimate the original recurrence
 theorem mainN11 :
     Trim z s J (-11) z.N11 ((pieceN11_1 z + pieceN11_m1 z + pieceN11_m5 z)) := by
-  have p := ((((((((d.wp0.keep (-7)).left d.wr).left d.wr).left d.wK).left (d.wC ((-1)))).add ((((d.wp0.keep (-11)).left d.wr).left d.wK).left (d.wC ((2) * z.c.I)))).add (((d.wp0.keep (-7)).left d.wr).left (d.wC ((1))))).add
-    ((((((d.trimW02_m9.left d.wt0).left d.wr).left (d.wC ((4)))).add ((d.wX.keep (-11)).left (d.wC (z.c.P)))).add (d.trimW20_m11.left (d.wC ((2))))).add (d.trimDW11_m11.left (d.wC ((-1))))))
+  have p := (((((((((d.wp0.keep (-7)).left d.wr).left d.wr).left d.wK).left (d.wC ((-1)))).weaken (-11) (by decide)).add (((((d.wp0.keep (-11)).left d.wr).left d.wK).left (d.wC ((2) * z.c.I))).weaken (-11) (by decide))).add ((((d.wp0.keep (-7)).left d.wr).left (d.wC ((1)))).weaken (-11) (by decide))).add
+    (((((((d.trimW02_m9.left d.wt0).left d.wr).left (d.wC ((4)))).weaken (-11) (by decide)).add (((d.wX.keep (-11)).left (d.wC (z.c.P))).weaken (-11) (by decide))).add ((d.trimW20_m11.left (d.wC ((2)))).weaken (-11) (by decide))).add ((d.trimDW11_m11.left (d.wC ((-1)))).weaken (-11) (by decide))))
   apply p.change
   · simp only [Jet.N11,d.h4,d.h5,d.reassemble,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero]
     all_goals ring
@@ -102,8 +102,8 @@ theorem wN11 : Weight z s J (1) z.N11 :=
 
 theorem trimDN11_0 : Trim z s J (0) (z.D (z.N11)) (z.D (pieceN11_1 z)) :=
   by
-  have t := (d.mainN11.relax (1) (by decide) ((d.boundpieceN11_m1.lift (0) (by decide)).add (d.boundpieceN11_m5.lift (0) (by decide))) (u := pieceN11_1 z) (by ring)).diff d
-  simpa only [d.data.flow.der.add] using t
+  have t := (d.mainN11.relax (1) (by decide) ((d.boundpieceN11_m1.lift (1 - 1) (by decide)).add (d.boundpieceN11_m5.lift (1 - 1) (by decide))) (u := pieceN11_1 z) (by ring)).diff d
+  simpa only [d.data.flow.der.add] using t.weaken (0) (by decide)
 
 theorem trimN11_m11 : Trim z s J (-11) (z.N11) ((pieceN11_1 z + pieceN11_m1 z + pieceN11_m5 z)) :=
   d.mainN11
@@ -115,13 +115,13 @@ theorem trimN11_m5 : Trim z s J (-5) (z.N11) ((pieceN11_1 z + pieceN11_m1 z + pi
   d.mainN11.weaken (-5) (by decide)
 
 theorem trimN11_m3 : Trim z s J (-3) (z.N11) ((pieceN11_1 z + pieceN11_m1 z)) :=
-  d.mainN11.relax (-3) (by decide) (d.boundpieceN11_m5.lift (-4) (by decide)) (u := (pieceN11_1 z + pieceN11_m1 z)) (by ring)
+  d.mainN11.relax (-3) (by decide) (d.boundpieceN11_m5.lift (-3 - 1) (by decide)) (u := (pieceN11_1 z + pieceN11_m1 z)) (by ring)
 
 theorem trimN11_m1 : Trim z s J (-1) (z.N11) ((pieceN11_1 z + pieceN11_m1 z)) :=
-  d.mainN11.relax (-1) (by decide) (d.boundpieceN11_m5.lift (-2) (by decide)) (u := (pieceN11_1 z + pieceN11_m1 z)) (by ring)
+  d.mainN11.relax (-1) (by decide) (d.boundpieceN11_m5.lift (-1 - 1) (by decide)) (u := (pieceN11_1 z + pieceN11_m1 z)) (by ring)
 
 theorem trimN11_1 : Trim z s J (1) (z.N11) (pieceN11_1 z) :=
-  d.mainN11.relax (1) (by decide) ((d.boundpieceN11_m1.lift (0) (by decide)).add (d.boundpieceN11_m5.lift (0) (by decide))) (u := pieceN11_1 z) (by ring)
+  d.mainN11.relax (1) (by decide) ((d.boundpieceN11_m1.lift (1 - 1) (by decide)).add (d.boundpieceN11_m5.lift (1 - 1) (by decide))) (u := pieceN11_1 z) (by ring)
 
 end Survey
 

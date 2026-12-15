@@ -148,11 +148,11 @@ def trim(tags,c):
     call='d.'+cutname(k,low)
     if not rest:return call
     opts=[j for j in levels(k) if j>=low]
-    blocks=['('+trim(rest,c-j)+'.left '+hpart(k,j)+')' for j in opts]
-    return '('+call+'.expand '+mul([wt(n) for n in rest])+' '+fold(blocks,lambda a,b:'(Trim.split '+a+' '+b+')')+')'
+    blocks=['(('+trim(rest,c-j)+'.left '+hpart(k,j)+').weaken ('+str(c)+') (by decide))' for j in opts]
+    return '('+call+'.expandAt '+mul([wt(n) for n in rest])+' ('+str(c)+') (by decide) '+fold(blocks,lambda a,b:'(Trim.split '+a+' '+b+')')+')'
 proofs={}
 for k in req:
-    proofs[k]=add([trim([v]+n,req[k]) for m,c in rs[k].terms() for v,n in [mixterm(m,c)]])
+    proofs[k]=add(['('+trim([v]+n,req[k])+'.weaken ('+str(req[k])+') (by decide))' for m,c in rs[k].terms() for v,n in [mixterm(m,c)]])
 
 def getdefs():
     defs=defaultdict(list)
@@ -223,7 +223,7 @@ set_option maxRecDepth 16384 in
             s+=f"""{beat(max(2,len(pr[j])//12),'propagate bounds for the retained homogeneous products')}theorem bound{t} :
     Weight z s J ({j}) ({t} z) := by
   rw [← d.eq_{n}]
-  exact {add(pr[j])}
+  exact {add(['('+b+'.lift ('+str(j)+') (by decide))' for b in pr[j]])}
 
 """
     inp0=ssum([tag(j)+' z' for j in sorted(inp,reverse=True)])
@@ -260,13 +260,13 @@ set_option maxRecDepth 16384 in
             out=ssum([epart(n,j-flag) for j in remain])
             h='d.main'+k
             if extra:
-                proof=add(['('+hpart(k,j)+'.lift ('+str(low-1)+') (by decide))' for j in extra])
+                proof=add(['('+hpart(k,j)+'.lift ('+str(low)+' - 1) (by decide))' for j in extra])
                 h+=' .relax ('+str(low)+') (by decide) '+proof+' (u := '+ssum([epart(k,j) for j in remain])+') (by ring)'
             elif low!=req[k]:
                 h+=' .weaken ('+str(low)+') (by decide)'
             h=h.replace(' .','.')
             if flag:
-                code='by\n  have t := ('+h+').diff d\n  simpa only [d.data.flow.der.add] using t'
+                code='by\n  have t := ('+h+').diff d\n  simpa only [d.data.flow.der.add] using t.weaken ('+str(c)+') (by decide)'
             else:code=h
             s+=f"""theorem {cutname(n,c)} : Trim z s J ({c}) ({smooth(n)}) ({out}) :=
   {code}

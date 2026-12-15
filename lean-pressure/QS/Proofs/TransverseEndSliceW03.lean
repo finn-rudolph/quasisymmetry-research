@@ -55,7 +55,7 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpieceW03_10 :
     Weight z s J (10) (pieceW03_10 z) := by
   rw [← d.eq_termsW03_10]
-  exact (((((d.wC ((-1/3))).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpieceN02_8)
+  exact ((((((d.wC ((-1/3))).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpieceN02_8).lift (10) (by decide))
 
 def termsW03_8 (z : Jet F) : F := (algebraMap ℝ F ((-1/3) * z.c.I) * z.K * z.r * pieceN02_8 z + algebraMap ℝ F ((-1/3)) * z.K * z.r * z.adjust * pieceN02_6 z)
 
@@ -70,7 +70,7 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpieceW03_8 :
     Weight z s J (8) (pieceW03_8 z) := by
   rw [← d.eq_termsW03_8]
-  exact (((((d.wC ((-1/3) * z.c.I)).mul d.wK).mul d.wr).mul d.boundpieceN02_8).add (((((d.wC ((-1/3))).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpieceN02_6))
+  exact ((((((d.wC ((-1/3) * z.c.I)).mul d.wK).mul d.wr).mul d.boundpieceN02_8).lift (8) (by decide)).add ((((((d.wC ((-1/3))).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpieceN02_6).lift (8) (by decide)))
 
 def termsW03_6 (z : Jet F) : F := (algebraMap ℝ F ((-1/3) * z.c.I) * z.K * z.r * pieceN02_6 z + algebraMap ℝ F ((-1/3)) * z.K * z.r * z.adjust * pieceN02_4 z)
 
@@ -85,7 +85,7 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpieceW03_6 :
     Weight z s J (6) (pieceW03_6 z) := by
   rw [← d.eq_termsW03_6]
-  exact (((((d.wC ((-1/3) * z.c.I)).mul d.wK).mul d.wr).mul d.boundpieceN02_6).add (((((d.wC ((-1/3))).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpieceN02_4))
+  exact ((((((d.wC ((-1/3) * z.c.I)).mul d.wK).mul d.wr).mul d.boundpieceN02_6).lift (6) (by decide)).add ((((((d.wC ((-1/3))).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpieceN02_4).lift (6) (by decide)))
 
 def termsW03_4 (z : Jet F) : F := ((algebraMap ℝ F ((1/6)) * z.K * z.r * z.r * pieceN02_8 z + algebraMap ℝ F ((-1/3) * z.c.I) * z.K * z.r * pieceN02_4 z + algebraMap ℝ F ((-1/3)) * z.K * z.r * z.adjust * pieceN02_2 z + algebraMap ℝ F ((-1/3)) * z.K * z.X * pieceL02_1 z) +
     ((algebraMap ℝ F ((1/6) * z.c.e) * z.K + algebraMap ℝ F ((-1)) * z.K * z.p * pieceL02_1 z) +
@@ -103,18 +103,18 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpieceW03_4 :
     Weight z s J (4) (pieceW03_4 z) := by
   rw [← d.eq_termsW03_4]
-  exact (((((((((d.wC ((1/6))).mul d.wK).mul d.wr).mul d.wr).mul d.boundpieceN02_8).add ((((d.wC ((-1/3) * z.c.I)).mul d.wK).mul d.wr).mul d.boundpieceN02_4)).add (((((d.wC ((-1/3))).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpieceN02_2)).add ((((d.wC ((-1/3))).mul d.wK).mul d.wX).mul d.boundpieceL02_1)).add
-    ((((d.wC ((1/6) * z.c.e)).mul d.wK).add ((((d.wC ((-1))).mul d.wK).mul d.wp0).mul d.boundpieceL02_1)).add
-    (((((d.wC ((1/3))).mul d.wK).mul d.boundpieceL11_0).add (((d.wC ((-1/3))).mul d.wK).mul (d.boundpieceL02_1.diff d))).add (((d.wC ((-2/3))).mul d.wr).mul d.boundpieceN02_8))))
+  exact ((((((((((d.wC ((1/6))).mul d.wK).mul d.wr).mul d.wr).mul d.boundpieceN02_8).lift (4) (by decide)).add (((((d.wC ((-1/3) * z.c.I)).mul d.wK).mul d.wr).mul d.boundpieceN02_4).lift (4) (by decide))).add ((((((d.wC ((-1/3))).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpieceN02_2).lift (4) (by decide))).add (((((d.wC ((-1/3))).mul d.wK).mul d.wX).mul d.boundpieceL02_1).lift (4) (by decide))).add
+    (((((d.wC ((1/6) * z.c.e)).mul d.wK).lift (4) (by decide)).add (((((d.wC ((-1))).mul d.wK).mul d.wp0).mul d.boundpieceL02_1).lift (4) (by decide))).add
+    ((((((d.wC ((1/3))).mul d.wK).mul d.boundpieceL11_0).lift (4) (by decide)).add ((((d.wC ((-1/3))).mul d.wK).mul (d.boundpieceL02_1.diff d)).lift (4) (by decide))).add ((((d.wC ((-2/3))).mul d.wr).mul d.boundpieceN02_8).lift (4) (by decide)))))
 
 set_option maxRecDepth 16384 in
 set_option maxHeartbeats 5000000 in -- collect retained products by weight and estimate the original recurrence
 theorem mainW03 :
     Trim z s J (4) z.W03 ((pieceW03_10 z + pieceW03_8 z + pieceW03_6 z + pieceW03_4 z)) := by
-  have p := (((((((d.trimN02_8.left d.wr).left d.wr).left d.wK).left (d.wC ((1/6)))).add (((d.trimN02_4.left d.wr).left d.wK).left (d.wC ((-1/3) * z.c.I)))).add
-    ((((((d.trimN02_2.left d.wt0).left d.wr).left d.wK).left (d.wC ((-1/3)))).add ((((d.wC ((1/6) * z.c.j)).mul d.wK).mul d.wX).drop (4) (by decide))).add (((d.trimL02_1.left d.wX).left d.wK).left (d.wC ((-1/3)))))).add
-    ((((d.wK.keep (4)).left (d.wC ((1/6) * z.c.e))).add (((d.trimL02_1.left d.wp0).left d.wK).left (d.wC ((-1))))).add
-    ((((d.trimL11_0.left d.wK).left (d.wC ((1/3)))).add ((d.trimDL02_0.left d.wK).left (d.wC ((-1/3))))).add ((d.trimN02_8.left d.wr).left (d.wC ((-2/3)))))))
+  have p := ((((((((d.trimN02_8.left d.wr).left d.wr).left d.wK).left (d.wC ((1/6)))).weaken (4) (by decide)).add ((((d.trimN02_4.left d.wr).left d.wK).left (d.wC ((-1/3) * z.c.I))).weaken (4) (by decide))).add
+    (((((((d.trimN02_2.left d.wt0).left d.wr).left d.wK).left (d.wC ((-1/3)))).weaken (4) (by decide)).add (((((d.wC ((1/6) * z.c.j)).mul d.wK).mul d.wX).drop (4) (by decide)).weaken (4) (by decide))).add ((((d.trimL02_1.left d.wX).left d.wK).left (d.wC ((-1/3)))).weaken (4) (by decide)))).add
+    (((((d.wK.keep (4)).left (d.wC ((1/6) * z.c.e))).weaken (4) (by decide)).add ((((d.trimL02_1.left d.wp0).left d.wK).left (d.wC ((-1)))).weaken (4) (by decide))).add
+    (((((d.trimL11_0.left d.wK).left (d.wC ((1/3)))).weaken (4) (by decide)).add (((d.trimDL02_0.left d.wK).left (d.wC ((-1/3)))).weaken (4) (by decide))).add (((d.trimN02_8.left d.wr).left (d.wC ((-2/3)))).weaken (4) (by decide)))))
   apply p.change
   · simp only [Jet.W03,d.h4,d.h5,d.reassemble,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero]
     all_goals ring
@@ -130,24 +130,24 @@ theorem wW03 : Weight z s J (10) z.W03 :=
 theorem trimDW03_3 : Trim z s J (3) (z.D (z.W03)) ((z.D (pieceW03_10 z) + z.D (pieceW03_8 z) + z.D (pieceW03_6 z) + z.D (pieceW03_4 z))) :=
   by
   have t := (d.mainW03).diff d
-  simpa only [d.data.flow.der.add] using t
+  simpa only [d.data.flow.der.add] using t.weaken (3) (by decide)
 
 theorem trimDW03_9 : Trim z s J (9) (z.D (z.W03)) (z.D (pieceW03_10 z)) :=
   by
-  have t := (d.mainW03.relax (10) (by decide) (((d.boundpieceW03_8.lift (9) (by decide)).add (d.boundpieceW03_6.lift (9) (by decide))).add (d.boundpieceW03_4.lift (9) (by decide))) (u := pieceW03_10 z) (by ring)).diff d
-  simpa only [d.data.flow.der.add] using t
+  have t := (d.mainW03.relax (10) (by decide) (((d.boundpieceW03_8.lift (10 - 1) (by decide)).add (d.boundpieceW03_6.lift (10 - 1) (by decide))).add (d.boundpieceW03_4.lift (10 - 1) (by decide))) (u := pieceW03_10 z) (by ring)).diff d
+  simpa only [d.data.flow.der.add] using t.weaken (9) (by decide)
 
 theorem trimW03_4 : Trim z s J (4) (z.W03) ((pieceW03_10 z + pieceW03_8 z + pieceW03_6 z + pieceW03_4 z)) :=
   d.mainW03
 
 theorem trimW03_5 : Trim z s J (5) (z.W03) ((pieceW03_10 z + pieceW03_8 z + pieceW03_6 z)) :=
-  d.mainW03.relax (5) (by decide) (d.boundpieceW03_4.lift (4) (by decide)) (u := (pieceW03_10 z + pieceW03_8 z + pieceW03_6 z)) (by ring)
+  d.mainW03.relax (5) (by decide) (d.boundpieceW03_4.lift (5 - 1) (by decide)) (u := (pieceW03_10 z + pieceW03_8 z + pieceW03_6 z)) (by ring)
 
 theorem trimW03_6 : Trim z s J (6) (z.W03) ((pieceW03_10 z + pieceW03_8 z + pieceW03_6 z)) :=
-  d.mainW03.relax (6) (by decide) (d.boundpieceW03_4.lift (5) (by decide)) (u := (pieceW03_10 z + pieceW03_8 z + pieceW03_6 z)) (by ring)
+  d.mainW03.relax (6) (by decide) (d.boundpieceW03_4.lift (6 - 1) (by decide)) (u := (pieceW03_10 z + pieceW03_8 z + pieceW03_6 z)) (by ring)
 
 theorem trimW03_10 : Trim z s J (10) (z.W03) (pieceW03_10 z) :=
-  d.mainW03.relax (10) (by decide) (((d.boundpieceW03_8.lift (9) (by decide)).add (d.boundpieceW03_6.lift (9) (by decide))).add (d.boundpieceW03_4.lift (9) (by decide))) (u := pieceW03_10 z) (by ring)
+  d.mainW03.relax (10) (by decide) (((d.boundpieceW03_8.lift (10 - 1) (by decide)).add (d.boundpieceW03_6.lift (10 - 1) (by decide))).add (d.boundpieceW03_4.lift (10 - 1) (by decide))) (u := pieceW03_10 z) (by ring)
 
 end Survey
 

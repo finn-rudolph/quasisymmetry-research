@@ -48,7 +48,7 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpieceW11_2 :
     Weight z s J (2) (pieceW11_2 z) := by
   rw [← d.eq_termsW11_2]
-  exact ((((d.wC ((-1))).mul d.wK).mul d.wr).mul d.wt0)
+  exact (((((d.wC ((-1))).mul d.wK).mul d.wr).mul d.wt0).lift (2) (by decide))
 
 def termsW11_m4 (z : Jet F) : F := algebraMap ℝ F ((-1/2)) * z.r
 
@@ -63,13 +63,13 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpieceW11_m4 :
     Weight z s J (-4) (pieceW11_m4 z) := by
   rw [← d.eq_termsW11_m4]
-  exact ((d.wC ((-1/2))).mul d.wr)
+  exact (((d.wC ((-1/2))).mul d.wr).lift (-4) (by decide))
 
 set_option maxRecDepth 16384 in
 set_option maxHeartbeats 4000000 in -- collect retained products by weight and estimate the original recurrence
 theorem mainW11 :
     Trim z s J (-10) z.W11 ((pieceW11_2 z + pieceW11_m4 z)) := by
-  have p := (((((d.wt0.keep (-10)).left d.wr).left d.wK).left (d.wC ((-1)))).add ((d.wr.keep (-10)).left (d.wC ((-1/2)))))
+  have p := ((((((d.wt0.keep (-10)).left d.wr).left d.wK).left (d.wC ((-1)))).weaken (-10) (by decide)).add (((d.wr.keep (-10)).left (d.wC ((-1/2)))).weaken (-10) (by decide)))
   apply p.change
   · simp only [Jet.W11,d.h4,d.h5,d.reassemble,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero]
     all_goals ring
@@ -85,17 +85,17 @@ theorem wW11 : Weight z s J (2) z.W11 :=
 theorem trimDW11_m11 : Trim z s J (-11) (z.D (z.W11)) ((z.D (pieceW11_2 z) + z.D (pieceW11_m4 z))) :=
   by
   have t := (d.mainW11).diff d
-  simpa only [d.data.flow.der.add] using t
+  simpa only [d.data.flow.der.add] using t.weaken (-11) (by decide)
 
 theorem trimDW11_m5 : Trim z s J (-5) (z.D (z.W11)) ((z.D (pieceW11_2 z) + z.D (pieceW11_m4 z))) :=
   by
   have t := (d.mainW11.weaken (-4) (by decide)).diff d
-  simpa only [d.data.flow.der.add] using t
+  simpa only [d.data.flow.der.add] using t.weaken (-5) (by decide)
 
 theorem trimDW11_1 : Trim z s J (1) (z.D (z.W11)) (z.D (pieceW11_2 z)) :=
   by
-  have t := (d.mainW11.relax (2) (by decide) (d.boundpieceW11_m4.lift (1) (by decide)) (u := pieceW11_2 z) (by ring)).diff d
-  simpa only [d.data.flow.der.add] using t
+  have t := (d.mainW11.relax (2) (by decide) (d.boundpieceW11_m4.lift (2 - 1) (by decide)) (u := pieceW11_2 z) (by ring)).diff d
+  simpa only [d.data.flow.der.add] using t.weaken (1) (by decide)
 
 theorem trimW11_m10 : Trim z s J (-10) (z.W11) ((pieceW11_2 z + pieceW11_m4 z)) :=
   d.mainW11
@@ -104,13 +104,13 @@ theorem trimW11_m4 : Trim z s J (-4) (z.W11) ((pieceW11_2 z + pieceW11_m4 z)) :=
   d.mainW11.weaken (-4) (by decide)
 
 theorem trimW11_m3 : Trim z s J (-3) (z.W11) (pieceW11_2 z) :=
-  d.mainW11.relax (-3) (by decide) (d.boundpieceW11_m4.lift (-4) (by decide)) (u := pieceW11_2 z) (by ring)
+  d.mainW11.relax (-3) (by decide) (d.boundpieceW11_m4.lift (-3 - 1) (by decide)) (u := pieceW11_2 z) (by ring)
 
 theorem trimW11_m2 : Trim z s J (-2) (z.W11) (pieceW11_2 z) :=
-  d.mainW11.relax (-2) (by decide) (d.boundpieceW11_m4.lift (-3) (by decide)) (u := pieceW11_2 z) (by ring)
+  d.mainW11.relax (-2) (by decide) (d.boundpieceW11_m4.lift (-2 - 1) (by decide)) (u := pieceW11_2 z) (by ring)
 
 theorem trimW11_2 : Trim z s J (2) (z.W11) (pieceW11_2 z) :=
-  d.mainW11.relax (2) (by decide) (d.boundpieceW11_m4.lift (1) (by decide)) (u := pieceW11_2 z) (by ring)
+  d.mainW11.relax (2) (by decide) (d.boundpieceW11_m4.lift (2 - 1) (by decide)) (u := pieceW11_2 z) (by ring)
 
 end Survey
 

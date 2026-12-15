@@ -95,7 +95,7 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpieceN21_7 :
     Weight z s J (7) (pieceN21_7 z) := by
   rw [← d.eq_termsN21_7]
-  exact (((((((d.wC ((1))).mul d.wK).mul d.wK).mul d.wr).mul d.wt0).mul d.wt0).mul d.boundpiecef2_m1)
+  exact ((((((((d.wC ((1))).mul d.wK).mul d.wK).mul d.wr).mul d.wt0).mul d.wt0).mul d.boundpiecef2_m1).lift (7) (by decide))
 
 def termsN21_6 (z : Jet F) : F := algebraMap ℝ F ((1)) * z.K * z.K * z.r * z.adjust * z.adjust * piecef2_m2 z
 
@@ -110,7 +110,7 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpieceN21_6 :
     Weight z s J (6) (pieceN21_6 z) := by
   rw [← d.eq_termsN21_6]
-  exact (((((((d.wC ((1))).mul d.wK).mul d.wK).mul d.wr).mul d.wt0).mul d.wt0).mul d.boundpiecef2_m2)
+  exact ((((((((d.wC ((1))).mul d.wK).mul d.wK).mul d.wr).mul d.wt0).mul d.wt0).mul d.boundpiecef2_m2).lift (6) (by decide))
 
 def termsN21_5 (z : Jet F) : F := (algebraMap ℝ F ((2) * z.c.I) * z.K * z.K * z.r * z.adjust * piecef2_m1 z + algebraMap ℝ F ((1)) * z.K * z.K * z.r * z.adjust * z.adjust * piecef2_m3 z)
 
@@ -126,7 +126,7 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpieceN21_5 :
     Weight z s J (5) (pieceN21_5 z) := by
   rw [← d.eq_termsN21_5]
-  exact (((((((d.wC ((2) * z.c.I)).mul d.wK).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpiecef2_m1).add (((((((d.wC ((1))).mul d.wK).mul d.wK).mul d.wr).mul d.wt0).mul d.wt0).mul d.boundpiecef2_m3))
+  exact ((((((((d.wC ((2) * z.c.I)).mul d.wK).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpiecef2_m1).lift (5) (by decide)).add ((((((((d.wC ((1))).mul d.wK).mul d.wK).mul d.wr).mul d.wt0).mul d.wt0).mul d.boundpiecef2_m3).lift (5) (by decide)))
 
 def termsN21_4 (z : Jet F) : F := algebraMap ℝ F ((2) * z.c.I) * z.K * z.K * z.r * z.adjust * piecef2_m2 z
 
@@ -141,7 +141,7 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpieceN21_4 :
     Weight z s J (4) (pieceN21_4 z) := by
   rw [← d.eq_termsN21_4]
-  exact ((((((d.wC ((2) * z.c.I)).mul d.wK).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpiecef2_m2)
+  exact (((((((d.wC ((2) * z.c.I)).mul d.wK).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpiecef2_m2).lift (4) (by decide))
 
 def termsN21_3 (z : Jet F) : F := (algebraMap ℝ F (z.c.I ^ 2) * z.K * z.K * z.r * piecef2_m1 z + algebraMap ℝ F ((2) * z.c.I) * z.K * z.K * z.r * z.adjust * piecef2_m3 z + algebraMap ℝ F ((1)) * z.K * z.K * z.r * z.adjust * z.adjust * piecef2_m5 z)
 
@@ -157,7 +157,7 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpieceN21_3 :
     Weight z s J (3) (pieceN21_3 z) := by
   rw [← d.eq_termsN21_3]
-  exact (((((((d.wC (z.c.I ^ 2)).mul d.wK).mul d.wK).mul d.wr).mul d.boundpiecef2_m1).add ((((((d.wC ((2) * z.c.I)).mul d.wK).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpiecef2_m3)).add (((((((d.wC ((1))).mul d.wK).mul d.wK).mul d.wr).mul d.wt0).mul d.wt0).mul d.boundpiecef2_m5))
+  exact ((((((((d.wC (z.c.I ^ 2)).mul d.wK).mul d.wK).mul d.wr).mul d.boundpiecef2_m1).lift (3) (by decide)).add (((((((d.wC ((2) * z.c.I)).mul d.wK).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpiecef2_m3).lift (3) (by decide))).add ((((((((d.wC ((1))).mul d.wK).mul d.wK).mul d.wr).mul d.wt0).mul d.wt0).mul d.boundpiecef2_m5).lift (3) (by decide)))
 
 def termsN21_2 (z : Jet F) : F := algebraMap ℝ F (z.c.I ^ 2) * z.K * z.K * z.r * piecef2_m2 z
 
@@ -172,7 +172,7 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpieceN21_2 :
     Weight z s J (2) (pieceN21_2 z) := by
   rw [← d.eq_termsN21_2]
-  exact (((((d.wC (z.c.I ^ 2)).mul d.wK).mul d.wK).mul d.wr).mul d.boundpiecef2_m2)
+  exact ((((((d.wC (z.c.I ^ 2)).mul d.wK).mul d.wK).mul d.wr).mul d.boundpiecef2_m2).lift (2) (by decide))
 
 def termsN21_1 (z : Jet F) : F := ((((algebraMap ℝ F ((-1)) * z.K * z.K * z.r * z.r * z.adjust * piecef2_m1 z + algebraMap ℝ F (z.c.I ^ 2) * z.K * z.K * z.r * piecef2_m3 z + algebraMap ℝ F ((2) * z.c.I) * z.K * z.K * z.r * z.adjust * piecef2_m5 z) +
     (algebraMap ℝ F ((1)) * z.K * z.K * z.r * z.adjust * z.adjust * piecef2_m7 z + algebraMap ℝ F ((1)) * z.K * z.K * z.r * z.adjust * pieceW20_m5 z + algebraMap ℝ F ((1)) * z.K * z.r * z.r * z.adjust * z.adjust * pieceN11_1 z + algebraMap ℝ F ((-4)) * z.K * z.r * z.r * z.adjust * z.adjust * pieceL02_1 z)) +
@@ -201,14 +201,14 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpieceN21_1 :
     Weight z s J (1) (pieceN21_1 z) := by
   rw [← d.eq_termsN21_1]
-  exact ((((((((((((d.wC ((-1))).mul d.wK).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpiecef2_m1).add (((((d.wC (z.c.I ^ 2)).mul d.wK).mul d.wK).mul d.wr).mul d.boundpiecef2_m3)).add ((((((d.wC ((2) * z.c.I)).mul d.wK).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpiecef2_m5)).add
-    ((((((((((d.wC ((1))).mul d.wK).mul d.wK).mul d.wr).mul d.wt0).mul d.wt0).mul d.boundpiecef2_m7).add ((((((d.wC ((1))).mul d.wK).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpieceW20_m5)).add (((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.wt0).mul d.boundpieceN11_1)).add (((((((d.wC ((-4))).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.wt0).mul d.boundpieceL02_1))).add
-    (((((((((d.wC ((-1) * z.c.e)).mul d.wK).mul d.wr).mul d.wX).mul d.wt0).add ((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wX).mul d.wt0).mul d.boundpieceN20_0)).add ((((((d.wC ((-1))).mul d.wK).mul d.wr).mul d.wX).mul d.wt0).mul d.boundpieceL11_0)).add ((((((d.wC ((2))).mul d.wK).mul d.wr).mul d.wp0).mul d.wt0).mul d.boundpieceN20_0)).add
-    (((((((((d.wC ((2))).mul d.wK).mul d.wr).mul d.wp0).mul d.wt0).mul d.boundpieceL11_0).add (((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wp0).mul d.boundpieceW11_2)).add (((((d.wC ((3))).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpiecef2_m1)).add (((((d.wC ((-1))).mul d.wK).mul d.wr).mul d.wt0).mul (d.boundpieceN20_0.diff d))))).add
-    (((((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wt0).mul (d.boundpieceL11_0.diff d)).add (((((d.wC ((3/2) * z.c.e)).mul d.wK).mul d.wX).mul d.wX).mul d.wp0)).add (((((d.wC ((-3))).mul d.wK).mul d.wX).mul d.wp0).mul d.boundpiecef2_m1)).add
-    ((((((((d.wC ((1))).mul d.wK).mul d.wp0).mul d.wp0).mul d.boundpiecef2_m1).add ((((d.wC ((1))).mul d.wK).mul d.wp0).mul (d.boundpiecef2_m1.diff d))).add ((((((d.wC ((4))).mul d.wr).mul d.wr).mul d.wp0).mul d.wt0).mul d.boundpieceN02_8)).add ((((d.wC ((-4))).mul d.wr).mul d.wt0).mul d.boundpieceW02_3))).add
-    ((((((((d.wC ((4))).mul d.wr).mul d.wt0).mul d.boundpieceW12_3).add ((((d.wC ((-3) * z.c.e)).mul d.wX).mul d.wX).mul d.boundpieceW02_3)).add (((d.wC ((-1) * z.c.e)).mul d.wX).mul d.boundpieceW11_2)).add (((d.wC ((1))).mul d.wX).mul d.boundpieceW21_2)).add
-    (((((d.wC ((1))).mul d.boundpieceN11_1).add ((d.wC ((3))).mul d.boundpieceW30_1)).add ((d.wC ((1))).mul (d.boundpieceW11_2.diff d))).add ((d.wC ((-1))).mul (d.boundpieceW21_2.diff d))))))
+  exact (((((((((((((d.wC ((-1))).mul d.wK).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpiecef2_m1).lift (1) (by decide)).add ((((((d.wC (z.c.I ^ 2)).mul d.wK).mul d.wK).mul d.wr).mul d.boundpiecef2_m3).lift (1) (by decide))).add (((((((d.wC ((2) * z.c.I)).mul d.wK).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpiecef2_m5).lift (1) (by decide))).add
+    (((((((((((d.wC ((1))).mul d.wK).mul d.wK).mul d.wr).mul d.wt0).mul d.wt0).mul d.boundpiecef2_m7).lift (1) (by decide)).add (((((((d.wC ((1))).mul d.wK).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpieceW20_m5).lift (1) (by decide))).add ((((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.wt0).mul d.boundpieceN11_1).lift (1) (by decide))).add ((((((((d.wC ((-4))).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.wt0).mul d.boundpieceL02_1).lift (1) (by decide)))).add
+    ((((((((((d.wC ((-1) * z.c.e)).mul d.wK).mul d.wr).mul d.wX).mul d.wt0).lift (1) (by decide)).add (((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wX).mul d.wt0).mul d.boundpieceN20_0).lift (1) (by decide))).add (((((((d.wC ((-1))).mul d.wK).mul d.wr).mul d.wX).mul d.wt0).mul d.boundpieceL11_0).lift (1) (by decide))).add (((((((d.wC ((2))).mul d.wK).mul d.wr).mul d.wp0).mul d.wt0).mul d.boundpieceN20_0).lift (1) (by decide))).add
+    ((((((((((d.wC ((2))).mul d.wK).mul d.wr).mul d.wp0).mul d.wt0).mul d.boundpieceL11_0).lift (1) (by decide)).add ((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wp0).mul d.boundpieceW11_2).lift (1) (by decide))).add ((((((d.wC ((3))).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpiecef2_m1).lift (1) (by decide))).add ((((((d.wC ((-1))).mul d.wK).mul d.wr).mul d.wt0).mul (d.boundpieceN20_0.diff d)).lift (1) (by decide))))).add
+    ((((((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wt0).mul (d.boundpieceL11_0.diff d)).lift (1) (by decide)).add ((((((d.wC ((3/2) * z.c.e)).mul d.wK).mul d.wX).mul d.wX).mul d.wp0).lift (1) (by decide))).add ((((((d.wC ((-3))).mul d.wK).mul d.wX).mul d.wp0).mul d.boundpiecef2_m1).lift (1) (by decide))).add
+    (((((((((d.wC ((1))).mul d.wK).mul d.wp0).mul d.wp0).mul d.boundpiecef2_m1).lift (1) (by decide)).add (((((d.wC ((1))).mul d.wK).mul d.wp0).mul (d.boundpiecef2_m1.diff d)).lift (1) (by decide))).add (((((((d.wC ((4))).mul d.wr).mul d.wr).mul d.wp0).mul d.wt0).mul d.boundpieceN02_8).lift (1) (by decide))).add (((((d.wC ((-4))).mul d.wr).mul d.wt0).mul d.boundpieceW02_3).lift (1) (by decide)))).add
+    (((((((((d.wC ((4))).mul d.wr).mul d.wt0).mul d.boundpieceW12_3).lift (1) (by decide)).add (((((d.wC ((-3) * z.c.e)).mul d.wX).mul d.wX).mul d.boundpieceW02_3).lift (1) (by decide))).add ((((d.wC ((-1) * z.c.e)).mul d.wX).mul d.boundpieceW11_2).lift (1) (by decide))).add ((((d.wC ((1))).mul d.wX).mul d.boundpieceW21_2).lift (1) (by decide))).add
+    ((((((d.wC ((1))).mul d.boundpieceN11_1).lift (1) (by decide)).add (((d.wC ((3))).mul d.boundpieceW30_1).lift (1) (by decide))).add (((d.wC ((1))).mul (d.boundpieceW11_2.diff d)).lift (1) (by decide))).add (((d.wC ((-1))).mul (d.boundpieceW21_2.diff d)).lift (1) (by decide))))))
 
 def termsN21_0 (z : Jet F) : F := (((algebraMap ℝ F ((-1)) * z.K * z.K * z.r * z.r * z.adjust * piecef2_m2 z + algebraMap ℝ F ((1)) * z.K * z.K * z.r * z.adjust * z.adjust * piecef2_m8 z + algebraMap ℝ F ((-1/2) * z.c.j) * z.K * z.r * z.X * z.X * z.adjust) +
     (algebraMap ℝ F ((3)) * z.K * z.r * z.adjust * piecef2_m2 z + algebraMap ℝ F ((1/2) * z.c.j) * z.K * z.X * z.X * z.X * z.p + algebraMap ℝ F ((-3)) * z.K * z.X * z.p * piecef2_m2 z)) +
@@ -226,10 +226,10 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpieceN21_0 :
     Weight z s J (0) (pieceN21_0 z) := by
   rw [← d.eq_termsN21_0]
-  exact (((((((((((d.wC ((-1))).mul d.wK).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpiecef2_m2).add (((((((d.wC ((1))).mul d.wK).mul d.wK).mul d.wr).mul d.wt0).mul d.wt0).mul d.boundpiecef2_m8)).add ((((((d.wC ((-1/2) * z.c.j)).mul d.wK).mul d.wr).mul d.wX).mul d.wX).mul d.wt0)).add
-    (((((((d.wC ((3))).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpiecef2_m2).add ((((((d.wC ((1/2) * z.c.j)).mul d.wK).mul d.wX).mul d.wX).mul d.wX).mul d.wp0)).add (((((d.wC ((-3))).mul d.wK).mul d.wX).mul d.wp0).mul d.boundpiecef2_m2))).add
-    ((((((((d.wC ((1))).mul d.wK).mul d.wp0).mul d.wp0).mul d.boundpiecef2_m2).add ((((d.wC ((1))).mul d.wK).mul d.wp0).mul (d.boundpiecef2_m2.diff d))).add (((((d.wC ((-1) * z.c.j)).mul d.wX).mul d.wX).mul d.wX).mul d.boundpieceW02_3)).add
-    (((((((d.wC ((-1/2) * z.c.j)).mul d.wX).mul d.wX).mul d.boundpieceW11_2).add (((d.wC ((1))).mul d.wX).mul d.boundpieceW21_1)).add ((d.wC ((3))).mul d.boundpieceW30_0)).add ((d.wC ((-1))).mul (d.boundpieceW21_1.diff d)))))
+  exact ((((((((((((d.wC ((-1))).mul d.wK).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpiecef2_m2).lift (0) (by decide)).add ((((((((d.wC ((1))).mul d.wK).mul d.wK).mul d.wr).mul d.wt0).mul d.wt0).mul d.boundpiecef2_m8).lift (0) (by decide))).add (((((((d.wC ((-1/2) * z.c.j)).mul d.wK).mul d.wr).mul d.wX).mul d.wX).mul d.wt0).lift (0) (by decide))).add
+    ((((((((d.wC ((3))).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpiecef2_m2).lift (0) (by decide)).add (((((((d.wC ((1/2) * z.c.j)).mul d.wK).mul d.wX).mul d.wX).mul d.wX).mul d.wp0).lift (0) (by decide))).add ((((((d.wC ((-3))).mul d.wK).mul d.wX).mul d.wp0).mul d.boundpiecef2_m2).lift (0) (by decide)))).add
+    (((((((((d.wC ((1))).mul d.wK).mul d.wp0).mul d.wp0).mul d.boundpiecef2_m2).lift (0) (by decide)).add (((((d.wC ((1))).mul d.wK).mul d.wp0).mul (d.boundpiecef2_m2.diff d)).lift (0) (by decide))).add ((((((d.wC ((-1) * z.c.j)).mul d.wX).mul d.wX).mul d.wX).mul d.boundpieceW02_3).lift (0) (by decide))).add
+    ((((((((d.wC ((-1/2) * z.c.j)).mul d.wX).mul d.wX).mul d.boundpieceW11_2).lift (0) (by decide)).add ((((d.wC ((1))).mul d.wX).mul d.boundpieceW21_1).lift (0) (by decide))).add (((d.wC ((3))).mul d.boundpieceW30_0).lift (0) (by decide))).add (((d.wC ((-1))).mul (d.boundpieceW21_1.diff d)).lift (0) (by decide)))))
 
 def termsN21_m1 (z : Jet F) : F := ((((algebraMap ℝ F ((-1) * z.c.I) * z.K * z.K * z.r * z.r * piecef2_m1 z + algebraMap ℝ F ((-1)) * z.K * z.K * z.r * z.r * z.adjust * piecef2_m3 z + algebraMap ℝ F (z.c.I ^ 2) * z.K * z.K * z.r * piecef2_m5 z + algebraMap ℝ F ((2) * z.c.I) * z.K * z.K * z.r * z.adjust * piecef2_m7 z) +
     ((algebraMap ℝ F (z.c.I) * z.K * z.K * z.r * pieceW20_m5 z + algebraMap ℝ F ((1)) * z.K * z.K * z.r * z.adjust * z.adjust * piecef2_m9 z) +
@@ -263,19 +263,19 @@ set_option maxHeartbeats 3000000 in -- propagate bounds for the retained homogen
 theorem boundpieceN21_m1 :
     Weight z s J (-1) (pieceN21_m1 z) := by
   rw [← d.eq_termsN21_m1]
-  exact ((((((((((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.wK).mul d.wr).mul d.wr).mul d.boundpiecef2_m1).add (((((((d.wC ((-1))).mul d.wK).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpiecef2_m3)).add (((((d.wC (z.c.I ^ 2)).mul d.wK).mul d.wK).mul d.wr).mul d.boundpiecef2_m5)).add ((((((d.wC ((2) * z.c.I)).mul d.wK).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpiecef2_m7)).add
-    (((((((d.wC (z.c.I)).mul d.wK).mul d.wK).mul d.wr).mul d.boundpieceW20_m5).add (((((((d.wC ((1))).mul d.wK).mul d.wK).mul d.wr).mul d.wt0).mul d.wt0).mul d.boundpiecef2_m9)).add
-    ((((((((d.wC ((2) * z.c.I)).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpieceN11_1).add ((((((d.wC ((4) * z.c.I)).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpieceL02_1)).add (((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.wt0).mul d.boundpieceN11_m1)))).add
-    (((((((((((d.wC ((-4))).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.wt0).mul d.boundpieceL02_m1).add ((((d.wC ((3) * z.c.I * z.c.e)).mul d.wK).mul d.wr).mul d.wX)).add (((((d.wC (z.c.I)).mul d.wK).mul d.wr).mul d.wX).mul d.boundpieceN20_0)).add (((((d.wC (z.c.I)).mul d.wK).mul d.wr).mul d.wX).mul d.boundpieceL11_0)).add
-    ((((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wX).mul d.wt0).mul d.boundpieceN20_m2).add ((((((d.wC ((-1))).mul d.wK).mul d.wr).mul d.wX).mul d.wt0).mul d.boundpieceL11_m2)).add
-    (((((((d.wC ((2) * z.c.I)).mul d.wK).mul d.wr).mul d.wp0).mul d.boundpieceN20_0).add (((((d.wC ((-2) * z.c.I)).mul d.wK).mul d.wr).mul d.wp0).mul d.boundpieceL11_0)).add ((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.wr).mul d.boundpiecef2_m1))))).add
-    (((((((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.wr).mul (d.boundpieceN20_0.diff d)).add ((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.wr).mul (d.boundpieceL11_0.diff d))).add ((((((d.wC ((2))).mul d.wK).mul d.wr).mul d.wp0).mul d.wt0).mul d.boundpieceN20_m2)).add ((((((d.wC ((2))).mul d.wK).mul d.wr).mul d.wp0).mul d.wt0).mul d.boundpieceL11_m2)).add
-    (((((((d.wC ((3))).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpiecef2_m3).add (((((d.wC ((-1))).mul d.wK).mul d.wr).mul d.wt0).mul (d.boundpieceN20_m2.diff d))).add
-    (((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wt0).mul (d.boundpieceL11_m2.diff d)).add (((((d.wC ((-3))).mul d.wK).mul d.wX).mul d.wp0).mul d.boundpiecef2_m3)).add (((((d.wC ((1))).mul d.wK).mul d.wp0).mul d.wp0).mul d.boundpiecef2_m3)))).add
-    (((((((d.wC ((1))).mul d.wK).mul d.wp0).mul (d.boundpiecef2_m3.diff d)).add ((((((d.wC ((4))).mul d.wr).mul d.wr).mul d.wp0).mul d.wt0).mul d.boundpieceN02_6)).add
-    ((((((d.wC ((4))).mul d.wr).mul d.wt0).mul d.boundpieceW12_1).add ((d.wC ((-1) * z.c.I * z.c.e)).mul d.wX)).add ((d.wC (z.c.P * z.c.e)).mul d.wX))).add
-    ((((d.wC ((-10/3) * z.c.P)).mul d.wX).add (((d.wC ((1))).mul d.wX).mul d.boundpieceW21_0)).add
-    ((((d.wC ((1))).mul d.boundpieceN11_m1).add ((d.wC ((3))).mul d.boundpieceW30_m1)).add ((d.wC ((-1))).mul (d.boundpieceW21_0.diff d)))))))
+  exact (((((((((((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.wK).mul d.wr).mul d.wr).mul d.boundpiecef2_m1).lift (-1) (by decide)).add ((((((((d.wC ((-1))).mul d.wK).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpiecef2_m3).lift (-1) (by decide))).add ((((((d.wC (z.c.I ^ 2)).mul d.wK).mul d.wK).mul d.wr).mul d.boundpiecef2_m5).lift (-1) (by decide))).add (((((((d.wC ((2) * z.c.I)).mul d.wK).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpiecef2_m7).lift (-1) (by decide))).add
+    ((((((((d.wC (z.c.I)).mul d.wK).mul d.wK).mul d.wr).mul d.boundpieceW20_m5).lift (-1) (by decide)).add ((((((((d.wC ((1))).mul d.wK).mul d.wK).mul d.wr).mul d.wt0).mul d.wt0).mul d.boundpiecef2_m9).lift (-1) (by decide))).add
+    (((((((((d.wC ((2) * z.c.I)).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpieceN11_1).lift (-1) (by decide)).add (((((((d.wC ((4) * z.c.I)).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpieceL02_1).lift (-1) (by decide))).add ((((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.wt0).mul d.boundpieceN11_m1).lift (-1) (by decide))))).add
+    ((((((((((((d.wC ((-4))).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.wt0).mul d.boundpieceL02_m1).lift (-1) (by decide)).add (((((d.wC ((3) * z.c.I * z.c.e)).mul d.wK).mul d.wr).mul d.wX).lift (-1) (by decide))).add ((((((d.wC (z.c.I)).mul d.wK).mul d.wr).mul d.wX).mul d.boundpieceN20_0).lift (-1) (by decide))).add ((((((d.wC (z.c.I)).mul d.wK).mul d.wr).mul d.wX).mul d.boundpieceL11_0).lift (-1) (by decide))).add
+    (((((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wX).mul d.wt0).mul d.boundpieceN20_m2).lift (-1) (by decide)).add (((((((d.wC ((-1))).mul d.wK).mul d.wr).mul d.wX).mul d.wt0).mul d.boundpieceL11_m2).lift (-1) (by decide))).add
+    ((((((((d.wC ((2) * z.c.I)).mul d.wK).mul d.wr).mul d.wp0).mul d.boundpieceN20_0).lift (-1) (by decide)).add ((((((d.wC ((-2) * z.c.I)).mul d.wK).mul d.wr).mul d.wp0).mul d.boundpieceL11_0).lift (-1) (by decide))).add (((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.wr).mul d.boundpiecef2_m1).lift (-1) (by decide)))))).add
+    ((((((((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.wr).mul (d.boundpieceN20_0.diff d)).lift (-1) (by decide)).add (((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.wr).mul (d.boundpieceL11_0.diff d)).lift (-1) (by decide))).add (((((((d.wC ((2))).mul d.wK).mul d.wr).mul d.wp0).mul d.wt0).mul d.boundpieceN20_m2).lift (-1) (by decide))).add (((((((d.wC ((2))).mul d.wK).mul d.wr).mul d.wp0).mul d.wt0).mul d.boundpieceL11_m2).lift (-1) (by decide))).add
+    ((((((((d.wC ((3))).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpiecef2_m3).lift (-1) (by decide)).add ((((((d.wC ((-1))).mul d.wK).mul d.wr).mul d.wt0).mul (d.boundpieceN20_m2.diff d)).lift (-1) (by decide))).add
+    ((((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wt0).mul (d.boundpieceL11_m2.diff d)).lift (-1) (by decide)).add ((((((d.wC ((-3))).mul d.wK).mul d.wX).mul d.wp0).mul d.boundpiecef2_m3).lift (-1) (by decide))).add ((((((d.wC ((1))).mul d.wK).mul d.wp0).mul d.wp0).mul d.boundpiecef2_m3).lift (-1) (by decide))))).add
+    ((((((((d.wC ((1))).mul d.wK).mul d.wp0).mul (d.boundpiecef2_m3.diff d)).lift (-1) (by decide)).add (((((((d.wC ((4))).mul d.wr).mul d.wr).mul d.wp0).mul d.wt0).mul d.boundpieceN02_6).lift (-1) (by decide))).add
+    (((((((d.wC ((4))).mul d.wr).mul d.wt0).mul d.boundpieceW12_1).lift (-1) (by decide)).add (((d.wC ((-1) * z.c.I * z.c.e)).mul d.wX).lift (-1) (by decide))).add (((d.wC (z.c.P * z.c.e)).mul d.wX).lift (-1) (by decide)))).add
+    (((((d.wC ((-10/3) * z.c.P)).mul d.wX).lift (-1) (by decide)).add ((((d.wC ((1))).mul d.wX).mul d.boundpieceW21_0).lift (-1) (by decide))).add
+    (((((d.wC ((1))).mul d.boundpieceN11_m1).lift (-1) (by decide)).add (((d.wC ((3))).mul d.boundpieceW30_m1).lift (-1) (by decide))).add (((d.wC ((-1))).mul (d.boundpieceW21_0.diff d)).lift (-1) (by decide)))))))
 
 def termsN21_m2 (z : Jet F) : F := ((algebraMap ℝ F ((-1) * z.c.I) * z.K * z.K * z.r * z.r * piecef2_m2 z + algebraMap ℝ F ((2) * z.c.I) * z.K * z.K * z.r * z.adjust * piecef2_m8 z + algebraMap ℝ F ((3/2) * z.c.I * z.c.j) * z.K * z.r * z.X * z.X) +
     (algebraMap ℝ F ((-1) * z.c.I) * z.K * z.r * piecef2_m2 z + algebraMap ℝ F ((-1/2) * z.c.I * z.c.j) * z.X * z.X + algebraMap ℝ F ((1/2) * z.c.P * z.c.j) * z.X * z.X + algebraMap ℝ F ((3)) * pieceW30_m2 z))
@@ -291,8 +291,8 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpieceN21_m2 :
     Weight z s J (-2) (pieceN21_m2 z) := by
   rw [← d.eq_termsN21_m2]
-  exact (((((((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.wK).mul d.wr).mul d.wr).mul d.boundpiecef2_m2).add ((((((d.wC ((2) * z.c.I)).mul d.wK).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpiecef2_m8)).add (((((d.wC ((3/2) * z.c.I * z.c.j)).mul d.wK).mul d.wr).mul d.wX).mul d.wX)).add
-    (((((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.wr).mul d.boundpiecef2_m2).add (((d.wC ((-1/2) * z.c.I * z.c.j)).mul d.wX).mul d.wX)).add (((d.wC ((1/2) * z.c.P * z.c.j)).mul d.wX).mul d.wX)).add ((d.wC ((3))).mul d.boundpieceW30_m2)))
+  exact ((((((((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.wK).mul d.wr).mul d.wr).mul d.boundpiecef2_m2).lift (-2) (by decide)).add (((((((d.wC ((2) * z.c.I)).mul d.wK).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpiecef2_m8).lift (-2) (by decide))).add ((((((d.wC ((3/2) * z.c.I * z.c.j)).mul d.wK).mul d.wr).mul d.wX).mul d.wX).lift (-2) (by decide))).add
+    ((((((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.wr).mul d.boundpiecef2_m2).lift (-2) (by decide)).add ((((d.wC ((-1/2) * z.c.I * z.c.j)).mul d.wX).mul d.wX).lift (-2) (by decide))).add ((((d.wC ((1/2) * z.c.P * z.c.j)).mul d.wX).mul d.wX).lift (-2) (by decide))).add (((d.wC ((3))).mul d.boundpieceW30_m2).lift (-2) (by decide))))
 
 def termsN21_m3 (z : Jet F) : F := ((((algebraMap ℝ F ((-1) * z.c.I) * z.K * z.K * z.r * z.r * piecef2_m3 z + algebraMap ℝ F ((-1)) * z.K * z.K * z.r * z.r * z.adjust * piecef2_m5 z + algebraMap ℝ F (z.c.I ^ 2) * z.K * z.K * z.r * piecef2_m7 z) +
     (algebraMap ℝ F ((2) * z.c.I) * z.K * z.K * z.r * z.adjust * piecef2_m9 z + algebraMap ℝ F (z.c.I ^ 2) * z.K * z.r * z.r * pieceN11_1 z + algebraMap ℝ F ((2) * z.c.I) * z.K * z.r * z.r * z.adjust * pieceN11_m1 z + algebraMap ℝ F ((4) * z.c.I) * z.K * z.r * z.r * z.adjust * pieceL02_m1 z)) +
@@ -317,14 +317,14 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpieceN21_m3 :
     Weight z s J (-3) (pieceN21_m3 z) := by
   rw [← d.eq_termsN21_m3]
-  exact (((((((((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.wK).mul d.wr).mul d.wr).mul d.boundpiecef2_m3).add (((((((d.wC ((-1))).mul d.wK).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpiecef2_m5)).add (((((d.wC (z.c.I ^ 2)).mul d.wK).mul d.wK).mul d.wr).mul d.boundpiecef2_m7)).add
-    (((((((((d.wC ((2) * z.c.I)).mul d.wK).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpiecef2_m9).add (((((d.wC (z.c.I ^ 2)).mul d.wK).mul d.wr).mul d.wr).mul d.boundpieceN11_1)).add ((((((d.wC ((2) * z.c.I)).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpieceN11_m1)).add ((((((d.wC ((4) * z.c.I)).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpieceL02_m1))).add
-    ((((((((d.wC (z.c.I)).mul d.wK).mul d.wr).mul d.wX).mul d.boundpieceN20_m2).add (((((d.wC (z.c.I)).mul d.wK).mul d.wr).mul d.wX).mul d.boundpieceL11_m2)).add ((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wX).mul d.wt0).mul d.boundpieceN20_m4)).add
-    (((((((((d.wC ((-1))).mul d.wK).mul d.wr).mul d.wX).mul d.wt0).mul d.boundpieceL11_m4).add (((((d.wC ((2) * z.c.I)).mul d.wK).mul d.wr).mul d.wp0).mul d.boundpieceN20_m2)).add (((((d.wC ((-2) * z.c.I)).mul d.wK).mul d.wr).mul d.wp0).mul d.boundpieceL11_m2)).add ((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.wr).mul d.boundpiecef2_m3)))).add
-    ((((((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.wr).mul (d.boundpieceN20_m2.diff d)).add ((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.wr).mul (d.boundpieceL11_m2.diff d))).add ((((((d.wC ((2))).mul d.wK).mul d.wr).mul d.wp0).mul d.wt0).mul d.boundpieceN20_m4)).add
-    (((((((((d.wC ((2))).mul d.wK).mul d.wr).mul d.wp0).mul d.wt0).mul d.boundpieceL11_m4).add (((((d.wC ((3))).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpiecef2_m5)).add (((((d.wC ((-1))).mul d.wK).mul d.wr).mul d.wt0).mul (d.boundpieceN20_m4.diff d))).add (((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wt0).mul (d.boundpieceL11_m4.diff d)))).add
-    (((((((((d.wC ((-3))).mul d.wK).mul d.wX).mul d.wp0).mul d.boundpiecef2_m5).add (((((d.wC ((1))).mul d.wK).mul d.wp0).mul d.wp0).mul d.boundpiecef2_m5)).add ((((d.wC ((1))).mul d.wK).mul d.wp0).mul (d.boundpiecef2_m5.diff d))).add ((((((d.wC ((4))).mul d.wr).mul d.wr).mul d.wp0).mul d.wt0).mul d.boundpieceN02_4)).add
-    (((((((d.wC ((4))).mul d.wr).mul d.wt0).mul d.boundpieceW12_m1).add (((d.wC ((1))).mul d.wX).mul d.boundpieceW21_m2)).add ((d.wC ((3))).mul d.boundpieceW30_m3)).add ((d.wC ((-1))).mul (d.boundpieceW21_m2.diff d))))))
+  exact ((((((((((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.wK).mul d.wr).mul d.wr).mul d.boundpiecef2_m3).lift (-3) (by decide)).add ((((((((d.wC ((-1))).mul d.wK).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpiecef2_m5).lift (-3) (by decide))).add ((((((d.wC (z.c.I ^ 2)).mul d.wK).mul d.wK).mul d.wr).mul d.boundpiecef2_m7).lift (-3) (by decide))).add
+    ((((((((((d.wC ((2) * z.c.I)).mul d.wK).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpiecef2_m9).lift (-3) (by decide)).add ((((((d.wC (z.c.I ^ 2)).mul d.wK).mul d.wr).mul d.wr).mul d.boundpieceN11_1).lift (-3) (by decide))).add (((((((d.wC ((2) * z.c.I)).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpieceN11_m1).lift (-3) (by decide))).add (((((((d.wC ((4) * z.c.I)).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpieceL02_m1).lift (-3) (by decide)))).add
+    (((((((((d.wC (z.c.I)).mul d.wK).mul d.wr).mul d.wX).mul d.boundpieceN20_m2).lift (-3) (by decide)).add ((((((d.wC (z.c.I)).mul d.wK).mul d.wr).mul d.wX).mul d.boundpieceL11_m2).lift (-3) (by decide))).add (((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wX).mul d.wt0).mul d.boundpieceN20_m4).lift (-3) (by decide))).add
+    ((((((((((d.wC ((-1))).mul d.wK).mul d.wr).mul d.wX).mul d.wt0).mul d.boundpieceL11_m4).lift (-3) (by decide)).add ((((((d.wC ((2) * z.c.I)).mul d.wK).mul d.wr).mul d.wp0).mul d.boundpieceN20_m2).lift (-3) (by decide))).add ((((((d.wC ((-2) * z.c.I)).mul d.wK).mul d.wr).mul d.wp0).mul d.boundpieceL11_m2).lift (-3) (by decide))).add (((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.wr).mul d.boundpiecef2_m3).lift (-3) (by decide))))).add
+    (((((((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.wr).mul (d.boundpieceN20_m2.diff d)).lift (-3) (by decide)).add (((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.wr).mul (d.boundpieceL11_m2.diff d)).lift (-3) (by decide))).add (((((((d.wC ((2))).mul d.wK).mul d.wr).mul d.wp0).mul d.wt0).mul d.boundpieceN20_m4).lift (-3) (by decide))).add
+    ((((((((((d.wC ((2))).mul d.wK).mul d.wr).mul d.wp0).mul d.wt0).mul d.boundpieceL11_m4).lift (-3) (by decide)).add ((((((d.wC ((3))).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpiecef2_m5).lift (-3) (by decide))).add ((((((d.wC ((-1))).mul d.wK).mul d.wr).mul d.wt0).mul (d.boundpieceN20_m4.diff d)).lift (-3) (by decide))).add ((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wt0).mul (d.boundpieceL11_m4.diff d)).lift (-3) (by decide)))).add
+    ((((((((((d.wC ((-3))).mul d.wK).mul d.wX).mul d.wp0).mul d.boundpiecef2_m5).lift (-3) (by decide)).add ((((((d.wC ((1))).mul d.wK).mul d.wp0).mul d.wp0).mul d.boundpiecef2_m5).lift (-3) (by decide))).add (((((d.wC ((1))).mul d.wK).mul d.wp0).mul (d.boundpiecef2_m5.diff d)).lift (-3) (by decide))).add (((((((d.wC ((4))).mul d.wr).mul d.wr).mul d.wp0).mul d.wt0).mul d.boundpieceN02_4).lift (-3) (by decide))).add
+    ((((((((d.wC ((4))).mul d.wr).mul d.wt0).mul d.boundpieceW12_m1).lift (-3) (by decide)).add ((((d.wC ((1))).mul d.wX).mul d.boundpieceW21_m2).lift (-3) (by decide))).add (((d.wC ((3))).mul d.boundpieceW30_m3).lift (-3) (by decide))).add (((d.wC ((-1))).mul (d.boundpieceW21_m2.diff d)).lift (-3) (by decide))))))
 
 def termsN21_m4 (z : Jet F) : F := algebraMap ℝ F (z.c.I ^ 2) * z.K * z.K * z.r * piecef2_m8 z
 
@@ -339,7 +339,7 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpieceN21_m4 :
     Weight z s J (-4) (pieceN21_m4 z) := by
   rw [← d.eq_termsN21_m4]
-  exact (((((d.wC (z.c.I ^ 2)).mul d.wK).mul d.wK).mul d.wr).mul d.boundpiecef2_m8)
+  exact ((((((d.wC (z.c.I ^ 2)).mul d.wK).mul d.wK).mul d.wr).mul d.boundpiecef2_m8).lift (-4) (by decide))
 
 def termsN21_m5 (z : Jet F) : F := (((((algebraMap ℝ F ((1/4)) * z.K * z.K * z.r * z.r * z.r * piecef2_m1 z + algebraMap ℝ F ((-1) * z.c.I) * z.K * z.K * z.r * z.r * piecef2_m5 z + algebraMap ℝ F ((-1)) * z.K * z.K * z.r * z.r * z.adjust * piecef2_m7 z) +
     (algebraMap ℝ F ((-1/2)) * z.K * z.K * z.r * z.r * pieceW20_m5 z + algebraMap ℝ F (z.c.I ^ 2) * z.K * z.K * z.r * piecef2_m9 z + algebraMap ℝ F ((1)) * z.K * z.K * z.r * z.adjust * z.adjust * piecef2_m13 z + algebraMap ℝ F ((-1)) * z.K * z.r * z.r * z.r * z.adjust * pieceN11_1 z)) +
@@ -376,22 +376,22 @@ set_option maxHeartbeats 4000000 in -- propagate bounds for the retained homogen
 theorem boundpieceN21_m5 :
     Weight z s J (-5) (pieceN21_m5 z) := by
   rw [← d.eq_termsN21_m5]
-  exact (((((((((((((d.wC ((1/4))).mul d.wK).mul d.wK).mul d.wr).mul d.wr).mul d.wr).mul d.boundpiecef2_m1).add ((((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.wK).mul d.wr).mul d.wr).mul d.boundpiecef2_m5)).add (((((((d.wC ((-1))).mul d.wK).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpiecef2_m7)).add
-    (((((((((d.wC ((-1/2))).mul d.wK).mul d.wK).mul d.wr).mul d.wr).mul d.boundpieceW20_m5).add (((((d.wC (z.c.I ^ 2)).mul d.wK).mul d.wK).mul d.wr).mul d.boundpiecef2_m9)).add (((((((d.wC ((1))).mul d.wK).mul d.wK).mul d.wr).mul d.wt0).mul d.wt0).mul d.boundpiecef2_m13)).add (((((((d.wC ((-1))).mul d.wK).mul d.wr).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpieceN11_1))).add
-    ((((((((((d.wC ((-2))).mul d.wK).mul d.wr).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpieceL02_1).add (((((d.wC ((-3/2) * z.c.e)).mul d.wK).mul d.wr).mul d.wr).mul d.wX)).add ((((((d.wC ((-1/2))).mul d.wK).mul d.wr).mul d.wr).mul d.wX).mul d.boundpieceN20_0)).add
-    (((((((((d.wC ((-1/2))).mul d.wK).mul d.wr).mul d.wr).mul d.wX).mul d.boundpieceL11_0).add (((((d.wC (z.c.I ^ 2)).mul d.wK).mul d.wr).mul d.wr).mul d.boundpieceN11_m1)).add ((((((d.wC ((-1))).mul d.wK).mul d.wr).mul d.wr).mul d.wp0).mul d.boundpieceN20_0)).add ((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wr).mul d.wp0).mul d.boundpieceL11_0)))).add
-    (((((((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.wt0).mul d.boundpieceN11_m5).add (((((((d.wC ((-4))).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.wt0).mul d.boundpieceL02_m5)).add (((((d.wC ((1/2))).mul d.wK).mul d.wr).mul d.wr).mul d.boundpiecef2_m1)).add
-    ((((((((d.wC ((1/2))).mul d.wK).mul d.wr).mul d.wr).mul (d.boundpieceN20_0.diff d)).add (((((d.wC ((1/2))).mul d.wK).mul d.wr).mul d.wr).mul (d.boundpieceL11_0.diff d))).add (((((d.wC (z.c.I)).mul d.wK).mul d.wr).mul d.wX).mul d.boundpieceN20_m4)).add (((((d.wC (z.c.I)).mul d.wK).mul d.wr).mul d.wX).mul d.boundpieceL11_m4))).add
-    (((((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wX).mul d.wt0).mul d.boundpieceN20_m6).add ((((((d.wC ((-1))).mul d.wK).mul d.wr).mul d.wX).mul d.wt0).mul d.boundpieceL11_m6)).add (((((d.wC ((2) * z.c.I)).mul d.wK).mul d.wr).mul d.wp0).mul d.boundpieceN20_m4)).add
-    ((((((((d.wC ((-2) * z.c.I)).mul d.wK).mul d.wr).mul d.wp0).mul d.boundpieceL11_m4).add ((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.wr).mul d.boundpiecef2_m5)).add ((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.wr).mul (d.boundpieceN20_m4.diff d))).add ((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.wr).mul (d.boundpieceL11_m4.diff d)))))).add
-    (((((((((((d.wC ((2))).mul d.wK).mul d.wr).mul d.wp0).mul d.wt0).mul d.boundpieceN20_m6).add ((((((d.wC ((2))).mul d.wK).mul d.wr).mul d.wp0).mul d.wt0).mul d.boundpieceL11_m6)).add (((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wp0).mul d.boundpieceW11_m4)).add
-    ((((((((d.wC ((3))).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpiecef2_m7).add (((((d.wC ((-1))).mul d.wK).mul d.wr).mul d.wt0).mul (d.boundpieceN20_m6.diff d))).add (((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wt0).mul (d.boundpieceL11_m6.diff d))).add ((((d.wC ((1))).mul d.wK).mul d.wr).mul d.boundpieceW20_m5))).add
-    ((((((((d.wC ((-3))).mul d.wK).mul d.wX).mul d.wp0).mul d.boundpiecef2_m7).add (((((d.wC ((1))).mul d.wK).mul d.wp0).mul d.wp0).mul d.boundpiecef2_m7)).add ((((d.wC ((1))).mul d.wK).mul d.wp0).mul (d.boundpiecef2_m7.diff d))).add
-    (((((((((d.wC ((4))).mul d.wr).mul d.wr).mul d.wp0).mul d.wt0).mul d.boundpieceN02_2).add (((((d.wC ((2))).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpieceN11_1)).add (((d.wC (z.c.e)).mul d.wr).mul d.wX)).add (((((d.wC ((-1))).mul d.wr).mul d.wX).mul d.wp0).mul d.boundpieceN11_1)))).add
-    ((((((((d.wC ((1))).mul d.wr).mul d.wX).mul d.boundpieceN20_0).add (((d.wC (z.c.e)).mul d.wr).mul d.wp0)).add (((((d.wC ((1))).mul d.wr).mul d.wp0).mul d.wp0).mul d.boundpieceN11_1)).add
-    (((((((d.wC ((3))).mul d.wr).mul d.wp0).mul d.boundpieceN20_0).add ((((d.wC ((-1))).mul d.wr).mul d.wp0).mul (d.boundpieceN11_1.diff d))).add ((((d.wC ((4))).mul d.wr).mul d.wt0).mul d.boundpieceW12_m3)).add (((d.wC ((-1))).mul d.wr).mul (d.boundpieceN20_0.diff d)))).add
-    (((((((d.wC ((-1) * z.c.e)).mul d.wX).mul d.boundpieceW11_m4).add (((d.wC ((1))).mul d.wX).mul d.boundpieceW21_m4)).add ((d.wC ((2) * z.c.e)).mul d.boundpieceW20_m5)).add ((d.wC ((-2))).mul d.boundpieceW20_m5)).add
-    (((((d.wC ((1))).mul d.boundpieceN11_m5).add ((d.wC ((3))).mul d.boundpieceW30_m5)).add ((d.wC ((1))).mul (d.boundpieceW11_m4.diff d))).add ((d.wC ((-1))).mul (d.boundpieceW21_m4.diff d)))))))
+  exact ((((((((((((((d.wC ((1/4))).mul d.wK).mul d.wK).mul d.wr).mul d.wr).mul d.wr).mul d.boundpiecef2_m1).lift (-5) (by decide)).add (((((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.wK).mul d.wr).mul d.wr).mul d.boundpiecef2_m5).lift (-5) (by decide))).add ((((((((d.wC ((-1))).mul d.wK).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpiecef2_m7).lift (-5) (by decide))).add
+    ((((((((((d.wC ((-1/2))).mul d.wK).mul d.wK).mul d.wr).mul d.wr).mul d.boundpieceW20_m5).lift (-5) (by decide)).add ((((((d.wC (z.c.I ^ 2)).mul d.wK).mul d.wK).mul d.wr).mul d.boundpiecef2_m9).lift (-5) (by decide))).add ((((((((d.wC ((1))).mul d.wK).mul d.wK).mul d.wr).mul d.wt0).mul d.wt0).mul d.boundpiecef2_m13).lift (-5) (by decide))).add ((((((((d.wC ((-1))).mul d.wK).mul d.wr).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpieceN11_1).lift (-5) (by decide)))).add
+    (((((((((((d.wC ((-2))).mul d.wK).mul d.wr).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpieceL02_1).lift (-5) (by decide)).add ((((((d.wC ((-3/2) * z.c.e)).mul d.wK).mul d.wr).mul d.wr).mul d.wX).lift (-5) (by decide))).add (((((((d.wC ((-1/2))).mul d.wK).mul d.wr).mul d.wr).mul d.wX).mul d.boundpieceN20_0).lift (-5) (by decide))).add
+    ((((((((((d.wC ((-1/2))).mul d.wK).mul d.wr).mul d.wr).mul d.wX).mul d.boundpieceL11_0).lift (-5) (by decide)).add ((((((d.wC (z.c.I ^ 2)).mul d.wK).mul d.wr).mul d.wr).mul d.boundpieceN11_m1).lift (-5) (by decide))).add (((((((d.wC ((-1))).mul d.wK).mul d.wr).mul d.wr).mul d.wp0).mul d.boundpieceN20_0).lift (-5) (by decide))).add (((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wr).mul d.wp0).mul d.boundpieceL11_0).lift (-5) (by decide))))).add
+    ((((((((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.wt0).mul d.boundpieceN11_m5).lift (-5) (by decide)).add ((((((((d.wC ((-4))).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.wt0).mul d.boundpieceL02_m5).lift (-5) (by decide))).add ((((((d.wC ((1/2))).mul d.wK).mul d.wr).mul d.wr).mul d.boundpiecef2_m1).lift (-5) (by decide))).add
+    (((((((((d.wC ((1/2))).mul d.wK).mul d.wr).mul d.wr).mul (d.boundpieceN20_0.diff d)).lift (-5) (by decide)).add ((((((d.wC ((1/2))).mul d.wK).mul d.wr).mul d.wr).mul (d.boundpieceL11_0.diff d)).lift (-5) (by decide))).add ((((((d.wC (z.c.I)).mul d.wK).mul d.wr).mul d.wX).mul d.boundpieceN20_m4).lift (-5) (by decide))).add ((((((d.wC (z.c.I)).mul d.wK).mul d.wr).mul d.wX).mul d.boundpieceL11_m4).lift (-5) (by decide)))).add
+    ((((((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wX).mul d.wt0).mul d.boundpieceN20_m6).lift (-5) (by decide)).add (((((((d.wC ((-1))).mul d.wK).mul d.wr).mul d.wX).mul d.wt0).mul d.boundpieceL11_m6).lift (-5) (by decide))).add ((((((d.wC ((2) * z.c.I)).mul d.wK).mul d.wr).mul d.wp0).mul d.boundpieceN20_m4).lift (-5) (by decide))).add
+    (((((((((d.wC ((-2) * z.c.I)).mul d.wK).mul d.wr).mul d.wp0).mul d.boundpieceL11_m4).lift (-5) (by decide)).add (((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.wr).mul d.boundpiecef2_m5).lift (-5) (by decide))).add (((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.wr).mul (d.boundpieceN20_m4.diff d)).lift (-5) (by decide))).add (((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.wr).mul (d.boundpieceL11_m4.diff d)).lift (-5) (by decide)))))).add
+    ((((((((((((d.wC ((2))).mul d.wK).mul d.wr).mul d.wp0).mul d.wt0).mul d.boundpieceN20_m6).lift (-5) (by decide)).add (((((((d.wC ((2))).mul d.wK).mul d.wr).mul d.wp0).mul d.wt0).mul d.boundpieceL11_m6).lift (-5) (by decide))).add ((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wp0).mul d.boundpieceW11_m4).lift (-5) (by decide))).add
+    (((((((((d.wC ((3))).mul d.wK).mul d.wr).mul d.wt0).mul d.boundpiecef2_m7).lift (-5) (by decide)).add ((((((d.wC ((-1))).mul d.wK).mul d.wr).mul d.wt0).mul (d.boundpieceN20_m6.diff d)).lift (-5) (by decide))).add ((((((d.wC ((1))).mul d.wK).mul d.wr).mul d.wt0).mul (d.boundpieceL11_m6.diff d)).lift (-5) (by decide))).add (((((d.wC ((1))).mul d.wK).mul d.wr).mul d.boundpieceW20_m5).lift (-5) (by decide)))).add
+    (((((((((d.wC ((-3))).mul d.wK).mul d.wX).mul d.wp0).mul d.boundpiecef2_m7).lift (-5) (by decide)).add ((((((d.wC ((1))).mul d.wK).mul d.wp0).mul d.wp0).mul d.boundpiecef2_m7).lift (-5) (by decide))).add (((((d.wC ((1))).mul d.wK).mul d.wp0).mul (d.boundpiecef2_m7.diff d)).lift (-5) (by decide))).add
+    ((((((((((d.wC ((4))).mul d.wr).mul d.wr).mul d.wp0).mul d.wt0).mul d.boundpieceN02_2).lift (-5) (by decide)).add ((((((d.wC ((2))).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpieceN11_1).lift (-5) (by decide))).add ((((d.wC (z.c.e)).mul d.wr).mul d.wX).lift (-5) (by decide))).add ((((((d.wC ((-1))).mul d.wr).mul d.wX).mul d.wp0).mul d.boundpieceN11_1).lift (-5) (by decide))))).add
+    (((((((((d.wC ((1))).mul d.wr).mul d.wX).mul d.boundpieceN20_0).lift (-5) (by decide)).add ((((d.wC (z.c.e)).mul d.wr).mul d.wp0).lift (-5) (by decide))).add ((((((d.wC ((1))).mul d.wr).mul d.wp0).mul d.wp0).mul d.boundpieceN11_1).lift (-5) (by decide))).add
+    ((((((((d.wC ((3))).mul d.wr).mul d.wp0).mul d.boundpieceN20_0).lift (-5) (by decide)).add (((((d.wC ((-1))).mul d.wr).mul d.wp0).mul (d.boundpieceN11_1.diff d)).lift (-5) (by decide))).add (((((d.wC ((4))).mul d.wr).mul d.wt0).mul d.boundpieceW12_m3).lift (-5) (by decide))).add ((((d.wC ((-1))).mul d.wr).mul (d.boundpieceN20_0.diff d)).lift (-5) (by decide)))).add
+    ((((((((d.wC ((-1) * z.c.e)).mul d.wX).mul d.boundpieceW11_m4).lift (-5) (by decide)).add ((((d.wC ((1))).mul d.wX).mul d.boundpieceW21_m4).lift (-5) (by decide))).add (((d.wC ((2) * z.c.e)).mul d.boundpieceW20_m5).lift (-5) (by decide))).add (((d.wC ((-2))).mul d.boundpieceW20_m5).lift (-5) (by decide))).add
+    ((((((d.wC ((1))).mul d.boundpieceN11_m5).lift (-5) (by decide)).add (((d.wC ((3))).mul d.boundpieceW30_m5).lift (-5) (by decide))).add (((d.wC ((1))).mul (d.boundpieceW11_m4.diff d)).lift (-5) (by decide))).add (((d.wC ((-1))).mul (d.boundpieceW21_m4.diff d)).lift (-5) (by decide)))))))
 
 set_option maxRecDepth 16384 in
 set_option maxHeartbeats 20000000 in -- collect retained products by weight and estimate the original recurrence
@@ -400,38 +400,38 @@ theorem mainN21 :
     (pieceN21_4 z + pieceN21_3 z + pieceN21_2 z)) +
     ((pieceN21_1 z + pieceN21_0 z + pieceN21_m1 z) +
     (pieceN21_m2 z + pieceN21_m3 z + pieceN21_m4 z + pieceN21_m5 z)))) := by
-  have p := ((((((((((((d.trimf2_m1.left d.wr).left d.wr).left d.wr).left d.wK).left d.wK).left (d.wC ((1/4)))).add (((((d.trimf2_m5.left d.wr).left d.wr).left d.wK).left d.wK).left (d.wC ((-1) * z.c.I)))).add
-    ((((((((d.trimf2_m7.left d.wt0).left d.wr).left d.wr).left d.wK).left d.wK).left (d.wC ((-1)))).add (((((d.trimW20_m5.left d.wr).left d.wr).left d.wK).left d.wK).left (d.wC ((-1/2))))).add ((((d.trimf2_m9.left d.wr).left d.wK).left d.wK).left (d.wC (z.c.I ^ 2))))).add
-    (((((((d.trimf2_m11.left d.wt0).left d.wr).left d.wK).left d.wK).left (d.wC ((2) * z.c.I))).add ((((d.trimW20_m9.left d.wr).left d.wK).left d.wK).left (d.wC (z.c.I)))).add
-    ((((((((d.trimf2_m13.left d.wt0).left d.wt0).left d.wr).left d.wK).left d.wK).left (d.wC ((1)))).add (((((d.trimW20_m11.left d.wt0).left d.wr).left d.wK).left d.wK).left (d.wC ((1))))).add (((((d.wC ((1/4))).mul d.wK).mul d.wr).mul (((d.wr.mul d.wr).mul d.wr).mul d.wN11)).drop (-5) (by decide))))).add
-    ((((((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.wr).mul ((d.wr.mul d.wr).mul d.wN11)).drop (-5) (by decide)).add ((((((d.trimN11_1.left d.wt0).left d.wr).left d.wr).left d.wr).left d.wK).left (d.wC ((-1))))).add
-    ((((((((d.trimL02_1.left d.wt0).left d.wr).left d.wr).left d.wr).left d.wK).left (d.wC ((-2)))).add (((((d.wC ((-3/4) * z.c.j)).mul d.wK).mul d.wr).mul ((d.wr.mul d.wX).mul d.wX)).drop (-5) (by decide))).add (((((d.wX.keep (-1)).left d.wr).left d.wr).left d.wK).left (d.wC ((-3/2) * z.c.e))))).add
-    (((((((d.trimN20_0.left d.wX).left d.wr).left d.wr).left d.wK).left (d.wC ((-1/2)))).add (((((d.trimL11_0.left d.wX).left d.wr).left d.wr).left d.wK).left (d.wC ((-1/2))))).add
-    ((((((d.trimN11_m1.left d.wr).left d.wr).left d.wK).left (d.wC (z.c.I ^ 2))).add (((((d.trimN11_m3.left d.wt0).left d.wr).left d.wr).left d.wK).left (d.wC ((2) * z.c.I)))).add (((((d.trimL02_m3.left d.wt0).left d.wr).left d.wr).left d.wK).left (d.wC ((4) * z.c.I))))))).add
-    (((((((((d.trimN20_0.left d.wp0).left d.wr).left d.wr).left d.wK).left (d.wC ((-1)))).add (((((d.trimL11_0.left d.wp0).left d.wr).left d.wr).left d.wK).left (d.wC ((1))))).add
-    ((((((((d.trimN11_m5.left d.wt0).left d.wt0).left d.wr).left d.wr).left d.wK).left (d.wC ((1)))).add ((((((d.trimL02_m5.left d.wt0).left d.wt0).left d.wr).left d.wr).left d.wK).left (d.wC ((-4))))).add ((((d.trimf2_m1.left d.wr).left d.wr).left d.wK).left (d.wC ((1/2)))))).add
-    ((((((d.trimDN20_m1.left d.wr).left d.wr).left d.wK).left (d.wC ((1/2)))).add ((((d.trimDL11_m1.left d.wr).left d.wr).left d.wK).left (d.wC ((1/2))))).add
-    (((((((d.wX.keep (-4)).left d.wX).left d.wr).left d.wK).left (d.wC ((3/2) * z.c.I * z.c.j))).add ((((((d.wt0.keep (-3)).left d.wX).left d.wX).left d.wr).left d.wK).left (d.wC ((-1/2) * z.c.j)))).add ((((d.wX.keep (-5)).left d.wr).left d.wK).left (d.wC ((3) * z.c.I * z.c.e)))))).add
-    (((((((d.trimN20_m4.left d.wX).left d.wr).left d.wK).left (d.wC (z.c.I))).add ((((d.trimL11_m4.left d.wX).left d.wr).left d.wK).left (d.wC (z.c.I)))).add
-    (((((((d.wt0.keep (-4)).left d.wX).left d.wr).left d.wK).left (d.wC ((-1) * z.c.e))).add (((((d.trimN20_m6.left d.wt0).left d.wX).left d.wr).left d.wK).left (d.wC ((1))))).add (((((d.trimL11_m6.left d.wt0).left d.wX).left d.wr).left d.wK).left (d.wC ((-1)))))).add
-    (((((((d.trimN20_m4.left d.wp0).left d.wr).left d.wK).left (d.wC ((2) * z.c.I))).add ((((d.trimL11_m4.left d.wp0).left d.wr).left d.wK).left (d.wC ((-2) * z.c.I)))).add (((d.trimf2_m5.left d.wr).left d.wK).left (d.wC ((-1) * z.c.I)))).add
-    (((((d.trimDN20_m5.left d.wr).left d.wK).left (d.wC ((-1) * z.c.I))).add (((d.trimDL11_m5.left d.wr).left d.wK).left (d.wC ((-1) * z.c.I)))).add (((((d.trimN20_m6.left d.wt0).left d.wp0).left d.wr).left d.wK).left (d.wC ((2))))))))).add
-    ((((((((((d.trimL11_m6.left d.wt0).left d.wp0).left d.wr).left d.wK).left (d.wC ((2)))).add ((((d.trimW11_m4.left d.wp0).left d.wr).left d.wK).left (d.wC ((1))))).add
-    ((((((d.trimf2_m7.left d.wt0).left d.wr).left d.wK).left (d.wC ((3)))).add ((((d.trimDN20_m7.left d.wt0).left d.wr).left d.wK).left (d.wC ((-1))))).add ((((d.trimDL11_m7.left d.wt0).left d.wr).left d.wK).left (d.wC ((1)))))).add
-    (((((d.trimW20_m5.left d.wr).left d.wK).left (d.wC ((1)))).add ((((((d.wp0.keep (-6)).left d.wX).left d.wX).left d.wX).left d.wK).left (d.wC ((1/2) * z.c.j)))).add
-    (((((((d.wp0.keep (-7)).left d.wX).left d.wX).left d.wK).left (d.wC ((3/2) * z.c.e))).add ((((d.trimf2_m7.left d.wp0).left d.wX).left d.wK).left (d.wC ((-3))))).add ((((d.trimf2_m7.left d.wp0).left d.wp0).left d.wK).left (d.wC ((1))))))).add
-    ((((((d.trimDf2_m8.left d.wp0).left d.wK).left (d.wC ((1)))).add (((((d.trimN02_2.left d.wt0).left d.wp0).left d.wr).left d.wr).left (d.wC ((4))))).add
-    ((((((d.trimN11_1.left d.wt0).left d.wr).left d.wr).left (d.wC ((2)))).add (((((d.wC ((1/2) * z.c.j)).mul d.wr).mul d.wX).mul d.wX).drop (-5) (by decide))).add (((d.wX.keep (-1)).left d.wr).left (d.wC (z.c.e))))).add
-    ((((((((d.wC (z.c.j)).mul d.wr).mul d.wX).mul d.wp0).drop (-5) (by decide)).add ((((d.trimN11_1.left d.wp0).left d.wX).left d.wr).left (d.wC ((-1))))).add (((d.trimN20_0.left d.wX).left d.wr).left (d.wC ((1))))).add
-    (((((d.wp0.keep (-1)).left d.wr).left (d.wC (z.c.e))).add ((((d.trimN11_1.left d.wp0).left d.wp0).left d.wr).left (d.wC ((1))))).add (((d.trimN20_0.left d.wp0).left d.wr).left (d.wC ((3)))))))).add
-    (((((((d.trimDN11_0.left d.wp0).left d.wr).left (d.wC ((-1)))).add (((d.trimW02_m3.left d.wt0).left d.wr).left (d.wC ((-4))))).add
-    (((((d.trimW12_m3.left d.wt0).left d.wr).left (d.wC ((4)))).add ((d.trimDN20_m1.left d.wr).left (d.wC ((-1))))).add ((((d.trimW02_m2.left d.wX).left d.wX).left d.wX).left (d.wC ((-1) * z.c.j))))).add
-    (((((d.wX.keep (-4)).left d.wX).left (d.wC ((-1/2) * z.c.I * z.c.j))).add (((d.wX.keep (-4)).left d.wX).left (d.wC ((1/2) * z.c.P * z.c.j)))).add
-    (((((d.trimW02_m3.left d.wX).left d.wX).left (d.wC ((-3) * z.c.e))).add (((d.trimW11_m3.left d.wX).left d.wX).left (d.wC ((-1/2) * z.c.j)))).add ((d.wX.keep (-5)).left (d.wC ((-1) * z.c.I * z.c.e)))))).add
-    (((((d.wX.keep (-5)).left (d.wC (z.c.P * z.c.e))).add ((d.wX.keep (-5)).left (d.wC ((-10/3) * z.c.P)))).add
-    ((((d.trimW11_m4.left d.wX).left (d.wC ((-1) * z.c.e))).add ((((d.wC ((2) * z.c.j)).mul d.wX).mul d.wW20).drop (-5) (by decide))).add ((d.trimW21_m4.left d.wX).left (d.wC ((1)))))).add
-    ((((d.trimW20_m5.left (d.wC ((2) * z.c.e))).add (d.trimW20_m5.left (d.wC ((-2))))).add (d.trimN11_m5.left (d.wC ((1))))).add
-    (((d.trimW30_m5.left (d.wC ((3)))).add (d.trimDW11_m5.left (d.wC ((1))))).add (d.trimDW21_m5.left (d.wC ((-1))))))))))
+  have p := (((((((((((((d.trimf2_m1.left d.wr).left d.wr).left d.wr).left d.wK).left d.wK).left (d.wC ((1/4)))).weaken (-5) (by decide)).add ((((((d.trimf2_m5.left d.wr).left d.wr).left d.wK).left d.wK).left (d.wC ((-1) * z.c.I))).weaken (-5) (by decide))).add
+    (((((((((d.trimf2_m7.left d.wt0).left d.wr).left d.wr).left d.wK).left d.wK).left (d.wC ((-1)))).weaken (-5) (by decide)).add ((((((d.trimW20_m5.left d.wr).left d.wr).left d.wK).left d.wK).left (d.wC ((-1/2)))).weaken (-5) (by decide))).add (((((d.trimf2_m9.left d.wr).left d.wK).left d.wK).left (d.wC (z.c.I ^ 2))).weaken (-5) (by decide)))).add
+    ((((((((d.trimf2_m11.left d.wt0).left d.wr).left d.wK).left d.wK).left (d.wC ((2) * z.c.I))).weaken (-5) (by decide)).add (((((d.trimW20_m9.left d.wr).left d.wK).left d.wK).left (d.wC (z.c.I))).weaken (-5) (by decide))).add
+    (((((((((d.trimf2_m13.left d.wt0).left d.wt0).left d.wr).left d.wK).left d.wK).left (d.wC ((1)))).weaken (-5) (by decide)).add ((((((d.trimW20_m11.left d.wt0).left d.wr).left d.wK).left d.wK).left (d.wC ((1)))).weaken (-5) (by decide))).add ((((((d.wC ((1/4))).mul d.wK).mul d.wr).mul (((d.wr.mul d.wr).mul d.wr).mul d.wN11)).drop (-5) (by decide)).weaken (-5) (by decide))))).add
+    (((((((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.wr).mul ((d.wr.mul d.wr).mul d.wN11)).drop (-5) (by decide)).weaken (-5) (by decide)).add (((((((d.trimN11_1.left d.wt0).left d.wr).left d.wr).left d.wr).left d.wK).left (d.wC ((-1)))).weaken (-5) (by decide))).add
+    (((((((((d.trimL02_1.left d.wt0).left d.wr).left d.wr).left d.wr).left d.wK).left (d.wC ((-2)))).weaken (-5) (by decide)).add ((((((d.wC ((-3/4) * z.c.j)).mul d.wK).mul d.wr).mul ((d.wr.mul d.wX).mul d.wX)).drop (-5) (by decide)).weaken (-5) (by decide))).add ((((((d.wX.keep (-1)).left d.wr).left d.wr).left d.wK).left (d.wC ((-3/2) * z.c.e))).weaken (-5) (by decide)))).add
+    ((((((((d.trimN20_0.left d.wX).left d.wr).left d.wr).left d.wK).left (d.wC ((-1/2)))).weaken (-5) (by decide)).add ((((((d.trimL11_0.left d.wX).left d.wr).left d.wr).left d.wK).left (d.wC ((-1/2)))).weaken (-5) (by decide))).add
+    (((((((d.trimN11_m1.left d.wr).left d.wr).left d.wK).left (d.wC (z.c.I ^ 2))).weaken (-5) (by decide)).add ((((((d.trimN11_m3.left d.wt0).left d.wr).left d.wr).left d.wK).left (d.wC ((2) * z.c.I))).weaken (-5) (by decide))).add ((((((d.trimL02_m3.left d.wt0).left d.wr).left d.wr).left d.wK).left (d.wC ((4) * z.c.I))).weaken (-5) (by decide)))))).add
+    ((((((((((d.trimN20_0.left d.wp0).left d.wr).left d.wr).left d.wK).left (d.wC ((-1)))).weaken (-5) (by decide)).add ((((((d.trimL11_0.left d.wp0).left d.wr).left d.wr).left d.wK).left (d.wC ((1)))).weaken (-5) (by decide))).add
+    (((((((((d.trimN11_m5.left d.wt0).left d.wt0).left d.wr).left d.wr).left d.wK).left (d.wC ((1)))).weaken (-5) (by decide)).add (((((((d.trimL02_m5.left d.wt0).left d.wt0).left d.wr).left d.wr).left d.wK).left (d.wC ((-4)))).weaken (-5) (by decide))).add (((((d.trimf2_m1.left d.wr).left d.wr).left d.wK).left (d.wC ((1/2)))).weaken (-5) (by decide)))).add
+    (((((((d.trimDN20_m1.left d.wr).left d.wr).left d.wK).left (d.wC ((1/2)))).weaken (-5) (by decide)).add (((((d.trimDL11_m1.left d.wr).left d.wr).left d.wK).left (d.wC ((1/2)))).weaken (-5) (by decide))).add
+    ((((((((d.wX.keep (-4)).left d.wX).left d.wr).left d.wK).left (d.wC ((3/2) * z.c.I * z.c.j))).weaken (-5) (by decide)).add (((((((d.wt0.keep (-3)).left d.wX).left d.wX).left d.wr).left d.wK).left (d.wC ((-1/2) * z.c.j))).weaken (-5) (by decide))).add (((((d.wX.keep (-5)).left d.wr).left d.wK).left (d.wC ((3) * z.c.I * z.c.e))).weaken (-5) (by decide))))).add
+    ((((((((d.trimN20_m4.left d.wX).left d.wr).left d.wK).left (d.wC (z.c.I))).weaken (-5) (by decide)).add (((((d.trimL11_m4.left d.wX).left d.wr).left d.wK).left (d.wC (z.c.I))).weaken (-5) (by decide))).add
+    ((((((((d.wt0.keep (-4)).left d.wX).left d.wr).left d.wK).left (d.wC ((-1) * z.c.e))).weaken (-5) (by decide)).add ((((((d.trimN20_m6.left d.wt0).left d.wX).left d.wr).left d.wK).left (d.wC ((1)))).weaken (-5) (by decide))).add ((((((d.trimL11_m6.left d.wt0).left d.wX).left d.wr).left d.wK).left (d.wC ((-1)))).weaken (-5) (by decide)))).add
+    ((((((((d.trimN20_m4.left d.wp0).left d.wr).left d.wK).left (d.wC ((2) * z.c.I))).weaken (-5) (by decide)).add (((((d.trimL11_m4.left d.wp0).left d.wr).left d.wK).left (d.wC ((-2) * z.c.I))).weaken (-5) (by decide))).add ((((d.trimf2_m5.left d.wr).left d.wK).left (d.wC ((-1) * z.c.I))).weaken (-5) (by decide))).add
+    ((((((d.trimDN20_m5.left d.wr).left d.wK).left (d.wC ((-1) * z.c.I))).weaken (-5) (by decide)).add ((((d.trimDL11_m5.left d.wr).left d.wK).left (d.wC ((-1) * z.c.I))).weaken (-5) (by decide))).add ((((((d.trimN20_m6.left d.wt0).left d.wp0).left d.wr).left d.wK).left (d.wC ((2)))).weaken (-5) (by decide))))))).add
+    (((((((((((d.trimL11_m6.left d.wt0).left d.wp0).left d.wr).left d.wK).left (d.wC ((2)))).weaken (-5) (by decide)).add (((((d.trimW11_m4.left d.wp0).left d.wr).left d.wK).left (d.wC ((1)))).weaken (-5) (by decide))).add
+    (((((((d.trimf2_m7.left d.wt0).left d.wr).left d.wK).left (d.wC ((3)))).weaken (-5) (by decide)).add (((((d.trimDN20_m7.left d.wt0).left d.wr).left d.wK).left (d.wC ((-1)))).weaken (-5) (by decide))).add (((((d.trimDL11_m7.left d.wt0).left d.wr).left d.wK).left (d.wC ((1)))).weaken (-5) (by decide)))).add
+    ((((((d.trimW20_m5.left d.wr).left d.wK).left (d.wC ((1)))).weaken (-5) (by decide)).add (((((((d.wp0.keep (-6)).left d.wX).left d.wX).left d.wX).left d.wK).left (d.wC ((1/2) * z.c.j))).weaken (-5) (by decide))).add
+    ((((((((d.wp0.keep (-7)).left d.wX).left d.wX).left d.wK).left (d.wC ((3/2) * z.c.e))).weaken (-5) (by decide)).add (((((d.trimf2_m7.left d.wp0).left d.wX).left d.wK).left (d.wC ((-3)))).weaken (-5) (by decide))).add (((((d.trimf2_m7.left d.wp0).left d.wp0).left d.wK).left (d.wC ((1)))).weaken (-5) (by decide))))).add
+    (((((((d.trimDf2_m8.left d.wp0).left d.wK).left (d.wC ((1)))).weaken (-5) (by decide)).add ((((((d.trimN02_2.left d.wt0).left d.wp0).left d.wr).left d.wr).left (d.wC ((4)))).weaken (-5) (by decide))).add
+    (((((((d.trimN11_1.left d.wt0).left d.wr).left d.wr).left (d.wC ((2)))).weaken (-5) (by decide)).add ((((((d.wC ((1/2) * z.c.j)).mul d.wr).mul d.wX).mul d.wX).drop (-5) (by decide)).weaken (-5) (by decide))).add ((((d.wX.keep (-1)).left d.wr).left (d.wC (z.c.e))).weaken (-5) (by decide)))).add
+    (((((((((d.wC (z.c.j)).mul d.wr).mul d.wX).mul d.wp0).drop (-5) (by decide)).weaken (-5) (by decide)).add (((((d.trimN11_1.left d.wp0).left d.wX).left d.wr).left (d.wC ((-1)))).weaken (-5) (by decide))).add ((((d.trimN20_0.left d.wX).left d.wr).left (d.wC ((1)))).weaken (-5) (by decide))).add
+    ((((((d.wp0.keep (-1)).left d.wr).left (d.wC (z.c.e))).weaken (-5) (by decide)).add (((((d.trimN11_1.left d.wp0).left d.wp0).left d.wr).left (d.wC ((1)))).weaken (-5) (by decide))).add ((((d.trimN20_0.left d.wp0).left d.wr).left (d.wC ((3)))).weaken (-5) (by decide)))))).add
+    ((((((((d.trimDN11_0.left d.wp0).left d.wr).left (d.wC ((-1)))).weaken (-5) (by decide)).add ((((d.trimW02_m3.left d.wt0).left d.wr).left (d.wC ((-4)))).weaken (-5) (by decide))).add
+    ((((((d.trimW12_m3.left d.wt0).left d.wr).left (d.wC ((4)))).weaken (-5) (by decide)).add (((d.trimDN20_m1.left d.wr).left (d.wC ((-1)))).weaken (-5) (by decide))).add (((((d.trimW02_m2.left d.wX).left d.wX).left d.wX).left (d.wC ((-1) * z.c.j))).weaken (-5) (by decide)))).add
+    ((((((d.wX.keep (-4)).left d.wX).left (d.wC ((-1/2) * z.c.I * z.c.j))).weaken (-5) (by decide)).add ((((d.wX.keep (-4)).left d.wX).left (d.wC ((1/2) * z.c.P * z.c.j))).weaken (-5) (by decide))).add
+    ((((((d.trimW02_m3.left d.wX).left d.wX).left (d.wC ((-3) * z.c.e))).weaken (-5) (by decide)).add ((((d.trimW11_m3.left d.wX).left d.wX).left (d.wC ((-1/2) * z.c.j))).weaken (-5) (by decide))).add (((d.wX.keep (-5)).left (d.wC ((-1) * z.c.I * z.c.e))).weaken (-5) (by decide))))).add
+    ((((((d.wX.keep (-5)).left (d.wC (z.c.P * z.c.e))).weaken (-5) (by decide)).add (((d.wX.keep (-5)).left (d.wC ((-10/3) * z.c.P))).weaken (-5) (by decide))).add
+    (((((d.trimW11_m4.left d.wX).left (d.wC ((-1) * z.c.e))).weaken (-5) (by decide)).add (((((d.wC ((2) * z.c.j)).mul d.wX).mul d.wW20).drop (-5) (by decide)).weaken (-5) (by decide))).add (((d.trimW21_m4.left d.wX).left (d.wC ((1)))).weaken (-5) (by decide)))).add
+    (((((d.trimW20_m5.left (d.wC ((2) * z.c.e))).weaken (-5) (by decide)).add ((d.trimW20_m5.left (d.wC ((-2)))).weaken (-5) (by decide))).add ((d.trimN11_m5.left (d.wC ((1)))).weaken (-5) (by decide))).add
+    ((((d.trimW30_m5.left (d.wC ((3)))).weaken (-5) (by decide)).add ((d.trimDW11_m5.left (d.wC ((1)))).weaken (-5) (by decide))).add ((d.trimDW21_m5.left (d.wC ((-1)))).weaken (-5) (by decide))))))))
   apply p.change
   · simp only [Jet.N21,d.h4,d.h5,d.reassemble,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero]
     all_goals ring
@@ -453,34 +453,34 @@ theorem wN21 : Weight z s J (7) z.N21 :=
 theorem trimDN21_0 : Trim z s J (0) (z.D (z.N21)) (((z.D (pieceN21_7 z) + z.D (pieceN21_6 z) + z.D (pieceN21_5 z)) +
     (z.D (pieceN21_4 z) + z.D (pieceN21_3 z) + z.D (pieceN21_2 z) + z.D (pieceN21_1 z)))) :=
   by
-  have t := (d.mainN21.relax (1) (by decide) ((((d.boundpieceN21_0.lift (0) (by decide)).add (d.boundpieceN21_m1.lift (0) (by decide))).add (d.boundpieceN21_m2.lift (0) (by decide))).add
-    (((d.boundpieceN21_m3.lift (0) (by decide)).add (d.boundpieceN21_m4.lift (0) (by decide))).add (d.boundpieceN21_m5.lift (0) (by decide)))) (u := ((pieceN21_7 z + pieceN21_6 z + pieceN21_5 z) +
+  have t := (d.mainN21.relax (1) (by decide) ((((d.boundpieceN21_0.lift (1 - 1) (by decide)).add (d.boundpieceN21_m1.lift (1 - 1) (by decide))).add (d.boundpieceN21_m2.lift (1 - 1) (by decide))).add
+    (((d.boundpieceN21_m3.lift (1 - 1) (by decide)).add (d.boundpieceN21_m4.lift (1 - 1) (by decide))).add (d.boundpieceN21_m5.lift (1 - 1) (by decide)))) (u := ((pieceN21_7 z + pieceN21_6 z + pieceN21_5 z) +
     (pieceN21_4 z + pieceN21_3 z + pieceN21_2 z + pieceN21_1 z))) (by ring)).diff d
-  simpa only [d.data.flow.der.add] using t
+  simpa only [d.data.flow.der.add] using t.weaken (0) (by decide)
 
 theorem trimDN21_2 : Trim z s J (2) (z.D (z.N21)) (((z.D (pieceN21_7 z) + z.D (pieceN21_6 z)) +
     (z.D (pieceN21_5 z) + z.D (pieceN21_4 z) + z.D (pieceN21_3 z)))) :=
   by
-  have t := (d.mainN21.relax (3) (by decide) (((((d.boundpieceN21_2.lift (2) (by decide)).add (d.boundpieceN21_1.lift (2) (by decide))).add (d.boundpieceN21_0.lift (2) (by decide))).add (d.boundpieceN21_m1.lift (2) (by decide))).add
-    ((((d.boundpieceN21_m2.lift (2) (by decide)).add (d.boundpieceN21_m3.lift (2) (by decide))).add (d.boundpieceN21_m4.lift (2) (by decide))).add (d.boundpieceN21_m5.lift (2) (by decide)))) (u := ((pieceN21_7 z + pieceN21_6 z) +
+  have t := (d.mainN21.relax (3) (by decide) (((((d.boundpieceN21_2.lift (3 - 1) (by decide)).add (d.boundpieceN21_1.lift (3 - 1) (by decide))).add (d.boundpieceN21_0.lift (3 - 1) (by decide))).add (d.boundpieceN21_m1.lift (3 - 1) (by decide))).add
+    ((((d.boundpieceN21_m2.lift (3 - 1) (by decide)).add (d.boundpieceN21_m3.lift (3 - 1) (by decide))).add (d.boundpieceN21_m4.lift (3 - 1) (by decide))).add (d.boundpieceN21_m5.lift (3 - 1) (by decide)))) (u := ((pieceN21_7 z + pieceN21_6 z) +
     (pieceN21_5 z + pieceN21_4 z + pieceN21_3 z))) (by ring)).diff d
-  simpa only [d.data.flow.der.add] using t
+  simpa only [d.data.flow.der.add] using t.weaken (2) (by decide)
 
 theorem trimDN21_4 : Trim z s J (4) (z.D (z.N21)) ((z.D (pieceN21_7 z) + z.D (pieceN21_6 z) + z.D (pieceN21_5 z))) :=
   by
-  have t := (d.mainN21.relax (5) (by decide) ((((d.boundpieceN21_4.lift (4) (by decide)).add (d.boundpieceN21_3.lift (4) (by decide))).add
-    (((d.boundpieceN21_2.lift (4) (by decide)).add (d.boundpieceN21_1.lift (4) (by decide))).add (d.boundpieceN21_0.lift (4) (by decide)))).add
-    (((d.boundpieceN21_m1.lift (4) (by decide)).add (d.boundpieceN21_m2.lift (4) (by decide))).add
-    (((d.boundpieceN21_m3.lift (4) (by decide)).add (d.boundpieceN21_m4.lift (4) (by decide))).add (d.boundpieceN21_m5.lift (4) (by decide))))) (u := (pieceN21_7 z + pieceN21_6 z + pieceN21_5 z)) (by ring)).diff d
-  simpa only [d.data.flow.der.add] using t
+  have t := (d.mainN21.relax (5) (by decide) ((((d.boundpieceN21_4.lift (5 - 1) (by decide)).add (d.boundpieceN21_3.lift (5 - 1) (by decide))).add
+    (((d.boundpieceN21_2.lift (5 - 1) (by decide)).add (d.boundpieceN21_1.lift (5 - 1) (by decide))).add (d.boundpieceN21_0.lift (5 - 1) (by decide)))).add
+    (((d.boundpieceN21_m1.lift (5 - 1) (by decide)).add (d.boundpieceN21_m2.lift (5 - 1) (by decide))).add
+    (((d.boundpieceN21_m3.lift (5 - 1) (by decide)).add (d.boundpieceN21_m4.lift (5 - 1) (by decide))).add (d.boundpieceN21_m5.lift (5 - 1) (by decide))))) (u := (pieceN21_7 z + pieceN21_6 z + pieceN21_5 z)) (by ring)).diff d
+  simpa only [d.data.flow.der.add] using t.weaken (4) (by decide)
 
 theorem trimDN21_6 : Trim z s J (6) (z.D (z.N21)) (z.D (pieceN21_7 z)) :=
   by
-  have t := (d.mainN21.relax (7) (by decide) (((((d.boundpieceN21_6.lift (6) (by decide)).add (d.boundpieceN21_5.lift (6) (by decide))).add (d.boundpieceN21_4.lift (6) (by decide))).add
-    (((d.boundpieceN21_3.lift (6) (by decide)).add (d.boundpieceN21_2.lift (6) (by decide))).add (d.boundpieceN21_1.lift (6) (by decide)))).add
-    ((((d.boundpieceN21_0.lift (6) (by decide)).add (d.boundpieceN21_m1.lift (6) (by decide))).add (d.boundpieceN21_m2.lift (6) (by decide))).add
-    (((d.boundpieceN21_m3.lift (6) (by decide)).add (d.boundpieceN21_m4.lift (6) (by decide))).add (d.boundpieceN21_m5.lift (6) (by decide))))) (u := pieceN21_7 z) (by ring)).diff d
-  simpa only [d.data.flow.der.add] using t
+  have t := (d.mainN21.relax (7) (by decide) (((((d.boundpieceN21_6.lift (7 - 1) (by decide)).add (d.boundpieceN21_5.lift (7 - 1) (by decide))).add (d.boundpieceN21_4.lift (7 - 1) (by decide))).add
+    (((d.boundpieceN21_3.lift (7 - 1) (by decide)).add (d.boundpieceN21_2.lift (7 - 1) (by decide))).add (d.boundpieceN21_1.lift (7 - 1) (by decide)))).add
+    ((((d.boundpieceN21_0.lift (7 - 1) (by decide)).add (d.boundpieceN21_m1.lift (7 - 1) (by decide))).add (d.boundpieceN21_m2.lift (7 - 1) (by decide))).add
+    (((d.boundpieceN21_m3.lift (7 - 1) (by decide)).add (d.boundpieceN21_m4.lift (7 - 1) (by decide))).add (d.boundpieceN21_m5.lift (7 - 1) (by decide))))) (u := pieceN21_7 z) (by ring)).diff d
+  simpa only [d.data.flow.der.add] using t.weaken (6) (by decide)
 
 theorem trimN21_m5 : Trim z s J (-5) (z.N21) ((((pieceN21_7 z + pieceN21_6 z + pieceN21_5 z) +
     (pieceN21_4 z + pieceN21_3 z + pieceN21_2 z)) +
@@ -492,45 +492,45 @@ theorem trimN21_m3 : Trim z s J (-3) (z.N21) ((((pieceN21_7 z + pieceN21_6 z) +
     (pieceN21_5 z + pieceN21_4 z + pieceN21_3 z)) +
     ((pieceN21_2 z + pieceN21_1 z + pieceN21_0 z) +
     (pieceN21_m1 z + pieceN21_m2 z + pieceN21_m3 z)))) :=
-  d.mainN21.relax (-3) (by decide) ((d.boundpieceN21_m4.lift (-4) (by decide)).add (d.boundpieceN21_m5.lift (-4) (by decide))) (u := (((pieceN21_7 z + pieceN21_6 z) +
+  d.mainN21.relax (-3) (by decide) ((d.boundpieceN21_m4.lift (-3 - 1) (by decide)).add (d.boundpieceN21_m5.lift (-3 - 1) (by decide))) (u := (((pieceN21_7 z + pieceN21_6 z) +
     (pieceN21_5 z + pieceN21_4 z + pieceN21_3 z)) +
     ((pieceN21_2 z + pieceN21_1 z + pieceN21_0 z) +
     (pieceN21_m1 z + pieceN21_m2 z + pieceN21_m3 z)))) (by ring)
 
 theorem trimN21_1 : Trim z s J (1) (z.N21) (((pieceN21_7 z + pieceN21_6 z + pieceN21_5 z) +
     (pieceN21_4 z + pieceN21_3 z + pieceN21_2 z + pieceN21_1 z))) :=
-  d.mainN21.relax (1) (by decide) ((((d.boundpieceN21_0.lift (0) (by decide)).add (d.boundpieceN21_m1.lift (0) (by decide))).add (d.boundpieceN21_m2.lift (0) (by decide))).add
-    (((d.boundpieceN21_m3.lift (0) (by decide)).add (d.boundpieceN21_m4.lift (0) (by decide))).add (d.boundpieceN21_m5.lift (0) (by decide)))) (u := ((pieceN21_7 z + pieceN21_6 z + pieceN21_5 z) +
+  d.mainN21.relax (1) (by decide) ((((d.boundpieceN21_0.lift (1 - 1) (by decide)).add (d.boundpieceN21_m1.lift (1 - 1) (by decide))).add (d.boundpieceN21_m2.lift (1 - 1) (by decide))).add
+    (((d.boundpieceN21_m3.lift (1 - 1) (by decide)).add (d.boundpieceN21_m4.lift (1 - 1) (by decide))).add (d.boundpieceN21_m5.lift (1 - 1) (by decide)))) (u := ((pieceN21_7 z + pieceN21_6 z + pieceN21_5 z) +
     (pieceN21_4 z + pieceN21_3 z + pieceN21_2 z + pieceN21_1 z))) (by ring)
 
 theorem trimN21_2 : Trim z s J (2) (z.N21) (((pieceN21_7 z + pieceN21_6 z + pieceN21_5 z) +
     (pieceN21_4 z + pieceN21_3 z + pieceN21_2 z))) :=
-  d.mainN21.relax (2) (by decide) ((((d.boundpieceN21_1.lift (1) (by decide)).add (d.boundpieceN21_0.lift (1) (by decide))).add (d.boundpieceN21_m1.lift (1) (by decide))).add
-    ((((d.boundpieceN21_m2.lift (1) (by decide)).add (d.boundpieceN21_m3.lift (1) (by decide))).add (d.boundpieceN21_m4.lift (1) (by decide))).add (d.boundpieceN21_m5.lift (1) (by decide)))) (u := ((pieceN21_7 z + pieceN21_6 z + pieceN21_5 z) +
+  d.mainN21.relax (2) (by decide) ((((d.boundpieceN21_1.lift (2 - 1) (by decide)).add (d.boundpieceN21_0.lift (2 - 1) (by decide))).add (d.boundpieceN21_m1.lift (2 - 1) (by decide))).add
+    ((((d.boundpieceN21_m2.lift (2 - 1) (by decide)).add (d.boundpieceN21_m3.lift (2 - 1) (by decide))).add (d.boundpieceN21_m4.lift (2 - 1) (by decide))).add (d.boundpieceN21_m5.lift (2 - 1) (by decide)))) (u := ((pieceN21_7 z + pieceN21_6 z + pieceN21_5 z) +
     (pieceN21_4 z + pieceN21_3 z + pieceN21_2 z))) (by ring)
 
 theorem trimN21_3 : Trim z s J (3) (z.N21) (((pieceN21_7 z + pieceN21_6 z) +
     (pieceN21_5 z + pieceN21_4 z + pieceN21_3 z))) :=
-  d.mainN21.relax (3) (by decide) (((((d.boundpieceN21_2.lift (2) (by decide)).add (d.boundpieceN21_1.lift (2) (by decide))).add (d.boundpieceN21_0.lift (2) (by decide))).add (d.boundpieceN21_m1.lift (2) (by decide))).add
-    ((((d.boundpieceN21_m2.lift (2) (by decide)).add (d.boundpieceN21_m3.lift (2) (by decide))).add (d.boundpieceN21_m4.lift (2) (by decide))).add (d.boundpieceN21_m5.lift (2) (by decide)))) (u := ((pieceN21_7 z + pieceN21_6 z) +
+  d.mainN21.relax (3) (by decide) (((((d.boundpieceN21_2.lift (3 - 1) (by decide)).add (d.boundpieceN21_1.lift (3 - 1) (by decide))).add (d.boundpieceN21_0.lift (3 - 1) (by decide))).add (d.boundpieceN21_m1.lift (3 - 1) (by decide))).add
+    ((((d.boundpieceN21_m2.lift (3 - 1) (by decide)).add (d.boundpieceN21_m3.lift (3 - 1) (by decide))).add (d.boundpieceN21_m4.lift (3 - 1) (by decide))).add (d.boundpieceN21_m5.lift (3 - 1) (by decide)))) (u := ((pieceN21_7 z + pieceN21_6 z) +
     (pieceN21_5 z + pieceN21_4 z + pieceN21_3 z))) (by ring)
 
 theorem trimN21_4 : Trim z s J (4) (z.N21) ((pieceN21_7 z + pieceN21_6 z + pieceN21_5 z + pieceN21_4 z)) :=
-  d.mainN21.relax (4) (by decide) (((((d.boundpieceN21_3.lift (3) (by decide)).add (d.boundpieceN21_2.lift (3) (by decide))).add (d.boundpieceN21_1.lift (3) (by decide))).add (d.boundpieceN21_0.lift (3) (by decide))).add
-    (((d.boundpieceN21_m1.lift (3) (by decide)).add (d.boundpieceN21_m2.lift (3) (by decide))).add
-    (((d.boundpieceN21_m3.lift (3) (by decide)).add (d.boundpieceN21_m4.lift (3) (by decide))).add (d.boundpieceN21_m5.lift (3) (by decide))))) (u := (pieceN21_7 z + pieceN21_6 z + pieceN21_5 z + pieceN21_4 z)) (by ring)
+  d.mainN21.relax (4) (by decide) (((((d.boundpieceN21_3.lift (4 - 1) (by decide)).add (d.boundpieceN21_2.lift (4 - 1) (by decide))).add (d.boundpieceN21_1.lift (4 - 1) (by decide))).add (d.boundpieceN21_0.lift (4 - 1) (by decide))).add
+    (((d.boundpieceN21_m1.lift (4 - 1) (by decide)).add (d.boundpieceN21_m2.lift (4 - 1) (by decide))).add
+    (((d.boundpieceN21_m3.lift (4 - 1) (by decide)).add (d.boundpieceN21_m4.lift (4 - 1) (by decide))).add (d.boundpieceN21_m5.lift (4 - 1) (by decide))))) (u := (pieceN21_7 z + pieceN21_6 z + pieceN21_5 z + pieceN21_4 z)) (by ring)
 
 theorem trimN21_5 : Trim z s J (5) (z.N21) ((pieceN21_7 z + pieceN21_6 z + pieceN21_5 z)) :=
-  d.mainN21.relax (5) (by decide) ((((d.boundpieceN21_4.lift (4) (by decide)).add (d.boundpieceN21_3.lift (4) (by decide))).add
-    (((d.boundpieceN21_2.lift (4) (by decide)).add (d.boundpieceN21_1.lift (4) (by decide))).add (d.boundpieceN21_0.lift (4) (by decide)))).add
-    (((d.boundpieceN21_m1.lift (4) (by decide)).add (d.boundpieceN21_m2.lift (4) (by decide))).add
-    (((d.boundpieceN21_m3.lift (4) (by decide)).add (d.boundpieceN21_m4.lift (4) (by decide))).add (d.boundpieceN21_m5.lift (4) (by decide))))) (u := (pieceN21_7 z + pieceN21_6 z + pieceN21_5 z)) (by ring)
+  d.mainN21.relax (5) (by decide) ((((d.boundpieceN21_4.lift (5 - 1) (by decide)).add (d.boundpieceN21_3.lift (5 - 1) (by decide))).add
+    (((d.boundpieceN21_2.lift (5 - 1) (by decide)).add (d.boundpieceN21_1.lift (5 - 1) (by decide))).add (d.boundpieceN21_0.lift (5 - 1) (by decide)))).add
+    (((d.boundpieceN21_m1.lift (5 - 1) (by decide)).add (d.boundpieceN21_m2.lift (5 - 1) (by decide))).add
+    (((d.boundpieceN21_m3.lift (5 - 1) (by decide)).add (d.boundpieceN21_m4.lift (5 - 1) (by decide))).add (d.boundpieceN21_m5.lift (5 - 1) (by decide))))) (u := (pieceN21_7 z + pieceN21_6 z + pieceN21_5 z)) (by ring)
 
 theorem trimN21_7 : Trim z s J (7) (z.N21) (pieceN21_7 z) :=
-  d.mainN21.relax (7) (by decide) (((((d.boundpieceN21_6.lift (6) (by decide)).add (d.boundpieceN21_5.lift (6) (by decide))).add (d.boundpieceN21_4.lift (6) (by decide))).add
-    (((d.boundpieceN21_3.lift (6) (by decide)).add (d.boundpieceN21_2.lift (6) (by decide))).add (d.boundpieceN21_1.lift (6) (by decide)))).add
-    ((((d.boundpieceN21_0.lift (6) (by decide)).add (d.boundpieceN21_m1.lift (6) (by decide))).add (d.boundpieceN21_m2.lift (6) (by decide))).add
-    (((d.boundpieceN21_m3.lift (6) (by decide)).add (d.boundpieceN21_m4.lift (6) (by decide))).add (d.boundpieceN21_m5.lift (6) (by decide))))) (u := pieceN21_7 z) (by ring)
+  d.mainN21.relax (7) (by decide) (((((d.boundpieceN21_6.lift (7 - 1) (by decide)).add (d.boundpieceN21_5.lift (7 - 1) (by decide))).add (d.boundpieceN21_4.lift (7 - 1) (by decide))).add
+    (((d.boundpieceN21_3.lift (7 - 1) (by decide)).add (d.boundpieceN21_2.lift (7 - 1) (by decide))).add (d.boundpieceN21_1.lift (7 - 1) (by decide)))).add
+    ((((d.boundpieceN21_0.lift (7 - 1) (by decide)).add (d.boundpieceN21_m1.lift (7 - 1) (by decide))).add (d.boundpieceN21_m2.lift (7 - 1) (by decide))).add
+    (((d.boundpieceN21_m3.lift (7 - 1) (by decide)).add (d.boundpieceN21_m4.lift (7 - 1) (by decide))).add (d.boundpieceN21_m5.lift (7 - 1) (by decide))))) (u := pieceN21_7 z) (by ring)
 
 end Survey
 

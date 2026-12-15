@@ -105,6 +105,11 @@ theorem expand (f : Trim z s J p x x') (g : Weight z s J q y)
   rw [show p+q-1 = p-1+q by ring]
   exact f.err.mul g
 
+theorem expandAt (f : Trim z s J p x x') (g : Weight z s J q y) (r : ℤ) (a : p+q=r)
+    (h : Trim z s J r (x'*y) y') : Trim z s J r (x*y) y' := by
+  subst r
+  exact f.expand g h
+
 theorem diff (f : Trim z s J p x x') (d : Survey z s J Y) :
     Trim z s J (p-1) (z.D x) (z.D x') :=
   ⟨by rw [← d.data.flow.der.sub];exact f.err.diff d⟩

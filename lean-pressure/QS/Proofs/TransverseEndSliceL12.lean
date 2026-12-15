@@ -131,10 +131,10 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpieceL12_1 :
     Weight z s J (1) (pieceL12_1 z) := by
   rw [← d.eq_termsL12_1]
-  exact (((((((d.wC ((-1))).mul d.wK).mul d.wt0).mul d.boundpieceW20_m5).add ((((d.wC ((1))).mul d.wr).mul d.wt0).mul d.boundpieceW02_3)).add
-    (((((d.wC ((-2))).mul d.boundpieceN02_8).mul d.boundpiecef2_m7).add (((d.wC ((-2))).mul d.boundpieceN02_6).mul d.boundpiecef2_m5)).add (((d.wC ((-2))).mul d.boundpieceN02_4).mul d.boundpiecef2_m3))).add
-    ((((((d.wC ((-2))).mul d.boundpieceN02_2).mul d.boundpiecef2_m1).add (((d.wC ((-2))).mul d.boundpieceL02_1).mul d.boundpieceN20_0)).add ((d.wC ((-1))).mul d.boundpieceN11_1)).add
-    ((((d.wC ((1))).mul d.boundpieceL02_1).add ((d.wC ((1))).mul d.boundpieceN21_1)).add ((d.wC ((-1/2))).mul (d.boundpieceW11_2.diff d)))))
+  exact ((((((((d.wC ((-1))).mul d.wK).mul d.wt0).mul d.boundpieceW20_m5).lift (1) (by decide)).add (((((d.wC ((1))).mul d.wr).mul d.wt0).mul d.boundpieceW02_3).lift (1) (by decide))).add
+    ((((((d.wC ((-2))).mul d.boundpieceN02_8).mul d.boundpiecef2_m7).lift (1) (by decide)).add ((((d.wC ((-2))).mul d.boundpieceN02_6).mul d.boundpiecef2_m5).lift (1) (by decide))).add ((((d.wC ((-2))).mul d.boundpieceN02_4).mul d.boundpiecef2_m3).lift (1) (by decide)))).add
+    (((((((d.wC ((-2))).mul d.boundpieceN02_2).mul d.boundpiecef2_m1).lift (1) (by decide)).add ((((d.wC ((-2))).mul d.boundpieceL02_1).mul d.boundpieceN20_0).lift (1) (by decide))).add (((d.wC ((-1))).mul d.boundpieceN11_1).lift (1) (by decide))).add
+    (((((d.wC ((1))).mul d.boundpieceL02_1).lift (1) (by decide)).add (((d.wC ((1))).mul d.boundpieceN21_1).lift (1) (by decide))).add (((d.wC ((-1/2))).mul (d.boundpieceW11_2.diff d)).lift (1) (by decide)))))
 
 def termsL12_0 (z : Jet F) : F := (algebraMap ℝ F ((-2)) * pieceN02_8 z * piecef2_m8 z + algebraMap ℝ F ((-2)) * pieceN02_2 z * piecef2_m2 z + algebraMap ℝ F ((1)) * pieceN21_0 z)
 
@@ -149,7 +149,7 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpieceL12_0 :
     Weight z s J (0) (pieceL12_0 z) := by
   rw [← d.eq_termsL12_0]
-  exact (((((d.wC ((-2))).mul d.boundpieceN02_8).mul d.boundpiecef2_m8).add (((d.wC ((-2))).mul d.boundpieceN02_2).mul d.boundpiecef2_m2)).add ((d.wC ((1))).mul d.boundpieceN21_0))
+  exact ((((((d.wC ((-2))).mul d.boundpieceN02_8).mul d.boundpiecef2_m8).lift (0) (by decide)).add ((((d.wC ((-2))).mul d.boundpieceN02_2).mul d.boundpiecef2_m2).lift (0) (by decide))).add (((d.wC ((1))).mul d.boundpieceN21_0).lift (0) (by decide)))
 
 def termsL12_m1 (z : Jet F) : F := (((algebraMap ℝ F ((-1) * z.c.I) * z.K * pieceW20_m5 z + algebraMap ℝ F (z.c.I) * z.r * pieceW02_3 z + algebraMap ℝ F ((-2)) * pieceN02_8 z * piecef2_m9 z) +
     (algebraMap ℝ F ((-2)) * pieceN02_6 z * piecef2_m7 z + algebraMap ℝ F ((-2)) * pieceN02_4 z * piecef2_m5 z + algebraMap ℝ F ((-2)) * pieceN02_2 z * piecef2_m3 z)) +
@@ -168,10 +168,10 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpieceL12_m1 :
     Weight z s J (-1) (pieceL12_m1 z) := by
   rw [← d.eq_termsL12_m1]
-  exact (((((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.boundpieceW20_m5).add (((d.wC (z.c.I)).mul d.wr).mul d.boundpieceW02_3)).add (((d.wC ((-2))).mul d.boundpieceN02_8).mul d.boundpiecef2_m9)).add
-    (((((d.wC ((-2))).mul d.boundpieceN02_6).mul d.boundpiecef2_m7).add (((d.wC ((-2))).mul d.boundpieceN02_4).mul d.boundpiecef2_m5)).add (((d.wC ((-2))).mul d.boundpieceN02_2).mul d.boundpiecef2_m3))).add
-    ((((((d.wC ((-2))).mul d.boundpieceN02_0).mul d.boundpiecef2_m1).add (((d.wC ((-2))).mul d.boundpieceL02_1).mul d.boundpieceN20_m2)).add (((d.wC ((-2))).mul d.boundpieceL02_m1).mul d.boundpieceN20_0)).add
-    ((((d.wC ((-1))).mul d.boundpieceN11_m1).add ((d.wC ((1))).mul d.boundpieceL02_m1)).add ((d.wC ((1))).mul d.boundpieceN21_m1))))
+  exact ((((((((d.wC ((-1) * z.c.I)).mul d.wK).mul d.boundpieceW20_m5).lift (-1) (by decide)).add ((((d.wC (z.c.I)).mul d.wr).mul d.boundpieceW02_3).lift (-1) (by decide))).add ((((d.wC ((-2))).mul d.boundpieceN02_8).mul d.boundpiecef2_m9).lift (-1) (by decide))).add
+    ((((((d.wC ((-2))).mul d.boundpieceN02_6).mul d.boundpiecef2_m7).lift (-1) (by decide)).add ((((d.wC ((-2))).mul d.boundpieceN02_4).mul d.boundpiecef2_m5).lift (-1) (by decide))).add ((((d.wC ((-2))).mul d.boundpieceN02_2).mul d.boundpiecef2_m3).lift (-1) (by decide)))).add
+    (((((((d.wC ((-2))).mul d.boundpieceN02_0).mul d.boundpiecef2_m1).lift (-1) (by decide)).add ((((d.wC ((-2))).mul d.boundpieceL02_1).mul d.boundpieceN20_m2).lift (-1) (by decide))).add ((((d.wC ((-2))).mul d.boundpieceL02_m1).mul d.boundpieceN20_0).lift (-1) (by decide))).add
+    (((((d.wC ((-1))).mul d.boundpieceN11_m1).lift (-1) (by decide)).add (((d.wC ((1))).mul d.boundpieceL02_m1).lift (-1) (by decide))).add (((d.wC ((1))).mul d.boundpieceN21_m1).lift (-1) (by decide)))))
 
 def termsL12_m2 (z : Jet F) : F := (algebraMap ℝ F ((-2)) * pieceN02_6 z * piecef2_m8 z + algebraMap ℝ F ((-2)) * pieceN02_0 z * piecef2_m2 z + algebraMap ℝ F ((1)) * pieceN21_m2 z)
 
@@ -197,8 +197,8 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpieceL12_m3 :
     Weight z s J (-3) (pieceL12_m3 z) := by
   rw [← d.eq_termsL12_m3]
-  exact ((((((d.wC ((-2))).mul d.boundpieceN02_6).mul d.boundpiecef2_m9).add (((d.wC ((-2))).mul d.boundpieceN02_4).mul d.boundpiecef2_m7)).add (((d.wC ((-2))).mul d.boundpieceN02_2).mul d.boundpiecef2_m5)).add
-    ((((((d.wC ((-2))).mul d.boundpieceN02_0).mul d.boundpiecef2_m3).add (((d.wC ((-2))).mul d.boundpieceL02_1).mul d.boundpieceN20_m4)).add (((d.wC ((-2))).mul d.boundpieceL02_m1).mul d.boundpieceN20_m2)).add ((d.wC ((1))).mul d.boundpieceN21_m3)))
+  exact (((((((d.wC ((-2))).mul d.boundpieceN02_6).mul d.boundpiecef2_m9).lift (-3) (by decide)).add ((((d.wC ((-2))).mul d.boundpieceN02_4).mul d.boundpiecef2_m7).lift (-3) (by decide))).add ((((d.wC ((-2))).mul d.boundpieceN02_2).mul d.boundpiecef2_m5).lift (-3) (by decide))).add
+    (((((((d.wC ((-2))).mul d.boundpieceN02_0).mul d.boundpiecef2_m3).lift (-3) (by decide)).add ((((d.wC ((-2))).mul d.boundpieceL02_1).mul d.boundpieceN20_m4).lift (-3) (by decide))).add ((((d.wC ((-2))).mul d.boundpieceL02_m1).mul d.boundpieceN20_m2).lift (-3) (by decide))).add (((d.wC ((1))).mul d.boundpieceN21_m3).lift (-3) (by decide))))
 
 def termsL12_m4 (z : Jet F) : F := (algebraMap ℝ F ((-2)) * pieceN02_4 z * piecef2_m8 z + algebraMap ℝ F ((1)) * pieceN21_m4 z)
 
@@ -228,20 +228,20 @@ set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogen
 theorem boundpieceL12_m5 :
     Weight z s J (-5) (pieceL12_m5 z) := by
   rw [← d.eq_termsL12_m5]
-  exact ((((((((d.wC ((1/2))).mul d.wK).mul d.wr).mul d.boundpieceW20_m5).add ((((d.wC ((-1/2))).mul d.wr).mul d.wr).mul d.boundpieceW02_3)).add (((d.wC ((-2))).mul d.boundpieceN02_8).mul d.boundpiecef2_m13)).add
-    ((((((d.wC ((-2))).mul d.boundpieceN02_4).mul d.boundpiecef2_m9).add (((d.wC ((-2))).mul d.boundpieceN02_2).mul d.boundpiecef2_m7)).add (((d.wC ((-2))).mul d.boundpieceN02_0).mul d.boundpiecef2_m5)).add (((d.wC ((-2))).mul d.boundpieceN02_m4).mul d.boundpiecef2_m1))).add
-    ((((((d.wC ((-2))).mul d.boundpieceL02_1).mul d.boundpieceN20_m6).add (((d.wC ((-2))).mul d.boundpieceL02_m1).mul d.boundpieceN20_m4)).add (((d.wC ((-2))).mul d.boundpieceL02_m5).mul d.boundpieceN20_0)).add
-    (((((d.wC ((-1))).mul d.boundpieceN11_m5).add ((d.wC ((1))).mul d.boundpieceL02_m5)).add ((d.wC ((1))).mul d.boundpieceN21_m5)).add ((d.wC ((-1/2))).mul (d.boundpieceW11_m4.diff d)))))
+  exact (((((((((d.wC ((1/2))).mul d.wK).mul d.wr).mul d.boundpieceW20_m5).lift (-5) (by decide)).add (((((d.wC ((-1/2))).mul d.wr).mul d.wr).mul d.boundpieceW02_3).lift (-5) (by decide))).add ((((d.wC ((-2))).mul d.boundpieceN02_8).mul d.boundpiecef2_m13).lift (-5) (by decide))).add
+    (((((((d.wC ((-2))).mul d.boundpieceN02_4).mul d.boundpiecef2_m9).lift (-5) (by decide)).add ((((d.wC ((-2))).mul d.boundpieceN02_2).mul d.boundpiecef2_m7).lift (-5) (by decide))).add ((((d.wC ((-2))).mul d.boundpieceN02_0).mul d.boundpiecef2_m5).lift (-5) (by decide))).add ((((d.wC ((-2))).mul d.boundpieceN02_m4).mul d.boundpiecef2_m1).lift (-5) (by decide)))).add
+    (((((((d.wC ((-2))).mul d.boundpieceL02_1).mul d.boundpieceN20_m6).lift (-5) (by decide)).add ((((d.wC ((-2))).mul d.boundpieceL02_m1).mul d.boundpieceN20_m4).lift (-5) (by decide))).add ((((d.wC ((-2))).mul d.boundpieceL02_m5).mul d.boundpieceN20_0).lift (-5) (by decide))).add
+    ((((((d.wC ((-1))).mul d.boundpieceN11_m5).lift (-5) (by decide)).add (((d.wC ((1))).mul d.boundpieceL02_m5).lift (-5) (by decide))).add (((d.wC ((1))).mul d.boundpieceN21_m5).lift (-5) (by decide))).add (((d.wC ((-1/2))).mul (d.boundpieceW11_m4.diff d)).lift (-5) (by decide)))))
 
 set_option maxRecDepth 16384 in
 set_option maxHeartbeats 8000000 in -- collect retained products by weight and estimate the original recurrence
 theorem mainL12 :
     Trim z s J (-5) z.L12 (((pieceL12_1 z + pieceL12_0 z) +
     (pieceL12_m1 z + pieceL12_m3 z + pieceL12_m5 z))) := by
-  have p := (((((((d.trimW20_m5.left d.wr).left d.wK).left (d.wC ((1/2)))).add ((d.trimW20_m9.left d.wK).left (d.wC ((-1) * z.c.I)))).add (((d.trimW20_m11.left d.wt0).left d.wK).left (d.wC ((-1))))).add
-    (((((d.trimW02_3.left d.wr).left d.wr).left (d.wC ((-1/2)))).add ((d.trimW02_m1.left d.wr).left (d.wC (z.c.I)))).add (((d.trimW02_m3.left d.wt0).left d.wr).left (d.wC ((1)))))).add
-    (((((d.trimN02_m4.expand d.wf2 (Trim.split (Trim.split (Trim.split (d.trimf2_m13.left d.boundpieceN02_8) (d.trimf2_m11.left d.boundpieceN02_6)) (d.trimf2_m9.left d.boundpieceN02_4)) (Trim.split (Trim.split (d.trimf2_m7.left d.boundpieceN02_2) (d.trimf2_m5.left d.boundpieceN02_0)) (d.trimf2_m1.left d.boundpieceN02_m4)))).left (d.wC ((-2)))).add ((d.trimL02_m5.expand d.wN20 (Trim.split (Trim.split (d.trimN20_m6.left d.boundpieceL02_1) (d.trimN20_m4.left d.boundpieceL02_m1)) (d.trimN20_0.left d.boundpieceL02_m5))).left (d.wC ((-2))))).add (d.trimN11_m5.left (d.wC ((-1))))).add
-    (((d.trimL02_m5.left (d.wC ((1)))).add (d.trimN21_m5.left (d.wC ((1))))).add (d.trimDW11_m5.left (d.wC ((-1/2)))))))
+  have p := ((((((((d.trimW20_m5.left d.wr).left d.wK).left (d.wC ((1/2)))).weaken (-5) (by decide)).add (((d.trimW20_m9.left d.wK).left (d.wC ((-1) * z.c.I))).weaken (-5) (by decide))).add ((((d.trimW20_m11.left d.wt0).left d.wK).left (d.wC ((-1)))).weaken (-5) (by decide))).add
+    ((((((d.trimW02_3.left d.wr).left d.wr).left (d.wC ((-1/2)))).weaken (-5) (by decide)).add (((d.trimW02_m1.left d.wr).left (d.wC (z.c.I))).weaken (-5) (by decide))).add ((((d.trimW02_m3.left d.wt0).left d.wr).left (d.wC ((1)))).weaken (-5) (by decide)))).add
+    ((((((d.trimN02_m4.expandAt d.wf2 (-5) (by decide) (Trim.split (Trim.split (Trim.split ((d.trimf2_m13.left d.boundpieceN02_8).weaken (-5) (by decide)) ((d.trimf2_m11.left d.boundpieceN02_6).weaken (-5) (by decide))) ((d.trimf2_m9.left d.boundpieceN02_4).weaken (-5) (by decide))) (Trim.split (Trim.split ((d.trimf2_m7.left d.boundpieceN02_2).weaken (-5) (by decide)) ((d.trimf2_m5.left d.boundpieceN02_0).weaken (-5) (by decide))) ((d.trimf2_m1.left d.boundpieceN02_m4).weaken (-5) (by decide))))).left (d.wC ((-2)))).weaken (-5) (by decide)).add (((d.trimL02_m5.expandAt d.wN20 (-5) (by decide) (Trim.split (Trim.split ((d.trimN20_m6.left d.boundpieceL02_1).weaken (-5) (by decide)) ((d.trimN20_m4.left d.boundpieceL02_m1).weaken (-5) (by decide))) ((d.trimN20_0.left d.boundpieceL02_m5).weaken (-5) (by decide)))).left (d.wC ((-2)))).weaken (-5) (by decide))).add ((d.trimN11_m5.left (d.wC ((-1)))).weaken (-5) (by decide))).add
+    ((((d.trimL02_m5.left (d.wC ((1)))).weaken (-5) (by decide)).add ((d.trimN21_m5.left (d.wC ((1)))).weaken (-5) (by decide))).add ((d.trimDW11_m5.left (d.wC ((-1/2)))).weaken (-5) (by decide)))))
   apply p.change
   · simp only [Jet.L12,d.h4,d.h5,d.reassemble,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero]
     all_goals ring
@@ -260,18 +260,18 @@ theorem wL12 : Weight z s J (1) z.L12 :=
 
 theorem trimDL12_0 : Trim z s J (0) (z.D (z.L12)) (z.D (pieceL12_1 z)) :=
   by
-  have t := (d.mainL12.relax (1) (by decide) ((((d.boundpieceL12_0.lift (0) (by decide)).add (d.boundpieceL12_m1.lift (0) (by decide))).add (d.boundpieceL12_m3.lift (0) (by decide))).add (d.boundpieceL12_m5.lift (0) (by decide))) (u := pieceL12_1 z) (by ring)).diff d
-  simpa only [d.data.flow.der.add] using t
+  have t := (d.mainL12.relax (1) (by decide) ((((d.boundpieceL12_0.lift (1 - 1) (by decide)).add (d.boundpieceL12_m1.lift (1 - 1) (by decide))).add (d.boundpieceL12_m3.lift (1 - 1) (by decide))).add (d.boundpieceL12_m5.lift (1 - 1) (by decide))) (u := pieceL12_1 z) (by ring)).diff d
+  simpa only [d.data.flow.der.add] using t.weaken (0) (by decide)
 
 theorem trimL12_m5 : Trim z s J (-5) (z.L12) (((pieceL12_1 z + pieceL12_0 z) +
     (pieceL12_m1 z + pieceL12_m3 z + pieceL12_m5 z))) :=
   d.mainL12
 
 theorem trimL12_m3 : Trim z s J (-3) (z.L12) ((pieceL12_1 z + pieceL12_0 z + pieceL12_m1 z + pieceL12_m3 z)) :=
-  d.mainL12.relax (-3) (by decide) (d.boundpieceL12_m5.lift (-4) (by decide)) (u := (pieceL12_1 z + pieceL12_0 z + pieceL12_m1 z + pieceL12_m3 z)) (by ring)
+  d.mainL12.relax (-3) (by decide) (d.boundpieceL12_m5.lift (-3 - 1) (by decide)) (u := (pieceL12_1 z + pieceL12_0 z + pieceL12_m1 z + pieceL12_m3 z)) (by ring)
 
 theorem trimL12_1 : Trim z s J (1) (z.L12) (pieceL12_1 z) :=
-  d.mainL12.relax (1) (by decide) ((((d.boundpieceL12_0.lift (0) (by decide)).add (d.boundpieceL12_m1.lift (0) (by decide))).add (d.boundpieceL12_m3.lift (0) (by decide))).add (d.boundpieceL12_m5.lift (0) (by decide))) (u := pieceL12_1 z) (by ring)
+  d.mainL12.relax (1) (by decide) ((((d.boundpieceL12_0.lift (1 - 1) (by decide)).add (d.boundpieceL12_m1.lift (1 - 1) (by decide))).add (d.boundpieceL12_m3.lift (1 - 1) (by decide))).add (d.boundpieceL12_m5.lift (1 - 1) (by decide))) (u := pieceL12_1 z) (by ring)
 
 end Survey
 
