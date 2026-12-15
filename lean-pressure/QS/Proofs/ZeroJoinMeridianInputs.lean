@@ -29,7 +29,7 @@ structure Inputs (f : Meridian) (S C U : Set E3) (D : ℝ → Set E3)
   smooth_H : ContDiffOn ℝ ∞ H U
   estimates : Estimates f D (amplitude D v) v B Ψ H
   forcing : Forcing f U D (amplitude D v) v H
-  variables : Variables f U D (amplitude D v) v H
+  unknowns : Variables f U D (amplitude D v) v H
   jets : ∀ x ∈ S, ∀ j : ℕ,
     iteratedFDeriv ℝ j Ψ x = iteratedFDeriv ℝ j f.ψ x ∧
     iteratedFDeriv ℝ j B x = iteratedFDeriv ℝ j f.star x ∧

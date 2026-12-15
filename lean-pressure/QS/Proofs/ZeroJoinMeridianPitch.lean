@@ -58,7 +58,8 @@ theorem m_at_zero (hx : x ∈ U) (ha : f.A x = 0) :
   have hA := h.XA hx
   unfold along at hA
   rw [m, he, fderiv_fun_mul (h.diff h.smooth_A hx) (h.diff h.smooth_Iprime hx),
-    add_apply, smul_apply, smul_apply, smul_eq_mul, smul_eq_mul, hA, ha]
+    add_apply, smul_apply, smul_apply, smul_eq_mul, smul_eq_mul, hA]
+  simp only [ha]
   ring
 
 theorem ell_eq (hx : x ∈ U) : f.ℓ x = 1 / (f.b x * f.ρ x) := by
