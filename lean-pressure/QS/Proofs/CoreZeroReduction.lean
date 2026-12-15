@@ -70,7 +70,7 @@ theorem Estimates.no_gain (h : b.Estimates W w) (hw : b.Ready W) (ht : b.Traces 
   have law : (b.trial p v).Law :=
     hp.law hw hc fun j => h.expansion.local_eq _ (hz.base j) _ (hc.mem j).1
   have principal := h.expansion.principal (z := z) hw hc (hg.shear_nonzero hp.time v)
-    (hg.small hp.time v) (h.natural z hz δ C t hp.time) (h.drift p hc v)
+    (hg.small hp.time v) (h.natural z hz δ C hg t hp.time) (h.drift p hc v)
   exact Trial.contact_false b.fill b.core (hc.contact hw v) (ht.bounds hw hc v) law principal
     (hp.error hg hc (h.lower z hz t hp.time))
 

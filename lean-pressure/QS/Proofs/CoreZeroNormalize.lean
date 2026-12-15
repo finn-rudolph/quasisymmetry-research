@@ -25,7 +25,7 @@ theorem AmplitudeAt.scale {a χ : E3 → ℂ} {Ω S : Form} {x : E3}
   refine ⟨h.shear, h.smooth.const_smul c, h.principal, h.remainder.const_smul c, ?_⟩
   filter_upwards [h.eq, (h.smooth.of_le (by simp : (1 : WithTop ℕ∞) ≤ ∞)).eventually (by simp)] with y he hd
   intro v
-  rw [fderiv_const_mul (hd.differentiableAt le_rfl)]
+  rw [fderiv_const_mul (hd.differentiableAt (by simp))]
   simp only [smul_apply, smul_eq_mul]
   linear_combination c * he v
 

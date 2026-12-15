@@ -3,6 +3,7 @@ module
 public import QS.Proofs.CoreZeroArcs
 public import QS.Proofs.CoreZeroLine
 import QS.Proofs.NonzeroJoinGeometry
+import QS.Proofs.CircleTubeResonant
 import QS.Proofs.NonzeroJoinLines
 import QS.Lib.Vector3
 import Mathlib.Analysis.Calculus.ContDiff.Operations
@@ -58,7 +59,7 @@ theorem Arc.transversal (h : b.Arc W t D c) (hw : b.Ready W) :
       Eventually.of_forall fun w => hf _ ⟨v, hv, w, rfl⟩
     exact hh.unique ((hasDerivAt_const u (0 : E)).congr_of_eventuallyEq he)
   let g := fun y => b.Φ u (c y)
-  have dc := (h.regular.contDiffAt (h.band.2.1.mem_nhds hv)).differentiableAt le_rfl
+  have dc := (h.regular.contDiffAt (h.band.2.1.mem_nhds hv)).differentiableAt (by simp)
   have dφ := dif l.isOpen (NonzeroJoin.contDiffOn_flow_slice a.action u) hc
   have dg : DifferentiableAt ℝ g v := dφ.comp _ dc
   let Z := deriv g v
@@ -90,7 +91,7 @@ theorem Arc.transversal (h : b.Arc W t D c) (hw : b.Ready W) :
   have e := congrArg (fderiv ℝ f x) (NonzeroJoin.tangent_combination hn
     (l.tangent _ hx.1) hk hz)
   change fderiv ℝ f x (b.B x) = 0 at db
-  rw [map_smul, map_sub, map_smul, map_smul, db, dk, smul_zero, smul_zero, sub_zero] at e
+  simp only [map_smul, map_sub, db, dk, smul_zero, sub_zero] at e
   have eq := (smul_eq_zero.mp e).resolve_left non
   simpa only [z, map_sub, map_smul, dz, smul_zero, sub_zero, zero_apply] using eq
 

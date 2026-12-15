@@ -50,7 +50,7 @@ theorem Critical.apply_diff (h : b.Critical W p) {f : Form}
   refine IsBigO.trans (g := fun j => fderiv ℝ f (p j) (v j) (u j))
     (IsBigO.of_bound' ?_) (h.apply₂ hd hv hu)
   filter_upwards [he] with j hj
-  rw [fderiv_clm_apply (hj.differentiableAt le_rfl) (differentiableAt_const _)]
+  rw [fderiv_clm_apply (hj.differentiableAt (by simp)) (differentiableAt_const _)]
   simp
 
 theorem Critical.shear_y (h : b.Critical W p) (hu : (b.trial p r).transverse u) :

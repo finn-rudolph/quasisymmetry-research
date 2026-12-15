@@ -43,9 +43,10 @@ theorem mismatch_step (op : IsOpen U) (hb : ContDiffOn ℝ ∞ B U) (o e : E3)
   have h := contDiffOn_lieCoeff op hb n
   have df := dif op h hx
   have dd : DifferentiableAt ℝ (fderiv ℝ (lieCoeff B n)) x :=
-    ((h.contDiffAt (op.mem_nhds hx)).fderiv_right (m := 1) (by simp)).differentiableAt le_rfl
+    ((h.contDiffAt (op.mem_nhds hx)).fderiv_right (m := 1) (by simp)).differentiableAt (by simp)
   have dr := differentiableAt_rot o e x
-  have da := (differentiableAt_rot (center n o) e (lieCoeff B n x)).comp x df
+  have da : DifferentiableAt ℝ (fun y => rotationField (center n o) e (lieCoeff B n y)) x :=
+    (differentiableAt_rot (center n o) e (lieCoeff B n x)).comp x df
   have eq : (fun y => rotationField (center n o) e (lieCoeff B n y)) =
       rotationField (center n o) e ∘ lieCoeff B n := rfl
   unfold mismatch transport
@@ -53,7 +54,7 @@ theorem mismatch_step (op : IsOpen U) (hb : ContDiffOn ℝ ∞ B U) (o e : E3)
     fderiv_lieCoeff_succ op hb n hx, eq,
     fderiv_comp x (differentiableAt_rot _ _ _) df, varV_eq]
   simp only [add_apply, sub_apply, ContinuousLinearMap.flip_apply, ContinuousLinearMap.comp_apply,
-    fderiv_rot_apply, lieCoeff_succ, center, Nat.succ_ne_zero, if_false, map_sub,
+    fderiv_rot_apply, lieCoeff_succ, center, Nat.succ_ne_zero, ite_false, map_sub,
     rotationField, sub_zero]
   abel
 
@@ -72,7 +73,9 @@ theorem van_mismatch (h : Setting U B K p) (inc : S ⊆ U)
     | zero => exact fun _ _ => rfl
     | succ j ih =>
       refine ⟨fun _ _ => rfl, fun v => ?_⟩
-      simpa [partD] using ih
+      have hz : partD v (fun _ => (0 : E3)) = fun _ => 0 := by funext x; simp [partD]
+      rw [hz]
+      exact ih
   | succ n ih =>
     have a := smooth_mismatch op hb o e n
     have d := contDiffOn_lieCoeff op hb n

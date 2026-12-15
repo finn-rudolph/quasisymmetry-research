@@ -77,9 +77,9 @@ theorem add (op : IsOpen U) (inc : S ⊆ U) (hf : ContDiffOn ℝ ∞ f U)
     (hg : ContDiffOn ℝ ∞ g U) (a : Van S n f) (b : Van S n g) :
     Van S n (fun x => f x + g x) := by
   induction n generalizing f g with
-  | zero => exact fun x hx => by rw [a.value x hx, b.value x hx, add_zero]
+  | zero => exact fun x hx => by simp only [a.value x hx, b.value x hx, add_zero]
   | succ n ih =>
-    refine ⟨fun x hx => by rw [a.value x hx, b.value x hx, add_zero], fun v => ?_⟩
+    refine ⟨fun x hx => by simp only [a.value x hx, b.value x hx, add_zero], fun v => ?_⟩
     refine (ih (smooth_part op hf v) (smooth_part op hg v) (a.2 v) (b.2 v)).congr op inc ?_
     intro x hx
     simp only [partD, fderiv_fun_add (dif op hf hx) (dif op hg hx), add_apply]
@@ -88,9 +88,9 @@ theorem sub (op : IsOpen U) (inc : S ⊆ U) (hf : ContDiffOn ℝ ∞ f U)
     (hg : ContDiffOn ℝ ∞ g U) (a : Van S n f) (b : Van S n g) :
     Van S n (fun x => f x - g x) := by
   induction n generalizing f g with
-  | zero => exact fun x hx => by rw [a.value x hx, b.value x hx, sub_zero]
+  | zero => exact fun x hx => by simp only [a.value x hx, b.value x hx, sub_zero]
   | succ n ih =>
-    refine ⟨fun x hx => by rw [a.value x hx, b.value x hx, sub_zero], fun v => ?_⟩
+    refine ⟨fun x hx => by simp only [a.value x hx, b.value x hx, sub_zero], fun v => ?_⟩
     refine (ih (smooth_part op hf v) (smooth_part op hg v) (a.2 v) (b.2 v)).congr op inc ?_
     intro x hx
     simp only [partD, fderiv_fun_sub (dif op hf hx) (dif op hg hx), sub_apply]
@@ -98,9 +98,9 @@ theorem sub (op : IsOpen U) (inc : S ⊆ U) (hf : ContDiffOn ℝ ∞ f U)
 theorem apply (op : IsOpen U) (inc : S ⊆ U) (hM : ContDiffOn ℝ ∞ M U)
     (hf : ContDiffOn ℝ ∞ f U) (a : Van S n f) : Van S n (fun x => M x (f x)) := by
   induction n generalizing M f with
-  | zero => exact fun x hx => by rw [a.value x hx, map_zero]
+  | zero => exact fun x hx => by simp only [a.value x hx, map_zero]
   | succ n ih =>
-    refine ⟨fun x hx => by rw [a.value x hx, map_zero], fun v => ?_⟩
+    refine ⟨fun x hx => by simp only [a.value x hx, map_zero], fun v => ?_⟩
     have t := add op inc (hM.clm_apply (smooth_part op hf v))
       ((smooth_part op hM v).clm_apply hf) (ih hM (smooth_part op hf v) (a.2 v))
       (ih (smooth_part op hM v) hf a.lower)
@@ -126,25 +126,37 @@ theorem grad (op : IsOpen U) (inc : S ⊆ U) (hf : ContDiffOn ℝ ∞ f U)
     (a : Van S (n+1) f) : Van S n (fderiv ℝ f) :=
   ext op inc (hf.fderiv_of_isOpen op (by simp)) a.2
 
+theorem left (op : IsOpen U) (inc : S ⊆ U) (hM : ContDiffOn ℝ ∞ M U)
+    (hf : ContDiffOn ℝ ∞ f U) (a : Van S n M) : Van S n (fun x => M x (f x)) := by
+  induction n generalizing M f with
+  | zero => exact fun x hx => by simp only [a.value x hx, zero_apply]
+  | succ n ih =>
+    refine ⟨fun x hx => by simp only [a.value x hx, zero_apply], fun v => ?_⟩
+    have t := add op inc (hM.clm_apply (smooth_part op hf v))
+      ((smooth_part op hM v).clm_apply hf) (ih hM (smooth_part op hf v) a.lower)
+      (ih (smooth_part op hM v) hf (a.2 v))
+    refine t.congr op inc ?_
+    intro x hx
+    simp only [partD, fderiv_clm_apply (dif op hM hx) (dif op hf hx), add_apply,
+      ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply]
+
 theorem moved {B : E3 → E3} (op : IsOpen U) (inc : S ⊆ U) (hb : ContDiffOn ℝ ∞ B U)
     (hf : ContDiffOn ℝ ∞ f U) (a : Van S (n+1) f) : Van S n (transport B f) := by
   have hd := grad op inc hf a
-  have ev : ContDiffOn ℝ ∞ (fun x => ContinuousLinearMap.apply ℝ E (B x)) U :=
-    (ContinuousLinearMap.apply ℝ E).contDiff.comp_contDiffOn hb
-  exact apply op inc ev (hf.fderiv_of_isOpen op (by simp)) hd
-
+  exact left op inc (hf.fderiv_of_isOpen op (by simp)) hb hd
 
 theorem smul {c : E3 → ℝ} (op : IsOpen U) (inc : S ⊆ U)
     (hc : ContDiffOn ℝ ∞ c U) (hf : ContDiffOn ℝ ∞ f U) (a : Van S n c) :
     Van S n (fun x => c x • f x) := by
   induction n generalizing c f with
-  | zero => exact fun x hx => by rw [a.value x hx, zero_smul]
+  | zero => exact fun x hx => by simp only [a.value x hx, zero_smul]
   | succ n ih =>
-    refine ⟨fun x hx => by rw [a.value x hx, zero_smul], fun v => ?_⟩
+    refine ⟨fun x hx => by simp only [a.value x hx, zero_smul], fun v => ?_⟩
     have h := add op inc (hc.smul (smooth_part op hf v)) ((smooth_part op hc v).smul hf)
       (ih hc (smooth_part op hf v) a.lower) (ih (smooth_part op hc v) hf (a.2 v))
     refine h.congr op inc ?_
     intro x hx
+    change c x • partD v f x + partD v c x • f x = partD v (fun y => c y • f y) x
     simp only [partD, fderiv_fun_smul (dif op hc hx) (dif op hf hx), add_apply,
       smul_apply, ContinuousLinearMap.smulRight_apply]
 
@@ -167,8 +179,9 @@ def Transversal (S : Set E3) (B : E3 → E3) : Prop :=
 theorem commutator {B : E3 → E3} {x : E3} (hb : DifferentiableAt ℝ B x)
     (hf : ContDiffAt ℝ ∞ f x) (v : E3) :
     partD v (transport B f) x - transport (partD v B) f x = transport B (partD v f) x := by
-  have hd := (hf.fderiv_right (m := 1) (by simp)).differentiableAt le_rfl
-  simp [partD, transport, fderiv_clm_apply hd hb, fderiv_clm_apply hd (differentiableAt_const v),
+  have hd := (hf.fderiv_right (m := 1) (by simp)).differentiableAt (by simp)
+  unfold partD transport
+  simp [fderiv_clm_apply hd hb, fderiv_clm_apply hd (differentiableAt_const v),
     hf.isSymmSndFDerivAt (by simp) v (B x)]
 
 theorem Van.extend {B : E3 → E3} (op : IsOpen U) (inc : S ⊆ U) (tr : Transversal S B)

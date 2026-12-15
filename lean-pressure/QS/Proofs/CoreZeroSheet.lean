@@ -38,7 +38,9 @@ theorem van_varU_transport (h : Setting W B K p) (inc : S ⊆ W)
   refine (Van.sub op inc ((d.clm_apply (h.varU_smooth o e)).add (h.varV_smooth o e))
     ((h.varu_smooth o e).smul ci) e₂ e₃).congr op inc ?_
   intro x hx
-  rw [transport, h.fderiv_varU_field o e hx, div_eq_mul_inv, smul_smul]
+  change fderiv ℝ B x (varU B K o e x) + varV B o e x -
+    varu B K p o e x • (angularPairing B K x)⁻¹ • K x = fderiv ℝ (varU B K o e) x (B x)
+  rw [h.fderiv_varU_field o e hx, div_eq_mul_inv, smul_smul]
 
 theorem van_varV_transport (h : Setting W B K p) (inc : S ⊆ W)
     (hu : Van S (n+1) (varU B K o e)) (hv : Van S n (varV B o e)) :

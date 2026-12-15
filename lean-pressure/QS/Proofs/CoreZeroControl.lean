@@ -1,7 +1,7 @@
 module
 
 public import QS.Proofs.CoreZeroArcs
-import QS.Proofs.PropagateFlat
+public import QS.Proofs.PropagateFlat
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.FDeriv.Add
@@ -91,7 +91,7 @@ theorem Arc.constant {t : ℝ} {D : Set ℝ} {c : ℝ → E3} (h : b.Arc W t D c
   have hh : ∀ y ∈ D, HasFDerivAt (F ∘ c) (0 : ℝ →L[ℝ] E) y := by
     intro y hy
     have d := ((hf.contDiffAt (op.mem_nhds (h.range y hy).1)).differentiableAt (by simp)).hasFDerivAt
-    have e := (h.regular.contDiffAt (h.band.2.1.mem_nhds hy)).differentiableAt le_rfl
+    have e := (h.regular.contDiffAt (h.band.2.1.mem_nhds hy)).differentiableAt (by simp)
     rw [zero y hy] at d
     simpa using d.comp y e.hasFDerivAt
   exact h.band.2.1.is_const_of_fderiv_eq_zero h.band.2.2.1.isPreconnected
@@ -117,7 +117,8 @@ theorem Recovery.fixed (h : b.Recovery W C) (hw : b.Ready W) (t : ℝ) :
   have quad (v : ℝ) (hv : v ∈ D) : fderiv ℝ (fderiv ℝ b.K) (c v) = 0 := by
     have he := h.quadratic _ (hx v hv)
     rw [zero v hv, mul_zero] at he
-    exact norm_le_zero_iff.mp he
+    have ez {F : Type} [NormedAddCommGroup F] (x : F) (h : ‖x‖ ≤ 0) : x = 0 := norm_le_zero_iff.mp h
+    exact ez (fderiv ℝ (fderiv ℝ b.K) (c v)) he
   have base (v : ℝ) (hv : v ∈ D) :
       fderiv ℝ b.K (c v) = crossLeftCLM (fitAxis b.K (c v)) := by
     have he := lin v hv 0

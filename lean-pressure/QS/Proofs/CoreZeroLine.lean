@@ -49,7 +49,8 @@ theorem iterated_difference (h : IsScalarMHD U B p) (hf : IsMagneticTrajectory U
     have dh := (hasFDerivAt_rotatePoint (center n o) e w _).comp_hasDerivAt t
       (trajectory_diff h hg n ht)
     have dd := ((trajectory_diff h hf n ht).sub dh).deriv
-    simpa only [Function.comp_def, center, Nat.succ_ne_zero, if_false,
+    change deriv (fun s => lieCoeff B n (f s) - rotatePoint (center n o) e w (lieCoeff B n (g s))) t = _ at dd
+    simpa only [Function.comp_def, center, Nat.succ_ne_zero, ite_false,
       rotatePoint_eq_rotateCLM, zero_add, sub_zero] using dd
 
 theorem propagate_data (ha : MagneticTimeAnalytic) (h : IsScalarMHD U B p)
