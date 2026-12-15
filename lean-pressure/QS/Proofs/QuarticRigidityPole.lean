@@ -22,6 +22,7 @@ theorem pole_obstruction (h : FixedK d J k) (hr : BoundedRows d J)
     (hT : ∀ l ∈ J, d.Yc l ≠ 0)
     (ha : ∃ p : Face.Bi, p ≠ 0 ∧ ∀ l ∈ J, Face.atPoint (d.x l) (d.Yc l) p = 0)
     (hm : ∀ l ∈ J, deriv (fun t => d.x t ^ 2 + d.Yc t ^ 2) l ≠ 0) : False := by
+  letI : CharZero FieldAt := fieldCharZero
   obtain ⟨s,hs⟩ := h.nonempty
   let x := germ s d.x
   let T := germ s d.Yc

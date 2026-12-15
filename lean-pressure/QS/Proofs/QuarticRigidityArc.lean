@@ -20,7 +20,7 @@ noncomputable section
 
 variable {d : PressureData} {J : Set ℝ} {k s : ℝ}
 
-scoped instance fieldCharZero : CharZero FieldAt where
+theorem fieldCharZero : CharZero FieldAt where
   cast_injective m n h := by
     apply Nat.cast_injective (R := ℝ)
     apply (algebraMap ℝ FieldAt).injective
@@ -108,7 +108,7 @@ def BoundedRows (d : PressureData) (J : Set ℝ) : Prop :=
     Place.limited 0 3 R = true ∧ Place.limited 0 2 S = true ∧
     ∀ l ∈ J, balance P R S (chart d l) (ordinary^[7] (germ l d.Yc)) (ordinary^[8] (germ l d.Yc))
 
-theorem real_exact {x T : FieldAt} (v : Place ordinary imag x T)
+theorem real_exact [CharZero FieldAt] {x T : FieldAt} (v : Place ordinary imag x T)
     {r : ℝ} (hr : r ≠ 0) : v.Exact (algebraMap ℝ FieldAt r) 0 := by
   have hn := (map_ne_zero_iff (algebraMap ℝ FieldAt)
     (algebraMap ℝ FieldAt).injective).mpr hr
@@ -140,7 +140,7 @@ theorem bound_conflict {K : Type*} [Field K] [Algebra ℝ K] [CharZero K]
   push_cast at hb ⊢
   exact hb
 
-theorem bounded_obstruction (h : FixedK d J k) (hs : s ∈ J) (hr : BoundedRows d J)
+theorem bounded_obstruction [CharZero FieldAt] (h : FixedK d J k) (hs : s ∈ J) (hr : BoundedRows d J)
     {v : Place ordinary imag (germ s d.x) (germ s d.Yc)} {c b : FieldAt} {p t : ℚ}
     (hj : Jet v (chart d s) c b p t) (hp : 0 < p) (ht : t ≤ 0) (hθ : v.θ = p) : False := by
   obtain ⟨P,R,S,hP,hR,hS,hz⟩ := hr
