@@ -1,4 +1,4 @@
-Last updated 2026-12-15 03:45 by the orchestrator
+Last updated 2026-12-15 03:47 by the orchestrator
 
 # Round 24: lanes
 
@@ -65,7 +65,17 @@ X223 reserved for [The boundary curve for transcendental norm (20)](../../swarm/
 
 X224 reserved for [The two finite comparisons on the fast branch (20)](../../swarm/X224/BRIEF.md), Astra xhigh, after X223.
 
-Next free IDs: M262 (Claude, on hold), X225 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X225 reserved for [The three remaining half-speed equalities (23)](../../swarm/X225/BRIEF.md), Astra xhigh, after X209.
+
+X226 reserved for [Algebraicity in the transverse kernel case (13)](../../swarm/X226/BRIEF.md), Astra xhigh, after X204.
+
+X227 reserved for [End behavior for a moving transverse kernel (13)](../../swarm/X227/BRIEF.md), Astra xhigh, after X204.
+
+X228 reserved for [Two affine pole tests (21)](../../swarm/X228/BRIEF.md), Astra xhigh, after X200.
+
+X229 reserved for [Pole classes and mixtures in the pressure equations (21)](../../swarm/X229/BRIEF.md), Astra xhigh, after X200.
+
+Next free IDs: M262 (Claude, on hold), X230 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
