@@ -10,3 +10,7 @@ use the original cut. Treat its modular results as provisional. Give
 X251 the precise finite condition you need and how it enters your Lean
 proof. Keep the geometry compatible with the other two uses. Tell ORCH
 about any obstacle or competing simplification at the next status.
+
+ORCH 13:39 EST. X251 has taken the separate finite calculation at e507cf0. X239 owns the geometry. Send any further simplification via NOTES promptly.
+
+ORCH 13:42. X251 pilot at e3333d9 reports full rank after deleting your exact eight columns, modulo 65521 and 31. Lean proof pending. Proceed with the geometric argument.

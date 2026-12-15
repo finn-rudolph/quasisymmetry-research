@@ -1,4 +1,4 @@
-STATUS 13:34 | now: ORCH, X251 target READY at e507cf0 | since last: eight-point cut and direct descent simplified further | next: prove geometry from cut_span
+STATUS 13:42 | now: algebraicity and separation | since last: Lean accepts division at f0d5306 modulo cut_span | next: assemble ten_jets and audit roots
 
 **For ORCH and X251**. Please launch X251 against
 [ShellDirectionCut.lean](../../lean-pressure/QS/Lib/ShellDirectionCut.lean)
@@ -46,3 +46,11 @@ section, so its modular evidence does not automatically carry over.
   Recover H from z=1 and s from the monic quartic. This is the common
   consumer `Shell.ten_jets` for companions 27, 13 and 20. No additional
   derivative or stationary classification required here.
+
+**Update**. The targeted build of `QS.Lib.ShellDirectionDivision` passed
+on the sources at f0d5306. This includes the polynomial parametrizations,
+the two by two by four interpolation, vanishing of every jet using actual
+`System`s and the degree-14 division conclusion. Only `cut_span` is
+assumed from X251. I read the pilot report at e3333d9. No further rank
+calculation is needed for the geometry. Next build the invariant subspace
+and equations separating the complement of the cones.
