@@ -1,6 +1,7 @@
 module
 
 public import QS.Lib.ClockEndBalanceMatchedPrecision
+public import QS.Lib.ClockEndBalanceIntegerInput
 public import QS.Lib.ClockEndBalanceInner
 public import QS.Lib.ClockEndBalanceOpposite
 public import QS.Lib.ClockEndBalanceMiddleRows
@@ -28,25 +29,26 @@ include h
 
 /-- X152 I §3, H³ in H⁶ C₄₂, third match. -/
 theorem third_raw (hs : s = 1) (hr : w.index u.k = 3/4) (ht : t^2 = -11/8)
-    (hjet : Indicial.Precision w 1 t) (hm : ¬u.present 1 1 ∧ ¬u.present 2 2) :
+    (J : IntegerJet w 1 3) (hjet : J.Ready (u.Y/u.k)) (hm : ¬u.present 1 1 ∧ ¬u.present 2 2) :
     93*t*u.n^2/320 = 0 := sorry
 
 /-- X152 I §3, H³ in H⁶ C₄₂, second match. -/
 theorem second_integer (hs : s = 1) (hr : w.index u.k = 2/3) (ht : t^2 = -1/6)
     (hb : b ≠ 0) (he : 3*b = t*(t^2+1))
-    (hjet : Indicial.Precision w 1 t) (hm : ¬u.present 1 1)
-    (h₂ : Indicial.Approx w 1 (u.cosMode 2 2/(u.K*u.k)) (Complex.I*(u.n^2*b))) :
+    (J : IntegerJet w 1 3) (hjet : J.Ready (u.Y/u.k)) (hm : ¬u.present 1 1)
+    (h₂ : J.Good (u.cosMode 2 2/(u.K*u.k))) :
     31*t*u.n^2/162 = 0 := sorry
 
 /-- X152 I §3, H³ in H⁶ C₄₂, exceptional unmatched rate. -/
 theorem seven_raw (hs : s = 1) (hr : w.index u.k = 7/16) (ht : t^2 = 1/32)
-    (hjet : Indicial.Precision w 1 t) (hm : ¬u.present 1 1 ∧ ¬u.present 2 2) :
+    (J : IntegerJet w 1 3) (hjet : J.Ready (u.Y/u.k)) (hm : ¬u.present 1 1 ∧ ¬u.present 2 2) :
     10395*t*u.n^2/16384 = 0 := sorry
 
 theorem exclude {l d : ℂ} (hl : l ≠ 0) (hd : d ≠ 0) : l*t*u.n^2/d ≠ 0 :=
   div_ne_zero (mul_ne_zero (mul_ne_zero hl h.nt) (pow_ne_zero 2 u.nn)) hd
 
 theorem classify (hc : Coupled.test = true) : u.Slow ∨ (w.index u.k = 1 ∧ s = 1) := by
+  obtain ⟨J⟩ := IntegerJet.exists_of h.sign.hk (by decide : 0 < 1) (by decide : 2 ≤ 3 ∧ 3 ≤ 3)
   by_cases hb : b = 0
   swap
   · obtain ⟨hs,hr,ht⟩ := h.matched_second hc hb
@@ -56,7 +58,7 @@ theorem classify (hc : Coupled.test = true) : u.Slow ∨ (w.index u.k = 1 ∧ s 
     have hh : b = 5*t/18 := by rw [ht] at he; linear_combination he/3
     subst b
     have hv : Indicial.Matched w t := ⟨h,hr,ht⟩
-    exact absurd (h.second_integer rfl hr ht hb he hv.precision hv.absent hv.second)
+    exact absurd (h.second_integer rfl hr ht hb he J (hv.precision.ready J) hv.absent (hv.second.good J))
       (h.exclude (by norm_num) (by norm_num))
   by_cases hr : w.index u.k*s = 1
   · have hs := h.orientation (by linarith)
@@ -72,14 +74,14 @@ theorem classify (hc : Coupled.test = true) : u.Slow ∨ (w.index u.k = 1 ∧ s 
     subst s
     rw [mul_one] at he
     have hh : Indicial.Branch w 1 t := ⟨h,Or.inr (Or.inr ⟨he,rfl,ht⟩)⟩
-    exact absurd (h.third_raw rfl he ht hh.precision hh.absent) (h.exclude (by norm_num) (by norm_num))
+    exact absurd (h.third_raw rfl he ht J (hh.precision.ready J) hh.absent) (h.exclude (by norm_num) (by norm_num))
   · have hs := h.orientation (by linarith)
     exact Or.inl ((h.slow hs (by simpa [hs] using he) ht).finish hc)
   have hs := h.orientation (by linarith)
   subst s
   rw [mul_one] at he
   have hh : Indicial.Branch w 1 t := ⟨h,Or.inr (Or.inl ⟨he,rfl,ht⟩)⟩
-  exact absurd (h.seven_raw rfl he ht hh.precision hh.absent) (h.exclude (by norm_num) (by norm_num))
+  exact absurd (h.seven_raw rfl he ht J (hh.precision.ready J) hh.absent) (h.exclude (by norm_num) (by norm_num))
 
 end Rates.Fast
 

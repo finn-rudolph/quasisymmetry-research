@@ -59,3 +59,16 @@ No request here for the 6/5 lift, the slow-branch missing waves,
 the full-speed first and third waves or the intermediate spin case.
 The four reductions already queued as third and waves are just
 kernel checks on the existing packed rows.
+
+## Projection interface
+
+ClockEndBalanceInteger through IntegerInput supply the projected
+multiplication, D, and Riccati rules. Each of the seven integer
+tests takes J and a proof of J.Ready for its chart. Use
+IntegerJet.product, coeff_D, Ready.jets and Ready.riccati. For
+bounded spin the axial order needed is two, since the row uses
+these slots with an extra h. Calm.Precision.wave covers the matched
+second cosine. For divergent spin the axial order is three. The
+cutoff for J.Good is half the target order and the errors there
+are strict. This is why intervening fractional corrections need no
+additional recursion. See X241/NOTES.md for the projection formula.
