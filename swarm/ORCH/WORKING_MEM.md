@@ -579,6 +579,13 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X226 started 2026-12-15 07:04 EST. Astra xhigh, 0-1, 5 GB, 5 h, worktree. algebraicity in the transverse kernel case. Prove the norm and tilt steps of 13.
 
+- 15 Dec 07:55. Three audits occupied all the workstation slots, two
+  waiting for the third. New worktrees queue full audits on a separate
+  admission lock before taking a slot. Kept the inner lock in the same
+  order for older worktrees and manual probes. The launcher integration
+  test passed with a short command during a blocked audit. No checker
+  inputs or limits changed.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a

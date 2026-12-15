@@ -343,7 +343,9 @@ toolchain. The wrapper uses the latter when the sandbox hides `~/.elan`.
 New worktrees share empty lock files in `swarm/.state/` by hard link.
 `swarm/sw lean-pressure` admits three commands at a time on the workstation.
 One waiter scans for a free slot while the others wait on the queue lock.
-Full audits also take `pressure-check.lock` so that only one loads the
+Full audits queue on `pressure-slot-audit.lock` before requesting a slot.
+This keeps waiting audits from occupying all the slots. They still take
+`pressure-check.lock` inside the slot so that only one loads the
 whole project. The command timeout starts after both waits. The six writers
 can still work concurrently. Cluster jobs use their own private builds.
 When the local `swarm/.state/claude-python` environment is present the

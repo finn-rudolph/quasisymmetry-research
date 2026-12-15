@@ -238,6 +238,21 @@ do_lean() {
     [ -n "$cores" ] || die "lean: no swarm/.state/$id.cores (the orchestrator writes it) and no SW_CORES"
     [[ "$cores" =~ ^[0-9]+(-[0-9]+)?(,[0-9]+(-[0-9]+)?)*$ ]] || die "lean: $f holds '$cores', not cores like 8-15"
   fi
+  # Queue full audits before claiming a build slot. Keep pressure-check.lock
+  # after slot acquisition for compatibility with older worktrees and probes.
+  local full_audit=no
+  if [[ $project == lean-pressure && $cmd == ./check.sh && ${1:-} != blind &&
+        ${1:-} != selftest && -f $STATE/pressure-check.lock ]]; then
+    full_audit=yes
+    if [[ -f $STATE/pressure-slot-audit.lock ]]; then
+      local admission_fd
+      exec {admission_fd}<"$STATE/pressure-slot-audit.lock" || die "cannot open pressure audit queue"
+      if ! flock -n "$admission_fd"; then
+        echo "[sw] waiting for admission to the pressure audit queue"
+        flock "$admission_fd" || die "cannot enter pressure audit queue"
+      fi
+    fi
+  fi
   # Six writers can share this workstation, but six simultaneous Lean
   # processes can exhaust its file cache. A single waiter scans for a free
   # slot. Take it before the audit lock and before the Lean timeout starts.
@@ -257,8 +272,7 @@ do_lean() {
   fi
   # Concurrent whole-project audits on the workstation evict one another's
   # mapped imports. Wait outside the command's timeout and memory scope.
-  if [[ $project == lean-pressure && $cmd == ./check.sh && ${1:-} != blind &&
-        ${1:-} != selftest && -f $STATE/pressure-check.lock ]]; then
+  if [[ $full_audit == yes ]]; then
     local audit_fd
     exec {audit_fd}<"$STATE/pressure-check.lock" || die "cannot open pressure check lock"
     if ! flock -n "$audit_fd"; then
