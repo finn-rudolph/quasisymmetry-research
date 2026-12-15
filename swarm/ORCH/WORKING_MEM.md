@@ -439,7 +439,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   were open at its base. Combined with X188 and X195 at fbed482.
   Passed job 33122760, merged 1353461. All six kernels accepted 17 and 33 in job 33124179.
 
-- X199 started 2026-12-14 21:14 EST. Astra xhigh, 2-3, 4 GB, 5 h, worktree. algebraicity with finite Fourier residual. Prove 20 and separate general algebra from the pressure identities.
+- X199 proof review of 9d7bbd3 since 02:23. 20 reduced to four lemmas on pole limits and jets. Astra 221,392,106 tokens.
 
 - X200–205 briefs ready for 21 and the rank-one branch. Check LANES
   for dependencies. X202 and X203 edit the same module, serialize.
