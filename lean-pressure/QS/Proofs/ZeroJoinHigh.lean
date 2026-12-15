@@ -4,6 +4,27 @@ public import QS.Proofs.ZeroJoinEstimates
 import QS.Proofs.ZeroJoinHighGeometry
 import Mathlib.Topology.MetricSpace.Thickening
 
+/-! # High angular modes at the zero-pairing join
+
+This proof uses the eight scaled variables of X155/determinant (17).
+It works directly along a hypothetical sequence of failures. Thus we
+need neither the full angular polynomial nor a bound on its degree.
+
+* `Uniform.power` chooses one cutoff and one positive relative power of
+  the amplitude. Failure produces modes tending to infinity at points
+  tending to the join. `Sample.tail` uses three angular derivatives to
+  reduce to frequencies growing more slowly than every inverse power.
+* `Sample.vanishing` realizes the rows in a differential quotient.
+  A coefficient with a nonzero limiting mixed derivative cancels even
+  at a zero of its limiting value (`Directions.nonflat`).
+* `Rows.vanish` first uses the fast row to control the unscaled transport
+  on the span of the state, then uses the slow observation on that span.
+  Finite generation gives vanishing in the quotient.
+* `Join.tests` supplies the required derivatives everywhere on the join.
+  See `ZeroJoinHighBasic` for the pivots, `ZeroJoinHighFirst` for the
+  fast factor, and `ZeroJoinHighSecond` for the slow factor.
+-/
+
 public section
 
 namespace QS
