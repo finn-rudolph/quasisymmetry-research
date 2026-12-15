@@ -37,7 +37,13 @@ theorem D_const (z : ℂ) : D (algebraMap ℂ ℂ⸨X⸩ z) = 0 := by
 
 theorem mapR (a : ℝ) :
     algebraMap ℝ ℂ⸨X⸩ a = algebraMap ℂ ℂ⸨X⸩ (a : ℂ) :=
-  IsScalarTower.algebraMap_apply ℝ ℂ ℂ⸨X⸩ a
+  by
+    rw [mapC, HahnSeries.algebraMap_apply', PowerSeries.algebraMap_apply, HahnSeries.ofPowerSeries_C]
+    rfl
+
+/-- Restriction of scalars, with the tower law made explicit. -/
+def realField (F : IntermediateField ℂ ℂ⸨X⸩) : IntermediateField ℝ ℂ⸨X⸩ :=
+  @IntermediateField.restrictScalars ℝ ℂ⸨X⸩ ℂ _ _ _ _ _ _ (IsScalarTower.of_algebraMap_eq mapR) F
 
 theorem complexConst : IsComplexConstants D ii where
   deriv :=
@@ -52,7 +58,7 @@ theorem complexConst : IsComplexConstants D ii where
     exact (derivative_eq_zero_iff f).mp hf
 
 theorem adjoin_C (S : Set ℂ⸨X⸩) :
-    (IntermediateField.adjoin ℂ S).restrictScalars ℝ = IntermediateField.adjoin ℝ (insert ii S) := by
+    realField (IntermediateField.adjoin ℂ S) = IntermediateField.adjoin ℝ (insert ii S) := by
   apply le_antisymm
   · intro x hx
     change x ∈ IntermediateField.adjoin ℂ S at hx
@@ -73,7 +79,7 @@ theorem adjoin_C (S : Set ℂ⸨X⸩) :
 
 theorem mem_C {x : ℂ⸨X⸩} (hx : x ∈ IntermediateField.adjoin ℝ {ii}) :
     ∃ c : ℂ, algebraMap ℂ ℂ⸨X⸩ c = x := by
-  have h : (⊥ : IntermediateField ℂ ℂ⸨X⸩).restrictScalars ℝ =
+  have h : realField ⊥ =
       IntermediateField.adjoin ℝ {ii} := by
     simpa using adjoin_C ∅
   rw [← h] at hx
@@ -82,7 +88,7 @@ theorem mem_C {x : ℂ⸨X⸩} (hx : x ∈ IntermediateField.adjoin ℝ {ii}) :
 /-- A finite family of algebraic generators in ℂ((s)), one of which is
 moving and has derivative in the field. -/
 structure Curve (F : IntermediateField ℂ ℂ⸨X⸩) (k : F) : Prop where
-  fg : ∃ S : Set ℂ⸨X⸩, S.Finite ∧ F.restrictScalars ℝ = IntermediateField.adjoin ℝ S
+  fg : ∃ S : Set ℂ⸨X⸩, S.Finite ∧ realField F = IntermediateField.adjoin ℝ S
   alg : ∀ f ∈ F, IsAlgebraic (IntermediateField.adjoin ℝ ({ii, (k : ℂ⸨X⸩)} : Set ℂ⸨X⸩)) f
   speed : D k ∈ F
   moves : D k ≠ 0
@@ -106,7 +112,7 @@ theorem curve_of_adjoin {S : Set ℂ⸨X⸩} (hS : S.Finite)
 namespace Curve
 
 theorem closed (h : Curve F k) (f : ℂ⸨X⸩) (hf : f ∈ F) : D f ∈ F := by
-  let L := F.restrictScalars ℝ
+  let L := realField F
   let B := IntermediateField.adjoin ℝ ({ii, (k : ℂ⸨X⸩)} : Set ℂ⸨X⸩)
   have hB : B ≤ L := by
     rw [IntermediateField.adjoin_le_iff]

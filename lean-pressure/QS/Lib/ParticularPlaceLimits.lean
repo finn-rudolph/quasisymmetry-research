@@ -53,7 +53,8 @@ theorem HasLimit.add (hx : HasLimit v x a) (hy : HasLimit v y b) : HasLimit v (x
 
 theorem HasLimit.neg (hx : HasLimit v x a) : HasLimit v (-x) (-a) := by
   unfold HasLimit
-  rwa [map_neg, ← neg_sub_neg, v.map_neg] <;> exact hx
+  rw [map_neg, show -x - -algebraMap ℂ F a = -(x - algebraMap ℂ F a) by ring, v.map_neg]
+  exact hx
 
 theorem HasLimit.sub (hx : HasLimit v x a) (hy : HasLimit v y b) : HasLimit v (x - y) (a - b) :=
   hx.add hy.neg
@@ -65,9 +66,9 @@ theorem HasLimit.mul (hx : HasLimit v x a) (hy : HasLimit v y b) (hv : IsPlace v
     (x - algebraMap ℂ F a) * y + algebraMap ℂ F a * (y - algebraMap ℂ F b) by ring]
   apply v.map_add_lt
   · rw [map_mul]
-    exact (mul_le_of_le_one_right₀ (zero_le _) (hy.reg hv)).trans_lt hx
+    exact (mul_le_of_le_one_right zero_le (hy.reg hv)).trans_lt hx
   · rw [map_mul]
-    exact (mul_le_of_le_one_left₀ (zero_le _) (hv.const_le a)).trans_lt hy
+    exact (mul_le_of_le_one_left zero_le (hv.const_le a)).trans_lt hy
 
 theorem HasLimit.pow (hx : HasLimit v x a) (hv : IsPlace v) (j : ℕ) :
     HasLimit v (x ^ j) (a ^ j) := by
@@ -97,11 +98,11 @@ theorem HasLimit.congr (hx : HasLimit v x a) (hy : v (y - x) < 1) : HasLimit v y
 
 theorem reg_mul (hx : v x ≤ 1) (hy : v y ≤ 1) : v (x * y) ≤ 1 := by
   rw [map_mul]
-  exact (mul_le_of_le_one_right₀ (zero_le _) hy).trans hx
+  exact (mul_le_of_le_one_right zero_le hy).trans hx
 
 theorem reg_pow (hx : v x ≤ 1) (j : ℕ) : v (x ^ j) ≤ 1 := by
   rw [map_pow]
-  exact pow_le_one₀ (zero_le _) hx
+  exact pow_le_one₀ zero_le hx
 
 theorem small_of_reg_div_pole (hx : v x ≤ 1) (hy : 1 < v y) : v (x / y) < 1 := by
   rw [map_div₀]
@@ -109,7 +110,7 @@ theorem small_of_reg_div_pole (hx : v x ≤ 1) (hy : 1 < v y) : v (x / y) < 1 :=
 
 theorem mul_small (hx : v x ≤ 1) (hy : v y < 1) : v (x * y) < 1 := by
   rw [map_mul]
-  exact (mul_le_of_le_one_left₀ (zero_le _) hx).trans_lt hy
+  exact (mul_le_of_le_one_left zero_le hx).trans_lt hy
 
 theorem sq_zero (hx : v x < 1) : v (x ^ 2) < 1 := by
   rw [sq]

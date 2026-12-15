@@ -17,7 +17,7 @@ open scoped WithZero
 
 variable {K : Type*} [Field K]
 
-noncomputable def ord (v : Valuation K ℤᵐ⁰) (x : K) : ℚ := -(WithZero.log (v x) : ℚ)
+noncomputable def ord (v : Valuation K ℤᵐ⁰) (x : K) : ℚ := -((WithZero.log (v x) : ℤ) : ℚ)
 
 theorem ord_isOrder (v : Valuation K ℤᵐ⁰) : IsOrder (ord v) where
   mul x y hx hy := by
@@ -65,11 +65,11 @@ theorem valuation_of_discrete {o : K → ℚ} (ho : IsOrder o) {σ : ℚ} (hσ :
   classical
   let m (x : K) : ℤ := if h : x = 0 then 0 else Classical.choose (hd x h)
   have hm (x : K) (h : x ≠ 0) : o x = (m x : ℚ) * σ := by
-    simp only [m, dif_neg h]
+    simp only [m, dite_eq_right h]
     exact Classical.choose_spec (hd x h)
   let w (x : K) : ℤᵐ⁰ := if x = 0 then 0 else WithZero.exp (-m x)
   have w0 : w 0 = 0 := by simp [w]
-  have hw (x : K) (h : x ≠ 0) : w x = WithZero.exp (-m x) := if_neg h
+  have hw (x : K) (h : x ≠ 0) : w x = WithZero.exp (-m x) := ite_eq_right h
   have hwle (x y : K) (hx : x ≠ 0) (hy : y ≠ 0) (hle : o y ≤ o x) : w x ≤ w y := by
     rw [hw x hx, hw y hy, WithZero.exp_le_exp, neg_le_neg_iff]
     rw [hm x hx, hm y hy] at hle
@@ -108,7 +108,7 @@ theorem valuation_of_discrete {o : K → ℚ} (ho : IsOrder o) {σ : ℚ} (hσ :
     map_mul' := wmul
     map_add_le_max' := wadd }
   refine ⟨u, fun x hx => ?_⟩
-  change o x = -(WithZero.log (w x) : ℚ) * σ
+  change o x = -((WithZero.log (w x) : ℤ) : ℚ) * σ
   rw [hw x hx, WithZero.log_exp, Int.cast_neg, neg_neg, ← hm _ hx]
 
 end QS.PressurePlace
