@@ -1,0 +1,9 @@
+b063dca5d6825ce5c765e50047ca64f773bb6770  HEAD
+514edc280f3f5a0ead456a98793a6a0161177846  HEAD:lean-pressure
+514edc280f3f5a0ead456a98793a6a0161177846  61c1d5c:lean-pressure
+350f96aed3eef6528f4e4e303964f9a83a2faff82586746d6047ea77292ca2ad  lean-pressure/.lake/check/Axioms.lean
+aaf5e760b90cc03d596e8d57f7ab1fb7a7dadddc8ba335b77c7a08b614f6bef0  lean-pressure/.lake/check/axioms.out
+c11adccf8a3e06823a3705d3d8f6c86e87444ecdecce34fa73bf92a6301f71da  lean-pressure/scratch/X235/roots
+98b6208d25a5de21d8b0695a351a880c231c76105733373152c2a3118e2655f1  lean-pressure/scratch/X235/modules
+870d6ae088ec826deb8c9110fd80eec36219fbcd7928d31158f1d9ee4a8ed5cd  lean-pressure/scratch/X235/graph.tsv
+c1fdf6cdf43b2dc05f30b9ffd6a7354068c8bac38334da86cae5fd83d3070068  lean-pressure/scratch/X235/oleans.sha256

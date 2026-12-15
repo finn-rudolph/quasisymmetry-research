@@ -1,0 +1,24 @@
+graph sha256 870d6ae088ec826deb8c9110fd80eec36219fbcd7928d31158f1d9ee4a8ed5cd
+modules 8536 occurrences 608967 distinct, duplicated (608041, 565) exported 132018 unsafe/partial []
+ordinary AX rows 72909 PROOF rows 88 sha256 aaf5e760b90cc03d596e8d57f7ab1fb7a7dadddc8ba335b77c7a08b614f6bef0
+lean {'nodes': 132018, 'edges': 4597994, 'kinds': {'thm': 101705, 'ind': 1690, 'ctor': 1851, 'def': 26508, 'ax': 4, 'rec': 254, 'quot': 4, 'opaque': 2}, 'modules': 4629, 'private': 14836, 'repeated': 152, 'self_edges': 0, 'cyclic_components': 1687, 'largest': 10, 'cyclic_nodes': 3538, 'mutual_ind': 0, 'source_groups': 0, 'axioms': ['Classical.choice', 'Quot.sound', 'propext', 'sorryAx']}
+reachable project names 57789 different AX rows 3
+QS.ParticularAlg.Disk.Ring stock [] fresh ['Classical.choice', 'Quot.sound', 'propext'] 12160
+QS.ParticularAlg.Disk.Ring.mk stock ['Classical.choice', 'Quot.sound', 'propext'] fresh ['Classical.choice', 'Quot.sound', 'propext'] 12160
+direct placeholders 54 links 127
+status (witness, open) Counter({(False, False): 27, (True, False): 25, (True, True): 19, (False, True): 17})
+expanded {'nodes': 132018, 'edges': 4598054, 'kinds': {'thm': 101705, 'ind': 1690, 'ctor': 1851, 'def': 26508, 'ax': 4, 'rec': 254, 'quot': 4, 'opaque': 2}, 'modules': 4629, 'private': 14836, 'repeated': 152, 'self_edges': 52, 'cyclic_components': 1687, 'largest': 10, 'cyclic_nodes': 3538, 'mutual_ind': 0, 'source_groups': 0, 'axioms': ['Classical.choice', 'Quot.sound', 'propext', 'sorryAx']}
+expanded changes in closure size {}
+groups {'nodes': 132018, 'edges': 4598054, 'kinds': {'thm': 101705, 'ind': 1690, 'ctor': 1851, 'def': 26508, 'ax': 4, 'rec': 254, 'quot': 4, 'opaque': 2}, 'modules': 4629, 'private': 14836, 'repeated': 152, 'self_edges': 52, 'cyclic_components': 1687, 'largest': 10, 'cyclic_nodes': 3538, 'mutual_ind': 0, 'source_groups': 0, 'axioms': ['Classical.choice', 'Quot.sound', 'propext', 'sorryAx']}
+groups changes in closure size {}
+occurrences {'nodes': 132018, 'edges': 4598155, 'kinds': {'thm': 101705, 'ind': 1690, 'ctor': 1851, 'def': 26508, 'ax': 4, 'rec': 254, 'quot': 4, 'opaque': 2}, 'modules': 4629, 'private': 14836, 'repeated': 152, 'self_edges': 52, 'cyclic_components': 1687, 'largest': 10, 'cyclic_nodes': 3538, 'mutual_ind': 0, 'source_groups': 0, 'axioms': ['Classical.choice', 'Quot.sound', 'propext', 'sorryAx']}
+occurrences changes in closure size {}
+duplicate names 152 alternative occurrences (tag, identical batches) Counter({('S', True): 297, ('V', False): 3})
+verified all roots
+exact match differences.json
+exact match duplicates.json
+exact match obligations.md
+exact match pressure-paths.json
+exact match roots.json
+exact match variants.json
+exact match metrics.json

@@ -1,0 +1,55 @@
+ForeignPlant
+module
+public axiom Fixture.forbidden : True
+private theorem bridge : True := Fixture.forbidden
+public opaque Fixture.sealed : True := bridge
+
+QS.Lib.Good
+module
+public theorem Fixture.dual : True := True.intro
+
+QS.Lib.Bad
+module
+public import ForeignPlant
+public theorem Fixture.dual : True := Fixture.sealed
+
+QS.Proofs.Use
+module
+public import QS.Lib.Good
+public theorem QS.Test.proof : True := Fixture.dual
+
+order ['QS.Lib.Good', 'QS.Proofs.Use', 'QS.Lib.Bad']
+409223815 ms import 4 explicit modules, 1 roots
+409225391 ms imported 2423 modules
+409225560 ms inventory, 124 duplicate names
+409225644 ms finished 7 names
+QS.Test.proof AX [] PROOF [] fresh ['Fixture.forbidden'] [] 7
+calling compare.check lean
+FORBIDDEN AXIOM lean QS.Test.proof -> Fixture.dual -> Fixture.sealed -> _private.ForeignPlant.0.bridge -> Fixture.forbidden
+Traceback (most recent call last):
+  File "swarm/X235/compare.py", line 141, in check
+    raise ValueError('forbidden axiom')
+ValueError: forbidden axiom
+calling compare.check occurrences
+FORBIDDEN AXIOM occurrences QS.Test.proof -> Fixture.dual -> Fixture.sealed -> _private.ForeignPlant.0.bridge -> Fixture.forbidden
+Traceback (most recent call last):
+  File "swarm/X235/compare.py", line 141, in check
+    raise ValueError('forbidden axiom')
+ValueError: forbidden axiom
+order ['QS.Lib.Bad', 'QS.Lib.Good', 'QS.Proofs.Use']
+409227040 ms import 4 explicit modules, 1 roots
+409227964 ms imported 2423 modules
+409228157 ms inventory, 124 duplicate names
+409228267 ms finished 7 names
+QS.Test.proof AX [] PROOF [] fresh [] [] 4
+calling compare.check lean
+Traceback (most recent call last):
+  File "swarm/X235/compare.py", line 139, in check
+    root = next(r for r in g.roots if idx in s.sets(r)[0])
+StopIteration
+calling compare.check occurrences
+FORBIDDEN AXIOM occurrences QS.Test.proof -> Fixture.dual -> Fixture.sealed -> _private.ForeignPlant.0.bridge -> Fixture.forbidden
+Traceback (most recent call last):
+  File "swarm/X235/compare.py", line 141, in check
+    raise ValueError('forbidden axiom')
+ValueError: forbidden axiom

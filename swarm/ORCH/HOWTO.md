@@ -343,7 +343,9 @@ toolchain. The wrapper uses the latter when the sandbox hides `~/.elan`.
 New worktrees share empty lock files in `swarm/.state/` by hard link.
 `swarm/sw lean-pressure` admits three commands at a time on the workstation.
 One waiter scans for a free slot while the others wait on the queue lock.
-Full audits also take `pressure-check.lock` so that only one loads the
+Full audits queue on `pressure-slot-audit.lock` before requesting a slot.
+This keeps waiting audits from occupying all the slots. They still take
+`pressure-check.lock` inside the slot so that only one loads the
 whole project. The command timeout starts after both waits. The six writers
 can still work concurrently. Cluster jobs use their own private builds.
 When the local `swarm/.state/claude-python` environment is present the
@@ -355,7 +357,9 @@ proofs and reviews. The first line of the committed brief begins with
 `# Lean proof lane X187 ·` or `# Lean statement lane X187 ·` using the
 assigned ID. The launcher chooses the rules from this heading. When a
 proof requires review, start `swarm/ORCH/pressure_proof_review.sh <ID>`
-from the main checkout after the writer exits. A new statement needs a
+from the main checkout after the writer exits. To add a specific question
+to the standard proof review, set `PRESSURE_REVIEW_FOCUS` for that launch.
+A new statement needs a
 separate careful Astra reviewer. While the user's Astra instruction stands,
 leave `PRESSURE_ALLOW_CLAUDE` unset. Setting it to 1 would re-enable the
 older Opus proof and automatic Fable statement review paths. For a paused

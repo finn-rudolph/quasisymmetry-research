@@ -1,0 +1,10 @@
+QS.ParticularAlg.Disk.Ring usual=#[]
+fresh=[Quot.sound, Classical.choice, propext] visited=12160
+QS.ParticularAlg.Disk.Ring.mk usual=#[propext, Classical.choice, Quot.sound]
+fresh=[Quot.sound, Classical.choice, propext] visited=12160
+QS.Meridian.High.Frame.Weak usual=#[propext]
+fresh=[Quot.sound, propext] visited=865
+QS.Meridian.High.Frame.Weak.mk usual=#[propext, Quot.sound]
+fresh=[Quot.sound, propext] visited=865
+QS.Meridian.High.Frame.Weak.b usual=#[propext]
+fresh=[Quot.sound, propext] visited=866
