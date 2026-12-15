@@ -459,7 +459,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - X204 started 2026-12-14 22:08 EST. Astra xhigh, 8-11, 4 GB, 5 h, worktree. the transverse kernel invariants. Prove both invariant laws for 13 in the transverse case.
 
 - X198 proved both clauses of 19 at f8b4d61. No open lemma or GAP.
-  Integrate after X190, together with X197, then replay PressureRows.
+  Joint build X197 72f8e41, X202 8471941, X208 0a273bb, X198 d3be304
+  in 33129366. Then replay PressureRows.
 
 - X206–208 briefs ready for both mode estimates in 34 and the two conics in 22.
   Serialize X197, X206 and X207 because of their shared imports.
@@ -467,7 +468,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - X208 started 2026-12-14 22:11 EST. Astra xhigh, 0-1, 4 GB, 5 h, worktree. the two moving conics at P5. Prove 22 across the whole arclength interval.
 
 - Slurm maintenance reservation 15 Dec 00:00–21:00 EST, 1322 nodes.
-  Reduced the pending X193 replay to 45 min. For further jobs check
+  X193 replay passed with a 45 min limit. For further jobs check
   the available window. Use local serialized pressure checks if necessary
   and gather the outstanding six-kernel replays when capacity returns.
 
