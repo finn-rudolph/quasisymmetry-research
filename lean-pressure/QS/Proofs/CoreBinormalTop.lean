@@ -60,6 +60,13 @@ both `X` and `Y`, where `M` bounds `j⁵(X, Y)` on the sublevel. -/
     (∀ z ∈ inside U Γ s t, jetNorm 5 X Y z ≤ M) → ∀ y ∈ inside U Γ s t,
       |topCoeff X L N y| ≤ η * M ∧ |topCoeff Y L N y| ≤ η * M
 
+/-- One top coefficient `topCoeff Z L N` is `o(M)` on small sublevels. -/
+@[expose] def HasSmallCoeff (U Γ : Set E3) (s : E3 → ℝ) (I : Set ℝ) (X Y Z L N : E3 → E3) :
+    Prop :=
+  ∀ η : ℝ, 0 < η → ∃ t₀ ∈ I, ∀ t ∈ I, t ≤ t₀ → ∀ M : ℝ,
+    (∀ z ∈ inside U Γ s t, jetNorm 5 X Y z ≤ M) → ∀ y ∈ inside U Γ s t,
+      |topCoeff Z L N y| ≤ η * M
+
 /-- The whole fifth jet is `o(M)` on small sublevels. -/
 @[expose] def HasSmallTopJet (U Γ : Set E3) (s : E3 → ℝ) (I : Set ℝ) (X Y : E3 → E3) : Prop :=
   ∀ η : ℝ, 0 < η → ∃ t₀ ∈ I, ∀ t ∈ I, t ≤ t₀ → ∀ M : ℝ,
@@ -89,6 +96,17 @@ variable {U Γ : Set E3} {s : E3 → ℝ} {I : Set ℝ}
 /-- The minimum of two labels of `I` is in `I`. -/
 theorem min_mem {t₁ t₂ : ℝ} (h₁ : t₁ ∈ I) (h₂ : t₂ ∈ I) : min t₁ t₂ ∈ I := by
   rcases min_choice t₁ t₂ with h | h <;> rw [h] <;> assumption
+
+/-- Both top coefficients small. -/
+theorem smallTopCoeffs_of_smallCoeff {X Y L N : E3 → E3}
+    (hX : HasSmallCoeff U Γ s I X Y X L N) (hY : HasSmallCoeff U Γ s I X Y Y L N) :
+    HasSmallTopCoeffs U Γ s I X Y L N := by
+  intro η hη
+  obtain ⟨t₁, ht₁, h1⟩ := hX η hη
+  obtain ⟨t₂, ht₂, h2⟩ := hY η hη
+  refine ⟨min t₁ t₂, min_mem ht₁ ht₂, fun t ht htle M hM y hy => ⟨?_, ?_⟩⟩
+  · exact h1 t ht (htle.trans (min_le_left _ _)) M hM y hy
+  · exact h2 t ht (htle.trans (min_le_right _ _)) M hM y hy
 
 /-- **Assembly of the top jet.** Lower jets small, the limiting form (15) and small top
 coefficients give a small fifth jet. -/
