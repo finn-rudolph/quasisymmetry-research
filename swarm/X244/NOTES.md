@@ -1,4 +1,4 @@
-STATUS 13:37 | now: slow first and second coefficients | since last: Y/k, rate, fractional exclusion and order-two jets complete | next: tilt bound and SpinTop
+STATUS 14:24 | now: DONE | since last: NoEarly.order_two and Slow.estimates proved, cached build and axiom audits passed | next: ORCH combined check
 
 Worktree X244, pressure only. No GAP seen. NoEarly supplies neither a uniform r nor a choice of t. Compare normalized real-coefficient equations at each end and its conjugate with t² = g, P = 2 − L. For Slow, the signature and mode absences alone supply no local rate. The Q,C,M leading and first rows look sufficient after bounding Y/k. Use k⁻¹, x = −in − itX/k − iL₂/(nk²), p = in(R−1) − itV/k − iT₂/(nk²), Y/k = t + t²U/(nk) + tM₂/(n²k²). Scratch algebra only guides the kernel comparisons.
 
@@ -6,3 +6,5 @@ Worktree X244, pressure only. No GAP seen. NoEarly supplies neither a uniform r 
 INBOX 13:16 requires cached builds and affected root audits only, no lane-wide check. Sync attempts from the sandbox cannot lock the worktree index, so commit named files through Git first.
 
 13:37. No GAP. Cached builds through ClockSpinRecover passed (bc42510, b62e76f). ClockSpinHigh* bounds Y/k from Q,C,M by normalizing against b = x if x has a pole, 1 otherwise. Top Q,C,M determine the signed speed 2/3 and t² = −1. ClockSpinVariation* and ClockSpinDerivative compare the first possible fractional error in P,Y/k with the tilt controlled by Riccati. The determinant has no rational root in 0 < S < 4/3, via the nonsquare 889. This gives Base.recover, including both choices of t, through k⁻² at any curvature pole. No new bulky generated data. Remaining plan is to read first and second lifts, then apply no_resonance directly to k times the second tilt error for J2 and use D_small for J3.
+
+14:24. No GAP. Both assigned proofs complete with standard axioms. Commits 61bb4ea and 9b2307f finish the slow argument. Riccati at rate zero supplies the weighted remainder for J2 directly. Cached verification and remaining dependencies are in result.md. Statement 25 reaches 22 open lemmas on this snapshot. No new generated data or outstanding runs. INBOX through 14:22 read. The worktree uses named Git commits before sync as above.
