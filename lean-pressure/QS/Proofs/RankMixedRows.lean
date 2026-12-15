@@ -17,8 +17,9 @@ import Mathlib.Tactic.Ring
   `Da = φ`.
 * `row20_identity`, `row31_reduced` (M245) and `row4_reduced` (X190) evaluate `R₂₀`, `R₃₁` and
   `R₄₂, R₄₃`. They imply `reduced_rows` (`RankMixed.ReducedRows`).
-* `formal_moving_arc` (reduced in MixedArcFinish): `RankMixed.FormalMovingArc`, X157's projection, surface and curve steps for
-  real power series at one center; `moving_arc_algebra` follows (`RankMixedFormal`, no analyticity).
+* `formal_moving_arc` (proved in `MixedArcFinish`) excludes the formal systems of
+  `RankMixed.FormalMovingArc` at one center. This implies `moving_arc_algebra` by
+  `RankMixedFormal` without analyticity.
 The two exact computations are checked on free jets by `lean-pressure/gen/rank_mixed_rows.py --check`
 (`swarm/M232/rank_mixed_rows_check.txt`): on free jets `ident(R₃₂) = (w/6) D² R₂₀` exactly, and the rows after
 the prescriptions agree with X157/disk.py (`swarm/M232/xcheck_disk.py`). -/
@@ -95,9 +96,9 @@ theorem reduced_rows : ReducedRows := reducedRows_of row20_identity row31_reduce
 
 /-- X157's moving-arc exclusion (lproject, lsurface, lcurve; REVIEW §4) for real power series at one center
 of the arc, as in the route of M207/M212 for companion 10 (`formal_mixed_arc_S_const`).
-X201. The proof through MixedArcFinish uses the power rule for algebraic curves,
-two angular comparisons for the dependent base, and the simultaneous pole in
-MixedArcProjection for an independent base. Used in `moving_arc_algebra`. -/
+X201. The proof in MixedArcFinish uses the power rule for algebraic curves,
+two angular comparisons for the dependent base, a simultaneous pole for projection,
+and the pole of w over a second free coordinate on the remaining surface. -/
 theorem formal_moving_arc : FormalMovingArc := MixedArc.formal
 
 /-- X157's moving-arc exclusion on explicit equations, from the formal statement at the midpoint. -/

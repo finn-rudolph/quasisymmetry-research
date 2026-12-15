@@ -9,7 +9,21 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 
-/-! Final dimension reduction for companion 14. The remaining surface has independent w and G. -/
+/-!
+Moving-arc exclusion for companion 14. Write G = x² + y².
+
+* MixedArcReduction rules out algebraic dependence of G on w via MixedArcDependent
+  and MixedArcCurve. This uses the two angular comparisons and a pole of w.
+* MixedArcProjection tests a simultaneous pole of w, G and m with the ratios
+  w/G and G/m² free. MixedArcHigh rules out the remaining case in which the two
+  squares in G have higher poles and cancel. Thus m is algebraic over w and G.
+* On this surface MixedArcLastEnd excludes a free pair w, m by testing the pole
+  of w over m. For algebraic m over w, MixedArcLineEnd uses the pole of w over
+  x/w² and transfers it to the field over x when the line slope is a unit.
+
+Only the last step from the differential field to formal series needs the real
+center conditions. The rank assumptions and the row data are unchanged.
+-/
 
 @[expose] public section
 

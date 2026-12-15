@@ -1,6 +1,7 @@
 module
 
-public import QS.Proofs.MixedArcZeroPlace
+public import QS.Proofs.MixedArcLog
+public import QS.Proofs.MixedArcProjection
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
