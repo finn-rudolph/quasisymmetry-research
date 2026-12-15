@@ -1,4 +1,4 @@
-Last updated 2026-12-14 19:25 by the orchestrator
+Last updated 2026-12-14 19:38 by the orchestrator
 
 # Round 24: lanes
 
@@ -130,7 +130,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | M242 | the quartic terms of the moment equations | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 16:37, 5 h | ENDED. [Both quartic forcing identities for 09](../../swarm/M242/result.md). Opus 113 turns, 1,906,352 ms, $10.16 reported. |
 | M243 | the geometric terms of the moment equations | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 16:39, 5 h | ENDED. [Both transverse identities for 09 proved](../../swarm/M243/result.md). Opus 154 turns, 3,027,894 ms, $13.86 reported. |
 | M244 | the physical tilt equation of 12 | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-14 16:49, 5 h | ENDED. [Tilt equation in both orientations proved](../../swarm/M244/result.md). Opus 108 turns, 2,286,988 ms, $9.93 reported. |
-| M245 | the low degree identities for 14 | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 16:50, 5 h | ENDED. Integration pending. [Two low degree identities proved in 14](../../swarm/M245/result.md). Opus 304 turns, 9,059,265 ms, $24.05 reported. |
+| M245 | the low degree identities for 14 | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 16:50, 5 h | ENDED. [Two low degree identities proved in 14](../../swarm/M245/result.md). Opus 304 turns, 9,059,265 ms, $24.05 reported. |
 | M246 | the definite Boozer disk | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-14 16:51, 5 h | ENDED. [17 reduced to the local chart](../../swarm/M246/REVIEW.md). Opus 215 turns, 6,567,802 ms, $19.97 reported. Astra review 1,887,934 tokens. |
 | M247 | variation identities for 37–39 | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 17:11, 5 h | ENDED. [All six shared variation identities proved](../../swarm/M247/result.md). Opus 239 turns, 3,997,078 ms, $17.62 reported. |
 | M248 | planar winding for 42 | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 17:32, 5 h | ENDED. [42 proved via a winding-one meridian](../../swarm/M248/result.md). [All six replays passed](../../swarm/M248/evidence/replay.txt). Opus 50 turns, 2,090,681 ms, $6.83 reported. |
