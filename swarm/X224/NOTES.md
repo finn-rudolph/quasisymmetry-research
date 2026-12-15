@@ -1,4 +1,4 @@
-STATUS 15:07 | now: MEMORY: AlgFastRowsModel 5 GB, diagnosing elaboration | since last: full packed QCM high checks pass | next: connect table and prove low comparisons
+STATUS 15:11 | now: MEMORY: request direct 24 GB cluster build 4e7bd58 QS.Proofs.AlgFastRowsModel | since last: fixed private lemma reference, elaboration still killed | next: assignment and low work
 
 At d058df9 the only callers of fast_early and fast_pair are fast_tests → fast_of_transcendental_norm → regular_algebraic. X223's fast_branch stays. Frame.expansion.regular gives only negative coefficients of N, horizontal kills L on the constant. The new comparisons use z⁷N only through index 4. X250/fast.md at 23d91c1. Deadline 19:37 EST.
 
@@ -9,3 +9,5 @@ Internal exact check in check.py by fresh recurrence, X162 disk and packed pilot
 The sandbox read-only index requires approved Git for staging and committing named files. After commits run swarm/sw sync X224 on a copy of the clean index as X199 did.
 
 Read X250/REVIEW §2 at 61b343a. AlgFastRowsTransfer builds, including the indicial induction and gain of weight in M. Kernel checks in AlgFastRowsTable of all high substitutions passed in 14 s, and AlgFastRowsRead interpreting the model coefficients built. The next file AlgFastRowsModel, with no large certificate check, hit 5 GB and exit 137 on first elaboration, diagnosing this as a potential proof bug. Exact cached command SW_MEM_GB=5 LEAN_NUM_THREADS=1 swarm/sw lean-pressure X224 lake build QS.Proofs.AlgFastRowsModel. No subdivision of checks.
+
+ORCH request at 15:11. 4e7bd58 ordinary lake build QS.Proofs.AlgFastRowsModel, 24 GB. The direct argument uses no new large check beyond the passed Table. I suspect a proof bug from definitional equality (unwinding a monomial with a large exponent) but cannot tell where, even in scratch trying to get diagnostics by limiting heartbeats.
