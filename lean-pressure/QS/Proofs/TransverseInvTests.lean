@@ -8,6 +8,7 @@ public import QS.Proofs.TransverseInvDecay
 public import QS.Proofs.TransverseEndSlowFinal
 public import QS.Proofs.TransverseEndLinear
 public import QS.Proofs.TransverseEndFastGlobal
+public import QS.Proofs.TransverseEndLift
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 
@@ -86,7 +87,8 @@ theorem Path.lift_test (h : Path z) (m : Moving z) {y : ℝ} (a : AllLinear z y)
        (y = 5/583 ∧ y*w.a = 1821*z.c.j/(3*3203) ∧
         (z.c.I+w.t)*(973973*z.c.I+9943617*w.t) = 0)) ∧
       ∀ (o : LField → ℚ), Over o → o z.K < 0 → ∀ v, Oriented z o y v →
-        Three o v (w.spin z) w.a w.b w.c ∧ Three o v (lag z) w.d w.e w.f := sorry
+        Three o v (w.spin z) w.a w.b w.c ∧ Three o v (lag z) w.d w.e w.f := by
+  exact h.lifted a
 
 theorem Path.common (h : Path z) (m : Moving z) {y : ℝ} (a : AllLinear z y) :
     ∃ w, Common w z y := by
