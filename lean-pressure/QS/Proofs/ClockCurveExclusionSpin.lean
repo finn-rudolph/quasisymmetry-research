@@ -3,6 +3,7 @@ module
 public import QS.Proofs.ClockCurveExclusionAngular
 public import QS.Proofs.ClockCurveExclusionBranch
 public import QS.Lib.ClockCurveExclusionOrder
+public import QS.Lib.ClockSpinCommon
 public import QS.Lib.ClockCurveExclusionSlowEnd
 public import QS.Lib.ClockCurveExclusionMixedRate
 import Mathlib.Tactic.LinearCombination
@@ -55,7 +56,7 @@ Only the common real constant of F is needed. -/
 theorem NoEarly.order_two (ha : u.NoEarly) (he : u.Affine L)
     (hi : ∀ p : EndPlace u, ∃ r, FullAt p r L ∧ IntegralTop p r L) :
     ∃ B, conj B = B ∧ ∀ (p : EndPlace u) (r : ℂ), FullAt p r L →
-      p.small (u.errF r B) := sorry
+      p.small (u.errF r B) := SpinJet.common ha he hi
 
 theorem NoEarly.refine_all (ha : u.NoEarly) (he : u.Affine L) (hL : conj L = L)
     (hi : ∀ p : EndPlace u, ∃ r, FullAt p r L ∧ IntegralTop p r L) :
