@@ -1,4 +1,4 @@
-STATUS 00:26 | now: growth bounds at zeros | since last: N projection, bounded shifts and all leading bounded-tilt classes | next: endpoint speed and tilt exclusions
+STATUS 01:00 | now: signed determinant and tilt edges | since last: excess speed at zero excluded, tilt normalization and spin bounds proved | next: finish growth lemma and reduce the pole test
 
 Worktree X200, pressure project only, companion 21. The witness, vacuum
 package and frozen files are outside the assignment. No gap seen in
@@ -84,3 +84,17 @@ The reciprocal norm in Q bounds G directly by k² when speed is
 superlinear. Then a single signed C face gives a contradiction.
 Fast, Spin and N under Proofs are the new locations of their missing
 coefficients. Rebuild times vary due to page faults on shared host.
+
+dd7355f. Weak.lean proves both initial zero estimates for v x ≤ v(k⁻²).
+The hard branch is L≫k⁻². Use signed s=x−Jn/k² and the new three-scale
+charts of Drop*. The reciprocal norm in Q first gives G=O(1). C kills
+its constant, Q excludes 0<ord G/ord k<2, Q and C reject G=O(k²).
+5ac4076, 85babe9. Large*.lean handles x≫max(1,k⁻²). Normalize by x
+first at either end. The simultaneous Q,C check forces
+(x exponent)·lim(L/x)=1 even if that limit could initially vanish.
+Then normalize by L. High.spin_bound gives Y=O(max(k,x)), and
+High.pole_norm uses Q with 1/G to get G=O(k²) at infinity without
+indicial subdivision. The same test at zero for a pole of G gives
+ord G=2 ord x+2 ord k. High* signed charts and the end determinant
+are in build. Pressure from concurrent builds slowed checks substantially
+at 00:30—00:50 but no increase to the lane's cap is necessary.
