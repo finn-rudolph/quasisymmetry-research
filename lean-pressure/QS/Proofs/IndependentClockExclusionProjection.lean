@@ -5,6 +5,7 @@ public import QS.Lib.IndependentClockExclusionTests
 public import QS.Lib.IndependentClockExclusionReality
 public import QS.Lib.IndependentClockExclusionStationEnd
 public import QS.Lib.IndependentClockExclusionSquareEnd
+public import QS.Lib.IndependentClockExclusionResonanceRead
 import Mathlib.Tactic.NormNum
 
 /-! The remaining two-stage comparison statements. All equations refer
@@ -54,10 +55,16 @@ theorem second_column (h : ChartAt e) (ha : ¬u.present 1 1) (p : u.Polar e.rev 
 is log-independent by Riccati. Only 1+1 could enter nonlinearly and
 both factors would have positive Z degree. At Zt² the contribution
 of the first growing mode vanishes when the Z⁰t² tilt is zero. -/
+theorem opposite_window (h : ChartAt e) (p : u.Polar e.rev 1 A B)
+    (hr : e.speed = 1) (hg : e.spin^2 = -1)
+    (hd : u.d₀-3*orientation e.rev*u.B₁₁ = 26/3) :
+    Resonance.Test (e.spin*u.N*B) := sorry
+
 theorem opposite_column (h : ChartAt e) (p : u.Polar e.rev 1 A B)
     (hr : e.speed = 1) (hg : e.spin^2 = -1)
     (hd : u.d₀-3*orientation e.rev*u.B₁₁ = 26/3) :
-    OppositeAtTwo (e.spin*u.N*B) := sorry
+    OppositeAtTwo (e.spin*u.N*B) :=
+  (opposite_window h p hr hg hd).response
 
 /-- X165 second §2. Weight 3s−a through the Z⁶t² term. Provide
 the raw log equations before bounding their degrees. -/
