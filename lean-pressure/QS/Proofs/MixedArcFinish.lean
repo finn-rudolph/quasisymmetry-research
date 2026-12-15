@@ -1,13 +1,13 @@
 module
 
-public import QS.Proofs.MixedArcProjection
+public import QS.Proofs.MixedArcHigh
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 
-/-! Final dimension reduction for companion 14. Both remaining charts have independent w and G. -/
+/-! Final dimension reduction for companion 14. The remaining surface has independent w and G. -/
 
 @[expose] public section
 
@@ -25,7 +25,7 @@ variable {v : Place K} {I L N w G iw m f x y : K} {D : K → K} {c : Profile}
 and have order zero, while ord m = −1. The two components of the angular
 vector have cancelling poles of the same order d < −1. -/
 theorem high_projection_false {d : ℚ} (h : HighProjection v I L N c w iw m f x y d) :
-    False := sorry
+    False := h.impossible
 
 /-- The independent pair w, G generates a field over which m is algebraic. -/
 theorem System.algebraic_m (s : System D I c w iw m f x y) :
