@@ -100,7 +100,7 @@ theorem slots {a b : ℂ} (f : Fits w s a b) :
   by_cases h₁ : i < 12 ∨ 25 ≤ i
   · have hw (l : Envelope.Level) : l.wt i = 0 := by unfold Envelope.Level.wt; split_ifs <;> omega
     rw [Cone.norm,show weights.g i = 0 from hw _,show weights.h i = 0 from hw _,
-      zpow_zero,mul_one,mul_one]
+      zpow_zero,mul_one,zpow_zero,mul_one]
     by_cases h₂ : 25 ≤ i
     · have hh : jetVars u.d u.s i = c ((input w s a b).env i) := by
         interval_cases i <;> exact taylor_const _ _
@@ -131,16 +131,16 @@ theorem slots {a b : ℂ} (f : Fits w s a b) :
   rcases (show i = 19 ∨ i = 20 ∨ i = 21 ∨ i = 22 by omega) with
     rfl|rfl|rfl|rfl
   · rw [show weights.g 19 = 2*((2:ℕ):ℤ) from rfl,show weights.h 19 = ((2:ℕ):ℤ) from rfl,
-      h.norm_y,show src 19 = .times Slice.Lift.J (arc 1 A) from rfl,Form.val,arc,Form.val,Cap.raised_val]
+      h.norm_y,show src 19 = .times Slice.Lift.J (arc 1 Cap.Boundary.A) from rfl,Form.val,arc,Form.val,Cap.raised_val]
     exact f.h₁
   · rw [show weights.g 20 = 2*((2:ℕ):ℤ) from rfl,show weights.h 20 = ((2:ℕ):ℤ) from rfl,
-      h.norm_y,show src 20 = arc 1 A from rfl,arc,Form.val,Cap.raised_val]
+      h.norm_y,show src 20 = arc 1 Cap.Boundary.A from rfl,arc,Form.val,Cap.raised_val]
     exact f.h₂
   · rw [show weights.g 21 = 2*((3:ℕ):ℤ) from rfl,show weights.h 21 = ((3:ℕ):ℤ) from rfl,
-      h.norm_y,show src 21 = .times Slice.Lift.J (arc 2 B) from rfl,Form.val,arc,Form.val,Cap.raised_val]
+      h.norm_y,show src 21 = .times Slice.Lift.J (arc 2 Cap.Boundary.B) from rfl,Form.val,arc,Form.val,Cap.raised_val]
     exact f.h₃
   · rw [show weights.g 22 = 2*((3:ℕ):ℤ) from rfl,show weights.h 22 = ((3:ℕ):ℤ) from rfl,
-      h.norm_y,show src 22 = arc 2 B from rfl,arc,Form.val,Cap.raised_val]
+      h.norm_y,show src 22 = arc 2 Cap.Boundary.B from rfl,arc,Form.val,Cap.raised_val]
     exact f.h₄
 
 end Band

@@ -35,7 +35,7 @@ include h in
 theorem neg : w.o u.Y < 0 := h.lt.trans h.hk
 
 include h in
-theorem below : w.index u.k < w.index u.Y := (div_lt_div_iff_of_neg_right w.pole).mpr h.lt
+theorem below : w.index u.k < w.index u.Y := (div_lt_div_right_of_neg w.pole).mpr h.lt
 
 def scales : Cone.Scales w where
   a := u.k/u.Y
@@ -83,7 +83,7 @@ theorem modes : OrdGe w.o (u.cosMode 1 1) (2*w.o u.Y) ∧
   have hc : b.cost Level.b = 3*w.o u.Y := by norm_num [Blend.cost,b,high,mid]; ring
   have hh := h.bounds b (by dsimp [b]; ring) (OrdGe.of_eq hy.symm) (by rw [ha]; linarith [h.lt])
   rw [ha,hc] at hh
-  exact ⟨hh.1,hh.2.1⟩
+  exact hh
 
 theorem norm_mode {j m d : ℕ} (hj : j ≤ 4) (hm : TransportPairs.slot j m)
     (hd : 0 < d) (ho : OrdGe w.o (u.cosMode j m) (d*w.o u.Y)) (l : ℕ) :
