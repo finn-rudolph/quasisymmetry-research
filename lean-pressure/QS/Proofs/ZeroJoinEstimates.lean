@@ -81,7 +81,8 @@ first-factor identity); a finite cover gives `J₀`; the displacement `d_* = F^�
 `j + 1` nodes; two angular derivatives give `|f_n| ≤ C|n|^{-2}(F^{2-τ-δJ₀} + F^{1-τ+δ})`.
 Both exponents exceed one and `F_ε → 0`, which gives the form below. Needs: (1), (3), (10)
 and the finite order of `a_21` on the join (M191 certifies its first factor, M197 the degree and
-top coefficient of the determinant (16) at one jet). Proved inputs: `exists_node_le_abs` (the
+top coefficient of the determinant (16) at one jet). The finite order uses nonconstant strength
+on `S` (geometry §3, "`C₀ ≠ 0` ... contrary to varying strength"), i.e. `h.leaves` at `t₀`. Proved inputs: `exists_node_le_abs` (the
 node), `abs_iteratedDeriv_le_rpow` (one-variable (1)). Open: (10) in coordinates, the finite
 order on the join, and the transfer from meridional coordinates to the modes. -/
 theorem zeroJoin_high_modes (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀) {c : ℝ}
