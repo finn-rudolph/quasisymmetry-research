@@ -6,7 +6,7 @@ public import QS.Proofs.TransverseInvConic
 public import QS.Proofs.TransverseInvLift
 public import QS.Proofs.TransverseAlgBranch
 public import QS.Proofs.TransverseAlgAngular
-public import QS.Proofs.TransverseAlgVariationRows
+public import QS.Proofs.TransverseAlgCancelRate
 public import QS.Proofs.TransverseAlgComponents
 public import QS.Proofs.TransverseAlgLink
 import QS.Proofs.MomentFieldChain
@@ -68,25 +68,15 @@ theorem Path.no_other (h : Path z) (hj : J^2 = -1)
 
 open QS.RankMixed.MixedArc
 
-/-- The fixed directions at t=±1 require the boundary test near K=0. -/
-theorem Path.stationary_conic (h : Path z) (hj : J^2 = -1)
-    (hg : Transcendental (z.base J) z.G) (hs : z.orbit ≤ closure (pairBase J z.K z.G))
-    (q : Fast.Generic z J v) (dv : v.D = z.euler) (p : Fast.Dominant z v)
-    (a : (Fast.chart z z.p).conic v) (rate : Fast.Preserves z J v)
-    (t : v.Small (z.T/z.p-1) 0 ∨ v.Small (z.T/z.p+1) 0) : False := sorry
-
 theorem Path.conic_limit (h : Path z) (hj : J^2 = -1)
     (hg : Transcendental (z.base J) z.G) (hs : z.orbit ≤ closure (pairBase J z.K z.G))
     (q : Fast.Generic z J v) (dv : v.D = z.euler) (p : Fast.Dominant z v)
     (a : (Fast.chart z z.p).conic v) : v.Small (1+(z.T/z.p)^2) 0 := by
   have rate := Fast.preserve h.toFlow h.changeK hj hg q dv p a
   by_contra ne
-  by_cases t : Fast.Variable z J v
-  · have d : Fast.Conic.Data z J v :=
-      ⟨h.toCorrect,h.closed,h.changeK,hs,dv,p,a,rate,ne,t⟩
-    exact d.excludes q
-  exact h.stationary_conic hj hg hs q dv p a rate
-    (Fast.constant_angle h.toFlow h.changeK hj h.spin hs dv p a rate ne t)
+  have d : Fast.Conic.Data z J v :=
+    ⟨h.toCorrect,h.closed,h.changeK,hs,dv,p,a,rate,ne⟩
+  exact d.excludes q hj
 
 /-- X153 P on the isotropic family with p dominant. The exclusion
 of nonzero x uses H1 in Lemma L. -/

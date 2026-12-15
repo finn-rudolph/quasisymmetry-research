@@ -34,7 +34,6 @@ structure Data (z : Jet F) (J : F) (v : QS.MixedArc.Place F) : Prop where
   c : (chart z z.p).conic v
   rate : Preserves z J v
   ne : ¬ v.Small (1+(z.T/z.p)^2) 0
-  varying : Variable z J v
 
 def twistB (z : Jet F) : F :=
   let d := chart z z.p

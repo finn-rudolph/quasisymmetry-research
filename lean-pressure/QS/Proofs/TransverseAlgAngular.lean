@@ -81,59 +81,6 @@ theorem preserve (h : Flow z) (hk : z.D z.K ≠ 0) (hj : J^2 = -1)
   intro b mb n bn
   simpa only [add_zero] using pair.rate (in_closure.mp mb) d k hr bn
 
-/-- The nonconstant case in P really has transcendental t over the
-constant field, even at the initial place. -/
-def Variable (z : Jet F) (J : F) (v : QS.MixedArc.Place F) : Prop :=
-  ∀ c ∈ IntermediateField.adjoin ℝ ({J} : Set F), ¬ v.Small (z.T/z.p-c) 0
-
-theorem constant_angle (h : Flow z) (hk : z.D z.K ≠ 0) (hj : J^2 = -1)
-    (hg : z.G ≠ 0) (hs : z.orbit ≤ closure (pairBase J z.K z.G))
-    (dv : v.D = z.euler) (p : Dominant z v) (c : (chart z z.p).conic v)
-    (rate : Preserves z J v) (ne : ¬v.Small (1+(z.T/z.p)^2) 0) (e : ¬Variable z J v) :
-    v.Small (z.T/z.p-1) 0 ∨ v.Small (z.T/z.p+1) 0 := by
-  let d := chart z z.p
-  have dt : v.Bound d.t 0 := p.bound.2.2.1
-  have tr : v.Small (v.D d.t) 0 := by
-    unfold Variable at e
-    push Not at e
-    obtain ⟨u,mu,r⟩ := e
-    have du := h.euler.eq_zero_of_mem_adjoin (fun x hx => by
-      rw [Set.mem_singleton_iff.mp hx,h.euler.deriv_eq_zero_of_sq_eq_neg_one hj]) mu
-    have m : IntermediateField.adjoin ℝ ({J} : Set F) ≤ unitBase J z.K :=
-      IntermediateField.adjoin.mono _ _ _ (by simp)
-    have t : d.t ∈ z.orbit := div_mem
-      (IntermediateField.subset_adjoin ℝ _ (by simp [Jet.states]))
-      (IntermediateField.subset_adjoin ℝ _ (by simp [Jet.states]))
-    obtain ⟨n,hn,rn⟩ := r.strong
-    have f := rate (d.t-u) (sub_mem (hs t) (le_closure _ (unit_sub (m mu)))) n rn
-    rw [v.hd.sub,show v.D u = 0 by rw [dv,du],sub_zero] at f
-    exact f.small hn
-  have eq : d.b*(1+d.t^2) = (1-d.x)*v.D d.t := by
-    have pn := p.ne
-    have kn : z.p-z.X ≠ 0 := fun f => hk (by rw [h.dK,f,mul_zero])
-    change ((z.p*z.D z.T-z.T*z.D z.p)/z.G/z.p)*(1+(z.T/z.p)^2) =
-      (1-z.X/z.p)*v.D (z.T/z.p)
-    rw [dv,Jet.euler,h.der.div pn]
-    field_simp
-    simp only [Jet.G]
-  have b : v.Small d.b 0 := by
-    have a : v.Small (d.b*(1+d.t^2)) 0 := by
-      rw [eq]
-      simpa using (v.one.bound.sub p.bound.1).mulS tr
-    have f := small_factor p.bound.2.2.2.2.1
-      (v.one.bound.add (show v.Bound (d.t^2) 0 by simpa using dt.pow 2)) a
-    exact f.resolve_right ne
-  have f : v.Small ((d.b+2*d.t)^2-2*(d.u^2+d.t^2)) 0 := c.2.2.2
-  rw [show d.u = 1 from div_self p.ne,one_pow] at f
-  have s : v.Small ((d.t-1)*(d.t+1)) 0 := by
-    have x : v.Small (d.b*(d.b+4*d.t)) 0 := by
-      simpa using b.mul (b.bound.add (show v.Bound (4*d.t) 0 by
-        simpa using (v.num 4).bound.mul dt))
-    have g := f.sub x
-    rw [show (d.b+2*d.t)^2-2*(1+d.t^2)-d.b*(d.b+4*d.t) = 2*((d.t-1)*(d.t+1)) by ring] at g
-    simpa using g.cancel (v.num 2)
-  exact small_factor (dt.sub v.one.bound) (dt.add v.one.bound) s
-
 end Fast
 
 end

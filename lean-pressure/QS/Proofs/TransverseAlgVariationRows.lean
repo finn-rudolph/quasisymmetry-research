@@ -113,14 +113,6 @@ theorem variation : Variation s.t s.b E s.k s.x := by
 
 end Direction
 
-theorem Data.excludes (d : Data z J v) (q : Generic z J v) : False := by
-  obtain ⟨j,m⟩ := d.choose
-  obtain ⟨S,iS,aS,χ,surj,ker⟩ := Specialize.exists_field d.germ
-  let _ : CharZero S := charZero_of_injective_algebraMap (algebraMap ℝ S).injective
-  obtain ⟨D,s⟩ := Specialize.lift_deriv χ surj ker
-  obtain ⟨p⟩ := d.direction s q m
-  exact p.variation.impossible p.generic p.conic
-
 end Fast.Conic
 
 end

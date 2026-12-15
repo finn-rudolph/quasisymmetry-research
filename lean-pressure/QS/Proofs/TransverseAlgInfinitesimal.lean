@@ -51,7 +51,6 @@ structure Direction (a : Data z J v) (l : Largest z v i) {φ : regular a.germ �
   turn : E t = b*(1+t^2)
   spin : E b = b*(b*t-2)
   conic : (b+2*t)^2 = 2*(1+t^2)
-  generic : Transcendental ℝ t
   ne : 1+t^2 ≠ 0
 
 namespace Data
@@ -92,7 +91,7 @@ theorem direction (q : Generic z J v) (l : Largest z v i) :
     change d.germ.Reg (z.K*(z.r/z.p/deviations z i)) at h
     rwa [← mul_div_assoc,← mul_div_assoc,d.state.unit] at h
   refine ⟨⟨_,_,_,_,_,_,fun j => s.val (normalized z i j),d.t s,d.b s,k,r,Image.value s (d.log l),Image.value s f,
-    fun j => Image.value s (d.reg l j),?_,d.turn s,d.spin s,d.conic s,d.variable_t s,d.norm_ne s⟩⟩
+    fun j => Image.value s (d.reg l j),?_,d.turn s,d.spin s,d.conic s,d.norm_ne s⟩⟩
   have h : Image s ((chart z z.p).s+2*(chart z z.p).b) 0 := by
     have m := d.c.2.2.1
     rw [show (chart z z.p).u = 1 from div_self d.p.ne,mul_one] at m
