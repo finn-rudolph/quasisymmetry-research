@@ -379,6 +379,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M255 started 2026-12-14 19:00 EST. Opus xhigh, 6-7, 4 GB, 5 h, worktree. rotation from the binormal trace. Prove 37 from the one-point test with the variation identities of M247.
 
+- M256 started 2026-12-14 19:02 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. rotation with the binormal in the kernel. Prove 38 using the shared local identities of M247.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
