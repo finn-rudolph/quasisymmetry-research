@@ -766,7 +766,7 @@ Read in separate calls so no file is truncated.
 
 - X251/section at cddfb51, 33141005, 192 GiB 90 min, two modules and five roots. Keep main JOBS at integration.
 
-- X251 paused at ef25fad, 14:35. Preserve ~272 min after suspension. Check five axiom outputs and resume with the branch instructions in NOTES.md.
+- X251 resumed at 15:03 with 272 min left. Direct check PASSED on cddfb51, five roots. Await report then referee. Preserve the private cache of 33141005 for the integrated batch.
 
 - X253 prepared for X250's atlas argument in 42 after review.
   X241/certificates.md on its branch identifies separate disk identities
