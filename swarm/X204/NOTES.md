@@ -1,4 +1,6 @@
-STATUS 02:58 | now: per-target axioms and full project audit | since last: RankTransverseOpen built, constant complete, finite nonzero K proved, seven moving holes | next: record audit, commit and sync
+STATUS 03:08 | now: finished | since last: targeted axioms confirm constant proof and finite nonzero K, full build passed, audit timed out at stage 4 | next: seven moving lemmas and rerun check.sh
+
+See result.md and checks.txt. Proof commit 115577c. No GAP found. The complete pressure project built, but check.sh did not finish its global axiom stage before the deadline cutoff. No X204 process remains.
 
 The entire RankTransverseOpen build passed /tmp/X204-p12.log at 02:58. The last residue-field simplification in Single now uses an explicit local equality. The shared lock held up this build by about 12 minutes while the X203 check ran. The whole-project checks also have a separate queue. See result.md for the exact outcome.
 
