@@ -176,7 +176,7 @@ theorem principal (h : Flow z) (hj : J^2 = -1)
     (other : ∀ v, Generic z J v → ¬ Other z v)
     (conic : ∀ v, Generic z J v → v.D = z.euler → Dominant z v → (chart z z.p).conic v →
       v.Small (1+(z.T/z.p)^2) 0)
-    (iso : ∀ v, Generic z J v → Dominant z v → ∀ j, (j = J ∨ j = -J) →
+    (iso : ∀ v, Generic z J v → v.D = z.euler → Dominant z v → ∀ j, (j = J ∨ j = -J) →
       (chart z z.p).iso v j → v.Small (z.X/z.p) 0) :
     Principal z J := by
   intro o ho hu pole
@@ -188,7 +188,7 @@ theorem principal (h : Flow z) (hj : J^2 = -1)
   obtain ⟨p,a⟩ := (list v q).resolve_left (other v q)
   rcases a with a|⟨j,s,b⟩
   · exact p.angle q hj a (conic v q rfl p a)
-  exact p.isotropic q s b (iso v q p j s b)
+  exact p.isotropic q s b (iso v q rfl p j s b)
 
 end Fast
 

@@ -4,8 +4,8 @@ public import QS.Proofs.TransverseAlgCubic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
-/-! Companion 13. Dimension at a generic norm pole. Only three zero
-residues from X153 P are needed to bound the whole orbit field. -/
+/-! Companion 13. Dimension at a generic norm pole. Only the dominance
+of p from X153 P is needed to bound the whole orbit field. -/
 
 @[expose] public section
 
@@ -32,12 +32,11 @@ def Direction (z : Jet F) (J : F) (o : F → ℚ) : Prop :=
     ∃ j, (j = J ∨ j = -J) ∧ vanishes (z.T/z.p+j) ∧
       vanishes (β/z.p-2*j) ∧ vanishes (z.D β/z.p^2+4*j)
 
-/-- A conic direction obeys these limits even when its angular
-coordinate is not yet known to be isotropic. -/
+/-- The bounded coordinates can have arbitrary residues. -/
 def Limits (z : Jet F) (o : F → ℚ) : Prop :=
-  let vanishes := fun y => y = 0 ∨ 0 < o y
-  z.p ≠ 0 ∧ vanishes z.p⁻¹ ∧ vanishes (z.X/z.p) ∧
-    vanishes (z.D z.G/(2*z.G*z.p))
+  let bounded := fun y => y = 0 ∨ 0 ≤ o y
+  z.p ≠ 0 ∧ bounded z.p⁻¹ ∧ bounded (z.X/z.p) ∧
+    bounded (z.D z.G/(2*z.G*z.p))
 
 def AtInfinity (z : Jet F) (J : F) : Prop :=
   ∀ o : F → ℚ, IsOrder o → (∀ a ∈ z.base J, a ≠ 0 → o a = 0) → o z.G = -1 →
@@ -69,6 +68,26 @@ theorem exchange {y : F} (hg : Transcendental (z.base J) z.G)
   have a := (hy o ho (fun x hx => u x (sub hx)) pole).resolve_left nz
   exact a.ne' (u y (IntermediateField.subset_adjoin ℝ _ (by simp)) nz)
 
+/-- A bounded function at every generic norm pole is algebraic too.
+Divide by G to apply the vanishing version of exchange. -/
+theorem bounded_exchange {y : F} (hg : Transcendental (z.base J) z.G)
+    (hy : ∀ o : F → ℚ, IsOrder o → (∀ a ∈ z.base J, a ≠ 0 → o a = 0) →
+      o z.G = -1 → y = 0 ∨ 0 ≤ o y) :
+    y ∈ closure (pairBase J z.K z.G) := by
+  have h : y/z.G ∈ closure (pairBase J z.K z.G) := by
+    apply exchange hg
+    intro o ho hu hp
+    rcases hy o ho hu hp with e|e
+    · exact .inl (by rw [e,zero_div])
+    by_cases n : y = 0
+    · exact .inl (by rw [n,zero_div])
+    right
+    rw [ho.div n hg.ne_zero,hp,sub_neg_eq_add]
+    exact add_pos_of_nonneg_of_pos e one_pos
+  have m : z.G ∈ closure (pairBase J z.K z.G) :=
+    le_closure _ (IntermediateField.subset_adjoin ℝ _ (by simp))
+  simpa only [div_mul_cancel₀ _ hg.ne_zero] using mul_mem h m
+
 /-- Once K, G and their rates lie in the relative algebraic closure,
 differentiating introduces no new independent generator. -/
 theorem surface (h : Flow z) (hj : J^2 = -1) (hg : Transcendental (z.base J) z.G)
@@ -80,13 +99,13 @@ theorem surface (h : Flow z) (hj : J^2 = -1) (hg : Transcendental (z.base J) z.G
   have k : z.K ∈ L := le_closure M (unit_sub Tilt.memK)
   have g : z.G ∈ L := le_closure M (IntermediateField.subset_adjoin ℝ _ (by simp))
   have p : z.p ∈ L := by
-    have a := inv_mem (exchange hg (y := z.p⁻¹) fun v hv hu r => (q v hv hu r).2.1)
+    have a := inv_mem (bounded_exchange hg (y := z.p⁻¹) fun v hv hu r => (q v hv hu r).2.1)
     rwa [inv_inv] at a
   have x : z.X ∈ L := by
-    have a := mul_mem (exchange hg (y := z.X/z.p) fun v hv hu r => (q v hv hu r).2.2.1) p
+    have a := mul_mem (bounded_exchange hg (y := z.X/z.p) fun v hv hu r => (q v hv hu r).2.2.1) p
     rwa [div_mul_cancel₀ _ pn] at a
   have dg : z.D z.G ∈ L := by
-    have a := exchange hg (y := z.D z.G/(2*z.G*z.p)) fun v hv hu r =>
+    have a := bounded_exchange hg (y := z.D z.G/(2*z.G*z.p)) fun v hv hu r =>
       (q v hv hu r).2.2.2
     have b := mul_mem a (mul_mem (mul_mem (ofNat_mem L 2) g) p)
     rwa [div_mul_cancel₀ _ (mul_ne_zero (mul_ne_zero two_ne_zero hg.ne_zero) pn)] at b

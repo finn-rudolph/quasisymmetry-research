@@ -25,24 +25,19 @@ open QS.MixedArc QS.RankMixed.MixedArc
 
 variable {z : Jet F} {J : F} {v : QS.MixedArc.Place F}
 
-/-- No conic exclusion is needed to apply the exchange argument. -/
+/-- Neither the isotropic nor the angular test is needed for the
+dimension bound once p is known to be dominant. -/
 theorem limits (h : Flow z) (hj : J^2 = -1)
     (list : ∀ v, Generic z J v → Listed z J v)
-    (other : ∀ v, Generic z J v → ¬ Other z v)
-    (iso : ∀ v, Generic z J v → Dominant z v → ∀ j, (j = J ∨ j = -J) →
-      (chart z z.p).iso v j → v.Small (z.X/z.p) 0) :
-    AtInfinity z J := by
+    (other : ∀ v, Generic z J v → ¬ Other z v) : AtInfinity z J := by
   intro o ho hu pole
   have hi : IntermediateField.adjoin ℝ ({J} : Set F) ≤ z.base J :=
     IntermediateField.adjoin.mono _ _ _ (by simp)
   let v := constantsPlace h.euler (h.euler.deriv_eq_zero_of_sq_eq_neg_one hj)
     o ho (fun c hc => hu c (hi hc))
   have q : Generic z J v := ⟨hu,pole⟩
-  obtain ⟨p,a⟩ := (list v q).resolve_left (other v q)
-  rcases a with a|⟨j,s,b⟩
-  · exact ⟨p.ne,p.inverse,a.1,a.2.1⟩
-  have f := p.isotropic q s b (iso v q p j s b)
-  exact ⟨p.ne,p.inverse,f.2.2.1,f.2.2.2.1⟩
+  have p := ((list v q).resolve_left (other v q)).1
+  exact ⟨p.ne,p.inverse.bound,p.bound.1,p.bound.2.2.2.1⟩
 
 /-- The Euler operator preserves the order filtration on the relative
 algebraic closure. No such assertion is needed on the ambient field. -/

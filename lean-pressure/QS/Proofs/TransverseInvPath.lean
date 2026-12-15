@@ -5,6 +5,7 @@ public import QS.Proofs.TransverseInvPlaceData
 public import QS.Proofs.TransverseInvConic
 public import QS.Proofs.TransverseInvLift
 public import QS.Proofs.TransverseAlgBranch
+public import QS.Proofs.TransverseAlgFamilies
 public import QS.Proofs.TransverseAlgAngular
 public import QS.Proofs.TransverseAlgCancelRate
 public import QS.Proofs.TransverseAlgComponents
@@ -54,11 +55,17 @@ section
 
 variable {v : QS.MixedArc.Place LField}
 
+/-- Principal motion from constant-scale derivatives in the weighted
+chart, including the two leading jets for the N test. -/
+theorem Path.compact (h : Path z) (hj : J^2 = -1)
+    (hg : Transcendental (z.base J) z.G) (q : Fast.Generic z J v) :
+    Fast.Projective.Compact z v := sorry
+
 /-- X153 P through the projective list, including the two uses of N
 on stationary directions. Here v is used only to measure orders. -/
 theorem Path.projective (h : Path z) (hj : J^2 = -1)
     (hg : Transcendental (z.base J) z.G) (q : Fast.Generic z J v) :
-    Fast.Listed z J v := sorry
+    Fast.Listed z J v := (h.compact hj hg q).list h.toCorrect q hj
 
 /-- Exclude the smaller p directions of P. They require the vertical
 and isolated point tests, the pure tilt lifts, and the conic at u=0. -/
@@ -81,7 +88,8 @@ theorem Path.conic_limit (h : Path z) (hj : J^2 = -1)
 /-- X153 P on the isotropic family with p dominant. The exclusion
 of nonzero x uses H1 in Lemma L. -/
 theorem Path.iso_limit (h : Path z) (hj : J^2 = -1)
-    (hg : Transcendental (z.base J) z.G) (q : Fast.Generic z J v)
+    (hg : Transcendental (z.base J) z.G) (hs : z.orbit ≤ closure (pairBase J z.K z.G))
+    (q : Fast.Generic z J v) (dv : v.D = z.euler)
     (p : Fast.Dominant z v) {j : LField} (e : j = J ∨ j = -J)
     (a : (Fast.chart z z.p).iso v j) : v.Small (z.X/z.p) 0 := sorry
 
@@ -89,7 +97,7 @@ theorem Path.principal_direction (h : Path z) (hj : J^2 = -1)
     (hg : Transcendental (z.base J) z.G) (hs : z.orbit ≤ closure (pairBase J z.K z.G)) :
     Fast.Principal z J :=
   Fast.principal h.toFlow hj (fun _ => h.projective hj hg) (fun _ => h.no_other hj hg)
-    (fun _ => h.conic_limit hj hg hs) (fun _ q p _ => h.iso_limit hj hg q p)
+    (fun _ => h.conic_limit hj hg hs) (fun _ q dv p _ => h.iso_limit hj hg hs q dv p)
 
 end
 
@@ -114,7 +122,7 @@ theorem Path.norm_algebraic (h : Path z) (hj : J^2 = -1) :
   by_contra hg
   obtain ⟨o,ho,hu,pole⟩ := exists_order_pole (show Transcendental (z.base J) z.G from hg)
   have f := Fast.limits h.toFlow hj (fun _ => h.projective hj hg)
-    (fun _ => h.no_other hj hg) (fun _ q p _ => h.iso_limit hj hg q p)
+    (fun _ => h.no_other hj hg)
   have hs := Fast.surface h.toFlow hj hg f
   have q := h.principal_direction hj hg hs
   have a := Fast.axis h.toFlow h.changeK hj h.spin ho hu pole (q o ho hu pole)
