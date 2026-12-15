@@ -173,3 +173,4 @@ report).
 | 12-14 18:50 | ORCH/checkM246 | REQ | - | Check the chart reduction of 17 with the variation identities at fbba194. |
 | 12-14 18:50 | ORCH/checkM246 | SUB | 33110400 | fbba194, eight cores and 32 GiB on mit_preemptable, 1 h. |
 | 12-14 19:00 | ORCH/checkM246 | OUT | 33110400 | COMPLETED (exit 0:0) on mit_preemptable, node1629, 8 cores, 32G; start 12-14 18:51, end 12-14 18:57, elapsed 375 s (limit 01:00:00); no restart; batch step peak 8.3 GB. No gen_solve output in the log; it ends: `Integrated check M246 fbba1946243e39e0d65a3d281422e0caab766fca passed.`; shell_job rc=0. Logs `rounds/R24/cluster_out/ORCH_checkM246/checkM246_33110400.txt`. The definite disk is reduced to the construction of a local chart. |
+| 12-14 19:02 | ORCH/checkM252 | REQ | - | Check 32 and 33 with both the Frenet and nonzero pairing reductions at 9e107fc. |
