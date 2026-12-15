@@ -66,8 +66,6 @@ X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md
 
 X238 reserved for [Linear and quadratic ideal membership on the fixed section (27)](../../swarm/X238/BRIEF.md), Astra xhigh, after X213.
 
-X240 reserved for [split and unsplit generated Lean checks](../../swarm/X240/BRIEF.md), Astra xhigh, ready after maintenance.
-
 X242 reserved for [Mixed ordinary pole comparisons (25)](../../swarm/X242/BRIEF.md), Astra xhigh, after X211.
 
 X243 reserved for [First branch and fractional lift on the clock curve (25)](../../swarm/X243/BRIEF.md), Astra xhigh, after X211.
@@ -227,3 +225,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X251 | the weighted section for three projective arguments | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 13:37, 5 h | PAUSED. Awaiting [X251/section](JOBS.md) for the weighted test. Resume from ef25fad. |
 | X252 | publication choices for generated algebra | repository, Astra xhigh, 6-7, 3 GB | 2026-12-15 14:25, 1 h | ENDED. [Generated file review and choices](../../swarm/X252/result.md) sent to the user. Direct Astra review, no edits to Lean. |
 | X224 | the shorter fast point argument in 20 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 14:36, 5 h | RUNNING. [Brief](../../swarm/X224/BRIEF.md). Implement X250’s direct contradiction at the fast point in 20. |
+| X240 | matched timings for the generated pressure checks | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-15 14:37, 5 h | RUNNING. [Brief](../../swarm/X240/BRIEF.md). Compare the same checks with and without splitting in private cluster copies. |
