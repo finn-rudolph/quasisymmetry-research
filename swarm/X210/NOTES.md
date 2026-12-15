@@ -1,4 +1,4 @@
-STATUS 23:22 | now: specializing Q₂ differentials | since last: terminal recovery, all pilot identities and main reduction checked | next: tilt and clock projections
+STATUS 23:38 | now: large torsion and rate projections | since last: tilt and full clock-infinity projection proved | next: differential order bounds, symbolic cancellations
 
 Working on companion 24 in lean-pressure only, branch X210. Source selection as in
 X179 and its review. The center is formal, with no use of a smooth Riccati or
@@ -44,3 +44,20 @@ Checked in ea74dc8 and the following Differentials module
   tilt argument covering the constant case as well. Next specialize these to the
   Laurent series, then work on D §4 via weighted initial forms and the existing
   MomentField valuation lemmas. No GAP identified. No inbox file.
+
+Through 14f5ff5, the target builds with two named open lemmas in
+QS/Proofs/ActiveClockFieldProjection.lean, plus the stated dependency on 19.
+* Specialize through Tilt prove algebraic tilt over Fₖ(u) given algebraic
+  Y. If x were transcendental over that field, Dk=0 and Y algebraic over Fₖ
+  by the specialization checks. Riccati would close the relative algebraic
+  closure of Fₖ(x), and terminal recovery would imply u algebraic over Fₖ(x).
+  Exchange and the fact that u is transcendental for constant k finish this.
+* Place through BoundedDisk prove the entire clock implication X152 D §4,
+  using M218 and M222 and the three checked pilot polynomials. One common
+  scale with weights 1,5,9 on x and two phases suffices. The kernel checks
+  all highest forms. The disk arguments now work in a differential subalgebra
+  containing inverse curvature, so transport recovery applies to the bounded
+  subalgebra as well as to the field. No Puiseux expansion used here.
+* Open X152 D §§1–3 large Y projection, and X152 rates for nonzero G.
+  Considering differential ring methods to avoid Puiseux in both steps.
+  No gaps spotted and no INBOX.md.
