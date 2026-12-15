@@ -238,6 +238,13 @@ def minors(g, z):
             terms.append('(product 4 ' + ' '.join(args) + ')')
             shape.append(f'(mulO 4 (duO t.{"NLT"[s]}) (dvO t.{"NLT"[t]}))')
             proofs.append('(product_eq (n := 4) ' + ' '.join(eqs) + f' {suffix})')
+            if m == 'T':
+                # The two products in the largest minor can be checked
+                # separately before merging their degree-four rows.
+                cross = 'cross' + ('NL' if i == 0 else 'LN')
+                lhs = shape[-1].replace(' t.', ' rawZ5.')
+                cross_entry(g, cross, s, u[s], v[t], ' '.join(args), lhs, proofs[-1])
+                terms[-1], proofs[-1] = cross, cross + '_eq'
         g.put(f'theorem {name}Form (t : TTab) : (mTab t).{m} =\n    subO ' + ' '.join(shape) + ' := rfl')
         g.patch(name,'subO ' + ' '.join(terms), {k:p for k,p in val[1].items() if sum(k)>=3},
                 '(mTab rawZ5).'+m, f'Eq.trans ({name}Form rawZ5) (congrArg₂ subO\n    ' + '\n    '.join(proofs)+')')
@@ -333,8 +340,9 @@ def wind(g, I, bf):
         g.check('checkR'+m, f'carry (fifth 2).speed (RO bf.{m})')
     for name,field,m in prods:
         g.check('check'+name, f'carry (fifth 2).{field} bf.{m}')
+    g.emit('Checks',SPLIT+'Scale')
     reduced_l = contract(g,'B','bf.L',l)
-    g.emit('Support',SPLIT+'Scale')
+    g.emit('Support')
     xl = [b.subO(b.addO(b.DO(n),b.mulO(5,I.k,t)),b.mulO(5,I.tau,l)),
           b.addO(b.DO(l),b.mulO(5,I.tau,n)),
           b.subO(b.addO(b.ONE,b.DO(t)),b.mulO(5,I.k,n))]
@@ -366,6 +374,7 @@ def wind(g, I, bf):
         g.patch(name,f'addO ({ds})\n    (product 5 (fifth 2).speed (RO bf.{m}))',
                 polys,f'(wP 5 (fifth 2) bf).{m}',f'Eq.trans ({name}Form (fifth 2) bf)\n'
                 f'    (congrArg₂ addO\n    ({hp})\n    (product_eq (n := 5) rfl rfl checkR{m}))')
+        g.emit('Wind'+m+'Rows')
         if m == 'T':
             masks = {k:{reduce(or_,p,0):1} for k,p in w[1].items() if sum(k)==5}
             g.patch('mask'+m, 'mark '+name, masks, 'mark '+name, f'Eq.refl (mark {name})')
@@ -385,8 +394,8 @@ def keys_product(s,t):
     return norm([(i+r,j+k) for i,j in s for r,k in t if i+j+r+k<=5])
 
 
-def order(bf,w):
-    """Mirror the order of W rows. Needed only to choose the cuts in the
+def shape_keys():
+    """Mirror the order of shape rows. Needed only to choose the cuts in the
     original right fold. Products in the opposite order may have identical
     coefficients, but are still certified separately.
     """
@@ -424,13 +433,45 @@ def order(bf,w):
     t4 = keys_product(c,[k for k in norm(pu+pv) if sum(k)==4])
     t = norm(norm(list(entry('Third','x3T')[1])+t4) + list(entry('Euler5','t5')[1]))
     yl = norm(norm(list(entry('Third','x3L')[1])+list(entry('Jac','b4')[1]))+[(4,0)])
+    return (n,yl,t), ar, rho, speed
+
+
+def cross_entry(g,name,s,x,y,args,lhs,proof):
+    """Halve the pairwise merge work on the two largest keys of each cross product."""
+    z,_,_,_ = shape_keys()
+    keys = [(i-1,j) for i,j in z[s] if i]
+    assert set(keys)==set(x[1])
+    def cost(ij,pos):
+        i,j=ij
+        p,q=keys[pos]
+        a,b_=len(x[1][p,q]),len(y[1].get((i-p,j-q),{}))
+        return a*b_*min(a,b_).bit_length()
+    heavy = [(2,2),(3,1)]
+    def work(k):
+        return max(sum(cost(ij,p) for p in r)
+                   for r in [range(k),range(k,len(keys))] for ij in heavy)
+    k = min(range(1,len(keys)),key=work)
+    suffix = x[0], {key:x[1][key] for key in keys[k:]}
+    polys = b.hcO(4,b.mulO(4,suffix,y))[1]
+    g.patch(name+'Back',f'rest 4 {k} {args}',{ij:polys[ij] for ij in heavy},
+            f'rest 4 {k} {args}',f'Eq.refl (rest 4 {k} {args})')
+    mod = name[0].upper()+name[1:]
+    g.emit(mod+'Back',SPLIT+'Fold')
+    g.patch(name,f'block 4 0 {k} {args} {name}Back',b.hcO(4,b.mulO(4,x,y))[1],lhs,
+            f'Eq.trans {proof}\n    (rest_zero (block_eq (i := 0) (len := {k}) {name}Back_eq))')
+    g.emit(mod)
+
+
+def order(bf,w):
+    z,ar,rho,speed = shape_keys()
+    n,yl,t = z
+    c = [(0,0)]
     def du(p):
         return [(i-1,j) for i,j in p if i]
     def dv(p):
         return [(i,j-1) for i,j in p if j]
     def p4(x,y):
         return [k for k in keys_product(x,y) if sum(k)<=4]
-    z = n,yl,t
     mi = [norm(p4(du(z[j]),dv(z[k])) + p4(du(z[k]),dv(z[j]))) for j,k in [(1,2),(2,0),(0,1)]]
     xp = [p4(a,b_) for a,b_ in zip(mi,ar)]
     jac = [k for k in norm(norm(norm(xp[0]+xp[1])+xp[2])+rho) if sum(k)==4]
@@ -464,7 +505,8 @@ def dot_entry(g, w, keys, dx, m, tag, axis, i, j):
         q = dx[1].get((i-r,j-s),{})
         if p and q:
             out = b.padd(b.pmul(p,q),out)
-            rows.append((pos,len(p)*len(q),out))
+            # Weight by the number of merge rounds in sumAll.
+            rows.append((pos,len(p)*len(q)*min(len(p),len(q)).bit_length(),out))
     assert out
     if m == 'T':
         g.patch(name, f'product 5 {u} {v}', {(i,j):out},lhs,step)
@@ -478,11 +520,11 @@ def dot_entry(g, w, keys, dx, m, tag, axis, i, j):
         # Process consecutive input intervals, in the exact order of normT.
         stops = []
         cost = 0
-        for ix,(pos,pairs,_) in enumerate(rows):
-            if ix and cost + pairs > 62000:
+        for ix,(pos,weight,_) in enumerate(rows):
+            if ix and cost + weight > 245000:
                 stops.append(ix-1)
                 cost = 0
-            cost += pairs
+            cost += weight
         stops.append(len(rows)-1)
         last = len(keys)
         eq = f'Eq.refl (rest 5 {last} {u} {v})'

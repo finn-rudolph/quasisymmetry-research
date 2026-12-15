@@ -949,8 +949,8 @@ theorem minorT_patch : minorTSrc = minorT :=
 
 theorem minorT_eq : (mTab rawZ5).T = minorT :=
   Eq.trans (Eq.trans (minorTForm rawZ5) (congrArg₂ subO
-    (product_eq (n := 4) (congrArg duO zn_eq) (congrArg dvO (projL z_src)) minorTGuard0)
-    (product_eq (n := 4) (congrArg duO (projL z_src)) (congrArg dvO zn_eq) minorTGuard1))) minorT_patch
+    crossNL_eq
+    crossLN_eq)) minorT_patch
 
 end
 
