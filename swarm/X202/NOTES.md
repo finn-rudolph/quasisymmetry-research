@@ -1,4 +1,4 @@
-STATUS 22:09 | now: audit 12 | since last: rows proved, checked both gauges and all nine columns | next: full pressure check, result
+STATUS 22:17 | now: done | since last: full pressure check passed, only exists_gauged_disk remains for 12 | next: review
 
 `RankDisk.rows` is the conclusion of M253's `rows_of_links hd hdiag`. The
 velocity premise is proved by X195. The branch disjunction is unused here.
