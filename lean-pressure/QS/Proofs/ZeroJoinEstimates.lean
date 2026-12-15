@@ -10,7 +10,8 @@ X155/continuation §§3–4, stated on X155's slabs, and left open. The zero mod
 
 General inputs of the two open lemmas are proved separately and not yet imported here:
 `ZeroJoinInterpolate` (estimate (1) in one variable), `ZeroJoinDifference` (node lemma of §4),
-`ZeroJoinReturn` (period conditions of §3) and `ZeroJoinCurve` (a point with `k ≠ 0`, §3).
+`ZeroJoinReturn` (period conditions of §3), `ZeroJoinCurve` (a point with `k ≠ 0`, §3),
+`ZeroJoinDecay` (Fourier decay) and `ZeroJoinStrain` (exact strain equations, from 03).
 
 Notation: `S = S_{t₀}` is the joining leaf, `R = R_{o,e}`, `v = K - R`, `c` the value of `Ψ` on
 `S`, `ψ = orbitMean o e Ψ`, and `D_ε = joinSlab S o e Ψ c r τ ε = {x ∈ cthickening r S :
@@ -57,9 +58,11 @@ modes `(y, d, u, e, h, A s₀)`, integration along `X` from the join, a normaliz
 maximizing meridian, the period conditions (9) and `hU = 0`, and a point with `k ≠ 0` on the
 closed meridian. Needs: (1) for every fixed order, (3), the meridional frame of the joining
 torus of revolution (§1: `K = R` on `S`, `S` avoids the axis), `a(t₀) ≠ 0`.
-Proved inputs: `abs_iteratedDeriv_le_rpow` (one-variable (1)), `norm_exp_mul_I_sub_one_mul_le`
-(the phase-shift bound `|A| sup|h| ≤ C_n F^{2-τ}` and the integral of (8) over a meridian),
-`exists_curvature_ne_zero` (the point with `k ≠ 0`). Open: the frame, (3), (5)–(8) and the
+Proved inputs: `ZeroJoinSetting.strain_eq`, `divergence_departure`, `defect_transport` and
+`abs_defect_mul_le` (exact (3) with `B` in place of `B_*`, from 03), `abs_iteratedDeriv_le_rpow`
+(one-variable (1)), `norm_exp_mul_I_sub_one_mul_le` (the phase-shift bound
+`|A| sup|h| ≤ C_n F^{2-τ}` and the integral of (8) over a meridian), `exists_curvature_ne_zero`
+(the point with `k ≠ 0`). Open: the frame, the replacement `B → B_*` in (3), (5)–(8) and the
 normalized limit. -/
 theorem zeroJoin_fixed_mode (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀) {c : ℝ}
     (hc : ∀ x ∈ leaf V s t₀, Ψ x = c) :
@@ -82,8 +85,9 @@ first-factor identity); a finite cover gives `J₀`; the displacement `d_* = F^�
 Both exponents exceed one and `F_ε → 0`, which gives the form below. Needs: (1), (3), (10)
 and the finite order of `a_21` on the join (M191 certifies its first factor, M197 the degree and
 top coefficient of the determinant (16) at one jet). The finite order uses nonconstant strength
-on `S` (geometry §3, "`C₀ ≠ 0` ... contrary to varying strength"), i.e. `h.leaves` at `t₀`. Proved inputs: `exists_node_le_abs` (the
-node), `abs_iteratedDeriv_le_rpow` (one-variable (1)). Open: (10) in coordinates, the finite
+on `S` (geometry §3, "`C₀ ≠ 0` ... contrary to varying strength"), i.e. `h.leaves` at `t₀`. Proved inputs: `exists_node_le_abs` and
+`norm_le_of_node` (the node and (11) from its inputs), `abs_iteratedDeriv_le_rpow` (one-variable
+(1)), `norm_fourierCoeffOn_le_div_pow` (decay from angular derivatives). Open: (10) in coordinates, the finite
 order on the join, and the transfer from meridional coordinates to the modes. -/
 theorem zeroJoin_high_modes (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀) {c : ℝ}
     (hc : ∀ x ∈ leaf V s t₀, Ψ x = c) :
