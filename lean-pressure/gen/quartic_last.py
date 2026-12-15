@@ -91,6 +91,125 @@ class Last(Curve):
                 cuts = ([] if k=='L' else ([3] if self.a==1 else [2,4]))
                 self.parts(st+k,pre+k,table[i],f'({op} 5 (fifth {self.a}) y5).{k}',cuts)
 
+    def before(self,e,ca,minors,jac,cb):
+        a = self.a
+        self.emit('Y5',['def ar : TTab := ⟨arN,arL,arT⟩','def wi : TTab := ⟨wiN,wiL,wiT⟩'],
+                  'public import QS.Proofs.QuarticRigidityDisplacement')
+        self.parts('Long5','long5r',e,f'hcO 5 (lonOf 5 (fifth {a}) wi ar)',[1,2,3,4,5])
+        self.parts('Normal','a5',ca,f'mulO B (fifth {a}).k2i long5r',[3] if a==1 else [2,4])
+        self.emit('Z5',['def z5 : TTab := ⟨addO y5.N a5,y5.L,y5.T⟩'])
+        for k,t in zip('NLT',minors):
+            self.parts('Minor'+k,'mi'+k,t,f'(mTab z5).{k}',[2,3,4] if k=='T' else [2,4])
+        self.emit('Minors',['def mi : TTab := ⟨miN,miL,miT⟩'])
+        self.parts('Jac5','jac5r',jac,f'hcO 4 (subO (dotP 4 mi (clip 4 ar)) (fifth {a}).density)',[1,2,3,4])
+        self.parts('Binormal','b5',cb,f'mulO B (fifth {a}).k (intVO (Nat.factorial 5) jac5r)',[3] if a==1 else [2,4])
+        out = [f'''def bf5 : TTab := ⟨z5.N,subO z5.L b5,z5.T⟩
+
+theorem before_rep {{d : PressureData}} {{J : Set ℝ}} {{A ω l₀ : ℝ}}
+    (h : ConicInput d J (↑({a} : ℕ)) A ω l₀) :
+    RepT (vars d A ω) J B (before5 d) bf5 := by
+  have hi := fifth_ok h
+  have hg := hi.env.guards
+  have hy : RepT (vars d A ω) J B (Y d) y5 :=
+    Ellipse.rep_Y (stage4 h).shape (t5_rep h)
+  have hl : RepT (vars d A ω) J 5 (Pressure.Xl d (Y d)) ar :=
+    repT_eqv hg (rep_xlP hi (hy.mono (by decide)))
+      (triple_check arN_check arL_check arT_check)
+  have hw : RepT (vars d A ω) J 5 (Pressure.W d (Y d)) wi :=
+    repT_eqv hg (rep_wP hi (hy.mono (by decide)))
+      (triple_check wiN_check wiL_check wiT_check)
+  have hz : RepT (vars d A ω) J B (Z d) z5 :=
+    Ellipse.rep_Z hy (rep_normal h hl hw long5r_check a5_check)
+  exact rep_before5 hi hz hl (m := mi) (triple_check miN_check miL_check miT_check)
+    jac5r_check b5_check''']
+        self.emit('Before5',out)
+
+    def W_before(self,wb):
+        for k,t in zip('NLT',wb):
+            cuts = [1,2,3,4,5] if k!='T' else [2,4]
+            self.parts('BeforeW'+k,'bw'+k,t,f'(wP 5 (fifth {self.a}) bf5).{k}',cuts)
+        self.emit('BeforeW',[f'''def bw : TTab := ⟨bwN,bwL,bwT⟩
+
+theorem before {{d : PressureData}} {{J : Set ℝ}} {{A ω l₀ : ℝ}}
+    (h : ConicInput d J (↑({self.a} : ℕ)) A ω l₀) :
+    Before d J A ω bf5 bw := by
+  have hi := fifth_ok h
+  have hb := before_rep h
+  exact ⟨hb, repT_eqv hi.env.guards (rep_wP hi (hb.mono (by decide)))
+    (triple_check bwN_check bwL_check bwT_check)⟩'''])
+
+    def entry(self,I,X,W,j):
+        # Terminal column j uses [u^(4-j) v^(j+1)]Pu and [u^(5-j) v^j]Pv.
+        names = []
+        shape,wind,real,proof = ('x5','wx','Pressure.shape d 5','ready5') if not j else ('bf5','bw','before5 d','before')
+        for k,u in enumerate('uv'):
+            i = 4-j+k
+            name = f'p{u}{i}{5-i}'
+            names.append(name)
+            dx = (b.XuO if k==0 else b.XvO)(X)
+            for l,part in enumerate('NLT'):
+                out = []
+                entry = coeffO(i,5-i,b.mulR(5,W[l],dx[l]))
+                checked(out,name+part,entry,f'(productAt {i} {5-i} {wind} (X{u}O {shape})).{part}')
+                self.emit(name.upper()+part,out,'public import QS.Proofs.QuarticRigidityLast' if not l else '')
+            out = [f'def {name}prod : TTab := ⟨{name}N,{name}L,{name}T⟩']
+            pol = (b.PuOf if k==0 else b.PvOf)(5,I,W,X)
+            checked(out,name,coeffO(i,5-i,pol),f'{u}At {i} {5-i} (fifth {self.a}) {name}prod')
+            out.append(f'''theorem {name}_rep {{d : PressureData}} {{J : Set ℝ}} {{A ω l₀ : ℝ}}
+    (h : ConicInput d J (↑({self.a} : ℕ)) A ω l₀) :
+    Rep (vars d A ω) J B (Pressure.axial (Pressure.coeff (Pressure.P{u} d ({real})) {i} {5-i})) {name} := by
+  have hi := fifth_ok h
+  have hp := {proof} h
+  exact rep_eqv hi.env.guards (rep_at_{u} (i := {i}) (j := {5-i}) (c := {name}prod) hi hp.W
+    (hp.shape.mono (by decide)) (by decide) (triple_check {name}N_check {name}L_check {name}T_check))
+    {name}_check''')
+            self.emit(name.upper(),out)
+        return names
+
+    def free5(self,tm):
+        out = []
+        checked(out,'f5',free(1,5,tm),'mulO B (cstO 20 [(1,256^1+256^3)]) (curl 3 1 pu32 pv41)')
+        out.append('''def x5 : TTab := addFree bf5 5 f5
+def wx : TTab := WaddLO 5 (fifth 1) bw (g5 f5)
+
+theorem scale_before : scaleOk bf5.L = true := by decide +kernel
+theorem scale_g5 : scaleOk (g5 f5) = true := by decide +kernel
+
+theorem ready5 {d : PressureData} {J : Set ℝ} {A ω l₀ : ℝ}
+    (h : ConicInput d J (↑(1 : ℕ)) A ω l₀) :
+    Ready d J A ω 5 x5 wx :=
+  add5 h (before h) (pu32_rep h) (pv41_rep h) f5_check scale_before scale_g5''')
+        self.emit('Free5',out)
+
+    def finish(self,I,bf,wb,tm,x5,wx,tm5,rows):
+        if self.a==1:
+            self.entry(I,bf,wb,1)
+            self.free5(tm)
+            keys = [2,3,4,0]
+        else:
+            keys = [2]
+        for j in keys:
+            u,v = self.entry(I,x5 if not j else bf,wx if not j else wb,j)
+            name = 'Q5' if not j else 'C5'+str(j)
+            out = []
+            self.jet(out,tm5,5,j,f'curl {4-j} {j} {u} {v}',True)
+            self.emit('Jet'+name,out)
+            L,jet = self.jets[name]
+            q = certificate(rows.polys[name],jet,L)
+            print(name,L,len(q))
+            out = [define('quot'+name,q),
+                   f'''theorem transfer{name} : transfer Raw{self.ns}.p{name} jet{name} quot{name} {L} = true := by
+  decide +kernel''']
+            self.emit('Basis'+name,out)
+        calls = [f'c5 h (i := {4-j}) (j := {j}) (L := {self.jets["C5"+str(j)][0]//6}) (by decide) (by decide) (by decide)\n      (pu{4-j}{1+j}_rep h) (pv{5-j}{j}_rep h) jetC5{j}_check transferC5{j}' for j in keys if j]
+        if self.a==1:
+            calls.append('qlarge h (m := 5) (by decide)\n      (rep_row5 (i := 4) (j := 0) (by decide) (pu41_rep h) (pv50_rep h)) jetQ5_check transferQ5')
+        out = [f'''theorem last {{d : PressureData}} {{J : Set ℝ}} {{A ω l₀ : ℝ}}
+    (hc : ConicInput d J {self.a} A ω l₀) : Raw{self.ns}.Last d J A ω := by
+  have h : ConicInput d J (↑({self.a} : ℕ)) A ω l₀ := by simpa using hc
+  exact ⟨'''+',\n    '.join(calls)+'⟩']
+        self.emit('Last',out)
+
     def compute(self,x,pu,pv):
         I = fifth(self.a)
         et = addO(b.shiftUO(pu),b.shiftVO(pv))
@@ -125,18 +244,16 @@ class Last(Curve):
         self.large = True
         self.euler(pu,pv,et)
         self.derivatives(l,w)
-        out = []
+        self.before(e,ca,minors,jac,cb)
+        self.W_before(wb)
         rows = Rows(self.a)
         rows.prepare()
-        for j in ((0,2,3,4) if self.a==1 else (2,)):
-            self.jet(out,tm5,5,j,'row5'+str(j),True)
-            name = 'Q5' if j==0 else 'C5'+str(j)
-            L,jet = self.jets[name]
-            q = certificate(rows.polys[name],jet,L)
-            print(name,L,len(q))
+        self.finish(I,bf,wb,tm,x5,wx,tm5,rows)
 
 
 if __name__ == '__main__':
-    for a in (1,2):
+    import sys
+    only = int(sys.argv[1]) if len(sys.argv)>1 else 0
+    for a in ((only,) if only else (1,2)):
         c = Last(a)
         c.compute(*c.fourth(*c.small()))

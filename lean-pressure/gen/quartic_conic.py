@@ -139,6 +139,15 @@ end QS.Quartic.Ellipse.{self.ns}
             return
         out = []
         tab(out,name,t)
+        if len('\n'.join(out).encode()) > 1750000:
+            segment = []
+            k = 0
+            for line in out:
+                if len('\n'.join(segment+[line]).encode()) > 1400000:
+                    self.emit(stage+'Data'+str(k),segment,extra)
+                    extra,segment,k = '',[],k+1
+                segment.append(line)
+            out = segment
         out.append(f'def {name}Op : OTab := {comp}\n')
         extra += '\npublic import QS.Lib.QuarticRigidityParts'
         proof = ''
