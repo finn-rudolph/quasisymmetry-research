@@ -2,6 +2,7 @@ module
 
 public import QS.Proofs.ParticularPlaceZero
 public import QS.Lib.ParticularPlaceNFinite
+public import QS.Lib.ParticularPlaceLinear
 public import QS.Lib.ParticularPlaceNLimit
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
@@ -28,8 +29,11 @@ open Face Rows
 X151 multipliers. The M190 polynomial assumes j₂ = j₄ = b₀₃ = 0, so the
 unrestricted transfer still needs the variation of the quartic row.
 The two explicit terms in nLeading keep precisely the required part. -/
-theorem n_identity : NIdentity a.curve (constants d s)
+theorem n_projection : NProjection a.curve (constants d s)
     (d.germX s) (d.coord s 2) (d.coord s 3) := sorry
+
+theorem n_identity : NIdentity a.curve (constants d s)
+    (d.germX s) (d.coord s 2) (d.coord s 3) := a.n_projection.identity
 
 theorem speed_test (hv : IsPlace v) (hk : 1 < v (d.coord s 0))
     (_hx : v (d.germX s) ≤ 1) (hl : v (d.coord s 2 - d.germX s) ≤ 1)

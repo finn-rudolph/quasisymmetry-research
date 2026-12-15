@@ -30,7 +30,16 @@ theorem no_fast (hf : All (d.coord s 0) fun v =>
 theorem linear_lift {y : ℂ} (hf : All (d.coord s 0) fun v =>
     Lin d.profiles v (d.coord s 0) (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3) y) :
     ∃ t u, All (d.coord s 0) fun v => Tilt.Lift v y t u
-      (d.coord s 0) (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3) := sorry
+      (d.coord s 0) (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3) := by
+  obtain ⟨v, hv, hk⟩ := a.curve.pole a.curve.diff_k_ne
+  have hy : y = -1 / 9 ∨ y = 5 / 583 := by
+    rcases (hf v hv hk).1.2 with h | h
+    · exact .inl h.1
+    exact .inr h.1
+  obtain ⟨t, u, ht⟩ := a.linear_coeff y hy
+  refine ⟨t, u, fun w hw hkw => ?_⟩
+  obtain ⟨_, hY, A, ha, hx, hl⟩ := hf w hw hkw
+  exact (ht w hw hkw A ha hx hl hY).2
 
 /-- Final affine test of X151 I when b=2. -/
 theorem double_test {y t M : ℂ} (hf : All (d.coord s 0) fun v =>

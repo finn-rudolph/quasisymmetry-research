@@ -1,6 +1,7 @@
 module
 
 public import QS.Proofs.ParticularPlaceTilts
+public import QS.Proofs.ParticularPlaceHalf
 
 /-! The global comparison, using the common shifts and compactness. -/
 
@@ -41,6 +42,16 @@ theorem no_spin {r g : ℂ} (hf : All (d.coord s 0) fun v =>
   exact a.spin_test (α := α) hf hg he
 
 /-- X151 P, the three comparisons after the first row of (P1) is gone. -/
+theorem half_residual
+    (hb : SomeAt (d.coord s 0) (fun v =>
+      B d.profiles v (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3) ∧
+      Half (delta d.profiles) (Ccoef d.profiles)))
+    (hf : (SomeAt (d.coord s 0) fun v =>
+      Fst d.profiles v (d.coord s 0) (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3)) ∨
+      (SomeAt (d.coord s 0) fun v => ∃ y,
+        Lin d.profiles v (d.coord s 0) (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3) y))
+    (ht : ThreeRows (dCoef d.profiles) (Hcoef d.profiles) (Wcoef d.profiles)) : False := sorry
+
 theorem half_mixture
     (hb : SomeAt (d.coord s 0) (fun v =>
       B d.profiles v (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3) ∧
@@ -48,7 +59,13 @@ theorem half_mixture
     (hf : (SomeAt (d.coord s 0) fun v =>
       Fst d.profiles v (d.coord s 0) (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3)) ∨
       (SomeAt (d.coord s 0) fun v => ∃ y,
-        Lin d.profiles v (d.coord s 0) (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3) y)) : False := sorry
+        Lin d.profiles v (d.coord s 0) (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3) y)) : False := by
+  apply a.half_residual hb hf
+  obtain ⟨v, hv, hk, h, hh⟩ := hb
+  apply half_three hh (a.half_shift hv hk h.1 hh)
+  rcases hf with ⟨_, _, _, f⟩ | ⟨_, _, _, y, f⟩
+  · exact .inl f.1
+  exact .inr ⟨y, f.1⟩
 
 /-- X151 K, mixed finite spin limits. -/
 theorem finite_mixture
