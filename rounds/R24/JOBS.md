@@ -194,3 +194,4 @@ report).
 | 12-14 21:11 | ORCH/replayX192 | REQ | - | Six-kernel replay of ResonantAzimuthal FormalRotation BinormalTraceRotation at f6f0162 with build 33121699. |
 | 12-14 21:11 | ORCH/replayX192 | SUB | 33122601 | f6f0162, four cores and 32 GiB on mit_preemptable, 2 h. |
 | 12-14 21:13 | ORCH/checkX189 | REQ | - | Check 17, reconstruction in 12 and the nonzero pairing join in 33 with the proved 32 at fbed482. |
+| 12-14 21:13 | ORCH/checkX189 | SUB | 33122760 | fbed482, eight cores and 32 GiB on mit_preemptable, 1 h. |
