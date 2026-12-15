@@ -443,7 +443,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   for dependencies. X202 and X203 edit the same module, serialize.
 
 - X193 proved 38 at d8a828e with M256's preserved work. No GAP or open lemma.
-  Combined at 4a2f3ce, passed 33125131 r1, merged 3537f68. Replay BinormalKernelRotation.
+  Combined at 4a2f3ce, passed 33125131 r1, merged 3537f68. Replay BinormalKernelRotation in 33126639.
 
 - X200 started 2026-12-14 21:42 EST. Astra xhigh, 14-15, 4 GB, 5 h, worktree. places of moving algebraic pressure data. Prove 21 using the pressure pole analysis and separate reusable valuation results.
 
