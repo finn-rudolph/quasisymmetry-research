@@ -8,13 +8,14 @@ import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import Mathlib.Topology.Covering.Quotient
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import QS.Lib.FrenetCross
+import QS.Proofs.JointBoozerCompose
+import QS.Proofs.JointBoozerPhase
 import QS.Proofs.PreferredAtlas
 
 /-! Proof of companion 42, `statements/PreferredHelicity.md`.
 
-For one leaf `S` and one primitive representation `(X, M, N, b)`:
+Fix a leaf `S` and a primitive representation `(X, M, N, b)`.
 
 * `W_e ∘ X` and `Z_{e,d} ∘ X` are nonvanishing doubly periodic maps of the plane. They have
   continuous arguments whose periods are the windings of the coordinate cycles.
@@ -27,7 +28,7 @@ For one leaf `S` and one primitive representation `(X, M, N, b)`:
 The leaf avoids the rotation line by a half-turn argument (`PreferredLeaf_offAxis`).
 For the meridian, `PreferredAtlas.move` transports a small normal circle through
 the joint atlas of 01. The winding stays +1 by `PreferredWinding_transfer`.
-The independent planar result remains in `QS.Proofs.PlaneMeridian`. -/
+The independent planar result is `QS.PlaneMeridian_plane` in `QS.Proofs.PlaneMeridian`. -/
 
 namespace QS
 
@@ -470,39 +471,6 @@ theorem PreferredChart_periodic {S : Set E3} {B : E3 → E3} {s : E3 → ℝ} {X
     X (u + ((a : ℝ) * (2 * π), (b : ℝ) * (2 * π))) = X u := by
   refine (hX.fibers _ _).2 ⟨⟨a, ?_⟩, ⟨b, ?_⟩⟩ <;> simp
 
-/-- Solving an integral unimodular system modulo `2π`. -/
-theorem PreferredUnimod_solve {a b' c d : ℤ} (hdet : a * d - b' * c = 1 ∨ a * d - b' * c = -1)
-    {x y : ℝ} {m n : ℤ} (h1 : (a : ℝ) * x + (b' : ℝ) * y = m * (2 * π))
-    (h2 : (c : ℝ) * x + (d : ℝ) * y = n * (2 * π)) :
-    (∃ k : ℤ, x = k * (2 * π)) ∧ ∃ k : ℤ, y = k * (2 * π) := by
-  rcases hdet with h | h
-  · have h' : (a : ℝ) * d - b' * c = 1 := by exact_mod_cast h
-    refine ⟨⟨d * m - b' * n, ?_⟩, ⟨a * n - c * m, ?_⟩⟩ <;> push_cast
-    · linear_combination (d : ℝ) * h1 - (b' : ℝ) * h2 - x * h'
-    · linear_combination (-(c : ℝ)) * h1 + (a : ℝ) * h2 - y * h'
-  · have h' : (a : ℝ) * d - b' * c = -1 := by exact_mod_cast h
-    refine ⟨⟨-(d * m - b' * n), ?_⟩, ⟨-(a * n - c * m), ?_⟩⟩ <;> push_cast
-    · linear_combination (-(d : ℝ)) * h1 + (b' : ℝ) * h2 + x * h'
-    · linear_combination (c : ℝ) * h1 - (a : ℝ) * h2 + y * h'
-
-/-- Boozer rows in a combined direction. -/
-theorem PreferredBoozer_combine {B : E3 → E3} {s : E3 → ℝ} {X : ℝ × ℝ → E3} {b₁ c₁ b₂ c₂ : ℝ}
-    (h1 : HasBoozerCoefficients B s X (1, 0) b₁ c₁) (h2 : HasBoozerCoefficients B s X (0, 1) b₂ c₂)
-    (α β : ℝ) (u : ℝ × ℝ) :
-    inner ℝ (B (X u)) (fderiv ℝ X u (α, β)) = α * b₁ + β * b₂ ∧
-      inner ℝ (gradient s (X u)) (cross (B (X u)) (fderiv ℝ X u (α, β))) /
-        ‖gradient s (X u)‖ ^ 2 = α * c₁ + β * c₂ := by
-  have e : ((α, β) : ℝ × ℝ) = α • ((1, 0) : ℝ × ℝ) + β • ((0, 1) : ℝ × ℝ) := by
-    ext <;> simp
-  obtain ⟨h1b, h1c⟩ := h1 u
-  obtain ⟨h2b, h2c⟩ := h2 u
-  rw [e, map_add, map_smul, map_smul]
-  refine ⟨?_, ?_⟩
-  · rw [inner_add_right, real_inner_smul_right, real_inner_smul_right, h1b, h2b]
-  · rw [cross_add_right', cross_smul_right', cross_smul_right', inner_add_right,
-      real_inner_smul_right, real_inner_smul_right, add_div, mul_div_assoc, mul_div_assoc, h1c,
-      h2c]
-
 /-- An integral unimodular change of angles keeps a primitive representation. -/
 theorem PreferredChart_remark {S : Set E3} {B : E3 → E3} {s : E3 → ℝ} {X : ℝ × ℝ → E3}
     {M N : ℤ} {b : ℝ → ℝ} (h : IsPrimitiveRepresentation S B s X M N b) (a b' c d : ℤ)
@@ -510,86 +478,14 @@ theorem PreferredChart_remark {S : Set E3} {B : E3 → E3} {s : E3 → ℝ} {X :
     IsPrimitiveRepresentation S B s
       (fun u => X ((a : ℝ) * u.1 + (b' : ℝ) * u.2, (c : ℝ) * u.1 + (d : ℝ) * u.2))
       (M * a - N * c) (N * d - M * b') b := by
-  obtain ⟨hX, hcop, hper, hnc, hval⟩ := h
-  set L : ℝ × ℝ →L[ℝ] ℝ × ℝ :=
-    ((a : ℝ) • ContinuousLinearMap.fst ℝ ℝ ℝ + (b' : ℝ) • ContinuousLinearMap.snd ℝ ℝ ℝ).prod
-      ((c : ℝ) • ContinuousLinearMap.fst ℝ ℝ ℝ + (d : ℝ) • ContinuousLinearMap.snd ℝ ℝ ℝ) with hL
-  have hLu : ∀ u : ℝ × ℝ,
-      L u = ((a : ℝ) * u.1 + (b' : ℝ) * u.2, (c : ℝ) * u.1 + (d : ℝ) * u.2) := by
-    intro u; simp [hL]
-  have hfun : (fun u : ℝ × ℝ => X ((a : ℝ) * u.1 + (b' : ℝ) * u.2, (c : ℝ) * u.1 + (d : ℝ) * u.2))
-      = X ∘ L := by
-    funext u; simp [hLu]
-  have hε : ((a * d - b' * c) * (a * d - b' * c) : ℤ) = 1 := by
-    rcases hdet with h | h <;> rw [h] <;> norm_num
-  have hε' : ((a : ℝ) * d - b' * c) * ((a : ℝ) * d - b' * c) = 1 := by exact_mod_cast hε
-  set ε : ℝ := (a : ℝ) * d - b' * c with hεdef
-  have hsurj : Function.Surjective L := by
-    intro v
-    refine ⟨ε • ((d : ℝ) * v.1 - (b' : ℝ) * v.2, (a : ℝ) * v.2 - (c : ℝ) * v.1), ?_⟩
-    rw [hLu]
-    ext <;> simp only [Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
-    · linear_combination v.1 * hε'
-    · linear_combination v.2 * hε'
-  have hinj : Function.Injective L := by
-    intro u u' huu
-    have h0 : L (u - u') = 0 := by rw [map_sub, huu, sub_self]
-    rw [hLu] at h0
-    have h1 : (a : ℝ) * (u - u').1 + (b' : ℝ) * (u - u').2 = 0 := congrArg Prod.fst h0
-    have h2 : (c : ℝ) * (u - u').1 + (d : ℝ) * (u - u').2 = 0 := congrArg Prod.snd h0
-    have e1 : (u - u').1 = 0 := by
-      linear_combination ε * (d : ℝ) * h1 - ε * (b' : ℝ) * h2 - (u - u').1 * hε'
-    have e2 : (u - u').2 = 0 := by
-      linear_combination -(ε * (c : ℝ)) * h1 + ε * (a : ℝ) * h2 - (u - u').2 * hε'
-    exact sub_eq_zero.1 (Prod.ext e1 e2)
-  have hXd : Differentiable ℝ X := hX.contDiff.differentiable one_ne_zero
-  have hD : ∀ u w : ℝ × ℝ, fderiv ℝ (X ∘ L) u w = fderiv ℝ X (L u) (L w) := by
-    intro u w
-    rw [fderiv_comp u (hXd (L u)) L.differentiableAt, L.fderiv]
-    rfl
-  have hMN : IsCoprime M N := by
-    rw [Int.isCoprime_iff_gcd_eq_one, Int.gcd_eq_natAbs]; exact hcop
-  have key : IsCoprime (M * a - N * c) (N * d - M * b') := by
-    obtain ⟨x, y, hxy⟩ := hMN
-    rcases hdet with h | h
-    · exact ⟨x * d + y * b', x * c + y * a, by linear_combination (a * d - b' * c) * hxy + h⟩
-    · exact ⟨-(x * d + y * b'), -(x * c + y * a),
-        by linear_combination -(a * d - b' * c) * hxy - h⟩
-  rw [Int.isCoprime_iff_gcd_eq_one, Int.gcd_eq_natAbs] at key
-  obtain ⟨bθ, bφ, cθ, cφ, hθ, hφ⟩ := hX.coefficients
-  rw [hfun]
-  refine ⟨⟨hX.contDiff.comp L.contDiff, ?_, ?_, ?_, ?_⟩, key, hper, hnc, ?_⟩
-  · rw [Set.range_comp, Set.range_eq_univ.mpr hsurj, Set.image_univ, hX.range_eq]
-  · intro u v
-    rw [Function.comp_apply, Function.comp_apply, hX.fibers, hLu, hLu]
-    simp only [SameAngle]
-    constructor
-    · rintro ⟨⟨m, hm⟩, ⟨n, hn⟩⟩
-      exact PreferredUnimod_solve hdet (x := u.1 - v.1) (y := u.2 - v.2) (m := m) (n := n)
-        (by linear_combination hm) (by linear_combination hn)
-    · rintro ⟨⟨m, hm⟩, ⟨n, hn⟩⟩
-      exact ⟨⟨a * m + b' * n, by push_cast; linear_combination (a : ℝ) * hm + (b' : ℝ) * hn⟩,
-        ⟨c * m + d * n, by push_cast; linear_combination (c : ℝ) * hm + (d : ℝ) * hn⟩⟩
-  · intro u
-    have : fderiv ℝ (X ∘ L) u = (fderiv ℝ X (L u)).comp L := by
-      ext w <;> simp [hD]
-    rw [this, ContinuousLinearMap.coe_comp]
-    exact (hX.immersion (L u)).comp hinj
-  · refine ⟨(a : ℝ) * bθ + (c : ℝ) * bφ, (b' : ℝ) * bθ + (d : ℝ) * bφ,
-      (a : ℝ) * cθ + (c : ℝ) * cφ, (b' : ℝ) * cθ + (d : ℝ) * cφ, fun u => ?_, fun u => ?_⟩
-    · have hL1 : L (1, 0) = ((a : ℝ), (c : ℝ)) := by rw [hLu]; simp
-      dsimp only
-      rw [hD, hL1, Function.comp_apply]
-      exact PreferredBoozer_combine hθ hφ a c (L u)
-    · have hL2 : L (0, 1) = ((b' : ℝ), (d : ℝ)) := by rw [hLu]; simp
-      dsimp only
-      rw [hD, hL2, Function.comp_apply]
-      exact PreferredBoozer_combine hθ hφ b' d (L u)
-  · intro u
-    rw [Function.comp_apply, hval (L u), hLu]
-    congr 1
-    push_cast
-    ring
+  let L : Matrix (Fin 2) (Fin 2) ℤ := !![a, b'; c, d]
+  have hL : IsUnit L.det := by
+    rw [Matrix.det_fin_two, Int.isUnit_iff]
+    exact hdet
+  have chart := JointBoozer.isJointChart_changeAngles h.1 hL 0
+  have phase := JointBoozer.phase_change_pair h.2 hL (d := 0)
+    (Y := fun u => X (changeAngles L 0 u)) (fun _ => rfl)
+  simpa [IsPrimitiveRepresentation, changeAngles, L] using And.intro chart phase
 
 /-! ### Rotations and the two projections -/
 
@@ -819,21 +715,11 @@ theorem PreferredLeaf_meridian {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ
   obtain ⟨H, hH, hm, hper, hstart, hend⟩ := PreferredAtlas.move hF ht hc hγ hp
   refine ⟨fun v => H (1, v), hH.comp (continuous_const.prodMk continuous_id), hend, hper 1, ?_⟩
   apply PreferredWinding_transfer ((PreferredCore_continuous o e r).comp hH)
-    (fun z => PreferredCore_ne_zero hΓ (hm z).2) (fun τ => congrArg (coreProjection o e r) (hper τ).eq)
+    (fun z => PreferredCore_ne_zero hΓ (hm z).2)
+    (fun τ => congrArg (coreProjection o e r) (hper τ).eq)
   simpa only [Function.comp_apply, hstart] using hw
 
 /-! ### Integer algebra -/
-
-theorem PreferredInt_perp {p q a b : ℤ} (hpq : IsCoprime p q) (h : p * a + q * b = 0) :
-    ∃ j : ℤ, a = -(j * q) ∧ b = j * p := by
-  obtain ⟨x, y, hxy⟩ := hpq
-  refine ⟨x * b - y * a, ?_, ?_⟩
-  · linear_combination x * h - a * hxy
-  · linear_combination y * h - b * hxy
-
-theorem PreferredInt_unit {j a b : ℤ} (h : IsCoprime (j * a) (j * b)) : j = 1 ∨ j = -1 := by
-  obtain ⟨x, y, hxy⟩ := h
-  exact Int.isUnit_iff.mp (IsUnit.of_mul_eq_one (x * a + y * b) (by linear_combination hxy))
 
 /-- The core windings are `±(M, -N)` and the winding matrix is unimodular. -/
 theorem PreferredInt_main {M N p q k₁ k₂ n₁ n₂ : ℤ} (hMN : IsCoprime M N) (hk : IsCoprime k₁ k₂)
@@ -841,26 +727,16 @@ theorem PreferredInt_main {M N p q k₁ k₂ n₁ n₂ : ℤ} (hMN : IsCoprime M
     ((k₁ = M ∧ k₂ = -N) ∨ (k₁ = -M ∧ k₂ = N)) ∧
       (k₁ * n₂ - k₂ * n₁ = 1 ∨ k₁ * n₂ - k₂ * n₁ = -1) := by
   have hpq : IsCoprime p q := ⟨n₁, n₂, by linear_combination hZ⟩
-  obtain ⟨j, hj1, hj2⟩ := PreferredInt_perp hpq hW
-  obtain ⟨i, hi1, hi2⟩ := PreferredInt_perp hpq (show p * M + q * (-N) = 0 by linear_combination hB)
-  have hN : N = -(i * p) := by linear_combination -hi2
-  have hj : j = 1 ∨ j = -1 := by
-    apply PreferredInt_unit (a := -q) (b := p)
-    rw [hj1, hj2] at hk
-    convert hk using 2; ring
-  have hi : i = 1 ∨ i = -1 := by
-    apply PreferredInt_unit (a := -q) (b := -p)
-    rw [hi1, hN] at hMN
-    convert hMN using 2 <;> ring
-  refine ⟨?_, ?_⟩
-  · rcases hj with rfl | rfl <;> rcases hi with rfl | rfl
-    · exact Or.inl ⟨by linear_combination hj1 - hi1, by linear_combination hj2 + hN⟩
-    · exact Or.inr ⟨by linear_combination hj1 + hi1, by linear_combination hj2 - hN⟩
-    · exact Or.inr ⟨by linear_combination hj1 + hi1, by linear_combination hj2 - hN⟩
-    · exact Or.inl ⟨by linear_combination hj1 - hi1, by linear_combination hj2 + hN⟩
-  · rcases hj with rfl | rfl
-    · right; linear_combination n₂ * hj1 - n₁ * hj2 - hZ
-    · left; linear_combination n₂ * hj1 - n₁ * hj2 + hZ
+  -- The orbit is primitive by its azimuth. Both (M, -N) and the core
+  -- winding pair are primitive normals to it, hence equal to ±(q, -p).
+  have phase := JointBoozer.pair_of_parallel hpq.symm hMN (by linear_combination -hB)
+  have core := JointBoozer.pair_of_parallel hpq.symm.neg_right hk (by linear_combination hW)
+  constructor
+  · rcases core with ⟨e, f⟩ | ⟨e, f⟩ <;> rcases phase with ⟨i, j⟩ | ⟨i, j⟩ <;>
+      simp [e, f, i, j]
+  · rcases core with ⟨e, f⟩ | ⟨e, f⟩ <;> rw [e, f]
+    · left; linear_combination hZ
+    · right; linear_combination -hZ
 
 /-! ### One representation -/
 
@@ -956,8 +832,7 @@ theorem PreferredRep_main {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I 
         exact_mod_cast Int.one_le_abs hne
       nlinarith [pi_pos]
     exact hne' (PreferredPhase_const hper (by positivity) hfc hconst hjump u₁ u₂)
-  have hMN : IsCoprime M N := by
-    rw [Int.isCoprime_iff_gcd_eq_one, Int.gcd_eq_natAbs]; exact hph.1
+  have hMN := JointBoozer.isCoprime_of_coprime hph.1
   -- a meridian on the leaf makes the core windings coprime
   have hk : IsCoprime k₁ k₂ := by
     obtain ⟨h, hhc, hhS, hp, hwind⟩ := PreferredLeaf_meridian hF hΓ ht
@@ -1017,6 +892,8 @@ theorem PreferredLeaf_exists {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} 
   obtain ⟨k₁, k₂, n₁, n₂, hW, hZ, -, hdet⟩ := PreferredRep_main hF hΓf hRf ht hrep hd hdf
   set δ : ℤ := k₁ * n₂ - k₂ * n₁ with hδ
   have hδ2 : δ * δ = 1 := by rcases hdet with h | h <;> rw [h] <;> norm_num
+  -- The inverse winding matrix times diag(-1, 1) gives core winding -1
+  -- on the first cycle and positive azimuth on the second.
   refine ⟨fun u => X (((-(δ * n₂) : ℤ) : ℝ) * u.1 + ((-(δ * k₂) : ℤ) : ℝ) * u.2,
       ((δ * n₁ : ℤ) : ℝ) * u.1 + ((δ * k₁ : ℤ) : ℝ) * u.2),
     M * (-(δ * n₂)) - N * (δ * n₁), N * (δ * k₁) - M * (-(δ * k₂)), b,

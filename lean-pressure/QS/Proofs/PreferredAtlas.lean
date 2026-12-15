@@ -10,7 +10,10 @@ import Mathlib.Algebra.Field.Periodic
 /-! Transport on a compact interval of labels for companion 42.
 
 Use the charts of 01 to keep the angles fixed while varying the label.
-Only continuity is needed at a change of charts. -/
+`family` glues charts on a compact interval, with only continuity at the seams.
+`transport` descends evaluation at a new label through the fixed angle lattice.
+`move` applies it to a periodic loop, interpolating each point's label to the
+prescribed one. This construction does not use rotation symmetry. -/
 
 namespace QS.PreferredAtlas
 
@@ -126,6 +129,8 @@ private theorem transport {a b : ℝ} (h : Family V B s a b) :
   let G : J × K → S := fun z =>
     ⟨F z, (mem z.1 z.2).1, (mem z.1 z.2).2.symm ▸ z.1.property⟩
   have hG : Continuous G := hF.subtype_mk _
+  -- (t, q, w) ↦ (t, Y q w) is a quotient map. Pulling P back along it
+  -- gives the continuous function (t, q, w) ↦ Y t w.
   have surj : Function.Surjective (fun z : J × J × K => (z.1, G z.2)) := by
     rintro ⟨t, x⟩
     exact ⟨(t, ⟨s x, x.property.2⟩, u x), Prod.ext rfl (Subtype.ext (hu x))⟩
