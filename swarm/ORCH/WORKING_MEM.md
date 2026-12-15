@@ -64,8 +64,12 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - When the cluster returns after maintenance, launch X240, Astra xhigh,
   on the split versus unsplit time and peak memory of the X209
   certificates and other generated pressure files. See swarm/X240/BRIEF.md.
-  Measurement only. Follow the 64 GB and timing policy under Decisions
-  of the user. Defer X236 until complete-proof profiling.
+  Include the generated transverse arguments, X226 and X227. Measurement
+  only. Follow the 64 GB and timing policy under Decisions of the user.
+  Defer X236 until complete-proof profiling. After the proof is complete,
+  assess cleanup of generated arithmetic against those measurements.
+  Keep the mathematical chain visible. Compare first-time verification
+  and repeated comparator costs when evaluating more complex options.
 
 - User, 15 Dec 08:44. While the cluster is down, assign conceptual proofs
   and certificates that naturally fit the workstation. Leave slots free
