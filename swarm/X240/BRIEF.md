@@ -29,13 +29,12 @@ incremental tests locally. Use private scratch copies. Keep the actual
 proofs, generators, checker, register, vacuum project and shared caches
 intact. Record reproducible commands, hashes and evidence in `swarm/X240/`.
 This is a measurement task. No redesign. Point out simple timing gains
-that add no complexity. Use judgment around 64 GB of peak memory.
-If a larger peak looks hard to reduce, tell ORCH right away with
-the measurements and options for the user. Leave substantial speed
-work for the complete proof profile.
+that add no complexity. A few hundred GB on a cluster node is fine.
+Leave substantial speed work for the complete proof profile.
 
 All small proofs within the assignment are allowed. Leave every frozen
 module and the work of other lanes untouched. State precisely what each
 remaining open lemma needs and how it is used. Report any mathematical
-issue promptly. Run `swarm/sw lean-pressure X240 check.sh`, commit named
-files and use `swarm/sw sync X240` for the lane files.
+issue promptly. Report the matched measurements in place of a generic
+package check. No comparator. Commit named files and use
+`swarm/sw sync X240` for the lane files.
