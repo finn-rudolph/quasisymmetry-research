@@ -13,11 +13,10 @@ on that field and DX=X²+W with W=n²(1−k⁻⁴)+2nk⁻²T. The first two rows
 are polynomial identities in the independent variable X.
 
 Write J=p ET − T Ep, d=2−4b20+2b02−pp. The X² coefficient of 3Q₂
-gives 4E²G−2EG+d k²=0. The X³ coefficient of C₃₂ gives
-(E−2)(E−7/2)J=0 after using the previous equation and its derivative,
-as in X151 §2. There is no need to solve for D²p. One can use the
-reduced row 24C and take the same coefficient directly. The change for
-arbitrary j₂,j₄,b03 has X-degree at most two.
+gives 4E²G−2EG+d k²=0. Take the X³ coefficient of the reduced
+24C₃₂ row directly. Its eight terms give 24(E−2)(E−7/2)J=0,
+without substituting the previous equation or solving for D²p.
+The change for arbitrary j₂,j₄,b03 has X-degree at most two.
 
 Consequently G=G₀+G₁+G₄ and J=J₄+J₇ where E acts on slot i by i/2,
 G₄=−d k²/12. All slots are real, since they are constant real linear
@@ -63,6 +62,7 @@ removing the displayed terms, every remaining term has a factor k⁴ or
 a factor k² times a strictly small expression. Division by G₄ now leaves
 residue n²(16−12)=4n², again impossible. This last test also covers p=0.
 
-Lean tracking. The place construction and differential noncancellation
-tools are in progress. The coefficient extractions must be checked on the
-actual pressure rows, independently of this note.
+Lean tracking. Proved in QS.ParticularAlg.Tilt.independent, applied
+in QS.ParticularAlg.tilt_of_components. ParticularAlgEdges checks both
+highest coefficients and ParticularAlgClearance the constant part,
+using the two pressure rows proved in ParticularAlgRows.

@@ -98,6 +98,7 @@ structure FastEquations (R H N : K) (e a b d A B D : ℂ) : Prop where
   n7 : 5 * N = 544 * algebraMap ℂ K e * R^2 - 192 * R * H +
     5 * (algebraMap ℂ K A * R + algebraMap ℂ K B * H + algebraMap ℂ K D)
 
+omit [IsFractionRing ℂ[X] K] in
 private theorem fast_eliminate {H N : K} {e a b d A B D : ℂ}
     (h : FastEquations (algebraMap ℂ[X] K X) H N e a b d A B D) :
     algebraMap ℂ[X] K (denom b) * N = algebraMap ℂ[X] K

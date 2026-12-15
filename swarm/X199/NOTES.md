@@ -1,4 +1,4 @@
-STATUS 22:01 | now: independent tilt | since last: Lean builds 20 modulo fast_of_transcendental_norm, radial_of_norm, tilt_of_components. Both analytic reductions, Fourier recovery, poles, fast-point obstruction proved | next: eliminate tilt under algebraic p and G
+STATUS 22:27 | now: algebraic norm, transcendental p | since last: independent tilt proved from 3Q₂ and reduced 24C₃₂, target builds with two open lemmas | next: signed pole and fast boundary reductions
 
 X199 works on 20 in lean-pressure only. Use its TaylorField modules and
 PressureRowModelVars for RatesOn and smoothness. The four-row pilot
@@ -30,3 +30,12 @@ divisor argument. See tilt.md for the independent tilt shortcut.
 Bounded_of_log and over_zero in ParticularAlgBounded already build.
 Projected C cubic has only eight terms. The top is exactly
 24 (E−2)(E−7/2)J and requires no use of Q₃ or divisions by p.
+
+22:27. Independent tilt is now proved. See tilt.md. The source
+tables needed are just the two through degree three. ParticularAlgTerm
+uses degree bounds with both coefficients, so cancellation of top
+terms is allowed. ParticularAlgSymbols compiles expressions into
+Cert.CPoly, including checks on the pressure rows. ParticularAlgLift
+connects eval on arbitrary jets to Taylor evaluation. The remaining
+two sorries in ParticularAlgPositive are fast_of_transcendental_norm
+and radial_of_norm. No GAP identified. Package audit running.

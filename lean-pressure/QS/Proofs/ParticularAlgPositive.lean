@@ -1,6 +1,7 @@
 module
 
 public import QS.Proofs.ParticularAlgRegular
+public import QS.Proofs.ParticularAlgLift
 public import QS.Lib.ParticularAlgOrbit
 public import QS.Lib.ParticularAlgFast
 public import Mathlib.FieldTheory.RatFunc.Basic
@@ -66,7 +67,23 @@ algebraic. The Fourier hypothesis is no longer needed. -/
 theorem tilt_of_components (h : Chart d J s)
     (hG : taylorAt d.Gc s ∈ alg (taylorAt d.k s))
     (hp : taylorAt d.pD s ∈ alg (taylorAt d.k s)) :
-    taylorAt d.x s ∈ alg (taylorAt d.k s) := sorry
+    taylorAt d.x s ∈ alg (taylorAt d.k s) := by
+  have hk := taylor_transcendental h.connected h.center h.analytic.1
+    (moves_of_rate h.regular h.center (h.moving s h.center))
+  have hT : taylorAt d.Yc s ∈ alg (taylorAt d.k s) := by
+    apply sq_mem
+    rw [taylor_Gc h.regular h.center] at hG
+    simpa using sub_mem hG (pow_mem hp 2)
+  have hn : Tilt.norm (taylorAt d.pD s) (taylorAt d.Yc s) ≠ 0 := by
+    rw [Tilt.norm, ← taylor_Gc h.regular h.center]
+    exact taylor_ne_zero (h.positive s h.center).ne'
+  obtain ⟨hQ, hC⟩ := lift_rows h.regular h.center h.particular h.rows
+  exact Tilt.independent (c := constants d s) (n := frequency d) hk
+    ⟨(d.profiles.n : ℂ), Complex.ofReal_ne_zero.mpr h.regular.transverse, rfl⟩
+    (taylor_real _ _) (taylor_real _ _) (taylor_real _ _) (taylor_real _ _)
+    (fun _ => rfl) hn hp hT (taylor_k_rate h.regular h.center)
+    (taylor_x_rate h.regular (PressureRowModel.ratesOn_of_riccatiOn h.regular h.rows.1) h.center)
+    hQ hC
 
 theorem regular_algebraic (h : Chart d J s)
     (hf : IsTrigOn (Pressure.C (d.without 3) 4 3) J) : d.LowerAlgebraicAt s := by

@@ -20,20 +20,20 @@ namespace QS.ParticularAlg
 
 open LaurentSeries Polynomial
 
-variable {K Γ : Type*} [Field K] [Algebra ℂ K] [LinearOrderedCommGroupWithZero Γ]
-  {v : Valuation K Γ} {D : Derivation ℂ K K} {k z A B : K}
+variable {Γ : Type*} [LinearOrderedCommGroupWithZero Γ]
+  {v : Valuation Germ Γ} {D : Derivation ℂ Germ Germ} {k z A B : Germ}
 
 /-- Extend the place k = 0 to the ambient field. -/
 theorem over_zero (ht : Transcendental ℂ k) :
-    ∃ V : ValuationSubring K, (∀ c : ℂ, V.valuation (algebraMap ℂ K c) ≤ 1) ∧
+    ∃ V : ValuationSubring Germ, (∀ c : ℂ, V.valuation (algebraMap ℂ Germ c) ≤ 1) ∧
       V.valuation k < 1 := by
-  let R := (aeval k : ℂ[X] →ₐ[ℂ] K).toRingHom.range
+  let R := (aeval k : ℂ[X] →ₐ[ℂ] Germ).toRingHom.range
   let t : R := ⟨k, X, aeval_X k⟩
   have ht' : ¬ IsUnit t := by
     intro h
     obtain ⟨u, hu⟩ := isUnit_iff_exists_inv.mp h
     obtain ⟨p, hp⟩ := u.property
-    change aeval k p = (u : K) at hp
+    change aeval k p = (u : Germ) at hp
     have he : X * p = 1 := by
       apply transcendental_iff_injective.mp ht
       rw [map_mul, aeval_X, hp, map_one]
@@ -46,8 +46,8 @@ theorem over_zero (ht : Transcendental ℂ k) :
   refine ⟨V, fun c => (V.valuation_le_one_iff _).mpr (hV ⟨C c, aeval_C k c⟩),
     V.mem_nonunits_iff.mp (hI ⟨t, Ideal.subset_span rfl, rfl⟩)⟩
 
-private theorem log_pow (x H : K) (h : A * D x = H * x) (n : ℕ) :
-    A * D (x ^ n) = algebraMap ℂ K (n : ℂ) * H * x ^ n := by
+private theorem log_pow (x H : Germ) (h : A * D x = H * x) (n : ℕ) :
+    A * D (x ^ n) = algebraMap ℂ Germ (n : ℂ) * H * x ^ n := by
   induction n with
   | zero => simp
   | succ n ih =>
@@ -56,7 +56,7 @@ private theorem log_pow (x H : K) (h : A * D x = H * x) (n : ℕ) :
 
 private theorem log_product (hk : D k = k) (hz : A * D z = B * z) (m n : ℕ) :
     A * D (k^m * z^n) =
-      (algebraMap ℂ K (m : ℂ) * A + algebraMap ℂ K (n : ℂ) * B) * (k^m * z^n) := by
+      (algebraMap ℂ Germ (m : ℂ) * A + algebraMap ℂ Germ (n : ℂ) * B) * (k^m * z^n) := by
   rw [D.leibniz, smul_eq_mul, smul_eq_mul]
   linear_combination z^n * log_pow (D := D) (A := A) k A (by rw [hk]) m +
     k^m * log_pow z B hz n
@@ -88,12 +88,12 @@ private theorem separate {u w : Γ} (hu : 0 < u) (hu' : u < 1) (hw : 1 < w)
     linarith [mul_le_mul_of_nonneg_right h₂ hb]
 
 theorem bounded_of_log {b : ℂ} (hb : 0 ≤ b.re)
-    (hv : ∀ c : ℂ, v (algebraMap ℂ K c) ≤ 1) (hk : v k < 1) (hk0 : k ≠ 0)
+    (hv : ∀ c : ℂ, v (algebraMap ℂ Germ c) ≤ 1) (hk : v k < 1) (hk0 : k ≠ 0)
     (hD : D k = k) (hz : A * D z = B * z) (hA : Res D v A 1) (hB : Res D v B b)
     (halg : IsAlgebraic (IntermediateField.adjoin ℂ {k}) z) : v z ≤ 1 := by
   by_contra! hp
   have hz0 := v.pos_iff.mp (lt_trans zero_lt_one hp)
-  let x : Fin 2 → K := ![k, z]
+  let x : Fin 2 → Germ := ![k, z]
   have hai : AlgebraicIndependent ℂ x := by
     apply algebraicIndependent_iff.mpr
     intro p he

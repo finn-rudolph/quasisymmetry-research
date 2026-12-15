@@ -1,6 +1,7 @@
 module
 
 public import QS.Lib.ParticularAlgFourier
+public import QS.Lib.ParticularAlgTransfer
 public import Mathlib.RingTheory.Derivation.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
@@ -15,19 +16,23 @@ namespace QS.ParticularAlg
 
 noncomputable section
 
-variable {K Γ : Type*} [Field K] [Algebra ℂ K] [LinearOrderedCommGroupWithZero Γ]
-  {D : Derivation ℂ K K} {v : Valuation K Γ}
-  {x y : K} {a b : ℂ}
+/-- Ambient field for the Euler calculation, with its coefficientwise
+complex scalar action. -/
+abbrev Germ := LaurentSeries ℂ
 
-inductive Evanescent (D : Derivation ℂ K K) (v : Valuation K Γ) : K → Prop
-  | eigen {x : K} (hx : v x < 1) (r : ℂ) (he : D x = algebraMap ℂ K r * x) : Evanescent D v x
-  | add {x y : K} : Evanescent D v x → Evanescent D v y → Evanescent D v (x + y)
-  | mul {x y : K} : Evanescent D v x → Evanescent D v y → Evanescent D v (x * y)
-  | scale {x : K} (c : ℂ) : Evanescent D v x → Evanescent D v (algebraMap ℂ K c * x)
+variable {Γ : Type*} [LinearOrderedCommGroupWithZero Γ]
+  {D : Derivation ℂ Germ Germ} {v : Valuation Germ Γ}
+  {x y : Germ} {a b : ℂ}
+
+inductive Evanescent (D : Derivation ℂ Germ Germ) (v : Valuation Germ Γ) : Germ → Prop
+  | eigen {x : Germ} (hx : v x < 1) (r : ℂ) (he : D x = algebraMap ℂ Germ r * x) : Evanescent D v x
+  | add {x y : Germ} : Evanescent D v x → Evanescent D v y → Evanescent D v (x + y)
+  | mul {x y : Germ} : Evanescent D v x → Evanescent D v y → Evanescent D v (x * y)
+  | scale {x : Germ} (c : ℂ) : Evanescent D v x → Evanescent D v (algebraMap ℂ Germ c * x)
 
 namespace Evanescent
 
-theorem small (hx : Evanescent D v x) (hv : ∀ c : ℂ, v (algebraMap ℂ K c) ≤ 1) :
+theorem small (hx : Evanescent D v x) (hv : ∀ c : ℂ, v (algebraMap ℂ Germ c) ≤ 1) :
     v x < 1 := by
   induction hx with
   | eigen h => exact h
@@ -57,16 +62,18 @@ theorem deriv (hx : Evanescent D v x) : Evanescent D v (D x) := by
 theorem zero : Evanescent D v 0 := .eigen (by simp) 0 (by simp)
 
 theorem neg (hx : Evanescent D v x) : Evanescent D v (-x) := by
-  simpa using hx.scale (-1)
+  convert hx.scale (-1) using 1
+  rw [map_neg, map_one]
+  ring
 
 end Evanescent
 
-def Res (D : Derivation ℂ K K) (v : Valuation K Γ) (x : K) (a : ℂ) : Prop :=
-  Evanescent D v (x - algebraMap ℂ K a)
+def Res (D : Derivation ℂ Germ Germ) (v : Valuation Germ Γ) (x : Germ) (a : ℂ) : Prop :=
+  Evanescent D v (x - algebraMap ℂ Germ a)
 
 namespace Res
 
-theorem const (a : ℂ) : Res D v (algebraMap ℂ K a) a := by
+theorem const (a : ℂ) : Res D v (algebraMap ℂ Germ a) a := by
   unfold Res
   rw [sub_self]
   exact .zero
@@ -100,16 +107,16 @@ theorem deriv (hx : Res D v x a) : Res D v (D x) 0 := by
   rw [map_sub, D.map_algebraMap, sub_zero] at h
   exact of_small h
 
-theorem lt (hx : Res D v x 0) (hv : ∀ c : ℂ, v (algebraMap ℂ K c) ≤ 1) : v x < 1 := by
+theorem lt (hx : Res D v x 0) (hv : ∀ c : ℂ, v (algebraMap ℂ Germ c) ≤ 1) : v x < 1 := by
   unfold Res at hx
   simpa using hx.small hv
 
-theorem le (hx : Res D v x a) (hv : ∀ c : ℂ, v (algebraMap ℂ K c) ≤ 1) : v x ≤ 1 := by
+theorem le (hx : Res D v x a) (hv : ∀ c : ℂ, v (algebraMap ℂ Germ c) ≤ 1) : v x ≤ 1 := by
   unfold Res at hx
   have h := v.map_add_le (hx.small hv).le (hv a)
   rwa [sub_add_cancel] at h
 
-theorem eq (hx : Res D v x a) (hv : ∀ c : ℂ, v (algebraMap ℂ K c) ≤ 1) (ha : a ≠ 0) :
+theorem eq (hx : Res D v x a) (hv : ∀ c : ℂ, v (algebraMap ℂ Germ c) ≤ 1) (ha : a ≠ 0) :
     v x = 1 := by
   unfold Res at hx
   have hc := Spectrum.val_const v hv ha
@@ -121,23 +128,23 @@ end Res
 /-- In a zero relation, no single maximal term may have its own
 logarithmic rate on the residue field. The proof applies first-order
 constant-shift operators one at a time. -/
-theorem tied_rate {ι : Type*} [DecidableEq ι] {S : Finset ι} {u L : ι → K} {r : ι → ℂ}
+theorem tied_rate {ι : Type*} [DecidableEq ι] {S : Finset ι} {u L : ι → Germ} {r : ι → ℂ}
     {i : ι} (hi : i ∈ S) (hm : ∀ j ∈ S, v (u j) ≤ v (u i)) (hn : u i ≠ 0)
-    (hv : ∀ c : ℂ, v (algebraMap ℂ K c) ≤ 1)
-    {A : K} (hA : Res D v A 1) (hL : ∀ j, Res D v (L j) (r j))
+    (hv : ∀ c : ℂ, v (algebraMap ℂ Germ c) ≤ 1)
+    {A : Germ} (hA : Res D v A 1) (hL : ∀ j, Res D v (L j) (r j))
     (hd : ∀ j, A * D (u j) = L j * u j)
     (hsep : ∀ j ∈ S, j ≠ i → v (u j) = v (u i) → r j ≠ r i)
     {c : ι → ℂ} (hc : c i ≠ 0)
-    (he : ∑ j ∈ S, algebraMap ℂ K (c j) * u j = 0) : False := by
+    (he : ∑ j ∈ S, algebraMap ℂ Germ (c j) * u j = 0) : False := by
   let T := (S.erase i).filter fun j => v (u j) = v (u i)
   have ht : ∀ j ∈ T, r j ≠ r i := by
     intro j hj
     obtain ⟨hj, hvj⟩ := Finset.mem_filter.mp hj
     exact hsep j (Finset.mem_erase.mp hj).2 (Finset.mem_erase.mp hj).1 hvj
-  suffices h : ∀ U ⊆ T, ∀ (b : ι → K) (z : ι → ℂ),
+  suffices h : ∀ U ⊆ T, ∀ (b : ι → Germ) (z : ι → ℂ),
       (∀ j, Res D v (b j) (z j)) → z i ≠ 0 → (∀ j ∈ T, j ∉ U → z j = 0) →
       ∑ j ∈ S, b j * u j = 0 → False by
-    exact h T (Finset.Subset.refl _) (fun j => algebraMap ℂ K (c j)) c
+    exact h T (Finset.Subset.refl _) (fun j => algebraMap ℂ Germ (c j)) c
       (fun j => .const _) hc (fun _ h₁ h₂ => (h₂ h₁).elim) he
   intro U
   induction U using Finset.induction_on with
@@ -161,7 +168,7 @@ theorem tied_rate {ι : Type*} [DecidableEq ι] {S : Finset ι} {u L : ι → K}
     exact hn (v.zero_iff.mp hs.symm)
   | @insert j U _ ih =>
     intro hU b z hb hz hzero hsum
-    let b' (k : ι) := A * D (b k) + b k * (L k - algebraMap ℂ K (r j))
+    let b' (k : ι) := A * D (b k) + b k * (L k - algebraMap ℂ Germ (r j))
     let z' (k : ι) := z k * (r k - r j)
     refine ih (Finset.Subset.trans (Finset.subset_insert _ _) hU) b' z' ?_ ?_ ?_ ?_
     · intro k
@@ -171,7 +178,7 @@ theorem tied_rate {ι : Type*} [DecidableEq ι] {S : Finset ι} {u L : ι → K}
       by_cases h : k = j
       · simp [z', h]
       simp [z', hzero k hk (by simp [h, hku])]
-    · have h := congrArg (fun x => A * D x - algebraMap ℂ K (r j) * x) hsum
+    · have h := congrArg (fun x => A * D x - algebraMap ℂ Germ (r j) * x) hsum
       simp only [map_sum, Finset.mul_sum, ← Finset.sum_sub_distrib, map_zero, mul_zero, sub_zero] at h
       refine Eq.trans (Finset.sum_congr rfl ?_) h
       intro k _
