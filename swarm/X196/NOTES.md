@@ -1,4 +1,4 @@
-STATUS 00:00 | now: connecting the cylindrical calculation to spatial jets | since last: support_records closed, normalized strain induction proved | next: ordered derivatives, fit estimates
+STATUS 00:37 | now: finish the two periodic primitives and the inclination estimates | since last: actual frame, weighted normalization, transfer to ordinary derivatives and current defect rows | next: replace first_descent
 Worktree X196. Only lean-pressure/QS/Proofs/CoreZero*.lean and ZeroHessianRotation.lean.
 See BRIEF.md. Workstation deadline 02:00 EST. No source GAP seen.
 CoreZeroShell.near_of_shell uses 33 under positive pairing, order zero, and
@@ -185,3 +185,35 @@ know all pure radial means of w vanish and that h has zero mean.
 Operators, Reorder, Samples give actual differential operators applied
 on pairs (z,x) with first argument frozen. The cylindrical route is
 still in progress, not yet connected into CoreZeroOpen.
+
+00:37. No INBOX. CoreZeroReturnFit built at 726a692. Proved the
+two-pass argument on actual cylindrical jets under the input
+estimates. Challenge is any bad sequence with H the peak of all
+three components through odd weight M on the whole orbit. The first
+pass gives weight M+6 at power one. It supplies the extra five slots
+for the second pass at power two. Both are uniform in the reference
+phase by differentiating Ψ∘Φ twice. The proof of the same loss
+through five ordinary derivatives uses M=11. See CoreZeroChart.square.
+Patch is the explicit frame of the fit used in CoreZeroOpen. Its
+domain is the open set of pairs (z,x) with z in the fit domain, x
+in the positive region and ⟨B(x),R_z(x)⟩>0. It includes every pair
+of core points. The chart, trace law, initial conditions, exact
+six strain formulas, three rows and defect estimates, and flatness
+of fitted velocity jets are proved through CoreZeroDefectRows and
+CoreZeroJetZero (combined check passed, separate build ongoing,
+current imports 268 s per module due to paging systemwide).
+Drafts in lean-pressure/scratch/CoreZero{Clock,ClockMean,Pullback,
+AverageHeight,Vertical,TiltProduct,TiltTime,ShortRows}.lean.
+For mean w use y = height minus its action mean, Z = y/ρ. All spatial
+jets of y vanish on core pairs by writing y as the integral of
+time times vertical velocity. Thus w = K Z + u Z, and X^i w
+is an angular derivative up to negligible terms even after
+normalization. For h use the periodic primitive
+⟨Rot(t)K(z),Φ(t,z)−o_z⟩/r². For inclinations d = ⟨B,D⟩,
+g = u−gh+ YΨ/(ρd), k = w−kh−XΨ/(ρd) from ∇Ψ=B×K.
+Differentiate up to two meridional slots for vanishing by 07 and
+any further angular slots by KΨ=0. D(ρd) vanishes on the core
+by K(B·K)=0. This suffices even for a third transverse slot and
+one angular slot. The intended integration in CoreZeroOpen uses
+c = Cylinder.Patch.mk b T ht after fit_recovery and
+Cylinder.Chart.square ht c.flat c.vertical c.clock c.inclinations c.errors.
