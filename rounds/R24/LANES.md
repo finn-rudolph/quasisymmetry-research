@@ -1,4 +1,4 @@
-Last updated 2026-12-14 20:47 by the orchestrator
+Last updated 2026-12-14 20:54 by the orchestrator
 
 # Round 24: lanes
 
@@ -143,7 +143,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | M255 | rotation from the binormal trace | worktree, Opus xhigh, 6-7, 4 GB | 2026-12-14 19:00, 5 h | ENDED. Interrupted for the model change. [Continued in X192](../../swarm/X192/BRIEF.md). Opus 111 turns, 2,625,913 ms, $11.74 reported. |
 | M256 | rotation with the binormal in the kernel | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 19:02, 5 h | ENDED. Interrupted for the model change. [Continued in X193](../../swarm/X193/BRIEF.md). Opus 170 turns, 2,530,679 ms, $13.27 reported. |
 | M257 | formal rotation near a circular core | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 19:23, 5 h | ENDED. Interrupted for the model change. [Continued in X194](../../swarm/X194/BRIEF.md). Opus 79 turns, 1,213,840 ms, $6.01 reported. |
-| X191 | radial transport for the definite disk | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 19:46, 4 h | ENDED. Integration pending. [18 proved](../../swarm/X191/result.md). Astra 14,987,921 tokens. |
+| X191 | radial transport for the definite disk | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 19:46, 4 h | ENDED. [18 proved](../../swarm/X191/result.md). Astra 14,987,921 tokens. |
 | X192 | rotation from the binormal trace | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-14 19:46, 4 h | RUNNING. [Brief](../../swarm/X192/BRIEF.md). Continue 37 from the cubic injectivity calculation. |
 | X193 | rotation with the binormal in the kernel | worktree, Astra xhigh, 14-15, 4 GB | 2026-12-14 19:46, 4 h | RUNNING. [Brief](../../swarm/X193/BRIEF.md). Continue 38 from the three local estimates. |
 | X194 | formal rotation at the core | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 19:46, 4 h | ENDED. Integration pending. [36 proved even without speed density](../../swarm/X194/result.md). Astra 20,207,985 tokens. |
