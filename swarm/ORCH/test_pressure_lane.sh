@@ -44,6 +44,8 @@ test "$CODEX_EFFORT" = xhigh
 test "$CODEX_MODEL" = gpt-6.3-astra
 if [[ $1 == X3 ]]; then
   test "$CODEX_RULES" = rules/lean/PROOF_LANE.md
+  test "$SW_CORES" = "8-9"
+  grep -Fxq '8-9' "$CODEX_WORKTREE/swarm/.state/X3.cores"
   test -x "$CODEX_WORKTREE/lean-pressure/.lake/toolchain/bin/lake"
   echo "turn 1: new session rules $CODEX_RULES" >swarm/.state/codex_X3.log
   echo complete >"$CODEX_WORKTREE/swarm/X3/result.md"

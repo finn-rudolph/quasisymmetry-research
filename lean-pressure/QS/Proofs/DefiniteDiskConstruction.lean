@@ -1,14 +1,15 @@
 module
 
 public import QS.Proofs.DefiniteDiskLocal
+import QS.Proofs.DefiniteChartAssembly
 import QS.Proofs.DefiniteDiskRotate
 import QS.Proofs.DefiniteDiskChart
 import QS.Proofs.DefiniteDiskTransverse
 import QS.Proofs.DefiniteDiskOrient
 
-/-! Lane M246. The open local construction and the raw disk with its local covering data.
+/-! Lanes M246 and X188. The local construction and the raw disk with its local covering data.
 
-`exists_local_disk` is the only open step of 17. It asks for the clauses of `IsBoozerChart` in the
+`exists_local_disk` gives the clauses of `IsBoozerChart` in the
 original units with any longitudinal scale and orientation. It does not ask for:
 
 * `g > 0` (freeness and a rescaling) or `S > 0` (from `B ≠ 0` and the axis):
@@ -27,19 +28,20 @@ namespace QS.DefiniteDisk
 
 open BoozerDisk
 
-/-- **Open.** The local construction of X162/geometry §4 and X164/audit §3 in the original units:
-a product section with `K = ∂_φ` (the slice theorem `QS.CoreAction.exists_orbitProduct'` of
-M208 gives one), Morse coordinates with `Ψ - Ψ₀ = ε|z|²/2` on the section, the angular
-corrections of density and longitudinal velocity by rotation integrals, the flux radius
-`√(2ψ)(cos θ, sin θ)`, the longitude `l = gφ` (any `g > 0`), and the smooth division `β` of the
-covariant form. -/
+/-- The local construction of X162/geometry §4 and X164/audit §3 in the original units.
+Use the prescribed action with `g = 1`. In the rescaled Morse section the primitive is
+`Ψ₀ + c |z|²/2`. The two angular corrections are made simultaneously in these coordinates.
+The radial change uses the integral of the averaged flux density. -/
 theorem exists_local_disk :
     ∀ (U Γ : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ),
       IsAngularFilling U Γ B p s I →
         ∀ (Φ : ℝ → E3 → E3) (K : E3 → E3) (Ψ : E3 → ℝ) (A a : ℝ → ℝ) (F₀ A₀ Ψ₀ ε : ℝ),
           HasCoreData U Γ B p s I Φ K Ψ A a F₀ A₀ Ψ₀ →
           HasPrimitiveSignature Γ K Ψ 2 ε →
-            ∃ d : BoozerDisk, IsBoozerChart U Γ B p Φ d := sorry
+            ∃ d : BoozerDisk, IsBoozerChart U Γ B p Φ d := by
+  intro U Γ B p s I hF Φ K Ψ A a F₀ A₀ Ψ₀ ε hC hsig
+  obtain ⟨x, X, c, G, P, hm⟩ := Chart.exists_morse_data hF hC hsig
+  exact hm.chart hF hC
 
 /-- The raw disk with its local covering data, from the local construction. -/
 theorem exists_raw_core :

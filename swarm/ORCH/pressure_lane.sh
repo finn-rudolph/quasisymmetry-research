@@ -46,6 +46,7 @@ echo "$sha" > "$s/$id.startsha"
 echo "$wt" > "$s/$id.worktree"
 echo "$cores" > "$s/$id.cores"
 mkdir -p "$wt/lean-pressure/.lake" "$wt/swarm/.state"
+cp "$s/$id.cores" "$wt/swarm/.state/$id.cores"
 # A single empty inode is visible inside each isolated worktree. Full
 # workstation checks lock it while loading the whole project for the audit.
 touch "$s/pressure-check.lock"
@@ -66,7 +67,7 @@ if [[ -d lean-pressure/.lake/build ]]; then
   cp -a --reflink=always lean-pressure/.lake/build "$wt/lean-pressure/.lake/"
 fi
 date +%s > "$s/$id.last"
-export SW_MEM_GB=$mem
+export SW_MEM_GB=$mem SW_CORES=$cores
 unset CLAUDE_THREAD CLAUDE_RESUME_MSG CODEX_THREAD CODEX_RESUME_MSG
 if [[ $model == Astra ]]; then
   export CODEX_MEM_GB=$mem CODEX_HOURS=$hours CODEX_MODEL=gpt-6.3-astra CODEX_EFFORT=xhigh
