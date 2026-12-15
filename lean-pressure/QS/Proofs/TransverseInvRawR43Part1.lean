@@ -40,7 +40,7 @@ theorem Flow.val_R43g1 (h : Flow z) : z.inR43g1 = z.vR43g1 := by
         Jet.inR43g1c1_1, Jet.inR43g1c1_2, Jet.inR43g1c1_3, Jet.inR43g1c2, Jet.inR43g1c2_0,
         Jet.inR43g1c2_1, Jet.inR43g1c2_2, Jet.inR43g1c2_3, Jet.inR43g1c2_4, Jet.inR43g1c3,
         Jet.inR43g1c3_0, Jet.inR43g1c3_1, Jet.inR43g1c3_2]
-      ring
+      try ring
     _ = z.vR43g1 := by
       simp only [h.val_vR43g1c1, h.val_vR43g1c2, h.val_vR43g1c3, Jet.vR43g1, Jet.vR43g1_0,
         Jet.vR43g1_1, Jet.vR43g1_2, Jet.vR43g1_3, Jet.vR43g1_4, Jet.vR43g1_5, Jet.vR43g1_6,
@@ -52,7 +52,7 @@ theorem Flow.val_R43g1 (h : Flow z) : z.inR43g1 = z.vR43g1 := by
         Jet.vR43g1c2_3, Jet.vR43g1c2_4, Jet.vR43g1c2_5, Jet.vR43g1c2_6, Jet.vR43g1c2_7,
         Jet.vR43g1c2_8, Jet.vR43g1c2_9, Jet.vR43g1c3, Jet.vR43g1c3_0, Jet.vR43g1c3_1, Jet.vR43g1c3_2,
         Jet.vR43g1c3_3, Jet.vR43g1c3_4, Jet.vR43g1c3_5]
-      ring
+      try ring
 
 end
 

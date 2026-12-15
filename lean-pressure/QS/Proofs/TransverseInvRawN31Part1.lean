@@ -43,7 +43,7 @@ theorem Flow.val_N31g1 (h : Flow z) : z.inN31g1 = z.vN31g1 := by
         Jet.inN31g1c2_4, Jet.inN31g1c2_5, Jet.inN31g1c2_6, Jet.inN31g1c2_7, Jet.inN31g1c2_8,
         Jet.inN31g1c2_9, Jet.inN31g1c3, Jet.inN31g1c3_0, Jet.inN31g1c3_1, Jet.inN31g1c3_2,
         Jet.inN31g1c3_3, Jet.inN31g1c3_4]
-      ring
+      try ring
     _ = z.vN31g1 := by
       simp only [h.val_vN31g1c1, h.val_vN31g1c2, h.val_vN31g1c3, Jet.vN31g1, Jet.vN31g1_0,
         Jet.vN31g1_1, Jet.vN31g1_2, Jet.vN31g1_3, Jet.vN31g1_4, Jet.vN31g1_5, Jet.vN31g1_6,
@@ -57,7 +57,7 @@ theorem Flow.val_N31g1 (h : Flow z) : z.inN31g1 = z.vN31g1 := by
         Jet.vN31g1c2_8, Jet.vN31g1c2_9, Jet.vN31g1c2_10, Jet.vN31g1c2_11, Jet.vN31g1c3,
         Jet.vN31g1c3_0, Jet.vN31g1c3_1, Jet.vN31g1c3_2, Jet.vN31g1c3_3, Jet.vN31g1c3_4,
         Jet.vN31g1c3_5]
-      ring
+      try ring
 
 end
 

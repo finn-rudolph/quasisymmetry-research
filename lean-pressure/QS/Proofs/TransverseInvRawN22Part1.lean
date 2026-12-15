@@ -45,7 +45,7 @@ theorem Flow.val_N22g1 (h : Flow z) : z.inN22g1 = z.vN22g1 := by
         Jet.inN22g1c2_4, Jet.inN22g1c2_5, Jet.inN22g1c2_6, Jet.inN22g1c2_7, Jet.inN22g1c2_8,
         Jet.inN22g1c2_9, Jet.inN22g1c2_10, Jet.inN22g1c2_11, Jet.inN22g1c2_12, Jet.inN22g1c3,
         Jet.inN22g1c3_0, Jet.inN22g1c3_1, Jet.inN22g1c3_2, Jet.inN22g1c3_3, Jet.inN22g1c3_4]
-      ring
+      try ring
     _ = z.vN22g1 := by
       simp only [h.val_vN22g1c1, h.val_vN22g1c2, h.val_vN22g1c3, Jet.vN22g1, Jet.vN22g1_0,
         Jet.vN22g1_1, Jet.vN22g1_2, Jet.vN22g1_3, Jet.vN22g1_4, Jet.vN22g1_5, Jet.vN22g1_6,
@@ -54,7 +54,7 @@ theorem Flow.val_N22g1 (h : Flow z) : z.inN22g1 = z.vN22g1 := by
         Jet.vN22g1c1_2, Jet.vN22g1c1_3, Jet.vN22g1c1_4, Jet.vN22g1c1_5, Jet.vN22g1c2, Jet.vN22g1c2_0,
         Jet.vN22g1c2_1, Jet.vN22g1c2_2, Jet.vN22g1c2_3, Jet.vN22g1c2_4, Jet.vN22g1c2_5,
         Jet.vN22g1c2_6, Jet.vN22g1c2_7, Jet.vN22g1c3, Jet.vN22g1c3_0, Jet.vN22g1c3_1, Jet.vN22g1c3_2]
-      ring
+      try ring
 
 end
 

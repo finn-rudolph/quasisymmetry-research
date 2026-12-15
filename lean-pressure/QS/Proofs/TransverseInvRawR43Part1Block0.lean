@@ -98,7 +98,7 @@ def Jet.vL02g1R43c2 (z : Jet F) : F :=
 set_option maxHeartbeats 3500000 in -- collect the linear profile terms
 theorem Jet.splitvL02g1R43 (z : Jet F) : z.vL02g1 = z.vL02g1R43c1 + z.vL02g1R43c2 := by
   simp only [Jet.vL02g1, Jet.vL02g1R43c1, Jet.vL02g1R43c2]
-  ring
+  try ring
 
 def Jet.vL03g1R43c1 (z : Jet F) : F :=
     (((16/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * z.T + 6 * z.r * z.X * algebraMap ℝ F (z.c.I) * z.p + (-29/9) * z.r * algebraMap ℝ F (z.c.I) * z.p ^ 2
@@ -118,7 +118,7 @@ def Jet.vL03g1R43c3 (z : Jet F) : F :=
 set_option maxHeartbeats 3500000 in -- collect the linear profile terms
 theorem Jet.splitvL03g1R43 (z : Jet F) : z.vL03g1 = z.vL03g1R43c1 + z.vL03g1R43c2 + z.vL03g1R43c3 := by
   simp only [Jet.vL03g1, Jet.vL03g1R43c1, Jet.vL03g1R43c2, Jet.vL03g1R43c3]
-  ring
+  try ring
 
 def Jet.vL04g1R43c1_0 (z : Jet F) : F :=
     ((((-43/72) * z.K * z.X ^ 3 * algebraMap ℝ F (z.c.I) + (-4/3) * z.K * z.X ^ 2 * algebraMap ℝ F (z.c.I) * z.p + (17/4) * z.K * z.X * algebraMap ℝ F (z.c.I) * z.p ^ 2
@@ -220,7 +220,7 @@ theorem Jet.splitvL04g1R43 (z : Jet F) : z.vL04g1 = z.vL04g1R43c1 + z.vL04g1R43c
     Jet.vL04g1_5, Jet.vL04g1_6, Jet.vL04g1_7, Jet.vL04g1_8, Jet.vL04g1R43c1, Jet.vL04g1R43c1_0,
     Jet.vL04g1R43c1_1, Jet.vL04g1R43c1_2, Jet.vL04g1R43c2, Jet.vL04g1R43c2_0, Jet.vL04g1R43c2_1,
     Jet.vL04g1R43c2_2, Jet.vL04g1R43c2_3, Jet.vL04g1R43c3]
-  ring
+  try ring
 
 def Jet.vL11g1R43c1 (z : Jet F) : F :=
     (-2) * z.r * algebraMap ℝ F (z.c.I) * z.T
@@ -231,7 +231,7 @@ def Jet.vL11g1R43c2 (z : Jet F) : F :=
 set_option maxHeartbeats 3500000 in -- collect the linear profile terms
 theorem Jet.splitvL11g1R43 (z : Jet F) : z.vL11g1 = z.vL11g1R43c1 + z.vL11g1R43c2 := by
   simp only [Jet.vL11g1, Jet.vL11g1R43c1, Jet.vL11g1R43c2]
-  ring
+  try ring
 
 def Jet.vL12g1R43c1 (z : Jet F) : F :=
     ((16 * z.r ^ 3 * algebraMap ℝ F (z.c.I) * z.p + (-18) * z.r ^ 2 * z.X * algebraMap ℝ F (z.c.I) * z.T + (-14) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * z.p * z.T
@@ -256,7 +256,7 @@ def Jet.vL12g1R43c3 (z : Jet F) : F :=
 set_option maxHeartbeats 3500000 in -- collect the linear profile terms
 theorem Jet.splitvL12g1R43 (z : Jet F) : z.vL12g1 = z.vL12g1R43c1 + z.vL12g1R43c2 + z.vL12g1R43c3 := by
   simp only [Jet.vL12g1, Jet.vL12g1R43c1, Jet.vL12g1R43c2, Jet.vL12g1R43c3]
-  ring
+  try ring
 
 def Jet.vL13g1R43c1_0 (z : Jet F) : F :=
     ((((-2/9) * z.K * z.X ^ 4 * algebraMap ℝ F (z.c.I) + (20/9) * z.K * z.X ^ 3 * algebraMap ℝ F (z.c.I) * z.p + (38/9) * z.K * z.X ^ 2 * algebraMap ℝ F (z.c.I) * z.p ^ 2
@@ -407,7 +407,7 @@ theorem Jet.splitvL13g1R43 (z : Jet F) : z.vL13g1 = z.vL13g1R43c1 + z.vL13g1R43c
     Jet.vL13g1R43c1_2, Jet.vL13g1R43c1_3, Jet.vL13g1R43c1_4, Jet.vL13g1R43c2, Jet.vL13g1R43c2_0,
     Jet.vL13g1R43c2_1, Jet.vL13g1R43c2_2, Jet.vL13g1R43c2_3, Jet.vL13g1R43c2_4, Jet.vL13g1R43c2_5,
     Jet.vL13g1R43c3, Jet.vL13g1R43c3_0, Jet.vL13g1R43c3_1, Jet.vL13g1R43c3_2]
-  ring
+  try ring
 
 def Jet.vL21g1R43c1 (z : Jet F) : F :=
     ((((-16) * z.r ^ 4 * algebraMap ℝ F (z.c.I) * z.T + (-18) * z.r ^ 3 * z.X * algebraMap ℝ F (z.c.I) * z.p + 31 * z.r ^ 3 * algebraMap ℝ F (z.c.I) * z.p ^ 2
@@ -437,7 +437,7 @@ set_option maxHeartbeats 3500000 in -- collect the linear profile terms
 theorem Jet.splitvL21g1R43 (z : Jet F) : z.vL21g1 = z.vL21g1R43c1 + z.vL21g1R43c2 + z.vL21g1R43c3 := by
   simp only [Jet.vL21g1, Jet.vL21g1_0, Jet.vL21g1_1, Jet.vL21g1_2, Jet.vL21g1R43c1, Jet.vL21g1R43c2,
     Jet.vL21g1R43c3]
-  ring
+  try ring
 
 def Jet.vL22g1R43c1_0 (z : Jet F) : F :=
     ((((5/2) * z.K * z.X ^ 4 * algebraMap ℝ F (z.c.I) * z.p + (-14) * z.K * z.X ^ 3 * algebraMap ℝ F (z.c.I) * z.p ^ 2 + (-25/2) * z.K * z.X ^ 3 * algebraMap ℝ F (z.c.I) * z.D (z.p)
@@ -713,7 +713,7 @@ theorem Jet.splitvL22g1R43 (z : Jet F) : z.vL22g1 = z.vL22g1R43c1 + z.vL22g1R43c
     Jet.vL22g1R43c2_7, Jet.vL22g1R43c2_8, Jet.vL22g1R43c2_9, Jet.vL22g1R43c2_10, Jet.vL22g1R43c2_11,
     Jet.vL22g1R43c3, Jet.vL22g1R43c3_0, Jet.vL22g1R43c3_1, Jet.vL22g1R43c3_2, Jet.vL22g1R43c3_3,
     Jet.vL22g1R43c3_4]
-  ring
+  try ring
 
 def Jet.vN02g1R43c1 (z : Jet F) : F :=
     z.K * algebraMap ℝ F (z.c.I) * z.T
@@ -724,7 +724,7 @@ def Jet.vN02g1R43c2 (z : Jet F) : F :=
 set_option maxHeartbeats 3500000 in -- collect the linear profile terms
 theorem Jet.splitvN02g1R43 (z : Jet F) : z.vN02g1 = z.vN02g1R43c1 + z.vN02g1R43c2 := by
   simp only [Jet.vN02g1, Jet.vN02g1R43c1, Jet.vN02g1R43c2]
-  ring
+  try ring
 
 def Jet.vN03g1R43c1 (z : Jet F) : F :=
     (((1/2) * z.K ^ 2 * algebraMap ℝ F (z.c.I) * z.p + (2/3) * z.K * z.X ^ 2 * algebraMap ℝ F (z.c.I) * z.p + z.K * z.X * algebraMap ℝ F (z.c.I) * z.p ^ 2
@@ -744,7 +744,7 @@ def Jet.vN03g1R43c3 (z : Jet F) : F :=
 set_option maxHeartbeats 3500000 in -- collect the linear profile terms
 theorem Jet.splitvN03g1R43 (z : Jet F) : z.vN03g1 = z.vN03g1R43c1 + z.vN03g1R43c2 + z.vN03g1R43c3 := by
   simp only [Jet.vN03g1, Jet.vN03g1R43c1, Jet.vN03g1R43c2, Jet.vN03g1R43c3]
-  ring
+  try ring
 
 def Jet.vN04g1R43c1_0 (z : Jet F) : F :=
     ((((-4/9) * z.K ^ 2 * z.X ^ 2 * algebraMap ℝ F (z.c.I) * z.T + (1/2) * z.K ^ 2 * z.X * algebraMap ℝ F (z.c.I) * z.p * z.T + (-1/6) * z.K ^ 2 * z.X * algebraMap ℝ F (z.c.I) * z.D (z.T)
@@ -828,7 +828,7 @@ theorem Jet.splitvN04g1R43 (z : Jet F) : z.vN04g1 = z.vN04g1R43c1 + z.vN04g1R43c
     Jet.vN04g1_5, Jet.vN04g1_6, Jet.vN04g1R43c1, Jet.vN04g1R43c1_0, Jet.vN04g1R43c1_1,
     Jet.vN04g1R43c1_2, Jet.vN04g1R43c2, Jet.vN04g1R43c2_0, Jet.vN04g1R43c2_1, Jet.vN04g1R43c2_2,
     Jet.vN04g1R43c3]
-  ring
+  try ring
 
 def Jet.vN11g1R43c1 (z : Jet F) : F :=
     2 * algebraMap ℝ F (z.c.I) * z.p
@@ -839,7 +839,7 @@ def Jet.vN11g1R43c2 (z : Jet F) : F :=
 set_option maxHeartbeats 3500000 in -- collect the linear profile terms
 theorem Jet.splitvN11g1R43 (z : Jet F) : z.vN11g1 = z.vN11g1R43c1 + z.vN11g1R43c2 := by
   simp only [Jet.vN11g1, Jet.vN11g1R43c1, Jet.vN11g1R43c2]
-  ring
+  try ring
 
 def Jet.vN12g1R43c1 (z : Jet F) : F :=
     ((2 * z.K * algebraMap ℝ F (z.c.I) * z.T + 16 * z.r ^ 2 * algebraMap ℝ F (z.c.I) * z.T + 18 * z.r * z.X * algebraMap ℝ F (z.c.I) * z.p
@@ -859,7 +859,7 @@ def Jet.vN12g1R43c3 (z : Jet F) : F :=
 set_option maxHeartbeats 3500000 in -- collect the linear profile terms
 theorem Jet.splitvN12g1R43 (z : Jet F) : z.vN12g1 = z.vN12g1R43c1 + z.vN12g1R43c2 + z.vN12g1R43c3 := by
   simp only [Jet.vN12g1, Jet.vN12g1R43c1, Jet.vN12g1R43c2, Jet.vN12g1R43c3]
-  ring
+  try ring
 
 def Jet.vN13g1R43c1_0 (z : Jet F) : F :=
     ((((-2/3) * z.K ^ 2 * z.X ^ 3 * algebraMap ℝ F (z.c.I) * z.T + (16/3) * z.K ^ 2 * z.X ^ 2 * algebraMap ℝ F (z.c.I) * z.p * z.T + (-4) * z.K ^ 2 * z.X * algebraMap ℝ F (z.c.I) * z.p ^ 2 * z.T
@@ -983,7 +983,7 @@ theorem Jet.splitvN13g1R43 (z : Jet F) : z.vN13g1 = z.vN13g1R43c1 + z.vN13g1R43c
     Jet.vN13g1R43c1, Jet.vN13g1R43c1_0, Jet.vN13g1R43c1_1, Jet.vN13g1R43c1_2, Jet.vN13g1R43c1_3,
     Jet.vN13g1R43c2, Jet.vN13g1R43c2_0, Jet.vN13g1R43c2_1, Jet.vN13g1R43c2_2, Jet.vN13g1R43c2_3,
     Jet.vN13g1R43c2_4, Jet.vN13g1R43c3]
-  ring
+  try ring
 
 def Jet.vN20g1R43c1 (z : Jet F) : F :=
     (-1) * z.r * algebraMap ℝ F (z.c.I) * z.T
@@ -994,7 +994,7 @@ def Jet.vN20g1R43c2 (z : Jet F) : F :=
 set_option maxHeartbeats 3500000 in -- collect the linear profile terms
 theorem Jet.splitvN20g1R43 (z : Jet F) : z.vN20g1 = z.vN20g1R43c1 + z.vN20g1R43c2 := by
   simp only [Jet.vN20g1, Jet.vN20g1R43c1, Jet.vN20g1R43c2]
-  ring
+  try ring
 
 def Jet.vN21g1R43c1 (z : Jet F) : F :=
     ((((-1) * z.K * z.X * algebraMap ℝ F (z.c.I) * z.T + 2 * z.K * algebraMap ℝ F (z.c.I) * z.p * z.T
@@ -1024,7 +1024,7 @@ def Jet.vN21g1R43c3 (z : Jet F) : F :=
 set_option maxHeartbeats 3500000 in -- collect the linear profile terms
 theorem Jet.splitvN21g1R43 (z : Jet F) : z.vN21g1 = z.vN21g1R43c1 + z.vN21g1R43c2 + z.vN21g1R43c3 := by
   simp only [Jet.vN21g1, Jet.vN21g1R43c1, Jet.vN21g1R43c2, Jet.vN21g1R43c3]
-  ring
+  try ring
 
 def Jet.vW03g1R43c1 (z : Jet F) : F :=
     ((-1/3) * z.K * z.X * algebraMap ℝ F (z.c.I) * z.p + (-5/6) * z.K * algebraMap ℝ F (z.c.I) * z.p ^ 2
@@ -1039,7 +1039,7 @@ def Jet.vW03g1R43c3 (z : Jet F) : F :=
 set_option maxHeartbeats 3500000 in -- collect the linear profile terms
 theorem Jet.splitvW03g1R43 (z : Jet F) : z.vW03g1 = z.vW03g1R43c1 + z.vW03g1R43c2 + z.vW03g1R43c3 := by
   simp only [Jet.vW03g1, Jet.vW03g1R43c1, Jet.vW03g1R43c2, Jet.vW03g1R43c3]
-  ring
+  try ring
 
 def Jet.vW04g1R43c1 (z : Jet F) : F :=
     ((((-1/2) * z.K ^ 2 * algebraMap ℝ F (z.c.I) * z.p * z.T + (2/3) * z.K * z.X ^ 3 * algebraMap ℝ F (z.c.I) * z.T + (3/2) * z.K * z.X ^ 2 * algebraMap ℝ F (z.c.I) * z.p * z.T + (3/4) * z.K * z.X ^ 2 * algebraMap ℝ F (z.c.I) * z.D (z.T)
@@ -1071,7 +1071,7 @@ set_option maxHeartbeats 3500000 in -- collect the linear profile terms
 theorem Jet.splitvW04g1R43 (z : Jet F) : z.vW04g1 = z.vW04g1R43c1 + z.vW04g1R43c2 + z.vW04g1R43c3 := by
   simp only [Jet.vW04g1, Jet.vW04g1_0, Jet.vW04g1_1, Jet.vW04g1_2, Jet.vW04g1R43c1, Jet.vW04g1R43c2,
     Jet.vW04g1R43c3]
-  ring
+  try ring
 
 def Jet.vW12g1R43c1 (z : Jet F) : F :=
     (-2) * z.r * algebraMap ℝ F (z.c.I) * z.p + z.X * algebraMap ℝ F (z.c.I) * z.T + algebraMap ℝ F (z.c.I) * z.p * z.T + (1/2) * algebraMap ℝ F (z.c.I) * z.D (z.T)
@@ -1082,7 +1082,7 @@ def Jet.vW12g1R43c2 (z : Jet F) : F :=
 set_option maxHeartbeats 3500000 in -- collect the linear profile terms
 theorem Jet.splitvW12g1R43 (z : Jet F) : z.vW12g1 = z.vW12g1R43c1 + z.vW12g1R43c2 := by
   simp only [Jet.vW12g1, Jet.vW12g1R43c1, Jet.vW12g1R43c2]
-  ring
+  try ring
 
 def Jet.vW21g1R43c1 (z : Jet F) : F :=
     (2 * z.r ^ 2 * algebraMap ℝ F (z.c.I) * z.T + z.r * z.X * algebraMap ℝ F (z.c.I) * z.p + (-11/6) * z.r * algebraMap ℝ F (z.c.I) * z.p ^ 2
@@ -1098,7 +1098,7 @@ def Jet.vW21g1R43c3 (z : Jet F) : F :=
 set_option maxHeartbeats 3500000 in -- collect the linear profile terms
 theorem Jet.splitvW21g1R43 (z : Jet F) : z.vW21g1 = z.vW21g1R43c1 + z.vW21g1R43c2 + z.vW21g1R43c3 := by
   simp only [Jet.vW21g1, Jet.vW21g1R43c1, Jet.vW21g1R43c2, Jet.vW21g1R43c3]
-  ring
+  try ring
 
 def Jet.vf2g1R43c1 (z : Jet F) : F :=
     z.r ^ 2 * algebraMap ℝ F (z.c.I) * z.p
@@ -1112,7 +1112,7 @@ def Jet.vf2g1R43c3 (z : Jet F) : F :=
 set_option maxHeartbeats 3500000 in -- collect the linear profile terms
 theorem Jet.splitvf2g1R43 (z : Jet F) : z.vf2g1 = z.vf2g1R43c1 + z.vf2g1R43c2 + z.vf2g1R43c3 := by
   simp only [Jet.vf2g1, Jet.vf2g1R43c1, Jet.vf2g1R43c2, Jet.vf2g1R43c3]
-  ring
+  try ring
 
 def Jet.vR43g1_0 (z : Jet F) : F :=
     ((((2/3) * z.K ^ 2 * z.X ^ 5 * algebraMap ℝ F (z.c.I) + (1/3) * z.K ^ 2 * z.X ^ 5 * algebraMap ℝ F (z.c.P) + (-4/3) * z.K ^ 2 * z.X ^ 5 * algebraMap ℝ F (z.c.e) * z.T

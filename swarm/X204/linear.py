@@ -31,7 +31,7 @@ def solve(k,j,r,u,p,ps,alt,tags,answer,cofactor):
         t+=f'''set_option maxHeartbeats 3500000 in -- collect the linear profile terms
 theorem Jet.split{tag}{k} (z : Jet F) : z.{tag} = {rhs} := by
 '''
-        t+=simp(unfold(tag)+sum((unfold(n) for n in ls[tag].values()),[]))+'  ring\n\n'
+        t+=simp(unfold(tag)+sum((unfold(n) for n in ls[tag].values()),[]))+'  try ring\n\n'
     new={v:i for l in ls.values() for i,v in l.items()}
     fresh=[n for n in new if n not in tags]
     b=Ring(u.names+fresh+['D'+n for n in fresh])
@@ -70,7 +70,7 @@ theorem Flow.val_{k}g1 (h : Flow z) : z.{lhs} = z.{name} := by
   calc
     z.{lhs} = {balanced(['z.'+lhs+'c'+str(i) for i in inp])} := by
 '''
-    t+=simp(unfold(lhs)+rew+['h.der.add']+sum((unfold(lhs+'c'+str(i)) for i in inp),[]),indent=6)+'      ring\n'
+    t+=simp(unfold(lhs)+rew+['h.der.add']+sum((unfold(lhs+'c'+str(i)) for i in inp),[]),indent=6)+'      try ring\n'
     t+='    _ = z.'+name+' := by\n'
-    t+=simp(['h.val_'+name+'c'+str(i) for i in inp]+unfold(name)+sum((unfold(name+'c'+str(i)) for i in inp),[]),indent=6)+'      ring\n\n'
+    t+=simp(['h.val_'+name+'c'+str(i) for i in inp]+unfold(name)+sum((unfold(name+'c'+str(i)) for i in inp),[]),indent=6)+'      try ring\n\n'
     return t
