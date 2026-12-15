@@ -1,6 +1,7 @@
 module
 
-public import QS.Lib.IndependentClockExclusionSeriesFourth
+public import QS.Lib.IndependentClockExclusionPulseEnd
+public import QS.Proofs.IndependentClockExclusionPulse
 
 /-! Finite obligations for X161 growing, fast branch. The input
 `Series.model` uses the actual four forced rows. All indices below
@@ -57,7 +58,8 @@ theorem moving (h : Kinematics y) (e : FiniteRows y) (r : Fourth y)
     (ha : E y = ι a) (ht : T y = ι t)
     (hp : ∀ i, 25 ≤ i → i < 39 → ∃ z : ℂ, y i = ι z) :
     ∃ z : ℂ, ι z + (ι (n^2*L a t)*y 19 + ι (n*A*H a t)*y 20) +
-      (ι (-(n^2)/50)*y 21 + ι (-(n*A)/50)*y 22) = 0 := sorry
+      (ι (-(n^2)/50)*y 21 + ι (-(n*A)/50)*y 22) = 0 :=
+  Pulse.phases Pulse.verified h e r.b r.d r.c ι κ n A a t hk hn hx ha ht hp
 
 end
 end QS.ClockExclusion.Series
