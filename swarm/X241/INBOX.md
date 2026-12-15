@@ -7,3 +7,19 @@ without reattempting the large reductions locally. Save exact commands
 and sources, and return PAUSED when only cluster-dependent steps remain.
 The request is in the main job register. No further job entry needed
 for these two checks.
+
+## 2026-12-15 13:16 EST · Cached checks per the user
+
+This supersedes the brief and generic proof-lane end check. Use the
+standard cached Lake build for the affected modules and relevant tests.
+Check the axioms of the affected roots and report targets, results and
+any remaining dependencies. No lane-wide check.sh or comparator. If
+already in flight, let it finish. ORCH will run the full incremental
+check once on the combined revision before merging. The comparator is
+only for the final release.
+
+The user dropped the 64 GB guideline. A few hundred GB per cluster job
+is fine. Defer large builds to the cluster. Avoid engineering for the
+local cap. For new bulky calculations use a named mathematical lemma in
+Proofs, generated data in QS/Data/ and the generator in gen/. Make the
+identity and its use easy to trace. No reorganization of existing work.
