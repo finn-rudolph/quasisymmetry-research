@@ -1,4 +1,4 @@
-STATUS 21:12 | now: queued for full pressure audit | since last: row4_reduced and reduced_rows proved, axiom checks clean | next: verify final closure report and finish
+STATUS 22:03 | now: done, pressure check PASS | since last: 14 has only formal_moving_arc open, all three assigned proofs clean | next: orchestrator integration
 Worktree X190, 4 GB, cores 4-5, deadline 01:38 EST Dec 15. No inbox file at first update.
 Checked with LEAN_NUM_THREADS=1 SW_MEM_GB=4 swarm/sw lean-pressure X190 lake lean scratch/X190.lean.
 RankMixedLowSlice originally imported RankSliceJets. Moved the declarations preceding row_jets unchanged to
@@ -19,3 +19,8 @@ expressions. Collect R42 first in symbols for the coefficients and their derivat
 high part. The 500-term result is elaborated as 20 blocks of 25 to fit.
 The sandbox blocks the index write in swarm/sw sync X190. Commit named files directly, then sync and
 verify a clean worktree.
+
+22:03 EST, no inbox. Full pressure check passed with 16,169 declarations audited, including all
+three assigned lemmas. The only unfinished dependency of 14 is formal_moving_arc. The check reached
+the 4 GiB scope limit without an OOM kill. See check.txt and result.md. The scratch reproduction of
+M245's slice helper also matches. All X190 runs finished.
