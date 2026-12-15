@@ -1,8 +1,8 @@
-# Lean proof lane M258 · The two remaining Frenet identities
+# Lean proof lane X187 · The two remaining Frenet identities
 
 Read `rules/lean/PROOF_LANE.md`, [the pressure guide](../../lean-pressure/README.md)
 and `lean/README.md` for conventions. Work in `lean-pressure/` through
-`swarm/sw lean-pressure M258`. Keep the vacuum project intact.
+`swarm/sw lean-pressure X187`. Keep the vacuum project intact.
 
 ## Assignment
 
@@ -22,5 +22,5 @@ Check the final axiom list of 32.
 All small proofs within the assignment are allowed. Leave every frozen
 module and the work of other lanes untouched. State precisely what each
 remaining open lemma needs and how it is used. Report any mathematical
-issue promptly. Run `swarm/sw lean-pressure M258 check.sh`, commit named
-files and use `swarm/sw sync M258` for the lane files.
+issue promptly. Run `swarm/sw lean-pressure X187 check.sh`, commit named
+files and use `swarm/sw sync X187` for the lane files.
