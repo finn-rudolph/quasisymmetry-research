@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 
 /-! Indicial equations in the two axial variations and the two
 polarized amplitudes. L is the logarithmic index of the first

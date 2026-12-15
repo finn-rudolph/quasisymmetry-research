@@ -54,7 +54,7 @@ theorem slot (i : ℕ) (hi : i < 39) :
       else if i < 19 then y/u.k else if i < 21 then y/u.K else if i < 23 then y/(u.K*u.k)
       else if i < 25 then y/(u.k^4*u.k) else y
     split_ifs <;> simp [Slice.scale,mid,K,zpow_neg,div_eq_mul_inv] <;>
-      first | rfl | ring | field_simp [u.nk]
+      ring_nf
     all_goals simp
   rw [scaled]
   by_cases ht : i = 23 ∨ i = 24

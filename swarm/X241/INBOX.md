@@ -64,3 +64,23 @@ Job 33141842 submitted for reverse, 0ab2a7f. All four requests submitted. Keep m
 ## 2026-12-15 14:40 EST · URGENT: X241/third failed
 
 Job 33138838, revision 98c73e7. Kernel application type mismatch for testN = true, third_leading, line 14. No resource failure. No complaint at third_growth, no successful module or axiom check. Read swarm/X241/scratch/third-33138838.txt. Please investigate immediately, distinguish a packing or sign issue from a mathematical GAP. Flag any effect on other proofs or jobs. Ask for a targeted rerun at a revised commit including the precise command. No local memory work. Prioritize diagnosis over new work.
+
+## 2026-12-15 14:44 EST · Cluster submission
+
+Job 33142566 submitted on revision dd89b11, using the previous dependency cache.
+
+## 2026-12-15 14:46 EST · X241/waves 33138839
+
+e373088 passed Full.leadingN and Rates.Coupled.verified with only the three standard axioms. Stripped log, status and accounting in swarm/X241/scratch/waves-33138839.txt.
+
+## 2026-12-15 14:50 EST · X241/third2 33142566
+
+dd89b11 passed both third_growth and third_leading. The corrected kernel check uses only standard axioms. Stripped log, status and accounting in swarm/X241/scratch/third2-33142566.txt.
+
+## 2026-12-15 14:51 EST · Publication priorities
+
+User clarification, 15 Dec 14:49. Choose the simplest version that passes. Optimize only when a real obstacle appears. Direct checks that need more than the local share go to the cluster before any further subdivision. Keep existing work intact. Prefer short named applications and separate bulky data. Follow lean-pressure/README.md in 904e7e4 for targeted cached checks without an interim comparator or package audit.
+
+## 2026-12-15 14:55 EST · X241/reverse 33141842
+
+0ab2a7f passed Stationary.Reverse.verified with only standard axioms. Stripped log, status and accounting in swarm/X241/scratch/reverse-33141842.txt.

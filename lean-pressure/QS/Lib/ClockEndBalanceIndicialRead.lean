@@ -86,6 +86,8 @@ theorem system : System (w.index u.k) s (t^2) (w.index f.e) a b x v := by
   have hc := h.read (m := 0) (r := 0) checkedC h.valid (by rw [z.c_zero,Slice.scale,zero_mul]; exact h₀)
   have hn : Slice.Lift.n.val Y = u.n := rfl
   have ht : T.val Y = t := rfl
+  change goalQ.val Y = 36*0 at hq
+  change goalC.val Y = 36*0 at hc
   have eq : q.val Y = 0 := by
     simpa [goalQ,Form.prod,Form.val,Form.sq,hn,u.nn] using hq
   have ec : col.val Y = 0 := by
@@ -114,6 +116,7 @@ theorem residual (hs : s = 1) {d : ℂ} (hd : AtValue w (Coupled.lowerM u/f.e) d
     rw [Point.masked_value _ _ Coupled.M_no,show (2:ℤ) = ((2:ℕ):ℤ) from rfl,Cap.scaled_nat]
     exact f.lift hd
   have hm := h.read checkedM (h.plus hs) hl
+  change goalM.val Y = 36*d at hm
   have hp : pivot.val Y = 0 := by
     rw [← he]
     simp only [pivot,elim,Form.prod,Form.sum,Form.val,Form.sq,neg,g,
