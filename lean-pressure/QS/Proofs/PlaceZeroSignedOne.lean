@@ -49,12 +49,22 @@ theorem exceptional_of_edge
   obtain ⟨A, hA⟩ := h.residue hv (le_of_not_gt <| fun hh => (ord_ne_of_pole hh) hz)
   have hnA : A ≠ 0 := by
     rintro rfl
-    exact ((ord_pos hn).mpr (limit_zero.mp hA)).ne hz
+    exact ((ord_pos hn).mpr (limit_zero.mp hA)).ne' hz
   refine ⟨A,hj,?_,hb,hi,ha,hnA,?_,hA,hq⟩
   · simpa only [neg_mul, neg_neg] using c.speed
   · have hh := ht.mul hA hv
     convert hh using 1
     field_simp [c.hR]
+
+theorem pos_poly {P : CPoly} (hz : eval (inputs h u J t R q) (moved 1 P) = 0) :
+    eval (inputs h u J t R q) (poly 1 P) = 0 := by
+  rw [poly, ite_eq_left rfl]
+  exact hz
+
+theorem neg_poly {P : CPoly} (hb : u 26 = 0) (hi : u 35 = 0)
+    (hz : eval (inputs h u J t R q) (moved (-1) P) = 0) :
+    eval (inputs h u J t R q) (poly (-1) P) = 0 := by
+  rw [poly, ite_eq_right (by decide), cut_inputs hb hi, hz]
 
 theorem one_sided (m : Motion h (u 2) x p Y) (hn : u 2 * u 3 = 1)
     (hr : Raw (jet h x p Y u)) (hv : IsPlace v) (hk : v k < 1)
@@ -91,9 +101,9 @@ theorem one_sided (m : Motion h (u 2) x p Y) (hn : u 2 * u 3 = 1)
     obtain ⟨T,hT⟩ := h.residue hv (m.shift_reg hv hk hj hx hu (hq.trans (sq_zero hk).le)).1
     exact positive_end hn hj (by simpa using c : Edge h v R q ((1 : ℤ) * (J * u 2) : ℂ) (ord v R⁻¹ / ord v k))
       (T := T) (t := t) (by simpa [idx, t] using hT)
-      (moved_zero m.nk hn hj ht he h2 sign_Q ok_plus_q hr.1)
-      (moved_zero m.nk hn hj ht he h2 sign_C32 ok_plus_c hr.2.1)
-      (moved_zero m.nk hn hj ht he h2 sign_Q3 ok_plus_h hr.2.2)
+      (pos_poly (P := rowQ) (moved_zero (P := rowQ) (e := 1) m.nk hn hj ht he h2 sign_Q ok_plus_q hr.1))
+      (pos_poly (P := rowC32) (moved_zero (P := rowC32) (e := 1) m.nk hn hj ht he h2 sign_C32 ok_plus_c hr.2.1))
+      (pos_poly (P := rowQ3) (moved_zero (P := rowQ3) (e := 1) m.nk hn hj ht he h2 sign_Q3 ok_plus_h hr.2.2))
   rw [heq, ← neg_mul] at hx
   let t := x - algebraMap ℂ F (-J * u 2) / k ^ 2
   have ht : t = x - ((-1 : ℤ) : F) * algebraMap ℂ F (J * u 2) / k ^ 2 := by
@@ -108,8 +118,7 @@ theorem one_sided (m : Motion h (u 2) x p Y) (hn : u 2 * u 3 = 1)
   have hH := moved_zero m.nk hn hj ht he h2 sign_Q3 ok_minus_h hr.2.2
   obtain ⟨hb,hi⟩ := realK (first_test hn hj c' hT₁ hQ hC)
   obtain ⟨ha,hA,hZ⟩ := negative_end hn hj c' hT₁ hT'
-    ((cut_inputs hb hi _).trans hQ) ((cut_inputs hb hi _).trans hC)
-    ((cut_inputs hb hi _).trans hH)
+    (neg_poly hb hi hQ) (neg_poly hb hi hC) (neg_poly hb hi hH)
   rw [ha] at c hT'
   norm_num at hT'
   rw [hT'] at hT

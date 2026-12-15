@@ -58,7 +58,7 @@ theorem positive_end
     False := by
   have ho := order_four hn hj c ht open_plus_q open_plus_c hq hc
   obtain ⟨Z, _, chart⟩ := c.boundary u J 4 ht ho
-  norm_num only [Nat.cast_ofNat] at chart
+  simp only [Nat.cast_ofNat] at chart
   have E := four_test plus_q hn hj chart c.interval hq
   have F' := four_test plus_c hn hj chart c.interval hc
   have G := four_test plus_h hn hj chart c.interval hh
@@ -79,7 +79,7 @@ theorem negative_end
     a = 1 ∧ strength u = 0 ∧ HasLimit v ((k ^ 4)⁻¹ * q) (-J * u 3 / 168) := by
   have ho := order_four hn hj c ht open_minus_q open_minus_c hq hc
   obtain ⟨Z, hz, chart⟩ := c.boundary u J 4 ht ho
-  norm_num only [Nat.cast_ofNat] at chart
+  simp only [Nat.cast_ofNat] at chart
   have E := four_test minus_q hn hj chart c.interval hq
   have F' := four_test minus_c hn hj chart c.interval hc
   have G := four_test minus_h hn hj chart c.interval hh
