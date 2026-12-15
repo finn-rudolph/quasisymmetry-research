@@ -402,7 +402,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X196 (39), X197 (34) and X198 (19). All Astra xhigh.
 
 - X191 finished proof of 18 at 9a5a6ec with M254's saved progress.
-  No GAP or open lemma. Integrate and replay RadialTransport.
+  Combined at d81810b, checking in job 33120000. Replay RadialTransport.
 
 ## Round 23
 

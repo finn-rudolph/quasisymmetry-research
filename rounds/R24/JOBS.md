@@ -183,3 +183,4 @@ report).
 | 12-14 19:54 | ORCH/checkM253 | SUB | 33116500 | 5264ac0, eight cores and 32 GiB on mit_preemptable, 1 h. |
 | 12-14 20:09 | ORCH/checkM253 | OUT | 33116500 | COMPLETED (exit 0:0) on mit_preemptable, node1462, 8 cores, 32G; start 12-14 19:56, end 12-14 20:06, elapsed 635 s (limit 01:00:00); no restart; batch step peak 6.6 GB. No gen_solve output in the log; it ends: `Integrated check M253 5264ac0f8069e6773f1a0b967e5c50903ab4dbf2 passed.`; shell_job rc=0. Logs `rounds/R24/cluster_out/ORCH_checkM253/checkM253_33116500.txt`. Reconstruction now needs jet_velocity. Only fixed and high modes remain in 34. |
 | 12-14 20:35 | ORCH/checkX191 | REQ | - | Check the first Astra handoff and the complete radial transport proof for 18 at d81810b. |
+| 12-14 20:35 | ORCH/checkX191 | SUB | 33120000 | d81810b, eight cores and 32 GiB on mit_preemptable, 1 h. |
