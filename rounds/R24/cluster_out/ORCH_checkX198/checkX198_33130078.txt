@@ -1,0 +1,161 @@
+cluster_out.py copy of job 33130078 (request ORCH/checkX198), 12-14 23:03 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33130078|ORCH-checkX198|mit_preemptable|COMPLETED|0:0|00:06:12|00:45:00|2026-12-14T22:56:08|2026-12-14T23:02:20|0|node1363|8|32G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/ORCH/checkX198/slurm-%j.out
+33130078.batch|batch||COMPLETED|0:0|00:06:12||2026-12-14T22:56:08|2026-12-14T23:02:20||node1363|8||9744300K||
+33130078.extern|extern||COMPLETED|0:0|00:06:12||2026-12-14T22:56:08|2026-12-14T23:02:20||node1363|8||||
+
+== Slurm log slurm-33130078.out (10393 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/ORCH/checkX198/slurm-33130078.out
+host node1363 job 33130078 restart 0 start 2026-12-14T22:56:11-05:00 checkout 400051aa1: swarm/ORCH/cluster/pressure_merged.sh X198 d3be3045bfd5c75718e6f31b364256ac3856e854
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+Integrated check X198 d3be3045bfd5c75718e6f31b364256ac3856e854, attempt run-33130078-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 8 threads, address limit (KiB) unlimited
+== lean/check.sh in project/lean-pressure
+
+== 1. register and hashes
+  174 rows, 136 frozen; 1007 project files
+
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 38
+    QS/Lib/RankDiskPhysical.lean:43
+    QS/Proofs/ActiveClockField.lean:5
+    QS/Proofs/ActiveClockField_witness.lean:5
+    QS/Proofs/BinormalMixedRigidity_witness.lean:5
+    QS/Proofs/BinormalSliceRigidity_witness.lean:5
+    QS/Proofs/ClockCurveExclusion.lean:5
+    QS/Proofs/ClockCurveExclusion_witness.lean:5
+    QS/Proofs/CubicFirstExclusion.lean:5
+    QS/Proofs/CubicFirstExclusion_witness.lean:5
+    QS/Proofs/DefiniteBoozerDisk_witness.lean:5
+    QS/Proofs/DefiniteCircle.lean:5
+    QS/Proofs/DefiniteCircle_witness.lean:5
+    QS/Proofs/IndependentClockDimension.lean:5
+    QS/Proofs/IndependentClockDimension_witness.lean:5
+    QS/Proofs/IndependentClockExclusion.lean:5
+    QS/Proofs/IndependentClockExclusion_witness.lean:5
+    QS/Proofs/ParticularAlgebraicity.lean:5
+    QS/Proofs/ParticularAlgebraicity_witness.lean:5
+    QS/Proofs/ParticularConics_witness.lean:5
+    QS/Proofs/ParticularPlaces.lean:5
+    QS/Proofs/ParticularPlaces_witness.lean:5
+    QS/Proofs/PressureP6Rigidity.lean:5
+    QS/Proofs/PressureP6Rigidity_witness.lean:5
+    QS/Proofs/PressureRows_witness.lean:5
+    QS/Proofs/QuarticRigidity.lean:5
+    QS/Proofs/QuarticRigidity_witness.lean:5
+    QS/Proofs/RadialTransport_witness.lean:5
+    QS/Proofs/RankMixedRows.lean:104
+    QS/Proofs/RankOneCircle_witness.lean:5
+    QS/Proofs/RankOneDisk_witness.lean:5
+    QS/Proofs/RankSliceForcing.lean:51
+    QS/Proofs/RankSlicePhysical.lean:96
+    QS/Proofs/RankTransverseOpen.lean:28
+    QS/Proofs/RankTransverseOpen.lean:32
+    QS/Proofs/TransverseKernelRigidity_witness.lean:5
+    QS/Proofs/ZeroHessianRotation.lean:5
+    QS/Proofs/ZeroJoinEstimates.lean:69
+    QS/Proofs/ZeroJoinEstimates.lean:94
+
+== 4. axioms (every declaration outside QS/Tests/)
+  19829 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+
+== status of the statements (X.proof)
+  QS.ActiveClockField.proof                frozen   sorry: QS.ActiveClockField
+  QS.ActiveClockField_witness.proof        frozen   sorry: QS.ActiveClockField_witness
+  QS.AngularDefect.proof                   frozen   proved
+  QS.AngularDefect_witness.proof           frozen   proved
+  QS.AngularRigidity.proof                 frozen   sorry: QS.DefiniteCircle, QS.RankDisk.exists_gauged_disk, QS.RankMixed.formal_moving_arc, QS.RankSlice.drift_arc_S_const, QS.RankSlice.slice_vanishes, QS.RankTransverse.constantInvariants, QS.RankTransverse.movingInvariants, QS.ZeroHessianRotation, QS.zeroJoin_fixed_mode, QS.zeroJoin_high_modes
+  QS.AngularRigidity_witness_resonant.proof frozen   proved
+  QS.AngularRigidity_witness_varying.proof frozen   proved
+  QS.AxialStrength.proof                   frozen   proved
+  QS.AxialStrength_witness.proof           frozen   proved
+  QS.BinormalKernelRotation.proof          frozen   proved
+  QS.BinormalKernelRotation_witness.proof  frozen   proved
+  QS.BinormalMixedRigidity.proof           frozen   sorry: QS.RankMixed.formal_moving_arc
+  QS.BinormalMixedRigidity_witness.proof   frozen   sorry: QS.BinormalMixedRigidity_witness
+  QS.BinormalSliceRigidity.proof           frozen   sorry: QS.RankDisk.exists_gauged_disk, QS.RankSlice.drift_arc_S_const, QS.RankSlice.slice_vanishes
+  QS.BinormalSliceRigidity_witness.proof   frozen   sorry: QS.BinormalSliceRigidity_witness
+  QS.BinormalTraceRotation.proof           frozen   proved
+  QS.BinormalTraceRotation_witness.proof   frozen   proved
+  QS.CircleRotation.proof                  frozen   sorry: QS.ZeroHessianRotation
+  QS.CircleRotation_witness.proof          frozen   proved
+  QS.ClockCurveExclusion.proof             frozen   sorry: QS.ClockCurveExclusion
+  QS.ClockCurveExclusion_witness.proof     frozen   sorry: QS.ClockCurveExclusion_witness
+  QS.ClosedFrenetCircle.proof              frozen   proved
+  QS.ClosedFrenetCircle_witness.proof      frozen   proved
+  QS.CoreActionExtension.proof             frozen   proved
+  QS.CoreActionExtension_witness.proof     frozen   proved
+  QS.CubicFirstExclusion.proof             frozen   sorry: QS.CubicFirstExclusion
+  QS.CubicFirstExclusion_witness.proof     frozen   sorry: QS.CubicFirstExclusion_witness
+  QS.DefiniteBoozerDisk.proof              frozen   proved
+  QS.DefiniteBoozerDisk_witness.proof      frozen   sorry: QS.DefiniteBoozerDisk_witness
+  QS.DefiniteCircle.proof                  frozen   sorry: QS.DefiniteCircle
+  QS.DefiniteCircle_witness.proof          frozen   sorry: QS.DefiniteCircle_witness
+  QS.ForceFreeProfile.proof                frozen   sorry: QS.DefiniteCircle, QS.RankDisk.exists_gauged_disk, QS.RankMixed.formal_moving_arc, QS.RankSlice.drift_arc_S_const, QS.RankSlice.slice_vanishes, QS.RankTransverse.constantInvariants, QS.RankTransverse.movingInvariants, QS.ZeroHessianRotation, QS.zeroJoin_fixed_mode, QS.zeroJoin_high_modes
+  QS.ForceFreeProfile_witness.proof        frozen   proved
+  QS.FormalRotation.proof                  frozen   proved
+  QS.FormalRotation_witness.proof          frozen   proved
+  QS.IndependentClockDimension.proof       frozen   sorry: QS.IndependentClockDimension
+  QS.IndependentClockDimension_witness.proof frozen   sorry: QS.IndependentClockDimension_witness
+  QS.IndependentClockExclusion.proof       frozen   sorry: QS.IndependentClockExclusion
+  QS.IndependentClockExclusion_witness.proof frozen   sorry: QS.IndependentClockExclusion_witness
+  QS.JointBoozerAtlas.proof                frozen   proved
+  QS.JointBoozerAtlas_witness.proof        frozen   proved
+  QS.MagneticTimeAnalytic.proof            frozen   proved
+  QS.MagneticTimeAnalytic_witness.proof    frozen   proved
+  QS.NonzeroPairingJoin.proof              frozen   proved
+  QS.NonzeroPairingJoin_witness.proof      frozen   proved
+  QS.ParticularAlgebraicity.proof          frozen   sorry: QS.ParticularAlgebraicity
+  QS.ParticularAlgebraicity_witness.proof  frozen   sorry: QS.ParticularAlgebraicity_witness
+  QS.ParticularConics.proof                frozen   sorry: QS.ParticularAlgebraicity, QS.ParticularPlaces
+  QS.ParticularConics_witness.proof        frozen   sorry: QS.ParticularConics_witness
+  QS.ParticularPlaces.proof                frozen   sorry: QS.ParticularPlaces
+  QS.ParticularPlaces_witness.proof        frozen   sorry: QS.ParticularPlaces_witness
+  QS.PeriodicMomentRigidity.proof          frozen   proved
+  QS.PeriodicMomentRigidity_witness.proof  frozen   proved
+  QS.PreferredHelicity.proof               frozen   proved
+  QS.PressureP6Rigidity.proof              frozen   sorry: QS.PressureP6Rigidity
+  QS.PressureP6Rigidity_witness.proof      frozen   sorry: QS.PressureP6Rigidity_witness
+  QS.PressureRigidity.proof                frozen   sorry: QS.DefiniteCircle, QS.RankDisk.exists_gauged_disk, QS.RankMixed.formal_moving_arc, QS.RankSlice.drift_arc_S_const, QS.RankSlice.slice_vanishes, QS.RankTransverse.constantInvariants, QS.RankTransverse.movingInvariants, QS.ZeroHessianRotation, QS.zeroJoin_fixed_mode, QS.zeroJoin_high_modes
+  QS.PressureRows.proof                    frozen   proved
+  QS.PressureRows_witness.proof            frozen   sorry: QS.PressureRows_witness
+  QS.PrimitiveRanks.proof                  frozen   proved
+  QS.PrimitiveRanks_witness.proof          frozen   proved
+  QS.PropagateRotation.proof               frozen   sorry: QS.zeroJoin_fixed_mode, QS.zeroJoin_high_modes
+  QS.PropagateRotation_witness.proof       frozen   proved
+  QS.QuarticRigidity.proof                 frozen   sorry: QS.QuarticRigidity
+  QS.QuarticRigidity_witness.proof         frozen   sorry: QS.QuarticRigidity_witness
+  QS.RadialTransport.proof                 frozen   proved
+  QS.RadialTransport_witness.proof         frozen   sorry: QS.RadialTransport_witness
+  QS.RankOneCircle.proof                   frozen   sorry: QS.RankDisk.exists_gauged_disk, QS.RankMixed.formal_moving_arc, QS.RankSlice.drift_arc_S_const, QS.RankSlice.slice_vanishes, QS.RankTransverse.constantInvariants, QS.RankTransverse.movingInvariants
+  QS.RankOneCircle_witness.proof           frozen   sorry: QS.RankOneCircle_witness
+  QS.RankOneDisk.proof                     frozen   sorry: QS.RankDisk.exists_gauged_disk
+  QS.RankOneDisk_witness.proof             frozen   sorry: QS.RankOneDisk_witness
+  QS.RegularAngularAction.proof            frozen   proved
+  QS.RegularAngularAction_witness.proof    frozen   proved
+  QS.ResonantAzimuthal.proof               frozen   proved
+  QS.ResonantAzimuthal_witness.proof       frozen   proved
+  QS.SingularDefectBounds.proof            frozen   proved
+  QS.SingularDefectBounds_witness.proof    frozen   proved
+  QS.TransverseKernelRigidity.proof        frozen   sorry: QS.RankTransverse.constantInvariants, QS.RankTransverse.movingInvariants
+  QS.TransverseKernelRigidity_witness.proof frozen   sorry: QS.TransverseKernelRigidity_witness
+  QS.ZeroHessianCircle.proof               frozen   proved
+  QS.ZeroHessianCircle_witness.proof       frozen   proved
+  QS.ZeroHessianMoments.proof              frozen   proved
+  QS.ZeroHessianMoments_witness.proof      frozen   proved
+  QS.ZeroHessianRotation.proof             frozen   sorry: QS.ZeroHessianRotation
+  QS.ZeroHessianRotation_witness.proof     frozen   proved
+  QS.ZeroHessianRotation_witness_quartic.proof frozen   proved
+  QS.ZeroPairingJoin.proof                 frozen   sorry: QS.zeroJoin_fixed_mode, QS.zeroJoin_high_modes
+  QS.ZeroPairingJoin_witness.proof         frozen   proved
+
+== result
+  PASS
+check wall 329.76 s, user 299.36 s, system 39.76 s, largest process RSS 5160892 KiB
+Integrated check X198 d3be3045bfd5c75718e6f31b364256ac3856e854 passed.
+rc=0 end 2026-12-14T23:02:20-05:00
