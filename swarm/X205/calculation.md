@@ -1,7 +1,9 @@
 # Direct slice calculation for X157 §§2–3
 
-This is my alternative to moving a reference curve by a rigid motion. Work in
-the original chart (l,x,t), with D, T denoting l and t derivatives. Write
+The Lean proof starts at [SliceDriftClose](../../lean-pressure/QS/Proofs/SliceDriftClose.lean).
+It uses the residuals of the travelling wave to avoid constructing the motion
+of a reference curve. Work in the original chart (l,x,t), with D, T denoting l
+and t derivatives. Write
 
     b=H_x, u=H_t, h=H_xx, F=(1+x)², λ=-tΛ, ∂=∂x-λD,
     V=DX, Q=DV, P=∂X, B=TX, W=gV-uP+bB, g=q-λu,
@@ -16,8 +18,13 @@ Area ensures w>0. I=Λ(0), P₀=p_H(0). Exact chart identities include
 
 Read equalities initially modulo errors on x=0 that, together with their T
 derivative, are O(δ), including any fixed number of D derivatives. Here
-δ²=H²+b²+u²+(Tb)²+(Tu)². Thus x=H=b=u=ρ=0, a=g=1, ∂g=0, a_H=-2I-P₀,
-2Λ+tΛ_t=2I by force. The bounds on ρ are available in IsStrengthDisk.
+δ²=H²+b²+u²+(Tb)²+(Tu)². Thus x=H=b=u=0, a=g=1, ∂g=0, a_H=-2I-P₀,
+2Λ+tΛ_t=2I by force. These rules are implemented by the two ideals in
+[SliceDriftIdeal](../../lean-pressure/QS/Proofs/SliceDriftIdeal.lean).
+Multiplication by any smooth chart function preserves the estimates by
+compactness on a period. The D-stable part is the intersection of all
+finite prolongations by D. We retain one T derivative by taking one more
+prolongation by T. No derivatives in x may be taken after reduction.
 We have W=V, V²=1, V·P=V·B=0, det(P,B,V)=1. The ∂ derivative of the norm
 gives V·DP=-1, hence Q·P=1. Also Q·B=0. Thus Q=B×V and B=V×Q,
 
@@ -29,7 +36,10 @@ Subtract the T derivative of F W·P from the ∂ derivative of F W·B. This give
     Ds+h-2s Tb+(s²+n²)Tu+2ny=0.                       (1)
 
 From now on work modulo O(δ) with any fixed number of D derivatives, dropping
-Tb,Tu. Apply T to the stronger identities above. Write
+Tb,Tu. At this level ρ also vanishes. Only the order-zero relative bound is
+needed, since qDρ=uρ_x−bρ_t by transport and q−1 already belongs to the
+D-stable ideal. The terms in ρ in (1) canceled or had a factor of b or u.
+Apply T to the stronger identities above. Write
 
     p=-Dτ-2zτ, q₁=Dz+z²-τ²,
     TQ=D²B=wτV+pQ+q₁B, TB=-zwV-q₁Q+pB.
@@ -66,10 +76,13 @@ Mz=-DS, My=DR+DE, Mw=-2wS modulo O(δ). Thus
 
 For e=w(R²+S²) and j=w(-2R DS+2S DR+(v-4y)R²+v S²+4z R S)-A e,
 Te-Dj has no derivatives of R,S by Dw=2zw. It is bounded by C(e+δ²), using
-the two O(δ) errors multiplied by R,S and compactness on a period. So Z=∫e dl
-satisfies |Z'|≤C(Z+δ²). The square of (2) bounds the integral of the squared
-linear combination of Th,T²b,T²u by C(Z+δ²). Its lower bound follows from
-independence at t=0, continuity and compactness on a unit sphere. Now Z+δ²
-has absolute derivative bounded by a constant times itself. It vanishes on
-the axis by the initial wave, critical point, diagonal and L condition.
-Gronwall on both sides gives the claim.
+the two O(δ) errors multiplied by R,S and compactness on a period. See
+[Wave.balance](../../lean-pressure/QS/Proofs/SliceDriftBalance.lean).
+
+Take Z=∫(e+δ²) dl over a period of length L and a=(Th,T²b,T²u). Periodicity of
+j and Young's inequality give |Z'|≤CZ+2L‖a‖². The square of (2) bounds the integral
+of the squared linear combination of a by CZ. Its lower bound m‖a‖² with m>0
+follows from independence at t=0, continuity and compactness on a unit sphere.
+Thus |Z'|≤C'Z. The initial wave, critical point, diagonal and L condition yield
+Z(0)=0. Gronwall on both sides gives Z=0 and hence LH²≤Z=0. See
+[propagate](../../lean-pressure/QS/Proofs/SliceDriftIntegral.lean).
