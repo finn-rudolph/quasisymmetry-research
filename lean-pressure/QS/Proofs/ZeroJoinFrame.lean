@@ -19,7 +19,7 @@ scalar modes of `a, d, u`. If `W(Rot_φ x) = Q_φ W(x)` along the orbit, the rot
 `Σ (f_k)_n W_k(x)` (`azimuthalMode_frame`). Equivariance holds for `R`, for gradients of
 rotation-invariant functions (`gradient_equivariant`), in particular `∇ψ` on every collar, and
 is preserved by invariant scalar factors and by cross products (`Q_φ(a × b) = Q_φa × Q_φb`). So
-X155's frame `E = R/ρ`, `N = ∇ψ/|∇ψ|`, `T = N × E` is equivariant on the collar. This is the
+X155's frame `E = R/ρ`, `N = ∇ψ/|∇ψ|`, `T = E × N` is equivariant on the collar. This is the
 passage between the frame components and `azimuthalMode` used by both open lemmas; not used by
 the proof of 34. -/
 
@@ -47,7 +47,7 @@ theorem rotateVector_add (e : E3) (φ : ℝ) (y z : E3) :
   module
 
 /-- A field equivariant along the rotation orbit of `x`. -/
-def IsEquivariantAlong (o e : E3) (W : E3 → E3) (x : E3) : Prop :=
+@[expose] def IsEquivariantAlong (o e : E3) (W : E3 → E3) (x : E3) : Prop :=
   ∀ φ, W (rotatePoint o e φ x) = rotateVector e φ (W x)
 
 /-- The rotating pullback of `f W` with `W` equivariant is `f(Rot_φ x) W(x)`. -/
@@ -218,7 +218,7 @@ variable {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {Φ : ℝ
   {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ} {o e : E3} {t₀ : ℝ}
 
 /-- **`∇ψ` is equivariant on every collar**, so X155's frame `N = ∇ψ/|∇ψ|`, `E = R/ρ`,
-`T = N × E` (and `b = |∇ψ|/ρ`, `ρ = |R|` invariant) is rotation equivariant there. -/
+`T = E × N` (and `b = |∇ψ|/ρ`, `ρ = |R|` invariant) is rotation equivariant there. -/
 theorem ZeroJoinSetting.gradient_orbitMean_equivariant
     (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀) {r : ℝ}
     (hr : Metric.cthickening r (leaf V s t₀) ⊆ V) {x : E3}

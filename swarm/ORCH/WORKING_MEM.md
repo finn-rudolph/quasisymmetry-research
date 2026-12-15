@@ -93,8 +93,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–11, 17–18, 31–33, 36–38 and 42. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 17,653 declarations on 4a2f3ce. Six-kernel checks
-  passed 01–11, 17–18, 31–33, 36–37, 42 and all twenty-five proved witnesses. See their evidence files.
+  Ordinary check PASS, 18,521 declarations on e24390a. Six-kernel checks
+  passed 01–11, 17–18, 31–33, 36–38, 42 and all twenty-five proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -443,15 +443,46 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   for dependencies. X202 and X203 edit the same module, serialize.
 
 - X193 proved 38 at d8a828e with M256's preserved work. No GAP or open lemma.
-  Combined at 4a2f3ce, passed 33125131 r1, merged 3537f68. Replay BinormalKernelRotation in 33126639.
+  Combined at 4a2f3ce, passed 33125131 r1, merged 3537f68. All six kernels accepted 38 in 33126639.
 
 - X200 started 2026-12-14 21:42 EST. Astra xhigh, 14-15, 4 GB, 5 h, worktree. places of moving algebraic pressure data. Prove 21 using the pressure pole analysis and separate reusable valuation results.
 
 - X190 finished the three rows at 4f021fe, no GAP or new open lemma.
   14 needs only formal_moving_arc. Two local lemmas remain in 15 besides 12.
-  Combined at e24390a in job 33126660. Integrate before X201 or X205.
+  Combined at e24390a, passed 33126660, merged 58085c4. X201 and X205 ready.
 
 - X202 started 2026-12-14 22:05 EST. Astra xhigh, 4-5, 4 GB, 5 h, worktree. physical rows of the rank one disk. Derive the remaining row equations after reconstruction in 12.
+
+- X197 meridional inputs to 34 complete at 277992d. No new open lemma, no GAP.
+  Separate followups for fixed and high modes. See the report on imports.
+
+- X204 started 2026-12-14 22:08 EST. Astra xhigh, 8-11, 4 GB, 5 h, worktree. the transverse kernel invariants. Prove both invariant laws for 13 in the transverse case.
+
+- X198 proved both clauses of 19 at f8b4d61. No open lemma or GAP.
+  Integrate after X190, together with X197, then replay PressureRows.
+
+- X206–208 briefs ready for both mode estimates in 34 and the two conics in 22.
+  Serialize X197, X206 and X207 because of their shared imports.
+
+- X208 started 2026-12-14 22:11 EST. Astra xhigh, 0-1, 4 GB, 5 h, worktree. the two moving conics at P5. Prove 22 across the whole arclength interval.
+
+- Slurm maintenance reservation 15 Dec 00:00–21:00 EST, 1322 nodes.
+  Reduced the pending X193 replay to 45 min. For further jobs check
+  the available window. Use local serialized pressure checks if necessary
+  and gather the outstanding six-kernel replays when capacity returns.
+
+- X202 proved the nine physical rows of 12 in both gauges at 602bd77.
+  No new lemma left open or GAP. Integrate with 19 before starting X203.
+
+- X209 started 2026-12-14 22:19 EST. Astra xhigh, 4-5, 4 GB, 5 h, worktree. quartic transport and rigidity at P6. Prove 23 allowing both phases and both fourth degree modes.
+
+- X210–X212 briefs ready for 24, 25, 26. See LANES.
+
+- X208 deduced 22 from 19–21 at 2d16bf1. No new open lemma or GAP.
+  Shorter argument with a conserved H avoids (P2). The implication was
+  checked independently. Keep 22 open until dependencies pass.
+
+- X210 started 2026-12-14 22:39 EST. Astra xhigh, 0-1, 4 GB, 5 h, worktree. the clock and the curvature field. Prove all seven conclusions of 24 at one Taylor center.
 
 ## Round 23
 
@@ -555,10 +586,10 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   passed 3a5e111 + patch with 42.44 GiB peak. Shipped the four built
   modules and logs, exact stage hashes confirmed at 7e428fb.
   Prior requests integrated. The warm cluster cache for new integrated
-  builds is out/ORCH/checkM253/run-33116500-0/project/lean-pressure.
+  builds is out/ORCH/checkX190/run-33126660-0/project/lean-pressure.
   Keep that cache and its check.log and slurm stdout intact.
-  Verified 5264ac0, 44 statements, 15,301 declarations. Previous cache
-  33094929 was used through the X191 build.
+  Verified e24390a, 44 statements, 18,521 declarations. Previous cache
+  33116500 was used through the X190 build.
   Stopped the duplicate local X181 check after the cluster passed.
   Use the cluster for integrated checks with pressure_merged.sh. Inspect
   the per-attempt output before recording a result. A restart is private.
@@ -623,4 +654,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X206 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X213 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
