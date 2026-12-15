@@ -15,8 +15,8 @@ hypotheses. Pressure, the label, the tori and the density of nonzero speed do no
 * `core_value`, `core_parallel` and `core_defect` are the order-zero facts on the core, and
   `core_orbit` says that the action keeps the core.
 
-`CoreFormal.VanishesToOrder S f m` says that all derivatives of `f` of order `< m` vanish on `S`:
-the order `O_m` of X154/circle, with ambient instead of transverse Taylor degrees. -/
+The induction uses transverse derivatives (`Tube.Ord` in CoreFormalJets).
+CoreFormalAmbient recovers the full ambient derivatives. -/
 
 @[expose] public section
 
@@ -25,11 +25,6 @@ namespace QS
 namespace CoreFormal
 
 open scoped ContDiff
-
-/-- All ambient derivatives of order below `m`, the value included, vanish at every point of `S`. -/
-def VanishesToOrder {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (S : Set E3) (f : E3 → F) (m : ℕ) : Prop :=
-  ∀ x ∈ S, ∀ j : ℕ, j < m → iteratedFDeriv ℝ j f x = 0
 
 /-- The input of X154/circle (80)–(83), on an open set `U` around the circle `Γ` of center `o`,
 unit normal `n` and radius `r`. The rotation `R = rotationField o n` has unit angular speed. -/
