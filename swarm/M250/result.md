@@ -56,9 +56,12 @@ combination of the modes of `y, d, u`.
     the phase-shift bound `|A| sup|h| ≤ C_n F^{2−τ}`.
   - `exists_curvature_ne_zero`: a closed regular plane curve has a point with `k ≠ 0`.
 
+  - **The frame bridge** (`ZeroJoinFrame`): `mode_n = Σ W_k(x)·(f_k)_n` for equivariant `W_k`. `R`, `∇ψ`
+    and their cross products are equivariant.
+
   It is open because the following are not formalized:
   - the bound on `|B − B_*|`, which needs `A` as a function of `Ψ` (a local inverse of `Ψ̂`) and (1);
-  - the meridional frame and the system (5)–(8);
+  - the frame calculus (4) and the system (5)–(8);
   - the normalized limit.
 
   This is a multi-day formalization.
@@ -120,9 +123,10 @@ They do not give the analytic estimate. That also needs:
 | `ZeroJoinDecay.lean` | Fourier decay: `|ĝ(n)| |n|^k = |(g^{(k)})^(n)|`, so `|ĝ(n)| ≤ C/|n|^k` | proved, general |
 | `ZeroJoinAverage.lean` | `d/du Ψ(T_u x) = −∇Ψ·v`; `|Ψ − ψ| ≤ 2π sup|∇Ψ| sup|v|` on the orbit; variation of `Ψ − ψ` bounded by that of `⟨∇Ψ, v⟩` ("angular integration bounds `Ψ − ψ`") | proved |
 | `ZeroJoinReference.lean` | `(x, u) ↦ Rot_u x` jointly smooth; `ψ` smooth wherever orbits stay in `V`, in particular on every collar; `‖dΨ − dψ‖ ≤ 2πL` | proved |
+| `ZeroJoinFrame.lean` | modes in an equivariant frame: `azimuthalMode (Σ f_k W_k) = Σ W_k(x)·(f_k)_n`; `R`, `∇ψ` (on every collar), invariant multiples and cross products are equivariant (`Q_φ(a×b) = Q_φa × Q_φb`) | proved |
 | `ZeroJoinStrain.lean` | exact (3) with `B`: `div v = 0`, `(𝓛_v g)(B,·) = −h dΨ`, `Bh = 0`, `|h||∇Ψ| ≤ 2|B||Dv|`, `h = 0` on `S` (uses 03); error bound for any reference; `|K|²B = K×∇Ψ + AK` | proved |
 
-The last eight are not imported by the proof of 34. They are inputs ready for the two open lemmas, and `check.sh`
+The last nine are not imported by the proof of 34. They are inputs ready for the two open lemmas, and `check.sh`
 builds them. `#print axioms` on their main lemmas gives only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Route and departures from the source
@@ -173,6 +177,8 @@ builds them. `#print axioms` on their main lemmas gives only `propext`, `Classic
   - `norm_fourierCoeffOn_le_div_pow` (Fourier decay from `k` derivatives over one period);
   - `ZeroJoinSetting.strain_eq`, `divergence_departure` and `abs_defect_mul_le` (the exact strain equations
     for the departure from any Euclidean rotation, from 03);
+  - `azimuthalMode_frame`, `gradient_equivariant` and `rotateVector_cross` (modes in equivariant frames);
+  - `contDiffOn_orbitMean` (rotation averages of smooth functions are smooth);
   - `integral_rotateBack_flow_eq_zero` (exact zero mean of any free `2π` action against a rotation);
   - `zeroJoin_orbit_comparison`, a template for comparing a flow with the rotation over one turn.
 - **Isodynamic levels (report only, no change proposed).** 34 excludes isodynamic joins through
@@ -186,9 +192,11 @@ builds them. `#print axioms` on their main lemmas gives only `propext`, `Classic
 ## Suggested next steps (for a successor lane)
 
 1. **Meridional frame** on a collar of `S`: `ρ = |R|` (positive near `S`, by `rotationField_ne_zero`),
-   `E = R/ρ`, `N = ∇ψ/|∇ψ|` and `T = N × E` (or X155's `T = R × ∇ψ/(bρ²)`), with `X = ℓN`, `Xψ = 1`. Then
-   express `azimuthalMode` through the frame components `a, d, u`. The frame is rotation invariant, so
-   `mode_n = a_n T + d_n N + u_n R`.
+   `E = R/ρ`, `N = ∇ψ/|∇ψ|` and `T = N × E` (or X155's `T = R × ∇ψ/(bρ²)`), with `X = ℓN`, `Xψ = 1`.
+   Equivariance of these fields and `mode_n = a_n T + d_n N + u_n R` are already proved (`ZeroJoinFrame`):
+   `gradient_orbitMean_equivariant`, `rotationField_equivariant`, `IsEquivariantAlong.cross/smul` and
+   `azimuthalMode_frame`. What remains is to define the frame, check that it is orthonormal and that
+   `∇ψ ≠ 0` near `S`, and derive the frame calculus (4).
 2. **(3) with `B_*`**: `A` as a function of `Ψ` near `c` (local inverse of the radial primitive), then
    `|B − B_*| ≲ |v| + |∇Ψ − ∇ψ| + |Ψ − ψ|` from `field_reconstruction`. Combine with
    `strain_reference_error`, `abs_sub_orbitMean_le` and `norm_fderiv_sub_orbitMean_le`.
