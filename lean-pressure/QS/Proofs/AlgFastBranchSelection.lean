@@ -1,7 +1,7 @@
 module
 
+public import QS.Proofs.AlgFastBranchModel
 public import QS.Proofs.AlgFastBranchSecondary
-public import QS.Proofs.AlgFastBranchArrive
 
 /-! Select the desired invariant curve on the signed surface and
 produce the fast frame, starting from the principal directions. -/

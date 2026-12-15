@@ -54,8 +54,11 @@ theorem Outer.land {p : Path f χ N K} {γ : ℂ} (l : p.Outer γ) (hc : γ = 1 
       rcases hc with rfl|rfl <;> simp only [map_one,map_ofNat] at he ⊢ <;> linear_combination 16*he
     simp only [p.kernel,sub_image,map_mul,map_add,map_pow,map_ofNat,l.y,l.b]
     rcases hc with rfl|rfl <;> simp only [map_one,map_ofNat] <;> ring
-  rw [p.kernel,l.y,neg_ne_zero]
-  exact pos 4 (by decide)
+  rw [p.kernel,l.y]
+  intro hh
+  apply pos (K := K) 4 (by decide)
+  push_cast
+  linear_combination -hh
 
 section Recurrence
 

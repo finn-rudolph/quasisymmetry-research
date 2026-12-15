@@ -22,7 +22,10 @@ theorem Angle.unit (f : FiniteFace w v) (g : Angle w v) (hb : v.Small w.B) :
   have he := (g.eq.sub (hb.scale f.b)).sub (hb.scale f.t).two.two
   rw [show (w.B+2*w.v)^2-2*(1+w.v^2)-w.B*w.B-2*(2*(w.v*w.B)) = 2*(w.v^2-1) by ring] at he
   have hh := he.times (2:Germ)⁻¹ (inv_mem (ofNat_mem _ _))
-  rw [show (2:Germ)⁻¹*(2*(w.v^2-1)) = w.v^2-1 by ring] at hh
+  have hn : (2:Germ) ≠ 0 := by
+    rw [← map_ofNat (algebraMap ℂ Germ)]
+    exact (map_ne_zero_iff _ (algebraMap ℂ Germ).injective).mpr (by norm_num)
+  rw [inv_mul_cancel_left₀ hn] at hh
   rwa [Place.At,map_one]
 
 theorem Vertical.sign (g : Vertical w v w.α) :

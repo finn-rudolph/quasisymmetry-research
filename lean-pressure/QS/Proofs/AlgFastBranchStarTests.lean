@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.AlgFastBranchSectors
+public import QS.Proofs.AlgFastBranchPaths
 
 /-! The outstanding series and rank calculations at the first site.
 The free slots use powers 2 and 4 of the rate-one parameter.

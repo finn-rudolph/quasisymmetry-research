@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.AlgFastBranchBound
+public import QS.Proofs.AlgFastBranchFaces
 
 /-! Outstanding projective tests for X153 P, with precisely the
 two stationary leading terms changed as in X158 §2. All the

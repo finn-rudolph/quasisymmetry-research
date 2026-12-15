@@ -1,7 +1,7 @@
 module
 
-public import QS.Proofs.AlgFastBranchDirection
 public import QS.Proofs.AlgFastBranchAffine
+public import QS.Proofs.AlgFastBranchDirection
 import Mathlib.Tactic.Ring
 
 /-! The affine surface used at P*. The subalgebra deliberately
