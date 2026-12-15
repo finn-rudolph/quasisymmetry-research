@@ -1,4 +1,4 @@
-STATUS 04:01 | now: auditing both proofs and rebuilding after cleanup | since last: slice_vanishes and both parts of 15 build, af4681c | next: targeted axiom audit and full pressure check
+STATUS 04:24 | now: complete | since last: both target axioms and full 15 via free identities clean, pressure check PASS | next: see result.md for integration
 
 Worktree X205 starts at 63eb7a8. Only lean-pressure and swarm/X205 are in scope.
 3dead26 proves drift_arc_S_const. Mixed intervals are only used after
@@ -17,3 +17,8 @@ The old entry uses QS.RankOneDisk.proof, which still has an open existence
 lemma in this checkout. All proofs except the two assigned ones are intact.
 The cleanup commit 1f52681 removes unused hypotheses and simp arguments.
 Build logs and X205.lean for the targeted audit are in lean-pressure/scratch/.
+
+Full package check PASS at 04:24 on the final Lean tree. The registered
+wrapper still reaches QS.RankDisk.exists_gauged_disk through companion 12.
+No such dependency for QS.RankSlice.rigidity_from_free_identities. The
+separate witness was left untouched. See result.md for the exact audit.
