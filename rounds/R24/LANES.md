@@ -1,4 +1,4 @@
-Last updated 2026-12-15 09:49 by the orchestrator
+Last updated 2026-12-15 10:22 by the orchestrator
 
 # Round 24: lanes
 
@@ -224,4 +224,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X231 | the vertical and radial rank one examples | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 08:32, 5 h | ENDED. [Witness 12 proved](../../swarm/X231/result.md). Astra 22,590,008 tokens. |
 | X222 | signed limits on the pressure conic | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 08:34, 5 h | RUNNING. [Brief](../../swarm/X222/BRIEF.md). Prove the signed asymptotic limits for 20. |
 | X227 | end behavior for a moving transverse kernel | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-15 08:35, 5 h | RUNNING. [Brief](../../swarm/X227/BRIEF.md). Prove the five end tests of 13 while X226 handles algebraicity. |
-| X215 | level six rigidity and a definite axis | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 09:17, 5 h | RUNNING. [Brief](../../swarm/X215/BRIEF.md). Assemble 29 and 30, including the arclength argument. Track dependencies. |
+| X215 | level six rigidity and a definite axis | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 09:17, 5 h | ENDED. Integration pending. [29 and 30 follow from other companions](../../swarm/X215/result.md). Astra 13,969,209 tokens. |

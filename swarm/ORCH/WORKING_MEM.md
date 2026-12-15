@@ -627,7 +627,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X241–X246 ready for 25. See LANES and respect shared files.
 
-- X215 started 2026-12-15 09:17 EST. Astra xhigh, 4-5, 5 GB, 5 h, worktree. level six rigidity and a definite axis. Assemble 29 and 30, including the arclength argument. Track dependencies.
+- X215 at e2c9408 assembled 29 and 30 with no new open lemma or GAP. Outstanding dependencies through 23, 25, 26 and 28. Batch with X222.
 
 - X247–X249 briefs ready for witnesses 13, 15, 16. See LANES.
 
