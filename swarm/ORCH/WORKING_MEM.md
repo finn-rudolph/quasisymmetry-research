@@ -92,8 +92,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–11, 18, 31 and 42. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 15,573 declarations on d81810b. Six-kernel checks
+- Proved 01–11, 18, 31–32, 36–37 and 42. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
+  Ordinary check PASS, 16,535 declarations on f6f0162. Six-kernel checks
   passed 01–11, 31, 42 and all twenty-five proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
@@ -405,22 +405,21 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X189 started 2026-12-14 20:36 EST. Astra xhigh, 2-3, 4 GB, 5 h, worktree. local continuation at nonzero pairing. Prove the local Carleman implication required for 33.
 
-- X187 proved both Frenet identities and 32 at 21a6458. Integrate after
-  X191, replay ResonantAzimuthal. No new open lemma, no GAP.
+- X187 proved both Frenet identities and 32 at 21a6458. Replay ResonantAzimuthal. No new open lemma, no GAP.
 
 - X190 started 2026-12-14 20:38 EST. Astra xhigh, 4-5, 4 GB, 5 h, worktree. fourth degree identities in the mixed case. Connect two proved identities in 14 and 15 and finish degree four.
 
 - X194 36 proved at ae869af, no open lemma or GAP. Also
   QS.CoreFormal.without_density by 03, for all ranks. Consider simplifying
   the 40 proof after 36–39. This gives formal agreement, not a tube alone.
-  Integrate with M257 and replay FormalRotation.
+  Replay FormalRotation.
 
 - X195 started 2026-12-14 20:47 EST. Astra xhigh, 0-1, 4 GB, 5 h, worktree. the velocity jet in the rank one disk. Close jet_velocity to prove the reconstruction step of 12.
 
 - X192 37 proved at 02e93df. M255's report superseded. No new open
   lemma, no GAP. See continuation.md for the direct estimate.
-  X187, X194 and X192 combined at f6f0162, checking in job 33121699.
-  Merge with M255, M257, X194, X187. Replay 32, 36 and 37 together.
+  X187, X194 and X192 combined at f6f0162, passed job 33121699, merged 918fbdb.
+  Replay 32, 36 and 37 together.
 
 - X196 started 2026-12-14 20:59 EST. Astra xhigh, 6-7, 4 GB, 5 h, worktree. rotation when the primitive Hessian vanishes. Prove 39 allowing arbitrary quartic and higher terms.
 

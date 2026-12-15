@@ -1,4 +1,4 @@
-Last updated 2026-12-14 21:02 by the orchestrator
+Last updated 2026-12-14 21:06 by the orchestrator
 
 # Round 24: lanes
 
@@ -140,10 +140,10 @@ this table: the ID in the first column, the State in the last, starting with END
 | M256 | rotation with the binormal in the kernel | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 19:02, 5 h | ENDED. Interrupted for the model change. [Continued in X193](../../swarm/X193/BRIEF.md). Opus 170 turns, 2,530,679 ms, $13.27 reported. |
 | M257 | formal rotation near a circular core | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 19:23, 5 h | ENDED. Interrupted for the model change. [Continued in X194](../../swarm/X194/BRIEF.md). Opus 79 turns, 1,213,840 ms, $6.01 reported. |
 | X191 | radial transport for the definite disk | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 19:46, 4 h | ENDED. [18 proved](../../swarm/X191/result.md). Astra 14,987,921 tokens. |
-| X192 | rotation from the binormal trace | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-14 19:46, 4 h | ENDED. Integration pending. [37 proved](../../swarm/X192/result.md). Astra 22,082,176 tokens. |
+| X192 | rotation from the binormal trace | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-14 19:46, 4 h | ENDED. [37 proved](../../swarm/X192/result.md). Astra 22,082,176 tokens. |
 | X193 | rotation with the binormal in the kernel | worktree, Astra xhigh, 14-15, 4 GB | 2026-12-14 19:46, 4 h | RUNNING. [Brief](../../swarm/X193/BRIEF.md). Continue 38 from the three local estimates. |
-| X194 | formal rotation at the core | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 19:46, 4 h | ENDED. Integration pending. [36 proved even without speed density](../../swarm/X194/result.md). Astra 20,207,985 tokens. |
-| X187 | the remaining Frenet identities | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-14 19:54, 5 h | ENDED. Integration pending. [32 proved](../../swarm/X187/result.md). Astra 13,132,161 tokens. |
+| X194 | formal rotation at the core | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 19:46, 4 h | ENDED. [36 proved even without speed density](../../swarm/X194/result.md). Astra 20,207,985 tokens. |
+| X187 | the remaining Frenet identities | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-14 19:54, 5 h | ENDED. [32 proved](../../swarm/X187/result.md). Astra 13,132,161 tokens. |
 | X188 | the local chart near a definite axis | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 19:55, 5 h | ENDED. Integration pending. [17 proved](../../swarm/X188/result.md). Astra 24,442,709 tokens. |
 | X189 | local continuation at nonzero pairing | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 20:36, 5 h | RUNNING. [Brief](../../swarm/X189/BRIEF.md). Prove the local Carleman implication required for 33. |
 | X190 | fourth degree identities in the mixed case | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-14 20:38, 5 h | RUNNING. [Brief](../../swarm/X190/BRIEF.md). Connect two proved identities in 14 and 15 and finish degree four. |

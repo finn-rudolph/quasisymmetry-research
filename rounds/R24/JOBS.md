@@ -189,3 +189,4 @@ report).
 | 12-14 20:54 | ORCH/replayX191 | SUB | 33121522 | d81810b, four cores and 32 GiB on mit_preemptable, 2 h. |
 | 12-14 20:58 | ORCH/checkX192 | REQ | - | Check X187, X194 and X192 together for 32, 36 and 37 at f6f0162. |
 | 12-14 20:58 | ORCH/checkX192 | SUB | 33121699 | f6f0162, eight cores and 32 GiB on mit_preemptable, 1 h. |
+| 12-14 21:06 | ORCH/checkX192 | OUT | 33121699 | COMPLETED (exit 0:0) on mit_preemptable, node1385, 8 cores, 32G; start 12-14 21:00, end 12-14 21:05, elapsed 317 s (limit 01:00:00); no restart; batch step peak 7.6 GB. No gen_solve output in the log; it ends: `Integrated check X192 f6f016267359bd414fc777b695dd8ba469bfe04c passed.`; shell_job rc=0. Logs `rounds/R24/cluster_out/ORCH_checkX192/checkX192_33121699.txt`. The proof trees of 32, 36 and 37 are closed. |
