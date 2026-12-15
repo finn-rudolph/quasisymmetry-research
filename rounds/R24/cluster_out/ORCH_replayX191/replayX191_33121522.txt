@@ -1,0 +1,54 @@
+cluster_out.py copy of job 33121522 (request ORCH/replayX191), 12-14 21:11 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33121522|ORCH-replayX191|mit_preemptable|COMPLETED|0:0|00:12:09|02:00:00|2026-12-14T20:56:56|2026-12-14T21:09:05|0|node1376|4|32G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/ORCH/replayX191/slurm-%j.out
+33121522.batch|batch||COMPLETED|0:0|00:12:09||2026-12-14T20:56:56|2026-12-14T21:09:05||node1376|4||10142156K||
+33121522.extern|extern||COMPLETED|0:0|00:12:09||2026-12-14T20:56:56|2026-12-14T21:09:05||node1376|4||||
+
+== Slurm log slurm-33121522.out (2980 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/ORCH/replayX191/slurm-33121522.out
+host node1376 job 33121522 restart 0 start 2026-12-14T20:57:01-05:00 checkout d7964915a: swarm/ORCH/cluster/pressure_replay.sh X191 d81810b684804b41ab3f090bcaa73167f9488cea 33120000 0 RadialTransport
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+Replay X191 d81810b684804b41ab3f090bcaa73167f9488cea, attempt run-33121522-0, targets RadialTransport
+9 frozen inputs, 1 proofs
+QS/Defs/BoozerDisk.lean: OK
+QS/Defs/Curves.lean: OK
+QS/Defs/DiskGauges.lean: OK
+QS/Defs/DiskTransport.lean: OK
+QS/Defs/Equilibrium.lean: OK
+QS/Defs/Frenet.lean: OK
+QS/Defs/Space.lean: OK
+QS/Defs/TransportPairs.lean: OK
+QS/Statements/RadialTransport.lean: OK
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Resolving dependencies
+Building QS.Tests.ReplayChallenge
+⚠ [5572/5573] Built QS.Tests.ReplayChallenge (37s)
+warning: QS/Tests/ReplayChallenge.lean:4:15: declaration uses `sorry`
+Build completed successfully (5573 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, QS.RadialTransport.proof, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from QS.Tests.ReplayChallenge
+Building QS.Tests.ReplaySolution
+✔ [5868/5869] Built QS.Tests.ReplaySolution (6.9s)
+Build completed successfully (5869 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, QS.RadialTransport.proof, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from QS.Tests.ReplaySolution
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 44948 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 44947 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 44947 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Elapsed 640.42 s
+All six kernels accepted X191 d81810b684804b41ab3f090bcaa73167f9488cea.
+rc=0 end 2026-12-14T21:09:05-05:00

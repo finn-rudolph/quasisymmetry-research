@@ -1,0 +1,27 @@
+X187 pressure package, worktree commit 0d29085, Lean sources at 5ba63c7.
+SW_TIMEOUT=3600 SW_MEM_GB=4 LEAN_NUM_THREADS=1 PYTHONUNBUFFERED=1 swarm/sw lean-pressure X187 check.sh
+Exit 0. Excerpts from the check, lake build and .lake/check/axioms.out follow.
+
+== lean/check.sh in X187/lean-pressure
+== 1. register and hashes
+  174 rows, 136 frozen; 774 project files
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 50
+== 4. axioms (every declaration outside QS/Tests/)
+  14589 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+== status of the statements (X.proof)
+  QS.ResonantAzimuthal.proof               frozen   proved
+  QS.ResonantAzimuthal_witness.proof       frozen   proved
+== result
+  PASS
+
+Build completed successfully (8710 jobs).
+
+AX	QS.Proofs.ResonantAzimuthal	QS.ResonantAzimuthal.proof	propext,Classical.choice,Quot.sound
+AX	QS.Proofs.ResonantAzimuthal_witness	QS.ResonantAzimuthal_witness.proof	propext,Classical.choice,Quot.sound
+AX	QS.Proofs.ResonantBandJets	QS.ResonantBand.jet_energy	propext,Classical.choice,Quot.sound
+AX	QS.Proofs.ResonantBandJets	QS.ResonantBand.jet_moment_drift	propext,Classical.choice,Quot.sound
+AX	QS.Proofs.ResonantBandJets	QS.ResonantBand.jet_moment	propext,Classical.choice,Quot.sound
+AX	QS.Proofs.ResonantJetScalars	QS.ResonantBand.FrenetHyp.twist_along_zero	propext,Classical.choice,Quot.sound
