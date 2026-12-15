@@ -84,3 +84,21 @@ negative-tilt combination N+12in M. The expected equation, in units
 of i n³, is −96(2r+1)(r+1)² + 444a − 72l + 216m = 0. If the
 check is false inspect the packed reduction. Resource failure needs
 a larger run.
+
+## third2
+
+Targeted rerun of third, X241 revision `dd89b11`. Failed job 33138838
+had a packing issue at Stationary.third_leading. It missed i² = −1 on
+the right. The exact residual was 497664 n³ c₂₁ (1+i²). The new test
+normalizes both sides. No mathematical change. No effect on waves,
+reverse or even. Same setup and stripped log as third.
+
+```bash
+mkdir -p ../out/X241/third2
+cd lean-pressure
+LEAN_NUM_THREADS=2 lake build QS.Lib.ClockEndBalanceStationaryLarge > ../../out/X241/third2/build.log 2>&1
+```
+
+Request two cores, 32 GiB and 60 minutes, preemptible. Return exit
+status, peak memory and stripped log. Success verifies third_growth and
+the revised third_leading. A failure needs inspection of the diagnostic.
