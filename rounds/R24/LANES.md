@@ -1,4 +1,4 @@
-Last updated 2026-12-14 22:05 by the orchestrator
+Last updated 2026-12-14 22:08 by the orchestrator
 
 # Round 24: lanes
 
@@ -155,7 +155,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X190 | fourth degree identities in the mixed case | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-14 20:38, 5 h | ENDED. Integration pending. [Three identities in 14 and 15 proved](../../swarm/X190/result.md). Astra 29,907,813 tokens. |
 | X195 | the velocity jet in the rank one disk | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 20:47, 5 h | ENDED. [Reconstruction in 12 proved](../../swarm/X195/result.md). Astra 9,400,557 tokens. |
 | X196 | rotation when the primitive Hessian vanishes | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-14 20:59, 5 h | RUNNING. [Brief](../../swarm/X196/BRIEF.md). Prove 39 allowing arbitrary quartic and higher terms. |
-| X197 | meridional geometry at a zero pairing torus | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 21:02, 5 h | RUNNING. [Brief](../../swarm/X197/BRIEF.md). Supply the common frame and estimates for both mode bounds of 34. |
+| X197 | meridional geometry at a zero pairing torus | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 21:02, 5 h | ENDED. Integration pending. [Meridional inputs of 34 proved](../../swarm/X197/result.md). Astra 32,664,490 tokens. |
 | X198 | the pressure row equations | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 21:11, 5 h | RUNNING. [Brief](../../swarm/X198/BRIEF.md). Prove the physical reconstruction and independent row assertions of 19. |
 | X199 | algebraicity with finite Fourier residual | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 21:14, 5 h | RUNNING. [Brief](../../swarm/X199/BRIEF.md). Prove 20 and separate general algebra from the pressure identities. |
 | X200 | places of moving algebraic pressure data | worktree, Astra xhigh, 14-15, 4 GB | 2026-12-14 21:42, 5 h | RUNNING. [Brief](../../swarm/X200/BRIEF.md). Prove 21 using the pressure pole analysis and separate reusable valuation results. |
