@@ -1,6 +1,7 @@
 module
 
-public import QS.Lib.ClockEndBalanceStationaryEnd
+public import QS.Lib.ClockEndBalanceFullEnd
+public import QS.Lib.ClockEndBalanceMatch
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
@@ -63,24 +64,54 @@ theorem three_quarters_profile (hr : w.index u.k = 3/4) (ha : a = 0) :
   norm_num [hr] at hh ⊢
   exact hh
 
-/-- X152 I §4, direct degree-four terms and the h³ constraint at
-half speed. Here h=1/K. -/
+/-- X152 I §4, direct term of h⁵ C₅₄ at h¹, h=1/K. -/
+theorem half_four_raw (hr : w.index u.k = 1/2) (hp : u.Signature 0 (1/12)) (hn : u.NoEarly)
+    {v : ℂ} (hv : AtValue w (u.cosMode 4 4/u.k^8) v) : -2*Complex.I*v/3 = 0 := sorry
+
+/-- X152 I §4, h³ pivots for the index-two degree-four amplitude
+and the last constraint in C₅₂. Here t is the unscaled Y residue. -/
+theorem half_two_raw (hr : w.index u.k = 1/2) (hp : u.Signature 0 (1/12)) (hn : u.NoEarly)
+    (hh : ¬u.present 4 4) {v : ℂ} (hv : AtValue w (u.cosMode 4 2/u.k^4) (Complex.I*(u.n^3*v))) :
+    let d := 12*t*u.n+8*u.n*(u.d.profiles.I₂:ℂ)+1
+    v = d/15+1/12 ∧ u.n^3*d/12 = 0 := sorry
+
 theorem half_quartics (hr : w.index u.k = 1/2) (hp : u.Signature 0 (1/12))
-    (hn : u.NoEarly) : u.present 4 2 ∧ ¬u.present 4 4 := sorry
+    (hn : u.NoEarly) : u.present 4 2 ∧ ¬u.present 4 4 := by
+  have hk : w.o u.k < 0 := f.fit.signed.hk
+  obtain ⟨v,hv,_,he⟩ := w.matched_value hk (by decide : 4 ≤ 4)
+    (by unfold TransportPairs.slot; decide : TransportPairs.slot 4 4)
+    (d := 8) (by rw [hr]; norm_num) 0
+  have hh : ¬u.present 4 4 := by
+    intro h
+    exact absurd (f.half_four_raw hr hp hn hv) (div_ne_zero
+      (mul_ne_zero (mul_ne_zero (by norm_num) Complex.I_ne_zero)
+        (mul_ne_zero Complex.I_ne_zero (mul_ne_zero (pow_ne_zero 0 u.nn) (he.mpr h)))) (by norm_num))
+  obtain ⟨z,hz,_,he'⟩ := w.matched_value hk (by decide : 4 ≤ 4)
+    (by unfold TransportPairs.slot; decide : TransportPairs.slot 4 2)
+    (d := 4) (by rw [hr]; norm_num) 3
+  obtain ⟨h₁,h₂⟩ := f.half_two_raw hr hp hn hh hz
+  have hd := (mul_eq_zero.mp ((div_eq_zero_iff.mp h₂).resolve_right (by norm_num))).resolve_left
+    (pow_ne_zero 3 u.nn)
+  exact ⟨he'.mp (by rw [h₁,hd]; norm_num),hh⟩
 
 /-- X152 I §4, h³ combination 2 C₅₂ − 3i C₅₃. -/
 theorem three_quarters_raw (hr : w.index u.k = 3/4) (hp : u.Signature (-1/4) (1/16))
     (hm : m = 1/72) : 5*u.n^3/96 = 0 := sorry
 
-/-- X152 B1, order 1/2 of the data normalized by h=1/K at unit speed. -/
-theorem full_half_power (hr : w.index u.k = 1) (hp : u.Signature (-1/2) (1/6))
-    (hz : t = 0) : ¬u.present 1 1 ∧ ¬u.present 3 3 := sorry
+/-- X152 I §4, h³ pivots at unit speed force U=0. -/
+theorem full_four_raw (hr : w.index u.k = 1) (hp : u.Signature (-1/2) (1/6)) (hz : t = 0)
+    (hn : ¬u.present 1 1 ∧ ¬u.present 3 3) {v : ℂ}
+    (hv : AtValue w (u.cosMode 4 4/u.k^4) (Complex.I*(u.n^3*v))) : v = 0 := sorry
 
-/-- X152 I §4, matched h² cosine of degree four and index four. -/
 theorem full_quartic (hr : w.index u.k = 1) (hp : u.Signature (-1/2) (1/6)) (hz : t = 0)
-    (hn : ¬u.present 1 1 ∧ ¬u.present 3 3) : ¬u.present 4 4 := sorry
+    (hn : ¬u.present 1 1 ∧ ¬u.present 3 3) : ¬u.present 4 4 := by
+  have hk : w.o u.k < 0 := f.fit.signed.hk
+  obtain ⟨v,hv,_,he⟩ := w.matched_value hk (by decide : 4 ≤ 4)
+    (by unfold TransportPairs.slot; decide : TransportPairs.slot 4 4)
+    (d := 4) (by rw [hr]; norm_num) 3
+  exact fun h => he.mpr h (f.full_four_raw hr hp hz hn hv)
 
-theorem classify (hN : testN = true) :
+theorem classify (hN : testN = true) (hF : Full.testN = true) :
     (u.Half ∧ w.index u.k = 1/2) ∨ (u.Matched ∧ w.index u.k = 1) := by
   obtain ⟨_,ha,hr⟩ := f.speeds hN
   rcases hr with hr|hr|⟨hr,hm⟩
@@ -89,7 +120,8 @@ theorem classify (hN : testN = true) :
     exact Or.inl ⟨⟨hp,hn,f.half_quartics hr hp hn⟩,hr⟩
   · have hp := f.full_profile hr ha
     have hz := (show Signed w 1 from f.fit.signed).full_zero hr f.spin_value
-    have hn := f.full_half_power hr hp hz
+    have hh := Full.of_stationary f hr hp
+    have hn := And.intro hh.first_missing (hh.third_missing hF)
     exact Or.inr ⟨⟨hp,hn.1,hn.2,f.full_quartic hr hp hz hn⟩,hr⟩
   have hh := f.three_quarters_raw hr (f.three_quarters_profile hr ha) hm
   exact absurd hh (div_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero 3 u.nn)) (by norm_num))
@@ -97,13 +129,13 @@ theorem classify (hN : testN = true) :
 end Rates.Stationary
 
 theorem EndPlace.stationary_parameters (v : EndPlace u)
-    (hD : Envelope.stable 23 Level.d tailD = true) (hN : testN = true)
+    (hD : Envelope.stable 23 Level.d tailD = true) (hN : testN = true) (hF : Full.testN = true)
     (hk : v.o u.k < 0) (ht : u.T ∈ v.reg) :
     v.small (u.x-c (-Complex.I*u.n)) ∧
     ((u.Half ∧ v.index u.k = 1/2) ∨ (u.Matched ∧ v.index u.k = 1)) := by
   obtain ⟨s,h⟩ := v.sign_exists hk
   obtain ⟨t,a,b,l,m,f⟩ := stationary h (v.Y_mem hk ht) hD
   obtain ⟨rfl,_⟩ := f.speeds hN
-  exact ⟨h.growing,f.classify hN⟩
+  exact ⟨h.growing,f.classify hN hF⟩
 
 end QS.ClockCurve.Curve
