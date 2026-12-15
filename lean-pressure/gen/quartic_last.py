@@ -245,7 +245,17 @@ theorem ready5 {d : PressureData} {J : Set ℝ} {A ω l₀ : ℝ}
             out = [define('quot'+name,q),
                    f'''theorem transfer{name} : transfer Raw{self.ns}.p{name} jet{name} quot{name} {L} = true := by
   decide +kernel''']
-            self.emit('Basis'+name,out)
+            if self.a == 2:
+                # The final comparison has its own hand-written module.
+                assert name == 'C52' and L == 48
+                self.emit('QuotC52',[out[0],'''theorem transferGuard :
+    (RawHalf.pC52.all (fun t => valid t.2 (code t.2)) &&
+      noCarry (orAll [(1, 20)]) (orAll jetC52) &&
+      noCarry (orAll face) (orAll quotC52)) = true := by
+  decide +kernel'''])
+                self.dep = 'HalfBasisC52'
+            else:
+                self.emit('Basis'+name,out)
         calls = [f'c5 h (i := {4-j}) (j := {j}) (L := {self.jets["C5"+str(j)][0]//6}) (by decide) (by decide) (by decide)\n      (pu{4-j}{1+j}_rep h) (pv{5-j}{j}_rep h) jetC5{j}_check transferC5{j}' for j in keys if j]
         if self.a==1:
             calls.append('qlarge h (m := 5) (by decide)\n      (rep_row5 (i := 4) (j := 0) (by decide) (pu41_rep h) (pv50_rep h)) jetQ5_check transferQ5')

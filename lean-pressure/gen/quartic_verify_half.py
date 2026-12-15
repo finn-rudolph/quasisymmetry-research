@@ -1,4 +1,4 @@
-"""Exact internal check of the two comparisons in HalfPU23 and HalfPV32.
+"""Exact internal check of the two half-speed entries and the conic remainder.
 
 Use the operations of HalfDirect without intermediate Laurent reductions
 after the verified ar and wi tables. Compare with the literal coefficients
@@ -6,12 +6,35 @@ in the Lean files. The lower stages use the same producer as quartic_last.py.
 No files written. This is a consistency check, not a Lean proof.
 """
 import re
-from quartic_last import Curve, fifth, b
+from quartic_last import Curve, fifth, b, mon
+from quartic_basis import code
 
 
 class ReadOnly(Curve):
     def emit(self, name, out, extra=''):
         pass
+
+
+def literal(module, name):
+    path = b.LP / f'QS/Proofs/QuarticRigidityHalf{module}.lean'
+    text = path.read_text().split(f'def {name}_0 : CPoly :=')[1].split(f'def {name} : CPoly :=')[0]
+    rows = re.findall(r'\(Int\.(ofNat|negSucc) \(nat_lit (\d+)\), nat_lit (\d+)\)', text)
+    assert len(rows) == text.count('(Int.') > 0
+    p = {int(m): (int(n) if op == 'ofNat' else -1-int(n)) for op,n,m in rows}
+    assert len(rows) == len(p)
+    return p
+
+
+def remainder():
+    p = literal('Raw','pC52')
+    q = literal('QuotC52','quotC52')
+    jet = literal('JetC52','jetC52')
+    face = {2:1, mon(1,1):1, mon(5):-2, mon(6,6):1}
+    shift = {code(m): 48*n for m,n in p.items()}
+    assert len(shift) == len(p)
+    residual = b.padd(b.pmul(face,q), b.padd(shift,b.pmul({20:-1},jet)))
+    assert not b.pred(residual)
+    print('Conic terms', len(p), 'quotient', len(q), 'jet', len(jet), 'residual zero', flush=True)
 
 
 def compare(entry, value):
@@ -31,6 +54,7 @@ def compare(entry, value):
 
 
 def main():
+    remainder()
     c = ReadOnly(2)
     x,pu,pv = c.fourth(*c.small())
     I = fifth(2)
