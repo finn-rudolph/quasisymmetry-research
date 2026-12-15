@@ -1,8 +1,13 @@
-STATUS 20:38 | now: local divergence formulation | since last: read S6, Q5, M249 and brief, no GAP | next: estimates in reciprocal parameter and common localization
+STATUS 21:04 | now: full pressure check | since last: assigned Carleman theorem proved, only standard axioms at 090b73c | next: audit dependencies of 33 and report
 
-Work in lean-pressure only. Plan to put s = 1/t. Write d_s V = s div V + 2 dφ V.
-It integrates to zero with exp(2φ/s) on compact supports. Use fluxes continuous in s down to zero,
-smooth in x and zero on the known side. Prove local pointwise inequalities with d_s flux terms.
-For P, Y the squared first jets of U, Z=BU and X the squared second jet of u, aim at
-P ≤ C s² (X+P+Y), s Y ≤ C(P+s²(X+P+Y)), A s X ≤ C(P+Y) modulo fluxes.
-Choose A large by convexification and finally integrate one inequality after cutoff.
+Lean in lean-pressure only. The general helper is QS.JoinCarleman.System.continuation.
+The scalar projection uses any smooth G and Br = 0 only at o. Both directions use
+a signed label vanishing at o. No GAP found. Single compact cutoff on the total flux.
+The triple product trace gives transport directly for U. No normalized frame needed.
+
+The targeted builds succeeded. A scratch #print axioms shows only the three standard
+axioms for carleman_unique_continuation, System.continuation, local_cauchy and
+nonzeroPairingJoin_of. The remaining dependency of 33 is outside this lane.
+The X192 note arrived after our own local integration proof compiled. No dependency.
+The sandbox cannot stage in the linked Git index via swarm/sw, so use authorized
+git add/commit on named paths before swarm/sw sync X189.
