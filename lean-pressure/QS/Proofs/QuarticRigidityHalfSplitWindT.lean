@@ -14,6 +14,10 @@ noncomputable section
 
 set_option maxRecDepth 65536
 
+theorem windTForm (I : Ins) (t : TTab) : (wP 5 I t).T =
+    addO (subO (addO oneO (DO I.rs I.cs t.T)) (mulO 5 I.k t.N))
+      (mulO 5 I.speed (RO t.T)) := rfl
+
 def windTSrc : OTab := addO (subO (addO oneO (rate (fifth 2).rs bf.T)) (product 5 (fifth 2).k bf.N))
     (product 5 (fifth 2).speed (RO bf.T))
 
@@ -555,12 +559,15 @@ theorem windTRow40_ok : test windTSrc (4,0) windTRow40 = true := by
 
 def windT : OTab := patch (patch (patch (patch (patch (patch (patch (patch (patch (windTSrc) (0,3) windTRow03) (0,4) windTRow04) (1,2) windTRow12) (1,3) windTRow13) (2,1) windTRow21) (2,2) windTRow22) (3,0) windTRow30) (3,1) windTRow31) (4,0) windTRow40
 
+theorem windT_patch : windTSrc = windT :=
+  next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (rfl) windTRow03_ok) windTRow04_ok) windTRow12_ok) windTRow13_ok) windTRow21_ok) windTRow22_ok) windTRow30_ok) windTRow31_ok) windTRow40_ok
+
 theorem windT_eq : (wP 5 (fifth 2) bf).T = windT :=
-  Eq.trans (congrArg₂ addO
+  Eq.trans (Eq.trans (windTForm (fifth 2) bf)
+    (congrArg₂ addO
     (congrArg₂ subO (congrArg₂ addO (Eq.refl oneO) (rate_eq rfl rfl checkDT))
       (product_eq (n := 5) rfl rfl checkkn))
-    (product_eq (n := 5) rfl rfl checkRT))
-    (next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (rfl) windTRow03_ok) windTRow04_ok) windTRow12_ok) windTRow13_ok) windTRow21_ok) windTRow22_ok) windTRow30_ok) windTRow31_ok) windTRow40_ok)
+    (product_eq (n := 5) rfl rfl checkRT))) windT_patch
 
 def maskTSrc : OTab := mark windT
 
@@ -614,9 +621,11 @@ theorem maskTRow50_ok : test maskTSrc (5,0) maskTRow50 = true := by
 
 def maskT : OTab := patch (patch (patch (patch (patch (patch (maskTSrc) (0,5) maskTRow05) (1,4) maskTRow14) (2,3) maskTRow23) (3,2) maskTRow32) (4,1) maskTRow41) (5,0) maskTRow50
 
+theorem maskT_patch : maskTSrc = maskT :=
+  next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (rfl) maskTRow05_ok) maskTRow14_ok) maskTRow23_ok) maskTRow32_ok) maskTRow41_ok) maskTRow50_ok
+
 theorem maskT_eq : mark windT = maskT :=
-  Eq.trans (Eq.refl (mark windT))
-    (next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (rfl) maskTRow05_ok) maskTRow14_ok) maskTRow23_ok) maskTRow32_ok) maskTRow41_ok) maskTRow50_ok)
+  Eq.trans (Eq.refl (mark windT)) maskT_patch
 
 end
 

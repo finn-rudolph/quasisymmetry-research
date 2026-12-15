@@ -14,7 +14,7 @@ noncomputable section
 
 set_option maxRecDepth 65536
 
-theorem outUTGuard : carry maskT (duO bf.T) = true := by
+theorem outUTGuard : carry maskT (mark (duO bf.T)) = true := by
   decide +kernel
 
 def outUTSrc : OTab := product 5 windT (duO bf.T)
@@ -294,9 +294,11 @@ theorem outUTRow23_ok : test outUTSrc (2,3) outUTRow23 = true := by
 
 def outUT : OTab := patch (outUTSrc) (2,3) outUTRow23
 
+theorem outUT_patch : outUTSrc = outUT :=
+  next_patch (rfl) outUTRow23_ok
+
 theorem outUT_eq : mulO 5 (wP 5 (fifth 2) bf).T (duO bf.T) = outUT :=
-  Eq.trans (product_eq (n := 5) windT_eq rfl (carry_mark maskT_eq rfl outUTGuard))
-    (next_patch (rfl) outUTRow23_ok)
+  Eq.trans (product_eq (n := 5) windT_eq rfl (carry_mark maskT_eq rfl outUTGuard)) outUT_patch
 
 end
 

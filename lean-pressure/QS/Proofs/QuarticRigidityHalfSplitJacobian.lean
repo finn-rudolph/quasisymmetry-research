@@ -1054,9 +1054,11 @@ theorem jac4Row40_ok : test jac4Src (4,0) jac4Row40 = true := by
 
 def jac4 : OTab := patch (patch (patch (patch (patch (jac4Src) (0,4) jac4Row04) (1,3) jac4Row13) (2,2) jac4Row22) (3,1) jac4Row31) (4,0) jac4Row40
 
+theorem jac4_patch : jac4Src = jac4 :=
+  next_patch (next_patch (next_patch (next_patch (next_patch (rfl) jac4Row04_ok) jac4Row13_ok) jac4Row22_ok) jac4Row31_ok) jac4Row40_ok
+
 theorem jac4_eq : jac = jac4 :=
-  Eq.trans (Eq.refl jac)
-    (next_patch (next_patch (next_patch (next_patch (next_patch (rfl) jac4Row04_ok) jac4Row13_ok) jac4Row22_ok) jac4Row31_ok) jac4Row40_ok)
+  Eq.trans (Eq.refl jac) jac4_patch
 
 end
 

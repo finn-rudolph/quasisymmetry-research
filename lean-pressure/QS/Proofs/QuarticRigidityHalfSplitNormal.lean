@@ -14,6 +14,15 @@ noncomputable section
 
 set_option maxRecDepth 65536
 
+theorem projN {x : TTab} {a b c : OTab} (h : x = ⟨a,b,c⟩) : x.N = a := by
+  rw [h]
+
+theorem projL {x : TTab} {a b c : OTab} (h : x = ⟨a,b,c⟩) : x.L = b := by
+  rw [h]
+
+theorem projT {x : TTab} {a b c : OTab} (h : x = ⟨a,b,c⟩) : x.T = c := by
+  rw [h]
+
 def lon : OTab :=
   hcO 5 (subO (addO (addO longN longL) longT)
     (mulO 5 (fifth 2).density (fifth 2).longitudinal))
@@ -2262,9 +2271,14 @@ theorem znRow50_ok : test znSrc (5,0) znRow50 = true := by
 
 def zn : OTab := patch (patch (patch (patch (patch (patch (znSrc) (0,5) znRow05) (1,4) znRow14) (2,3) znRow23) (3,2) znRow32) (4,1) znRow41) (5,0) znRow50
 
-theorem zn_eq : rawZ5.N = zn :=
-  Eq.trans (congrArg₂ addO (Eq.refl y5.N) (product_eq (n := B) rfl lon_eq normalGuard))
-    (next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (rfl) znRow05_ok) znRow14_ok) znRow23_ok) znRow32_ok) znRow41_ok) znRow50_ok)
+theorem zn_patch : znSrc = zn :=
+  next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (rfl) znRow05_ok) znRow14_ok) znRow23_ok) znRow32_ok) znRow41_ok) znRow50_ok
+
+theorem z_src : rawZ5 = ⟨znSrc,y5.L,y5.T⟩ :=
+  congrArg (fun t => TTab.mk (addO y5.N t) y5.L y5.T)
+    (product_eq (n := B) rfl lon_eq normalGuard)
+
+theorem zn_eq : rawZ5.N = zn := Eq.trans (projN z_src) zn_patch
 
 end
 

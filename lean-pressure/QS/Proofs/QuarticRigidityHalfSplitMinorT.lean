@@ -944,11 +944,13 @@ theorem minorTRow40_ok : test minorTSrc (4,0) minorTRow40 = true := by
 
 def minorT : OTab := patch (patch (patch (patch (patch (patch (patch (patch (patch (minorTSrc) (0,3) minorTRow03) (0,4) minorTRow04) (1,2) minorTRow12) (1,3) minorTRow13) (2,1) minorTRow21) (2,2) minorTRow22) (3,0) minorTRow30) (3,1) minorTRow31) (4,0) minorTRow40
 
+theorem minorT_patch : minorTSrc = minorT :=
+  next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (rfl) minorTRow03_ok) minorTRow04_ok) minorTRow12_ok) minorTRow13_ok) minorTRow21_ok) minorTRow22_ok) minorTRow30_ok) minorTRow31_ok) minorTRow40_ok
+
 theorem minorT_eq : (mTab rawZ5).T = minorT :=
-  Eq.trans (congrArg₂ subO
-    (product_eq (n := 4) (congrArg duO zn_eq) (congrArg dvO (Eq.refl y5.L)) minorTGuard0)
-    (product_eq (n := 4) (congrArg duO (Eq.refl y5.L)) (congrArg dvO zn_eq) minorTGuard1))
-    (next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (rfl) minorTRow03_ok) minorTRow04_ok) minorTRow12_ok) minorTRow13_ok) minorTRow21_ok) minorTRow22_ok) minorTRow30_ok) minorTRow31_ok) minorTRow40_ok)
+  Eq.trans (Eq.trans (minorTForm rawZ5) (congrArg₂ subO
+    (product_eq (n := 4) (congrArg duO zn_eq) (congrArg dvO (projL z_src)) minorTGuard0)
+    (product_eq (n := 4) (congrArg duO (projL z_src)) (congrArg dvO zn_eq) minorTGuard1))) minorT_patch
 
 end
 

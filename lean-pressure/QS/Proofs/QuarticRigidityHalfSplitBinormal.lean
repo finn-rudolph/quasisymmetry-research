@@ -1054,16 +1054,26 @@ theorem blRow41_ok : test blSrc (4,1) blRow41 = true := by
 
 def bl : OTab := patch (patch (patch (patch (patch (blSrc) (0,5) blRow05) (1,4) blRow14) (2,3) blRow23) (3,2) blRow32) (4,1) blRow41
 
-theorem bl_eq : rawBf5.L = bl :=
-  Eq.trans (congrArg₂ subO (Eq.refl y5.L)
+theorem bl_patch : blSrc = bl :=
+  next_patch (next_patch (next_patch (next_patch (next_patch (rfl) blRow05_ok) blRow14_ok) blRow23_ok) blRow32_ok) blRow41_ok
+
+theorem bl_eq : subO rawZ5.L (mulO B (fifth 2).k (intVO (Nat.factorial 5)
+      (hcO 4 (subO (dotP 4 (mTab rawZ5) (clip 4 ar)) (fifth 2).density)))) = bl :=
+  Eq.trans (congrArg₂ subO (projL z_src)
       (product_eq (n := B) rfl (congrArg (intVO (Nat.factorial 5))
-        (Eq.trans jac_eq jac4_eq)) binormalGuard))
-    (next_patch (next_patch (next_patch (next_patch (next_patch (rfl) blRow05_ok) blRow14_ok) blRow23_ok) blRow32_ok) blRow41_ok)
+        (Eq.trans jac_eq jac4_eq)) binormalGuard)) bl_patch
+
+theorem rawForm (I : Ins) (z a : TTab) : rawB I z a =
+    ⟨z.N, subO z.L (mulO B I.k (intVO (Nat.factorial 5)
+      (hcO 4 (subO (dotP 4 (mTab z) (clip 4 a)) I.density)))), z.T⟩ := rfl
+
+theorem triple {n l t a b c : OTab} (hn : n = a) (hl : l = b) (ht : t = c) :
+    TTab.mk n l t = TTab.mk a b c := by rw [hn, hl, ht]
 
 def bf : TTab := ⟨zn, bl, y5.T⟩
 
 theorem bf_eq : rawBf5 = bf :=
-  congrArg₂ (fun n l => TTab.mk n l y5.T) zn_eq bl_eq
+  Eq.trans (rawForm (fifth 2) rawZ5 ar) (triple zn_eq bl_eq (projT z_src))
 
 end
 

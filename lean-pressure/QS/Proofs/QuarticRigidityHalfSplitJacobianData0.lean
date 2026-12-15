@@ -23,6 +23,10 @@ theorem jacGuardL : carry minorL (throughO 4 ar.L) = true := by
 theorem jacGuardT : carry minorT (throughO 4 ar.T) = true := by
   decide +kernel
 
+theorem dotClipForm (t u : TTab) : dotP 4 t (clip 4 u) =
+    addO (addO (mulO 4 t.N (throughO 4 u.N)) (mulO 4 t.L (throughO 4 u.L)))
+      (mulO 4 t.T (throughO 4 u.T)) := rfl
+
 def jac : OTab :=
   hcO 4 (subO (addO (addO (product 4 minorN (throughO 4 ar.N))
     (product 4 minorL (throughO 4 ar.L))) (product 4 minorT (throughO 4 ar.T))) (fifth 2).density)
@@ -30,10 +34,11 @@ def jac : OTab :=
 theorem jac_eq :
     hcO 4 (subO (dotP 4 (mTab rawZ5) (clip 4 ar)) (fifth 2).density) = jac :=
   congrArg (hcO 4) (congrArg₂ subO
-    (congrArg₂ addO (congrArg₂ addO
+    (Eq.trans (dotClipForm (mTab rawZ5) ar) (congrArg₂ addO (congrArg₂ addO
       (product_eq (n := 4) minorN_eq rfl jacGuardN)
       (product_eq (n := 4) minorL_eq rfl jacGuardL))
       (product_eq (n := 4) minorT_eq rfl jacGuardT))
+    )
     (Eq.refl (fifth 2).density))
 
 def jac4Src : OTab := jac

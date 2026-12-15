@@ -14,6 +14,10 @@ noncomputable section
 
 set_option maxRecDepth 65536
 
+theorem windLForm (I : Ins) (t : TTab) : (wP 5 I t).L =
+    addO (addO (DO I.rs I.cs t.L) (mulO 5 I.τ t.N))
+      (mulO 5 I.speed (RO t.L)) := rfl
+
 def windLSrc : OTab := addO (addO (rate (fifth 2).rs bf.L) (product 5 (fifth 2).τ bf.N))
     (product 5 (fifth 2).speed (RO bf.L))
 
@@ -2263,13 +2267,16 @@ theorem windLRow40_ok : test windLSrc (4,0) windLRow40 = true := by
 
 def windL : OTab := patch (patch (patch (patch (patch (patch (patch (patch (patch (patch (windLSrc) (0,3) windLRow03) (0,4) windLRow04) (1,2) windLRow12) (1,3) windLRow13) (2,1) windLRow21) (2,2) windLRow22) (3,0) windLRow30) (3,1) windLRow31) (3,2) windLRow32) (4,0) windLRow40
 
-theorem windL_eq : (wP 5 (fifth 2) bf).L = windL :=
-  Eq.trans (congrArg₂ addO
-    (congrArg₂ addO (rate_eq rfl rfl checkDL) (product_eq (n := 5) rfl rfl checktn))
-    (product_eq (n := 5) rfl rfl checkRL))
-    (next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (rfl) windLRow03_ok) windLRow04_ok) windLRow12_ok) windLRow13_ok) windLRow21_ok) windLRow22_ok) windLRow30_ok) windLRow31_ok) windLRow32_ok) windLRow40_ok)
+theorem windL_patch : windLSrc = windL :=
+  next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (rfl) windLRow03_ok) windLRow04_ok) windLRow12_ok) windLRow13_ok) windLRow21_ok) windLRow22_ok) windLRow30_ok) windLRow31_ok) windLRow32_ok) windLRow40_ok
 
-def maskLSrc : OTab := mark windL
+theorem windL_eq : (wP 5 (fifth 2) bf).L = windL :=
+  Eq.trans (Eq.trans (windLForm (fifth 2) bf)
+    (congrArg₂ addO
+    (congrArg₂ addO (rate_eq rfl rfl checkDL) (product_eq (n := 5) rfl rfl checktn))
+    (product_eq (n := 5) rfl rfl checkRL))) windL_patch
+
+def maskLSrc : OTab := summary 4294967296 windL
 
 def maskLRow05_0 : CPoly := List.flatten [
   [( Int.ofNat (nat_lit 1), nat_lit 9173994463968662338379921275427822483977424828262415825325622316241789138241596126959394776453979420172063)]]
@@ -2321,9 +2328,22 @@ theorem maskLRow50_ok : test maskLSrc (5,0) maskLRow50 = true := by
 
 def maskL : OTab := patch (patch (patch (patch (patch (patch (maskLSrc) (0,5) maskLRow05) (1,4) maskLRow14) (2,3) maskLRow23) (3,2) maskLRow32) (4,1) maskLRow41) (5,0) maskLRow50
 
-theorem maskL_eq : mark windL = maskL :=
-  Eq.trans (Eq.refl (mark windL))
-    (next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (rfl) maskLRow05_ok) maskLRow14_ok) maskLRow23_ok) maskLRow32_ok) maskLRow41_ok) maskLRow50_ok)
+theorem maskL_patch : maskLSrc = maskL :=
+  next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (rfl) maskLRow05_ok) maskLRow14_ok) maskLRow23_ok) maskLRow32_ok) maskLRow41_ok) maskLRow50_ok
+
+theorem maskL_eq : summary 4294967296 windL = maskL :=
+  Eq.trans (Eq.refl (summary 4294967296 windL)) maskL_patch
+
+theorem commonL : summaryOk 4294967296 maskL = true := by
+  decide +kernel
+
+def smallL : OTab := shrink 4294967296 windL
+
+theorem restoreL : windL = lift 4294967296 smallL :=
+  lift_of_summary maskL_eq commonL
+
+theorem markL : mark windL = maskL :=
+  mark_of_summary maskL_eq commonL
 
 end
 

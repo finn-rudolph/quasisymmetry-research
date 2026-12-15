@@ -122,7 +122,8 @@ end QS.Quartic.Ellipse.Half.Split
             if not path.is_file() or path.read_text() != body:
                 path.write_text(body)
             self.files.append(path)
-            print(sha256(body.encode()).hexdigest(), path.relative_to(OUT.parents[2]), flush=True)
+            print(sha256(body.encode()).hexdigest(), path.relative_to(OUT.parents[2]),
+                  sep="  ", flush=True)
             self.dep = name
             extra = ()
         self.pending.clear()
@@ -130,7 +131,7 @@ end QS.Quartic.Ellipse.Half.Split
     def check(self, name, expr):
         self.put(f'theorem {name} : {expr} = true := by\n  decide +kernel')
 
-    def patch(self, name, expr, polys, lhs, proof):
+    def patch(self, name, expr, polys, lhs, proof, factor=None):
         """Certify selected entries in a single table. The rest stay symbolic."""
         self.put(f'def {name}Src : OTab := {expr}')
         patched, witness = name+'Src', 'rfl'
@@ -141,9 +142,25 @@ end QS.Quartic.Ellipse.Half.Split
             self.check(tag+'_ok',f'test {name}Src ({i},{j}) {tag}')
             patched = f'patch ({patched}) ({i},{j}) {tag}'
             witness = f'next_patch ({witness}) {tag}_ok'
+        if name.startswith('long'):
+            self.put(f'def {name} : OTab := {patched}\n\n'
+                     f'theorem {name}_eq : {lhs} = {name} :=\n'
+                     f'  Eq.trans ({proof})\n    ({witness})')
+            return
         self.put(f'def {name} : OTab := {patched}\n\n'
-                 f'theorem {name}_eq : {lhs} = {name} :=\n'
-                 f'  Eq.trans ({proof})\n    ({witness})')
+                 f'theorem {name}_patch : {name}Src = {name} :=\n  {witness}')
+        if name=='zn':
+            self.put('''theorem z_src : rawZ5 = ⟨znSrc,y5.L,y5.T⟩ :=
+  congrArg (fun t => TTab.mk (addO y5.N t) y5.L y5.T)
+    (product_eq (n := B) rfl lon_eq normalGuard)
+
+theorem zn_eq : rawZ5.N = zn := Eq.trans (projN z_src) zn_patch''')
+        elif factor is None:
+            self.put(f'theorem {name}_eq : {lhs} = {name} :=\n'
+                     f'  Eq.trans ({proof}) {name}_patch')
+        else:
+            self.put(f'theorem {name}_eq : {lhs} = lift {factor} {name} :=\n'
+                     f'  Eq.trans ({proof}) (congrArg (lift {factor}) {name}_patch)')
 
 
 def long_parts(g):
@@ -176,7 +193,16 @@ def y_tables():
 def normal(g, I, y, parts):
     lon = b.subO(reduce(b.addO,parts), b.hcO(5,b.mulO(5,I.density,I.longitudinal)))
     normal = b.addO(y[0],b.mulO(b.B,I.k2i,lon))
-    g.put('''def lon : OTab :=
+    g.put('''theorem projN {x : TTab} {a b c : OTab} (h : x = ⟨a,b,c⟩) : x.N = a := by
+  rw [h]
+
+theorem projL {x : TTab} {a b c : OTab} (h : x = ⟨a,b,c⟩) : x.L = b := by
+  rw [h]
+
+theorem projT {x : TTab} {a b c : OTab} (h : x = ⟨a,b,c⟩) : x.T = c := by
+  rw [h]
+
+def lon : OTab :=
   hcO 5 (subO (addO (addO longN longL) longT)
     (mulO 5 (fifth 2).density (fifth 2).longitudinal))
 
@@ -186,8 +212,7 @@ theorem lon_eq : long5rOp = lon :=
     (Eq.refl (mulO 5 (fifth 2).density (fifth 2).longitudinal)))''')
     g.check('normalGuard','carry (fifth 2).k2i lon')
     g.patch('zn','addO y5.N (product B (fifth 2).k2i lon)',
-            b.hcO(5,normal)[1], 'rawZ5.N',
-            'congrArg₂ addO (Eq.refl y5.N) (product_eq (n := B) rfl lon_eq normalGuard)')
+            b.hcO(5,normal)[1], None, None)
     g.emit('Normal')
     return normal, y[1], y[2]
 
@@ -200,20 +225,22 @@ def minors(g, z):
         name = 'minor'+m
         val = b.subO(b.mulO(4,u[j],v[k]), b.mulO(4,u[k],v[j]))
         mi.append(val)
-        terms, proofs = [], []
+        terms, proofs, shape = [], [], []
         for i,(s,t) in enumerate([(j,k),(k,j)]):
             args, eqs = [], []
             for op,r in [('duO',s),('dvO',t)]:
                 arg = ['zn','y5.L','y5.T'][r]
-                eq = 'zn_eq' if not r else f'(Eq.refl {arg})'
+                eq = ['zn_eq','(projL z_src)','(projT z_src)'][r]
                 args.append(f'({op} {arg})')
                 eqs.append(f'(congrArg {op} {eq})')
             suffix = f'{name}Guard{i}'
             g.check(suffix,'carry ' + ' '.join(args))
             terms.append('(product 4 ' + ' '.join(args) + ')')
+            shape.append(f'(mulO 4 (duO t.{"NLT"[s]}) (dvO t.{"NLT"[t]}))')
             proofs.append('(product_eq (n := 4) ' + ' '.join(eqs) + f' {suffix})')
+        g.put(f'theorem {name}Form (t : TTab) : (mTab t).{m} =\n    subO ' + ' '.join(shape) + ' := rfl')
         g.patch(name,'subO ' + ' '.join(terms), {k:p for k,p in val[1].items() if sum(k)>=3},
-                '(mTab rawZ5).'+m, 'congrArg₂ subO\n    ' + '\n    '.join(proofs))
+                '(mTab rawZ5).'+m, f'Eq.trans ({name}Form rawZ5) (congrArg₂ subO\n    ' + '\n    '.join(proofs)+')')
         g.emit('Minor'+m)
     return mi
 
@@ -226,30 +253,73 @@ def binormal(g,I,z,mi):
         g.check('jacGuard'+m, f'carry minor{m} (throughO 4 ar.{m})')
         proofs.append(f'(product_eq (n := 4) minor{m}_eq rfl jacGuard{m})')
     jac = b.subO(reduce(b.addO, products),b.hcO(4,I.density))
-    g.put('''def jac : OTab :=
+    g.put('''theorem dotClipForm (t u : TTab) : dotP 4 t (clip 4 u) =
+    addO (addO (mulO 4 t.N (throughO 4 u.N)) (mulO 4 t.L (throughO 4 u.L)))
+      (mulO 4 t.T (throughO 4 u.T)) := rfl
+
+def jac : OTab :=
   hcO 4 (subO (addO (addO (product 4 minorN (throughO 4 ar.N))
     (product 4 minorL (throughO 4 ar.L))) (product 4 minorT (throughO 4 ar.T))) (fifth 2).density)
 
 theorem jac_eq :
     hcO 4 (subO (dotP 4 (mTab rawZ5) (clip 4 ar)) (fifth 2).density) = jac :=
   congrArg (hcO 4) (congrArg₂ subO
-    (congrArg₂ addO (congrArg₂ addO
+    (Eq.trans (dotClipForm (mTab rawZ5) ar) (congrArg₂ addO (congrArg₂ addO
       '''+proofs[0]+'\n      '+proofs[1]+')\n      '+proofs[2]+''')
+    )
     (Eq.refl (fifth 2).density))''')
     g.patch('jac4','jac',jac[1],'jac','Eq.refl jac')
     g.emit('Jacobian')
     l = b.subO(z[1], b.mulO(b.B,I.k,b.intVO(120,jac)))
     g.check('binormalGuard', 'carry (fifth 2).k (intVO (Nat.factorial 5) jac4)')
     g.patch('bl','subO y5.L (product B (fifth 2).k (intVO (Nat.factorial 5) jac4))',
-            b.hcO(5,l)[1], 'rawBf5.L', '''congrArg₂ subO (Eq.refl y5.L)
+            b.hcO(5,l)[1], '''subO rawZ5.L (mulO B (fifth 2).k (intVO (Nat.factorial 5)
+      (hcO 4 (subO (dotP 4 (mTab rawZ5) (clip 4 ar)) (fifth 2).density))))''',
+            '''congrArg₂ subO (projL z_src)
       (product_eq (n := B) rfl (congrArg (intVO (Nat.factorial 5))
         (Eq.trans jac_eq jac4_eq)) binormalGuard)''')
-    g.put('''def bf : TTab := ⟨zn, bl, y5.T⟩
+    g.put('''theorem rawForm (I : Ins) (z a : TTab) : rawB I z a =
+    ⟨z.N, subO z.L (mulO B I.k (intVO (Nat.factorial 5)
+      (hcO 4 (subO (dotP 4 (mTab z) (clip 4 a)) I.density)))), z.T⟩ := rfl
+
+theorem triple {n l t a b c : OTab} (hn : n = a) (hl : l = b) (ht : t = c) :
+    TTab.mk n l t = TTab.mk a b c := by rw [hn, hl, ht]
+
+def bf : TTab := ⟨zn, bl, y5.T⟩
 
 theorem bf_eq : rawBf5 = bf :=
-  congrArg₂ (fun n l => TTab.mk n l y5.T) zn_eq bl_eq''')
+  Eq.trans (rawForm (fifth 2) rawZ5 ar) (triple zn_eq bl_eq (projT z_src))''')
     g.emit('Binormal')
     return z[0], l, z[2]
+
+
+FACTOR = 2**32
+COMMON = 2**54
+
+
+def shrink(x):
+    n, ps = x
+    assert n % FACTOR == 0 and all(c % FACTOR == 0 for p in ps.values() for c in p.values())
+    return n // FACTOR, {k:{m:c//FACTOR for m,c in p.items()} for k,p in ps.items()}
+
+
+def contract(g, m, src, w):
+    """Divide both the scale and every coefficient by a common factor.
+    The guard uses each exact bit mask, including on the unused rows.
+    """
+    t = shrink(w)
+    masks = {k:{reduce(or_,p,0):1} for k,p in w[1].items() if sum(k)==5}
+    g.patch('mask'+m, f'summary {FACTOR} {src}', masks, f'summary {FACTOR} {src}',
+            f'Eq.refl (summary {FACTOR} {src})')
+    g.check('common'+m, f'summaryOk {FACTOR} mask{m}')
+    g.put(f'''def small{m} : OTab := shrink {FACTOR} {src}
+
+theorem restore{m} : {src} = lift {FACTOR} small{m} :=
+  lift_of_summary mask{m}_eq common{m}
+
+theorem mark{m} : mark {src} = mask{m} :=
+  mark_of_summary mask{m}_eq common{m}''')
+    return t
 
 
 def wind(g, I, bf):
@@ -263,14 +333,14 @@ def wind(g, I, bf):
         g.check('checkR'+m, f'carry (fifth 2).speed (RO bf.{m})')
     for name,field,m in prods:
         g.check('check'+name, f'carry (fifth 2).{field} bf.{m}')
-    g.emit('Support',SPLIT+'Guards')
+    reduced_l = contract(g,'B','bf.L',l)
+    g.emit('Support',SPLIT+'Scale')
     xl = [b.subO(b.addO(b.DO(n),b.mulO(5,I.k,t)),b.mulO(5,I.tau,l)),
           b.addO(b.DO(l),b.mulO(5,I.tau,n)),
           b.subO(b.addO(b.ONE,b.DO(t)),b.mulO(5,I.k,n))]
     result = []
     for m,component,dx in zip('NLT',bf,xl):
         w = b.addO(dx, b.mulO(5,I.speed,b.RO(component)))
-        result.append(w)
         d = f'(rate (fifth 2).rs bf.{m})'
         dh = f'(rate_eq rfl rfl checkD{m})'
         cfg = {
@@ -285,15 +355,25 @@ def wind(g, I, bf):
         }
         ds, hp = cfg[m]
         name = 'wind'+m
+        raw = {'N':'subO (addO (DO I.rs I.cs t.N) (mulO 5 I.k t.T)) (mulO 5 I.τ t.L)',
+               'L':'addO (DO I.rs I.cs t.L) (mulO 5 I.τ t.N)',
+               'T':'subO (addO oneO (DO I.rs I.cs t.T)) (mulO 5 I.k t.N)'}[m]
+        g.put(f'''theorem {name}Form (I : Ins) (t : TTab) : (wP 5 I t).{m} =
+    addO ({raw})
+      (mulO 5 I.speed (RO t.{m})) := rfl''')
         polys = {k:p for k,p in w[1].items() if 3 <= sum(k) <= 4 or
                  (m,k) in [('N',(2,3)), ('L',(3,2))]}
         g.patch(name,f'addO ({ds})\n    (product 5 (fifth 2).speed (RO bf.{m}))',
-                polys,f'(wP 5 (fifth 2) bf).{m}',f'congrArg₂ addO\n    ({hp})\n'
-                f'    (product_eq (n := 5) rfl rfl checkR{m})')
-        masks = {k:{reduce(or_,p,0):1} for k,p in w[1].items() if sum(k)==5}
-        g.patch('mask'+m, 'mark '+name, masks, 'mark '+name, f'Eq.refl (mark {name})')
+                polys,f'(wP 5 (fifth 2) bf).{m}',f'Eq.trans ({name}Form (fifth 2) bf)\n'
+                f'    (congrArg₂ addO\n    ({hp})\n    (product_eq (n := 5) rfl rfl checkR{m}))')
+        if m == 'T':
+            masks = {k:{reduce(or_,p,0):1} for k,p in w[1].items() if sum(k)==5}
+            g.patch('mask'+m, 'mark '+name, masks, 'mark '+name, f'Eq.refl (mark {name})')
+            result.append(w)
+        else:
+            result.append(contract(g,m,name,w))
         g.emit('Wind'+m)
-    return result
+    return result,(n,reduced_l,t)
 
 
 def norm(keys):
@@ -375,7 +455,7 @@ def dot_entry(g, w, keys, dx, m, tag, axis, i, j):
     u = f'wind{m}'
     v = f'(d{axis}O bf.{m})'
     lhs = f'mulO 5 (wP 5 (fifth 2) bf).{m} {v}'
-    g.check(name+'Guard', f'carry mask{m} {v}')
+    g.check(name+'Guard', f'carry mask{m} (mark {v})')
     step = f'product_eq (n := 5) wind{m}_eq rfl (carry_mark mask{m}_eq rfl {name}Guard)'
     out = {}
     rows = []
@@ -389,6 +469,12 @@ def dot_entry(g, w, keys, dx, m, tag, axis, i, j):
     if m == 'T':
         g.patch(name, f'product 5 {u} {v}', {(i,j):out},lhs,step)
     else:
+        u = f'small{m}'
+        v = f'(d{axis}O smallB)' if m == 'L' else v
+        denom = FACTOR if m == 'L' else 1
+        right = f'd{axis}_lift restoreB' if m == 'L' else f'(lift_one {v}).symm'
+        step = (f'product_lower (a := {FACTOR}) (b := {denom}) (n := 5) (by decide) (by decide)\n'
+                f'    wind{m}_eq rfl (carry_mark mark{m} rfl {name}Guard) restore{m} ({right})')
         # Process consecutive input intervals, in the exact order of normT.
         stops = []
         cost = 0
@@ -412,8 +498,8 @@ def dot_entry(g, w, keys, dx, m, tag, axis, i, j):
             last = start
         g.put(f'''def {name} : OTab := {suffix}
 
-theorem {name}_eq : {lhs} = {name} :=
-  Eq.trans ({step}) (rest_zero {eq})''')
+theorem {name}_eq : {lhs} = lift ({FACTOR}*{denom}) {name} :=
+  {step} (rest_zero {eq})''')
     g.emit(name.upper())
     return b.cstO(w[0]*dx[0],out)
 
@@ -436,19 +522,34 @@ def entries(g,I,bf,w):
             extra = b.addO(b.shiftVO(I.radial),b.shiftUO(I.angular))
             symbol = 'addO (shiftVO (fifth 2).radial) (shiftUO (fifth 2).angular)'
         src = f'(mulO 5 (fifth 2).density ({symbol}))'
+        raw = src.replace('(fifth 2).', 'I.')
+        g.put(f'''theorem p{axis}Form (I : Ins) (w t : TTab) : p{axis}P 5 I w t =
+    subO (addO (addO (mulO 5 w.N (d{axis}O t.N)) (mulO 5 w.L (d{axis}O t.L)))
+      (mulO 5 w.T (d{axis}O t.T))) {raw} := rfl''')
         val = b.subO(reduce(b.addO,dot), b.coeffO(i,j,b.mulO(5,I.density,extra)))
         target = entry(name.upper(),name)
         assert val[0] and target[0] and set(val[1])==set(target[1])=={(0,0)}
         assert not b.pred(b.padd(b.pscale(val[1][0,0],target[0]),b.pscale(target[1][0,0],-val[0])))
         print('#',name, 'scale',val[0],'raw',len(val[1][0,0]),'target',len(target[1][0,0]),flush=True)
+        g.check(tag+'NL',f'scaleOk {FACTOR} ({FACTOR}*{FACTOR}) {COMMON} {tag}N {tag}L')
+        g.check(tag+'NLT',f'scaleOk {COMMON} 1 {COMMON} (addO {tag}N {tag}L) {tag}T')
+        g.check(tag+'Sub',f'scaleOk {COMMON} 1 {COMMON} (addO (addO {tag}N {tag}L) {tag}T) {src}')
         g.patch(tag,f'''coeffO {i} {j}
     (subO (addO (addO {tag}N {tag}L) {tag}T)
       {src})''',val[1],
                 f'''coeffO {i} {j} (p{axis}P 5 (fifth 2) (wP 5 (fifth 2) rawBf5) rawBf5)''',
-                f'''congrArg (coeffO {i} {j}) (Eq.trans
+                f'''coeff_lift {i} {j} (Eq.trans
     (congrArg (fun t => p{axis}P 5 (fifth 2) (wP 5 (fifth 2) t) t) bf_eq)
-    (congrArg₂ subO (congrArg₂ addO (congrArg₂ addO {tag}N_eq {tag}L_eq) {tag}T_eq)
-      (Eq.refl {src})))''')
+    (Eq.trans (p{axis}Form (fifth 2) (wP 5 (fifth 2) bf) bf)
+    (sub_lift (c := {COMMON}) (by decide)
+      (add_lift (c := {COMMON}) (by decide)
+        (add_lift (c := {COMMON}) (by decide) {tag}N_eq {tag}L_eq {tag}NL)
+        (Eq.trans {tag}T_eq (lift_one {tag}T).symm) {tag}NLT)
+      (lift_one {src}).symm {tag}Sub)))''', COMMON)
+        g.put(f'''theorem {tag}_compare (t : OTab) :
+    eqvO (coeffO {i} {j} (p{axis}P 5 (fifth 2) (wP 5 (fifth 2) rawBf5) rawBf5)) t =
+      eqvO {tag} t :=
+  Eq.trans (congrArg (fun a => eqvO a t) {tag}_eq) (eqv_lift (by decide) {tag} t)''')
         g.emit(tag.upper())
 
 
@@ -457,8 +558,8 @@ def main():
     I, y = fifth(2), y_tables()
     z = normal(g,I,y,long_parts(g))
     bf = binormal(g,I,z,minors(g,z))
-    w = wind(g,I,bf)
-    entries(g,I,bf,w)
+    w,small = wind(g,I,bf)
+    entries(g,I,small,w)
 
 
 if __name__ == '__main__':

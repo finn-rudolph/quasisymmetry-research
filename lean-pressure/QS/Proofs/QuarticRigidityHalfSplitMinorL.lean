@@ -20,6 +20,9 @@ theorem minorLGuard0 : carry (duO y5.T) (dvO zn) = true := by
 theorem minorLGuard1 : carry (duO zn) (dvO y5.T) = true := by
   decide +kernel
 
+theorem minorLForm (t : TTab) : (mTab t).L =
+    subO (mulO 4 (duO t.T) (dvO t.N)) (mulO 4 (duO t.N) (dvO t.T)) := rfl
+
 def minorLSrc : OTab := subO (product 4 (duO y5.T) (dvO zn)) (product 4 (duO zn) (dvO y5.T))
 
 def minorLRow03_0 : CPoly := List.flatten [
@@ -1304,11 +1307,13 @@ theorem minorLRow40_ok : test minorLSrc (4,0) minorLRow40 = true := by
 
 def minorL : OTab := patch (patch (patch (patch (patch (patch (patch (patch (patch (minorLSrc) (0,3) minorLRow03) (0,4) minorLRow04) (1,2) minorLRow12) (1,3) minorLRow13) (2,1) minorLRow21) (2,2) minorLRow22) (3,0) minorLRow30) (3,1) minorLRow31) (4,0) minorLRow40
 
+theorem minorL_patch : minorLSrc = minorL :=
+  next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (rfl) minorLRow03_ok) minorLRow04_ok) minorLRow12_ok) minorLRow13_ok) minorLRow21_ok) minorLRow22_ok) minorLRow30_ok) minorLRow31_ok) minorLRow40_ok
+
 theorem minorL_eq : (mTab rawZ5).L = minorL :=
-  Eq.trans (congrArg₂ subO
-    (product_eq (n := 4) (congrArg duO (Eq.refl y5.T)) (congrArg dvO zn_eq) minorLGuard0)
-    (product_eq (n := 4) (congrArg duO zn_eq) (congrArg dvO (Eq.refl y5.T)) minorLGuard1))
-    (next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (next_patch (rfl) minorLRow03_ok) minorLRow04_ok) minorLRow12_ok) minorLRow13_ok) minorLRow21_ok) minorLRow22_ok) minorLRow30_ok) minorLRow31_ok) minorLRow40_ok)
+  Eq.trans (Eq.trans (minorLForm rawZ5) (congrArg₂ subO
+    (product_eq (n := 4) (congrArg duO (projT z_src)) (congrArg dvO zn_eq) minorLGuard0)
+    (product_eq (n := 4) (congrArg duO zn_eq) (congrArg dvO (projT z_src)) minorLGuard1))) minorL_patch
 
 end
 

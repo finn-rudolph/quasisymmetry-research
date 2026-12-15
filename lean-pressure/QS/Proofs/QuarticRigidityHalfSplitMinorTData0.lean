@@ -20,6 +20,9 @@ theorem minorTGuard0 : carry (duO zn) (dvO y5.L) = true := by
 theorem minorTGuard1 : carry (duO y5.L) (dvO zn) = true := by
   decide +kernel
 
+theorem minorTForm (t : TTab) : (mTab t).T =
+    subO (mulO 4 (duO t.N) (dvO t.L)) (mulO 4 (duO t.L) (dvO t.N)) := rfl
+
 def minorTSrc : OTab := subO (product 4 (duO zn) (dvO y5.L)) (product 4 (duO y5.L) (dvO zn))
 
 def minorTRow03_0 : CPoly := List.flatten [

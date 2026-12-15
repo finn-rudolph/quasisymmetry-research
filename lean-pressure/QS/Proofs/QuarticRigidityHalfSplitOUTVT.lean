@@ -14,7 +14,7 @@ noncomputable section
 
 set_option maxRecDepth 65536
 
-theorem outVTGuard : carry maskT (dvO bf.T) = true := by
+theorem outVTGuard : carry maskT (mark (dvO bf.T)) = true := by
   decide +kernel
 
 def outVTSrc : OTab := product 5 windT (dvO bf.T)
@@ -304,9 +304,11 @@ theorem outVTRow32_ok : test outVTSrc (3,2) outVTRow32 = true := by
 
 def outVT : OTab := patch (outVTSrc) (3,2) outVTRow32
 
+theorem outVT_patch : outVTSrc = outVT :=
+  next_patch (rfl) outVTRow32_ok
+
 theorem outVT_eq : mulO 5 (wP 5 (fifth 2) bf).T (dvO bf.T) = outVT :=
-  Eq.trans (product_eq (n := 5) windT_eq rfl (carry_mark maskT_eq rfl outVTGuard))
-    (next_patch (rfl) outVTRow32_ok)
+  Eq.trans (product_eq (n := 5) windT_eq rfl (carry_mark maskT_eq rfl outVTGuard)) outVT_patch
 
 end
 
