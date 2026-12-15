@@ -1,5 +1,6 @@
 module
 
+public import QS.Proofs.ActiveClockFieldTorsion
 public import QS.Lib.ActiveClockFieldPilot
 public import QS.Lib.ActiveClockFieldRates
 public import QS.Lib.ActiveClockFieldAngular
@@ -97,8 +98,9 @@ theorem rate_projection (hr : d.RegularOn J) (hs : s ∈ J)
 
 /-- X152 D §§1–3, including the resonant constant curvature case. -/
 theorem torsion_projection (hr : d.RegularOn J) (hc : d.CompatibleOn J) (hs : s ∈ J)
-    (hi : HasIncrementsOn d J) (hp : PilotRegime d) (hr2 : 2 ≤ r) (hr4 : r ≤ 4)
+    (hi : HasIncrementsOn d J) (_hp : PilotRegime d) (hr2 : 2 ≤ r) (hr4 : r ≤ 4)
     (h : TaylorRowsThrough d s r) (ha : d.ActiveThroughAt s r) (he : PilotEquations d s) :
-    IsAlgebraic (d.curvatureClockField s) (taylorAt d.Yc s) := sorry
+    IsAlgebraic (d.curvatureClockField s) (taylorAt d.Yc s) :=
+  Torsion.projection hr hc hs hi hr2 hr4 h ha he
 
 end QS.ActiveClock

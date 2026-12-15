@@ -52,7 +52,8 @@ theorem actual_pole (hr : d.RegularOn J) (hc : d.CompatibleOn J) (hs : s ∈ J)
     (h : TaylorRowsThrough d s r) (he : PilotEquations d s)
     (hy : IsAlgebraic (over (d.curvatureClockField s) (taylorAt d.x s)) (taylorAt d.Yc s))
     (ht : Transcendental (d.curvatureClockField s) (taylorAt d.Yc s)) :
-    ∃ o, AtY (jetVars d s) laurentD.intDeriv o := by
+    ∃ o, AtY (jetVars d s) laurentD.intDeriv o ∧
+      DifferentialPole (realBase (d.curvatureClockField s)) (taylorAt d.Yc s) o (derivative ℂ) := by
   let := charZero_of_injective_algebraMap (algebraMap ℂ ℂ⸨X⸩).injective
   let A := d.curvatureClockField s
   let y := taylorAt d.Yc s
@@ -71,10 +72,10 @@ theorem actual_pole (hr : d.RegularOn J) (hc : d.CompatibleOn J) (hs : s ∈ J)
   have hh : H (jetVars d s) * y = 1 := inv_mul_cancel₀ p.ne
   have hv' : H (jetVars d s) ^ 2 * derivative ℂ y = V (jetVars d s) := by
     rw [V, ← show derivative ℂ y = jetVars d s 13 from (jet_model hr hs h).d_T0]
-  refine ⟨o, jet_model hr hs h, reduced hr hs h he, p.order, ?_,
+  refine ⟨o, ⟨jet_model hr hs h, reduced hr hs h he, p.order, ?_,
     fun i hi => p.base _ (coeffs_mem hr hc hs i hi),
     fun n => p.base _ (P_mem hr hs hk hd n), p.ne, p.pole,
-    p.estimate hh hv' hu, p.estimate hh hv' hv⟩
+    p.estimate hh hv' hu, p.estimate hh hv' hv⟩, p⟩
   intro q
   rw [← map_ratCast (algebraMap ℝ ℂ⸨X⸩)]
   exact p.base _ ((realBase A).algebraMap_mem _)
