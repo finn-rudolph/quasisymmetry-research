@@ -1,4 +1,4 @@
-Last updated 2026-12-15 14:22 by the orchestrator
+Last updated 2026-12-15 14:24 by the orchestrator
 
 # Round 24: lanes
 
@@ -19,12 +19,10 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ### Lean proof organization
 
-- After the proof is complete, move large generated tables, expanded
-  arithmetic and self-contained generated checks to `lean-pressure/QS/Data/`.
-  Keep the mathematical steps and short applications in `QS/Proofs/`.
-  Update generators, imports and register together. Check reproducibility,
-  frozen interfaces and the final comparator on the reorganized version.
-  The user prioritizes separation over line counts. See X240 for timing.
+- [X252](../../swarm/X252/BRIEF.md) will review X209 and the other
+  generated files in `lean-pressure/QS/Proofs/`. **Await the user's
+  decision after the review before changing these files.** X240 is
+  a separate timing comparison using private copies only.
 
 ### Proposals for analytic fields
 
@@ -80,7 +78,9 @@ X245 reserved for [The two final harmonic filters (25)](../../swarm/X245/BRIEF.m
 
 X246 reserved for [Two rational-function obstructions on the clock curve (25)](../../swarm/X246/BRIEF.md), Astra xhigh, after X211.
 
-Next free IDs: M262 (Claude, on hold), X252 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X252 reserved for [publication choices for generated Lean algebra](../../swarm/X252/BRIEF.md), next available slot, read-only review for the user.
+
+Next free IDs: M262 (Claude, on hold), X253 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.

@@ -69,6 +69,13 @@ Read in separate calls so no file is truncated.
 
 ## Lean formalization of Question 1
 
+- User, 15 Dec 14:22. X252 to review X209 and all other generated files
+  in Proofs under the new policy. Highest priority at next free slot.
+  Report the recommendations to the user and **ask them to decide how
+  to proceed before any cleanup**. Hold changes to these files, including
+  X250's proposed shortcut to 23. Existing builds and the separately
+  authorized X240 measurements in private copies may continue.
+
 - User, 15 Dec 13:25. Follow the four practices from R20. Separate
   large certificate work from the mathematics. First prove how a named
   identity is used and specify the inputs, guards, source and test.
@@ -865,8 +872,7 @@ Read in separate calls so no file is truncated.
 - User, 15 Dec 12:19. Separate large generated files from the conceptual
   proofs. Prefer `lean-pressure/QS/Data/` for all bulky generated content.
   No line-count target. For new work do this at the generator when practical.
-  After proof completion clean up the existing mixed files as a separate
-  task before final verification. Move closed tables and generated checks,
+  Existing file cleanup now awaits the user's decision after X252. Move closed tables and generated checks,
   leave short applications in Proofs. Regenerate imports and register rows.
   Data must have no unfinished dependencies. Keep all frozen hashes intact.
 
@@ -925,4 +931,4 @@ Read in separate calls so no file is truncated.
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X252 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X253 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
