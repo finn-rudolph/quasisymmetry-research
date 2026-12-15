@@ -136,7 +136,7 @@ public theorem strain_deriv (hin : Input U Γ o n r B K Ψ h Φ) {x : E3} (hx : 
   have hxU := hin.subset hx
   set ℓ : ℝ → E3 := fun t => x + t • v with hℓdef
   have hℓ : HasDerivAt ℓ v 0 := by
-    simpa using ((hasDerivAt_id (0 : ℝ)).smul_const v).const_add x
+    simpa [hℓdef] using ((hasDerivAt_id (0 : ℝ)).smul_const v).const_add x
   have hℓ0 : ℓ 0 = x := by simp [hℓdef]
   have hDW : HasDerivAt (fun t => fderiv ℝ W (ℓ t)) (fderiv ℝ (fderiv ℝ W) x v) 0 :=
     (hin.differentiableAt_fderiv_W hxU).hasFDerivAt.comp_hasDerivAt_of_eq 0 hℓ hℓ0.symm
@@ -175,7 +175,7 @@ public theorem inner_radial_fderiv_W (hin : Input U Γ o n r B K Ψ h Φ) {x : E
   -- the azimuthal row of the derivative of (80)
   have h1 : inner ℝ τ (fderiv ℝ (fderiv ℝ W) x τ v) = 0 := by
     have hs := hin.strain_deriv hx v τ
-    rw [hBx, map_smul, map_smul, hin.fderiv_W_rotation hx, inner_zero_right, add_zero,
+    rw [hBx, map_smul, hin.fderiv_W_rotation hx, inner_zero_right, add_zero,
       real_inner_comm τ (fderiv ℝ W x _), hin.inner_rotation_fderiv_W hx, add_zero,
       real_inner_smul_left, real_inner_smul_left, real_inner_comm τ] at hs
     have : inner ℝ τ (fderiv ℝ (fderiv ℝ W) x v τ) = 0 := by
@@ -198,8 +198,9 @@ public theorem inner_radial_fderiv_W (hin : Input U Γ o n r B K Ψ h Φ) {x : E
     funext fun t => hin.inner_rotation_fderiv_W (circ_mem hin.circle hx t) v
   rw [hfun] at hg
   have h2 := hg.unique (hasDerivAt_const (0 : ℝ) (0 : ℝ))
+  have hcross : cross n τ = -(x - o) := cross_rotationField hin.circle.1 hp
   simp only [circ_zero, map_zero, add_zero, crossL_apply, ← hτ,
-    cross_rotationField hin.circle.1 hp, inner_neg_left, h1, zero_add, neg_eq_zero] at h2
+    hcross, inner_neg_left, h1, zero_add, neg_eq_zero] at h2
   exact h2
 
 /-- `div W = 0` in coordinates. -/
@@ -226,7 +227,7 @@ public theorem fderiv_W_eq (hin : Input U Γ o n r B K Ψ h Φ) {x : E3} (hx : x
     have htr := trace_circle_frame hin.circle hx M
     rw [hin.trace_fderiv_W (hin.subset hx), hin.inner_radial_fderiv_W hx,
       hin.inner_rotation_fderiv_W hx] at htr
-    have h0 : inner ℝ n (M n) = 0 := by linarith
+    have h0 : inner ℝ n (M n) = 0 := by simpa using htr.symm
     rw [hnormal n, h0, zero_smul]
   have hMτ : M τ = 0 := hin.fderiv_W_rotation hx
   conv_lhs => rw [frame_expand hin.circle hx w]
@@ -234,6 +235,7 @@ public theorem fderiv_W_eq (hin : Input U Γ o n r B K Ψ h Φ) {x : E3} (hx : x
     add_zero, hnormal (x - o), smul_smul, shear]
   congr 1
   field_simp
+  rfl
 
 end Input
 
