@@ -1,0 +1,42 @@
+Tested worktree d81810b684804b41ab3f090bcaa73167f9488cea
+swarm/ORCH/cluster/pressure_replay.sh X191 d81810b684804b41ab3f090bcaa73167f9488cea 33120000 0 RadialTransport
+ReplayChallenge has one placeholder per target. ReplaySolution imports the actual proof modules.
+Elapsed time includes builds, export and all six replays inside the comparator sandbox.
+
+016244fd82c07e9a440c2b6ae4ba6cafd6450275e2c1362ec47b456c278b621a  QS/Defs/BoozerDisk.lean
+614cd52b0c46f90cd83f1819a5b11b0a9cfa3fb3bd7baedca88f4b003667fbed  QS/Defs/Curves.lean
+ea6870eb538e37f8370e3c5c3c4b2c5ab84ef4c7ae2a303b3ae126bb8167db9e  QS/Defs/DiskGauges.lean
+6da493c89d6dd8a988bf4170380e65c9d5fc6e7c5fc8bff92f211fec298486c5  QS/Defs/DiskTransport.lean
+f53082a6a9ac564bccafc87b68744bcc2feab3bde3507965acf3c7604f4647d8  QS/Defs/Equilibrium.lean
+a04346345419981aafbf00f0e4e5b11bc72db3ec54d8c9565ab88709f7f8c59a  QS/Defs/Frenet.lean
+488fec5a0037a8a150faae85705a541314ba022ada713e7b038618cf0118ad41  QS/Defs/Space.lean
+7861de51bbcdf60732d6dfad01544900c537bdd8689a3873a87b8315e0349e31  QS/Defs/TransportPairs.lean
+c7d6123260a8dda43301542e61a40be10dfdf121ca3905db79136fe5accbb586  QS/Statements/RadialTransport.lean
+
+Resolving dependencies
+Building QS.Tests.ReplayChallenge
+⚠ [5572/5573] Built QS.Tests.ReplayChallenge (37s)
+warning: QS/Tests/ReplayChallenge.lean:4:15: declaration uses `sorry`
+Build completed successfully (5573 jobs).
+Building QS.Tests.ReplaySolution
+✔ [5868/5869] Built QS.Tests.ReplaySolution (6.9s)
+Build completed successfully (5869 jobs).
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 44948 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 44947 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 44947 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Elapsed 640.42 s

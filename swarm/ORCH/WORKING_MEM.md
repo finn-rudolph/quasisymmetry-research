@@ -94,7 +94,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–11, 18, 31–32, 36–37 and 42. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
   Ordinary check PASS, 16,535 declarations on f6f0162. Six-kernel checks
-  passed 01–11, 31, 42 and all twenty-five proved witnesses. See their evidence files.
+  passed 01–11, 18, 31, 42 and all twenty-five proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -401,7 +401,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - X198 (19) is reserved. Upcoming work is all Astra xhigh.
 
 - X191 finished proof of 18 at 9a5a6ec with M254's saved progress.
-  Combined at d81810b, passed job 33120000, merged 88e91a2. Replay RadialTransport in job 33121522.
+  Combined at d81810b, passed job 33120000, merged 88e91a2. All six kernels accepted 18 in job 33121522.
 
 - X189 started 2026-12-14 20:36 EST. Astra xhigh, 2-3, 4 GB, 5 h, worktree. local continuation at nonzero pairing. Prove the local Carleman implication required for 33.
 
@@ -427,6 +427,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   or GAP. Integrate after X192. Replay DefiniteBoozerDisk.
 
 - X197 started 2026-12-14 21:02 EST. Astra xhigh, 8-11, 4 GB, 5 h, worktree. meridional geometry at a zero pairing torus. Supply the common frame and estimates for both mode bounds of 34.
+
+- X195 closed jet_velocity and reconstructed in 12 at a3c8da6,
+  no GAP, no new open lemma. Two other lemmas remain for 12.
 
 ## Round 23
 
