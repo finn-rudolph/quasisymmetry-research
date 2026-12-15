@@ -3,6 +3,7 @@ module
 public import QS.Defs.Moments
 public import QS.Proofs.RankSliceConic
 import QS.Proofs.PeriodicMomentConstant
+import QS.Proofs.SliceDriftTaylor
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.Deriv.Add
@@ -22,7 +23,7 @@ and the paragraph after (3), X157/REVIEW §3).
 `IsDriftSystem` is the drifting system on the whole line, with both moment laws only where
 `r > 0`. From it:
 
-* `drift_arc_S_const` (open): X156/rigidity §§2–4 with the drift `m' = 1 + 2y/w` and the extra
+* `drift_arc_S_const`: X156/rigidity §§2–4 with the drift `m' = 1 + 2y/w` and the extra
   `-S'` in the second law: on a mixed arc (`x y ≠ 0`) with a nonconstant forcing polynomial,
   `S' = 0`;
 * `IsDriftSystem.forcing_zero`: if `x ≠ 0` somewhere then `p₁ = p₂ = p₃ = 0`. On an interval
@@ -39,15 +40,13 @@ namespace QS.RankSlice
 open scoped ContDiff
 open PeriodicMoment
 
-/-- X156/rigidity §§2–4 for the drifting moments of X157/constant (3) (open). Same hypotheses as
+/-- X156/rigidity §§2–4 for the drifting moments of X157/constant (3). Same hypotheses as
 M204's `PeriodicMoment.mixed_arc_S_const` for companion 10, with the drift `m' = 1 + 2y/w`
 instead of `m' = 2y/w`, without the mean subtractions `α, β`, and with the extra `-S'` in the
 second law. Source: X157/constant §1 (bullets on §§2–4), X157/REVIEW §3 second and third
-paragraphs (ACCEPTED). The proof of companion 10's version is the differential-field library
-`QS/Proofs/MomentField*.lean` with `QS/Proofs/TaylorFieldMixedArc.lean` (lanes M207, M212); the
-changes needed are listed by X157: one extra constant component `∂_m` in the vector field of §2,
-`ζ̇ = e₀ - 4/N` with the cancellation in `(𝒯 + ζa)˙` in §3, and in §4 the curve
-`(m_ν ν' - 1)² + ν'² = 4Eν² - ν` with `m' → 1` at poles of `w`. -/
+paragraphs (ACCEPTED). The SliceDrift modules implement the
+changes to the companion 10 argument. They use the same valuation and chart theorems.
+The new unit term in m' also simplifies the case of simultaneous poles of w and time. -/
 public theorem drift_arc_S_const (E g lam C p₀ p₁ p₂ p₃ : ℝ) (w x y m : ℝ → ℝ) (a b : ℝ)
     (hw : ContDiff ℝ ∞ w) (hx : ContDiff ℝ ∞ x) (hy : ContDiff ℝ ∞ y) (hm : ContDiff ℝ ∞ m)
     (hE : 0 < E) (hpos : ∀ s ∈ Set.Ioo a b, 0 < w s)
@@ -60,7 +59,11 @@ public theorem drift_arc_S_const (E g lam C p₀ p₁ p₂ p₃ : ℝ) (w x y m 
       w s * (p₀ + 2 * p₁ * m s + p₂ * (m s ^ 2 + (w s)⁻¹ ^ 2)) - deriv (Moments.S E x y) s)
     (hp : ¬(p₁ = 0 ∧ p₂ = 0 ∧ p₃ = 0)) (hab : a < b)
     (hxy : ∀ s ∈ Set.Ioo a b, x s ≠ 0 ∧ y s ≠ 0) :
-    ∀ s ∈ Set.Ioo a b, deriv (Moments.S E x y) s = 0 := sorry
+    ∀ s ∈ Set.Ioo a b, deriv (Moments.S E x y) s = 0 := by
+  refine SliceDrift.mixed_arc_S_const_of_formal E g lam C 0 0 p₀ p₁ p₂ p₃ w x y m a b
+    hw hx hy hm hE hpos hwd hmd hen ?_ ?_ hp hab hxy
+  · simpa only [sub_zero] using h1
+  · simpa only [sub_zero] using h2
 
 /-- The drifting moment system of X157/constant (1)–(3) on the whole line. The moment laws are
 assumed only where `r > 0`. -/
