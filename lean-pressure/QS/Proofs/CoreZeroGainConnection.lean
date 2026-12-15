@@ -63,9 +63,10 @@ theorem smallDiag {X : VF} (s : r.frame.Smooth X)
   refine k.neg_left.congr' ?_ (EventuallyEq.refl _ _)
   filter_upwards [r.location] with v hv
   have d := r.frame.constant_self s h hv.2
-  change -inner ℝ _ _ = inner ℝ _ (_ - _)
+  let x := r.sample v.1 v.2
+  change -inner ℝ (X x) (D X r.b.B x) = inner ℝ (X x) (D r.frame.b.B X x - D X r.b.B x)
   rw [inner_sub_right]
-  exact (congrArg (· - _) d).trans (zero_sub _ ) |>.symm
+  exact ((congrArg (fun t => t - inner ℝ (X x) (D X r.b.B x)) d).trans (zero_sub _)).symm
 
 theorem sideN : r.Side (bracket r.b.B r.N) := by
   refine ⟨r.frame.sBracket r.frame.sB r.frame.sN,

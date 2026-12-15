@@ -64,7 +64,7 @@ theorem replace_square : Modulo r.M₄ (r.K^2) ((r.start r.frame.height*r.κ)^2)
     exact sq_abs _
   rw [q]
   unfold Modulo
-  rw [sq_sub_sq,mul_comm]
+  rw [sq_sub_sq]
   exact times r.coupling_mod.symm (r.bθ.add (times r.bκ r.bHeight.1))
 
 theorem normalize : r.start r.c * r.start r.c⁻¹ =ᶠ[sweep] 1 := by
@@ -90,7 +90,7 @@ theorem frozen (h : r.RealRows j) (e : 2 ≤ j) :
     ((d.mul half_bound).right ((r.bZ e).trans (r.bJ _)))
   have a := times ((f.symm.scale (r.M_real _)).merge h.linear) r.bHeight.1
   have p := ((r.coupling_mod.mul r.bForce.1).right ((r.bRaw e).trans (r.bJ _))).scale
-    (r.M_real _)
+    (r.M_real j)
   apply (p.symm.add (Modulo.refl _)).merge
   exact (Modulo.of_eq (by ring)).merge a
 
@@ -108,7 +108,6 @@ theorem sequence (h : r.RealRows j) (e : 2 ≤ j) :
   filter_upwards [r.normalize] with x hx
   simp only [Pi.mul_apply,Pi.add_apply,Pi.one_apply] at hx ⊢
   have a := congrArg (fun t => t * (seq v x * r.Q x * r.θ x * r.raw j x)) hx
-  dsimp only at a
   linarith only [a]
 
 end RealRows
