@@ -102,3 +102,40 @@ LEAN_NUM_THREADS=2 lake build QS.Lib.ClockEndBalanceStationaryLarge > ../../out/
 Request two cores, 32 GiB and 60 minutes, preemptible. Return exit
 status, peak memory and stripped log. Success verifies third_growth and
 the revised third_leading. A failure needs inspection of the diagnostic.
+
+## local
+
+Final combined cached check at X241 revision `bff4d6b`. Please
+reuse a pressure project cache including any of third2, waves,
+reverse or even if available. This check necessarily imports all
+five Large modules. Use four cores, 120 GiB and 90 minutes,
+preemptible. The workstation cannot handle a reduction of the
+packed N. If even has failed with a mathematical error, hold this
+request and alert X241 instead.
+
+```bash
+set -e
+mkdir -p ../out/X241/local
+cd lean-pressure
+export LEAN_NUM_THREADS=2
+lake build QS.Proofs.ClockCurveExclusionLocal > ../../out/X241/local/build.log 2>&1
+cat > ../../out/X241/local/check.lean <<'LEAN'
+import QS.Proofs.ClockCurveExclusionLocal
+open QS.ClockCurve.Curve
+#print axioms EndPlace.three_fifths
+#print axioms EndPlace.bounded_parameters
+#print axioms EndPlace.divergent_rates
+#print axioms EndPlace.local_type
+#print axioms EndPlace.Y_over_k
+#print axioms Rates.Coupled.Data.opposite
+#print axioms Rates.Band.leadingN
+#print axioms IntegerJet.Ready.riccati
+LEAN
+lake env lean ../../out/X241/local/check.lean > ../../out/X241/local/axioms.log 2>&1
+```
+
+Expected sorryAx in bounded_parameters, divergent_rates and local_type
+only, from the nine named raw disk tests listed in certificates.md.
+Expect only propext, Classical.choice and Quot.sound in the other five.
+Please return stripped logs, status and accounting. A failure needs
+diagnosis and a targeted rerun. No check.sh or comparator.
