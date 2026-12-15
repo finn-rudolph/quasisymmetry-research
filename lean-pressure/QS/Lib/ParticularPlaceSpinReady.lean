@@ -34,7 +34,7 @@ theorem Motion.spinning_chart (m : Motion h (u 2) x p Y) (hv : IsPlace v) (hk : 
     (hy : HasLimit v (Y / k) t) :
     Chart v k⁻¹ k⁻¹ (spinW 1) flat (jet h x p Y u) (spinning u J r t 1) := by
   have hp := hl.add hx
-  rw [sub_add_cancel, 
+  rw [sub_add_cancel,
     show J * u 2 * r + J * u 2 = J * u 2 * (r + 1) by ring] at hp
   have hd : HasLimit v (h.diff k / k) (J * u 2 * r * 1) := by rwa [m.log_k, mul_one]
   rw [flat_eq]

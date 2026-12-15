@@ -51,7 +51,7 @@ theorem pair_exclusion (m : Motion h (u 2) x p Y) (hn : u 2 * u 3 = 1)
   have hr := l.log m.nk hk'.ne' hl nr
   have hs := l.log m.nk hk'.ne' hl nq
   rw [← Rat.cast_div, neg_mul] at hr hs
-  have L := (pair_chart u l m.nk hk hx ht nr nq hR hQ hr hs).shift_sign J
+  have L := (pair_chart u l m.nk hx ht nr nq hR hQ hr hs).shift_sign J
   have hr' : v ((k ^ 2 * R)⁻¹ * k ^ 4) < 1 := by
     rw [show (k ^ 2 * R)⁻¹ * k ^ 4 = k ^ 2 / R by field_simp [m.nk], map_div₀,
       div_lt_one₀ (zero_le.trans_lt hR')]

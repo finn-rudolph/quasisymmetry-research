@@ -21,7 +21,7 @@ noncomputable def bothData (u : ℕ → ℂ) (X A B : ℂ) (i : ℕ) : ℂ :=
   else if 12 ≤ i ∧ i < 19 then rise (2 * X) (-(X * B)) 1 (i - 12)
   else if 19 ≤ i ∧ i < 25 then 0 else u i
 
-theorem pair_chart (u : ℕ → ℂ) (l : Scale h v (k ^ 2)) (nk : k ≠ 0) (hk : v k < 1)
+theorem pair_chart (u : ℕ → ℂ) (l : Scale h v (k ^ 2)) (nk : k ≠ 0)
     (hx : HasLimit v (k ^ 2 * x) X) (ht : HasLimit v (k ^ 2 * (h.diff (k ^ 2) / k ^ 2)) (-(2 * X)))
     (nR : R ≠ 0) (nq : q ≠ 0) (hr : v (k ^ 2 * R) < 1) (hs : v (k ^ 2 * q) < 1)
     (ha : HasLimit v (k ^ 2 * (h.diff R / R)) (-(X * A)))
