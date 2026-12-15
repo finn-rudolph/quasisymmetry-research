@@ -75,7 +75,8 @@ theorem Y_pole (hk : v.o u.k < 0) (ht : u.T ∉ v.reg) : u.Y ≠ 0 ∧ v.o u.Y <
       (v.reg.mul_mem (v.const u.n) (v.inv_K hk).regular)
   exact ⟨fun e => he (Or.inl e),lt_of_not_ge fun h => he (Or.inr h)⟩
 
-theorem divergent_table (hc : Coupled.test = true) (hk : v.o u.k < 0) (ht : u.T ∉ v.reg) :
+theorem divergent_table (hc : Coupled.test = true) (hb : Band.testN = true)
+    (hk : v.o u.k < 0) (ht : u.T ∉ v.reg) :
     u.Slow ∨ (v.o u.k = v.o u.z ∧ v.small (u.x-c (-Complex.I*u.n)) ∧
       ∃ t : ℂ, t ≠ 0 ∧ v.small (u.Y/u.k-c t)) := by
   obtain ⟨s,h⟩ := v.sign_exists hk
@@ -83,7 +84,7 @@ theorem divergent_table (hc : Coupled.test = true) (hk : v.o u.k < 0) (ht : u.T 
   have hn' := div_ne_zero hn u.nk
   have ho := (v.mem.mp (v.Y_over_k hk)).resolve_left hn'
   rw [v.law.div hn u.nk] at ho
-  have he := (sub_nonneg.mp ho).eq_or_lt.resolve_right (no_inner hc h hn hl)
+  have he := (sub_nonneg.mp ho).eq_or_lt.resolve_right (no_inner hc hb h hn hl)
   obtain ⟨t,nt,hy⟩ := v.nonzero_value (div_mem u.state.2.2.2.2.2 u.state.1) hn'
     (by rw [v.law.div hn u.nk,he,sub_self])
   obtain ⟨a,b,f,hf⟩ := fast_data h hy nt

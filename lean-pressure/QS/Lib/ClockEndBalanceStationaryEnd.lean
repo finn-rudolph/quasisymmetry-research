@@ -1,6 +1,6 @@
 module
 
-public import QS.Lib.ClockEndBalanceStationaryRows
+public import QS.Lib.ClockEndBalanceReverse
 public import QS.Lib.ClockEndBalanceStationaryElim
 public import QS.Lib.ClockEndBalanceStationaryTest
 public import QS.Lib.ClockEndBalanceSignature
@@ -57,38 +57,46 @@ namespace Rates.Stationary
 variable (f : Stationary w s t a b l m)
 include f
 
-/-- X152 fourier, stationary Q₄,C₄₂ entries at negative pilot matches. -/
-theorem negative_rows (hs : s = -1) :
-    (w.index u.k = 1/2 → 38*a+36 = 0 ∧ 7*a-36 = 0) ∧
-    (w.index u.k = 1 → (48:ℂ) = 0) := sorry
+/-- The one C₄₂ coefficient needed at negative half speed.
+The N and M combination already gives 37a = 36. -/
+theorem negative_half_raw (hs : s = -1) (hr : w.index u.k = 1/2) : 7*a-36 = 0 := sorry
 
 /-- X152 fourier, stationary C₄₂ at third-harmonic matches. -/
 theorem third_entries : ThirdTests (w.index u.k) s l m := sorry
 
-theorem negative_pilots (hs : s = -1) : a = 0 ∧ b = 0 := by
-  obtain ⟨h₁,h₂⟩ := f.negative_rows hs
-  constructor
-  · by_contra ha
-    obtain ⟨ht,hu⟩ := h₁ (by linarith [f.pair.ma ha])
-    have he : (1620:ℂ) = 0 := by linear_combination 7*ht-38*hu
-    norm_num at he
-  · by_contra hb
-    have he := f.pair.mb hb
-    rw [show w.index 1 = 0 by rw [EndPlace.index,w.law.one,zero_div]] at he
-    have hh := h₂ (by linarith)
+theorem negative_pilots (hN : testN = true) (hR : Reverse.test = true) (hs : s = -1) :
+    a = 0 ∧ b = 0 := by
+  have he := f.reverse_eq hs pilot_leading hN hR
+  have ha : a = 0 := by
+    by_contra hn
+    have hr : w.index u.k = 1/2 := by linarith [f.pair.ma hn]
+    have hl : l = 0 := by by_contra h; linarith [f.ml h]
+    have hm : m = 0 := by by_contra h; linarith [f.mm h]
+    rw [hr,hl,hm] at he
+    push_cast at he
+    have hu := f.negative_half_raw hs hr
+    have hh : (12960:ℂ) = 0 := by linear_combination 7*he-444*hu
     norm_num at hh
+  refine ⟨ha,?_⟩
+  by_contra hb
+  have ht := f.pair.mb hb
+  rw [show w.index 1 = 0 by rw [EndPlace.index,w.law.one,zero_div]] at ht
+  have hr : w.index u.k = 1 := by linarith
+  have hl : l = 0 := by by_contra h; linarith [f.ml h]
+  have hm : m = 0 := by by_contra h; linarith [f.mm h]
+  norm_num [hr,ha,hl,hm] at he
 
-theorem speeds (hN : testN = true) :
+theorem speeds (hN : testN = true) (hR : Reverse.test = true) :
     s = 1 ∧ a = 0 ∧ (w.index u.k = 1/2 ∨ w.index u.k = 1 ∨ (w.index u.k = 3/4 ∧ m = 1/72)) := by
   have h : Signed w s := f.fit.signed
-  exact eliminate (w.positive h.hk) h.sign f.pair.ma (fun hs => (f.negative_pilots hs).1) f.ml f.mm
-    f.third_entries (f.second_eq f.negative_pilots pilot_leading hN)
+  exact eliminate (w.positive h.hk) h.sign f.pair.ma (fun hs => (f.negative_pilots hN hR hs).1) f.ml f.mm
+    f.third_entries (f.second_eq (f.negative_pilots hN hR) pilot_leading hN)
 
 theorem signature (hs : s = 1) (ha : a = 0) :
     u.Signature (1/2-w.index u.k : ℚ) ((w.index u.k)^2-4*w.index u.k/3+1/2 : ℚ) := by
   have hf := (finite w s t a b l m).u₀_read.mp (Point.q_bounded f.fit rfl)
   dsimp only [finite] at hf
-  have hm := f.first_eq f.negative_pilots pilot_leading
+  have hm := f.first_eq (fun hx => by rw [hs] at hx; norm_num at hx) pilot_leading
   rw [hs,ha,Rat.cast_one] at hf hm
   apply real_signature
   · push_cast

@@ -35,8 +35,8 @@ could also supply the leading divergent test below.
   In this code r = index k > 0 and s is the tilt sign, so signed
   R = r s. Both signs use the same clock and amplitudes in +i units.
   Thus the F of X152 has the opposite sign for negative R.
-  Stationary.negative_rows needs the two entries for negative half
-  and one entry for negative unit speed in the same table. Consumers
+  Stationary.negative_half_raw needs just C42 at negative half
+  speed. N+12in M excludes negative unit speed. Consumers
   are Stationary.negative_pilots and Stationary.speeds.
 * ClockEndBalanceEdge. Fast.direct_raw requires the second direct
   relation in C42 only at r = 1/4 or at r = 3/4 with s = −1.

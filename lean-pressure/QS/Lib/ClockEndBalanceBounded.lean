@@ -111,9 +111,9 @@ theorem full_quartic (hr : w.index u.k = 1) (hp : u.Signature (-1/2) (1/6)) (hz 
     (d := 4) (by rw [hr]; norm_num) 3
   exact fun h => he.mpr h (f.full_four_raw hr hp hz hn hv)
 
-theorem classify (hN : testN = true) (hF : Full.testN = true) :
+theorem classify (hN : testN = true) (hR : Reverse.test = true) (hF : Full.testN = true) :
     (u.Half ∧ w.index u.k = 1/2) ∨ (u.Matched ∧ w.index u.k = 1) := by
-  obtain ⟨_,ha,hr⟩ := f.speeds hN
+  obtain ⟨_,ha,hr⟩ := f.speeds hN hR
   rcases hr with hr|hr|⟨hr,hm⟩
   · have hp := f.half_profile hr ha
     have hn := f.half_absent hr ha
@@ -129,13 +129,13 @@ theorem classify (hN : testN = true) (hF : Full.testN = true) :
 end Rates.Stationary
 
 theorem EndPlace.stationary_parameters (v : EndPlace u)
-    (hD : Envelope.stable 23 Level.d tailD = true) (hN : testN = true) (hF : Full.testN = true)
+    (hD : Envelope.stable 23 Level.d tailD = true) (hN : testN = true) (hR : Reverse.test = true) (hF : Full.testN = true)
     (hk : v.o u.k < 0) (ht : u.T ∈ v.reg) :
     v.small (u.x-c (-Complex.I*u.n)) ∧
     ((u.Half ∧ v.index u.k = 1/2) ∨ (u.Matched ∧ v.index u.k = 1)) := by
   obtain ⟨s,h⟩ := v.sign_exists hk
   obtain ⟨t,a,b,l,m,f⟩ := stationary h (v.Y_mem hk ht) hD
-  obtain ⟨rfl,_⟩ := f.speeds hN
-  exact ⟨h.growing,f.classify hN hF⟩
+  obtain ⟨rfl,_⟩ := f.speeds hN hR
+  exact ⟨h.growing,f.classify hN hR hF⟩
 
 end QS.ClockCurve.Curve

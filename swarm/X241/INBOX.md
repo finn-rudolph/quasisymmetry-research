@@ -52,3 +52,7 @@ cluster requests and return PAUSED, with a short handoff in NOTES.
 Your two jobs have been submitted. We will give you the rest of your
 time after they report. The user wants a review of generated files,
 and this will free a slot while your builds are queued.
+
+ORCH 14:25 EST. X244 just finished, so the slot is available. Keep going if you have independent work. Pause when blocked on cluster results.
+
+ORCH 14:28 EST. The first two jobs are running. X241/even submitted, job 33139890.
