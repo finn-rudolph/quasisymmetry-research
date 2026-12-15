@@ -1,0 +1,24 @@
+check
+wall=2062.98 user=777.97 sys=158.26 maxrssKiB=3837920 majflt=242347 inputs=73867808 exit=0
+export
+wall=2147.44 user=207.73 sys=173.99 maxrssKiB=3025000 majflt=427495 inputs=150201248 exit=0
+compare
+wall=14.72 user=14.26 sys=0.37 maxrssKiB=450552 majflt=39 inputs=99408 exit=0
+controls
+wall=193.47 user=8.33 sys=6.69 maxrssKiB=1889004 majflt=8959 inputs=2555456 exit=0
+first-controls
+Command exited with non-zero status 3
+wall=753.21 user=17.56 sys=29.64 maxrssKiB=1556760 majflt=32040 inputs=9293104 exit=3
+check launch Tue Dec 15 06:46:41 EST 2026
+lean-pressure/.lake/check created 2026-12-15 07:02:24.336543719 -0500, modified 2026-12-15 07:21:04.134643097 -0500
+lean-pressure/.lake/check/Axioms.lean created 2026-12-15 07:05:16.676868041 -0500, modified 2026-12-15 07:05:16.677316980 -0500
+lean-pressure/.lake/check/axioms.out created 2026-12-15 07:21:04.134643097 -0500, modified 2026-12-15 07:21:04.136643101 -0500
+export launch Tue Dec 15 07:33:50 EST 2026
+First controls failed compiling extra case with private import. Diagnostic follows.
+fixture/QS/Lib/More.lean:11:14: error(lean.unknownIdentifier): Unknown identifier `exposed`
+
+Note: A public declaration `exposed` exists but is imported privately; consider adding `public import QS.Lib.Origin`.
+fixture/QS/Lib/More.lean:11:24: error(lean.unknownIdentifier): Unknown identifier `exposed`
+
+Note: A public declaration `exposed` exists but is imported privately; consider adding `public import QS.Lib.Origin`.
+unfinished, child exit 1

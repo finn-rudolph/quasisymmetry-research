@@ -1,0 +1,44 @@
+X231 internal checks, Lean sources at 41351c7
+
+SW_MEM_GB=5 swarm/sw lean-pressure X231 lake build QS.Proofs.RankOneDisk_witness
+✔ [6320/6321] Built QS.Proofs.RankOneDisk_witness (4.1s)
+Build completed successfully (6321 jobs).
+
+lean-pressure/scratch/X231.lean
+module
+
+import QS.Proofs.RankOneDisk_witness
+import QS.Proofs.RankOneDiskWitnessFree
+
+open QS QS.FillingExample
+
+example (p₀ : ℝ) : ∃ d, VerticalControl p₀ d := RankOneDiskWitness.vertical p₀
+example (p₀ : ℝ) : ∃ d, RadialControl p₀ d := RankOneDiskWitness.radial p₀
+
+#print axioms QS.RankOneDiskWitness.vertical
+#print axioms QS.RankOneDiskWitness.radial
+#print axioms QS.RankOneDiskWitness.free
+#print axioms QS.RankOneDisk_witness.proof
+
+SW_MEM_GB=5 swarm/sw lean-pressure X231 lake lean scratch/X231.lean
+'QS.RankOneDiskWitness.vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankOneDiskWitness.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankOneDiskWitness.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankOneDisk_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Selected lines from SW_TIMEOUT=3600 SW_MEM_GB=5 swarm/sw lean-pressure X231 check.sh
+== lean/check.sh in X231/lean-pressure
+== 1. register and hashes
+  174 rows, 136 frozen; 2592 project files
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 51
+== 4. axioms (every declaration outside QS/Tests/)
+  75467 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+== status of the statements (X.proof)
+  QS.RankOneDisk.proof                     frozen   proved
+  QS.RankOneDisk_witness.proof             frozen   proved
+== result
+  PASS
+Exit 0

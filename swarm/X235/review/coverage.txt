@@ -1,0 +1,94 @@
+lean-pressure/check.py: OK
+lean-pressure/check.sh: OK
+lean-pressure/lake-manifest.json: OK
+lean-pressure/lean-toolchain: OK
+swarm/X230/review/probe.py: OK
+Lean toolchain from the retained module paths
+src/lean/Lean/Util/CollectAxioms.lean: OK
+src/lean/Lean/Util/FoldConsts.lean: OK
+src/lean/Lean/Declaration.lean: OK
+src/lean/Lean/Environment.lean: OK
+src/lean/Lean/Elab/Import.lean: OK
+src/lean/Lean/Replay.lean: OK
+Pressure toolchain copy
+src/lean/Lean/Util/CollectAxioms.lean: OK
+src/lean/Lean/Util/FoldConsts.lean: OK
+src/lean/Lean/Declaration.lean: OK
+src/lean/Lean/Environment.lean: OK
+src/lean/Lean/Elab/Import.lean: OK
+src/lean/Lean/Replay.lean: OK
+Statement register by state
+     88 frozen
+88 swarm/X235/review/statement-roots.txt
+Same names in register, git, export targets, P rows and roots.json
+By name and status
+     27 main	Classical.choice,Quot.sound,propext	closed
+     11 main	Classical.choice,Quot.sound,propext,sorryAx	others
+      6 main	Classical.choice,Quot.sound,propext,sorryAx	self
+     25 witness	Classical.choice,Quot.sound,propext	closed
+     19 witness	Classical.choice,Quot.sound,propext,sorryAx	self
+Direct placeholder references, unique names
+[
+  127,
+  54
+]
+Project modules, included / tests
+2407
+39
+Repeated names by selected module prefix
+      4 Init
+      1 Lean
+     36 Mathlib
+    109 QS
+      2 Std
+IDs, structural names and kinds of all selected axioms and opaque definitions
+108 ["sorryAx","sorryAx"] ax
+1778 ["propext","propext"] ax
+3135 ["Classical.choice","Classical","choice"] ax
+4145 ["Quot.sound","Quot","sound"] ax
+59828 ["Lean.opaqueId","Lean","opaqueId"] opaque
+89702 ["String.Internal.append","String","Internal","append"] opaque
+Graph row tags followed by declaration kinds on D rows
+ 132018 D
+      1 END
+      1 I
+   8536 M
+     88 P
+      1 R
+    297 S
+      3 V
+      4 ax
+   1851 ctor
+  26508 def
+   1690 ind
+      2 opaque
+      4 quot
+    254 rec
+ 101705 thm
+D rows by module prefix and private status
+      1 Aesop other
+    140 Batteries other
+     46 Batteries private
+   6515 Init other
+   1244 Init private
+      1 Lean other
+  58002 Mathlib other
+   8278 Mathlib private
+  52521 QS other
+   5268 QS private
+      2 Std other
+Occurrences with a direct edge to ID 108 (sorryAx), by tag, kind, column (9 is value)
+     54 D thm 9
+Modules of direct users
+     54 QS.Proofs
+Direct names match roots.json
+Variant theorem rows
+V 11977 QS.Proofs.ZeroMomentTraceCore ["QS.ZeroMoment.fderiv_field_tangent","QS","ZeroMoment","fderiv_field_tangent"] thm
+D 11977 QS.Proofs.ZeroMomentReturn ["QS.ZeroMoment.fderiv_field_tangent","QS","ZeroMoment","fderiv_field_tangent"] thm
+V 31098 QS.Lib.ParticularPlaceApply ["QS.PressurePlace.Face.amplitudes.eq_24","QS","PressurePlace","Face","amplitudes","eq_24"] thm
+V 31098 QS.Lib.ParticularPlaceChart ["QS.PressurePlace.Face.amplitudes.eq_24","QS","PressurePlace","Face","amplitudes","eq_24"] thm
+D 31098 QS.Lib.ParticularPlaceTripleChart ["QS.PressurePlace.Face.amplitudes.eq_24","QS","PressurePlace","Face","amplitudes","eq_24"] thm
+Number of module files in each suffix
+   8536 .olean
+   8536 .olean.private
+   8536 .olean.server
