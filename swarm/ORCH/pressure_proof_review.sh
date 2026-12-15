@@ -39,6 +39,9 @@ echo "$$" >"$base.pid"
 trap 'log "launcher exits after referee turn (rc $?)"' EXIT
 log "starting fresh pressure proof referee $id at $sha (gpt-6.3-astra xhigh, cores $cores, ${mem}G)"
 prompt="You are the proof referee of $id at $sha. Read rules/lean/PROOF_REFEREE.md and lean-pressure/README.md. Use lean-pressure/ in place of lean/ for this check, via swarm/sw lean-pressure $id check.sh. Leave lean/ alone. No comparator requested. Write $lane/REVIEW.md and do not commit. Cores $cores, ${mem} GB, up to 4 hours. Running beside you: ${peers:-none}."
+if [[ -n ${PRESSURE_REVIEW_FOCUS:-} ]]; then
+  prompt+=" $PRESSURE_REVIEW_FOCUS"
+fi
 systemd-run --user --scope --quiet --slice=swarm.slice -p "MemoryMax=${mem}G" -p MemorySwapMax=0 \
   -p OOMPolicy=continue taskset -c "$cores" timeout -k 60 4h codex --search exec -C "$PWD" --sandbox workspace-write \
   --model gpt-6.3-astra -c 'model_reasoning_effort="xhigh"' --json -o "$base.last.md" "$prompt" \
