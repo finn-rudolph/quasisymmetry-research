@@ -2,13 +2,21 @@
 
 R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds are frozen.
 
-## Start of a session
+## First action after every context compaction or fresh start
 
-1. Read `rules/ORCH.md`, `git log --oneline -30`, this file, `rounds/R24/aim.md`,
+User instruction, 15 Dec. Before making decisions or giving instructions,
+reread the actual files below. Include this step at the top of every handoff.
+Read in separate calls so no file is truncated.
+
+1. Read `rules/ORCH.md`, `rules/COMMON.md`, `rules/CLUSTER.md` and the
+   applicable role rules. For Lean read `rules/lean/*.md`,
+   **all of `lean/README.md`**, and `lean-pressure/README.md`. Apply the
+   user's latest instructions, including Decisions of the user below.
+2. Check `git log --oneline -30`, this file, `rounds/R24/aim.md`,
    `rounds/R24/LANES.md` and the tail of `rounds/R24/JOBS.md`.
-2. Check `swarm/ORCH/watch_round.sh status` and start it if inactive. See HOWTO.
+3. Check `swarm/ORCH/watch_round.sh status` and start it if inactive. See HOWTO.
    Check pending events, brief writers, lanes, referees and the comparator.
-3. Check `timeout 60 ssh -o BatchMode=yes engaging 'squeue --me'`. Login was
+4. Check `timeout 60 ssh -o BatchMode=yes engaging 'squeue --me'`. Login was
    available at R24 opening.
 
 ## Round 24
@@ -61,19 +69,37 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 ## Lean formalization of Question 1
 
+- User, 15 Dec 14:22. X252 to review X209 and all other generated files
+  in Proofs under the new policy. Direct Astra xhigh review started 2026-12-15 14:25, cores 6–7, 1 h.
+  Report the recommendations to the user and **ask them to decide how
+  to proceed before any cleanup**. Hold changes to these files, including
+  X250's proposed shortcut to 23. Existing builds and the separately
+  authorized X240 measurements in private copies may continue.
+
 - User, 15 Dec 13:25. Follow the four practices from R20. Separate
   large certificate work from the mathematics. First prove how a named
   identity is used and specify the inputs, guards, source and test.
   Assign bulk generation and kernel checks to a dedicated lane. Keep
   ordinary small arithmetic with the proof. See the X106/X112 example.
   Before expanding cases, consider a shorter mathematical argument.
-  X250 surveys the existing proof. Review its recommendations and record
-  actionable ones in LANES. Use the cluster for large ordinary builds
-  with matching private caches and reuse verified outputs. Only optimize
+  X250 surveys the existing proof. User, 13:30. Assign promising
+  simplifications to Astra xhigh implementation agents as slots open.
+  Act on early actionable findings, track in LANES and referee. Preserve
+  the frozen statements and verify each replacement on the same target.
+  Use the cluster for large ordinary builds with matching private caches
+  and reuse verified outputs. Only optimize
   a measured bottleneck that matters for verification. See X134/result.
-  X219, X225, X227 and X241 queued in JOBS during maintenance, no SUB yet.
+  Cluster login and Slurm restored by 14:20. All five jobs submitted
+  in JOBS. X241/third 33138838, X241/waves 33138839, X227 33138840,
+  X219 33138849 and X225 33138882. All five building as of 14:26.
+  X241/even 33139890 at 951d220 submitted 14:28, 100 GiB, 90 min.
+  No result yet. Monitor all.
+  Workstation suspension 13:46–14:17. Grant 31 minutes remaining if
+  needed to X214, X241, X244, X250, X239 and X251. All notified.
+  Use pressure_merged.sh <ID> <full revision> targets per HOWTO.
+  Driver dispatch and manifest tested with fake Lake only.
 
-- When the cluster returns after maintenance, launch X240, Astra xhigh,
+- Cluster back. Launch X240 in a free slot, Astra xhigh,
   on the split versus unsplit time and peak memory of the X209
   certificates and other generated pressure files. See swarm/X240/BRIEF.md.
   Include the generated transverse arguments, X226 and X227. Measurement
@@ -133,12 +159,12 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–12, 14–15, 17–19, 24, 31–40 and 42. Witnesses 01–12, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 86,627 declarations on 8f0b070. Six-kernel checks
+- Proved 01–12, 14–15, 17–19, 24, 31–40 and 42. Witnesses 01–17, 31–38, 39 (two), 40, 41 (two) and 43 proved.
+  Ordinary check PASS, 91,700 declarations on 612ef83, merged c320ade. Six-kernel checks
   passed 01–11, 17–19, 31–33, 36–38, 42 and the first twenty-five proved witnesses, excluding witness 12. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
-  reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
-  at the end for the comparator checks.
+  reporting a GAP, a failed check, new open lemmas or unfamiliar
+  certificate methods. Reserve full comparison for the final release.
 - See rounds/R24/formalization/benchmarks.md. M190, M193 and M200 optimized
   X151 C/M/N. M200 merged 731507e. All 898 inputs to the statements identical.
   Combined export all six kernels at 4 GiB of virtual address space. Use
@@ -607,9 +633,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   and vacuum build remain untouched. Retain all six kernel checks.
 
 - X225 paused at df02155 at 08:31 after 167 min. Worktree intact.
-  transferRemainder passed. OUTULData0 hit 5 GiB. No jobs submitted.
-  When cluster returns, use the pinned X225 revision and instructions
-  in X225:swarm/X225/NOTES.md. Request 2 CPUs, 32 GiB, 5 h, one
+  transferRemainder passed. OUTULData0 hit 5 GiB. Job 33138882.
+  The pinned X225 revision and instructions are
+  in X225:swarm/X225/NOTES.md. Two CPUs, 32 GiB, 5 h, one
   Lean thread. Include X225/generated.txt in the archive. Check target,
   23 and the three affected axiom reports there. Resume with remaining time (~132 min)
   in a free slot and then referee. No additional local splitting.
@@ -629,7 +655,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X226 at 64a6e3b accepted. Final ordinary package check passed in
   review. Tilt from norm proved. Six open tasks for the norm, see
-  REVIEW for common calculations with 20 and 27. No GAP. Combine with X232.
+  REVIEW for common calculations with 20 and 27. No GAP. Integrated 2a0a091.
 
 - 15 Dec 07:55. Three audits occupied all the workstation slots, two
   waiting for the third. New worktrees queue full audits on a separate
@@ -652,7 +678,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   accounted for 298 GB storage reads. X227 cgroup recorded about 283M
   file refaults across its session, no OOM, no per-file I/O attribution.
   Five end tests drafted at be732a7. Do not count as verified. Use
-  X227:swarm/X227/cluster/README.md after maintenance. Suggested 8 cores,
+  X227:swarm/X227/cluster/README.md, job 33138840, 8 cores,
   64 GB, 4 h for targeted builds. Resume with ~76 min in a free slot after results, then
   review. X226 on the same statement has separate targets.
   Keep capacity free during heavy contention.
@@ -680,30 +706,42 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   archive. On return resume the writer with ~195 min in a free slot
   to apply verified files and finish the two proofs, then referee.
 
-- X232 at 329d92b proved the mixed witness 14 at every pressure offset. No new open lemma or GAP. Combine with X226 and X233.
-
-- X241/third deferred, recorded REQ from 4af7564 and NOTE in JOBS.
-  Use 98c73e7 and X241:swarm/X241/cluster/README.md after maintenance,
+- X241/waves registered at 13:38, e373088, two cores, 100 GiB, 90 min.
+  Job 33138839. See pressure_targets.sh and X241/cluster/README.md
+  on its branch. Keep the main register at integration.
+- X241/third job 33138838, recorded REQ from 4af7564 and NOTE in JOBS.
+  Use 98c73e7 and X241:swarm/X241/cluster/README.md,
   two cores, 32 GiB, 1 h. Writer notified and working on independent
   estimates. At integration keep main JOBS including the identical REQ.
 
-- X233 proved witness 17 for both signs at 294be5a. No new open lemma or GAP. Combine with X226, X232 and X249.
+- X244 at 538c617 proved NoEarly.order_two and Slow.estimates. No GAP or new open lemma. Batch with the next ready proofs.
 
-- X249 proved witness 16 at af95bdc, including both reflected examples. No new open lemma or GAP. Combine with X226, X232 and X233.
-
-- X244 started 2026-12-15 13:01 EST. Astra xhigh, 6-7, 5 GB, 5 h, worktree. order two and slow variations on the clock curve. Prove two estimates for 25 under their precise mode assumptions.
-
-- X248 proved witness 15 at 60c36b8. Targeted build, tests and axiom checks passed. No new open lemma or GAP. Next batch.
-
-- X247 started 2026-12-15 13:23 EST. Astra xhigh, 2-3, 5 GB, 5 h, worktree. the vertical control and moving transverse arc. Prove both examples in witness 13 without the open main statement.
-
+- X250 at 23d91c1 proposes a direct contradiction at the fast point of
+  statement 20. X224 reassigned to this implementation in its brief.
+  Prioritize next free proof slot. See X250 for the calculation and
+  any correction since. Preserve frozen targets.
+- X250 at 88c01ef gave initial modular evidence for a smaller cut and
+  a proposed shortcut to the bounded-speed argument of 28. Passed to
+  X251 and assigned to X214 via INBOX at 13:39. X214 integrated it at e6c24e8
+  and reports a successful targeted build. Watch for X250 updates.
 - X250 started 2026-12-15 13:26 EST. Astra xhigh, 8-11, 4 GB, 5 h, worktree. mathematical simplifications in the pressure proof. Survey all branches and rank opportunities for shorter arguments. Read-only Lean review.
 
-- Reserve X251 only for the shared certificate if X239 requires it.
-  Read X250's suggestions, X213/REVIEW, X223/REVIEW and X226/REVIEW
-  before launch. Never launch three versions for 13, 20 and 27.
+- X239 has picked up X250's proposed cut and direct descent. The finite
+  target is ready at e507cf0 with instructions in 5d77d13. X251 to own
+  ShellDirectionCut.lean. On merge compare against the handoff version
+  and preserve X251's extension. One shared result for 13, 20 and 27.
 
-- X239 started 2026-12-15 13:29 EST. Astra xhigh, 0-1, 5 GB, 5 h, worktree. the geometric classification of projective directions. Prove the passage from the section to the cone in 27 and isolate any common calculation for 13 and 20.
+- X239 geometry accepted at 37c4dc4, modulo X251. Batch with X244. Keep the algebraic exceptions in 13 and 20.
+
+- X251/section at cddfb51, 33141005, 192 GiB 90 min, two modules and five roots. Keep main JOBS at integration.
+
+- X251 started 2026-12-15 13:37 EST. Astra xhigh, 2-3, 5 GB, 5 h, worktree. the weighted section for three projective arguments. Implement X250’s smaller calculation for X239 and statements 13, 20 and 27.
+
+- X253 prepared for X250's atlas argument in 42 after review.
+  X241/certificates.md on its branch identifies separate disk identities
+  in 25 for dedicated certificate lanes. Check overlaps before assigning.
+
+- X224 started 2026-12-15 14:36 EST. Astra xhigh, 0-1, 5 GB, 5 h, worktree. the shorter fast point argument in 20. Implement X250’s direct contradiction at the fast point in 20.
 
 ## Round 23
 
@@ -840,8 +878,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - User, 15 Dec 12:19. Separate large generated files from the conceptual
   proofs. Prefer `lean-pressure/QS/Data/` for all bulky generated content.
   No line-count target. For new work do this at the generator when practical.
-  After proof completion clean up the existing mixed files as a separate
-  task before final verification. Move closed tables and generated checks,
+  Existing file cleanup now awaits the user's decision after X252. Move closed tables and generated checks,
   leave short applications in Proofs. Regenerate imports and register rows.
   Data must have no unfinished dependencies. Keep all frozen hashes intact.
 
@@ -900,4 +937,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X252 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X254 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).

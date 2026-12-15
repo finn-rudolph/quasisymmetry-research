@@ -41,6 +41,13 @@ The paper and companions explain the mathematics. A fresh agent should
 be able to trace a claim from a companion to its proof without reading
 tables of coefficients or old lane reports.
 
+- Before expanding a family of cases, check whether a common argument
+  can replace them. Flag concrete simplifications for implementation
+  and keep the same mathematical target.
+- Keep small calculations with their proof. For a large new family the
+  proof writer states the precise finite lemma and proves its application.
+  A separate certificate writer receives its inputs, guards, source,
+  intended use and first test. Reuse one result across branches.
 - In `QS/Proofs/`, give the mathematical identity a named lemma and
   make its inputs and its use in the argument clear.
 - Keep bulky generated tables and closed checks in `QS/Data/`, with a
@@ -49,8 +56,14 @@ tables of coefficients or old lane reports.
   must connect the checked identity to the actual mathematical inputs.
 - Use the simplest representation that works on an academic cluster.
   A few hundred GB per job is acceptable. Send large builds there. Local
-  memory limits govern scheduling. Take simple speedups and wait for a
-  complete build profile before adding complexity.
+  memory limits govern scheduling. Report a large target with its
+  pinned revision and exact cached build command. Reuse the matching
+  build artifacts in a private cache and let Lake check freshness.
+- Take simple speedups. Before a costly redesign, identify a measured
+  obstacle on the cluster or a bottleneck in the complete proof.
+  Compare the same checked statement and inputs, including the costs
+  of new dependencies. Record elapsed time, CPU time and peak memory
+  and justify the added complexity.
 
 ## Proof checks
 
