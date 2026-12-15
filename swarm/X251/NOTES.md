@@ -1,4 +1,4 @@
-STATUS 14:33 | now: ORCH please run X251/section at cddfb51 | since last: full proof modulo one kernel reduction, small checks pass | next: inspect cluster output
+STATUS 14:35 | now: PAUSED for X251/section, ORCH please submit cddfb51 | since last: mixed-jet control passed at 100ba2d | next: check large build and axioms, see RESUME HERE
 
 * X239's e507cf0 target imported unchanged. Read handoffs 5d77d13 and
   0b1aac0, X250's update 88c01ef, X153 directions and X213 review.
@@ -46,3 +46,46 @@ STATUS 14:33 | now: ORCH please run X251/section at cddfb51 | since last: full p
   admitted, the rest of `ShellDirectionCut` including the target passed
   and had the expected dependency on that one named lemma. Await the
   cluster run on the actual source before claiming completion.
+
+## RESUME HERE
+
+No local processes outstanding. The cluster request was registered by
+`swarm/sw ask X251 section ...` in the **X251 branch** at `59120de`.
+At 14:35 it had no job ID in either worktree. See the exact commands in
+[cluster/README.md](cluster/README.md). The sole untested step is
+`QS.IndependentClock.Shell.CutTest.verified` in `QS.Lib.ShellCutCheck`
+at `cddfb51`. This check computes all jets, tests their support and length
+and checks the rank of the augmented matrix. No need to generate data
+or seek a separate data-register row. Do not run the full kernel check
+within the local 5 GB cap.
+
+* Inspect the returned log and job record in the main checkout or with
+  `git show refs/heads/swarm:rounds/R24/JOBS.md`. A successful build and
+  only standard axioms for `Direction.cut_span` finish the assignment.
+  Record the revision, job, timings, checked roots and controls in
+  `result.md`, commit, sync. No GAP or frozen statement change identified.
+  Refer the new packed elimination argument to a fresh reviewer.
+* If the build passes but the axiom file is unavailable on the isolated
+  cluster checkout, print the axioms there using [Axioms.lean](Axioms.lean)
+  on the same cached build. `CutTest` names are behind a private import,
+  hence the second explicit import in that file.
+* If resources fail, preserve the log and inform ORCH before restructuring.
+  A heartbeat increase or a higher memory request on the cluster may be
+  enough. In case of stack trouble, get separate checks of `inputOK`
+  for n = 0,…,9 to distinguish the jet expansions from the matrix test.
+  If `check` evaluates to false, check those inputs and compare counts
+  with pilot.txt, then inspect the first failing pivot. The pilot tested
+  the same rank after deleting the eight columns. The kernel test leaves
+  them in and appends their unit rows. For an unchanged matrix these
+  are equivalent. The leading terms route from X250 is a fallback only.
+* Local checks on the actual submitted mathematical inputs:
+  `SW_MEM_GB=5 swarm/sw lean-pressure X251 lake lean ../swarm/X251/CutTest.lean`
+  passed again after adding the 56-column mixed first three jets and a
+  second rank-deficient control at `100ba2d`. The live Lean sources did
+  not change after `cddfb51`. `git diff 37a552a..HEAD --check` clean.
+* Only branch X251 is writable. The approved individual git add/commit
+  commands can update the shared worktree index. The sync wrapper cannot
+  change that index inside the sandbox. Commit named files first, run
+  `swarm/sw sync X251`, check clean status. Per AGENTS.md an orchestrator
+  restarting should follow swarm/ORCH/WORKING_MEM.md, repository rules and
+  both complete Lean guides, including the user's pressure decisions.
