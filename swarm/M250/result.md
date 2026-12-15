@@ -52,12 +52,13 @@ combination of the modes of `y, d, u`.
   needs:
   - (1) and (3);
   - the angular polynomial identity (10), `𝒟(D)(y, d, u) = ℰ` of degree 21;
-  - finite order of `a_21` at every point of the joining meridian. This is geometry §4, which uses magnetic-time
-    analyticity 31 along the join and the first-factor identity whose Lean certificate is M191's.
+  - finite order of `a_21` at every point of the joining meridian. This is geometry.md §§2–4, from the two
+    `4 × 4` factors of `a_21` (determinant.md §§2–4) and magnetic-time analyticity 31 along the join.
   - the displacement `d_* = F^δ` and the node lemma.
 
-  The node lemma is proved here (`exists_node_le_abs`). The one-variable interpolation estimate is also proved
-  (`abs_iteratedDeriv_le_rpow`). The open parts are (10), the finite order of `a_21` on the join, and the passage
+  The node argument is proved here. `exists_node_le_abs` finds the node. `norm_le_of_node` gives
+  `|m(0)| ≤ 2^j E/(c d^j) + L j d`, which is (11) with `d = F^δ`, `E ≍ |n|^{−2}F^{2−τ}` and
+  `L ≍ |n|^{−2}F^{1−τ}`. The one-variable interpolation estimate is also proved (`abs_iteratedDeriv_le_rpow`). The open parts are (10), the finite order of `a_21` on the join, and the passage
   between meridional coordinates and the modes.
 * **How they are used**: `ZeroJoinLocal.eq_zero_on_slab_of_modes` sums the zero, fixed and high modes through
   Fourier inversion, `norm_le_of_modeWeight_bound` with weight `1/(1+n²)`. With `η` small this gives
@@ -66,14 +67,19 @@ combination of the modes of `y, d, u`.
   open `W ⊇ S` with `K = R` on `W` (`exists_open_of_slabs`, `zeroJoin_local`). Leaf continuity then gives the
   band interval `E`.
 
-**M191 / M197.** Neither enters the Lean proof as it stands. Both are inputs to the open
-`zeroJoin_high_modes`:
-- M191 certifies the first factor of `a_21` (the "first-factor identity" of geometry.md §4).
-- M197 checks X155's actual eight-row determinant (16) at one jet: degree 21 and top coefficient
-  `a^43 · fast · slow`.
+**M191 / M197.** Neither enters the Lean proof as it stands. Both are algebraic inputs to the open
+`zeroJoin_high_modes`, through the finite flux order of `a_21`:
+- M191 proves the closed form of the first factor, `−256 B₀⁶ Δ⁵ (β B₀ f² Ŝ² − J m²)²`. This covers its
+  vanishing exactly at `Ŝ = m = 0`, the order `ξ^{4n}` in `ℝ⟦ξ⟧`, the second-factor cancellation (19) and the
+  leading determinant `3Ġ² − 2GG̈` of (21).
+- M197 checks X155's actual eight-row determinant (16) at one nontrivial jet: degree 21 and top coefficient
+  `a^43 · fast · slow`. This tests the reduction to the two factors.
 
-Both are algebraic identities at the level of jets. They support (10) and the finite order of `a_21`. They do not
-prove the analytic estimate, which also needs (1), (3) and the passage from (10) to modes (the node argument).
+They do not give the analytic estimate. That also needs:
+- (1) and (3);
+- the polynomial identity (10) as an identity of operators on the collar;
+- the passage from (10) to modes. The node argument is proved here as `norm_le_of_node`; the transfer to
+  meridional coordinates is open.
 
 ## Files (all in `lean-pressure/QS/Proofs/`)
 
@@ -90,7 +96,7 @@ prove the analytic estimate, which also needs (1), (3) and the passage from (10)
 | `ZeroJoinFourier.lean` | pointwise Fourier inversion with summable coefficients; weight `1/(1+n²)` | proved |
 | `ZeroJoinTorus.lean` | `K = R` on `S` (order 0); `Φ` is the rotation on `S`; `S` rotation invariant; group law and isometry of `rotatePoint`; thickenings invariant | proved |
 | `ZeroJoinLeaves.lean` | leaf continuity: an open `W ⊇ S_{t₀}` contains `S_t` for `t` near `t₀` | proved |
-| `ZeroJoinDifference.lean` | node lemma of X155 §4 (`j`-th forward difference, one of `j+1` nodes) | proved, general |
+| `ZeroJoinDifference.lean` | node lemma of X155 §4 (`j`-th forward difference, one of `j+1` nodes); node transfer `norm_le_of_node` = (11) from its inputs | proved, general |
 | `ZeroJoinInterpolate.lean` | one-variable interpolation estimate (1): `|g^{(j)}| ≤ K (1+C) F^{1−j/m}` on a grid of mesh `F^{1/m}`, both ends | proved, general |
 | `ZeroJoinReturn.lean` | return lemma: `y' = qy + E` periodic over `[0, P]` gives `|e^{∫q} − 1| |y(0)| ≤ ϱ ε P`; pure-phase form | proved, general |
 | `ZeroJoinCurve.lean` | a closed regular `C²` plane curve has a point with `x'y'' − y'x'' ≠ 0` | proved, general |
@@ -134,7 +140,7 @@ The last four are not imported by the proof of 34. They are ready-made inputs to
 - Reusable, general lemmas:
   - `leaves_subset_of_open` (leaf continuity for a regular band);
   - `norm_le_of_modeWeight_bound` (Fourier inversion with `1/(1+n²)` weights);
-  - `exists_node_le_abs` and `abs_fwdDiff_iterate_le` (forward-difference nodes);
+  - `exists_node_le_abs`, `abs_fwdDiff_iterate_le` and `norm_le_of_node` (forward-difference nodes and transfer);
   - `abs_iteratedDeriv_le_interp` and `abs_iteratedDeriv_le_rpow` (interpolation estimate (1) in one variable);
   - `norm_exp_sub_one_mul_le` and `norm_exp_mul_I_sub_one_mul_le` (return multiplier of a periodic linear
     equation, as in X155 §3 and X186 `rotation.md` §4);
