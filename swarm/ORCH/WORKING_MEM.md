@@ -662,6 +662,11 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   checkout. Three exact Boolean lemmas open locally after exit 137.
   Agent notified. Check final notes for any consolidated build requests.
 
+- X241/third deferred, recorded REQ from 4af7564 and NOTE in JOBS.
+  Use 98c73e7 and X241:swarm/X241/cluster/README.md after maintenance,
+  two cores, 32 GiB, 1 h. Writer notified and working on independent
+  estimates. At integration keep main JOBS including the identical REQ.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
