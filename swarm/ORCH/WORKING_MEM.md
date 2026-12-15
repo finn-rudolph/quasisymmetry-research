@@ -488,6 +488,14 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X213–X215 briefs ready for 27–30. See LANES.
 
+- 15 Dec 01:16. While six simultaneous Lean calls stalled for ten minutes,
+  host memory pressure rose above 60%. New pressure worktrees admit three
+  local Lean commands at a time through swarm/sw. The new lock test passed.
+  The six running writers X196, X199, X200, X204, X209, X210 received
+  INBOX instructions for paired flock on the same files in their worktrees.
+  Their wrappers predate the automatic queue. Do not add an extra flock
+  to commands in new worktrees. All memory limits remain unchanged.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
