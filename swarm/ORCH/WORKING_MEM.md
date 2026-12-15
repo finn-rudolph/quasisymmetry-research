@@ -69,6 +69,19 @@ Read in separate calls so no file is truncated.
 
 ## Lean formalization of Question 1
 
+- User, 15 Dec 14:40. Approved the staged X252 cleanup and index.
+  See swarm/X252/result.md. X252's short calculation index is in
+  lean-pressure/CALCULATIONS.md. Update its open checks, paths and
+  target links as the three families change.
+  After X225 finishes on 23, repair generation (the original X209
+  endpoint script would replace two proofs with admissions) and move
+  the bulky calculations to Data. Then 13 as one coordinated migration of
+  X204, X226 and X227, then 14. Short applications stay in Proofs.
+  Include generator links, imports, tests, register and scratch reproduction.
+  Keep active work and X240 timing copies intact. User 14:41, finish
+  X225. Defer X250's shortcut for 23 unless a real obstacle appears.
+  See 08b56a1 for new band.py evidence.
+
 - User, 15 Dec 13:25. Follow the four practices from R20. Separate
   large certificate work from the mathematics. First prove how a named
   identity is used and specify the inputs, guards, source and test.
@@ -82,17 +95,46 @@ Read in separate calls so no file is truncated.
   Use the cluster for large ordinary builds with matching private caches
   and reuse verified outputs. Only optimize
   a measured bottleneck that matters for verification. See X134/result.
-  X219, X225, X227 and X241 queued in JOBS during maintenance, no SUB yet.
+  Cluster login and Slurm restored by 14:20. All five jobs submitted
+  in JOBS. X241/third 33138838, X241/waves 33138839, X227 33138840,
+  X219 33138849 and X225 33138882. All five building as of 14:26.
+  X241/even 33139890 at 951d220 submitted 14:28, 100 GiB, 90 min.
+  X241/reverse 33141842 passed at 0ab2a7f. Awaiting X241/even after restart.
+  X241/third FAILED at third_leading, testN = true. X241 finds the exact discrepancy is
+  497664 n³ c₂₁ (1+i²). The right side also needs i² = −1.
+  X241/third2 on dd89b11, job 33142566, confirmed the correction.
+  Both roots passed the kernel and axiom checks. No mathematical GAP.
+  Workstation suspension 13:46–14:17. Grant 31 minutes remaining if
+  needed to X214, X241, X244, X250, X239 and X251. All notified.
   Use pressure_merged.sh <ID> <full revision> targets per HOWTO.
   Driver dispatch and manifest tested with fake Lake only.
 
-- When the cluster returns after maintenance, launch X240, Astra xhigh,
+- User, 15 Dec 14:45. In cleanup consider verifying in bigger steps.
+  The 4–5 GiB caps triggered splits, e.g. X209 NOTES lines 29,45,50,52,
+  X225 notes at 1695de9 and f7f04bf and X204 NOTES line 23.
+  User 14:49 confirms the simplest version that passes. Optimize
+  only when a real obstacle appears. A fresh rewrite of X209 is an
+  option if simplest. Prefer retaining the geometry and the application
+  lemmas. Check a replacement separately before retiring old calculations.
+  File size and distinct mathematical steps are separate questions.
+  Compare direct checks, coarser checks and existing ones before moving
+  23. Do not assume that joining files means doing the check in one step.
+- X254 reserved for 23 after X225 and the relevant X240 comparisons.
+  Brief in swarm/X254. Allow a fresh replacement where it is simplest.
+  Update the next briefs for 13 and 14 after learning from that step.
+- X240 submitted 14:45. Lowercase half 33142747 (X225 actual and direct
+  checks), Bound 33142749, Full 33142751, Half 33142753 (31 ranges).
+  Driver 027ce04. Keep main JOBS. Give stripped stdout to X240.
+  00578b6 driver at 14:53, columns 33143664, algebra 33143668,
+  slices 33143670. X240 requests early 33142747 output to assess
+  whether to try its direct checks on longer runs.
+- X240 launched after maintenance, Astra xhigh,
   on the split versus unsplit time and peak memory of the X209
   certificates and other generated pressure files. See swarm/X240/BRIEF.md.
   Include the generated transverse arguments, X226 and X227. Measurement
   only. Follow the publication priorities under Decisions of the user.
-  Defer X236 until complete-proof profiling. After the proof is complete,
-  assess cleanup of generated arithmetic against those measurements.
+  Defer X236 until complete-proof profiling. Choose the simple
+  checks as the families settle, with X240 measurements.
   Keep the mathematical chain visible. Compare first-time verification
   and repeated comparator costs when evaluating more complex options.
 
@@ -146,12 +188,12 @@ Read in separate calls so no file is truncated.
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–12, 14–15, 17–19, 24, 31–40 and 42. Witnesses 01–12, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 86,627 declarations on 8f0b070. Six-kernel checks
+- Proved 01–12, 14–15, 17–19, 24, 31–40 and 42. Witnesses 01–17, 31–38, 39 (two), 40, 41 (two) and 43 proved.
+  Ordinary check PASS, 92,713 declarations on e9ca0be, merged c0a6f49. Six-kernel checks
   passed 01–11, 17–19, 31–33, 36–38, 42 and the first twenty-five proved witnesses, excluding witness 12. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
-  reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
-  at the end for the comparator checks.
+  reporting a GAP, a failed check, new open lemmas or unfamiliar
+  certificate methods. Reserve full comparison for the final release.
 - See rounds/R24/formalization/benchmarks.md. M190, M193 and M200 optimized
   X151 C/M/N. M200 merged 731507e. All 898 inputs to the statements identical.
   Combined export all six kernels at 4 GiB of virtual address space. Use
@@ -620,9 +662,9 @@ Read in separate calls so no file is truncated.
   and vacuum build remain untouched. Retain all six kernel checks.
 
 - X225 paused at df02155 at 08:31 after 167 min. Worktree intact.
-  transferRemainder passed. OUTULData0 hit 5 GiB. No jobs submitted.
-  When cluster returns, use the pinned X225 revision and instructions
-  in X225:swarm/X225/NOTES.md. Request 2 CPUs, 32 GiB, 5 h, one
+  transferRemainder passed. OUTULData0 hit 5 GiB. Job 33138882.
+  The pinned X225 revision and instructions are
+  in X225:swarm/X225/NOTES.md. Two CPUs, 32 GiB, 5 h, one
   Lean thread. Include X225/generated.txt in the archive. Check target,
   23 and the three affected axiom reports there. Resume with remaining time (~132 min)
   in a free slot and then referee. No additional local splitting.
@@ -642,7 +684,7 @@ Read in separate calls so no file is truncated.
 
 - X226 at 64a6e3b accepted. Final ordinary package check passed in
   review. Tilt from norm proved. Six open tasks for the norm, see
-  REVIEW for common calculations with 20 and 27. No GAP. Combine with X232.
+  REVIEW for common calculations with 20 and 27. No GAP. Integrated 2a0a091.
 
 - 15 Dec 07:55. Three audits occupied all the workstation slots, two
   waiting for the third. New worktrees queue full audits on a separate
@@ -665,7 +707,7 @@ Read in separate calls so no file is truncated.
   accounted for 298 GB storage reads. X227 cgroup recorded about 283M
   file refaults across its session, no OOM, no per-file I/O attribution.
   Five end tests drafted at be732a7. Do not count as verified. Use
-  X227:swarm/X227/cluster/README.md after maintenance. Suggested 8 cores,
+  X227:swarm/X227/cluster/README.md, job 33138840, 8 cores,
   64 GB, 4 h for targeted builds. Resume with ~76 min in a free slot after results, then
   review. X226 on the same statement has separate targets.
   Keep capacity free during heavy contention.
@@ -693,33 +735,50 @@ Read in separate calls so no file is truncated.
   archive. On return resume the writer with ~195 min in a free slot
   to apply verified files and finish the two proofs, then referee.
 
-- X232 at 329d92b proved the mixed witness 14 at every pressure offset. No new open lemma or GAP. Combine with X226 and X233.
-
-- X241/third deferred, recorded REQ from 4af7564 and NOTE in JOBS.
-  Use 98c73e7 and X241:swarm/X241/cluster/README.md after maintenance,
+- X241/waves registered at 13:38, e373088, two cores, 100 GiB, 90 min.
+  Job 33138839 passed both roots on e373088. Log delivered. See pressure_targets.sh and X241/cluster/README.md
+  on its branch. Keep the main register at integration.
+- X241/third job 33138838, recorded REQ from 4af7564 and NOTE in JOBS.
+  Use 98c73e7 and X241:swarm/X241/cluster/README.md,
   two cores, 32 GiB, 1 h. Writer notified and working on independent
   estimates. At integration keep main JOBS including the identical REQ.
 
-- X233 proved witness 17 for both signs at 294be5a. No new open lemma or GAP. Combine with X226, X232 and X249.
+- X244 at 538c617 proved NoEarly.order_two and Slow.estimates. No GAP or new open lemma. Integrated with X239 on c0a6f49.
 
-- X249 proved witness 16 at af95bdc, including both reflected examples. No new open lemma or GAP. Combine with X226, X232 and X233.
-
-- X244 started 2026-12-15 13:01 EST. Astra xhigh, 6-7, 5 GB, 5 h, worktree. order two and slow variations on the clock curve. Prove two estimates for 25 under their precise mode assumptions.
-
-- X248 proved witness 15 at 60c36b8. Targeted build, tests and axiom checks passed. No new open lemma or GAP. Next batch.
-
-- X247 proved witness 13 at e038052. Targeted build, tests and axioms passed. No new open lemma or GAP. Batch with X248.
-
-- X250 started 2026-12-15 13:26 EST. Astra xhigh, 8-11, 4 GB, 5 h, worktree. mathematical simplifications in the pressure proof. Survey all branches and rank opportunities for shorter arguments. Read-only Lean review.
+- X250 at 23d91c1 proposes a direct contradiction at the fast point of
+  statement 20. X224 reassigned to this implementation in its brief.
+  X224 running. See X250 for the calculation and
+  any correction since. Preserve frozen targets.
+- X250 at 88c01ef gave initial modular evidence for a smaller cut and
+  a proposed shortcut to the bounded-speed argument of 28. Passed to
+  X251 and assigned to X214 via INBOX at 13:39. X214 integrated it at e6c24e8
+  and reports a successful targeted build. Watch for X250 updates.
+- X250 accepted at 61b343a (survey 08b56a1), merged d2d15bf. See REVIEW §§1–5 and graph proposals. Caveats sent to X224, X214, X251, X225, X240. X253 next. Keep 23 projection deferred per user.
 
 - X239 has picked up X250's proposed cut and direct descent. The finite
   target is ready at e507cf0 with instructions in 5d77d13. X251 to own
   ShellDirectionCut.lean. On merge compare against the handoff version
   and preserve X251's extension. One shared result for 13, 20 and 27.
 
-- X239 started 2026-12-15 13:29 EST. Astra xhigh, 0-1, 5 GB, 5 h, worktree. the geometric classification of projective directions. Prove the passage from the section to the cone in 27 and isolate any common calculation for 13 and 20.
+- X239 geometry accepted at 37c4dc4, modulo X251. Integrated with X244 at c0a6f49.
+  Incremental check e9ca0be passed in 954 s. Statement 27 needs
+  cut_span and h1_section. The two X244 estimates closed. Keep the algebraic exceptions in 13 and 20.
 
-- X251 started 2026-12-15 13:37 EST. Astra xhigh, 2-3, 5 GB, 5 h, worktree. the weighted section for three projective arguments. Implement X250’s smaller calculation for X239 and statements 13, 20 and 27.
+- X251/section at cddfb51, 33141005, 192 GiB 90 min, two modules and five roots. Keep main JOBS at integration.
+
+- X251 resumed at 15:03 with 272 min left. Direct check PASSED on cddfb51, five roots. Await report then referee. Preserve the private cache of 33141005 for the integrated batch.
+
+- X253 prepared for X250's atlas argument in 42 after review.
+  X241/certificates.md on its branch identifies separate disk identities
+  in 25 for dedicated certificate lanes. Check overlaps before assigning.
+
+- X224 started 2026-12-15 14:36 EST. Astra xhigh, 0-1, 5 GB, 5 h, worktree. the shorter fast point argument in 20. Implement X250’s direct contradiction at the fast point in 20.
+
+- X240 started 2026-12-15 14:37 EST. Astra xhigh, 6-7, 4 GB, 5 h, worktree. matched timings for the generated pressure checks. Compare the same checks with and without splitting in private cluster copies.
+
+- X234 proved witnesses 18 and 19 at badd9e5. No new admissions or GAP. Integrate with next batch.
+
+- X253 started 2026-12-15 14:56 EST. Astra xhigh, 8-11, 5 GB, 5 h, worktree. the meridian via the joint atlas in 42. Implement the reviewed topological simplification in section 3 of X250.
 
 ## Round 23
 
@@ -805,6 +864,19 @@ Read in separate calls so no file is truncated.
 
 ## Cluster
 
+- Scratch file quota interrupted seven builds at 14:57. See JOBS. No
+  mathematical inference. Use retry-quota mode for X225, X227, X241/even
+  to reuse previous dependencies. Keep X190 cache and logs. Follow
+  actual quota via ~/orcd/.quota. X225 33144386, X227 33144391,
+  X241/even 33144357, X240/pilot 33144395, X240/half 33144404,
+  Bound 33144405, Full 33144407, Half 33144409. All submitted 15:01.
+  These supersede the interrupted jobs. Send 33144404 early results.
+  X214/pulse at 1b83231 submitted 15:02, job 33144452.
+  Removed 27 checkM and 11 checkX inactive cache copies, keeping sources and
+  logs, current cache X190 and all active attempts.
+  Retire only reproducible build caches
+  of ended jobs, via cluster_rm.sh and NOTE rows.
+
 - ORCH/cold job 33058341 at 3a42ddd passed, 1,587 s. See benchmarks.md.
   Built tree in out/ORCH/cold/run-33058341.1zOS6Eg2. Keep for M209.
   M209/mem2 completed, 17/19 passed. Two OOM at low caps. Sent all
@@ -856,8 +928,7 @@ Read in separate calls so no file is truncated.
 - User, 15 Dec 12:19. Separate large generated files from the conceptual
   proofs. Prefer `lean-pressure/QS/Data/` for all bulky generated content.
   No line-count target. For new work do this at the generator when practical.
-  After proof completion clean up the existing mixed files as a separate
-  task before final verification. Move closed tables and generated checks,
+  Existing files in order 23, 13, 14 per X252 and decision above. Move closed tables and generated checks,
   leave short applications in Proofs. Regenerate imports and register rows.
   Data must have no unfinished dependencies. Keep all frozen hashes intact.
 
@@ -872,11 +943,11 @@ Read in separate calls so no file is truncated.
   of individual tactic scripts. For each large calculation put a named
   mathematical lemma in Proofs and link its inputs, identity and use to
   the check in Data and the generator in gen/. See lean-pressure/README.md.
-- Repeated builds and comparator runs matter for future extensions.
-  Take simple speedups that add no complexity. Any added complexity must
-  be justified by a measured gain of sufficient size. Defer substantial
-  speed work until the full proof is profiled. This takes precedence over
-  earlier general permission to optimize certificates.
+- User, Dec 15 14:49. The simplest version that passes. Optimize
+  only when a real obstacle appears. Overrides earlier advice about
+  speed gains. Try the direct identity on the cluster before splitting
+  over local memory limits. A few hundred GB is fine. File size and
+  mathematical structure are separate from the size of a kernel step.
 
 - User, 14 Dec 19:41. Use only Astra xhigh from now on. This supersedes all
   former Opus and Fable assignments. No new Claude turns or retries.
@@ -916,4 +987,4 @@ Read in separate calls so no file is truncated.
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X252 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X255 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).

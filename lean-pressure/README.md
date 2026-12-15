@@ -5,7 +5,9 @@ magnetic tori around a closed field line. Pressure may be constant. The
 [mathematical overview](../rounds/R24/Q1_proof_overview/Q1_proof_overview.tex)
 specifies the hypotheses and the [formalization plan](../rounds/R24/formalization/)
 tracks the main arguments. The [dependency diagram](DEPENDENCIES.md) groups
-the 44 companion statements. The [register](STATEMENTS.md) records the status
+the 44 companion statements. The [calculation index](CALCULATIONS.md)
+connects the large computations in 23, 13 and 14 to their uses and
+generators. The [register](STATEMENTS.md) records the status
 of each formal statement, definition and data file.
 
 ## Independence
@@ -41,6 +43,13 @@ The paper and companions explain the mathematics. A fresh agent should
 be able to trace a claim from a companion to its proof without reading
 tables of coefficients or old lane reports.
 
+- Before expanding a family of cases, check whether a common argument
+  can replace them. Flag concrete simplifications for implementation
+  and keep the same mathematical target.
+- Keep small calculations with their proof. For a large new family the
+  proof writer states the precise finite lemma and proves its application.
+  A separate certificate writer receives its inputs, guards, source,
+  intended use and first test. Reuse one result across branches.
 - In `QS/Proofs/`, give the mathematical identity a named lemma and
   make its inputs and its use in the argument clear.
 - Keep bulky generated tables and closed checks in `QS/Data/`, with a
@@ -49,8 +58,17 @@ tables of coefficients or old lane reports.
   must connect the checked identity to the actual mathematical inputs.
 - Use the simplest representation that works on an academic cluster.
   A few hundred GB per job is acceptable. Send large builds there. Local
-  memory limits govern scheduling. Take simple speedups and wait for a
-  complete build profile before adding complexity.
+  memory limits govern scheduling. Report a large target with its
+  pinned revision and exact cached build command. Reuse the matching
+  build artifacts in a private cache and let Lake check freshness.
+- Start by checking each mathematical identity directly. If it exceeds
+  a workstation allocation, try that check on the cluster before
+  splitting it into smaller computations. A file size limit can require
+  separate data files while still allowing one kernel check.
+- Choose the simplest version that passes. Optimize only when an
+  actual obstacle to verification appears. In that case compare on
+  the same statement and inputs, including new dependencies. Record
+  elapsed time, CPU time and peak memory.
 
 ## Proof checks
 

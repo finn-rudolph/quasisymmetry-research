@@ -13,6 +13,9 @@ build_targets() {
   tail -2 "$log"
 }
 case "$lane:${revision:0:7}" in
+  X214:1b83231)
+    targets=(QS.Proofs.IndependentClockExclusionPulse)
+    roots=(QS.ClockExclusion.Series.Pulse.verified) ;;
   X219:7013569)
     export LEAN_NUM_THREADS=1
     failed=0
@@ -34,9 +37,26 @@ case "$lane:${revision:0:7}" in
     build_targets QS.Proofs.TransverseEndFastGlobal QS.Proofs.TransverseEndForceLast
     targets=(QS.Proofs.TransverseInvTests)
     roots=(QS.RankTransverse.V.Path.{zero_bounds,bounded_decay,fast_test,linear_test,lift_test}) ;;
-  X241:98c73e7)
+  X241:98c73e7|X241:dd89b11)
     targets=(QS.Lib.ClockEndBalanceStationaryLarge)
     roots=(QS.ClockCurve.Curve.Rates.Stationary.{third_growth,third_leading}) ;;
+  X241:e373088)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.ClockEndBalanceFullLarge QS.Lib.ClockEndBalanceCoupledLarge)
+    roots=(QS.ClockCurve.Curve.Full.leadingN QS.ClockCurve.Curve.Rates.Coupled.verified) ;;
+  X241:951d220)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.ClockEndBalanceInnerLarge)
+    roots=(QS.ClockCurve.Curve.Rates.Band.leadingN) ;;
+  X241:0ab2a7f)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.ClockEndBalanceReverseLarge)
+    roots=(QS.ClockCurve.Curve.Rates.Stationary.Reverse.verified) ;;
+  X251:cddfb51)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
+    roots=(QS.IndependentClock.Shell.CutTest.{sectionJet_gives,fullRank_sound,spans,verified}
+           QS.IndependentClock.Shell.Direction.cut_span) ;;
   *) echo "Unregistered target revision $lane $revision" >&2; exit 2 ;;
 esac
 build_targets "${targets[@]}"
