@@ -39,8 +39,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-M255 reserved for [the binormal trace in 37](../../swarm/M255/BRIEF.md), Opus xhigh.
-
 M256 reserved for [the binormal kernel in 38](../../swarm/M256/BRIEF.md), Opus xhigh.
 
 M257 reserved for [formal rotation in 36](../../swarm/M257/BRIEF.md), Opus xhigh.
@@ -144,3 +142,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M252 | the Frenet moment on a resonant band | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 18:09, 5 h | REVIEWING. 32 reduced to jet_energy and jet_moment. Opus 80 turns, 2,684,336 ms, $8.16 reported. Astra xhigh since 18:55. |
 | M253 | higher order reconstruction in 12 | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 18:19, 5 h | RUNNING. [Brief](../../swarm/M253/BRIEF.md). Prove reconstruction using the frame and tilt results of M244. |
 | M254 | radial transport for the definite disk | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-14 18:48, 5 h | RUNNING. [Brief](../../swarm/M254/BRIEF.md). Prove the force, gauge and splitting assertions of 18. |
+| M255 | rotation from the binormal trace | worktree, Opus xhigh, 6-7, 4 GB | 2026-12-14 19:00, 5 h | RUNNING. [Brief](../../swarm/M255/BRIEF.md). Prove 37 from the one-point test with the variation identities of M247. |
