@@ -67,7 +67,7 @@ X222 reserved for [Signed limits on the pressure conic (20)](../../swarm/X222/BR
 
 X223 reserved for [The boundary curve for transcendental norm (20)](../../swarm/X223/BRIEF.md), Astra xhigh, after X199.
 
-X224 reserved for [The two finite comparisons on the fast branch (20)](../../swarm/X224/BRIEF.md), Astra xhigh, after X199.
+X224 reserved for [The two finite comparisons on the fast branch (20)](../../swarm/X224/BRIEF.md), Astra xhigh, after X223.
 
 Next free IDs: M262 (Claude, on hold), X225 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
