@@ -1,4 +1,4 @@
-STATUS 05:14 | now: transcendental norm pole | since last: §3 proved including independence of k,ξ,x | next: force a varying direction by a generic linear slice
+STATUS 05:59 | now: X165 §1 principal rows and angular orbit | since last: generic moving pole and angular normal test proved | next: connect to Taylor rows, vertical correction, isolate X153 and H1
 Working on companion 27 in the X213 worktree, lean-pressure only. Deadline 08:26 EST. No inbox yet.
 Read X180 result and review, X165 norm and review. No mathematical GAP found.
 The two clocks have a common power with the correct phase at the center by the Taylor power rule.
@@ -80,3 +80,32 @@ coefficients cannot all have algebraic residues over B, since z is still free ov
 This gives a moving projective direction without using a principal ideal theorem.
 Still need the principal classification and local lift exclusions. The eventual audit
 must include SW_MEM_GB=4 swarm/sw lean-pressure X213 check.sh.
+
+05:59. No INBOX.md. No GAP. The generic slice argument above is now formalized
+up to Chart.norm_pole in NormPole and Moving.scale in ScaleChoice. It handles x
+or p free without adjoining any root of the clock. A pole of G over B(z,f)
+exists by the field order lemma. Normalize the coefficient list by a largest
+entry and use algebraicClosure B of the ordinary residue field to prove motion.
+
+In §1 the first-order angular rank problem has a new solution. Work with
+e=1/p, t=eY, b=eW, a=eA, l=e²H+2b, C=(b+2t)²−2(1+t²). Take a largest r among
+a,l,C,e*x,e. Compute in the subring of elements with all eD derivatives bounded.
+DoubleScale and DoublePoint check that the fixed polar rows satisfy the same
+formulas as for §3 with the small parameter r in place of e, after multiplying
+slots 2,4,27,35,37 by e/r. The tilt in slot 4 can be unbounded by itself.
+Raw and FirstOrder give equations and the bound on the logarithmic derivative
+of r. Reduce modulo r, then take the ordinary residue. Only the first quotient
+needs to inherit differentiation. In the residue b must be transcendental over
+B, so choose a second place at b=0. The conic forces t→±1. The five triangular
+pivots from §3 apply unchanged to the first quotient via Probe and Boundary.
+This works for rings with nilpotents. See AngularExclude, checked in 4d58371.
+The last orbit connections Frame, FrameControl, AngularPole are still in progress.
+
+For the principal system, lower excess degrees with 24*Z*p²=1−24*Z*Y²
+where Z=slot 43. Guard proves this reduction in Lean. Preliminary calculation
+needs 1,2,1,3 iterations on L,B,DL,Z*M. Shell* modules in progress verify these,
+derive differential control and the homogeneous quartic. The remaining degree
+bound is X153 directions §Which projective directions occur. V should be
+amenable to working modulo (e,Z*J,J²) with J=(e*x,e*p,e*Y), e=1/A.
+I needs the H1 quadratic lift of X165 §1. Several simultaneous full audits hold
+the queue for 8–15 minute stretches. Aim to submit check.sh well before 07:40.
