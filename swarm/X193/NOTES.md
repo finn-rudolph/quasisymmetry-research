@@ -1,4 +1,4 @@
-STATUS 21:08 | now: full check.sh queued | since last: completed 38, no sorryAx in the closure | next: package check result and report
+STATUS 21:39 | now: DONE, 38 proved | since last: check.sh PASS, 15078 declarations audited, 38 frozen proved | next: ready for review
 
 Branch X193, pressure package only. SW_MEM_GB=4 swarm/sw lean-pressure X193 lake build QS.Proofs.BinormalKernelRotation QS.Proofs.CoreBinormalDrift passed including the orphan Drift module. Read X184 result and review, X154 rank_one and review section 3, X164 audit section 4 and M247 result. No GAP identified.
 
@@ -14,3 +14,5 @@ b40b559 adds the checked CoreBinormalScan/Symbols/Planes/Harmonic/Contractions/S
 c58fdc5 checked through BinormalKernelRotation. The uniform HasLimitingForm is proved without the higher rows for V described above. Remaining named sorry top_coefficients_small. Plan to use iterated derivatives of e·U in the smooth varying direction n(y) = (o-y)/r. Commute past B via Lie brackets, whose normal component vanishes on Γ. In the equation for e·V, subtract one e-slot contraction with n·V to cancel the pressure exactly in the limiting symbols. The estimate tiny_drift with δ large then makes the V coefficient small.
 
 6b084f4 proves the drift and selection steps. 8ddca8c completes 38. The periodicity argument is in Rolle, Pull, Chain, Orbit, Return and Motion. Full build of QS.Proofs.BinormalKernelRotation passed. Scratch #check and #print axioms confirmed the exact type and only propext, Classical.choice and Quot.sound. Started the required full pressure check, which first waits for a workstation lock. No mathematical GAP or change of statement.
+
+Final package check passed with exit 0. See result.md for the argument, exact verification and overlap with 37. No remaining holes in 38 or known GAPs.
