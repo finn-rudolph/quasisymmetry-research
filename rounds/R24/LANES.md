@@ -1,4 +1,4 @@
-Last updated 2026-12-14 22:38 by the orchestrator
+Last updated 2026-12-14 22:39 by the orchestrator
 
 # Round 24: lanes
 
@@ -50,8 +50,6 @@ X205 reserved for [the binormal slice of 15](../../swarm/X205/BRIEF.md), Astra x
 X206 reserved for [fixed modes of 34](../../swarm/X206/BRIEF.md), Astra xhigh, after X197.
 
 X207 reserved for [high modes of 34](../../swarm/X207/BRIEF.md), Astra xhigh, after X206.
-
-X210 reserved for [The clock and curvature field (24)](../../swarm/X210/BRIEF.md), Astra xhigh.
 
 X211 reserved for [Exclusion of algebraic curvature over the clock (25)](../../swarm/X211/BRIEF.md), Astra xhigh.
 
@@ -171,3 +169,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X204 | the transverse kernel invariants | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 22:08, 5 h | RUNNING. [Brief](../../swarm/X204/BRIEF.md). Prove both invariant laws for 13 in the transverse case. |
 | X208 | the two moving conics at P5 | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 22:11, 5 h | ENDED. Integration pending. [22 deduced from 19–21 via a new invariant](../../swarm/X208/result.md). Astra 21,108,038 tokens. |
 | X209 | quartic transport and rigidity at P6 | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-14 22:19, 5 h | RUNNING. [Brief](../../swarm/X209/BRIEF.md). Prove 23 allowing both phases and both fourth degree modes. |
+| X210 | the clock and the curvature field | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 22:39, 5 h | RUNNING. [Brief](../../swarm/X210/BRIEF.md). Prove all seven conclusions of 24 at one Taylor center. |
