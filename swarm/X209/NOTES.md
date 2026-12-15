@@ -5,7 +5,7 @@ Plan for motion uses 22 at P5, then X151 Q/R on both conics. The verified pilot 
 
 22:40. Build QS.Proofs.QuarticRigidity passes. At 9c83784 the top implication uses exactly 19's increment clause and 22 plus eight local named lemmas. Moving lists the four unforced coefficient obligations on the two conics, Constant lists the four X85 obligations (T=0, constant norm on the moving nonzero-T arc and two real circle coefficient identities). All other lemmas proved. No GAP. No inbox.
 
-Theorems in Phases, Coefficients, Top and Tests derive the entire quartic compatibility argument, both phases twice. X151 basis translated to K=k² and η=-kDk/ω. Expand K^5 times a row as p(K)+ηq(K), so p[5+i] is [2i,0] and q[5+i] is -ω times [2i+1,1]. Square and use negative K for independence. FullRows.left is 4A times the unscaled combination in X151 Q. The half case uses only C52 at P6.
+Theorems in Phases, Coefficients, Top and Tests derive the entire quartic compatibility argument, both phases twice. X151 basis translated to K=k² and η=-kDk/ω. Expand K^10 times a row as p(K)+ηq(K), so p[10+i] is [2i,0] and q[10+i] is -ω times [2i+1,1]. Square and use negative K for independence. FullRows.left is 4A times the unscaled combination in X151 Q. The half case uses only C52 at P6.
 
 The generated proofs replace X151's final resultants by direct exact integer multipliers in (A,ω,I₂), with both Q4 tests at full speed to avoid I₂≠0. Run swarm/sw run X209 lean-pressure/gen/quartic_rigidity.py. SHA256 of generated QuarticRigidityFullCert.lean 1d4c9b970ebed1bf896ac086d30ceeadcd9fd38fcd21e9af895c3229a2e7a393 and HalfCert 1f873bed96407e3700b96dd5a7b476a750f15ec62c20a735e9a9d98bac772efa. These proofs use checkSum_sound and decide +kernel, untrusted Python is only a proof producer.
 

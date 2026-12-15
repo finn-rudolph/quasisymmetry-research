@@ -16,10 +16,31 @@ noncomputable section
 
 def rawZ5 : TTab := ⟨addO y5.N (mulO B (fifth 2).k2i long5rOp),y5.L,y5.T⟩
 
-def rawJac : OTab := subO (dotP 4 (mTab rawZ5) (clip 4 ar)) (fifth 2).density
+def rawB (I : Ins) (zt l : TTab) : TTab :=
+  let jac := subO (dotP 4 (mTab zt) (clip 4 l)) I.density
+  ⟨zt.N, subO zt.L (mulO B I.k (intVO (Nat.factorial 5) (hcO 4 jac))), zt.T⟩
 
-def rawBf5 : TTab :=
-  ⟨rawZ5.N, subO rawZ5.L (mulO B (fifth 2).k (intVO (Nat.factorial 5) (hcO 4 rawJac))), rawZ5.T⟩
+theorem rep_rawB {d : PressureData} {J : Set ℝ} {A ω : ℝ} {I : Ins} {zt l : TTab}
+    (hi : InsOk (vars d A ω) J d 5 I)
+    (hz : RepT (vars d A ω) J B (Z d) zt)
+    (hl : RepT (vars d A ω) J 5 (Pressure.Xl d (Y d)) l) :
+    RepT (vars d A ω) J B (before5 d) (rawB I zt l) := by
+  have hm : RepT (vars d A ω) J 4 (minors (Pressure.Xu (Z d)) (Pressure.Xv (Z d))) (mTab zt) := by
+    have hx := hz.mono (m := 4+1) (by decide)
+    have hu := rep_Xu hx
+    have hv := rep_Xv hx
+    exact ⟨rep_sub (rep_mul hu.2.1 hv.2.2) (rep_mul hu.2.2 hv.2.1),
+      rep_sub (rep_mul hu.2.2 hv.1) (rep_mul hu.1 hv.2.2),
+      rep_sub (rep_mul hu.1 hv.2.1) (rep_mul hu.2.1 hv.1)⟩
+  have hj : Rep (vars d A ω) J 4 (Pressure.jacResidual d (Z d))
+      (subO (dotP 4 (mTab zt) (clip 4 l)) I.density) := by
+    rw [jac_eq]
+    exact rep_sub (rep_dotP hm (rep_Zl hl)) (hi.density.mono (by decide))
+  rw [before_eq]
+  exact ⟨hz.1, rep_sub hz.2.1 (rep_mul (hi.k B) (rep_intV (L := Nat.factorial 5)
+    (n := 63) (rep_hc hj le_rfl))), hz.2.2⟩
+
+def rawBf5 : TTab := rawB (fifth 2) rawZ5 ar
 
 theorem raw_before_rep {d : PressureData} {J : Set ℝ} {A ω l₀ : ℝ}
     (h : ConicInput d J (↑(2 : ℕ)) A ω l₀) :
@@ -38,19 +59,7 @@ theorem raw_before_rep {d : PressureData} {J : Set ℝ} {A ω l₀ : ℝ}
     rep_sub (rep_dotP hw hl) (rep_mul hi.density hi.longitudinal)
   have hz : RepT (vars d A ω) J B (Z d) rawZ5 :=
     Ellipse.rep_Z hy (rep_mul (hi.k2i B) (rep_hc (n' := B) hr le_rfl))
-  have hm : RepT (vars d A ω) J 4 (minors (Pressure.Xu (Z d)) (Pressure.Xv (Z d))) (mTab rawZ5) := by
-    have hx := hz.mono (m := 4+1) (by decide)
-    have hu := rep_Xu hx
-    have hv := rep_Xv hx
-    exact ⟨rep_sub (rep_mul hu.2.1 hv.2.2) (rep_mul hu.2.2 hv.2.1),
-      rep_sub (rep_mul hu.2.2 hv.1) (rep_mul hu.1 hv.2.2),
-      rep_sub (rep_mul hu.1 hv.2.1) (rep_mul hu.2.1 hv.1)⟩
-  have hj : Rep (vars d A ω) J 4 (Pressure.jacResidual d (Z d)) rawJac := by
-    rw [jac_eq]
-    exact rep_sub (rep_dotP hm (rep_Zl hl)) (hi.density.mono (by decide))
-  rw [before_eq]
-  exact ⟨hz.1, rep_sub hz.2.1 (rep_mul (hi.k B) (rep_intV (L := Nat.factorial 5)
-    (n := 63) (rep_hc hj le_rfl))), hz.2.2⟩
+  exact rep_rawB hi hz hl
 
 end
 
