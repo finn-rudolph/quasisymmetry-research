@@ -1,4 +1,4 @@
-STATUS 00:04 | now: radial chart of the rates proof | since last: derived forced polar flow, quartic and angular chart | next: differential residue and first correction
+STATUS 00:28 | now: large-torsion projection | since last: both rate charts proved and all kernel correction checks pass | next: place at infinity of Y, singular directions
 
 Working on companion 24 in lean-pressure only, branch X210. Source selection as in
 X179 and its review. The center is formal, with no use of a smooth Riccati or
@@ -76,3 +76,19 @@ torsion_projection plus the pressure increment statement in 19.
   derivatives for the next part. Plan to use its quotient by e=1/A with
   derivative eD, then use a determinant on (1) of X152 rates and the
   two corrected equations. No mathematical GAP identified. No inbox.
+
+Through 5e63735, all seven conclusions follow from the one named local hole
+torsion_projection for X152 D §§1–3, and the increments from companion 19.
+* X152 rates now proved. LayerExpansion through Normalize give a local
+  subring of elements with bounded iterates under eD, e=1/A. All the scaled
+  inputs belong to it. Euler through Axis eliminate the signed direction
+  by a 3-column determinant modulo e (the quotient need not be a field).
+  The determinant implies y^14=0 there. Locality and the coefficient of y
+  in the direction equation force y=0.
+* SignRules through RadialEnd check (1) and both first corrections modulo
+  e² by direct kernel evaluation. Grouping divisible monomials before a
+  single product let the biggest check (CorrectionCheck) fit within 4 GB.
+  The derivative of the angular correction gives a contradiction by 24JB.
+* Plan to reuse the rates conclusion that DY is algebraic over K(x,Y)
+  and the MomentField order results, aiming to avoid Puiseux and the
+  resultant. No GAP and no INBOX.md.
