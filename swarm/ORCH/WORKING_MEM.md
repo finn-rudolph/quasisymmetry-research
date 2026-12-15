@@ -726,7 +726,7 @@ Read in separate calls so no file is truncated.
   a proposed shortcut to the bounded-speed argument of 28. Passed to
   X251 and assigned to X214 via INBOX at 13:39. X214 integrated it at e6c24e8
   and reports a successful targeted build. Watch for X250 updates.
-- X250 started 2026-12-15 13:26 EST. Astra xhigh, 8-11, 4 GB, 5 h, worktree. mathematical simplifications in the pressure proof. Survey all branches and rank opportunities for shorter arguments. Read-only Lean review.
+- X250 proof review of 08b56a1 since 14:39. [Five proposed simplifications](../../swarm/X250/result.md). Astra 29,786,859 tokens.
 
 - X239 has picked up X250's proposed cut and direct descent. The finite
   target is ready at e507cf0 with instructions in 5d77d13. X251 to own
