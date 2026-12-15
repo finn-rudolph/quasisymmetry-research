@@ -709,6 +709,10 @@ Read in separate calls so no file is truncated.
 
 - X247 proved witness 13 at e038052. Targeted build, tests and axioms passed. No new open lemma or GAP. Batch with X248.
 
+- X250 at 1f0cf57 suggests a direct contradiction at the fast point of
+  statement 20. X224 reassigned to this implementation in its brief.
+  Prioritize next free proof slot. See X250 for the calculation and
+  any correction since. Preserve frozen targets.
 - X250 at 88c01ef gave initial modular evidence for a smaller cut and
   a proposed shortcut to the bounded-speed argument of 28. Passed to
   X251 and assigned to X214 via INBOX at 13:39. Check X214's response

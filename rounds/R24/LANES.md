@@ -1,4 +1,4 @@
-Last updated 2026-12-15 13:40 by the orchestrator
+Last updated 2026-12-15 13:43 by the orchestrator
 
 # Round 24: lanes
 
@@ -56,7 +56,7 @@ X220 reserved for [Bounded tilt and spin corrections (21)](../../swarm/X220/BRIE
 
 X221 reserved for [Linear tilt at poles (21)](../../swarm/X221/BRIEF.md), Astra xhigh, after X200.
 
-X224 reserved for [The two finite comparisons on the fast branch (20)](../../swarm/X224/BRIEF.md), Astra xhigh, after X223.
+X224 reserved for [the shorter contradiction at the fast point of 20](../../swarm/X224/BRIEF.md), Astra xhigh, next free proof slot. See X250’s preliminary calculation at 1f0cf57.
 
 X228 reserved for [Two affine pole tests (21)](../../swarm/X228/BRIEF.md), Astra xhigh, after X200.
 
