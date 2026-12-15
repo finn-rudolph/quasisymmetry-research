@@ -656,7 +656,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X219 started 2026-12-15 11:14 EST. Astra xhigh, 6-7, 5 GB, 5 h, worktree. signed limits at zero curvature. Prove the two local zero-curvature comparisons of 21.
 
-- X232 started 2026-12-15 11:24 EST. Astra xhigh, 2-3, 5 GB, 5 h, worktree. the mixed equilibrium at the quartic threshold. Construct the physical mixed example of 14, using the geometry of X231.
+- X232 at 329d92b proved the mixed witness 14 at every pressure offset. No new open lemma or GAP. Combine with X226 and X233.
 
 - X219 requested cluster verification at aa250dd, 12:24. Deferred for
   maintenance per user. Use X219:swarm/X219/NOTES.md, 64 GB, one Lean
@@ -670,6 +670,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   estimates. At integration keep main JOBS including the identical REQ.
 
 - X233 started 2026-12-15 12:42 EST. Astra xhigh, 0-1, 5 GB, 5 h, worktree. both signs of the definite primitive. Prove the example for 17 using the varying pressure reflection.
+
+- X249 started 2026-12-15 12:52 EST. Astra xhigh, 2-3, 5 GB, 5 h, worktree. reflected rank one examples and scaling. Check the rescaled controls of 16 and the negative signature.
 
 ## Round 23
 
