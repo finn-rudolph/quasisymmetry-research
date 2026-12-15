@@ -193,3 +193,4 @@ report).
 | 12-14 21:11 | ORCH/replayX191 | OUT | 33121522 | COMPLETED (exit 0:0) on mit_preemptable, node1376, 4 cores, 32G; start 12-14 20:56, end 12-14 21:09, elapsed 729 s (limit 02:00:00); no restart; batch step peak 10.1 GB. No gen_solve output in the log; it ends: `All six kernels accepted X191 d81810b684804b41ab3f090bcaa73167f9488cea.`; shell_job rc=0. Logs `rounds/R24/cluster_out/ORCH_replayX191/replayX191_33121522.txt`. All six kernels accepted 18. |
 | 12-14 21:11 | ORCH/replayX192 | REQ | - | Six-kernel replay of ResonantAzimuthal FormalRotation BinormalTraceRotation at f6f0162 with build 33121699. |
 | 12-14 21:11 | ORCH/replayX192 | SUB | 33122601 | f6f0162, four cores and 32 GiB on mit_preemptable, 2 h. |
+| 12-14 21:13 | ORCH/checkX189 | REQ | - | Check 17, reconstruction in 12 and the nonzero pairing join in 33 with the proved 32 at fbed482. |
