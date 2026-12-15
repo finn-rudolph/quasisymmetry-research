@@ -1,4 +1,4 @@
-STATUS 01:15 | now: cubic test for X≫p | since last: closed signed section at X/p=0, rotation bound and independent case | next: finish unequal orders, check package
+STATUS 02:00 | now: package check queued since 01:50 | since last: excluded all joint poles after the forced norm, 4 open lemmas | next: audit and write up
 
 X199 works on 20 in lean-pressure only. Use its TaylorField modules and
 PressureRowModelVars for RatesOn and smoothness. The four-row pilot
@@ -122,3 +122,14 @@ at weights (6,4), after multiplying M by p², reduces to a nonzero
 quadratic in Y=k²/(4G) times a unit. This should leave signed_equal
 instead of signed_dependent. No GAP. The pressure check is still
 required on the final state.
+
+02:00. At 749e1bf the full pressure check passed with five named
+lemmas. At 94ba8f0 the target built with four after closing signed_equal.
+5d4ff41 removes a trailing blank line in ParticularAlgSeparation.
+No GAP. See equal.md for the two differential specializations of C₃₂.
+Only signed_limits in Radial and fast_branch, fast_early, fast_pair
+in Surface remain. The full check started waiting at 01:50:09 with
+the requested slot lock. Its log is lean-pressure/scratch/audit.log.
+The script fast.py and fast.md give a short calculation of the two
+quadratic parts retaining only three layers of the recurrence.
+This is an internal X162 exact calculation, outside Lean.
