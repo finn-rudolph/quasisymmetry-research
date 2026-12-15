@@ -55,7 +55,13 @@ X211 reserved for [Exclusion of algebraic curvature over the clock (25)](../../s
 
 X212 reserved for [Excluding the first cubic (26)](../../swarm/X212/BRIEF.md), Astra xhigh.
 
-Next free IDs: M262 (Claude, on hold), X213 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X213 reserved for [Dimension with an independent clock (27)](../../swarm/X213/BRIEF.md), Astra xhigh.
+
+X214 reserved for [Four rows with an independent clock (28)](../../swarm/X214/BRIEF.md), Astra xhigh.
+
+X215 reserved for [Assembly of level six rigidity and circularity (30)](../../swarm/X215/BRIEF.md), Astra xhigh.
+
+Next free IDs: M262 (Claude, on hold), X216 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
