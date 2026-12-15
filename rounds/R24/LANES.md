@@ -51,7 +51,9 @@ X206 reserved for [fixed modes of 34](../../swarm/X206/BRIEF.md), Astra xhigh, a
 
 X207 reserved for [high modes of 34](../../swarm/X207/BRIEF.md), Astra xhigh, after X206.
 
-Next free IDs: M262 (Claude, on hold), X209 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X209 reserved for [quartic rigidity at P6](../../swarm/X209/BRIEF.md), Astra xhigh.
+
+Next free IDs: M262 (Claude, on hold), X210 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
