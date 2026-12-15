@@ -31,6 +31,28 @@ def rem (z : Jet F) :=
 
 variable {z : Jet F} {v : QS.MixedArc.Place F} {J j : F} {H : ℝ} {m : ℚ}
 
+theorem mem_rem (h : Flow z) (he : offset z = algebraMap ℝ F H) : rem z ∈ unitBase J z.K := by
+  have g := memG (J := J) he
+  have k := memK (z := z) (J := J)
+  have r := memr (J := J) h
+  have d' : d z ∈ unitBase J z.K := sub_mem (ofNat_mem _ 2) ((unitBase J z.K).algebraMap_mem _)
+  unfold rem
+  dsimp only
+  repeat' first | assumption | apply add_mem | apply sub_mem | apply mul_mem |
+    apply div_mem | apply ofNat_mem | apply IntermediateField.algebraMap_mem
+
+theorem split (h : Correct z) (ho : z.D (offset z) = 0) (he : offset z = algebraMap ℝ F H) :
+    area z = A z*z.X^2 + B z H*z.X +
+      (((algebraMap ℝ F z.c.I)^2-3*z.G-d z*z.K)*z.T - algebraMap ℝ F z.c.j*z.p)
+      + rem z := by
+  have q := forced h ho he
+  unfold A B rem
+  unfold low at q
+  dsimp only at q ⊢
+  linear_combination z.K/4*q +
+    ((algebraMap ℝ F z.c.I^2-3*z.G)*z.T-algebraMap ℝ F z.c.j*z.p
+      + 2*z.G*z.r + (d z-2-8*algebraMap ℝ F z.c.I*z.G)/4 - area z) * h.unit
+
 namespace SignedPole
 
 variable (h : SignedPole v z J H m j)
@@ -41,15 +63,7 @@ theorem mem_d : d z ∈ unitBase J z.K := (units h.pair h.norm).2
 theorem mem_A : A z ∈ unitBase J z.K :=
   div_mem (mul_mem (sub_mem h.mem_d (ofNat_mem _ 3)) (pow_mem memK _)) (ofNat_mem _ 4)
 
-theorem mem_rem : rem z ∈ unitBase J z.K := by
-  have g := memG (J := J) h.norm
-  have k := memK (z := z) (J := J)
-  have r := memr (J := J) h.state.toFlow
-  have d' := h.mem_d
-  unfold rem
-  dsimp only
-  repeat' first | assumption | apply add_mem | apply sub_mem | apply mul_mem |
-    apply div_mem | apply ofNat_mem | apply IntermediateField.algebraMap_mem
+theorem mem_rem : rem z ∈ unitBase J z.K := Joint.mem_rem h.state.toFlow h.norm
 
 theorem mem_spin : spin z ∈ unitBase J z.K := by
   have g := memG (J := J) h.norm
@@ -65,14 +79,8 @@ theorem mem_aux : aux z ∈ unitBase J z.K :=
 theorem split :
     area z = A z*z.X^2 + B z H*z.X +
       (((algebraMap ℝ F z.c.I)^2-3*z.G-d z*z.K)*z.T - algebraMap ℝ F z.c.j*z.p)
-      + rem z := by
-  have q := forced h.state h.fixed h.norm
-  unfold A B rem
-  unfold low at q
-  dsimp only at q ⊢
-  linear_combination z.K/4*q +
-    ((algebraMap ℝ F z.c.I^2-3*z.G)*z.T-algebraMap ℝ F z.c.j*z.p
-      + 2*z.G*z.r + (d z-2-8*algebraMap ℝ F z.c.I*z.G)/4 - area z) * h.state.unit
+      + rem z :=
+  Joint.split h.state h.fixed h.norm
 
 theorem line_bound (hs : v.Bound (area z) (-m)) : v.Small (B z H) (-m) := by
   have l := h.lt

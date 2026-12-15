@@ -9,6 +9,7 @@ public import QS.Proofs.TransverseAlgComponents
 public import QS.Proofs.TransverseAlgReverse
 public import QS.Proofs.TransverseAlgFinite
 public import QS.Proofs.TransverseAlgRapid
+public import QS.Proofs.TransverseAlgEqualC
 
 /-! Companion 13. The moving state, retaining the real formal germ and
 the last two V equations. Nontrivial restrictions of ambient orders give
@@ -83,7 +84,13 @@ theorem Path.signed_sizes (h : Path z) (hj : J^2 = -1)
     (ho : z.D (Tilt.offset z) = 0) {H : ℝ} (he : Tilt.offset z = algebraMap ℝ LField H)
     {v : QS.MixedArc.Place LField} (q : PairPlace v J z.K z.X)
     (dv : v.D = z.euler) (mp : z.p ∈ Tilt.field z J)
-    {m : ℚ} (p : v.Exact z.p (-m)) (lt : 0 < m) : 1 < m := sorry
+    {m : ℚ} (p : v.Exact z.p (-m)) (lt : 0 < m) : 1 < m := by
+  by_contra! le
+  have hn : Tilt.offset z ≠ 0 := by
+    obtain ⟨w,hw,rfl⟩ := h.origin
+    exact Tilt.offset_ne hw
+  obtain ⟨_,a⟩ := Equal.thin h.toCorrect h.changeK hj ho he hn q mp p lt le
+  exact a.excludes
 
 open QS.RankMixed.MixedArc in
 /-- X199/joint with n=1 and the transverse low terms. Q gives the
