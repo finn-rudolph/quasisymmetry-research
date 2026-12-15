@@ -37,8 +37,15 @@ def second := sum [prod [num (-576),sq Cap.Boundary.A],times (num (-684)) Cap.Bo
 def testM := Cap.check Chart.bounded.src low.wt 2 jet_M_0 288 rules
   (prod [num 288,sq Slice.Lift.n,first])
 
-def testN := Cap.check Chart.bounded.src low.wt 4 jet_N_0 288 rules
-  (prod [num 288,Slice.Lift.J,cube Slice.Lift.n,second])
+def goalN := prod [num 288,Slice.Lift.J,cube Slice.Lift.n,second]
+
+/-- Normalize the target too. Its outside i multiplies the i of
+the c₂₁ term, so the relation i² = −1 is needed on both sides. -/
+def testN :=
+  let p := Cap.plug Chart.bounded.src low.wt 4 jet_N_0
+  jet_N_0.all (Cap.bound low.wt 4) &&
+    Packed.check ((Packed.times (Packed.const 288) (asPacked p)).rewriteAll rules)
+      ((asPacked goalN).rewriteAll rules)
 
 end
 

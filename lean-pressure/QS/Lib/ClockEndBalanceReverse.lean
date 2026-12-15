@@ -56,7 +56,7 @@ theorem reverse_eq (hs : s = -1) (hM : testM = true) (hN : testN = true)
   have hf : z.Fits w := f.fit
   have ht := Point.bounded hf rfl
   unfold testM Cap.check at hM
-  unfold testN Cap.check at hN
+  unfold testN at hN
   have hm : Reverse.m.val z.env = 0 := ht.equation (d := 2) (l := jet_M_0) hf.signed.hk
     (Bool.and_eq_true_iff.mp hM).1 z.m_zero
   have hn : Reverse.n₃.val z.env = 0 := ht.equation (d := 4) (l := jet_N_0) hf.signed.hk

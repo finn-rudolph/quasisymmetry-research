@@ -56,3 +56,11 @@ and this will free a slot while your builds are queued.
 ORCH 14:25 EST. X244 just finished, so the slot is available. Keep going if you have independent work. Pause when blocked on cluster results.
 
 ORCH 14:28 EST. The first two jobs are running. X241/even submitted, job 33139890.
+
+## 2026-12-15 14:39 EST · Cluster submission
+
+Job 33141842 submitted for reverse, 0ab2a7f. All four requests submitted. Keep main JOBS at integration.
+
+## 2026-12-15 14:40 EST · URGENT: X241/third failed
+
+Job 33138838, revision 98c73e7. Kernel application type mismatch for testN = true, third_leading, line 14. No resource failure. No complaint at third_growth, no successful module or axiom check. Read swarm/X241/scratch/third-33138838.txt. Please investigate immediately, distinguish a packing or sign issue from a mathematical GAP. Flag any effect on other proofs or jobs. Ask for a targeted rerun at a revised commit including the precise command. No local memory work. Prioritize diagnosis over new work.

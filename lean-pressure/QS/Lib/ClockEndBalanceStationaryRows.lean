@@ -85,9 +85,17 @@ theorem second_eq (hm : testM = true) (hn' : testN = true) :
   let z := finite w s t a b l m
   have he : z.Fits w := f.fit
   have hs := Point.bounded he rfl
-  have ht := hs.checked he.signed.hk hn' (f.rule hn) (show Cert.eval z.jets RowLift.jet_N_0 = 0 from u.four_rows.2)
+  unfold testN at hn'
+  obtain ⟨hb,ht⟩ := Bool.and_eq_true_iff.mp hn'
+  let p := Cap.plug Chart.bounded.src low.wt 4 RowLift.jet_N_0
+  have hl : p.val z.env = 0 := hs.equation (d := 4) (l := RowLift.jet_N_0) he.signed.hk hb
+    (show Cert.eval z.jets RowLift.jet_N_0 = 0 from u.four_rows.2)
+  have hL := ((Packed.num z.env 288).mul (embed z.env p)).rewriteAll (f.rule hn)
+  have hR := (embed z.env goalN).rewriteAll (f.rule hn)
+  have hv := hL.checked hR ht
+  rw [hl,mul_zero] at hv
   have h₂ : second.val z.env = 0 := by
-    simpa [Form.prod,Form.val,Form.sq,Form.cube,z.n_val,z.j_val,z.u.nn,Complex.I_ne_zero] using ht
+    simpa [goalN,Form.prod,Form.val,Form.sq,Form.cube,z.n_val,z.j_val,z.u.nn,Complex.I_ne_zero] using hv.symm
   rw [second_val] at h₂
   dsimp only [z,finite] at h₂
   have h₁ := f.first_eq hn hm
