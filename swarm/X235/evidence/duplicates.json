@@ -1,0 +1,2262 @@
+{
+  "AddHom.mk.congr_simp": {
+    "others": [
+      [
+        "Mathlib.Algebra.Module.Equiv.Basic",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Algebra.Module.Submodule.Equiv",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.LinearAlgebra.Finsupp.Defs"
+  },
+  "AddSubgroup.mk.congr_simp": {
+    "others": [
+      [
+        "Mathlib.Analysis.Normed.Group.AddCircle",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.Topology.Algebra.Valued.ValuationTopology"
+  },
+  "AlgHom.mk.congr_simp": {
+    "others": [
+      [
+        "Mathlib.Algebra.Algebra.Tower",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.Algebra.Central.Basic"
+  },
+  "CauSeq.mk.congr_simp": {
+    "others": [
+      [
+        "Mathlib.Analysis.Complex.Exponential",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.Topology.MetricSpace.CauSeqFilter"
+  },
+  "ContinuousLinearMap.mk.congr_simp": {
+    "others": [
+      [
+        "Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Topology.Algebra.Module.Multilinear.Basic",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Extend",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Topology.Algebra.Module.PerfectPairing",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.Topology.Algebra.Module.Spaces.WeakBilin"
+  },
+  "DFunLike.coe.hcongr_6": {
+    "others": [
+      [
+        "Mathlib.Logic.Equiv.Defs",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.Algebra.Group.Hom.Defs"
+  },
+  "Exists.choose.congr_simp": {
+    "others": [
+      [
+        "Init.Control.Lawful.Lemmas",
+        "S",
+        true
+      ],
+      [
+        "Init.Data.Range.Polymorphic.UpwardEnumerable",
+        "S",
+        true
+      ],
+      [
+        "Init.While",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Std.Data.Iterators.Lemmas.Equivalence.HetT"
+  },
+  "Filter.Tendsto.eq_1": {
+    "others": [
+      [
+        "Mathlib.Order.Filter.Tendsto",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Order.Filter.Bases.Basic",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.Topology.Basic"
+  },
+  "Filter.pi.eq_1": {
+    "others": [
+      [
+        "Mathlib.Order.Filter.Ker",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.Order.Filter.Pi"
+  },
+  "Fin.mk.hcongr_3": {
+    "others": [
+      [
+        "Mathlib.Data.List.Basic",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.Data.Fin.Tuple.Basic"
+  },
+  "Function.Injective.eq_1": {
+    "others": [
+      [
+        "Mathlib.Logic.Function.Basic",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.Data.Nat.Basic"
+  },
+  "Function.IsFixedPt.eq_1": {
+    "others": [
+      [
+        "Mathlib.Order.OmegaCompletePartialOrder",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.Dynamics.PeriodicPts.Defs"
+  },
+  "Function.Surjective.eq_1": {
+    "others": [
+      [
+        "Mathlib.Data.Sigma.Basic",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.Algebra.GroupWithZero.WithZero"
+  },
+  "Function.onFun.eq_1": {
+    "others": [
+      [
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Data.Finset.Sigma",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Data.List.Permutation",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.Order.Interval.Finset.Gaps"
+  },
+  "HasDerivAt.congr_simp": {
+    "others": [
+      [
+        "Mathlib.Analysis.Calculus.Gradient.Basic",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Analysis.Calculus.Deriv.Comp",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Analysis.Calculus.Deriv.Mul",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Analysis.Calculus.Deriv.Add",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Analysis.Calculus.Deriv.Pow",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.MeasureTheory.Integral.DivergenceTheorem"
+  },
+  "HasDerivAtFilter.congr_simp": {
+    "others": [
+      [
+        "Mathlib.Analysis.Calculus.Deriv.Comp",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Analysis.Calculus.Deriv.Mul",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Analysis.Calculus.Deriv.Add",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.Analysis.Calculus.Deriv.Star"
+  },
+  "HasDerivWithinAt.congr_simp": {
+    "others": [
+      [
+        "Mathlib.Analysis.Calculus.Deriv.Comp",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Analysis.Calculus.Deriv.Mul",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Analysis.Calculus.Deriv.Add",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.Analysis.Calculus.Deriv.Pow"
+  },
+  "HasStrictDerivAt.congr_simp": {
+    "others": [
+      [
+        "Mathlib.Analysis.Calculus.FDeriv.Analytic",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Analysis.Calculus.Deriv.Comp",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.Analysis.Calculus.Deriv.Add"
+  },
+  "Homeomorph.mk.congr_simp": {
+    "others": [
+      [
+        "Mathlib.Topology.Constructible",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Topology.Category.TopCat.Limits.Basic",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.Topology.Covering.Basic"
+  },
+  "Int.natMod.eq_1": {
+    "others": [
+      [
+        "Mathlib.Logic.Equiv.Fin.Basic",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.Algebra.Group.Submonoid.Membership"
+  },
+  "LinearMap.mk.congr_simp": {
+    "others": [
+      [
+        "Mathlib.Algebra.Module.Equiv.Basic",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Algebra.Module.Submodule.Equiv",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.LinearAlgebra.Finsupp.Defs"
+  },
+  "LinearMap.mkContinuous.congr_simp": {
+    "others": [
+      [
+        "Mathlib.Analysis.Normed.Module.Multilinear.Basic",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.Analysis.Normed.Module.Bases"
+  },
+  "LinearMap.mkContinuousOfExistsBound.congr_simp": {
+    "others": [
+      [
+        "Mathlib.Analysis.Normed.Operator.Bilinear",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.Analysis.Normed.Operator.Extend"
+  },
+  "LinearMap.restrictScalars.congr_simp": {
+    "others": [
+      [
+        "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.LinearAlgebra.BilinearMap",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.Algebra.Module.LocalizedModule.Basic"
+  },
+  "List.drop.eq_3": {
+    "others": [
+      [
+        "Init.Data.Array.GetLit",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Init.Data.List.TakeDrop"
+  },
+  "List.revzip.eq_1": {
+    "others": [
+      [
+        "Mathlib.Data.List.Sublists",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.Data.List.Zip"
+  },
+  "List.take.eq_3": {
+    "others": [
+      [
+        "Init.Data.List.TakeDrop",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Init.Data.List.Impl"
+  },
+  "MonoidHom.mk.congr_simp": {
+    "others": [
+      [
+        "Mathlib.Algebra.Group.Units.Equiv",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Algebra.Algebra.Defs",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Algebra.FreeMonoid.Basic",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Algebra.Group.Graph",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Data.Set.Semiring",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.GroupTheory.MonoidLocalization.Basic",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.Topology.Algebra.Constructions"
+  },
+  "Nat.factorial.eq_2": {
+    "others": [
+      [
+        "Mathlib.Data.List.Permutation",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Data.Nat.Factorial.BigOperators",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Data.Nat.Multiplicity",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Analysis.Complex.Exponential",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Data.Nat.Factorial.SuperFactorial",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.Data.Nat.Factorial.DoubleFactorial"
+  },
+  "Ne.eq_1": {
+    "others": [
+      [
+        "Init.Data.Int.Lemmas",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Lean.Elab.Tactic.Omega.MinNatAbs"
+  },
+  "Ne.eq_def": {
+    "others": [
+      [
+        "Mathlib.Order.Basic",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.Data.List.Nodup"
+  },
+  "OneHom.mk.congr_simp": {
+    "others": [
+      [
+        "Mathlib.Algebra.Group.Units.Equiv",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Algebra.Algebra.Defs",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Algebra.FreeMonoid.Basic",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Algebra.Group.Graph",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Data.Set.Semiring",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.GroupTheory.MonoidLocalization.Basic",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.Topology.Algebra.Constructions"
+  },
+  "Prod.swap.eq_1": {
+    "others": [
+      [
+        "Mathlib.Order.Filter.Prod",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.LinearAlgebra.LinearPMap",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.NumberTheory.Divisors",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.Order.GameAdd"
+  },
+  "QS.ActiveClock.Torsion.V.eq_1": {
+    "others": [
+      [
+        "QS.Lib.ActiveClockFieldActualPole",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.ActiveClockFieldUnscaled"
+  },
+  "QS.BoozerDisk.R.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.DiskRadialCalc",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.DiskRowsMean"
+  },
+  "QS.BoozerDisk.W.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.DiskRadialPhysics",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.DiskRowsPhysical",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.DefiniteDiskScale"
+  },
+  "QS.BoozerDisk.Xl.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.DiskRadialPhysics",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.DefiniteDiskScale"
+  },
+  "QS.BoozerDisk.Xu.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.DiskRadialPhysics",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.DiskRowsRegular",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.DefiniteDiskScale"
+  },
+  "QS.BoozerDisk.Xv.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.DiskRadialPhysics",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.DefiniteDiskScale"
+  },
+  "QS.BoozerDisk.jet.eq_1": {
+    "others": [
+      [
+        "QS.Lib.RankDiskAxis",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.RankDiskFrameJet",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.DiskRowsRegular"
+  },
+  "QS.BoozerDisk.period.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.DiskRadialForce",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.DiskRadialChart",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.DiskRadialSplit",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.DefiniteDiskScale",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.DefiniteChartAssembly"
+  },
+  "QS.BoozerDisk.q.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.DiskRadialBasic",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.DefiniteDiskScale",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.DefiniteChartMorse"
+  },
+  "QS.BoozerDisk.\u03c8.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.DiskRadialBasic",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.DefiniteDiskScale"
+  },
+  "QS.CoreZero.fit.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.CoreZeroControl",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.CoreZeroKernel"
+  },
+  "QS.CoreZero.normal.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.CoreZeroFrame",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.CoreZeroCritical"
+  },
+  "QS.DiskScale.field.eq_1": {
+    "others": [
+      [
+        "QS.Lib.RankGaugeScale",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.OneCircleAxis",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.DefiniteDiskNormal"
+  },
+  "QS.FillingExample.rankOneField.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.CoreExampleAxisym",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.ZeroMomentExampleField"
+  },
+  "QS.Frenet.curvature.eq_1": {
+    "others": [
+      [
+        "QS.Lib.RankDiskFrenet",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.RankGaugeAxis",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.OneCircleSimilar"
+  },
+  "QS.Frenet.normal.eq_1": {
+    "others": [
+      [
+        "QS.Lib.FrenetFrame",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.RankDiskFrenet",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.OneCircleSimilar"
+  },
+  "QS.Frenet.torsion.eq_1": {
+    "others": [
+      [
+        "QS.Lib.RankDiskFrenet",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.OneCircleSimilar"
+  },
+  "QS.JoinCarleman.along.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.JoinCarlemanTrack",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.JoinCarlemanFirst"
+  },
+  "QS.JoinCarleman.lap.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.JoinCarlemanEquations",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.JoinCarlemanRellich",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.JoinCarlemanHessian"
+  },
+  "QS.Moments.V.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.ZeroMomentTraceCurrent",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.ZeroMomentExampleCurrent"
+  },
+  "QS.Moments.W.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.MomentForcing",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.ZeroMomentTransport"
+  },
+  "QS.ParticularAlg.Signed.Free.coeff.eq_1": {
+    "others": [
+      [
+        "QS.Lib.ParticularAlgEqualStable",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.ParticularAlgFreeBound"
+  },
+  "QS.ParticularAlg.Signed.Free.shift.eq_1": {
+    "others": [
+      [
+        "QS.Lib.ParticularAlgEqualStable",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.ParticularAlgFreeBound"
+  },
+  "QS.ParticularAlg.Spectrum.value.eq_1": {
+    "others": [
+      [
+        "QS.Lib.ParticularAlgFast",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.ParticularAlgOrbit"
+  },
+  "QS.ParticularAlg.Speed.alpha.eq_1": {
+    "others": [
+      [
+        "QS.Lib.ParticularAlgChartStable",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.ParticularAlgStabilize"
+  },
+  "QS.ParticularAlg.Speed.beta.eq_1": {
+    "others": [
+      [
+        "QS.Lib.ParticularAlgFlow",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.ParticularAlgReadout"
+  },
+  "QS.Pressure.C.eq_1": {
+    "others": [
+      [
+        "QS.Lib.ParticularAlgCubic",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.DiskRowsPivot",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.QuarticRigidityLine"
+  },
+  "QS.Pressure.Pu.eq_1": {
+    "others": [
+      [
+        "QS.Lib.PressureFastKey",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.PressureQuarticSplit",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.DiskRowsFree",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.QuarticRigidityConstancy"
+  },
+  "QS.Pressure.Pv.eq_1": {
+    "others": [
+      [
+        "QS.Lib.PressureFastKey",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.PressureQuarticSplit",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.DiskRowsFree",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.QuarticRigidityConstancy"
+  },
+  "QS.Pressure.Q.eq_1": {
+    "others": [
+      [
+        "QS.Lib.ParticularAlgCubic",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.DiskRowsInduction",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.DiskRowsDelta",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.QuarticRigidityRecurrence"
+  },
+  "QS.Pressure.R.eq_1": {
+    "others": [
+      [
+        "QS.Lib.PressureInputTable",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.DiskRowsOrder"
+  },
+  "QS.Pressure.angular.eq_1": {
+    "others": [
+      [
+        "QS.Lib.PressureQuarticSources",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.DiskRowsStrength",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.QuarticRigidityConstancy"
+  },
+  "QS.Pressure.axial.eq_1": {
+    "others": [
+      [
+        "QS.Lib.PressureInputTable",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.RankDiskChange"
+  },
+  "QS.Pressure.coeff.eq_1": {
+    "others": [
+      [
+        "QS.Lib.PressureRowModel",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.PressureQuarticU",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.RankDiskChange"
+  },
+  "QS.Pressure.column.eq_1": {
+    "others": [
+      [
+        "QS.Lib.PressureInputShape",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.DiskRowsOrder",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.QuarticRigidityConstancy"
+  },
+  "QS.Pressure.degreePart.eq_1": {
+    "others": [
+      [
+        "QS.Lib.ActiveClockFieldDisk",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.PressureInputTable",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.RankDiskOrder"
+  },
+  "QS.Pressure.deltaC.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.DiskRowsDelta",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.QuarticRigidityTransport"
+  },
+  "QS.Pressure.deltaQ.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.DiskRowsDelta",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.QuarticRigidityTransport"
+  },
+  "QS.Pressure.det.eq_1": {
+    "others": [
+      [
+        "QS.Lib.PressureQuarticKeySound",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.RankDiskReconstructStep",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.RankDiskRecenter",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.QuarticRigidityConstancy"
+  },
+  "QS.Pressure.dot.eq_1": {
+    "others": [
+      [
+        "QS.Lib.PressureFastKey",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.PressureQuarticSplit",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.DiskRowsFree",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.QuarticRigidityConstancy"
+  },
+  "QS.Pressure.du.eq_1": {
+    "others": [
+      [
+        "QS.Lib.PressureInputTable",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.RankDiskOrder"
+  },
+  "QS.Pressure.dv.eq_1": {
+    "others": [
+      [
+        "QS.Lib.PressureInputTable",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.RankDiskOrder"
+  },
+  "QS.Pressure.euler.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.DiskRowsStep",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.DiskRowsDirect",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.QuarticRigidityConstancy"
+  },
+  "QS.Pressure.free.eq_1": {
+    "others": [
+      [
+        "QS.Lib.PressureInputShape",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.DiskRowsPivot",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.DiskRowsDirect",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.QuarticRigidityConstancy"
+  },
+  "QS.Pressure.jacResidual.eq_1": {
+    "others": [
+      [
+        "QS.Lib.PressureQuarticKeySound",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.DiskRowsArea",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.QuarticRigidityConstancy"
+  },
+  "QS.Pressure.leading.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.DiskRowsFree",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.QuarticRigidityConstancy"
+  },
+  "QS.Pressure.longResidual.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.DiskRowsStep",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.QuarticRigidityConstancy"
+  },
+  "QS.Pressure.mean\u2082.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.DiskRowsMean",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.QuarticRigidityConstancy"
+  },
+  "QS.Pressure.mean\u2084.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.DiskRowsMean",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.QuarticRigidityConstancy"
+  },
+  "QS.Pressure.pressureSlope.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.DiskRowsMean",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.QuarticRigidityConstancy"
+  },
+  "QS.Pressure.q.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.DiskRowsLinear",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.DiskRowsDirect",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.QuarticRigidityConstancy"
+  },
+  "QS.Pressure.radial.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.DiskRowsDirect",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.QuarticRigidityConstancy"
+  },
+  "QS.Pressure.scalar.eq_1": {
+    "others": [
+      [
+        "QS.Lib.PressureQuarticU",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.PressureFastKey",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.RankDiskChange",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.QuarticRigidityConstancy"
+  },
+  "QS.Pressure.shape.eq_2": {
+    "others": [
+      [
+        "QS.Lib.ActiveClockFieldRows",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.DiskRowsOrder",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.QuarticRigidityLower",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.QuarticRigidityConstancy"
+  },
+  "QS.Pressure.shape.eq_3": {
+    "others": [
+      [
+        "QS.Lib.ActiveClockFieldRows",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.DiskRowsOrder",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.QuarticRigidityLower",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.QuarticRigidityConstancy"
+  },
+  "QS.Pressure.speed.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.DiskRowsOrder",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.QuarticRigidityConstancy"
+  },
+  "QS.Pressure.strength.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.DiskRowsOrder",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.QuarticRigidityConstancy"
+  },
+  "QS.Pressure.terminal.eq_1": {
+    "others": [
+      [
+        "QS.Lib.PressureQuarticU",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.PressureFastKey",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.DiskRowsOrder",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.QuarticRigidityConstancy"
+  },
+  "QS.Pressure.through.eq_1": {
+    "others": [
+      [
+        "QS.Lib.PressureInputTable",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.DiskRowsOrder"
+  },
+  "QS.Pressure.transported.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.DiskRowsDirect",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.QuarticRigidityLower",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.QuarticRigidityConstancy"
+  },
+  "QS.Pressure.u.eq_1": {
+    "others": [
+      [
+        "QS.Lib.PressureInputTable",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.RankDiskChange"
+  },
+  "QS.Pressure.v.eq_1": {
+    "others": [
+      [
+        "QS.Lib.PressureInputTable",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.RankDiskChange"
+  },
+  "QS.PressureData.Yc.eq_1": {
+    "others": [
+      [
+        "QS.Lib.PressureRowModelVars",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.DiskRowsRiccati"
+  },
+  "QS.PressureData.kSq.eq_1": {
+    "others": [
+      [
+        "QS.Lib.PressureRowModelVars",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.ParticularConicExtend",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.DiskRowsRiccati",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.QuarticRigidityRecode"
+  },
+  "QS.PressureData.pD.eq_1": {
+    "others": [
+      [
+        "QS.Lib.PressureRowModelVars",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.DiskRowsRiccati",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.DiskRowsDelta",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.QuarticRigidityTests"
+  },
+  "QS.PressureData.x.eq_1": {
+    "others": [
+      [
+        "QS.Lib.PressureRowModelVars",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.DiskRowsRiccati",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.DiskRowsDelta",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.QuarticRigidityTests"
+  },
+  "QS.PressureInput.Rep.eq_1": {
+    "others": [
+      [
+        "QS.Lib.QuarticRigidityGrade",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.QuarticRigidityJacobian",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.QuarticRigidityDeepInput"
+  },
+  "QS.PressureInput.Rep.eq_2": {
+    "others": [
+      [
+        "QS.Lib.QuarticRigidityGrade",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.QuarticRigidityJacobian",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.QuarticRigidityDeepInput"
+  },
+  "QS.PressurePlace.Curve.diff.congr_simp": {
+    "others": [
+      [
+        "QS.Lib.ParticularPlacePower",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.ParticularPlaceModel"
+  },
+  "QS.PressurePlace.Face.amplitudes.eq_10": {
+    "others": [
+      [
+        "QS.Lib.ParticularPlaceApply",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.ParticularPlaceChart",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.ParticularPlaceTripleChart"
+  },
+  "QS.PressurePlace.Face.amplitudes.eq_11": {
+    "others": [
+      [
+        "QS.Lib.ParticularPlaceApply",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.ParticularPlaceChart",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.ParticularPlaceTripleChart"
+  },
+  "QS.PressurePlace.Face.amplitudes.eq_12": {
+    "others": [
+      [
+        "QS.Lib.ParticularPlaceApply",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.ParticularPlaceChart",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.ParticularPlaceTripleChart"
+  },
+  "QS.PressurePlace.Face.amplitudes.eq_13": {
+    "others": [
+      [
+        "QS.Lib.ParticularPlaceApply",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.ParticularPlaceChart",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.ParticularPlaceTripleChart"
+  },
+  "QS.PressurePlace.Face.amplitudes.eq_14": {
+    "others": [
+      [
+        "QS.Lib.ParticularPlaceApply",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.ParticularPlaceChart",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.ParticularPlaceTripleChart"
+  },
+  "QS.PressurePlace.Face.amplitudes.eq_15": {
+    "others": [
+      [
+        "QS.Lib.ParticularPlaceApply",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.ParticularPlaceChart",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.ParticularPlaceTripleChart"
+  },
+  "QS.PressurePlace.Face.amplitudes.eq_16": {
+    "others": [
+      [
+        "QS.Lib.ParticularPlaceApply",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.ParticularPlaceChart",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.ParticularPlaceTripleChart"
+  },
+  "QS.PressurePlace.Face.amplitudes.eq_17": {
+    "others": [
+      [
+        "QS.Lib.ParticularPlaceApply",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.ParticularPlaceChart",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.ParticularPlaceTripleChart"
+  },
+  "QS.PressurePlace.Face.amplitudes.eq_24": {
+    "others": [
+      [
+        "QS.Lib.ParticularPlaceApply",
+        "V",
+        false
+      ],
+      [
+        "QS.Lib.ParticularPlaceChart",
+        "V",
+        false
+      ]
+    ],
+    "selected": "QS.Lib.ParticularPlaceTripleChart"
+  },
+  "QS.PressurePlace.Face.amplitudes.eq_3": {
+    "others": [
+      [
+        "QS.Lib.ParticularPlaceApply",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.ParticularPlaceChart",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.ParticularPlaceTripleChart"
+  },
+  "QS.PressurePlace.Face.amplitudes.eq_4": {
+    "others": [
+      [
+        "QS.Lib.ParticularPlaceApply",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.ParticularPlaceChart",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.ParticularPlaceTripleChart"
+  },
+  "QS.PressurePlace.Face.amplitudes.eq_5": {
+    "others": [
+      [
+        "QS.Lib.ParticularPlaceApply",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.ParticularPlaceChart",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.ParticularPlaceTripleChart"
+  },
+  "QS.PressurePlace.Face.amplitudes.eq_6": {
+    "others": [
+      [
+        "QS.Lib.ParticularPlaceApply",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.ParticularPlaceChart",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.ParticularPlaceTripleChart"
+  },
+  "QS.PressurePlace.Face.amplitudes.eq_7": {
+    "others": [
+      [
+        "QS.Lib.ParticularPlaceApply",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.ParticularPlaceChart",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.ParticularPlaceTripleChart"
+  },
+  "QS.PressurePlace.Face.amplitudes.eq_8": {
+    "others": [
+      [
+        "QS.Lib.ParticularPlaceApply",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.ParticularPlaceChart",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.ParticularPlaceTripleChart"
+  },
+  "QS.PressurePlace.Face.amplitudes.eq_9": {
+    "others": [
+      [
+        "QS.Lib.ParticularPlaceApply",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.ParticularPlaceChart",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.ParticularPlaceTripleChart"
+  },
+  "QS.PressurePlace.Face.highEndC.eq_1": {
+    "others": [
+      [
+        "QS.Lib.ParticularPlaceHighDet",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.ParticularPlaceQuadraticValue"
+  },
+  "QS.PressurePlace.Face.highEndQ.eq_1": {
+    "others": [
+      [
+        "QS.Lib.ParticularPlaceHighDet",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.ParticularPlaceQuadraticValue"
+  },
+  "QS.PressurePlace.Scale.congr_simp": {
+    "others": [
+      [
+        "QS.Lib.ParticularPlaceDecay",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.ParticularPlaceCTest",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.ParticularPlaceTriple"
+  },
+  "QS.RankDisk.Gauge.Plan.g.eq_1": {
+    "others": [
+      [
+        "QS.Lib.RankGaugeHamilton",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.RankGaugeAxis"
+  },
+  "QS.RankDisk.Gauge.part.eq_1": {
+    "others": [
+      [
+        "QS.Lib.RankGaugeMinimum",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.RankGaugeArea"
+  },
+  "QS.RankDisk.cf_scalar_mul": {
+    "others": [
+      [
+        "QS.Lib.RankDiskReconstructInduction",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.RankDiskRecenter"
+  },
+  "QS.RankDisk.speed_center": {
+    "others": [
+      [
+        "QS.Lib.RankDiskReconstructSource",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Lib.RankDiskFrameAxis"
+  },
+  "QS.RankMixed.Q.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.RankMixedLowThree",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.RankMixedMain"
+  },
+  "QS.RankOne.Data.row.eq_1": {
+    "others": [
+      [
+        "QS.Lib.RankDiskSelect",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.TransverseInvShape"
+  },
+  "QS.RankOne.Disk.Y.eq_1": {
+    "others": [
+      [
+        "QS.Lib.RankDiskFrameAxis",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.OneCircleAxis",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.SliceDriftErrors"
+  },
+  "QS.ZeroMoment.fderiv_field_tangent": {
+    "others": [
+      [
+        "QS.Proofs.ZeroMomentTraceCore",
+        "V",
+        false
+      ]
+    ],
+    "selected": "QS.Proofs.ZeroMomentReturn"
+  },
+  "QS.angularPairing.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.RegularActionReverse",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.RotationExampleFillings",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.ZeroCircleCore",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.CoreTraceEquality",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.CoreTraceGeometry",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.CoreBinormalFrame",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.ZeroJoinStrain",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.CoreExampleSigned"
+  },
+  "QS.boozerField.eq_1": {
+    "others": [
+      [
+        "QS.Lib.RankGaugeHamilton",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.DefiniteChartForms"
+  },
+  "QS.diskPrimitive.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.PrimitiveRankProjection",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.SingularDefectProjection"
+  },
+  "QS.fieldCurvature.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.AxialStrengthAxis",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.ZeroCircleScale"
+  },
+  "QS.fieldTangent.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.AxialStrengthAxis",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.ZeroCircleScale",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.ZeroMomentSecondOrder",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.OneCircleAssembly",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.CoreBinormalMoving",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.ZeroMomentExampleCurrent"
+  },
+  "QS.lieMagneticForm.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.NonzeroJoinNormal",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.CoreFormalStart",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.CoreVariation",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.ZeroJoinStrain"
+  },
+  "QS.parallelCurrentCoeff.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.RotationExampleFillings",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.ZeroCircleCore"
+  },
+  "QS.partialDeriv.eq_1": {
+    "others": [
+      [
+        "QS.Lib.Vector3",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.MagneticTimeDivCurl",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.MagneticTimeRecurrence",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.CoreExampleAxisym"
+  },
+  "QS.primitiveHessian.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.PrimitiveRankHessian",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.SingularDefectNilpotent",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.ZeroCircleCore",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.CoreTraceTransport",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.CoreBinormalFrame"
+  },
+  "QS.primitiveRank.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.ZeroCircleCore",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.CoreBinormalFrame"
+  },
+  "QS.rotatePoint.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.PropagateFlow",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.FillingExampleResonant",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.ResonantBandFlow",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.ProfileForceFreeRotation",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.PreferredHelicity"
+  },
+  "QS.rotationField.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.PropagateFlat",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.CoreRotationBasics",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.CircleTubeGeometry",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.ResonantBandFlow",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.ResonantBandCurl",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.CoreFormalCircle",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.CoreBinormalFrame",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.CoreZeroFit",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.NonzeroPairingJoin_witness",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.PropagateRotation_witness",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.ZeroPairingJoin_witness"
+  },
+  "QS.strengthSq.eq_1": {
+    "others": [
+      [
+        "QS.Proofs.AxialStrengthAxis",
+        "S",
+        true
+      ],
+      [
+        "QS.Lib.RankGaugeHamilton",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.RegularActionLeaf",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.RotationExampleAction",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.ZeroCircleScale",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.ZeroMomentSecondOrder",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.NonzeroJoinLines",
+        "S",
+        true
+      ],
+      [
+        "QS.Proofs.NonzeroJoinVariation",
+        "S",
+        true
+      ]
+    ],
+    "selected": "QS.Proofs.DefiniteDiskNormal"
+  },
+  "Quot.lift.congr_simp": {
+    "others": [
+      [
+        "Init.Grind.Ring.Envelope",
+        "S",
+        true
+      ],
+      [
+        "Init.Grind.Module.Envelope",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Std.Data.Iterators.Lemmas.Equivalence.StepCongr"
+  },
+  "RingHom.mk.congr_simp": {
+    "others": [
+      [
+        "Mathlib.Algebra.Algebra.Defs",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Algebra.MonoidAlgebra.MapDomain",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Data.Set.Semiring",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.GroupTheory.FreeAbelianGroup",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.Data.ZMod.Basic"
+  },
+  "Set.IsWF.min.congr_simp": {
+    "others": [
+      [
+        "Mathlib.Data.Finset.MulAntidiagonal",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Data.Finset.SMulAntidiagonal",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.RingTheory.HahnSeries.Basic"
+  },
+  "Set.MapsTo.eq_1": {
+    "others": [
+      [
+        "Mathlib.Data.Finset.Image",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Order.ScottContinuity",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Order.Filter.Tendsto",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.Algebra.Order.Interval.Set.Monoid"
+  },
+  "Set.Nonempty.some.congr_simp": {
+    "others": [
+      [
+        "Mathlib.Order.Interval.Set.OrdConnectedComponent",
+        "S",
+        true
+      ],
+      [
+        "Mathlib.Topology.Order.LiminfLimsup",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.Topology.Semicontinuity.Hemicontinuity"
+  },
+  "Setoid.mk.congr_simp": {
+    "others": [
+      [
+        "Mathlib.Order.Setoid.Basic",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.Algebra.GroupWithZero.NonZeroDivisors"
+  },
+  "Trunc.lift.congr_simp": {
+    "others": [
+      [
+        "Mathlib.Data.DFinsupp.BigOperators",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.Algebra.Order.Antidiag.Pi"
+  },
+  "WithTop.untop.congr_simp": {
+    "others": [
+      [
+        "Mathlib.Order.ConditionallyCompleteLattice.WithTop",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Mathlib.RingTheory.HahnSeries.Basic"
+  },
+  "dite.congr_simp": {
+    "others": [
+      [
+        "Init.Data.Nat.Div.Basic",
+        "S",
+        true
+      ],
+      [
+        "Init.GetElem",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Init.Data.Nat.Sqrt.Basic"
+  },
+  "ite.congr_simp": {
+    "others": [
+      [
+        "Init.Data.NeZero",
+        "S",
+        true
+      ]
+    ],
+    "selected": "Init.ByCases"
+  }
+}
