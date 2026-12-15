@@ -88,7 +88,7 @@ theorem Path.lift_test (h : Path z) (m : Moving z) {y : ℝ} (a : AllLinear z y)
         (z.c.I+w.t)*(973973*z.c.I+9943617*w.t) = 0)) ∧
       ∀ (o : LField → ℚ), Over o → o z.K < 0 → ∀ v, Oriented z o y v →
         Three o v (w.spin z) w.a w.b w.c ∧ Three o v (lag z) w.d w.e w.f := by
-  exact h.lifted a
+  exact h.lifted m a
 
 theorem Path.common (h : Path z) (m : Moving z) {y : ℝ} (a : AllLinear z y) :
     ∃ w, Common w z y := by

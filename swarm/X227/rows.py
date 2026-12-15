@@ -1056,3 +1056,16 @@ if 'mixedproof' in sys.argv:
 if 'cornalg' in sys.argv:
     import corner
     corner.proj()
+if 'cornerproof' in sys.argv:
+    import corner
+    corner.third_alg()
+    corner.basic()
+if 'surveys' in sys.argv:
+    import matched
+    matched.trial()
+if 'projects' in sys.argv:
+    import matched
+    matched.build()
+if 'edgeraw' in sys.argv:
+    import corner
+    corner.edges()

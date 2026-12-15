@@ -58,13 +58,13 @@ theorem TestJet.orderTwo (f : TestJet z s J Y d (5/2) 0 0 0) (h : Correct z)
 
 variable [CharZero LField] {w : Jet LField} {r : ℝ}
 
-theorem Path.commonTrial (h : Path w) (a : AllLinear w r) :
+theorem Path.commonTrial (h : Path w) (m : Moving w) (a : AllLinear w r) :
     ∃ d : Trial, d.y = r ∧ d.Laws w ∧ d.Fixed w ∧ d.OrderTwo w := by
   obtain ⟨o,ho,i⟩ := moving_pole h.der h.changeK
   have hk : o w.K < 0 := by linarith
   have q := a o ho hk
   obtain ⟨v,p⟩ := h.oriented ho hk q
-  obtain ⟨E,f,c,s,J,Y,g⟩ := h.purePoint ho hk q p
+  obtain ⟨E,f,c,s,J,Y,g⟩ := h.purePoint m ho hk q p
   have u := g.crossProfile h.toCorrect le_rfl
   have k : ∃ d : Trial, d.y = r ∧ d.Laws w ∧ d.Fixed w := by
     have e := q.1
@@ -75,14 +75,14 @@ theorem Path.commonTrial (h : Path w) (a : AllLinear w r) :
   have h' := g.close h.toCorrect l
   exact ⟨d,rfl,l,b,(g.weaker l h').orderTwo h.toCorrect l b q.2.1⟩
 
-theorem Path.lifted (h : Path w) (a : AllLinear w r) :
+theorem Path.lifted (h : Path w) (m : Moving w) (a : AllLinear w r) :
     ∃ t : Lift,
       ((r = -1/9 ∧ r*t.a = -w.c.j/3 ∧ (w.c.I+t.t)*(379*w.c.I+131*t.t) = 0) ∨
        (r = 5/583 ∧ r*t.a = 1821*w.c.j/(3*3203) ∧
         (w.c.I+t.t)*(973973*w.c.I+9943617*t.t) = 0)) ∧
       ∀ (o : LField → ℚ), Over o → o w.K < 0 → ∀ v, Oriented w o r v →
         Three o v (t.spin w) t.a t.b t.c ∧ Three o v (lag w) t.d t.e t.f := by
-  obtain ⟨d,rfl,l,b,c⟩ := h.commonTrial a
+  obtain ⟨d,rfl,l,b,c⟩ := h.commonTrial m a
   refine ⟨d.lift,?_,?_⟩
   · have m : d.y*d.lift.a=d.u := by
       change d.y*(d.B*d.u) = d.u
@@ -94,7 +94,7 @@ theorem Path.lifted (h : Path w) (a : AllLinear w r) :
     · linarith
     exact Or.inr ⟨i,k,q⟩
   intro o ho hk v e
-  obtain ⟨E,f,c,s,J,Y,g⟩ := h.purePoint ho hk (a o ho hk) e
+  obtain ⟨E,f,c,s,J,Y,g⟩ := h.purePoint m ho hk (a o ho hk) e
   exact Trial.transport e ho l (g.close h.toCorrect l)
 
 end
