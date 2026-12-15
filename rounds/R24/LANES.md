@@ -41,8 +41,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The four unstarted proof briefs moved from M258–M261 to X187–X190.
 
-X187 reserved for [the last two Frenet identities in 32](../../swarm/X187/BRIEF.md), Astra xhigh.
-
 X188 reserved for [the local Boozer chart in 17](../../swarm/X188/BRIEF.md), Astra xhigh.
 
 X189 reserved for [local continuation in 33](../../swarm/X189/BRIEF.md), Astra xhigh.
@@ -149,3 +147,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X192 | rotation from the binormal trace | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-14 19:46, 4 h | RUNNING. [Brief](../../swarm/X192/BRIEF.md). Continue 37 from the cubic injectivity calculation. |
 | X193 | rotation with the binormal in the kernel | worktree, Astra xhigh, 14-15, 4 GB | 2026-12-14 19:46, 4 h | RUNNING. [Brief](../../swarm/X193/BRIEF.md). Continue 38 from the three local estimates. |
 | X194 | formal rotation at the core | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 19:46, 4 h | RUNNING. [Brief](../../swarm/X194/BRIEF.md). Continue both conclusions of 36 from the first derivative calculation. |
+| X187 | the remaining Frenet identities | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-14 19:54, 5 h | RUNNING. [Brief](../../swarm/X187/BRIEF.md). Prove the two local jet identities to close 32. |
