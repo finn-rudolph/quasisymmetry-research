@@ -17,29 +17,15 @@ noncomputable section
 variable {d : PressureData} {J : Set ℝ} {s : ℝ} {h : Chart d J s}
   {u : Signed (polar h)} {χ : u.horizon →ₐ[ℂ] ℂ} {f : u.Regular}
 
-/-- The regular polar formulas of X153 H in the p chart. -/
-theorem accelerations (u : Signed (polar h)) :
-    (polar h).D (polar h).a ∈ u.horizon ∧ (polar h).D u.s ∈ u.horizon := sorry
-
 /-- Signed monomial reduction for N/(Gp⁵) from X153 S. -/
 theorem signed_lift (u : Signed (polar h)) :
     ∃ m F, u.Lifted (residual d s) m F := sorry
 
-/-- Evaluate the two polar equations at the five types of section
-points. All other components vanish by the elementary rates. -/
-theorem at_site (f : u.Regular) (g : u.Site χ) :
-    χ (f.δ u.a₀) = 0 ∧ χ (f.δ u.s₀) = 0 := sorry
-
-/-- X153 end2, restricted to the forbidden tangent directions.
-The last implication in the middle case comes from R and δW. -/
-theorem at_vector {e : Equilibrium f χ} {hs : OnSurface (polar h)}
-    {r : ℂ} (v : TestVector e hs r) : Entries v := sorry
-
 theorem path (f : u.Regular) (hs : OnSurface (polar h)) (hv : PoleBound (residual d s))
     (g : u.Site χ) :
     ∃ (K : Type) (_ : Field K) (_ : Algebra ℂ K), Nonempty (Path f χ (residual d s) K) := by
-  have e : Equilibrium f χ := ⟨g,(at_site f g).1,(at_site f g).2⟩
-  exact e.path hs (fun _ => at_vector) hv (signed_lift _)
+  have e := (core f).fixed g
+  exact e.path hs (fun _ v => v.entries (core f) (middle_row v)) hv (signed_lift _)
 
 theorem select (hs : OnSurface (polar h))
     (hv : PoleBound (residual d s)) (g : u.Star χ) : HasFrame d s := by
