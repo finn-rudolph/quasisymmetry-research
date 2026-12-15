@@ -1,4 +1,4 @@
-STATUS 04:12 | now: X165 §2 free conic | since last: verified field reduction, zero norm, real pole rates, angular solve and rotation lemma | next: leading comparisons and special norm
+STATUS 04:38 | now: X165 §3 principal equations | since last: §2 proved and differential valuation tools verified | next: curvature pole and first correction
 Working on companion 27 in the X213 worktree, lean-pressure only. Deadline 08:26 EST. No inbox yet.
 Read X180 result and review, X165 norm and review. No mathematical GAP found.
 The two clocks have a common power with the correct phase at the center by the Taylor power rule.
@@ -26,3 +26,30 @@ When w is nonzero it belongs to E and 4U+2K=0. The coefficient of x⁵ gives P²
 which kills the p,Y part of b directly. This avoids the quartic-rank step. Work in progress.
 The angular solve and its support test, the two gradings, Euler.forced and Rotation.impossible
 compile. Pending the application of these lemmas, then the final forcing calculation at ξ=∞.
+
+04:38. No INBOX.md or GAP. Algebraic norm comparison fully proved in b8a99b2:
+QS.IndependentClock.conic_bound with no new placeholders. For G=I₂²−k²/4 scale D by the
+signed clock z. Now zW is quadratic in z. The same leading rotation argument kills
+the first harmonic. The second follows by isolating its sine in B and differentiating.
+All new modules through 87f0ea0 verified. Still need the two comparisons for transcendental
+norm. Build individual modules via SW_MEM_GB=4 swarm/sw lean-pressure X213 lake build QS.Lib.IndependentClockDimensionPrincipal
+and similar for Proofs. Queue waits variable. Check the whole package well before 08:26.
+
+§3 approach. At p infinity let e=1/p and δ=eD. LogBase, Disk and Specialization give a
+differential residue field algebraic over the tilt field T, using δT ⊂ T+eT.
+In this field δ is the Euler derivative in k at fixed clock. The new idea is to take
+a second pole at k infinity and use the exact logarithmic rule from companion 24 there.
+This avoids the Hilbert function estimate for the p-pole direction.
+Write t=Y/p, a=A/p, b=W/p, l=H/p²+2b in the first residue field.
+The X=0 compact equations from X153/directions and X151/principal.txt give
+δa=a(2−3a+tb), δl=l(−6a+2tb), δb=l+(−2−a+tb)b, δt=(1+t²)b.
+Thus v=tb and a have rational limits at k infinity. Use the rewritten quartic F of
+IndependentClockDimensionPrincipal. If t has a pole, v has positive limit and
+8−14a+16a²+2v has nonzero limit, impossible in F. An isotropic limit would give
+v negative and nonzero, hence b a unit. The log equations for a,l contradict that.
+So v tends to zero, b and l tend to zero, a tends to 0 or 2/3. At 2/3 the limit
+t² is −145/117. Since the actual t² cannot be this by reality, the logarithms
+of 117t²+145 and 3a−2, and the quartic to first order, obstruct this option.
+At zero the log equations force a=l=0 exactly and F gives the angular conic.
+Need also the first correction at the p pole from the packed rows L,B,M.
+Normal generators a, l, (b+2t)²−2(1+t²), e are convenient for this. X165 §1 remains.
