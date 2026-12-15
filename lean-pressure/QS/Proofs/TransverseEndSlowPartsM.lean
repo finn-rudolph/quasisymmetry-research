@@ -29,7 +29,7 @@ def layerSlowM0 (z : Jet F) (I : F) : F :=
     (-711) * z.K ^ 3 * (z.slowS I) ^ 2 * (z.D^[0] (z.slowV I)) ^ 4
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM0 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM0 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM0 z I) ((3)*k + (2)*i + (4)*c)
       ((-711) * (1:E) ^ 3 * X ^ 2 * (nominal b c Y T 0) ^ 4) := by
   exact ((((((s.num 711).neg).mul (d.K.pow 3)).mul (d.tilt.pow 2)).mul ((d.snd 0).pow 4)).change (b := (3)*k + (2)*i + (4)*c) (by push_cast; ring))
@@ -38,7 +38,7 @@ def layerSlowM1 (z : Jet F) (I : F) : F :=
     (-3456) * z.K ^ 3 * (z.slowS I) * (z.D^[0] (z.slowV I)) ^ 3 * (z.D^[1] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM1 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM1 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM1 z I) ((3)*k + i + b + (4)*c)
       ((-3456) * (1:E) ^ 3 * X * (nominal b c Y T 0) ^ 3 * (nominal b c Y T 1)) := by
   exact (((((((s.num 3456).neg).mul (d.K.pow 3)).mul d.tilt).mul ((d.snd 0).pow 3)).mul (d.snd 1)).change (b := (3)*k + i + b + (4)*c) (by push_cast; ring))
@@ -47,7 +47,7 @@ def layerSlowM2 (z : Jet F) (I : F) : F :=
     (-7074) * z.K ^ 3 * (z.slowS I) * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I)) ^ 4
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM2 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM2 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM2 z I) ((3)*k + i + j + (4)*c)
       ((-7074) * (1:E) ^ 3 * X * (nominal b j Y P 0) * (nominal b c Y T 0) ^ 4) := by
   exact (((((((s.num 7074).neg).mul (d.K.pow 3)).mul d.tilt).mul (d.fst 0)).mul ((d.snd 0).pow 4)).change (b := (3)*k + i + j + (4)*c) (by push_cast; ring))
@@ -56,7 +56,7 @@ def layerSlowM3 (z : Jet F) (I : F) : F :=
     (1116 * z.K ^ 3 * (z.D^[0] (z.slowV I)) ^ 3 * (z.D^[2] (z.slowV I)) + 1692 * z.K ^ 3 * (z.D^[0] (z.slowV I)) ^ 2 * (z.D^[1] (z.slowV I)) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM3 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM3 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM3 z I) ((3)*k + (2)*b + (4)*c)
       ((1116 * (1:E) ^ 3 * (nominal b c Y T 0) ^ 3 * (nominal b c Y T 2) + 1692 * (1:E) ^ 3 * (nominal b c Y T 0) ^ 2 * (nominal b c Y T 1) ^ 2)) := by
   exact ((((((s.num 1116).mul (d.K.pow 3)).mul ((d.snd 0).pow 3)).mul (d.snd 2)).change (b := (3)*k + (2)*b + (4)*c) (by push_cast; ring)).add (((((s.num 1692).mul (d.K.pow 3)).mul ((d.snd 0).pow 2)).mul ((d.snd 1).pow 2)).change (b := (3)*k + (2)*b + (4)*c) (by push_cast; ring)))
@@ -65,7 +65,7 @@ def layerSlowM4 (z : Jet F) (I : F) : F :=
     (8568 * z.K ^ 3 * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I)) ^ 3 * (z.D^[1] (z.slowV I)) + 2160 * z.K ^ 3 * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)) ^ 4)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM4 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM4 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM4 z I) ((3)*k + b + j + (4)*c)
       ((8568 * (1:E) ^ 3 * (nominal b j Y P 0) * (nominal b c Y T 0) ^ 3 * (nominal b c Y T 1) + 2160 * (1:E) ^ 3 * (nominal b j Y P 1) * (nominal b c Y T 0) ^ 4)) := by
   exact (((((((s.num 8568).mul (d.K.pow 3)).mul (d.fst 0)).mul ((d.snd 0).pow 3)).mul (d.snd 1)).change (b := (3)*k + b + j + (4)*c) (by push_cast; ring)).add (((((s.num 2160).mul (d.K.pow 3)).mul (d.fst 1)).mul ((d.snd 0).pow 4)).change (b := (3)*k + b + j + (4)*c) (by push_cast; ring)))
@@ -74,7 +74,7 @@ def layerSlowM5 (z : Jet F) (I : F) : F :=
     6192 * z.K ^ 3 * (z.D^[0] z.slowL) ^ 2 * (z.D^[0] (z.slowV I)) ^ 4
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM5 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM5 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM5 z I) ((3)*k + (2)*j + (4)*c)
       (6192 * (1:E) ^ 3 * (nominal b j Y P 0) ^ 2 * (nominal b c Y T 0) ^ 4) := by
   exact (((((s.num 6192).mul (d.K.pow 3)).mul ((d.fst 0).pow 2)).mul ((d.snd 0).pow 4)).change (b := (3)*k + (2)*j + (4)*c) (by push_cast; ring))
@@ -83,7 +83,7 @@ def layerSlowM6 (z : Jet F) (I : F) : F :=
     (-909) * z.K ^ 3 * (z.D^[0] (z.slowV I)) ^ 5
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM6 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM6 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM6 z I) ((3)*k + (5)*c)
       ((-909) * (1:E) ^ 3 * (nominal b c Y T 0) ^ 5) := by
   exact (((((s.num 909).neg).mul (d.K.pow 3)).mul ((d.snd 0).pow 5)).change (b := (3)*k + (5)*c) (by push_cast; ring))
@@ -92,7 +92,7 @@ def layerSlowM7 (z : Jet F) (I : F) : F :=
     (-1120) * z.K ^ 2 * (z.slowS I) ^ 5 * I * (z.D^[0] (z.slowV I)) ^ 2
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM7 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM7 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM7 z I) ((2)*k + (5)*i + (2)*c)
       ((-1120) * (1:E) ^ 2 * X ^ 5 * L * (nominal b c Y T 0) ^ 2) := by
   exact (((((((s.num 1120).neg).mul (d.K.pow 2)).mul (d.tilt.pow 5)).mul hI).mul ((d.snd 0).pow 2)).change (b := (2)*k + (5)*i + (2)*c) (by push_cast; ring))
@@ -101,7 +101,7 @@ def layerSlowM8 (z : Jet F) (I : F) : F :=
     (-704) * z.K ^ 2 * (z.slowS I) ^ 4 * I * (z.D^[0] (z.slowV I)) * (z.D^[1] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM8 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM8 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM8 z I) ((2)*k + (4)*i + b + (2)*c)
       ((-704) * (1:E) ^ 2 * X ^ 4 * L * (nominal b c Y T 0) * (nominal b c Y T 1)) := by
   exact ((((((((s.num 704).neg).mul (d.K.pow 2)).mul (d.tilt.pow 4)).mul hI).mul (d.snd 0)).mul (d.snd 1)).change (b := (2)*k + (4)*i + b + (2)*c) (by push_cast; ring))
@@ -110,7 +110,7 @@ def layerSlowM9 (z : Jet F) (I : F) : F :=
     (-3488) * z.K ^ 2 * (z.slowS I) ^ 4 * I * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM9 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM9 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM9 z I) ((2)*k + (4)*i + j + (2)*c)
       ((-3488) * (1:E) ^ 2 * X ^ 4 * L * (nominal b j Y P 0) * (nominal b c Y T 0) ^ 2) := by
   exact ((((((((s.num 3488).neg).mul (d.K.pow 2)).mul (d.tilt.pow 4)).mul hI).mul (d.fst 0)).mul ((d.snd 0).pow 2)).change (b := (2)*k + (4)*i + j + (2)*c) (by push_cast; ring))
@@ -119,7 +119,7 @@ def layerSlowM10 (z : Jet F) (I : F) : F :=
     ((-8992) * z.K ^ 2 * (z.slowS I) ^ 3 * I * (z.D^[0] (z.slowV I)) * (z.D^[2] (z.slowV I)) + (-8992) * z.K ^ 2 * (z.slowS I) ^ 3 * I * (z.D^[1] (z.slowV I)) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM10 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM10 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM10 z I) ((2)*k + (3)*i + (2)*b + (2)*c)
       (((-8992) * (1:E) ^ 2 * X ^ 3 * L * (nominal b c Y T 0) * (nominal b c Y T 2) + (-8992) * (1:E) ^ 2 * X ^ 3 * L * (nominal b c Y T 1) ^ 2)) := by
   exact (((((((((s.num 8992).neg).mul (d.K.pow 2)).mul (d.tilt.pow 3)).mul hI).mul (d.snd 0)).mul (d.snd 2)).change (b := (2)*k + (3)*i + (2)*b + (2)*c) (by push_cast; ring)).add (((((((s.num 8992).neg).mul (d.K.pow 2)).mul (d.tilt.pow 3)).mul hI).mul ((d.snd 1).pow 2)).change (b := (2)*k + (3)*i + (2)*b + (2)*c) (by push_cast; ring)))
@@ -128,7 +128,7 @@ def layerSlowM11 (z : Jet F) (I : F) : F :=
     ((-70368) * z.K ^ 2 * (z.slowS I) ^ 3 * I * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I)) * (z.D^[1] (z.slowV I)) + (-19544) * z.K ^ 2 * (z.slowS I) ^ 3 * I * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM11 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM11 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM11 z I) ((2)*k + (3)*i + b + j + (2)*c)
       (((-70368) * (1:E) ^ 2 * X ^ 3 * L * (nominal b j Y P 0) * (nominal b c Y T 0) * (nominal b c Y T 1) + (-19544) * (1:E) ^ 2 * X ^ 3 * L * (nominal b j Y P 1) * (nominal b c Y T 0) ^ 2)) := by
   exact ((((((((((s.num 70368).neg).mul (d.K.pow 2)).mul (d.tilt.pow 3)).mul hI).mul (d.fst 0)).mul (d.snd 0)).mul (d.snd 1)).change (b := (2)*k + (3)*i + b + j + (2)*c) (by push_cast; ring)).add ((((((((s.num 19544).neg).mul (d.K.pow 2)).mul (d.tilt.pow 3)).mul hI).mul (d.fst 1)).mul ((d.snd 0).pow 2)).change (b := (2)*k + (3)*i + b + j + (2)*c) (by push_cast; ring)))
@@ -137,7 +137,7 @@ def layerSlowM12 (z : Jet F) (I : F) : F :=
     (-71536) * z.K ^ 2 * (z.slowS I) ^ 3 * I * (z.D^[0] z.slowL) ^ 2 * (z.D^[0] (z.slowV I)) ^ 2
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM12 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM12 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM12 z I) ((2)*k + (3)*i + (2)*j + (2)*c)
       ((-71536) * (1:E) ^ 2 * X ^ 3 * L * (nominal b j Y P 0) ^ 2 * (nominal b c Y T 0) ^ 2) := by
   exact ((((((((s.num 71536).neg).mul (d.K.pow 2)).mul (d.tilt.pow 3)).mul hI).mul ((d.fst 0).pow 2)).mul ((d.snd 0).pow 2)).change (b := (2)*k + (3)*i + (2)*j + (2)*c) (by push_cast; ring))
@@ -146,7 +146,7 @@ def layerSlowM13 (z : Jet F) (I : F) : F :=
     7288 * z.K ^ 2 * (z.slowS I) ^ 3 * I * (z.D^[0] (z.slowV I)) ^ 3
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM13 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM13 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM13 z I) ((2)*k + (3)*i + (3)*c)
       (7288 * (1:E) ^ 2 * X ^ 3 * L * (nominal b c Y T 0) ^ 3) := by
   exact ((((((s.num 7288).mul (d.K.pow 2)).mul (d.tilt.pow 3)).mul hI).mul ((d.snd 0).pow 3)).change (b := (2)*k + (3)*i + (3)*c) (by push_cast; ring))
@@ -155,7 +155,7 @@ def layerSlowM14 (z : Jet F) (I : F) : F :=
     ((-2280) * z.K ^ 2 * (z.slowS I) ^ 2 * I * (z.D^[0] (z.slowV I)) * (z.D^[3] (z.slowV I)) + (-6840) * z.K ^ 2 * (z.slowS I) ^ 2 * I * (z.D^[1] (z.slowV I)) * (z.D^[2] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM14 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM14 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM14 z I) ((2)*k + (2)*i + (3)*b + (2)*c)
       (((-2280) * (1:E) ^ 2 * X ^ 2 * L * (nominal b c Y T 0) * (nominal b c Y T 3) + (-6840) * (1:E) ^ 2 * X ^ 2 * L * (nominal b c Y T 1) * (nominal b c Y T 2))) := by
   exact (((((((((s.num 2280).neg).mul (d.K.pow 2)).mul (d.tilt.pow 2)).mul hI).mul (d.snd 0)).mul (d.snd 3)).change (b := (2)*k + (2)*i + (3)*b + (2)*c) (by push_cast; ring)).add ((((((((s.num 6840).neg).mul (d.K.pow 2)).mul (d.tilt.pow 2)).mul hI).mul (d.snd 1)).mul (d.snd 2)).change (b := (2)*k + (2)*i + (3)*b + (2)*c) (by push_cast; ring)))
@@ -164,7 +164,7 @@ def layerSlowM15 (z : Jet F) (I : F) : F :=
     ((-56208) * z.K ^ 2 * (z.slowS I) ^ 2 * I * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I)) * (z.D^[2] (z.slowV I)) + (-56208) * z.K ^ 2 * (z.slowS I) ^ 2 * I * (z.D^[0] z.slowL) * (z.D^[1] (z.slowV I)) ^ 2 + (-32736) * z.K ^ 2 * (z.slowS I) ^ 2 * I * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)) * (z.D^[1] (z.slowV I)) + (-5208) * z.K ^ 2 * (z.slowS I) ^ 2 * I * (z.D^[2] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM15 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM15 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM15 z I) ((2)*k + (2)*i + (2)*b + j + (2)*c)
       (((-56208) * (1:E) ^ 2 * X ^ 2 * L * (nominal b j Y P 0) * (nominal b c Y T 0) * (nominal b c Y T 2) + (-56208) * (1:E) ^ 2 * X ^ 2 * L * (nominal b j Y P 0) * (nominal b c Y T 1) ^ 2 + (-32736) * (1:E) ^ 2 * X ^ 2 * L * (nominal b j Y P 1) * (nominal b c Y T 0) * (nominal b c Y T 1) + (-5208) * (1:E) ^ 2 * X ^ 2 * L * (nominal b j Y P 2) * (nominal b c Y T 0) ^ 2)) := by
   exact ((((((((((((s.num 56208).neg).mul (d.K.pow 2)).mul (d.tilt.pow 2)).mul hI).mul (d.fst 0)).mul (d.snd 0)).mul (d.snd 2)).change (b := (2)*k + (2)*i + (2)*b + j + (2)*c) (by push_cast; ring)).add ((((((((s.num 56208).neg).mul (d.K.pow 2)).mul (d.tilt.pow 2)).mul hI).mul (d.fst 0)).mul ((d.snd 1).pow 2)).change (b := (2)*k + (2)*i + (2)*b + j + (2)*c) (by push_cast; ring))).add (((((((((s.num 32736).neg).mul (d.K.pow 2)).mul (d.tilt.pow 2)).mul hI).mul (d.fst 1)).mul (d.snd 0)).mul (d.snd 1)).change (b := (2)*k + (2)*i + (2)*b + j + (2)*c) (by push_cast; ring))).add ((((((((s.num 5208).neg).mul (d.K.pow 2)).mul (d.tilt.pow 2)).mul hI).mul (d.fst 2)).mul ((d.snd 0).pow 2)).change (b := (2)*k + (2)*i + (2)*b + j + (2)*c) (by push_cast; ring)))
@@ -173,7 +173,7 @@ def layerSlowM16 (z : Jet F) (I : F) : F :=
     ((-342528) * z.K ^ 2 * (z.slowS I) ^ 2 * I * (z.D^[0] z.slowL) ^ 2 * (z.D^[0] (z.slowV I)) * (z.D^[1] (z.slowV I)) + (-128064) * z.K ^ 2 * (z.slowS I) ^ 2 * I * (z.D^[0] z.slowL) * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM16 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM16 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM16 z I) ((2)*k + (2)*i + b + (2)*j + (2)*c)
       (((-342528) * (1:E) ^ 2 * X ^ 2 * L * (nominal b j Y P 0) ^ 2 * (nominal b c Y T 0) * (nominal b c Y T 1) + (-128064) * (1:E) ^ 2 * X ^ 2 * L * (nominal b j Y P 0) * (nominal b j Y P 1) * (nominal b c Y T 0) ^ 2)) := by
   exact ((((((((((s.num 342528).neg).mul (d.K.pow 2)).mul (d.tilt.pow 2)).mul hI).mul ((d.fst 0).pow 2)).mul (d.snd 0)).mul (d.snd 1)).change (b := (2)*k + (2)*i + b + (2)*j + (2)*c) (by push_cast; ring)).add (((((((((s.num 128064).neg).mul (d.K.pow 2)).mul (d.tilt.pow 2)).mul hI).mul (d.fst 0)).mul (d.fst 1)).mul ((d.snd 0).pow 2)).change (b := (2)*k + (2)*i + b + (2)*j + (2)*c) (by push_cast; ring)))
@@ -182,7 +182,7 @@ def layerSlowM17 (z : Jet F) (I : F) : F :=
     4304 * z.K ^ 2 * (z.slowS I) ^ 2 * I * (z.D^[0] (z.slowV I)) ^ 2 * (z.D^[1] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM17 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM17 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM17 z I) ((2)*k + (2)*i + b + (3)*c)
       (4304 * (1:E) ^ 2 * X ^ 2 * L * (nominal b c Y T 0) ^ 2 * (nominal b c Y T 1)) := by
   exact (((((((s.num 4304).mul (d.K.pow 2)).mul (d.tilt.pow 2)).mul hI).mul ((d.snd 0).pow 2)).mul (d.snd 1)).change (b := (2)*k + (2)*i + b + (3)*c) (by push_cast; ring))
@@ -191,7 +191,7 @@ def layerSlowM18 (z : Jet F) (I : F) : F :=
     (-311808) * z.K ^ 2 * (z.slowS I) ^ 2 * I * (z.D^[0] z.slowL) ^ 3 * (z.D^[0] (z.slowV I)) ^ 2
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM18 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM18 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM18 z I) ((2)*k + (2)*i + (3)*j + (2)*c)
       ((-311808) * (1:E) ^ 2 * X ^ 2 * L * (nominal b j Y P 0) ^ 3 * (nominal b c Y T 0) ^ 2) := by
   exact ((((((((s.num 311808).neg).mul (d.K.pow 2)).mul (d.tilt.pow 2)).mul hI).mul ((d.fst 0).pow 3)).mul ((d.snd 0).pow 2)).change (b := (2)*k + (2)*i + (3)*j + (2)*c) (by push_cast; ring))
@@ -200,7 +200,7 @@ def layerSlowM19 (z : Jet F) (I : F) : F :=
     22100 * z.K ^ 2 * (z.slowS I) ^ 2 * I * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I)) ^ 3
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM19 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM19 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM19 z I) ((2)*k + (2)*i + j + (3)*c)
       (22100 * (1:E) ^ 2 * X ^ 2 * L * (nominal b j Y P 0) * (nominal b c Y T 0) ^ 3) := by
   exact (((((((s.num 22100).mul (d.K.pow 2)).mul (d.tilt.pow 2)).mul hI).mul (d.fst 0)).mul ((d.snd 0).pow 3)).change (b := (2)*k + (2)*i + j + (3)*c) (by push_cast; ring))
@@ -209,7 +209,7 @@ def layerSlowM20 (z : Jet F) (I : F) : F :=
     ((-638) * z.K ^ 2 * (z.slowS I) ^ 2 * algebraMap ℝ F (z.c.e) * (z.D^[0] (z.slowV I)) ^ 2 + (-24) * z.K ^ 2 * (z.slowS I) ^ 2 * (z.D^[0] (z.slowV I)) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM20 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM20 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM20 z I) ((2)*k + (2)*i + (2)*c)
       (((-638) * (1:E) ^ 2 * X ^ 2 * s.real (z.c.e) * (nominal b c Y T 0) ^ 2 + (-24) * (1:E) ^ 2 * X ^ 2 * (nominal b c Y T 0) ^ 2)) := by
   exact ((((((((s.num 638).neg).mul (d.K.pow 2)).mul (d.tilt.pow 2)).mul (s.const (z.c.e))).mul ((d.snd 0).pow 2)).change (b := (2)*k + (2)*i + (2)*c) (by push_cast; ring)).add ((((((s.num 24).neg).mul (d.K.pow 2)).mul (d.tilt.pow 2)).mul ((d.snd 0).pow 2)).change (b := (2)*k + (2)*i + (2)*c) (by push_cast; ring)))
@@ -218,7 +218,7 @@ def layerSlowM21 (z : Jet F) (I : F) : F :=
     (1800 * z.K ^ 2 * (z.slowS I) * I * (z.D^[0] (z.slowV I)) * (z.D^[4] (z.slowV I)) + 7200 * z.K ^ 2 * (z.slowS I) * I * (z.D^[1] (z.slowV I)) * (z.D^[3] (z.slowV I)) + 5400 * z.K ^ 2 * (z.slowS I) * I * (z.D^[2] (z.slowV I)) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM21 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM21 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM21 z I) ((2)*k + i + (4)*b + (2)*c)
       ((1800 * (1:E) ^ 2 * X * L * (nominal b c Y T 0) * (nominal b c Y T 4) + 7200 * (1:E) ^ 2 * X * L * (nominal b c Y T 1) * (nominal b c Y T 3) + 5400 * (1:E) ^ 2 * X * L * (nominal b c Y T 2) ^ 2)) := by
   exact (((((((((s.num 1800).mul (d.K.pow 2)).mul d.tilt).mul hI).mul (d.snd 0)).mul (d.snd 4)).change (b := (2)*k + i + (4)*b + (2)*c) (by push_cast; ring)).add (((((((s.num 7200).mul (d.K.pow 2)).mul d.tilt).mul hI).mul (d.snd 1)).mul (d.snd 3)).change (b := (2)*k + i + (4)*b + (2)*c) (by push_cast; ring))).add ((((((s.num 5400).mul (d.K.pow 2)).mul d.tilt).mul hI).mul ((d.snd 2).pow 2)).change (b := (2)*k + i + (4)*b + (2)*c) (by push_cast; ring)))
@@ -228,7 +228,7 @@ def layerSlowM22 (z : Jet F) (I : F) : F :=
     (40824 * z.K ^ 2 * (z.slowS I) * I * (z.D^[1] z.slowL) * (z.D^[1] (z.slowV I)) ^ 2 + 25632 * z.K ^ 2 * (z.slowS I) * I * (z.D^[2] z.slowL) * (z.D^[0] (z.slowV I)) * (z.D^[1] (z.slowV I)) + 3672 * z.K ^ 2 * (z.slowS I) * I * (z.D^[3] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM22 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM22 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM22 z I) ((2)*k + i + (3)*b + j + (2)*c)
       (((34848 * (1:E) ^ 2 * X * L * (nominal b j Y P 0) * (nominal b c Y T 0) * (nominal b c Y T 3) + 104544 * (1:E) ^ 2 * X * L * (nominal b j Y P 0) * (nominal b c Y T 1) * (nominal b c Y T 2) + 40824 * (1:E) ^ 2 * X * L * (nominal b j Y P 1) * (nominal b c Y T 0) * (nominal b c Y T 2)) +
     (40824 * (1:E) ^ 2 * X * L * (nominal b j Y P 1) * (nominal b c Y T 1) ^ 2 + 25632 * (1:E) ^ 2 * X * L * (nominal b j Y P 2) * (nominal b c Y T 0) * (nominal b c Y T 1) + 3672 * (1:E) ^ 2 * X * L * (nominal b j Y P 3) * (nominal b c Y T 0) ^ 2))) := by
@@ -240,7 +240,7 @@ def layerSlowM23 (z : Jet F) (I : F) : F :=
     (378144 * z.K ^ 2 * (z.slowS I) * I * (z.D^[0] z.slowL) * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)) * (z.D^[1] (z.slowV I)) + 63360 * z.K ^ 2 * (z.slowS I) * I * (z.D^[0] z.slowL) * (z.D^[2] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2 + 38664 * z.K ^ 2 * (z.slowS I) * I * (z.D^[1] z.slowL) ^ 2 * (z.D^[0] (z.slowV I)) ^ 2))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM23 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM23 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM23 z I) ((2)*k + i + (2)*b + (2)*j + (2)*c)
       (((222480 * (1:E) ^ 2 * X * L * (nominal b j Y P 0) ^ 2 * (nominal b c Y T 0) * (nominal b c Y T 2) + 222480 * (1:E) ^ 2 * X * L * (nominal b j Y P 0) ^ 2 * (nominal b c Y T 1) ^ 2) +
     (378144 * (1:E) ^ 2 * X * L * (nominal b j Y P 0) * (nominal b j Y P 1) * (nominal b c Y T 0) * (nominal b c Y T 1) + 63360 * (1:E) ^ 2 * X * L * (nominal b j Y P 0) * (nominal b j Y P 2) * (nominal b c Y T 0) ^ 2 + 38664 * (1:E) ^ 2 * X * L * (nominal b j Y P 1) ^ 2 * (nominal b c Y T 0) ^ 2))) := by
@@ -251,7 +251,7 @@ def layerSlowM24 (z : Jet F) (I : F) : F :=
     ((-12548) * z.K ^ 2 * (z.slowS I) * I * (z.D^[0] (z.slowV I)) ^ 2 * (z.D^[2] (z.slowV I)) + (-20120) * z.K ^ 2 * (z.slowS I) * I * (z.D^[0] (z.slowV I)) * (z.D^[1] (z.slowV I)) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM24 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM24 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM24 z I) ((2)*k + i + (2)*b + (3)*c)
       (((-12548) * (1:E) ^ 2 * X * L * (nominal b c Y T 0) ^ 2 * (nominal b c Y T 2) + (-20120) * (1:E) ^ 2 * X * L * (nominal b c Y T 0) * (nominal b c Y T 1) ^ 2)) := by
   exact (((((((((s.num 12548).neg).mul (d.K.pow 2)).mul d.tilt).mul hI).mul ((d.snd 0).pow 2)).mul (d.snd 2)).change (b := (2)*k + i + (2)*b + (3)*c) (by push_cast; ring)).add ((((((((s.num 20120).neg).mul (d.K.pow 2)).mul d.tilt).mul hI).mul (d.snd 0)).mul ((d.snd 1).pow 2)).change (b := (2)*k + i + (2)*b + (3)*c) (by push_cast; ring)))
@@ -260,7 +260,7 @@ def layerSlowM25 (z : Jet F) (I : F) : F :=
     (555840 * z.K ^ 2 * (z.slowS I) * I * (z.D^[0] z.slowL) ^ 3 * (z.D^[0] (z.slowV I)) * (z.D^[1] (z.slowV I)) + 381888 * z.K ^ 2 * (z.slowS I) * I * (z.D^[0] z.slowL) ^ 2 * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM25 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM25 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM25 z I) ((2)*k + i + b + (3)*j + (2)*c)
       ((555840 * (1:E) ^ 2 * X * L * (nominal b j Y P 0) ^ 3 * (nominal b c Y T 0) * (nominal b c Y T 1) + 381888 * (1:E) ^ 2 * X * L * (nominal b j Y P 0) ^ 2 * (nominal b j Y P 1) * (nominal b c Y T 0) ^ 2)) := by
   exact (((((((((s.num 555840).mul (d.K.pow 2)).mul d.tilt).mul hI).mul ((d.fst 0).pow 3)).mul (d.snd 0)).mul (d.snd 1)).change (b := (2)*k + i + b + (3)*j + (2)*c) (by push_cast; ring)).add ((((((((s.num 381888).mul (d.K.pow 2)).mul d.tilt).mul hI).mul ((d.fst 0).pow 2)).mul (d.fst 1)).mul ((d.snd 0).pow 2)).change (b := (2)*k + i + b + (3)*j + (2)*c) (by push_cast; ring)))
@@ -269,7 +269,7 @@ def layerSlowM26 (z : Jet F) (I : F) : F :=
     ((-113316) * z.K ^ 2 * (z.slowS I) * I * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2 * (z.D^[1] (z.slowV I)) + (-17608) * z.K ^ 2 * (z.slowS I) * I * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)) ^ 3)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM26 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM26 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM26 z I) ((2)*k + i + b + j + (3)*c)
       (((-113316) * (1:E) ^ 2 * X * L * (nominal b j Y P 0) * (nominal b c Y T 0) ^ 2 * (nominal b c Y T 1) + (-17608) * (1:E) ^ 2 * X * L * (nominal b j Y P 1) * (nominal b c Y T 0) ^ 3)) := by
   exact ((((((((((s.num 113316).neg).mul (d.K.pow 2)).mul d.tilt).mul hI).mul (d.fst 0)).mul ((d.snd 0).pow 2)).mul (d.snd 1)).change (b := (2)*k + i + b + j + (3)*c) (by push_cast; ring)).add ((((((((s.num 17608).neg).mul (d.K.pow 2)).mul d.tilt).mul hI).mul (d.fst 1)).mul ((d.snd 0).pow 3)).change (b := (2)*k + i + b + j + (3)*c) (by push_cast; ring)))
@@ -278,7 +278,7 @@ def layerSlowM27 (z : Jet F) (I : F) : F :=
     ((-94) * z.K ^ 2 * (z.slowS I) * algebraMap ℝ F (z.c.e) * (z.D^[0] (z.slowV I)) * (z.D^[1] (z.slowV I)) + 456 * z.K ^ 2 * (z.slowS I) * (z.D^[0] (z.slowV I)) * (z.D^[1] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM27 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM27 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM27 z I) ((2)*k + i + b + (2)*c)
       (((-94) * (1:E) ^ 2 * X * s.real (z.c.e) * (nominal b c Y T 0) * (nominal b c Y T 1) + 456 * (1:E) ^ 2 * X * (nominal b c Y T 0) * (nominal b c Y T 1))) := by
   exact (((((((((s.num 94).neg).mul (d.K.pow 2)).mul d.tilt).mul (s.const (z.c.e))).mul (d.snd 0)).mul (d.snd 1)).change (b := (2)*k + i + b + (2)*c) (by push_cast; ring)).add ((((((s.num 456).mul (d.K.pow 2)).mul d.tilt).mul (d.snd 0)).mul (d.snd 1)).change (b := (2)*k + i + b + (2)*c) (by push_cast; ring)))
@@ -287,7 +287,7 @@ def layerSlowM28 (z : Jet F) (I : F) : F :=
     215136 * z.K ^ 2 * (z.slowS I) * I * (z.D^[0] z.slowL) ^ 4 * (z.D^[0] (z.slowV I)) ^ 2
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM28 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM28 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM28 z I) ((2)*k + i + (4)*j + (2)*c)
       (215136 * (1:E) ^ 2 * X * L * (nominal b j Y P 0) ^ 4 * (nominal b c Y T 0) ^ 2) := by
   exact (((((((s.num 215136).mul (d.K.pow 2)).mul d.tilt).mul hI).mul ((d.fst 0).pow 4)).mul ((d.snd 0).pow 2)).change (b := (2)*k + i + (4)*j + (2)*c) (by push_cast; ring))
@@ -296,7 +296,7 @@ def layerSlowM29 (z : Jet F) (I : F) : F :=
     (-94760) * z.K ^ 2 * (z.slowS I) * I * (z.D^[0] z.slowL) ^ 2 * (z.D^[0] (z.slowV I)) ^ 3
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM29 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM29 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM29 z I) ((2)*k + i + (2)*j + (3)*c)
       ((-94760) * (1:E) ^ 2 * X * L * (nominal b j Y P 0) ^ 2 * (nominal b c Y T 0) ^ 3) := by
   exact ((((((((s.num 94760).neg).mul (d.K.pow 2)).mul d.tilt).mul hI).mul ((d.fst 0).pow 2)).mul ((d.snd 0).pow 3)).change (b := (2)*k + i + (2)*j + (3)*c) (by push_cast; ring))
@@ -305,7 +305,7 @@ def layerSlowM30 (z : Jet F) (I : F) : F :=
     ((-250) * z.K ^ 2 * (z.slowS I) * algebraMap ℝ F (z.c.e) * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2 + (-192) * z.K ^ 2 * (z.slowS I) * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM30 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM30 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM30 z I) ((2)*k + i + j + (2)*c)
       (((-250) * (1:E) ^ 2 * X * s.real (z.c.e) * (nominal b j Y P 0) * (nominal b c Y T 0) ^ 2 + (-192) * (1:E) ^ 2 * X * (nominal b j Y P 0) * (nominal b c Y T 0) ^ 2)) := by
   exact (((((((((s.num 250).neg).mul (d.K.pow 2)).mul d.tilt).mul (s.const (z.c.e))).mul (d.fst 0)).mul ((d.snd 0).pow 2)).change (b := (2)*k + i + j + (2)*c) (by push_cast; ring)).add (((((((s.num 192).neg).mul (d.K.pow 2)).mul d.tilt).mul (d.fst 0)).mul ((d.snd 0).pow 2)).change (b := (2)*k + i + j + (2)*c) (by push_cast; ring)))
@@ -314,7 +314,7 @@ def layerSlowM31 (z : Jet F) (I : F) : F :=
     9384 * z.K ^ 2 * (z.slowS I) * I * (z.D^[0] (z.slowV I)) ^ 4
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM31 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM31 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM31 z I) ((2)*k + i + (4)*c)
       (9384 * (1:E) ^ 2 * X * L * (nominal b c Y T 0) ^ 4) := by
   exact ((((((s.num 9384).mul (d.K.pow 2)).mul d.tilt).mul hI).mul ((d.snd 0).pow 4)).change (b := (2)*k + i + (4)*c) (by push_cast; ring))
@@ -323,7 +323,7 @@ def layerSlowM32 (z : Jet F) (I : F) : F :=
     ((-144) * z.K ^ 2 * I * (z.D^[0] (z.slowV I)) * (z.D^[5] (z.slowV I)) + (-720) * z.K ^ 2 * I * (z.D^[1] (z.slowV I)) * (z.D^[4] (z.slowV I)) + (-1440) * z.K ^ 2 * I * (z.D^[2] (z.slowV I)) * (z.D^[3] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM32 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM32 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM32 z I) ((2)*k + (5)*b + (2)*c)
       (((-144) * (1:E) ^ 2 * L * (nominal b c Y T 0) * (nominal b c Y T 5) + (-720) * (1:E) ^ 2 * L * (nominal b c Y T 1) * (nominal b c Y T 4) + (-1440) * (1:E) ^ 2 * L * (nominal b c Y T 2) * (nominal b c Y T 3))) := by
   exact (((((((((s.num 144).neg).mul (d.K.pow 2)).mul hI).mul (d.snd 0)).mul (d.snd 5)).change (b := (2)*k + (5)*b + (2)*c) (by push_cast; ring)).add (((((((s.num 720).neg).mul (d.K.pow 2)).mul hI).mul (d.snd 1)).mul (d.snd 4)).change (b := (2)*k + (5)*b + (2)*c) (by push_cast; ring))).add (((((((s.num 1440).neg).mul (d.K.pow 2)).mul hI).mul (d.snd 2)).mul (d.snd 3)).change (b := (2)*k + (5)*b + (2)*c) (by push_cast; ring)))
@@ -334,7 +334,7 @@ def layerSlowM33 (z : Jet F) (I : F) : F :=
     ((-4608) * z.K ^ 2 * I * (z.D^[2] z.slowL) * (z.D^[1] (z.slowV I)) ^ 2 + (-2592) * z.K ^ 2 * I * (z.D^[3] z.slowL) * (z.D^[0] (z.slowV I)) * (z.D^[1] (z.slowV I)) + (-288) * z.K ^ 2 * I * (z.D^[4] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM33 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM33 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM33 z I) ((2)*k + (4)*b + j + (2)*c)
       ((((-2880) * (1:E) ^ 2 * L * (nominal b j Y P 0) * (nominal b c Y T 0) * (nominal b c Y T 4) + (-11520) * (1:E) ^ 2 * L * (nominal b j Y P 0) * (nominal b c Y T 1) * (nominal b c Y T 3) + (-8640) * (1:E) ^ 2 * L * (nominal b j Y P 0) * (nominal b c Y T 2) ^ 2 + (-5328) * (1:E) ^ 2 * L * (nominal b j Y P 1) * (nominal b c Y T 0) * (nominal b c Y T 3)) +
     (((-15984) * (1:E) ^ 2 * L * (nominal b j Y P 1) * (nominal b c Y T 1) * (nominal b c Y T 2) + (-4608) * (1:E) ^ 2 * L * (nominal b j Y P 2) * (nominal b c Y T 0) * (nominal b c Y T 2)) +
@@ -348,7 +348,7 @@ def layerSlowM34 (z : Jet F) (I : F) : F :=
     ((-36864) * z.K ^ 2 * I * (z.D^[0] z.slowL) * (z.D^[2] z.slowL) * (z.D^[0] (z.slowV I)) * (z.D^[1] (z.slowV I)) + (-5184) * z.K ^ 2 * I * (z.D^[0] z.slowL) * (z.D^[3] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2 + (-28512) * z.K ^ 2 * I * (z.D^[1] z.slowL) ^ 2 * (z.D^[0] (z.slowV I)) * (z.D^[1] (z.slowV I)) + (-8352) * z.K ^ 2 * I * (z.D^[1] z.slowL) * (z.D^[2] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM34 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM34 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM34 z I) ((2)*k + (3)*b + (2)*j + (2)*c)
       ((((-19296) * (1:E) ^ 2 * L * (nominal b j Y P 0) ^ 2 * (nominal b c Y T 0) * (nominal b c Y T 3) + (-57888) * (1:E) ^ 2 * L * (nominal b j Y P 0) ^ 2 * (nominal b c Y T 1) * (nominal b c Y T 2) + (-61056) * (1:E) ^ 2 * L * (nominal b j Y P 0) * (nominal b j Y P 1) * (nominal b c Y T 0) * (nominal b c Y T 2) + (-61056) * (1:E) ^ 2 * L * (nominal b j Y P 0) * (nominal b j Y P 1) * (nominal b c Y T 1) ^ 2) +
     ((-36864) * (1:E) ^ 2 * L * (nominal b j Y P 0) * (nominal b j Y P 2) * (nominal b c Y T 0) * (nominal b c Y T 1) + (-5184) * (1:E) ^ 2 * L * (nominal b j Y P 0) * (nominal b j Y P 3) * (nominal b c Y T 0) ^ 2 + (-28512) * (1:E) ^ 2 * L * (nominal b j Y P 1) ^ 2 * (nominal b c Y T 0) * (nominal b c Y T 1) + (-8352) * (1:E) ^ 2 * L * (nominal b j Y P 1) * (nominal b j Y P 2) * (nominal b c Y T 0) ^ 2))) := by
@@ -359,7 +359,7 @@ def layerSlowM35 (z : Jet F) (I : F) : F :=
     (1188 * z.K ^ 2 * I * (z.D^[0] (z.slowV I)) ^ 2 * (z.D^[3] (z.slowV I)) + 6816 * z.K ^ 2 * I * (z.D^[0] (z.slowV I)) * (z.D^[1] (z.slowV I)) * (z.D^[2] (z.slowV I)) + 2568 * z.K ^ 2 * I * (z.D^[1] (z.slowV I)) ^ 3)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM35 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM35 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM35 z I) ((2)*k + (3)*b + (3)*c)
       ((1188 * (1:E) ^ 2 * L * (nominal b c Y T 0) ^ 2 * (nominal b c Y T 3) + 6816 * (1:E) ^ 2 * L * (nominal b c Y T 0) * (nominal b c Y T 1) * (nominal b c Y T 2) + 2568 * (1:E) ^ 2 * L * (nominal b c Y T 1) ^ 3)) := by
   exact ((((((((s.num 1188).mul (d.K.pow 2)).mul hI).mul ((d.snd 0).pow 2)).mul (d.snd 3)).change (b := (2)*k + (3)*b + (3)*c) (by push_cast; ring)).add (((((((s.num 6816).mul (d.K.pow 2)).mul hI).mul (d.snd 0)).mul (d.snd 1)).mul (d.snd 2)).change (b := (2)*k + (3)*b + (3)*c) (by push_cast; ring))).add (((((s.num 2568).mul (d.K.pow 2)).mul hI).mul ((d.snd 1).pow 3)).change (b := (2)*k + (3)*b + (3)*c) (by push_cast; ring)))
@@ -369,7 +369,7 @@ def layerSlowM36 (z : Jet F) (I : F) : F :=
     ((-195840) * z.K ^ 2 * I * (z.D^[0] z.slowL) ^ 2 * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)) * (z.D^[1] (z.slowV I)) + (-29376) * z.K ^ 2 * I * (z.D^[0] z.slowL) ^ 2 * (z.D^[2] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2 + (-51264) * z.K ^ 2 * I * (z.D^[0] z.slowL) * (z.D^[1] z.slowL) ^ 2 * (z.D^[0] (z.slowV I)) ^ 2))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM36 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM36 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM36 z I) ((2)*k + (2)*b + (3)*j + (2)*c)
       ((((-50688) * (1:E) ^ 2 * L * (nominal b j Y P 0) ^ 3 * (nominal b c Y T 0) * (nominal b c Y T 2) + (-50688) * (1:E) ^ 2 * L * (nominal b j Y P 0) ^ 3 * (nominal b c Y T 1) ^ 2) +
     ((-195840) * (1:E) ^ 2 * L * (nominal b j Y P 0) ^ 2 * (nominal b j Y P 1) * (nominal b c Y T 0) * (nominal b c Y T 1) + (-29376) * (1:E) ^ 2 * L * (nominal b j Y P 0) ^ 2 * (nominal b j Y P 2) * (nominal b c Y T 0) ^ 2 + (-51264) * (1:E) ^ 2 * L * (nominal b j Y P 0) * (nominal b j Y P 1) ^ 2 * (nominal b c Y T 0) ^ 2))) := by
@@ -380,7 +380,7 @@ def layerSlowM37 (z : Jet F) (I : F) : F :=
     (11304 * z.K ^ 2 * I * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2 * (z.D^[2] (z.slowV I)) + 29808 * z.K ^ 2 * I * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I)) * (z.D^[1] (z.slowV I)) ^ 2 + 14892 * z.K ^ 2 * I * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2 * (z.D^[1] (z.slowV I)) + (-72) * z.K ^ 2 * I * (z.D^[2] z.slowL) * (z.D^[0] (z.slowV I)) ^ 3)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM37 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM37 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM37 z I) ((2)*k + (2)*b + j + (3)*c)
       ((11304 * (1:E) ^ 2 * L * (nominal b j Y P 0) * (nominal b c Y T 0) ^ 2 * (nominal b c Y T 2) + 29808 * (1:E) ^ 2 * L * (nominal b j Y P 0) * (nominal b c Y T 0) * (nominal b c Y T 1) ^ 2 + 14892 * (1:E) ^ 2 * L * (nominal b j Y P 1) * (nominal b c Y T 0) ^ 2 * (nominal b c Y T 1) + (-72) * (1:E) ^ 2 * L * (nominal b j Y P 2) * (nominal b c Y T 0) ^ 3)) := by
   exact ((((((((((s.num 11304).mul (d.K.pow 2)).mul hI).mul (d.fst 0)).mul ((d.snd 0).pow 2)).mul (d.snd 2)).change (b := (2)*k + (2)*b + j + (3)*c) (by push_cast; ring)).add (((((((s.num 29808).mul (d.K.pow 2)).mul hI).mul (d.fst 0)).mul (d.snd 0)).mul ((d.snd 1).pow 2)).change (b := (2)*k + (2)*b + j + (3)*c) (by push_cast; ring))).add (((((((s.num 14892).mul (d.K.pow 2)).mul hI).mul (d.fst 1)).mul ((d.snd 0).pow 2)).mul (d.snd 1)).change (b := (2)*k + (2)*b + j + (3)*c) (by push_cast; ring))).add (((((((s.num 72).neg).mul (d.K.pow 2)).mul hI).mul (d.fst 2)).mul ((d.snd 0).pow 3)).change (b := (2)*k + (2)*b + j + (3)*c) (by push_cast; ring)))
@@ -389,7 +389,7 @@ def layerSlowM38 (z : Jet F) (I : F) : F :=
     (124 * z.K ^ 2 * algebraMap ℝ F (z.c.e) * (z.D^[0] (z.slowV I)) * (z.D^[2] (z.slowV I)) + 124 * z.K ^ 2 * algebraMap ℝ F (z.c.e) * (z.D^[1] (z.slowV I)) ^ 2 + (-132) * z.K ^ 2 * (z.D^[0] (z.slowV I)) * (z.D^[2] (z.slowV I)) + (-24) * z.K ^ 2 * (z.D^[1] (z.slowV I)) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM38 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM38 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM38 z I) ((2)*k + (2)*b + (2)*c)
       ((124 * (1:E) ^ 2 * s.real (z.c.e) * (nominal b c Y T 0) * (nominal b c Y T 2) + 124 * (1:E) ^ 2 * s.real (z.c.e) * (nominal b c Y T 1) ^ 2 + (-132) * (1:E) ^ 2 * (nominal b c Y T 0) * (nominal b c Y T 2) + (-24) * (1:E) ^ 2 * (nominal b c Y T 1) ^ 2)) := by
   exact (((((((((s.num 124).mul (d.K.pow 2)).mul (s.const (z.c.e))).mul (d.snd 0)).mul (d.snd 2)).change (b := (2)*k + (2)*b + (2)*c) (by push_cast; ring)).add (((((s.num 124).mul (d.K.pow 2)).mul (s.const (z.c.e))).mul ((d.snd 1).pow 2)).change (b := (2)*k + (2)*b + (2)*c) (by push_cast; ring))).add ((((((s.num 132).neg).mul (d.K.pow 2)).mul (d.snd 0)).mul (d.snd 2)).change (b := (2)*k + (2)*b + (2)*c) (by push_cast; ring))).add (((((s.num 24).neg).mul (d.K.pow 2)).mul ((d.snd 1).pow 2)).change (b := (2)*k + (2)*b + (2)*c) (by push_cast; ring)))
@@ -398,7 +398,7 @@ def layerSlowM39 (z : Jet F) (I : F) : F :=
     ((-38016) * z.K ^ 2 * I * (z.D^[0] z.slowL) ^ 4 * (z.D^[0] (z.slowV I)) * (z.D^[1] (z.slowV I)) + (-80640) * z.K ^ 2 * I * (z.D^[0] z.slowL) ^ 3 * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM39 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM39 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM39 z I) ((2)*k + b + (4)*j + (2)*c)
       (((-38016) * (1:E) ^ 2 * L * (nominal b j Y P 0) ^ 4 * (nominal b c Y T 0) * (nominal b c Y T 1) + (-80640) * (1:E) ^ 2 * L * (nominal b j Y P 0) ^ 3 * (nominal b j Y P 1) * (nominal b c Y T 0) ^ 2)) := by
   exact (((((((((s.num 38016).neg).mul (d.K.pow 2)).mul hI).mul ((d.fst 0).pow 4)).mul (d.snd 0)).mul (d.snd 1)).change (b := (2)*k + b + (4)*j + (2)*c) (by push_cast; ring)).add ((((((((s.num 80640).neg).mul (d.K.pow 2)).mul hI).mul ((d.fst 0).pow 3)).mul (d.fst 1)).mul ((d.snd 0).pow 2)).change (b := (2)*k + b + (4)*j + (2)*c) (by push_cast; ring)))
@@ -407,7 +407,7 @@ def layerSlowM40 (z : Jet F) (I : F) : F :=
     (42744 * z.K ^ 2 * I * (z.D^[0] z.slowL) ^ 2 * (z.D^[0] (z.slowV I)) ^ 2 * (z.D^[1] (z.slowV I)) + 16272 * z.K ^ 2 * I * (z.D^[0] z.slowL) * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)) ^ 3)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM40 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM40 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM40 z I) ((2)*k + b + (2)*j + (3)*c)
       ((42744 * (1:E) ^ 2 * L * (nominal b j Y P 0) ^ 2 * (nominal b c Y T 0) ^ 2 * (nominal b c Y T 1) + 16272 * (1:E) ^ 2 * L * (nominal b j Y P 0) * (nominal b j Y P 1) * (nominal b c Y T 0) ^ 3)) := by
   exact ((((((((s.num 42744).mul (d.K.pow 2)).mul hI).mul ((d.fst 0).pow 2)).mul ((d.snd 0).pow 2)).mul (d.snd 1)).change (b := (2)*k + b + (2)*j + (3)*c) (by push_cast; ring)).add (((((((s.num 16272).mul (d.K.pow 2)).mul hI).mul (d.fst 0)).mul (d.fst 1)).mul ((d.snd 0).pow 3)).change (b := (2)*k + b + (2)*j + (3)*c) (by push_cast; ring)))
@@ -416,7 +416,7 @@ def layerSlowM41 (z : Jet F) (I : F) : F :=
     (744 * z.K ^ 2 * algebraMap ℝ F (z.c.e) * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I)) * (z.D^[1] (z.slowV I)) + 248 * z.K ^ 2 * algebraMap ℝ F (z.c.e) * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2 + 72 * z.K ^ 2 * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I)) * (z.D^[1] (z.slowV I)) + 996 * z.K ^ 2 * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM41 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM41 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM41 z I) ((2)*k + b + j + (2)*c)
       ((744 * (1:E) ^ 2 * s.real (z.c.e) * (nominal b j Y P 0) * (nominal b c Y T 0) * (nominal b c Y T 1) + 248 * (1:E) ^ 2 * s.real (z.c.e) * (nominal b j Y P 1) * (nominal b c Y T 0) ^ 2 + 72 * (1:E) ^ 2 * (nominal b j Y P 0) * (nominal b c Y T 0) * (nominal b c Y T 1) + 996 * (1:E) ^ 2 * (nominal b j Y P 1) * (nominal b c Y T 0) ^ 2)) := by
   exact ((((((((((s.num 744).mul (d.K.pow 2)).mul (s.const (z.c.e))).mul (d.fst 0)).mul (d.snd 0)).mul (d.snd 1)).change (b := (2)*k + b + j + (2)*c) (by push_cast; ring)).add ((((((s.num 248).mul (d.K.pow 2)).mul (s.const (z.c.e))).mul (d.fst 1)).mul ((d.snd 0).pow 2)).change (b := (2)*k + b + j + (2)*c) (by push_cast; ring))).add ((((((s.num 72).mul (d.K.pow 2)).mul (d.fst 0)).mul (d.snd 0)).mul (d.snd 1)).change (b := (2)*k + b + j + (2)*c) (by push_cast; ring))).add (((((s.num 996).mul (d.K.pow 2)).mul (d.fst 1)).mul ((d.snd 0).pow 2)).change (b := (2)*k + b + j + (2)*c) (by push_cast; ring)))
@@ -425,7 +425,7 @@ def layerSlowM42 (z : Jet F) (I : F) : F :=
     (-10044) * z.K ^ 2 * I * (z.D^[0] (z.slowV I)) ^ 3 * (z.D^[1] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM42 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM42 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM42 z I) ((2)*k + b + (4)*c)
       ((-10044) * (1:E) ^ 2 * L * (nominal b c Y T 0) ^ 3 * (nominal b c Y T 1)) := by
   exact (((((((s.num 10044).neg).mul (d.K.pow 2)).mul hI).mul ((d.snd 0).pow 3)).mul (d.snd 1)).change (b := (2)*k + b + (4)*c) (by push_cast; ring))
@@ -434,7 +434,7 @@ def layerSlowM43 (z : Jet F) (I : F) : F :=
     6912 * z.K ^ 2 * I * (z.D^[0] z.slowL) ^ 5 * (z.D^[0] (z.slowV I)) ^ 2
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM43 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM43 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM43 z I) ((2)*k + (5)*j + (2)*c)
       (6912 * (1:E) ^ 2 * L * (nominal b j Y P 0) ^ 5 * (nominal b c Y T 0) ^ 2) := by
   exact ((((((s.num 6912).mul (d.K.pow 2)).mul hI).mul ((d.fst 0).pow 5)).mul ((d.snd 0).pow 2)).change (b := (2)*k + (5)*j + (2)*c) (by push_cast; ring))
@@ -443,7 +443,7 @@ def layerSlowM44 (z : Jet F) (I : F) : F :=
     4320 * z.K ^ 2 * I * (z.D^[0] z.slowL) ^ 3 * (z.D^[0] (z.slowV I)) ^ 3
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM44 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM44 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM44 z I) ((2)*k + (3)*j + (3)*c)
       (4320 * (1:E) ^ 2 * L * (nominal b j Y P 0) ^ 3 * (nominal b c Y T 0) ^ 3) := by
   exact ((((((s.num 4320).mul (d.K.pow 2)).mul hI).mul ((d.fst 0).pow 3)).mul ((d.snd 0).pow 3)).change (b := (2)*k + (3)*j + (3)*c) (by push_cast; ring))
@@ -452,7 +452,7 @@ def layerSlowM45 (z : Jet F) (I : F) : F :=
     (496 * z.K ^ 2 * algebraMap ℝ F (z.c.e) * (z.D^[0] z.slowL) ^ 2 * (z.D^[0] (z.slowV I)) ^ 2 + 2064 * z.K ^ 2 * (z.D^[0] z.slowL) ^ 2 * (z.D^[0] (z.slowV I)) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM45 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM45 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM45 z I) ((2)*k + (2)*j + (2)*c)
       ((496 * (1:E) ^ 2 * s.real (z.c.e) * (nominal b j Y P 0) ^ 2 * (nominal b c Y T 0) ^ 2 + 2064 * (1:E) ^ 2 * (nominal b j Y P 0) ^ 2 * (nominal b c Y T 0) ^ 2)) := by
   exact (((((((s.num 496).mul (d.K.pow 2)).mul (s.const (z.c.e))).mul ((d.fst 0).pow 2)).mul ((d.snd 0).pow 2)).change (b := (2)*k + (2)*j + (2)*c) (by push_cast; ring)).add (((((s.num 2064).mul (d.K.pow 2)).mul ((d.fst 0).pow 2)).mul ((d.snd 0).pow 2)).change (b := (2)*k + (2)*j + (2)*c) (by push_cast; ring)))
@@ -461,7 +461,7 @@ def layerSlowM46 (z : Jet F) (I : F) : F :=
     (-756) * z.K ^ 2 * I * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I)) ^ 4
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM46 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM46 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM46 z I) ((2)*k + j + (4)*c)
       ((-756) * (1:E) ^ 2 * L * (nominal b j Y P 0) * (nominal b c Y T 0) ^ 4) := by
   exact (((((((s.num 756).neg).mul (d.K.pow 2)).mul hI).mul (d.fst 0)).mul ((d.snd 0).pow 4)).change (b := (2)*k + j + (4)*c) (by push_cast; ring))
@@ -470,7 +470,7 @@ def layerSlowM47 (z : Jet F) (I : F) : F :=
     (789 * z.K ^ 2 * algebraMap ℝ F (z.c.e) * (z.D^[0] (z.slowV I)) ^ 3 + (-1386) * z.K ^ 2 * (z.D^[0] (z.slowV I)) ^ 3)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM47 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM47 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM47 z I) ((2)*k + (3)*c)
       ((789 * (1:E) ^ 2 * s.real (z.c.e) * (nominal b c Y T 0) ^ 3 + (-1386) * (1:E) ^ 2 * (nominal b c Y T 0) ^ 3)) := by
   exact ((((((s.num 789).mul (d.K.pow 2)).mul (s.const (z.c.e))).mul ((d.snd 0).pow 3)).change (b := (2)*k + (3)*c) (by push_cast; ring)).add (((((s.num 1386).neg).mul (d.K.pow 2)).mul ((d.snd 0).pow 3)).change (b := (2)*k + (3)*c) (by push_cast; ring)))
@@ -479,7 +479,7 @@ def layerSlowM48 (z : Jet F) (I : F) : F :=
     (-17376) * z.K * (z.slowS I) ^ 6 * (z.D^[0] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM48 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM48 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM48 z I) (k + (6)*i + c)
       ((-17376) * (1:E) * X ^ 6 * (nominal b c Y T 0)) := by
   exact ((((((s.num 17376).neg).mul d.K).mul (d.tilt.pow 6)).mul (d.snd 0)).change (b := k + (6)*i + c) (by push_cast; ring))
@@ -488,7 +488,7 @@ def layerSlowM49 (z : Jet F) (I : F) : F :=
     (-12896) * z.K * (z.slowS I) ^ 5 * (z.D^[1] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM49 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM49 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM49 z I) (k + (5)*i + b + c)
       ((-12896) * (1:E) * X ^ 5 * (nominal b c Y T 1)) := by
   exact ((((((s.num 12896).neg).mul d.K).mul (d.tilt.pow 5)).mul (d.snd 1)).change (b := k + (5)*i + b + c) (by push_cast; ring))
@@ -497,7 +497,7 @@ def layerSlowM50 (z : Jet F) (I : F) : F :=
     (-78272) * z.K * (z.slowS I) ^ 5 * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM50 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM50 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM50 z I) (k + (5)*i + j + c)
       ((-78272) * (1:E) * X ^ 5 * (nominal b j Y P 0) * (nominal b c Y T 0)) := by
   exact (((((((s.num 78272).neg).mul d.K).mul (d.tilt.pow 5)).mul (d.fst 0)).mul (d.snd 0)).change (b := k + (5)*i + j + c) (by push_cast; ring))
@@ -506,7 +506,7 @@ def layerSlowM51 (z : Jet F) (I : F) : F :=
     ((-1120) * z.K * (z.slowS I) ^ 5 * I * algebraMap ℝ F (z.c.e) + (-2240) * z.K * (z.slowS I) ^ 5 * I)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM51 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM51 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM51 z I) (k + (5)*i)
       (((-1120) * (1:E) * X ^ 5 * L * s.real (z.c.e) + (-2240) * (1:E) * X ^ 5 * L)) := by
   exact ((((((((s.num 1120).neg).mul d.K).mul (d.tilt.pow 5)).mul hI).mul (s.const (z.c.e))).change (b := k + (5)*i) (by push_cast; ring)).add ((((((s.num 2240).neg).mul d.K).mul (d.tilt.pow 5)).mul hI).change (b := k + (5)*i) (by push_cast; ring)))
@@ -515,7 +515,7 @@ def layerSlowM52 (z : Jet F) (I : F) : F :=
     (-5744) * z.K * (z.slowS I) ^ 4 * (z.D^[2] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM52 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM52 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM52 z I) (k + (4)*i + (2)*b + c)
       ((-5744) * (1:E) * X ^ 4 * (nominal b c Y T 2)) := by
   exact ((((((s.num 5744).neg).mul d.K).mul (d.tilt.pow 4)).mul (d.snd 2)).change (b := k + (4)*i + (2)*b + c) (by push_cast; ring))
@@ -524,7 +524,7 @@ def layerSlowM53 (z : Jet F) (I : F) : F :=
     ((-64064) * z.K * (z.slowS I) ^ 4 * (z.D^[0] z.slowL) * (z.D^[1] (z.slowV I)) + (-34208) * z.K * (z.slowS I) ^ 4 * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM53 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM53 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM53 z I) (k + (4)*i + b + j + c)
       (((-64064) * (1:E) * X ^ 4 * (nominal b j Y P 0) * (nominal b c Y T 1) + (-34208) * (1:E) * X ^ 4 * (nominal b j Y P 1) * (nominal b c Y T 0))) := by
   exact ((((((((s.num 64064).neg).mul d.K).mul (d.tilt.pow 4)).mul (d.fst 0)).mul (d.snd 1)).change (b := k + (4)*i + b + j + c) (by push_cast; ring)).add (((((((s.num 34208).neg).mul d.K).mul (d.tilt.pow 4)).mul (d.fst 1)).mul (d.snd 0)).change (b := k + (4)*i + b + j + c) (by push_cast; ring)))
@@ -533,7 +533,7 @@ def layerSlowM54 (z : Jet F) (I : F) : F :=
     (-175680) * z.K * (z.slowS I) ^ 4 * (z.D^[0] z.slowL) ^ 2 * (z.D^[0] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM54 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM54 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM54 z I) (k + (4)*i + (2)*j + c)
       ((-175680) * (1:E) * X ^ 4 * (nominal b j Y P 0) ^ 2 * (nominal b c Y T 0)) := by
   exact (((((((s.num 175680).neg).mul d.K).mul (d.tilt.pow 4)).mul ((d.fst 0).pow 2)).mul (d.snd 0)).change (b := k + (4)*i + (2)*j + c) (by push_cast; ring))
@@ -542,7 +542,7 @@ def layerSlowM55 (z : Jet F) (I : F) : F :=
     ((-5856) * z.K * (z.slowS I) ^ 4 * I * algebraMap ℝ F (z.c.e) * (z.D^[0] z.slowL) + (-8640) * z.K * (z.slowS I) ^ 4 * I * (z.D^[0] z.slowL))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM55 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM55 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM55 z I) (k + (4)*i + j)
       (((-5856) * (1:E) * X ^ 4 * L * s.real (z.c.e) * (nominal b j Y P 0) + (-8640) * (1:E) * X ^ 4 * L * (nominal b j Y P 0))) := by
   exact (((((((((s.num 5856).neg).mul d.K).mul (d.tilt.pow 4)).mul hI).mul (s.const (z.c.e))).mul (d.fst 0)).change (b := k + (4)*i + j) (by push_cast; ring)).add (((((((s.num 8640).neg).mul d.K).mul (d.tilt.pow 4)).mul hI).mul (d.fst 0)).change (b := k + (4)*i + j) (by push_cast; ring)))
@@ -551,7 +551,7 @@ def layerSlowM56 (z : Jet F) (I : F) : F :=
     8304 * z.K * (z.slowS I) ^ 4 * (z.D^[0] (z.slowV I)) ^ 2
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM56 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM56 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM56 z I) (k + (4)*i + (2)*c)
       (8304 * (1:E) * X ^ 4 * (nominal b c Y T 0) ^ 2) := by
   exact (((((s.num 8304).mul d.K).mul (d.tilt.pow 4)).mul ((d.snd 0).pow 2)).change (b := k + (4)*i + (2)*c) (by push_cast; ring))
@@ -560,7 +560,7 @@ def layerSlowM57 (z : Jet F) (I : F) : F :=
     4080 * z.K * (z.slowS I) ^ 3 * (z.D^[3] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM57 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM57 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM57 z I) (k + (3)*i + (3)*b + c)
       (4080 * (1:E) * X ^ 3 * (nominal b c Y T 3)) := by
   exact (((((s.num 4080).mul d.K).mul (d.tilt.pow 3)).mul (d.snd 3)).change (b := k + (3)*i + (3)*b + c) (by push_cast; ring))
@@ -569,7 +569,7 @@ def layerSlowM58 (z : Jet F) (I : F) : F :=
     ((-14912) * z.K * (z.slowS I) ^ 3 * (z.D^[0] z.slowL) * (z.D^[2] (z.slowV I)) + (-26560) * z.K * (z.slowS I) ^ 3 * (z.D^[1] z.slowL) * (z.D^[1] (z.slowV I)) + (-14144) * z.K * (z.slowS I) ^ 3 * (z.D^[2] z.slowL) * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM58 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM58 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM58 z I) (k + (3)*i + (2)*b + j + c)
       (((-14912) * (1:E) * X ^ 3 * (nominal b j Y P 0) * (nominal b c Y T 2) + (-26560) * (1:E) * X ^ 3 * (nominal b j Y P 1) * (nominal b c Y T 1) + (-14144) * (1:E) * X ^ 3 * (nominal b j Y P 2) * (nominal b c Y T 0))) := by
   exact (((((((((s.num 14912).neg).mul d.K).mul (d.tilt.pow 3)).mul (d.fst 0)).mul (d.snd 2)).change (b := k + (3)*i + (2)*b + j + c) (by push_cast; ring)).add (((((((s.num 26560).neg).mul d.K).mul (d.tilt.pow 3)).mul (d.fst 1)).mul (d.snd 1)).change (b := k + (3)*i + (2)*b + j + c) (by push_cast; ring))).add (((((((s.num 14144).neg).mul d.K).mul (d.tilt.pow 3)).mul (d.fst 2)).mul (d.snd 0)).change (b := k + (3)*i + (2)*b + j + c) (by push_cast; ring)))
@@ -578,7 +578,7 @@ def layerSlowM59 (z : Jet F) (I : F) : F :=
     ((-156736) * z.K * (z.slowS I) ^ 3 * (z.D^[0] z.slowL) ^ 2 * (z.D^[1] (z.slowV I)) + (-185120) * z.K * (z.slowS I) ^ 3 * (z.D^[0] z.slowL) * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM59 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM59 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM59 z I) (k + (3)*i + b + (2)*j + c)
       (((-156736) * (1:E) * X ^ 3 * (nominal b j Y P 0) ^ 2 * (nominal b c Y T 1) + (-185120) * (1:E) * X ^ 3 * (nominal b j Y P 0) * (nominal b j Y P 1) * (nominal b c Y T 0))) := by
   exact ((((((((s.num 156736).neg).mul d.K).mul (d.tilt.pow 3)).mul ((d.fst 0).pow 2)).mul (d.snd 1)).change (b := k + (3)*i + b + (2)*j + c) (by push_cast; ring)).add ((((((((s.num 185120).neg).mul d.K).mul (d.tilt.pow 3)).mul (d.fst 0)).mul (d.fst 1)).mul (d.snd 0)).change (b := k + (3)*i + b + (2)*j + c) (by push_cast; ring)))
@@ -587,7 +587,7 @@ def layerSlowM60 (z : Jet F) (I : F) : F :=
     ((-1080) * z.K * (z.slowS I) ^ 3 * I * algebraMap ℝ F (z.c.e) * (z.D^[1] z.slowL) + (-11632) * z.K * (z.slowS I) ^ 3 * I * (z.D^[1] z.slowL))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM60 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM60 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM60 z I) (k + (3)*i + b + j)
       (((-1080) * (1:E) * X ^ 3 * L * s.real (z.c.e) * (nominal b j Y P 1) + (-11632) * (1:E) * X ^ 3 * L * (nominal b j Y P 1))) := by
   exact (((((((((s.num 1080).neg).mul d.K).mul (d.tilt.pow 3)).mul hI).mul (s.const (z.c.e))).mul (d.fst 1)).change (b := k + (3)*i + b + j) (by push_cast; ring)).add (((((((s.num 11632).neg).mul d.K).mul (d.tilt.pow 3)).mul hI).mul (d.fst 1)).change (b := k + (3)*i + b + j) (by push_cast; ring)))
@@ -596,7 +596,7 @@ def layerSlowM61 (z : Jet F) (I : F) : F :=
     (-46592) * z.K * (z.slowS I) ^ 3 * (z.D^[0] (z.slowV I)) * (z.D^[1] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM61 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM61 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM61 z I) (k + (3)*i + b + (2)*c)
       ((-46592) * (1:E) * X ^ 3 * (nominal b c Y T 0) * (nominal b c Y T 1)) := by
   exact (((((((s.num 46592).neg).mul d.K).mul (d.tilt.pow 3)).mul (d.snd 0)).mul (d.snd 1)).change (b := k + (3)*i + b + (2)*c) (by push_cast; ring))
@@ -605,7 +605,7 @@ def layerSlowM62 (z : Jet F) (I : F) : F :=
     (-283968) * z.K * (z.slowS I) ^ 3 * (z.D^[0] z.slowL) ^ 3 * (z.D^[0] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM62 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM62 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM62 z I) (k + (3)*i + (3)*j + c)
       ((-283968) * (1:E) * X ^ 3 * (nominal b j Y P 0) ^ 3 * (nominal b c Y T 0)) := by
   exact (((((((s.num 283968).neg).mul d.K).mul (d.tilt.pow 3)).mul ((d.fst 0).pow 3)).mul (d.snd 0)).change (b := k + (3)*i + (3)*j + c) (by push_cast; ring))
@@ -614,7 +614,7 @@ def layerSlowM63 (z : Jet F) (I : F) : F :=
     ((-11664) * z.K * (z.slowS I) ^ 3 * I * algebraMap ℝ F (z.c.e) * (z.D^[0] z.slowL) ^ 2 + (-30816) * z.K * (z.slowS I) ^ 3 * I * (z.D^[0] z.slowL) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM63 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM63 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM63 z I) (k + (3)*i + (2)*j)
       (((-11664) * (1:E) * X ^ 3 * L * s.real (z.c.e) * (nominal b j Y P 0) ^ 2 + (-30816) * (1:E) * X ^ 3 * L * (nominal b j Y P 0) ^ 2)) := by
   exact (((((((((s.num 11664).neg).mul d.K).mul (d.tilt.pow 3)).mul hI).mul (s.const (z.c.e))).mul ((d.fst 0).pow 2)).change (b := k + (3)*i + (2)*j) (by push_cast; ring)).add (((((((s.num 30816).neg).mul d.K).mul (d.tilt.pow 3)).mul hI).mul ((d.fst 0).pow 2)).change (b := k + (3)*i + (2)*j) (by push_cast; ring)))
@@ -623,7 +623,7 @@ def layerSlowM64 (z : Jet F) (I : F) : F :=
     (-52608) * z.K * (z.slowS I) ^ 3 * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM64 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM64 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM64 z I) (k + (3)*i + j + (2)*c)
       ((-52608) * (1:E) * X ^ 3 * (nominal b j Y P 0) * (nominal b c Y T 0) ^ 2) := by
   exact (((((((s.num 52608).neg).mul d.K).mul (d.tilt.pow 3)).mul (d.fst 0)).mul ((d.snd 0).pow 2)).change (b := k + (3)*i + j + (2)*c) (by push_cast; ring))
@@ -632,7 +632,7 @@ def layerSlowM65 (z : Jet F) (I : F) : F :=
     ((-4092) * z.K * (z.slowS I) ^ 3 * I * algebraMap ℝ F (z.c.e) * (z.D^[0] (z.slowV I)) + (-416) * z.K * (z.slowS I) ^ 3 * I * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM65 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM65 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM65 z I) (k + (3)*i + c)
       (((-4092) * (1:E) * X ^ 3 * L * s.real (z.c.e) * (nominal b c Y T 0) + (-416) * (1:E) * X ^ 3 * L * (nominal b c Y T 0))) := by
   exact (((((((((s.num 4092).neg).mul d.K).mul (d.tilt.pow 3)).mul hI).mul (s.const (z.c.e))).mul (d.snd 0)).change (b := k + (3)*i + c) (by push_cast; ring)).add (((((((s.num 416).neg).mul d.K).mul (d.tilt.pow 3)).mul hI).mul (d.snd 0)).change (b := k + (3)*i + c) (by push_cast; ring)))
@@ -641,7 +641,7 @@ def layerSlowM66 (z : Jet F) (I : F) : F :=
     (-432) * z.K * (z.slowS I) ^ 3 * algebraMap ℝ F (z.c.higher 1 3)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM66 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM66 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM66 z I) (k + (3)*i)
       ((-432) * (1:E) * X ^ 3 * s.real (z.c.higher 1 3)) := by
   exact ((((((s.num 432).neg).mul d.K).mul (d.tilt.pow 3)).mul (s.const (z.c.higher 1 3))).change (b := k + (3)*i) (by push_cast; ring))
@@ -650,7 +650,7 @@ def layerSlowM67 (z : Jet F) (I : F) : F :=
     2160 * z.K * (z.slowS I) ^ 2 * (z.D^[4] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM67 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM67 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM67 z I) (k + (2)*i + (4)*b + c)
       (2160 * (1:E) * X ^ 2 * (nominal b c Y T 4)) := by
   exact (((((s.num 2160).mul d.K).mul (d.tilt.pow 2)).mul (d.snd 4)).change (b := k + (2)*i + (4)*b + c) (by push_cast; ring))
@@ -659,7 +659,7 @@ def layerSlowM68 (z : Jet F) (I : F) : F :=
     (24816 * z.K * (z.slowS I) ^ 2 * (z.D^[0] z.slowL) * (z.D^[3] (z.slowV I)) + 10080 * z.K * (z.slowS I) ^ 2 * (z.D^[1] z.slowL) * (z.D^[2] (z.slowV I)) + 1872 * z.K * (z.slowS I) ^ 2 * (z.D^[2] z.slowL) * (z.D^[1] (z.slowV I)) + 624 * z.K * (z.slowS I) ^ 2 * (z.D^[3] z.slowL) * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM68 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM68 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM68 z I) (k + (2)*i + (3)*b + j + c)
       ((24816 * (1:E) * X ^ 2 * (nominal b j Y P 0) * (nominal b c Y T 3) + 10080 * (1:E) * X ^ 2 * (nominal b j Y P 1) * (nominal b c Y T 2) + 1872 * (1:E) * X ^ 2 * (nominal b j Y P 2) * (nominal b c Y T 1) + 624 * (1:E) * X ^ 2 * (nominal b j Y P 3) * (nominal b c Y T 0))) := by
   exact (((((((((s.num 24816).mul d.K).mul (d.tilt.pow 2)).mul (d.fst 0)).mul (d.snd 3)).change (b := k + (2)*i + (3)*b + j + c) (by push_cast; ring)).add ((((((s.num 10080).mul d.K).mul (d.tilt.pow 2)).mul (d.fst 1)).mul (d.snd 2)).change (b := k + (2)*i + (3)*b + j + c) (by push_cast; ring))).add ((((((s.num 1872).mul d.K).mul (d.tilt.pow 2)).mul (d.fst 2)).mul (d.snd 1)).change (b := k + (2)*i + (3)*b + j + c) (by push_cast; ring))).add ((((((s.num 624).mul d.K).mul (d.tilt.pow 2)).mul (d.fst 3)).mul (d.snd 0)).change (b := k + (2)*i + (3)*b + j + c) (by push_cast; ring)))
@@ -668,7 +668,7 @@ def layerSlowM69 (z : Jet F) (I : F) : F :=
     (16032 * z.K * (z.slowS I) ^ 2 * (z.D^[0] z.slowL) ^ 2 * (z.D^[2] (z.slowV I)) + (-71136) * z.K * (z.slowS I) ^ 2 * (z.D^[0] z.slowL) * (z.D^[1] z.slowL) * (z.D^[1] (z.slowV I)) + (-41472) * z.K * (z.slowS I) ^ 2 * (z.D^[0] z.slowL) * (z.D^[2] z.slowL) * (z.D^[0] (z.slowV I)) + (-13920) * z.K * (z.slowS I) ^ 2 * (z.D^[1] z.slowL) ^ 2 * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM69 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM69 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM69 z I) (k + (2)*i + (2)*b + (2)*j + c)
       ((16032 * (1:E) * X ^ 2 * (nominal b j Y P 0) ^ 2 * (nominal b c Y T 2) + (-71136) * (1:E) * X ^ 2 * (nominal b j Y P 0) * (nominal b j Y P 1) * (nominal b c Y T 1) + (-41472) * (1:E) * X ^ 2 * (nominal b j Y P 0) * (nominal b j Y P 2) * (nominal b c Y T 0) + (-13920) * (1:E) * X ^ 2 * (nominal b j Y P 1) ^ 2 * (nominal b c Y T 0))) := by
   exact (((((((((s.num 16032).mul d.K).mul (d.tilt.pow 2)).mul ((d.fst 0).pow 2)).mul (d.snd 2)).change (b := k + (2)*i + (2)*b + (2)*j + c) (by push_cast; ring)).add ((((((((s.num 71136).neg).mul d.K).mul (d.tilt.pow 2)).mul (d.fst 0)).mul (d.fst 1)).mul (d.snd 1)).change (b := k + (2)*i + (2)*b + (2)*j + c) (by push_cast; ring))).add ((((((((s.num 41472).neg).mul d.K).mul (d.tilt.pow 2)).mul (d.fst 0)).mul (d.fst 2)).mul (d.snd 0)).change (b := k + (2)*i + (2)*b + (2)*j + c) (by push_cast; ring))).add (((((((s.num 13920).neg).mul d.K).mul (d.tilt.pow 2)).mul ((d.fst 1).pow 2)).mul (d.snd 0)).change (b := k + (2)*i + (2)*b + (2)*j + c) (by push_cast; ring)))
@@ -677,7 +677,7 @@ def layerSlowM70 (z : Jet F) (I : F) : F :=
     (-2928) * z.K * (z.slowS I) ^ 2 * I * (z.D^[2] z.slowL)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM70 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM70 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM70 z I) (k + (2)*i + (2)*b + j)
       ((-2928) * (1:E) * X ^ 2 * L * (nominal b j Y P 2)) := by
   exact (((((((s.num 2928).neg).mul d.K).mul (d.tilt.pow 2)).mul hI).mul (d.fst 2)).change (b := k + (2)*i + (2)*b + j) (by push_cast; ring))
@@ -686,7 +686,7 @@ def layerSlowM71 (z : Jet F) (I : F) : F :=
     ((-8680) * z.K * (z.slowS I) ^ 2 * (z.D^[0] (z.slowV I)) * (z.D^[2] (z.slowV I)) + (-5604) * z.K * (z.slowS I) ^ 2 * (z.D^[1] (z.slowV I)) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM71 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM71 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM71 z I) (k + (2)*i + (2)*b + (2)*c)
       (((-8680) * (1:E) * X ^ 2 * (nominal b c Y T 0) * (nominal b c Y T 2) + (-5604) * (1:E) * X ^ 2 * (nominal b c Y T 1) ^ 2)) := by
   exact ((((((((s.num 8680).neg).mul d.K).mul (d.tilt.pow 2)).mul (d.snd 0)).mul (d.snd 2)).change (b := k + (2)*i + (2)*b + (2)*c) (by push_cast; ring)).add ((((((s.num 5604).neg).mul d.K).mul (d.tilt.pow 2)).mul ((d.snd 1).pow 2)).change (b := k + (2)*i + (2)*b + (2)*c) (by push_cast; ring)))
@@ -695,7 +695,7 @@ def layerSlowM72 (z : Jet F) (I : F) : F :=
     ((-207168) * z.K * (z.slowS I) ^ 2 * (z.D^[0] z.slowL) ^ 3 * (z.D^[1] (z.slowV I)) + (-393024) * z.K * (z.slowS I) ^ 2 * (z.D^[0] z.slowL) ^ 2 * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM72 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM72 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM72 z I) (k + (2)*i + b + (3)*j + c)
       (((-207168) * (1:E) * X ^ 2 * (nominal b j Y P 0) ^ 3 * (nominal b c Y T 1) + (-393024) * (1:E) * X ^ 2 * (nominal b j Y P 0) ^ 2 * (nominal b j Y P 1) * (nominal b c Y T 0))) := by
   exact ((((((((s.num 207168).neg).mul d.K).mul (d.tilt.pow 2)).mul ((d.fst 0).pow 3)).mul (d.snd 1)).change (b := k + (2)*i + b + (3)*j + c) (by push_cast; ring)).add ((((((((s.num 393024).neg).mul d.K).mul (d.tilt.pow 2)).mul ((d.fst 0).pow 2)).mul (d.fst 1)).mul (d.snd 0)).change (b := k + (2)*i + b + (3)*j + c) (by push_cast; ring)))
@@ -704,7 +704,7 @@ def layerSlowM73 (z : Jet F) (I : F) : F :=
     (1152 * z.K * (z.slowS I) ^ 2 * I * algebraMap ℝ F (z.c.e) * (z.D^[0] z.slowL) * (z.D^[1] z.slowL) + (-51648) * z.K * (z.slowS I) ^ 2 * I * (z.D^[0] z.slowL) * (z.D^[1] z.slowL))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM73 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM73 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM73 z I) (k + (2)*i + b + (2)*j)
       ((1152 * (1:E) * X ^ 2 * L * s.real (z.c.e) * (nominal b j Y P 0) * (nominal b j Y P 1) + (-51648) * (1:E) * X ^ 2 * L * (nominal b j Y P 0) * (nominal b j Y P 1))) := by
   exact (((((((((s.num 1152).mul d.K).mul (d.tilt.pow 2)).mul hI).mul (s.const (z.c.e))).mul (d.fst 0)).mul (d.fst 1)).change (b := k + (2)*i + b + (2)*j) (by push_cast; ring)).add ((((((((s.num 51648).neg).mul d.K).mul (d.tilt.pow 2)).mul hI).mul (d.fst 0)).mul (d.fst 1)).change (b := k + (2)*i + b + (2)*j) (by push_cast; ring)))
@@ -713,7 +713,7 @@ def layerSlowM74 (z : Jet F) (I : F) : F :=
     ((-154312) * z.K * (z.slowS I) ^ 2 * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I)) * (z.D^[1] (z.slowV I)) + (-11728) * z.K * (z.slowS I) ^ 2 * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM74 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM74 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM74 z I) (k + (2)*i + b + j + (2)*c)
       (((-154312) * (1:E) * X ^ 2 * (nominal b j Y P 0) * (nominal b c Y T 0) * (nominal b c Y T 1) + (-11728) * (1:E) * X ^ 2 * (nominal b j Y P 1) * (nominal b c Y T 0) ^ 2)) := by
   exact (((((((((s.num 154312).neg).mul d.K).mul (d.tilt.pow 2)).mul (d.fst 0)).mul (d.snd 0)).mul (d.snd 1)).change (b := k + (2)*i + b + j + (2)*c) (by push_cast; ring)).add (((((((s.num 11728).neg).mul d.K).mul (d.tilt.pow 2)).mul (d.fst 1)).mul ((d.snd 0).pow 2)).change (b := k + (2)*i + b + j + (2)*c) (by push_cast; ring)))
@@ -722,7 +722,7 @@ def layerSlowM75 (z : Jet F) (I : F) : F :=
     ((-1352) * z.K * (z.slowS I) ^ 2 * I * algebraMap ℝ F (z.c.e) * (z.D^[1] (z.slowV I)) + (-3288) * z.K * (z.slowS I) ^ 2 * I * (z.D^[1] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM75 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM75 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM75 z I) (k + (2)*i + b + c)
       (((-1352) * (1:E) * X ^ 2 * L * s.real (z.c.e) * (nominal b c Y T 1) + (-3288) * (1:E) * X ^ 2 * L * (nominal b c Y T 1))) := by
   exact (((((((((s.num 1352).neg).mul d.K).mul (d.tilt.pow 2)).mul hI).mul (s.const (z.c.e))).mul (d.snd 1)).change (b := k + (2)*i + b + c) (by push_cast; ring)).add (((((((s.num 3288).neg).mul d.K).mul (d.tilt.pow 2)).mul hI).mul (d.snd 1)).change (b := k + (2)*i + b + c) (by push_cast; ring)))
@@ -731,7 +731,7 @@ def layerSlowM76 (z : Jet F) (I : F) : F :=
     (-345600) * z.K * (z.slowS I) ^ 2 * (z.D^[0] z.slowL) ^ 4 * (z.D^[0] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM76 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM76 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM76 z I) (k + (2)*i + (4)*j + c)
       ((-345600) * (1:E) * X ^ 2 * (nominal b j Y P 0) ^ 4 * (nominal b c Y T 0)) := by
   exact (((((((s.num 345600).neg).mul d.K).mul (d.tilt.pow 2)).mul ((d.fst 0).pow 4)).mul (d.snd 0)).change (b := k + (2)*i + (4)*j + c) (by push_cast; ring))
@@ -740,7 +740,7 @@ def layerSlowM77 (z : Jet F) (I : F) : F :=
     ((-3456) * z.K * (z.slowS I) ^ 2 * I * algebraMap ℝ F (z.c.e) * (z.D^[0] z.slowL) ^ 3 + (-76032) * z.K * (z.slowS I) ^ 2 * I * (z.D^[0] z.slowL) ^ 3)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM77 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM77 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM77 z I) (k + (2)*i + (3)*j)
       (((-3456) * (1:E) * X ^ 2 * L * s.real (z.c.e) * (nominal b j Y P 0) ^ 3 + (-76032) * (1:E) * X ^ 2 * L * (nominal b j Y P 0) ^ 3)) := by
   exact (((((((((s.num 3456).neg).mul d.K).mul (d.tilt.pow 2)).mul hI).mul (s.const (z.c.e))).mul ((d.fst 0).pow 3)).change (b := k + (2)*i + (3)*j) (by push_cast; ring)).add (((((((s.num 76032).neg).mul d.K).mul (d.tilt.pow 2)).mul hI).mul ((d.fst 0).pow 3)).change (b := k + (2)*i + (3)*j) (by push_cast; ring)))
@@ -749,7 +749,7 @@ def layerSlowM78 (z : Jet F) (I : F) : F :=
     (-179232) * z.K * (z.slowS I) ^ 2 * (z.D^[0] z.slowL) ^ 2 * (z.D^[0] (z.slowV I)) ^ 2
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM78 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM78 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM78 z I) (k + (2)*i + (2)*j + (2)*c)
       ((-179232) * (1:E) * X ^ 2 * (nominal b j Y P 0) ^ 2 * (nominal b c Y T 0) ^ 2) := by
   exact (((((((s.num 179232).neg).mul d.K).mul (d.tilt.pow 2)).mul ((d.fst 0).pow 2)).mul ((d.snd 0).pow 2)).change (b := k + (2)*i + (2)*j + (2)*c) (by push_cast; ring))
@@ -758,7 +758,7 @@ def layerSlowM79 (z : Jet F) (I : F) : F :=
     ((-15344) * z.K * (z.slowS I) ^ 2 * I * algebraMap ℝ F (z.c.e) * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I)) + (-5928) * z.K * (z.slowS I) ^ 2 * I * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM79 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM79 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM79 z I) (k + (2)*i + j + c)
       (((-15344) * (1:E) * X ^ 2 * L * s.real (z.c.e) * (nominal b j Y P 0) * (nominal b c Y T 0) + (-5928) * (1:E) * X ^ 2 * L * (nominal b j Y P 0) * (nominal b c Y T 0))) := by
   exact ((((((((((s.num 15344).neg).mul d.K).mul (d.tilt.pow 2)).mul hI).mul (s.const (z.c.e))).mul (d.fst 0)).mul (d.snd 0)).change (b := k + (2)*i + j + c) (by push_cast; ring)).add ((((((((s.num 5928).neg).mul d.K).mul (d.tilt.pow 2)).mul hI).mul (d.fst 0)).mul (d.snd 0)).change (b := k + (2)*i + j + c) (by push_cast; ring)))
@@ -767,7 +767,7 @@ def layerSlowM80 (z : Jet F) (I : F) : F :=
     21888 * z.K * (z.slowS I) ^ 2 * (z.D^[0] (z.slowV I)) ^ 3
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM80 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM80 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM80 z I) (k + (2)*i + (3)*c)
       (21888 * (1:E) * X ^ 2 * (nominal b c Y T 0) ^ 3) := by
   exact (((((s.num 21888).mul d.K).mul (d.tilt.pow 2)).mul ((d.snd 0).pow 3)).change (b := k + (2)*i + (3)*c) (by push_cast; ring))
@@ -776,7 +776,7 @@ def layerSlowM81 (z : Jet F) (I : F) : F :=
     ((-432) * z.K * (z.slowS I) ^ 2 * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) * (z.D^[0] (z.slowV I)) + (-1656) * z.K * (z.slowS I) ^ 2 * algebraMap ℝ F (z.c.P) * (z.D^[0] (z.slowV I)) + 5184 * z.K * (z.slowS I) ^ 2 * algebraMap ℝ F (z.c.higher 0 4) * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM81 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM81 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM81 z I) (k + (2)*i + c)
       (((-432) * (1:E) * X ^ 2 * s.real (z.c.P) * s.real (z.c.e) * (nominal b c Y T 0) + (-1656) * (1:E) * X ^ 2 * s.real (z.c.P) * (nominal b c Y T 0) + 5184 * (1:E) * X ^ 2 * s.real (z.c.higher 0 4) * (nominal b c Y T 0))) := by
   exact ((((((((((s.num 432).neg).mul d.K).mul (d.tilt.pow 2)).mul (s.const (z.c.P))).mul (s.const (z.c.e))).mul (d.snd 0)).change (b := k + (2)*i + c) (by push_cast; ring)).add (((((((s.num 1656).neg).mul d.K).mul (d.tilt.pow 2)).mul (s.const (z.c.P))).mul (d.snd 0)).change (b := k + (2)*i + c) (by push_cast; ring))).add ((((((s.num 5184).mul d.K).mul (d.tilt.pow 2)).mul (s.const (z.c.higher 0 4))).mul (d.snd 0)).change (b := k + (2)*i + c) (by push_cast; ring)))
@@ -785,7 +785,7 @@ def layerSlowM82 (z : Jet F) (I : F) : F :=
     (46 * z.K * (z.slowS I) ^ 2 * algebraMap ℝ F (z.c.e) ^ 2 + (-76) * z.K * (z.slowS I) ^ 2 * algebraMap ℝ F (z.c.e) + (-432) * z.K * (z.slowS I) ^ 2 * algebraMap ℝ F (z.c.higher 2 2) + 312 * z.K * (z.slowS I) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM82 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM82 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM82 z I) (k + (2)*i)
       ((46 * (1:E) * X ^ 2 * s.real (z.c.e) ^ 2 + (-76) * (1:E) * X ^ 2 * s.real (z.c.e) + (-432) * (1:E) * X ^ 2 * s.real (z.c.higher 2 2) + 312 * (1:E) * X ^ 2)) := by
   exact ((((((((s.num 46).mul d.K).mul (d.tilt.pow 2)).mul ((s.const (z.c.e)).pow 2)).change (b := k + (2)*i) (by push_cast; ring)).add ((((((s.num 76).neg).mul d.K).mul (d.tilt.pow 2)).mul (s.const (z.c.e))).change (b := k + (2)*i) (by push_cast; ring))).add ((((((s.num 432).neg).mul d.K).mul (d.tilt.pow 2)).mul (s.const (z.c.higher 2 2))).change (b := k + (2)*i) (by push_cast; ring))).add ((((s.num 312).mul d.K).mul (d.tilt.pow 2)).change (b := k + (2)*i) (by push_cast; ring)))
@@ -794,7 +794,7 @@ def layerSlowM83 (z : Jet F) (I : F) : F :=
     (-288) * z.K * (z.slowS I) * (z.D^[5] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM83 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM83 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM83 z I) (k + i + (5)*b + c)
       ((-288) * (1:E) * X * (nominal b c Y T 5)) := by
   exact ((((((s.num 288).neg).mul d.K).mul d.tilt).mul (d.snd 5)).change (b := k + i + (5)*b + c) (by push_cast; ring))
@@ -804,7 +804,7 @@ def layerSlowM84 (z : Jet F) (I : F) : F :=
     (18144 * z.K * (z.slowS I) * (z.D^[2] z.slowL) * (z.D^[2] (z.slowV I)) + 12096 * z.K * (z.slowS I) * (z.D^[3] z.slowL) * (z.D^[1] (z.slowV I)) + 3024 * z.K * (z.slowS I) * (z.D^[4] z.slowL) * (z.D^[0] (z.slowV I))))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM84 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM84 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM84 z I) (k + i + (4)*b + j + c)
       (((720 * (1:E) * X * (nominal b j Y P 0) * (nominal b c Y T 4) + 9504 * (1:E) * X * (nominal b j Y P 1) * (nominal b c Y T 3)) +
     (18144 * (1:E) * X * (nominal b j Y P 2) * (nominal b c Y T 2) + 12096 * (1:E) * X * (nominal b j Y P 3) * (nominal b c Y T 1) + 3024 * (1:E) * X * (nominal b j Y P 4) * (nominal b c Y T 0)))) := by
@@ -816,7 +816,7 @@ def layerSlowM85 (z : Jet F) (I : F) : F :=
     (43776 * z.K * (z.slowS I) * (z.D^[0] z.slowL) * (z.D^[3] z.slowL) * (z.D^[0] (z.slowV I)) + 66528 * z.K * (z.slowS I) * (z.D^[1] z.slowL) ^ 2 * (z.D^[1] (z.slowV I)) + 55728 * z.K * (z.slowS I) * (z.D^[1] z.slowL) * (z.D^[2] z.slowL) * (z.D^[0] (z.slowV I))))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM85 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM85 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM85 z I) (k + i + (3)*b + (2)*j + c)
       (((36864 * (1:E) * X * (nominal b j Y P 0) ^ 2 * (nominal b c Y T 3) + 137520 * (1:E) * X * (nominal b j Y P 0) * (nominal b j Y P 1) * (nominal b c Y T 2) + 131328 * (1:E) * X * (nominal b j Y P 0) * (nominal b j Y P 2) * (nominal b c Y T 1)) +
     (43776 * (1:E) * X * (nominal b j Y P 0) * (nominal b j Y P 3) * (nominal b c Y T 0) + 66528 * (1:E) * X * (nominal b j Y P 1) ^ 2 * (nominal b c Y T 1) + 55728 * (1:E) * X * (nominal b j Y P 1) * (nominal b j Y P 2) * (nominal b c Y T 0)))) := by
@@ -827,7 +827,7 @@ def layerSlowM86 (z : Jet F) (I : F) : F :=
     1872 * z.K * (z.slowS I) * I * (z.D^[3] z.slowL)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM86 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM86 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM86 z I) (k + i + (3)*b + j)
       (1872 * (1:E) * X * L * (nominal b j Y P 3)) := by
   exact ((((((s.num 1872).mul d.K).mul d.tilt).mul hI).mul (d.fst 3)).change (b := k + i + (3)*b + j) (by push_cast; ring))
@@ -836,7 +836,7 @@ def layerSlowM87 (z : Jet F) (I : F) : F :=
     (13536 * z.K * (z.slowS I) * (z.D^[0] (z.slowV I)) * (z.D^[3] (z.slowV I)) + 32712 * z.K * (z.slowS I) * (z.D^[1] (z.slowV I)) * (z.D^[2] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM87 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM87 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM87 z I) (k + i + (3)*b + (2)*c)
       ((13536 * (1:E) * X * (nominal b c Y T 0) * (nominal b c Y T 3) + 32712 * (1:E) * X * (nominal b c Y T 1) * (nominal b c Y T 2))) := by
   exact (((((((s.num 13536).mul d.K).mul d.tilt).mul (d.snd 0)).mul (d.snd 3)).change (b := k + i + (3)*b + (2)*c) (by push_cast; ring)).add ((((((s.num 32712).mul d.K).mul d.tilt).mul (d.snd 1)).mul (d.snd 2)).change (b := k + i + (3)*b + (2)*c) (by push_cast; ring)))
@@ -845,7 +845,7 @@ def layerSlowM88 (z : Jet F) (I : F) : F :=
     (128160 * z.K * (z.slowS I) * (z.D^[0] z.slowL) ^ 3 * (z.D^[2] (z.slowV I)) + 403776 * z.K * (z.slowS I) * (z.D^[0] z.slowL) ^ 2 * (z.D^[1] z.slowL) * (z.D^[1] (z.slowV I)) + 183456 * z.K * (z.slowS I) * (z.D^[0] z.slowL) ^ 2 * (z.D^[2] z.slowL) * (z.D^[0] (z.slowV I)) + 209664 * z.K * (z.slowS I) * (z.D^[0] z.slowL) * (z.D^[1] z.slowL) ^ 2 * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM88 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM88 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM88 z I) (k + i + (2)*b + (3)*j + c)
       ((128160 * (1:E) * X * (nominal b j Y P 0) ^ 3 * (nominal b c Y T 2) + 403776 * (1:E) * X * (nominal b j Y P 0) ^ 2 * (nominal b j Y P 1) * (nominal b c Y T 1) + 183456 * (1:E) * X * (nominal b j Y P 0) ^ 2 * (nominal b j Y P 2) * (nominal b c Y T 0) + 209664 * (1:E) * X * (nominal b j Y P 0) * (nominal b j Y P 1) ^ 2 * (nominal b c Y T 0))) := by
   exact (((((((((s.num 128160).mul d.K).mul d.tilt).mul ((d.fst 0).pow 3)).mul (d.snd 2)).change (b := k + i + (2)*b + (3)*j + c) (by push_cast; ring)).add (((((((s.num 403776).mul d.K).mul d.tilt).mul ((d.fst 0).pow 2)).mul (d.fst 1)).mul (d.snd 1)).change (b := k + i + (2)*b + (3)*j + c) (by push_cast; ring))).add (((((((s.num 183456).mul d.K).mul d.tilt).mul ((d.fst 0).pow 2)).mul (d.fst 2)).mul (d.snd 0)).change (b := k + i + (2)*b + (3)*j + c) (by push_cast; ring))).add (((((((s.num 209664).mul d.K).mul d.tilt).mul (d.fst 0)).mul ((d.fst 1).pow 2)).mul (d.snd 0)).change (b := k + i + (2)*b + (3)*j + c) (by push_cast; ring)))
@@ -854,7 +854,7 @@ def layerSlowM89 (z : Jet F) (I : F) : F :=
     (17280 * z.K * (z.slowS I) * I * (z.D^[0] z.slowL) * (z.D^[2] z.slowL) + 8640 * z.K * (z.slowS I) * I * (z.D^[1] z.slowL) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM89 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM89 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM89 z I) (k + i + (2)*b + (2)*j)
       ((17280 * (1:E) * X * L * (nominal b j Y P 0) * (nominal b j Y P 2) + 8640 * (1:E) * X * L * (nominal b j Y P 1) ^ 2)) := by
   exact ((((((((s.num 17280).mul d.K).mul d.tilt).mul hI).mul (d.fst 0)).mul (d.fst 2)).change (b := k + i + (2)*b + (2)*j) (by push_cast; ring)).add ((((((s.num 8640).mul d.K).mul d.tilt).mul hI).mul ((d.fst 1).pow 2)).change (b := k + i + (2)*b + (2)*j) (by push_cast; ring)))
@@ -863,7 +863,7 @@ def layerSlowM90 (z : Jet F) (I : F) : F :=
     (103640 * z.K * (z.slowS I) * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I)) * (z.D^[2] (z.slowV I)) + 92976 * z.K * (z.slowS I) * (z.D^[0] z.slowL) * (z.D^[1] (z.slowV I)) ^ 2 + 31984 * z.K * (z.slowS I) * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)) * (z.D^[1] (z.slowV I)) + 464 * z.K * (z.slowS I) * (z.D^[2] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM90 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM90 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM90 z I) (k + i + (2)*b + j + (2)*c)
       ((103640 * (1:E) * X * (nominal b j Y P 0) * (nominal b c Y T 0) * (nominal b c Y T 2) + 92976 * (1:E) * X * (nominal b j Y P 0) * (nominal b c Y T 1) ^ 2 + 31984 * (1:E) * X * (nominal b j Y P 1) * (nominal b c Y T 0) * (nominal b c Y T 1) + 464 * (1:E) * X * (nominal b j Y P 2) * (nominal b c Y T 0) ^ 2)) := by
   exact ((((((((((s.num 103640).mul d.K).mul d.tilt).mul (d.fst 0)).mul (d.snd 0)).mul (d.snd 2)).change (b := k + i + (2)*b + j + (2)*c) (by push_cast; ring)).add ((((((s.num 92976).mul d.K).mul d.tilt).mul (d.fst 0)).mul ((d.snd 1).pow 2)).change (b := k + i + (2)*b + j + (2)*c) (by push_cast; ring))).add (((((((s.num 31984).mul d.K).mul d.tilt).mul (d.fst 1)).mul (d.snd 0)).mul (d.snd 1)).change (b := k + i + (2)*b + j + (2)*c) (by push_cast; ring))).add ((((((s.num 464).mul d.K).mul d.tilt).mul (d.fst 2)).mul ((d.snd 0).pow 2)).change (b := k + i + (2)*b + j + (2)*c) (by push_cast; ring)))
@@ -872,7 +872,7 @@ def layerSlowM91 (z : Jet F) (I : F) : F :=
     (1336 * z.K * (z.slowS I) * I * algebraMap ℝ F (z.c.e) * (z.D^[2] (z.slowV I)) + (-2328) * z.K * (z.slowS I) * I * (z.D^[2] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM91 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM91 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM91 z I) (k + i + (2)*b + c)
       ((1336 * (1:E) * X * L * s.real (z.c.e) * (nominal b c Y T 2) + (-2328) * (1:E) * X * L * (nominal b c Y T 2))) := by
   exact ((((((((s.num 1336).mul d.K).mul d.tilt).mul hI).mul (s.const (z.c.e))).mul (d.snd 2)).change (b := k + i + (2)*b + c) (by push_cast; ring)).add (((((((s.num 2328).neg).mul d.K).mul d.tilt).mul hI).mul (d.snd 2)).change (b := k + i + (2)*b + c) (by push_cast; ring)))
@@ -881,7 +881,7 @@ def layerSlowM92 (z : Jet F) (I : F) : F :=
     (80640 * z.K * (z.slowS I) * (z.D^[0] z.slowL) ^ 4 * (z.D^[1] (z.slowV I)) + 195840 * z.K * (z.slowS I) * (z.D^[0] z.slowL) ^ 3 * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM92 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM92 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM92 z I) (k + i + b + (4)*j + c)
       ((80640 * (1:E) * X * (nominal b j Y P 0) ^ 4 * (nominal b c Y T 1) + 195840 * (1:E) * X * (nominal b j Y P 0) ^ 3 * (nominal b j Y P 1) * (nominal b c Y T 0))) := by
   exact (((((((s.num 80640).mul d.K).mul d.tilt).mul ((d.fst 0).pow 4)).mul (d.snd 1)).change (b := k + i + b + (4)*j + c) (by push_cast; ring)).add (((((((s.num 195840).mul d.K).mul d.tilt).mul ((d.fst 0).pow 3)).mul (d.fst 1)).mul (d.snd 0)).change (b := k + i + b + (4)*j + c) (by push_cast; ring)))
@@ -890,7 +890,7 @@ def layerSlowM93 (z : Jet F) (I : F) : F :=
     28800 * z.K * (z.slowS I) * I * (z.D^[0] z.slowL) ^ 2 * (z.D^[1] z.slowL)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM93 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM93 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM93 z I) (k + i + b + (3)*j)
       (28800 * (1:E) * X * L * (nominal b j Y P 0) ^ 2 * (nominal b j Y P 1)) := by
   exact (((((((s.num 28800).mul d.K).mul d.tilt).mul hI).mul ((d.fst 0).pow 2)).mul (d.fst 1)).change (b := k + i + b + (3)*j) (by push_cast; ring))
@@ -899,7 +899,7 @@ def layerSlowM94 (z : Jet F) (I : F) : F :=
     (124768 * z.K * (z.slowS I) * (z.D^[0] z.slowL) ^ 2 * (z.D^[0] (z.slowV I)) * (z.D^[1] (z.slowV I)) + (-10960) * z.K * (z.slowS I) * (z.D^[0] z.slowL) * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM94 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM94 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM94 z I) (k + i + b + (2)*j + (2)*c)
       ((124768 * (1:E) * X * (nominal b j Y P 0) ^ 2 * (nominal b c Y T 0) * (nominal b c Y T 1) + (-10960) * (1:E) * X * (nominal b j Y P 0) * (nominal b j Y P 1) * (nominal b c Y T 0) ^ 2)) := by
   exact ((((((((s.num 124768).mul d.K).mul d.tilt).mul ((d.fst 0).pow 2)).mul (d.snd 0)).mul (d.snd 1)).change (b := k + i + b + (2)*j + (2)*c) (by push_cast; ring)).add ((((((((s.num 10960).neg).mul d.K).mul d.tilt).mul (d.fst 0)).mul (d.fst 1)).mul ((d.snd 0).pow 2)).change (b := k + i + b + (2)*j + (2)*c) (by push_cast; ring)))
@@ -908,7 +908,7 @@ def layerSlowM95 (z : Jet F) (I : F) : F :=
     (14668 * z.K * (z.slowS I) * I * algebraMap ℝ F (z.c.e) * (z.D^[0] z.slowL) * (z.D^[1] (z.slowV I)) + 5740 * z.K * (z.slowS I) * I * algebraMap ℝ F (z.c.e) * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)) + (-32568) * z.K * (z.slowS I) * I * (z.D^[0] z.slowL) * (z.D^[1] (z.slowV I)) + (-16856) * z.K * (z.slowS I) * I * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM95 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM95 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM95 z I) (k + i + b + j + c)
       ((14668 * (1:E) * X * L * s.real (z.c.e) * (nominal b j Y P 0) * (nominal b c Y T 1) + 5740 * (1:E) * X * L * s.real (z.c.e) * (nominal b j Y P 1) * (nominal b c Y T 0) + (-32568) * (1:E) * X * L * (nominal b j Y P 0) * (nominal b c Y T 1) + (-16856) * (1:E) * X * L * (nominal b j Y P 1) * (nominal b c Y T 0))) := by
   exact (((((((((((s.num 14668).mul d.K).mul d.tilt).mul hI).mul (s.const (z.c.e))).mul (d.fst 0)).mul (d.snd 1)).change (b := k + i + b + j + c) (by push_cast; ring)).add ((((((((s.num 5740).mul d.K).mul d.tilt).mul hI).mul (s.const (z.c.e))).mul (d.fst 1)).mul (d.snd 0)).change (b := k + i + b + j + c) (by push_cast; ring))).add ((((((((s.num 32568).neg).mul d.K).mul d.tilt).mul hI).mul (d.fst 0)).mul (d.snd 1)).change (b := k + i + b + j + c) (by push_cast; ring))).add ((((((((s.num 16856).neg).mul d.K).mul d.tilt).mul hI).mul (d.fst 1)).mul (d.snd 0)).change (b := k + i + b + j + c) (by push_cast; ring)))
@@ -917,7 +917,7 @@ def layerSlowM96 (z : Jet F) (I : F) : F :=
     (-51848) * z.K * (z.slowS I) * (z.D^[0] (z.slowV I)) ^ 2 * (z.D^[1] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM96 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM96 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM96 z I) (k + i + b + (3)*c)
       ((-51848) * (1:E) * X * (nominal b c Y T 0) ^ 2 * (nominal b c Y T 1)) := by
   exact (((((((s.num 51848).neg).mul d.K).mul d.tilt).mul ((d.snd 0).pow 2)).mul (d.snd 1)).change (b := k + i + b + (3)*c) (by push_cast; ring))
@@ -926,7 +926,7 @@ def layerSlowM97 (z : Jet F) (I : F) : F :=
     648 * z.K * (z.slowS I) * algebraMap ℝ F (z.c.P) * (z.D^[1] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM97 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM97 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM97 z I) (k + i + b + c)
       (648 * (1:E) * X * s.real (z.c.P) * (nominal b c Y T 1)) := by
   exact ((((((s.num 648).mul d.K).mul d.tilt).mul (s.const (z.c.P))).mul (d.snd 1)).change (b := k + i + b + c) (by push_cast; ring))
@@ -935,7 +935,7 @@ def layerSlowM98 (z : Jet F) (I : F) : F :=
     (-82944) * z.K * (z.slowS I) * (z.D^[0] z.slowL) ^ 5 * (z.D^[0] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM98 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM98 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM98 z I) (k + i + (5)*j + c)
       ((-82944) * (1:E) * X * (nominal b j Y P 0) ^ 5 * (nominal b c Y T 0)) := by
   exact (((((((s.num 82944).neg).mul d.K).mul d.tilt).mul ((d.fst 0).pow 5)).mul (d.snd 0)).change (b := k + i + (5)*j + c) (by push_cast; ring))
@@ -944,7 +944,7 @@ def layerSlowM99 (z : Jet F) (I : F) : F :=
     (-20736) * z.K * (z.slowS I) * I * (z.D^[0] z.slowL) ^ 4
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM99 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM99 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM99 z I) (k + i + (4)*j)
       ((-20736) * (1:E) * X * L * (nominal b j Y P 0) ^ 4) := by
   exact (((((((s.num 20736).neg).mul d.K).mul d.tilt).mul hI).mul ((d.fst 0).pow 4)).change (b := k + i + (4)*j) (by push_cast; ring))
@@ -953,7 +953,7 @@ def layerSlowM100 (z : Jet F) (I : F) : F :=
     (-106272) * z.K * (z.slowS I) * (z.D^[0] z.slowL) ^ 3 * (z.D^[0] (z.slowV I)) ^ 2
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM100 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM100 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM100 z I) (k + i + (3)*j + (2)*c)
       ((-106272) * (1:E) * X * (nominal b j Y P 0) ^ 3 * (nominal b c Y T 0) ^ 2) := by
   exact (((((((s.num 106272).neg).mul d.K).mul d.tilt).mul ((d.fst 0).pow 3)).mul ((d.snd 0).pow 2)).change (b := k + i + (3)*j + (2)*c) (by push_cast; ring))
@@ -962,7 +962,7 @@ def layerSlowM101 (z : Jet F) (I : F) : F :=
     (23088 * z.K * (z.slowS I) * I * algebraMap ℝ F (z.c.e) * (z.D^[0] z.slowL) ^ 2 * (z.D^[0] (z.slowV I)) + (-83664) * z.K * (z.slowS I) * I * (z.D^[0] z.slowL) ^ 2 * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM101 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM101 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM101 z I) (k + i + (2)*j + c)
       ((23088 * (1:E) * X * L * s.real (z.c.e) * (nominal b j Y P 0) ^ 2 * (nominal b c Y T 0) + (-83664) * (1:E) * X * L * (nominal b j Y P 0) ^ 2 * (nominal b c Y T 0))) := by
   exact (((((((((s.num 23088).mul d.K).mul d.tilt).mul hI).mul (s.const (z.c.e))).mul ((d.fst 0).pow 2)).mul (d.snd 0)).change (b := k + i + (2)*j + c) (by push_cast; ring)).add ((((((((s.num 83664).neg).mul d.K).mul d.tilt).mul hI).mul ((d.fst 0).pow 2)).mul (d.snd 0)).change (b := k + i + (2)*j + c) (by push_cast; ring)))
@@ -971,7 +971,7 @@ def layerSlowM102 (z : Jet F) (I : F) : F :=
     (-11728) * z.K * (z.slowS I) * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I)) ^ 3
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM102 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM102 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM102 z I) (k + i + j + (3)*c)
       ((-11728) * (1:E) * X * (nominal b j Y P 0) * (nominal b c Y T 0) ^ 3) := by
   exact (((((((s.num 11728).neg).mul d.K).mul d.tilt).mul (d.fst 0)).mul ((d.snd 0).pow 3)).change (b := k + i + j + (3)*c) (by push_cast; ring))
@@ -980,7 +980,7 @@ def layerSlowM103 (z : Jet F) (I : F) : F :=
     1152 * z.K * (z.slowS I) * algebraMap ℝ F (z.c.P) * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM103 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM103 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM103 z I) (k + i + j + c)
       (1152 * (1:E) * X * s.real (z.c.P) * (nominal b j Y P 0) * (nominal b c Y T 0)) := by
   exact (((((((s.num 1152).mul d.K).mul d.tilt).mul (s.const (z.c.P))).mul (d.fst 0)).mul (d.snd 0)).change (b := k + i + j + c) (by push_cast; ring))
@@ -989,7 +989,7 @@ def layerSlowM104 (z : Jet F) (I : F) : F :=
     ((-156) * z.K * (z.slowS I) * algebraMap ℝ F (z.c.e) * (z.D^[0] z.slowL) + 648 * z.K * (z.slowS I) * (z.D^[0] z.slowL))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM104 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM104 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM104 z I) (k + i + j)
       (((-156) * (1:E) * X * s.real (z.c.e) * (nominal b j Y P 0) + 648 * (1:E) * X * (nominal b j Y P 0))) := by
   exact ((((((((s.num 156).neg).mul d.K).mul d.tilt).mul (s.const (z.c.e))).mul (d.fst 0)).change (b := k + i + j) (by push_cast; ring)).add (((((s.num 648).mul d.K).mul d.tilt).mul (d.fst 0)).change (b := k + i + j) (by push_cast; ring)))
@@ -998,7 +998,7 @@ def layerSlowM105 (z : Jet F) (I : F) : F :=
     ((-5510) * z.K * (z.slowS I) * I * algebraMap ℝ F (z.c.e) * (z.D^[0] (z.slowV I)) ^ 2 + 5980 * z.K * (z.slowS I) * I * (z.D^[0] (z.slowV I)) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM105 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM105 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM105 z I) (k + i + (2)*c)
       (((-5510) * (1:E) * X * L * s.real (z.c.e) * (nominal b c Y T 0) ^ 2 + 5980 * (1:E) * X * L * (nominal b c Y T 0) ^ 2)) := by
   exact (((((((((s.num 5510).neg).mul d.K).mul d.tilt).mul hI).mul (s.const (z.c.e))).mul ((d.snd 0).pow 2)).change (b := k + i + (2)*c) (by push_cast; ring)).add ((((((s.num 5980).mul d.K).mul d.tilt).mul hI).mul ((d.snd 0).pow 2)).change (b := k + i + (2)*c) (by push_cast; ring)))
@@ -1007,7 +1007,7 @@ def layerSlowM106 (z : Jet F) (I : F) : F :=
     2592 * z.K * (z.slowS I) * algebraMap ℝ F (z.c.higher 1 3) * (z.D^[0] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM106 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM106 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM106 z I) (k + i + c)
       (2592 * (1:E) * X * s.real (z.c.higher 1 3) * (nominal b c Y T 0)) := by
   exact ((((((s.num 2592).mul d.K).mul d.tilt).mul (s.const (z.c.higher 1 3))).mul (d.snd 0)).change (b := k + i + c) (by push_cast; ring))
@@ -1017,7 +1017,7 @@ def layerSlowM107 (z : Jet F) (I : F) : F :=
     ((-2880) * z.K * (z.D^[3] z.slowL) * (z.D^[2] (z.slowV I)) + (-1440) * z.K * (z.D^[4] z.slowL) * (z.D^[1] (z.slowV I)) + (-288) * z.K * (z.D^[5] z.slowL) * (z.D^[0] (z.slowV I))))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM107 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM107 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM107 z I) (k + (5)*b + j + c)
       ((((-288) * (1:E) * (nominal b j Y P 0) * (nominal b c Y T 5) + (-1440) * (1:E) * (nominal b j Y P 1) * (nominal b c Y T 4) + (-2880) * (1:E) * (nominal b j Y P 2) * (nominal b c Y T 3)) +
     ((-2880) * (1:E) * (nominal b j Y P 3) * (nominal b c Y T 2) + (-1440) * (1:E) * (nominal b j Y P 4) * (nominal b c Y T 1) + (-288) * (1:E) * (nominal b j Y P 5) * (nominal b c Y T 0)))) := by
@@ -1030,7 +1030,7 @@ def layerSlowM108 (z : Jet F) (I : F) : F :=
     ((-21600) * z.K * (z.D^[1] z.slowL) * (z.D^[2] z.slowL) * (z.D^[1] (z.slowV I)) + (-7200) * z.K * (z.D^[1] z.slowL) * (z.D^[3] z.slowL) * (z.D^[0] (z.slowV I)) + (-3456) * z.K * (z.D^[2] z.slowL) ^ 2 * (z.D^[0] (z.slowV I)))))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM108 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM108 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM108 z I) (k + (4)*b + (2)*j + c)
       ((((-2880) * (1:E) * (nominal b j Y P 0) ^ 2 * (nominal b c Y T 4) + (-16416) * (1:E) * (nominal b j Y P 0) * (nominal b j Y P 1) * (nominal b c Y T 3) + (-20736) * (1:E) * (nominal b j Y P 0) * (nominal b j Y P 2) * (nominal b c Y T 2) + (-13824) * (1:E) * (nominal b j Y P 0) * (nominal b j Y P 3) * (nominal b c Y T 1)) +
     (((-3456) * (1:E) * (nominal b j Y P 0) * (nominal b j Y P 4) * (nominal b c Y T 0) + (-14688) * (1:E) * (nominal b j Y P 1) ^ 2 * (nominal b c Y T 2)) +
@@ -1043,7 +1043,7 @@ def layerSlowM109 (z : Jet F) (I : F) : F :=
     (-144) * z.K * I * (z.D^[4] z.slowL)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM109 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM109 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM109 z I) (k + (4)*b + j)
       ((-144) * (1:E) * L * (nominal b j Y P 4)) := by
   exact ((((((s.num 144).neg).mul d.K).mul hI).mul (d.fst 4)).change (b := k + (4)*b + j) (by push_cast; ring))
@@ -1052,7 +1052,7 @@ def layerSlowM110 (z : Jet F) (I : F) : F :=
     ((-1656) * z.K * (z.D^[0] (z.slowV I)) * (z.D^[4] (z.slowV I)) + (-3888) * z.K * (z.D^[1] (z.slowV I)) * (z.D^[3] (z.slowV I)) + (-2520) * z.K * (z.D^[2] (z.slowV I)) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM110 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM110 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM110 z I) (k + (4)*b + (2)*c)
       (((-1656) * (1:E) * (nominal b c Y T 0) * (nominal b c Y T 4) + (-3888) * (1:E) * (nominal b c Y T 1) * (nominal b c Y T 3) + (-2520) * (1:E) * (nominal b c Y T 2) ^ 2)) := by
   exact ((((((((s.num 1656).neg).mul d.K).mul (d.snd 0)).mul (d.snd 4)).change (b := k + (4)*b + (2)*c) (by push_cast; ring)).add ((((((s.num 3888).neg).mul d.K).mul (d.snd 1)).mul (d.snd 3)).change (b := k + (4)*b + (2)*c) (by push_cast; ring))).add (((((s.num 2520).neg).mul d.K).mul ((d.snd 2).pow 2)).change (b := k + (4)*b + (2)*c) (by push_cast; ring)))
@@ -1062,7 +1062,7 @@ def layerSlowM111 (z : Jet F) (I : F) : F :=
     ((-8640) * z.K * (z.D^[0] z.slowL) ^ 2 * (z.D^[3] z.slowL) * (z.D^[0] (z.slowV I)) + (-57600) * z.K * (z.D^[0] z.slowL) * (z.D^[1] z.slowL) ^ 2 * (z.D^[1] (z.slowV I)) + (-42624) * z.K * (z.D^[0] z.slowL) * (z.D^[1] z.slowL) * (z.D^[2] z.slowL) * (z.D^[0] (z.slowV I)) + (-10368) * z.K * (z.D^[1] z.slowL) ^ 3 * (z.D^[0] (z.slowV I))))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM111 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM111 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM111 z I) (k + (3)*b + (3)*j + c)
       ((((-4032) * (1:E) * (nominal b j Y P 0) ^ 3 * (nominal b c Y T 3) + (-35712) * (1:E) * (nominal b j Y P 0) ^ 2 * (nominal b j Y P 1) * (nominal b c Y T 2) + (-25920) * (1:E) * (nominal b j Y P 0) ^ 2 * (nominal b j Y P 2) * (nominal b c Y T 1)) +
     ((-8640) * (1:E) * (nominal b j Y P 0) ^ 2 * (nominal b j Y P 3) * (nominal b c Y T 0) + (-57600) * (1:E) * (nominal b j Y P 0) * (nominal b j Y P 1) ^ 2 * (nominal b c Y T 1) + (-42624) * (1:E) * (nominal b j Y P 0) * (nominal b j Y P 1) * (nominal b j Y P 2) * (nominal b c Y T 0) + (-10368) * (1:E) * (nominal b j Y P 1) ^ 3 * (nominal b c Y T 0)))) := by
@@ -1073,7 +1073,7 @@ def layerSlowM112 (z : Jet F) (I : F) : F :=
     ((-1152) * z.K * I * (z.D^[0] z.slowL) * (z.D^[3] z.slowL) + (-1296) * z.K * I * (z.D^[1] z.slowL) * (z.D^[2] z.slowL))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM112 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM112 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM112 z I) (k + (3)*b + (2)*j)
       (((-1152) * (1:E) * L * (nominal b j Y P 0) * (nominal b j Y P 3) + (-1296) * (1:E) * L * (nominal b j Y P 1) * (nominal b j Y P 2))) := by
   exact ((((((((s.num 1152).neg).mul d.K).mul hI).mul (d.fst 0)).mul (d.fst 3)).change (b := k + (3)*b + (2)*j) (by push_cast; ring)).add (((((((s.num 1296).neg).mul d.K).mul hI).mul (d.fst 1)).mul (d.fst 2)).change (b := k + (3)*b + (2)*j) (by push_cast; ring)))
@@ -1083,7 +1083,7 @@ def layerSlowM113 (z : Jet F) (I : F) : F :=
     ((-744) * z.K * (z.D^[1] z.slowL) * (z.D^[1] (z.slowV I)) ^ 2 + 3120 * z.K * (z.D^[2] z.slowL) * (z.D^[0] (z.slowV I)) * (z.D^[1] (z.slowV I)) + 144 * z.K * (z.D^[3] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM113 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM113 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM113 z I) (k + (3)*b + j + (2)*c)
       ((((-10080) * (1:E) * (nominal b j Y P 0) * (nominal b c Y T 0) * (nominal b c Y T 3) + (-15168) * (1:E) * (nominal b j Y P 0) * (nominal b c Y T 1) * (nominal b c Y T 2) + (-7848) * (1:E) * (nominal b j Y P 1) * (nominal b c Y T 0) * (nominal b c Y T 2)) +
     ((-744) * (1:E) * (nominal b j Y P 1) * (nominal b c Y T 1) ^ 2 + 3120 * (1:E) * (nominal b j Y P 2) * (nominal b c Y T 0) * (nominal b c Y T 1) + 144 * (1:E) * (nominal b j Y P 3) * (nominal b c Y T 0) ^ 2))) := by
@@ -1094,7 +1094,7 @@ def layerSlowM114 (z : Jet F) (I : F) : F :=
     ((-144) * z.K * I * algebraMap ℝ F (z.c.e) * (z.D^[3] (z.slowV I)) + 288 * z.K * I * (z.D^[3] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM114 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM114 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM114 z I) (k + (3)*b + c)
       (((-144) * (1:E) * L * s.real (z.c.e) * (nominal b c Y T 3) + 288 * (1:E) * L * (nominal b c Y T 3))) := by
   exact ((((((((s.num 144).neg).mul d.K).mul hI).mul (s.const (z.c.e))).mul (d.snd 3)).change (b := k + (3)*b + c) (by push_cast; ring)).add (((((s.num 288).mul d.K).mul hI).mul (d.snd 3)).change (b := k + (3)*b + c) (by push_cast; ring)))
@@ -1103,7 +1103,7 @@ def layerSlowM115 (z : Jet F) (I : F) : F :=
     (14976 * z.K * (z.D^[0] z.slowL) ^ 4 * (z.D^[2] (z.slowV I)) + 23040 * z.K * (z.D^[0] z.slowL) ^ 3 * (z.D^[1] z.slowL) * (z.D^[1] (z.slowV I)) + 16128 * z.K * (z.D^[0] z.slowL) ^ 3 * (z.D^[2] z.slowL) * (z.D^[0] (z.slowV I)) + (-16128) * z.K * (z.D^[0] z.slowL) ^ 2 * (z.D^[1] z.slowL) ^ 2 * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM115 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM115 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM115 z I) (k + (2)*b + (4)*j + c)
       ((14976 * (1:E) * (nominal b j Y P 0) ^ 4 * (nominal b c Y T 2) + 23040 * (1:E) * (nominal b j Y P 0) ^ 3 * (nominal b j Y P 1) * (nominal b c Y T 1) + 16128 * (1:E) * (nominal b j Y P 0) ^ 3 * (nominal b j Y P 2) * (nominal b c Y T 0) + (-16128) * (1:E) * (nominal b j Y P 0) ^ 2 * (nominal b j Y P 1) ^ 2 * (nominal b c Y T 0))) := by
   exact ((((((((s.num 14976).mul d.K).mul ((d.fst 0).pow 4)).mul (d.snd 2)).change (b := k + (2)*b + (4)*j + c) (by push_cast; ring)).add ((((((s.num 23040).mul d.K).mul ((d.fst 0).pow 3)).mul (d.fst 1)).mul (d.snd 1)).change (b := k + (2)*b + (4)*j + c) (by push_cast; ring))).add ((((((s.num 16128).mul d.K).mul ((d.fst 0).pow 3)).mul (d.fst 2)).mul (d.snd 0)).change (b := k + (2)*b + (4)*j + c) (by push_cast; ring))).add (((((((s.num 16128).neg).mul d.K).mul ((d.fst 0).pow 2)).mul ((d.fst 1).pow 2)).mul (d.snd 0)).change (b := k + (2)*b + (4)*j + c) (by push_cast; ring)))
@@ -1112,7 +1112,7 @@ def layerSlowM116 (z : Jet F) (I : F) : F :=
     (288 * z.K * I * (z.D^[0] z.slowL) ^ 2 * (z.D^[2] z.slowL) + (-2304) * z.K * I * (z.D^[0] z.slowL) * (z.D^[1] z.slowL) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM116 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM116 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM116 z I) (k + (2)*b + (3)*j)
       ((288 * (1:E) * L * (nominal b j Y P 0) ^ 2 * (nominal b j Y P 2) + (-2304) * (1:E) * L * (nominal b j Y P 0) * (nominal b j Y P 1) ^ 2)) := by
   exact (((((((s.num 288).mul d.K).mul hI).mul ((d.fst 0).pow 2)).mul (d.fst 2)).change (b := k + (2)*b + (3)*j) (by push_cast; ring)).add (((((((s.num 2304).neg).mul d.K).mul hI).mul (d.fst 0)).mul ((d.fst 1).pow 2)).change (b := k + (2)*b + (3)*j) (by push_cast; ring)))
@@ -1122,7 +1122,7 @@ def layerSlowM117 (z : Jet F) (I : F) : F :=
     (23568 * z.K * (z.D^[0] z.slowL) * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)) * (z.D^[1] (z.slowV I)) + 5472 * z.K * (z.D^[0] z.slowL) * (z.D^[2] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2 + 10656 * z.K * (z.D^[1] z.slowL) ^ 2 * (z.D^[0] (z.slowV I)) ^ 2))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM117 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM117 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM117 z I) (k + (2)*b + (2)*j + (2)*c)
       (((9936 * (1:E) * (nominal b j Y P 0) ^ 2 * (nominal b c Y T 0) * (nominal b c Y T 2) + 21648 * (1:E) * (nominal b j Y P 0) ^ 2 * (nominal b c Y T 1) ^ 2) +
     (23568 * (1:E) * (nominal b j Y P 0) * (nominal b j Y P 1) * (nominal b c Y T 0) * (nominal b c Y T 1) + 5472 * (1:E) * (nominal b j Y P 0) * (nominal b j Y P 2) * (nominal b c Y T 0) ^ 2 + 10656 * (1:E) * (nominal b j Y P 1) ^ 2 * (nominal b c Y T 0) ^ 2))) := by
@@ -1134,7 +1134,7 @@ def layerSlowM118 (z : Jet F) (I : F) : F :=
     (3000 * z.K * I * (z.D^[0] z.slowL) * (z.D^[2] (z.slowV I)) + 4824 * z.K * I * (z.D^[1] z.slowL) * (z.D^[1] (z.slowV I)) + 1344 * z.K * I * (z.D^[2] z.slowL) * (z.D^[0] (z.slowV I))))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM118 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM118 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM118 z I) (k + (2)*b + j + c)
       ((((-1400) * (1:E) * L * s.real (z.c.e) * (nominal b j Y P 0) * (nominal b c Y T 2) + (-1792) * (1:E) * L * s.real (z.c.e) * (nominal b j Y P 1) * (nominal b c Y T 1) + (-248) * (1:E) * L * s.real (z.c.e) * (nominal b j Y P 2) * (nominal b c Y T 0)) +
     (3000 * (1:E) * L * (nominal b j Y P 0) * (nominal b c Y T 2) + 4824 * (1:E) * L * (nominal b j Y P 1) * (nominal b c Y T 1) + 1344 * (1:E) * L * (nominal b j Y P 2) * (nominal b c Y T 0)))) := by
@@ -1145,7 +1145,7 @@ def layerSlowM119 (z : Jet F) (I : F) : F :=
     (3312 * z.K * (z.D^[0] (z.slowV I)) ^ 2 * (z.D^[2] (z.slowV I)) + 9948 * z.K * (z.D^[0] (z.slowV I)) * (z.D^[1] (z.slowV I)) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM119 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM119 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM119 z I) (k + (2)*b + (3)*c)
       ((3312 * (1:E) * (nominal b c Y T 0) ^ 2 * (nominal b c Y T 2) + 9948 * (1:E) * (nominal b c Y T 0) * (nominal b c Y T 1) ^ 2)) := by
   exact ((((((s.num 3312).mul d.K).mul ((d.snd 0).pow 2)).mul (d.snd 2)).change (b := k + (2)*b + (3)*c) (by push_cast; ring)).add (((((s.num 9948).mul d.K).mul (d.snd 0)).mul ((d.snd 1).pow 2)).change (b := k + (2)*b + (3)*c) (by push_cast; ring)))
@@ -1154,7 +1154,7 @@ def layerSlowM120 (z : Jet F) (I : F) : F :=
     (-144) * z.K * algebraMap ℝ F (z.c.P) * (z.D^[2] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM120 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM120 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM120 z I) (k + (2)*b + c)
       ((-144) * (1:E) * s.real (z.c.P) * (nominal b c Y T 2)) := by
   exact ((((((s.num 144).neg).mul d.K).mul (s.const (z.c.P))).mul (d.snd 2)).change (b := k + (2)*b + c) (by push_cast; ring))
@@ -1163,7 +1163,7 @@ def layerSlowM121 (z : Jet F) (I : F) : F :=
     (27648 * z.K * (z.D^[0] z.slowL) ^ 5 * (z.D^[1] (z.slowV I)) + 55296 * z.K * (z.D^[0] z.slowL) ^ 4 * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM121 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM121 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM121 z I) (k + b + (5)*j + c)
       ((27648 * (1:E) * (nominal b j Y P 0) ^ 5 * (nominal b c Y T 1) + 55296 * (1:E) * (nominal b j Y P 0) ^ 4 * (nominal b j Y P 1) * (nominal b c Y T 0))) := by
   exact ((((((s.num 27648).mul d.K).mul ((d.fst 0).pow 5)).mul (d.snd 1)).change (b := k + b + (5)*j + c) (by push_cast; ring)).add ((((((s.num 55296).mul d.K).mul ((d.fst 0).pow 4)).mul (d.fst 1)).mul (d.snd 0)).change (b := k + b + (5)*j + c) (by push_cast; ring)))
@@ -1172,7 +1172,7 @@ def layerSlowM122 (z : Jet F) (I : F) : F :=
     6912 * z.K * I * (z.D^[0] z.slowL) ^ 3 * (z.D^[1] z.slowL)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM122 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM122 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM122 z I) (k + b + (4)*j)
       (6912 * (1:E) * L * (nominal b j Y P 0) ^ 3 * (nominal b j Y P 1)) := by
   exact ((((((s.num 6912).mul d.K).mul hI).mul ((d.fst 0).pow 3)).mul (d.fst 1)).change (b := k + b + (4)*j) (by push_cast; ring))
@@ -1181,7 +1181,7 @@ def layerSlowM123 (z : Jet F) (I : F) : F :=
     (93024 * z.K * (z.D^[0] z.slowL) ^ 3 * (z.D^[0] (z.slowV I)) * (z.D^[1] (z.slowV I)) + 47232 * z.K * (z.D^[0] z.slowL) ^ 2 * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM123 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM123 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM123 z I) (k + b + (3)*j + (2)*c)
       ((93024 * (1:E) * (nominal b j Y P 0) ^ 3 * (nominal b c Y T 0) * (nominal b c Y T 1) + 47232 * (1:E) * (nominal b j Y P 0) ^ 2 * (nominal b j Y P 1) * (nominal b c Y T 0) ^ 2)) := by
   exact (((((((s.num 93024).mul d.K).mul ((d.fst 0).pow 3)).mul (d.snd 0)).mul (d.snd 1)).change (b := k + b + (3)*j + (2)*c) (by push_cast; ring)).add ((((((s.num 47232).mul d.K).mul ((d.fst 0).pow 2)).mul (d.fst 1)).mul ((d.snd 0).pow 2)).change (b := k + b + (3)*j + (2)*c) (by push_cast; ring)))
@@ -1190,7 +1190,7 @@ def layerSlowM124 (z : Jet F) (I : F) : F :=
     ((-208) * z.K * I * algebraMap ℝ F (z.c.e) * (z.D^[0] z.slowL) ^ 2 * (z.D^[1] (z.slowV I)) + (-3296) * z.K * I * algebraMap ℝ F (z.c.e) * (z.D^[0] z.slowL) * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)) + 2544 * z.K * I * (z.D^[0] z.slowL) ^ 2 * (z.D^[1] (z.slowV I)) + 9264 * z.K * I * (z.D^[0] z.slowL) * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM124 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM124 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM124 z I) (k + b + (2)*j + c)
       (((-208) * (1:E) * L * s.real (z.c.e) * (nominal b j Y P 0) ^ 2 * (nominal b c Y T 1) + (-3296) * (1:E) * L * s.real (z.c.e) * (nominal b j Y P 0) * (nominal b j Y P 1) * (nominal b c Y T 0) + 2544 * (1:E) * L * (nominal b j Y P 0) ^ 2 * (nominal b c Y T 1) + 9264 * (1:E) * L * (nominal b j Y P 0) * (nominal b j Y P 1) * (nominal b c Y T 0))) := by
   exact (((((((((((s.num 208).neg).mul d.K).mul hI).mul (s.const (z.c.e))).mul ((d.fst 0).pow 2)).mul (d.snd 1)).change (b := k + b + (2)*j + c) (by push_cast; ring)).add (((((((((s.num 3296).neg).mul d.K).mul hI).mul (s.const (z.c.e))).mul (d.fst 0)).mul (d.fst 1)).mul (d.snd 0)).change (b := k + b + (2)*j + c) (by push_cast; ring))).add ((((((s.num 2544).mul d.K).mul hI).mul ((d.fst 0).pow 2)).mul (d.snd 1)).change (b := k + b + (2)*j + c) (by push_cast; ring))).add (((((((s.num 9264).mul d.K).mul hI).mul (d.fst 0)).mul (d.fst 1)).mul (d.snd 0)).change (b := k + b + (2)*j + c) (by push_cast; ring)))
@@ -1199,7 +1199,7 @@ def layerSlowM125 (z : Jet F) (I : F) : F :=
     ((-25392) * z.K * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2 * (z.D^[1] (z.slowV I)) + 2016 * z.K * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)) ^ 3)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM125 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM125 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM125 z I) (k + b + j + (3)*c)
       (((-25392) * (1:E) * (nominal b j Y P 0) * (nominal b c Y T 0) ^ 2 * (nominal b c Y T 1) + 2016 * (1:E) * (nominal b j Y P 1) * (nominal b c Y T 0) ^ 3)) := by
   exact ((((((((s.num 25392).neg).mul d.K).mul (d.fst 0)).mul ((d.snd 0).pow 2)).mul (d.snd 1)).change (b := k + b + j + (3)*c) (by push_cast; ring)).add (((((s.num 2016).mul d.K).mul (d.fst 1)).mul ((d.snd 0).pow 3)).change (b := k + b + j + (3)*c) (by push_cast; ring)))
@@ -1208,7 +1208,7 @@ def layerSlowM126 (z : Jet F) (I : F) : F :=
     ((-288) * z.K * algebraMap ℝ F (z.c.P) * (z.D^[0] z.slowL) * (z.D^[1] (z.slowV I)) + (-288) * z.K * algebraMap ℝ F (z.c.P) * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM126 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM126 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM126 z I) (k + b + j + c)
       (((-288) * (1:E) * s.real (z.c.P) * (nominal b j Y P 0) * (nominal b c Y T 1) + (-288) * (1:E) * s.real (z.c.P) * (nominal b j Y P 1) * (nominal b c Y T 0))) := by
   exact ((((((((s.num 288).neg).mul d.K).mul (s.const (z.c.P))).mul (d.fst 0)).mul (d.snd 1)).change (b := k + b + j + c) (by push_cast; ring)).add (((((((s.num 288).neg).mul d.K).mul (s.const (z.c.P))).mul (d.fst 1)).mul (d.snd 0)).change (b := k + b + j + c) (by push_cast; ring)))
@@ -1217,7 +1217,7 @@ def layerSlowM127 (z : Jet F) (I : F) : F :=
     (124 * z.K * algebraMap ℝ F (z.c.e) * (z.D^[1] z.slowL) + (-24) * z.K * (z.D^[1] z.slowL))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM127 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM127 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM127 z I) (k + b + j)
       ((124 * (1:E) * s.real (z.c.e) * (nominal b j Y P 1) + (-24) * (1:E) * (nominal b j Y P 1))) := by
   exact ((((((s.num 124).mul d.K).mul (s.const (z.c.e))).mul (d.fst 1)).change (b := k + b + j) (by push_cast; ring)).add (((((s.num 24).neg).mul d.K).mul (d.fst 1)).change (b := k + b + j) (by push_cast; ring)))
@@ -1226,7 +1226,7 @@ def layerSlowM128 (z : Jet F) (I : F) : F :=
     (218 * z.K * I * algebraMap ℝ F (z.c.e) * (z.D^[0] (z.slowV I)) * (z.D^[1] (z.slowV I)) + 432 * z.K * I * (z.D^[0] (z.slowV I)) * (z.D^[1] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM128 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM128 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM128 z I) (k + b + (2)*c)
       ((218 * (1:E) * L * s.real (z.c.e) * (nominal b c Y T 0) * (nominal b c Y T 1) + 432 * (1:E) * L * (nominal b c Y T 0) * (nominal b c Y T 1))) := by
   exact ((((((((s.num 218).mul d.K).mul hI).mul (s.const (z.c.e))).mul (d.snd 0)).mul (d.snd 1)).change (b := k + b + (2)*c) (by push_cast; ring)).add ((((((s.num 432).mul d.K).mul hI).mul (d.snd 0)).mul (d.snd 1)).change (b := k + b + (2)*c) (by push_cast; ring)))
@@ -1235,7 +1235,7 @@ def layerSlowM129 (z : Jet F) (I : F) : F :=
     14976 * z.K * (z.D^[0] z.slowL) ^ 4 * (z.D^[0] (z.slowV I)) ^ 2
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM129 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM129 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM129 z I) (k + (4)*j + (2)*c)
       (14976 * (1:E) * (nominal b j Y P 0) ^ 4 * (nominal b c Y T 0) ^ 2) := by
   exact (((((s.num 14976).mul d.K).mul ((d.fst 0).pow 4)).mul ((d.snd 0).pow 2)).change (b := k + (4)*j + (2)*c) (by push_cast; ring))
@@ -1244,7 +1244,7 @@ def layerSlowM130 (z : Jet F) (I : F) : F :=
     (6912 * z.K * I * algebraMap ℝ F (z.c.e) * (z.D^[0] z.slowL) ^ 3 * (z.D^[0] (z.slowV I)) + (-21600) * z.K * I * (z.D^[0] z.slowL) ^ 3 * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM130 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM130 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM130 z I) (k + (3)*j + c)
       ((6912 * (1:E) * L * s.real (z.c.e) * (nominal b j Y P 0) ^ 3 * (nominal b c Y T 0) + (-21600) * (1:E) * L * (nominal b j Y P 0) ^ 3 * (nominal b c Y T 0))) := by
   exact ((((((((s.num 6912).mul d.K).mul hI).mul (s.const (z.c.e))).mul ((d.fst 0).pow 3)).mul (d.snd 0)).change (b := k + (3)*j + c) (by push_cast; ring)).add (((((((s.num 21600).neg).mul d.K).mul hI).mul ((d.fst 0).pow 3)).mul (d.snd 0)).change (b := k + (3)*j + c) (by push_cast; ring)))
@@ -1253,7 +1253,7 @@ def layerSlowM131 (z : Jet F) (I : F) : F :=
     (-18144) * z.K * (z.D^[0] z.slowL) ^ 2 * (z.D^[0] (z.slowV I)) ^ 3
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM131 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM131 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM131 z I) (k + (2)*j + (3)*c)
       ((-18144) * (1:E) * (nominal b j Y P 0) ^ 2 * (nominal b c Y T 0) ^ 3) := by
   exact ((((((s.num 18144).neg).mul d.K).mul ((d.fst 0).pow 2)).mul ((d.snd 0).pow 3)).change (b := k + (2)*j + (3)*c) (by push_cast; ring))
@@ -1262,7 +1262,7 @@ def layerSlowM132 (z : Jet F) (I : F) : F :=
     432 * z.K * (z.D^[0] z.slowL) ^ 2
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM132 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM132 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM132 z I) (k + (2)*j)
       (432 * (1:E) * (nominal b j Y P 0) ^ 2) := by
   exact ((((s.num 432).mul d.K).mul ((d.fst 0).pow 2)).change (b := k + (2)*j) (by push_cast; ring))
@@ -1271,7 +1271,7 @@ def layerSlowM133 (z : Jet F) (I : F) : F :=
     ((-4760) * z.K * I * algebraMap ℝ F (z.c.e) * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2 + 11604 * z.K * I * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM133 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM133 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM133 z I) (k + j + (2)*c)
       (((-4760) * (1:E) * L * s.real (z.c.e) * (nominal b j Y P 0) * (nominal b c Y T 0) ^ 2 + 11604 * (1:E) * L * (nominal b j Y P 0) * (nominal b c Y T 0) ^ 2)) := by
   exact (((((((((s.num 4760).neg).mul d.K).mul hI).mul (s.const (z.c.e))).mul (d.fst 0)).mul ((d.snd 0).pow 2)).change (b := k + j + (2)*c) (by push_cast; ring)).add ((((((s.num 11604).mul d.K).mul hI).mul (d.fst 0)).mul ((d.snd 0).pow 2)).change (b := k + j + (2)*c) (by push_cast; ring)))
@@ -1280,7 +1280,7 @@ def layerSlowM134 (z : Jet F) (I : F) : F :=
     (-4896) * z.K * (z.D^[0] (z.slowV I)) ^ 4
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM134 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM134 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM134 z I) (k + (4)*c)
       ((-4896) * (1:E) * (nominal b c Y T 0) ^ 4) := by
   exact (((((s.num 4896).neg).mul d.K).mul ((d.snd 0).pow 4)).change (b := k + (4)*c) (by push_cast; ring))
@@ -1289,7 +1289,7 @@ def layerSlowM135 (z : Jet F) (I : F) : F :=
     (124 * z.K * algebraMap ℝ F (z.c.e) ^ 2 * (z.D^[0] (z.slowV I)) + (-776) * z.K * algebraMap ℝ F (z.c.e) * (z.D^[0] (z.slowV I)) + 864 * z.K * algebraMap ℝ F (z.c.higher 2 2) * (z.D^[0] (z.slowV I)) + 624 * z.K * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM135 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM135 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM135 z I) (k + c)
       ((124 * (1:E) * s.real (z.c.e) ^ 2 * (nominal b c Y T 0) + (-776) * (1:E) * s.real (z.c.e) * (nominal b c Y T 0) + 864 * (1:E) * s.real (z.c.higher 2 2) * (nominal b c Y T 0) + 624 * (1:E) * (nominal b c Y T 0))) := by
   exact ((((((((s.num 124).mul d.K).mul ((s.const (z.c.e)).pow 2)).mul (d.snd 0)).change (b := k + c) (by push_cast; ring)).add ((((((s.num 776).neg).mul d.K).mul (s.const (z.c.e))).mul (d.snd 0)).change (b := k + c) (by push_cast; ring))).add (((((s.num 864).mul d.K).mul (s.const (z.c.higher 2 2))).mul (d.snd 0)).change (b := k + c) (by push_cast; ring))).add ((((s.num 624).mul d.K).mul (d.snd 0)).change (b := k + c) (by push_cast; ring)))
@@ -1298,7 +1298,7 @@ def layerSlowM136 (z : Jet F) (I : F) : F :=
     864 * z.K * algebraMap ℝ F (z.c.higher 4 0)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM136 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM136 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM136 z I) (k)
       (864 * (1:E) * s.real (z.c.higher 4 0)) := by
   exact ((((s.num 864).mul d.K).mul (s.const (z.c.higher 4 0))).change (b := k) (by push_cast; ring))
@@ -1307,7 +1307,7 @@ def layerSlowM137 (z : Jet F) (I : F) : F :=
     (-52160) * (z.slowS I) ^ 5 * I * (z.D^[0] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM137 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM137 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM137 z I) ((5)*i + c)
       ((-52160) * X ^ 5 * L * (nominal b c Y T 0)) := by
   exact ((((((s.num 52160).neg).mul (d.tilt.pow 5)).mul hI).mul (d.snd 0)).change (b := (5)*i + c) (by push_cast; ring))
@@ -1316,7 +1316,7 @@ def layerSlowM138 (z : Jet F) (I : F) : F :=
     (-208) * (z.slowS I) ^ 4 * I * (z.D^[1] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM138 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM138 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM138 z I) ((4)*i + b + c)
       ((-208) * X ^ 4 * L * (nominal b c Y T 1)) := by
   exact ((((((s.num 208).neg).mul (d.tilt.pow 4)).mul hI).mul (d.snd 1)).change (b := (4)*i + b + c) (by push_cast; ring))
@@ -1325,7 +1325,7 @@ def layerSlowM139 (z : Jet F) (I : F) : F :=
     (-165472) * (z.slowS I) ^ 4 * I * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM139 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM139 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM139 z I) ((4)*i + j + c)
       ((-165472) * X ^ 4 * L * (nominal b j Y P 0) * (nominal b c Y T 0)) := by
   exact (((((((s.num 165472).neg).mul (d.tilt.pow 4)).mul hI).mul (d.fst 0)).mul (d.snd 0)).change (b := (4)*i + j + c) (by push_cast; ring))
@@ -1334,7 +1334,7 @@ def layerSlowM140 (z : Jet F) (I : F) : F :=
     ((-480) * (z.slowS I) ^ 4 * algebraMap ℝ F (z.c.e) + 5792 * (z.slowS I) ^ 4)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM140 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM140 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM140 z I) ((4)*i)
       (((-480) * X ^ 4 * s.real (z.c.e) + 5792 * X ^ 4)) := by
   exact ((((((s.num 480).neg).mul (d.tilt.pow 4)).mul (s.const (z.c.e))).change (b := (4)*i) (by push_cast; ring)).add (((s.num 5792).mul (d.tilt.pow 4)).change (b := (4)*i) (by push_cast; ring)))
@@ -1343,7 +1343,7 @@ def layerSlowM141 (z : Jet F) (I : F) : F :=
     (-18128) * (z.slowS I) ^ 3 * I * (z.D^[2] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM141 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM141 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM141 z I) ((3)*i + (2)*b + c)
       ((-18128) * X ^ 3 * L * (nominal b c Y T 2)) := by
   exact ((((((s.num 18128).neg).mul (d.tilt.pow 3)).mul hI).mul (d.snd 2)).change (b := (3)*i + (2)*b + c) (by push_cast; ring))
@@ -1352,7 +1352,7 @@ def layerSlowM142 (z : Jet F) (I : F) : F :=
     (928 * (z.slowS I) ^ 3 * I * (z.D^[0] z.slowL) * (z.D^[1] (z.slowV I)) + (-23072) * (z.slowS I) ^ 3 * I * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM142 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM142 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM142 z I) ((3)*i + b + j + c)
       ((928 * X ^ 3 * L * (nominal b j Y P 0) * (nominal b c Y T 1) + (-23072) * X ^ 3 * L * (nominal b j Y P 1) * (nominal b c Y T 0))) := by
   exact (((((((s.num 928).mul (d.tilt.pow 3)).mul hI).mul (d.fst 0)).mul (d.snd 1)).change (b := (3)*i + b + j + c) (by push_cast; ring)).add (((((((s.num 23072).neg).mul (d.tilt.pow 3)).mul hI).mul (d.fst 1)).mul (d.snd 0)).change (b := (3)*i + b + j + c) (by push_cast; ring)))
@@ -1361,7 +1361,7 @@ def layerSlowM143 (z : Jet F) (I : F) : F :=
     (-186880) * (z.slowS I) ^ 3 * I * (z.D^[0] z.slowL) ^ 2 * (z.D^[0] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM143 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM143 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM143 z I) ((3)*i + (2)*j + c)
       ((-186880) * X ^ 3 * L * (nominal b j Y P 0) ^ 2 * (nominal b c Y T 0)) := by
   exact (((((((s.num 186880).neg).mul (d.tilt.pow 3)).mul hI).mul ((d.fst 0).pow 2)).mul (d.snd 0)).change (b := (3)*i + (2)*j + c) (by push_cast; ring))
@@ -1370,7 +1370,7 @@ def layerSlowM144 (z : Jet F) (I : F) : F :=
     ((-4544) * (z.slowS I) ^ 3 * algebraMap ℝ F (z.c.e) * (z.D^[0] z.slowL) + 21568 * (z.slowS I) ^ 3 * (z.D^[0] z.slowL))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM144 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM144 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM144 z I) ((3)*i + j)
       (((-4544) * X ^ 3 * s.real (z.c.e) * (nominal b j Y P 0) + 21568 * X ^ 3 * (nominal b j Y P 0))) := by
   exact (((((((s.num 4544).neg).mul (d.tilt.pow 3)).mul (s.const (z.c.e))).mul (d.fst 0)).change (b := (3)*i + j) (by push_cast; ring)).add ((((s.num 21568).mul (d.tilt.pow 3)).mul (d.fst 0)).change (b := (3)*i + j) (by push_cast; ring)))
@@ -1379,7 +1379,7 @@ def layerSlowM145 (z : Jet F) (I : F) : F :=
     (-18912) * (z.slowS I) ^ 3 * I * (z.D^[0] (z.slowV I)) ^ 2
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM145 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM145 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM145 z I) ((3)*i + (2)*c)
       ((-18912) * X ^ 3 * L * (nominal b c Y T 0) ^ 2) := by
   exact ((((((s.num 18912).neg).mul (d.tilt.pow 3)).mul hI).mul ((d.snd 0).pow 2)).change (b := (3)*i + (2)*c) (by push_cast; ring))
@@ -1388,7 +1388,7 @@ def layerSlowM146 (z : Jet F) (I : F) : F :=
     (864 * (z.slowS I) ^ 3 * I * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) + 5728 * (z.slowS I) ^ 3 * I * algebraMap ℝ F (z.c.P) + (-10368) * (z.slowS I) ^ 3 * I * algebraMap ℝ F (z.c.higher 0 4))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM146 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM146 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM146 z I) ((3)*i)
       ((864 * X ^ 3 * L * s.real (z.c.P) * s.real (z.c.e) + 5728 * X ^ 3 * L * s.real (z.c.P) + (-10368) * X ^ 3 * L * s.real (z.c.higher 0 4))) := by
   exact ((((((((s.num 864).mul (d.tilt.pow 3)).mul hI).mul (s.const (z.c.P))).mul (s.const (z.c.e))).change (b := (3)*i) (by push_cast; ring)).add (((((s.num 5728).mul (d.tilt.pow 3)).mul hI).mul (s.const (z.c.P))).change (b := (3)*i) (by push_cast; ring))).add ((((((s.num 10368).neg).mul (d.tilt.pow 3)).mul hI).mul (s.const (z.c.higher 0 4))).change (b := (3)*i) (by push_cast; ring)))
@@ -1397,7 +1397,7 @@ def layerSlowM147 (z : Jet F) (I : F) : F :=
     (-5136) * (z.slowS I) ^ 2 * I * (z.D^[3] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM147 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM147 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM147 z I) ((2)*i + (3)*b + c)
       ((-5136) * X ^ 2 * L * (nominal b c Y T 3)) := by
   exact ((((((s.num 5136).neg).mul (d.tilt.pow 2)).mul hI).mul (d.snd 3)).change (b := (2)*i + (3)*b + c) (by push_cast; ring))
@@ -1406,7 +1406,7 @@ def layerSlowM148 (z : Jet F) (I : F) : F :=
     ((-57696) * (z.slowS I) ^ 2 * I * (z.D^[0] z.slowL) * (z.D^[2] (z.slowV I)) + (-10416) * (z.slowS I) ^ 2 * I * (z.D^[1] z.slowL) * (z.D^[1] (z.slowV I)) + (-6432) * (z.slowS I) ^ 2 * I * (z.D^[2] z.slowL) * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM148 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM148 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM148 z I) ((2)*i + (2)*b + j + c)
       (((-57696) * X ^ 2 * L * (nominal b j Y P 0) * (nominal b c Y T 2) + (-10416) * X ^ 2 * L * (nominal b j Y P 1) * (nominal b c Y T 1) + (-6432) * X ^ 2 * L * (nominal b j Y P 2) * (nominal b c Y T 0))) := by
   exact (((((((((s.num 57696).neg).mul (d.tilt.pow 2)).mul hI).mul (d.fst 0)).mul (d.snd 2)).change (b := (2)*i + (2)*b + j + c) (by push_cast; ring)).add (((((((s.num 10416).neg).mul (d.tilt.pow 2)).mul hI).mul (d.fst 1)).mul (d.snd 1)).change (b := (2)*i + (2)*b + j + c) (by push_cast; ring))).add (((((((s.num 6432).neg).mul (d.tilt.pow 2)).mul hI).mul (d.fst 2)).mul (d.snd 0)).change (b := (2)*i + (2)*b + j + c) (by push_cast; ring)))
@@ -1415,7 +1415,7 @@ def layerSlowM149 (z : Jet F) (I : F) : F :=
     ((-10848) * (z.slowS I) ^ 2 * I * (z.D^[0] z.slowL) ^ 2 * (z.D^[1] (z.slowV I)) + (-85920) * (z.slowS I) ^ 2 * I * (z.D^[0] z.slowL) * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM149 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM149 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM149 z I) ((2)*i + b + (2)*j + c)
       (((-10848) * X ^ 2 * L * (nominal b j Y P 0) ^ 2 * (nominal b c Y T 1) + (-85920) * X ^ 2 * L * (nominal b j Y P 0) * (nominal b j Y P 1) * (nominal b c Y T 0))) := by
   exact ((((((((s.num 10848).neg).mul (d.tilt.pow 2)).mul hI).mul ((d.fst 0).pow 2)).mul (d.snd 1)).change (b := (2)*i + b + (2)*j + c) (by push_cast; ring)).add ((((((((s.num 85920).neg).mul (d.tilt.pow 2)).mul hI).mul (d.fst 0)).mul (d.fst 1)).mul (d.snd 0)).change (b := (2)*i + b + (2)*j + c) (by push_cast; ring)))
@@ -1424,7 +1424,7 @@ def layerSlowM150 (z : Jet F) (I : F) : F :=
     (3216 * (z.slowS I) ^ 2 * algebraMap ℝ F (z.c.e) * (z.D^[1] z.slowL) + 1776 * (z.slowS I) ^ 2 * (z.D^[1] z.slowL))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM150 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM150 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM150 z I) ((2)*i + b + j)
       ((3216 * X ^ 2 * s.real (z.c.e) * (nominal b j Y P 1) + 1776 * X ^ 2 * (nominal b j Y P 1))) := by
   exact ((((((s.num 3216).mul (d.tilt.pow 2)).mul (s.const (z.c.e))).mul (d.fst 1)).change (b := (2)*i + b + j) (by push_cast; ring)).add ((((s.num 1776).mul (d.tilt.pow 2)).mul (d.fst 1)).change (b := (2)*i + b + j) (by push_cast; ring)))
@@ -1433,7 +1433,7 @@ def layerSlowM151 (z : Jet F) (I : F) : F :=
     3568 * (z.slowS I) ^ 2 * I * (z.D^[0] (z.slowV I)) * (z.D^[1] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM151 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM151 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM151 z I) ((2)*i + b + (2)*c)
       (3568 * X ^ 2 * L * (nominal b c Y T 0) * (nominal b c Y T 1)) := by
   exact ((((((s.num 3568).mul (d.tilt.pow 2)).mul hI).mul (d.snd 0)).mul (d.snd 1)).change (b := (2)*i + b + (2)*c) (by push_cast; ring))
@@ -1442,7 +1442,7 @@ def layerSlowM152 (z : Jet F) (I : F) : F :=
     (-124992) * (z.slowS I) ^ 2 * I * (z.D^[0] z.slowL) ^ 3 * (z.D^[0] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM152 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM152 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM152 z I) ((2)*i + (3)*j + c)
       ((-124992) * X ^ 2 * L * (nominal b j Y P 0) ^ 3 * (nominal b c Y T 0)) := by
   exact (((((((s.num 124992).neg).mul (d.tilt.pow 2)).mul hI).mul ((d.fst 0).pow 3)).mul (d.snd 0)).change (b := (2)*i + (3)*j + c) (by push_cast; ring))
@@ -1451,7 +1451,7 @@ def layerSlowM153 (z : Jet F) (I : F) : F :=
     ((-3168) * (z.slowS I) ^ 2 * algebraMap ℝ F (z.c.e) * (z.D^[0] z.slowL) ^ 2 + 29232 * (z.slowS I) ^ 2 * (z.D^[0] z.slowL) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM153 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM153 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM153 z I) ((2)*i + (2)*j)
       (((-3168) * X ^ 2 * s.real (z.c.e) * (nominal b j Y P 0) ^ 2 + 29232 * X ^ 2 * (nominal b j Y P 0) ^ 2)) := by
   exact (((((((s.num 3168).neg).mul (d.tilt.pow 2)).mul (s.const (z.c.e))).mul ((d.fst 0).pow 2)).change (b := (2)*i + (2)*j) (by push_cast; ring)).add ((((s.num 29232).mul (d.tilt.pow 2)).mul ((d.fst 0).pow 2)).change (b := (2)*i + (2)*j) (by push_cast; ring)))
@@ -1460,7 +1460,7 @@ def layerSlowM154 (z : Jet F) (I : F) : F :=
     (-115952) * (z.slowS I) ^ 2 * I * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM154 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM154 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM154 z I) ((2)*i + j + (2)*c)
       ((-115952) * X ^ 2 * L * (nominal b j Y P 0) * (nominal b c Y T 0) ^ 2) := by
   exact (((((((s.num 115952).neg).mul (d.tilt.pow 2)).mul hI).mul (d.fst 0)).mul ((d.snd 0).pow 2)).change (b := (2)*i + j + (2)*c) (by push_cast; ring))
@@ -1469,7 +1469,7 @@ def layerSlowM155 (z : Jet F) (I : F) : F :=
     (864 * (z.slowS I) ^ 2 * I * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) * (z.D^[0] z.slowL) + 12240 * (z.slowS I) ^ 2 * I * algebraMap ℝ F (z.c.P) * (z.D^[0] z.slowL) + (-10368) * (z.slowS I) ^ 2 * I * algebraMap ℝ F (z.c.higher 0 4) * (z.D^[0] z.slowL))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM155 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM155 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM155 z I) ((2)*i + j)
       ((864 * X ^ 2 * L * s.real (z.c.P) * s.real (z.c.e) * (nominal b j Y P 0) + 12240 * X ^ 2 * L * s.real (z.c.P) * (nominal b j Y P 0) + (-10368) * X ^ 2 * L * s.real (z.c.higher 0 4) * (nominal b j Y P 0))) := by
   exact (((((((((s.num 864).mul (d.tilt.pow 2)).mul hI).mul (s.const (z.c.P))).mul (s.const (z.c.e))).mul (d.fst 0)).change (b := (2)*i + j) (by push_cast; ring)).add ((((((s.num 12240).mul (d.tilt.pow 2)).mul hI).mul (s.const (z.c.P))).mul (d.fst 0)).change (b := (2)*i + j) (by push_cast; ring))).add (((((((s.num 10368).neg).mul (d.tilt.pow 2)).mul hI).mul (s.const (z.c.higher 0 4))).mul (d.fst 0)).change (b := (2)*i + j) (by push_cast; ring)))
@@ -1478,7 +1478,7 @@ def layerSlowM156 (z : Jet F) (I : F) : F :=
     ((-952) * (z.slowS I) ^ 2 * algebraMap ℝ F (z.c.e) * (z.D^[0] (z.slowV I)) + 8440 * (z.slowS I) ^ 2 * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM156 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM156 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM156 z I) ((2)*i + c)
       (((-952) * X ^ 2 * s.real (z.c.e) * (nominal b c Y T 0) + 8440 * X ^ 2 * (nominal b c Y T 0))) := by
   exact (((((((s.num 952).neg).mul (d.tilt.pow 2)).mul (s.const (z.c.e))).mul (d.snd 0)).change (b := (2)*i + c) (by push_cast; ring)).add ((((s.num 8440).mul (d.tilt.pow 2)).mul (d.snd 0)).change (b := (2)*i + c) (by push_cast; ring)))
@@ -1487,7 +1487,7 @@ def layerSlowM157 (z : Jet F) (I : F) : F :=
     ((-6480) * (z.slowS I) ^ 2 * I * algebraMap ℝ F (z.c.higher 1 3) + (-72) * (z.slowS I) ^ 2 * algebraMap ℝ F (z.c.P) ^ 2 + (-72) * (z.slowS I) ^ 2 * algebraMap ℝ F (z.c.P₁) + (-72) * (z.slowS I) ^ 2 * algebraMap ℝ F (z.c.A₁))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM157 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM157 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM157 z I) ((2)*i)
       (((-6480) * X ^ 2 * L * s.real (z.c.higher 1 3) + (-72) * X ^ 2 * s.real (z.c.P) ^ 2 + (-72) * X ^ 2 * s.real (z.c.P₁) + (-72) * X ^ 2 * s.real (z.c.A₁))) := by
   exact (((((((((s.num 6480).neg).mul (d.tilt.pow 2)).mul hI).mul (s.const (z.c.higher 1 3))).change (b := (2)*i) (by push_cast; ring)).add (((((s.num 72).neg).mul (d.tilt.pow 2)).mul ((s.const (z.c.P)).pow 2)).change (b := (2)*i) (by push_cast; ring))).add (((((s.num 72).neg).mul (d.tilt.pow 2)).mul (s.const (z.c.P₁))).change (b := (2)*i) (by push_cast; ring))).add (((((s.num 72).neg).mul (d.tilt.pow 2)).mul (s.const (z.c.A₁))).change (b := (2)*i) (by push_cast; ring)))
@@ -1496,7 +1496,7 @@ def layerSlowM158 (z : Jet F) (I : F) : F :=
     3600 * (z.slowS I) * I * (z.D^[4] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM158 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM158 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM158 z I) (i + (4)*b + c)
       (3600 * X * L * (nominal b c Y T 4)) := by
   exact (((((s.num 3600).mul d.tilt).mul hI).mul (d.snd 4)).change (b := i + (4)*b + c) (by push_cast; ring))
@@ -1505,7 +1505,7 @@ def layerSlowM159 (z : Jet F) (I : F) : F :=
     (10944 * (z.slowS I) * I * (z.D^[0] z.slowL) * (z.D^[3] (z.slowV I)) + (-4896) * (z.slowS I) * I * (z.D^[1] z.slowL) * (z.D^[2] (z.slowV I)) + (-2736) * (z.slowS I) * I * (z.D^[2] z.slowL) * (z.D^[1] (z.slowV I)) + 2592 * (z.slowS I) * I * (z.D^[3] z.slowL) * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM159 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM159 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM159 z I) (i + (3)*b + j + c)
       ((10944 * X * L * (nominal b j Y P 0) * (nominal b c Y T 3) + (-4896) * X * L * (nominal b j Y P 1) * (nominal b c Y T 2) + (-2736) * X * L * (nominal b j Y P 2) * (nominal b c Y T 1) + 2592 * X * L * (nominal b j Y P 3) * (nominal b c Y T 0))) := by
   exact (((((((((s.num 10944).mul d.tilt).mul hI).mul (d.fst 0)).mul (d.snd 3)).change (b := i + (3)*b + j + c) (by push_cast; ring)).add (((((((s.num 4896).neg).mul d.tilt).mul hI).mul (d.fst 1)).mul (d.snd 2)).change (b := i + (3)*b + j + c) (by push_cast; ring))).add (((((((s.num 2736).neg).mul d.tilt).mul hI).mul (d.fst 2)).mul (d.snd 1)).change (b := i + (3)*b + j + c) (by push_cast; ring))).add ((((((s.num 2592).mul d.tilt).mul hI).mul (d.fst 3)).mul (d.snd 0)).change (b := i + (3)*b + j + c) (by push_cast; ring)))
@@ -1514,7 +1514,7 @@ def layerSlowM160 (z : Jet F) (I : F) : F :=
     ((-45504) * (z.slowS I) * I * (z.D^[0] z.slowL) ^ 2 * (z.D^[2] (z.slowV I)) + (-26784) * (z.slowS I) * I * (z.D^[0] z.slowL) * (z.D^[1] z.slowL) * (z.D^[1] (z.slowV I)) + 7200 * (z.slowS I) * I * (z.D^[0] z.slowL) * (z.D^[2] z.slowL) * (z.D^[0] (z.slowV I)) + 16416 * (z.slowS I) * I * (z.D^[1] z.slowL) ^ 2 * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM160 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM160 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM160 z I) (i + (2)*b + (2)*j + c)
       (((-45504) * X * L * (nominal b j Y P 0) ^ 2 * (nominal b c Y T 2) + (-26784) * X * L * (nominal b j Y P 0) * (nominal b j Y P 1) * (nominal b c Y T 1) + 7200 * X * L * (nominal b j Y P 0) * (nominal b j Y P 2) * (nominal b c Y T 0) + 16416 * X * L * (nominal b j Y P 1) ^ 2 * (nominal b c Y T 0))) := by
   exact ((((((((((s.num 45504).neg).mul d.tilt).mul hI).mul ((d.fst 0).pow 2)).mul (d.snd 2)).change (b := i + (2)*b + (2)*j + c) (by push_cast; ring)).add ((((((((s.num 26784).neg).mul d.tilt).mul hI).mul (d.fst 0)).mul (d.fst 1)).mul (d.snd 1)).change (b := i + (2)*b + (2)*j + c) (by push_cast; ring))).add (((((((s.num 7200).mul d.tilt).mul hI).mul (d.fst 0)).mul (d.fst 2)).mul (d.snd 0)).change (b := i + (2)*b + (2)*j + c) (by push_cast; ring))).add ((((((s.num 16416).mul d.tilt).mul hI).mul ((d.fst 1).pow 2)).mul (d.snd 0)).change (b := i + (2)*b + (2)*j + c) (by push_cast; ring)))
@@ -1523,7 +1523,7 @@ def layerSlowM161 (z : Jet F) (I : F) : F :=
     (3744 * (z.slowS I) * algebraMap ℝ F (z.c.e) * (z.D^[2] z.slowL) + (-7056) * (z.slowS I) * (z.D^[2] z.slowL))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM161 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM161 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM161 z I) (i + (2)*b + j)
       ((3744 * X * s.real (z.c.e) * (nominal b j Y P 2) + (-7056) * X * (nominal b j Y P 2))) := by
   exact ((((((s.num 3744).mul d.tilt).mul (s.const (z.c.e))).mul (d.fst 2)).change (b := i + (2)*b + j) (by push_cast; ring)).add (((((s.num 7056).neg).mul d.tilt).mul (d.fst 2)).change (b := i + (2)*b + j) (by push_cast; ring)))
@@ -1532,7 +1532,7 @@ def layerSlowM162 (z : Jet F) (I : F) : F :=
     ((-22576) * (z.slowS I) * I * (z.D^[0] (z.slowV I)) * (z.D^[2] (z.slowV I)) + (-13920) * (z.slowS I) * I * (z.D^[1] (z.slowV I)) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM162 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM162 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM162 z I) (i + (2)*b + (2)*c)
       (((-22576) * X * L * (nominal b c Y T 0) * (nominal b c Y T 2) + (-13920) * X * L * (nominal b c Y T 1) ^ 2)) := by
   exact ((((((((s.num 22576).neg).mul d.tilt).mul hI).mul (d.snd 0)).mul (d.snd 2)).change (b := i + (2)*b + (2)*c) (by push_cast; ring)).add ((((((s.num 13920).neg).mul d.tilt).mul hI).mul ((d.snd 1).pow 2)).change (b := i + (2)*b + (2)*c) (by push_cast; ring)))
@@ -1541,7 +1541,7 @@ def layerSlowM163 (z : Jet F) (I : F) : F :=
     ((-17856) * (z.slowS I) * I * (z.D^[0] z.slowL) ^ 3 * (z.D^[1] (z.slowV I)) + (-17856) * (z.slowS I) * I * (z.D^[0] z.slowL) ^ 2 * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM163 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM163 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM163 z I) (i + b + (3)*j + c)
       (((-17856) * X * L * (nominal b j Y P 0) ^ 3 * (nominal b c Y T 1) + (-17856) * X * L * (nominal b j Y P 0) ^ 2 * (nominal b j Y P 1) * (nominal b c Y T 0))) := by
   exact ((((((((s.num 17856).neg).mul d.tilt).mul hI).mul ((d.fst 0).pow 3)).mul (d.snd 1)).change (b := i + b + (3)*j + c) (by push_cast; ring)).add ((((((((s.num 17856).neg).mul d.tilt).mul hI).mul ((d.fst 0).pow 2)).mul (d.fst 1)).mul (d.snd 0)).change (b := i + b + (3)*j + c) (by push_cast; ring)))
@@ -1550,7 +1550,7 @@ def layerSlowM164 (z : Jet F) (I : F) : F :=
     (22464 * (z.slowS I) * algebraMap ℝ F (z.c.e) * (z.D^[0] z.slowL) * (z.D^[1] z.slowL) + (-34416) * (z.slowS I) * (z.D^[0] z.slowL) * (z.D^[1] z.slowL))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM164 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM164 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM164 z I) (i + b + (2)*j)
       ((22464 * X * s.real (z.c.e) * (nominal b j Y P 0) * (nominal b j Y P 1) + (-34416) * X * (nominal b j Y P 0) * (nominal b j Y P 1))) := by
   exact (((((((s.num 22464).mul d.tilt).mul (s.const (z.c.e))).mul (d.fst 0)).mul (d.fst 1)).change (b := i + b + (2)*j) (by push_cast; ring)).add ((((((s.num 34416).neg).mul d.tilt).mul (d.fst 0)).mul (d.fst 1)).change (b := i + b + (2)*j) (by push_cast; ring)))
@@ -1559,7 +1559,7 @@ def layerSlowM165 (z : Jet F) (I : F) : F :=
     ((-25312) * (z.slowS I) * I * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I)) * (z.D^[1] (z.slowV I)) + 7424 * (z.slowS I) * I * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM165 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM165 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM165 z I) (i + b + j + (2)*c)
       (((-25312) * X * L * (nominal b j Y P 0) * (nominal b c Y T 0) * (nominal b c Y T 1) + 7424 * X * L * (nominal b j Y P 1) * (nominal b c Y T 0) ^ 2)) := by
   exact (((((((((s.num 25312).neg).mul d.tilt).mul hI).mul (d.fst 0)).mul (d.snd 0)).mul (d.snd 1)).change (b := i + b + j + (2)*c) (by push_cast; ring)).add ((((((s.num 7424).mul d.tilt).mul hI).mul (d.fst 1)).mul ((d.snd 0).pow 2)).change (b := i + b + j + (2)*c) (by push_cast; ring)))
@@ -1568,7 +1568,7 @@ def layerSlowM166 (z : Jet F) (I : F) : F :=
     (-3168) * (z.slowS I) * I * algebraMap ℝ F (z.c.P) * (z.D^[1] z.slowL)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM166 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM166 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM166 z I) (i + b + j)
       ((-3168) * X * L * s.real (z.c.P) * (nominal b j Y P 1)) := by
   exact (((((((s.num 3168).neg).mul d.tilt).mul hI).mul (s.const (z.c.P))).mul (d.fst 1)).change (b := i + b + j) (by push_cast; ring))
@@ -1577,7 +1577,7 @@ def layerSlowM167 (z : Jet F) (I : F) : F :=
     (796 * (z.slowS I) * algebraMap ℝ F (z.c.e) * (z.D^[1] (z.slowV I)) + 6072 * (z.slowS I) * (z.D^[1] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM167 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM167 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM167 z I) (i + b + c)
       ((796 * X * s.real (z.c.e) * (nominal b c Y T 1) + 6072 * X * (nominal b c Y T 1))) := by
   exact ((((((s.num 796).mul d.tilt).mul (s.const (z.c.e))).mul (d.snd 1)).change (b := i + b + c) (by push_cast; ring)).add ((((s.num 6072).mul d.tilt).mul (d.snd 1)).change (b := i + b + c) (by push_cast; ring)))
@@ -1586,7 +1586,7 @@ def layerSlowM168 (z : Jet F) (I : F) : F :=
     (-34560) * (z.slowS I) * I * (z.D^[0] z.slowL) ^ 4 * (z.D^[0] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM168 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM168 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM168 z I) (i + (4)*j + c)
       ((-34560) * X * L * (nominal b j Y P 0) ^ 4 * (nominal b c Y T 0)) := by
   exact (((((((s.num 34560).neg).mul d.tilt).mul hI).mul ((d.fst 0).pow 4)).mul (d.snd 0)).change (b := i + (4)*j + c) (by push_cast; ring))
@@ -1595,7 +1595,7 @@ def layerSlowM169 (z : Jet F) (I : F) : F :=
     (10368 * (z.slowS I) * algebraMap ℝ F (z.c.e) * (z.D^[0] z.slowL) ^ 3 + (-5472) * (z.slowS I) * (z.D^[0] z.slowL) ^ 3)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM169 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM169 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM169 z I) (i + (3)*j)
       ((10368 * X * s.real (z.c.e) * (nominal b j Y P 0) ^ 3 + (-5472) * X * (nominal b j Y P 0) ^ 3)) := by
   exact ((((((s.num 10368).mul d.tilt).mul (s.const (z.c.e))).mul ((d.fst 0).pow 3)).change (b := i + (3)*j) (by push_cast; ring)).add (((((s.num 5472).neg).mul d.tilt).mul ((d.fst 0).pow 3)).change (b := i + (3)*j) (by push_cast; ring)))
@@ -1604,7 +1604,7 @@ def layerSlowM170 (z : Jet F) (I : F) : F :=
     (-90272) * (z.slowS I) * I * (z.D^[0] z.slowL) ^ 2 * (z.D^[0] (z.slowV I)) ^ 2
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM170 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM170 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM170 z I) (i + (2)*j + (2)*c)
       ((-90272) * X * L * (nominal b j Y P 0) ^ 2 * (nominal b c Y T 0) ^ 2) := by
   exact (((((((s.num 90272).neg).mul d.tilt).mul hI).mul ((d.fst 0).pow 2)).mul ((d.snd 0).pow 2)).change (b := i + (2)*j + (2)*c) (by push_cast; ring))
@@ -1613,7 +1613,7 @@ def layerSlowM171 (z : Jet F) (I : F) : F :=
     (-576) * (z.slowS I) * I * algebraMap ℝ F (z.c.P) * (z.D^[0] z.slowL) ^ 2
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM171 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM171 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM171 z I) (i + (2)*j)
       ((-576) * X * L * s.real (z.c.P) * (nominal b j Y P 0) ^ 2) := by
   exact (((((((s.num 576).neg).mul d.tilt).mul hI).mul (s.const (z.c.P))).mul ((d.fst 0).pow 2)).change (b := i + (2)*j) (by push_cast; ring))
@@ -1622,7 +1622,7 @@ def layerSlowM172 (z : Jet F) (I : F) : F :=
     ((-6864) * (z.slowS I) * algebraMap ℝ F (z.c.e) * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I)) + 40496 * (z.slowS I) * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM172 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM172 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM172 z I) (i + j + c)
       (((-6864) * X * s.real (z.c.e) * (nominal b j Y P 0) * (nominal b c Y T 0) + 40496 * X * (nominal b j Y P 0) * (nominal b c Y T 0))) := by
   exact ((((((((s.num 6864).neg).mul d.tilt).mul (s.const (z.c.e))).mul (d.fst 0)).mul (d.snd 0)).change (b := i + j + c) (by push_cast; ring)).add (((((s.num 40496).mul d.tilt).mul (d.fst 0)).mul (d.snd 0)).change (b := i + j + c) (by push_cast; ring)))
@@ -1631,7 +1631,7 @@ def layerSlowM173 (z : Jet F) (I : F) : F :=
     ((-5184) * (z.slowS I) * I * algebraMap ℝ F (z.c.higher 1 3) * (z.D^[0] z.slowL) + (-72) * (z.slowS I) * algebraMap ℝ F (z.c.P) ^ 2 * (z.D^[0] z.slowL) + (-72) * (z.slowS I) * algebraMap ℝ F (z.c.P₁) * (z.D^[0] z.slowL) + (-72) * (z.slowS I) * algebraMap ℝ F (z.c.A₁) * (z.D^[0] z.slowL))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM173 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM173 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM173 z I) (i + j)
       (((-5184) * X * L * s.real (z.c.higher 1 3) * (nominal b j Y P 0) + (-72) * X * s.real (z.c.P) ^ 2 * (nominal b j Y P 0) + (-72) * X * s.real (z.c.P₁) * (nominal b j Y P 0) + (-72) * X * s.real (z.c.A₁) * (nominal b j Y P 0))) := by
   exact ((((((((((s.num 5184).neg).mul d.tilt).mul hI).mul (s.const (z.c.higher 1 3))).mul (d.fst 0)).change (b := i + j) (by push_cast; ring)).add ((((((s.num 72).neg).mul d.tilt).mul ((s.const (z.c.P)).pow 2)).mul (d.fst 0)).change (b := i + j) (by push_cast; ring))).add ((((((s.num 72).neg).mul d.tilt).mul (s.const (z.c.P₁))).mul (d.fst 0)).change (b := i + j) (by push_cast; ring))).add ((((((s.num 72).neg).mul d.tilt).mul (s.const (z.c.A₁))).mul (d.fst 0)).change (b := i + j) (by push_cast; ring)))
@@ -1640,7 +1640,7 @@ def layerSlowM174 (z : Jet F) (I : F) : F :=
     32288 * (z.slowS I) * I * (z.D^[0] (z.slowV I)) ^ 3
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM174 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM174 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM174 z I) (i + (3)*c)
       (32288 * X * L * (nominal b c Y T 0) ^ 3) := by
   exact (((((s.num 32288).mul d.tilt).mul hI).mul ((d.snd 0).pow 3)).change (b := i + (3)*c) (by push_cast; ring))
@@ -1649,7 +1649,7 @@ def layerSlowM175 (z : Jet F) (I : F) : F :=
     ((-864) * (z.slowS I) * I * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) * (z.D^[0] (z.slowV I)) + (-4912) * (z.slowS I) * I * algebraMap ℝ F (z.c.P) * (z.D^[0] (z.slowV I)) + 10368 * (z.slowS I) * I * algebraMap ℝ F (z.c.higher 0 4) * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM175 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM175 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM175 z I) (i + c)
       (((-864) * X * L * s.real (z.c.P) * s.real (z.c.e) * (nominal b c Y T 0) + (-4912) * X * L * s.real (z.c.P) * (nominal b c Y T 0) + 10368 * X * L * s.real (z.c.higher 0 4) * (nominal b c Y T 0))) := by
   exact ((((((((((s.num 864).neg).mul d.tilt).mul hI).mul (s.const (z.c.P))).mul (s.const (z.c.e))).mul (d.snd 0)).change (b := i + c) (by push_cast; ring)).add (((((((s.num 4912).neg).mul d.tilt).mul hI).mul (s.const (z.c.P))).mul (d.snd 0)).change (b := i + c) (by push_cast; ring))).add ((((((s.num 10368).mul d.tilt).mul hI).mul (s.const (z.c.higher 0 4))).mul (d.snd 0)).change (b := i + c) (by push_cast; ring)))
@@ -1658,7 +1658,7 @@ def layerSlowM176 (z : Jet F) (I : F) : F :=
     ((-156) * (z.slowS I) * I * algebraMap ℝ F (z.c.e) ^ 2 + 1400 * (z.slowS I) * I * algebraMap ℝ F (z.c.e) + (-2592) * (z.slowS I) * I * algebraMap ℝ F (z.c.higher 2 2) + (-624) * (z.slowS I) * I)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM176 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM176 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM176 z I) (i)
       (((-156) * X * L * s.real (z.c.e) ^ 2 + 1400 * X * L * s.real (z.c.e) + (-2592) * X * L * s.real (z.c.higher 2 2) + (-624) * X * L)) := by
   exact (((((((((s.num 156).neg).mul d.tilt).mul hI).mul ((s.const (z.c.e)).pow 2)).change (b := i) (by push_cast; ring)).add (((((s.num 1400).mul d.tilt).mul hI).mul (s.const (z.c.e))).change (b := i) (by push_cast; ring))).add ((((((s.num 2592).neg).mul d.tilt).mul hI).mul (s.const (z.c.higher 2 2))).change (b := i) (by push_cast; ring))).add (((((s.num 624).neg).mul d.tilt).mul hI).change (b := i) (by push_cast; ring)))
@@ -1667,7 +1667,7 @@ def layerSlowM177 (z : Jet F) (I : F) : F :=
     (-288) * I * (z.D^[5] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM177 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM177 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM177 z I) ((5)*b + c)
       ((-288) * L * (nominal b c Y T 5)) := by
   exact (((((s.num 288).neg).mul hI).mul (d.snd 5)).change (b := (5)*b + c) (by push_cast; ring))
@@ -1676,7 +1676,7 @@ def layerSlowM178 (z : Jet F) (I : F) : F :=
     (288 * I * (z.D^[1] z.slowL) * (z.D^[3] (z.slowV I)) + 864 * I * (z.D^[2] z.slowL) * (z.D^[2] (z.slowV I)) + (-576) * I * (z.D^[3] z.slowL) * (z.D^[1] (z.slowV I)) + (-288) * I * (z.D^[4] z.slowL) * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM178 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM178 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM178 z I) ((4)*b + j + c)
       ((288 * L * (nominal b j Y P 1) * (nominal b c Y T 3) + 864 * L * (nominal b j Y P 2) * (nominal b c Y T 2) + (-576) * L * (nominal b j Y P 3) * (nominal b c Y T 1) + (-288) * L * (nominal b j Y P 4) * (nominal b c Y T 0))) := by
   exact ((((((((s.num 288).mul hI).mul (d.fst 1)).mul (d.snd 3)).change (b := (4)*b + j + c) (by push_cast; ring)).add (((((s.num 864).mul hI).mul (d.fst 2)).mul (d.snd 2)).change (b := (4)*b + j + c) (by push_cast; ring))).add ((((((s.num 576).neg).mul hI).mul (d.fst 3)).mul (d.snd 1)).change (b := (4)*b + j + c) (by push_cast; ring))).add ((((((s.num 288).neg).mul hI).mul (d.fst 4)).mul (d.snd 0)).change (b := (4)*b + j + c) (by push_cast; ring)))
@@ -1686,7 +1686,7 @@ def layerSlowM179 (z : Jet F) (I : F) : F :=
     ((-2880) * I * (z.D^[0] z.slowL) * (z.D^[3] z.slowL) * (z.D^[0] (z.slowV I)) + (-6048) * I * (z.D^[1] z.slowL) ^ 2 * (z.D^[1] (z.slowV I)) + (-5760) * I * (z.D^[1] z.slowL) * (z.D^[2] z.slowL) * (z.D^[0] (z.slowV I))))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM179 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM179 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM179 z I) ((3)*b + (2)*j + c)
       (((6336 * L * (nominal b j Y P 0) ^ 2 * (nominal b c Y T 3) + (-2592) * L * (nominal b j Y P 0) * (nominal b j Y P 1) * (nominal b c Y T 2) + (-8640) * L * (nominal b j Y P 0) * (nominal b j Y P 2) * (nominal b c Y T 1)) +
     ((-2880) * L * (nominal b j Y P 0) * (nominal b j Y P 3) * (nominal b c Y T 0) + (-6048) * L * (nominal b j Y P 1) ^ 2 * (nominal b c Y T 1) + (-5760) * L * (nominal b j Y P 1) * (nominal b j Y P 2) * (nominal b c Y T 0)))) := by
@@ -1697,7 +1697,7 @@ def layerSlowM180 (z : Jet F) (I : F) : F :=
     ((-288) * algebraMap ℝ F (z.c.e) * (z.D^[3] z.slowL) + 576 * (z.D^[3] z.slowL))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM180 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM180 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM180 z I) ((3)*b + j)
       (((-288) * s.real (z.c.e) * (nominal b j Y P 3) + 576 * (nominal b j Y P 3))) := by
   exact ((((((s.num 288).neg).mul (s.const (z.c.e))).mul (d.fst 3)).change (b := (3)*b + j) (by push_cast; ring)).add (((s.num 576).mul (d.fst 3)).change (b := (3)*b + j) (by push_cast; ring)))
@@ -1706,7 +1706,7 @@ def layerSlowM181 (z : Jet F) (I : F) : F :=
     (1728 * I * (z.D^[0] (z.slowV I)) * (z.D^[3] (z.slowV I)) + 4920 * I * (z.D^[1] (z.slowV I)) * (z.D^[2] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM181 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM181 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM181 z I) ((3)*b + (2)*c)
       ((1728 * L * (nominal b c Y T 0) * (nominal b c Y T 3) + 4920 * L * (nominal b c Y T 1) * (nominal b c Y T 2))) := by
   exact ((((((s.num 1728).mul hI).mul (d.snd 0)).mul (d.snd 3)).change (b := (3)*b + (2)*c) (by push_cast; ring)).add (((((s.num 4920).mul hI).mul (d.snd 1)).mul (d.snd 2)).change (b := (3)*b + (2)*c) (by push_cast; ring)))
@@ -1715,7 +1715,7 @@ def layerSlowM182 (z : Jet F) (I : F) : F :=
     ((-12096) * I * (z.D^[0] z.slowL) ^ 3 * (z.D^[2] (z.slowV I)) + (-41472) * I * (z.D^[0] z.slowL) ^ 2 * (z.D^[1] z.slowL) * (z.D^[1] (z.slowV I)) + (-11520) * I * (z.D^[0] z.slowL) ^ 2 * (z.D^[2] z.slowL) * (z.D^[0] (z.slowV I)) + (-17280) * I * (z.D^[0] z.slowL) * (z.D^[1] z.slowL) ^ 2 * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM182 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM182 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM182 z I) ((2)*b + (3)*j + c)
       (((-12096) * L * (nominal b j Y P 0) ^ 3 * (nominal b c Y T 2) + (-41472) * L * (nominal b j Y P 0) ^ 2 * (nominal b j Y P 1) * (nominal b c Y T 1) + (-11520) * L * (nominal b j Y P 0) ^ 2 * (nominal b j Y P 2) * (nominal b c Y T 0) + (-17280) * L * (nominal b j Y P 0) * (nominal b j Y P 1) ^ 2 * (nominal b c Y T 0))) := by
   exact (((((((((s.num 12096).neg).mul hI).mul ((d.fst 0).pow 3)).mul (d.snd 2)).change (b := (2)*b + (3)*j + c) (by push_cast; ring)).add (((((((s.num 41472).neg).mul hI).mul ((d.fst 0).pow 2)).mul (d.fst 1)).mul (d.snd 1)).change (b := (2)*b + (3)*j + c) (by push_cast; ring))).add (((((((s.num 11520).neg).mul hI).mul ((d.fst 0).pow 2)).mul (d.fst 2)).mul (d.snd 0)).change (b := (2)*b + (3)*j + c) (by push_cast; ring))).add (((((((s.num 17280).neg).mul hI).mul (d.fst 0)).mul ((d.fst 1).pow 2)).mul (d.snd 0)).change (b := (2)*b + (3)*j + c) (by push_cast; ring)))
@@ -1724,7 +1724,7 @@ def layerSlowM183 (z : Jet F) (I : F) : F :=
     ((-864) * algebraMap ℝ F (z.c.e) * (z.D^[1] z.slowL) ^ 2 + 1152 * (z.D^[0] z.slowL) * (z.D^[2] z.slowL) + 2160 * (z.D^[1] z.slowL) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM183 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM183 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM183 z I) ((2)*b + (2)*j)
       (((-864) * s.real (z.c.e) * (nominal b j Y P 1) ^ 2 + 1152 * (nominal b j Y P 0) * (nominal b j Y P 2) + 2160 * (nominal b j Y P 1) ^ 2)) := by
   exact (((((((s.num 864).neg).mul (s.const (z.c.e))).mul ((d.fst 1).pow 2)).change (b := (2)*b + (2)*j) (by push_cast; ring)).add ((((s.num 1152).mul (d.fst 0)).mul (d.fst 2)).change (b := (2)*b + (2)*j) (by push_cast; ring))).add (((s.num 2160).mul ((d.fst 1).pow 2)).change (b := (2)*b + (2)*j) (by push_cast; ring)))
@@ -1733,7 +1733,7 @@ def layerSlowM184 (z : Jet F) (I : F) : F :=
     ((-11232) * I * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I)) * (z.D^[2] (z.slowV I)) + (-5664) * I * (z.D^[0] z.slowL) * (z.D^[1] (z.slowV I)) ^ 2 + 4704 * I * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)) * (z.D^[1] (z.slowV I)) + 4032 * I * (z.D^[2] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM184 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM184 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM184 z I) ((2)*b + j + (2)*c)
       (((-11232) * L * (nominal b j Y P 0) * (nominal b c Y T 0) * (nominal b c Y T 2) + (-5664) * L * (nominal b j Y P 0) * (nominal b c Y T 1) ^ 2 + 4704 * L * (nominal b j Y P 1) * (nominal b c Y T 0) * (nominal b c Y T 1) + 4032 * L * (nominal b j Y P 2) * (nominal b c Y T 0) ^ 2)) := by
   exact ((((((((((s.num 11232).neg).mul hI).mul (d.fst 0)).mul (d.snd 0)).mul (d.snd 2)).change (b := (2)*b + j + (2)*c) (by push_cast; ring)).add ((((((s.num 5664).neg).mul hI).mul (d.fst 0)).mul ((d.snd 1).pow 2)).change (b := (2)*b + j + (2)*c) (by push_cast; ring))).add ((((((s.num 4704).mul hI).mul (d.fst 1)).mul (d.snd 0)).mul (d.snd 1)).change (b := (2)*b + j + (2)*c) (by push_cast; ring))).add (((((s.num 4032).mul hI).mul (d.fst 2)).mul ((d.snd 0).pow 2)).change (b := (2)*b + j + (2)*c) (by push_cast; ring)))
@@ -1742,7 +1742,7 @@ def layerSlowM185 (z : Jet F) (I : F) : F :=
     (392 * algebraMap ℝ F (z.c.e) * (z.D^[2] (z.slowV I)) + (-1128) * (z.D^[2] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM185 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM185 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM185 z I) ((2)*b + c)
       ((392 * s.real (z.c.e) * (nominal b c Y T 2) + (-1128) * (nominal b c Y T 2))) := by
   exact (((((s.num 392).mul (s.const (z.c.e))).mul (d.snd 2)).change (b := (2)*b + c) (by push_cast; ring)).add ((((s.num 1128).neg).mul (d.snd 2)).change (b := (2)*b + c) (by push_cast; ring)))
@@ -1751,7 +1751,7 @@ def layerSlowM186 (z : Jet F) (I : F) : F :=
     ((-17280) * I * (z.D^[0] z.slowL) ^ 4 * (z.D^[1] (z.slowV I)) + (-23040) * I * (z.D^[0] z.slowL) ^ 3 * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM186 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM186 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM186 z I) (b + (4)*j + c)
       (((-17280) * L * (nominal b j Y P 0) ^ 4 * (nominal b c Y T 1) + (-23040) * L * (nominal b j Y P 0) ^ 3 * (nominal b j Y P 1) * (nominal b c Y T 0))) := by
   exact (((((((s.num 17280).neg).mul hI).mul ((d.fst 0).pow 4)).mul (d.snd 1)).change (b := b + (4)*j + c) (by push_cast; ring)).add (((((((s.num 23040).neg).mul hI).mul ((d.fst 0).pow 3)).mul (d.fst 1)).mul (d.snd 0)).change (b := b + (4)*j + c) (by push_cast; ring)))
@@ -1760,7 +1760,7 @@ def layerSlowM187 (z : Jet F) (I : F) : F :=
     (8064 * algebraMap ℝ F (z.c.e) * (z.D^[0] z.slowL) ^ 2 * (z.D^[1] z.slowL) + (-8640) * (z.D^[0] z.slowL) ^ 2 * (z.D^[1] z.slowL))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM187 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM187 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM187 z I) (b + (3)*j)
       ((8064 * s.real (z.c.e) * (nominal b j Y P 0) ^ 2 * (nominal b j Y P 1) + (-8640) * (nominal b j Y P 0) ^ 2 * (nominal b j Y P 1))) := by
   exact ((((((s.num 8064).mul (s.const (z.c.e))).mul ((d.fst 0).pow 2)).mul (d.fst 1)).change (b := b + (3)*j) (by push_cast; ring)).add (((((s.num 8640).neg).mul ((d.fst 0).pow 2)).mul (d.fst 1)).change (b := b + (3)*j) (by push_cast; ring)))
@@ -1769,7 +1769,7 @@ def layerSlowM188 (z : Jet F) (I : F) : F :=
     ((-15360) * I * (z.D^[0] z.slowL) ^ 2 * (z.D^[0] (z.slowV I)) * (z.D^[1] (z.slowV I)) + 10944 * I * (z.D^[0] z.slowL) * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM188 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM188 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM188 z I) (b + (2)*j + (2)*c)
       (((-15360) * L * (nominal b j Y P 0) ^ 2 * (nominal b c Y T 0) * (nominal b c Y T 1) + 10944 * L * (nominal b j Y P 0) * (nominal b j Y P 1) * (nominal b c Y T 0) ^ 2)) := by
   exact ((((((((s.num 15360).neg).mul hI).mul ((d.fst 0).pow 2)).mul (d.snd 0)).mul (d.snd 1)).change (b := b + (2)*j + (2)*c) (by push_cast; ring)).add ((((((s.num 10944).mul hI).mul (d.fst 0)).mul (d.fst 1)).mul ((d.snd 0).pow 2)).change (b := b + (2)*j + (2)*c) (by push_cast; ring)))
@@ -1778,7 +1778,7 @@ def layerSlowM189 (z : Jet F) (I : F) : F :=
     (-1440) * I * algebraMap ℝ F (z.c.P) * (z.D^[0] z.slowL) * (z.D^[1] z.slowL)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM189 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM189 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM189 z I) (b + (2)*j)
       ((-1440) * L * s.real (z.c.P) * (nominal b j Y P 0) * (nominal b j Y P 1)) := by
   exact (((((((s.num 1440).neg).mul hI).mul (s.const (z.c.P))).mul (d.fst 0)).mul (d.fst 1)).change (b := b + (2)*j) (by push_cast; ring))
@@ -1787,7 +1787,7 @@ def layerSlowM190 (z : Jet F) (I : F) : F :=
     (512 * algebraMap ℝ F (z.c.e) * (z.D^[0] z.slowL) * (z.D^[1] (z.slowV I)) + 1736 * algebraMap ℝ F (z.c.e) * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)) + 48 * (z.D^[0] z.slowL) * (z.D^[1] (z.slowV I)) + (-7104) * (z.D^[1] z.slowL) * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM190 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM190 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM190 z I) (b + j + c)
       ((512 * s.real (z.c.e) * (nominal b j Y P 0) * (nominal b c Y T 1) + 1736 * s.real (z.c.e) * (nominal b j Y P 1) * (nominal b c Y T 0) + 48 * (nominal b j Y P 0) * (nominal b c Y T 1) + (-7104) * (nominal b j Y P 1) * (nominal b c Y T 0))) := by
   exact ((((((((s.num 512).mul (s.const (z.c.e))).mul (d.fst 0)).mul (d.snd 1)).change (b := b + j + c) (by push_cast; ring)).add (((((s.num 1736).mul (s.const (z.c.e))).mul (d.fst 1)).mul (d.snd 0)).change (b := b + j + c) (by push_cast; ring))).add ((((s.num 48).mul (d.fst 0)).mul (d.snd 1)).change (b := b + j + c) (by push_cast; ring))).add (((((s.num 7104).neg).mul (d.fst 1)).mul (d.snd 0)).change (b := b + j + c) (by push_cast; ring)))
@@ -1796,7 +1796,7 @@ def layerSlowM191 (z : Jet F) (I : F) : F :=
     1824 * I * (z.D^[0] (z.slowV I)) ^ 2 * (z.D^[1] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM191 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM191 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM191 z I) (b + (3)*c)
       (1824 * L * (nominal b c Y T 0) ^ 2 * (nominal b c Y T 1)) := by
   exact (((((s.num 1824).mul hI).mul ((d.snd 0).pow 2)).mul (d.snd 1)).change (b := b + (3)*c) (by push_cast; ring))
@@ -1805,7 +1805,7 @@ def layerSlowM192 (z : Jet F) (I : F) : F :=
     96 * I * algebraMap ℝ F (z.c.P) * (z.D^[1] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM192 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM192 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM192 z I) (b + c)
       (96 * L * s.real (z.c.P) * (nominal b c Y T 1)) := by
   exact (((((s.num 96).mul hI).mul (s.const (z.c.P))).mul (d.snd 1)).change (b := b + c) (by push_cast; ring))
@@ -1814,7 +1814,7 @@ def layerSlowM193 (z : Jet F) (I : F) : F :=
     (-4608) * I * (z.D^[0] z.slowL) ^ 5 * (z.D^[0] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM193 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM193 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM193 z I) ((5)*j + c)
       ((-4608) * L * (nominal b j Y P 0) ^ 5 * (nominal b c Y T 0)) := by
   exact ((((((s.num 4608).neg).mul hI).mul ((d.fst 0).pow 5)).mul (d.snd 0)).change (b := (5)*j + c) (by push_cast; ring))
@@ -1823,7 +1823,7 @@ def layerSlowM194 (z : Jet F) (I : F) : F :=
     (5760 * algebraMap ℝ F (z.c.e) * (z.D^[0] z.slowL) ^ 4 + (-7488) * (z.D^[0] z.slowL) ^ 4)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM194 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM194 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM194 z I) ((4)*j)
       ((5760 * s.real (z.c.e) * (nominal b j Y P 0) ^ 4 + (-7488) * (nominal b j Y P 0) ^ 4)) := by
   exact (((((s.num 5760).mul (s.const (z.c.e))).mul ((d.fst 0).pow 4)).change (b := (4)*j) (by push_cast; ring)).add ((((s.num 7488).neg).mul ((d.fst 0).pow 4)).change (b := (4)*j) (by push_cast; ring)))
@@ -1832,7 +1832,7 @@ def layerSlowM195 (z : Jet F) (I : F) : F :=
     (-10368) * I * (z.D^[0] z.slowL) ^ 3 * (z.D^[0] (z.slowV I)) ^ 2
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM195 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM195 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM195 z I) ((3)*j + (2)*c)
       ((-10368) * L * (nominal b j Y P 0) ^ 3 * (nominal b c Y T 0) ^ 2) := by
   exact ((((((s.num 10368).neg).mul hI).mul ((d.fst 0).pow 3)).mul ((d.snd 0).pow 2)).change (b := (3)*j + (2)*c) (by push_cast; ring))
@@ -1841,7 +1841,7 @@ def layerSlowM196 (z : Jet F) (I : F) : F :=
     (-2880) * I * algebraMap ℝ F (z.c.P) * (z.D^[0] z.slowL) ^ 3
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM196 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM196 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM196 z I) ((3)*j)
       ((-2880) * L * s.real (z.c.P) * (nominal b j Y P 0) ^ 3) := by
   exact ((((((s.num 2880).neg).mul hI).mul (s.const (z.c.P))).mul ((d.fst 0).pow 3)).change (b := (3)*j) (by push_cast; ring))
@@ -1850,7 +1850,7 @@ def layerSlowM197 (z : Jet F) (I : F) : F :=
     ((-2432) * algebraMap ℝ F (z.c.e) * (z.D^[0] z.slowL) ^ 2 * (z.D^[0] (z.slowV I)) + 13728 * (z.D^[0] z.slowL) ^ 2 * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM197 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM197 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM197 z I) ((2)*j + c)
       (((-2432) * s.real (z.c.e) * (nominal b j Y P 0) ^ 2 * (nominal b c Y T 0) + 13728 * (nominal b j Y P 0) ^ 2 * (nominal b c Y T 0))) := by
   exact (((((((s.num 2432).neg).mul (s.const (z.c.e))).mul ((d.fst 0).pow 2)).mul (d.snd 0)).change (b := (2)*j + c) (by push_cast; ring)).add ((((s.num 13728).mul ((d.fst 0).pow 2)).mul (d.snd 0)).change (b := (2)*j + c) (by push_cast; ring)))
@@ -1859,7 +1859,7 @@ def layerSlowM198 (z : Jet F) (I : F) : F :=
     23760 * I * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I)) ^ 3
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM198 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM198 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM198 z I) (j + (3)*c)
       (23760 * L * (nominal b j Y P 0) * (nominal b c Y T 0) ^ 3) := by
   exact (((((s.num 23760).mul hI).mul (d.fst 0)).mul ((d.snd 0).pow 3)).change (b := j + (3)*c) (by push_cast; ring))
@@ -1868,7 +1868,7 @@ def layerSlowM199 (z : Jet F) (I : F) : F :=
     576 * I * algebraMap ℝ F (z.c.P) * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM199 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM199 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM199 z I) (j + c)
       (576 * L * s.real (z.c.P) * (nominal b j Y P 0) * (nominal b c Y T 0)) := by
   exact ((((((s.num 576).mul hI).mul (s.const (z.c.P))).mul (d.fst 0)).mul (d.snd 0)).change (b := j + c) (by push_cast; ring))
@@ -1877,7 +1877,7 @@ def layerSlowM200 (z : Jet F) (I : F) : F :=
     ((-248) * I * algebraMap ℝ F (z.c.e) ^ 2 * (z.D^[0] z.slowL) + 1396 * I * algebraMap ℝ F (z.c.e) * (z.D^[0] z.slowL) + (-1728) * I * algebraMap ℝ F (z.c.higher 2 2) * (z.D^[0] z.slowL) + (-600) * I * (z.D^[0] z.slowL))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM200 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM200 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM200 z I) (j)
       (((-248) * L * s.real (z.c.e) ^ 2 * (nominal b j Y P 0) + 1396 * L * s.real (z.c.e) * (nominal b j Y P 0) + (-1728) * L * s.real (z.c.higher 2 2) * (nominal b j Y P 0) + (-600) * L * (nominal b j Y P 0))) := by
   exact (((((((((s.num 248).neg).mul hI).mul ((s.const (z.c.e)).pow 2)).mul (d.fst 0)).change (b := j) (by push_cast; ring)).add (((((s.num 1396).mul hI).mul (s.const (z.c.e))).mul (d.fst 0)).change (b := j) (by push_cast; ring))).add ((((((s.num 1728).neg).mul hI).mul (s.const (z.c.higher 2 2))).mul (d.fst 0)).change (b := j) (by push_cast; ring))).add (((((s.num 600).neg).mul hI).mul (d.fst 0)).change (b := j) (by push_cast; ring)))
@@ -1886,7 +1886,7 @@ def layerSlowM201 (z : Jet F) (I : F) : F :=
     (1436 * algebraMap ℝ F (z.c.e) * (z.D^[0] (z.slowV I)) ^ 2 + (-4872) * (z.D^[0] (z.slowV I)) ^ 2)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM201 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM201 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM201 z I) ((2)*c)
       ((1436 * s.real (z.c.e) * (nominal b c Y T 0) ^ 2 + (-4872) * (nominal b c Y T 0) ^ 2)) := by
   exact (((((s.num 1436).mul (s.const (z.c.e))).mul ((d.snd 0).pow 2)).change (b := (2)*c) (by push_cast; ring)).add ((((s.num 4872).neg).mul ((d.snd 0).pow 2)).change (b := (2)*c) (by push_cast; ring)))
@@ -1895,7 +1895,7 @@ def layerSlowM202 (z : Jet F) (I : F) : F :=
     (2592 * I * algebraMap ℝ F (z.c.higher 1 3) * (z.D^[0] (z.slowV I)) + 144 * algebraMap ℝ F (z.c.P) ^ 2 * (z.D^[0] (z.slowV I)) + 144 * algebraMap ℝ F (z.c.P₁) * (z.D^[0] (z.slowV I)) + 144 * algebraMap ℝ F (z.c.A₁) * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM202 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM202 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM202 z I) (c)
       ((2592 * L * s.real (z.c.higher 1 3) * (nominal b c Y T 0) + 144 * s.real (z.c.P) ^ 2 * (nominal b c Y T 0) + 144 * s.real (z.c.P₁) * (nominal b c Y T 0) + 144 * s.real (z.c.A₁) * (nominal b c Y T 0))) := by
   exact ((((((((s.num 2592).mul hI).mul (s.const (z.c.higher 1 3))).mul (d.snd 0)).change (b := c) (by push_cast; ring)).add ((((s.num 144).mul ((s.const (z.c.P)).pow 2)).mul (d.snd 0)).change (b := c) (by push_cast; ring))).add ((((s.num 144).mul (s.const (z.c.P₁))).mul (d.snd 0)).change (b := c) (by push_cast; ring))).add ((((s.num 144).mul (s.const (z.c.A₁))).mul (d.snd 0)).change (b := c) (by push_cast; ring)))
@@ -1904,7 +1904,7 @@ def layerSlowM203 (z : Jet F) (I : F) : F :=
     ((-340) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) + 888 * algebraMap ℝ F (z.c.P))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM203 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM203 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM203 z I) (0)
       (((-340) * s.real (z.c.P) * s.real (z.c.e) + 888 * s.real (z.c.P))) := by
   exact ((((((s.num 340).neg).mul (s.const (z.c.P))).mul (s.const (z.c.e))).change (b := 0) (by push_cast; ring)).add (((s.num 888).mul (s.const (z.c.P))).change (b := 0) (by push_cast; ring)))
@@ -1913,7 +1913,7 @@ def layerSlowM204 (z : Jet F) (I : F) : F :=
     29120 * z.r * (z.slowS I) ^ 4 * (z.D^[0] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM204 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM204 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM204 z I) ((-k) + (4)*i + c)
       (29120 * (1:E) * X ^ 4 * (nominal b c Y T 0)) := by
   exact (((((s.num 29120).mul d.r).mul (d.tilt.pow 4)).mul (d.snd 0)).change (b := (-k) + (4)*i + c) (by push_cast; ring))
@@ -1922,7 +1922,7 @@ def layerSlowM205 (z : Jet F) (I : F) : F :=
     44160 * z.r * (z.slowS I) ^ 3 * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM205 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM205 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM205 z I) ((-k) + (3)*i + j + c)
       (44160 * (1:E) * X ^ 3 * (nominal b j Y P 0) * (nominal b c Y T 0)) := by
   exact ((((((s.num 44160).mul d.r).mul (d.tilt.pow 3)).mul (d.fst 0)).mul (d.snd 0)).change (b := (-k) + (3)*i + j + c) (by push_cast; ring))
@@ -1931,7 +1931,7 @@ def layerSlowM206 (z : Jet F) (I : F) : F :=
     ((-1376) * z.r * (z.slowS I) ^ 3 * I * algebraMap ℝ F (z.c.e) + 6528 * z.r * (z.slowS I) ^ 3 * I)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM206 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM206 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM206 z I) ((-k) + (3)*i)
       (((-1376) * (1:E) * X ^ 3 * L * s.real (z.c.e) + 6528 * (1:E) * X ^ 3 * L)) := by
   exact ((((((((s.num 1376).neg).mul d.r).mul (d.tilt.pow 3)).mul hI).mul (s.const (z.c.e))).change (b := (-k) + (3)*i) (by push_cast; ring)).add (((((s.num 6528).mul d.r).mul (d.tilt.pow 3)).mul hI).change (b := (-k) + (3)*i) (by push_cast; ring)))
@@ -1940,7 +1940,7 @@ def layerSlowM207 (z : Jet F) (I : F) : F :=
     ((-3840) * z.r * (z.slowS I) ^ 2 * I * algebraMap ℝ F (z.c.e) * (z.D^[0] z.slowL) + 10800 * z.r * (z.slowS I) ^ 2 * I * (z.D^[0] z.slowL))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM207 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM207 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM207 z I) ((-k) + (2)*i + j)
       (((-3840) * (1:E) * X ^ 2 * L * s.real (z.c.e) * (nominal b j Y P 0) + 10800 * (1:E) * X ^ 2 * L * (nominal b j Y P 0))) := by
   exact (((((((((s.num 3840).neg).mul d.r).mul (d.tilt.pow 2)).mul hI).mul (s.const (z.c.e))).mul (d.fst 0)).change (b := (-k) + (2)*i + j) (by push_cast; ring)).add ((((((s.num 10800).mul d.r).mul (d.tilt.pow 2)).mul hI).mul (d.fst 0)).change (b := (-k) + (2)*i + j) (by push_cast; ring)))
@@ -1949,7 +1949,7 @@ def layerSlowM208 (z : Jet F) (I : F) : F :=
     20080 * z.r * (z.slowS I) ^ 2 * (z.D^[0] (z.slowV I)) ^ 2
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM208 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM208 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM208 z I) ((-k) + (2)*i + (2)*c)
       (20080 * (1:E) * X ^ 2 * (nominal b c Y T 0) ^ 2) := by
   exact (((((s.num 20080).mul d.r).mul (d.tilt.pow 2)).mul ((d.snd 0).pow 2)).change (b := (-k) + (2)*i + (2)*c) (by push_cast; ring))
@@ -1958,7 +1958,7 @@ def layerSlowM209 (z : Jet F) (I : F) : F :=
     ((-1584) * z.r * (z.slowS I) ^ 2 * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) + (-8424) * z.r * (z.slowS I) ^ 2 * algebraMap ℝ F (z.c.P) + 19008 * z.r * (z.slowS I) ^ 2 * algebraMap ℝ F (z.c.higher 0 4))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM209 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM209 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM209 z I) ((-k) + (2)*i)
       (((-1584) * (1:E) * X ^ 2 * s.real (z.c.P) * s.real (z.c.e) + (-8424) * (1:E) * X ^ 2 * s.real (z.c.P) + 19008 * (1:E) * X ^ 2 * s.real (z.c.higher 0 4))) := by
   exact (((((((((s.num 1584).neg).mul d.r).mul (d.tilt.pow 2)).mul (s.const (z.c.P))).mul (s.const (z.c.e))).change (b := (-k) + (2)*i) (by push_cast; ring)).add ((((((s.num 8424).neg).mul d.r).mul (d.tilt.pow 2)).mul (s.const (z.c.P))).change (b := (-k) + (2)*i) (by push_cast; ring))).add (((((s.num 19008).mul d.r).mul (d.tilt.pow 2)).mul (s.const (z.c.higher 0 4))).change (b := (-k) + (2)*i) (by push_cast; ring)))
@@ -1967,7 +1967,7 @@ def layerSlowM210 (z : Jet F) (I : F) : F :=
     44640 * z.r * (z.slowS I) * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I)) ^ 2
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM210 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM210 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM210 z I) ((-k) + i + j + (2)*c)
       (44640 * (1:E) * X * (nominal b j Y P 0) * (nominal b c Y T 0) ^ 2) := by
   exact ((((((s.num 44640).mul d.r).mul d.tilt).mul (d.fst 0)).mul ((d.snd 0).pow 2)).change (b := (-k) + i + j + (2)*c) (by push_cast; ring))
@@ -1976,7 +1976,7 @@ def layerSlowM211 (z : Jet F) (I : F) : F :=
     ((-1440) * z.r * (z.slowS I) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) * (z.D^[0] z.slowL) + (-7920) * z.r * (z.slowS I) * algebraMap ℝ F (z.c.P) * (z.D^[0] z.slowL) + 17280 * z.r * (z.slowS I) * algebraMap ℝ F (z.c.higher 0 4) * (z.D^[0] z.slowL))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM211 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM211 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM211 z I) ((-k) + i + j)
       (((-1440) * (1:E) * X * s.real (z.c.P) * s.real (z.c.e) * (nominal b j Y P 0) + (-7920) * (1:E) * X * s.real (z.c.P) * (nominal b j Y P 0) + 17280 * (1:E) * X * s.real (z.c.higher 0 4) * (nominal b j Y P 0))) := by
   exact ((((((((((s.num 1440).neg).mul d.r).mul d.tilt).mul (s.const (z.c.P))).mul (s.const (z.c.e))).mul (d.fst 0)).change (b := (-k) + i + j) (by push_cast; ring)).add (((((((s.num 7920).neg).mul d.r).mul d.tilt).mul (s.const (z.c.P))).mul (d.fst 0)).change (b := (-k) + i + j) (by push_cast; ring))).add ((((((s.num 17280).mul d.r).mul d.tilt).mul (s.const (z.c.higher 0 4))).mul (d.fst 0)).change (b := (-k) + i + j) (by push_cast; ring)))
@@ -1985,7 +1985,7 @@ def layerSlowM212 (z : Jet F) (I : F) : F :=
     ((-1592) * z.r * (z.slowS I) * I * algebraMap ℝ F (z.c.e) * (z.D^[0] (z.slowV I)) + 8544 * z.r * (z.slowS I) * I * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM212 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM212 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM212 z I) ((-k) + i + c)
       (((-1592) * (1:E) * X * L * s.real (z.c.e) * (nominal b c Y T 0) + 8544 * (1:E) * X * L * (nominal b c Y T 0))) := by
   exact (((((((((s.num 1592).neg).mul d.r).mul d.tilt).mul hI).mul (s.const (z.c.e))).mul (d.snd 0)).change (b := (-k) + i + c) (by push_cast; ring)).add ((((((s.num 8544).mul d.r).mul d.tilt).mul hI).mul (d.snd 0)).change (b := (-k) + i + c) (by push_cast; ring)))
@@ -1994,7 +1994,7 @@ def layerSlowM213 (z : Jet F) (I : F) : F :=
     ((-432) * z.r * (z.slowS I) * I * algebraMap ℝ F (z.c.P) ^ 2 + (-432) * z.r * (z.slowS I) * I * algebraMap ℝ F (z.c.P₁) + (-432) * z.r * (z.slowS I) * I * algebraMap ℝ F (z.c.A₁) + 6048 * z.r * (z.slowS I) * algebraMap ℝ F (z.c.higher 1 3))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM213 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM213 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM213 z I) ((-k) + i)
       (((-432) * (1:E) * X * L * s.real (z.c.P) ^ 2 + (-432) * (1:E) * X * L * s.real (z.c.P₁) + (-432) * (1:E) * X * L * s.real (z.c.A₁) + 6048 * (1:E) * X * s.real (z.c.higher 1 3))) := by
   exact ((((((((((s.num 432).neg).mul d.r).mul d.tilt).mul hI).mul ((s.const (z.c.P)).pow 2)).change (b := (-k) + i) (by push_cast; ring)).add (((((((s.num 432).neg).mul d.r).mul d.tilt).mul hI).mul (s.const (z.c.P₁))).change (b := (-k) + i) (by push_cast; ring))).add (((((((s.num 432).neg).mul d.r).mul d.tilt).mul hI).mul (s.const (z.c.A₁))).change (b := (-k) + i) (by push_cast; ring))).add (((((s.num 6048).mul d.r).mul d.tilt).mul (s.const (z.c.higher 1 3))).change (b := (-k) + i) (by push_cast; ring)))
@@ -2003,7 +2003,7 @@ def layerSlowM214 (z : Jet F) (I : F) : F :=
     ((-6480) * z.r * I * algebraMap ℝ F (z.c.e) * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I)) + 15840 * z.r * I * (z.D^[0] z.slowL) * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM214 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM214 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM214 z I) ((-k) + j + c)
       (((-6480) * (1:E) * L * s.real (z.c.e) * (nominal b j Y P 0) * (nominal b c Y T 0) + 15840 * (1:E) * L * (nominal b j Y P 0) * (nominal b c Y T 0))) := by
   exact (((((((((s.num 6480).neg).mul d.r).mul hI).mul (s.const (z.c.e))).mul (d.fst 0)).mul (d.snd 0)).change (b := (-k) + j + c) (by push_cast; ring)).add ((((((s.num 15840).mul d.r).mul hI).mul (d.fst 0)).mul (d.snd 0)).change (b := (-k) + j + c) (by push_cast; ring)))
@@ -2012,7 +2012,7 @@ def layerSlowM215 (z : Jet F) (I : F) : F :=
     ((-360) * z.r * I * algebraMap ℝ F (z.c.P) ^ 2 * (z.D^[0] z.slowL) + (-360) * z.r * I * algebraMap ℝ F (z.c.P₁) * (z.D^[0] z.slowL) + (-360) * z.r * I * algebraMap ℝ F (z.c.A₁) * (z.D^[0] z.slowL) + 4320 * z.r * algebraMap ℝ F (z.c.higher 1 3) * (z.D^[0] z.slowL))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM215 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM215 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM215 z I) ((-k) + j)
       (((-360) * (1:E) * L * s.real (z.c.P) ^ 2 * (nominal b j Y P 0) + (-360) * (1:E) * L * s.real (z.c.P₁) * (nominal b j Y P 0) + (-360) * (1:E) * L * s.real (z.c.A₁) * (nominal b j Y P 0) + 4320 * (1:E) * s.real (z.c.higher 1 3) * (nominal b j Y P 0))) := by
   exact ((((((((((s.num 360).neg).mul d.r).mul hI).mul ((s.const (z.c.P)).pow 2)).mul (d.fst 0)).change (b := (-k) + j) (by push_cast; ring)).add (((((((s.num 360).neg).mul d.r).mul hI).mul (s.const (z.c.P₁))).mul (d.fst 0)).change (b := (-k) + j) (by push_cast; ring))).add (((((((s.num 360).neg).mul d.r).mul hI).mul (s.const (z.c.A₁))).mul (d.fst 0)).change (b := (-k) + j) (by push_cast; ring))).add (((((s.num 4320).mul d.r).mul (s.const (z.c.higher 1 3))).mul (d.fst 0)).change (b := (-k) + j) (by push_cast; ring)))
@@ -2021,7 +2021,7 @@ def layerSlowM216 (z : Jet F) (I : F) : F :=
     (-7344) * z.r * (z.D^[0] (z.slowV I)) ^ 3
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM216 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM216 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM216 z I) ((-k) + (3)*c)
       ((-7344) * (1:E) * (nominal b c Y T 0) ^ 3) := by
   exact (((((s.num 7344).neg).mul d.r).mul ((d.snd 0).pow 3)).change (b := (-k) + (3)*c) (by push_cast; ring))
@@ -2030,7 +2030,7 @@ def layerSlowM217 (z : Jet F) (I : F) : F :=
     (144 * z.r * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) * (z.D^[0] (z.slowV I)) + 1368 * z.r * algebraMap ℝ F (z.c.P) * (z.D^[0] (z.slowV I)) + (-1728) * z.r * algebraMap ℝ F (z.c.higher 0 4) * (z.D^[0] (z.slowV I)))
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM217 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM217 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM217 z I) ((-k) + c)
       ((144 * (1:E) * s.real (z.c.P) * s.real (z.c.e) * (nominal b c Y T 0) + 1368 * (1:E) * s.real (z.c.P) * (nominal b c Y T 0) + (-1728) * (1:E) * s.real (z.c.higher 0 4) * (nominal b c Y T 0))) := by
   exact ((((((((s.num 144).mul d.r).mul (s.const (z.c.P))).mul (s.const (z.c.e))).mul (d.snd 0)).change (b := (-k) + c) (by push_cast; ring)).add (((((s.num 1368).mul d.r).mul (s.const (z.c.P))).mul (d.snd 0)).change (b := (-k) + c) (by push_cast; ring))).add ((((((s.num 1728).neg).mul d.r).mul (s.const (z.c.higher 0 4))).mul (d.snd 0)).change (b := (-k) + c) (by push_cast; ring)))
@@ -2039,7 +2039,7 @@ def layerSlowM218 (z : Jet F) (I : F) : F :=
     (248 * z.r * algebraMap ℝ F (z.c.e) ^ 2 + (-1644) * z.r * algebraMap ℝ F (z.c.e) + 576 * z.r * algebraMap ℝ F (z.c.higher 2 2) + 1800 * z.r)
 
 set_option maxHeartbeats 2000000 in -- add the homogeneous monomials
-theorem top_layerSlowM218 (d : PairTop z s z.X z.p (z.minus I) k i b j c X Y P T) (hI : s.Top I 0 L) (hI : s.Top I 0 L) :
+theorem top_layerSlowM218 (d : PairTop z s (z.slowS I) z.slowL (z.slowV I) k i b j c X Y P T) (hI : s.Top I 0 L) :
     s.Top (layerSlowM218 z I) ((-k))
       ((248 * (1:E) * s.real (z.c.e) ^ 2 + (-1644) * (1:E) * s.real (z.c.e) + 576 * (1:E) * s.real (z.c.higher 2 2) + 1800 * (1:E))) := by
   exact (((((((s.num 248).mul d.r).mul ((s.const (z.c.e)).pow 2)).change (b := (-k)) (by push_cast; ring)).add (((((s.num 1644).neg).mul d.r).mul (s.const (z.c.e))).change (b := (-k)) (by push_cast; ring))).add ((((s.num 576).mul d.r).mul (s.const (z.c.higher 2 2))).change (b := (-k)) (by push_cast; ring))).add (((s.num 1800).mul d.r).change (b := (-k)) (by push_cast; ring)))

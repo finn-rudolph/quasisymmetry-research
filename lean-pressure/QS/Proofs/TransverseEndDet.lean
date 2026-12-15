@@ -57,6 +57,7 @@ theorem LargeSign.noZer (w : LargeSign z s J I L (-2) b Y) (h : Correct z)
   apply cubic_nonzero (-b) (Or.inr (by linarith))
   exact_mod_cast d
 
+set_option maxHeartbeats 1000000 in -- compare the two M formulas across the exceptional exponent
 theorem LargeSign.onlyTwo (w : LargeSign z s J I L 2 b Y) (h : Correct z)
     (pb : 1 < b) : b = 2 := by
   by_contra r
@@ -70,7 +71,7 @@ theorem LargeSign.onlyTwo (w : LargeSign z s J I L 2 b Y) (h : Correct z)
   apply cubic_nonzero b (Or.inl pb)
   suffices d : -18*(b:E)^3*((b:E)+2)*(185*(b:E)^3+378*(b:E)^2+216*(b:E)+32)=0 by
     exact_mod_cast d
-  apply det_cancel _ (T*Y) (s.real z.c.e) q c
+  refine det_cancel (b:E) (T*Y) (s.real z.c.e) (by linear_combination q) (by linear_combination c) ?_
   rcases lt_or_gt_of_ne r with l|l
   · have t := (mul_eq_zero.mp (edge_PiBigSM pb l h.M (w.atInf v) w.data.flow w.top w.sq)).resolve_left
       (mul_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero _ w.nz)) (pow_ne_zero _ n))
@@ -78,10 +79,12 @@ theorem LargeSign.onlyTwo (w : LargeSign z s J I L 2 b Y) (h : Correct z)
       apply s.real.injective
       rw [map_div₀,map_mul,map_ofNat]
       linear_combination t/4
-    exact (mul_eq_zero.mp (edge_OuterMiddleSM pb l pi h.M (w.atInf v) w.data.flow w.top w.sq)).resolve_left
+    have m := (mul_eq_zero.mp (edge_OuterMiddleSM pb l pi h.M (w.atInf v) w.data.flow w.top w.sq)).resolve_left
       (mul_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero _ w.nz)) a)
-  exact (mul_eq_zero.mp (edge_OuterLargeSM l h.M (w.atInf v) w.data.flow w.top w.sq)).resolve_left
+    linear_combination m
+  have m := (mul_eq_zero.mp (edge_OuterLargeSM l h.M (w.atInf v) w.data.flow w.top w.sq)).resolve_left
     (mul_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero _ w.nz)) a)
+  linear_combination m
 
 end
 

@@ -5,6 +5,9 @@ public import QS.Proofs.TransverseInvBranches
 public import QS.Proofs.TransverseInvSmall
 public import QS.Proofs.TransverseInvTerminal
 public import QS.Proofs.TransverseInvDecay
+public import QS.Proofs.TransverseEndSlowFinal
+public import QS.Proofs.TransverseEndLinear
+public import QS.Proofs.TransverseEndFastGlobal
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 
@@ -33,7 +36,8 @@ theorem Path.unit_test (h : Path z) (p : PlaceData z o J u θ σ) (hk : o z.K = 
 theorem Path.zero_bounds (h : Path z) (p : PlaceData z o J u θ σ) (hk : 0 < o z.K) :
     OrdGe o z.G 0 ∧
     ((θ ≤ o z.K ∧ ∃ I, I^2 = -1 ∧ OrdGe o (z.K*z.X-I) (o z.K)) ∨
-      (z.c.e = 0 ∧ ∃ q : ℚ, 0 < q ∧ OrdGe o z.G q)) := sorry
+      (z.c.e = 0 ∧ ∃ q : ℚ, 0 < q ∧ OrdGe o z.G q)) := by
+  exact p.zeroLimit h.toCorrect hk
 
 theorem Path.zero_test (h : Path z) (p : PlaceData z o J u θ σ) (hk : 0 < o z.K) :
     OrdGe o z.G 0 ∧ (AtZero z o ∨
@@ -44,7 +48,8 @@ theorem Path.zero_test (h : Path z) (p : PlaceData z o J u θ σ) (hk : 0 < o z.
 /-- X157/bounded. The raw rows are available as h.system.row42 and .row40. -/
 theorem Path.bounded_decay (h : Path z) (p : PlaceData z o J u θ σ) (hk : o z.K < 0)
     (b : Bounded z o) :
-    OrdGe o z.X (-o z.K/2) ∧ OrdGe o (z.p-z.X) (-o z.K/2) := sorry
+    OrdGe o z.X (-o z.K/2) ∧ OrdGe o (z.p-z.X) (-o z.K/2) := by
+  exact p.boundedLimit h.toCorrect hk b.1 b.2
 
 theorem Path.bounded_test (h : Path z) (p : PlaceData z o J u θ σ) (hk : o z.K < 0)
     (b : Bounded z o) : z.c.higher 2 2 = z.c.e / 4 ∧ OrdGe o z.T 0 ∧
@@ -55,12 +60,15 @@ theorem Path.bounded_test (h : Path z) (p : PlaceData z o J u θ σ) (hk : o z.K
 /-- X157/poles and fast, bounded tilt with unbounded relative speed. -/
 theorem Path.fast_test (h : Path z) (p : PlaceData z o J u θ σ) (hk : o z.K < 0)
     (x : OrdGe o z.X 0) (l : ¬ OrdGe o (z.p-z.X) 0) :
-    (z.c.e = 2 ∨ z.c.e = 23/8) ∧ OrdGe o z.T 0 ∧ θ = -o z.K/2 ∧ Higher o z.X 0 := sorry
+    (z.c.e = 2 ∨ z.c.e = 23/8) ∧ OrdGe o z.T 0 ∧ θ = -o z.K/2 ∧ Higher o z.X 0 := by
+  obtain ⟨e,_,t,r,a,_⟩ := p.fastProfile h.toCorrect hk x l
+  exact ⟨Or.inl (h.fastCoefficient p.over hk p.imag e (fun p k => (h.unit_test p k).1)),t,r,a⟩
 
 /-- X157/poles and linear, unbounded tilt. Includes the exclusion of the
 mixed profile. -/
 theorem Path.linear_test (h : Path z) (p : PlaceData z o J u θ σ) (hk : o z.K < 0)
-    (x : ¬ OrdGe o z.X 0) : ∃ y : ℝ, LinearEnd z o y := sorry
+    (x : ¬ OrdGe o z.X 0) : ∃ y : ℝ, LinearEnd z o y := by
+  exact p.linearLimit h hk x
 
 theorem Path.unbounded_test (h : Path z) (p : PlaceData z o J u θ σ) (hk : o z.K < 0)
     (b : ¬ Bounded z o) : Fast z o ∨ ∃ y : ℝ, LinearEnd z o y := by

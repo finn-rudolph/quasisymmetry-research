@@ -153,6 +153,7 @@ include w
 theorem cool (h : Correct z) (l : b ≤ -(1/2:ℚ)) (t : s.Top z.T (2*b+2) 0) : False := by
   rcases l.eq_or_lt with e|r
   · subst b
+    rw [show -(1/2:ℚ) = -1/2 by norm_num] at w t
     exact w.half h (t.change (by norm_num))
   obtain ⟨n,v⟩ := w.low t rfl
   have p := w.above
