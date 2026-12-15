@@ -1,6 +1,6 @@
 module
 
-public import QS.Lib.IndependentClockExclusionSeriesLift
+public import QS.Lib.IndependentClockExclusionSeriesApply
 
 /-! Finite obligations for X161 growing, fast branch. The input
 `Series.model` uses the actual four forced rows. All indices below
@@ -36,7 +36,8 @@ structure Fourth (y : ℕ → K) : Prop extends Third y where
 
 /-- Orders one and two. In integer normalizations N₁ is −11520 V₁.
 After V₁ = 0, X₂ = −X₁²−n², use N₂−(192 D+576 E−832 n I₂−388) Q₂. -/
-theorem start (h : Kinematics y) (e : Early y) : Start y := sorry
+theorem start (h : Kinematics y) (e : Early y) : Start y :=
+  ⟨Initial.vel h e,Initial.spin h e,Initial.tilt h e,Initial.offset h e⟩
 
 /-- The pivot for c₃₀ in the unscaled M₃ is −30 n². -/
 theorem m_three (h : Kinematics y) (e : FiniteRows y) (r : Third y) : relation y := sorry

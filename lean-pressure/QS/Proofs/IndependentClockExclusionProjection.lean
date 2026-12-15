@@ -3,7 +3,7 @@ module
 public import QS.Lib.IndependentClockExclusionHeavyEnd
 public import QS.Lib.IndependentClockExclusionTests
 public import QS.Lib.IndependentClockExclusionReality
-public import QS.Lib.IndependentClockExclusionFibreEnd
+public import QS.Lib.IndependentClockExclusionStationEnd
 import Mathlib.Tactic.NormNum
 
 /-! The remaining two-stage comparison statements. All equations refer
@@ -20,9 +20,12 @@ variable {u : Site}
 
 /-- X161 slow, taking a clock endpoint. X165 projection §§1–2 for
 the extra tilt. The terminal N comparison includes the real profiles. -/
-theorem slow_limits (h : u.Slow) (hy : OrdGe u.o u.Y (-1))
-    (hb : ∀ r, OrdGe u.o (u.X r) 0 ∧ OrdGe u.o (u.U r) 0 ∧ OrdGe u.o u.T 0) :
-    ∃ e : u.EndPoint, Residue e.speed (e.spin^2) := sorry
+theorem slow_limits (h : u.Slow) (hy : OrdGe u.o u.Y (-1)) :
+    ∃ e : u.EndPoint, Residue e.speed (e.spin^2) := by
+  obtain ⟨f⟩ := h.fibre hy
+  obtain ⟨o,ho⟩ := f.second_order
+  let p : f.Watch := ⟨o,ho⟩
+  exact p.limits
 
 /-- The corner comparison hypotheses supplied to the coefficient tests. -/
 structure ChartAt (e : u.EndPoint) : Prop where
@@ -81,7 +84,7 @@ theorem ChartAt.second (h : ChartAt e) (ha : ¬u.present 1 1) (hb : u.present 2 
 
 theorem Slow.impossible (h : u.Slow) : False := by
   have hy := slow_spin h
-  obtain ⟨e,he⟩ := slow_limits h hy (u.slow_bound h hy)
+  obtain ⟨e,he⟩ := slow_limits h hy
   have hh : ChartAt e := ⟨h,hy,e.slopeSign,he.speed,low_rank _ _⟩
   exact hh.second hh.first (u.data.pairs.resolve_left hh.first)
 
