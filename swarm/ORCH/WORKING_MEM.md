@@ -778,6 +778,8 @@ Read in separate calls so no file is truncated.
 
 - X234 started 2026-12-15 14:51 EST. Astra xhigh, 12-13, 5 GB, 5 h, worktree. pressure disk examples for 18 and 19. Prove both witnesses using a shared disk and the existing pressure equations.
 
+- X253 started 2026-12-15 14:56 EST. Astra xhigh, 8-11, 5 GB, 5 h, worktree. the meridian via the joint atlas in 42. Implement the reviewed topological simplification in section 3 of X250.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a

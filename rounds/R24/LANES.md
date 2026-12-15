@@ -76,8 +76,6 @@ X245 reserved for [The two final harmonic filters (25)](../../swarm/X245/BRIEF.m
 
 X246 reserved for [Two rational-function obstructions on the clock curve (25)](../../swarm/X246/BRIEF.md), Astra xhigh, after X211.
 
-X253 reserved for [the meridian via 01 on the punctured filling](../../swarm/X253/BRIEF.md), Astra xhigh, after X250 review.
-
 X254 reserved for [the simplest passing checks for 23](../../swarm/X254/BRIEF.md), Astra xhigh, after X225 and the corresponding X240 comparisons.
 
 Next free IDs: M262 (Claude, on hold), X254 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
@@ -231,3 +229,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X224 | the shorter fast point argument in 20 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 14:36, 5 h | RUNNING. [Brief](../../swarm/X224/BRIEF.md). Implement X250’s direct contradiction at the fast point in 20. |
 | X240 | matched timings for the generated pressure checks | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-15 14:37, 5 h | RUNNING. [Brief](../../swarm/X240/BRIEF.md). Compare the same checks with and without splitting in private cluster copies. |
 | X234 | pressure disk examples for 18 and 19 | worktree, Astra xhigh, 12-13, 5 GB | 2026-12-15 14:51, 5 h | RUNNING. [Brief](../../swarm/X234/BRIEF.md). Prove both witnesses using a shared disk and the existing pressure equations. |
+| X253 | the meridian via the joint atlas in 42 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-15 14:56, 5 h | RUNNING. [Brief](../../swarm/X253/BRIEF.md). Implement the reviewed topological simplification in section 3 of X250. |
