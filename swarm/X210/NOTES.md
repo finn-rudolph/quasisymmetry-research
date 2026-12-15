@@ -1,4 +1,4 @@
-STATUS 00:59 | now: second-order signed corrections | since last: pole and zero directions excluded, constant endgame proved | next: compatibility, then dependence
+STATUS 01:49 | now: specializing the two large-torsion arguments | since last: compatibility and both surface charts checked | next: finish specialization and audit 24
 
 Working on companion 24 in lean-pressure only, branch X210. Source selection as in
 X179 and its review. The center is formal, with no use of a smooth Riccati or
@@ -111,3 +111,21 @@ and the same dependency on the second part of 19. No GAP, no inbox.
   At an independent place take H→0 with x−Y in the base, U→1.
 * First package check timed out after 900 s in unrelated modules under
   high shared memory pressure. Retrying with 3600 s and one thread.
+
+Checked through 81e4683. No mathematical GAP. Read the 01:15 INBOX and
+using flock swarm/.state/pressure-slot-3.lock before all new Lean runs.
+The package check passed at the two-hole milestone e3c6e3f in the previous
+update. Next run it again on the completed proof.
+* Translated through Compatibility prove both signed identities from the
+  tame signed place and its Euler estimates for E and F. TruncateM discards
+  terms whose total order already exceeds two before changing coordinates.
+  All three jet row checks passed, M taking 44 s.
+* LimitRing gives a quotient by the ideal of elements high under all
+  iterates. SurfaceRows through SurfaceFlow prove that b=768e³H⁵d and
+  g=12288ne⁴H⁶c are controlled under 8eHD. In the quotient Indicial
+  excludes a pole of V directly, and bounded V by Bézout after three
+  differentiations and subsequent specialization to U=1.
+* Drafts of the remaining specializations in SignedActual, SurfaceLift,
+  SurfaceEnd, Dependence replace the two named holes. Currently checking
+  numeral coercions in the subring and the sign of j². Main theorem
+  factors through of_increments so the audit can isolate 19.
