@@ -1,4 +1,4 @@
-STATUS 23:25 | now: Hessian estimates from Laplacian | since last: proved support selection from local barriers, including corners | next: derive local trace bound and connect to 39
+STATUS 00:00 | now: connecting the cylindrical calculation to spatial jets | since last: support_records closed, normalized strain induction proved | next: ordered derivatives, fit estimates
 Worktree X196. Only lean-pressure/QS/Proofs/CoreZero*.lean and ZeroHessianRotation.lean.
 See BRIEF.md. Workstation deadline 02:00 EST. No source GAP seen.
 CoreZeroShell.near_of_shell uses 33 under positive pairing, order zero, and
@@ -117,3 +117,71 @@ built with the touching quadratic test. At a minimizing support x,
 σD²Ψ ≥ d D²side + A Dside ⊗ Dside where |σ|=1, σa=|a|. It remains to
 derive the two scalar inequalities by the trace bound, using
 |tr D²Ψ| ≤ C(|J|+‖DΨ‖) + size/100 and |J| ≤ C size.
+
+23:40. 4b6d4ea built 39 with support_records fully proved. Three open
+inputs in CoreZeroOpen. Trying an alternative to O5 for SmallFit, independent
+of the harmonic pressure calculation. New argument below is work in progress.
+
+Fix fitted rotation at z. In its cylindrical frame use X=ρ∂ρ, Y=ρ∂y,
+D=∂φ, so [X,Y]=Y. Write K=(ρu,ρ(1+h),ρw) in orthonormal slots. Six
+strains of K are A=(X+1)u, B=(Yu+(X+1)w)/2, C=Yw,
+E=u+Dh, F=Xh+Du, G=Yh+Dw, the last two doubled. A+C+E=0.
+Let Q=XE−DF, P=YE−DG, L=−Q−E, R=DP+(X−1)G−YF.
+Exact commutations give Xu=D²u+Q, Yu=D²w+P, Yw=−(1+D²)u+L,
+DXw=D(1+D²)w+R. Cross YDXw=D(X−1)Yw to obtain
+  2D(1+D²)u = D(X−1)Q + D(X−(2+D²))E + YR =: Z.
+  2D³(1+D²)w = Y Z − 2D(1+D²)P.
+By strain (80), if g=Bρ/Bφ, k=By/Bφ then F=−2(g A+k B),
+G=−2(g B+k C), E=−(gF+kG)/2 modulo errors bounded through all fixed
+spatial orders by any fixed positive power of ‖dΨ‖ (08).
+Goal: all fixed fitted jets o(size^n) successively for n=1,2. Contradict
+by normalizing on a bad sequence z approaching one core point. Norm H
+is maximum of |h| and of |X^iY^jD^p (u,w)| through odd weight J≥11
+where weight=2i+2j+p, over one K period. Suppose H dominates size^n
+up to a constant. For n=1 all higher derivatives of the departure are
+o(1) by smoothness and flatness. For n=2 they are o(size) by the n=1
+result at J+4. Thus size times higher derivatives gives o(H). The size
+and ‖dΨ‖ are comparable to their own values at z along the orbit.
+In ratios g,k derivatives of weights 0 through 2 are O(H+size), by
+dΨ=B×K and differentiating KΨ=0 angularly. Their derivatives through
+weight 5 are o(1) including all angular prolongations of the 2nd
+transverse derivatives (core Ψ cubic vanishes and K formally rigid).
+Terms in D^p F,G and other derivatives thereof of weight b≤J+1
+are o(H) provided the u,w rows below weight b−1 are already o(H).
+Indeed, ≤2 weight on ratio uses size+H times unnormalized higher
+derivative of strain, weight 3 gives o(1) times a normalized row,
+and at weight ≥4 the remaining row has weight ≤b−2. For E derivatives
+through J+2 use two ratios. At weights through 5 the F,G derivatives
+are o(H) unconditionally. At weight 6 only third transverse derivatives
+of g,k times A,B,C can survive. Thus Z=o(H), YZ is a real linear
+combination of A,B,C up to o(H), and coefficients tend to constants
+on the orbit by rotational core jets (no vacuum agreement through three).
+D on normalized jets means time derivative modulo o(1) by W=O(H) and
+all higher derivatives of raw W tending to zero. Mean of u,w,h and
+pure X^i w through i=floor(J/2) is o(H), by return and differentiated
+return using angular and vertical shifts. Only derivatives of flow of
+order one must approach the rigid ones if proving means successively.
+D(1+D²)u=o(H) gives (1+D²)u=o(H) by periodicity and mean. Dh=−u+E
+then h=Du+o(H) by the mean. Fit u(0)=h(0)=0 kills u,h and A,C.
+Remaining D³(1+D²)w=c B+o(H), DB=D(1+D²)w+o(H), real constant c.
+Skewness via derivative of B(D²+D⁴)w−((D+D³)w)²/2 gives c B=o(H)
+by periodicity. Thus w reduces to one harmonic, killed by w(0)=Dw(0)=0.
+Iterate the four commutations and crossed equations in weight to
+eliminate all jets. For pure X^m w use DX^m w within J (odd J) and the
+mean. This yields the contradiction and avoids Fourier series and
+a lower power bound on shear. Need formal proofs of these steps.
+
+00:00. No INBOX. d5558b6 built CoreZeroStrain through the normalized
+weighted induction, including the low periodic argument. CoreZeroSignals
+defines the quotient ring Q of bounded real signals on the periods by
+uniformly vanishing signals. Diff is an existential periodic derivative
+relation in Q. CoreZeroShadow uses an additive projection onto bounded
+signals to transport identities even when the highest slots being
+cancelled need not be bounded separately. CoreZeroStair vanishes by
+strong induction, with odd final weight. CoreZeroStrain applies the
+weighted Leibniz rule to the six strains modulo negligible errors and
+proves the hypotheses for that induction. In fact it suffices to
+know all pure radial means of w vanish and that h has zero mean.
+Operators, Reorder, Samples give actual differential operators applied
+on pairs (z,x) with first argument frozen. The cylindrical route is
+still in progress, not yet connected into CoreZeroOpen.
