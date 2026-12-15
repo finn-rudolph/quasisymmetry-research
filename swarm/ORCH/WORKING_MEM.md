@@ -618,7 +618,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X237–X239 ready for 27. See LANES and respect shared files.
 
-- X231 started 2026-12-15 08:32 EST. Astra xhigh, 4-5, 5 GB, 5 h, worktree. the vertical and radial rank one examples. Prove the witness of 12 and both controls used in later examples.
+- X231 proved witness 12 at 3c45022. No new open lemma or GAP. Reuse the vertical and radial controls in witnesses 13, 15 and 16.
 
 - X222 started 2026-12-15 08:34 EST. Astra xhigh, 2-3, 5 GB, 5 h, worktree. signed limits on the pressure conic. Prove the signed asymptotic limits for 20.
 
