@@ -1,8 +1,7 @@
 module
 
 public import QS.Proofs.ParticularAlgRadial
-public import QS.Lib.ParticularAlgFast
-public import Mathlib.FieldTheory.RatFunc.Basic
+public import QS.Proofs.ParticularAlgSurface
 
 /-! The moving, positive-norm part of companion 20. Work at a fixed
 center. The algebraic geometry sees only the pole estimate for the
@@ -17,29 +16,7 @@ open Pressure LaurentSeries Polynomial
 
 noncomputable section
 
-/-- Specialization at the transcendental R of the last fast comparison.
-The target is the rational function field, before taking any further
-algebraic extension. -/
-def FastPlace (N : ℂ⸨X⸩) : Prop :=
-  ∃ (φ : orbit N →ₐ[ℂ] RatFunc ℂ) (H : RatFunc ℂ) (e a b d A B D : ℂ),
-    FastEquations (algebraMap ℂ[X] (RatFunc ℂ) X) H (φ (start N)) e a b d A B D
-
-theorem Spectrum.no_fast_place {a : Spectrum ℂ⸨X⸩} {w : ℝ} (hw : w ≠ 0)
-    (ha : a.Eigen w) : ¬FastPlace a.value := by
-  rintro ⟨φ, H, e, b₁, b₂, b₃, A, B, D, h⟩
-  rw [← image_value hw ha φ] at h
-  exact (image hw ha φ).not_fast h
-
 variable {d : PressureData} {J : Set ℝ} {s : ℝ}
-
-/-- Remaining geometric reduction of X153 P,S,F with X158 §§2–4.
-In the transcendental norm case, exclude the other principal directions,
-secondary equilibria and the constant-R fast cases. The surviving
-fast recurrence must specialize the algebra of residual derivatives
-to rational functions of R with the displayed M₈ and N₇ constraints. -/
-theorem fast_of_transcendental_norm (h : Chart d J s)
-    (hv : PoleBound (residual d s)) (hG : taylorAt d.Gc s ∉ alg (taylorAt d.k s)) :
-    FastPlace (residual d s) := sorry
 
 /-- The independent tilt test, after both components have become
 algebraic. The Fourier hypothesis is no longer needed. -/

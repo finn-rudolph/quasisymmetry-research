@@ -1,4 +1,4 @@
-STATUS 23:07 | now: fast point | since last: joint.md proved, main builds modulo signed_endpoint, finite_endpoint, fast_of_transcendental_norm | next: formal residual specialization and scaled endpoint rules
+STATUS 23:27 | now: fast recurrence | since last: differential residual closure, last Fourier obstruction, formal fast specialization | next: separate finite fast checks from recurrence
 
 X199 works on 20 in lean-pressure only. Use its TaylorField modules and
 PressureRowModelVars for RatesOn and smoothness. The four-row pilot
@@ -62,3 +62,16 @@ argument and sixth-order coefficient comparison. No GAP identified.
 The Q₂ first-order system is Speed.Prescribed.system. The forced
 rotation equation is Speed.Prescribed.forced. Chart now lives in
 ParticularAlgChart so the geometric branches can be independent.
+
+23:27. Target builds modulo signed_endpoint, finite_endpoint,
+fast_branch and fast_tests. The latter two split the former
+fast_of_transcendental_norm between X153 P,S and the graded
+setup and X153 F jet comparisons. ParticularAlgExpansion through
+ParticularAlgCurve prove the Fourier contradiction and exclusion
+of the two leading projections. Nilpotence is needed only per
+coefficient. ParticularAlgDisk, Source, Closure, Residual show
+that the entire differential orbit of C₄₃ with degree 3 removed
+belongs to the differential ring of the lower coordinates. This
+works for arbitrary profiles and even drops smoothness of degree
+4 modes. Frame puts the two together. There is no need even for
+the order-seven bound at the fast point. No GAP identified.
