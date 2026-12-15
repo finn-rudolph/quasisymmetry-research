@@ -39,8 +39,14 @@ combination of the modes of `y, d, u`.
   - the normalized limit on a maximizing meridian, the period conditions (9) and `hU = 0`, and a point with
     `k ≠ 0`.
 
-  It is open because that frame, the system and the compactness argument are not formalized. It is a multi-day
-  formalization.
+  Proved general inputs:
+  - `abs_iteratedDeriv_le_rpow`, (1) in one variable;
+  - `norm_exp_mul_I_sub_one_mul_le`, the return lemma for `Th + inωh = ℰ_n` over a closed meridian. This gives
+    the phase-shift bound `|A| sup|h| ≤ C_n F^{2−τ}`.
+  - `exists_curvature_ne_zero`: a closed regular plane curve has a point with `k ≠ 0`.
+
+  It is open because the frame, (3), the system (5)–(8) and the normalized limit are not formalized. That is a
+  multi-day formalization.
 * **`zeroJoin_high_modes`**: there is one `n₀` such that for every `η > 0`, `‖mode_n‖ ≤ η M / n²` for all
   `|n| ≥ n₀` on `D_ε` for small `ε`. This is X155 §4 (11), with determinant.md, geometry.md and REVIEW §§3–5. It
   needs:
@@ -86,8 +92,10 @@ prove the analytic estimate, which also needs (1), (3) and the passage from (10)
 | `ZeroJoinLeaves.lean` | leaf continuity: an open `W ⊇ S_{t₀}` contains `S_t` for `t` near `t₀` | proved |
 | `ZeroJoinDifference.lean` | node lemma of X155 §4 (`j`-th forward difference, one of `j+1` nodes) | proved, general |
 | `ZeroJoinInterpolate.lean` | one-variable interpolation estimate (1): `|g^{(j)}| ≤ K (1+C) F^{1−j/m}` on a grid of mesh `F^{1/m}`, both ends | proved, general |
+| `ZeroJoinReturn.lean` | return lemma: `y' = qy + E` periodic over `[0, P]` gives `|e^{∫q} − 1| |y(0)| ≤ ϱ ε P`; pure-phase form | proved, general |
+| `ZeroJoinCurve.lean` | a closed regular `C²` plane curve has a point with `x'y'' − y'x'' ≠ 0` | proved, general |
 
-The last two are not imported by the proof of 34. They are ready-made inputs to the two open lemmas, and
+The last four are not imported by the proof of 34. They are ready-made inputs to the two open lemmas, and
 `check.sh` builds them.
 
 ## Route and departures from the source
@@ -128,6 +136,9 @@ The last two are not imported by the proof of 34. They are ready-made inputs to 
   - `norm_le_of_modeWeight_bound` (Fourier inversion with `1/(1+n²)` weights);
   - `exists_node_le_abs` and `abs_fwdDiff_iterate_le` (forward-difference nodes);
   - `abs_iteratedDeriv_le_interp` and `abs_iteratedDeriv_le_rpow` (interpolation estimate (1) in one variable);
+  - `norm_exp_sub_one_mul_le` and `norm_exp_mul_I_sub_one_mul_le` (return multiplier of a periodic linear
+    equation, as in X155 §3 and X186 `rotation.md` §4);
+  - `exists_curvature_ne_zero` (closed regular plane curves are somewhere curved);
   - `integral_rotateBack_flow_eq_zero` (exact zero mean of any free `2π` action against a rotation);
   - `zeroJoin_orbit_comparison`, a template for comparing a flow with the rotation over one turn.
 - Isodynamic levels: nothing proved here bears on them. In X155 §4 the only place a lower bound on `A` might enter
