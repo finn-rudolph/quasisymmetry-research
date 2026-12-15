@@ -35,14 +35,15 @@ def Adjacent (b : Background) (P : F → Prop) (j h i : ℕ) (u : F) :=
 theorem Adjacent.all (e : Adjacent b P j h i u) (c : Closed b P) (a : h < j)
     (d : m+n = j) (y : m ≤ i) (z : n ≤ h) :
     P (readout (powers b m n) u - readout (powers b (j-h) h) u) := by
-  by_cases q : n = h
-  · have p : m = j-h := by omega
-    rw [q,p,sub_self]
+  generalize eq : h-n = l
+  induction l generalizing m n with
+  | zero =>
+    rw [show n = h by omega,show m = j-h by omega,sub_self]
     exact c.zero
-  obtain ⟨r,rfl⟩ : ∃ r, m = r+2 := ⟨m-2,by omega⟩
-  exact c.chain (e r n d y (by omega))
-    (e.all c a (m := r+1) (n := n+1) (by omega) (by omega) (by omega))
-termination_by h-n
+  | succ l ih =>
+    obtain ⟨r,rfl⟩ : ∃ r, m = r+2 := ⟨m-2,by omega⟩
+    exact c.chain (e r n d y (by omega))
+      (ih (m := r+1) (n := n+1) (by omega) (by omega) (by omega) (by omega))
 
 theorem sig_probe (b : Background) (a : 15 ≤ j) (w : j ≤ 17) (p : j-7 ≤ h) (q : j-8 ≤ i) :
     Probe b j 0 h i 10 (sig b j) := by
@@ -85,7 +86,7 @@ theorem Adjacent.rep (e : Adjacent b P j h i u) (c : Closed b P)
     Rep b P j 0 h i u (pick b j u) := by
   have r := powers_rep c t (fun _ _ d y z => e.all c a d y z)
   apply r.change c
-  simpa only [neg_sub] using c.neg (r.eval s)
+  simpa only [neg_sub,pick,readout] using c.neg (r.eval s)
 
 theorem lapZ_lead {l : Word} (c : Closed b P)
     (t : Paid b P (j-1) 0 (h+2) (i+2) u) (s : Test b j 2 h i k l) :
@@ -96,7 +97,8 @@ theorem lapZ_lead {l : Word} (c : Closed b P)
   have r := s.cons (z.up s.start)
   have m (a : Slot) (g : Good b 10 a) :=
     c.chain ((t.op c g).op_lead c s z) (t.op_lead c r g)
-  have q := fr_sub ((t.op c z).order.sm (input _)) ((t.op c y).order.sm (input _)) l
+  have q := fr_sub (((t.op c z).op c z).order.sm (input _)) (((t.op c y).op c z).order.sm (input _)) l
+  unfold lapZ
   apply c.eq _ (q.symm.sub (Same.refl _))
   rw [sub_sub_sub_comm]
   exact c.sub (m _ z) (m _ y)
