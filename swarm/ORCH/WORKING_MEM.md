@@ -93,7 +93,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–11, 31 and 42. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 14,496 declarations on 5f1f5d9. Six-kernel checks
+  Ordinary check PASS, 15,301 declarations on 5264ac0. Six-kernel checks
   passed 01–11, 31, 42 and all twenty-five proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
@@ -365,16 +365,19 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - M249 review accepted at e97a208. One new Carleman lemma in 33 besides 32.
   Both nonzeroPairingJoin_of and local_cauchy still depend on it.
 
-- M250 started 2026-12-14 17:58 EST. Opus xhigh, 4-5, 4 GB, 5 h, worktree. continuation at zero pairing. Develop 34 on regular tori and separate estimates for reuse.
+- M250 accepted at d322481. 34 now requires fixed modes and high modes.
+  See the referee for frame order and limits of the isodynamic aside.
 
-- Queue X187 follows M252 in 32, X188 follows M246 in 17, X189 follows M249 in 33.
+- X187 follows M252 in 32, X188 follows M246 in 17, X189 follows M249 in 33.
   All three reductions reviewed and integrated. Respect the reporting corrections in the reviews.
 
 - M252 accepted at 4c0024b. Only jet_energy and jet_moment remain in 32.
   X187 should use the explicit calculation in the review.
   Combined M249 and M252 at 9e107fc, passed job 33111459, merged 6509ff9.
 
-- M253 proof review of 45c5a85 since 19:46. Reconstruction in 12 reduced to jet_velocity. Final build needs full check. Opus 242 turns, 5,134,587 ms, $24.42 reported.
+- M253 accepted at 9e7b6a2. Final check passed. Reconstruction in 12
+  needs jet_velocity. See review for tangent term and pairing corrections.
+  Combined M250 and M253 at 5264ac0, passed job 33116500, merged 32b6d28.
 
 - M254 started 2026-12-14 18:48 EST. Opus xhigh, 2-3, 4 GB, 5 h, worktree. radial transport for the definite disk. Prove the force, gauge and splitting assertions of 18.
 
@@ -390,6 +393,16 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   Preserve both directories at integration. Check all inherited changes.
   Unfinished M256 and M257 files preserved at 5bad96a and ba10a67.
   M255 has a provisional result only. Referee the full successor work.
+
+- X187 started 2026-12-14 19:54 EST. Astra xhigh, 4-5, 4 GB, 5 h, worktree. the remaining Frenet identities. Prove the two local jet identities to close 32.
+
+- X188 started 2026-12-14 19:55 EST. Astra xhigh, 8-11, 4 GB, 5 h, worktree. the local chart near a definite axis. Construct a smooth local Boozer chart for 17.
+
+- Next proof work X189 (33), X190 (14 and 15), X195 (12),
+  X196 (39), X197 (34) and X198 (19). All Astra xhigh.
+
+- X191 finished proof of 18 at 9a5a6ec with M254's saved progress.
+  No GAP or open lemma. Integrate and replay RadialTransport.
 
 ## Round 23
 
@@ -527,7 +540,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   with the proof heading and an X ID. Review using pressure_proof_review.sh
   when required. See HOWTO. The last Opus turns M250 and M253–257 were
   asked to wrap up. The main .stop flags prevent any Claude restart.
-  Once each launcher has exited remove its ORCH stop flag before review.
+  All six Opus processes ended. M250 and M253 concluded their current
+  turns, were reviewed and merged. X191–194 are the four active handoffs.
 
 - User, 14 Dec 07:42. Up to six parallel agents, superseding the four
   in rules/ORCH.md. Keep the user's rules files intact. Use 0-1, 2-3,
@@ -558,4 +572,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X195 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X199 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
