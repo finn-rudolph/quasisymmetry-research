@@ -1,0 +1,98 @@
+X225 workstation measurements on 2026-12-15. All runs incremental.
+Lake per-module wall times below are its rounded values. Only lane modules shown.
+GNU time on the wrapper shows user+system seconds, elapsed seconds including the shared queue, maximum process RSS in KiB and exit code.
+A process exit 137 coincided with the cgroup oom_kill counter increasing. No single declaration was isolated.
+
+phase1
+Tue Dec 15 05:57:34 EST 2026
+✔ [5685/5691] Built QS.Proofs.QuarticRigidityHalfSplit (10s)
+✔ [5687/5691] Built QS.Proofs.QuarticRigidityHalfSplitFold (2.5s)
+✔ [5688/5691] Built QS.Proofs.QuarticRigidityHalfSplitGuards (2.5s)
+✔ [6008/6021] Built QS.Proofs.QuarticRigidityHalfSplitLongN (224s)
+✔ [6012/6021] Built QS.Proofs.QuarticRigidityHalfSplitLongL (273s)
+✔ [6018/6021] Built QS.Proofs.QuarticRigidityHalfSplitLongT (102s)
+✔ [6020/6021] Built QS.Proofs.QuarticRigidityHalfSplitTransfer (90s)
+cpu 549.65+117.68 elapsed 1107.65 maxrss 4012788 exit 0
+Tue Dec 15 06:16:01 EST 2026
+
+phase2
+Tue Dec 15 06:16:12 EST 2026
+✖ [6022/6119] Building QS.Proofs.QuarticRigidityHalfSplitNormal (221s)
+error: QS/Proofs/QuarticRigidityHalfSplitNormal.lean:2265:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+✔ [6029/6119] Built QS.Proofs.QuarticRigidityHalfBasisC52 (22s)
+cpu 252.74+43.03 elapsed 378.23 maxrss 4858460 exit 1
+Tue Dec 15 06:22:31 EST 2026
+
+phase3
+Tue Dec 15 06:29:23 EST 2026
+✖ [5689/5691] Building QS.Proofs.QuarticRigidityHalfSplitScale (8.7s)
+error: QS/Proofs/QuarticRigidityHalfSplitScale.lean:228:40: Type mismatch: After simplification, term
+error: QS/Proofs/QuarticRigidityHalfSplitScale.lean:229:41: Type mismatch: After simplification, term
+✔ [6012/6089] Built QS.Proofs.QuarticRigidityHalfSplitNormal (213s)
+✔ [6014/6089] Built QS.Proofs.QuarticRigidityHalfSplitMinorN (179s)
+✔ [6016/6089] Built QS.Proofs.QuarticRigidityHalfSplitMinorL (279s)
+✖ [6018/6089] Building QS.Proofs.QuarticRigidityHalfSplitMinorTData0 (212s)
+error: Lean exited with code 137
+cpu 737.94+148.06 elapsed 1208.72 maxrss 4892404 exit 1
+Tue Dec 15 06:49:32 EST 2026
+
+links
+Tue Dec 15 06:49:39 EST 2026
+cpu 184.47+12.62 elapsed 469.94 maxrss 1944692 exit 0
+Tue Dec 15 06:57:29 EST 2026
+
+phase4
+Tue Dec 15 06:58:08 EST 2026
+✔ [6016/6117] Built QS.Proofs.QuarticRigidityHalfSplitScale (11s)
+✔ [6018/6117] Built QS.Proofs.QuarticRigidityHalfSplitCrossNLBack (99s)
+✔ [6020/6117] Built QS.Proofs.QuarticRigidityHalfSplitCrossNLData0 (182s)
+✔ [6022/6117] Built QS.Proofs.QuarticRigidityHalfSplitCrossNL (222s)
+✔ [6024/6117] Built QS.Proofs.QuarticRigidityHalfSplitCrossLNBack (98s)
+✔ [6026/6117] Built QS.Proofs.QuarticRigidityHalfSplitCrossLNData0 (184s)
+✔ [6028/6117] Built QS.Proofs.QuarticRigidityHalfSplitCrossLN (49s)
+✔ [6030/6117] Built QS.Proofs.QuarticRigidityHalfSplitMinorTData0 (149s)
+✔ [6032/6117] Built QS.Proofs.QuarticRigidityHalfSplitMinorT (71s)
+✔ [6034/6117] Built QS.Proofs.QuarticRigidityHalfSplitJacobianData0 (210s)
+✔ [6036/6117] Built QS.Proofs.QuarticRigidityHalfSplitJacobian (132s)
+✔ [6038/6117] Built QS.Proofs.QuarticRigidityHalfSplitBinormalData0 (132s)
+✔ [6040/6117] Built QS.Proofs.QuarticRigidityHalfSplitBinormal (156s)
+✔ [6042/6117] Built QS.Proofs.QuarticRigidityHalfSplitChecks (231s)
+✔ [6044/6117] Built QS.Proofs.QuarticRigidityHalfSplitSupport (105s)
+✖ [6046/6117] Building QS.Proofs.QuarticRigidityHalfSplitWindNRows (164s)
+error: Lean exited with code 137
+cpu 1632.03+376.16 elapsed 2439.34 maxrss 4881772 exit 1
+Tue Dec 15 07:38:47 EST 2026
+
+phase5
+Tue Dec 15 07:40:00 EST 2026
+✔ [6046/6143] Built QS.Proofs.QuarticRigidityHalfSplitTorsionLData0 (88s)
+✔ [6048/6143] Built QS.Proofs.QuarticRigidityHalfSplitTorsionLData1 (64s)
+✔ [6050/6143] Built QS.Proofs.QuarticRigidityHalfSplitTorsionL (124s)
+✔ [6052/6143] Built QS.Proofs.QuarticRigidityHalfSplitAlongNData0 (108s)
+✔ [6054/6143] Built QS.Proofs.QuarticRigidityHalfSplitAlongNData1 (88s)
+✔ [6056/6143] Built QS.Proofs.QuarticRigidityHalfSplitAlongNData2 (152s)
+✔ [6058/6143] Built QS.Proofs.QuarticRigidityHalfSplitAlongN (155s)
+✔ [6060/6143] Built QS.Proofs.QuarticRigidityHalfSplitWindNRows (135s)
+✔ [6062/6143] Built QS.Proofs.QuarticRigidityHalfSplitWindN (151s)
+✔ [6064/6143] Built QS.Proofs.QuarticRigidityHalfSplitDerivativeLData0 (53s)
+✔ [6066/6143] Built QS.Proofs.QuarticRigidityHalfSplitDerivativeLData1 (61s)
+✔ [6068/6143] Built QS.Proofs.QuarticRigidityHalfSplitDerivativeL (32s)
+✔ [6070/6143] Built QS.Proofs.QuarticRigidityHalfSplitAlongLData0 (42s)
+✔ [6072/6143] Built QS.Proofs.QuarticRigidityHalfSplitAlongLData1 (55s)
+✔ [6074/6143] Built QS.Proofs.QuarticRigidityHalfSplitAlongL (50s)
+✔ [6076/6143] Built QS.Proofs.QuarticRigidityHalfSplitWindLRows (93s)
+✔ [6078/6143] Built QS.Proofs.QuarticRigidityHalfSplitWindL (114s)
+✔ [6080/6143] Built QS.Proofs.QuarticRigidityHalfSplitWindTRows (44s)
+✔ [6082/6143] Built QS.Proofs.QuarticRigidityHalfSplitWindT (84s)
+✔ [6084/6143] Built QS.Proofs.QuarticRigidityHalfSplitKeys (18s)
+✔ [6086/6143] Built QS.Proofs.QuarticRigidityHalfSplitOUTUNData0 (47s)
+✔ [6088/6143] Built QS.Proofs.QuarticRigidityHalfSplitOUTUNData1 (66s)
+✔ [6090/6143] Built QS.Proofs.QuarticRigidityHalfSplitOUTUNData2 (33s)
+✔ [6092/6143] Built QS.Proofs.QuarticRigidityHalfSplitOUTUNData3 (39s)
+✔ [6094/6143] Built QS.Proofs.QuarticRigidityHalfSplitOUTUNData4 (65s)
+✔ [6096/6143] Built QS.Proofs.QuarticRigidityHalfSplitOUTUNData5 (45s)
+✔ [6098/6143] Built QS.Proofs.QuarticRigidityHalfSplitOUTUN (32s)
+✖ [6100/6143] Building QS.Proofs.QuarticRigidityHalfSplitOUTULData0 (80s)
+error: Lean exited with code 137
+cpu 1653.85+332.03 elapsed 2926.86 maxrss 4870940 exit 1
+Tue Dec 15 08:28:47 EST 2026
