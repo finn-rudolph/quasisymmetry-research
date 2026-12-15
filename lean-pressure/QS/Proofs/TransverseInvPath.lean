@@ -5,7 +5,7 @@ public import QS.Proofs.TransverseInvPlaceData
 public import QS.Proofs.TransverseInvConic
 public import QS.Proofs.TransverseInvLift
 public import QS.Proofs.TransverseAlgBranch
-public import QS.Proofs.TransverseAlgFamilies
+public import QS.Proofs.TransverseAlgCompact
 public import QS.Proofs.TransverseAlgAngular
 public import QS.Proofs.TransverseAlgCancelRate
 public import QS.Proofs.TransverseAlgComponents
@@ -55,17 +55,26 @@ section
 
 variable {v : QS.MixedArc.Place LField}
 
+/-- Remaining polar identities for the actual corrected C and M rows.
+The principal field needs only their classes modulo lower weight and 1/G. -/
+theorem Path.polar_rows (h : Path z) :
+    let a := Fast.Projective.radial z
+    let b := Fast.Projective.angular z
+    let s := Fast.Projective.second z
+    Fast.Projective.Lower z 2 (2*z.D s-Fast.Projective.rate z.X z.p z.T a b s) ∧
+    Fast.Projective.Lower z 3 (Fast.Projective.quartic z.X z.p z.T a b s) := sorry
+
 /-- Principal motion from constant-scale derivatives in the weighted
 chart, including the two leading jets for the N test. -/
-theorem Path.compact (h : Path z) (hj : J^2 = -1)
-    (hg : Transcendental (z.base J) z.G) (q : Fast.Generic z J v) :
-    Fast.Projective.Compact z v := sorry
+theorem Path.compact (h : Path z) (q : Fast.Generic z J v) :
+    Fast.Projective.Compact z v :=
+  Fast.Projective.compact h.toFlow h.spin q
+    ⟨Fast.Projective.radialLow h.toCorrect,h.polar_rows.1,h.polar_rows.2⟩
 
 /-- X153 P through the projective list, including the two uses of N
 on stationary directions. Here v is used only to measure orders. -/
-theorem Path.projective (h : Path z) (hj : J^2 = -1)
-    (hg : Transcendental (z.base J) z.G) (q : Fast.Generic z J v) :
-    Fast.Listed z J v := (h.compact hj hg q).list h.toCorrect q hj
+theorem Path.projective (h : Path z) (hj : J^2 = -1) (q : Fast.Generic z J v) :
+    Fast.Listed z J v := (h.compact q).list h.toCorrect q hj
 
 /-- Exclude the smaller p directions of P. They require the vertical
 and isolated point tests, the pure tilt lifts, and the conic at u=0. -/
@@ -96,7 +105,7 @@ theorem Path.iso_limit (h : Path z) (hj : J^2 = -1)
 theorem Path.principal_direction (h : Path z) (hj : J^2 = -1)
     (hg : Transcendental (z.base J) z.G) (hs : z.orbit ≤ closure (pairBase J z.K z.G)) :
     Fast.Principal z J :=
-  Fast.principal h.toFlow hj (fun _ => h.projective hj hg) (fun _ => h.no_other hj hg)
+  Fast.principal h.toFlow hj (fun _ => h.projective hj) (fun _ => h.no_other hj hg)
     (fun _ => h.conic_limit hj hg hs) (fun _ q dv p _ => h.iso_limit hj hg hs q dv p)
 
 end
@@ -121,7 +130,7 @@ theorem Path.norm_algebraic (h : Path z) (hj : J^2 = -1) :
     IsAlgebraic (z.base J) z.G := by
   by_contra hg
   obtain ⟨o,ho,hu,pole⟩ := exists_order_pole (show Transcendental (z.base J) z.G from hg)
-  have f := Fast.limits h.toFlow hj (fun _ => h.projective hj hg)
+  have f := Fast.limits h.toFlow hj (fun _ => h.projective hj)
     (fun _ => h.no_other hj hg)
   have hs := Fast.surface h.toFlow hj hg f
   have q := h.principal_direction hj hg hs
