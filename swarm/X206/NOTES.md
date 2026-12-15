@@ -1,6 +1,6 @@
-STATUS 03:09 | now: full pressure check | since last: fixed nonzero mode proved, ZeroJoinLocal builds | next: axiom audit and report
+STATUS 03:23 | now: done | since last: full pressure check passed, 292 fixed-mode declarations audited clean | next: high modes with X207
 
-The Lean work is on X206 through 9e3fa16. The only expected remaining dependency of 34 is the unmodified high-mode placeholder. The branch has separate ZeroJoinFixed and ZeroJoinHigh downstream of ZeroJoinEstimates. The vacuum project and frozen modules are untouched.
+The Lean work is on X206 through 9e3fa16. The only remaining dependency of 34 is the unmodified high-mode placeholder. The branch has separate ZeroJoinFixed and ZeroJoinHigh downstream of ZeroJoinEstimates. The vacuum project and frozen modules are untouched.
 
 The proof uses a,d,u,w=Xa,h,U=A Xu as the six modes. The transverse maximum principle makes a,d small. Commuting X,T gives Tw and Ts (s=Xu). At the join with a=d=0, Td=-ρ(bw+h+U), Tw=-ℓ k i n u. Once Td vanishes, Ts=i n I′(h-U-2α′u). Normalize by the maximum of F and the slab state sup. A single ultrafilter takes all moving limits, including at selected maxima. T derivatives of u,h,U tend to zero. Compactness and local charts separate possible limiting triples on each meridional slice. Real projections of s and s h attain extrema on compact subsets where the limiting triple is fixed. This gives both period constraints including hU=0, without bounding normalized s. Maximize x·T for nonzero curvature.
 
