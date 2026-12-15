@@ -1,4 +1,4 @@
-Last updated 2026-12-15 13:26 by the orchestrator
+Last updated 2026-12-15 13:28 by the orchestrator
 
 # Round 24: lanes
 
@@ -222,6 +222,6 @@ this table: the ID in the first column, the State in the last, starting with END
 | X233 | both signs of the definite primitive | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 12:42, 5 h | ENDED. Integration pending. [Witness 17 proved](../../swarm/X233/result.md). Astra 8,195,455 tokens. |
 | X249 | reflected rank one examples and scaling | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 12:52, 5 h | ENDED. Integration pending. [Witness 16 and the signed disk controls proved](../../swarm/X249/result.md). Astra 12,310,719 tokens. |
 | X244 | order two and slow variations on the clock curve | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-15 13:01, 5 h | RUNNING. [Brief](../../swarm/X244/BRIEF.md). Prove two estimates for 25 under their precise mode assumptions. |
-| X248 | the radial disk and local travelling wave | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 13:11, 5 h | RUNNING. [Brief](../../swarm/X248/BRIEF.md). Prove the geometric examples in witness 15. |
+| X248 | the radial disk and local travelling wave | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 13:11, 5 h | ENDED. Integration pending. [Witness 15 proved](../../swarm/X248/result.md). Astra 11,106,857 tokens. |
 | X247 | the vertical control and moving transverse arc | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 13:23, 5 h | RUNNING. [Brief](../../swarm/X247/BRIEF.md). Prove both examples in witness 13 without the open main statement. |
 | X250 | mathematical simplifications in the pressure proof | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-15 13:26, 5 h | RUNNING. [Brief](../../swarm/X250/BRIEF.md). Survey all branches and rank opportunities for shorter arguments. Read-only Lean review. |
