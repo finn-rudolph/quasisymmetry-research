@@ -3,7 +3,7 @@ module
 public import QS.Statements.RankOneDisk
 public import QS.Lib.RankDiskReconstructInduction
 public import QS.Lib.RankDiskReconstructJet
-public import QS.Lib.RankDiskReconstructArea
+public import QS.Lib.RankDiskReconstructPairing
 import QS.Lib.RankDiskFrameLinear
 import QS.Lib.RankDiskSources
 import QS.Lib.RankDiskJet
@@ -11,27 +11,28 @@ import QS.Lib.RankDiskJet
 /-! M253. The physical links of the reconstruction of 12 and the assembly of
 `RankDisk.reconstructed`.
 
-The actual objects are the jet polynomials (`RankDiskReconstructJet`) of the speed `q ∘ unshear`
-(through degree four), of `Λ ∘ unshear` (through degree three) and of the three Frenet components
-`(n, v, w)` of the actual displacement (through degree five) (`actualSpeed`, `actualLambda`,
-`actualShape`). The physical equations of a strength disk give, on these jets,
+The actual objects are the jet polynomials of the speed `q ∘ unshear` (through degree four), of
+`Λ ∘ unshear` (through degree three) and of the three Frenet components `(n, v, w)` of the actual
+displacement (through degree five) (`actualSpeed`, `actualLambda`, `actualShape`,
+`RankDiskReconstructVelocity`). The physical equations of a strength disk give, on these jets,
 
 * `jet_normalized`, `jet_force`: the two source equations (`normalized`, `force`) through degrees
-  four and three. These two are proved (`RankDiskReconstructSource`, `RankDiskReconstructForce`),
-  with the composition rule `jet_comp` (the jets of `f ∘ H` for `f` smooth on `[0, δ)` are those
-  of `f(0) + f'(0) H + f''(0)/2 H²` through degree four, `RankDiskReconstructComp`);
-* `jet_tangent`: `x E₁ + z E₂ = (ρ/F) E H` is flat (`covariant_x`, `covariant_y`, `bounds`);
-* `jet_norm`: `|B/F|² = 1/F` (`strength`);
-* `jet_area`: `det(Xₓ, X_z, B/F) = q/F` (`area`, `velocity`);
-* `jet_curl`: the curl `d(ρ/F) ∧ dH` is flat (`covariant_x`, `covariant_y`, `bounds`).
+  four and three (`RankDiskReconstructSource`, `RankDiskReconstructForce`, with the composition rule
+  `jet_comp` of `RankDiskReconstructComp`);
+* `jet_norm`: `|B/F|² = 1/F` (`strength`; `RankDiskReconstructVelocity`);
+* `jet_area`: `det(Xₓ, X_z, B/F) = q/F` (`area`, `velocity`; `RankDiskReconstructArea`);
+* `jet_tangent`, `jet_curl`: `E₁`, `E₂` vanish through degree four, since
+  `E₁ dx + E₂ dz = (ρ/F) dH̃` (`covariant_x`, `covariant_y`; `RankDiskReconstructPairing`).
 
-The four shape links are open (named lemmas, below). Everything else is proved: the degree-zero
-and degree-one data (`actualSpeed_zero`, `actualLambda_zero`, `actualShape_linear`, from M244's
-`RankDiskFrameLinear`), the identification of the free coefficient (`actualShape_free`, by the
-definition of `data.f`), the two source links, and the induction (`RankDiskReconstructInduction`).
-So `reconstructed_of_links` proves `d.Reconstructed` from the four shape links, in both kernel
-orientations and without the branch hypothesis; `rows_of_links` proves the rows of degree `2..4`
-from the same links (`jet_curl` and `curl_step`). -/
+All six are proved here from two open named lemmas: the frame link `jet_velocity` (the jets of the
+components of `B/F` in `(N/k, kL, T)` are `velocity` of the actual shape through degree four) and
+the flatness `jet_multiplier_flat` of the multiplier `ρ` at the axis (the latter only for
+`jet_tangent`, `jet_curl`). Everything else is proved: the degree-zero and degree-one data
+(`actualSpeed_zero`, `actualLambda_zero`, `actualShape_linear`, from M244's `RankDiskFrameLinear`),
+the identification of the free coefficient (`actualShape_free`, by the definition of `data.f`), and
+the induction (`RankDiskReconstructInduction`). So `reconstructed_of_links` proves `d.Reconstructed`
+in both kernel orientations and without the branch hypothesis; `rows_of_links` proves the rows of
+degree `2..4` from the same inputs (`jet_curl` and `curl_step`). -/
 
 @[expose] public section
 
@@ -43,7 +44,7 @@ noncomputable section
 
 variable {V : Set E3} {B : E3 → E3} {p : E3 → ℝ} {d : RankOne.Disk}
 
-/-! ### The open physical links -/
+/-! ### The source links and the normal pivot -/
 
 /-- The normalized equation `a(H) q = 1 - Λ E H` on the jets through degree four
 (`RankDiskReconstructSource.normalized_of_pairing`), with `jet_pairing` (the one-sided expansion
@@ -61,30 +62,11 @@ theorem jet_force (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 
       actualSpeed d * aSlope d.data) :=
   force_of_comp hd hdiag
 
-/-- **Open.** The tangent pivot on the actual jets: `x E₁ + z E₂` vanishes in degrees `2..4`.
-Physically `⟪B/F, ∂ₓX⟫ = (-zΛ + ρ ∂ₓH)/F` and `⟪B/F, ∂_z X⟫ = (xΛ + ρ ∂_z H)/F` in the sheared
-coordinates (`covariant_x`, `covariant_y`), so `x E₁ + z E₂ = (ρ/F) E H` with `ρ` flat at the axis
-(`bounds`, see `multiplier_center`). Needs the frame form of `B/F = dX(Y)` (`velocity`: the
-components of `dX(Y)` in `(N/k, kL, T)` are `velocity` of the actual components, with the
-Frenet–Serret law of `RankDiskFrame`), then the jet calculus, with `longitudinal`, `lambda` in place
-of the actual `q`, `Λ` (they agree through degrees four and three, `longitudinal_close`). -/
-theorem jet_tangent (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 = 0) :
-    ∀ m : ℕ, 2 ≤ m → m ≤ 4 →
-      degreePart (u * d.data.E₁ (actualShape d) + v * d.data.E₂ (actualShape d)) m = 0 := sorry
-
 /-- The normal pivot on the actual jets: `|B/F|² - 1/F` vanishes in degrees `2..4`
 (`RankDiskReconstructVelocity.norm_of_velocity`, from the frame link `jet_velocity`). -/
 theorem jet_norm (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 = 0) :
     ∀ m : ℕ, 2 ≤ m → m ≤ 4 → degreePart (d.data.normResidual (actualShape d)) m = 0 :=
   norm_of_velocity hd (jet_velocity hd hdiag)
-
-/-- **Open.** The curl of the actual covariant pairing is flat: the curl residual of the actual
-jets vanishes in degrees `1..3`. Physically `E₁ dx + E₂ dz = (ρ/F) dH` (`covariant_x`,
-`covariant_y`), so its curl is `d(ρ/F) ∧ dH`, flat at the axis (`bounds`). With degree-five jets
-the pairing `E` is exact through degree four. Used for the selection in V (column `i = 1`) and for
-`rows`. -/
-theorem jet_curl (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 = 0) :
-    ∀ m : ℕ, 2 ≤ m → m ≤ 4 → d.data.residual (actualShape d) m = 0 := sorry
 
 /-! ### The proved inputs -/
 
@@ -148,6 +130,26 @@ theorem jet_area (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 =
       degreePart (d.data.areaResidual (actualShape d)) (m - 1) = 0 :=
   area_of_velocity hd (jet_velocity hd hdiag)
     (longitudinal_close d.data (sourcePivots_of_links hd hdiag)).1
+
+/-- `E₁`, `E₂` of the actual shape vanish through degree four
+(`RankDiskReconstructPairing.pairing_of_velocity`, from the frame link `jet_velocity`, the
+flatness of the multiplier `jet_multiplier_flat` and the source induction for `Λ`). -/
+theorem jet_pairing_E (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 = 0) :
+    HighOrder 5 (d.data.E₁ (actualShape d)) ∧ HighOrder 5 (d.data.E₂ (actualShape d)) :=
+  pairing_of_velocity hd (jet_velocity hd hdiag)
+    (longitudinal_close d.data (sourcePivots_of_links hd hdiag)).2
+
+/-- The tangent pivot on the actual jets: `x E₁ + z E₂` vanishes in degrees `2..4`. -/
+theorem jet_tangent (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 = 0) :
+    ∀ m : ℕ, 2 ≤ m → m ≤ 4 →
+      degreePart (u * d.data.E₁ (actualShape d) + v * d.data.E₂ (actualShape d)) m = 0 :=
+  tangent_of_pairing (jet_pairing_E hd hdiag).1 (jet_pairing_E hd hdiag).2
+
+/-- The curl of the actual covariant pairing vanishes in degrees `1..3`. Used for the selection in
+V (column `i = 1`) and for `rows`. -/
+theorem jet_curl (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 = 0) :
+    ∀ m : ℕ, 2 ≤ m → m ≤ 4 → d.data.residual (actualShape d) m = 0 :=
+  curl_of_pairing (jet_pairing_E hd hdiag).1 (jet_pairing_E hd hdiag).2
 
 theorem shapePivots_of_links (hd : IsStrengthDisk V B p d)
     (hdiag : BoozerDisk.jet d.H 1 1 = 0) :
