@@ -423,6 +423,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X187, X194 and X192 combined at f6f0162, checking in job 33121699.
   Merge with M255, M257, X194, X187. Replay 32, 36 and 37 together.
 
+- X196 started 2026-12-14 20:59 EST. Astra xhigh, 6-7, 4 GB, 5 h, worktree. rotation when the primitive Hessian vanishes. Prove 39 allowing arbitrary quartic and higher terms.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a

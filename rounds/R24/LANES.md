@@ -1,4 +1,4 @@
-Last updated 2026-12-14 20:58 by the orchestrator
+Last updated 2026-12-14 20:59 by the orchestrator
 
 # Round 24: lanes
 
@@ -40,8 +40,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 ## Lanes
 
 From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The four unstarted proof briefs moved from M258–M261 to X187–X190.
-
-X196 reserved for [zero Hessian rotation in 39](../../swarm/X196/BRIEF.md), Astra xhigh.
 
 X197 reserved for [the meridional frame in 34](../../swarm/X197/BRIEF.md), Astra xhigh.
 
@@ -152,3 +150,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X189 | local continuation at nonzero pairing | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 20:36, 5 h | RUNNING. [Brief](../../swarm/X189/BRIEF.md). Prove the local Carleman implication required for 33. |
 | X190 | fourth degree identities in the mixed case | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-14 20:38, 5 h | RUNNING. [Brief](../../swarm/X190/BRIEF.md). Connect two proved identities in 14 and 15 and finish degree four. |
 | X195 | the velocity jet in the rank one disk | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 20:47, 5 h | RUNNING. [Brief](../../swarm/X195/BRIEF.md). Close jet_velocity to prove the reconstruction step of 12. |
+| X196 | rotation when the primitive Hessian vanishes | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-14 20:59, 5 h | RUNNING. [Brief](../../swarm/X196/BRIEF.md). Prove 39 allowing arbitrary quartic and higher terms. |
