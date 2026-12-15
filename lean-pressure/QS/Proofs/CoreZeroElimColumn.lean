@@ -35,8 +35,8 @@ theorem Rep.zero (a : Closed b P) : Rep b P j 0 h i 0 0 := by
   exact e.zeroRep a
 
 theorem Reps.base (x : Reps b P j h i t) (p : Table j h i t)
-    (v : Basic b u) : ∃ r, Rep b P j 0 t (i-2) u r := by
-  cases v with
+    (src : Basic b u) : ∃ r, Rep b P j 0 t (i-2) u r := by
+  cases src with
   | u => exact ⟨_,x.u.weaken p.le (by omega)⟩
   | z => exact ⟨_,x.z.weaken p.le (by omega)⟩
   | v => exact ⟨_,x.v.weaken le_rfl (by omega)⟩

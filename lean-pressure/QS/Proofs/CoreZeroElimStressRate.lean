@@ -66,7 +66,7 @@ theorem ModSix.mag_add (s : ModSix b (dd b u) f) (t : ModSix b (dd b v) g)
   (ModSix.same (act_add p q b.B)).trans (s.add t)
 
 theorem VanBlock.stressD (s : VanBlock b) :
-    ModSix b (dd b (stress b (phi b))) (stress b (dd b (phi b))) := by
+    ModSix b (dd b (Elim.stress b (phi b))) (Elim.stress b (dd b (phi b))) := by
   have n := rotN b
   have l := rotL b
   have a := stress_piece n n (nnn b) s.a

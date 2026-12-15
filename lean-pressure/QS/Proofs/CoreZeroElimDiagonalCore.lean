@@ -28,7 +28,7 @@ theorem acc_piece (n : Rot b 2 X) :
   have w := (accel_lin b).dir (x.up (by decide))
   have t := w.eq (act_add ((magU b).sm.dir (smoothB b)) (p.sm.mul h.sm) X)
   apply (t.sub (Mod.product p h x (by decide))).shift
-  unfold dd doubleD
+  unfold doubleD dd
   ring
 
 theorem flux_main (hw : b.Ready W) :
@@ -42,7 +42,7 @@ theorem flux_main (hw : b.Ready W) :
   have a := (n.mul c').neg.sub (t.add t)
   have z : Vanishes b (-(atime b (jx b)*c b) - (pivot b + pivot b)) := by
     intro x hx
-    simp only [Pi.sub_apply,Pi.neg_apply,Pi.mul_apply,Pi.add_apply,timeN hw hx,pivot]
+    simp only [Pi.sub_apply,Pi.neg_apply,Pi.mul_apply,Pi.add_apply,timeN hw hx,pivot,Pi.inv_apply]
     ring
   have x := (rotN b).up (by decide : 2 ≤ 6)
   have y := (rotL b).up (by decide : 2 ≤ 6)

@@ -67,6 +67,7 @@ theorem Along.hessian (p : Along b X) (hw : b.Ready W) (h : x ∈ b.Γ) :
   rw [u,v] at t
   rw [grad,d_d X a a,w]
   apply smul_right_injective E3 (core (plane b) h).q_ne
+  dsimp only
   rw [smul_add,eq_sub_of_add_eq t]
   unfold grad
   module

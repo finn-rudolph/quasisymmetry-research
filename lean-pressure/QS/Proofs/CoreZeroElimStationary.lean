@@ -44,7 +44,7 @@ theorem pressure_core (hw : b.Ready W) (h : x ∈ b.Γ) (X : VF) :
   have s := core (plane b) h
   have t := (setting b).fderiv_H s.1 (X x)
   rw [dp_zero hw h,zero_apply,zero_add,fderiv_eq_inner_gradient] at t
-  rw [grad,D,(setting b).field_accel s.1]
+  rw [grad,D,D,(setting b).field_accel s.1]
   exact t.symm
 
 theorem gradB (h : x ∈ b.Γ) : inner ℝ (grad b x) (b.B x) = 0 := by
@@ -90,14 +90,14 @@ theorem no_self (b : Background) (X : VF) (x : E3) :
 
 theorem VanBlock.alongN (s : VanBlock b) : Along b (N b) := by
   refine ⟨(rotN b).sm,fun x h => Complex.ofReal_eq_zero.mp (s.a x h),
-    fun x h => Complex.ofReal_eq_zero.mp (s.e x h),fun x _ => no_self _ _ _,?_⟩
+    fun x h => Complex.ofReal_eq_zero.mp (s.e x h),fun _ _ => no_self _ _ _,?_⟩
   intro x h
   change skewPart b (L b) (N b) x = 0
   rw [skew_pair,spinNL h,neg_zero]
 
 theorem VanBlock.alongL (s : VanBlock b) : Along b (L b) :=
   ⟨(rotL b).sm,fun x h => Complex.ofReal_eq_zero.mp (s.d x h),
-    fun x h => Complex.ofReal_eq_zero.mp (s.g x h),fun _ h => spinNL h,fun x _ => no_self _ _ _⟩
+    fun x h => Complex.ofReal_eq_zero.mp (s.g x h),fun _ h => spinNL h,fun _ _ => no_self _ _ _⟩
 
 def tiltRatio (b : Background) (X : VF) (x : E3) :=
   inner ℝ (grad b x) (X x) * (inner ℝ (b.B x) (b.B x))⁻¹

@@ -45,7 +45,7 @@ theorem lap_DD (s : VanBlock b) :
   have k := (act_sub u.sm v.twice.sm b.B).trans
     ((Same.refl _).sub (act_twice v.sm b.B))
   apply ((e.up (by decide : 4 ≤ 5)).trans (Mod.same k)).trans
-  apply ((source_D p q).sub (s.vel.lin.up (by decide)).twice).shift
+  apply ((source_D p q).sub (s.velRate.lin.up (by decide)).twice).shift
   unfold twice dd
   ring
 

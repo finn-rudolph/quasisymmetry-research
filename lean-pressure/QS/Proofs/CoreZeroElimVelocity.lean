@@ -61,8 +61,8 @@ theorem vel_lin (b : Background) : Lin b 3 1 (vel b b.projected (eta b)) :=
     (((Lin.var .v).yy (by decide)).mul (nln b)) |>.add
     (((Lin.var .w).yy (by decide)).mul (nll b)))
 
-theorem VanBlock.vel (s : VanBlock b) :
-    VanOne b (dd b (vel b b.projected (eta b)) + stress b (phi b)) := by
+theorem VanBlock.velRate (s : VanBlock b) :
+    VanOne b (dd b (vel b b.projected (eta b)) + Elim.stress b (phi b)) := by
   have n := rotN b
   have l := rotL b
   have p := (phi_order b).sm (input b)

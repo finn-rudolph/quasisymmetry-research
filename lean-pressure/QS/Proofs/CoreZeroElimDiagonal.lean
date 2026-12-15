@@ -42,10 +42,6 @@ theorem unitLink (s : Closed b P) (e : Regular b a) (w : UnitAt b a)
   rw [mul_sub,mul_sub,inv_mul_cancel_left₀ hx]
   ring
 
-theorem UnitLink.forward (p : UnitLink b P v u) (s : Closed b P) : Extend b P u v := by
-  obtain ⟨f,t,_,m⟩ := p
-  exact ⟨f,t,m⟩
-
 theorem UnitLink.reverse (p : UnitLink b P v u) (s : Closed b P) : Extend b P v u := by
   obtain ⟨f,t,w,m⟩ := p
   refine ⟨_,t.inv w,?_⟩

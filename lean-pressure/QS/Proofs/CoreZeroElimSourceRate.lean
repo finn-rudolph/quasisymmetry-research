@@ -29,7 +29,7 @@ theorem DD_term (x : Rot b 2 X) (p : Natural b 4 a) :
   have h := (DD_low x).mul (p.up (by decide))
   apply (ModSix.low ((m.trans (h.up (by decide))).up (by decide))).trans
   have t := (accel_lin b).dir (x.up (by decide))
-  have q := ((Lin.var .u).xx (by decide : 2 ≤ 3))
+  have q := ((Lin.var (b := b) .u).xx (by decide : 2 ≤ 3))
   have r := (nc b).up (by decide : 2 ≤ 3)
   have k := (Mod.product q r (x.up (by decide)) (by decide)).symm
   have e := t.eq (act_add ((magU b).sm.dir (smoothB b)) (q.sm.mul r.sm) X)

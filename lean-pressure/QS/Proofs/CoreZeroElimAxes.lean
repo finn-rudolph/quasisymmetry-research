@@ -59,7 +59,7 @@ theorem dot_const (p : Sm b X) (q : Sm b Y) (a : ℝ)
     rw [(show dot X Y =ᶠ[𝓝 x] fun _ => a from t).fderiv_eq,fderiv_const_apply,zero_apply]
   unfold dot at d
   rw [fderiv_inner_apply ℝ (sx.differentiableAt (by simp)) (sy.differentiableAt (by simp)),
-    real_inner_comm _ (Y x)] at d
+    real_inner_comm (Y x) _] at d
   exact d
 
 structure Ortho (b : Background) (x : E3) : Prop where
@@ -91,7 +91,7 @@ theorem Ortho.rows (s : Ortho b x) :
   simp only [ax,ay,jx,jy,CoreZero.bracket,Pi.sub_apply,proj,liftR,nn,ll,ln,nl,dot,
     inner_sub_right,s.n,s.l,zero_sub,Complex.ofReal_neg,Complex.ofReal_sub]
   rw [eq_neg_of_add_eq_zero_left s.skewNL,Complex.ofReal_neg]
-  exact ⟨rfl,rfl,by ring⟩
+  exact ⟨trivial,trivial,by ring⟩
 
 theorem Ortho.flows (s : Ortho b x) :
     ax b (jx b) x + flow b (N b) (N b) x = -(nn b x + nn b x) ∧
@@ -106,7 +106,7 @@ theorem Ortho.flows (s : Ortho b x) :
   rw [real_inner_comm (N b x) (D b.B (N b) x),real_inner_comm (L b x) (D b.B (L b) x),
     real_inner_comm (L b x) (D b.B (N b) x),real_inner_comm (N b x) (D b.B (L b) x),
     real_inner_comm (b.B x) (D b.B (L b) x),h,show D b.B b.B = grad b from rfl,
-    real_inner_comm (L b x) (grad b x),s.plane.gradL]
+    real_inner_comm (grad b x) (L b x),s.plane.gradL]
   rw [eq_neg_of_add_eq_zero_left s.skewNL]
   simp only [s.n,s.l,Complex.ofReal_neg,Complex.ofReal_zero]
   exact ⟨by ring,by ring,by ring,by ring,by ring⟩

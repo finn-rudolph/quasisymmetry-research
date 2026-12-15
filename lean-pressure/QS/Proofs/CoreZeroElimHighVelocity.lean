@@ -30,7 +30,7 @@ theorem VanBlock.velZero (s : VanBlock b) : VanOne b (vel b b.projected (eta b))
   exact ((a.add d).add e).add g
 
 theorem VanBlock.highVelocity (s : VanBlock b) :
-    Weak b (dd b (high b (vel b b.projected (eta b))) + high b (stress b (phi b))) := by
+    Weak b (dd b (high b (vel b b.projected (eta b))) + high b (Elim.stress b (phi b))) := by
   have n := (rotN b).up (by decide : 2 ≤ 4)
   have j := (rotJx b).up (by decide : 3 ≤ 4)
   have u := s.velZero
@@ -38,14 +38,14 @@ theorem VanBlock.highVelocity (s : VanBlock b) :
   have w := ((Lin.var (b := b) .u).stress (by decide : 3 ≤ 3)).sm
   have t := nc b
   have a := t.dir ((rotB b).up (by decide)) (by decide)
-  have d := (s.vel.spatial n).eq (act_add (v.dir (smoothB b)) w (N b))
+  have d := (s.velRate.spatial n).eq (act_add (v.dir (smoothB b)) w (N b))
   have e := ((d.add (u.spatial j)).mul (t.up (by decide))).add
     ((u.spatial n).mul (a.up (by decide)))
   apply e.eq
   apply Same.symm
   apply ((act_mul t.sm (v.dir n.sm) b.B).add (Same.refl _)).trans
   apply ((((act_swap v (smoothB b) n.sm).mul (c b)).add (Same.refl _)).add (Same.refl _)).eq
-  unfold high dd xx jx
+  unfold high xx jx
   ring
 
 theorem xx_prod (p : Lin b 3 0 u) (s : Natural b 3 a) :

@@ -56,7 +56,7 @@ theorem lap_dir (x : Rot b 2 X) : Lin b 4 2 (lap b (act X (phi b))) := by
   have e := p.eq (act_add ((u.dir n.sm).dir n.sm) ((u.dir l.sm).dir l.sm) X)
   exact ((third x n).add (third x l)).symm.pull e
 
-theorem Tang.lap (s : Tang b 5 u) (t : Smooth b u) : Lin b 7 2 (lap b u) := by
+theorem Tang.lap (s : Tang b 5 u) : Lin b 7 2 (lap b u) := by
   obtain ⟨a,g,p,q,e⟩ := s
   have x := (Lin.var (b := b) .u).xx (by decide : 2 ≤ 5)
   have y := (Lin.var (b := b) .u).yy (by decide : 2 ≤ 5)
@@ -73,7 +73,7 @@ theorem Tang.lap (s : Tang b 5 u) (t : Smooth b u) : Lin b 7 2 (lap b u) := by
 
 theorem Lin.lapDorder (p : Lin b 4 0 u) : Lin b 7 2 (Elim.dd b (Elim.lap b u)) := by
   have e := (lap_comm p.sm).lin p
-  have a := (p.tang (by decide)).lap (p.sm.dir (smoothB b))
+  have a := (p.tang (by decide)).lap
   have d := p.dd (by decide)
   have n := ((rotJx b).atime (by decide)).up (by decide : 3 ≤ 4)
   have l := ((rotJy b).atime (by decide)).up (by decide : 3 ≤ 4)

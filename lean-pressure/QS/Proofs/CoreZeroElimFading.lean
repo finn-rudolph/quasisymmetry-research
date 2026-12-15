@@ -63,7 +63,7 @@ theorem VanBlock.off (p : VanBlock b) : Vanishes b (off₁ b) := by
   have t : inner ℝ (D b.B (grad b) x) (N b x) = 0 := by
     apply mul_left_cancel₀ (core (plane b) h).q_ne
     rw [← real_inner_smul_left,(rotGrad b).spin (by decide) h,gradN h,map_smul,
-      real_inner_smul_left,real_inner_comm (N b x),no_self,mul_zero,mul_zero]
+      real_inner_smul_left,real_inner_comm (N b x) (spinMap b x (N b x)),no_self,mul_zero,mul_zero]
   simp only [off₁,shift,proj,stretchB,liftR,dot,Pi.add_apply,Pi.sub_apply,Pi.mul_apply,
     e,m,t,gradB h,Complex.ofReal_zero,zero_mul,zero_add,sub_zero]
 

@@ -52,7 +52,7 @@ theorem VanBlock.acceleration (s : VanBlock b) (hw : b.Ready W) :
     ring
   have e : Same b (dd b b.projected + xx b (phi b)) (driftV b (N b)) :=
     (((v_same b).dir b.B).add (Same.refl _)).trans (motionV b (rotN b).sm)
-  have m := (Lin.var .v).mul t
+  have m := (Lin.var .v).mul (t.up (by decide : 2 ≤ 3))
   have x := (Lin.var .u).mul p
   have y := (Lin.var .z).mul q
   have k := ((Dphi b).dir b.B).trans ((act_add (m.add x).sm y.sm b.B).trans

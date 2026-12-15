@@ -101,7 +101,7 @@ theorem join_real (l : List VF) (s : Lag b n (fr (zo b::l.map basis) (phi b))) :
     simp [fixed]
   have p : star (fixed (-ii)) = fixed ii := by
     funext z x
-    simp [fixed,ii,Complex.star_def]
+    simp [fixed,ii]
   rw [star_mul,d,star_add,e,star_mul,p,g] at k
   constructor
   · apply (s.add k).eq

@@ -62,7 +62,7 @@ theorem lap_eq (p : Smooth b u) :
   simp only [op_y] at vx vy
   simp only [show ∀ a, op (yo b) a = fixed (-ii)*act (L b) a from op_y b,Pi.mul_apply,
     Pi.add_apply,hx z,hy z]
-  simp only [Pi.mul_apply,Pi.add_apply,vx z,vy z,xx,yy,fixed,Pi.neg_apply,ii,Pi.sub_apply]
+  simp only [Pi.mul_apply,vx z,vy z,xx,yy,fixed,Pi.neg_apply,ii,Pi.sub_apply]
   linear_combination -(act (L b) (act (L b) u) z x) * Complex.I_sq
 
 theorem lap_err (p : Lin b k 0 u) (e : 3 ≤ k) :

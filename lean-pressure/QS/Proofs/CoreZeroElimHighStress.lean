@@ -95,7 +95,7 @@ theorem high_collect (p : Weak b (dd b u + high b v)) {f g : F}
   ring
 
 theorem VanBlock.highStress (s : VanBlock b) :
-    Weak b (dd b (stress b (dd b (phi b))) + high b (stress b (phi b))) := by
+    Weak b (dd b (Elim.stress b (dd b (phi b))) + high b (Elim.stress b (phi b))) := by
   have n := rotN b
   have l := rotL b
   have a := high_pair n n (nnn b) s.a

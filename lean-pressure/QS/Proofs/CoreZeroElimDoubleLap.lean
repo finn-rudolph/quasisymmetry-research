@@ -71,7 +71,7 @@ theorem DD_vel (s : VanBlock b) :
     ModSix b (doubleD b (vel b b.projected (eta b))) (-(stress b (dd b (phi b)))) := by
   have a := (vel_lin b).sm.dir (smoothB b)
   have d := ((Lin.var (b := b) .u).stress (by decide : 3 ≤ 3)).sm
-  have t := s.vel.mag.eq (act_add a d b.B)
+  have t := s.velRate.mag.eq (act_add a d b.B)
   apply (t.sub s.stressD).shift
   unfold doubleD dd
   ring

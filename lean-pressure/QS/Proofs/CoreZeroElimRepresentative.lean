@@ -56,7 +56,7 @@ theorem Probe.cons (p : Probe b j (d+1) h i k l) (g : Good b 10 a)
 theorem Closed.chain (c : Closed b P) (q : P (u-v)) (p : P (v-r)) : P (u-r) := by
   simpa only [sub_add_sub_cancel] using c.add q p
 
-theorem Closed.change (c : Closed b P) (q : P u) (p : u = v) : P v := p ▸ q
+theorem Closed.change (_c : Closed b P) (q : P u) (p : u = v) : P v := p ▸ q
 
 theorem Closed.scale (c : Closed b P) (p : P (u-v)) (t : Regular b f) :
     P (fixed f*u - fixed f*v) := by rw [← mul_sub]; exact c.mul p t

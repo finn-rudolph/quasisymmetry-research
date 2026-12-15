@@ -37,8 +37,10 @@ theorem lap_minus (s : Smooth b u) :
     Same b (lap b (-u)) (-(lap b u)) := by
   have t : Smooth b (-u) := by
     filter_upwards [s] with x h z using (h z).neg
-  have e : Same b (lap b 0) 0 := Eventually.of_forall fun x z => by
-    simp [lap,xx,yy,act,D,show ∀ z : E3, (0:F) z = 0 from fun _ => rfl]
+  have h (X : VF) : act X 0 = 0 := by funext z x; simp [act,D]
+  have e : Same b (lap b 0) 0 := by
+    simp only [lap,xx,yy,h,zero_add]
+    exact Same.refl _
   have p := lap_add t s
   rw [neg_add_cancel] at p
   exact (p.symm.trans e).mono fun _ h z => eq_neg_of_add_eq_zero_left (h z)
