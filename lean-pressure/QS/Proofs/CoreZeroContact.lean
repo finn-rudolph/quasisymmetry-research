@@ -43,7 +43,7 @@ structure Contact (V : Set E3) (a : ℝ → ℝ) (label Ψ X J b : E3 → ℝ)
   hessian : ∀ u, r.transverse u → r.mixedD Ψ u =O[atTop] size
 
 /-- Contract the two highest-order (R8) rows with N − iL. The same
-coefficient i μ A occurs in both. -/
+coefficient k occurs in both. -/
 structure TraceBounds (J : E3 → ℝ) (size k : Scalar) : Prop where
   bounded : k =O[atTop] (1 : Scalar)
   unit : (1 : Scalar) =O[atTop] k

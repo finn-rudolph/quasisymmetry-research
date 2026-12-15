@@ -3,6 +3,7 @@ module
 public import QS.Proofs.CoreZeroReduction
 public import QS.Proofs.CoreZeroControl
 public import QS.Proofs.CoreZeroRecovery
+public import QS.Proofs.CoreZeroCombine
 import QS.Proofs.CoreZeroPropagate
 
 /-! X196. Remaining analytic inputs to the zero-Hessian proof.
@@ -36,10 +37,12 @@ theorem support_arcs (hw : b.Ready W) (hs : b.SmallFit W) (hn : b.NoShell t) :
 16 dominance for the particular functional Π₁₆. -/
 theorem critical_gain (hw : b.Ready W) (hs : b.SmallFit W) : b.Descent W := sorry
 
-/-- X154/flat (73)–(75), differentiated shear and Laplacian with
-frozen fitted jets. Only the indicated transverse slots of (R8). -/
+/-- Contracted (R8) by commuting the moving frame on NΨ and LΨ. -/
 theorem differentiated_traces (hw : b.Ready W) (hs : b.SmallFit W) :
-    b.Traces W := sorry
+    b.Traces W := by
+  intro p hc v
+  let c : Frame := ⟨b, W, hw, hs, p, hc⟩
+  exact ⟨c.coeff, c.trace_bounds v⟩
 
 /-- X168/amplitude (A1)–(A2), with quantitative lower rows,
 rigid covariance, and the two derivatives of the angular slot.

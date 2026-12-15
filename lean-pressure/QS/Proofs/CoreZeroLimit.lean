@@ -79,37 +79,4 @@ theorem smooth_shear (hx : x ∈ b.Γ) : ContDiffAt ℝ ∞ (shear b.B) x := by
   exact ((Complex.ofRealCLM.contDiff.contDiffAt).comp x f).add
     (contDiffAt_const.mul ((Complex.ofRealCLM.contDiff.contDiffAt).comp x g))
 
-noncomputable def pair (b : Background) (x : E3) : ℂ := ↑(angularPairing b.B b.K x)
-noncomputable def mult (b : Background) (x : E3) : ℂ :=
-  Complex.I * b.pair x / (↑‖b.K x‖ ^ 2 * ↑‖b.B x‖)
-
-theorem pair_cont (hx : x ∈ b.Γ) : ContinuousAt b.pair x := by
-  have hu := b.fill.equilibrium.isOpen.mem_nhds (b.fill.axis.1 hx)
-  exact Complex.continuous_ofReal.continuousAt.comp
-    ((b.fill.equilibrium.field_smooth.continuousOn.continuousAt hu).inner
-      (b.core.extended.action.generator_smooth.continuousOn.continuousAt hu))
-
-theorem pair_ne (hx : x ∈ b.Γ) : b.pair x ≠ 0 := by
-  rw [pair, b.core.pairing x hx]
-  exact Complex.ofReal_ne_zero.mpr b.core.pairing_pos.ne'
-
-theorem mult_cont (hx : x ∈ b.Γ) : ContinuousAt b.mult x := by
-  have hu := b.fill.equilibrium.isOpen.mem_nhds (b.fill.axis.1 hx)
-  have hk := b.core.extended.action.generator_smooth.continuousOn.continuousAt hu
-  have hxB := b.fill.equilibrium.field_smooth.continuousOn.continuousAt hu
-  exact (continuousAt_const.mul (pair_cont hx)).div
-    (((Complex.continuous_ofReal.continuousAt.comp hk.norm).pow 2).mul
-      (Complex.continuous_ofReal.continuousAt.comp hxB.norm))
-    (mul_ne_zero (pow_ne_zero _ (Complex.ofReal_ne_zero.mpr
-      (norm_ne_zero_iff.mpr (b.core.extended.action.nonzero _ (b.fill.axis.1 hx)))))
-      (Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr
-        (b.fill.equilibrium.nonzero _ (b.fill.axis.1 hx)))))
-
-theorem mult_ne (hx : x ∈ b.Γ) : b.mult x ≠ 0 :=
-  div_ne_zero (mul_ne_zero Complex.I_ne_zero (pair_ne hx))
-    (mul_ne_zero (pow_ne_zero _ (Complex.ofReal_ne_zero.mpr
-      (norm_ne_zero_iff.mpr (b.core.extended.action.nonzero _ (b.fill.axis.1 hx)))))
-      (Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr
-        (b.fill.equilibrium.nonzero _ (b.fill.axis.1 hx)))))
-
 end QS.CoreZero.Background

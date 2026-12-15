@@ -19,12 +19,6 @@ open Set Asymptotics Filter
 
 variable (b : Background)
 
-/-- The differentiated shear and current identities in (R8). -/
-def Traces (W : Set E3) : Prop :=
-  ∀ p, b.Critical W p → ∀ v : Amplitudes,
-    (b.trial p v).Differentiated b.Ψ (current b.B b.Φ) (binormal b.B) (b.sizes p)
-      (b.mult ∘ p) (b.pair ∘ p)
-
 /-- A critical orbit sequence with initial points in the domain of the fit. -/
 structure Departing (W : Set E3) (z : ℕ → E3) : Prop where
   base : ∀ j, z j ∈ W
@@ -51,16 +45,6 @@ structure Estimates (W : Set E3) (w : Coeff) : Prop where
 
 variable {b} {W : Set E3} {z : ℕ → E3} {w : Coeff} {t : ℝ}
 
-theorem Traces.bounds (h : b.Traces W) (hw : b.Ready W) {p : ℕ → E3}
-    (hc : b.Critical W p) (v : Amplitudes) :
-    (b.trial p v).TraceBounds (current b.B b.Φ) (b.sizes p) ((b.mult ∘ p) * (b.pair ∘ p)) := by
-  have hm := hc.regular (f := b.mult) fun _ hx => mult_cont hx
-  have hp := hc.regular (f := b.pair) fun _ hx => pair_cont hx
-  have hmi := hc.unit (f := b.mult) (fun _ hx => mult_cont hx) fun _ hx => mult_ne hx
-  have hpi := hc.unit (f := b.pair) (fun _ hx => pair_cont hx) fun _ hx => pair_ne hx
-  refine (h p hc v).trace hm (Scale.left hm hp) ?_ (hc.current_zero hw v)
-  simpa only [one_mul] using Scale.mul hmi hpi
-
 theorem Estimates.no_gain (h : b.Estimates W w) (hw : b.Ready W) (ht : b.Traces W)
     (hz : b.Departing W z) {δ : ℕ → ℝ} {C : ℝ} (hg : b.Gain z δ C) : False := by
   obtain ⟨t, D, _, hp⟩ := hg.pick
@@ -71,7 +55,8 @@ theorem Estimates.no_gain (h : b.Estimates W w) (hw : b.Ready W) (ht : b.Traces 
     hp.law hw hc fun j => h.expansion.local_eq _ (hz.base j) _ (hc.mem j).1
   have principal := h.expansion.principal (z := z) hw hc (hg.shear_nonzero hp.time v)
     (hg.small hp.time v) (h.natural z hz δ C hg t hp.time) (h.drift p hc v)
-  exact Trial.contact_false b.fill b.core (hc.contact hw v) (ht.bounds hw hc v) law principal
+  obtain ⟨_, tr⟩ := ht p hc v
+  exact Trial.contact_false b.fill b.core (hc.contact hw v) tr law principal
     (hp.error hg hc (h.lower z hz t hp.time))
 
 theorem Departing.tail (h : b.Departing W z) (n : ℕ) :
