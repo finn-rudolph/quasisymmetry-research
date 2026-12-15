@@ -1,6 +1,10 @@
 module
 
 public import QS.Lib.IndependentClockExclusionHeavyEnd
+public import QS.Lib.IndependentClockExclusionTests
+public import QS.Lib.IndependentClockExclusionReality
+public import QS.Lib.IndependentClockExclusionFibreEnd
+import Mathlib.Tactic.NormNum
 
 /-! The remaining two-stage comparison statements. All equations refer
 to the same Site. In particular the extra motion in dimension three,
@@ -30,32 +34,26 @@ structure ChartAt (e : u.EndPoint) : Prop where
 
 variable {e : u.EndPoint} {A B : ℂ}
 
-/-- X161 matrix through the first harmonic column, X165 projection
-§§3–4. At Z²t the rate is 2R-1 and there is no second-pair source. -/
+/-- X161 matrix and X165 projection through t order one. Use Z²t
+for the first growing amplitude A, and also Zt for full speed and
+nonzero T. The latter source includes the tilt response at Zt. -/
 theorem first_column (h : ChartAt e) (p : u.Polar e.rev 1 A B) :
-    FirstDet e.speed (e.spin^2) := sorry
+    FirstTest e.speed e.spin (u.d₀-3*orientation e.rev*u.B₁₁) := sorry
 
-/-- X165 second §§2–3. At Z³t the absolute spin column has source
-(0,-1/2,-12T) and rate 3R-2. -/
+/-- Second pair alone at Z³t. X165 second plus the fourth row at
+full speed. The original source in Q,C,M,N is (0,-1/2,-12T,12T/5)
+at full speed. Both cubic inputs start at Z degree at least four. -/
 theorem second_column (h : ChartAt e) (ha : ¬u.present 1 1) (p : u.Polar e.rev 2 A B) :
-    SecondDet e.speed e.spin := sorry
+    SecondTest e.speed e.spin := sorry
 
-/-- X165 projection §5 and second §3. At Z⁰t², divide by the nonzero
-tilt coefficient before the rate-two minors are compared. -/
-theorem moving_column (h : ChartAt e) (hr : e.speed = 1)
-    (hx : u.free) (hm : u.unitAt (u.X e.rev-1) ∧ e.ν (u.X e.rev-1) = 2) :
-    Moving (e.spin^2) u.d₀ := sorry
-
-/-- X165 endpoint. The rate-one Riccati resonance is used first.
-The order-two second equation at Z¹ contains the opposite amplitude B. -/
+/-- X250 via X165 endpoint. At Z⁰t² and then Zt² the tilt coefficient
+is log-independent by Riccati. Only 1+1 could enter nonlinearly and
+both factors would have positive Z degree. At Zt² the contribution
+of the first growing mode vanishes when the Z⁰t² tilt is zero. -/
 theorem opposite_column (h : ChartAt e) (p : u.Polar e.rev 1 A B)
-    (hr : e.speed = 1) (hx : ¬u.free) : Opposite u.N e.spin u.d₀ B := sorry
-
-/-- X165 second §3. Rate-two Riccati restricts the Z³t variation in
-T to T times the variation in U. -/
-theorem fixed_column (h : ChartAt e) (ha : ¬u.present 1 1) (p : u.Polar e.rev 2 A B)
-    (hr : e.speed = 1) (hg : e.spin^2 = 1/2 ∨ e.spin^2 = -2/3) (hx : ¬u.free) :
-    FixedSecond e.spin A := sorry
+    (hr : e.speed = 1) (hg : e.spin^2 = -1)
+    (hd : u.d₀-3*orientation e.rev*u.B₁₁ = 26/3) :
+    OppositeAtTwo (e.spin*u.N*B) := sorry
 
 /-- X165 second §2. Weight 3s-a through the Z⁶t² term. -/
 theorem half_square (h : ChartAt e) (ha : ¬u.present 1 1) (p : u.Polar e.rev 2 A B)
@@ -66,25 +64,20 @@ in both dimensions. -/
 theorem full_square (h : ChartAt e) (ha : ¬u.present 1 1) (p : u.Polar e.rev 2 A B)
     (hr : e.speed = 1) (hg : e.spin = 0) : ∃ v y, FullZero u.N A v y := sorry
 
-theorem ChartAt.fixed (h : ChartAt e) (hr : e.speed = 1)
-    (hg : e.spin^2 = -1 ∨ e.spin^2 = 1/2 ∨ e.spin^2 = -2/3) : ¬u.free :=
-  fun hx => (moving_column h hr hx (e.moves hx)).impossible hg
-
 theorem ChartAt.first (h : ChartAt e) (ha : u.present 1 1) : False := by
   obtain ⟨A,B,p⟩ := u.polar e.rev (.inl rfl) ha
-  obtain ⟨hr,hg⟩ := (first_column h p).roots h.speeds
-  have hx := h.fixed hr (hg.imp_right Or.inl)
-  exact (opposite_column h p hr hx).impossible u.N_ne p.neg hg
+  obtain ⟨hr,hg,hd⟩ := (first_column h p).endpoints h.speeds
+  have hn : e.spin ≠ 0 := by intro he; rw [he] at hg; norm_num at hg
+  exact mul_ne_zero (mul_ne_zero hn u.N_ne) p.neg (opposite_column h p hr hg hd).test
 
 theorem ChartAt.second (h : ChartAt e) (ha : ¬u.present 1 1) (hb : u.present 2 2) :
     False := by
   obtain ⟨A,B,p⟩ := u.polar e.rev (.inr rfl) hb
-  rcases (second_column h ha p).roots h.speeds with ⟨hr,hg⟩|⟨hr,hg|hg⟩
+  obtain ⟨hr|hr,hg⟩ := (second_column h ha p).endpoints h.speeds
   · obtain ⟨v,y,he⟩ := half_square h ha p hr hg
     exact he.impossible p.pos
-  · obtain ⟨v,y,he⟩ := full_square h ha p hr hg
-    exact he.impossible p.pos
-  exact (fixed_column h ha p hr hg (h.fixed hr (.inr hg))).impossible p.pos
+  obtain ⟨v,y,he⟩ := full_square h ha p hr hg
+  exact he.impossible p.pos
 
 theorem Slow.impossible (h : u.Slow) : False := by
   have hy := slow_spin h
