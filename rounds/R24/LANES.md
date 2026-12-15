@@ -63,8 +63,6 @@ X228 reserved for [Two affine pole tests (21)](../../swarm/X228/BRIEF.md), Astra
 
 X229 reserved for [Pole classes and mixtures in the pressure equations (21)](../../swarm/X229/BRIEF.md), Astra xhigh, after X200.
 
-X231 reserved for [The vertical and radial rank one examples (12)](../../swarm/X231/BRIEF.md), Astra xhigh.
-
 X232 reserved for [The mixed equilibrium at the quartic threshold (14)](../../swarm/X232/BRIEF.md), Astra xhigh, after X231.
 
 X233 reserved for [Both signs of the definite primitive (17)](../../swarm/X233/BRIEF.md), Astra xhigh.
@@ -211,3 +209,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X235 | full axiom dependencies of all pressure proofs | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 06:44, 5 h | REVIEWING. Direct check agrees on all 88 roots. Astra 11,036,948 tokens. Astra xhigh since 08:16. |
 | X226 | algebraicity in the transverse kernel case | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 07:04, 5 h | RUNNING. [Brief](../../swarm/X226/BRIEF.md). Prove the norm and tilt steps of 13. |
 | X217 | pressure elimination at a zero Hessian core | worktree, Astra xhigh, 14-15, 5 GB | 2026-12-15 08:14, 5 h | RUNNING. [Brief](../../swarm/X217/BRIEF.md). Prove the last open lemma for both 39 and 40. |
+| X231 | the vertical and radial rank one examples | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 08:32, 5 h | RUNNING. [Brief](../../swarm/X231/BRIEF.md). Prove the witness of 12 and both controls used in later examples. |
