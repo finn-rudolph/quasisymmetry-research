@@ -2,6 +2,7 @@ module
 
 public import QS.Lib.RankGaugePeriod
 import QS.Proofs.PrimitiveRankLabel
+import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 
 /-! The chart contains all sufficiently small complete physical tori, without

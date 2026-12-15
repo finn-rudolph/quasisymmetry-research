@@ -39,7 +39,7 @@ theorem Valid.hamilton (h : C.Valid z) (w : Plane) :
       differentiableAt_id)
   rw [show diskPrimitive R.W i.Ψ = i.Ψ ∘ R.sec from rfl,
     fderiv_comp _ hp hs,ContinuousLinearMap.comp_apply,Plan.sectionMap,
-    fderiv_comp _ hs (h.hT.differentiableAt (by simp)),ContinuousLinearMap.comp_apply]
+    fderiv_comp _ hs (h.hT.differentiableAt (by simp)),ContinuousLinearMap.comp_apply,Function.comp_apply]
 
 theorem Valid.transverse (h : C.Valid z) :
     fderiv ℝ D.T z (D.transverse z) = (i.b / D.d) • R.Z (D.T z) := by
@@ -106,7 +106,8 @@ theorem triple_shift (k a b : E3) (x y : ℝ) :
   rw [cross_add_left,cross_smul_left,show cross k k = 0 by
     apply eq_of_coords <;> simp [cross_coord0,cross_coord1,cross_coord2,mul_comm],
     smul_zero,zero_add,inner_add_left,real_inner_smul_left,
-    inner_cross_self_right,mul_zero,zero_add,← inner_cross_eq,real_inner_comm]
+    real_inner_comm (cross b k) k,inner_cross_self_right,mul_zero,zero_add,
+    ← inner_cross_eq,real_inner_comm]
 
 theorem triple_map_disk (k : E3) (L : Cover →L[ℝ] E3) (v w : Plane) :
     inner ℝ k (cross (L (0,v)) (L (0,w))) =

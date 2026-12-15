@@ -173,7 +173,7 @@ theorem normalize (hf : Smooth f) (hp : ∀ᶠ z in 𝓝 0, 0 ≤ f z)
     intro hn
     have he' : e ≠ 0 := right_ne_zero_of_mul hn
     change _ * (b + 2*t*e) = 0
-    rw [show t = -b/(2*e) from if_neg he']
+    rw [show t = -b/(2*e) from ite_eq_right he']
     field_simp
     ring
 

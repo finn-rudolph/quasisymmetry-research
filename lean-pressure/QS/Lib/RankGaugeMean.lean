@@ -162,7 +162,7 @@ theorem primitive_deriv {z : Plane} (h : D.T z ∈ orbitDisk) (hd : ContDiffAt �
   have h1 := i.ap.ne'
   have h2 := D.pos.ne'
   field_simp
-  <;> nlinarith [congrArg (fun t => t *
+  nlinarith [congrArg (fun t => t *
     fderiv ℝ i.Ψ (D.sectionMap z) (fderiv ℝ D.sectionMap z v)) i.e2]
 
 end Plan
