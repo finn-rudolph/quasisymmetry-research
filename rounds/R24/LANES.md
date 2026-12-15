@@ -1,4 +1,4 @@
-Last updated 2026-12-15 12:42 by the orchestrator
+Last updated 2026-12-15 12:52 by the orchestrator
 
 # Round 24: lanes
 
@@ -226,5 +226,5 @@ this table: the ID in the first column, the State in the last, starting with END
 | X237 | the compact velocity identities at the isotropic boundary | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 10:38, 5 h | ENDED. [Compact velocities proved](../../swarm/X237/result.md). Astra 10,875,346 tokens. |
 | X241 | logarithmic balances at curvature poles | worktree, Astra xhigh, 14-15, 5 GB | 2026-12-15 10:56, 5 h | RUNNING. [Brief](../../swarm/X241/BRIEF.md). Prove three end estimates of 25, including the fractional resonance. |
 | X219 | signed limits at zero curvature | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-15 11:14, 5 h | RUNNING. [Brief](../../swarm/X219/BRIEF.md). Prove the two local zero-curvature comparisons of 21. |
-| X232 | the mixed equilibrium at the quartic threshold | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 11:24, 5 h | RUNNING. [Brief](../../swarm/X232/BRIEF.md). Construct the physical mixed example of 14, using the geometry of X231. |
+| X232 | the mixed equilibrium at the quartic threshold | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 11:24, 5 h | ENDED. Integration pending. [Witness 14 proved](../../swarm/X232/result.md). Astra 28,471,750 tokens. |
 | X233 | both signs of the definite primitive | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 12:42, 5 h | RUNNING. [Brief](../../swarm/X233/BRIEF.md). Prove the example for 17 using the varying pressure reflection. |
