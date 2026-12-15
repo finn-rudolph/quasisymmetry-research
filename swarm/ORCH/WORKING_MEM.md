@@ -471,6 +471,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   the available window. Use local serialized pressure checks if necessary
   and gather the outstanding six-kernel replays when capacity returns.
 
+- X202 proved the nine physical rows of 12 in both gauges at 602bd77.
+  No new lemma left open or GAP. Integrate with 19 before starting X203.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
