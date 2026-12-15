@@ -486,7 +486,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   Shorter argument with a conserved H avoids (P2). The implication was
   checked independently. Keep 22 open until dependencies pass.
 
-- X210 started 2026-12-14 22:39 EST. Astra xhigh, 0-1, 4 GB, 5 h, worktree. the clock and the curvature field. Prove all seven conclusions of 24 at one Taylor center.
+- X210 at 69582e4 proved 24 from the increment clause of 19. No new
+  open lemma or GAP. Merge after X196, then replay ActiveClockField.
 
 - X213–X215 briefs ready for 27–30. See LANES.
 

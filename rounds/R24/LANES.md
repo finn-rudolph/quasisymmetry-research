@@ -1,4 +1,4 @@
-Last updated 2026-12-15 01:50 by the orchestrator
+Last updated 2026-12-15 02:03 by the orchestrator
 
 # Round 24: lanes
 
@@ -177,5 +177,5 @@ this table: the ID in the first column, the State in the last, starting with END
 | X204 | the transverse kernel invariants | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 22:08, 5 h | RUNNING. [Brief](../../swarm/X204/BRIEF.md). Prove both invariant laws for 13 in the transverse case. |
 | X208 | the two moving conics at P5 | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 22:11, 5 h | ENDED. [22 deduced from 19–21 via a new invariant](../../swarm/X208/result.md). Astra 21,108,038 tokens. |
 | X209 | quartic transport and rigidity at P6 | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-14 22:19, 5 h | RUNNING. [Brief](../../swarm/X209/BRIEF.md). Prove 23 allowing both phases and both fourth degree modes. |
-| X210 | the clock and the curvature field | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 22:39, 5 h | RUNNING. [Brief](../../swarm/X210/BRIEF.md). Prove all seven conclusions of 24 at one Taylor center. |
+| X210 | the clock and the curvature field | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 22:39, 5 h | ENDED. Integration pending. [All seven claims of 24 from 19](../../swarm/X210/result.md). Astra 123,045,209 tokens. |
 | X203 | the gauged disk in the rank one case | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-15 01:47, 5 h | RUNNING. [Brief](../../swarm/X203/BRIEF.md). Prove the last local lemma of 12 in both orientations. |
