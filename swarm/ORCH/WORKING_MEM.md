@@ -628,6 +628,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X215 started 2026-12-15 09:17 EST. Astra xhigh, 4-5, 5 GB, 5 h, worktree. level six rigidity and a definite axis. Assemble 29 and 30, including the arclength argument. Track dependencies.
 
+- X247–X249 briefs ready for witnesses 13, 15, 16. See LANES.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
@@ -810,4 +812,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X247 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X250 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
