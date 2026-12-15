@@ -447,6 +447,10 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X200 started 2026-12-14 21:42 EST. Astra xhigh, 14-15, 4 GB, 5 h, worktree. places of moving algebraic pressure data. Prove 21 using the pressure pole analysis and separate reusable valuation results.
 
+- X190 finished the three rows at 4f021fe, no GAP or new open lemma.
+  14 needs only formal_moving_arc. Two local lemmas remain in 15 besides 12.
+  Integrate before launching X201 or X205.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
