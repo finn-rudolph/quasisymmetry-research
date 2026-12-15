@@ -22,7 +22,7 @@ def part(name):
     return p
 
 
-def project(p,shift=0):
+def project(p,shift=0,floor=4,verbose=True):
     # slot 6 is s=-Dk/omega. K and K^-1 in the code here mean k and k^-1.
     # s^2=2A-k^2-k^-2. The retained degree of k^i s^j is i+j.
     sums=defaultdict(Fraction)
@@ -31,7 +31,7 @@ def project(p,shift=0):
         m=b.red_code(m)
         k=b.digit(m,0)-b.digit(m,1)
         h=b.digit(m,6)
-        if k+h-shift<4:
+        if k+h-shift<floor:
             continue
         used+=1
         mu=m-abs(k)*mon(0 if k>0 else 1)-h*mon(6)
@@ -39,10 +39,10 @@ def project(p,shift=0):
             for j in range(h//2+1-i):
                 l=h//2-i-j
                 wt=k+2*i-2*j+(h%2)-shift
-                if wt>=4:
+                if wt>=floor:
                     sums[wt,h%2,mu+l*mon(5)]+=c*(-1)**(i+j)*2**l*comb(h//2,i)*comb(h//2-i,j)
     out={m:x for m,x in sums.items() if x}
-    print('input',len(p),'retained',used,'support',dict(Counter(m[:2] for m in out)))
+    if verbose: print('input',len(p),'retained',used,'support',dict(Counter(m[:2] for m in out)))
     return out
 
 
