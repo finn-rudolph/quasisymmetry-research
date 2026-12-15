@@ -355,7 +355,9 @@ proofs and reviews. The first line of the committed brief begins with
 `# Lean proof lane X187 ·` or `# Lean statement lane X187 ·` using the
 assigned ID. The launcher chooses the rules from this heading. When a
 proof requires review, start `swarm/ORCH/pressure_proof_review.sh <ID>`
-from the main checkout after the writer exits. A new statement needs a
+from the main checkout after the writer exits. To add a specific question
+to the standard proof review, set `PRESSURE_REVIEW_FOCUS` for that launch.
+A new statement needs a
 separate careful Astra reviewer. While the user's Astra instruction stands,
 leave `PRESSURE_ALLOW_CLAUDE` unset. Setting it to 1 would re-enable the
 older Opus proof and automatic Fable statement review paths. For a paused

@@ -7,6 +7,7 @@ import QS.Proofs.RankMixedLowTwo
 import QS.Proofs.RankMixedLowThree
 import QS.Proofs.RankMixedLowThreeOne
 import QS.Proofs.RankMixedFourRow42
+import QS.Proofs.MixedArcFinish
 import Mathlib.Tactic.Ring
 
 /-! M232. The rows of companion 14 as undivided equations.
@@ -16,8 +17,9 @@ import Mathlib.Tactic.Ring
   `Da = φ`.
 * `row20_identity`, `row31_reduced` (M245) and `row4_reduced` (X190) evaluate `R₂₀`, `R₃₁` and
   `R₄₂, R₄₃`. They imply `reduced_rows` (`RankMixed.ReducedRows`).
-* `formal_moving_arc` (open): `RankMixed.FormalMovingArc`, X157's projection, surface and curve steps for
-  real power series at one center; `moving_arc_algebra` follows (`RankMixedFormal`, no analyticity).
+* `formal_moving_arc` (proved in `MixedArcFinish`) excludes the formal systems of
+  `RankMixed.FormalMovingArc` at one center. This implies `moving_arc_algebra` by
+  `RankMixedFormal` without analyticity.
 The two exact computations are checked on free jets by `lean-pressure/gen/rank_mixed_rows.py --check`
 (`swarm/M232/rank_mixed_rows_check.txt`): on free jets `ident(R₃₂) = (w/6) D² R₂₀` exactly, and the rows after
 the prescriptions agree with X157/disk.py (`swarm/M232/xcheck_disk.py`). -/
@@ -94,14 +96,10 @@ theorem reduced_rows : ReducedRows := reducedRows_of row20_identity row31_reduce
 
 /-- X157's moving-arc exclusion (lproject, lsurface, lcurve; REVIEW §4) for real power series at one center
 of the arc, as in the route of M207/M212 for companion 10 (`formal_mixed_arc_S_const`).
-Open. Available: the system in `ℂ⸨X⸩` (`movingArc_laurent`) with X157's six-state flow (1)
-(`movingArc_laurent_flow`, `x(0) ≠ 0` makes `G` a unit). Needed: lproject (all states algebraic over
-`ℂ(w, G)`; rows `(B, C₀, D₀, b₀)` = `Df₂ - fd₂, r₄₃, r₄₂, D(Df₂ - fd₂)` after `r₃₁ = 0` solves `f₂`),
-lsurface (transcendence degree one), lcurve (Puiseux degrees at a pole of `w`: the simple pole of `dl`, the
-higher pole (`38u² + 19u + 2 = 0` against `v > 0`), the regular `dl` (`-160c ≠ 0`)), with places from
-`QS/Lib/MomentField*`. The statement is equivalent to X157's analytic claim (formal solutions of the
-explicit flow converge). Used in `moving_arc_algebra`; see `swarm/M232/result.md`. -/
-theorem formal_moving_arc : FormalMovingArc := sorry
+X201. The proof in MixedArcFinish uses the power rule for algebraic curves,
+two angular comparisons for the dependent base, a simultaneous pole for projection,
+and the pole of w over a second free coordinate on the remaining surface. -/
+theorem formal_moving_arc : FormalMovingArc := MixedArc.formal
 
 /-- X157's moving-arc exclusion on explicit equations, from the formal statement at the midpoint. -/
 theorem moving_arc_algebra : MovingArcAlgebra := movingArcAlgebra_of_formal formal_moving_arc
