@@ -584,7 +584,14 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X236 deferred. Require independent review of both. Baseline
   and vacuum build remain untouched. Retain all six kernel checks.
 
-- X225 started 2026-12-15 05:43 EST. Astra xhigh, 4-5, 5 GB, 5 h, worktree. the last three half-speed certificate proofs in 23. Close the three finite checks verified independently in the X209 review.
+- X225 paused at df02155 at 08:31 after 167 min. Worktree intact.
+  transferRemainder passed. OUTULData0 hit 5 GiB. No jobs submitted.
+  When cluster returns, use the pinned X225 revision and instructions
+  in X225:swarm/X225/NOTES.md. Request 2 CPUs, 32 GiB, 5 h, one
+  Lean thread. Include X225/generated.txt in the archive. Check target,
+  23 and the ordinary check there. Resume with remaining time (~132 min)
+  in a free slot and then referee. No additional local splitting.
+  The two earlier commits listed in NOTES preserve coarser options for X240.
 
 - X231–X234 briefs ready for witnesses 12, 14, 17, 18–19. See LANES.
 
