@@ -35,3 +35,20 @@ If only the build is large, queue the natural calculation on the cluster.
 Keep existing work. No extra optimization for local limits.
 
 ORCH 13:38 EST. X241/waves recorded for e373088, 100 GiB. Both requests held during maintenance. No more action needed on the four targets until cluster results.
+
+## 2026-12-15 14:22 EST · Cluster available
+
+SSH and Slurm are available. Request large checks through the usual
+job register as needed. Continue to trust the normal cached build.
+The workstation was suspended 13:46–14:17. You retain the lost 31 min
+of active time if needed. If the launcher stops earlier, leave a
+handoff and ORCH will grant the balance on resume.
+third 33138838 and waves 33138839 submitted and pending Slurm priority. No new request for these.
+
+## 2026-12-15 14:23 EST · Pause at the current checkpoint
+
+Please finish the current small step, commit the work and any new
+cluster requests and return PAUSED, with a short handoff in NOTES.
+Your two jobs have been submitted. We will give you the rest of your
+time after they report. The user wants a review of generated files,
+and this will free a slot while your builds are queued.

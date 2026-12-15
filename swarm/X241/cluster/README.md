@@ -45,3 +45,23 @@ the specialization of N minus the M multiple after the Q profile
 pivot. Success verifies these equalities. A false test needs inspection
 of the packed reduction and a resource failure needs a larger run.
 Both applications already compile with the two Boolean hypotheses.
+
+## even
+
+Use X241 commit `951d220` or a descendant. This is one additional
+kernel reduction on the same packed N data as `waves`. Its two smaller
+analogues in ClockEndBalanceInnerTest passed locally. Run from the
+repository root using the same Lean setup as the earlier requests.
+
+```bash
+mkdir -p ../out/X241/even
+cd lean-pressure
+LEAN_NUM_THREADS=1 lake build QS.Lib.ClockEndBalanceInnerLarge > ../../out/X241/even/build.log 2>&1
+```
+
+Request two cores, 100 GiB and 90 minutes, preemptible. Return the
+stripped log, exit status and peak memory. The expected result is that
+Rates.Band.leadingN verifies the coefficient 78 i n³ times the spin
+square after the first variations of the two smaller rows were imposed.
+A false check needs inspection of the signed packed identity. A resource
+failure calls for a larger run.
