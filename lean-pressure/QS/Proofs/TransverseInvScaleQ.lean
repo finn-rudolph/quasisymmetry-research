@@ -28,7 +28,7 @@ variable {F : Type*} [Field F] [CharZero F] [Algebra ℝ F] {z : Jet F}
 
 variable {R : Type*} [Field R] [CharZero R] {E A B : F}
 
-set_option maxHeartbeats 4500000 in -- differentiate one jet of the scaled flow
+set_option maxHeartbeats 18000000 in -- differentiate one jet of the scaled flow
 theorem AtPole.p2 (h : AtPole z E A B) :
     E ^ 3 * z.D (z.D (z.p)) = (-2) * E ^ 2 * A * z.r ^ 2 + 4 * E * A * z.r + 2 * E * B * z.r + 2 * A ^ 3 := by
   rw [h.next 1 h.p1]

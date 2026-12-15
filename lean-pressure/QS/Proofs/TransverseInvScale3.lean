@@ -30,7 +30,7 @@ variable {R : Type*} [Field R] [CharZero R] {E A B : F}
 def coefp3 (d : Params R) (E A B : R) : R :=
     (1/4) * E ^ 3 * A ^ 2 * d.e + (1/2) * E ^ 3 * A ^ 2
 
-set_option maxHeartbeats 4500000 in -- differentiate one jet of the scaled flow
+set_option maxHeartbeats 18000000 in -- differentiate one jet of the scaled flow
 theorem AtPole.p3 (h : AtPole z E A B) :
     E ^ 4 * z.D (z.D (z.D (z.p))) = ((((-2) * E ^ 5 * z.r ^ 5 + (1/4) * E ^ 5 * z.r ^ 2 * algebraMap ℝ F (z.c.e) + (-1) * E ^ 5 * z.r * algebraMap ℝ F (z.c.I)
       + (1/2) * E ^ 5 * z.r * algebraMap ℝ F (z.c.P) + E ^ 4 * A * z.r ^ 2 * algebraMap ℝ F (z.c.j) + 11 * E ^ 4 * z.r ^ 4)
@@ -51,7 +51,7 @@ def coeft3 (d : Params R) (E A B : R) : R :=
     ((-1/4) * E ^ 4 * A * d.r * d.e + (-1/2) * E ^ 4 * A * d.r + (-3/16) * E ^ 3 * A ^ 3 * d.e
       + (-3/8) * E ^ 3 * A ^ 3 + (1/2) * E ^ 3 * A * d.e + E ^ 3 * A)
 
-set_option maxHeartbeats 4500000 in -- differentiate one jet of the scaled flow
+set_option maxHeartbeats 18000000 in -- differentiate one jet of the scaled flow
 theorem AtPole.t3 (h : AtPole z E A B) :
     E ^ 4 * z.D (z.D (z.D (z.T))) = (((((3/2) * E ^ 5 * A * z.r ^ 5 + (-3/16) * E ^ 5 * A * z.r ^ 2 * algebraMap ℝ F (z.c.e) + (3/4) * E ^ 5 * A * z.r * algebraMap ℝ F (z.c.I)
       + (-3/8) * E ^ 5 * A * z.r * algebraMap ℝ F (z.c.P) + (-1/2) * E ^ 5 * z.r ^ 3 * algebraMap ℝ F (z.c.j) + (-3/4) * E ^ 4 * A ^ 2 * z.r ^ 2 * algebraMap ℝ F (z.c.j) + (-41/4) * E ^ 4 * A * z.r ^ 4)

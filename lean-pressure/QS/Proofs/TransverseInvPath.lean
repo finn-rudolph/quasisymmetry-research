@@ -2,6 +2,7 @@ module
 
 public import QS.Proofs.TransverseInvCorrect
 public import QS.Proofs.TransverseInvPlaceData
+public import QS.Proofs.TransverseInvConic
 public import QS.Proofs.TransverseInvLift
 
 /-! Companion 13. The moving state, retaining the real formal germ and
@@ -40,9 +41,17 @@ theorem Path.moving (h : Path z) (hf : Finite z) : Moving z := by
   obtain ⟨w,_,rfl⟩ := h.origin
   exact ⟨h.toFlow,h.changeK,rfl,⟨w.K,rfl⟩,⟨w.X,rfl⟩,⟨w.p,rfl⟩,⟨w.T,rfl⟩,⟨w.r,rfl⟩,hf⟩
 
-/-- Algebraicity in X157/algebraic, after the two polar pivots.
-Only X, p and T are needed. -/
-theorem Path.algebraic (h : Path z) (hj : J^2 = -1) : Algebraic z J := sorry
+/-- X157/algebraic, transcendental norm exclusion at generic curvature. -/
+theorem Path.norm_algebraic (h : Path z) (hj : J^2 = -1) :
+    IsAlgebraic (z.base J) z.G := sorry
+
+/-- X157/algebraic, tilt algebraicity in the algebraic-norm case. -/
+theorem Path.tilt_algebraic (h : Path z) (hj : J^2 = -1)
+    (hg : IsAlgebraic (z.base J) z.G) : IsAlgebraic (z.base J) z.X := sorry
+
+theorem Path.algebraic (h : Path z) (hj : J^2 = -1) : Algebraic z J := by
+  have g := h.norm_algebraic hj
+  exact h.toFlow.algebraic h.changeK hj h.spin g (h.tilt_algebraic hj g)
 
 theorem Path.place (h : Path z) (hj : J^2 = -1) (ho : Over o)
     (hnt : ∃ f ∈ z.curve J, f ≠ 0 ∧ o f ≠ 0) :

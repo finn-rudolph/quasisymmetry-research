@@ -32,11 +32,11 @@ structure PlaceData (z : Jet F) (o : F → ℚ) (J u : F) (θ σ : ℚ) : Prop
 def Jet.cross (z : Jet F) : F := z.T*z.D z.p - z.p*z.D z.T
 
 theorem Over.num (ho : Over o) (n : ℕ) [n.AtLeastTwo] :
-    OrdGe o (OfNat.ofNat n : F) 0 := by simpa using ho.ge (OfNat.ofNat n : ℝ)
+    OrdGe o (OfNat.ofNat n : F) 0 := by simpa only [map_ofNat] using ho.ge (OfNat.ofNat n : ℝ)
 
 theorem Over.numOrd (ho : Over o) (n : ℕ) [n.AtLeastTwo] :
     o (OfNat.ofNat n : F) = 0 := by
-  simpa using ho.base (OfNat.ofNat n : ℝ) (by positivity)
+  simpa only [map_ofNat] using ho.base (OfNat.ofNat n : ℝ) (OfNat.ofNat_ne_zero _)
 
 theorem Over.sqrt {x : F} {q : ℚ} (ho : Over o) (hx : OrdGe o (x^2) (2*q)) :
     OrdGe o x q := by

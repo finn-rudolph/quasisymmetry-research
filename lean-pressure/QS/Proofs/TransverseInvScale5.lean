@@ -45,7 +45,8 @@ def coefp5 (d : Params R) (E A B : R) : R :=
       + ((93/8) * E ^ 3 * A ^ 4 + (-19/4) * E ^ 3 * A ^ 3 * B * d.e
       + (-19/2) * E ^ 3 * A ^ 3 * B + (9/4) * E ^ 3 * A ^ 2 * B ^ 2 * d.e + (9/2) * E ^ 3 * A ^ 2 * B ^ 2))))
 
-set_option maxHeartbeats 4500000 in -- differentiate one jet of the scaled flow
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 18000000 in -- differentiate one jet of the scaled flow
 theorem AtPole.p5 (h : AtPole z E A B) :
     E ^ 6 * z.D (z.D (z.D (z.D (z.D (z.p))))) = (((((((-6) * E ^ 9 * z.r ^ 9 + (3/2) * E ^ 9 * z.r ^ 6 * algebraMap ℝ F (z.c.e) + (-6) * E ^ 9 * z.r ^ 5 * algebraMap ℝ F (z.c.I)
       + 3 * E ^ 9 * z.r ^ 5 * algebraMap ℝ F (z.c.P) + (-3/32) * E ^ 9 * z.r ^ 3 * algebraMap ℝ F (z.c.e) ^ 2 + (3/4) * E ^ 9 * z.r ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) + (-3/8) * E ^ 9 * z.r ^ 2 * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e))
@@ -154,7 +155,8 @@ def coeft5_3 (d : Params R) (E A B : R) : R :=
 def coeft5 (d : Params R) (E A B : R) : R :=
     coeft5_0 d E A B + coeft5_1 d E A B + coeft5_2 d E A B + coeft5_3 d E A B
 
-set_option maxHeartbeats 4500000 in -- differentiate one jet of the scaled flow
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 18000000 in -- differentiate one jet of the scaled flow
 theorem AtPole.t5 (h : AtPole z E A B) :
     E ^ 6 * z.D (z.D (z.D (z.D (z.D (z.T))))) = ((((((((39/2) * E ^ 9 * A * z.r ^ 9 + (-39/8) * E ^ 9 * A * z.r ^ 6 * algebraMap ℝ F (z.c.e) + (39/2) * E ^ 9 * A * z.r ^ 5 * algebraMap ℝ F (z.c.I)
       + (-39/4) * E ^ 9 * A * z.r ^ 5 * algebraMap ℝ F (z.c.P) + (39/128) * E ^ 9 * A * z.r ^ 3 * algebraMap ℝ F (z.c.e) ^ 2 + (-39/16) * E ^ 9 * A * z.r ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) + (39/32) * E ^ 9 * A * z.r ^ 2 * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e))

@@ -75,6 +75,10 @@ def split(k,r,rows,value,cof):
         lhs='in'+k+f'g{j}'
         c='co'+k+f'g{j}'
         t+=defin(lhs,u,p,field)
+        if k=="R43" and j in (0,2):
+            import finalrow
+            t+=finalrow.split_last(j,r,u,p,ps,alt,tags,val[j])
+            continue
         if j==1 and k in ("N31","N22","R43"):
             import linear
             t+=linear.solve(k,j,r,u,p,ps,alt,tags,val[j],cf[j])
@@ -119,6 +123,14 @@ def build(data):
             for j in range(limit+1):
                 cut=body.index("def Jet.in"+k+"g"+str(j+1) if j<limit else "def Jet.v"+k+" (")
                 tag=name+"Part"+str(j)
+                if k=="R43" and j in (0,2):
+                    for i,marker in enumerate(["def Jet.inR43g"+str(j)+"s"+str(q) for q in [1,2]]+["def Jet.vR43g"+str(j)+"_0 "]):
+                        offset=body.index(marker)
+                        piece=tag+"Block"+str(i)
+                        emit(piece,prev,"Degree-four terms of R43.",body[:offset])
+                        prev=piece
+                        body=vs+body[offset:]
+                        cut+=len(vs)-offset
                 if j==1 and k in ("N31","N22","R43"):
                     for i,marker in enumerate(['def Jet.in'+k+'g1c'+str(q) for q in [1,2,3]]+
                             ['set_option maxRecDepth 8192 in\nset_option maxHeartbeats 7000000']):

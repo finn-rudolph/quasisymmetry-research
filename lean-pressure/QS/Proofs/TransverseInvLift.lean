@@ -77,6 +77,8 @@ theorem Three.coordinate_bounds (ho : Over o) {F : LField} {a b c : ℝ}
   have q := ho.ge_div h0 hn
   simpa only [m,sub_add_cancel,mul_div_cancel_left₀ _ hn,zero_sub] using q
 
+variable [CharZero LField]
+
 theorem Terms.parts (w : Terms u z y o V) (ho : Over o)
     {Z : LField} {q : ℝ} (hZ : OrdGe o (Z-V) (-o V))
     (hZ' : OrdGe o (V*(Z-V)-algebraMap ℝ LField q) (-o V)) :
@@ -106,14 +108,13 @@ theorem Terms.parts (w : Terms u z y o V) (ho : Over o)
   · have estim := ho.ge_sub (ho.ge_add x (ho.mul0 (ho.ge y) w.lag.1))
       (ho.mul0 (ho.ge (y*u.d)) h0)
     convert estim using 1
-    simp only [m,lag,map_add,map_mul,map_sub]
+    simp only [m,QS.RankTransverse.V.lag,map_add,map_mul,map_sub]
     ring
   · have estim := ho.ge_sub (ho.mul0 (ho.ge y) w.spin.1) (ho.mul0 (ho.ge (y*u.a)) h0)
     convert estim using 1
     simp only [Lift.spin,map_mul]
     ring
 
-variable [CharZero LField]
 
 theorem Common.parameter (h : Common u z y) (m : Moving z) (F : LField) (a b c : ℝ)
     (ha : a ≠ 0) (hr : F ∈ realSeries)
@@ -146,8 +147,7 @@ theorem Common.conclusion (h : Common u z y) (m : Moving z) (hl : AllLinear z y)
         rw [hd,map_zero,zero_mul,sub_zero] at b
         exact ⟨a,b,(hl o ho hk).2.2⟩
       exact (p.absurd m hq).elim
-    refine Principal.repeated ?_ m
-    apply h.parameter m (lag z) u.d u.e u.f hd
+    refine (h.parameter m (lag z) u.d u.e u.f hd ?_ ?_ ?_).repeated m
     · exact realSeries.mul_mem m.realK (realSeries.sub_mem m.realp
         (realSeries.mul_mem (ofNat_mem _ 2) m.realX))
     · intro v hv hk
@@ -157,8 +157,7 @@ theorem Common.conclusion (h : Common u z y) (m : Moving z) (hl : AllLinear z y)
       rw [lag,mul_sub,mul_left_comm z.K 2]
       exact hv.ge_sub p (hv.mul0 h2 x)
     · exact fun _ _ w => w.lag
-  · refine Principal.repeated ?_ m
-    apply h.parameter m (u.spin z) u.a u.b u.c ha
+  · refine (h.parameter m (u.spin z) u.a u.b u.c ha ?_ ?_ ?_).repeated m
     · exact realSeries.mul_mem m.realK (realSeries.sub_mem m.realT (realSeries.algebraMap_mem _))
     · intro v hv hk
       rw [Lift.spin,mul_sub]

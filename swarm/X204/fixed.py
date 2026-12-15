@@ -181,7 +181,7 @@ def diff_stage(m):
     n=m[0]+str(int(m[1:])-1)
     i=int(n[1:])
     co,cf=pc1(m,s.D(env[n])+(i+1)*B*env[n]-env[m])
-    v=co+f'''set_option maxHeartbeats 4500000 in -- differentiate one jet of the scaled flow
+    v=co+('set_option maxRecDepth 8192 in\n' if i>=3 else '')+f'''set_option maxHeartbeats 18000000 in -- differentiate one jet of the scaled flow
 theorem AtPole.{m} (h : AtPole z E A B) :
     E ^ {i+2} * {jet(m)} = {poly(s,env[m],fx)} := by
   rw [h.next {i} h.{n}]

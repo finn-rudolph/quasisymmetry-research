@@ -60,7 +60,7 @@ theorem Signed.T (w : Signed z o J I) (h : Flow z) (H : F) (i : ℕ) :
   dsimp only [Jet.frame,Jet.jet]
   field_simp
   rw [h.minus_iter w.imag]
-  linear_combination (z.D^[i] z.T)*w.imag
+  linear_combination (H^i*z.D^[i] z.T)*w.imag
 
 theorem Jet.EU (z : Jet F) (p : z.p ≠ 0) (I H : F) :
     (z.frame I H).E * (z.frame I H).U = H := by

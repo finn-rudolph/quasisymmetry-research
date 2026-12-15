@@ -3,7 +3,7 @@ module
 public import QS.Proofs.TransverseInvOrbit
 public import QS.Proofs.TransverseInvOrder
 public import QS.Lib.MomentFieldLocal
-import QS.Lib.MomentFieldPowerPlace
+public import QS.Lib.MomentFieldPowerPlace
 import QS.Lib.MomentFieldValuationBridge
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
@@ -115,12 +115,12 @@ theorem curve_power (a : Algebraic z J) (h : Flow z) (hj : J^2 = -1)
     (ho : Over o) (hnt : ∃ f ∈ z.curve J, f ≠ 0 ∧ o f ≠ 0) :
     ∃ (u : F) (θ σ : ℚ), IsPowerRule o z.D (z.curve J) u θ σ := by
   have hi := h.der.deriv_eq_zero_of_sq_eq_neg_one hj
-  have inc : z.orbit ≤ z.curve J := IntermediateField.adjoin.mono _ (Set.subset_insert _ _)
+  have inc : z.orbit ≤ z.curve J := IntermediateField.adjoin.mono ℝ z.states _ (Set.subset_insert J _)
   have hd' : IsDerivOn (z.curve J) z.D := by
     apply deriv_closed h.der
     intro x hx
     rcases Set.mem_insert_iff.mp hx with rfl|h'
-    · rw [hi]; exact (z.curve J).zero_mem
+    · rw [hi]; exact (z.curve x).zero_mem
     · exact inc (hd.mem x (IntermediateField.subset_adjoin ℝ _ h'))
   exact exists_power_rule h.der hj hi (IntermediateField.subset_adjoin ℝ _ (by simp))
     ⟨insert J z.states, by simp [Jet.states],rfl⟩ hd'.mem

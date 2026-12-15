@@ -31,7 +31,8 @@ def coefp4 (d : Params R) (E A B : R) : R :=
     ((-3/8) * E ^ 4 * A ^ 3 * d.r * d.e + (-3/4) * E ^ 4 * A ^ 3 * d.r + (9/8) * E ^ 3 * A ^ 3 * d.e
       + (9/4) * E ^ 3 * A ^ 3 + (-1/2) * E ^ 3 * A ^ 2 * B * d.e + (-1) * E ^ 3 * A ^ 2 * B)
 
-set_option maxHeartbeats 4500000 in -- differentiate one jet of the scaled flow
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 18000000 in -- differentiate one jet of the scaled flow
 theorem AtPole.p4 (h : AtPole z E A B) :
     E ^ 5 * z.D (z.D (z.D (z.D (z.p)))) = ((((3 * E ^ 6 * A * z.r ^ 6 + (-3/8) * E ^ 6 * A * z.r ^ 3 * algebraMap ℝ F (z.c.e) + (3/2) * E ^ 6 * A * z.r ^ 2 * algebraMap ℝ F (z.c.I)
       + (-3/4) * E ^ 6 * A * z.r ^ 2 * algebraMap ℝ F (z.c.P) + (-1) * E ^ 6 * z.r ^ 4 * algebraMap ℝ F (z.c.j) + (-3/2) * E ^ 5 * A ^ 2 * z.r ^ 3 * algebraMap ℝ F (z.c.j) + (-49/2) * E ^ 5 * A * z.r ^ 5)
@@ -66,7 +67,8 @@ def coeft4 (d : Params R) (E A B : R) : R :=
       + ((1/4) * E ^ 3 * A ^ 4 + (33/16) * E ^ 3 * A ^ 3 * B * d.e + (33/8) * E ^ 3 * A ^ 3 * B
       + (55/16) * E ^ 3 * A ^ 2 * d.e + (55/8) * E ^ 3 * A ^ 2 + (-3/2) * E ^ 3 * A * B * d.e + (-3) * E ^ 3 * A * B)))
 
-set_option maxHeartbeats 4500000 in -- differentiate one jet of the scaled flow
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 18000000 in -- differentiate one jet of the scaled flow
 theorem AtPole.t4 (h : AtPole z E A B) :
     E ^ 5 * z.D (z.D (z.D (z.D (z.T)))) = (((((((-3) * E ^ 8 * z.r ^ 8 + (3/4) * E ^ 8 * z.r ^ 5 * algebraMap ℝ F (z.c.e) + (-3) * E ^ 8 * z.r ^ 4 * algebraMap ℝ F (z.c.I)
       + (3/2) * E ^ 8 * z.r ^ 4 * algebraMap ℝ F (z.c.P) + (-3/64) * E ^ 8 * z.r ^ 2 * algebraMap ℝ F (z.c.e) ^ 2 + (3/8) * E ^ 8 * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) + (-3/16) * E ^ 8 * z.r * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e))
