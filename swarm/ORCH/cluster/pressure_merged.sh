@@ -18,6 +18,7 @@ case ${3:-audit} in
            case "$1:${2:0:7}" in
              X214:1b83231) job=X214/pulse ;;
              X224:4e7bd58) job=X224/model ;;
+             X224:6ea831e) job=X224/first ;;
              X241:98c73e7) job=X241/third ;;
              X241:dd89b11)
                job=X241/third2

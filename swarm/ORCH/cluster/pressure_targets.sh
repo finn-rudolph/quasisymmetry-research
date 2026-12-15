@@ -31,6 +31,10 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Proofs.AlgFastRowsModel)
     roots=(QS.ParticularAlg.Fast.Rows.Code.{model,ric}) ;;
+  X224:6ea831e)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.AlgFastRowsFirst)
+    roots=(QS.ParticularAlg.Fast.Rows.Code.Low.{check_one,first}) ;;
   X225:5483043)
     export LEAN_NUM_THREADS=1
     (cd .. && sha256sum --check --quiet swarm/X225/generated.txt)

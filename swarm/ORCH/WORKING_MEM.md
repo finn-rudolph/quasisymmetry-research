@@ -882,6 +882,8 @@ Read in separate calls so no file is truncated.
   Bound 33144405, Full 33144407, Half 33144409. All submitted 15:01.
   These supersede the interrupted jobs. Send 33144404 early results.
   X214/pulse at 1b83231 submitted 15:02, job 33144452.
+  X240/pilot interrupted then pending retry cancelled. Replaced with
+  X240/repilot 33146956 at f32f1a6 after harness corrections.
   X240/before 33144784, cb34c76. X240/profiles 33145228, 40ec95c.
   Removed redundant .lake/build copies
   from four interrupted X240 runs and both attempts of 33139890 only.
