@@ -7,7 +7,8 @@ public import QS.Proofs.TransverseInvTerminal
 public import QS.Proofs.TransverseInvDecay
 public import QS.Proofs.TransverseEndSlowFinal
 public import QS.Proofs.TransverseEndLinear
-public import QS.Proofs.TransverseEndFastGlobal
+public import QS.Proofs.TransverseEndBounded
+public import QS.Proofs.TransverseEndFastLocal
 public import QS.Proofs.TransverseEndLift
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
@@ -62,14 +63,13 @@ theorem Path.bounded_test (h : Path z) (p : PlaceData z o J u θ σ) (hk : o z.K
 theorem Path.fast_test (h : Path z) (p : PlaceData z o J u θ σ) (hk : o z.K < 0)
     (x : OrdGe o z.X 0) (l : ¬ OrdGe o (z.p-z.X) 0) :
     (z.c.e = 2 ∨ z.c.e = 23/8) ∧ OrdGe o z.T 0 ∧ θ = -o z.K/2 ∧ Higher o z.X 0 := by
-  obtain ⟨e,_,t,r,a,_⟩ := p.fastProfile h.toCorrect hk x l
-  exact ⟨Or.inl (h.fastCoefficient p.over hk p.imag e (fun p k => (h.unit_test p k).1)),t,r,a⟩
+  exact p.fastLocal h.toCorrect hk x l
 
 /-- X157/poles and linear, unbounded tilt. Includes the exclusion of the
 mixed profile. -/
 theorem Path.linear_test (h : Path z) (p : PlaceData z o J u θ σ) (hk : o z.K < 0)
     (x : ¬ OrdGe o z.X 0) : ∃ y : ℝ, LinearEnd z o y := by
-  exact p.linearLimit h hk x
+  exact p.linearLimit h.toCorrect hk x
 
 theorem Path.unbounded_test (h : Path z) (p : PlaceData z o J u θ σ) (hk : o z.K < 0)
     (b : ¬ Bounded z o) : Fast z o ∨ ∃ y : ℝ, LinearEnd z o y := by

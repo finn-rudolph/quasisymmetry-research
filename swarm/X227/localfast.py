@@ -95,6 +95,8 @@ def bounds(p,i,pre=False):
     return add(['('+weight(m,c,pre)+'.lift ('+str(2*i)+') (by decide))' for m,c in p.terms()])
 def define(n,p):
     opt=beat(3,'elaborate the polynomial with mapped real coefficients') if len(p)>64 else ''
+    if len(p)>150 and (n.startswith('cleanN') or n.startswith('strip') and n!='stripM'):
+        opt='set_option maxRecDepth 16384 in\n'+opt
     return opt+f'def {n} (z : Jet F) : F :=\n    '+expr(p)+'\n\n'
 def bounded(n,p,i,early=False,declare=True):
     assert p
@@ -161,7 +163,7 @@ set_option maxRecDepth 16384 in
   linear_combination -{ssum(['(eq'+n+' h.toFlow h4 h2)' for n in pairs])}
 
 set_option maxRecDepth 16384 in
-{beat(64,'cancel equal terms between the transformed groups')}theorem vanish_{key} (h : Correct z) {h4} :
+{beat(180 if k=='N' else 64,'cancel equal terms between the transformed groups')}theorem vanish_{key} (h : Correct z) {h4} :
     {key} z = 0 := by
   rw [← regroup{k} h h4 h2]
   simp only [{','.join([key]+names+pairs)}]
