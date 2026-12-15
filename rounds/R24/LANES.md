@@ -1,4 +1,4 @@
-Last updated 2026-12-15 02:58 by the orchestrator
+Last updated 2026-12-15 02:59 by the orchestrator
 
 # Round 24: lanes
 
@@ -54,8 +54,6 @@ X213 reserved for [Dimension with an independent clock (27)](../../swarm/X213/BR
 X214 reserved for [Four rows with an independent clock (28)](../../swarm/X214/BRIEF.md), Astra xhigh.
 
 X215 reserved for [Assembly of level six rigidity and circularity (29–30)](../../swarm/X215/BRIEF.md), Astra xhigh.
-
-X216 reserved for [critical orbit estimates in 39](../../swarm/X216/BRIEF.md), Astra xhigh, after X196.
 
 X217 reserved for [pressure elimination in 39](../../swarm/X217/BRIEF.md), Astra xhigh, after X216.
 
@@ -185,3 +183,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X203 | the gauged disk in the rank one case | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-15 01:47, 5 h | ENDED. Integration pending. [12 proved with the full leaves](../../swarm/X203/result.md). Astra 29,145,462 tokens. |
 | X201 | formal moving arcs in the mixed case | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-15 02:03, 5 h | RUNNING. [Brief](../../swarm/X201/BRIEF.md). Prove the final local implication about the moving arc in 14. |
 | X206 | fixed nonzero modes at zero pairing | worktree, Astra xhigh, 14-15, 4 GB | 2026-12-15 02:35, 5 h | RUNNING. [Brief](../../swarm/X206/BRIEF.md). Prove the fixed mode estimate and separate the two mode arguments in 34. |
+| X216 | the critical mode estimate at a zero Hessian core | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-15 02:59, 5 h | RUNNING. [Brief](../../swarm/X216/BRIEF.md). Prove critical_gain of 39, accounting for the point fit. |
