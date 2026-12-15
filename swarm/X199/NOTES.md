@@ -1,4 +1,4 @@
-STATUS 02:00 | now: package check queued since 01:50 | since last: excluded all joint poles after the forced norm, 4 open lemmas | next: audit and write up
+STATUS 02:08 | now: written up, awaiting final pressure audit | since last: slot acquired, check queued | next: record verdict
 
 X199 works on 20 in lean-pressure only. Use its TaylorField modules and
 PressureRowModelVars for RatesOn and smoothness. The four-row pilot
@@ -133,3 +133,7 @@ the requested slot lock. Its log is lean-pressure/scratch/audit.log.
 The script fast.py and fast.md give a short calculation of the two
 quadratic parts retaining only three layers of the recurrence.
 This is an internal X162 exact calculation, outside Lean.
+
+02:08. See result.md for the proof map, open lemmas and reproduction.
+The final audit command has the required Lean slot and is waiting on
+the previous whole-package check. No other runs. No GAP found.
