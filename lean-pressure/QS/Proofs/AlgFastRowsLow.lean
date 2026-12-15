@@ -86,8 +86,21 @@ theorem mark_val (hy : y 0 = 1) {j : ℕ} (hj : j ≠ 0) (i : ℕ) :
           single 1 1 * single (i:ℤ) (y j) from by rw [single_mul_single,one_mul]]
     exact hv.mul ih
 
+/-- A zero constant is the empty sum. This keeps the sorted term lists
+free of explicit zero terms for the equality checks. -/
+def constantTerm (c : ℤ) := if c = 0 then raw [] else const c
+
+omit [Algebra ℂ F] in
+theorem constantTerm_val {K : Type} [CommRing K] (z : ℕ → K) (c : ℤ) :
+    Gives z (constantTerm c) (c:K) := by
+  by_cases he : c = 0
+  · rw [constantTerm,ite_eq_left he,he,Int.cast_zero]
+    exact fun _ => eval_nil _
+  · rw [constantTerm,ite_eq_right he]
+    exact num _ _
+
 def series (c : ℤ) (j k : ℕ) :=
-  plus (plus (plus (plus (const c) (mark j 1)) (mark k 2))
+  plus (plus (plus (plus (constantTerm c) (mark j 1)) (mark k 2))
     (mark (k+3) 3)) (mark (k+6) 4)
 
 theorem series_rep (hy : y 0 = 1) (hf : Regular f) (c : ℤ) {j k : ℕ}
@@ -96,7 +109,7 @@ theorem series_rep (hy : y 0 = 1) (hf : Regular f) (c : ℤ) {j k : ℕ}
     (h₃ : f.coeff 3 = y (k+3)) (h₄ : f.coeff 4 = y (k+6)) :
     Rep low .plain y (series c j k) f := by
   intro ho
-  have he := ((((num (atZ y) c).add (mark_val hy hj 1)).add (mark_val hy hk 2)).add
+  have he := ((((constantTerm_val (atZ y) c).add (mark_val hy hj 1)).add (mark_val hy hk 2)).add
     (mark_val hy (by omega : k+3 ≠ 0) 3)).add (mark_val hy (by omega : k+6 ≠ 0) 4)
   refine ⟨bound hf,?_⟩
   rw [series,he ho,int_single]
