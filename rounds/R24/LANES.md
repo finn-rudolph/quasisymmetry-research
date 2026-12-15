@@ -1,4 +1,4 @@
-Last updated 2026-12-15 13:23 by the orchestrator
+Last updated 2026-12-15 13:26 by the orchestrator
 
 # Round 24: lanes
 
@@ -80,7 +80,7 @@ X245 reserved for [The two final harmonic filters (25)](../../swarm/X245/BRIEF.m
 
 X246 reserved for [Two rational-function obstructions on the clock curve (25)](../../swarm/X246/BRIEF.md), Astra xhigh, after X211.
 
-Next free IDs: M262 (Claude, on hold), X250 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M262 (Claude, on hold), X251 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -224,3 +224,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X244 | order two and slow variations on the clock curve | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-15 13:01, 5 h | RUNNING. [Brief](../../swarm/X244/BRIEF.md). Prove two estimates for 25 under their precise mode assumptions. |
 | X248 | the radial disk and local travelling wave | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 13:11, 5 h | RUNNING. [Brief](../../swarm/X248/BRIEF.md). Prove the geometric examples in witness 15. |
 | X247 | the vertical control and moving transverse arc | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 13:23, 5 h | RUNNING. [Brief](../../swarm/X247/BRIEF.md). Prove both examples in witness 13 without the open main statement. |
+| X250 | mathematical simplifications in the pressure proof | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-15 13:26, 5 h | RUNNING. [Brief](../../swarm/X250/BRIEF.md). Survey all branches and rank opportunities for shorter arguments. Read-only Lean review. |

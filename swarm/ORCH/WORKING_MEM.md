@@ -685,6 +685,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X247 started 2026-12-15 13:23 EST. Astra xhigh, 2-3, 5 GB, 5 h, worktree. the vertical control and moving transverse arc. Prove both examples in witness 13 without the open main statement.
 
+- X250 started 2026-12-15 13:26 EST. Astra xhigh, 8-11, 4 GB, 5 h, worktree. mathematical simplifications in the pressure proof. Survey all branches and rank opportunities for shorter arguments. Read-only Lean review.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
@@ -880,4 +882,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X250 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X251 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
