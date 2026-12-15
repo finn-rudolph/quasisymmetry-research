@@ -384,6 +384,13 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M257 started 2026-12-14 19:23 EST. Opus xhigh, 0-1, 4 GB, 5 h, worktree. formal rotation near a circular core. Prove both all-orders conclusions of 36.
 
+- 2026-12-14 19:46 EST. Astra xhigh X191–194 take over M254–257 respectively
+  after the user's model change. Original worktree paths and cores, new X
+  branches with both the old proof commits and current swarm history.
+  Preserve both directories at integration. Check all inherited changes.
+  Unfinished M256 and M257 files preserved at 5bad96a and ba10a67.
+  M255 has a provisional result only. Referee the full successor work.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
@@ -551,4 +558,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X191 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X195 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).

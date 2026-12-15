@@ -49,7 +49,7 @@ X189 reserved for [local continuation in 33](../../swarm/X189/BRIEF.md), Astra x
 
 X190 reserved for [the remaining rows of 14 and low degree jets of 15](../../swarm/X190/BRIEF.md), Astra xhigh.
 
-Next free IDs: M262 (Claude, on hold), X191 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M262 (Claude, on hold), X195 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -141,7 +141,11 @@ this table: the ID in the first column, the State in the last, starting with END
 | M250 | continuation at zero pairing | worktree, Opus xhigh, 4-5, 4 GB | 2026-12-14 17:58, 5 h | RUNNING. [Brief](../../swarm/M250/BRIEF.md). Develop 34 on regular tori and separate estimates for reuse. |
 | M252 | the Frenet moment on a resonant band | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 18:09, 5 h | ENDED. [32 reduced to two jet identities](../../swarm/M252/REVIEW.md). Opus 80 turns, 2,684,336 ms, $8.16 reported. Astra review 2,252,388 tokens. |
 | M253 | higher order reconstruction in 12 | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 18:19, 5 h | REVIEWING. Reconstruction in 12 reduced to jet_velocity. Final build needs full check. Opus 242 turns, 5,134,587 ms, $24.42 reported. Astra xhigh since 19:46. |
-| M254 | radial transport for the definite disk | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-14 18:48, 5 h | RUNNING. [Brief](../../swarm/M254/BRIEF.md). Prove the force, gauge and splitting assertions of 18. |
-| M255 | rotation from the binormal trace | worktree, Opus xhigh, 6-7, 4 GB | 2026-12-14 19:00, 5 h | RUNNING. [Brief](../../swarm/M255/BRIEF.md). Prove 37 from the one-point test with the variation identities of M247. |
-| M256 | rotation with the binormal in the kernel | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 19:02, 5 h | RUNNING. [Brief](../../swarm/M256/BRIEF.md). Prove 38 using the shared local identities of M247. |
-| M257 | formal rotation near a circular core | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 19:23, 5 h | RUNNING. [Brief](../../swarm/M257/BRIEF.md). Prove both all-orders conclusions of 36. |
+| M254 | radial transport for the definite disk | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-14 18:48, 5 h | ENDED. Interrupted for the model change. [Continued in X191](../../swarm/X191/BRIEF.md). Opus 126 turns, 3,309,116 ms, $14.28 reported. |
+| M255 | rotation from the binormal trace | worktree, Opus xhigh, 6-7, 4 GB | 2026-12-14 19:00, 5 h | ENDED. Interrupted for the model change. [Continued in X192](../../swarm/X192/BRIEF.md). Opus 111 turns, 2,625,913 ms, $11.74 reported. |
+| M256 | rotation with the binormal in the kernel | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 19:02, 5 h | ENDED. Interrupted for the model change. [Continued in X193](../../swarm/X193/BRIEF.md). Opus 170 turns, 2,530,679 ms, $13.27 reported. |
+| M257 | formal rotation near a circular core | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 19:23, 5 h | ENDED. Interrupted for the model change. [Continued in X194](../../swarm/X194/BRIEF.md). Opus 79 turns, 1,213,840 ms, $6.01 reported. |
+| X191 | radial transport for the definite disk | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 19:46, 4 h | RUNNING. [Brief](../../swarm/X191/BRIEF.md). Continue 18 from the radial profile and gauge calculation. |
+| X192 | rotation from the binormal trace | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-14 19:46, 4 h | RUNNING. [Brief](../../swarm/X192/BRIEF.md). Continue 37 from the cubic injectivity calculation. |
+| X193 | rotation with the binormal in the kernel | worktree, Astra xhigh, 14-15, 4 GB | 2026-12-14 19:46, 4 h | RUNNING. [Brief](../../swarm/X193/BRIEF.md). Continue 38 from the three local estimates. |
+| X194 | formal rotation at the core | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 19:46, 4 h | RUNNING. [Brief](../../swarm/X194/BRIEF.md). Continue both conclusions of 36 from the first derivative calculation. |
