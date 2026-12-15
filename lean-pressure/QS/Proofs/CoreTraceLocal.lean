@@ -10,13 +10,16 @@ import QS.Proofs.CoreVariationRows
 import QS.Proofs.CoreVariationLaplace
 import QS.Proofs.CoreVariationMod
 import QS.Proofs.CoreTraceFlat
+import QS.Proofs.CoreVariationSixth
+import Mathlib.Topology.MetricSpace.ProperSpace
 
 /-! Local vanishing of the variations at a core point with nonzero binormal entry (lane M255).
 
 X154/continuation §§3–4. Fix a core point `x₀` with `e · H_{x₀} e ≠ 0`, where `H = D∇Ψ`.
 
-* `trace_estimate` (**open**, X154 (8)–(11)): near `x₀`,
-  `|∇³Δ(U, V)| ≤ C |j⁴(U, V)|`.
+* `trace_estimate` (X154 (8)–(11)): near `x₀`, `|∇³Δ(U, V)| ≤ C |j⁴(U, V)|`. Assembled from
+  `trace_strain` (**open**, (9): `∂³(Su)` bounded), `trace_lap_vard` ((9) for `Δd`, from (5)) and
+  `trace_from_strain` (**open**, (10)–(11) and the kernel at the core).
 * `unique_continuation` (**open**, X154 (12)): a smooth array flat at a point with
   `|ΔY| ≤ C(|Y| + |∇Y|)` vanishes near the point. General; nothing about MHD.
 * `flat_varUV` (flatness of `U, V` on the core, from flat agreement and `[K,B] = 0`).
@@ -41,14 +44,132 @@ components of `X` and `Y`. -/
 @[expose] noncomputable def jetArray (X Y : E3 → E3) (i : JetIndex) : E3 → ℝ :=
   pds (List.ofFn i.2.1) (pairComp X Y i.2.2)
 
-/-- **X154 (8)–(11), the trace estimate (open).** Near a core point with nonzero binormal
-Hessian entry, the third derivatives of `ΔU` and `ΔV` are bounded by the 4-jet of `(U, V)`.
+/-- An `O_j` keeps its order plus the number of extra coordinate derivatives. -/
+theorem isLinOrder_pds {W : Set E3} (hW : IsOpen W) {X Y : E3 → E3} (hX : ContDiffOn ℝ ∞ X W)
+    (hY : ContDiffOn ℝ ∞ Y W) {j : ℕ} {f : E3 → ℝ} (hf : IsLinOrder W j X Y f) :
+    ∀ l : List (Fin 3), IsLinOrder W (j + l.length) X Y (pds l f)
+  | [] => hf
+  | i :: l => by
+    have := (isLinOrder_pds hW hX hY hf l).pd hW hX hY i
+    exact this
 
-Source proof (X154/continuation §3): freeze coefficients at a point `y` near `x₀`; the degree-5
-Taylor parts satisfy (2), (4), (7) modulo `C|j⁴|`, so `S u₅ ≃ 0` and `Δ d₅ ≃ 0` (9) by the
-injectivity of cubic ↦ (B·∇, c·∇, Δ); the traces `W = ΔU₅`, `Z = ΔV₅` then satisfy (10)–(11),
-an injective system at `x₀` because `β = N·(DB)L ≠ 0`, which is `e·H_{x₀}e = -(A/b)β ≠ 0`.
-Bounded left inverses persist near `x₀`. -/
+/-- Coordinate derivatives are linear on smooth functions on an open set. -/
+theorem pds_sub_mul_eqOn {O : Set E3} (hO : IsOpen O) {f g : E3 → ℝ}
+    (hf : ContDiffOn ℝ ∞ f O) (hg : ContDiffOn ℝ ∞ g O) (c : ℝ) :
+    ∀ l : List (Fin 3), EqOn (pds l (fun y => f y - c * g y)) (fun y => pds l f y - c * pds l g y) O
+  | [] => fun _ _ => rfl
+  | i :: l => fun y hy => by
+    have d1 := differentiableAt_of_contDiffOn hO (contDiffOn_pds hO hf l) hy
+    have d3 := differentiableAt_of_contDiffOn hO (contDiffOn_pds hO hg l) hy
+    rw [pds_cons, pd_congr hO (pds_sub_mul_eqOn hO hf hg c l) i hy,
+      pd_sub d1 (d3.const_mul c) i, pd_const_mul d3 c i]
+    rfl
+
+/-- **X154 (9), first half (open).** `S u₅ ≃ 0`: near a core point the third derivatives of
+`S u = M : ∇²u` are bounded by the 4-jet of `(U, V)`, for any fixed comparison rotation.
+
+Source proof (X154/continuation §3): (3) gives `d = Du ∈ O_0`, (4) `Δu ∈ O_1`, (7)
+`c·∇(Su) ∈ O_2`; hence the frozen cubic `q = S u₅` has `B·∇q`, `c·∇q`, `Δq` all `≃ 0`. Since
+`B` and `c = ∇H` are independent at the core (`c = F₀ κ ⊥ B`, `κ ≠ 0`), the map
+`q ↦ (B·∇q, c·∇q, Δq)` on cubics is injective there (a cubic in one remaining linear variable is
+harmonic only if zero), with a bounded left inverse near `x₀`. -/
+theorem trace_strain {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
+    {Φ : ℝ → E3 → E3} {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ} {F₀ A₀ Ψ₀ : ℝ}
+    (hF : IsAngularFilling U Γ B p s I) (hC : HasCoreData U Γ B p s I Φ K Ψ A a F₀ A₀ Ψ₀)
+    (o e : E3) {W : Set E3} (hS : Setting W B K p) {x₀ : E3} (hx₀ : x₀ ∈ Γ) (hx₀W : x₀ ∈ W) :
+    ∃ O : Set E3, IsOpen O ∧ x₀ ∈ O ∧ O ⊆ W ∧ ∃ C : ℝ, ∀ y ∈ O,
+      ∑ l : Fin 3 → Fin 3, |pds (List.ofFn l) (strainHess B (varu B K p o e)) y| ≤
+        C * jetNorm 4 (varU B K o e) (varV B o e) y := sorry
+
+/-- **X154 (9), second half.** `Δ d₅ ≃ 0` follows from the first half by (5),
+`Δd - 4 S u ∈ O_1` (M247 `row5`). -/
+theorem trace_lap_vard {W : Set E3} {B K : E3 → E3} {p : E3 → ℝ} (hS : Setting W B K p)
+    (o e : E3) {O : Set E3} (hO : IsOpen O) {x₀ : E3} (hx₀ : x₀ ∈ O) (hOW : O ⊆ W) {C : ℝ}
+    (h9 : ∀ y ∈ O, ∑ l : Fin 3 → Fin 3, |pds (List.ofFn l) (strainHess B (varu B K p o e)) y| ≤
+      C * jetNorm 4 (varU B K o e) (varV B o e) y) :
+    ∃ O' : Set E3, IsOpen O' ∧ x₀ ∈ O' ∧ O' ⊆ O ∧ ∃ C' : ℝ, ∀ y ∈ O',
+      ∑ l : Fin 3 → Fin 3, |pds (List.ofFn l) (lap (vard B K p o e)) y| ≤
+        C' * jetNorm 4 (varU B K o e) (varV B o e) y := by
+  have hW := hS.isOpen
+  have hU := hS.varU_smooth o e
+  have hV := hS.varV_smooth o e
+  have hd : ContDiffOn ℝ ∞ (lap (vard B K p o e)) W := contDiffOn_lap hW (hS.vard_smooth o e)
+  have hs : ContDiffOn ℝ ∞ (strainHess B (varu B K p o e)) W :=
+    contDiffOn_strainHess hW hS.field_smooth (hS.varu_smooth o e)
+  have h5 := hS.row5 o e
+  have hl : ∀ l : Fin 3 → Fin 3, IsLinOrder W 4 (varU B K o e) (varV B o e)
+      (pds (List.ofFn l) (fun y => lap (vard B K p o e) y -
+        4 * strainHess B (varu B K p o e) y)) := fun l =>
+    (isLinOrder_pds hW hU hV h5 (List.ofFn l)).mono (by simp)
+  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 hO x₀ hx₀
+  have hSW : Metric.closedBall x₀ (ε / 2) ⊆ W := fun y hy =>
+    hOW (hball (Metric.closedBall_subset_ball (by linarith) hy))
+  choose Cl hCl using fun l => (hl l).bound (isCompact_closedBall x₀ (ε / 2)) hSW
+  refine ⟨Metric.ball x₀ (ε / 2), Metric.isOpen_ball, Metric.mem_ball_self (by linarith),
+    fun y hy => hball (Metric.ball_subset_ball (by linarith) hy),
+    (∑ l : Fin 3 → Fin 3, Cl l) + 4 * C, fun y hy => ?_⟩
+  have hyO : y ∈ O := hball (Metric.ball_subset_ball (by linarith) hy)
+  have hyS : y ∈ Metric.closedBall x₀ (ε / 2) := Metric.ball_subset_closedBall hy
+  have hlin := pds_sub_mul_eqOn hW hd hs 4
+  have hpt : ∀ l : Fin 3 → Fin 3, |pds (List.ofFn l) (lap (vard B K p o e)) y| ≤
+      Cl l * jetNorm 4 (varU B K o e) (varV B o e) y +
+        4 * |pds (List.ofFn l) (strainHess B (varu B K p o e)) y| := by
+    intro l
+    have e1 := hlin (List.ofFn l) (hOW hyO)
+    have e2 : pds (List.ofFn l) (lap (vard B K p o e)) y =
+        pds (List.ofFn l) (fun y => lap (vard B K p o e) y -
+          4 * strainHess B (varu B K p o e) y) y +
+          4 * pds (List.ofFn l) (strainHess B (varu B K p o e)) y := by
+      rw [e1]; ring
+    rw [e2]
+    calc _ ≤ |pds (List.ofFn l) (fun y => lap (vard B K p o e) y -
+            4 * strainHess B (varu B K p o e) y) y| +
+          |4 * pds (List.ofFn l) (strainHess B (varu B K p o e)) y| := abs_add_le _ _
+      _ ≤ _ := by
+          rw [abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 4)]
+          linarith [hCl l y hyS]
+  calc ∑ l : Fin 3 → Fin 3, |pds (List.ofFn l) (lap (vard B K p o e)) y|
+      ≤ ∑ l : Fin 3 → Fin 3, (Cl l * jetNorm 4 (varU B K o e) (varV B o e) y +
+          4 * |pds (List.ofFn l) (strainHess B (varu B K p o e)) y|) :=
+        Finset.sum_le_sum fun l _ => hpt l
+    _ = (∑ l : Fin 3 → Fin 3, Cl l) * jetNorm 4 (varU B K o e) (varV B o e) y +
+          4 * ∑ l : Fin 3 → Fin 3, |pds (List.ofFn l) (strainHess B (varu B K p o e)) y| := by
+        rw [Finset.sum_add_distrib, Finset.sum_mul, Finset.mul_sum]
+    _ ≤ (∑ l : Fin 3 → Fin 3, Cl l) * jetNorm 4 (varU B K o e) (varV B o e) y +
+          4 * (C * jetNorm 4 (varU B K o e) (varV B o e) y) := by
+        have := h9 y hyO
+        linarith
+    _ = _ := by ring
+
+/-- **X154 (10)–(11) (open).** With (9) near a core point with nonzero binormal entry, the
+traces `W = ΔU₅`, `Z = ΔV₅` are bounded by the 4-jet: this is (8).
+
+Source proof (X154/continuation §3, REVIEW §2): tracing (2) with (4) and (9) gives the system
+(10) for `(W, Z)` modulo `C|j⁴|`; the polynomial Laplacian of the cubic part of (6) gives (11).
+At the core, in the frame `(N, L, T)` with `B = bT`, `c = c₀N`, `c₀ = F₀/r > 0`, `P` tangent,
+`β = N·(DB)L`, `L(DH) = c₀β` and `e·H_{x₀}e = -(A/b)β ≠ 0`, the kernel of (10) is
+`W_L = e x³`, `Z_N = -β e x³`, `Z_L = 3βe x²y + f x³`, `Z_T = -W·∇F/(2b)`, and (11) gives
+`12 c₀ β² e = 0`, then `12 c₀ β f = 0`; so the system is injective at `x₀` and has a bounded
+left inverse near `x₀`. -/
+theorem trace_from_strain {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
+    {Φ : ℝ → E3 → E3} {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ} {F₀ A₀ Ψ₀ : ℝ}
+    (hF : IsAngularFilling U Γ B p s I) (hC : HasCoreData U Γ B p s I Φ K Ψ A a F₀ A₀ Ψ₀)
+    {o e : E3} {r : ℝ} (hcirc : IsAxisCircle Γ o e r) (hmatch : MatchesRotationToAllOrders Γ K o e)
+    {W : Set E3} (hS : Setting W B K p) {x₀ : E3} (hx₀ : x₀ ∈ Γ) (hx₀W : x₀ ∈ W)
+    (htest : inner ℝ e (primitiveHessian Ψ x₀ e) ≠ 0) {O : Set E3} (hO : IsOpen O)
+    (hx₀O : x₀ ∈ O) (hOW : O ⊆ W) {C₁ C₂ : ℝ}
+    (h9a : ∀ y ∈ O, ∑ l : Fin 3 → Fin 3, |pds (List.ofFn l) (strainHess B (varu B K p o e)) y| ≤
+      C₁ * jetNorm 4 (varU B K o e) (varV B o e) y)
+    (h9b : ∀ y ∈ O, ∑ l : Fin 3 → Fin 3, |pds (List.ofFn l) (lap (vard B K p o e)) y| ≤
+      C₂ * jetNorm 4 (varU B K o e) (varV B o e) y) :
+    ∃ O' : Set E3, IsOpen O' ∧ x₀ ∈ O' ∧ O' ⊆ O ∧ ∃ C : ℝ, ∀ y ∈ O',
+      ∑ l : Fin 3 → Fin 3, ∑ k : Fin 3 ⊕ Fin 3,
+          |pds (List.ofFn l) (lap (pairComp (varU B K o e) (varV B o e) k)) y| ≤
+        C * jetNorm 4 (varU B K o e) (varV B o e) y := sorry
+
+/-- **X154 (8)–(11), the trace estimate.** Near a core point with nonzero binormal Hessian
+entry, the third derivatives of `ΔU` and `ΔV` are bounded by the 4-jet of `(U, V)`.
+Assembled from (9) (`trace_strain`, `trace_lap_vard`) and (10)–(11) (`trace_from_strain`). -/
 theorem trace_estimate {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
     {Φ : ℝ → E3 → E3} {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ} {F₀ A₀ Ψ₀ : ℝ}
     (hF : IsAngularFilling U Γ B p s I) (hC : HasCoreData U Γ B p s I Φ K Ψ A a F₀ A₀ Ψ₀)
@@ -58,7 +179,12 @@ theorem trace_estimate {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : S
     ∃ O : Set E3, IsOpen O ∧ x₀ ∈ O ∧ O ⊆ W ∧ ∃ C : ℝ, ∀ y ∈ O,
       ∑ l : Fin 3 → Fin 3, ∑ k : Fin 3 ⊕ Fin 3,
           |pds (List.ofFn l) (lap (pairComp (varU B K o e) (varV B o e) k)) y| ≤
-        C * jetNorm 4 (varU B K o e) (varV B o e) y := sorry
+        C * jetNorm 4 (varU B K o e) (varV B o e) y := by
+  obtain ⟨O, hO, hx₀O, hOW, C₁, h9a⟩ := trace_strain hF hC o e hS hx₀ hx₀W
+  obtain ⟨O', hO', hx₀O', hO'O, C₂, h9b⟩ := trace_lap_vard hS o e hO hx₀O hOW h9a
+  obtain ⟨O'', hO'', hx₀O'', hO''O', C, h8⟩ := trace_from_strain hF hC hcirc hmatch hS hx₀ hx₀W
+    htest hO' hx₀O' (hO'O.trans hOW) (fun y hy => h9a y (hO'O hy)) h9b
+  exact ⟨O'', hO'', hx₀O'', hO''O'.trans (hO'O.trans hOW), C, h8⟩
 
 /-- **X154 (12), unique continuation from a flat point (open).** A finite array of smooth
 functions, flat at `x₀`, with `Σ|ΔYᵢ| ≤ C Σ(|Yᵢ| + |∇Yᵢ|)` near `x₀`, vanishes near `x₀`.
