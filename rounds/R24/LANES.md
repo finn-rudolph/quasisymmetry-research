@@ -76,8 +76,6 @@ X242 reserved for [Mixed ordinary pole comparisons (25)](../../swarm/X242/BRIEF.
 
 X243 reserved for [First branch and fractional lift on the clock curve (25)](../../swarm/X243/BRIEF.md), Astra xhigh, after X211.
 
-X244 reserved for [Order two and slow variations (25)](../../swarm/X244/BRIEF.md), Astra xhigh, after X211.
-
 X245 reserved for [The two final harmonic filters (25)](../../swarm/X245/BRIEF.md), Astra xhigh, after X211.
 
 X246 reserved for [Two rational-function obstructions on the clock curve (25)](../../swarm/X246/BRIEF.md), Astra xhigh, after X211.
@@ -227,3 +225,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X232 | the mixed equilibrium at the quartic threshold | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 11:24, 5 h | ENDED. Integration pending. [Witness 14 proved](../../swarm/X232/result.md). Astra 28,471,750 tokens. |
 | X233 | both signs of the definite primitive | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 12:42, 5 h | RUNNING. [Brief](../../swarm/X233/BRIEF.md). Prove the example for 17 using the varying pressure reflection. |
 | X249 | reflected rank one examples and scaling | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 12:52, 5 h | RUNNING. [Brief](../../swarm/X249/BRIEF.md). Check the rescaled controls of 16 and the negative signature. |
+| X244 | order two and slow variations on the clock curve | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-15 13:01, 5 h | RUNNING. [Brief](../../swarm/X244/BRIEF.md). Prove two estimates for 25 under their precise mode assumptions. |

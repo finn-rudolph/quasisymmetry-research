@@ -673,6 +673,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X249 started 2026-12-15 12:52 EST. Astra xhigh, 2-3, 5 GB, 5 h, worktree. reflected rank one examples and scaling. Check the rescaled controls of 16 and the negative signature.
 
+- X244 started 2026-12-15 13:01 EST. Astra xhigh, 6-7, 5 GB, 5 h, worktree. order two and slow variations on the clock curve. Prove two estimates for 25 under their precise mode assumptions.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
