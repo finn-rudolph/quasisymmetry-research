@@ -1,4 +1,12 @@
-STATUS 15:00 | now: applying fifth-order identity | since last: cluster REQ X214/pulse at 3d9deb6, sw ask commit failed then manually committed | next: ORCH please submit 1b83231, proving application locally
+STATUS 15:21 | now: PAUSED waiting for X214/pulse 33144452, time limit near | since last: targeted build and axiom check passed at b3a0fce with six local admissions | next: check ORCH output, lift both places for five projections
+
+## RESUME HERE
+
+No mathematical GAP found. Time limit near. See result.md for the status by branch, exact comparisons, dependencies and checked revisions. Local runs have ended. On the workstation at b3a0fce the cached root built and the axiom audit exited 0. The root still has sorryAx. No full check per the superseding INBOX.
+
+ORCH submitted X214/pulse as 33144452 at 15:02. Keep the main JOBS entries on integration. No OUT yet. If successful, restore only lean-pressure/QS/Proofs/IndependentClockExclusionPulse.lean from 1b83231 and build the root with that cache, repeating the axiom test. If the calculation is false, check the residual in Lib against the q5,q4,t5,t4,n3,q3 multipliers and the slots 42–45, 51–54. If resources ran out the kernel verdict remains unknown. Keep the application Pulse.phases in all cases. The single equality is the only missing step in the ordinary branch.
+
+Latest work after submission closes the application including κ², n², the two oscillator pairs and the free jets. Square to SquareEnd reduce the two zero-spin cases to the actual log equations including the integer row readings. Resonance to ResonanceRead do the same at the opposite polarization at rate two. StationEnd to Projection now retain both chosen places through ChartAt.place. The five projection lemmas remain. First lift both places on the finite data, then straighten the coefficient derivative in positive H degree using X165 projection §3. See result.md for the exact missing inputs to each test. Do not infer their existence from the computed columns.
 
 No GAP. Single direct calculation, immutable revision 1b83231455f5de2872ee406bb14c05ce09ae9add, precise request in cluster/README.md. Local exit 137 after 42s at 5GB for Proofs.IndependentClockExclusionPulse, build the identical target on cluster per INBOX. The automatic git operation by sw ask failed to write the shared index. Retried git on named files, now the REQ is committed in this worktree at 3d9deb6. No SUB visible at 15:00. No splitting or memory engineering. PulseSound, PulseRange, PulseModes and PulseTilt compile here. Applying through a named conditional theorem until the cluster verdict.
 
