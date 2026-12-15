@@ -302,3 +302,15 @@ report).
 | 12-15 15:01 | ORCH/checkM252 | NOTE | 33111459 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (2394 MiB). Preserved sources and logs. |
 | 12-15 15:01 | ORCH/checkM253 | NOTE | 33116500 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (2650 MiB). Preserved sources and logs. |
 | 12-15 14:58 | X214/pulse | REQ | - | Companion 28 direct kernel check, 1b83231455f5de2872ee406bb14c05ce09ae9add, lake build QS.Proofs.IndependentClockExclusionPulse, 2 CPU 96GB 1h. Local exit 137 after 42s. (swarm/X214/cluster/README.md) |
+| 12-15 15:02 | X214/pulse | SUB | 33144452 | 1b83231, targeted cached pressure build, 2 cores and 96 GiB, 01:00:00 on mit_preemptable. |
+| 12-15 15:02 | ORCH/checkX181 | NOTE | 33068069 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (1408 MiB). Preserved sources and logs. |
+| 12-15 15:02 | ORCH/checkX181 | NOTE | 33068069 | Removed the superseded .lake/build cache for attempt 1 with cluster_rm.sh (1426 MiB). Preserved sources and logs. |
+| 12-15 15:02 | ORCH/checkX182 | NOTE | 33074607 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (1481 MiB). Preserved sources and logs. |
+| 12-15 15:02 | ORCH/checkX183 | NOTE | 33077783 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (1875 MiB). Preserved sources and logs. |
+| 12-15 15:02 | ORCH/checkX185 | NOTE | 33089303 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (2093 MiB). Preserved sources and logs. |
+| 12-15 15:02 | ORCH/checkX189 | NOTE | 33122760 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (2833 MiB). Preserved sources and logs. |
+| 12-15 15:02 | ORCH/checkX191 | NOTE | 33120000 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (2681 MiB). Preserved sources and logs. |
+| 12-15 15:02 | ORCH/checkX192 | NOTE | 33121699 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (2770 MiB). Preserved sources and logs. |
+| 12-15 15:02 | ORCH/checkX193 | NOTE | 33125131 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (2798 MiB). Preserved sources and logs. |
+| 12-15 15:02 | ORCH/checkX193 | NOTE | 33125131 | Removed the superseded .lake/build cache for attempt 1 with cluster_rm.sh (2919 MiB). Preserved sources and logs. |
+| 12-15 15:02 | ORCH/checkX198 | NOTE | 33130078 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (3375 MiB). Preserved sources and logs. |

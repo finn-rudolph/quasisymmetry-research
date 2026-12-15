@@ -871,7 +871,8 @@ Read in separate calls so no file is truncated.
   X241/even 33144357, X240/pilot 33144395, X240/half 33144404,
   Bound 33144405, Full 33144407, Half 33144409. All submitted 15:01.
   These supersede the interrupted jobs. Send 33144404 early results.
-  Removed the 27 inactive checkM cache copies, keeping sources and
+  X214/pulse at 1b83231 submitted 15:02, job 33144452.
+  Removed 27 checkM and 11 checkX inactive cache copies, keeping sources and
   logs, current cache X190 and all active attempts.
   Retire only reproducible build caches
   of ended jobs, via cluster_rm.sh and NOTE rows.
