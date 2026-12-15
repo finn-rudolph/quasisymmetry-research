@@ -1,0 +1,5 @@
+STATUS 06:09 | now: proving the real interval and Taylor steps of companion 26 | since last: reviewed brief and X179, X152, X162 | next: signed phases, residual, and clock recovery at one center
+
+Use the pressure worktree only, with `SW_MEM_GB=5 swarm/sw lean-pressure X212`. The workstation cutoff is 11:07 EST. The assignment is the proof of the frozen CubicFirstExclusion, with witnesses unchanged.
+
+Strategy. Use the increment half of 19 with P5 to obtain (a31 - 3 a33)/5 and rotating phases on the actual interval. Pass that finite sum to the smooth clause of 20 if curvature moves. At its chosen center, the algebraicity of tilt and pD suffices for stability of the relative algebraic closure of ℂ(k). The proved clock recovery lemma from the library of 24 and exchange should then contradict 25 for any active pair through four. A locally constant curvature Taylor series is already algebraic over the clock. Transport of the squared amplitude extends inactivity from one center to J. No GAP seen.
