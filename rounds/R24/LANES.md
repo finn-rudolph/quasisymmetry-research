@@ -43,8 +43,6 @@ From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The fo
 
 X218 reserved for [The unrestricted pressure residual (21)](../../swarm/X218/BRIEF.md), Astra xhigh, after X200.
 
-X219 reserved for [Two signed limits at zero curvature (21)](../../swarm/X219/BRIEF.md), Astra xhigh, after X200.
-
 X220 reserved for [Bounded tilt and spin corrections (21)](../../swarm/X220/BRIEF.md), Astra xhigh, after X200.
 
 X221 reserved for [Linear tilt at poles (21)](../../swarm/X221/BRIEF.md), Astra xhigh, after X200.
@@ -222,3 +220,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X214 | four equations with an independent clock | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 10:22, 5 h | RUNNING. [Brief](../../swarm/X214/BRIEF.md). Prove 28 using 27. Prioritize the conceptual reductions. |
 | X237 | the compact velocity identities at the isotropic boundary | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 10:38, 5 h | RUNNING. [Brief](../../swarm/X237/BRIEF.md). Prove the velocity calculation for 27. |
 | X241 | logarithmic balances at curvature poles | worktree, Astra xhigh, 14-15, 5 GB | 2026-12-15 10:56, 5 h | RUNNING. [Brief](../../swarm/X241/BRIEF.md). Prove three end estimates of 25, including the fractional resonance. |
+| X219 | signed limits at zero curvature | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-15 11:14, 5 h | RUNNING. [Brief](../../swarm/X219/BRIEF.md). Prove the two local zero-curvature comparisons of 21. |
