@@ -25,8 +25,8 @@ So `R₂₀ = 0` on an open set is enough, as M232's REVIEW said.
   - `RankMixed.formal_moving_arc`, `row31_reduced` (proof available, see above), `row4_reduced`.
 
 ### What the remaining open lemmas need
-- **`row4_reduced`** (degree four). See "Degree four" below. In sympy, `R₄₂ = r₄₂` and `R₄₃ = r₄₃` hold exactly,
-  modulo:
+- **`row4_reduced`** (degree four): **not proved.** See "Degree four" below. In sympy, `R₄₂ = r₄₂` and
+  `R₄₃ = r₄₃` hold exactly, modulo:
   - `Df₂ = fd₂` and its derivatives up to `D⁵f₂`;
   - `Df₃ = −init₃₀/(3K)` (from `R₃₀ = 0`) and its derivatives up to `D³f₃`;
   - `K K⁻¹ = 1`.
@@ -77,18 +77,38 @@ step.
 All generators are in `swarm/M245/scripts/`: `gen_src3/4`, `gen_stageA`, `gen_stage31`, `gen_stage4`,
 `gen_ring3/31/4`, `gen_final3`, `gen_slice`.
 
-## Degree four (status at the time of writing)
-Built (no `sorry`):
+## Degree four: `row4_reduced` not proved; the infrastructure is built and the identity checks in sympy
+**Built and committed (no `sorry`):**
 - `RankRowsJet4`: the product rules of degree four, and `potential_eq`, an exact identity since the potential
   stops at degree five.
 - `RankRowsSrc4`, `RankRowsSrc4b`: the sources at degree four, and `Λ` at degree three.
 - `RankRowsShape4`: `shape 3`, `w₄`, `n₄`, `ℓ₄`, `before 4`, and `row_three_zero`, `row_four_two`,
   `row_four_three`.
-- `RankRowsCoeff4`: the degree-four solves and the six curl coefficients, about 10⁴ symbols each.
-- `RankRowsRing4`: the `f₃` jets.
+- `RankRowsCoeff4`: the degree-four solves and the six curl coefficients, about 10⁴ symbols each, proved in
+  the atoms.
+- `RankRowsRing4`: the `f₃` jets as generators.
 
-Generated: `RankRowsRing4Elem`, `Ring42Elem`, `Ring43Elem` and `QS/Proofs/RankMixedLowFour.lean` (`row4_reduced_proof`).
-See the end of this file for whether they build.
+**Checked in sympy** (`scripts/gen_ring4.py`, no options):
+- `R₄₂ = r₄₂` and `R₄₃ = r₄₃` exactly, modulo `K K⁻¹ = 1` and the prescriptions:
+  - `Df₂ = fd₂` with `D²…D⁵ f₂`;
+  - `Df₃ = −init₃₀/(3K)` with `D², D³ f₃`.
+- `f₃` cancels, as M232 said. The cofactors have 1056 and 663 terms; the multipliers have at most 97 terms.
+
+**Not finished: the `Rep` modules and the final step.**
+- The generator writes them: `gen_ring4.py emit`, then `emit2` (eight modules), then `final` (writes
+  `QS/Proofs/RankMixedLowFour.lean` with `row4_reduced_proof`). Each printed curl coefficient is split into
+  parts whose substituted size is at most 2500 monomials.
+- `RankRowsRing4ElemW` (`w₄`, 5 parts) built in 241 s.
+- `RankRowsRing4ElemN` (`n₄`, 13 parts) was killed for memory (exit 137) under the lane's 4 GB cap. A sympy job
+  was running at the same time.
+- I removed the unbuilt modules; none of them is committed.
+
+**To finish, the next lane needs to:**
+1. Build one module per atom, sequentially, with nothing else running, and a part limit of about 1200.
+2. Allow about 1.5 h for the roughly 80 part lemmas, at about 50 s each.
+3. Then build the final `linear_combination`: about 2·10⁴ monomials. That may need more than 4 GB, or splitting
+   (for example, rewriting `gF`/`gG` in `smooth J` with `gF_eq_iter`/`gG_eq_iter` first, so that only the
+   `K K⁻¹` cofactor remains).
 
 ## Proposed changes to frozen statements
 None.

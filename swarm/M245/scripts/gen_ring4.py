@@ -174,7 +174,7 @@ for nm, lhs, rhs in (("r42", R42, r42), ("r43", R43, r43)):
 
 # =============================================================== Lean emission (stage 2)
 EMIT = "emit" in sys.argv
-if not EMIT and "final" not in sys.argv:
+if not EMIT and "final" not in sys.argv and "emit2" not in sys.argv:
     sys.exit(0)
 lean_const = g["lean_const"]
 
@@ -533,3 +533,74 @@ end QS.RankMixed
 """
     (LP / "QS/Proofs/RankMixedLowFour.lean").write_text(final)
     print("emitted final", file=sys.stderr)
+
+# =============================================================== split emission (stage 2b, "emit2")
+if "emit2" in sys.argv:
+    LIB = LP / "QS/Lib"
+    TAIL = "end\n\nend QS.RankRows\n"
+
+    def defs_from(text, keys):
+        for k in keys:
+            DEFS[k] = re.findall(rf"^def (e{k}(?:_p\d+(?:_\d+)?)?) ", text, re.M)
+
+    # 1. split the (already generated) degree-four solves and R30 into four modules
+    srcA = (LIB / "RankRowsRing4Elem.lean").read_text()
+    if "def eW4_40_p0_0 " in srcA:
+        body0 = srcA[srcA.index("def eW4_40_p0_0 "):srcA.index("/-- `R₃₀ = ")]
+        tail30 = srcA[srcA.index("/-- `R₃₀ = "):]
+        cuts = [body0.index("def eN4_40_p0_0 "), body0.index("def eL4_31_p0_0 "),
+                body0.index("def eE2B3_30_p0_0 ")]
+        pieces = [body0[:cuts[0]], body0[cuts[0]:cuts[1]], body0[cuts[1]:cuts[2]], body0[cuts[2]:]]
+        mods = [("RankRowsRing4ElemW", "public import QS.Lib.RankRowsRing4\npublic import QS.Lib.RankRowsRing3Elem",
+                 "**The degree-four tangent solve `w₄`** (`b = 0`) as differential polynomials.", pieces[0], ""),
+                ("RankRowsRing4ElemN", "public import QS.Lib.RankRowsRing4ElemW",
+                 "**The degree-four normal solve `n₄`** (`b = 0`) as differential polynomials.", pieces[1], ""),
+                ("RankRowsRing4ElemL", "public import QS.Lib.RankRowsRing4ElemN",
+                 "**The degree-four binormal solve `ℓ₄`** (`b = 0`) as differential polynomials.", pieces[2], ""),
+                ("RankRowsRing4Elem", "public import QS.Lib.RankRowsRing4ElemL",
+                 "**The row `R₃₀`** (`b = 0`) as a differential polynomial; `eR30` represents `R₃₀`.", pieces[3],
+                 None)]
+        for mod, imp, doc, body, _ in mods:
+            txt = HEAD.format(imports=imp, doc=doc) + body
+            txt += tail30 if mod == "RankRowsRing4Elem" else TAIL
+            (LIB / f"{mod}.lean").write_text(txt)
+        print("split module A", file=sys.stderr)
+    defs_from("".join((LIB / f"{m}.lean").read_text() for m in
+                      ("RankRowsRing4ElemW", "RankRowsRing4ElemN", "RankRowsRing4ElemL", "RankRowsRing4Elem")),
+              [k for k in ORDER4 if k[:2] in ("W4", "N4", "L4")] + ["E2B3_30", "E1B3_21"])
+    done = [k for k in ORDER4 if k[:2] in ("W4", "N4", "L4")] + ["E2B3_30", "E1B3_21"]
+    # 2. the curl coefficients of R42, R43, one module each
+    plan = [("RankRowsRing42a", "QS.Lib.RankRowsRing4Elem", "E2B4_22", None),
+            ("RankRowsRing42Elem", "QS.Lib.RankRowsRing42a", "E1B4_13",
+             ("eR42", "d.row 4 2", "cst J 2 * eE2B4_22 d hJ - cst J 3 * eE1B4_13 d hJ", "row_four_two p",
+              ["E2B4_22", "E1B4_13"])),
+            ("RankRowsRing43a", "QS.Lib.RankRowsRing4Elem", "E2B4_13", None),
+            ("RankRowsRing43Elem", "QS.Lib.RankRowsRing43a", "E1B4_04",
+             ("eR43", "d.row 4 3", "eE2B4_13 d hJ - cst J 4 * eE1B4_04 d hJ", "row_four_three p",
+              ["E2B4_13", "E1B4_04"]))]
+    for mod, imp, key, row in plan:
+        path = LIB / f"{mod}.lean"
+        if path.exists() and "force" not in sys.argv:
+            defs_from(path.read_text(), [key])
+            continue
+        dn = list(done) + (["E2B4_22"] if key == "E1B4_13" else []) + (["E2B4_13"] if key == "E1B4_04" else [])
+        txt = HEAD.format(imports=f"public import {imp}",
+                          doc=f"**The curl coefficient `{CURL[key]}`** (`b = 0`) as a differential polynomial.")
+        txt += emit_atoms([key], dn)
+        if row:
+            nm, rr, rdef, rlemma, keys = row
+            txt += f"""def {nm} (d : Data) (hJ : IsOpen J) : smooth J := {rdef}
+
+theorem rep_{nm} (hreg : d.RegularOn J) (hric : d.RiccatiOn J) (hb : d.c.b = 0) :
+    RankDisk.Rep ({nm} d hreg.isOpen) ({rr}) := fun p => by
+  rw [{rlemma}]
+  simp only [{nm}, map_sub, map_mul, ev_cst, {", ".join(f"rep_e{k} hreg hric hb p" for k in keys)}]
+
+"""
+        txt += TAIL
+        path.write_text(txt)
+        print("wrote", mod, file=sys.stderr)
+        json.dump({k: v for k, v in DEFS.items()}, open(ROOT / "swarm/M245/scripts/defs4.json", "w"),
+                  ensure_ascii=False)
+    json.dump({k: v for k, v in DEFS.items()}, open(ROOT / "swarm/M245/scripts/defs4.json", "w"), ensure_ascii=False)
+    print("emitted elements (split)", file=sys.stderr)
