@@ -1,48 +1,103 @@
 module
 
-public import QS.Defs.CoreAction
-public import QS.Defs.NormalJets
-public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import QS.Proofs.CoreBinormalValley
+public import QS.Proofs.CoreBinormalCompare
+import QS.Proofs.CoreBinormalUniform
+import QS.Lib.Vector3
+import Mathlib.Analysis.InnerProductSpace.Calculus
 
-/-! Short paths to the core in the inner sublevels (lane M256, companion 38). **Open.**
-
-X154/rank_one, "Statement and setup", second paragraph: with `h = ±(Ψ - Ψ₀)` (the sign of the
-nonzero eigenvalue), smooth disk coordinates `v, w` with `h = v² + g(w)` in a product chart of
-the free action, and the filled sublevels `E_ε = {h ≤ ε}`, "every point joins the core by a
-path of length `o(1)` in `E_ε`, uniformly as `ε ↓ 0`. Use first `v → 0` then `w → 0` at fixed
-longitude in a smooth product chart."
-
-Here the sublevels are the filling's own `inside U Γ s t`: by 06 (`HasSignedLabel`) the signed
-primitive is a strictly increasing function of the label on an inner tube, so these are the
-`E_ε` of the source, and they are compact, invariant and shrink to `Γ` by `IsAngularFilling`.
-A path of length at most `η` is a map `[0, 1] → inside U Γ s t` with derivative (within
-`[0, 1]`) of norm at most `η`; the source's two legs are joined by a reparametrization with
-zero speed at the junction.
-
-**What it needs.** The filling, the core data and rank one on the core (for the completed
-square `v² + g(w)`; a flat `g` is allowed). Neither the kernel direction, the circle nor the
-flat agreement is needed.
-
-**How it is used.** `small_lower_jets` (`CoreBinormalLower`, proved): the lower jets
-`j^4(U, V)`, which vanish on the core, are `o(C_t)` on `inside U Γ s t`, where `C_t` bounds
-`j^5(U, V)` there (mean value inequality along these paths). That is the input of
-`varU_eq_zero_of_estimates` (`CoreBinormalLimit`). -/
+/-! The estimate supplied by the short paths of X154/rank_one.
+We use two maxima on compact sets. First reduce to the zero level of the
+signed normal derivative, then to a critical point on that level. This avoids
+any condition on the rate at which h grows in the degenerate direction. -/
 
 public section
-
 namespace QS.CoreBinormal
 
-/-- Every point of each inner sublevel joins the core inside that sublevel by a path of
-length at most `η`, once the sublevel is small enough. -/
-@[expose] def HasShortCorePaths (U Γ : Set E3) (s : E3 → ℝ) (I : Set ℝ) : Prop :=
-  ∀ η : ℝ, 0 < η → ∃ t₀ ∈ I, ∀ t ∈ I, t ≤ t₀ → ∀ y ∈ inside U Γ s t,
-    ∃ γ γ' : ℝ → E3, γ 0 ∈ Γ ∧ γ 1 = y ∧ ∀ τ ∈ Set.Icc (0 : ℝ) 1,
-      γ τ ∈ inside U Γ s t ∧ HasDerivWithinAt γ (γ' τ) (Set.Icc 0 1) τ ∧ ‖γ' τ‖ ≤ η
+open scoped ContDiff Topology
+open Filter Set QS.CoreVariation
 
-/-- **X154/rank_one, setup:** short paths to the core in the sublevels. Open. -/
-theorem short_core_paths {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
+@[expose] def HasSmallOscillation (U Γ : Set E3) (s : E3 → ℝ) (I : Set ℝ) : Prop :=
+  ∀ η : ℝ, 0 < η → ∃ t₀ ∈ I, ∀ t ∈ I, t ≤ t₀ → ∀ g : E3 → ℝ,
+    (∀ y ∈ inside U Γ s t, DifferentiableAt ℝ g y) → (∀ x ∈ Γ, g x = 0) →
+    ∀ M : ℝ, 0 < M → (∀ y ∈ inside U Γ s t, ∀ i, |pd i g y| ≤ M) →
+    ∀ y ∈ inside U Γ s t, |g y| ≤ η * M
+
+variable {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
     {Φ : ℝ → E3 → E3} {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ} {F₀ A₀ Ψ₀ : ℝ}
-    (hF : IsAngularFilling U Γ B p s I) (hC : HasCoreData U Γ B p s I Φ K Ψ A a F₀ A₀ Ψ₀)
-    (hrank : ∀ x ∈ Γ, primitiveRank Ψ x = 1) : HasShortCorePaths U Γ s I := sorry
+    {o e : E3} {r c : ℝ}
+
+theorem shrink_inside (hF : IsAngularFilling U Γ B p s I) {P : E3 → Prop}
+    (hp : ∀ᶠ y in 𝓝ˢ Γ, P y) :
+    ∃ t₀ ∈ I, ∀ t ∈ I, t ≤ t₀ → ∀ y ∈ inside U Γ s t, P y := by
+  obtain ⟨V, ho, hΓ, hv⟩ := eventually_nhdsSet_iff_exists.mp hp
+  obtain ⟨t₀, ht₀, he⟩ := hF.shrinking V ho hΓ
+  refine ⟨t₀, ht₀, fun t _ ht y hy => hv y (he ?_)⟩
+  rcases hy with hy | ⟨hy, hle⟩
+  · exact Or.inl hy
+  · exact Or.inr ⟨hy, hle.trans ht⟩
+
+theorem small_oscillation (hF : IsAngularFilling U Γ B p s I)
+    (hC : HasCoreData U Γ B p s I Φ K Ψ A a F₀ A₀ Ψ₀)
+    (hrank : ∀ x ∈ Γ, primitiveRank Ψ x = 1) (hΓ : IsAxisCircle Γ o e r)
+    (hc : 0 < c) (fr : ∀ x ∈ Γ, IsKernelFrame B K p Ψ o e r c x) :
+    HasSmallOscillation U Γ s I := by
+  intro η hη
+  obtain ⟨σ, hσ, hs, hl⟩ := signed_inside hF hC hrank
+  let h := signed Ψ Ψ₀ σ
+  let b := centerTest o Ψ σ
+  let Z := alongCenter o e b
+  have hU := hF.equilibrium.isOpen
+  have hΓU := hF.axis.1
+  have hΨ := hC.extended.primitive.smooth
+  have hh : ContDiffOn ℝ ∞ h U := signed_smooth hΨ
+  have hb : ContDiffOn ℝ ∞ b U := center_smooth hU hΨ o σ
+  have hr : ContDiffOn ℝ ∞ (radial o) U := (radial_smooth o).contDiffOn
+  have hz : ContDiffOn ℝ ∞ Z U := along_smooth hU hb o e
+  have hpos (x) (hx : x ∈ Γ) : 0 < fderiv ℝ b x (radial o x) :=
+    center_speed hΓ hx hC hU (hΓU hx) (fr x hx) hs hσ
+  obtain ⟨C, h1⟩ := admits_barrier (compact_circle hΓ) hU hΓU hh hb hr.continuousOn
+    (weight_continuous hr) (fun x hx => center_core hx hC o σ) hpos (half_pos hη)
+  obtain ⟨D, h2⟩ := admits_barrier (compact_circle hΓ) hU hΓU hh
+    (height_smooth o e).contDiffOn hz.continuousOn (weight_continuous hz)
+    (fun x hx => height_core hΓ hx) (fun x hx => along_speed hΓ hx (hpos x hx)) (half_pos hη)
+  have hreg : ∀ᶠ y in 𝓝ˢ Γ, 0 < fderiv ℝ b y (radial o y) ∧
+      inner ℝ (cross (radial o y) e) (B y) ≠ 0 := by
+    refine eventually_nhdsSet_iff_forall.mpr fun x hx => ?_
+    have hm := hU.mem_nhds (hΓU hx)
+    have hdb := ((hb.fderiv_of_isOpen hU (m := ∞) (by simp)).clm_apply hr).continuousOn
+    have hd := ((contDiffOn_cross hr (contDiffOn_const (c := e))).inner ℝ
+      hF.equilibrium.field_smooth).continuousOn
+    exact ((hdb.continuousAt hm).eventually (lt_mem_nhds (hpos x hx))).and
+      ((hd.continuousAt hm).eventually_ne (frame_det hΓ hx (fr x hx) hc))
+  obtain ⟨t₀, ht₀, hev⟩ := shrink_inside hF (hl.and (h1.and (h2.and hreg)))
+  refine ⟨t₀, ht₀, ?_⟩
+  intro t ht htle g hg hgΓ M hM hgM x hx
+  have hE := (hF.enclosed t ht).1
+  have hEU : inside U Γ s t ⊆ U := by
+    rintro y (hy | ⟨hy, -⟩)
+    · exact hΓU hy
+    · exact hy.1
+  have hdata := hev t ht htle
+  have hdef (y) (hy : y ∈ inside U Γ s t) := (hdata y hy).1
+  obtain ⟨y, hy, hy0, hxy⟩ := compare_zero hE (canDescend_inside hdef (radial o)) hM
+    (fun y hy => (hdata y hy).2.1) hg (fun y hy => weight_bound _ (hgM y hy)) hx
+  have hyb : b y = 0 :=
+    (center_eq (differentiableAt_of_contDiffOn hU hΨ (hEU hy)) Ψ₀).trans hy0
+  have hS : IsCompact (inside U Γ s t ∩ {y | b y = 0}) :=
+    hE.of_isClosed_subset ((hb.continuousOn.mono hEU).preimage_isClosed_of_isClosed hE.isClosed
+      (isClosed_singleton (x := (0:ℝ)))) inter_subset_left
+  have hsl := canDescend_slice (b := b) (Z := Z) hdef
+    (fun y hy => (hz.contDiffAt (hU.mem_nhds (hEU hy))).of_le (by simp))
+    (fun y hy => eventually_of_mem (hU.mem_nhds (hEU hy)) fun z hz' =>
+      ⟨differentiableAt_of_contDiffOn hU hb hz', along_killed _ _ _ _⟩)
+  obtain ⟨z, hz', hz0, hyz⟩ := compare_zero hS hsl hM
+    (fun z hz => (hdata z hz.1).2.2.1) (fun z hz => hg z hz.1)
+    (fun z hz => weight_bound _ (hgM z hz.1)) (x := y) ⟨hy, hyb⟩
+  obtain ⟨hspeed, hdet⟩ := (hdata z hz'.1).2.2.2
+  have hzΓ := (hdef z hz'.1).1 (along_critical hC (hEU hz'.1)
+    (differentiableAt_of_contDiffOn hU hΨ (hEU hz'.1)) hdet hspeed hz'.2 hz0)
+  rw [hgΓ z hzΓ, abs_zero] at hyz
+  linarith
 
 end QS.CoreBinormal

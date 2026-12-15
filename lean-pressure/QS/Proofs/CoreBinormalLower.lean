@@ -14,11 +14,11 @@ X154/rank_one, (14)–(15): "Lower jets `j^{m-1}(U, V) = o(1)` uniformly by the 
 vanishing on the core", after division by `C_ε = sup_{E_ε} |j^m(U, V)|`, `m = 5`.
 
 `small_lower_jets`: if `X, Y` are smooth on an open `W₀ ⊇ Γ` and flat at every core point, and
-the sublevels `inside U Γ s t` have short paths to the core (`HasShortCorePaths`) and shrink
+the sublevels `inside U Γ s t` have small oscillation (`HasSmallOscillation`) and shrink
 to `Γ`, then for every `η > 0` and all small `t`, any bound `M` of `jetNorm 5 X Y` on
-`inside U Γ s t` gives `jetNorm 4 X Y ≤ η M` there. Each `∂^l Z`, `|l| ≤ 4`, vanishes at the
-start of a path and its gradient is bounded by `M` (`abs_pds_le_jetNorm`), so the mean value
-inequality along the path gives `|∂^l Z| ≤ 3 η' M`. -/
+`inside U Γ s t` gives `jetNorm 4 X Y ≤ η M` there. Each `∂^l Z`, `|l| ≤ 4`, vanishes on the
+core and its gradient is bounded by `M` (`abs_pds_le_jetNorm`), so the oscillation
+estimate gives `|∂^l Z| ≤ 3 η' M`. -/
 
 public section
 
@@ -79,7 +79,7 @@ theorem small_lower_jets {W₀ : Set E3} {X Y : E3 → E3} (hW₀ : IsOpen W₀)
     (hX : ContDiffOn ℝ ∞ X W₀) (hY : ContDiffOn ℝ ∞ Y W₀)
     (hflat : ∀ x ∈ Γ, ∀ n : ℕ, iteratedFDeriv ℝ n X x = 0 ∧ iteratedFDeriv ℝ n Y x = 0)
     (hshrink : ∀ W : Set E3, IsOpen W → Γ ⊆ W → ∃ t ∈ I, inside U Γ s t ⊆ W)
-    (hpaths : HasShortCorePaths U Γ s I) : HasSmallLowerJets U Γ s I X Y := by
+    (hpaths : HasSmallOscillation U Γ s I) : HasSmallLowerJets U Γ s I X Y := by
   intro η hη
   obtain ⟨N, hN_def⟩ : ∃ N : ℝ,
       N = ∑ n ∈ Finset.range 5, ∑ _l : Fin n → Fin 3, ∑ _k : Fin 3 ⊕ Fin 3, (1 : ℝ) :=
@@ -93,54 +93,31 @@ theorem small_lower_jets {W₀ : Set E3} {X Y : E3 → E3} (hW₀ : IsOpen W₀)
   obtain ⟨t₁, ht₁, hpath⟩ := hpaths η' hη'
   obtain ⟨t₂, ht₂, hsub⟩ := hshrink W₀ hW₀ hΓW₀
   refine ⟨min t₁ t₂, by rcases min_choice t₁ t₂ with h | h <;> rw [h] <;> assumption, ?_⟩
-  intro t _ htle M hM y hy
+  intro t ht htle M hM y hy
   have hinW : inside U Γ s t ⊆ W₀ := (inside_mono (htle.trans (min_le_right _ _))).trans hsub
-  obtain ⟨γ, γ', hγ0, hγ1, hγ⟩ := hpath t ‹_› (htle.trans (min_le_left _ _)) y hy
   have hM0 : 0 ≤ M := (jetNorm_nonneg y).trans (hM y hy)
   have key : ∀ l : List (Fin 3), l.length ≤ 4 → ∀ k : Fin 3 ⊕ Fin 3,
       |pds l (pairComp X Y k) y| ≤ 3 * η' * M := by
     intro l hl k
     have hZ : ContDiffOn ℝ ∞ (pairComp X Y k) W₀ := contDiffOn_pairComp hX hY k
     have hf : ContDiffOn ℝ ∞ (pds l (pairComp X Y k)) W₀ := contDiffOn_pds hW₀ hZ l
-    have hZ0 : ∀ n : ℕ, iteratedFDeriv ℝ n (pairComp X Y k) (γ 0) = 0 := by
-      have hγ0W := hΓW₀ hγ0
-      cases k with
-      | inl i => exact flat_comp hW₀ hX hγ0W (fun n => (hflat _ hγ0 n).1) i
-      | inr i => exact flat_comp hW₀ hY hγ0W (fun n => (hflat _ hγ0 n).2) i
-    have hfx : pds l (pairComp X Y k) (γ 0) = 0 := by
-      have h := congrArg (fun T => T 0) (flat_pds hW₀ hZ (hΓW₀ hγ0) hZ0 l 0)
-      simpa only [iteratedFDeriv_zero_apply, zero_apply] using h
-    have hderiv : ∀ τ ∈ Icc (0 : ℝ) 1, HasDerivWithinAt (pds l (pairComp X Y k) ∘ γ)
-        (fderiv ℝ (pds l (pairComp X Y k)) (γ τ) (γ' τ)) (Icc 0 1) τ := fun τ hτ =>
-      (differentiableAt_of_contDiffOn hW₀ hf (hinW (hγ τ hτ).1)).hasFDerivAt.comp_hasDerivWithinAt
-        τ (hγ τ hτ).2.1
-    have hbound : ∀ τ ∈ Ico (0 : ℝ) 1,
-        ‖fderiv ℝ (pds l (pairComp X Y k)) (γ τ) (γ' τ)‖ ≤ 3 * η' * M := by
-      intro τ hτ
-      obtain ⟨hin, -, hsp⟩ := hγ τ (Ico_subset_Icc_self hτ)
-      rw [fderiv_eq_sum_pd, Real.norm_eq_abs]
-      calc |∑ i : Fin 3, γ' τ i * pd i (pds l (pairComp X Y k)) (γ τ)|
-          ≤ ∑ i : Fin 3, |γ' τ i * pd i (pds l (pairComp X Y k)) (γ τ)| :=
-            Finset.abs_sum_le_sum_abs _ _
-        _ ≤ ∑ _i : Fin 3, η' * M := by
-            refine Finset.sum_le_sum fun i _ => ?_
-            rw [abs_mul]
-            have h1 : |γ' τ i| ≤ η' := by
-              have := PiLp.norm_apply_le (γ' τ) i
-              rw [Real.norm_eq_abs] at this
-              linarith
-            have h2 : |pd i (pds l (pairComp X Y k)) (γ τ)| ≤ M :=
-              (abs_pds_le_jetNorm (X := X) (Y := Y) (j := 5) (i :: l)
-                (by simp only [List.length_cons]; omega) k (γ τ)).trans (hM _ hin)
-            exact mul_le_mul h1 h2 (abs_nonneg _) hη'.le
-        _ = 3 * η' * M := by
-            rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-            push_cast
-            ring
-    have h := norm_image_sub_le_of_norm_deriv_le_segment' hderiv hbound 1
-      ⟨zero_le_one, le_refl 1⟩
-    simp only [Function.comp, hγ1, hfx, sub_zero, Real.norm_eq_abs] at h
-    linarith
+    rcases hM0.eq_or_lt with h0 | hpos
+    · have hK := (abs_pds_le_jetNorm (X := X) (Y := Y) (j := 5) l
+        (by omega) k y).trans (hM y hy)
+      rw [← h0, mul_zero]
+      exact hK.trans h0.ge
+    have h := hpath t ht (htle.trans (min_le_left _ _)) (pds l (pairComp X Y k))
+      (fun z hz => differentiableAt_of_contDiffOn hW₀ hf (hinW hz)) (by
+        intro x hx
+        have hZ0 : ∀ n : ℕ, iteratedFDeriv ℝ n (pairComp X Y k) x = 0 := by
+          cases k with
+          | inl i => exact flat_comp hW₀ hX (hΓW₀ hx) (fun n => (hflat _ hx n).1) i
+          | inr i => exact flat_comp hW₀ hY (hΓW₀ hx) (fun n => (hflat _ hx n).2) i
+        have hh := congrArg (fun T => T 0) (flat_pds hW₀ hZ (hΓW₀ hx) hZ0 l 0)
+        simpa only [iteratedFDeriv_zero_apply, zero_apply] using hh)
+      M hpos (fun z hz i => (abs_pds_le_jetNorm (X := X) (Y := Y) (j := 5) (i :: l)
+        (by simp only [List.length_cons]; omega) k z).trans (hM z hz)) y hy
+    nlinarith [mul_nonneg hη'.le hM0]
   calc jetNorm 4 X Y y
       = ∑ n ∈ Finset.range 5, ∑ l : Fin n → Fin 3, ∑ k : Fin 3 ⊕ Fin 3,
           |pds (List.ofFn l) (pairComp X Y k) y| := rfl

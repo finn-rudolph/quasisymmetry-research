@@ -14,15 +14,15 @@ import QS.Proofs.CoreBinormalPropagate
 import QS.Proofs.CoreVariationLaplace
 import QS.Proofs.CoreVariationRows
 
-/-! Companion 38: rotation with a rank-one Hessian and binormal kernel (lane M256).
+/-! Companion 38: rotation with a rank-one Hessian and binormal kernel (lanes M256 and X193).
 
 X154/rank_one, following its order:
 
 * the variation setting near the core: `QS.CoreVariation.exists_setting_near_core` (M247);
 * `U` and `V` flat on the core: `CoreBinormal.flat_variations` (proved);
 * the core algebra (13): `CoreBinormal.isKernelFrame` (proved);
-* the uniform estimate (14): `CoreBinormal.jet_estimate` (open);
-* short paths in the sublevels: `CoreBinormal.short_core_paths` (open);
+* the uniform estimate (14): `CoreBinormal.jet_estimate`;
+* oscillation on sublevels: `CoreBinormal.small_oscillation`;
 * lower jets small on the sublevels: `CoreBinormal.small_lower_jets` (proved);
 * the limiting form (15): `CoreBinormal.limiting_form` (open);
 * propagation and the mean (16)–(17), `e, f = o(1)`: `CoreBinormal.top_coefficients_small`
@@ -61,7 +61,7 @@ public theorem QS.BinormalKernelRotation.proof : QS.BinormalKernelRotation := by
     flat_variations hS hM hx (hΓW₀ hx) n
   have hlower : HasSmallLowerJets U Γ s I (varU B K o e) (varV B o e) :=
     small_lower_jets hS.isOpen hΓW₀ (hS.varU_smooth o e) (hS.varV_smooth o e) hflat
-      hF.shrinking (short_core_paths hF hC fun x hx => (hker x hx).1)
+      hF.shrinking (small_oscillation hF hC (fun x hx => (hker x hx).1) hΓ hc hframe)
   have hform := limiting_form hF hC hΓ hM hker hS hΓW₀ hW₀U hflat hframe hW₁ hΓW₁ hW₁W₀
     hest hlower
   have hcoef := top_coefficients_small hF hC hΓ hM hker hS hΓW₀ hW₀U hflat hframe hW₁ hΓW₁
