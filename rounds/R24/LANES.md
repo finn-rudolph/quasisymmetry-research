@@ -57,8 +57,6 @@ X221 reserved for [Linear tilt at poles (21)](../../swarm/X221/BRIEF.md), Astra 
 
 X222 reserved for [Signed limits on the pressure conic (20)](../../swarm/X222/BRIEF.md), Astra xhigh, after X199.
 
-X223 reserved for [The boundary curve for transcendental norm (20)](../../swarm/X223/BRIEF.md), Astra xhigh, after X199.
-
 X224 reserved for [The two finite comparisons on the fast branch (20)](../../swarm/X224/BRIEF.md), Astra xhigh, after X223.
 
 X226 reserved for [Algebraicity in the transverse kernel case (13)](../../swarm/X226/BRIEF.md), Astra xhigh, after X204.
@@ -203,3 +201,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X230 | audit costs of the pressure proof certificates | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 04:26, 5 h | REVIEWING. Audit prototype in 474 s against 1,069 s, byte-identical output. Astra 12,174,253 tokens. Astra xhigh since 05:27. |
 | X225 | the last three half-speed certificate proofs in 23 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 05:43, 5 h | RUNNING. [Brief](../../swarm/X225/BRIEF.md). Close the three finite checks verified independently in the X209 review. |
 | X212 | the first cubic pair | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 06:05, 5 h | RUNNING. [Brief](../../swarm/X212/BRIEF.md). Prove 26 using the residual and curve exclusion. |
+| X223 | the boundary curve for transcendental norm | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-15 06:12, 5 h | RUNNING. [Brief](../../swarm/X223/BRIEF.md). Prove fast_branch for 20. X224 follows on the same module. |
