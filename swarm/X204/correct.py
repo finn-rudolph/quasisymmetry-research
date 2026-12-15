@@ -69,6 +69,8 @@ def identities():
         k=key.replace('1','d')
         rel['N'][k]=r.red(rel['N'].get(k,r.zero)-get(extract(a,f,7-w)))
     for k,terms in rel.items():
+        for tag in list(terms):
+            if not terms[tag]:del terms[tag]
         assert not r.red(sum(x*rows[tag] for tag,x in terms.items())-rows[k]),k
     r.rules=[]
     return r,rows,rel
@@ -119,6 +121,8 @@ theorem Flow.diff_{s} (h : Flow z) : z.D z.{s} = z.{k} := by
 if __name__=='__main__':
     r,rows,rel=identities()
     for k,terms in rel.items():
+        for tag in list(terms):
+            if not terms[tag]:del terms[tag]
         print(k,len(rows[k]),{s:str(v) if len(v)<10 else len(v) for s,v in terms.items()})
     for s in ['vR20','vR32','vR30','vR43']:init(s,rows,r)
     txt=vs+identity(r,rows,'Q',rel['Q'])+diff(r,rows,'Qd')+diff(r,rows,'Qdd')
@@ -126,3 +130,9 @@ if __name__=='__main__':
     for k,deps in [('C','Q Raw32'),('M','C Raw30')]:
         emit(k,deps,'Corrected '+k+' of X157/disk (2) by differential subtraction.',
              vs+identity(r,rows,k,rel[k]))
+    prev='M'
+    for tag in ['Qddd','Cd','Md']:
+        emit(tag,prev,'Differentiate '+tag[:-1]+' once along the field.',vs+diff(r,rows,tag))
+        prev=tag
+    from nrow import build_n
+    build_n(r,rows,rel['N'])

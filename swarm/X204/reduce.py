@@ -95,3 +95,15 @@ if __name__=='__main__':
                 body+=proof(k,*data)
         emit(name,prev,'Expand degree '+str(m)+' using the transverse rates.',body)
         prev=name
+    prev='Raw30 FourRows'
+    for k in rows:
+        if degree(k)!=4 or k[0]!="W":continue
+        if len(rows[k])>=90:
+            chunks[k]=[f'Jet.{k}_{i//30}' for i in range(0,len(rows[k]),30)]
+        name='Raw'+k
+        body=vs+proof(k,*data).replace('7500000','18000000')
+        emit(name,prev,'Expand '+k+' for the fourth transverse residual.',body)
+        prev=name
+    import grade
+    grade.chunks.update(chunks)
+    grade.build(data)
