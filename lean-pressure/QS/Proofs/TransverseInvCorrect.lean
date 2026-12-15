@@ -45,7 +45,7 @@ theorem Flow.correct (h : Flow z) (s : System z) (hg : z.G ≠ 0) : Correct z :=
   rw [← h.identity_N]
   simp only [h43, q, q', q'', q''', c, c', m, m', mul_zero, zero_add]
 
-theorem Germ.correct {u : Jet ℝ⟦X⟧} (h : Germ u) : Correct (complexJet u) :=
+theorem Germ.correct [CharZero (LaurentSeries ℂ)] {u : Jet ℝ⟦X⟧} (h : Germ u) : Correct (complexJet u) :=
   Flow.correct ⟨h.systemC.toRates,complex_deriv u⟩ h.systemC h.spinC
 
 theorem Correct.fixed (h : Correct z) (hk : z.D z.K = 0) : z.p = z.X := by

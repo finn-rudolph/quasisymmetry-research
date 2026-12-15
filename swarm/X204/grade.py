@@ -75,6 +75,10 @@ def split(k,r,rows,value,cof):
         lhs='in'+k+f'g{j}'
         c='co'+k+f'g{j}'
         t+=defin(lhs,u,p,field)
+        if j==1 and k in ("N31","N22","R43"):
+            import linear
+            t+=linear.solve(k,j,r,u,p,ps,alt,tags,val[j],cf[j])
+            continue
         t+=defin(name,r,val.get(j,r.zero))
         t+=defin(c,r,cf.get(j,r.zero))
         used=sorted({dep(n) for n,a in zip(u.names,p.degrees()) if a>0 and dep(n) in tags})
@@ -111,10 +115,19 @@ def build(data):
         if len(rows[k])>=90:chunks[k]=[f'Jet.{k}_{i//30}' for i in range(0,len(rows[k]),30)]
         name='Raw'+k
         body=split(k,*data)
-        if k in ("N31","N22","R43"):
+        if k in ("N31","N22","R43","N13","L22"):
             for j in range(limit+1):
-                cut=body.index("def Jet.in"+k+"g"+str(j+1)+"_0" if j<limit else "def Jet.v"+k+" (")
+                cut=body.index("def Jet.in"+k+"g"+str(j+1) if j<limit else "def Jet.v"+k+" (")
                 tag=name+"Part"+str(j)
+                if j==1 and k in ("N31","N22","R43"):
+                    for i,marker in enumerate(['def Jet.in'+k+'g1c'+str(q) for q in [1,2,3]]+
+                            ['set_option maxRecDepth 8192 in\nset_option maxHeartbeats 7000000']):
+                        offset=body.index(marker)
+                        piece=tag+'Block'+str(i)
+                        emit(piece,prev,'Linear terms in '+k+' by profile constant.',body[:offset])
+                        prev=piece
+                        body=vs+body[offset:]
+                        cut+=len(vs)-offset
                 emit(tag,prev,"Profile degree "+str(j)+" in "+k+".",body[:cut])
                 prev=tag
                 body=vs+body[cut:]

@@ -26,7 +26,7 @@ open QS.MomentField
 
 variable {F : Type*} [Field F] [CharZero F] [Algebra ℝ F] {z : Jet F}
 
-variable {E A B : F}
+variable {R : Type*} [Field R] [CharZero R] {E A B : F}
 
 set_option maxHeartbeats 4500000 in -- differentiate one jet of the scaled flow
 theorem AtPole.p2 (h : AtPole z E A B) :

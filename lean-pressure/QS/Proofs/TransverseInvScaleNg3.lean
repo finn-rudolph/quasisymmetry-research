@@ -25,7 +25,7 @@ open QS.MomentField
 
 variable {F : Type*} [Field F] [CharZero F] [Algebra ℝ F] {z : Jet F}
 
-variable {E A B : F}
+variable {R : Type*} [Field R] [CharZero R] {E A B : F}
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 8000000 in -- homogenize each jet by its differential weight

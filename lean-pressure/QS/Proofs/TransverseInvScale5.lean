@@ -25,7 +25,7 @@ open QS.MomentField
 
 variable {F : Type*} [Field F] [CharZero F] [Algebra ℝ F] {z : Jet F}
 
-variable {E A B : F}
+variable {R : Type*} [Field R] [CharZero R] {E A B : F}
 
 def coefp5 (d : Params R) (E A B : R) : R :=
     (((((3/4) * E ^ 7 * A ^ 2 * d.r ^ 4 * d.e + (3/2) * E ^ 7 * A ^ 2 * d.r ^ 4

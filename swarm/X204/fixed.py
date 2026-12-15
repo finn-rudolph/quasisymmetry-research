@@ -112,7 +112,7 @@ if __name__=='__main__':
 
 from grade import blocks,merge,adddefs
 
-scope=vs+'variable {E A B : F}\n\n'
+scope=vs+"variable {R : Type*} [Field R] [CharZero R] {E A B : F}\n\n"
 generic='variable {R S : Type*} [CommRing R] [CommRing S]\n\n'
 dto=[j.replace('h.der','h.rule') for j in dd if j not in ['h.dX','h.dK','h.dr']]+["h.dK'","h.dr'","h.dA","h.dE"]
 for j,p in blocks(r,rows['N']).items():
