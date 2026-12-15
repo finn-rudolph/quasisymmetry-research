@@ -186,3 +186,4 @@ report).
 | 12-14 20:35 | ORCH/checkX191 | SUB | 33120000 | d81810b, eight cores and 32 GiB on mit_preemptable, 1 h. |
 | 12-14 20:54 | ORCH/checkX191 | OUT | 33120000 | COMPLETED (exit 0:0) on mit_preemptable, node1385, 8 cores, 32G; start 12-14 20:38, end 12-14 20:51, elapsed 810 s (limit 01:00:00); no restart; batch step peak 10.9 GB. No gen_solve output in the log; it ends: `Integrated check X191 d81810b684804b41ab3f090bcaa73167f9488cea passed.`; shell_job rc=0. Logs `rounds/R24/cluster_out/ORCH_checkX191/checkX191_33120000.txt`. Statement 18 has no remaining open lemma. |
 | 12-14 20:54 | ORCH/replayX191 | REQ | - | Six-kernel replay of RadialTransport at d81810b with build 33120000. |
+| 12-14 20:54 | ORCH/replayX191 | SUB | 33121522 | d81810b, four cores and 32 GiB on mit_preemptable, 2 h. |

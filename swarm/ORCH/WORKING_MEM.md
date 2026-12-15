@@ -402,7 +402,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X196 (39), X197 (34) and X198 (19). All Astra xhigh.
 
 - X191 finished proof of 18 at 9a5a6ec with M254's saved progress.
-  Combined at d81810b, passed job 33120000, merged 88e91a2. Replay RadialTransport.
+  Combined at d81810b, passed job 33120000, merged 88e91a2. Replay RadialTransport in job 33121522.
 
 - X189 started 2026-12-14 20:36 EST. Astra xhigh, 2-3, 4 GB, 5 h, worktree. local continuation at nonzero pairing. Prove the local Carleman implication required for 33.
 
