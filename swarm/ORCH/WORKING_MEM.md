@@ -776,11 +776,12 @@ Read in separate calls so no file is truncated.
   X241/certificates.md on its branch identifies separate disk identities
   in 25 for dedicated certificate lanes. Check overlaps before assigning.
 
-- X224/model 33145283 cancelled while pending. Agent solved directly after fixing tilt_series.
+- X224/model 33145283 cancelled while pending. Model proved locally.
+  First N coefficient X224/first 33147041 on 6ea831e submitted.
 
 - X224 started 2026-12-15 14:36 EST. Astra xhigh, 0-1, 5 GB, 5 h, worktree. the shorter fast point argument in 20. Implement X250’s direct contradiction at the fast point in 20.
 
-- X240 started 2026-12-15 14:37 EST. Astra xhigh, 6-7, 4 GB, 5 h, worktree. matched timings for the generated pressure checks. Compare the same checks with and without splitting in private cluster copies.
+- X240 paused 15:26, 32a95e5, 252 min remaining. Resume after comparisons. Include preview and stripped logs. Preserve main JOBS and check results at exactly matching workloads.
 
 - X234 proved witnesses 18 and 19 at badd9e5. No new admissions or GAP. Integrate with next batch.
 

@@ -1,4 +1,4 @@
-Last updated 2026-12-15 15:23 by the orchestrator
+Last updated 2026-12-15 15:27 by the orchestrator
 
 # Round 24: lanes
 
@@ -223,7 +223,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X251 | the weighted section for three projective arguments | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 13:37, 5 h | ENDED. Integration pending. [Direct weighted section accepted](../../swarm/X251/REVIEW.md). Astra 33,263,241 tokens. Referee 2,885,480 tokens. |
 | X252 | publication choices for generated algebra | repository, Astra xhigh, 6-7, 3 GB | 2026-12-15 14:25, 1 h | ENDED. [Review](../../swarm/X252/result.md) and [calculation index](../../lean-pressure/CALCULATIONS.md). Direct Astra follow-up on 2–3. |
 | X224 | the shorter fast point argument in 20 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 14:36, 5 h | RUNNING. [Brief](../../swarm/X224/BRIEF.md). Implement X250’s direct contradiction at the fast point in 20. |
-| X240 | matched timings for the generated pressure checks | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-15 14:37, 5 h | RUNNING. [Brief](../../swarm/X240/BRIEF.md). Compare the same checks with and without splitting in private cluster copies. |
+| X240 | matched timings for the generated pressure checks | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-15 14:37, 5 h | PAUSED. Waiting for 10 [cluster comparisons](JOBS.md). Provisional report at 32a95e5. Resume after results. |
 | X234 | pressure disk examples for 18 and 19 | worktree, Astra xhigh, 12-13, 5 GB | 2026-12-15 14:51, 5 h | ENDED. Integration pending. [Both disk witnesses proved](../../swarm/X234/result.md). Astra 6,145,177 tokens. |
 | X253 | the meridian via the joint atlas in 42 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-15 14:56, 5 h | ENDED. Integration pending. [Meridian transport via 01 proved](../../swarm/X253/result.md) in 42. Astra 10,285,588 tokens. |
 | X238 | the remaining ideal memberships in 27 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-15 15:15, 5 h | RUNNING. [Brief](../../swarm/X238/BRIEF.md). Prove the remaining H1 section with the simplest passing checks. |
