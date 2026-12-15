@@ -101,8 +101,8 @@ Read in separate calls so no file is truncated.
   X241/reverse 33141842 at 0ab2a7f submitted 14:39, 100 GiB 90 min.
   X241/third FAILED at third_leading, testN = true. X241 finds the exact discrepancy is
   497664 n³ c₂₁ (1+i²). The right side also needs i² = −1.
-  X241/third2 on dd89b11, job 33142566, tests the correction with
-  the previous job's cache at 14:43. Other jobs pending.
+  X241/third2 on dd89b11, job 33142566, confirmed the correction.
+  Both roots passed the kernel and axiom checks. No mathematical GAP.
   Workstation suspension 13:46–14:17. Grant 31 minutes remaining if
   needed to X214, X241, X244, X250, X239 and X251. All notified.
   Use pressure_merged.sh <ID> <full revision> targets per HOWTO.
