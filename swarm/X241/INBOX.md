@@ -84,3 +84,15 @@ User clarification, 15 Dec 14:49. Choose the simplest version that passes. Optim
 ## 2026-12-15 14:55 EST · X241/reverse 33141842
 
 0ab2a7f passed Stationary.Reverse.verified with only standard axioms. Stripped log, status and accounting in swarm/X241/scratch/reverse-33141842.txt.
+
+## 2026-12-15 14:59 EST · Cluster file quota, retries pending
+
+Scratch hit the file quota and several Lean jobs could not create output files. ORCH is clearing old caches and resubmitting the affected jobs. No mathematical conclusion from that. No need for other changes or local runs.
+
+## 2026-12-15 15:00 EST · X241/even 33139890
+
+Scratch file quota stopped the build after preemption. No result. Stripped log, status and accounting in swarm/X241/scratch/even-33139890.txt.
+
+## 2026-12-15 15:02 EST · Quota recovery
+
+ORCH removed redundant inactive cluster build caches, preserving all sources and logs. Replacement jobs in JOBS. X225 33144386, X227 33144391, X241/even 33144357, X240/pilot 33144395, half 33144404, Bound 33144405, Full 33144407, Half 33144409. All submitted, no results yet.

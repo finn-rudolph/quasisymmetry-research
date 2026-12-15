@@ -52,7 +52,9 @@ could also supply the leading divergent test below.
   for h = 1/k² and r = 1/2. The remaining tests use the level-six
   pivots at h³. In half_two_raw the variable t is the unscaled spin
   residue n t₀. Consumers Stationary.half_quartics, full_quartic
-  and classify.
+  and classify. Calm.Precision now gives the O(1/K) bounds for tilt,
+  speed and spin and for the derivative of the normalized second
+  harmonic. At 3/4 the first two pairs are both absent.
 
 No request here for the 6/5 lift, the slow-branch missing waves,
 the full-speed first and third waves or the intermediate spin case.
