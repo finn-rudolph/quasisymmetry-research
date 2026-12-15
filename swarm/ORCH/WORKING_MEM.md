@@ -739,9 +739,11 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 ## Decisions of the user (standing)
 
-- User, 15 Dec 08:18. Only invest in reducing memory when measured peak
-  memory exceeds 64 GB. This threshold concerns optimization. It does
-  not cap cluster allocations. Apply simple time savings immediately if
+- User, 15 Dec 08:18 and 08:20. Use judgment. About 64 GB peak memory
+  is a guideline for when to consider memory optimization. Cluster
+  allocations may be larger. If bringing a large peak down looks hard,
+  tell the user promptly with measurements and options before anyone
+  invests hours. Continue independent work. Apply simple time savings if
   they add no complexity. Defer larger speed optimizations until the full
   proof builds and profiling reveals the actual bottlenecks. This takes
   precedence over earlier general permission to optimize certificates.

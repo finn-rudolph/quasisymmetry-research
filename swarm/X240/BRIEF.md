@@ -29,8 +29,10 @@ incremental tests locally. Use private scratch copies. Keep the actual
 proofs, generators, checker, register, vacuum project and shared caches
 intact. Record reproducible commands, hashes and evidence in `swarm/X240/`.
 This is a measurement task. No redesign. Point out simple timing gains
-that add no complexity. Reserve memory engineering for measured peaks
-above 64 GB and substantial speed work for the complete proof profile.
+that add no complexity. Use judgment around 64 GB of peak memory.
+If a larger peak looks hard to reduce, tell ORCH right away with
+the measurements and options for the user. Leave substantial speed
+work for the complete proof profile.
 
 All small proofs within the assignment are allowed. Leave every frozen
 module and the work of other lanes untouched. State precisely what each
