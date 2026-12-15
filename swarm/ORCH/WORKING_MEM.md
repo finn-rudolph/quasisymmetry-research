@@ -94,7 +94,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–11, 17–18, 31–33, 36–37 and 42. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
   Ordinary check PASS, 17,071 declarations on fbed482. Six-kernel checks
-  passed 01–11, 18, 31–32, 36–37, 42 and all twenty-five proved witnesses. See their evidence files.
+  passed 01–11, 17–18, 31–33, 36–37, 42 and all twenty-five proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -435,12 +435,15 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X189 proved the Carleman lemma at 12beaf5. Only the two jets from 32
   were open at its base. Combined with X188 and X195 at fbed482.
-  Passed job 33122760, merged 1353461. Replay 17 and 33 in job 33124179.
+  Passed job 33122760, merged 1353461. All six kernels accepted 17 and 33 in job 33124179.
 
 - X199 started 2026-12-14 21:14 EST. Astra xhigh, 2-3, 4 GB, 5 h, worktree. algebraicity with finite Fourier residual. Prove 20 and separate general algebra from the pressure identities.
 
 - X200–205 briefs ready for 21 and the rank-one branch. Check LANES
   for dependencies. X202 and X203 edit the same module, serialize.
+
+- X193 proved 38 at d8a828e with M256's preserved work. No GAP or open lemma.
+  Integrate with M256. Replay BinormalKernelRotation.
 
 ## Round 23
 
