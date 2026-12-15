@@ -1,4 +1,4 @@
-STATUS 00:28 | now: large-torsion projection | since last: both rate charts proved and all kernel correction checks pass | next: place at infinity of Y, singular directions
+STATUS 00:59 | now: second-order signed corrections | since last: pole and zero directions excluded, constant endgame proved | next: compatibility, then dependence
 
 Working on companion 24 in lean-pressure only, branch X210. Source selection as in
 X179 and its review. The center is formal, with no use of a smooth Riccati or
@@ -92,3 +92,22 @@ torsion_projection for X152 D §§1–3, and the increments from companion 19.
 * Plan to reuse the rates conclusion that DY is algebraic over K(x,Y)
   and the MomentField order results, aiming to avoid Puiseux and the
   resultant. No GAP and no INBOX.md.
+
+Main target builds with two smaller local holes in ActiveClockFieldTorsion
+and the same dependency on the second part of 19. No GAP, no inbox.
+* EulerOrder through LogEstimate derive the exact leading multiplier in
+  the differential estimate at infinity from M222, via the Euler derivative
+  of a denominator-cleared unit. OverX shows that Y over the curvature
+  field with x adjoined already suffices in the constant case by exchange.
+* Unscaled through TorsionLeading check the Q₂ solve and the three
+  initial forms of C by kernel calculations. Plane through PlaneSmall
+  use them to force U,V toward the same square root of -1.
+* Reality handles both conjugation and constant k after the resonance
+  identities. Plan to derive those with E=U−j+PH, F=V−j+2(P+jN)H
+  to order two, using the reduced M in place of the unreduced Q₃.
+* Y_over_x asks for Y algebraic over a differential base containing k
+  and the first pair, with x adjoined. To remove the second pair use
+  D²+4n² on the unscaled C, which contains only a constant multiple of d.
+  At an independent place take H→0 with x−Y in the base, U→1.
+* First package check timed out after 900 s in unrelated modules under
+  high shared memory pressure. Retrying with 3600 s and one thread.
