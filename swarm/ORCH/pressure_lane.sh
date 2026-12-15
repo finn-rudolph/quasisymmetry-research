@@ -47,10 +47,11 @@ echo "$wt" > "$s/$id.worktree"
 echo "$cores" > "$s/$id.cores"
 mkdir -p "$wt/lean-pressure/.lake" "$wt/swarm/.state"
 cp "$s/$id.cores" "$wt/swarm/.state/$id.cores"
-# A single empty inode is visible inside each isolated worktree. Full
-# workstation checks lock it while loading the whole project for the audit.
-touch "$s/pressure-check.lock"
-ln "$s/pressure-check.lock" "$wt/swarm/.state/pressure-check.lock"
+# Share only empty lock files. Each worktree keeps private build outputs.
+for lock in pressure-check.lock pressure-slot-{queue,1,2,3}.lock; do
+  touch "$s/$lock"
+  ln "$s/$lock" "$wt/swarm/.state/$lock"
+done
 cp -a --reflink=always "${lake%/bin/lake}" "$wt/lean-pressure/.lake/toolchain"
 # Preserve the project Python environment inside the worktree. The main
 # checkout's venv/lib link points outside the worker's readable directory.

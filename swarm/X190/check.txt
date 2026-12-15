@@ -1,0 +1,28 @@
+LEAN_NUM_THREADS=1 SW_MEM_GB=4 SW_TIMEOUT=2400 swarm/sw lean-pressure X190 check.sh
+Selected output on Lean commit 936e046, exit 0
+== lean/check.sh in X190/lean-pressure
+
+== 1. register and hashes
+  174 rows, 136 frozen; 815 project files
+
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 50
+== 4. axioms (every declaration outside QS/Tests/)
+  16169 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+  QS.BinormalMixedRigidity.proof           frozen   sorry: QS.RankMixed.formal_moving_arc
+  QS.BinormalSliceRigidity.proof           frozen   sorry: QS.RankDisk.exists_gauged_disk, QS.RankDisk.jet_velocity, QS.RankDisk.rows, QS.RankSlice.drift_arc_S_const, QS.RankSlice.slice_vanishes
+  QS.RankOneDisk.proof                     frozen   sorry: QS.RankDisk.exists_gauged_disk, QS.RankDisk.jet_velocity, QS.RankDisk.rows
+== result
+  PASS
+X190 lane cgroup memory.peak and memory.events after check.sh
+4294967296
+low 0
+high 0
+max 87048
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 1163
