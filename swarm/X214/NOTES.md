@@ -1,4 +1,8 @@
-STATUS 14:56 | now: final ordinary comparison | since last: proved m_three and c_four | next: try one direct short residual check
+STATUS 15:00 | now: applying fifth-order identity | since last: cluster REQ X214/pulse at 3d9deb6, sw ask commit failed then manually committed | next: ORCH please submit 1b83231, proving application locally
+
+No GAP. Single direct calculation, immutable revision 1b83231455f5de2872ee406bb14c05ce09ae9add, precise request in cluster/README.md. Local exit 137 after 42s at 5GB for Proofs.IndependentClockExclusionPulse, build the identical target on cluster per INBOX. The automatic git operation by sw ask failed to write the shared index. Retried git on named files, now the REQ is committed in this worktree at 3d9deb6. No SUB visible at 15:00. No splitting or memory engineering. PulseSound, PulseRange, PulseModes and PulseTilt compile here. Applying through a named conditional theorem until the cluster verdict.
+
+Referee section 4 read at 61b343a. Acceptance is for X250 at full speed with nonzero limiting spin conditional on the oriented expansion and X165 exponent bounds. Kept those hypotheses open. The reduction to the four actual Taylor rows, both ranks of the coefficient field, the earlier and lower speeds and both polarizations all remain in scope. No claim about a dependent clock.
 
 No GAP. SeriesClear through SeriesFourth close both cubic comparisons, including a shorter pivot independent of the N₃ calculation. Subtract 3((−8E−5)/n + 2I₂ + 4U₁)Q₃ from C₄, cancel speed jets and first oscillator, and combine with C₃. Cached main proof builds at this checkpoint. Just one remaining ordinary calculation Series.moving, plus the five obligations in Projection. Found one direct linear combination which can remove all the free jets. Checking it in the kernel, no generated data. Read 904e7e4 publication workflow.
 
