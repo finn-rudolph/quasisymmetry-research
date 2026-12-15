@@ -200,3 +200,4 @@ report).
 | 12-14 21:27 | ORCH/replayX189 | REQ | - | Six-kernel replay of DefiniteBoozerDisk NonzeroPairingJoin at fbed482 with build 33122760. |
 | 12-14 21:27 | ORCH/replayX189 | SUB | 33124179 | fbed482, four cores and 32 GiB on mit_preemptable, 2 h. |
 | 12-14 21:41 | ORCH/replayX189 | OUT | 33124179 | COMPLETED (exit 0:0) on mit_preemptable, node1915, 4 cores, 32G; start 12-14 21:29, end 12-14 21:40, elapsed 637 s (limit 02:00:00); no restart; batch step peak 13.0 GB. No gen_solve output in the log; it ends: `All six kernels accepted X189 fbed48215e6759323f04ad07ed52d00ef7ee98fb.`; shell_job rc=0. Logs `rounds/R24/cluster_out/ORCH_replayX189/replayX189_33124179.txt`. All six kernels accepted 17 and 33. |
+| 12-14 21:41 | ORCH/checkX193 | REQ | - | Check statement 38 for rank-one rotation with binormal kernel at 4a2f3ce. |
