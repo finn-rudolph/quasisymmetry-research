@@ -189,7 +189,7 @@ Read in separate calls so no file is truncated.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–12, 14–15, 17–19, 24, 31–40 and 42. Witnesses 01–17, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 91,700 declarations on 612ef83, merged c320ade. Six-kernel checks
+  Ordinary check PASS, 92,713 declarations on e9ca0be, merged c0a6f49. Six-kernel checks
   passed 01–11, 17–19, 31–33, 36–38, 42 and the first twenty-five proved witnesses, excluding witness 12. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check, new open lemmas or unfamiliar
@@ -743,7 +743,7 @@ Read in separate calls so no file is truncated.
   two cores, 32 GiB, 1 h. Writer notified and working on independent
   estimates. At integration keep main JOBS including the identical REQ.
 
-- X244 at 538c617 proved NoEarly.order_two and Slow.estimates. No GAP or new open lemma. Batch with the next ready proofs.
+- X244 at 538c617 proved NoEarly.order_two and Slow.estimates. No GAP or new open lemma. Integrated with X239 on c0a6f49.
 
 - X250 at 23d91c1 proposes a direct contradiction at the fast point of
   statement 20. X224 reassigned to this implementation in its brief.
@@ -760,7 +760,9 @@ Read in separate calls so no file is truncated.
   ShellDirectionCut.lean. On merge compare against the handoff version
   and preserve X251's extension. One shared result for 13, 20 and 27.
 
-- X239 geometry accepted at 37c4dc4, modulo X251. Incremental batch with X244 on e9ca0be. Keep the algebraic exceptions in 13 and 20.
+- X239 geometry accepted at 37c4dc4, modulo X251. Integrated with X244 at c0a6f49.
+  Incremental check e9ca0be passed in 954 s. Statement 27 needs
+  cut_span and h1_section. The two X244 estimates closed. Keep the algebraic exceptions in 13 and 20.
 
 - X251/section at cddfb51, 33141005, 192 GiB 90 min, two modules and five roots. Keep main JOBS at integration.
 

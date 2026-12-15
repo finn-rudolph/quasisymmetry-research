@@ -1,4 +1,4 @@
-Last updated 2026-12-15 14:52 by the orchestrator
+Last updated 2026-12-15 14:54 by the orchestrator
 
 # Round 24: lanes
 
@@ -221,11 +221,11 @@ this table: the ID in the first column, the State in the last, starting with END
 | X232 | the mixed equilibrium at the quartic threshold | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 11:24, 5 h | ENDED. [Witness 14 proved](../../swarm/X232/result.md). Astra 28,471,750 tokens. |
 | X233 | both signs of the definite primitive | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 12:42, 5 h | ENDED. [Witness 17 proved](../../swarm/X233/result.md). Astra 8,195,455 tokens. |
 | X249 | reflected rank one examples and scaling | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 12:52, 5 h | ENDED. [Witness 16 and the signed disk controls proved](../../swarm/X249/result.md). Astra 12,310,719 tokens. |
-| X244 | order two and slow variations on the clock curve | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-15 13:01, 5 h | ENDED. Integration pending. [Order two and slow variations proved](../../swarm/X244/result.md). Astra 35,597,841 tokens. |
+| X244 | order two and slow variations on the clock curve | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-15 13:01, 5 h | ENDED. [Order two and slow variations proved](../../swarm/X244/result.md). Astra 35,597,841 tokens. |
 | X248 | the radial disk and local travelling wave | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 13:11, 5 h | ENDED. [Witness 15 proved](../../swarm/X248/result.md). Astra 11,106,857 tokens. |
 | X247 | the vertical control and moving transverse arc | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 13:23, 5 h | ENDED. [Witness 13 proved](../../swarm/X247/result.md). Astra 9,403,261 tokens. |
 | X250 | mathematical simplifications in the pressure proof | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-15 13:26, 5 h | REVIEWING. [Five proposed simplifications](../../swarm/X250/result.md). Astra 29,786,859 tokens. Astra xhigh since 14:39. |
-| X239 | the geometric classification of projective directions | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 13:29, 5 h | ENDED. Integration pending. [Geometry accepted modulo the finite span](../../swarm/X239/REVIEW.md). Astra 15,763,746 tokens. Referee 2,067,801 tokens. |
+| X239 | the geometric classification of projective directions | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 13:29, 5 h | ENDED. [Geometry accepted modulo the finite span](../../swarm/X239/REVIEW.md). Astra 15,763,746 tokens. Referee 2,067,801 tokens. |
 | X251 | the weighted section for three projective arguments | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 13:37, 5 h | PAUSED. Awaiting [X251/section](JOBS.md) for the weighted test. Resume from ef25fad. |
 | X252 | publication choices for generated algebra | repository, Astra xhigh, 6-7, 3 GB | 2026-12-15 14:25, 1 h | ENDED. [Review](../../swarm/X252/result.md) and [calculation index](../../lean-pressure/CALCULATIONS.md). Direct Astra follow-up on 2–3. |
 | X224 | the shorter fast point argument in 20 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 14:36, 5 h | RUNNING. [Brief](../../swarm/X224/BRIEF.md). Implement X250’s direct contradiction at the fast point in 20. |
