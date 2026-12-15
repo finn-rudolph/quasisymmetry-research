@@ -597,7 +597,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X212 at b3fc7ca derives 26 from 19, 20 and 25. No new open lemma or GAP. 20 and 25 remain open.
 
-- X223 proof review of d2a1400 since 11:03. 17 open lemmas for fast_branch in 20. Astra 184,582,854 tokens.
+- X223 at 94fc148 accepted. No GAP. 11 principal and 6 signed boundary steps remain. X224 on the same module after integration.
 
 - X235 accepted at 57f4ddd, merged ea5cacf. No hidden unfinished or
   forbidden axioms on the 52 complete roots. All 88 classifications
