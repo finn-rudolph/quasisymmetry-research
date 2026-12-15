@@ -1,4 +1,4 @@
-STATUS 01:19 | now: audit and continuation guide | since last: 39 builds with two smaller named holes HighModes and Elimination | next: check full pressure project
+STATUS 01:35 | now: finished with two local named holes in 39 | since last: check.sh PASS on 0553636, no source GAP | next: HighModes and Elimination as in result.md
 Worktree X196. Only lean-pressure/QS/Proofs/CoreZero*.lean and ZeroHessianRotation.lean.
 See BRIEF.md. Workstation deadline 02:00 EST. No source GAP seen.
 CoreZeroShell.near_of_shell uses 33 under positive pairing, order zero, and
@@ -253,3 +253,10 @@ one L derivative in units of the fitted error through 13. Remainder
 is in unscaled Cartesian jets 14,15,16. The drift estimates, Cartan
 formula, normalization, relative bounds and contradiction are proved.
 No source GAP identified. Two holes in CoreZeroOpen.lean only.
+
+01:35. Read INBOX again. Full audit passed with the shared slot lock.
+See result.md for the exact local and inherited holes and continuation.md
+for possible approaches to relative descent and dual pressure tests.
+Only critical_gain, pressure_elimination and exclude have sorryAx in
+the CoreZero modules. Upstream holes are in 32 and 33. All runs ended.
+Git commits are by named paths, followed by sync, as noted above.
