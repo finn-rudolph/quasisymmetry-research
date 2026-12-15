@@ -22,8 +22,8 @@ With `T = B/|B|` and `f = log |B| = ½ log F` (S6 lines 662–670): `|T| = 1`; `
 with `dp = 0` the force balance gives `DB(B) = ∇F/2`, hence `∇_T T = ∇F/(2F) = ∇f`. This is
 `frenetHyp_band`. By `FrenetHyp.toFrameHyp` (`ResonantBandTwist.lean`) the frame hypotheses of the
 direct finish then follow from `x = τ = λ = 0`. Closure (`ResonantBandClosure.lean`, via companion
-08) gives `τ = λ = 0` from `x = 0` and `y = τ - λ/2 = 0`, which is the named open lemma
-`frenet_moment` (S6 690–712, Q5 §3b: the moment argument gives `x = y = 0`). -/
+08) gives `τ = λ = 0` from `x = 0` and `y = τ - λ/2 = 0`, which is `frenet_moment`
+(`ResonantBandMoment.lean`; S6 690–712, Q5 §3b: the moment argument gives `x = y = 0`). -/
 
 public section
 
@@ -42,19 +42,6 @@ def unitField (B : E3 → E3) (y : E3) : E3 := ‖B y‖⁻¹ • B y
 
 /-- `f = log |B| = ½ log F`. -/
 def logStrength (B : E3 → E3) (y : E3) : ℝ := 2⁻¹ * Real.log (strengthSq B y)
-
-/-- **Open (named) lemma.** S6 690–712, Q5 §3b (the moment argument): on the band over an open
-interval of zero phase speed, `x = k'/k = 0` and `y = τ - λ/2 = 0`, with `τ` the Frenet torsion of
-the field lines and `λ = curl T · T`. (Closure then gives `τ = λ = 0`: `closure_of_moment`.) -/
-theorem frenet_moment : ∀ (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ),
-    IsRegularBand V B p s I → HasAngularLeaves V B s I →
-      ∀ (Φ : ℝ → E3 → E3) (K : E3 → E3) (Ψ : E3 → ℝ) (A a : ℝ → ℝ),
-        IsRegularAngularAction V B s I Φ K Ψ A a →
-          ∀ D : Set ℝ, IsBandInterval I D → (∀ t ∈ D, a t = 0) →
-            ∀ x ∈ V, s x ∈ D →
-              frenetRate (unitField B) (logStrength B) x = 0 ∧
-                2 * frenetTorsion (unitField B) (logStrength B) x = frenetTwist (unitField B) x :=
-  sorry
 
 theorem strengthSq_apply (y : E3) : strengthSq B y = ‖B y‖ ^ 2 := rfl
 

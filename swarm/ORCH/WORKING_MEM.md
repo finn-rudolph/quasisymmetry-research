@@ -69,9 +69,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   the conceptual structure. 44 statements, named aggregate QS.PressureRigidity.
   Early estimates 615k–1.43M Lean lines plus 2–12M generated, 12–36 h and
   30–100 GiB ordinary project-cold on cached Mathlib. Calibrate early.
-  Astra xhigh writes statements with English, Fable 5.2 xhigh reviews carefully
-  and Opus xhigh writes proofs. No further start approval needed.
-- All certificate benchmarks run on Opus xhigh (user 23:28).
+  Use Astra xhigh for all roles from 14 Dec 19:41. No further start approval needed.
+- Use Astra xhigh for any new certificate benchmarks.
   User authorizes optimizations and creative research where the measurements
   support them. User, 14 Dec. No need to restrict them to 4 GB. Compare
   wall time, CPU and peak resident memory separately. Distinguish virtual
@@ -93,9 +92,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–11 and 31. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 12,844 declarations on 3b71cc3. Six-kernel checks
-  passed 01–08, 10, 31 and all twenty-five proved witnesses. See their evidence files.
+- Proved 01–11, 31 and 42. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
+  Ordinary check PASS, 14,496 declarations on 5f1f5d9. Six-kernel checks
+  passed 01–11, 31, 42 and all twenty-five proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -342,31 +341,57 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   passed job 33102458, merged de9bfa4.
   Three open lemmas remain for 12. See result for the linear reconstruction.
 
-- M245 started 2026-12-14 16:50 EST. Opus xhigh, 0-1, 4 GB, 5 h, worktree. the low degree identities for 14. Prove row20_identity and row32_identity from the rank one disk recurrence.
+- M245 row20 and row32 of 14 proved at 546ccc3. No new open lemma.
+  Combined at 5f1f5d9, passed job 33113520, merged 34e9d72.
+  X190 reserved to connect row31 and row_jets to 14 and 15 and attempt degree four.
+  Expect a cluster request on this part.
 
-- M246 started 2026-12-14 16:51 EST. Opus xhigh, 2-3, 4 GB, 5 h, worktree. the definite Boozer disk. Construct the normalized disk for 17 on the given small leaves.
+- M246 review accepted at 507b667. One open lemma exists_local_disk in 17.
+  Combined at fbba194, passed job 33110400, merged ea5be0f.
+  Action time is fixed in the scaling. See REVIEW for the prose correction.
 
-- M247 proved all X154 identities (2)–(7) at 36235b3. Integration pending at ceb4ec6.
+- M247 proved all X154 identities (2)–(7) at 36235b3. Combined at d835009,
+  passed job 33108748, merged 8d6ddf4.
   See result for the shared inputs to 37–39.
 
 - M248 proved 42 via the winding-one meridian at 4b4f947. Combined at 4f5e22f,
-  checking in job 33107053.
-  Verify with the comparator after the 09 and 11 job finishes.
+  passed job 33107053, merged 0f0e836.
+  All six kernels accepted 42 in job 33108700.
 
 - M251 09 and 11 both proved at 25d4fee. Combined at 3b71cc3,
   passed job 33105656, merged 8592007.
-  Replay both proofs in job 33106954.
+  All six kernels accepted both proofs in job 33106954.
 
-- M249 started 2026-12-14 17:48 EST. Opus xhigh, 6-7, 4 GB, 5 h, worktree. continuation at nonzero pairing. Prove 33 with both directions and arbitrary phase speed.
+- M249 review accepted at e97a208. One new Carleman lemma in 33 besides 32.
+  Both nonzeroPairingJoin_of and local_cauchy still depend on it.
 
-- M250 started 2026-12-14 17:58 EST. Opus xhigh, 4-5, 4 GB, 5 h, worktree. continuation at zero pairing. Develop 34 on regular tori and separate estimates for reuse.
+- M250 accepted at d322481. 34 now requires fixed modes and high modes.
+  See the referee for frame order and limits of the isodynamic aside.
 
-- M253 reserved for reconstruction
-  in 12 and M254 for the radial transport of 18.
+- Queue X187 follows M252 in 32, X188 follows M246 in 17, X189 follows M249 in 33.
+  All three reductions reviewed and integrated. Respect the reporting corrections in the reviews.
 
-- M252 started 2026-12-14 18:09 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. the Frenet moment on a resonant band. Complete the one remaining implication in 32.
+- M252 accepted at 4c0024b. Only jet_energy and jet_moment remain in 32.
+  X187 should use the explicit calculation in the review.
+  Combined M249 and M252 at 9e107fc, passed job 33111459, merged 6509ff9.
 
-- M253 started 2026-12-14 18:19 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. higher order reconstruction in 12. Prove reconstruction using the frame and tilt results of M244.
+- M253 accepted at 9e7b6a2. Final check passed. Reconstruction in 12
+  needs jet_velocity. See review for tangent term and pairing corrections.
+
+- M254 started 2026-12-14 18:48 EST. Opus xhigh, 2-3, 4 GB, 5 h, worktree. radial transport for the definite disk. Prove the force, gauge and splitting assertions of 18.
+
+- M255 started 2026-12-14 19:00 EST. Opus xhigh, 6-7, 4 GB, 5 h, worktree. rotation from the binormal trace. Prove 37 from the one-point test with the variation identities of M247.
+
+- M256 started 2026-12-14 19:02 EST. Opus xhigh, 14-15, 4 GB, 5 h, worktree. rotation with the binormal in the kernel. Prove 38 using the shared local identities of M247.
+
+- M257 started 2026-12-14 19:23 EST. Opus xhigh, 0-1, 4 GB, 5 h, worktree. formal rotation near a circular core. Prove both all-orders conclusions of 36.
+
+- 2026-12-14 19:46 EST. Astra xhigh X191–194 take over M254–257 respectively
+  after the user's model change. Original worktree paths and cores, new X
+  branches with both the old proof commits and current swarm history.
+  Preserve both directories at integration. Check all inherited changes.
+  Unfinished M256 and M257 files preserved at 5bad96a and ba10a67.
+  M255 has a provisional result only. Referee the full successor work.
 
 ## Round 23
 
@@ -498,6 +523,14 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 ## Decisions of the user (standing)
 
+- User, 14 Dec 19:41. Use only Astra xhigh from now on. This supersedes all
+  former Opus and Fable assignments. No new Claude turns or retries.
+  X187–190 replace the unlaunched M258–261 briefs. Use pressure_lane.sh
+  with the proof heading and an X ID. Review using pressure_proof_review.sh
+  when required. See HOWTO. The last Opus turns M250 and M253–257 were
+  asked to wrap up. The main .stop flags prevent any Claude restart.
+  Once each launcher has exited remove its ORCH stop flag before review.
+
 - User, 14 Dec 07:42. Up to six parallel agents, superseding the four
   in rules/ORCH.md. Keep the user's rules files intact. Use 0-1, 2-3,
   4-7, 8-11, 12-13, 14-15 for six lanes. Cores 16-19 remain for ORCH.
@@ -527,4 +560,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X187 (Astra), M245 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X195 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).

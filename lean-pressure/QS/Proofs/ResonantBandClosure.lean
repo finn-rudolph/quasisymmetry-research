@@ -269,25 +269,6 @@ theorem closure_of_moment (hband : IsRegularBand V B p s I)
   have h1 := (hmom x0 hx0 hx0D).2
   rw [← h1, hτ0, mul_zero]
 
-/-- S6 702–714: `x = τ = λ = 0` on the band over `D` (moment argument, then closure). -/
-theorem frenet_scalars_eq_zero (hband : IsRegularBand V B p s I)
-    (hleaves : HasAngularLeaves V B s I) (hact : IsRegularAngularAction V B s I Φ K Ψ A a)
-    {D : Set ℝ} (hD : IsBandInterval I D) (hzero : ∀ t ∈ D, a t = 0) {x : E3} (hx : x ∈ V)
-    (hxD : s x ∈ D) :
-    frenetRate (unitField B) (logStrength B) x = 0 ∧
-      frenetTorsion (unitField B) (logStrength B) x = 0 ∧ frenetTwist (unitField B) x = 0 :=
-  ⟨(frenet_moment V B p s I hband hleaves Φ K Ψ A a hact D hD hzero x hx hxD).1,
-    closure_of_moment hband hleaves hact hD hzero
-      (frenet_moment V B p s I hband hleaves Φ K Ψ A a hact D hD hzero) hx hxD⟩
-
-/-- The frame hypotheses of the direct finish on the band over `D`. -/
-theorem frameHyp_band (hband : IsRegularBand V B p s I)
-    (hleaves : HasAngularLeaves V B s I) (hact : IsRegularAngularAction V B s I Φ K Ψ A a)
-    {D : Set ℝ} (hD : IsBandInterval I D) (hzero : ∀ t ∈ D, a t = 0) :
-    FrameHyp {y | y ∈ V ∧ s y ∈ D} (unitField B) (logStrength B) :=
-  (frenetHyp_band hband hleaves hact hD hzero).toFrameHyp fun _ hy =>
-    frenet_scalars_eq_zero hband hleaves hact hD hzero hy.1 hy.2
-
 end
 
 end QS.ResonantBand
