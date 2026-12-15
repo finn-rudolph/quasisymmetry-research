@@ -182,3 +182,20 @@ builds them. `#print axioms` on their main lemmas gives only `propext`, `Classic
   when `H ≡ 0`" (`H = ρ T|B_*|²/(2b²)`) and puts no condition on the isodynamic levels. It needs small scalar
   sources on the whole slab, which (3) supplies here. Either route needs the meridional frame of X155 §2, which
   is the natural next formalization step.
+
+## Suggested next steps (for a successor lane)
+
+1. **Meridional frame** on a collar of `S`: `ρ = |R|` (positive near `S`, by `rotationField_ne_zero`),
+   `E = R/ρ`, `N = ∇ψ/|∇ψ|` and `T = N × E` (or X155's `T = R × ∇ψ/(bρ²)`), with `X = ℓN`, `Xψ = 1`. Then
+   express `azimuthalMode` through the frame components `a, d, u`. The frame is rotation invariant, so
+   `mode_n = a_n T + d_n N + u_n R`.
+2. **(3) with `B_*`**: `A` as a function of `Ψ` near `c` (local inverse of the radial primitive), then
+   `|B − B_*| ≲ |v| + |∇Ψ − ∇ψ| + |Ψ − ψ|` from `field_reconstruction`. Combine with
+   `strain_reference_error`, `abs_sub_orbitMean_le` and `norm_fderiv_sub_orbitMean_le`.
+3. **(1) on `D_ε`** in product charts `(x₁, angles)`, from `abs_iteratedDeriv_le_rpow` (and its reflected
+   form at the far boundary) applied direction by direction.
+4. **Fixed modes**: the system (5)–(8) along meridians, then the normalized limit. The period conditions use
+   `norm_exp_mul_I_sub_one_mul_le` and the last step uses `exists_curvature_ne_zero`.
+5. **High modes**: (10) as an operator identity with coefficients on the collar. Then the finite order of
+   `a_21` on the join (M191/M197 for the algebra, 31 for analyticity), then `norm_le_of_node` along segments
+   and `norm_fourierCoeffOn_le_div_pow`. Alternatively use X186's route.
