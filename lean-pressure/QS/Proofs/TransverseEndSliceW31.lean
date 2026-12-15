@@ -31,6 +31,7 @@ namespace Survey
 variable (d : Survey z s J Y)
 include d
 
+set_option maxHeartbeats 3000000 in -- elaborate the projected polynomial with its scalar coefficients
 def pieceW31_2 (z : Jet F) : F := (((((((1/12) * z.K * z.X ^ 4 * algebraMap ℝ F (z.c.e) * z.adjust + (-1/6) * z.K * z.X ^ 4 * z.adjust) +
     ((-1) * z.K * z.X ^ 3 * algebraMap ℝ F (z.c.e) * z.p * z.adjust + (-5/12) * z.K * z.X ^ 3 * algebraMap ℝ F (z.c.e) * z.D (z.adjust) + 5 * z.K * z.X ^ 3 * z.p * z.adjust)) +
     (((5/6) * z.K * z.X ^ 3 * z.D (z.adjust) + (1/4) * z.K * z.X ^ 2 * algebraMap ℝ F (z.c.e) ^ 2 + (4/3) * z.K * z.X ^ 2 * algebraMap ℝ F (z.c.e) * z.p ^ 2 * z.adjust) +

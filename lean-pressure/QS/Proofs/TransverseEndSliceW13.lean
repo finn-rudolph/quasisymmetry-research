@@ -37,6 +37,7 @@ def pieceW13_8 (z : Jet F) : F := ((1/2) * z.K * z.X ^ 2 * algebraMap ℝ F (z.c
 
 def pieceW13_6 (z : Jet F) : F := ((3/2) * z.K * z.X ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust ^ 2 + (-2) * z.K * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust + (-31/3) * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust ^ 3)
 
+set_option maxHeartbeats 3000000 in -- elaborate the projected polynomial with its scalar coefficients
 def pieceW13_4 (z : Jet F) : F := ((((((1/24) * z.K ^ 2 * z.X ^ 4 * algebraMap ℝ F (z.c.e) + (-1/12) * z.K ^ 2 * z.X ^ 4 + (1/4) * z.K ^ 2 * z.X ^ 3 * algebraMap ℝ F (z.c.e) * z.p + (-1/2) * z.K ^ 2 * z.X ^ 3 * z.p) +
     ((-1/2) * z.K ^ 2 * z.X ^ 2 * algebraMap ℝ F (z.c.e) * z.p ^ 2 + (-1/12) * z.K ^ 2 * z.X ^ 2 * algebraMap ℝ F (z.c.e) * z.D (z.p) + (9/2) * z.K ^ 2 * z.X ^ 2 * z.p ^ 2 + (7/6) * z.K ^ 2 * z.X ^ 2 * z.D (z.p))) +
     (((-3) * z.K ^ 2 * z.X * z.p ^ 3 + (-13/3) * z.K ^ 2 * z.X * z.p * z.D (z.p) + (-2/3) * z.K ^ 2 * z.X * z.D (z.D (z.p)) + z.K ^ 2 * z.p ^ 2 * z.D (z.p)) +

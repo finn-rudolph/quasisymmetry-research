@@ -48,7 +48,7 @@ theorem PlaceData.fastOnly {u : F} {θ σ : ℚ} (p : PlaceData z o J u θ σ) (
   · by_cases y : OrdGe o (z.p-z.X) 0
     · obtain ⟨v,w⟩ := p.boundedLimit h hk x y
       exact (n (by linarith [p.decay h.C hk v w])).elim
-    exact (p.fastProfile h hk x y).2.2.2.2.2
+    exact (p.fastProfile h hk x y).2.2.2.2.2.1
   obtain ⟨E,f,c,s,Y,_,k,m,d⟩ := p.infinityScale hk
   have w := d.linear h k m x p.imag
   obtain ⟨T,t⟩ := w.of_first h le_rfl

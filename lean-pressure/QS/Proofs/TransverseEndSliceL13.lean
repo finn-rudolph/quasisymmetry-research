@@ -37,6 +37,7 @@ def pieceL13_6 (z : Jet F) : F := (9 * z.r * algebraMap ℝ F (z.c.I) * z.adjust
 
 def pieceL13_4 (z : Jet F) : F := ((35/2) * z.r * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust ^ 4 + (-2) * z.X ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust ^ 3 + (7/2) * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust ^ 2)
 
+set_option maxHeartbeats 3000000 in -- elaborate the projected polynomial with its scalar coefficients
 def pieceL13_2 (z : Jet F) : F := (((((((1/3) * z.K * z.X ^ 4 * algebraMap ℝ F (z.c.e) * z.adjust + (-2/3) * z.K * z.X ^ 4 * z.adjust) +
     ((-2/3) * z.K * z.X ^ 3 * algebraMap ℝ F (z.c.e) * z.p * z.adjust + (-2/3) * z.K * z.X ^ 3 * algebraMap ℝ F (z.c.e) * z.D (z.adjust) + (22/3) * z.K * z.X ^ 3 * z.p * z.adjust)) +
     (((4/3) * z.K * z.X ^ 3 * z.D (z.adjust) + (1/3) * z.K * z.X ^ 2 * algebraMap ℝ F (z.c.e) ^ 2 + (-4/3) * z.K * z.X ^ 2 * algebraMap ℝ F (z.c.e) * z.p ^ 2 * z.adjust) +
@@ -188,6 +189,7 @@ theorem eq_termsL13_3 :
   simp only [pieceL02_1,pieceL02_m1,pieceL21_m1,pieceL21_m3,pieceN02_4,pieceN02_6,pieceN03_5,pieceN21_2,pieceN21_4,pieceN22_3,piecef2_m2,termsL13_3,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
   linear_combination (8 * z.X * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.j) * z.adjust ^ 2)*d.data.flow.unit
 
+set_option maxHeartbeats 2000000 in -- elaborate the sum of recurrence products
 def termsL13_2 (z : Jet F) : F := (((((algebraMap ℝ F ((-2/3)) * z.K * z.r * pieceW02_3 z * piecef2_m1 z + algebraMap ℝ F ((-1/6)) * z.K * z.r * pieceW11_2 z * pieceL11_0 z + algebraMap ℝ F ((1/3)) * z.K * z.r * pieceW21_2 z + algebraMap ℝ F ((4/3) * z.c.I) * z.K * pieceW02_3 z * piecef2_m5 z) +
     ((algebraMap ℝ F ((1/3) * z.c.I) * z.K * pieceW11_2 z * pieceL11_m4 z + algebraMap ℝ F ((-2/3) * z.c.I) * z.K * pieceW21_m2 z) +
     (algebraMap ℝ F ((4/3)) * z.K * z.adjust * pieceW02_3 z * piecef2_m7 z + algebraMap ℝ F ((2)) * z.K * z.adjust * pieceW20_m5 z * pieceL02_1 z + algebraMap ℝ F ((1/3)) * z.K * z.adjust * pieceW11_2 z * pieceL11_m6 z))) +

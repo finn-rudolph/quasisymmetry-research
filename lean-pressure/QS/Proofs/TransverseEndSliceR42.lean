@@ -31,6 +31,7 @@ namespace Survey
 variable (d : Survey z s J Y)
 include d
 
+set_option maxHeartbeats 3000000 in -- elaborate the projected polynomial with its scalar coefficients
 def pieceR42_4 (z : Jet F) : F := (((((((((5/2) * z.K ^ 2 * z.X ^ 5 * algebraMap ℝ F (z.c.e) * z.p * z.adjust + (3/2) * z.K ^ 2 * z.X ^ 5 * algebraMap ℝ F (z.c.e) * z.D (z.adjust)) +
     ((-14) * z.K ^ 2 * z.X ^ 5 * z.p * z.adjust + (-3) * z.K ^ 2 * z.X ^ 5 * z.D (z.adjust) + (-17/3) * z.K ^ 2 * z.X ^ 4 * algebraMap ℝ F (z.c.e) ^ 2)) +
     ((5 * z.K ^ 2 * z.X ^ 4 * algebraMap ℝ F (z.c.e) * z.p ^ 2 * z.adjust + (11/2) * z.K ^ 2 * z.X ^ 4 * algebraMap ℝ F (z.c.e) * z.p * z.D (z.adjust)) +
@@ -244,6 +245,7 @@ theorem eq_termsR42_7 :
   simp only [pieceL02_1,pieceL02_m1,pieceL03_6,pieceL21_m1,pieceL21_m3,pieceL22_4,pieceN02_6,pieceN02_8,pieceN03_7,pieceN03_9,pieceN21_4,pieceN21_6,pieceN22_5,pieceN22_7,pieceW02_3,pieceW21_1,piecef2_m2,termsR42_7,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
   linear_combination ((80 * z.K * z.r * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.adjust ^ 4 + (8/3) * z.K * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.adjust ^ 2))*d.data.flow.unit
 
+set_option maxHeartbeats 2000000 in -- elaborate the sum of recurrence products
 def termsR42_6 (z : Jet F) : F := ((((((algebraMap ℝ F ((-1) * z.c.I * z.c.P) * z.K * z.r * z.X * z.X * pieceN02_8 z + algebraMap ℝ F ((-1) * z.c.P) * z.K * z.r * z.X * z.X * z.adjust * pieceN02_6 z) +
     (algebraMap ℝ F ((-12) * z.c.I) * z.K * z.r * pieceN03_9 z * piecef2_m3 z + algebraMap ℝ F ((-12) * z.c.I) * z.K * z.r * pieceN03_7 z * piecef2_m1 z + algebraMap ℝ F ((-12) * z.c.I) * z.K * z.r * pieceL03_8 z * pieceN20_m2 z)) +
     ((algebraMap ℝ F ((-12) * z.c.I) * z.K * z.r * pieceL03_6 z * pieceN20_0 z + algebraMap ℝ F ((8) * z.c.I) * z.K * z.r * pieceN02_8 z * pieceL21_m2 z) +
@@ -309,6 +311,7 @@ theorem eq_termsR42_5 :
   simp only [pieceL02_1,pieceL02_m1,pieceL03_4,pieceL21_m1,pieceL21_m3,pieceL22_2,pieceN02_4,pieceN02_6,pieceN02_8,pieceN03_5,pieceN03_7,pieceN21_2,pieceN21_4,pieceN21_6,pieceN22_3,pieceN22_5,pieceW02_3,pieceW21_1,piecef2_m2,termsR42_5,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
   linear_combination ((120 * z.K * z.r * z.X * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.j) * z.adjust ^ 3 + (4/3) * z.K * z.X * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.j) * z.adjust))*d.data.flow.unit
 
+set_option maxHeartbeats 2000000 in -- elaborate the sum of recurrence products
 def termsR42_4 (z : Jet F) : F := (((((((algebraMap ℝ F ((6)) * z.K * z.r * z.r * pieceN03_9 z * piecef2_m1 z + algebraMap ℝ F ((6)) * z.K * z.r * z.r * pieceL03_8 z * pieceN20_0 z) +
     (algebraMap ℝ F ((-4)) * z.K * z.r * z.r * pieceN02_8 z * pieceL21_0 z + algebraMap ℝ F ((-1)) * z.K * z.r * z.r * pieceN12_8 z * pieceL11_0 z + algebraMap ℝ F ((4)) * z.K * z.r * z.r * pieceL02_1 z * pieceN21_7 z)) +
     ((algebraMap ℝ F ((-2)) * z.K * z.r * z.r * pieceN22_8 z + algebraMap ℝ F ((3)) * z.K * z.r * z.r * pieceL13_8 z) +

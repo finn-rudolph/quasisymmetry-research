@@ -31,6 +31,7 @@ namespace Survey
 variable (d : Survey z s J Y)
 include d
 
+set_option maxHeartbeats 3000000 in -- elaborate the projected polynomial with its scalar coefficients
 def pieceR40_2 (z : Jet F) : F := ((((((((2 * z.K ^ 2 * z.X ^ 6 * algebraMap ℝ F (z.c.e) ^ 2 + (-16/3) * z.K ^ 2 * z.X ^ 6 * algebraMap ℝ F (z.c.e) + (8/3) * z.K ^ 2 * z.X ^ 6 + (-40/3) * z.K ^ 2 * z.X ^ 5 * algebraMap ℝ F (z.c.e) ^ 2 * z.p) +
     ((280/3) * z.K ^ 2 * z.X ^ 5 * algebraMap ℝ F (z.c.e) * z.p + (-184/3) * z.K ^ 2 * z.X ^ 5 * z.p + (44/3) * z.K ^ 2 * z.X ^ 4 * algebraMap ℝ F (z.c.e) ^ 2 * z.p ^ 2 + (22/3) * z.K ^ 2 * z.X ^ 4 * algebraMap ℝ F (z.c.e) ^ 2 * z.D (z.p))) +
     (((-704/3) * z.K ^ 2 * z.X ^ 4 * algebraMap ℝ F (z.c.e) * z.p ^ 2 + (-1384/9) * z.K ^ 2 * z.X ^ 4 * algebraMap ℝ F (z.c.e) * z.D (z.p) + (896/3) * z.K ^ 2 * z.X ^ 4 * z.p ^ 2 + (848/9) * z.K ^ 2 * z.X ^ 4 * z.D (z.p)) +
@@ -252,6 +253,7 @@ theorem eq_termsR40_3 :
   simp only [pieceN21_2,pieceN21_3,pieceN21_4,pieceN21_5,pieceN21_6,pieceN40_1,pieceN40_3,piecef2_m1,piecef2_m2,piecef2_m3,piecef2_m5,piecef4_0,termsR40_3,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
   linear_combination (((-4) * z.K * z.r * z.X ^ 3 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.j) * z.adjust ^ 3 + (-24) * z.K * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.j) * z.adjust ^ 2 * z.D (z.adjust)))*d.data.flow.unit
 
+set_option maxHeartbeats 2000000 in -- elaborate the sum of recurrence products
 def termsR40_2 (z : Jet F) : F := (((((algebraMap ℝ F ((2)) * z.K * z.r * z.r * piecef2_m1 z * pieceN21_7 z + algebraMap ℝ F ((-4)) * z.K * z.r * z.r * pieceN40_6 z + algebraMap ℝ F ((-4) * z.c.I) * z.K * z.r * piecef2_m1 z * pieceN21_3 z + algebraMap ℝ F ((-4) * z.c.I) * z.K * z.r * piecef2_m2 z * pieceN21_4 z) +
     (algebraMap ℝ F ((-4) * z.c.I) * z.K * z.r * piecef2_m3 z * pieceN21_5 z + algebraMap ℝ F ((-4) * z.c.I) * z.K * z.r * piecef2_m5 z * pieceN21_7 z + algebraMap ℝ F ((8) * z.c.I) * z.K * z.r * pieceN40_2 z + algebraMap ℝ F ((-4)) * z.K * z.r * z.adjust * piecef2_m1 z * pieceN21_1 z)) +
     ((algebraMap ℝ F ((-4)) * z.K * z.r * z.adjust * piecef2_m2 z * pieceN21_2 z + algebraMap ℝ F ((-4)) * z.K * z.r * z.adjust * piecef2_m3 z * pieceN21_3 z + algebraMap ℝ F ((-4)) * z.K * z.r * z.adjust * piecef2_m5 z * pieceN21_5 z + algebraMap ℝ F ((-4)) * z.K * z.r * z.adjust * piecef2_m7 z * pieceN21_7 z) +

@@ -399,6 +399,7 @@ theorem boundpiecef3_m6 :
     ((((((((((d.wC ((2/3))).mul d.wK).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpieceN21_m4).lift (-6) (by decide)).add (((((((d.wC ((-1/6) * z.c.j)).mul d.wK).mul d.wr).mul d.wX).mul d.wX).mul d.boundpieceL11_m4).lift (-6) (by decide))).add ((((((d.wC ((-1) * z.c.j)).mul d.wK).mul d.wr).mul d.wX).mul d.boundpiecef2_m5).lift (-6) (by decide))).add
     ((((((((d.wC ((-2/3))).mul d.wK).mul d.wr).mul d.boundpieceL11_m4).mul d.boundpiecef2_m2).lift (-6) (by decide)).add (((((((d.wC ((-1) * z.c.j)).mul d.wr).mul d.wr).mul d.wX).mul d.wX).mul d.boundpieceN02_4).lift (-6) (by decide))).add (((((d.wC ((1))).mul d.wr).mul d.wr).mul d.boundpieceN21_2).lift (-6) (by decide)))))
 
+set_option maxHeartbeats 2000000 in -- elaborate the sum of recurrence products
 def termsf3_m7 (z : Jet F) : F := (((((algebraMap ℝ F ((2/3)) * z.K * z.r * z.r * z.r * pieceN02_8 z * piecef2_m7 z + algebraMap ℝ F ((2/3)) * z.K * z.r * z.r * z.r * pieceN02_6 z * piecef2_m5 z + algebraMap ℝ F ((2/3)) * z.K * z.r * z.r * z.r * pieceN02_4 z * piecef2_m3 z + algebraMap ℝ F ((2/3)) * z.K * z.r * z.r * z.r * pieceN02_2 z * piecef2_m1 z) +
     ((algebraMap ℝ F ((2/3)) * z.K * z.r * z.r * z.r * pieceL02_1 z * pieceN20_0 z + algebraMap ℝ F ((-1/3)) * z.K * z.r * z.r * z.r * pieceN21_1 z) +
     (algebraMap ℝ F ((1/3)) * z.K * z.r * z.r * z.r * pieceL12_1 z + algebraMap ℝ F ((-4/3) * z.c.I) * z.K * z.r * z.r * pieceN02_6 z * piecef2_m9 z + algebraMap ℝ F ((-4/3) * z.c.I) * z.K * z.r * z.r * pieceN02_4 z * piecef2_m7 z))) +

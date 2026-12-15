@@ -33,6 +33,7 @@ include d
 
 def piecef4_0 (z : Jet F) : F := algebraMap ℝ F (z.c.higher 4 1)
 
+set_option maxHeartbeats 3000000 in -- elaborate the projected polynomial with its scalar coefficients
 def piecef4_m1 (z : Jet F) : F := ((((((((-1/4) * z.K * z.X ^ 5 * algebraMap ℝ F (z.c.e) ^ 2 + (2/3) * z.K * z.X ^ 5 * algebraMap ℝ F (z.c.e) + (-1/3) * z.K * z.X ^ 5 + (17/18) * z.K * z.X ^ 4 * algebraMap ℝ F (z.c.e) ^ 2 * z.p) +
     ((-22/3) * z.K * z.X ^ 4 * algebraMap ℝ F (z.c.e) * z.p + (44/9) * z.K * z.X ^ 4 * z.p + (-4/9) * z.K * z.X ^ 3 * algebraMap ℝ F (z.c.e) ^ 2 * z.p ^ 2 + (-2/9) * z.K * z.X ^ 3 * algebraMap ℝ F (z.c.e) ^ 2 * z.D (z.p))) +
     ((11 * z.K * z.X ^ 3 * algebraMap ℝ F (z.c.e) * z.p ^ 2 + (70/9) * z.K * z.X ^ 3 * algebraMap ℝ F (z.c.e) * z.D (z.p) + (-146/9) * z.K * z.X ^ 3 * z.p ^ 2 + (-14/3) * z.K * z.X ^ 3 * z.D (z.p)) +
@@ -248,6 +249,7 @@ theorem boundpiecef4_0 :
     ((((((((d.wC (z.c.higher 4 1)).mul d.wK).mul d.wr).lift (0) (by decide)).add ((((((((d.wC ((-2/3))).mul d.wr).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpieceN02_8).mul d.boundpieceN21_2).lift (0) (by decide))).add ((((((((d.wC ((-2/3))).mul d.wr).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpieceN02_6).mul d.boundpieceN21_4).lift (0) (by decide))).add ((((((((d.wC ((-2/3))).mul d.wr).mul d.wr).mul d.wr).mul d.wt0).mul d.boundpieceN02_4).mul d.boundpieceN21_6).lift (0) (by decide))).add
     ((((((((d.wC ((1/12))).mul d.wr).mul d.boundpieceW11_2).mul d.boundpieceN21_2).lift (0) (by decide)).add (((((d.wC ((-1/2))).mul d.wr).mul d.boundpieceN02_6).mul d.boundpieceW30_m2).lift (0) (by decide))).add (((((d.wC ((-1/2))).mul d.wr).mul d.boundpieceN02_4).mul d.boundpieceW30_0).lift (0) (by decide))).add ((((d.wC ((1/6))).mul d.wr).mul d.boundpieceW22_4).lift (0) (by decide))))))
 
+set_option maxHeartbeats 2000000 in -- elaborate the sum of recurrence products
 def termsf4_m1 (z : Jet F) : F := ((((((algebraMap ℝ F ((1/3)) * z.K * z.r * z.r * z.r * pieceN12_8 z * piecef2_m1 z + algebraMap ℝ F ((1/2)) * z.K * z.r * z.r * z.r * pieceN02_8 z * piecef3_m1 z + algebraMap ℝ F ((1/12)) * z.K * z.r * z.r * z.r * pieceL11_0 z * pieceN21_7 z) +
     (algebraMap ℝ F ((-1/4)) * z.K * z.r * z.r * z.r * pieceN31_7 z + algebraMap ℝ F ((1/6)) * z.K * z.r * z.r * z.r * pieceL22_7 z + algebraMap ℝ F ((-2/3) * z.c.I) * z.K * z.r * z.r * pieceN12_8 z * piecef2_m5 z + algebraMap ℝ F ((-2/3) * z.c.I) * z.K * z.r * z.r * pieceN12_6 z * piecef2_m3 z)) +
     ((algebraMap ℝ F ((-2/3) * z.c.I) * z.K * z.r * z.r * pieceN12_4 z * piecef2_m1 z + algebraMap ℝ F ((-1) * z.c.I) * z.K * z.r * z.r * pieceN02_8 z * piecef3_m5 z + algebraMap ℝ F ((-1) * z.c.I) * z.K * z.r * z.r * pieceN02_6 z * piecef3_m3 z + algebraMap ℝ F ((-1) * z.c.I) * z.K * z.r * z.r * pieceN02_4 z * piecef3_m1 z) +
