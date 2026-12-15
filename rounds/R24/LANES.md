@@ -1,4 +1,4 @@
-Last updated 2026-12-15 14:50 by the orchestrator
+Last updated 2026-12-15 14:51 by the orchestrator
 
 # Round 24: lanes
 
@@ -63,8 +63,6 @@ X221 reserved for [Linear tilt at poles (21)](../../swarm/X221/BRIEF.md), Astra 
 X228 reserved for [Two affine pole tests (21)](../../swarm/X228/BRIEF.md), Astra xhigh, after X200.
 
 X229 reserved for [Pole classes and mixtures in the pressure equations (21)](../../swarm/X229/BRIEF.md), Astra xhigh, after X200.
-
-X234 reserved for [Pressure disks before and after centering (18–19)](../../swarm/X234/BRIEF.md), Astra xhigh, after X233.
 
 X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md), Astra xhigh, deferred until full-proof profiling.
 
@@ -230,3 +228,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X252 | publication choices for generated algebra | repository, Astra xhigh, 6-7, 3 GB | 2026-12-15 14:25, 1 h | ENDED. [Review](../../swarm/X252/result.md) and [calculation index](../../lean-pressure/CALCULATIONS.md). Direct Astra follow-up on 2–3. |
 | X224 | the shorter fast point argument in 20 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 14:36, 5 h | RUNNING. [Brief](../../swarm/X224/BRIEF.md). Implement X250’s direct contradiction at the fast point in 20. |
 | X240 | matched timings for the generated pressure checks | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-15 14:37, 5 h | RUNNING. [Brief](../../swarm/X240/BRIEF.md). Compare the same checks with and without splitting in private cluster copies. |
+| X234 | pressure disk examples for 18 and 19 | worktree, Astra xhigh, 12-13, 5 GB | 2026-12-15 14:51, 5 h | RUNNING. [Brief](../../swarm/X234/BRIEF.md). Prove both witnesses using a shared disk and the existing pressure equations. |
