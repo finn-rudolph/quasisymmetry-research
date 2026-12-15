@@ -209,6 +209,7 @@ theorem Signed.val_C (w : Signed z o J I) (h : Flow z) (H : F) (h0 : z.C = 0) :
   intro f
   have n : f.E ≠ 0 := inv_ne_zero w.p
   have e := w.hom_C H
+  dsimp only at e
   rw [w.top_C h H,h0,mul_zero] at e
   apply mul_left_cancel₀ (pow_ne_zero 2 n)
   rw [mul_zero,mul_add,← mul_assoc,← mul_assoc]

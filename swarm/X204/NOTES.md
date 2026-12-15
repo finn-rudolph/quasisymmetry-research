@@ -1,4 +1,6 @@
-STATUS 01:34 | now: awaiting shared Lean slot for Path Branches Small Decay Constant | since last: Ng1 passed, Ng2 line wrap fixed, generated files reproduced | next: complete fixed proof, finite poles, check.sh
+STATUS 01:58 | now: checking remaining resonant pole tests | since last: Constant compiled in full, bounded X at finite nonzero K and linear parameter verified | next: assemble, audit and write result
+
+The constant proof passes in /tmp/X204-p6.log through formalConstant. Moving through Indicial, Small, Root, Weighted, Decay passes. P10 waiting on slot 1 since 01:56, checking Double, TiltLift and SignedM. Signed M now uses U powers separately. Then build QS.Proofs.RankTransverseOpen. The ordinary and signed jet identities plus TiltLift still need compilation, followed by full project audit and per-theorem axioms. The generator checks under --check and sha256sum match the updated 141 files.
 
 The 141 generated files matched the eight generators with --check. See ROUTE.md for commands. The signed and ordinary N proofs are now split by profile degree, with SignedNg also split by U power. C9 passed Ng1 then stopped at a wrapped tactic location in ScaleNg2. P6 pending on the ORCH slot since 01:25. No GAP found.
 

@@ -49,7 +49,7 @@ theorem Resonant.riccati (h : Resonant z o J u θ σ) [CharZero (ResidueField h.
     {d : Params h.over.W} (hd : d.map h.over.W.subtype = z.params)
     {s : Frame h.over.W} (hs : s.map h.over.W.subtype = z.weighted u⁻¹ 2)
     (l : Limit (s.map (residue h.over.W)) θ 2) :
-    let a := s.map (residue h.over.W)
+    let a := s.map (residue h.over.W);
     -(θ:ResidueField h.over.W)*a.Z = a.Z^2+2*(d.map (residue h.over.W)).r*a.T 0 := by
   let v := h.over
   have x : s.Z.val = u⁻¹*z.X := congrArg Frame.Z hs

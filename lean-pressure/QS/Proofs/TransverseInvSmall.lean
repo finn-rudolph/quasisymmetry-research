@@ -85,13 +85,15 @@ theorem PlaceData.small_absurd (p : PlaceData z o J u θ σ) (hq : z.Q = 0) (hc 
   letI : CharZero (ResidueField v.W) := v.char
   obtain ⟨d,hd,k⟩ := p.params hk
   obtain ⟨s,hs,h⟩ := p.frame w a.le (x.mono w.pole.le)
+  have mv : v.W.subtype s.V = (z.frame I u⁻¹).V := congrArg Frame.V hs
+  have mu : v.W.subtype s.U = (z.frame I u⁻¹).U := congrArg Frame.U hs
   have q : s.V*signedFrontQ d s+s.U*signedBaseQ d s = 0 := by
     apply v.W.subtype_injective
-    rw [map_add,map_mul,map_mul,map_signedFrontQ,map_signedBaseQ,hd,hs,map_zero]
+    rw [map_add,map_mul,map_mul,map_signedFrontQ,map_signedBaseQ,hd,hs,mv,mu,map_zero]
     exact w.val_Q p.flow u⁻¹ hq
   have c : s.V*signedFrontC d s+s.U*signedBaseC d s = 0 := by
     apply v.W.subtype_injective
-    rw [map_add,map_mul,map_mul,map_signedFrontC,map_signedBaseC,hd,hs,map_zero]
+    rw [map_add,map_mul,map_mul,map_signedFrontC,map_signedBaseC,hd,hs,mv,mu,map_zero]
     exact w.val_C p.flow u⁻¹ hc
   have eu : s.U.val = u⁻¹*z.p := congrArg Frame.U hs
   have ev : s.V.val = z.p*z.minus I := congrArg Frame.V hs

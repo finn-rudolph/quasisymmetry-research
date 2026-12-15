@@ -52,7 +52,7 @@ theorem Path.conclusion (h : Path z) :
   · obtain ⟨r,m⟩ := slow.regular hf h.toRates
     exact Or.inl ⟨r.killed h.der,m.killed h.der⟩
   · have m := h.moving hf
-    obtain ⟨w,l⟩ := h.lift_test m linear
+    obtain ⟨w,l⟩ := h.common m linear
     exact Or.inr (l.conclusion m linear h.Q)
 
 end

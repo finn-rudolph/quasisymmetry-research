@@ -21,8 +21,11 @@ variable {z : Jet F} {J u I : F} {θ σ : ℚ}
 
 abbrev Over.W (v : Over o) := v.toIsOrder.valuationSubring
 
+theorem Over.integral (v : Over o) {x : F} (a : OrdGe o x 0) : x ∈ v.W :=
+  v.mem_valuationSubring.mpr a
+
 theorem Over.char (v : Over o) : CharZero (ResidueField v.W) := by
-  let f : ℝ →+* v.W := (algebraMap ℝ F).codRestrict v.W.toSubring v.ge
+  let f : ℝ →+* v.W := (algebraMap ℝ F).codRestrict v.W.toSubring (fun x => v.integral (v.ge x))
   let g := (residue v.W).comp f
   exact ⟨fun a b e => Nat.cast_injective (R := ℝ) (g.injective
     (by rw [map_natCast,map_natCast]; exact e))⟩
@@ -35,14 +38,14 @@ theorem Over.red_pos (v : Over o) {x : v.W} (h : Higher o x.val 0) : residue v.W
 
 theorem Over.red_unit (v : Over o) {x : v.W} (hn : x.val ≠ 0) (h : o x.val = 0) :
     residue v.W x ≠ 0 := by
-  have m : x.val⁻¹ ∈ v.W := Or.inr (by rw [v.inv hn,h,neg_zero])
+  have m : x.val⁻¹ ∈ v.W := v.integral (Or.inr (by rw [v.inv hn,h,neg_zero]))
   have e : x*(⟨x.val⁻¹,m⟩ : v.W) = 1 := Subtype.ext (mul_inv_cancel₀ hn)
   exact left_ne_zero_of_mul_eq_one ((map_mul _ _ _).symm.trans
     ((congrArg (residue v.W) e).trans (map_one _)))
 
 theorem Over.red_rat (v : Over o) [CharZero (ResidueField v.W)] {x : v.W} {a : ℚ}
     (h : Higher o (x.val-(a:F)) 0) : residue v.W x = (a:ResidueField v.W) := by
-  let f : ℝ →+* v.W := (algebraMap ℝ F).codRestrict v.W.toSubring v.ge
+  let f : ℝ →+* v.W := (algebraMap ℝ F).codRestrict v.W.toSubring (fun x => v.integral (v.ge x))
   have e : (x-f (a:ℝ)).val = x.val-(a:F) := by
     change x.val - algebraMap ℝ F (a:ℝ) = _
     rw [map_ratCast]
@@ -58,8 +61,8 @@ theorem Over.lift_rat (v : Over o) {x : F} {a : ℚ} (h : Higher o (x-(a:F)) 0) 
 theorem PlaceData.params (p : PlaceData z o J u θ σ) (hk : o z.K = 0) :
     ∃ d : Params p.over.W, d.map p.over.W.subtype = z.params ∧
       (d.map (residue p.over.W)).K ≠ 0 := by
-  let c (x : ℝ) : p.over.W := ⟨_,p.over.ge x⟩
-  refine ⟨⟨⟨_,OrdGe.of_eq hk⟩,⟨_,p.reciprocal_unit hk⟩, c z.c.I, c z.c.P, c z.c.e, c z.c.j,
+  let c (x : ℝ) : p.over.W := ⟨_,p.over.integral (p.over.ge x)⟩
+  refine ⟨⟨⟨_,p.over.integral (OrdGe.of_eq hk)⟩,⟨_,p.over.integral (p.reciprocal_unit hk)⟩, c z.c.I, c z.c.P, c z.c.e, c z.c.j,
     c z.c.P₁, c z.c.A₁, c (z.c.higher 4 0), c (z.c.higher 3 1), c (z.c.higher 2 2),
     c (z.c.higher 1 3), c (z.c.higher 0 4), c (z.c.higher 5 0), c (z.c.higher 4 1),
     c (z.c.higher 3 2), c (z.c.higher 2 3), c (z.c.higher 1 4), c (z.c.higher 0 5)⟩,rfl,?_⟩
@@ -85,18 +88,18 @@ theorem PlaceData.frame (p : PlaceData z o J u θ σ) (w : Signed z o J I)
     exact neg_pos.mpr w.pole
   have x : OrdGe o z.p⁻¹ (-o z.p) := OrdGe.of_eq (v.inv w.p)
   have U : b.U ∈ v.W :=
-    Or.inr (by rw [show b.U = u⁻¹*z.p from rfl,v.mul _ _ (inv_ne_zero p.u_ne) w.p,p.tilt_ord]; exact hu)
-  have Z : b.Z ∈ v.W := (v.ge_mul x hz).mono (by linarith)
-  have V : b.V ∈ v.W := Or.inr ((w.orderV v u⁻¹).symm ▸ w.regular)
-  have i : b.I ∈ v.W := OrdGe.of_eq (v.imaginary_order w.imag)
+    v.integral <| Or.inr (by rw [show b.U = u⁻¹*z.p from rfl,v.mul _ _ (inv_ne_zero p.u_ne) w.p,p.tilt_ord]; exact hu)
+  have Z : b.Z ∈ v.W := v.integral <| (v.ge_mul x hz).mono (by linarith)
+  have V : b.V ∈ v.W := v.integral <| Or.inr (by rw [show o b.V = o z.G from w.orderV v u⁻¹]; exact w.regular)
+  have i : b.I ∈ v.W := v.integral <| OrdGe.of_eq (v.imaginary_order w.imag)
   have P : ∀ n, b.P n ∈ v.W := fun n => v.lift_rat (p.jet_initial p.p w.p n)
   have B : ∀ n, b.B n ∈ v.W := fun n => v.lift_rat (p.jet_minus w n)
   have T : ∀ n, b.T n ∈ v.W := by
     intro n
     rw [show b.T n = -b.I*(b.P n-b.E^2*b.V*b.B n) from w.T p.flow u⁻¹ n]
     exact mul_mem (neg_mem i) (sub_mem (P n)
-      (mul_mem (mul_mem (pow_mem (show b.E ∈ v.W from e.ge) 2) V) (B n)))
-  let f : Frame v.W := ⟨⟨_,e.ge⟩,⟨_,U⟩,⟨_,Z⟩,⟨_,V⟩,⟨_,i⟩,
+      (mul_mem (mul_mem (pow_mem (show b.E ∈ v.W from v.integral e.ge) 2) V) (B n)))
+  let f : Frame v.W := ⟨⟨_,v.integral e.ge⟩,⟨_,U⟩,⟨_,Z⟩,⟨_,V⟩,⟨_,i⟩,
     fun n => ⟨_,P n⟩,fun n => ⟨_,B n⟩,fun n => ⟨_,T n⟩⟩
   have er : residue v.W f.E = 0 := v.red_pos e
   refine ⟨f,rfl,er,?_,fun n => ?_,fun n => ?_,fun n => ?_⟩

@@ -24,6 +24,7 @@ set_option linter.unusedVariables false
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedBaseNg0_0 (d : Params R) (f : Frame R) : R :=
     (((1620 * f.E ^ 4 * f.U ^ 4 * f.Z * d.r ^ 3 + 208 * f.E ^ 4 * f.U ^ 4 * f.Z + 3930 * f.E ^ 4 * f.U ^ 4 * d.r ^ 3 * (f.P 0) + (-524) * f.E ^ 4 * f.U ^ 4 * (f.P 0)
       + 144 * f.E ^ 3 * f.U ^ 4 * f.Z * d.K * (f.T 0) + (-19116) * f.E ^ 3 * f.U ^ 4 * f.Z * d.r ^ 2 * (f.T 0) + (-840) * f.E ^ 3 * f.U ^ 4 * d.K * (f.P 0) * (f.T 0) + 12268 * f.E ^ 3 * f.U ^ 4 * d.r ^ 2 * (f.P 0) * (f.T 0))
@@ -34,6 +35,7 @@ def signedBaseNg0_0 (d : Params R) (f : Frame R) : R :=
       + (556 * f.E ^ 2 * f.U ^ 3 * f.Z * d.K ^ 2 * (f.P 1) + 446 * f.E ^ 2 * f.U ^ 3 * f.Z * d.r * (f.P 1) + 16 * f.E ^ 2 * f.U ^ 3 * d.K ^ 2 * (f.P 0) * (f.P 1) + (-16028) * f.E ^ 2 * f.U ^ 3 * d.r ^ 4 * (f.P 0) * (f.P 1)
       + (-16028) * f.E ^ 2 * f.U ^ 3 * d.r ^ 4 * (f.T 0) * (f.T 1) + (-2480) * f.E ^ 2 * f.U ^ 3 * d.r * (f.P 0) * (f.P 1) + 10438 * f.E ^ 2 * f.U ^ 3 * d.r * (f.T 0) * (f.T 1) + (-156) * f.E ^ 2 * f.U ^ 2 * d.K ^ 2 * (f.P 2))))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedBaseNg0_1 (d : Params R) (f : Frame R) : R :=
     (((603 * f.E ^ 2 * f.U ^ 2 * d.r * (f.P 2) + (-8304) * f.E * f.U ^ 4 * f.Z ^ 3 * (f.T 0) + 22414 * f.E * f.U ^ 4 * f.Z ^ 2 * (f.P 0) * (f.T 0) + 62936 * f.E * f.U ^ 4 * f.Z * d.r ^ 3 * (f.P 0) ^ 2 * (f.T 0)
       + 62936 * f.E * f.U ^ 4 * f.Z * d.r ^ 3 * (f.T 0) ^ 3 + (-18104) * f.E * f.U ^ 4 * f.Z * (f.P 0) ^ 2 * (f.T 0) + (-8752) * f.E * f.U ^ 4 * f.Z * (f.T 0) ^ 3 + (-24200) * f.E * f.U ^ 4 * d.r ^ 3 * (f.P 0) ^ 3 * (f.T 0))
@@ -44,6 +46,7 @@ def signedBaseNg0_1 (d : Params R) (f : Frame R) : R :=
       + ((-9004) * f.E * f.U ^ 2 * d.r ^ 3 * (f.P 2) * (f.T 0) + 3978 * f.E * f.U ^ 2 * (f.P 0) * (f.T 2) + 1984 * f.E * f.U ^ 2 * (f.P 1) * (f.T 1) + (-2428) * f.E * f.U ^ 2 * (f.P 2) * (f.T 0)
       + 105 * f.E * f.U * (f.T 3) + 330 * f.U ^ 4 * f.Z ^ 5 * d.K + 239 * f.U ^ 4 * f.Z ^ 4 * d.K * (f.P 0) + (-2042) * f.U ^ 4 * f.Z ^ 3 * d.K * (f.P 0) ^ 2)))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedBaseNg0_2 (d : Params R) (f : Frame R) : R :=
     (((2984 * f.U ^ 4 * f.Z ^ 3 * d.K * (f.T 0) ^ 2 + 158712 * f.U ^ 4 * f.Z ^ 3 * d.r ^ 2 * (f.P 0) ^ 2 + 158712 * f.U ^ 4 * f.Z ^ 3 * d.r ^ 2 * (f.T 0) ^ 2 + 516 * f.U ^ 4 * f.Z ^ 2 * d.K * (f.P 0) ^ 3
       + (-9376) * f.U ^ 4 * f.Z ^ 2 * d.K * (f.P 0) * (f.T 0) ^ 2 + (-357310) * f.U ^ 4 * f.Z ^ 2 * d.r ^ 2 * (f.P 0) ^ 3 + (-357310) * f.U ^ 4 * f.Z ^ 2 * d.r ^ 2 * (f.P 0) * (f.T 0) ^ 2 + 2320 * f.U ^ 4 * f.Z * d.K * (f.P 0) ^ 4)
@@ -54,6 +57,7 @@ def signedBaseNg0_2 (d : Params R) (f : Frame R) : R :=
       + ((-1376) * f.U ^ 3 * f.Z * d.K * (f.P 1) * (f.T 0) ^ 2 + (-242500) * f.U ^ 3 * f.Z * d.r ^ 2 * (f.P 0) ^ 2 * (f.P 1) + (-241648) * f.U ^ 3 * f.Z * d.r ^ 2 * (f.P 0) * (f.T 0) * (f.T 1) + (-852) * f.U ^ 3 * f.Z * d.r ^ 2 * (f.P 1) * (f.T 0) ^ 2
       + (-5184) * f.U ^ 3 * d.K * (f.P 0) ^ 3 * (f.P 1) + (-992) * f.U ^ 3 * d.K * (f.P 0) ^ 2 * (f.T 0) * (f.T 1) + (-1232) * f.U ^ 3 * d.K * (f.P 0) * (f.P 1) * (f.T 0) ^ 2 + 199508 * f.U ^ 3 * d.r ^ 2 * (f.P 0) ^ 3 * (f.P 1))))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedBaseNg0_3 (d : Params R) (f : Frame R) : R :=
     (((147728 * f.U ^ 3 * d.r ^ 2 * (f.P 0) ^ 2 * (f.T 0) * (f.T 1) + 90108 * f.U ^ 3 * d.r ^ 2 * (f.P 0) * (f.P 1) * (f.T 0) ^ 2 + 38328 * f.U ^ 3 * d.r ^ 2 * (f.T 0) ^ 3 * (f.T 1) + (-305) * f.U ^ 2 * f.Z ^ 2 * d.K * (f.P 2)
       + 456 * f.U ^ 2 * f.Z * d.K * (f.P 0) * (f.P 2) + 680 * f.U ^ 2 * f.Z * d.K * (f.P 1) ^ 2 + (-440) * f.U ^ 2 * f.Z * d.K * (f.T 0) * (f.T 2) + (-320) * f.U ^ 2 * f.Z * d.K * (f.T 1) ^ 2)
@@ -64,9 +68,11 @@ def signedBaseNg0_3 (d : Params R) (f : Frame R) : R :=
       + ((-30) * f.U * f.Z * d.K * (f.P 3) + (-776) * f.U * d.K * (f.P 0) * (f.P 3) + (-2176) * f.U * d.K * (f.P 1) * (f.P 2) + (-720) * f.U * d.K * (f.T 0) * (f.T 3)
       + (-1752) * f.U * d.K * (f.T 1) * (f.T 2) + 1460 * f.U * d.r ^ 2 * (f.P 0) * (f.P 3) + (-108) * f.U * d.r ^ 2 * (f.P 1) * (f.P 2) + 1460 * f.U * d.r ^ 2 * (f.T 0) * (f.T 3))))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedBaseNg0_4 (d : Params R) (f : Frame R) : R :=
     (-108) * f.U * d.r ^ 2 * (f.T 1) * (f.T 2) + (-13) * d.K * (f.P 4)
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedBaseNg0 (d : Params R) (f : Frame R) : R :=
     (signedBaseNg0_0 d f + signedBaseNg0_1 d f
       + signedBaseNg0_2 d f + signedBaseNg0_3 d f + signedBaseNg0_4 d f)
@@ -78,10 +84,12 @@ theorem map_signedBaseNg0 (φ : R →+* S) (d : Params R) (f : Frame R) :
     signedBaseNg0_4, Frame.map, Params.map, map_add, map_sub, map_mul, map_div₀, map_neg, map_pow,
     map_ofNat, map_one, map_zero]
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedTopNg0u0 (d : Params R) (f : Frame R) : R :=
     ((-52) * (f.P 0) * (f.P 5) + 28 * (f.P 1) * (f.P 4) + 344 * (f.P 2) * (f.P 3)
       + (-52) * (f.T 0) * (f.T 5) + 28 * (f.T 1) * (f.T 4) + 344 * (f.T 2) * (f.T 3))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedFrontNg0u0 (d : Params R) (f : Frame R) : R :=
     (52 * f.E ^ 2 * f.V * (f.B 0) * (f.B 5) + (-28) * f.E ^ 2 * f.V * (f.B 1) * (f.B 4) + (-344) * f.E ^ 2 * f.V * (f.B 2) * (f.B 3) + (-52) * (f.P 0) * (f.B 5)
       + (28 * (f.P 1) * (f.B 4) + 344 * (f.P 2) * (f.B 3)
@@ -93,12 +101,14 @@ theorem map_signedFrontNg0u0 (φ : R →+* S) (d : Params R) (f : Frame R) :
   simp only [signedFrontNg0u0, Frame.map, Params.map, map_add, map_sub, map_mul, map_div₀, map_neg,
     map_pow, map_ofNat, map_one, map_zero]
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedCoNg0u0 (d : Params R) (f : Frame R) : R :=
     (((-52) * f.E ^ 4 * f.V ^ 2 * (f.B 0) * (f.B 5) + 28 * f.E ^ 4 * f.V ^ 2 * (f.B 1) * (f.B 4) + 344 * f.E ^ 4 * f.V ^ 2 * (f.B 2) * (f.B 3)
       + 52 * f.E ^ 2 * f.V * (f.P 0) * (f.B 5) + (-28) * f.E ^ 2 * f.V * (f.P 1) * (f.B 4) + (-344) * f.E ^ 2 * f.V * (f.P 2) * (f.B 3))
       + ((-344) * f.E ^ 2 * f.V * (f.P 3) * (f.B 2) + (-28) * f.E ^ 2 * f.V * (f.P 4) * (f.B 1) + 52 * f.E ^ 2 * f.V * (f.P 5) * (f.B 0)
       + (-52) * (f.P 0) * (f.P 5) + 28 * (f.P 1) * (f.P 4) + 344 * (f.P 2) * (f.P 3)))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedTopNg0u1 (d : Params R) (f : Frame R) : R :=
     ((((-394) * f.E * f.U * d.r * (f.P 0) * (f.T 4) + (-548) * f.E * f.U * d.r * (f.P 1) * (f.T 3)
       + 548 * f.E * f.U * d.r * (f.P 3) * (f.T 1) + 394 * f.E * f.U * d.r * (f.P 4) * (f.T 0) + (-34) * f.U * f.Z * (f.P 0) * (f.P 4))
@@ -109,6 +119,7 @@ def signedTopNg0u1 (d : Params R) (f : Frame R) : R :=
       + ((-1928) * f.U * (f.P 1) * (f.T 0) * (f.T 3) + (-3000) * f.U * (f.P 1) * (f.T 1) * (f.T 2) + (-1704) * f.U * (f.P 2) * (f.T 0) * (f.T 2)
       + (-1224) * f.U * (f.P 2) * (f.T 1) ^ 2 + (-760) * f.U * (f.P 3) * (f.T 0) * (f.T 1) + 96 * f.U * (f.P 4) * (f.T 0) ^ 2)))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedFrontNg0u1 (d : Params R) (f : Frame R) : R :=
     ((((-394) * f.I * f.E * f.U * d.r * (f.P 0) * (f.B 4) + (-548) * f.I * f.E * f.U * d.r * (f.P 1) * (f.B 3) + 548 * f.I * f.E * f.U * d.r * (f.P 3) * (f.B 1)
       + 394 * f.I * f.E * f.U * d.r * (f.P 4) * (f.B 0) + 34 * f.E ^ 2 * f.U * f.Z * f.V * (f.B 0) * (f.B 4) + (-1256) * f.E ^ 2 * f.U * f.Z * f.V * (f.B 1) * (f.B 3) + (-1290) * f.E ^ 2 * f.U * f.Z * f.V * (f.B 2) ^ 2)
@@ -125,6 +136,7 @@ theorem map_signedFrontNg0u1 (φ : R →+* S) (d : Params R) (f : Frame R) :
   simp only [signedFrontNg0u1, Frame.map, Params.map, map_add, map_sub, map_mul, map_div₀, map_neg,
     map_pow, map_ofNat, map_one, map_zero]
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedCoNg0u1 (d : Params R) (f : Frame R) : R :=
     ((((-34) * f.E ^ 4 * f.U * f.Z * f.V ^ 2 * (f.B 0) * (f.B 4) + 1256 * f.E ^ 4 * f.U * f.Z * f.V ^ 2 * (f.B 1) * (f.B 3) + 1290 * f.E ^ 4 * f.U * f.Z * f.V ^ 2 * (f.B 2) ^ 2 + (-768) * f.E ^ 4 * f.U * f.V ^ 2 * (f.P 0) * (f.B 0) * (f.B 4)
       + (-1824) * f.E ^ 4 * f.U * f.V ^ 2 * (f.P 0) * (f.B 1) * (f.B 3) + (-1152) * f.E ^ 4 * f.U * f.V ^ 2 * (f.P 0) * (f.B 2) ^ 2 + (-1928) * f.E ^ 4 * f.U * f.V ^ 2 * (f.P 1) * (f.B 0) * (f.B 3) + (-3000) * f.E ^ 4 * f.U * f.V ^ 2 * (f.P 1) * (f.B 1) * (f.B 2))
@@ -136,6 +148,7 @@ def signedCoNg0u1 (d : Params R) (f : Frame R) : R :=
       + (1290 * f.U * f.Z * (f.P 2) ^ 2 + (-672) * f.U * (f.P 0) ^ 2 * (f.P 4)
       + (-4512) * f.U * (f.P 0) * (f.P 1) * (f.P 3) + (-2856) * f.U * (f.P 0) * (f.P 2) ^ 2 + (-4224) * f.U * (f.P 1) ^ 2 * (f.P 2)))))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedTopNg0u2 (d : Params R) (f : Frame R) : R :=
     (((((-5280) * f.E * f.U ^ 2 * f.Z * d.r * (f.P 0) * (f.T 3) + (-4608) * f.E * f.U ^ 2 * f.Z * d.r * (f.P 1) * (f.T 2)
       + 4608 * f.E * f.U ^ 2 * f.Z * d.r * (f.P 2) * (f.T 1) + 5280 * f.E * f.U ^ 2 * f.Z * d.r * (f.P 3) * (f.T 0) + 4462 * f.E * f.U ^ 2 * d.r * (f.P 0) ^ 2 * (f.T 3))
@@ -154,6 +167,7 @@ def signedTopNg0u2 (d : Params R) (f : Frame R) : R :=
       + (11840 * f.U ^ 2 * (f.P 1) ^ 2 * (f.T 0) * (f.T 1) + 11616 * f.U ^ 2 * (f.P 1) * (f.P 2) * (f.T 0) ^ 2
       + 2912 * f.U ^ 2 * (f.T 0) ^ 3 * (f.T 3) + 19360 * f.U ^ 2 * (f.T 0) ^ 2 * (f.T 1) * (f.T 2) + 10624 * f.U ^ 2 * (f.T 0) * (f.T 1) ^ 3))))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedFrontNg0u2_0 (d : Params R) (f : Frame R) : R :=
     (((2434 * f.I * f.E ^ 5 * f.U ^ 2 * f.V ^ 2 * d.r * (f.B 0) ^ 2 * (f.B 3) + 12488 * f.I * f.E ^ 5 * f.U ^ 2 * f.V ^ 2 * d.r * (f.B 0) * (f.B 1) * (f.B 2) + 4944 * f.I * f.E ^ 5 * f.U ^ 2 * f.V ^ 2 * d.r * (f.B 1) ^ 3 + (-4868) * f.I * f.E ^ 3 * f.U ^ 2 * f.V * d.r * (f.P 0) * (f.B 0) * (f.B 3)
       + (-12488) * f.I * f.E ^ 3 * f.U ^ 2 * f.V * d.r * (f.P 0) * (f.B 1) * (f.B 2) + (-12488) * f.I * f.E ^ 3 * f.U ^ 2 * f.V * d.r * (f.P 1) * (f.B 0) * (f.B 2) + (-14832) * f.I * f.E ^ 3 * f.U ^ 2 * f.V * d.r * (f.P 1) * (f.B 1) ^ 2 + (-12488) * f.I * f.E ^ 3 * f.U ^ 2 * f.V * d.r * (f.P 2) * (f.B 0) * (f.B 1))
@@ -164,6 +178,7 @@ def signedFrontNg0u2_0 (d : Params R) (f : Frame R) : R :=
       + ((-10624) * f.E ^ 4 * f.U ^ 2 * f.V ^ 2 * (f.P 0) * (f.B 1) ^ 3 + (-19360) * f.E ^ 4 * f.U ^ 2 * f.V ^ 2 * (f.P 1) * (f.B 0) ^ 2 * (f.B 2) + (-31872) * f.E ^ 4 * f.U ^ 2 * f.V ^ 2 * (f.P 1) * (f.B 0) * (f.B 1) ^ 2 + (-19360) * f.E ^ 4 * f.U ^ 2 * f.V ^ 2 * (f.P 2) * (f.B 0) ^ 2 * (f.B 1)
       + (-2912) * f.E ^ 4 * f.U ^ 2 * f.V ^ 2 * (f.P 3) * (f.B 0) ^ 3 + 528 * f.E ^ 2 * f.U ^ 2 * f.Z ^ 2 * f.V * (f.B 0) * (f.B 3) + (-2064) * f.E ^ 2 * f.U ^ 2 * f.Z ^ 2 * f.V * (f.B 1) * (f.B 2) + 4456 * f.E ^ 2 * f.U ^ 2 * f.Z * f.V * (f.P 0) * (f.B 0) * (f.B 3))))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedFrontNg0u2_1 (d : Params R) (f : Frame R) : R :=
     (((5448 * f.E ^ 2 * f.U ^ 2 * f.Z * f.V * (f.P 0) * (f.B 1) * (f.B 2) + 6836 * f.E ^ 2 * f.U ^ 2 * f.Z * f.V * (f.P 1) * (f.B 0) * (f.B 2) + 3476 * f.E ^ 2 * f.U ^ 2 * f.Z * f.V * (f.P 1) * (f.B 1) ^ 2
       + 3276 * f.E ^ 2 * f.U ^ 2 * f.Z * f.V * (f.P 2) * (f.B 0) * (f.B 1) + (-938) * f.E ^ 2 * f.U ^ 2 * f.Z * f.V * (f.P 3) * (f.B 0) ^ 2 + 8624 * f.E ^ 2 * f.U ^ 2 * f.V * (f.P 0) ^ 2 * (f.B 0) * (f.B 3) + 17488 * f.E ^ 2 * f.U ^ 2 * f.V * (f.P 0) ^ 2 * (f.B 1) * (f.B 2))
@@ -174,6 +189,7 @@ def signedFrontNg0u2_1 (d : Params R) (f : Frame R) : R :=
       + ((-10112) * f.U ^ 2 * f.Z * (f.P 1) * (f.P 2) * (f.B 0) + (-2800) * f.U ^ 2 * (f.P 0) ^ 3 * (f.B 3) + (-9264) * f.U ^ 2 * (f.P 0) ^ 2 * (f.P 1) * (f.B 2) + (-2240) * f.U ^ 2 * (f.P 0) ^ 2 * (f.P 2) * (f.B 1)
       + (-1264) * f.U ^ 2 * (f.P 0) ^ 2 * (f.P 3) * (f.B 0) + 3328 * f.U ^ 2 * (f.P 0) * (f.P 1) ^ 2 * (f.B 1) + 7984 * f.U ^ 2 * (f.P 0) * (f.P 1) * (f.P 2) * (f.B 0) + 1216 * f.U ^ 2 * (f.P 1) ^ 3 * (f.B 0))))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedFrontNg0u2 (d : Params R) (f : Frame R) : R :=
     signedFrontNg0u2_0 d f + signedFrontNg0u2_1 d f
 
@@ -183,6 +199,7 @@ theorem map_signedFrontNg0u2 (φ : R →+* S) (d : Params R) (f : Frame R) :
   simp only [signedFrontNg0u2, signedFrontNg0u2_0, signedFrontNg0u2_1, Frame.map, Params.map, map_add,
     map_sub, map_mul, map_div₀, map_neg, map_pow, map_ofNat, map_one, map_zero]
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedCoNg0u2_0 (d : Params R) (f : Frame R) : R :=
     (((2912 * f.I ^ 2 * f.E ^ 8 * f.U ^ 2 * f.V ^ 4 * (f.B 0) ^ 3 * (f.B 3) + 19360 * f.I ^ 2 * f.E ^ 8 * f.U ^ 2 * f.V ^ 4 * (f.B 0) ^ 2 * (f.B 1) * (f.B 2) + 10624 * f.I ^ 2 * f.E ^ 8 * f.U ^ 2 * f.V ^ 4 * (f.B 0) * (f.B 1) ^ 3 + (-8736) * f.I ^ 2 * f.E ^ 6 * f.U ^ 2 * f.V ^ 3 * (f.P 0) * (f.B 0) ^ 2 * (f.B 3)
       + (-38720) * f.I ^ 2 * f.E ^ 6 * f.U ^ 2 * f.V ^ 3 * (f.P 0) * (f.B 0) * (f.B 1) * (f.B 2) + (-10624) * f.I ^ 2 * f.E ^ 6 * f.U ^ 2 * f.V ^ 3 * (f.P 0) * (f.B 1) ^ 3 + (-19360) * f.I ^ 2 * f.E ^ 6 * f.U ^ 2 * f.V ^ 3 * (f.P 1) * (f.B 0) ^ 2 * (f.B 2) + (-31872) * f.I ^ 2 * f.E ^ 6 * f.U ^ 2 * f.V ^ 3 * (f.P 1) * (f.B 0) * (f.B 1) ^ 2)
@@ -193,6 +210,7 @@ def signedCoNg0u2_0 (d : Params R) (f : Frame R) : R :=
       + ((-10624) * f.I ^ 2 * f.E ^ 2 * f.U ^ 2 * f.V * (f.P 1) ^ 3 * (f.B 0) + 2912 * f.I ^ 2 * f.U ^ 2 * (f.P 0) ^ 3 * (f.P 3) + 19360 * f.I ^ 2 * f.U ^ 2 * (f.P 0) ^ 2 * (f.P 1) * (f.P 2) + 10624 * f.I ^ 2 * f.U ^ 2 * (f.P 0) * (f.P 1) ^ 3
       + (-2434) * f.I * f.E ^ 7 * f.U ^ 2 * f.V ^ 3 * d.r * (f.B 0) ^ 2 * (f.B 3) + (-12488) * f.I * f.E ^ 7 * f.U ^ 2 * f.V ^ 3 * d.r * (f.B 0) * (f.B 1) * (f.B 2) + (-4944) * f.I * f.E ^ 7 * f.U ^ 2 * f.V ^ 3 * d.r * (f.B 1) ^ 3 + 4868 * f.I * f.E ^ 5 * f.U ^ 2 * f.V ^ 2 * d.r * (f.P 0) * (f.B 0) * (f.B 3))))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedCoNg0u2_1 (d : Params R) (f : Frame R) : R :=
     (((12488 * f.I * f.E ^ 5 * f.U ^ 2 * f.V ^ 2 * d.r * (f.P 0) * (f.B 1) * (f.B 2) + 12488 * f.I * f.E ^ 5 * f.U ^ 2 * f.V ^ 2 * d.r * (f.P 1) * (f.B 0) * (f.B 2) + 14832 * f.I * f.E ^ 5 * f.U ^ 2 * f.V ^ 2 * d.r * (f.P 1) * (f.B 1) ^ 2 + 12488 * f.I * f.E ^ 5 * f.U ^ 2 * f.V ^ 2 * d.r * (f.P 2) * (f.B 0) * (f.B 1)
       + 2434 * f.I * f.E ^ 5 * f.U ^ 2 * f.V ^ 2 * d.r * (f.P 3) * (f.B 0) ^ 2 + (-2434) * f.I * f.E ^ 3 * f.U ^ 2 * f.V * d.r * (f.P 0) ^ 2 * (f.B 3) + (-12488) * f.I * f.E ^ 3 * f.U ^ 2 * f.V * d.r * (f.P 0) * (f.P 1) * (f.B 2) + (-12488) * f.I * f.E ^ 3 * f.U ^ 2 * f.V * d.r * (f.P 0) * (f.P 2) * (f.B 1))
@@ -203,6 +221,7 @@ def signedCoNg0u2_1 (d : Params R) (f : Frame R) : R :=
       + ((-528) * f.E ^ 4 * f.U ^ 2 * f.Z ^ 2 * f.V ^ 2 * (f.B 0) * (f.B 3) + 2064 * f.E ^ 4 * f.U ^ 2 * f.Z ^ 2 * f.V ^ 2 * (f.B 1) * (f.B 2) + (-4456) * f.E ^ 4 * f.U ^ 2 * f.Z * f.V ^ 2 * (f.P 0) * (f.B 0) * (f.B 3) + (-5448) * f.E ^ 4 * f.U ^ 2 * f.Z * f.V ^ 2 * (f.P 0) * (f.B 1) * (f.B 2)
       + (-6836) * f.E ^ 4 * f.U ^ 2 * f.Z * f.V ^ 2 * (f.P 1) * (f.B 0) * (f.B 2) + (-3476) * f.E ^ 4 * f.U ^ 2 * f.Z * f.V ^ 2 * (f.P 1) * (f.B 1) ^ 2 + (-3276) * f.E ^ 4 * f.U ^ 2 * f.Z * f.V ^ 2 * (f.P 2) * (f.B 0) * (f.B 1) + 938 * f.E ^ 4 * f.U ^ 2 * f.Z * f.V ^ 2 * (f.P 3) * (f.B 0) ^ 2)))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedCoNg0u2_2 (d : Params R) (f : Frame R) : R :=
     ((((-8624) * f.E ^ 4 * f.U ^ 2 * f.V ^ 2 * (f.P 0) ^ 2 * (f.B 0) * (f.B 3) + (-17488) * f.E ^ 4 * f.U ^ 2 * f.V ^ 2 * (f.P 0) ^ 2 * (f.B 1) * (f.B 2) + (-30496) * f.E ^ 4 * f.U ^ 2 * f.V ^ 2 * (f.P 0) * (f.P 1) * (f.B 0) * (f.B 2) + (-20192) * f.E ^ 4 * f.U ^ 2 * f.V ^ 2 * (f.P 0) * (f.P 1) * (f.B 1) ^ 2
       + (-23472) * f.E ^ 4 * f.U ^ 2 * f.V ^ 2 * (f.P 0) * (f.P 2) * (f.B 0) * (f.B 1) + (-5056) * f.E ^ 4 * f.U ^ 2 * f.V ^ 2 * (f.P 0) * (f.P 3) * (f.B 0) ^ 2 + (-20032) * f.E ^ 4 * f.U ^ 2 * f.V ^ 2 * (f.P 1) ^ 2 * (f.B 0) * (f.B 1) + (-7744) * f.E ^ 4 * f.U ^ 2 * f.V ^ 2 * (f.P 1) * (f.P 2) * (f.B 0) ^ 2)
@@ -213,12 +232,15 @@ def signedCoNg0u2_2 (d : Params R) (f : Frame R) : R :=
       + ((-1216) * f.E ^ 2 * f.U ^ 2 * f.V * (f.P 1) ^ 3 * (f.B 0) + (-528) * f.U ^ 2 * f.Z ^ 2 * (f.P 0) * (f.P 3) + 2064 * f.U ^ 2 * f.Z ^ 2 * (f.P 1) * (f.P 2) + (-3518) * f.U ^ 2 * f.Z * (f.P 0) ^ 2 * (f.P 3)
       + (-15560) * f.U ^ 2 * f.Z * (f.P 0) * (f.P 1) * (f.P 2) + (-3476) * f.U ^ 2 * f.Z * (f.P 1) ^ 3 + 880 * f.U ^ 2 * (f.P 0) ^ 3 * (f.P 3) + 17600 * f.U ^ 2 * (f.P 0) ^ 2 * (f.P 1) * (f.P 2))))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedCoNg0u2_3 (d : Params R) (f : Frame R) : R :=
     12896 * f.U ^ 2 * (f.P 0) * (f.P 1) ^ 3
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedCoNg0u2 (d : Params R) (f : Frame R) : R :=
     signedCoNg0u2_0 d f + signedCoNg0u2_1 d f + signedCoNg0u2_2 d f + signedCoNg0u2_3 d f
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedTopNg0u3 (d : Params R) (f : Frame R) : R :=
     (((((-29862) * f.E * f.U ^ 3 * f.Z ^ 2 * d.r * (f.P 0) * (f.T 2) + 29862 * f.E * f.U ^ 3 * f.Z ^ 2 * d.r * (f.P 2) * (f.T 0)
       + 32812 * f.E * f.U ^ 3 * f.Z * d.r * (f.P 0) ^ 2 * (f.T 2) + (-8248) * f.E * f.U ^ 3 * f.Z * d.r * (f.P 0) * (f.P 1) * (f.T 1) + (-49944) * f.E * f.U ^ 3 * f.Z * d.r * (f.P 0) * (f.P 2) * (f.T 0))
@@ -237,6 +259,7 @@ def signedTopNg0u3 (d : Params R) (f : Frame R) : R :=
       + ((-28864) * f.U ^ 3 * (f.P 0) ^ 2 * (f.P 2) * (f.T 0) ^ 2 + (-29696) * f.U ^ 3 * (f.P 0) * (f.P 1) ^ 2 * (f.T 0) ^ 2 + (-22336) * f.U ^ 3 * (f.P 0) * (f.T 0) ^ 3 * (f.T 2)
       + (-45888) * f.U ^ 3 * (f.P 0) * (f.T 0) ^ 2 * (f.T 1) ^ 2 + (-7744) * f.U ^ 3 * (f.P 1) * (f.T 0) ^ 3 * (f.T 1) + (-192) * f.U ^ 3 * (f.P 2) * (f.T 0) ^ 4))))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedFrontNg0u3_0 (d : Params R) (f : Frame R) : R :=
     (((17132 * f.I * f.E ^ 5 * f.U ^ 3 * f.Z * f.V ^ 2 * d.r * (f.B 0) ^ 2 * (f.B 2) + 31280 * f.I * f.E ^ 5 * f.U ^ 3 * f.Z * f.V ^ 2 * d.r * (f.B 0) * (f.B 1) ^ 2 + (-31996) * f.I * f.E ^ 5 * f.U ^ 3 * f.V ^ 2 * d.r * (f.P 0) * (f.B 0) ^ 2 * (f.B 2) + (-73632) * f.I * f.E ^ 5 * f.U ^ 3 * f.V ^ 2 * d.r * (f.P 0) * (f.B 0) * (f.B 1) ^ 2
       + (-26920) * f.I * f.E ^ 5 * f.U ^ 3 * f.V ^ 2 * d.r * (f.P 1) * (f.B 0) ^ 2 * (f.B 1) + (-2272) * f.I * f.E ^ 5 * f.U ^ 3 * f.V ^ 2 * d.r * (f.P 2) * (f.B 0) ^ 3 + (-34264) * f.I * f.E ^ 3 * f.U ^ 3 * f.Z * f.V * d.r * (f.P 0) * (f.B 0) * (f.B 2) + (-31280) * f.I * f.E ^ 3 * f.U ^ 3 * f.Z * f.V * d.r * (f.P 0) * (f.B 1) ^ 2)
@@ -247,6 +270,7 @@ def signedFrontNg0u3_0 (d : Params R) (f : Frame R) : R :=
       + ((-62624) * f.I * f.E * f.U ^ 3 * d.r * (f.P 0) * (f.P 1) ^ 2 * (f.B 0) + 6640 * f.E ^ 6 * f.U ^ 3 * f.Z * f.V ^ 3 * (f.B 0) ^ 3 * (f.B 2) + 2528 * f.E ^ 6 * f.U ^ 3 * f.Z * f.V ^ 3 * (f.B 0) ^ 2 * (f.B 1) ^ 2 + (-22336) * f.E ^ 6 * f.U ^ 3 * f.V ^ 3 * (f.P 0) * (f.B 0) ^ 3 * (f.B 2)
       + (-45888) * f.E ^ 6 * f.U ^ 3 * f.V ^ 3 * (f.P 0) * (f.B 0) ^ 2 * (f.B 1) ^ 2 + (-7744) * f.E ^ 6 * f.U ^ 3 * f.V ^ 3 * (f.P 1) * (f.B 0) ^ 3 * (f.B 1) + (-192) * f.E ^ 6 * f.U ^ 3 * f.V ^ 3 * (f.P 2) * (f.B 0) ^ 4 + (-19920) * f.E ^ 4 * f.U ^ 3 * f.Z * f.V ^ 2 * (f.P 0) * (f.B 0) ^ 2 * (f.B 2))))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedFrontNg0u3_1 (d : Params R) (f : Frame R) : R :=
     ((((-5056) * f.E ^ 4 * f.U ^ 3 * f.Z * f.V ^ 2 * (f.P 0) * (f.B 0) * (f.B 1) ^ 2 + (-5056) * f.E ^ 4 * f.U ^ 3 * f.Z * f.V ^ 2 * (f.P 1) * (f.B 0) ^ 2 * (f.B 1) + (-6640) * f.E ^ 4 * f.U ^ 3 * f.Z * f.V ^ 2 * (f.P 2) * (f.B 0) ^ 3 + 67008 * f.E ^ 4 * f.U ^ 3 * f.V ^ 2 * (f.P 0) ^ 2 * (f.B 0) ^ 2 * (f.B 2)
       + 91776 * f.E ^ 4 * f.U ^ 3 * f.V ^ 2 * (f.P 0) ^ 2 * (f.B 0) * (f.B 1) ^ 2 + 115008 * f.E ^ 4 * f.U ^ 3 * f.V ^ 2 * (f.P 0) * (f.P 1) * (f.B 0) ^ 2 * (f.B 1) + 23104 * f.E ^ 4 * f.U ^ 3 * f.V ^ 2 * (f.P 0) * (f.P 2) * (f.B 0) ^ 3 + 7744 * f.E ^ 4 * f.U ^ 3 * f.V ^ 2 * (f.P 1) ^ 2 * (f.B 0) ^ 3)
@@ -257,10 +281,12 @@ def signedFrontNg0u3_1 (d : Params R) (f : Frame R) : R :=
       + ((-3006) * f.U ^ 3 * f.Z ^ 3 * (f.P 0) * (f.B 2) + (-1692) * f.U ^ 3 * f.Z ^ 3 * (f.P 1) * (f.B 1) + (-3006) * f.U ^ 3 * f.Z ^ 3 * (f.P 2) * (f.B 0) + (-6044) * f.U ^ 3 * f.Z ^ 2 * (f.P 0) ^ 2 * (f.B 2)
       + (-9264) * f.U ^ 3 * f.Z ^ 2 * (f.P 0) * (f.P 1) * (f.B 1) + (-3956) * f.U ^ 3 * f.Z ^ 2 * (f.P 0) * (f.P 2) * (f.B 0) + (-9368) * f.U ^ 3 * f.Z ^ 2 * (f.P 1) ^ 2 * (f.B 0) + (-1576) * f.U ^ 3 * f.Z * (f.P 0) ^ 3 * (f.B 2))))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedFrontNg0u3_2 (d : Params R) (f : Frame R) : R :=
     (12688 * f.U ^ 3 * f.Z * (f.P 0) ^ 2 * (f.P 1) * (f.B 1) + 1312 * f.U ^ 3 * f.Z * (f.P 0) ^ 2 * (f.P 2) * (f.B 0) + 22208 * f.U ^ 3 * f.Z * (f.P 0) * (f.P 1) ^ 2 * (f.B 0)
       + 28672 * f.U ^ 3 * (f.P 0) ^ 4 * (f.B 2) + 67584 * f.U ^ 3 * (f.P 0) ^ 3 * (f.P 1) * (f.B 1) + 16384 * f.U ^ 3 * (f.P 0) ^ 3 * (f.P 2) * (f.B 0) + 25600 * f.U ^ 3 * (f.P 0) ^ 2 * (f.P 1) ^ 2 * (f.B 0))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedFrontNg0u3 (d : Params R) (f : Frame R) : R :=
     signedFrontNg0u3_0 d f + signedFrontNg0u3_1 d f + signedFrontNg0u3_2 d f
 
@@ -270,6 +296,7 @@ theorem map_signedFrontNg0u3 (φ : R →+* S) (d : Params R) (f : Frame R) :
   simp only [signedFrontNg0u3, signedFrontNg0u3_0, signedFrontNg0u3_1, signedFrontNg0u3_2, Frame.map,
     Params.map, map_add, map_sub, map_mul, map_div₀, map_neg, map_pow, map_ofNat, map_one, map_zero]
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedCoNg0u3_0 (d : Params R) (f : Frame R) : R :=
     (((6640 * f.I ^ 2 * f.E ^ 8 * f.U ^ 3 * f.Z * f.V ^ 4 * (f.B 0) ^ 3 * (f.B 2) + 2528 * f.I ^ 2 * f.E ^ 8 * f.U ^ 3 * f.Z * f.V ^ 4 * (f.B 0) ^ 2 * (f.B 1) ^ 2 + (-22336) * f.I ^ 2 * f.E ^ 8 * f.U ^ 3 * f.V ^ 4 * (f.P 0) * (f.B 0) ^ 3 * (f.B 2) + (-45888) * f.I ^ 2 * f.E ^ 8 * f.U ^ 3 * f.V ^ 4 * (f.P 0) * (f.B 0) ^ 2 * (f.B 1) ^ 2
       + (-7744) * f.I ^ 2 * f.E ^ 8 * f.U ^ 3 * f.V ^ 4 * (f.P 1) * (f.B 0) ^ 3 * (f.B 1) + (-192) * f.I ^ 2 * f.E ^ 8 * f.U ^ 3 * f.V ^ 4 * (f.P 2) * (f.B 0) ^ 4 + (-19920) * f.I ^ 2 * f.E ^ 6 * f.U ^ 3 * f.Z * f.V ^ 3 * (f.P 0) * (f.B 0) ^ 2 * (f.B 2) + (-5056) * f.I ^ 2 * f.E ^ 6 * f.U ^ 3 * f.Z * f.V ^ 3 * (f.P 0) * (f.B 0) * (f.B 1) ^ 2)
@@ -280,6 +307,7 @@ def signedCoNg0u3_0 (d : Params R) (f : Frame R) : R :=
       + ((-69120) * f.I ^ 2 * f.E ^ 4 * f.U ^ 3 * f.V ^ 2 * (f.P 0) * (f.P 1) ^ 2 * (f.B 0) ^ 2 + (-6640) * f.I ^ 2 * f.E ^ 2 * f.U ^ 3 * f.Z * f.V * (f.P 0) ^ 3 * (f.B 2) + (-5056) * f.I ^ 2 * f.E ^ 2 * f.U ^ 3 * f.Z * f.V * (f.P 0) ^ 2 * (f.P 1) * (f.B 1) + (-19920) * f.I ^ 2 * f.E ^ 2 * f.U ^ 3 * f.Z * f.V * (f.P 0) ^ 2 * (f.P 2) * (f.B 0)
       + (-5056) * f.I ^ 2 * f.E ^ 2 * f.U ^ 3 * f.Z * f.V * (f.P 0) * (f.P 1) ^ 2 * (f.B 0) + 22336 * f.I ^ 2 * f.E ^ 2 * f.U ^ 3 * f.V * (f.P 0) ^ 4 * (f.B 2) + 99520 * f.I ^ 2 * f.E ^ 2 * f.U ^ 3 * f.V * (f.P 0) ^ 3 * (f.P 1) * (f.B 1) + 67776 * f.I ^ 2 * f.E ^ 2 * f.U ^ 3 * f.V * (f.P 0) ^ 3 * (f.P 2) * (f.B 0))))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedCoNg0u3_1 (d : Params R) (f : Frame R) : R :=
     (((115008 * f.I ^ 2 * f.E ^ 2 * f.U ^ 3 * f.V * (f.P 0) ^ 2 * (f.P 1) ^ 2 * (f.B 0) + 6640 * f.I ^ 2 * f.U ^ 3 * f.Z * (f.P 0) ^ 3 * (f.P 2) + 2528 * f.I ^ 2 * f.U ^ 3 * f.Z * (f.P 0) ^ 2 * (f.P 1) ^ 2 + (-22528) * f.I ^ 2 * f.U ^ 3 * (f.P 0) ^ 4 * (f.P 2)
       + (-53632) * f.I ^ 2 * f.U ^ 3 * (f.P 0) ^ 3 * (f.P 1) ^ 2 + (-17132) * f.I * f.E ^ 7 * f.U ^ 3 * f.Z * f.V ^ 3 * d.r * (f.B 0) ^ 2 * (f.B 2) + (-31280) * f.I * f.E ^ 7 * f.U ^ 3 * f.Z * f.V ^ 3 * d.r * (f.B 0) * (f.B 1) ^ 2 + 31996 * f.I * f.E ^ 7 * f.U ^ 3 * f.V ^ 3 * d.r * (f.P 0) * (f.B 0) ^ 2 * (f.B 2))
@@ -290,6 +318,7 @@ def signedCoNg0u3_1 (d : Params R) (f : Frame R) : R :=
       + (31996 * f.I * f.E ^ 3 * f.U ^ 3 * f.V * d.r * (f.P 0) ^ 3 * (f.B 2) + 174184 * f.I * f.E ^ 3 * f.U ^ 3 * f.V * d.r * (f.P 0) ^ 2 * (f.P 1) * (f.B 1) + 70808 * f.I * f.E ^ 3 * f.U ^ 3 * f.V * d.r * (f.P 0) ^ 2 * (f.P 2) * (f.B 0) + 127472 * f.I * f.E ^ 3 * f.U ^ 3 * f.V * d.r * (f.P 0) * (f.P 1) ^ 2 * (f.B 0)
       + 17132 * f.I * f.E * f.U ^ 3 * f.Z * d.r * (f.P 0) ^ 2 * (f.P 2) + 31280 * f.I * f.E * f.U ^ 3 * f.Z * d.r * (f.P 0) * (f.P 1) ^ 2 + (-34268) * f.I * f.E * f.U ^ 3 * d.r * (f.P 0) ^ 3 * (f.P 2) + (-100552) * f.I * f.E * f.U ^ 3 * d.r * (f.P 0) ^ 2 * (f.P 1) ^ 2)))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedCoNg0u3_2 (d : Params R) (f : Frame R) : R :=
     ((((-6640) * f.E ^ 8 * f.U ^ 3 * f.Z * f.V ^ 4 * (f.B 0) ^ 3 * (f.B 2) + (-2528) * f.E ^ 8 * f.U ^ 3 * f.Z * f.V ^ 4 * (f.B 0) ^ 2 * (f.B 1) ^ 2 + 22336 * f.E ^ 8 * f.U ^ 3 * f.V ^ 4 * (f.P 0) * (f.B 0) ^ 3 * (f.B 2) + 45888 * f.E ^ 8 * f.U ^ 3 * f.V ^ 4 * (f.P 0) * (f.B 0) ^ 2 * (f.B 1) ^ 2
       + 7744 * f.E ^ 8 * f.U ^ 3 * f.V ^ 4 * (f.P 1) * (f.B 0) ^ 3 * (f.B 1) + 192 * f.E ^ 8 * f.U ^ 3 * f.V ^ 4 * (f.P 2) * (f.B 0) ^ 4 + 19920 * f.E ^ 6 * f.U ^ 3 * f.Z * f.V ^ 3 * (f.P 0) * (f.B 0) ^ 2 * (f.B 2) + 5056 * f.E ^ 6 * f.U ^ 3 * f.Z * f.V ^ 3 * (f.P 0) * (f.B 0) * (f.B 1) ^ 2)
@@ -300,6 +329,7 @@ def signedCoNg0u3_2 (d : Params R) (f : Frame R) : R :=
       + ((-11836) * f.E ^ 4 * f.U ^ 3 * f.Z * f.V ^ 2 * (f.P 0) * (f.P 2) * (f.B 0) ^ 2 + 8112 * f.E ^ 4 * f.U ^ 3 * f.Z * f.V ^ 2 * (f.P 1) ^ 2 * (f.B 0) ^ 2 + 73344 * f.E ^ 4 * f.U ^ 3 * f.V ^ 2 * (f.P 0) ^ 3 * (f.B 0) * (f.B 2) + 44928 * f.E ^ 4 * f.U ^ 3 * f.V ^ 2 * (f.P 0) ^ 3 * (f.B 1) ^ 2
       + 176768 * f.E ^ 4 * f.U ^ 3 * f.V ^ 2 * (f.P 0) ^ 2 * (f.P 1) * (f.B 0) * (f.B 1) + 39296 * f.E ^ 4 * f.U ^ 3 * f.V ^ 2 * (f.P 0) ^ 2 * (f.P 2) * (f.B 0) ^ 2 + 39424 * f.E ^ 4 * f.U ^ 3 * f.V ^ 2 * (f.P 0) * (f.P 1) ^ 2 * (f.B 0) ^ 2 + 3006 * f.E ^ 2 * f.U ^ 3 * f.Z ^ 3 * f.V * (f.P 0) * (f.B 2))))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedCoNg0u3_3 (d : Params R) (f : Frame R) : R :=
     (((1692 * f.E ^ 2 * f.U ^ 3 * f.Z ^ 3 * f.V * (f.P 1) * (f.B 1) + 3006 * f.E ^ 2 * f.U ^ 3 * f.Z ^ 3 * f.V * (f.P 2) * (f.B 0)
       + 6044 * f.E ^ 2 * f.U ^ 3 * f.Z ^ 2 * f.V * (f.P 0) ^ 2 * (f.B 2) + 9264 * f.E ^ 2 * f.U ^ 3 * f.Z ^ 2 * f.V * (f.P 0) * (f.P 1) * (f.B 1) + 3956 * f.E ^ 2 * f.U ^ 3 * f.Z ^ 2 * f.V * (f.P 0) * (f.P 2) * (f.B 0))
@@ -310,9 +340,11 @@ def signedCoNg0u3_3 (d : Params R) (f : Frame R) : R :=
       + ((-846) * f.U ^ 3 * f.Z ^ 3 * (f.P 1) ^ 2 + (-5000) * f.U ^ 3 * f.Z ^ 2 * (f.P 0) ^ 2 * (f.P 2) + (-9316) * f.U ^ 3 * f.Z ^ 2 * (f.P 0) * (f.P 1) ^ 2
       + 6508 * f.U ^ 3 * f.Z * (f.P 0) ^ 3 * (f.P 2) + 19976 * f.U ^ 3 * f.Z * (f.P 0) ^ 2 * (f.P 1) ^ 2 + (-7040) * f.U ^ 3 * (f.P 0) ^ 3 * (f.P 1) ^ 2)))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedCoNg0u3 (d : Params R) (f : Frame R) : R :=
     signedCoNg0u3_0 d f + signedCoNg0u3_1 d f + signedCoNg0u3_2 d f + signedCoNg0u3_3 d f
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedTopNg0u4 (d : Params R) (f : Frame R) : R :=
     ((((-59808) * f.E * f.U ^ 4 * f.Z ^ 3 * d.r * (f.P 0) * (f.T 1) + 59808 * f.E * f.U ^ 4 * f.Z ^ 3 * d.r * (f.P 1) * (f.T 0) + 50402 * f.E * f.U ^ 4 * f.Z ^ 2 * d.r * (f.P 0) ^ 2 * (f.T 1) + (-58876) * f.E * f.U ^ 4 * f.Z ^ 2 * d.r * (f.P 0) * (f.P 1) * (f.T 0)
       + (-8474) * f.E * f.U ^ 4 * f.Z ^ 2 * d.r * (f.T 0) ^ 2 * (f.T 1) + (-2512) * f.E * f.U ^ 4 * f.Z * d.r * (f.P 0) ^ 3 * (f.T 1) + 116232 * f.E * f.U ^ 4 * f.Z * d.r * (f.P 0) ^ 2 * (f.P 1) * (f.T 0) + 87648 * f.E * f.U ^ 4 * f.Z * d.r * (f.P 0) * (f.T 0) ^ 2 * (f.T 1))
@@ -324,6 +356,7 @@ def signedTopNg0u4 (d : Params R) (f : Frame R) : R :=
       + ((-9216) * f.U ^ 4 * (f.P 0) ^ 5 * (f.P 1) + 2304 * f.U ^ 4 * (f.P 0) ^ 4 * (f.T 0) * (f.T 1)
       + 29184 * f.U ^ 4 * (f.P 0) ^ 3 * (f.P 1) * (f.T 0) ^ 2 + 38400 * f.U ^ 4 * (f.P 0) ^ 2 * (f.T 0) ^ 3 * (f.T 1) + 2304 * f.U ^ 4 * (f.P 0) * (f.P 1) * (f.T 0) ^ 4))))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedFrontNg0u4_0 (d : Params R) (f : Frame R) : R :=
     ((((-32720) * f.I * f.E ^ 9 * f.U ^ 4 * f.V ^ 4 * d.r * (f.B 0) ^ 4 * (f.B 1) + 130880 * f.I * f.E ^ 7 * f.U ^ 4 * f.V ^ 3 * d.r * (f.P 0) * (f.B 0) ^ 3 * (f.B 1) + 32720 * f.I * f.E ^ 7 * f.U ^ 4 * f.V ^ 3 * d.r * (f.P 1) * (f.B 0) ^ 4 + 8474 * f.I * f.E ^ 5 * f.U ^ 4 * f.Z ^ 2 * f.V ^ 2 * d.r * (f.B 0) ^ 2 * (f.B 1)
       + (-87648) * f.I * f.E ^ 5 * f.U ^ 4 * f.Z * f.V ^ 2 * d.r * (f.P 0) * (f.B 0) ^ 2 * (f.B 1) + (-26072) * f.I * f.E ^ 5 * f.U ^ 4 * f.Z * f.V ^ 2 * d.r * (f.P 1) * (f.B 0) ^ 3 + (-49872) * f.I * f.E ^ 5 * f.U ^ 4 * f.V ^ 2 * d.r * (f.P 0) ^ 2 * (f.B 0) ^ 2 * (f.B 1) + (-65216) * f.I * f.E ^ 5 * f.U ^ 4 * f.V ^ 2 * d.r * (f.P 0) * (f.P 1) * (f.B 0) ^ 3)
@@ -334,6 +367,7 @@ def signedFrontNg0u4_0 (d : Params R) (f : Frame R) : R :=
       + ((-2128) * f.E ^ 6 * f.U ^ 4 * f.Z * f.V ^ 3 * (f.P 1) * (f.B 0) ^ 4 + 38400 * f.E ^ 6 * f.U ^ 4 * f.V ^ 3 * (f.P 0) ^ 2 * (f.B 0) ^ 3 * (f.B 1) + 2304 * f.E ^ 6 * f.U ^ 4 * f.V ^ 3 * (f.P 0) * (f.P 1) * (f.B 0) ^ 4 + 51648 * f.E ^ 4 * f.U ^ 4 * f.Z ^ 2 * f.V ^ 2 * (f.P 0) * (f.B 0) ^ 2 * (f.B 1)
       + 17216 * f.E ^ 4 * f.U ^ 4 * f.Z ^ 2 * f.V ^ 2 * (f.P 1) * (f.B 0) ^ 3 + 36096 * f.E ^ 4 * f.U ^ 4 * f.Z * f.V ^ 2 * (f.P 0) ^ 2 * (f.B 0) ^ 2 * (f.B 1) + 20544 * f.E ^ 4 * f.U ^ 4 * f.Z * f.V ^ 2 * (f.P 0) * (f.P 1) * (f.B 0) ^ 3 + (-115200) * f.E ^ 4 * f.U ^ 4 * f.V ^ 2 * (f.P 0) ^ 3 * (f.B 0) ^ 2 * (f.B 1))))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedFrontNg0u4_1 (d : Params R) (f : Frame R) : R :=
     ((((-47616) * f.E ^ 4 * f.U ^ 4 * f.V ^ 2 * (f.P 0) ^ 2 * (f.P 1) * (f.B 0) ^ 3 + 4986 * f.E ^ 2 * f.U ^ 4 * f.Z ^ 4 * f.V * (f.B 0) * (f.B 1)
       + 7268 * f.E ^ 2 * f.U ^ 4 * f.Z ^ 3 * f.V * (f.P 0) * (f.B 0) * (f.B 1) + 2118 * f.E ^ 2 * f.U ^ 4 * f.Z ^ 3 * f.V * (f.P 1) * (f.B 0) ^ 2 + (-58120) * f.E ^ 2 * f.U ^ 4 * f.Z ^ 2 * f.V * (f.P 0) ^ 2 * (f.B 0) * (f.B 1))
@@ -344,6 +378,7 @@ def signedFrontNg0u4_1 (d : Params R) (f : Frame R) : R :=
       + (36480 * f.U ^ 4 * f.Z ^ 2 * (f.P 0) ^ 2 * (f.P 1) * (f.B 0) + 14464 * f.U ^ 4 * f.Z * (f.P 0) ^ 4 * (f.B 1)
       + 6912 * f.U ^ 4 * f.Z * (f.P 0) ^ 3 * (f.P 1) * (f.B 0) + (-36096) * f.U ^ 4 * (f.P 0) ^ 5 * (f.B 1) + (-63744) * f.U ^ 4 * (f.P 0) ^ 4 * (f.P 1) * (f.B 0))))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedFrontNg0u4 (d : Params R) (f : Frame R) : R :=
     signedFrontNg0u4_0 d f + signedFrontNg0u4_1 d f
 
@@ -353,6 +388,7 @@ theorem map_signedFrontNg0u4 (φ : R →+* S) (d : Params R) (f : Frame R) :
   simp only [signedFrontNg0u4, signedFrontNg0u4_0, signedFrontNg0u4_1, Frame.map, Params.map, map_add,
     map_sub, map_mul, map_div₀, map_neg, map_pow, map_ofNat, map_one, map_zero]
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedCoNg0u4_0 (d : Params R) (f : Frame R) : R :=
     ((((-32720) * f.I ^ 3 * f.E ^ 11 * f.U ^ 4 * f.V ^ 5 * d.r * (f.B 0) ^ 4 * (f.B 1) + 130880 * f.I ^ 3 * f.E ^ 9 * f.U ^ 4 * f.V ^ 4 * d.r * (f.P 0) * (f.B 0) ^ 3 * (f.B 1) + 32720 * f.I ^ 3 * f.E ^ 9 * f.U ^ 4 * f.V ^ 4 * d.r * (f.P 1) * (f.B 0) ^ 4 + (-196320) * f.I ^ 3 * f.E ^ 7 * f.U ^ 4 * f.V ^ 3 * d.r * (f.P 0) ^ 2 * (f.B 0) ^ 2 * (f.B 1)
       + (-130880) * f.I ^ 3 * f.E ^ 7 * f.U ^ 4 * f.V ^ 3 * d.r * (f.P 0) * (f.P 1) * (f.B 0) ^ 3 + 130880 * f.I ^ 3 * f.E ^ 5 * f.U ^ 4 * f.V ^ 2 * d.r * (f.P 0) ^ 3 * (f.B 0) * (f.B 1) + 196320 * f.I ^ 3 * f.E ^ 5 * f.U ^ 4 * f.V ^ 2 * d.r * (f.P 0) ^ 2 * (f.P 1) * (f.B 0) ^ 2 + (-32720) * f.I ^ 3 * f.E ^ 3 * f.U ^ 4 * f.V * d.r * (f.P 0) ^ 4 * (f.B 1))
@@ -363,6 +399,7 @@ def signedCoNg0u4_0 (d : Params R) (f : Frame R) : R :=
       + ((-48864) * f.I ^ 2 * f.E ^ 4 * f.U ^ 4 * f.Z * f.V ^ 2 * (f.P 0) ^ 2 * (f.P 1) * (f.B 0) ^ 2 + 115200 * f.I ^ 2 * f.E ^ 4 * f.U ^ 4 * f.V ^ 2 * (f.P 0) ^ 4 * (f.B 0) * (f.B 1) + 129024 * f.I ^ 2 * f.E ^ 4 * f.U ^ 4 * f.V ^ 2 * (f.P 0) ^ 3 * (f.P 1) * (f.B 0) ^ 2 + 17216 * f.I ^ 2 * f.E ^ 2 * f.U ^ 4 * f.Z ^ 2 * f.V * (f.P 0) ^ 3 * (f.B 1)
       + 51648 * f.I ^ 2 * f.E ^ 2 * f.U ^ 4 * f.Z ^ 2 * f.V * (f.P 0) ^ 2 * (f.P 1) * (f.B 0) + 12032 * f.I ^ 2 * f.E ^ 2 * f.U ^ 4 * f.Z * f.V * (f.P 0) ^ 4 * (f.B 1) + 44608 * f.I ^ 2 * f.E ^ 2 * f.U ^ 4 * f.Z * f.V * (f.P 0) ^ 3 * (f.P 1) * (f.B 0) + (-38400) * f.I ^ 2 * f.E ^ 2 * f.U ^ 4 * f.V * (f.P 0) ^ 5 * (f.B 1))))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedCoNg0u4_1 (d : Params R) (f : Frame R) : R :=
     ((((-124416) * f.I ^ 2 * f.E ^ 2 * f.U ^ 4 * f.V * (f.P 0) ^ 4 * (f.P 1) * (f.B 0) + (-17216) * f.I ^ 2 * f.U ^ 4 * f.Z ^ 2 * (f.P 0) ^ 3 * (f.P 1) + (-14160) * f.I ^ 2 * f.U ^ 4 * f.Z * (f.P 0) ^ 4 * (f.P 1) + 40704 * f.I ^ 2 * f.U ^ 4 * (f.P 0) ^ 5 * (f.P 1)
       + 32720 * f.I * f.E ^ 11 * f.U ^ 4 * f.V ^ 5 * d.r * (f.B 0) ^ 4 * (f.B 1) + (-130880) * f.I * f.E ^ 9 * f.U ^ 4 * f.V ^ 4 * d.r * (f.P 0) * (f.B 0) ^ 3 * (f.B 1) + (-32720) * f.I * f.E ^ 9 * f.U ^ 4 * f.V ^ 4 * d.r * (f.P 1) * (f.B 0) ^ 4 + (-8474) * f.I * f.E ^ 7 * f.U ^ 4 * f.Z ^ 2 * f.V ^ 3 * d.r * (f.B 0) ^ 2 * (f.B 1))
@@ -373,6 +410,7 @@ def signedCoNg0u4_1 (d : Params R) (f : Frame R) : R :=
       + (8474 * f.I * f.E * f.U ^ 4 * f.Z ^ 2 * d.r * (f.P 0) ^ 2 * (f.P 1) + (-113720) * f.I * f.E * f.U ^ 4 * f.Z * d.r * (f.P 0) ^ 3 * (f.P 1) + 179392 * f.I * f.E * f.U ^ 4 * d.r * (f.P 0) ^ 4 * (f.P 1) + 17216 * f.E ^ 8 * f.U ^ 4 * f.Z ^ 2 * f.V ^ 4 * (f.B 0) ^ 3 * (f.B 1)
       + 12032 * f.E ^ 8 * f.U ^ 4 * f.Z * f.V ^ 4 * (f.P 0) * (f.B 0) ^ 3 * (f.B 1) + 2128 * f.E ^ 8 * f.U ^ 4 * f.Z * f.V ^ 4 * (f.P 1) * (f.B 0) ^ 4 + (-38400) * f.E ^ 8 * f.U ^ 4 * f.V ^ 4 * (f.P 0) ^ 2 * (f.B 0) ^ 3 * (f.B 1) + (-2304) * f.E ^ 8 * f.U ^ 4 * f.V ^ 4 * (f.P 0) * (f.P 1) * (f.B 0) ^ 4)))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedCoNg0u4_2 (d : Params R) (f : Frame R) : R :=
     ((((-51648) * f.E ^ 6 * f.U ^ 4 * f.Z ^ 2 * f.V ^ 3 * (f.P 0) * (f.B 0) ^ 2 * (f.B 1) + (-17216) * f.E ^ 6 * f.U ^ 4 * f.Z ^ 2 * f.V ^ 3 * (f.P 1) * (f.B 0) ^ 3 + (-36096) * f.E ^ 6 * f.U ^ 4 * f.Z * f.V ^ 3 * (f.P 0) ^ 2 * (f.B 0) ^ 2 * (f.B 1)
       + (-20544) * f.E ^ 6 * f.U ^ 4 * f.Z * f.V ^ 3 * (f.P 0) * (f.P 1) * (f.B 0) ^ 3 + 115200 * f.E ^ 6 * f.U ^ 4 * f.V ^ 3 * (f.P 0) ^ 3 * (f.B 0) ^ 2 * (f.B 1) + 47616 * f.E ^ 6 * f.U ^ 4 * f.V ^ 3 * (f.P 0) ^ 2 * (f.P 1) * (f.B 0) ^ 3 + (-4986) * f.E ^ 4 * f.U ^ 4 * f.Z ^ 4 * f.V ^ 2 * (f.B 0) * (f.B 1))
@@ -383,9 +421,11 @@ def signedCoNg0u4_2 (d : Params R) (f : Frame R) : R :=
       + ((-6912) * f.E ^ 2 * f.U ^ 4 * f.Z * f.V * (f.P 0) ^ 3 * (f.P 1) * (f.B 0) + 36096 * f.E ^ 2 * f.U ^ 4 * f.V * (f.P 0) ^ 5 * (f.B 1) + 63744 * f.E ^ 2 * f.U ^ 4 * f.V * (f.P 0) ^ 4 * (f.P 1) * (f.B 0) + (-4986) * f.U ^ 4 * f.Z ^ 4 * (f.P 0) * (f.P 1)
       + (-9386) * f.U ^ 4 * f.Z ^ 3 * (f.P 0) ^ 2 * (f.P 1) + 12868 * f.U ^ 4 * f.Z ^ 2 * (f.P 0) ^ 3 * (f.P 1) + (-3472) * f.U ^ 4 * f.Z * (f.P 0) ^ 4 * (f.P 1) + (-9216) * f.U ^ 4 * (f.P 0) ^ 5 * (f.P 1))))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedCoNg0u4 (d : Params R) (f : Frame R) : R :=
     signedCoNg0u4_0 d f + signedCoNg0u4_1 d f + signedCoNg0u4_2 d f
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedTopNg0u5 (d : Params R) (f : Frame R) : R :=
     ((((-216) * f.E * f.U ^ 5 * f.Z ^ 3 * d.r * (f.P 0) ^ 2 * (f.T 0) + (-216) * f.E * f.U ^ 5 * f.Z ^ 3 * d.r * (f.T 0) ^ 3
       + 23632 * f.E * f.U ^ 5 * f.Z ^ 2 * d.r * (f.P 0) ^ 3 * (f.T 0) + 23632 * f.E * f.U ^ 5 * f.Z ^ 2 * d.r * (f.P 0) * (f.T 0) ^ 3 + (-81216) * f.E * f.U ^ 5 * f.Z * d.r * (f.P 0) ^ 4 * (f.T 0))
@@ -396,6 +436,7 @@ def signedTopNg0u5 (d : Params R) (f : Frame R) : R :=
       + ((-2672) * f.U ^ 5 * f.Z ^ 2 * (f.P 0) * (f.T 0) ^ 4 + (-1728) * f.U ^ 5 * f.Z * (f.P 0) ^ 6 + 8640 * f.U ^ 5 * f.Z * (f.P 0) ^ 4 * (f.T 0) ^ 2
       + 10368 * f.U ^ 5 * f.Z * (f.P 0) ^ 2 * (f.T 0) ^ 4 + 3072 * f.U ^ 5 * (f.P 0) ^ 7 + (-3072) * f.U ^ 5 * (f.P 0) ^ 3 * (f.T 0) ^ 4)))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedFrontNg0u5 (d : Params R) (f : Frame R) : R :=
     ((((-31200) * f.I * f.E ^ 9 * f.U ^ 5 * f.Z * f.V ^ 4 * d.r * (f.B 0) ^ 5 + 33664 * f.I * f.E ^ 9 * f.U ^ 5 * f.V ^ 4 * d.r * (f.P 0) * (f.B 0) ^ 5 + 156000 * f.I * f.E ^ 7 * f.U ^ 5 * f.Z * f.V ^ 3 * d.r * (f.P 0) * (f.B 0) ^ 4 + (-168320) * f.I * f.E ^ 7 * f.U ^ 5 * f.V ^ 3 * d.r * (f.P 0) ^ 2 * (f.B 0) ^ 4
       + 216 * f.I * f.E ^ 5 * f.U ^ 5 * f.Z ^ 3 * f.V ^ 2 * d.r * (f.B 0) ^ 3 + (-23632) * f.I * f.E ^ 5 * f.U ^ 5 * f.Z ^ 2 * f.V ^ 2 * d.r * (f.P 0) * (f.B 0) ^ 3 + (-199584) * f.I * f.E ^ 5 * f.U ^ 5 * f.Z * f.V ^ 2 * d.r * (f.P 0) ^ 2 * (f.B 0) ^ 3 + 250176 * f.I * f.E ^ 5 * f.U ^ 5 * f.V ^ 2 * d.r * (f.P 0) ^ 3 * (f.B 0) ^ 3)
@@ -414,6 +455,7 @@ theorem map_signedFrontNg0u5 (φ : R →+* S) (d : Params R) (f : Frame R) :
   simp only [signedFrontNg0u5, Frame.map, Params.map, map_add, map_sub, map_mul, map_div₀, map_neg,
     map_pow, map_ofNat, map_one, map_zero]
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedCoNg0u5_0 (d : Params R) (f : Frame R) : R :=
     ((((-31200) * f.I ^ 3 * f.E ^ 11 * f.U ^ 5 * f.Z * f.V ^ 5 * d.r * (f.B 0) ^ 5 + 33664 * f.I ^ 3 * f.E ^ 11 * f.U ^ 5 * f.V ^ 5 * d.r * (f.P 0) * (f.B 0) ^ 5 + 156000 * f.I ^ 3 * f.E ^ 9 * f.U ^ 5 * f.Z * f.V ^ 4 * d.r * (f.P 0) * (f.B 0) ^ 4 + (-168320) * f.I ^ 3 * f.E ^ 9 * f.U ^ 5 * f.V ^ 4 * d.r * (f.P 0) ^ 2 * (f.B 0) ^ 4
       + (-312000) * f.I ^ 3 * f.E ^ 7 * f.U ^ 5 * f.Z * f.V ^ 3 * d.r * (f.P 0) ^ 2 * (f.B 0) ^ 3 + 336640 * f.I ^ 3 * f.E ^ 7 * f.U ^ 5 * f.V ^ 3 * d.r * (f.P 0) ^ 3 * (f.B 0) ^ 3 + 312000 * f.I ^ 3 * f.E ^ 5 * f.U ^ 5 * f.Z * f.V ^ 2 * d.r * (f.P 0) ^ 3 * (f.B 0) ^ 2 + (-336640) * f.I ^ 3 * f.E ^ 5 * f.U ^ 5 * f.V ^ 2 * d.r * (f.P 0) ^ 4 * (f.B 0) ^ 2)
@@ -424,6 +466,7 @@ def signedCoNg0u5_0 (d : Params R) (f : Frame R) : R :=
       + (17472 * f.I ^ 2 * f.E ^ 2 * f.U ^ 5 * f.Z ^ 3 * f.V * (f.P 0) ^ 3 * (f.B 0) + 10688 * f.I ^ 2 * f.E ^ 2 * f.U ^ 5 * f.Z ^ 2 * f.V * (f.P 0) ^ 4 * (f.B 0) + (-41472) * f.I ^ 2 * f.E ^ 2 * f.U ^ 5 * f.Z * f.V * (f.P 0) ^ 5 * (f.B 0) + 12288 * f.I ^ 2 * f.E ^ 2 * f.U ^ 5 * f.V * (f.P 0) ^ 6 * (f.B 0)
       + (-4368) * f.I ^ 2 * f.U ^ 5 * f.Z ^ 3 * (f.P 0) ^ 4 + (-2672) * f.I ^ 2 * f.U ^ 5 * f.Z ^ 2 * (f.P 0) ^ 5 + 10368 * f.I ^ 2 * f.U ^ 5 * f.Z * (f.P 0) ^ 6 + (-3072) * f.I ^ 2 * f.U ^ 5 * (f.P 0) ^ 7)))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedCoNg0u5_1 (d : Params R) (f : Frame R) : R :=
     (((31200 * f.I * f.E ^ 11 * f.U ^ 5 * f.Z * f.V ^ 5 * d.r * (f.B 0) ^ 5 + (-33664) * f.I * f.E ^ 11 * f.U ^ 5 * f.V ^ 5 * d.r * (f.P 0) * (f.B 0) ^ 5 + (-156000) * f.I * f.E ^ 9 * f.U ^ 5 * f.Z * f.V ^ 4 * d.r * (f.P 0) * (f.B 0) ^ 4 + 168320 * f.I * f.E ^ 9 * f.U ^ 5 * f.V ^ 4 * d.r * (f.P 0) ^ 2 * (f.B 0) ^ 4
       + (-216) * f.I * f.E ^ 7 * f.U ^ 5 * f.Z ^ 3 * f.V ^ 3 * d.r * (f.B 0) ^ 3 + 23632 * f.I * f.E ^ 7 * f.U ^ 5 * f.Z ^ 2 * f.V ^ 3 * d.r * (f.P 0) * (f.B 0) ^ 3 + 199584 * f.I * f.E ^ 7 * f.U ^ 5 * f.Z * f.V ^ 3 * d.r * (f.P 0) ^ 2 * (f.B 0) ^ 3 + (-250176) * f.I * f.E ^ 7 * f.U ^ 5 * f.V ^ 3 * d.r * (f.P 0) ^ 3 * (f.B 0) ^ 3)
@@ -434,12 +477,14 @@ def signedCoNg0u5_1 (d : Params R) (f : Frame R) : R :=
       + ((-17472) * f.E ^ 6 * f.U ^ 5 * f.Z ^ 3 * f.V ^ 3 * (f.P 0) * (f.B 0) ^ 3 + (-10688) * f.E ^ 6 * f.U ^ 5 * f.Z ^ 2 * f.V ^ 3 * (f.P 0) ^ 2 * (f.B 0) ^ 3 + 41472 * f.E ^ 6 * f.U ^ 5 * f.Z * f.V ^ 3 * (f.P 0) ^ 3 * (f.B 0) ^ 3 + (-12288) * f.E ^ 6 * f.U ^ 5 * f.V ^ 3 * (f.P 0) ^ 4 * (f.B 0) ^ 3
       + (-4986) * f.E ^ 4 * f.U ^ 5 * f.Z ^ 4 * f.V ^ 2 * (f.P 0) * (f.B 0) ^ 2 + 25912 * f.E ^ 4 * f.U ^ 5 * f.Z ^ 3 * f.V ^ 2 * (f.P 0) ^ 2 * (f.B 0) ^ 2 + 12224 * f.E ^ 4 * f.U ^ 5 * f.Z ^ 2 * f.V ^ 2 * (f.P 0) ^ 3 * (f.B 0) ^ 2 + (-53568) * f.E ^ 4 * f.U ^ 5 * f.Z * f.V ^ 2 * (f.P 0) ^ 4 * (f.B 0) ^ 2)))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedCoNg0u5_2 (d : Params R) (f : Frame R) : R :=
     ((18432 * f.E ^ 4 * f.U ^ 5 * f.V ^ 2 * (f.P 0) ^ 5 * (f.B 0) ^ 2 + 9972 * f.E ^ 2 * f.U ^ 5 * f.Z ^ 4 * f.V * (f.P 0) ^ 2 * (f.B 0)
       + (-16880) * f.E ^ 2 * f.U ^ 5 * f.Z ^ 3 * f.V * (f.P 0) ^ 3 * (f.B 0) + (-3072) * f.E ^ 2 * f.U ^ 5 * f.Z ^ 2 * f.V * (f.P 0) ^ 4 * (f.B 0) + 24192 * f.E ^ 2 * f.U ^ 5 * f.Z * f.V * (f.P 0) ^ 5 * (f.B 0))
       + ((-12288) * f.E ^ 2 * f.U ^ 5 * f.V * (f.P 0) ^ 6 * (f.B 0) + (-4986) * f.U ^ 5 * f.Z ^ 4 * (f.P 0) ^ 3 + 4072 * f.U ^ 5 * f.Z ^ 3 * (f.P 0) ^ 4
       + (-1136) * f.U ^ 5 * f.Z ^ 2 * (f.P 0) ^ 5 + (-1728) * f.U ^ 5 * f.Z * (f.P 0) ^ 6 + 3072 * f.U ^ 5 * (f.P 0) ^ 7))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def signedCoNg0u5 (d : Params R) (f : Frame R) : R :=
     signedCoNg0u5_0 d f + signedCoNg0u5_1 d f + signedCoNg0u5_2 d f
 

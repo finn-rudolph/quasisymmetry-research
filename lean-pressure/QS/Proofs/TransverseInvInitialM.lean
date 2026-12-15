@@ -35,14 +35,14 @@ theorem Initial.value_M (h : Initial f (-θ) g θ) (u : f.U = -(θ:L)) (x : f.Z 
     (sm : g = 0 ∨ f.V = 0) (d : Params L) (unit : d.K*d.r = 1) :
     f.V*signedFrontM d f + f.U*signedBaseM d f =
       (4 * f.U ^ 4 * d.r)*initialM d f := by
-  simp only [signedFrontM, signedFrontM_0, signedFrontM_1, signedFrontM_2, signedFrontM_3,
-    signedFrontM_4, signedFrontM_5, signedBaseM, signedBaseM_0, signedBaseM_1, signedBaseM_2,
-    signedBaseM_3, signedBaseM_4, signedBaseM_5, signedBaseM_6, signedBaseM_7, signedBaseM_8,
-    signedBaseM_9, signedBaseM_10, initialM, h.E, zero_pow (by decide : 2 ≠ 0), zero_pow (by decide :
-    3 ≠ 0), zero_pow (by decide : 4 ≠ 0), zero_pow (by decide : 5 ≠ 0), zero_pow (by decide : 6 ≠ 0),
-    zero_pow (by decide : 7 ≠ 0), zero_pow (by decide : 8 ≠ 0), zero_pow (by decide : 9 ≠ 0), zero_pow
-    (by decide : 10 ≠ 0), zero_pow (by decide : 11 ≠ 0), zero_pow (by decide : 12 ≠ 0), zero_mul,
-    mul_zero, add_zero, zero_add]
+  simp only [signedFrontM, signedFrontMu0, signedFrontMu1, signedFrontMu2, signedFrontMu2_0,
+    signedFrontMu2_1, signedFrontMu3, signedFrontMu3_0, signedFrontMu3_1, signedFrontMu4, signedBaseM,
+    signedBaseM_0, signedBaseM_1, signedBaseM_2, signedBaseM_3, signedBaseM_4, signedBaseM_5,
+    signedBaseM_6, signedBaseM_7, signedBaseM_8, signedBaseM_9, signedBaseM_10, initialM, h.E,
+    zero_pow (by decide : 2 ≠ 0), zero_pow (by decide : 3 ≠ 0), zero_pow (by decide : 4 ≠ 0), zero_pow
+    (by decide : 5 ≠ 0), zero_pow (by decide : 6 ≠ 0), zero_pow (by decide : 7 ≠ 0), zero_pow (by
+    decide : 8 ≠ 0), zero_pow (by decide : 9 ≠ 0), zero_pow (by decide : 10 ≠ 0), zero_pow (by decide
+    : 11 ≠ 0), zero_pow (by decide : 12 ≠ 0), zero_mul, mul_zero, add_zero, zero_add]
   rcases sm with rfl|v
   · norm_num [x,u,h.T,h.P,h.B,falling]
     linear_combination ((6156 * f.I ^ 2 * (-(θ:L)) ^ 4 * d.r ^ 3 + (-4032) * f.I ^ 2 * (-(θ:L)) ^ 4 * d.r ^ 2 * d.I + (-288) * f.I ^ 2 * (-(θ:L)) ^ 4 * d.r ^ 2 * d.P + (-228) * f.I * (-(θ:L)) ^ 4 * d.r * d.j

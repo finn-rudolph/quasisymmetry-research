@@ -1,11 +1,12 @@
 module
 
-public import QS.Proofs.TransverseInvPath
+public import QS.Proofs.TransverseInvTiltLift
 public import QS.Proofs.TransverseInvBranches
 public import QS.Proofs.TransverseInvSmall
 public import QS.Proofs.TransverseInvTerminal
 public import QS.Proofs.TransverseInvDecay
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
 
 /-! Companion 13. Remaining local computations on the algebraic curve.
 The profiles use the frozen indexing, so 3 c₃₀ = H₂₂ and d = 2-e. -/
@@ -68,10 +69,34 @@ theorem Path.unbounded_test (h : Path z) (p : PlaceData z o J u θ σ) (hk : o z
     exact Or.inl ⟨e,t,p.fast_tilt hk a y t,OrdGe.of_eq (by rw [p.speed_order hk.ne,a]; ring)⟩
   exact Or.inr (h.linear_test p hk x)
 
-/-- X157/linear through the indicated terms at the two allowed ends.
-The lifted coefficients must be common to every place. -/
+/-- X157/linear. For each of the two profiles the lift in powers of
+1/v is needed through order four. The coefficient of v in K(T-t)
+is U₂/y. The coefficient of the second-order N test is also required. -/
 theorem Path.lift_test (h : Path z) (m : Moving z) {y : ℝ} (a : AllLinear z y) :
-    ∃ w, Common w z y := sorry
+    ∃ w : Lift,
+      ((y = -1/9 ∧ y*w.a = -z.c.j/3 ∧ (z.c.I+w.t)*(379*z.c.I+131*w.t) = 0) ∨
+       (y = 5/583 ∧ y*w.a = 1821*z.c.j/(3*3203) ∧
+        (z.c.I+w.t)*(973973*z.c.I+9943617*w.t) = 0)) ∧
+      ∀ (o : LField → ℚ), Over o → o z.K < 0 → ∀ v, Oriented z o y v →
+        Three o v (w.spin z) w.a w.b w.c ∧ Three o v (lag z) w.d w.e w.f := sorry
+
+theorem Path.common (h : Path z) (m : Moving z) {y : ℝ} (a : AllLinear z y) :
+    ∃ w, Common w z y := by
+  obtain ⟨w,p,e⟩ := h.lift_test m a
+  refine ⟨{w with x := y*w.d/2},?_,?_,?_⟩
+  · intro q
+    change w.a = 0 at q
+    rcases p with ⟨_,b,_⟩|⟨_,b,_⟩ <;> rw [q,mul_zero] at b <;> linarith
+  · exact p.imp (fun ⟨i,_,b⟩ => ⟨i,b⟩) (fun ⟨i,_,b⟩ => ⟨i,b⟩)
+  · intro o ho hk
+    obtain ⟨v,r⟩ := h.oriented ho hk (a o ho hk)
+    obtain ⟨t,l⟩ := e o ho hk v r
+    let i := algebraMap ℂ LField Complex.I
+    have hi : i^2 = -1 := by dsimp [i]; rw [← map_pow,Complex.I_sq,map_neg,map_one]
+    obtain ⟨u,θ,σ,p⟩ := h.at_end hi ho hk.ne
+    have x := h.tilt_lift (w := w) p (a o ho hk) r t.1 l.1
+    rw [r.root] at x
+    exact ⟨v,r.pole,r.nz,r.root,x,t,l⟩
 
 end
 

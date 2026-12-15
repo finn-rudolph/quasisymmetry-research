@@ -151,3 +151,7 @@ weight tests. The profile-degree decomposition used in the last two
 scripts is the one from `grade.py`, with degrees three and above together.
 In the signed test, collecting by powers of U also separates the identities
 for the coefficients at the first two orders in E.
+
+For the 141 emitted modules the SHA-256 of the hash lines, filtered by
+`grep -E '^[0-9a-f]{64} '` and sorted by `LC_ALL=C sort -k2`, is
+`c1606f1d08f950c289e6f16b81ba42c6bd3c4fec3bfae667d97d857888fc89ad`.

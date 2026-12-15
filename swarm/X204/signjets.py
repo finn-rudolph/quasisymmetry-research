@@ -39,6 +39,8 @@ def pdef(n,f,mp=True):
 theorem map_{n} (φ : R →+* S) {args} :
     φ ({n} d f) = {n} (d.map φ) (f.map φ) := by
 '''+simp(chunks[n]+['Frame.map','Params.map']+md)+'\n'
+    if 'Ng' in n or n.startswith('signed') and 'M' in n:
+        t=t.replace('def ', 'set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients\ndef ')
     return t
 
 def transform(k,m,terms=None):
@@ -122,6 +124,7 @@ def value(k,b,c):
   intro f
   have n : f.E ≠ 0 := inv_ne_zero w.p
   have e := w.hom_{k} H
+  dsimp only at e
   rw [w.top_{k} h H,h0,mul_zero] at e
   apply mul_left_cancel₀ (pow_ne_zero 2 n)
   rw [mul_zero,mul_add,← mul_assoc,← mul_assoc]
@@ -139,6 +142,35 @@ def join_poly(n,parts,mp=True):
 '''+simp([n,'map_add','map_zero']+['map_'+p for p in parts])+'\n'
     return t
 
+def top_pieces(k,A,B,C,D,den,m,top,front,co):
+    t=''
+    headers=vs+'variable {I H J : F} {o : F → ℚ}\n\n'
+    def part(poly,i):
+        return s.ctx.from_dict({m:v for m,v in poly.terms() if m[2]==i})
+    powers=sorted({m[2] for m,v in top.terms()})
+    subs=['u'+str(i) for i in powers]
+    for i,u in zip(powers,subs):
+        t+=pdef(A+u,part(top,i),False)+pdef(C+u,part(front,i))+pdef(D+u,part(co,i),False)
+    t+=join_poly(A,[A+u for u in subs],False)+join_poly(C,[C+u for u in subs])
+    t+=headers
+    t+=hom(k,A,B,den,m)
+    for u in subs:t+=cancel(k+u,A+u,C+u,D+u)
+    t+=f'''theorem Signed.top_{k} (w : Signed z o J I) (h : Flow z) (H : F) :
+    let f := z.frame I H
+    {A} z.params f = f.E^2*f.V*{C} z.params f := by
+'''
+    if subs:t+=simp([A,C,'mul_add']+[f'w.top_{k}{u} h H' for u in subs])
+    else:t+=f'  simp [{A},{C}]\n'
+    t+='\n'
+    return t
+
+def split_M(prev):
+    den,top,base,front,co=transform('M',4)
+    A,B,C,D=['signed'+p+'M' for p in ('Top','Base','Front','Co')]
+    t=generic+pdef(B,base)+top_pieces('M',A,B,C,D,den,4,top,front,co)
+    t+=value('M',B,C)
+    emit('SignedM',prev,'Signed M comparison by speed power.',t)
+
 def split_N(prev):
     # First collect the homogeneous identity by profile degree as for Jet.N.
     # In each degree the top terms at each U-power cancel separately.
@@ -151,23 +183,7 @@ def split_N(prev):
         t=generic
         A,B,C,D=[n+'g'+str(j) for n in (a,b,c,d)]
         t+=pdef(B,base)
-        def part(poly,i):
-            return s.ctx.from_dict({m:v for m,v in poly.terms() if m[2]==i})
-        powers=sorted({m[2] for m,v in top.terms()})
-        subs=['u'+str(i) for i in powers]
-        for i,u in zip(powers,subs):
-            t+=pdef(A+u,part(top,i),False)+pdef(C+u,part(front,i))+pdef(D+u,part(co,i),False)
-        t+=join_poly(A,[A+u for u in subs],False)+join_poly(C,[C+u for u in subs])
-        t+=headers
-        t+=hom(k,A,B,den,5)
-        for u in subs:t+=cancel(k+u,A+u,C+u,D+u)
-        t+=f'''theorem Signed.top_{k} (w : Signed z o J I) (h : Flow z) (H : F) :
-    let f := z.frame I H
-    {A} z.params f = f.E^2*f.V*{C} z.params f := by
-'''
-        if subs:t+=simp([A,C,'mul_add']+[f'w.top_{k}{u} h H' for u in subs])
-        else:t+=f'  simp [{A},{C}]\n'
-        t+='\n'
+        t+=top_pieces(k,A,B,C,D,den,5,top,front,co)
         emit('Signed'+k,prev,'Signed N at profile degree '+str(j)+'.',t)
         prev='Signed'+k
     t=generic+''.join(join_poly(n,[n+'g'+str(j) for j in groups],n!=a) for n in (a,b,c))
@@ -239,5 +255,6 @@ theorem Initial.value_{k} (h : Initial f (-θ) g θ) (u : f.U = -(θ:L)) (x : f.
 if __name__=='__main__':
     for k,prev in [('Q','Frame Q'),('C','SignedQ C'),('M','SignedC M'),('N','SignedM N')]:
         if k=='N':split_N(prev)
+        elif k=='M':split_M(prev)
         else:generate(k,prev)
     for m,k in enumerate('QCMN',2):isolate(k,m)

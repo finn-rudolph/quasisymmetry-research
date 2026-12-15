@@ -66,6 +66,7 @@ theorem Signed.val_N (w : Signed z o J I) (h : Flow z) (H : F) (h0 : z.N = 0) :
   intro f
   have n : f.E ≠ 0 := inv_ne_zero w.p
   have e := w.hom_N H
+  dsimp only at e
   rw [w.top_N h H,h0,mul_zero] at e
   apply mul_left_cancel₀ (pow_ne_zero 2 n)
   rw [mul_zero,mul_add,← mul_assoc,← mul_assoc]

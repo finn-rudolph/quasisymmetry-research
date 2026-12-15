@@ -60,7 +60,7 @@ theorem PlaceData.regular_iter (p : PlaceData z o J u θ σ) (ht : θ < 0)
   have c (j : ℕ) := (p.jet_lead hx b j).2.1
   have a : 0 ≤ (i:ℚ) := Nat.cast_nonneg _
   have d : 0 < ((i+1:ℕ):ℚ) := by positivity
-  exact ⟨(c i).mono (by nlinarith),⟨_,by nlinarith,c (i+1)⟩⟩
+  exact ⟨p.over.integral <| (c i).mono (by nlinarith),⟨_,by nlinarith,c (i+1)⟩⟩
 
 theorem PlaceData.decay (p : PlaceData z o J u θ σ) (hc : z.C = 0)
     (hk : o z.K < 0) (x : OrdGe o z.X (-o z.K/2))
@@ -77,13 +77,13 @@ theorem PlaceData.decay (p : PlaceData z o J u θ σ) (hc : z.C = 0)
   have r : Higher o z.r 0 := ⟨-o z.K,by linarith,OrdGe.of_eq (v.recip p.flow.toRates)⟩
   have hp (i : ℕ) := p.regular_iter b p.p y.ge i
   have ht (i : ℕ) := p.regular_iter b p.T (p.bounded_spin hk x l) i
-  let c : ℝ →+* v.W := (algebraMap ℝ F).codRestrict v.W.toSubring v.ge
+  let c : ℝ →+* v.W := (algebraMap ℝ F).codRestrict v.W.toSubring (fun x => v.integral (v.ge x))
   let d : Params v.W :=
-    ⟨0,⟨_,r.ge⟩,c z.c.I, c z.c.P, c z.c.e, c z.c.j, c z.c.P₁, c z.c.A₁,
+    ⟨0,⟨_,v.integral r.ge⟩,c z.c.I, c z.c.P, c z.c.e, c z.c.j, c z.c.P₁, c z.c.A₁,
       c (z.c.higher 4 0), c (z.c.higher 3 1), c (z.c.higher 2 2), c (z.c.higher 1 3),
       c (z.c.higher 0 4), c (z.c.higher 5 0), c (z.c.higher 4 1), c (z.c.higher 3 2),
       c (z.c.higher 2 3), c (z.c.higher 1 4), c (z.c.higher 0 5)⟩
-  let f : Frame v.W := ⟨1,0,⟨_,w.ge⟩,0,0,fun i => ⟨_,(hp i).1⟩,fun _ => 0,fun i => ⟨_,(ht i).1⟩⟩
+  let f : Frame v.W := ⟨1,0,⟨_,v.integral w.ge⟩,0,0,fun i => ⟨_,(hp i).1⟩,fun _ => 0,fun i => ⟨_,(ht i).1⟩⟩
   have he : f.map v.W.subtype = z.weighted 1 1 := by
     simp only [Frame.map,Jet.weighted,f,map_one,map_zero,one_pow,one_mul]
     rfl

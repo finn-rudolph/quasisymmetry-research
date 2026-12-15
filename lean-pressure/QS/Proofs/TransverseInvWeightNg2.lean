@@ -23,6 +23,7 @@ set_option linter.unusedVariables false
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def weightNg2_0 (d : Params R) (f : Frame R) : R :=
     (((6 * f.E ^ 7 * d.K * d.e * d.j + (-24) * f.E ^ 7 * d.K * d.j * d.H22 + (-395) * f.E ^ 7 * d.r ^ 2 * d.e * d.j + (-220) * f.E ^ 7 * d.r * d.I * d.j
       + (-144) * f.E ^ 7 * d.r * d.I * d.H13 + 2 * f.E ^ 7 * d.r * d.P * d.j + (-180) * f.E ^ 7 * d.r * d.P * d.H13 + (-288) * f.E ^ 7 * d.r * d.j * d.H04)
@@ -33,6 +34,7 @@ def weightNg2_0 (d : Params R) (f : Frame R) : R :=
       + ((-120) * f.E ^ 6 * d.K * d.I * d.e * (f.P 0) + (-384) * f.E ^ 6 * d.K * d.I * d.H22 * (f.P 0) + 96 * f.E ^ 6 * d.K * d.P * d.e * (f.P 0) + 12 * f.E ^ 6 * d.K * d.j ^ 2 * (f.P 0)
       + (-1412) * f.E ^ 6 * d.r ^ 4 * d.I ^ 2 * (f.P 0) + 2476 * f.E ^ 6 * d.r ^ 3 * d.I * d.j * (f.T 0) + 294 * f.E ^ 6 * d.r ^ 3 * d.P * d.j * (f.T 0) + (-940) * f.E ^ 6 * d.r ^ 2 * d.I * d.e * (f.P 0))))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def weightNg2_1 (d : Params R) (f : Frame R) : R :=
     ((((-1605) * f.E ^ 6 * d.r ^ 2 * d.P * d.e * (f.P 0) + (-1031) * f.E ^ 6 * d.r ^ 2 * d.j ^ 2 * (f.P 0) + 6688 * f.E ^ 6 * d.r * d.I ^ 2 * (f.P 0) + 872 * f.E ^ 6 * d.r * d.I * d.P * (f.P 0)
       + (-1152) * f.E ^ 6 * d.r * d.I * d.H04 * (f.P 0) + (-396) * f.E ^ 6 * d.r * d.P ^ 2 * (f.P 0) + 1018 * f.E ^ 6 * d.r * d.e * d.j * (f.T 0) + 328 * f.E ^ 6 * d.I * d.j * (f.T 0))
@@ -43,6 +45,7 @@ def weightNg2_1 (d : Params R) (f : Frame R) : R :=
       + (9240 * f.E ^ 5 * f.Z * d.r ^ 2 * d.I * d.j * (f.P 0) + 1932 * f.E ^ 5 * f.Z * d.r ^ 2 * d.P * d.j * (f.P 0) + (-5544) * f.E ^ 5 * f.Z * d.r * d.I * d.e * (f.T 0) + (-1278) * f.E ^ 5 * f.Z * d.r * d.P * d.e * (f.T 0)
       + 494 * f.E ^ 5 * f.Z * d.r * d.j ^ 2 * (f.T 0) + 3280 * f.E ^ 5 * f.Z * d.I ^ 2 * (f.T 0) + (-144) * f.E ^ 5 * f.Z * d.I * d.P * (f.T 0) + (-1152) * f.E ^ 5 * f.Z * d.I * d.H04 * (f.T 0))))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def weightNg2_2 (d : Params R) (f : Frame R) : R :=
     ((((-192) * f.E ^ 5 * f.Z * d.P ^ 2 * (f.T 0) + (-762) * f.E ^ 5 * f.Z * d.e * d.j * (f.P 0) + 192 * f.E ^ 5 * d.K * d.I * d.j * (f.P 0) ^ 2 + (-12) * f.E ^ 5 * d.K * d.P * d.j * (f.P 1)
       + 84 * f.E ^ 5 * d.K * d.e ^ 2 * (f.T 1) + 272 * f.E ^ 5 * d.r ^ 3 * d.I ^ 2 * (f.T 1) + (-8120) * f.E ^ 5 * d.r ^ 2 * d.I * d.j * (f.P 0) ^ 2 + 1612 * f.E ^ 5 * d.r ^ 2 * d.I * d.j * (f.P 1))
@@ -53,6 +56,7 @@ def weightNg2_2 (d : Params R) (f : Frame R) : R :=
       + (156 * f.E ^ 5 * d.e * d.j * (f.P 0) ^ 2 + (-156) * f.E ^ 5 * d.e * d.j * (f.P 1) + (-116) * f.E ^ 5 * d.e * d.j * (f.T 0) ^ 2 + (-30) * f.E ^ 4 * f.Z ^ 3 * d.K ^ 2 * d.e ^ 2
       + 408 * f.E ^ 4 * f.Z ^ 3 * d.K * d.I ^ 2 + (-240) * f.E ^ 4 * f.Z ^ 3 * d.K * d.I * d.P + 1152 * f.E ^ 4 * f.Z ^ 3 * d.K * d.I * d.H04 + 1504 * f.E ^ 4 * f.Z ^ 3 * d.I * d.e)))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def weightNg2_3 (d : Params R) (f : Frame R) : R :=
     (((1008 * f.E ^ 4 * f.Z ^ 3 * d.P * d.e + 672 * f.E ^ 4 * f.Z ^ 3 * d.j ^ 2 + (-42) * f.E ^ 4 * f.Z ^ 2 * d.K ^ 2 * d.e ^ 2 * (f.P 0) + (-1488) * f.E ^ 4 * f.Z ^ 2 * d.K * d.I ^ 2 * (f.P 0)
       + 480 * f.E ^ 4 * f.Z ^ 2 * d.K * d.I * d.P * (f.P 0) + (-2304) * f.E ^ 4 * f.Z ^ 2 * d.K * d.I * d.H04 * (f.P 0) + (-4) * f.E ^ 4 * f.Z ^ 2 * d.K * d.e * d.j * (f.T 0) + (-1018) * f.E ^ 4 * f.Z ^ 2 * d.r ^ 2 * d.I ^ 2 * (f.P 0))
@@ -63,6 +67,7 @@ def weightNg2_3 (d : Params R) (f : Frame R) : R :=
       + (5016 * f.E ^ 4 * f.Z * d.r ^ 2 * d.I * d.P * (f.P 0) ^ 2 + 5016 * f.E ^ 4 * f.Z * d.r ^ 2 * d.I * d.P * (f.T 0) ^ 2 + (-2656) * f.E ^ 4 * f.Z * d.r * d.I * d.j * (f.P 0) * (f.T 0) + (-2092) * f.E ^ 4 * f.Z * d.r * d.I * d.j * (f.T 1)
       + 144 * f.E ^ 4 * f.Z * d.r * d.P * d.j * (f.P 0) * (f.T 0) + (-294) * f.E ^ 4 * f.Z * d.r * d.P * d.j * (f.T 1) + (-1584) * f.E ^ 4 * f.Z * d.I * d.e * (f.P 0) ^ 2 + (-336) * f.E ^ 4 * f.Z * d.I * d.e * (f.P 1))))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def weightNg2_4 (d : Params R) (f : Frame R) : R :=
     (((720 * f.E ^ 4 * f.Z * d.I * d.e * (f.T 0) ^ 2 + (-192) * f.E ^ 4 * f.Z * d.P * d.e * (f.P 0) ^ 2 + (-144) * f.E ^ 4 * f.Z * d.P * d.e * (f.P 1) + (-288) * f.E ^ 4 * f.Z * d.P * d.e * (f.T 0) ^ 2
       + (-72) * f.E ^ 4 * f.Z * d.j ^ 2 * (f.P 1) + (-272) * f.E ^ 4 * f.Z * d.j ^ 2 * (f.T 0) ^ 2 + 192 * f.E ^ 4 * d.K * d.I ^ 2 * (f.P 0) ^ 3 + (-176) * f.E ^ 4 * d.K * d.I ^ 2 * (f.P 0) * (f.P 1))
@@ -73,6 +78,7 @@ def weightNg2_4 (d : Params R) (f : Frame R) : R :=
       + ((-192) * f.E ^ 4 * d.r * d.I * d.j * (f.T 2) + 1992 * f.E ^ 4 * d.r * d.P * d.j * (f.P 0) ^ 2 * (f.T 0) + (-360) * f.E ^ 4 * d.r * d.P * d.j * (f.P 0) * (f.T 1) + (-408) * f.E ^ 4 * d.r * d.P * d.j * (f.P 1) * (f.T 0)
       + 840 * f.E ^ 4 * d.r * d.P * d.j * (f.T 0) ^ 3 + (-1248) * f.E ^ 4 * d.I * d.e * (f.P 0) * (f.P 1) + (-4800) * f.E ^ 4 * d.I * d.e * (f.P 0) * (f.T 0) ^ 2 + (-192) * f.E ^ 4 * d.I * d.e * (f.P 2))))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def weightNg2_5 (d : Params R) (f : Frame R) : R :=
     (((1440 * f.E ^ 4 * d.I * d.e * (f.T 0) * (f.T 1) + 96 * f.E ^ 4 * d.P * d.e * (f.P 0) * (f.P 1) + (-1152) * f.E ^ 4 * d.P * d.e * (f.P 0) * (f.T 0) ^ 2 + 864 * f.E ^ 4 * d.P * d.e * (f.T 0) * (f.T 1)
       + 48 * f.E ^ 4 * d.j ^ 2 * (f.P 0) * (f.P 1) + 48 * f.E ^ 4 * d.j ^ 2 * (f.T 0) * (f.T 1) + (-1248) * f.E ^ 3 * f.Z ^ 3 * d.K * d.I * d.e * (f.T 0) + (-624) * f.E ^ 3 * f.Z ^ 3 * d.K * d.P * d.e * (f.T 0))
@@ -83,6 +89,7 @@ def weightNg2_5 (d : Params R) (f : Frame R) : R :=
       + ((-7128) * f.E ^ 3 * f.Z * d.r * d.I ^ 2 * (f.P 0) * (f.T 1) + 1408 * f.E ^ 3 * f.Z * d.r * d.I ^ 2 * (f.P 1) * (f.T 0) + (-15456) * f.E ^ 3 * f.Z * d.r * d.I ^ 2 * (f.T 0) ^ 3 + 144 * f.E ^ 3 * f.Z * d.r * d.I ^ 2 * (f.T 2)
       + (-4224) * f.E ^ 3 * f.Z * d.r * d.I * d.P * (f.P 0) ^ 2 * (f.T 0) + (-384) * f.E ^ 3 * f.Z * d.r * d.I * d.P * (f.P 0) * (f.T 1) + 384 * f.E ^ 3 * f.Z * d.r * d.I * d.P * (f.P 1) * (f.T 0) + (-4224) * f.E ^ 3 * f.Z * d.r * d.I * d.P * (f.T 0) ^ 3)))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def weightNg2_6 (d : Params R) (f : Frame R) : R :=
     ((((-144) * f.E ^ 3 * f.Z * d.I * d.j * (f.P 0) ^ 3 + (-1008) * f.E ^ 3 * f.Z * d.I * d.j * (f.P 0) * (f.P 1) + (-4944) * f.E ^ 3 * f.Z * d.I * d.j * (f.P 0) * (f.T 0) ^ 2 + (-192) * f.E ^ 3 * f.Z * d.I * d.j * (f.P 2)
       + 1680 * f.E ^ 3 * f.Z * d.I * d.j * (f.T 0) * (f.T 1) + 24 * f.E ^ 3 * f.Z * d.P * d.j * (f.P 0) ^ 3 + 24 * f.E ^ 3 * f.Z * d.P * d.j * (f.P 0) * (f.P 1) + (-1128) * f.E ^ 3 * f.Z * d.P * d.j * (f.P 0) * (f.T 0) ^ 2)
@@ -93,6 +100,7 @@ def weightNg2_6 (d : Params R) (f : Frame R) : R :=
       + ((-3360) * f.E ^ 3 * d.r * d.I * d.P * (f.T 0) ^ 2 * (f.T 1) + 768 * f.E ^ 3 * d.I * d.j * (f.P 0) ^ 2 * (f.P 1) + 768 * f.E ^ 3 * d.I * d.j * (f.P 0) * (f.T 0) * (f.T 1) + 96 * f.E ^ 3 * d.P * d.j * (f.P 0) ^ 2 * (f.P 1)
       + (-48) * f.E ^ 3 * d.P * d.j * (f.P 0) * (f.P 2) + 96 * f.E ^ 3 * d.P * d.j * (f.P 0) * (f.T 0) * (f.T 1) + (-48) * f.E ^ 3 * d.P * d.j * (f.P 1) ^ 2 + (-48) * f.E ^ 3 * d.P * d.j * (f.T 0) * (f.T 2))))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def weightNg2_7 (d : Params R) (f : Frame R) : R :=
     ((((-48) * f.E ^ 3 * d.P * d.j * (f.T 1) ^ 2 + 4986 * f.E ^ 2 * f.Z ^ 4 * d.I ^ 2 * (f.P 0) + (-3832) * f.E ^ 2 * f.Z ^ 3 * d.I ^ 2 * (f.P 0) ^ 2 + 1830 * f.E ^ 2 * f.Z ^ 3 * d.I ^ 2 * (f.P 1)
       + (-3456) * f.E ^ 2 * f.Z ^ 3 * d.I ^ 2 * (f.T 0) ^ 2 + 3616 * f.E ^ 2 * f.Z ^ 2 * d.I ^ 2 * (f.P 0) ^ 3 + (-5116) * f.E ^ 2 * f.Z ^ 2 * d.I ^ 2 * (f.P 0) * (f.P 1) + 9952 * f.E ^ 2 * f.Z ^ 2 * d.I ^ 2 * (f.P 0) * (f.T 0) ^ 2)
@@ -103,6 +111,7 @@ def weightNg2_7 (d : Params R) (f : Frame R) : R :=
       + (288 * f.E ^ 2 * f.Z * d.I * d.P * (f.P 0) ^ 4 + (-768) * f.E ^ 2 * f.Z * d.I * d.P * (f.P 0) ^ 2 * (f.P 1) + 288 * f.E ^ 2 * f.Z * d.I * d.P * (f.P 0) ^ 2 * (f.T 0) ^ 2 + 288 * f.E ^ 2 * f.Z * d.I * d.P * (f.P 0) * (f.P 2)
       + (-672) * f.E ^ 2 * f.Z * d.I * d.P * (f.P 0) * (f.T 0) * (f.T 1) + 288 * f.E ^ 2 * f.Z * d.I * d.P * (f.P 1) ^ 2 + (-96) * f.E ^ 2 * f.Z * d.I * d.P * (f.P 1) * (f.T 0) ^ 2 + 288 * f.E ^ 2 * f.Z * d.I * d.P * (f.T 0) * (f.T 2))))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def weightNg2_8 (d : Params R) (f : Frame R) : R :=
     (((288 * f.E ^ 2 * f.Z * d.I * d.P * (f.T 1) ^ 2 + (-3072) * f.E ^ 2 * d.I ^ 2 * (f.P 0) ^ 5 + 11520 * f.E ^ 2 * d.I ^ 2 * (f.P 0) ^ 3 * (f.P 1)
       + (-3072) * f.E ^ 2 * d.I ^ 2 * (f.P 0) ^ 3 * (f.T 0) ^ 2 + (-4096) * f.E ^ 2 * d.I ^ 2 * (f.P 0) ^ 2 * (f.P 2) + 9216 * f.E ^ 2 * d.I ^ 2 * (f.P 0) ^ 2 * (f.T 0) * (f.T 1))
@@ -113,6 +122,7 @@ def weightNg2_8 (d : Params R) (f : Frame R) : R :=
       + (192 * f.E ^ 2 * d.I * d.P * (f.P 0) * (f.P 3) + (-960) * f.E ^ 2 * d.I * d.P * (f.P 0) * (f.T 0) * (f.T 2) + (-960) * f.E ^ 2 * d.I * d.P * (f.P 0) * (f.T 1) ^ 2
       + 576 * f.E ^ 2 * d.I * d.P * (f.P 1) * (f.P 2) + (-384) * f.E ^ 2 * d.I * d.P * (f.P 1) * (f.T 0) * (f.T 1) + 192 * f.E ^ 2 * d.I * d.P * (f.T 0) * (f.T 3) + 576 * f.E ^ 2 * d.I * d.P * (f.T 1) * (f.T 2))))
 
+set_option maxHeartbeats 900000 in -- long products in the homogeneous coefficients
 def weightNg2 (d : Params R) (f : Frame R) : R :=
     (weightNg2_0 d f + weightNg2_1 d f + weightNg2_2 d f + weightNg2_3 d f
       + (weightNg2_4 d f + weightNg2_5 d f

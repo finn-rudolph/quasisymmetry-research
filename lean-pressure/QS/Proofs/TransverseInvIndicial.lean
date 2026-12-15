@@ -59,7 +59,7 @@ theorem balance (hq : z.Q = 0) (ng : o z.G < 0) :
   generalize u⁻¹ = H
   have e := h.flow.grouped hq
   field_simp
-  linear_combination z.X*H^2*e
+  linear_combination H^2*e
 
 theorem indicial (hq : z.Q = 0) (b : Higher o z.T (-(2*θ))) (ng : o z.G < 0) :
     o z.G = -(2*θ) := by

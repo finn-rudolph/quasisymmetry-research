@@ -26,7 +26,7 @@ namespace Near
 
 variable {x y : F} {a b : ℚ}
 
-theorem ge (h : Near o x a) (v : Over o) : OrdGe o x 0 := v.lift_rat h
+theorem ge (h : Near o x a) (v : Over o) : OrdGe o x 0 := v.mem_valuationSubring.mp (v.lift_rat h)
 
 theorem zero (h : Higher o x 0) : Near o x 0 := by simpa only [Near,Rat.cast_zero,sub_zero] using h
 

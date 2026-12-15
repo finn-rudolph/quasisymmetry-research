@@ -39,7 +39,7 @@ structure Limit {L : Type*} [Field L] (f : Frame L) (θ : ℚ) (j : ℕ) : Prop 
 theorem Over.red_mul (v : Over o) [CharZero (ResidueField v.W)] {x y : v.W} {a : ℚ}
     (h : Higher o (x.val-(a:F)*y.val) 0) :
     residue v.W x = (a:ResidueField v.W)*residue v.W y := by
-  let f : ℝ →+* v.W := (algebraMap ℝ F).codRestrict v.W.toSubring v.ge
+  let f : ℝ →+* v.W := (algebraMap ℝ F).codRestrict v.W.toSubring (fun x => v.integral (v.ge x))
   have e : (x-f (a:ℝ)*y).val = x.val-(a:F)*y.val := by
     change x.val - algebraMap ℝ F (a:ℝ)*y.val = _
     rw [map_ratCast]
@@ -62,7 +62,7 @@ theorem weighted_jet {x : F} (hx : x ∈ z.curve J) (ha : OrdGe o x (-(j*θ))) (
   obtain ⟨_,b,e⟩ := h.jet_lead hx ha i
   have l := e.mul v (v.ge_pow (OrdGe.of_eq h.tilt_ord) j)
   rw [neg_add_cancel] at l
-  refine ⟨(v.ge_mul (v.ge_pow (OrdGe.of_eq h.tilt_ord) (i+j)) b).mono ?_,?_⟩
+  refine ⟨v.integral <| (v.ge_mul (v.ge_pow (OrdGe.of_eq h.tilt_ord) (i+j)) b).mono ?_,?_⟩
   · push_cast
     linarith
   · convert l using 1
@@ -78,7 +78,7 @@ theorem weighted (ht : OrdGe o z.T (-(j*θ))) :
   have t (i : ℕ) := h.weighted_jet h.T ht i
   have x : o (u⁻¹*z.X) = 0 := by rw [v.mul _ _ (inv_ne_zero h.u_ne) h.x,h.tilt_ord,h.tilt,add_neg_cancel]
   have e : Higher o u⁻¹ 0 := ⟨θ,h.pos,OrdGe.of_eq h.tilt_ord⟩
-  let f : Frame v.W := ⟨⟨_,e.ge⟩,0,⟨_,OrdGe.of_eq x⟩,0,0,
+  let f : Frame v.W := ⟨⟨_,v.integral e.ge⟩,0,⟨_,v.integral (OrdGe.of_eq x)⟩,0,0,
     fun i => ⟨_,(p i).1⟩,fun _ => 0,fun i => ⟨_,(t i).1⟩⟩
   refine ⟨f,rfl,v.red_pos e,v.red_unit (mul_ne_zero (inv_ne_zero h.u_ne) h.x) x,?_,?_⟩
   · have pw : residue v.W (f.P 0) = residue v.W f.Z := by
@@ -86,13 +86,13 @@ theorem weighted (ht : OrdGe o z.T (-(j*θ))) :
       rw [neg_add_cancel,mul_comm,mul_sub] at r
       have d : residue v.W (f.P 0-f.Z) = 0 := v.red_pos (by
         change Higher o ((u⁻¹)^(0+1)*z.D^[0] z.p-u⁻¹*z.X) 0
-        simpa only [pow_one,Function.iterate_zero_apply] using r)
+        simpa only [Nat.zero_add,pow_one,Function.iterate_zero_apply] using r)
       rwa [map_sub,sub_eq_zero] at d
     intro i
     change residue v.W (f.P i) = _ * residue v.W f.Z
     rw [← pw]
     apply v.red_mul
-    simpa only [Nat.cast_one,one_mul,pow_one,Function.iterate_zero_apply,f] using (p i).2
+    simpa only [Nat.zero_add,Nat.cast_one,one_mul,pow_one,Function.iterate_zero_apply,f] using (p i).2
   · intro i
     change residue v.W (f.T i) = _ * residue v.W (f.T 0)
     apply v.red_mul
