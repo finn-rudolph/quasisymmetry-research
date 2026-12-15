@@ -1,4 +1,4 @@
-STATUS 19:05 | now: skeleton of 18 (RadialTransport) from DiskRadial* lemmas | since last: read brief, sources, defs | next: assembly, then close glue lemmas
+STATUS 19:21 | now: Whitney radial lemma, then gauge step and jet theorem decomposition | since last: proved force (physics pullback), averaged, combined, mean in l, the whole split except the jet theorem | next: radial_profile, gauge_step, transported_pairs
 
 # M254 notes
 
@@ -13,3 +13,8 @@ Plan (decomposition):
 3. Split: particular smooth (Mathlib `ContDiffOn.parametric_intervalIntegral`), independent of l (S depends on z
    only, by `jacobian`), centered (Fubini), angular (FTC), homogeneous (force - averaged - angular), then the
    abstract jet theorem for transported functions (pairs, oscillator law, plateau).
+
+Open named lemmas (19:21): `DiskRadial.radial_profile` (Force), `DiskRadial.gauge_step` (Gauge),
+`DiskRadial.transported_pairs` (Jets). Everything else in the 18 tree is proved.
+Files: Basic (turn, tube, slope, mean), Calc (FTC, Fubini, continuity), Data (S, <S>), Physics (curl
+pull-back, force), Force, Split, Gauge, Jets, RadialTransport (assembly).

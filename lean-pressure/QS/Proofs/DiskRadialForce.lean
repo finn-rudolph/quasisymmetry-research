@@ -4,6 +4,7 @@ public import QS.Defs.DiskTransport
 import QS.Proofs.DiskRadialBasic
 import QS.Proofs.DiskRadialCalc
 import QS.Proofs.DiskRadialData
+import QS.Proofs.DiskRadialPhysics
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.ContDiff.Operations
@@ -19,11 +20,12 @@ open scoped ContDiff
 
 /-- **Open (X162/disk §1, first equation of (1)).** The radial coefficient of `ι_B dα = dp` on the
 normalized disk: pull back `curl B × B = ∇p` through `X`, with `B = W/S` and the covariant pairings
-`G, uβ - vJ, vβ + uJ`. At the center the one-sided profile derivatives appear. -/
+`G, uβ - vJ, vβ + uJ`. Proved in `QS/Proofs/DiskRadialPhysics.lean`. -/
 public theorem force_balance {U : Set E3} {B : E3 → E3} {p : E3 → ℝ} {d : BoozerDisk}
     (hd : IsBoozerDisk U B p d) : ∀ y ∈ d.domain,
     along d.omega d.β y = slope d.G (ψ y.2) + d.omega (ψ y.2) * slope d.I (ψ y.2) +
-      slope d.pPhys (ψ y.2) * d.S y := sorry
+      slope d.pPhys (ψ y.2) * d.S y :=
+  force_balance_disk hd
 
 /-- The angular integral of `∂_l β` at fixed `l`, from the force equation. -/
 theorem integral_dl_circle {U : Set E3} {B : E3 → E3} {p : E3 → ℝ} {d : BoozerDisk}
