@@ -1,10 +1,11 @@
 """Validate and compare all 88 checked closures, after both Lean commands exit."""
 from collections import Counter
 import json
+import re
 import sys
 
-from graph import Graph, MODES, Solution, require
-from run import ALLOWED, CHECK, RING, SCRATCH, digest, inputs, stock
+from graph import Graph, MODES, Solution, bit_indices, require
+from run import ALLOWED, CHECK, PKG, RING, SCRATCH, digest, inputs, stock
 
 
 def write(name, data):
@@ -57,11 +58,77 @@ def ordinary_differences(s, ax):
         fresh = set(s.names(s.sets(v)[0]))
         for m, a in ax[n]:
             if a != fresh:
-                diff.append(dict(name=n, module=m, stock=sorted(a), fresh=sorted(fresh)))
+                comp = s.comp[v]
+                missing = {name: s.path(v, g.lookup(name)) for name in fresh - a}
+                diff.append(dict(name=n, module=m, stock=sorted(a), fresh=sorted(fresh),
+                                 paths=missing, component=s.names(s.groups[comp]),
+                                 roots=s.names(g.roots[j] for j in bit_indices(s.reach[comp])
+                                               if j < len(g.roots) - 2)))
                 if 'sorryAx' in fresh - a:
                     print('MISSING AX FLAG', s.path(v, g.lookup('sorryAx')), flush=True)
     print('reachable project names', reached, 'different AX rows', len(diff))
     write('differences.json', diff)
+
+
+def variants(s):
+    # Evaluate each distinct alternative by itself with the rest of the
+    # chosen environment fixed, then compare the union in the last mode.
+    g = s.g
+    variants = {}
+    for v, alts in g.alts.items():
+        if not any(r.tag == 'V' for r in alts):
+            continue
+        rows = []
+        for r in [*alts, g.entries[v]]:
+            deps = set(r.batches[0] + r.batches[1])
+            axs, opens = set(), set()
+            for w in deps:
+                a, b = s.sets(w)
+                axs.update(a)
+                opens.update(b)
+            if g.lookup('sorryAx') in deps:
+                opens.add(v)
+            rows.append(dict(module=r.module, selected=r.tag == 'D', direct=len(deps),
+                             axioms=s.names(axs), placeholders=s.names(opens)))
+        variants[g.names[v]] = rows
+    write('variants.json', variants)
+
+
+def obligations(s):
+    """Join the independently found direct callers to the build's source locations."""
+    locs = re.findall(r'^    (QS/\S+\.lean):(\d+)$',
+                      (SCRATCH / 'check.log').read_text(), re.M)
+    g = s.g
+    callers = {v: [] for v in s.open_ids}
+    for v, edges in enumerate(s.adj):
+        for w in edges:
+            if w in callers:
+                callers[w].append(g.names[v])
+    table = ['# Open obligations in the 88 checked closures', '',
+             'Each link points to the exact declaration still using `sorry`. '
+             'Callers are immediate references within these closures. '
+             'A root counts itself in the last column.', '',
+             '| Obligation | Direct callers | Affected roots |', '|---|---|---:|']
+    for v in sorted(callers, key=g.names.__getitem__):
+        name = g.names[v]
+        path = g.entries[v].module.replace('.', '/') + '.lean'
+        source = (PKG / path).read_text().splitlines()
+        matches = []
+        for file, line in locs:
+            if path == file:
+                m = re.search(r'\btheorem\s+(\S+)', source[int(line)-1])
+                if m and (name == m[1] or name.endswith('.' + m[1])):
+                    matches.append(line)
+        line, = matches
+        locs.remove((path, line))
+        uses = ', '.join(f'`{n}`' for n in sorted(callers[v]))
+        if v in g.roots:
+            uses = 'root' + (', ' + uses if uses else '')
+        require(uses, 'unexplained placeholder')
+        count = s.reach[s.comp[v]].bit_count()
+        table.append(f'| [`{name}`](../../../lean-pressure/{path}#L{line}) | {uses} | {count} |')
+    require(not locs, 'unmatched build placeholders')
+    (SCRATCH / 'obligations.md').write_text('\n'.join(table) + '\n')
 
 
 def check(s, mode, proofs, ax, proof):
@@ -108,7 +175,7 @@ def main():
     # The graph uses structural IDs. Reject ambiguous presentation in this comparison.
     require(len(g.names) == len(set(g.names)), 'review noninjective name displays')
     ax, proof = baseline(modules, proofs, g)
-    metrics, roots = {}, {}
+    metrics, roots, base_reach = {}, {}, []
     for mode in MODES:
         s = Solution(g, mode)
         check(s, mode, proofs, ax, proof)
@@ -116,6 +183,9 @@ def main():
         print(mode, {k: v for k, v in info.items() if k != 'open'}, flush=True)
         if mode == 'lean':
             ordinary_differences(s, ax)
+            variants(s)
+            obligations(s)
+            base_reach = [s.reach[j] for j in s.comp]
             roots = root_evidence(s, targets)
             for n in targets[-2:]:
                 r = roots[n]
@@ -135,6 +205,12 @@ def main():
                   'links', sum(len(x['direct_placeholders']) for x in roots.values()))
             print('status (witness, open)', Counter(('_witness' in n, bool(proof[n])) for n in proofs))
         else:
+            added = Counter()
+            for v, j in enumerate(s.comp):
+                require(base_reach[v] & ~s.reach[j] == 0, 'nonmonotone closure')
+                added.update(targets[i] for i in bit_indices(s.reach[j] ^ base_reach[v]))
+            info['nodes_added_by_target'] = dict(added)
+            print(mode, 'changes in closure size', dict(added))
             for n in targets:
                 a, b = map(s.names, s.sets(g.lookup(n)))
                 require(roots[n]['axioms'] == a and roots[n]['direct_placeholders'] == b,

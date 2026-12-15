@@ -103,7 +103,7 @@ import QS.Lib.Origin
 public theorem Fixture.dual : True := Fixture.exposed
 ''',
         'QS.Lib.More': '''module
-import QS.Lib.Origin
+public import QS.Lib.Origin
 public section
 namespace Fixture
 opaque sealedProof : True := exposed

@@ -1,0 +1,18 @@
+start 1797339567.9766688
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+407368360 ms import 2408 explicit modules, 90 roots
+407494384 ms imported 8536 modules
+407507049 ms inventory, 565 duplicate names
+407522097 ms processed 20000 / queued 31730
+407554178 ms processed 40000 / queued 57298
+407621835 ms processed 60000 / queued 78555
+407710496 ms processed 80000 / queued 93880
+407787604 ms processed 100000 / queued 107738
+407803727 ms processed 120000 / queued 122337
+407956399 ms finished 132018 names
+export end 1797340159.1757965
+modules 72723 98b6208d25a5de21d8b0695a351a880c231c76105733373152c2a3118e2655f1
+roots 2857 c11adccf8a3e06823a3705d3d8f6c86e87444ecdecce34fa73bf92a6301f71da
+graph.tsv 44114845 870d6ae088ec826deb8c9110fd80eec36219fbcd7928d31158f1d9ee4a8ed5cd
+olean files 25608 bytes 11402915576 manifest sha256 c1fdf6cdf43b2dc05f30b9ffd6a7354068c8bac38334da86cae5fd83d3070068
+end 1797340178.39451
