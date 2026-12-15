@@ -144,6 +144,31 @@ if swarm/ORCH/pressure_lane.sh M2; then echo 'unexpected Claude launch'; exit 1;
 test ! -e swarm/.state/M2.worktree
 PRESSURE_ALLOW_CLAUDE=1 swarm/ORCH/pressure_lane.sh M2
 grep -q proof swarm/.state/claude_M2.log
+# Check cross-worktree scheduling with the fake toolchain. The fourth
+# request must wait, then use whichever of the three slots opens first.
+(
+  root=$PWD
+  wt=$HOME/Code/mhd_wt/M2
+  for lock in pressure-check.lock pressure-slot-{queue,1,2,3}.lock; do
+    test "$root/swarm/.state/$lock" -ef "$wt/swarm/.state/$lock"
+    test "$root/swarm/.state/$lock" -ef "$HOME/Code/mhd_wt/X1/swarm/.state/$lock"
+  done
+  cd "$wt"
+  exec 3<swarm/.state/pressure-slot-1.lock 4<swarm/.state/pressure-slot-2.lock 5<swarm/.state/pressure-slot-3.lock
+  flock -n 3 && flock -n 4 && flock -n 5 || exit 1
+  HOME="$wt" SW_CORES=4-7 timeout 15 swarm/sw lean-pressure M2 lake --version 3<&- 4<&- 5<&- &
+  waiter=$!
+  for i in {1..50}; do
+    flock -n swarm/.state/pressure-slot-queue.lock true || break
+    sleep 0.1
+  done
+  if flock -n swarm/.state/pressure-slot-queue.lock true; then echo 'missing pressure queue'; exit 1; fi
+  kill -0 "$waiter"
+  exec 4<&-
+  wait "$waiter"
+  flock -n swarm/.state/pressure-slot-2.lock true
+  flock -n swarm/.state/pressure-slot-queue.lock true
+)
 # An Astra proof writer must never start the Fable statement review.
 mkdir -p swarm/X3
 echo '# Lean proof lane X3 · test' >swarm/X3/BRIEF.md
