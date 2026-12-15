@@ -1,4 +1,4 @@
-STATUS 12:50 | now: full package audit queued | since last: witness built, axioms clean, both signs compose with 17 | next: record audit and finish
+STATUS 13:09 | now: done | since last: full package PASS, 17 witness proved for both signs | next: none
 
 Lean commit f42e497 in the X233 worktree changed only
 lean-pressure/QS/Proofs/DefiniteBoozerDisk_witness.lean. The negative
@@ -13,7 +13,7 @@ determines the sign since the speed is identically ε.
 No open lemmas or mathematical gap. A scratch test also applies 17 to
 obtain a disk with 0 < ε * d.n. Both its axiom check and the witness
 check returned just propext, Classical.choice, Quot.sound.
-The full check writes lean-pressure/scratch/check.X233.log.
+The full check passed with exit 0. See result.md for the test and audit.
 Use SW_MEM_GB=5 SW_TIMEOUT=3600 swarm/sw lean-pressure X233 check.sh.
 
 The sandbox cannot stage via swarm/sw sync. Named Git commits with the
