@@ -411,6 +411,11 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X190 started 2026-12-14 20:38 EST. Astra xhigh, 4-5, 4 GB, 5 h, worktree. fourth degree identities in the mixed case. Connect two proved identities in 14 and 15 and finish degree four.
 
+- X194 36 proved at ae869af, no open lemma or GAP. Also
+  QS.CoreFormal.without_density by 03, for all ranks. Consider simplifying
+  the 40 proof after 36–39. This gives formal agreement, not a tube alone.
+  Integrate with M257 and replay FormalRotation.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a

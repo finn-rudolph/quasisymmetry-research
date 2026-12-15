@@ -1,4 +1,4 @@
-Last updated 2026-12-14 20:38 by the orchestrator
+Last updated 2026-12-14 20:47 by the orchestrator
 
 # Round 24: lanes
 
@@ -148,7 +148,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X191 | radial transport for the definite disk | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 19:46, 4 h | ENDED. Integration pending. [18 proved](../../swarm/X191/result.md). Astra 14,987,921 tokens. |
 | X192 | rotation from the binormal trace | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-14 19:46, 4 h | RUNNING. [Brief](../../swarm/X192/BRIEF.md). Continue 37 from the cubic injectivity calculation. |
 | X193 | rotation with the binormal in the kernel | worktree, Astra xhigh, 14-15, 4 GB | 2026-12-14 19:46, 4 h | RUNNING. [Brief](../../swarm/X193/BRIEF.md). Continue 38 from the three local estimates. |
-| X194 | formal rotation at the core | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 19:46, 4 h | RUNNING. [Brief](../../swarm/X194/BRIEF.md). Continue both conclusions of 36 from the first derivative calculation. |
+| X194 | formal rotation at the core | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 19:46, 4 h | ENDED. Integration pending. [36 proved even without speed density](../../swarm/X194/result.md). Astra 20,207,985 tokens. |
 | X187 | the remaining Frenet identities | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-14 19:54, 5 h | ENDED. Integration pending. [32 proved](../../swarm/X187/result.md). Astra 13,132,161 tokens. |
 | X188 | the local chart near a definite axis | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 19:55, 5 h | RUNNING. [Brief](../../swarm/X188/BRIEF.md). Construct a smooth local Boozer chart for 17. |
 | X189 | local continuation at nonzero pairing | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 20:36, 5 h | RUNNING. [Brief](../../swarm/X189/BRIEF.md). Prove the local Carleman implication required for 33. |
