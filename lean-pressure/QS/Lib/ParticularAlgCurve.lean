@@ -1,6 +1,6 @@
 module
 
-public import QS.Lib.ParticularAlgConstants
+public import QS.Lib.ParticularAlgDescent
 import Mathlib.Tactic.Ring
 
 /-! Exclusion of a degree-one or degree-three angular branch on
@@ -42,7 +42,7 @@ theorem Angular.excludes (h : Angular O t Z R) (ht : ∃ c : ℂ, algebraMap ℂ
 
 /-- A nonzero resonant coefficient in the Riccati equation determines
 t when the logarithmic derivation vanishes. -/
-private theorem first_scalar {L : Derivation ℂ F F} (hd : DegreeOne F)
+theorem first_scalar {L : Derivation ℂ F F} (hd : DegreeOne F)
     (ht : L t = 0) {a b : ℂ} (ha : a ≠ 0)
     (hr : L R = algebraMap ℂ F a*t + algebraMap ℂ F b) :
     ∃ c : ℂ, algebraMap ℂ F c = t := by
@@ -73,7 +73,7 @@ theorem Tests.force (h : Tests E X U) (hg : Generated E.L X E.V U E.n)
     · obtain ⟨c,hh⟩ := complex_of_algebraic ht
       exact (ho.excludes (first_scalar hd h.t ha hr) ⟨0,c,by
         rw [map_zero, zero_mul, zero_add, hh]⟩).elim
-    exact hc.descend hg hp ht
+    exact hc.descend hg hp hd ht
   exact (ho.excludes (hd.scalar h.t hz) (hd.affine h.zlog hz h.rlog)).elim
 
 end

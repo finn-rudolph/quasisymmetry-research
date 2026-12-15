@@ -1,6 +1,6 @@
 module
 
-public import QS.Lib.ParticularAlgDescent
+public import QS.Lib.ParticularAlgRational
 public import Mathlib.FieldTheory.AlgebraicClosure
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.FieldTheory.Perfect

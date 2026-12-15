@@ -1,4 +1,4 @@
-STATUS 23:27 | now: fast recurrence | since last: differential residual closure, last Fourier obstruction, formal fast specialization | next: separate finite fast checks from recurrence
+STATUS 23:48 | now: bounded poles | since last: indicial matrix and unrestricted Q3 proved | next: finite.md, differential quotient, weight separation
 
 X199 works on 20 in lean-pressure only. Use its TaylorField modules and
 PressureRowModelVars for RatesOn and smoothness. The four-row pilot
@@ -75,3 +75,15 @@ belongs to the differential ring of the lower coordinates. This
 works for arbitrary profiles and even drops smoothness of degree
 4 modes. Frame puts the two together. There is no need even for
 the order-seven bound at the fast point. No GAP identified.
+
+23:48. Target builds. ParticularAlgTangent through Resonance recover
+the entire indicial matrix in X153 F directly from the frozen P4.
+Only fast_early and fast_pair (through orders three and eight)
+remain from fast_tests. No H log-degree bound needed. First-order
+angular coefficients are tracked with dual numbers. The new modules
+ParticularAlgCubicU through M prove 12 Q₃ and its reduction with
+arbitrary profiles. M is built but not yet wired to the endpoint.
+A whole cubic Pu check exceeded the cap. Projecting each entry before
+comparison works. W needs about 4 GB at peak. Keep the module chain,
+one thread for clean builds. See finite.md for my plan to prove
+finite_endpoint without the source classification H2. No GAP found.

@@ -6,9 +6,7 @@ public import Mathlib.FieldTheory.RatFunc.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
-/-! In the fast recurrence the logarithms of R and H are at most
-linear. Two differentiations of the comparisons suffice to kill
-the slope of R, without a global constants theorem for derivations. -/
+/-! Rational functions of the third free fast coefficient. -/
 
 @[expose] public section
 
@@ -20,23 +18,6 @@ noncomputable section
 
 variable {F : Type} [Field F] [Algebra ℂ F] {L : Derivation ℂ F F}
   {R H W : F} {e a b d A B D : ℂ}
-
-theorem num (L : Derivation ℂ F F) (m : ℕ) [m.AtLeastTwo] : L (OfNat.ofNat m) = 0 := by
-  change L (m : F) = 0
-  simp
-
-theorem slope_zero (h : FastEquations R H W e a b d A B D)
-    (hn : L W = 0) (hr : L (L R) = 0) (hh : L (L H) = 0) : L R = 0 := by
-  let _ := charZero_of_injective_algebraMap (algebraMap ℂ F).injective
-  have hm := congrArg L (congrArg L h.m8)
-  have hf := congrArg L (congrArg L h.n7)
-  simp only [pow_two, map_add, map_sub, map_zero, L.leibniz, smul_eq_mul,
-    L.map_algebraMap, num L 36, num L 12, num L 5, num L 544, num L 192,
-    hn, hr, hh, mul_zero, zero_add, add_zero] at hm hf
-  have he : algebraMap ℂ F e * L R ^ 2 = 0 := by
-    linear_combination hm/4 + hf/64
-  exact sq_eq_zero_iff.mp ((mul_eq_zero.mp he).resolve_left
-    ((_root_.map_ne_zero (algebraMap ℂ F)).mpr h.nonzero))
 
 def rat {R : F} (hr : Transcendental ℂ R) : RatFunc ℂ →ₐ[ℂ] F :=
   RatFunc.liftAlgHom (aeval R)

@@ -43,14 +43,16 @@ def ok : Form → Bool
   | add p q | sub p q => p.ok && q.ok
   | mul p q => p.ok && q.ok && noCarry (orAll p.poly) (orAll q.poly)
 
-def value (x : ℕ → Germ) : Form → Germ
+variable {A : Type*} [CommRing A]
+
+def value (x : ℕ → A) : Form → A
   | v i => x i
   | num c => c
   | add p q => value x p + value x q
   | sub p q => value x p - value x q
   | mul p q => value x p * value x q
 
-theorem sound (p : Form) (x : ℕ → Germ) (h : p.ok = true) :
+theorem sound (p : Form) (x : ℕ → A) (h : p.ok = true) :
     eval x p.poly = value x p := by
   induction p with
   | v i => simp [poly, value, mono_unit]
@@ -67,7 +69,7 @@ theorem sound (p : Form) (x : ℕ → Germ) (h : p.ok = true) :
 
 def checks (p : Form) (r : CPoly) : Bool := p.ok && isNil (addP r (negP p.poly))
 
-theorem checked {p : Form} {r : CPoly} (x : ℕ → Germ) (h : p.checks r = true) :
+theorem checked {p : Form} {r : CPoly} (x : ℕ → A) (h : p.checks r = true) :
     eval x r = value x p := by
   simp only [checks, Bool.and_eq_true] at h
   have he := congrArg (eval x) (isNil_eq_true h.2)
