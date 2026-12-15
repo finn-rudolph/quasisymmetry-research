@@ -323,3 +323,4 @@ report).
 | 12-15 15:06 | X240/half | NOTE | 33142747 | Removed redundant .lake/build (3551 MiB) for interrupted job TDQglaBT with cluster_rm.sh. Preserved logs and sources. |
 | 12-15 15:06 | X241/even | NOTE | 33139890 | Removed redundant .lake/build (3473 MiB) for interrupted run 0 with cluster_rm.sh. Preserved logs and sources. |
 | 12-15 15:06 | X241/even | NOTE | 33139890 | Removed redundant .lake/build (2422 MiB) for interrupted run 1 with cluster_rm.sh. Preserved logs and sources. |
+| 12-15 15:10 | X240/profiles | REQ | - | Driver 40ec95c. Remaining 13/14 weighted rows and N profile recombinations, no tuning. 8 cores 192 GiB 4h. Same archive as columns. (swarm/X240/cluster/README.md) |
