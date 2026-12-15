@@ -63,7 +63,7 @@ theorem m :
   have l := congrArg w.L b.M5
   simp only [m5,map_add,map_zero,w.L.leibniz,w.L.leibniz_pow,w.first.2.2,s.v₂,
     s.u₃,log_real,smul_zero,smul_eq_mul,mul_zero,add_zero,zero_add] at l
-  simp only [map_sub,map_mul,map_ofNat] at l ⊢
+  simp only [map_sub,map_mul,map_neg,map_ofNat] at l ⊢
   linear_combination l/12
 
 theorem j : defect c * (34*profile c + 16*c.higher 2 2 + 16) = 0 := by

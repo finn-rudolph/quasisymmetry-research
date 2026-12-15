@@ -1359,7 +1359,7 @@ theorem last0 :
       zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add,neg_zero]
   simp only [profile,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Nat.reduceSub,map_zero,map_one,Nat.cast_zero,Nat.cast_one,Nat.cast_ofNat,
       zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add,neg_zero]
-  constructor <;> ring
+  constructor <;> first | exact True.intro | ring
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 12000000 in -- extract orders four and six in the existing profile degree
@@ -1842,7 +1842,7 @@ theorem last1 :
       zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add,neg_zero]
   simp only [profile,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Nat.reduceSub,map_zero,map_one,Nat.cast_zero,Nat.cast_one,Nat.cast_ofNat,
       zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add,neg_zero]
-  constructor <;> ring
+  constructor <;> first | exact True.intro | ring
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 12000000 in -- extract orders four and six in the existing profile degree
@@ -2151,7 +2151,7 @@ theorem last2 :
       zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add,neg_zero]
   simp only [profile,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Nat.reduceSub,map_zero,map_one,Nat.cast_zero,Nat.cast_one,Nat.cast_ofNat,
       zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add,neg_zero]
-  constructor <;> ring
+  constructor <;> first | exact True.intro | ring
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 12000000 in -- extract orders four and six in the existing profile degree
@@ -2283,7 +2283,7 @@ theorem last3 :
       zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add,neg_zero]
   simp only [profile,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Nat.reduceSub,map_zero,map_one,Nat.cast_zero,Nat.cast_one,Nat.cast_ofNat,
       zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add,neg_zero]
-  constructor <;> ring
+  constructor <;> first | exact True.intro | ring
 
 set_option maxHeartbeats 4000000 in -- recombine the four profile degrees
 theorem rowN :
@@ -2351,6 +2351,7 @@ theorem rowN :
   · linear_combination a
   · linear_combination b
 
+set_option maxHeartbeats 4000000 in -- assemble the five rows in recurrence order
 theorem moments : Moments w c := by
   obtain ⟨Ric4,Ric5,Ric6,Ric7,Ric8⟩ := h.rowRic s
   obtain ⟨Q4,Q5,Q6,Q7,Q8⟩ := h.rowQ s

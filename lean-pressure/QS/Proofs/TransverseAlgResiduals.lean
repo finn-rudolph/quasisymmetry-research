@@ -35,7 +35,7 @@ set_option maxHeartbeats 6000000 in -- collect the solved residual at this order
 theorem n4_eq : n4 c (w.u.coeff 1) (w.v.coeff 2) (w.u.coeff 3) = 0 := by
   have e := m.N4
   simp only [m.v4 s,Values.v4,m.x4 s,Values.x4,map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃] at e
   simp only [n4,defect,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero] at e ⊢
@@ -45,7 +45,7 @@ set_option maxHeartbeats 6000000 in -- collect the solved residual at this order
 theorem m5_eq : m5 c (w.u.coeff 1) (w.v.coeff 2) (w.u.coeff 3) = 0 := by
   have e := m.M5
   simp only [m.v4 s,Values.v4,m.x4 s,Values.x4,map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃] at e
   simp only [m5,defect,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero] at e ⊢
@@ -55,7 +55,7 @@ set_option maxHeartbeats 6000000 in -- collect the solved residual at this order
 theorem m6_eq : m6 c (w.u.coeff 1) (w.u.coeff 4) = 0 := by
   have e := m.M6
   simp only [m.u4 s,m.v5 s,Values.v5,m.x5 s,Values.x5,m.u4 s,map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃] at e
   simp only [m6,defect,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero] at e ⊢
@@ -65,7 +65,7 @@ set_option maxHeartbeats 6000000 in -- collect the solved residual at this order
 theorem n6_eq : n6 c (w.u.coeff 1) (w.v.coeff 2) (w.u.coeff 3) = 0 := by
   have e := m.N6
   simp only [m.u4 s,m.u5 s,Values.u5,m.v4 s,Values.v4,m.v6 s,Values.v6,m.x4 s,Values.x4,m.x6 s,Values.x6,map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃] at e
   simp only [n6,defect,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero] at e ⊢
@@ -75,7 +75,7 @@ set_option maxHeartbeats 6000000 in -- collect the solved residual at this order
 theorem m7_eq : m7 c (w.u.coeff 1) (w.v.coeff 2) (w.u.coeff 3) = 0 := by
   have e := m.M7
   simp only [m.u5 s,Values.u5,m.v4 s,Values.v4,m.v6 s,Values.v6,m.x4 s,Values.x4,m.x6 s,Values.x6,map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃] at e
   simp only [m7,defect,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero] at e ⊢
@@ -86,7 +86,7 @@ theorem m9_eq (hh : defect c = 0) : m9 c (w.u.coeff 1) (w.v.coeff 2) (w.u.coeff 
   have hq : c.higher 2 2 = (4-9*profile c)/8 := by unfold defect at hh; linarith
   have e := m.M9
   simp only [m.u4 s,m.u5 s,Values.u5,m.u7 s,Values.u7,m.v4 s,Values.v4,m.v5 s,Values.v5,m.v6 s,Values.v6,m.v8 s,Values.v8,m.x4 s,Values.x4,m.x5 s,Values.x5,m.x6 s,Values.x6,m.x8 s,Values.x8,m.u4 s,map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃] at e
   simp only [m9,defect,hq,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero] at e ⊢

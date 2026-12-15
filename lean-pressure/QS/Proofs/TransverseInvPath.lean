@@ -5,7 +5,7 @@ public import QS.Proofs.TransverseInvPlaceData
 public import QS.Proofs.TransverseInvConic
 public import QS.Proofs.TransverseInvLift
 public import QS.Proofs.TransverseAlgBranch
-public import QS.Proofs.TransverseAlgAxis
+public import QS.Proofs.TransverseAlgProjective
 public import QS.Proofs.TransverseAlgComponents
 public import QS.Proofs.TransverseAlgLink
 import QS.Proofs.MomentFieldChain
@@ -49,10 +49,41 @@ theorem Path.moving (h : Path z) (hf : Finite z) : Moving z := by
   obtain ⟨w,_,rfl⟩ := h.origin
   exact ⟨h.toFlow,h.changeK,rfl,⟨w.K,rfl⟩,⟨w.X,rfl⟩,⟨w.p,rfl⟩,⟨w.T,rfl⟩,⟨w.r,rfl⟩,hf⟩
 
-/-- The principal directions of X153 P over generic curvature, with
-the transverse comparisons of X157/algebraic. -/
+section
+
+variable {v : QS.MixedArc.Place LField}
+
+/-- X153 P through the projective list, including the two uses of N
+on stationary directions. Here v is used only to measure orders. -/
+theorem Path.projective (h : Path z) (hj : J^2 = -1)
+    (hg : Transcendental (z.base J) z.G) (q : Fast.Generic z J v) :
+    Fast.Listed z J v := sorry
+
+/-- Exclude the smaller p directions of P. They require the vertical
+and isolated point tests, the pure tilt lifts, and the conic at u=0. -/
+theorem Path.no_other (h : Path z) (hj : J^2 = -1)
+    (hg : Transcendental (z.base J) z.G) (q : Fast.Generic z J v) :
+    ¬ Fast.Other z v := sorry
+
+/-- The angular conic can only meet the isotropic locus. -/
+theorem Path.conic_limit (h : Path z) (hj : J^2 = -1)
+    (hg : Transcendental (z.base J) z.G) (q : Fast.Generic z J v)
+    (p : Fast.Dominant z v) (a : (Fast.chart z z.p).conic v) :
+    v.Small (1+(z.T/z.p)^2) 0 := sorry
+
+/-- X153 P on the isotropic family with p dominant. The exclusion
+of nonzero x uses H1 in Lemma L. -/
+theorem Path.iso_limit (h : Path z) (hj : J^2 = -1)
+    (hg : Transcendental (z.base J) z.G) (q : Fast.Generic z J v)
+    (p : Fast.Dominant z v) {j : LField} (e : j = J ∨ j = -J)
+    (a : (Fast.chart z z.p).iso v j) : v.Small (z.X/z.p) 0 := sorry
+
 theorem Path.principal_direction (h : Path z) (hj : J^2 = -1)
-    (hg : Transcendental (z.base J) z.G) : Fast.Principal z J := sorry
+    (hg : Transcendental (z.base J) z.G) : Fast.Principal z J :=
+  Fast.principal h.toFlow hj (fun _ => h.projective hj hg) (fun _ => h.no_other hj hg)
+    (fun _ => h.conic_limit hj hg) (fun _ q p _ => h.iso_limit hj hg q p)
+
+end
 
 open QS.RankMixed.MixedArc in
 /-- X153 H, L and S. Follow the axis of the principal direction to

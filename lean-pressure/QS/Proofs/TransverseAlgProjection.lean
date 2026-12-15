@@ -37,11 +37,15 @@ structure Projection (w : Frame F) (O : Subalgebra ℂ F⸨X⸩) (r : ℤ)
 
 theorem delta_single (L : Derivation ℂ F F) (a : F) :
     delta L (single i a) = i • single i a + single i (L a) := by
+  have e : single i ((i:F)*a) = i • single i a := by
+    rw [← zsmul_eq_mul]
+    change (single.addMonoidHom i : F →+ F⸨X⸩) (i • a) = i • single.addMonoidHom i a
+    rw [map_zsmul]
+  rw [← e]
   ext j
   by_cases h : j = i
-  · subst j
-    simp only [coeff_delta,coeff_add,coeff_smul,coeff_single_same,zsmul_eq_mul]
-  simp [coeff_delta,coeff_add,coeff_smul,h]
+  · subst j; simp [coeff_delta]
+  simp [coeff_delta,h]
 
 namespace Projection
 

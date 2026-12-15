@@ -116,7 +116,7 @@ theorem coeffp1 :
       zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add,neg_zero]
   simp only [defect,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Int.cast_sub,Int.cast_ofNat,Int.cast_zero,Int.cast_one,Nat.reduceSub,map_zero,map_one,Nat.cast_zero,Nat.cast_one,Nat.cast_ofNat,
       zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add,neg_zero]
-  refine ⟨?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ⟩ <;> ring
+  refine ⟨?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ⟩ <;> first | exact True.intro | ring
 
 set_option maxHeartbeats 5000000 in -- evaluate the derivative at all needed slots
 theorem coeffp2 :
@@ -165,7 +165,7 @@ theorem coeffp2 :
       zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add,neg_zero]
   simp only [defect,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Int.cast_sub,Int.cast_ofNat,Int.cast_zero,Int.cast_one,Nat.reduceSub,map_zero,map_one,Nat.cast_zero,Nat.cast_one,Nat.cast_ofNat,
       zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add,neg_zero]
-  refine ⟨?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ⟩ <;> ring
+  refine ⟨?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ⟩ <;> first | exact True.intro | ring
 
 set_option maxHeartbeats 5000000 in -- evaluate the derivative at all needed slots
 theorem coeffp3 :
@@ -229,7 +229,7 @@ theorem coeffp3 :
       zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add,neg_zero]
   simp only [defect,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Int.cast_sub,Int.cast_ofNat,Int.cast_zero,Int.cast_one,Nat.reduceSub,map_zero,map_one,Nat.cast_zero,Nat.cast_one,Nat.cast_ofNat,
       zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add,neg_zero]
-  refine ⟨?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ⟩ <;> ring
+  refine ⟨?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ⟩ <;> first | exact True.intro | ring
 
 set_option maxHeartbeats 5000000 in -- evaluate the derivative at all needed slots
 theorem coeffp4 :
@@ -263,7 +263,7 @@ theorem coeffp4 :
       zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add,neg_zero]
   simp only [defect,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Int.cast_sub,Int.cast_ofNat,Int.cast_zero,Int.cast_one,Nat.reduceSub,map_zero,map_one,Nat.cast_zero,Nat.cast_one,Nat.cast_ofNat,
       zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add,neg_zero]
-  refine ⟨?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ⟩ <;> ring
+  refine ⟨?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ⟩ <;> first | exact True.intro | ring
 
 set_option maxHeartbeats 5000000 in -- evaluate the derivative at all needed slots
 theorem coeffp5 :
@@ -298,7 +298,7 @@ theorem coeffp5 :
       zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add,neg_zero]
   simp only [defect,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Int.cast_sub,Int.cast_ofNat,Int.cast_zero,Int.cast_one,Nat.reduceSub,map_zero,map_one,Nat.cast_zero,Nat.cast_one,Nat.cast_ofNat,
       zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add,neg_zero]
-  refine ⟨?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ⟩ <;> ring
+  refine ⟨?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ⟩ <;> first | exact True.intro | ring
 
 set_option maxHeartbeats 5000000 in -- evaluate the derivative at all needed slots
 theorem coefft1 :
@@ -328,7 +328,7 @@ theorem coefft1 :
       zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add,neg_zero]
   simp only [defect,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Int.cast_sub,Int.cast_ofNat,Int.cast_zero,Int.cast_one,Nat.reduceSub,map_zero,map_one,Nat.cast_zero,Nat.cast_one,Nat.cast_ofNat,
       zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add,neg_zero]
-  refine ⟨?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ⟩ <;> ring
+  refine ⟨?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ⟩ <;> first | exact True.intro | ring
 
 set_option maxHeartbeats 5000000 in -- evaluate the derivative at all needed slots
 theorem coefft2 :
@@ -370,7 +370,7 @@ theorem coefft2 :
       zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add,neg_zero]
   simp only [defect,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Int.cast_sub,Int.cast_ofNat,Int.cast_zero,Int.cast_one,Nat.reduceSub,map_zero,map_one,Nat.cast_zero,Nat.cast_one,Nat.cast_ofNat,
       zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add,neg_zero]
-  refine ⟨?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ⟩ <;> ring
+  refine ⟨?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ⟩ <;> first | exact True.intro | ring
 
 set_option maxHeartbeats 5000000 in -- evaluate the derivative at all needed slots
 theorem coefft3 :
@@ -422,7 +422,7 @@ theorem coefft3 :
       zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add,neg_zero]
   simp only [defect,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Int.cast_sub,Int.cast_ofNat,Int.cast_zero,Int.cast_one,Nat.reduceSub,map_zero,map_one,Nat.cast_zero,Nat.cast_one,Nat.cast_ofNat,
       zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add,neg_zero]
-  refine ⟨?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ⟩ <;> ring
+  refine ⟨?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ⟩ <;> first | exact True.intro | ring
 
 set_option maxHeartbeats 5000000 in -- evaluate the derivative at all needed slots
 theorem coefft4 :
@@ -448,7 +448,7 @@ theorem coefft4 :
       zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add,neg_zero]
   simp only [defect,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Int.cast_sub,Int.cast_ofNat,Int.cast_zero,Int.cast_one,Nat.reduceSub,map_zero,map_one,Nat.cast_zero,Nat.cast_one,Nat.cast_ofNat,
       zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add,neg_zero]
-  refine ⟨?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ⟩ <;> ring
+  refine ⟨?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ⟩ <;> first | exact True.intro | ring
 
 set_option maxHeartbeats 5000000 in -- evaluate the derivative at all needed slots
 theorem coefft5 :
@@ -475,7 +475,7 @@ theorem coefft5 :
       zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add,neg_zero]
   simp only [defect,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Int.cast_sub,Int.cast_ofNat,Int.cast_zero,Int.cast_one,Nat.reduceSub,map_zero,map_one,Nat.cast_zero,Nat.cast_one,Nat.cast_ofNat,
       zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add,neg_zero]
-  refine ⟨?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ⟩ <;> ring
+  refine ⟨?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ⟩ <;> first | exact True.intro | ring
 
 end Frame
 

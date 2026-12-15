@@ -36,12 +36,12 @@ set_option maxHeartbeats 3000000 in -- substitute previously determined slots
 theorem x4 : w.x.coeff 4 = Values.x4 w c := by
   refine solve_x (w.nil 4).1 (three_logs ?_) (by decide : 3 < (4:ℤ)) ?_
   · simp only [Values.x4,map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃]
   have e := m.Ric4
   simp only [Values.x4,shift,map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃] at e ⊢
   simp only [defect,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Int.cast_sub,Int.cast_one,Int.cast_ofNat,
@@ -52,12 +52,12 @@ set_option maxHeartbeats 3000000 in -- substitute previously determined slots
 theorem v4 : w.v.coeff 4 = Values.v4 w c := by
   refine solve_v (w.nil 4).2.1 (three_logs ?_) (by decide : 3 < (4:ℤ)) ?_
   · simp only [Values.v4,map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃]
   have e := m.Q4
   simp only [Values.v4,m.x4 s,Values.x4,shift,map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃] at e ⊢
   simp only [defect,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Int.cast_sub,Int.cast_one,Int.cast_ofNat,
@@ -69,7 +69,7 @@ theorem u4 : w.L (w.u.coeff 4) = 0 := by
   apply solve_four (w.nil 4).2.2
   have e := m.C4
   simp only [shift,map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃] at e ⊢
   simp only [defect,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Int.cast_sub,Int.cast_one,Int.cast_ofNat,
@@ -80,12 +80,12 @@ set_option maxHeartbeats 3000000 in -- substitute previously determined slots
 theorem x5 : w.x.coeff 5 = Values.x5 w c := by
   refine solve_x (w.nil 5).1 (three_logs ?_) (by decide : 3 < (5:ℤ)) ?_
   · simp only [m.u4 s,Values.x5,map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃]
   have e := m.Ric5
   simp only [Values.x5,shift,map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃] at e ⊢
   simp only [defect,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Int.cast_sub,Int.cast_one,Int.cast_ofNat,
@@ -96,12 +96,12 @@ set_option maxHeartbeats 3000000 in -- substitute previously determined slots
 theorem v5 : w.v.coeff 5 = Values.v5 w c := by
   refine solve_v (w.nil 5).2.1 (three_logs ?_) (by decide : 3 < (5:ℤ)) ?_
   · simp only [m.u4 s,Values.v5,map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃]
   have e := m.Q5
   simp only [Values.v5,m.u4 s,m.x5 s,Values.x5,m.u4 s,shift,map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃] at e ⊢
   simp only [defect,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Int.cast_sub,Int.cast_one,Int.cast_ofNat,
@@ -112,12 +112,12 @@ set_option maxHeartbeats 3000000 in -- substitute previously determined slots
 theorem u5 : w.u.coeff 5 = Values.u5 w c := by
   refine solve_u (w.nil 5).2.2 (three_logs ?_) (by decide : 4 < (5:ℤ)) ?_
   · simp only [m.u4 s,Values.u5,map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃]
   have e := m.C5
   simp only [Values.u5,m.v4 s,Values.v4,m.x4 s,Values.x4,shift,map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃] at e ⊢
   simp only [defect,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Int.cast_sub,Int.cast_one,Int.cast_ofNat,
@@ -128,12 +128,12 @@ set_option maxHeartbeats 3000000 in -- substitute previously determined slots
 theorem x6 : w.x.coeff 6 = Values.x6 w c := by
   refine solve_x (w.nil 6).1 (three_logs ?_) (by decide : 3 < (6:ℤ)) ?_
   · simp only [m.u4 s,Values.x6,map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃]
   have e := m.Ric6
   simp only [Values.x6,m.x4 s,Values.x4,shift,map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃] at e ⊢
   simp only [defect,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Int.cast_sub,Int.cast_one,Int.cast_ofNat,
@@ -144,12 +144,12 @@ set_option maxHeartbeats 3000000 in -- substitute previously determined slots
 theorem v6 : w.v.coeff 6 = Values.v6 w c := by
   refine solve_v (w.nil 6).2.1 (three_logs ?_) (by decide : 3 < (6:ℤ)) ?_
   · simp only [m.u4 s,Values.v6,map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃]
   have e := m.Q6
   simp only [Values.v6,m.u5 s,Values.u5,m.v4 s,Values.v4,m.x4 s,Values.x4,m.x6 s,Values.x6,shift,map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃] at e ⊢
   simp only [defect,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Int.cast_sub,Int.cast_one,Int.cast_ofNat,
@@ -160,12 +160,12 @@ set_option maxHeartbeats 3000000 in -- substitute previously determined slots
 theorem u6 : w.u.coeff 6 = Values.u6 w c := by
   refine solve_u (w.nil 6).2.2 (three_logs ?_) (by decide : 4 < (6:ℤ)) ?_
   · simp only [m.u4 s,Values.u6,map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃]
   have e := m.C6
   simp only [Values.u6,m.u4 s,m.v4 s,Values.v4,m.v5 s,Values.v5,m.x4 s,Values.x4,m.x5 s,Values.x5,m.u4 s,shift,map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃] at e ⊢
   simp only [defect,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Int.cast_sub,Int.cast_one,Int.cast_ofNat,
@@ -176,12 +176,12 @@ set_option maxHeartbeats 3000000 in -- substitute previously determined slots
 theorem x7 : w.x.coeff 7 = Values.x7 w c := by
   refine solve_x (w.nil 7).1 (three_logs ?_) (by decide : 3 < (7:ℤ)) ?_
   · simp only [m.u4 s,Values.x7,map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃]
   have e := m.Ric7
   simp only [Values.x7,m.x5 s,Values.x5,m.u4 s,shift,map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃] at e ⊢
   simp only [defect,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Int.cast_sub,Int.cast_one,Int.cast_ofNat,
@@ -192,12 +192,12 @@ set_option maxHeartbeats 3000000 in -- substitute previously determined slots
 theorem v7 : w.v.coeff 7 = Values.v7 w c := by
   refine solve_v (w.nil 7).2.1 (three_logs ?_) (by decide : 3 < (7:ℤ)) ?_
   · simp only [m.u4 s,Values.v7,map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃]
   have e := m.Q7
   simp only [Values.v7,m.u4 s,m.u6 s,Values.u6,m.v5 s,Values.v5,m.x4 s,Values.x4,m.x5 s,Values.x5,m.x7 s,Values.x7,m.u4 s,shift,map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃] at e ⊢
   simp only [defect,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Int.cast_sub,Int.cast_one,Int.cast_ofNat,
@@ -208,12 +208,12 @@ set_option maxHeartbeats 3000000 in -- substitute previously determined slots
 theorem u7 : w.u.coeff 7 = Values.u7 w c := by
   refine solve_u (w.nil 7).2.2 (three_logs ?_) (by decide : 4 < (7:ℤ)) ?_
   · simp only [m.u4 s,Values.u7,map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃]
   have e := m.C7
   simp only [Values.u7,m.u4 s,m.u5 s,Values.u5,m.v4 s,Values.v4,m.v5 s,Values.v5,m.v6 s,Values.v6,m.x4 s,Values.x4,m.x5 s,Values.x5,m.x6 s,Values.x6,m.u4 s,shift,map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃] at e ⊢
   simp only [defect,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Int.cast_sub,Int.cast_one,Int.cast_ofNat,
@@ -224,12 +224,12 @@ set_option maxHeartbeats 3000000 in -- substitute previously determined slots
 theorem x8 : w.x.coeff 8 = Values.x8 w c := by
   refine solve_x (w.nil 8).1 (three_logs ?_) (by decide : 3 < (8:ℤ)) ?_
   · simp only [m.u4 s,Values.x8,map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃]
   have e := m.Ric8
   simp only [Values.x8,m.u5 s,Values.u5,m.v4 s,Values.v4,m.x4 s,Values.x4,m.x6 s,Values.x6,shift,map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃] at e ⊢
   simp only [defect,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Int.cast_sub,Int.cast_one,Int.cast_ofNat,
@@ -240,12 +240,12 @@ set_option maxHeartbeats 3000000 in -- substitute previously determined slots
 theorem v8 : w.v.coeff 8 = Values.v8 w c := by
   refine solve_v (w.nil 8).2.1 (three_logs ?_) (by decide : 3 < (8:ℤ)) ?_
   · simp only [m.u4 s,Values.v8,map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃]
   have e := m.Q8
   simp only [Values.v8,m.u4 s,m.u5 s,Values.u5,m.u7 s,Values.u7,m.v4 s,Values.v4,m.v6 s,Values.v6,m.x4 s,Values.x4,m.x5 s,Values.x5,m.x6 s,Values.x6,m.x8 s,Values.x8,m.u4 s,shift,map_add,map_neg,map_sub,map_zero,log_real w.L,w.L.leibniz,w.L.leibniz_pow,
-      w.L.map_intCast,w.L.map_natCast,w.log_num,w.L.map_one_eq_zero,
+      w.L.map_intCast,w.L.map_natCast,log_num w.L,w.L.map_one_eq_zero,
       nsmul_eq_mul,smul_eq_mul,zero_mul,mul_zero,zero_add,add_zero,smul_zero,
       Nat.reduceSub,pow_zero,pow_one,mul_one,one_mul,neg_zero,w.first.2.2,s.v₂,s.u₃] at e ⊢
   simp only [defect,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Int.cast_sub,Int.cast_one,Int.cast_ofNat,

@@ -1,6 +1,7 @@
 module
 
 public import QS.Proofs.TransverseAlgEmbedding
+public import QS.Proofs.TransverseAlgTableRows
 public import QS.Proofs.TransverseAlgProjection
 public import QS.Proofs.TransverseAlgEliminate
 public import QS.Proofs.TransverseAlgRestriction
@@ -27,11 +28,6 @@ section
 
 variable [CharZero F]
 
-/-- The selected higher Taylor rows after applying the initial conditions.
-The indices cover the nonresonant comparisons through order eight, with
-N only at orders four and six and M through nine. -/
-theorem Rows.moment_input (h : Rows w c) (s : Initial w c) : Moments w c := sorry
-
 set_option maxHeartbeats 2000000 in -- regroup the two polynomial combinations of M and N
 theorem Moments.book (m : Moments w c) (s : Initial w c) :
     Book c (w.u.coeff 1) (w.v.coeff 2) (w.u.coeff 3) (w.u.coeff 4) := by
@@ -51,7 +47,7 @@ then the resultant of M₉ with the monic equation in Z. -/
 theorem pair (h : Rows w c) :
     Pair (w.u.coeff 1) (w.v.coeff 2) (w.u.coeff 3) (w.u.coeff 4) := by
   have s := h.initial
-  have m := h.moment_input s
+  have m := h.moments s
   have b := m.book s
   obtain ⟨e,d⟩ := (b.second s).restrict
   have r := m.m9_eq s e

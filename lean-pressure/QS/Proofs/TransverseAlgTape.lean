@@ -90,7 +90,7 @@ theorem mul (h : Expand m f x) (k : Expand n g y) : Expand (m+n) (f*g) (x.mul y)
   simp only [← h.slot,← k.slot]
   obtain ⟨u,hu⟩ := (val_le_one_iff_eq_coe F _).mp (Regular.regular_iff.mp h.reg)
   obtain ⟨v,hv⟩ := (val_le_one_iff_eq_coe F _).mp (Regular.regular_iff.mp k.reg)
-  rw [hu,hv,← map_mul]
+  rw [← hu,← hv,← map_mul]
   simp only [PowerSeries.coeff_coe,Int.natAbs_natCast,PowerSeries.coeff_mul]
   exact Finset.Nat.sum_antidiagonal_eq_sum_range_succ (fun i j =>
     PowerSeries.coeff i u * PowerSeries.coeff j v) i
@@ -138,7 +138,7 @@ theorem up (h : Expand m f x) : Expand (m+1) f x.up := by
   rintro (_|i)
   · rw [e,coeff_single_mul,h.reg _ (by decide),mul_zero]; rfl
   rw [e,coeff_single_mul,one_mul,Nat.cast_succ,add_sub_cancel_right,h.slot,
-    Tape.get_up,if_neg (by omega),Nat.add_sub_cancel]
+    Tape.get_up,ite_eq_right (by omega),Nat.add_sub_cancel]
 
 theorem diff [Algebra ℂ F] (h : Expand m f x) (L : Derivation ℂ F F) :
     Expand m (delta L f) (x.phase m L) := by
@@ -165,7 +165,7 @@ theorem expansionK : Expand 2 (w.state c).K (Tape.pure (-4)) := by
   rw [show (-4:F⸨X⸩) = single (0:ℤ) (-4) by
     simpa only [map_neg,map_ofNat] using (constant_map (F := F) (-4)),single_mul_single]
   simp only [mul_one,zero_add]
-  exact Expand.mono _ _
+  exact Expand.mono (-2) (-4:F)
 
 theorem expansionR : Expand (-2) (w.state c).r (Tape.pure (-1/4)) := by
   change Expand (-2) (-single (2:ℤ) (1:F)/4) _
