@@ -95,4 +95,3 @@ for k,i in [('M',5),('M',6),('M',7),('N',4),('N',6),('M',9)]:
     t=f-lift(b[k.lower()+str(i)])
     print(k,i,'final',len(out[k][i]),len(f),'diff',len(t),str(t)[:200])
     assert not t
-

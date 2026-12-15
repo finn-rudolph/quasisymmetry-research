@@ -33,3 +33,11 @@ commands for the cluster, commit and return PAUSED. Independent
 readers can use a cluster for a one-time check. Recurring comparator
 time matters, but any complexity for speed needs a measured benefit
 large enough to justify it. Leave major optimization until final profiling.
+
+## ORCH 11:55 EST
+
+The incremental audit queue is slow. Please commit your result and
+handoff before the deadline, with the exact last verified revision.
+If the final audit is still pending, record it as pending. A referee
+can finish the incremental check. Avoid changing sources for local
+memory or waiting past the deadline.

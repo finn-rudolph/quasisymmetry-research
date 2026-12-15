@@ -70,4 +70,3 @@ for name,d in [('C',3),('M',4)]:
             assert S.diff(diff,E)==-1 and D not in diff.free_symbols
         print(name,"correction",S.collect(diff,[D,E,L]))
 print("PASS")
-

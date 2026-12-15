@@ -145,4 +145,3 @@ dst=Path('lean-pressure/QS/Proofs/TransverseAlgLifted.lean')
 if '--check' in sys.argv:assert dst.read_text()==src
 else:dst.write_text(src)
 print(sha256(src.encode()).hexdigest(),dst)
-

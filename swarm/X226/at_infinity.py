@@ -219,4 +219,3 @@ b1=S.expand(4*fa[1]-(w*w+2*w)*(a+2*g*w-5*g))
 assert S.expand(b1-3*g*(2*w*w+2*w-1))==0,b1
 src=src.replace('REPLACE1',combination(q4)).replace('REPLACE2','(4*eqC - (w^2+2*w)*e)/3')
 save(dest.with_name('TransverseAlgEdges.lean'),src+end)
-
