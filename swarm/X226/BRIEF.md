@@ -12,7 +12,8 @@ in `QS/Proofs/TransverseInvPath.lean`. See [X204/result](../X204/result.md) and 
 original proofs and their reviews. Read X204/ROUTE and the X157 argument.
 At a formal Taylor center establish the algebraic dependence required
 to use one-variable places. Avoid assuming it during the proof. Inspect
-the reusable results from the other pressure algebraicity arguments.
+the reusable results from the other pressure algebraicity arguments,
+especially [X201 on moving arcs](../X201/result.md#reusable-points).
 Preserve the constant solution and the moving end tests.
 
 Use new modules with prefix `QS/Proofs/TransverseAlg`.

@@ -530,7 +530,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - X218–X221 ready for 21. See LANES and respect shared files.
 
 - X216 proved critical_gain at 735ba19. No new open lemma or GAP.
-  Integrate before X217. Only pressure_elimination remains in 39.
+  Combined at c154439. Batch with X212 before X217. Only pressure_elimination remains in 39.
 
 - X205 at 2f54ef0 proved both remaining steps of 15. Its standalone
   proof uses the free identities. The standard wrapper also uses 12,
