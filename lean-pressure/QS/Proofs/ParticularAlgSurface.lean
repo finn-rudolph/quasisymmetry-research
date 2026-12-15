@@ -1,6 +1,7 @@
 module
 
 public import QS.Proofs.ParticularAlgResonance
+import QS.Proofs.AlgFastBranchFinish
 import Mathlib.Tactic.LinearCombination
 
 /-! Geometry and the remaining coefficient checks at the last surface
@@ -23,7 +24,8 @@ theorem fast_branch (h : Chart d J s)
     (hv : PoleBound (residual d s)) (hG : taylorAt d.Gc s ∉ alg (taylorAt d.k s)) :
     ∃ (F : Type) (_ : Field F) (_ : Algebra ℂ F) (w : Frame d s F)
       (O : Subalgebra ℂ F⸨X⸩), DegreeOne F ∧
-      Angular O (w.U.coeff 1) (w.V.coeff 2) (w.U.coeff 3) := sorry
+      Angular O (w.U.coeff 1) (w.V.coeff 2) (w.U.coeff 3) :=
+  Fast.Branch.construct h hv hG
 
 variable {F : Type} [Field F] [Algebra ℂ F]
 

@@ -1,4 +1,4 @@
-Last updated 2026-12-15 11:24 by the orchestrator
+Last updated 2026-12-15 12:42 by the orchestrator
 
 # Round 24: lanes
 
@@ -16,6 +16,15 @@ Astra persistent completed the [survey](related_problems/README.md) on 14 Dec, 1
 
 Lane candidates: proposals from referees, lanes or other agents, each removed when launched or dropped; kept clean
 (`rules/ORCH.md`, A lane's life). Source in brackets.
+
+### Lean proof organization
+
+- After the proof is complete, move large generated tables, expanded
+  arithmetic and self-contained generated checks to `lean-pressure/QS/Data/`.
+  Keep the mathematical steps and short applications in `QS/Proofs/`.
+  Update generators, imports and register together. Check reproducibility,
+  frozen interfaces and the final comparator on the reorganized version.
+  The user prioritizes separation over line counts. See X240 for timing.
 
 ### Proposals for analytic fields
 
@@ -207,16 +216,16 @@ this table: the ID in the first column, the State in the last, starting with END
 | X230 | audit costs of the pressure proof certificates | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 04:26, 5 h | ENDED. [Cache equivalence accepted](../../swarm/X230/REVIEW.md). Cycle limitation in stock summaries. Astra 12,174,253 tokens. Referee 11,366,634 tokens. |
 | X225 | the last three half-speed certificate proofs in 23 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 05:43, 5 h | PAUSED. Cluster needed after 5 GiB OOM. Restart in `X225:swarm/X225/NOTES.md`. One of three checks passed locally. |
 | X212 | the first cubic pair | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 06:05, 5 h | ENDED. [26 follows from 20 and 25](../../swarm/X212/result.md). Astra 13,999,145 tokens. |
-| X223 | the boundary curve for transcendental norm | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-15 06:12, 5 h | ENDED. Integration pending. [Boundary reduction accepted](../../swarm/X223/REVIEW.md). 17 open lemmas. Astra 184,582,854 tokens. Referee 4,541,712 tokens. |
+| X223 | the boundary curve for transcendental norm | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-15 06:12, 5 h | ENDED. [Boundary reduction accepted](../../swarm/X223/REVIEW.md). 17 open lemmas. Astra 184,582,854 tokens. Referee 4,541,712 tokens. |
 | X235 | full axiom dependencies of all pressure proofs | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 06:44, 5 h | ENDED. [All 88 classifications accepted](../../swarm/X235/REVIEW.md). Astra 11,036,948 tokens. Referee 5,570,352 tokens. |
-| X226 | algebraicity in the transverse kernel case | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 07:04, 5 h | RUNNING. [Brief](../../swarm/X226/BRIEF.md). Prove the norm and tilt steps of 13. |
-| X217 | pressure elimination at a zero Hessian core | worktree, Astra xhigh, 14-15, 5 GB | 2026-12-15 08:14, 5 h | ENDED. Integration pending. [Pressure elimination, 39 and 40 proved](../../swarm/X217/result.md). Astra 88,020,216 tokens. |
+| X226 | algebraicity in the transverse kernel case | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 07:04, 5 h | ENDED. Integration pending. [Tilt and norm reduction accepted](../../swarm/X226/REVIEW.md). Six norm tasks open. Astra 193,626,431 tokens. Referee 9,589,910 tokens. |
+| X217 | pressure elimination at a zero Hessian core | worktree, Astra xhigh, 14-15, 5 GB | 2026-12-15 08:14, 5 h | ENDED. [Pressure elimination, 39 and 40 proved](../../swarm/X217/result.md). Astra 88,020,216 tokens. |
 | X231 | the vertical and radial rank one examples | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 08:32, 5 h | ENDED. [Witness 12 proved](../../swarm/X231/result.md). Astra 22,590,008 tokens. |
-| X222 | signed limits on the pressure conic | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 08:34, 5 h | ENDED. Integration pending. [Signed limits proved](../../swarm/X222/result.md). Astra 62,804,741 tokens. |
-| X227 | end behavior for a moving transverse kernel | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-15 08:35, 5 h | RUNNING. [Brief](../../swarm/X227/BRIEF.md). Prove the five end tests of 13 while X226 handles algebraicity. |
-| X215 | level six rigidity and a definite axis | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 09:17, 5 h | ENDED. Integration pending. [29 and 30 follow from other companions](../../swarm/X215/result.md). Astra 13,969,209 tokens. |
+| X222 | signed limits on the pressure conic | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 08:34, 5 h | ENDED. [Signed limits proved](../../swarm/X222/result.md). Astra 62,804,741 tokens. |
+| X227 | end behavior for a moving transverse kernel | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-15 08:35, 5 h | PAUSED. Cluster verification needed. Five end tests drafted. See `X227:swarm/X227/cluster/README.md`. |
+| X215 | level six rigidity and a definite axis | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 09:17, 5 h | ENDED. [29 and 30 follow from other companions](../../swarm/X215/result.md). Astra 13,969,209 tokens. |
 | X214 | four equations with an independent clock | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 10:22, 5 h | RUNNING. [Brief](../../swarm/X214/BRIEF.md). Prove 28 using 27. Prioritize the conceptual reductions. |
-| X237 | the compact velocity identities at the isotropic boundary | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 10:38, 5 h | ENDED. Integration pending. [Compact velocities proved](../../swarm/X237/result.md). Astra 10,875,346 tokens. |
+| X237 | the compact velocity identities at the isotropic boundary | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 10:38, 5 h | ENDED. [Compact velocities proved](../../swarm/X237/result.md). Astra 10,875,346 tokens. |
 | X241 | logarithmic balances at curvature poles | worktree, Astra xhigh, 14-15, 5 GB | 2026-12-15 10:56, 5 h | RUNNING. [Brief](../../swarm/X241/BRIEF.md). Prove three end estimates of 25, including the fractional resonance. |
 | X219 | signed limits at zero curvature | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-15 11:14, 5 h | RUNNING. [Brief](../../swarm/X219/BRIEF.md). Prove the two local zero-curvature comparisons of 21. |
 | X232 | the mixed equilibrium at the quartic threshold | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 11:24, 5 h | RUNNING. [Brief](../../swarm/X232/BRIEF.md). Construct the physical mixed example of 14, using the geometry of X231. |

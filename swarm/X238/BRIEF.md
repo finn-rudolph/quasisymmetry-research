@@ -15,6 +15,10 @@ column before taking the phase limit. Work from the actual rows.
 Keep the two ideals distinct and verify the quadratic projection.
 Leave the velocity lemma and cone classification to their own lanes.
 
+Compare the related projection in [X223's review](../X223/REVIEW.md#six-tests-on-the-signed-boundary).
+Check which parts can be shared before specializing any parameter.
+Keep the target for 20 separate.
+
 Use new modules with prefix `QS/Lib/HorizonSection`.
 Preserve the existing proofs, the other named targets, the witnesses
 and all existing generators. If several lanes are needed, derive the

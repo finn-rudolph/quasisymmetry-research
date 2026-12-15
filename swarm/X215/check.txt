@@ -1,0 +1,100 @@
+X215 pressure package check
+Lean code commit 7c05a49
+Check started on f9bc18d, completed on 0fdda1e
+lean-pressure tree 796e061f01bbbe41ac473a5f91cac90c7efc1eeb
+SW_MEM_GB=5 SW_TIMEOUT=3600 PYTHONUNBUFFERED=1 swarm/sw lean-pressure X215 check.sh
+Exit 0
+
+Selected lines from check.sh, build.log and axioms.out
+== lean/check.sh in X215/lean-pressure
+== 1. register and hashes
+  174 rows, 136 frozen; 2834 project files
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 75
+== 4. axioms (every declaration outside QS/Tests/)
+  80499 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+== status of the statements (X.proof)
+  QS.ClosedFrenetCircle.proof              frozen   proved
+  QS.DefiniteBoozerDisk.proof              frozen   proved
+  QS.PressureRows.proof                    frozen   proved
+  QS.RadialTransport.proof                 frozen   proved
+== result
+  PASS
+Build completed successfully (13094 jobs).
+
+AX	QS.Proofs.DefiniteCircle	QS.DiskScale.field.eq_1	propext,Classical.choice,Quot.sound
+AX	QS.Proofs.DefiniteCircle	_private.QS.Proofs.DefiniteCircle.0.QS.normalizedData	propext,Classical.choice,Quot.sound
+AX	QS.Proofs.DefiniteCircle	QS.DefiniteCircle.of_companions	propext,Classical.choice,Quot.sound
+AX	QS.Proofs.DefiniteCircle	QS.DefiniteCircle.proof	propext,sorryAx,Classical.choice,Quot.sound
+AX	QS.Proofs.DefiniteCircle	QS.BoozerDisk.turn.eq_1	propext,Classical.choice,Quot.sound
+AX	QS.Proofs.DefiniteCircle	_private.QS.Proofs.DefiniteCircle.0.QS.axisTangent	propext,Classical.choice,Quot.sound
+AX	QS.Proofs.DefiniteCircle	QS.fieldTangent.eq_1	propext,Classical.choice,Quot.sound
+AX	QS.Proofs.PressureP6Rigidity	QS.PressureP6Rigidity.of_companions	propext,Classical.choice,Quot.sound
+AX	QS.Proofs.PressureP6Rigidity	QS.PressureP6Rigidity.proof	propext,sorryAx,Classical.choice,Quot.sound
+AX	QS.Proofs.PressureP6Rigidity	_private.QS.Proofs.PressureP6Rigidity.0.QS.particularThroughTwo	propext,Classical.choice,Quot.sound
+
+Unfinished declarations per root from the PROOF rows of axioms.out
+QS.ActiveClockField.proof  0
+QS.ClockCurveExclusion.proof  24
+QS.ClosedFrenetCircle.proof  0
+QS.CubicFirstExclusion.proof  28
+QS.DefiniteBoozerDisk.proof  0
+QS.DefiniteCircle.proof  45
+QS.IndependentClockExclusion.proof  1
+QS.ParticularAlgebraicity.proof  4
+QS.ParticularConics.proof  17
+QS.ParticularPlaces.proof  13
+QS.PressureP6Rigidity.proof  45
+QS.PressureRows.proof  0
+QS.QuarticRigidity.proof  20
+QS.RadialTransport.proof  0
+
+Sorted unfinished declarations common to QS.PressureP6Rigidity.proof and QS.DefiniteCircle.proof
+The sorted lists agree exactly.
+QS.ClockCurve.Curve.Common.multiple
+QS.ClockCurve.Curve.Common.rational_A
+QS.ClockCurve.Curve.Common.residue
+QS.ClockCurve.Curve.EndPlace.bounded_parameters
+QS.ClockCurve.Curve.EndPlace.divergent_rates
+QS.ClockCurve.Curve.EndPlace.three_fifths
+QS.ClockCurve.Curve.Expansion.half_rows
+QS.ClockCurve.Curve.Full.resonant_poly
+QS.ClockCurve.Curve.Half.filter
+QS.ClockCurve.Curve.Matched.filter
+QS.ClockCurve.Curve.NoEarly.order_two
+QS.ClockCurve.Curve.Slow.estimates
+QS.ClockCurve.Curve.fast_first
+QS.ClockCurve.Curve.fast_mixed
+QS.ClockCurve.Curve.finite_unit
+QS.ClockCurve.Curve.finite_zero
+QS.ClockCurve.Curve.first_unit
+QS.ClockCurve.Curve.first_zero
+QS.ClockCurve.Curve.linear_first
+QS.ClockCurve.Curve.linear_mixed
+QS.ClockCurve.Curve.ordinary_partner
+QS.ClockCurve.Curve.ordinary_table
+QS.ClockCurve.Rational.complex_elimination
+QS.ClockCurve.Rational.real_elimination
+QS.IndependentClockExclusion.proof
+QS.ParticularAlg.fast_branch
+QS.ParticularAlg.fast_early
+QS.ParticularAlg.fast_pair
+QS.ParticularAlg.signed_limits
+QS.PressurePlace.Orbit.double_test
+QS.PressurePlace.Orbit.fast_coeff
+QS.PressurePlace.Orbit.finite_mixture
+QS.PressurePlace.Orbit.half_residual
+QS.PressurePlace.Orbit.linear_coeff
+QS.PressurePlace.Orbit.linear_test
+QS.PressurePlace.Orbit.n_projection
+QS.PressurePlace.Orbit.spin_fine
+QS.PressurePlace.Orbit.spin_lift
+QS.PressurePlace.Orbit.spin_test
+QS.PressurePlace.Orbit.tilt_both
+QS.PressurePlace.Orbit.zero_one_sided
+QS.PressurePlace.Orbit.zero_slow
+QS.Quartic.Ellipse.Half.pu23_check
+QS.Quartic.Ellipse.Half.pv32_check
+QS.Quartic.Ellipse.Half.transferRemainder

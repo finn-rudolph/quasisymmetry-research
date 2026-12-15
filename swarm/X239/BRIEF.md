@@ -16,6 +16,12 @@ certificate from the geometric argument and prove the exact passage
 from the section to the whole cone. If large rank computations are
 needed, prepare precise independent requests for the cluster.
 
+See also [X223's review of the principal faces](../X223/REVIEW.md#eleven-tests-at-a-pole)
+for the shared application of the degree calculation. Distinguish
+the ten equations from the degree of the cut. Where possible keep
+the common calculation usable for 20 as well. Leave the other
+companion proof to its own lane.
+
 Use new modules with prefix `QS/Lib/ShellDirection`.
 Preserve the existing proofs, the other named targets, the witnesses
 and all existing generators. If several lanes are needed, derive the

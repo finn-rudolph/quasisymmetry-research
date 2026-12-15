@@ -10,7 +10,7 @@ Run on the cluster after maintenance. Measure the cost of splitting
 generated proof work in the pressure build. Start with [X209](../X209/result.md)
 and its [manifest](../X209/generated.txt). Include X225's continuation if
 available. Inventory other generated modules in Proofs, Data and Lib,
-including X190, X201, X204 and the generators under `lean-pressure/gen/`.
+including X190, X201, X204, X226, X227 and the generators under `lean-pressure/gen/`.
 Compare each distinct workload that is split with the corresponding
 unsplit calculation. Identify any missing or infeasible comparisons
 explicitly. See the [earlier trials](../../rounds/R24/formalization/benchmarks.md).
