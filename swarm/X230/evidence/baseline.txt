@@ -1,0 +1,20 @@
+2026-12-15 04:30:14 EST
+wall=2258.29 user=861.89 sys=177.43 maxrssKiB=3570472 majflt=254247 inputs=84626568 exit=0
+2026-12-15 05:07:52 EST
+[sw] waiting for the previous full pressure check on this workstation
+[sw] no systemd user scope here (a sandbox): running inside run-p2605147-i6826273.scope, whose cap of 5120 MB is the share (SW_MEM_GB does not apply)
+  174 rows, 136 frozen; 2216 project files
+  0 hits
+  exit 0; declarations that use sorry: 58
+  67574 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+  PASS
+Build completed successfully (11842 jobs).
+Fresh-file boundaries, seconds (birth times, then mtime for output and end)
+launcher             1797327014.215     0.000
+check directory      1797328047.393  1033.178
+mathlib.log          1797328186.424   139.030
+build.log            1797328197.598    11.174
+Axioms.lean ready    1797328202.842     5.244
+axioms.out written   1797329271.792  1068.950
+exit                 1797329272.519     0.727
+No fallback lane scope samples

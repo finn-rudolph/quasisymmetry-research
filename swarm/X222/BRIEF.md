@@ -24,3 +24,17 @@ module and the work of other lanes untouched. State precisely what each
 remaining open lemma needs and how it is used. Report any mathematical
 issue promptly. Run `swarm/sw lean-pressure X222 check.sh`, commit named
 files and use `swarm/sw sync X222` for the lane files.
+
+## Setup
+
+Astra xhigh, 2-3, 5 GB, worktree `~/Code/mhd_wt/X222`. Time limit
+5 hours from 2026-12-15 08:34 EST.
+
+Use incremental checks. No clean local builds. Use judgment around
+64 GB peak memory. If a larger peak looks hard to reduce, alert ORCH
+with measurements and options for the user before investing substantial
+time. Apply simple time savings immediately if
+they add no complexity. Leave major speed changes for final profiling.
+Do not split to fit the workstation. For larger builds save the sources
+and exact commands, commit your work, request the cluster run and
+return PAUSED so the slot is free until that work can resume.

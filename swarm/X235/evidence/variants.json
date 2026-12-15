@@ -1,0 +1,61 @@
+{
+  "QS.PressurePlace.Face.amplitudes.eq_24": [
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "direct": 20,
+      "module": "QS.Lib.ParticularPlaceApply",
+      "placeholders": [],
+      "selected": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "direct": 20,
+      "module": "QS.Lib.ParticularPlaceChart",
+      "placeholders": [],
+      "selected": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "direct": 20,
+      "module": "QS.Lib.ParticularPlaceTripleChart",
+      "placeholders": [],
+      "selected": true
+    }
+  ],
+  "QS.ZeroMoment.fderiv_field_tangent": [
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "direct": 179,
+      "module": "QS.Proofs.ZeroMomentTraceCore",
+      "placeholders": [],
+      "selected": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "direct": 93,
+      "module": "QS.Proofs.ZeroMomentReturn",
+      "placeholders": [],
+      "selected": true
+    }
+  ]
+}

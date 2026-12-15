@@ -1,0 +1,1101 @@
+{
+  "QS.ActiveClockField.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 64243,
+    "direct_placeholders": [],
+    "sha256": "bd19f9014e456f650a7b4d367d912e599087469b440aab4562d358f6847effd2"
+  },
+  "QS.ActiveClockField_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 20767,
+    "direct_placeholders": [
+      "QS.ActiveClockField_witness.proof"
+    ],
+    "sha256": "dd8213ec90948fdd6a7de522561a22d9f0f3e03d0ad0daee654890f17ad994b6"
+  },
+  "QS.AngularDefect.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 46008,
+    "direct_placeholders": [],
+    "sha256": "a8d2f69e10a8953da8f33d5bf7cec0a8a49229da9506bea0093ffec3ef6274dd"
+  },
+  "QS.AngularDefect_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 45838,
+    "direct_placeholders": [],
+    "sha256": "0c4eef9b4ed38c4cfe4ceb65e8e9fc166313983761a55b31b72a2d965a6436a7"
+  },
+  "QS.AngularRigidity.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 109870,
+    "direct_placeholders": [
+      "QS.CoreZero.Background.critical_gain",
+      "QS.CoreZero.Background.pressure_elimination",
+      "QS.DefiniteCircle.proof",
+      "QS.RankTransverse.V.Path.bounded_decay",
+      "QS.RankTransverse.V.Path.fast_test",
+      "QS.RankTransverse.V.Path.lift_test",
+      "QS.RankTransverse.V.Path.linear_test",
+      "QS.RankTransverse.V.Path.norm_algebraic",
+      "QS.RankTransverse.V.Path.tilt_algebraic",
+      "QS.RankTransverse.V.Path.zero_bounds"
+    ],
+    "sha256": "bb0923b93266a39d7dcc933a0cf6fb64814d5b853b78bb9269b7f6d1cc12271c"
+  },
+  "QS.AngularRigidity_witness_resonant.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 44012,
+    "direct_placeholders": [],
+    "sha256": "c94fd47e68581f410f597e66a91998f75978e3f19ee93cbaf506c1c217423c08"
+  },
+  "QS.AngularRigidity_witness_varying.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 43911,
+    "direct_placeholders": [],
+    "sha256": "078f8fd202b3b42f727ea2b44b1c19e6fdba56257fc1397f8766daa3a734ab81"
+  },
+  "QS.AxialStrength.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 47474,
+    "direct_placeholders": [],
+    "sha256": "3354910532e73a09ed766a3089c6044e6cf14c267a2ef9a9e6f9fea6a43e1d0e"
+  },
+  "QS.AxialStrength_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 45900,
+    "direct_placeholders": [],
+    "sha256": "a403a016fe86119fda02ecad6673c97e56b4c2babfd1564bbf76c8d86215e12b"
+  },
+  "QS.BinormalKernelRotation.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 49905,
+    "direct_placeholders": [],
+    "sha256": "da45607af80455fa54165a20ec960f6f0157709314309771f2fbc1645e1a864f"
+  },
+  "QS.BinormalKernelRotation_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 46656,
+    "direct_placeholders": [],
+    "sha256": "4fa570f0ea0b8645eb2a37b07b4bd6f13bb44dc829dc5375c6b9ac788c3eacff"
+  },
+  "QS.BinormalMixedRigidity.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 60967,
+    "direct_placeholders": [],
+    "sha256": "7c44f05edebd3e52362c65d1fb04345ede11240720e2efd9520070f0a7cd5c2f"
+  },
+  "QS.BinormalMixedRigidity_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 35206,
+    "direct_placeholders": [
+      "QS.BinormalMixedRigidity_witness.proof"
+    ],
+    "sha256": "621e57b88d5a8ac866bc409321555d229d33a10c1bd5e6e1fbeccb2c0f88bbc0"
+  },
+  "QS.BinormalSliceRigidity.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 66013,
+    "direct_placeholders": [],
+    "sha256": "373e879225c622d7ec0560d851577a0d2bc5eeb29fe9db6bb2bf8301c98fefd3"
+  },
+  "QS.BinormalSliceRigidity_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 35202,
+    "direct_placeholders": [
+      "QS.BinormalSliceRigidity_witness.proof"
+    ],
+    "sha256": "b9feeddf5ba80b2b52a6ae82f2a397a06ed529f16ab62c9567cf84873e67b658"
+  },
+  "QS.BinormalTraceRotation.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 48696,
+    "direct_placeholders": [],
+    "sha256": "51f5263b6ca475f0d3fe01704216e00304159a04156c79cd1de68a1077dcd82e"
+  },
+  "QS.BinormalTraceRotation_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 46823,
+    "direct_placeholders": [],
+    "sha256": "a086448a525367dc3f3f0dcb4b8b344243d019c71b2c09567a8dcad7f9561487"
+  },
+  "QS.CircleRotation.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 59105,
+    "direct_placeholders": [
+      "QS.CoreZero.Background.critical_gain",
+      "QS.CoreZero.Background.pressure_elimination"
+    ],
+    "sha256": "5687caeeb6351d6e12d564f8c85bfac4aad316ce7683025f553b52fa09609642"
+  },
+  "QS.CircleRotation_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 45914,
+    "direct_placeholders": [],
+    "sha256": "3446baf08755fe0e2d156221c13f060de8a32f4d879a06978866bb4e4a50e47f"
+  },
+  "QS.ClockCurveExclusion.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 20756,
+    "direct_placeholders": [
+      "QS.ClockCurveExclusion.proof"
+    ],
+    "sha256": "de7e66db50ad639d7917e8e8fda2585a1f7c9af808f41f9c51b45f3312f5b965"
+  },
+  "QS.ClockCurveExclusion_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 20764,
+    "direct_placeholders": [
+      "QS.ClockCurveExclusion_witness.proof"
+    ],
+    "sha256": "c1e8bda6cf5db8b9f1e3b1fdd48ad342433dc24d5faba75f8b7853984dc8c783"
+  },
+  "QS.ClosedFrenetCircle.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 34812,
+    "direct_placeholders": [],
+    "sha256": "d32ceb1771da0b7cfbb4272fd29c68aeed58f8c6ee37c8dbc0af6c67bf80f9b1"
+  },
+  "QS.ClosedFrenetCircle_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 34990,
+    "direct_placeholders": [],
+    "sha256": "8ac3807f6c3e9c64f8db18bd96e682145f129b4b3ffab2b0c40ca23b6969f739"
+  },
+  "QS.CoreActionExtension.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 48520,
+    "direct_placeholders": [],
+    "sha256": "43119abd8ba7fa2113352b11c4fc6dfbaba1081c87a6ee54e698b697decf6b64"
+  },
+  "QS.CoreActionExtension_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 45981,
+    "direct_placeholders": [],
+    "sha256": "b7f747651816415360559a6e56f3b9580ea4a7fbf29b8265a98d77d252a03d47"
+  },
+  "QS.CubicFirstExclusion.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 16661,
+    "direct_placeholders": [
+      "QS.CubicFirstExclusion.proof"
+    ],
+    "sha256": "c2c00140ce03b513d03e731f24b7d89bb9ad3b414312ff4606dca0b2724507d4"
+  },
+  "QS.CubicFirstExclusion_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 16671,
+    "direct_placeholders": [
+      "QS.CubicFirstExclusion_witness.proof"
+    ],
+    "sha256": "16064578441553153dd6b7110fe683ab684ce4e72173830c47e07d342e026865"
+  },
+  "QS.DefiniteBoozerDisk.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 47977,
+    "direct_placeholders": [],
+    "sha256": "00fb12cc29940055bd904058f0c72ca3e1c28a352236dfeb5b974d9b19673d05"
+  },
+  "QS.DefiniteBoozerDisk_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 26404,
+    "direct_placeholders": [
+      "QS.DefiniteBoozerDisk_witness.proof"
+    ],
+    "sha256": "c7f5c7c6606ae1af88d0a8aa294e22eb3ba01c93dfab7a614be6b56adbe32da6"
+  },
+  "QS.DefiniteCircle.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 26396,
+    "direct_placeholders": [
+      "QS.DefiniteCircle.proof"
+    ],
+    "sha256": "10e3e885c1d0b171c17d7c2fd662802a7819b9009228a20c942fe343bd26eca8"
+  },
+  "QS.DefiniteCircle_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 26410,
+    "direct_placeholders": [
+      "QS.DefiniteCircle_witness.proof"
+    ],
+    "sha256": "d1e5768cee18bf19682b2b842bdf8f49321472f3a814418646ea2e60da74c311"
+  },
+  "QS.ForceFreeProfile.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 109915,
+    "direct_placeholders": [
+      "QS.CoreZero.Background.critical_gain",
+      "QS.CoreZero.Background.pressure_elimination",
+      "QS.DefiniteCircle.proof",
+      "QS.RankTransverse.V.Path.bounded_decay",
+      "QS.RankTransverse.V.Path.fast_test",
+      "QS.RankTransverse.V.Path.lift_test",
+      "QS.RankTransverse.V.Path.linear_test",
+      "QS.RankTransverse.V.Path.norm_algebraic",
+      "QS.RankTransverse.V.Path.tilt_algebraic",
+      "QS.RankTransverse.V.Path.zero_bounds"
+    ],
+    "sha256": "b2c79e149107f3b77cd5ad2253ab49d828b0838b39f13d1ddd2d47d876ade0d2"
+  },
+  "QS.ForceFreeProfile_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 43976,
+    "direct_placeholders": [],
+    "sha256": "76800c30c7bd48cf5ebf21379f7286dbb9a08145141ab0d88bd936fada962839"
+  },
+  "QS.FormalRotation.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 46944,
+    "direct_placeholders": [],
+    "sha256": "887138faa4ef7018d53f560a6d58a4a1f087ecaf5818ac59770474ce5d32df57"
+  },
+  "QS.FormalRotation_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 45991,
+    "direct_placeholders": [],
+    "sha256": "e15bc8dca1314ffb5717e8e1945b86026b2cf53a589b3d986564c35ceb642737"
+  },
+  "QS.IndependentClockDimension.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 21141,
+    "direct_placeholders": [
+      "QS.IndependentClockDimension.proof"
+    ],
+    "sha256": "78bd74da9f95896d796d9d75c2e6d29af2508fca91ff941181ecb12de92baec2"
+  },
+  "QS.IndependentClockDimension_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 20766,
+    "direct_placeholders": [
+      "QS.IndependentClockDimension_witness.proof"
+    ],
+    "sha256": "62f2101dfaa6f2307c6d308a5468f76b4dd9c7c6cca3642decac001c3bc0ec7d"
+  },
+  "QS.IndependentClockExclusion.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 20757,
+    "direct_placeholders": [
+      "QS.IndependentClockExclusion.proof"
+    ],
+    "sha256": "701402893c48d725f4ff794f070669003fadefec0a758d3dcf72a462fb554a8a"
+  },
+  "QS.IndependentClockExclusion_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 20769,
+    "direct_placeholders": [
+      "QS.IndependentClockExclusion_witness.proof"
+    ],
+    "sha256": "29f1359f4a1d5d2d2ae2af7a3d915435c620e872e0aa57ed1443fea9d923696b"
+  },
+  "QS.JointBoozerAtlas.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 46507,
+    "direct_placeholders": [],
+    "sha256": "0a582558dfbb317a1706fd8bc2a6625766448f52fefcef90daff819437803116"
+  },
+  "QS.JointBoozerAtlas_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 45554,
+    "direct_placeholders": [],
+    "sha256": "326764f78beffd870e15879ae413b1839146f3f5f39ed085481b29aa82367348"
+  },
+  "QS.MagneticTimeAnalytic.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 48321,
+    "direct_placeholders": [],
+    "sha256": "8a3c2c2564a8d032982f6942cee2356597959ac82affca6272e3e2491b863aa6"
+  },
+  "QS.MagneticTimeAnalytic_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 29758,
+    "direct_placeholders": [],
+    "sha256": "0b5574eec49a4723ffe1d02a88519ebfecc1f3745bc77131760141f48e9b6cfa"
+  },
+  "QS.NonzeroPairingJoin.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 52052,
+    "direct_placeholders": [],
+    "sha256": "1d8ecac7edb91cc4b8cbf7213447de5ee76d5ecfdc96ab707b0c471d4b8b193a"
+  },
+  "QS.NonzeroPairingJoin_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 45911,
+    "direct_placeholders": [],
+    "sha256": "69f01d316cab46ffa0d01a9d43aa6eea1ac26297571f1032a79d6cfac57f5b25"
+  },
+  "QS.ParticularAlg.Disk.Ring": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 12160,
+    "direct_placeholders": [],
+    "sha256": "dd40a11e6038b767aea9137ede2c08f0123f33362d6b9b0186883e4c801c157b"
+  },
+  "QS.ParticularAlg.Disk.Ring.mk": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 12160,
+    "direct_placeholders": [],
+    "sha256": "dd40a11e6038b767aea9137ede2c08f0123f33362d6b9b0186883e4c801c157b"
+  },
+  "QS.ParticularAlgebraicity.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 61328,
+    "direct_placeholders": [
+      "QS.ParticularAlg.fast_branch",
+      "QS.ParticularAlg.fast_early",
+      "QS.ParticularAlg.fast_pair",
+      "QS.ParticularAlg.signed_limits"
+    ],
+    "sha256": "0a834849f981e594e256a361bb4389187967a874ab414cfc6c19eee6ec3dc8ff"
+  },
+  "QS.ParticularAlgebraicity_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 17564,
+    "direct_placeholders": [
+      "QS.ParticularAlgebraicity_witness.proof"
+    ],
+    "sha256": "eab099f457913acf6586540e8834d31aec81c333bdb7eedc3a9614e61b56a8df"
+  },
+  "QS.ParticularConics.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 69212,
+    "direct_placeholders": [
+      "QS.ParticularAlg.fast_branch",
+      "QS.ParticularAlg.fast_early",
+      "QS.ParticularAlg.fast_pair",
+      "QS.ParticularAlg.signed_limits",
+      "QS.PressurePlace.Orbit.double_test",
+      "QS.PressurePlace.Orbit.fast_coeff",
+      "QS.PressurePlace.Orbit.finite_mixture",
+      "QS.PressurePlace.Orbit.half_residual",
+      "QS.PressurePlace.Orbit.linear_coeff",
+      "QS.PressurePlace.Orbit.linear_test",
+      "QS.PressurePlace.Orbit.n_projection",
+      "QS.PressurePlace.Orbit.spin_fine",
+      "QS.PressurePlace.Orbit.spin_lift",
+      "QS.PressurePlace.Orbit.spin_test",
+      "QS.PressurePlace.Orbit.tilt_both",
+      "QS.PressurePlace.Orbit.zero_one_sided",
+      "QS.PressurePlace.Orbit.zero_slow"
+    ],
+    "sha256": "10723de841a09fde42f7837ba8ca17271b4cc33f3cfe11d9fc1601e70113c5d4"
+  },
+  "QS.ParticularConics_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 17555,
+    "direct_placeholders": [
+      "QS.ParticularConics_witness.proof"
+    ],
+    "sha256": "50519cccdf47ccdc56dacd311efe07b4d2d0e567a9a6ee8698b9616f3f8a9d51"
+  },
+  "QS.ParticularPlaces.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 61018,
+    "direct_placeholders": [
+      "QS.PressurePlace.Orbit.double_test",
+      "QS.PressurePlace.Orbit.fast_coeff",
+      "QS.PressurePlace.Orbit.finite_mixture",
+      "QS.PressurePlace.Orbit.half_residual",
+      "QS.PressurePlace.Orbit.linear_coeff",
+      "QS.PressurePlace.Orbit.linear_test",
+      "QS.PressurePlace.Orbit.n_projection",
+      "QS.PressurePlace.Orbit.spin_fine",
+      "QS.PressurePlace.Orbit.spin_lift",
+      "QS.PressurePlace.Orbit.spin_test",
+      "QS.PressurePlace.Orbit.tilt_both",
+      "QS.PressurePlace.Orbit.zero_one_sided",
+      "QS.PressurePlace.Orbit.zero_slow"
+    ],
+    "sha256": "5535485a22317150de686fb684e21ff40458a21a0b9340ff4407509c2c9232bc"
+  },
+  "QS.ParticularPlaces_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 20392,
+    "direct_placeholders": [
+      "QS.ParticularPlaces_witness.proof"
+    ],
+    "sha256": "ee254380c06f32b1e82da5c7345b59c2ecbd2b14327ad361e3a294596951cfa7"
+  },
+  "QS.PeriodicMomentRigidity.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 58843,
+    "direct_placeholders": [],
+    "sha256": "ea5b3aa69112726ec7d2b9826d2fe76f57b4587184e9fc3bed307d7dd84cac9f"
+  },
+  "QS.PeriodicMomentRigidity_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 24863,
+    "direct_placeholders": [],
+    "sha256": "a004aad602c499c2c2b47c9b48cc3ecf4a0cc4d0537434ad3d340fc06637c43e"
+  },
+  "QS.PreferredHelicity.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 38763,
+    "direct_placeholders": [],
+    "sha256": "717c41f42af75a19bb8e9ca9b4b052569d2421cfd3ed4373351dae990ba4ce80"
+  },
+  "QS.PressureP6Rigidity.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 16661,
+    "direct_placeholders": [
+      "QS.PressureP6Rigidity.proof"
+    ],
+    "sha256": "b6b8a083bb0e1e894466674a00e4b5879b25ef63f189053f2fb19604728073dd"
+  },
+  "QS.PressureP6Rigidity_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 16661,
+    "direct_placeholders": [
+      "QS.PressureP6Rigidity_witness.proof"
+    ],
+    "sha256": "60e67bbaadf14bcfa692fde199ead33b626fd4e910799ee8cbc18ca5b359f399"
+  },
+  "QS.PressureRigidity.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 110443,
+    "direct_placeholders": [
+      "QS.CoreZero.Background.critical_gain",
+      "QS.CoreZero.Background.pressure_elimination",
+      "QS.DefiniteCircle.proof",
+      "QS.RankTransverse.V.Path.bounded_decay",
+      "QS.RankTransverse.V.Path.fast_test",
+      "QS.RankTransverse.V.Path.lift_test",
+      "QS.RankTransverse.V.Path.linear_test",
+      "QS.RankTransverse.V.Path.norm_algebraic",
+      "QS.RankTransverse.V.Path.tilt_algebraic",
+      "QS.RankTransverse.V.Path.zero_bounds"
+    ],
+    "sha256": "fdbcc6f4463ef77db164840bb08d5b9c04b96565bc5714a133f43ea7fa080b3d"
+  },
+  "QS.PressureRows.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 48519,
+    "direct_placeholders": [],
+    "sha256": "ca2f74e0aaa54858712c62d62ced76912dbdb1e7b3c8e6b431704e7f7ba2705b"
+  },
+  "QS.PressureRows_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 33722,
+    "direct_placeholders": [
+      "QS.PressureRows_witness.proof"
+    ],
+    "sha256": "c13527ebcc8273cafd5d44a8ef2ed380bc71f614df361ce3aff6637d2a255b58"
+  },
+  "QS.PrimitiveRanks.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 47568,
+    "direct_placeholders": [],
+    "sha256": "2becc7a54033bdb3f3aaaa6471a5d2fb21774271c0b6780f8e49c0b850923e44"
+  },
+  "QS.PrimitiveRanks_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 47068,
+    "direct_placeholders": [],
+    "sha256": "1c36d2e9d831f23300444d2090dbb9b63422398954be84107d3e60d535a491db"
+  },
+  "QS.PropagateRotation.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 59128,
+    "direct_placeholders": [],
+    "sha256": "e7e61fef6994d807b8adc159ab5f3997a25dda13c9ad11583a29ab660e4499ad"
+  },
+  "QS.PropagateRotation_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 45911,
+    "direct_placeholders": [],
+    "sha256": "6abbb58dc2c0f8dbec2dad8d7194022b06124e74c138410a2839ec682123ebd3"
+  },
+  "QS.QuarticRigidity.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 76451,
+    "direct_placeholders": [
+      "QS.ParticularAlg.fast_branch",
+      "QS.ParticularAlg.fast_early",
+      "QS.ParticularAlg.fast_pair",
+      "QS.ParticularAlg.signed_limits",
+      "QS.PressurePlace.Orbit.double_test",
+      "QS.PressurePlace.Orbit.fast_coeff",
+      "QS.PressurePlace.Orbit.finite_mixture",
+      "QS.PressurePlace.Orbit.half_residual",
+      "QS.PressurePlace.Orbit.linear_coeff",
+      "QS.PressurePlace.Orbit.linear_test",
+      "QS.PressurePlace.Orbit.n_projection",
+      "QS.PressurePlace.Orbit.spin_fine",
+      "QS.PressurePlace.Orbit.spin_lift",
+      "QS.PressurePlace.Orbit.spin_test",
+      "QS.PressurePlace.Orbit.tilt_both",
+      "QS.PressurePlace.Orbit.zero_one_sided",
+      "QS.PressurePlace.Orbit.zero_slow",
+      "QS.Quartic.Ellipse.Half.pu23_check",
+      "QS.Quartic.Ellipse.Half.pv32_check",
+      "QS.Quartic.Ellipse.Half.transferRemainder"
+    ],
+    "sha256": "79b65e552d9295862b3cde54c3f1ff558be7366b42d9228d3a7dd4e70d9d63f9"
+  },
+  "QS.QuarticRigidity_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 16659,
+    "direct_placeholders": [
+      "QS.QuarticRigidity_witness.proof"
+    ],
+    "sha256": "45ada4996de3c292fd5e192c30b6719d4bfcf3c689738c4f8d7c186c3fb4812e"
+  },
+  "QS.RadialTransport.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 46147,
+    "direct_placeholders": [],
+    "sha256": "45d70c89911c54b846ab7c69520dcff7126eeebc8b4f59dc51179f0c82615e56"
+  },
+  "QS.RadialTransport_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 33696,
+    "direct_placeholders": [
+      "QS.RadialTransport_witness.proof"
+    ],
+    "sha256": "6c2049aea868252f2e62041d1df4d60239df5e54abd2fb36021552174162fede"
+  },
+  "QS.RankOneCircle.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 93712,
+    "direct_placeholders": [
+      "QS.RankTransverse.V.Path.bounded_decay",
+      "QS.RankTransverse.V.Path.fast_test",
+      "QS.RankTransverse.V.Path.lift_test",
+      "QS.RankTransverse.V.Path.linear_test",
+      "QS.RankTransverse.V.Path.norm_algebraic",
+      "QS.RankTransverse.V.Path.tilt_algebraic",
+      "QS.RankTransverse.V.Path.zero_bounds"
+    ],
+    "sha256": "965d400fd4fe81b9061e61e58f2cdf3a1d8713e173d0b8814ad26f5ecce47abd"
+  },
+  "QS.RankOneCircle_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 35206,
+    "direct_placeholders": [
+      "QS.RankOneCircle_witness.proof"
+    ],
+    "sha256": "c5c78f12e1ee168b2257916678146541470ea15a04910702233275c755340c0a"
+  },
+  "QS.RankOneDisk.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 51321,
+    "direct_placeholders": [],
+    "sha256": "d1f2aaf605f966fb88616805142c574d264ecb198b514ea3b0cec292351d4d35"
+  },
+  "QS.RankOneDisk_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 35204,
+    "direct_placeholders": [
+      "QS.RankOneDisk_witness.proof"
+    ],
+    "sha256": "03e9788bd99cb2ab72a04f030a3edfa23b626389acf0d3efdb89bae7e990b5af"
+  },
+  "QS.RegularAngularAction.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 49471,
+    "direct_placeholders": [],
+    "sha256": "e15d1c4ea591bcf4abec60960145d6c62a9777385ddfd4af2067fbfd9ecf639e"
+  },
+  "QS.RegularAngularAction_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 45544,
+    "direct_placeholders": [],
+    "sha256": "d4173e9439e36c1a39910784198916fa5bc080f81940fb2e629a0f9da68f5557"
+  },
+  "QS.ResonantAzimuthal.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 48248,
+    "direct_placeholders": [],
+    "sha256": "5c264bce9c07b153ef47cb01451636d0070f3347d5d38ed7446e05b05713a1d6"
+  },
+  "QS.ResonantAzimuthal_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 45839,
+    "direct_placeholders": [],
+    "sha256": "0d172691c15c94b69b4a6ca3aa500bc26b10947c5c7980560e4b8b6cd7e07f7b"
+  },
+  "QS.SingularDefectBounds.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 47529,
+    "direct_placeholders": [],
+    "sha256": "748bbb602010080a131945ab30afa23957ff8c6712c41d0dd3045b54146db3bc"
+  },
+  "QS.SingularDefectBounds_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 46937,
+    "direct_placeholders": [],
+    "sha256": "cbc77067aa0c89da6f2485d6a05038fd61e98c6da3cb6c82696beb09ad7f95d2"
+  },
+  "QS.TransverseKernelRigidity.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 80971,
+    "direct_placeholders": [
+      "QS.RankTransverse.V.Path.bounded_decay",
+      "QS.RankTransverse.V.Path.fast_test",
+      "QS.RankTransverse.V.Path.lift_test",
+      "QS.RankTransverse.V.Path.linear_test",
+      "QS.RankTransverse.V.Path.norm_algebraic",
+      "QS.RankTransverse.V.Path.tilt_algebraic",
+      "QS.RankTransverse.V.Path.zero_bounds"
+    ],
+    "sha256": "2980326c818dff5fd93bec3d1f5c0c2b677459693d11c1189c1c191aa6dd734b"
+  },
+  "QS.TransverseKernelRigidity_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 35205,
+    "direct_placeholders": [
+      "QS.TransverseKernelRigidity_witness.proof"
+    ],
+    "sha256": "ed4baa75838010afb1c634cda58163bea1f90cb1d895ad7508f8eea3b7f6409a"
+  },
+  "QS.ZeroHessianCircle.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 63532,
+    "direct_placeholders": [],
+    "sha256": "b2765342389cd15cd05b62d48a7e862616ffe9990860eb2b5ef8b782356c3bdb"
+  },
+  "QS.ZeroHessianCircle_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 46041,
+    "direct_placeholders": [],
+    "sha256": "33d80745ba01792d52157901cb6fb01a5351b530cde33b6bc3e961421034f0a7"
+  },
+  "QS.ZeroHessianMoments.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 49409,
+    "direct_placeholders": [],
+    "sha256": "5c6ce51df0076bc5295473fe34cc751bfc7096045392c6f1d47cecf5ecea8c03"
+  },
+  "QS.ZeroHessianMoments_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 47690,
+    "direct_placeholders": [],
+    "sha256": "9222d476532d9d238b8f2adaddfa635ded54bc8f200c7332cfe10cc0b7e3e644"
+  },
+  "QS.ZeroHessianRotation.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "count": 57133,
+    "direct_placeholders": [
+      "QS.CoreZero.Background.critical_gain",
+      "QS.CoreZero.Background.pressure_elimination"
+    ],
+    "sha256": "111e3a9d4fc94bcb8778226b4db0e8132118a9037e0230898f302afe60c7b519"
+  },
+  "QS.ZeroHessianRotation_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 46055,
+    "direct_placeholders": [],
+    "sha256": "a29fd22373a8ed07120d4cb93ee5828271b8548dd0a9e79eced3f5f3616211e2"
+  },
+  "QS.ZeroHessianRotation_witness_quartic.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 47713,
+    "direct_placeholders": [],
+    "sha256": "6826c8fef5efab012c5e5bf7139c112554ee5cec1f94358dae3ddec0b76339db"
+  },
+  "QS.ZeroPairingJoin.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 57893,
+    "direct_placeholders": [],
+    "sha256": "e75b523fb824b4a8f662548a99c7f84260668f3a56398089a2ed6e3f681947d4"
+  },
+  "QS.ZeroPairingJoin_witness.proof": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count": 45561,
+    "direct_placeholders": [],
+    "sha256": "580d19994a20f6c9738977bfafbed3e286908fb2e7877d4f67f9e163f261abd4"
+  }
+}

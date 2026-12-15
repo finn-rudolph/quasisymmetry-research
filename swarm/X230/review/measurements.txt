@@ -1,0 +1,32 @@
+stock wall from stamps, waiting/startup, generated script to output 2258.3034660816193 1033.178128004074 1068.9500398635864
+profile wall from stamps, launch to output 733.1554329395294 474.45092606544495
+GNU time records
+stock.time wall=2258.29 user=861.89 sys=177.43 maxrssKiB=3570472 majflt=254247 inputs=84626568 exit=0
+profile.time wall=733.05 user=414.04 sys=144.55 maxrssKiB=3440356 majflt=240358 inputs=78868288 exit=0
+modules, axiom calls, summed seconds, private seconds 2177 67574 4.705833024 3.388601057
+roots, summed function seconds 88 191.272739063
+wall s, CPU s, process reads MiB, major faults
+startup 274.03511619300116 126.87 28937.12890625 209368
+through output 473.2873433470377 312.65 33135.078125 223928
+write 0.08911385998362675 0.08999999999997499 0.0 0
+proof walks 191.31157373293536 179.76 3661.12890625 12099
+QS.DefiniteCircle.proof 0.031399669 0.006050776
+QS.PressureRigidity.proof 127.153621462 8.65590554
+QS.QuarticRigidity.proof 6.707355691 1.232278596
+QS.TransverseKernelRigidity.proof 98.829429118 4.899188959
+references 232.7324962169514 225.08999999999997 3455.14453125 6834
+cache hits 14.799581315019168 10.430000000000007 1370.17578125 6590
+sample count, worst spacing s 2283 0.22299999999813735
+HWM KiB at first marker, at end, max sampled 3440356 3440356 3440356.0
+largest sampled RSS, associated anon and file KiB 3430396.0 172680.0 3257716.0
+largest sampled anon KiB and cgroup GiB 549632.0 4.970451354980469
+launch start cgroup file refaults and I/O PSI some seconds 16018498.0 85.275526
+start end cgroup file refaults and I/O PSI some seconds 3043687.0 8.090311
+review audit window, seconds. Approximate whole-scope counters from nearest samples
+stock wall s 705.8071870803833 sample bounds 1797331414.064 1797332119.937 worst gap 3.4060001373291016
+CPU s, max current GiB, max anon MiB, max file GiB 600.545105 5.0 690.875 4.286159515380859
+major faults, file refaults, PSI io some s 147206.0 10028723.0 65.500399
+candidate wall s 575.4532535076141 sample bounds 1797332846.293 1797333421.662 worst gap 3.3990001678466797
+CPU s, max current GiB, max anon MiB, max file GiB 359.714896 4.999835968017578 717.4296875 4.335186004638672
+major faults, file refaults, PSI io some s 287924.0 24988779.0 132.959777
+reduction in this pair (%) 18.46877390296726

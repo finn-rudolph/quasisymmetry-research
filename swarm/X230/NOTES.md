@@ -1,0 +1,7 @@
+STATUS 05:25 | now: done | since last: ordinary check PASS, audit 1069 s vs 474 s with identical 67574 AX and 88 PROOF rows | next: ORCH review of direct dependency cache
+
+See result.md for measurements, limits and reproduction. No mathematical GAP. No changes to either project or the shared checker. All runs ended. The audit compares the pressure tree 09f1ff64717008befae93f132440e7fad03a683c from 0d63a51. The original wrapper exited 0 with PASS. Its launcher lost the fallback scope trace after I edited the running shell script. Baseline evidence is from GNU time and surviving file timestamps and logs. The repaired observer covered the profile. Check the retained inputs with sha256sum -c swarm/X230/evidence/sha256.txt in this worktree. Do not rerun the whole checks to read the reports.
+
+A second complete traversal of the project is unnecessary for the candidate review. The small change in evidence/cache.diff.txt is against the AXIOMS_LEAN template, not an applied patch. The profile ran this candidate with timing, plus four diagnostics after output. Five overlapping X204 closures account for the large reuse. The underlying project still has 58 distinct named dependencies in the proof status rows, none assigned to X230. Last inbox check 05:25 EST, no file.
+
+The worktree Git index is mounted read-only in this sandbox. Direct sync could not get approval. Use the approved Git commands to commit named files, check that the working tree and index are clean and run swarm/sw sync X230 with a scratch copy of that clean index.
