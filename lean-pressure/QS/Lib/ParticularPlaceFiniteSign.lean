@@ -50,9 +50,9 @@ theorem Rows.QIdentity.finite_signed (hq : Rows.QIdentity h r x p Y)
   linear_combination e
 
 theorem no_quadratic {μ : ℂ} (hq : 40 * μ ^ 2 - 23 * μ + 1 = 0)
-    (hc : 1680 * μ ^ 4 - 486 * μ ^ 3 - 767 * μ ^ 2 + 358 * μ - 11 = 0) : False := by
-  have he : μ = -1 / 17 := by
-    linear_combination 40 / 1581 * (hc - (42 * μ ^ 2 + 12 * μ - 533 / 40) * hq)
+    (hc : 80 * μ ^ 2 - 77 * μ + 2 = 0) : False := by
+  have he : μ = 0 := by
+    linear_combination (2 * hq - hc) / 31
   rw [he] at hq
   norm_num at hq
 

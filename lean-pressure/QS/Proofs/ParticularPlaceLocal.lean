@@ -1,6 +1,7 @@
 module
 
 public import QS.Proofs.ParticularPlaceZero
+public import QS.Proofs.ParticularPlaceC
 public import QS.Lib.ParticularPlaceRegular
 
 /-! The finite coefficient tests from X151 C, E and H. -/
@@ -16,36 +17,8 @@ variable {d : PressureData} {U : Set ℝ} {s : ℝ} (a : Orbit d U s)
 
 include a
 
-theorem finite_quadratic (hv : IsPlace v) (hk : v (d.coord s 0) = 1) :
-    Scale a.curve v (d.germX s)⁻¹ →
-    1 < v (d.germX s) →
-    HasLimit v ((d.germX s)⁻¹ * (d.coord s 2)) 1 →
-    ∀ μ : ℂ, HasLimit v ((d.germX s)⁻¹ * (a.curve.diff (d.germX s) / (d.germX s))) μ →
-    μ ≠ 1 →
-      1680 * μ ^ 4 - 486 * μ ^ 3 - 767 * μ ^ 2 + 358 * μ - 11 = 0 := sorry
-
-theorem finite_equal (hv : IsPlace v) (hk : v (d.coord s 0) = 1) :
-    Scale a.curve v (d.germX s)⁻¹ →
-    1 < v (d.germX s) →
-    HasLimit v ((d.germX s)⁻¹ * (d.coord s 2)) 1 →
-    HasLimit v ((d.germX s)⁻¹ * (a.curve.diff (d.germX s) / (d.germX s))) 1 →
-    v ((d.coord s 2) ^ 2 + (d.coord s 3) ^ 2) = v ((d.germX s) ^ 2) →
-    ∀ A : ℂ, HasLimit v ((d.germX s)⁻¹ * (d.coord s 3)) A →
-    A ≠ 0 →
-    A * (A ^ 2 + 1) = 0 := sorry
-
-theorem finite_fractional (hv : IsPlace v) (hk : v (d.coord s 0) = 1) :
-    Scale a.curve v (d.germX s)⁻¹ →
-    1 < v (d.germX s) →
-    HasLimit v ((d.germX s)⁻¹ * (d.coord s 2)) 1 →
-    HasLimit v ((d.germX s)⁻¹ * (a.curve.diff (d.germX s) / (d.germX s))) 1 →
-    v ((d.coord s 2) ^ 2 + (d.coord s 3) ^ 2) = v ((d.germX s) ^ 2) →
-    1 < v (d.coord s 3) →
-    v (d.coord s 3) < v (d.germX s) →
-      let q := ord v (d.coord s 3) / ord v (d.germX s)
-      (2 * q + 7) * (q ^ 2 + 5 * q - 4) = 0 := sorry
-
-theorem finite_regular (hv : IsPlace v) (hk : v (d.coord s 0) = 1) :
+/-- The remaining reduced Q₄ test in X151 C. -/
+theorem finite_quartic (hv : IsPlace v) (hk : v (d.coord s 0) = 1) :
     Scale a.curve v (d.germX s)⁻¹ →
     1 < v (d.germX s) →
     HasLimit v ((d.germX s)⁻¹ * (d.coord s 2)) 1 →
@@ -53,7 +26,6 @@ theorem finite_regular (hv : IsPlace v) (hk : v (d.coord s 0) = 1) :
     v ((d.coord s 2) ^ 2 + (d.coord s 3) ^ 2) = v ((d.germX s) ^ 2) →
     ∀ A K : ℂ, HasLimit v (d.coord s 3) A →
     HasLimit v ((d.coord s 0) ^ 2) K →
-      14 * K * A - 13 * K * d.profiles.I₂ + 37 * d.profiles.n = 0 ∧
       98 * K * A - 91 * K * d.profiles.I₂ - 61 * d.profiles.n = 0 := sorry
 
 theorem finite_signed (hv : IsPlace v) (hk : v (d.coord s 0) = 1) :
@@ -81,8 +53,12 @@ theorem finite_polar (hv : IsPlace v) (hk : v (d.coord s 0) = 1) :
 theorem finite (hv : IsPlace v) (hk : v (d.coord s 0) = 1) :
     v (d.germX s) ≤ 1 ∧ v (d.coord s 2) ≤ 1 ∧ v (d.coord s 3) ≤ 1 := by
   have e : FiniteTests a.curve d.profiles v (d.germX s) (d.coord s 2) (d.coord s 3) :=
-    ⟨a.finite_quadratic hv hk, a.finite_equal hv hk, a.finite_fractional hv hk,
-      a.finite_regular hv hk, a.finite_signed hv hk, a.finite_polar hv hk⟩
+    ⟨fun l hx hp _ hd hne => a.c.quadratic a.motion l hk hx hp hd hne,
+      fun l hx hp hd _ _ hy _ => a.c.equal l hk hx hp hd hy,
+      fun l hx hp hd _ => a.c.fractional l hk hx hp hd,
+      fun l hx hp hd he A K hy hk' =>
+        ⟨a.c.regular l hk hx hp hd hy hk', a.finite_quartic hv hk l hx hp hd he A K hy hk'⟩,
+      a.finite_signed hv hk, a.finite_polar hv hk⟩
   exact e.finish a.motion a.q hv hk a.nonzero
 
 end QS.PressurePlace.Orbit

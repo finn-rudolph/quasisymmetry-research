@@ -46,7 +46,7 @@ structure FiniteTests (h : Curve F k) (r : PressureProfiles) (v : Valuation F �
     (x p Y : F) : Prop where
   quadratic : Scale h v x⁻¹ → 1 < v x → HasLimit v (x⁻¹ * p) 1 →
     ∀ μ : ℂ, HasLimit v (x⁻¹ * (h.diff x / x)) μ → μ ≠ 1 →
-      1680 * μ ^ 4 - 486 * μ ^ 3 - 767 * μ ^ 2 + 358 * μ - 11 = 0
+      80 * μ ^ 2 - 77 * μ + 2 = 0
   equal : Scale h v x⁻¹ → 1 < v x → HasLimit v (x⁻¹ * p) 1 →
     HasLimit v (x⁻¹ * (h.diff x / x)) 1 → v (p ^ 2 + Y ^ 2) = v (x ^ 2) →
     ∀ A : ℂ, HasLimit v (x⁻¹ * Y) A → A ≠ 0 → A * (A ^ 2 + 1) = 0

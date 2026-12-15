@@ -1,6 +1,7 @@
 module
 
-public import QS.Proofs.ParticularPlaceState
+public import QS.Proofs.ParticularPlaceC
+public import QS.Lib.ParticularPlaceCZeroValue
 public import QS.Lib.ParticularPlaceInitial
 
 /-! Local reductions at curvature zeros. -/
@@ -19,11 +20,6 @@ include a
 theorem zero_growth (hv : IsPlace v) (hk : v (d.coord s 0) < 1) :
     v (d.coord s 0 ^ 2 * d.coord s 2) ≤ 1 ∧
     v (d.coord s 0 ^ 2 * d.coord s 3) ≤ 1 := sorry
-
-theorem zero_other_initial (hv : IsPlace v) (hk : v (d.coord s 0) < 1) {X P b : ℂ}
-    (hz : ZeroData v d.profiles.n (d.coord s 0) (d.germX s) (d.coord s 2) (d.coord s 3) X P b)
-    (h0 : (X ^ 2 + 1) * ((X + 2 * (P - X)) ^ 2 + 1) ≠ 0) :
-    coC X (P - X) = 0 ∧ coM X (P - X) = 0 := sorry
 
 /-- D §1. The second possibility with nonzero leading speed. -/
 theorem zero_second (hv : IsPlace v) (hk : v (d.coord s 0) < 1) {j b : ℂ}
@@ -59,7 +55,8 @@ theorem zero (hv : IsPlace v) (hk : v (d.coord s 0) < 1) :
   have ha := zero_alternatives hz.eqn (by
     by_cases h0 : (X ^ 2 + 1) * ((X + 2 * (P - X)) ^ 2 + 1) = 0
     · exact .inl h0
-    exact .inr ⟨hi.resolve_left h0, a.zero_other_initial hv hk hz h0⟩)
+    exact .inr ⟨hi.resolve_left h0, zero_CM_initial a.c
+      (Rows.m_germ a.reg a.mem a.part a.rows.1 a.curve) a.motion hv hk hz h0⟩)
   obtain ⟨j, hj, rfl, hx⟩ := ha
   by_cases hb : b = 0
   · have hp' := hz.rate
