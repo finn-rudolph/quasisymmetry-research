@@ -1,4 +1,4 @@
-Last updated 2026-12-15 03:09 by the orchestrator
+Last updated 2026-12-15 03:10 by the orchestrator
 
 # Round 24: lanes
 
@@ -63,7 +63,13 @@ X220 reserved for [Bounded tilt and spin corrections (21)](../../swarm/X220/BRIE
 
 X221 reserved for [Linear tilt at poles (21)](../../swarm/X221/BRIEF.md), Astra xhigh, after X200.
 
-Next free IDs: M262 (Claude, on hold), X222 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X222 reserved for [Signed limits on the pressure conic (20)](../../swarm/X222/BRIEF.md), Astra xhigh, after X199.
+
+X223 reserved for [The boundary curve for transcendental norm (20)](../../swarm/X223/BRIEF.md), Astra xhigh, after X199.
+
+X224 reserved for [The two finite comparisons on the fast branch (20)](../../swarm/X224/BRIEF.md), Astra xhigh, after X199.
+
+Next free IDs: M262 (Claude, on hold), X225 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
