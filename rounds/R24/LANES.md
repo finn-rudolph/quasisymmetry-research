@@ -1,4 +1,4 @@
-Last updated 2026-12-14 22:08 by the orchestrator
+Last updated 2026-12-15 03:45 by the orchestrator
 
 # Round 24: lanes
 
@@ -41,13 +41,31 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The four unstarted proof briefs moved from M258–M261 to X187–X190.
 
-X201 reserved for [the formal moving arc of 14](../../swarm/X201/BRIEF.md), Astra xhigh, after X190.
+X207 reserved for [high modes of 34](../../swarm/X207/BRIEF.md), Astra xhigh, after X206.
 
-X203 reserved for [the gauged disk of 12](../../swarm/X203/BRIEF.md), Astra xhigh, after X202.
+X212 reserved for [Excluding the first cubic (26)](../../swarm/X212/BRIEF.md), Astra xhigh.
 
-X205 reserved for [the binormal slice of 15](../../swarm/X205/BRIEF.md), Astra xhigh, after X190.
+X214 reserved for [Four rows with an independent clock (28)](../../swarm/X214/BRIEF.md), Astra xhigh.
 
-Next free IDs: M262 (Claude, on hold), X206 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X215 reserved for [Assembly of level six rigidity and circularity (29–30)](../../swarm/X215/BRIEF.md), Astra xhigh.
+
+X217 reserved for [pressure elimination in 39](../../swarm/X217/BRIEF.md), Astra xhigh, after X216.
+
+X218 reserved for [The unrestricted pressure residual (21)](../../swarm/X218/BRIEF.md), Astra xhigh, after X200.
+
+X219 reserved for [Two signed limits at zero curvature (21)](../../swarm/X219/BRIEF.md), Astra xhigh, after X200.
+
+X220 reserved for [Bounded tilt and spin corrections (21)](../../swarm/X220/BRIEF.md), Astra xhigh, after X200.
+
+X221 reserved for [Linear tilt at poles (21)](../../swarm/X221/BRIEF.md), Astra xhigh, after X200.
+
+X222 reserved for [Signed limits on the pressure conic (20)](../../swarm/X222/BRIEF.md), Astra xhigh, after X199.
+
+X223 reserved for [The boundary curve for transcendental norm (20)](../../swarm/X223/BRIEF.md), Astra xhigh, after X199.
+
+X224 reserved for [The two finite comparisons on the fast branch (20)](../../swarm/X224/BRIEF.md), Astra xhigh, after X223.
+
+Next free IDs: M262 (Claude, on hold), X225 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -145,17 +163,27 @@ this table: the ID in the first column, the State in the last, starting with END
 | M257 | formal rotation near a circular core | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 19:23, 5 h | ENDED. Interrupted for the model change. [Continued in X194](../../swarm/X194/BRIEF.md). Opus 79 turns, 1,213,840 ms, $6.01 reported. |
 | X191 | radial transport for the definite disk | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 19:46, 4 h | ENDED. [18 proved](../../swarm/X191/result.md). [All six replays passed](../../swarm/X191/evidence/replay.txt). Astra 14,987,921 tokens. |
 | X192 | rotation from the binormal trace | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-14 19:46, 4 h | ENDED. [37 proved](../../swarm/X192/result.md). [All six kernels accepted 32, 36 and 37](../../swarm/X192/evidence/replay.txt). Astra 22,082,176 tokens. |
-| X193 | rotation with the binormal in the kernel | worktree, Astra xhigh, 14-15, 4 GB | 2026-12-14 19:46, 4 h | ENDED. [38 proved](../../swarm/X193/result.md). Astra 46,021,206 tokens. |
+| X193 | rotation with the binormal in the kernel | worktree, Astra xhigh, 14-15, 4 GB | 2026-12-14 19:46, 4 h | ENDED. [38 proved](../../swarm/X193/result.md). [All six replays passed](../../swarm/X193/evidence/replay.txt). Astra 46,021,206 tokens. |
 | X194 | formal rotation at the core | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 19:46, 4 h | ENDED. [36 proved even without speed density](../../swarm/X194/result.md). [Replay passed](../../swarm/X192/evidence/replay.txt). Astra 20,207,985 tokens. |
 | X187 | the remaining Frenet identities | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-14 19:54, 5 h | ENDED. [32 proved](../../swarm/X187/result.md). [Replay passed](../../swarm/X192/evidence/replay.txt). Astra 13,132,161 tokens. |
 | X188 | the local chart near a definite axis | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 19:55, 5 h | ENDED. [17 proved](../../swarm/X188/result.md). [Replay passed](../../swarm/X189/evidence/replay.txt). Astra 24,442,709 tokens. |
 | X189 | local continuation at nonzero pairing | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 20:36, 5 h | ENDED. [Local continuation in 33 proved](../../swarm/X189/result.md). [All six kernels accepted 17 and 33](../../swarm/X189/evidence/replay.txt). Astra 17,515,082 tokens. |
-| X190 | fourth degree identities in the mixed case | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-14 20:38, 5 h | ENDED. Integration pending. [Three identities in 14 and 15 proved](../../swarm/X190/result.md). Astra 29,907,813 tokens. |
+| X190 | fourth degree identities in the mixed case | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-14 20:38, 5 h | ENDED. [Three identities in 14 and 15 proved](../../swarm/X190/result.md). Astra 29,907,813 tokens. |
 | X195 | the velocity jet in the rank one disk | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 20:47, 5 h | ENDED. [Reconstruction in 12 proved](../../swarm/X195/result.md). Astra 9,400,557 tokens. |
-| X196 | rotation when the primitive Hessian vanishes | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-14 20:59, 5 h | RUNNING. [Brief](../../swarm/X196/BRIEF.md). Prove 39 allowing arbitrary quartic and higher terms. |
-| X197 | meridional geometry at a zero pairing torus | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 21:02, 5 h | ENDED. Integration pending. [Meridional inputs of 34 proved](../../swarm/X197/result.md). Astra 32,664,490 tokens. |
-| X198 | the pressure row equations | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 21:11, 5 h | RUNNING. [Brief](../../swarm/X198/BRIEF.md). Prove the physical reconstruction and independent row assertions of 19. |
-| X199 | algebraicity with finite Fourier residual | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 21:14, 5 h | RUNNING. [Brief](../../swarm/X199/BRIEF.md). Prove 20 and separate general algebra from the pressure identities. |
-| X200 | places of moving algebraic pressure data | worktree, Astra xhigh, 14-15, 4 GB | 2026-12-14 21:42, 5 h | RUNNING. [Brief](../../swarm/X200/BRIEF.md). Prove 21 using the pressure pole analysis and separate reusable valuation results. |
-| X202 | physical rows of the rank one disk | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-14 22:05, 5 h | RUNNING. [Brief](../../swarm/X202/BRIEF.md). Derive the remaining row equations after reconstruction in 12. |
-| X204 | the transverse kernel invariants | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 22:08, 5 h | RUNNING. [Brief](../../swarm/X204/BRIEF.md). Prove both invariant laws for 13 in the transverse case. |
+| X196 | rotation when the primitive Hessian vanishes | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-14 20:59, 5 h | ENDED. [39 reduced to two analytic lemmas](../../swarm/X196/REVIEW.md). Astra 179,753,727 tokens. Astra review 5,698,291 tokens. |
+| X197 | meridional geometry at a zero pairing torus | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 21:02, 5 h | ENDED. [Meridional inputs of 34 proved](../../swarm/X197/result.md). Astra 32,664,490 tokens. |
+| X198 | the pressure row equations | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 21:11, 5 h | ENDED. [19 proved](../../swarm/X198/result.md). [All six replays passed](../../swarm/X198/evidence/replay.txt). Astra 30,846,808 tokens. |
+| X199 | algebraicity with finite Fourier residual | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 21:14, 5 h | ENDED. [20 reduced to four named lemmas](../../swarm/X199/REVIEW.md). Astra 221,392,106 tokens. Astra review 7,588,751 tokens. |
+| X200 | places of moving algebraic pressure data | worktree, Astra xhigh, 14-15, 4 GB | 2026-12-14 21:42, 5 h | ENDED. [21 reduced to 13 named lemmas, zero norm proved](../../swarm/X200/REVIEW.md). Astra 190,067,527 tokens. Astra review 7,559,302 tokens. |
+| X202 | physical rows of the rank one disk | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-14 22:05, 5 h | ENDED. [Physical rows of 12 proved](../../swarm/X202/result.md). Astra 4,895,131 tokens. |
+| X204 | the transverse kernel invariants | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 22:08, 5 h | ENDED. Integration pending. [13 constant case proved, seven moving lemmas open](../../swarm/X204/REVIEW.md). Referee audit passed. Astra 119,844,617 tokens. Astra review 4,611,490 tokens. |
+| X208 | the two moving conics at P5 | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 22:11, 5 h | ENDED. [22 deduced from 19–21 via a new invariant](../../swarm/X208/result.md). Astra 21,108,038 tokens. |
+| X209 | quartic transport and rigidity at P6 | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-14 22:19, 5 h | REVIEWING. 23 reduced to 22 and three finite half-speed checks. Astra 171,174,563 tokens. Astra xhigh since 03:29. |
+| X210 | the clock and the curvature field | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 22:39, 5 h | ENDED. [All seven claims of 24 from 19](../../swarm/X210/result.md). Astra 123,045,209 tokens. |
+| X203 | the gauged disk in the rank one case | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-15 01:47, 5 h | ENDED. [12 proved with the full leaves](../../swarm/X203/result.md). Astra 29,145,462 tokens. |
+| X201 | formal moving arcs in the mixed case | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-15 02:03, 5 h | RUNNING. [Brief](../../swarm/X201/BRIEF.md). Prove the final local implication about the moving arc in 14. |
+| X206 | fixed nonzero modes at zero pairing | worktree, Astra xhigh, 14-15, 4 GB | 2026-12-15 02:35, 5 h | ENDED. [Fixed modes of 34 proved](../../swarm/X206/result.md). Astra 26,653,983 tokens. |
+| X216 | the critical mode estimate at a zero Hessian core | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-15 02:59, 5 h | RUNNING. [Brief](../../swarm/X216/BRIEF.md). Prove critical_gain of 39, accounting for the point fit. |
+| X205 | binormal slice rigidity | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-15 03:04, 5 h | RUNNING. [Brief](../../swarm/X205/BRIEF.md). Prove both remaining local steps of 15 in the absence of a mixed cubic. |
+| X213 | dimension with an independent clock | worktree, Astra xhigh, 14-15, 4 GB | 2026-12-15 03:24, 5 h | RUNNING. [Brief](../../swarm/X213/BRIEF.md). Prove 27, including the zero norm and dimension three cases. |
+| X211 | excluding curvature algebraic over the clock | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-15 03:42, 5 h | RUNNING. [Brief](../../swarm/X211/BRIEF.md). Prove 25 at one Taylor center, using 24 and the forced pressure rows. |
