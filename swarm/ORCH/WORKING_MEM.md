@@ -782,6 +782,8 @@ Read in separate calls so no file is truncated.
 
 - X253 at 1e187a0 proved 42 via 01 with no new admission or GAP. Integrate next batch.
 
+- X238 started 2026-12-15 15:15 EST. Astra xhigh, 8-11, 5 GB, 5 h, worktree. the remaining ideal memberships in 27. Prove the remaining H1 section with the simplest passing checks.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
