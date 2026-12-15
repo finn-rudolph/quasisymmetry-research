@@ -1,4 +1,4 @@
-STATUS 12:26 | now: witness built, checking axioms | since last: all modules built including the filling and jets | next: full pressure audit and report
+STATUS 12:50 | now: complete | since last: witness axiom audit and pressure check passed | next: ready for review
 
 The checkout is worktree X232 based on the swarm launch 402efd7. Deadline 16:26 EST. Keep the vacuum package and frozen sources untouched. Rebuild with `SW_MEM_GB=5 swarm/sw lean-pressure X232 lake build QS.Proofs.BinormalMixedRigidity_witness`. Use the same wrapper for `lake lean scratch/X232.lean` (axioms) and `check.sh`.
 
@@ -10,3 +10,5 @@ All helper names start with `BinormalMixedRigidityWitness` in `lean-pressure/QS/
 * Jets needs u_xy=0 as well as X231’s u_yy=0. Both follow from the strength equation. Midplane centering fixes z_x=0. The unit chart and all nine rows come from X231's unit_control. The witness selects the required seven rows.
 
 The witness build passed on the Lean sources at faa8853. No named open steps. The new Lean commits are b1c0010, de583ef, b41042c and faa8853. No inbox file as of the status update. The first scratch pass waited over 35 minutes in the shared build queue during a workstation interruption. It completed once the slot opened. The final witness build then took about three minutes including queue time.
+
+The final package check on 6b2ba6d passed and reported the frozen witness proved. The separate axiom queries all gave only the three standard axioms. See result.md and check.txt for the construction and evidence.
