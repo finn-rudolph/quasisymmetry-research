@@ -3,7 +3,7 @@ module
 public import QS.Lib.IndependentClockExclusionSteepEnd
 public import QS.Lib.IndependentClockExclusionJointEnd
 public import QS.Lib.IndependentClockExclusionMixedResult
-public import QS.Lib.IndependentClockExclusionReality
+public import QS.Proofs.IndependentClockExclusionFast
 public import QS.Lib.IndependentClockExclusionSecond
 public import QS.Lib.IndependentClockExclusionLinearFinal
 public import QS.Lib.IndependentClockExclusionMiddle
@@ -23,9 +23,10 @@ variable {u : Site} {a : ℚ} {j : ℂ}
 
 /-- X161 growing, fast case. Q,C,M,N through N₅-8(M₆+AM₅)/5.
 The first tilt coefficient is a scalar by the second N equation. -/
-theorem fast_jet (h : u.BoundedLine)
-    (hi : ∀ s, indicialBounded s = 0 → s = 1 ∨ s = 2 ∨ s = 3 ∨ s = 4) :
-    ∃ A, Higher u.o (u.x-c A) 0 ∧ u.FastResult A u.offset u.correction := sorry
+theorem fast_jet (h : u.BoundedLine) :
+    ∃ A, u.FastResult A u.offset u.correction := by
+  obtain ⟨w⟩ := h.rapid
+  exact w.result
 
 /-- X161 growing, linear-tilt table, through order two. -/
 theorem linear_jet {i : Bool} (h : u.Line (.bounded i)) (ha : u.present 1 1)
@@ -66,7 +67,7 @@ theorem Ordinary.impossible (h : u.Ordinary a) : False := by
   · rcases lt_trichotomy a 1 with ha|rfl|ha
     · exact h.no_shallow hx ha
     · have hb : u.BoundedLine := ⟨h,hx,h.cold_spin hx,(h.fast_slope hx).2⟩
-      obtain ⟨A,_,he⟩ := fast_jet hb (fun _ hh => rootsBounded hh)
+      obtain ⟨A,he⟩ := fast_jet hb
       exact u.no_fast he
     obtain ⟨j,hj,he⟩ := h.component ha (cold h hx)
     exact Boundary.no_cold ⟨h,ha,cold h hx,hj,he⟩
