@@ -50,7 +50,8 @@ combination of the modes of `y, d, u`.
   - **The reference scalar** (`ZeroJoinReference`, `ZeroJoinAverage`):
     - `ψ` is smooth on every collar;
     - `|Ψ − ψ| ≤ 2π sup|∇Ψ| sup|v|`;
-    - `‖dΨ − dψ‖ ≤ 2π L` where `⟨∇Ψ, v⟩` is `L`-Lipschitz on a rotation-invariant open set.
+    - `‖dΨ − dψ‖ ≤ 2π L` where `⟨∇Ψ, v⟩` is `L`-Lipschitz on a rotation-invariant open set;
+    - `dψ = dΨ` on `S`, so `dψ ≠ 0` on a neighbourhood of `S` (X155's "shrink so `dψ ≠ 0`").
   - `abs_iteratedDeriv_le_rpow`: (1) in one variable.
   - `norm_exp_mul_I_sub_one_mul_le`: the return lemma for `Th + inωh = ℰ_n` over a closed meridian. It gives
     the phase-shift bound `|A| sup|h| ≤ C_n F^{2−τ}`.
@@ -122,7 +123,7 @@ They do not give the analytic estimate. That also needs:
 | `ZeroJoinCurve.lean` | a closed regular `C²` plane curve has a point with `x'y'' − y'x'' ≠ 0` | proved, general |
 | `ZeroJoinDecay.lean` | Fourier decay: `|ĝ(n)| |n|^k = |(g^{(k)})^(n)|`, so `|ĝ(n)| ≤ C/|n|^k` | proved, general |
 | `ZeroJoinAverage.lean` | `d/du Ψ(T_u x) = −∇Ψ·v`; `|Ψ − ψ| ≤ 2π sup|∇Ψ| sup|v|` on the orbit; variation of `Ψ − ψ` bounded by that of `⟨∇Ψ, v⟩` ("angular integration bounds `Ψ − ψ`") | proved |
-| `ZeroJoinReference.lean` | `(x, u) ↦ Rot_u x` jointly smooth; `ψ` smooth wherever orbits stay in `V`, in particular on every collar; `‖dΨ − dψ‖ ≤ 2πL` | proved |
+| `ZeroJoinReference.lean` | `(x, u) ↦ Rot_u x` jointly smooth; `ψ` smooth wherever orbits stay in `V`, in particular on every collar; `‖dΨ − dψ‖ ≤ 2πL`; `dψ = dΨ` on `S`, `dψ ≠ 0` near `S` | proved |
 | `ZeroJoinFrame.lean` | modes in an equivariant frame: `azimuthalMode (Σ f_k W_k) = Σ W_k(x)·(f_k)_n`; `R`, `∇ψ` (on every collar), invariant multiples and cross products are equivariant (`Q_φ(a×b) = Q_φa × Q_φb`) | proved |
 | `ZeroJoinStrain.lean` | exact (3) with `B`: `div v = 0`, `(𝓛_v g)(B,·) = −h dΨ`, `Bh = 0`, `|h||∇Ψ| ≤ 2|B||Dv|`, `h = 0` on `S` (uses 03); error bound for any reference; `|K|²B = K×∇Ψ + AK` | proved |
 
@@ -195,8 +196,9 @@ builds them. `#print axioms` on their main lemmas gives only `propext`, `Classic
    `E = R/ρ`, `N = ∇ψ/|∇ψ|` and `T = N × E` (or X155's `T = R × ∇ψ/(bρ²)`), with `X = ℓN`, `Xψ = 1`.
    Equivariance of these fields and `mode_n = a_n T + d_n N + u_n R` are already proved (`ZeroJoinFrame`):
    `gradient_orbitMean_equivariant`, `rotationField_equivariant`, `IsEquivariantAlong.cross/smul` and
-   `azimuthalMode_frame`. What remains is to define the frame, check that it is orthonormal and that
-   `∇ψ ≠ 0` near `S`, and derive the frame calculus (4).
+   `azimuthalMode_frame`, and `∇ψ ≠ 0` near `S` (`exists_fderiv_orbitMean_ne_zero`). What remains is to
+   define the frame, check that it is orthonormal (`⟨∇ψ, R⟩ = 0` since `ψ` is invariant), and derive the
+   frame calculus (4).
 2. **(3) with `B_*`**: `A` as a function of `Ψ` near `c` (local inverse of the radial primitive), then
    `|B − B_*| ≲ |v| + |∇Ψ − ∇ψ| + |Ψ − ψ|` from `field_reconstruction`. Combine with
    `strain_reference_error`, `abs_sub_orbitMean_le` and `norm_fderiv_sub_orbitMean_le`.
