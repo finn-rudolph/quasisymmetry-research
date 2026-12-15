@@ -365,7 +365,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - M249 review accepted at e97a208. One new Carleman lemma in 33 besides 32.
   Both nonzeroPairingJoin_of and local_cauchy still depend on it.
 
-- M250 started 2026-12-14 17:58 EST. Opus xhigh, 4-5, 4 GB, 5 h, worktree. continuation at zero pairing. Develop 34 on regular tori and separate estimates for reuse.
+- M250 proof review of 422bb0d since 19:47. 34 reduced to the fixed and high mode estimates. Opus 315 turns, 6,418,775 ms, $27.10 reported.
 
 - Queue X187 follows M252 in 32, X188 follows M246 in 17, X189 follows M249 in 33.
   All three reductions reviewed and integrated. Respect the reporting corrections in the reviews.
