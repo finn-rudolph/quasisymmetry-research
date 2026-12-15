@@ -108,13 +108,24 @@ Read in separate calls so no file is truncated.
   Use pressure_merged.sh <ID> <full revision> targets per HOWTO.
   Driver dispatch and manifest tested with fake Lake only.
 
+- User, 15 Dec 14:45. In cleanup consider verifying in bigger steps.
+  The 4–5 GiB caps triggered splits, e.g. X209 NOTES lines 29,45,50,52,
+  X225 notes at 1695de9 and f7f04bf and X204 NOTES line 23.
+  Prefer the simplest adequate cluster check. Only keep additional
+  splits when justified by timing or an actual verification obstacle.
+  File size and distinct mathematical steps are separate questions.
+  Compare direct checks, coarser checks and existing ones before moving
+  23. Do not assume that joining files means doing the check in one step.
+- X240 submitted 14:45. Lowercase half 33142747 (X225 actual and direct
+  checks), Bound 33142749, Full 33142751, Half 33142753 (31 ranges).
+  Driver 027ce04. Keep main JOBS. Give stripped stdout to X240.
 - X240 launched after maintenance, Astra xhigh,
   on the split versus unsplit time and peak memory of the X209
   certificates and other generated pressure files. See swarm/X240/BRIEF.md.
   Include the generated transverse arguments, X226 and X227. Measurement
   only. Follow the publication priorities under Decisions of the user.
-  Defer X236 until complete-proof profiling. After the proof is complete,
-  assess cleanup of generated arithmetic against those measurements.
+  Defer X236 until complete-proof profiling. Choose the simple
+  checks as the families settle, with X240 measurements.
   Keep the mathematical chain visible. Compare first-time verification
   and repeated comparator costs when evaluating more complex options.
 

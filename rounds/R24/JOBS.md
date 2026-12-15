@@ -245,3 +245,7 @@ report).
 | 12-15 14:44 | X240/Bound | REQ | - | Driver 027ce04. Pressure 23 constant curvature, 11 range checks in 3 variants. 8 cores, 96 GiB, 3 h. (swarm/X240/cluster/README.md) |
 | 12-15 14:44 | X240/Full | REQ | - | Driver 027ce04. Pressure 23 full speed, 15 range checks in 3 variants. 8 cores, 96 GiB, 4 h. (swarm/X240/cluster/README.md) |
 | 12-15 14:44 | X240/Half | REQ | - | Driver 027ce04. Pressure 23 half speed, 5 range checks in 3 variants. 8 cores, 96 GiB, 3 h. Case sensitive, distinct from half. (swarm/X240/cluster/README.md) |
+| 12-15 14:45 | X240/half | SUB | 33142747 | Driver 027ce04, private pressure comparison, 8 cores and 256 GiB, 4 h on mit_preemptable. |
+| 12-15 14:45 | X240/Bound | SUB | 33142749 | Driver 027ce04, private pressure comparison, 8 cores and 96 GiB, 3 h on mit_preemptable. |
+| 12-15 14:45 | X240/Full | SUB | 33142751 | Driver 027ce04, private pressure comparison, 8 cores and 96 GiB, 4 h on mit_preemptable. |
+| 12-15 14:45 | X240/Half | SUB | 33142753 | Driver 027ce04, private pressure comparison, 8 cores and 96 GiB, 3 h on mit_preemptable. |
