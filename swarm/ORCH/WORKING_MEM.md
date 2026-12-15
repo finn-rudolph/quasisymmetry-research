@@ -67,14 +67,11 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   Measurement only. Follow the 64 GB and timing policy under Decisions
   of the user. Defer X236 until complete-proof profiling.
 
-- User, 15 Dec 08:12. Prefer speed and readability over extreme splitting
-  to fit the local memory limit. Large proof builds are welcome on the
-  cluster. During maintenance defer those proofs and put the slots to
-  other use. No clean local builds. X225, X223, X211, X226 and X235
-  informed via their worktree inboxes. X225 can finish its current run
-  but should pause for the cluster if it reaches another memory limit.
-  Include this direction in every new pressure lane. See the M220
-  comparison in rounds/R24/formalization/benchmarks.md.
+- User, 15 Dec 08:44. While the cluster is down, assign conceptual proofs
+  and certificates that naturally fit the workstation. Leave slots free
+  if that work runs out. Defer larger builds to the cluster. X225 paused.
+  Include this direction in every new pressure lane. See the standing
+  policy and the M220 comparison in rounds/R24/formalization/benchmarks.md.
 
 - User, 15 Dec 08:05. Trust ordinary incremental builds for ongoing work.
   Do not do a clean build locally. Do not invest significant time in cluster
@@ -82,7 +79,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   Use the cluster at the end for a full --paranoid comparison covering all
   44 proofs and 44 witnesses at the final revision, including the public
   pressure theorem against its frozen statement. Retain the six kernel
-  requirement. Finish the X235 diagnostic and review, defer X236.
+  requirement. X235 finished and reviewed. Defer X236.
 
 - User decision 13 Dec 23:10. Preserve the entire existing (N) project. Use a
   separate build for the smooth general pressure theorem with selective porting
@@ -758,14 +755,17 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 ## Decisions of the user (standing)
 
-- User, 15 Dec 08:18 and 08:20. Use judgment. About 64 GB peak memory
-  is a guideline for when to consider memory optimization. Cluster
-  allocations may be larger. If bringing a large peak down looks hard,
-  tell the user promptly with measurements and options before anyone
-  invests hours. Continue independent work. Apply simple time savings if
-  they add no complexity. Defer larger speed optimizations until the full
-  proof builds and profiling reveals the actual bottlenecks. This takes
-  precedence over earlier general permission to optimize certificates.
+- User, 15 Dec 08:18–08:44. Assume one full verification per reader,
+  with cluster access. Do no memory engineering for workstation limits.
+  Preserve a clear proof and simple reproducible builds. About 64 GB peak
+  memory is a guideline for considering optimization on the cluster.
+  If a high peak looks difficult to reduce, tell the user promptly with
+  measurements and options before anyone invests hours.
+- Repeated builds and comparator runs matter for future extensions.
+  Take simple speedups that add no complexity. Any added complexity must
+  be justified by a measured gain of sufficient size. Defer substantial
+  speed work until the full proof is profiled. This takes precedence over
+  earlier general permission to optimize certificates.
 
 - User, 14 Dec 19:41. Use only Astra xhigh from now on. This supersedes all
   former Opus and Fable assignments. No new Claude turns or retries.
