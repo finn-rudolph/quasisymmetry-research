@@ -8,6 +8,7 @@ public import QS.Lib.ClockCurveExclusionMixedRate
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
 
 /-! J with no early pair. Ordinary estimates and the remaining
 indicial calculations are separated from compactness and the
@@ -24,10 +25,10 @@ noncomputable section
 
 variable {u : Curve} {r L : ℂ}
 
-/-- X151 J through order two. The second determinant must also be
-used here, with a separate order 5/2 check at g=−1/4. -/
+/-- X151 J. The two leading minors leave only g=−1/4.
+Use the half-power test at order 5/2 there. -/
 theorem FullAt.unforced_integral {p : EndPlace u} (hc : FullAt p r L)
-    (ha : u.NoEarly) (hn : ¬ NoFraction u.g) : IntegralTop p r L := sorry
+    (ha : u.NoEarly) (hn : u.g = -1/4) : IntegralTop p r L := sorry
 
 /-- X151 J after J1. Compare order-two coefficients and exclude
 fractional orders strictly between two and three. Only the F constant
@@ -43,17 +44,19 @@ theorem Full.filter (h : u.Full) (ha : u.NoEarly) (hk : u.NoPole)
   have hi (p : EndPlace u) : ∃ r, FullAt p r L ∧ IntegralTop p r L := by
     obtain ⟨s,hs⟩ := hc.toCoeff.absent_common ha h p
     refine ⟨s,hs,?_⟩
-    by_cases hn : NoFraction u.g
-    · exact hs.integral hn
-    exact hs.unforced_integral ha hn
+    by_cases hn : u.g = -1/4
+    · exact hs.unforced_integral ha hn
+    exact hs.nonresonant hn
   have hd := u.finite_ord ha.1
   have hj := affine h₁ h₂ ho hg (hd.mixed hk ho) hi
   obtain ⟨B,hB,ht⟩ := ha.order_two hj hi
   have hc' : u.CrossLinear := by
     obtain ⟨x,hx,_⟩ := hj.E
     refine ⟨x,(1-L)/2*u.n^2/2,0,?_⟩
-    rw [← hx,defectE,scaledF,f,map_div₀,map_mul,map_pow,map_zero,map_ofNat]
-    ring
+    rw [← hx,defectE,scaledF,f]
+    simp only [map_div₀,map_mul,map_pow,map_zero,map_ofNat]
+    have hn := two_ne
+    field_simp <;> ring
   have hs := full_spin h₁ h₂ hB ht
   have hb := (hc.toCoeff.missing_second ha.2.1).1
   obtain ⟨_,_,_,hm,he⟩ := hs.orbit ho (hs.rates ha.1 hb hc' hk ho hd)

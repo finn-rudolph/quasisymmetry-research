@@ -75,7 +75,7 @@ theorem product (u : Curve) (s t : ℤ) (x y : Ser) :
 
 theorem next (u : Curve) (s : ℤ) (x : Ser) :
     scale u (s+1) x = scale u s x * u.k⁻¹ := by
-  rw [scale,scale,neg_add,zpow_add₀ u.nk,zpow_neg,zpow_one,mul_assoc]
+  rw [scale,scale,neg_add,zpow_add₀ u.nk,zpow_neg u.k 1,zpow_one,mul_assoc]
 
 theorem pow (hk : w.o u.k < 0) (hx : Jet w (scale u s x) a b) (n : ℕ) :
     ∃ c d, Jet w (scale u (n*s) (x^n)) c d := by

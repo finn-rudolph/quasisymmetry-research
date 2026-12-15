@@ -1,6 +1,7 @@
 module
 
 public import QS.Lib.ClockCurveExclusionMixedBound
+import QS.Lib.ClockCurveExclusionAffine
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
@@ -20,7 +21,7 @@ variable {u : Curve} {w : EndPlace u} {r a v b d : ℂ}
 theorem QuadraticEnd.balance (h : QuadraticEnd w r a v b d) :
     derivative ℂ u.f-c (u.n*r)*u.A*(u.f/u.K) ∈ w.reg := by
   have hh := w.div_const (w.reg.add_mem (w.reg.add_mem
-    (w.reg.sub_mem (w.reg.mul_mem (w.const (2*d)) h.DF) (w.reg.mul_mem (w.const b) h.DK))
+    (w.reg.sub_mem (w.reg.mul_mem (w.const (2*d)) h.DF) (w.reg.mul_mem (w.const b) (DK (w := w))))
     (w.reg.mul_mem h.tiny.regular h.rate)) (w.reg.mul_mem (w.const v) h.df_product)) 2
   convert hh using 1
   have hk := u.nK
@@ -42,7 +43,7 @@ theorem restE_eq (u : Curve) (r v : ℂ) :
   rw [restE,spinDiff,u.speed_form]
   simp only [weightF,map_mul,map_pow,map_add,map_sub,map_div₀,map_ofNat,map_one]
   field_simp
-  linear_combination -4*he
+  linear_combination -2*he
 
 theorem QuadraticEnd.mixed (h : QuadraticEnd w r a v b d) : u.restE r v ∈ w.reg := by
   have he := w.reg.mul_mem (w.const u.n) (w.reg.add_mem (w.reg.add_mem
@@ -51,6 +52,8 @@ theorem QuadraticEnd.mixed (h : QuadraticEnd w r a v b d) : u.restE r v ∈ w.re
   rw [← u.restE_eq] at he
   have hh := w.reg.mul_mem (w.inv_mem h.unit.2.le) (w.div_const he 4)
   have ha := h.unit.1
+  have hn : u.A ≠ 0 := fun hz => ha (by rw [hz,zero_div])
+  have hk := u.nK
   have h₄ := (map_ne_zero c).mpr (by norm_num : (4:ℂ) ≠ 0)
   rw [map_ofNat] at hh h₄
   convert hh using 1

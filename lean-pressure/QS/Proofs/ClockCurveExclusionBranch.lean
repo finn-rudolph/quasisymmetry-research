@@ -1,7 +1,8 @@
 module
 
 public import QS.Proofs.ClockCurveExclusionMixed
-public import QS.Lib.ClockCurveExclusionExceptional
+public import QS.Lib.ClockCurveExclusionLaurentA
+public import QS.Lib.ClockCurveExclusionHalfTop
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 
@@ -62,26 +63,38 @@ theorem Full.shared (h : u.Full) (ha : u.present 1 1 ∨ u.present 2 2) :
 
 variable {v : Place}
 
-/-- Q, the indicial minors through order two. The possible 3/2 jet
-cancels in the sum even before it is excluded separately. -/
-theorem Common.sum_top (h : u.Common r L) (hv : v.o u.z = 0)
-    (he : u.IrregularAt v) (ho : u.F ∉ v.reg) (w : EndPlace u) :
+/-- Q. After cancellation at order 3/2, rule out another
+fraction in the open interval (3/2,2). -/
+theorem Common.sum_remainder (h : u.Common r L) (hi : u.g = -1/4) (hv : v.o u.z = 0)
+    (he : u.IrregularAt v) (ho : u.F ∉ v.reg) (w : EndPlace u)
+    (f : Fraction w) (hf : f.order = 3/2)
+    (hh : w.small ((u.H (-1) 0-u.Principal (-1) 0 r L)/(u.k^2*f.e))) :
     u.H (-1) 0 - u.Principal (-1) 0 r L ∈ w.reg := sorry
 
+theorem Common.sum_top (h : u.Common r L) (hi : u.g = -1/4) (hv : v.o u.z = 0)
+    (he : u.IrregularAt v) (ho : u.F ∉ v.reg) (w : EndPlace u) :
+    u.H (-1) 0 - u.Principal (-1) 0 r L ∈ w.reg := by
+  by_cases hn : IntegralTop w r L
+  · exact hn.principal (h w) (-1) 0
+  obtain ⟨t,ht⟩ := (h w).expand
+  have ht' : t ≠ 0 := fun hz => h.coeff.ng (by rw [← ht.spin,hz,zero_pow (by decide : 2 ≠ 0)])
+  obtain ⟨f,hf,hh⟩ := ht.sum_half ht' h.coeff.nr hn
+  exact h.sum_remainder hi hv he ho w f hf hh
+
 /-- Q, order 5/2 in the same sum after the cancellation at order 3/2. -/
-theorem Common.split_top (h : u.Common r L) (hv : v.o u.z = 0)
+theorem Common.split_top (h : u.Common r L) (hi : u.g = -1/4) (hv : v.o u.z = 0)
     (he : u.IrregularAt v) (ho : u.F ∉ v.reg) (hl : u.LaurentH (-1) 0 r L) (w : EndPlace u) :
     IntegralTop w r L ∨ 37*u.d₀-119 = 0 := sorry
 
 /-- Q, order two in Q,C fixes X₂, then Riccati and G fix all higher terms. -/
-theorem Common.rational_A (h : u.Common r L) (hv : v.o u.z = 0)
+theorem Common.rational_A (h : u.Common r L) (hd : u.d₀ = 3) (hv : v.o u.z = 0)
     (he : u.IrregularAt v) (ho : u.F ∉ v.reg) (hl : u.LaurentKG r L) :
     u.A ∈ adjoin ℂ {u.z} := sorry
 
 /-- Q, one pair above the multiple zeros of K. -/
 theorem Common.multiple (h : u.Common r L) (hv : v.o u.z = 0)
     (he : u.IrregularAt v) (ho : u.F ∉ v.reg) (hl : u.LaurentKG r L)
-    (hA : u.A ∈ adjoin ℂ {u.z}) (hd : u.d₀ = 33/16) : False := sorry
+    (ht : u.LaurentA r L) (hd : u.d₀ = 33/16) : False := sorry
 
 /-- Q, one or two pairs above K = 4 I₂². -/
 theorem Common.residue (h : u.Common r L) (hv : v.o u.z = 0)
@@ -94,12 +107,25 @@ theorem Common.clean (h : u.Common r L) : u.Clean := by
   apply hk.clean u.finite_bounds
   intro w hw he
   by_contra ho
-  have hl := laurent_H (hk.sum_ord u.finite_bounds) (h.sum_top hw he ho)
-  have hm := hk.laurentKG u.finite_bounds
-    (fun w' => (h.split_top hw he ho hl w').resolve_right he.guard)
-  have ha := h.rational_A hw he ho hm
+  have hi : ∀ p : EndPlace u, IntegralTop p r L := by
+    by_cases hn : u.g = -1/4
+    swap
+    · exact fun p => (h p).nonresonant hn
+    have hl := laurent_H (hk.sum_ord u.finite_bounds) (h.sum_top hn hw he ho)
+    exact fun p => (h.split_top hn hw he ho hl p).resolve_right he.guard
+  have hm := hk.laurentKG u.finite_bounds hi
   rcases he.2.2 with ⟨_,hd,_⟩ | ⟨_,hd,_⟩
-  · exact h.multiple hw he ho hm ha hd
-  · exact h.residue hw he ho hm ha hd
+  · have hA : Ordinary u.z u.A := by
+      intro v hv
+      rcases (hk v hv).eq_or_lt with hu | hu
+      · apply reg_A (hk.K_ord v hv)
+        rcases (u.first_unit he.1 v hv hu.symm).2 with hr | hr
+        · exact hr
+        rcases hr.2.2 with ⟨h₁,_⟩ | ⟨_,h₁,_⟩
+        · exact (ne_of_lt h₁ hu).elim
+        · norm_num [hd] at h₁
+      · exact (u.first_zero he.1 v hv hu).1
+    exact h.multiple hw he ho hm (h.laurentA hA hi) hd
+  · exact h.residue hw he ho hm (h.rational_A hd hw he ho hm) hd
 
 end QS.ClockCurve.Curve

@@ -6,6 +6,12 @@ public import QS.Lib.ClockCurveExclusionFrameEnd
 public import QS.Lib.ClockCurveExclusionShiftEnd
 public import QS.Lib.ClockCurveExclusionMissing
 public import QS.Lib.ClockCurveExclusionOrdBounds
+public import QS.Lib.ClockCurveExclusionLift
+public import QS.Lib.ClockCurveExclusionBelow
+public import QS.Lib.ClockCurveExclusionLeadingEnd
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
 
 /-!
 # Local tests used in the comparison on the curve
@@ -50,21 +56,61 @@ theorem k_pole (hi : HasIncrementsOn u.d u.J) : v.o u.k < 0 := by
   exact (v.pole_mode hl hm hp hc hs).elim
 
 /-- B1, I §4 and the bounded side of C. Includes the two forced quartics. -/
+theorem bounded_parameters (hk : v.o u.k < 0) (ht : u.T ∈ v.reg)
+    (hs : v.small (u.x-c (-Complex.I*u.n)) ∨ v.small (u.x-c (Complex.I*u.n))) :
+    v.small (u.x-c (-Complex.I*u.n)) ∧
+      ((u.Half ∧ v.index u.k = 1/2) ∨ (u.Matched ∧ v.index u.k = 1)) := sorry
+
 theorem bounded_pole (hk : v.o u.k < 0) (ht : u.T ∈ v.reg) :
-    (u.Half ∧ BoundedAt v (1/2)) ∨ (u.Matched ∧ BoundedAt v 0) := sorry
+    (u.Half ∧ BoundedAt v (1/2)) ∨ (u.Matched ∧ BoundedAt v 0) := by
+  have hy : v.small (u.Y/u.K) := by
+    rw [div_eq_inv_mul]
+    exact (v.inv_K hk).mul (v.Y_mem hk ht)
+  obtain ⟨hx,h⟩ := v.bounded_parameters hk ht (v.signed hk hy)
+  rcases h with ⟨hh,he⟩ | ⟨hm,he⟩
+  · refine Or.inl ⟨hh,?_⟩
+    simpa only [he, Rat.cast_div,Rat.cast_one,Rat.cast_ofNat,
+      show (1:ℂ)-1/2 = 1/2 by norm_num] using
+        v.bounded_at hk ht (by rw [he]; norm_num) hx
+  · refine Or.inr ⟨hm,?_⟩
+    simpa only [he,Rat.cast_one,sub_self] using v.bounded_at hk ht he.le hx
 
 /-- C and I §§1–3. The last alternative uses the leading profile
 at full speed, with bounded first correction to Y. -/
+theorem divergent_rates (hk : v.o u.k < 0) (ht : u.T ∉ v.reg) :
+    u.Slow ∨ (v.o u.k = v.o u.z ∧ v.small (u.x-c (-Complex.I*u.n)) ∧
+      ∃ t : ℂ, u.Y - c t * u.k ∈ v.reg) := sorry
+
 theorem divergent_pole (hk : v.o u.k < 0) (ht : u.T ∉ v.reg) :
-    u.Slow ∨ (v.o u.k = v.o u.z ∧ u.g ≠ 0 ∧
+    u.Slow ∨ (v.o u.k = v.o u.z ∧ v.small (u.x-c (-Complex.I*u.n)) ∧ u.g ≠ 0 ∧
       6*(u.C₀-Complex.I*u.C₂₁) = 58*u.g^2+8*u.g+1 ∧
-      ∃ t : ℂ, t^2 = u.g ∧ u.Y - c t * u.k ∈ v.reg) := sorry
+      ∃ t : ℂ, t^2 = u.g ∧ u.Y - c t * u.k ∈ v.reg) := by
+  rcases v.divergent_rates hk ht with h | ⟨he,hx,t,hy⟩
+  · exact Or.inl h
+  have hn : t ≠ 0 := by
+    intro hz
+    rw [hz,map_zero,zero_mul,sub_zero] at hy
+    apply ht
+    have hm := v.reg.sub_mem hy (v.reg.mul_mem (v.const u.n) (v.inv_K hk).regular)
+    rw [u.Yn,div_eq_mul_inv,add_sub_cancel_right] at hm
+    exact hm
+  have h₀ : AtValue v (u.Y/u.k) t := by
+    unfold AtValue
+    convert (v.small_inv hk).mul hy using 1
+    have h₁ := u.nk
+    field_simp
+  obtain ⟨hs,hc⟩ := v.leading_profile he hx h₀ hn
+  exact Or.inr ⟨he,hx,hs ▸ pow_ne_zero 2 hn,hc,t,hs,hy⟩
 
 /-- J §2. Coefficient of H in Q,C,M,N after removing exponents below one. -/
-theorem first_lift (hk : v.o u.k = v.o u.z) (hg : u.g ≠ 0)
+theorem first_lift (hk : v.o u.k = v.o u.z)
+    (hx : v.small (u.x-c (-Complex.I*u.n))) (hg : u.g ≠ 0)
     (hc : 6*(u.C₀-Complex.I*u.C₂₁) = 58*u.g^2+8*u.g+1)
     {t : ℂ} (ht : t^2 = u.g) (hy : u.Y - c t * u.k ∈ v.reg) :
-    ∃ r L : ℂ, Expansion v r L t ∧ u.Coeff r L := sorry
+    ∃ r L : ℂ, Expansion v r L t ∧ u.Coeff r L := by
+  have hp := v.speed_regular hk ht hg hx hy
+  obtain ⟨r,L,hr,h⟩ := v.expand hk ht hg hx hy hp
+  exact ⟨r,L,h,h.coeff hr hg hc⟩
 
 theorem local_type (hi : HasIncrementsOn u.d u.J) : LocalType v := by
   have hk := v.k_pole hi
@@ -72,9 +118,9 @@ theorem local_type (hi : HasIncrementsOn u.d u.J) : LocalType v := by
   · exact (v.bounded_pole hk ht).imp id Or.inl
   right
   right
-  rcases v.divergent_pole hk ht with h | ⟨he,hg,hc,t,ht',hy⟩
+  rcases v.divergent_pole hk ht with h | ⟨he,hx,hg,hc,t,ht',hy⟩
   · exact Or.inl h
-  obtain ⟨r,L,h₁,h₂⟩ := v.first_lift he hg hc ht' hy
+  obtain ⟨r,L,h₁,h₂⟩ := v.first_lift he hx hg hc ht' hy
   exact Or.inr ⟨r,L,h₁.full h₂⟩
 
 end EndPlace
@@ -96,7 +142,7 @@ theorem finite_ord (ha : ¬u.present 1 1) : u.FiniteOrd := by
 
 /-- M part 1, including the exceptional shift 33/16. -/
 theorem first_zero (ha : u.present 1 1) (v : Place) (hv : v.o u.z = 0) (hk : 0 < v.o u.k) :
-    u.G ∈ v.reg ∧ (u.F ∈ v.reg ∨ u.IrregularAt v) := sorry
+    u.A ∈ v.reg ∧ u.G ∈ v.reg ∧ (u.F ∈ v.reg ∨ u.IrregularAt v) := sorry
 
 /-- M part 2, including the exceptional shift 3. -/
 theorem first_unit (ha : u.present 1 1) (v : Place) (hv : v.o u.z = 0) (hk : v.o u.k = 0) :
@@ -107,7 +153,7 @@ theorem finite_bounds : u.FiniteBounds := by
   swap
   · exact (u.finite_ord ha).bounds
   intro v hv hk
-  exact hk.eq_or_lt.elim (fun h => u.first_unit ha v hv h.symm) (u.first_zero ha v hv)
+  exact hk.eq_or_lt.elim (fun h => u.first_unit ha v hv h.symm) (fun h => (u.first_zero ha v hv h).2)
 
 /-- J §1, including the three linear rows before the mixed test. -/
 theorem ordinary_table (ha : ¬ u.present 1 1) (hb : u.B = 0) (hc : u.C₂₁ = 0)

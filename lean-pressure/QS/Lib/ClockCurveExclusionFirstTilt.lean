@@ -27,7 +27,7 @@ theorem tilt_D (u : Curve) :
     map_mul,u.Dx,P,K]
   have hk := u.nk
   field_simp
-  linear_combination -u.k^4*c u.n^2*ci_sq
+  linear_combination u.k^4*c u.n^2*ci_sq
 
 namespace EndPlace
 
@@ -44,7 +44,7 @@ theorem reg_tilt (hk : w.o u.k = w.o u.z)
   apply w.no_resonance (a := u.tilt) (b := u.P+u.x-c Complex.I*c u.n) (s := -1)
     (by decide) u.tilt_E
   · convert (w.speed_one hk).add hx using 1
-    simp only [rate,map_mul,map_neg,Rat.cast_neg,Rat.cast_one,map_one,mul_one]
+    simp only [rate,map_mul,map_neg,Rat.cast_neg,Rat.cast_one,map_one]
     ring
   have hr := w.reg.add_mem (w.div_mem hy hl.le) (w.const t)
   rw [sub_div,mul_div_cancel_right₀ _ u.nk,sub_add_cancel] at hr
@@ -74,7 +74,7 @@ theorem reg_first (hk : w.o u.k = w.o u.z)
   simp only [map_mul,map_pow,map_ofNat,K,tilt]
   have hn' := u.nk
   field_simp
-  linear_combination -4*c u.n*c t*u.k^3*ci_sq
+  linear_combination 2*c u.n*c t*u.k^3*ci_sq
 
 theorem expand {t : ℂ} (hk : w.o u.k = w.o u.z)
     (ht : t^2 = u.g) (hg : u.g ≠ 0) (hx : w.small (u.x-c (-Complex.I*u.n)))

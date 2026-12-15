@@ -63,10 +63,10 @@ theorem next_rate (u : Curve) (t : ℂ) :
   rw [derivative_mul,map_add,u.tilt_D,derivative_C,firstSpeed]
   have hn : derivative ℂ u.k = u.P*u.k := by rw [P,div_mul_cancel₀ _ u.nk]
   rw [hn]
-  simp only [map_mul,map_pow,map_ofNat,K,tilt]
+  simp only [map_mul,map_ofNat,K,tilt]
   have hn' := u.nk
   field_simp
-  linear_combination -4*c u.n*c t*u.k^3*ci_sq
+  linear_combination 2*c u.n*c t*u.k^3*ci_sq
 
 theorem jet_Y :
     Jet w (u.Y/u.k) t (t^2*(2-L)/u.n) := by

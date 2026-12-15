@@ -66,6 +66,7 @@ theorem unit : u.A/u.K ≠ 0 ∧ w.o (u.A/u.K) = 0 := by
   rw [w.law.pow ha,Nat.cast_ofNat] at ho
   exact ⟨ha,by linear_combination ho/2⟩
 
+omit h in
 theorem DK : derivative ℂ u.K/u.K ∈ w.reg := by
   rw [u.DK,mul_assoc,mul_div_assoc, mul_div_cancel_left₀ _ u.nK]
   exact w.reg.mul_mem (ofNat_mem w.reg 2) w.P_mem
@@ -74,7 +75,7 @@ theorem DF : derivative ℂ u.f/u.K ∈ w.reg := by
   have hk := u.nK
   have hh := w.D_ge (div_mem u.f_mem (show u.K ∈ u.E from pow_mem u.state.1 _))
     (w.mem.mp h.tiny.regular)
-  have ht := w.reg.add_mem (w.mem.mpr hh) (w.reg.mul_mem h.tiny.regular h.DK)
+  have ht := w.reg.add_mem (w.mem.mpr hh) (w.reg.mul_mem h.tiny.regular (DK (w := w)))
   convert ht using 1
   rw [div_eq_mul_inv u.f u.K,derivative_mul,derivative_inv hk]
   field_simp
@@ -91,7 +92,7 @@ theorem deriv :
   linear_combination he
 
 theorem df_product : u.f*derivative ℂ u.f/u.K ∈ w.reg := by
-  have he := w.reg.add_mem (w.div_const h.DK (2*a)) (w.reg.mul_mem (w.const b) h.DF)
+  have he := w.reg.add_mem (w.div_const (DK (w := w)) (2*a)) (w.reg.mul_mem (w.const b) h.DF)
   convert he using 1
   have ha := (map_ne_zero c).mpr h.na
   have hk := u.nK

@@ -64,7 +64,8 @@ theorem bounded_tilt (hk : w.o u.k < 0) (ht : u.T ∈ w.reg) (hr : w.index u.k �
     (b := 2*u.P+u.x-c Complex.I*c u.n) (s := 2*w.index u.k-2)
     (by linarith) (mul_mem (pow_mem u.state.1 _) h₁)
   · convert (w.speed_near.mul (ofNat_mem w.reg 2)).add hx using 1
-    simp only [rate,map_mul,map_sub,map_neg,map_ofNat,map_ratCast]
+    let _ := charZero_of_injective_algebraMap (algebraMap ℂ Ser).injective
+    simp only [rate,map_mul,map_neg,map_ratCast]
     push_cast
     ring
   have hr' := w.reg.sub_mem (w.reg.mul_mem (w.const (2*u.n)) (w.Y_mem hk ht))
@@ -93,7 +94,7 @@ theorem bounded_at (hk : w.o u.k < 0) (ht : u.T ∈ w.reg) (hr : w.index u.k ≤
     have hn := u.cn
     have h₂ := two_ne
     field_simp
-    linear_combination u.K*c u.n^2*ci_sq
+    linear_combination u.K^2*c u.n^2*u.K⁻¹*ci_sq
   · have hm := w.reg.add_mem hx.regular (w.const (-Complex.I*u.n))
     rw [sub_add_cancel] at hm
     rw [G,u.pn]

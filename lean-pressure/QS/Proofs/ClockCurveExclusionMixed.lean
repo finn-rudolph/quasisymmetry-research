@@ -2,6 +2,9 @@ module
 
 public import QS.Proofs.ClockCurveExclusionLocal
 public import QS.Lib.ClockCurveExclusionIndicial
+public import QS.Lib.ClockCurveExclusionIdentify
+public import QS.Lib.ClockCurveExclusionMinorRoot
+import QS.Proofs.PressureRows
 
 /-! Principal parts and final tests for the two surviving ordinary rows.
 Every remaining ordinary pole is a pole of k above a unit of the phase. -/
@@ -12,9 +15,37 @@ namespace QS.ClockCurve.Curve
 
 variable {u : Curve} {r L : ℂ}
 
+theorem FullAt.expand {v : EndPlace u} (hc : FullAt v r L) :
+    ∃ t, Expansion v r L t := by
+  have hk := v.k_pole (PressureRows.proof.2 u.d u.J u.hr)
+  have hn : ¬u.SmallType := fun h => h.no_full hc.toCoeff
+  by_cases ht : u.T ∈ v.reg
+  · rcases v.bounded_pole hk ht with ⟨h,_⟩ | ⟨h,_⟩
+    · exact (hn (Or.inl h.1)).elim
+    · exact (hn (Or.inr (Or.inr h.1))).elim
+  rcases v.divergent_pole hk ht with h | ⟨he,hx,hg,he',t,ht',hy⟩
+  · exact (hn (Or.inr (Or.inl h.1))).elim
+  obtain ⟨s,M,hs,hM⟩ := v.first_lift he hx hg he' ht' hy
+  obtain ⟨rfl,rfl⟩ := hc.unique (hs.full hM)
+  exact ⟨t,hs⟩
+
 /-- Indicial step in L §2, N and P. It suffices to reach bounded error. -/
 theorem FullAt.integral {v : EndPlace u} (hc : FullAt v r L)
-    (hi : NoFraction u.g) : IntegralTop v r L := sorry
+    (hi : NoFraction u.g) : IntegralTop v r L := by
+  obtain ⟨t,ht⟩ := hc.expand
+  have hn : t ≠ 0 := by
+    intro hz
+    apply hc.ng
+    rw [← ht.spin,hz,zero_pow (by decide : 2 ≠ 0)]
+  exact ht.principal hn hc.nr hi
+
+theorem FullAt.nonresonant {v : EndPlace u} (hc : FullAt v r L)
+    (hg : u.g ≠ -1/4) : IntegralTop v r L := by
+  obtain ⟨t,ht⟩ := hc.expand
+  have hn : t ≠ 0 := fun hz => hc.ng (by rw [← ht.spin,hz,zero_pow (by decide : 2 ≠ 0)])
+  by_contra hi
+  obtain ⟨s,h₁,h₂,hq,hm⟩ := ht.obstructed hn hc.nr hi
+  exact hg (minor_root h₁ h₂ hq hm).2
 
 /-- L §3, fast ordinary solve and orders 2 through 5 in the log chart. -/
 theorem fast_mixed (h : u.Common r L) (ha : ¬ u.present 1 1)
