@@ -1,4 +1,4 @@
-STATUS 13:40 | now: Lean link and direct rank check | since last: ORCH/X239, exact pilot passes for specified eight columns at 65521 and 31 | next: compare certificate routes
+STATUS 14:25 | now: checked Gaussian elimination | since last: jets, Nakayama lift and parallel digit reduction built | next: test direct rank checker and submit large check
 
 * X239's e507cf0 target imported unchanged. Read handoffs 5d77d13 and
   0b1aac0, X250's update 88c01ef, X153 directions and X213 review.
@@ -11,3 +11,24 @@ STATUS 13:40 | now: Lean link and direct rank check | since last: ORCH/X239, exa
   the new cut directly. No geometric assumptions used. It is enough to
   certify a spanning set mod 31 and transfer the rank bound to the rationals.
   No modular ideal membership is being lifted.
+
+* `ShellCutJets.sectionJet_gives` (namespace `QS.IndependentClock.Shell.CutTest`,
+  theorem `sectionJet_gives`) computes the actual jets using a derivation
+  on the six-variable free polynomial algebra and then specializes to the cut.
+  The first and third checked outputs have 62 and 161 nonzero terms, as in
+  the pilot. The symbolic theorem has just the three standard axioms.
+* `ShellCutLift.lift_span` uses Nakayama to lift a modular spanning test.
+  For M the finitely generated integral span of columns and W the rational
+  subspace desired, show M ≤ W + 31 M. Some integer congruent to one mod 31
+  then sends M into W, giving the rational assertion.
+* Direct approach first as requested. Compute rows in Lean from the formulas
+  and use the right-to-left Gaussian test, with no external coefficient data.
+  `ShellCutWords` proves the carry and mod-31 lemmas for rows with 25-bit slots.
+  Summing five bit slices per pivot preserves residues with enough headroom
+  for every other row to be updated without reduction. Following X250's
+  88c01ef suggestion would instead require a Gröbbner-style proof of all
+  intermediate leading terms. No need for that unless the direct check fails.
+  Plan a cluster request for the full-size kernel test when ready.
+* Sandbox note: git index read-only, individual authorized git add/commit
+  actions work. Commit named files first, then run `swarm/sw sync X251`.
+  It reports index.lock read-only on the redundant add. Check git status.
