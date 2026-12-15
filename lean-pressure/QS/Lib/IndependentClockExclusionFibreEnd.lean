@@ -62,8 +62,8 @@ theorem vanishes_of {z : Ser} (hz : u.Good z) (h : Higher o (u.ρ z) 0) :
 
 theorem endpoint (ho : ClockOrder (fun z => f.D z) f.t o) {r s : ℂ}
     (hv : Higher o (f.v-u.constant (1-r)) 0) (hy : Higher o (f.y-u.constant s) 0) :
-    ∃ e : u.EndPoint, e.speed = r ∧ e.spin = s := by
-  refine ⟨⟨f.r,o ∘ u.ρ,f.end_order ho,r,s,?_,?_,?_⟩,rfl,rfl⟩
+    ∃ e : u.EndPoint, e.speed = r ∧ e.spin = s ∧ e.rev = f.r ∧ e.ν = o ∘ u.ρ := by
+  refine ⟨⟨f.r,o ∘ u.ρ,f.end_order ho,r,s,?_,?_,?_⟩,rfl,rfl,rfl,rfl⟩
   · have h := u.good_base (one_mem _)
     apply vanishes_of (f.x_good.sub h)
     rw [f.x_good.minus h,u.ρ_one]
