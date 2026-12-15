@@ -627,7 +627,15 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X222 at 7e870f1 proved signed_limits in 20. No new open lemma or GAP. Combine with X215 and X217.
 
-- X227 started 2026-12-15 08:35 EST. Astra xhigh, 8-11, 5 GB, 5 h, worktree. end behavior for a moving transverse kernel. Prove the five end tests of 13 while X226 handles algebraicity.
+- X227 paused at 8cf0218, 12:21, after 224 min. ORCH stopped the
+  targeted Lake command during TransverseEndSliceR40. One Lean process
+  accounted for 298 GB storage reads. X227 cgroup recorded about 283M
+  file refaults across its session, no OOM, no per-file I/O attribution.
+  Five end tests drafted at be732a7. Do not count as verified. Use
+  X227:swarm/X227/cluster/README.md after maintenance. Suggested 8 cores,
+  64 GB, 4 h. Resume with ~76 min in a free slot after results, then
+  review. X226 on the same statement has separate targets.
+  Keep capacity free during heavy contention.
 
 - X241–X246 ready for 25. See LANES and respect shared files.
 
