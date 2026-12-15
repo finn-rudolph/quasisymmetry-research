@@ -70,8 +70,9 @@ Read in separate calls so no file is truncated.
 ## Lean formalization of Question 1
 
 - User, 15 Dec 14:40. Approved the staged X252 cleanup and index.
-  See swarm/X252/result.md. X252 writes the short calculation index
-  in lean-pressure/CALCULATIONS.md, 14:41 on 2–3, up to 30 min.
+  See swarm/X252/result.md. X252's short calculation index is in
+  lean-pressure/CALCULATIONS.md. Update its open checks, paths and
+  target links as the three families change.
   After X225 finishes on 23, repair generation (the original X209
   endpoint script would replace two proofs with admissions) and move
   the bulky calculations to Data. Then 13 as one coordinated migration of
@@ -111,8 +112,10 @@ Read in separate calls so no file is truncated.
 - User, 15 Dec 14:45. In cleanup consider verifying in bigger steps.
   The 4–5 GiB caps triggered splits, e.g. X209 NOTES lines 29,45,50,52,
   X225 notes at 1695de9 and f7f04bf and X204 NOTES line 23.
-  Prefer the simplest adequate cluster check. Only keep additional
-  splits when justified by timing or an actual verification obstacle.
+  User 14:49 confirms the simplest version that passes. Optimize
+  only when a real obstacle appears. A fresh rewrite of X209 is an
+  option if simplest. Prefer retaining the geometry and the application
+  lemmas. Check a replacement separately before retiring old calculations.
   File size and distinct mathematical steps are separate questions.
   Compare direct checks, coarser checks and existing ones before moving
   23. Do not assume that joining files means doing the check in one step.
@@ -915,11 +918,11 @@ Read in separate calls so no file is truncated.
   of individual tactic scripts. For each large calculation put a named
   mathematical lemma in Proofs and link its inputs, identity and use to
   the check in Data and the generator in gen/. See lean-pressure/README.md.
-- Repeated builds and comparator runs matter for future extensions.
-  Take simple speedups that add no complexity. Any added complexity must
-  be justified by a measured gain of sufficient size. Defer substantial
-  speed work until the full proof is profiled. This takes precedence over
-  earlier general permission to optimize certificates.
+- User, Dec 15 14:49. The simplest version that passes. Optimize
+  only when a real obstacle appears. Overrides earlier advice about
+  speed gains. Try the direct identity on the cluster before splitting
+  over local memory limits. A few hundred GB is fine. File size and
+  mathematical structure are separate from the size of a kernel step.
 
 - User, 14 Dec 19:41. Use only Astra xhigh from now on. This supersedes all
   former Opus and Fable assignments. No new Claude turns or retries.
