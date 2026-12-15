@@ -3,11 +3,12 @@ module
 public import QS.Proofs.ZeroMomentCore
 import QS.Proofs.ZeroMomentBracketFlat
 import QS.Proofs.ZeroMomentTrace
+import QS.Proofs.MomentAssembly
 
 /-! The physical derivation of X156/moments at a zero primitive Hessian (lane M216, companion 09):
-the steps still open, as named lemmas with exact statements, `bracket_second_order`
-(proved by M229 in the `ZeroMomentBracket` modules) and `trace_core` (proved by M230 in the
-`ZeroMomentTrace` modules).
+its steps as named lemmas with exact statements, all proved: `bracket_second_order`
+(by M229 in the `ZeroMomentBracket` modules), `trace_core` (by M230 in the
+`ZeroMomentTrace` modules), `first_moment` and `second_moment` (by M251 in `MomentAssembly`).
 
 All take the full hypotheses of 09 (`Setting`); those about one parametrization also take a
 one-turn magnetic parametrization `η` of the core (`IsAxisParam`) and the core value `lam` of
@@ -25,7 +26,11 @@ one-turn magnetic parametrization `η` of the core (`IsAxisParam`) and the core 
   `[B, V] = 0` and `[B, W] = -2B + (2y/w)V` on `Γ`.
 * (`exists_quartic` is proved in `ZeroMomentQuartic` from the two jet lemmas of
   `ZeroMomentJets`.)
-* `first_moment`, `second_moment`: the two equations X156 (8), from (4), (6), (7). -/
+* `first_moment`, `second_moment`: the two equations X156 (8), from (4), (6), (7), proved by
+  M251 in `MomentAssembly` (`first_moment_assembled`, `second_moment_assembled`): M242's quartic
+  forcing (part (a)), M243's transverse rows (part (b)) and M243's link
+  `d(Σ_u D²ζ(u, u)) = dΩ - d(Vλ) - 3k⟨N, ·⟩Vλ`, with `Vλ = 0` at `η l` from `trace_identity` and
+  constant energy. -/
 
 public section
 
@@ -57,7 +62,10 @@ theorem bracket_second_order (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ
       fderiv ℝ (fieldTangent B) z (Moments.V B z)) x = 0 :=
   fun _ hx => H.bracket_flat hx
 
-/-- X156 (8), first row: `4(VE)' = V²λ + VΔξ`, `VE = -2S'` and (7). Open. -/
+/-- X156 (8), first row: `4(VE)' = V²λ + VΔξ`, `VE = -2S'` and (7). Proved by M251
+(`first_moment_assembled`): in the frame `(T, N, L)` at `η l`, M242's quartic forcing
+`d(Σ_u D²ζ(u, u))(V) = -8w(p₁ + 2p₂m + p₃(m² + w⁻²))`, M243's `dΩ(V) = -8S''` and
+`d(Σ_u D²ζ(u, u))(V) = dΩ(V) - V(Vλ)` (the `Vλ` term vanishes). `hm` is not used. -/
 theorem first_moment (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) {η : ℝ → E3} {P : ℝ}
     (hη : IsAxisParam Γ B η P) {lam : ℝ} (hlam : ∀ x ∈ Γ, parallelCurrentCoeff B x = lam)
     {E : ℝ} (hE : ∀ l, Moments.r (xf η) (yf η lam) l = E - wf η l / 4)
@@ -66,9 +74,12 @@ theorem first_moment (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) {η : 
     deriv (deriv (Moments.S E (xf η) (yf η lam))) l =
       wf η l * (3 / A₀ * c₄ + 2 * (3 / A₀ * d₄) * m l +
         3 / A₀ * e₄ * (m l ^ 2 + (wf η l)⁻¹ ^ 2)) -
-      fderiv ℝ (Moments.Vlambda B) (η l) (Moments.V B (η l)) / 8 := sorry
+      fderiv ℝ (Moments.Vlambda B) (η l) (Moments.V B (η l)) / 8 :=
+  first_moment_assembled H hη hlam hE hQ l
 
-/-- X156 (8), second row: `4(ZE)' = ZVλ + ZΔξ`, `ZE = WE - mVE` with (6), and (7). Open. -/
+/-- X156 (8), second row: `4(ZE)' = ZVλ + ZΔξ`, `ZE = WE - mVE` with (6), and (7). Proved by
+M251 (`second_moment_assembled`): the same three identities along `Z = W - mV`, M243's
+`dΩ(Z) = -8𝒯'`, and `Vλ = 0` at `η l` (`4E' = Vλ`, `E` constant). -/
 theorem second_moment (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) {η : ℝ → E3} {P : ℝ}
     (hη : IsAxisParam Γ B η P) {lam : ℝ} (hlam : ∀ x ∈ Γ, parallelCurrentCoeff B x = lam)
     {γ : ℝ} (hγ : ∀ x ∈ Γ, fderiv ℝ (parallelCurrentCoeff B) x (normalField B x) = γ)
@@ -79,6 +90,7 @@ theorem second_moment (H : Setting U Γ B p s I Φ K Ψ A a A₀ Ψ₀ σ) {η :
         (yf η lam) m) l =
       wf η l * (3 / A₀ * b₄ + 2 * (3 / A₀ * c₄) * m l +
         3 / A₀ * d₄ * (m l ^ 2 + (wf η l)⁻¹ ^ 2)) -
-      fderiv ℝ (Moments.Vlambda B) (η l) (Moments.W η l - m l • Moments.V B (η l)) / 8 := sorry
+      fderiv ℝ (Moments.Vlambda B) (η l) (Moments.W η l - m l • Moments.V B (η l)) / 8 :=
+  second_moment_assembled H hη hlam hγ hE hm hQ l
 
 end QS.ZeroMoment
