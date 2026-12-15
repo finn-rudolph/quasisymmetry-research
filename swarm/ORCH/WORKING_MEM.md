@@ -753,7 +753,7 @@ Read in separate calls so no file is truncated.
   a proposed shortcut to the bounded-speed argument of 28. Passed to
   X251 and assigned to X214 via INBOX at 13:39. X214 integrated it at e6c24e8
   and reports a successful targeted build. Watch for X250 updates.
-- X250 proof review of 08b56a1 since 14:39. [Five proposed simplifications](../../swarm/X250/result.md). Astra 29,786,859 tokens.
+- X250 accepted at 61b343a (survey 08b56a1), merged d2d15bf. See REVIEW §§1–5 and graph proposals. Caveats sent to X224, X214, X251, X225, X240. X253 next. Keep 23 projection deferred per user.
 
 - X239 has picked up X250's proposed cut and direct descent. The finite
   target is ready at e507cf0 with instructions in 5d77d13. X251 to own
