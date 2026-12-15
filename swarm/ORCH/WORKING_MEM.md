@@ -92,9 +92,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–11, 31 and 42. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 15,301 declarations on 5264ac0. Six-kernel checks
-  passed 01–11, 31, 42 and all twenty-five proved witnesses. See their evidence files.
+- Proved 01–11, 17–18, 31–33, 36–38 and 42. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
+  Ordinary check PASS, 17,653 declarations on 4a2f3ce. Six-kernel checks
+  passed 01–11, 17–18, 31–33, 36–37, 42 and all twenty-five proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
   on a completed proof worktree for separate comparator checks.
@@ -398,18 +398,58 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X188 started 2026-12-14 19:55 EST. Astra xhigh, 8-11, 4 GB, 5 h, worktree. the local chart near a definite axis. Construct a smooth local Boozer chart for 17.
 
-- Next proof work X189 (33), X190 (14 and 15), X195 (12),
-  X196 (39), X197 (34) and X198 (19). All Astra xhigh.
+- Upcoming work is all Astra xhigh.
 
 - X191 finished proof of 18 at 9a5a6ec with M254's saved progress.
-  Combined at d81810b, checking in job 33120000. Replay RadialTransport.
+  Combined at d81810b, passed job 33120000, merged 88e91a2. All six kernels accepted 18 in job 33121522.
 
 - X189 started 2026-12-14 20:36 EST. Astra xhigh, 2-3, 4 GB, 5 h, worktree. local continuation at nonzero pairing. Prove the local Carleman implication required for 33.
 
-- X187 proved both Frenet identities and 32 at 21a6458. Integrate after
-  X191, replay ResonantAzimuthal. No new open lemma, no GAP.
+- X187 proved both Frenet identities and 32 at 21a6458. Replay ResonantAzimuthal. No new open lemma, no GAP.
 
 - X190 started 2026-12-14 20:38 EST. Astra xhigh, 4-5, 4 GB, 5 h, worktree. fourth degree identities in the mixed case. Connect two proved identities in 14 and 15 and finish degree four.
+
+- X194 36 proved at ae869af, no open lemma or GAP. Also
+  QS.CoreFormal.without_density by 03, for all ranks. Consider simplifying
+  the 40 proof after 36–39. This gives formal agreement, not a tube alone.
+  Replay FormalRotation.
+
+- X195 started 2026-12-14 20:47 EST. Astra xhigh, 0-1, 4 GB, 5 h, worktree. the velocity jet in the rank one disk. Close jet_velocity to prove the reconstruction step of 12.
+
+- X192 37 proved at 02e93df. M255's report superseded. No new open
+  lemma, no GAP. See continuation.md for the direct estimate.
+  X187, X194 and X192 combined at f6f0162, passed job 33121699, merged 918fbdb.
+  All six kernels accepted 32, 36 and 37 in 33122601.
+
+- X196 started 2026-12-14 20:59 EST. Astra xhigh, 6-7, 4 GB, 5 h, worktree. rotation when the primitive Hessian vanishes. Prove 39 allowing arbitrary quartic and higher terms.
+
+- X188 proved the local chart, closing 17, at 7c5ea8e. No new open lemma
+  or GAP. Included in the X189 check.
+
+- X197 started 2026-12-14 21:02 EST. Astra xhigh, 8-11, 4 GB, 5 h, worktree. meridional geometry at a zero pairing torus. Supply the common frame and estimates for both mode bounds of 34.
+
+- X195 closed jet_velocity and reconstructed in 12 at a3c8da6,
+  no GAP, no new open lemma. Two other lemmas remain for 12.
+
+- X198 started 2026-12-14 21:11 EST. Astra xhigh, 0-1, 4 GB, 5 h, worktree. the pressure row equations. Prove the physical reconstruction and independent row assertions of 19.
+
+- X189 proved the Carleman lemma at 12beaf5. Only the two jets from 32
+  were open at its base. Combined with X188 and X195 at fbed482.
+  Passed job 33122760, merged 1353461. All six kernels accepted 17 and 33 in job 33124179.
+
+- X199 started 2026-12-14 21:14 EST. Astra xhigh, 2-3, 4 GB, 5 h, worktree. algebraicity with finite Fourier residual. Prove 20 and separate general algebra from the pressure identities.
+
+- X200–205 briefs ready for 21 and the rank-one branch. Check LANES
+  for dependencies. X202 and X203 edit the same module, serialize.
+
+- X193 proved 38 at d8a828e with M256's preserved work. No GAP or open lemma.
+  Combined at 4a2f3ce, passed 33125131 r1, merged 3537f68. Replay BinormalKernelRotation in 33126639.
+
+- X200 started 2026-12-14 21:42 EST. Astra xhigh, 14-15, 4 GB, 5 h, worktree. places of moving algebraic pressure data. Prove 21 using the pressure pole analysis and separate reusable valuation results.
+
+- X190 finished the three rows at 4f021fe, no GAP or new open lemma.
+  14 needs only formal_moving_arc. Two local lemmas remain in 15 besides 12.
+  Integrate before launching X201 or X205.
 
 ## Round 23
 
@@ -513,8 +553,10 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   passed 3a5e111 + patch with 42.44 GiB peak. Shipped the four built
   modules and logs, exact stage hashes confirmed at 7e428fb.
   Prior requests integrated. The warm cluster cache for new integrated
-  builds is out/ORCH/checkM234/run-33094929-0/project/lean-pressure.
-  Keep that cache and check.log intact. Verified build b9fecbf, 44 statements.
+  builds is out/ORCH/checkM253/run-33116500-0/project/lean-pressure.
+  Keep that cache and its check.log and slurm stdout intact.
+  Verified 5264ac0, 44 statements, 15,301 declarations. Previous cache
+  33094929 was used through the X191 build.
   Stopped the duplicate local X181 check after the cluster passed.
   Use the cluster for integrated checks with pressure_merged.sh. Inspect
   the per-attempt output before recording a result. A restart is private.
@@ -579,4 +621,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X199 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X206 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
