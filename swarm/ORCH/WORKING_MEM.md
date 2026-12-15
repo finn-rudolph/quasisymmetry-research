@@ -92,8 +92,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–11, 17–19, 31–33, 36–38 and 42. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 19,829 declarations on d3be304. Six-kernel checks
+- Proved 01–12, 15, 17–19, 24, 31–33, 36–38 and 42. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
+  Ordinary check PASS, 68,429 declarations on 2a42963. Six-kernel checks
   passed 01–11, 17–19, 31–33, 36–38, 42 and all twenty-five proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
@@ -439,7 +439,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   were open at its base. Combined with X188 and X195 at fbed482.
   Passed job 33122760, merged 1353461. All six kernels accepted 17 and 33 in job 33124179.
 
-- X199 started 2026-12-14 21:14 EST. Astra xhigh, 2-3, 4 GB, 5 h, worktree. algebraicity with finite Fourier residual. Prove 20 and separate general algebra from the pressure identities.
+- X199 accepted at c318ed9. Two geometric limits and two finite coefficient
+  comparisons remain in 20. No GAP. Combined atop X200 and X203 at b40aa70. Passed the local
+  audit, merged 56fe310. The local build cache is refreshed.
 
 - X200–205 briefs ready for 21 and the rank-one branch. Check LANES
   for dependencies. X202 and X203 edit the same module, serialize.
@@ -447,7 +449,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - X193 proved 38 at d8a828e with M256's preserved work. No GAP or open lemma.
   Combined at 4a2f3ce, passed 33125131 r1, merged 3537f68. All six kernels accepted 38 in 33126639.
 
-- X200 started 2026-12-14 21:42 EST. Astra xhigh, 14-15, 4 GB, 5 h, worktree. places of moving algebraic pressure data. Prove 21 using the pressure pole analysis and separate reusable valuation results.
+- X200 accepted at 74003ba. 21 reduced to 13 named lemmas, zero norm
+  proved. No GAP. The referee checked the support in n_projection.
+  Combined at 2b8be31 before X203 and X199.
 
 - X190 finished the three rows at 4f021fe, no GAP or new open lemma.
   14 needs only formal_moving_arc. Two local lemmas remain in 15 besides 12.
@@ -458,7 +462,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - X197 meridional inputs to 34 complete at 277992d. No new open lemma, no GAP.
   Separate followups for fixed and high modes. See the report on imports.
 
-- X204 started 2026-12-14 22:08 EST. Astra xhigh, 8-11, 4 GB, 5 h, worktree. the transverse kernel invariants. Prove both invariant laws for 13 in the transverse case.
+- X204 accepted at df75458. Full check passed for the referee at the
+  requested revision after the writer timeout. Constant case of 13 proved,
+  seven moving lemmas remain. No GAP. Integrated with X209 after X206.
 
 - X198 proved both clauses of 19 at f8b4d61. No open lemma or GAP.
   Joint build X197 72f8e41, X202 8471941, X208 0a273bb, X198 d3be304
@@ -478,7 +484,11 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - X202 proved the nine physical rows of 12 in both gauges at 602bd77.
   No new lemma left open or GAP. Integrated with 19. Only exists_gauged_disk remains.
 
-- X209 started 2026-12-14 22:19 EST. Astra xhigh, 4-5, 4 GB, 5 h, worktree. quartic transport and rigidity at P6. Prove 23 allowing both phases and both fourth degree modes.
+- X209 accepted at ea8425c. No GAP. All three half-speed checks passed
+  exact independent integer replay outside Lean. Open in Lean. The earlier
+  truncation through order six was corrected to order eight. X225 follows.
+  X204 at 0d7ba74, combined at b9fa90d. Both passed on the
+  workstation, 1,422 s including the queue. Merged at 73f3860.
 
 - X210–X212 briefs ready for 24, 25, 26. See LANES.
 
@@ -487,7 +497,10 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   checked independently. Keep 22 open until dependencies pass.
 
 - X210 at 69582e4 proved 24 from the increment clause of 19. No new
-  open lemma or GAP. Merge after X196, then replay ActiveClockField.
+  open lemma or GAP. Local combined check passed at b9fd13a, merged c1cd915.
+  After maintenance replay ActiveClockField, RankOneDisk and
+  BinormalSliceRigidity with the next cluster build. 24 depends on 19.
+  15 uses 12.
 
 - X213–X215 briefs ready for 27–30. See LANES.
 
@@ -499,12 +512,46 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   Their wrappers predate the automatic queue. Do not add an extra flock
   to commands in new worktrees. All memory limits remain unchanged.
 
-- X203 started 2026-12-15 01:47 EST. Astra xhigh, 6-7, 4 GB, 5 h, worktree. the gauged disk in the rank one case. Prove the last local lemma of 12 in both orientations.
+- X203 at 985a996 proved the remaining lemma of 12 and a version with the
+  full original leaves. No new open lemma or GAP. Combined at 81b4b2f with 20 and 21.
 
-- X196 in the local combined audit at 898618b during the cluster outage.
+- X196 passed the combined audit at 898618b on the workstation and merged
+  3a39e24. Refreshed the local cache using identical sources. Only critical_gain
+  and pressure_elimination still block both 39 and 40.
   X216 and X217 ready for the two open lemmas. Serialize, shared CoreZeroOpen.
 
 - X201 started 2026-12-15 02:03 EST. Astra xhigh, 0-1, 4 GB, 5 h, worktree. formal moving arcs in the mixed case. Prove the final local implication about the moving arc in 14.
+
+- X206 at 9b84654 proved the fixed mode lemma of 34. The high mode lemma
+  moved unchanged into ZeroJoinHigh. No new open lemma or GAP.
+  Local audit passed 6402f16, merged bb9619b. High modes alone now
+  block 34 and 35. X207 ready.
+
+- X218–X221 ready for 21. See LANES and respect shared files.
+
+- X216 started 2026-12-15 02:59 EST. Astra xhigh, 6-7, 4 GB, 5 h, worktree. the critical mode estimate at a zero Hessian core. Prove critical_gain of 39, accounting for the point fit.
+
+- X205 at 2f54ef0 proved both remaining steps of 15. Its standalone
+  proof uses the free identities. The standard wrapper also uses 12,
+  now merged. No new open lemma or GAP. Both passed at 2a42963.
+  Local package check 1,274 s. Merged bfd3259.
+
+- X222–X224 ready for 20. X223 and X224 edit the same module, serialize.
+
+- X213 started 2026-12-15 03:24 EST. Astra xhigh, 14-15, 4 GB, 5 h, worktree. dimension with an independent clock. Prove 27, including the zero norm and dimension three cases.
+
+- X211 started 2026-12-15 03:42 EST. Astra xhigh, 8-11, 4 GB, 5 h, worktree. excluding curvature algebraic over the clock. Prove 25 at one Taylor center, using 24 and the forced pressure rows.
+
+- X225–X229 ready for 23 and 13 and 21. See LANES and respect shared files.
+
+- X207 proved zeroJoin_high_modes and 34 at b35f40f. No new open lemma
+  or GAP. Check 35 too, then replay ZeroPairingJoin and PropagateRotation.
+
+- Local audit of X204 and X209 passed at b9fa90d. Wall time in the axiom
+  phase alone exceeded 18 min. X230 brief ready for the cost of
+  auditing certificates without editing either project's check.
+
+- X230 proof review of 3f45104 since 05:27. Audit prototype in 474 s against 1,069 s, byte-identical output. Astra 12,174,253 tokens.
 
 ## Round 23
 
@@ -676,4 +723,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X218 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X231 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
