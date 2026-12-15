@@ -2,7 +2,7 @@ module
 
 public import QS.Lib.ActiveClockFieldPilot
 public import QS.Lib.ActiveClockFieldRates
-public import QS.Lib.ActiveClockFieldRecovery
+public import QS.Lib.ActiveClockFieldTilt
 
 /-! Projection steps in companion 24. -/
 
@@ -47,13 +47,6 @@ theorem torsion_projection (hr : d.RegularOn J) (hc : d.CompatibleOn J) (hs : s 
     (h : TaylorRowsThrough d s r) (ha : d.ActiveThroughAt s r) (he : PilotEquations d s) :
     IsAlgebraic (d.curvatureClockField s) (taylorAt d.Yc s) := sorry
 
-/-- Given algebraic Y, the quadratic coefficient of the first pilot and
-terminal recovery suffice on the transcendental clock branch. -/
-theorem tilt_projection (hr : d.RegularOn J) (hc : d.CompatibleOn J) (hs : s ∈ J)
-    (hi : HasIncrementsOn d J) (hr2 : 2 ≤ r) (hr4 : r ≤ 4)
-    (h : TaylorRowsThrough d s r) (ha : d.ActiveThroughAt s r) (he : PilotEquations d s)
-    (hy : IsAlgebraic (d.curvatureClockField s) (taylorAt d.Yc s)) :
-    IsAlgebraic (d.curvatureClockField s) (taylorAt d.σ s) := sorry
 
 /-- X152 D §4, place over clock infinity. -/
 theorem clock_projection (hr : d.RegularOn J) (hc : d.CompatibleOn J) (hs : s ∈ J)

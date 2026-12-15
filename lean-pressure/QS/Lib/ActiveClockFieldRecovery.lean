@@ -103,14 +103,15 @@ theorem recover_modes (hr : d.RegularOn J) (hs : s ∈ J) (hi : HasIncrementsOn 
     · rwa [show r = 3 by omega]
   · rwa [show r = 2 by omega]
 
-theorem clock_of_algebraic_tilt (hr : d.RegularOn J) (hc : d.CompatibleOn J)
+theorem clock_of_state (hr : d.RegularOn J) (hc : d.CompatibleOn J)
     (hs : s ∈ J) (hi : HasIncrementsOn d J) (h : TaylorRowsThrough d s r)
     (hr2 : 2 ≤ r) (hr4 : r ≤ 4) (ha : d.ActiveThroughAt s r)
-    (hu : IsAlgebraic (d.curvatureField s) (taylorAt d.σ s)) :
-    IsAlgebraic (d.curvatureField s) (d.clockAt s) := by
-  let E := (algebraicClosure (d.curvatureField s) ℂ⸨X⸩).restrictScalars ℂ
-  have hd : ∀ y ∈ E, derivative ℂ y ∈ E := laurentD.closure_mem (curvature_D_mem d s)
-  have hk : taylorAt d.k s ∈ E := mem_algebraicClosure_iff.mpr (algebraic_of_mem (k_mem d s))
+    {A : IntermediateField ℂ ℂ⸨X⸩}
+    (hd : ∀ y ∈ algebraicClosure A ℂ⸨X⸩, derivative ℂ y ∈ algebraicClosure A ℂ⸨X⸩)
+    (hk : taylorAt d.k s ∈ A) (hu : IsAlgebraic A (taylorAt d.σ s)) :
+    IsAlgebraic A (d.clockAt s) := by
+  let E := (algebraicClosure A ℂ⸨X⸩).restrictScalars ℂ
+  have hk : taylorAt d.k s ∈ E := mem_algebraicClosure_iff.mpr (algebraic_of_mem hk)
   have hm : taylorAt d.σ s ∈ E := mem_algebraicClosure_iff.mpr hu
   have ht := tau_mem hr hs h hk hm (hd _ hm)
   have hn := hr.isOpen.mem_nhds hs
