@@ -126,10 +126,10 @@ discarded. Use one Lean thread for the heavy cubic modules.
 The full check passed at 749e1bf with five named holes. The target
 built at 94ba8f0 with four after closing `signed_equal`. The last
 Lean change, 5d4ff41, trims a trailing blank line. The full check
-of this version was launched at 01:50 and is waiting for the
-previous full pressure check as of 02:14. The attempt to stop the
-queued lock waiter at the deadline failed approval. No new proof work
-is being done. The only pending run is the check.
+of this version was launched at 01:50, queued past the 02:15 work
+deadline, and returned PASS at 02:21 with exactly the four named
+lemmas above. The approval system rejected stopping the queued
+lock waiter. Only polling and reporting were left after the deadline.
 The sandbox mounts the worktree Git index read-only. I used preapproved
 Git on named files and ran `swarm/sw sync X199` against a copy of
 the clean index.

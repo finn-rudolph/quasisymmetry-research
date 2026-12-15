@@ -1,4 +1,4 @@
-STATUS 02:14 | now: stopped proof work, audit queued | since last: no change to four open lemmas | next: poll pending run only
+STATUS 02:21 | now: final check PASS | since last: audit confirmed exactly the four named lemmas | next: none
 
 X199 works on 20 in lean-pressure only. Use its TaylorField modules and
 PressureRowModelVars for RatesOn and smoothness. The four-row pilot
@@ -137,3 +137,5 @@ This is an internal X162 exact calculation, outside Lean.
 02:08. See result.md for the proof map, open lemmas and reproduction.
 The final audit command has the required Lean slot and is waiting on
 the previous whole-package check. No other runs. No GAP found.
+
+02:21. Final check PASS on the Lean tree at 5d4ff41. All runs finished.
