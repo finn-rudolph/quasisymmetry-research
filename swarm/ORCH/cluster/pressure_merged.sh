@@ -5,10 +5,10 @@ set -euo pipefail
 [[ ${1:-} =~ ^(M|X)[0-9]+$ && ${2:-} =~ ^[0-9a-f]{7,40}$ ]]
 test -n "${SLURM_JOB_ID:-}"
 input=$PWD/../in/ORCH-$1-$2
-cache_job=33116500
-cache_root=$PWD/../out/ORCH/checkM253
-cache=$cache_root/run-$cache_job-0/project/lean-pressure
-grep -Fqx "Integrated check M253 5264ac0f8069e6773f1a0b967e5c50903ab4dbf2 passed." "$cache_root/slurm-$cache_job.out"
+cache_job=33125131
+cache_root=$PWD/../out/ORCH/checkX193
+cache=$cache_root/run-$cache_job-1/project/lean-pressure
+grep -Fqx "Integrated check X193 4a2f3cee601dd9190e53734e360713034512fad3 passed." "$cache_root/slurm-$cache_job.out"
 grep -qx '  PASS' "$cache/../../check.log"
 out=$PWD/../out/ORCH/check$1/run-$SLURM_JOB_ID-${SLURM_RESTART_COUNT:-0}
 mkdir "$out"

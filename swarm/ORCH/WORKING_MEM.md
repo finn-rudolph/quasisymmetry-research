@@ -573,10 +573,10 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   passed 3a5e111 + patch with 42.44 GiB peak. Shipped the four built
   modules and logs, exact stage hashes confirmed at 7e428fb.
   Prior requests integrated. The warm cluster cache for new integrated
-  builds is out/ORCH/checkM253/run-33116500-0/project/lean-pressure.
+  builds is out/ORCH/checkX193/run-33125131-1/project/lean-pressure.
   Keep that cache and its check.log and slurm stdout intact.
-  Verified 5264ac0, 44 statements, 15,301 declarations. Previous cache
-  33094929 was used through the X191 build.
+  Verified 4a2f3ce, 44 statements, 17,653 declarations. Previous cache
+  33116500 was used through the X190 build.
   Stopped the duplicate local X181 check after the cluster passed.
   Use the cluster for integrated checks with pressure_merged.sh. Inspect
   the per-attempt output before recording a result. A restart is private.
