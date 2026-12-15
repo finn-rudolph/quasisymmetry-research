@@ -1,4 +1,4 @@
-STATUS 15:14 | now: Model builds locally, cancel 33145283 if pending | since last: diagnosed tilt_series unification, proved generic singleton identity | next: finish M consumer and low
+STATUS 15:24 | now: MEMORY request 64 GB cluster build 6ea831e QS.Proofs.AlgFastRowsFirst | since last: high proved, all log jet semantics through four built | next: derive the low projections from the test guards
 
 At d058df9 the only callers of fast_early and fast_pair are fast_tests → fast_of_transcendental_norm → regular_algebraic. X223's fast_branch stays. Frame.expansion.regular gives only negative coefficients of N, horizontal kills L on the constant. The new comparisons use z⁷N only through index 4. X250/fast.md at 23d91c1. Deadline 19:37 EST.
 
@@ -13,3 +13,7 @@ Read X250/REVIEW §2 at 61b343a. AlgFastRowsTransfer builds, including the indic
 ORCH request at 15:11. 4e7bd58 ordinary lake build QS.Proofs.AlgFastRowsModel, 24 GB. The direct argument uses no new large check beyond the passed Table. I suspect a proof bug from definitional equality (unwinding a monomial with a large exponent) but cannot tell where, even in scratch trying to get diagnostics by limiting heartbeats.
 
 Model passed locally in 9.9s at 15:14. Immediate proof bug located at tilt_series, corrected by proving the single-term identity first for arbitrary t. No subdivision or change to checks. ORCH can cancel 33145283. Pilot slots 31..34 at normalized weight at most 4 occur only as z³ X² and z⁴ X, so both contributions start at order 5. Keeping auxData for the pilot as well.
+
+Please run lake build QS.Proofs.AlgFastRowsFirst on 6ea831e, 64 GB. Direct kernel check of the first N coefficient from the full through-four log jet and the released pilot. Exit 137 after 36s. No subdivision. AlgFastRowsHigh and AlgFastRowsTests are built, including compiler for all actual low log jets, all carry guards, and application of both M equations to prove scalar U₃ from Seed. I will continue with the other direct identities on this representation and the implication independently.
+
+Small further simplification over X250. The known M₄ and Q₃ give 20 A Z plus a scalar once t is scalar. Hence N₃ is unneeded. For N₄ subtract (96 - 960 n I₂ - 192 b₀₂ - 96 pp) Q₄ in packed scales to remove V₄. The quadratic Z² coefficient is 9216 and the R coefficient is 4608 (t+3 I₂-ni pp). Differentiating twice gives P² and then once gives (t+3 I₂-ni pp) LR. C₃ - 18t Q₂ gives LR = n² t/4 plus scalar. This avoids a separate profile substitution and a general quadratic root argument.
