@@ -225,3 +225,4 @@ report).
 | 12-15 13:28 | ORCH/targetsX225 | REQ | - | X225 at 5483043 with generated.txt, OUTULData0 and QuarticRigidity. Two cores, one Lean thread, 32 GiB initially. See the branch NOTES.md. |
 | 12-15 13:28 | ORCH/targetsX227 | REQ | - | X227 at be732a7, TransverseEndFastGlobal, TransverseEndForceLast and TransverseInvTests. Eight cores and 64 GiB initially. See the branch cluster/README.md. |
 | 12-15 13:28 | ORCH | NOTE | - | Held with X241/third during maintenance. Use targeted cached builds and inspect affected axioms. The package audit will run once on each combined revision. |
+| 12-15 14:33 | X251/section | REQ | - | Pressure cddfb51 direct 2160-column modular test for 13, 20, 27. Two cores, 192 GiB, 90 min. Please check cut_span axioms. (swarm/X251/cluster/README.md) |

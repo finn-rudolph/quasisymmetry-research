@@ -1,4 +1,4 @@
-STATUS 14:25 | now: checked Gaussian elimination | since last: jets, Nakayama lift and parallel digit reduction built | next: test direct rank checker and submit large check
+STATUS 14:33 | now: ORCH please run X251/section at cddfb51 | since last: full proof modulo one kernel reduction, small checks pass | next: inspect cluster output
 
 * X239's e507cf0 target imported unchanged. Read handoffs 5d77d13 and
   0b1aac0, X250's update 88c01ef, X153 directions and X213 review.
@@ -32,3 +32,17 @@ STATUS 14:25 | now: checked Gaussian elimination | since last: jets, Nakayama li
 * Sandbox note: git index read-only, individual authorized git add/commit
   actions work. Commit named files first, then run `swarm/sw sync X251`.
   It reports index.lock read-only on the redundant add. Check git status.
+
+* `cddfb51` has the complete proposed proof in source, including the single
+  large `decide +kernel` in `ShellCutCheck.verified`. The request is
+  [section](cluster/README.md). No generator or data files are needed.
+  The prefix of the namespace for all new auxiliary results is
+  `QS.IndependentClock.Shell.CutTest`. All symbolic results through
+  `ShellCutMatrix.spans` have only the three standard axioms or fewer.
+  `swarm/sw lean-pressure X251 lake lean ../swarm/X251/CutTest.lean` passed
+  the 11-column test (negative control missing one row), order 1 and 3
+  jet checks, the highest 100 weight-15 columns using the actual matrix,
+  and the indicated axiom checks. With `CutTest.verified` temporarily
+  admitted, the rest of `ShellDirectionCut` including the target passed
+  and had the expected dependency on that one named lemma. Await the
+  cluster run on the actual source before claiming completion.
