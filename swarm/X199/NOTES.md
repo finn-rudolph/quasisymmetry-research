@@ -1,4 +1,4 @@
-STATUS 02:08 | now: written up, awaiting final pressure audit | since last: slot acquired, check queued | next: record verdict
+STATUS 02:14 | now: stopped proof work, audit queued | since last: no change to four open lemmas | next: poll pending run only
 
 X199 works on 20 in lean-pressure only. Use its TaylorField modules and
 PressureRowModelVars for RatesOn and smoothness. The four-row pilot
