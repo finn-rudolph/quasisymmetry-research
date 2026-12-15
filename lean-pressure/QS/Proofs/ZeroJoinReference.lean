@@ -4,6 +4,7 @@ public import QS.Proofs.ZeroJoinEstimates
 import QS.Proofs.PropagateFlat
 import QS.Proofs.ZeroJoinTorus
 import QS.Proofs.ZeroJoinSlab
+import QS.Proofs.ZeroJoinAverage
 import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.InnerProductSpace.Calculus
@@ -13,7 +14,9 @@ reference scalar `ψ(x) = (2π)⁻¹ ∫₀^{2π} Ψ(Rot_u x) du` (§1, first di
 rotation-invariant collar define ψ ..."). The rotation `(x, u) ↦ Rot_u x` is jointly smooth, so
 `ψ` is smooth wherever all rotation orbits stay in the domain of `Ψ`, in particular on the open
 collar `thickening r S` when `cthickening r S ⊆ V`. This makes `B_* = (R × ∇ψ + A(ψ) R)/ρ²`
-available; an input of the open `zeroJoin_fixed_mode`, not used by the proof of 34. -/
+available. On a rotation-invariant open set where `⟨∇Ψ, v⟩` is `L`-Lipschitz,
+`‖dΨ - dψ‖ ≤ 2π L` (`norm_fderiv_sub_orbitMean_le`), with no second derivatives. Inputs of the
+open `zeroJoin_fixed_mode`, not used by the proof of 34. -/
 
 public section
 
@@ -60,5 +63,34 @@ theorem ZeroJoinSetting.contDiffOn_orbitMean_collar
       (eqOn_of_matchesRotationToAllOrders h.flat)
   exact contDiffOn_orbitMean h.action.primitive.smooth isOpen_thickening fun x hx u =>
     hr (thickening_subset_cthickening r _ (rotatePoint_mem_thickening h.unit hSinv hx u))
+
+/-- **`∇ψ` is close to `∇Ψ`** (first order of "angular integration bounds `Ψ - ψ` ... also after
+any fixed number of derivatives"). On an open rotation-invariant `W ⊆ V` where
+`g = ⟨∇Ψ, v⟩` is `L`-Lipschitz, `‖dΨ - dψ‖ ≤ 2π L`. With (1), `L = O(F^{1-τ})`. -/
+theorem ZeroJoinSetting.norm_fderiv_sub_orbitMean_le
+    (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀) {W : Set E3} (hW : IsOpen W)
+    (hWV : W ⊆ V) (hWinv : ∀ y ∈ W, ∀ u, rotatePoint o e u y ∈ W) {L : ℝ} (hL0 : 0 ≤ L)
+    (hL : ∀ y ∈ W, ∀ z ∈ W,
+      |inner ℝ (gradient Ψ y) ((K - rotationField o e) y) -
+        inner ℝ (gradient Ψ z) ((K - rotationField o e) z)| ≤ L * ‖y - z‖)
+    {x : E3} (hx : x ∈ W) :
+    ‖fderiv ℝ Ψ x - fderiv ℝ (orbitMean o e Ψ) x‖ ≤ 2 * Real.pi * L := by
+  have hΨd : DifferentiableAt ℝ Ψ x :=
+    (h.action.primitive.smooth.contDiffAt (h.band.label.isOpen.mem_nhds (hWV hx))).differentiableAt
+      (by simp)
+  have hψ : ContDiffOn ℝ ∞ (orbitMean o e Ψ) W :=
+    contDiffOn_orbitMean h.action.primitive.smooth hW fun y hy u => hWV (hWinv y hy u)
+  have hψd : DifferentiableAt ℝ (orbitMean o e Ψ) x :=
+    (hψ.contDiffAt (hW.mem_nhds hx)).differentiableAt (by simp)
+  rw [← fderiv_sub hΨd hψd]
+  refine norm_fderiv_le_of_lip' ℝ (by positivity) ?_
+  filter_upwards [hW.mem_nhds hx] with y hy
+  have H := h.abs_sub_orbitMean_sub_le (x := y) (y := x) (fun u => hWV (hWinv y hy u))
+    (fun u => hWV (hWinv x hx u)) (L := L) fun t => by
+      have := hL _ (hWinv y hy t) _ (hWinv x hx t)
+      rwa [← dist_eq_norm, dist_rotatePoint h.unit, dist_eq_norm] at this
+  rw [Real.norm_eq_abs]
+  calc |(Ψ y - orbitMean o e Ψ y) - (Ψ x - orbitMean o e Ψ x)| ≤ 2 * Real.pi * (L * ‖y - x‖) := H
+    _ = 2 * Real.pi * L * ‖y - x‖ := by ring
 
 end QS
