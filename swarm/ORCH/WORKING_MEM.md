@@ -92,8 +92,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–11, 17–19, 31–33, 36–38 and 42. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 19,829 declarations on d3be304. Six-kernel checks
+- Proved 01–11, 17–19, 24, 31–33, 36–38 and 42. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
+  Ordinary check PASS, 25,252 declarations on b9fd13a. Six-kernel checks
   passed 01–11, 17–19, 31–33, 36–38, 42 and all twenty-five proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
@@ -439,7 +439,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   were open at its base. Combined with X188 and X195 at fbed482.
   Passed job 33122760, merged 1353461. All six kernels accepted 17 and 33 in job 33124179.
 
-- X199 started 2026-12-14 21:14 EST. Astra xhigh, 2-3, 4 GB, 5 h, worktree. algebraicity with finite Fourier residual. Prove 20 and separate general algebra from the pressure identities.
+- X199 proof review of 9d7bbd3 since 02:23. 20 reduced to four lemmas on pole limits and jets. Astra 221,392,106 tokens.
 
 - X200–205 briefs ready for 21 and the rank-one branch. Check LANES
   for dependencies. X202 and X203 edit the same module, serialize.
@@ -447,7 +447,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - X193 proved 38 at d8a828e with M256's preserved work. No GAP or open lemma.
   Combined at 4a2f3ce, passed 33125131 r1, merged 3537f68. All six kernels accepted 38 in 33126639.
 
-- X200 started 2026-12-14 21:42 EST. Astra xhigh, 14-15, 4 GB, 5 h, worktree. places of moving algebraic pressure data. Prove 21 using the pressure pole analysis and separate reusable valuation results.
+- X200 accepted at 74003ba. 21 reduced to 13 named lemmas, zero norm
+  proved. No GAP. The referee checked the support in n_projection.
+  Combine with X199 after review.
 
 - X190 finished the three rows at 4f021fe, no GAP or new open lemma.
   14 needs only formal_moving_arc. Two local lemmas remain in 15 besides 12.
@@ -486,7 +488,10 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   Shorter argument with a conserved H avoids (P2). The implication was
   checked independently. Keep 22 open until dependencies pass.
 
-- X210 started 2026-12-14 22:39 EST. Astra xhigh, 0-1, 4 GB, 5 h, worktree. the clock and the curvature field. Prove all seven conclusions of 24 at one Taylor center.
+- X210 at 69582e4 proved 24 from the increment clause of 19. No new
+  open lemma or GAP. Local combined check passed at b9fd13a, merged c1cd915.
+  Pending after maintenance, replay ActiveClockField with the next
+  pressure cluster build. This proof depends on PressureRows.
 
 - X213–X215 briefs ready for 27–30. See LANES.
 
@@ -499,6 +504,13 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   to commands in new worktrees. All memory limits remain unchanged.
 
 - X203 started 2026-12-15 01:47 EST. Astra xhigh, 6-7, 4 GB, 5 h, worktree. the gauged disk in the rank one case. Prove the last local lemma of 12 in both orientations.
+
+- X196 passed the combined audit at 898618b on the workstation and merged
+  3a39e24. Refreshed the local cache using identical sources. Only critical_gain
+  and pressure_elimination still block both 39 and 40.
+  X216 and X217 ready for the two open lemmas. Serialize, shared CoreZeroOpen.
+
+- X201 started 2026-12-15 02:03 EST. Astra xhigh, 0-1, 4 GB, 5 h, worktree. formal moving arcs in the mixed case. Prove the final local implication about the moving arc in 14.
 
 ## Round 23
 
@@ -670,4 +682,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X216 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X218 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
