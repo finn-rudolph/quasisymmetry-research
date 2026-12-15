@@ -398,8 +398,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X188 started 2026-12-14 19:55 EST. Astra xhigh, 8-11, 4 GB, 5 h, worktree. the local chart near a definite axis. Construct a smooth local Boozer chart for 17.
 
-- Next proof work X189 (33), X190 (14 and 15), X195 (12),
-  X196 (39), X197 (34) and X198 (19). All Astra xhigh.
+- X198 (19) is reserved. Upcoming work is all Astra xhigh.
 
 - X191 finished proof of 18 at 9a5a6ec with M254's saved progress.
   Combined at d81810b, passed job 33120000, merged 88e91a2. Replay RadialTransport in job 33121522.
@@ -424,6 +423,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   Merge with M255, M257, X194, X187. Replay 32, 36 and 37 together.
 
 - X196 started 2026-12-14 20:59 EST. Astra xhigh, 6-7, 4 GB, 5 h, worktree. rotation when the primitive Hessian vanishes. Prove 39 allowing arbitrary quartic and higher terms.
+
+- X188 proved the local chart, closing 17, at 7c5ea8e. No new open lemma
+  or GAP. Integrate after X192. Replay DefiniteBoozerDisk.
 
 ## Round 23
 
