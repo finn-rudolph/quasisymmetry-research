@@ -69,13 +69,16 @@ Read in separate calls so no file is truncated.
 
 ## Lean formalization of Question 1
 
-- User, 15 Dec 14:22. X252 to review X209 and all other generated files
-  in Proofs under the new policy. Direct Astra xhigh report complete.
-  See swarm/X252/result.md. Asked the user to decide at 14:37.
-  Never regenerate the two X225 proof tails in place using X209.
-  Until the user decides, hold changes to these files, including
-  X250's proposed shortcut to 23. Existing builds and the separately
-  authorized X240 measurements in private copies may continue.
+- User, 15 Dec 14:40. Approved the staged X252 cleanup and index.
+  See swarm/X252/result.md. X252 writes the short calculation index
+  in lean-pressure/CALCULATIONS.md, 14:41 on 2–3, up to 30 min.
+  After X225 finishes on 23, repair generation (the original X209
+  endpoint script would replace two proofs with admissions) and move
+  the bulky calculations to Data. Then 13 as one coordinated migration of
+  X204, X226 and X227, then 14. Short applications stay in Proofs.
+  Include generator links, imports, tests, register and scratch reproduction.
+  Keep active work and X240 timing copies intact. X250's shortcut for
+  23 awaits separate user decision. See 08b56a1 for new band.py evidence.
 
 - User, 15 Dec 13:25. Follow the four practices from R20. Separate
   large certificate work from the mathematics. First prove how a named
@@ -95,13 +98,13 @@ Read in separate calls so no file is truncated.
   X219 33138849 and X225 33138882. All five building as of 14:26.
   X241/even 33139890 at 951d220 submitted 14:28, 100 GiB, 90 min.
   X241/reverse 33141842 at 0ab2a7f submitted 14:39, 100 GiB 90 min.
-  Monitor all.
+  X241/third FAILED at third_leading, testN = true. Log sent to X241 for diagnosis 14:40. Other jobs pending.
   Workstation suspension 13:46–14:17. Grant 31 minutes remaining if
   needed to X214, X241, X244, X250, X239 and X251. All notified.
   Use pressure_merged.sh <ID> <full revision> targets per HOWTO.
   Driver dispatch and manifest tested with fake Lake only.
 
-- Cluster back. Launch X240 in a free slot, Astra xhigh,
+- X240 launched after maintenance, Astra xhigh,
   on the split versus unsplit time and peak memory of the X209
   certificates and other generated pressure files. See swarm/X240/BRIEF.md.
   Include the generated transverse arguments, X226 and X227. Measurement
@@ -882,7 +885,7 @@ Read in separate calls so no file is truncated.
 - User, 15 Dec 12:19. Separate large generated files from the conceptual
   proofs. Prefer `lean-pressure/QS/Data/` for all bulky generated content.
   No line-count target. For new work do this at the generator when practical.
-  Existing file cleanup now awaits the user's decision after X252. Move closed tables and generated checks,
+  Existing files in order 23, 13, 14 per X252 and decision above. Move closed tables and generated checks,
   leave short applications in Proofs. Regenerate imports and register rows.
   Data must have no unfinished dependencies. Keep all frozen hashes intact.
 
