@@ -208,3 +208,4 @@ report).
 | 12-14 22:05 | ORCH/checkX190 | REQ | - | Check the rank-one mixed and slice row identities in 14 and 15 at e24390a. |
 | 12-14 22:05 | ORCH/checkX190 | SUB | 33126660 | e24390a, eight cores and 32 GiB on mit_preemptable, 1 h. |
 | 12-14 22:12 | ORCH/replayX193 | NOTE | 33126639 | Reduced the pending time limit to 45 min to fit before scheduled maintenance at midnight. Last four replays took 10–14 min. |
+| 12-14 22:26 | ORCH/replayX193 | OUT | 33126639 | COMPLETED (exit 0:0) on mit_preemptable, node1365, 4 cores, 32G; start 12-14 22:13, end 12-14 22:25, elapsed 696 s (limit 00:45:00); no restart; batch step peak 10.2 GB. No gen_solve output in the log; it ends: `All six kernels accepted X193 4a2f3cee601dd9190e53734e360713034512fad3.`; shell_job rc=0. Logs `rounds/R24/cluster_out/ORCH_replayX193/replayX193_33126639.txt`. All six kernels accepted 38. |
