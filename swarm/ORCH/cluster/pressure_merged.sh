@@ -15,7 +15,10 @@ grep -qx '  PASS' "$cache/../../check.log"
 case ${3:-audit} in
   audit) job=ORCH/check$1 ;;
   targets) job=ORCH/targets$1
-           if [[ $1 == X241 ]]; then job=X241/third; fi ;;
+           case "$1:${2:0:7}" in
+             X241:98c73e7) job=X241/third ;;
+             X241:e373088) job=X241/waves ;;
+           esac ;;
   *) exit 2 ;;
 esac
 out=$repo/../out/$job/run-$SLURM_JOB_ID-${SLURM_RESTART_COUNT:-0}

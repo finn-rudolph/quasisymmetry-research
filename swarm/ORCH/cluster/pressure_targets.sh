@@ -37,6 +37,10 @@ case "$lane:${revision:0:7}" in
   X241:98c73e7)
     targets=(QS.Lib.ClockEndBalanceStationaryLarge)
     roots=(QS.ClockCurve.Curve.Rates.Stationary.{third_growth,third_leading}) ;;
+  X241:e373088)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.ClockEndBalanceFullLarge QS.Lib.ClockEndBalanceCoupledLarge)
+    roots=(QS.ClockCurve.Curve.Full.leadingN QS.ClockCurve.Curve.Rates.Coupled.verified) ;;
   *) echo "Unregistered target revision $lane $revision" >&2; exit 2 ;;
 esac
 build_targets "${targets[@]}"

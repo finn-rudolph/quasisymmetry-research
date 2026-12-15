@@ -378,7 +378,7 @@ before merging. Record the revision, changes in open dependencies and result.
 Keep comparator runs for the final revision on the cluster. The older
 `pressure_replay.sh` tests named proofs only.
 
-For the four pressure builds deferred during maintenance, archive the
+For the pressure builds deferred during maintenance, archive the
 full revision specified below with `git archive <rev> lean-pressure` plus
 any named inputs. Stage it as `../in/ORCH-<ID>-<rev>.tar` and create
 the job output directory. Submit the shell job from the cluster checkout
@@ -396,6 +396,7 @@ sources and pinned dependencies. Let Lake check freshness.
 | X225 | 5483043 | `swarm/X225/generated.txt` | ORCH/targetsX225 |
 | X227 | be732a7 | none | ORCH/targetsX227 |
 | X241 | 98c73e7 | none | X241/third |
+| X241 | e373088 | none | X241/waves |
 
 For a completed proof lane requiring a referee,
 keep the lane's slot, mark it REVIEWING and run from the main checkout

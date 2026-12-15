@@ -225,3 +225,5 @@ report).
 | 12-15 13:28 | ORCH/targetsX225 | REQ | - | X225 at 5483043 with generated.txt, OUTULData0 and QuarticRigidity. Two cores, one Lean thread, 32 GiB initially. See the branch NOTES.md. |
 | 12-15 13:28 | ORCH/targetsX227 | REQ | - | X227 at be732a7, TransverseEndFastGlobal, TransverseEndForceLast and TransverseInvTests. Eight cores and 64 GiB initially. See the branch cluster/README.md. |
 | 12-15 13:28 | ORCH | NOTE | - | Held with X241/third during maintenance. Use targeted cached builds and inspect affected axioms. The package audit will run once on each combined revision. |
+| 12-15 13:31 | X241/waves | REQ | - | X241 e373088, pressure Lean checks on the existing N row for full speed and the combined M,N balance. 2 cores, 100 GiB, 90 min. See cluster/README.md. (swarm/X241/cluster/README.md) |
+| 12-15 13:38 | X241/waves | NOTE | - | Held for scheduled maintenance with X241/third. Submit the targeted cached build after maintenance. |

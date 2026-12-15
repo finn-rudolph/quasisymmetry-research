@@ -695,6 +695,9 @@ Read in separate calls so no file is truncated.
 
 - X232 at 329d92b proved the mixed witness 14 at every pressure offset. No new open lemma or GAP. Combine with X226 and X233.
 
+- X241/waves registered at 13:38, e373088, two cores, 100 GiB, 90 min.
+  Held during maintenance. See pressure_targets.sh and X241/cluster/README.md
+  on its branch. Keep the main register at integration.
 - X241/third deferred, recorded REQ from 4af7564 and NOTE in JOBS.
   Use 98c73e7 and X241:swarm/X241/cluster/README.md after maintenance,
   two cores, 32 GiB, 1 h. Writer notified and working on independent
