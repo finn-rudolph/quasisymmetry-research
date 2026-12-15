@@ -1,4 +1,4 @@
-Last updated 2026-12-15 13:28 by the orchestrator
+Last updated 2026-12-15 13:29 by the orchestrator
 
 # Round 24: lanes
 
@@ -80,7 +80,9 @@ X245 reserved for [The two final harmonic filters (25)](../../swarm/X245/BRIEF.m
 
 X246 reserved for [Two rational-function obstructions on the clock curve (25)](../../swarm/X246/BRIEF.md), Astra xhigh, after X211.
 
-Next free IDs: M262 (Claude, on hold), X251 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X251 reserved for a shared certificate for 13, 20 and 27, only if [X239](../../swarm/X239/BRIEF.md) needs it after mathematical simplification. Wait for the precise lemma and consult X250 first.
+
+Next free IDs: M262 (Claude, on hold), X252 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
