@@ -52,8 +52,7 @@ theorem finish {c : ℕ → ℂ} (he : eval (initial c k n x p T) Mrow = 0) : Fa
     | 13 => exact hz 13
     | 14 => exact hz 14
     | 15 => exact hz 15
-    | 16 => exact markZero w (m := 1) (a := spin p T) (a' := 0)
-        (by rw [pow_one];exact spinL w r hi hb)
+    | 16 => exact markZero w (m := 1) (a := spin p T) (a' := 0) (by rw [pow_one];exact spinL w r hi hb)
     | 17 => exact markZero w (spin₂ w r hi hb)
     | 18 => exact markZero w (spin₃ w r hi hb (radial w r hi hb).2.1)
     | m+19 => exact hz (m+19)

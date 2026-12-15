@@ -99,10 +99,8 @@ theorem actual (c : ℕ → ℂ) :
   | 1 => exact Pair.plain (w.pole.base (inv_mem (self_mem k)))
   | 2 => exact Pair.plain (w.pole.base r.hm)
   | 3 => exact Pair.plain (w.pole.const (c 3))
-  | 4 => exact markZero w (m := 1) (a := x) (a' := 1)
-      (by rw [pow_one,mul_inv_cancel₀ w.pole.x_ne];exact .one)
-  | 5 => exact markOne w (m := 0) (a := p) (a' := 1)
-      (by rw [pow_zero,mul_one,mul_inv_cancel₀ w.toCone.pn];exact .one)
+  | 4 => exact markZero w (m := 1) (a := x) (a' := 1) (by rw [pow_one,mul_inv_cancel₀ w.pole.x_ne];exact .one)
+  | 5 => exact markOne w (m := 0) (a := p) (a' := 1) (by rw [pow_zero,mul_one,mul_inv_cancel₀ w.toCone.pn];exact .one)
   | 6 => exact markOne w (m := 1) (a := D p) (a' := Y k p T) (by rwa [pow_one])
   | 7 => exact markOne w hp₂
   | 8 => exact markOne w hp₃
@@ -113,12 +111,9 @@ theorem actual (c : ℕ → ℂ) :
   | 13 => exact markOne w h₁
   | 14 => exact markOne w h₂
   | 15 => exact markOne w h₃
-  | 16 => exact (Pair.plain (w.pole.const (c 16))).raise w.toCone.c.near w.small
-      (by decide : 0 ≤ 1) (by decide : 0 ≤ 1) (.inl (by decide))
-  | 17 => exact (Pair.plain (w.pole.const (c 17))).raise w.toCone.c.near w.small
-      (by decide : 0 ≤ 2) (by decide : 0 ≤ 2) (.inl (by decide))
-  | 18 => exact (Pair.plain (w.pole.const (c 18))).raise w.toCone.c.near w.small
-      (by decide : 0 ≤ 3) (by decide : 0 ≤ 3) (.inl (by decide))
+  | 16 => exact (Pair.plain (w.pole.const (c 16))).raise w.toCone.c.near w.small (by decide : 0 ≤ 1) (by decide : 0 ≤ 1) (.inl (by decide))
+  | 17 => exact (Pair.plain (w.pole.const (c 17))).raise w.toCone.c.near w.small (by decide : 0 ≤ 2) (by decide : 0 ≤ 2) (.inl (by decide))
+  | 18 => exact (Pair.plain (w.pole.const (c 18))).raise w.toCone.c.near w.small (by decide : 0 ≤ 3) (by decide : 0 ≤ 3) (.inl (by decide))
   | l+19 =>
     have he : out (l+19) = algebraMap ℂ Germ (c (l+19)) := by simp [out]
     rw [he]
