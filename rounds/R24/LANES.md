@@ -1,4 +1,4 @@
-Last updated 2026-12-14 22:18 by the orchestrator
+Last updated 2026-12-14 22:19 by the orchestrator
 
 # Round 24: lanes
 
@@ -50,8 +50,6 @@ X205 reserved for [the binormal slice of 15](../../swarm/X205/BRIEF.md), Astra x
 X206 reserved for [fixed modes of 34](../../swarm/X206/BRIEF.md), Astra xhigh, after X197.
 
 X207 reserved for [high modes of 34](../../swarm/X207/BRIEF.md), Astra xhigh, after X206.
-
-X209 reserved for [quartic rigidity at P6](../../swarm/X209/BRIEF.md), Astra xhigh.
 
 Next free IDs: M262 (Claude, on hold), X210 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
@@ -166,3 +164,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X202 | physical rows of the rank one disk | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-14 22:05, 5 h | ENDED. Integration pending. [Physical rows of 12 proved](../../swarm/X202/result.md). Astra 4,895,131 tokens. |
 | X204 | the transverse kernel invariants | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 22:08, 5 h | RUNNING. [Brief](../../swarm/X204/BRIEF.md). Prove both invariant laws for 13 in the transverse case. |
 | X208 | the two moving conics at P5 | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 22:11, 5 h | RUNNING. [Brief](../../swarm/X208/BRIEF.md). Prove 22 across the whole arclength interval. |
+| X209 | quartic transport and rigidity at P6 | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-14 22:19, 5 h | RUNNING. [Brief](../../swarm/X209/BRIEF.md). Prove 23 allowing both phases and both fourth degree modes. |
