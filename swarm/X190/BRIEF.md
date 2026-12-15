@@ -1,8 +1,8 @@
-# Lean proof lane M261 · The remaining mixed rows at degrees three and four
+# Lean proof lane X190 · The remaining mixed rows at degrees three and four
 
 Read `rules/lean/PROOF_LANE.md`, [the pressure guide](../../lean-pressure/README.md)
 and `lean/README.md` for conventions. Work in `lean-pressure/` through
-`swarm/sw lean-pressure M261`. Keep the vacuum project intact.
+`swarm/sw lean-pressure X190`. Keep the vacuum project intact.
 
 ## Assignment
 
@@ -29,5 +29,5 @@ and the separate formal moving arc argument untouched.
 All small proofs within the assignment are allowed. Leave every frozen
 module and the work of other lanes untouched. State precisely what each
 remaining open lemma needs and how it is used. Report any mathematical
-issue promptly. Run `swarm/sw lean-pressure M261 check.sh`, commit named
-files and use `swarm/sw sync M261` for the lane files.
+issue promptly. Run `swarm/sw lean-pressure X190 check.sh`, commit named
+files and use `swarm/sw sync X190` for the lane files.

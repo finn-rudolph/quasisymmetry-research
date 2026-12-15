@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Start a committed pressure lane and, after a statement lane, its fresh review.
-# Usage: pressure_lane.sh X171 (statements) or pressure_lane.sh M190 (proofs).
+# Start a committed pressure lane. The brief identifies statements or proofs.
+# Usage: pressure_lane.sh X187. Older Opus and Fable paths require explicit opt-in.
 set -euo pipefail
 umask 077
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
@@ -24,6 +24,15 @@ cores=${BASH_REMATCH[2]}
 mem=${BASH_REMATCH[3]}
 hours=${BASH_REMATCH[4]}
 [[ $id == X* && $model == Astra || $id == M* && $model == Opus ]] || fail 'check model'
+case "$(head -n 1 "$brief")" in
+  "# Lean proof lane $id "*) rules=rules/lean/PROOF_LANE.md ;;
+  "# Lean statement lane $id "*) rules=rules/lean/STATEMENT_LANE.md ;;
+  *) fail "check proof or statement heading for $id" ;;
+esac
+if [[ $model == Opus ]]; then
+  [[ $rules == rules/lean/PROOF_LANE.md && ${PRESSURE_ALLOW_CLAUDE:-0} == 1 ]] ||
+    fail 'use an Astra proof lane while Claude is disabled'
+fi
 [[ ! -e $wt && ! -e $s/$id.pid && ! -e $s/$id.worktree && ! -e $s/$id.stop ]] || fail 'use resume for an existing lane'
 swarm/ORCH/check_lane_slot.sh "$id" "$cores"
 # The reviewer and Opus run with no read access to the user's home directory.
@@ -61,14 +70,16 @@ export SW_MEM_GB=$mem
 unset CLAUDE_THREAD CLAUDE_RESUME_MSG CODEX_THREAD CODEX_RESUME_MSG
 if [[ $model == Astra ]]; then
   export CODEX_MEM_GB=$mem CODEX_HOURS=$hours CODEX_MODEL=gpt-6.3-astra CODEX_EFFORT=xhigh
-  export CODEX_RULES=rules/lean/STATEMENT_LANE.md CODEX_WORKTREE="$wt"
+  export CODEX_RULES="$rules" CODEX_WORKTREE="$wt"
   setsid nohup bash -c '
     set -eu
     id=$1
     swarm/ORCH/codex_lane.sh "$id" "$2" 3
     test ! -e "swarm/.state/$id.stop"
     test -s "$CODEX_WORKTREE/swarm/$id/result.md"
-    exec swarm/ORCH/pressure_review.sh "$id"
+    if [[ $CODEX_RULES == rules/lean/STATEMENT_LANE.md && ${PRESSURE_ALLOW_CLAUDE:-0} == 1 ]]; then
+      exec swarm/ORCH/pressure_review.sh "$id"
+    fi
   ' pressure "$id" "$cores" 8>&- </dev/null >"$s/$id.launcher.log" 2>&1 &
   pid=$!
   echo "$pid" > "$s/$id.pid"

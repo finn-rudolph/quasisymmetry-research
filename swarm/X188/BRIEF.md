@@ -1,8 +1,8 @@
-# Lean proof lane M259 · Local Boozer chart for a definite Hessian
+# Lean proof lane X188 · Local Boozer chart for a definite Hessian
 
 Read `rules/lean/PROOF_LANE.md`, [the pressure guide](../../lean-pressure/README.md)
 and `lean/README.md` for conventions. Work in `lean-pressure/` through
-`swarm/sw lean-pressure M259`. Keep the vacuum project intact.
+`swarm/sw lean-pressure X188`. Keep the vacuum project intact.
 
 ## Assignment
 
@@ -22,5 +22,5 @@ construction that each further lane needs to supply.
 All small proofs within the assignment are allowed. Leave every frozen
 module and the work of other lanes untouched. State precisely what each
 remaining open lemma needs and how it is used. Report any mathematical
-issue promptly. Run `swarm/sw lean-pressure M259 check.sh`, commit named
-files and use `swarm/sw sync M259` for the lane files.
+issue promptly. Run `swarm/sw lean-pressure X188 check.sh`, commit named
+files and use `swarm/sw sync X188` for the lane files.

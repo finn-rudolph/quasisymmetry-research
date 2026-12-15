@@ -1,8 +1,8 @@
-# Lean proof lane M260 · Local continuation by weighted estimates
+# Lean proof lane X189 · Local continuation by weighted estimates
 
 Read `rules/lean/PROOF_LANE.md`, [the pressure guide](../../lean-pressure/README.md)
 and `lean/README.md` for conventions. Work in `lean-pressure/` through
-`swarm/sw lean-pressure M260`. Keep the vacuum project intact.
+`swarm/sw lean-pressure X189`. Keep the vacuum project intact.
 
 ## Assignment
 
@@ -23,5 +23,5 @@ witness and other proofs of 33 untouched.
 All small proofs within the assignment are allowed. Leave every frozen
 module and the work of other lanes untouched. State precisely what each
 remaining open lemma needs and how it is used. Report any mathematical
-issue promptly. Run `swarm/sw lean-pressure M260 check.sh`, commit named
-files and use `swarm/sw sync M260` for the lane files.
+issue promptly. Run `swarm/sw lean-pressure X189 check.sh`, commit named
+files and use `swarm/sw sync X189` for the lane files.

@@ -1,4 +1,4 @@
-Last updated 2026-12-14 19:38 by the orchestrator
+Last updated 2026-12-14 19:44 by the orchestrator
 
 # Round 24: lanes
 
@@ -39,15 +39,17 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-M258 reserved for [the last two Frenet identities in 32](../../swarm/M258/BRIEF.md), Opus xhigh.
+From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The four unstarted proof briefs moved from M258–M261 to X187–X190.
 
-M259 reserved for [the local Boozer chart in 17](../../swarm/M259/BRIEF.md), Opus xhigh.
+X187 reserved for [the last two Frenet identities in 32](../../swarm/X187/BRIEF.md), Astra xhigh.
 
-M260 reserved for [local continuation in 33](../../swarm/M260/BRIEF.md), Opus xhigh.
+X188 reserved for [the local Boozer chart in 17](../../swarm/X188/BRIEF.md), Astra xhigh.
 
-M261 reserved for [the remaining rows of 14 and low degree jets of 15](../../swarm/M261/BRIEF.md), Opus xhigh.
+X189 reserved for [local continuation in 33](../../swarm/X189/BRIEF.md), Astra xhigh.
 
-Next free IDs: M262 (Claude), X187 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X190 reserved for [the remaining rows of 14 and low degree jets of 15](../../swarm/X190/BRIEF.md), Astra xhigh.
+
+Next free IDs: M262 (Claude, on hold), X191 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.

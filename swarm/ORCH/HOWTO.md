@@ -347,13 +347,16 @@ When the local `swarm/.state/claude-python` environment is present the
 launcher copies its runtime and project packages into the worktree too.
 Use `swarm/sw run <ID>` from that worktree to run generators. Return to
 the checkout root before editing if the tool's working directory changed.
-An X lane writes statements
-and hands off automatically to a fresh two-turn Fable reviewer. An M lane
-writes proofs under the ordinary proof review criteria. For a stopped or
-paused lane, check the launcher log and follow the existing resume procedure
-in that worktree. After a successful manual resumption of the statement
-writer, if no review has started, run `swarm/ORCH/pressure_review.sh <ID>`
-from the main checkout with the same SW_MEM_GB. Review the verdict, freeze
+Use Astra xhigh with an X number for all roles from 14 Dec, including
+proofs and reviews. The first line of the committed brief begins with
+`# Lean proof lane X187 ·` or `# Lean statement lane X187 ·` using the
+assigned ID. The launcher chooses the rules from this heading. When a
+proof requires review, start `swarm/ORCH/pressure_proof_review.sh <ID>`
+from the main checkout after the writer exits. A new statement needs a
+separate careful Astra reviewer. While the user's Astra instruction stands,
+leave `PRESSURE_ALLOW_CLAUDE` unset. Setting it to 1 would re-enable the
+older Opus proof and automatic Fable statement review paths. For a paused
+Astra lane follow the Codex resume procedure in that worktree. Review the verdict, freeze
 only faithful statements and rerun the package check before merging. The
 launch scripts never freeze or merge. The integration test
 `swarm/ORCH/test_pressure_lane.sh` uses fake CLIs in a disposable checkout.
