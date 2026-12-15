@@ -59,7 +59,7 @@ X213 reserved for [Dimension with an independent clock (27)](../../swarm/X213/BR
 
 X214 reserved for [Four rows with an independent clock (28)](../../swarm/X214/BRIEF.md), Astra xhigh.
 
-X215 reserved for [Assembly of level six rigidity and circularity (30)](../../swarm/X215/BRIEF.md), Astra xhigh.
+X215 reserved for [Assembly of level six rigidity and circularity (29–30)](../../swarm/X215/BRIEF.md), Astra xhigh.
 
 Next free IDs: M262 (Claude, on hold), X216 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of

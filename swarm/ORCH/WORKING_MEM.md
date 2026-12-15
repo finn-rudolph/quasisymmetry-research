@@ -486,7 +486,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X210 started 2026-12-14 22:39 EST. Astra xhigh, 0-1, 4 GB, 5 h, worktree. the clock and the curvature field. Prove all seven conclusions of 24 at one Taylor center.
 
-- X213–X215 briefs ready for 27, 28, 30. See LANES.
+- X213–X215 briefs ready for 27–30. See LANES.
 
 ## Round 23
 
@@ -627,7 +627,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   when required. See HOWTO. The last Opus turns M250 and M253–257 were
   asked to wrap up. The main .stop flags prevent any Claude restart.
   All six Opus processes ended. M250 and M253 concluded their current
-  turns, were reviewed and merged. X191–194 are the four active handoffs.
+  turns, were reviewed and merged. The four handoffs X191–194 were integrated.
 
 - User, 14 Dec 07:42. Up to six parallel agents, superseding the four
   in rules/ORCH.md. Keep the user's rules files intact. Use 0-1, 2-3,
