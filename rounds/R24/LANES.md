@@ -1,4 +1,4 @@
-Last updated 2026-12-15 15:22 by the orchestrator
+Last updated 2026-12-15 15:23 by the orchestrator
 
 # Round 24: lanes
 
@@ -53,8 +53,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 The workstation was suspended 13:46–14:17 EST on 15 Dec. X214, X241, X244, X250, X239 and X251 retain the lost 31 minutes if needed.
 
 From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The four unstarted proof briefs moved from M258–M261 to X187–X190.
-
-X218 reserved for [The unrestricted pressure residual (21)](../../swarm/X218/BRIEF.md), Astra xhigh, after X200.
 
 X220 reserved for [Bounded tilt and spin corrections (21)](../../swarm/X220/BRIEF.md), Astra xhigh, after X200.
 
@@ -229,3 +227,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X234 | pressure disk examples for 18 and 19 | worktree, Astra xhigh, 12-13, 5 GB | 2026-12-15 14:51, 5 h | ENDED. Integration pending. [Both disk witnesses proved](../../swarm/X234/result.md). Astra 6,145,177 tokens. |
 | X253 | the meridian via the joint atlas in 42 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-15 14:56, 5 h | ENDED. Integration pending. [Meridian transport via 01 proved](../../swarm/X253/result.md) in 42. Astra 10,285,588 tokens. |
 | X238 | the remaining ideal memberships in 27 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-15 15:15, 5 h | RUNNING. [Brief](../../swarm/X238/BRIEF.md). Prove the remaining H1 section with the simplest passing checks. |
+| X218 | the unrestricted pressure residual in 21 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 15:23, 5 h | RUNNING. [Brief](../../swarm/X218/BRIEF.md). Prove the exact projection from the unrestricted row, with the original guards. |

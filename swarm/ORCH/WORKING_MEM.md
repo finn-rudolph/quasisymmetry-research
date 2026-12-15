@@ -788,6 +788,8 @@ Read in separate calls so no file is truncated.
 
 - X238 started 2026-12-15 15:15 EST. Astra xhigh, 8-11, 5 GB, 5 h, worktree. the remaining ideal memberships in 27. Prove the remaining H1 section with the simplest passing checks.
 
+- X218 started 2026-12-15 15:23 EST. Astra xhigh, 2-3, 5 GB, 5 h, worktree. the unrestricted pressure residual in 21. Prove the exact projection from the unrestricted row, with the original guards.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
