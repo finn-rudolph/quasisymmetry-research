@@ -3,12 +3,15 @@ module
 public import QS.Defs.DiskTransport
 import QS.Proofs.DiskRadialBasic
 import QS.Proofs.DiskRadialJets
+import QS.Proofs.DiskRadialCalc
+import QS.Proofs.DiskRadialData
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
 /-! Lane M254. The centered split `β = β_part + H` of companion 18 for a disk in the gauges. -/
 
@@ -19,77 +22,6 @@ open BoozerDisk Real Set
 open scoped ContDiff
 
 variable {U : Set E3} {B : E3 → E3} {p : E3 → ℝ} {d : BoozerDisk}
-
-/-! ### Continuity along circles and linearity of the mean -/
-
-public theorem continuous_circle {δ : ℝ} {f : ℝ × ℝ × ℝ → ℝ}
-    (hf : ContinuousOn f {y | ψ y.2 < δ}) (l : ℝ) {z : ℝ × ℝ} (hz : ψ z < δ) :
-    Continuous (fun t => f (l, turn t z)) := by
-  have hc : Continuous (fun t : ℝ => ((l, turn t z) : ℝ × ℝ × ℝ)) :=
-    continuous_const.prodMk (contDiff_turn.continuous.comp (continuous_id.prodMk continuous_const))
-  exact hf.comp_continuous hc (fun t => by simp only [mem_ofPred_eq, ψ_turn]; exact hz)
-
-public theorem mean_sub {δ : ℝ} {f g : ℝ × ℝ × ℝ → ℝ}
-    (hf : ContinuousOn f {y | ψ y.2 < δ}) (hg : ContinuousOn g {y | ψ y.2 < δ})
-    {y : ℝ × ℝ × ℝ} (hy : ψ y.2 < δ) : mean (f - g) y = mean f y - mean g y := by
-  simp only [mean, Pi.sub_apply]
-  rw [intervalIntegral.integral_sub ((continuous_circle hf y.1 hy).intervalIntegrable _ _)
-    ((continuous_circle hg y.1 hy).intervalIntegrable _ _), sub_div]
-
-/-- A differentiable function constant in `l` has zero `l`-derivative. -/
-public theorem fderiv_l_eq_zero {f : ℝ × ℝ × ℝ → ℝ} {y : ℝ × ℝ × ℝ}
-    (hf : DifferentiableAt ℝ f y) (hc : ∀ l : ℝ, f (l, y.2) = f (y.1, y.2)) :
-    fderiv ℝ f y (1, 0, 0) = 0 := by
-  have hγ : HasDerivAt (fun l : ℝ => ((l, y.2) : ℝ × ℝ × ℝ)) ((1 : ℝ), (0 : ℝ × ℝ)) y.1 :=
-    (hasDerivAt_id _).prodMk (hasDerivAt_const _ _)
-  have h1 := hf.hasFDerivAt.comp_hasDerivAt y.1 hγ
-  have h2 : HasDerivAt (fun l : ℝ => f (l, y.2)) 0 y.1 := by
-    simp_rw [hc]; exact hasDerivAt_const _ _
-  exact h1.unique h2
-
-/-! ### The data of the disk -/
-
-theorem omega_ne_zero (hd : IsBoozerDisk U B p d) {h : ℝ} (hh : h ∈ Ico 0 d.δ) : d.omega h ≠ 0 :=
-  right_ne_zero_of_mul (hd.transverse h hh)
-
-public theorem S_smooth (hd : IsBoozerDisk U B p d) :
-    ContDiffOn ℝ ∞ d.S {y | ψ y.2 < d.δ} := by
-  have : ContDiffOn ℝ ∞ (fun y : ℝ × ℝ × ℝ =>
-      (d.G (ψ y.2) + d.omega (ψ y.2) * d.I (ψ y.2)) / d.b y.2 ^ 2) {y | ψ y.2 < d.δ} := by
-    apply ContDiffOn.div
-    · exact (contDiffOn_profile hd.smooth_G).add
-        ((contDiffOn_profile hd.smooth_speed).mul (contDiffOn_profile hd.smooth_I))
-    · exact (hd.smooth_strength.comp contDiff_snd.contDiffOn (fun y hy => hy)).pow 2
-    · intro y hy; exact pow_ne_zero 2 (hd.strength_pos y.2 hy).ne'
-  exact this.congr (fun y hy => hd.jacobian y (mem_domain.2 hy))
-
-public theorem S_l (hd : IsBoozerDisk U B p d) {z : ℝ × ℝ} (hz : ψ z < d.δ) (l l' : ℝ) :
-    d.S (l, z) = d.S (l', z) := by
-  rw [hd.jacobian (l, z) (mem_domain.2 hz), hd.jacobian (l', z) (mem_domain.2 hz)]
-
-public theorem meanS_smooth (hd : IsBoozerDisk U B p d) :
-    ContDiffOn ℝ ∞ (mean d.S) {y | ψ y.2 < d.δ} := by
-  have h1 := contDiffOn_rotIntegral (S_smooth hd) (k := fun _ => 1) contDiff_const 0 (2 * π)
-  refine (h1.div_const (2 * π)).congr (fun y _ => ?_)
-  simp [mean]
-
-public theorem meanS_l (hd : IsBoozerDisk U B p d) {z : ℝ × ℝ} (hz : ψ z < d.δ) (l l' : ℝ) :
-    mean d.S (l, z) = mean d.S (l', z) := by
-  simp only [mean]
-  congr 1
-  apply intervalIntegral.integral_congr
-  intro t _
-  exact S_l hd (by rw [ψ_turn]; exact hz) l l'
-
-/-- `S - ⟨S⟩`, the centered source. -/
-theorem F_smooth (hd : IsBoozerDisk U B p d) :
-    ContDiffOn ℝ ∞ (d.S - mean d.S) {y | ψ y.2 < d.δ} :=
-  (S_smooth hd).sub (meanS_smooth hd)
-
-/-- The factor `p_ψ/ω`. -/
-theorem factor_smooth (hd : IsBoozerDisk U B p d) :
-    ContDiffOn ℝ ∞ (fun h => BoozerDisk.slope d.pPhys h / d.omega h) (Ico 0 d.δ) :=
-  (contDiffOn_slope hd.smooth_pressure).div hd.smooth_speed (fun _ hh => omega_ne_zero hd hh)
 
 /-! ### The particular term -/
 
@@ -109,16 +41,100 @@ public theorem particular_independent (hd : IsBoozerDisk U B p d) :
   simp only [Pi.sub_apply]
   rw [S_l hd ht l 0, meanS_l hd ht l 0]
 
-/-- **Open.** The particular term has zero angular mean (Fubini and periodicity). -/
-public theorem particular_centered (hd : IsBoozerDisk U B p d) :
-    ∀ y ∈ d.domain, mean d.particular y = 0 := sorry
+/-- The rotation-integral form of the particular term along a circle. -/
+theorem particular_turn (d : BoozerDisk) (l s : ℝ) (z : ℝ × ℝ) :
+    d.particular (l, turn s z) = BoozerDisk.slope d.pPhys (ψ z) / d.omega (ψ z) *
+      ((∫ t in (0 : ℝ)..2 * π, t * (d.S - mean d.S) (l, turn (t + s) z)) / (2 * π)) := by
+  simp only [particular, ψ_turn, turn_turn]
 
-/-- **Open.** `ω R β_part = p_ψ (S - ⟨S⟩)` (fundamental theorem of calculus in the angle). -/
+/-- The particular term has zero angular mean (Fubini and the zero mean of `S - ⟨S⟩`). -/
+public theorem particular_centered (hd : IsBoozerDisk U B p d) :
+    ∀ y ∈ d.domain, mean d.particular y = 0 := by
+  rintro ⟨l, z⟩ hy
+  have hz : ψ z < d.δ := mem_domain.1 hy
+  have hFc := (F_smooth hd).continuousOn
+  have hcont : Continuous (Function.uncurry
+      (fun s t : ℝ => t * (d.S - mean d.S) (l, turn (t + s) z))) :=
+    continuous_snd.mul (continuous_tube_comp hFc continuous_const
+      (continuous_snd.add continuous_fst) hz)
+  have key : ∫ s in (0 : ℝ)..2 * π, ∫ t in (0 : ℝ)..2 * π,
+      t * (d.S - mean d.S) (l, turn (t + s) z) = 0 := by
+    rw [integral_swap hcont]
+    have h0 : ∀ t : ℝ, ∫ s in (0 : ℝ)..2 * π, t * (d.S - mean d.S) (l, turn (t + s) z) = 0 := by
+      intro t
+      rw [intervalIntegral.integral_const_mul]
+      have e : ∀ s : ℝ, turn (t + s) z = turn s (turn t z) := by
+        intro s; rw [turn_turn, add_comm]
+      simp_rw [e]
+      rw [integral_circle_eq_mean, meanF_zero hd (by rw [ψ_turn]; exact hz)]
+      ring
+    simp_rw [h0]
+    simp
+  show (∫ s in (0 : ℝ)..2 * π, d.particular (l, turn s z)) / (2 * π) = 0
+  simp_rw [particular_turn]
+  rw [intervalIntegral.integral_const_mul, intervalIntegral.integral_div, key]
+  simp
+
+/-- `ω R β_part = p_ψ (S - ⟨S⟩)`: differentiate the rotation integral along the circle. -/
 public theorem particular_angular (hd : IsBoozerDisk U B p d) :
     ∀ y ∈ d.domain, d.omega (ψ y.2) * R d.particular y =
-      slope d.pPhys (ψ y.2) * (d.S y - mean d.S y) := sorry
+      BoozerDisk.slope d.pPhys (ψ y.2) * (d.S y - mean d.S y) := by
+  rintro ⟨l, z⟩ hy
+  have hz : ψ z < d.δ := mem_domain.1 hy
+  set g : ℝ → ℝ := fun τ => (d.S - mean d.S) (l, turn τ z) with hg
+  have hgc : Continuous g := continuous_circle (F_smooth hd).continuousOn l hz
+  have hgp : Function.Periodic g (2 * π) := by
+    intro τ; simp only [hg, (turn_periodic z) τ]
+  have hg0 : ∫ τ in (0 : ℝ)..2 * π, g τ = 0 := by
+    simp only [hg]
+    rw [integral_circle_eq_mean, meanF_zero hd hz]; ring
+  have hkc : Continuous (fun τ => τ * g τ) := continuous_id.mul hgc
+  -- the rotation integral as a difference of primitives
+  have hΦ : ∀ s : ℝ, (∫ t in (0 : ℝ)..2 * π, t * g (t + s)) =
+      (∫ τ in (0 : ℝ)..s + 2 * π, τ * g τ) - ∫ τ in (0 : ℝ)..s, τ * g τ := by
+    intro s
+    have e1 := intervalIntegral.integral_comp_add_right (a := 0) (b := 2 * π)
+      (fun τ => (τ - s) * g τ) s
+    simp only [add_sub_cancel_right, zero_add] at e1
+    rw [e1, add_comm (2 * π) s]
+    have e2 : ∀ τ : ℝ, (τ - s) * g τ = τ * g τ - s * g τ := fun τ => by ring
+    simp_rw [e2]
+    rw [intervalIntegral.integral_sub (hkc.intervalIntegrable _ _)
+        ((show Continuous (fun τ => s * g τ) from continuous_const.mul hgc).intervalIntegrable
+          _ _),
+      intervalIntegral.integral_const_mul, hgp.intervalIntegral_add_eq s 0, zero_add, hg0,
+      mul_zero, sub_zero,
+      intervalIntegral.integral_interval_sub_left (hkc.intervalIntegrable _ _)
+        (hkc.intervalIntegrable _ _)]
+  have hder : HasDerivAt (fun s : ℝ => ∫ t in (0 : ℝ)..2 * π, t * g (t + s))
+      ((0 + 2 * π) * g (0 + 2 * π) * 1 - 0 * g 0) 0 := by
+    simp_rw [hΦ]
+    have h1 : HasDerivAt (fun s : ℝ => ∫ τ in (0 : ℝ)..s + 2 * π, τ * g τ)
+        ((0 + 2 * π) * g (0 + 2 * π) * 1) 0 := by
+      have hin : HasDerivAt (fun s : ℝ => s + 2 * π) 1 0 := (hasDerivAt_id 0).add_const _
+      exact (hkc.integral_hasStrictDerivAt 0 (0 + 2 * π)).hasDerivAt.comp 0 hin
+    exact h1.sub (hkc.integral_hasStrictDerivAt 0 0).hasDerivAt
+  set c := BoozerDisk.slope d.pPhys (ψ z) / d.omega (ψ z) with hc
+  have hfun : (fun s : ℝ => d.particular (l, turn s z)) =
+      fun s => c * ((∫ t in (0 : ℝ)..2 * π, t * g (t + s)) / (2 * π)) := by
+    funext s; rw [particular_turn]
+  have hder2 : HasDerivAt (fun s : ℝ => d.particular (l, turn s z))
+      (c * (((0 + 2 * π) * g (0 + 2 * π) * 1 - 0 * g 0) / (2 * π))) 0 := by
+    rw [hfun]; exact (hder.div_const _).const_mul c
+  have hdiff : DifferentiableAt ℝ d.particular (l, turn 0 z) :=
+    differentiableAt_of_tube (particular_smooth hd) (by simp only [ψ_turn]; exact hz)
+  have hR := (hasDerivAt_rot hdiff).unique hder2
+  rw [turn_zero] at hR
+  have hω : d.omega (ψ z) ≠ 0 := omega_ne_zero hd ⟨ψ_nonneg _, hz⟩
+  have hg2 : g (0 + 2 * π) = g 0 := hgp 0
+  have hgz : g 0 = (d.S - mean d.S) (l, z) := by simp only [hg, turn_zero]
+  show d.omega (ψ z) * R d.particular (l, z) =
+    BoozerDisk.slope d.pPhys (ψ z) * (d.S (l, z) - mean d.S (l, z))
+  rw [hR, hg2, hgz, hc, Pi.sub_apply]
+  field_simp
+  ring
 
-/-- **Open.** A smooth periodic transported function with zero angular mean has zero
+/-- A smooth periodic transported function with zero angular mean has zero
 longitudinal mean: its `l`-integral is rotation invariant (`ω ≠ 0`), so equals its own angular
 mean, which is the `l`-integral of the angular mean. -/
 public theorem longitudinal_of_transport {δ g : ℝ} {sp : ℝ → ℝ} {f : ℝ × ℝ × ℝ → ℝ}
@@ -126,7 +142,57 @@ public theorem longitudinal_of_transport {δ g : ℝ} {sp : ℝ → ℝ} {f : �
     (hper : ∀ z : ℝ × ℝ, ψ z < δ → Function.Periodic (fun l => f (l, z)) (2 * π * g))
     (htr : ∀ y : ℝ × ℝ × ℝ, ψ y.2 < δ → along sp f y = 0)
     (hc : ∀ y : ℝ × ℝ × ℝ, ψ y.2 < δ → mean f y = 0) :
-    ∀ z : ℝ × ℝ, ψ z < δ → (∫ l in (0 : ℝ)..2 * π * g, f (l, z)) = 0 := sorry
+    ∀ z : ℝ × ℝ, ψ z < δ → (∫ l in (0 : ℝ)..2 * π * g, f (l, z)) = 0 := by
+  intro z hz
+  have hfc := hf.continuousOn
+  -- the `l`-integral of the angular derivative vanishes on every circle
+  have hR0 : ∀ σ : ℝ, (∫ l in (0 : ℝ)..2 * π * g, R f (l, turn σ z)) = 0 := by
+    intro σ
+    have hw : ψ (turn σ z) < δ := by rw [ψ_turn]; exact hz
+    have hspw : sp (ψ (turn σ z)) ≠ 0 := hsp _ ⟨ψ_nonneg _, hw⟩
+    have e : ∀ l : ℝ, R f (l, turn σ z) =
+        -(fderiv ℝ f (l, turn σ z) (1, 0, 0)) / sp (ψ (turn σ z)) := by
+      intro l
+      have h := htr (l, turn σ z) hw
+      simp only [along] at h
+      field_simp
+      linarith
+    simp_rw [e]
+    rw [intervalIntegral.integral_div, intervalIntegral.integral_neg, integral_dl hf hw]
+    have hp := hper (turn σ z) hw 0
+    simp only [zero_add] at hp
+    rw [hp, sub_self, neg_zero, zero_div]
+  -- the `l`-integral is invariant under rotation
+  have hK : ∀ s : ℝ, (∫ l in (0 : ℝ)..2 * π * g, f (l, turn s z)) =
+      ∫ l in (0 : ℝ)..2 * π * g, f (l, z) := by
+    intro s
+    have h1 : ∀ l : ℝ, f (l, turn s z) - f (l, z) = ∫ σ in (0 : ℝ)..s, R f (l, turn σ z) := by
+      intro l; rw [integral_R hf hz l 0 s, turn_zero]
+    have hRc : Continuous (Function.uncurry (fun l σ : ℝ => R f (l, turn σ z))) :=
+      continuous_tube_comp (continuousOn_R hf) continuous_fst continuous_snd hz
+    have h2 : (∫ l in (0 : ℝ)..2 * π * g, f (l, turn s z)) -
+        ∫ l in (0 : ℝ)..2 * π * g, f (l, z) = 0 := by
+      rw [← intervalIntegral.integral_sub ((show Continuous (fun l : ℝ => f (l, turn s z)) from
+          continuous_tube_comp hfc continuous_id continuous_const hz).intervalIntegrable _ _)
+        ((continuous_line hfc hz).intervalIntegrable _ _)]
+      simp_rw [h1]
+      rw [integral_swap hRc]
+      simp_rw [hR0]
+      simp
+    linarith
+  -- average over the circle and exchange the integrals
+  have hfc2 : Continuous (Function.uncurry (fun s l : ℝ => f (l, turn s z))) :=
+    continuous_tube_comp hfc continuous_snd continuous_fst hz
+  have h3 : ∫ s in (0 : ℝ)..2 * π, ∫ l in (0 : ℝ)..2 * π * g, f (l, turn s z) = 0 := by
+    rw [integral_swap hfc2]
+    have h4 : ∀ l : ℝ, ∫ s in (0 : ℝ)..2 * π, f (l, turn s z) = 0 := by
+      intro l; rw [integral_circle_eq_mean, hc (l, z) hz, mul_zero]
+    simp_rw [h4]
+    simp
+  simp_rw [hK] at h3
+  rw [intervalIntegral.integral_const, smul_eq_mul] at h3
+  have hne : (2 * π - 0 : ℝ) ≠ 0 := by rw [sub_zero]; positivity
+  exact (mul_eq_zero.1 h3).resolve_left hne
 
 /-! ### The homogeneous term -/
 
@@ -134,17 +200,6 @@ public theorem H_smooth (hd : IsBoozerDisk U B p d) : ContDiffOn ℝ ∞ d.H {y 
   have hβ : ContDiffOn ℝ ∞ d.β {y : ℝ × ℝ × ℝ | ψ y.2 < d.δ} := by
     rw [← domain_eq]; exact hd.smooth_radial
   exact hβ.sub (particular_smooth hd)
-
-theorem differentiableAt_of_tube {δ : ℝ} {f : ℝ × ℝ × ℝ → ℝ}
-    (hf : ContDiffOn ℝ ∞ f {y | ψ y.2 < δ}) {y : ℝ × ℝ × ℝ} (hy : ψ y.2 < δ) :
-    DifferentiableAt ℝ f y :=
-  (hf.differentiableOn (by simp)).differentiableAt ((isOpen_tube δ).mem_nhds hy)
-
-theorem along_sub {sp : ℝ → ℝ} {f g : ℝ × ℝ × ℝ → ℝ} {y : ℝ × ℝ × ℝ}
-    (hf : DifferentiableAt ℝ f y) (hg : DifferentiableAt ℝ g y) :
-    along sp (f - g) y = along sp f y - along sp g y := by
-  simp only [along, R, fderiv_sub hf hg, ContinuousLinearMap.sub_apply]
-  ring
 
 public theorem H_transported (hd : IsBoozerDisk U B p d) (hF : d.HasRadialForce)
     (hg : d.InGauge) : IsTransported d.δ d.g d.omega d.H := by
