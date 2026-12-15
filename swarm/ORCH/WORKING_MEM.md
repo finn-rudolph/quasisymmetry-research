@@ -368,7 +368,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - M250 accepted at d322481. 34 now requires fixed modes and high modes.
   See the referee for frame order and limits of the isodynamic aside.
 
-- Queue X187 follows M252 in 32, X188 follows M246 in 17, X189 follows M249 in 33.
+- X187 follows M252 in 32, X188 follows M246 in 17, X189 follows M249 in 33.
   All three reductions reviewed and integrated. Respect the reporting corrections in the reviews.
 
 - M252 accepted at 4c0024b. Only jet_energy and jet_moment remain in 32.
@@ -377,6 +377,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M253 accepted at 9e7b6a2. Final check passed. Reconstruction in 12
   needs jet_velocity. See review for tangent term and pairing corrections.
+  Combined M250 and M253 at 5264ac0, checking in job 33116500.
 
 - M254 started 2026-12-14 18:48 EST. Opus xhigh, 2-3, 4 GB, 5 h, worktree. radial transport for the definite disk. Prove the force, gauge and splitting assertions of 18.
 
