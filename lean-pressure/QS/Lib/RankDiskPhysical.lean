@@ -1,6 +1,7 @@
 module
 
 public import QS.Statements.RankOneDisk
+import QS.Lib.RankGaugeAssembly
 import QS.Lib.RankDiskFrenet
 import QS.Lib.RankDiskAxis
 import QS.Lib.RankDiskTilt
@@ -14,7 +15,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 /-! M225. The physical half of companion 12, split into the construction of the gauged disk and the
 finite equations that hold on every gauged strength disk.
 
-* `exists_gauged_disk` (open): rank one, from the filling of 41 and the core data of 05, gives one
+* `exists_gauged_disk` (X203): rank one, from the filling of 41 and the core data of 05, gives one
   pair of units and one actual strength and area chart (`RankOne.Covers`), in the diagonal gauge and
   in one of the two kernel orientations.
 * `hasRows_of_isStrengthDisk`: every strength disk in this gauge carries the rows of 12. The axial
@@ -38,8 +39,11 @@ namespace QS.RankDisk
 open QS.RankOne
 open scoped ContDiff
 
-/-- **Open.** The construction of the normalized rank-one disk (statements/RankOneDisk.md,
-"Physical conclusion" and the two gauges of "Coefficients and the two orientations"). -/
+/-- The normalized rank-one disk (statements/RankOneDisk.md, "Physical conclusion" and the
+two gauges of "Coefficients and the two orientations"). In the signed-label product use
+strength and the signed area form, center on the graph in V or shear in L, and choose the
+length unit. The final longitude shift gauges the mean while retaining the actual transported
+potential and its relative estimates. -/
 theorem exists_gauged_disk :
     ∀ (U Γ : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ),
       IsAngularFilling U Γ B p s I →
@@ -48,7 +52,9 @@ theorem exists_gauged_disk :
           HasPrimitiveSignature Γ K Ψ 1 ε →
             ∃ (c : DiskScale) (d : RankOne.Disk),
               RankOne.Covers U Γ B p Φ K Ψ F₀ A₀ Ψ₀ ε c d ∧
-              BoozerDisk.jet d.H 1 1 = 0 ∧ (d.data.c.InV ∨ d.data.c.InL) := sorry
+              BoozerDisk.jet d.H 1 1 = 0 ∧ (d.data.c.InV ∨ d.data.c.InL) := by
+  intro U Γ B p s I hF Φ K Ψ A a F₀ A₀ Ψ₀ ε hC hs
+  exact Gauge.construct ⟨U,Γ,B,p,s,I,Φ,K,Ψ,A,a,F₀,A₀,Ψ₀,ε,hF,hC,hs⟩
 
 variable {V : Set E3} {B : E3 → E3} {p : E3 → ℝ} {d : RankOne.Disk}
 

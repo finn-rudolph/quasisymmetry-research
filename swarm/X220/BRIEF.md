@@ -1,0 +1,27 @@
+# Lean proof lane X220 · Bounded tilt and spin corrections
+
+Read `rules/lean/PROOF_LANE.md`, [the pressure guide](../../lean-pressure/README.md)
+and `lean/README.md` for conventions. Work in `lean-pressure/` through
+`swarm/sw lean-pressure X220`. Keep the vacuum project intact.
+
+## Assignment
+
+For statement 21, prove `fast_coeff` and `spin_fine`
+in `QS/Proofs/ParticularPlaceFast.lean` and
+`QS/Proofs/ParticularPlaceSpin.lean`. See [X200/result](../X200/result.md) and its
+[referee report](../X200/REVIEW.md), including the references to the
+original proofs and their reviews. Read X151 I and J. Derive the
+corrections from the local rows, including the resonant steps and
+the quantifiers on the common coefficients. Check the field in
+which the order comparisons are made.
+
+Use new modules with prefix `QS/Proofs/PlaceSpinLift`.
+Preserve the existing proofs, the other named targets, the witnesses
+and all existing generators. If several lanes are needed, derive the
+targets from precise smaller lemmas and close as many as possible.
+
+All small proofs within the assignment are allowed. Leave every frozen
+module and the work of other lanes untouched. State precisely what each
+remaining open lemma needs and how it is used. Report any mathematical
+issue promptly. Run `swarm/sw lean-pressure X220 check.sh`, commit named
+files and use `swarm/sw sync X220` for the lane files.
