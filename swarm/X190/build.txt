@@ -1,0 +1,16 @@
+Lake build timings from the last successful incremental builds. LEAN_NUM_THREADS=1, cores 4-5.
+✔ [4580/4585] Built QS.Proofs.RankMixedFourPivot (29s)
+✔ [4582/4585] Built QS.Proofs.RankMixedFourTangent (49s)
+✔ [4584/4593] Built QS.Proofs.RankMixedFourNormal22 (82s)
+✔ [4586/4593] Built QS.Proofs.RankMixedFourNormal31 (104s)
+✔ [4588/4593] Built QS.Proofs.RankMixedFourNormal13 (57s)
+✔ [4590/4593] Built QS.Proofs.RankMixedFourNormal04 (51s)
+✔ [4592/4593] Built QS.Proofs.RankMixedFourArea (103s)
+✔ [4576/4579] Built QS.Proofs.RankMixedFourSetup (3.2s)
+✔ [4578/4583] Built QS.Proofs.RankMixedFourLow (40s)
+✔ [4631/4661] Built QS.Proofs.RankMixedFourHigh42 (121s)
+✔ [4639/4729] Built QS.Proofs.RankMixedFourRow42 (67s)
+✔ [4619/4653] Built QS.Proofs.RankMixedFourCollect (8.3s)
+✔ [4625/4661] Built QS.Proofs.RankMixedFourRow43 (70s)
+X190 lane cgroup memory.peak in bytes after these builds, while waiting for the package audit
+2727219200
