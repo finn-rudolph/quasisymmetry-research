@@ -44,8 +44,9 @@ combination of the modes of `y, d, u`.
     with `B` in place of `B_*`. That is `div v = 0`, `(𝓛_v g)(B, ·) = −h dΨ` and `Bh = 0`, plus
     `|h| |∇Ψ| ≤ 2|B| |Dv|`, so `h = 0` on `S`. For any reference `(B_*, ψ)`, the identity holds up to
     `(2|Dv||B − B_*| + |h||∇Ψ − ∇ψ|)|w|`. This is the "quadratic errors" step, `strain_reference_error`.
-    The reconstruction `|K|² B = K × ∇Ψ + A K` is also proved. What remains open for (3) is bounding
-    `|B − B_*|` and `|∇Ψ − ∇ψ|` by (1).
+    The reconstruction `|K|² B = K × ∇Ψ + A K` and `|Ψ − ψ| ≤ 2π sup|∇Ψ| sup|v|` are also proved. What
+    remains open for (3) is bounding `|B − B_*|` and `|∇Ψ − ∇ψ|` by (1). That requires differentiating
+    `ψ` under the integral.
   - `abs_iteratedDeriv_le_rpow`, (1) in one variable;
   - `norm_exp_mul_I_sub_one_mul_le`, the return lemma for `Th + inωh = ℰ_n` over a closed meridian. This gives
     the phase-shift bound `|A| sup|h| ≤ C_n F^{2−τ}`.
@@ -108,9 +109,10 @@ They do not give the analytic estimate. That also needs:
 | `ZeroJoinReturn.lean` | return lemma: `y' = qy + E` periodic over `[0, P]` gives `|e^{∫q} − 1| |y(0)| ≤ ϱ ε P`; pure-phase form | proved, general |
 | `ZeroJoinCurve.lean` | a closed regular `C²` plane curve has a point with `x'y'' − y'x'' ≠ 0` | proved, general |
 | `ZeroJoinDecay.lean` | Fourier decay: `|ĝ(n)| |n|^k = |(g^{(k)})^(n)|`, so `|ĝ(n)| ≤ C/|n|^k` | proved, general |
+| `ZeroJoinAverage.lean` | `d/du Ψ(T_u x) = −∇Ψ·v`; `|Ψ − ψ| ≤ 2π sup|∇Ψ| sup|v|` on the orbit (order 0 of "angular integration bounds `Ψ − ψ`") | proved |
 | `ZeroJoinStrain.lean` | exact (3) with `B`: `div v = 0`, `(𝓛_v g)(B,·) = −h dΨ`, `Bh = 0`, `|h||∇Ψ| ≤ 2|B||Dv|`, `h = 0` on `S` (uses 03); error bound for any reference; `|K|²B = K×∇Ψ + AK` | proved |
 
-The last six are not imported by the proof of 34. They are inputs ready for the two open lemmas, and `check.sh`
+The last seven are not imported by the proof of 34. They are inputs ready for the two open lemmas, and `check.sh`
 builds them. `#print axioms` on their main lemmas gives only `propext`, `Classical.choice` and `Quot.sound`. They are ready-made inputs to the two open lemmas, and
 `check.sh` builds them.
 
