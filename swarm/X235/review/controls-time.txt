@@ -1,0 +1,1 @@
+wall=116.41 user=8.15 sys=5.63 maxrssKiB=1863948 exit=0

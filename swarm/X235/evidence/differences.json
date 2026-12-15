@@ -1,0 +1,75 @@
+[
+  {
+    "component": [
+      "QS.ParticularAlg.Disk.Ring",
+      "QS.ParticularAlg.Disk.Ring.mk"
+    ],
+    "fresh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "QS.Lib.ParticularAlgDisk",
+    "name": "QS.ParticularAlg.Disk.Ring",
+    "paths": {
+      "Classical.choice": "QS.ParticularAlg.Disk.Ring -> QS.ParticularAlg.Disk.Ring.mk -> Real.pseudoMetricSpace -> Real.linearOrder -> Classical.propDecidable -> Classical.choice",
+      "Quot.sound": "QS.ParticularAlg.Disk.Ring -> QS.ParticularAlg.Disk.Ring.mk -> Pi.nonAssocRing -> Pi.addGroupWithOne -> Pi.addGroupWithOne._proof_8 -> funext -> Quot.sound",
+      "propext": "QS.ParticularAlg.Disk.Ring -> QS.ParticularAlg.Disk.Ring.mk -> Real.commRing -> Rat.linearOrder -> Rat.le_refl -> propext"
+    },
+    "roots": [
+      "QS.ParticularAlgebraicity.proof",
+      "QS.ParticularConics.proof",
+      "QS.QuarticRigidity.proof"
+    ],
+    "stock": []
+  },
+  {
+    "component": [
+      "QS.Meridian.High.Frame.Weak.b"
+    ],
+    "fresh": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "QS.Proofs.ZeroJoinHighBounds",
+    "name": "QS.Meridian.High.Frame.Weak.b",
+    "paths": {
+      "Quot.sound": "QS.Meridian.High.Frame.Weak.b -> QS.Meridian.High.Frame.Weak -> QS.Meridian.High.Frame.Weak.mk -> QS.Meridian.High.Frame.V -> AddMonoidHom.comp -> AddMonoidHom.comp._proof_2 -> forall_congr -> funext -> Quot.sound"
+    },
+    "roots": [
+      "QS.AngularRigidity.proof",
+      "QS.ForceFreeProfile.proof",
+      "QS.PressureRigidity.proof",
+      "QS.PropagateRotation.proof",
+      "QS.ZeroPairingJoin.proof"
+    ],
+    "stock": [
+      "propext"
+    ]
+  },
+  {
+    "component": [
+      "QS.Meridian.High.Frame.Weak",
+      "QS.Meridian.High.Frame.Weak.mk"
+    ],
+    "fresh": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "QS.Proofs.ZeroJoinHighBounds",
+    "name": "QS.Meridian.High.Frame.Weak",
+    "paths": {
+      "Quot.sound": "QS.Meridian.High.Frame.Weak -> QS.Meridian.High.Frame.Weak.mk -> QS.Meridian.High.Frame.V -> AddMonoidHom.comp -> AddMonoidHom.comp._proof_2 -> forall_congr -> funext -> Quot.sound"
+    },
+    "roots": [
+      "QS.AngularRigidity.proof",
+      "QS.ForceFreeProfile.proof",
+      "QS.PressureRigidity.proof",
+      "QS.PropagateRotation.proof",
+      "QS.ZeroPairingJoin.proof"
+    ],
+    "stock": [
+      "propext"
+    ]
+  }
+]
