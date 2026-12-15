@@ -65,3 +65,22 @@ Rates.Band.leadingN verifies the coefficient 78 i n³ times the spin
 square after the first variations of the two smaller rows were imposed.
 A false check needs inspection of the signed packed identity. A resource
 failure calls for a larger run.
+
+## reverse
+
+Use X241 commit `0ab2a7f` or a descendant with the same environment.
+One last check using the existing packed N row avoids a whole new Q4
+input. ClockEndBalanceReverse and its application have built locally.
+
+```bash
+mkdir -p ../out/X241/reverse
+cd lean-pressure
+LEAN_NUM_THREADS=1 lake build QS.Lib.ClockEndBalanceReverseLarge > ../../out/X241/reverse/build.log 2>&1
+```
+
+Request two cores, 100 GiB and 90 minutes, preemptible. Return the
+stripped log, exit status and peak memory. Success verifies the
+negative-tilt combination N+12in M. The expected equation, in units
+of i n³, is −96(2r+1)(r+1)² + 444a − 72l + 216m = 0. If the
+check is false inspect the packed reduction. Resource failure needs
+a larger run.

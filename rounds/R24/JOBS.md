@@ -222,3 +222,4 @@ report).
 | 12-15 12:41 | X241/third | REQ | - | Pressure Lean at X241 commit 98c73e7, two large C43 kernel checks. 2 cores, 32 GiB, 60 min. Local share stalled. Independent progress continues. (swarm/X241/cluster/README.md) |
 | 12-15 13:31 | X241/waves | REQ | - | X241 e373088, pressure Lean checks on the existing N row for full speed and the combined M,N balance. 2 cores, 100 GiB, 90 min. See cluster/README.md. (swarm/X241/cluster/README.md) |
 | 12-15 14:23 | X241/even | REQ | - | One further N kernel test on X241 951d220, intermediate spin case at order 2/3, two cores, 100 GiB, 90 minutes. See swarm/X241/cluster/README.md. (swarm/X241/cluster/README.md) |
+| 12-15 14:32 | X241/reverse | REQ | - | Pressure Lean one remaining N combination on 0ab2a7f eliminates Q4 at both negative stationary matches. 2 cores 100 GiB 90 min. See swarm/X241/cluster/README.md. (swarm/X241/cluster/README.md) |
