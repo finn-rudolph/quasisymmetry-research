@@ -14,8 +14,10 @@ $$ \operatorname{div} v = 0,\qquad (\mathcal L_v g)(B, \cdot) = -h\,d\Psi,\qquad
 with `h = currentDefect B Φ`. They follow from 03 (`AngularDefect.proof`: `𝓛_K B♭ = -h dΨ`,
 `Bh = 0`), `[K, B] = 0` and `div K = 0`, since `R` is Killing and divergence free. Contracting
 with `∇Ψ` gives `|h| |∇Ψ| ≤ 2 |B| |Dv|` ("The strain equation contracted against `∇Ψ` gives (1)
-for `h`, using `𝓛_R g = 0`"), so `h = 0` on the joining leaf and `h → 0` near it. Inputs of the
-open `zeroJoin_fixed_mode`; not used by the proof of 34. -/
+for `h`, using `𝓛_R g = 0`"), so `h = 0` on the joining leaf and `h → 0` near it. For any
+reference `(B_*, ψ)` the identity holds up to `(2|Dv||B - B_*| + |h||∇Ψ - ∇ψ|)|w|`, a product of
+small quantities (`strain_reference_error`), and `|K|² B = K × ∇Ψ + A K` (`field_reconstruction`).
+Inputs of the open `zeroJoin_fixed_mode`; not used by the proof of 34. -/
 
 public section
 
