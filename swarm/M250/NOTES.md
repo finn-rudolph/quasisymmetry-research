@@ -1,4 +1,4 @@
-STATUS 19:41 | now: wrapping up; optional extras only | since last: frame bridge (modes in equivariant frames; R, grad psi, cross products equivariant), psi smooth and close to Psi to first order, strain error for any reference; check PASS at 73c7ff5; result.md current | next: final check, sync
+STATUS 19:52 | now: stopped on ORCH request (19:42) | since last: d psi = d Psi on leaf, d psi ≠ 0 near it; result.md updated; final check.sh PASS at d26a6ff | next: none (open: zeroJoin_fixed_mode, zeroJoin_high_modes)
 
 # M250 notes · 34 ZeroPairingJoin
 
