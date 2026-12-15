@@ -94,7 +94,7 @@ theorem norm_mode {j m d : ℕ} (hj : j ≤ 4) (hm : TransportPairs.slot j m)
     · rw [hn,zero_div]; exact w.reg.zero_mem
     exact Or.inr (by rw [w.law.div hn (pow_ne_zero _ h.ny),w.law.pow h.ny]
                      exact sub_nonneg.mpr (ho.resolve_left hn))
-  obtain ⟨a,ha⟩ := w.value (div_mem (u.modes hj hm).1 (pow_mem u.state.2.2.2.2.2 _)) hr
+  obtain ⟨a,ha⟩ := w.regular_value (div_mem (u.modes hj hm).1 (pow_mem u.state.2.2.2.2.2 _)) hr
   have hn := pow_ne_zero l u.nn
   refine ⟨-Complex.I*a/u.n^l,?_,?_,?_⟩
   · rw [mul_div_cancel₀ _ hn,show Complex.I*(-Complex.I*a) = a by

@@ -45,8 +45,8 @@ theorem large_riccati (hk : w.o u.k < 0) {s t : ℂ}
 
 theorem Y_over_K (hk : w.o u.k < 0) : w.small (u.Y/u.K) := by
   obtain ⟨hx,hy,ha,hb⟩ := w.large_regular hk
-  obtain ⟨s,hx'⟩ := w.value u.state.2.2.2.1 hx
-  obtain ⟨t,hy'⟩ := w.value (div_mem u.state.2.2.2.2.2 (pow_mem u.state.1 2)) hy
+  obtain ⟨s,hx'⟩ := w.regular_value u.state.2.2.2.1 hx
+  obtain ⟨t,hy'⟩ := w.regular_value (div_mem u.state.2.2.2.2.2 (pow_mem u.state.1 2)) hy
   obtain ⟨a,ha₁,ha₂,ha₃⟩ := w.normalized_mode hk (by decide : 1 ≤ 4)
     (by unfold TransportPairs.slot; decide : TransportPairs.slot 1 1) ha 3
   have hcos := (w.normalized_phase (by decide : 2 ≤ 4)

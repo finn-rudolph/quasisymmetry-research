@@ -26,12 +26,12 @@ theorem linear_zero : w.small (u.p/u.k⁻¹) ∧ w.small (X u 19/u.k⁻¹) := by
   have hi := (w.law.inv u.nk).le
   have hc (x : Ser) (hx : OrdGe w.o x (-w.o u.k)) : x/u.k⁻¹ ∈ w.reg := by
     exact (w.law.ge_div hx he).mono (by linarith)
-  obtain ⟨r,hp⟩ := w.value (div_mem u.state.2.2.2.2.1 hf) (hc _ h.p_bound)
+  obtain ⟨r,hp⟩ := w.regular_value (div_mem u.state.2.2.2.2.1 hf) (hc _ h.p_bound)
   have hX : X u 19 ∈ u.E := by
     rw [Full.first u (by decide) rfl]
     exact div_mem (u.modes (by decide : 1 ≤ 4)
       (by unfold TransportPairs.slot; decide : TransportPairs.slot 1 1)).1 (pow_mem u.state.1 2)
-  obtain ⟨a,ha⟩ := w.value (div_mem hX hf) (hc _ h.first)
+  obtain ⟨a,ha⟩ := w.regular_value (div_mem hX hf) (hc _ h.first)
   have hq := h.q_read he hf hl hi hp ha
   rw [EndPlace.index,w.law.inv u.nk,neg_div,← EndPlace.index,h.hr,Rat.cast_neg,Rat.cast_one] at hq
   have hx : a = 2*r := by linear_combination -hq

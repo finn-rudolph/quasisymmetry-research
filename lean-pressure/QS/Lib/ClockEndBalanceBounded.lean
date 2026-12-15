@@ -27,7 +27,7 @@ theorem Signed.full_zero (h : Signed w 1) (hr : w.index u.k = 1) (ht : AtValue w
   have hc := w.correction_bound h.hk h.growing (y := 1) one_ne_zero
     (one_mem u.E) w.law.one.le (by rw [div_one]; exact ht.regular)
     (by rw [hr,show w.index 1 = 0 by rw [EndPlace.index,w.law.one,zero_div]]; norm_num)
-  obtain ⟨z,hz⟩ := w.value (EndPlace.correction_mem (one_mem u.E)) hc
+  obtain ⟨z,hz⟩ := w.regular_value (EndPlace.correction_mem (one_mem u.E)) hc
   have hh := w.drift_val h.growing (y := 1) one_ne_zero (one_mem u.E)
   rw [hr,show w.index 1 = 0 by rw [EndPlace.index,w.law.one,zero_div],
     show (2*1-0-2:ℚ) = 0 by norm_num,EndPlace.rate,Rat.cast_zero,mul_zero] at hh

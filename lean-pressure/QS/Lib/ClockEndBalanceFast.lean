@@ -50,7 +50,7 @@ theorem tilt_residue (hs : s = 1) (hr : w.index u.k ≤ 2) :
   subst s
   have hc := w.correction_bound h.sign.hk h.sign.growing u.nk u.state.1 h.sign.hk.le
     h.spin.regular (by linarith)
-  obtain ⟨z,hz⟩ := w.value (EndPlace.correction_mem u.state.1) hc
+  obtain ⟨z,hz⟩ := w.regular_value (EndPlace.correction_mem u.state.1) hc
   have hd := w.drift_val h.sign.growing u.nk u.state.1
   have hh := (hz.D (EndPlace.correction_mem u.state.1)).sub (hd.mul hz)
   rw [correction_D u u.nk] at hh

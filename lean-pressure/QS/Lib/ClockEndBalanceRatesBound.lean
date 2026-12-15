@@ -74,7 +74,7 @@ theorem second_value (he : y ∈ u.E) (hn : y ≠ 0) (hl : v.o y ≤ 0) (hk : v.
       (b ≠ 0 → 2*v.index u.k+v.index y = 2) ∧
       (b = 0 → 2*v.index u.k+v.index y = 2 → ¬u.present 2 2) := by
   have hm : TransportPairs.slot 2 2 := by unfold TransportPairs.slot; decide
-  obtain ⟨a,ha⟩ := v.value (div_mem (u.modes (by decide) hm).1
+  obtain ⟨a,ha⟩ := v.regular_value (div_mem (u.modes (by decide) hm).1
     (mul_mem (pow_mem u.state.1 2) he)) hh
   change AtValue v (u.cosMode 2 2/(u.K*y)) a at ha
   have hn' := pow_ne_zero 2 u.nn

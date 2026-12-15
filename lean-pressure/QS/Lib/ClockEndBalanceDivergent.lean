@@ -2,6 +2,7 @@ module
 
 public import QS.Lib.ClockEndBalanceInner
 public import QS.Lib.ClockEndBalanceMiddleRows
+public import QS.Lib.ClockEndBalanceSlowLast
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
@@ -16,34 +17,6 @@ namespace QS.ClockCurve.Curve
 open ActiveClock LaurentSeries IntermediateField Rates
 
 variable {u : Curve} {w : EndPlace u} {s : ℚ} {t a b : ℂ}
-
-namespace Rates.SlowCase.Limit
-
-variable (h : Limit w t)
-include h
-
-/-- X152 I §1, half power in Q₂, C₃₂, M and Riccati. -/
-theorem first_missing (hp : u.Signature (3/2) (7/2)) : ¬u.present 1 1 := sorry
-
-/-- X152 C §5, after removal of the singular terms of C₄₃. -/
-theorem third_bound (hc : Coupled.test = true) : u.cosMode 3 3/u.k^4 ∈ w.reg := by
-  have hh : Coupled.Data w 1 t 0 0 := ⟨h.signed,h.spin,h.pair,by norm_num⟩
-  obtain ⟨l,m,hv⟩ := hh.result hc (hh.positive_waves rfl (by rw [h.index]; norm_num))
-  exact hv.three.regular
-
-/-- X152 I §1, index-one cosine alone at order 5/2. -/
-theorem last_missing (hp : u.Signature (3/2) (7/2)) (hn : u.NoEarly) : ¬u.present 3 1 := sorry
-
-theorem finish (hc : Coupled.test = true) : u.Slow := by
-  have hp := h.slow_signature
-  have ha := h.first_missing hp
-  have hc := w.forbidden h.signed.hk (by decide : 3 ≤ 4)
-    (by unfold TransportPairs.slot; decide : TransportPairs.slot 3 3)
-    (h.third_bound hc) (by rw [h.index]; norm_num)
-  have hn : u.NoEarly := ⟨ha,h.absent,hc⟩
-  exact ⟨hp,hn,h.last_missing hp hn⟩
-
-end Rates.SlowCase.Limit
 
 namespace Rates.Fast
 

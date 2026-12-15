@@ -74,12 +74,12 @@ namespace EndPlace
 
 variable (v : EndPlace u)
 
-theorem value (he : x ∈ u.E) (hx : x ∈ v.reg) : ∃ a, AtValue v x a :=
+theorem regular_value (he : x ∈ u.E) (hx : x ∈ v.reg) : ∃ a, AtValue v x a :=
   v.residue (u.mem_E.mp he) hx u.nz v.pole.ne
 
 theorem nonzero_value (he : x ∈ u.E) (hn : x ≠ 0) (ho : v.o x = 0) :
     ∃ a, a ≠ 0 ∧ AtValue v x a := by
-  obtain ⟨a,h⟩ := v.value he (Or.inr ho.ge)
+  obtain ⟨a,h⟩ := v.regular_value he (Or.inr ho.ge)
   refine ⟨a,?_,h⟩
   intro ha
   rw [AtValue,ha,map_zero,sub_zero] at h
@@ -107,7 +107,7 @@ theorem mode_value {j m d : ℕ} (hk : v.o u.k < 0) (hj : j ≤ 4)
     (hm : TransportPairs.slot j m) (h : u.cosMode j m/u.k^d ∈ v.reg) :
     ∃ a, AtValue v (u.cosMode j m/u.k^d) a ∧ AtValue v (u.sinMode j m/u.k^d) (-Complex.I*a) ∧
       (a ≠ 0 → d*v.index u.k = m) ∧ (a = 0 → d*v.index u.k = m → ¬u.present j m) := by
-  obtain ⟨a,ha⟩ := v.value (div_mem (u.modes hj hm).1 (pow_mem u.state.1 _)) h
+  obtain ⟨a,ha⟩ := v.regular_value (div_mem (u.modes hj hm).1 (pow_mem u.state.1 _)) h
   refine ⟨a,ha,v.polarized hk hj hm ha,?_,?_⟩
   · intro hne
     obtain ⟨hn,ho⟩ := Place.small.unit ha hne

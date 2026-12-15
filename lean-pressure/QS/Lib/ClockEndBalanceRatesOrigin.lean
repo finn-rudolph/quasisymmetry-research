@@ -106,7 +106,7 @@ theorem inner_data (hn : u.Y ≠ 0) (hl : w.o u.Y < 0) (hi : w.o u.k < w.o u.Y) 
 
 theorem stationary (hy : u.Y ∈ w.reg) (hd : stable 23 Level.d tailD = true) :
     ∃ t a b l m, Stationary w s t a b l m := by
-  obtain ⟨t,ht⟩ := w.value u.state.2.2.2.2.2 hy
+  obtain ⟨t,ht⟩ := w.regular_value u.state.2.2.2.2.2 hy
   obtain ⟨a,b,f⟩ := pairs h (one_mem u.E) one_ne_zero w.law.one.le
     (by rw [w.law.one]; exact h.hk.le) (by rwa [div_one])
   obtain ⟨_,_,hl,hm⟩ := h.bounded_modes hy hd
