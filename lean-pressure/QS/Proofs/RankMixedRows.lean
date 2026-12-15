@@ -5,6 +5,7 @@ public import QS.Proofs.RankMixedFormal
 public import QS.Statements.RankOneDisk
 import QS.Proofs.RankMixedLowTwo
 import QS.Proofs.RankMixedLowThree
+import QS.Proofs.RankMixedLowThreeOne
 import Mathlib.Tactic.Ring
 
 /-! M232. The rows of companion 14 as undivided equations.
@@ -12,7 +13,7 @@ import Mathlib.Tactic.Ring
 * `row21_eq` (proved from the free identities of 12): `R₂₁ = Q = 4 DE + 2 e w m` in L with `e ≠ 0`.
 * `row32_identity` (proved, M245, `RankMixedLowThree`): `RankMixed.Row32Identity`, the evaluation of `R₃₂` giving
   `Da = φ`.
-* `row20_identity` (proved, M245, `RankMixedLowTwo`), `row31_reduced`, `row4_reduced` (open, exact computations at
+* `row20_identity`, `row31_reduced` (proved, M245), `row4_reduced` (open, exact computations at
   degrees two, three, four):
   the evaluations of `R₂₀`, `R₃₁` and `R₄₂, R₄₃`; `reduced_rows` (`RankMixed.ReducedRows`) follows.
 * `formal_moving_arc` (open): `RankMixed.FormalMovingArc`, X157's projection, surface and curve steps for
@@ -27,16 +28,26 @@ namespace QS.RankMixed
 
 open QS.RankOne
 
+/-- Exactly the second conjunct of 12, proved separately by `RankDisk.freeIdentitiesOn`. -/
+abbrev FreeRows : Prop :=
+  ∀ (d : RankOne.Data) (J : Set ℝ), d.RegularOn J → d.RiccatiOn J → d.FreeIdentitiesOn J
+
 /-- `R₂₁ = 4 DE + 2 e w m` in L with `e ≠ 0` (so `b = j = d₃ = 0`), from the recentered scalar identity in
 the second part of 12 (`QS.RankOneDisk`, `FreeIdentitiesOn.recentered`). -/
-theorem row21_eq (disk : RankOneDisk) (d : RankOne.Data) (J : Set ℝ) (hL : d.c.InL)
+theorem row21_eq_free (free : FreeRows) (d : RankOne.Data) (J : Set ℝ) (hL : d.c.InL)
     (he : d.c.e ≠ 0) (reg : d.RegularOn J) (ric : d.RiccatiOn J) :
     ∀ l ∈ J, d.row 2 1 l = Q d l := by
   intro l hl
   obtain ⟨_, hb, hj, _, hd⟩ := hL
-  rw [(disk.2 d J reg ric).recentered hb l hl, hd he, hj]
+  rw [(free d J reg ric).recentered hb l hl, hd he, hj]
   simp only [Q, E_eq_energy, w, m]
   ring
+
+/-- Original interface with the full disk theorem as an assumption. -/
+theorem row21_eq (disk : RankOneDisk) (d : RankOne.Data) (J : Set ℝ) (hL : d.c.InL)
+    (he : d.c.e ≠ 0) (reg : d.RegularOn J) (ric : d.RiccatiOn J) :
+    ∀ l ∈ J, d.row 2 1 l = Q d l :=
+  row21_eq_free disk.2 d J hL he reg ric
 
 /-- The exact evaluation of the actual row `R₃₂` in L (X177/result §14, X157/lpole.py `energy`).
 Proved (M245, `RankMixedLowThree.row32_identity_proof`): `RankMixedLowThree.row32_exact` gives, on the open set,
@@ -52,11 +63,9 @@ form `RankRows.row_two_zero_closed` of `QS.RankOne.Data.row 2 0` for `b = 0` und
 coefficients and the differential ring `smooth J`), compared with `Data.fd2` in L. Used in `reducedRows_of`. -/
 theorem row20_identity : Row20Identity := row20_identity_proof
 
-/-- `R₃₁` after `R₂₀ = 0` (degree three). Open here, but a full proof exists:
-`RankMixedLowThreeOne.row31_reduced_proof : Row31Reduced` (M245; outside M245's brief, so not substituted
-here). That proof compares `R₃₁` with `Data.r31` modulo `Df₂ = fd₂` (from `R₂₀ = 0` and the pivot `2w`) and its
-derivative. Used in `reducedRows_of`. -/
-theorem row31_reduced : Row31Reduced := sorry
+/-- M245 compares `R₃₁` with `Data.r31` modulo `Df₂ = fd₂` (from `R₂₀ = 0` and the pivot `2w`)
+and its derivative. Used in `reducedRows_of`. -/
+theorem row31_reduced : Row31Reduced := row31_reduced_proof
 
 /-- `R₄₂`, `R₄₃` after `R₂₀ = R₃₀ = 0` (degree four). Open: the evaluation of `QS.RankOne.Data.row 4 2`,
 `row 4 3`, through the sources and the shape of degree four. Same route at `n = 4` (staged); `Df₂, Df₃` are
