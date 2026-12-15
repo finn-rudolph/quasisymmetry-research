@@ -10,6 +10,7 @@ import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import QS.Lib.FrenetCross
+import QS.Proofs.PlaneMeridian
 
 /-! Proof of companion 42, `statements/PreferredHelicity.md`.
 
@@ -25,7 +26,8 @@ For one leaf `S` and one primitive representation `(X, M, N, b)`:
 
 The two topological inputs on the leaf are `PreferredLeaf_offAxis` (proved by a half-turn) and
 `PreferredLeaf_meridian` (proved from the label on the meridian half-plane). The latter rests
-on one open lemma of planar topology, `PreferredPlane_meridian`. -/
+on the lemma of planar topology `PreferredPlane_meridian`, proved in
+`QS/Proofs/PlaneMeridian.lean` (`PlaneMeridian_plane`). -/
 
 namespace QS
 
@@ -33,9 +35,10 @@ open Real
 
 /-! ### Topological input -/
 
-/-- **Open.** Planar topology: a connected regular level curve of `σ` that bounds a compact
+/-- Planar topology: a connected regular level curve of `σ` that bounds a compact
 sublevel region around the origin carries a closed loop winding once about the origin. Here `Ω`
-is the open domain of `σ`, not containing the origin. -/
+is the open domain of `σ`, not containing the origin. Proved in `QS.Proofs.PlaneMeridian`
+(lifting to the log plane; `PlaneMeridian_no_log` and `PlaneMeridian_two_loops`). -/
 theorem PreferredPlane_meridian {Ω : Set (ℝ × ℝ)} {σ : ℝ × ℝ → ℝ} {t : ℝ} (hΩ : IsOpen Ω)
     (h0 : (0 : ℝ × ℝ) ∉ Ω) (hσ : ContDiffOn ℝ 1 σ Ω)
     (hreg : ∀ w ∈ Ω, σ w = t → fderiv ℝ σ w ≠ 0)
@@ -43,7 +46,8 @@ theorem PreferredPlane_meridian {Ω : Set (ℝ × ℝ)} {σ : ℝ × ℝ → ℝ
     (hcpt : IsCompact (insert 0 {w | w ∈ Ω ∧ σ w ≤ t}))
     (hnhds : insert 0 {w | w ∈ Ω ∧ σ w ≤ t} ∈ nhds (0 : ℝ × ℝ)) :
     ∃ h : ℝ → ℝ × ℝ, Continuous h ∧ h (2 * π) = h 0 ∧ (∀ v, h v ∈ Ω ∧ σ (h v) = t) ∧
-      (HasWinding h 1 ∨ HasWinding h (-1)) := sorry
+      (HasWinding h 1 ∨ HasWinding h (-1)) :=
+  PlaneMeridian_plane hΩ h0 hσ hreg hconn hcpt hnhds
 
 /-- The half-turn about the line through `o` in direction `e`. -/
 theorem PreferredHalfTurn_vec (e y : E3) : rotateVector e π y = (2 * inner ℝ y e) • e - y := by
