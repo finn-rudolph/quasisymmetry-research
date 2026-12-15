@@ -553,6 +553,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X230 proof review of 3f45104 since 05:27. Audit prototype in 474 s against 1,069 s, byte-identical output. Astra 12,174,253 tokens.
 
+- X225 started 2026-12-15 05:43 EST. Astra xhigh, 4-5, 5 GB, 5 h, worktree. the last three half-speed certificate proofs in 23. Close the three finite checks verified independently in the X209 review.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a

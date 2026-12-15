@@ -63,8 +63,6 @@ X223 reserved for [The boundary curve for transcendental norm (20)](../../swarm/
 
 X224 reserved for [The two finite comparisons on the fast branch (20)](../../swarm/X224/BRIEF.md), Astra xhigh, after X223.
 
-X225 reserved for [The three remaining half-speed equalities (23)](../../swarm/X225/BRIEF.md), Astra xhigh, after X209.
-
 X226 reserved for [Algebraicity in the transverse kernel case (13)](../../swarm/X226/BRIEF.md), Astra xhigh, after X204.
 
 X227 reserved for [End behavior for a moving transverse kernel (13)](../../swarm/X227/BRIEF.md), Astra xhigh, after X204.
@@ -197,3 +195,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X211 | excluding curvature algebraic over the clock | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-15 03:42, 5 h | RUNNING. [Brief](../../swarm/X211/BRIEF.md). Prove 25 at one Taylor center, using 24 and the forced pressure rows. |
 | X207 | the high mode bound for propagation across zero pairing | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-15 03:54, 5 h | ENDED. Integration pending. [Uniform high modes and 34 proved](../../swarm/X207/result.md). Astra 65,494,170 tokens. |
 | X230 | audit costs of the pressure proof certificates | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 04:26, 5 h | REVIEWING. Audit prototype in 474 s against 1,069 s, byte-identical output. Astra 12,174,253 tokens. Astra xhigh since 05:27. |
+| X225 | the last three half-speed certificate proofs in 23 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 05:43, 5 h | RUNNING. [Brief](../../swarm/X225/BRIEF.md). Close the three finite checks verified independently in the X209 review. |
