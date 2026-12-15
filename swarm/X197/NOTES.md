@@ -1,0 +1,3 @@
+STATUS 21:04 | now: building the frame of X155 §2 | since last: read brief, corrected orientation in ZeroJoinFrame | next: smoothness, equivariance, bracket calculus and reconstruction
+
+Worktree X197, pressure project only. X155 uses E × N = T, so T × E = N. The two mode estimates in ZeroJoinEstimates are separate tasks. Aim for a common collar from the inverse of the radial primitive, the signed frame and (4), and bounds on both residuals in (3). For a possible extension to all derivatives, try interpolating smooth residuals themselves along straight segments pointing to the longer side of the slab.
