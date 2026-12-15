@@ -32,6 +32,38 @@ def factor (u : Curve) := c u.n^2 - 2*u.x*u.p - u.x*(derivative ℂ u.Y/u.Y)
 
 def phase (u : Curve) := (u.sinMode 1 1-u.x*u.cosMode 1 1/c u.n)*u.K/u.Y^3
 
+def coefficient (u : Curve) (y : Ser) :=
+  c u.n^2*(u.Y/y) - 2*u.x*u.p*(u.Y/y) - u.x*(derivative ℂ u.Y/y)
+  - 4*u.p*(derivative ℂ u.Y/y) + 2*((derivative ℂ)^[2] u.Y/y)
+
+theorem singular_exact (ha : ¬u.present 2 2) {y : Ser} (hn : y ≠ 0) :
+    singular.val (jetVars u.d u.s)/y =
+      coefficient u y*(6*(u.sinMode 1 1-u.x*u.cosMode 1 1/c u.n)) := by
+  obtain ⟨he,hf⟩ := inactive_zero u.hr u.hs (by decide : 2 ≤ 4)
+    (by unfold TransportPairs.slot; decide : TransportPairs.slot 2 2) ha
+  have h₃ : jetVars u.d u.s 3 = (c u.n)⁻¹ := jet_n_inv _ _
+  have hy (i : ℕ) (hi : i ≤ 6) : jetVars u.d u.s (12+i) = (derivative ℂ)^[i] u.Y :=
+    (jet_Y _ _ i hi).trans (Tilt.taylor_iter _ _ _).symm
+  simp only [singular,rest,Slice.Lift.neg,Form.prod,Form.sq,Form.sum,Form.val,
+    show jetVars u.d u.s 2 = c u.n from jet_n _ _,h₃,
+    show jetVars u.d u.s 4 = u.x from rfl,show jetVars u.d u.s 5 = u.p from rfl,
+    show jetVars u.d u.s 12 = u.Y from rfl,show jetVars u.d u.s 13 = _ from hy 1 (by decide),
+    show jetVars u.d u.s 14 = _ from hy 2 (by decide),show jetVars u.d u.s 19 = u.cosMode 1 1 from rfl,
+    show jetVars u.d u.s 20 = u.sinMode 1 1 from rfl,show jetVars u.d u.s 21 = 0 from he,
+    show jetVars u.d u.s 22 = 0 from hf,mul_zero,add_zero,Int.cast_neg,Int.cast_one,Int.cast_ofNat]
+  unfold coefficient
+  rw [Function.iterate_one]
+  have hc := u.cn
+  field_simp
+  ring
+
+theorem tail_exact (u : Curve) :
+    eval (jetVars u.d u.s) tail = -singular.val (jetVars u.d u.s) := by
+  have ha (x : ℕ → Ser) (p : CPoly) (he : eval x p = 0) :
+      eval x (addP p (negP singular.code)) = -singular.val x := by
+    rw [eval_addP,he,zero_add,eval_negP,Form.eval_code _ singular (by decide +kernel)]
+  exact ha _ _ u.four_rows.1.m
+
 namespace Band
 
 variable (h : Band w 1) (hp : w.index u.Y = 1/2)
@@ -83,37 +115,29 @@ theorem factor_small : w.small (factor u) := by
     Rat.cast_sub,Rat.cast_ofNat] at hh
   have hz : AtValue w (factor u) 0 := by
     unfold factor
+    simp only [Function.iterate_one,pow_one] at hh ⊢
     convert hh using 1
-    linear_combination -u.n^2*Complex.I_sq
+    all_goals first | rfl | ring1 | linear_combination (-u.n^2 : ℂ)*Complex.I_sq
   rwa [AtValue,map_zero,sub_zero] at hz
 
 theorem singular_eq : Cone.norm h.scales 6 2 (singular.val (jetVars u.d u.s)) =
     factor u*(6*phase u) := by
-  obtain ⟨he,hf⟩ := inactive_zero u.hr u.hs (by decide : 2 ≤ 4)
-    (by unfold TransportPairs.slot; decide : TransportPairs.slot 2 2) (h.no_second hp)
-  have h₃ : jetVars u.d u.s 3 = (c u.n)⁻¹ := jet_n_inv _ _
-  have hy (i : ℕ) (hi : i ≤ 6) : jetVars u.d u.s (12+i) = (derivative ℂ)^[i] u.Y :=
-    (jet_Y _ _ i hi).trans (Tilt.taylor_iter _ _ _).symm
-  rw [h.norm_m]
-  simp only [singular,rest,Slice.Lift.neg,Form.prod,Form.sq,Form.sum,Form.val,
-    show jetVars u.d u.s 2 = c u.n from jet_n _ _,h₃,
-    show jetVars u.d u.s 4 = u.x from rfl,show jetVars u.d u.s 5 = u.p from rfl,
-    show jetVars u.d u.s 12 = u.Y from rfl,show jetVars u.d u.s 13 = _ from hy 1 (by decide),
-    show jetVars u.d u.s 14 = _ from hy 2 (by decide),show jetVars u.d u.s 19 = u.cosMode 1 1 from rfl,
-    show jetVars u.d u.s 20 = u.sinMode 1 1 from rfl,show jetVars u.d u.s 21 = 0 from he,
-    show jetVars u.d u.s 22 = 0 from hf,mul_zero,add_zero,Int.cast_neg,Int.cast_one,Int.cast_ofNat]
-  unfold factor phase
-  rw [Function.iterate_one]
-  have hyn := h.ny
-  have hn := u.cn
+  have he := singular_exact (h.no_second hp) h.ny
+  have he' : coefficient u u.Y = factor u := by
+    simp only [coefficient,factor,div_self h.ny,mul_one,Function.iterate_one]
+  rw [he',div_eq_iff h.ny] at he
+  rw [h.norm_m,he,phase]
+  have hy := h.ny
   field_simp
-  ring
 
 theorem tail_small : w.small (Cone.norm h.scales 6 2 (eval (jetVars u.d u.s) tail)) := by
-  rw [tail,eval_addP,u.four_rows.1.m,zero_add,eval_negP,Form.eval_code _ _ (by decide +kernel),
-    Cone.norm,neg_mul,neg_mul,← Cone.norm,h.singular_eq hp]
+  have neg_norm (x : Ser) : Cone.norm h.scales 6 2 (-x) = -Cone.norm h.scales 6 2 x := by
+    unfold Cone.norm
+    ring
+  rw [tail_exact,neg_norm,h.singular_eq hp]
   have hs := (h.factor_small hp).mul (w.reg.mul_mem (ofNat_mem _ 6) (h.phase_bound hp))
-  simpa only [mul_neg_one] using hs.mul (w.reg.neg_mem w.reg.one_mem)
+  convert hs.mul (w.reg.neg_mem w.reg.one_mem) using 1
+  ring
 
 end Band
 

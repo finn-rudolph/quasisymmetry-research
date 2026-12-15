@@ -58,7 +58,9 @@ theorem equation {d e r : ℤ} {p : CPoly} {g : Form} (hr : r ≠ 0)
   have h₀ := hh.checked (embed v.env (residual r g)) hc
   have h₁ := (h.slots f).row hb
   rw [hm'] at h₁
-  have hs := h₁.unique (b := 0) (by rwa [AtValue,map_zero,sub_zero])
+  have hz : AtValue w (Cone.norm h.scales d e (eval (jetVars u.d u.s) p)) 0 := by
+    rwa [AtValue,map_zero,sub_zero]
+  have hs := h₁.unique hz
   have hn : v.env 2 ≠ 0 := u.nn
   have hz : (r:ℂ) ≠ 0 := Int.cast_ne_zero.mpr hr
   change (Cone.top src weights d e p).val v.env = 0 at hs
