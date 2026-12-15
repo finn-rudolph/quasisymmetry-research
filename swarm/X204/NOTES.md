@@ -1,4 +1,6 @@
-STATUS 02:40 | now: ordinary N at the resonant place | since last: signed M N and all four initial polynomials passed, double pole excluded | next: finish wiring, run full check.sh and record outcome
+STATUS 02:58 | now: per-target axioms and full project audit | since last: RankTransverseOpen built, constant complete, finite nonzero K proved, seven moving holes | next: record audit, commit and sync
+
+The entire RankTransverseOpen build passed /tmp/X204-p12.log at 02:58. The last residue-field simplification in Single now uses an explicit local equality. The shared lock held up this build by about 12 minutes while the X203 check ran. The whole-project checks also have a separate queue. See result.md for the exact outcome.
 
 P11 log /tmp/X204-p11.log. Both signed rows and all their initial values passed. Two rewrites in TiltLift changed to forward applications pending retest. Final check still needed. Script hashes recorded in ROUTE.md. Current seven open obligations in Path and Tests. Draft in lean-pressure/scratch/X204result.md.
 

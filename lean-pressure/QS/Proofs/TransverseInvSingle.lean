@@ -94,7 +94,9 @@ theorem Resonant.regular (h : Resonant z o J u θ σ) (hq : z.Q = 0) (hc : z.C =
     · rw [m,v.mul _ _ r h.spin,v.pow (inv_ne_zero h.u_ne),h.tilt_ord,ig]
       norm_num
   have e : residue v.W (s.P 0) = residue v.W s.Z := by
-    simpa only [falling,Rat.cast_one,one_mul] using l.P 0
+    have e0 := l.P 0
+    simp only [falling,Rat.cast_one,one_mul] at e0
+    exact e0
   rw [map_add,map_pow,map_pow,e] at nz
   exact nz
 
