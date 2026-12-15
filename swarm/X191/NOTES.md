@@ -1,18 +1,19 @@
-STATUS 19:50 | now: transported_pairs | since last: inherited M254 proof checked, shift_c03 closed in DiskRadialStep | next: flow on a circle and initial plateau, harmonic expansion, check
+STATUS 20:14 | now: complete | since last: all transported pairs proved, full pressure check PASS, frozen 18 proved | next: ready for review
 # X191 work on 18
 
-Use `SW_MEM_GB=4 swarm/sw lean-pressure X191 lake build QS.Proofs.RadialTransport`.
-Branch X191 in the former M254 worktree. The inherited baseline had two named
-holes. DiskRadialStep now builds with no holes by the third derivative chain
-rule on the shifted vertical diameter. DiskRadialCalc and DiskRadialChart
-have minor warning cleanups.
+The completed proof and verification are in [result.md](result.md). Branch
+X191 reuses the former M254 worktree. The inherited proof had two holes.
+Commit `43158bd` closes `shift_c03`. Commit `e3d6e2c` closes
+`transported_pairs`. No proof obligations remain for 18.
 
-The remaining target is DiskRadialJets.transported_pairs (namespace
-`QS.DiskRadial`). Plan to bypass the double Fourier argument. A nonzero
-jet on a ray forces nonzero values for all small positive radii by Rolle.
-The characteristic formula gives two periods on each angular circle.
-An irrational ratio makes the periods dense, contradicting centering.
-The intermediate value property then fixes the same rational on the
-whole interval. On this interval shift a homogeneous jet at longitude
-zero by the characteristic formula, project onto allowed frequencies
-and rotate the real coefficients explicitly.
+For the interval argument start with `initial_plateau`
+in namespace `QS.DiskRadial`. The filename is
+`lean-pressure/QS/Proofs/DiskRadialReturn.lean`. A single nonzero ray
+suffices by Rolle, density of irrational periods and the intermediate
+value property. Circle jets, finite averaging and the allowed frequency
+induction are in DiskRadialCircle, DiskRadialAverage and DiskRadialHarmonics.
+DiskRadialJets rotates the initial coefficients and assembles one family.
+
+Run `SW_MEM_GB=4 swarm/sw lean-pressure X191 check.sh`. The check audited
+14,768 declarations and marked `QS.RadialTransport.proof` frozen and proved.
+The separate witness is outside this assignment.
