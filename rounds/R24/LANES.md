@@ -1,4 +1,4 @@
-Last updated 2026-12-15 05:27 by the orchestrator
+Last updated 2026-12-15 05:43 by the orchestrator
 
 # Round 24: lanes
 
@@ -195,5 +195,5 @@ this table: the ID in the first column, the State in the last, starting with END
 | X205 | binormal slice rigidity | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-15 03:04, 5 h | ENDED. [Both local steps of 15 proved](../../swarm/X205/result.md). Astra 48,207,061 tokens. |
 | X213 | dimension with an independent clock | worktree, Astra xhigh, 14-15, 4 GB | 2026-12-15 03:24, 5 h | RUNNING. [Brief](../../swarm/X213/BRIEF.md). Prove 27, including the zero norm and dimension three cases. |
 | X211 | excluding curvature algebraic over the clock | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-15 03:42, 5 h | RUNNING. [Brief](../../swarm/X211/BRIEF.md). Prove 25 at one Taylor center, using 24 and the forced pressure rows. |
-| X207 | the high mode bound for propagation across zero pairing | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-15 03:54, 5 h | RUNNING. [Brief](../../swarm/X207/BRIEF.md). Complete the last estimate needed for 34 and 35. |
+| X207 | the high mode bound for propagation across zero pairing | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-15 03:54, 5 h | ENDED. Integration pending. [Uniform high modes and 34 proved](../../swarm/X207/result.md). Astra 65,494,170 tokens. |
 | X230 | audit costs of the pressure proof certificates | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 04:26, 5 h | REVIEWING. Audit prototype in 474 s against 1,069 s, byte-identical output. Astra 12,174,253 tokens. Astra xhigh since 05:27. |

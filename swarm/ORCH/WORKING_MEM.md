@@ -544,7 +544,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X225–X229 ready for 23 and 13 and 21. See LANES and respect shared files.
 
-- X207 started 2026-12-15 03:54 EST. Astra xhigh, 4-5, 4 GB, 5 h, worktree. the high mode bound for propagation across zero pairing. Complete the last estimate needed for 34 and 35.
+- X207 proved zeroJoin_high_modes and 34 at b35f40f. No new open lemma
+  or GAP. Check 35 too, then replay ZeroPairingJoin and PropagateRotation.
 
 - Local audit of X204 and X209 passed at b9fa90d. Wall time in the axiom
   phase alone exceeded 18 min. X230 brief ready for the cost of
