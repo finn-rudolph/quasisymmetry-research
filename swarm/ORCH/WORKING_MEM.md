@@ -447,7 +447,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - X193 proved 38 at d8a828e with M256's preserved work. No GAP or open lemma.
   Combined at 4a2f3ce, passed 33125131 r1, merged 3537f68. All six kernels accepted 38 in 33126639.
 
-- X200 proof review of 899cea7 since 02:18. 21 reduced to 13 named lemmas at complex places. Astra 190,067,527 tokens.
+- X200 accepted at 74003ba. 21 reduced to 13 named lemmas, zero norm
+  proved. No GAP. The referee checked the support in n_projection.
+  Combine with X199 after review.
 
 - X190 finished the three rows at 4f021fe, no GAP or new open lemma.
   14 needs only formal_moving_arc. Two local lemmas remain in 15 besides 12.
