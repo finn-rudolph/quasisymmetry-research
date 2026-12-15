@@ -1,4 +1,4 @@
-STATUS 04:38 | now: X165 §3 principal equations | since last: §2 proved and differential valuation tools verified | next: curvature pole and first correction
+STATUS 05:14 | now: transcendental norm pole | since last: §3 proved including independence of k,ξ,x | next: force a varying direction by a generic linear slice
 Working on companion 27 in the X213 worktree, lean-pressure only. Deadline 08:26 EST. No inbox yet.
 Read X180 result and review, X165 norm and review. No mathematical GAP found.
 The two clocks have a common power with the correct phase at the center by the Taylor power rule.
@@ -53,3 +53,30 @@ of 117t²+145 and 3a−2, and the quartic to first order, obstruct this option.
 At zero the log equations force a=l=0 exactly and F gives the angular conic.
 Need also the first correction at the p pole from the packed rows L,B,M.
 Normal generators a, l, (b+2t)²−2(1+t²), e are convenient for this. X165 §1 remains.
+
+05:14. No INBOX.md. No GAP. X165 §§2 and 3 are now proved without placeholders,
+including the separate independence assertion. See IndependentClockDimensionThirdBound
+and IndependentClockDimensionConic. The only remaining comparison is NormBound, X165 §1.
+The target still needs to be wired to of_comparisons in Assembly at the end of this work.
+
+The §3 argument above works. The last step at a=l=0 and C=(b+2t)²−2(1+t²)=0 is as follows.
+Use a largest r of a,l,C,e and set μ=δr/r. Divide the four equations by r and specialize.
+In the residue write a,l,C for the quotients and X=x e/r, N=ν e/(k²r), I=I₂ e/r.
+In Normal.change use the five new unknowns proportional to
+  Q=C+2(b+2t)I−X/2−15tN/2, L=l+5N, A=a+X/4+tN/2, Z=bX−4N, M=bN.
+The row differentiates triangularly. At k infinity b tends to zero and t tends to T=±1.
+For 2δ the successive pivot limits are 16,128T,512,−1536T,−73728, all nonzero.
+This forces the quotients to vanish, a contradiction. Checks and MChecks compare the
+two highest layers of L,B,DL,M in the kernel, using the fixed packed rows. Orbit and
+Exclusion connect this calculation to the real Taylor orbit. The generic differential
+field and scaling arguments are in Lib, including the transfer of the residue Euler action.
+
+§1 plan. If x or p remains transcendental over B(G), B=ℂ(k,ξ), take an auxiliary
+variable z transcendental over the whole field and a degree-five polynomial f(z)
+whose coefficients are x²,p²,Y²,A²,W²,H with the free square first. f is free over
+B(G,z), by specialization at z=0. Choose a pole of G over B(z,f). Divide f by the
+largest of its six coefficients. Its value now vanishes, hence the normalized
+coefficients cannot all have algebraic residues over B, since z is still free over B.
+This gives a moving projective direction without using a principal ideal theorem.
+Still need the principal classification and local lift exclusions. The eventual audit
+must include SW_MEM_GB=4 swarm/sw lean-pressure X213 check.sh.
