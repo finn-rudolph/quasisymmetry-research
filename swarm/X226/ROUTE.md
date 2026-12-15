@@ -113,3 +113,80 @@ case C is read on the scale KpX². Thus m<1 works in the same argument
 as m=1. The residue exclusions in AlgBalance use differentiation and
 ordinary polynomial arithmetic. After this step no further comparison
 of sizes is needed on the forced locus.
+
+## Before forcing the norm
+
+Suppose G is algebraic, p and X transcendental over the curvature
+field, and A=4U+2K nonzero, U=EG, V=EU, E=D/(p−X). Take a pole of p
+over the curvature field. If X is independent use a pole of p over K,X.
+Choose W=p when X=O(p), W=X otherwise. Give W order −1. The angular
+equation is
+
+    A Dp + Γ X² − H₁ p X + 4b T X + (4V−8U)p² − 4r S + lower = 0
+    Γ = 4V−2U+dK,   H₁ = 8V−6U+4G−4I²+6K
+
+where lower is O(p) and TS=pU(p−X)/2−G Dp. The coefficient AT+4rG
+after multiplication by T has the same order as p. This proves closure
+of the algebraic field over K,X,p under D, and Dp=O(p²) for W=p.
+The estimates of X201 on independent coordinates now show D/W preserves
+order in this field. Here use K and W as coordinates in the dependent
+case and K,X,p otherwise. For W=X the Riccati equation suffices to
+apply this estimate. It gives Dp=O(pX), hence S=O(X). Compare the
+angular equation on scales X² and pX to get Γ=0 in the coefficient
+field and A w=H₁−4bs below.
+
+Pass to the differential residue field. Write x=X/W, y=p/W, w=Dp/(pW),
+l=DW/W², s=T/p for the residues. Then s²=−1. Lift s by a choice of sign
+of J. Use the jets
+
+    uᵢ = Dⁱ p/(p Wⁱ),    vᵢ = p Dⁱ(p+sT)/(G Wⁱ).
+
+The initial values are 1 and 1/2. With δ induced by D/W the next terms
+are obtained by applying δ+w+i l and δ+δG/G−w+i l respectively.
+A dot or area product of the jets at indices i,j divided by Wⁱ⁺ʲ has
+residue G(vᵢuⱼ+uᵢvⱼ) or Gs(vᵢuⱼ−uᵢvⱼ). Grouping these products
+in Q,C,M,N gives the signed initial forms in AlgLaws with parameters
+
+    G, dK, Ky, (I²+sb)y.
+
+This is a direct check in the original rows. For the first residue
+the curvature remains transcendental, G is algebraic over it, and x
+is algebraic by X201's Units.algebraic (zero if X independent).
+In particular δK=2(y−x)K, δx=x(x−l). If y=1 then l=w. For x=0 put
+B=(4δG+2K)/K. Then B≠0 and Q gives δB=−wB. Thus w is algebraic
+even here. With y=0 we have l=x=1. Here Γ=0 and the linear comparison
+give
+
+    δA = −A/2−(3−d)K,    δ(Aw−3A/2−(3−d)K)=0.
+
+For the second comparison put ord K=−1. Rescale by L=1 for bounded x
+with y=1, L=x otherwise. The derivation δ/L preserves order on the
+algebraic curve of K and induces the zero derivation at infinity, since
+
+    δf/(Lf) has residue −2 ord f times the residue of (y−x)/L.
+
+This includes the case y=x, where δ vanishes on the curve. Divide the
+jets by Lⁱ and use the same recurrence with δ/L, w/L, (δL/L+l)/L.
+Scale x,y by 1/L. Normalize the four parameters by the largest of
+G,dK,Ky/L after dividing the last two by L. The fourth then vanishes.
+AlgMap checks this transport by weight. It covers the escaping case
+G/K and y/L simultaneously small.
+
+For finite x with y=1, either G dominates or we can normalize by K.
+In the first case the indicial equations would give x=−2, δG/G=2
+when x has nonzero limit, contradicting ord G < −1. At x tending to
+zero the Q,C,M equations exclude dominance. In the second case a
+linear combination of all four rows forces x⁴=0 at the limit. At
+x tending to zero, Q and C force 4G/K+1 and w(w+1)(w+2) to vanish
+in the residue. But w has positive limit, either 2 ord x for x nonzero
+or 2 ord B otherwise, as B then has positive order.
+
+In the remaining chart y/L tends to zero. The limit of w/L is
+1−2 ord L when y≠0 and 1−2 ord A when y=0 by the rate identities
+above. In both cases this is a rational r>1. For the tie of G and
+Ky/L with d=0, δG/(LG) has limit r−3. The three equations through M
+exclude it by the factor 2r²+2r−1 or the exceptional value r=3.
+The remaining cases use the same rows. See AlgEdges. These order
+arguments avoid expansions of the orbit, and use no power rule over
+the whole orbit until after both algebraicity steps.
+

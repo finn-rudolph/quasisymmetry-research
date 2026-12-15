@@ -1,4 +1,4 @@
-STATUS 08:31 | now: signed limits | since last: Path.signed_sizes proved by Q and C | next: specialize the signed initial forms
+STATUS 09:17 | now: fast point through order three | since last: Path.tilt_algebraic built, including both signed charts | next: verify resonant equations and high-order eliminants
 
 Use the X226 pressure worktree and the wrapper from BRIEF. No mathematical GAP found.
 The first Lean invocation is waiting for a pressure slot (build.log in lean-pressure/scratch).
@@ -84,3 +84,24 @@ the first residue when the tilt depends on p. Otherwise take X as
 a second unit, hence x=0 and w algebraic via Q when A≠0. Check
 the draft calculations by running face.py --laws under the same
 wrapper as head.py.
+
+09:17 No GAP. Saw ORCH messages through 08:44. The module TransverseInvPath
+built at ad1b711 with Path.tilt_algebraic proved. See ROUTE for the signed
+limits. Reproduce all signed face and infinity certificates by running
+
+    PYTHONPATH="$PWD/swarm/X204:$PWD/swarm/X157" swarm/sw run X226 swarm/X226/at_infinity.py --check
+
+No assumptions on the dimension or analytical continuation of the orbit.
+The norm currently depends on Path.fast_center, Path.fast_grading, Fast.first,
+Fast.second and Fast.pair. Five new fast files and the order-three generator
+are drafts under test. Run early.py with the same settings as at_infinity.py.
+AlgEmbedding will transfer just a differential embedding of the seven-coordinate
+field to all rows via the six uncorrected equations. AlgWindow/Start/FastJets
+handle finite products, Riccati and the arclength jet recurrence. AlgEarly
+reads the four rows through order three. The idea is to cancel the logarithmic
+shifts with Ends after each comparison, using L applied to Q₃ to get
+2 L V₃ = X₁ L V₂ without a full solution. Then L N₃ = 32 X₁ L V₂ / 3.
+M₃ gives flatness, C₃ the third log defect. X157/fast gives the higher rows.
+An incremental build here waits for a slot, lately about 3–6 minutes.
+The wrapper sync cannot write the sandboxed git index. Commit the named
+files explicitly first, then use swarm/sw sync X226 and verify git status.
