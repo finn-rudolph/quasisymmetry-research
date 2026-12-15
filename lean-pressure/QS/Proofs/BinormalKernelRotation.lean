@@ -8,7 +8,9 @@ import QS.Proofs.CoreBinormalFlat
 import QS.Proofs.CoreBinormalEstimate
 import QS.Proofs.CoreBinormalPaths
 import QS.Proofs.CoreBinormalLower
+import QS.Proofs.CoreBinormalTop
 import QS.Proofs.CoreBinormalLimit
+import QS.Proofs.CoreBinormalPropagate
 import QS.Proofs.CoreVariationLaplace
 import QS.Proofs.CoreVariationRows
 
@@ -22,8 +24,17 @@ X154/rank_one, following its order:
 * the uniform estimate (14): `CoreBinormal.jet_estimate` (open);
 * short paths in the sublevels: `CoreBinormal.short_core_paths` (open);
 * lower jets small on the sublevels: `CoreBinormal.small_lower_jets` (proved);
-* the normalized limit (15)–(17): `CoreBinormal.varU_eq_zero_of_estimates` (open);
-* from `U = 0` to `K = R`: `CoreBinormal.matchesRotationNearCore_of_varU` (proved). -/
+* the limiting form (15): `CoreBinormal.limiting_form` (open);
+* propagation and the mean (16)–(17), `e, f = o(1)`: `CoreBinormal.top_coefficients_small`
+  (open);
+* the fifth jet is `o(1)`: `CoreBinormal.smallTopJet_of_limitingForm` (proved);
+* the contradiction with the normalization, `U = V = 0` near the core:
+  `CoreBinormal.eq_zero_near_core_of_smallTopJet` (proved);
+* from `U = 0` to `K = R`: `CoreBinormal.matchesRotationNearCore_of_varU` (proved).
+
+Normalization: instead of dividing by `C_ε = sup_{E_ε} |j⁵(U, V)|`, every `o(1)` statement is
+"`≤ η M` for every bound `M` of `j⁵(U, V)` on the sublevel `E_t = inside U Γ s t`, once `t` is
+small". -/
 
 open QS.CoreVariation QS.CoreBinormal
 
@@ -51,8 +62,14 @@ public theorem QS.BinormalKernelRotation.proof : QS.BinormalKernelRotation := by
   have hlower : HasSmallLowerJets U Γ s I (varU B K o e) (varV B o e) :=
     small_lower_jets hS.isOpen hΓW₀ (hS.varU_smooth o e) (hS.varV_smooth o e) hflat
       hF.shrinking (short_core_paths hF hC fun x hx => (hker x hx).1)
-  obtain ⟨V, hV, hΓV, hU0⟩ := varU_eq_zero_of_estimates hF hC hΓ hM hker hS hΓW₀ hW₀U
-    hflat hframe hW₁ hΓW₁ hW₁W₀ hest hlower
+  have hform := limiting_form hF hC hΓ hM hker hS hΓW₀ hW₀U hflat hframe hW₁ hΓW₁ hW₁W₀
+    hest hlower
+  have hcoef := top_coefficients_small hF hC hΓ hM hker hS hΓW₀ hW₀U hflat hframe hW₁ hΓW₁
+    hW₁W₀ hest hlower hform
+  have htop := smallTopJet_of_limitingForm (norm_binormalField_le B p) (norm_normalField_le B p)
+    hlower hform hcoef
+  obtain ⟨V, hV, hΓV, -, hU0⟩ := eq_zero_near_core_of_smallTopJet hS.isOpen hΓW₀
+    (hS.varU_smooth o e) (hS.varV_smooth o e) hF.enclosed hF.shrinking htop
   exact matchesRotationNearCore_of_varU hC.extended.action hUo
     (fun x hx v => by rw [← hC.orbit x hx]; exact ⟨v, rfl⟩) hΓ.1
     (fun x hx => generator_eq_of_matches hM hx) hS hΓW₀ hW₀U hV hΓV hU0
