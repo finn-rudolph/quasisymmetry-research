@@ -6,7 +6,7 @@ public import QS.Lib.ParticularAlgJoint
 public import QS.Lib.ParticularAlgBoundary
 public import QS.Proofs.ParticularAlgNorm
 public import QS.Lib.ParticularAlgFreeBound
-public import QS.Lib.ParticularAlgStretchEnd
+public import QS.Lib.ParticularAlgEqualEnd
 import Mathlib.Tactic.Ring
 
 /-! Proposition G and the signed endpoints in X158 §2.
@@ -91,16 +91,24 @@ together with (1) after clearing its denominator. -/
 theorem signed_limits (h : Chart d J s) (hv : PoleBound (residual d s))
     (w : Conic d s) : Signed.limit d s := sorry
 
-/-- The remaining dependent case in X153 G when the pole
-orders coincide. The unequal orders are settled by the lower
-pressure rows, including the case X grows faster than p. -/
-theorem signed_equal (h : Chart d J s) (hv : PoleBound (residual d s))
+/-- Equal orders are excluded by comparing two scalings of C₃₂. -/
+theorem signed_equal (h : Chart d J s)
     {H : Germ} (w : ForcedAt d s H) {v : ValuationSubring Germ}
     (hp : AtPole d s v) (hl : 1 < v.valuation (taylorAt d.pD s))
     (ha : IsAlgebraic (Signed.extended (taylorAt d.k s) (taylorAt d.x s)) (taylorAt d.pD s))
-    (he : v.valuation (taylorAt d.x s) = v.valuation (taylorAt d.pD s)) : False := sorry
+    (he : v.valuation (taylorAt d.x s) = v.valuation (taylorAt d.pD s)) : False := by
+  obtain ⟨j,hs,ht⟩ := Signed.sign_at_pole hp.toPole hl (Forced.toPrescribed w).hG
+  have hh : H ≠ 0 := by
+    have he := Forced.G w
+    rw [Tilt.norm,← taylor_Gc h.regular h.center] at he
+    have hn := Signed.offset_ne h
+    rw [Signed.offset,he,sub_add_cancel] at hn
+    exact hn
+  have hC := (lift_rows h.regular h.center h.particular h.rows).2
+  exact Equal.impossible (c := constants d s) (j := j)
+    ⟨hp.toPole,hs,hl,he,ht,ha⟩ w hC rfl rfl rfl hh
 
-theorem signed_sizes (h : Chart d J s) (hv : PoleBound (residual d s))
+theorem signed_sizes (h : Chart d J s)
     {H : Germ} (w : ForcedAt d s H) {v : ValuationSubring Germ}
     (hp : AtPole d s v) (hl : 1 < v.valuation (taylorAt d.pD s)) :
     Near v.valuation (taylorAt d.x s*(taylorAt d.pD s)⁻¹) 0 ∧
@@ -109,7 +117,7 @@ theorem signed_sizes (h : Chart d J s) (hv : PoleBound (residual d s))
     (lift_spec h.regular h.center h.particular) (fun _ => Rows.reduced_M h.regular h.rows)
   by_cases ha : IsAlgebraic (Signed.extended (taylorAt d.k s) (taylorAt d.x s)) (taylorAt d.pD s)
   · have hs := Signed.Stretch.no_faster (c := constants d s) w hp.toPole hl ha hM
-    have hh := hs.lt_of_ne (signed_equal h hv w hp hl ha)
+    have hh := hs.lt_of_ne (signed_equal h w hp hl ha)
     have hx : Near v.valuation (taylorAt d.x s*(taylorAt d.pD s)⁻¹) 0 := by
       apply Near.zero
       rw [map_mul,map_inv₀,← div_eq_mul_inv]
@@ -133,7 +141,7 @@ theorem signed_endpoint (h : Chart d J s) (hv : PoleBound (residual d s))
   refine ⟨_,hh,Signed.offset_ne h,he,?_⟩
   by_contra! hl
   have hr := w.forced hh he h
-  obtain ⟨hx,hb⟩ := signed_sizes h hv hr hp hl
+  obtain ⟨hx,hb⟩ := signed_sizes h hr hp hl
   obtain ⟨j,hs,ht⟩ := Signed.sign_at_pole hp.toPole hl (Prescribed.hG w)
   have hC := (lift_rows h.regular h.center h.particular h.rows).2
   have hM := taylor_of_input_zero (Rows.auxRegular h.regular) h.center Rows.M_slots
