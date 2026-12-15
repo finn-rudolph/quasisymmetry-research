@@ -6,6 +6,7 @@ public import QS.Statements.RankOneDisk
 import QS.Proofs.RankMixedLowTwo
 import QS.Proofs.RankMixedLowThree
 import QS.Proofs.RankMixedLowThreeOne
+import QS.Proofs.RankMixedFourRow42
 import Mathlib.Tactic.Ring
 
 /-! M232. The rows of companion 14 as undivided equations.
@@ -13,9 +14,8 @@ import Mathlib.Tactic.Ring
 * `row21_eq` (proved from the free identities of 12): `R₂₁ = Q = 4 DE + 2 e w m` in L with `e ≠ 0`.
 * `row32_identity` (proved, M245, `RankMixedLowThree`): `RankMixed.Row32Identity`, the evaluation of `R₃₂` giving
   `Da = φ`.
-* `row20_identity`, `row31_reduced` (proved, M245), `row4_reduced` (open, exact computations at
-  degrees two, three, four):
-  the evaluations of `R₂₀`, `R₃₁` and `R₄₂, R₄₃`; `reduced_rows` (`RankMixed.ReducedRows`) follows.
+* `row20_identity`, `row31_reduced` (M245) and `row4_reduced` (X190) evaluate `R₂₀`, `R₃₁` and
+  `R₄₂, R₄₃`. They imply `reduced_rows` (`RankMixed.ReducedRows`).
 * `formal_moving_arc` (open): `RankMixed.FormalMovingArc`, X157's projection, surface and curve steps for
   real power series at one center; `moving_arc_algebra` follows (`RankMixedFormal`, no analyticity).
 The two exact computations are checked on free jets by `lean-pressure/gen/rank_mixed_rows.py --check`
@@ -67,11 +67,14 @@ theorem row20_identity : Row20Identity := row20_identity_proof
 and its derivative. Used in `reducedRows_of`. -/
 theorem row31_reduced : Row31Reduced := row31_reduced_proof
 
-/-- `R₄₂`, `R₄₃` after `R₂₀ = R₃₀ = 0` (degree four). Open: the evaluation of `QS.RankOne.Data.row 4 2`,
-`row 4 3`, through the sources and the shape of degree four. Same route at `n = 4` (staged); `Df₂, Df₃` are
-replaced through `R₂₀ = R₃₀ = 0` (pivots `2w`, `3w`); `f₃` cancels and `f₄` does not occur. Used in
-`reducedRows_of`. -/
-theorem row4_reduced : Row4Reduced := sorry
+/-- The last two columns of the fourth-degree row after `R₂₀ = R₃₀ = 0`.
+`Four.On.df` and `Four.On.dg` prescribe the derivatives at pivots `2w` and `3w`.
+Each triangular solve is represented on the open set, so the prescriptions apply
+before differentiation. The value of `f₃` cancels and `f₄` does not occur. -/
+theorem row4_reduced : Row4Reduced := by
+  intro d J hL he reg ric h20 h30 l hl
+  have H : Four.On d J := ⟨reg, ric, hL, he, h20, h30⟩
+  exact ⟨Four.eqR42 H ⟨l, hl⟩, Four.eqR43 H ⟨l, hl⟩⟩
 
 /-- The reduced rows from the three evaluations: `R₂₀ = 0` and the pivot `2w ≠ 0` give `Df₂ = fd₂`. -/
 theorem reducedRows_of (r20 : Row20Identity) (r31 : Row31Reduced) (r4 : Row4Reduced) : ReducedRows := by
