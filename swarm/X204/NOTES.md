@@ -1,0 +1,3 @@
+STATUS 22:11 | now: V jet comparison and constant curvature | since last: read brief, sources and reviews, built RankTransverseInvariant and RankRowsJet3 | next: solve V free coefficients on open intervals and test shorter constant-curvature elimination
+
+X204 works on the two named steps of statement 13 in lean-pressure. Use M225's coefficient identities, M245's product rules, X190's idea of reducing modulo K*r=1 at each solve. V requires the solved z column, with X=-s, T=τ-I+r and DX=X²+2rT-r². Preserve all six rows. X190's generator can be inspected via git show X190:swarm/X190/emit.py. Python runs through the main checkout's swarm/sw run X204 from this worktree.
