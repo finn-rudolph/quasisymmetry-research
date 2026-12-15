@@ -18,6 +18,7 @@ case ${3:-audit} in
            case "$1:${2:0:7}" in
              X241:98c73e7) job=X241/third ;;
              X241:e373088) job=X241/waves ;;
+             X241:951d220) job=X241/even ;;
            esac ;;
   *) exit 2 ;;
 esac

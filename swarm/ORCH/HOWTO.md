@@ -397,6 +397,7 @@ sources and pinned dependencies. Let Lake check freshness.
 | X227 | be732a7 | none | ORCH/targetsX227 |
 | X241 | 98c73e7 | none | X241/third |
 | X241 | e373088 | none | X241/waves |
+| X241 | 951d220 | none | X241/even |
 
 For a completed proof lane requiring a referee,
 keep the lane's slot, mark it REVIEWING and run from the main checkout

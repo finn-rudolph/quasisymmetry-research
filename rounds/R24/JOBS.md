@@ -232,3 +232,4 @@ report).
 | 12-15 14:21 | ORCH/targetsX227 | SUB | 33138840 | be732a7, targeted cached pressure build, 8 cores and 64 GiB, 04:00:00 on mit_preemptable. |
 | 12-15 14:21 | ORCH/targetsX219 | SUB | 33138849 | 7013569, targeted cached pressure build, 2 cores and 128 GiB, 06:00:00 on mit_preemptable. |
 | 12-15 14:21 | ORCH/targetsX225 | SUB | 33138882 | 5483043, targeted cached pressure build, 2 cores and 32 GiB, 05:00:00 on mit_preemptable. |
+| 12-15 14:23 | X241/even | REQ | - | One further N kernel test on X241 951d220, intermediate spin case at order 2/3, two cores, 100 GiB, 90 minutes. See swarm/X241/cluster/README.md. (swarm/X241/cluster/README.md) |
