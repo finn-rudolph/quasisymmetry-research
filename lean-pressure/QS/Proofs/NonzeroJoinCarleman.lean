@@ -5,6 +5,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Order.Filter.Basic
 public import Mathlib.Topology.Defs.Filter
+import QS.Proofs.JoinCarlemanContinuation
 
 /-! The unique continuation step of S6 lines 577–614 (Q5 §5c.2–3) for companion 33
 (`statements/NonzeroPairingJoin.md`), as a statement about a normalized system alone.
@@ -29,13 +30,11 @@ open scoped ContDiff
 ACCEPTED there). If `U` vanishes on one side `r < r(x₀)` or `r > r(x₀)` near `x₀`, it vanishes
 near `x₀`.
 
-OPEN (not formalized). The proof in S6: write `u = ⟪U, ∇H⟫`, `Z₁ = BU`; the system gives
-`|Δu| ≤ C(|j¹U| + |j¹Z₁|)` (divergence of the second equation, `B³U` from its derivative) and,
-with `U = (u / |∇H^⊥|) N + z L` for the binormal `L ∝ B × ∇H`, `|L(j¹z)| ≤ C(|j²u| + |j¹U| + |j¹Z₁|)`.
-With the weight `φ = -r + b r² - ε|x - x₀|²` on a small ball, the Carleman estimate for `Δ`
-(`√(b/t) X_t(a) ≲ ‖Δa‖_*`), the transport estimate along `L` (`t‖a‖_* ≲ ‖La‖_*`) and the magnetic
-estimate `‖Ba‖_*² ≲ ‖a‖_*‖B²a‖_* + t‖a‖_*²` (uses `div B = 0` and `Br = 0`) are absorbed after a
-cutoff for `b` large and then `t → ∞`. -/
+The proof uses `JoinCarleman.System.continuation` with G = ∇H. The trace identity
+for B × G gives a transport bound on all components of U. The three weighted
+estimates are combined as divergence inequalities before applying a common
+cutoff. The general result needs tangency Br = 0 only at x₀, and the guard
+already implies B(x₀) ≠ 0. -/
 theorem carleman_unique_continuation {W : Set E3} (hW : IsOpen W) {B U : E3 → E3}
     {H r : E3 → ℝ} {ℓ₀ ℓ₁ : E3 → E3 →L[ℝ] ℝ} {M₀ M₁ : E3 → E3 →L[ℝ] E3}
     (hB : ContDiffOn ℝ ∞ B W) (hBne : ∀ x ∈ W, B x ≠ 0)
@@ -51,7 +50,15 @@ theorem carleman_unique_continuation {W : Set E3} (hW : IsOpen W) {B U : E3 → 
         M₁ x (fderiv ℝ U x (B x)) + M₀ x (U x))
     {x₀ : E3} (hx₀ : x₀ ∈ W) (hT : fderiv ℝ H x₀ (cross (gradient r x₀) (B x₀)) ≠ 0)
     (hside : (∀ᶠ x in 𝓝 x₀, r x < r x₀ → U x = 0) ∨ (∀ᶠ x in 𝓝 x₀, r x₀ < r x → U x = 0)) :
-    ∀ᶠ x in 𝓝 x₀, U x = 0 := sorry
+    ∀ᶠ x in 𝓝 x₀, U x = 0 := by
+  clear hBne
+  let S : JoinCarleman.System W B U (gradient H) :=
+    ⟨ℓ₀, ℓ₁, M₀, M₁, hW, hB, hU, contDiffOn_gradient hH hW, hℓ₀, hℓ₁, hM₀, hM₁,
+      hperp, hdiv, hsecond⟩
+  apply S.continuation hx₀ hdivB hr (hBr x₀ hx₀) _ hside
+  rw [fderiv_eq_inner_gradient, ← inner_cross_eq]
+  rw [fderiv_eq_inner_gradient, real_inner_comm] at hT
+  exact hT
 
 end NonzeroJoin
 
