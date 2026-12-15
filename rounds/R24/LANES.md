@@ -1,4 +1,4 @@
-Last updated 2026-12-14 21:14 by the orchestrator
+Last updated 2026-12-14 21:15 by the orchestrator
 
 # Round 24: lanes
 
@@ -41,7 +41,19 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The four unstarted proof briefs moved from M258–M261 to X187–X190.
 
-Next free IDs: M262 (Claude, on hold), X200 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X200 reserved for [places of moving pressure data in 21](../../swarm/X200/BRIEF.md), Astra xhigh.
+
+X201 reserved for [the formal moving arc of 14](../../swarm/X201/BRIEF.md), Astra xhigh, after X190.
+
+X202 reserved for [physical rows of 12](../../swarm/X202/BRIEF.md), Astra xhigh, after X195.
+
+X203 reserved for [the gauged disk of 12](../../swarm/X203/BRIEF.md), Astra xhigh, after X202.
+
+X204 reserved for [transverse invariants of 13](../../swarm/X204/BRIEF.md), Astra xhigh.
+
+X205 reserved for [the binormal slice of 15](../../swarm/X205/BRIEF.md), Astra xhigh, after X190.
+
+Next free IDs: M262 (Claude, on hold), X206 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
