@@ -1,0 +1,3 @@
+STATUS 13:06 | now: second jets of Q,C | since last: read X211 and X151 J, X152 I, extracted packed rows | next: common real residual and slow pivots
+
+Worktree X244, pressure only. No GAP seen. NoEarly supplies neither a uniform r nor a choice of t. Compare normalized real-coefficient equations at each end and its conjugate with t² = g, P = 2 − L. For Slow, the signature and mode absences alone supply no local rate. The Q,C,M leading and first rows look sufficient after bounding Y/k. Use k⁻¹, x = −in − itX/k − iL₂/(nk²), p = in(R−1) − itV/k − iT₂/(nk²), Y/k = t + t²U/(nk) + tM₂/(n²k²). Scratch algebra only guides the kernel comparisons.
