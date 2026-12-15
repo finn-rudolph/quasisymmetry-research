@@ -4,6 +4,7 @@ public import QS.Lib.IndependentClockExclusionSteepEnd
 public import QS.Lib.IndependentClockExclusionJointEnd
 public import QS.Lib.IndependentClockExclusionMixedResult
 public import QS.Lib.IndependentClockExclusionReality
+public import QS.Lib.IndependentClockExclusionSecond
 public import QS.Lib.IndependentClockExclusionMiddle
 public import QS.Lib.IndependentClockExclusionLine
 
@@ -32,7 +33,9 @@ theorem linear_jet {i : Bool} (h : u.Line (.bounded i)) (ha : u.present 1 1)
 /-- X165 second §1. Only Riccati,Q,C and then [z²] of nz⁴M are
 needed for this test, including at the mixed slope. -/
 theorem second_jet {i : LinearSpin} (h : u.Line i) (ha : ¬u.present 1 1)
-    (hi : i.stable) : ∃ z, Higher u.o (u.test z 0 0 0 4) 0 := sorry
+    (hi : i.stable) : ∃ z, Higher u.o (u.test z 0 0 0 4) 0 := by
+  obtain ⟨t⟩ := h.frame
+  exact t.second h ha hi
 
 theorem Line.impossible {i : LinearSpin} (h : u.Line i) : False := by
   by_cases ha : u.present 1 1
