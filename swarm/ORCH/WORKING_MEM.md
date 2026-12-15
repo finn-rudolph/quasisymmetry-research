@@ -398,7 +398,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X188 started 2026-12-14 19:55 EST. Astra xhigh, 8-11, 4 GB, 5 h, worktree. the local chart near a definite axis. Construct a smooth local Boozer chart for 17.
 
-- X198 (19) is reserved. Upcoming work is all Astra xhigh.
+- Upcoming work is all Astra xhigh.
 
 - X191 finished proof of 18 at 9a5a6ec with M254's saved progress.
   Combined at d81810b, passed job 33120000, merged 88e91a2. All six kernels accepted 18 in job 33121522.
@@ -419,7 +419,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - X192 37 proved at 02e93df. M255's report superseded. No new open
   lemma, no GAP. See continuation.md for the direct estimate.
   X187, X194 and X192 combined at f6f0162, passed job 33121699, merged 918fbdb.
-  Replay 32, 36 and 37 together.
+  Replay 32, 36 and 37 together in 33122601.
 
 - X196 started 2026-12-14 20:59 EST. Astra xhigh, 6-7, 4 GB, 5 h, worktree. rotation when the primitive Hessian vanishes. Prove 39 allowing arbitrary quartic and higher terms.
 
