@@ -1,7 +1,7 @@
 module
 
 public import QS.Proofs.AlgFastBranchFourth
-public import QS.Proofs.AlgFastBranchMSpecial
+public import QS.Proofs.AlgFastBranchQuotient
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
@@ -250,24 +250,21 @@ theorem axis_stable {A : Type} [CommRing A] [Algebra ℂ A] (f : u.Regular)
     map_pow,hx,hc,hl]
   ring
 
--- Compare the vanishing ideal and the kernel of its quotient in the signed chart.
-set_option maxHeartbeats 900000 in
 /-- The rate of the third row survives in the quotient by (x,c,ℓ).
 The quotient need not be reduced. -/
 theorem third_row (f : u.Regular) : Third f := by
-  let I := Ideal.span ({u.x₀,u.c₀,u.ℓ} : Set u.horizon)
-  let π := Ideal.Quotient.mkₐ (A := u.horizon) ℂ I
-  have hx : π u.x₀ = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (by simp))
-  have hc : π u.c₀ = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (by simp))
-  have hl : π u.ℓ = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (by simp))
-  have hs (z : u.horizon) (hz : π z = 0) : π (f.δ z) = 0 := by
-    obtain ⟨a,b,c,rfl⟩ := axis_ideal (u := u) (z := z) (Ideal.Quotient.eq_zero_iff_mem.mp hz)
-    exact axis_stable f π hx hc hl a b c
   apply OnAxis.divide 3 (by decide)
   apply axis_ideal
-  exact Ideal.Quotient.eq_zero_iff_mem.mp (by
-    push_cast
-    exact axis_pressure f π hx hc hl hs)
+  apply by_quotient (A := u.horizon)
+  intro B _ _ π hπ
+  have hx : π u.x₀ = 0 := (hπ _).mpr (Ideal.subset_span (by simp))
+  have hc : π u.c₀ = 0 := (hπ _).mpr (Ideal.subset_span (by simp))
+  have hl : π u.ℓ = 0 := (hπ _).mpr (Ideal.subset_span (by simp))
+  rw [Nat.cast_ofNat]
+  apply axis_pressure f π hx hc hl
+  intro z hz
+  obtain ⟨a,b,c,rfl⟩ := axis_ideal (u := u) (z := z) ((hπ z).mp hz)
+  exact axis_stable f π hx hc hl a b c
 
 /-- At the middle point the rate of the pressure polynomial is 6. -/
 theorem middle_row {e : Equilibrium f χ} {hs : OnSurface (polar h)}

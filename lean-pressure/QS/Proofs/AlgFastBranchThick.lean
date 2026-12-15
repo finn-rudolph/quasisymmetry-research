@@ -1,6 +1,7 @@
 module
 
 public import QS.Proofs.AlgFastBranchLiftRank
+public import QS.Proofs.AlgFastBranchQuotient
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
@@ -18,17 +19,13 @@ variable {w : Polar} {u : Signed w} {P : Ideal u.horizon} {f : u.Regular}
 
 namespace Normal
 
-abbrev fiber {A : Type} [CommRing A] (I : Ideal A) := A ⧸ I
-
 def thick (u : Signed w) (P : Ideal u.horizon) :=
   P^2 ⊔ Ideal.span {u.c₀,u.ℓ}
 
-def proj (u : Signed w) (P : Ideal u.horizon) := Ideal.Quotient.mkₐ (A := u.horizon) ℂ (thick u P)
-
-theorem kill_c : proj u P u.c₀ = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr
+theorem kill_c : u.c₀ ∈ thick u P :=
   ((show Ideal.span {u.c₀,u.ℓ} ≤ thick u P from le_sup_right) (Ideal.subset_span (by simp)))
 
-theorem kill_l : proj u P u.ℓ = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr
+theorem kill_l : u.ℓ ∈ thick u P :=
   ((show Ideal.span {u.c₀,u.ℓ} ≤ thick u P from le_sup_right) (Ideal.subset_span (by simp)))
 
 theorem stable (g : Section f.δ P) (z : u.horizon) (hz : z ∈ thick u P) :
@@ -52,21 +49,7 @@ theorem stable (g : Section f.δ P) (z : u.horizon) (hz : z ∈ thick u P) :
   exact add_mem (add_mem (I.mul_mem_left _ (I.mul_mem_left _ hc)) (I.mul_mem_right _ hc))
     (add_mem (I.mul_mem_left _ (I.mul_mem_left _ hℓ)) (I.mul_mem_right _ hℓ))
 
-def induced (g : Section f.δ P) :
-    Derivation ℂ (fiber (A := u.horizon) (thick u P)) (fiber (A := u.horizon) (thick u P)) :=
-  let π := proj u P
-  Derivation.mk' (((thick u P).restrictScalars ℂ).liftQ (π.toLinearMap.comp f.δ.toLinearMap)
-    (fun x hx => Ideal.Quotient.eq_zero_iff_mem.mpr (stable g x hx))) (by
-      intro x y
-      obtain ⟨a,rfl⟩ := Ideal.Quotient.mkₐ_surjective (A := u.horizon) ℂ (thick u P) x
-      obtain ⟨b,rfl⟩ := Ideal.Quotient.mkₐ_surjective (A := u.horizon) ℂ (thick u P) y
-      rw [← map_mul]
-      change π (f.δ (a*b)) = π a * π (f.δ b) + π b * π (f.δ a)
-      rw [f.δ.leibniz,smul_eq_mul,smul_eq_mul,map_add,map_mul,map_mul])
-
-theorem pair {a b : u.horizon} (ha : a ∈ P) (hb : b ∈ P) : proj u P a * proj u P b = 0 := by
-  rw [← map_mul]
-  apply Ideal.Quotient.eq_zero_iff_mem.mpr
+theorem pair {a b : u.horizon} (ha : a ∈ P) (hb : b ∈ P) : a*b ∈ thick u P := by
   exact (show P^2 ≤ thick u P from le_sup_left) (by rw [pow_two]; exact Ideal.mul_mem_mul ha hb)
 
 theorem origin {R : Type} [CommRing R] [Algebra ℂ R] (π : u.horizon →ₐ[ℂ] R)
@@ -90,14 +73,14 @@ theorem pole_products (d : ℕ → ℂ) {W : u.horizon} (h : w.W d = W.val) :
   apply mul_right_cancel₀ hc
   linear_combination (u.y₀*(1-u.t₀^2))*he + W*u.norm₀
 
-theorem absorb {A : Type} [CommRing A] [Algebra ℂ A] {χ : A →ₐ[ℂ] ℂ} {W z x : A}
-    (hw : χ W ≠ 0) (hz : χ z = 0) (hx : χ x = 0) {k : A} (he : W*z = x^2*k) :
+theorem absorb {χ : u.horizon →ₐ[ℂ] ℂ} {W z x : u.horizon}
+    (hw : χ W ≠ 0) (hz : χ z = 0) (hx : χ x = 0) {k : u.horizon} (he : W*z = x^2*k) :
     z ∈ (RingHom.ker χ)^2 := by
   let m := RingHom.ker χ
   have h₁ : W*z ∈ m^2 := by rw [he]; exact (m^2).mul_mem_right _ (Ideal.pow_mem_pow (show x ∈ m from hx) 2)
-  let a := algebraMap ℂ A (χ W)⁻¹
+  let a := algebraMap ℂ u.horizon (χ W)⁻¹
   have h₂ : 1-a*W ∈ m := by
-    rw [RingHom.mem_ker,map_sub,map_one,map_mul,show χ a = (χ W)⁻¹ from χ.commutes _,
+    rw [RingHom.mem_ker,sub_image,map_one,map_mul,show χ a = (χ W)⁻¹ from χ.commutes _,
       inv_mul_cancel₀ hw,sub_self]
   have h₃ : (1-a*W)*z ∈ m^2 := by rw [pow_two]; exact Ideal.mul_mem_mul h₂ hz
   rw [show z = a*(W*z)+(1-a*W)*z by ring]
@@ -111,7 +94,7 @@ variable {d : PressureData} {J : Set ℝ} {s : ℝ} {h : Chart d J s}
   {χ : u.horizon →ₐ[ℂ] ℂ}
 
 -- The pole identity uses the full signed row in a quotient of the chart.
-set_option maxHeartbeats 800000 in
+set_option maxHeartbeats 350000 in
 theorem vanish (e : u.ExtraCurve P) (g : Section f.δ P)
     (ht : χ u.t₀ = 0) (hp : P ≤ RingHom.ker χ) : thick u P ≤ (RingHom.ker χ)^2 := by
   have hc : χ u.c₀ = 0 := hp g.c
@@ -133,15 +116,19 @@ theorem vanish (e : u.ExtraCurve P) (g : Section f.δ P)
     rw [hz] at h₁
     norm_num at h₁
   obtain ⟨z,l,hz,he⟩ := pole_products (u := u) _ (W := W) hw
+  have hc' : u.c₀ ∈ (RingHom.ker χ)^2 :=
+    absorb (u := u) (χ := χ) (W := W) (z := u.c₀) (x := u.x₀) (k := z) h₂ hc hx hz
+  have hl' : u.ℓ ∈ (RingHom.ker χ)^2 :=
+    absorb (u := u) (χ := χ) (W := W) (z := u.ℓ) (x := u.x₀) (k := l) h₂ hl hx he
   refine sup_le (Ideal.pow_right_mono hp 2) (Ideal.span_le.mpr ?_)
   intro a h
   simp only [Set.mem_insert_iff,Set.mem_singleton_iff] at h
   rcases h with rfl|rfl
-  · exact absorb (A := u.horizon) (χ := χ) (W := W) h₂ hc hx hz
-  exact absorb (A := u.horizon) (χ := χ) (W := W) h₂ hl hx he
+  · exact hc'
+  exact hl'
 
 -- Identify two algebra maps on the eight chart generators at the chosen point.
-set_option maxHeartbeats 900000 in
+set_option maxHeartbeats 350000 in
 theorem close (e : u.ExtraCurve P) (g : Section f.δ P)
     (ht : χ u.t₀ = 0) (hp : P ≤ RingHom.ker χ) (hne : u.t₀ ∉ P)
     (he : ∀ (R : Type) [CommRing R] [Algebra ℂ R] (π : u.horizon →ₐ[ℂ] R),
@@ -151,19 +138,22 @@ theorem close (e : u.ExtraCurve P) (g : Section f.δ P)
   let _ := u.finite
   let _ := Algebra.FiniteType.isNoetherianRing ℂ u.horizon
   have hc : u.c₀ ≠ 0 := fun hz => inv_ne_zero u.hp (congrArg Subtype.val hz)
-  apply normal_test (A := u.horizon) (P := P) g.prime (RingHom.ker_isPrime χ).ne_top hp ht hne g.c hc
+  apply normal_test (A := u.horizon) (P := P) (m := RingHom.ker χ) (t := u.t₀) (c := u.c₀)
+    g.prime (RingHom.ker_isPrime χ).ne_top hp ht hne g.c hc
   let I := Ideal.span {u.t₀} ⊔ (RingHom.ker χ)^2
-  let π := Ideal.Quotient.mkₐ (A := u.horizon) ℂ I
+  intro z hz
+  apply by_quotient (A := u.horizon)
+  intro R _ _ π hπ
   have hi : thick u P ≤ I := (vanish e g ht hp).trans le_sup_right
-  have ht' : π u.t₀ = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr
+  have ht' : π u.t₀ = 0 := (hπ _).mpr
     ((show Ideal.span {u.t₀} ≤ I from le_sup_left) (Ideal.subset_span (by simp)))
-  have hi' : thick u P ≤ RingHom.ker π := fun _ hz => Ideal.Quotient.eq_zero_iff_mem.mpr (hi hz)
+  have hi' : thick u P ≤ RingHom.ker π := fun _ hm => (hπ _).mpr (hi hm)
   obtain ⟨hx,hy,ha,hb,hs⟩ := he _ π hi' ht'
   obtain ⟨ha',hb',hs'⟩ := origin π ht' ha hb hs
   obtain ⟨h₁,h₂,h₃⟩ := origin χ ht (hp e.a) (hp e.b) (hp e.s)
-  have hc' : π u.c₀ = 0 := hi' (Ideal.Quotient.eq_zero_iff_mem.mp (kill_c (P:=P) (u:=u)))
-  have hl' : π u.ℓ = 0 := hi' (Ideal.Quotient.eq_zero_iff_mem.mp (kill_l (P:=P) (u:=u)))
-  let ψ : u.horizon →ₐ[ℂ] (fiber (A := u.horizon) I) := (Algebra.ofId ℂ _).comp χ
+  have hc' : π u.c₀ = 0 := hi' kill_c
+  have hl' : π u.ℓ = 0 := hi' kill_l
+  let ψ : u.horizon →ₐ[ℂ] R := (Algebra.ofId ℂ _).comp χ
   have same : ∀ z, π z = ψ z := by
     refine u.induct₀ (fun z => π z = ψ z) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
     · intro x y hx hy; rw [map_add,map_add,hx,hy]
@@ -172,9 +162,6 @@ theorem close (e : u.ExtraCurve P) (g : Section f.δ P)
     all_goals simp only [ψ,AlgHom.comp_apply,hx,ht',ha',hb',hs',hy,hc',hl',
       show χ u.x₀ = 0 from hp e.x,ht,h₁,h₂,h₃,show χ u.y₀ = 0 from hp e.y,
       show χ u.c₀ = 0 from hp g.c, show χ u.ℓ = 0 from hp g.ell,map_ofNat,map_zero,map_neg]
-  intro z hz
-  apply Ideal.Quotient.eq_zero_iff_mem.mp
-  change π z = 0
   rw [same,show ψ z = algebraMap ℂ _ (χ z) from rfl,show χ z = 0 from hz,map_zero]
 
 end Chart

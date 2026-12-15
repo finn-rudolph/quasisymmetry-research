@@ -2,6 +2,7 @@ module
 
 public import QS.Proofs.AlgFastBranchTilt
 public import QS.Proofs.AlgFastBranchExtra
+public import QS.Proofs.AlgFastBranchCrossing
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
@@ -127,9 +128,154 @@ theorem constant_match (g : u.Star χ) (hx : p.slots.x = 0)
 
 end Path
 
-/-- The x=1 test on H1 in the tilt chart, X153 L. -/
-theorem TiltCurve.exclude {P : Ideal u.horizon} (t : u.TiltCurve P)
-    (g : Section f.δ P) (hx : ∀ z, u.x₀-algebraMap ℂ _ z ∉ P) : False := sorry
+open Polynomial
+
+namespace TiltCurve
+
+/-- The extra factor 1+a absorbs the denominator 4+x. -/
+theorem finite_tilt {V : ValuationSubring K} (hc : ∀ c : ℂ, algebraMap ℂ K c ∈ V)
+    {x b : K} (h : (4+x)*b = 4) (hz : (x-1)^2*b ∈ V) : x ∈ V ∧ b ∈ V := by
+  have he : (x-1)^2*b = 4*(x-6)+25*b := by linear_combination (x-6)*h
+  rw [he] at hz
+  rcases V.mem_or_inv_mem (4+x) with h'|h'
+  · have hx : x ∈ V := by simpa using sub_mem h' (ofNat_mem V 4)
+    refine ⟨hx,divideScalar hc 25 (by decide) ?_⟩
+    rw [Nat.cast_ofNat]
+    simpa only [add_sub_cancel_left] using sub_mem hz (mul_mem (ofNat_mem V 4) (sub_mem hx (ofNat_mem V 6)))
+  have hn : 4+x ≠ 0 := by
+    let _ := charZero_of_injective_algebraMap (algebraMap ℂ K).injective
+    intro hn
+    rw [hn] at h
+    norm_num at h
+  have hb : b ∈ V := by
+    have he : b = (4+x)⁻¹*4 := by
+      calc
+        b = (4+x)⁻¹*((4+x)*b) := (inv_mul_cancel_left₀ hn b).symm
+        _ = _ := by rw [h]
+    rw [he]
+    exact mul_mem h' (ofNat_mem V _)
+  refine ⟨?_,hb⟩
+  have hv : x-6 ∈ V := by
+    apply divideScalar hc 4 (by decide)
+    rw [Nat.cast_ofNat]
+    simpa only [add_sub_cancel_right] using sub_mem hz (mul_mem (ofNat_mem V 25) hb)
+  simpa using add_mem hv (ofNat_mem V 6)
+
+variable {P : Ideal u.horizon}
+
+/-- Specialize the tilted family at the ordinary point x=1. -/
+theorem specialize (e : u.TiltCurve P) (g : Section f.δ P)
+    (hx : ∀ z, u.x₀-algebraMap ℂ _ z ∉ P) :
+    ∃ χ : u.horizon →ₐ[ℂ] ℂ, χ u.x₀ = 1 ∧ P ≤ RingHom.ker χ := by
+  obtain ⟨K,hK,hA,v,hv⟩ := Generic.exists_of_prime (A := u.horizon) (D := f.δ) (P := P)
+    g.prime g.stable
+  have h₀ := moving (σ := v.σ) (z := u.x₀) (fun z => (hv _).not.mpr (hx z))
+  have ht := (hv _).mpr e.t
+  have ha := (hv _).mpr e.a
+  have hb := (hv _).mpr e.b
+  have hs := (hv _).mpr e.s
+  simp only [sub_image,map_add,map_mul,map_pow,map_one,map_ofNat,sub_eq_zero,
+    add_eq_zero_iff_eq_neg] at ht ha hb hs
+  have h₁ : (4+v.σ u.x₀)*(1+v.σ u.a₀) = 4 := by linear_combination ha
+  have hz : Transcendental ℂ (v.σ ((u.x₀-1)^2*(1+u.a₀))) := by
+    rw [map_mul,map_pow,sub_image,map_add,map_one]
+    intro h
+    obtain ⟨c,hc⟩ := complex_of_algebraic h
+    apply h₀
+    let p : ℂ[X] := Polynomial.C 4*Polynomial.X^2-Polynomial.C (8+c)*Polynomial.X+
+      Polynomial.C (4-4*c)
+    refine ⟨p,?_,?_⟩
+    · intro hp
+      have eq := congrArg (fun q : ℂ[X] => q.coeff 2) hp
+      norm_num [p,Polynomial.coeff_C_mul,Polynomial.coeff_X_pow,Polynomial.coeff_X,
+        Polynomial.coeff_C] at eq
+    · simp only [p,map_sub,map_mul,map_pow,map_add,map_one,map_ofNat,Polynomial.aeval_X,
+        Polynomial.aeval_C]
+      linear_combination -(4+v.σ u.x₀)*hc-(v.σ u.x₀-1)^2*h₁
+  obtain ⟨χ,hx',hχ⟩ := specializeAt v.σ _ hz (by
+    intro V hc h
+    rw [map_mul,map_pow,sub_image,map_add,map_one] at h
+    obtain ⟨hx,hb'⟩ := finite_tilt hc h₁ h
+    have ha' : v.σ u.a₀ ∈ V := by simpa using sub_mem hb' (one_mem V)
+    have hb'' : v.σ u.b₀ ∈ V := by rw [hb]; exact add_mem (ofNat_mem V _) ha'
+    refine ⟨hx,by rw [ht]; exact one_mem V,ha',hb'',?_,?_,?_,?_⟩
+    · have hm : v.σ u.s₀+2*v.σ u.b₀ ∈ V := by
+        apply divideScalar hc 16 (by decide)
+        rw [Nat.cast_ofNat,show (16:K) = 4^2 by norm_num,← h₁,mul_pow,mul_right_comm,hs]
+        exact mul_mem (neg_mem (mul_mem (mul_mem (ofNat_mem _ _) hx)
+          (add_mem hx (ofNat_mem _ _)))) (pow_mem hb' _)
+      simpa using sub_mem hm (mul_mem (ofNat_mem V 2) hb'')
+    · rw [(hv _).mpr e.y]; exact zero_mem _
+    · rw [(hv _).mpr g.c]; exact zero_mem _
+    · rw [(hv _).mpr g.ell]; exact zero_mem _)
+  have hp : P ≤ RingHom.ker χ := fun x hx => hχ x ((hv x).mpr hx)
+  have h₂ : χ ((4+u.x₀)*u.a₀+u.x₀) = 0 := hp e.a
+  simp only [sub_image,map_mul,map_pow,map_add,map_one,map_ofNat] at hx' h₂
+  refine ⟨χ,sub_eq_zero.mp (eq_zero_of_pow_eq_zero ((mul_eq_zero.mp hx').resolve_right ?_)),hp⟩
+  intro h
+  have hn : (4:ℂ) = 0 := by linear_combination (4+χ u.x₀)*h-h₂
+  norm_num at hn
+
+/-- At x=1 the zero normal section has only ℓ free. -/
+def normals (u : Signed w) : Ideal u.horizon :=
+  Ideal.span {u.c₀,u.y₀,u.t₀-1,5*u.a₀+1,5*u.b₀-9,25*u.s₀+102}
+
+/-- Quadratic normal test for H1 at u=1 of X153 L, in signed coordinates. -/
+theorem quadratic (f : u.Regular) (χ : u.horizon →ₐ[ℂ] ℂ)
+    (hx : χ u.x₀ = 1) (ht : χ u.t₀ = 1) (ha : χ u.a₀ = -1/5)
+    (hb : χ u.b₀ = 9/5) (hs : χ u.s₀ = -102/25)
+    (hy : χ u.y₀ = 0) (hc : χ u.c₀ = 0) (hl : χ u.ℓ = 0) :
+    let X := Ideal.span {u.x₀-1}
+    let J := normals u
+    let C := Ideal.span {u.c₀}
+    let Y := Ideal.span {u.y₀}
+    let m := RingHom.ker χ
+    J ≤ X ⊔ ((C ⊔ Y) ⊔ m*J) ∧ Y*Y ≤ X ⊔ (J*C ⊔ m*(J*J)) := sorry
+
+theorem square (u : Signed w) (χ : u.horizon →ₐ[ℂ] ℂ) (hl : χ u.ℓ = 0) :
+    Ideal.span {u.c₀} * Ideal.span {u.c₀} ≤ RingHom.ker χ * (normals u * normals u) := by
+  have ht : 1-u.t₀^2 ∈ normals u := by
+    rw [show 1-u.t₀^2 = (-(1+u.t₀))*(u.t₀-1) by ring]
+    exact (normals u).mul_mem_left _ (Ideal.subset_span (by simp))
+  rw [Ideal.span_singleton_mul_span_singleton,Ideal.span_singleton_le_iff_mem,← sq,u.norm₀]
+  exact Ideal.mul_mem_mul (show u.ℓ ∈ RingHom.ker χ from hl)
+    (Ideal.mul_mem_mul (show u.y₀ ∈ normals u from Ideal.subset_span (by simp)) ht)
+
+theorem obstruct (f : u.Regular) (χ : u.horizon →ₐ[ℂ] ℂ)
+    (hx : χ u.x₀ = 1) (ht : χ u.t₀ = 1) (ha : χ u.a₀ = -1/5)
+    (hb : χ u.b₀ = 9/5) (hs : χ u.s₀ = -102/25)
+    (hy : χ u.y₀ = 0) (hc : χ u.c₀ = 0) (hl : χ u.ℓ = 0) : False := by
+  let _ := u.finite
+  let _ := Algebra.FiniteType.isNoetherianRing ℂ u.horizon
+  obtain ⟨lin,quad⟩ := quadratic f χ hx ht ha hb hs hy hc hl
+  have hn := cubic_normal
+    (show Ideal.span {u.c₀} ≤ normals u from Ideal.span_singleton_le_iff_mem.mpr
+      (Ideal.subset_span (by simp)))
+    (show Ideal.span {u.y₀} ≤ normals u from Ideal.span_singleton_le_iff_mem.mpr
+      (Ideal.subset_span (by simp))) lin (square u χ hl) quad
+  have hd : χ (f.δ (u.x₀-1)) ≠ 0 := by
+    rw [sub_diff,f.δ.map_one_eq_zero,sub_zero,f.dx]
+    simp only [xRate,rate₀,sub_image,map_add,map_mul,map_pow,hx,ht,ha,hb,hc,hl]
+    norm_num
+  have hne : u.c₀ ≠ 0 := fun he => inv_ne_zero u.hp (congrArg Subtype.val he)
+  exact transverse_normal (A := u.horizon) (X := u.x₀-1) (J := normals u) (n := 3) f.δ χ
+    (by rw [sub_image,map_one,hx,sub_self]) hd f.dc hne
+    (show u.c₀ ∈ normals u from Ideal.subset_span (by simp)) hn
+
+theorem exclude (t : u.TiltCurve P) (g : Section f.δ P)
+    (hx : ∀ z, u.x₀-algebraMap ℂ _ z ∉ P) : False := by
+  obtain ⟨χ,hx',hp⟩ := t.specialize g hx
+  have ht : χ (u.t₀-1) = 0 := hp t.t
+  have ha : χ ((4+u.x₀)*u.a₀+u.x₀) = 0 := hp t.a
+  have hb : χ (u.b₀-(2+u.a₀)) = 0 := hp t.b
+  have hs : χ ((4+u.x₀)^2*(u.s₀+2*u.b₀)+4*u.x₀*(u.x₀+2)) = 0 := hp t.s
+  simp only [sub_image,map_mul,map_pow,map_add,map_one,map_ofNat,hx'] at ht ha hb hs
+  apply obstruct f χ hx' (sub_eq_zero.mp ht) _ _ _ (hp t.y) (hp g.c) (hp g.ell)
+  · linear_combination ha/5
+  · linear_combination ha/5 + hb
+  linear_combination hs/25 - 2*hb - 2*ha/5
+
+end TiltCurve
 
 end
 
