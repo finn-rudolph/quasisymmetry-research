@@ -1,4 +1,4 @@
-STATUS 22:53 | now: support point selection | since last: proved contracted R8 and critical arc theorem | next: extend pointwise estimates over lifted arcs
+STATUS 23:25 | now: Hessian estimates from Laplacian | since last: proved support selection from local barriers, including corners | next: derive local trace bound and connect to 39
 Worktree X196. Only lean-pressure/QS/Proofs/CoreZero*.lean and ZeroHessianRotation.lean.
 See BRIEF.md. Workstation deadline 02:00 EST. No source GAP seen.
 CoreZeroShell.near_of_shell uses 33 under positive pairing, order zero, and
@@ -95,3 +95,25 @@ local extremum of least positive order across the strip. IFT on preceding
 derivative gives unique root graph, containing every nearby extremum.
 Persistence by compact time interval gives graph over open subinterval.
 No Baire theorem. Remains wiring to 39.
+
+23:25. No INBOX. 42782d5 built 39 with local_layer replacing
+support_records in CoreZeroOpen. New proof of the X154/flat_record
+selection with corners and unrestricted speed. CoreZeroEnvelope through
+CoreZeroRealize. On small solids take the two positive radii b of
+±X, X=1/F−1/F₀. Write r for their sum, j=|mean parallel current J|
+on the face, d=max ‖DΨ‖/‖DX‖ there. The left derivative of b is the
+minimum ρ=‖DX‖/‖Ds‖ on that face. Every limit of earlier maximizers
+attains the minimum. This follows by testing in one fixed outward
+direction from earlier supports. Use the 06 secant estimate extended
+by density to see DJ parallel Ds there and bound the left growth of j
+by min ‖DJ‖/‖DX‖ on the minimizing subset times the growth of b.
+Maximize d/(b+r₀) on smaller surfaces to control d, then (j+Kd)²/r
+globally on both ends. A one-sided upper test of slope A for d in b
+implies A ≤ C(j+d) and size ≤ C(j+d+|A|) on all minimizing supports.
+This gives the desired derivative ratios there and persists strictly
+on all earlier supports close enough, so choose a nonzero speed leaf.
+No Baire, measurable selections or total variation. CoreZeroMinorant
+built with the touching quadratic test. At a minimizing support x,
+σD²Ψ ≥ d D²side + A Dside ⊗ Dside where |σ|=1, σa=|a|. It remains to
+derive the two scalar inequalities by the trace bound, using
+|tr D²Ψ| ≤ C(|J|+‖DΨ‖) + size/100 and |J| ≤ C size.
