@@ -5,7 +5,8 @@ public import QS.Lib.ParticularAlgFiber
 public import QS.Lib.ParticularAlgJoint
 public import QS.Lib.ParticularAlgBoundary
 public import QS.Proofs.ParticularAlgNorm
-public import QS.Lib.ParticularAlgSample
+public import QS.Lib.ParticularAlgFreeBound
+public import QS.Lib.ParticularAlgBound
 import Mathlib.Tactic.Ring
 
 /-! Proposition G and the signed endpoints in X158 §2.
@@ -90,25 +91,34 @@ together with (1) after clearing its denominator. -/
 theorem signed_limits (h : Chart d J s) (hv : PoleBound (residual d s))
     (w : Conic d s) : Signed.limit d s := sorry
 
-/-- Restrict Q₂, C and M to the isotropic direction where X/p=0.
-In the independent case take the bounded free X test first to force
-I²=H, b₁₁=0. Then X²/p=0 at this place and (2) gives the same
-specialization. No recurrence at k=0 is required. -/
-theorem signed_section (h : Chart d J s) (hv : PoleBound (residual d s))
+/-- The pole sizes from the signed leading equations in X153 G.
+In the dependent case only X/p → 0 is needed here.
+Comparison of logarithmic derivatives gives the growth bound. -/
+theorem signed_dependent (h : Chart d J s) (hv : PoleBound (residual d s))
+    {H : Germ} (w : ForcedAt d s H) {v : ValuationSubring Germ}
+    (hp : AtPole d s v) (hl : 1 < v.valuation (taylorAt d.pD s))
+    (ha : IsAlgebraic (Signed.extended (taylorAt d.k s) (taylorAt d.x s)) (taylorAt d.pD s)) :
+    Near v.valuation (taylorAt d.x s*(taylorAt d.pD s)⁻¹) 0 := sorry
+
+theorem signed_sizes (h : Chart d J s) (hv : PoleBound (residual d s))
     {H : Germ} (w : ForcedAt d s H) {v : ValuationSubring Germ}
     (hp : AtPole d s v) (hl : 1 < v.valuation (taylorAt d.pD s)) :
-    ∃ j, Sign j ∧ Near v.valuation (taylorAt d.x s*(taylorAt d.pD s)⁻¹) 0 ∧
-      Near v.valuation (taylorAt d.Yc s*(taylorAt d.pD s)⁻¹) (-j) ∧
-      ∃ (F : Type) (_ : Field F) (_ : CharZero F),
-        Nonempty (Signed.Sheet v (taylorAt d.k s) (taylorAt d.pD s) (taylorAt d.Yc s) j F) := sorry
+    Near v.valuation (taylorAt d.x s*(taylorAt d.pD s)⁻¹) 0 ∧
+      v.valuation (Joint.spin (taylorAt d.pD s) (taylorAt d.Yc s) * (taylorAt d.pD s)⁻¹) ≤ 1 := by
+  by_cases ha : IsAlgebraic (Signed.extended (taylorAt d.k s) (taylorAt d.x s)) (taylorAt d.pD s)
+  · have hx := signed_dependent h hv w hp hl ha
+    exact ⟨hx,Signed.dependent_bound w hp.toPole hl ha hx⟩
+  have hC := (lift_rows h.regular h.center h.particular h.rows).2
+  have hM := taylor_of_input_zero (Rows.auxRegular h.regular) h.center Rows.M_slots
+    (lift_spec h.regular h.center h.particular) (fun _ => Rows.reduced_M h.regular h.rows)
+  exact Signed.independent (c := constants d s) w hp.toPole ha hl
+    (Signed.at_cube hp ha) hC hM
 
 theorem signed_endpoint (h : Chart d J s) (hv : PoleBound (residual d s))
     (w : Conic d s) {v : ValuationSubring Germ} (hp : AtPole d s v) :
     ∃ H : Germ, RealConst H ∧ H ≠ 0 ∧
       taylorAt d.Gc s = H - (taylorAt d.k s)^2/4 ∧
-      (1 < v.valuation (taylorAt d.pD s) →
-        ∃ j e, Joint.Contact v (taylorAt d.k s) (taylorAt d.x s) (taylorAt d.pD s)
-          (taylorAt d.Yc s) j e) := by
+      v.valuation (taylorAt d.pD s) ≤ 1 := by
   have hg := Prescribed.hG w
   rw [Tilt.norm, ← taylor_Gc h.regular h.center] at hg
   have hh := Signed.norm_forced h (Prescribed.hk w).ne_zero (Prescribed.hs w) hg
@@ -116,9 +126,15 @@ theorem signed_endpoint (h : Chart d J s) (hv : PoleBound (residual d s))
   have he : taylorAt d.Gc s = Signed.offset d s - (taylorAt d.k s)^2/4 := by
     rw [Signed.offset,add_sub_cancel_right]
   refine ⟨_,hh,Signed.offset_ne h,he,?_⟩
-  intro hl
-  obtain ⟨j,hs,hx,ht,F,_,_,⟨q⟩⟩ := signed_section h hv (w.forced hh he h) hp hl
-  exact ⟨j,q.contact hp.toPole hs hl hx ht (Prescribed.hG w) (Prescribed.hg w)⟩
+  by_contra! hl
+  have hr := w.forced hh he h
+  obtain ⟨hx,hb⟩ := signed_sizes h hv hr hp hl
+  obtain ⟨j,hs,ht⟩ := Signed.sign_at_pole hp.toPole hl (Prescribed.hG w)
+  have hC := (lift_rows h.regular h.center h.particular h.rows).2
+  have hM := taylor_of_input_zero (Rows.auxRegular h.regular) h.center Rows.M_slots
+    (lift_spec h.regular h.center h.particular) (fun _ => Rows.reduced_M h.regular h.rows)
+  exact Signed.joint_false (c := constants d s) ⟨hp.toPole,hs,hl,hx,ht,hb⟩ hr
+    (Signed.offset_ne h) hC hM
 
 /-- The H2 boundary calculation in X153 G at a tilt pole with
 finite components, up to constancy of the polar coordinate. -/
@@ -142,13 +158,10 @@ theorem radial_of_norm (h : Chart d J s) (hv : PoleBound (residual d s))
   obtain ⟨v, hvp⟩ := Prescribed.fiber w
   obtain ⟨H, hh, hn, he, hc⟩ := signed_endpoint h hv w hvp
   have hr := w.forced hh he h
-  rcases lt_or_ge 1 (v.valuation (taylorAt d.pD s)) with hl | hl
-  · obtain ⟨j, e, hq⟩ := hc hl
-    exact hq.contradiction hr hn (lift_rows h.regular h.center h.particular h.rows).2
-  · have ha := hvp.branch.resolve_right (fun ht =>
-      (not_lt.mpr hl) (ht.symm ▸ one_lt_pow₀ hvp.large (by decide : (3:ℕ) ≠ 0)))
-    obtain ⟨j, F, hm⟩ := finite_endpoint h hr hn hvp.toPole ha hl
-    exact Forced.incompatible hr hvp.toPole hm
+  have ha := hvp.branch.resolve_right (fun ht =>
+    (not_lt.mpr hc) (ht.symm ▸ one_lt_pow₀ hvp.large (by decide : (3:ℕ) ≠ 0)))
+  obtain ⟨j, F, hm⟩ := finite_endpoint h hr hn hvp.toPole ha hc
+  exact Forced.incompatible hr hvp.toPole hm
 
 end
 

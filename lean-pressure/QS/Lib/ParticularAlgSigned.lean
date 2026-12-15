@@ -12,7 +12,7 @@ open Cert Symbols Symbols.Form
 
 noncomputable section
 
-variable {R : Type} [Field R] [CharZero R]
+variable {R : Type} [CommRing R]
 
 def points (Q T Y : R) : ℕ → R
   | 0 => Q
@@ -31,7 +31,6 @@ structure System (D : Derivation ℤ R R) (Q T Y : R) : Prop where
 
 variable {Q T Y : R} {D : Derivation ℤ R R}
 
-omit [CharZero R] in
 theorem System.step (h : System D Q T Y) {p r : CPoly} (hc : checkDeriv 0 0 comps p r = true)
     (he : eval (points Q T Y) p = 0) : eval (points Q T Y) r = 0 := by
   have hf : ∀ c ∈ comps,
@@ -55,7 +54,6 @@ theorem System.step (h : System D Q T Y) {p r : CPoly} (hc : checkDeriv 0 0 comp
     | l+3 => exact map_zero D
   rw [checkDeriv_sound _ _ _ _ _ hc _ D hf hz,he,map_zero,mul_zero,mul_zero,zero_mul,sub_zero]
 
-omit [CharZero R] in
 theorem System.initial (h : System D Q T Y) : eval (points Q T Y) r0 = 0 := by
   rw [r0,Form.sound m _ (by decide +kernel)]
   simp only [m,q,t,y,scale,Form.sq,value,points]
@@ -63,7 +61,9 @@ theorem System.initial (h : System D Q T Y) : eval (points Q T Y) r0 = 0 := by
   unfold cubic at he
   linear_combination he
 
-theorem System.boundary (h : System D Q T Y) (hy : Y ≠ 0) : T = 0 := by
+variable [Algebra ℂ R]
+
+theorem System.boundary (h : System D Q T Y) (hy : IsUnit Y) : T = 0 := by
   have h₀ := h.initial
   have h₁ := h.step c1 h₀
   have h₂ := h.step c2 h₁
@@ -75,20 +75,22 @@ theorem System.boundary (h : System D Q T Y) (hy : Y ≠ 0) : T = 0 := by
     h₀,h₁,h₂,h₃,h₄,h₅,mul_zero,zero_add,add_zero] at he
   rw [Form.sound (num _) _ (by decide +kernel),Form.sound (mul t y) _ (by decide +kernel)] at he
   simp only [value,points,t,y, Int.cast_neg,Int.cast_natCast] at he
-  have hf : (factor:R) ≠ 0 := Nat.cast_ne_zero.mpr (by decide +kernel)
-  exact (mul_eq_zero.mp ((mul_eq_zero.mp he).resolve_left (neg_ne_zero.mpr hf))).resolve_right hy
+  have hf : IsUnit (-(factor:R)) := by
+    have ht : IsUnit (factor:ℂ) := isUnit_iff_ne_zero.mpr (Nat.cast_ne_zero.mpr (by decide +kernel))
+    simpa only [map_natCast] using (ht.map (algebraMap ℂ R)).neg
+  exact hy.mul_right_cancel ((hf.mul_left_cancel (he.trans (mul_zero _).symm)).trans
+    (zero_mul _).symm)
 
-theorem System.classify (h : System D Q T Y) (hy : Y ≠ 0) :
-    Q = 0 ∨ Q = Y ∨ Q = -Y := by
+theorem System.product (h : System D Q T Y) (hy : IsUnit Y) :
+    Q*(Q-Y)*(Q+Y) = 0 := by
   have ht := h.boundary hy
   have he := h.second
   rw [ht,map_zero,mul_zero,zero_mul,add_zero] at he
-  have h₁ := (mul_eq_zero.mp he.symm).resolve_left two_ne_zero
-  rcases mul_eq_zero.mp h₁ with hq | hh
-  · exact Or.inl hq
-  rcases sq_eq_sq_iff_eq_or_eq_neg.mp (sub_eq_zero.mp hh).symm with hp | hp
-  · exact Or.inr (.inl hp)
-  · exact Or.inr (.inr hp)
+  have hu : IsUnit (2:R) := by
+    simpa only [map_ofNat] using (isUnit_iff_ne_zero.mpr (two_ne_zero : (2:ℂ) ≠ 0)).map
+      (algebraMap ℂ R)
+  apply hu.mul_left_cancel
+  linear_combination he
 
 end
 

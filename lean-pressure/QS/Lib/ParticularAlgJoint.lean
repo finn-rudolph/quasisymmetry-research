@@ -28,9 +28,17 @@ structure Contact (v : ValuationSubring Germ) (k x p T j e : Germ) : Prop where
 
 variable {v : ValuationSubring Germ} {k n x p T i b pp d f H j e : Germ}
 
-namespace Contact
+structure Branch (v : ValuationSubring Germ) (k x p T j : Germ) : Prop where
+  pole : Pole k x v
+  sign : Sign j
+  large : 1 < v.valuation p
+  small : Near v.valuation (x*p⁻¹) 0
+  polar : Near v.valuation (T*p⁻¹) (-j)
+  bound : v.valuation (spin p T*p⁻¹) ≤ 1
 
-variable (w : Contact v k x p T j e)
+namespace Branch
+
+variable (w : Branch v k x p T j)
 
 include w
 
@@ -52,7 +60,7 @@ theorem radial (r : Forced k n x p T i b pp d f H) : i^2 = H ∧ b = 0 := by
   have hy := (h.base (self_mem k)).pow 2
   have hu := (h.base (inv_mem (self_mem k))).pow 2
   have hg := h.base r.hG
-  have h₁ := ((((Near.num 4 _).mul hn).mul hu).mul w.rotation).mul h.inverse
+  have h₁ := ((((Near.num 4 _).mul hn).mul hu).mul (Near.refl w.bound)).mul h.inverse
   have h₂ := ((hd.sub (Near.num 3 _)).mul hy).mul w.small
   have h₃ := ((Near.num 4 _).mul ((hi.pow 2).sub hh)).add
     (((Near.num 12 _).mul hb).mul w.polar)
@@ -87,6 +95,23 @@ theorem radial (r : Forced k n x p T i b pp d f H) : i^2 = H ∧ b = 0 := by
   have h₉ : i^2-H = j*(3*b) := by linear_combination h₈/4
   obtain ⟨hl, hr'⟩ := w.sign.separate hr.real (by rw [map_mul, map_ofNat, r.rb.real]) h₉
   exact ⟨sub_eq_zero.mp hl, (mul_eq_zero.mp hr').resolve_left (by norm_num)⟩
+
+end Branch
+
+namespace Contact
+
+variable (w : Contact v k x p T j e)
+
+include w
+
+theorem branch : Branch v k x p T j :=
+  ⟨w.pole,w.sign,w.large,w.small,w.polar,w.rotation.le⟩
+
+theorem inverse : Near v.valuation p⁻¹ 0 := w.branch.inverse
+
+theorem pn : p ≠ 0 := w.branch.pn
+
+theorem radial (r : Forced k n x p T i b pp d f H) : i^2 = H ∧ b = 0 := w.branch.radial r
 
 theorem residue (r : Forced k n x p T i b pp d f H) :
     Near v.valuation (Flow.z k n p x d) (j*(e+1/4-d)*k^2) := by
