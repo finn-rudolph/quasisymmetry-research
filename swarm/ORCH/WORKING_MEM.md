@@ -344,7 +344,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M245 row20 and row32 of 14 proved at 546ccc3. No new open lemma.
   Combined at 5f1f5d9, checking in job 33113520.
-  M261 to connect row31 and row_jets to 14 and 15, attempt degree four.
+  M261 reserved to connect row31 and row_jets to 14 and 15 and attempt degree four.
+  Expect a cluster request on this part.
 
 - M246 review accepted at 507b667. One open lemma exists_local_disk in 17.
   Combined at fbba194, passed job 33110400, merged ea5be0f.
@@ -543,4 +544,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X187 (Astra), M261 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X187 (Astra), M262 (Claude), S7 (strategy agents), Q6 (checking agents).
