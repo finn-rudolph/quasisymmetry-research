@@ -3,6 +3,7 @@ module
 public import QS.Lib.ActiveClockFieldPilot
 public import QS.Lib.ActiveClockFieldRates
 public import QS.Lib.ActiveClockFieldAngular
+public import QS.Lib.ActiveClockFieldRadialEnd
 public import QS.Lib.ActiveClockFieldBoundedDisk
 
 /-! Projection steps in companion 24. -/
@@ -75,10 +76,6 @@ theorem fixed_mem (hr : d.RegularOn J) (hs : s ∈ J)
   · exact jet_const E d s 37 (by decide)
   · exact E.inv_mem (E.mul_mem (ofNat_mem E 24) (E.add_mem (pow_mem hp 2) (pow_mem hy 2)))
 
-/-- X152 rates, the angular rate is at most as singular as the radial rate. -/
-theorem radial_chart {x : ℕ → ℂ⸨X⸩} {o : ℂ⸨X⸩ → ℚ} {e : ℂ⸨X⸩}
-    (p : Scale x laurentD.intDeriv o e) (ha : e * x 40 = 1) : False := sorry
-
 /-- X152 rates. Only the nonzero norm locus needs the rate projection. -/
 theorem rate_projection (hr : d.RegularOn J) (hs : s ∈ J)
     (h : TaylorRowsThrough d s r) (he : PilotEquations d s)
@@ -91,10 +88,12 @@ theorem rate_projection (hr : d.RegularOn J) (hs : s ∈ J)
   have ht : Transcendental A (polarPoint d s 40) ∨ Transcendental A (polarPoint d s 41) :=
     or_iff_not_imp_left.mpr fun hnot => hf (not_not.mp hnot)
   obtain ⟨o, e, p⟩ := rate_pole ho (fixed_mem hr hs ha hm) ht
+  let := charZero_of_injective_algebraMap (algebraMap ℂ ℂ⸨X⸩).injective
   rcases p.chart with h₁ | ⟨h₁, h₂⟩
-  · exact radial_chart p h₁
-  · let := charZero_of_injective_algebraMap (algebraMap ℂ ℂ⸨X⸩).injective
-    exact p.angular_impossible h₁ h₂
+  · have hi : (HahnSeries.C Complex.I : ℂ⸨X⸩) ^ 2 = -1 := by
+      rw [← map_pow, Complex.I_sq, map_neg, map_one]
+    exact p.radial_impossible h₁ hi (TaylorField.derivative_C Complex.I)
+  · exact p.angular_impossible h₁ h₂
 
 /-- X152 D §§1–3, including the resonant constant curvature case. -/
 theorem torsion_projection (hr : d.RegularOn J) (hc : d.CompatibleOn J) (hs : s ∈ J)

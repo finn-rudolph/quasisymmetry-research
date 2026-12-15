@@ -12,7 +12,7 @@ namespace QS.ActiveClock.Polar
 
 variable {R : Type*} [CommRing R] {x : ℕ → R} {e j : R} {D : Derivation ℤ R R}
 
-def Relation (x : ℕ → R) (j : R) :=
+@[expose] def Relation (x : ℕ → R) (j : R) :=
   direction (x 5) (x 12) (x 0) (x 43) (x 2 * x 1 ^ 2) (x 4) j (x 41 + j) = 0
 
 theorem Relation.dvd (h : Relation (residue e x) (reduce e j)) :
