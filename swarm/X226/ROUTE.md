@@ -190,3 +190,97 @@ The remaining cases use the same rows. See AlgEdges. These order
 arguments avoid expansions of the orbit, and use no power rule over
 the whole orbit until after both algebraicity steps.
 
+
+## The fast point
+
+Work with the Laurent series z of [X157/fast](../X157/fast.md). Use
+the locally nilpotent operator L on coefficients directly, so that
+differentiating a slot a at exponent i by Δ gives i a + L a. No
+choice of logarithm or division by a logarithm is needed. The orbit
+map need only be defined on the seven-generator field. AlgEmbedding
+first checks the product rule by Hahn series antidiagonals (the
+support of Δ f is contained in the support of f). Reflect all six
+disk rows along the orbit inclusion, then transfer them along the
+differential embedding and apply the corrected-rows proof.
+
+At the leading orders use finite products of four slots, with a
+variable pole bound m, i.e. slots of zᵐ f. For derivatives the bound
+increases by one and the new slots come from −V(Δ−m). With A=x₁,
+N₁ gives V₁=0. The Riccati equation makes x₂=−A² and L x₃=0.
+C₂ gives U₂=0 by the three factors L+1, L−1, L−2. Q₂ gives
+L V₂=(d+4) A²/2. Whenever a shift L+i with i≠0 vanishes on a
+slot, so does the slot, by local nilpotence. This works also on a
+log derivative and on a shifted slot. Apply it to L Q₃ for
+2 L V₃=A L V₂. Now N₂=16 d A²/5 and L N₃=32 A L V₂/3 imply A=0.
+The remaining comparisons through order three are V₃=0, D₄=0,
+and L U₃=h_* as in X157.
+
+There is a simplification of the last two comparisons. At each of the
+two admissible profiles, solve for R using J₇ and then for Z² using
+M₅. Keep M₆ as the bound on H. With weights (1,2,−1) on (t,Z,H)
+let the top of the second equation be Z²=p t²Z+q t⁴. Suppose the
+reduction of M₉ has top a t³Z+b t⁵. Use that row multiplied by t²
+and by Z, reducing by the quadratic one more time. The determinant is
+
+    a² q − b (a p + b).
+
+Its nonvanishing alone suffices. This avoids N₈ entirely and needs
+only N₄ and N₆ beyond the first three slots of N.
+
+
+The rational data for this test (in columns a, b, p, q, determinant)
+computed by late.py and checked in AlgEliminate are
+
+    d=0     21953159/245760     23776247/491520        −13/576   323/1152    −241919263/47185920
+    d=−7/8  484605371/8192000   2066017649/49152000    −197/320  977/1920    145772818786871/94371840000
+
+Use d=2−e, h_*=(4−9d−8H₂₂)/8. The second generator higher.py
+computes the rows using independent high slots and logarithmic
+derivatives, then checks the formulas against vfast.py, including
+all 14 eliminations. No bound on the log degree of an unknown slot
+is used in the proof. The solved candidates are killed by L³. At
+order four in C the free constant is kept, with L U₄=0.
+
+## Passing from a principal direction to a surface
+
+In AlgDimension the order used in (P) lives on the full formal field.
+If a function y vanishes at all such poles, it is algebraic over
+ℝ(J,K,G). Otherwise exchange G and y over ℝ(J,K). Extend the pole of
+G fixing ℝ(J,K,y) with order zero on all its nonzero elements. This
+contradicts the vanishing of y. In particular p⁻¹, X/p, DG/(2Gp)
+are algebraic. Hence p, X, DK, DG are algebraic and so is T by the
+norm equation. The derivation preserves the relative algebraic closure
+by the minimal polynomial argument in TransverseInvCurve. It follows
+that the entire seven-generator field lies there. This replaces the
+dimension count via the principal section in X157/algebraic. The
+principal directions themselves remain a separate problem.
+
+The invariant section target Fast.Center is parametrized by a curve.
+Use its uniformizer at F after linearizing the nonzero speed of Δ.
+If n is the leading exponent of T/p on this curve and r=1 or 3 its
+eigenvalue, then Δ acts on exponent i by ri/n. In the completion
+take θ to be coefficient n upon restriction to the curve. It suffices
+to extend this additive map by linearity, without imposing any rule
+on its extension off the ring. Every normalized graded piece of U
+has generalized eigenvalue i. Its image under θ vanishes if i≠r,
+by induction on the exponent of nilpotence of L. Only a finite sum
+is needed since positive grading makes the higher pieces vanish in
+this finite quotient. Since U=(z/c)(T/p) with z/c one at the point,
+θ(U) is nonzero. Thus zt and z³R cannot both be multiples of z in
+the graded ring. AlgProjection gives this last implication.
+
+
+AlgAxis takes the two specializations without a choice of residue
+fields. Use the graph of evaluation on all elements agreeing with
+an element of the unit field modulo the maximal ideal. Uniqueness
+of such a residue makes this the graph of an algebra homomorphism
+on its domain. At the norm pole take ℝ(J,K) as the unit field.
+Use direction (P), Y=K/G, ℓ=1/K and the additional regular function
+K(X/p)³(1/p)Y, i.e. the W of S before multiplication by Π. Even
+when Π=0 this coordinate vanishes at the generic point. For later
+use one can forget that additional coordinate if Π=0. Now compose
+with the evaluation at a pole of K over ℝ(J). This puts the point
+with ℓ=0 in the closure by ordinary polynomial relations. No
+power rule, nor any prior extension of the vector field to that
+point, is used for these two specializations.
+

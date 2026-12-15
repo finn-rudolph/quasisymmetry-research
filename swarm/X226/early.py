@@ -63,7 +63,7 @@ open QS.RankOne QS.ParticularAlg.Fast HahnSeries LaurentSeries
 noncomputable section
 
 variable {F : Type} [Field F] [Algebra ℂ F] [Algebra ℝ F] [IsScalarTower ℝ ℂ F]
-  [CharZero F⸨X⸩] (w : Frame F) (c : Profile)
+  [CharZero F] [CharZero F⸨X⸩] (w : Frame F) (c : Profile)
 
 -- Use a common simplification list, also when some terms are absent.
 set_option linter.unusedSimpArgs false
@@ -152,9 +152,9 @@ theorem read{tag} : Reads {k} (w.state c).{tag}
     {render(out)} := by
   have s := {combine(terms)}
   refine s.change ?_
-  apply Four.ext <;>
-    simp only [Four.const,Four.add,Four.mul,Four.pow,Four.up,velocity,tilt,turn,
-      zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add] <;> ring
+  simp only [Four.const,Four.add,Four.mul,Four.pow,Four.up,velocity,tilt,turn,
+      zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add]
+  apply Four.ext <;> dsimp only <;> ring
 
 '''
 

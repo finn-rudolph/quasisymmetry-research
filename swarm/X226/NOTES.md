@@ -1,4 +1,4 @@
-STATUS 09:17 | now: fast point through order three | since last: Path.tilt_algebraic built, including both signed charts | next: verify resonant equations and high-order eliminants
+STATUS 10:00 | now: checking the higher coefficients and two successive specializations | since last: Lean verified low row extraction, M9 determinant, differential transfer | next: hook TableRows into the norm proof
 
 Use the X226 pressure worktree and the wrapper from BRIEF. No mathematical GAP found.
 The first Lean invocation is waiting for a pressure slot (build.log in lean-pressure/scratch).
@@ -105,3 +105,29 @@ M₃ gives flatness, C₃ the third log defect. X157/fast gives the higher rows.
 An incremental build here waits for a slot, lately about 3–6 minutes.
 The wrapper sync cannot write the sandboxed git index. Commit the named
 files explicitly first, then use swarm/sw sync X226 and verify git status.
+
+10:00 No GAP. ORCH instructions through 08:44. At 2417687 built
+AlgEliminate, AlgMoments, AlgEmbedding and AlgEarly. The order-three
+extraction took 636s here after simplifying before projection. The
+remaining code is under test via the ordinary incremental build
+
+    SW_MEM_GB=5 SW_TIMEOUT=3600 swarm/sw lean-pressure X226 lake build QS.Proofs.TransverseAlgTableJets QS.Proofs.TransverseInvPath
+
+Run from the worktree root. Then check TransverseAlgTableRows and
+replace the temporary Rows.moment_input in AlgBranch by importing
+AlgTableRows and using h.moments s. Regenerate the fast files via
+
+    PYTHONPATH="$PWD/swarm/X157:$PWD/swarm/X226" swarm/sw run X226 swarm/X226/late.py
+    PYTHONPATH="$PWD/swarm/X157:$PWD/swarm/X226" swarm/sw run X226 swarm/X226/table.py
+
+The latter includes generate_high.py, using the X204 row conventions,
+the solved jets of X157, and independent exact jet calculations in
+higher.py. All 14 substitutions and 6 residuals agree exactly, the
+formal verification is ongoing. See ROUTE for the simpler determinant,
+the projection argument, the dimension bound and specialization at
+the axis endpoint. The remaining geometric obligations are now
+principal_direction (X153 P including exceptional H,L cases),
+fast_center (X153 S starting at the axis) and fast_grading (X153 F).
+No need for a degree bound on the coefficient field. The fast_center
+target includes the normalized angular curve, not merely its limit.
+
