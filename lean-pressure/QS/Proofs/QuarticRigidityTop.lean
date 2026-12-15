@@ -26,7 +26,7 @@ private theorem zero_of_phases {u v : ℝ → ℝ} {p q : ℝ}
 theorem full_absent_four (h : d.RegularOn J) (hj : IsPreconnected J) (hm : d.MovesOn J)
     (ho : Orbit d J A ω) (hn : d.profiles.n = ω) (hf : Forcing d J)
     (t : Expansion d J ω (Pressure.C (d.without 4) 5 2))
-    (ht : t.p.coeff 7 = 0 ∧ t.q.coeff 6 = 0) : d.modes.AbsentOn J 4 4 := by
+    (ht : t.p.coeff 12 = 0 ∧ t.q.coeff 11 = 0) : d.modes.AbsentOn J 4 4 := by
   have hs := spin_of_pair h.isOpen (h.modes 4 4 (by decide) (by unfold TransportPairs.slot; decide))
   rw [hn, show (↑(4 : ℕ) : ℝ) * ω = 2 * (2 * ω) by norm_num; ring] at hs
   have hi := infinite_sq h hj hm
@@ -59,7 +59,7 @@ private theorem fourth_power (ho : Orbit d J A ω) {l : ℝ} (hl : l ∈ J) :
 theorem half_absent_four (h : d.RegularOn J) (hj : IsPreconnected J) (hm : d.MovesOn J)
     (ho : Orbit d J A ω) (hn : d.profiles.n = 2 * ω) (hf : Forcing d J)
     (t : Expansion d J ω (Pressure.C (d.without 4) 5 2))
-    (ht : t.p.coeff 9 = 0 ∧ t.q.coeff 8 = 0) : d.modes.AbsentOn J 4 4 := by
+    (ht : t.p.coeff 14 = 0 ∧ t.q.coeff 13 = 0) : d.modes.AbsentOn J 4 4 := by
   have hs := spin_of_pair h.isOpen (h.modes 4 4 (by decide) (by unfold TransportPairs.slot; decide))
   rw [hn, show (↑(4 : ℕ) : ℝ) * (2 * ω) = 2 * (2 * (2 * ω)) by norm_num; ring] at hs
   have hi := infinite_sq h hj hm

@@ -1,74 +1,98 @@
 module
 
-public import QS.Proofs.QuarticRigidityTests
-public import QS.Proofs.QuarticRigidityFullCert
-public import QS.Proofs.QuarticRigidityHalfCert
+public import QS.Proofs.QuarticRigidityFullSummary
+public import QS.Proofs.QuarticRigidityHalfSummary
+import Mathlib.Tactic.LinearCombination
 
-/-! Application of the two polynomial exclusions. All coefficient computations
-below concern particular data only. The transport part is in Tests. -/
+/-! Combining the polynomial eliminations and the quartic transport
+tests. The remaining raw pressure identities are all unforced. -/
 
 public section
 
 namespace QS.Quartic
 
-variable {J : Set ℝ} {d : PressureData} {a A ω l₀ : ℝ}
+open QS.Cert Raw
 
-/-- Particular P5 input on either conic, without any condition on the shear. -/
-structure ConicInput (d : PressureData) (J : Set ℝ) (a A ω l₀ : ℝ) : Prop where
-  regular : d.RegularOn J
-  connected : IsPreconnected J
-  moves : d.MovesOn J
-  particular : d.ParticularThrough J 4
-  p5 : Pressure.P5 d J
-  conic : d.HasConicOn J a A ω l₀
+variable {J : Set ℝ} {d : PressureData} {a A ω l₀ : ℝ}
 
 theorem conicInput_without (h : d.RegularOn J) (hj : IsPreconnected J) (hm : d.MovesOn J)
     (hp : d.ParticularThrough J 3) (h5 : Pressure.P5 d J) (hc : d.HasConicOn J a A ω l₀) :
     ConicInput (d.without 4) J a A ω l₀ :=
   ⟨regular_without h, hj, hm, particular_without hp, (lower_P5 d J).mp h5, hc⟩
 
-/-- The remaining full-speed P5 coefficients after X151 Q's fifteen pivots.
-In order, these are Q₄[-4,0], Q₄[-2,0], C₄₂[0,0], multiplied by
-5A/(2ω), 10A/ω, 15A. -/
-theorem full_lower (h : ConicInput d J 1 A ω l₀) :
-    Full.Q4a A ω d.profiles.I₂ = 0 ∧ Full.Q4b A ω d.profiles.I₂ = 0 ∧
-      Full.C42 A ω d.profiles.I₂ = 0 := sorry
+/-- Unforced expansions Q₂, C₃₂, Q₃, C₄₂, C₄₃, Q₄ of X151 Q. -/
+theorem full_lower (h : ConicInput d J 1 A ω l₀) : RawFull.Lower d J A ω := sorry
 
-/-- X151 Q/R, particular level six at full speed. The last two equalities
-give 45A/ω times Q₅[-4,0] and 360Aω times the scaled left combination. -/
-theorem full_last (h : ConicInput d J 1 A ω l₀) :
-    ∃ r : FullRows d J ω, (r.c.p.coeff 7 = 0 ∧ r.c.q.coeff 6 = 0) ∧
-      Full.Q5 A ω d.profiles.I₂ = 45 * A / ω * r.u.p.coeff 3 ∧
-      Full.Left A ω d.profiles.I₂ = 360 * A * ω * r.left A := sorry
+/-- Unforced expansions C₅₂, C₅₃, C₅₄, Q₅ before any substitutions. -/
+theorem full_last (h : ConicInput d J 1 A ω l₀) : RawFull.Last d J A ω := sorry
 
-/-- The remaining half-speed P5 coefficients after X151 Q's fifteen pivots.
-In order, these are Q₃[0,0], C₄₂[0,0], Q₄[-2,0], multiplied by
-1/ω, 30, 5/(2ω²). -/
-theorem half_lower (h : ConicInput d J 2 A ω l₀) :
-    Half.Q3 A ω d.profiles.I₂ = 0 ∧ Half.C42 A ω d.profiles.I₂ = 0 ∧
-      Half.Q4 A ω d.profiles.I₂ = 0 := sorry
+/-- Same six lower rows at half speed. -/
+theorem half_lower (h : ConicInput d J 2 A ω l₀) : RawHalf.Lower d J A ω := sorry
 
-/-- X151 R, particular C₅₂ only. Its [4,0] coefficient is scaled by 3/(2ω³). -/
-theorem half_last (h : ConicInput d J 2 A ω l₀) :
-    ∃ r : Expansion d J ω (Pressure.C d 5 2), (r.p.coeff 9 = 0 ∧ r.q.coeff 8 = 0) ∧
-      Half.C52 A ω d.profiles.I₂ = 3 / (2 * ω ^ 3) * r.p.coeff 7 := sorry
+/-- Unforced expansion C₅₂ alone at half speed. -/
+theorem half_last (h : ConicInput d J 2 A ω l₀) : RawHalf.Last d J A ω := sorry
+
+namespace RawFull
+
+noncomputable def rows (r : Last d J A ω) : FullRows d J ω :=
+  ⟨expand r.c52 linC52 (by decide), expand r.c53 linC53 (by decide),
+    expand r.c54 linC54 (by decide), expand r.q5 linQ5 (by decide)⟩
+
+theorem top (r : Last d J A ω) (hr : Results (base d A ω)) :
+    (rows r).c.p.coeff 12 = 0 ∧ (rows r).c.q.coeff 11 = 0 := by
+  simp only [rows, p_coeff, q_coeff, extract okC52_12_0, extract okC52_11_1,
+    hr.htop0, hr.htop1, mul_zero, and_self]
+
+theorem left_value (v : ℕ → ℝ) :
+    eval v left = -eval v (bare pC52 10 0) + v 0 * eval v (bare pC53 10 1) +
+      2 * eval v (bare pC54 10 0) + 4 * v 0 * eval v (bare pC54 11 0) := by
+  have h := checkSum_sound v _ left_check
+  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, eval_cons,
+    eval_nil, mono_zero, mono_unit] at h
+  push_cast at h
+  linear_combination h
+
+theorem last_tests (r : Last d J A ω) (hu : (rows r).u.p.coeff 8 = 0)
+    (hl : (rows r).left A = 0) :
+    eval (base d A ω) (bare pQ5 8 0) = 0 ∧ eval (base d A ω) left = 0 := by
+  have hn : (den : ℝ)⁻¹ ≠ 0 := inv_ne_zero (by norm_num [den])
+  simp only [FullRows.left, rows, p_coeff, q_coeff, extract okQ5_8_0,
+    extract okC52_10_0, extract okC53_10_1, extract okC54_10_0, extract okC54_11_0] at hu hl
+  refine ⟨(mul_eq_zero.mp hu).resolve_left hn, ?_⟩
+  rw [left_value, show base d A ω 0 = A by rfl]
+  apply (mul_eq_zero.mp _).resolve_left hn
+  linear_combination hl
+
+end RawFull
+
+namespace RawHalf
+
+theorem top (r : Last d J A ω) :
+    (expand r.c52 linC52 (by decide)).p.coeff 14 = 0 ∧
+    (expand r.c52 linC52 (by decide)).q.coeff 13 = 0 := by
+  simp only [p_coeff, q_coeff, high_even, high_odd, eval_nil, mul_zero, and_self]
+
+theorem last_test (r : Last d J A ω)
+    (hu : (expand r.c52 linC52 (by decide)).p.coeff 12 = 0) :
+    eval (base d A ω) (bare pC52 12 0) = 0 := by
+  rw [p_coeff, extract okC52_12_0] at hu
+  exact (mul_eq_zero.mp hu).resolve_left (inv_ne_zero (by norm_num [den]))
+
+end RawHalf
 
 theorem exclude_conic (h : d.RegularOn J) (hj : IsPreconnected J) (hm : d.MovesOn J)
     (hp : d.ParticularThrough J 3) (h5 : Pressure.P5 d J) (hf : Forcing d J)
     (hc : d.HasConicOn J a A ω l₀) : False := by
   have h' := conicInput_without h hj hm hp h5 hc
-  have hA := hc.2.1
-  have hw := hc.2.2.1
   rcases hc.1 with rfl | rfl
-  · obtain ⟨ha, hb, hc42⟩ := full_lower h'
-    obtain ⟨r, ht, hu, hL⟩ := full_last h'
-    obtain ⟨hu', hL'⟩ := full_tests h hj hm hc hf r ht
-    rw [hu', mul_zero] at hu
-    rw [hL', mul_zero] at hL
-    exact Full.exclude A ω d.profiles.I₂ hA hw ha hb hc42 hu hL
-  · obtain ⟨ha, hb, hc4⟩ := half_lower h'
-    obtain ⟨r, ht, hu⟩ := half_last h'
-    rw [half_test h hj hm hc hf r ht, mul_zero] at hu
-    exact Half.exclude A ω d.profiles.I₂ hA hw ha hb hc4 hu
+  · have hr := RawFull.lower_results h' (full_lower h')
+    have r := full_last h'
+    obtain ⟨hu, hl⟩ := full_tests h hj hm hc hf (RawFull.rows r) (RawFull.top r hr)
+    obtain ⟨hu', hl'⟩ := RawFull.last_tests r hu hl
+    exact RawFull.finish h' hr hu' hl'
+  · have hr := RawHalf.lower_results h' (half_lower h')
+    have r := half_last h'
+    have hu := half_test h hj hm hc hf (expand r.c52 RawHalf.linC52 (by decide)) (RawHalf.top r)
+    exact RawHalf.finish h' hr (RawHalf.last_test r hu)
 
 end QS.Quartic

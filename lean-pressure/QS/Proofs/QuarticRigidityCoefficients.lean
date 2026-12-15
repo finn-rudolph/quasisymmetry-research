@@ -58,21 +58,21 @@ theorem Orbit.independent (ho : Orbit d J A ω) (hi : (d.kSq '' J).Infinite)
   · exact fun x hx => (hneg x hx).1.trans (eval_zero.symm)
   · exact fun x hx => (hneg x hx).2.trans (eval_zero.symm)
 
-/-- Two polynomials representing K^5 times a row, reduced to degree one
-in η = -k Dk / ω. The shift by five covers the lowest term k^(-10) of Q₅.
-Thus p[5+i] reads [2i,0] and q[5+i] reads -ω times [2i+1,1] in X151 Q. -/
+/-- Two polynomials representing K^10 times a row, reduced to degree one
+in η = -k Dk / ω. The shift by ten covers the lowest term k^(-20) of raw Q₅.
+Thus p[10+i] reads [2i,0] and q[10+i] reads -ω times [2i+1,1] in X151 Q. -/
 structure Expansion (d : PressureData) (J : Set ℝ) (ω : ℝ) (F : ℝ → ℝ) where
   p : ℝ[X]
   q : ℝ[X]
-  holds : ∀ l ∈ J, (d.kSq l) ^ 5 * F l = p.eval (d.kSq l) + η d ω l * q.eval (d.kSq l)
+  holds : ∀ l ∈ J, (d.kSq l) ^ 10 * F l = p.eval (d.kSq l) + η d ω l * q.eval (d.kSq l)
 
 variable {F : ℝ → ℝ}
 
 theorem Expansion.compare (t : Expansion d J ω F)
     (ho : Orbit d J A ω) (hi : (d.kSq '' J).Infinite) (p q : ℝ[X])
     (he : ∀ l ∈ J, F l = p.eval (d.kSq l) + η d ω l * q.eval (d.kSq l)) :
-    t.p = X ^ 5 * p ∧ t.q = X ^ 5 * q := by
-  suffices t.p - X ^ 5 * p = 0 ∧ t.q - X ^ 5 * q = 0 by
+    t.p = X ^ 10 * p ∧ t.q = X ^ 10 * q := by
+  suffices t.p - X ^ 10 * p = 0 ∧ t.q - X ^ 10 * q = 0 by
     exact ⟨sub_eq_zero.mp this.1, sub_eq_zero.mp this.2⟩
   apply ho.independent hi
   intro l hl
