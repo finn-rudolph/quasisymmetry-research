@@ -69,8 +69,6 @@ X239 reserved for [The moving projective directions from ten jets (27)](../../sw
 
 X240 reserved for [split and unsplit generated Lean checks](../../swarm/X240/BRIEF.md), Astra xhigh, when the cluster returns after maintenance.
 
-X241 reserved for [Logarithmic balances at a curvature pole (25)](../../swarm/X241/BRIEF.md), Astra xhigh, after X211.
-
 X242 reserved for [Mixed ordinary pole comparisons (25)](../../swarm/X242/BRIEF.md), Astra xhigh, after X211.
 
 X243 reserved for [First branch and fractional lift on the clock curve (25)](../../swarm/X243/BRIEF.md), Astra xhigh, after X211.
@@ -223,3 +221,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X215 | level six rigidity and a definite axis | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 09:17, 5 h | ENDED. Integration pending. [29 and 30 follow from other companions](../../swarm/X215/result.md). Astra 13,969,209 tokens. |
 | X214 | four equations with an independent clock | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 10:22, 5 h | RUNNING. [Brief](../../swarm/X214/BRIEF.md). Prove 28 using 27. Prioritize the conceptual reductions. |
 | X237 | the compact velocity identities at the isotropic boundary | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 10:38, 5 h | RUNNING. [Brief](../../swarm/X237/BRIEF.md). Prove the velocity calculation for 27. |
+| X241 | logarithmic balances at curvature poles | worktree, Astra xhigh, 14-15, 5 GB | 2026-12-15 10:56, 5 h | RUNNING. [Brief](../../swarm/X241/BRIEF.md). Prove three end estimates of 25, including the fractional resonance. |

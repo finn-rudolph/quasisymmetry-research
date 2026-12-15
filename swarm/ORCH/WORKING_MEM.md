@@ -635,6 +635,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X237 started 2026-12-15 10:38 EST. Astra xhigh, 2-3, 5 GB, 5 h, worktree. the compact velocity identities at the isotropic boundary. Prove the velocity calculation for 27.
 
+- X241 started 2026-12-15 10:56 EST. Astra xhigh, 14-15, 5 GB, 5 h, worktree. logarithmic balances at curvature poles. Prove three end estimates of 25, including the fractional resonance.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
