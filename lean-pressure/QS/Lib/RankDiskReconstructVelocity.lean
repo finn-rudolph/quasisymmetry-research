@@ -1,6 +1,8 @@
 module
 
 public import QS.Lib.RankDiskReconstructForce
+public import QS.Lib.RankVelocityFrame
+import QS.Lib.RankVelocityExpansion
 import QS.Lib.RankDiskAxis
 import QS.Lib.RankDiskJet
 import QS.Lib.RankDiskFrame
@@ -17,7 +19,7 @@ displacement in `(N/k, kL, T)` (through degree five) (`actualSpeed`, `actualLamb
 `actualShape`).
 
 `B/F = dX(Y)` (`velocity`) in the moving variables is `movingField`; its components in the basis
-`(N/k, kL, T)` are `fieldN`, `fieldL`, `fieldT`. The frame link `jet_velocity` (open) says that
+`(N/k, kL, T)` are `fieldN`, `fieldL`, `fieldT`. The frame link `jet_velocity` says that
 their jets through degree four are `velocity` of the actual shape. From it, the normal pivot
 `jet_norm` follows (`norm_of_velocity`): `|B/F|² = 1/F` (`strength`), the metric of the basis is
 `diag(1/K, K, 1)`, and the jets of `1/(1 + x)²` are `invF`. -/
@@ -45,36 +47,43 @@ def actualShape (d : RankOne.Disk) : Triple :=
 
 /-! ### The frame components of `B/F` -/
 
-/-- `B/F = dX(Y)` in the moving variables `(l, x, z)`. -/
-def movingField (d : RankOne.Disk) (x : ℝ × ℝ × ℝ) : E3 :=
-  fderiv ℝ d.X (x.1, d.unshear x) (d.Y (d.unshear x))
-
-/-- The component of `B/F` along `N/k`. -/
-def fieldN (d : RankOne.Disk) (x : ℝ × ℝ × ℝ) : ℝ :=
-  Frenet.curvature d.axis x.1 * inner ℝ (movingField d x) (Frenet.normal d.axis x.1)
-
-/-- The component of `B/F` along `kL`. -/
-def fieldL (d : RankOne.Disk) (x : ℝ × ℝ × ℝ) : ℝ :=
-  inner ℝ (movingField d x) (Frenet.binormal d.axis x.1) / Frenet.curvature d.axis x.1
-
-/-- The component of `B/F` along `T`. -/
-def fieldT (d : RankOne.Disk) (x : ℝ × ℝ × ℝ) : ℝ :=
-  inner ℝ (movingField d x) (deriv d.axis x.1)
-
 /-- The jets of the frame components of `B/F` through degree four. -/
 def actualField (d : RankOne.Disk) : Triple :=
   ⟨jetPoly (fieldN d) 4, jetPoly (fieldL d) 4, jetPoly (fieldT d) 4⟩
 
-/-- **Open (the frame link).** The jets of the components of `B/F` in `(N/k, kL, T)` through
-degree four are `velocity` of the actual shape. Needs: the displacement
-`X(l, x, z - s x) - γ(l) = (n/k) N + k v L + w T` (orthonormal frame), so that
-`dX(Y)` with `Y = q ∂ₗ - H̃_z ∂ₓ + (H̃ₓ + q s' x) ∂_z` in the moving variables (`H̃ = H ∘ unshear`)
-has the components of `velocity`, by Frenet–Serret (`RankDiskFrame`: `T' = kN`, `N' = -kT + τL`,
-`L' = -τN`, and `(kL)' = k'L - kτN`, `(N/k)' = -(k'/k)(N/k) - T + (τ/K)(kL)`); then the jet
-calculus with the `l`-derivative of the jets (`D`, needs joint smoothness of `X` in `(l, x, z)`),
-`longitudinal ≡ q` (`longitudinal_close`) and `jet_potential`. Used for all four shape pivots. -/
+/-- The jets of `B/F` through degree four are `velocity` of the actual shape.
+
+In moving variables, `Y = q ∂ₗ - H̃_z ∂ₓ + (H̃ₓ + q s' x) ∂_z` with `H̃ = H ∘ unshear`.
+The frame correction comes from `T' = kN`, `(kL)' = k'L - kτN` and
+`(N/k)' = -(k'/k)(N/k) - T + (τ/K)(kL)` where `K = k²`.
+`RankVelocityFrame` differentiates the three projections of the displacement.
+`RankVelocityExpansion` compares the transport term to the polynomial operator
+using joint smoothness for the axial derivative at fixed `x,z`. -/
 theorem jet_velocity (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 = 0) :
-    Close 5 (actualField d) (d.data.velocity (actualShape d)) := sorry
+    Close 5 (actualField d) (d.data.velocity (actualShape d)) := by
+  have hq := Velocity.speed hd hdiag
+  have hn := Velocity.normal_smooth hd
+  have hv := Velocity.binormal_smooth hd
+  have hw := Velocity.tangent_smooth hd
+  have n := Velocity.Expansion.through_four hn
+  have v := Velocity.Expansion.through_four hv
+  have w := Velocity.Expansion.through_four hw
+  have K : Velocity.Expansion d 4 (axial d.data.K) (fun x => d.data.K x.1) :=
+    Velocity.Expansion.axialCoeff _
+  refine ⟨?_, ?_, ?_⟩
+  · have ln := (Velocity.Expansion.negAxial d.data.L₀).mul hd n
+    have ktv := (K.mul hd (Velocity.Expansion.axialCoeff d.data.τ)).mul hd v
+    have corr := hq.mul hd ((ln.sub hd ktv).add hd (K.mul hd w))
+    exact ((Velocity.advect hd hdiag hn).add hd corr).finish hd
+      (G := fieldN d) (fun _ hx => Velocity.fieldN_eq hd hx)
+  · have lv := (Velocity.Expansion.axialCoeff d.data.L₀).mul hd v
+    have tn := (Velocity.Expansion.axialCoeff (fun l => d.data.τ l / d.data.K l)).mul hd n
+    have corr := hq.mul hd (lv.add hd tn)
+    exact ((Velocity.advect hd hdiag hv).add hd corr).finish hd
+      (G := fieldL d) (fun _ hx => Velocity.fieldL_eq hd hx)
+  · have corr := hq.mul hd (Velocity.Expansion.unit.sub hd n)
+    exact ((Velocity.advect hd hdiag hw).add hd corr).finish hd
+      (G := fieldT d) (fun _ hx => Velocity.fieldT_eq hd hx)
 
 theorem movingField_smooth (hd : IsStrengthDisk V B p d) (l : ℝ) :
     ContDiffOn ℝ ∞ (fun z => movingField d (l, z)) (shearBase d l) := by
