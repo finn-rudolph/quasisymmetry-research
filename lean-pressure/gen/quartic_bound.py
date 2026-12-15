@@ -85,8 +85,15 @@ theorem bdl3_check : eqvT (xlP 3 (jetIns 4) (clip 3 bz4)) (clip 3 bdl) = true :=
                 entry = b.coeffO(r,4-r,(b.PuO if not j else b.PvO)(4,I,Y))
                 name = f'b{u}{r}{4-r}'
                 print(name,b.size(entry))
-                self.parts(name.upper(),name,entry,
-                    f'coeffO {r} {4-r} (p{u}P 4 deepIns {pre} {shape})',[])
+                dx = (b.XuO if j==0 else b.XvO)(Y)
+                for z,k in enumerate('NLT'):
+                    prod = b.coeffO(r,4-r,b.mulR(4,w[z],dx[z]))
+                    self.parts(name.upper()+k,name+k,prod,
+                        f'(productAt {r} {4-r} {pre} (X{u}O {shape})).{k}',[],
+                        'public import QS.Lib.QuarticRigidityEntries' if z==0 else '')
+                out = [f'def {name}prod : TTab := ⟨{name}N,{name}L,{name}T⟩']
+                checked(out,name,entry,f'{u}At {r} {4-r} deepIns {name}prod')
+                self.emit(name.upper(),out)
             if i==2:
                 out = ['''def bfTab : OTab :=
   mulO B (cstO 12 deepIns.nk)

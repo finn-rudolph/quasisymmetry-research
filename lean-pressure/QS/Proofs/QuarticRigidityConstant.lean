@@ -1,7 +1,8 @@
 module
 
 public import QS.Proofs.QuarticRigidityLine
-public import QS.Proofs.QuarticRigidityAlgebraic
+public import QS.Proofs.QuarticRigidityPole
+public import QS.Proofs.QuarticRigidityBounded
 import QS.Lib.PressureRowModelVars
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.ContDiff.Operations
@@ -18,13 +19,14 @@ variable {d : PressureData} {J : Set ℝ} {k : ℝ}
 open PressureRowModel
 open scoped ContDiff
 
-/-- Remaining X85 pole argument. A pole of x² + T² on an algebraic
+/-- X85 pole argument. A pole of x² + T² on an algebraic
 branch would violate the balances at finite x or at infinity, including
 the bounded-T face of the undivided Q₃ and Q₄ at infinity. -/
 theorem no_norm_motion (h : FixedK d J k) (hx : ∀ l ∈ J, deriv d.x l ≠ 0)
     (hT : ∀ l ∈ J, d.Yc l ≠ 0)
     (ha : ∃ p : Face.Bi, p ≠ 0 ∧ ∀ l ∈ J, Face.atPoint (d.x l) (d.Yc l) p = 0)
-    (hm : ∀ l ∈ J, deriv (fun t => d.x t ^ 2 + d.Yc t ^ 2) l ≠ 0) : False := sorry
+    (hm : ∀ l ∈ J, deriv (fun t => d.x t ^ 2 + d.Yc t ^ 2) l ≠ 0) : False :=
+  h.pole_obstruction h.bounded_rows hx hT ha hm
 
 theorem constant_norm (h : FixedK d J k) (hx : ∀ l ∈ J, deriv d.x l ≠ 0)
     (hT : ∀ l ∈ J, d.Yc l ≠ 0) :

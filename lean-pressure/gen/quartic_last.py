@@ -149,6 +149,20 @@ theorem before {{d : PressureData}} {{J : Set ℝ}} {{A ω l₀ : ℝ}}
             dx = (b.XuO if k==0 else b.XvO)(X)
             for l,part in enumerate('NLT'):
                 out = []
+                if not j and k==0 and l==1:
+                    # Resolve the differentiated free term before multiplying
+                    # by Xu.L or Xv.L. The normal coefficient uses the old W.
+                    self.parts('FreeWind','freeL',W[1],'(wP 5 (fifth 1) x5).L',[1,2,3,4,5])
+                    self.emit('Ready5',['''def wdone : TTab := ⟨wx.N,freeL,wx.T⟩
+
+theorem done5 {d : PressureData} {J : Set ℝ} {A ω l₀ : ℝ}
+    (h : ConicInput d J (↑(1 : ℕ)) A ω l₀) :
+    Ready d J A ω 5 x5 wdone := by
+  have hi := fifth_ok h
+  have hr := ready5 h
+  exact ⟨hr.shape, hr.W.1, rep_eqv hi.env.guards (rep_wP hi
+    (hr.shape.mono (by decide))).2.1 freeL_check, hr.W.2.2⟩'''])
+                    wind,proof = 'wdone','done5'
                 entry = coeffO(i,5-i,b.mulR(5,W[l],dx[l]))
                 checked(out,name+part,entry,f'(productAt {i} {5-i} {wind} (X{u}O {shape})).{part}')
                 self.emit(name.upper()+part,out,'public import QS.Proofs.QuarticRigidityLast' if not l else '')
