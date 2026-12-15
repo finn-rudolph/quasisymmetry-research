@@ -520,7 +520,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   and pressure_elimination still block both 39 and 40.
   X216 and X217 ready for the two open lemmas. Serialize, shared CoreZeroOpen.
 
-- X201 started 2026-12-15 02:03 EST. Astra xhigh, 0-1, 4 GB, 5 h, worktree. formal moving arcs in the mixed case. Prove the final local implication about the moving arc in 14.
+- X201 proved 14 at e4dd0f0. No new open lemma, no GAP. Integrate with X207.
 
 - X206 at 9b84654 proved the fixed mode lemma of 34. The high mode lemma
   moved unchanged into ZeroJoinHigh. No new open lemma or GAP.

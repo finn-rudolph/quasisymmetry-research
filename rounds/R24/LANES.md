@@ -1,4 +1,4 @@
-Last updated 2026-12-15 05:50 by the orchestrator
+Last updated 2026-12-15 06:04 by the orchestrator
 
 # Round 24: lanes
 
@@ -195,7 +195,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X209 | quartic transport and rigidity at P6 | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-14 22:19, 5 h | ENDED. [23 reduced to three finite calculations and earlier inputs](../../swarm/X209/REVIEW.md). Independent arithmetic passed. Astra 171,174,563 tokens. Astra review 5,664,813 tokens. |
 | X210 | the clock and the curvature field | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 22:39, 5 h | ENDED. [All seven claims of 24 from 19](../../swarm/X210/result.md). Astra 123,045,209 tokens. |
 | X203 | the gauged disk in the rank one case | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-15 01:47, 5 h | ENDED. [12 proved with the full leaves](../../swarm/X203/result.md). Astra 29,145,462 tokens. |
-| X201 | formal moving arcs in the mixed case | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-15 02:03, 5 h | RUNNING. [Brief](../../swarm/X201/BRIEF.md). Prove the final local implication about the moving arc in 14. |
+| X201 | formal moving arcs in the mixed case | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-15 02:03, 5 h | ENDED. Integration pending. [14 proved](../../swarm/X201/result.md). Astra 137,122,613 tokens. |
 | X206 | fixed nonzero modes at zero pairing | worktree, Astra xhigh, 14-15, 4 GB | 2026-12-15 02:35, 5 h | ENDED. [Fixed modes of 34 proved](../../swarm/X206/result.md). Astra 26,653,983 tokens. |
 | X216 | the critical mode estimate at a zero Hessian core | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-15 02:59, 5 h | RUNNING. [Brief](../../swarm/X216/BRIEF.md). Prove critical_gain of 39, accounting for the point fit. |
 | X205 | binormal slice rigidity | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-15 03:04, 5 h | ENDED. [Both local steps of 15 proved](../../swarm/X205/result.md). Astra 48,207,061 tokens. |
