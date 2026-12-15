@@ -1,4 +1,4 @@
-STATUS 01:49 | now: specializing the two large-torsion arguments | since last: compatibility and both surface charts checked | next: finish specialization and audit 24
+STATUS 01:58 | now: done | since last: all seven claims proved from 19, package check passed | next: combined audit with X198 by ORCH
 
 Working on companion 24 in lean-pressure only, branch X210. Source selection as in
 X179 and its review. The center is formal, with no use of a smooth Riccati or
@@ -129,3 +129,9 @@ update. Next run it again on the completed proof.
   SurfaceEnd, Dependence replace the two named holes. Currently checking
   numeral coercions in the subring and the sign of j². Main theorem
   factors through of_increments so the audit can isolate 19.
+
+Final proof commit 5eea77f, package check PASS. No mathematical GAP.
+All local steps are closed. The axiom audit for of_increments lists only
+the three standard axioms. The only unfinished dependency of the frozen
+target in this checkout is QS.PressureRows.proof, completed separately by
+X198. See result.md for the proof route and verification.
