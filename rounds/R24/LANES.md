@@ -1,4 +1,4 @@
-Last updated 2026-12-15 07:03 by the orchestrator
+Last updated 2026-12-15 07:04 by the orchestrator
 
 # Round 24: lanes
 
@@ -58,8 +58,6 @@ X221 reserved for [Linear tilt at poles (21)](../../swarm/X221/BRIEF.md), Astra 
 X222 reserved for [Signed limits on the pressure conic (20)](../../swarm/X222/BRIEF.md), Astra xhigh, after X199.
 
 X224 reserved for [The two finite comparisons on the fast branch (20)](../../swarm/X224/BRIEF.md), Astra xhigh, after X223.
-
-X226 reserved for [Algebraicity in the transverse kernel case (13)](../../swarm/X226/BRIEF.md), Astra xhigh, after X204.
 
 X227 reserved for [End behavior for a moving transverse kernel (13)](../../swarm/X227/BRIEF.md), Astra xhigh, after X204.
 
@@ -205,3 +203,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X212 | the first cubic pair | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 06:05, 5 h | ENDED. Integration pending. [26 follows from 20 and 25](../../swarm/X212/result.md). Astra 13,999,145 tokens. |
 | X223 | the boundary curve for transcendental norm | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-15 06:12, 5 h | RUNNING. [Brief](../../swarm/X223/BRIEF.md). Prove fast_branch for 20. X224 follows on the same module. |
 | X235 | full axiom dependencies of all pressure proofs | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 06:44, 5 h | RUNNING. [Brief](../../swarm/X235/BRIEF.md). Trace types and bodies beyond imported summaries, including cycles. |
+| X226 | algebraicity in the transverse kernel case | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 07:04, 5 h | RUNNING. [Brief](../../swarm/X226/BRIEF.md). Prove the norm and tilt steps of 13. |
