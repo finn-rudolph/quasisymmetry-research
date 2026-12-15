@@ -1,4 +1,4 @@
-Last updated 2026-12-14 19:44 by the orchestrator
+Last updated 2026-12-14 19:46 by the orchestrator
 
 # Round 24: lanes
 
@@ -140,7 +140,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | M249 | continuation at nonzero pairing | worktree, Opus xhigh, 6-7, 4 GB | 2026-12-14 17:48, 5 h | ENDED. [33 reduced to a Carleman lemma and 32](../../swarm/M249/REVIEW.md). Opus 161 turns, 3,908,173 ms, $17.25 reported. Astra review 1,847,321 tokens. |
 | M250 | continuation at zero pairing | worktree, Opus xhigh, 4-5, 4 GB | 2026-12-14 17:58, 5 h | RUNNING. [Brief](../../swarm/M250/BRIEF.md). Develop 34 on regular tori and separate estimates for reuse. |
 | M252 | the Frenet moment on a resonant band | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 18:09, 5 h | ENDED. [32 reduced to two jet identities](../../swarm/M252/REVIEW.md). Opus 80 turns, 2,684,336 ms, $8.16 reported. Astra review 2,252,388 tokens. |
-| M253 | higher order reconstruction in 12 | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 18:19, 5 h | RUNNING. [Brief](../../swarm/M253/BRIEF.md). Prove reconstruction using the frame and tilt results of M244. |
+| M253 | higher order reconstruction in 12 | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 18:19, 5 h | REVIEWING. Reconstruction in 12 reduced to jet_velocity. Final build needs full check. Opus 242 turns, 5,134,587 ms, $24.42 reported. Astra xhigh since 19:46. |
 | M254 | radial transport for the definite disk | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-14 18:48, 5 h | RUNNING. [Brief](../../swarm/M254/BRIEF.md). Prove the force, gauge and splitting assertions of 18. |
 | M255 | rotation from the binormal trace | worktree, Opus xhigh, 6-7, 4 GB | 2026-12-14 19:00, 5 h | RUNNING. [Brief](../../swarm/M255/BRIEF.md). Prove 37 from the one-point test with the variation identities of M247. |
 | M256 | rotation with the binormal in the kernel | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 19:02, 5 h | RUNNING. [Brief](../../swarm/M256/BRIEF.md). Prove 38 using the shared local identities of M247. |
