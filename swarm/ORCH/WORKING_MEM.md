@@ -93,7 +93,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–11, 31 and 42. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 14,496 declarations on 5f1f5d9. Six-kernel checks
+  Ordinary check PASS, 15,301 declarations on 5264ac0. Six-kernel checks
   passed 01–11, 31, 42 and all twenty-five proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
@@ -377,7 +377,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M253 accepted at 9e7b6a2. Final check passed. Reconstruction in 12
   needs jet_velocity. See review for tangent term and pairing corrections.
-  Combined M250 and M253 at 5264ac0, checking in job 33116500.
+  Combined M250 and M253 at 5264ac0, passed job 33116500, merged 32b6d28.
 
 - M254 started 2026-12-14 18:48 EST. Opus xhigh, 2-3, 4 GB, 5 h, worktree. radial transport for the definite disk. Prove the force, gauge and splitting assertions of 18.
 
@@ -534,7 +534,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   with the proof heading and an X ID. Review using pressure_proof_review.sh
   when required. See HOWTO. The last Opus turns M250 and M253–257 were
   asked to wrap up. The main .stop flags prevent any Claude restart.
-  Once each launcher has exited remove its ORCH stop flag before review.
+  All six Opus processes ended. M250 and M253 concluded their current
+  turns, were reviewed and merged. X191–194 are the four active handoffs.
 
 - User, 14 Dec 07:42. Up to six parallel agents, superseding the four
   in rules/ORCH.md. Keep the user's rules files intact. Use 0-1, 2-3,
