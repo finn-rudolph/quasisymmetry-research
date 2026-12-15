@@ -324,3 +324,4 @@ report).
 | 12-15 15:06 | X241/even | NOTE | 33139890 | Removed redundant .lake/build (3473 MiB) for interrupted run 0 with cluster_rm.sh. Preserved logs and sources. |
 | 12-15 15:06 | X241/even | NOTE | 33139890 | Removed redundant .lake/build (2422 MiB) for interrupted run 1 with cluster_rm.sh. Preserved logs and sources. |
 | 12-15 15:10 | X240/profiles | REQ | - | Driver 40ec95c. Remaining 13/14 weighted rows and N profile recombinations, no tuning. 8 cores 192 GiB 4h. Same archive as columns. (swarm/X240/cluster/README.md) |
+| 12-15 15:11 | X240/profiles | SUB | 33145228 | Driver 40ec95c, private pressure comparison, 8 cores and 192 GiB, 4 h on mit_preemptable. |
