@@ -146,6 +146,7 @@ private theorem v0 : p.Van (factor L u * ({fmt(F)})) := by
   unfold factor
   convert v using 1 <;> ring
 
+-- Expand and factor the elimination of b between both linear remainders.
 set_option maxHeartbeats 1800000 in
 private theorem v1 : p.Van (factor L u * ({fmt(J)})) := by
   have v := ((vanS h).smul (regA h)).sub ((vanR h).smul (regW h))
@@ -210,4 +211,3 @@ path=LP/'QS/Proofs/MixedArcFace.lean'
 if '--check' in sys.argv: assert path.read_text()==body
 else:path.write_text(body)
 print(path.name,len(body))
-

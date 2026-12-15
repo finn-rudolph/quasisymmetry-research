@@ -218,4 +218,3 @@ for fast in (True, False):
     else:
         path.write_text(body)
     print(path.name, len(body))
-

@@ -27,6 +27,7 @@ include h
 variable (hf : s.Growth 3 3 f)
 include hf
 
+-- The proof compares the two weights of each product in a frozen row chunk.
 set_option maxHeartbeats 2000000 in
 private theorem r43_0_wt :
     s.Part true 7 4 (Data.r43_0 c w iw m f x y) (algebraMap ℝ K ((-20 / 9 : ℝ)) * (y 2) * (y 3) +
@@ -62,6 +63,7 @@ private theorem r43_0_wt :
   apply hsum.congr
   ring
 
+-- The proof compares the two weights of each product in a frozen row chunk.
 set_option maxHeartbeats 2000000 in
 private theorem r43_1_wt :
     s.Part true 7 4 (Data.r43_1 c w iw m f x y) (algebraMap ℝ K ((-36 : ℝ)) * (x 2) * (y 1)^2 +
@@ -99,6 +101,7 @@ private theorem r43_1_wt :
   apply hsum.congr
   ring
 
+-- The proof compares the two weights of each product in a frozen row chunk.
 set_option maxHeartbeats 2000000 in
 private theorem r43_2_wt :
     s.Part true 7 4 (Data.r43_2 c w iw m f x y) (algebraMap ℝ K ((184 / 3 : ℝ)) * (x 0) * (y 2)^2 +
@@ -134,6 +137,7 @@ private theorem r43_2_wt :
   apply hsum.congr
   ring
 
+-- The proof compares the two weights of each product in a frozen row chunk.
 set_option maxHeartbeats 2000000 in
 private theorem r43_3_wt :
     s.Part true 7 4 (Data.r43_3 c w iw m f x y) (algebraMap ℝ K ((48 : ℝ)) * (x 0) * (x 1) * (x 3) +
@@ -166,6 +170,7 @@ private theorem r43_3_wt :
   apply hsum.congr
   ring
 
+-- The proof compares the two weights of each product in a frozen row chunk.
 set_option maxHeartbeats 2000000 in
 private theorem r43_4_wt :
     s.Part true 7 4 (Data.r43_4 c w iw m f x y) (0) := by
@@ -197,6 +202,7 @@ private theorem r43_4_wt :
   apply hsum.congr
   ring
 
+-- The proof compares the two weights of each product in a frozen row chunk.
 set_option maxHeartbeats 2000000 in
 private theorem r43_5_wt :
     s.Part true 7 4 (Data.r43_5 c w iw m f x y) (algebraMap ℝ K ((-5 / 9 : ℝ)) * (w) * (x 4)) := by
@@ -228,6 +234,7 @@ private theorem r43_5_wt :
   apply hsum.congr
   ring
 
+-- The proof compares the two weights of each product in a frozen row chunk.
 set_option maxHeartbeats 2000000 in
 private theorem r43_6_wt :
     s.Part true 7 4 (Data.r43_6 c w iw m f x y) (0) := by
@@ -259,6 +266,7 @@ private theorem r43_6_wt :
   apply hsum.congr
   ring
 
+-- The proof compares the two weights of each product in a frozen row chunk.
 set_option maxHeartbeats 2000000 in
 private theorem r43_7_wt :
     s.Part true 7 4 (Data.r43_7 c w iw m f x y) (0) := by
@@ -290,6 +298,7 @@ private theorem r43_7_wt :
   apply hsum.congr
   ring
 
+-- The proof compares the two weights of each product in a frozen row chunk.
 set_option maxHeartbeats 2000000 in
 private theorem r43_8_wt :
     s.Part true 7 4 (Data.r43_8 c w iw m f x y) (0) := by
@@ -321,6 +330,7 @@ private theorem r43_8_wt :
   apply hsum.congr
   ring
 
+-- The proof compares the two weights of each product in a frozen row chunk.
 set_option maxHeartbeats 2000000 in
 private theorem r43_9_wt :
     s.Part true 7 4 (Data.r43_9 c w iw m f x y) (algebraMap ℝ K ((-1 : ℝ) * c.e) * (w)^2 * (f) * (x 1) +
@@ -356,6 +366,7 @@ private theorem r43_9_wt :
   apply hsum.congr
   ring
 
+-- Combine the estimates for all terms of the frozen row at its two weights.
 set_option maxHeartbeats 2000000 in
 theorem r43_part :
     s.Part true 7 4 (Data.r43 c w iw m f x y) (p43 x y + h43 x y - (5/9)*w*x 4 - w^2*drift c m f*(x 1+2*x 0^2)) := by

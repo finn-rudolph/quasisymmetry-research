@@ -24,6 +24,7 @@ namespace WeightedInputs
 
 include h
 
+-- The proof compares the two weights of each product in a frozen row chunk.
 set_option maxHeartbeats 2000000 in
 private theorem r31_0_wt :
     s.Part true 3 2 (Data.r31_0 c w iw m f x y) (algebraMap ℝ K ((-8 / 3 : ℝ)) * (x 2) +
@@ -57,6 +58,7 @@ private theorem r31_0_wt :
   apply hsum.congr
   ring
 
+-- The proof compares the two weights of each product in a frozen row chunk.
 set_option maxHeartbeats 2000000 in
 private theorem r31_1_wt :
     s.Part true 3 2 (Data.r31_1 c w iw m f x y) (algebraMap ℝ K ((-48 : ℝ)) * (iw) * (x 2) * (y 0)^2 +
@@ -94,6 +96,7 @@ private theorem r31_1_wt :
   apply hsum.congr
   ring
 
+-- The proof compares the two weights of each product in a frozen row chunk.
 set_option maxHeartbeats 2000000 in
 private theorem r31_2_wt :
     s.Part true 3 2 (Data.r31_2 c w iw m f x y) (algebraMap ℝ K ((-6 : ℝ) * c.e) * (w) * (f) +
@@ -110,6 +113,7 @@ private theorem r31_2_wt :
   apply hsum.congr
   ring
 
+-- Combine the estimates for all terms of the frozen row at its two weights.
 set_option maxHeartbeats 2000000 in
 theorem r31_part :
     s.Part true 3 2 (Data.r31 c w iw m f x y) (iw * p31 x y + h31 iw x y - 6*w*drift c m f) := by

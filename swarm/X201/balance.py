@@ -76,4 +76,3 @@ theorem State.polynomial (r : State D I c w iw m f x y T J L G g k) :
   exact (mul_eq_zero.mp h).resolve_left two_ne_zero
 """
 output('Polynomial',bout+tail)
-

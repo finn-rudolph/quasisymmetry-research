@@ -38,6 +38,7 @@ private theorem Drift.expand (h : Drift p t M x A B C)
 
 variable {d u v a b c f g k y j : K}
 
+-- Normalize the derivative of the quadratic correction and its Taylor coefficients through degree three.
 set_option maxHeartbeats 600000 in
 theorem transport [CharZero K] (hx : p.Taylor t θ r (p.D x) A B C H z)
     (hm : p.Taylor t θ r M W X Y 0 0)

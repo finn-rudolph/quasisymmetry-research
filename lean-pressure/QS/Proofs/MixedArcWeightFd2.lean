@@ -24,6 +24,7 @@ namespace WeightedInputs
 
 include h
 
+-- The proof compares the two weights of each product in a frozen row chunk.
 set_option maxHeartbeats 2000000 in
 private theorem fd2_wt :
     s.Part true 2 2 (Data.fd2 c w iw m f x y) (0) := by
@@ -46,6 +47,7 @@ private theorem fd2_wt :
   apply hsum.congr
   ring
 
+-- Combine the estimates for all terms of the frozen row at its two weights.
 set_option maxHeartbeats 2000000 in
 theorem fd2_part :
     s.Part true 2 2 (Data.fd2 c w iw m f x y) (0) := by

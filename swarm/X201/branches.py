@@ -352,4 +352,3 @@ theorem impossible (hu0 : p.Van (u-{ref('U0')})) (hb0 : p.Van (b-{ref('B0')})) :
 for idx in [2,1,0]:
     output(title(idx)+'Matrix',obstacle(idx))
     output(title(idx),finish(idx))
-

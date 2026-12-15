@@ -76,13 +76,15 @@ def generate(row, N, J):
                 assert not (row=='r31' and any(k=='f' for k,_ in fac))
                 pf = f'({pf}.lower {tag} {N} {J} (by decide) (by decide) (by decide))'
             terms.append(pf)
-        out += ['set_option maxHeartbeats 2000000 in',
+        out += ['-- The proof compares the two weights of each product in a frozen row chunk.',
+                'set_option maxHeartbeats 2000000 in',
                 f'private theorem {name}_wt :',
                 f'    {part} (Data.{name} c w iw m f x y) ({plus(mains)}) := by',
                 f'  have hsum := {add(terms)}', f'  unfold Data.{name}',
                 '  apply hsum.congr', '  ring', '']
         pfs.append(f'(h.{name}_wt c'+(' hf' if row in ('r42','r43') else (' (f := f)' if not mains or row=='r31' else ''))+')')
-    out += ['set_option maxHeartbeats 2000000 in',
+    out += ['-- Combine the estimates for all terms of the frozen row at its two weights.',
+            'set_option maxHeartbeats 2000000 in',
             f'theorem {row}_part :',
             f'    {part} (Data.{row} c w iw m f x y) ({res[row]}) := by',
             '  have hsum := '+add(pfs)]

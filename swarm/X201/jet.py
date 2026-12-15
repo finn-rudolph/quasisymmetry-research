@@ -154,4 +154,3 @@ def jetstatement(f,nm):
     return '\n'.join(out)
 for key,val in table.items():
     output('Jet'+key.title(),jethead()+'\n'+jetstatement(val,key)+jetend)
-

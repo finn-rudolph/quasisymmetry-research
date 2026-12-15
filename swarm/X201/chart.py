@@ -50,4 +50,3 @@ theorem orient (i Y t u b h q : K) (hi : i^2 = -1) :
   linear_combination ({lean(BQ)}) * hi
 """
 output('Chart',out+tail)
-

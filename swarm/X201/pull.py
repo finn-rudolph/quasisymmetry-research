@@ -202,4 +202,3 @@ theorem normalize{name} :
   linear_combination ({lean(q)}) * hG + ({lean(r)}) * hg
 """
 output('PullNormal',full+tail)
-

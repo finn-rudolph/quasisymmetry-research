@@ -241,6 +241,7 @@ private theorem v0 : p.Van (factor L u * (16*L^5*u - 96*L^5 + 64*L^4*u^2 + 160*L
   unfold factor
   convert v using 1 <;> ring
 
+-- Expand and factor the elimination of b between both linear remainders.
 set_option maxHeartbeats 1800000 in
 private theorem v1 : p.Van (factor L u * (128*L^3*u^2 - 1856*L^3*u + 4224*L^3 + 256*L^2*u^3 - 4480*L^2*u^2 - 1792*L^2*u + 9216*L^2
     + 512*L*u^3 + 11776*L*u^2 - 6144*L*u - 30720*L - 2048*u^4 + 12288*u^3)) := by
