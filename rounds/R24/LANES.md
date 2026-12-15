@@ -1,4 +1,4 @@
-Last updated 2026-12-14 22:26 by the orchestrator
+Last updated 2026-12-14 22:29 by the orchestrator
 
 # Round 24: lanes
 
@@ -51,7 +51,13 @@ X206 reserved for [fixed modes of 34](../../swarm/X206/BRIEF.md), Astra xhigh, a
 
 X207 reserved for [high modes of 34](../../swarm/X207/BRIEF.md), Astra xhigh, after X206.
 
-Next free IDs: M262 (Claude, on hold), X210 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X210 reserved for [The clock and curvature field (24)](../../swarm/X210/BRIEF.md), Astra xhigh.
+
+X211 reserved for [Exclusion of algebraic curvature over the clock (25)](../../swarm/X211/BRIEF.md), Astra xhigh.
+
+X212 reserved for [Excluding the first cubic (26)](../../swarm/X212/BRIEF.md), Astra xhigh.
+
+Next free IDs: M262 (Claude, on hold), X213 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
