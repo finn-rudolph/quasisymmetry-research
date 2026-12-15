@@ -93,7 +93,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–12, 17–19, 24, 31–33, 36–38 and 42. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 33,725 declarations on 6402f16. Six-kernel checks
+  Ordinary check PASS, 67,574 declarations on b9fa90d. Six-kernel checks
   passed 01–11, 17–19, 31–33, 36–38, 42 and all twenty-five proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
@@ -464,7 +464,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X204 accepted at df75458. Full check passed for the referee at the
   requested revision after the writer timeout. Constant case of 13 proved,
-  seven moving lemmas remain. No GAP. Integrate after X206.
+  seven moving lemmas remain. No GAP. Integrated with X209 after X206.
 
 - X198 proved both clauses of 19 at f8b4d61. No open lemma or GAP.
   Joint build X197 72f8e41, X202 8471941, X208 0a273bb, X198 d3be304
@@ -487,7 +487,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - X209 accepted at ea8425c. No GAP. All three half-speed checks passed
   exact independent integer replay outside Lean. Open in Lean. The earlier
   truncation through order six was corrected to order eight. X225 follows.
-  Integrate with X204 at 0d7ba74. Reuse only identical caches.
+  X204 at 0d7ba74, combined at b9fa90d. Both passed on the
+  workstation, 1,422 s including the queue. Merged at 73f3860.
 
 - X210–X212 briefs ready for 24, 25, 26. See LANES.
 
@@ -541,7 +542,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X207 started 2026-12-15 03:54 EST. Astra xhigh, 4-5, 4 GB, 5 h, worktree. the high mode bound for propagation across zero pairing. Complete the last estimate needed for 34 and 35.
 
-- Local audit of X204 and X209 at b9fa90d. Wall time in the axiom
+- Local audit of X204 and X209 passed at b9fa90d. Wall time in the axiom
   phase alone exceeded 18 min. X230 brief ready for the cost of
   auditing certificates without editing either project's check.
 

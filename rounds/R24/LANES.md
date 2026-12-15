@@ -1,4 +1,4 @@
-Last updated 2026-12-15 04:18 by the orchestrator
+Last updated 2026-12-15 04:19 by the orchestrator
 
 # Round 24: lanes
 
@@ -186,9 +186,9 @@ this table: the ID in the first column, the State in the last, starting with END
 | X199 | algebraicity with finite Fourier residual | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 21:14, 5 h | ENDED. [20 reduced to four named lemmas](../../swarm/X199/REVIEW.md). Astra 221,392,106 tokens. Astra review 7,588,751 tokens. |
 | X200 | places of moving algebraic pressure data | worktree, Astra xhigh, 14-15, 4 GB | 2026-12-14 21:42, 5 h | ENDED. [21 reduced to 13 named lemmas, zero norm proved](../../swarm/X200/REVIEW.md). Astra 190,067,527 tokens. Astra review 7,559,302 tokens. |
 | X202 | physical rows of the rank one disk | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-14 22:05, 5 h | ENDED. [Physical rows of 12 proved](../../swarm/X202/result.md). Astra 4,895,131 tokens. |
-| X204 | the transverse kernel invariants | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 22:08, 5 h | ENDED. Integration pending. [13 constant case proved, seven moving lemmas open](../../swarm/X204/REVIEW.md). Referee audit passed. Astra 119,844,617 tokens. Astra review 4,611,490 tokens. |
+| X204 | the transverse kernel invariants | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 22:08, 5 h | ENDED. [13 constant case proved, seven moving lemmas open](../../swarm/X204/REVIEW.md). Referee audit passed. Astra 119,844,617 tokens. Astra review 4,611,490 tokens. |
 | X208 | the two moving conics at P5 | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 22:11, 5 h | ENDED. [22 deduced from 19–21 via a new invariant](../../swarm/X208/result.md). Astra 21,108,038 tokens. |
-| X209 | quartic transport and rigidity at P6 | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-14 22:19, 5 h | ENDED. Integration pending. [23 reduced to three finite calculations and earlier inputs](../../swarm/X209/REVIEW.md). Independent arithmetic passed. Astra 171,174,563 tokens. Astra review 5,664,813 tokens. |
+| X209 | quartic transport and rigidity at P6 | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-14 22:19, 5 h | ENDED. [23 reduced to three finite calculations and earlier inputs](../../swarm/X209/REVIEW.md). Independent arithmetic passed. Astra 171,174,563 tokens. Astra review 5,664,813 tokens. |
 | X210 | the clock and the curvature field | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 22:39, 5 h | ENDED. [All seven claims of 24 from 19](../../swarm/X210/result.md). Astra 123,045,209 tokens. |
 | X203 | the gauged disk in the rank one case | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-15 01:47, 5 h | ENDED. [12 proved with the full leaves](../../swarm/X203/result.md). Astra 29,145,462 tokens. |
 | X201 | formal moving arcs in the mixed case | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-15 02:03, 5 h | RUNNING. [Brief](../../swarm/X201/BRIEF.md). Prove the final local implication about the moving arc in 14. |
