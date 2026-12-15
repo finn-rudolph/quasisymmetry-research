@@ -1069,3 +1069,10 @@ if 'projects' in sys.argv:
 if 'edgeraw' in sys.argv:
     import corner
     corner.edges()
+if 'force' in sys.argv:
+    import localfast
+    localfast.start(sys.argv[sys.argv.index('force')+1])
+
+if 'forceproof' in sys.argv:
+    import localfast
+    localfast.final(localfast.differential())

@@ -197,6 +197,7 @@ def prove(k):
     cs0=split(cs[k],ds)
     s=pre
     for j,y in ps[k].items():
+        if len(y)>64:s+=beat(3,'elaborate the projected polynomial with its scalar coefficients')
         s+=f"""def {name(k,j)} (z : Jet F) : F := {poly(r,y,smooth)}
 
 """
@@ -210,6 +211,7 @@ def prove(k):
         names=sorted(ns[j])+[n]+([t] if f else [])
         sz=len(inp[j])+len(f or [])+len(co or [])
         eq='linear_combination ('+poly(r,co,smooth)+')*d.data.flow.unit' if co else 'all_goals ring'
+        if len(inp[j])>64:s+=beat(2,'elaborate the sum of recurrence products')
         s+=f"""def {n} (z : Jet F) : F := {ssum(inp[j])}
 
 set_option maxRecDepth 16384 in
