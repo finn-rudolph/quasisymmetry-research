@@ -478,6 +478,10 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X210–X212 briefs ready for 24, 25, 26. See LANES.
 
+- X208 deduced 22 from 19–21 at 2d16bf1. No new open lemma or GAP.
+  Shorter argument with a conserved H avoids (P2). The implication was
+  checked independently. Keep 22 open until dependencies pass.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
