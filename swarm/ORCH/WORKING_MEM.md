@@ -569,7 +569,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X231–X234 briefs ready for witnesses 12, 14, 17, 18–19. See LANES.
 
-- X212 started 2026-12-15 06:05 EST. Astra xhigh, 0-1, 5 GB, 5 h, worktree. the first cubic pair. Prove 26 using the residual and curve exclusion.
+- X212 at b3fc7ca derives 26 from 19, 20 and 25. No new open lemma or GAP. 20 and 25 remain open.
 
 - X223 started 2026-12-15 06:12 EST. Astra xhigh, 6-7, 5 GB, 5 h, worktree. the boundary curve for transcendental norm. Prove fast_branch for 20. X224 follows on the same module.
 
