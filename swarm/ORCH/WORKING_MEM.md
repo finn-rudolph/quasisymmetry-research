@@ -654,15 +654,15 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X241 started 2026-12-15 10:56 EST. Astra xhigh, 14-15, 5 GB, 5 h, worktree. logarithmic balances at curvature poles. Prove three end estimates of 25, including the fractional resonance.
 
-- X219 started 2026-12-15 11:14 EST. Astra xhigh, 6-7, 5 GB, 5 h, worktree. signed limits at zero curvature. Prove the two local zero-curvature comparisons of 21.
+- X219 paused at 3e8e1e5 at 13:00 after ~105 min. The ordinary
+  pressure audit passed. Eight closed identities open in four modules.
+  Cluster instructions in X219:swarm/X219/result.md for 7013569.
+  Supersedes aa250dd. Use an isolated pressure build, 64 GB, one Lean
+  thread, one calculation at a time. Include swarm/X219/cluster in the
+  archive. On return resume the writer with ~195 min in a free slot
+  to apply verified files and finish the two proofs, then referee.
 
 - X232 at 329d92b proved the mixed witness 14 at every pressure offset. No new open lemma or GAP. Combine with X226 and X233.
-
-- X219 requested cluster verification at aa250dd, 12:24. Deferred for
-  maintenance per user. Use X219:swarm/X219/NOTES.md, 64 GB, one Lean
-  thread, place the cluster copy of PlaceZeroSignedSlowH in a disposable
-  checkout. Three exact Boolean lemmas open locally after exit 137.
-  Agent notified. Check final notes for any consolidated build requests.
 
 - X241/third deferred, recorded REQ from 4af7564 and NOTE in JOBS.
   Use 98c73e7 and X241:swarm/X241/cluster/README.md after maintenance,
