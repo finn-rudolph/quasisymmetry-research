@@ -4,6 +4,11 @@ public import QS.Proofs.TransverseInvCorrect
 public import QS.Proofs.TransverseInvPlaceData
 public import QS.Proofs.TransverseInvConic
 public import QS.Proofs.TransverseInvLift
+public import QS.Proofs.TransverseAlgBranch
+public import QS.Proofs.TransverseAlgComponents
+public import QS.Proofs.TransverseAlgReverse
+public import QS.Proofs.TransverseAlgFinite
+public import QS.Proofs.TransverseAlgJoint
 
 /-! Companion 13. The moving state, retaining the real formal germ and
 the last two V equations. Nontrivial restrictions of ambient orders give
@@ -41,13 +46,90 @@ theorem Path.moving (h : Path z) (hf : Finite z) : Moving z := by
   obtain ⟨w,_,rfl⟩ := h.origin
   exact ⟨h.toFlow,h.changeK,rfl,⟨w.K,rfl⟩,⟨w.X,rfl⟩,⟨w.p,rfl⟩,⟨w.T,rfl⟩,⟨w.r,rfl⟩,hf⟩
 
+/-- X153 P, H, L and S with the transverse comparisons of X157/algebraic.
+Start with the pole over generic curvature, before using any curve rule. -/
+theorem Path.fast_center (h : Path z) (hj : J^2 = -1)
+    (hg : Transcendental (z.base J) z.G) (ho : IsOrder o)
+    (unit : ∀ a ∈ z.base J, a ≠ 0 → o a = 0) (pole : o z.G = -1) :
+    Fast.Center z J := sorry
+
+/-- Positive grading of a completed branch at F and survival of an
+angular coordinate after restriction to z=0, as in X153 Lemma F. -/
+theorem Path.fast_grading (h : Path z) (hj : J^2 = -1)
+    (hg : Transcendental (z.base J) z.G) (hf : Fast.Center z J) :
+    Fast.Visit z.c := sorry
+
 /-- X157/algebraic, transcendental norm exclusion at generic curvature. -/
 theorem Path.norm_algebraic (h : Path z) (hj : J^2 = -1) :
-    IsAlgebraic (z.base J) z.G := sorry
+    IsAlgebraic (z.base J) z.G := by
+  by_contra hg
+  obtain ⟨o,ho,hu,pole⟩ := exists_order_pole (show Transcendental (z.base J) z.G from hg)
+  have hf := h.fast_center hj hg ho hu pole
+  obtain ⟨F,iF,aF,bF,tF,cF,w,O,r,a⟩ := h.fast_grading hj hg hf
+  exact Fast.exclude r a
+
+/-- X153 G, the signed jets at a pole of p over generic K, followed
+by the table at infinity. In type II with X/p zero the Q equation
+gives the rate identity. No finite-base-pole exclusion is needed. -/
+theorem Path.signed_limits (h : Path z) (hj : J^2 = -1)
+    (hg : IsAlgebraic (z.base J) z.G) (hp : Transcendental (z.base J) z.p) :
+    ∃ o, Over o ∧ o z.K = -1 ∧ Tilt.Signed z o := sorry
+
+open QS.RankMixed.MixedArc in
+/-- The equal-size and tilt-dominant cases of X153 G. This step is
+only required if p is algebraic over the two independent coordinates. -/
+theorem Path.signed_sizes (h : Path z) (hj : J^2 = -1)
+    (hp : Transcendental (z.base J) z.p)
+    (ho : z.D (Tilt.offset z) = 0) {H : ℝ} (he : Tilt.offset z = algebraMap ℝ LField H)
+    {v : QS.MixedArc.Place LField} (q : PairPlace v J z.K z.X)
+    (dv : v.D = z.euler) (mp : z.p ∈ Tilt.field z J)
+    {m : ℚ} (p : v.Exact z.p (-m)) (lt : 0 < m) : 1 < m := sorry
+
+open QS.RankMixed.MixedArc in
+/-- X199/joint with n=1 and the transverse low terms. Q gives the
+bounded scaled rotation and its rate at a tie. Compare C through
+relative order X/p. -/
+theorem Path.joint_contact (h : Path z) (hj : J^2 = -1)
+    (hp : Transcendental (z.base J) z.p)
+    (ho : z.D (Tilt.offset z) = 0) {H : ℝ} (he : Tilt.offset z = algebraMap ℝ LField H)
+    {v : QS.MixedArc.Place LField} (q : PairPlace v J z.K z.X)
+    (dv : v.D = z.euler) (mp : z.p ∈ Tilt.field z J ∨ v.Exact z.p (-3))
+    {m : ℚ} (p : v.Exact z.p (-m)) (lt : 1 < m) : Joint.Data v z J m := sorry
+
+theorem Path.forced_tilt (h : Path z) (hj : J^2 = -1)
+    (hp : Transcendental (z.base J) z.p) (ho : z.D (Tilt.offset z) = 0) :
+    IsAlgebraic (z.base J) z.X := by
+  by_contra hx
+  obtain ⟨H,he,hn⟩ : ∃ H : ℝ, Tilt.offset z = algebraMap ℝ LField H ∧ Tilt.offset z ≠ 0 := by
+    obtain ⟨w,hw,rfl⟩ := h.origin
+    obtain ⟨H,e⟩ := Tilt.real_offset hw ho
+    exact ⟨H,e,Tilt.offset_ne hw⟩
+  obtain ⟨v,dv,q,b⟩ := Tilt.cubic h.toFlow h.changeK hj hx
+  rcases v.cases_bound z.p 0 with bd|⟨n,p,lt⟩
+  · rcases b with mp|e
+    · exact Tilt.finite h.toCorrect h.changeK hj ho he dv q mp bd
+    exact (by norm_num : (-3:ℚ) < 0).not_ge (e.le bd)
+  have pp : v.Exact z.p (- -n) := by rwa [neg_neg]
+  have l : 1 < -n := by
+    rcases b with mp|e
+    · exact h.signed_sizes hj hp ho he q dv mp pp (neg_pos.mpr lt)
+    rw [p.eq e]
+    norm_num
+  exact (h.joint_contact hj hp ho he q dv b pp l).excludes h.toCorrect
+    h.changeK hj he hn q dv b l pp
 
 /-- X157/algebraic, tilt algebraicity in the algebraic-norm case. -/
 theorem Path.tilt_algebraic (h : Path z) (hj : J^2 = -1)
-    (hg : IsAlgebraic (z.base J) z.G) : IsAlgebraic (z.base J) z.X := sorry
+    (hg : IsAlgebraic (z.base J) z.G) : IsAlgebraic (z.base J) z.X := by
+  by_cases hp : IsAlgebraic (z.base J) z.p
+  · have ht : z.T ∈ Tilt.coeff z J := by
+      apply QS.RankMixed.MixedArc.closure_sq (k := z.base J)
+      rw [show z.T^2 = z.G - z.p^2 from by rw [Jet.G,add_sub_cancel_left]]
+      exact sub_mem (Tilt.mem.mpr hg) (pow_mem (Tilt.mem.mpr hp) 2)
+    obtain ⟨w,hw,rfl⟩ := h.origin
+    exact Tilt.of_components hw h.changeK hj hp (Tilt.mem.mp ht)
+  obtain ⟨o,v,pole,s⟩ := h.signed_limits hj hg hp
+  exact h.forced_tilt hj hp (s.force h.toFlow h.changeK hj (Tilt.mem.mpr hg) v pole)
 
 theorem Path.algebraic (h : Path z) (hj : J^2 = -1) : Algebraic z J := by
   have g := h.norm_algebraic hj

@@ -78,8 +78,8 @@ theorem separate (d : IsRealDeriv E) (u : Mode E i a) (v : Sum E s b)
   | cons j s ih =>
     cases v with | @cons _ _ b c hb hc =>
       simp only [List.mem_cons,not_or] at miss
-      have he : (i:F)-j ≠ 0 := sub_ne_zero.mpr (Nat.cast_ne.mpr miss.1)
-      apply (mul_eq_zero.mp (show ((i:F)-j)*a = 0 from ?_)).resolve_left he
+      have he : (i:F)-j ≠ 0 := sub_ne_zero.mpr (Nat.cast_injective.ne miss.1)
+      refine (mul_eq_zero.mp (show ((i:F)-j)*a = 0 from ?_)).resolve_left he
       apply ih (a := ((i:F)-j)*a) (b := 2*E c-j*c)
       · unfold Mode at *
         rw [d.mul,d.sub,d.natCast,d.natCast]

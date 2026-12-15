@@ -79,12 +79,14 @@ theorem Principal.project (d : IsRealDeriv E) {G B S P : F}
     simp only [L,d.sub,d.mul,d.ofNat]
     linear_combination a.radial/2 - 4*a.rate
   have h : Mode E 0 H := by
-    simp only [Mode,H,d.sub,el,a.rate,Nat.cast_zero,L]
+    simp only [Mode,H,d.sub,el,a.rate,Nat.cast_zero]
+    unfold L
     ring
   have l : Mode E 1 L := by simp only [Mode,el,Nat.cast_one]; ring
   have p : Mode E 4 P := by simp only [Mode,a.rate,Nat.cast_ofNat]; ring
   have u : Mode E 6 U := by
-    simp only [Mode,U,d.sub,d.add,d.div_ofNat,d.mul,d.ofNat,el,Nat.cast_ofNat,L]
+    simp only [Mode,U,d.sub,d.add,d.div_ofNat,d.mul,d.ofNat,el,Nat.cast_ofNat]
+    unfold L
     linear_combination -2*a.speed - 15/4*a.radial
   have v : Mode E 7 V := by
     have e : 2 * E U = 6*U := by simpa [Mode] using u

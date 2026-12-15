@@ -77,7 +77,7 @@ theorem fixed_components (h : Correct z) (hk : z.D z.K ≠ 0)
     unfold b c
     repeat' first | assumption | apply A.add_mem | apply A.sub_mem | apply A.mul_mem |
       apply A.neg_mem | apply pow_mem | apply ofNat_mem
-  have qa := ((Head.tilt.mul (Head.const h₁)).rightZero (Head.const h₀).up).vanishes hx q
+  have qa := ((Head.tilt.mul (Head.const (σ := A.toSubalgebra.val) h₁)).rightZero (Head.const (σ := A.toSubalgebra.val) h₀).up).vanishes hx q
   rw [one_mul] at qa
   rw [qa,mul_zero,zero_add] at q
   have dg : z.D z.G = 0 := by simp only [Jet.G,h.der.add,h.der.sq,dp,dt]; ring
