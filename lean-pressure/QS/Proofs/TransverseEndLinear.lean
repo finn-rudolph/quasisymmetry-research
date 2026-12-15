@@ -1,6 +1,8 @@
 module
 
 public import QS.Proofs.TransverseEndQuadratic
+public import QS.Proofs.TransverseEndMixTrial
+public import QS.Proofs.TransverseEndMixRemove
 public import QS.Proofs.TransverseInvPath
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
@@ -27,7 +29,17 @@ correction equations are needed even for the leading-profile test. -/
 theorem Growing.mixed_excluded (w : Growing z s J 1 Y) (h : Path z)
     (p : PlaceData z o' J u θ σ) (hk : o' z.K < 0)
     (scale : s.m = -o' z.K/2) (pi0 : z.c.higher 1 3 = z.c.e*z.c.j/4)
-    (t : s.Top z.T 1 T) (r : MixedRoot z Y T) : False := sorry
+    (t : s.Top z.T 1 T) (r : MixedRoot z Y T) : False := by
+  obtain ⟨g⟩ := complexChart s p.imag h.toFlow
+  obtain ⟨y,q,e,h2⟩ := r
+  have a : (T/Y)^2 = -119795/3711 := by rw [div_pow,y,q];norm_num
+  obtain ⟨S,hs,eq⟩ := g.liftSquare _ a
+  obtain ⟨d,v,l⟩ := mixedTrial z S hs e pi0 h2
+  have f : MixPoint z s J Y g d.S := by
+    refine ⟨w,?_,y⟩
+    rw [v,eq,mul_div_cancel₀ _ w.nz]
+    exact t
+  exact Mix.impossible l (f.test h.toCorrect l) pi0 h2
 
 theorem PlaceData.linearLimit (p : PlaceData z o' J u θ σ) (h : Path z)
     (hk : o' z.K < 0) (x : ¬ OrdGe o' z.X 0) : ∃ y : ℝ, LinearEnd z o' y := by

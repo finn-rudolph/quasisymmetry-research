@@ -70,12 +70,12 @@ theorem trialOne (z : Jet F) (he : z.c.e = -6-80*(-1/9)) (hi : z.c.higher 1 3 = 
   let d : Trial := ⟨-1/9,-9,pp,qq,rr,tt,uu,vv,ww⟩
   refine ⟨d,rfl,⟨by norm_num [d],he,Or.inl rfl,?_,?_⟩,?_⟩
   · simp only [TestJet.shapeQ,d,Series4.pure,Series4.mk.injEq,he]
-    refine ⟨by ring,rfl,?_,?_,?_⟩
+    refine ⟨by ring,True.intro,?_,?_,?_⟩
     · linear_combination hpp
     · linear_combination hqq
     · linear_combination hrr
   · simp only [TestJet.shapeC,d,Series4.pure,Series4.mk.injEq,hi,he]
-    refine ⟨rfl,?_,?_,?_,?_⟩
+    refine ⟨True.intro,?_,?_,?_,?_⟩
     · linear_combination htt
     · linear_combination huu
     · linear_combination hvv
@@ -121,12 +121,12 @@ theorem trialTwo (z : Jet F) (he : z.c.e = -6-80*(5/583)) (hi : z.c.higher 1 3 =
   let d : Trial := ⟨5/583,583/5,pp,qq,rr,tt,uu,vv,ww⟩
   refine ⟨d,rfl,⟨by norm_num [d],he,Or.inr rfl,?_,?_⟩,?_⟩
   · simp only [TestJet.shapeQ,d,Series4.pure,Series4.mk.injEq,he]
-    refine ⟨by ring,rfl,?_,?_,?_⟩
+    refine ⟨by ring,True.intro,?_,?_,?_⟩
     · linear_combination hpp
     · linear_combination hqq
     · linear_combination hrr
   · simp only [TestJet.shapeC,d,Series4.pure,Series4.mk.injEq,hi,he]
-    refine ⟨rfl,?_,?_,?_,?_⟩
+    refine ⟨True.intro,?_,?_,?_,?_⟩
     · linear_combination htt
     · linear_combination huu
     · linear_combination hvv
