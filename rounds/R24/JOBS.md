@@ -219,3 +219,4 @@ report).
 | 12-14 23:03 | ORCH/replayX198 | REQ | - | Six-kernel replay of PressureRows at d3be304 with build 33130078. |
 | 12-14 23:03 | ORCH/replayX198 | SUB | 33130975 | d3be304, four cores and 32 GiB on mit_preemptable, 35 min. |
 | 12-14 23:22 | ORCH/replayX198 | OUT | 33130975 | COMPLETED (exit 0:0) on mit_preemptable, node1375, 4 cores, 32G; start 12-14 23:05, end 12-14 23:18, elapsed 730 s (limit 00:35:00); no restart; batch step peak 12.5 GB. No gen_solve output in the log; it ends: `All six kernels accepted X198 d3be3045bfd5c75718e6f31b364256ac3856e854.`; shell_job rc=0. Logs `rounds/R24/cluster_out/ORCH_replayX198/replayX198_33130975.txt`. All six kernels accepted 19. |
+| 12-15 12:41 | X241/third | REQ | - | Pressure Lean at X241 commit 98c73e7, two large C43 kernel checks. 2 cores, 32 GiB, 60 min. Local share stalled. Independent progress continues. (swarm/X241/cluster/README.md) |
