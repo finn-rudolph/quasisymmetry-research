@@ -88,7 +88,7 @@ theorem from_generators [IsNoetherianRing A]
   have hI : I ≤ p.closed.radical := Ideal.span_le.mpr (by rintro _ ⟨x,rfl⟩; exact hy x)
   obtain ⟨k,hk⟩ := Ideal.exists_pow_le_of_le_radical_of_fg hI hfg
   have h' : p.m ≤ (I.map (p.ev 2)).comap (p.q 2) := by
-    rw [← hs]
+    apply le_trans (le_of_eq hs.symm)
     apply Ideal.span_le.mpr
     intro x hx
     change p.q 2 x ∈ I.map (p.ev 2)
@@ -110,7 +110,7 @@ theorem from_generators [IsNoetherianRing A]
   apply p.red_zero.mp
   change p.factor (by omega : 1 ≤ n) (p.q n x) = 0
   rw [← he]
-  exact p.closed_mem.mp (hk hz) n _
+  exact p.closed_mem.mp (hk hz) n (by omega)
 
 variable {p}
 
@@ -119,14 +119,16 @@ theorem Rising.survive [IsNoetherianRing A] [IsDomain A] (r : p.Rising) (h : p.I
   by_contra! he
   have he' : ∀ x ∈ p.m, ∃ y ∈ p.closed.radical, p.ev 2 y = p.q 2 x := by
     intro x hx
-    induction h x hx with
+    have hu := h x hx
+    clear hx
+    induction hu with
     | @pos x i hi hw =>
       let _ := p.finite 2
       exact ⟨p.piece i x,he i hi x,hw.proj_same⟩
     | nonpos hm ha hw =>
       obtain ⟨z,hz,he⟩ := p.nonpos_piece hm ha hw
       exact ⟨z,Ideal.le_radical hz,he⟩
-    | add ih jh =>
+    | add _ _ ih jh =>
       obtain ⟨z,hz,he⟩ := ih
       obtain ⟨w,hw,hf⟩ := jh
       exact ⟨z+w,add_mem hz hw,by rw [map_add,he,hf,map_add]⟩

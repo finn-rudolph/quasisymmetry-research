@@ -35,7 +35,7 @@ theorem da (hp : w.p ≠ 0) : w.D w.a = w.e-w.L*w.a := by
 theorem ds (hp : w.p ≠ 0) : w.D w.S = w.f-2*w.L*w.S := by
   rw [S,w.D.leibniz,sq,w.D.leibniz,smul_eq_mul,smul_eq_mul,smul_eq_mul,w.dc hp,
     w.apply (derivative ℂ w.β)]
-  unfold f L S
+  unfold f L
   ring
 
 theorem p1 (hp : w.p ≠ 0) : w.c^2 * derivative ℂ w.p = w.L := by

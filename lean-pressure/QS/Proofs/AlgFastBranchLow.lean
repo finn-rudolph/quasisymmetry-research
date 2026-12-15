@@ -34,10 +34,10 @@ def quotientD (D : Derivation ℂ A A) (I : Ideal A) (h : ∀ x ∈ I, D x ∈ I
 
 theorem spectrum_bound [FiniteDimensional ℂ A] (D : Derivation ℂ A A) :
     ∃ C : ℝ, ∀ a : ℂ, C ≤ a.re → ∀ x, Weight D a x → x = 0 := by
-  obtain ⟨r,hr⟩ := (D.toLinearMap.finite_hasEigenvalue.image Complex.re).bddAbove
+  obtain ⟨r,hr⟩ := ((End.finite_hasEigenvalue D.toLinearMap).image Complex.re).bddAbove
   refine ⟨r+1,fun a ha x hx => ?_⟩
   by_contra h
-  have hh : D.toLinearMap.HasEigenvalue a := by
+  have hh : End.HasEigenvalue D.toLinearMap a := by
     rw [weight_iff] at hx
     obtain ⟨n,hn⟩ := hx
     apply End.hasEigenvalue_of_hasGenEigenvalue (k := n)
@@ -46,7 +46,7 @@ theorem spectrum_bound [FiniteDimensional ℂ A] (D : Derivation ℂ A A) :
       simpa only [End.mem_genEigenspace_nat,LinearMap.mem_ker,pow_apply_eq_iterate,lower] using hn
     rw [he] at hm
     exact h hm
-  have := hr (show a.re ∈ Complex.re '' {a | D.toLinearMap.HasEigenvalue a} from ⟨a,hh,rfl⟩)
+  have := hr (show a.re ∈ Complex.re '' {a | End.HasEigenvalue D.toLinearMap a} from ⟨a,hh,rfl⟩)
   linarith
 
 namespace Fixed

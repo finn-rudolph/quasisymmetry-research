@@ -34,7 +34,7 @@ theorem Split.lift (h : p.Split x) (n : ℕ) (hn : 2 ≤ n) :
       exact .zero _ _
     rw [← p.cut_q hn,hb,← p.part_cut,p.cut_q]
     exact hw.proj_same
-  | add ih jh =>
+  | add _ _ ih jh =>
     obtain ⟨x,hx,he⟩ := ih
     obtain ⟨y,hy,hf⟩ := jh
     exact ⟨x+y, by rw [map_add]; exact .add hx hy,by rw [map_add,he,hf,map_add]⟩
@@ -132,13 +132,12 @@ theorem IntegralRates.product (x y : A) (i : ℕ) :
       p.step_proj hn _ _
     rw [map_sub,sub_eq_zero]
     simp only [map_sum,map_mul,he]
-    rw [map_mul]
     exact (h.all n hn' x).convolve (h.all n hn' y) _
   have hn₀ : n = 1 := by omega
   subst n
   have hab (a : A) : Weight (p.jet 1) 0 (p.q 1 a) := by
     obtain ⟨c,hc⟩ := p.residue a
-    have e := p.vanish.mpr (n := 1) (by rw [pow_one]; exact hc)
+    have e : p.q 1 (a-algebraMap ℂ A c) = 0 := p.vanish.mpr (by rw [pow_one]; exact hc)
     rw [map_sub,sub_eq_zero,(p.q 1).commutes] at e
     rw [e]
     exact .scalar _ _
@@ -146,11 +145,12 @@ theorem IntegralRates.product (x y : A) (i : ℕ) :
     .pure le_rfl (by rw [Nat.cast_zero]; exact hab a)
   change p.factor hn (p.ev 1 _) = 0
   let _ := p.finite 1
+  suffices p.ev 1 (p.piece i (x*y) - ∑ q ∈ Finset.HasAntidiagonal.antidiagonal i,
+      p.piece q.1 x * p.piece q.2 y) = 0 by rw [this,map_zero]
   simp only [map_sub,ev_piece,map_sum,map_mul]
-  rw [map_mul (p.q 1)]
   have he := (h₀ x).convolve (h₀ y) i
   unfold part
-  rw [he,sub_self,map_zero]
+  rw [he,sub_self]
 
 end
 

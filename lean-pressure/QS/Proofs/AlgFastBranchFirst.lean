@@ -38,7 +38,7 @@ theorem prod {x y : u.ring} (hx : x ∈ u.coords.J) (hy : y ∈ u.coords.J) :
   exact Ideal.mul_mem_mul hx hy
 
 theorem square {x : u.ring} (hx : x ∈ u.coords.J) : u.q x^2 = 0 := by
-  rw [_root_.sq,u.prod hx hx]
+  rw [_root_.sq (u.q x),u.prod hx hx]
 
 theorem first_l : u.q u.l = u.q u.A := by
   rw [l,u.q_sub,map_mul,u.prod u.bu u.vu,sub_zero]
@@ -125,7 +125,7 @@ private theorem angular_jet {k l p v m t e z : u.ring}
       -24*(1+v^2)*e + v*a + m*b + t*c + z*d := by
     unfold Tests.angular a b c d
     ring
-  rw [id,map_add,map_add,map_add,map_add,map_mul,map_mul,map_mul,map_mul,map_mul,
+  rw [id,map_add,map_add,map_add,map_add,map_mul,map_mul,map_mul,map_mul,map_mul,map_mul,
     u.reduce hv ha,u.reduce hm hb,u.reduce ht hc,u.reduce hz hd]
   simp only [map_mul,map_add,map_pow,map_ofNat,u.q_neg,map_one,map_zero,u.square hv]
   ring

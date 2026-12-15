@@ -63,7 +63,7 @@ theorem Falling.zero (n : ℕ) (hn : 2 ≤ n) (h : p.IntegralRates) : x ∈ p.lo
       intro z hz
       induction hz with
       | pure hi hw => exact .pure hi (hw.map q.toLinearMap hd)
-      | add ih jh => rw [map_add]; exact .add ih jh
+      | add _ _ ih jh => rw [map_add]; exact .add ih jh
     have hw : Weight d f.a (g x) := by
       apply Weight.eigen
       change g (p.D x) = _

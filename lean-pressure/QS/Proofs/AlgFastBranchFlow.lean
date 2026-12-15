@@ -1,7 +1,7 @@
 module
 
 public import QS.Proofs.AlgFastBranchFirst
-public import QS.Proofs.AlgFastBranchModel
+public import QS.Proofs.AlgFastBranchConstruction
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
@@ -51,7 +51,7 @@ theorem first_signed {e f z : u.ring} (hr : u.radial e ∈ u.coords.J^2)
     (hz : z ∈ u.coords.J) (ha : u.angular e f z ∈ u.coords.J^2) :
     u.deltaS f + (-12*u.T+12*u.B+7*u.S) ∈ u.coords.J^2 := by
   have h := u.first_s (u.e_at_F hr) hz ha
-  have hj : u.j₀^2 = -1 := by rw [j₀,← map_pow,u.sq,map_neg,map_one]
+  have hj : u.j₀^2 = -1 := Subtype.ext u.sign
   have id : u.deltaS f + (-12*u.T+12*u.B+7*u.S) =
       -u.j₀ * (f-2*u.l*u.σ + (12*u.v+12*u.β+7*u.σ)) := by
     unfold deltaS v β σ
@@ -66,11 +66,40 @@ theorem Ival : w.i^2 * w.D w.x = w.D w.i := by
   rw [w.D.leibniz,map_sub,w.D.map_one_eq_zero,smul_eq_mul,smul_eq_mul] at hh
   linear_combination w.D w.i*hi - w.i*hh
 
+/-- Keep the coefficientwise module structure of Laurent series
+on the ambient side. Only multiplication is needed to restrict. -/
+def chartD (w : Polar) (R : Subalgebra ℂ Germ) (h : ∀ x ∈ R, w.D x ∈ R) :
+    Derivation ℂ R R where
+  toFun x := ⟨w.D x,h x x.property⟩
+  map_add' x y := Subtype.ext (map_add w.D x.val y.val)
+  map_smul' c x := by
+    apply Subtype.ext
+    change w.D (↑(c • x)) = (↑(c • (⟨w.D x,h x x.property⟩ : R)) : Germ)
+    rw [Algebra.smul_def,Algebra.smul_def]
+    change w.D (algebraMap ℂ Germ c * x.val) = algebraMap ℂ Germ c * w.D x.val
+    rw [w.D.leibniz,w.D.map_algebraMap,smul_zero,add_zero,smul_eq_mul]
+  map_one_eq_zero' := Subtype.ext (w.D.map_one_eq_zero)
+  leibniz' x y := Subtype.ext (by
+    change w.D (x.val*y.val) = x.val*w.D y.val+y.val*w.D x.val
+    rw [w.D.leibniz,smul_eq_mul,smul_eq_mul])
+
+theorem closedOn (w : Polar) {R : Subalgebra ℂ Germ} {S : Set Germ}
+    (hg : R = Algebra.adjoin ℂ S) (h : ∀ x ∈ S, w.D x ∈ R) : ∀ x ∈ R, w.D x ∈ R := by
+  subst R
+  intro x hx
+  induction hx using Algebra.adjoin_induction with
+  | mem x hx => exact h x hx
+  | algebraMap c => rw [w.D.map_algebraMap]; exact zero_mem _
+  | add _ _ _ _ ih jh => rw [map_add]; exact add_mem ih jh
+  | mul _ _ hx hy ih jh =>
+    rw [w.D.leibniz, smul_eq_mul, smul_eq_mul]
+    exact add_mem (mul_mem hx jh) (mul_mem hy ih)
+
 theorem stable {e f : u.ring} (he : e.val = w.e) (hf : f.val = w.f) (hn : w.n ∈ u.ring) :
     ∀ x ∈ u.ring, w.D x ∈ u.ring := by
   have hx : w.D w.x ∈ u.ring := u.Xval ⟨w.n,hn⟩ rfl ▸ (u.deltaX ⟨w.n,hn⟩).property
   have hl : w.L ∈ u.ring := u.l_val ▸ u.l.property
-  apply on_generators w.D (show u.ring = Algebra.adjoin ℂ u.gens from rfl)
+  apply closedOn w (show u.ring = Algebra.adjoin ℂ u.gens from rfl)
   intro x h
   simp only [gens,Set.mem_insert_iff,Set.mem_singleton_iff] at h
   rcases h with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
@@ -96,8 +125,8 @@ theorem flow (h : ∀ x ∈ u.ring, w.D x ∈ u.ring)
     {e f z : u.ring} (he : e.val = w.e) (hf : f.val = w.f) (hn : w.n ∈ u.ring)
     (hr : u.radial e ∈ u.coords.J^2)
     (hz : z ∈ u.coords.J) (ha : u.angular e f z ∈ u.coords.J^2) :
-    u.coords.Flow (restrictD w.D u.ring h) := by
-  let δ := restrictD w.D u.ring h
+    u.coords.Flow (chartD w u.ring h) := by
+  let δ := chartD w u.ring h
   refine ⟨?_,Subtype.ext u.dt,?_,Subtype.ext u.db,?_,Subtype.ext (w.dy u.hp),?_,?_⟩
   · have hx : δ u.X = u.deltaX ⟨w.n,hn⟩ := Subtype.ext (u.Xval _ rfl).symm
     change δ u.X + u.X ∈ u.coords.J^2
@@ -127,7 +156,7 @@ variable {d : PressureData} {J : Set ℝ} {s : ℝ} {h : Chart d J s}
 
 theorem invariant (h : Chart d J s) (u : Signed (polar h)) :
     ∃ hD : ∀ x ∈ u.ring, (polar h).D x ∈ u.ring,
-      u.coords.Flow (restrictD (polar h).D u.ring hD) := by
+      u.coords.Flow (chartD (polar h) u.ring hD) := by
   have hn : (polar h).n ∈ u.ring := u.ring.algebraMap_mem (d.profiles.n : ℂ)
   obtain ⟨hq,ha⟩ := lift_rows h.regular h.center h.particular h.rows
   obtain ⟨e,he,hr⟩ := u.radial_solution hn (constants d s) hq
@@ -135,7 +164,7 @@ theorem invariant (h : Chart d J s) (u : Signed (polar h)) :
   exact ⟨u.stable he hf hn,u.flow _ he hf hn hr hz h₀⟩
 
 def chartLift (u : Signed (polar h)) (hD : ∀ x ∈ u.ring, (polar h).D x ∈ u.ring) :
-    Coordinates.Lift d s u.coords (restrictD (polar h).D u.ring hD) where
+    Coordinates.Lift d s u.coords (chartD (polar h) u.ring hD) where
   ι := u.ring.val
   inj := Subtype.val_injective
   j := u.j

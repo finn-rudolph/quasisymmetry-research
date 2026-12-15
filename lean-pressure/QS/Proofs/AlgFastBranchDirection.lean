@@ -32,7 +32,7 @@ theorem Small.add (hx : v.Small x) (hy : v.Small y) : v.Small (x+y) := by
   rcases hx with rfl|hx
   · rwa [zero_add]
   rcases hy with rfl|hy
-  · rwa [add_zero]
+  · rw [add_zero]; exact .inr hx
   by_cases hx' : x = 0
   · rw [hx',zero_add]; exact .inr hy
   by_cases hy' : y = 0

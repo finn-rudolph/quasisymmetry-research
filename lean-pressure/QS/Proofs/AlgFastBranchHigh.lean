@@ -119,7 +119,7 @@ theorem Rising.unbounded [IsDomain A] [IsNoetherianRing A] (h : p.Rising) (k : �
     have hn' := Nat.find_spec hn
     cases h₀ : Nat.find hn with
     | zero => rw [h₀] at hn'; simp at hn'
-    | succ j => exact ⟨j,h₀ ▸ hn',Nat.find_min hn (by omega)⟩
+    | succ j => exact ⟨j,h₀ ▸ hn',not_not.mp (Nat.find_min hn (show j < Nat.find hn by omega))⟩
   have hw : Weight (p.jet (j+1)) ((i:ℂ)*h.a) (p.q (j+1) (h.f^i)) := by
     apply Weight.eigen
     have he := p.vanish.mpr (show (h.g-algebraMap ℂ A h.a)*h.f^i ∈ p.m^(j+1) by

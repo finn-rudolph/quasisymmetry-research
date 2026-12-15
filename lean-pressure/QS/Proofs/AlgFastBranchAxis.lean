@@ -31,7 +31,7 @@ def y₀ : u.horizon := ⟨w.Y,Algebra.subset_adjoin (by simp [basic])⟩
 def c₀ : u.horizon := ⟨w.c,Algebra.subset_adjoin (by simp [basic])⟩
 def ℓ : u.horizon := ⟨w.ell,Algebra.subset_adjoin (by simp [basic])⟩
 
-def λ₀ := u.a₀-u.b₀*u.t₀
+def rate₀ := u.a₀-u.b₀*u.t₀
 
 theorem finite : Algebra.FiniteType ℂ u.horizon :=
   .adjoin_of_finite (by simp [basic])
@@ -76,7 +76,7 @@ include d in
 theorem specialize (x : Germ) (hx : x ∈ u.horizon) :
     ∃ p : ℂ[X], v.Small (x-aeval w.ell p) := by
   induction hx using Algebra.adjoin_induction with
-  | algebraMap c => exact ⟨C c,.inl (by rw [aeval_C,sub_self])⟩
+  | algebraMap c => exact ⟨Polynomial.C c,.inl (by rw [aeval_C,sub_self])⟩
   | add x y _ _ ih jh =>
     obtain ⟨p,hp⟩ := ih
     obtain ⟨q,hq⟩ := jh
@@ -101,7 +101,7 @@ theorem specialize (x : Germ) (hx : x ∈ u.horizon) :
     · exact ⟨-4,by rw [map_neg,map_ofNat,sub_neg_eq_add]; exact d.s_small⟩
     · exact ⟨0,by rw [map_zero,sub_zero]; exact Direction.norm_small v⟩
     · exact ⟨0,by rw [map_zero,sub_zero]; exact d.pole⟩
-    · exact ⟨X,.inl (by rw [aeval_X,sub_self])⟩
+    · exact ⟨Polynomial.X,.inl (by rw [aeval_X,sub_self])⟩
 
 def axisIdeal (d : Direction v u) : Ideal u.horizon where
   carrier := {x | ∃ p : ℂ[X], v.Small (x.val-w.ell*aeval w.ell p)}
@@ -122,13 +122,25 @@ def axisIdeal (d : Direction v u) : Ideal u.horizon where
 
 theorem proper : axisIdeal d ≠ ⊤ := by
   intro h
-  have hh : 1 ∈ axisIdeal d := by rw [h]; exact Ideal.mem_top
+  have hh : 1 ∈ axisIdeal d := by rw [h]; simp
   obtain ⟨p,hp⟩ := hh
   have hs : (1:Germ)-w.ell*aeval w.ell p = 0 :=
     hp.unique (sub_mem (one_mem _) (mul_mem (ell_base w) (poly_base w p)))
-  have he : (1:ℂ[X]) = X*p := (transcendental_iff_injective.mp (ell_trans w))
+  have he : (1:ℂ[X]) = Polynomial.X*p := (transcendental_iff_injective.mp (ell_trans w))
     (by rw [map_one,map_mul,aeval_X]; exact sub_eq_zero.mp hs)
   simpa using congrArg Polynomial.constantCoeff he
+
+theorem sub_image {K : Type} [CommRing K] [Algebra ℂ K] (χ : u.horizon →ₐ[ℂ] K)
+    (x y : u.horizon) : χ (x-y) = χ x - χ y := map_sub χ x y
+
+theorem neg_image {K : Type} [CommRing K] [Algebra ℂ K] (χ : u.horizon →ₐ[ℂ] K)
+    (x : u.horizon) : χ (-x) = -(χ x) := map_neg χ x
+
+theorem sub_linear (L : u.horizon →ₗ[ℂ] ℂ)
+    (x y : u.horizon) : L (x-y) = L x - L y := map_sub L x y
+
+theorem sub_diff (D : Derivation ℂ u.horizon u.horizon)
+    (x y : u.horizon) : D (x-y) = D x - D y := map_sub D x y
 
 structure Star (u : Signed w) (χ : u.horizon →ₐ[ℂ] ℂ) : Prop where
   x : χ u.x₀ = 0
@@ -143,15 +155,15 @@ structure Star (u : Signed w) (χ : u.horizon →ₐ[ℂ] ℂ) : Prop where
 include d in
 theorem star : ∃ χ, Star u χ := by
   let _ := u.finite
-  obtain ⟨χ,hχ⟩ := point (axisIdeal d) (proper d)
+  obtain ⟨χ,hχ⟩ := point (A := u.horizon) (axisIdeal d) (proper d)
   have h (x : u.horizon) (hx : v.Small x.val) : χ x = 0 :=
     hχ x ⟨0,by rw [map_zero,mul_zero,sub_zero]; exact hx⟩
   refine ⟨χ,h _ d.x,?_,h _ d.a,?_,?_,h _ (Direction.norm_small v),h _ d.pole,?_⟩
   · have hh := h (u.t₀-1) d.t_small
-    rw [map_sub,map_one] at hh
+    rw [sub_image,map_one] at hh
     exact sub_eq_zero.mp hh
   · have hh := h (u.b₀-2) d.b_small
-    rw [map_sub,map_ofNat] at hh
+    rw [sub_image,map_ofNat] at hh
     exact sub_eq_zero.mp hh
   · have hh := h (u.s₀+4) d.s_small
     rw [map_add,map_ofNat] at hh
