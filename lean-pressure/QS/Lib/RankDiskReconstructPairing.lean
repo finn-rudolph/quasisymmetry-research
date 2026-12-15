@@ -1,6 +1,6 @@
 module
 
-public import QS.Lib.RankDiskReconstructArea
+public import QS.Lib.RankDiskReconstructFlat
 import QS.Lib.RankDiskAxis
 import QS.Lib.RankDiskJet
 import QS.Lib.RankDiskFrame
@@ -17,9 +17,10 @@ In the moving variables the covariant equations (`covariant_x`, `covariant_y`) r
 `⟪B/F, ∂ₓX⟫ + Λ z/F = ρ ∂ₓH̃/F` and `⟪B/F, ∂_z X⟫ - Λ x/F = ρ ∂_z H̃/F` (`pairing_x`, `pairing_y`;
 the shear `y = z - s x`). On the jets the left sides are `E₁`, `E₂` of the actual shape (with the
 frame link `jet_velocity` for `B/F` and the source induction for `Λ`), and the right sides have
-vanishing jets when the multiplier `ρ` is flat at the axis (`jet_multiplier_flat`). Hence `E₁`,
-`E₂` vanish through degree four (`pairing_of_velocity`), which gives the tangent pivot
-`x E₁ + z E₂ = 0` and the curl pivot `∂ₓE₂ - ∂_z E₁ = 0` in the needed degrees. -/
+vanishing jets since the multiplier `ρ` is flat at the axis (`jet_multiplier_flat`,
+`RankDiskReconstructFlat`). Hence `E₁`, `E₂` vanish through degree four (`pairing_of_velocity`),
+which gives the tangent pivot `x E₁ + z E₂ = 0` and the curl pivot `∂ₓE₂ - ∂_z E₁ = 0` in the
+needed degrees. -/
 
 @[expose] public section
 
@@ -101,17 +102,6 @@ theorem SmoothSl.axial_mul {F : ℝ × ℝ × ℝ → ℝ} (c : ℝ → ℝ) (hF
 /-! ### The multiplier -/
 
 variable {V : Set E3} {B : E3 → E3} {p : E3 → ℝ} {d : RankOne.Disk}
-
-/-- The multiplier `ρ` in the moving variables. -/
-def multMoving (d : RankOne.Disk) (x : ℝ × ℝ × ℝ) : ℝ := d.ρ (x.1, d.unshear x)
-
-/-- **Open (flatness of the multiplier).** The jets of `ρ ∘ unshear` vanish to every order at the
-axis. Needs: `bounds` (`RelativeBounds`) with `n = 1` at the center and `critical` give
-`iteratedFDeriv ℝ i ρ (l, 0) = 0` for all `i` (as in `multiplier_center` for `i = 0`); the jets of
-`z ↦ ρ(l, z.1, z.2 - s z.1)` are values of these iterated derivatives (an induction over the degree
-with `highOrder_succ_of_d`, using `iteratedFDeriv_succ_apply_left` for the partial derivatives). -/
-theorem jet_multiplier_flat (hd : IsStrengthDisk V B p d) :
-    ∀ N : ℕ, HighOrder (N + 1) (jetPoly (multMoving d) N) := sorry
 
 /-! ### The covariant pairing in the moving variables -/
 

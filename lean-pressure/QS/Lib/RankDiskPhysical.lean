@@ -26,9 +26,10 @@ finite equations that hold on every gauged strength disk.
   `RankDisk.matches_linear` (RankDiskFrameMatch). The cumulative reconstruction through degree four
   (`reconstructed`) is reduced (M253) by an induction on the degree (RankDiskReconstructInduction,
   RankDiskReconstructStep) to six physical links on the actual jets (RankDiskReconstructLinks:
-  `jet_normalized`, `jet_force`, `jet_tangent`, `jet_norm`, `jet_area`, `jet_curl`), which remain
-  open. The rows `2 ≤ m ≤ 4` (`rows`) remain a named open lemma; `RankDisk.rows_of_links` derives
-  them from the same links. -/
+  `jet_normalized`, `jet_force`, `jet_tangent`, `jet_norm`, `jet_area`, `jet_curl`). These are
+  proved from the physical equations except for one named open lemma, the frame link
+  `RankDisk.jet_velocity` (RankDiskReconstructVelocity). The rows `2 ≤ m ≤ 4` (`rows`) remain a
+  named open lemma; `RankDisk.rows_of_links` derives them from the same links. -/
 
 @[expose] public section
 
