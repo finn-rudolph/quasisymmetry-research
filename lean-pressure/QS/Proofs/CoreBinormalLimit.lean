@@ -1,58 +1,64 @@
 module
 
-public import QS.Proofs.CoreBinormalTop
+public import QS.Proofs.CoreBinormalMoving
 public import QS.Defs.CoreAction
 public import QS.Defs.RotationJets
+import QS.Proofs.CoreVariationRows
+import QS.Proofs.CoreVariationLaplace
 
-/-! The limiting form X154/rank_one (15) (lane M256, companion 38). **Open.**
-
-Write `E_t = inside U Γ s t` and let `M` bound `j⁵(U, V)` on `E_t` (the source divides by
-`C_ε = sup_{E_ε} |j⁵(U, V)|`). `limiting_form` states, uniformly on `E_t` for small `t`,
-$$
- ∇⁵U = e L ⊗ N^{⊗5} + o(M),\qquad ∇⁵V = f L ⊗ N^{⊗5} + o(M),
-$$
-with `e = L·(∇⁵U)(N,…,N)`, `f = L·(∇⁵V)(N,…,N)` (`topCoeff`), `L = binormalField B p`,
-`N = normalField B p`.
-
-**Route of the source.** Take converging subsequences of points of `E_t` and of normalized
-fifth jets as `t` decreases; the limit point is on the core. Lower jets vanish in the limit
-(`hlower`), so the frozen identities hold exactly on the top homogeneous polynomials:
-* (14) with `m = 4` (`hest`) gives `u₅ = 0`;
-* (2) gives `B·∇U₅ = B·∇V₅ = 0`, both transverse divergences zero, `U₅ ∥ L`, `(V₅)_T = 0`,
-  so `U₅ = e x⁵ L`;
-* `d₅ = c_n (V₅)_N` (using `L(DH) = 0` on the core) and `Δd₅ = 0` by (5);
-* in (6), `T_{V₅} = δ ∂_y (V₅)_N`, `P` is tangent to the core and `S d₅ = c_n δ ∂ₓ∂_y (V₅)_N`, so
-  `G·ΔU₅ - 4 c_n δ ∂ₓ∂_y (V₅)_N = 0`; the first term is a multiple of `x³`, the second harmonic,
-  so both vanish, `(V₅)_N = 0` and `V₅ = f x⁵ L`.
-Here (13) is `hframe` (`M e = 0`, `⟨n, Mn⟩ = 0`, `δ = ⟨e, Mn⟩/r ≠ 0`); `P = 2Dc` tangent and
-`L(DH) = 0` on the core follow from `c = c₀²(o - x)` along the circle and `M e = 0`.
-
-**What it needs.** The variation setting (identities (2), (5), (6) of M247), (13), (14) with
-`m = 4`, the lower-jet bound and the shrinking of `E_t` to `Γ` (`IsAngularFilling.shrinking`).
-
-**How it is used.** `top_coefficients_small` (`CoreBinormalPropagate`) and
-`smallTopJet_of_limitingForm` (`CoreBinormalTop`). -/
+/-! X154/rank_one (15), in the uniform formulation of M256.
+`Regime.formX` and `Regime.formY` are the pointwise limiting tensor statements.
+Here the unit vectors may move with the base point. Each has the prescribed
+limit on the core, and the rank-one tensor contracts to its own scalar
+coefficient because both limiting vectors have unit norm. -/
 
 public section
-
 namespace QS.CoreBinormal
 
-open QS.CoreVariation
+open scoped ContDiff Topology
+open Filter Set QS.CoreVariation
 
-/-- **X154/rank_one (15)**, the limiting form of the normalized fifth jets. Open. -/
-theorem limiting_form {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
-    {Φ : ℝ → E3 → E3} {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ} {F₀ A₀ Ψ₀ : ℝ} {o e : E3}
-    {r : ℝ} (hF : IsAngularFilling U Γ B p s I)
-    (hC : HasCoreData U Γ B p s I Φ K Ψ A a F₀ A₀ Ψ₀) (hΓ : IsAxisCircle Γ o e r)
-    (hM : MatchesRotationToAllOrders Γ K o e)
-    (hker : ∀ x ∈ Γ, primitiveRank Ψ x = 1 ∧ primitiveHessian Ψ x e = 0)
-    {W₀ W₁ : Set E3} (hS : Setting W₀ B K p) (hΓW₀ : Γ ⊆ W₀) (hW₀U : W₀ ⊆ U)
-    (hflat : ∀ x ∈ Γ, ∀ n : ℕ,
-      iteratedFDeriv ℝ n (varU B K o e) x = 0 ∧ iteratedFDeriv ℝ n (varV B o e) x = 0)
-    (hframe : ∀ x ∈ Γ, IsKernelFrame B K p Ψ o e r (F₀ / A₀) x)
-    (hW₁ : IsOpen W₁) (hΓW₁ : Γ ⊆ W₁) (hW₁W₀ : W₁ ⊆ W₀) (hest : HasJetEstimate W₁ B K p o e)
-    (hlower : HasSmallLowerJets U Γ s I (varU B K o e) (varV B o e)) :
+variable {x o e v n : E3} {W Γ U : Set E3} {I : Set ℝ} {X Y B K Z : E3 → E3}
+    {p Ψ s f g : E3 → ℝ} {d : ℕ} {P : Scan x} {r c : ℝ} {l : List E3}
+
+theorem Tube.Tiny.estimate {T : Tube U Γ s I X Y} (h : T.Tiny f) {η : ℝ} (he : 0 < η) :
+    ∀ᶠ t in T.small, ∀ M : ℝ, (∀ z ∈ inside U Γ s t, jetNorm 5 X Y z ≤ M) →
+      ∀ y ∈ inside U Γ s t, |f y| ≤ η * M := by
+  filter_upwards [h.uniform he] with t ht M hM y hy
+  rcases ((jetNorm_nonneg _).trans (hM _ hy)).eq_or_lt with h0 | hm
+  · rw [← h0, mul_zero]
+    by_contra! hn
+    let a := (η + 1) / |f y|
+    have ha : 0 < a := by unfold a; positivity
+    have hh := ht a ⟨ha, fun z hz =>
+      (mul_nonpos_of_nonneg_of_nonpos ha.le ((hM z hz).trans h0.ge)).trans zero_le_one⟩ y hy
+    rw [abs_mul, abs_of_pos ha, show a * |f y| = η + 1 from div_mul_cancel₀ _ hn.ne'] at hh
+    linarith
+  have h1 := ht M⁻¹ ⟨inv_pos.mpr hm, fun z hz =>
+    (inv_mul_le_iff₀ hm).mpr (by rw [mul_one]; exact hM _ hz)⟩ y hy
+  rw [abs_mul, abs_of_pos (inv_pos.mpr hm), inv_mul_le_iff₀ hm, mul_comm] at h1
+  exact h1
+
+theorem limiting_form (H : Regime U Γ s I W B K p Ψ o e r c) :
     HasLimitingForm U Γ s I (varU B K o e) (varV B o e) (binormalField B p)
-      (normalField B p) := sorry
+      (normalField B p) := by
+  intro η hη
+  let L := binormalField B p
+  let N := normalField B p
+  let diff := fun (X : E3 → E3) (l : Fin 5 → Fin 3) (k : Fin 3) (y : E3) =>
+    pds (List.ofFn l) (comp X k) y - topCoeff X L N y * L y k * ∏ j, N y (l j)
+  have hX (l k) : H.tube.Tiny (diff (varU B K o e) l k) := fun x hx P ht =>
+    (H.axes hx).discrepancy (H.plane hx) (H.formX hx ht) (H.jet hx ht).X
+      (H.setting.varU_smooth o e) l k
+  have hY (l k) : H.tube.Tiny (diff (varV B o e) l k) := fun x hx P ht =>
+    (H.axes hx).discrepancy (H.plane hx) (H.formY hx ht) (H.jet hx ht).Y
+      (H.setting.varV_smooth o e) l k
+  have hall := eventually_all.mpr fun l => eventually_all.mpr fun k =>
+    ((hX l k).estimate hη).and ((hY l k).estimate hη)
+  obtain ⟨v, hv, hh⟩ := hall
+  refine ⟨v, hv, ?_⟩
+  intro t ht htv M hM y hy l k
+  have hs := hh t ht htv l k
+  exact ⟨hs.1 M hM y hy, hs.2 M hM y hy⟩
 
 end QS.CoreBinormal

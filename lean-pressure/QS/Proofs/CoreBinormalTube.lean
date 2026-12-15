@@ -52,11 +52,11 @@ theorem near {p : E3 → Prop} (hp : ∀ᶠ y in 𝓝ˢ Γ, p y) :
   univ_sets := by simp
   sets_of_superset := by
     intro A D h hAD
-    simp only [mem_setOf_eq] at h ⊢
+    simp only [mem_ofPred_eq] at h ⊢
     exact h.mono fun t ht a ha y hy => hAD (ht a ha y hy)
   inter_sets := by
     intro A D h h'
-    simp only [mem_setOf_eq] at h h' ⊢
+    simp only [mem_ofPred_eq] at h h' ⊢
     exact (h.and h').mono fun t ht a ha y hy => ⟨ht.1 a ha y hy, ht.2 a ha y hy⟩
 
 @[expose] def Test (P : Scan x) := (P.u : Filter (E3 × ℝ)) ≤ T.samples

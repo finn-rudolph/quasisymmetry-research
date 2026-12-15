@@ -31,7 +31,7 @@ private theorem increases {f : ℝ → ℝ} {a : ℝ} (hd : HasDerivAt f a 0) (h
   filter_upwards [hd.tendsto_slope_zero_right.eventually (lt_mem_nhds ha),
     self_mem_nhdsWithin] with t ht ht'
   have ht0 : 0 < t := ht'
-  simp only [zero_add, smul_eq_mul, mem_Ioi] at ht
+  simp only [zero_add, smul_eq_mul] at ht
   exact sub_pos.mp (pos_of_mul_pos_right ht (inv_pos.mpr ht0).le)
 
 private theorem at_barrier_max {y : E3} (hy : y ∈ S)

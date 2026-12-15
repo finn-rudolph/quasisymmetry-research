@@ -24,7 +24,7 @@ X154/rank_one, following its order:
 * the uniform estimate (14): `CoreBinormal.jet_estimate`;
 * oscillation on sublevels: `CoreBinormal.small_oscillation`;
 * lower jets small on the sublevels: `CoreBinormal.small_lower_jets` (proved);
-* the limiting form (15): `CoreBinormal.limiting_form` (open);
+* the limiting form (15): `CoreBinormal.limiting_form`;
 * propagation and the mean (16)–(17), `e, f = o(1)`: `CoreBinormal.top_coefficients_small`
   (open);
 * the fifth jet is `o(1)`: `CoreBinormal.smallTopJet_of_limitingForm` (proved);
@@ -62,8 +62,12 @@ public theorem QS.BinormalKernelRotation.proof : QS.BinormalKernelRotation := by
   have hlower : HasSmallLowerJets U Γ s I (varU B K o e) (varV B o e) :=
     small_lower_jets hS.isOpen hΓW₀ (hS.varU_smooth o e) (hS.varV_smooth o e) hflat
       hF.shrinking (small_oscillation hF hC (fun x hx => (hker x hx).1) hΓ hc hframe)
-  have hform := limiting_form hF hC hΓ hM hker hS hΓW₀ hW₀U hflat hframe hW₁ hΓW₁ hW₁W₀
-    hest hlower
+  have T : Tube U Γ s I (varU B K o e) (varV B o e) :=
+    ⟨(hF.shrinking U hUo hF.axis.1).imp (fun _ h => h.1),
+      fun t ht => (hF.enclosed t ht).1, hF.shrinking, hlower⟩
+  have H : Regime U Γ s I W₀ B K p Ψ o e r (F₀ / A₀) :=
+    ⟨T, tangent_levels T hF hC (fun x hx => (hker x hx).1), hS, hΓW₀, hΓ, hc, hframe⟩
+  have hform := limiting_form H
   have hcoef := top_coefficients_small hF hC hΓ hM hker hS hΓW₀ hW₀U hflat hframe hW₁ hΓW₁
     hW₁W₀ hest hlower hform
   have htop := smallTopJet_of_limitingForm (norm_binormalField_le B p) (norm_normalField_le B p)
