@@ -3,6 +3,8 @@ module
 public import QS.Proofs.ParticularPlaceC
 public import QS.Lib.ParticularPlaceCZeroValue
 public import QS.Lib.ParticularPlaceInitial
+public import QS.Lib.ParticularPlaceSecondRoot
+import Mathlib.Tactic.LinearCombination
 
 /-! Local reductions at curvature zeros. -/
 
@@ -21,17 +23,35 @@ theorem zero_growth (hv : IsPlace v) (hk : v (d.coord s 0) < 1) :
     v (d.coord s 0 ^ 2 * d.coord s 2) ≤ 1 ∧
     v (d.coord s 0 ^ 2 * d.coord s 3) ≤ 1 := sorry
 
+theorem constants_inverse : Rows.constants d s 2 * Rows.constants d s 3 = 1 := by
+  change (d.profiles.n : ℂ) * ((d.profiles.n⁻¹ : ℝ) : ℂ) = 1
+  rw [← Complex.ofReal_mul, mul_inv_cancel₀ a.reg.transverse, Complex.ofReal_one]
+
 /-- D §1. The second possibility with nonzero leading speed. -/
 theorem zero_second (hv : IsPlace v) (hk : v (d.coord s 0) < 1) {j b : ℂ}
     (hj : j ^ 2 = -1) (hb : b ≠ 0) (h1 : b ≠ 1)
     (hz : ZeroData v d.profiles.n (d.coord s 0) (d.germX s) (d.coord s 2) (d.coord s 3)
-      (2 * (j * b) - j) (j * b) b) : False := sorry
+      (2 * (j * b) - j) (j * b) b) : False := by
+  apply a.motion.second a.constants_inverse (Face.raw_germ a.reg a.mem a.part a.rows.1 a.curve)
+    hv hk hj hb h1 hz
+  intro he
+  change (d.profiles.I₂ : ℂ) ^ 2 - 3 * j * (d.profiles.b 1 1 : ℂ) = 0 at he
+  have hs : ((d.profiles.I₂ ^ 2 : ℝ) : ℂ) =
+      ((0 : ℝ) : ℂ) + j * ((3 * d.profiles.b 1 1 : ℝ) : ℂ) := by
+    push_cast
+    linear_combination he
+  obtain ⟨hB, hI⟩ := real_sign hj hs
+  change (d.profiles.b 1 1 : ℂ) = 0 ∧ (d.profiles.I₂ : ℂ) = 0
+  norm_num at hB hI
+  simp [hB, hI]
 
 /-- D §1. The first possibility with nonzero leading speed. -/
 theorem zero_first (hv : IsPlace v) (hk : v (d.coord s 0) < 1) {j b : ℂ}
     (hj : j ^ 2 = -1) (hb : b ≠ 0) (h1 : b ≠ 1)
     (hz : ZeroData v d.profiles.n (d.coord s 0) (d.germX s) (d.coord s 2) (d.coord s 3) j (j * b) b) :
-    v (d.coord s 2 ^ 2 + d.coord s 3 ^ 2) ≤ 1 := sorry
+    v (d.coord s 2 ^ 2 + d.coord s 3 ^ 2) ≤ 1 :=
+  a.motion.first a.constants_inverse (Face.raw_germ a.reg a.mem a.part a.rows.1 a.curve)
+    hv hk hj hb h1 hz
 
 /-- D §2. Vanishing leading speed. -/
 theorem zero_slow (hv : IsPlace v) (hk : v (d.coord s 0) < 1) {j : ℂ}

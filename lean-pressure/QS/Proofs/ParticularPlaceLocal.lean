@@ -3,6 +3,7 @@ module
 public import QS.Proofs.ParticularPlaceZero
 public import QS.Proofs.ParticularPlaceC
 public import QS.Lib.ParticularPlaceRegular
+public import QS.Lib.ParticularPlaceSignedFace
 
 /-! The finite coefficient tests from X151 C, E and H. -/
 
@@ -28,7 +29,8 @@ theorem finite_quartic (hv : IsPlace v) (hk : v (d.coord s 0) = 1) :
     HasLimit v ((d.coord s 0) ^ 2) K →
       98 * K * A - 91 * K * d.profiles.I₂ - 61 * d.profiles.n = 0 := sorry
 
-theorem finite_signed (hv : IsPlace v) (hk : v (d.coord s 0) = 1) :
+/-- Only the reduced N coefficient from X151 H remains here. -/
+theorem finite_n (hv : IsPlace v) (hk : v (d.coord s 0) = 1) :
     Scale a.curve v (d.germX s)⁻¹ →
     1 < v (d.germX s) →
     HasLimit v ((d.germX s)⁻¹ * (d.coord s 2)) 1 →
@@ -39,16 +41,17 @@ theorem finite_signed (hv : IsPlace v) (hk : v (d.coord s 0) = 1) :
     HasLimit v ((d.coord s 2) ^ 2 + (d.coord s 3) ^ 2) g →
       let A := (d.profiles.I₂ : ℂ) ^ 2 - 3 * j * (d.profiles.b 1 1 : ℂ)
       let d := dCoef d.profiles
-      76 * g + 8 * A + (7 - 3 * d) * K = 0 ∧
-      877 * g + 32 * A + (130 - 40 * d) * K = 0 ∧
-      -716 * A - 335 * d * K - 8932 * g + 1220 * K = 0 := sorry
+      (-716) * A - 335 * d * K - 8932 * g + 1220 * K = 0 := sorry
 
 theorem finite_polar (hv : IsPlace v) (hk : v (d.coord s 0) = 1) :
     v (d.germX s) ≤ 1 → 1 < v (d.coord s 2) →
     ∀ j : ℂ, j ^ 2 = -1 →
     HasLimit v ((d.coord s 2)⁻¹ * (d.coord s 3)) (-j) →
     v ((d.coord s 2) ^ 2 + (d.coord s 3) ^ 2) ≤ 1 →
-    False := sorry
+    False := by
+  intro hx hp j hj hy hg
+  exact a.motion.polar_false hv hk hx hp hj hy hg a.c
+    (Rows.m_germ a.reg a.mem a.part a.rows.1 a.curve)
 
 theorem finite (hv : IsPlace v) (hk : v (d.coord s 0) = 1) :
     v (d.germX s) ≤ 1 ∧ v (d.coord s 2) ≤ 1 ∧ v (d.coord s 3) ≤ 1 := by
@@ -58,7 +61,10 @@ theorem finite (hv : IsPlace v) (hk : v (d.coord s 0) = 1) :
       fun l hx hp hd _ => a.c.fractional l hk hx hp hd,
       fun l hx hp hd he A K hy hk' =>
         ⟨a.c.regular l hk hx hp hd hy hk', a.finite_quartic hv hk l hx hp hd he A K hy hk'⟩,
-      a.finite_signed hv hk, a.finite_polar hv hk⟩
+      fun l hx hp hd j K g hj hy hk' hg =>
+        have he := a.c.signed (Rows.m_germ a.reg a.mem a.part a.rows.1 a.curve)
+          l hk hx hp hd hj hy hk' hg
+        ⟨he.1, he.2, a.finite_n hv hk l hx hp hd j K g hj hy hk' hg⟩, a.finite_polar hv hk⟩
   exact e.finish a.motion a.q hv hk a.nonzero
 
 end QS.PressurePlace.Orbit

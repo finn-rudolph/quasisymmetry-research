@@ -30,13 +30,13 @@ def substitute (σ : ℕ → Formula) (N : ℕ) : CPoly → Formula
   | [] => zeroF
   | a :: p => add (mul (c a.1) (substituteM σ a.2 N)) (substitute σ N p)
 
-theorem val_power (x : ℕ → ℂ) (e : Formula) (j : ℕ) :
+theorem val_power {R : Type*} [CommRing R] (x : ℕ → R) (e : Formula) (j : ℕ) :
     (power e j).val x = e.val x ^ j := by
   induction j with
   | zero => simp [power, val]
   | succ j ih => rw [power, val, ih, pow_succ]
 
-theorem val_substituteM (x : ℕ → ℂ) (σ : ℕ → Formula) (m N : ℕ) :
+theorem val_substituteM {R : Type*} [CommRing R] (x : ℕ → R) (σ : ℕ → Formula) (m N : ℕ) :
     (substituteM σ m N).val x = ∏ i ∈ Finset.range N, (σ i).val x ^ digit m i := by
   induction N with
   | zero => simp [substituteM, val]
@@ -47,7 +47,7 @@ theorem val_substituteM (x : ℕ → ℂ) (σ : ℕ → Formula) (m N : ℕ) :
       rw [h, pow_zero, mul_one, ih]
     · rw [val, ih, val_power]
 
-theorem val_substitute (x : ℕ → ℂ) (σ : ℕ → Formula) {N : ℕ} {p : CPoly}
+theorem val_substitute {R : Type*} [CommRing R] (x : ℕ → R) (σ : ℕ → Formula) {N : ℕ} {p : CPoly}
     (hb : p.all (fun e => decide (e.2 < 256 ^ N)) = true) :
     (substitute σ N p).val x = eval (fun i => (σ i).val x) p := by
   induction p with
