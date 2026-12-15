@@ -79,6 +79,7 @@ theorem fixed_components (h : Correct z) (hk : z.D z.K ≠ 0)
       apply A.neg_mem | apply pow_mem | apply ofNat_mem
   have qa := ((Head.tilt.mul (Head.const (σ := A.toSubalgebra.val) h₁)).rightZero (Head.const (σ := A.toSubalgebra.val) h₀).up).vanishes hx q
   rw [one_mul] at qa
+  change a = 0 at qa
   rw [qa,mul_zero,zero_add] at q
   have dg : z.D z.G = 0 := by simp only [Jet.G,h.der.add,h.der.sq,dp,dt]; ring
   have z₀ := quadratic_r h.toFlow hk (a := 8*z.G) (b := b) (c := c)

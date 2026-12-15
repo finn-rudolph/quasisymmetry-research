@@ -33,7 +33,7 @@ theorem no_real_line {E : F → F} (h : IsRealDeriv E) {u v k a b : F}
   have n : cross E u v ≠ 0 := by
     intro f
     rw [f,zero_pow (by decide : 2 ≠ 0),zero_add] at e
-    exact (pow_ne_zero _ (div_ne_zero (neg_ne_zero hk) (by norm_num))) e
+    exact (pow_ne_zero _ (div_ne_zero (neg_ne_zero.mpr hk) (by norm_num))) e
   have de := congrArg E e
   simp only [h.zero,h.add,h.sq,h.div_ofNat,h.neg,dk] at de
   have dc : E (cross E u v) = 2 * cross E u v := by
@@ -106,7 +106,7 @@ theorem slope (h : Correct z) (hk : z.D z.K ≠ 0)
   have q := forced h ho he
   unfold line at q
   have m := ((Head.num (σ := σ) (x := z.X) 2).sub (.real z.c.e)).sub (.num 3)
-  have y := zero (((m.mul (.const k)).mul (.tilt.pow 2)).add (g.sub j).up)
+  have y := zero (((m.mul (.const k)).mul (Head.tilt.pow 2)).add (g.sub j).up)
     (show _ = 0 by unfold d at q; linear_combination -q)
   simp only [one_pow,mul_one,add_zero] at y
   have ee : algebraMap ℝ R z.c.e = -1 := by
@@ -121,7 +121,6 @@ theorem slope (h : Correct z) (hk : z.D z.K ≠ 0)
     rw [← map_mul,← map_one σ]
     exact congrArg σ (Subtype.ext h.unit)
   refine ⟨ee,?_⟩
-  rw [map_sub,map_pow]
   linear_combination -σ ⟨z.K,k⟩/4*f - cross E (σ ⟨z.p,p⟩) (σ ⟨z.T,t⟩)*eq
 
 end Tilt

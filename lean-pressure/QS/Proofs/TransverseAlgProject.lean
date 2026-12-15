@@ -35,12 +35,14 @@ theorem select_modes (d : IsRealDeriv E) {H L P U V Y Z : F}
     (u : Mode E 6 U) (v : Mode E 7 V) (y : Mode E 4 Y) (z : Mode E 7 Z)
     (n : (H+L+P)*(-3*L/8+U+V) = (L/2+2*P)^2/4 + (Y+Z)^2) :
     L = 0 ∧ Z = 0 ∧ P^2 + Y^2 = 0 := by
+  have uv := l.mul d u
+  have py := (p.sq d).add d (y.sq d)
   have hL : L^2 = 0 := by
     refine separate d (l.sq d) (Sum.cons ((h.mul d l).scale d (6/7))
       (.cons ((l.mul d p).scale d 2)
       (.cons ((h.mul d u).scale d (-16/7))
-      (.cons (((h.mul d v).add d (l.mul d u)).scale d (-16/7))
-      (.cons (((l.mul d v).sub d ((p.sq d).add d (y.sq d))).scale d (-16/7))
+      (.cons (((h.mul d v).add d uv).scale d (-16/7))
+      (.cons (((l.mul d v).sub d py).scale d (-16/7))
       (.cons ((p.mul d u).scale d (-16/7))
       (.cons (((p.mul d v).sub d ((y.mul d z).scale d 2)).scale d (-16/7))
       (.cons ((z.sq d).scale d (16/7)) .nil)))))))) (by decide) ?_

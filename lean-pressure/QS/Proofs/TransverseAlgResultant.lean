@@ -29,7 +29,7 @@ theorem quartic (h : IsRealDeriv E) (ha : E a = 0) (hb : E b = 0) (hc : E c = 0)
   by_contra n
   have m₁ := congrArg E e
   simp only [h.add,h.mul,h.cube,h.sq,show E (u^4) = 4*u^3*E u by
-    simpa using h.pow u 3,h.ofNat,ha,hb,hc,hd,h.zero] at m₁
+    have q := h.pow u 3; norm_num at q; exact q,h.ofNat,ha,hb,hc,hd,h.zero] at m₁
   have e₁ : 512*u^3 + 3*a*u^2 + 2*b*u + c = 0 := by
     apply mul_right_cancel₀ n
     linear_combination m₁
@@ -125,7 +125,7 @@ theorem slope (h : IsRealDeriv E) (ha : E a = -2*(a+1)) (na : E a ≠ 0)
   refine nu (quartic h ?_ ?_ ?_ ?_ l)
   all_goals
     simp only [h.add,h.sub,h.mul,h.sq,h.cube,show E (d^4) = 4*d^3*E d by
-      simpa using h.pow d 3,h.ofNat,h.one,hd]
+      have q := h.pow d 3; norm_num at q; exact q,h.ofNat,h.one,hd]
     ring
 
 end Joint

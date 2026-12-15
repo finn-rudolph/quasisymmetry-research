@@ -30,7 +30,7 @@ def area (z : Jet F) := z.p * z.D z.T - z.T * z.D z.p
 def low (z : Jet F) :=
   let i := algebraMap ℝ F z.c.I
   let j := algebraMap ℝ F z.c.j
-  -4*j*z.p*z.r + 4*((i^2-3*z.G)*z.r-d z)*z.T +
+  (-4)*j*z.p*z.r + 4*((i^2-3*z.G)*z.r-d z)*z.T +
     8*z.G*z.r^2 + (d z-2-8*i*z.G)*z.r + 4*i - 2*algebraMap ℝ F z.c.P
 
 def line (z : Jet F) (H : F) :=

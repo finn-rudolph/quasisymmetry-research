@@ -60,7 +60,7 @@ theorem finite (h : Correct z) (hk : z.D z.K ≠ 0) (hj : J^2 = -1)
   have ku : v.Exact z.K 0 := ⟨left_ne_zero_of_mul_eq_one h.unit,
     q.unit _ memK (left_ne_zero_of_mul_eq_one h.unit)⟩
   have ru : v.Exact z.r 0 := ⟨right_ne_zero_of_mul_eq_one h.unit,
-    q.unit _ (memr h) (right_ne_zero_of_mul_eq_one h.unit)⟩
+    q.unit _ (memr h.toFlow) (right_ne_zero_of_mul_eq_one h.unit)⟩
   have gu : v.Exact z.G 0 := ⟨h.spin,q.unit _ (memG he) h.spin⟩
   have k : z.K ∈ B := ⟨sub memK,ku.bound⟩
   have r : z.r ∈ B := ⟨sub (memr h.toFlow),ru.bound⟩

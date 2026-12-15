@@ -51,8 +51,9 @@ theorem log_rule (h : Flow z) (hk : z.D z.K ≠ 0) (hj : J^2 = -1)
   have t := rule z.K k nk
   rw [h.eulerK hk,pole,Rat.cast_neg,Rat.cast_one,neg_one_mul] at t
   have hr := v.add_exact (mul_ne_zero (neg_ne_zero.mpr nu) nk)
-    (show o (-u*z.K) = -1-θ by rw [v.mul _ _ (neg_ne_zero.mpr nu) nk,
-      v.neg nu,ou,pole]; ring) t (by linarith)
+    (show o (-u*z.K) = -1-θ by
+      rw [v.mul _ _ (neg_ne_zero.mpr nu) nk,v.neg nu,ou,pole]
+      ring) t (by linarith)
   rw [add_sub_cancel,v.mul _ _ two_ne_zero nk,v.numOrd 2,pole] at hr
   have th : θ = 0 := by linarith [hr.2]
   subst θ

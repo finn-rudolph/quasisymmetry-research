@@ -95,7 +95,7 @@ theorem Front.tie (q : Front v m a d u) (P : QS.MixedArc.Germ F)
     rw [pe] at e
     exact q.move.absurd e
   have t : ψ U = 0 := by
-    refine slope w.hd ?_ na (fun e => q.ad.absurd ((ker A).mp e).sm) ?_ ?_ ?_
+    refine slope (d := ψ D) w.hd ?_ na (fun e => q.ad.absurd ((ker A).mp e).sm) ?_ ?_ ?_
     · rw [w.deriv_eq,← map_one ψ,← map_add,← map_ofNat ψ 2,← map_neg,← map_mul]
       apply congrArg ψ
       refine Subtype.ext (show P.D a = -2*(a+1) from ?_)

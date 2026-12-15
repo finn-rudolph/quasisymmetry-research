@@ -8,7 +8,7 @@ public import QS.Proofs.TransverseAlgBranch
 public import QS.Proofs.TransverseAlgComponents
 public import QS.Proofs.TransverseAlgReverse
 public import QS.Proofs.TransverseAlgFinite
-public import QS.Proofs.TransverseAlgJoint
+public import QS.Proofs.TransverseAlgRapid
 
 /-! Companion 13. The moving state, retaining the real formal germ and
 the last two V equations. Nontrivial restrictions of ambient orders give
@@ -90,11 +90,18 @@ open QS.RankMixed.MixedArc in
 bounded scaled rotation and its rate at a tie. Compare C through
 relative order X/p. -/
 theorem Path.joint_contact (h : Path z) (hj : J^2 = -1)
-    (hp : Transcendental (z.base J) z.p)
     (ho : z.D (Tilt.offset z) = 0) {H : ℝ} (he : Tilt.offset z = algebraMap ℝ LField H)
     {v : QS.MixedArc.Place LField} (q : PairPlace v J z.K z.X)
     (dv : v.D = z.euler) (mp : z.p ∈ Tilt.field z J ∨ v.Exact z.p (-3))
-    {m : ℚ} (p : v.Exact z.p (-m)) (lt : 1 < m) : Joint.Data v z J m := sorry
+    {m : ℚ} (p : v.Exact z.p (-m)) (lt : 1 < m) : Joint.Data v z J m := by
+  have a : Joint.Pole v z J H m := ⟨h.toCorrect,h.changeK,hj,ho,he,q,dv,p,lt⟩
+  obtain ⟨j,s⟩ := a.choose_sign
+  apply s.data
+  rcases mp with b|b
+  · exact s.bound b
+  · have e : m = 3 := neg_injective (p.eq b)
+    subst m
+    exact Joint.Rapid.bound s
 
 theorem Path.forced_tilt (h : Path z) (hj : J^2 = -1)
     (hp : Transcendental (z.base J) z.p) (ho : z.D (Tilt.offset z) = 0) :
@@ -115,7 +122,7 @@ theorem Path.forced_tilt (h : Path z) (hj : J^2 = -1)
     · exact h.signed_sizes hj hp ho he q dv mp pp (neg_pos.mpr lt)
     rw [p.eq e]
     norm_num
-  exact (h.joint_contact hj hp ho he q dv b pp l).excludes h.toCorrect
+  exact (h.joint_contact hj ho he q dv b pp l).excludes h.toCorrect
     h.changeK hj he hn q dv b l pp
 
 /-- X157/algebraic, tilt algebraicity in the algebraic-norm case. -/
