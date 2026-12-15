@@ -92,8 +92,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–11, 31 and 42. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 14,496 declarations on 5f1f5d9. Six-kernel checks
+- Proved 01–11, 18, 31 and 42. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
+  Ordinary check PASS, 15,573 declarations on d81810b. Six-kernel checks
   passed 01–11, 31, 42 and all twenty-five proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
@@ -377,7 +377,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M253 accepted at 9e7b6a2. Final check passed. Reconstruction in 12
   needs jet_velocity. See review for tangent term and pairing corrections.
-  Combined M250 and M253 at 5264ac0, checking in job 33116500.
+  Combined M250 and M253 at 5264ac0, passed job 33116500, merged 32b6d28.
 
 - M254 started 2026-12-14 18:48 EST. Opus xhigh, 2-3, 4 GB, 5 h, worktree. radial transport for the definite disk. Prove the force, gauge and splitting assertions of 18.
 
@@ -395,6 +395,28 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   M255 has a provisional result only. Referee the full successor work.
 
 - X187 started 2026-12-14 19:54 EST. Astra xhigh, 4-5, 4 GB, 5 h, worktree. the remaining Frenet identities. Prove the two local jet identities to close 32.
+
+- X188 started 2026-12-14 19:55 EST. Astra xhigh, 8-11, 4 GB, 5 h, worktree. the local chart near a definite axis. Construct a smooth local Boozer chart for 17.
+
+- Next proof work X189 (33), X190 (14 and 15), X195 (12),
+  X196 (39), X197 (34) and X198 (19). All Astra xhigh.
+
+- X191 finished proof of 18 at 9a5a6ec with M254's saved progress.
+  Combined at d81810b, passed job 33120000, merged 88e91a2. Replay RadialTransport in job 33121522.
+
+- X189 started 2026-12-14 20:36 EST. Astra xhigh, 2-3, 4 GB, 5 h, worktree. local continuation at nonzero pairing. Prove the local Carleman implication required for 33.
+
+- X187 proved both Frenet identities and 32 at 21a6458. Integrate after
+  X191, replay ResonantAzimuthal. No new open lemma, no GAP.
+
+- X190 started 2026-12-14 20:38 EST. Astra xhigh, 4-5, 4 GB, 5 h, worktree. fourth degree identities in the mixed case. Connect two proved identities in 14 and 15 and finish degree four.
+
+- X194 36 proved at ae869af, no open lemma or GAP. Also
+  QS.CoreFormal.without_density by 03, for all ranks. Consider simplifying
+  the 40 proof after 36–39. This gives formal agreement, not a tube alone.
+  Integrate with M257 and replay FormalRotation.
+
+- X195 started 2026-12-14 20:47 EST. Astra xhigh, 0-1, 4 GB, 5 h, worktree. the velocity jet in the rank one disk. Close jet_velocity to prove the reconstruction step of 12.
 
 ## Round 23
 
@@ -498,8 +520,10 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   passed 3a5e111 + patch with 42.44 GiB peak. Shipped the four built
   modules and logs, exact stage hashes confirmed at 7e428fb.
   Prior requests integrated. The warm cluster cache for new integrated
-  builds is out/ORCH/checkM234/run-33094929-0/project/lean-pressure.
-  Keep that cache and check.log intact. Verified build b9fecbf, 44 statements.
+  builds is out/ORCH/checkM253/run-33116500-0/project/lean-pressure.
+  Keep that cache and its check.log and slurm stdout intact.
+  Verified 5264ac0, 44 statements, 15,301 declarations. Previous cache
+  33094929 was used through the X191 build.
   Stopped the duplicate local X181 check after the cluster passed.
   Use the cluster for integrated checks with pressure_merged.sh. Inspect
   the per-attempt output before recording a result. A restart is private.
@@ -532,7 +556,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   with the proof heading and an X ID. Review using pressure_proof_review.sh
   when required. See HOWTO. The last Opus turns M250 and M253–257 were
   asked to wrap up. The main .stop flags prevent any Claude restart.
-  Once each launcher has exited remove its ORCH stop flag before review.
+  All six Opus processes ended. M250 and M253 concluded their current
+  turns, were reviewed and merged. X191–194 are the four active handoffs.
 
 - User, 14 Dec 07:42. Up to six parallel agents, superseding the four
   in rules/ORCH.md. Keep the user's rules files intact. Use 0-1, 2-3,
@@ -563,4 +588,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X195 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X199 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
