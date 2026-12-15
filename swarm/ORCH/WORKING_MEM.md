@@ -92,8 +92,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–12, 15, 17–19, 24, 31–33, 36–38 and 42. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 68,429 declarations on 2a42963. Six-kernel checks
+- Proved 01–12, 14–15, 17–19, 24, 31–38 and 42. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
+  Ordinary check PASS, 72,909 declarations on 9739c7d. Six-kernel checks
   passed 01–11, 17–19, 31–33, 36–38, 42 and all twenty-five proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
@@ -520,7 +520,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   and pressure_elimination still block both 39 and 40.
   X216 and X217 ready for the two open lemmas. Serialize, shared CoreZeroOpen.
 
-- X201 proved 14 at e4dd0f0. No new open lemma, no GAP. Integrate with X207.
+- X201 proved 14 at e4dd0f0. No new open lemma, no GAP. Integrated with X207.
 
 - X206 at 9b84654 proved the fixed mode lemma of 34. The high mode lemma
   moved unchanged into ZeroJoinHigh. No new open lemma or GAP.
@@ -546,7 +546,11 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - X225–X229 ready for 23 and 13 and 21. See LANES and respect shared files.
 
 - X207 proved zeroJoin_high_modes and 34 at b35f40f. No new open lemma
-  or GAP. Check 35 too, then replay ZeroPairingJoin and PropagateRotation.
+  or GAP. Combined at 9739c7d with X201. 14, 34 and 35 proved, merged
+  99a4872. Ordinary check 2,318 s including the queue. Add
+  BinormalMixedRigidity, ZeroPairingJoin and PropagateRotation to
+  the pending replays of ActiveClockField, RankOneDisk and
+  BinormalSliceRigidity. X235 checks on the new combined build.
 
 - Local audit of X204 and X209 passed at b9fa90d. Wall time in the axiom
   phase alone exceeded 18 min. X230 brief ready for the cost of
