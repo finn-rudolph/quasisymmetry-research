@@ -421,7 +421,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X187, X194 and X192 combined at f6f0162, passed job 33121699, merged 918fbdb.
   All six kernels accepted 32, 36 and 37 in 33122601.
 
-- X196 proof review of ec7bc23 since 01:36. 39 reduced to two local estimates besides 32 and 33. Astra 179,753,727 tokens.
+- X196 accepted at e355339. Two open local lemmas for 39. No GAP. See
+  X196/REVIEW for the point fit and source corrections, continuation for
+  leads on both proofs. The other dependencies in 32 and 33 already passed.
 
 - X188 proved the local chart, closing 17, at 7c5ea8e. No new open lemma
   or GAP. Included in the X189 check.

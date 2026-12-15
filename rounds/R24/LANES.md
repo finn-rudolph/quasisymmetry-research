@@ -1,4 +1,4 @@
-Last updated 2026-12-15 01:36 by the orchestrator
+Last updated 2026-12-15 01:47 by the orchestrator
 
 # Round 24: lanes
 
@@ -166,7 +166,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X189 | local continuation at nonzero pairing | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 20:36, 5 h | ENDED. [Local continuation in 33 proved](../../swarm/X189/result.md). [All six kernels accepted 17 and 33](../../swarm/X189/evidence/replay.txt). Astra 17,515,082 tokens. |
 | X190 | fourth degree identities in the mixed case | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-14 20:38, 5 h | ENDED. [Three identities in 14 and 15 proved](../../swarm/X190/result.md). Astra 29,907,813 tokens. |
 | X195 | the velocity jet in the rank one disk | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 20:47, 5 h | ENDED. [Reconstruction in 12 proved](../../swarm/X195/result.md). Astra 9,400,557 tokens. |
-| X196 | rotation when the primitive Hessian vanishes | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-14 20:59, 5 h | REVIEWING. 39 reduced to two local estimates besides 32 and 33. Astra 179,753,727 tokens. Astra xhigh since 01:36. |
+| X196 | rotation when the primitive Hessian vanishes | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-14 20:59, 5 h | ENDED. Integration pending. [39 reduced to two analytic lemmas](../../swarm/X196/REVIEW.md). Astra 179,753,727 tokens. Astra review 5,698,291 tokens. |
 | X197 | meridional geometry at a zero pairing torus | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 21:02, 5 h | ENDED. [Meridional inputs of 34 proved](../../swarm/X197/result.md). Astra 32,664,490 tokens. |
 | X198 | the pressure row equations | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 21:11, 5 h | ENDED. [19 proved](../../swarm/X198/result.md). [All six replays passed](../../swarm/X198/evidence/replay.txt). Astra 30,846,808 tokens. |
 | X199 | algebraicity with finite Fourier residual | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 21:14, 5 h | RUNNING. [Brief](../../swarm/X199/BRIEF.md). Prove 20 and separate general algebra from the pressure identities. |
