@@ -1,4 +1,4 @@
-STATUS 15:11 | now: MEMORY: request direct 24 GB cluster build 4e7bd58 QS.Proofs.AlgFastRowsModel | since last: fixed private lemma reference, elaboration still killed | next: assignment and low work
+STATUS 15:14 | now: Model builds locally, cancel 33145283 if pending | since last: diagnosed tilt_series unification, proved generic singleton identity | next: finish M consumer and low
 
 At d058df9 the only callers of fast_early and fast_pair are fast_tests → fast_of_transcendental_norm → regular_algebraic. X223's fast_branch stays. Frame.expansion.regular gives only negative coefficients of N, horizontal kills L on the constant. The new comparisons use z⁷N only through index 4. X250/fast.md at 23d91c1. Deadline 19:37 EST.
 
@@ -11,3 +11,5 @@ The sandbox read-only index requires approved Git for staging and committing nam
 Read X250/REVIEW §2 at 61b343a. AlgFastRowsTransfer builds, including the indicial induction and gain of weight in M. Kernel checks in AlgFastRowsTable of all high substitutions passed in 14 s, and AlgFastRowsRead interpreting the model coefficients built. The next file AlgFastRowsModel, with no large certificate check, hit 5 GB and exit 137 on first elaboration, diagnosing this as a potential proof bug. Exact cached command SW_MEM_GB=5 LEAN_NUM_THREADS=1 swarm/sw lean-pressure X224 lake build QS.Proofs.AlgFastRowsModel. No subdivision of checks.
 
 ORCH request at 15:11. 4e7bd58 ordinary lake build QS.Proofs.AlgFastRowsModel, 24 GB. The direct argument uses no new large check beyond the passed Table. I suspect a proof bug from definitional equality (unwinding a monomial with a large exponent) but cannot tell where, even in scratch trying to get diagnostics by limiting heartbeats.
+
+Model passed locally in 9.9s at 15:14. Immediate proof bug located at tilt_series, corrected by proving the single-term identity first for arbitrary t. No subdivision or change to checks. ORCH can cancel 33145283. Pilot slots 31..34 at normalized weight at most 4 occur only as z³ X² and z⁴ X, so both contributions start at order 5. Keeping auxData for the pilot as well.
