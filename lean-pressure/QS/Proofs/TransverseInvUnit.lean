@@ -54,7 +54,7 @@ theorem weak_spin (hq : z.Q = 0) (hk : o z.K = 0) (ht : 0 < θ)
   have hε : ε ≤ θ := min_le_left _ _
   have e := le_min_iff.mp (show ε ≤ min (-o z.G) (min σ (w+θ)) from min_le_right _ _)
   have e' := le_min_iff.mp e.2
-  have d := h.dominant hq hk he hε (by linarith) he.le le_rfl (by linarith)
+  have d := h.dominant hq hk he hε (by linarith) he.le le_rfl e'.1 (by linarith)
     (hx.mono (by linarith))
   have v := h.over
   have g : OrdGe o z.G (o z.G) := Or.inr le_rfl
@@ -127,7 +127,7 @@ theorem strong_absurd (hq : z.Q = 0) (hk : o z.K = 0) (hn : z.X ≠ 0)
   have a : ε ≤ -o z.X := min_le_left _ _
   have b : ε ≤ -o z.X-θ := min_le_right _ _
   have x : OrdGe o z.X (o z.X) := Or.inr le_rfl
-  have d := h.dominant hq hk he a (by linarith) (le_refl 0) he.le (by linarith)
+  have d := h.dominant hq hk he a (by linarith) (le_refl 0) he.le h.sigma_pos.le (by linarith)
     (x.mono (by linarith))
   have v := h.over
   have g : OrdGe o z.G (o z.G) := Or.inr le_rfl

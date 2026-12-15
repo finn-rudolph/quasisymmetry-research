@@ -209,7 +209,9 @@ theorem AtPole.val_{k} (h : AtPole z E A B) :
     pole{k} z.params E A B = {mul} * (E ^ {w} * z.{k}) := by
   have hx := h.hom_{k}
 '''
-    body+=subst_at(k)+simp(exp('pole'+k)+['Jet.params'])
+    body+=subst_at(k)
+    if k=="Ng0":body+=simp(exp("scaledp5")+exp("scaledt5")+["Jet.params"],more=" at hx")
+    body+=simp(exp('pole'+k)+['Jet.params'])
     body+=lc(cf,'('+mul+') * hx')
     return body
 
@@ -223,6 +225,53 @@ theorem AtPole.der_{k} (h : AtPole z E A B) :
 '''
     return t+simp(exp(name)+exp(name+'d')+['Jet.params']+dto+['h.dB'])+'  ring\n\n'
 
+# Source fragment for fixed.py if fifth-order differentiation needs a split.
+def diff5(m,prev):
+    n=m[0]+'4'
+    terms=list(env[n].terms())
+    blocks=[]
+    labels=[]
+    rec=[]
+    whole=s.zero
+    for i in range(0,len(terms),25):
+        tag=m+'piece'+str(i//25)
+        module='Scale'+tag
+        first='stage'+tag
+        last='end'+tag
+        f=s.ctx.from_dict(dict(terms[i:i+25]))
+        diff=s.D(f)+5*B*f
+        q,v=divmod(diff,s.K*s.r-1)
+        whole+=v
+        t=scope+pdef(first,f,mapping=False)+pdef(last,v,mapping=False)
+        if q:t+=pdef('co'+tag,q,mapping=False)
+        t+=f'''set_option maxRecDepth 8192 in
+set_option maxHeartbeats 9000000 in -- one portion of the weighted derivative
+theorem AtPole.{tag} (h : AtPole z E A B) :
+    z.del E ({first} z.params E A B) + 5*B*{first} z.params E A B =
+      {last} z.params E A B := by
+'''
+        t+=simp(exp(first)+exp(last)+['Jet.params']+dto+['h.dB'])+lc('co'+tag if q else None)
+        emit(module,prev,'A portion of the fifth weighted jet.',t)
+        prev=module
+        blocks.append(first)
+        labels.append(last)
+        rec.append('h.'+tag)
+    assert whole==env[m]
+    def total(xs):return balanced([x+' z.params E A B' for x in xs])
+    t=scope+pdef('scaled'+m,env[m],mapping=False)
+    t+=f'''set_option maxRecDepth 8192 in
+set_option maxHeartbeats 10000000 in -- add the weighted derivative pieces
+theorem AtPole.{m} (h : AtPole z E A B) :
+    E ^ 6 * {jet(m)} = scaled{m} z.params E A B := by
+  have b : E ^ 5 * {jet(n)} = {total(blocks)} := by
+    rw [h.{n}]
+'''+simp(['Jet.params']+sum((exp(x) for x in blocks),[]),indent=4)+'    try ring\n'
+    t+=f'''  have c : scaled{m} z.params E A B = {total(labels)} := by
+'''+simp(exp('scaled'+m)+sum((exp(x) for x in labels),[]),indent=4)+'    try ring\n'
+    t+='  rw [h.next 4 b,c]\n'
+    t+=simp(['← '+y for y in rec]+['h.rule.add','Nat.cast_ofNat'])+'  ring\n\n'
+    emit(("Scale5" if m=="t5" else "Scalep5"),prev,'Assemble the fifth weighted jet.',t)
+    return ("Scale5" if m=="t5" else "Scalep5")
 def build_fixed():
     prev='Low Place'
     for k in ['C','M','Cd','Md','N']:
@@ -233,10 +282,12 @@ def build_fixed():
     t=scope+diff_stage('p2')+solve_q()
     emit('ScaleQ','Scale PoleN','Solve Q for the scaled torsion acceleration.',t)
     prev='ScaleQ'
-    for i in (3,4,5):
+    for i in (3,4):
         t=scope+diff_stage('p'+str(i))+diff_stage('t'+str(i))
         emit('Scale'+str(i),prev,'Scaled p and T jets of order '+str(i)+'.',t)
         prev='Scale'+str(i)
+    prev=diff5("p5",prev)
+    prev=diff5("t5",prev)
     for k in ['C','M','Cd','Md']+['Ng'+str(j) for j in range(4)]:
         t=scope+(solve(k) if k[-1]!='d' else dcase(k[0]))
         emit('Scale'+k,prev,'Constant curvature, normalize '+k+'.',t)

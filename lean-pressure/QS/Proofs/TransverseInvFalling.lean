@@ -77,7 +77,7 @@ theorem first (hx : x ∈ z.curve J) (ha : OrdGe o x a) :
   rcases (ha.resolve_left n).eq_or_lt with e|e
   · subst a
     have d := v.ge_mul w (p.rule x hx n)
-    rw [mul_sub,← mul_assoc,mul_comm (u⁻¹) ((o x:F)*u),mul_assoc,mul_inv_cancel₀ p.u_ne,mul_one] at d
+    rw [mul_sub,← mul_assoc,mul_comm (u⁻¹) ((o x:F)*u),mul_assoc (o x:F) u u⁻¹,mul_inv_cancel₀ p.u_ne,mul_one] at d
     exact ⟨_,by linarith [p.sigma_pos],d⟩
   · have g : OrdGe o x (o x) := Or.inr le_rfl
     exact ⟨_,e,v.ge_sub ((v.ge_mul w (p.lower hx g)).mono (by linarith))

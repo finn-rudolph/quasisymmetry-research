@@ -85,7 +85,7 @@ theorem remainder_bound (hk : o z.K = 0) {d a : ℚ} (hd : 0 ≤ d) (ha : a ≤ 
 set_option maxHeartbeats 1000000 in -- combine the weighted bounds term by term
 theorem dominant (hq : z.Q = 0) (hk : o z.K = 0) {d b ε : ℚ}
     (he : 0 < ε) (hd : ε ≤ d) (hg : o z.G ≤ -ε)
-    (hb : 0 ≤ b) (hb' : b ≤ ε) (ht : θ ≤ d-ε+b)
+    (hb : 0 ≤ b) (hb' : b ≤ ε) (bs : b ≤ σ) (ht : θ ≤ d-ε+b)
     (hx : OrdGe o z.X (-d+b)) :
     OrdGe o (4*z.D (z.D z.G) + 2*z.X^2*z.G) (o z.G-2*d+ε) := by
   have v := h.over

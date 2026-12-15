@@ -375,6 +375,10 @@ theorem AtPole.val_Ng0 (h : AtPole z E A B) :
     poleNg0 z.params E A B = 960 * (E ^ 7 * z.Ng0) := by
   have hx := h.hom_Ng0
   simp only [h.p0, h.p1, h.p2, h.p3, h.p4, h.p5, h.e, h.b, h.t2, h.t3, h.t4, h.t5] at hx
+  simp only [scaledp5, scaledp5_0, scaledp5_1, scaledp5_2, scaledp5_3, scaledp5_4, scaledp5_5,
+    scaledp5_6, scaledp5_7, scaledt5, scaledt5_0, scaledt5_1, scaledt5_2, scaledt5_3, scaledt5_4,
+    scaledt5_5, scaledt5_6, scaledt5_7, scaledt5_8, scaledt5_9, scaledt5_10, scaledt5_11, scaledt5_12,
+    scaledt5_13, scaledt5_14, scaledt5_15, Jet.params] at hx
   simp only [poleNg0, poleNg0_0, poleNg0_1, poleNg0_2, poleNg0_3, poleNg0_4, poleNg0_5, poleNg0_6,
     poleNg0_7, poleNg0_8, poleNg0_9, poleNg0_10, poleNg0_11, poleNg0_12, poleNg0_13, poleNg0_14,
     poleNg0_15, poleNg0_16, poleNg0_17, Jet.params]

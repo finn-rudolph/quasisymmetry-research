@@ -82,11 +82,11 @@ theorem signed (hg : OrdGe o z.G 0) (n : z.p ≠ 0) (hp : o z.p < 0) : ∃ I, Si
 
 theorem jet_plus (w : Signed z o J I) (i : ℕ) :
     Higher o (z.jet u⁻¹ (z.plus I) i - (falling (o z.p) θ i : F)) 0 := by
-  simpa only [w.plus] using h.jet_initial (add_mem h.p (mul_mem w.mem h.T)) w.a i
+  simpa only [w.plus] using h.jet_initial (x := z.plus I) (add_mem h.p (mul_mem w.mem h.T)) w.a i
 
 theorem jet_minus (w : Signed z o J I) (i : ℕ) :
     Higher o (z.jet u⁻¹ (z.minus I) i - (falling (o z.G - o z.p) θ i : F)) 0 := by
-  simpa only [w.minus h.over] using h.jet_initial (sub_mem h.p (mul_mem w.mem h.T)) w.b i
+  simpa only [w.minus h.over] using h.jet_initial (x := z.minus I) (sub_mem h.p (mul_mem w.mem h.T)) w.b i
 
 end PlaceData
 

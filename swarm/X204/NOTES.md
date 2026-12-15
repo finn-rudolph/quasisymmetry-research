@@ -1,4 +1,6 @@
-STATUS 23:54 | now: normalized substitutions and finite-place comparisons | since last: all four corrected equations proved in Lean, algebraic curve power rule and common-lift conclusion checked | next: Scale4 recursion, Constant, signed jet tests
+STATUS 00:26 | now: checking pole substitutions | since last: fifth derivatives and C checked, nonresonant finite poles excluded, algebraicity reduced to G and X | next: finish Scale equations and remaining resonant comparisons
+
+Scale4 passed and the large fifth jets passed in pieces after a memory failure on the full calculation. See /tmp/X204-c8.log. Conic, PlaceData, Falling, Dominant, Unit, Drift pass. Next run lake build QS.Proofs.TransverseInvSmall QS.Proofs.TransverseInvDecay QS.Proofs.TransverseInvBranches and then QS.Proofs.TransverseInvTerminal. Moving depends on the remaining place lemmas in Tests and Path. Time limit remains 03:09.
 
 See ROUTE.md for the argument and module map. /tmp/X204-c6.log shows the full raw V reduction through TransverseInvCorrect passes. The R43 memory issue was solved by separating the L and N degree-four terms in finalrow.py. The constant-curvature scale substitution passed through Scale3 and hit the default maxRecDepth threshold in Scale4. The generator now sets it explicitly. The moving proof also has checked Lift and Curve, with Conic, PlaceData through Terminal and the final assembly under test. signjets.py and weighted.py generate the new comparisons, including a determinant in place of the separate spin orders for bounded tilt at finite nonzero K.
 
