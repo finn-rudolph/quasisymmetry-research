@@ -1,0 +1,3 @@
+STATUS 05:46 | now: reproducing X209 in scratch and designing exact checkpoint proofs | since last: read rules, sources, referee and replayed all three zero residuals | next: measure kernel cost and split the Laurent reduction
+
+Statement 23. Use the pressure project only, `SW_MEM_GB=5 LEAN_NUM_THREADS=1 swarm/sw lean-pressure X225 ...`. Worktree branch X225 off 1ace35f. The three exact statements are in HalfPU23, HalfPV32, HalfBasisC52. Preserve HalfDirect and the closed Boolean expressions. Reproduction script in lean-pressure/scratch/repro.sh runs both Python replays and X209's generators in a scratch copy. First integer replay gave the same 32755 / 32903 raw terms as X209 REVIEW.
