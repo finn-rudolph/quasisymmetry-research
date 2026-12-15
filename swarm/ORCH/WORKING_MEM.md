@@ -146,12 +146,12 @@ Read in separate calls so no file is truncated.
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–12, 14–15, 17–19, 24, 31–40 and 42. Witnesses 01–12, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 86,627 declarations on 8f0b070. Six-kernel checks
+- Proved 01–12, 14–15, 17–19, 24, 31–40 and 42. Witnesses 01–12, 14, 16–17, 31–38, 39 (two), 40, 41 (two) and 43 proved.
+  Ordinary check PASS, 91,391 declarations on 344b293, merged 2a0a091. Six-kernel checks
   passed 01–11, 17–19, 31–33, 36–38, 42 and the first twenty-five proved witnesses, excluding witness 12. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
-  reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
-  at the end for the comparator checks.
+  reporting a GAP, a failed check, new open lemmas or unfamiliar
+  certificate methods. Reserve full comparison for the final release.
 - See rounds/R24/formalization/benchmarks.md. M190, M193 and M200 optimized
   X151 C/M/N. M200 merged 731507e. All 898 inputs to the statements identical.
   Combined export all six kernels at 4 GiB of virtual address space. Use
@@ -642,7 +642,7 @@ Read in separate calls so no file is truncated.
 
 - X226 at 64a6e3b accepted. Final ordinary package check passed in
   review. Tilt from norm proved. Six open tasks for the norm, see
-  REVIEW for common calculations with 20 and 27. No GAP. Combine with X232.
+  REVIEW for common calculations with 20 and 27. No GAP. Integrated 2a0a091.
 
 - 15 Dec 07:55. Three audits occupied all the workstation slots, two
   waiting for the third. New worktrees queue full audits on a separate
@@ -703,16 +703,16 @@ Read in separate calls so no file is truncated.
   two cores, 32 GiB, 1 h. Writer notified and working on independent
   estimates. At integration keep main JOBS including the identical REQ.
 
-- X233 proved witness 17 for both signs at 294be5a. No new open lemma or GAP. Combine with X226, X232 and X249.
-
-- X249 proved witness 16 at af95bdc, including both reflected examples. No new open lemma or GAP. Combine with X226, X232 and X233.
-
 - X244 started 2026-12-15 13:01 EST. Astra xhigh, 6-7, 5 GB, 5 h, worktree. order two and slow variations on the clock curve. Prove two estimates for 25 under their precise mode assumptions.
 
 - X248 proved witness 15 at 60c36b8. Targeted build, tests and axiom checks passed. No new open lemma or GAP. Next batch.
 
 - X247 proved witness 13 at e038052. Targeted build, tests and axioms passed. No new open lemma or GAP. Batch with X248.
 
+- X250 at 88c01ef gave initial modular evidence for a smaller cut and
+  a proposed shortcut to the bounded-speed argument of 28. Passed to
+  X251 and assigned to X214 via INBOX at 13:39. Check X214's response
+  and launch a dedicated follow-up if needed. Watch for X250 updates.
 - X250 started 2026-12-15 13:26 EST. Astra xhigh, 8-11, 4 GB, 5 h, worktree. mathematical simplifications in the pressure proof. Survey all branches and rank opportunities for shorter arguments. Read-only Lean review.
 
 - X239 has picked up X250's proposed cut and direct descent. The finite
