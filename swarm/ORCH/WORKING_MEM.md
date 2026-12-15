@@ -626,6 +626,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X241–X246 ready for 25. See LANES and respect shared files.
 
+- X215 started 2026-12-15 09:17 EST. Astra xhigh, 4-5, 5 GB, 5 h, worktree. level six rigidity and a definite axis. Assemble 29 and 30, including the arclength argument. Track dependencies.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
