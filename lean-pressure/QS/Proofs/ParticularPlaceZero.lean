@@ -1,6 +1,7 @@
 module
 
-public import QS.Proofs.ParticularPlaceC
+public import QS.Proofs.ParticularPlaceGrowth
+public import QS.Lib.ParticularPlacePairFinal
 public import QS.Lib.ParticularPlaceCZeroValue
 public import QS.Lib.ParticularPlaceInitial
 public import QS.Lib.ParticularPlaceSecondRoot
@@ -18,14 +19,6 @@ variable {d : PressureData} {U : Set ℝ} {s : ℝ} (a : Orbit d U s)
   {v : Valuation (d.germField s) ℤᵐ⁰}
 
 include a
-
-theorem zero_growth (hv : IsPlace v) (hk : v (d.coord s 0) < 1) :
-    v (d.coord s 0 ^ 2 * d.coord s 2) ≤ 1 ∧
-    v (d.coord s 0 ^ 2 * d.coord s 3) ≤ 1 := sorry
-
-theorem constants_inverse : Rows.constants d s 2 * Rows.constants d s 3 = 1 := by
-  change (d.profiles.n : ℂ) * ((d.profiles.n⁻¹ : ℝ) : ℂ) = 1
-  rw [← Complex.ofReal_mul, mul_inv_cancel₀ a.reg.transverse, Complex.ofReal_one]
 
 /-- D §1. The second possibility with nonzero leading speed. -/
 theorem zero_second (hv : IsPlace v) (hk : v (d.coord s 0) < 1) {j b : ℂ}
@@ -60,12 +53,23 @@ theorem zero_slow (hv : IsPlace v) (hk : v (d.coord s 0) < 1) {j : ℂ}
     v (d.coord s 2 ^ 2 + d.coord s 3 ^ 2) ≤ 1 ∧
     v (d.germX s - algebraMap ℂ (d.germField s) (j * d.profiles.n) / (d.coord s 0 ^ 2)) ≤ 1 := sorry
 
+/-- The last one-sided edge of X151 D §3. The larger signed
+component might still have a pole of exponent strictly below two. -/
+theorem zero_one_sided (hv : IsPlace v) (hk : v (d.coord s 0) < 1)
+    (hp : v (d.coord s 0 ^ 2 * d.coord s 2) < 1)
+    (hy : v (d.coord s 0 ^ 2 * d.coord s 3) < 1)
+    (j : ℂ) (hj : j ^ 2 = -1)
+    (hq : v (d.coord s 2 - algebraMap ℂ (d.germField s) j * d.coord s 3) ≤ v (d.coord s 0 ^ 2)) :
+    v (d.coord s 2 + algebraMap ℂ (d.germField s) j * d.coord s 3) ≤ 1 := sorry
+
 /-- D §3. Vanishing quadrupole residue. -/
 theorem zero_vanishing (hv : IsPlace v) (hk : v (d.coord s 0) < 1)
     (hp : v (d.coord s 0 ^ 2 * d.coord s 2) < 1)
     (hy : v (d.coord s 0 ^ 2 * d.coord s 3) < 1) :
     v (d.coord s 2) ≤ 1 ∧ v (d.coord s 3) ≤ 1 ∧
-      v (d.coord s 2 ^ 2 + d.coord s 3 ^ 2) ≤ v (d.coord s 0 ^ 2) := sorry
+      v (d.coord s 2 ^ 2 + d.coord s 3 ^ 2) ≤ v (d.coord s 0 ^ 2) :=
+  pair_final (u := Rows.constants d s) a.motion a.constants_inverse (Face.raw_germ a.reg a.mem a.part a.rows.1 a.curve).1
+    a.c hv hk hp hy (a.zero_one_sided hv hk hp hy)
 
 theorem zero (hv : IsPlace v) (hk : v (d.coord s 0) < 1) :
     ZeroBounds v d.profiles.n (d.coord s 0 ^ 2) (d.germX s) (d.coord s 2) (d.coord s 3) := by
