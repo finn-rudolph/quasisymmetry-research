@@ -1,4 +1,4 @@
-STATUS 05:59 | now: X165 §1 principal rows and angular orbit | since last: generic moving pole and angular normal test proved | next: connect to Taylor rows, vertical correction, isolate X153 and H1
+STATUS 06:29 | now: §1 final integration and ten-jet reduction | since last: homogeneous flow and vertical test, angular exclusion, H1 boundary refinement | next: check target, isolate polynomial inputs
 Working on companion 27 in the X213 worktree, lean-pressure only. Deadline 08:26 EST. No inbox yet.
 Read X180 result and review, X165 norm and review. No mathematical GAP found.
 The two clocks have a common power with the correct phase at the center by the Taylor power rule.
@@ -109,3 +109,27 @@ bound is X153 directions §Which projective directions occur. V should be
 amenable to working modulo (e,Z*J,J²) with J=(e*x,e*p,e*Y), e=1/A.
 I needs the H1 quadratic lift of X165 §1. Several simultaneous full audits hold
 the queue for 8–15 minute stretches. Aim to submit check.sh well before 07:40.
+
+06:29. No mathematical GAP. See commits through 7f5a88f. The homogeneous
+equations, the valuation refinement and the four polar chart changes all compile.
+The angular exclusion is complete. Vertical uses a differential quotient discarding
+all elements whose successive derivatives have order above the minimum r of X,u,v.
+Since G has a pole, c=1/A has order above r. The homogeneous equations hold in
+this quotient with X,u,v square-zero and pairwise products zero. Three derivatives
+of the quartic suffice. The determinant on these three coordinates at b=0 equals
+14088s with s²=−4. Transcendence of b proves the determinant a unit. The last
+application and the main theorem file are in the current build.
+
+The homogeneous classification still needs X153, directions §Which projective
+directions occur. In progress reducing this to just the ten explicit polynomial
+equations and three cones over characteristic zero. Also two H1 normal calculations
+in Isotropic still to be discharged. Refine, Adjoin, BoundaryPlace specialize
+independent ground and ratio coordinates by extending a partial homomorphism
+to a valuation ring. PhasePlace uses ξ at a root of the first cosine, u=1
+and inverse curvature zero. The four polynomial normals A,B,S,G of Tangent are
+independent of the choice of sign of j. Their differentials in normal coordinates
+are invertible at u=1. A largest r among these, y=k²/Gc and c=1/x supplies a
+limiting direction, with c/r infinitesimal since c²=k⁻² y G. The remaining two
+calculations are the tangent rank and the projection of the quadratic terms.
+The first two quadratics of X153 suffice. Queue waits and audit RAM pressure
+vary considerably, from 6 to 154 seconds per file during the last build.
