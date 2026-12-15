@@ -21,14 +21,6 @@ namespace QS
 
 open Set
 
-/-- Order zero of flat agreement: `K = R` on the core. -/
-private theorem eq_rotation_of_matches {Γ : Set E3} {K : E3 → E3} {o e : E3}
-    (h : MatchesRotationToAllOrders Γ K o e) {x : E3} (hx : x ∈ Γ) :
-    K x = rotationField o e x := by
-  have h0 := congrArg norm (h x hx 0)
-  rw [norm_iteratedFDeriv_zero, norm_zero, norm_eq_zero, Pi.sub_apply, sub_eq_zero] at h0
-  exact h0
-
 public theorem BinormalTraceRotation.proof : BinormalTraceRotation := by
   intro U Γ B p s I hF Φ K Ψ A a F₀ A₀ Ψ₀ hC o e r hcirc hmatch htest
   obtain ⟨x₀, hx₀, htest⟩ := htest
@@ -41,7 +33,7 @@ public theorem BinormalTraceRotation.proof : BinormalTraceRotation := by
   have hW₁o : IsOpen (⋃ x ∈ Γ, O x) := isOpen_biUnion hO
   have hW₁W : (⋃ x ∈ Γ, O x) ⊆ W := iUnion₂_subset hOW
   refine CoreTrace.matchesRotationNearCore_of_varU hF hC hcirc
-    (fun x hx => eq_rotation_of_matches hmatch hx) (hS.mono hW₁o hW₁W)
+    (fun x hx => CoreTrace.eq_of_matches hmatch hx) (hS.mono hW₁o hW₁W)
     (fun x hx => mem_biUnion hx (hxO x hx)) ?_
   intro y hy
   obtain ⟨x, hx, hyx⟩ := mem_iUnion₂.1 hy
