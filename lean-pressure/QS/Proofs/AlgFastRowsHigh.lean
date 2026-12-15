@@ -26,7 +26,7 @@ theorem high_assignment (hc : Chart p J s) (h : Seed w) :
   have hx := Rep.rawVal (values h) (p := xTable) (by decide +kernel)
   have hv := Rep.rawVal (values h) (p := vTable) (by decide +kernel)
   have hu := Rep.rawVal (values h) (p := uTable) (by decide +kernel)
-  have hp : Profiles p s (read w) := ⟨rfl,rfl,rfl,rfl,fun _ => rfl⟩
+  have hp : Profiles p s (read w) := ⟨rfl,rfl,rfl,rfl,fun i => ⟨by simp,rfl⟩⟩
   have he : inputs = slots xTable vTable uTable (jets vTable (plus xTable vTable))
       (jets vTable uTable) := by
     funext i

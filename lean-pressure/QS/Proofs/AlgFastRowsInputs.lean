@@ -18,7 +18,7 @@ variable {F : Type} [Field F] [Algebra ℂ F] {p : PressureData} {s : ℝ}
   {J : Set ℝ} {w : Frame p s F} {a : Triple F} {b : Budget F} {c : Cut}
   {y : ℕ → F} {f : F⸨X⸩}
 
-def slots (x v₀ u : Packed) (jp jt : ℕ → Packed) : ℕ → Packed
+def slots (x v₀ u : Packed) (jp jt : ℕ → Packed) (index : ℕ → ℕ := id) : ℕ → Packed
   | 0 | 1 => raw []
   | 2 => v 6
   | 4 => x
@@ -35,7 +35,10 @@ def slots (x v₀ u : Packed) (jp jt : ℕ → Packed) : ℕ → Packed
   | 16 => jt 4
   | 17 => jt 5
   | 19 | 20 | 21 | 22 | 23 | 24 => raw []
-  | j => v j
+  | 3 => v 3
+  | 11 => v 11
+  | 18 => v 18
+  | j => v (index j)
 
 theorem variable_rep {i : ℕ} {z : ℂ} (hi : i ≠ 0) (he : y i = algebraMap ℂ F z) :
     Rep c b y (v i) (algebraMap ℂ F⸨X⸩ z) := by
@@ -49,20 +52,20 @@ theorem bound_jet {n : ℤ} (hs : Stable b w.L) (hv : Bound b n 0 a.V)
   | zero => exact hf
   | succ k ih => exact hv.mul₀ (ih.factor hs _)
 
-structure Profiles (p : PressureData) (s : ℝ) (y : ℕ → F) : Prop where
+structure Profiles (p : PressureData) (s : ℝ) (y : ℕ → F) (index : ℕ → ℕ := id) : Prop where
   freq : y 6 = algebraMap ℂ F (constants p s 2)
   inv : y 3 = algebraMap ℂ F (constants p s 3)
   p6 : y 11 = algebraMap ℂ F (constants p s 11)
   t6 : y 18 = algebraMap ℂ F (constants p s 18)
-  rest : ∀ i, y (i+25) = algebraMap ℂ F (constants p s (i+25))
+  rest : ∀ i, index (i+25) ≠ 0 ∧ y (index (i+25)) = algebraMap ℂ F (constants p s (i+25))
 
 theorem assign (hc : Chart p J s) (hs : Stable b w.L) (hy : Values c b y)
-    (hp : Profiles p s y) {x v₀ u : Packed} {jp jt : ℕ → Packed}
+    {index : ℕ → ℕ} (hp : Profiles p s y index) {x v₀ u : Packed} {jp jt : ℕ → Packed}
     (hx : Rep c b y x a.X) (hv : Rep c b y v₀ a.V) (hu : Rep c b y u a.U)
     (hbx : Bound b c.n 0 a.X) (hbv : Bound b c.n 0 a.V) (hbu : Bound b c.n 0 a.U)
     (hP : ∀ i, 1 ≤ i → i ≤ 5 → Rep c b y (jp i) (a.jet w.L (a.X+a.V) i))
     (hT : ∀ i, 1 ≤ i → i ≤ 5 → Rep c b y (jt i) (a.jet w.L a.U i)) :
-    Assignment c b y (slots x v₀ u jp jt) (a.args w) := by
+    Assignment c b y (slots x v₀ u jp jt index) (a.args w) := by
   refine ⟨hy,?_,?_,?_,?_⟩
   · change (algebraMap ℂ F⸨X⸩ w.κ)^2 = _
     rw [← map_pow,w.sq,map_neg,map_ofNat]
@@ -116,7 +119,7 @@ theorem assign (hc : Chart p J s) (hs : Stable b w.L) (hy : Values c b y)
     | 21 => exact hz hn.1
     | 22 => exact hz hn.2
     | 23 | 24 => exact Rep.zero _ _ _
-    | k+25 => exact variable_rep (by omega) (hp.rest k)
+    | k+25 => exact variable_rep (hp.rest k).1 (hp.rest k).2
 
 end
 

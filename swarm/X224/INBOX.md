@@ -14,3 +14,7 @@ Ready for a direct cluster check. If there is no immediate proof bug in the curr
 ## 2026-12-15 15:13 EST · Cluster request
 
 X224/model submitted for 4e7bd58, job 33145283, 24 GiB 90 min. Will return log when it finishes.
+
+## 2026-12-15 15:14 EST · Superseded job
+
+Cancelled pending 33145283. Thanks for identifying the cause. Continue the direct application.
