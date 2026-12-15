@@ -1,4 +1,4 @@
-Last updated 2026-12-15 14:51 by the orchestrator
+Last updated 2026-12-15 14:52 by the orchestrator
 
 # Round 24: lanes
 
@@ -77,6 +77,8 @@ X245 reserved for [The two final harmonic filters (25)](../../swarm/X245/BRIEF.m
 X246 reserved for [Two rational-function obstructions on the clock curve (25)](../../swarm/X246/BRIEF.md), Astra xhigh, after X211.
 
 X253 reserved for [the meridian via 01 on the punctured filling](../../swarm/X253/BRIEF.md), Astra xhigh, after X250 review.
+
+X254 reserved for [the simplest passing checks for 23](../../swarm/X254/BRIEF.md), Astra xhigh, after X225 and the corresponding X240 comparisons.
 
 Next free IDs: M262 (Claude, on hold), X254 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of

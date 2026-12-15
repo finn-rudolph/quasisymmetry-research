@@ -119,6 +119,9 @@ Read in separate calls so no file is truncated.
   File size and distinct mathematical steps are separate questions.
   Compare direct checks, coarser checks and existing ones before moving
   23. Do not assume that joining files means doing the check in one step.
+- X254 reserved for 23 after X225 and the relevant X240 comparisons.
+  Brief in swarm/X254. Allow a fresh replacement where it is simplest.
+  Update the next briefs for 13 and 14 after learning from that step.
 - X240 submitted 14:45. Lowercase half 33142747 (X225 actual and direct
   checks), Bound 33142749, Full 33142751, Half 33142753 (31 ranges).
   Driver 027ce04. Keep main JOBS. Give stripped stdout to X240.
@@ -964,4 +967,4 @@ Read in separate calls so no file is truncated.
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X254 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X255 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
