@@ -63,8 +63,6 @@ X234 reserved for [Pressure disks before and after centering (18–19)](../../sw
 
 X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md), Astra xhigh, deferred until full-proof profiling.
 
-X237 reserved for [Compact velocity identities at the isotropic boundary (27)](../../swarm/X237/BRIEF.md), Astra xhigh, after X213.
-
 X238 reserved for [Linear and quadratic ideal membership on the fixed section (27)](../../swarm/X238/BRIEF.md), Astra xhigh, after X213.
 
 X239 reserved for [The moving projective directions from ten jets (27)](../../swarm/X239/BRIEF.md), Astra xhigh, after X213.
@@ -224,3 +222,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X227 | end behavior for a moving transverse kernel | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-15 08:35, 5 h | RUNNING. [Brief](../../swarm/X227/BRIEF.md). Prove the five end tests of 13 while X226 handles algebraicity. |
 | X215 | level six rigidity and a definite axis | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 09:17, 5 h | ENDED. Integration pending. [29 and 30 follow from other companions](../../swarm/X215/result.md). Astra 13,969,209 tokens. |
 | X214 | four equations with an independent clock | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 10:22, 5 h | RUNNING. [Brief](../../swarm/X214/BRIEF.md). Prove 28 using 27. Prioritize the conceptual reductions. |
+| X237 | the compact velocity identities at the isotropic boundary | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 10:38, 5 h | RUNNING. [Brief](../../swarm/X237/BRIEF.md). Prove the velocity calculation for 27. |

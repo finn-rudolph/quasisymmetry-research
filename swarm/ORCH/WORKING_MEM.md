@@ -633,6 +633,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X214 started 2026-12-15 10:22 EST. Astra xhigh, 4-5, 5 GB, 5 h, worktree. four equations with an independent clock. Prove 28 using 27. Prioritize the conceptual reductions.
 
+- X237 started 2026-12-15 10:38 EST. Astra xhigh, 2-3, 5 GB, 5 h, worktree. the compact velocity identities at the isotropic boundary. Prove the velocity calculation for 27.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
