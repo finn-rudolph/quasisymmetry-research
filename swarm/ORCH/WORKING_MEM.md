@@ -93,7 +93,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–12, 14–15, 17–19, 24, 31–38 and 42. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 72,909 declarations on 9739c7d. Six-kernel checks
+  Ordinary check PASS, 75,346 declarations on fd758fa. Six-kernel checks
   passed 01–11, 17–19, 31–33, 36–38, 42 and all twenty-five proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
@@ -530,7 +530,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - X218–X221 ready for 21. See LANES and respect shared files.
 
 - X216 proved critical_gain at 735ba19. No new open lemma or GAP.
-  Combined at c154439. Batch with X212 before X217. Only pressure_elimination remains in 39.
+  Combined at c154439 with the current build, then fd758fa with X212.
+  Checked in 2,581 s including the queue, merged 59d5455. X217 ready.
+  Only pressure_elimination remains in both 39 and 40.
 
 - X205 at 2f54ef0 proved both remaining steps of 15. Its standalone
   proof uses the free identities. The standard wrapper also uses 12,
@@ -550,7 +552,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   99a4872. Ordinary check 2,318 s including the queue. Add
   BinormalMixedRigidity, ZeroPairingJoin and PropagateRotation to
   the pending replays of ActiveClockField, RankOneDisk and
-  BinormalSliceRigidity. X235 checks on the new combined build.
+  BinormalSliceRigidity. X235 checks on the 9739c7d combined build.
 
 - Local audit of X204 and X209 passed at b9fa90d. Wall time in the axiom
   phase alone exceeded 18 min. X230 brief ready for the cost of
