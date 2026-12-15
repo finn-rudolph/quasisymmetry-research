@@ -1,4 +1,4 @@
-Last updated 2026-12-14 22:39 by the orchestrator
+Last updated 2026-12-14 22:40 by the orchestrator
 
 # Round 24: lanes
 
@@ -158,7 +158,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X187 | the remaining Frenet identities | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-14 19:54, 5 h | ENDED. [32 proved](../../swarm/X187/result.md). [Replay passed](../../swarm/X192/evidence/replay.txt). Astra 13,132,161 tokens. |
 | X188 | the local chart near a definite axis | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 19:55, 5 h | ENDED. [17 proved](../../swarm/X188/result.md). [Replay passed](../../swarm/X189/evidence/replay.txt). Astra 24,442,709 tokens. |
 | X189 | local continuation at nonzero pairing | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 20:36, 5 h | ENDED. [Local continuation in 33 proved](../../swarm/X189/result.md). [All six kernels accepted 17 and 33](../../swarm/X189/evidence/replay.txt). Astra 17,515,082 tokens. |
-| X190 | fourth degree identities in the mixed case | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-14 20:38, 5 h | ENDED. Integration pending. [Three identities in 14 and 15 proved](../../swarm/X190/result.md). Astra 29,907,813 tokens. |
+| X190 | fourth degree identities in the mixed case | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-14 20:38, 5 h | ENDED. [Three identities in 14 and 15 proved](../../swarm/X190/result.md). Astra 29,907,813 tokens. |
 | X195 | the velocity jet in the rank one disk | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 20:47, 5 h | ENDED. [Reconstruction in 12 proved](../../swarm/X195/result.md). Astra 9,400,557 tokens. |
 | X196 | rotation when the primitive Hessian vanishes | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-14 20:59, 5 h | RUNNING. [Brief](../../swarm/X196/BRIEF.md). Prove 39 allowing arbitrary quartic and higher terms. |
 | X197 | meridional geometry at a zero pairing torus | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 21:02, 5 h | ENDED. Integration pending. [Meridional inputs of 34 proved](../../swarm/X197/result.md). Astra 32,664,490 tokens. |
