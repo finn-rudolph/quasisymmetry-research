@@ -5,6 +5,8 @@ import QS.Proofs.PropagateFlat
 import QS.Proofs.ZeroJoinTorus
 import QS.Proofs.ZeroJoinSlab
 import QS.Proofs.ZeroJoinAverage
+import QS.Proofs.ZeroJoinFacts
+import QS.Lib.Vector3
 import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.InnerProductSpace.Calculus
@@ -15,8 +17,10 @@ rotation-invariant collar define ψ ..."). The rotation `(x, u) ↦ Rot_u x` is 
 `ψ` is smooth wherever all rotation orbits stay in the domain of `Ψ`, in particular on the open
 collar `thickening r S` when `cthickening r S ⊆ V`. This makes `B_* = (R × ∇ψ + A(ψ) R)/ρ²`
 available. On a rotation-invariant open set where `⟨∇Ψ, v⟩` is `L`-Lipschitz,
-`‖dΨ - dψ‖ ≤ 2π L` (`norm_fderiv_sub_orbitMean_le`), with no second derivatives. Inputs of the
-open `zeroJoin_fixed_mode`, not used by the proof of 34. -/
+`‖dΨ - dψ‖ ≤ 2π L` (`norm_fderiv_sub_orbitMean_le`), with no second derivatives. Since
+`⟨∇Ψ, v⟩` has zero derivative on `S`, `dψ = dΨ` on `S` (`fderiv_orbitMean_eq_on_leaf`), so
+`dψ ≠ 0` on a neighbourhood of `S` ("Shrink so `dψ ≠ 0`"). Inputs of the open
+`zeroJoin_fixed_mode`, not used by the proof of 34. -/
 
 public section
 
@@ -92,5 +96,119 @@ theorem ZeroJoinSetting.norm_fderiv_sub_orbitMean_le
   rw [Real.norm_eq_abs]
   calc |(Ψ y - orbitMean o e Ψ y) - (Ψ x - orbitMean o e Ψ x)| ≤ 2 * Real.pi * (L * ‖y - x‖) := H
     _ = 2 * Real.pi * L * ‖y - x‖ := by ring
+
+/-- `g = ⟨∇Ψ, v⟩` is smooth on `V` and has zero derivative on the joining leaf. -/
+theorem ZeroJoinSetting.contDiffOn_primitive_departure
+    (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀) :
+    ContDiffOn ℝ ∞ (fun y => inner ℝ (gradient Ψ y) ((K - rotationField o e) y)) V :=
+  (contDiffOn_gradient h.action.primitive.smooth h.band.label.isOpen).inner ℝ
+    h.contDiffOn_departure
+
+theorem ZeroJoinSetting.fderiv_primitive_departure_eq_zero
+    (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀) :
+    ∀ x ∈ leaf V s t₀,
+      fderiv ℝ (fun y => inner ℝ (gradient Ψ y) ((K - rotationField o e) y)) x = 0 := by
+  intro x hx
+  have hV : IsOpen V := h.band.label.isOpen
+  have hgr : DifferentiableAt ℝ (gradient Ψ) x :=
+    ((contDiffOn_gradient h.action.primitive.smooth hV).contDiffAt
+      (hV.mem_nhds hx.1)).differentiableAt (by simp)
+  have hvd : DifferentiableAt ℝ (K - rotationField o e) x :=
+    (h.contDiffOn_departure.contDiffAt (hV.mem_nhds hx.1)).differentiableAt (by simp)
+  rw [(hgr.hasFDerivAt.inner ℝ hvd.hasFDerivAt).fderiv]
+  ext w
+  simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.prod_apply, fderivInnerCLM_apply,
+    h.fderiv_departure_eq_zero x hx, Pi.sub_apply, eqOn_of_matchesRotationToAllOrders h.flat hx,
+    sub_self, zero_apply, inner_zero_right, add_zero]
+
+/-- **`dψ = dΨ` on the joining leaf.** Hence `∇ψ = ∇Ψ = a(t₀) ∇s ≠ 0` there. -/
+theorem ZeroJoinSetting.fderiv_orbitMean_eq_on_leaf
+    (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀) {r : ℝ} (hr0 : 0 < r)
+    (hr : cthickening r (leaf V s t₀) ⊆ V) :
+    ∀ x ∈ leaf V s t₀, fderiv ℝ (orbitMean o e Ψ) x = fderiv ℝ Ψ x := by
+  intro x hx
+  set S := leaf V s t₀ with hSdef
+  set g := fun y => inner ℝ (gradient Ψ y) ((K - rotationField o e) y) with hgdef
+  have hV : IsOpen V := h.band.label.isOpen
+  have hSinv : ∀ y ∈ S, ∀ φ, rotatePoint o e φ y ∈ S :=
+    rotatePoint_mem_leaf h.action.action h.unit h.action.label_invariant
+      (eqOn_of_matchesRotationToAllOrders h.flat)
+  have hg := h.contDiffOn_primitive_departure
+  have hxt : x ∈ thickening r S := self_subset_thickening hr0 S hx
+  have hΨd : DifferentiableAt ℝ Ψ x :=
+    (h.action.primitive.smooth.contDiffAt (hV.mem_nhds hx.1)).differentiableAt (by simp)
+  have hψd : DifferentiableAt ℝ (orbitMean o e Ψ) x :=
+    ((h.contDiffOn_orbitMean_collar hr).contDiffAt (isOpen_thickening.mem_nhds hxt)).differentiableAt
+      (by simp)
+  have hbound : ∀ η > 0, ‖fderiv ℝ Ψ x - fderiv ℝ (orbitMean o e Ψ) x‖ ≤ 2 * Real.pi * η := by
+    intro η hη
+    have hc1 : ContinuousOn (fun y => ‖fderiv ℝ g y‖) V :=
+      (hg.continuousOn_fderiv_of_isOpen hV (by simp)).norm
+    set U := V ∩ (fun y => ‖fderiv ℝ g y‖) ⁻¹' Set.Iio η with hUdef
+    have hUo : IsOpen U := hc1.isOpen_inter_preimage hV isOpen_Iio
+    have hSU : S ⊆ U := fun y hy => ⟨hy.1, by
+      simp only [Set.mem_preimage, Set.mem_Iio, hgdef]
+      rw [h.fderiv_primitive_departure_eq_zero y hy, norm_zero]; exact hη⟩
+    obtain ⟨δ, hδ, hδU⟩ := (h.band.label.compact t₀ h.mem).exists_cthickening_subset_open hUo hSU
+    rw [← fderiv_sub hΨd hψd]
+    refine norm_fderiv_le_of_lip' ℝ (by positivity) ?_
+    filter_upwards [ball_mem_nhds x (lt_min hδ hr0)] with y hy
+    have hyx : dist y x < min δ r := hy
+    have hyt : y ∈ thickening r S :=
+      mem_thickening_iff.2 ⟨x, hx, lt_of_lt_of_le hyx (min_le_right _ _)⟩
+    have horb : ∀ z ∈ thickening r S, ∀ u, rotatePoint o e u z ∈ V := fun z hz u =>
+      hr (thickening_subset_cthickening r S (rotatePoint_mem_thickening h.unit hSinv hz u))
+    have hL : ∀ t, |g (rotatePoint o e t y) - g (rotatePoint o e t x)| ≤ η * ‖y - x‖ := by
+      intro t
+      set z := rotatePoint o e t x
+      have hzS : z ∈ S := hSinv x hx t
+      have hball : Metric.ball z δ ⊆ U := fun w hw =>
+        hδU (thickening_subset_cthickening δ S (mem_thickening_iff.2 ⟨z, hzS, hw⟩))
+      have hyz : rotatePoint o e t y ∈ Metric.ball z δ := by
+        rw [Metric.mem_ball, dist_rotatePoint h.unit]
+        exact lt_of_lt_of_le hyx (min_le_left _ _)
+      have hmv := Convex.norm_image_sub_le_of_norm_fderiv_le (f := g) (C := η)
+        (fun w hw => (hg.contDiffAt (hV.mem_nhds (hball hw).1)).differentiableAt (by simp))
+        (fun w hw => (hball hw).2.le) (convex_ball z δ) (Metric.mem_ball_self hδ) hyz
+      rw [Real.norm_eq_abs, ← dist_eq_norm, dist_rotatePoint h.unit, dist_eq_norm] at hmv
+      exact hmv
+    have H := h.abs_sub_orbitMean_sub_le (x := y) (y := x) (horb y hyt) (horb x hxt) (L := η) hL
+    rw [Real.norm_eq_abs]
+    calc |(Ψ y - orbitMean o e Ψ y) - (Ψ x - orbitMean o e Ψ x)| ≤ 2 * Real.pi * (η * ‖y - x‖) := H
+      _ = 2 * Real.pi * η * ‖y - x‖ := by ring
+  have hzero : ‖fderiv ℝ Ψ x - fderiv ℝ (orbitMean o e Ψ) x‖ = 0 := by
+    refine le_antisymm ?_ (norm_nonneg _)
+    by_contra hpos
+    push Not at hpos
+    have := hbound (‖fderiv ℝ Ψ x - fderiv ℝ (orbitMean o e Ψ) x‖ / (4 * Real.pi))
+      (by positivity)
+    have hπ : 0 < Real.pi := Real.pi_pos
+    have : 2 * Real.pi * (‖fderiv ℝ Ψ x - fderiv ℝ (orbitMean o e Ψ) x‖ / (4 * Real.pi)) =
+        ‖fderiv ℝ Ψ x - fderiv ℝ (orbitMean o e Ψ) x‖ / 2 := by field_simp; ring
+    linarith
+  rw [norm_eq_zero, sub_eq_zero] at hzero
+  exact hzero.symm
+
+/-- **`∇ψ ≠ 0` on a neighbourhood of the joining leaf** (X155 §1: "Shrink so `dψ ≠ 0`"). -/
+theorem ZeroJoinSetting.exists_fderiv_orbitMean_ne_zero
+    (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀) {r : ℝ} (hr0 : 0 < r)
+    (hr : cthickening r (leaf V s t₀) ⊆ V) :
+    ∃ U : Set E3, IsOpen U ∧ leaf V s t₀ ⊆ U ∧ U ⊆ thickening r (leaf V s t₀) ∧
+      ∀ y ∈ U, fderiv ℝ (orbitMean o e Ψ) y ≠ 0 := by
+  set S := leaf V s t₀
+  have hψ := h.contDiffOn_orbitMean_collar hr
+  have hc : ContinuousOn (fun y => fderiv ℝ (orbitMean o e Ψ) y) (thickening r S) :=
+    hψ.continuousOn_fderiv_of_isOpen isOpen_thickening (by simp)
+  refine ⟨thickening r S ∩ (fun y => fderiv ℝ (orbitMean o e Ψ) y) ⁻¹' {0}ᶜ,
+    hc.isOpen_inter_preimage isOpen_thickening isOpen_compl_singleton,
+    fun x hx => ⟨self_subset_thickening hr0 S hx, ?_⟩, fun y hy => hy.1, fun y hy => hy.2⟩
+  simp only [Set.mem_preimage, Set.mem_compl_iff, Set.mem_singleton_iff]
+  rw [h.fderiv_orbitMean_eq_on_leaf hr0 hr x hx]
+  intro h0
+  have hg : gradient Ψ x ≠ 0 := by
+    rw [h.action.speed x hx.1, hx.2]
+    exact smul_ne_zero h.speed_ne_zero (h.band.label.regular x hx.1)
+  apply hg
+  rw [gradient, h0, map_zero]
 
 end QS
