@@ -449,7 +449,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X190 finished the three rows at 4f021fe, no GAP or new open lemma.
   14 needs only formal_moving_arc. Two local lemmas remain in 15 besides 12.
-  Integrate before launching X201 or X205.
+  Combined at e24390a in job 33126660. Integrate before X201 or X205.
 
 ## Round 23
 

@@ -206,3 +206,4 @@ report).
 | 12-14 22:04 | ORCH/replayX193 | REQ | - | Six-kernel replay of BinormalKernelRotation at 4a2f3ce with build 33125131. |
 | 12-14 22:05 | ORCH/replayX193 | SUB | 33126639 | 4a2f3ce, four cores and 32 GiB on mit_preemptable, 2 h. |
 | 12-14 22:05 | ORCH/checkX190 | REQ | - | Check the rank-one mixed and slice row identities in 14 and 15 at e24390a. |
+| 12-14 22:05 | ORCH/checkX190 | SUB | 33126660 | e24390a, eight cores and 32 GiB on mit_preemptable, 1 h. |
