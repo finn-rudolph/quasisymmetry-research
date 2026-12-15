@@ -93,7 +93,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
 - Proved 01–11, 17–19, 31–33, 36–38 and 42. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 19,829 declarations on d3be304. Six-kernel checks
+  Ordinary check PASS, 22,896 declarations on 898618b. Six-kernel checks
   passed 01–11, 17–19, 31–33, 36–38, 42 and all twenty-five proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
@@ -501,7 +501,9 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X203 started 2026-12-15 01:47 EST. Astra xhigh, 6-7, 4 GB, 5 h, worktree. the gauged disk in the rank one case. Prove the last local lemma of 12 in both orientations.
 
-- X196 in the local combined audit at 898618b during the cluster outage.
+- X196 passed the combined audit at 898618b on the workstation and merged
+  3a39e24. Refreshed the local cache using identical sources. Only critical_gain
+  and pressure_elimination still block both 39 and 40.
   X216 and X217 ready for the two open lemmas. Serialize, shared CoreZeroOpen.
 
 - X201 started 2026-12-15 02:03 EST. Astra xhigh, 0-1, 4 GB, 5 h, worktree. formal moving arcs in the mixed case. Prove the final local implication about the moving arc in 14.
