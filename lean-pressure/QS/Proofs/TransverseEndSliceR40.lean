@@ -32,7 +32,7 @@ variable (d : Survey z s J Y)
 include d
 
 set_option maxRecDepth 16384 in
-set_option maxHeartbeats 3000000 in -- elaborate the projected polynomial with its scalar coefficients
+set_option maxHeartbeats 32000000 in -- elaborate the projected polynomial with its scalar coefficients
 def pieceR40_2 (z : Jet F) : F := ((((((((2 * z.K ^ 2 * z.X ^ 6 * algebraMap ℝ F (z.c.e) ^ 2 + (-16/3) * z.K ^ 2 * z.X ^ 6 * algebraMap ℝ F (z.c.e) + (8/3) * z.K ^ 2 * z.X ^ 6 + (-40/3) * z.K ^ 2 * z.X ^ 5 * algebraMap ℝ F (z.c.e) ^ 2 * z.p) +
     ((280/3) * z.K ^ 2 * z.X ^ 5 * algebraMap ℝ F (z.c.e) * z.p + (-184/3) * z.K ^ 2 * z.X ^ 5 * z.p + (44/3) * z.K ^ 2 * z.X ^ 4 * algebraMap ℝ F (z.c.e) ^ 2 * z.p ^ 2 + (22/3) * z.K ^ 2 * z.X ^ 4 * algebraMap ℝ F (z.c.e) ^ 2 * z.D (z.p))) +
     (((-704/3) * z.K ^ 2 * z.X ^ 4 * algebraMap ℝ F (z.c.e) * z.p ^ 2 + (-1384/9) * z.K ^ 2 * z.X ^ 4 * algebraMap ℝ F (z.c.e) * z.D (z.p) + (896/3) * z.K ^ 2 * z.X ^ 4 * z.p ^ 2 + (848/9) * z.K ^ 2 * z.X ^ 4 * z.D (z.p)) +

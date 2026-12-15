@@ -198,7 +198,7 @@ def prove(k):
     s=pre
     for j,y in ps[k].items():
         if len(y)>150:s+='set_option maxRecDepth 16384 in\n'
-        if len(y)>64:s+=beat(3,'elaborate the projected polynomial with its scalar coefficients')
+        if len(y)>64:s+=beat(32 if k in ('R40','R42') else 3,'elaborate the projected polynomial with its scalar coefficients')
         s+=f"""def {name(k,j)} (z : Jet F) : F := {poly(r,y,smooth)}
 
 """
