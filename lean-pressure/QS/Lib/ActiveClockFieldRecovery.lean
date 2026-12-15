@@ -43,15 +43,15 @@ private theorem resolve_pair {a b p ν : ℂ⸨X⸩}
   exact ⟨ha, hb⟩
 
 theorem linear_pair (hr : d.RegularOn J) (hs : s ∈ J) (hi : HasIncrementsOn d J)
-    (h : TaylorRowsThrough d s r) (hr2 : 2 ≤ r) (a : DiskData d E s 0)
+    (h : TaylorRowsThrough d s r) (hr2 : 2 ≤ r) (a : DiskData d E.toSubalgebra s 0)
     (hsq : ∀ z : ℂ⸨X⸩, z ^ 2 ∈ E → z ∈ E) :
-    d.modes.a 1 1 ∈ germs E s ∧ d.modes.b 1 1 ∈ germs E s := by
+    d.modes.a 1 1 ∈ germs E.toSubalgebra s ∧ d.modes.b 1 1 ∈ germs E.toSubalgebra s := by
   have h0 := (h.2 2 le_rfl (by omega)).1
-  have hQ : Q d 2 ∈ germs E s :=
+  have hQ : Q d 2 ∈ germs E.toSubalgebra s :=
     ⟨((disk_top hr hs 1).Q_mem le_rfl).1, by rw [h0]; exact E.zero_mem⟩
-  have hδ : deltaQ d 2 ∈ germs E s := sub_mem hQ (a.without_next.Q_mem le_rfl)
+  have hδ : deltaQ d 2 ∈ germs E.toSubalgebra s := sub_mem hQ (a.without_next.Q_mem le_rfl)
   have hv : (fun l => d.pD l * d.modes.a 1 1 l + d.profiles.n * d.modes.b 1 1 l)
-      ∈ germs E s := by
+      ∈ germs E.toSubalgebra s := by
     refine mem_congr (mul_mem (constant_mem (3 / 2)) hδ) ?_
     filter_upwards [hr.isOpen.mem_nhds hs] with l hl
     rw [Pi.mul_apply, hi.linear l hl]
@@ -70,31 +70,25 @@ theorem linear_pair (hr : d.RegularOn J) (hs : s ∈ J) (hi : HasIncrementsOn d 
     rw [← taylor_const _ s, taylor_real, taylor_real]
     exact realToLaurent_sq_add_sq_ne_zero
       (fun he => taylorSeries_ne_zero (f := fun _ => d.profiles.n) (s₀ := s) a.hn he.2)
-  have hp' := (shifted_mem hr hs a.stable a.k.2 a.σ.2 a.τ.2).2.1
+  have hp' := (shifted_mem (E := E) hr hs a.stable a.k.2 a.σ.2 a.τ.2).2.1
   obtain ⟨hma, hmb⟩ := resolve_pair hsq hp' (C_mem E _) hne hlen hv'
   exact ⟨⟨ha, hma⟩, ⟨hb, hmb⟩⟩
 
-theorem DiskData.next (a : DiskData d E s n)
+variable {B : Subalgebra ℂ ℂ⸨X⸩}
+
+theorem DiskData.next (a : DiskData d B s n)
     (h : ∀ m, TransportPairs.slot (n + 1) m →
-      d.modes.a (n + 1) m ∈ germs E s ∧ d.modes.b (n + 1) m ∈ germs E s) :
-    DiskData d E s (n + 1) := by
-  refine ⟨a.stable, a.k, a.σ, a.τ, a.hk, a.hn, ?_⟩
+      d.modes.a (n + 1) m ∈ germs B s ∧ d.modes.b (n + 1) m ∈ germs B s) :
+    DiskData d B s (n + 1) := by
+  refine ⟨a.stable, a.k, a.ki, a.σ, a.τ, a.hk, a.hn, ?_⟩
   intro j m hj hj4 hm
   rcases hj.eq_or_lt with rfl | hlt
   · exact h _ hm
   · exact a.modes _ _ (by omega) hj4 hm
 
-theorem recover_modes (hr : d.RegularOn J) (hs : s ∈ J) (hi : HasIncrementsOn d J)
-    (h : TaylorRowsThrough d s r) (hr2 : 2 ≤ r) (hr4 : r ≤ 4) (a : DiskData d E s 0)
-    (hsq : ∀ z : ℂ⸨X⸩, z ^ 2 ∈ E → z ∈ E) : DiskData d E s r := by
-  have h₁ : DiskData d E s 1 := by
-    refine a.next fun m hm => ?_
-    obtain rfl : m = 1 := le_antisymm hm.2.1 hm.1
-    exact linear_pair hr hs hi h hr2 a hsq
-  have h₂ : DiskData d E s 2 := by
-    refine h₁.next fun m hm => ?_
-    obtain rfl : m = 2 := by unfold TransportPairs.slot at hm; omega
-    exact quadratic_pair hr hs hi h hr2 h₁
+theorem recover_late (hr : d.RegularOn J) (hs : s ∈ J) (hi : HasIncrementsOn d J)
+    (h : TaylorRowsThrough d s r) (hr2 : 2 ≤ r) (hr4 : r ≤ 4) (h₂ : DiskData d B s 2) :
+    DiskData d B s r := by
   by_cases h3 : 3 ≤ r
   · have h₃ := h₂.next fun _ => cubic_pairs hr hs hi h h3 h₂
     by_cases h4 : 4 ≤ r
@@ -102,6 +96,19 @@ theorem recover_modes (hr : d.RegularOn J) (hs : s ∈ J) (hi : HasIncrementsOn 
       rwa [le_antisymm hr4 h4]
     · rwa [show r = 3 by omega]
   · rwa [show r = 2 by omega]
+
+theorem recover_modes (hr : d.RegularOn J) (hs : s ∈ J) (hi : HasIncrementsOn d J)
+    (h : TaylorRowsThrough d s r) (hr2 : 2 ≤ r) (hr4 : r ≤ 4) (a : DiskData d E.toSubalgebra s 0)
+    (hsq : ∀ z : ℂ⸨X⸩, z ^ 2 ∈ E → z ∈ E) : DiskData d E.toSubalgebra s r := by
+  have h₁ : DiskData d E.toSubalgebra s 1 := by
+    refine a.next fun m hm => ?_
+    obtain rfl : m = 1 := le_antisymm hm.2.1 hm.1
+    exact linear_pair hr hs hi h hr2 a hsq
+  have h₂ : DiskData d E.toSubalgebra s 2 := by
+    refine h₁.next fun m hm => ?_
+    obtain rfl : m = 2 := by unfold TransportPairs.slot at hm; omega
+    exact quadratic_pair hr hs hi h hr2 h₁
+  exact recover_late hr hs hi h hr2 hr4 h₂
 
 theorem clock_of_state (hr : d.RegularOn J) (hc : d.CompatibleOn J)
     (hs : s ∈ J) (hi : HasIncrementsOn d J) (h : TaylorRowsThrough d s r)
@@ -115,8 +122,8 @@ theorem clock_of_state (hr : d.RegularOn J) (hc : d.CompatibleOn J)
   have hm : taylorAt d.σ s ∈ E := mem_algebraicClosure_iff.mpr hu
   have ht := tau_mem hr hs h hk hm (hd _ hm)
   have hn := hr.isOpen.mem_nhds hs
-  have a : DiskData d E s 0 :=
-    ⟨hd, ⟨hr.curvature.contDiffAt hn, hk⟩, ⟨hr.tilt.contDiffAt hn, hm⟩,
+  have a : DiskData d E.toSubalgebra s 0 :=
+    ⟨hd, ⟨hr.curvature.contDiffAt hn, hk⟩, E.inv_mem hk, ⟨hr.tilt.contDiffAt hn, hm⟩,
       ⟨hr.torsion.contDiffAt hn, ht⟩, (hr.positive _ hs).ne', hr.transverse,
       fun _ _ hj _ hs => by unfold TransportPairs.slot at hs; omega⟩
   have hsq : ∀ z : ℂ⸨X⸩, z ^ 2 ∈ E → z ∈ E :=

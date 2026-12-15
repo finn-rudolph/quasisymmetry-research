@@ -2,7 +2,7 @@ module
 
 public import QS.Lib.ActiveClockFieldPilot
 public import QS.Lib.ActiveClockFieldRates
-public import QS.Lib.ActiveClockFieldTilt
+public import QS.Lib.ActiveClockFieldBoundedDisk
 
 /-! Projection steps in companion 24. -/
 
@@ -48,11 +48,5 @@ theorem torsion_projection (hr : d.RegularOn J) (hc : d.CompatibleOn J) (hs : s 
     IsAlgebraic (d.curvatureClockField s) (taylorAt d.Yc s) := sorry
 
 
-/-- X152 D §4, place over clock infinity. -/
-theorem clock_projection (hr : d.RegularOn J) (hc : d.CompatibleOn J) (hs : s ∈ J)
-    (hi : HasIncrementsOn d J) (hr2 : 2 ≤ r) (hr4 : r ≤ 4)
-    (h : TaylorRowsThrough d s r) (ha : d.ActiveThroughAt s r) (he : PilotEquations d s)
-    (ht : IsAlgebraic (d.curvatureClockField s) (taylorAt d.σ s)) :
-    IsAlgebraic (d.curvatureField s) (d.clockAt s) := sorry
 
 end QS.ActiveClock

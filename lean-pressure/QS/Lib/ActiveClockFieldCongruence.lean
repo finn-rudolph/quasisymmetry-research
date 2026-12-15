@@ -116,7 +116,7 @@ theorem partial_eq (h : SamePoly s p q) (i : Fin 2) : SamePoly s (pderiv i p) (p
   intro e
   rw [coeff_pderiv, coeff_pderiv]
   refine (h _).mul (SameJet.of_smooth ?_)
-  exact ((germs (⊤ : IntermediateField ℂ (LaurentSeries ℂ)) s).add_mem
+  exact ((germs (⊤ : Subalgebra ℂ (LaurentSeries ℂ)) s).add_mem
     (natCast_mem _ (e i)) (one_mem _)).1
 
 theorem rotation (h : SamePoly s p q) : SamePoly s (R p) (R q) :=

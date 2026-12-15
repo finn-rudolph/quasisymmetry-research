@@ -108,8 +108,7 @@ theorem before_eq (a : SameTriple s X Y) (m : ℕ) :
     ⟨a.N, a.L, a.T.sub ((SamePoly.of_smooth (disk_scalar _)).mul ((h.euler_eq a).part m))⟩
   have hi : (fun l => 1 / (2 * d.k l)) ∈ germs ⊤ s := by
     simp only [one_div]
-    exact reciprocal_mem (f := fun l => 2 * d.k l)
-      (mul_mem (constant_mem _) h.base.k) (mul_ne_zero two_ne_zero h.base.hk)
+    exact h.base.inv_scale 2 two_ne_zero
   let normal (d : PressureData) (X : Triple) :=
     {X with N := X.N + axial (fun l => 1 / (2 * d.k l)) * degreePart (longResidual d X) m}
   have hc : SameTriple s (normal d (shift d X)) (normal (replaceTau d t) (shift (replaceTau d t) Y)) :=
@@ -122,8 +121,7 @@ theorem free_eq (a : SameTriple s X Y) (hm : 2 ≤ m) :
   have hm' : (1 : ℝ) < m := by exact_mod_cast hm
   have hne : (m : ℝ) * (m - 1) * d.profiles.n ≠ 0 :=
     mul_ne_zero (mul_ne_zero (zero_lt_one.trans hm').ne' (sub_ne_zero.mpr hm'.ne')) h.base.hn
-  have hi := reciprocal_mem (f := fun l => (m : ℝ) * (m - 1) * d.profiles.n * d.k l)
-    (E := ⊤) (s := s) (mul_mem (constant_mem _) h.base.k) (mul_ne_zero hne h.base.hk)
+  have hi := h.base.inv_scale _ hne
   unfold free
   simp only [div_eq_mul_inv]
   exact ((SameJet.const _).mul (h.column_eq a m 1)).mul (SameJet.of_smooth hi.1)

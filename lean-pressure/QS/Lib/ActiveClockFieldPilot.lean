@@ -79,7 +79,7 @@ theorem eval_jetVars (hr : d.RegularOn J) (hs : s ∈ J) (p : CPoly) :
     eval (jetVars d s) p = taylorAt (inputValue d p) s := by
   let y : ℕ → germs ⊤ s := fun i =>
     ⟨vars d i, ⟨(contDiffOn_vars hr i).contDiffAt (hr.isOpen.mem_nhds hs),
-      IntermediateField.mem_top⟩⟩
+      .intro⟩⟩
   have he : (↑(eval y p) : ℝ → ℝ) = inputValue d p := by
     funext l
     exact map_eval ((Pi.evalRingHom (fun _ : ℝ => ℝ) l).comp (germs ⊤ s).subtype) y p

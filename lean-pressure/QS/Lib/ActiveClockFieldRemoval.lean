@@ -13,7 +13,7 @@ open Pressure LaurentSeries Filter Topology
 open scoped ContDiff
 
 variable {d : PressureData} {J : Set ℝ} {s : ℝ} {n j m r : ℕ}
-  {E : IntermediateField ℂ ℂ⸨X⸩}
+  {E : Subalgebra ℂ ℂ⸨X⸩}
 
 theorem mem_congr {f g : ℝ → ℝ} (h : f ∈ germs E s) (hg : g =ᶠ[𝓝 s] f) :
     g ∈ germs E s :=
@@ -35,16 +35,16 @@ theorem inactive_modes (hr : d.RegularOn J) (hs : s ∈ J) (h : ¬d.ActiveThroug
 theorem disk_top (hr : d.RegularOn J) (hs : s ∈ J) (n : ℕ) :
     DiskData d ⊤ s n := by
   have hn := hr.isOpen.mem_nhds hs
-  refine ⟨fun _ _ => IntermediateField.mem_top, ⟨hr.curvature.contDiffAt hn, .intro⟩,
+  refine ⟨fun _ _ => .intro, ⟨hr.curvature.contDiffAt hn, .intro⟩, .intro,
     ⟨hr.tilt.contDiffAt hn, .intro⟩, ⟨hr.torsion.contDiffAt hn, .intro⟩,
     (hr.positive _ hs).ne', hr.transverse, ?_⟩
   intro j m _ hj hm
   obtain ⟨ha, hb⟩ := smooth_pair hr hs hj hm
-  exact ⟨⟨ha, IntermediateField.mem_top⟩, ⟨hb, IntermediateField.mem_top⟩⟩
+  exact ⟨⟨ha, .intro⟩, ⟨hb, .intro⟩⟩
 
 theorem DiskData.without_next (a : DiskData d E s n) :
     DiskData (d.without (n + 1)) E s (n + 1) := by
-  refine ⟨a.stable, a.k, a.σ, a.τ, a.hk, a.hn, ?_⟩
+  refine ⟨a.stable, a.k, a.ki, a.σ, a.τ, a.hk, a.hn, ?_⟩
   intro j m hj hj4 hm
   by_cases he : j = n + 1
   · simp [PressureData.without, TransportPairs.without, he]
@@ -67,7 +67,7 @@ theorem pair_of_sine (hd : ∀ y ∈ E, derivative ℂ y ∈ E) (hr : d.RegularO
     d.modes.a j m ∈ germs E s ∧ d.modes.b j m ∈ germs E s := by
   have h := hd _ hb.2
   rw [(oscillator_D hr hs hj hm).2] at h
-  have ha := E.div_mem h (C_mem E (m * (d.profiles.n : ℂ)))
+  have ha := div_scalar_mem (E := E) h (m * (d.profiles.n : ℂ))
   rw [mul_div_cancel_left₀ _ (frequency_ne hr hm)] at ha
   exact ⟨⟨(smooth_pair hr hs hj hm).1, ha⟩, hb⟩
 
@@ -77,8 +77,8 @@ theorem pair_of_cosine (hd : ∀ y ∈ E, derivative ℂ y ∈ E) (hr : d.Regula
     d.modes.a j m ∈ germs E s ∧ d.modes.b j m ∈ germs E s := by
   have h := hd _ ha.2
   rw [(oscillator_D hr hs hj hm).1] at h
-  have hb := E.div_mem h (E.neg_mem (C_mem E (m * (d.profiles.n : ℂ))))
-  rw [mul_div_cancel_left₀ _ (neg_ne_zero.mpr (frequency_ne hr hm))] at hb
+  have hb := div_scalar_mem (E := E) h (-(m * (d.profiles.n : ℂ)))
+  rw [map_neg, mul_div_cancel_left₀ _ (neg_ne_zero.mpr (frequency_ne hr hm))] at hb
   exact ⟨ha, ⟨(smooth_pair hr hs hj hm).2, hb⟩⟩
 
 end QS.ActiveClock

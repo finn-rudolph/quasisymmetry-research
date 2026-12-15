@@ -11,7 +11,7 @@ namespace QS.ActiveClock
 
 open Pressure LaurentSeries
 
-variable {E : IntermediateField ℂ ℂ⸨X⸩} {s : ℝ}
+variable {E : Subalgebra ℂ ℂ⸨X⸩} {s : ℝ}
 
 theorem disk_strength (r : PressureProfiles) : strength r ∈ disk E s ⊤ :=
   add_mem (add_mem (one_mem _) disk_u)
@@ -109,7 +109,7 @@ private theorem harmonic_term (c : TransportPairs) {j m : ℕ} (hm : TransportPa
   rwa [show 2 * ((j - m) / 2) + m = j by unfold TransportPairs.slot at hm; omega] at h
 
 /-- Membership of phases only through the requested degree. -/
-@[expose] def ThroughModes (d : PressureData) (E : IntermediateField ℂ ℂ⸨X⸩) (s : ℝ) (n : ℕ) : Prop :=
+@[expose] def ThroughModes (d : PressureData) (E : Subalgebra ℂ ℂ⸨X⸩) (s : ℝ) (n : ℕ) : Prop :=
   ∀ j m : ℕ, j ≤ n → j ≤ 4 → TransportPairs.slot j m →
     d.modes.a j m ∈ germs E s ∧ d.modes.b j m ∈ germs E s
 

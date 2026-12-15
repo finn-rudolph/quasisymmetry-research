@@ -93,12 +93,15 @@ theorem algebraic_of_zpow_mem {A : IntermediateField ℂ ℂ⸨X⸩} {u : ℂ⸨
   · rw [zpow_neg, zpow_natCast, inv_mem_iff] at hm
     exact IsAlgebraic.of_pow (Nat.pos_of_ne_zero (by simpa using hz)) (algebraic_of_mem hm)
 
-theorem clock_of_pair_mem (hr : d.RegularOn J) (hc : d.CompatibleOn J) (hs : s ∈ J)
-    (hj : j ≤ 4) (hm : TransportPairs.slot j m) (ha : d.modes.ActiveAt s j m)
-    {A : IntermediateField ℂ ℂ⸨X⸩} (ma : taylorAt (d.modes.a j m) s ∈ A)
-    (mb : taylorAt (d.modes.b j m) s ∈ A) : IsAlgebraic A (d.clockAt s) := by
+theorem active_signed (hr : d.RegularOn J) (hc : d.CompatibleOn J) (hs : s ∈ J)
+    (hj : j ≤ 4) (hm : TransportPairs.slot j m) (ha : d.modes.ActiveAt s j m) :
+    ∃ (z : ℤ) (a : ℂ), z ≠ 0 ∧ HahnSeries.C a ≠ (0 : ℂ⸨X⸩) ∧
+      taylorAt (d.modes.a j m) s + HahnSeries.C Complex.I * taylorAt (d.modes.b j m) s =
+        HahnSeries.C a * d.clockAt s ^ z ∧
+      taylorAt (d.modes.a j m) s - HahnSeries.C Complex.I * taylorAt (d.modes.b j m) s =
+        HahnSeries.C (starRingEnd ℂ a) * d.clockAt s ^ (-z) := by
   obtain ⟨_, _, p, h, hw, hh⟩ := active_support hc hs hj hm ha
-  obtain ⟨z, a, he, _⟩ := signed_modes hr hs hj hm hc.1 hw hh
+  obtain ⟨z, a, he, he'⟩ := signed_modes hr hs hj hm hc.1 hw hh
   have hv := active_eigen_ne hr hs hj hm ha
   have hz : z ≠ 0 := by
     intro h0
@@ -108,8 +111,14 @@ theorem clock_of_pair_mem (hr : d.RegularOn J) (hc : d.CompatibleOn J) (hs : s �
     rw [he, derivative_C, ← he, map_mul _ Complex.I] at hd
     exact mul_ne_zero (mul_ne_zero (HahnSeries.C_ne_zero Complex.I_ne_zero)
       (frequency_ne hr hm)) hv hd.symm
-  have hne := left_ne_zero_of_mul (he ▸ hv :
-    HahnSeries.C a * d.clockAt s ^ z ≠ 0)
+  exact ⟨z, a, hz, left_ne_zero_of_mul (he ▸ hv :
+    HahnSeries.C a * d.clockAt s ^ z ≠ 0), he, he'⟩
+
+theorem clock_of_pair_mem (hr : d.RegularOn J) (hc : d.CompatibleOn J) (hs : s ∈ J)
+    (hj : j ≤ 4) (hm : TransportPairs.slot j m) (ha : d.modes.ActiveAt s j m)
+    {A : IntermediateField ℂ ℂ⸨X⸩} (ma : taylorAt (d.modes.a j m) s ∈ A)
+    (mb : taylorAt (d.modes.b j m) s ∈ A) : IsAlgebraic A (d.clockAt s) := by
+  obtain ⟨z, a, hz, hne, he, _⟩ := active_signed hr hc hs hj hm ha
   have hmem := A.div_mem (A.add_mem ma (A.mul_mem (C_mem A Complex.I) mb)) (C_mem A a)
   rw [he, mul_div_cancel_left₀ _ hne] at hmem
   exact algebraic_of_zpow_mem hz hmem

@@ -11,18 +11,19 @@ namespace QS.ActiveClock
 
 open Pressure LaurentSeries
 
-variable {E : IntermediateField ℂ ℂ⸨X⸩} {s : ℝ} {d : PressureData} {m n : ℕ}
+variable {E : Subalgebra ℂ ℂ⸨X⸩} {s : ℝ} {d : PressureData} {m n : ℕ}
 
-structure DiskData (d : PressureData) (E : IntermediateField ℂ ℂ⸨X⸩) (s : ℝ) (n : ℕ) : Prop where
+structure DiskData (d : PressureData) (E : Subalgebra ℂ ℂ⸨X⸩) (s : ℝ) (n : ℕ) : Prop where
   stable : ∀ y ∈ E, derivative ℂ y ∈ E
   k : d.k ∈ germs E s
+  ki : (taylorAt d.k s)⁻¹ ∈ E
   σ : d.σ ∈ germs E s
   τ : d.τ ∈ germs E s
   hk : d.k s ≠ 0
   hn : d.profiles.n ≠ 0
   modes : ThroughModes d E s n
 
-structure TripleOver (E : IntermediateField ℂ ℂ⸨X⸩) (s : ℝ) (X : Triple) : Prop where
+structure TripleOver (E : Subalgebra ℂ ℂ⸨X⸩) (s : ℝ) (X : Triple) : Prop where
   N : X.N ∈ disk E s ⊤
   L : X.L ∈ disk E s ⊤
   T : X.T ∈ disk E s ⊤
@@ -93,9 +94,15 @@ theorem column_mem (h : TripleOver E s X) (hm : m ≤ n + 1) (i : ℕ) :
     column d X m i ∈ germs E s := disk_coeff (a.terminal_mem h hm) _ _
 
 theorem leading_mem : TripleOver E s (leading d) :=
-  ⟨mul_mem (disk_axial (reciprocal_mem a.k a.hk)) disk_u,
+  ⟨mul_mem (disk_axial (reciprocal_mem a.k a.hk a.ki)) disk_u,
    mul_mem (disk_axial a.k) (add_mem (mul_mem (disk_axial a.σ) disk_u) disk_v),
    zero_mem _⟩
+
+theorem inv_scale (c : ℝ) (hc : c ≠ 0) : (fun l => (c * d.k l)⁻¹) ∈ germs E s := by
+  apply reciprocal_mem (f := fun l => c * d.k l) (mul_mem (constant_mem _) a.k)
+    (mul_ne_zero hc a.hk)
+  rw [taylor_const_mul, mul_inv, ← map_inv₀]
+  exact E.mul_mem (scalar_mem E _) a.ki
 
 theorem before_mem (h : TripleOver E s X) (hm : m ≤ n + 1) :
     TripleOver E s (beforeFree d m X) := by
@@ -106,8 +113,7 @@ theorem before_mem (h : TripleOver E s X) (hm : m ≤ n + 1) :
       (disk_part (a.euler_mem h) (WithTop.coe_le_coe.mpr hm)))⟩
   have hki : (fun l => 1 / (2 * d.k l)) ∈ germs E s := by
     simp only [one_div]
-    exact reciprocal_mem (f := fun l => 2 * d.k l)
-      (mul_mem (constant_mem _) a.k) (mul_ne_zero two_ne_zero a.hk)
+    exact a.inv_scale 2 two_ne_zero
   let aN := axial (fun l => 1 / (2 * d.k l)) * degreePart (longResidual d Y) m
   let Z := { Y with N := Y.N + aN }
   have hZ : TripleOver E s Z :=
@@ -120,8 +126,7 @@ theorem free_mem (h : TripleOver E s X) (hm : m ≤ n + 1) (hm2 : 2 ≤ m) :
   have hm' : (1 : ℝ) < m := by exact_mod_cast hm2
   have hne : (m : ℝ) * (m - 1) * d.profiles.n ≠ 0 :=
     mul_ne_zero (mul_ne_zero (zero_lt_one.trans hm').ne' (sub_ne_zero.mpr hm'.ne')) a.hn
-  have hi := reciprocal_mem (f := fun l => (m : ℝ) * (m - 1) * d.profiles.n * d.k l)
-    (E := E) (s := s) (mul_mem (constant_mem _) a.k) (mul_ne_zero hne a.hk)
+  have hi := a.inv_scale _ hne
   unfold free
   simp only [div_eq_mul_inv]
   exact mul_mem (mul_mem (constant_mem _) (a.column_mem h hm 1)) hi

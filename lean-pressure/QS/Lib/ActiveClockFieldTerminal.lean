@@ -16,7 +16,7 @@ namespace QS.ActiveClock
 open Pressure LaurentSeries Filter Topology
 
 variable {d : PressureData} {J : Set ℝ} {s : ℝ} {m r : ℕ}
-  {E : IntermediateField ℂ ℂ⸨X⸩}
+  {E : Subalgebra ℂ ℂ⸨X⸩}
 
 theorem quadratic_pair (hr : d.RegularOn J) (hs : s ∈ J) (hi : HasIncrementsOn d J)
     (h : TaylorRowsThrough d s r) (hr2 : 2 ≤ r) (a : DiskData d E s 1) :

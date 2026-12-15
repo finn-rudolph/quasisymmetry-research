@@ -4,7 +4,7 @@ public import QS.Lib.ActiveClockFieldTaylor
 import Mathlib.Algebra.MvPolynomial.CommRing
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-/-! Coefficients in a differential field through a specified disk degree.
+/-! Coefficients in a differential algebra through a specified disk degree.
 A truncation is necessary because higher transported pairs may still be present. -/
 
 @[expose] public section
@@ -14,12 +14,20 @@ namespace QS.ActiveClock
 open Pressure TaylorField LaurentSeries IntermediateField
 open scoped ContDiff
 
-variable {E : IntermediateField ℂ ℂ⸨X⸩} {s : ℝ} {f : ℝ → ℝ}
+variable {E : Subalgebra ℂ ℂ⸨X⸩} {s : ℝ} {f : ℝ → ℝ}
 
-noncomputable def germs (E : IntermediateField ℂ ℂ⸨X⸩) (s : ℝ) : Subring (ℝ → ℝ) where
+theorem scalar_mem (E : Subalgebra ℂ ℂ⸨X⸩) (z : ℂ) : HahnSeries.C z ∈ E := by
+  rw [← algebraMap_C]
+  exact E.algebraMap_mem _
+
+theorem div_scalar_mem {z : ℂ⸨X⸩} (hz : z ∈ E) (c : ℂ) : z / HahnSeries.C c ∈ E := by
+  rw [div_eq_mul_inv, ← map_inv₀]
+  exact E.mul_mem hz (scalar_mem E _)
+
+noncomputable def germs (E : Subalgebra ℂ ℂ⸨X⸩) (s : ℝ) : Subring (ℝ → ℝ) where
   carrier := {f | ContDiffAt ℝ ∞ f s ∧ taylorAt f s ∈ E}
-  zero_mem' := ⟨contDiffAt_const, by rw [Pi.zero_def, taylor_const]; exact C_mem E _⟩
-  one_mem' := ⟨contDiffAt_const, by rw [Pi.one_def, taylor_const]; exact C_mem E _⟩
+  zero_mem' := ⟨contDiffAt_const, by rw [Pi.zero_def, taylor_const]; exact scalar_mem E _⟩
+  one_mem' := ⟨contDiffAt_const, by rw [Pi.one_def, taylor_const]; exact scalar_mem E _⟩
   add_mem' := fun {f g} hf hg => ⟨ContDiffAt.add hf.1 hg.1, by
     rw [Pi.add_def, taylor_add hf.1 hg.1]
     exact E.add_mem hf.2 hg.2⟩
@@ -31,15 +39,15 @@ noncomputable def germs (E : IntermediateField ℂ ℂ⸨X⸩) (s : ℝ) : Subri
     exact E.neg_mem hf.2⟩
 
 theorem constant_mem (c : ℝ) : (fun _ : ℝ => c) ∈ germs E s :=
-  ⟨contDiffAt_const, by rw [taylor_const]; exact C_mem _ _⟩
+  ⟨contDiffAt_const, by rw [taylor_const]; exact scalar_mem _ _⟩
 
 theorem deriv_mem (hd : ∀ y ∈ E, derivative ℂ y ∈ E) (hf : f ∈ germs E s) :
     deriv f ∈ germs E s :=
   ⟨contDiffAt_deriv hf.1, by rw [taylor_deriv]; exact hd _ hf.2⟩
 
-theorem reciprocal_mem (hf : f ∈ germs E s) (h : f s ≠ 0) :
+theorem reciprocal_mem (hf : f ∈ germs E s) (h : f s ≠ 0) (hi : (taylorAt f s)⁻¹ ∈ E) :
     (fun l => (f l)⁻¹) ∈ germs E s :=
-  ⟨hf.1.inv h, by rw [taylor_inv hf.1 h]; exact E.inv_mem hf.2⟩
+  ⟨hf.1.inv h, by rw [taylor_inv hf.1 h]; exact hi⟩
 
 theorem div_const_mem (hf : f ∈ germs E s) (c : ℝ) :
     (fun l => f l / c) ∈ germs E s := by
@@ -48,7 +56,7 @@ theorem div_const_mem (hf : f ∈ germs E s) (c : ℝ) :
 
 open MvPolynomial
 
-noncomputable def disk (E : IntermediateField ℂ ℂ⸨X⸩) (s : ℝ) (b : WithTop ℕ) :
+noncomputable def disk (E : Subalgebra ℂ ℂ⸨X⸩) (s : ℝ) (b : WithTop ℕ) :
     Subring Poly where
   carrier := {p | ∀ e, ↑e.degree ≤ b → p.coeff e ∈ germs E s}
   zero_mem' := by intro e _; simp
