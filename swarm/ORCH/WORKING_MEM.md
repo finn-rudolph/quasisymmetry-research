@@ -461,7 +461,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - X197 meridional inputs to 34 complete at 277992d. No new open lemma, no GAP.
   Separate followups for fixed and high modes. See the report on imports.
 
-- X204 started 2026-12-14 22:08 EST. Astra xhigh, 8-11, 4 GB, 5 h, worktree. the transverse kernel invariants. Prove both invariant laws for 13 in the transverse case.
+- X204 proof review of 4405d8b since 03:09. Fixed curvature in 13 proved locally. Seven moving lemmas remain. Build passed, axiom audit timed out. Astra 119,844,617 tokens.
 
 - X198 proved both clauses of 19 at f8b4d61. No open lemma or GAP.
   Joint build X197 72f8e41, X202 8471941, X208 0a273bb, X198 d3be304
