@@ -541,6 +541,10 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X207 started 2026-12-15 03:54 EST. Astra xhigh, 4-5, 4 GB, 5 h, worktree. the high mode bound for propagation across zero pairing. Complete the last estimate needed for 34 and 35.
 
+- Local audit of X204 and X209 at b9fa90d. Wall time in the axiom
+  phase alone exceeded 18 min. X230 brief ready for the cost of
+  auditing certificates without editing either project's check.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
@@ -711,4 +715,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X230 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X231 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
