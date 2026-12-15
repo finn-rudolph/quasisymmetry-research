@@ -1,4 +1,4 @@
-STATUS 19:58 | now: deriving the projected rows | since last: all-orders induction proved from cylindrical equations, including linear resonant defect | next: geometric inputs, ambient derivatives, audit
+STATUS 20:12 | now: full pressure check queued | since last: 36 proved at 94f75d0, also without density, standard axioms only | next: audit and final report
 
 X194 continues the M257 checkout on branch X194. Work only in lean-pressure. The inherited assembly builds with two named step holes. The inherited first shear calculation had five elaboration errors, now fixed.
 
@@ -7,3 +7,5 @@ Use X = horizontal radial dilation, Y = n, D = R. They commute. Take scalar proj
 The six modules in ddd5c25 build through CoreFormalModes. Tube.Rows in CoreFormalRows is the interface. Its q is g times the vertical projection of B, where g is squared horizontal radius. CoreFormalCurl derives (83) by retaining the first contributing degree of each mixed strain row, crossing and then using transport. CoreFormalModes eliminates all nonstationary contributions directly on the circle. For the exceptional linear defect, differentiate the once vertical transport equation, giving a scalar homogeneous ODE for (Y p) times the shear. Use the angular primitive instead of integrating Fourier modes.
 
 The sandbox mounts the worktree Git index read-only. The sync wrapper's escalation request failed, so I commit named files with approved Git and run the required sync on a copy of the clean index under lean-pressure/scratch/.
+
+At 94f75d0 the target module and every CoreFormal module rebuild. The frozen proof, QS.CoreFormal.without_density and QS.CoreFormal.all_orders each have exactly the three standard axioms. The extra import QS.Proofs.CoreFormalOrders is needed to inspect the last one in a scratch module. The induction now uses Tube.Ord in place of M257's provisional ambient definition. No change to the frozen statement, witness or vacuum project.
