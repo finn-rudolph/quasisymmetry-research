@@ -2,13 +2,21 @@
 
 R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds are frozen.
 
-## Start of a session
+## First action after every context compaction or fresh start
 
-1. Read `rules/ORCH.md`, `git log --oneline -30`, this file, `rounds/R24/aim.md`,
+User instruction, 15 Dec. Before making decisions or giving instructions,
+reread the actual files below. Include this step at the top of every handoff.
+Read in separate calls so no file is truncated.
+
+1. Read `rules/ORCH.md`, `rules/COMMON.md`, `rules/CLUSTER.md` and the
+   applicable role rules. For Lean read `rules/lean/*.md`,
+   **all of `lean/README.md`**, and `lean-pressure/README.md`. Apply the
+   user's latest instructions, including Decisions of the user below.
+2. Check `git log --oneline -30`, this file, `rounds/R24/aim.md`,
    `rounds/R24/LANES.md` and the tail of `rounds/R24/JOBS.md`.
-2. Check `swarm/ORCH/watch_round.sh status` and start it if inactive. See HOWTO.
+3. Check `swarm/ORCH/watch_round.sh status` and start it if inactive. See HOWTO.
    Check pending events, brief writers, lanes, referees and the comparator.
-3. Check `timeout 60 ssh -o BatchMode=yes engaging 'squeue --me'`. Login was
+4. Check `timeout 60 ssh -o BatchMode=yes engaging 'squeue --me'`. Login was
    available at R24 opening.
 
 ## Round 24
@@ -67,8 +75,10 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   Assign bulk generation and kernel checks to a dedicated lane. Keep
   ordinary small arithmetic with the proof. See the X106/X112 example.
   Before expanding cases, consider a shorter mathematical argument.
-  X250 surveys the existing proof. Review its recommendations and record
-  actionable ones in LANES. Use the cluster for large ordinary builds
+  X250 surveys the existing proof. User, 13:30. Assign promising
+  simplifications to Astra xhigh implementation agents as slots open.
+  Act on early actionable findings, track in LANES and referee. Preserve
+  the frozen statements and verify each replacement on the same target. Use the cluster for large ordinary builds
   with matching private caches and reuse verified outputs. Only optimize
   a measured bottleneck that matters for verification. See X134/result.
   X219, X225, X227 and X241 queued in JOBS during maintenance, no SUB yet.
