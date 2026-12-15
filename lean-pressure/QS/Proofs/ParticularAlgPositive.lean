@@ -1,8 +1,6 @@
 module
 
-public import QS.Proofs.ParticularAlgRegular
-public import QS.Proofs.ParticularAlgLift
-public import QS.Lib.ParticularAlgOrbit
+public import QS.Proofs.ParticularAlgRadial
 public import QS.Lib.ParticularAlgFast
 public import Mathlib.FieldTheory.RatFunc.Basic
 
@@ -18,19 +16,6 @@ namespace QS.ParticularAlg
 open Pressure LaurentSeries Polynomial
 
 noncomputable section
-
-structure Chart (d : PressureData) (J : Set ℝ) (s : ℝ) : Prop where
-  connected : IsPreconnected J
-  regular : d.RegularOn J
-  center : s ∈ J
-  moving : ∀ t ∈ J, deriv d.k t ≠ 0
-  positive : ∀ t ∈ J, 0 < d.Gc t
-  particular : d.ParticularThrough J 2
-  rows : Pressure.P4 d J
-  analytic : d.AnalyticOn J
-
-def residual (d : PressureData) (s : ℝ) : ℂ⸨X⸩ :=
-  taylorAt (Pressure.C (d.without 3) 4 3) s
 
 /-- Specialization at the transcendental R of the last fast comparison.
 The target is the rational function field, before taking any further
@@ -55,12 +40,6 @@ to rational functions of R with the displayed M₈ and N₇ constraints. -/
 theorem fast_of_transcendental_norm (h : Chart d J s)
     (hv : PoleBound (residual d s)) (hG : taylorAt d.Gc s ∉ alg (taylorAt d.k s)) :
     FastPlace (residual d s) := sorry
-
-/-- The signed pole exclusion in Proposition G of X153, with the
-endpoint multipliers of X158 §2. -/
-theorem radial_of_norm (h : Chart d J s) (hv : PoleBound (residual d s))
-    (hG : taylorAt d.Gc s ∈ alg (taylorAt d.k s)) :
-    taylorAt d.pD s ∈ alg (taylorAt d.k s) := sorry
 
 /-- The independent tilt test, after both components have become
 algebraic. The Fourier hypothesis is no longer needed. -/

@@ -1,4 +1,4 @@
-STATUS 22:56 | now: simultaneous pole | since last: audit PASS at tilt checkpoint. Q₂ prescribed-norm field, conic pole, H2 matching and grouped C estimate build | next: prove joint.md and refine the two remaining sorries
+STATUS 23:07 | now: fast point | since last: joint.md proved, main builds modulo signed_endpoint, finite_endpoint, fast_of_transcendental_norm | next: formal residual specialization and scaled endpoint rules
 
 X199 works on 20 in lean-pressure only. Use its TaylorField modules and
 PressureRowModelVars for RatesOn and smoothness. The four-row pilot
@@ -53,3 +53,12 @@ confirmed separately in a scratch calculation. JetScale proves the
 two remainder bounds and the exact estimate in terms of nine entries.
 The 22:46 build took almost seven minutes during a workstation stall.
 Current reserved memory still 4 GB. No request to increase it.
+
+23:07. Target builds through ParticularAlgRadial. The former
+radial_of_norm is now proved from signed_endpoint and finite_endpoint.
+The bounded pole contradiction and simultaneous pole contradiction
+are both proved. See joint.md for a way around the linearized chart
+argument and sixth-order coefficient comparison. No GAP identified.
+The Q₂ first-order system is Speed.Prescribed.system. The forced
+rotation equation is Speed.Prescribed.forced. Chart now lives in
+ParticularAlgChart so the geometric branches can be independent.

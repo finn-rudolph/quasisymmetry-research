@@ -50,5 +50,20 @@ Dividing by Y, its constant term forces θ+1=4d, hence t₀=0 and
 c0=0. Then |t|<1, while c1 is nonzero by H≠0, so c1 t dominates
 at the finer precision, a contradiction.
 
-Lean tracking. The grouping and general bounds are proved. The
-entries, coefficient formula and comparison are in progress.
+Lean tracking. Proved through Joint.Contact.contradiction. In
+ParticularAlgQuadratic and ParticularAlgDominant we use z=A t,
+so the middle and last coefficients above are divided by A and A².
+The source's three slopes e=θ/4 are relaxed to just e+1/4≠3.
+For independent X and p there is no need to compare the X⁶ part
+of the Q₃ residual. Take a valuation over generic k where |p|=|X|³,
+by keeping p/X³ a unit. See ParticularAlgFiber. Once X153 G's
+bounded-free-X argument has given I²=H, b11=0 and d=0,1/4,1/2,
+equation (2) at this valuation gives the signed contact with
+e=d−1/4. A conic sign exists since (T/p)² has residue −1.
+
+What remains in this argument is signed_endpoint in
+ParticularAlgRadial. It must still supply the forced norm, and
+for p unbounded the smallness of X/p, the conic sign and the leading
+rotation, as stated there. In the bounded p case the separate
+finite_endpoint asks for the H2 value and its constant polar
+coordinate on the corresponding boundary branch.
