@@ -718,7 +718,11 @@ Read in separate calls so no file is truncated.
 
 - X247–X249 briefs ready for witnesses 13, 15, 16. See LANES.
 
-- X214 started 2026-12-15 10:22 EST. Astra xhigh, 4-5, 5 GB, 5 h, worktree. four equations with an independent clock. Prove 28 using 27. Prioritize the conceptual reductions.
+- X214 explicitly PAUSED in its final message 15:22, 0d32a6c, despite
+  launcher finished label. Await X214/pulse 33144452 at 1b83231 then
+  resume with remaining 31 min on cores 4–5 or free block. See NOTES.
+  Five slow comparisons need a new proof assignment. Referee upon
+  completion. Retain main JOBS. X253 next incremental batch.
 
 - X237 at dc1abe3 proved h1_velocities and h1_chart of 27. No new open lemma or GAP. Two other steps remain.
   Combined with X215, X222, X217, X223 at 8f0b070. Ordinary local
