@@ -9,6 +9,7 @@ public import QS.Proofs.CoreVariationCommute
 import QS.Proofs.CoreVariationRows
 import QS.Proofs.CoreVariationLaplace
 import QS.Proofs.CoreVariationMod
+import QS.Proofs.CoreTraceFlat
 
 /-! Local vanishing of the variations at a core point with nonzero binormal entry (lane M255).
 
@@ -74,17 +75,23 @@ theorem unique_continuation {ι : Type} [Fintype ι] (Y : ι → E3 → ℝ) {O 
     ∃ O' : Set E3, IsOpen O' ∧ x₀ ∈ O' ∧ O' ⊆ O ∧ ∀ y ∈ O', ∀ i, Y i y = 0 := sorry
 
 /-- Both variations are flat at every core point: `U = a(K - R) - (B·(K - R)/A) R` and
-`V = [R - K, B]` near the core, with `K - R` flat there. -/
+`V = [B, K - R]` near the core, with `K - R` flat there (`CoreTraceFlat`). -/
 theorem flat_varUV {Γ : Set E3} {B K : E3 → E3} {p : E3 → ℝ} {o e : E3}
     (hmatch : MatchesRotationToAllOrders Γ K o e) {W : Set E3} (hS : Setting W B K p)
     {x : E3} (hx : x ∈ Γ) (hxW : x ∈ W) (k : Fin 3 ⊕ Fin 3) (m : ℕ) :
-    iteratedFDeriv ℝ m (pairComp (varU B K o e) (varV B o e) k) x = 0 := sorry
+    iteratedFDeriv ℝ m (pairComp (varU B K o e) (varV B o e) k) x = 0 := by
+  have hat : ∀ {f : E3 → E3}, ContDiffOn ℝ ∞ f W → ContDiffAt ℝ ∞ f x := fun hf =>
+    hf.contDiffAt (hS.isOpen.mem_nhds hxW)
+  cases k with
+  | inl i => exact (flat_varU hmatch hS hx hxW).component (hat (hS.varU_smooth o e)) i m
+  | inr i => exact (flat_varV hmatch hS hx hxW).component (hat (hS.varV_smooth o e)) i m
 
 /-- Coordinate derivatives of a flat function are flat. -/
 theorem jetArray_flat {O : Set E3} (hO : IsOpen O) {X Y : E3 → E3}
     (hX : ContDiffOn ℝ ∞ X O) (hY : ContDiffOn ℝ ∞ Y O) {x : E3} (hx : x ∈ O)
     (hflat : ∀ k (m : ℕ), iteratedFDeriv ℝ m (pairComp X Y k) x = 0) (i : JetIndex) (m : ℕ) :
-    iteratedFDeriv ℝ m (jetArray X Y i) x = 0 := sorry
+    iteratedFDeriv ℝ m (jetArray X Y i) x = 0 :=
+  IsFlatAt.pds hO hx (contDiffOn_pairComp hX hY i.2.2) (hflat i.2.2) (List.ofFn i.2.1) m
 
 /-- The 3-jet array satisfies the elliptic inequality of `unique_continuation` wherever (8) holds:
 for order below three `ΔY` is a first derivative of the array, and in order three it is
