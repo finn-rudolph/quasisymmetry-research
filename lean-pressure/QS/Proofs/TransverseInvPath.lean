@@ -5,6 +5,7 @@ public import QS.Proofs.TransverseInvPlaceData
 public import QS.Proofs.TransverseInvConic
 public import QS.Proofs.TransverseInvLift
 public import QS.Proofs.TransverseAlgBranch
+public import QS.Proofs.TransverseAlgAxis
 public import QS.Proofs.TransverseAlgComponents
 public import QS.Proofs.TransverseAlgLink
 import QS.Proofs.MomentFieldChain
@@ -48,27 +49,37 @@ theorem Path.moving (h : Path z) (hf : Finite z) : Moving z := by
   obtain ⟨w,_,rfl⟩ := h.origin
   exact ⟨h.toFlow,h.changeK,rfl,⟨w.K,rfl⟩,⟨w.X,rfl⟩,⟨w.p,rfl⟩,⟨w.T,rfl⟩,⟨w.r,rfl⟩,hf⟩
 
-/-- X153 P, H, L and S with the transverse comparisons of X157/algebraic.
-Start with the pole over generic curvature, before using any curve rule. -/
-theorem Path.fast_center (h : Path z) (hj : J^2 = -1)
-    (hg : Transcendental (z.base J) z.G) (ho : IsOrder o)
-    (unit : ∀ a ∈ z.base J, a ≠ 0 → o a = 0) (pole : o z.G = -1) :
-    Fast.Center z J := sorry
+/-- The principal directions of X153 P over generic curvature, with
+the transverse comparisons of X157/algebraic. -/
+theorem Path.principal_direction (h : Path z) (hj : J^2 = -1)
+    (hg : Transcendental (z.base J) z.G) : Fast.Principal z J := sorry
 
+open QS.RankMixed.MixedArc in
+/-- X153 H, L and S. Follow the axis of the principal direction to
+the invariant section at infinite curvature. Reach F on that section. -/
+theorem Path.fast_center (h : Path z) (hj : J^2 = -1)
+    (hg : Transcendental (z.base J) z.G) (hs : z.orbit ≤ closure (pairBase J z.K z.G))
+    (a : Fast.Axis z J) : Fast.Center z J := sorry
+
+open QS.RankMixed.MixedArc in
 /-- Positive grading of a completed branch at F and survival of an
 angular coordinate after restriction to z=0, as in X153 Lemma F. -/
 theorem Path.fast_grading (h : Path z) (hj : J^2 = -1)
-    (hg : Transcendental (z.base J) z.G) (hf : Fast.Center z J) :
-    Fast.Visit z.c := sorry
+    (hg : Transcendental (z.base J) z.G) (hs : z.orbit ≤ closure (pairBase J z.K z.G))
+    (hf : Fast.Center z J) :
+    Fast.Visit h.toCorrect h.closed := sorry
 
 /-- X157/algebraic, transcendental norm exclusion at generic curvature. -/
 theorem Path.norm_algebraic (h : Path z) (hj : J^2 = -1) :
     IsAlgebraic (z.base J) z.G := by
   by_contra hg
   obtain ⟨o,ho,hu,pole⟩ := exists_order_pole (show Transcendental (z.base J) z.G from hg)
-  have hf := h.fast_center hj hg ho hu pole
-  obtain ⟨F,iF,aF,bF,tF,cF,w,O,r,a⟩ := h.fast_grading hj hg hf
-  exact Fast.exclude r a
+  have q := h.principal_direction hj hg
+  have hs := Fast.surface h.toFlow hj hg q
+  have a := Fast.axis h.toFlow h.changeK hj h.spin ho hu pole (q o ho hu pole)
+  have hf := h.fast_center hj hg hs a
+  obtain ⟨F,iF,aF,bF,tF,cF,w,O,φ,r,_,_,a⟩ := h.fast_grading hj hg hs hf
+  exact Fast.exclude (Fast.transport r) a.restrict
 
 theorem Path.constants (h : Path z) (hj : J^2 = -1) : IsComplexConstants z.D J := by
   rw [h.real.2]

@@ -69,8 +69,9 @@ theorem Frame.deriv (w : Frame F) (c : Profile) : IsRealDeriv (w.state c).D := b
 theorem reflect_system {R S : Type} [Field R] [Field S] [Algebra ℝ R] [Algebra ℝ S]
     {x : Jet R} {y : Jet S} {φ : R →ₐ[ℝ] S} (h : Maps φ x y) (e : System y) :
     System x := by
+  have inj : Function.Injective φ := φ.injective
   refine ⟨⟨?_,?_,?_,?_⟩,h.c.symm ▸ e.gauge,?_,?_,?_,?_,?_,?_⟩
-  all_goals apply φ.injective
+  all_goals apply inj
   · rw [map_mul,h.K,h.r,map_one,e.unit]
   · rw [h.D,h.K,map_mul,map_mul,map_ofNat,h.K,map_sub,h.p,h.X,e.dK]
   · rw [h.D,h.r,map_neg,map_mul,map_mul,map_ofNat,h.r,map_sub,h.p,h.X,e.dr]

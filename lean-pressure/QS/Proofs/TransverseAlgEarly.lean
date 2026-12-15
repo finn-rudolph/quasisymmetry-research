@@ -15,7 +15,7 @@ open QS.RankOne QS.ParticularAlg.Fast HahnSeries LaurentSeries
 noncomputable section
 
 variable {F : Type} [Field F] [Algebra ℂ F] [Algebra ℝ F] [IsScalarTower ℝ ℂ F]
-  [CharZero F⸨X⸩] (w : Frame F) (c : Profile)
+  [CharZero F] [CharZero F⸨X⸩] (w : Frame F) (c : Profile)
 
 -- Use a common simplification list, also when some terms are absent.
 set_option linter.unusedSimpArgs false
@@ -70,9 +70,9 @@ theorem readQ : Reads 4 (w.state c).Q
     ((((((Reads.num (F := F) 4).neg).mul (w.ht0 c)).up).up).up)).add
     (((Reads.num (F := F) 8).frac 3).mul ((w.ht1 c).pow 2)))))
   refine s.change ?_
-  apply Four.ext <;>
-    simp only [Four.const,Four.add,Four.mul,Four.pow,Four.up,velocity,tilt,turn,
-      zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add] <;> ring
+  simp only [Four.const,Four.add,Four.mul,Four.pow,Four.up,velocity,tilt,turn,
+      zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add]
+  apply Four.ext <;> dsimp only <;> ring
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 8000000 in -- combine the Taylor windows in the original row
@@ -257,9 +257,9 @@ theorem readC : Reads 5 (w.state c).C
     (((((((Reads.num (F := F) 15).neg).frac 2).mul ((w.ht0 c).pow 2)).up).up).up)).add
     (((Reads.num (F := F) 4).mul (w.ht0 c)).mul ((w.ht1 c).pow 2))))))
   refine s.change ?_
-  apply Four.ext <;>
-    simp only [Four.const,Four.add,Four.mul,Four.pow,Four.up,velocity,tilt,turn,
-      zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add] <;> ring
+  simp only [Four.const,Four.add,Four.mul,Four.pow,Four.up,velocity,tilt,turn,
+      zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add]
+  apply Four.ext <;> dsimp only <;> ring
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 8000000 in -- combine the Taylor windows in the original row
@@ -729,9 +729,9 @@ theorem readM : Reads 5 (w.state c).M
     (((((Reads.num (F := F) 3).neg).mul (w.ht0 c)).mul (w.ht2 c)).up)).add
     (((Reads.num (F := F) 8).mul (w.ht0 c)).drop 0))))))
   refine s.change ?_
-  apply Four.ext <;>
-    simp only [Four.const,Four.add,Four.mul,Four.pow,Four.up,velocity,tilt,turn,
-      zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add] <;> ring
+  simp only [Four.const,Four.add,Four.mul,Four.pow,Four.up,velocity,tilt,turn,
+      zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add]
+  apply Four.ext <;> dsimp only <;> ring
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 8000000 in -- combine the Taylor windows in the original row
@@ -1059,9 +1059,9 @@ theorem readNg0 : Reads 7 (w.state c).Ng0
     ((((Reads.num (F := F) 86).frac 45).mul (w.ht2 c)).mul (w.ht3 c))).add
     ((((((Reads.num (F := F) 7).frac 12).mul (w.ht3 c)).up).up).up))))))
   refine s.change ?_
-  apply Four.ext <;>
-    simp only [Four.const,Four.add,Four.mul,Four.pow,Four.up,velocity,tilt,turn,
-      zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add] <;> ring
+  simp only [Four.const,Four.add,Four.mul,Four.pow,Four.up,velocity,tilt,turn,
+      zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add]
+  apply Four.ext <;> dsimp only <;> ring
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 8000000 in -- combine the Taylor windows in the original row
@@ -1527,9 +1527,9 @@ theorem readNg1 : Reads 7 (w.state c).Ng1
     (((((((Reads.num (F := F) 32).neg).frac 5).mul (Reads.real (F := F) (c.higher 0 4))).mul (w.hp0 c)).mul (w.hp1 c)).drop 0)).add
     (((((((Reads.num (F := F) 32).neg).frac 5).mul (Reads.real (F := F) (c.higher 0 4))).mul (w.ht0 c)).mul (w.ht1 c)).drop 0))))))
   refine s.change ?_
-  apply Four.ext <;>
-    simp only [Four.const,Four.add,Four.mul,Four.pow,Four.up,velocity,tilt,turn,
-      zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add] <;> ring
+  simp only [Four.const,Four.add,Four.mul,Four.pow,Four.up,velocity,tilt,turn,
+      zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add]
+  apply Four.ext <;> dsimp only <;> ring
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 8000000 in -- combine the Taylor windows in the original row
@@ -1823,9 +1823,9 @@ theorem readNg2 : Reads 7 (w.state c).Ng2
     ((((((Reads.num (F := F) 4).frac 15).mul ((Reads.real (F := F) (c.j)).pow 2)).mul (w.hp0 c)).mul (w.hp1 c)).drop 0)).add
     ((((((Reads.num (F := F) 4).frac 15).mul ((Reads.real (F := F) (c.j)).pow 2)).mul (w.ht0 c)).mul (w.ht1 c)).drop 0))))
   refine s.change ?_
-  apply Four.ext <;>
-    simp only [Four.const,Four.add,Four.mul,Four.pow,Four.up,velocity,tilt,turn,
-      zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add] <;> ring
+  simp only [Four.const,Four.add,Four.mul,Four.pow,Four.up,velocity,tilt,turn,
+      zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add]
+  apply Four.ext <;> dsimp only <;> ring
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 8000000 in -- combine the Taylor windows in the original row
@@ -1949,9 +1949,9 @@ theorem readNg3 : Reads 7 (w.state c).Ng3
     ((((((Reads.one (F := F)).frac 15).mul ((Reads.real (F := F) (c.P)).pow 2)).mul (Reads.real (F := F) (c.j))).drop 3).add
     ((((((((Reads.num (F := F) 2).neg).frac 15).mul (Reads.real (F := F) (c.P))).mul (Reads.real (F := F) (c.e))).mul (Reads.real (F := F) (c.j))).mul (w.ht0 c)).drop 2)))
   refine s.change ?_
-  apply Four.ext <;>
-    simp only [Four.const,Four.add,Four.mul,Four.pow,Four.up,velocity,tilt,turn,
-      zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add] <;> ring
+  simp only [Four.const,Four.add,Four.mul,Four.pow,Four.up,velocity,tilt,turn,
+      zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add]
+  apply Four.ext <;> dsimp only <;> ring
 
 set_option maxHeartbeats 2000000 in -- recombine profile degrees
 theorem readN : Reads 7 (w.state c).N

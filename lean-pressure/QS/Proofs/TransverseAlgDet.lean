@@ -32,15 +32,16 @@ inductive Weight (t Z H : F) : ℚ → F → Prop where
       Weight t Z H i a → i ≤ j → Weight t Z H j a
 
 /-- After eliminating R, reducing modulo the monic quadratic in Z,
-and retaining both independent terms at weight five in N₈ and M₉. -/
+use the weight-seven terms of t² M₉ and Z M₉. This eliminates
+the order-eight comparison of N. -/
 structure Pair (t Z R H : F) : Prop where
   third : ∃ a b : ℂ[X], R = aeval t a * Z + aeval t b
   monic : ∃ a b : ℂ[X], a.natDegree ≤ 2 ∧ b.natDegree ≤ 4 ∧
     Z^2 = aeval t a * Z + aeval t b
   fourth : ∃ a b : ℂ, (t + algebraMap ℂ F a) * H = algebraMap ℂ F b
   rows : ∃ a b c d : ℂ, a*d-b*c ≠ 0 ∧
-    Weight t Z H 4 (algebraMap ℂ F a*t^3*Z + algebraMap ℂ F b*t^5) ∧
-    Weight t Z H 4 (algebraMap ℂ F c*t^3*Z + algebraMap ℂ F d*t^5)
+    Weight t Z H 6 (algebraMap ℂ F a*t^5*Z + algebraMap ℂ F b*t^7) ∧
+    Weight t Z H 6 (algebraMap ℂ F c*t^5*Z + algebraMap ℂ F d*t^7)
 
 variable {o : F → ℚ}
 
@@ -103,12 +104,12 @@ theorem impossible (s : Pair t Z R H) : False := by
   obtain ⟨a,b,c,d,det,u,w⟩ := s.rows
   have e := v.ge_sub (v.ge_mul (v.scalar a) (v.bound z h w))
     (v.ge_mul (v.scalar c) (v.bound z h u))
-  have q : OrdGe o (algebraMap ℂ F (a*d-b*c) * t^5) (-4) := by
+  have q : OrdGe o (algebraMap ℂ F (a*d-b*c) * t^7) (-6) := by
     rw [map_sub,map_mul,map_mul]
     convert e using 1 <;> ring
   have hn := (map_ne_zero (algebraMap ℂ F)).mpr det
-  apply q.false_of_exact (mul_ne_zero hn (pow_ne_zero 5 v.nz))
-    (v.mul _ _ hn (pow_ne_zero 5 v.nz))
+  apply q.false_of_exact (mul_ne_zero hn (pow_ne_zero 7 v.nz))
+    (v.mul _ _ hn (pow_ne_zero 7 v.nz))
   rw [v.trivial _ det,v.toIsOrder.pow v.nz,v.pole]
   norm_num
 

@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.TransverseAlgDet
+public import QS.Lib.ParticularAlgCurve
 public import QS.Proofs.TransverseAlgForced
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith

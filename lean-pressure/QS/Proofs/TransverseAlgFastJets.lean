@@ -15,7 +15,7 @@ open QS.RankOne QS.ParticularAlg.Fast HahnSeries LaurentSeries
 noncomputable section
 
 variable {F : Type} [Field F] [Algebra ℂ F] [Algebra ℝ F] [IsScalarTower ℝ ℂ F]
-  [CharZero F⸨X⸩] (w : Frame F) (c : Profile)
+  [CharZero F] [CharZero F⸨X⸩] (w : Frame F) (c : Profile)
 
 -- Use a common simplification list, also when some terms are absent.
 set_option linter.unusedSimpArgs false

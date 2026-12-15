@@ -84,12 +84,13 @@ theorem riccati (h : Rows w c) :
         2*(w.state c).r*(w.state c).T + -((w.state c).r^2)) = 0
     rw [← sub_eq_add_neg,← sub_eq_add_neg,sub_eq_zero]
     exact h.tilt)
-  simp only [Four.mul,Four.add,Four.const,Four.up,Four.pow,Four.diff,velocity,tilt,
-    shift,w.first.1,map_zero] at t ⊢
-  norm_num at t ⊢
+  obtain ⟨_,s,u⟩ := t
+  simp only [Four.mul,Four.add,Four.const,Four.up,Four.pow,Four.diff,velocity,tilt,turn,
+    shift,w.first.1,map_zero] at s u ⊢
+  norm_num at s u ⊢
   constructor
-  · linear_combination -t.2.1
-  · linear_combination -t.2.2
+  · linear_combination -s
+  · linear_combination -u
 
 end Frame
 

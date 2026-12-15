@@ -1,6 +1,10 @@
 module
 
-public import QS.Proofs.TransverseAlgFrame
+public import QS.Proofs.TransverseAlgEmbedding
+public import QS.Proofs.TransverseAlgProjection
+public import QS.Proofs.TransverseAlgEliminate
+public import QS.Proofs.TransverseAlgRestriction
+public import QS.Proofs.TransverseAlgResiduals
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
@@ -19,41 +23,56 @@ variable {F : Type} [Field F]
 variable [Algebra ℂ F] [Algebra ℝ F] [IsScalarTower ℝ ℂ F] [CharZero F⸨X⸩]
   {w : Frame F} {c : Profile}
 
-/-- Extract just the two initial tilt constraints from the graded equations. -/
-theorem first (h : Rows w c) : First w c := sorry
+section
 
-/-- Elimination through the L₆ comparison of X157/fast. -/
-theorem second (h : Rows w c) (hv : w.v.coeff 1 = 0) (hx : w.x.coeff 1 = 0) :
-    Second w c := sorry
+variable [CharZero F]
 
-/-- The four polynomial consequences of J₇, M₅, M₆ and the reductions
-of N₈ and M₉ on the two remaining profile values. -/
-theorem pair (h : Rows w c) (hv : w.v.coeff 1 = 0) (hx : w.x.coeff 1 = 0)
-    (hf : c.higher 4 0 = 0) (he : defect c = 0)
-    (hd : profile c = 0 ∨ profile c = -7/8) :
-    Pair (w.u.coeff 1) (w.v.coeff 2) (w.u.coeff 3) (w.u.coeff 4) := sorry
+/-- The selected higher Taylor rows after applying the initial conditions.
+The indices cover the nonresonant comparisons through order eight, with
+N only at orders four and six and M through nine. -/
+theorem Rows.moment_input (h : Rows w c) (s : Initial w c) : Moments w c := sorry
 
-/-- The seven affine coordinates at (F) in X157/fast. A point of the
-closure is an evaluation of a subalgebra containing the coordinates. -/
-def Center (z : Jet LField) (J : LField) : Prop :=
-  let β := (z.p*z.D z.T - z.T*z.D z.p)/z.G
-  z.p ≠ 0 ∧ ∃ (A : Subalgebra ℝ LField) (φ : A →ₐ[ℝ] LField),
-    let atPt := fun x y : LField => ∃ h : x ∈ A, φ ⟨x,h⟩ = y
-    atPt J J ∧ atPt (z.X/z.p) 0 ∧ atPt (z.T/z.p) 0 ∧
-    atPt (z.D z.G/(2*z.G*z.p)) 1 ∧ atPt (β/z.p) 0 ∧ atPt (z.D β/z.p^2) 0 ∧
-    atPt z.p⁻¹ 0 ∧ atPt (z.K/z.G) (-4)
+set_option maxHeartbeats 2000000 in -- regroup the two polynomial combinations of M and N
+theorem Moments.book (m : Moments w c) (s : Initial w c) :
+    Book c (w.u.coeff 1) (w.v.coeff 2) (w.u.coeff 3) (w.u.coeff 4) := by
+  have m5r := m.m5_eq s
+  have m7r := m.m7_eq s
+  have n6r := m.n6_eq s
+  refine ⟨m.n4_eq s,m5r,m.m6_eq s,?_,?_⟩
+  · simp only [m5,m7,j7,map_div₀,map_add,map_mul,map_sub,map_neg,map_pow,map_ofNat,
+      map_one] at m5r m7r ⊢
+    linear_combination m7r - 8*w.v.coeff 2*m5r/3
+  simp only [n6,l6,m7,m5,map_div₀,map_add,map_mul,map_sub,map_neg,map_pow,map_ofNat,
+    map_one] at m5r m7r n6r ⊢
+  linear_combination n6r - 32*m7r/15 - 16*w.v.coeff 2*m5r/15
 
-def Visit (c : Profile) : Prop :=
+/-- Use the logarithmic comparisons for the two possible profiles,
+then the resultant of M₉ with the monic equation in Z. -/
+theorem pair (h : Rows w c) :
+    Pair (w.u.coeff 1) (w.v.coeff 2) (w.u.coeff 3) (w.u.coeff 4) := by
+  have s := h.initial
+  have m := h.moment_input s
+  have b := m.book s
+  obtain ⟨e,d⟩ := (b.second s).restrict
+  have r := m.m9_eq s e
+  rcases d with d|d
+  · exact b.zero r e d
+  exact b.other r e d
+
+end
+
+open QS.MomentField in
+def Visit [CharZero LField] {z : Jet LField} (h : Correct z)
+    (hc : IsDerivOn z.orbit z.D) : Prop :=
   ∃ (F : Type) (_ : Field F) (_ : Algebra ℂ F) (_ : Algebra ℝ F) (_ : IsScalarTower ℝ ℂ F)
     (_ : CharZero F⸨X⸩) (w : Frame F) (O : Subalgebra ℂ F⸨X⸩),
-    Rows w c ∧ Angular O (w.u.coeff 1) (w.v.coeff 2) (w.u.coeff 3)
+    ∃ φ : z.orbit →ₐ[ℝ] F⸨X⸩, Maps φ (restriction h hc) (w.state z.c) ∧
+      ∃ r θ, Projection w O r θ
 
 theorem exclude (h : Rows w c) {O : Subalgebra ℂ F⸨X⸩}
     (a : Angular O (w.u.coeff 1) (w.v.coeff 2) (w.u.coeff 3)) : False := by
-  have h1 := first h
-  have h2 := second h h1.v h1.zero
-  obtain ⟨e,d⟩ := h2.restrict
-  exact (pair h h1.v h1.zero h2.flat e d).excludes a
+  let _ : CharZero F := charZero_of_injective_algebraMap (algebraMap ℂ F).injective
+  exact (pair h).excludes a
 
 end
 
