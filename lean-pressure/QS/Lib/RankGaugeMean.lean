@@ -5,6 +5,9 @@ import QS.Lib.RankGaugeRadial
 import QS.Proofs.PrimitiveRankHessian
 import QS.Proofs.PrimitiveRankProjection
 import QS.Proofs.AngularDefectFlow
+import Mathlib.Analysis.Calculus.FDeriv.Prod
+import Mathlib.Analysis.Calculus.FDeriv.Add
+import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.MeanValue
@@ -32,6 +35,8 @@ theorem potential_smooth (i : Input) {x : E3} (hx : x ∈ i.U) :
     ContDiffAt ℝ ∞ i.potential x :=
   i.ang.potential_smooth.contDiffAt (i.eqm.isOpen.mem_nhds hx)
 
+/-- The Lie derivative along the action is exactly canceled by differentiating
+the potential. No invariance of the original magnetic covector is assumed. -/
 theorem carried {x : E3} (h : x ∈ i.U) (w : E3) (t : ℝ) :
     inner ℝ (i.B (i.Φ t x)) (fderiv ℝ (i.Φ t) x w) - i.potential (i.Φ t x)*fderiv ℝ i.Ψ x w =
     inner ℝ (i.B x) w - i.potential x*fderiv ℝ i.Ψ x w := by
@@ -73,6 +78,8 @@ def sectionMap : Plane → E3 := R.sec ∘ D.T
 
 def pair (z : Plane) := angularPairing i.B i.K (D.sectionMap z)
 
+/-- Mean covector evaluated on a section displacement. Its value is known from
+one phase by `Input.carried` and the zero mean of the potential. -/
 def β (v z : Plane) :=
   inner ℝ (i.B (D.sectionMap z)) (fderiv ℝ D.sectionMap z v) -
   i.potential (D.sectionMap z) * fderiv ℝ i.Ψ (D.sectionMap z) (fderiv ℝ D.sectionMap z v)
@@ -148,8 +155,8 @@ theorem primitive_deriv {z : Plane} (h : D.T z ∈ orbitDisk) (hd : ContDiffAt �
       (by simp)
   have hp := primitive_differentiableAt i.fill i.core (D.section_mem h)
   have he : HasFDerivAt D.H _ z :=
-    (((((hp.hasFDerivAt.comp z hs.hasFDerivAt).sub_const i.Ψ₀).const_mul i.ε).div_const
-      i.A₀).const_mul D.d)
+    (divide_const (((hp.hasFDerivAt.comp z hs.hasFDerivAt).sub_const i.Ψ₀).const_mul i.ε)
+      i.A₀).const_mul D.d
   rw [part,he.fderiv]
   simp only [smul_apply,smul_eq_mul,ContinuousLinearMap.comp_apply]
   have h1 := i.ap.ne'

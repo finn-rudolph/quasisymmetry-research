@@ -25,13 +25,21 @@ noncomputable section
 
 variable {i : Input} (R : Product i)
 
+theorem divide_const {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {f : E → ℝ} {L : E →L[ℝ] ℝ} {x : E} (h : HasFDerivAt f L x) (v : ℝ) :
+    HasFDerivAt (fun y => f y / v) (v⁻¹ • L) x := by
+  simp_rw [div_eq_inv_mul]
+  exact h.const_mul _
+
 namespace Product
 
 theorem critical : fderiv ℝ R.height 0 = 0 := by
-  have hd := (primitive_differentiableAt i.fill i.core (R.mem origin 0)).hasFDerivAt
+  have hd : DifferentiableAt ℝ i.Ψ (R.sec 0) :=
+    primitive_differentiableAt i.fill i.core (R.mem origin 0)
   have he : HasFDerivAt R.height _ 0 :=
-    (((hd.comp 0 R.sec_smooth.diff.hasFDerivAt).sub_const i.Ψ₀).const_mul i.ε).div_const i.A₀
-  rw [he.fderiv,R.zero,i.core.critical _ R.core]
+    divide_const (((hd.hasFDerivAt.comp 0 R.sec_smooth.diff.hasFDerivAt).sub_const i.Ψ₀).const_mul
+      i.ε) i.A₀
+  rw [he.fderiv,R.base,i.core.critical _ R.core]
   simp
 
 theorem regular {z : Plane} (hz : z ∈ orbitDisk) (hn : z ≠ 0)
@@ -95,6 +103,8 @@ theorem section_second (ht : Smooth T) (ht0 : T 0 = 0) (u v : Plane) :
   rw [he,second_comp hf hs hc,hd,h0,inner_hessian (primitive_gradient_differentiableAt
     i.fill i.core hU) (primitive_fderiv_differentiableAt i.fill i.core hU)]
 
+/-- The action tangent lies in the Hessian kernel. The two section derivatives
+span a complement, so compression to this section still has rank one. -/
 theorem pivot (ht : Smooth T) (ht0 : T 0 = 0) (hj : jac T 0 ≠ 0) :
     Pivot (R.height ∘ T) := by
   let L := fderiv ℝ (R.sec ∘ T) 0

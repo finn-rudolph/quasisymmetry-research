@@ -108,6 +108,8 @@ theorem smooth_change (hf : Smooth f) (hp : ∀ᶠ z in 𝓝 0, 0 ≤ f z)
   rw [he,hz,hc]
   simp
 
+/-- In V the implicit graph provides the linear tilt as well as all higher shifts.
+Then the area rescaling multiplies the nonzero entry by d⁻³. -/
 theorem normalize_V (hf : Smooth f) (hp : ∀ᶠ z in 𝓝 0, 0 ≤ f z)
     (h0 : f 0 = 0) (hc : fderiv ℝ f 0 = 0) (hr : Pivot f)
     (hb : 0 < part Y (part Y f) 0) :
@@ -152,7 +154,8 @@ theorem normalize (hf : Smooth f) (hp : ∀ᶠ z in 𝓝 0, 0 ≤ f z)
   rw [along_iter hf Y 2,along_two (hf.dp Y)] at h3
   let e := part X (part Y (part Y f)) 0
   let b := part X (part X (part Y f)) 0
-  let t := -b/(2*e)
+  -- In L the residual shear is optional when e vanishes.
+  let t := if e = 0 then 0 else -b/(2*e)
   let s := fun x => t*x
   let d := (part X (part X f) 0)⁻¹
   have hs : Smooth s := Eventually.of_forall fun _ => by unfold s; fun_prop
@@ -170,7 +173,7 @@ theorem normalize (hf : Smooth f) (hp : ∀ᶠ z in 𝓝 0, 0 ≤ f z)
     intro hn
     have he' : e ≠ 0 := right_ne_zero_of_mul hn
     change _ * (b + 2*t*e) = 0
-    unfold t
+    rw [show t = -b/(2*e) from if_neg he']
     field_simp
     ring
 

@@ -83,6 +83,8 @@ theorem axial_norm {x : E3} (hx : x ∈ i.Γ) : ‖i.B x‖ = i.b := by
 
 end Input
 
+/-- A single orbit product simultaneously supports the Hamiltonian projection,
+the signed relabeling of the full leaves and the relative defect estimates. -/
 structure Product (i : Input) where
   x : E3
   W : Cover → E3
@@ -104,10 +106,13 @@ structure Product (i : Input) where
   strict : ∀ u ∈ solidCover, u.2 ≠ 0 →
     0 < i.signed (W u) ∧ fderiv ℝ i.signed (W u) ≠ 0
   relative : HasRelativeDefectBounds i.U i.B i.Φ i.Ψ x
+  leaves : ∃ t ∈ i.I, ∃ g : ℝ → ℝ, StrictMonoOn g (i.I ∩ Iic t) ∧
+    ∀ u ∈ solidCover, W u ∉ i.Γ →
+      i.s (W u) ∈ i.I ∩ Iic t ∧ i.signed (W u) = g (i.s (W u))
 
 theorem product_exists (i : Input) : Nonempty (Product i) := by
   obtain ⟨x,hx⟩ := core_nonempty i.fill
-  obtain ⟨t, ht, _, G, P, δ, hδ, _, _, hreg, hG, hP, hl⟩ :=
+  obtain ⟨t, ht, g, G, P, δ, hδ, hmono, _, hreg, hG, hP, hl⟩ :=
     signedLabel_of i.fill i.core i.sig (by decide)
   have horb : ∀ v, i.Φ v x ∈ interior (inside i.U i.Γ i.s t) :=
     fun v => (i.fill.enclosed t ht).2 (orbit_mem_core i.core hx v)
@@ -117,8 +122,15 @@ theorem product_exists (i : Input) : Nonempty (Product i) := by
   obtain ⟨q,j,Z,h,hq⟩ := hamiltonianProjection_of i.fill i.core hx hw
   have hrel := (SingularDefectBounds.proof _ _ _ _ _ _ i.fill _ _ _ _ _ i.core.extended).2
     x hxU (i.core.critical _ hx) (i.sig.rank _ hx).le
+  have hlab (u : Cover) (hu : u ∈ solidCover) (ho : W u ∉ i.Γ) :
+      i.s (W u) ∈ i.I ∩ Iic t ∧ i.signed (W u) = g (i.s (W u)) := by
+    have hh : W u ∈ inside i.U i.Γ i.s t := interior_subset (hwN ⟨u,hu,rfl⟩)
+    have hle := Or.resolve_left hh ho
+    refine ⟨⟨?_,hle.2⟩,(hreg _ ⟨hh,ho⟩).2.2⟩
+    rw [← i.fill.label.image_eq]
+    exact ⟨_,hle.1,rfl⟩
   refine ⟨⟨x,W,q,j,Z,G,P,δ,hx,hw,h,hq,hδ,hG,hP,fun u hu =>
-    hl _ (interior_subset (hwN ⟨u,hu,rfl⟩)),?_,hrel.1⟩⟩
+    hl _ (interior_subset (hwN ⟨u,hu,rfl⟩)),?_,hrel.1,⟨t,ht,g,hmono,hlab⟩⟩⟩
   intro u hu hne
   have hoff : W u ∉ i.Γ := by
     intro hΓ
@@ -151,6 +163,8 @@ theorem ws {z : Plane} (hz : z ∈ orbitDisk) (l : ℝ) : ContDiffAt ℝ ∞ R.W
 def sec (z : Plane) := R.W (0,z)
 def abscissa (z : Plane) := ‖i.B (R.sec z)‖ / i.b - 1
 def height (z : Plane) := i.signed (R.sec z) / i.A₀
+/-- Oriented density before the change of length. The factor ε handles a
+negative primitive signature even if the original section reverses orientation. -/
 def density (z : Plane) := i.ε * R.j z / (i.A₀ * i.b)
 
 theorem sec_smooth : Smooth R.sec := by

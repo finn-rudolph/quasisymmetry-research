@@ -168,10 +168,7 @@ theorem shear_third (hf : Smooth f) (h3 : part Y (part Y (part Y f)) 0 = 0) (t d
         part v (part X (part Y f)) 0 + t*part v (part Y (part Y f)) 0 := by
       have hd := (((hf.dp Y).dp X).diff.hasFDerivAt.add
         (((hf.dp Y).dp Y).diff.hasFDerivAt.const_mul t)).fderiv
-      simp only [Pi.add_apply] at hd
-      unfold part
-      rw [hd]
-      rfl
+      exact DFunLike.congr_fun hd v
     rw [heq, heq, commute (hf.dp Y).zero Y X,h3]
     ring
 

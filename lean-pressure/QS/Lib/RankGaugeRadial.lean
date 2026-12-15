@@ -2,6 +2,7 @@ module
 
 public import QS.Lib.RankGaugeArea
 import QS.Proofs.DefiniteChartDivision
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Comp
@@ -53,7 +54,7 @@ theorem radial_eq (p q : Plane → ℝ) (z : Plane) (u : ℝ) :
   apply intervalIntegral.integral_congr
   intro t _
   simp [ray,smul_smul]
-  <;> ring
+  ring
 
 theorem radial_deriv (hp : ContDiffOn ℝ ∞ p (disc δ)) (hq : ContDiffOn ℝ ∞ q (disc δ))
     {z : Plane} (hz : z ∈ disc δ) :
@@ -84,7 +85,6 @@ theorem angular_divide (hp : Smooth p) (hq : Smooth q)
     fun w hw => (((h _ hw.2).1.comp w contDiffAt_snd).neg).contDiffWithinAt
   obtain ⟨b,hs,hh⟩ := divide_radial ha hb (by
     intro w hw
-    dsimp
     linarith [(h _ hw.2).2.2])
   have hs' : ContDiffOn ℝ ∞ (fun z => b (0,z)) (disc r) :=
     hs.comp (contDiffOn_const.prodMk contDiffOn_id) (fun _ hz => ⟨trivial,hz⟩)
