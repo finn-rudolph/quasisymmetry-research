@@ -1,4 +1,4 @@
-Last updated 2026-12-14 19:47 by the orchestrator
+Last updated 2026-12-14 19:54 by the orchestrator
 
 # Round 24: lanes
 
@@ -138,9 +138,9 @@ this table: the ID in the first column, the State in the last, starting with END
 | M248 | planar winding for 42 | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 17:32, 5 h | ENDED. [42 proved via a winding-one meridian](../../swarm/M248/result.md). [All six replays passed](../../swarm/M248/evidence/replay.txt). Opus 50 turns, 2,090,681 ms, $6.83 reported. |
 | M251 | the last two moment equations in 09 | worktree, Opus xhigh, 4-5, 4 GB | 2026-12-14 17:46, 5 h | ENDED. [09 and 11 proved](../../swarm/M251/result.md). [All six replays passed](../../swarm/M251/evidence/replay.txt). Opus 45 turns, 593,618 ms, $2.24 reported. |
 | M249 | continuation at nonzero pairing | worktree, Opus xhigh, 6-7, 4 GB | 2026-12-14 17:48, 5 h | ENDED. [33 reduced to a Carleman lemma and 32](../../swarm/M249/REVIEW.md). Opus 161 turns, 3,908,173 ms, $17.25 reported. Astra review 1,847,321 tokens. |
-| M250 | continuation at zero pairing | worktree, Opus xhigh, 4-5, 4 GB | 2026-12-14 17:58, 5 h | REVIEWING. 34 reduced to the fixed and high mode estimates. Opus 315 turns, 6,418,775 ms, $27.10 reported. Astra xhigh since 19:47. |
+| M250 | continuation at zero pairing | worktree, Opus xhigh, 4-5, 4 GB | 2026-12-14 17:58, 5 h | ENDED. Integration pending. [34 reduced to two mode estimates](../../swarm/M250/REVIEW.md). Opus 315 turns, 6,418,775 ms, $27.10 reported. Astra review 3,767,984 tokens. |
 | M252 | the Frenet moment on a resonant band | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 18:09, 5 h | ENDED. [32 reduced to two jet identities](../../swarm/M252/REVIEW.md). Opus 80 turns, 2,684,336 ms, $8.16 reported. Astra review 2,252,388 tokens. |
-| M253 | higher order reconstruction in 12 | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 18:19, 5 h | REVIEWING. Reconstruction in 12 reduced to jet_velocity. Final build needs full check. Opus 242 turns, 5,134,587 ms, $24.42 reported. Astra xhigh since 19:46. |
+| M253 | higher order reconstruction in 12 | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 18:19, 5 h | ENDED. Integration pending. [Reconstruction reduced to jet_velocity](../../swarm/M253/REVIEW.md). Opus 242 turns, 5,134,587 ms, $24.42 reported. Astra review 3,718,391 tokens. |
 | M254 | radial transport for the definite disk | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-14 18:48, 5 h | ENDED. Interrupted for the model change. [Continued in X191](../../swarm/X191/BRIEF.md). Opus 126 turns, 3,309,116 ms, $14.28 reported. |
 | M255 | rotation from the binormal trace | worktree, Opus xhigh, 6-7, 4 GB | 2026-12-14 19:00, 5 h | ENDED. Interrupted for the model change. [Continued in X192](../../swarm/X192/BRIEF.md). Opus 111 turns, 2,625,913 ms, $11.74 reported. |
 | M256 | rotation with the binormal in the kernel | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 19:02, 5 h | ENDED. Interrupted for the model change. [Continued in X193](../../swarm/X193/BRIEF.md). Opus 170 turns, 2,530,679 ms, $13.27 reported. |

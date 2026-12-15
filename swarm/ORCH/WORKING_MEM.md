@@ -365,7 +365,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - M249 review accepted at e97a208. One new Carleman lemma in 33 besides 32.
   Both nonzeroPairingJoin_of and local_cauchy still depend on it.
 
-- M250 proof review of 422bb0d since 19:47. 34 reduced to the fixed and high mode estimates. Opus 315 turns, 6,418,775 ms, $27.10 reported.
+- M250 accepted at d322481. 34 now requires fixed modes and high modes.
+  See the referee for frame order and limits of the isodynamic aside.
 
 - Queue X187 follows M252 in 32, X188 follows M246 in 17, X189 follows M249 in 33.
   All three reductions reviewed and integrated. Respect the reporting corrections in the reviews.
@@ -374,7 +375,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X187 should use the explicit calculation in the review.
   Combined M249 and M252 at 9e107fc, passed job 33111459, merged 6509ff9.
 
-- M253 proof review of 45c5a85 since 19:46. Reconstruction in 12 reduced to jet_velocity. Final build needs full check. Opus 242 turns, 5,134,587 ms, $24.42 reported.
+- M253 accepted at 9e7b6a2. Final check passed. Reconstruction in 12
+  needs jet_velocity. See review for tangent term and pairing corrections.
 
 - M254 started 2026-12-14 18:48 EST. Opus xhigh, 2-3, 4 GB, 5 h, worktree. radial transport for the definite disk. Prove the force, gauge and splitting assertions of 18.
 
