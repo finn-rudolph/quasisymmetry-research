@@ -107,7 +107,7 @@ They do not give the analytic estimate. That also needs:
 | `ZeroJoinEstimates.lean` | `ZeroJoinSetting`; the two open mode lemmas | 2 `sorry` lemmas |
 | `ZeroJoinMean.lean` | exact zero-mean identity `∫₀^{2π} Q_{−u} v(Φ_u x) du = 0`; zero mode `zeroJoin_mean_mode` | proved |
 | `ZeroJoinCompare.lean` | orbit comparison: Grönwall on a compact collar plus the mean value inequality | proved |
-| `ZeroJoinShrink.lean` | `ψ` is a function of `s` injective near `t₀`; `ψ = c` near `S` only on `S`; `D_ε ⊆ U` for small `ε` | proved |
+| `ZeroJoinShrink.lean` | `Ψ = Ψ̂(s)` with `Ψ̂` injective near `t₀`; `ψ = c` near `S` only on `S`; `D_ε ⊆ U` for small `ε` | proved |
 | `ZeroJoinFacts.lean` | `a(t₀) ≠ 0`, `R ≠ 0` on `S`, `v` smooth, `Dv = 0` on `S`, `v, Dv` small near `S` | proved |
 | `ZeroJoinSlab.lean` | `rotatingPullback`, `azimuthalMode`, `orbitMean`, `joinSlab`; invariance, continuity of `ψ`; both slabs give an open set; halving estimate | proved |
 | `ZeroJoinFourier.lean` | pointwise Fourier inversion with summable coefficients; weight `1/(1+n²)` | proved |
