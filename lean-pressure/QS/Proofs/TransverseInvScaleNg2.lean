@@ -261,8 +261,7 @@ theorem AtPole.val_Ng2 (h : AtPole z E A B) :
     poleNg2 z.params E A B = 960 * (E ^ 7 * z.Ng2) := by
   have hx := h.hom_Ng2
   simp only [Jet.wtNg2, Jet.wtNg2_0, Jet.wtNg2_1, Jet.wtNg2_2, Jet.wtNg2_3, Jet.wtNg2_4, Jet.wtNg2_5,
-    Jet.wtNg2_6, Jet.wtNg2_7, Jet.wtNg2_8, Jet.wtNg2_9, Jet.wtNg2_10, Jet.wtNg2_11, Jet.wtNg2_12] at
-    hx
+    Jet.wtNg2_6, Jet.wtNg2_7, Jet.wtNg2_8, Jet.wtNg2_9, Jet.wtNg2_10, Jet.wtNg2_11, Jet.wtNg2_12] at hx
   simp only [h.p0, h.p1, h.p2, h.p3, h.e, h.b, h.t2, h.t3] at hx
   simp only [poleNg2, poleNg2_0, poleNg2_1, poleNg2_2, poleNg2_3, poleNg2_4, poleNg2_5, poleNg2_6,
     Jet.params]

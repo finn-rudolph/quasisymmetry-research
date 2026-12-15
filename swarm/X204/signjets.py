@@ -41,10 +41,10 @@ theorem map_{n} (φ : R →+* S) {args} :
 '''+simp(chunks[n]+['Frame.map','Params.map']+md)+'\n'
     return t
 
-def transform(k,m):
+def transform(k,m,terms=None):
     den=lcm(*(int(c.q) for _,c in rows[k].terms()))
     top=base=s.zero
-    for mono,c in rows[k].terms():
+    for mono,c in (rows[k] if terms is None else terms).terms():
         v=s.const(c*den)
         a,b=m+2,m
         for n,d in zip(r.names,mono):
@@ -79,13 +79,17 @@ def generate(k,prev):
     t+=vs+'''variable {I H J : F} {o : F → ℚ}
 
 '''
-    t+=f'''set_option maxRecDepth 8192 in
+    t+=hom(k,a,b,den,m)+cancel(k,a,c,d)+value(k,b,c)
+    emit('Signed'+k,prev,'Signed initial polynomials of '+k+' at finite K.',t)
+
+def hom(k,a,b,den,m):
+    return f'''set_option maxRecDepth 8192 in
 set_option maxHeartbeats 11000000 in -- collect the derivative weights of the raw row
 theorem Signed.hom_{k} (w : Signed z o J I) (H : F) :
     let f := z.frame I H
     {a} z.params f + f.E^2*f.U*{b} z.params f =
       {den}*f.E^2*(f.E*f.U)^{m}*z.{k} := by
-  let f := z.frame I H
+  intro f
   have p (i : ℕ) : f.P i = f.E*(f.E*f.U)^i*z.D^[i] z.p := by
     dsimp only [f]
     rw [z.EU w.p]
@@ -97,20 +101,25 @@ theorem Signed.hom_{k} (w : Signed z o J I) (H : F) :
     rfl
   have x : f.Z = f.E*z.X := rfl
 '''+simp(chunks[a]+chunks[b]+unfold(k)+['Jet.params','p','t','x','Function.iterate_succ_apply\'','Function.iterate_zero_apply','Nat.reduceAdd'])+'  ring\n\n'
-    t+=f'''set_option maxRecDepth 8192 in
+
+def cancel(k,a,c,d):
+    t=f'''set_option maxRecDepth 8192 in
 set_option maxHeartbeats 11000000 in -- cancellation of the two leading signed orders
 theorem Signed.top_{k} (w : Signed z o J I) (h : Flow z) (H : F) :
     let f := z.frame I H
     {a} z.params f = f.E^2*f.V*{c} z.params f := by
-  let f := z.frame I H
+  intro f
   have j : f.I^2 = -1 := w.imag
   have t (i : ℕ) : f.T i = -f.I*(f.P i - f.E^2*f.V*f.B i) := w.T h H i
 '''+simp(chunks[a]+chunks[c]+['t'])
     t+='  linear_combination (norm := (simp only ['+', '.join(chunks[d])+']; ring1)) ('+d+' z.params f) * j\n\n'
-    t+=f'''theorem Signed.val_{k} (w : Signed z o J I) (h : Flow z) (H : F) (h0 : z.{k} = 0) :
+    return t
+
+def value(k,b,c):
+    return f'''theorem Signed.val_{k} (w : Signed z o J I) (h : Flow z) (H : F) (h0 : z.{k} = 0) :
     let f := z.frame I H
     f.V*{c} z.params f + f.U*{b} z.params f = 0 := by
-  let f := z.frame I H
+  intro f
   have n : f.E ≠ 0 := inv_ne_zero w.p
   have e := w.hom_{k} H
   rw [w.top_{k} h H,h0,mul_zero] at e
@@ -119,7 +128,65 @@ theorem Signed.top_{k} (w : Signed z o J I) (h : Flow z) (H : F) :
   exact e
 
 '''
-    emit('Signed'+k,prev,'Signed initial polynomials of '+k+' at finite K.',t)
+
+def join_poly(n,parts,mp=True):
+    chunks[n]=[n]+sum((chunks[p] for p in parts),[])
+    args='(d : Params R) (f : Frame R)'
+    t=f'def {n} {args} : R :=\n    '+balanced([p+' d f' for p in parts])+'\n\n'
+    if mp:
+        t+=f'''theorem map_{n} (φ : R →+* S) {args} :
+    φ ({n} d f) = {n} (d.map φ) (f.map φ) := by
+'''+simp([n,'map_add','map_zero']+['map_'+p for p in parts])+'\n'
+    return t
+
+def split_N(prev):
+    # First collect the homogeneous identity by profile degree as for Jet.N.
+    # In each degree the top terms at each U-power cancel separately.
+    a,b,c,d=['signed'+p+'N' for p in ('Top','Base','Front','Co')]
+    headers=vs+'variable {I H J : F} {o : F → ℚ}\n\n'
+    groups=blocks(r,rows['N'])
+    for j,terms in groups.items():
+        k='Ng'+str(j)
+        den,top,base,front,co=transform('N',5,terms)
+        t=generic
+        A,B,C,D=[n+'g'+str(j) for n in (a,b,c,d)]
+        t+=pdef(B,base)
+        def part(poly,i):
+            return s.ctx.from_dict({m:v for m,v in poly.terms() if m[2]==i})
+        powers=sorted({m[2] for m,v in top.terms()})
+        subs=['u'+str(i) for i in powers]
+        for i,u in zip(powers,subs):
+            t+=pdef(A+u,part(top,i),False)+pdef(C+u,part(front,i))+pdef(D+u,part(co,i),False)
+        t+=join_poly(A,[A+u for u in subs],False)+join_poly(C,[C+u for u in subs])
+        t+=headers
+        t+=hom(k,A,B,den,5)
+        for u in subs:t+=cancel(k+u,A+u,C+u,D+u)
+        t+=f'''theorem Signed.top_{k} (w : Signed z o J I) (h : Flow z) (H : F) :
+    let f := z.frame I H
+    {A} z.params f = f.E^2*f.V*{C} z.params f := by
+'''
+        if subs:t+=simp([A,C,'mul_add']+[f'w.top_{k}{u} h H' for u in subs])
+        else:t+=f'  simp [{A},{C}]\n'
+        t+='\n'
+        emit('Signed'+k,prev,'Signed N at profile degree '+str(j)+'.',t)
+        prev='Signed'+k
+    t=generic+''.join(join_poly(n,[n+'g'+str(j) for j in groups],n!=a) for n in (a,b,c))
+    t+=headers+f'''theorem Signed.hom_N (w : Signed z o J I) (H : F) :
+    let f := z.frame I H
+    {a} z.params f + f.E^2*f.U*{b} z.params f =
+      {den}*f.E^2*(f.E*f.U)^5*z.N := by
+  simp only [{a}, {b}, Jet.N]
+  linear_combination w.hom_Ng0 H + w.hom_Ng1 H + w.hom_Ng2 H + w.hom_Ng3 H
+
+theorem Signed.top_N (w : Signed z o J I) (h : Flow z) (H : F) :
+    let f := z.frame I H
+    {a} z.params f = f.E^2*f.V*{c} z.params f := by
+  simp only [{a},{c},mul_add,w.top_Ng0 h H,w.top_Ng1 h H,w.top_Ng2 h H,w.top_Ng3 h H]
+
+'''
+    t+=value('N',b,c)
+    emit('SignedN',prev,'Assemble the signed N comparison.',t)
+
 def isolate(k,m):
     from math import factorial
     den,top,base,lead,co=transform(k,m)
@@ -171,5 +238,6 @@ theorem Initial.value_{k} (h : Initial f (-θ) g θ) (u : f.U = -(θ:L)) (x : f.
     emit('Initial'+k,prev,'Evaluate '+k+' on the resonant signed profile.',t)
 if __name__=='__main__':
     for k,prev in [('Q','Frame Q'),('C','SignedQ C'),('M','SignedC M'),('N','SignedM N')]:
-        generate(k,prev)
+        if k=='N':split_N(prev)
+        else:generate(k,prev)
     for m,k in enumerate('QCMN',2):isolate(k,m)

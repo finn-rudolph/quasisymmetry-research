@@ -356,7 +356,7 @@ theorem Signed.hom_M (w : Signed z o J I) (H : F) :
     let f := z.frame I H
     signedTopM z.params f + f.E^2*f.U*signedBaseM z.params f =
       12*f.E^2*(f.E*f.U)^4*z.M := by
-  let f := z.frame I H
+  intro f
   have p (i : ℕ) : f.P i = f.E*(f.E*f.U)^i*z.D^[i] z.p := by
     dsimp only [f]
     rw [z.EU w.p]
@@ -380,7 +380,7 @@ set_option maxHeartbeats 11000000 in -- cancellation of the two leading signed o
 theorem Signed.top_M (w : Signed z o J I) (h : Flow z) (H : F) :
     let f := z.frame I H
     signedTopM z.params f = f.E^2*f.V*signedFrontM z.params f := by
-  let f := z.frame I H
+  intro f
   have j : f.I^2 = -1 := w.imag
   have t (i : ℕ) : f.T i = -f.I*(f.P i - f.E^2*f.V*f.B i) := w.T h H i
   simp only [signedTopM, signedTopM_0, signedTopM_1, signedTopM_2, signedTopM_3, signedFrontM,
@@ -390,7 +390,7 @@ theorem Signed.top_M (w : Signed z o J I) (h : Flow z) (H : F) :
 theorem Signed.val_M (w : Signed z o J I) (h : Flow z) (H : F) (h0 : z.M = 0) :
     let f := z.frame I H
     f.V*signedFrontM z.params f + f.U*signedBaseM z.params f = 0 := by
-  let f := z.frame I H
+  intro f
   have n : f.E ≠ 0 := inv_ne_zero w.p
   have e := w.hom_M H
   rw [w.top_M h H,h0,mul_zero] at e

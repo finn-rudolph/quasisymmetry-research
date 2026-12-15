@@ -36,15 +36,12 @@ theorem Limit.ordinaryN (h : Limit f θ 1) (z : f.Z = -(θ:L))
     (d : Params L) (n : weightN1 d f = 0) (t : f.T 0 = 0) : False := by
   have t' : ∀ i, f.T i = 0 := fun i => (h.T i).trans (by rw [t,mul_zero])
   have e : -69120*f.Z^7 = 0 := by
-    simp only [weightN1,weightN1_0,weightN1_1,weightN1_2,weightN1_3,
-      weightN1_4,weightN1_5,weightN1_6,weightN1_7,
-      weightN1_8,weightN1_9,weightN1_10,weightN1_11,
-      weightN1_12,weightN1_13,weightN1_14,weightN1_15,
-      weightN1_16,weightN1_17,weightN1_18,weightN1_19,
-      weightN1_20,weightN1_21,weightN1_22,weightN1_23,
-      weightN1_24,weightN1_25,weightN1_26,weightN1_27,
-      weightN1_28,weightN1_29,weightN1_30,weightN1_31,
-      weightN1_32,weightN1_33,weightN1_34,weightN1_35,
+    simp only [weightN1, weightNg0, weightNg0_0, weightNg0_1, weightNg0_2, weightNg0_3, weightNg0_4,
+      weightNg0_5, weightNg0_6, weightNg0_7, weightNg0_8, weightNg0_9, weightNg1, weightNg1_0,
+      weightNg1_1, weightNg1_2, weightNg1_3, weightNg1_4, weightNg1_5, weightNg1_6, weightNg1_7,
+      weightNg1_8, weightNg1_9, weightNg1_10, weightNg1_11, weightNg1_12, weightNg1_13, weightNg2,
+      weightNg2_0, weightNg2_1, weightNg2_2, weightNg2_3, weightNg2_4, weightNg2_5, weightNg2_6,
+      weightNg2_7, weightNg2_8, weightNg3, weightNg3_0, weightNg3_1, weightNg3_2, weightNg3_3,
       h.E,t',zero_pow (by decide : 2 ≠ 0),zero_pow (by decide : 3 ≠ 0),
       zero_pow (by decide : 4 ≠ 0),zero_pow (by decide : 5 ≠ 0),zero_pow (by decide : 6 ≠ 0),
       zero_pow (by decide : 7 ≠ 0),zero_mul,mul_zero,zero_add,add_zero] at n

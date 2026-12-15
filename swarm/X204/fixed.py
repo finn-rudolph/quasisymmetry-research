@@ -232,7 +232,7 @@ theorem AtPole.val_{k} (h : AtPole z E A B) :
     pole{k} z.params E A B = {mul} * (E ^ {w} * z.{k}) := by
   have hx := h.hom_{k}
 '''
-    if k!='C':body+=simp(hom_args(k),more=' at hx')
+    if k!='C':body+=simp(hom_args(k),more=' at hx').replace(' at\n    hx',' at hx')
     body+=subst_at(k)
     if k=="Ng0":body+=simp(exp("scaledp5")+exp("scaledt5")+["Jet.params"],more=" at hx")
     body+=simp(exp('pole'+k)+['Jet.params'])

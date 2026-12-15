@@ -30,8 +30,40 @@ theorem Jet.{tag}_eq (z : Jet F) (H : F) :
     {tag} z.params (z.weighted H {j}) = {den}*H^{w}*z.{k} := by
 '''+simp(chunks[tag]+unfold(k)+['Jet.weighted','Jet.params',"Function.iterate_succ_apply'",'Function.iterate_zero_apply','Nat.reduceAdd'])+'  ring\n\n'
     emit('Weight'+k+str(j),prev,'Homogenize '+k+' with spin weight '+str(j)+'.',t)
+
+def split_ordinary(prev):
+    den,w,out=norm('N',1)
+    parts=[]
+    for i,group in blocks(r,rows['N']).items():
+        name='weightNg'+str(i)
+        parts.append(name)
+        k='Ng'+str(i)
+        f=s.zero
+        for m,c in group.terms():
+            term=E**(w-sum(weight(n,1)*d for n,d in zip(r.names,m)))*den*c
+            for n,d in zip(r.names,m):
+                if d:term*=s.g['Z' if n=='X' else n]**d
+            f+=term
+        out-=f
+        t=generic+pdef(name,f)+vs+f'''
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 9000000 in -- collect one profile degree of the ordinary comparison
+theorem Jet.{name}_eq (z : Jet F) (H : F) :
+    {name} z.params (z.weighted H 1) = {den}*H^{w}*z.{k} := by
+'''+simp(chunks[name]+unfold(k)+['Jet.weighted','Jet.params',"Function.iterate_succ_apply'",'Function.iterate_zero_apply','Nat.reduceAdd'])+'  ring\n\n'
+        module='WeightNg'+str(i)
+        emit(module,prev,'Weight-one N at profile degree '+str(i)+'.',t)
+        prev=module
+    assert not out
+    t=generic+join_poly('weightN1',parts)+vs+f'''
+theorem Jet.weightN1_eq (z : Jet F) (H : F) :
+    weightN1 z.params (z.weighted H 1) = {den}*H^{w}*z.N := by
+'''+simp(['weightN1','Jet.N','mul_add']+['z.'+p+'_eq' for p in parts])+'\n'
+    print(simp(chunks['weightN1'],indent=4))
+    emit('WeightN1',prev,'Weight-one N comparison.',t)
+
 if __name__=='__main__':
     build('Q',2,'Weighted Q')
     build('C',2,'WeightQ2 C')
     build('C',1,'WeightC2')
-    build('N',1,'WeightC1 N')
+    split_ordinary('WeightC1 N')

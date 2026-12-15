@@ -1,4 +1,6 @@
-STATUS 01:15 | now: constant pole N groups | since last: Lean verified M both derivatives and Ng0 | next: remaining groups and moving proof build with ORCH flock, project check
+STATUS 01:34 | now: awaiting shared Lean slot for Path Branches Small Decay Constant | since last: Ng1 passed, Ng2 line wrap fixed, generated files reproduced | next: complete fixed proof, finite poles, check.sh
+
+The 141 generated files matched the eight generators with --check. See ROUTE.md for commands. The signed and ordinary N proofs are now split by profile degree, with SignedNg also split by U power. C9 passed Ng1 then stopped at a wrapped tactic location in ScaleNg2. P6 pending on the ORCH slot since 01:25. No GAP found.
 
 The M and Ng substitutions use separately typed blocks for elaboration. M timed out with the single giant left side, then passed with these blocks. See /tmp/X204-c9.log. C9 began before the 01:15 INBOX request for flock. All further Lean commands use LEAN_NUM_THREADS=1 SW_MEM_GB=4 SW_TIMEOUT=3600 flock swarm/.state/pressure-slot-1.lock swarm/sw lean-pressure X204 ... from this worktree.
 

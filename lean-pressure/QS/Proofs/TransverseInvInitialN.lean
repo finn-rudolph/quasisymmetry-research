@@ -35,18 +35,22 @@ theorem Initial.value_N (h : Initial f (-θ) g θ) (u : f.U = -(θ:L)) (x : f.Z 
     (sm : g = 0 ∨ f.V = 0) (d : Params L) (unit : d.K*d.r = 1) :
     f.V*signedFrontN d f + f.U*signedBaseN d f =
       (4 * f.U ^ 5)*initialN d f := by
-  simp only [signedFrontN, signedFrontN_0, signedFrontN_1, signedFrontN_2, signedFrontN_3,
-    signedFrontN_4, signedFrontN_5, signedFrontN_6, signedFrontN_7, signedFrontN_8, signedFrontN_9,
-    signedFrontN_10, signedFrontN_11, signedFrontN_12, signedBaseN, signedBaseN_0, signedBaseN_1,
-    signedBaseN_2, signedBaseN_3, signedBaseN_4, signedBaseN_5, signedBaseN_6, signedBaseN_7,
-    signedBaseN_8, signedBaseN_9, signedBaseN_10, signedBaseN_11, signedBaseN_12, signedBaseN_13,
-    signedBaseN_14, signedBaseN_15, signedBaseN_16, signedBaseN_17, signedBaseN_18, signedBaseN_19,
-    signedBaseN_20, signedBaseN_21, signedBaseN_22, signedBaseN_23, signedBaseN_24, signedBaseN_25,
-    signedBaseN_26, signedBaseN_27, initialN, h.E, zero_pow (by decide : 2 ≠ 0), zero_pow (by decide :
-    3 ≠ 0), zero_pow (by decide : 4 ≠ 0), zero_pow (by decide : 5 ≠ 0), zero_pow (by decide : 6 ≠ 0),
-    zero_pow (by decide : 7 ≠ 0), zero_pow (by decide : 8 ≠ 0), zero_pow (by decide : 9 ≠ 0), zero_pow
-    (by decide : 10 ≠ 0), zero_pow (by decide : 11 ≠ 0), zero_pow (by decide : 12 ≠ 0), zero_mul,
-    mul_zero, add_zero, zero_add]
+  simp only [signedFrontN, signedFrontNg0, signedFrontNg0u0, signedFrontNg0u1, signedFrontNg0u2,
+    signedFrontNg0u2_0, signedFrontNg0u2_1, signedFrontNg0u3, signedFrontNg0u3_0, signedFrontNg0u3_1,
+    signedFrontNg0u3_2, signedFrontNg0u4, signedFrontNg0u4_0, signedFrontNg0u4_1, signedFrontNg0u5,
+    signedFrontNg1, signedFrontNg1u1, signedFrontNg1u2, signedFrontNg1u3, signedFrontNg1u4,
+    signedFrontNg1u5, signedFrontNg2, signedFrontNg3, signedBaseN, signedBaseNg0, signedBaseNg0_0,
+    signedBaseNg0_1, signedBaseNg0_2, signedBaseNg0_3, signedBaseNg0_4, signedBaseNg1,
+    signedBaseNg1_0, signedBaseNg1_1, signedBaseNg1_2, signedBaseNg1_3, signedBaseNg1_4,
+    signedBaseNg1_5, signedBaseNg1_6, signedBaseNg1_7, signedBaseNg1_8, signedBaseNg1_9,
+    signedBaseNg1_10, signedBaseNg1_11, signedBaseNg2, signedBaseNg2_0, signedBaseNg2_1,
+    signedBaseNg2_2, signedBaseNg2_3, signedBaseNg2_4, signedBaseNg2_5, signedBaseNg2_6,
+    signedBaseNg2_7, signedBaseNg2_8, signedBaseNg3, signedBaseNg3_0, signedBaseNg3_1,
+    signedBaseNg3_2, signedBaseNg3_3, initialN, h.E, zero_pow (by decide : 2 ≠ 0), zero_pow (by decide
+    : 3 ≠ 0), zero_pow (by decide : 4 ≠ 0), zero_pow (by decide : 5 ≠ 0), zero_pow (by decide : 6 ≠
+    0), zero_pow (by decide : 7 ≠ 0), zero_pow (by decide : 8 ≠ 0), zero_pow (by decide : 9 ≠ 0),
+    zero_pow (by decide : 10 ≠ 0), zero_pow (by decide : 11 ≠ 0), zero_pow (by decide : 12 ≠ 0),
+    zero_mul, mul_zero, add_zero, zero_add]
   rcases sm with rfl|v
   · norm_num [x,u,h.T,h.P,h.B,falling]
     linear_combination ((22008 * f.I ^ 2 * (-(θ:L)) ^ 5 * d.r ^ 2 + (-32608) * f.I ^ 2 * (-(θ:L)) ^ 5 * d.r * d.I + (-4992) * f.I ^ 2 * (-(θ:L)) ^ 5 * d.r * d.P + (-1952) * f.I * (-(θ:L)) ^ 5 * d.j

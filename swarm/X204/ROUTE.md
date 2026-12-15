@@ -123,3 +123,31 @@ would give an ambient pole trivial on the kernel of D. Once the derivative
 vanishes the series is real constant by its coefficients. In particular
 there is no need to identify the field of constants of an abstract
 function field with the complex numbers.
+
+## Reproducing the identities
+
+The generated modules are ordinary Lean source tracked in git. Each
+generator compares the full source bytes with the tracked files when
+run with `--check`. It also prints SHA-256 hashes. Run these from a
+checkout with the repository Python environment and X157's disk.py.
+In a separate worktree use its absolute paths for the scripts and
+the main checkout's wrapper if only that checkout has the venv.
+
+```sh
+for g in gen reduce correct fixed face polar signjets weighted
+do
+    PYTHONPATH="$PWD/swarm/X157" SW_THREADS=1 swarm/sw run X204 "$PWD/swarm/X204/$g.py" --check || exit 1
+done
+```
+
+The generator responsible for an individual module can be found in this
+output. All the writers share the header and emitting function in
+`gen.py`. Use `reduce.py` for the raw solves and their parts, `correct.py`
+for the differential subtractions, `fixed.py` for the scaled equations,
+`face.py` for their initial polynomials and chart identities, `polar.py`
+for the lower terms of the orbit system, `signjets.py` for SignedQ through
+SignedN and InitialQ through InitialN, and `weighted.py` for the ordinary
+weight tests. The profile-degree decomposition used in the last two
+scripts is the one from `grade.py`, with degrees three and above together.
+In the signed test, collecting by powers of U also separates the identities
+for the coefficients at the first two orders in E.
