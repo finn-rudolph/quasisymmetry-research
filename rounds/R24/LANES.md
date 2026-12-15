@@ -1,4 +1,4 @@
-Last updated 2026-12-15 13:43 by the orchestrator
+Last updated 2026-12-15 14:22 by the orchestrator
 
 # Round 24: lanes
 
@@ -48,6 +48,8 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
+The workstation was suspended 13:46–14:17 EST on 15 Dec. X214, X241, X244, X250, X239 and X251 retain the lost 31 minutes if needed.
+
 From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The four unstarted proof briefs moved from M258–M261 to X187–X190.
 
 X218 reserved for [The unrestricted pressure residual (21)](../../swarm/X218/BRIEF.md), Astra xhigh, after X200.
@@ -56,7 +58,7 @@ X220 reserved for [Bounded tilt and spin corrections (21)](../../swarm/X220/BRIE
 
 X221 reserved for [Linear tilt at poles (21)](../../swarm/X221/BRIEF.md), Astra xhigh, after X200.
 
-X224 reserved for [the shorter contradiction at the fast point of 20](../../swarm/X224/BRIEF.md), Astra xhigh, next free proof slot. See X250’s preliminary calculation at 1f0cf57.
+X224 reserved for [the shorter contradiction at the fast point of 20](../../swarm/X224/BRIEF.md), Astra xhigh, next free proof slot. See X250’s proposed proof at 23d91c1.
 
 X228 reserved for [Two affine pole tests (21)](../../swarm/X228/BRIEF.md), Astra xhigh, after X200.
 
@@ -68,7 +70,7 @@ X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md
 
 X238 reserved for [Linear and quadratic ideal membership on the fixed section (27)](../../swarm/X238/BRIEF.md), Astra xhigh, after X213.
 
-X240 reserved for [split and unsplit generated Lean checks](../../swarm/X240/BRIEF.md), Astra xhigh, when the cluster returns after maintenance.
+X240 reserved for [split and unsplit generated Lean checks](../../swarm/X240/BRIEF.md), Astra xhigh, ready after maintenance.
 
 X242 reserved for [Mixed ordinary pole comparisons (25)](../../swarm/X242/BRIEF.md), Astra xhigh, after X211.
 

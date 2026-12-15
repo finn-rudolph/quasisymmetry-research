@@ -82,11 +82,15 @@ Read in separate calls so no file is truncated.
   Use the cluster for large ordinary builds with matching private caches
   and reuse verified outputs. Only optimize
   a measured bottleneck that matters for verification. See X134/result.
-  X219, X225, X227 and X241 queued in JOBS during maintenance, no SUB yet.
+  Cluster login and Slurm restored by 14:20. All five jobs submitted
+  in JOBS. X241/third 33138838, X241/waves 33138839, X227 33138840,
+  X219 33138849 and X225 33138882. No result yet. Monitor all.
+  Workstation suspension 13:46–14:17. Grant 31 minutes remaining if
+  needed to X214, X241, X244, X250, X239 and X251. All notified.
   Use pressure_merged.sh <ID> <full revision> targets per HOWTO.
   Driver dispatch and manifest tested with fake Lake only.
 
-- When the cluster returns after maintenance, launch X240, Astra xhigh,
+- Cluster back. Launch X240 in a free slot, Astra xhigh,
   on the split versus unsplit time and peak memory of the X209
   certificates and other generated pressure files. See swarm/X240/BRIEF.md.
   Include the generated transverse arguments, X226 and X227. Measurement
@@ -620,9 +624,9 @@ Read in separate calls so no file is truncated.
   and vacuum build remain untouched. Retain all six kernel checks.
 
 - X225 paused at df02155 at 08:31 after 167 min. Worktree intact.
-  transferRemainder passed. OUTULData0 hit 5 GiB. No jobs submitted.
-  When cluster returns, use the pinned X225 revision and instructions
-  in X225:swarm/X225/NOTES.md. Request 2 CPUs, 32 GiB, 5 h, one
+  transferRemainder passed. OUTULData0 hit 5 GiB. Job 33138882.
+  The pinned X225 revision and instructions are
+  in X225:swarm/X225/NOTES.md. Two CPUs, 32 GiB, 5 h, one
   Lean thread. Include X225/generated.txt in the archive. Check target,
   23 and the three affected axiom reports there. Resume with remaining time (~132 min)
   in a free slot and then referee. No additional local splitting.
@@ -665,7 +669,7 @@ Read in separate calls so no file is truncated.
   accounted for 298 GB storage reads. X227 cgroup recorded about 283M
   file refaults across its session, no OOM, no per-file I/O attribution.
   Five end tests drafted at be732a7. Do not count as verified. Use
-  X227:swarm/X227/cluster/README.md after maintenance. Suggested 8 cores,
+  X227:swarm/X227/cluster/README.md, job 33138840, 8 cores,
   64 GB, 4 h for targeted builds. Resume with ~76 min in a free slot after results, then
   review. X226 on the same statement has separate targets.
   Keep capacity free during heavy contention.
@@ -693,13 +697,11 @@ Read in separate calls so no file is truncated.
   archive. On return resume the writer with ~195 min in a free slot
   to apply verified files and finish the two proofs, then referee.
 
-- X232 at 329d92b proved the mixed witness 14 at every pressure offset. No new open lemma or GAP. Combine with X226 and X233.
-
 - X241/waves registered at 13:38, e373088, two cores, 100 GiB, 90 min.
-  Held during maintenance. See pressure_targets.sh and X241/cluster/README.md
+  Job 33138839. See pressure_targets.sh and X241/cluster/README.md
   on its branch. Keep the main register at integration.
-- X241/third deferred, recorded REQ from 4af7564 and NOTE in JOBS.
-  Use 98c73e7 and X241:swarm/X241/cluster/README.md after maintenance,
+- X241/third job 33138838, recorded REQ from 4af7564 and NOTE in JOBS.
+  Use 98c73e7 and X241:swarm/X241/cluster/README.md,
   two cores, 32 GiB, 1 h. Writer notified and working on independent
   estimates. At integration keep main JOBS including the identical REQ.
 
@@ -709,7 +711,7 @@ Read in separate calls so no file is truncated.
 
 - X247 proved witness 13 at e038052. Targeted build, tests and axioms passed. No new open lemma or GAP. Batch with X248.
 
-- X250 at 1f0cf57 suggests a direct contradiction at the fast point of
+- X250 at 23d91c1 proposes a direct contradiction at the fast point of
   statement 20. X224 reassigned to this implementation in its brief.
   Prioritize next free proof slot. See X250 for the calculation and
   any correction since. Preserve frozen targets.

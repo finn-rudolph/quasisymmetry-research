@@ -227,3 +227,8 @@ report).
 | 12-15 13:28 | ORCH | NOTE | - | Held with X241/third during maintenance. Use targeted cached builds and inspect affected axioms. The package audit will run once on each combined revision. |
 | 12-15 13:31 | X241/waves | REQ | - | X241 e373088, pressure Lean checks on the existing N row for full speed and the combined M,N balance. 2 cores, 100 GiB, 90 min. See cluster/README.md. (swarm/X241/cluster/README.md) |
 | 12-15 13:38 | X241/waves | NOTE | - | Held for scheduled maintenance with X241/third. Submit the targeted cached build after maintenance. |
+| 12-15 14:20 | X241/third | SUB | 33138838 | 98c73e7, targeted cached pressure build, 2 cores and 32 GiB, 01:00:00 on mit_preemptable. |
+| 12-15 14:21 | X241/waves | SUB | 33138839 | e373088, targeted cached pressure build, 2 cores and 100 GiB, 01:30:00 on mit_preemptable. |
+| 12-15 14:21 | ORCH/targetsX227 | SUB | 33138840 | be732a7, targeted cached pressure build, 8 cores and 64 GiB, 04:00:00 on mit_preemptable. |
+| 12-15 14:21 | ORCH/targetsX219 | SUB | 33138849 | 7013569, targeted cached pressure build, 2 cores and 128 GiB, 06:00:00 on mit_preemptable. |
+| 12-15 14:21 | ORCH/targetsX225 | SUB | 33138882 | 5483043, targeted cached pressure build, 2 cores and 32 GiB, 05:00:00 on mit_preemptable. |
