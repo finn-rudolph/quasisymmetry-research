@@ -66,9 +66,9 @@ theorem pE_ok : PInsOk (varsE d) J d pE where
   pp := fun l _ => (val_var (varsE d) l 37).symm
   pp2 := fun l _ => (val_var (varsE d) l 38).symm
   a := fun j h1 h2 _ _ => by
-    interval_cases j <;> simp [pE, strengthE, fullP, pilotP, val_var, varsE, vars4, vars, auxData]
+    interval_cases j <;> simp [pE, fullP, pilotP, val_var, varsE, vars4, vars, auxData]
   bm := fun j h1 h2 _ _ => by
-    interval_cases j <;> simp [pE, strengthE, fullP, pilotP, val_var, varsE, vars4, vars, auxData]
+    interval_cases j <;> simp [pE, fullP, pilotP, val_var, varsE, vars4, vars, auxData]
 
 theorem qE_ok (hP : d.profiles.I₂ = 0) : QInsOk (varsE d) J d qE where
   P := pE_ok
@@ -76,15 +76,15 @@ theorem qE_ok (hP : d.profiles.I₂ = 0) : QInsOk (varsE d) J d qE where
     intro i j h l _
     have hi : i ≤ 4 := by omega
     obtain rfl : j = 4 - i := by omega
-    interval_cases i <;> simp [qE, pE, strengthE, val_var, varsE, vars4, vars, auxData]
+    interval_cases i <;> simp [qE, pE, strengthE, val_var, varsE]
   c4 := fun l _ => by
     show _ = val (varsE d) l (negP (var 38))
     rw [val_negP, val_var, hP]
     simp [varsE, vars4, vars, auxData]
   a31 := fun l _ => by simp [qE, val_var, varsE, vars4, vars, auxData]
-  b31 := fun l _ => by simp [qE, val_var, varsE, vars4]
+  b31 := fun l _ => by simp [qE, val_var, varsE, vars4, auxData]
   a33 := fun l _ => by simp [qE, val_var, varsE, vars4, vars, auxData]
-  b33 := fun l _ => by simp [qE, val_var, varsE, vars4]
+  b33 := fun l _ => by simp [qE, val_var, varsE, vars4, auxData]
 
 theorem e_k {m : ℕ} : Rep (varsE d) J m (Pressure.axial d.k) (cO (var 0)) :=
   rep_axial fun l _ => by rw [val_var, Nat.cast_one, one_mul]; rfl

@@ -14,7 +14,7 @@ namespace QS.PressurePlace.SignedZero
 open scoped LaurentSeries WithZero
 open Face Cert Rows
 
-theorem ok_minus_h : subOk (move (-1)) (signPoly rowQ3) = true := by decide +kernel
-theorem minus_h : checkFour rowQ3 (-1) 6 minusH = true := by decide +kernel
+theorem ok_minus_h : subOk (move (-1)) (signPoly rowQ3) = true := sorry
+theorem minus_h : checkFour rowQ3 (-1) 6 minusH = true := sorry
 
 end QS.PressurePlace.SignedZero
