@@ -1,4 +1,4 @@
-Last updated 2026-12-15 13:11 by the orchestrator
+Last updated 2026-12-15 13:21 by the orchestrator
 
 # Round 24: lanes
 
@@ -222,6 +222,6 @@ this table: the ID in the first column, the State in the last, starting with END
 | X219 | signed limits at zero curvature | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-15 11:14, 5 h | PAUSED. Eight certificate lemmas in four modules for cluster verification. See `X219:swarm/X219/result.md`. |
 | X232 | the mixed equilibrium at the quartic threshold | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 11:24, 5 h | ENDED. Integration pending. [Witness 14 proved](../../swarm/X232/result.md). Astra 28,471,750 tokens. |
 | X233 | both signs of the definite primitive | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 12:42, 5 h | ENDED. Integration pending. [Witness 17 proved](../../swarm/X233/result.md). Astra 8,195,455 tokens. |
-| X249 | reflected rank one examples and scaling | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 12:52, 5 h | RUNNING. [Brief](../../swarm/X249/BRIEF.md). Check the rescaled controls of 16 and the negative signature. |
+| X249 | reflected rank one examples and scaling | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 12:52, 5 h | ENDED. Integration pending. [Witness 16 and the signed disk controls proved](../../swarm/X249/result.md). Astra 12,310,719 tokens. |
 | X244 | order two and slow variations on the clock curve | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-15 13:01, 5 h | RUNNING. [Brief](../../swarm/X244/BRIEF.md). Prove two estimates for 25 under their precise mode assumptions. |
 | X248 | the radial disk and local travelling wave | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 13:11, 5 h | RUNNING. [Brief](../../swarm/X248/BRIEF.md). Prove the geometric examples in witness 15. |
