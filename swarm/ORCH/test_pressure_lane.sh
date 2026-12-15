@@ -126,6 +126,9 @@ swarm/ORCH/check_lane_slot.sh M6 10-11
 if swarm/ORCH/check_lane_slot.sh M7 12-13; then echo 'missed seventh agent'; exit 1; fi
 if swarm/ORCH/check_lane_slot.sh M6 8-11; then echo 'missed partial overlap'; exit 1; fi
 if swarm/ORCH/check_lane_slot.sh M6 16-19; then echo 'missed ORCH cores'; exit 1; fi
+# A writer waiting on the cluster has exited and releases its slot.
+sed -i '/^| M6 /s/RUNNING[.]/PAUSED./' rounds/R24/LANES.md
+swarm/ORCH/check_lane_slot.sh M7 10-11
 cp "$temp/original" rounds/R24/LANES.md
 echo 0-3 >swarm/.state/M2.cores
 if swarm/ORCH/pressure_lane.sh X1 >/dev/null 2>&1; then echo 'missed core collision'; exit 1; fi
