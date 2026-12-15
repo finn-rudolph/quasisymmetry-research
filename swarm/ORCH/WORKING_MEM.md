@@ -70,7 +70,7 @@ Read in separate calls so no file is truncated.
 ## Lean formalization of Question 1
 
 - User, 15 Dec 14:22. X252 to review X209 and all other generated files
-  in Proofs under the new policy. Highest priority at next free slot.
+  in Proofs under the new policy. Direct Astra xhigh review started 2026-12-15 14:25, cores 6–7, 1 h.
   Report the recommendations to the user and **ask them to decide how
   to proceed before any cleanup**. Hold changes to these files, including
   X250's proposed shortcut to 23. Existing builds and the separately
@@ -712,7 +712,7 @@ Read in separate calls so no file is truncated.
   two cores, 32 GiB, 1 h. Writer notified and working on independent
   estimates. At integration keep main JOBS including the identical REQ.
 
-- X244 started 2026-12-15 13:01 EST. Astra xhigh, 6-7, 5 GB, 5 h, worktree. order two and slow variations on the clock curve. Prove two estimates for 25 under their precise mode assumptions.
+- X244 at 538c617 proved NoEarly.order_two and Slow.estimates. No GAP or new open lemma. Integrate after X247.
 
 - X248 proved witness 15 at 60c36b8. Targeted build, tests and axiom checks passed. No new open lemma or GAP. Next batch.
 

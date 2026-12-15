@@ -37,3 +37,7 @@ work and the order of any changes. Distinguish cleanup now from
 cleanup after the mathematics. Finish with a recommendation, alternatives
 and the specific decisions for the user. Do not do the cleanup.
 No builds, cluster jobs, comparator or performance redesign.
+
+## Setup
+
+Astra xhigh, cores 6–7, 3 GB, up to 1 hour from 2026-12-15 14:25 EST.
