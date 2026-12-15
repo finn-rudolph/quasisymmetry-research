@@ -93,8 +93,9 @@ theorem Ready.div_zero_order (hw : b.Ready W) :
   apply mul_left_cancel₀ (n p hp)
   simp only [Pi.inv_apply,mul_inv_cancel_left₀ (n p hp)]
   rw [departure,s.pairing_mul_divergence_varU _ _ (show b.atPath p ∈ b.region from path_mem (hw.within hp.2.1) _)]
-  simp only [divCovector,sub_apply,add_apply,ContinuousLinearMap.comp_apply,innerSL_apply,
+  simp only [divCovector,sub_apply,add_apply,ContinuousLinearMap.comp_apply,
     X,Y,second,departure,lieMagneticForm,add_sub_assoc]
+  rfl
 
 theorem Ready.tight_row (hw : b.Ready W) :
     b.pairArray.Pull W 0 (extend b.row) := by

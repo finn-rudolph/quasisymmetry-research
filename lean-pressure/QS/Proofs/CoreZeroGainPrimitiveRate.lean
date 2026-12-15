@@ -3,7 +3,7 @@ module
 public import QS.Proofs.CoreZeroGainPrimitive
 import QS.Proofs.AngularDefectFlow
 import QS.Lib.Vector3
-import QS.Lib.ParametricIntegral
+public import QS.Lib.ParametricIntegral
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.Calculus.Deriv.Mul
@@ -52,9 +52,9 @@ theorem Ready.rateY_eq (hw : b.Ready W) (hz : z ∈ W) (hx : x ∈ W) (v : E3) (
     exact g.congr_of_eventuallyEq (Eventually.of_forall (fun s => (A.add x h _ s).symm))
   have w := ((b.sErr z).contDiffAt (b.fill.equilibrium.isOpen.mem_nhds
     (A.mem h (t*period)))).differentiableAt (by simp)
-  have u := w.hasFDerivAt.comp_hasDerivAt_of_eq 0 e (by simp [A.zero _ h])
+  have u := w.hasFDerivAt.comp_hasDerivAt_of_eq 0 e (by simp [A.zero _ h,path])
   have l := ((hasDerivAt_const (0:ℝ) (b.Q z v t)).inner ℝ u).const_mul (t*period)
-  simp only [inner_zero_left,add_zero,zero_add] at l
+  simp only [inner_zero_left,add_zero] at l
   exact k.unique l
 
 theorem Ready.deriv_Y_kernel (hw : b.Ready W) (hz : z ∈ W) (hx : x ∈ W)
