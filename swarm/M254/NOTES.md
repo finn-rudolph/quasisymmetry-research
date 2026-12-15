@@ -1,4 +1,4 @@
-STATUS 19:21 | now: Whitney radial lemma, then gauge step and jet theorem decomposition | since last: proved force (physics pullback), averaged, combined, mean in l, the whole split except the jet theorem | next: radial_profile, gauge_step, transported_pairs
+STATUS 19:42 | now: shift_c03 (cubic strength coefficient), then the jet theorem | since last: proved radial_profile (Whitney), gauge_step except shift_c03, shift_isBoozerDisk via the coordinate frame (Chart) | next: shift_c03, transported_pairs decomposition, check.sh, result.md
 
 # M254 notes
 
@@ -14,7 +14,13 @@ Plan (decomposition):
    only, by `jacobian`), centered (Fubini), angular (FTC), homogeneous (force - averaged - angular), then the
    abstract jet theorem for transported functions (pairs, oscillator law, plateau).
 
-Open named lemmas (19:21): `DiskRadial.radial_profile` (Force), `DiskRadial.gauge_step` (Gauge),
-`DiskRadial.transported_pairs` (Jets). Everything else in the 18 tree is proved.
+Open named lemmas (19:42): `DiskRadial.shift_c03` (Step), `DiskRadial.transported_pairs` (Jets).
+Everything else in the 18 tree is proved.
+
+Log:
+- 19:29 gauge construction `shiftDisk d c V δ'` (Gauge), mean gauge and `IsGaugeChange` proved.
+- 19:41 `shift_isBoozerDisk` proved (Chart): frame of `X ∘ Ψ` from a line derivative, unit Jacobian
+  (2x2 determinant 1 by cos²+sin²=1), W preserved exactly, covariants by `linear_combination`
+  with `I = qJ` and `slope V = V'`. `gauge_step` moved to Step.
 Files: Basic (turn, tube, slope, mean), Calc (FTC, Fubini, continuity), Data (S, <S>), Physics (curl
-pull-back, force), Force, Split, Gauge, Jets, RadialTransport (assembly).
+pull-back, force), Force, Split, Gauge, Chart (frame of the translated disk), Step (gauge_step), Jets, RadialTransport (assembly).
