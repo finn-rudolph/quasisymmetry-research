@@ -32,6 +32,17 @@ def Direction (z : Jet F) (J : F) (o : F → ℚ) : Prop :=
     ∃ j, (j = J ∨ j = -J) ∧ vanishes (z.T/z.p+j) ∧
       vanishes (β/z.p-2*j) ∧ vanishes (z.D β/z.p^2+4*j)
 
+/-- A conic direction obeys these limits even when its angular
+coordinate is not yet known to be isotropic. -/
+def Limits (z : Jet F) (o : F → ℚ) : Prop :=
+  let vanishes := fun y => y = 0 ∨ 0 < o y
+  z.p ≠ 0 ∧ vanishes z.p⁻¹ ∧ vanishes (z.X/z.p) ∧
+    vanishes (z.D z.G/(2*z.G*z.p))
+
+def AtInfinity (z : Jet F) (J : F) : Prop :=
+  ∀ o : F → ℚ, IsOrder o → (∀ a ∈ z.base J, a ≠ 0 → o a = 0) → o z.G = -1 →
+    Limits z o
+
 /-- The orders are on the ambient field, without a differentiation rule. -/
 def Principal (z : Jet F) (J : F) : Prop :=
   ∀ o : F → ℚ, IsOrder o → (∀ a ∈ z.base J, a ≠ 0 → o a = 0) → o z.G = -1 →
@@ -61,7 +72,7 @@ theorem exchange {y : F} (hg : Transcendental (z.base J) z.G)
 /-- Once K, G and their rates lie in the relative algebraic closure,
 differentiating introduces no new independent generator. -/
 theorem surface (h : Flow z) (hj : J^2 = -1) (hg : Transcendental (z.base J) z.G)
-    (q : Principal z J) : z.orbit ≤ closure (pairBase J z.K z.G) := by
+    (q : AtInfinity z J) : z.orbit ≤ closure (pairBase J z.K z.G) := by
   let M := pairBase J z.K z.G
   let L := closure M
   obtain ⟨o,ho,u,t⟩ := exists_order_pole hg
@@ -76,7 +87,7 @@ theorem surface (h : Flow z) (hj : J^2 = -1) (hg : Transcendental (z.base J) z.G
     rwa [div_mul_cancel₀ _ pn] at a
   have dg : z.D z.G ∈ L := by
     have a := exchange hg (y := z.D z.G/(2*z.G*z.p)) fun v hv hu r =>
-      (q v hv hu r).2.2.2.1
+      (q v hv hu r).2.2.2
     have b := mul_mem a (mul_mem (mul_mem (ofNat_mem L 2) g) p)
     rwa [div_mul_cancel₀ _ (mul_ne_zero (mul_ne_zero two_ne_zero hg.ne_zero) pn)] at b
   have hm : ∀ a ∈ M, z.D a ∈ L := by

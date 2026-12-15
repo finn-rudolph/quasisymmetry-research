@@ -85,7 +85,7 @@ def Listed (z : Jet F) (J : F) (v : QS.MixedArc.Place F) : Prop :=
 
 variable {z : Jet F} {J j : F} {v : QS.MixedArc.Place F}
 
-private theorem small_factor {a b : F} (ma : v.Bound a 0) (mb : v.Bound b 0)
+theorem small_factor {a b : F} (ma : v.Bound a 0) (mb : v.Bound b 0)
     (h : v.Small (a*b) 0) : v.Small a 0 ∨ v.Small b 0 := by
   rcases ma.cases with e|e
   · exact .inl e
@@ -174,7 +174,7 @@ order over the generic curvature. No ambient power rule is used. -/
 theorem principal (h : Flow z) (hj : J^2 = -1)
     (list : ∀ v, Generic z J v → Listed z J v)
     (other : ∀ v, Generic z J v → ¬ Other z v)
-    (conic : ∀ v, Generic z J v → Dominant z v → (chart z z.p).conic v →
+    (conic : ∀ v, Generic z J v → v.D = z.euler → Dominant z v → (chart z z.p).conic v →
       v.Small (1+(z.T/z.p)^2) 0)
     (iso : ∀ v, Generic z J v → Dominant z v → ∀ j, (j = J ∨ j = -J) →
       (chart z z.p).iso v j → v.Small (z.X/z.p) 0) :
@@ -182,12 +182,12 @@ theorem principal (h : Flow z) (hj : J^2 = -1)
   intro o ho hu pole
   have hi : IntermediateField.adjoin ℝ ({J} : Set F) ≤ z.base J :=
     IntermediateField.adjoin.mono _ _ _ (by simp)
-  let v := constantsPlace h.der (h.der.deriv_eq_zero_of_sq_eq_neg_one hj)
+  let v := constantsPlace h.euler (h.euler.deriv_eq_zero_of_sq_eq_neg_one hj)
     o ho (fun c hc => hu c (hi hc))
   have q : Generic z J v := ⟨hu,pole⟩
   obtain ⟨p,a⟩ := (list v q).resolve_left (other v q)
   rcases a with a|⟨j,s,b⟩
-  · exact p.angle q hj a (conic v q p a)
+  · exact p.angle q hj a (conic v q rfl p a)
   exact p.isotropic q s b (iso v q p j s b)
 
 end Fast

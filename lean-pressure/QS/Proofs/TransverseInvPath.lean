@@ -5,7 +5,8 @@ public import QS.Proofs.TransverseInvPlaceData
 public import QS.Proofs.TransverseInvConic
 public import QS.Proofs.TransverseInvLift
 public import QS.Proofs.TransverseAlgBranch
-public import QS.Proofs.TransverseAlgProjective
+public import QS.Proofs.TransverseAlgAngular
+public import QS.Proofs.TransverseAlgVariationRows
 public import QS.Proofs.TransverseAlgComponents
 public import QS.Proofs.TransverseAlgLink
 import QS.Proofs.MomentFieldChain
@@ -65,11 +66,27 @@ theorem Path.no_other (h : Path z) (hj : J^2 = -1)
     (hg : Transcendental (z.base J) z.G) (q : Fast.Generic z J v) :
     ¬ Fast.Other z v := sorry
 
-/-- The angular conic can only meet the isotropic locus. -/
+open QS.RankMixed.MixedArc
+
+/-- The fixed directions at t=±1 require the boundary test near K=0. -/
+theorem Path.stationary_conic (h : Path z) (hj : J^2 = -1)
+    (hg : Transcendental (z.base J) z.G) (hs : z.orbit ≤ closure (pairBase J z.K z.G))
+    (q : Fast.Generic z J v) (dv : v.D = z.euler) (p : Fast.Dominant z v)
+    (a : (Fast.chart z z.p).conic v) (rate : Fast.Preserves z J v)
+    (t : v.Small (z.T/z.p-1) 0 ∨ v.Small (z.T/z.p+1) 0) : False := sorry
+
 theorem Path.conic_limit (h : Path z) (hj : J^2 = -1)
-    (hg : Transcendental (z.base J) z.G) (q : Fast.Generic z J v)
-    (p : Fast.Dominant z v) (a : (Fast.chart z z.p).conic v) :
-    v.Small (1+(z.T/z.p)^2) 0 := sorry
+    (hg : Transcendental (z.base J) z.G) (hs : z.orbit ≤ closure (pairBase J z.K z.G))
+    (q : Fast.Generic z J v) (dv : v.D = z.euler) (p : Fast.Dominant z v)
+    (a : (Fast.chart z z.p).conic v) : v.Small (1+(z.T/z.p)^2) 0 := by
+  have rate := Fast.preserve h.toFlow h.changeK hj hg q dv p a
+  by_contra ne
+  by_cases t : Fast.Variable z J v
+  · have d : Fast.Conic.Data z J v :=
+      ⟨h.toCorrect,h.closed,h.changeK,hs,dv,p,a,rate,ne,t⟩
+    exact d.excludes q
+  exact h.stationary_conic hj hg hs q dv p a rate
+    (Fast.constant_angle h.toFlow h.changeK hj h.spin hs dv p a rate ne t)
 
 /-- X153 P on the isotropic family with p dominant. The exclusion
 of nonzero x uses H1 in Lemma L. -/
@@ -79,9 +96,10 @@ theorem Path.iso_limit (h : Path z) (hj : J^2 = -1)
     (a : (Fast.chart z z.p).iso v j) : v.Small (z.X/z.p) 0 := sorry
 
 theorem Path.principal_direction (h : Path z) (hj : J^2 = -1)
-    (hg : Transcendental (z.base J) z.G) : Fast.Principal z J :=
+    (hg : Transcendental (z.base J) z.G) (hs : z.orbit ≤ closure (pairBase J z.K z.G)) :
+    Fast.Principal z J :=
   Fast.principal h.toFlow hj (fun _ => h.projective hj hg) (fun _ => h.no_other hj hg)
-    (fun _ => h.conic_limit hj hg) (fun _ q p _ => h.iso_limit hj hg q p)
+    (fun _ => h.conic_limit hj hg hs) (fun _ q p _ => h.iso_limit hj hg q p)
 
 end
 
@@ -105,8 +123,10 @@ theorem Path.norm_algebraic (h : Path z) (hj : J^2 = -1) :
     IsAlgebraic (z.base J) z.G := by
   by_contra hg
   obtain ⟨o,ho,hu,pole⟩ := exists_order_pole (show Transcendental (z.base J) z.G from hg)
-  have q := h.principal_direction hj hg
-  have hs := Fast.surface h.toFlow hj hg q
+  have f := Fast.limits h.toFlow hj (fun _ => h.projective hj hg)
+    (fun _ => h.no_other hj hg) (fun _ q p _ => h.iso_limit hj hg q p)
+  have hs := Fast.surface h.toFlow hj hg f
+  have q := h.principal_direction hj hg hs
   have a := Fast.axis h.toFlow h.changeK hj h.spin ho hu pole (q o ho hu pole)
   have hf := h.fast_center hj hg hs a
   obtain ⟨F,iF,aF,bF,tF,cF,w,O,φ,r,_,_,a⟩ := h.fast_grading hj hg hs hf
