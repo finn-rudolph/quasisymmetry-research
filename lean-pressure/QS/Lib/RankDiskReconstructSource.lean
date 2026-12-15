@@ -2,6 +2,7 @@ module
 
 public import QS.Lib.RankDiskReconstructPotential
 public import QS.Lib.RankDiskReconstructInduction
+public import QS.Lib.RankDiskReconstructComp
 import QS.Lib.RankDiskAxis
 import QS.Lib.RankDiskJet
 import QS.Lib.RankDiskChange
@@ -16,9 +17,10 @@ The jet calculus is completed by the jets of constants and coordinates (`jet_con
 
 The physical equation `a(H) q = 1 - Λ dH(z) z` (`normalized`) holds in the moving variables with
 `H, q, Λ` composed with the shear, since the shear is linear (`fderiv_shear`). Its jets through
-degree four, with `jetPoly_mul` and `jet_potential`, give `jet_normalized` from the single analytic
-input `jet_pairing`: the jets of `a(H)` through degree four are `1 + a'(0) H + a''(0)/2 H²`
-(`normalized_of_pairing`). -/
+degree four, with `jetPoly_mul` and `jet_potential`, give `jet_normalized` from `jet_pairing`: the
+jets of `a(H)` through degree four are `1 + a'(0) H + a''(0)/2 H²` (`normalized_of_pairing`). This
+is `jet_comp` for `f = a` (with `a(0) = 1` and `a'(0) = -2I - P`); `jet_comp` is the composition
+rule `jetPoly_comp` of `RankDiskReconstructComp` for `H ∘ unshear`. -/
 
 @[expose] public section
 
@@ -238,19 +240,55 @@ theorem eulerH_smooth (hd : IsStrengthDisk V B p d) (l : ℝ) :
 def compTaylor (D : Data) (c₀ c₁ c₂ : ℝ) : Poly :=
   scalar c₀ + scalar c₁ * D.potential + scalar (c₂ / 2) * D.potential ^ 2
 
-/-- **Open (the analytic input of the source links).** A function `f` smooth on `[0, δ)` composed
-with `H` in the moving variables has the jets of `f(0) + f'(0) H + f''(0)/2 H²` through degree four,
-with the one-sided derivatives at `0`. Needs: `H` maps the disk into `[0, δ)` (`H_range`), `H` and
-its first jets vanish at the center (`H_zero`, `critical`), the jets of `H ∘ unshear` are the
-potential (`jet_potential`, where `hdiag` enters) and the chain rule for the one-sided derivative
-(`f ∘ H` is smooth on the disk, `ContDiffOn.comp`); then by induction on the degree with `jet_du`,
-`jet_dv`, `jet_mul` the jets of `f ∘ H` are those of `Σₖ f⁽ᵏ⁾(0)/k! Hᵏ`, and `H³ = O(6)`. Used for
-the pairing (`jet_pairing`) and for the two slopes in the force equation. -/
+/-- **The analytic input of the source links.** A function `f` smooth on `[0, δ)` composed with
+`H` in the moving variables has the jets of `f(0) + f'(0) H + f''(0)/2 H²` through degree four, with
+the one-sided derivatives at `0`: `jetPoly_comp` (`RankDiskReconstructComp`) with `H_range`,
+`H_zero`, then `jet_potential` (where `hdiag` enters) and `H = O(2)`, so `H³ = O(6)`. Used for the
+pairing (`jet_pairing`) and for the two slopes in the force equation. -/
 theorem jet_comp (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 = 0) {f : ℝ → ℝ}
     (hf : ContDiffOn ℝ ∞ f (Set.Ico 0 d.δ)) :
     HighOrder 5 (jetPoly (fun x => f (d.H (d.unshear x))) 4 -
-      compTaylor d.data (f 0) (BoozerDisk.slope f 0) (iteratedDerivWithin 2 f (Set.Ici 0) 0)) :=
-  sorry
+      compTaylor d.data (f 0) (BoozerDisk.slope f 0) (iteratedDerivWithin 2 f (Set.Ici 0) 0)) := by
+  have hW := fun l => shearBase_isOpen (d := d) l
+  have h0 := zero_mem_shearBase hd
+  have hzero : ∀ l, (d.H ∘ d.unshear) (l, ((0 : ℝ), (0 : ℝ))) = 0 := fun l => by
+    have e : d.unshear (l, ((0 : ℝ), (0 : ℝ))) = 0 := by
+      simp [Disk.unshear]
+    simp only [Function.comp, e, hd.H_zero]
+  have hc : HighOrder 5 (jetPoly (fun x => f (d.H (d.unshear x))) 4 -
+      compSum f 4 (jetPoly (d.H ∘ d.unshear) 4)) :=
+    jetPoly_comp hW h0 (sheared_smooth hd.H_smooth) (fun l z hz => hd.H_range _ hz) hzero 4 f hf
+  simp only [compSum, Finset.sum_range_succ, Finset.sum_range_zero, coefK_zero, coefK_one,
+    coefK_two, pow_zero, pow_one, mul_one, zero_add] at hc
+  have hpot : HighOrder 5 (jetPoly (d.H ∘ d.unshear) 4 - d.data.potential) := by
+    have := ((jet_potential hd hdiag).of_le (by norm_num : 5 ≤ 6)).sub
+      (jetPoly_trunc (d.H ∘ d.unshear) (by norm_num : 4 ≤ 5))
+    convert this using 1
+    ring
+  have hP2 : HighOrder 2 (jetPoly (d.H ∘ d.unshear) 4) := by
+    have := (highOrder_potential d.data).add (hpot.of_le (by norm_num))
+    rwa [add_sub_cancel] at this
+  have h3 := (hP2.pow 3).of_le (by norm_num : 5 ≤ 3 * 2)
+  have h4 := (hP2.pow 4).of_le (by norm_num : 5 ≤ 4 * 2)
+  have hsq := highOrder_pow_sub hpot 2
+  have key : jetPoly (fun x => f (d.H (d.unshear x))) 4 -
+      compTaylor d.data (f 0) (BoozerDisk.slope f 0) (iteratedDerivWithin 2 f (Set.Ici 0) 0) =
+      (jetPoly (fun x => f (d.H (d.unshear x))) 4 -
+          (scalar (f 0) + scalar (BoozerDisk.slope f 0) * jetPoly (d.H ∘ d.unshear) 4 +
+            scalar (iteratedDerivWithin 2 f (Set.Ici 0) 0 / 2) *
+              jetPoly (d.H ∘ d.unshear) 4 ^ 2 +
+            scalar (coefK f 3) * jetPoly (d.H ∘ d.unshear) 4 ^ 3 +
+            scalar (coefK f 4) * jetPoly (d.H ∘ d.unshear) 4 ^ 4)) +
+        scalar (BoozerDisk.slope f 0) * (jetPoly (d.H ∘ d.unshear) 4 - d.data.potential) +
+        scalar (iteratedDerivWithin 2 f (Set.Ici 0) 0 / 2) *
+          (jetPoly (d.H ∘ d.unshear) 4 ^ 2 - d.data.potential ^ 2) +
+        scalar (coefK f 3) * jetPoly (d.H ∘ d.unshear) 4 ^ 3 +
+        scalar (coefK f 4) * jetPoly (d.H ∘ d.unshear) 4 ^ 4 := by
+    simp only [compTaylor]
+    ring
+  rw [key]
+  exact (((hc.add (hpot.mul_left _)).add (hsq.mul_left _)).add (h3.mul_left _)).add
+    (h4.mul_left _)
 
 /-- At the center the normalized pairing gives `q = 1`. -/
 theorem speed_center (hd : IsStrengthDisk V B p d) : d.q 0 = 1 := by

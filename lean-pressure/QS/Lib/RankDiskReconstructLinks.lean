@@ -17,21 +17,21 @@ The actual objects are the jet polynomials (`RankDiskReconstructJet`) of the spe
 `actualShape`). The physical equations of a strength disk give, on these jets,
 
 * `jet_normalized`, `jet_force`: the two source equations (`normalized`, `force`) through degrees
-  four and three. These two are proved (`RankDiskReconstructSource`, `RankDiskReconstructForce`)
-  from the single open analytic lemma `jet_comp` (the jets of `f ∘ H` for `f` smooth on `[0, δ)`
-  are those of `f(0) + f'(0) H + f''(0)/2 H²` through degree four);
+  four and three. These two are proved (`RankDiskReconstructSource`, `RankDiskReconstructForce`),
+  with the composition rule `jet_comp` (the jets of `f ∘ H` for `f` smooth on `[0, δ)` are those
+  of `f(0) + f'(0) H + f''(0)/2 H²` through degree four, `RankDiskReconstructComp`);
 * `jet_tangent`: `x E₁ + z E₂ = (ρ/F) E H` is flat (`covariant_x`, `covariant_y`, `bounds`);
 * `jet_norm`: `|B/F|² = 1/F` (`strength`);
 * `jet_area`: `det(Xₓ, X_z, B/F) = q/F` (`area`, `velocity`);
 * `jet_curl`: the curl `d(ρ/F) ∧ dH` is flat (`covariant_x`, `covariant_y`, `bounds`).
 
-The four shape links are open (named lemmas, below), and so is `jet_comp`. Everything else is
-proved: the degree-zero and degree-one data (`actualSpeed_zero`, `actualLambda_zero`, `actualShape_linear`, from M244's
+The four shape links are open (named lemmas, below). Everything else is proved: the degree-zero
+and degree-one data (`actualSpeed_zero`, `actualLambda_zero`, `actualShape_linear`, from M244's
 `RankDiskFrameLinear`), the identification of the free coefficient (`actualShape_free`, by the
-definition of `data.f`), and the induction (`RankDiskReconstructInduction`). So
-`reconstructed_of_links` proves `d.Reconstructed` from the six links, in both kernel orientations
-and without the branch hypothesis; `rows_of_links` proves the rows of degree `2..4` from the same
-links (`jet_curl` and `curl_step`). -/
+definition of `data.f`), the two source links, and the induction (`RankDiskReconstructInduction`).
+So `reconstructed_of_links` proves `d.Reconstructed` from the four shape links, in both kernel
+orientations and without the branch hypothesis; `rows_of_links` proves the rows of degree `2..4`
+from the same links (`jet_curl` and `curl_step`). -/
 
 @[expose] public section
 
@@ -56,16 +56,16 @@ variable {V : Set E3} {B : E3 → E3} {p : E3 → ℝ} {d : RankOne.Disk}
 /-! ### The open physical links -/
 
 /-- The normalized equation `a(H) q = 1 - Λ E H` on the jets through degree four
-(`RankDiskReconstructSource.normalized_of_pairing`), from the open analytic input `jet_pairing`
-(the one-sided expansion of `a` through `H`). -/
+(`RankDiskReconstructSource.normalized_of_pairing`), with `jet_pairing` (the one-sided expansion
+of `a` through `H`, by `jet_comp`). -/
 theorem jet_normalized (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 = 0) :
     HighOrder 5 (actualSpeed d - 1 + aTail d.data * actualSpeed d +
       actualLambda d * euler d.data.potential) :=
   normalized_of_pairing hd hdiag (jet_pairing hd hdiag)
 
 /-- The force equation `(2 + E) Λ = -p'(H)/F - q a'(H)` on the jets through degree three
-(`RankDiskReconstructForce.force_of_comp`), from the open analytic input `jet_comp` applied to the
-slopes `p'` and `a'`, and the jets of `1/(1+x)²` (`jetPoly_invStrength`). -/
+(`RankDiskReconstructForce.force_of_comp`), with `jet_comp` applied to the slopes `p'` and `a'`,
+and the jets of `1/(1+x)²` (`jetPoly_invStrength`). -/
 theorem jet_force (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 = 0) :
     HighOrder 4 (2 * actualLambda d + euler (actualLambda d) + Data.invF * pSlope d.data +
       actualSpeed d * aSlope d.data) :=

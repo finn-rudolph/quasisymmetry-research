@@ -4,7 +4,6 @@ public import QS.Lib.RankDiskReconstructSource
 import QS.Lib.RankDiskAxis
 import QS.Lib.RankDiskJet
 import QS.Lib.RankDiskChange
-import Mathlib.Analysis.Calculus.TangentCone.Real
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 
@@ -28,18 +27,6 @@ noncomputable section
 variable {V : Set E3} {B : E3 → E3} {p : E3 → ℝ} {d : RankOne.Disk}
 
 /-! ### One-sided slopes -/
-
-theorem slope_smooth {f : ℝ → ℝ} {δ : ℝ} (hf : ContDiffOn ℝ ∞ f (Set.Ico 0 δ)) :
-    ContDiffOn ℝ ∞ (BoozerDisk.slope f) (Set.Ico 0 δ) := by
-  have h := hf.derivWithin (uniqueDiffOn_Ico 0 δ) (m := ∞) (by simp)
-  refine h.congr fun t ht => ?_
-  show derivWithin f (Set.Ici 0) t = derivWithin f (Set.Ico 0 δ) t
-  rw [← Set.Ici_inter_Iio, derivWithin_inter (Iio_mem_nhds ht.2)]
-
-theorem slope_slope (f : ℝ → ℝ) :
-    BoozerDisk.slope (BoozerDisk.slope f) 0 = iteratedDerivWithin 2 f (Set.Ici 0) 0 := by
-  rw [iteratedDerivWithin_succ, iteratedDerivWithin_one]
-  rfl
 
 /-- The jets of a slope through `H` through degree three: `f'(0) + f''(0) H`. -/
 theorem jet_slope (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 = 0) {f : ℝ → ℝ}
