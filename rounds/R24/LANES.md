@@ -1,4 +1,4 @@
-Last updated 2026-12-15 08:16 by the orchestrator
+Last updated 2026-12-15 08:17 by the orchestrator
 
 # Round 24: lanes
 
@@ -73,7 +73,13 @@ X234 reserved for [Pressure disks before and after centering (18–19)](../../sw
 
 X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md), Astra xhigh, deferred while proof work takes priority.
 
-Next free IDs: M262 (Claude, on hold), X237 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X237 reserved for [Compact velocity identities at the isotropic boundary (27)](../../swarm/X237/BRIEF.md), Astra xhigh, after X213.
+
+X238 reserved for [Linear and quadratic ideal membership on the fixed section (27)](../../swarm/X238/BRIEF.md), Astra xhigh, after X213.
+
+X239 reserved for [The moving projective directions from ten jets (27)](../../swarm/X239/BRIEF.md), Astra xhigh, after X213.
+
+Next free IDs: M262 (Claude, on hold), X240 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.

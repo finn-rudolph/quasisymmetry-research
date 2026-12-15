@@ -600,6 +600,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X217 started 2026-12-15 08:14 EST. Astra xhigh, 14-15, 5 GB, 5 h, worktree. pressure elimination at a zero Hessian core. Prove the last open lemma for both 39 and 40.
 
+- X237–X239 ready for 27. See LANES and respect shared files.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
@@ -770,4 +772,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X237 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X240 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
