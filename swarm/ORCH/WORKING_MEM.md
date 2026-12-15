@@ -65,7 +65,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   on the split versus unsplit time and peak memory of the X209
   certificates and other generated pressure files. See swarm/X240/BRIEF.md.
   Include the generated transverse arguments, X226 and X227. Measurement
-  only. Follow the 64 GB and timing policy under Decisions of the user.
+  only. Follow the publication priorities under Decisions of the user.
   Defer X236 until complete-proof profiling. After the proof is complete,
   assess cleanup of generated arithmetic against those measurements.
   Keep the mathematical chain visible. Compare first-time verification
@@ -77,9 +77,15 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   Include this direction in every new pressure lane. See the standing
   policy and the M220 comparison in rounds/R24/formalization/benchmarks.md.
 
-- User, 15 Dec 08:05. Trust ordinary incremental builds for ongoing work.
-  Do not do a clean build locally. Do not invest significant time in cluster
-  workarounds or rush to finish today. No routine interim comparator jobs.
+- User, 15 Dec 13:16. Follow lean-pressure/README.md#proof-checks in
+  place of generic proof end checks. Writers use cached Lake builds of
+  affected modules and relevant tests, check affected axioms and report
+  named obligations. Fresh Astra xhigh review for new open lemmas, GAPs,
+  changed meaning or unfamiliar certificate methods. Reviewers check
+  targeted evidence. Run one incremental check.sh on the combined
+  revision before merging a batch. Trust cached dependencies unless
+  something anomalous suggests otherwise. No local clean build, no
+  costly workarounds for downtime, no interim comparator jobs.
   Use the cluster at the end for a full --paranoid comparison covering all
   44 proofs and 44 witnesses at the final revision, including the public
   pressure theorem against its frozen statement. Retain the six kernel
@@ -654,24 +660,28 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X241 started 2026-12-15 10:56 EST. Astra xhigh, 14-15, 5 GB, 5 h, worktree. logarithmic balances at curvature poles. Prove three end estimates of 25, including the fractional resonance.
 
-- X219 started 2026-12-15 11:14 EST. Astra xhigh, 6-7, 5 GB, 5 h, worktree. signed limits at zero curvature. Prove the two local zero-curvature comparisons of 21.
+- X219 paused at 3e8e1e5 at 13:00 after ~105 min. The ordinary
+  pressure audit passed. Eight closed identities open in four modules.
+  Cluster instructions in X219:swarm/X219/result.md for 7013569.
+  Supersedes aa250dd. Use an isolated pressure build, 64 GB, one Lean
+  thread, one calculation at a time. Include swarm/X219/cluster in the
+  archive. On return resume the writer with ~195 min in a free slot
+  to apply verified files and finish the two proofs, then referee.
 
 - X232 at 329d92b proved the mixed witness 14 at every pressure offset. No new open lemma or GAP. Combine with X226 and X233.
-
-- X219 requested cluster verification at aa250dd, 12:24. Deferred for
-  maintenance per user. Use X219:swarm/X219/NOTES.md, 64 GB, one Lean
-  thread, place the cluster copy of PlaceZeroSignedSlowH in a disposable
-  checkout. Three exact Boolean lemmas open locally after exit 137.
-  Agent notified. Check final notes for any consolidated build requests.
 
 - X241/third deferred, recorded REQ from 4af7564 and NOTE in JOBS.
   Use 98c73e7 and X241:swarm/X241/cluster/README.md after maintenance,
   two cores, 32 GiB, 1 h. Writer notified and working on independent
   estimates. At integration keep main JOBS including the identical REQ.
 
-- X233 started 2026-12-15 12:42 EST. Astra xhigh, 0-1, 5 GB, 5 h, worktree. both signs of the definite primitive. Prove the example for 17 using the varying pressure reflection.
+- X233 proved witness 17 for both signs at 294be5a. No new open lemma or GAP. Combine with X226, X232 and X249.
 
 - X249 started 2026-12-15 12:52 EST. Astra xhigh, 2-3, 5 GB, 5 h, worktree. reflected rank one examples and scaling. Check the rescaled controls of 16 and the negative signature.
+
+- X244 started 2026-12-15 13:01 EST. Astra xhigh, 6-7, 5 GB, 5 h, worktree. order two and slow variations on the clock curve. Prove two estimates for 25 under their precise mode assumptions.
+
+- X248 started 2026-12-15 13:11 EST. Astra xhigh, 0-1, 5 GB, 5 h, worktree. the radial disk and local travelling wave. Prove the geometric examples in witness 15.
 
 ## Round 23
 
@@ -813,12 +823,17 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   leave short applications in Proofs. Regenerate imports and register rows.
   Data must have no unfinished dependencies. Keep all frozen hashes intact.
 
-- User, 15 Dec 08:18–08:44. Assume one full verification per reader,
-  with cluster access. Do no memory engineering for workstation limits.
-  Preserve a clear proof and simple reproducible builds. About 64 GB peak
-  memory is a guideline for considering optimization on the cluster.
-  If a high peak looks difficult to reduce, tell the user promptly with
-  measurements and options before anyone invests hours.
+- User, 15 Dec 08:18–13:16. The public deliverable accompanies a short
+  paper and website. Assume one full verification per reader on an
+  academic cluster. A few hundred GB per job is acceptable. Local caps
+  are for scheduling only. No memory optimization threshold. Only
+  consider memory work if there is a real obstacle on the cluster.
+- Keep enough structure for a fresh agent to trace a mathematical claim
+  through the named lemmas and explain the details. Human readers have
+  the paper, 44 companions and dependency map. Avoid costly polishing
+  of individual tactic scripts. For each large calculation put a named
+  mathematical lemma in Proofs and link its inputs, identity and use to
+  the check in Data and the generator in gen/. See lean-pressure/README.md.
 - Repeated builds and comparator runs matter for future extensions.
   Take simple speedups that add no complexity. Any added complexity must
   be justified by a measured gain of sufficient size. Defer substantial

@@ -368,19 +368,17 @@ only faithful statements and rerun the package check before merging. The
 launch scripts never freeze or merge. The integration test
 `swarm/ORCH/test_pressure_lane.sh` uses fake CLIs in a disposable checkout.
 
-After the package check passes, test selected complete proofs in an idle,
-clean worktree. For instance, from the main checkout run
-`swarm/ORCH/pressure_replay.sh M195 ClosedFrenetCircle ClosedFrenetCircle_witness`.
-This builds the challenge from the frozen statement modules. It checks
-their definition hashes, imports the corresponding proofs in a separate
-module and requires all six replays with only the three standard axioms.
-The disposable modules, hashes, revision and log go to the named directory
-under `swarm/.state/`. Inspect the log on any failure. An interruption
-may leave the two modules under `QS/Tests/` in the worktree. Preserve them
-with that run's log. Only the named proofs are tested. The final comparator
-for the entire theorem is a separate step.
+For pressure proofs the user's [check workflow](../../lean-pressure/README.md#proof-checks)
+supersedes the generic end checks. Use it in every brief and resume message,
+including older worktrees. Keep [large calculations](../../lean-pressure/README.md#large-calculations)
+behind named lemmas. Trust standard cached builds unless there is evidence
+of a problem. For each batch, combine compatible changes in a private worktree.
+Run `swarm/sw lean-pressure ORCH check.sh` once on the combined revision
+before merging. Record the revision, changes in open dependencies and result.
+Keep comparator runs for the final revision on the cluster. The older
+`pressure_replay.sh` tests named proofs only.
 
-For a completed Opus proof lane requiring a referee under rules/ORCH.md,
+For a completed proof lane requiring a referee,
 keep the lane's slot, mark it REVIEWING and run from the main checkout
 `setsid nohup swarm/ORCH/pressure_proof_review.sh M196 </dev/null >swarm/.state/M196.review.launcher.log 2>&1 &`
 with the appropriate ID. The fresh Astra xhigh referee works on the
