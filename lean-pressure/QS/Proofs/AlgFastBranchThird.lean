@@ -1,6 +1,7 @@
 module
 
 public import QS.Proofs.AlgFastBranchFourth
+public import QS.Proofs.AlgFastBranchMSpecial
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
@@ -221,9 +222,52 @@ section Chart
 variable {d : PressureData} {J : Set ℝ} {s : ℝ} {h : Chart d J s}
   {u : Signed (polar h)} {χ : u.horizon →ₐ[ℂ] ℂ} {f : u.Regular}
 
-/-- Modulo x,c,ℓ the third row gives third = 12 W. Here we use
-only its differential consequence, avoiding auxiliary coordinates. -/
-theorem third_row (f : u.Regular) : Third f := sorry
+theorem axis_ideal {z : u.horizon}
+    (h : z ∈ Ideal.span ({u.x₀,u.c₀,u.ℓ} : Set u.horizon)) : u.OnAxis z := by
+  obtain ⟨a,r,hr,rfl⟩ := Ideal.mem_span_insert.mp h
+  obtain ⟨b,q,hq,rfl⟩ := Ideal.mem_span_insert.mp hr
+  obtain ⟨c,rfl⟩ := Ideal.mem_span_singleton'.mp hq
+  exact ⟨a,b,c,(add_assoc _ _ _).symm⟩
+
+theorem axis_pressure {A : Type} [CommRing A] [Algebra ℂ A] (f : u.Regular)
+    (π : u.horizon →ₐ[ℂ] A) (hx : π u.x₀ = 0) (hc : π u.c₀ = 0) (hl : π u.ℓ = 0)
+    (hs : ∀ z, π z = 0 → π (f.δ z) = 0) : π (3*(f.δ u.third-u.thirdRate*u.third)) = 0 := by
+  obtain ⟨D,E,g⟩ := section_rows f π hc hl
+  have e := map_remainder f π
+  rw [hx] at e g
+  have m : 4 * π f.remainder = 3 * π u.third := by
+    rw [e,g.axis]
+    simp only [third,radialFactor,radialError,spinFactor,spinError,quadFactor,quadError,
+      mAxis,sub_image,neg_image,map_mul,map_add,map_pow,map_ofNat]
+  have h₀ := scaled_pressure f π hc hl (by rw [hx,zero_mul]) hs u.third 4 3 (by
+    push_cast; exact m)
+  simpa only [thirdRate,map_mul,sub_image,map_ofNat,Nat.cast_ofNat,hx,sub_zero] using h₀
+
+theorem axis_stable {A : Type} [CommRing A] [Algebra ℂ A] (f : u.Regular)
+    (π : u.horizon →ₐ[ℂ] A) (hx : π u.x₀ = 0) (hc : π u.c₀ = 0) (hl : π u.ℓ = 0)
+    (a b c : u.horizon) : π (f.δ (a*u.x₀ + b*u.c₀ + c*u.ℓ)) = 0 := by
+  simp only [map_add,f.δ.leibniz,smul_eq_mul,f.dx,xRate,f.dc,f.dl,map_mul,sub_image,
+    map_pow,hx,hc,hl]
+  ring
+
+-- Compare the vanishing ideal and the kernel of its quotient in the signed chart.
+set_option maxHeartbeats 900000 in
+/-- The rate of the third row survives in the quotient by (x,c,ℓ).
+The quotient need not be reduced. -/
+theorem third_row (f : u.Regular) : Third f := by
+  let I := Ideal.span ({u.x₀,u.c₀,u.ℓ} : Set u.horizon)
+  let π := Ideal.Quotient.mkₐ (A := u.horizon) ℂ I
+  have hx : π u.x₀ = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (by simp))
+  have hc : π u.c₀ = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (by simp))
+  have hl : π u.ℓ = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (by simp))
+  have hs (z : u.horizon) (hz : π z = 0) : π (f.δ z) = 0 := by
+    obtain ⟨a,b,c,rfl⟩ := axis_ideal (u := u) (z := z) (Ideal.Quotient.eq_zero_iff_mem.mp hz)
+    exact axis_stable f π hx hc hl a b c
+  apply OnAxis.divide 3 (by decide)
+  apply axis_ideal
+  exact Ideal.Quotient.eq_zero_iff_mem.mp (by
+    push_cast
+    exact axis_pressure f π hx hc hl hs)
 
 /-- At the middle point the rate of the pressure polynomial is 6. -/
 theorem middle_row {e : Equilibrium f χ} {hs : OnSurface (polar h)}

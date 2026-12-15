@@ -1,6 +1,7 @@
 module
 
 public import QS.Proofs.AlgFastBranchTilt
+public import QS.Proofs.AlgFastBranchExtra
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
@@ -25,13 +26,6 @@ structure TiltCurve (u : Signed w) (P : Ideal u.horizon) : Prop where
   a : (4+u.x₀)*u.a₀+u.x₀ ∈ P
   b : u.b₀-(2+u.a₀) ∈ P
   s : (4+u.x₀)^2*(u.s₀+2*u.b₀)+4*u.x₀*(u.x₀+2) ∈ P
-
-structure ExtraCurve (u : Signed w) (P : Ideal u.horizon) : Prop where
-  x : u.x₀ ∈ P
-  y : u.y₀ ∈ P
-  a : (u.t₀+1)*u.a₀-2*(u.t₀-1) ∈ P
-  b : (u.t₀+1)*u.b₀-4 ∈ P
-  s : (u.t₀+1)^2*u.s₀+8*(3*u.t₀-1) ∈ P
 
 variable {d : PressureData} {J : Set ℝ} {s : ℝ} {h : Chart d J s}
   {u : Signed (polar h)} {χ : u.horizon →ₐ[ℂ] ℂ} {f : u.Regular}
@@ -70,7 +64,19 @@ theorem line_match (g : u.Star χ) (hx : p.slots.x = 0)
 /-- The differential of twice the W-free part of R on the
 section Y=0,t=1. -/
 theorem tilt_pressure (hy : p.φ u.y₀ = 0) (ht : p.φ u.t₀ = 1) :
-    p.φ (f.δ u.tiltRow) = p.φ (u.thirdRate-u.x₀)*p.φ u.tiltRow := sorry
+    p.φ (f.δ u.tiltRow) = p.φ (u.thirdRate-u.x₀)*p.φ u.tiltRow := by
+  have hc : p.φ u.c₀ = 0 := p.curve.c
+  have hl : p.φ u.ℓ = 0 := p.curve.ell
+  obtain ⟨D,E,g⟩ := section_rows f p.φ hc hl
+  have e := map_remainder f p.φ
+  rw [hy,ht] at e g
+  have m : 2 * p.φ f.remainder = 12 * p.φ u.tiltRow := by
+    rw [e,g.tilt]
+    simp only [tiltRow,tiltP,tiltQ,tiltT,tiltA,tiltB,tiltS,spin,mTilt,
+      sub_image,neg_image,map_mul,map_add,map_pow,map_ofNat,map_one]
+  have h₀ := scaled_pressure f p.φ hc hl (by rw [hy,mul_zero]) (fun z hz => p.curve.stable z hz)
+    u.tiltRow 2 12 (by push_cast; exact m)
+  exact sub_eq_zero.mp ((mul_eq_zero.mp h₀).resolve_left (pos (K := K) 12 (by decide)))
 
 theorem tilt_rows (hy : p.φ u.y₀ = 0) (ht : p.φ u.t₀ = 1) : p.TiltRows := by
   obtain ⟨d,i,j,k,l,ha,hs⟩ := restrictions f
@@ -124,10 +130,6 @@ end Path
 /-- The x=1 test on H1 in the tilt chart, X153 L. -/
 theorem TiltCurve.exclude {P : Ideal u.horizon} (t : u.TiltCurve P)
     (g : Section f.δ P) (hx : ∀ z, u.x₀-algebraMap ℂ _ z ∉ P) : False := sorry
-
-/-- The rank-six test at t=2 in X153 P_extra. -/
-theorem ExtraCurve.exclude {P : Ideal u.horizon} (t : u.ExtraCurve P)
-    (g : Section f.δ P) (ht : ∀ z, u.t₀-algebraMap ℂ _ z ∉ P) : False := sorry
 
 end
 
