@@ -621,7 +621,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - X231 proved witness 12 at 3c45022. No new open lemma or GAP. Reuse the vertical and radial controls in witnesses 13, 15 and 16.
   Incremental check 1c3ec25 passed in 1,916 s, merged 7212946.
 
-- X222 started 2026-12-15 08:34 EST. Astra xhigh, 2-3, 5 GB, 5 h, worktree. signed limits on the pressure conic. Prove the signed asymptotic limits for 20.
+- X222 at 7e870f1 proved signed_limits in 20. No new open lemma or GAP. Combine with X215 and X217.
 
 - X227 started 2026-12-15 08:35 EST. Astra xhigh, 8-11, 5 GB, 5 h, worktree. end behavior for a moving transverse kernel. Prove the five end tests of 13 while X226 handles algebraicity.
 
