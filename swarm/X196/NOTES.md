@@ -1,4 +1,4 @@
-STATUS 21:52 | now: testing the reduction, disk pressure | since last: compiled explicit fit, selector and contact bounds, drafted sheet propagation | next: finish compilation and audit
+STATUS 22:21 | now: transverse shear and current derivatives | since last: audit passed with 6 local holes, then proved O3 and built 39 with 5 local holes | next: R8 in moving frame
 Worktree X196. Only lean-pressure/QS/Proofs/CoreZero*.lean and ZeroHessianRotation.lean.
 See BRIEF.md. Workstation deadline 02:00 EST. No source GAP seen.
 CoreZeroShell.near_of_shell uses 33 under positive pairing, order zero, and
@@ -52,3 +52,22 @@ module, 6 concurrent Lean processes systemwide with >100k major faults
 each, 900 s wrapper timeout after 5 modules). No X196 OOM. Checking
 several files together with lake lean scratch/X196.lean in a single job
 with LEAN_NUM_THREADS=1, SW_TIMEOUT=2700. Full check.sh still to run.
+
+22:21. e860065 passed the full pressure audit. Upstream dependencies
+33 NonzeroJoin.carleman_unique_continuation and 32 ResonantBand.jet_energy,
+jet_moment. The propagation argument above all compiles.
+47ede91 subsequently closed fit_recovery (build 39 passed). New proof
+of O3 in CoreZero{Kernel,KernelDomain,Coords,IntegralRow,KernelRow,
+KernelBound,Recovery}. Fix fit at z and evaluate on X(t)=Φ(Pt,x) for
+P=2π. Let a=B·R/A, U=aK−R, L=rotate(0,e,Pt,K(x)), G=∫₀ᵗ L·K(X).
+G(1) positive near the core by exact rotation there. Then
+Q=L·(X−o)/P+(a(X)−1)G has derivative L·U+P div(U) G and increment
+(a(x)−1)G(1), by div U=K a. Integrate the derivative of
+(t−1)U_i(X)−K_i(x)Q/G(1) and differentiate in x. This gives the
+fitted recovery estimates without choosing a longitude.
+Work on differentiated_traces next via moving fields N,L and u=NΨ,
+v=LΨ. Put h=K·T. Modulo smooth multiples of dΨ, frozen rotation
+errors and current defect, h Re α = −2Nv = −2Lu, h Im α = Nu−Lv,
+A J = Nu+Lv. Commuting N,L yields directly the two trace combinations
+in CoreZeroContact with multiplier i|B|. Need the error through one
+L derivative. Then four remaining large inputs of CoreZeroOpen.
