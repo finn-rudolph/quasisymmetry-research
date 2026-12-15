@@ -21,12 +21,6 @@ theorem finite_data :
     FiniteData d.profiles.n (d.coord s 0) (d.germX s) (d.coord s 2) (d.coord s 3) :=
   ⟨a.finite, a.zero⟩
 
-/-- Fast expansion of X151 I through (I1), with one common spin limit. -/
-theorem fast_lift (hf : All (d.coord s 0) fun v =>
-    Fst d.profiles v (d.coord s 0) (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3)) :
-    ∃ t, All (d.coord s 0) fun v => Fast.Lift v d.profiles.n t
-      (d.coord s 0) (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3) := sorry
-
 theorem no_fast (hf : All (d.coord s 0) fun v =>
     Fst d.profiles v (d.coord s 0) (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3)) : False := by
   obtain ⟨_, ht⟩ := a.fast_lift hf

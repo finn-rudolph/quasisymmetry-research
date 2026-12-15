@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.ParticularPlaceBound
+public import QS.Proofs.ParticularPlaceFast
 
 /-! Local obligations at poles of k. -/
 
@@ -16,17 +16,6 @@ variable {d : PressureData} {U : Set ℝ} {s : ℝ} (a : Orbit d U s)
 include a
 
 open Pole
-
-/-- X151 H fast branch, with the d and cubic shifts of I. -/
-theorem speed_pole (hv : IsPlace v) (hk : 1 < v (d.coord s 0))
-    (hx : v (d.germX s) ≤ 1) (hl : 1 < v (d.coord s 2 - d.germX s)) :
-    Fst d.profiles v (d.coord s 0) (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3) := sorry
-
-/-- The remaining bounded-tilt divergent spins of X151 H, J. -/
-theorem spin_pole (hv : IsPlace v) (hk : 1 < v (d.coord s 0))
-    (hx : v (d.germX s) ≤ 1) (hl : v (d.coord s 2 - d.germX s) ≤ 1)
-    (hy : 1 < v (d.coord s 3)) :
-    ∃ r g, Sp d.profiles v (d.coord s 0) (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3) r g := sorry
 
 /-- Divergent tilt in X151 E, H, I and the local exclusion of simultaneous
 linear tilt and spin in X151 K. -/
