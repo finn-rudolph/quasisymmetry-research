@@ -147,5 +147,12 @@ SW_TIMEOUT=2400 SW_MEM_GB=5 LEAN_NUM_THREADS=1 swarm/sw lean-pressure X223 lake 
 SW_TIMEOUT=4200 SW_MEM_GB=5 LEAN_NUM_THREADS=1 swarm/sw lean-pressure X223 check.sh
 ```
 
-The full audit passed on `5c4369e` before adding `Vertical` and
-refining `Vertical.fixed`. The repeat on `d038eb2` is in progress.
+The full pressure audit on `d038eb2` returned **PASS** with exit 0
+at 11:01 EST. It covered 2,328 project files and 71,567 declarations.
+The register check covered 136 frozen entries. The forbidden-construct
+scan reported zero hits. The audit allows `sorryAx` in the proof and
+library trees. Its dependency list for `QS.ParticularAlgebraicity.proof`
+contains exactly the 17 lemmas above under `QS.ParticularAlg.Fast.Branch`,
+plus the three existing targets `signed_limits`, `fast_early` and
+`fast_pair` outside this assignment. All changes since `d038eb2` are
+in the lane notes and report.
