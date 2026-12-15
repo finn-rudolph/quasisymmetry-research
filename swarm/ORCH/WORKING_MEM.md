@@ -125,6 +125,9 @@ Read in separate calls so no file is truncated.
 - X240 submitted 14:45. Lowercase half 33142747 (X225 actual and direct
   checks), Bound 33142749, Full 33142751, Half 33142753 (31 ranges).
   Driver 027ce04. Keep main JOBS. Give stripped stdout to X240.
+  00578b6 driver at 14:53, columns 33143664, algebra 33143668,
+  slices 33143670. X240 requests early 33142747 output to assess
+  whether to try its direct checks on longer runs.
 - X240 launched after maintenance, Astra xhigh,
   on the split versus unsplit time and peak memory of the X209
   certificates and other generated pressure files. See swarm/X240/BRIEF.md.

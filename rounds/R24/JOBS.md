@@ -254,3 +254,6 @@ report).
 | 12-15 14:53 | X240/columns | REQ | - | Driver 00578b6. Direct vs existing 14 products through Rep. 8 cores 128 GiB 4h. Same archive recipe as 027ce04. (swarm/X240/cluster/README.md) |
 | 12-15 14:53 | X240/algebra | REQ | - | Driver 00578b6. Direct vs existing X190, X201, X204, X226 graded reductions. 8 cores 128 GiB 4h. Same driver archive as columns. (swarm/X240/cluster/README.md) |
 | 12-15 14:53 | X240/slices | REQ | - | Driver 00578b6. X227 main Trim for 31 multiweight Slice calculations. 8 cores 160 GiB 4h. Uses ORCH-X227-be732a7 tar plus columns driver. (swarm/X240/cluster/README.md) |
+| 12-15 14:53 | X240/columns | SUB | 33143664 | Driver 00578b6, private pressure comparison, 8 cores and 128 GiB, 4 h on mit_preemptable. |
+| 12-15 14:53 | X240/algebra | SUB | 33143668 | Driver 00578b6, private pressure comparison, 8 cores and 128 GiB, 4 h on mit_preemptable. |
+| 12-15 14:53 | X240/slices | SUB | 33143670 | Driver 00578b6, private pressure comparison, 8 cores and 160 GiB, 4 h on mit_preemptable. |
