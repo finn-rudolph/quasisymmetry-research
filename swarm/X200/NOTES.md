@@ -1,4 +1,4 @@
-STATUS 01:47 | now: linear tilt ratios and final integration | since last: proved growth at zero and exact linear exponent at infinity modulo N | next: check linear coefficients, complete P1 and audit
+STATUS 02:18 | now: finished, check passed | since last: linear list, P1, affine reality and L1 constraints verified | next: see result.md for 13 named lemmas, first n_projection
 
 Worktree X200, pressure project only, companion 21. The witness, vacuum
 package and frozen files are outside the assignment. No gap seen in
@@ -111,3 +111,21 @@ has positive coefficients. Linear* and Half* under test. No GAP.
 Received ORCH's slot note and am using flock on pressure-slot-3.lock
 for each build and check. Pressure has fallen but each large kernel
 comparison can still take 1–3 minutes.
+
+Final Lean commit 8f84157. Full pressure check PASS, including the axiom
+audit, 02:17 EST. No GAP. The list of 13 open lemmas in result.md was
+compared against the audit output. No changes to the frozen theorem,
+witness, other companions or vacuum project.
+
+ef124b3 gives the pole list through the leading linear tilt tests from
+the N projection. ThreeRows supplies all three d,H,W comparisons at
+half speed. 1373497, e379d27 give the L1 constraints and the b = 2
+curve. In the L1 branch, bf = (b − 5)f = 0 by norm and Riccati, then
+e²c = n² at a curvature zero. Reality is applied to affine constants
+and the Taylor series at the center to get y = 5/583. The exact
+normalization of e and the open eliminations are in result.md.
+
+The shared-slot wrapper worked. The full check queued before running
+and completed within the deadline. Two style warnings on one line
+of SpeedValue are noted in the report. Everything is on branch X200
+in this worktree.
