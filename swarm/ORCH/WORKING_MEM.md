@@ -92,8 +92,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–11, 17–18, 31–33, 36–38 and 42. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 18,521 declarations on e24390a. Six-kernel checks
+- Proved 01–11, 17–19, 31–33, 36–38 and 42. Witnesses 01–11, 31–38, 39 (two), 40, 41 (two) and 43 proved.
+  Ordinary check PASS, 19,829 declarations on d3be304. Six-kernel checks
   passed 01–11, 17–18, 31–33, 36–38, 42 and all twenty-five proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
@@ -460,8 +460,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X198 proved both clauses of 19 at f8b4d61. No open lemma or GAP.
   Joint build X197 72f8e41, X202 8471941, X208 0a273bb, X198 d3be304
-  in 33130078 after a mode failure before Lean in 33129366. The script
-  is executable again. Then replay PressureRows.
+  passed 33130078 after a mode failure before Lean in 33129366. Merged
+  40f47f9. Replay PressureRows. X203 and X206 ready.
 
 - X206–208 briefs ready for both mode estimates in 34 and the two conics in 22.
   Serialize X197, X206 and X207 because of their shared imports.
@@ -474,7 +474,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   and gather the outstanding six-kernel replays when capacity returns.
 
 - X202 proved the nine physical rows of 12 in both gauges at 602bd77.
-  No new lemma left open or GAP. Integrate with 19 before starting X203.
+  No new lemma left open or GAP. Integrated with 19. Only exists_gauged_disk remains.
 
 - X209 started 2026-12-14 22:19 EST. Astra xhigh, 4-5, 4 GB, 5 h, worktree. quartic transport and rigidity at P6. Prove 23 allowing both phases and both fourth degree modes.
 
