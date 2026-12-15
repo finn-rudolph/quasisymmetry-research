@@ -135,20 +135,22 @@ theorem finite_ord (ha : ¬u.present 1 1) : u.FiniteOrd := by
   · exact Or.inl ⟨he.symm,u.finite_unit ha v hv he.symm⟩
   exact Or.inr (u.finite_zero ha v hv he)
 
-/-- M part 1, including the exceptional shift 33/16. -/
+/-- M part 1, including the exceptional shift 33/16 and the bound on Kp for P. -/
 theorem first_zero (ha : u.present 1 1) (v : Place) (hv : v.o u.z = 0) (hk : 0 < v.o u.k) :
-    u.A ∈ v.reg ∧ u.G ∈ v.reg ∧ (u.F ∈ v.reg ∨ u.IrregularAt v) := sorry
+    u.K*u.p ∈ v.reg ∧ u.A ∈ v.reg ∧ u.G ∈ v.reg ∧ (u.F ∈ v.reg ∨ u.IrregularAt v) := sorry
 
-/-- M part 2, including the exceptional shift 3. -/
+/-- M part 2, including the exceptional shift 3 and regularity of p,Y in P. -/
 theorem first_unit (ha : u.present 1 1) (v : Place) (hv : v.o u.z = 0) (hk : v.o u.k = 0) :
-    u.G ∈ v.reg ∧ (u.F ∈ v.reg ∨ u.IrregularAt v) := sorry
+    (u.d₀ = 26/3 → u.p ∈ v.reg ∧ u.Y ∈ v.reg) ∧
+      u.G ∈ v.reg ∧ (u.F ∈ v.reg ∨ u.IrregularAt v) := sorry
 
 theorem finite_bounds : u.FiniteBounds := by
   by_cases ha : u.present 1 1
   swap
   · exact (u.finite_ord ha).bounds
   intro v hv hk
-  exact hk.eq_or_lt.elim (fun h => u.first_unit ha v hv h.symm) (fun h => (u.first_zero ha v hv h).2)
+  exact hk.eq_or_lt.elim (fun h => (u.first_unit ha v hv h.symm).2)
+    (fun h => (u.first_zero ha v hv h).2.2)
 
 /-- J §1, including the three linear rows before the mixed test. -/
 theorem ordinary_table (ha : ¬ u.present 1 1) (hb : u.B = 0) (hc : u.C₂₁ = 0)

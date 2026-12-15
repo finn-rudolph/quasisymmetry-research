@@ -3,11 +3,14 @@ module
 public import QS.Proofs.ClockCurveExclusionMixed
 public import QS.Lib.ClockCurveExclusionLaurentA
 public import QS.Lib.ClockCurveExclusionSecondHalf
+public import QS.Lib.ClockCurveExclusionTwoLines
+public import QS.Lib.ClockCurveExclusionRamification
+public import QS.Lib.ClockCurveExclusionRates
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 
 /-! X152 P and Q. Isolate the two exceptional profiles and the
-two places where the source uses separability of the function field. -/
+quadratic radical in P. Only Q still calls for a rationality test. -/
 
 public section
 
@@ -45,21 +48,70 @@ theorem Full.two_values (h : u.Full) (ha : u.present 1 1)
   apply mul_eq_zero.mp
   linear_combination (hb v r L hc - hb _ _ _ h₀)/62
 
-/-- P, uniqueness of a lift once L is fixed, and the branch-point test
-for a double cover. The last hypothesis is the scaled identity (5). -/
+/-- M and P. At a zero of K, compare the exact order of DK with
+the lower bound on D(A²+1). This avoids differentiating the shift. -/
+theorem free_rates (ha : u.present 1 1) (hd : u.d₀ = 26/3) (ho : u.Clean) :
+    Ordinary u.z (LaurentSeries.derivative ℂ u.A) ∧
+      Ordinary u.z (LaurentSeries.derivative ℂ u.K) := by
+  have hk (p : Place) (hp : p.o u.z = 0) : 0 ≤ p.o u.k := by
+    have ht := (p.mem.mp (ho.1 p hp)).resolve_left u.nK
+    rw [K,p.law.pow u.nk] at ht
+    exact nonneg_of_mul_nonneg_right ht (by norm_num)
+  have hK : Ordinary u.z (LaurentSeries.derivative ℂ u.K) := by
+    intro p hp
+    have hh : u.K*u.p ∈ p.reg := by
+      rcases (hk p hp).eq_or_lt with he | he
+      · exact p.reg.mul_mem (ho.1 p hp) ((u.first_unit ha p hp he.symm).1 hd).1
+      exact (u.first_zero ha p hp he).1
+    rw [u.speed_form,mul_assoc 2 u.K u.p]
+    exact p.reg.sub_mem (p.reg.mul_mem (ofNat_mem _ 2) hh)
+      (p.reg.mul_mem (p.reg.mul_mem (ofNat_mem _ 2) (p.const _)) (ho.A_ord p hp))
+  refine ⟨?_,hK⟩
+  intro p hp
+  rcases (hk p hp).eq_or_lt with he | he
+  · obtain ⟨hx,hy⟩ := (u.first_unit ha p hp he.symm).1 hd
+    exact unit_angle ho hp hx hy
+  exact zero_angle ho hp he (hK p hp)
+
+open TwoLines in
 theorem Full.no_double (h : u.Full) (ha : u.present 1 1) (hg : u.g = -1)
     (hn : ¬ u.present 2 2) (ho : u.Clean)
     (ht : ∃ L₀ L₁ : ℂ, ∀ (v : EndPlace u) (r L : ℂ), FullAt v r L →
-      L = L₀ ∨ L = L₁) (hc : ∃ a : ℂ, u.freeSum = c a ∧ conj a = a) :
-    ∀ (v w : EndPlace u) (r L r' L' : ℂ), FullAt v r L → FullAt w r' L' → L = L' := sorry
+      L = L₀ ∨ L = L₁) :
+    ∀ (v w : EndPlace u) (r L r' L' : ℂ), FullAt v r L → FullAt w r' L' → L = L' := by
+  intro v w r L s M hv hw
+  by_contra hne
+  have hi : NoFraction u.g := by rw [hg]; exact free_indicial
+  obtain ⟨L₀,L₁,ht⟩ := ht
+  have tall (p : EndPlace u) :
+      err u r L * u.z ∈ p.reg ∨ err u s M * u.z ∈ p.reg := by
+    obtain ⟨a,b,hp⟩ := h p
+    have he : b = L ∨ b = M := by
+      rcases ht v r L hv with he | he <;> rcases ht w s M hw with hf | hf <;>
+        rcases ht p a b hp with hx | hx <;> first
+        | exact Or.inl (hx.trans he.symm)
+        | exact Or.inr (hx.trans hf.symm)
+        | exact (hne (he.trans hf.symm)).elim
+    rcases he with rfl | rfl
+    · rw [hp.toCoeff.first_common hv.toCoeff ha rfl] at hp
+      exact Or.inl (estimate hp (hp.integral hi))
+    · rw [hp.toCoeff.first_common hw.toCoeff ha rfl] at hp
+      exact Or.inr (estimate hp (hp.integral hi))
+  have h₁ := estimate hv (hv.integral hi)
+  have h₂ := estimate hw (hw.integral hi)
+  have h₃ := distinct ho h hv hw hg (hv.toCoeff.exceptional hg hn).2.2.1 hne h₁ h₂ tall
+  obtain ⟨H,hH⟩ := TwoLines.constant ho h tall
+  obtain ⟨A,B,C,e,d,R,hc,hd,he,hp⟩ := radical (v := v) (w := w) h₃ h₁ h₂ hH
+  obtain ⟨hA,hK⟩ := free_rates ha (hv.toCoeff.exceptional hg hn).2.2.2 ho
+  exact Ramification.branch ho hA hK hc hd he hp
 
 theorem Full.shared (h : u.Full) (ha : u.present 1 1 ∨ u.present 2 2) :
     ∃ r L, u.Common r L := by
   apply h.common ha
   intro hg hn
-  obtain ⟨ho,hc⟩ := h.clean_free hg hn
+  obtain ⟨ho,_⟩ := h.clean_free hg hn
   have hp := ha.resolve_right hn
-  exact h.no_double hp hg hn ho (h.two_values hp hg hn) hc
+  exact h.no_double hp hg hn ho (h.two_values hp hg hn)
 
 variable {v : Place}
 
@@ -133,12 +185,12 @@ theorem Common.clean (h : u.Common r L) : u.Clean := by
       intro v hv
       rcases (hk v hv).eq_or_lt with hu | hu
       · apply reg_A (hk.K_ord v hv)
-        rcases (u.first_unit he.1 v hv hu.symm).2 with hr | hr
+        rcases (u.first_unit he.1 v hv hu.symm).2.2 with hr | hr
         · exact hr
         rcases hr.2.2 with ⟨h₁,_⟩ | ⟨_,h₁,_⟩
         · exact (ne_of_lt h₁ hu).elim
         · norm_num [hd] at h₁
-      · exact (u.first_zero he.1 v hv hu).1
+      · exact (u.first_zero he.1 v hv hu).2.1
     exact h.multiple hw he ho hm (h.laurentA hA hi) hd
   · exact h.residue hw he ho hm (h.rational_A hd hw he ho hm) hd
 
