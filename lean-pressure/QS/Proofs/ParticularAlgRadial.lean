@@ -4,6 +4,8 @@ public import QS.Proofs.ParticularAlgChart
 public import QS.Lib.ParticularAlgFiber
 public import QS.Lib.ParticularAlgJoint
 public import QS.Lib.ParticularAlgBoundary
+public import QS.Proofs.ParticularAlgNorm
+public import QS.Lib.ParticularAlgSample
 import Mathlib.Tactic.Ring
 
 /-! Proposition G and the signed endpoints in X158 §2.
@@ -82,17 +84,41 @@ theorem Conic.forced (w : Conic d s) {H : Germ} (hh : RealConst H)
 def AtPole (d : PressureData) (s : ℝ) (v : ValuationSubring Germ) :=
   FiberPole (taylorAt d.k s) (taylorAt d.x s) (taylorAt d.pD s) v
 
-/-- X153, prescribed norm through (5), with the changed multipliers
-of X158 §2. In the independent case use the bounded free tilt in
-the p-chart to get I²=H, b11=0, d ∈ {0,1/4,1/2} by (6), then
-specialize (2) to the place |p|=|X|³ for the indicated Contact. -/
+/-- The transported endpoint tests in X158 §2, through the table
+in X153 G at k=∞. We only need g→−1/4 and the sign of −w there,
+together with (1) after clearing its denominator. -/
+theorem signed_limits (h : Chart d J s) (hv : PoleBound (residual d s))
+    (w : Conic d s) : Signed.limit d s := sorry
+
+/-- Restrict Q₂, C and M to the isotropic direction where X/p=0.
+In the independent case take the bounded free X test first to force
+I²=H, b₁₁=0. Then X²/p=0 at this place and (2) gives the same
+specialization. No recurrence at k=0 is required. -/
+theorem signed_section (h : Chart d J s) (hv : PoleBound (residual d s))
+    {H : Germ} (w : ForcedAt d s H) {v : ValuationSubring Germ}
+    (hp : AtPole d s v) (hl : 1 < v.valuation (taylorAt d.pD s)) :
+    ∃ j, Sign j ∧ Near v.valuation (taylorAt d.x s*(taylorAt d.pD s)⁻¹) 0 ∧
+      Near v.valuation (taylorAt d.Yc s*(taylorAt d.pD s)⁻¹) (-j) ∧
+      ∃ (F : Type) (_ : Field F) (_ : CharZero F),
+        Nonempty (Signed.Sheet v (taylorAt d.k s) (taylorAt d.pD s) (taylorAt d.Yc s) j F) := sorry
+
 theorem signed_endpoint (h : Chart d J s) (hv : PoleBound (residual d s))
     (w : Conic d s) {v : ValuationSubring Germ} (hp : AtPole d s v) :
     ∃ H : Germ, RealConst H ∧ H ≠ 0 ∧
       taylorAt d.Gc s = H - (taylorAt d.k s)^2/4 ∧
       (1 < v.valuation (taylorAt d.pD s) →
         ∃ j e, Joint.Contact v (taylorAt d.k s) (taylorAt d.x s) (taylorAt d.pD s)
-          (taylorAt d.Yc s) j e) := sorry
+          (taylorAt d.Yc s) j e) := by
+  have hg := Prescribed.hG w
+  rw [Tilt.norm, ← taylor_Gc h.regular h.center] at hg
+  have hh := Signed.norm_forced h (Prescribed.hk w).ne_zero (Prescribed.hs w) hg
+    (signed_limits h hv w)
+  have he : taylorAt d.Gc s = Signed.offset d s - (taylorAt d.k s)^2/4 := by
+    rw [Signed.offset,add_sub_cancel_right]
+  refine ⟨_,hh,Signed.offset_ne h,he,?_⟩
+  intro hl
+  obtain ⟨j,hs,hx,ht,F,_,_,⟨q⟩⟩ := signed_section h hv (w.forced hh he h) hp hl
+  exact ⟨j,q.contact hp.toPole hs hl hx ht (Prescribed.hG w) (Prescribed.hg w)⟩
 
 /-- The H2 boundary calculation in X153 G at a tilt pole with
 finite components, up to constancy of the polar coordinate. -/

@@ -25,6 +25,7 @@ variable {Γ : Type*} [LinearOrderedCommGroupWithZero Γ]
   {x y : Germ} {a b : ℂ}
 
 inductive Evanescent (D : Derivation ℂ Germ Germ) (v : Valuation Germ Γ) : Germ → Prop
+  | stable {x : Germ} (hx : ∀ n : ℕ, v (D^[n] x) < 1) : Evanescent D v x
   | eigen {x : Germ} (hx : v x < 1) (r : ℂ) (he : D x = algebraMap ℂ Germ r * x) : Evanescent D v x
   | add {x y : Germ} : Evanescent D v x → Evanescent D v y → Evanescent D v (x + y)
   | mul {x y : Germ} : Evanescent D v x → Evanescent D v y → Evanescent D v (x * y)
@@ -35,6 +36,7 @@ namespace Evanescent
 theorem small (hx : Evanescent D v x) (hv : ∀ c : ℂ, v (algebraMap ℂ Germ c) ≤ 1) :
     v x < 1 := by
   induction hx with
+  | stable h => exact h 0
   | eigen h => exact h
   | add _ _ h g => exact v.map_add_lt h g
   | mul _ _ h g =>
@@ -46,6 +48,7 @@ theorem small (hx : Evanescent D v x) (hv : ∀ c : ℂ, v (algebraMap ℂ Germ 
 
 theorem deriv (hx : Evanescent D v x) : Evanescent D v (D x) := by
   induction hx with
+  | stable h => exact .stable fun n => h (n+1)
   | eigen h r he =>
     rw [he]
     exact .scale r (.eigen h r he)
