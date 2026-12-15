@@ -6,6 +6,7 @@ src=$PWD
 temp=$(mktemp -d "$PWD/swarm/.state/pressure-test.XXXXXXXX")
 trap 'rm -rf -- "$temp"' EXIT
 export HOME=$temp PATH=$temp/bin:/usr/bin:/bin
+unset PRESSURE_ALLOW_CLAUDE
 mkdir -p "$temp"/{bin,checkout}
 cd "$temp/checkout"
 mkdir -p rounds/R24 swarm/{.state,ORCH,X1,M2} lean-pressure/.lake/packages lean
@@ -22,15 +23,15 @@ ln -s ../../runtime/bin/python "$p/venv/bin/python"
 ln -s "$HOME/site-lib" "$p/venv/lib"
 echo sample > "$HOME/site-lib/probe"
 echo "home = $PWD/$p/runtime/bin" > "$p/venv/pyvenv.cfg"
-cp "$src"/swarm/ORCH/{pressure_lane,pressure_review,check_lane_slot}.sh swarm/ORCH/
+cp "$src"/swarm/ORCH/{pressure_lane,pressure_review,pressure_proof_review,check_lane_slot}.sh swarm/ORCH/
 cp "$src/swarm/sw" swarm/sw
 cp "$src/lean/"{check.py,check.sh} lean/
 ln -s ../lean/check.py lean-pressure/check.py
 ln -s ../lean/check.sh lean-pressure/check.sh
 cp "$src/lean-pressure/lakefile.toml" lean-pressure/
 echo R24 >rounds/CURRENT
-echo test >swarm/X1/BRIEF.md
-echo test >swarm/M2/BRIEF.md
+echo "# Lean statement lane X1 · test" >swarm/X1/BRIEF.md
+echo "# Lean proof lane M2 · test" >swarm/M2/BRIEF.md
 cat >rounds/R24/LANES.md <<'EOF'
 | ID | Problem | Setup | Started | State |
 | X1 | test | worktree, Astra xhigh, 0-3, 2 GB | today, 4 h | RUNNING. |
@@ -41,6 +42,15 @@ cat >swarm/ORCH/codex_lane.sh <<'EOF'
 set -eu
 test "$CODEX_EFFORT" = xhigh
 test "$CODEX_MODEL" = gpt-6.3-astra
+if [[ $1 == X3 ]]; then
+  test "$CODEX_RULES" = rules/lean/PROOF_LANE.md
+  test -x "$CODEX_WORKTREE/lean-pressure/.lake/toolchain/bin/lake"
+  echo "turn 1: new session rules $CODEX_RULES" >swarm/.state/codex_X3.log
+  echo complete >"$CODEX_WORKTREE/swarm/X3/result.md"
+  echo 'launcher exits after 1 turns' >>swarm/.state/codex_X3.log
+  exit 0
+fi
+test "$CODEX_RULES" = rules/lean/STATEMENT_LANE.md
 echo writer >swarm/.state/codex_X1.log
 cd "$CODEX_WORKTREE"
 mkdir -p lean-pressure/QS/Statements
@@ -66,6 +76,14 @@ grep -Fxq "home = $p/runtime/bin" "$p/venv/pyvenv.cfg"
   HOME="$CLAUDE_WORKTREE" SW_CORES=4-7 swarm/sw lean-pressure M2 lake --version
 )
 echo proof >swarm/.state/claude_M2.log
+EOF
+cat >"$temp/bin/codex" <<'EOF'
+#!/usr/bin/env bash
+set -eu
+[[ $* == *"--model gpt-6.3-astra"* && $* == *'model_reasoning_effort="xhigh"'* ]]
+[[ $* == *'proof referee of X3'* ]]
+echo reviewed >swarm/X3/REVIEW.md
+echo '{"type":"turn.completed"}'
 EOF
 cat >"$temp/bin/claude" <<'EOF'
 #!/usr/bin/env bash
@@ -112,7 +130,7 @@ if swarm/ORCH/pressure_lane.sh X1 >/dev/null 2>&1; then echo 'missed core collis
 sed -i 's/Opus xhigh, 0-3/Opus xhigh, 4-7/' rounds/R24/LANES.md
 git commit -qm setup -- rounds/R24/LANES.md
 printf '4-7\n' >swarm/.state/M2.cores
-swarm/ORCH/pressure_lane.sh X1
+PRESSURE_ALLOW_CLAUDE=1 swarm/ORCH/pressure_lane.sh X1
 for i in {1..15}; do
   if grep -qs 'launcher exits' swarm/.state/claude_referee_X1.log; then break; fi
   sleep 1
@@ -120,6 +138,23 @@ done
 cat swarm/.state/X1.launcher.log swarm/.state/claude_referee_X1.log
 grep -q 'review ready at' swarm/.state/claude_referee_X1.log
 swarm/sw status --tsv | grep 'worktree.*X1/NOTES.md'
-swarm/ORCH/pressure_lane.sh M2
+if swarm/ORCH/pressure_lane.sh M2; then echo 'unexpected Claude launch'; exit 1; fi
+test ! -e swarm/.state/M2.worktree
+PRESSURE_ALLOW_CLAUDE=1 swarm/ORCH/pressure_lane.sh M2
 grep -q proof swarm/.state/claude_M2.log
+# An Astra proof writer must never start the Fable statement review.
+mkdir -p swarm/X3
+echo '# Lean proof lane X3 · test' >swarm/X3/BRIEF.md
+echo '| X3 | test | worktree, Astra xhigh, 8-9, 2 GB | today, 4 h | RUNNING. |' >>rounds/R24/LANES.md
+git add -- swarm/X3/BRIEF.md rounds/R24/LANES.md
+git commit -qm 'add proof'
+swarm/ORCH/pressure_lane.sh X3
+for i in {1..15}; do
+  kill -0 "$(cat swarm/.state/X3.pid)" 2>/dev/null || break
+  sleep 1
+done
+test ! -e swarm/.state/claude_referee_X3.log
+swarm/ORCH/pressure_proof_review.sh X3
+grep -q 'referee finished' swarm/.state/codex_referee_X3.log
+test -s "$HOME/Code/mhd_wt/X3/swarm/X3/REVIEW.md"
 echo PASS

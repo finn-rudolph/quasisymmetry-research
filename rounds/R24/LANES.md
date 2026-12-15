@@ -1,4 +1,4 @@
-Last updated 2026-12-14 19:23 by the orchestrator
+Last updated 2026-12-14 19:46 by the orchestrator
 
 # Round 24: lanes
 
@@ -39,13 +39,17 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-M258 reserved for [the last two Frenet identities in 32](../../swarm/M258/BRIEF.md), Opus xhigh.
+From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The four unstarted proof briefs moved from M258–M261 to X187–X190.
 
-M259 reserved for [the local Boozer chart in 17](../../swarm/M259/BRIEF.md), Opus xhigh.
+X187 reserved for [the last two Frenet identities in 32](../../swarm/X187/BRIEF.md), Astra xhigh.
 
-M260 reserved for [local continuation in 33](../../swarm/M260/BRIEF.md), Opus xhigh.
+X188 reserved for [the local Boozer chart in 17](../../swarm/X188/BRIEF.md), Astra xhigh.
 
-Next free IDs: M261 (Claude), X187 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X189 reserved for [local continuation in 33](../../swarm/X189/BRIEF.md), Astra xhigh.
+
+X190 reserved for [the remaining rows of 14 and low degree jets of 15](../../swarm/X190/BRIEF.md), Astra xhigh.
+
+Next free IDs: M262 (Claude, on hold), X195 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -128,7 +132,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | M242 | the quartic terms of the moment equations | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 16:37, 5 h | ENDED. [Both quartic forcing identities for 09](../../swarm/M242/result.md). Opus 113 turns, 1,906,352 ms, $10.16 reported. |
 | M243 | the geometric terms of the moment equations | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 16:39, 5 h | ENDED. [Both transverse identities for 09 proved](../../swarm/M243/result.md). Opus 154 turns, 3,027,894 ms, $13.86 reported. |
 | M244 | the physical tilt equation of 12 | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-14 16:49, 5 h | ENDED. [Tilt equation in both orientations proved](../../swarm/M244/result.md). Opus 108 turns, 2,286,988 ms, $9.93 reported. |
-| M245 | the low degree identities for 14 | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 16:50, 5 h | ENDED. Integration pending. [Two low degree identities proved in 14](../../swarm/M245/result.md). Opus 304 turns, 9,059,265 ms, $24.05 reported. |
+| M245 | the low degree identities for 14 | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 16:50, 5 h | ENDED. [Two low degree identities proved in 14](../../swarm/M245/result.md). Opus 304 turns, 9,059,265 ms, $24.05 reported. |
 | M246 | the definite Boozer disk | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-14 16:51, 5 h | ENDED. [17 reduced to the local chart](../../swarm/M246/REVIEW.md). Opus 215 turns, 6,567,802 ms, $19.97 reported. Astra review 1,887,934 tokens. |
 | M247 | variation identities for 37–39 | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 17:11, 5 h | ENDED. [All six shared variation identities proved](../../swarm/M247/result.md). Opus 239 turns, 3,997,078 ms, $17.62 reported. |
 | M248 | planar winding for 42 | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 17:32, 5 h | ENDED. [42 proved via a winding-one meridian](../../swarm/M248/result.md). [All six replays passed](../../swarm/M248/evidence/replay.txt). Opus 50 turns, 2,090,681 ms, $6.83 reported. |
@@ -136,8 +140,12 @@ this table: the ID in the first column, the State in the last, starting with END
 | M249 | continuation at nonzero pairing | worktree, Opus xhigh, 6-7, 4 GB | 2026-12-14 17:48, 5 h | ENDED. [33 reduced to a Carleman lemma and 32](../../swarm/M249/REVIEW.md). Opus 161 turns, 3,908,173 ms, $17.25 reported. Astra review 1,847,321 tokens. |
 | M250 | continuation at zero pairing | worktree, Opus xhigh, 4-5, 4 GB | 2026-12-14 17:58, 5 h | RUNNING. [Brief](../../swarm/M250/BRIEF.md). Develop 34 on regular tori and separate estimates for reuse. |
 | M252 | the Frenet moment on a resonant band | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 18:09, 5 h | ENDED. [32 reduced to two jet identities](../../swarm/M252/REVIEW.md). Opus 80 turns, 2,684,336 ms, $8.16 reported. Astra review 2,252,388 tokens. |
-| M253 | higher order reconstruction in 12 | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 18:19, 5 h | RUNNING. [Brief](../../swarm/M253/BRIEF.md). Prove reconstruction using the frame and tilt results of M244. |
-| M254 | radial transport for the definite disk | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-14 18:48, 5 h | RUNNING. [Brief](../../swarm/M254/BRIEF.md). Prove the force, gauge and splitting assertions of 18. |
-| M255 | rotation from the binormal trace | worktree, Opus xhigh, 6-7, 4 GB | 2026-12-14 19:00, 5 h | RUNNING. [Brief](../../swarm/M255/BRIEF.md). Prove 37 from the one-point test with the variation identities of M247. |
-| M256 | rotation with the binormal in the kernel | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 19:02, 5 h | RUNNING. [Brief](../../swarm/M256/BRIEF.md). Prove 38 using the shared local identities of M247. |
-| M257 | formal rotation near a circular core | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 19:23, 5 h | RUNNING. [Brief](../../swarm/M257/BRIEF.md). Prove both all-orders conclusions of 36. |
+| M253 | higher order reconstruction in 12 | worktree, Opus xhigh, 8-11, 4 GB | 2026-12-14 18:19, 5 h | REVIEWING. Reconstruction in 12 reduced to jet_velocity. Final build needs full check. Opus 242 turns, 5,134,587 ms, $24.42 reported. Astra xhigh since 19:46. |
+| M254 | radial transport for the definite disk | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-14 18:48, 5 h | ENDED. Interrupted for the model change. [Continued in X191](../../swarm/X191/BRIEF.md). Opus 126 turns, 3,309,116 ms, $14.28 reported. |
+| M255 | rotation from the binormal trace | worktree, Opus xhigh, 6-7, 4 GB | 2026-12-14 19:00, 5 h | ENDED. Interrupted for the model change. [Continued in X192](../../swarm/X192/BRIEF.md). Opus 111 turns, 2,625,913 ms, $11.74 reported. |
+| M256 | rotation with the binormal in the kernel | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-14 19:02, 5 h | ENDED. Interrupted for the model change. [Continued in X193](../../swarm/X193/BRIEF.md). Opus 170 turns, 2,530,679 ms, $13.27 reported. |
+| M257 | formal rotation near a circular core | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-14 19:23, 5 h | ENDED. Interrupted for the model change. [Continued in X194](../../swarm/X194/BRIEF.md). Opus 79 turns, 1,213,840 ms, $6.01 reported. |
+| X191 | radial transport for the definite disk | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 19:46, 4 h | RUNNING. [Brief](../../swarm/X191/BRIEF.md). Continue 18 from the radial profile and gauge calculation. |
+| X192 | rotation from the binormal trace | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-14 19:46, 4 h | RUNNING. [Brief](../../swarm/X192/BRIEF.md). Continue 37 from the cubic injectivity calculation. |
+| X193 | rotation with the binormal in the kernel | worktree, Astra xhigh, 14-15, 4 GB | 2026-12-14 19:46, 4 h | RUNNING. [Brief](../../swarm/X193/BRIEF.md). Continue 38 from the three local estimates. |
+| X194 | formal rotation at the core | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 19:46, 4 h | RUNNING. [Brief](../../swarm/X194/BRIEF.md). Continue both conclusions of 36 from the first derivative calculation. |
