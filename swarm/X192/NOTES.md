@@ -1,10 +1,11 @@
-STATUS 20:13 | now: full pressure check | since last: 37 built at 089d53b, all three open lemmas closed, standard axioms only | next: verify package check and report
+STATUS 20:57 | now: done, 37 proved | since last: full pressure check PASS, frozen theorem and witness proved | next: ready for review
 
 # X192 handoff
 
 Branch X192 in the M255 worktree. All Lean work is committed. The assigned theorem and all
 intermediate results have passed a targeted build and the direct axiom test. No source GAP found.
-The full pressure check was launched at 20:13 with one Lean thread and the 4 GB scope.
+The full pressure check passed at 20:57 with one Lean thread and the 4 GB scope.
+See [the report](result.md) and [the radial estimate](continuation.md).
 
 ## Proof route
 
