@@ -439,7 +439,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   were open at its base. Combined with X188 and X195 at fbed482.
   Passed job 33122760, merged 1353461. All six kernels accepted 17 and 33 in job 33124179.
 
-- X199 proof review of 9d7bbd3 since 02:23. 20 reduced to four lemmas on pole limits and jets. Astra 221,392,106 tokens.
+- X199 accepted at c318ed9. Two geometric limits and two finite coefficient
+  comparisons remain in 20. No GAP. Integrate atop X200 and X203.
 
 - X200–205 briefs ready for 21 and the rank-one branch. Check LANES
   for dependencies. X202 and X203 edit the same module, serialize.
