@@ -5,6 +5,7 @@ public import QS.Lib.IndependentClockExclusionJointEnd
 public import QS.Lib.IndependentClockExclusionMixedResult
 public import QS.Lib.IndependentClockExclusionReality
 public import QS.Lib.IndependentClockExclusionSecond
+public import QS.Lib.IndependentClockExclusionLinearFinal
 public import QS.Lib.IndependentClockExclusionMiddle
 public import QS.Lib.IndependentClockExclusionLine
 
@@ -28,7 +29,9 @@ theorem fast_jet (h : u.BoundedLine)
 
 /-- X161 growing, linear-tilt table, through order two. -/
 theorem linear_jet {i : Bool} (h : u.Line (.bounded i)) (ha : u.present 1 1)
-    (hi : (LinearSpin.bounded i).stable) : u.LinearResult i u.offset := sorry
+    (hi : (LinearSpin.bounded i).stable) : False := by
+  obtain ⟨w⟩ := Expansion.of_line h hi
+  exact w.impossible ha
 
 /-- X165 second §1. Only Riccati,Q,C and then [z²] of nz⁴M are
 needed for this test, including at the mixed slope. -/
@@ -40,7 +43,7 @@ theorem second_jet {i : LinearSpin} (h : u.Line i) (ha : ¬u.present 1 1)
 theorem Line.impossible {i : LinearSpin} (h : u.Line i) : False := by
   by_cases ha : u.present 1 1
   · cases i with
-    | bounded j => exact u.no_linear (linear_jet h ha (LinearSpin.nonresonant _)) ha
+    | bounded j => exact linear_jet h ha (LinearSpin.nonresonant _)
     | large =>
       obtain ⟨S,hs,he⟩ := h.large rfl
       obtain ⟨z,hz⟩ := mixed_jet h he
