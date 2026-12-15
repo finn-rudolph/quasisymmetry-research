@@ -6,7 +6,8 @@ public import QS.Proofs.TransverseInvConic
 public import QS.Proofs.TransverseInvLift
 public import QS.Proofs.TransverseAlgBranch
 public import QS.Proofs.TransverseAlgComponents
-public import QS.Proofs.TransverseAlgReverse
+public import QS.Proofs.TransverseAlgLink
+import QS.Proofs.MomentFieldChain
 public import QS.Proofs.TransverseAlgFinite
 public import QS.Proofs.TransverseAlgRapid
 public import QS.Proofs.TransverseAlgEqualC
@@ -69,12 +70,30 @@ theorem Path.norm_algebraic (h : Path z) (hj : J^2 = -1) :
   obtain ⟨F,iF,aF,bF,tF,cF,w,O,r,a⟩ := h.fast_grading hj hg hf
   exact Fast.exclude r a
 
-/-- X153 G, the signed jets at a pole of p over generic K, followed
-by the table at infinity. In type II with X/p zero the Q equation
-gives the rate identity. No finite-base-pole exclusion is needed. -/
+theorem Path.constants (h : Path z) (hj : J^2 = -1) : IsComplexConstants z.D J := by
+  rw [h.real.2]
+  have f := QS.PeriodicMoment.laurent_isComplexConstants
+  refine ⟨f.deriv,hj,f.deriv.deriv_eq_zero_of_sq_eq_neg_one hj,?_⟩
+  intro c hc
+  obtain ⟨a,b,e⟩ := f.const c hc
+  rcases sq_eq_sq_iff_eq_or_eq_neg.mp (hj.trans f.I_sq.symm) with t|t
+  · exact ⟨a,b,by rw [t]; exact e⟩
+  refine ⟨a,-b,?_⟩
+  rw [t,map_neg]
+  exact e.trans (congrArg (algebraMap ℝ LField a + ·)
+    (neg_mul_neg (algebraMap ℝ LField b) (HahnSeries.C Complex.I : LField)).symm)
+
+/-- X153 G and X199/signed. Take a pole of p over generic K, then a
+place at K infinity of the residue curve. If the angular divisor is
+nondegenerate, the resulting signed initial forms are incompatible. -/
 theorem Path.signed_limits (h : Path z) (hj : J^2 = -1)
-    (hg : IsAlgebraic (z.base J) z.G) (hp : Transcendental (z.base J) z.p) :
-    ∃ o, Over o ∧ o z.K = -1 ∧ Tilt.Signed z o := sorry
+    (hg : IsAlgebraic (z.base J) z.G) (hp : Transcendental (z.base J) z.p)
+    (hx : Transcendental (z.base J) z.X) : z.D (Tilt.offset z) = 0 := by
+  rw [Tilt.offset_iff h.toFlow h.changeK]
+  by_contra na
+  obtain ⟨_,_,_,a⟩ := Boundary.base_pole h.toCorrect h.changeK (h.constants hj)
+    (Tilt.mem.mpr hg) na hp hx
+  exact a.excludes
 
 open QS.RankMixed.MixedArc in
 /-- The equal-size and tilt-dominant cases of X153 G. This step is
@@ -142,8 +161,8 @@ theorem Path.tilt_algebraic (h : Path z) (hj : J^2 = -1)
       exact sub_mem (Tilt.mem.mpr hg) (pow_mem (Tilt.mem.mpr hp) 2)
     obtain ⟨w,hw,rfl⟩ := h.origin
     exact Tilt.of_components hw h.changeK hj hp (Tilt.mem.mp ht)
-  obtain ⟨o,v,pole,s⟩ := h.signed_limits hj hg hp
-  exact h.forced_tilt hj hp (s.force h.toFlow h.changeK hj (Tilt.mem.mpr hg) v pole)
+  by_contra hx
+  exact hx (h.forced_tilt hj hp (h.signed_limits hj hg hp hx))
 
 theorem Path.algebraic (h : Path z) (hj : J^2 = -1) : Algebraic z J := by
   have g := h.norm_algebraic hj
