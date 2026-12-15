@@ -21,3 +21,27 @@ rows are being checked on the workstation. An earlier serial check
 including the growth identity took 36 minutes in a workstation stall,
 and an overlapping build was killed. I have kept the large checks
 separate as the brief asks.
+
+## waves
+
+Use X241 commit `e373088` or a descendant. The same Lean setup as
+`third` applies. This request covers two further reductions on the same
+N polynomial. All inputs come from existing data under QS/Data.
+There are no new data generators. From the repository root run
+
+```bash
+mkdir -p ../out/X241/waves
+cd lean-pressure
+LEAN_NUM_THREADS=1 lake build QS.Lib.ClockEndBalanceFullLarge QS.Lib.ClockEndBalanceCoupledLarge > ../../out/X241/waves/build.log 2>&1
+```
+
+Request two cores, 100 GiB and 90 minutes, preemptible. Return the
+stripped build log, exit status and peak memory. The small analogues
+ClockEndBalanceFullTest and ClockEndBalanceCoupledCode passed on the
+workstation. Full.leadingN checks that the only term remaining at the
+half-power in N is 216 times the degree-three index-three cosine.
+Rates.Coupled.verified checks the two weights of the N remainder and
+the specialization of N minus the M multiple after the Q profile
+pivot. Success verifies these equalities. A false test needs inspection
+of the packed reduction and a resource failure needs a larger run.
+Both applications already compile with the two Boolean hypotheses.
