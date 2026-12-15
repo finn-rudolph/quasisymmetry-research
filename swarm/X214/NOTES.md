@@ -1,0 +1,3 @@
+STATUS 10:25 | now: Taylor transfer and generic curvature place | since last: read brief, X180 review and X161/X165 route | next: coefficient derivative estimates in both dimensions
+
+Companion 28 in lean-pressure only. Use 27, then construct a place over k infinity with coefficient field C(ξ) or C(ξ,x). Aim to use the existing rational-valued order library and keep the moving derivative term in dimension three. Adapt ClockCurveExclusionFourth's transfer with exactly the extra C43 series. Preserve simultaneous first and second pairs and both polarizations. The workstation runs one command at a time via SW_MEM_GB=5 swarm/sw lean-pressure X214. Deadline 15:23.
