@@ -1,6 +1,8 @@
 module
 
-public import QS.Proofs.ParticularPlaceLocal
+public import QS.Proofs.ParticularPlaceTilts
+
+/-! The global comparison, using the common shifts and compactness. -/
 
 public section
 
@@ -13,19 +15,55 @@ variable {d : PressureData} {U : Set ℝ} {s : ℝ} (a : Orbit d U s)
 
 include a
 
-theorem no_divergence (hv : IsPlace v) (hk : 1 < v (d.coord s 0)) :
-    v (d.germX s) ≤ 1 ∧ v (d.coord s 2 - d.germX s) ≤ 1 ∧ v (d.coord s 3) ≤ 1 := sorry
+open Pole
 
-theorem speed_test (hv : IsPlace v) (hk : 1 < v (d.coord s 0))
-    (hx : v (d.germX s) ≤ 1) (hl : v (d.coord s 2 - d.germX s) ≤ 1)
-    (hy : v (d.coord s 3) ≤ 1) (j t : ℂ) (hj : j ^ 2 = -1)
-    (hjx : HasLimit v (d.germX s) (j * d.profiles.n))
-    (hjl : HasLimit v (d.coord s 2 - d.germX s) (j * d.profiles.n * t)) :
-    (t + 1) ^ 2 * (2 * t + 1) = 0 := sorry
+/-- First common residues of X151 J, up to bounded terms in (J1). -/
+theorem spin_lift {r g : ℂ} (hf : All (d.coord s 0) fun v =>
+    Sp d.profiles v (d.coord s 0) (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3) r g) :
+    ∃ l α, All (d.coord s 0) fun v => Spin.Lift v d.profiles.n r g l α
+      (d.coord s 0) (d.germX s) (d.coord s 2) (d.coord s 3) := sorry
+
+/-- X151 J from (J1) on. -/
+theorem spin_test {r g l α μ β : ℂ} (hf : All (d.coord s 0) fun v =>
+    Sp d.profiles v (d.coord s 0) (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3) r g)
+    (hg : d.coord s 2 ^ 2 + d.coord s 3 ^ 2 =
+      algebraMap ℂ (d.germField s) g * (d.coord s 0) ^ 2 + algebraMap ℂ (d.germField s) l *
+        Spin.param d.profiles.n (d.coord s 0) (d.germX s) + algebraMap ℂ (d.germField s) μ)
+    (he : Spin.mixed d.profiles.n (d.coord s 0) (d.germX s) (d.coord s 2) (d.coord s 3) =
+      -algebraMap ℂ (d.germField s) ((1 + r) * (d.profiles.n : ℂ) ^ 2) * (d.coord s 0) ^ 2 +
+        algebraMap ℂ (d.germField s) α * Spin.param d.profiles.n (d.coord s 0) (d.germX s) +
+        algebraMap ℂ (d.germField s) β) : False := sorry
+
+theorem no_spin {r g : ℂ} (hf : All (d.coord s 0) fun v =>
+    Sp d.profiles v (d.coord s 0) (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3) r g) : False := by
+  obtain ⟨l, α, hl⟩ := a.spin_lift hf
+  obtain ⟨μ, β, hg, he⟩ := Spin.relations a.finite_data a.motion hl
+  exact a.spin_test (α := α) hf hg he
+
+/-- X151 P, the three comparisons after the first row of (P1) is gone. -/
+theorem half_mixture
+    (hb : SomeAt (d.coord s 0) (fun v =>
+      B d.profiles v (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3) ∧
+      Half (delta d.profiles) (Ccoef d.profiles)))
+    (hf : (SomeAt (d.coord s 0) fun v =>
+      Fst d.profiles v (d.coord s 0) (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3)) ∨
+      (SomeAt (d.coord s 0) fun v => ∃ y,
+        Lin d.profiles v (d.coord s 0) (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3) y)) : False := sorry
+
+/-- X151 K, mixed finite spin limits. -/
+theorem finite_mixture
+    (hf : SomeAt (d.coord s 0) fun v =>
+      Fst d.profiles v (d.coord s 0) (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3))
+    (hl : SomeAt (d.coord s 0) fun v => ∃ y,
+      Lin d.profiles v (d.coord s 0) (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3) y) : False := sorry
 
 theorem pole (hv : IsPlace v) (hk : 1 < v (d.coord s 0)) :
     BoundedInfinity v d.profiles (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3) := by
-  obtain ⟨hx, hl, hy⟩ := a.no_divergence hv hk
-  exact a.q.bounded_of_equation a.motion hv hk hx hl hy (a.speed_test hv hk hx hl hy)
+  rcases Pole.choice a.local_list a.half_mixture a.finite_mixture with
+    h | h | ⟨_, h⟩ | ⟨_, _, h⟩
+  · exact h v hv hk
+  · exact (a.no_fast h).elim
+  · exact (a.no_linear h).elim
+  · exact (a.no_spin h).elim
 
 end QS.PressurePlace.Orbit
