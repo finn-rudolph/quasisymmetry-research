@@ -1,4 +1,4 @@
-STATUS 22:14 | now: assemble statement 21 | since last: Lean checks place calculus, Q2 identity, slope and null branch | next: zero and finite estimates, infinity exclusions
+STATUS 22:35 | now: weighted faces of cubic C | since last: assembled 21, proved scaled Q, zero and finite reductions | next: close finite C faces, global exclusions
 
 Worktree X200, pressure project only, companion 21. The witness, vacuum
 package and frozen files are outside the assignment. No gap seen in
@@ -22,3 +22,13 @@ against the P5 recurrence for arbitrary profiles. See Inputs for the
 selective port from pressure X199. All built. IO back to normal.
 GIT_INDEX_FILE set to a copy under /tmp for sw sync because the sandbox
 mounts the real index read-only, after ordinary named-file git commits.
+
+5d11be2. The frozen theorem builds with 6 zero tests in Proofs/ParticularPlaceZero,
+6 finite tests in Local, 2 unrefined pole tests in Pole. The weighted
+Q₂ includes arbitrary t²w normalization and determinant control. Zero
+residues include the exact Q₂ factor and short cofactor elimination.
+The finite argument covers dominant derivative, quadratic resonance,
+rational indicial exclusion and signed tests. Selectively ported the
+unrestricted C calculation from pressure X199 5ebae95. The C modules
+rebuild against the local frozen data. Eval, Model transfer any Cert
+polynomial to the actual germ field. No new data files. Still no GAP.
