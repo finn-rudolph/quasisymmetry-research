@@ -249,3 +249,4 @@ report).
 | 12-15 14:45 | X240/Bound | SUB | 33142749 | Driver 027ce04, private pressure comparison, 8 cores and 96 GiB, 3 h on mit_preemptable. |
 | 12-15 14:45 | X240/Full | SUB | 33142751 | Driver 027ce04, private pressure comparison, 8 cores and 96 GiB, 4 h on mit_preemptable. |
 | 12-15 14:45 | X240/Half | SUB | 33142753 | Driver 027ce04, private pressure comparison, 8 cores and 96 GiB, 3 h on mit_preemptable. |
+| 12-15 14:46 | X241/waves | OUT | 33138839 | COMPLETED (exit 0:0) on mit_preemptable, node2436, 2 cores, 100G; start 12-15 14:25, end 12-15 14:46, elapsed 21 min (limit 01:30:00); no restart; batch step peak 8.9 GB. No gen_solve output in the log; it ends: `Target checks X241 e3730885434572758b2a888d525bc2af57283b5a passed.`; shell_job rc=0. Logs `rounds/R24/cluster_out/X241_waves/waves_33138839.txt`. e373088 passed Full.leadingN and Rates.Coupled.verified with only the three standard axioms. |

@@ -727,7 +727,7 @@ Read in separate calls so no file is truncated.
   to apply verified files and finish the two proofs, then referee.
 
 - X241/waves registered at 13:38, e373088, two cores, 100 GiB, 90 min.
-  Job 33138839. See pressure_targets.sh and X241/cluster/README.md
+  Job 33138839 passed both roots on e373088. Log delivered. See pressure_targets.sh and X241/cluster/README.md
   on its branch. Keep the main register at integration.
 - X241/third job 33138838, recorded REQ from 4af7564 and NOTE in JOBS.
   Use 98c73e7 and X241:swarm/X241/cluster/README.md,
