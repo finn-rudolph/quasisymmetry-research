@@ -1,4 +1,4 @@
-STATUS 10:07 | now: project check and axiom audit | since last: signed_limits builds with no new sorry | next: confirm audit and write result
+STATUS 10:36 | now: complete | since last: pressure check passed and signed_limits uses only the three standard axioms | next: none for X222
 
 Read X153 G, X158 §2, X199 signed and reviews. Assume A≠0, since A=0 gives the conclusion directly. At a pole of p over alg k use a bounded differential ring, reducing by the largest differential ideal in the ideal of small elements. Leading Q fixes w, use the two X199 weight bounds for C and M. At k infinity use ActiveClock.LogOrder for Euler estimates.
 
@@ -11,3 +11,5 @@ Jet, Slots, Formula, Clock, Curve and Tend in progress, under test. Jet should p
 09:35. See route.md for the argument and reproducible generators. Builds through Formula (all top row identities), Clock, Tend, Curve (field transport), Reverse and LargeTable pass. Full proof drafted, including signed_limits in ParticularAlgRadial, but the assembly and new comparison steps have outstanding compile checks. No named holes intended. The generator found a left inverse of degree five in the order variable. Previous sync had a read-only index issue while adding INBOX.md, resolved by committing the inbox explicitly before rerunning sync successfully. No GAP.
 
 10:07. Full incremental lake build QS.Proofs.ParticularAlgRadial passed at 10:07. Only a linter cleanup in Normal after this run. The residual bound is unused in signed_limits and retained in the signature. No other lane target was edited. Formula checked all row substitutions, including the faster chart count bounds for C. Both generated inverse identities pass Lean. The one-variable limiting table handles the singular coefficient cases as in route.md. Next check.sh and an explicit #print axioms for the target in scratch/X222Audit.lean. No GAP.
+
+10:36. Pressure check.sh passed on 7b454e3. Direct Lean audit of signed_limits, extract, impossible and full_rank found only propext, Classical.choice and Quot.sound. No GAP and no remaining X222 hole. See result.md for reproduction and route.md for the argument.
