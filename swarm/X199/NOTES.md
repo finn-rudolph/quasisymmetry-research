@@ -1,4 +1,4 @@
-STATUS 21:33 | now: checking unrestricted P4 pivots | since last: Lean proves analytic propagation, polynomial ODE analyticity, zero norm, eight-jet reduction | next: solve DQ₂,C₃₂ for third jets
+STATUS 22:01 | now: independent tilt | since last: Lean builds 20 modulo fast_of_transcendental_norm, radial_of_norm, tilt_of_components. Both analytic reductions, Fourier recovery, poles, fast-point obstruction proved | next: eliminate tilt under algebraic p and G
 
 X199 works on 20 in lean-pressure only. Use its TaylorField modules and
 PressureRowModelVars for RatesOn and smoothness. The four-row pilot
@@ -15,3 +15,18 @@ Inputs and dependent modules are in progress. IO slowdown at 21:29,
 swap full and the Lean reader in D state, no OOM in this lane.
 The sandbox mounts the worktree Git index read-only. Commit with
 preapproved Git, verify clean lane, then sync with a copy of that index.
+
+22:01. Target build and ParticularAlgBounded both pass. The first
+attempt checking the full cubic terminal exceeded 4 GB. Replaced it
+by truncated Pu and Pv through the coefficients (0,3) and (1,2)
+with M213 RepUT. The three new checks passed in 22 s combined.
+No memory increase needed. No identified mathematical GAP.
+
+ParticularAlgPositive records the three open lemmas and the chart
+hypotheses. Propagation and restriction and analyticity on both
+branches are proved. Fourier extraction works without a gcd choice,
+and the last obstruction uses cleared denominators rather than a
+divisor argument. See tilt.md for the independent tilt shortcut.
+Bounded_of_log and over_zero in ParticularAlgBounded already build.
+Projected C cubic has only eight terms. The top is exactly
+24 (E−2)(E−7/2)J and requires no use of Q₃ or divisions by p.
