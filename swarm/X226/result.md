@@ -36,3 +36,6 @@ until 12:19. Referee please rerun incrementally from root with
     SW_MEM_GB=5 SW_TIMEOUT=3600 swarm/sw lean-pressure X226 check.sh
 
 No clean build. Generator commands and hashes in checks.txt.
+
+Stopped the queued final check with Ctrl-C at 12:20 per the ORCH handoff.
+It exited 130 before acquiring the audit lock. Verified no process remains.
