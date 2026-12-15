@@ -39,26 +39,29 @@ combination of the modes of `y, d, u`.
   - the normalized limit on a maximizing meridian, the period conditions (9) and `hU = 0`, and a point with
     `k ≠ 0`.
 
-  Proved inputs:
-  - in the setting (`ZeroJoinStrain`, from 03's `AngularDefect.proof`, which is proved): the exact form of (3)
-    with `B` in place of `B_*`. That is `div v = 0`, `(𝓛_v g)(B, ·) = −h dΨ` and `Bh = 0`, plus
-    `|h| |∇Ψ| ≤ 2|B| |Dv|`, so `h = 0` on `S`. For any reference `(B_*, ψ)`, the identity holds up to
-    `(2|Dv||B − B_*| + |h||∇Ψ − ∇ψ|)|w|`. This is the "quadratic errors" step, `strain_reference_error`.
-    Also proved:
-    - the reconstruction `|K|² B = K × ∇Ψ + A K`;
-    - smoothness of `ψ` on every collar (`contDiffOn_orbitMean_collar`);
+  Proved inputs (none imported by the proof of 34):
+  - **Exact (3) with `B` in place of `B_*`** (`ZeroJoinStrain`). This comes from 03's `AngularDefect.proof`,
+    which is proved:
+    - `div v = 0`, `(𝓛_v g)(B, ·) = −h dΨ` and `Bh = 0`;
+    - `|h| |∇Ψ| ≤ 2|B| |Dv|`, so `h = 0` on `S`;
+    - for any reference `(B_*, ψ)`, the identity holds up to `(2|Dv||B − B_*| + |h||∇Ψ − ∇ψ|)|w|`. This is
+      the "quadratic errors" step, `strain_reference_error`.
+    - the reconstruction `|K|² B = K × ∇Ψ + A K`.
+  - **The reference scalar** (`ZeroJoinReference`, `ZeroJoinAverage`):
+    - `ψ` is smooth on every collar;
     - `|Ψ − ψ| ≤ 2π sup|∇Ψ| sup|v|`;
     - `‖dΨ − dψ‖ ≤ 2π L` where `⟨∇Ψ, v⟩` is `L`-Lipschitz on a rotation-invariant open set.
-
-    What remains open for (3) is the bound on `|B − B_*|`. It needs `A` as a function of `Ψ`, i.e. a local
-    inverse of `Ψ̂`, and then (1).
-  - `abs_iteratedDeriv_le_rpow`, (1) in one variable;
-  - `norm_exp_mul_I_sub_one_mul_le`, the return lemma for `Th + inωh = ℰ_n` over a closed meridian. This gives
+  - `abs_iteratedDeriv_le_rpow`: (1) in one variable.
+  - `norm_exp_mul_I_sub_one_mul_le`: the return lemma for `Th + inωh = ℰ_n` over a closed meridian. It gives
     the phase-shift bound `|A| sup|h| ≤ C_n F^{2−τ}`.
   - `exists_curvature_ne_zero`: a closed regular plane curve has a point with `k ≠ 0`.
 
-  It is open because the frame, (3), the system (5)–(8) and the normalized limit are not formalized. That is a
-  multi-day formalization.
+  It is open because the following are not formalized:
+  - the bound on `|B − B_*|`, which needs `A` as a function of `Ψ` (a local inverse of `Ψ̂`) and (1);
+  - the meridional frame and the system (5)–(8);
+  - the normalized limit.
+
+  This is a multi-day formalization.
 * **`zeroJoin_high_modes`**: there is one `n₀` such that for every `η > 0`, `‖mode_n‖ ≤ η M / n²` for all
   `|n| ≥ n₀` on `D_ε` for small `ε`. This is X155 §4 (11), with determinant.md, geometry.md and REVIEW §§3–5. It
   needs:
@@ -71,8 +74,9 @@ combination of the modes of `y, d, u`.
 
   The node argument is proved here. `exists_node_le_abs` finds the node. `norm_le_of_node` gives
   `|m(0)| ≤ 2^j E/(c d^j) + L j d`, which is (11) with `d = F^δ`, `E ≍ |n|^{−2}F^{2−τ}` and
-  `L ≍ |n|^{−2}F^{1−τ}`. The one-variable interpolation estimate is also proved (`abs_iteratedDeriv_le_rpow`). The open parts are (10), the finite order of `a_21` on the join, and the passage
-  between meridional coordinates and the modes.
+  `L ≍ |n|^{−2}F^{1−τ}`. The one-variable interpolation estimate is also proved (`abs_iteratedDeriv_le_rpow`).
+  The open parts are (10), the finite order of `a_21` on the join, and the passage between meridional coordinates
+  and the modes.
 * **How they are used**: `ZeroJoinLocal.eq_zero_on_slab_of_modes` sums the zero, fixed and high modes through
   Fourier inversion, `norm_le_of_modeWeight_bound` with weight `1/(1+n²)`. With `η` small this gives
   `sup_{D_ε} |v_i| ≤ M/2` for every componentwise bound `M`, hence `v = 0` on `D_ε` (`eq_zero_of_mode_bounds`).
@@ -114,13 +118,12 @@ They do not give the analytic estimate. That also needs:
 | `ZeroJoinReturn.lean` | return lemma: `y' = qy + E` periodic over `[0, P]` gives `|e^{∫q} − 1| |y(0)| ≤ ϱ ε P`; pure-phase form | proved, general |
 | `ZeroJoinCurve.lean` | a closed regular `C²` plane curve has a point with `x'y'' − y'x'' ≠ 0` | proved, general |
 | `ZeroJoinDecay.lean` | Fourier decay: `|ĝ(n)| |n|^k = |(g^{(k)})^(n)|`, so `|ĝ(n)| ≤ C/|n|^k` | proved, general |
-| `ZeroJoinAverage.lean` | `d/du Ψ(T_u x) = −∇Ψ·v`; `|Ψ − ψ| ≤ 2π sup|∇Ψ| sup|v|` on the orbit (order 0 of "angular integration bounds `Ψ − ψ`") | proved |
+| `ZeroJoinAverage.lean` | `d/du Ψ(T_u x) = −∇Ψ·v`; `|Ψ − ψ| ≤ 2π sup|∇Ψ| sup|v|` on the orbit; variation of `Ψ − ψ` bounded by that of `⟨∇Ψ, v⟩` ("angular integration bounds `Ψ − ψ`") | proved |
 | `ZeroJoinReference.lean` | `(x, u) ↦ Rot_u x` jointly smooth; `ψ` smooth wherever orbits stay in `V`, in particular on every collar; `‖dΨ − dψ‖ ≤ 2πL` | proved |
 | `ZeroJoinStrain.lean` | exact (3) with `B`: `div v = 0`, `(𝓛_v g)(B,·) = −h dΨ`, `Bh = 0`, `|h||∇Ψ| ≤ 2|B||Dv|`, `h = 0` on `S` (uses 03); error bound for any reference; `|K|²B = K×∇Ψ + AK` | proved |
 
 The last eight are not imported by the proof of 34. They are inputs ready for the two open lemmas, and `check.sh`
-builds them. `#print axioms` on their main lemmas gives only `propext`, `Classical.choice` and `Quot.sound`. They are ready-made inputs to the two open lemmas, and
-`check.sh` builds them.
+builds them. `#print axioms` on their main lemmas gives only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Route and departures from the source
 
@@ -146,9 +149,11 @@ builds them. `#print axioms` on their main lemmas gives only `propext`, `Classic
   `u ↦ Q_{−u}(Φ_u x − o)` plus `Φ_{2π} = id`.
 - **High-mode form.** X155's (11) gives `C|n|^{−2}(F^{2−τ−δJ₀} + F^{1−τ+δ})`, which we state as
   `η M / n²` for every `η` (`F_ε → 0`). `n₀` is chosen before `η`, as in the source.
-- **Slab shrinking.** `D_ε → S` uses that `ψ` is a function of `s` near `t₀`, injective there. Since `Ψ = Ψ̂(s)`
-  with `Ψ̂' = a ≠ 0` at `t₀`, `ψ = Ψ̂ ∘ s` on rotation-invariant leaves. This is a direct argument in place of
-  X155's "`ψ − Ψ` flat, `dψ ≠ 0`".
+- **Slab shrinking.** `D_ε → S` is proved directly, in place of X155's "`ψ − Ψ` flat, shrink so `dψ ≠ 0`". Near
+  `S` the level `{ψ = c}` is exactly `S`. A rotation orbit through a point off `S` never meets the invariant
+  `S`, so `s − t₀` has one sign along it. `Ψ = Ψ̂(s)` with `Ψ̂` strictly monotone near `t₀` (`a(t₀) ≠ 0`), so
+  `Ψ − c` has one strict sign along the orbit, and its average `ψ − c` is nonzero. Compactness then gives
+  `D_ε ⊆ U` for small `ε`.
 
 ## Observations
 
