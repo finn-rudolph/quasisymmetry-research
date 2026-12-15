@@ -52,6 +52,18 @@ theorem EndPlace.absent_at (v : EndPlace u) {j i d : ℕ}
 theorem Signed.growing (h : Signed w 1) : AtValue w u.x (-Complex.I*u.n) := by
   simpa only [EndPlace.rate,Rat.cast_neg,Rat.cast_one,mul_neg,mul_one,neg_mul] using h.hx
 
+/-- On the three exceptional third matches the non-oscillatory
+remainders in C₄₂ and 3is C₄₃ coincide. Evaluate their difference.
+The input pairs are in +i units on both signs. This single coefficient
+suffices both for X152 B1 and for the divergent test in X152 C §5. -/
+theorem Rates.third_projection_raw (h : Signed w s)
+    (hr : 4*w.index u.k = 1 ∨ (4*w.index u.k = 3 ∧ s = -1))
+    (hy : u.Y ∈ w.reg ∨ (¬u.present 1 1 ∧ ∃ t, t ≠ 0 ∧ AtValue w (u.Y/u.k) t))
+    (ha : AtValue w (u.cosMode 1 1/u.K) 0) (hb : ¬u.present 2 2)
+    (hl : AtValue w (u.cosMode 3 1/u.k^4) (Complex.I*(u.n^3*l)))
+    (hm : AtValue w (u.cosMode 3 3/u.k^4) (Complex.I*(u.n^3*m))) :
+    (1-3*(s:ℂ))*l + 9*(s-1)*m = 0 := sorry
+
 namespace Rates.Stationary
 
 variable (f : Stationary w s t a b l m)
@@ -62,7 +74,25 @@ The N and M combination already gives 37a = 36. -/
 theorem negative_half_raw (hs : s = -1) (hr : w.index u.k = 1/2) : 7*a-36 = 0 := sorry
 
 /-- X152 fourier, stationary C₄₂ at third-harmonic matches. -/
-theorem third_entries : ThirdTests (w.index u.k) s l m := sorry
+theorem third_entries : ThirdTests (w.index u.k) s l m := by
+  intro hr
+  have hh : 2*w.index u.k ≠ 1 ∧ 2*w.index u.k < 2 := by
+    rcases hr with hr|⟨hr,_⟩ <;> constructor <;> linarith
+  have ha : a = 0 := by by_contra hn; exact hh.1 (f.pair.ma hn)
+  have h₁ := f.pair.ha
+  rw [ha,mul_zero,mul_zero] at h₁
+  have h₂ := f.pair.hb.regular
+  rw [mul_one] at h₂
+  have hk : w.o u.k < 0 := f.fit.signed.hk
+  have hb := w.forbidden hk (d := 2) (by decide : 2 ≤ 4)
+    (by unfold TransportPairs.slot; decide : TransportPairs.slot 2 2) h₂ (by simpa using hh.2)
+  have hy := (f.fit.spin 0).regular
+  change u.Y/1 ∈ w.reg at hy
+  rw [div_one] at hy
+  have hl : AtValue w (u.cosMode 3 1/(u.k^4*1)) (Complex.I*(u.n^3*l)) := f.fit.hl
+  have hm : AtValue w (u.cosMode 3 3/(u.k^4*1)) (Complex.I*(u.n^3*m)) := f.fit.hm
+  rw [mul_one] at hl hm
+  exact third_projection_raw f.fit.signed hr (Or.inl hy) h₁ hb hl hm
 
 theorem negative_pilots (hN : testN = true) (hR : Reverse.test = true) (hs : s = -1) :
     a = 0 ∧ b = 0 := by

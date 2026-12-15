@@ -66,7 +66,27 @@ theorem direct_raw (ha : a = 0) (hb : b = 0)
     (he : 9*(w.index u.k:ℂ)*s + 2*t^2 - 4 = 0) {l m : ℂ}
     (hv : Coupled.Result w s t a b l m)
     (hm : 4*w.index u.k = 1 ∨ (4*w.index u.k = 3 ∧ s = -1)) :
-    4*(t^2+1)*(32*t^2-1)*(2*t^2+5)^2/3645 + l/5 - 9*m/5 = 0 := sorry
+    4*(t^2+1)*(32*t^2-1)*(2*t^2+5)^2/3645 + l/5 - 9*m/5 = 0 := by
+  have hp : ¬u.present 1 1 ∧ ¬u.present 2 2 := by
+    rcases hm with hr|⟨hr,rfl⟩
+    · have hg := h.pair.hb.regular
+      rw [K,← pow_succ] at hg
+      exact ⟨w.forbidden h.sign.hk (d := 2) (by decide : 1 ≤ 4)
+        (by unfold TransportPairs.slot; decide : TransportPairs.slot 1 1) h.pair.ha.regular
+          (by norm_num; linarith),
+        w.forbidden h.sign.hk (d := 3) (by decide : 2 ≤ 4)
+          (by unfold TransportPairs.slot; decide : TransportPairs.slot 2 2) hg (by norm_num; linarith)⟩
+    exact h.coupled.negative_absent h.nt (by linarith)
+  have h₁ := h.pair.ha
+  rw [ha,mul_zero,mul_zero] at h₁
+  have ht := third_projection_raw h.sign hm (Or.inr ⟨hp.1,t,h.nt,h.spin⟩) h₁ hp.2 hv.one hv.three
+  have hh := hv.eq
+  rw [ha,hb,Coupled.unmatched h.sign.sign he] at hh
+  rcases h.sign.sign with hs|hs
+  · rw [hs,Rat.cast_one] at ht hh
+    linear_combination ht/5-hh/120
+  rw [hs,Rat.cast_neg,Rat.cast_one] at ht hh
+  linear_combination ht/5+hh/120
 
 variable (hc : Coupled.test = true)
 include hc

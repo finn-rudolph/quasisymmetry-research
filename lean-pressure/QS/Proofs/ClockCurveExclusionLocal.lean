@@ -10,6 +10,13 @@ public import QS.Lib.ClockCurveExclusionLift
 public import QS.Lib.ClockCurveExclusionBelow
 public import QS.Lib.ClockCurveExclusionLeadingEnd
 public import QS.Lib.ClockEndBalanceFifth
+public import QS.Lib.ClockEndBalanceBounded
+public import QS.Lib.ClockEndBalanceDivergent
+public import QS.Lib.ClockEndBalanceStationaryLarge
+public import QS.Lib.ClockEndBalanceReverseLarge
+public import QS.Lib.ClockEndBalanceFullLarge
+public import QS.Lib.ClockEndBalanceCoupledLarge
+public import QS.Lib.ClockEndBalanceInnerLarge
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
@@ -60,7 +67,9 @@ theorem k_pole (hi : HasIncrementsOn u.d u.J) : v.o u.k < 0 := by
 theorem bounded_parameters (hk : v.o u.k < 0) (ht : u.T ∈ v.reg)
     (hs : v.small (u.x-c (-Complex.I*u.n)) ∨ v.small (u.x-c (Complex.I*u.n))) :
     v.small (u.x-c (-Complex.I*u.n)) ∧
-      ((u.Half ∧ v.index u.k = 1/2) ∨ (u.Matched ∧ v.index u.k = 1)) := sorry
+      ((u.Half ∧ v.index u.k = 1/2) ∨ (u.Matched ∧ v.index u.k = 1)) :=
+  v.stationary_parameters Rates.Stationary.third_growth Rates.Stationary.third_leading
+    Rates.Stationary.Reverse.verified Full.leadingN hk ht
 
 theorem bounded_pole (hk : v.o u.k < 0) (ht : u.T ∈ v.reg) :
     (u.Half ∧ BoundedAt v (1/2)) ∨ (u.Matched ∧ BoundedAt v 0) := by
@@ -80,7 +89,8 @@ theorem bounded_pole (hk : v.o u.k < 0) (ht : u.T ∈ v.reg) :
 at full speed before the test for fractional corrections. -/
 theorem divergent_rates (hk : v.o u.k < 0) (ht : u.T ∉ v.reg) :
     u.Slow ∨ (v.o u.k = v.o u.z ∧ v.small (u.x-c (-Complex.I*u.n)) ∧
-      ∃ t : ℂ, t ≠ 0 ∧ v.small (u.Y/u.k-c t)) := sorry
+      ∃ t : ℂ, t ≠ 0 ∧ v.small (u.Y/u.k-c t)) :=
+  v.divergent_table Rates.Coupled.verified Rates.Band.leadingN hk ht
 
 /-- X151 J and X152 J §2. Project directly at 6/5 using the clock
 derivative. The quadratic variation needs no profile from M at order

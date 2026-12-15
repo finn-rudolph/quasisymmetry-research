@@ -17,9 +17,7 @@ namespace QS.ClockCurve.Curve.Rates.Stationary
 noncomputable section
 
 def ThirdTests (r s : ℚ) (l m : ℂ) :=
-  (r = 1/4 → s = 1 → 8*l = 9) ∧
-  (r = 1/4 → s = -1 → 8*l = 75) ∧
-  (r = 3/4 → s = -1 → 72*m = -245)
+  4*r = 1 ∨ (4*r = 3 ∧ s = -1) → (1-3*(s:ℂ))*l + 9*(s-1)*m = 0
 
 theorem eliminate {r s : ℚ} {a l m : ℂ} (hr : 0 < r) (hs : s = 1 ∨ s = -1)
     (ha : a ≠ 0 → 2*r = 1) (hn : s = -1 → a = 0)
@@ -39,18 +37,9 @@ theorem eliminate {r s : ℚ} {a l m : ℂ} (hr : 0 < r) (hs : s = 1 ∨ s = -1)
   subst a
   have hy : l = 0 := by
     by_contra h
-    have he : r = 1/4 := by linarith [hl h]
-    have h₂ : m = 0 := by by_contra h'; linarith [hm h']
-    rw [he,h₂] at eq
-    rcases hs with e|e
-    · rw [e] at eq
-      push_cast at eq
-      have h₁ : (54:ℂ) = 0 := by linear_combination -eq-9*ht.1 he e
-      norm_num at h₁
-    · rw [e] at eq
-      push_cast at eq
-      have h₁ : (900:ℂ) = 0 := by linear_combination -eq-9*ht.2.1 he e
-      norm_num at h₁
+    have h₂ : m = 0 := by by_contra h'; linarith [hl h,hm h']
+    have he := ht (Or.inl (hl h))
+    rcases hs with e|e <;> norm_num [e,h₂,h] at he
   subst l
   by_cases hz : m = 0
   · subst m
@@ -71,10 +60,8 @@ theorem eliminate {r s : ℚ} {a l m : ℂ} (hr : 0 < r) (hs : s = 1 ∨ s = -1)
   · rw [e] at eq
     push_cast at eq
     exact ⟨e,rfl,Or.inr (Or.inr ⟨he,by linear_combination eq/216⟩)⟩
-  · rw [e] at eq
-    push_cast at eq
-    have h₁ : (1470:ℂ) = 0 := by linear_combination -eq+3*ht.2.2 he e
-    norm_num at h₁
+  · have hh := ht (Or.inr ⟨hm hz,e⟩)
+    norm_num [e,hz] at hh
 
 end
 

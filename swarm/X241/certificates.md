@@ -30,19 +30,8 @@ could also supply the leading divergent test below.
 
 ## Leading matches
 
-* ClockEndBalanceStationaryEnd. Stationary.third_entries needs only
-  that quarter case, negative quarter and negative three quarters.
-  In this code r = index k > 0 and s is the tilt sign, so signed
-  R = r s. Both signs use the same clock and amplitudes in +i units.
-  Thus the F of X152 has the opposite sign for negative R.
-  Stationary.negative_half_raw needs just C42 at negative half
-  speed. N+12in M excludes negative unit speed. Consumers
-  are Stationary.negative_pilots and Stationary.speeds.
-* ClockEndBalanceEdge. Fast.direct_raw requires the second direct
-  relation in C42 only at r = 1/4 or at r = 3/4 with s = −1.
-  Use X152/spin.md §5 with a = b = 0 and 9rs+2t²−4 = 0. The input
-  Coupled.Result already includes both direct amplitudes and the
-  other relation from N. Consumer Fast.unmatched_raw.
+* ClockEndBalanceStationaryEnd. Rates.third_projection_raw now handles both charts. At positive or negative quarter speed or negative three quarters, subtract 3is C43 from C42 after the differential subtractions. X152/spin.md §5 gives the same non-oscillatory part for both, since the coefficients in order are D, −isD/3. In units n³/5 only (1−3s)l+9(s−1)m is left. The explicit residues are hypotheses. The first coefficient vanishes at the k² scale, the second wave is absent and the first is absent for divergent spin. Consumers Stationary.third_entries and Fast.direct_raw (ClockEndBalanceEdge) apply this to the original matches. For the recommended first test, this difference gives −2l=0 at positive quarter speed, which conflicts with N. The separate C42 equation there is 8l=9.
+* ClockEndBalanceStationaryEnd. Stationary.negative_half_raw requires only the C42 coefficient 7a−36 at signed speed −1/2 in X152/fourier.md. Their F is −a since our clock is always positive. N+12in M gives 37a=36 here and already excludes negative unit speed. Consumer Stationary.negative_pilots. No Q4 calculation needed.
 
 ## Integer coefficients
 
