@@ -17,6 +17,6 @@ public theorem QS.ActiveClockField.proof : QS.ActiveClockField := by
   have hu := clock_projection hr hc hs hi hr2 hr4 h ha he ht
   refine ⟨nonconstant hc.1 hu, hu, clock_four hr hs h hu ?_, fun h₀ => clock_three hr hs h hu ?_,
     ht, tau_algebraic hr hs h ht, finite_clock_state hr hc hs hr4 h ht⟩
-  · exact rate_projection hr hs hp h he ((Set.subset_insert _ _).trans (subset_adjoin ℂ _))
+  · exact rate_projection hr hs h he ((Set.subset_insert _ _).trans (subset_adjoin ℂ _))
       (early_clock hr hc hs (Set.mem_insert _ _))
-  · exact rate_projection hr hs hp h he (subset_adjoin ℂ _) (early_zero hr hs h₀ _)
+  · exact rate_projection hr hs h he (subset_adjoin ℂ _) (early_zero hr hs h₀ _)

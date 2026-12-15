@@ -2,6 +2,7 @@ module
 
 public import QS.Lib.ActiveClockFieldPilot
 public import QS.Lib.ActiveClockFieldRates
+public import QS.Lib.ActiveClockFieldAngular
 public import QS.Lib.ActiveClockFieldBoundedDisk
 
 /-! Projection steps in companion 24. -/
@@ -35,18 +36,70 @@ theorem early_zero (hr : d.RegularOn J) (hs : s ∈ J) (ha : ¬d.ActiveThroughAt
   rw [h₁, h₂]
   exact ⟨A.zero_mem, A.zero_mem⟩
 
+open Polar
+
+theorem fixed_mem (hr : d.RegularOn J) (hs : s ∈ J)
+    {E : IntermediateField ℂ ℂ⸨X⸩} (ha : coordinates d s ⊆ E) (hm : EarlyIn d s E) :
+    ∀ i ∈ fixedState, polarPoint d s i ∈ E := by
+  have hk : taylorAt d.k s ∈ E := ha (by simp [coordinates])
+  have hx : taylorAt d.x s ∈ E := ha (by simp [coordinates])
+  have hp : taylorAt d.pD s ∈ E := ha (by simp [coordinates])
+  have hy : taylorAt d.Yc s ∈ E := ha (by simp [coordinates])
+  have h1 := hm 1 1 (by decide) (by unfold TransportPairs.slot; decide)
+  have h2 := hm 2 2 le_rfl (by unfold TransportPairs.slot; decide)
+  intro i hi
+  simp only [fixedState, List.mem_cons, List.not_mem_nil, or_false] at hi
+  rcases hi with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+      rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact hk
+  · change jetVars d s 1 ∈ E
+    rw [jet_k_inv hr hs]
+    exact E.inv_mem hk
+  · exact jet_const E d s 2 (by decide)
+  · exact jet_const E d s 3 (by decide)
+  · exact hx
+  · exact hp
+  · exact hy
+  · exact h1.1
+  · exact h1.2
+  · exact h2.1
+  · exact h2.2
+  · exact jet_const E d s 25 (by decide)
+  · exact jet_const E d s 26 (by decide)
+  · exact jet_const E d s 27 (by decide)
+  · exact jet_const E d s 28 (by decide)
+  · exact jet_const E d s 29 (by decide)
+  · exact jet_const E d s 30 (by decide)
+  · exact jet_const E d s 35 (by decide)
+  · exact jet_const E d s 36 (by decide)
+  · exact jet_const E d s 37 (by decide)
+  · exact E.inv_mem (E.mul_mem (ofNat_mem E 24) (E.add_mem (pow_mem hp 2) (pow_mem hy 2)))
+
+/-- X152 rates, the angular rate is at most as singular as the radial rate. -/
+theorem radial_chart {x : ℕ → ℂ⸨X⸩} {o : ℂ⸨X⸩ → ℚ} {e : ℂ⸨X⸩}
+    (p : Scale x laurentD.intDeriv o e) (ha : e * x 40 = 1) : False := sorry
+
 /-- X152 rates. Only the nonzero norm locus needs the rate projection. -/
-theorem rate_projection (hr : d.RegularOn J) (hs : s ∈ J) (hp : PilotRegime d)
+theorem rate_projection (hr : d.RegularOn J) (hs : s ∈ J)
     (h : TaylorRowsThrough d s r) (he : PilotEquations d s)
     {A : IntermediateField ℂ ℂ⸨X⸩} (ha : coordinates d s ⊆ A) (hm : EarlyIn d s A) :
-    RatesOver d s A := sorry
+    RatesOver d s A := by
+  intro hg
+  have ho := polar_orbit hr hs h he hg
+  change IsAlgebraic A (polarPoint d s 40) ∧ IsAlgebraic A (polarPoint d s 41)
+  by_contra! hf
+  have ht : Transcendental A (polarPoint d s 40) ∨ Transcendental A (polarPoint d s 41) :=
+    or_iff_not_imp_left.mpr fun hnot => hf (not_not.mp hnot)
+  obtain ⟨o, e, p⟩ := rate_pole ho (fixed_mem hr hs ha hm) ht
+  rcases p.chart with h₁ | ⟨h₁, h₂⟩
+  · exact radial_chart p h₁
+  · let := charZero_of_injective_algebraMap (algebraMap ℂ ℂ⸨X⸩).injective
+    exact p.angular_impossible h₁ h₂
 
 /-- X152 D §§1–3, including the resonant constant curvature case. -/
 theorem torsion_projection (hr : d.RegularOn J) (hc : d.CompatibleOn J) (hs : s ∈ J)
     (hi : HasIncrementsOn d J) (hp : PilotRegime d) (hr2 : 2 ≤ r) (hr4 : r ≤ 4)
     (h : TaylorRowsThrough d s r) (ha : d.ActiveThroughAt s r) (he : PilotEquations d s) :
     IsAlgebraic (d.curvatureClockField s) (taylorAt d.Yc s) := sorry
-
-
 
 end QS.ActiveClock
