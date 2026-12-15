@@ -61,6 +61,14 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 ## Lean formalization of Question 1
 
+- User, 15 Dec 08:05. Trust ordinary incremental builds for ongoing work.
+  Do not do a clean build locally. Do not invest significant time in cluster
+  workarounds or rush to finish today. No routine interim comparator jobs.
+  Use the cluster at the end for a full --paranoid comparison covering all
+  44 proofs and 44 witnesses at the final revision, including the public
+  pressure theorem against its frozen statement. Retain the six kernel
+  requirement. Finish the X235 diagnostic and review, defer X236.
+
 - User decision 13 Dec 23:10. Preserve the entire existing (N) project. Use a
   separate build for the smooth general pressure theorem with selective porting
   of clean general code only. The no-Boozer choice for (N) does not apply to Q1.
@@ -97,7 +105,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   passed 01–11, 17–19, 31–33, 36–38, 42 and all twenty-five proved witnesses. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check or new open lemmas. Use pressure_replay.sh
-  on a completed proof worktree for separate comparator checks.
+  at the end for the comparator checks.
 - See rounds/R24/formalization/benchmarks.md. M190, M193 and M200 optimized
   X151 C/M/N. M200 merged 731507e. All 898 inputs to the statements identical.
   Combined export all six kernels at 4 GiB of virtual address space. Use
@@ -478,8 +486,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Slurm maintenance reservation 15 Dec 00:00–21:00 EST, 1322 nodes.
   X193 replay passed with a 45 min limit. For further jobs check
-  the available window. Use local serialized pressure checks if necessary
-  and gather the outstanding six-kernel replays when capacity returns.
+  the available window. Rely on incremental builds. See 15 Dec decision above.
 
 - X202 proved the nine physical rows of 12 in both gauges at 602bd77.
   No new lemma left open or GAP. Integrated with 19. Only exists_gauged_disk remains.
@@ -498,9 +505,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X210 at 69582e4 proved 24 from the increment clause of 19. No new
   open lemma or GAP. Local combined check passed at b9fd13a, merged c1cd915.
-  After maintenance replay ActiveClockField, RankOneDisk and
-  BinormalSliceRigidity with the next cluster build. 24 depends on 19.
-  15 uses 12.
+  24 depends on 19. 15 uses 12.
 
 - X213–X215 briefs ready for 27–30. See LANES.
 
@@ -549,10 +554,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X207 proved zeroJoin_high_modes and 34 at b35f40f. No new open lemma
   or GAP. Combined at 9739c7d with X201. 14, 34 and 35 proved, merged
-  99a4872. Ordinary check 2,318 s including the queue. Add
-  BinormalMixedRigidity, ZeroPairingJoin and PropagateRotation to
-  the pending replays of ActiveClockField, RankOneDisk and
-  BinormalSliceRigidity. X235 checks on the 9739c7d combined build.
+  99a4872. Ordinary check 2,318 s including the queue.
+  X235 checks on the 9739c7d combined build.
 
 - Local audit of X204 and X209 passed at b9fa90d. Wall time in the axiom
   phase alone exceeded 18 min. X230 brief ready for the cost of
@@ -564,7 +567,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   limitation in Lean axiom summaries. Only allowed axioms missed in the
   pressure probe, planted constructor missed sorryAx. No open dependency
   missing on the exported graph. X235 checks the complete closures.
-  X236 ready after X235, require independent review of both. Baseline
+  X236 deferred. Require independent review of both. Baseline
   and vacuum build remain untouched. Retain all six kernel checks.
 
 - X225 started 2026-12-15 05:43 EST. Astra xhigh, 4-5, 5 GB, 5 h, worktree. the last three half-speed certificate proofs in 23. Close the three finite checks verified independently in the X209 review.

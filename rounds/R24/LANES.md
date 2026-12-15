@@ -1,4 +1,4 @@
-Last updated 2026-12-15 07:54 by the orchestrator
+Last updated 2026-12-15 08:06 by the orchestrator
 
 # Round 24: lanes
 
@@ -73,7 +73,7 @@ X233 reserved for [Both signs of the definite primitive (17)](../../swarm/X233/B
 
 X234 reserved for [Pressure disks before and after centering (18–19)](../../swarm/X234/BRIEF.md), Astra xhigh, after X233.
 
-X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md), Astra xhigh, after X235's coverage findings.
+X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md), Astra xhigh, deferred while proof work takes priority.
 
 Next free IDs: M262 (Claude, on hold), X237 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
