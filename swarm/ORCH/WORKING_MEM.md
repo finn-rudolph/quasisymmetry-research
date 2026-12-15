@@ -614,14 +614,14 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   test passed with a short command during a blocked audit. No checker
   inputs or limits changed.
 
-- X217 started 2026-12-15 08:14 EST. Astra xhigh, 14-15, 5 GB, 5 h, worktree. pressure elimination at a zero Hessian core. Prove the last open lemma for both 39 and 40.
+- X217 at bf5c444 proved pressure_elimination and closed 39 and 40. No new open lemma or GAP. Integrate with X215 and X222.
 
 - X237–X239 ready for 27. See LANES and respect shared files.
 
 - X231 proved witness 12 at 3c45022. No new open lemma or GAP. Reuse the vertical and radial controls in witnesses 13, 15 and 16.
   Incremental check 1c3ec25 passed in 1,916 s, merged 7212946.
 
-- X222 started 2026-12-15 08:34 EST. Astra xhigh, 2-3, 5 GB, 5 h, worktree. signed limits on the pressure conic. Prove the signed asymptotic limits for 20.
+- X222 at 7e870f1 proved signed_limits in 20. No new open lemma or GAP. Combine with X215 and X217.
 
 - X227 started 2026-12-15 08:35 EST. Astra xhigh, 8-11, 5 GB, 5 h, worktree. end behavior for a moving transverse kernel. Prove the five end tests of 13 while X226 handles algebraicity.
 
@@ -630,6 +630,12 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - X215 at e2c9408 assembled 29 and 30 with no new open lemma or GAP. Outstanding dependencies through 23, 25, 26 and 28. Batch with X222.
 
 - X247–X249 briefs ready for witnesses 13, 15, 16. See LANES.
+
+- X214 started 2026-12-15 10:22 EST. Astra xhigh, 4-5, 5 GB, 5 h, worktree. four equations with an independent clock. Prove 28 using 27. Prioritize the conceptual reductions.
+
+- X237 started 2026-12-15 10:38 EST. Astra xhigh, 2-3, 5 GB, 5 h, worktree. the compact velocity identities at the isotropic boundary. Prove the velocity calculation for 27.
+
+- X241 started 2026-12-15 10:56 EST. Astra xhigh, 14-15, 5 GB, 5 h, worktree. logarithmic balances at curvature poles. Prove three end estimates of 25, including the fractional resonance.
 
 ## Round 23
 
