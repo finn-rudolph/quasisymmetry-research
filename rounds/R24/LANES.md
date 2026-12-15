@@ -1,4 +1,4 @@
-Last updated 2026-12-15 03:10 by the orchestrator
+Last updated 2026-12-15 03:13 by the orchestrator
 
 # Round 24: lanes
 
@@ -177,14 +177,14 @@ this table: the ID in the first column, the State in the last, starting with END
 | X196 | rotation when the primitive Hessian vanishes | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-14 20:59, 5 h | ENDED. [39 reduced to two analytic lemmas](../../swarm/X196/REVIEW.md). Astra 179,753,727 tokens. Astra review 5,698,291 tokens. |
 | X197 | meridional geometry at a zero pairing torus | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 21:02, 5 h | ENDED. [Meridional inputs of 34 proved](../../swarm/X197/result.md). Astra 32,664,490 tokens. |
 | X198 | the pressure row equations | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 21:11, 5 h | ENDED. [19 proved](../../swarm/X198/result.md). [All six replays passed](../../swarm/X198/evidence/replay.txt). Astra 30,846,808 tokens. |
-| X199 | algebraicity with finite Fourier residual | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 21:14, 5 h | ENDED. Integration pending. [20 reduced to four named lemmas](../../swarm/X199/REVIEW.md). Astra 221,392,106 tokens. Astra review 7,588,751 tokens. |
-| X200 | places of moving algebraic pressure data | worktree, Astra xhigh, 14-15, 4 GB | 2026-12-14 21:42, 5 h | ENDED. Integration pending. [21 reduced to 13 named lemmas, zero norm proved](../../swarm/X200/REVIEW.md). Astra 190,067,527 tokens. Astra review 7,559,302 tokens. |
+| X199 | algebraicity with finite Fourier residual | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 21:14, 5 h | ENDED. [20 reduced to four named lemmas](../../swarm/X199/REVIEW.md). Astra 221,392,106 tokens. Astra review 7,588,751 tokens. |
+| X200 | places of moving algebraic pressure data | worktree, Astra xhigh, 14-15, 4 GB | 2026-12-14 21:42, 5 h | ENDED. [21 reduced to 13 named lemmas, zero norm proved](../../swarm/X200/REVIEW.md). Astra 190,067,527 tokens. Astra review 7,559,302 tokens. |
 | X202 | physical rows of the rank one disk | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-14 22:05, 5 h | ENDED. [Physical rows of 12 proved](../../swarm/X202/result.md). Astra 4,895,131 tokens. |
 | X204 | the transverse kernel invariants | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 22:08, 5 h | REVIEWING. Fixed curvature in 13 proved locally. Seven moving lemmas remain. Build passed, axiom audit timed out. Astra 119,844,617 tokens. Astra xhigh since 03:09. |
 | X208 | the two moving conics at P5 | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 22:11, 5 h | ENDED. [22 deduced from 19–21 via a new invariant](../../swarm/X208/result.md). Astra 21,108,038 tokens. |
 | X209 | quartic transport and rigidity at P6 | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-14 22:19, 5 h | RUNNING. [Brief](../../swarm/X209/BRIEF.md). Prove 23 allowing both phases and both fourth degree modes. |
 | X210 | the clock and the curvature field | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 22:39, 5 h | ENDED. [All seven claims of 24 from 19](../../swarm/X210/result.md). Astra 123,045,209 tokens. |
-| X203 | the gauged disk in the rank one case | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-15 01:47, 5 h | ENDED. Integration pending. [12 proved with the full leaves](../../swarm/X203/result.md). Astra 29,145,462 tokens. |
+| X203 | the gauged disk in the rank one case | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-15 01:47, 5 h | ENDED. [12 proved with the full leaves](../../swarm/X203/result.md). Astra 29,145,462 tokens. |
 | X201 | formal moving arcs in the mixed case | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-15 02:03, 5 h | RUNNING. [Brief](../../swarm/X201/BRIEF.md). Prove the final local implication about the moving arc in 14. |
 | X206 | fixed nonzero modes at zero pairing | worktree, Astra xhigh, 14-15, 4 GB | 2026-12-15 02:35, 5 h | RUNNING. [Brief](../../swarm/X206/BRIEF.md). Prove the fixed mode estimate and separate the two mode arguments in 34. |
 | X216 | the critical mode estimate at a zero Hessian core | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-15 02:59, 5 h | RUNNING. [Brief](../../swarm/X216/BRIEF.md). Prove critical_gain of 39, accounting for the point fit. |
