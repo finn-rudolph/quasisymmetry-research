@@ -1,4 +1,4 @@
-STATUS 18:55 | now: reconstructed reduced to 6 named physical links (induction proved) | since last: RankDiskReconstruct{Step,Induction,Jet,Links} built | next: check.sh, then prove links (jet calculus)
+STATUS 19:16 | now: proving jet_comp (jets of f∘H, the analytic input of both source links) | since last: check.sh PASS on a8d265e; jet calculus, shear, potential; jet_normalized and jet_force proved from jet_comp | next: jet_comp, then final check.sh and result.md
 
 # M253 notes
 
@@ -26,3 +26,16 @@ Split into
   `jet_tangent`, `jet_norm`, `jet_area`, `jet_curl`), proved base data, `reconstructed_of_links`,
   `rows_of_links`.
 - `RankDiskPhysical.reconstructed := reconstructed_of_links hd hdiag` (branch hypothesis unused).
+
+## State (19:16)
+
+- `RankDiskReconstructCalculus`: Leibniz (`jet_mul`), `jet_du`, `jet_dv`, `jetPoly_mul`.
+- `RankDiskReconstructShear`: `jet_shear` (jets of `G(x, z - s x)` = substituted Taylor polynomial).
+- `RankDiskReconstructPotential`: `jet_potential` (jets of `H ∘ unshear` through 5 = potential; uses
+  `hdiag`, `H_zero`, `critical`).
+- `RankDiskReconstructSource`: jets of constants/coordinates/sums/Euler field; `jet_normalized` from
+  `jet_comp` (open: jets of `f ∘ H` for `f` smooth on `[0, δ)`).
+- `RankDiskReconstructForce`: `jet_force` from `jet_comp` (slopes `p'`, `a'`) and the jets of
+  `1/(1+x)²` (= `invF`).
+- Open now: `jet_comp`, `jet_tangent`, `jet_norm`, `jet_area`, `jet_curl` (plus the unchanged
+  `exists_gauged_disk`, `rows`).
