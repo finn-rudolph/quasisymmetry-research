@@ -257,3 +257,4 @@ report).
 | 12-15 14:53 | X240/columns | SUB | 33143664 | Driver 00578b6, private pressure comparison, 8 cores and 128 GiB, 4 h on mit_preemptable. |
 | 12-15 14:53 | X240/algebra | SUB | 33143668 | Driver 00578b6, private pressure comparison, 8 cores and 128 GiB, 4 h on mit_preemptable. |
 | 12-15 14:53 | X240/slices | SUB | 33143670 | Driver 00578b6, private pressure comparison, 8 cores and 160 GiB, 4 h on mit_preemptable. |
+| 12-15 14:55 | X241/reverse | OUT | 33141842 | COMPLETED (exit 0:0) on mit_preemptable, node2414, 2 cores, 100G; start 12-15 14:43, end 12-15 14:54, elapsed 669 s (limit 01:30:00); no restart; batch step peak 7.2 GB. No gen_solve output in the log; it ends: `Target checks X241 0ab2a7fab0966f0dd7a259c50db108235be3051a passed.`; shell_job rc=0. Logs `rounds/R24/cluster_out/X241_reverse/reverse_33141842.txt`. 0ab2a7f passed Stationary.Reverse.verified with only standard axioms. |

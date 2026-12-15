@@ -99,7 +99,7 @@ Read in separate calls so no file is truncated.
   in JOBS. X241/third 33138838, X241/waves 33138839, X227 33138840,
   X219 33138849 and X225 33138882. All five building as of 14:26.
   X241/even 33139890 at 951d220 submitted 14:28, 100 GiB, 90 min.
-  X241/reverse 33141842 at 0ab2a7f submitted 14:39, 100 GiB 90 min.
+  X241/reverse 33141842 passed at 0ab2a7f. Awaiting X241/even after restart.
   X241/third FAILED at third_leading, testN = true. X241 finds the exact discrepancy is
   497664 n³ c₂₁ (1+i²). The right side also needs i² = −1.
   X241/third2 on dd89b11, job 33142566, confirmed the correction.
