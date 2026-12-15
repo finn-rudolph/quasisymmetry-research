@@ -41,7 +41,7 @@ theorem variable_rep {i : ℕ} {z : ℂ} (hi : i ≠ 0) (he : y i = algebraMap �
     Rep c b y (v i) (algebraMap ℂ F⸨X⸩ z) := by
   apply Rep.exactVal _ (Bound.scalar _)
   rw [constant_map,← he]
-  simpa only [atZ,hi] using var (atZ y) i
+  simpa [atZ,hi] using var (atZ y) i
 
 theorem bound_jet {n : ℤ} (hs : Stable b w.L) (hv : Bound b n 0 a.V)
     (hf : Bound b n 0 f) (k : ℕ) : Bound b n 0 (a.jet w.L f k) := by
