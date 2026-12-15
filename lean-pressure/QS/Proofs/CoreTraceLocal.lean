@@ -93,6 +93,24 @@ theorem jetArray_flat {O : Set E3} (hO : IsOpen O) {X Y : E3 → E3}
     iteratedFDeriv ℝ m (jetArray X Y i) x = 0 :=
   IsFlatAt.pds hO hx (contDiffOn_pairComp hX hY i.2.2) (hflat i.2.2) (List.ofFn i.2.1) m
 
+/-- The Laplacian commutes with coordinate derivatives of smooth functions. -/
+theorem lap_pds_eqOn {O : Set E3} (hO : IsOpen O) {g : E3 → ℝ} (hg : ContDiffOn ℝ ∞ g O) :
+    ∀ L : List (Fin 3), EqOn (lap (pds L g)) (pds L (lap g)) O
+  | [] => fun _ _ => rfl
+  | i :: L => fun y hy => by
+    rw [pds_cons, pds_cons, lap_pd hO (contDiffOn_pds hO hg L) i hy]
+    exact pd_congr hO (lap_pds_eqOn hO hg L) i hy
+
+/-- `pd j` of an entry of order `n < 3` is the entry of order `n + 1` with direction list
+`j :: l`. -/
+theorem pd_jetArray {X Y : E3 → E3} {n : ℕ} (hn : n + 1 < 4) (l : Fin n → Fin 3)
+    (k : Fin 3 ⊕ Fin 3) (j : Fin 3) :
+    pd j (pds (List.ofFn l) (pairComp X Y k)) =
+      jetArray X Y ⟨⟨n + 1, hn⟩, (Fin.cons j l, k)⟩ := by
+  simp only [jetArray]
+  rw [List.ofFn_succ]
+  simp [pds_cons]
+
 /-- The 3-jet array satisfies the elliptic inequality of `unique_continuation` wherever (8) holds:
 for order below three `ΔY` is a first derivative of the array, and in order three it is
 `∂³Δ(X, Y)`, bounded by the 4-jet, itself made of the array and its first derivatives. -/
@@ -101,7 +119,90 @@ theorem jet_system {O : Set E3} (hO : IsOpen O) {X Y : E3 → E3}
     (h8 : ∀ y ∈ O, ∑ l : Fin 3 → Fin 3, ∑ k : Fin 3 ⊕ Fin 3,
       |pds (List.ofFn l) (lap (pairComp X Y k)) y| ≤ C * jetNorm 4 X Y y) :
     ∃ C' : ℝ, ∀ y ∈ O, ∑ i, |lap (jetArray X Y i) y| ≤
-      C' * ∑ i, (|jetArray X Y i y| + ∑ j : Fin 3, |pd j (jetArray X Y i) y|) := sorry
+      C' * ∑ i, (|jetArray X Y i y| + ∑ j : Fin 3, |pd j (jetArray X Y i) y|) := by
+  set N₀ : ℝ := ∑ n ∈ Finset.range (4 + 1), ∑ _l : Fin n → Fin 3, ∑ _k : Fin 3 ⊕ Fin 3, (1 : ℝ)
+    with hN₀
+  have hN₀0 : 0 ≤ N₀ := Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ =>
+    Finset.sum_nonneg fun _ _ => zero_le_one
+  set c : ℝ := 3 + max C 0 * N₀ with hc
+  refine ⟨(Fintype.card JetIndex : ℝ) * c, fun y hy => ?_⟩
+  set S := ∑ i, (|jetArray X Y i y| + ∑ j : Fin 3, |pd j (jetArray X Y i) y|) with hS
+  have hterm : ∀ i : JetIndex, 0 ≤ |jetArray X Y i y| + ∑ j : Fin 3, |pd j (jetArray X Y i) y| :=
+    fun i => add_nonneg (abs_nonneg _) (Finset.sum_nonneg fun _ _ => abs_nonneg _)
+  have hS0 : 0 ≤ S := Finset.sum_nonneg fun i _ => hterm i
+  have hle : ∀ i : JetIndex,
+      |jetArray X Y i y| + ∑ j : Fin 3, |pd j (jetArray X Y i) y| ≤ S := fun i =>
+    Finset.single_le_sum (f := fun i =>
+      |jetArray X Y i y| + ∑ j : Fin 3, |pd j (jetArray X Y i) y|)
+      (fun i _ => hterm i) (Finset.mem_univ i)
+  have hval : ∀ i : JetIndex, |jetArray X Y i y| ≤ S := fun i =>
+    (le_add_of_nonneg_right (Finset.sum_nonneg fun _ _ => abs_nonneg _)).trans (hle i)
+  have hpd : ∀ (i : JetIndex) (j : Fin 3), |pd j (jetArray X Y i) y| ≤ S := fun i j =>
+    ((Finset.single_le_sum (f := fun j => |pd j (jetArray X Y i) y|)
+      (fun _ _ => abs_nonneg _) (Finset.mem_univ j)).trans
+      (le_add_of_nonneg_left (abs_nonneg _))).trans (hle i)
+  -- The 4-jet is bounded by the array and its first derivatives.
+  have hjet : jetNorm 4 X Y y ≤ N₀ * S := by
+    have hpt : ∀ n ∈ Finset.range (4 + 1), ∀ (l : Fin n → Fin 3) (k : Fin 3 ⊕ Fin 3),
+        |pds (List.ofFn l) (pairComp X Y k) y| ≤ S := by
+      intro n hn l k
+      rw [Finset.mem_range] at hn
+      by_cases h3 : n < 4
+      · exact hval ⟨⟨n, h3⟩, (l, k)⟩
+      · obtain rfl : n = 4 := by omega
+        rw [List.ofFn_succ, pds_cons]
+        exact hpd ⟨⟨3, by norm_num⟩, (fun i => l i.succ, k)⟩ (l 0)
+    calc jetNorm 4 X Y y
+        ≤ ∑ n ∈ Finset.range (4 + 1), ∑ _l : Fin n → Fin 3, ∑ _k : Fin 3 ⊕ Fin 3, S :=
+          Finset.sum_le_sum fun n hn => Finset.sum_le_sum fun l _ =>
+            Finset.sum_le_sum fun k _ => hpt n hn l k
+      _ = N₀ * S := by
+          rw [hN₀]; simp only [Finset.sum_mul, one_mul]
+  -- Each entry.
+  have hentry : ∀ i : JetIndex, |lap (jetArray X Y i) y| ≤ c * S := by
+    rintro ⟨⟨n, hn⟩, l, k⟩
+    by_cases h3 : n < 3
+    · -- `Δ Yᵢ = Σⱼ ∂ⱼ Y_{j :: l}`.
+      have e1 : lap (jetArray X Y ⟨⟨n, hn⟩, (l, k)⟩) y =
+          ∑ j : Fin 3, pd j (jetArray X Y ⟨⟨n + 1, by omega⟩, (Fin.cons j l, k)⟩) y := by
+        simp only [lap]
+        refine Finset.sum_congr rfl fun j _ => ?_
+        rw [← pd_jetArray (X := X) (Y := Y) (n := n) (show n + 1 < 4 by omega) l k j]
+        rfl
+      rw [e1]
+      calc |∑ j : Fin 3, pd j (jetArray X Y ⟨⟨n + 1, by omega⟩, (Fin.cons j l, k)⟩) y|
+          ≤ ∑ j : Fin 3, |pd j (jetArray X Y ⟨⟨n + 1, by omega⟩, (Fin.cons j l, k)⟩) y| :=
+            Finset.abs_sum_le_sum_abs _ _
+        _ ≤ ∑ _j : Fin 3, S := Finset.sum_le_sum fun j _ => hpd _ j
+        _ = 3 * S := by simp
+        _ ≤ c * S := by
+            apply mul_le_mul_of_nonneg_right _ hS0
+            rw [hc]; linarith [mul_nonneg (le_max_right C 0) hN₀0]
+    · obtain rfl : n = 3 := by omega
+      have e1 : lap (jetArray X Y ⟨⟨3, hn⟩, (l, k)⟩) y =
+          pds (List.ofFn l) (lap (pairComp X Y k)) y :=
+        lap_pds_eqOn hO (contDiffOn_pairComp hX hY k) (List.ofFn l) hy
+      rw [e1]
+      have h1 : |pds (List.ofFn l) (lap (pairComp X Y k)) y| ≤
+          ∑ l' : Fin 3 → Fin 3, ∑ k' : Fin 3 ⊕ Fin 3,
+            |pds (List.ofFn l') (lap (pairComp X Y k')) y| :=
+        (Finset.single_le_sum (f := fun k' => |pds (List.ofFn l) (lap (pairComp X Y k')) y|)
+          (fun _ _ => abs_nonneg _) (Finset.mem_univ k)).trans
+          (Finset.single_le_sum (f := fun l' : Fin 3 → Fin 3 => ∑ k' : Fin 3 ⊕ Fin 3,
+            |pds (List.ofFn l') (lap (pairComp X Y k')) y|)
+            (fun _ _ => Finset.sum_nonneg fun _ _ => abs_nonneg _) (Finset.mem_univ l))
+      calc |pds (List.ofFn l) (lap (pairComp X Y k)) y|
+          ≤ C * jetNorm 4 X Y y := h1.trans (h8 y hy)
+        _ ≤ max C 0 * jetNorm 4 X Y y :=
+            mul_le_mul_of_nonneg_right (le_max_left C 0) (jetNorm_nonneg y)
+        _ ≤ max C 0 * (N₀ * S) := mul_le_mul_of_nonneg_left hjet (le_max_right C 0)
+        _ ≤ c * S := by
+            rw [hc, ← mul_assoc]
+            nlinarith [mul_nonneg (le_max_right C 0) hN₀0]
+  calc ∑ i, |lap (jetArray X Y i) y| ≤ ∑ _i : JetIndex, c * S :=
+        Finset.sum_le_sum fun i _ => hentry i
+    _ = (Fintype.card JetIndex : ℝ) * c * S := by
+        rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_assoc]
 
 /-- **Local vanishing.** Near a core point with nonzero binormal entry, `U = 0`. -/
 theorem local_vanishing {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
