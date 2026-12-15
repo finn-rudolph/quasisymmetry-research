@@ -1,4 +1,4 @@
-Last updated 2026-12-14 21:11 by the orchestrator
+Last updated 2026-12-14 21:13 by the orchestrator
 
 # Round 24: lanes
 
@@ -41,7 +41,9 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The four unstarted proof briefs moved from M258–M261 to X187–X190.
 
-Next free IDs: M262 (Claude, on hold), X199 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X199 reserved for [algebraicity in 20](../../swarm/X199/BRIEF.md), Astra xhigh.
+
+Next free IDs: M262 (Claude, on hold), X200 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -143,7 +145,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X194 | formal rotation at the core | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 19:46, 4 h | ENDED. [36 proved even without speed density](../../swarm/X194/result.md). Astra 20,207,985 tokens. |
 | X187 | the remaining Frenet identities | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-14 19:54, 5 h | ENDED. [32 proved](../../swarm/X187/result.md). Astra 13,132,161 tokens. |
 | X188 | the local chart near a definite axis | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 19:55, 5 h | ENDED. Integration pending. [17 proved](../../swarm/X188/result.md). Astra 24,442,709 tokens. |
-| X189 | local continuation at nonzero pairing | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 20:36, 5 h | RUNNING. [Brief](../../swarm/X189/BRIEF.md). Prove the local Carleman implication required for 33. |
+| X189 | local continuation at nonzero pairing | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-14 20:36, 5 h | ENDED. Integration pending. [Local continuation in 33 proved](../../swarm/X189/result.md). Astra 17,515,082 tokens. |
 | X190 | fourth degree identities in the mixed case | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-14 20:38, 5 h | RUNNING. [Brief](../../swarm/X190/BRIEF.md). Connect two proved identities in 14 and 15 and finish degree four. |
 | X195 | the velocity jet in the rank one disk | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 20:47, 5 h | ENDED. Integration pending. [Reconstruction in 12 proved](../../swarm/X195/result.md). Astra 9,400,557 tokens. |
 | X196 | rotation when the primitive Hessian vanishes | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-14 20:59, 5 h | RUNNING. [Brief](../../swarm/X196/BRIEF.md). Prove 39 allowing arbitrary quartic and higher terms. |
