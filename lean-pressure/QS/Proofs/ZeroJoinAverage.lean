@@ -12,8 +12,10 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 primitive is close to `Ψ`, X155/continuation §1: "Since `DΨ = -v · ∇Ψ`, angular integration
 bounds `Ψ - ψ` as in (1)". Order zero: along the rotation orbit
 `d/du Ψ(T_u x) = ∇Ψ · R = -∇Ψ · v` (as `∇Ψ = B × K ⊥ K`), so
-`|Ψ - ψ| ≤ 2π sup |∇Ψ| sup |v|` over the orbit. An input of the reference `B_*` of the open
-`zeroJoin_fixed_mode`; not used by the proof of 34. -/
+`|Ψ - ψ| ≤ 2π sup |∇Ψ| sup |v|` over the orbit. First order, without differentiating `ψ`:
+`|(Ψ - ψ)(x) - (Ψ - ψ)(y)| ≤ 2π L |x - y|` when `⟨∇Ψ, v⟩` varies by at most `L |x - y|` between
+the two orbits. Inputs of the reference `B_*` of the open `zeroJoin_fixed_mode`; not used by the
+proof of 34. -/
 
 public section
 
@@ -82,5 +84,62 @@ theorem ZeroJoinSetting.abs_sub_orbitMean_le (h : ZeroJoinSetting V B p s I Φ K
       ≤ (2 * π)⁻¹ * (G * F * (2 * π) * (2 * π)) :=
         mul_le_mul_of_nonneg_left hint (inv_nonneg.2 two_pi_pos.le)
     _ = 2 * π * (G * F) := by field_simp
+
+/-- **`Ψ - ψ` has small variation** (first order of "angular integration bounds `Ψ - ψ` ... also
+after any fixed number of derivatives"). If `g = ⟨∇Ψ, v⟩` varies by at most `L |x - y|`
+between corresponding points `T_t x`, `T_t y` of the two orbits (e.g. `g` is `L`-Lipschitz on
+a set containing both orbits, as `T_t` is an isometry), then
+`|(Ψ - ψ)(x) - (Ψ - ψ)(y)| ≤ 2π L |x - y|`. -/
+theorem ZeroJoinSetting.abs_sub_orbitMean_sub_le
+    (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀) {x y : E3}
+    (hx : ∀ u, rotatePoint o e u x ∈ V) (hy : ∀ u, rotatePoint o e u y ∈ V) {L : ℝ}
+    (hL : ∀ t, |inner ℝ (gradient Ψ (rotatePoint o e t x))
+        ((K - rotationField o e) (rotatePoint o e t x)) -
+      inner ℝ (gradient Ψ (rotatePoint o e t y))
+        ((K - rotationField o e) (rotatePoint o e t y))| ≤ L * ‖x - y‖) :
+    |(Ψ x - orbitMean o e Ψ x) - (Ψ y - orbitMean o e Ψ y)| ≤ 2 * π * (L * ‖x - y‖) := by
+  set D := fun z u => Ψ (rotatePoint o e u z) - Ψ z with hD
+  have hdx := fun u => h.hasDerivAt_primitive_rotate (hx u)
+  have hdy := fun u => h.hasDerivAt_primitive_rotate (hy u)
+  have hLy : 0 ≤ L * ‖x - y‖ := (abs_nonneg _).trans (hL 0)
+  -- the difference of the two increments over `[0, u]`
+  have hseg : ∀ u ∈ Icc 0 (2 * π), ‖D x u - D y u‖ ≤ L * ‖x - y‖ * (2 * π) := by
+    intro u hu
+    have hmv := norm_image_sub_le_of_norm_deriv_le_segment' (a := 0) (b := 2 * π)
+      (f := fun t => Ψ (rotatePoint o e t x) - Ψ (rotatePoint o e t y)) (C := L * ‖x - y‖)
+      (fun t _ => ((hdx t).sub (hdy t)).hasDerivWithinAt)
+      (fun t _ => by rw [Real.norm_eq_abs, neg_sub_neg, abs_sub_comm]; exact hL t) u hu
+    simp only [rotatePoint_zero] at hmv
+    have e1 : D x u - D y u = Ψ (rotatePoint o e u x) - Ψ (rotatePoint o e u y) - (Ψ x - Ψ y) := by
+      simp only [hD]; ring
+    rw [e1]
+    exact hmv.trans (mul_le_mul_of_nonneg_left (by linarith [hu.1, hu.2]) hLy)
+  have hcx : Continuous fun t => Ψ (rotatePoint o e t x) :=
+    continuous_iff_continuousAt.2 fun t => (hdx t).continuousAt
+  have hcy : Continuous fun t => Ψ (rotatePoint o e t y) :=
+    continuous_iff_continuousAt.2 fun t => (hdy t).continuousAt
+  have hmean : ∀ z, Continuous (fun t => Ψ (rotatePoint o e t z)) →
+      Ψ z - orbitMean o e Ψ z = -((2 * π)⁻¹ * ∫ u in (0 : ℝ)..2 * π, D z u) := by
+    intro z hc
+    simp only [hD]
+    rw [intervalIntegral.integral_sub (hc.intervalIntegrable _ _) intervalIntegrable_const,
+      intervalIntegral.integral_const, orbitMean, smul_eq_mul, sub_zero, mul_sub,
+      ← mul_assoc (2 * π)⁻¹ (2 * π), inv_mul_cancel₀ two_pi_pos.ne', one_mul]
+    ring
+  have hix : IntervalIntegrable (fun u => D x u) MeasureTheory.volume 0 (2 * π) :=
+    (hcx.sub continuous_const).intervalIntegrable _ _
+  have hiy : IntervalIntegrable (fun u => D y u) MeasureTheory.volume 0 (2 * π) :=
+    (hcy.sub continuous_const).intervalIntegrable _ _
+  rw [hmean x hcx, hmean y hcy, ← neg_sub', abs_neg, ← mul_sub,
+    ← intervalIntegral.integral_sub hix hiy, abs_mul, abs_of_pos (inv_pos.2 two_pi_pos)]
+  have hint := intervalIntegral.norm_integral_le_of_norm_le_const (a := 0) (b := 2 * π)
+    (C := L * ‖x - y‖ * (2 * π)) (f := fun u => D x u - D y u) fun u hu => by
+      rw [uIoc_of_le two_pi_pos.le] at hu
+      exact hseg u (Ioc_subset_Icc_self hu)
+  rw [sub_zero, abs_of_pos two_pi_pos, Real.norm_eq_abs] at hint
+  calc (2 * π)⁻¹ * |∫ u in (0 : ℝ)..2 * π, (D x u - D y u)|
+      ≤ (2 * π)⁻¹ * (L * ‖x - y‖ * (2 * π) * (2 * π)) :=
+        mul_le_mul_of_nonneg_left hint (inv_nonneg.2 two_pi_pos.le)
+    _ = 2 * π * (L * ‖x - y‖) := by field_simp
 
 end QS
