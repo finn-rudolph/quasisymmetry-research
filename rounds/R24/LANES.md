@@ -21,6 +21,7 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 - User approved the [staged cleanup](../../swarm/X252/result.md) at 14:40 on 15 Dec.
   X252 writes a short calculation index. Keep named applications in Proofs.
+  Finish X225. Defer X250’s shortcut for 23 unless a real obstacle appears.
   1. Move large checks for 23 after X225 settles. Repair generation and
      verify reproduction in scratch. Leave X240's timing copies alone.
   2. Move 13's large checks together after X227 and dependent work settles.

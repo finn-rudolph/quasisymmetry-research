@@ -77,8 +77,9 @@ Read in separate calls so no file is truncated.
   the bulky calculations to Data. Then 13 as one coordinated migration of
   X204, X226 and X227, then 14. Short applications stay in Proofs.
   Include generator links, imports, tests, register and scratch reproduction.
-  Keep active work and X240 timing copies intact. X250's shortcut for
-  23 awaits separate user decision. See 08b56a1 for new band.py evidence.
+  Keep active work and X240 timing copies intact. User 14:41, finish
+  X225. Defer X250's shortcut for 23 unless a real obstacle appears.
+  See 08b56a1 for new band.py evidence.
 
 - User, 15 Dec 13:25. Follow the four practices from R20. Separate
   large certificate work from the mathematics. First prove how a named
@@ -723,7 +724,7 @@ Read in separate calls so no file is truncated.
 
 - X250 at 23d91c1 proposes a direct contradiction at the fast point of
   statement 20. X224 reassigned to this implementation in its brief.
-  Prioritize next free proof slot. See X250 for the calculation and
+  X224 running. See X250 for the calculation and
   any correction since. Preserve frozen targets.
 - X250 at 88c01ef gave initial modular evidence for a smaller cut and
   a proposed shortcut to the bounded-speed argument of 28. Passed to
