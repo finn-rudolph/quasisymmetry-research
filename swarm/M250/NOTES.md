@@ -1,11 +1,11 @@
-STATUS 19:07 | now: further general inputs of the open mode lemmas | since last: zero mode closed (00e5eef); proved inputs of §§3-4: interpolation (1) in one variable, return/period lemma, nonzero curvature point, node lemma; check PASS at 5ce448a; result.md drafted | next: refine result.md, final check by 22:30
+STATUS 19:25 | now: optional extras (gradient of the rotation average) | since last: proved inputs of §§3-4 in the setting: exact strain equations from 03 + reference error bound, field reconstruction, |Ψ-ψ| bound, Fourier decay, node transfer (11); check PASS at 53b09ac; result.md current | next: final check, result.md, sync before 22:30
 
 # M250 notes · 34 ZeroPairingJoin
 
 Run Lean with `../swarm/sw lean-pressure M250 ...` from `lean-pressure/` (the sandbox scope caps at 4 GB;
 env-var prefixes on the command line are refused by the permission layer). Deadline 22:58 EST.
 
-## State at 5ce448a
+## State at 53b09ac
 
 `QS.ZeroPairingJoin.proof` (in `QS/Proofs/ZeroPairingJoin.lean`) depends on exactly
 `QS.zeroJoin_fixed_mode`, `QS.zeroJoin_high_modes` (`QS/Proofs/ZeroJoinEstimates.lean`).
@@ -27,7 +27,11 @@ Everything else is proved:
 | `ZeroJoinReturn` | periodic linear ODE: `|e^Λ - 1| |y(0)| ≤ ϱ ε P`; pure phase form (§3 period conditions, X186 §4) |
 | `ZeroJoinCurve` | a closed regular C² plane curve has a point with `x'y'' - y'x'' ≠ 0` (§3 last step) |
 
-The last four are general and are inputs of the open lemmas; `check.sh` builds every file under `QS/`.
+| `ZeroJoinDecay` | Fourier decay `|ĝ(n)| ≤ C/|n|^k` from `k` derivatives |
+| `ZeroJoinAverage` | `|Ψ - ψ| ≤ 2π sup|∇Ψ| sup|v|` on a rotation orbit |
+| `ZeroJoinStrain` | exact strain eqs for v (from 03, proved): div v = 0, (L_v g)(B,·) = -h dΨ, Bh = 0, h ≤ C|Dv|; error for any reference; |K|²B = K×∇Ψ + AK |
+
+These are inputs of the open lemmas (all sorry-free, checked with #print axioms); `check.sh` builds every file under `QS/`.
 `result.md` (draft, committed) has the full account; keep it in sync.
 | `ZeroJoinLocal` | global estimate on one slab from the three; K = R on an open W ⊇ S |
 | `ZeroPairingJoin` | collar interval E ⊆ D from W |
