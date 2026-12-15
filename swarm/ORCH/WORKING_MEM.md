@@ -739,6 +739,10 @@ Read in separate calls so no file is truncated.
 
 - X251 started 2026-12-15 13:37 EST. Astra xhigh, 2-3, 5 GB, 5 h, worktree. the weighted section for three projective arguments. Implement X250’s smaller calculation for X239 and statements 13, 20 and 27.
 
+- X253 prepared for X250's atlas argument in 42 after review.
+  X241/certificates.md on its branch identifies separate disk identities
+  in 25 for dedicated certificate lanes. Check overlaps before assigning.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
@@ -933,4 +937,4 @@ Read in separate calls so no file is truncated.
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X253 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X254 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
