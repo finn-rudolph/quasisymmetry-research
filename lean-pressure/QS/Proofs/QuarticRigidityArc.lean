@@ -120,8 +120,8 @@ theorem bound_conflict {K : Type*} [Field K] [Algebra ℝ K] [CharZero K]
     (hp : 0 < p) (ht : t ≤ 0) (hθ : v.θ = p)
     (hP : Place.small 0 10 P = true)
     (hR : Place.limited 0 3 R = true) (hS : Place.limited 0 2 S = true)
-    (he : -414720 * (a 2 * a 6 ^ 10) + (eval a P + D^[7] T * eval a R +
-      D^[8] T * eval a S) = 0) : False := by
+    (he : balance P R S a (D^[7] T) (D^[8] T)) : False := by
+  unfold balance at he
   rw [hj.a6] at he
   obtain ⟨ε,hw⟩ := hj.stationary hp ht hθ
   have hu := hw.u

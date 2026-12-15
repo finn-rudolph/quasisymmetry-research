@@ -1,5 +1,7 @@
 """Particular P6 input and verified checkpoint producers.
-Run swarm/sw run X209 lean-pressure/gen/quartic_last.py.
+Run swarm/sw run X209 lean-pressure/gen/quartic_last.py 0 --endpoints
+to reproduce the checked-in modules. Omit --endpoints to emit also
+the candidate split reductions for the two half-speed entries.
 """
 from quartic_conic import Curve, conic, mon, var, cO, b, free, adv, checked, tab
 from quartic_basis import certificate, define
@@ -40,7 +42,12 @@ def minor(n,x,i):
 
 
 class Last(Curve):
+    endpoints = False
+
     def emit(self,name,out,extra=''):
+        # HalfDirect takes over at the first longitudinal checkpoint.
+        if self.endpoints and self.dep == 'HalfLong5Part0':
+            return
         if getattr(self,'large',False):
             out = ['-- Several thousand terms in an entry and its comparison.\nset_option maxRecDepth 65536\n'] + out
         super().emit(name,out,extra)
@@ -138,8 +145,32 @@ theorem before {{d : PressureData}} {{J : Set ℝ}} {{A ω l₀ : ℝ}}
   exact ⟨hb, repT_eqv hi.env.guards (rep_wP hi (hb.mono (by decide)))
     (triple_check bwN_check bwL_check bwT_check)⟩'''])
 
+    def half_entries(self,I,X,W):
+        """Read the two pressure entries from the symbolic HalfDirect shape."""
+        self.dep = 'HalfDirect'
+        for u,i,j,F in [('u',2,3,b.PuOf), ('v',3,2,b.PvOf)]:
+            name = f'p{u}{i}{j}'
+            out = []
+            tab(out,name,coeffO(i,j,F(5,I,W,X)))
+            out.append(f'''theorem {name}_check : eqvO
+    (coeffO {i} {j} (p{u}P 5 (fifth 2) (wP 5 (fifth 2) rawBf5) rawBf5)) {name} = true := sorry
+
+theorem {name}_rep {{d : PressureData}} {{J : Set ℝ}} {{A ω l₀ : ℝ}}
+    (h : ConicInput d J (↑(2 : ℕ)) A ω l₀) :
+    Rep (vars d A ω) J B (Pressure.axial (Pressure.coeff (Pressure.P{u} d (before5 d)) {i} {j})) {name} := by
+  have hi := fifth_ok h
+  have hx := raw_before_rep h
+  have hw := rep_wP hi (hx.mono (by decide))
+  have hp := rep_p{u}P hi hw (hx.mono (by decide))
+  exact rep_eqv hi.env.guards (rep_coeff hp (i := {i}) (j := {j}) (by decide)) {name}_check''')
+            self.emit(name.upper(),out,'public import QS.Proofs.QuarticRigidityLast')
+        return ['pu23','pv32']
+
     def entry(self,I,X,W,j):
         # Terminal column j uses [u^(4-j) v^(j+1)]Pu and [u^(5-j) v^j]Pv.
+        if self.a == 2 and self.endpoints:
+            assert j == 2
+            return self.half_entries(I,X,W)
         names = []
         shape,wind,real,proof = ('x5','wx','Pressure.shape d 5','ready5') if not j else ('bf5','bw','before5 d','before')
         for k,u in enumerate('uv'):
@@ -270,4 +301,5 @@ if __name__ == '__main__':
     only = int(sys.argv[1]) if len(sys.argv)>1 else 0
     for a in ((only,) if only else (1,2)):
         c = Last(a)
+        c.endpoints = '--endpoints' in sys.argv[2:]
         c.compute(*c.fourth(*c.small()))
