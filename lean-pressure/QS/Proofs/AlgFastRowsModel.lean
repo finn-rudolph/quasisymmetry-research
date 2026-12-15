@@ -30,16 +30,15 @@ theorem cancel {k : ℕ} (h : Bound b n d ((k:F⸨X⸩)*f)) (hk : k ≠ 0) :
     rw [coeff_nat] at he
     exact he.cancel hk
 
+theorem singleton (y : ℕ → F) (t : ℤ × ℕ) (ht : digit t.2 0 = 1) :
+    val (atZ y) (raw [t]) = single 1 ((val (atZ y) (raw [t])).coeff 1) := by
+  change Cert.eval (atZ y) [t] = single 1 ((Cert.eval (atZ y) [t]).coeff 1)
+  rw [eval_cons,eval_nil,add_zero,term_atZ,ht,Nat.cast_one,coeff_single_same]
+
 theorem tilt_series (w : Frame p s F) :
     (table w).X = single 1 (w.X.coeff 1) := by
-  change Cert.eval (atZ (read w)) [entry 1 0 0 1 0 1] = _
-  rw [eval_cons,eval_nil,add_zero,term_atZ]
-  have ht := tilt w
-  change (Cert.eval (atZ (read w)) [entry 1 0 0 1 0 1]).coeff 1 = _ at ht
-  rw [eval_cons,eval_nil,add_zero,term_atZ] at ht
-  have he : (digit (entry 1 0 0 1 0 1).2 0 : ℤ) = 1 := by decide +kernel
-  rw [he,coeff_single_same] at ht
-  rw [he,ht]
+  rw [← tilt w]
+  exact singleton (read w) (entry 1 0 0 1 0 1) (by decide)
 
 theorem x_bound (h : Seed w) : Bound (budget w) 14 1 (table w).X := by
   rw [tilt_series]

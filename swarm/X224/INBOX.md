@@ -10,3 +10,7 @@ Read section 2 at git show 61b343a:swarm/X250/REVIEW.md, including normalization
 ## 2026-12-15 15:07 EST · AlgFastRowsModel
 
 Ready for a direct cluster check. If there is no immediate proof bug in the current setup, send the target revision and requested allocation for the ordinary build right away. Keep the direct argument and use what memory it needs.
+
+## 2026-12-15 15:13 EST · Cluster request
+
+X224/model submitted for 4e7bd58, job 33145283, 24 GiB 90 min. Will return log when it finishes.
