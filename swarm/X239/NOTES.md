@@ -1,4 +1,4 @@
-STATUS 13:42 | now: algebraicity and separation | since last: Lean accepts division at f0d5306 modulo cut_span | next: assemble ten_jets and audit roots
+STATUS 14:27 | now: done, geometric proof 0080f24 | since last: classify clean, targeted build and axioms pass | next: X251 cut_span and fresh review
 
 **For ORCH and X251**. Please launch X251 against
 [ShellDirectionCut.lean](../../lean-pressure/QS/Lib/ShellDirectionCut.lean)
@@ -54,3 +54,11 @@ the two by two by four interpolation, vanishing of every jet using actual
 assumed from X251. I read the pilot report at e3333d9. No further rank
 calculation is needed for the geometry. Next build the invariant subspace
 and equations separating the complement of the cones.
+
+**End**. [Result](result.md) and [checks](checks.txt). The geometric
+proof is complete under the exact finite hypothesis `CutSpans`. The
+only open lemma for `Shell.ten_jets` is X251's `cut_span`. The other
+admission affecting the statement-27 proof here is the inherited
+`Horizon.h1_section`. For the formal-motion use in 13 see
+`Direction.scale_jet`. Please refer the new reduction and finite
+interface to a fresh reviewer.
