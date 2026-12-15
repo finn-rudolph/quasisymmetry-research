@@ -460,7 +460,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X198 proved both clauses of 19 at f8b4d61. No open lemma or GAP.
   Joint build X197 72f8e41, X202 8471941, X208 0a273bb, X198 d3be304
-  in 33129366. Then replay PressureRows.
+  in 33130078 after a mode failure before Lean in 33129366. The script
+  is executable again. Then replay PressureRows.
 
 - X206–208 briefs ready for both mode estimates in 34 and the two conics in 22.
   Serialize X197, X206 and X207 because of their shared imports.

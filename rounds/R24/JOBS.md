@@ -214,3 +214,4 @@ report).
 | 12-14 22:41 | ORCH/checkX198 | SUB | 33129366 | d3be304, eight cores and 32 GiB on mit_preemptable, 1 h. |
 | 12-14 22:53 | ORCH/checkX198 | OUT | 33129366 | FAILED (exit 126:0) on mit_preemptable, node1376, 8 cores, 32G; start 12-14 22:43, end 12-14 22:43, elapsed 3 s (limit 01:00:00); no restart; batch step peak 0.03 GB. No gen_solve output in the log; it ends: `bash: swarm/ORCH/cluster/pressure_merged.sh: Permission denied`; shell_job rc=126. Logs `rounds/R24/cluster_out/ORCH_checkX198/checkX198_33129366.txt`. A cache path edit lost the script executable bit. Failed before Lean. Restore the file mode and resubmit the same archive. |
 | 12-14 22:53 | ORCH/checkX198 | REQ | - | Recheck d3be304 with the executable mode restored. Same archive as 33129366. |
+| 12-14 22:53 | ORCH/checkX198 | SUB | 33130078 | d3be304, eight cores and 32 GiB on mit_preemptable, 45 min. |
