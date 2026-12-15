@@ -342,7 +342,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   passed job 33102458, merged de9bfa4.
   Three open lemmas remain for 12. See result for the linear reconstruction.
 
-- M245 started 2026-12-14 16:50 EST. Opus xhigh, 0-1, 4 GB, 5 h, worktree. the low degree identities for 14. Prove row20_identity and row32_identity from the rank one disk recurrence.
+- M245 row20 and row32 of 14 proved at 546ccc3. No new open lemma.
+  M261 to connect row31 and row_jets to 14 and 15, attempt degree four.
 
 - M246 review accepted at 507b667. One open lemma exists_local_disk in 17.
   Combined at fbba194, passed job 33110400, merged ea5be0f.
@@ -365,8 +366,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M250 started 2026-12-14 17:58 EST. Opus xhigh, 4-5, 4 GB, 5 h, worktree. continuation at zero pairing. Develop 34 on regular tori and separate estimates for reuse.
 
-- Queue M257 for formal rotation in 36.
-  M258 follows M252 in 32, M259 follows M246 in 17, M260 follows M249 in 33.
+- Queue M258 follows M252 in 32, M259 follows M246 in 17, M260 follows M249 in 33.
   All three reductions reviewed and integrated. Respect the reporting corrections in the reviews.
 
 - M252 accepted at 4c0024b. Only jet_energy and jet_moment remain in 32.
