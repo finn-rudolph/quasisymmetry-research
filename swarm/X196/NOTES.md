@@ -1,4 +1,4 @@
-STATUS 00:37 | now: finish the two periodic primitives and the inclination estimates | since last: actual frame, weighted normalization, transfer to ordinary derivatives and current defect rows | next: replace first_descent
+STATUS 00:52 | now: angular pressure and shear estimates | since last: square_fit proved and critical_gain reduced to modal estimates, 39 builds | next: shrink pressure_elimination and audit
 Worktree X196. Only lean-pressure/QS/Proofs/CoreZero*.lean and ZeroHessianRotation.lean.
 See BRIEF.md. Workstation deadline 02:00 EST. No source GAP seen.
 CoreZeroShell.near_of_shell uses 33 under positive pairing, order zero, and
@@ -217,3 +217,19 @@ by K(B·K)=0. This suffices even for a third transverse slot and
 one angular slot. The intended integration in CoreZeroOpen uses
 c = Cylinder.Patch.mk b T ht after fit_recovery and
 Cylinder.Chart.square ht c.flat c.vertical c.clock c.inclinations c.errors.
+
+00:52. No INBOX. CoreZeroFitMeans, CoreZeroFitTilt, CoreZeroModal and
+CoreZeroOpen compiled and build 39 passed (6513 jobs). first_descent
+is gone. Full proof of the needed consequence square_fit by the two
+normalized cylindrical passes. The means, commutations on the primitive
+and two inclination rows all worked as described above. No preliminary
+lower bound on any M_j or nonzero flux assumption in this part.
+
+Only two local named holes. critical_gain now asks for Modal only,
+at any one phase t_j per active orbit in the chosen sequence.
+CoreZeroModal takes a minimum of the shear modulus and a maximum of
+the ratio of shear to size separately. It derives the upper bound on
+the second using Frame.along_R and along_I. From M14 it proves the
+uniform estimate for fitted jets through 13 by O3. Amplitude and
+shear continuity along the orbit follow from the regularity already
+required in the other open step pressure_elimination.

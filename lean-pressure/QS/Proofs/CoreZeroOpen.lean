@@ -5,6 +5,9 @@ public import QS.Proofs.CoreZeroControl
 public import QS.Proofs.CoreZeroRecovery
 public import QS.Proofs.CoreZeroCombine
 public import QS.Proofs.CoreZeroLocal
+public import QS.Proofs.CoreZeroFitMeans
+public import QS.Proofs.CoreZeroFitTilt
+public import QS.Proofs.CoreZeroModal
 import QS.Proofs.CoreZeroPropagate
 
 /-! X196. Remaining analytic inputs to the zero-Hessian proof.
@@ -16,18 +19,17 @@ namespace QS.CoreZero.Background
 
 variable {b : Background} {W : Set E3} {t : ℝ}
 
-/-- X168/orbit (O4)–(O5). No critical point selection here. -/
-theorem first_descent {C : ℝ} (hw : b.Ready W) (recov : b.Recovery W C) :
-    ∃ V D, V ⊆ W ∧ b.Ready V ∧ b.FirstGain V D := sorry
+/-- The quadratic estimate before support selection, from cylindrical
+strain and periodicity alone. The rotation parameters are frozen at
+the initial point even when differentiating at a later phase. -/
+theorem square_fit (hw : b.Ready W) : b.SmallFit W := by
+  let c : Cylinder.Patch := ⟨b,W,hw⟩
+  exact Cylinder.Chart.square hw c.flat c.vertical c.clock c.inclinations c.errors
 
 theorem fit_descent (hw : b.Ready W) :
     ∃ V, b.Ready V ∧ b.SmallFit V ∧ ∀ t, b.InactiveRigid V t := by
-  obtain ⟨T, C, ht, hr⟩ := fit_recovery hw
-  obtain ⟨V, D, sub, hv, hg⟩ := first_descent ht hr
-  have recov : b.Recovery V C :=
-    ⟨hr.pos, fun z hz => hr.low z (sub hz), fun z hz => hr.value z (sub hz),
-      fun z hz => hr.linear z (sub hz), fun z hz => hr.quadratic z (sub hz)⟩
-  exact ⟨V, hv, recov.square hg hv, recov.fixed hv⟩
+  obtain ⟨T, _, ht, hr⟩ := fit_recovery hw
+  exact ⟨T, ht, square_fit ht, hr.fixed ht⟩
 
 /-- The pointwise estimates from X154/flat_record with the rank-zero
 changes. Only one support orbit per scale is needed. -/
@@ -40,9 +42,9 @@ theorem support_arcs (ha : MagneticTimeAnalytic) (hw : b.Ready W)
     (hs : b.SmallFit W) (hn : b.NoShell t) : ∃ D c, b.Arcs W t D c :=
   (support_records hw hs hn).arcs ha hw
 
-/-- X168/orbit (O6)–(O8) on the selected orbits, including degree
-16 dominance for the particular functional Π₁₆. -/
-theorem critical_gain (hw : b.Ready W) (hs : b.SmallFit W) : b.Descent W := sorry
+/-- X168/orbit (O6) and the nonvanishing and phase comparison after
+(O8), including degree 16 dominance for the actual functional Π₁₆. -/
+theorem critical_gain (hw : b.Ready W) (hs : b.SmallFit W) : b.Modal W := sorry
 
 /-- Contracted (R8) by commuting the moving frame on NΨ and LΨ. -/
 theorem differentiated_traces (hw : b.Ready W) (hs : b.SmallFit W) :
@@ -63,7 +65,9 @@ theorem exclude (ha : MagneticTimeAnalytic) (b : Background) (W : Set E3) (t : �
   obtain ⟨T, sub, op, around, he⟩ := pressure_elimination hv hs
   have ht := hv.restrict op around sub
   have hf := hs.restrict op around
+  obtain ⟨w, estimates⟩ := he
+  have desc := (critical_gain ht hf).descent ht hf estimates.expansion
   exact contradiction ht hn (support_arcs ha ht hf hn) ((hi t).restrict sub)
-    (propagate ha ht hn) (critical_gain ht hf) (differentiated_traces ht hf) he
+    (propagate ha ht hn) desc (differentiated_traces ht hf) ⟨w, estimates⟩
 
 end QS.CoreZero.Background
