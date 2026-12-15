@@ -221,3 +221,18 @@ report).
 | 12-14 23:22 | ORCH/replayX198 | OUT | 33130975 | COMPLETED (exit 0:0) on mit_preemptable, node1375, 4 cores, 32G; start 12-14 23:05, end 12-14 23:18, elapsed 730 s (limit 00:35:00); no restart; batch step peak 12.5 GB. No gen_solve output in the log; it ends: `All six kernels accepted X198 d3be3045bfd5c75718e6f31b364256ac3856e854.`; shell_job rc=0. Logs `rounds/R24/cluster_out/ORCH_replayX198/replayX198_33130975.txt`. All six kernels accepted 19. |
 | 12-15 12:41 | X241/third | REQ | - | Pressure Lean at X241 commit 98c73e7, two large C43 kernel checks. 2 cores, 32 GiB, 60 min. Local share stalled. Independent progress continues. (swarm/X241/cluster/README.md) |
 | 12-15 12:41 | X241/third | NOTE | - | Held until the cluster returns from scheduled maintenance. No new large checks on the workstation. |
+| 12-15 13:28 | ORCH/targetsX219 | REQ | - | X219 at 7013569 with four candidate modules from swarm/X219/cluster, then ParticularPlaceZero. Eight kernel checks, one thread, 128 GiB initially. See X219/result.md on its branch. |
+| 12-15 13:28 | ORCH/targetsX225 | REQ | - | X225 at 5483043 with generated.txt, OUTULData0 and QuarticRigidity. Two cores, one Lean thread, 32 GiB initially. See the branch NOTES.md. |
+| 12-15 13:28 | ORCH/targetsX227 | REQ | - | X227 at be732a7, TransverseEndFastGlobal, TransverseEndForceLast and TransverseInvTests. Eight cores and 64 GiB initially. See the branch cluster/README.md. |
+| 12-15 13:28 | ORCH | NOTE | - | Held with X241/third during maintenance. Use targeted cached builds and inspect affected axioms. The package audit will run once on each combined revision. |
+| 12-15 13:31 | X241/waves | REQ | - | X241 e373088, pressure Lean checks on the existing N row for full speed and the combined M,N balance. 2 cores, 100 GiB, 90 min. See cluster/README.md. (swarm/X241/cluster/README.md) |
+| 12-15 13:38 | X241/waves | NOTE | - | Held for scheduled maintenance with X241/third. Submit the targeted cached build after maintenance. |
+| 12-15 14:20 | X241/third | SUB | 33138838 | 98c73e7, targeted cached pressure build, 2 cores and 32 GiB, 01:00:00 on mit_preemptable. |
+| 12-15 14:21 | X241/waves | SUB | 33138839 | e373088, targeted cached pressure build, 2 cores and 100 GiB, 01:30:00 on mit_preemptable. |
+| 12-15 14:21 | ORCH/targetsX227 | SUB | 33138840 | be732a7, targeted cached pressure build, 8 cores and 64 GiB, 04:00:00 on mit_preemptable. |
+| 12-15 14:21 | ORCH/targetsX219 | SUB | 33138849 | 7013569, targeted cached pressure build, 2 cores and 128 GiB, 06:00:00 on mit_preemptable. |
+| 12-15 14:21 | ORCH/targetsX225 | SUB | 33138882 | 5483043, targeted cached pressure build, 2 cores and 32 GiB, 05:00:00 on mit_preemptable. |
+| 12-15 14:23 | X241/even | REQ | - | One further N kernel test on X241 951d220, intermediate spin case at order 2/3, two cores, 100 GiB, 90 minutes. See swarm/X241/cluster/README.md. (swarm/X241/cluster/README.md) |
+| 12-15 14:28 | X241/even | SUB | 33139890 | 951d220, targeted cached pressure build, 2 cores and 100 GiB, 01:30:00 on mit_preemptable. |
+| 12-15 14:33 | X251/section | REQ | - | Pressure cddfb51 direct 2160-column modular test for 13, 20, 27. Two cores, 192 GiB, 90 min. Please check cut_span axioms. (swarm/X251/cluster/README.md) |
+| 12-15 14:35 | X251/section | SUB | 33141005 | cddfb51, targeted cached pressure build, 2 cores and 192 GiB, 01:30:00 on mit_preemptable. |
