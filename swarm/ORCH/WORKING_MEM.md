@@ -61,6 +61,12 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 ## Lean formalization of Question 1
 
+- When the cluster returns after maintenance, launch X240, Astra xhigh,
+  on the split versus unsplit time and peak memory of the X209
+  certificates and other generated pressure files. See swarm/X240/BRIEF.md.
+  Measurement only. Follow the 64 GB and timing policy under Decisions
+  of the user. Defer X236 until complete-proof profiling.
+
 - User, 15 Dec 08:12. Prefer speed and readability over extreme splitting
   to fit the local memory limit. Large proof builds are welcome on the
   cluster. During maintenance defer those proofs and put the slots to
@@ -88,8 +94,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   30–100 GiB ordinary project-cold on cached Mathlib. Calibrate early.
   Use Astra xhigh for all roles from 14 Dec 19:41. No further start approval needed.
 - Use Astra xhigh for any new certificate benchmarks.
-  User authorizes optimizations and creative research where the measurements
-  support them. User, 14 Dec. No need to restrict them to 4 GB. Compare
+  Apply the 15 Dec timing and memory policy below. Compare
   wall time, CPU and peak resident memory separately. Distinguish virtual
   memory ceilings from job memory caps. Use the cluster for larger runs.
   Keep certificates and their representations behind the mathematical
@@ -734,6 +739,13 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 ## Decisions of the user (standing)
 
+- User, 15 Dec 08:18. Only invest in reducing memory when measured peak
+  memory exceeds 64 GB. This threshold concerns optimization. It does
+  not cap cluster allocations. Apply simple time savings immediately if
+  they add no complexity. Defer larger speed optimizations until the full
+  proof builds and profiling reveals the actual bottlenecks. This takes
+  precedence over earlier general permission to optimize certificates.
+
 - User, 14 Dec 19:41. Use only Astra xhigh from now on. This supersedes all
   former Opus and Fable assignments. No new Claude turns or retries.
   X187–190 replace the unlaunched M258–261 briefs. Use pressure_lane.sh
@@ -772,4 +784,4 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X240 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X241 (Astra), M262 (Claude, on hold), S7 (strategy agents), Q6 (checking agents).
