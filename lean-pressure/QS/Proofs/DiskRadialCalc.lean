@@ -79,7 +79,7 @@ public theorem differentiableAt_of_tube {δ : ℝ} {f : ℝ × ℝ × ℝ → �
 public theorem along_sub {sp : ℝ → ℝ} {f g : ℝ × ℝ × ℝ → ℝ} {y : ℝ × ℝ × ℝ}
     (hf : DifferentiableAt ℝ f y) (hg : DifferentiableAt ℝ g y) :
     along sp (f - g) y = along sp f y - along sp g y := by
-  simp only [along, R, fderiv_sub hf hg, ContinuousLinearMap.sub_apply]
+  simp only [along, R, fderiv_sub hf hg, sub_apply]
   ring
 
 /-- A differentiable function constant in `l` has zero `l`-derivative. -/

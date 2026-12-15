@@ -105,7 +105,7 @@ public theorem hasDerivAt_unshift_line {c : ℝ} {V : ℝ → ℝ} {y : ℝ × �
 
 /-- The coordinate vectors of the translated disk. -/
 public theorem shift_frame (hd : IsBoozerDisk U B p d) {c δ' : ℝ} {V : ℝ → ℝ}
-    (hδδ : δ' ≤ d.δ) (hV : ContDiffOn ℝ ∞ V (Ico 0 δ'))
+    (hδδ : δ' ≤ d.δ) (_hV : ContDiffOn ℝ ∞ V (Ico 0 δ'))
     (hVd : ∀ h ∈ Ico 0 δ', DifferentiableAt ℝ V h) {y : ℝ × ℝ × ℝ} (hy : ψ y.2 < δ') (e : ℝ × ℝ × ℝ) :
     fderiv ℝ (shiftDisk d c V δ').X y e =
       (e.1 - deriv V (ψ y.2) * (y.2.1 * e.2.1 + y.2.2 * e.2.2)) • d.Xl (unshift c V y) +
