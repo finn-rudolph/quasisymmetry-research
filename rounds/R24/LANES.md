@@ -55,8 +55,6 @@ X221 reserved for [Linear tilt at poles (21)](../../swarm/X221/BRIEF.md), Astra 
 
 X224 reserved for [The two finite comparisons on the fast branch (20)](../../swarm/X224/BRIEF.md), Astra xhigh, after X223.
 
-X227 reserved for [End behavior for a moving transverse kernel (13)](../../swarm/X227/BRIEF.md), Astra xhigh, after X204.
-
 X228 reserved for [Two affine pole tests (21)](../../swarm/X228/BRIEF.md), Astra xhigh, after X200.
 
 X229 reserved for [Pole classes and mixtures in the pressure equations (21)](../../swarm/X229/BRIEF.md), Astra xhigh, after X200.
@@ -209,3 +207,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X217 | pressure elimination at a zero Hessian core | worktree, Astra xhigh, 14-15, 5 GB | 2026-12-15 08:14, 5 h | RUNNING. [Brief](../../swarm/X217/BRIEF.md). Prove the last open lemma for both 39 and 40. |
 | X231 | the vertical and radial rank one examples | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 08:32, 5 h | RUNNING. [Brief](../../swarm/X231/BRIEF.md). Prove the witness of 12 and both controls used in later examples. |
 | X222 | signed limits on the pressure conic | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 08:34, 5 h | RUNNING. [Brief](../../swarm/X222/BRIEF.md). Prove the signed asymptotic limits for 20. |
+| X227 | end behavior for a moving transverse kernel | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-15 08:35, 5 h | RUNNING. [Brief](../../swarm/X227/BRIEF.md). Prove the five end tests of 13 while X226 handles algebraicity. |
