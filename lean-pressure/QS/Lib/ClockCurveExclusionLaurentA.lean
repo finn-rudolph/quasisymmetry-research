@@ -47,7 +47,8 @@ theorem LaurentA.rational (h : u.LaurentA r L) : u.A ∈ adjoin ℂ {u.z} := by
       (add_mem (mul_mem (C_mem _ _) (pow_mem hz _)) (mul_mem (C_mem _ _) hz))
       (mul_mem (C_mem _ _) hz))
   have hc : laurentConj (u.topA r L) ∈ S := by
-    simp only [topA,topK,topF,map_mul,map_neg,map_sub,map_add,map_pow,conj_c,u.phase.star]
+    simp only [topA,topK,topF,map_mul laurentConj,map_neg laurentConj,map_sub laurentConj,
+      map_add laurentConj,map_pow laurentConj,conj_c,u.phase.star]
     exact mul_mem (neg_mem (C_mem _ _)) (sub_mem
       (add_mem (mul_mem (C_mem _ _) (pow_mem (inv_mem hz) _)) (mul_mem (C_mem _ _) (inv_mem hz)))
       (mul_mem (C_mem _ _) (inv_mem hz)))

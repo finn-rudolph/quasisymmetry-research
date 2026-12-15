@@ -5,6 +5,7 @@ public import QS.Lib.ClockCurveExclusionLiftData
 public import QS.Lib.ClockCurveExclusionLift
 public import QS.Lib.ClockCurveExclusionFractionModes
 public import QS.Lib.ClockCurveExclusionFractionCode
+import QS.Lib.ClockCurveExclusionShiftEval
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.LinearCombination
@@ -70,7 +71,7 @@ theorem p_coeff (hs : v.z.L = f.order) (hx : f.Has v.z.u.x (-Complex.I*v.z.u.n) 
     interval_cases i <;> rfl
   have he := jet_p v.z.u.d v.z.u.s (i-5) (by omega)
   rw [show 5+(i-5) = i by omega] at he
-  rw [Fits,h₁,h₂,h₃,v.z.scale0,he,Tilt.taylor_iter,Form.val,Int.cast_zero,
+  rw [Fits,h₁,h₂,h₃,v.z.scale0,he,← Tilt.taylor_iter,Form.val,Int.cast_zero,
     Form.val,v.power,D hs]
   exact hp.p_iter hx (i-5)
 
@@ -91,7 +92,7 @@ theorem y_coeff (hs : v.z.L = f.order) (hp : f.Has v.z.u.P (Complex.I*v.z.u.n) v
   have h₃ : changeAt i = response (i-12) := by interval_cases i <;> rfl
   have he := jet_Y v.z.u.d v.z.u.s (i-12) (by omega)
   rw [show 12+(i-12) = i by omega] at he
-  rw [Fits,h₁,h₂,h₃,v.z.scale1,he,Tilt.taylor_iter,res hs]
+  rw [Fits,h₁,h₂,h₃,v.z.scale1,he,← Tilt.taylor_iter,res hs]
   exact hp.y_iter hy (i-12)
 
 theorem param {i : ℕ} (hi : 25 ≤ i) (hj : i < 39) : v.Fits f i := by
@@ -228,7 +229,7 @@ theorem rule_b : rb.Holds v.env := by
   have hg : g.val v.env = v.z.u.g := (pow_two _).symm.trans ht
   unfold Packed.Rule.Holds rb
   convert embed v.env
-    (sum [times (num 2) (Form.v 27),num 1,times (num 6) g,prod [num 2,J,v 26]]) using 1
+    (sum [times (num 2) (Form.v 27),num 1,times (num 6) g,prod [num 2,J,Form.v 26]]) using 1
   simp only [List.map_cons,List.map_nil,List.prod_cons,List.prod_nil,mul_one,
     sum,prod,Form.val,hg]
   push_cast

@@ -219,7 +219,7 @@ include hi ht hp in
 theorem solve_n (hn : z.t ≠ 0) :
     3*z.lead 3 3 = 2*z.u.n*z.t*z.lead 2 2 := by
   have he := z.checked hi Lift.fourth (z.solved hi ht hp) z.u.four_rows.2
-  simp only [nGoal,sum,prod,Form.sq,val,z.M_val ht,z.B_val ht,z.solve_m hi ht hp,mul_zero,add_zero] at he
+  simp only [nGoal,sum,prod,Form.sq,val,z.M_val ht,z.B_val ht,z.solve_m hi ht hp hn,mul_zero,add_zero] at he
   push_cast at he
   change 216*z.lead 3 3 + -72*(Complex.I*(z.u.n*z.u.n*(z.t*z.u.second))) = 0 at he
   linear_combination he/72 - z.u.n*z.t*z.solve_b hi ht hp

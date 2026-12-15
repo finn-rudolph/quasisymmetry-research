@@ -76,41 +76,37 @@ theorem bounded_pole (hk : v.o u.k < 0) (ht : u.T ∈ v.reg) :
     simpa only [he,Rat.cast_one,sub_self] using v.bounded_at hk ht he.le hx
 
 /-- C and I §§1–3. The last alternative uses the leading profile
-at full speed, with bounded first correction to Y. -/
+at full speed before the test for fractional corrections. -/
 theorem divergent_rates (hk : v.o u.k < 0) (ht : u.T ∉ v.reg) :
     u.Slow ∨ (v.o u.k = v.o u.z ∧ v.small (u.x-c (-Complex.I*u.n)) ∧
-      ∃ t : ℂ, u.Y - c t * u.k ∈ v.reg) := sorry
+      ∃ t : ℂ, t ≠ 0 ∧ v.small (u.Y/u.k-c t)) := sorry
 
+/-- X151 J and X152 J §2. After removing the first fractional power,
+rule out any intermediate index below 6/5. At 6/5 the normalized
+Q,C solution has U = −585/4, 2U−5V = 255. M then gives 224. -/
+theorem three_fifths (hk : v.o u.k = v.o u.z) (hx : v.small (u.x-c (-Complex.I*u.n)))
+    (hg : u.g = -1) (hc : 6*(u.C₀-Complex.I*u.C₂₁) = 58*u.g^2+8*u.g+1)
+    {t : ℂ} (ht : t^2 = u.g) (f : Fraction v) (a b : ℂ)
+    (hf : f.order = 3/5) (hb : b ≠ 0)
+    (hp : v.small ((u.P-c (Complex.I*u.n))/f.e-c a))
+    (hy : v.small ((u.Y/u.k-c t)/f.e-c b))
+    (he : 5*Complex.I*a+6*u.n*b*t = 0) : (224:ℂ) = 0 := sorry
+
+/-- J §2. Leading Q,M, the indicial test below order one and the
+first ordinary coefficients in all four scaled rows Q,C,M,N. -/
 theorem divergent_pole (hk : v.o u.k < 0) (ht : u.T ∉ v.reg) :
-    u.Slow ∨ (v.o u.k = v.o u.z ∧ v.small (u.x-c (-Complex.I*u.n)) ∧ u.g ≠ 0 ∧
-      6*(u.C₀-Complex.I*u.C₂₁) = 58*u.g^2+8*u.g+1 ∧
-      ∃ t : ℂ, t^2 = u.g ∧ u.Y - c t * u.k ∈ v.reg) := by
-  rcases v.divergent_rates hk ht with h | ⟨he,hx,t,hy⟩
+    u.Slow ∨ ∃ t r L : ℂ, Expansion v r L t ∧ u.Coeff r L := by
+  rcases v.divergent_rates hk ht with h | ⟨he,hx,t,hn,h₀⟩
   · exact Or.inl h
-  have hn : t ≠ 0 := by
-    intro hz
-    rw [hz,map_zero,zero_mul,sub_zero] at hy
-    apply ht
-    have hm := v.reg.sub_mem hy (v.reg.mul_mem (v.const u.n) (v.inv_K hk).regular)
-    rw [u.Yn,div_eq_mul_inv,add_sub_cancel_right] at hm
-    exact hm
-  have h₀ : AtValue v (u.Y/u.k) t := by
-    unfold AtValue
-    convert (v.small_inv hk).mul hy using 1
-    have h₁ := u.nk
-    field_simp
   obtain ⟨hs,hc⟩ := v.leading_profile he hx h₀ hn
-  exact Or.inr ⟨he,hx,hs ▸ pow_ne_zero 2 hn,hc,t,hs,hy⟩
-
-/-- J §2. Coefficient of H in Q,C,M,N after removing exponents below one. -/
-theorem first_lift (hk : v.o u.k = v.o u.z)
-    (hx : v.small (u.x-c (-Complex.I*u.n))) (hg : u.g ≠ 0)
-    (hc : 6*(u.C₀-Complex.I*u.C₂₁) = 58*u.g^2+8*u.g+1)
-    {t : ℂ} (ht : t^2 = u.g) (hy : u.Y - c t * u.k ∈ v.reg) :
-    ∃ r L : ℂ, Expansion v r L t ∧ u.Coeff r L := by
-  have hp := v.speed_regular hk ht hg hx hy
-  obtain ⟨r,L,hr,h⟩ := v.expand hk ht hg hx hy hp
-  exact ⟨r,L,h,h.coeff hr hg hc⟩
+  have hg : u.g ≠ 0 := hs ▸ pow_ne_zero 2 hn
+  have hh : u.firstSpeed ∈ v.reg ∧ u.Y-c t*u.k ∈ v.reg := by
+    by_contra h'
+    obtain ⟨f,a,b,hf,hg',hb,hp,hy,hd⟩ := v.first_fraction he hs hn hx h₀ h'
+    have hm := v.three_fifths he hx hg' hc hs f a b hf hb hp hy hd
+    norm_num at hm
+  obtain ⟨r,L,hr,h⟩ := v.expand he hs hg hx hh.2 hh.1
+  exact Or.inr ⟨t,r,L,h,h.coeff hr hg hc⟩
 
 theorem local_type (hi : HasIncrementsOn u.d u.J) : LocalType v := by
   have hk := v.k_pole hi
@@ -118,9 +114,8 @@ theorem local_type (hi : HasIncrementsOn u.d u.J) : LocalType v := by
   · exact (v.bounded_pole hk ht).imp id Or.inl
   right
   right
-  rcases v.divergent_pole hk ht with h | ⟨he,hx,hg,hc,t,ht',hy⟩
+  rcases v.divergent_pole hk ht with h | ⟨t,r,L,h₁,h₂⟩
   · exact Or.inl h
-  obtain ⟨r,L,h₁,h₂⟩ := v.first_lift he hx hg hc ht' hy
   exact Or.inr ⟨r,L,h₁.full h₂⟩
 
 end EndPlace

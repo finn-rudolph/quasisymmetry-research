@@ -56,27 +56,20 @@ theorem log : w.small (derivative ℂ f.e/f.e-c f.speed) := by
 
 variable {f} {x : Ser} {a b d r : ℂ}
 
-theorem Has.lower (h : f.Has x a d) : w.small ((x-c a)/u.k/f.e) := by
-  obtain ⟨l,hl⟩ := h
-  have he := w.reg.add_mem hl.regular (w.const d)
-  rw [sub_add_cancel] at he
-  convert ((w.small_inv f.pole).mul he).add (f.short.mul (w.const l)) using 1
-  ring
-
 theorem Has.D (h : f.Has x a d) (hx : x ∈ u.E)
     (hp : f.Has u.P (Complex.I*u.n) r) :
     f.Has (derivative ℂ x) 0 (f.speed*d) := by
-  obtain ⟨b,hb⟩ := h
-  refine ⟨-(b*(Complex.I*u.n)),?_⟩
+  obtain ⟨b,j,hb⟩ := h
+  refine ⟨-(b*(Complex.I*u.n)),j*(Complex.I*((-3*u.d.profiles.n/2:ℝ):ℂ)),?_⟩
   have he := w.reg.add_mem hb.regular (w.const d)
   rw [sub_add_cancel] at he
-  have hh := w.D_small (div_mem (sub_mem (sub_mem hx (C_mem _ _))
-    (div_mem (C_mem _ _) u.state.1)) f.alg) he
+  have hh := w.D_small (div_mem (sub_mem (sub_mem (sub_mem hx (C_mem _ _))
+    (div_mem (C_mem _ _) u.state.1)) (mul_mem (C_mem _ _) f.skip_mem)) f.alg) he
   have hm := ((hh.add (f.log.mul he)).add
     (hb.mul (w.const f.speed))).sub (hp.lower.mul (w.const b))
   convert hm using 1
   simp only [map_zero,map_neg,map_mul,map_sub,div_eq_mul_inv,derivative_mul,
-    derivative_C,derivative_inv u.nk,derivative_inv f.nz]
+    derivative_C,derivative_inv u.nk,derivative_inv f.nz,f.D_skip]
   rw [show derivative ℂ u.k = u.P*u.k by rw [P,div_mul_cancel₀ _ u.nk]]
   have hn := u.nk
   have ht := f.nz
@@ -167,7 +160,9 @@ theorem detect (hk : w.o u.k < 0) (h : z.score < -(2*w.o u.k)) :
     exact (lt_irrefl _ h)
   rw [score,ite_eq_right hn] at h ⊢
   have ha := z.above hn
-  refine ⟨⟨hk,z.err,z.mem,hn,by linarith,ha.ne',h⟩,rfl,ha,z.b,Or.inl ?_⟩
+  refine ⟨⟨hk,z.err,z.mem,hn,by linarith,ha.ne',h⟩,rfl,ha,?_⟩
+  apply Fraction.raw (b := z.b)
+  left
   change z.err/z.err-c 1 = 0
   rw [div_self hn,map_one,sub_self]
 
@@ -179,7 +174,7 @@ theorem coefficient (f : Fraction w) (h : w.o f.e ≤ z.score) :
     rw [score,ite_eq_right hn] at h
     exact Or.inr (by rw [w.law.div hn f.nz]; exact sub_nonneg.mpr h)
   obtain ⟨d,hd⟩ := w.residue (u.mem_E.mp (div_mem z.mem f.alg)) he u.nz w.pole.ne
-  exact ⟨d,z.b,hd⟩
+  exact ⟨d,f.raw (b := z.b) hd⟩
 
 theorem high (h : -(2*w.o u.k) ≤ z.score) : z.done := by
   by_contra hd

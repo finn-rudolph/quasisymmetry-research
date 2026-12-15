@@ -6,6 +6,7 @@ public import QS.Lib.ClockCurveExclusionLift
 public import QS.Lib.ClockCurveExclusionLeadingCode
 public import QS.Lib.ClockCurveExclusionJetIter
 public import QS.Lib.ClockCurveExclusionFirstTilt
+import QS.Lib.ClockCurveExclusionShiftEval
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.LinearCombination
@@ -147,13 +148,13 @@ theorem modes (hz : AtValue w (u.z/u.k) z) (hk : w.o u.k < 0) (hl : l ≤ 4) (hm
     · rw [map_div₀,map_one,map_ofNat]
       field_simp
       ring
-    all_goals ring
+    · ring
   · convert hs using 1
     · rw [map_div₀,map_neg,map_ofNat,map_neg,map_one]
       have hk' := pow_ne_zero m u.nk
       field_simp
       linear_combination 2*u.sinMode l m*ci_sq
-    all_goals ring
+    · ring
 
 end QS.ClockCurve.Curve.AtValue
 
@@ -206,7 +207,7 @@ theorem top_input (hk : w.o z.u.k = w.o z.u.z) (hx : AtValue w z.u.x (-Complex.I
     have h₂ : (parts i).1 = .num 0 := by unfold parts; split_ifs <;> first | rfl | omega
     have he := jet_p z.u.d z.u.s (i-5) (by omega)
     rw [show 5+(i-5) = i by omega] at he
-    rw [h₁,h₂,z.scale0,he,Tilt.taylor_iter,Form.val,Int.cast_zero]
+    rw [h₁,h₂,z.scale0,he,← Tilt.taylor_iter,Form.val,Int.cast_zero]
     exact AtValue.p_iter hk hx (i-5)
   by_cases hj : i < 19
   · have h₁ : weight i = 1 := by unfold weight; split_ifs <;> omega
@@ -222,7 +223,7 @@ theorem top_input (hk : w.o z.u.k = w.o z.u.z) (hx : AtValue w z.u.x (-Complex.I
       rfl
     have he := jet_Y z.u.d z.u.s (i-12) (by omega)
     rw [show 12+(i-12) = i by omega] at he
-    rw [h₁,h₂,z.scale1,he,Tilt.taylor_iter]
+    rw [h₁,h₂,z.scale1,he,← Tilt.taylor_iter]
     exact AtValue.Y_iter hk hy (i-12)
   by_cases hm : 25 ≤ i
   · exact Jet.first (param hm hi) hl

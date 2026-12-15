@@ -23,9 +23,8 @@ theorem FullAt.expand {v : EndPlace u} (hc : FullAt v r L) :
   · rcases v.bounded_pole hk ht with ⟨h,_⟩ | ⟨h,_⟩
     · exact (hn (Or.inl h.1)).elim
     · exact (hn (Or.inr (Or.inr h.1))).elim
-  rcases v.divergent_pole hk ht with h | ⟨he,hx,hg,he',t,ht',hy⟩
+  rcases v.divergent_pole hk ht with h | ⟨t,s,M,hs,hM⟩
   · exact (hn (Or.inr (Or.inl h.1))).elim
-  obtain ⟨s,M,hs,hM⟩ := v.first_lift he hx hg he' ht' hy
   obtain ⟨rfl,rfl⟩ := hc.unique (hs.full hM)
   exact ⟨t,hs⟩
 

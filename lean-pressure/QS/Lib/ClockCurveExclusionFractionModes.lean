@@ -29,7 +29,7 @@ namespace Fraction
 
 theorem invisible (f : Fraction w) {x : Ser} {a b : ℂ}
     (h : (x-c a-c b/u.k)*u.k^2 ∈ w.reg) : f.Has x a 0 := by
-  refine ⟨b,?_⟩
+  apply f.raw (b := b)
   rw [map_zero,sub_zero]
   convert f.short.mul h using 1
   rw [inv_pow]
@@ -78,9 +78,14 @@ theorem Has.y_iter (hp : f.Has u.P (Complex.I*u.n) a) (hy : f.Has (u.Y/u.k) t b)
     exact ih.next (Expansion.mem_iter u.state.2.2.2.2.2 n) hp
 
 theorem Has.unique {x : Ser} (h : f.Has x a b) (g : f.Has x a d) : b = d := by
-  have hm := h.add ((f.const (-1)).mul g)
-  rw [map_neg,map_one,neg_one_mul,add_neg_cancel] at hm
-  simpa only [neg_one_mul,zero_mul,add_zero,← sub_eq_add_neg,sub_eq_zero] using hm.coeffs.2
+  apply sub_eq_zero.mp
+  suffices hh : f.Has 0 0 (b-d) from hh.coeffs.2
+  obtain ⟨l,i,hl⟩ := h
+  obtain ⟨m,j,hm⟩ := g
+  refine ⟨l-m,i-j,?_⟩
+  convert hl.sub hm using 1
+  simp only [map_sub,map_zero]
+  ring
 
 theorem Has.z_constraint (hp : f.Has u.P (Complex.I*u.n) a)
     (hz : f.Has (u.z/u.k) b d) : f.speed*d+a*b = 0 := by

@@ -3,6 +3,7 @@ module
 public import QS.Lib.ClockCurveExclusionLiftCode
 public import QS.Lib.ClockCurveExclusionJetRow
 public import QS.Lib.ClockCurveExclusionJetModes
+import QS.Lib.ClockCurveExclusionShiftEval
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.IntervalCases
@@ -91,7 +92,8 @@ theorem p_coeff (he : Expansion w z.r z.L z.t) {i : ℕ} (hi : 5 ≤ i) (hj : i 
   rw [Fits,h₁,h₂,z.scale0,hp]
   simp only [Form.prod,power,J,Lift.t,Lift.L,speed,n,neg,Form.val]
   norm_num [env]
-  convert he.p_iter (i-5) using 1 <;> ring
+  convert he.p_iter (i-5) using 1
+  ring
 
 theorem Y_coeff (he : Expansion w z.r z.L z.t) {i : ℕ} (hi : 13 ≤ i) (hj : i < 19) :
     z.Fits w i := by

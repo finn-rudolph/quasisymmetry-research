@@ -2,7 +2,7 @@ module
 
 public import QS.Proofs.ClockCurveExclusionAngular
 public import QS.Proofs.ClockCurveExclusionBranch
-public import QS.Lib.ClockCurveExclusionRefineRate
+public import QS.Lib.ClockCurveExclusionOrder
 public import QS.Lib.ClockCurveExclusionSlowEnd
 public import QS.Lib.ClockCurveExclusionMixedRate
 import Mathlib.Tactic.LinearCombination
@@ -25,17 +25,48 @@ noncomputable section
 
 variable {u : Curve} {r L : ℂ}
 
-/-- X151 J. The two leading minors leave only g=−1/4.
-Use the half-power test at order 5/2 there. -/
-theorem FullAt.unforced_integral {p : EndPlace u} (hc : FullAt p r L)
-    (ha : u.NoEarly) (hn : u.g = -1/4) : IntegralTop p r L := sorry
+theorem Coeff.half_profile (hc : u.Coeff r L) (ha : u.NoEarly) (hg : u.g = -1/4) :
+    u.D₀ = 11/12 ∧ u.d₀ = 25/12 ∧ L = 7/6 ∧
+      96*(u.d.profiles.pp:ℂ) = 144*u.W-49 := by
+  obtain ⟨hb,_,hd⟩ := hc.missing_second ha.2.1
+  rw [hg] at hd
+  have he : u.D₀ = 11/12 := by linear_combination -hd/3
+  have ht := u.D₀_eq
+  rw [u.Δ_eq,hg,hb] at ht
+  have hf := not_ne_iff.mp (mt hc.first_ne.mp ha.1)
+  rw [first,hg,he] at hf
+  have hL : L = 7/6 := by linear_combination 2*hf
+  refine ⟨he,by linear_combination ht - he,hL,?_⟩
+  have hm := hc.m
+  rw [correction,hg,he,hL] at hm
+  linear_combination 16*hm/3
 
-/-- X151 J after J1. Compare order-two coefficients and exclude
-fractional orders strictly between two and three. Only the F constant
-must be common, the K constant merely real. -/
+theorem FullAt.unforced_integral {p : EndPlace u} (hc : FullAt p r L)
+    (ha : u.NoEarly) (hn : u.g = -1/4) : IntegralTop p r L := by
+  by_contra hi
+  obtain ⟨_,hd,hL,_⟩ := hc.toCoeff.half_profile ha hn
+  obtain ⟨hm,hN,_⟩ := hc.half_test hn hi
+  rw [hd,hL] at hm hN
+  have he : (200:ℂ) = 0 := by linear_combination hN - 9*hm
+  norm_num at he
+
+/-- X151 J after J1. Compare order-two differences in Q and C.
+Only the common real constant of F is needed. -/
 theorem NoEarly.order_two (ha : u.NoEarly) (he : u.Affine L)
     (hi : ∀ p : EndPlace u, ∃ r, FullAt p r L ∧ IntegralTop p r L) :
-    ∃ B, conj B = B ∧ ∀ p : EndPlace u, ∃ r d, RefineAt p r L B d := sorry
+    ∃ B, conj B = B ∧ ∀ (p : EndPlace u) (r : ℂ), FullAt p r L →
+      p.small (u.errF r B) := sorry
+
+theorem NoEarly.refine_all (ha : u.NoEarly) (he : u.Affine L) (hL : conj L = L)
+    (hi : ∀ p : EndPlace u, ∃ r, FullAt p r L ∧ IntegralTop p r L) :
+    ∃ B, conj B = B ∧ ∀ p : EndPlace u, ∃ r d, RefineAt p r L B d := by
+  obtain ⟨B,hB,hf⟩ := ha.order_two he hi
+  refine ⟨B,hB,fun p => ?_⟩
+  obtain ⟨r,hc,ht⟩ := hi p
+  obtain ⟨t,h⟩ := hc.expand
+  have ht' : t ≠ 0 := fun hz => hc.ng (by rw [← h.spin,hz,zero_pow (by decide : 2 ≠ 0)])
+  have hs := hf p r hc
+  exact ⟨r,he.refine_at hL hB hc ht hs (h.next_F ht' hc.nr ht hs)⟩
 
 theorem Full.filter (h : u.Full) (ha : u.NoEarly) (hk : u.NoPole)
     (ho : u.Clean) (hg : Ordinary u.z u.G) : False := by
@@ -49,14 +80,15 @@ theorem Full.filter (h : u.Full) (ha : u.NoEarly) (hk : u.NoPole)
     exact hs.nonresonant hn
   have hd := u.finite_ord ha.1
   have hj := affine h₁ h₂ ho hg (hd.mixed hk ho) hi
-  obtain ⟨B,hB,ht⟩ := ha.order_two hj hi
+  obtain ⟨B,hB,ht⟩ := ha.refine_all hj h₂ hi
   have hc' : u.CrossLinear := by
     obtain ⟨x,hx,_⟩ := hj.E
     refine ⟨x,(1-L)/2*u.n^2/2,0,?_⟩
     rw [← hx,defectE,scaledF,f]
     simp only [map_div₀,map_mul,map_pow,map_zero,map_ofNat]
     have hn := two_ne
-    field_simp <;> ring
+    field_simp
+    ring
   have hs := full_spin h₁ h₂ hB ht
   have hb := (hc.toCoeff.missing_second ha.2.1).1
   obtain ⟨_,_,_,hm,he⟩ := hs.orbit ho (hs.rates ha.1 hb hc' hk ho hd)

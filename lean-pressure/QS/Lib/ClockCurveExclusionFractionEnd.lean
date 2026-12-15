@@ -98,7 +98,7 @@ theorem Expansion.failure (h : Expansion w r L t) (ht : t ≠ 0) (hr : r ≠ 0)
     ∃ (f : Fraction w) (a b d : ℂ), -w.o u.k < w.o f.e ∧
       f.Has u.P (Complex.I*u.n) a ∧ f.Has (u.Y/u.k) t b ∧
       f.Has (u.z/u.k) (-u.n/(t*r)) d ∧ ThirdResponse u.n t a b f.order ∧
-      1 < f.order ∧ f.order < 2 ∧ det u.g f.order = 0 ∧ detM u.g f.order = 0 := by
+      ¬(a = 0 ∧ b = 0) ∧ 1 < f.order ∧ f.order < 2 ∧ det u.g f.order = 0 ∧ detM u.g f.order = 0 := by
   have hk := h.eq_ord ht hr
   have hd : ¬ (h.pErr.done ∧ h.yErr.done ∧ (h.zErr ht hr).done) :=
     fun e => hn (h.integral ht hr e.2.2 e.2.1)
@@ -115,7 +115,7 @@ theorem Expansion.failure (h : Expansion w r L t) (ht : t ≠ 0) (hr : r ≠ 0)
     rintro ⟨ha,hb⟩
     have hd' := hp'.z_zero hz' hk ha
     simp only [ha,hb,hd',zero_ne_one,or_self] at h₁
-  refine ⟨f,a,b,d,h₀,hp',hy',hz',hm,hs,(f.bounds hk).2.2,?_,?_⟩
+  refine ⟨f,a,b,d,h₀,hp',hy',hz',hm,hne,hs,(f.bounds hk).2.2,?_,?_⟩
   · rw [← h.spin]
     by_contra hd
     exact hne (he.invert u.nn hd)
@@ -125,7 +125,7 @@ theorem Expansion.failure (h : Expansion w r L t) (ht : t ≠ 0) (hr : r ≠ 0)
 theorem Expansion.obstructed (h : Expansion w r L t) (ht : t ≠ 0) (hr : r ≠ 0)
     (hn : ¬ IntegralTop w r L) :
     ∃ s : ℚ, 1 < s ∧ s < 2 ∧ det u.g s = 0 ∧ detM u.g s = 0 := by
-  obtain ⟨f,_,_,_,_,_,_,_,_,h'⟩ := h.failure ht hr hn
+  obtain ⟨f,_,_,_,_,_,_,_,_,_,h'⟩ := h.failure ht hr hn
   exact ⟨f.order,h'⟩
 
 theorem Expansion.principal (h : Expansion w r L t) (ht : t ≠ 0) (hr : r ≠ 0)

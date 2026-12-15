@@ -120,6 +120,22 @@ private theorem eliminate {x g : ℂ} (hx : x-4 ≠ 0)
   unfold a b t at he
   linear_combination -he/9
 
+theorem lower_root {s : ℚ} {g : ℂ} (h : s < 1)
+    (hd : det g s = 0) (hm : detM g s = 0) : s = 3/5 ∧ g = -1 := by
+  have hs : (s:ℂ)-4 ≠ 0 := by
+    exact_mod_cast (by linarith : s-4 ≠ 0)
+  have he := eliminate hs hd hm
+  have hr : (s-2)*(2*s-3)^2*(5*s-3)*(4*s^2-8*s+7) = 0 := by exact_mod_cast he
+  have hn : 4*s^2-8*s+7 ≠ 0 := ne_of_gt (by nlinarith [sq_nonneg (s-1)])
+  have hh := (mul_eq_zero.mp ((mul_eq_zero.mp hr).resolve_right hn)).resolve_left
+    (mul_ne_zero (by linarith) (pow_ne_zero 2 (by linarith)))
+  have ha : s = 3/5 := by linarith
+  refine ⟨ha,?_⟩
+  rw [det,ha] at hd
+  rw [detM,ha] at hm
+  push_cast at hd hm
+  linear_combination (12*hm - (64*(3/5)^2-320*(3/5)+184)*hd) / (-32*(3/5-4)*(-351/125))
+
 theorem minor_root {s : ℚ} {g : ℂ} (h₁ : 1 < s) (h₂ : s < 2)
     (hd : det g s = 0) (hm : detM g s = 0) : s = 3/2 ∧ g = -1/4 := by
   have hs : (s:ℂ)-4 ≠ 0 := by

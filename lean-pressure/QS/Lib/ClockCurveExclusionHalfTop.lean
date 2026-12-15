@@ -19,9 +19,15 @@ open ActiveClock
 variable {u : Curve} {w : EndPlace u} {t r L : ℂ} {f : Fraction w}
 
 theorem Fraction.Has.actual {x : Ser} {a b d : ℂ} (h : f.Has x a d)
-    (ht : -w.o u.k < w.o f.e) (hj : Jet w x a b) :
+    (hs : f.order = 3/2) (ht : -w.o u.k < w.o f.e) (hj : Jet w x a b) :
     w.small ((x-c a-c b/u.k)/f.e-c d) := by
-  obtain ⟨l,hl⟩ := h
+  obtain ⟨l,j,hl⟩ := h
+  have ho := eta_order w
+  rw [Fraction.order,EndPlace.index,← neg_div,div_eq_iff w.pole.ne] at hs
+  have h₀ : f.hidden = 0 := by
+    unfold Fraction.hidden
+    exact ite_eq_right (fun e => by linarith [e.2])
+  rw [h₀,mul_zero,sub_zero] at hl
   have he := w.reg.add_mem hl.regular (w.const d)
   rw [sub_add_cancel] at he
   have hi : w.small (f.e*u.k) := by
@@ -46,7 +52,7 @@ theorem Fraction.hide (f : Fraction w) {x : Ser} (h : x ∈ w.reg) :
   rw [div_eq_inv_mul]
   exact (w.small_inv ht).mul h
 
-private theorem half_coeff {a b d n : ℂ} (hn : n ≠ 0) (ht : t ≠ 0) (hr : r ≠ 0)
+theorem half_coeff {a b d n : ℂ} (hn : n ≠ 0) (ht : t ≠ 0) (hr : r ≠ 0)
     (hg : t^2 = -1/4) (hm : ThirdResponse n t a b (3/2))
     (hz : -Complex.I*n*(3/2)*d+a*(-n/(t*r)) = 0) :
     2*(t^2+1)*n*(t*r)*d + 2*n^2*t*b = 0 := by
@@ -57,8 +63,7 @@ private theorem half_coeff {a b d n : ℂ} (hn : n ≠ 0) (ht : t ≠ 0) (hr : r
   have h₂ : Complex.I*(3/2)*d*(t*r)+a = 0 := by
     apply mul_left_cancel₀ hn
     convert congrArg (fun x : ℂ => -(t*r)*x) hz using 1
-    · dsimp
-      field_simp
+    · field_simp
       ring
     · ring
   rw [hg]
@@ -66,18 +71,24 @@ private theorem half_coeff {a b d n : ℂ} (hn : n ≠ 0) (ht : t ≠ 0) (hr : r
 
 theorem Expansion.half (h : Expansion w r L t) (ht : t ≠ 0) (hr : r ≠ 0)
     (hn : ¬IntegralTop w r L) :
-    ∃ (f : Fraction w) (b d : ℂ), f.order = 3/2 ∧
+    ∃ (f : Fraction w) (b d : ℂ), f.order = 3/2 ∧ d ≠ 0 ∧
       w.small ((u.Y/u.k-c t-c (t^2*(2-L)/u.n)/u.k)/f.e-c b) ∧
       w.small ((u.z/u.k-c (-u.n/(t*r))-c (-L/r)/u.k)/f.e-c d) ∧
       2*(t^2+1)*u.n*(t*r)*d + 2*u.n^2*t*b = 0 := by
-  obtain ⟨f,a,b,d,h₀,hp,hy,hz,hm,hs,hs',hq,hM⟩ := h.failure ht hr hn
+  obtain ⟨f,a,b,d,h₀,hp,hy,hz,hm,hne,hs,hs',hq,hM⟩ := h.failure ht hr hn
   obtain ⟨he,hg⟩ := minor_root hs hs' hq hM
-  refine ⟨f,b,d,he,hy.actual h₀ h.jet_Y,hz.actual h₀ (h.z_jet ht hr),?_⟩
   have hc := hp.z_constraint hz
   rw [Fraction.speed,he] at hc
   rw [he] at hm
   push_cast at hc hm
-  exact half_coeff u.nn ht hr (h.spin.trans hg) hm hc
+  have hk := half_coeff u.nn ht hr (h.spin.trans hg) hm hc
+  refine ⟨f,b,d,he,?_,hy.actual he h₀ h.jet_Y,hz.actual he h₀ (h.z_jet ht hr),hk⟩
+  intro hd
+  rw [hd,mul_zero,zero_add] at hc hk
+  exact hne ⟨(mul_eq_zero.mp hc).resolve_right
+    (div_ne_zero (neg_ne_zero.mpr u.nn) (mul_ne_zero ht hr)),
+    (mul_eq_zero.mp hk).resolve_left (mul_ne_zero (mul_ne_zero two_ne_zero
+      (pow_ne_zero 2 u.nn)) ht)⟩
 
 end QS.ClockCurve.Curve
 
@@ -137,7 +148,7 @@ theorem sum_linear (ht : t ≠ 0) (hr : r ≠ 0) :
 theorem sum_half (ht : t ≠ 0) (hr : r ≠ 0) (hn : ¬ IntegralTop w r L) :
     ∃ f : Fraction w, f.order = 3/2 ∧
       w.small ((u.H (-1) 0-u.Principal (-1) 0 r L)/(u.k^2*f.e)) := by
-  obtain ⟨f,b,d,hf,hy,hz,he⟩ := h.half ht hr hn
+  obtain ⟨f,b,d,hf,_,hy,hz,he⟩ := h.half ht hr hn
   refine ⟨f,hf,?_⟩
   have hh := (hz.mul (w.const (2*(t^2+1)*u.n*(t*r)))).add
     (hy.mul (w.const (2*u.n^2*t)))

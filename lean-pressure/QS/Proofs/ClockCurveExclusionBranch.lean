@@ -2,7 +2,7 @@ module
 
 public import QS.Proofs.ClockCurveExclusionMixed
 public import QS.Lib.ClockCurveExclusionLaurentA
-public import QS.Lib.ClockCurveExclusionHalfTop
+public import QS.Lib.ClockCurveExclusionSecondHalf
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 
@@ -63,28 +63,40 @@ theorem Full.shared (h : u.Full) (ha : u.present 1 1 ∨ u.present 2 2) :
 
 variable {v : Place}
 
-/-- Q. After cancellation at order 3/2, rule out another
-fraction in the open interval (3/2,2). -/
-theorem Common.sum_remainder (h : u.Common r L) (hi : u.g = -1/4) (hv : v.o u.z = 0)
-    (he : u.IrregularAt v) (ho : u.F ∉ v.reg) (w : EndPlace u)
-    (f : Fraction w) (hf : f.order = 3/2)
-    (hh : w.small ((u.H (-1) 0-u.Principal (-1) 0 r L)/(u.k^2*f.e))) :
-    u.H (-1) 0 - u.Principal (-1) 0 r L ∈ w.reg := sorry
-
-theorem Common.sum_top (h : u.Common r L) (hi : u.g = -1/4) (hv : v.o u.z = 0)
-    (he : u.IrregularAt v) (ho : u.F ∉ v.reg) (w : EndPlace u) :
+/-- Q. Cancellation at order 3/2 and boundedness after removal
+of the corresponding eigenfunction. -/
+theorem Common.sum_top (h : u.Common r L) (w : EndPlace u) :
     u.H (-1) 0 - u.Principal (-1) 0 r L ∈ w.reg := by
   by_cases hn : IntegralTop w r L
   · exact hn.principal (h w) (-1) 0
   obtain ⟨t,ht⟩ := (h w).expand
   have ht' : t ≠ 0 := fun hz => h.coeff.ng (by rw [← ht.spin,hz,zero_pow (by decide : 2 ≠ 0)])
-  obtain ⟨f,hf,hh⟩ := ht.sum_half ht' h.coeff.nr hn
-  exact h.sum_remainder hi hv he ho w f hf hh
+  exact ht.sum_bound ht' h.coeff.nr hn
 
-/-- Q, order 5/2 in the same sum after the cancellation at order 3/2. -/
-theorem Common.split_top (h : u.Common r L) (hi : u.g = -1/4) (hv : v.o u.z = 0)
-    (he : u.IrregularAt v) (ho : u.F ∉ v.reg) (hl : u.LaurentH (-1) 0 r L) (w : EndPlace u) :
-    IntegralTop w r L ∨ 37*u.d₀-119 = 0 := sorry
+/-- Q and X151 J. In the hfree chart put U₃ = 1 (index 3/2),
+so V₃ = 4. After Riccati, Q and C at 5/2, use M, N and the
+coefficient of G+K if it has a Laurent representation. -/
+theorem Expansion.half_rows {p : EndPlace u} {t : ℂ} (h : Expansion p r L t)
+    (hc : u.Coeff r L) (hg : u.g = -1/4)
+    (f : Fraction p) (b d : ℂ) (hs : f.order = 3/2) (hd : d ≠ 0)
+    (hy : p.small ((u.Y/u.k-c t-c (t^2*(2-L)/u.n)/u.k)/f.e-c b))
+    (hz : p.small ((u.z/u.k-c (-u.n/(t*r))-c (-L/r)/u.k)/f.e-c d))
+    (he : 2*(t^2+1)*u.n*(t*r)*d + 2*u.n^2*t*b = 0) :
+    12*u.W+10*L-7*u.d₀-2 = 0 ∧ 108*u.W+6*L+33*u.d₀+80 = 0 ∧
+    (u.LaurentH (-1) 0 r L →
+      (24*u.W/5+12*L-12*u.d₀/5-164/15)/8 -
+      (24*u.W/5+5*L-32*u.d₀/5+317/30)/2 + 1 - L/2 = 0) := sorry
+
+theorem FullAt.half_test {w : EndPlace u} (hc : FullAt w r L)
+    (hg : u.g = -1/4) (hn : ¬ IntegralTop w r L) :
+    12*u.W+10*L-7*u.d₀-2 = 0 ∧ 108*u.W+6*L+33*u.d₀+80 = 0 ∧
+    (u.LaurentH (-1) 0 r L → 37*u.d₀-119 = 0) := by
+  obtain ⟨t,ht⟩ := hc.expand
+  have ht' : t ≠ 0 := fun hz => hc.ng (by rw [← ht.spin,hz,zero_pow (by decide : 2 ≠ 0)])
+  obtain ⟨f,b,d,hs,hd,hy,hz,he⟩ := ht.half ht' hc.nr hn
+  obtain ⟨hm,hN,hH⟩ := ht.half_rows hc.toCoeff hg f b d hs hd hy hz he
+  refine ⟨hm,hN,fun hl => ?_⟩
+  linear_combination 20*hH hl + 3*hm
 
 /-- Q, order two in Q,C fixes X₂, then Riccati and G fix all higher terms. -/
 theorem Common.rational_A (h : u.Common r L) (hd : u.d₀ = 3) (hv : v.o u.z = 0)
@@ -111,8 +123,10 @@ theorem Common.clean (h : u.Common r L) : u.Clean := by
     by_cases hn : u.g = -1/4
     swap
     · exact fun p => (h p).nonresonant hn
-    have hl := laurent_H (hk.sum_ord u.finite_bounds) (h.sum_top hn hw he ho)
-    exact fun p => (h.split_top hn hw he ho hl p).resolve_right he.guard
+    have hl := laurent_H (hk.sum_ord u.finite_bounds) h.sum_top
+    intro p
+    by_contra hi'
+    exact he.guard (((h p).half_test hn hi').2.2 hl)
   have hm := hk.laurentKG u.finite_bounds hi
   rcases he.2.2 with ⟨_,hd,_⟩ | ⟨_,hd,_⟩
   · have hA : Ordinary u.z u.A := by
