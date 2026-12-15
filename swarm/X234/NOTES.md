@@ -1,8 +1,6 @@
-STATUS 14:53 | now: scaled primitive and pressure slope | since last: read 17–19, located chart and gauge helpers | next: center one physical disk and translate back
+STATUS 14:59 | now: both witnesses proved | since last: built proofs and tests, standard axioms only | next: ORCH combined audit
 
-X234 works only on the witnesses of 18 and 19 in lean-pressure. Base
-5b3ffdfb. Use the negative example of X233 at zero offset and 17.
-The normalized primitive is (d² b₀ / 10) times normalized pressure.
-Compare their derivatives at positive flux, extend to the axis by
-continuity, then use 18 and DiskRadial.shiftDisk. Reuse the same
-gauged existence lemma. The harmonic and six pairs are separate tests.
+Lean commit d137f361c55901e357e26479254417690c8f20bc. See result.md
+for the targeted build, axiom check and the signed examples.
+QS.RadialTransportWitness.gauged_disk is shared by 18 and 19.
+No open obligations or GAPs.
