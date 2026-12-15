@@ -708,16 +708,14 @@ Read in separate calls so no file is truncated.
 
 - X248 proved witness 15 at 60c36b8. Targeted build, tests and axiom checks passed. No new open lemma or GAP. Next batch.
 
-- X247 started 2026-12-15 13:23 EST. Astra xhigh, 2-3, 5 GB, 5 h, worktree. the vertical control and moving transverse arc. Prove both examples in witness 13 without the open main statement.
+- X247 proved witness 13 at e038052. Targeted build, tests and axioms passed. No new open lemma or GAP. Batch with X248.
 
 - X250 started 2026-12-15 13:26 EST. Astra xhigh, 8-11, 4 GB, 5 h, worktree. mathematical simplifications in the pressure proof. Survey all branches and rank opportunities for shorter arguments. Read-only Lean review.
 
-- Reserve X251 only for the shared certificate if X239 requires it.
-  Read X250's suggestions, X213/REVIEW, X223/REVIEW and X226/REVIEW
-  before launch. Never launch three versions for 13, 20 and 27.
-  X250 at 0b1aac0 suggests a weighted cut and direct descent.
-  Assigned to X239 at 13:32 via INBOX. Treat as a proposal, including
-  the 1368 minor size, pending proof. X250 continues the survey.
+- X239 has picked up X250's proposed cut and direct descent. The finite
+  target is ready at e507cf0 with instructions in 5d77d13. X251 to own
+  ShellDirectionCut.lean. On merge compare against the handoff version
+  and preserve X251's extension. One shared result for 13, 20 and 27.
 
 - X239 started 2026-12-15 13:29 EST. Astra xhigh, 0-1, 5 GB, 5 h, worktree. the geometric classification of projective directions. Prove the passage from the section to the cone in 27 and isolate any common calculation for 13 and 20.
 
