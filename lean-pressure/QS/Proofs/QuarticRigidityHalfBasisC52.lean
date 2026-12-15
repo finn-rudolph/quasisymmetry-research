@@ -1,7 +1,7 @@
 module
 
 public import QS.Proofs.QuarticRigidityHalfQuotC52
-public import QS.Proofs.QuarticRigidityHalfSplitTransfer
+import QS.Proofs.QuarticRigidityHalfSplitTransfer
 
 /-! Final Laurent comparison, separated from the monomial checks
 to release the kernel reduction cache. -/
