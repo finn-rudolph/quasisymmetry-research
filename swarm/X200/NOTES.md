@@ -1,4 +1,4 @@
-STATUS 23:48 | now: leading pole equations | since last: common profile comparison and new pure fast exclusion | next: bounded shifts, quartic input and remaining local steps
+STATUS 00:26 | now: growth bounds at zeros | since last: N projection, bounded shifts and all leading bounded-tilt classes | next: endpoint speed and tilt exclusions
 
 Worktree X200, pressure project only, companion 21. The witness, vacuum
 package and frozen files are outside the assignment. No gap seen in
@@ -65,3 +65,22 @@ and the two finite-spin comparisons of K. TiltGlobal gets (L1) and
 the separate b=2 case. Spin gives J1. Named remaining open statements
 are in Proofs Zero, Local, Options, Tilts, Pole. Builds through
 QS.Proofs.ParticularPlaces pass.
+
+60982c4 and 11ee967. No GAP. A first package check passed at 0353882.
+Lake builds of QS.Proofs.ParticularPlaces pass. Still 14 named obligations.
+NIdentity is a single precise missing projection of the X151 C43 row.
+Its 360N retains the leading correction 432 n b03 k⁴ (3x²−n²)
+−144 j₂ x k⁴ (x²/n+n). All other corrections have finite degree ≤4
+and degree ≤3 at bounded tilt and speed, even allowing linear spin.
+I checked this in scratch against X151 pole7, not by Lean from P5.
+This one lemma would close both remaining finite-curvature entries,
+the bounded speed test and the spin ratios. NFinite replaces the Q4
+step of X151 C by the nonzero −138240 leading 360N coefficient.
+
+SpinEdge handles Y ≫ k, SpinReady finishes all ratios, SpinReal and
+Proofs Spin give the shifts from one higher coefficient test of J.
+SpeedAbove proves the fast branch list of H without the N projection.
+The reciprocal norm in Q bounds G directly by k² when speed is
+superlinear. Then a single signed C face gives a contradiction.
+Fast, Spin and N under Proofs are the new locations of their missing
+coefficients. Rebuild times vary due to page faults on shared host.
