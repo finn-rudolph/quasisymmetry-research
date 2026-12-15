@@ -161,7 +161,7 @@ class Row:
         self.name=mode+k
         self.n='layer'+self.name
         f=rows[k]
-        self.signed=mode.startswith('S')
+        self.signed=mode.startswith('S') and mode!='Slow'
         if self.signed:
             f=r.sub(f,**{'t'+str(i):-g['s']*(g['p'+str(i)]-g['t'+str(i)]) for i in range(6)})
             if mode.startswith('Shift'):f=r.sub(f,X=g['X']+g['s']*g['r'])
@@ -889,13 +889,16 @@ def slow_row(k,f,d,R,G,F,mult):
   have e : layerSlowQ z I = {row.den}*layerSQ z I := by
     simp only [layerSlowQ,layerSQ,{','.join(row.n+str(i) for i in range(len(row.gs)))},
       {','.join(bare.n+str(i) for i in range(len(bare.gs)))}]
-    conv_rhs => simp only [h.toFlow.slowX I,{','.join('h.toFlow.slow'+n+' im' for n in d if n!='X')}]
+    conv_rhs => simp only [h.toFlow.slowX I,{','.join('h.toFlow.slow'+n+' im' for n in d if n!='X' and int(n[1:])<5)}]
     linear_combination -({poly(r,c1*row.den,slow_nm)})*h.unit - ({poly(r,c2*row.den,slow_nm)})*im
   rw [e,hz,mul_zero]
 
 """
         emit('SlowEqQ','SlowPartsQ LayersSQ','The first equation in shifted variables.',pr)
-    if k!='Q':
+    if 'slowproof' in sys.argv:
+        import slow_cert as slow_certificate
+        slow_certificate.prove(k,f,d,R,G,F,mult,row)
+    elif k!='Q':
         # Separate the exact reduction from the subsequent edge argument.
         eq0=f"""theorem vanish_layerSlow{k} (h : Correct z) (im : I^2 = -1){' (li : z.c.I = 0) (lj : z.c.j = 0)' if k=='M' else ''} :
     layerSlow{k} z I = 0 := sorry
@@ -923,7 +926,7 @@ def slow_profile(k,f,d,R,G,F,mult):
         print('FL',k,i,len(v),len(u),divide(v*u))
     print('ALL',k,divide(kill(G[k])+sum(v*kill(F[i]-g['t'+str(i)]) for i,v in mult.items())-f))
 
-if 'slowgen' in sys.argv or 'sprofile' in sys.argv:slow(True)
+if any(u in sys.argv for u in ['slowgen','sprofile','slowproof']):slow(True)
 
 def lowspin():
     bands=[("Warm",1,["-(1/2:ℚ)<b","b<0"]),("Half",1,[]),("Cool",2+2*b,["-1<b","b< -(1/2:ℚ)"])]
@@ -979,4 +982,96 @@ def excess():
     emit('Excess','LayersQ LayersR','Both sides of the exceptional spin exponent 8/7.', ''.join(E))
 
 if 'excess' in sys.argv:excess()
+
+
+def matched():
+    for name in 'QCMN':
+        f=Row(name)
+        result=[]
+        for tag,n,cond in [('Inside',b,['-1 < b','b < -(1/2:ℚ)']),('Corner',-sy.Rational(1,2),[])]:
+            e={'Q':2+2*n,'C':2,'M':2+2*n,'N':4+3*n}[name]
+            wt=[2,n,n,n,2+2*n]
+            ext={}
+            if name in 'MN':
+                ext=dict(extra='(h4 : z.c.higher 4 0 = 0) (h5 : z.c.higher 5 0 = 0)',
+                  drop=dropped(f,e,{'H40':0,'H50':0},'h4,h5,map_zero'))
+            high=set()
+            for i,(d,u) in enumerate(f.gs):
+                if i in ext.get('drop',{}):continue
+                if any(sy.expand(dot(wt,d)-e).subs(b,b0)>0 for b0 in [-1,-sy.Rational(1,2)]):
+                    high.add(d)
+            if high:
+                print('high',name,tag,sorted(high))
+                continue
+            amp=(X,X*Y,X*(1+Y),X**2*(n*Y-1)/2)
+            result.append(case(f,'Corner'+tag,wt,e,cond,amp,**ext))
+        if 'corners' in sys.argv and result:
+            emit("Corner"+name,"Layers"+name,"The matched powers. Divide the speed by the nonzero tilt coefficient.",''.join(result))
+if 'corners' in sys.argv or 'matched' in sys.argv:matched()
+
+
+def corner_eval():
+    v,e,m=sy.symbols('W h_e h_H22')
+    for tag,n in [('Inside',b),('Corner',-sy.Rational(1,2))]:
+        fs=[]
+        for name in 'QCMN':
+            row=Row(name)
+            ext={'Q':2+2*n,'C':2,'M':2+2*n,'N':4+3*n}[name]
+            wt=[2,n,n,n,2+2*n]
+            amp=(X,X*Y,X*(1+Y),X**2*(n*Y-1)/2)
+            f=leading(row,wt,amp,ext)
+            f=sy.cancel(f/X**{'Q':2,'C':0,'M':2,'N':3}[name])
+            f=sy.expand(f).subs(X**4,v)
+            fs.append(f)
+            if tag=='Inside':print('norm',name,sy.factor(f.subs(m,e/4)))
+        q,h,M,N=fs
+        if tag=="Inside":
+            print('interior GB',sy.groebner([i.subs(m,e/4) for i in [q,M,N]],Y,e,b,order='lex'))
+            continue
+        j=sy.Symbol('j')
+        ue=sy.solve(h,m)[0]
+        fs=[sy.factor(sy.cancel(i.subs(m,ue))) for i in [q,M,N]]
+        print('Reduced')
+        for i in fs:print('factor',i)
+        print('GB corner',flush=True)
+        g0=sy.groebner([1-j*v*(Y+2)]+fs,j,e,Y,v,order='grevlex')
+        print('n',len(g0.polys),[i.total_degree() for i in g0.polys])
+if 'corner_eval' in sys.argv:corner_eval()
+
+
+if 'fastprobe' in sys.argv or 'fastgen' in sys.argv:
+    import fast_cert as fast
+    fast.go('fastgen' in sys.argv)
+
+
+if 'spin_c' in sys.argv or 'fastprofile' in sys.argv:
+    import fast_cert
+    fast_cert.spin_c()
+
+
+if 'listlin' in sys.argv:
+    for n,l in zip('QCMN',(4,5,4,7)):
+        rw=Row(n)
+        print(n,len(rw.gs))
+        for j in range(-2,5):
+            f=sum(q for w,q in rw.gs if dot(w,[2,1,1,1,1])==l-j)
+            if f: print(j,len(f),str(f)[:900] if j<2 else '',flush=True)
+
+
+if 'trial' in sys.argv:
+    import trial
+    trial.gen(sys.argv[sys.argv.index('trial')+1])
+
+
+if 'tieshow' in sys.argv:
+    for name,h in zip('QMN',[12,14,26]):
+        row=Row(name)
+        for e0 in [h,h-2]:
+            f=sum(f for w,f in row.gs if dot(w,[14,-4,-2,-2,8])==e0)
+            print(name,e0,len(f),f)
+
+
+if 'ties' in sys.argv:
+    import tie
+    tie.norms()
 
