@@ -3,6 +3,7 @@ module
 public import QS.Statements.RankOneDisk
 public import QS.Lib.RankDiskReconstructInduction
 public import QS.Lib.RankDiskReconstructJet
+public import QS.Lib.RankDiskReconstructSource
 import QS.Lib.RankDiskFrameLinear
 import QS.Lib.RankDiskSources
 import QS.Lib.RankDiskJet
@@ -52,14 +53,13 @@ variable {V : Set E3} {B : E3 → E3} {p : E3 → ℝ} {d : RankOne.Disk}
 
 /-! ### The open physical links -/
 
-/-- **Open.** The normalized equation `a(H) q = 1 - Λ E H` on the jets through degree four. Needs:
-the jets of the products (Leibniz), `E` commuting with the shear `y = z - s x`, the jets of `H ∘
-unshear` through degree five being `data.potential` (this uses `hdiag`: the frozen potential has no
-`xy` term), and the one-sided Taylor expansion `a(t) = 1 + a'(0) t + a''(0) t²/2 + O(t³)` on
-`[0, δ)` composed with `H ≥ 0`, `H = O(2)`, with `a'(0) = -2I - P` (`central`). -/
+/-- The normalized equation `a(H) q = 1 - Λ E H` on the jets through degree four
+(`RankDiskReconstructSource.normalized_of_pairing`), from the open analytic input `jet_pairing`
+(the one-sided expansion of `a` through `H`). -/
 theorem jet_normalized (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 = 0) :
     HighOrder 5 (actualSpeed d - 1 + aTail d.data * actualSpeed d +
-      actualLambda d * euler d.data.potential) := sorry
+      actualLambda d * euler d.data.potential) :=
+  normalized_of_pairing hd hdiag (jet_pairing hd hdiag)
 
 /-- **Open.** The force equation `(2 + E) Λ = -p'(H)/F - q a'(H)` on the jets through degree three.
 Needs the same jet calculus as `jet_normalized`, the expansion of `1/(1+x)²` (`invF`), and the

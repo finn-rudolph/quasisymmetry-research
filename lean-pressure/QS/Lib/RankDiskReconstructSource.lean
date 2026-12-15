@@ -1,0 +1,311 @@
+module
+
+public import QS.Lib.RankDiskReconstructPotential
+public import QS.Lib.RankDiskReconstructInduction
+import QS.Lib.RankDiskAxis
+import QS.Lib.RankDiskJet
+import QS.Lib.RankDiskChange
+import Mathlib.Tactic.Ring
+
+/-! M253. The normalized equation on the jets, from the expansion of the pairing.
+
+The jet calculus is completed by the jets of constants and coordinates (`jet_const`, `jet_fst`,
+`jet_snd`), the sum rule (`jet_add`) and the Euler field (`jet_euler`: the jets of
+`z ↦ dG(z) z` are `(i + j)` times those of `G`). On the jet polynomials of functions of
+`(l, x, z)` this gives `jetPoly_add`, `jetPoly_congr`, `jetPoly_one`, `jetPoly_euler`.
+
+The physical equation `a(H) q = 1 - Λ dH(z) z` (`normalized`) holds in the moving variables with
+`H, q, Λ` composed with the shear, since the shear is linear (`fderiv_shear`). Its jets through
+degree four, with `jetPoly_mul` and `jet_potential`, give `jet_normalized` from the single analytic
+input `jet_pairing`: the jets of `a(H)` through degree four are `1 + a'(0) H + a''(0)/2 H²`
+(`normalized_of_pairing`). -/
+
+@[expose] public section
+
+namespace QS.RankDisk
+
+open QS.Pressure QS.RankOne MvPolynomial Filter Topology
+open scoped ContDiff
+
+noncomputable section
+
+variable {W : Set (ℝ × ℝ)} {g : ℝ × ℝ → ℝ}
+
+/-! ### Constants, coordinates, sums and the Euler field -/
+
+theorem jet_const (c : ℝ) (i j : ℕ) :
+    BoozerDisk.jet (fun _ => c) i j = if i = 0 ∧ j = 0 then c else 0 := by
+  unfold BoozerDisk.jet
+  simp only [iteratedDeriv_const]
+  by_cases hi : i = 0 <;> by_cases hj : j = 0 <;> simp [hi, hj]
+
+theorem iteratedDeriv_id_zero (j : ℕ) :
+    iteratedDeriv j (fun v : ℝ => v) 0 = if j = 1 then 1 else 0 := by
+  rcases j with _ | _ | j
+  · simp
+  · simp [iteratedDeriv_one]
+  · rw [iteratedDeriv_succ', iteratedDeriv_succ']
+    simp
+
+theorem jet_fst (i j : ℕ) :
+    BoozerDisk.jet (fun z : ℝ × ℝ => z.1) i j = if i = 1 ∧ j = 0 then 1 else 0 := by
+  unfold BoozerDisk.jet
+  simp only [iteratedDeriv_const]
+  by_cases hj : j = 0
+  · subst hj
+    simp only [if_true, iteratedDeriv_id_zero]
+    by_cases hi : i = 1 <;> simp [hi]
+  · simp [hj]
+
+theorem jet_snd (i j : ℕ) :
+    BoozerDisk.jet (fun z : ℝ × ℝ => z.2) i j = if i = 0 ∧ j = 1 then 1 else 0 := by
+  unfold BoozerDisk.jet
+  simp only [iteratedDeriv_id_zero, iteratedDeriv_const]
+  by_cases hi : i = 0 <;> by_cases hj : j = 1 <;> simp [hi, hj]
+
+theorem jet_add {F G : ℝ × ℝ → ℝ} (hW : IsOpen W) (h0 : ((0 : ℝ), (0 : ℝ)) ∈ W)
+    (hF : ContDiffOn ℝ ∞ F W) (hG : ContDiffOn ℝ ∞ G W) (i j : ℕ) :
+    BoozerDisk.jet (fun z => F z + G z) i j = BoozerDisk.jet F i j + BoozerDisk.jet G i j := by
+  have e : BoozerDisk.jet (fun z => F z + G z) i j =
+      BoozerDisk.jet (fun z => F z - (-1) * G z) i j :=
+    jet_congr isOpen_univ (Set.mem_univ _) (fun z _ => by ring) i j
+  rw [e, jet_sub hW h0 hF (contDiffOn_const.mul hG), jet_const_mul]
+  ring
+
+theorem jet_fst_mul_succ (hW : IsOpen W) (h0 : ((0 : ℝ), (0 : ℝ)) ∈ W)
+    (hg : ContDiffOn ℝ ∞ g W) (i j : ℕ) :
+    BoozerDisk.jet (fun z => z.1 * g z) (i + 1) j = BoozerDisk.jet g i j := by
+  rw [jet_mul hW h0 contDiffOn_fst hg, Finset.sum_eq_single 1, Finset.sum_eq_single 0]
+  · simp [jet_fst]
+  · intro b _ hb
+    simp [jet_fst, hb]
+  · intro h
+    simp at h
+  · intro a _ ha
+    exact Finset.sum_eq_zero fun b _ => by simp [jet_fst, ha]
+  · intro h
+    simp at h
+
+theorem jet_fst_mul_zero (hW : IsOpen W) (h0 : ((0 : ℝ), (0 : ℝ)) ∈ W)
+    (hg : ContDiffOn ℝ ∞ g W) (j : ℕ) : BoozerDisk.jet (fun z => z.1 * g z) 0 j = 0 := by
+  rw [jet_mul hW h0 contDiffOn_fst hg]
+  simp [jet_fst]
+
+theorem jet_snd_mul_succ (hW : IsOpen W) (h0 : ((0 : ℝ), (0 : ℝ)) ∈ W)
+    (hg : ContDiffOn ℝ ∞ g W) (i j : ℕ) :
+    BoozerDisk.jet (fun z => z.2 * g z) i (j + 1) = BoozerDisk.jet g i j := by
+  rw [jet_mul hW h0 contDiffOn_snd hg, Finset.sum_eq_single 0, Finset.sum_eq_single 1]
+  · simp [jet_snd]
+  · intro b _ hb
+    simp [jet_snd, hb]
+  · intro h
+    simp at h
+  · intro a _ ha
+    exact Finset.sum_eq_zero fun b _ => by simp [jet_snd, ha]
+  · intro h
+    simp at h
+
+theorem jet_snd_mul_zero (hW : IsOpen W) (h0 : ((0 : ℝ), (0 : ℝ)) ∈ W)
+    (hg : ContDiffOn ℝ ∞ g W) (i : ℕ) : BoozerDisk.jet (fun z => z.2 * g z) i 0 = 0 := by
+  rw [jet_mul hW h0 contDiffOn_snd hg]
+  simp [jet_snd]
+
+/-- The Euler field `z ↦ dG(z) z` multiplies the jets of degree `n` by `n`. -/
+theorem jet_euler (hW : IsOpen W) (h0 : ((0 : ℝ), (0 : ℝ)) ∈ W) (hg : ContDiffOn ℝ ∞ g W)
+    (i j : ℕ) :
+    BoozerDisk.jet (fun z => fderiv ℝ g z z) i j = ((i + j : ℕ) : ℝ) * BoozerDisk.jet g i j := by
+  have hgu : ContDiffOn ℝ ∞ (fun q => fderiv ℝ g q (1, 0)) W :=
+    (hg.fderiv_of_isOpen hW (by simp)).clm_apply contDiffOn_const
+  have hgv : ContDiffOn ℝ ∞ (fun q => fderiv ℝ g q (0, 1)) W :=
+    (hg.fderiv_of_isOpen hW (by simp)).clm_apply contDiffOn_const
+  have hsplit : (fun z => fderiv ℝ g z z) =
+      fun z => z.1 * fderiv ℝ g z (1, 0) + z.2 * fderiv ℝ g z (0, 1) := by
+    funext z
+    have hz : z = z.1 • ((1 : ℝ), (0 : ℝ)) + z.2 • ((0 : ℝ), (1 : ℝ)) := by
+      ext <;> simp
+    calc fderiv ℝ g z z = fderiv ℝ g z (z.1 • ((1 : ℝ), (0 : ℝ)) + z.2 • ((0 : ℝ), (1 : ℝ))) := by
+          congr 1
+      _ = _ := by rw [map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul]
+  rw [hsplit, jet_add hW h0 (contDiffOn_fst.mul hgu) (contDiffOn_snd.mul hgv)]
+  rcases i with _ | i <;> rcases j with _ | j
+  · rw [jet_fst_mul_zero hW h0 hgu, jet_snd_mul_zero hW h0 hgv]
+    simp
+  · rw [jet_fst_mul_zero hW h0 hgu, jet_snd_mul_succ hW h0 hgv, jet_dv hW h0 hg]
+    push_cast
+    ring
+  · rw [jet_fst_mul_succ hW h0 hgu, jet_snd_mul_zero hW h0 hgv, jet_du hW h0 hg]
+    push_cast
+    ring
+  · rw [jet_fst_mul_succ hW h0 hgu, jet_snd_mul_succ hW h0 hgv, jet_du hW h0 hg,
+      jet_dv hW h0 hg]
+    push_cast
+    ring
+
+/-! ### Jet polynomials of functions of `(l, x, z)` -/
+
+variable {Wl : ℝ → Set (ℝ × ℝ)} {F G : ℝ × ℝ × ℝ → ℝ}
+
+theorem jetPoly_congr (hW : ∀ l, IsOpen (Wl l)) (h0 : ∀ l, ((0 : ℝ), (0 : ℝ)) ∈ Wl l)
+    (h : ∀ l, Set.EqOn (fun z => F (l, z)) (fun z => G (l, z)) (Wl l)) (N : ℕ) :
+    jetPoly F N = jetPoly G N :=
+  poly_ext fun i j => by
+    rw [cf_jetPoly, cf_jetPoly]
+    split_ifs
+    · funext l
+      exact jet_congr (hW l) (h0 l) (h l) i j
+    · rfl
+
+theorem jetPoly_add (hW : ∀ l, IsOpen (Wl l)) (h0 : ∀ l, ((0 : ℝ), (0 : ℝ)) ∈ Wl l)
+    (hF : ∀ l, ContDiffOn ℝ ∞ (fun z => F (l, z)) (Wl l))
+    (hG : ∀ l, ContDiffOn ℝ ∞ (fun z => G (l, z)) (Wl l)) (N : ℕ) :
+    jetPoly (fun x => F x + G x) N = jetPoly F N + jetPoly G N :=
+  poly_ext fun i j => by
+    rw [cf_add, cf_jetPoly, cf_jetPoly, cf_jetPoly]
+    split_ifs
+    · funext l
+      exact jet_add (hW l) (h0 l) (hF l) (hG l) i j
+    · simp
+
+theorem jetPoly_one (N : ℕ) : jetPoly (fun _ => 1) N = 1 :=
+  poly_ext fun i j => by
+    rw [cf_jetPoly, cf_one]
+    split_ifs with h1 h2 h2
+    · funext l
+      simp [jet_const, h2]
+    · funext l
+      simp [jet_const, h2]
+    · exact absurd (by omega) h1
+    · rfl
+
+theorem jetPoly_euler (hW : ∀ l, IsOpen (Wl l)) (h0 : ∀ l, ((0 : ℝ), (0 : ℝ)) ∈ Wl l)
+    (hF : ∀ l, ContDiffOn ℝ ∞ (fun z => F (l, z)) (Wl l)) (N : ℕ) :
+    jetPoly (fun x => fderiv ℝ (fun z => F (x.1, z)) x.2 x.2) N = euler (jetPoly F N) :=
+  poly_ext fun i j => by
+    rw [cf_euler, cf_jetPoly, cf_jetPoly]
+    split_ifs
+    · funext l
+      exact jet_euler (hW l) (h0 l) (hF l) i j
+    · simp
+
+/-- The jet polynomial through degree `M ≤ N` agrees with that through degree `N` below `M + 1`. -/
+theorem jetPoly_trunc (F : ℝ × ℝ × ℝ → ℝ) {M N : ℕ} (h : M ≤ N) :
+    HighOrder (M + 1) (jetPoly F N - jetPoly F M) :=
+  highOrder_of_cf fun i j hij => by
+    rw [cf_sub, cf_jetPoly_of_le _ (by omega), cf_jetPoly_of_le _ (by omega), sub_self]
+
+theorem euler_sub (P Q : Poly) : euler (P - Q) = euler P - euler Q := by
+  simp only [euler, du, dv, map_sub]
+  ring
+
+/-! ### The normalized equation -/
+
+variable {V : Set E3} {B : E3 → E3} {p : E3 → ℝ} {d : RankOne.Disk}
+
+/-- The sheared disk at the longitude `l`. -/
+def shearBase (d : RankOne.Disk) (l : ℝ) : Set (ℝ × ℝ) := shearMap (d.tilt l) ⁻¹' d.base
+
+theorem shearBase_isOpen (l : ℝ) : IsOpen (shearBase d l) := shear_isOpen _ (base_isOpen d)
+
+theorem zero_mem_shearBase (hd : IsStrengthDisk V B p d) (l : ℝ) :
+    ((0 : ℝ), (0 : ℝ)) ∈ shearBase d l := by
+  show shearMap _ ((0 : ℝ), (0 : ℝ)) ∈ d.base
+  rw [shearMap_zero]
+  exact zero_mem_base' hd
+
+/-- A function smooth on the disk is smooth on each sheared disk after the shear. -/
+theorem sheared_smooth {G : ℝ × ℝ → ℝ} (hG : ContDiffOn ℝ ∞ G d.base) (l : ℝ) :
+    ContDiffOn ℝ ∞ (fun z => (G ∘ d.unshear) (l, z)) (shearBase d l) :=
+  shear_contDiffOn (d.tilt l) hG
+
+theorem pairing_comp_smooth (hd : IsStrengthDisk V B p d) :
+    ContDiffOn ℝ ∞ (fun z => d.a (d.H z)) d.base :=
+  hd.pairing_smooth.comp hd.H_smooth fun z hz => hd.H_range z hz
+
+/-- The Euler field of `H` in the moving variables. -/
+def eulerH (d : RankOne.Disk) (x : ℝ × ℝ × ℝ) : ℝ :=
+  fderiv ℝ (fun z => (d.H ∘ d.unshear) (x.1, z)) x.2 x.2
+
+theorem eulerH_eq (hd : IsStrengthDisk V B p d) {l : ℝ} {z : ℝ × ℝ} (hz : z ∈ shearBase d l) :
+    eulerH d (l, z) = fderiv ℝ d.H (d.unshear (l, z)) (d.unshear (l, z)) :=
+  fderiv_shear (d.tilt l) (base_isOpen d) hd.H_smooth hz z
+
+theorem eulerH_smooth (hd : IsStrengthDisk V B p d) (l : ℝ) :
+    ContDiffOn ℝ ∞ (fun z => eulerH d (l, z)) (shearBase d l) :=
+  ((sheared_smooth hd.H_smooth l).fderiv_of_isOpen (shearBase_isOpen l) (by simp)).clm_apply
+    contDiffOn_id
+
+/-- **Open.** The one-sided Taylor expansion of the pairing through `H`: the jets of `a(H)` in the
+moving variables through degree four are those of `1 + a'(0) H + a''(0)/2 H²`, with
+`a'(0) = -2I - P` (`RankDisk.central`) and `a''(0) = A₁`. Needs: `a` is smooth on `[0, δ)` and
+`H ≥ 0`, `H = O(|z|²)`; then `a(H) - 1 - a'(0) H - a''(0)/2 H² = O(H³) = O(|z|⁶)` is smooth with
+vanishing jets through degree five, and `jet_potential` with `jetPoly_mul` for `H²`. -/
+theorem jet_pairing (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 = 0) :
+    HighOrder 5 (jetPoly (fun x => d.a (d.H (d.unshear x))) 4 - 1 - aTail d.data) := sorry
+
+/-- The normalized equation `a(H) q = 1 - Λ E H` on the jets through degree four, from the
+expansion of the pairing. -/
+theorem normalized_of_pairing (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 = 0)
+    (hpair : HighOrder 5 (jetPoly (fun x => d.a (d.H (d.unshear x))) 4 - 1 - aTail d.data)) :
+    HighOrder 5 (jetPoly (d.q ∘ d.unshear) 4 - 1 + aTail d.data * jetPoly (d.q ∘ d.unshear) 4 +
+      jetPoly (d.Λ ∘ d.unshear) 3 * euler d.data.potential) := by
+  have hW := fun l => shearBase_isOpen (d := d) l
+  have h0 := zero_mem_shearBase hd
+  have hA : ∀ l, ContDiffOn ℝ ∞ (fun z => d.a (d.H (d.unshear (l, z)))) (shearBase d l) :=
+    sheared_smooth (pairing_comp_smooth hd)
+  have hq : ∀ l, ContDiffOn ℝ ∞ (fun z => (d.q ∘ d.unshear) (l, z)) (shearBase d l) :=
+    sheared_smooth hd.speed_smooth
+  have hL : ∀ l, ContDiffOn ℝ ∞ (fun z => (d.Λ ∘ d.unshear) (l, z)) (shearBase d l) :=
+    sheared_smooth hd.lambda_smooth
+  have hH : ∀ l, ContDiffOn ℝ ∞ (fun z => (d.H ∘ d.unshear) (l, z)) (shearBase d l) :=
+    sheared_smooth hd.H_smooth
+  have hE := eulerH_smooth hd
+  -- the physical equation on the sheared disks
+  have hsum : jetPoly (fun x => d.a (d.H (d.unshear x)) * (d.q ∘ d.unshear) x +
+      (d.Λ ∘ d.unshear) x * eulerH d x) 4 = 1 := by
+    rw [← jetPoly_one 4]
+    refine jetPoly_congr hW h0 (fun l z hz => ?_) 4
+    have hn := hd.normalized (d.unshear (l, z)) hz
+    simp only [Function.comp, eulerH_eq hd hz]
+    linarith
+  rw [jetPoly_add (F := fun x => d.a (d.H (d.unshear x)) * (d.q ∘ d.unshear) x)
+    (G := fun x => (d.Λ ∘ d.unshear) x * eulerH d x) hW h0 (fun l => (hA l).mul (hq l))
+    (fun l => (hL l).mul (hE l))] at hsum
+  have h1 := jetPoly_mul (F := fun x => d.a (d.H (d.unshear x))) (G := d.q ∘ d.unshear) hW h0
+    hA hq 4
+  have h2 := jetPoly_mul (F := d.Λ ∘ d.unshear) (G := eulerH d) hW h0 hL hE 4
+  -- the Euler field of the potential
+  have hEu : jetPoly (eulerH d) 4 = euler (jetPoly (d.H ∘ d.unshear) 4) :=
+    jetPoly_euler hW h0 hH 4
+  have hpot : HighOrder 5 (jetPoly (d.H ∘ d.unshear) 4 - d.data.potential) := by
+    have := ((jet_potential hd hdiag).of_le (by norm_num : 5 ≤ 6)).sub
+      (jetPoly_trunc (d.H ∘ d.unshear) (by norm_num : 4 ≤ 5))
+    convert this using 1
+    ring
+  have hEpot : HighOrder 5 (jetPoly (eulerH d) 4 - euler d.data.potential) := by
+    rw [hEu, ← euler_sub]
+    exact highOrder_euler (by norm_num) hpot
+  have hLtr : HighOrder 4 (jetPoly (d.Λ ∘ d.unshear) 4 - jetPoly (d.Λ ∘ d.unshear) 3) :=
+    jetPoly_trunc _ (by norm_num)
+  have hEP : HighOrder 2 (euler d.data.potential) :=
+    highOrder_euler (by norm_num) (highOrder_potential d.data)
+  have h6 := (hLtr.mul hEP).of_le (by norm_num : 5 ≤ 4 + 2)
+  have key : jetPoly (d.q ∘ d.unshear) 4 - 1 + aTail d.data * jetPoly (d.q ∘ d.unshear) 4 +
+      jetPoly (d.Λ ∘ d.unshear) 3 * euler d.data.potential =
+      -((jetPoly (fun x => d.a (d.H (d.unshear x))) 4 - 1 - aTail d.data) *
+          jetPoly (d.q ∘ d.unshear) 4) -
+        (jetPoly (fun x => d.a (d.H (d.unshear x)) * (d.q ∘ d.unshear) x) 4 -
+          jetPoly (fun x => d.a (d.H (d.unshear x))) 4 * jetPoly (d.q ∘ d.unshear) 4) -
+        (jetPoly (fun x => (d.Λ ∘ d.unshear) x * eulerH d x) 4 -
+          jetPoly (d.Λ ∘ d.unshear) 4 * jetPoly (eulerH d) 4) +
+        (jetPoly (fun x => d.a (d.H (d.unshear x)) * (d.q ∘ d.unshear) x) 4 +
+          jetPoly (fun x => (d.Λ ∘ d.unshear) x * eulerH d x) 4 - 1) -
+        jetPoly (d.Λ ∘ d.unshear) 4 * (jetPoly (eulerH d) 4 - euler d.data.potential) -
+        (jetPoly (d.Λ ∘ d.unshear) 4 - jetPoly (d.Λ ∘ d.unshear) 3) *
+          euler d.data.potential := by
+    ring
+  rw [key, hsum, sub_self, add_zero]
+  exact ((((hpair.mul_right _).neg.sub h1).sub h2).sub (hEpot.mul_left _)).sub h6
+
+end
+
+end QS.RankDisk

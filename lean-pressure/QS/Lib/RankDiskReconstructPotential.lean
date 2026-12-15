@@ -50,23 +50,23 @@ theorem evalAt_scalar (l r : ℝ) : evalAt l (scalar r) = C r := by
 
 /-! ### Low jets of `H` -/
 
-theorem jet_zero_zero (F : ℝ × ℝ → ℝ) : BoozerDisk.jet F 0 0 = F ((0 : ℝ), (0 : ℝ)) := by
+theorem jet_eval_zero (F : ℝ × ℝ → ℝ) : BoozerDisk.jet F 0 0 = F ((0 : ℝ), (0 : ℝ)) := by
   simp [BoozerDisk.jet]
 
 theorem jet_H_zero_zero (hd : IsStrengthDisk V B p d) : BoozerDisk.jet d.H 0 0 = 0 := by
-  rw [jet_zero_zero]
+  rw [jet_eval_zero]
   exact hd.H_zero
 
 theorem jet_H_one_zero (hd : IsStrengthDisk V B p d) : BoozerDisk.jet d.H 1 0 = 0 := by
   have h := jet_du (base_isOpen d) (zero_mem_base' hd) hd.H_smooth 0 0
-  rw [jet_zero_zero] at h
+  rw [jet_eval_zero] at h
   have hc : fderiv ℝ d.H ((0 : ℝ), (0 : ℝ)) = 0 := hd.critical
   rw [hc] at h
   simpa using h.symm
 
 theorem jet_H_zero_one (hd : IsStrengthDisk V B p d) : BoozerDisk.jet d.H 0 1 = 0 := by
   have h := jet_dv (base_isOpen d) (zero_mem_base' hd) hd.H_smooth 0 0
-  rw [jet_zero_zero] at h
+  rw [jet_eval_zero] at h
   have hc : fderiv ℝ d.H ((0 : ℝ), (0 : ℝ)) = 0 := hd.critical
   rw [hc] at h
   simpa using h.symm
