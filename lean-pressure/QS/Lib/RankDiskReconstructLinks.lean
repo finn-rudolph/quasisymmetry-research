@@ -3,7 +3,7 @@ module
 public import QS.Statements.RankOneDisk
 public import QS.Lib.RankDiskReconstructInduction
 public import QS.Lib.RankDiskReconstructJet
-public import QS.Lib.RankDiskReconstructSource
+public import QS.Lib.RankDiskReconstructForce
 import QS.Lib.RankDiskFrameLinear
 import QS.Lib.RankDiskSources
 import QS.Lib.RankDiskJet
@@ -17,14 +17,16 @@ The actual objects are the jet polynomials (`RankDiskReconstructJet`) of the spe
 `actualShape`). The physical equations of a strength disk give, on these jets,
 
 * `jet_normalized`, `jet_force`: the two source equations (`normalized`, `force`) through degrees
-  four and three, with the one-sided Taylor expansions of `a` and `p'` at `0`;
+  four and three. These two are proved (`RankDiskReconstructSource`, `RankDiskReconstructForce`)
+  from the single open analytic lemma `jet_comp` (the jets of `f ∘ H` for `f` smooth on `[0, δ)`
+  are those of `f(0) + f'(0) H + f''(0)/2 H²` through degree four);
 * `jet_tangent`: `x E₁ + z E₂ = (ρ/F) E H` is flat (`covariant_x`, `covariant_y`, `bounds`);
 * `jet_norm`: `|B/F|² = 1/F` (`strength`);
 * `jet_area`: `det(Xₓ, X_z, B/F) = q/F` (`area`, `velocity`);
 * `jet_curl`: the curl `d(ρ/F) ∧ dH` is flat (`covariant_x`, `covariant_y`, `bounds`).
 
-These six are open (named lemmas, below). Everything else is proved: the degree-zero and
-degree-one data (`actualSpeed_zero`, `actualLambda_zero`, `actualShape_linear`, from M244's
+The four shape links are open (named lemmas, below), and so is `jet_comp`. Everything else is
+proved: the degree-zero and degree-one data (`actualSpeed_zero`, `actualLambda_zero`, `actualShape_linear`, from M244's
 `RankDiskFrameLinear`), the identification of the free coefficient (`actualShape_free`, by the
 definition of `data.f`), and the induction (`RankDiskReconstructInduction`). So
 `reconstructed_of_links` proves `d.Reconstructed` from the six links, in both kernel orientations
@@ -61,12 +63,13 @@ theorem jet_normalized (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H
       actualLambda d * euler d.data.potential) :=
   normalized_of_pairing hd hdiag (jet_pairing hd hdiag)
 
-/-- **Open.** The force equation `(2 + E) Λ = -p'(H)/F - q a'(H)` on the jets through degree three.
-Needs the same jet calculus as `jet_normalized`, the expansion of `1/(1+x)²` (`invF`), and the
-one-sided expansions `p'(t) = P + P₁ t + O(t²)`, `a'(t) = a'(0) + A₁ t + O(t²)`. -/
+/-- The force equation `(2 + E) Λ = -p'(H)/F - q a'(H)` on the jets through degree three
+(`RankDiskReconstructForce.force_of_comp`), from the open analytic input `jet_comp` applied to the
+slopes `p'` and `a'`, and the jets of `1/(1+x)²` (`jetPoly_invStrength`). -/
 theorem jet_force (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 = 0) :
     HighOrder 4 (2 * actualLambda d + euler (actualLambda d) + Data.invF * pSlope d.data +
-      actualSpeed d * aSlope d.data) := sorry
+      actualSpeed d * aSlope d.data) :=
+  force_of_comp hd hdiag
 
 /-- **Open.** The tangent pivot on the actual jets: `x E₁ + z E₂` vanishes in degrees `2..4`.
 Physically `⟪B/F, ∂ₓX⟫ = (-zΛ + ρ ∂ₓH)/F` and `⟪B/F, ∂_z X⟫ = (xΛ + ρ ∂_z H)/F` in the sheared

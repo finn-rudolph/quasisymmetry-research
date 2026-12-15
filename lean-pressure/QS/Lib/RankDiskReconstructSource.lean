@@ -234,13 +234,54 @@ theorem eulerH_smooth (hd : IsStrengthDisk V B p d) (l : ℝ) :
   ((sheared_smooth hd.H_smooth l).fderiv_of_isOpen (shearBase_isOpen l) (by simp)).clm_apply
     contDiffOn_id
 
-/-- **Open.** The one-sided Taylor expansion of the pairing through `H`: the jets of `a(H)` in the
-moving variables through degree four are those of `1 + a'(0) H + a''(0)/2 H²`, with
-`a'(0) = -2I - P` (`RankDisk.central`) and `a''(0) = A₁`. Needs: `a` is smooth on `[0, δ)` and
-`H ≥ 0`, `H = O(|z|²)`; then `a(H) - 1 - a'(0) H - a''(0)/2 H² = O(H³) = O(|z|⁶)` is smooth with
-vanishing jets through degree five, and `jet_potential` with `jetPoly_mul` for `H²`. -/
+/-- The quadratic Taylor polynomial `c₀ + c₁ H + c₂/2 H²` composed with the potential. -/
+def compTaylor (D : Data) (c₀ c₁ c₂ : ℝ) : Poly :=
+  scalar c₀ + scalar c₁ * D.potential + scalar (c₂ / 2) * D.potential ^ 2
+
+/-- **Open (the analytic input of the source links).** A function `f` smooth on `[0, δ)` composed
+with `H` in the moving variables has the jets of `f(0) + f'(0) H + f''(0)/2 H²` through degree four,
+with the one-sided derivatives at `0`. Needs: `H` maps the disk into `[0, δ)` (`H_range`), `H` and
+its first jets vanish at the center (`H_zero`, `critical`), the jets of `H ∘ unshear` are the
+potential (`jet_potential`, where `hdiag` enters) and the chain rule for the one-sided derivative
+(`f ∘ H` is smooth on the disk, `ContDiffOn.comp`); then by induction on the degree with `jet_du`,
+`jet_dv`, `jet_mul` the jets of `f ∘ H` are those of `Σₖ f⁽ᵏ⁾(0)/k! Hᵏ`, and `H³ = O(6)`. Used for
+the pairing (`jet_pairing`) and for the two slopes in the force equation. -/
+theorem jet_comp (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 = 0) {f : ℝ → ℝ}
+    (hf : ContDiffOn ℝ ∞ f (Set.Ico 0 d.δ)) :
+    HighOrder 5 (jetPoly (fun x => f (d.H (d.unshear x))) 4 -
+      compTaylor d.data (f 0) (BoozerDisk.slope f 0) (iteratedDerivWithin 2 f (Set.Ici 0) 0)) :=
+  sorry
+
+/-- At the center the normalized pairing gives `q = 1`. -/
+theorem speed_center (hd : IsStrengthDisk V B p d) : d.q 0 = 1 := by
+  have h := hd.normalized 0 (zero_mem_base' hd)
+  rw [hd.H_zero, hd.pairing_unit, map_zero, mul_zero, sub_zero, one_mul] at h
+  exact h
+
+/-- The axial slope of the pairing profile, `a'(0) = -2I - P` (as `RankDisk.central`). -/
+theorem slope_pairing_center (hd : IsStrengthDisk V B p d) :
+    BoozerDisk.slope d.a 0 = -2 * d.data.c.I - d.data.c.P := by
+  have h := hd.force 0 (zero_mem_base' hd)
+  rw [hd.H_zero, speed_center hd, map_zero, add_zero] at h
+  show BoozerDisk.slope d.a 0 = -2 * d.Λ 0 - BoozerDisk.slope d.p 0
+  have h1 : ((1 : ℝ) + (0 : ℝ × ℝ).1) ^ 2 = 1 := by simp
+  rw [h1, div_one, one_mul] at h
+  linarith
+
+theorem scalar_one' : scalar 1 = 1 := by
+  simp only [scalar, axial]
+  exact map_one _
+
+/-- The pairing through `H`: the jets of `a(H)` through degree four are those of
+`1 + a'(0) H + a''(0)/2 H²`, by `jet_comp`. -/
 theorem jet_pairing (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 = 0) :
-    HighOrder 5 (jetPoly (fun x => d.a (d.H (d.unshear x))) 4 - 1 - aTail d.data) := sorry
+    HighOrder 5 (jetPoly (fun x => d.a (d.H (d.unshear x))) 4 - 1 - aTail d.data) := by
+  have h := jet_comp hd hdiag hd.pairing_smooth
+  rw [hd.pairing_unit, slope_pairing_center hd] at h
+  convert h using 1
+  have hA : d.data.c.A₁ = iteratedDerivWithin 2 d.a (Set.Ici 0) 0 := rfl
+  simp only [compTaylor, aTail, scalar_one', hA]
+  ring
 
 /-- The normalized equation `a(H) q = 1 - Λ E H` on the jets through degree four, from the
 expansion of the pairing. -/
