@@ -3,6 +3,7 @@ module
 public import QS.Proofs.ParticularAlgChart
 public import QS.Lib.ParticularAlgFiber
 public import QS.Lib.ParticularAlgJoint
+public import QS.Lib.ParticularAlgBoundary
 import Mathlib.Tactic.Ring
 
 /-! Proposition G and the signed endpoints in X158 §2.
@@ -101,7 +102,11 @@ theorem finite_endpoint (h : Chart d J s) {H : Germ} (w : ForcedAt d s H)
     (ha : IsAlgebraic (fiberBase (taylorAt d.k s) (taylorAt d.x s) (taylorAt d.pD s))
       (taylorAt d.x s)) (hb : v.valuation (taylorAt d.pD s) ≤ 1) :
     ∃ j F, Horizon (taylorAt d.k s) (frequency d) (taylorAt d.pD s)
-      (taylorAt d.Yc s) (taylorAt d.x s) j F v := sorry
+      (taylorAt d.Yc s) (taylorAt d.x s) j F v := by
+  have hC := (lift_rows h.regular h.center h.particular h.rows).2
+  have hM := taylor_of_input_zero (Rows.auxRegular h.regular) h.center Rows.M_slots
+    (lift_spec h.regular h.center h.particular) (fun _ => Rows.reduced_M h.regular h.rows)
+  exact EndPoint.endpoint w hp hb ha hH (c := constants d s) hC hM
 
 theorem radial_of_norm (h : Chart d J s) (hv : PoleBound (residual d s))
     (hG : taylorAt d.Gc s ∈ alg (taylorAt d.k s)) :

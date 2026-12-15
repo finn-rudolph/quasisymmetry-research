@@ -1,4 +1,4 @@
-STATUS 23:48 | now: bounded poles | since last: indicial matrix and unrestricted Q3 proved | next: finite.md, differential quotient, weight separation
+STATUS 00:05 | now: signed endpoints | since last: finite_endpoint fully proved including Q3, four sorries remain | next: signed boundary equations in G
 
 X199 works on 20 in lean-pressure only. Use its TaylorField modules and
 PressureRowModelVars for RatesOn and smoothness. The four-row pilot
@@ -87,3 +87,14 @@ A whole cubic Pu check exceeded the cap. Projecting each entry before
 comparison works. W needs about 4 GB at peak. Keep the module chain,
 one thread for clean builds. See finite.md for my plan to prove
 finite_endpoint without the source classification H2. No GAP found.
+
+00:05. Main target builds with four named sorries after closing finite_endpoint.
+Boundary.lean proves EndPoint.endpoint following finite.md. The differential
+quotient lives over an arbitrary complex commutative algebra. Use J/Z as
+a formal square root of −1 before choosing a sign at the valuation.
+Vertical.lean proves d=3. Trace and Dynamics specialize all the actual
+M and C inputs to two scalar second-order ODEs. Separation and Spiral
+give the exact linear polar relation. In particular this now uses the
+unrestricted Q3 check through M. No G branch uses from X158 yet except
+the hypothesis of signed_endpoint. Next try isolating the boundary system
+at X/p = 0 independently of the k=0 Puiseux comparison in G.
