@@ -33,6 +33,7 @@ include d
 
 def piecef4_0 (z : Jet F) : F := algebraMap ℝ F (z.c.higher 4 1)
 
+set_option maxRecDepth 16384 in
 set_option maxHeartbeats 3000000 in -- elaborate the projected polynomial with its scalar coefficients
 def piecef4_m1 (z : Jet F) : F := ((((((((-1/4) * z.K * z.X ^ 5 * algebraMap ℝ F (z.c.e) ^ 2 + (2/3) * z.K * z.X ^ 5 * algebraMap ℝ F (z.c.e) + (-1/3) * z.K * z.X ^ 5 + (17/18) * z.K * z.X ^ 4 * algebraMap ℝ F (z.c.e) ^ 2 * z.p) +
     ((-22/3) * z.K * z.X ^ 4 * algebraMap ℝ F (z.c.e) * z.p + (44/9) * z.K * z.X ^ 4 * z.p + (-4/9) * z.K * z.X ^ 3 * algebraMap ℝ F (z.c.e) ^ 2 * z.p ^ 2 + (-2/9) * z.K * z.X ^ 3 * algebraMap ℝ F (z.c.e) ^ 2 * z.D (z.p))) +

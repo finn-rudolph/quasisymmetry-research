@@ -33,6 +33,7 @@ namespace FastSpin
 variable (f : FastSpin z s J X Y T A B 0 Z)
 include f
 
+set_option maxRecDepth 16384 in
 set_option maxHeartbeats 3000000 in -- elaborate the polynomial with mapped real coefficients
 def stripThird (z : Jet F) : F :=
     (((((((-2304) * z.rate ^ 7 * z.X * algebraMap ℝ F (z.c.I) ^ 2 + 384 * z.rate ^ 7 * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) + (-1536) * z.rate ^ 7 * z.X * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) + (-192) * z.rate ^ 7 * z.X * algebraMap ℝ F (z.c.P) ^ 2) +

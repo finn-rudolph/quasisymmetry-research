@@ -46,6 +46,7 @@ def pieceL22_3 (z : Jet F) : F := (((5/2) * z.r * z.X * algebraMap ℝ F (z.c.I)
 
 def pieceL22_2 (z : Jet F) : F := (3/2) * z.X ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.j) * z.adjust ^ 2
 
+set_option maxRecDepth 16384 in
 set_option maxHeartbeats 3000000 in -- elaborate the projected polynomial with its scalar coefficients
 def pieceL22_1 (z : Jet F) : F := ((((((((-5/4) * z.K * z.X ^ 4 * algebraMap ℝ F (z.c.e) * z.p * z.adjust + (-3/4) * z.K * z.X ^ 4 * algebraMap ℝ F (z.c.e) * z.D (z.adjust)) +
     (7 * z.K * z.X ^ 4 * z.p * z.adjust + (3/2) * z.K * z.X ^ 4 * z.D (z.adjust) + (-1/12) * z.K * z.X ^ 3 * algebraMap ℝ F (z.c.e) ^ 2)) +

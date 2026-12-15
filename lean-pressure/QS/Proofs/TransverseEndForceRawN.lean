@@ -269,6 +269,7 @@ private theorem eqcleanN4 (h : Flow z) (h4 : z.c.higher 4 0 = 0) (h2 : z.c.highe
     (((-672) * z.X * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.e) * (z.D^[0] z.T) + 6272 * z.X * algebraMap ℝ F (z.c.I) ^ 2 * (z.D^[0] z.T) + 960 * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T)) +
     (96 * z.X * algebraMap ℝ F (z.c.P) ^ 2 * (z.D^[0] z.T) + 96 * z.X * algebraMap ℝ F (z.c.P₁) * (z.D^[0] z.T) + 96 * z.X * algebraMap ℝ F (z.c.A₁) * (z.D^[0] z.T)))))*h.forceUnit
 
+set_option maxRecDepth 16384 in
 set_option maxHeartbeats 3000000 in -- elaborate the polynomial with mapped real coefficients
 def cleanN5 (z : Jet F) : F :=
     ((((((((-8064) * z.rate ^ 7 * algebraMap ℝ F (z.c.e) + 37280 * z.rate ^ 7) +
@@ -683,6 +684,7 @@ private theorem eqcleanN11 (h : Flow z) (h4 : z.c.higher 4 0 = 0) (h2 : z.c.high
   linear_combination ((((-14236) * z.rate * z.r * z.X ^ 2 + 8472 * z.rate * z.X ^ 2 * (z.D^[0] z.T)) +
     ((-49972) * z.r * z.X ^ 3 + 59944 * z.X ^ 3 * (z.D^[0] z.T) + (-10000) * z.X ^ 2 * (z.D^[1] z.T))))*h.forceUnit
 
+set_option maxRecDepth 16384 in
 set_option maxHeartbeats 3000000 in -- elaborate the polynomial with mapped real coefficients
 def cleanN12 (z : Jet F) : F :=
     (((((((11880 * z.rate ^ 6 * z.X + (-1952) * z.rate ^ 5 * z.X ^ 2 + 1856 * z.rate ^ 4 * z.X ^ 3) +
@@ -1132,6 +1134,7 @@ private theorem eqcleanN19 (h : Flow z) (h4 : z.c.higher 4 0 = 0) (h2 : z.c.high
   simp only [cleanN19,layerN151,layerN152,layerN153,layerN154,layerN155,layerN156,layerN157,layerN158,layerN159,layerN160,layerN161,layerN162,layerN163,layerN164,layerN165,layerN166,layerN167,layerN168,h4,h2,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,h.fastK,h.defectP0,h.defectP1,h.defectP2,h.defectP3,h.defectP4,h.defectP5]
   all_goals ring
 
+set_option maxRecDepth 16384 in
 set_option maxHeartbeats 3000000 in -- elaborate the polynomial with mapped real coefficients
 def cleanN20 (z : Jet F) : F :=
     ((((((((-1440) * z.rate ^ 7 + (-6240) * z.rate ^ 6 * z.X + 672 * z.rate ^ 5 * z.X ^ 2) +
@@ -1218,6 +1221,7 @@ private theorem eqcleanN20 (h : Flow z) (h4 : z.c.higher 4 0 = 0) (h2 : z.c.high
     ((136 * z.X + (-288) * (z.D^[0] z.T) * (z.D^[1] z.force)) +
     (572 * (z.D^[1] z.T) * z.defB + (-3616) * (z.D^[1] z.T) * (z.D^[0] z.force) + 888 * (z.D^[3] z.T)))))))*h.forceUnit
 
+set_option maxRecDepth 16384 in
 set_option maxHeartbeats 3000000 in -- elaborate the polynomial with mapped real coefficients
 def cleanN21 (z : Jet F) : F :=
     ((((((((-63072) * z.rate ^ 7 + (-70752) * z.rate ^ 6 * z.X + (-60096) * z.rate ^ 5 * z.X ^ 2) +
@@ -1303,6 +1307,7 @@ private theorem eqcleanN21 (h : Flow z) (h4 : z.c.higher 4 0 = 0) (h2 : z.c.high
     (((-3648) * z.X + 8640 * (z.D^[0] z.T) * (z.D^[1] z.force)) +
     ((-1920) * (z.D^[1] z.T) * z.defB + 27264 * (z.D^[1] z.T) * (z.D^[0] z.force) + (-1344) * (z.D^[3] z.T)))))))*h.forceUnit
 
+set_option maxRecDepth 16384 in
 set_option maxHeartbeats 3000000 in -- elaborate the polynomial with mapped real coefficients
 def cleanN22 (z : Jet F) : F :=
     (((((((-4608) * z.rate ^ 5 * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) + 2304 * z.rate ^ 5 * (z.D^[0] z.T) ^ 2 + (-2304) * z.rate ^ 4 * algebraMap ℝ F (z.c.I) * (z.D^[1] z.T) + (-4560) * z.rate ^ 4 * (z.D^[0] z.T) * (z.D^[1] z.T)) +
@@ -1372,6 +1377,7 @@ private theorem eqcleanN22 (h : Flow z) (h4 : z.c.higher 4 0 = 0) (h2 : z.c.high
     ((9120 * z.r * (z.D^[0] z.T) * (z.D^[1] z.T) + (-1536) * z.X * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) ^ 2) +
     (768 * z.X * (z.D^[0] z.T) ^ 3 + (-3840) * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * (z.D^[1] z.T) + (-1888) * (z.D^[0] z.T) ^ 2 * (z.D^[1] z.T)))))*h.forceUnit
 
+set_option maxRecDepth 16384 in
 set_option maxHeartbeats 3000000 in -- elaborate the polynomial with mapped real coefficients
 def cleanN23 (z : Jet F) : F :=
     (((((((53376 * z.rate ^ 7 + 99136 * z.rate ^ 6 * z.X) +
@@ -1456,6 +1462,7 @@ private theorem eqcleanN23 (h : Flow z) (h4 : z.c.higher 4 0 = 0) (h2 : z.c.high
     ((5280 * z.X * (z.D^[2] z.T) + 7032 * z.X) +
     (35200 * (z.D^[0] z.T) * (z.D^[1] z.force) + (-1760) * (z.D^[1] z.T) * z.defB + 35200 * (z.D^[1] z.T) * (z.D^[0] z.force)))))))*h.forceUnit
 
+set_option maxRecDepth 16384 in
 set_option maxHeartbeats 3000000 in -- elaborate the polynomial with mapped real coefficients
 def cleanN24 (z : Jet F) : F :=
     (((((((38784 * z.rate ^ 5 * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) + 9216 * z.rate ^ 5 * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) + 45312 * z.rate ^ 5 * (z.D^[0] z.T) ^ 2 + 19584 * z.rate ^ 4 * z.X * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T)) +
@@ -1612,6 +1619,7 @@ private theorem eqcleanN25 (h : Flow z) (h4 : z.c.higher 4 0 = 0) (h2 : z.c.high
     ((576 * z.r * algebraMap ℝ F (z.c.j) * (z.D^[0] z.T) + 4864 * z.X * algebraMap ℝ F (z.c.I) ^ 2 * (z.D^[0] z.T) + 1536 * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T)) +
     ((-1216) * algebraMap ℝ F (z.c.I) ^ 2 * (z.D^[1] z.T) + (-384) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (z.D^[1] z.T) + (-192) * algebraMap ℝ F (z.c.j) * (z.D^[0] z.T) ^ 2))))*h.forceUnit
 
+set_option maxRecDepth 16384 in
 set_option maxHeartbeats 3000000 in -- elaborate the polynomial with mapped real coefficients
 def cleanN26 (z : Jet F) : F :=
     ((((((((-7040) * z.rate ^ 7 + (-21120) * z.rate ^ 6 * z.X) +
@@ -1848,6 +1856,7 @@ private theorem eqcleanN29 (h : Flow z) (h4 : z.c.higher 4 0 = 0) (h2 : z.c.high
   simp only [cleanN29,layerN192,layerN193,layerN194,layerN195,layerN196,h4,h2,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,h.fastK,h.defectP0,h.defectP1,h.defectP2,h.defectP3,h.defectP4,h.defectP5]
   linear_combination ((-96) * z.r * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.j))*h.forceUnit
 
+set_option maxRecDepth 16384 in
 set_option maxHeartbeats 3000000 in -- elaborate the polynomial with mapped real coefficients
 def cleanN30 (z : Jet F) : F :=
     (((((((-9216) * z.rate ^ 7 + (-46080) * z.rate ^ 6 * z.X + (-101376) * z.rate ^ 5 * z.X ^ 2 + 42240 * z.rate ^ 5 * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T)) +
@@ -2183,6 +2192,7 @@ private theorem eqcleanN35 (h : Flow z) (h4 : z.c.higher 4 0 = 0) (h2 : z.c.high
     ((3931 * z.X * algebraMap ℝ F (z.c.I) * z.defB + 80180 * z.X * algebraMap ℝ F (z.c.I) * (z.D^[0] z.force) + 1830 * z.X * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) ^ 2) +
     ((1197/2) * z.X * algebraMap ℝ F (z.c.P) * z.defB + (-210) * z.X * algebraMap ℝ F (z.c.P) * (z.D^[0] z.force) + 26072 * z.X * (z.D^[0] z.T) ^ 3 + 116232 * z.X * (z.D^[0] z.T) * (z.D^[0] z.force))))))*h.forceUnit
 
+set_option maxRecDepth 16384 in
 set_option maxHeartbeats 3000000 in -- elaborate the polynomial with mapped real coefficients
 def cleanN36 (z : Jet F) : F :=
     ((((((((-2364) * z.rate ^ 3 * (z.D^[0] z.T) + 23560 * z.rate ^ 2 * z.X * algebraMap ℝ F (z.c.I)) +
@@ -2275,6 +2285,7 @@ private theorem eqcleanN36 (h : Flow z) (h4 : z.c.higher 4 0 = 0) (h2 : z.c.high
     ((12850 * z.X + 788 * (z.D^[0] z.T) * (z.D^[1] z.force)) +
     ((-274) * (z.D^[1] z.T) * z.defB + 1096 * (z.D^[1] z.T) * (z.D^[0] z.force) + (-548) * (z.D^[3] z.T)))))))*h.forceUnit
 
+set_option maxRecDepth 16384 in
 set_option maxHeartbeats 3000000 in -- elaborate the polynomial with mapped real coefficients
 def cleanN37 (z : Jet F) : F :=
     (((((((8304 * z.rate ^ 3 * algebraMap ℝ F (z.c.I) + 1764 * z.rate ^ 3 * algebraMap ℝ F (z.c.P)) +
@@ -2364,6 +2375,7 @@ private theorem eqcleanN37 (h : Flow z) (h4 : z.c.higher 4 0 = 0) (h2 : z.c.high
     ((6636 * z.X * (z.D^[2] z.T) + (-7824) * algebraMap ℝ F (z.c.I) * (z.D^[1] z.force) + (-1764) * algebraMap ℝ F (z.c.P) * (z.D^[1] z.force)) +
     ((-9480) * (z.D^[0] z.T) * (z.D^[1] z.force) + 1236 * (z.D^[1] z.T) * z.defB + (-9888) * (z.D^[1] z.T) * (z.D^[0] z.force) + 4462 * (z.D^[3] z.T)))))))*h.forceUnit
 
+set_option maxRecDepth 16384 in
 set_option maxHeartbeats 3000000 in -- elaborate the polynomial with mapped real coefficients
 def cleanN38 (z : Jet F) : F :=
     ((((((((-24352) * z.rate ^ 3 * algebraMap ℝ F (z.c.I) + (-3696) * z.rate ^ 3 * algebraMap ℝ F (z.c.P)) +
@@ -2632,6 +2644,7 @@ private theorem eqcleanN41 (h : Flow z) (h4 : z.c.higher 4 0 = 0) (h2 : z.c.high
     (((-96) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.j) + (-576) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (z.D^[1] z.T)) +
     ((-1584) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * (z.D^[0] z.T) + (-408) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.j) * (z.D^[0] z.T) + (-936) * algebraMap ℝ F (z.c.j) * (z.D^[0] z.T) ^ 2)))))*h.forceUnit
 
+set_option maxRecDepth 16384 in
 set_option maxHeartbeats 3000000 in -- elaborate the polynomial with mapped real coefficients
 def cleanN42 (z : Jet F) : F :=
     (((((((-9600) * z.rate ^ 3 * algebraMap ℝ F (z.c.I) + (-13200) * z.rate ^ 3 * (z.D^[0] z.T) + (-48000) * z.rate ^ 2 * z.X * algebraMap ℝ F (z.c.I) + (-66000) * z.rate ^ 2 * z.X * (z.D^[0] z.T)) +
@@ -2980,6 +2993,7 @@ private theorem eqcleanN47 (h : Flow z) (h4 : z.c.higher 4 0 = 0) (h2 : z.c.high
     ((49544 * z.r ^ 3 * z.X + 40692 * z.r ^ 2 * z.X * algebraMap ℝ F (z.c.I)) +
     (16254 * z.r ^ 2 * z.X * algebraMap ℝ F (z.c.P) + (-72600) * z.r ^ 2 * z.X * (z.D^[0] z.T) + 516 * z.r ^ 2 * algebraMap ℝ F (z.c.j)))))*h.forceUnit
 
+set_option maxRecDepth 16384 in
 set_option maxHeartbeats 3000000 in -- elaborate the polynomial with mapped real coefficients
 def stripN (z : Jet F) : F :=
     ((((((1344 * z.rate ^ 5 * algebraMap ℝ F (z.c.e) * (z.D^[0] z.force) + (-1136) * z.rate ^ 5 * (z.D^[0] z.force) + (-336) * z.rate ^ 4 * z.X * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.e) + (-276) * z.rate ^ 4 * z.X * algebraMap ℝ F (z.c.I) ^ 2) +
@@ -3604,7 +3618,7 @@ private theorem regroupN (h : Correct z) (h4 : z.c.higher 4 0 = 0) (h2 : z.c.hig
     ((eqcleanN45 h.toFlow h4 h2) + (eqcleanN46 h.toFlow h4 h2) + (eqcleanN47 h.toFlow h4 h2))))))
 
 set_option maxRecDepth 16384 in
-set_option maxHeartbeats 64000000 in -- cancel equal terms between the transformed groups
+set_option maxHeartbeats 180000000 in -- cancel equal terms between the transformed groups
 theorem vanish_normalN (h : Correct z) (h4 : z.c.higher 4 0 = 0) (h2 : z.c.higher 2 2 = (9*z.c.e-14)/8) :
     normalN z = 0 := by
   rw [← regroupN h h4 h2]

@@ -91,6 +91,7 @@ def pieceN31_2 (z : Jet F) : F := (((-1/3) * z.K * z.X ^ 4 * algebraMap ℝ F (z
     (((-1) * z.K * z.X * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.j) * z.p + (-32/3) * z.r * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.j) * z.adjust ^ 3) +
     (5 * z.X ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.j) * z.adjust ^ 2 + (4/3) * z.X ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.j) * z.adjust ^ 2 + (-12) * z.X * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.j) * z.adjust * z.D (z.adjust))))
 
+set_option maxRecDepth 16384 in
 set_option maxHeartbeats 3000000 in -- elaborate the projected polynomial with its scalar coefficients
 def pieceN31_1 (z : Jet F) : F := (((((((z.K * z.X ^ 5 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) ^ 2 * z.adjust + (-5/6) * z.K * z.X ^ 4 * algebraMap ℝ F (z.c.e) * z.p * z.adjust + (-1/2) * z.K * z.X ^ 4 * algebraMap ℝ F (z.c.e) * z.D (z.adjust)) +
     ((14/3) * z.K * z.X ^ 4 * z.p * z.adjust + z.K * z.X ^ 4 * z.D (z.adjust) + (-7/6) * z.K * z.X ^ 3 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) + (-11/6) * z.K * z.X ^ 3 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P))) +
