@@ -83,4 +83,3 @@ theorem null_speed {H u j s : R}
 end
 
 end QS.ParticularAlg.EndPoint
-
