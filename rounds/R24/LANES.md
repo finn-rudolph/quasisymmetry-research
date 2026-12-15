@@ -1,4 +1,4 @@
-Last updated 2026-12-15 08:34 by the orchestrator
+Last updated 2026-12-15 08:35 by the orchestrator
 
 # Round 24: lanes
 
@@ -198,7 +198,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X216 | the critical mode estimate at a zero Hessian core | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-15 02:59, 5 h | ENDED. [Critical mode estimate proved](../../swarm/X216/result.md). Astra 114,162,425 tokens. |
 | X205 | binormal slice rigidity | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-15 03:04, 5 h | ENDED. [Both local steps of 15 proved](../../swarm/X205/result.md). Astra 48,207,061 tokens. |
 | X213 | dimension with an independent clock | worktree, Astra xhigh, 14-15, 4 GB | 2026-12-15 03:24, 5 h | ENDED. Integration pending. [27 reduction accepted](../../swarm/X213/REVIEW.md). Three calculations open. Astra 155,862,523 tokens. Referee 5,051,280 tokens. |
-| X211 | excluding curvature algebraic over the clock | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-15 03:42, 5 h | REVIEWING. 24 named lemmas remain in 25. Astra 192,155,729 tokens. Astra xhigh since 08:19. |
+| X211 | excluding curvature algebraic over the clock | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-15 03:42, 5 h | ENDED. Integration pending. [Reduction accepted](../../swarm/X211/REVIEW.md). 24 lemmas open in 25. Astra 192,155,729 tokens. Referee 6,982,110 tokens. |
 | X207 | the high mode bound for propagation across zero pairing | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-15 03:54, 5 h | ENDED. [High modes and proofs of 34–35](../../swarm/X207/result.md). Astra 65,494,170 tokens. |
 | X230 | audit costs of the pressure proof certificates | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 04:26, 5 h | ENDED. [Cache equivalence accepted](../../swarm/X230/REVIEW.md). Cycle limitation in stock summaries. Astra 12,174,253 tokens. Referee 11,366,634 tokens. |
 | X225 | the last three half-speed certificate proofs in 23 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 05:43, 5 h | PAUSED. Cluster needed after 5 GiB OOM. Restart in `X225:swarm/X225/NOTES.md`. One of three checks passed locally. |

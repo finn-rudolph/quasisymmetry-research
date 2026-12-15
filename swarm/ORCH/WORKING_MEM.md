@@ -562,7 +562,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X213 accepted at 754498f. No GAP. Three open steps in 27. Batch with X211 after review.
 
-- X211 proof review of ed4c951 since 08:19. 24 named lemmas remain in 25. Astra 192,155,729 tokens.
+- X211 accepted at c0481bb. No GAP. 24 open lemmas in 25. See result for division of work.
 
 - X225–X229 ready for 23 and 13 and 21. See LANES and respect shared files.
 
