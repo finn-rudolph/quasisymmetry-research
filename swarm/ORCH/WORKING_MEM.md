@@ -598,6 +598,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   test passed with a short command during a blocked audit. No checker
   inputs or limits changed.
 
+- X217 started 2026-12-15 08:14 EST. Astra xhigh, 14-15, 5 GB, 5 h, worktree. pressure elimination at a zero Hessian core. Prove the last open lemma for both 39 and 40.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
