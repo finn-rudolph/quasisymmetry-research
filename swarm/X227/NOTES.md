@@ -1,0 +1,2 @@
+STATUS 08:38 | now: derive common leading coefficient calculus for end tests | since last: read X204 and X157, checked Path targets | next: tilt and speed exclusions
+Working in lean-pressure only. No new mathematical GAP identified. X204/ROUTE, X157/poles, bounded, fast, linear and X151/endpoints are the road map. The five local targets live in TransverseInvTests. The two algebraicity targets in TransverseInvPath belong to a separate lane.
