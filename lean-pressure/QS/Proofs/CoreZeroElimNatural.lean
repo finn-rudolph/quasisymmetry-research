@@ -49,7 +49,7 @@ theorem Sm.df (s : Sm b f) : ∀ᶠ x in 𝓝ˢ b.Γ, DifferentiableAt ℝ f x :
 theorem diff_mul {x : E3} (p : DifferentiableAt ℝ f x) (q : DifferentiableAt ℝ g x) (u) :
     fderiv ℝ (f*g) x u = f x * fderiv ℝ g x u + g x * fderiv ℝ f x u := by
   rw [fderiv_mul p q]
-  simp [mul_comm]
+  simp
 
 namespace Natural
 
@@ -88,7 +88,7 @@ theorem inv (p : Natural b n f) (e : UnitAt b f) : Natural b n (f⁻¹) := by
   filter_upwards [p.sm.df,s.df,near (e.near p.sm)] with x hx kx ne z
   have h : f*f⁻¹ =ᶠ[𝓝 x] fun _ => (1 : ℂ) := ne.mono fun _ q => mul_inv_cancel₀ q
   have k := diff_mul hx kx (b.K x)
-  rw [h.fderiv_eq,fderiv_const_apply,ContinuousLinearMap.zero_apply,Pi.inv_apply] at k
+  rw [h.fderiv_eq,fderiv_const_apply,zero_apply,Pi.inv_apply] at k
   change -((f x)⁻¹ * (f x)⁻¹ * fderiv ℝ f x (b.K x)) = fderiv ℝ (f⁻¹) x (b.K x)
   have nz := ne.self_of_nhds
   apply mul_left_cancel₀ nz
@@ -98,7 +98,7 @@ theorem inv (p : Natural b n f) (e : UnitAt b f) : Natural b n (f⁻¹) := by
 theorem eq (p : Natural b n f) (e : f =ᶠ[𝓝ˢ b.Γ] g) : Natural b n g := by
   constructor
   · filter_upwards [p.sm,near e] with x hx ex
-    exact hx.congr_of_eventuallyEq ex.symm
+    exact hx.congr_of_eventuallyEq (show f =ᶠ[𝓝 x] g from ex).symm
   exact p.rate.eq ((show Same b (fixed f) (fixed g) from e.mono fun _ t _ => t).dir _)
 
 end Natural
@@ -131,7 +131,8 @@ theorem Equivariant.times (p : Equivariant b w) (q : Regular b f) :
   refine ⟨q.sm.times p.sm,fun u => (((p.rate u).mul q.sm).add
     (q.rate.mul (a := fun x => w x u) (p.sm.mono fun _ h => h.clm_apply contDiffAt_const))).eq ?_⟩
   filter_upwards [p.sm,q.sm.df] with x hx kx z
-  simp only [fixed,lie,Pi.add_apply,Pi.mul_apply,D,Elim.times,
+  unfold Elim.times
+  simp only [fixed,lie,Pi.add_apply,Pi.mul_apply,D,
     fderiv_fun_smul kx (hx.differentiableAt (by simp)),add_apply,smul_apply,smul_eq_mul,
     ContinuousLinearMap.smulRight_apply]
   ring

@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.CoreZeroElimBounds
+public import QS.Proofs.CoreZeroElimNatural
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.FDeriv.Mul
@@ -44,7 +44,7 @@ theorem cost_scale (b : Background) (n : ℕ) (z x : E3) :
 
 theorem cost_jets (b : Background) (n : ℕ) (z x : E3) :
     b.jets n z x ≤ cost b n z x :=
-  le_add_of_nonneg_left (mul_nonneg (jet_pos _ _ _ _) (add_nonneg (norm_nonneg _) (norm_nonneg _)))
+  le_add_of_nonneg_left (mul_nonneg (jet_pos _ _ _ _) (add_nonneg (norm_nonneg _) (norm_nonneg (fderiv ℝ (fderiv ℝ b.Ψ) x))))
 
 theorem act_mul {h : F} (p : Sm b a) (q : Smooth b h) (X : VF) :
     Same b (act X (fixed a*h)) (fixed a*act X h + fixed (D X a)*h) := by
@@ -64,10 +64,10 @@ theorem Same.symm (e : Same b f g) : Same b g f :=
 /-- A magnetic or angular derivative of a lower row has this form.
 This description survives any number of further spatial derivatives. -/
 inductive Lag (b : Background) (n : ℕ) : F → Prop
-  | row {f} (h : Row b n f) : Lag b n f
-  | small {f a} (h : Row b (n+1) f) (s : Small b a) : Lag b n (fixed a*f)
-  | sub {f g} (h : Lag b n f) (k : Lag b n g) : Lag b n (f-g)
-  | eq {f g} (h : Lag b n f) (e : Same b f g) : Lag b n g
+  | row {f : F} (h : Row b n f) : Lag b n f
+  | small {f : F} {a : C} (h : Row b (n+1) f) (s : Small b a) : Lag b n (fixed a*f)
+  | sub {f g : F} (h : Lag b n f) (k : Lag b n g) : Lag b n (f-g)
+  | eq {f g : F} (h : Lag b n f) (e : Same b f g) : Lag b n g
 
 namespace Lag
 
@@ -116,18 +116,18 @@ def Discount (b : Background) (f : F) :=
   Low b f ∧ Bound b f (scale b 14) ∧ ∀ {X}, Sm b X → Lag b 14 (act X f)
 
 theorem Small.discount (s : Small b a) (h : Low b f) : Discount b (fixed a*f) :=
-  ⟨h.mul s.sm,s.price h,fun _ p =>
+  ⟨h.mul s.sm,s.price h,fun p =>
     ((Lag.small (h.dir (input _) p) s).add (.row (h.mul (s.sm.dir p)))).eq
       (act_mul s.sm (h.sm (input _)) _).symm⟩
 
 theorem Discount.add (h : Discount b f) (k : Discount b g) : Discount b (f+g) := by
-  refine ⟨h.1.add k.1,h.2.1.add k.2.1,fun X s => ((h.2.2 s).add (k.2.2 s)).eq ?_⟩
+  refine ⟨h.1.add k.1,h.2.1.add k.2.1,fun s => ((h.2.2 s).add (k.2.2 s)).eq ?_⟩
   filter_upwards [h.1.sm (input _),k.1.sm (input _)] with x hx kx z
   simp only [act,D,Pi.add_apply,fderiv_add ((hx z).differentiableAt (by simp))
     ((kx z).differentiableAt (by simp)),add_apply]
 
 theorem Discount.eq (h : Discount b f) (e : Same b f g) : Discount b g :=
-  ⟨h.1.eq e,h.2.1.eq e,fun _ s => (h.2.2 s).eq (e.dir _)⟩
+  ⟨h.1.eq e,h.2.1.eq e,fun s => (h.2.2 s).eq (e.dir _)⟩
 
 end
 end QS.CoreZero.Elim

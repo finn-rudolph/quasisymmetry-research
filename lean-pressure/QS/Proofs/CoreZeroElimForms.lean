@@ -36,12 +36,11 @@ def FormsSm (b : Background) (S : Forms) : Prop :=
 theorem FormsSm.mixed (s : FormsSm b S) : FormsSm b (mix b S) := by
   filter_upwards [s,smoothK b] with x hx kx z
   have d := (hx z).fderiv_right (m := ∞) (by simp)
-  have e : ContDiffAt ℝ ∞ (fun y => (fderiv ℝ (S z) y).flip) x :=
-    (ContinuousLinearMap.flipₗᵢ ℝ E3 E3 ℂ).toContinuousLinearEquiv.toContinuousLinearMap.contDiff.contDiffAt.comp x d
-  exact (e.clm_apply kx).sub (d.clm_apply kx)
+  let T : E3 →L[ℝ] (E3 →L[ℝ] ℂ) →L[ℝ] ℂ := ContinuousLinearMap.apply ℝ ℂ
+  exact ((T.contDiff.contDiffAt.comp x kx).clm_comp d).sub (d.clm_apply kx)
 
 theorem Equivariant.rate_sm {Ω : Form} (p : Equivariant b Ω) :
-    FormsSm b (fixed (rate b Ω)) := by
+    FormsSm b (fixed (Elim.rate b Ω)) := by
   filter_upwards [p.sm,smoothK b] with x hx kx z
   exact (((hx.fderiv_right (m := ∞) (by simp)).clm_apply kx).add
     (hx.clm_comp (kx.fderiv_right (m := ∞) (by simp))))
@@ -76,7 +75,8 @@ theorem slot_rate (h : Discard b S) (p : Sm b X) (q : Sm b Y) :
     Row b 15 (fun z x => fderiv ℝ (S z) x (X x) (Y x)) := by
   apply (((h.any q).dir (input _) p).sub ((h.any (q.dir p)).up (by decide))).eq
   filter_upwards [h.sm,q] with x hx qx z
-  simp only [act,slot,Pi.sub_apply,D,fderiv_clm_apply ((hx z).differentiableAt (by simp))
+  unfold act slot D
+  simp only [Pi.sub_apply,fderiv_clm_apply ((hx z).differentiableAt (by simp))
     (qx.differentiableAt (by simp)),add_apply,ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.flip_apply]
   ring
@@ -128,9 +128,9 @@ theorem Equivariant.bounds {Ω : Form} (p : Equivariant b Ω) (l : Sm b (binorma
     (∀ n : ℕ, n ≤ 13 → ‖iteratedFDeriv ℝ n (b.K - fit b.K z) x‖ ≤ R) →
     ∀ u : E3, ‖u‖ ≤ 1 →
       ‖lie b Ω u x‖ + ‖fderiv ℝ (lie b Ω u) x (binormal b.B x)‖ ≤ M * R := by
-  have s : Bound b (fixed (rate b Ω)) (budget b) :=
+  have s : Bound b (fixed (Elim.rate b Ω)) (budget b) :=
     Bound.linear fun i => (p.rate (unit i 0)).errors (by decide)
-  have d : Bound b (fixed (D (binormal b.B) (rate b Ω))) (budget b) :=
+  have d : Bound b (fixed (D (binormal b.B) (Elim.rate b Ω))) (budget b) :=
     p.rate_sm.bound_dir fun i => ((p.rate (unit i 0)).dir (inputR _) l).errors le_rfl
   obtain ⟨M,pos,a,c⟩ := ((eventually_gt_atTop (0:ℝ)).and (s.large.and d.large)).exists
   refine ⟨(M+M)*14,by positivity,?_⟩
