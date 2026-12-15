@@ -1,4 +1,4 @@
-STATUS 22:27 | now: algebraic norm, transcendental p | since last: independent tilt proved from 3Q₂ and reduced 24C₃₂, target builds with two open lemmas | next: signed pole and fast boundary reductions
+STATUS 22:56 | now: simultaneous pole | since last: audit PASS at tilt checkpoint. Q₂ prescribed-norm field, conic pole, H2 matching and grouped C estimate build | next: prove joint.md and refine the two remaining sorries
 
 X199 works on 20 in lean-pressure only. Use its TaylorField modules and
 PressureRowModelVars for RatesOn and smoothness. The four-row pilot
@@ -39,3 +39,17 @@ Cert.CPoly, including checks on the pressure rows. ParticularAlgLift
 connects eval on arbitrary jets to Taylor evaluation. The remaining
 two sorries in ParticularAlgPositive are fast_of_transcendental_norm
 and radial_of_norm. No GAP identified. Package audit running.
+
+22:56. Full audit passed on disk at 1de2dd9, two sorries in 20. No
+GAP identified. New modules build through ParticularAlgJetScale.
+Not yet wired into the main proof. ParticularAlgSpeed checks all of
+3Q₂ as in X151/speed.py. ParticularAlgPrescribed.Prescribed forced
+case gives X153 G (2) including the additive term. The conic lemma
+forces the existence of a generic tilt pole even for independent X.
+ParticularAlgMatching proves the final contradiction at such a pole
+assuming H2 when p,T are bounded. See joint.md for my shorter
+comparison for a pole of both p and X, with the coefficient formulas
+confirmed separately in a scratch calculation. JetScale proves the
+two remainder bounds and the exact estimate in terms of nine entries.
+The 22:46 build took almost seven minutes during a workstation stall.
+Current reserved memory still 4 GB. No request to increase it.

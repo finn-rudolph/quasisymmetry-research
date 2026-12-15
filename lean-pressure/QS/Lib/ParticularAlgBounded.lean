@@ -24,10 +24,10 @@ variable {Γ : Type*} [LinearOrderedCommGroupWithZero Γ]
   {v : Valuation Germ Γ} {D : Derivation ℂ Germ Germ} {k z A B : Germ}
 
 /-- Extend the place k = 0 to the ambient field. -/
-theorem over_zero (ht : Transcendental ℂ k) :
-    ∃ V : ValuationSubring Germ, (∀ c : ℂ, V.valuation (algebraMap ℂ Germ c) ≤ 1) ∧
+theorem over_zero_field (F : Type) [Field F] [Algebra F Germ] (ht : Transcendental F k) :
+    ∃ V : ValuationSubring Germ, (∀ c : F, V.valuation (algebraMap F Germ c) ≤ 1) ∧
       V.valuation k < 1 := by
-  let R := (aeval k : ℂ[X] →ₐ[ℂ] Germ).toRingHom.range
+  let R := (aeval k : F[X] →ₐ[F] Germ).toRingHom.range
   let t : R := ⟨k, X, aeval_X k⟩
   have ht' : ¬ IsUnit t := by
     intro h
@@ -45,6 +45,11 @@ theorem over_zero (ht : Transcendental ℂ k) :
   obtain ⟨V, hV, hI⟩ := h
   refine ⟨V, fun c => (V.valuation_le_one_iff _).mpr (hV ⟨C c, aeval_C k c⟩),
     V.mem_nonunits_iff.mp (hI ⟨t, Ideal.subset_span rfl, rfl⟩)⟩
+
+theorem over_zero (ht : Transcendental ℂ k) :
+    ∃ V : ValuationSubring Germ, (∀ c : ℂ, V.valuation (algebraMap ℂ Germ c) ≤ 1) ∧
+      V.valuation k < 1 := by
+  exact over_zero_field ℂ ht
 
 private theorem log_pow (x H : Germ) (h : A * D x = H * x) (n : ℕ) :
     A * D (x ^ n) = algebraMap ℂ Germ (n : ℂ) * H * x ^ n := by
