@@ -1,4 +1,4 @@
-STATUS 23:00 | now: earlier-mode suppression and terminal rows | since last: signed modes, Taylor Riccati, finite state, generic jet bound and rate reduction checked | next: late clock from C43/C54
+STATUS 23:22 | now: specializing Q₂ differentials | since last: terminal recovery, all pilot identities and main reduction checked | next: tilt and clock projections
 
 Working on companion 24 in lean-pressure only, branch X210. Source selection as in
 X179 and its review. The center is formal, with no use of a smooth Riccati or
@@ -29,3 +29,18 @@ Checked through e29afc9, all modules free of proof holes.
   hard projection arguments in X152. The main proof file is still the stub.
   No INBOX.md. The sync wrapper runs after named Git commits against a scratch
   copy of the verified clean index, as in X179.
+
+Checked in ea74dc8 and the following Differentials module
+* Disk through Recovery recover all tested phases over the relative algebraic
+  closure of a differential field containing the three geometric variables.
+  The only outside proof used is the second conjunct of PressureRows.proof (19).
+* Congruence, Replace and Pilot transfer the M190 jets Q₂, C₃₂, Q₃ to the
+  stated single-center hypotheses by replacing τ with τ−residual/2, a change
+  flat at the center. This avoids an incorrect upgrade to neighborhood identities.
+* The frozen conclusion is derived in full from four named open steps in
+  QS/Proofs/ActiveClockFieldProjection.lean, using 19 for terminal recovery.
+* Differentials checks the cubic coefficient in x and the quadratic coefficient
+  in Y of the second x-partial by Cert.checkDeriv_sound. This suggests a single
+  tilt argument covering the constant case as well. Next specialize these to the
+  Laurent series, then work on D §4 via weighted initial forms and the existing
+  MomentField valuation lemmas. No GAP identified. No inbox file.
