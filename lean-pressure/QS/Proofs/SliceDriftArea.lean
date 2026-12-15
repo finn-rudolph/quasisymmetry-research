@@ -23,7 +23,7 @@ include h
 
 theorem dotP (Z : Vec R) : Z ⬝ᵥ vm π k.P =
     π k.n*(vm π k.Q ⬝ᵥ Z) + π k.s*(vm π k.B ⬝ᵥ Z) := by
-  rw [h.frame.split Z _,h.vp,h.qp,h.bp]
+  rw [h.frame.split Z _,h.vp,h.qp,Cut.bp]
   linear_combination π k.s*(vm π k.B ⬝ᵥ Z)*h.wn
 
 theorem area_deriv :
@@ -33,14 +33,14 @@ theorem area_deriv :
   simp only [dmul,dsq,map_add,k.Xx,Derivation.map_one_eq_zero,vd_dot,vd_cross,k.XV,
     map_mul,map_zero,map_one,map_pow,map_ofNat,vm_dot,vm_add,vm_cross,h.x,h.det] at e
   rw [dotProduct_add,h.frame.area_D _ _ h.vp h.qp h.vdp,
-      h.frame.area_T _ _ h.vp h.qp h.bp,← h.frame.q,dotProduct_comm _ (vm π k.Q)] at e
+      h.frame.area_T _ _ h.vp h.qp (Cut.bp (k := k) (π := π)),← h.frame.q,dotProduct_comm _ (vm π k.Q)] at e
   simp only [k.XB,vm_add,vm_smul,dotProduct_add,dotProduct_smul,h.frame.bv,
     (dotProduct_comm (vm π k.Q) (vm π k.V)).trans h.vq,smul_zero] at e
   linear_combination e
 
 theorem qdp : vm π k.Q ⬝ᵥ vm π (vd k.D k.P) = -π k.z - π k.s*π k.w*π k.τ := by
   have e := h.pairD (h.qp.trans (map_one π).symm)
-  rw [Derivation.map_one_eq_zero,map_zero,h.dotP,h.qdq,h.bdq] at e
+  rw [Derivation.map_one_eq_zero,map_zero,h.dotP,h.qdq,Cut.bdq] at e
   linear_combination e - π k.z*h.wn
 
 end Cut
@@ -65,7 +65,7 @@ theorem qtp : vm π k.Q ⬝ᵥ vm π (vd k.T k.P) =
 theorem Ts_area : π (k.T k.s) = -1 - vm π k.Q ⬝ᵥ vm π (vd k.X k.P) -
     2*π k.s*π k.speed - (π k.s^2*π k.w+π k.n)*π k.phase := by
   have h := m.now.toCut
-  have e := m.pairT (m.cut.bp.trans (map_mul σ _ _).symm)
+  have e := m.pairT ((Cut.bp (k := k) (π := σ)).trans (map_mul σ _ _).symm)
   rw [h.dotP,m.qtb,m.btb,dmul,map_add,map_mul,map_mul,m.Tw,map_mul,map_mul,map_ofNat] at e
   have f := h.area_deriv
   rw [m.qtp] at f

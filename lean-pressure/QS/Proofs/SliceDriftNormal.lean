@@ -27,7 +27,7 @@ theorem XXg : π (k.X (k.X k.g)) = (2*π k.I + π k.p - 2*π k.Λ)*π k.h := by
   have e := congrArg (fun a => π (k.X (k.X a))) k.normG
   simp only [map_add,map_sub,dmul,k.Xa,k.Xb,k.Xu,k.Xx,Derivation.map_one_eq_zero,
     map_mul,map_zero,map_one,h.x,h.b,h.u,h.a,h.g,h.Xg,j.c,j.slope,
-    mul_zero,zero_mul,one_mul,mul_one,add_zero,zero_add,sub_self,sub_zero] at e
+    mul_zero,zero_mul,one_mul,mul_one,add_zero,zero_add,sub_self] at e
   linear_combination e
 
 theorem vxp : π (k.V ⬝ᵥ vd k.X k.P) = π (-cp k) := by
@@ -72,7 +72,7 @@ theorem XC : vm π (vd k.X k.C) =
   unfold C
   rw [k.vel]
   simp only [vd_add,vd_sub,vd_smul,k.XV,k.XB,k.Xu,k.Xb,vd_commute k.X k.P k.D k.xd,
-    vm_add,vm_sub,vm_smul,h.Xg,h.g,h.b,h.u,m.now.c,one_smul,zero_smul,add_zero,zero_add,sub_zero]
+    vm_add,vm_sub,vm_smul,h.Xg,h.g,h.b,h.u,m.now.c,one_smul,zero_smul,add_zero,zero_add]
   rw [mul_smul, two_smul]
   abel
 

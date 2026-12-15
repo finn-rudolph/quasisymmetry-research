@@ -34,7 +34,7 @@ theorem delta_scalar (v : Space) (r : ℝ) : delta d v (scalar d r) = 0 := by
   apply ext
   intro x
   rw [eval_delta_of (f := fun _ => r) (fun _ => eval_scalar _ r),fderiv_const_apply,
-    ContinuousLinearMap.zero_apply,map_zero]
+    zero_apply,map_zero]
 
 def baseFn (d : Disk) (f : ℝ × ℝ → ℝ) : Fn d := by
   classical
@@ -45,7 +45,7 @@ def baseFn (d : Disk) (f : ℝ × ℝ → ℝ) : Fn d := by
 
 theorem eval_base {f : ℝ × ℝ → ℝ} (hf : ContDiffOn ℝ ∞ f d.base) (x : d.domain) :
     eval x (baseFn d f) = f x.val.2 := by
-  rw [baseFn,dif_pos hf]
+  rw [baseFn,dite_eq_left hf]
   rfl
 
 theorem eval_delta_base {f : ℝ × ℝ → ℝ} (hf : ContDiffOn ℝ ∞ f d.base) (v : Space) (x : d.domain) :
@@ -62,7 +62,7 @@ theorem D_base (d : Disk) (f : ℝ × ℝ → ℝ) : D d (baseFn d f) = 0 := by
     intro x
     rw [eval_delta_base hf]
     exact (map_zero (fderiv ℝ f x.val.2)).trans (map_zero _).symm
-  · rw [baseFn,dif_neg hf,map_zero]
+  · rw [baseFn,dite_eq_right hf,map_zero]
 
 def prof (d : Disk) (f : ℝ → ℝ) : Fn d := baseFn d (fun z => f (d.H z))
 

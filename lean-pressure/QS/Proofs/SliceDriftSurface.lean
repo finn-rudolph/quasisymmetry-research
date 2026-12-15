@@ -147,14 +147,14 @@ theorem Xg : π (k.X k.g) = 0 := by
   have e := congrArg (fun z => π (k.X z)) k.normG
   simp only [map_add,map_sub,dmul,Derivation.map_one_eq_zero,k.Xa,k.Xu,k.Xb,k.Xx,
     map_mul,map_zero,map_one,h.x,h.b,h.u,h.a,mul_zero,zero_mul,add_zero,zero_add,sub_self,
-    sub_zero,one_mul] at e
+    one_mul] at e
   exact e
 
 theorem Tg : π (k.T k.g) = 0 := by
   have e := congrArg (fun z => π (k.T z)) k.normG
   simp only [map_add,map_sub,dmul,Derivation.map_one_eq_zero,k.Ta,k.Tx,
     map_mul,map_zero,map_one,h.x,h.b,h.u,h.a,mul_zero,zero_mul,add_zero,zero_add,sub_self,
-    sub_zero,one_mul] at e
+    one_mul] at e
   exact e
 
 theorem W : vm π k.W = vm π k.V := by

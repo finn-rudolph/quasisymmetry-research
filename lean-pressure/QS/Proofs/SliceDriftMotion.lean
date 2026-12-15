@@ -43,13 +43,13 @@ theorem pairT0 {U Z : Vec A} (e : vm σ U ⬝ᵥ vm σ Z = 0) :
 
 theorem dbdq : vm π (vd k.D k.B) ⬝ᵥ vm π (vd k.D k.Q) = 0 := by
   have h := m.now.toCut
-  rw [h.frame.split _ _,h.vdb,h.qdb,h.qdq,h.bdb,h.bdq]
+  rw [h.frame.split _ _,h.vdb,h.qdb,h.qdq,Cut.bdb,Cut.bdq]
   ring
 
 theorem dbdb : vm π (vd k.D k.B) ⬝ᵥ vm π (vd k.D k.B) =
     π k.w*(π k.z^2+π k.τ^2) := by
   have h := m.now.toCut
-  rw [h.frame.split _ _,h.vdb,h.qdb,h.bdb]
+  rw [h.frame.split _ _,h.vdb,h.qdb,Cut.bdb]
   linear_combination π k.w*(π k.z^2+π k.τ^2)*h.wn
 
 theorem qtq : vm π k.Q ⬝ᵥ vm π (vd k.T k.Q) = π k.w*π k.speed := by
@@ -63,7 +63,7 @@ theorem qtq : vm π k.Q ⬝ᵥ vm π (vd k.T k.Q) = π k.w*π k.speed := by
 
 theorem btq : vm π k.B ⬝ᵥ vm π (vd k.T k.Q) = π k.w*π k.phase := by
   have h := m.now.toCut
-  have he := h.pairD (h.bdb.trans (map_mul π _ _).symm)
+  have he := h.pairD ((Cut.bdb (k := k) (π := π)).trans (map_mul π _ _).symm)
   rw [m.dbdb, ← k.dTQ,dmul,k.Dw] at he
   simp only [map_mul,map_add,map_ofNat] at he
   simp only [phase,map_sub,map_add,map_pow]
@@ -90,7 +90,7 @@ theorem qtb : vm π k.Q ⬝ᵥ vm π (vd k.T k.B) = -(π k.w*π k.phase) := by
 
 theorem vtb : vm π k.V ⬝ᵥ vm π (vd k.T k.B) = -(π k.w*π k.z) := by
   have e := m.pairT0 m.cut.vb
-  rw [k.TV,dotProduct_comm _ (vm π k.B),m.now.toCut.bdb] at e
+  rw [k.TV,dotProduct_comm _ (vm π k.B),Cut.bdb] at e
   linear_combination e
 
 theorem Tz : π (k.T k.z) = π (k.D k.speed) := by
@@ -104,13 +104,13 @@ theorem Tz : π (k.T k.z) = π (k.D k.speed) := by
 theorem dbtq : vm π (vd k.D k.B) ⬝ᵥ vm π (vd k.T k.Q) =
     π k.w*(π k.z*π k.phase - π k.τ*π k.speed) := by
   have h := m.now.toCut
-  rw [h.frame.split _ _, h.vdb,h.qdb,h.bdb,m.qtq,m.btq]
+  rw [h.frame.split _ _, h.vdb,h.qdb,Cut.bdb,m.qtq,m.btq]
   linear_combination π k.w*(π k.z*π k.phase - π k.τ*π k.speed)*h.wn
 
 theorem tbdq : vm π (vd k.T k.B) ⬝ᵥ vm π (vd k.D k.Q) =
     π k.w^2*π k.z - π k.w*(π k.z*π k.phase - π k.τ*π k.speed) := by
   have h := m.now.toCut
-  rw [h.frame.split _ _, m.vtb,m.qtb,m.btb,h.vdq,h.qdq,h.bdq]
+  rw [h.frame.split _ _, m.vtb,m.qtb,m.btb,h.vdq,h.qdq,Cut.bdq]
   linear_combination -π k.w*(π k.z*π k.phase - π k.τ*π k.speed)*h.wn
 
 theorem Tτ : π (k.T k.τ) = π (k.D k.phase + k.w*k.z) := by
