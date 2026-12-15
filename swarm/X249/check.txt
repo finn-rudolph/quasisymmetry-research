@@ -41,3 +41,52 @@ SW_MEM_GB=5 swarm/sw lean-pressure X249 lake lean scratch/X249Axioms.lean
 'QS.RankOneCircleWitness.doubled' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QS.RankOneCircle_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
 Exit 0
+
+Selected lines from SW_TIMEOUT=3600 SW_MEM_GB=5 swarm/sw lean-pressure X249 check.sh (already running at the 13:16 update)
+== lean/check.sh in X249/lean-pressure
+== 1. register and hashes
+  174 rows, 136 frozen; 3000 project files
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 86
+== 4. axioms (every declaration outside QS/Tests/)
+  86719 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+== status of the statements (X.proof)
+  QS.RankOneCircle_witness.proof           frozen   proved
+  QS.RankOneDisk_witness.proof             frozen   proved
+== result
+  PASS
+Exit 0
+
+SW_MEM_GB=5 swarm/sw lean-pressure X249 lake build QS.Proofs.RankOneCircle_witness QS.Tests.RankOneInterfaces QS.Tests.OneCircleWitness
+Build completed successfully (8455 jobs).
+Exit 0
+
+lean-pressure/scratch/X249Physical.lean
+module
+import QS.Proofs.RankOneCircle_witness
+import QS.Proofs.OneCircleAssembly
+
+open QS QS.FillingExample QS.RankOneCircleWitness
+
+theorem x249_physical {Ψ : E3 → ℝ} {n : E3 → E3} {p₀ : ℝ} {d : RankOne.Disk}
+    (h : UnitControl Ψ n p₀ d) :
+    ∃ (o e : E3) (η : ℝ → E3) (P : ℝ), IsAxisCircle (dilate '' Γ) o e 2 ∧
+      IsClosedCurve η P ∧ Set.range η = dilate '' Γ ∧
+      (∀ l, deriv η l = fieldTangent (push (rankOneField Ψ)) (η l)) ∧
+      HasConstantFrenetData η P (1 / 2) 0 := by
+  obtain ⟨_, _, _, _, _, _, _, cov, _⟩ := reflected h
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, data⟩ := h
+  obtain ⟨_, o, e, hc, hcl, hr, ht, hf⟩ := OneCircle.physical_circle cov (Or.inr rfl) one_pos
+    (fun l => (data l).1) (fun l => (data l).2.1)
+  have h1 : (⟨2, 1 / 2⟩ : DiskScale).d * 1 = 1 / 2 := mul_one _
+  rw [h1, show (1 / 2 : ℝ)⁻¹ = 2 by norm_num] at hc
+  rw [h1] at hf
+  exact ⟨o, e, _, _, hc, hcl, hr, ht, hf⟩
+
+#print axioms x249_physical
+
+SW_MEM_GB=5 swarm/sw lean-pressure X249 lake lean scratch/X249Physical.lean
+'_private._unknown.0.x249_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
