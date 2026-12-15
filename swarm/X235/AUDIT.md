@@ -12,17 +12,17 @@ d=lean-pressure/scratch/X235
 mkdir -p "$d"
 export SW_MEM_GB=5 SW_TIMEOUT=3600
 test -f swarm/.state/pressure-check.lock
-measure() {
+measure_x235() {
   local name=$1
   shift
   /usr/bin/time -f 'wall=%e user=%U sys=%S maxrssKiB=%M majflt=%F inputs=%I exit=%x' \
     -o "$d/$name.time" swarm/sw "$@" >"$d/$name.log" 2>&1
 }
-measure check lean-pressure X235 check.sh
-measure controls lean-pressure X235 lake env python3 -Bu ../swarm/X235/controls.py
-measure export lean-pressure X235 lake env flock --exclusive ../swarm/.state/pressure-check.lock \
+measure_x235 check lean-pressure X235 check.sh
+measure_x235 controls lean-pressure X235 lake env python3 -Bu ../swarm/X235/controls.py
+measure_x235 export lean-pressure X235 lake env flock --exclusive ../swarm/.state/pressure-check.lock \
   python3 -Bu ../swarm/X235/run.py
-measure compare run X235 swarm/X235/compare.py
+measure_x235 compare run X235 swarm/X235/compare.py
 cat "$d/compare.log"
 ```
 
@@ -48,8 +48,8 @@ mathematical meaning of the target.
   at every import. Extension initialization is off. All lookups are in
   `env.checked.get`. No axiom lists are read. The separate Python step
   hashes the resolved olean parts in import order and checks their mtimes
-  against the ordinary script generation time. This is a check on the
-  current files, not a historical hash captured during the ordinary run.
+  against the ordinary script generation time. Only the separate export
+  captured a manifest of compiled inputs.
 * `Environment.lean` 2614–2728 accepts overlapping theorems with matching
   type, universe parameters and mutual list. Values can differ. The first
   module stays in the ownership map, while the last such theorem supplies

@@ -1,16 +1,11 @@
-STATUS 08:11 | now: extra controls and paths | since last: all 88 root closures agree, 3 subordinate AX discrepancies only on allowed axioms | next: finish evidence and report
+STATUS 08:15 | now: complete | since last: controls and full comparison passed, three missing standard-axiom summaries explained | next: no cluster work
 Snapshot 61c1d5c5a7e85b769ac54a44618a68ae09e2c19c, pressure tree 514edc280f3f5a0ead456a98793a6a0161177846.
-Use the private checked environment, without reading axiom summaries. Distinguish chosen bodies from alternative occurrences of a name. Compare the direct walks, including imports, with the ordinary check on these sources. Generated files in lean-pressure/scratch/X235.
+The ordinary checker and separate checked-body walk agree for 44 main
+and 44 witness proofs. No false proved root. See result.md for the
+scope and AUDIT.md for commands. Outputs are in lean-pressure/scratch/X235,
+with evidence retained here. No change to either package or checker.
 
-Stock check exit 0. See scratch/X235/check.log inside the pressure package.
-All 88 roots found. Ordinary PressureRigidity has 10 open dependencies.
-Commands and design in AUDIT.md. The exporter and tests still need to run.
-In this sandbox git add from sw sync sees a read-only index. Commit named
-files via the preapproved Git commands first and run sw sync afterwards.
-
-Full export and comparison passed. 132,018 reachable names. 27 main
-proofs and 25 witnesses have exactly the three standard axioms. Every
-open list agrees. Ring misses all three allowed axioms and Frame.Weak
-and its projection b miss Quot.sound. Controls reproduced X230 for
-both orders. Corrected a public import in an extra mutual test and
-queued a rerun. Rerun compare.py for the additional paths and views.
+The sandbox makes the worktree index read-only to sw sync. I committed
+the named lane files with preapproved Git commands and ran sw sync after
+each commit. Nothing remains to stage. The 08:13 inbox requires no pause
+because all checks finished without a clean build or a cluster job.
