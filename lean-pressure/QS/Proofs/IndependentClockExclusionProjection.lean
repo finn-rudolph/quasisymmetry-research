@@ -4,6 +4,7 @@ public import QS.Lib.IndependentClockExclusionHeavyEnd
 public import QS.Lib.IndependentClockExclusionTests
 public import QS.Lib.IndependentClockExclusionReality
 public import QS.Lib.IndependentClockExclusionStationEnd
+public import QS.Lib.IndependentClockExclusionSquareEnd
 import Mathlib.Tactic.NormNum
 
 /-! The remaining two-stage comparison statements. All equations refer
@@ -58,14 +59,23 @@ theorem opposite_column (h : ChartAt e) (p : u.Polar e.rev 1 A B)
     (hd : u.d₀-3*orientation e.rev*u.B₁₁ = 26/3) :
     OppositeAtTwo (e.spin*u.N*B) := sorry
 
-/-- X165 second §2. Weight 3s-a through the Z⁶t² term. -/
-theorem half_square (h : ChartAt e) (ha : ¬u.present 1 1) (p : u.Polar e.rev 2 A B)
-    (hr : e.speed = 1/2) (hg : e.spin = 0) : ∃ v y, HalfZero u.N A v y := sorry
+/-- X165 second §2. Weight 3s−a through the Z⁶t² term. Provide
+the raw log equations before bounding their degrees. -/
+theorem half_window (h : ChartAt e) (ha : ¬u.present 1 1) (p : u.Polar e.rev 2 A B)
+    (hr : e.speed = 1/2) (hg : e.spin = 0) : Square.Response true u.N A := sorry
 
 /-- X165 second §4. Coefficient of Z⁶t² log², allowing logarithms
 in both dimensions. -/
+theorem full_window (h : ChartAt e) (ha : ¬u.present 1 1) (p : u.Polar e.rev 2 A B)
+    (hr : e.speed = 1) (hg : e.spin = 0) : Square.Response false u.N A := sorry
+
+theorem half_square (h : ChartAt e) (ha : ¬u.present 1 1) (p : u.Polar e.rev 2 A B)
+    (hr : e.speed = 1/2) (hg : e.spin = 0) : ∃ v y, HalfZero u.N A v y :=
+  (half_window h ha p hr hg).half u.N_ne
+
 theorem full_square (h : ChartAt e) (ha : ¬u.present 1 1) (p : u.Polar e.rev 2 A B)
-    (hr : e.speed = 1) (hg : e.spin = 0) : ∃ v y, FullZero u.N A v y := sorry
+    (hr : e.speed = 1) (hg : e.spin = 0) : ∃ v y, FullZero u.N A v y :=
+  (full_window h ha p hr hg).full u.N_ne
 
 theorem ChartAt.first (h : ChartAt e) (ha : u.present 1 1) : False := by
   obtain ⟨A,B,p⟩ := u.polar e.rev (.inl rfl) ha

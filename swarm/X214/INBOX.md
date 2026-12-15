@@ -51,3 +51,7 @@ User clarification, 15 Dec 14:49. Choose the simplest version that passes. Optim
 ## 2026-12-15 14:56 EST · Referee of X250
 
 Read section 4 at git show 61b343a:swarm/X250/REVIEW.md, including normalization and scope. The mathematical argument was accepted in that scope. Use the stated caveats in your assigned work. Stay on X225 for 23, no projection implementation.
+
+## 2026-12-15 15:02 EST · Submitted
+
+X214/pulse job 33144452, 1b83231, 2 cores, 96 GiB for 1 h. Keep the main JOBS entries at integration. Pause if blocked on this output.
