@@ -54,8 +54,9 @@ theorem complex_base (K : R) : Extension (coefficients R) K =
     (IntermediateField.adjoin ℂ {K}).restrictScalars ℝ := by
   apply le_antisymm
   · apply adjoin_le_iff.mpr
-    rintro y (rfl | hy)
-    · exact subset_adjoin ℂ {K} (Set.mem_singleton K)
+    rintro y (hy | hy)
+    · subst y
+      exact IntermediateField.subset_adjoin ℂ {K} (Set.mem_singleton K)
     exact (show (⊥ : IntermediateField ℂ R) ≤ IntermediateField.adjoin ℂ {K} from bot_le) hy
   · intro y hy
     change y ∈ IntermediateField.adjoin ℂ {K} at hy
@@ -92,7 +93,8 @@ private theorem construct_aux (h : Curve K) (o : R → ℚ) (p : AtInfinity (coe
       map_one_eq_zero' := hD.one
       leibniz' := by
         intro x y
-        rw [hD.mul _ (hm _) _ (hm _),smul_eq_mul,smul_eq_mul]
+        change d (x*y) = x*d y + y*d x
+        rw [hD.mul _ (hm _) _ (hm _)]
         ring }
   have bound (y : R) (hy : y ≠ 0) : OrdGe o (d y) (o y) := by
     obtain ⟨d₂,h₂,hb₂,he₂,hle⟩ :=

@@ -82,7 +82,8 @@ theorem next_area (r : Germ) (m : ℕ) :
     show Dj (m+1) p = derivative ℂ (Dj m p) from Function.iterate_succ_apply' _ _ _,
     show Dj (m+1) T = derivative ℂ (Dj m T) from Function.iterate_succ_apply' _ _ _,
     show Dj 1 p = derivative ℂ p from rfl,show Dj 1 T = derivative ℂ T from rfl,
-    map_sub,TaylorField.derivative_mul,TaylorField.derivative_mul,speed,pow_succ, div_eq_mul_inv]
+    map_sub,TaylorField.derivative_mul,TaylorField.derivative_mul,pow_succ, div_eq_mul_inv]
+  unfold speed
   apply mul_left_cancel₀ hp
   linear_combination
     ((derivative ℂ p*(p*Dj m T - T*Dj m p) - (p*derivative ℂ T - T*derivative ℂ p)*Dj m p)

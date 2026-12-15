@@ -7,6 +7,9 @@ public import QS.Lib.ParticularAlgBoundary
 public import QS.Proofs.ParticularAlgNorm
 public import QS.Lib.ParticularAlgFreeBound
 public import QS.Lib.ParticularAlgEqualEnd
+public import QS.Proofs.AlgSignedLimitExtract
+public import QS.Proofs.AlgSignedLimitInput
+public import QS.Proofs.AlgSignedLimitImpossible
 import Mathlib.Tactic.Ring
 
 /-! Proposition G and the signed endpoints in X158 §2.
@@ -89,7 +92,24 @@ def AtPole (d : PressureData) (s : ℝ) (v : ValuationSubring Germ) :=
 in X153 G at k=∞. We only need g→−1/4 and the sign of −w there,
 together with (1) after clearing its denominator. -/
 theorem signed_limits (h : Chart d J s) (hv : PoleBound (residual d s))
-    (w : Conic d s) : Signed.limit d s := sorry
+    (w : Conic d s) : Signed.limit d s := by
+  -- The first variation removes the exceptional directions using C and M alone.
+  clear hv
+  have hw : ConicEnd.Branch (constants d s) (taylorAt d.k s) (frequency d)
+      (taylorAt d.x s) (taylorAt d.pD s) (taylorAt d.Yc s) := w
+  rcases ConicEnd.split_A hw with he | ⟨U,H,hD⟩
+  · rw [Signed.limit,taylor_Gc h.regular h.center]
+    exact he
+  have h₀ : constants d s 19 = 0 := by
+    have hm := h.particular 1 1 (by decide) (by exact ⟨by decide, by decide, rfl⟩)
+    change (d.modes.a 1 1 s : ℂ) = 0
+    rw [(hm s h.center).1, Complex.ofReal_zero]
+  have hC := (lift_rows h.regular h.center h.particular h.rows).2
+  have hM := taylor_of_input_zero (Rows.auxRegular h.regular) h.center Rows.M_slots
+    (lift_spec h.regular h.center h.particular) (fun _ => Rows.reduced_M h.regular h.rows)
+  obtain ⟨F,_,_,K,E,o,G,a,b,v,r,d₀,c,hs⟩ :=
+    ConicEnd.extract hD h₀ (ConicEnd.positive h hD.hk.ne_zero) hC hM
+  exact (ConicEnd.impossible hs).elim
 
 /-- Equal orders are excluded by comparing two scalings of C₃₂. -/
 theorem signed_equal (h : Chart d J s)

@@ -55,7 +55,7 @@ theorem unique (h : Tend p y c) (g : Tend p y d) : c = d := by
   rw [sub_sub_sub_cancel_left,← map_sub] at hh
   by_contra hn
   have hn' := sub_ne_zero.mpr hn
-  exact (hh.resolve_left ((map_ne_zero _).mpr hn')).ne (p.trivial _ hn').symm
+  exact (hh.resolve_left ((_root_.map_ne_zero _).mpr hn')).ne (p.trivial _ hn').symm
 
 theorem transfer (h : Tend p y c) (g : Tend p z d) (he : y = z) : c = d := by
   subst z
@@ -99,7 +99,7 @@ theorem inv (h : Tend p y c) (hc : c ≠ 0) : Tend p y⁻¹ c⁻¹ := by
   have hh : OrdGe o (y⁻¹) 0 := OrdGe.of_eq (by rw [p.order.inv hy,h₀,neg_zero])
   have hb := (Higher.mul_ge (Higher.neg h p.order) p.order hh).mul_ge p.order
     (bounded_const p c⁻¹)
-  have hn := (map_ne_zero (algebraMap ℂ R)).mpr hc
+  have hn := (_root_.map_ne_zero (algebraMap ℂ R)).mpr hc
   rw [Tend,map_inv₀,show y⁻¹-(algebraMap ℂ R c)⁻¹ =
     -(y-algebraMap ℂ R c)*y⁻¹*(algebraMap ℂ R c)⁻¹ by field_simp;ring]
   simpa only [zero_add,map_inv₀] using hb
@@ -120,7 +120,7 @@ theorem independent (h : Tend p y c) (he : E y = 0) : y = algebraMap ℂ R c := 
   have he' := p.trivial (o f) hc
   rw [map_ratCast] at he'
   have h₀ : (o f : R) ≠ 0 := by
-    simpa using ((map_ne_zero (algebraMap ℂ R)).mpr hc)
+    simpa using ((_root_.map_ne_zero (algebraMap ℂ R)).mpr hc)
   rw [h₁,zero_add] at hh
   have hs := hh.resolve_left (mul_ne_zero h₀ hf)
   rw [p.order.mul _ _ h₀ hf,he',zero_add] at hs
@@ -154,6 +154,7 @@ theorem ring_mem (ho : OrdGe o y 0) : ∃ c, Tend p y c := by
       one_mem' := OrdGe.of_eq p.order.one
       mul_mem' := by
         intro a b ha hb
+        change OrdGe o (a*b) 0
         simpa only [zero_add] using p.order.ge_mul ha hb }
   have hK : Higher o K⁻¹ 0 := .inr (by rw [p.order.inv p.trans.ne_zero,p.pole];norm_num)
   have h₁ : IntermediateField.adjoin ℂ {K} ≤ IntermediateField.adjoin ℂ {K⁻¹} := by
@@ -183,7 +184,7 @@ theorem ring_mem (ho : OrdGe o y 0) : ∃ c, Tend p y c := by
         apply hQ
         rw [Polynomial.eq_C_of_natDegree_eq_zero hd,hc,map_zero]
       rw [Polynomial.eq_C_of_natDegree_eq_zero hd,Polynomial.aeval_C]
-      exact ⟨(map_ne_zero _).mpr hn,p.trivial _ hn⟩
+      exact ⟨(_root_.map_ne_zero _).mpr hn,p.trivial _ hn⟩
     | succ m ih =>
       have hd' : Q.degree ≠ 0 := by
         rw [Polynomial.degree_eq_natDegree hQ,hd]

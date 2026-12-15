@@ -34,7 +34,7 @@ theorem bi_wt (m : ℕ) {y : Germ} {Y : R} (hy : Image q (y*r⁻¹^m) Y) :
 include h in
 theorem bi_scaled (m : ℕ) {y : Germ} {Y : R} (hy : Image q (y*p⁻¹*r⁻¹^m) Y) :
     Bi q p⁻¹ (p*r⁻¹) (m+1) m y Y := by
-  rwa [Bi,pow_succ',mul_assoc (p⁻¹),← mul_pow,← mul_assoc,inv_mul_cancel₀ h.pn,one_mul,←mul_assoc]
+  rwa [Bi,pow_succ',mul_assoc (p⁻¹),← mul_pow,← mul_assoc p⁻¹ p,inv_mul_cancel₀ h.pn,one_mul,←mul_assoc]
 
 include h hw hv hc ha hb ht hg hu pl
 
