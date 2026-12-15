@@ -61,6 +61,15 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 ## Lean formalization of Question 1
 
+- User, 15 Dec 08:12. Prefer speed and readability over extreme splitting
+  to fit the local memory limit. Large proof builds are welcome on the
+  cluster. During maintenance defer those proofs and put the slots to
+  other use. No clean local builds. X225, X223, X211, X226 and X235
+  informed via their worktree inboxes. X225 can finish its current run
+  but should pause for the cluster if it reaches another memory limit.
+  Include this direction in every new pressure lane. See the M220
+  comparison in rounds/R24/formalization/benchmarks.md.
+
 - User, 15 Dec 08:05. Trust ordinary incremental builds for ongoing work.
   Do not do a clean build locally. Do not invest significant time in cluster
   workarounds or rush to finish today. No routine interim comparator jobs.
