@@ -56,8 +56,8 @@ maps='map_add,map_mul,map_neg,map_ofNat,map_one,map_zero,map_sub,map_pow,map_div
 def compare(ex,definition='',extra=''):
     return f"""  apply {ex}.congr rfl
   · try simp only [{simp}{extra}]
-    all_goals try norm_num
-    all_goals repeat' first | apply And.intro | ring1
+    all_goals try simp only [zero_add,add_zero,mul_zero,zero_mul,one_mul,mul_one,neg_zero]
+    all_goals repeat' first | apply And.intro | exact True.intro | ring1
   try simp only [{simp},{maps}{extra}]
   all_goals ring
 """
@@ -212,12 +212,12 @@ def Trial.Fixed (d : Trial) (z : Jet F) : Prop :=
         body+=f"""  let d : Trial := ⟨{y0},{1/y0},pp,qq,rr,tt,uu,vv,ww⟩
   refine ⟨d,rfl,⟨by norm_num [d],he,{'Or.inl' if name=='One' else 'Or.inr'} rfl,?_,?_⟩,?_⟩
   · simp only [TestJet.shapeQ,d,Series4.pure,Series4.mk.injEq,he]
-    refine ⟨by ring,rfl,?_,?_,?_⟩
+    refine ⟨by ring,True.intro,?_,?_,?_⟩
     · linear_combination hpp
     · linear_combination hqq
     · linear_combination hrr
   · simp only [TestJet.shapeC,d,Series4.pure,Series4.mk.injEq,hi,he]
-    refine ⟨rfl,?_,?_,?_,?_⟩
+    refine ⟨True.intro,?_,?_,?_,?_⟩
     · linear_combination htt
     · linear_combination huu
     · linear_combination hvv
@@ -227,4 +227,77 @@ def Trial.Fixed (d : Trial) (z : Jet F) : Prop :=
 
 """
     emit('Solutions','Indicial','The trial polynomials are common to both orientations at every pole of their type.',body)
+
+
+def second(ks):
+    data={}
+    for k in ks:
+        raw=Row(k)
+        s=pre
+        target={'M':4,'N':7}[k]
+        proofs=[]
+        total=const(0)
+        for i,(weight,h) in enumerate(raw.gs):
+            left='layer'+k+str(i)
+            loss=target-dot(weight,[2,1,1,1,1])
+            if loss<0:
+                assert i==0 and k=='M'
+                proofs.append('special')
+            elif loss>=3:
+                proofs.append('(f.win.drop (n := '+str(target)+') (top_'+left+' (f.toGrowing.linearPair f.spin)) (by push_cast;linarith only [lim]) (by norm_num)).short')
+            else:
+                a=shift(val(h),loss)
+                total=plus(total,a)
+                name='second'+k+str(i)
+                import re
+                tests=[]
+                for m,cf in h.terms():
+                    pr=proof(m,cf)
+                    pr=re.sub(r'f\.(?:[xkrpt]g|[pt]\d)|\(f\.win\.(?:const \(z\.c\.[^()]+\)|number \d+)\)|f\.win\.one',lambda m:m[0]+'.short',pr)
+                    pr=pr.replace('.short.neg','.neg.short')
+                    tests.append(pr)
+                pr=add(tests)+'.higher'*loss
+                s+=beat(5,'compute the three coefficients through the resonance test')+f"""private theorem {name} :
+    f.win.Short ({left} z) {target} ({show(a[0])}) ({show(a[1])}) ({show(a[2])}) := by
+  unfold {left}
+  apply ({pr}).congr
+  all_goals simp only [Series4.pure,Series4.neg,Trial.curv,Trial.recip,Trial.velo,Trial.spin,
+    zero_mul,mul_zero,add_zero,zero_add,one_mul,mul_one,neg_zero] <;> ring
+
+"""
+                proofs.append('f.'+name)
+        spec=''
+        if k=='M':
+            spec="""  have special : f.win.Short (layerM0 z) 4 0 0 0 := by
+    have e : layerM0 z = 0 := by
+      rw [layerM0,f.crossProfile h le_rfl,map_div₀,map_mul,map_ofNat]
+      ring
+    rw [e]
+    have a : f.win.Scaled 0 4 (.pure 0) 0 := by
+      unfold Window.Scaled Window.Fits
+      simp only [Series4.pure,Series4.val,mul_zero,map_zero,zero_mul,add_zero,sub_zero]
+      exact s.zero _
+    exact a.short
+"""
+        s+=f"""set_option maxRecDepth 16384 in
+{beat(20,'collect the coefficient through second order across all groups')}theorem coeff{k} (h : Correct z) (lim : l < 3) (lo : 2 < l) :
+    {show(total[2])} = 0 := by
+{spec}  have g : f.win.Short (layer{k} z) {target} ({show(total[0])}) ({show(total[1])}) ({show(total[2])}) := by
+    unfold layer{k}
+    apply {add(proofs)}.congr
+    all_goals simp only [Series4.pure,zero_mul,mul_zero,zero_add,add_zero] <;> ring
+  exact g.coefficient (vanish_layer{k} h.{k}) lo
+
+"""
+        s=s.replace('all_goals simp only','all_goals try simp only').replace('] <;> ring',']\n  all_goals ring').replace('zero_add,add_zero]\n  all_goals ring','zero_add,add_zero]\n    all_goals ring')
+        emit('Second'+k,'Jets4 Roots Short Layers'+k,'The degree-two coefficient of '+k+'.',s+end)
+        data[k]=total[2]
+    if 'M' in ks and 'N' in ks:
+        C=row('C')[1]
+        for y0,h0,p0 in [(fmpq(-1,9),fmpq(79,54),fmpq(1,15)),(fmpq(5,583),3*fmpq(2414751,679778),fmpq(5,703))]:
+            subs=dict(yy=y0,BB=1/y0,H22=h0,e=-6-80*y0,pp=p0*(R.g['I']**2-t**2))
+            f=R.sub(data['N']+6*b*data['M'],**subs)
+            C1=R.sub(C,**subs)
+            cf=R.diff(f,'H04')/(72/y0)
+            print('eliminate',y0,cf,f-cf*C1,flush=True)
 

@@ -58,3 +58,170 @@ def norms():
         result[k]=row,hi,w,head,groups,q,a
     return result
 
+
+def nm(n):
+    if n=='s':return 'z.p'
+    if n=='b':return 'z.T'
+    if n[0] in 'pt':return '(z.D^['+n[1:]+'] z.tie'+('A' if n[0]=='p' else 'B')+')'
+    return src(n)
+def to(n):
+    if n=='s':return 'Y'
+    if n=='b':return 'T'
+    if n=='r':return '(1:E)'
+    if n[0] in 'pt':return '(nominal (-2/7) ('+('-4/7+c) Y A ' if n[0]=='p' else '6/7+c) Y B ')+n[1:]+')'
+    raise ValueError(n)
+def jets():
+    s="""theorem Flow.tieDp (h : Flow z) :
+    z.D z.p = z.tieA-2*z.p^2/7 := by rw [Jet.tieA];ring
+
+theorem Flow.tieDt (h : Flow z) :
+    z.D z.T = z.tieB+8*z.p*z.T/7 := by rw [Jet.tieB];ring
+
+"""
+    for name,inst in [('p','z.p'),('t','z.T')]:
+        for i in range(1,4):
+            simp=f"""  simp only [h.der.add,h.der.mul,h.der.neg,h.der.ofNat,h.der.div_ofNat,h.der.pow,
+    Nat.reduceAdd,Nat.reduceSub,zero_add,add_zero,zero_mul,mul_zero,pow_one,
+    Nat.cast_one,Nat.cast_ofNat,Function.iterate_succ_apply',Function.iterate_zero_apply,
+    h.tieDp,h.tieDt]"""
+            s+=beat(2,'expand the derivative of the defect identity')+f"""theorem Flow.tie{name}{i} (h : Flow z) :
+    z.D^[{i}] {inst} = {poly(r,sub[name+str(i)],nm)} := by
+  rw [Function.iterate_succ_apply'{',h.tie'+name+str(i-1) if i>1 else ',Function.iterate_zero_apply'}]
+{simp}
+  ring
+
+"""
+    emit('TieJets','TieRates','Ordinary jets in terms of the two derivative errors.',s)
+
+def term(m,k,goal):
+    k=int(k)
+    a=[]
+    for n,i in zip(r.names,m):
+        if not i:continue
+        if n=='s':v='f.p'
+        elif n=='b':v='f.spin'
+        elif n=='r':v='f.pair.r'
+        elif n[0] in 'pt':v='(f.'+('ja' if n[0]=='p' else 'jb')+' '+n[1:]+')'
+        else:raise ValueError(n)
+        a.append(v if i==1 else '('+v+'.pow '+str(i)+')')
+    if k!=1 or not a:a.insert(0,num(k))
+    x=a[0]
+    for v in a[1:]:x='('+x+'.mul '+v+')'
+    return '('+x+'.change (b := '+goal+') (by push_cast;ring))'
+
+def build():
+    jets()
+    for k,(row,hi,w,head,groups,q0,a0) in norms().items():
+        den=lcm(*[int(t.q) for g in groups.values() for _,t in g.terms()])
+        if k=='M':den=lcm(den,49)
+        print('scale',k,den)
+        s='variable {A B : E} {J : F}\n\n'
+        defs=[]
+        for i,(a,g) in enumerate(groups.items()):
+            goal=str(sy.simplify(a/7))
+            f=den*g
+            key='tie'+k+str(i)
+            defs.append(key)
+            s+=f"""def {key} (z : Jet F) : F :=
+    {poly(r,f,nm)}
+
+{beat(3,'a homogeneous component of the derivative errors')}theorem head_{key} (f : TieStep z s J X Y T c A B) :
+    s.Top ({key} z) ({goal}) ({poly(r,f,to)}) := by
+  exact {add([term(m,v,goal) for m,v in f.terms()])}
+
+"""
+        high=ssum([row.n+str(i)+' z' for i in hi])
+        low=ssum([row.n+str(i)+' z' for i in range(len(row.gs)) if i not in hi])
+        expr=ssum([m+' z' for m in defs])+' + '+str(den)+'*tieRest'+k+' z'
+        ext=' + '+str(den//49)+'*z.tieC' if head else ''
+        s+=f"""def tieRest{k} (z : Jet F) : F :=
+    {low}
+
+set_option maxRecDepth 8192 in
+{beat(12,'substitute only the highest groups of the corrected row')}theorem tie_eq{k} (h : Correct z) :
+    {expr}{ext} = 0 := by
+  have e : {ssum([m+' z' for m in defs])}{ext} = {den}*{high} := by
+    simp only [{','.join(defs+['Jet.tieC']+[row.n+str(i) for i in hi])}]
+    simp only [h.toFlow.tiep1,h.toFlow.tiep2,h.toFlow.tiet1,h.toFlow.tiet2,
+      h.toFlow.tiet3,Function.iterate_zero_apply]
+    ring
+  unfold tieRest{k}
+  have hz := vanish_{row.n} h.{k}
+  unfold {row.n} at hz
+  linear_combination e + {den}*hz
+
+"""
+        for base in [False,True]:
+            if not base and k=='M':continue
+            ty=('(-2/7)' if base else 'c')
+            cut=str(sy.Rational(w-2,7) if base else sy.Rational(w,7)+c)
+            pr=[]
+            for i,a in enumerate(groups):
+                action='change' if a==7*c+w else 'raise'
+                tactic='norm_num' if base else ('ring' if action=='change' else 'linarith only [u]')
+                pr.append(f'((head_{defs[i]} f).{action} (b := {cut}) (by {tactic}))')
+            pr2=[]
+            for i,(x,h) in enumerate(row.gs):
+                if i in hi:continue
+                act='change' if base and dot(x,[14,-4,-2,-2,8])==w-2 else 'raise'
+                tactic='norm_num' if base else 'linarith only [l]'
+                pr2.append(f'((top_{row.n}{i} f.pair).{act} (b := {cut}) (by {tactic}))')
+            calc=add(pr)+'.add ((s.num '+str(den)+').times '+add(pr2)+')'
+            extra='' if base else ' (l : -2/7 < c) (u : c < 0)'
+            coeff=cast_expr(sy.factor(q0.subs(c,-sy.Rational(2,7)) if base else q0))
+            if base:coeff+=' + ('+cast_expr(sy.factor(a0))+')'
+            title='tie'+('Last' if base else 'First')+k
+            if k=='M':
+                value='s.Top z.tieC (12/7) (-49*('+coeff+'))'
+                first='have e := ('+calc+')'
+                # denominator is 49 times a natural number.
+                if den!=49:raise ValueError(den)
+                proof="""  have v := tie_eqM h
+  rw [one_mul,← neg_eq_iff_add_eq_zero] at v
+  rw [← v]
+  exact e.neg.trans (by ring)"""
+            else:
+                value=coeff+' = 0'
+                first='have e := ('+calc+').vanishes (tie_eq'+k+' h)'
+                proof='  linear_combination e/'+str(den)
+            s+=f"""set_option maxRecDepth 16384 in
+{beat(18,'collect the two leading orders at the exceptional tie')}theorem {title} (h : Correct z)
+    (f : TieStep z s J X Y T {ty} A B){extra} :
+    {value} := by
+  {first}
+  simp only [zero_add,add_zero,nominal,Rat.cast_add,Rat.cast_sub,Rat.cast_neg,Rat.cast_div,
+    Rat.cast_mul,Rat.cast_ofNat,Rat.cast_one,Rat.cast_zero,Rat.cast_natCast,
+    Nat.cast_zero,Nat.cast_one,Nat.cast_ofNat,zero_mul,mul_zero] at e
+{proof}
+
+"""
+        emit('Tie'+k,'TieJets Layers'+k,'First correction at spin power 8/7 for '+k+'.',s)
+
+
+def combine():
+    from __main__ import sy
+    q=16*T*(4*A*T + 7*B*Y)/7-4*(21*T**3+15*T**2*X*Y+Y**2)/7
+    n=128*T**3*Y*(55*A*T+91*B*Y)/49-16*(79968*T**5*Y-150738*T**4*X*Y**2+51206*T**2*Y**3+9261*X*H)/343
+    zz=-49*(288*T**3*(39*A*T+101*B*Y)/7-24*T**2*(4557*T**3+4473*T**2*X*Y-1069*Y**2)/49)
+    m=sy.Rational(12,7)*Y*zz-2*Y*zz-37056*(4*X*Y**2*T**4+2*Y*A*T**4+4*Y**2*T**3*B)
+    ideal=[3528*H+37056*T**4*Y**2,X*Y+7*T/2,100*Y**2+1029*T**3]
+    fs=[sy.expand(q*T**2*Y),sy.expand(n),sy.expand(m)]
+    def rem(f):
+        v=[]
+        for x,z in zip(ideal,[H,X,Y]):
+            a,f=sy.div(f,x,z)
+            v.append(a)
+        return v,sy.expand(f)
+    # Treat A*T and B*Y as variables so Y² in B*Y² is not reduced.
+    J=sy.symbols('J')
+    fs2=[sy.expand(z.subs(B,J/Y)) for z in fs]
+    sol=[]
+    for f in fs2:
+        v,k=rem(f)
+        print('red',v,k)
+        sol.append([k.coeff(A*T**4*Y),k.coeff(J*T**3*Y),k.coeff(T**5*Y)])
+    comb=sy.Matrix(sol).inv()[2,:]
+    v,_=rem(sum(a*b for a,b in zip(comb,fs2)))
+    print(comb,v)
+    assert sy.expand(sum(a*b for a,b in zip(comb,fs))-sum(a*b for a,b in zip(v,ideal)))==T**5*Y
+
