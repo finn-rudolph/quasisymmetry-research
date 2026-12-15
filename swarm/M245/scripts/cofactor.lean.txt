@@ -1,0 +1,111 @@
+((12 : ℝ)) * d.K ↑p ^ 3 * (d.K ↑p)⁻¹ ^ 3 * (d.τ ↑p - d.c.I) ^ 5
+    + ((32 : ℝ) * d.c.I) * d.K ↑p ^ 3 * (d.K ↑p)⁻¹ ^ 3 * (d.τ ↑p - d.c.I) ^ 4
+    + ((24 : ℝ) * d.c.I ^ 2) * d.K ↑p ^ 3 * (d.K ↑p)⁻¹ ^ 3 * (d.τ ↑p - d.c.I) ^ 3
+    + ((-4 : ℝ) * d.c.I ^ 4) * d.K ↑p ^ 3 * (d.K ↑p)⁻¹ ^ 3 * (d.τ ↑p - d.c.I)
+    + ((-4 : ℝ)) * d.K ↑p ^ 3 * (d.K ↑p)⁻¹ ^ 2 * (d.τ ↑p - d.c.I) ^ 3
+    + ((-4 : ℝ) * d.c.I) * d.K ↑p ^ 3 * (d.K ↑p)⁻¹ ^ 2 * (d.τ ↑p - d.c.I) ^ 2
+    + (((-16 : ℝ) / 3)) * d.K ↑p ^ 2 * (d.K ↑p)⁻¹ ^ 2 * d.L₀ ↑p ^ 2 * (d.τ ↑p - d.c.I) ^ 3
+    + ((12 : ℝ) * d.c.I) * d.K ↑p ^ 2 * (d.K ↑p)⁻¹ ^ 2 * d.L₀ ↑p ^ 2 * (d.τ ↑p - d.c.I) ^ 2
+    + (((64 : ℝ) / 3) * d.c.I ^ 2) * d.K ↑p ^ 2 * (d.K ↑p)⁻¹ ^ 2 * d.L₀ ↑p ^ 2 * (d.τ ↑p - d.c.I)
+    + ((4 : ℝ) * d.c.I ^ 3) * d.K ↑p ^ 2 * (d.K ↑p)⁻¹ ^ 2 * d.L₀ ↑p ^ 2
+    + ((72 : ℝ)) * d.K ↑p ^ 2 * (d.K ↑p)⁻¹ ^ 2 * d.L₀ ↑p * (d.τ ↑p - d.c.I) ^ 2 * ev p (gy d hreg.isOpen 1)
+    + (((130 : ℝ) / 3) * d.c.I) * d.K ↑p ^ 2 * (d.K ↑p)⁻¹ ^ 2 * d.L₀ ↑p * (d.τ ↑p - d.c.I) * ev p (gy d hreg.isOpen 1)
+    + (((-2 : ℝ) / 3) * d.c.I ^ 2) * d.K ↑p ^ 2 * (d.K ↑p)⁻¹ ^ 2 * d.L₀ ↑p * ev p (gy d hreg.isOpen 1)
+    + (((13 : ℝ) / 3)) * d.K ↑p ^ 2 * (d.K ↑p)⁻¹ ^ 2 * ev p (gx d hreg.isOpen 1) * (d.τ ↑p - d.c.I) ^ 3
+    + ((-7 : ℝ) * d.c.I) * d.K ↑p ^ 2 * (d.K ↑p)⁻¹ ^ 2 * ev p (gx d hreg.isOpen 1) * (d.τ ↑p - d.c.I) ^ 2
+    + (((-37 : ℝ) / 3) * d.c.I ^ 2) * d.K ↑p ^ 2 * (d.K ↑p)⁻¹ ^ 2 * ev p (gx d hreg.isOpen 1) * (d.τ ↑p - d.c.I)
+    + ((-1 : ℝ) * d.c.I ^ 3) * d.K ↑p ^ 2 * (d.K ↑p)⁻¹ ^ 2 * ev p (gx d hreg.isOpen 1)
+    + ((2 : ℝ)) * d.K ↑p ^ 2 * (d.K ↑p)⁻¹ ^ 2 * (d.τ ↑p - d.c.I) ^ 5
+    + ((8 : ℝ) * d.c.I) * d.K ↑p ^ 2 * (d.K ↑p)⁻¹ ^ 2 * (d.τ ↑p - d.c.I) ^ 4
+    + ((12 : ℝ) * d.c.I ^ 2) * d.K ↑p ^ 2 * (d.K ↑p)⁻¹ ^ 2 * (d.τ ↑p - d.c.I) ^ 3
+    + (((-211 : ℝ) / 6)) * d.K ↑p ^ 2 * (d.K ↑p)⁻¹ ^ 2 * (d.τ ↑p - d.c.I) ^ 2 * ev p (gy d hreg.isOpen 2)
+    + ((8 : ℝ) * d.c.I ^ 3) * d.K ↑p ^ 2 * (d.K ↑p)⁻¹ ^ 2 * (d.τ ↑p - d.c.I) ^ 2
+    + ((-65 : ℝ)) * d.K ↑p ^ 2 * (d.K ↑p)⁻¹ ^ 2 * (d.τ ↑p - d.c.I) * ev p (gy d hreg.isOpen 1) ^ 2
+    + (((-55 : ℝ) / 3) * d.c.I) * d.K ↑p ^ 2 * (d.K ↑p)⁻¹ ^ 2 * (d.τ ↑p - d.c.I) * ev p (gy d hreg.isOpen 2)
+    + ((2 : ℝ) * d.c.I ^ 4) * d.K ↑p ^ 2 * (d.K ↑p)⁻¹ ^ 2 * (d.τ ↑p - d.c.I)
+    + (((-47 : ℝ) / 3) * d.c.I) * d.K ↑p ^ 2 * (d.K ↑p)⁻¹ ^ 2 * ev p (gy d hreg.isOpen 1) ^ 2
+    + (((-1 : ℝ) / 2) * d.c.I ^ 2) * d.K ↑p ^ 2 * (d.K ↑p)⁻¹ ^ 2 * ev p (gy d hreg.isOpen 2)
+    + (((-11 : ℝ) / 3)) * d.K ↑p ^ 2 * (d.K ↑p)⁻¹ * d.L₀ ↑p ^ 2 * (d.τ ↑p - d.c.I)
+    + ((-6 : ℝ) * d.c.I) * d.K ↑p ^ 2 * (d.K ↑p)⁻¹ * d.L₀ ↑p ^ 2
+    + (((-1 : ℝ) / 3)) * d.K ↑p ^ 2 * (d.K ↑p)⁻¹ * d.L₀ ↑p * ev p (gy d hreg.isOpen 1)
+    + (((1 : ℝ) / 3)) * d.K ↑p ^ 2 * (d.K ↑p)⁻¹ * ev p (gx d hreg.isOpen 1) * (d.τ ↑p - d.c.I)
+    + ((-1 : ℝ) * d.c.I) * d.K ↑p ^ 2 * (d.K ↑p)⁻¹ * ev p (gx d hreg.isOpen 1)
+    + ((-4 : ℝ) * d.c.P + ((5 : ℝ) / 2)) * d.K ↑p ^ 2 * (d.K ↑p)⁻¹ * (d.τ ↑p - d.c.I) ^ 3
+    + ((-8 : ℝ) * d.c.I * d.c.P + ((9 : ℝ) / 2) * d.c.I) * d.K ↑p ^ 2 * (d.K ↑p)⁻¹ * (d.τ ↑p - d.c.I) ^ 2
+    + ((-4 : ℝ) * d.c.I ^ 2 * d.c.P + ((3 : ℝ) / 2) * d.c.I ^ 2) * d.K ↑p ^ 2 * (d.K ↑p)⁻¹ * (d.τ ↑p - d.c.I)
+    + (((-1 : ℝ) / 6)) * d.K ↑p ^ 2 * (d.K ↑p)⁻¹ * ev p (gy d hreg.isOpen 2)
+    + (((-1 : ℝ) / 2) * d.c.I ^ 3) * d.K ↑p ^ 2 * (d.K ↑p)⁻¹
+    + ((-2 : ℝ)) * d.K ↑p ^ 2 * d.L₀ ↑p * (d.τ ↑p - d.c.I) ^ 2 * d.f 2 ↑p
+    + ((-4 : ℝ) * d.c.I) * d.K ↑p ^ 2 * d.L₀ ↑p * (d.τ ↑p - d.c.I) * d.f 2 ↑p
+    + ((-2 : ℝ) * d.c.I ^ 2) * d.K ↑p ^ 2 * d.L₀ ↑p * d.f 2 ↑p
+    + ((-1 : ℝ)) * d.K ↑p ^ 2 * (d.τ ↑p - d.c.I) ^ 2 * ev p (gF d hreg.isOpen 1)
+    + ((-2 : ℝ)) * d.K ↑p ^ 2 * (d.τ ↑p - d.c.I) * ev p (gy d hreg.isOpen 1) * d.f 2 ↑p
+    + ((-2 : ℝ) * d.c.I) * d.K ↑p ^ 2 * (d.τ ↑p - d.c.I) * ev p (gF d hreg.isOpen 1)
+    + ((-2 : ℝ) * d.c.I) * d.K ↑p ^ 2 * ev p (gy d hreg.isOpen 1) * d.f 2 ↑p
+    + ((-1 : ℝ) * d.c.I ^ 2) * d.K ↑p ^ 2 * ev p (gF d hreg.isOpen 1)
+    + (((-16 : ℝ) / 3)) * d.K ↑p * (d.K ↑p)⁻¹ * d.L₀ ↑p ^ 4 * (d.τ ↑p - d.c.I)
+    + (((17 : ℝ) / 3)) * d.K ↑p * (d.K ↑p)⁻¹ * d.L₀ ↑p ^ 3 * ev p (gy d hreg.isOpen 1)
+    + (((77 : ℝ) / 3)) * d.K ↑p * (d.K ↑p)⁻¹ * d.L₀ ↑p ^ 2 * ev p (gx d hreg.isOpen 1) * (d.τ ↑p - d.c.I)
+    + (((13 : ℝ) / 3) * d.c.I) * d.K ↑p * (d.K ↑p)⁻¹ * d.L₀ ↑p ^ 2 * ev p (gx d hreg.isOpen 1)
+    + (((-8 : ℝ) / 3)) * d.K ↑p * (d.K ↑p)⁻¹ * d.L₀ ↑p ^ 2 * (d.τ ↑p - d.c.I) ^ 3
+    + (((38 : ℝ) / 3) * d.c.I) * d.K ↑p * (d.K ↑p)⁻¹ * d.L₀ ↑p ^ 2 * (d.τ ↑p - d.c.I) ^ 2
+    + (((52 : ℝ) / 3) * d.c.I ^ 2) * d.K ↑p * (d.K ↑p)⁻¹ * d.L₀ ↑p ^ 2 * (d.τ ↑p - d.c.I)
+    + (((-16 : ℝ) / 3)) * d.K ↑p * (d.K ↑p)⁻¹ * d.L₀ ↑p ^ 2 * ev p (gy d hreg.isOpen 2)
+    + ((2 : ℝ) * d.c.I ^ 3) * d.K ↑p * (d.K ↑p)⁻¹ * d.L₀ ↑p ^ 2
+    + ((-27 : ℝ)) * d.K ↑p * (d.K ↑p)⁻¹ * d.L₀ ↑p * ev p (gx d hreg.isOpen 1) * ev p (gy d hreg.isOpen 1)
+    + ((-22 : ℝ)) * d.K ↑p * (d.K ↑p)⁻¹ * d.L₀ ↑p * ev p (gx d hreg.isOpen 2) * (d.τ ↑p - d.c.I)
+    + (((-34 : ℝ) / 3) * d.c.I) * d.K ↑p * (d.K ↑p)⁻¹ * d.L₀ ↑p * ev p (gx d hreg.isOpen 2)
+    + (((115 : ℝ) / 3)) * d.K ↑p * (d.K ↑p)⁻¹ * d.L₀ ↑p * (d.τ ↑p - d.c.I) ^ 2 * ev p (gy d hreg.isOpen 1)
+    + (((38 : ℝ) / 3) * d.c.I) * d.K ↑p * (d.K ↑p)⁻¹ * d.L₀ ↑p * (d.τ ↑p - d.c.I) * ev p (gy d hreg.isOpen 1)
+    + (((-13 : ℝ) / 3) * d.c.I ^ 2) * d.K ↑p * (d.K ↑p)⁻¹ * d.L₀ ↑p * ev p (gy d hreg.isOpen 1)
+    + (((-7 : ℝ) / 2)) * d.K ↑p * (d.K ↑p)⁻¹ * d.L₀ ↑p * ev p (gy d hreg.isOpen 3)
+    + ((-19 : ℝ)) * d.K ↑p * (d.K ↑p)⁻¹ * ev p (gx d hreg.isOpen 1) ^ 2 * (d.τ ↑p - d.c.I)
+    + (((-29 : ℝ) / 3) * d.c.I) * d.K ↑p * (d.K ↑p)⁻¹ * ev p (gx d hreg.isOpen 1) ^ 2
+    + (((13 : ℝ) / 3)) * d.K ↑p * (d.K ↑p)⁻¹ * ev p (gx d hreg.isOpen 1) * (d.τ ↑p - d.c.I) ^ 3
+    + (((-1 : ℝ) / 3) * d.c.I) * d.K ↑p * (d.K ↑p)⁻¹ * ev p (gx d hreg.isOpen 1) * (d.τ ↑p - d.c.I) ^ 2
+    + (((-17 : ℝ) / 3) * d.c.I ^ 2) * d.K ↑p * (d.K ↑p)⁻¹ * ev p (gx d hreg.isOpen 1) * (d.τ ↑p - d.c.I)
+    + (((-7 : ℝ) / 2)) * d.K ↑p * (d.K ↑p)⁻¹ * ev p (gx d hreg.isOpen 1) * ev p (gy d hreg.isOpen 2)
+    + ((-1 : ℝ) * d.c.I ^ 3) * d.K ↑p * (d.K ↑p)⁻¹ * ev p (gx d hreg.isOpen 1)
+    + (((29 : ℝ) / 6)) * d.K ↑p * (d.K ↑p)⁻¹ * ev p (gx d hreg.isOpen 2) * ev p (gy d hreg.isOpen 1)
+    + (((9 : ℝ) / 2)) * d.K ↑p * (d.K ↑p)⁻¹ * ev p (gx d hreg.isOpen 3) * (d.τ ↑p - d.c.I)
+    + (((-1 : ℝ) / 6) * d.c.I) * d.K ↑p * (d.K ↑p)⁻¹ * ev p (gx d hreg.isOpen 3)
+    + (((-112 : ℝ) / 3)) * d.K ↑p * (d.K ↑p)⁻¹ * (d.τ ↑p - d.c.I) ^ 2 * ev p (gy d hreg.isOpen 2)
+    + (((-67 : ℝ) / 6) * d.c.e) * d.K ↑p * (d.K ↑p)⁻¹ * (d.τ ↑p - d.c.I) ^ 2
+    + ((-72 : ℝ)) * d.K ↑p * (d.K ↑p)⁻¹ * (d.τ ↑p - d.c.I) * ev p (gy d hreg.isOpen 1) ^ 2
+    + (((-56 : ℝ) / 3) * d.c.I) * d.K ↑p * (d.K ↑p)⁻¹ * (d.τ ↑p - d.c.I) * ev p (gy d hreg.isOpen 2)
+    + ((-3 : ℝ) * d.c.e * d.c.I) * d.K ↑p * (d.K ↑p)⁻¹ * (d.τ ↑p - d.c.I)
+    + (((-56 : ℝ) / 3) * d.c.I) * d.K ↑p * (d.K ↑p)⁻¹ * ev p (gy d hreg.isOpen 1) ^ 2
+    + (((4 : ℝ) / 3) * d.c.I ^ 2) * d.K ↑p * (d.K ↑p)⁻¹ * ev p (gy d hreg.isOpen 2)
+    + (((-1 : ℝ) / 6)) * d.K ↑p * (d.K ↑p)⁻¹ * ev p (gy d hreg.isOpen 4)
+    + (((3 : ℝ) / 2) * d.c.e * d.c.I ^ 2) * d.K ↑p * (d.K ↑p)⁻¹
+    + (((28 : ℝ) / 3) * d.c.e) * d.K ↑p * d.s ↑p * d.L₀ ↑p * (d.τ ↑p - d.c.I)
+    + ((4 : ℝ) * d.c.e * d.c.I) * d.K ↑p * d.s ↑p * d.L₀ ↑p
+    + (((20 : ℝ) / 3) * d.c.e) * d.K ↑p * d.s ↑p * ev p (gy d hreg.isOpen 1)
+    + (((-29 : ℝ) / 6)) * d.K ↑p * d.L₀ ↑p ^ 2 * (d.τ ↑p - d.c.I)
+    + (((-15 : ℝ) / 2) * d.c.I) * d.K ↑p * d.L₀ ↑p ^ 2
+    + (((1 : ℝ) / 2) * d.c.P + ((-11 : ℝ) / 3)) * d.K ↑p * d.L₀ ↑p * ev p (gy d hreg.isOpen 1)
+    + (((1 : ℝ) / 2) * d.c.P + ((-7 : ℝ) / 3)) * d.K ↑p * ev p (gx d hreg.isOpen 1) * (d.τ ↑p - d.c.I)
+    + (((1 : ℝ) / 2) * d.c.I * d.c.P + (-3 : ℝ) * d.c.I) * d.K ↑p * ev p (gx d hreg.isOpen 1)
+    + (((-16 : ℝ) / 3) * d.c.e) * d.K ↑p * (d.τ ↑p - d.c.I)
+    + ((1 : ℝ) * d.c.P + ((-8 : ℝ) / 3)) * d.K ↑p * ev p (gy d hreg.isOpen 2)
+    + ((-3 : ℝ) * d.c.e * d.c.I + ((1 : ℝ) / 2) * d.c.e) * d.K ↑p
+    + (((16 : ℝ) / 3)) * d.L₀ ↑p ^ 2 * ev p (gx d hreg.isOpen 1) * (d.τ ↑p - d.c.I)
+    + ((-8 : ℝ)) * d.L₀ ↑p ^ 2 * ev p (gy d hreg.isOpen 2)
+    + ((1 : ℝ) * d.c.e) * d.L₀ ↑p ^ 2
+    + (((-104 : ℝ) / 3)) * d.L₀ ↑p * ev p (gx d hreg.isOpen 1) * ev p (gy d hreg.isOpen 1)
+    + (((-64 : ℝ) / 3)) * d.L₀ ↑p * ev p (gx d hreg.isOpen 2) * (d.τ ↑p - d.c.I)
+    + ((-16 : ℝ) * d.c.I) * d.L₀ ↑p * ev p (gx d hreg.isOpen 2)
+    + (((16 : ℝ) / 3)) * d.L₀ ↑p * (d.τ ↑p - d.c.I) ^ 2 * ev p (gy d hreg.isOpen 1)
+    + ((-4 : ℝ)) * d.L₀ ↑p * ev p (gy d hreg.isOpen 3)
+    + (((-64 : ℝ) / 3)) * ev p (gx d hreg.isOpen 1) ^ 2 * (d.τ ↑p - d.c.I)
+    + ((-16 : ℝ) * d.c.I) * ev p (gx d hreg.isOpen 1) ^ 2
+    + ((-4 : ℝ)) * ev p (gx d hreg.isOpen 1) * ev p (gy d hreg.isOpen 2)
+    + ((6 : ℝ) * d.c.e) * ev p (gx d hreg.isOpen 1)
+    + ((4 : ℝ)) * ev p (gx d hreg.isOpen 2) * ev p (gy d hreg.isOpen 1)
+    + ((4 : ℝ)) * ev p (gx d hreg.isOpen 3) * (d.τ ↑p - d.c.I)
+    + (((-88 : ℝ) / 3)) * (d.τ ↑p - d.c.I) ^ 2 * ev p (gy d hreg.isOpen 2)
+    + ((1 : ℝ) * d.c.e) * (d.τ ↑p - d.c.I) ^ 2
+    + ((-56 : ℝ)) * (d.τ ↑p - d.c.I) * ev p (gy d hreg.isOpen 1) ^ 2
+    + ((-16 : ℝ) * d.c.I) * (d.τ ↑p - d.c.I) * ev p (gy d hreg.isOpen 2)
+    + ((-16 : ℝ) * d.c.I) * ev p (gy d hreg.isOpen 1) ^ 2
+    + ((-1 : ℝ) * d.c.e * d.c.I ^ 2)

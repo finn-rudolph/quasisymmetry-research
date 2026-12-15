@@ -4,8 +4,8 @@
 set -euo pipefail
 umask 077
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
-id=${1:?usage: pressure_proof_review.sh MNNN}
-[[ $id =~ ^M[1-9][0-9]*$ ]] || exit 2
+id=${1:?usage: pressure_proof_review.sh XNNN or MNNN}
+[[ $id =~ ^[XM][1-9][0-9]*$ ]] || exit 2
 s=$PWD/swarm/.state
 base=$s/codex_referee_$id
 exec 9>"$base.lock"
@@ -16,7 +16,13 @@ fail() { log "$*"; exit 1; }
 pid=$(cat "$s/$id.pid")
 [[ $pid =~ ^[1-9][0-9]*$ ]] || fail "invalid lane PID"
 if kill -0 "$pid" 2>/dev/null; then fail "worker still running"; fi
-[[ $(tail -1 "$s/claude_$id.log") == *'launcher exits after '*'(rc 0)' ]] || fail "check worker exit"
+if [[ $id == X* ]]; then
+  worker="$s/codex_$id.log"
+  grep -q 'rules rules/lean/PROOF_LANE.md' "$worker" || fail "expected an Astra proof writer"
+  [[ $(tail -1 "$worker") == *'launcher exits after '*' turns' ]] || fail "check Astra worker exit"
+else
+  [[ $(tail -1 "$s/claude_$id.log") == *'launcher exits after '*'(rc 0)' ]] || fail "check Opus worker exit"
+fi
 wt=$(cat "$s/$id.worktree")
 cores=$(cat "$s/$id.cores")
 mem=${SW_MEM_GB:-4}

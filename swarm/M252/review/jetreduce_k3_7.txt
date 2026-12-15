@@ -1,0 +1,9 @@
+step 1: 9 unknowns, 6 pivots, 0 compatibility polynomials so far
+step 2: 24 unknowns, 18 pivots, 0 compatibility polynomials so far
+step 3: 40 unknowns, 33 pivots, 2 compatibility polynomials so far
+step 4: 60 unknowns, 52 pivots, 9 compatibility polynomials so far
+R0 = T lam at 0 : 0
+R1 = V lam - 4 T E at 0 : -8*T1_001*T2_001*T2_010 - 4*T1_001*f_011 - 3*T1_002/7 - 8*T2_001**3 + 8*T2_001*f_020 - 81*T2_001/49 - 4*T2_010*f_011 + 3*T2_011/7
+R1 minus each compatibility polynomial: [False, True, False, False, False, False, False, False, False]
+R2 numerator terms: 15  denominator: 98
+R2 numerator modulo the compatibility polynomials: 0
