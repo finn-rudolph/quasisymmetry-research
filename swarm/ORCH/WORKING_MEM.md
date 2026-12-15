@@ -484,7 +484,10 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - X202 proved the nine physical rows of 12 in both gauges at 602bd77.
   No new lemma left open or GAP. Integrated with 19. Only exists_gauged_disk remains.
 
-- X209 proof review of ef3a260 since 03:29. 23 reduced to 22 and three finite half-speed checks. Astra 171,174,563 tokens.
+- X209 accepted at ea8425c. No GAP. All three half-speed checks passed
+  exact independent integer replay outside Lean. Open in Lean. The earlier
+  truncation through order six was corrected to order eight. X225 follows.
+  Integrate with X204 at 0d7ba74. Reuse only identical caches.
 
 - X210–X212 briefs ready for 24, 25, 26. See LANES.
 
