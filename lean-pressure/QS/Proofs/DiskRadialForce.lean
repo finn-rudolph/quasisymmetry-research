@@ -5,6 +5,7 @@ import QS.Proofs.DiskRadialBasic
 import QS.Proofs.DiskRadialCalc
 import QS.Proofs.DiskRadialData
 import QS.Proofs.DiskRadialPhysics
+import QS.Proofs.DiskRadialWhitney
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.ContDiff.Operations
@@ -133,11 +134,12 @@ public theorem mean_l_indep {U : Set E3} {B : E3 → E3} {p : E3 → ℝ} {d : B
   show mean d.β (l, z) = mean d.β (0, z)
   linarith
 
-/-- **Open (Whitney's even-function theorem).** A smooth rotation-invariant function on the
+/-- Whitney's even-function theorem (`QS/Proofs/DiskRadialWhitney.lean`). A smooth rotation-invariant function on the
 disk `ψ < δ` is a one-sided smooth function of `ψ` on `[0, δ)`. -/
 public theorem radial_profile {δ : ℝ} {f : ℝ × ℝ → ℝ} (hf : ContDiffOn ℝ ∞ f {z | ψ z < δ})
     (hinv : ∀ z, ψ z < δ → ∀ t, f (turn t z) = f z) :
-    ∃ F : ℝ → ℝ, ContDiffOn ℝ ∞ F (Ico 0 δ) ∧ ∀ z, ψ z < δ → f z = F (ψ z) := sorry
+    ∃ F : ℝ → ℝ, ContDiffOn ℝ ∞ F (Ico 0 δ) ∧ ∀ z, ψ z < δ → f z = F (ψ z) :=
+  radial_profile_proof hf hinv
 
 public theorem combined_of_averaged {U : Set E3} {B : E3 → E3} {p : E3 → ℝ} {d : BoozerDisk}
     (hd : IsBoozerDisk U B p d)
