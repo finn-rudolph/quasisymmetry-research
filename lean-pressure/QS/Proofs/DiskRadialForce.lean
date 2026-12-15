@@ -19,7 +19,7 @@ namespace DiskRadial
 open BoozerDisk Real Set
 open scoped ContDiff
 
-/-- **Open (X162/disk §1, first equation of (1)).** The radial coefficient of `ι_B dα = dp` on the
+/-- X162/disk §1, first equation of (1). The radial coefficient of `ι_B dα = dp` on the
 normalized disk: pull back `curl B × B = ∇p` through `X`, with `B = W/S` and the covariant pairings
 `G, uβ - vJ, vβ + uJ`. Proved in `QS/Proofs/DiskRadialPhysics.lean`. -/
 public theorem force_balance {U : Set E3} {B : E3 → E3} {p : E3 → ℝ} {d : BoozerDisk}

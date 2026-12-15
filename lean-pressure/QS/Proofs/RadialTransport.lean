@@ -5,11 +5,11 @@ import QS.Proofs.DiskRadialForce
 import QS.Proofs.DiskRadialStep
 import QS.Proofs.DiskRadialSplit
 
-/-! Proof of companion 18, `statements/RadialTransport.md` (lane M254).
+/-! Proof of companion 18, `statements/RadialTransport.md` (lanes M254 and X191).
 
 * `DiskRadial.hasRadialForce` (`QS/Proofs/DiskRadialForce.lean`): the force equation, its
   angular mean, the form with `+ω_ψ I`, and `⟨β⟩` a smooth profile.
-* `DiskRadial.gauge_step` (`QS/Proofs/DiskRadialGauge.lean`): the change `θ̃ = θ + c q`,
+* `DiskRadial.gauge_step` (`QS/Proofs/DiskRadialStep.lean`): the change `θ̃ = θ + c q`,
   `l̃ = l + V(ψ)` with `c = -c03`.
 * `DiskRadial.split` (`QS/Proofs/DiskRadialSplit.lean`): for a disk in the gauges, the
   particular term, the transported difference `H`, and the pairs of the abstract jet theorem
