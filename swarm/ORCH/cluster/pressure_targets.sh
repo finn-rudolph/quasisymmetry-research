@@ -13,6 +13,9 @@ build_targets() {
   tail -2 "$log"
 }
 case "$lane:${revision:0:7}" in
+  X214:1b83231)
+    targets=(QS.Proofs.IndependentClockExclusionPulse)
+    roots=(QS.ClockExclusion.Series.Pulse.verified) ;;
   X219:7013569)
     export LEAN_NUM_THREADS=1
     failed=0

@@ -16,6 +16,7 @@ case ${3:-audit} in
   audit) job=ORCH/check$1 ;;
   targets) job=ORCH/targets$1
            case "$1:${2:0:7}" in
+             X214:1b83231) job=X214/pulse ;;
              X241:98c73e7) job=X241/third ;;
              X241:dd89b11)
                job=X241/third2

@@ -266,3 +266,39 @@ report).
 | 12-15 15:00 | ORCH/targetsX225 | OUT | 33138882 | FAILED (exit 1:0) on mit_preemptable, node2614, 2 cores, 32G; start 12-15 14:25, end 12-15 14:57, elapsed 32 min (limit 05:00:00); no restart; batch step peak 14.2 GB. No gen_solve output in the log; it ends: `wall 1862.30 s, user 1373.25 s, system 90.93 s, largest process RSS 4792436 KiB`; shell_job rc=1. Logs `rounds/R24/cluster_out/ORCH_targetsX225/targetsX225_33138882.txt`. Scratch file quota prevented creation of HalfSplitLongN.olean. Verification unfinished. |
 | 12-15 15:00 | ORCH/targetsX227 | OUT | 33138840 | FAILED (exit 1:0) on mit_preemptable, node2436, 8 cores, 64G; start 12-15 14:25, end 12-15 14:57, elapsed 32 min (limit 04:00:00); no restart; batch step peak 11.2 GB. No gen_solve output in the log; it ends: `wall 1873.17 s, user 2032.41 s, system 61.45 s, largest process RSS 4343576 KiB`; shell_job rc=1. Logs `rounds/R24/cluster_out/ORCH_targetsX227/targetsX227_33138840.txt`. Scratch file quota prevented creation of TransverseInvRawL04.olean. Verification unfinished. |
 | 12-15 15:00 | X241/even | OUT | 33139890 | FAILED (exit 1:0) on mit_preemptable, node2313, 2 cores, 100G; last start 12-15 14:54, end 12-15 14:57, elapsed 186 s (limit 01:30:00); Restarts=1 (preempted or requeued; each restart from scratch); batch step peak 5.1 GB. No gen_solve output in the log; it ends: `cp: cannot create directory '.lake/build/lib/lean/QS/Lib': Disk quota exceeded`; shell_job rc=1. Logs `rounds/R24/cluster_out/X241_even/even_33139890.txt`. Scratch file quota stopped the build after preemption. No result. |
+| 12-15 15:01 | X241/even | SUB | 33144357 | 951d220, retry after file quota failure using cached dependencies, 2 cores and 100 GiB, 01:30:00 on mit_preemptable. |
+| 12-15 15:01 | ORCH/targetsX225 | SUB | 33144386 | 5483043, retry after file quota failure using cached dependencies, 2 cores and 32 GiB, 05:00:00 on mit_preemptable. |
+| 12-15 15:01 | ORCH/targetsX227 | SUB | 33144391 | be732a7, retry after file quota failure using cached dependencies, 8 cores and 64 GiB, 04:00:00 on mit_preemptable. |
+| 12-15 15:01 | X240/pilot | SUB | 33144395 | Driver 2803dff, private pressure comparison, 4 cores and 256 GiB, 4 h on mit_preemptable. |
+| 12-15 15:01 | X240/half | SUB | 33144404 | Driver 027ce04, private comparison after file quota failure, 8 cores and 256 GiB, 4 h on mit_preemptable. |
+| 12-15 15:01 | X240/Bound | SUB | 33144405 | Driver 027ce04, private comparison after file quota failure, 8 cores and 96 GiB, 3 h on mit_preemptable. |
+| 12-15 15:01 | X240/Full | SUB | 33144407 | Driver 027ce04, private comparison after file quota failure, 8 cores and 96 GiB, 4 h on mit_preemptable. |
+| 12-15 15:01 | X240/Half | SUB | 33144409 | Driver 027ce04, private comparison after file quota failure, 8 cores and 96 GiB, 3 h on mit_preemptable. |
+| 12-15 15:01 | ORCH/checkM214 | NOTE | 33075483 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (1532 MiB). Preserved sources and logs. |
+| 12-15 15:01 | ORCH/checkM215 | NOTE | 33070391 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (1458 MiB). Preserved sources and logs. |
+| 12-15 15:01 | ORCH/checkM217 | NOTE | 33071447 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (1466 MiB). Preserved sources and logs. |
+| 12-15 15:01 | ORCH/checkM218 | NOTE | 33069798 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (1438 MiB). Preserved sources and logs. |
+| 12-15 15:01 | ORCH/checkM220 | NOTE | 33076917 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (1860 MiB). Preserved sources and logs. |
+| 12-15 15:01 | ORCH/checkM222 | NOTE | 33078825 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (1923 MiB). Preserved sources and logs. |
+| 12-15 15:01 | ORCH/checkM223 | NOTE | 33083803 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (1968 MiB). Preserved sources and logs. |
+| 12-15 15:01 | ORCH/checkM225 | NOTE | 33085634 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (2003 MiB). Preserved sources and logs. |
+| 12-15 15:01 | ORCH/checkM227 | NOTE | 33086643 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (2056 MiB). Preserved sources and logs. |
+| 12-15 15:01 | ORCH/checkM228 | NOTE | 33081228 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (1944 MiB). Preserved sources and logs. |
+| 12-15 15:01 | ORCH/checkM230 | NOTE | 33091768 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (1986 MiB). Preserved sources and logs. |
+| 12-15 15:01 | ORCH/checkM230 | NOTE | 33091768 | Removed the superseded .lake/build cache for attempt 1 with cluster_rm.sh (2106 MiB). Preserved sources and logs. |
+| 12-15 15:01 | ORCH/checkM233 | NOTE | 33097999 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (2193 MiB). Preserved sources and logs. |
+| 12-15 15:01 | ORCH/checkM234 | NOTE | 33094929 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (2145 MiB). Preserved sources and logs. |
+| 12-15 15:01 | ORCH/checkM236 | NOTE | 33098738 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (2206 MiB). Preserved sources and logs. |
+| 12-15 15:01 | ORCH/checkM238 | NOTE | 33099683 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (2223 MiB). Preserved sources and logs. |
+| 12-15 15:01 | ORCH/checkM240 | NOTE | 33104228 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (2298 MiB). Preserved sources and logs. |
+| 12-15 15:01 | ORCH/checkM242 | NOTE | 33100418 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (2145 MiB). Preserved sources and logs. |
+| 12-15 15:01 | ORCH/checkM242 | NOTE | 33100418 | Removed the superseded .lake/build cache for attempt 1 with cluster_rm.sh (2232 MiB). Preserved sources and logs. |
+| 12-15 15:01 | ORCH/checkM243 | NOTE | 33102458 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (2264 MiB). Preserved sources and logs. |
+| 12-15 15:01 | ORCH/checkM245 | NOTE | 33113520 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (2580 MiB). Preserved sources and logs. |
+| 12-15 15:01 | ORCH/checkM246 | NOTE | 33110400 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (2362 MiB). Preserved sources and logs. |
+| 12-15 15:01 | ORCH/checkM247 | NOTE | 33108748 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (2333 MiB). Preserved sources and logs. |
+| 12-15 15:01 | ORCH/checkM248 | NOTE | 33107053 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (2306 MiB). Preserved sources and logs. |
+| 12-15 15:01 | ORCH/checkM251 | NOTE | 33105656 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (2300 MiB). Preserved sources and logs. |
+| 12-15 15:01 | ORCH/checkM252 | NOTE | 33111459 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (2394 MiB). Preserved sources and logs. |
+| 12-15 15:01 | ORCH/checkM253 | NOTE | 33116500 | Removed the superseded .lake/build cache for attempt 0 with cluster_rm.sh (2650 MiB). Preserved sources and logs. |
+| 12-15 14:58 | X214/pulse | REQ | - | Companion 28 direct kernel check, 1b83231455f5de2872ee406bb14c05ce09ae9add, lake build QS.Proofs.IndependentClockExclusionPulse, 2 CPU 96GB 1h. Local exit 137 after 42s. (swarm/X214/cluster/README.md) |
