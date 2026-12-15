@@ -1,4 +1,4 @@
-STATUS 22:21 | now: transverse shear and current derivatives | since last: audit passed with 6 local holes, then proved O3 and built 39 with 5 local holes | next: R8 in moving frame
+STATUS 22:53 | now: support point selection | since last: proved contracted R8 and critical arc theorem | next: extend pointwise estimates over lifted arcs
 Worktree X196. Only lean-pressure/QS/Proofs/CoreZero*.lean and ZeroHessianRotation.lean.
 See BRIEF.md. Workstation deadline 02:00 EST. No source GAP seen.
 CoreZeroShell.near_of_shell uses 33 under positive pairing, order zero, and
@@ -71,3 +71,27 @@ errors and current defect, h Re α = −2Nv = −2Lu, h Im α = Nu−Lv,
 A J = Nu+Lv. Commuting N,L yields directly the two trace combinations
 in CoreZeroContact with multiplier i|B|. Need the error through one
 L derivative. Then four remaining large inputs of CoreZeroOpen.
+
+22:53. No INBOX. 1ec2f85 built 39 with 4 local gaps. Replaced cubic
+contraction by direct differentiated moving-frame argument, all proved.
+CoreZeroFrame through CoreZeroCombine. u=NΨ, v=LΨ, h=K·T, A=B·K,
+b=|B|. Use a linear projection DK→E left inverse to e↦cross e.
+The errors in DK−cross E, E·K and currentDefect, through two derivatives,
+are O(s) by the fit at each point (parameters frozen) and 08. Up to
+these errors and smooth multiples of u,v,
+ h Re α = −2Nv = −2Lu, h Im α = Nu−Lv, A J = Nu+Lv.
+Commuting derivatives on u,v gives
+ Nα−iLα = i b (NJ+iLJ)+O(s).
+TΨ=0 reduces T derivatives. If s, transverse derivatives of α,J
+are O(g), invert the same four equations for the L derivatives of
+Nu,Nv,Lu,Lv and get the residual derivative in L also O(g), including
+the moving-to-fixed slot corrections. Therefore the same TraceBounds
+used for contact hold with k=i|B|, including constant pressure.
+316107c built CoreZeroGraph.lean. Finite order at every nonzero
+speed point by 31 on F=|γ'|² and NonzeroJoin.lines_meet_orbits.
+Extract critical arc near any strength extremum on a nonzero speed
+leaf inside any open set. In a two-variable magnetic strip take a
+local extremum of least positive order across the strip. IFT on preceding
+derivative gives unique root graph, containing every nearby extremum.
+Persistence by compact time interval gives graph over open subinterval.
+No Baire theorem. Remains wiring to 39.
