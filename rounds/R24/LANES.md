@@ -43,8 +43,6 @@ From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The fo
 
 X201 reserved for [the formal moving arc of 14](../../swarm/X201/BRIEF.md), Astra xhigh, after X190.
 
-X203 reserved for [the gauged disk of 12](../../swarm/X203/BRIEF.md), Astra xhigh, after X202.
-
 X205 reserved for [the binormal slice of 15](../../swarm/X205/BRIEF.md), Astra xhigh, after X190.
 
 X206 reserved for [fixed modes of 34](../../swarm/X206/BRIEF.md), Astra xhigh, after X197.
@@ -176,3 +174,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X208 | the two moving conics at P5 | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 22:11, 5 h | ENDED. [22 deduced from 19–21 via a new invariant](../../swarm/X208/result.md). Astra 21,108,038 tokens. |
 | X209 | quartic transport and rigidity at P6 | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-14 22:19, 5 h | RUNNING. [Brief](../../swarm/X209/BRIEF.md). Prove 23 allowing both phases and both fourth degree modes. |
 | X210 | the clock and the curvature field | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 22:39, 5 h | RUNNING. [Brief](../../swarm/X210/BRIEF.md). Prove all seven conclusions of 24 at one Taylor center. |
+| X203 | the gauged disk in the rank one case | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-15 01:47, 5 h | RUNNING. [Brief](../../swarm/X203/BRIEF.md). Prove the last local lemma of 12 in both orientations. |
