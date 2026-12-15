@@ -105,14 +105,14 @@ public theorem hasDerivAt_profile_line {f : ℝ → ℝ} {y : ℝ × ℝ × ℝ}
 
 variable {U : Set E3} {B : E3 → E3} {p : E3 → ℝ} {d : BoozerDisk}
 
-theorem profile_differentiableAt {f : ℝ → ℝ} {δ h : ℝ} (hf : ContDiffOn ℝ ∞ f (Ico 0 δ))
+public theorem profile_differentiableAt {f : ℝ → ℝ} {δ h : ℝ} (hf : ContDiffOn ℝ ∞ f (Ico 0 δ))
     (h0 : 0 < h) (hδ : h < δ) : DifferentiableAt ℝ f h :=
   (hf.contDiffAt (Ico_mem_nhds h0 hδ)).differentiableAt (by simp)
 
-theorem slope_eq_deriv {f : ℝ → ℝ} {h : ℝ} (h0 : 0 < h) : BoozerDisk.slope f h = deriv f h :=
+public theorem slope_eq_deriv {f : ℝ → ℝ} {h : ℝ} (h0 : 0 < h) : BoozerDisk.slope f h = deriv f h :=
   derivWithin_of_mem_nhds (Ici_mem_nhds h0)
 
-theorem slope_I_eq (hd : IsBoozerDisk U B p d) {h : ℝ} (h0 : 0 < h) (hδ : h < d.δ) :
+public theorem slope_I_eq (hd : IsBoozerDisk U B p d) {h : ℝ} (h0 : 0 < h) (hδ : h < d.δ) :
     BoozerDisk.slope d.I h = 2 * d.J h + 2 * h * deriv d.J h := by
   rw [slope_eq_deriv h0]
   have hJ := (profile_differentiableAt hd.smooth_J h0 hδ).hasDerivAt
@@ -126,11 +126,11 @@ theorem slope_I_eq (hd : IsBoozerDisk U B p d) {h : ℝ} (h0 : 0 < h) (hδ : h <
     · simp
   exact hd2.deriv
 
-theorem differentiableAt_profile3 {f : ℝ → ℝ} {y : ℝ × ℝ × ℝ}
+public theorem differentiableAt_profile3 {f : ℝ → ℝ} {y : ℝ × ℝ × ℝ}
     (hf : DifferentiableAt ℝ f (ψ y.2)) : DifferentiableAt ℝ (fun y : ℝ × ℝ × ℝ => f (ψ y.2)) y :=
   hf.comp y (((contDiff_ψ.comp contDiff_snd).differentiable (by simp)) y)
 
-theorem fderiv_profile3 {f : ℝ → ℝ} {y : ℝ × ℝ × ℝ} (hf : DifferentiableAt ℝ f (ψ y.2))
+public theorem fderiv_profile3 {f : ℝ → ℝ} {y : ℝ × ℝ × ℝ} (hf : DifferentiableAt ℝ f (ψ y.2))
     (e : ℝ × ℝ × ℝ) :
     fderiv ℝ (fun y : ℝ × ℝ × ℝ => f (ψ y.2)) y e =
       deriv f (ψ y.2) * (y.2.1 * e.2.1 + y.2.2 * e.2.2) :=

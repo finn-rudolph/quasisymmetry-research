@@ -2,7 +2,7 @@ module
 
 public import QS.Statements.RadialTransport
 import QS.Proofs.DiskRadialForce
-import QS.Proofs.DiskRadialGauge
+import QS.Proofs.DiskRadialStep
 import QS.Proofs.DiskRadialSplit
 
 /-! Proof of companion 18, `statements/RadialTransport.md` (lane M254).
