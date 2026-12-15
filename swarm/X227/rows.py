@@ -140,6 +140,7 @@ def srcI(n):
     return src(n)
 
 def unroll(k):
+    if k=="R":return ""
     import re
     txt=(QS/('TransverseInv'+k+'.lean')).read_text()
     return ','.join(re.findall('^def (Jet\\.'+k+r'(?:g[0-9]+)?(?:_[0-9]+)?) ',txt,re.M))
@@ -202,7 +203,8 @@ class Row:
 
 ''')
     def build(self):
-        emit('Layers'+self.name,'Sign' if self.signed else 'Rows',f'Free homogeneous parts of {self.name}.',
+        deps='Sign LayersM' if self.name=='SM' else ('Sign' if self.signed else 'Rows')
+        emit('Layers'+self.name,deps,f'Free homogeneous parts of {self.name}.',
              self.pieces()+self.equate())
 
 if 'ordinary' in sys.argv:
@@ -237,7 +239,7 @@ def val(f,wt):
         s+=l
     return s
 
-def case(row,name,wt,ext,cond,amp=(X,Y,P,T),drop=None,extra='',simpl=None):
+def case(row,name,wt,ext,cond,amp=(X,Y,P,T),drop=None,extra='',simpl=None,reduceL=False,repair=False):
     wt=list(map(sy.sympify,wt))
     ext=sy.sympify(ext)
     cond=[cast_expr(z,False) if not isinstance(z,str) else z for z in cond]
@@ -255,16 +257,28 @@ def case(row,name,wt,ext,cond,amp=(X,Y,P,T),drop=None,extra='',simpl=None):
     opt=' (I := I)' if signed else ''
     hyp='(d : PairTop z s z.X z.p '+('(z.minus I)' if signed else 'z.T')+' '+expr+' '+args+')'
     if row.shift:hyp=hyp.replace(" z.X "," (z.X-I*z.r) ")
+    if row.mode=="Slow":
+        hyp=hyp.replace("z.X z.p (z.minus I)","(z.slowS I) z.slowL (z.slowV I)")
     if signed:hyp+=' (flow : Flow z)'
     if signed:hyp+=' (hI : s.Top I 0 L) (im : I^2 = -1)'
     parts=[]
     lead=0
+    bad=[]
+    intro=''
+    vanish=f"(vanish_{row.n} {('flow im ' if signed else '')}hz)"
+    hztype=f'z.{k} = 0'
+    if row.mode=="Slow":
+        hztype='Correct z'
+        vanish=f"(vanish_{row.n} hz im"+(" li lj" if k=='M' else "")+")"
     for n,(w,f) in enumerate(row.gs):
         diff=sy.expand(ext-dot(w,wt))
         test=(drop or {}).get(n)
         proc='top_'+row.n+str(n)+' d'+(' hI' if signed else '')
         if test:
             p=test
+        elif repair and w[3]==w[4]==0 and w[2]==0 and w[1] in [0,2] and dot(w,[-2,2,2,0,0])=={'Q':2,'C':4,'M':8}[k]:
+            bad.append(n)
+            continue
         elif diff==0:
             p=f'(({proc}).change (b := {top}) (by ring))'
             lead+=val(f,wt)
@@ -272,18 +286,54 @@ def case(row,name,wt,ext,cond,amp=(X,Y,P,T),drop=None,extra='',simpl=None):
             p=f'(({proc}).raise (b := {top}) (by linarith only {assumptions}))'
         parts.append(p)
     lead=sy.factor(lead.subs(dict(zip([X,Y,P,T],amp)),simultaneous=True))
+    if repair:
+        assert len(bad)==2
+        hyp+=' (shift : s.Top (z.K*z.X^2+z.r) a X)'
+        deg,mul={'Q':(0,-1),'C':(1,5),'M':(3,-35)}[k]
+        level=' + '.join(row.n+str(i)+' z I' for i in bad)
+        pp=f"((s.const (z.c.e)).sub (s.num 2))"
+        if mul!=1: pp=f"({num(mul)}.times {pp})"
+        if deg:pp=f"({pp}.times (d.r.pow {deg}))"
+        base=f"({mul})*(algebraMap ℝ F z.c.e-2)*z.r^{deg}*(z.K*z.X^2+z.r)"
+        value=f"({mul})*(s.real z.c.e-2)*X"
+        eq='ring' if deg==0 else f'linear_combination -({mul})*(algebraMap ℝ F z.c.e-2)*z.r^{deg-1}*z.X^2*flow.unit'
+        if name.endswith("End"):lead=sy.factor(lead+mul*(sy.Symbol('h_e')-2)*X)
+        op='change (by push_cast;ring)' if name.endswith("End") else 'raise (by push_cast; linarith only '+assumptions+')'
+        intro=f"""  have aux : s.Top ({level}) ({top}) ({value if name.endswith("End") else 0}) := by
+    rw [show {level} = {base} by
+      unfold {row.n}{bad[0]} {row.n}{bad[1]}
+      {eq}]
+    have l := ({pp}.mul shift)
+    exact (l.{op}).trans (by ring)
+"""
+        if not deg:
+            intro=intro.replace('    have l :=','    rw [pow_zero,mul_one]\n    have l :=')
+        parts.append('aux')
+        lhs=ssum([row.n+str(i)+' z I' for i in range(len(row.gs)) if i not in bad]+['('+level+')'])
+        intro+=f"""  have hh : {lhs} = 0 := by
+    rw [← {vanish}]
+    unfold {row.n}
+    ring
+"""
+        vanish='hh'
+    remainder=""
+    if reduceL:
+        hyp+=" (im' : L^2 = -1)"
+        co,res=sy.div(sy.expand(lead),L**2+1,L)
+        lead=sy.factor(res)
+        remainder=" - ("+cast_expr(co)+")*im'"
     print(name,k,top,lead,flush=True)
     result=cast_expr(lead)
     pr=add(parts)
     return ('set_option maxRecDepth 8192 in\n'+beat(18,'compare the group weights and evaluate the surviving jets')+
         f'''theorem edge_{name}{row.name} {free} {conditions} {extra}
-    (hz : z.{k} = 0) {hyp} :
+    (hz : {hztype}) {hyp} :
     {result} = 0 := by
-  have h := {pr}.vanishes (vanish_{row.n} {('flow im ' if signed else '')}hz)
+{intro}  have h := {pr}.vanishes {vanish}
   simp only [zero_add,add_zero,nominal,Rat.cast_add,Rat.cast_sub,Rat.cast_neg,
     Rat.cast_div,Rat.cast_mul,Rat.cast_ofNat,Rat.cast_one,Rat.cast_zero,Rat.cast_natCast,
     Nat.cast_zero,Nat.cast_one,Nat.cast_ofNat] at h
-  linear_combination h
+  linear_combination h{remainder}
 
 ''')
 
@@ -312,7 +362,49 @@ if 'spin' in sys.argv:
     emit('Spin','LayersQ LayersC','Excess spin and speed at most linear.', ''.join(eq))
 
 
+def signed_M(row):
+    """The full ungrouped polynomial timed out during definition.
+    Prove a sum of smaller identities in the grading common to p,T."""
+    raw=Row("M")
+    assert raw.den==row.den
+    def common(w):
+        return w[:3]+(w[3]+w[4],)
+    groups0=defaultdict(lambda:[[],[],0])
+    for j,r0 in enumerate([row,raw]):
+        for i,(w,f) in enumerate(r0.gs):
+            groups0[common(w)][j].append(r0.n+str(i))
+    for w,f in groups(row.den*row.cof):
+        groups0[common(w)][2]+=f
+    eqs=[]
+    ids=[]
+    for i,(left,right,cof) in enumerate(groups0.values()):
+        assert left and right
+        name='reduceSM'+str(i)
+        lhs=ssum([v+' z I' for v in left])
+        rhs=ssum([v+' z' for v in right])
+        simp=','.join(left+right)
+        arc="\n  conv_rhs => simp only [flow.restoreSpin im]" if cof or any('t' in str(f) for j,(w,f) in enumerate(raw.gs) if raw.n+str(j) in right) else ""
+        op='linear_combination -('+poly(r,cof,row.fun)+')*im' if cof else 'ring'
+        eqs.append(beat(2,'one group of the signed change of variables')+f'''private theorem {name} (flow : Flow z) (im : I^2 = -1) :
+    {lhs} = {rhs} := by
+  unfold {simp.replace(',',' ')}{arc}
+  {op}
+
+''')
+        ids.append('('+name+' flow im)')
+    return ''.join(eqs)+f'''def layerSM (z : Jet F) (I : F) : F :=
+    {row.terms}
+
+set_option maxRecDepth 8192 in
+{beat(12,'add the identities in the common grading')}theorem vanish_layerSM (flow : Flow z) (im : I^2 = -1) (h : z.M = 0) : layerSM z I = 0 := by
+  rw [← vanish_layerM h]
+  unfold layerSM layerM
+  linear_combination {ssum(ids)}
+
+'''
+
 def signed_eq(row):
+    if row.name=='SM':return signed_M(row)
     k=row.k
     n=row.n
     size=len(row.gs)
@@ -328,7 +420,7 @@ def signed_eq(row):
   have eq : {n} z I = before{n} z := by
     simp only [{n},{','.join(n+str(i) for i in range(size))},before{n}]
     conv_rhs => {sub}simp only [flow.restoreSpin im]
-    linear_combination -({poly(r,row.cof,row.fun)}) * im
+    linear_combination -({poly(r,row.den*row.cof,row.fun)}) * im
   rw [eq,raw,h,mul_zero]
 
 ''')
@@ -388,13 +480,13 @@ if 'cancel' in sys.argv:
 if 'pi' in sys.argv:
     m=Row('M')
     es=[]
-    for n,w,cond in [('Small',1,['0 < b','b ≤ 1']),('Big',b,['1 < b','b < 2'])]:
+    for n,w,cond in [('Small',1,['0 < b','b ≤ 1'])]:
         es.append(case(m,'Pi'+n,[2,b,b,b,w],2+3*b,cond,(b*Y,Y,(b+1)*Y,T)))
     emit('Pivot','LayersM','The profile restriction before using the lower coefficients of M.', ''.join(es))
 
 if 'outer' in sys.argv:
     m=Row('M','S')
-    es=[]
+    es=[case(m,'PiBig',[2,b,b,b,2-b],2+3*b,['1 < b','b < 2'],(b*Y,Y,(b+1)*Y,T))]
     for k,n,cond,sub in [(2,'Large',['2 < b'],{}),(2,'Middle',['1 < b','b < 2'],pi0(m,4*b)),
                          (-2,'Zero',['2 < b'],noIJ(m,4*b))]:
         es.append(case(m,'Outer'+n,[k,b,b,b,k-b],4*b,cond,(b*Y,Y,(b+k//2)*Y,T),**sub))
@@ -418,4 +510,473 @@ if 'weakzero' in sys.argv:
         row=Row(k)
         eq.append(case(row,'WeakZero',[-2,2,2,2,2],m,[],(X,Y,X-Y,T)))
     emit('WeakZero','LayersQ LayersC LayersM','The weak bounds at zero curvature.', ''.join(eq))
+
+
+def weak_elim():
+    # Homogenize the remaining two polynomials with U=1, then reduce by
+    # 3T+X²+9XY−32Y²−2U and the Riccati equation.
+    fs=[]
+    for k,m in zip('QCM',[8,10,14]):
+        row=Row(k)
+        vec=[-2,2,2,2,2]
+        top=sum(val(f,vec) for w,f in row.gs if dot(w,vec)==m)
+        f=sy.cancel(top.subs(P,X-Y)/(-4*(T*T+(X-Y)**2)))
+        fs.append(f)
+    T0=-X**2+13*X*Y-32*Y**2
+    U0=-X**2+24*X*Y-64*Y**2
+    def split(f,n):
+        U=sy.Symbol('U')
+        W=sy.Poly(f,T,X,Y)
+        expr=sum(coef*T**i*X**j*Y**k*U**(n-i-(j+k)//2) for (i,j,k),coef in W.terms())
+        a0=sy.cancel((expr-expr.subs(T,T0))/(T-T0))
+        a1=sy.cancel((expr-expr.subs(U,U0))/(U-U0)).subs(T,T0)
+        res=sy.factor(expr.subs({T:T0,U:U0}))
+        print('HOM',res,'T',a0.subs(U,1),'one',a1)
+        return res
+    gg=split(fs[1],2)
+    mm=split(fs[2],3)
+    ss=sy.gcd(gg,mm)
+    print('GCD',ss)
+    p,q=sy.cancel(gg/ss),sy.cancel(mm/ss)
+    A,B,G=sy.gcdex(p.subs(Y,1),q.subs(Y,1),X)
+    print('BEZ',A,B,G)
+    split(T*T+(X-Y)**2,2)
+
+if 'weak_elim' in sys.argv:weak_elim()
+
+def leading(row,wt,amp,ext):
+    return sy.factor(sum(val(f,wt) for w,f in row.gs if dot(w,wt)==ext).subs(
+      dict(zip([X,Y,P,T],amp)),simultaneous=True))
+
+if 'solve' in sys.argv:
+    e,m=sy.symbols('h_e h_H22')
+    q=8*(b+1)*(b+4)*u+b*e+2*b+4
+    h=(152*b**3+216*b**2-64)*u+3*b*b*e+b*b-4*b-8
+    M=sy.cancel(leading(Row('M','S'),[2,b,b,b,2-b],(b,1,b+1,u),4*b)/(4*(b+1)))
+    D=sy.Matrix([[f.coeff(u),f.coeff(e),f.subs({e:0,u:0})] for f in map(sy.expand,[q,h,M])])
+    print('DET',sy.factor(D.det()),[sy.factor(z) for z in D.adjugate()[2,:]])
+    for w,den in [(b,[-Y**2*b,-6*T*Y**2,-3*Y**2,2*Y**3]),(1,[-Y**2,-6*T*Y**2,-Y**2,Y**3])]:
+        q,h,M,N=[sy.expand(sy.cancel(leading(Row(i),[2,w,w,w,1],(w*Y,Y,(w+1)*Y,T),ex)/d).subs(
+         {T**2:u,Y**2:v})) for i,d,ex in zip('QCMN',den,[2*w+2,2*w+3,2*w+2,3*w+4])]
+        R=sy.expand(N-(3*b if w==b else 2)*M)
+        r1,e1=sy.div(R,q,e)
+        print('QT',r1,sy.factor(e1))
+        hh=sy.expand(h-3*w*q)
+        print('CT',sy.factor(hh))
+        print('0',sy.factor(e1.subs(u,0)))
+        A=hh.coeff(u)
+        r2,e2=sy.div(sy.expand(A**2*e1),hh,u)
+        print('1',sy.factor(e2),r2)
+        if w==1:
+            for t in [0,sy.solve(hh,u)[0]]:
+                for y in sy.solve(e1.subs(u,t),v):
+                    ts=sy.sympify(t).subs(v,y)
+                    es=sy.solve(q.subs({u:ts,v:y}),e)[0]
+                    ms=sy.solve(M.subs({u:ts,v:y,e:es}),m)[0]
+                    print('ROOT',ts,y,es,ms)
+
+
+def highN():
+    # N is already grouped. Only the components above weight twelve
+    # need the signed change of variables, so use existing proofs on
+    # the rest and combine with the newly signed part.
+    ordinary=Row('N')
+    fixed=[2,2,2,2,2]
+    signed=[2,2,2,2,0]
+    high=[i for i,(w,f) in enumerate(ordinary.gs) if dot(w,fixed)>12]
+    left=sum(ordinary.gs[i][1] for i in high)
+    row=Row('N','High')
+    row.signed=True
+    row.fun=srcI
+    row.hyp=row.hyp.replace('z.T k','(z.minus I) k')+' (hI : s.Top I 0 L)'
+    cof,right=divmod(r.sub(left,**{'t'+str(i):-g['s']*(g['p'+str(i)]-g['t'+str(i)]) for i in range(6)}),g['s']**2+1)
+    row.gs=groups(right)
+    term=ssum([row.n+str(i)+' z I' for i in range(len(row.gs))])
+    lo=ssum([ordinary.n+str(i)+' z' for i in range(len(ordinary.gs)) if i not in high])
+    hi=ssum([ordinary.n+str(i)+' z' for i in high])
+    print('high N',len(left),len(right),len(cof),len(high),len(row.gs))
+    body=row.pieces()+f'''def upperN (z : Jet F) : F := {hi}
+
+def lowerN (z : Jet F) : F := {lo}
+
+def highN (z : Jet F) (I : F) : F := {term}
+
+set_option maxRecDepth 8192 in
+{beat(30,"convert just the degree seven part")}theorem highN_rewrite (flow : Flow z) (im : I^2 = -1) : highN z I = upperN z := by
+  simp only [highN,upperN,{','.join(row.n+str(i) for i in range(len(row.gs)))},
+    {','.join(ordinary.n+str(i) for i in high)}]
+  conv_rhs => simp only [flow.restoreSpin im]
+  linear_combination -({poly(r,cof,row.fun)})*im
+
+set_option maxRecDepth 8192 in
+{beat(8,'reorder the homogeneous groups')}theorem vanish_bothN (flow : Flow z) (im : I^2 = -1) (hz : z.N = 0) :
+    highN z I + lowerN z = 0 := by
+  rw [highN_rewrite flow im,← vanish_layerN hz]
+  unfold upperN lowerN layerN
+  ring
+
+'''
+    # rw ← vanish_layerN would rewrite numeral zeros in indices only if
+    # they have the same type F, so the terms here are unaffected.
+    parts=[]
+    lead=0
+    for r0,wt,amp in [(row,signed,(2*Y,Y,3*Y,T)),(ordinary,fixed,(2*Y,Y,3*Y,-3*L*Y))]:
+        ps=[]
+        f0=0
+        for i,(w,f) in enumerate(r0.gs):
+            if r0 is ordinary and i in high:continue
+            pr='top_'+r0.n+str(i)+(' d hI' if r0 is row else ' p')
+            if dot(w,wt)==12:
+                ps.append(f'(({pr}).change (b := 12) (by ring))')
+                f0+=val(f,wt)
+            else:
+                assert dot(w,wt)<12
+                ps.append(f'(({pr}).raise (b := 12) (by norm_num))')
+        lead+=sy.sympify(f0).subs(dict(zip([X,Y,P,T],amp)),simultaneous=True)
+        parts.append(add(ps))
+    quo,res=sy.div(sy.expand(lead),L**2+1,L)
+    res=sy.factor(res)
+    print('N12',res,flush=True)
+    body+=f'''set_option maxRecDepth 8192 in
+{beat(24,"evaluate the two groups at exponent two")}theorem edge_TwoN (hz : z.N = 0)
+    (d : PairTop z s z.X z.p (z.minus I) 2 2 2 2 0 (2*Y) Y (3*Y) T)
+    (p : PairTop z s z.X z.p z.T 2 2 2 2 2 (2*Y) Y (3*Y) (-3*L*Y))
+    (flow : Flow z) (hI : s.Top I 0 L) (im : I^2 = -1) (im' : L^2 = -1) :
+    {cast_expr(res)} = 0 := by
+  have h := ({parts[0]}.add {parts[1]}).vanishes (vanish_bothN flow im hz)
+  simp only [zero_add,add_zero,nominal,Rat.cast_add,Rat.cast_sub,Rat.cast_neg,
+    Rat.cast_div,Rat.cast_mul,Rat.cast_ofNat,Rat.cast_one,Rat.cast_zero,Rat.cast_natCast,
+    Nat.cast_zero,Nat.cast_one,Nat.cast_ofNat] at h
+  linear_combination h - ({cast_expr(quo)})*im'
+
+'''
+    emit('HighN','LayersN Sign','Only change variables in the top of N at quadratic growth.',body)
+
+if 'highN' in sys.argv:highN()
+
+
+def face():
+    for n,w in zip("QCM",[8,10,14]):
+        row=Row(n,'S')
+        result=[]
+        for tag,lo,hi,cond,ext,exc in [
+            ("First",-2,2,['-2 < c','c < 2'],c,False),
+            ("Real",-2,-2,[],-2,False),
+            ("Second",-4,-2,['-4 < c','c < -2'],c,True),
+            ("End",-4,-4,[],-4,True)]:
+            for side in ["Left","Right"]:
+                if tag!="First" and side=="Left":continue
+                if n=="M" and tag=="Real":continue
+                wt=[-2,2,2,2,ext]
+                top=w-2+ext
+                ext0=noIJ(row,top) if exc else {}
+                for a0 in [lo,hi]:
+                    for i,(weight,f) in enumerate(row.gs):
+                        if i in ext0.get('drop',{}):continue
+                        if dot(weight,[-2,2,2,2,a0])>w-2+a0:
+                            print('BAD',tag,n,a0,weight,f)
+                amp=(L,-L*P,L*(P+1),T) if side=="Left" else ((2*P+1)*L,L*P,L*(P+1),T)
+                result.append(case(row,'Face'+tag+side,wt,top,cond,amp,**ext0,reduceL=True))
+        emit('Face'+n,'LayersS'+n,'Nonzero leading speed at zero curvature.', ''.join(result))
+
+if 'face' in sys.argv:face()
+
+
+def facecert():
+    def sylvester(f,h,x):
+        a0=sy.Poly(f,x).all_coeffs()
+        b0=sy.Poly(h,x).all_coeffs()
+        def block(cs,n):
+            return [[0]*i+cs+[0]*(n-1-i) for i in range(n)]
+        mat=block(a0,len(b0)-1)+block(b0,len(a0)-1)
+        return sy.expand(sy.Matrix(mat).det())
+    z=sy.symbols('z')
+    for side in ('Left','Right','End'):
+        G=[]
+        for name,w in zip('QCM',[8,10,14]):
+            row=Row(name,'S')
+            amp=(L,-L*P,L*(P+1),T) if side=="Left" else ((2*P+1)*L,L*P,L*(P+1),T)
+            cc=-4 if side=="End" else c
+            lead=leading(row,[-2,2,2,2,cc],amp,w-2+cc)
+            lead=sy.rem(sy.expand(lead),L**2+1,L)
+            lead=lead.subs({sy.Symbol('h_I'):0,sy.Symbol('h_j'):0})
+            f=sy.factor(lead)
+            G.append(next(f for f,k in sy.factor_list(lead)[1] if len(f.free_symbols)>1))
+        q,h,m=G
+        print(side, 'initial', q,h,m)
+        if side=='End':
+            e=sy.Symbol('h_e')
+            D=sy.Matrix([[f.coeff(T),f.coeff(e),f.subs({T:0,e:0})] for f in G])
+            print('END',sy.factor(D.det()),[sy.factor(z) for z in D.adjugate()[2,:]])
+            continue
+        for x,y in [(P,c),(c,P)]:
+            if side=='Left' and x==c:continue
+            r1,r2=sylvester(q,h,x),sylvester(q,m,x)
+            A,B,D=sy.gcdex(r1,r2,y)
+            print('R',x,sy.factor(r1),sy.factor(r2),'D',sy.factor(D),'A',A,'B',B)
+        if side=='Right':
+            for f in [h,m]:
+                A,B=sy.div(P**2*f,q,c)
+                print('reduction',sy.factor(A),sy.factor(B))
+if 'facecert' in sys.argv:facecert()
+
+
+def minor():
+    for name,w in zip("QCM",[8,10,14]):
+        row=Row(name,"S")
+        result=[]
+        for tag,side,d,cond,exc in [
+            ("Tie",1,a,[],False),("Below",1,c,['-a < c','c < a'],False),
+            ("Opp",-1,c,['-2 < c','c < a'],False),("Real",-1,-2,[],False),
+            ("Next",-1,c,['-4 < c','c < -2'],True),("End",-1,-4,[],True)]:
+            if tag in ["Real","Below","Tie","Opp","Next"] and name=="M":continue
+            wt=[-2,2,2,a,d]
+            top=w-4+a+d
+            ext0=noIJ(row,top) if exc else {}
+            pts={'Tie':[(0,0),(2,2)],'Below':[(0,0),(2,-2),(2,2)],
+               'Opp':[(0,-2),(0,0),(2,-2),(2,2)],
+               'Real':[(0,-2),(2,-2)],'Next':[(0,-4),(2,-4),(0,-2),(2,-2)],
+               'End':[(0,-4),(2,-4)]}[tag]
+            for i,(weight,f) in enumerate(row.gs):
+                if i in ext0.get('drop',{}):continue
+                if any(dot(weight,[-2,2,2,b0,d0])>w-4+b0+d0 for b0,d0 in pts):
+                    print('BAD',name,tag,weight,f)
+            result.append(case(row,'Minor'+tag,wt,top,['0 < a','a < 2']+cond,(side*L,side*L,P,T),
+               **ext0,reduceL=True,repair=exc))
+        emit('Minor'+name,'LayersS'+name,'Vanishing leading KT with one smaller pole.', ''.join(result))
+if 'minor' in sys.argv:minor()
+
+
+def minorcert():
+    e=sy.Symbol('h_e')
+    D=[]
+    for k,w,mul in zip('QCM',[8,10,14],[-1,5,-35]):
+        r0=Row(k,'S')
+        f=leading(r0,[-2,2,2,a,-4],(-L,-L,P,T),w-8+a)
+        f=f.subs({sy.Symbol("h_I"):0,sy.Symbol("h_j"):0})
+        f=sy.rem(sy.expand(f),L**2+1,L)
+        f=sy.cancel((a*f-8*mul*(e-2)*L*P)/(-2*P))
+        print('EQ',k,sy.collect(f,[e,T]))
+        D.append([f.coeff(T),f.coeff(e),f.subs({T:0,e:0})])
+    D=sy.Matrix(D)
+    print('DET',sy.factor(D.det()))
+    for i in range(3):
+        print(i,[sy.factor(z) for z in D.adjugate()[i,:]])
+    q=a**2+2*a*c+2*a+c**2+c-2
+    h=3*a**3+3*a*a*c+11*a*a-3*a*c*c-23*a*c-56*a-3*c**3-40*c*c-193*c-250
+    R,H=sy.div(h.subs(c,u-a),q.subs(c,u-a),a)
+    print('BIL',R.subs(u,a+c),sy.factor(H))
+if 'minorcert' in sys.argv:minorcert()
+
+
+def slow(emit0=False):
+    R=Ring(r.names)
+    K,h,X,I,p,t=r.get('K r X s p0 t0')
+    R.jets('p',8);R.jets('t',8)
+    R.rules=[K*h-1,I**2+1]
+    R.der.update(X=X**2+t,K=2*K*p,r=-2*h*p)
+    d={'X':X+I*h,'p0':X+I*h+p,'t0':-I*K*t/2}
+    for k in range(1,6):
+        for j in 'pt':
+            d[j+str(k)]=R.D(d[j+str(k-1)])
+    G={}
+    for k in 'QCM':
+        row=Row(k,'S')
+        f=sum(f for w,f in row.gs)
+        G[k]=R.sub(f,**d)
+        if k=='M':G[k]=R.red(G[k]-3*h**2*G['C'])
+        print('RAW',k,len(f),len(G[k]),'degree',G[k].degrees()[R.idx['r']])
+    q=G['Q']
+    print('Q',q)
+    z0=R.red(I*K*q)
+    v1=g['t1']
+    coef=R.coeff(z0,t1=1,K=0,r=0)
+    print('D',coef)
+    F={1:R.red(v1-z0/coef)}
+    for j in range(1,4):F[j+1]=R.D(F[j])
+    for j in F:print('Rec',j,len(F[j]))
+    if emit0:
+        jets_slow(d)
+        slow_row('Q',G['Q'],d,R,G,F,{})
+    for k,cut in [('C',0),('M',1)]:
+        f=G[k]
+        if k=='M':
+            f=R.sub(f,I=0,j=0)
+        mult=defaultdict(lambda:R.zero)
+        for j in range(f.degrees()[1],cut-1,-1):
+            for i in range(4,0,-1):
+                part=R.coeff(f,r=j,K=0)*h**j
+                v=g['t'+str(i)]
+                while part and part.degrees()[R.idx['t'+str(i)]]>0:
+                    co,_=divmod(part,v)
+                    mult[i]+=co
+                    print('RED',k,j,i,len(co))
+                    f=R.red(f+co*(F[i]-v))
+                    if k=='M':f=R.sub(f,I=0,j=0)
+                    part=R.coeff(f,r=j,K=0)*h**j
+        print('SLOW',k,len(f),len(groups(f)))
+        if emit0:slow_row(k,f,d,R,G,F,mult)
+        gs=groups(f)
+        for b0,c0 in [(1,1),(1,2),(1,0),(1,-1)]:
+            wt=[-2,b0,b0,b0,c0]
+            w=max(dot(wt,w) for w,z in gs)
+            print('FRONT',k,b0,c0,w,sy.factor(sum(val(z,wt) for u,z in gs if dot(u,wt)==w)))
+if 'slow' in sys.argv:slow()
+
+
+def slow_nm(n):
+    if n=='X':return '(z.slowS I)'
+    if n[0] in 'pt':return '(z.D^['+n[1:]+'] '+('z.slowL' if n[0]=='p' else '(z.slowV I)')+')'
+    return src(n)
+
+def jets_slow(d):
+    import reduce
+    simp=[u for u in reduce.dd if u not in ["h.dX","h.dK","h.dr"]]+[
+          'h.der.deriv_eq_zero_of_sq_eq_neg_one im','h.dSlowS im','h.dSlowK','h.dSlowr']
+    pre=''
+    for k in "pt":
+        for j in range(5):
+            base='z.p' if k=='p' else '(z.minus I)'
+            prev=k+str(j-1)
+            if j==0:
+                proof='  simpa using h.slowp I' if k=='p' else '  simp only [Function.iterate_zero_apply];rw [h.slowq im];ring'
+            else:
+                proof=f"""  rw [Function.iterate_succ_apply',h.slow{prev} im]
+  simp only [{','.join(simp)},Function.iterate_succ_apply',Function.iterate_zero_apply]
+  ring"""
+            n=k+str(j)
+            # At j=0 simp alone may not reorder the three summands.
+            if k=='p' and j==0:proof='  simp only [Function.iterate_zero_apply];rw [h.slowp I];ring'
+            pre+=beat(2,'differentiate the jet substitution')+f"""theorem Flow.slow{n} (h : Flow z) (im : I^2 = -1) :
+    z.D^[{j}] {base} = {poly(r,d[n],slow_nm)} := by
+{proof}
+
+"""
+    emit('SlowJets','SlowDefs','Arclength jets in the shifted coordinates.',pre)
+
+def slow_row(k,f,d,R,G,F,mult):
+    if 'sprofile' in sys.argv:return slow_profile(k,f,d,R,G,F,mult)
+    row=Row(k,"Slow")
+    row.signed=True
+    row.fun=slow_nm
+    row.hyp=row.hyp.replace('z.X z.p z.T','(z.slowS I) z.slowL (z.slowV I)')+' (hI : s.Top I 0 L)'
+    row.den=lcm(*(int(c.q) for _,c in f.terms()))
+    row.gs=groups(row.den*f)
+    row.terms=ssum([row.n+str(i)+' z I' for i in range(len(row.gs))])
+    body=row.pieces()+f"def {row.n} (z : Jet F) (I : F) : F :=\n    {row.terms}\n\n"
+    eq=[]
+    print('SLOWROW',k,row.den,len(row.gs))
+    for tag,h0,cond in [('Mid',c,['0 < c','c < 2*b']),('Max',2*b,[]),('Unit',0,[]),
+          ('Low',c,['-b < c','c < 0']),('Bottom',-b,[])]:
+        if k=='M' and tag!='Bottom':continue
+        if k=='C' and tag=='Low':continue
+        top={'Q':2+b+h0,'C':3*b+h0,'M':2+3*b}[k]
+        if k=='M':ext0=dict(extra='(li : z.c.I = 0) (lj : z.c.j = 0)')
+        else:ext0=noIJ(row,top) if tag in ['Low','Bottom'] else {}
+        eq.append(case(row,'Slow'+tag,[-2,b,b,b,h0],top,['0 < b','b < 2']+cond,(X,Y,-Y,T),**ext0))
+    emit('SlowParts'+k,'SlowJets','Group the shifted row by exponents.',body)
+    if k=='Q':
+        bare=Row('Q','S')
+        f0=sum(z for w,z in bare.gs)
+        f1=f0.compose(*[d.get(n,x) for n,x in r.g.items()])
+        c1,f2=divmod(f1,R.rules[0])
+        c2,f3=divmod(f2,R.rules[1])
+        assert f3==f
+        pr=f"""set_option maxRecDepth 8192 in
+{beat(6,'change the signed Q variables')}theorem vanish_layerSlowQ (h : Correct z) (im : I^2 = -1) :
+    layerSlowQ z I = 0 := by
+  have hz := vanish_layerSQ h.toFlow im h.Q
+  have e : layerSlowQ z I = {row.den}*layerSQ z I := by
+    simp only [layerSlowQ,layerSQ,{','.join(row.n+str(i) for i in range(len(row.gs)))},
+      {','.join(bare.n+str(i) for i in range(len(bare.gs)))}]
+    conv_rhs => simp only [h.toFlow.slowX I,{','.join('h.toFlow.slow'+n+' im' for n in d if n!='X')}]
+    linear_combination -({poly(r,c1*row.den,slow_nm)})*h.unit - ({poly(r,c2*row.den,slow_nm)})*im
+  rw [e,hz,mul_zero]
+
+"""
+        emit('SlowEqQ','SlowPartsQ LayersSQ','The first equation in shifted variables.',pr)
+    if k!='Q':
+        # Separate the exact reduction from the subsequent edge argument.
+        eq0=f"""theorem vanish_layerSlow{k} (h : Correct z) (im : I^2 = -1){' (li : z.c.I = 0) (lj : z.c.j = 0)' if k=='M' else ''} :
+    layerSlow{k} z I = 0 := sorry
+"""
+        emit('SlowEq'+k,'SlowParts'+k+' SlowEqQ LayersS'+k,'Exact differential reduction in the repeated-residue coordinates.',eq0)
+    emit('Slow'+k,'SlowEq'+k,'Leading equations with a zero speed residue.', ''.join(eq))
+
+
+def slow_profile(k,f,d,R,G,F,mult):
+    K,h,X,I,p,t=r.get('K r X s p0 t0')
+    def kill(f):
+        return f if k!='M' else r.sub(f,I=0,j=0)
+    def divide(f):
+        u,f=divmod(f,R.rules[0])
+        v,f=divmod(f,R.rules[1])
+        return len(u),len(v),len(f)
+    def apply(f):
+        return f.compose(*[d.get(n,x) for n,x in g.items()])
+    inp=Row(k,'S')
+    polys=[apply(kill(z)) for _,z in inp.gs]
+    print('WS',k,len(polys),sum(map(len,polys)),sum(len(kill(z)) for _,z in inp.gs),divide(sum(polys)),max(map(len,polys)))
+    if k=='Q':return
+    for i,v in mult.items():
+        u=kill(F[i]-g['t'+str(i)])
+        print('FL',k,i,len(v),len(u),divide(v*u))
+    print('ALL',k,divide(kill(G[k])+sum(v*kill(F[i]-g['t'+str(i)]) for i,v in mult.items())-f))
+
+if 'slowgen' in sys.argv or 'sprofile' in sys.argv:slow(True)
+
+def lowspin():
+    bands=[("Warm",1,["-(1/2:ℚ)<b","b<0"]),("Half",1,[]),("Cool",2+2*b,["-1<b","b< -(1/2:ℚ)"])]
+    for k in "QCMN":
+        f=Row(k)
+        es=[]
+        if k in 'CN':
+            es.append(case(f,'Nondecay',[2,0,0,0,1],3 if k=='C' else 4,[],(0,Y,Y,T)))
+        for tag,d,cond in bands:
+            j=-sy.Rational(1,2) if tag=='Half' else b
+            wt=[2,j,j,j,d]
+            amp=(X,Y,X+Y,T)
+            if k=='M':
+                es.append(case(f,tag+'Top',wt,2,cond,amp))
+            modes=['Regular','Zero']
+            if k=='C' and tag=='Cool':modes=['Common']
+            for mode in modes:
+                if mode=='Zero' and k in 'MN':continue
+                if mode=='Zero' and k=='C' and tag=='Cool':continue
+                if k=='N' and tag=='Cool':continue
+                ex={'Q':2+2*j,'C':2 if tag=='Cool' else 3+2*j,'M':2+2*j,'N':4+3*j}[k]
+                ext={}
+                if k in 'MN':ext=dict(extra='(h4 : z.c.higher 4 0 = 0)',
+                    drop=dropped(f,ex,{'H40':0},'h4,map_zero'))
+                for idx,(wei,f1) in enumerate(f.gs):
+                    if idx in ext.get("drop",{}):continue
+                    if any(sy.expand(dot(wei,wt)-ex).subs(b,b0)>0 for b0 in {
+                        "Warm":[-sy.Rational(1,2),0],"Cool":[-1,-sy.Rational(1,2)],"Half":[0]}[tag]):
+                        print("HIGH",k,tag,mode,wei,f1)
+                a0=(0,Y,Y,T) if mode=='Zero' else ((j*Y,Y,(j+1)*Y,T if tag=='Warm' else 0) if mode=='Regular' else amp)
+                es.append(case(f,tag+mode,wt,ex,cond,a0,**ext))
+        emit('Cool'+k,'Layers'+k,'At most linear spin with bounded tilt and speed.', ''.join(es))
+if 'lowspin' in sys.argv:lowspin()
+
+
+def excess():
+    q=Row('Q')
+    rows['R']=rows['C']-3*g['t0']*rows['Q']/2
+    h=Row('R')
+    # Use the same summation as an ordinary row but take its equation as
+    # a combination of C and Q. Simplify the combination before grouping.
+    expr="(z.C - 3*z.T*z.Q/2)"
+    s0=h.equate().replace('z.R',expr).replace(',\n      ,Function',',\n      '+unroll('C')+','+unroll('Q')+',Function')
+    assert 'Jet.C' in s0
+    emit('LayersR','Rows','The combination C minus three halves TQ.',h.pieces()+s0)
+    E=[]
+    for n,x in [('Match',b*Y),('Zero',0)]:
+        E.append(case(q,'LargeSpin'+n,[2,b,b,b,c],2*b+2*c,
+             ['-(1/2:ℚ) < b','b ≤ 0','1 < c','c < 2*b+2'],(x,Y,x+Y,T)))
+    for n,w,t,cond in [('Before',6-3*c,c,['1 < c','c < 8/7']),('After',4*c-2,c,['8/7 < c','c < 6/5']),
+                 ('Tie',sy.Rational(18,7),sy.Rational(8,7),[])]:
+        E.append(case(h,'LargeSpin'+n,[2,3*t-4,2-2*t,2-2*t,t],w,cond,(X,Y,Y,T)).replace('z.R',expr))
+    emit('Excess','LayersQ LayersR','Both sides of the exceptional spin exponent 8/7.', ''.join(E))
+
+if 'excess' in sys.argv:excess()
 
