@@ -51,8 +51,6 @@ X206 reserved for [fixed modes of 34](../../swarm/X206/BRIEF.md), Astra xhigh, a
 
 X207 reserved for [high modes of 34](../../swarm/X207/BRIEF.md), Astra xhigh, after X206.
 
-X208 reserved for [the two conics of 22](../../swarm/X208/BRIEF.md), Astra xhigh.
-
 Next free IDs: M262 (Claude, on hold), X209 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
@@ -165,3 +163,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X200 | places of moving algebraic pressure data | worktree, Astra xhigh, 14-15, 4 GB | 2026-12-14 21:42, 5 h | RUNNING. [Brief](../../swarm/X200/BRIEF.md). Prove 21 using the pressure pole analysis and separate reusable valuation results. |
 | X202 | physical rows of the rank one disk | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-14 22:05, 5 h | RUNNING. [Brief](../../swarm/X202/BRIEF.md). Derive the remaining row equations after reconstruction in 12. |
 | X204 | the transverse kernel invariants | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-14 22:08, 5 h | RUNNING. [Brief](../../swarm/X204/BRIEF.md). Prove both invariant laws for 13 in the transverse case. |
+| X208 | the two moving conics at P5 | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-14 22:11, 5 h | RUNNING. [Brief](../../swarm/X208/BRIEF.md). Prove 22 across the whole arclength interval. |
