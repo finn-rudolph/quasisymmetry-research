@@ -14,27 +14,27 @@ import QS.Proofs.CoreBinormalPropagate
 import QS.Proofs.CoreVariationLaplace
 import QS.Proofs.CoreVariationRows
 
-/-! Companion 38: rotation with a rank-one Hessian and binormal kernel (lanes M256 and X193).
+/-! Companion 38. Rotation with a rank-one Hessian and binormal kernel
+(lanes M256 and X193).
 
-X154/rank_one, following its order:
+The setting comes from M247. Flatness and the core frame give (13) of
+X154/rank_one. The proof of the two local bounds (14) is assembled as
+`jet_estimate`. Here we use its scalar bound and transverse row separately
+so that moving directions can be differentiated.
 
-* the variation setting near the core: `QS.CoreVariation.exists_setting_near_core` (M247);
-* `U` and `V` flat on the core: `CoreBinormal.flat_variations` (proved);
-* the core algebra (13): `CoreBinormal.isKernelFrame` (proved);
-* the uniform estimate (14): `CoreBinormal.jet_estimate`;
-* oscillation on sublevels: `CoreBinormal.small_oscillation`;
-* lower jets small on the sublevels: `CoreBinormal.small_lower_jets` (proved);
-* the limiting form (15): `CoreBinormal.limiting_form`;
-* propagation and the mean (16)–(17), `e, f = o(1)`: `CoreBinormal.top_coefficients_small`
-  (open);
-* the fifth jet is `o(1)`: `CoreBinormal.smallTopJet_of_limitingForm` (proved);
-* the contradiction with the normalization, `U = V = 0` near the core:
-  `CoreBinormal.eq_zero_near_core_of_smallTopJet` (proved);
-* from `U = 0` to `K = R`: `CoreBinormal.matchesRotationNearCore_of_varU` (proved).
+* `small_oscillation` uses two compact maxima and the signed primitive from 06.
+  It gives the decay of lower jets against any fifth-jet bound on a sublevel.
+* `limiting_form` proves (15). The normalized derivatives of both variations
+  take values on the axis line and only the normal slots survive. The
+  direction of the second variation follows by interpolation along B.
+* `top_coefficients_small` proves the decay required from (16) and (17).
+  A skew correction cancels the pressure. A comparison brings us to DH = 0,
+  where we use Rolle on the differentiated height of the periodic action.
+* `eq_zero_near_core_of_smallTopJet` and `matchesRotationNearCore_of_varU`
+  turn these bounds into the equality of the generator and the rotation.
 
-Normalization: instead of dividing by `C_ε = sup_{E_ε} |j⁵(U, V)|`, every `o(1)` statement is
-"`≤ η M` for every bound `M` of `j⁵(U, V)` on the sublevel `E_t = inside U Γ s t`, once `t` is
-small". -/
+All uniform estimates apply to every bound M of j⁵(U,V) on the sublevel,
+including M = 0. -/
 
 open QS.CoreVariation QS.CoreBinormal
 
@@ -55,7 +55,6 @@ public theorem QS.BinormalKernelRotation.proof : QS.BinormalKernelRotation := by
       (Filter.eventually_of_mem (hUo.mem_nhds hxU) hC.extended.primitive.gradient_eq)
       (hker x hx).1 (hker x hx).2
   have hc : 0 < F₀ / A₀ := div_pos hC.axial.positive hC.pairing_pos
-  obtain ⟨W₁, hW₁, hΓW₁, hW₁W₀, hest⟩ := jet_estimate hS hΓ hΓW₀ hc hframe
   have hflat : ∀ x ∈ Γ, ∀ n : ℕ, iteratedFDeriv ℝ n (varU B K o e) x = 0 ∧
       iteratedFDeriv ℝ n (varV B o e) x = 0 := fun x hx n =>
     flat_variations hS hM hx (hΓW₀ hx) n
@@ -68,8 +67,7 @@ public theorem QS.BinormalKernelRotation.proof : QS.BinormalKernelRotation := by
   have H : Regime U Γ s I W₀ B K p Ψ o e r (F₀ / A₀) :=
     ⟨T, tangent_levels T hF hC (fun x hx => (hker x hx).1), hS, hΓW₀, hΓ, hc, hframe⟩
   have hform := limiting_form H
-  have hcoef := top_coefficients_small hF hC hΓ hM hker hS hΓW₀ hW₀U hflat hframe hW₁ hΓW₁
-    hW₁W₀ hest hlower hform
+  have hcoef := top_coefficients_small H hF hC hW₀U (fun x hx => (hker x hx).1)
   have htop := smallTopJet_of_limitingForm (norm_binormalField_le B p) (norm_normalField_le B p)
     hlower hform hcoef
   obtain ⟨V, hV, hΓV, -, hU0⟩ := eq_zero_near_core_of_smallTopJet hS.isOpen hΓW₀
