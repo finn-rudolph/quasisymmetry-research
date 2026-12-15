@@ -409,6 +409,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - X187 proved both Frenet identities and 32 at 21a6458. Integrate after
   X191, replay ResonantAzimuthal. No new open lemma, no GAP.
 
+- X190 started 2026-12-14 20:38 EST. Astra xhigh, 4-5, 4 GB, 5 h, worktree. fourth degree identities in the mixed case. Connect two proved identities in 14 and 15 and finish degree four.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
