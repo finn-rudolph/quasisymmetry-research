@@ -80,16 +80,16 @@ def edgeRow (j : ℕ) (D W V C : Formula) :=
   mul scale (add (add (mul W w) (mul V D)) C)
 
 def plusQ := edgeRow 1 shiftedA (quad 4 (-24) 40) (c (-2)) (lin (-1) (-3))
-def plusC := edgeRow 2 shiftedA (deg4 (-4) 0 56 (-192) (-96))
+def plusC := edgeRow 2 shiftedA (add (mul (c (-4)) (power (x 4) 4)) (quad 56 (-192) (-96)))
   (quad 2 24 24) (cub 1 9 48 60)
-def plusH := edgeRow 3 shiftedA (deg5 (-4) 0 72 (-144) (-896) (-384))
+def plusH := edgeRow 3 shiftedA (add (mul (c (-4)) (power (x 4) 5)) (cub 72 (-144) (-896) (-384)))
   (cub 2 36 160 96) (deg4 1 9 86 384 240)
 
 def minusQ := edgeRow 1 stepA (quad 4 (-28) 24)
   (add (x 5) (c (-2))) (add (mul (c 2) (x 5)) (lin 1 (-9)))
-def minusC := edgeRow 2 stepA (deg4 (-4) 28 192 0 288)
-  (quad 2 (-16) (-24)) (cub (-1) 9 (-2) 0)
-def minusH := edgeRow 3 stepA (deg5 (-4) 28 424 1328 1248 0)
+def minusC := edgeRow 2 stepA (add (mul (quad (-4) 28 192) (power (x 4) 2)) (c 288))
+  (quad 2 (-16) (-24)) (mul (quad (-1) 9 (-2)) (x 4))
+def minusH := edgeRow 3 stepA (mul (deg4 (-4) 28 424 1328 1248) (x 4))
   (cub 2 (-4) (-80) (-128)) (deg4 (-1) 9 80 60 (-112))
 
 noncomputable def poly (e : ℤ) (P : CPoly) :=

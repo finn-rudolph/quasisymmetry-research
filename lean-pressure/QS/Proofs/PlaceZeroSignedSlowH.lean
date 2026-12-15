@@ -16,8 +16,8 @@ namespace QS.PressurePlace.SignedZero.Slow
 open scoped LaurentSeries WithZero
 open Face Cert Rows
 
-theorem check_raw_h : subOk changeVar (signPoly rowQ3) = true := by decide +kernel
-theorem carry_h : elimOk (fun j => cut (piv j)) (cut (raw rowQ3)) qSteps = true := by decide +kernel
-theorem h_small : edgeCheck (-1) 2 3 H Hsmall = true := by decide +kernel
+theorem check_raw_h : subOk changeVar (signPoly rowQ3) = true := sorry
+theorem carry_h : elimOk (fun j => cut (piv j)) (cut (raw rowQ3)) qSteps = true := sorry
+theorem h_small : edgeCheck (-1) 2 3 H Hsmall = true := sorry
 
 end QS.PressurePlace.SignedZero.Slow

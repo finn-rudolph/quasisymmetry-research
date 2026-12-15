@@ -62,7 +62,7 @@ theorem positive_end
   have E := four_test plus_q hn hj chart c.interval hq
   have F' := four_test plus_c hn hj chart c.interval hc
   have G := four_test plus_h hn hj chart c.interval hh
-  norm_num [deg5, deg4, cub, quad, lin, val, args] at E F' G
+  norm_num [deg5, deg4, cub, quad, lin, val_power, val, args] at E F' G
   apply plus_impossible c.bounds.1 c.bounds.2 (-2 * J * u 2 * Z)
     (shiftedA.val (args u 1 J a T Z))
   · linear_combination E
@@ -83,7 +83,7 @@ theorem negative_end
   have E := four_test minus_q hn hj chart c.interval hq
   have F' := four_test minus_c hn hj chart c.interval hc
   have G := four_test minus_h hn hj chart c.interval hh
-  norm_num [deg5, deg4, cub, quad, lin, val, args, stepA] at E F' G
+  norm_num [deg5, deg4, cub, quad, lin, val_power, val, args, stepA] at E F' G
   have h1 := minus_exception c.bounds.1 c.bounds.2 (-2 * J * u 2 * Z) (strength u) T hT
     (by unfold strength; linear_combination E)
     (by unfold strength; linear_combination F')
