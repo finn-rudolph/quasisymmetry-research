@@ -284,10 +284,11 @@ points. In the smaller-p case choose W among X,T,α,β. The
 isolated point, tilt and vertical directions, or the conic at u=0
 are the remaining possibilities. A point with only Dβ in the
 leading form is ruled out by the quartic. This classification is
-now proved as Path.projective given Path.compact and
-Fast.Projective.curves. The first handles the actual weighted chart
-including the bound on Dβ. The second is the homogeneous degree
-bound of X153 and uses no information about the disk. The motion
+proved as Path.projective given Path.polar_rows and
+Fast.Projective.curves. The first supplies two identities on the
+disk for the weighted chart, described below. The second is the
+homogeneous degree bound of X153 and uses no information about
+the disk. The motion
 there is a formal series in one time variable over an arbitrary
 characteristic-zero field containing the reals. The given initial
 point is the constant term. All comparisons on the resulting list
@@ -405,3 +406,69 @@ This bypasses the local branch and implicit function steps at
 K=0 in X153. It is specific to the angular points where 1+t²
 is nonzero. None of these calculations presupposes the final
 one-variable algebraicity.
+
+
+## The compact chart and the polar row calculation
+
+Write a=DG/(2G), b=(p DT−T Dp)/G and s=Db, all unscaled in this
+section. Give X,p,T,a,b weight one and s weight two. The coefficient
+ring contains K,r=1/K,1/G and all real parameters. Term n is the
+space of polynomials of weight at most n. Lower n consists of a
+Term n plus 1/G times a Term (n+1). It is negligible at weight
+n+1. At the chosen generic pole of G this remains true when p² and
+T² cancel to high order. Set
+
+    A=(Xp+Xa+4pa−4a²)/2,    B=rate(X,p,T,a,b,s)/2,
+    L=Da−A,    E=Ds−B,    H=D²a−D₀A.
+
+Here D₀ is the principal field, applied to the unscaled variables.
+The Q row after dividing by 4G gives 2L in Lower 1.
+The remaining conditions are 2E in Lower 2 and the doubled
+quartic in Lower 3. All three are conditions on the original
+differential field, independent of any valuation.
+
+For the two remaining conditions see [polar_rows.py](polar_rows.py)
+and its [output](polar_rows.txt). This is a separate exact calculation
+in the X204 corrected convention. The transfer to Lean is still
+required. Give Dⁱp and DⁱT weight i+1. For C use d=3 and for M
+use d=4. Divide each row by G. Everything of ordinary weight at most d
+is automatically negligible at weight d, since the terms in this
+range need only derivatives up to the second. Use the exact rates
+
+    Dp=ap−bT,   DT=bp+aT,
+    D²p=cp−fT,  D²T=fp+cT,   c=Da+a²−b²,  f=s+2ab.
+
+Da is a Term 2 from Q. For the parts at d+1 and d+2, use also
+the rates at third order. The two multipliers then are
+
+    D²a+3a Da−3bs+a³−3ab²,    Ds+3as+3b Da+3a²b−b³.
+
+After substitution both parts are divisible by G as an ordinary
+polynomial identity. At d+1 the quotients have weight at most d−1
+and are independent of D²a and Ds. At d+2 they are
+
+    C₅/G = −E+(4T−2b)L,
+    M₆/G = r (quartic/2+4aH+4bE+4L²+L P),
+    P = −15X²+10Xa+4Xp/3+4a²−40ap+4b²+32bT+20p²+124T².
+
+This proves the assertion on E first. Then D respects the weight
+filtration on the entire coefficient algebra. In particular DL and
+H=DL+DA−D₀A are in Lower 2. Thus all the remainders in the M formula
+are in Lower 3. Multiplication by K finishes. There is no need to
+differentiate any leading equality at a place.
+
+With these three inputs the weighted chart can be formed.
+Choose a largest weight-one component W, preferring p in a tie.
+If s were larger than W², compare at half its order instead.
+All other components would be strictly smaller, leaving just 8s²
+in the quartic. In the resulting chart the formal series for a
+Term n element f has coefficient
+
+    [tⁱ] = residue(Dⁱf/W^(n+i)) / i!
+
+and zero series for a Lower (n−1) element. This is compatible with
+addition in equal weights, multiplication with weights added, and
+differentiation with weight increased by one. The last property uses
+the ordinary derivative of the series. W is held fixed throughout.
+Thus the principal field and its quartic hold as series, and the
+jet hypotheses of AlgFamilies hold at every order.

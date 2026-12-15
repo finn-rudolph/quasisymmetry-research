@@ -1,4 +1,4 @@
-STATUS 11:19 | now: full incremental pressure check | since last: closed stationary conic, bounded exchange and stationary projective classification | next: evaluate remaining geometric obligations, record check and handoff
+STATUS 11:41 | now: final incremental pressure check | since last: first full check passed, compact chart reduced to two polynomial identities | next: verify new module integration and report
 
 Use the X226 pressure worktree and the wrapper from BRIEF. No mathematical GAP found.
 The first Lean invocation is waiting for a pressure slot (build.log in lean-pressure/scratch).
@@ -159,3 +159,14 @@ passed, with commands and hashes in checks.txt. The full check command
 is running or queued, with output in lean-pressure/scratch/final-check.log.
 
     SW_MEM_GB=5 SW_TIMEOUT=3600 swarm/sw lean-pressure X226 check.sh
+
+11:41 No GAP. Read INBOX through 08:44. Full pressure check passed
+on 8fc78a5. Then a standalone test of the new compact-chart proof
+passed, and I integrated that proof as e9335b1. Full check running
+again on that revision, using the preceding command. See ROUTE.md,
+last section, and polar_rows.txt for the exact corrections. The script
+there needs the same PYTHONPATH as head.py. Its check passed. Of the
+six obligations, Path.compact has now been replaced by Path.polar_rows,
+which should be proved from Correct alone. The other five are unchanged.
+The sandbox makes the index read-only in sw sync. Commit explicitly
+with the approved git commands before invoking sync and verify clean.
