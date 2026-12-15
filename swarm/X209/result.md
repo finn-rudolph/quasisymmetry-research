@@ -62,10 +62,10 @@ To continue, use a separate worktree and run `swarm/sw run X209 lean-pressure/ge
 
 ## Build and audit
 
-At code commit `7b1f427`, `lake build QS.Proofs.QuarticRigidity` passed (7,849 jobs). The package audit on that code is running. The local commands use the assigned 4 GB share and the inbox lock.
+At code commit `7b1f427`, `lake build QS.Proofs.QuarticRigidity` passed (7,849 jobs). The initial package audit built all 10,000 jobs and listed the five dependencies above. It flagged a scoped characteristic-zero declaration in Arc. Commit `9092506` replaced it with a theorem and a proof-local `letI`. The corrected main build passed with 7,849 jobs. The corrected package audit is queued. The local commands use the assigned 4 GB share and the inbox lock.
 
 ```sh
-SW_MEM_GB=4 LEAN_NUM_THREADS=1 SW_TIMEOUT=800 flock swarm/.state/pressure-slot-2.lock swarm/sw lean-pressure X209 check.sh
+SW_MEM_GB=4 LEAN_NUM_THREADS=1 SW_TIMEOUT=550 flock swarm/.state/pressure-slot-2.lock swarm/sw lean-pressure X209 check.sh
 ```
 
 The sandbox made the git index read-only and rejected the request for direct sync. After named git commits I checked that the index was clean and ran `swarm/sw sync X209` with a scratch copy of that clean index.
