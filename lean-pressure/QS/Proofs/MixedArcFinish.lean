@@ -1,6 +1,7 @@
 module
 
 public import QS.Proofs.MixedArcHigh
+public import QS.Proofs.MixedArcMassEnd
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
@@ -34,18 +35,31 @@ theorem System.algebraic_m (s : System D I c w iw m f x y) :
   obtain ⟨v,L,N,d,_,h⟩ := high_projection s hm
   exact high_projection_false h
 
-/-- X157/lsurface. The field is stable under D and algebraic over the
-independent pair. This chart needs no projection or curve argument. -/
+variable {F : IntermediateField ℝ K}
+
+/-- At w = 0, x has a simple pole and m + i/w, T, DS are regular. -/
+theorem simple_fiber_false {i T J g k : K}
+    (hfg : ∃ S : Set K, S.Finite ∧ F = IntermediateField.adjoin ℝ S)
+    (sf : SimpleFiber v I c w iw m f x y F i T J G g k) : False := sorry
+
+/-- At w = 0, wm has a pole dominating x. -/
+theorem mass_fiber_false {d : ℚ}
+    (hfg : ∃ S : Set K, S.Finite ∧ F = IntermediateField.adjoin ℝ S)
+    (hf : MassFiber v I c w iw m f x y F d) (hd : d ≤ -2) : False := sorry
+
+/-- Choose a place over generic G with w of order one. -/
 theorem surface_false (s : System D I c w iw m f x y)
-    (hw : Transcendental (IntermediateField.adjoin ℝ ({I} : Set K)) w)
-    (hg : Transcendental (coeff I w) (x^2+y^2))
-    {F : IntermediateField ℝ K} (hfg : ∃ S : Set K, S.Finite ∧ F = IntermediateField.adjoin ℝ S)
+    (hfg : ∃ S : Set K, S.Finite ∧ F = IntermediateField.adjoin ℝ S)
     (h : ClosedArc D I w m f x y F) (ha : ∀ a ∈ F, IsAlgebraic (base I w (x^2+y^2)) a) :
-    False := sorry
+    False := by
+  obtain ⟨v,_,hq⟩ := at_zero s h ha
+  rcases hq.cases with ⟨i,T,J,G,g,k,sf⟩|⟨d,hf⟩
+  · exact simple_fiber_false hfg sf
+  · exact mass_fiber_false hfg hf hf.high
 
 theorem exclude (s : System D I c w iw m f x y) : False := by
   obtain ⟨F,hfg,hi,hw,hm,hx,hy,hf,hcl,ha⟩ := s.surface_field s.algebraic_m
-  exact surface_false s s.trans_w s.norm_trans hfg ⟨hi,hw,hm,hf,hx,hy,hcl⟩ ha
+  exact surface_false s hfg ⟨hi,hw,hm,hf,hx,hy,hcl⟩ ha
 
 theorem formal : FormalMovingArc := by
   apply formal_of_field
