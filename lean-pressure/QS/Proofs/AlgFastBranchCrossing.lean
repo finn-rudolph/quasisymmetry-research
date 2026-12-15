@@ -99,18 +99,20 @@ theorem transverse_fibre (hx : χ X = 0) (hd : χ (D X) ≠ 0)
     (mul_le_mul_right (show (I^k ⊓ Ideal.span {z} : Ideal A) ≤ Ideal.span {z} from inf_le_right) _) hi
   obtain ⟨y,hy,hyz⟩ := Ideal.mem_mul_span_singleton.mp hm
   have hr' : r ∈ I := mul_right_cancel₀ hne hyz ▸ hy
-  exact hr ((show I ≤ RingHom.ker χ from Ideal.span_singleton_le_iff_mem.mpr hx) hr')
+  exact hr ((show I ≤ RingHom.ker χ from (Ideal.span_singleton_le_iff_mem _).mpr hx) hr')
 
 /-- A finite test for an impossible point. The ideal J contains z
 and may include any other normal coordinates. -/
 theorem transverse_normal (hx : χ X = 0) (hd : χ (D X) ≠ 0)
     (hz : D z = b*z) (hne : z ≠ 0) {J : Ideal A} (hj : z ∈ J) {n : ℕ}
-    (h : J^n ≤ Ideal.span {X} ⊔ RingHom.ker χ * J^n) : False := by
+    {m : Ideal A} (hm : ∀ z ∈ m, χ z = 0)
+    (h : J^n ≤ Ideal.span {X} ⊔ m * J^n) : False := by
   obtain ⟨a,ha,h'⟩ := Submodule.exists_sub_one_mem_and_smul_le_of_fg_of_le_sup
-    (I := RingHom.ker χ) (N := Ideal.span {X}) (IsNoetherian.noetherian (J^n)) le_rfl h
+    (I := m) (N := Ideal.span {X}) (IsNoetherian.noetherian (J^n)) le_rfl h
   have ha' : χ a ≠ 0 := by
-    rw [RingHom.mem_ker,map_sub,map_one,sub_eq_zero] at ha
-    rw [ha]
+    have he := hm _ ha
+    rw [map_sub,map_one,sub_eq_zero] at he
+    rw [he]
     exact one_ne_zero
   have hpow : D (z^n) = ((n:A)*b)*(z^n) := by
     clear h h'

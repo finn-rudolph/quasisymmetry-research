@@ -189,7 +189,7 @@ theorem specialize (e : u.TiltCurve P) (g : Section f.δ P)
       have eq := congrArg (fun q : ℂ[X] => q.coeff 2) hp
       norm_num [p,Polynomial.coeff_C_mul,Polynomial.coeff_X_pow,Polynomial.coeff_X,
         Polynomial.coeff_C] at eq
-    · simp only [p,map_sub,map_mul,map_pow,map_add,map_one,map_ofNat,Polynomial.aeval_X,
+    · simp only [p,map_sub,map_mul,map_pow,map_add,map_ofNat,Polynomial.aeval_X,
         Polynomial.aeval_C]
       linear_combination -(4+v.σ u.x₀)*hc-(v.σ u.x₀-1)^2*h₁
   obtain ⟨χ,hx',hχ⟩ := specializeAt v.σ _ hz (by
@@ -237,30 +237,49 @@ theorem square (u : Signed w) (χ : u.horizon →ₐ[ℂ] ℂ) (hl : χ u.ℓ = 
   have ht : 1-u.t₀^2 ∈ normals u := by
     rw [show 1-u.t₀^2 = (-(1+u.t₀))*(u.t₀-1) by ring]
     exact (normals u).mul_mem_left _ (Ideal.subset_span (by simp))
-  rw [Ideal.span_singleton_mul_span_singleton,Ideal.span_singleton_le_iff_mem,← sq,u.norm₀]
+  rw [Ideal.span_singleton_mul_span_singleton,Ideal.span_singleton_le_iff_mem,← pow_two u.c₀,u.norm₀]
   exact Ideal.mul_mem_mul (show u.ℓ ∈ RingHom.ker χ from hl)
     (Ideal.mul_mem_mul (show u.y₀ ∈ normals u from Ideal.subset_span (by simp)) ht)
 
+theorem cube (f : u.Regular) (χ : u.horizon →ₐ[ℂ] ℂ)
+    (hx : χ u.x₀ = 1) (ht : χ u.t₀ = 1) (ha : χ u.a₀ = -1/5)
+    (hb : χ u.b₀ = 9/5) (hs : χ u.s₀ = -102/25)
+    (hy : χ u.y₀ = 0) (hc : χ u.c₀ = 0) (hl : χ u.ℓ = 0) :
+    normals u ^ 3 ≤ Ideal.span {u.x₀-1} ⊔ RingHom.ker χ * normals u ^ 3 := by
+  obtain ⟨lin,quad⟩ := quadratic f χ hx ht ha hb hs hy hc hl
+  have hc' : Ideal.span {u.c₀} ≤ normals u := by
+    rw [Ideal.span_singleton_le_iff_mem]
+    exact Ideal.subset_span (by simp)
+  have hy' : Ideal.span {u.y₀} ≤ normals u := by
+    rw [Ideal.span_singleton_le_iff_mem]
+    exact Ideal.subset_span (by simp)
+  exact cubic_normal (A := u.horizon) hc' hy' lin (square u χ hl) quad
+
+theorem speed (f : u.Regular) (χ : u.horizon →ₐ[ℂ] ℂ)
+    (hx : χ u.x₀ = 1) (ht : χ u.t₀ = 1) (ha : χ u.a₀ = -1/5)
+    (hb : χ u.b₀ = 9/5) (hc : χ u.c₀ = 0) (hl : χ u.ℓ = 0) :
+    χ (f.δ (u.x₀-1)) ≠ 0 := by
+  rw [sub_diff,f.δ.map_one_eq_zero,show f.δ u.x₀ - 0 = f.δ u.x₀ by ring,f.dx]
+  simp only [xRate,rate₀,sub_image,map_add,map_mul,map_pow,hx,ht,ha,hb,hc,hl,zero_mul,
+    zero_pow (by decide : 2 ≠ 0),mul_zero,add_zero,sub_zero]
+  norm_num
+
+-- The chart derivative and ideal powers enter the general fibre lemma together.
+set_option maxHeartbeats 500000 in
 theorem obstruct (f : u.Regular) (χ : u.horizon →ₐ[ℂ] ℂ)
     (hx : χ u.x₀ = 1) (ht : χ u.t₀ = 1) (ha : χ u.a₀ = -1/5)
     (hb : χ u.b₀ = 9/5) (hs : χ u.s₀ = -102/25)
     (hy : χ u.y₀ = 0) (hc : χ u.c₀ = 0) (hl : χ u.ℓ = 0) : False := by
   let _ := u.finite
   let _ := Algebra.FiniteType.isNoetherianRing ℂ u.horizon
-  obtain ⟨lin,quad⟩ := quadratic f χ hx ht ha hb hs hy hc hl
-  have hn := cubic_normal
-    (show Ideal.span {u.c₀} ≤ normals u from Ideal.span_singleton_le_iff_mem.mpr
-      (Ideal.subset_span (by simp)))
-    (show Ideal.span {u.y₀} ≤ normals u from Ideal.span_singleton_le_iff_mem.mpr
-      (Ideal.subset_span (by simp))) lin (square u χ hl) quad
-  have hd : χ (f.δ (u.x₀-1)) ≠ 0 := by
-    rw [sub_diff,f.δ.map_one_eq_zero,sub_zero,f.dx]
-    simp only [xRate,rate₀,sub_image,map_add,map_mul,map_pow,hx,ht,ha,hb,hc,hl]
-    norm_num
+  let m := RingHom.ker χ
+  have hn := cube f χ hx ht ha hb hs hy hc hl
+  have hd := speed f χ hx ht ha hb hc hl
+  have hx' : χ (u.x₀-1) = 0 := by rw [sub_image,map_one,hx,sub_self]
   have hne : u.c₀ ≠ 0 := fun he => inv_ne_zero u.hp (congrArg Subtype.val he)
-  exact transverse_normal (A := u.horizon) (X := u.x₀-1) (J := normals u) (n := 3) f.δ χ
-    (by rw [sub_image,map_one,hx,sub_self]) hd f.dc hne
-    (show u.c₀ ∈ normals u from Ideal.subset_span (by simp)) hn
+  have hc' : u.c₀ ∈ normals u := Ideal.subset_span (by simp)
+  have hm (z : u.horizon) (hz : z ∈ m) : χ z = 0 := hz
+  exact transverse_normal (A := u.horizon) f.δ χ hx' hd f.dc hne hc' hm hn
 
 theorem exclude (t : u.TiltCurve P) (g : Section f.δ P)
     (hx : ∀ z, u.x₀-algebraMap ℂ _ z ∉ P) : False := by

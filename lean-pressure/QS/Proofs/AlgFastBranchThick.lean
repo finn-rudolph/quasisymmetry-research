@@ -138,8 +138,15 @@ theorem close (e : u.ExtraCurve P) (g : Section f.δ P)
   let _ := u.finite
   let _ := Algebra.FiniteType.isNoetherianRing ℂ u.horizon
   have hc : u.c₀ ≠ 0 := fun hz => inv_ne_zero u.hp (congrArg Subtype.val hz)
-  apply normal_test (A := u.horizon) (P := P) (m := RingHom.ker χ) (t := u.t₀) (c := u.c₀)
-    g.prime (RingHom.ker_isPrime χ).ne_top hp ht hne g.c hc
+  let m := RingHom.ker χ
+  have hm : m ≠ ⊤ := by
+    intro e
+    have hh : (1 : u.horizon) ∈ m := by rw [e]; trivial
+    have h₁ : χ 1 = 0 := hh
+    rw [map_one] at h₁
+    exact one_ne_zero h₁
+  apply normal_test (A := u.horizon) (P := P) (m := m) (t := u.t₀) (c := u.c₀)
+    g.prime hm hp ht hne g.c hc
   let I := Ideal.span {u.t₀} ⊔ (RingHom.ker χ)^2
   intro z hz
   apply by_quotient (A := u.horizon)

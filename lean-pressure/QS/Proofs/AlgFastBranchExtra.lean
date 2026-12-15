@@ -65,7 +65,12 @@ set_option maxHeartbeats 900000 in
 theorem ExtraCurve.exclude (e : u.ExtraCurve P) (g : Section f.δ P)
     (ht : ∀ z, u.t₀-algebraMap ℂ _ z ∉ P) : False := by
   obtain ⟨χ,ht',hp⟩ := e.specialize g ht
-  apply Normal.close e g ht' hp (by simpa only [map_zero,sub_zero] using ht 0)
+  have ht₀ : u.t₀ ∉ P := by
+    intro hh
+    apply ht 0
+    rw [map_zero,show u.t₀-0 = u.t₀ by ring]
+    exact hh
+  apply Normal.close e g ht' hp ht₀
   intro R _ _ π hi hπ
   obtain ⟨B,hB,hA,q,δ,φ,diff,van,he⟩ := differential_quotient (A := u.horizon)
     f.δ (thick u P) (Normal.stable g) π hi
