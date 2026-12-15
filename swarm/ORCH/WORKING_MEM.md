@@ -420,6 +420,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - X192 37 proved at 02e93df. M255's report superseded. No new open
   lemma, no GAP. See continuation.md for the direct estimate.
+  X187, X194 and X192 combined at f6f0162, checking in job 33121699.
+  Merge with M255, M257, X194, X187. Replay 32, 36 and 37 together.
 
 ## Round 23
 

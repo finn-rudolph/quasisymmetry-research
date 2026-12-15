@@ -188,3 +188,4 @@ report).
 | 12-14 20:54 | ORCH/replayX191 | REQ | - | Six-kernel replay of RadialTransport at d81810b with build 33120000. |
 | 12-14 20:54 | ORCH/replayX191 | SUB | 33121522 | d81810b, four cores and 32 GiB on mit_preemptable, 2 h. |
 | 12-14 20:58 | ORCH/checkX192 | REQ | - | Check X187, X194 and X192 together for 32, 36 and 37 at f6f0162. |
+| 12-14 20:58 | ORCH/checkX192 | SUB | 33121699 | f6f0162, eight cores and 32 GiB on mit_preemptable, 1 h. |
