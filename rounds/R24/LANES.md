@@ -1,4 +1,4 @@
-Last updated 2026-12-15 11:24 by the orchestrator
+Last updated 2026-12-15 12:19 by the orchestrator
 
 # Round 24: lanes
 
@@ -16,6 +16,15 @@ Astra persistent completed the [survey](related_problems/README.md) on 14 Dec, 1
 
 Lane candidates: proposals from referees, lanes or other agents, each removed when launched or dropped; kept clean
 (`rules/ORCH.md`, A lane's life). Source in brackets.
+
+### Lean proof organization
+
+- After the proof is complete, move large generated tables, expanded
+  arithmetic and self-contained generated checks to `lean-pressure/QS/Data/`.
+  Keep the mathematical steps and short applications in `QS/Proofs/`.
+  Update generators, imports and register together. Check reproducibility,
+  frozen interfaces and the final comparator on the reorganized version.
+  The user prioritizes separation over line counts. See X240 for timing.
 
 ### Proposals for analytic fields
 

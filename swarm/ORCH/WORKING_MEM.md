@@ -777,6 +777,14 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 ## Decisions of the user (standing)
 
+- User, 15 Dec 12:19. Separate large generated files from the conceptual
+  proofs. Prefer `lean-pressure/QS/Data/` for all bulky generated content.
+  No line-count target. For new work do this at the generator when practical.
+  After proof completion clean up the existing mixed files as a separate
+  task before final verification. Move closed tables and generated checks,
+  leave short applications in Proofs. Regenerate imports and register rows.
+  Data must have no unfinished dependencies. Keep all frozen hashes intact.
+
 - User, 15 Dec 08:18–08:44. Assume one full verification per reader,
   with cluster access. Do no memory engineering for workstation limits.
   Preserve a clear proof and simple reproducible builds. About 64 GB peak
