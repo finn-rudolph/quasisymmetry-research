@@ -1,11 +1,11 @@
-STATUS 18:53 | now: fixed-mode lemma (X155 §3) | since last: zero mode proved (exact identity + Grönwall orbit comparison + slab shrinking), check PASS at 00e5eef; 34 now depends only on zeroJoin_fixed_mode, zeroJoin_high_modes | next: fixed mode, then high modes / result.md by 22:30
+STATUS 19:07 | now: further general inputs of the open mode lemmas | since last: zero mode closed (00e5eef); proved inputs of §§3-4: interpolation (1) in one variable, return/period lemma, nonzero curvature point, node lemma; check PASS at 5ce448a; result.md drafted | next: refine result.md, final check by 22:30
 
 # M250 notes · 34 ZeroPairingJoin
 
 Run Lean with `../swarm/sw lean-pressure M250 ...` from `lean-pressure/` (the sandbox scope caps at 4 GB;
 env-var prefixes on the command line are refused by the permission layer). Deadline 22:58 EST.
 
-## State at 00e5eef
+## State at 5ce448a
 
 `QS.ZeroPairingJoin.proof` (in `QS/Proofs/ZeroPairingJoin.lean`) depends on exactly
 `QS.zeroJoin_fixed_mode`, `QS.zeroJoin_high_modes` (`QS/Proofs/ZeroJoinEstimates.lean`).
@@ -23,6 +23,12 @@ Everything else is proved:
 | `ZeroJoinCompare` | orbit comparison: Grönwall on a compact collar + mean value inequality |
 | `ZeroJoinMean` | exact zero-mean identity on the K-orbit; zero mode proved |
 | `ZeroJoinDifference` | forward-difference node lemma (X155 §4), not yet used by the chain |
+| `ZeroJoinInterpolate` | estimate (1) in one variable: `|g^(j)| ≤ K (1+C) F^(1-j/m)` (grid of mesh `F^(1/m)`), both ends |
+| `ZeroJoinReturn` | periodic linear ODE: `|e^Λ - 1| |y(0)| ≤ ϱ ε P`; pure phase form (§3 period conditions, X186 §4) |
+| `ZeroJoinCurve` | a closed regular C² plane curve has a point with `x'y'' - y'x'' ≠ 0` (§3 last step) |
+
+The last four are general and are inputs of the open lemmas; `check.sh` builds every file under `QS/`.
+`result.md` (draft, committed) has the full account; keep it in sync.
 | `ZeroJoinLocal` | global estimate on one slab from the three; K = R on an open W ⊇ S |
 | `ZeroPairingJoin` | collar interval E ⊆ D from W |
 
