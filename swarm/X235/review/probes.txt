@@ -1,0 +1,22 @@
+ordinary AX rows 72909 PROOF rows 88 sha256 aaf5e760b90cc03d596e8d57f7ab1fb7a7dadddc8ba335b77c7a08b614f6bef0
+Extra root-local walks on the retained graph
+QS.ParticularAlg.Disk.Ring (12160, 'dd40a11e6038b767aea9137ede2c08f0123f33362d6b9b0186883e4c801c157b') ['Classical.choice', 'Quot.sound', 'propext'] []
+QS.ParticularAlg.Disk.Ring.mk (12160, 'dd40a11e6038b767aea9137ede2c08f0123f33362d6b9b0186883e4c801c157b') ['Classical.choice', 'Quot.sound', 'propext'] []
+QS.Meridian.High.Frame.Weak (865, '13e9ca5a76419ddb714aba4ff76b0526507bf8d9cf5205d0456a4fb8fc5a099c') ['Quot.sound', 'propext'] []
+QS.Meridian.High.Frame.Weak.mk (865, '13e9ca5a76419ddb714aba4ff76b0526507bf8d9cf5205d0456a4fb8fc5a099c') ['Quot.sound', 'propext'] []
+QS.Meridian.High.Frame.Weak.b (866, 'f4b99d0b9ab04242dfb8657dd20cb9ca6121aa726dcdb19d28b94480062627e4') ['Quot.sound', 'propext'] []
+Nontrivial components reaching sorryAx 0
+Reached declarations depending on sorryAx 108
+Private declarations depending on sorryAx 0
+External declarations depending on sorryAx []
+Private example from PressureRigidity
+QS.PressureRigidity.proof -> QS.AngularRigidity.proof -> QS.CircleRotation.proof -> QS.NonzeroPairingJoin.proof -> QS.MagneticTimeAnalytic.proof -> _private.QS.Proofs.MagneticTimeAnalytic.0.QS.MagneticTime.analyticOnNhd_traj
+All occurrences, root DFS vs component checks 90
+QS.ZeroMoment.fderiv_field_tangent roots ['QS.AngularRigidity.proof', 'QS.ForceFreeProfile.proof', 'QS.PressureRigidity.proof', 'QS.ZeroHessianCircle.proof', 'QS.ZeroHessianMoments.proof']
+QS.PressurePlace.Face.amplitudes.eq_24 roots ['QS.ParticularConics.proof', 'QS.ParticularPlaces.proof', 'QS.QuarticRigidity.proof']
+['QS.Proofs.ZeroMomentReturn', 'QS.Lib.ParticularPlaceTripleChart'] all 88 AX and PROOF sets agree changed DFS digests vs union []
+['QS.Proofs.ZeroMomentReturn', 'QS.Lib.ParticularPlaceApply'] all 88 AX and PROOF sets agree changed DFS digests vs union []
+['QS.Proofs.ZeroMomentReturn', 'QS.Lib.ParticularPlaceChart'] all 88 AX and PROOF sets agree changed DFS digests vs union []
+['QS.Proofs.ZeroMomentTraceCore', 'QS.Lib.ParticularPlaceTripleChart'] all 88 AX and PROOF sets agree changed DFS digests vs union []
+['QS.Proofs.ZeroMomentTraceCore', 'QS.Lib.ParticularPlaceApply'] all 88 AX and PROOF sets agree changed DFS digests vs union []
+['QS.Proofs.ZeroMomentTraceCore', 'QS.Lib.ParticularPlaceChart'] all 88 AX and PROOF sets agree changed DFS digests vs union []

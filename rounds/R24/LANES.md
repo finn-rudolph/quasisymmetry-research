@@ -1,4 +1,4 @@
-Last updated 2026-12-15 08:32 by the orchestrator
+Last updated 2026-12-15 09:16 by the orchestrator
 
 # Round 24: lanes
 
@@ -53,11 +53,7 @@ X220 reserved for [Bounded tilt and spin corrections (21)](../../swarm/X220/BRIE
 
 X221 reserved for [Linear tilt at poles (21)](../../swarm/X221/BRIEF.md), Astra xhigh, after X200.
 
-X222 reserved for [Signed limits on the pressure conic (20)](../../swarm/X222/BRIEF.md), Astra xhigh, after X199.
-
 X224 reserved for [The two finite comparisons on the fast branch (20)](../../swarm/X224/BRIEF.md), Astra xhigh, after X223.
-
-X227 reserved for [End behavior for a moving transverse kernel (13)](../../swarm/X227/BRIEF.md), Astra xhigh, after X204.
 
 X228 reserved for [Two affine pole tests (21)](../../swarm/X228/BRIEF.md), Astra xhigh, after X200.
 
@@ -79,7 +75,19 @@ X239 reserved for [The moving projective directions from ten jets (27)](../../sw
 
 X240 reserved for [split and unsplit generated Lean checks](../../swarm/X240/BRIEF.md), Astra xhigh, when the cluster returns after maintenance.
 
-Next free IDs: M262 (Claude, on hold), X241 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X241 reserved for [Logarithmic balances at a curvature pole (25)](../../swarm/X241/BRIEF.md), Astra xhigh, after X211.
+
+X242 reserved for [Mixed ordinary pole comparisons (25)](../../swarm/X242/BRIEF.md), Astra xhigh, after X211.
+
+X243 reserved for [First branch and fractional lift on the clock curve (25)](../../swarm/X243/BRIEF.md), Astra xhigh, after X211.
+
+X244 reserved for [Order two and slow variations (25)](../../swarm/X244/BRIEF.md), Astra xhigh, after X211.
+
+X245 reserved for [The two final harmonic filters (25)](../../swarm/X245/BRIEF.md), Astra xhigh, after X211.
+
+X246 reserved for [Two rational-function obstructions on the clock curve (25)](../../swarm/X246/BRIEF.md), Astra xhigh, after X211.
+
+Next free IDs: M262 (Claude, on hold), X247 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -199,14 +207,16 @@ this table: the ID in the first column, the State in the last, starting with END
 | X206 | fixed nonzero modes at zero pairing | worktree, Astra xhigh, 14-15, 4 GB | 2026-12-15 02:35, 5 h | ENDED. [Fixed modes of 34 proved](../../swarm/X206/result.md). Astra 26,653,983 tokens. |
 | X216 | the critical mode estimate at a zero Hessian core | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-15 02:59, 5 h | ENDED. [Critical mode estimate proved](../../swarm/X216/result.md). Astra 114,162,425 tokens. |
 | X205 | binormal slice rigidity | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-15 03:04, 5 h | ENDED. [Both local steps of 15 proved](../../swarm/X205/result.md). Astra 48,207,061 tokens. |
-| X213 | dimension with an independent clock | worktree, Astra xhigh, 14-15, 4 GB | 2026-12-15 03:24, 5 h | ENDED. Integration pending. [27 reduction accepted](../../swarm/X213/REVIEW.md). Three calculations open. Astra 155,862,523 tokens. Referee 5,051,280 tokens. |
-| X211 | excluding curvature algebraic over the clock | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-15 03:42, 5 h | REVIEWING. 24 named lemmas remain in 25. Astra 192,155,729 tokens. Astra xhigh since 08:19. |
+| X213 | dimension with an independent clock | worktree, Astra xhigh, 14-15, 4 GB | 2026-12-15 03:24, 5 h | ENDED. [27 reduction accepted](../../swarm/X213/REVIEW.md). Three calculations open. Astra 155,862,523 tokens. Referee 5,051,280 tokens. |
+| X211 | excluding curvature algebraic over the clock | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-15 03:42, 5 h | ENDED. [Reduction accepted](../../swarm/X211/REVIEW.md). 24 lemmas open in 25. Astra 192,155,729 tokens. Referee 6,982,110 tokens. |
 | X207 | the high mode bound for propagation across zero pairing | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-15 03:54, 5 h | ENDED. [High modes and proofs of 34–35](../../swarm/X207/result.md). Astra 65,494,170 tokens. |
 | X230 | audit costs of the pressure proof certificates | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 04:26, 5 h | ENDED. [Cache equivalence accepted](../../swarm/X230/REVIEW.md). Cycle limitation in stock summaries. Astra 12,174,253 tokens. Referee 11,366,634 tokens. |
 | X225 | the last three half-speed certificate proofs in 23 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 05:43, 5 h | PAUSED. Cluster needed after 5 GiB OOM. Restart in `X225:swarm/X225/NOTES.md`. One of three checks passed locally. |
 | X212 | the first cubic pair | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 06:05, 5 h | ENDED. [26 follows from 20 and 25](../../swarm/X212/result.md). Astra 13,999,145 tokens. |
 | X223 | the boundary curve for transcendental norm | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-15 06:12, 5 h | RUNNING. [Brief](../../swarm/X223/BRIEF.md). Prove fast_branch for 20. X224 follows on the same module. |
-| X235 | full axiom dependencies of all pressure proofs | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 06:44, 5 h | REVIEWING. Direct check agrees on all 88 roots. Astra 11,036,948 tokens. Astra xhigh since 08:16. |
+| X235 | full axiom dependencies of all pressure proofs | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 06:44, 5 h | ENDED. [All 88 classifications accepted](../../swarm/X235/REVIEW.md). Astra 11,036,948 tokens. Referee 5,570,352 tokens. |
 | X226 | algebraicity in the transverse kernel case | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 07:04, 5 h | RUNNING. [Brief](../../swarm/X226/BRIEF.md). Prove the norm and tilt steps of 13. |
 | X217 | pressure elimination at a zero Hessian core | worktree, Astra xhigh, 14-15, 5 GB | 2026-12-15 08:14, 5 h | RUNNING. [Brief](../../swarm/X217/BRIEF.md). Prove the last open lemma for both 39 and 40. |
-| X231 | the vertical and radial rank one examples | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 08:32, 5 h | RUNNING. [Brief](../../swarm/X231/BRIEF.md). Prove the witness of 12 and both controls used in later examples. |
+| X231 | the vertical and radial rank one examples | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 08:32, 5 h | ENDED. Integration pending. [Witness 12 proved](../../swarm/X231/result.md). Astra 22,590,008 tokens. |
+| X222 | signed limits on the pressure conic | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 08:34, 5 h | RUNNING. [Brief](../../swarm/X222/BRIEF.md). Prove the signed asymptotic limits for 20. |
+| X227 | end behavior for a moving transverse kernel | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-15 08:35, 5 h | RUNNING. [Brief](../../swarm/X227/BRIEF.md). Prove the five end tests of 13 while X226 handles algebraicity. |

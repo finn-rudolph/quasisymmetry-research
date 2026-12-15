@@ -1,0 +1,19 @@
+Build completed successfully (12318 jobs).
+350f96aed3eef6528f4e4e303964f9a83a2faff82586746d6047ea77292ca2ad  lean-pressure/.lake/check/Axioms.lean
+aaf5e760b90cc03d596e8d57f7ab1fb7a7dadddc8ba335b77c7a08b614f6bef0  lean-pressure/.lake/check/axioms.out
+lean-pressure/.lake/check/Axioms.lean: OK
+lean-pressure/.lake/check/axioms.out: OK
+Status and checker output identical to evidence/check.txt
+All statement names match raw PROOF rows
+AX rows with sorryAx
+108
+AX names with sorryAx outside the retained graph
+(none)
+Cycle examples and their ordinary AX rows
+QS.ParticularAlg.Disk.Ring.mk [propext,Classical.choice,Quot.sound]
+QS.ParticularAlg.Disk.Ring []
+QS.Meridian.High.Frame.Weak.mk [propext,Quot.sound]
+QS.Meridian.High.Frame.Weak [propext]
+QS.Meridian.High.Frame.Weak.b [propext]
+Ordinary PROOF dependency references and unique names
+127 54
