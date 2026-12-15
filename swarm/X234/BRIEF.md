@@ -26,5 +26,8 @@ what the next writer can reuse.
 All small proofs within the assignment are allowed. Leave every frozen
 module and the work of other lanes untouched. State precisely what each
 remaining open lemma needs and how it is used. Report any mathematical
-issue promptly. Run `swarm/sw lean-pressure X234 check.sh`, commit named
-files and use `swarm/sw sync X234` for the lane files.
+issue promptly. Follow [pressure proof checks](../../lean-pressure/README.md#proof-checks)
+in place of the generic end check. Build affected targets with cached
+dependencies, check their axioms and report the results. ORCH runs
+the combined package audit. Commit named files and use
+`swarm/sw sync X234` for the lane files.

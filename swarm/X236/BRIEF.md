@@ -29,5 +29,6 @@ use in the pressure guide. No other tracked changes.
 All small proofs within the assignment are allowed. Leave every frozen
 module and the work of other lanes untouched. State precisely what each
 remaining open lemma needs and how it is used. Report any mathematical
-issue promptly. Run `swarm/sw lean-pressure X236 check.sh`, commit named
-files and use `swarm/sw sync X236` for the lane files.
+issue promptly. Use the parity test above in place of the generic end
+check. No comparator. Commit named files and use
+`swarm/sw sync X236` for the lane files.
