@@ -176,3 +176,4 @@ report).
 | 12-14 19:02 | ORCH/checkM252 | REQ | - | Check 32 and 33 with both the Frenet and nonzero pairing reductions at 9e107fc. |
 | 12-14 19:02 | ORCH/checkM252 | SUB | 33111459 | 9e107fc, eight cores and 32 GiB on mit_preemptable, 1 h. |
 | 12-14 19:13 | ORCH/checkM252 | OUT | 33111459 | COMPLETED (exit 0:0) on mit_preemptable, node1927, 8 cores, 32G; start 12-14 19:03, end 12-14 19:12, elapsed 515 s (limit 01:00:00); no restart; batch step peak 9.7 GB. No gen_solve output in the log; it ends: `Integrated check M252 9e107fca7feb89a8074813a7cbdde37e014daea4 passed.`; shell_job rc=0. Logs `rounds/R24/cluster_out/ORCH_checkM252/checkM252_33111459.txt`. 32 has two jet identities open. The only further obligation of 33 is the local Carleman lemma. |
+| 12-14 19:23 | ORCH/checkM245 | REQ | - | Check the low degree identities of 14 and the new lemmas for 14 and 15 at 5f1f5d9. |
