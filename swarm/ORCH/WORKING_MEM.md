@@ -371,6 +371,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 
 - M252 accepted at 4c0024b. Only jet_energy and jet_moment remain in 32.
   M258 should use the explicit calculation in the review.
+  Combined M249 and M252 at 9e107fc, checking in job 33111459.
 
 - M253 started 2026-12-14 18:19 EST. Opus xhigh, 8-11, 4 GB, 5 h, worktree. higher order reconstruction in 12. Prove reconstruction using the frame and tilt results of M244.
 
