@@ -343,6 +343,7 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
   Three open lemmas remain for 12. See result for the linear reconstruction.
 
 - M245 row20 and row32 of 14 proved at 546ccc3. No new open lemma.
+  Combined at 5f1f5d9, checking in job 33113520.
   M261 to connect row31 and row_jets to 14 and 15, attempt degree four.
 
 - M246 review accepted at 507b667. One open lemma exists_local_disk in 17.
