@@ -1,0 +1,61 @@
+module
+
+public import QS.Proofs.TransverseInvN
+public import QS.Proofs.TransverseInvAssemble
+
+/-! Companion 13. Corrected V rows. The two other degree-four raw rows
+are retained through System for use in the bounded case. -/
+
+@[expose] public section
+
+namespace QS.RankTransverse.V
+
+open QS.MomentField PowerSeries
+
+noncomputable section
+
+variable {F : Type*} [Field F] [CharZero F] [Algebra ℝ F] {z : Jet F}
+
+structure Correct (z : Jet F) : Prop extends Flow z where
+  system : System z
+  spin : z.G ≠ 0
+  Q : z.Q = 0
+  C : z.C = 0
+  M : z.M = 0
+  N : z.N = 0
+
+theorem Flow.correct (h : Flow z) (s : System z) (hg : z.G ≠ 0) : Correct z := by
+  have h20 := h.val_R20.symm.trans s.row20
+  have h32 := h.val_R32.symm.trans s.row32
+  have h30 := h.val_R30.symm.trans s.row30
+  have h43 := h.val_R43.symm.trans s.row43
+  have q : z.Q = 0 := by rw [← h.identity_Q, h20, mul_zero]
+  have q' : z.Qd = 0 := by rw [← h.diff_Q, q, h.der.zero]
+  have q'' : z.Qdd = 0 := by rw [← h.diff_Qd, q', h.der.zero]
+  have q''' : z.Qddd = 0 := by rw [← h.diff_Qdd, q'', h.der.zero]
+  have c : z.C = 0 := by
+    rw [← h.identity_C]
+    simp only [h32, q, q', q'', mul_zero, zero_add]
+  have c' : z.Cd = 0 := by rw [← h.diff_C, c, h.der.zero]
+  have m : z.M = 0 := by
+    rw [← h.identity_M]
+    simp only [h30, h32, q, q', q'', mul_zero, zero_add]
+  have m' : z.Md = 0 := by rw [← h.diff_M, m, h.der.zero]
+  refine ⟨h,s,hg,q,c,m,?_⟩
+  rw [← h.identity_N]
+  simp only [h43, q, q', q'', q''', c, c', m, m', mul_zero, zero_add]
+
+theorem Germ.correct [CharZero (LaurentSeries ℂ)] {u : Jet ℝ⟦X⟧} (h : Germ u) : Correct (complexJet u) :=
+  Flow.correct ⟨h.systemC.toRates,complex_deriv u⟩ h.systemC h.spinC
+
+theorem Correct.fixed (h : Correct z) (hk : z.D z.K = 0) : z.p = z.X := by
+  have hk0 : z.K ≠ 0 := left_ne_zero_of_mul_eq_one h.unit
+  exact sub_eq_zero.mp ((mul_eq_zero.mp (h.dK.symm.trans hk)).resolve_left
+    (mul_ne_zero two_ne_zero hk0))
+
+theorem Correct.fixed_r (h : Correct z) (hk : z.D z.K = 0) : z.D z.r = 0 := by
+  rw [h.dr, h.fixed hk, sub_self, mul_zero, neg_zero]
+
+end
+
+end QS.RankTransverse.V

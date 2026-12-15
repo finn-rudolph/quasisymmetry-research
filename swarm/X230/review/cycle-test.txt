@@ -1,0 +1,4 @@
+QS.ParticularAlg.Disk.Ring usual=#[]
+fresh=[Quot.sound, Classical.choice, propext] visited=12160
+QS.ParticularAlg.Disk.Ring.mk usual=#[propext, Classical.choice, Quot.sound]
+fresh=[Quot.sound, Classical.choice, propext] visited=12160

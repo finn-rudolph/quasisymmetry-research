@@ -1,0 +1,28 @@
+sources, audited, module list SHA256 2216 2177 d1f5b43ea4ede6e004df8b654f6df74c866d685c22afa266ccdf3602ccac9f4f
+Axioms.lean 110e9de4b1c95431d3abde675cbdec72452aa4b5c3182deb0a7cb4fb02886086
+profile.lean 03164e0bd647c0fb848b026e489f2bce422a1d47a8c3779a2f400f53094c2343
+cache.lean cd57620bf907ac6e652fa692360e83fc6d29f231891db0c0cd1340328f99b394
+matched bytes, SHA256 6435962 44952de24b636cd82b50385451d9d6881a5ae3b15fbed16a88c3e8b65a37b66a
+AX rows, distinct, duplicated, sorryAx rows 67574 67178 239 127
+private rows, distinct, with sorryAx 8906 8906 {'_private.QS.Proofs.RankSliceForcing.0.QS.RankSlice.IsDriftSystem.exists_stationary_arc'}
+roots by (witness, open) Counter({(True, False): 25, (False, False): 23, (False, True): 21, (True, True): 19})
+links, distinct 147 58
+status block SHA256 e4e6a461963f97042163e353b14b066d17a4d98a2c4fa02e76bc1233aa9ba3e7
+nodes, retained edges, total direct refs 53710 379257 2417531
+nodes private, repeated AX, private direct sorry 5045 108 0
+direct sorry, affected nodes, AX sorry names outside graph 58 126 ['QS.RankMixed.no_moving_arc']
+QS.AngularRigidity.proof visited, new, transverse, quartic, refs 34645 33628 22741 0 1528066
+QS.ForceFreeProfile.proof visited, new, transverse, quartic, refs 34690 45 22741 0 1532651
+QS.PressureRigidity.proof visited, new, transverse, quartic, refs 34794 3 22741 0 1546867
+QS.QuarticRigidity.proof visited, new, transverse, quartic, refs 15089 7167 0 7065 607838
+QS.QuarticRigidity_witness.proof visited, new, transverse, quartic, refs 108 3 0 3 2060
+QS.RankOneCircle.proof visited, new, transverse, quartic, refs 27196 0 22741 0 885876
+QS.TransverseKernelRigidity.proof visited, new, transverse, quartic, refs 23228 0 22741 0 607912
+ordered lists reproduced, visits, refs with repeats 88 243157 12004650
+TransverseInv multiplicities {5: 22741}
+QuarticRigidity multiplicities {1: 7068}
+self edges, cyclic components by size, cyclic nodes with sorryAx 474 {3: 1, 2: 410, 5: 6, 9: 1, 7: 1, 6: 3, 10: 1} 0
+example ['QS.ParticularAlg.Built', 'QS.ParticularAlg.Built.T', 'QS.ParticularAlg.Built.add', 'QS.ParticularAlg.Built.deriv', 'QS.ParticularAlg.Built.ik', 'QS.ParticularAlg.Built.k', 'QS.ParticularAlg.Built.mul', 'QS.ParticularAlg.Built.p']
+retained edges with nonmonotone AX sets, parent names, parents in cycles 1 1 1
+missing axiom by edge {'Classical.choice': 1, 'Quot.sound': 1, 'propext': 1}
+example parent, child, missing ('QS.ParticularAlg.Disk.Ring', 'QS.ParticularAlg.Disk.Ring.mk', ['Classical.choice', 'Quot.sound', 'propext'])

@@ -149,7 +149,7 @@ grep -q proof swarm/.state/claude_M2.log
 (
   root=$PWD
   wt=$HOME/Code/mhd_wt/M2
-  for lock in pressure-check.lock pressure-slot-{queue,1,2,3}.lock; do
+  for lock in pressure-check.lock pressure-slot-{audit,queue,1,2,3}.lock; do
     test "$root/swarm/.state/$lock" -ef "$wt/swarm/.state/$lock"
     test "$root/swarm/.state/$lock" -ef "$HOME/Code/mhd_wt/X1/swarm/.state/$lock"
   done
@@ -168,6 +168,29 @@ grep -q proof swarm/.state/claude_M2.log
   wait "$waiter"
   flock -n swarm/.state/pressure-slot-2.lock true
   flock -n swarm/.state/pressure-slot-queue.lock true
+)
+# A second audit must wait without holding a slot. Short commands can
+# still run. The fake launcher is confined to this temporary worktree.
+(
+  wt=$HOME/Code/mhd_wt/M2
+  cd "$wt"
+  cp /usr/bin/true lean-pressure/check.sh.mock
+  mv -T lean-pressure/check.sh.mock lean-pressure/check.sh
+  exec 6<swarm/.state/pressure-slot-audit.lock
+  flock -n 6
+  HOME="$wt" SW_CORES=4-7 timeout 15 swarm/sw lean-pressure M2 check.sh 6<&- >audit.log &
+  waiter=$!
+  for i in {1..50}; do
+    grep -q 'waiting for admission' audit.log 2>/dev/null && break
+    sleep 0.1
+  done
+  grep -q 'waiting for admission' audit.log
+  for slot in 1 2 3; do flock -n "swarm/.state/pressure-slot-$slot.lock" true; done
+  HOME="$wt" SW_CORES=4-7 timeout 5 swarm/sw lean-pressure M2 lake --version 6<&-
+  kill -0 "$waiter"
+  exec 6<&-
+  wait "$waiter"
+  flock -n swarm/.state/pressure-slot-audit.lock true
 )
 # An Astra proof writer must never start the Fable statement review.
 mkdir -p swarm/X3

@@ -48,7 +48,7 @@ echo "$cores" > "$s/$id.cores"
 mkdir -p "$wt/lean-pressure/.lake" "$wt/swarm/.state"
 cp "$s/$id.cores" "$wt/swarm/.state/$id.cores"
 # Share only empty lock files. Each worktree keeps private build outputs.
-for lock in pressure-check.lock pressure-slot-{queue,1,2,3}.lock; do
+for lock in pressure-check.lock pressure-slot-{audit,queue,1,2,3}.lock; do
   touch "$s/$lock"
   ln "$s/$lock" "$wt/swarm/.state/$lock"
 done

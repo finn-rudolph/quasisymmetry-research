@@ -1,0 +1,36 @@
+--- AXIOMS_LEAN
++++ cached
+@@ -4,3 +4,5 @@
+ /-- The project declarations that `root` reaches and whose own value uses `sorryAx`. -/
+-partial def qsCheckSorries (env : Environment) (root : Name) : Array Name := Id.run do
++partial def qsCheckSorries (env : Environment) (root : Name) (initial : NameMap NameSet) :
++    Array Name × NameMap NameSet := Id.run do
++  let mut cache := initial
+   let mut seen : NameSet := {}
+@@ -17,4 +19,9 @@
+     if !inQS then continue
+-    let some ci := env.find? n | continue
+-    let used := ci.getUsedConstantsAsSet
++    let mut used : NameSet := {}
++    if let some found := cache.find? n then
++      used := found
++    else
++      let some ci := env.find? n | continue
++      used := ci.getUsedConstantsAsSet
++      cache := cache.insert n used
+     if used.contains ``sorryAx then out := out.push n
+@@ -22,3 +29,3 @@
+       stack := stack.push m
+-  return out
++  return (out, cache)
+
+@@ -26,2 +33,3 @@
+   let env ← getEnv
++  let mut cache : NameMap NameSet := {}
+   let mut lines : Array String := #[]
+@@ -36,3 +44,4 @@
+         if n matches .str _ "proof" then
+-          let s := qsCheckSorries env n
++          let (s, next) := qsCheckSorries env n cache
++          cache := next
+           lines := lines.push s!"PROOF\t{n}\t{",".intercalate (s.toList.map toString)}"
