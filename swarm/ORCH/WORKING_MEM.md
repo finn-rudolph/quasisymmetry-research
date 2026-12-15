@@ -445,6 +445,8 @@ R24 opened 13 Dec 2026 at 20:30. The branch is `swarm`. R23 and earlier rounds a
 - X193 proved 38 at d8a828e with M256's preserved work. No GAP or open lemma.
   Combined at 4a2f3ce, job 33125131. Merge with M256. Replay BinormalKernelRotation.
 
+- X200 started 2026-12-14 21:42 EST. Astra xhigh, 14-15, 4 GB, 5 h, worktree. places of moving algebraic pressure data. Prove 21 using the pressure pole analysis and separate reusable valuation results.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
