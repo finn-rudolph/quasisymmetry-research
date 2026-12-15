@@ -11,7 +11,9 @@ X155/continuation §§3–4, stated on X155's slabs, and left open. The zero mod
 General inputs of the two open lemmas are proved separately and not yet imported here:
 `ZeroJoinInterpolate` (estimate (1) in one variable), `ZeroJoinDifference` (node lemma of §4),
 `ZeroJoinReturn` (period conditions of §3), `ZeroJoinCurve` (a point with `k ≠ 0`, §3),
-`ZeroJoinDecay` (Fourier decay) and `ZeroJoinStrain` (exact strain equations, from 03).
+`ZeroJoinDecay` (Fourier decay), `ZeroJoinStrain` (exact strain equations, from 03, and the
+error of any reference), `ZeroJoinAverage` and `ZeroJoinReference` (`ψ` smooth, close to `Ψ` to
+first order) and `ZeroJoinFrame` (modes in an equivariant frame; `R`, `∇ψ` equivariant).
 
 Notation: `S = S_{t₀}` is the joining leaf, `R = R_{o,e}`, `v = K - R`, `c` the value of `Ψ` on
 `S`, `ψ = orbitMean o e Ψ`, and `D_ε = joinSlab S o e Ψ c r τ ε = {x ∈ cthickening r S :
