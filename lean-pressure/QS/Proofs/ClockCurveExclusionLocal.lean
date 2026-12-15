@@ -2,6 +2,8 @@ module
 
 public import QS.Lib.ClockCurveExclusionPrincipal
 public import QS.Lib.ClockCurveExclusionUnit
+public import QS.Lib.ClockCurveExclusionFrameEnd
+public import QS.Lib.ClockCurveExclusionShiftEnd
 public import QS.Lib.ClockCurveExclusionMissing
 
 /-!
@@ -27,13 +29,16 @@ variable {u} (v : EndPlace u)
 /-- H §§1–2. The two growing phases in Q₂,C₃₂,Q₃, then the
 shifted C₃₂ test at every intermediate exponent. -/
 theorem shift_zero (hv : 0 < v.o u.k) :
-    ∃ j : ℂ, j^2 = -1 ∧ u.x - c (j*u.n)/u.K ∈ v.reg ∧ ¬ u.present 1 1 := sorry
+    ∃ j : ℂ, j^2 = -1 ∧ u.x - c (j*u.n)/u.K ∈ v.reg ∧ ¬ u.present 1 1 := v.choose_sign hv
 
 /-- H §3. Apply the regular null frame to the triangular disk recurrence. -/
 theorem frame_zero (hi : HasIncrementsOn u.d u.J) (hv : 0 < v.o u.k)
     {j : ℂ} (hj : j^2 = -1) (hx : u.x - c (j*u.n)/u.K ∈ v.reg)
     (ha : ¬ u.present 1 1) {l m : ℕ} (hl : l ≤ 4) (hm : TransportPairs.slot l m) :
-    u.cosMode l m ∈ v.reg ∧ u.sinMode l m ∈ v.reg := sorry
+    u.cosMode l m ∈ v.reg ∧ u.sinMode l m ∈ v.reg := by
+  have a : ZeroFrame v j := ⟨hv,hj,hx⟩
+  obtain ⟨h₁,h₂⟩ := a.regular_modes hi ha l m hl hl hm
+  exact ⟨h₁.2.2,h₂.2.2⟩
 
 theorem k_pole (hi : HasIncrementsOn u.d u.J) : v.o u.k < 0 := by
   rcases lt_or_gt_of_ne (v.not_unit hi) with h | h
