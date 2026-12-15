@@ -100,10 +100,11 @@ theorem cf_sq_strength (i j : ℕ) : coeff ((1 + u) ^ 2) i j =
     funext l
     rcases i with _ | _ | i <;> rcases j with _ | j <;> simp
 
-theorem jetPoly_sq_strength : jetPoly (fun x : ℝ × ℝ × ℝ => (1 + x.2.1) ^ 2) 3 = (1 + u) ^ 2 :=
+theorem jetPoly_sq_strength {N : ℕ} (hN : 2 ≤ N) :
+    jetPoly (fun x : ℝ × ℝ × ℝ => (1 + x.2.1) ^ 2) N = (1 + u) ^ 2 :=
   poly_ext fun i j => by
     rw [cf_jetPoly, cf_sq_strength]
-    by_cases h : i + j ≤ 3
+    by_cases h : i + j ≤ N
     · rw [if_pos h]
       funext l
       exact jet_sq_strength i j
@@ -122,27 +123,32 @@ theorem invF_mul : (1 + u) ^ 2 * Data.invF - 1 = u ^ 5 * (6 + 5 * u) := by
   push_cast
   ring
 
-theorem jetPoly_invStrength : HighOrder 4 (jetPoly invStrength 3 - Data.invF) := by
+/-- The jets of `1/(1 + x)²` through degree `N ≤ 4` are those of `invF`. -/
+theorem jetPoly_invStrength_le {N : ℕ} (h2 : 2 ≤ N) (h4 : N ≤ 4) :
+    HighOrder (N + 1) (jetPoly invStrength N - Data.invF) := by
   have hW : ∀ _ : ℝ, IsOpen strengthSet := fun _ => strengthSet_isOpen
   have h0 : ∀ _ : ℝ, ((0 : ℝ), (0 : ℝ)) ∈ strengthSet := fun _ => zero_mem_strengthSet
   have hm := jetPoly_mul (F := invStrength) (G := fun x : ℝ × ℝ × ℝ => (1 + x.2.1) ^ 2) hW h0
-    invStrength_smooth sq_strength_smooth 3
-  have hone : jetPoly (fun x => invStrength x * (1 + x.2.1) ^ 2) 3 = 1 := by
-    rw [← jetPoly_one 3]
-    refine jetPoly_congr hW h0 (fun l z hz => ?_) 3
+    invStrength_smooth sq_strength_smooth N
+  have hone : jetPoly (fun x => invStrength x * (1 + x.2.1) ^ 2) N = 1 := by
+    rw [← jetPoly_one N]
+    refine jetPoly_congr hW h0 (fun l z hz => ?_) N
     show ((1 + z.1) ^ 2)⁻¹ * (1 + z.1) ^ 2 = 1
     exact inv_mul_cancel₀ (pow_pos hz 2).ne'
-  rw [hone, jetPoly_sq_strength] at hm
+  rw [hone, jetPoly_sq_strength h2] at hm
   have h5 : HighOrder 5 ((1 + u) ^ 2 * Data.invF - 1) := by
     rw [invF_mul]
     exact (highOrder_u_pow 5).mul_right _
-  have key : jetPoly invStrength 3 - Data.invF =
-      -((1 - jetPoly invStrength 3 * (1 + u) ^ 2) + ((1 + u) ^ 2 * Data.invF - 1)) * Data.invF -
-        (jetPoly invStrength 3 - Data.invF) * ((1 + u) ^ 2 * Data.invF - 1) := by
+  have key : jetPoly invStrength N - Data.invF =
+      -((1 - jetPoly invStrength N * (1 + u) ^ 2) + ((1 + u) ^ 2 * Data.invF - 1)) * Data.invF -
+        (jetPoly invStrength N - Data.invF) * ((1 + u) ^ 2 * Data.invF - 1) := by
     ring
   rw [key]
-  exact ((hm.add (h5.of_le (by norm_num))).neg.mul_right _).sub
-    ((h5.mul_left _).of_le (by norm_num))
+  exact ((hm.add (h5.of_le (by omega))).neg.mul_right _).sub
+    ((h5.mul_left _).of_le (by omega))
+
+theorem jetPoly_invStrength : HighOrder 4 (jetPoly invStrength 3 - Data.invF) :=
+  jetPoly_invStrength_le (by norm_num) (by norm_num)
 
 /-! ### The force equation -/
 

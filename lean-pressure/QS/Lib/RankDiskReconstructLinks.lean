@@ -3,7 +3,7 @@ module
 public import QS.Statements.RankOneDisk
 public import QS.Lib.RankDiskReconstructInduction
 public import QS.Lib.RankDiskReconstructJet
-public import QS.Lib.RankDiskReconstructForce
+public import QS.Lib.RankDiskReconstructVelocity
 import QS.Lib.RankDiskFrameLinear
 import QS.Lib.RankDiskSources
 import QS.Lib.RankDiskJet
@@ -41,16 +41,6 @@ open QS.Pressure QS.RankOne MvPolynomial
 
 noncomputable section
 
-/-- The actual axial speed `q ∘ unshear` through degree four. -/
-def actualSpeed (d : RankOne.Disk) : Poly := jetPoly (d.q ∘ d.unshear) 4
-
-/-- The actual `Λ ∘ unshear` through degree three. -/
-def actualLambda (d : RankOne.Disk) : Poly := jetPoly (d.Λ ∘ d.unshear) 3
-
-/-- The actual displacement in `(N/k, kL, T)` through degree five. -/
-def actualShape (d : RankOne.Disk) : Triple :=
-  ⟨jetPoly d.normal 5, jetPoly d.binormal 5, jetPoly d.tangent 5⟩
-
 variable {V : Set E3} {B : E3 → E3} {p : E3 → ℝ} {d : RankOne.Disk}
 
 /-! ### The open physical links -/
@@ -82,11 +72,11 @@ theorem jet_tangent (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 
     ∀ m : ℕ, 2 ≤ m → m ≤ 4 →
       degreePart (u * d.data.E₁ (actualShape d) + v * d.data.E₂ (actualShape d)) m = 0 := sorry
 
-/-- **Open.** The normal pivot on the actual jets: `|B/F|² - 1/F` vanishes in degrees `2..4`
-(`strength`; the metric of `(N/k, kL, T)` is `diag(1/K, K, 1)`). Needs the frame form of `B/F` as in
-`jet_tangent`. -/
+/-- The normal pivot on the actual jets: `|B/F|² - 1/F` vanishes in degrees `2..4`
+(`RankDiskReconstructVelocity.norm_of_velocity`, from the frame link `jet_velocity`). -/
 theorem jet_norm (hd : IsStrengthDisk V B p d) (hdiag : BoozerDisk.jet d.H 1 1 = 0) :
-    ∀ m : ℕ, 2 ≤ m → m ≤ 4 → degreePart (d.data.normResidual (actualShape d)) m = 0 := sorry
+    ∀ m : ℕ, 2 ≤ m → m ≤ 4 → degreePart (d.data.normResidual (actualShape d)) m = 0 :=
+  norm_of_velocity hd (jet_velocity hd hdiag)
 
 /-- **Open.** The binormal pivot on the actual jets: `det(∂ₓX, ∂_z X, B/F) - q/F` vanishes in
 degrees `1..3` (`area`, and `B/F = q X_l - H_y X_x + H_x X_y` by `velocity`; the basis `(N/k, kL, T)`
