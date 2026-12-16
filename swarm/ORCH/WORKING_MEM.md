@@ -89,13 +89,14 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X219 has X218 and X257 at `7c82298`.
   X245 at `01b51e1` uses X257’s inputs from `027ae49` except the weights.
   The first five run uses the old 8 files. X257 merged them into two files
-  at `c684289`, pending 33298498. New draft rows at `f5d2d3a`.
+  at `c684289`, pending 33299277. New draft rows at `f5d2d3a`.
   Share its replacement with X245 when verified. Retain X257/c42 until
   the X245 four and five checks and corrected Q5 at `28346e7` finish. X246/windows
   at `48790e5` is the cache for the new Data module path.
   Keep X219stage and X219signed. Lake confirmed the signed check at `6a56203`.
-- X238, X258 and X259 await integration. X238 and X228 have duplicate job rows.
-  Verify the requests before keeping the main register.
+- X238, X258 and X259 await integration. For 21 integrate X219, X220,
+  X221, X228 and X229 after checking their shared files. Use the main
+  register after verifying duplicate X228 requests.
 - For X240 collect Slurm **batch step** CPU records for all trials.
   Relay endpoint results to [X254](../X254/BRIEF.md). Do not regenerate X209
   endpoints in place until the generator preserves both proofs.
@@ -116,6 +117,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X257c42, X257q4 and X257weights for the input checks and X224end for 20.
   Check source hashes and let Lake verify freshness. Reclaim redundant
   private builds promptly. The quota report may lag by half an hour.
+  Give pressure_merged.sh a fifth argument `pool` for new jobs. For these
+  jobs `project` links to `pool/out/<id>/<tag>/run-<job>-<attempt>/project`.
+  Remove redundant caches at that location. Keep logs on scratch.
 - For the final sandbox see [the replay driver](cluster/pressure_replay.sh).
   Keep `~/lean/mathlib_base` and `~/lean/final_pressure_436` available.
 - The [vacuum comparator diagnosis](../../rounds/R24/N_comparator.md) is separate.
