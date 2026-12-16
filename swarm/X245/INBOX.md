@@ -1,3 +1,6 @@
 
 ORCH 13:23. Staged ClockDiskInputBase, BaseFive, raw inputs, dependent comparisons and applications from 027ae49. Import Base and BaseFive for now. I will install matching C42 artifacts next and the other costly checks as jobs finish. Do not build the raw comparison or proof modules locally before the corresponding caches arrive. Let me know if you need more sources.
 ORCH 13:23. X257c42 installed, source hashes verified. Please let Lake check freshness with --no-build before importing the costly C42 comparison.
+ORCH 13:37. X257/q4 passed all four roots on the cluster. I installed the cache for the Q4 compare, support and curve modules. Verify those cached targets with --no-build before testing the final wrapper. The quintic test is still running.
+
+ORCH 13:42. The user reiterated that all bulky generated tables and checks go in lean-pressure/QS/Data/ with generators under gen/, even if older brief wording suggests discretion. Keep short applications in Proofs/. Apply this to your own scope. If any earlier large generated additions of yours are still in Proofs/ or Lib/, identify them and correct that placement before integration. Keep shared dependencies intact.

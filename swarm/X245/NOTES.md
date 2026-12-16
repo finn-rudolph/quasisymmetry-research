@@ -1,7 +1,25 @@
-STATUS 13:33 | now: conic substitutions | since last: Lean reflection, odd removal, jets, coefficient extraction pass | next: actual disk comparisons, direct certificates
+STATUS 13:45 | now: CLUSTER REQUEST e992fa0 X245 four, five, Q5 | since last: Lean inputs done, HalfLow and HalfEnd pass | next: matched small checks, final wrappers
 
 Need ClockDiskInputBase, ClockDiskInputBaseFive and dependencies, plus raw C42,Q4,C52,C54 identities once checked. Can use *_of_checks before final checks. Matched additionally needs C53 and Q5 unless a shorter projection works. Investigating.
 
 X257 staged. --no-build confirmed C42 cache fresh. ORCH please reserve new draft rows at the end of STATEMENTS.md under ClockHarmonic for the two final elimination certificates. Found a simplification of A §4.2 replacing C53[2,1] with C54[2,0]. Will use the OTab operations on X257's solved4 directly for Q5. No C53 needed. Preliminary exact check gives identical gcds and both final ideals eliminate directly after setting b=A², x=n²/A, u=A I₂/n. This can avoid division by I₂.
 
 Lean modules ClockHarmonic{Reflection,Modes,Projection,Subst,Jets} compile. Link relates values of one rational function at two transcendental inputs. Reflection V↔V* fixes K and flips S. The other symmetry z↔−z kills both phases of (3,1) if the C43 row omitting that degree is a rational expression in K,S at matched speed. Slots [S,k,L] followed by param. read uses exponent 32+d/2. slope is b=1−R. No simultaneous real interval equations assumed. Worktree index is read-only to the wrapper. Using approved git directly and running swarm/sw sync X245 after each commit.
+
+13:45 ORCH please run the direct kernel comparisons at e992fa0a1d03e3bd301c09f1db3d5923a36b23c1. Independent of X257's five job, only C42 and its dependencies required. In lean-pressure/, three jobs (any order).
+
+```sh
+LEAN_NUM_THREADS=1 lake build QS.Data.ClockHarmonicHalfFour QS.Data.ClockHarmonicMatchedFour
+LEAN_NUM_THREADS=1 lake build QS.Data.ClockHarmonicHalfFive QS.Data.ClockHarmonicMatchedFive
+LEAN_NUM_THREADS=1 lake build QS.Data.ClockHarmonicMatchedLast
+```
+
+Suggest 160 GiB 90 min for four, 480 GiB 2.5 h for five, 480 GiB 3 h for Last. Last is the direct Q5 test via OTab on X257 before5, likely most expensive. For axiom checks in each job, e.g.
+
+```sh
+printf '%s\n' module 'import QS.Data.ClockHarmonicHalfFour' 'import QS.Data.ClockHarmonicMatchedFour' 'open QS.ClockCurve.Curve.Harmonic' '#print axioms Half.checkC43' '#print axioms Matched.checkQ4' | lake env lean --stdin
+printf '%s\n' module 'import QS.Data.ClockHarmonicHalfFive' 'import QS.Data.ClockHarmonicMatchedFive' 'open QS.ClockCurve.Curve.Harmonic' '#print axioms Half.checkC52' '#print axioms Matched.checkC54' | lake env lean --stdin
+printf '%s\n' module 'import QS.Data.ClockHarmonicMatchedLast' '#print axioms QS.ClockCurve.Curve.Harmonic.Matched.checkQ5' | lake env lean --stdin
+```
+
+Please supply successful caches or errors. All three are direct comparisons, no admissions. Half Q₂,C₃₂,Q₃ and elimination locally pass. ClockDiskInputQ4Compare, Support and Q4Curve confirmed cached. Q4 wrapper built locally. All generated tables and checks are in Data, with eleven new draft rows at the end of STATEMENTS.md. Two exact direct Laurent unit certificates give a shortcut around both resultant gcds and the I₂ guard. The generator reconstructs the projected inputs via X152 and the proofs read them off the frozen rows. All proof code in Lib through the Q5 application compiled.
