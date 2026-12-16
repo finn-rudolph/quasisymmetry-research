@@ -1,4 +1,4 @@
-STATUS 13:27 | now: DONE | since last: application and Projection build, common example and 25 axiom checks passed | next: support and extraction, see result.md
+STATUS 13:38 | now: DONE | since last: X255 solver renamed, 371 joint imports and 25 example checks pass at e8866e8 | next: ORCH combined audit
 Import QS.Lib.IndependentClockExpansionApplication. Use Site.expansion
 on h.place, or p.charts for any fixed f and p. The same Chart gives the
 full Harmonic.System for the actual slots, both orders, prescribed limits,
