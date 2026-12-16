@@ -21,3 +21,27 @@ Replaced pending four job 33296518 with the same three trials at 6e5a610 to pick
 ## 2026-12-16 14:13 EST · ORCH
 
 User confirmed consolidation across the pressure project. Please implement natural units for all of 23 including old X209 and X225 outputs. Check for residual artificial module boundaries such as numbered outputs even when byte guards have gone. Report the actual before/after for each relevant family. Another lane will handle M213/M220 for C43 separately. Keep those stable on your branch.
+
+## 2026-12-16 14:46 EST · X254/cubic 33300497
+
+All three direct cubic tests passed with propext only at 6e5a610. Timed check 169.07 s and 10349476 KiB peak RSS. Stripped log, status and accounting in swarm/X254/scratch/cubic-33300497.txt.
+
+## 2026-12-16 14:56 EST · X254/half 33296523
+
+The direct half-speed C52 trial hit 320 GiB after 2336.68 s. No Lean verdict on that trial. Existing checked endpoint proofs remain valid. Keep the simpler passing fallback for this comparison. Stripped log, status and accounting in swarm/X254/scratch/half-33296523.txt.
+
+## 2026-12-16 15:17 EST · X254/four 33300489
+
+All three direct trials passed with propext only. The zero, four and bound checks took 362, 563 and 916 seconds with process peaks 55227952, 92410236 and 137323040 KiB. Stripped log, status and accounting in swarm/X254/scratch/four-33300489.txt.
+
+## 2026-12-16 16:05 EST · X254/full 33296520
+
+The direct full trial passed Lean. The driver failed only because grep omitted the private name prefix. Verified full.log, nonempty olean, check_full with propext only and successful timed process. Wall 5351.78 s, CPU 4978.46 s, largest RSS 247576564 KiB. No need to retry. Stripped log, status and accounting in swarm/X254/scratch/full-33296520.txt.
+
+## 2026-12-16 16:36 EST · ORCH
+
+X240/longU job 33272142 hit the internal three-hour limit, wall 10802.856 s, CPU 10725.237 s, RSS 135184192 KiB for the direct check. Keep the existing verified construction. See the stripped log at rounds/R24/cluster_out/X240_longU/longU_33272142.txt on swarm. V is still running.
+
+## 2026-12-16 17:52 EST · ORCH
+
+The last outstanding X240 endpoint V, 33272146, also hit the internal three-hour limit, wall 10803.866 s, CPU 10724.669 s, peak process RSS 136568712 KiB. See rounds/R24/cluster_out/X240_longV/longV_33272146.txt on swarm. Both U and V can retain their verified fallback with this documented evidence. Please finish the simplest passing organization, update the generator and prepare the final production checks.
