@@ -295,6 +295,11 @@ case "$lane:${revision:0:7}" in
     tar -xzf "$cached.tgz" -C .lake/build
     targets=(QS.Proofs.PlaceTiltLiftBothLast)
     roots=(QS.PressurePlace.LiftJet.Line.Both.{third_m,third_n,fourth_m,fifth_m}) ;;
+  X228:ecb1c70)
+    targets=(QS.Proofs.ParticularPlaceZero QS.Proofs.PlaceTiltLiftBothLast
+             QS.Proofs.ParticularPlaceOptions)
+    roots=(QS.PressurePlace.Orbit.{zero_slow,zero_one_sided,linear_coeff,tilt_both}
+           QS.PressurePlace.LiftJet.Line.Both.{third_m,third_n,fourth_m,fifth_m}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
