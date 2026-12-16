@@ -90,19 +90,26 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - X238/link uses X238/jets attempt 1. The older X238 worktree lacks
   X251's proved `cut_span`. Keep link until 33299413 at `0604631` passes
   with both checks together. Use the resulting section cache for integration.
-- Combine X257/c42, q4 and five caches for the applications at `9e8082f`.
-  X219 has X218 and X257 at `7c82298`.
+- X219 has X218 and X257 at `7c82298`.
   X257 merged eight inputs into two at `c684289`, pending 33300500.
   X245 has these files and the draft rows from `f5d2d3a` at `35d6fde`.
   Retain X257/c42 through the X245 checks and the consolidated X257 job. X246/windows
   at `48790e5` is the cache for the new Data module path.
   Keep X219stage and X219signed. Lake confirmed the signed check at `6a56203`.
-- X238, X258 and X259 await integration. For 21 integrate X219, X220,
-  X221, X228 and X229 after checking their shared files. Use the main
-  register after verifying duplicate X228 requests.
+- X238, X258, X259, X219, X221 and X228 are combined at `e041098`
+  in X228. Install the X238/joint modules there after 33299413 completes.
+  Run the cached combined check before merging. Integrate X220 and X229
+  later, checking shared files. X229 tests J and P predate adjacent
+  heartbeat comments. Rebuild the commented version for the joint audit.
+- X262 passed 33300010 at `7d02856`. Resume for retirement of the old
+  modules. Replace 33 draft rows with the 25 in its REGISTER.md once retired.
+  These common inputs affect many caches. Use an incremental cluster build
+  at integration. X261/targets at `47b25b0` is staged with 93 verified
+  Data rows on the branch. Submit only if X261/direct passes.
 - For X240 collect Slurm **batch step** CPU records for all trials.
   Relay endpoint results to [X254](../X254/BRIEF.md). Do not regenerate X209
   endpoints in place until the generator preserves both proofs.
+  X254’s half-speed direct trial exceeded 320 GiB. Keep the checked fallback.
   Defer X250's projection shortcut unless blocked. See the [pressure inventory](../../rounds/R24/LANES.md#lean-proof-organization)
   for X254, X257, X262 and the subsequent work on 13 and 14. Check affine
   and rational generators on X228 and X246. Defer X236 until full profiling.
