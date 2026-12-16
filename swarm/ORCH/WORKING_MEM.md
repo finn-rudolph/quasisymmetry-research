@@ -79,7 +79,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - Combine X257/c42, q4 and five caches for the applications at `9e8082f`.
   X219 has X218 and X257 at `7c82298`.
   X245 at `01b51e1` uses X257’s inputs from `027ae49` except the weights.
-  Supply the q4 and five caches to both worktrees.
+  Supply the five cache to both worktrees.
   Keep the three X219 proofs staged at `177652e` and their cache (`X219stage`).
 - For X240 collect Slurm **batch step** CPU records for all trials.
   X254 takes 23 after the relevant comparisons. Follow its
@@ -98,7 +98,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   and successful attempts needed for pending merges. Check file counts in
   `~/orcd/.quota`. Use [cluster rules](../../rules/CLUSTER.md) for cleanup.
   Local `swarm/.state/<ID>.artifacts` holds verified builds including
-  X257c42 and X257weights for the input checks and X224end for 20.
+  X257c42, X257q4 and X257weights for the input checks and X224end for 20.
   Check source hashes and let Lake verify freshness. Reclaim redundant
   private builds promptly. The quota report may lag by half an hour.
 - For the final sandbox see [the replay driver](cluster/pressure_replay.sh).
