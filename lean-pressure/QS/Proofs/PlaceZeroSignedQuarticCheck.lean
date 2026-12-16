@@ -1,30 +1,19 @@
 module
 
-public import QS.Proofs.PlaceZeroSignedQuarticLimit
-public import QS.Proofs.PlaceZeroSignedQuarticGerm
-import QS.Lib.CertSum
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
+public import QS.Proofs.PlaceZeroSignedQuarticFace
+public import QS.Data.ClockDiskInputRow42
 
-/-! The closed checks for the unrestricted fourth-degree row. -/
+/-! Signed leading term of the unrestricted integer polynomial for 120 C₄₂.
+The polynomial and its derivation are shared with the disk argument
+(gen/clock_disk_input.py and QS.Proofs.ClockDiskInput). -/
 
-@[expose] public section
+public section
 
 namespace QS.PressurePlace.SignedZero.Quartic
 
-open scoped LaurentSeries WithZero
-open Cert Rows Face
-
-noncomputable section
-
-def checkE (N : ℕ) (P : CPoly) : Bool :=
-  decide (N ≠ 0) && noSeven P && validE P &&
-    good weightE neutral 9 0 (movedE P) && initialE N (movedE P)
-
-/-- Cluster calculation in swarm/X219/cluster/PlaceZeroSignedQuarticCheck.lean. -/
-theorem exceptional_check : checkE (denom terminalE) (column terminalE) = true := sorry
-
-end
+-- The substitution uses all 7811 terms of the unrestricted row.
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 8000000 in
+theorem exceptional_check : checkE QS.PressurePlace.Quartic.row42 = true := by decide +kernel
 
 end QS.PressurePlace.SignedZero.Quartic
