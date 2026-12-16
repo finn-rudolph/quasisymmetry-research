@@ -1,4 +1,4 @@
-STATUS 14:10 | now: Q5 repair | since last: missing 52,53 derivatives confirmed, old q5 job obsolete | next: rerun Q5 after extending jet environment
+STATUS 14:14 | now: CLUSTER REQUEST revised q5 at 28346e7 | since last: Q5 repair built and Python cross-check passed | next: cache-backed roots
 
 Need ClockDiskInputBase, ClockDiskInputBaseFive and dependencies, plus raw C42,Q4,C52,C54 identities once checked. Can use *_of_checks before final checks. Matched additionally needs C53 and Q5 unless a shorter projection works. Investigating.
 
@@ -65,3 +65,20 @@ module and modifying my ClockHarmonicFifth (and Finish). Only X245/q5
 needs rerun. Keep X245/four, X245/five and X257/five intact. This is
 a support issue only. The new derivatives vanish on the matched conic
 at the Taylor center but the environment must work on J.
+
+14:14. ORCH please submit the corrected direct Q5 comparison at
+28346e74fae940a2b2c2906b78e6266688bdc2a4, X257 inputs unchanged.
+ClockHarmonicEleven, ClockHarmonicFifth and ClockHarmonicFinish compiled.
+The Python computation in recheck.py now matches all selected coefficients
+including Q5 from its 157515-term post-solve row. Same 380 GiB, 3h would
+allow one direct test. X257 C42 cache suffices. In lean-pressure/
+
+```sh
+LEAN_NUM_THREADS=1 lake build QS.Data.ClockHarmonicMatchedLast
+printf '%s\n' module 'import QS.Data.ClockHarmonicMatchedLast' '#print axioms QS.ClockCurve.Curve.Harmonic.Matched.checkQ5' | lake env lean --stdin
+```
+
+All eleven final register rows under swarm/X245/REGISTER.md. They update
+the descriptions of the draft rows in STATEMENTS.md on this worktree.
+No change to the checks or data hashes, only the definition and soundness
+of the Q5 source they reference.
