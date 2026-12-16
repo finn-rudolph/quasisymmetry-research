@@ -5,6 +5,8 @@ public import QS.Lib.ParticularPlaceLinearApply
 public import QS.Lib.ParticularPlaceLinearProfile
 public import QS.Lib.ParticularPlaceSublineApply
 import QS.Proofs.PlaceTiltLiftBounded
+import QS.Proofs.PlaceTiltLiftBothInput
+import QS.Proofs.PlaceTiltLiftBothConflict
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
@@ -27,7 +29,9 @@ open Pole
 theorem tilt_both (hv : IsPlace v) (hk : 1 < v (d.coord s 0)) {A Z : ℂ}
     (hx : HasLimit v ((d.coord s 0)⁻¹ * d.germX s) A)
     (hy : HasLimit v ((d.coord s 0)⁻¹ * d.coord s 3) Z)
-    (hg : 4 * A ^ 2 + Z ^ 2 = 29 / 16) (ha : A ^ 2 = -3711 / 57904) : False := sorry
+    (hg : 4 * A ^ 2 + Z ^ 2 = 29 / 16) (ha : A ^ 2 = -3711 / 57904) : False := by
+  obtain ⟨_,g,hr,l⟩ := LiftJet.Line.Both.input a hv hk hx hy hg ha
+  exact LiftJet.Line.Both.impossible g hr l
 
 /-- First corrections at a pole with linear tilt and bounded spin.
 The pair of constants t,u in I is common at fixed square y. -/
