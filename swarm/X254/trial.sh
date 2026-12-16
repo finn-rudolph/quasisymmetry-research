@@ -17,6 +17,8 @@ for key in "$@"; do
   measure lake build QS.Proofs.QuarticRigidity"$mod" QS.Lib.QuarticRigidityJacobian
   measure lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -s524288 -j2 \
     -o "scratch/X254_$key.olean" "scratch/X254_$key.lean" | tee "scratch/$key.log"
-  grep -F "'QS.Quartic.Trial.check_$key' depends on axioms:" "scratch/$key.log" | grep -v 'sorryAx'
+  # Lean prints a private module prefix for non-exported trial theorems.
+  grep -F "QS.Quartic.Trial.check_$key' depends on axioms:" "scratch/$key.log"
+  if grep -Fq 'sorryAx' "scratch/$key.log"; then exit 1; fi
   echo "PASS $key"
 done

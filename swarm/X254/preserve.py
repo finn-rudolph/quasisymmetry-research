@@ -62,8 +62,13 @@ def compare(base):
         key = 'QS.Quartic.Ellipse.Half.'+k
         assert u[key] == v[key]
     print('Half C52 checks, guards and applications have the original signatures')
+    def split_body(p):
+        body=p.read_text().split('set_option maxRecDepth 65536')[1].split('\nend\n')[0]
+        return ''.join(body.split())
     for k in [p for p in emitted if name(p).startswith('HalfSplit')]:
-        assert k.read_text().split('@[expose]')[1]==(old/k.name).read_text().split('@[expose]')[1]
+        chunks = sorted(old.glob(k.stem+'Data*.lean'),
+                        key=lambda p: int(p.stem.split('Data')[-1]))
+        assert split_body(k)==''.join(map(split_body,chunks+[old/k.name])), k
     print('Data bytes',sum(p.stat().st_size for p in emitted), 'largest', max(p.stat().st_size for p in emitted))
     seen = set()
     def visit(path):

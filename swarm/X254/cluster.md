@@ -24,6 +24,21 @@ result, axioms, wall and CPU time and peak process RSS.
 The three jobs can run independently. Keep the individual logs even if a later
 trial stops. No production builds above these inputs for the trials.
 
+## Cubic
+
+The direct constant-curvature checks use the same terminal for C32 and
+the bounded Q3 on jetIns, and the zero branch Q3 on zeroIns. Run on a
+private cached copy, 2 cores, 128 GiB, 2h, inside `lean-pressure/`.
+
+```sh
+(cd .. && python3 swarm/X254/gen/cubic.py)
+export LEAN_NUM_THREADS=2
+/usr/bin/time -v lake lean scratch/Cubic.lean
+```
+
+Look for exit zero and printed axioms for `QS.Quartic.Trial.{jc32,bq3,zq3}_direct`.
+The 5 GB local run reached the memory cap on the same input.
+
 ## Production
 
 Await a separate pin after the trial decisions. From the same directory run
