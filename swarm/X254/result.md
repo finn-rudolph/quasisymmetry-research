@@ -1,0 +1,49 @@
+# X254 · 23, quartic transport
+
+**PAUSED for ORCH cluster results.** Candidate `ea768c87babb24ba334800be27fdbcf3d0a28d9d` on X254. No mathematical GAP found. No new admissions, changes of frozen statements or proposed changes of hypotheses. The generated inputs and applications have been checked as described below. The consolidated kernel build of 23 and its post-change dependency comparison are pending.
+
+## Statement and dependency boundary
+
+The verified baseline at `5483043` includes the two endpoint proofs and transfer in [job 33144386](../../rounds/R24/cluster_out/ORCH_targetsX225/targetsX225_33144386.txt). Its quartic sources match the launch checkout `8b508b7`. In the cached launch audit, `QS.QuarticRigidity_of` proves the implication from 22, using just the standard axioms, as does 19. The three closed half-speed comparisons and their applications are clean. The proofs of 23 and 22 reach the same 31 unfinished declarations, 19 in ParticularAlg and 12 in PressurePlace. [The exact list](baseline.txt) records both roots and all ten probes. Those are inherited through 22. The changing count elsewhere in the pressure project is why the comparison uses the launch checkout.
+
+No changes to the role of 22, to the degree-four transport argument, to the guards or to the input normalization. No X250 projection. The new proof of [the zero-T case](../../lean-pressure/QS/Proofs/QuarticRigidityLine.lean) specializes the undivided bounded identity instead of computing a second recurrence. On the open interval each derivative of T vanishes, including 7 and 8. The remainder has x-degree below ten by `Place.small 0 10`. It cannot agree with 414720 n x¹⁰ at infinitely many x for n nonzero. This also explains why the zero branch in the earlier probes can be ignored in choosing the release.
+
+## What is actually stored
+
+Run `swarm/sw run X254 swarm/X254/bytes.py 4bcb1c6 8b508b7 ea768c8`. Counts are bytes of all pressure Lean modules named QuarticRigidity*, including raw inputs, algebra, applications and supporting proofs. The last group includes the unchanged statement and witness files. The four degree-four entries used only by the fifth Euler step count toward degree five. X209 predates the endpoint proof. Use the launch column as the verified comparison.
+
+| Family | X209 | Launch with X225 | Candidate |
+|---|---:|---:|---:|
+| Fixed jets, flow and elimination | 643,900 | 643,900 | 643,077 |
+| T identically zero | 3,049,903 | 3,049,903 | 3,552 |
+| Bounded T | 16,093,109 | 16,093,109 | 9,679,489 |
+| Full speed through degree four | 2,998,013 | 2,998,013 | 2,992,216 |
+| Full speed degree five | 31,194,476 | 31,194,476 | 15,775,729 |
+| Full raw formulas and exclusion | 1,408,309 | 1,408,309 | 1,408,308 |
+| Half speed through degree four | 6,389,041 | 6,389,041 | 5,210,119 |
+| Half speed degree five | 11,863,940 | 11,864,200 | 10,299,921 |
+| Half endpoint checkpoints and proofs | 0 | 79,089,514 | 79,065,714 |
+| Other quartic sources | 207,044 | 207,044 | 197,219 |
+| **Total** | **74,590,254** | **153,680,028** | **126,017,862** |
+
+The 41 data modules occupy 125,714,915 bytes, largest 22,467,035. All are reached by 23. The file-size checks and all numbered file partitions are gone. Polynomial lists still use the existing literal encoding. The difference of 27,662,166 bytes includes the following changes.
+
+* The fixed rows feed the flow, circle and pole argument. The bounded remainder and its two high-derivative coefficients are used both on the line and at a pole. The separate zero-T calculation is gone. Tests of evaluating C32, Q3 and the full bounded Q4 from the small inputs are pending. The bounded Jacobian differentiates the full degree-four shape for Xu and Xv and clips only Xl to three. Slots 62 and 63 supply the last two derivatives in W.
+* The conic polynomials and basis quotients link to the raw formulas used in the pivots, transport and exclusion. The row formulas, exclusion tests and conic identity have distinct mathematical uses. They are unchanged in substance. The old 4 GB partitions of operations are gone. Full-speed degree five drops the component dot tables and the intermediate longitudinal and Jacobian tables. Half degree four and bounded degree four also drop the intermediate correction tables. Remaining shape and wind inputs are shared by several pressure entries. Their necessity is open pending the whole-recurrence tests.
+* Half C52 keeps both original pressure comparisons on `rawBf5` with `fifth 2` and scale 2764800. The unused partial longitudinal test and five-way remainder split are gone. The single direct Laurent remainder check retains the encoding test and both carry guards. X225's checkpoint chain remains provisionally as five mathematical units, the normal, binormal, wind and two endpoint entries. It accounts for most remaining bytes. The original 1,000 s diagnostics reached 116.92 and 115.00 GiB without a verdict. The longer results must decide its fate. No local memory engineering.
+
+## Evidence
+
+* [comparisons.py](comparisons.py) recreated the X240 direct inputs using the launch files, matched the recorded hashes, and checked the actual cluster records, return codes and printed root counts. The 31 range checks, 14 direct columns, half quartic and full quintic correction pairs, corrected bounded pair and transfer passed individually. See `ef98fab:swarm/X240/result.md` for matched times. The 31 direct ranges took 968.10 s wall in aggregate against 1,651.34 s for the split files. The [corrected bounded test](../../rounds/R24/cluster_out/X240_clip/clip_33273070.txt) took 161.591 s wall, 140.672 s CPU and 12096964 KiB RSS against 429.364 s, 217.220 s and 3333408 KiB. The earlier untruncated failure differentiated an unsupported variable in slot 11.
+* [preserve.py](preserve.py) checked all 4,292 retained literal definitions against launch, the nine endpoint, transfer and final application signatures, and every X225 checkpoint body in dependency order. [static.py](static.py) checked the register, 57 index links and forbidden constructs in the 114 quartic files. Both passed on the candidate. Run each with `swarm/sw run X254 swarm/X254/<name>.py`.
+* [The calculation index](../../lean-pressure/CALCULATIONS.md) gives production paths and commands. `swarm/sw run X254 lean-pressure/gen/quartic_release.py --check` passed from a fresh scratch tree at `7763581`. The candidate only removes superseded handwritten helpers after that pin. The generators, data, register and three generated applications are identical. The integer replay obtained zero residuals for both pressure entries and the conic remainder. The driver installs only the named generated applications and the data. The old overwriting hazard for handwritten endpoint applications is eliminated.
+* `SW_MEM_GB=5 LEAN_NUM_THREADS=1 swarm/sw lean-pressure X254 lake build QS.Proofs.QuarticRigidityEntry QS.Proofs.QuarticRigidityDisplacement QS.Proofs.QuarticRigidityLast QS.Tests.IndependentClockInterfaces QS.Tests.PressureP6Interfaces QS.Tests.ParticularInterfaces QS.Tests.ClockInterfaces` passed, 6,925 jobs including cached dependencies. Printed axioms for `rep_u_column`, `rep_v_column`, `rep_beforeAB`, `rep_Zl`, `before5_eq` and `c5` were the three standard ones. Older dependencies emitted linter warnings.
+* With launch artifacts, [links.py](links.py) tested the application changes, [bounded_use.py](bounded_use.py) tested both uses of the bounded calculation, and [direct_use.py](direct_use.py) tested the potential simpler route using [DirectProofs.lean](DirectProofs.lean). These scratch tests take the new closed checks as hypotheses. All eleven printed roots in DirectUse and both in BoundedUse passed with standard axioms. The direct route uses the conic pivot at each degree, scales a terminal coefficient by degree plus one relative to the curl, and uses `before5_eq` for v-degree at least two. To repeat on a launch cache, run the Python file through `swarm/sw run X254`, then `SW_MEM_GB=5 LEAN_NUM_THREADS=1 swarm/sw lean-pressure X254 lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false scratch/DirectUse.lean` or the corresponding `BoundedUse.lean` or `links.lean`. No scratch file is imported in production. These are internal checks.
+
+## Pending decisions
+
+ORCH owns the cluster jobs. See [commands and pins](cluster.md) and the current swarm branch job ledger. No local run remains outstanding.
+
+1. Obtain X240 longU and longV 33272142 and 33272146. If both succeed, replace the two `Eq.trans` paths in quartic_last by direct reductions and remove the X225 machinery. If one succeeds use it independently. Do not infer failure from diagnostic timeouts.
+2. Check X254 full 33296520 and half 33296523 on `96d32c2`, including raw Lean exits and printed axioms in case of the private name filter. Check cubic 33299285 and four 33299286 at `6e5a610`. Prior attempts 33297472 and 33297467 failed at file creation in the cluster quota incident, without a mathematical result. The local cubic test reached the scheduling cap after 55.75 s wall, 40.33 s CPU, peak 4879676 KiB. The new probes retain only a final literal. If successful, integrate the matching direct proofs and remove the corresponding shape and wind checkpoints. In particular a passing whole half C52 test could supersede the entire endpoint computation. Preserve the baseline until the replacement and its applications are verified.
+3. Re-run scratch regeneration and obtain the targeted production check `bash ../swarm/X254/cluster.sh` from lean-pressure in a private cached checkout with the lane files and shared check scripts. Candidate pin above if no simpler route passes, otherwise supply the replacement pin. Compare the three local checks, their uses, both proof roots and the exact reachable declarations. No whole-project build or comparator by this lane.

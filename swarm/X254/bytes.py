@@ -1,4 +1,4 @@
-"""Classify Lean source bytes under all three QuarticRigidity paths."""
+"""Classify source bytes of every Lean module named QuarticRigidity* in the pressure project."""
 from collections import Counter
 import re
 import subprocess as sp

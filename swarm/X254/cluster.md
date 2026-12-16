@@ -6,6 +6,13 @@ The usual integrated pressure cache suffices. Run the commands inside `lean-pres
 
 ## Direct trials
 
+Use 6e5a610 for these trials, including the cubic tests below. The full
+and half checks submitted on 96d32c2 generate the same Lean inputs.
+Inspect the printed axioms and Lean exit separately on that revision
+because the old log filter can miss Lean's private module prefix.
+Subsequent consolidation removed the special zero branch, so those
+trial scripts intentionally use their original pins.
+
 The trial producer extracts only the final jet from the release data and
 reconstructs the shape from the defining tables in Lean. In the zero branch
 it uses `shapeO`. For bounded torsion it retains degree three for the Xl
@@ -41,6 +48,11 @@ The 5 GB local run reached the memory cap on the same input.
 
 ## Production
 
-Await a separate pin after the trial decisions. From the same directory run
-`bash ../swarm/X254/cluster.sh`. This builds 23 and four tests, prints the axioms,
-and compares the reachable open declarations against the pre-change baseline.
+Revision ea768c87babb24ba334800be27fdbcf3d0a28d9d is the consolidated
+candidate with both original endpoint applications and all 41 data modules.
+Use it if directed by ORCH. A simpler passing trial can supersede part of
+this revision. Allow 4 cores, 320 GiB and 8 h for the cached production check.
+From the same directory run `bash ../swarm/X254/cluster.sh`. This builds 23
+and four tests, prints the axioms, and compares reachable open declarations
+against the pre-change baseline. The production script uses no historical
+trial sources or old generated files.
