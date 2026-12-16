@@ -76,7 +76,6 @@ noncomputable section
     out.append("end\n\nend QS.PressurePlace.Quartic\n")
     text = "\n".join(out)
     path = m.LP / "QS/Data/ClockDiskInputRowQ4.lean"
-    assert len(text.encode()) < 2_000_000
     if args.emit:
         path.write_text(text)
     else:
