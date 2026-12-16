@@ -34,8 +34,7 @@ __pycache__/
 !rounds/*/cluster_out/**/*.out
 !rounds/*/cluster_out/**/*.log
 
-# Files over 2 MB kept outside git (rules: nothing larger than 2 MB in git); each is regenerable, see "Large files
-# outside git" in swarm/ORCH/WORKING_MEM.md. Explicit paths only, so that no small evidence file is ignored silently.
+# Regenerable outputs from earlier runs. Keep exclusions specific to the artifact.
 /swarm/M31/runs/cert_iib_*.slp
 /swarm/M31/runs/i3_L10.json
 /swarm/M31/runs/iia_L10.json

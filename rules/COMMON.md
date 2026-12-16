@@ -24,7 +24,7 @@
 
 - Never commit cluster user names, cluster home paths or e-mail addresses. Strip them from logs first.
 - Never commit `reports/notes.md`; it is the user's.
-- Nothing over 2 MB. A file cited as evidence must be in git (write it as `.txt` or `.json`). Regenerable data goes
+- A file cited as evidence must be in git (write it as `.txt` or `.json`). Regenerable data goes
   into `scratch/` (not in git); commit the generator, the command and the sha256.
 
 ## Evidence levels

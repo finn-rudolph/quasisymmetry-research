@@ -26,6 +26,12 @@ unless a concrete obstacle arises and inform ORCH if it does.
 
 ## Comparison results
 
+Start with the unambiguous moves and the generator repair. The two
+endpoint trials are still running. Leave both endpoint choices open
+until ORCH sends their results. Do not edit the X240 worktree. Use
+`git show ef98fab:swarm/X240/result.md` for the first 98 comparisons.
+For the clipped test see [the recorded result](../../rounds/R24/cluster_out/X240_clip/clip_33273070.txt).
+
 Read `290067c:swarm/X240/NOTES.md` and the later X240 report for
 the matched tests. The initial runs passed all 31 ranges, 14 columns,
 the transfer calculation and the Half4 and Full5 corrections directly.
@@ -42,7 +48,7 @@ Put bulky generated algebra and checks in `QS/Data/`, with short
 applications in `QS/Proofs/`. Keep generators under `gen/`. Correct the
 endpoint regeneration hazard in X252. Keep handwritten proof links safe.
 Regenerate in scratch and verify that the final output is reproducible.
-Honor the file size rule separately from the size of each kernel check.
+Keep natural units together. The user removed the project file size limit.
 Update imports, draft data rows, hashes, commands and the index. Replace
 only the superseded material for 23, after verifying the same targets.
 Do not edit frozen files, historical reports or the vacuum project.
@@ -54,3 +60,29 @@ still open. Supply the exact cached build commands to ORCH for large
 runs. Do not rebuild the whole project or run the comparator.
 Commit named paths and sync your lane. Report what changed, what was
 verified and any remaining work.
+
+## Setup
+
+Astra xhigh, 6-7, 5 GB, worktree `~/Code/mhd_wt/X254`. Time limit
+5 hours from 2026-12-16 13:41 EST.
+
+For a short paper and website, keep the argument easy for a fresh agent
+to trace through named lemmas. Before expanding a family of cases, look
+for a mathematical shortcut. For a large new certificate family outside
+your assignment, derive your result from the precise named obligation
+and hand off its inputs, guards, source, consumer and first test to ORCH.
+Keep small checks with their argument. Any module prefix
+restriction above applies to Proofs and Lib. Use lean-pressure/QS/Data/
+for bulky generated material where practical, with its generator in gen/
+and register rows coordinated with ORCH. Point from the mathematical
+lemma to the checked identity and generator. Leave existing files in place.
+Use the pressure guide's targeted end checks. No lane-wide audit or
+comparator. Use cached dependencies. Work on the conceptual
+proof and certificates that naturally fit. Do no memory engineering for
+local limits. For larger builds preserve sources and exact commands,
+commit your work, request a cluster run and return PAUSED if blocked.
+The local cap is for scheduling only. A few hundred GB per job on an
+academic cluster is acceptable. Alert ORCH before costly memory work.
+Choose the simplest version that passes. Test a large direct identity
+on the cluster before splitting a calculation. Optimize only when a
+real obstacle to verification appears.
