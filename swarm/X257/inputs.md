@@ -139,3 +139,11 @@ slot convention. For divergent spin use `scale_divergent` without the
 first inequality argument. `bounded_order` and `divergent_order` give
 the termwise bounds. For A and B the adjusted top weights still require
 the lower-row subtractions. The raw weights above are prior to that step.
+
+[ClockDiskInputCharts](../../lean-pressure/QS/Proofs/ClockDiskInputCharts.lean)
+packages the two omitted quartic columns as `u.c42_charts` and
+`u.c43_charts`. Use the first projection of either theorem for bounded
+spin and the second for divergent spin. With a,b,c,e the cosine and sine
+of (3,1) followed by the cosine and sine of (3,3), the common right sides
+are 24 H⁶ (9e − b) and 72 H⁶ (a − 3c), respectively. The factors coincide
+because h⁴/h = H⁶, while the two sets of normalized variables differ.
