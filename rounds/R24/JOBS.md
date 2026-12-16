@@ -476,3 +476,4 @@ report).
 | 12-16 13:16 | X257/weights | SUB | 33290788 | 41c4515, targeted cached pressure build, 2 cores and 24 GiB, 00:45:00 on mit_preemptable. |
 | 12-16 13:22 | X221/tilt | REQ | - | Direct checks of M3, N3, M4 and M5 at 70e643a. Local M3 and N3 build hit the workstation allocation. See swarm/X221/NOTES.md. |
 | 12-16 13:23 | X221/tilt | SUB | 33291442 | 70e643a, targeted cached pressure build, 2 cores and 64 GiB, 01:00:00 on mit_preemptable. |
+| 12-16 13:27 | X246/windows | REQ | - | Direct window checks of Q, C and M at 48790e5. Initial bound exceeded local memory. See swarm/X246/NOTES.md. |
