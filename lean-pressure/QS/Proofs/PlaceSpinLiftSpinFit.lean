@@ -48,7 +48,7 @@ private theorem equal_eval {K : Type} [CommRing K] {a b : ℕ → K} {N : ℕ}
     simp only [List.all_cons,Bool.and_eq_true,decide_eq_true_eq] at hb
     rw [eval_cons,eval_cons,ih hb.2,equal_mono he hb.1]
 
-private theorem change_slots {c : ℕ → ℂ} (he : ∀ i, i < 39 → c i = e i)
+theorem change_slots {c : ℕ → ℂ} (he : ∀ i, i < 39 → c i = e i)
     {A : CPoly} (hb : A.all (fun r => decide (r.2 < 256^39)) = true) :
     eval (jet h x p Y c) A = eval (jet h x p Y e) A :=
   equal_eval (fun i hi => agree i (he i hi)) hb
@@ -67,24 +67,32 @@ theorem extend (l : Local h v x p Y e) :
   · rw [← change_slots he (by decide +kernel)]; exact l.m
   · rw [exactN,eval_append,eval_negP,hn,add_neg_cancel]
 
-theorem Coeff.fit {A B C : Formula} (m : Coeff h v x p Y e j t b X P U)
-    (hX : A.val (args e j t 1 P U) = X)
-    (hP : B.val (args e j t 1 P U) = P)
-    (hU : C.val (args e j t 1 P U) = U) :
+theorem Coeff.fitAt {R : ℂ} {A B C : Formula} (m : Coeff h v x p Y e j t b X P U)
+    (hX : A.val (args e j t R P U) = X)
+    (hP : B.val (args e j t R P U) = P)
+    (hU : C.val (args e j t R P U) = U) :
     Model.Fit h x p Y (side Proj.first b.r (scale A) (scale B) (scale C) (params b.r))
-      (args e j t 1 P U) e (Proj h v k⁻¹) := by
+      (args e j t R P U) e (Proj h v k⁻¹) := by
   have l := m.data
   have hn := l.rows.motion.nn
   have hi : e 3 = (e 2)⁻¹ := eq_inv_of_mul_eq_one_right l.rows.inv
-  refine ⟨l.rows.motion,Proj.action l.zero _,Proj.short l.zero,l.parameters 1 P U,?_,?_,?_⟩
+  refine ⟨l.rows.motion,Proj.action l.zero _,Proj.short l.zero,l.parameters R P U,?_,?_,?_⟩
   all_goals
     simp only [side,pow_zero,one_mul,J.atC,J.val_prod,J.val_sum,scale,
-      (l.legal 1 P U).speed,jn,val,hX,hP,hU,Int.cast_zero,Int.cast_neg,Int.cast_one,
+      (l.legal R P U).speed,jn,val,hX,hP,hU,Int.cast_zero,Int.cast_neg,Int.cast_one,
       neg_one_mul,← sub_eq_add_neg]
     norm_num [args,hi]
   · convert m.tilt using 2; field_simp
   · convert m.speed using 2; field_simp
   · convert m.spin using 2; field_simp
+
+theorem Coeff.fit {A B C : Formula} (m : Coeff h v x p Y e j t b X P U)
+    (hX : A.val (args e j t 1 P U) = X)
+    (hP : B.val (args e j t 1 P U) = P)
+    (hU : C.val (args e j t 1 P U) = U) :
+    Model.Fit h x p Y (side Proj.first b.r (scale A) (scale B) (scale C) (params b.r))
+      (args e j t 1 P U) e (Proj h v k⁻¹) :=
+  m.fitAt hX hP hU
 
 theorem extracted {B : Model} {a : ℕ → ℂ} (l : Local h v x p Y e)
     (hn : eval (jet h x p Y e) exactN = 0)

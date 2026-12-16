@@ -2,12 +2,15 @@ module
 
 public import QS.Proofs.ParticularPlaceBound
 public import QS.Lib.ParticularPlaceSpinReal
+import QS.Proofs.ClockDiskInput
+import QS.Proofs.PlaceSpinLiftSpinApply
+import QS.Proofs.PlaceSpinLiftSeven
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
-/-! Spin poles with bounded speed. The remaining local input concerns
-the higher coefficients in X151 J. -/
+/-! Spin poles with bounded speed. Project the first correction of X151 J
+and lower C₄₂ before extracting the exceptional obstruction. -/
 
 public section
 
@@ -34,7 +37,11 @@ theorem spin_fine (hv : IsPlace v) (hk : 1 < v (d.coord s 0)) {j r t : ℂ}
     (hs : r = -1 ∨ r = -2 / 3 ∧ t ^ 2 = -1 ∨ r = -7 / 16 ∧ t ^ 2 = 1 / 32) :
     Hcoef d.profiles = 0 ∧
       (r = -1 ∧ (dCoef d.profiles - 3 * j * d.profiles.b 1 1 + 9 * t ^ 2) *
-        (2 * t ^ 2 - 1) + t ^ 2 = 0 ∨ r = -2 / 3 ∧ t ^ 2 = -1) := sorry
+        (2 * t ^ 2 - 1) + t ^ 2 = 0 ∨ r = -2 / 3 ∧ t ^ 2 = -1) := by
+  refine LiftJet.Spin.finish a hv hk hj hx hl ht ht0 he hs (LiftJet.Spin.no_seven a ?_)
+  intro l hl'
+  rw [Quartic.c42_identity a.reg (PressureRowModel.ratesOn_of_riccatiOn a.reg a.rows.1.1) hl',
+    (a.rows.2 l hl').1,mul_zero]
 
 theorem spin_pole (hv : IsPlace v) (hk : 1 < v (d.coord s 0))
     (hx : v (d.germX s) ≤ 1) (hl : v (d.coord s 2 - d.germX s) ≤ 1)
