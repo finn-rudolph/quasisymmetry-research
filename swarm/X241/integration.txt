@@ -1,0 +1,125 @@
+X241 targeted integration checks, 2026-12-16
+Source revision 4fcd4dc859d3ea2a2d1bd4068c83a3004ea820c1
+
+LEAN_NUM_THREADS=1 SW_MEM_GB=5 swarm/sw lean-pressure X241 lake build QS.Proofs.ClockCurveExclusionSpin QS.Proofs.ClockCurveExclusionLocal QS.Proofs.ClockCurveExclusion
+Exit 0. Selected build lines follow.
+⚠ [7877/8037] Replayed QS.Proofs.ClockCurveExclusionLocal
+✔ [8073/8093] Built QS.Lib.ClockSpinTriple (6.5s)
+✔ [8078/8093] Built QS.Lib.ClockSpinFullCheck (8.9s)
+✔ [8083/8093] Built QS.Lib.ClockSpinSecond (1.5s)
+✔ [8093/8097] Built QS.Lib.ClockSpinSlowCheck (27s)
+✔ [8103/8137] Built QS.Lib.ClockSpinHighCheck (26s)
+✔ [8172/8321] Built QS.Proofs.ClockCurveExclusionSpin (1.7s)
+⚠ [8318/8321] Built QS.Proofs.ClockCurveExclusionFilters (1.4s)
+✔ [8320/8321] Built QS.Proofs.ClockCurveExclusion (1.2s)
+Build completed successfully (8321 jobs).
+
+LEAN_NUM_THREADS=1 SW_MEM_GB=5 swarm/sw lean-pressure X241 lake env lean scratch/X241Integration.lean
+Exit 0. The scratch check imported Lean and the three proof modules listed above.
+It checked both constructors and used #print axioms on the roots below.
+collectAxioms checked all declarations in QS.Lib.ClockSpinTriple against propext, Classical.choice and Quot.sound.
+The qsCheckSorries function from lean/check.py traced direct users of sorryAx from the selected roots.
+
+QS.ClockCurve.Curve.SpinJet.Triple.mk (a b d : QS.ActiveClock.Packed) : SpinJet.Triple
+QS.ClockCurve.Curve.Slice.Triple.mk (top mid low : QS.ActiveClock.Packed) : Slice.Triple
+'QS.ClockCurve.Curve.SpinJet.Triple.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.SpinJet.Second.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Slice.Triple.Inputs.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.SpinJet.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.SpinJet.estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.NoEarly.order_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Slow.estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.EndPlace.three_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.EndPlace.Y_over_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Coupled.Data.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Band.leadingN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.IntegerJet.Ready.riccati' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.EndPlace.bounded_parameters' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.EndPlace.divergent_rates' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.EndPlace.local_type' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.NoEarly.refine_all' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Slow.filter' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Full.filter' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurveExclusion.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+QS.Lib.ClockSpinTriple | 68 declarations | only permitted axioms
+QS.ClockCurve.Curve.NoEarly.order_two | 0 direct users of sorryAx reachable
+QS.ClockCurve.Curve.Slow.estimates | 0 direct users of sorryAx reachable
+QS.ClockCurve.Curve.EndPlace.three_fifths | 0 direct users of sorryAx reachable
+QS.ClockCurve.Curve.EndPlace.bounded_parameters | 6 direct users of sorryAx reachable
+  QS.ClockCurve.Curve.Rates.Stationary.full_four_raw
+  QS.ClockCurve.Curve.Rates.Stationary.half_four_raw
+  QS.ClockCurve.Curve.Rates.Stationary.half_two_raw
+  QS.ClockCurve.Curve.Rates.Stationary.negative_half_raw
+  QS.ClockCurve.Curve.Rates.Stationary.three_quarters_raw
+  QS.ClockCurve.Curve.Rates.third_projection_raw
+QS.ClockCurve.Curve.EndPlace.divergent_rates | 4 direct users of sorryAx reachable
+  QS.ClockCurve.Curve.Rates.Fast.second_integer
+  QS.ClockCurve.Curve.Rates.Fast.seven_raw
+  QS.ClockCurve.Curve.Rates.Fast.third_raw
+  QS.ClockCurve.Curve.Rates.third_projection_raw
+QS.ClockCurve.Curve.EndPlace.local_type | 9 direct users of sorryAx reachable
+  QS.ClockCurve.Curve.Rates.Fast.second_integer
+  QS.ClockCurve.Curve.Rates.Fast.seven_raw
+  QS.ClockCurve.Curve.Rates.Fast.third_raw
+  QS.ClockCurve.Curve.Rates.Stationary.full_four_raw
+  QS.ClockCurve.Curve.Rates.Stationary.half_four_raw
+  QS.ClockCurve.Curve.Rates.Stationary.half_two_raw
+  QS.ClockCurve.Curve.Rates.Stationary.negative_half_raw
+  QS.ClockCurve.Curve.Rates.Stationary.three_quarters_raw
+  QS.ClockCurve.Curve.Rates.third_projection_raw
+QS.ClockCurve.Curve.NoEarly.refine_all | 9 direct users of sorryAx reachable
+  QS.ClockCurve.Curve.Rates.Fast.second_integer
+  QS.ClockCurve.Curve.Rates.Fast.seven_raw
+  QS.ClockCurve.Curve.Rates.Fast.third_raw
+  QS.ClockCurve.Curve.Rates.Stationary.full_four_raw
+  QS.ClockCurve.Curve.Rates.Stationary.half_four_raw
+  QS.ClockCurve.Curve.Rates.Stationary.half_two_raw
+  QS.ClockCurve.Curve.Rates.Stationary.negative_half_raw
+  QS.ClockCurve.Curve.Rates.Stationary.three_quarters_raw
+  QS.ClockCurve.Curve.Rates.third_projection_raw
+QS.ClockCurve.Curve.Slow.filter | 2 direct users of sorryAx reachable
+  QS.ClockCurve.Curve.finite_unit
+  QS.ClockCurve.Curve.finite_zero
+QS.ClockCurve.Curve.Full.filter | 13 direct users of sorryAx reachable
+  QS.ClockCurve.Curve.Expansion.half_rows
+  QS.ClockCurve.Curve.Rates.Fast.second_integer
+  QS.ClockCurve.Curve.Rates.Fast.seven_raw
+  QS.ClockCurve.Curve.Rates.Fast.third_raw
+  QS.ClockCurve.Curve.Rates.Stationary.full_four_raw
+  QS.ClockCurve.Curve.Rates.Stationary.half_four_raw
+  QS.ClockCurve.Curve.Rates.Stationary.half_two_raw
+  QS.ClockCurve.Curve.Rates.Stationary.negative_half_raw
+  QS.ClockCurve.Curve.Rates.Stationary.three_quarters_raw
+  QS.ClockCurve.Curve.Rates.third_projection_raw
+  QS.ClockCurve.Curve.finite_unit
+  QS.ClockCurve.Curve.finite_zero
+  QS.ClockCurve.Rational.real_elimination
+QS.ClockCurveExclusion.proof | 28 direct users of sorryAx reachable
+  QS.ClockCurve.Curve.Common.multiple
+  QS.ClockCurve.Curve.Common.rational_A
+  QS.ClockCurve.Curve.Common.residue
+  QS.ClockCurve.Curve.Expansion.half_rows
+  QS.ClockCurve.Curve.Full.resonant_poly
+  QS.ClockCurve.Curve.Half.filter
+  QS.ClockCurve.Curve.Matched.filter
+  QS.ClockCurve.Curve.Rates.Fast.second_integer
+  QS.ClockCurve.Curve.Rates.Fast.seven_raw
+  QS.ClockCurve.Curve.Rates.Fast.third_raw
+  QS.ClockCurve.Curve.Rates.Stationary.full_four_raw
+  QS.ClockCurve.Curve.Rates.Stationary.half_four_raw
+  QS.ClockCurve.Curve.Rates.Stationary.half_two_raw
+  QS.ClockCurve.Curve.Rates.Stationary.negative_half_raw
+  QS.ClockCurve.Curve.Rates.Stationary.three_quarters_raw
+  QS.ClockCurve.Curve.Rates.third_projection_raw
+  QS.ClockCurve.Curve.fast_first
+  QS.ClockCurve.Curve.fast_mixed
+  QS.ClockCurve.Curve.finite_unit
+  QS.ClockCurve.Curve.finite_zero
+  QS.ClockCurve.Curve.first_unit
+  QS.ClockCurve.Curve.first_zero
+  QS.ClockCurve.Curve.linear_first
+  QS.ClockCurve.Curve.linear_mixed
+  QS.ClockCurve.Curve.ordinary_partner
+  QS.ClockCurve.Curve.ordinary_table
+  QS.ClockCurve.Rational.complex_elimination
+  QS.ClockCurve.Rational.real_elimination
