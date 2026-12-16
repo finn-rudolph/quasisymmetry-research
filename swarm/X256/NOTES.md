@@ -1,8 +1,7 @@
-STATUS 11:42 | now: polar jet calculus | since last: read lane, X226 route and review, X157 and X153 sources | next: shared filtration argument for C and M
+STATUS 11:52 | now: DONE | since last: proved Path.polar_rows, builds and axiom checks passed | next: ORCH integration
 
-Worktree X256 based on fd349c2. The assigned theorem is Path.polar_rows in
-lean-pressure/QS/Proofs/TransverseInvPath.lean. See BRIEF.md for scope.
-The existing Projective.Lower.diff uses all of Polar. Derive only the
-needed radial derivative bound directly, so no quartic is assumed.
-Use the actual Correct rows over a general field before specializing to Path.
-See X226/ROUTE.md, final section, for the identities.
+Proof revision a568dbb. See [result.md](result.md) for the argument and
+[checks.txt](checks.txt) for the tests. Path.polar_rows and Path.compact
+are free of sorryAx. No new obligations. Ten inherited ones remain for 13.
+The sandbox prevents sync from locking the worktree index. Direct Git
+commits of the named files with the approved Git command work.
