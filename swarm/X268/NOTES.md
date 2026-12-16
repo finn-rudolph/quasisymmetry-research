@@ -1,2 +1,3 @@
-STATUS 16:17 | now: checking actual stationary weight seven | since last: traced 13, 20, X218 and X265 | next: specialize jets modulo a stable ideal
-Use X224's Rows.Bridge.source_germ for 360 times the actual residual. Companion 13's TransverseAlgStill uses a different Jet.N and a vanishing hypothesis in Fixed.required. We can check both constants directly on the input rows without generated files. For the derivative work on the bounded signed horizon algebra, with curvature still arbitrary. High.reduce's proof retains Y in both error terms. This stronger information should give stability at fixed x,a and signed t.
+STATUS 16:36 | now: DONE | since last: Station.first and Station.second proved and checked | next: ORCH integration
+
+See result.md for the two values and the reuse map. The common Station.comparison uses Rows.Bridge.source_germ, a differential ideal over generic curvature and direct kernel checks. Station.equations retains the factor Y in both low parts. No dependency on unmerged branches. The targeted build and axiom checks pass on b46631c.

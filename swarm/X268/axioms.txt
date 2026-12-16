@@ -1,0 +1,40 @@
+Scratch input at b46631c (scratch/X268_Axioms.lean)
+
+module
+import QS.Proofs.AlgFastBranchPoleTests
+import QS.Proofs.AlgStation
+import QS.Proofs.TransverseAlgStill
+import Mathlib.Tactic.Ring
+
+open QS.ParticularAlg.Fast.Branch
+#print axioms Station.checks
+#print axioms Station.source
+#print axioms Station.velocities
+#print axioms Station.stable
+#print axioms Station.jets
+#print axioms Station.row_res
+#print axioms Station.comparison
+#print axioms Station.first
+#print axioms Station.second
+
+-- Compare the two formulas in companion 13 separately.
+
+example (z : ℂ) : QS.RankTransverse.V.Fast.Projective.Fixed.test 0 z (2/3) = -4096*(1+z^2)/243 := by
+  unfold QS.RankTransverse.V.Fast.Projective.Fixed.test
+  ring
+
+example (z : ℂ) : QS.RankTransverse.V.Fast.Projective.Fixed.test 1 z 1 = -36*z^4-420*z^2-384 := by
+  unfold QS.RankTransverse.V.Fast.Projective.Fixed.test
+  ring
+
+Axiom output, exit 0. Both examples passed.
+
+'QS.ParticularAlg.Fast.Branch.Station.checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Station.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Station.velocities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Station.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Station.jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Station.row_res' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Station.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Station.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Station.second' depends on axioms: [propext, Classical.choice, Quot.sound]
