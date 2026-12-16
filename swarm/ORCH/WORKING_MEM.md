@@ -95,16 +95,18 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   comment fixes are in `ecb1c70` with no proof changes. Await X228/tilt2
   (33312989). Bring back rebuilt dependencies for PlaceZeroSigned,
   ParticularPlaceZero and PlaceTiltLift, then combine with the latest
-  audited work. X228 has X238’s joint cache. X219 has X218 and X257 at
+  audited work. X220 now includes X228 at `9db3ddc`. Refresh X220’s spin checks
+  using X228/tilt2 after it passes, since ParticularPlaceZero is upstream.
+  X228 has X238’s joint cache. X219 has X218 and X257 at
   `7c82298`. Check shared files with X220 and X229. Two X229 checks
   predate heartbeat comments, so recheck the final version.
-- X257 consolidated the fifth degree rows at `c684289`. Await 33300500
+- X257 consolidated the fifth degree rows at `c684289`. Await 33314448
   and updated weight checks at `e8579f3` (33313184). X245 has X257’s
   earlier rows and proofs at `35d6fde`. X266 took only the shared
   quartic portion at `c7ff9ab`. Use the later documented X257 version
   for WeightFour and Five. Retain X245/five job 33302522 through the
-  weight checks and X257/c42 through the X245 and X257 calculations.
-  For bounded integer tests use X266’s `3d433a6` and NOTES.
+  weight checks and X266/jets (33313899), and X257/c42 through the X245 and X257 calculations.
+  X245/Q5 at `94d8a1a` awaits 33313838. For bounded integer tests use X266’s `3d433a6` and NOTES.
 - X262 finished at `3af5bb3` after 33300010 passed. The 25 draft rows
   replace 33. At integration add the index entry from [the report](../X262/result.md#grouping-and-reuse).
   Recheck with the downstream calculations on the cluster. X261/targets at `47b25b0` is staged with 93 verified
