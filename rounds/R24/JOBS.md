@@ -517,3 +517,7 @@ report).
 | 12-16 14:17 | X254/four | OUT | 33296518 | Cancelled before allocation, no stdout or computation. Replacement 33297467 is registered above. |
 | 12-16 14:18 | X257/fiveClean | SUB | 33298498 | c684289, targeted cached pressure build, 2 cores and 380 GiB, 03:00:00 on mit_preemptable. |
 | 12-16 14:20 | X228/affine | OUT | 33289940 | COMPLETED (exit 0:0) on mit_preemptable, node1399, 2 cores, 32G; start 12-16 13:16, end 12-16 14:18, elapsed 1 h 02 (limit 01:30:00); no restart; batch step peak 14.0 GB. No gen_solve output in the log; it ends: `Target checks X228 4ab8ae01eba41745629139ce6e314423059ebc2a passed.`; shell_job rc=0. Logs `rounds/R24/cluster_out/X228_affine/affine_33289940.txt`. Both affine exclusions and both orbit applications passed with standard axioms only. The downstream no_linear and ParticularPlaces.proof retain inherited obligations. |
+| 12-16 14:22 | X219/signed | NOTE | 33289924 | Removed the redundant .lake/build of run-33289924-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 14:22 | X220/spin7b | NOTE | 33289933 | Removed the redundant .lake/build of run-33289933-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 14:22 | X221/tilt | NOTE | 33291442 | Removed the redundant .lake/build of run-33291442-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 14:22 | X245/q5 | NOTE | 33294631 | Removed the redundant .lake/build of run-33294631-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
