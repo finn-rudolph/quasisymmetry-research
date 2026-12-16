@@ -1,0 +1,15 @@
+X264 targeted build and axiom checks. Success lines from Lake and complete #print axioms output.
+Build revision 1dc7c1a, audit revision f659b86. No change to Lean or audit sources between them.
+✔ [7046/7049] Built QS.Proofs.QuarticExampleMoving (13s)
+✔ [7048/7049] Built QS.Proofs.QuarticRigidity_witness (2.8s)
+Build completed successfully (7049 jobs).
+'QS.QuarticExample.helical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.QuarticExample.rows' depends on axioms: [propext]
+'QS.QuarticExample.inverse' depends on axioms: [propext]
+'QS.QuarticExample.Scaled.check_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.QuarticExample.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.QuarticExample.conic_Gc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.QuarticExample.activate_P5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.QuarticExample.Lower.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.QuarticExample.fullSpeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.QuarticRigidity_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]

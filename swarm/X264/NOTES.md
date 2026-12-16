@@ -1,4 +1,10 @@
-STATUS 17:05 | now: verifying axioms and projections | since last: job 33308412 passed, cached witness and nine test targets built | next: record checks and final report
+STATUS 17:07 | now: DONE, both clauses of 23 proved | since last: axiom checks, projections to 22/26/29 and rejection controls passed | next: ORCH integration
+
+See [result.md](result.md) and [the axiom list](checked.txt). No remaining
+obligations. For 26(a) and 29(a) use `QS.QuarticExample.helical`. For 22(a)
+use `QS.QuarticExample.fullSpeed`. [The audit](audit.lean) contains each
+projection verbatim. Keep the matching cache for `QuarticExampleRows` and
+the main JOBS register. No local or cluster run is outstanding.
 
 17:04 resumed on 1dc7c1a. ORCH returned the two checks with propext only.
 The installed cache was accepted without rebuilding the six-row calculation.
