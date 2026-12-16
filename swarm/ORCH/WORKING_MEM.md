@@ -60,22 +60,22 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 ### Integration and handoffs
 
-- Combine the X241 name fix with X214 at `86b4ea4`. Check the duplicate
-  `Slice.Triple` is gone. X227 at `9122517` also needs X256 before the
-  cluster rebuild. Preserve the successful cache of 33272449.
+- Check X214’s incremental audit at `bfc0f74` with X241 before merging.
+  The X227 and X256 work in X256’s tree still needs a cluster check with
+  the cache of 33272449. Include the X241 name fix at integration.
 - Last merged audit at `08efcbf` closed 29 proofs and 33 witnesses. The 11
   remaining witnesses are 20–30. For controls see X178–X181 reviews.
 - Preserve X224’s dependency on the X218 files staged in `7725ac2`. Check
   the final consumers, since the scalar module changed after its first test.
 - For 13 track X226’s remaining norm estimates. Use X227’s data move notes.
   For 25 use X211’s division of work and X241’s `certificates.md` with its
-  referee’s qualification for A and shortcut for C. Assign the shared rows separately.
-  X242 no longer needs them. For 28 use X214’s `slow.md` and first review.
+  referee’s qualification for A and shortcut for C. X257 owns the shared rows.
+  For 28 use X214’s `slow.md` and first review.
 - X238/link depends on successful X238/jets. Use the successful attempt's
   cache. The older X238 worktree lacks X251's proved `cut_span`. Check the
   full closure of 27 on the combined revision.
 - For X240 collect Slurm **batch step** CPU records for all trials.
-  X254 takes 23 after X225 and the relevant comparisons. Follow its
+  X254 takes 23 after the relevant comparisons. Follow its
   [brief](../X254/BRIEF.md). Never regenerate X209 endpoints in place before
   repairing the generator. It can replace two proofs with admissions.
   Defer X250's projection shortcut unless blocked. Then migrate 13 together
