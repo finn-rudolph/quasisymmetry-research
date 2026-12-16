@@ -10,6 +10,10 @@ For [25](../../lean-pressure/statements/ClockCurveExclusion.md), carry out
 item 3 of [X242’s review](../X242/REVIEW.md#recommended-division-of-work).
 See [X258’s handoff](../X258/projection.md), [its review](../X258/REVIEW.md)
 and [the projection script](../X242/review/projection.py).
+Before coding, read X273’s proposed interface via
+`git show 7559498:swarm/X273/NOTES.md`. This includes the coefficient
+ring, maps, degree conventions and shared column signature. Send your
+precise statement and finite field requirements back via ORCH promptly.
 Start with reusable Lean proofs that make the degree bound, scaling,
 reduction and coprimality argument precise. Preserve the exceptional
 values and avoid using the observed second degree as a characteristic
