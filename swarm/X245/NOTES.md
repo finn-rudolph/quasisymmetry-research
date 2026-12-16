@@ -1,4 +1,4 @@
-STATUS 14:16 | now: PAUSED awaiting ORCH caches | since last: corrected Q5 comparison submitted, conditional roots pass | next: cache freshness and final filter axiom checks
+STATUS 14:34 | now: pin 94d8a1a and draft rows ready | since last: verified all 11 hashes and all 10 direct theorem bodies | next: request three cluster builds
 
 Need ClockDiskInputBase, ClockDiskInputBaseFive and dependencies, plus raw C42,Q4,C52,C54 identities once checked. Can use *_of_checks before final checks. Matched additionally needs C53 and Q5 unless a shorter projection works. Investigating.
 
@@ -91,3 +91,21 @@ The comparison data and draft register hashes at e992fa0 are unchanged.
 All mathematical proof source at 28346e7. No open Lean proof outside
 the named finite comparisons and the final invocation check. ORCH
 handles X257 file consolidation. No memory engineering for local limits.
+
+## 14:34 · Single pin for all three builds
+
+Revision `94d8a1a5f61bbb6bc278f46d338c9af5771ab659` includes
+X257's two consolidated inputs from 35d6fde, unchanged. All eleven
+[draft rows](REGISTER.md) match those in `lean-pressure/STATEMENTS.md`.
+Only the five named check files have new hashes. The generator was run
+twice. All eleven hashes passed, and the ten checks are byte-identical
+to their predecessors after removing the new option lines and comments.
+
+Job 33294629 at e992fa0 hit the default kernel limit for both C₅₂ checks.
+No verdict on C₅₄ or the quota-interrupted quartic and solved Q₅ checks.
+Each full comparison now has a justified, local, finite heartbeat limit.
+The six quartic projections get 40 million each, the three pre-solve
+quintic projections 100 million each, and the single solved Q₅ computation
+one billion, including the free solve and differentiation. These are
+allowances, not measurements. No retry on the workstation. X257 validation
+33300500 proceeds independently. No change to frozen inputs or main JOBS.
