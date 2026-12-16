@@ -77,6 +77,11 @@ case ${3:-audit} in
              X229:aa240cb) job=X229/cross ;;
              X219:6a56203) job=X219/signed ;;
              X257:9e8082f) job=X257/five ;;
+             X220:2f3a7d5) job=X220/spin7b
+               cache_job=33284822
+               cache_root=$repo/../out/X220/spin7
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "PlaceSpinLiftDropVerify.lean:24:2:" "$cache_root/slurm-$cache_job.out" ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;

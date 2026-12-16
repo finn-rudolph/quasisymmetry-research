@@ -143,6 +143,11 @@ case "$lane:${revision:0:7}" in
     targets=(QS.Lib.ClockDiskInputFiveCompare QS.Lib.ClockDiskInputFiveCurve)
     roots=(QS.PressurePlace.Quintic.{checked_five,five_of_checks}
            QS.ClockCurve.Curve.five_input_of_checks) ;;
+  X220:2f3a7d5)
+    targets=(QS.Proofs.PlaceSpinLiftSeven)
+    roots=(QS.PressurePlace.LiftJet.Spin.{clearX_ok,Legal.seven_ok,band_degree,seven_test}
+           QS.PressurePlace.LiftJet.Spin.Drop.{admissible,checked}
+           QS.PressurePlace.LiftJet.Spin.{Data.exclude,no_seven}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
