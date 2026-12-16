@@ -36,6 +36,10 @@ section Chart
 
 variable {a : ℝ}
 
+/- The three moving variables of the differential chart are k, 1/k and
+z = -k'/w. Derive their rates using the oscillator in (K-A, kz). This
+avoids dividing by k' at a turn. -/
+
 private theorem relation (h : Given d J a A w l₀) {l : ℝ} (hl : l ∈ J) :
     z d w l ^ 2 + d.k l ^ 2 + (d.k l)⁻¹ ^ 2 = 2 * A := by
   have hs := (orbit h.regular h.conic).sq hl
@@ -164,6 +168,8 @@ private theorem eval_face (h : Given d J a A w l₀) {l : ℝ} (hl : l ∈ J) :
   push_cast
   linear_combination relation h hl
 
+/-- Recover the row polynomial in (K, η) from the chart calculation by
+clearing K¹⁰ and reducing along z² + k² + k⁻² = 2A. -/
 private theorem transfer_sound (h : Given d J a A w l₀) {p j q : CPoly} {L D : ℕ} {F : ℝ → ℝ}
     (ht : transfer p j q L = true) (hL : L ≠ 0)
     (hj : ∀ l ∈ J, val (vars d A w) l j = (D : ℝ) * L * F l) :
@@ -175,18 +181,10 @@ private theorem transfer_sound (h : Given d J a A w l₀) {p j q : CPoly} {L D :
     (addP (mulP face q) (addP (shiftP L 0 (recode p)) (negP (mulP [(1, 20)] j))))
   rw [isNil_eq_true h4] at hr
   have hk : val (vars d A w) l [(1, 20)] = (d.k l) ^ 20 := by
-    simp only [val, eval_cons, eval_nil, Int.cast_one, one_mul, add_zero, mono]
-    rw [show 20 = 1 + 19 by decide, Finset.prod_range_add]
-    rw [Finset.prod_eq_one (s := Finset.range 19) (f := fun i => vars d A w (1+i) l ^
-      digit (1+19) (1+i)) (by
-        intro i _
-        have hlt : 1+19 < 256 ^ (1+i) := by
-          rw [pow_add, pow_one]
-          have : 0 < (256 : ℕ)^i := by positivity
-          omega
-        rw [digit, Nat.div_eq_of_lt hlt, Nat.zero_mod, pow_zero])]
-    simp only [Finset.prod_range_one, mul_one]
-    rfl
+    have hm := (RowLiftAlt.mono_add_units (fun i => vars d A w i l) (i := 0)
+      20 0 (by decide)).1
+    simpa only [val, eval_cons, eval_nil, Int.cast_one, one_mul, add_zero,
+      pow_zero, mul_one, zero_add, mono_zero, show vars d A w 0 l = d.k l from rfl] using hm
   have hs := val_shiftP (x := vars d A w) (l := l) L (recode p)
   rw [eval_code d A w l p h1] at hs
   have hz := eval_face h hl
@@ -206,7 +204,7 @@ variable {a n : ℕ}
 private theorem data_ok (h : Given d J a A w l₀) : QInsOk (vars d A w) J d (data a) := by
   have h0 (j m : ℕ) (hj : j ≤ 3) (hs : TransportPairs.slot j m) (l : ℝ) (hl : l ∈ J) :
       d.modes.a j m l = val (vars d A w) l [] ∧ d.modes.b j m l = val (vars d A w) l [] := by
-    simpa only [val, eval_nil] using h.particular j m (by omega) hs l hl
+    simpa only [val, eval_nil] using h.particular j m hj hs l hl
   refine ⟨⟨fun i j _ hi l _ => b_value d A w i j (by omega) l, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
     fun j h1 h2 l hl => (h0 j j (by omega) ⟨h1, le_rfl, rfl⟩ l hl).1,
     fun j h1 h2 l hl => (h0 j j (by omega) ⟨h1, le_rfl, rfl⟩ l hl).2⟩,
@@ -248,7 +246,9 @@ private theorem radial_table (h : Given d J a A w l₀) :
   exact rep_add (rep_through_low (rep_mul (rep_prefactor h (by decide)) (rep_angInv3 (rep_f3 q)))
     (by decide)) (rep_sum_Icc _ (trans4O (data a)) 1 3 fun _ _ => rep_trans4 q _ (by omega))
 
-private theorem input_ok (h : Given d J a A w l₀) (h1 : 1 ≤ n) (hn : n ≤ 4) :
+/-- The two conics share the sources of the first six rows. This and the
+pivot and row lemmas also apply at a = 2 for the other witness of 22. -/
+theorem input_ok (h : Given d J a A w l₀) (h1 : 1 ≤ n) (hn : n ≤ 4) :
     InsOk (vars d A w) J d n (input a n) := by
   have hq := data_ok h
   refine ⟨h1, env h, ?_, rep_tau h, rep_sig h, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -275,7 +275,7 @@ private theorem input_ok (h : Given d J a A w l₀) (h1 : 1 ≤ n) (hn : n ≤ 4
   · exact rep_angular hq.P (by omega)
   · exact rep_speed hq.P (by unfold B; omega)
 
-private theorem rep_pivot (h : Given d J a A w l₀) {m : ℕ} {Y : Pressure.Triple} {tt : OTab}
+theorem rep_pivot (h : Given d J a A w l₀) {m : ℕ} {Y : Pressure.Triple} {tt : OTab}
     (ht : Rep (vars d A w) J n (Pressure.terminal d Y m) tt)
     (hk : m - 1 - 1 + 1 ≤ n) (hm : 2 ≤ m) :
     Rep (vars d A w) J B (Pressure.axial (Pressure.free d m Y)) (pivot a m tt) := by
@@ -293,7 +293,7 @@ private theorem rep_pivot (h : Given d J a A w l₀) {m : ℕ} {Y : Pressure.Tri
   rw [hn, Nat.cast_mul, Nat.cast_mul, Nat.cast_mul]
   field_simp
 
-private theorem rep_free_column {m : ℕ} {X : Pressure.Triple} {r : OTab} (h : Given d J a A w l₀)
+theorem rep_free_column {m : ℕ} {X : Pressure.Triple} {r : OTab} (h : Given d J a A w l₀)
     (hr : Rep (vars d A w) J B (Pressure.axial fun l => ((m : ℝ)+1) *
       Pressure.coeff (Pressure.terminal d X m) (m-1-1) 1 l) r) {f : OTab}
     (hf : eqvO (mulO B (cstO (a*m*(m-1)) [(1, 256^1+256^3)]) r) f = true) (hm : 2 ≤ m) :
@@ -320,7 +320,10 @@ private theorem rep_free_column {m : ℕ} {X : Pressure.Triple} {r : OTab} (h : 
 
 variable {p q j : CPoly} {m i : ℕ} {t : OTab}
 
-private theorem qsmall (h : Given d J a A w l₀) (hm : 2 ≤ m)
+/- At m = 2,3 read the entire terminal. At m = 4 the checks give
+individual curl entries with the factor m+1 still present. -/
+
+theorem qsmall (h : Given d J a A w l₀) (hm : 2 ≤ m)
     (ht : Rep (vars d A w) J m (Pressure.terminal d (Pressure.shape d m) m) t)
     (hj : finalCheck 64 64 j (↑(2160*a*(m-1) : ℕ)) (256^2) (m-1) 0 t = true)
     (hp : transfer p j q 1 = true) : Raw.Formula d J A w 2160 p (Pressure.Q d m) := by
@@ -334,7 +337,7 @@ private theorem qsmall (h : Given d J a A w l₀) (hm : 2 ≤ m)
   push_cast [Nat.cast_sub (show 1 ≤ m by omega)]
   ring
 
-private theorem csmall (h : Given d J a A w l₀) (hi : i < m)
+theorem csmall (h : Given d J a A w l₀) (hi : i < m)
     (ht : Rep (vars d A w) J m (Pressure.terminal d (Pressure.shape d m) m) t)
     (hj : finalCheck 64 64 j 2160 0 (m-1-i) i t = true)
     (hp : transfer p j q 1 = true) : Raw.Formula d J A w 2160 p (Pressure.C d m i) := by
@@ -347,7 +350,8 @@ private theorem csmall (h : Given d J a A w l₀) (hi : i < m)
   rw [hv]
   push_cast
   ring
-private theorem qlarge (h : Given d J a A w l₀) (hm : 2 ≤ m)
+
+theorem qlarge (h : Given d J a A w l₀) (hm : 2 ≤ m)
     (ht : Rep (vars d A w) J B (Pressure.axial fun l => ((m : ℝ)+1) *
       Pressure.coeff (Pressure.terminal d (Pressure.shape d m) m) (m-1) 0 l) t)
     (hj : finalCheck 64 64 j (↑(2160*a*(m-1) : ℕ)) (256^2) 0 0 t = true)
@@ -361,7 +365,7 @@ private theorem qlarge (h : Given d J a A w l₀) (hm : 2 ≤ m)
   push_cast [Nat.cast_sub (show 1 ≤ m by omega)]
   ring
 
-private theorem clarge (h : Given d J a A w l₀)
+theorem clarge (h : Given d J a A w l₀)
     (ht : Rep (vars d A w) J B (Pressure.axial fun l => ((m : ℝ)+1) *
       Pressure.coeff (Pressure.terminal d (Pressure.shape d m) m) (m-1-i) i l) t)
     (hj : finalCheck 64 64 j 2160 0 0 0 t = true)
@@ -374,7 +378,6 @@ private theorem clarge (h : Given d J a A w l₀)
   rw [hv]
   push_cast
   ring
-
 
 open QS.Quartic.Ellipse.Full
 
