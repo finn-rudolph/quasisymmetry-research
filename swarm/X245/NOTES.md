@@ -1,4 +1,4 @@
-STATUS 14:00 | now: checking projected rows while awaiting cluster | since last: both eliminations and conditional filter applications pass | next: cache-backed build of final roots
+STATUS 14:04 | now: raw Q5 cross-check | since last: C42,C43,Q4,C52,C54 checked in Python, user instructions acknowledged | next: cache-backed roots
 
 Need ClockDiskInputBase, ClockDiskInputBaseFive and dependencies, plus raw C42,Q4,C52,C54 identities once checked. Can use *_of_checks before final checks. Matched additionally needs C53 and Q5 unless a shorter projection works. Investigating.
 
@@ -38,3 +38,14 @@ SW_MEM_GB=5 swarm/sw lean-pressure X245 lake build --no-build QS.Lib.ClockDiskIn
 SW_MEM_GB=5 swarm/sw lean-pressure X245 lake build QS.Proofs.ClockCurveExclusionFilters
 printf '%s\n' module 'import QS.Proofs.ClockCurveExclusionFilters' 'open QS.ClockCurve.Curve' '#print axioms Half.filter' '#print axioms Matched.filter' | SW_MEM_GB=5 swarm/sw lean-pressure X245 lake env lean --stdin
 ```
+
+14:04. Acknowledged 14:00 and 14:03. No local memory engineering, no
+size-driven split or size guards in X245. One direct Laurent certificate
+per ratio. The two data modules give the conic coefficients and the
+steps reducing them to the unit. This makes the proof independent of a
+resultant or Gröbner computation. The separate Lean checks correspond
+to pilot inputs, order four, order-five unsolved inputs, solved Q5,
+and final elimination, for separate dependency and axiom checks.
+X257's staged row52/54 parts are shared sources under his and ORCH's
+control. X245 makes no changes to them. Please flag if the active
+cluster caches require a coordinated refresh.
