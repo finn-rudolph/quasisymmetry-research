@@ -128,6 +128,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 ### Before closing R24
 
+- Redirect the old scratch paths in `84837dc3` and `7be14893` to the
+  [pool archive](HOWTO.md#archived-certificates). Filenames and file hashes are unchanged.
+
 - Use X169 and X170 reviews for graph qualifications. Keep the general pair
   questions open. Use M187's corrected interior proof. Review M187's product
   extension and the M188 and M189 referee extensions before relying on them.
