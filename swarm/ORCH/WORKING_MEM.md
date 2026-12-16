@@ -60,10 +60,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 ### Integration and handoffs
 
-- Check X214’s incremental audit at `bfc0f74` with X241 before merging.
-  Integrate X227 and X256 together at X256 after the `X256/path` check.
-  Include the X241 name fix. Preserve the cache of 33272449.
-- Last merged audit at `08efcbf` closed 29 proofs and 33 witnesses. The 11
+- Integrate X227 and X256 together at X256 after the `X256/path` check.
+  Preserve the cache of 33272449. Keep X241's name fix from main.
+- Last merged audit at `82cd0f9` closed 29 proofs and 33 witnesses. The 11
   remaining witnesses are 20–30. For controls see X178–X181 reviews.
 - X221 uses X220’s eight lift modules from `7f75351` at `fc88b08`. X242
   has X243’s direct expansion from `4e5c76f` at `e992da2`. Keep identical
@@ -95,8 +94,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - Preserve the base cache `out/ORCH/checkX190/run-33126660-0/project/lean-pressure`
   and successful attempts needed for pending merges. Check file counts in
   `~/orcd/.quota`. Use [cluster rules](../../rules/CLUSTER.md) for cleanup.
-  Local `swarm/.state/<ID>.artifacts` holds outputs for X214, X227 and
-  X241. Check source hashes and let Lake verify freshness.
+  Local `swarm/.state/<ID>.artifacts` holds outputs for X227 and X243.
+  Check source hashes and let Lake verify freshness.
 - For the final sandbox see [the replay driver](cluster/pressure_replay.sh).
   Keep `~/lean/mathlib_base` and `~/lean/final_pressure_436` available.
 - The [vacuum comparator diagnosis](../../rounds/R24/N_comparator.md) is separate.
