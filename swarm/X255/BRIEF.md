@@ -18,7 +18,12 @@ residues, the differential identities and the two dimensions. Test the
 construction against the actual data in `IndependentClockExclusionFibre`
 as soon as possible. If a shorter route closes the same comparisons, use it.
 Report precisely what the next proof of support and extraction can apply.
-Prioritize a proved construction over a new collection of conditional lemmas.
+First check whether [the source argument](../X162/fields.md#2-existence-and-differentiation-of-places)
+can guide the choice of places at the start. In `IndependentClockExclusion.proof`
+the use of `site` is existential. The stronger lemma for arbitrary given
+places is optional if a compatible choice suffices throughout, including
+the selection of the clock endpoint. Preserve the frozen theorem and show
+that every comparison uses the same underlying data.
 
 All small proofs within scope are allowed. Use modules under `QS/Lib/` or
 `QS/Proofs/` beginning `IndependentClockExpansion`. Connect the result to
