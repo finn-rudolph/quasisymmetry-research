@@ -98,8 +98,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X245/Q5 at `94d8a1a` awaits 33313838. For bounded integer tests use X266’s `3d433a6` and NOTES.
 - X262 finished at `3af5bb3` after 33300010 passed. The 25 draft rows
   replace 33. At integration add the index entry from [the report](../X262/result.md#grouping-and-reuse).
-  Recheck with the downstream calculations on the cluster. X261/targets at `47b25b0` is staged with 93 verified
-  Data rows on the branch. Submit only if X261/direct passes.
+  Recheck with the downstream calculations on the cluster. X261 has 93 verified Data rows. X261/targets at `47b25b0` is superseded. After X261/direct passes use X263’s new inputs with the X261 targets and circle test in one batch. The three inverse rows feed the direct target too. Use the same target script with the new combined pin and a cache including X263/quartic.
 - For X240 collect Slurm **batch step** CPU records for all trials.
   The direct U trial hit its three-hour limit. X254 notified. Relay V to [X254](../X254/BRIEF.md). Do not regenerate X209
   endpoints in place until the generator preserves both proofs.
