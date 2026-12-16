@@ -1,4 +1,6 @@
-STATUS 11:21 | now: 28 handoff complete, theorem partial | since last: 33272434 OUT ordinary clean, 38 slow roots audited | next: review slow.md and construct compatible expansions
+STATUS 11:39 | now: 28 post-review correction complete, theorem partial | since last: 35756e6 rebuilt through LossEnd, 11 axiom checks clean | next: integrate with main JOBS, retain the five comparisons for follow-up
+
+The source hold from REVIEW_1.md is addressed in result.md. Read result_2.md and slow.md with the review's final section before continuing the five comparisons. No new obligations. All runs finished.
 
 ## RESUME HERE · 16 Dec
 
