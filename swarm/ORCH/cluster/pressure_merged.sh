@@ -121,6 +121,7 @@ case ${3:-audit} in
              X262:7d02856) job=X262/inputs ;;
              X229:237de8c) job=X229/pull ;;
              X261:2e3e3c4) job=X261/direct ;;
+             X229:b8fffbf) job=X229/half ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
