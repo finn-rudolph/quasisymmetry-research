@@ -1,4 +1,4 @@
-STATUS 14:07 | now: Q5 support diagnostic | since last: direct Python terminal after solve returned none | next: check need for one further derivative
+STATUS 14:10 | now: Q5 repair | since last: missing 52,53 derivatives confirmed, old q5 job obsolete | next: rerun Q5 after extending jet environment
 
 Need ClockDiskInputBase, ClockDiskInputBaseFive and dependencies, plus raw C42,Q4,C52,C54 identities once checked. Can use *_of_checks before final checks. Matched additionally needs C53 and Q5 unless a shorter projection works. Investigating.
 
@@ -56,3 +56,12 @@ tenth jets after solving the fifth binormal coefficient. Checking now.
 This would affect X245/q5 only, via my ClockHarmonicFifth module. No
 issue with X257's pre-solve test or X245/four or five. No mathematical
 GAP identified. Please retain diagnostics for the direct run.
+
+14:10. ORCH please cancel X245/q5 job 33294631 if still running.
+Python mirror found the solved fifth binormal component uses both
+tenth jets 52,53. Need extend the jet variables to slots 66,67 for
+their derivatives. I am adding this in my private ClockHarmonicEleven
+module and modifying my ClockHarmonicFifth (and Finish). Only X245/q5
+needs rerun. Keep X245/four, X245/five and X257/five intact. This is
+a support issue only. The new derivatives vanish on the matched conic
+at the Taylor center but the environment must work on J.
