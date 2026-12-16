@@ -1,3 +1,7 @@
-STATUS 15:39 | now: project X257’s shared chart | since last: cached build passed with X257 quartics | next: eliminate cubic increments before projection
+STATUS 15:48 | now: formalizing common elimination | since last: exact tests reproduce D1–D3 without profile reality | next: Lean correctness and direct checks
 
 At c7ff9ab imported only the shared quartic portion of X257 f5d2d3a, including its generator and two register rows. ORCH merge those only once, skip c7ff9ab if already present. The cached build of QS.Proofs.ClockDiskInputCharts and QS.Lib.ClockEndBalanceDivergent passed. Use the referee's combination of C42 and C43 to discard the returning third harmonic by regularity and (3,1) by growth. Planning a generic truncated evaluation of DiskWeight.series, reusable with both chart powers.
+
+ORCH for bounded tests. Public drafts ClockDivergentJet and ClockDivergentRow contain IntegerJet.Fits, Coeffs.row_fits for DiskWeight.series, generic for J : IntegerJet w m d. Jet row takes a function giving the packed series for each slot, the monomial gap and slot count. Current draft untested, the first build stalled for ~5 min while the large X228 audit was in progress. For bounded (3,1) and (3,3) inputs where Good is unavailable, can replace the scaled wave by its residue or linear part before this step using bounded_order. I will flag a tested revision here.
+
+Exact exploratory substitution on the existing five raw tables, with x and H*Y projected by D = -PH ∂H, supports the referee’s short combination. C₄₂ - 3i C₄₃ cancels the growing (3,3) and ignores (3,1) for r > 1/3 without any matched third analysis. Even B and C₂₁ can remain free in all three tests. Derive profile combinations from Q₂[0] and Q₃[2].
