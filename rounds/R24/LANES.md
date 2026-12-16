@@ -1,4 +1,4 @@
-Last updated 2026-12-16 11:49 by the orchestrator
+Last updated 2026-12-16 11:54 by the orchestrator
 
 # Round 24: lanes
 
@@ -228,4 +228,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X220 | bounded tilt and spin corrections for 21 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-16 11:19, 5 h | RUNNING. [Brief](../../swarm/X220/BRIEF.md). Prove the two local coefficient claims for fast motion and spin poles. |
 | X243 | first branch and fractional lift on the clock curve | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 11:25, 5 h | RUNNING. [Brief](../../swarm/X243/BRIEF.md). Prove the two local lifts and rationality in 25. |
 | X228 | two affine pole tests in 21 | worktree, Astra xhigh, 12-13, 5 GB | 2026-12-16 11:27, 5 h | RUNNING. [Brief](../../swarm/X228/BRIEF.md). Prove the two remaining affine comparisons including the exceptional slope. |
-| X256 | polar equations for the transverse kernel in 13 | worktree, Astra xhigh, 14-15, 5 GB | 2026-12-16 11:39, 5 h | RUNNING. [Brief](../../swarm/X256/BRIEF.md). Prove the two polar row estimates under the original hypotheses. |
+| X256 | polar equations for the transverse kernel in 13 | worktree, Astra xhigh, 14-15, 5 GB | 2026-12-16 11:39, 5 h | ENDED. Integration pending. [Both polar estimates proved](../../swarm/X256/result.md). Astra 7,066,360 tokens. |

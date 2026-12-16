@@ -60,18 +60,17 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 ### Integration and handoffs
 
-- Before merging X214, combine the X241 name fix and X227 on top of
-  `86b4ea4` and repeat the incremental check. The first build stopped
-  at the duplicate `Slice.Triple` from X241 and X244.
-
+- Combine the X241 name fix with X214 at `86b4ea4`. Check the duplicate
+  `Slice.Triple` is gone. X227 at `9122517` also needs X256 before the
+  cluster rebuild. Preserve the successful cache of 33272449.
 - Last merged audit at `08efcbf` closed 29 proofs and 33 witnesses. The 11
   remaining witnesses are 20–30. For controls see X178–X181 reviews.
 - Preserve X224’s dependency on the X218 files staged in `7725ac2`. Check
   the final consumers, since the scalar module changed after its first test.
 - For 13 track X226’s remaining norm estimates. Use X227’s data move notes.
   For 25 use X211’s division of work and X241’s `certificates.md` with its
-  referee’s qualification for A and shortcut for C. Check X242 before
-  assigning the shared rows. For 28 use X214’s `slow.md` and first review.
+  referee’s qualification for A and shortcut for C. Assign the shared rows separately.
+  X242 no longer needs them. For 28 use X214’s `slow.md` and first review.
 - X238/link depends on successful X238/jets. Use the successful attempt's
   cache. The older X238 worktree lacks X251's proved `cut_span`. Check the
   full closure of 27 on the combined revision.
