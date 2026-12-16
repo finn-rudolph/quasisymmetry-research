@@ -1,0 +1,23 @@
+cluster_out.py copy of job 33272146 (request X240/longV), 12-16 17:52 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33272146|X240-longV|mit_preemptable|FAILED|3:0|03:18:26|04:00:00|2026-12-16T14:30:57|2026-12-16T17:49:23|2|node2314|8|320G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X240/longV/slurm-%j.out
+33272146.batch|batch||FAILED|3:0|03:18:26||2026-12-16T14:30:57|2026-12-16T17:49:23||node2314|8||146273292K||
+33272146.extern|extern||COMPLETED|0:0|03:18:26||2026-12-16T14:30:57|2026-12-16T17:49:23||node2314|8||||
+
+== Slurm log slurm-33272146.out (1742 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X240/longV/slurm-33272146.out
+host node2314 job 33272146 restart 2 start 2026-12-16T14:31:00-05:00 checkout 7f05ef879: set -eo pipefail; export X_GUARD_GIB=300; tar -xOf ../in/ORCH-X240-00578b668854d38c0ae506834fd5acf5b64835a5.tar swarm/X240/cluster/run.sh | bash -s -- longV 00578b668854d38c0ae506834fd5acf5b64835a5
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+Inputs X225 54830432b243ebbfb0060cfe10508890216a7c57 driver 00578b668854d38c0ae506834fd5acf5b64835a5 cache 33126660 mode longV output job-33272146.7bI0XkCq
+Prebuild -j8 QS.Proofs.QuarticRigidityHalfDirect QS.Proofs.QuarticRigidityLast
+prebuild wall=1043.62 user=727.30 sys=58.87 rss=4787088
+✔ [5998/5999] Built QS.Proofs.QuarticRigidityHalfDirect (6.0s)
+Build completed successfully (5999 jobs).
+X240 {"event":"setup","group":"longV","threads":8,"guard":314572800,"cpu":"AMD EPYC 7543 32-Core Processor","allowed":[8,9,10,11,12,13,14,15],"cgroup":"cgroup","maxKiB":-1,"step":"33272146","tool":"Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)","host":"node2314"}
+X240 {"event":"module","case":"retry-V-8-0","name":"Bench0","rc":-9,"status":"wall-limit","wall":10803.851,"user":10644.275,"sys":80.394,"rss":136568712,"charge":-1,"lifetime":-1,"sha":"17ff28452d2a27096b3e1ba1a8837d816b944137dd22a7c14d3bcc2ccb03eef4","checks":1,"roots":2,"detail":""}
+X240 {"event":"sum","case":"retry-V-8-0","j":8,"status":"wall-limit","n":1,"total":1,"wall":10803.866,"cpu":10724.669,"monitor":5.265,"rss":136568712,"charge":-1,"lifetime":-1}
+X240 {"event":"finish","incomplete":[["retry","V",8]]}
+Command exited with non-zero status 3
+experiment wall=10809.88 user=10649.04 sys=83.06 rss=136568712
+rc=3 end 2026-12-16T17:49:23-05:00
