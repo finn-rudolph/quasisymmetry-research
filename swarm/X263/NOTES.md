@@ -1,4 +1,4 @@
-STATUS 17:23 | now: one-circle test through shared inverse factor | since last: all pole, branch, arc and slice proofs built | next: regeneration and roots after quartic 33321193
+STATUS 17:35 | now: installed quartic, one-circle test rebuilding 13 | since last: 33321193 passed, retired remaining 19 modules | next: cache freshness and targeted root checks
 
 Private branch X263 based on 27814b6. All 55 Proofs and 9 Lib modules traced.
 No gap or frozen changes. Target builds only, 5 GB. Old source retained until
@@ -39,3 +39,16 @@ Run bash swarm/X263/recheck.sh generate and roots. After quartic passes,
 back up remaining 19 replacements with bash lean-pressure/scratch/retire.sh rows,
 run targeted roots with matching cache and run swarm/sw run X263
 lean-pressure/scratch/verify.py. Never run the whole audit here.
+
+33321193 verified all quartic solves together at 3aab0e3 with the standard
+three axioms on both curl identities. Removed the old 19 Lib and Proofs
+modules. ORCH installed the matching artifacts. Use lake build --no-build
+QS.Data.RankMixedQuartic first as in recheck.sh roots.
+
+Integration note for ORCH. In both this tree and X261, statement 13 imports
+RankRowsSrc4 for the degree-three and degree-four inverse coefficients.
+Their names and types are unchanged. Replacing the intermediate tables in
+that import with the common proof invalidates downstream cached builds of
+13. The extra application test QS.Tests.OneCircleWitness in 16 imports 13.
+Running locally, separately from the end checks for 14, 15 and their tests.
+Please include the new RankRowsSrc4 when combining with X261.

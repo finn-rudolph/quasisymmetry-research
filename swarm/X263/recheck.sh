@@ -17,16 +17,22 @@ case "${1:-}" in
     swarm/sw run X263 swarm/X263/compare.py
     ;;
   roots)
+    swarm/sw lean-pressure X263 lake build --no-build QS.Data.RankMixedQuartic
     swarm/sw lean-pressure X263 lake build \
       QS.Proofs.BinormalMixedRigidity QS.Proofs.BinormalMixedRigidity_witness \
       QS.Proofs.BinormalSliceRigidity QS.Proofs.BinormalSliceRigidity_witness \
       QS.Proofs.TransverseInvSource QS.Tests.RankOneInterfaces \
-      QS.Tests.RankSliceInterfaces QS.Tests.OneCircleWitness
+      QS.Tests.RankSliceInterfaces
     cp swarm/X263/axioms.lean.txt "$s/X263.lean"
     swarm/sw lean-pressure X263 lake lean scratch/X263.lean
     ;;
+  downstream)
+    # This application in 16 also imports the entire proof of 13.
+    swarm/sw lean-pressure X263 lake build --no-build QS.Data.RankMixedQuartic
+    swarm/sw lean-pressure X263 lake build QS.Tests.OneCircleWitness
+    ;;
   *)
-    echo 'Usage: bash swarm/X263/recheck.sh generate|roots' >&2
+    echo 'Usage: bash swarm/X263/recheck.sh generate|roots|downstream' >&2
     exit 2
     ;;
 esac
