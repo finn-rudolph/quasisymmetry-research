@@ -55,3 +55,7 @@ Read section 4 at git show 61b343a:swarm/X250/REVIEW.md, including normalization
 ## 2026-12-15 15:02 EST · Submitted
 
 X214/pulse job 33144452, 1b83231, 2 cores, 96 GiB for 1 h. Keep the main JOBS entries at integration. Pause if blocked on this output.
+
+## 2026-12-16 10:49 EST · X214/pulse 33144452
+
+The fifth order identity Pulse.verified passed on 1b83231 using propext only. Stripped log, status and accounting in swarm/X214/scratch/pulse-33144452.txt.
