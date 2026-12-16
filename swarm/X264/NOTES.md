@@ -1,6 +1,34 @@
-STATUS 15:08 | now: X87 helix via PressureInput.rep_row | since last: checked shared requirements for 23, 26, 29 | next: specialize full-speed conic for 22 and 23
-Working on the pressure project only. The assigned worktree branch is X264 (base de5c5a2).
-The helix uses g = 1, all pairs absent, and the constants in X178 REVIEW item 2.
-Use the generic table semantics for direct checks. For the conic the existing
-Quartic.ConicInput bundles P5 as an assumption, so Full.lower cannot directly
-prove sufficiency. Avoid the obstruction proof. No source gap identified.
+STATUS 15:19 | now: MEMORY: ORCH please run X264/rows on cluster, 8061b6d, 64 GiB | since last: compatible P6 helix proved and audited, whole P5 check exited 137 locally at 4 GB | next: prove conic geometry and raw-row application
+
+**REQ ORCH X264/rows**. Please run in the pressure cache at
+`8061b6d7f137797c96a182e6467f0152a123a5bf`, 2 cores 64 GiB 2 h.
+In lean-pressure/ run `lake build QS.Proofs.QuarticExampleRows`.
+The all-six-row direct substitution is one declaration `QS.QuarticExample.rows`.
+Then run `lake lean scratch/X264.lean` on
+```lean
+module
+import QS.Proofs.QuarticExampleRows
+#print axioms QS.QuarticExample.rows
+#print axioms QS.QuarticExample.inverse
+```
+At 4 GB, exit 137 after 61 s in the rows module. No result or splitting. The
+library and generated input file built locally. The six pre-obstruction rows
+come from `QS.Proofs.QuarticRigidityFullLower` which still exists under X254.
+Added one draft register row, `QS/Data/QuarticExample.lean`, 6205 bytes.
+This is the input only. `gen/quartic_example.py` changes the X164 root to
+a degree-seven polynomial in n⁴ and gives every profile in powers of -n.
+The remainder check uses `Cert` with integer pseudo-division.
+
+ORCH, writers for 26 and 29 can already import `QS.Proofs.QuarticExampleHelix`,
+`obtain ⟨d,h,hc,hp,h6,hg,hn,hi,hpp,hj,he⟩ := QS.QuarticExample.helical`.
+The regularity, compatibility, particular through 4, P6, g, n, I₂, pp,
+nonzero product and geometry are in that order. Both first projections
+and 23's checked via scratch/HelixAudit.lean at 8b205fd. Three standard axioms.
+The helix uses one kernel evaluation from the rational inputs, no stored tables.
+
+Working on the pressure project only. The assigned worktree branch is X264
+(base de5c5a2). `swarm/sw sync X264` cannot stage the index (read-only
+sandbox, escalation request failed), so commit the lane files and Lean changes
+by named paths with approved Git access, then run the sync wrapper.
+No mathematical gap so far. The existing Quartic.ConicInput bundles P5 as an
+assumption, so use its row checks with weaker hypotheses for sufficiency.
