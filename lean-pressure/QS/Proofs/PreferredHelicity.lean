@@ -8,13 +8,14 @@ import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import Mathlib.Topology.Covering.Quotient
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import QS.Lib.FrenetCross
-import QS.Proofs.PlaneMeridian
+import QS.Proofs.JointBoozerCompose
+import QS.Proofs.JointBoozerPhase
+import QS.Proofs.PreferredAtlas
 
 /-! Proof of companion 42, `statements/PreferredHelicity.md`.
 
-For one leaf `S` and one primitive representation `(X, M, N, b)`:
+Fix a leaf `S` and a primitive representation `(X, M, N, b)`.
 
 * `W_e ∘ X` and `Z_{e,d} ∘ X` are nonvanishing doubly periodic maps of the plane. They have
   continuous arguments whose periods are the windings of the coordinate cycles.
@@ -24,30 +25,16 @@ For one leaf `S` and one primitive representation `(X, M, N, b)`:
 * With coprime core windings `(k₁, k₂)` (a meridian exists) this forces `(k₁, k₂) = ±(M, -N)`
   and a unimodular winding matrix, so an integral change of basis gives the preferred marking.
 
-The two topological inputs on the leaf are `PreferredLeaf_offAxis` (proved by a half-turn) and
-`PreferredLeaf_meridian` (proved from the label on the meridian half-plane). The latter rests
-on the lemma of planar topology `PreferredPlane_meridian`, proved in
-`QS/Proofs/PlaneMeridian.lean` (`PlaneMeridian_plane`). -/
+The leaf avoids the rotation line by a half-turn argument (`PreferredLeaf_offAxis`).
+For the meridian, `PreferredAtlas.move` transports a small normal circle through
+the joint atlas of 01. The winding stays +1 by `PreferredWinding_transfer`.
+The independent planar result is `QS.PlaneMeridian_plane` in `QS.Proofs.PlaneMeridian`. -/
 
 namespace QS
 
 open Real
 
-/-! ### Topological input -/
-
-/-- Planar topology: a connected regular level curve of `σ` that bounds a compact
-sublevel region around the origin carries a closed loop winding once about the origin. Here `Ω`
-is the open domain of `σ`, not containing the origin. Proved in `QS.Proofs.PlaneMeridian`
-(lifting to the log plane; `PlaneMeridian_no_log` and `PlaneMeridian_two_loops`). -/
-theorem PreferredPlane_meridian {Ω : Set (ℝ × ℝ)} {σ : ℝ × ℝ → ℝ} {t : ℝ} (hΩ : IsOpen Ω)
-    (h0 : (0 : ℝ × ℝ) ∉ Ω) (hσ : ContDiffOn ℝ 1 σ Ω)
-    (hreg : ∀ w ∈ Ω, σ w = t → fderiv ℝ σ w ≠ 0)
-    (hconn : IsConnected {w | w ∈ Ω ∧ σ w = t})
-    (hcpt : IsCompact (insert 0 {w | w ∈ Ω ∧ σ w ≤ t}))
-    (hnhds : insert 0 {w | w ∈ Ω ∧ σ w ≤ t} ∈ nhds (0 : ℝ × ℝ)) :
-    ∃ h : ℝ → ℝ × ℝ, Continuous h ∧ h (2 * π) = h 0 ∧ (∀ v, h v ∈ Ω ∧ σ (h v) = t) ∧
-      (HasWinding h 1 ∨ HasWinding h (-1)) :=
-  PlaneMeridian_plane hΩ h0 hσ hreg hconn hcpt hnhds
+/-! ### Avoiding the rotation line -/
 
 /-- The half-turn about the line through `o` in direction `e`. -/
 theorem PreferredHalfTurn_vec (e y : E3) : rotateVector e π y = (2 * inner ℝ y e) • e - y := by
@@ -229,6 +216,42 @@ theorem PreferredLattice_step {A : ℝ × ℝ → ℝ} {w : ℝ × ℝ} {k : ℝ
     push_cast at h1 ⊢
     linarith
 
+/-- Lift a nonvanishing planar map to a continuous argument. This applies both
+to a chart and to the parameter plane of a moving loop. -/
+theorem PreferredArgument_lift {g : ℝ × ℝ → ℝ × ℝ} (hg : Continuous g) (h0 : ∀ u, g u ≠ 0) :
+    ∃ A : ℝ × ℝ → ℝ, Continuous A ∧
+      ∀ u, ∃ ρ : ℝ, 0 < ρ ∧ g u = (ρ * cos (A u), ρ * sin (A u)) := by
+  let E := Complex.equivRealProdCLM.symm
+  have hne (u) : E (g u) ≠ 0 := (map_ne_zero_iff E E.injective).2 (h0 u)
+  obtain ⟨F, ⟨-, hF⟩, -⟩ := Complex.isCoveringMapOn_exp.existsUnique_continuousMap_lifts
+    ⟨E ∘ g, E.continuous.comp hg⟩ (a₀ := 0) (e₀ := Complex.log (E (g 0)))
+    (Complex.exp_log (hne 0)) hne
+  refine ⟨fun u => (F u).im, Complex.continuous_im.comp F.continuous, fun u =>
+    ⟨Real.exp (F u).re, Real.exp_pos _, ?_⟩⟩
+  have he : Complex.exp (F u) = E (g u) := congrFun hF u
+  change E.symm (E (g u)) = _
+  rw [← he]
+  exact Prod.ext (Complex.exp_re _) (Complex.exp_im _)
+
+/-- The argument increment along a moving closed loop is continuous in time
+and belongs to the discrete period lattice. Hence its winding is constant. -/
+theorem PreferredWinding_transfer {g : ℝ × ℝ → ℝ × ℝ} (hg : Continuous g) (h0 : ∀ z, g z ≠ 0)
+    (hclose : ∀ τ, g (τ, 2 * π) = g (τ, 0)) {k : ℤ}
+    (hw : HasWinding (fun v => g (0, v)) k) : HasWinding (fun v => g (1, v)) k := by
+  obtain ⟨A, hA, hr⟩ := PreferredArgument_lift hg h0
+  have step (τ : ℝ) : ∃ n : ℤ, A (τ, 2 * π) - A (τ, 0) = n * (2 * π) := by
+    obtain ⟨_, hp, he⟩ := hr (τ, 2 * π)
+    obtain ⟨_, hp', he'⟩ := hr (τ, 0)
+    exact PreferredAngle_eq hp hp' (he.symm.trans ((hclose τ).trans he'))
+  have const := PreferredAngle_const (f := fun τ => A (τ, 2 * π) - A (τ, 0)) zero_le_one
+    (by fun_prop) (fun τ _ => step τ)
+  have winding (τ : ℝ) (n : ℤ) (hn : A (τ, 2 * π) - A (τ, 0) = n * (2 * π)) :
+      HasWinding (fun v => g (τ, v)) n :=
+    ⟨by fun_prop, hclose τ, fun v => A (τ, v), by fun_prop, hn, fun v _ => hr _⟩
+  obtain ⟨n, hn⟩ := step 0
+  rw [PreferredWinding_unique hw (winding 0 n hn)]
+  exact winding 1 n (const.trans hn)
+
 /-- A nonvanishing doubly periodic planar map has a continuous argument with integral periods. -/
 theorem PreferredArgument_exists {g : ℝ × ℝ → ℝ × ℝ} (hg : Continuous g) (h0 : ∀ u, g u ≠ 0)
     (hper : ∀ (u : ℝ × ℝ) (a b : ℤ), g (u + ((a : ℝ) * (2 * π), (b : ℝ) * (2 * π))) = g u) :
@@ -236,44 +259,13 @@ theorem PreferredArgument_exists {g : ℝ × ℝ → ℝ × ℝ} (hg : Continuou
       (∀ u, ∃ ρ : ℝ, 0 < ρ ∧ g u = (ρ * cos (A u), ρ * sin (A u))) ∧
       ∀ (u : ℝ × ℝ) (a b : ℤ), A (u + ((a : ℝ) * (2 * π), (b : ℝ) * (2 * π))) =
         A u + ((a * k₁ + b * k₂ : ℤ) : ℝ) * (2 * π) := by
-  set G : ℝ × ℝ → ℂ := fun u => ((g u).1 : ℂ) + ((g u).2 : ℂ) * Complex.I with hG
-  have hGc : Continuous G :=
-    (Complex.continuous_ofReal.comp (continuous_fst.comp hg)).add
-      ((Complex.continuous_ofReal.comp (continuous_snd.comp hg)).mul continuous_const)
-  have hG0 : ∀ u, G u ≠ 0 := by
-    intro u h
-    apply h0 u
-    have h1 := congrArg Complex.re h
-    have h2 := congrArg Complex.im h
-    simp [hG] at h1 h2
-    exact Prod.ext h1 h2
-  have hGp : ∀ (u : ℝ × ℝ) (a b : ℤ), G (u + ((a : ℝ) * (2 * π), (b : ℝ) * (2 * π))) = G u := by
-    intro u a b; simp only [hG, hper]
-  obtain ⟨F, ⟨-, hF⟩, -⟩ := Complex.isCoveringMapOn_exp.existsUnique_continuousMap_lifts
-    ⟨G, hGc⟩ (a₀ := 0) (e₀ := Complex.log (G 0)) (by simp [Complex.exp_log (hG0 0)])
-    (fun u => hG0 u)
-  have hFu : ∀ u, Complex.exp (F u) = G u := fun u => congrFun hF u
-  set A : ℝ × ℝ → ℝ := fun u => (F u).im with hA
-  have hAc : Continuous A := Complex.continuous_im.comp F.continuous
-  have hrep : ∀ u, ∃ ρ : ℝ, 0 < ρ ∧ g u = (ρ * cos (A u), ρ * sin (A u)) := by
-    intro u
-    refine ⟨Real.exp (F u).re, Real.exp_pos _, ?_⟩
-    have h1 := congrArg Complex.re (hFu u)
-    have h2 := congrArg Complex.im (hFu u)
-    rw [Complex.exp_re] at h1
-    rw [Complex.exp_im] at h2
-    simp [hG] at h1 h2
-    exact Prod.ext h1.symm h2.symm
+  obtain ⟨A, hAc, hrep⟩ := PreferredArgument_lift hg h0
   have hstep : ∀ (a b : ℤ) (u : ℝ × ℝ), ∃ n : ℤ,
       A (u + ((a : ℝ) * (2 * π), (b : ℝ) * (2 * π))) - A u = n * (2 * π) := by
     intro a b u
-    obtain ⟨n, hn⟩ := Complex.exp_eq_exp_iff_exists_int.1
-      ((hFu _).trans ((hGp u a b).trans (hFu u).symm))
-    refine ⟨n, ?_⟩
-    have := congrArg Complex.im hn
-    simp at this
-    simp only [hA]
-    linarith
+    obtain ⟨_, hp, he⟩ := hrep (u + ((a : ℝ) * (2 * π), (b : ℝ) * (2 * π)))
+    obtain ⟨_, hp', he'⟩ := hrep u
+    exact PreferredAngle_eq hp hp' (he.symm.trans ((hper u a b).trans he'))
   have hconst : ∀ (a b : ℤ), ∃ n : ℤ, ∀ u : ℝ × ℝ,
       A (u + ((a : ℝ) * (2 * π), (b : ℝ) * (2 * π))) = A u + n * (2 * π) := by
     intro a b
@@ -371,18 +363,6 @@ theorem PreferredPhase_const {b : ℝ → ℝ} (hb : Function.Periodic b (2 * π
 
 /-! ### Lifting through a chart -/
 
-/-- Reduction of an angle into `[0, 2π)`. -/
-theorem PreferredAngle_reduce (x : ℝ) :
-    ∃ k : ℤ, x - k * (2 * π) ∈ Set.Icc 0 (2 * π) := by
-  have hπ : (0 : ℝ) < 2 * π := by positivity
-  refine ⟨⌊x / (2 * π)⌋, ?_, ?_⟩
-  · have h1 := Int.floor_le (x / (2 * π))
-    rw [le_div_iff₀ hπ] at h1
-    linarith
-  · have h2 := Int.lt_floor_add_one (x / (2 * π))
-    rw [div_lt_iff₀ hπ] at h2
-    linarith
-
 /-- An element of `2πℤ` of absolute value below `2π` vanishes. -/
 theorem PreferredLattice_small {k : ℤ} (h : |(k : ℝ) * (2 * π)| < 2 * π) : k = 0 := by
   have hπ : (0 : ℝ) < 2 * π := by positivity
@@ -412,18 +392,11 @@ theorem PreferredChart_covering {S : Set E3} {B : E3 → E3} {s : E3 → ℝ} {X
     · rintro ⟨m, n, rfl⟩
       exact ⟨⟨m, rfl⟩, ⟨n, rfl⟩⟩
   -- the quotient map property, from the compact square
-  set K : Set (ℝ × ℝ) := Set.Icc 0 (2 * π) ×ˢ Set.Icc 0 (2 * π) with hK
-  have hKc : IsCompact K := isCompact_Icc.prod isCompact_Icc
-  have : CompactSpace K := isCompact_iff_compactSpace.1 hKc
+  let K := Set.Icc (0 : ℝ × ℝ) (2 * π, 2 * π)
   have hsurjK : Function.Surjective (f ∘ (Subtype.val : K → ℝ × ℝ)) := by
     rintro ⟨x, hx⟩
-    rw [← hX.range_eq] at hx
-    obtain ⟨u, rfl⟩ := hx
-    obtain ⟨m, hm⟩ := PreferredAngle_reduce u.1
-    obtain ⟨n, hn⟩ := PreferredAngle_reduce u.2
-    refine ⟨⟨(u.1 - m * (2 * π), u.2 - n * (2 * π)), hm, hn⟩, ?_⟩
-    simp only [Function.comp_apply, hf, Subtype.mk.injEq]
-    refine (hX.fibers _ _).2 ⟨⟨-m, ?_⟩, ⟨-n, ?_⟩⟩ <;> push_cast <;> ring
+    obtain ⟨u, hu, he⟩ := PreferredAtlas.square hX hx
+    exact ⟨⟨u, hu⟩, Subtype.ext he⟩
   have hq : Topology.IsQuotientMap f := by
     have hcomp : Continuous (f ∘ (Subtype.val : K → ℝ × ℝ)) := hfc.comp continuous_subtype_val
     exact Topology.IsQuotientMap.of_comp continuous_subtype_val hfc
@@ -498,39 +471,6 @@ theorem PreferredChart_periodic {S : Set E3} {B : E3 → E3} {s : E3 → ℝ} {X
     X (u + ((a : ℝ) * (2 * π), (b : ℝ) * (2 * π))) = X u := by
   refine (hX.fibers _ _).2 ⟨⟨a, ?_⟩, ⟨b, ?_⟩⟩ <;> simp
 
-/-- Solving an integral unimodular system modulo `2π`. -/
-theorem PreferredUnimod_solve {a b' c d : ℤ} (hdet : a * d - b' * c = 1 ∨ a * d - b' * c = -1)
-    {x y : ℝ} {m n : ℤ} (h1 : (a : ℝ) * x + (b' : ℝ) * y = m * (2 * π))
-    (h2 : (c : ℝ) * x + (d : ℝ) * y = n * (2 * π)) :
-    (∃ k : ℤ, x = k * (2 * π)) ∧ ∃ k : ℤ, y = k * (2 * π) := by
-  rcases hdet with h | h
-  · have h' : (a : ℝ) * d - b' * c = 1 := by exact_mod_cast h
-    refine ⟨⟨d * m - b' * n, ?_⟩, ⟨a * n - c * m, ?_⟩⟩ <;> push_cast
-    · linear_combination (d : ℝ) * h1 - (b' : ℝ) * h2 - x * h'
-    · linear_combination (-(c : ℝ)) * h1 + (a : ℝ) * h2 - y * h'
-  · have h' : (a : ℝ) * d - b' * c = -1 := by exact_mod_cast h
-    refine ⟨⟨-(d * m - b' * n), ?_⟩, ⟨-(a * n - c * m), ?_⟩⟩ <;> push_cast
-    · linear_combination (-(d : ℝ)) * h1 + (b' : ℝ) * h2 + x * h'
-    · linear_combination (c : ℝ) * h1 - (a : ℝ) * h2 + y * h'
-
-/-- Boozer rows in a combined direction. -/
-theorem PreferredBoozer_combine {B : E3 → E3} {s : E3 → ℝ} {X : ℝ × ℝ → E3} {b₁ c₁ b₂ c₂ : ℝ}
-    (h1 : HasBoozerCoefficients B s X (1, 0) b₁ c₁) (h2 : HasBoozerCoefficients B s X (0, 1) b₂ c₂)
-    (α β : ℝ) (u : ℝ × ℝ) :
-    inner ℝ (B (X u)) (fderiv ℝ X u (α, β)) = α * b₁ + β * b₂ ∧
-      inner ℝ (gradient s (X u)) (cross (B (X u)) (fderiv ℝ X u (α, β))) /
-        ‖gradient s (X u)‖ ^ 2 = α * c₁ + β * c₂ := by
-  have e : ((α, β) : ℝ × ℝ) = α • ((1, 0) : ℝ × ℝ) + β • ((0, 1) : ℝ × ℝ) := by
-    ext <;> simp
-  obtain ⟨h1b, h1c⟩ := h1 u
-  obtain ⟨h2b, h2c⟩ := h2 u
-  rw [e, map_add, map_smul, map_smul]
-  refine ⟨?_, ?_⟩
-  · rw [inner_add_right, real_inner_smul_right, real_inner_smul_right, h1b, h2b]
-  · rw [cross_add_right', cross_smul_right', cross_smul_right', inner_add_right,
-      real_inner_smul_right, real_inner_smul_right, add_div, mul_div_assoc, mul_div_assoc, h1c,
-      h2c]
-
 /-- An integral unimodular change of angles keeps a primitive representation. -/
 theorem PreferredChart_remark {S : Set E3} {B : E3 → E3} {s : E3 → ℝ} {X : ℝ × ℝ → E3}
     {M N : ℤ} {b : ℝ → ℝ} (h : IsPrimitiveRepresentation S B s X M N b) (a b' c d : ℤ)
@@ -538,86 +478,14 @@ theorem PreferredChart_remark {S : Set E3} {B : E3 → E3} {s : E3 → ℝ} {X :
     IsPrimitiveRepresentation S B s
       (fun u => X ((a : ℝ) * u.1 + (b' : ℝ) * u.2, (c : ℝ) * u.1 + (d : ℝ) * u.2))
       (M * a - N * c) (N * d - M * b') b := by
-  obtain ⟨hX, hcop, hper, hnc, hval⟩ := h
-  set L : ℝ × ℝ →L[ℝ] ℝ × ℝ :=
-    ((a : ℝ) • ContinuousLinearMap.fst ℝ ℝ ℝ + (b' : ℝ) • ContinuousLinearMap.snd ℝ ℝ ℝ).prod
-      ((c : ℝ) • ContinuousLinearMap.fst ℝ ℝ ℝ + (d : ℝ) • ContinuousLinearMap.snd ℝ ℝ ℝ) with hL
-  have hLu : ∀ u : ℝ × ℝ,
-      L u = ((a : ℝ) * u.1 + (b' : ℝ) * u.2, (c : ℝ) * u.1 + (d : ℝ) * u.2) := by
-    intro u; simp [hL]
-  have hfun : (fun u : ℝ × ℝ => X ((a : ℝ) * u.1 + (b' : ℝ) * u.2, (c : ℝ) * u.1 + (d : ℝ) * u.2))
-      = X ∘ L := by
-    funext u; simp [hLu]
-  have hε : ((a * d - b' * c) * (a * d - b' * c) : ℤ) = 1 := by
-    rcases hdet with h | h <;> rw [h] <;> norm_num
-  have hε' : ((a : ℝ) * d - b' * c) * ((a : ℝ) * d - b' * c) = 1 := by exact_mod_cast hε
-  set ε : ℝ := (a : ℝ) * d - b' * c with hεdef
-  have hsurj : Function.Surjective L := by
-    intro v
-    refine ⟨ε • ((d : ℝ) * v.1 - (b' : ℝ) * v.2, (a : ℝ) * v.2 - (c : ℝ) * v.1), ?_⟩
-    rw [hLu]
-    ext <;> simp only [Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
-    · linear_combination v.1 * hε'
-    · linear_combination v.2 * hε'
-  have hinj : Function.Injective L := by
-    intro u u' huu
-    have h0 : L (u - u') = 0 := by rw [map_sub, huu, sub_self]
-    rw [hLu] at h0
-    have h1 : (a : ℝ) * (u - u').1 + (b' : ℝ) * (u - u').2 = 0 := congrArg Prod.fst h0
-    have h2 : (c : ℝ) * (u - u').1 + (d : ℝ) * (u - u').2 = 0 := congrArg Prod.snd h0
-    have e1 : (u - u').1 = 0 := by
-      linear_combination ε * (d : ℝ) * h1 - ε * (b' : ℝ) * h2 - (u - u').1 * hε'
-    have e2 : (u - u').2 = 0 := by
-      linear_combination -(ε * (c : ℝ)) * h1 + ε * (a : ℝ) * h2 - (u - u').2 * hε'
-    exact sub_eq_zero.1 (Prod.ext e1 e2)
-  have hXd : Differentiable ℝ X := hX.contDiff.differentiable one_ne_zero
-  have hD : ∀ u w : ℝ × ℝ, fderiv ℝ (X ∘ L) u w = fderiv ℝ X (L u) (L w) := by
-    intro u w
-    rw [fderiv_comp u (hXd (L u)) L.differentiableAt, L.fderiv]
-    rfl
-  have hMN : IsCoprime M N := by
-    rw [Int.isCoprime_iff_gcd_eq_one, Int.gcd_eq_natAbs]; exact hcop
-  have key : IsCoprime (M * a - N * c) (N * d - M * b') := by
-    obtain ⟨x, y, hxy⟩ := hMN
-    rcases hdet with h | h
-    · exact ⟨x * d + y * b', x * c + y * a, by linear_combination (a * d - b' * c) * hxy + h⟩
-    · exact ⟨-(x * d + y * b'), -(x * c + y * a),
-        by linear_combination -(a * d - b' * c) * hxy - h⟩
-  rw [Int.isCoprime_iff_gcd_eq_one, Int.gcd_eq_natAbs] at key
-  obtain ⟨bθ, bφ, cθ, cφ, hθ, hφ⟩ := hX.coefficients
-  rw [hfun]
-  refine ⟨⟨hX.contDiff.comp L.contDiff, ?_, ?_, ?_, ?_⟩, key, hper, hnc, ?_⟩
-  · rw [Set.range_comp, Set.range_eq_univ.mpr hsurj, Set.image_univ, hX.range_eq]
-  · intro u v
-    rw [Function.comp_apply, Function.comp_apply, hX.fibers, hLu, hLu]
-    simp only [SameAngle]
-    constructor
-    · rintro ⟨⟨m, hm⟩, ⟨n, hn⟩⟩
-      exact PreferredUnimod_solve hdet (x := u.1 - v.1) (y := u.2 - v.2) (m := m) (n := n)
-        (by linear_combination hm) (by linear_combination hn)
-    · rintro ⟨⟨m, hm⟩, ⟨n, hn⟩⟩
-      exact ⟨⟨a * m + b' * n, by push_cast; linear_combination (a : ℝ) * hm + (b' : ℝ) * hn⟩,
-        ⟨c * m + d * n, by push_cast; linear_combination (c : ℝ) * hm + (d : ℝ) * hn⟩⟩
-  · intro u
-    have : fderiv ℝ (X ∘ L) u = (fderiv ℝ X (L u)).comp L := by
-      ext w <;> simp [hD]
-    rw [this, ContinuousLinearMap.coe_comp]
-    exact (hX.immersion (L u)).comp hinj
-  · refine ⟨(a : ℝ) * bθ + (c : ℝ) * bφ, (b' : ℝ) * bθ + (d : ℝ) * bφ,
-      (a : ℝ) * cθ + (c : ℝ) * cφ, (b' : ℝ) * cθ + (d : ℝ) * cφ, fun u => ?_, fun u => ?_⟩
-    · have hL1 : L (1, 0) = ((a : ℝ), (c : ℝ)) := by rw [hLu]; simp
-      dsimp only
-      rw [hD, hL1, Function.comp_apply]
-      exact PreferredBoozer_combine hθ hφ a c (L u)
-    · have hL2 : L (0, 1) = ((b' : ℝ), (d : ℝ)) := by rw [hLu]; simp
-      dsimp only
-      rw [hD, hL2, Function.comp_apply]
-      exact PreferredBoozer_combine hθ hφ b' d (L u)
-  · intro u
-    rw [Function.comp_apply, hval (L u), hLu]
-    congr 1
-    push_cast
-    ring
+  let L : Matrix (Fin 2) (Fin 2) ℤ := !![a, b'; c, d]
+  have hL : IsUnit L.det := by
+    rw [Matrix.det_fin_two, Int.isUnit_iff]
+    exact hdet
+  have chart := JointBoozer.isJointChart_changeAngles h.1 hL 0
+  have phase := JointBoozer.phase_change_pair h.2 hL (d := 0)
+    (Y := fun u => X (changeAngles L 0 u)) (fun _ => rfl)
+  simpa [IsPrimitiveRepresentation, changeAngles, L] using And.intro chart phase
 
 /-! ### Rotations and the two projections -/
 
@@ -775,7 +643,7 @@ theorem PreferredAxis_direction {U Γ : Set E3} {B : E3 → E3} {p s : E3 → �
   · rw [norm_smul, hx2, norm_inv, Real.norm_eq_abs, abs_of_pos hr, inv_mul_cancel₀ hr.ne']
   · rw [real_inner_smul_left, hx1, mul_zero]
 
-/-! ### The meridian half-plane -/
+/-! ### Transport of a small meridian -/
 
 /-- On the half-plane through `o + r d` spanned by `d` and `e`, the core projection is the
 planar coordinate. -/
@@ -791,253 +659,67 @@ theorem PreferredMeridian_core {o e d : E3} (he : ‖e‖ = 1) (hd : ‖d‖ = 1
   simp only [coreProjection, hy, hin, hn]
   ext <;> simp
 
-/-- Every rotation orbit off the line meets the open meridian half-plane through `d`. -/
-theorem PreferredRot_toHalfPlane {o e d : E3} (he : ‖e‖ = 1) (hde : inner ℝ d e = 0) {x : E3}
-    (hx : azimuthProjection o e d x ≠ 0) :
-    ∃ v : ℝ, 0 < (azimuthProjection o e d (rotatePoint o e v x)).1 ∧
-      (azimuthProjection o e d (rotatePoint o e v x)).2 = 0 := by
-  have key : ∀ a b : ℝ, (a, b) ≠ 0 →
-      ∃ v : ℝ, 0 < cos v * a - sin v * b ∧ sin v * a + cos v * b = 0 := by
-    intro a b hab
-    set z : ℂ := ⟨a, b⟩ with hz'
-    have hz : z ≠ 0 := by
-      intro h
-      apply hab
-      have h1 : a = 0 := by simpa [z] using congrArg Complex.re h
-      have h2 : b = 0 := by simpa [z] using congrArg Complex.im h
-      exact Prod.ext h1 h2
-    have hρ : 0 < ‖z‖ := norm_pos_iff.2 hz
-    have ha : a = ‖z‖ * cos (Complex.arg z) := (Complex.norm_mul_cos_arg z).symm
-    have hb : b = ‖z‖ * sin (Complex.arg z) := (Complex.norm_mul_sin_arg z).symm
-    refine ⟨-Complex.arg z, ?_, ?_⟩
-    · have e1 : cos (-Complex.arg z) * a - sin (-Complex.arg z) * b = ‖z‖ := by
-        rw [cos_neg, sin_neg, ha, hb]
-        linear_combination ‖z‖ * sin_sq_add_cos_sq (Complex.arg z)
-      rw [e1]; exact hρ
-    · rw [cos_neg, sin_neg, ha, hb]; ring
-  obtain ⟨v, h1, h2⟩ := key (azimuthProjection o e d x).1 (azimuthProjection o e d x).2
-    (by rwa [Prod.mk.eta])
-  exact ⟨v, by rw [PreferredRot_azimuth he hde]; exact h1,
-    by rw [PreferredRot_azimuth he hde]; exact h2⟩
-
-/-- The leaf carries a meridian: the planar lemma applied to the label on the meridian
-half-plane. The half-plane meets the circle only at `o + r d`, misses the rotation line on
-`inside`, and the label is regular there because its gradient is normal to the rotation. -/
-theorem PreferredLeaf_meridian : ∀ (U Γ : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ),
-    IsAngularFilling U Γ B p s I →
-      ∀ (o e : E3) (r : ℝ), IsAxisCircle Γ o e r → IsRotationSymmetry U Γ B s I o e →
-        ∀ t ∈ I, ∃ h : ℝ → E3, Continuous h ∧ (∀ v, h v ∈ leaf (U \ Γ) s t) ∧
-          h (2 * π) = h 0 ∧ (HasWinding (fun v => coreProjection o e r (h v)) 1 ∨
-            HasWinding (fun v => coreProjection o e r (h v)) (-1)) := by
-  intro U Γ B p s I hF o e r hΓ hR t ht
+/-- A small normal circle in the punctured filling, with counterclockwise
+core projection in the plane of (radial displacement, signed height). -/
+theorem PreferredMeridian_small {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
+    (hF : IsAngularFilling U Γ B p s I) {o e : E3} {r : ℝ} (hΓ : IsAxisCircle Γ o e r) :
+    ∃ γ : ℝ → E3, Continuous γ ∧ (∀ v, γ v ∈ U \ Γ) ∧ Function.Periodic γ (2 * π) ∧
+      HasWinding (fun v => coreProjection o e r (γ v)) 1 := by
   obtain ⟨d, hd, hde⟩ := PreferredAxis_direction hF hΓ
-  have he : ‖e‖ = 1 := hΓ.1
-  have hr : 0 < r := hΓ.2.1
-  have hee : inner ℝ e e = (1 : ℝ) := by rw [real_inner_self_eq_norm_sq, he, one_pow]
-  have hdd : inner ℝ d d = (1 : ℝ) := by rw [real_inner_self_eq_norm_sq, hd, one_pow]
-  have hed : inner ℝ e d = 0 := by rw [real_inner_comm]; exact hde
-  have hdc : inner ℝ d (cross e d) = 0 := by rw [real_inner_comm]; exact inner_cross_self_right e d
-  have hec : inner ℝ e (cross e d) = 0 := by rw [real_inner_comm]; exact inner_cross_self_left e d
-  set V := U \ Γ with hV
-  have hVo : IsOpen V := hF.label.isOpen
-  have hsI : ∀ x ∈ V, s x ∈ I := fun x hx => by rw [← hF.label.image_eq]; exact ⟨x, hx, rfl⟩
-  -- the half-plane
-  set L : ℝ × ℝ →L[ℝ] E3 :=
-    (ContinuousLinearMap.fst ℝ ℝ ℝ).smulRight d + (ContinuousLinearMap.snd ℝ ℝ ℝ).smulRight e
-    with hL
-  set φ : ℝ × ℝ → E3 := fun w => o + (r + w.1) • d + w.2 • e with hφ
-  have hLw : ∀ w : ℝ × ℝ, L w = w.1 • d + w.2 • e := fun w => by simp [hL]
-  have hφL : ∀ w, φ w = (o + r • d) + L w := by
-    intro w
-    simp only [hφ, hLw, add_smul]
-    abel
-  have hφc : Continuous φ := by
-    have : φ = fun w => (o + r • d) + L w := funext hφL
-    rw [this]; fun_prop
-  have hφd : ContDiff ℝ 1 φ := by
-    have : φ = fun w => (o + r • d) + L w := funext hφL
-    rw [this]; exact contDiff_const.add L.contDiff
-  have hcore : ∀ w : ℝ × ℝ, 0 < r + w.1 → coreProjection o e r (φ w) = w :=
-    fun w hw => PreferredMeridian_core he hd hde hw
-  have hφin : ∀ w : ℝ × ℝ,
-      inner ℝ (φ w - o) (cross e d) = 0 ∧ inner ℝ (φ w - o) d = r + w.1 := by
-    intro w
-    have hy : φ w - o = (r + w.1) • d + w.2 • e := by simp only [hφ]; abel
-    rw [hy]
-    simp only [inner_add_left, real_inner_smul_left, hdc, hec, hdd, hed]
-    constructor <;> ring
-  have hφ0 : φ 0 ∈ Γ := by
-    have h0 : φ 0 - o = r • d := by simp only [hφ]; simp
+  let φ := fun w : ℝ × ℝ => o + (r + w.1) • d + w.2 • e
+  have hφ : Continuous φ := by unfold φ; fun_prop
+  have hbase : φ 0 ∈ Γ := by
     rw [hΓ.2.2]
+    have eq : φ 0 - o = r • d := by simp [φ]
     refine ⟨?_, ?_⟩
-    · rw [h0, real_inner_smul_left, hde, mul_zero]
-    · rw [h0, norm_smul, hd, mul_one, Real.norm_eq_abs, abs_of_pos hr]
-  have hΓcore : ∀ x ∈ Γ, coreProjection o e r x = 0 := by
-    intro x hx
-    rw [hΓ.2.2] at hx
-    obtain ⟨h1, h2⟩ := hx
-    simp only [coreProjection, h1, zero_smul, sub_zero, h2, sub_self, Prod.mk_zero_zero]
-  have hφΓ : ∀ w : ℝ × ℝ, 0 < r + w.1 → φ w ∈ Γ → w = 0 := fun w hw hwΓ => by
-    rw [← hcore w hw, hΓcore _ hwΓ]
-  have hoff : ∀ x ∈ V, inner ℝ (x - o) d = 0 → inner ℝ (x - o) (cross e d) = 0 → False := by
-    intro x hx h1 h2
-    exact PreferredLeaf_offAxis U Γ B p s I hF o e r hΓ hR (s x) (hsI x hx) d hd hde x ⟨hx, rfl⟩
-      (by simp only [azimuthProjection, h1, h2, Prod.mk_zero_zero])
-  have hdecomp : ∀ x : E3, inner ℝ (x - o) (cross e d) = 0 →
-      φ (inner ℝ (x - o) d - r, inner ℝ (x - o) e) = x := by
-    intro x hx
-    have hf := eq_frame_sum he hd hed (x - o)
-    rw [hx, zero_smul, add_zero] at hf
-    have h3 : x - o = inner ℝ (x - o) d • d + inner ℝ (x - o) e • e := hf.trans (add_comm _ _)
-    have h2 : r + (inner ℝ (x - o) d - r) = inner ℝ (x - o) d := by ring
-    simp only [hφ, h2]
-    rw [add_assoc, ← h3]
-    abel
-  -- the planar data
-  set Ω : Set (ℝ × ℝ) := {w | 0 < r + w.1 ∧ φ w ∈ V} with hΩ
-  set σ : ℝ × ℝ → ℝ := fun w => s (φ w) with hσ
-  have hpo : IsOpen {w : ℝ × ℝ | 0 < r + w.1} :=
-    isOpen_lt continuous_const (continuous_const.add continuous_fst)
-  have hΩo : IsOpen Ω := hpo.inter (hVo.preimage hφc)
-  have h0Ω : (0 : ℝ × ℝ) ∉ Ω := fun h => h.2.2 hφ0
-  have hσd : ContDiffOn ℝ 1 σ Ω :=
-    (hF.label.smooth.of_le (by simp)).comp hφd.contDiffOn (fun w hw => hw.2)
-  have hreg : ∀ w ∈ Ω, σ w = t → fderiv ℝ σ w ≠ 0 := by
-    intro w hw _ hzero
-    have hxV : φ w ∈ V := hw.2
-    have hsd : DifferentiableAt ℝ s (φ w) :=
-      (hF.label.smooth.contDiffAt (hVo.mem_nhds hxV)).differentiableAt (by simp)
-    have hφD : HasFDerivAt φ L w := by
-      have : φ = fun w => (o + r • d) + L w := funext hφL
-      rw [this]; exact L.hasFDerivAt.const_add _
-    have hσD : HasFDerivAt σ ((fderiv ℝ s (φ w)).comp L) w := hsd.hasFDerivAt.comp w hφD
-    rw [hσD.fderiv] at hzero
-    have h1 : fderiv ℝ s (φ w) d = 0 := by
-      have := congrArg (fun T : ℝ × ℝ →L[ℝ] ℝ => T (1, 0)) hzero
-      simpa [hLw] using this
-    have h2 : fderiv ℝ s (φ w) e = 0 := by
-      have := congrArg (fun T : ℝ × ℝ →L[ℝ] ℝ => T (0, 1)) hzero
-      simpa [hLw] using this
-    -- the derivative along the rotation vanishes
-    set x := φ w with hx
-    have hrotD : HasDerivAt (fun v : ℝ => rotatePoint o e v x) (cross e (x - o)) 0 := by
-      have h := ((((hasDerivAt_cos 0).smul_const (x - o)).add
-        ((hasDerivAt_sin 0).smul_const (cross e (x - o)))).add
-        ((((hasDerivAt_const (0 : ℝ) (1 : ℝ)).sub (hasDerivAt_cos 0)).mul_const
-          (inner ℝ (x - o) e)).smul_const e)).const_add o
-      convert h using 1 <;> simp [rotatePoint, rotateVector]
-    have hconst : ∀ v, s (rotatePoint o e v x) = s x := by
-      intro v
-      have h := (hR v).2.2 (s x) (hsI x hxV)
-      have hmem : rotatePoint o e v x ∈ leaf V s (s x) := by
-        rw [← h]; exact ⟨x, ⟨hxV, rfl⟩, rfl⟩
-      exact hmem.2
-    have hg : HasDerivAt (fun v => s (rotatePoint o e v x)) (fderiv ℝ s x (cross e (x - o))) 0 :=
-      hsd.hasFDerivAt.comp_hasDerivAt_of_eq 0 hrotD (by simp [rotatePoint, rotateVector])
-    have hg0 : fderiv ℝ s x (cross e (x - o)) = 0 := by
-      have heq : (fun v => s (rotatePoint o e v x)) = fun _ => s x := funext hconst
-      rw [heq] at hg
-      exact hg.unique (hasDerivAt_const 0 (s x))
-    have hy : x - o = (r + w.1) • d + w.2 • e := by simp only [hx, hφ]; abel
-    rw [hy, cross_add_right', cross_smul_right', cross_smul_right', cross_self_eq_zero, smul_zero,
-      add_zero, map_smul, smul_eq_mul] at hg0
-    have h3 : fderiv ℝ s x (cross e d) = 0 :=
-      (mul_eq_zero.1 hg0).resolve_left hw.1.ne'
-    have hG : ∀ y : E3, inner ℝ (gradient s x) y = fderiv ℝ s x y := by
-      intro y; rw [gradient, InnerProductSpace.toDual_symm_apply]
-    have hframe := eq_frame_sum he hd hed (gradient s x)
-    rw [hG, hG, hG, h1, h2, h3, zero_smul, zero_smul, zero_smul, add_zero, add_zero] at hframe
-    exact hF.label.regular x hxV hframe
-  -- compactness from `inside`, cut by the closed half-plane
-  set P : Set E3 := {x | inner ℝ (x - o) (cross e d) = 0 ∧ 0 ≤ inner ℝ (x - o) d} with hP
-  have hc1 : Continuous fun x : E3 => inner ℝ (x - o) (cross e d) :=
-    (continuous_id.sub continuous_const).inner continuous_const
-  have hc2 : Continuous fun x : E3 => inner ℝ (x - o) d :=
-    (continuous_id.sub continuous_const).inner continuous_const
-  have hPc : IsClosed P := (isClosed_eq hc1 continuous_const).inter (isClosed_le continuous_const hc2)
-  have hReq : coreProjection o e r '' (inside U Γ s t ∩ P) = insert 0 {w | w ∈ Ω ∧ σ w ≤ t} := by
-    ext w
-    constructor
-    · rintro ⟨x, ⟨hxin, hx1, hx2⟩, rfl⟩
-      rcases hxin with hxΓ | ⟨hxV, hxt⟩
-      · exact Or.inl (hΓcore x hxΓ)
-      · have hpos : 0 < r + (inner ℝ (x - o) d - r) := by
-          have hne : inner ℝ (x - o) d ≠ 0 := fun h0 => hoff x hxV h0 hx1
-          have := lt_of_le_of_ne hx2 (Ne.symm hne)
-          linarith
-        have hxφ := hdecomp x hx1
-        refine Or.inr ?_
-        rw [← hxφ, hcore _ hpos]
-        refine ⟨⟨hpos, ?_⟩, ?_⟩
-        · rw [hxφ]; exact hxV
-        · show s (φ _) ≤ t
-          rw [hxφ]; exact hxt
-    · rintro (rfl | ⟨⟨hpos, hwV⟩, hwt⟩)
-      · refine ⟨φ 0, ⟨Or.inl hφ0, (hφin 0).1, ?_⟩, hΓcore _ hφ0⟩
-        rw [(hφin 0).2]; simpa using hr.le
-      · refine ⟨φ w, ⟨Or.inr ⟨hwV, hwt⟩, (hφin w).1, ?_⟩, hcore w hpos⟩
-        rw [(hφin w).2]; exact hpos.le
-  have hcpt : IsCompact (insert 0 {w | w ∈ Ω ∧ σ w ≤ t}) := by
-    rw [← hReq]
-    exact ((hF.enclosed t ht).1.inter_right hPc).image (PreferredCore_continuous o e r)
-  have hnhds : insert 0 {w | w ∈ Ω ∧ σ w ≤ t} ∈ nhds (0 : ℝ × ℝ) := by
-    have hopen : IsOpen {w : ℝ × ℝ | 0 < r + w.1 ∧ φ w ∈ interior (inside U Γ s t)} :=
-      hpo.inter (isOpen_interior.preimage hφc)
-    have h0mem : (0 : ℝ × ℝ) ∈ {w : ℝ × ℝ | 0 < r + w.1 ∧ φ w ∈ interior (inside U Γ s t)} :=
-      ⟨by simpa using hr, (hF.enclosed t ht).2 hφ0⟩
-    refine Filter.mem_of_superset (hopen.mem_nhds h0mem) ?_
-    rintro w ⟨hpos, hwin⟩
-    rcases interior_subset hwin with hwΓ | ⟨hwV, hwt⟩
-    · exact Or.inl (hφΓ w hpos hwΓ)
-    · exact Or.inr ⟨⟨hpos, hwV⟩, hwt⟩
-  -- the level curve is the core projection of the leaf, hence connected
-  have hLeq : coreProjection o e r '' leaf V s t = {w | w ∈ Ω ∧ σ w = t} := by
-    ext w
-    constructor
-    · rintro ⟨x, hxS, rfl⟩
-      have hxaz := PreferredLeaf_offAxis U Γ B p s I hF o e r hΓ hR t ht d hd hde x hxS
-      obtain ⟨v, hv1, hv2⟩ := PreferredRot_toHalfPlane he hde hxaz
-      set y := rotatePoint o e v x with hy
-      have hyS : y ∈ leaf V s t := by
-        have h := (hR v).2.2 t ht
-        rw [← h]; exact ⟨x, hxS, rfl⟩
-      have hy2 : inner ℝ (y - o) (cross e d) = 0 := hv2
-      have hy1 : 0 < inner ℝ (y - o) d := hv1
-      have hyφ := hdecomp y hy2
-      have hpos : 0 < r + (inner ℝ (y - o) d - r) := by linarith
-      rw [← PreferredRot_core he r v x, ← hy, ← hyφ,
-        hcore (inner ℝ (y - o) d - r, inner ℝ (y - o) e) hpos]
-      refine ⟨⟨hpos, ?_⟩, ?_⟩
-      · rw [hyφ]; exact hyS.1
-      · show s (φ _) = t
-        rw [hyφ]; exact hyS.2
-    · rintro ⟨⟨hpos, hwV⟩, hwt⟩
-      exact ⟨φ w, ⟨hwV, hwt⟩, hcore w hpos⟩
-  have hconn : IsConnected {w | w ∈ Ω ∧ σ w = t} := by
-    rw [← hLeq]
-    exact (hF.label.connected t ht).image _ (PreferredCore_continuous o e r).continuousOn
-  obtain ⟨h, hhc, hh2π, hhΩ, hwind⟩ :=
-    PreferredPlane_meridian hΩo h0Ω hσd hreg hconn hcpt hnhds
-  have hback : (fun v => coreProjection o e r (φ (h v))) = h :=
-    funext fun v => hcore (h v) (hhΩ v).1.1
-  refine ⟨fun v => φ (h v), hφc.comp hhc, fun v => ⟨(hhΩ v).1.2, (hhΩ v).2⟩,
-    by simp only [hh2π], ?_⟩
-  beta_reduce
-  rw [hback]
-  exact hwind
+    · rw [eq, real_inner_smul_left, hde, mul_zero]
+    · rw [eq, norm_smul, hd, mul_one, Real.norm_eq_abs, abs_of_pos hΓ.2.1]
+  have ho : IsOpen {w : ℝ × ℝ | φ w ∈ U ∧ 0 < r + w.1} :=
+    (hF.equilibrium.isOpen.preimage hφ).inter
+      (isOpen_lt continuous_const (continuous_const.add continuous_fst))
+  obtain ⟨δ, hδ, hb⟩ := Metric.isOpen_iff.mp ho 0 ⟨hF.axis.1 hbase, by simpa using hΓ.2.1⟩
+  obtain ⟨ε, hε, hεδ⟩ := exists_between hδ
+  let w := fun v => (ε * cos v, ε * sin v)
+  have wc : Continuous w := by unfold w; fun_prop
+  have wp : Function.Periodic w (2 * π) := fun v => by simp [w]
+  have inside (v) : φ (w v) ∈ U ∧ 0 < r + (w v).1 := by
+    apply hb
+    simp only [Metric.mem_ball, dist_zero_right, w, Prod.norm_mk, Real.norm_eq_abs, abs_mul,
+      abs_of_pos hε, max_lt_iff]
+    exact ⟨(mul_le_of_le_one_right hε.le (abs_cos_le_one v)).trans_lt hεδ,
+      (mul_le_of_le_one_right hε.le (abs_sin_le_one v)).trans_lt hεδ⟩
+  have proj (v) : coreProjection o e r (φ (w v)) = w v :=
+    PreferredMeridian_core hΓ.1 hd hde (inside v).2
+  refine ⟨φ ∘ w, hφ.comp wc, fun v => ⟨(inside v).1, ?_⟩, wp.comp φ, ?_⟩
+  · intro hv
+    change φ (w v) ∈ Γ at hv
+    rw [hΓ.2.2] at hv
+    obtain ⟨h₁, h₂⟩ := hv
+    have hz : w v = 0 := by
+      rw [← proj]
+      simp only [coreProjection, h₁, zero_smul, sub_zero, h₂, sub_self, Prod.mk_zero_zero]
+    have hcs : cos v = 0 ∧ sin v = 0 := by simpa [w, Prod.mk_eq_zero, hε.ne'] using hz
+    simpa [hcs.1, hcs.2] using sin_sq_add_cos_sq v
+  · simp only [Function.comp_apply, proj]
+    exact ⟨wc.continuousOn, wp.eq, id, continuous_id.continuousOn, by simp,
+      fun _ _ => ⟨ε, hε, rfl⟩⟩
+
+/-- Every leaf carries a loop of core winding +1. No rotation symmetry is
+needed here. The sign of the preferred marking is fixed separately below. -/
+theorem PreferredLeaf_meridian {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
+    (hF : IsAngularFilling U Γ B p s I) {o e : E3} {r : ℝ} (hΓ : IsAxisCircle Γ o e r)
+    {t : ℝ} (ht : t ∈ I) :
+    ∃ h : ℝ → E3, Continuous h ∧ (∀ v, h v ∈ leaf (U \ Γ) s t) ∧
+      Function.Periodic h (2 * π) ∧ HasWinding (fun v => coreProjection o e r (h v)) 1 := by
+  obtain ⟨γ, hc, hγ, hp, hw⟩ := PreferredMeridian_small hF hΓ
+  obtain ⟨H, hH, hm, hper, hstart, hend⟩ := PreferredAtlas.move hF ht hc hγ hp
+  refine ⟨fun v => H (1, v), hH.comp (continuous_const.prodMk continuous_id), hend, hper 1, ?_⟩
+  apply PreferredWinding_transfer ((PreferredCore_continuous o e r).comp hH)
+    (fun z => PreferredCore_ne_zero hΓ (hm z).2)
+    (fun τ => congrArg (coreProjection o e r) (hper τ).eq)
+  simpa only [Function.comp_apply, hstart] using hw
 
 /-! ### Integer algebra -/
-
-theorem PreferredInt_perp {p q a b : ℤ} (hpq : IsCoprime p q) (h : p * a + q * b = 0) :
-    ∃ j : ℤ, a = -(j * q) ∧ b = j * p := by
-  obtain ⟨x, y, hxy⟩ := hpq
-  refine ⟨x * b - y * a, ?_, ?_⟩
-  · linear_combination x * h - a * hxy
-  · linear_combination y * h - b * hxy
-
-theorem PreferredInt_unit {j a b : ℤ} (h : IsCoprime (j * a) (j * b)) : j = 1 ∨ j = -1 := by
-  obtain ⟨x, y, hxy⟩ := h
-  exact Int.isUnit_iff.mp (IsUnit.of_mul_eq_one (x * a + y * b) (by linear_combination hxy))
 
 /-- The core windings are `±(M, -N)` and the winding matrix is unimodular. -/
 theorem PreferredInt_main {M N p q k₁ k₂ n₁ n₂ : ℤ} (hMN : IsCoprime M N) (hk : IsCoprime k₁ k₂)
@@ -1045,26 +727,16 @@ theorem PreferredInt_main {M N p q k₁ k₂ n₁ n₂ : ℤ} (hMN : IsCoprime M
     ((k₁ = M ∧ k₂ = -N) ∨ (k₁ = -M ∧ k₂ = N)) ∧
       (k₁ * n₂ - k₂ * n₁ = 1 ∨ k₁ * n₂ - k₂ * n₁ = -1) := by
   have hpq : IsCoprime p q := ⟨n₁, n₂, by linear_combination hZ⟩
-  obtain ⟨j, hj1, hj2⟩ := PreferredInt_perp hpq hW
-  obtain ⟨i, hi1, hi2⟩ := PreferredInt_perp hpq (show p * M + q * (-N) = 0 by linear_combination hB)
-  have hN : N = -(i * p) := by linear_combination -hi2
-  have hj : j = 1 ∨ j = -1 := by
-    apply PreferredInt_unit (a := -q) (b := p)
-    rw [hj1, hj2] at hk
-    convert hk using 2; ring
-  have hi : i = 1 ∨ i = -1 := by
-    apply PreferredInt_unit (a := -q) (b := -p)
-    rw [hi1, hN] at hMN
-    convert hMN using 2 <;> ring
-  refine ⟨?_, ?_⟩
-  · rcases hj with rfl | rfl <;> rcases hi with rfl | rfl
-    · exact Or.inl ⟨by linear_combination hj1 - hi1, by linear_combination hj2 + hN⟩
-    · exact Or.inr ⟨by linear_combination hj1 + hi1, by linear_combination hj2 - hN⟩
-    · exact Or.inr ⟨by linear_combination hj1 + hi1, by linear_combination hj2 - hN⟩
-    · exact Or.inl ⟨by linear_combination hj1 - hi1, by linear_combination hj2 + hN⟩
-  · rcases hj with rfl | rfl
-    · right; linear_combination n₂ * hj1 - n₁ * hj2 - hZ
-    · left; linear_combination n₂ * hj1 - n₁ * hj2 + hZ
+  -- The orbit is primitive by its azimuth. Both (M, -N) and the core
+  -- winding pair are primitive normals to it, hence equal to ±(q, -p).
+  have phase := JointBoozer.pair_of_parallel hpq.symm hMN (by linear_combination -hB)
+  have core := JointBoozer.pair_of_parallel hpq.symm.neg_right hk (by linear_combination hW)
+  constructor
+  · rcases core with ⟨e, f⟩ | ⟨e, f⟩ <;> rcases phase with ⟨i, j⟩ | ⟨i, j⟩ <;>
+      simp [e, f, i, j]
+  · rcases core with ⟨e, f⟩ | ⟨e, f⟩ <;> rw [e, f]
+    · left; linear_combination hZ
+    · right; linear_combination -hZ
 
 /-! ### One representation -/
 
@@ -1160,11 +832,11 @@ theorem PreferredRep_main {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I 
         exact_mod_cast Int.one_le_abs hne
       nlinarith [pi_pos]
     exact hne' (PreferredPhase_const hper (by positivity) hfc hconst hjump u₁ u₂)
-  have hMN : IsCoprime M N := by
-    rw [Int.isCoprime_iff_gcd_eq_one, Int.gcd_eq_natAbs]; exact hph.1
+  have hMN := JointBoozer.isCoprime_of_coprime hph.1
   -- a meridian on the leaf makes the core windings coprime
   have hk : IsCoprime k₁ k₂ := by
-    obtain ⟨h, hhc, hhS, hh2π, hwind⟩ := PreferredLeaf_meridian U Γ B p s I hF o e r hΓ hR t ht
+    obtain ⟨h, hhc, hhS, hp, hwind⟩ := PreferredLeaf_meridian hF hΓ ht
+    have hh2π := hp.eq
     obtain ⟨u₀, hu₀⟩ : h 0 ∈ Set.range X := hX.range_eq ▸ hhS 0
     obtain ⟨c', hcc', hc0', hcX'⟩ := PreferredChart_lift hX h hhc hhS u₀ hu₀.symm
     obtain ⟨⟨a, ha⟩, ⟨b', hb'⟩⟩ := (hX.fibers (c' (2 * π)) u₀).1 (by
@@ -1179,11 +851,7 @@ theorem PreferredRep_main {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I 
       · simp only [hc1', hc0', hAWlat]; ring
       · beta_reduce
         rw [← hcX' v hv]; exact hAWrep (c' v)
-    rcases hwind with hw | hw
-    · have := PreferredWinding_unique hw hloop
-      exact ⟨a, b', by linarith⟩
-    · have := PreferredWinding_unique hw hloop
-      exact ⟨-a, -b', by linarith⟩
+    exact ⟨a, b', (PreferredWinding_unique hwind hloop).symm⟩
   exact ⟨k₁, k₂, n₁, n₂, hWwind, hZwind, PreferredInt_main hMN hk hB hW hZ⟩
 
 /-! ### One leaf -/
@@ -1224,6 +892,8 @@ theorem PreferredLeaf_exists {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} 
   obtain ⟨k₁, k₂, n₁, n₂, hW, hZ, -, hdet⟩ := PreferredRep_main hF hΓf hRf ht hrep hd hdf
   set δ : ℤ := k₁ * n₂ - k₂ * n₁ with hδ
   have hδ2 : δ * δ = 1 := by rcases hdet with h | h <;> rw [h] <;> norm_num
+  -- The inverse winding matrix times diag(-1, 1) gives core winding -1
+  -- on the first cycle and positive azimuth on the second.
   refine ⟨fun u => X (((-(δ * n₂) : ℤ) : ℝ) * u.1 + ((-(δ * k₂) : ℤ) : ℝ) * u.2,
       ((δ * n₁ : ℤ) : ℝ) * u.1 + ((δ * k₁ : ℤ) : ℝ) * u.2),
     M * (-(δ * n₂)) - N * (δ * n₁), N * (δ * k₁) - M * (-(δ * k₂)), b,
