@@ -1,4 +1,4 @@
-Last updated 2026-12-16 14:14 by the orchestrator
+Last updated 2026-12-16 14:16 by the orchestrator
 
 # Round 24: lanes
 
@@ -19,14 +19,27 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ### Lean proof organization
 
-- User approved the [staged cleanup](../../swarm/X252/result.md) at 14:40 on 15 Dec.
-  [Calculation index](../../lean-pressure/CALCULATIONS.md). Keep named applications in Proofs.
-  Finish X225. Defer X250’s shortcut for 23 unless a real obstacle appears.
-  1. X254 checks whether the large generated files for 23 are needed at all.
-     Remove unnecessary intermediates. Use X240 for the two endpoint decisions.
-  2. X261 moves 13's checks together, including the 142 X227 outputs and
-     the X204 and X226 scripts that read Lean files.
-  3. Move 14's large checks after 13. Keep the index and generator links current.
+The user approved the [staged cleanup](../../swarm/X252/result.md) and
+[calculation index](../../lean-pressure/CALCULATIONS.md) on 15 Dec.
+On 16 Dec the user requested consolidation across the pressure proof only.
+Use mathematical boundaries. Drop unnecessary intermediate steps and
+keep brief applications in Proofs. No file size target.
+
+The inventory at `84c0b1c` covers 2,288 Proofs, 1,395 Lib and 39 Data files.
+The counts include applications and mixed modules. They identify what to
+inspect, not how many files to remove.
+
+| Area | Scope and action |
+|---|---|
+| 23 | X254 checks the 391 X209 and X225 outputs. Use X240 for both endpoints. Defer X250’s shortcut unless blocked. |
+| 13 | After 23, X261 checks the 304 X204, X226 and X227 files, including the 142 outputs of X227’s generator. |
+| 14 | After 13, X263 checks the 55 X190, X201 and M245 files and nine M245 RankRows helpers in Lib. Check shared uses in 15. |
+| C43 and other registered inputs | X262 checks M213’s divisions of A, B, S and Wv, and the remaining package generators including the row lift. |
+| Pending branches | X257 combines eight files into two fifth-order rows, coordinated with X245. X228 and X246 remove redundant generator limits. |
+
+The smaller X222, M212 and M233 groups showed no size-driven splits.
+Follow the [large calculation policy](../../lean-pressure/README.md#large-calculations)
+on every branch at integration.
 
 - **Mixed pole certificates for 25.** After X258’s shared equations, prove
   the polynomial minors and the two specializations in
@@ -69,7 +82,9 @@ X260 reserved for [the support estimates in 28](../../swarm/X260/BRIEF.md), Astr
 
 X261 reserved for [moving the generated calculations for 13](../../swarm/X261/BRIEF.md) after 23, Astra xhigh.
 
-Next free IDs: M263 (Claude, on hold), X263 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X263 reserved for [the mixed calculations in 14](../../swarm/X263/BRIEF.md) after 13, Astra xhigh.
+
+Next free IDs: M264 (Claude, on hold), X264 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.

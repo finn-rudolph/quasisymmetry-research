@@ -18,11 +18,16 @@ Start with [the X227 handoff](../X227/result.md#pointers-for-a-later-data-move).
 At `ce3ad34`, the 142 outputs of `swarm/X227/rows.py` account for 69,399
 lines. See [the publication review](../X252/result.md) for all three
 interdependent families, including X204 and X226. Inspect their generator
-inputs before moving anything. Keep the work of X256 in view. Test a
+inputs before moving anything. First try to dispense with intermediates
+by computing the identities directly. Explicitly remove the former file
+size guard in the replacement for X227’s rows.py. Group by mathematical
+identity, combining arbitrary numbered divisions into natural modules.
+Check the entire family, including X204 and X226. Explain any remaining
+large tables or splits. Keep the work of X256 in view. Test a
 representative mixed file first. Leave short named applications to
 mathematical objects and hypotheses in Proofs. Extract the bulky
-calculations. Avoid increasing the number of cases or changing proof
-terms and do not split checks to fit the workstation. If the cleanest
+calculations. Keep the mathematical claims and guards fixed. Shorter proofs are
+welcome. Do not split checks to fit the workstation. If the cleanest
 solution preserves a small generated helper with its application,
 identify it in your report.
 

@@ -46,7 +46,9 @@ steps before making decisions. Carry this restart instruction into every handoff
   demonstrated obstacle. During outages defer large builds. Take simple speedups.
   Larger optimization needs a measured benefit that justifies complexity.
 - **No project file size limit.** The user removed the 2 MB rule on 16 Dec.
-  Never split files just for size, including work begun under older briefs.
+  Group by mathematical identity. Consolidate past size-only partitions in
+  the pressure proof, including pending branches and generators. The user
+  explicitly excludes (N) from this audit and cleanup.
 - Put all remaining bulky generated algebra and checks in `QS/Data/` with
   generators in `gen/`, commands and hashes in the register and links in
   [the calculation index](../../lean-pressure/CALCULATIONS.md). Keep short
@@ -87,15 +89,19 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - Combine X257/c42, q4 and five caches for the applications at `9e8082f`.
   X219 has X218 and X257 at `7c82298`.
   X245 at `01b51e1` uses X257’s inputs from `027ae49` except the weights.
-  Supply the five cache to both worktrees. Keep X257/c42 until all
-  three X245 comparisons at `e992fa0` have finished. X246/windows
+  The first five run uses the old 8 files. X257 owns their consolidation.
+  Share its replacement with X245 when verified. Retain X257/c42 until
+  the X245 four and five checks and corrected Q5 at `28346e7` finish. X246/windows
   at `48790e5` is the cache for the new Data module path.
-  Keep the three X219 proofs staged at `177652e` and their cache (`X219stage`).
+  Keep X219stage and X219signed. Lake confirmed the signed check at `6a56203`.
+- X238 and X259 await integration. X238 and X228 have duplicate job rows.
+  Verify the requests before keeping the main register.
 - For X240 collect Slurm **batch step** CPU records for all trials.
   Relay endpoint results to [X254](../X254/BRIEF.md). Do not regenerate X209
   endpoints in place until the generator preserves both proofs.
-  Defer X250's projection shortcut unless blocked. Then [X261](../X261/BRIEF.md)
-  handles 13, followed by 14. Defer X236 until full profiling.
+  Defer X250's projection shortcut unless blocked. See the [pressure inventory](../../rounds/R24/LANES.md#lean-proof-organization)
+  for X254, X257, X262 and the subsequent work on 13 and 14. Check affine
+  and rational generators on X228 and X246. Defer X236 until full profiling.
 
 ### Recovery
 
