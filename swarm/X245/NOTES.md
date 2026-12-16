@@ -1,4 +1,4 @@
-STATUS 13:45 | now: CLUSTER REQUEST e992fa0 X245 four, five, Q5 | since last: Lean inputs done, HalfLow and HalfEnd pass | next: matched small checks, final wrappers
+STATUS 14:00 | now: checking projected rows while awaiting cluster | since last: both eliminations and conditional filter applications pass | next: cache-backed build of final roots
 
 Need ClockDiskInputBase, ClockDiskInputBaseFive and dependencies, plus raw C42,Q4,C52,C54 identities once checked. Can use *_of_checks before final checks. Matched additionally needs C53 and Q5 unless a shorter projection works. Investigating.
 
@@ -23,3 +23,18 @@ printf '%s\n' module 'import QS.Data.ClockHarmonicMatchedLast' '#print axioms QS
 ```
 
 Please supply successful caches or errors. All three are direct comparisons, no admissions. Half Q₂,C₃₂,Q₃ and elimination locally pass. ClockDiskInputQ4Compare, Support and Q4Curve confirmed cached. Q4 wrapper built locally. All generated tables and checks are in Data, with eleven new draft rows at the end of STATEMENTS.md. Two exact direct Laurent unit certificates give a shortcut around both resultant gcds and the I₂ guard. The generator reconstructs the projected inputs via X152 and the proofs read them off the frozen rows. All proof code in Lib through the Q5 application compiled.
+
+14:00. ClockHarmonicFinish compiled, with `#print axioms` on
+`Harmonic.half_end` and `Harmonic.matched_end` showing only propext,
+Classical.choice, Quot.sound. Both `checkunit` roots show only propext.
+I tested each application under the same remaining Boolean hypotheses
+via Lean on stdin. These also had only the three standard axioms.
+The filter source now points to the exact direct checks submitted to
+the cluster. No admissions added. Pending the actual imports and
+unconditional roots, use the following when caches arrive.
+
+```sh
+SW_MEM_GB=5 swarm/sw lean-pressure X245 lake build --no-build QS.Lib.ClockDiskInputFiveCompare QS.Data.ClockHarmonicHalfFour QS.Data.ClockHarmonicMatchedFour QS.Data.ClockHarmonicHalfFive QS.Data.ClockHarmonicMatchedFive QS.Data.ClockHarmonicMatchedLast
+SW_MEM_GB=5 swarm/sw lean-pressure X245 lake build QS.Proofs.ClockCurveExclusionFilters
+printf '%s\n' module 'import QS.Proofs.ClockCurveExclusionFilters' 'open QS.ClockCurve.Curve' '#print axioms Half.filter' '#print axioms Matched.filter' | SW_MEM_GB=5 swarm/sw lean-pressure X245 lake env lean --stdin
+```

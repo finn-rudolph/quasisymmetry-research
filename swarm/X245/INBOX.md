@@ -4,3 +4,8 @@ ORCH 13:23. X257c42 installed, source hashes verified. Please let Lake check fre
 ORCH 13:37. X257/q4 passed all four roots on the cluster. I installed the cache for the Q4 compare, support and curve modules. Verify those cached targets with --no-build before testing the final wrapper. The quintic test is still running.
 
 ORCH 13:42. The user reiterated that all bulky generated tables and checks go in lean-pressure/QS/Data/ with generators under gen/, even if older brief wording suggests discretion. Keep short applications in Proofs/. Apply this to your own scope. If any earlier large generated additions of yours are still in Proofs/ or Lib/, identify them and correct that placement before integration. Keep shared dependencies intact.
+
+ORCH 13:47. All three checks at e992fa0 submitted with C42 cache and one Lean thread, 160 GiB for four and 380 GiB for five and q5 (project job allowance). Will share the logs and caches.
+| 12-16 13:47 | X245/four | SUB | 33294626 | e992fa0, targeted cached pressure build, 2 cores and 160 GiB, 01:30:00 on mit_preemptable. |
+| 12-16 13:47 | X245/five | SUB | 33294629 | e992fa0, targeted cached pressure build, 2 cores and 380 GiB, 02:30:00 on mit_preemptable. |
+| 12-16 13:47 | X245/q5 | SUB | 33294631 | e992fa0, targeted cached pressure build, 2 cores and 380 GiB, 03:00:00 on mit_preemptable. |
