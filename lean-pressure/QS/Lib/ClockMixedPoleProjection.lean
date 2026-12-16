@@ -1,20 +1,33 @@
 module
 
 public import QS.Lib.ClockMixedPoleReduction
+public import QS.Lib.ClockMixedJetEight
 import Mathlib.Tactic.NormNum
 
 /-!
 # Order-six tests for the two mixed profiles
 
-These are the finite certificate obligations. See swarm/X242/shortcut.md,
-coefficients.py and determinants.py for the input dictionary,
-projections and exact tests. Each determinant is used over both
-roots of its profile quadratic.
+The common calculation in ClockMixedJetEight uses no assumption on
+the first oscillator. See swarm/X258/result.md for the two remaining
+polynomial projections and swarm/X242/review/unified.py for the tests.
 -/
 
 public section
 
 namespace QS.ClockCurve.Curve.Mixed
+
+namespace Jet
+
+/-- Polynomial projection for the fast profile, both embeddings.
+Keep the first amplitude unrestricted, including at the shifted pivot. -/
+theorem exclude_fast {g D W E F R c : ℂ} (hg : fastEq g = 0)
+    (h : Eight (fast g D W E F c) R) : False := sorry
+
+/-- Polynomial projection for the linear profile, both embeddings. -/
+theorem exclude_linear {g D W E F R c : ℂ} (hg : linearEq g = 0)
+    (h : Eight (linear g D W E F c) R) : False := sorry
+
+end Jet
 
 section
 
@@ -23,22 +36,34 @@ variable {s : Scaled} {j : JetData}
 /-- Fast pole, no first oscillator. -/
 theorem certificate_fast_absent (he : fastEq s.g = 0)
     (hd : s.d₀ = 12*s.Δ+7) (ha : s.A = 0)
-    (ht : Scaled.Check s j (-(1/2)) 1 6) : False := sorry
+    (ht : Scaled.Check s j (-(1/2)) 1 6) : False := by
+  clear ha
+  obtain ⟨_,h⟩ := Jet.fast_eight he hd ht
+  exact Jet.exclude_fast he h
 
 /-- Linear pole, no first oscillator. -/
 theorem certificate_linear_absent (he : linearEq s.g = 0)
     (hd : s.d₀ = 8+400/583) (ha : s.A = 0)
-    (ht : Scaled.Check s j (20/583) 0 6) : False := sorry
+    (ht : Scaled.Check s j (20/583) 0 6) : False := by
+  clear ha
+  obtain ⟨_,h⟩ := Jet.linear_eight he hd ht
+  exact Jet.exclude_linear he h
 
 /-- Fast pole, first oscillator present. -/
 theorem certificate_fast_present (he : fastEq s.g = 0)
     (hd : s.d₀ = 12*s.Δ+7) (ha : s.A ≠ 0)
-    (ht : Scaled.Check s j (-(1/2)) 1 6) : False := sorry
+    (ht : Scaled.Check s j (-(1/2)) 1 6) : False := by
+  clear ha
+  obtain ⟨_,h⟩ := Jet.fast_eight he hd ht
+  exact Jet.exclude_fast he h
 
 /-- Linear pole, first oscillator present. -/
 theorem certificate_linear_present (he : linearEq s.g = 0)
     (hd : s.d₀ = 8+400/583) (ha : s.A ≠ 0)
-    (ht : Scaled.Check s j (20/583) 0 6) : False := sorry
+    (ht : Scaled.Check s j (20/583) 0 6) : False := by
+  clear ha
+  obtain ⟨_,h⟩ := Jet.linear_eight he hd ht
+  exact Jet.exclude_linear he h
 
 end
 

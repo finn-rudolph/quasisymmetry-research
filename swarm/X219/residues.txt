@@ -1,0 +1,4 @@
+Q3 boundary -1 OK
+Q3 boundary 1 OK
+C42 weight 9 OK
+Q3 slow eight steps OK
