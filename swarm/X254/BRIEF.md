@@ -24,6 +24,17 @@ Preserve the existing mathematics and verified uses unless a better
 route is actually proved. Leave the proposed X250 projection aside
 unless a concrete obstacle arises and inform ORCH if it does.
 
+## Comparison results
+
+Read `290067c:swarm/X240/NOTES.md` and the later X240 report for
+the matched tests. The initial runs passed all 31 ranges, 14 columns,
+the transfer calculation and the Half4 and Full5 corrections directly.
+Check the diagnosis of the Bound4 comparison with bb4 before replacing
+that proof. For the two endpoints, use the full-length trials
+33272142 and 33272146. The 1,000 second tests alone are inconclusive.
+The verified split proofs are the baseline at X225 revision 5483043,
+job 33144386. Preserve both applications during regeneration.
+
 ## Publication
 
 Put bulky generated algebra and checks in `QS/Data/`, with short

@@ -661,15 +661,6 @@ Read in separate calls so no file is truncated.
   X236 deferred. Require independent review of both. Baseline
   and vacuum build remain untouched. Retain all six kernel checks.
 
-- X225 paused at df02155 at 08:31 after 167 min. Worktree intact.
-  transferRemainder passed. OUTULData0 hit 5 GiB. Job 33138882.
-  The pinned X225 revision and instructions are
-  in X225:swarm/X225/NOTES.md. Two CPUs, 32 GiB, 5 h, one
-  Lean thread. Include X225/generated.txt in the archive. Check target,
-  23 and the three affected axiom reports there. Resume with remaining time (~132 min)
-  in a free slot and then referee. No additional local splitting.
-  The two earlier commits listed in NOTES preserve coarser options for X240.
-
 - X231–X234 briefs ready for witnesses 12, 14, 17, 18–19. See LANES.
 
 - X212 at b3fc7ca derives 26 from 19, 20 and 25. No new open lemma or GAP. 20 and 25 remain open.
@@ -702,27 +693,11 @@ Read in separate calls so no file is truncated.
 
 - X222 at 7e870f1 proved signed_limits in 20. No new open lemma or GAP. Combined with X215 and X217.
 
-- X227 paused at 8cf0218, 12:21, after 224 min. ORCH stopped the
-  targeted Lake command during TransverseEndSliceR40. One Lean process
-  accounted for 298 GB storage reads. X227 cgroup recorded about 283M
-  file refaults across its session, no OOM, no per-file I/O attribution.
-  Five end tests drafted at be732a7. Do not count as verified. Use
-  X227:swarm/X227/cluster/README.md, job 33138840, 8 cores,
-  64 GB, 4 h for targeted builds. Resume with ~76 min in a free slot after results, then
-  review. X226 on the same statement has separate targets.
-  Keep capacity free during heavy contention.
-
 - X241–X246 ready for 25. See LANES and respect shared files.
 
 - X215 at e2c9408 assembled 29 and 30 with no new open lemma or GAP. Outstanding dependencies through 23, 25, 26 and 28. Merged with X222.
 
 - X247–X249 briefs ready for witnesses 13, 15, 16. See LANES.
-
-- X214 explicitly PAUSED in its final message 15:22, 0d32a6c, despite
-  launcher finished label. Await X214/pulse 33144452 at 1b83231 then
-  resume with remaining 31 min on cores 4–5 or free block. See NOTES.
-  Five slow comparisons need a new proof assignment. Referee upon
-  completion. Retain main JOBS. X253 next incremental batch.
 
 - X237 at dc1abe3 proved h1_velocities and h1_chart of 27. No new open lemma or GAP. Two other steps remain.
   Combined with X215, X222, X217, X223 at 8f0b070. Ordinary local
@@ -772,8 +747,7 @@ Read in separate calls so no file is truncated.
 
 - X251 accepted at e1c0814, no open lemma or GAP. H1 section still open in 27. Direct check PASSED on cddfb51, five roots. Preserve the private cache of 33141005. Local copy in swarm/.state/X251.artifacts, nine module hashes and output.tar.gz. Combined with X234 fda6a39 at 727d7f0, main JOBS and X251 version of ShellDirectionCut. Lake --no-build confirmed all 7205 jobs current. Incremental audit passed 15:35. Integrated 831aeff.
 
-- X253 prepared for X250's atlas argument in 42 after review.
-  X241/certificates.md on its branch identifies separate disk identities
+- X241/certificates.md on its branch identifies separate disk identities
   in 25 for dedicated certificate lanes. Check overlaps before assigning.
 
 - X224/model 33145283 cancelled while pending. Model proved locally.
@@ -790,6 +764,16 @@ Read in separate calls so no file is truncated.
 - X238 started 2026-12-15 15:15 EST. Astra xhigh, 8-11, 5 GB, 5 h, worktree. the remaining ideal memberships in 27. Prove the remaining H1 section with the simplest passing checks.
 
 - X218 started 2026-12-15 15:23 EST. Astra xhigh, 2-3, 5 GB, 5 h, worktree. the unrestricted pressure residual in 21. Prove the exact projection from the unrestricted row, with the original guards.
+
+- Usage outage 15 Dec 15:30 until 16 Dec 10:48. X224 (246 min), X238 (285 min) and X218 (293 min) resumed on original cores at 10:49. X241 has 57 min after Local check on bff4d6b. Keep existing untracked drafts and use the same threads. Cluster login available again. 15 results registered. X253 combined at ea3afc4, ready to batch with X225.
+
+- X214 started 2026-12-16 10:52 EST, resumed on 4-5 for 31 min, Astra xhigh, 5 GB. Apply Pulse.verified from 33144452 and finish the handoff for the five slow comparisons in 28. No new assumptions.
+
+- X227 paused again 10:57 with 71 min left. Corrected speed substitution 15b9395 at 8df7f0a. Await 33272449. Preserve result.md as result_2.md before next resume.
+
+- X225 started 2026-12-16 10:52 EST, resumed on 6-7 for 132 min, Astra xhigh, 5 GB. Verify that the successful output of 33144386 covers your final revision. Finish the report and handoff, including reproducibility hazards for X254. Leave the direct replacement and relocation to X254. Do not regenerate any X209 endpoints in place.
+
+- 16 Dec. X241/even 33144357, X214/pulse 33144452 and X225 33144386 passed. X227 33144391 type mismatch. X219 33138849 quartic OOM. See JOBS. Retain the final caches of these jobs. Removed only six superseded copies of .lake/build. X241/local 33272051, X219 unchanged retry 33272082 at 384 GiB. X224 corrected residual 33272138. X240 ten results and CPU records delivered, longer U 33272142 and V 33272146 submitted. Investigate private Bound bb4, cubic harness and quartic recursion. No mathematical conclusion from incomplete jobs. Four more superseded .lake/build copies removed, keeping all measurements. X214/applied 33272434, X227 33272449, X224/scalar 33272477. All six writers resumed 10:49–10:52.
 
 ## Round 23
 
@@ -873,35 +857,11 @@ Read in separate calls so no file is truncated.
 - The recipes for Lean lanes (worktrees, merges, cluster-built builds, option (a) copies, name clashes): this file
   at 7373d11 (`git show 7373d11:swarm/ORCH/WORKING_MEM.md`) and `swarm/ORCH/HOWTO.md`.
 
-- Usage outage 15 Dec 15:30 until 16 Dec 10:48. X224 (246 min), X238 (285 min) and X218 (293 min) to resume on original cores at 10:49. X241 has 57 min after Local check on bff4d6b. Keep existing untracked drafts and use the same threads. Cluster login available again. Review watcher events and all 15 results.
-
-- X214 started 2026-12-16 10:52 EST, resumed on 4-5 for 31 min, Astra xhigh, 5 GB. Apply Pulse.verified from 33144452 and finish the handoff for the five slow comparisons in 28. No new assumptions.
-
-- X227 paused again 10:57 with 71 min left. Corrected speed substitution 15b9395 at 8df7f0a. Await 33272449. Preserve result.md as result_2.md before next resume.
-
-- X225 started 2026-12-16 10:52 EST, resumed on 6-7 for 132 min, Astra xhigh, 5 GB. Verify that the successful output of 33144386 covers your final revision. Finish the report and handoff, including reproducibility hazards for X254. Leave the direct replacement and relocation to X254. Do not regenerate any X209 endpoints in place.
-
-- 16 Dec. X241/even 33144357, X214/pulse 33144452 and X225 33144386 passed. X227 33144391 type mismatch. X219 33138849 quartic OOM. See JOBS. Retain the final caches of these jobs. Removed only six superseded copies of .lake/build. X241/local 33272051, X219 unchanged retry 33272082 at 384 GiB. X224 corrected residual 33272138. X240 ten results and CPU records delivered, longer U 33272142 and V 33272146 submitted. Investigate private Bound bb4, cubic harness and quartic recursion. No mathematical conclusion from incomplete jobs. Four more superseded .lake/build copies removed, keeping all measurements. X214/applied 33272434, X227 33272449, X224/scalar 33272477. All six writers resumed 10:49–10:52.
-
 ## Cluster
 
-- Scratch file quota interrupted seven builds at 14:57. See JOBS. No
-  mathematical inference. Use retry-quota mode for X225, X227, X241/even
-  to reuse previous dependencies. Keep X190 cache and logs. Follow
-  actual quota via ~/orcd/.quota. X225 33144386, X227 33144391,
-  X241/even 33144357, X240/pilot 33144395, X240/half 33144404,
-  Bound 33144405, Full 33144407, Half 33144409. All submitted 15:01.
-  These supersede the interrupted jobs. Send 33144404 early results.
-  X214/pulse at 1b83231 submitted 15:02, job 33144452.
-  X240/pilot interrupted then pending retry cancelled. Replaced with
-  X240/repilot 33146956 at f32f1a6 after harness corrections.
-  X240/before 33144784, cb34c76. X240/profiles 33145228, 40ec95c.
-  Removed redundant .lake/build copies
-  from four interrupted X240 runs and both attempts of 33139890 only.
-  The first 12 jobs above were running at 15:06. Keep the failed
-  attempts of X225 and X227 available as the retries use their caches.
-  Removed 27 checkM and 11 checkX inactive cache copies, keeping sources and
-  logs, current cache X190 and all active attempts.
+- All 15 Dec scratch quota interruptions have been recorded and retried.
+  Keep X190 cache and logs as below. Follow actual file count via
+  ~/orcd/.quota. Keep final caches listed above during integration.
   Retire only reproducible build caches
   of ended jobs, via cluster_rm.sh and NOTE rows.
 
