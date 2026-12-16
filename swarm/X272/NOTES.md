@@ -1,4 +1,4 @@
-STATUS 18:40 | now: REQUEST cluster check of slot eight at 4644005 | since last: run interrupted without verdict | next: check full M and test applications
+STATUS 18:44 | now: X271 common input in NOTES at acd6a7a, please share | since last: raw full M built | next: specialize and prove the middle cubic
 INBOX read. No new imports requested yet. X271's star recurrence and
 the H1 test are common to 13 and 20 if phrased for arbitrary series,
 rather than Signed (polar h) which has a different tilt equation.

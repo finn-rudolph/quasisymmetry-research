@@ -149,8 +149,8 @@ theorem extra
 
 theorem middle_series (g : u.chart.Side χ 2) (x : p.coeff 1 u.chart.x ≠ 0) :
     let d := algebraMap ℂ K (2-(z.c.e:ℂ))
-      p.coeff 1 u.chart.x^3*(6784*d+5809) = 0 ∧
-      p.coeff 1 u.chart.x^3*(197504*d+239499) = 0 := sorry
+    p.coeff 1 u.chart.x^3*(6784*d+5809) = 0 ∧
+    p.coeff 1 u.chart.x^3*(197504*d+239499) = 0 := sorry
 
 theorem right_x (g : u.chart.Side χ 3) : p.coeff 2 u.chart.x = 0 := sorry
 
