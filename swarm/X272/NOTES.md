@@ -1,4 +1,4 @@
-STATUS 18:09 | now: specialize the pressure row and the isolated normal test | since last: all chart recurrence modules and the M polynomial built | next: solve the corrected-row obligations
+STATUS 18:26 | now: shorten the star tests at x=Y=0 | since last: fast_center built from six named obligations and #print axioms checked | next: eliminate the angular slots from M
 INBOX read. No new imports requested yet. X271's star recurrence and
 the H1 test are common to 13 and 20 if phrased for arbitrary series,
 rather than Signed (polar h) which has a different tilt equation.
@@ -58,3 +58,14 @@ Applying the rank test for the isolated curve at t=0 via the general
 normal equations from 20. The remaining large pressure families are
 the two mixed matrices, axis tests, H1 quadratic normal and the
 two secondary residual calculations. No GAP.
+
+18:26. INBOX read. Targeted pressure and TransverseInvPath builds
+and the scratch #print axioms pass. The entire signed chart, pressure
+specialization on the planes, graph and normalized map, right cubic,
+and rank argument at the isolated curve have only the standard axioms.
+Path.fast_center still depends on sorryAx via Signed.pressure, with
+six exact open statements in TransverseCenterPressure. The corrected
+rows give precisely the needed linear and triangular laws from Q,C,M.
+For the right site at zero tilt, the M law through order 6 alone
+implies 816*(coeff 2 y)^3=0. No N needed there. I am checking a
+similar simplification for the axes. No GAP.
