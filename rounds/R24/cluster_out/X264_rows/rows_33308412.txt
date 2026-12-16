@@ -1,0 +1,21 @@
+cluster_out.py copy of job 33308412 (request X264/rows), 12-16 16:40 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33308412|X264-rows|mit_preemptable|COMPLETED|0:0|01:07:28|02:00:00|2026-12-16T15:30:58|2026-12-16T16:38:26|0|node2517|2|64G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X264/rows/slurm-%j.out
+33308412.batch|batch||COMPLETED|0:0|01:07:28||2026-12-16T15:30:58|2026-12-16T16:38:26||node2517|2||23301664K||
+33308412.extern|extern||COMPLETED|0:0|01:07:28||2026-12-16T15:30:58|2026-12-16T16:38:26||node2517|2||||
+
+== Slurm log slurm-33308412.out (887 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X264/rows/slurm-33308412.out
+host node2517 job 33308412 restart 0 start 2026-12-16T15:31:00-05:00 checkout ad515f57a: swarm/ORCH/cluster/pressure_merged.sh X264 8061b6d7f137797c96a182e6467f0152a123a5bf targets rows
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X264/rows 8061b6d7f137797c96a182e6467f0152a123a5bf, attempt run-33308412-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 2 threads, address limit (KiB) unlimited
+Building QS.Proofs.QuarticExampleRows
+Build completed successfully (5839 jobs).
+wall 3851.99 s, user 3654.30 s, system 34.88 s, largest process RSS 15271492 KiB
+'QS.QuarticExample.rows' depends on axioms: [propext]
+'QS.QuarticExample.inverse' depends on axioms: [propext]
+Target checks X264 8061b6d7f137797c96a182e6467f0152a123a5bf passed.
+rc=0 end 2026-12-16T16:38:26-05:00
