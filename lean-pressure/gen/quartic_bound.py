@@ -4,7 +4,7 @@ Run swarm/sw run X254 lean-pressure/gen/quartic_bound.py
 from quartic_fixed import inp, b, emit, row, mon
 from quartic_circle import define
 from quartic_pole import cost
-from quartic_zero import checked, triple
+from quartic_fixed import checked, triple
 from quartic_conic import Curve
 from math import gcd,lcm
 

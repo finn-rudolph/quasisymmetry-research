@@ -1,9 +1,12 @@
 module
 
 public import QS.Data.QuarticRigidityBoundSum
-public import QS.Proofs.QuarticRigidityLine
 public import QS.Proofs.QuarticRigidityDeepInput
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Algebra.MvPolynomial.CommRing
+import Mathlib.Algebra.MvPolynomial.PDeriv
+import Mathlib.RingTheory.MvPolynomial.Homogeneous
+import Mathlib.Tactic.Ring
 import QS.Lib.PressureQuarticChain
 
 /-! Bounded T over infinity, allowing arbitrary derivatives of T.
@@ -19,6 +22,107 @@ open QS.Cert PressureInput PressureQuartic Tables
 variable {d : PressureData} {J : Set ℝ} {k : ℝ}
 
 namespace Tables
+
+theorem term4_eq (d : PressureData) (Y : Pressure.Triple) {i j : ℕ} (hij : i + j = 3) (l : ℝ) :
+    Pressure.coeff (Pressure.terminal d Y 4) i j l =
+      1 / 5 * (((i : ℝ) + 1) * Pressure.coeff (Pressure.Pv d Y) (i+1) j l -
+        ((j : ℝ) + 1) * Pressure.coeff (Pressure.Pu d Y) i (j+1) l) := by
+  have e1 : key i j + Finsupp.single 0 1 = key (i+1) j := by
+    ext c; fin_cases c <;> simp [key]
+  have e2 : key i j + Finsupp.single 1 1 = key i (j+1) := by
+    ext c; fin_cases c <;> simp [key]
+  change (Pressure.terminal d Y 4).coeff (key i j) l = 1 / 5 *
+    (((i : ℝ) + 1) * (Pressure.Pv d Y).coeff (key (i+1) j) l -
+      ((j : ℝ) + 1) * (Pressure.Pu d Y).coeff (key i (j+1)) l)
+  simp only [Pressure.terminal, Pressure.scalar, Pressure.axial, MvPolynomial.coeff_C_mul,
+    Pressure.degreePart, MvPolynomial.coeff_homogeneousComponent, degree_key, hij,
+    show 4 - 1 = 3 by decide, ite_true, Pressure.du, Pressure.dv, MvPolynomial.coeff_sub,
+    MvPolynomial.coeff_pderiv, key_apply0, key_apply1, e1, e2, Pi.mul_apply, Pi.sub_apply,
+    Pi.add_apply, Pi.natCast_apply, Pi.one_apply]
+  push_cast
+  ring
+
+theorem rep_nat {x : ℕ → ℝ → ℝ} (m : ℕ) :
+    Rep x J B (Pressure.axial fun _ => (m : ℝ)) (cstO 1 [(m, 0)]) :=
+  rep_axial fun l hl => by simp [val, mono_zero]
+
+theorem free4_entries {x : ℕ → ℝ → ℝ} {Y : Pressure.Triple} {I : Ins} {u v f : OTab}
+    (hi : InsOk x J d 4 I)
+    (hu : Rep x J B (Pressure.axial (Pressure.coeff (Pressure.Pu d Y) 2 2)) u)
+    (hv : Rep x J B (Pressure.axial (Pressure.coeff (Pressure.Pv d Y) 3 1)) v)
+    (hf : eqvO (mulO B (cstO 12 I.nk)
+      (subO (mulO B (cstO 1 [(3, 0)]) v) (mulO B (cstO 1 [(2, 0)]) u))) f = true) :
+    Rep x J B (Pressure.axial (Pressure.free d 4 Y)) f := by
+  have hk : Rep x J B (Pressure.axial fun l => (d.profiles.n)⁻¹ * (d.k l)⁻¹ / 12)
+      (cstO 12 I.nk) := by
+    refine rep_axial fun l hl => ?_
+    rw [← hi.nk l hl]
+    push_cast
+    ring
+  have he : Pressure.free d 4 Y =
+      (fun l => (d.profiles.n)⁻¹ * (d.k l)⁻¹ / 12) *
+      ((fun _ => ((3 : ℕ) : ℝ)) * Pressure.coeff (Pressure.Pv d Y) 3 1 -
+       (fun _ => ((2 : ℕ) : ℝ)) * Pressure.coeff (Pressure.Pu d Y) 2 2) := by
+    rw [free_eq]
+    funext l
+    simp only [Pi.mul_apply, Pi.sub_apply]
+    rw [term4_eq d Y (i := 2) (j := 1) (by decide)]
+    norm_num
+    ring
+  rw [he, Pressure.axial, map_mul, map_sub, map_mul, map_mul]
+  exact rep_eqv hi.env.guards (rep_mul hk
+    (rep_sub (rep_mul (rep_nat 3) hv) (rep_mul (rep_nat 2) hu))) hf
+
+theorem rep_free4 {x : ℕ → ℝ → ℝ} {Y : Pressure.Triple}
+    {I : Ins} {t w : TTab} {u v f : OTab}
+    (hi : InsOk x J d 4 I)
+    (hx : RepT x J B Y t) (hw : RepT x J 4 (Pressure.W d Y) w)
+    (hu2 : eqvO (coeffO 2 2 (puP 4 I w t)) u = true)
+    (hv3 : eqvO (coeffO 3 1 (pvP 4 I w t)) v = true)
+    (hf : eqvO (mulO B (cstO 12 I.nk)
+      (subO (mulO B (cstO 1 [(3, 0)]) v) (mulO B (cstO 1 [(2, 0)]) u))) f = true) :
+    Rep x J B (Pressure.axial (Pressure.free d 4 Y)) f := by
+  have hu := rep_eqv hi.env.guards
+    (rep_coeff (n' := B) (rep_puP hi hw (hx.mono (by decide))) (i := 2) (j := 2) (by decide)) hu2
+  have hv := rep_eqv hi.env.guards
+    (rep_coeff (n' := B) (rep_pvP hi hw (hx.mono (by decide))) (i := 3) (j := 1) (by decide)) hv3
+  exact free4_entries hi hu hv hf
+
+theorem addFree4 {x : ℕ → ℝ → ℝ} {t : TTab} {f : OTab} {Y : Pressure.Triple}
+    (hb : RepT x J B (Pressure.beforeFree d 4 Y) t)
+    (hf : Rep x J B (Pressure.axial (Pressure.free d 4 (Pressure.beforeFree d 4 Y))) f) :
+    RepT x J B (Pressure.advance d 4 Y) (addFree t 4 f) :=
+  ⟨hb.1, rep_add hb.2.1 (rep_mul hf (rep_pow rep_u 4)), hb.2.2⟩
+
+theorem read_entries {x : ℕ → ℝ → ℝ} {u v : OTab}
+    (hu' : Rep x J B (Pressure.axial (Pressure.coeff (Pressure.Pu d (Pressure.shape d 4)) 3 1)) u)
+    (hv' : Rep x J B (Pressure.axial (Pressure.coeff (Pressure.Pv d (Pressure.shape d 4)) 4 0)) v) :
+    Rep x J B (Pressure.axial (fun l => 5 * Pressure.C d 4 0 l))
+      (subO (mulO B (cstO 1 [(4, 0)]) v) u) := by
+  have he' : (fun l => 5 * Pressure.C d 4 0 l) =
+      (fun _ => ((4 : ℕ) : ℝ)) * Pressure.coeff (Pressure.Pv d (Pressure.shape d 4)) 4 0 -
+        Pressure.coeff (Pressure.Pu d (Pressure.shape d 4)) 3 1 := by
+    funext l
+    simp only [Pressure.C, Pressure.column, Pi.mul_apply, Pi.sub_apply]
+    rw [show 4 - 1 - 0 = 3 by decide, term4_eq d _ (i := 3) (j := 0) (by decide)]
+    norm_num
+    ring
+  rw [he', Pressure.axial, map_sub, map_mul]
+  exact rep_sub (rep_mul (rep_nat 4) hv') hu'
+
+theorem read4 {x : ℕ → ℝ → ℝ} {I : Ins} {t w : TTab} {u v : OTab}
+    (hi : InsOk x J d 4 I) (hx4 : RepT x J B (Pressure.shape d 4) t)
+    (hwr' : RepT x J 4 (Pressure.W d (Pressure.shape d 4)) w)
+    (hu : eqvO (coeffO 3 1 (puP 4 I w t)) u = true)
+    (hv : eqvO (coeffO 4 0 (pvP 4 I w t)) v = true) :
+    Rep x J B (Pressure.axial (fun l => 5 * Pressure.C d 4 0 l))
+      (subO (mulO B (cstO 1 [(4, 0)]) v) u) := by
+  have hg := hi.env.guards
+  have hu' := rep_eqv hg
+    (rep_coeff (n' := B) (rep_puP hi hwr' (hx4.mono (by decide))) (i := 3) (j := 1) (by decide)) hu
+  have hv' := rep_eqv hg
+    (rep_coeff (n' := B) (rep_pvP hi hwr' (hx4.mono (by decide))) (i := 4) (j := 0) (by decide)) hv
+  exact read_entries hu' hv'
 
 theorem bound_cubic (h : FixedK d J k) :
     RepT (coords d (jets d)) J B (Pressure.shape d 3) bx3 ∧

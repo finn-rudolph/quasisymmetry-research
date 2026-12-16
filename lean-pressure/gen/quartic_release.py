@@ -16,7 +16,7 @@ LP = Path(__file__).resolve().parents[1]
 COMMAND = 'swarm/sw run X254 lean-pressure/gen/quartic_release.py --emit'
 # The only generated applications. In particular no endpoint link is written.
 APPLICATIONS = {'Eliminate', 'HalfSummary', 'FullSummary'}
-STAGES = ['circle', 'zero', 'flow', 'pole', 'bound', 'rigidity', 'pivots', 'last', 'half_split']
+STAGES = ['circle', 'flow', 'pole', 'bound', 'rigidity', 'pivots', 'last', 'half_split']
 
 
 def generate(tmp):

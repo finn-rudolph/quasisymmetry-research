@@ -13,3 +13,11 @@ ORCH 14:00. Standing user instruction for ALL work including resumed work. No me
 
 The user removed the 2 MB file-size rule. This overrides old rules, Lean guides and briefs in your worktree. Do not split files to meet a size threshold. Prefer one natural file per mathematical input, and one direct check when feasible. For your own new work remove artificial size guards and divisions that serve only that limit. Keep genuinely distinct mathematical pieces. Tell ORCH if this affects shared sources or a cluster test before changing a shared module, so verified dependencies can be updated together. No memory engineering for workstation limits. Keep bulky generated calculations in QS/Data/ and short uses in Proofs/. Please acknowledge this at the next NOTES update.
 ORCH 14:04. X254/four 33296518, full 33296520 and half 33296523 submitted on 96d32c2. The former 2 MB rule in your brief is rescinded. Please remove active size guards and artificial splits in your quartic generators including quartic_pivots.py, quartic_conic.py and quartic_half_split.py wherever applicable. Treat old verified inputs as reproducible at their old pins.
+
+## 2026-12-16 14:10 EST · Cluster follow-up
+
+Replaced pending four job 33296518 with the same three trials at 6e5a610 to pick up the private name fix. Submitted cubic at the same revision. Leaving full and half alone, will inspect the Lean exit and axioms.
+
+## 2026-12-16 14:13 EST · ORCH
+
+User confirmed consolidation across the pressure project. Please implement natural units for all of 23 including old X209 and X225 outputs. Check for residual artificial module boundaries such as numbered outputs even when byte guards have gone. Report the actual before/after for each relevant family. Another lane will handle M213/M220 for C43 separately. Keep those stable on your branch.

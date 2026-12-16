@@ -14,7 +14,7 @@ def mon(*keys):
     return sum(256**i for i in keys)
 
 
-def inp(n, zero=False):
+def inp(n):
     p = PIns()
     p.b = lambda i, j: var(20 + 6*i + j)
     p.I2, p.I4, p.j2, p.j4, p.pp, p.pp2, p.jn = map(var, range(12, 19))
@@ -23,10 +23,9 @@ def inp(n, zero=False):
     rs = [(6, {mon(6, 6): 1, mon(2, 2): 1, mon(1, 1, 1, 1, 2, 2): -1})]
     tau = {mon(12): 1, mon(1, 1, 2): -1}
     sig = {mon(3, 6): -1}
-    if not zero:
-        tau[mon(4)] = 1
-        rs[0][1][mon(1, 1, 2, 4)] = 2
-        rs = [(4, var(5)), (5, var(7))] + rs + [(i, var(i+1)) for i in range(7, 11)]
+    tau[mon(4)] = 1
+    rs[0][1][mon(1, 1, 2, 4)] = 2
+    rs = [(4, var(5)), (5, var(7))] + rs + [(i, var(i+1)) for i in range(7, 11)]
     I = Ins4(n, q, rs)
     I.tau, I.sigma = cO(tau), cO(sig)
     b.RS = rs
@@ -48,9 +47,9 @@ def poly(p):
 def emit(name, dep, body, extra=''):
     # Only the elimination argument is a generated application.
     dest = 'Proofs' if name == 'Eliminate' else 'Data'
-    src = 'Proofs' if dep in ('Jets','JetRows','Zero','Circle','Algebraic') else 'Data'
+    src = 'Proofs' if dep in ('Jets','JetRows','Circle','Algebraic') else 'Data'
     path = b.LP / f'QS/{dest}/QuarticRigidity{name}.lean'
-    stage = next((p for p in ('zero','circle','flow','bound') if name.lower().startswith(p)), 'fixed')
+    stage = next((p for p in ('circle','flow','bound') if name.lower().startswith(p)), 'fixed')
     stage = {'Eliminate':'flow', 'Edges':'pole'}.get(name, stage)
     path.write_text(f'''module
 
@@ -79,6 +78,28 @@ end QS.Quartic.Tables
 def tab(out, name, value):
     b.emit_tab(name, value, out)
     out.append(f'def {name} : OTab := some ({name}_N, {name}_T)\n')
+
+
+def checked(out, name, t, comp, *, correction=False):
+    tab(out, name, t)
+    options = """-- Reduce the complete longitudinal or Jacobian correction in one check.
+set_option maxHeartbeats 240000000 in
+set_option maxRecDepth 1000000 in
+""" if correction else ""
+    out.append(f'''{options}theorem {name}_check : eqvO
+    ({comp}) {name} = true := by
+  decide +kernel
+''')
+
+
+def triple(out, name, t, comp):
+    for k, value in zip('NLT', t):
+        tab(out, name+k, value)
+    out.append(f'''def {name} : TTab := ⟨{name}N, {name}L, {name}T⟩
+
+theorem {name}_check : eqvT ({comp}) {name} = true := by
+  decide +kernel
+''')
 
 
 def jet_tables():

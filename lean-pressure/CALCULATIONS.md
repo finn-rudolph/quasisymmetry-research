@@ -28,8 +28,8 @@ entries and the conic remainder separately from Lean.
 
 **Constant curvature.** With $k>0$, $n\ne0$, $x=-n\sigma$ and
 $T=\tau-I_2+n/k^2$, [`FixedK.rigidity`](QS/Proofs/QuarticRigidityConstant.lean)
-uses the [zero-$T$](gen/quartic_zero.py) and
-[constant-norm](gen/quartic_circle.py) identities.
+uses the [constant-norm identity](gen/quartic_circle.py) and the bounded-$T$
+calculation below.
 [`polynomial_relation`](QS/Proofs/QuarticRigidityEliminate.lean) eliminates
 $DT$ from the [flow equations](gen/quartic_flow.py) built from
 [the $Q_2,C_{32}$ jets](gen/quartic_fixed.py). This gives an algebraic
@@ -43,8 +43,10 @@ applies them to the undivided cubic and quartic equations, including
 For the [Jacobian correction](QS/Data/QuarticRigidityBoundJac.lean),
 $X_u,X_v$ differentiate the degree-four shape. Only $X_l$ takes its
 degree-three truncation, so it differentiates only supported jet variables.
-The four pressure coefficients use the same [`rep_free4` and `read4`](QS/Proofs/QuarticRigidityLine.lean)
-as the zero-$T$ case.
+[`FixedK.exclude_zero_T`](QS/Proofs/QuarticRigidityLine.lean) specializes that
+same identity to $T=0$. All its derivatives vanish. The weight bound puts
+the remaining polynomial in $x$ below degree ten, contradicting $n\ne 0$
+when $x$ takes infinitely many values.
 
 **Moving curvature.** On the [conic](QS/Proofs/QuarticRigidityChart.lean),
 $A>1$, $\omega\ne0$, $K=k^2$, $z=-Dk/\omega$ and $\eta=kz$.

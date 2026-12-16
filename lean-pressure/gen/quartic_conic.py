@@ -6,7 +6,7 @@ from math import factorial, gcd
 
 import pressure_quartic_tables as q4
 from quartic_fixed import mon, var, cO, Ins4, PIns, QIns, b, row
-from quartic_zero import checked, triple
+from quartic_fixed import checked, triple
 from quartic_circle import define
 
 
