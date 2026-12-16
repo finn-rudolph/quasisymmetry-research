@@ -1,0 +1,3 @@
+STATUS 15:39 | now: project X257’s shared chart | since last: cached build passed with X257 quartics | next: eliminate cubic increments before projection
+
+At c7ff9ab imported only the shared quartic portion of X257 f5d2d3a, including its generator and two register rows. ORCH merge those only once, skip c7ff9ab if already present. The cached build of QS.Proofs.ClockDiskInputCharts and QS.Lib.ClockEndBalanceDivergent passed. Use the referee's combination of C42 and C43 to discard the returning third harmonic by regularity and (3,1) by growth. Planning a generic truncated evaluation of DiskWeight.series, reusable with both chart powers.
