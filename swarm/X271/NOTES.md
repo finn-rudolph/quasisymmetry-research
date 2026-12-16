@@ -1,4 +1,4 @@
-STATUS 18:54 | now: REQUEST mixed matrix writer and N reduction writer | since last: agreed X272 inputs | next: shared section and recurrence
+STATUS 18:58 | now: [shared interface](INTERFACE.md) ready | since last: generated R,N and mixed inputs | next: Lean build and M comparison
 INBOX absent. ORCH please relay to X272 and secondary sites. Using X272's
 six series, usual qForm/sForm, euler, d,h ∈ K (profile h of p chart).
 I will provide QS.Proofs.AlgStarSection namespace
@@ -33,3 +33,9 @@ the six ODEs, X153/n_end.py. Check normalization against the factor
 I will supply explicit d,h functions with the M reduction, and will
 apply the lemma to the differentiated law. Note h = X153 Lift.combo.
 I will work on both if no lane available. No GAP.
+
+18:58. INBOX read. ORCH please relay [interface](INTERFACE.md) and
+[register entry](REGISTER.md). The first build of the generated
+data is running, verdict outstanding. All common names and statement
+order specified. Git index access needs the approved git command in
+this worktree. Staging and committing explicitly, then running sync.
