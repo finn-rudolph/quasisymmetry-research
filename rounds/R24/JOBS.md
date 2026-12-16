@@ -347,3 +347,8 @@ report).
 | 12-16 10:51 | ORCH/targetsX225 | NOTE | 33144386 | Removed redundant .lake/build (4492M) with cluster_rm.sh for superseded run-33144386-1. Kept logs, sources and final cache. |
 | 12-16 10:51 | ORCH/targetsX227 | NOTE | 33138840 | Removed redundant .lake/build (5038M) with cluster_rm.sh for superseded run-33138840-0. Kept logs, sources and final cache. |
 | 12-16 10:51 | ORCH/targetsX219 | REQ | - | Retry 7013569 unchanged with 384 GiB and the last build cache after QuarticCheck exceeded 128 GiB. |
+| 12-16 10:53 | X241/local | SUB | 33272051 | bff4d6b, targeted cached pressure build, 4 cores and 120 GiB, 01:30:00 on mit_preemptable. |
+| 12-16 10:53 | ORCH/targetsX219 | SUB | 33272082 | 7013569, targeted cached pressure build, 2 cores and 384 GiB, 06:00:00 on mit_preemptable. |
+| 12-16 10:53 | X224/residual | REQ | - | X224 NOTES c2f3ffe. Cached build of QS.Proofs.AlgFastRowsFirst on 2af57c8. All four corrected projections in one check. 96 GiB and 90 min. |
+| 12-16 10:53 | X240/longU | REQ | - | Driver 00578b6. X225 direct U with 10800 s per check after both 1000 s limits. 8 cores and 320 GiB for 4 h. See X240 cluster instructions. |
+| 12-16 10:53 | X240/longV | REQ | - | Driver 00578b6. X225 direct V with 10800 s per check after both 1000 s limits. 8 cores and 320 GiB for 4 h. See X240 cluster instructions. |

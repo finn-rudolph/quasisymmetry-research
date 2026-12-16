@@ -68,6 +68,10 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ClockEndBalanceReverseLarge)
     roots=(QS.ClockCurve.Curve.Rates.Stationary.Reverse.verified) ;;
+  X224:2af57c8)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.AlgFastRowsFirst)
+    roots=(QS.ParticularAlg.Fast.Rows.Code.Low.residual_checks) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
