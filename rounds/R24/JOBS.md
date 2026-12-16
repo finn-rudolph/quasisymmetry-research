@@ -498,3 +498,6 @@ report).
 | 12-16 14:00 | X254/four | REQ | - | Direct terminal test from the defining tables at 96d32c2. Two cores and 320 GiB for 4h. See swarm/X254/cluster.md. |
 | 12-16 14:00 | X254/full | REQ | - | Direct terminal test from the defining tables at 96d32c2. Two cores and 320 GiB for 4h. See swarm/X254/cluster.md. |
 | 12-16 14:00 | X254/half | REQ | - | Direct terminal test from the defining tables at 96d32c2. Two cores and 320 GiB for 4h. See swarm/X254/cluster.md. |
+| 12-16 14:03 | X254/four | SUB | 33296518 | 96d32c2, targeted cached pressure build, 2 cores and 320 GiB, 04:00:00 on mit_preemptable. |
+| 12-16 14:03 | X254/full | SUB | 33296520 | 96d32c2, targeted cached pressure build, 2 cores and 320 GiB, 04:00:00 on mit_preemptable. |
+| 12-16 14:03 | X254/half | SUB | 33296523 | 96d32c2, targeted cached pressure build, 2 cores and 320 GiB, 04:00:00 on mit_preemptable. |
