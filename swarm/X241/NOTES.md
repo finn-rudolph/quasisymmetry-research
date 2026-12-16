@@ -1,4 +1,4 @@
-STATUS 11:14 | now: final report and certificate handoff | since last: even and combined Local passed including all eight axiom checks as expected | next: record nine open disk tests and stop.
+STATUS 11:19 | now: finished | since last: recorded one proof, nine named disk obligations, cluster checks and certificate handoff | next: independent review and certificate lanes.
 
 The lane concerns the pressure project only. See BRIEF for X211's items 1–3. I started at item 3 because the row scaling needs inspection. No GAP. Read X151 spin, X152 global §2 and poles plus the reviews. On the fixed phase (rate −3in/5), with P= in−in(6H e+V e²), Y/k=t(1+5H e+U e²), I find 2U−5V=375H², 4U=−705H² and M=−2688 n² H². The difference from X151 (255,−585) is parameter conversion. The leading k correction is 10H e, so the k-based 3/5 power has additional term −6H e². The packed M has scale −12. These figures from scratch algebra still need the Lean check.
 
