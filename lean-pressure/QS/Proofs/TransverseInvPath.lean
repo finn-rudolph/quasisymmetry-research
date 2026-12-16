@@ -14,6 +14,7 @@ import QS.Proofs.MomentFieldChain
 public import QS.Proofs.TransverseAlgFinite
 public import QS.Proofs.TransverseAlgRapid
 public import QS.Proofs.TransverseAlgEqualC
+import QS.Proofs.TransversePolarM
 
 /-! Companion 13. The moving state, retaining the real formal germ and
 the last two V equations. Nontrivial restrictions of ambient orders give
@@ -62,7 +63,8 @@ theorem Path.polar_rows (h : Path z) :
     let b := Fast.Projective.angular z
     let s := Fast.Projective.second z
     Fast.Projective.Lower z 2 (2*z.D s-Fast.Projective.rate z.X z.p z.T a b s) ∧
-    Fast.Projective.Lower z 3 (Fast.Projective.quartic z.X z.p z.T a b s) := sorry
+    Fast.Projective.Lower z 3 (Fast.Projective.quartic z.X z.p z.T a b s) :=
+  ⟨Fast.Projective.angularLow h.toCorrect, Fast.Projective.quarticLow h.toCorrect⟩
 
 /-- Principal motion from constant-scale derivatives in the weighted
 chart, including the two leading jets for the N test. -/
