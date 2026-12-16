@@ -65,7 +65,9 @@ theorem Matching.chart (w : Matching z s J b X Y) (l : b ≤ -1/2) (U : E) (u : 
       show X*(U+1)=X+Y by rw [← u];ring,u]
     exact w.pair w.rTop
   obtain ⟨B,m⟩ := h
-  exact ⟨⟨B,m⟩,p,p.K,p.r,p.tilt,p.fst,w.data.jets m.wt0.mem t⟩
+  refine ⟨⟨B,m⟩,p,p.K,p.r,p.tilt,p.fst,?_⟩
+  rw [u]
+  exact w.data.jets m.wt0.mem t
 
 /- The pure K term of N can interfere at this weight. Keep R40 and R42 instead. -/
 set_option maxHeartbeats 1600000 in -- collect the four normalized edge equations
