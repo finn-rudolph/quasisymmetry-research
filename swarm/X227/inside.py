@@ -134,4 +134,3 @@ def build():
   have h := off r eq
 """+body[b0:]
         emit('Interior'+name,'Layers'+name,'The matched interior weight of '+name+'.',body)
-

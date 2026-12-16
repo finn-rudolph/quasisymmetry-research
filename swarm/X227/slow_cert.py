@@ -166,4 +166,3 @@ set_option maxRecDepth 8192 in
 """
     emit('SlowEq'+k,'SlowParts'+k+' SlowRaw'+k+(' SlowRawC' if kill else '')+' SlowDiff'+str(max(mult)),
         'The full triangular reduction against the signed rows.',body)
-

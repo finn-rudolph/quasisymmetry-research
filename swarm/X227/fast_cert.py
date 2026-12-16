@@ -250,4 +250,3 @@ def spin_c():
         if 'fastprofile' in __import__('sys').argv:
             gg={v.subs(c,a-1):r.ctx.from_dict(terms) for v,terms in pieces.items()}
             build(name,row,hi,gg,2,answers,True)
-

@@ -362,4 +362,3 @@ def eliminate():
     ds={k:row(k)[0] for k in 'QCMN'}
     solve_gen(ds)
     remove2(ds)
-

@@ -286,4 +286,3 @@ def build():
         tag='Slice'+k
         emit(tag,prev,'Keep exactly the required homogeneous parts of '+k+'.',txt)
         prev=tag
-

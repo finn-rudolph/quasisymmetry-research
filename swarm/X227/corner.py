@@ -293,4 +293,3 @@ def edges():
                 t=t.replace('  linear_combination h\n','  linear_combination h/'+str(rw.den)+'\n')
             body+=t
         emit('Meeting'+k,deps,'Normalized equations at the remaining matched powers.',body)
-

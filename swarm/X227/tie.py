@@ -224,4 +224,3 @@ def combine():
     v,_=rem(sum(a*b for a,b in zip(comb,fs2)))
     print(comb,v)
     assert sy.expand(sum(a*b for a,b in zip(comb,fs))-sum(a*b for a,b in zip(v,ideal)))==T**5*Y
-

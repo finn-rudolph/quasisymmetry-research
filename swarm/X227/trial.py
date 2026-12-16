@@ -300,4 +300,3 @@ def second(ks):
             C1=R.sub(C,**subs)
             cf=R.diff(f,'H04')/(72/y0)
             print('eliminate',y0,cf,f-cf*C1,flush=True)
-
