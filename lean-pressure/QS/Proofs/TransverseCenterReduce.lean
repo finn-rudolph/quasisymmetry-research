@@ -60,13 +60,19 @@ end Null
 theorem Bound.mem0 {u : Signed z} {n : ℕ} {v : LField} (e : u.Bound n 0 v) :
     c z^n*v ∈ u.R := by simpa only [Bound,pow_zero,mul_one] using e
 
+theorem Small.pow {u : Signed z} {v : LField} (h : u.Small v) {j : ℕ} (hj : 0 < j) :
+    u.Small (v^j) := by
+  obtain ⟨k,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hj.ne'
+  rw [pow_succ']
+  exact h.mul (pow_mem h.mem _)
+
+theorem Small.neg {u : Signed z} {v : LField} (h : u.Small v) : u.Small (-v) := by
+  simpa only [neg_one_mul] using h.scale (neg_mem (one_mem u.R))
+
 theorem mark (h : Path z) {v : LField} {n k : ℕ} (e : Mark z n k v) :
-    c z^n*v ∈ u.R ∧ (0 < k → u.Null (c z^n*v)) := by
+    c z^n*v ∈ u.R ∧ (0 < k → u.Small (c z^n*v)) := by
   induction e with
-  | tilt =>
-    refine ⟨(Bound.tilt u).mem0,fun _ => ⟨u.chart.x,?_,Chart.AxisIdeal.x u.chart⟩⟩
-    change z.X/z.p = _
-    rw [pow_one,c,div_eq_inv_mul]
+  | tilt => exact ⟨(Bound.tilt u).mem0,by simp⟩
   | p => exact ⟨(Bound.p u).mem0,by simp⟩
   | t => exact ⟨(Bound.t u).mem0,by simp⟩
   | alpha => exact ⟨(Bound.alpha u).mem0,by simp⟩
@@ -74,11 +80,11 @@ theorem mark (h : Path z) {v : LField} {n k : ℕ} (e : Mark z n k v) :
   | gamma => exact ⟨(Bound.gamma u).mem0,by simp⟩
   | da => exact ⟨(u.dalpha h).mem0,by simp⟩
   | r =>
-    refine ⟨(Bound.base (u.rm h.toCorrect)).mem0,fun _ => ⟨u.chart.l,?_,Chart.AxisIdeal.l u.chart⟩⟩
-    change z.K⁻¹ = _
+    refine ⟨(Bound.base (u.rm h.toCorrect)).mem0,fun _ => ⟨0,1,?_⟩⟩
+    simp only [Subalgebra.coe_zero,Subalgebra.coe_one,mul_zero,zero_add,mul_one]
     rw [pow_zero,one_mul]
     exact (mul_left_cancel₀ (left_ne_zero_of_mul_eq_one h.unit)
-      (h.unit.trans (mul_inv_cancel₀ (left_ne_zero_of_mul_eq_one h.unit)).symm)).symm
+      (h.unit.trans (mul_inv_cancel₀ (left_ne_zero_of_mul_eq_one h.unit)).symm))
   | real r => exact ⟨(Bound.real u r).mem0,by simp⟩
   | num n => exact ⟨(Bound.num u n).mem0,by simp⟩
   | one => exact ⟨(Bound.one u).mem0,by simp⟩
@@ -101,7 +107,7 @@ theorem mark (h : Path z) {v : LField} {n k : ℕ} (e : Mark z n k v) :
     rw [show c z^n*(-v) = -(c z^n*v) by ring]
     exact ⟨neg_mem ih.1,fun k => (ih.2 k).neg⟩
 
-theorem lower (h : Path z) {v : LField} (e : Angle.Lower z v) : u.Null (c z^4*v) := by
+theorem lower (h : Path z) {v : LField} (e : Angle.Lower z v) : u.Small (c z^4*v) := by
   induction e with
   | add _ _ ih jh => rw [mul_add]; exact ih.add jh
   | sub _ _ ih jh => rw [mul_sub]; exact ih.sub jh
@@ -109,11 +115,9 @@ theorem lower (h : Path z) {v : LField} (e : Angle.Lower z v) : u.Null (c z^4*v)
     obtain ⟨m,b⟩ := u.mark h hv
     have a : u.Bound i 0 v := by rw [Bound,pow_zero,mul_one]; exact m
     rcases hk with hlt|hj
-    · apply Null.small
-      simpa only [pow_zero,mul_one] using a.drop hi le_rfl (.inl hlt)
+    · simpa only [pow_zero,mul_one] using a.drop hi le_rfl (.inl hlt)
     rcases hi.eq_or_lt with rfl|hlt
     · exact b hj
-    apply Null.small
     simpa only [pow_zero,mul_one] using a.drop hi le_rfl (.inl hlt)
 
 end

@@ -4,8 +4,8 @@ public import QS.Proofs.TransverseCenterWeight
 public import QS.Proofs.AlgFastBranchMSpecial
 import Mathlib.Tactic.Ring
 
-/-! The three highest homogeneous parts of the corrected M row,
-retaining only the value of the fourth part on X/p = 0. A term with
+/-! The three highest homogeneous parts of the corrected M row.
+A term with
 a factor of K must be kept all the way down to degree two. -/
 
 @[expose] public section
@@ -18,9 +18,9 @@ noncomputable section
 
 variable {F : Type} [Field F] [CharZero F] [Algebra ℝ F]
 
-/-- The second index counts factors of X/p or 1/K after scaling. -/
+/-- The second index counts factors of 1/K. -/
 inductive Mark (z : Jet F) : ℕ → ℕ → F → Prop
-  | tilt : Mark z 1 1 z.X
+  | tilt : Mark z 1 0 z.X
   | p : Mark z 1 0 z.p
   | t : Mark z 1 0 z.T
   | alpha : Mark z 1 0 (Projective.radial z)
@@ -84,6 +84,14 @@ def four (z : Jet F) := 12*(4*z.p^4 + 35*z.p^2*z.D z.p + 36*z.p^2*z.T^2
   -3*z.p*z.D (z.D z.p)+18*z.p*z.T*z.D z.T - 7*z.D z.p^2 +35*z.D z.p*z.T^2
   -3*z.T*z.D (z.D z.T))
 
+/-- The rest of the weight-four component vanishes on the zero tilt axis. -/
+def shift {A : Type} [CommRing A] (e x p tt dp tdt ddp : A) :=
+  (106-26*e)*x^3*p-(60+12*e)*x^2*p^2+(6*e-42)*x^2*dp+(372-192*e)*x^2*tt-
+    108*x*p^3+(100+72*e)*x*p*dp-1236*x*p*tt-30*x*ddp+(72*e-84)*x*tdt
+
+def cross (z : Jet F) :=
+  shift (algebraMap ℝ F z.c.e) z.X z.p (z.T^2) (z.D z.p) (z.T*z.D z.T) (z.D (z.D z.p))
+
 def pi (z : Jet F) := 9*algebraMap ℝ F z.c.e*algebraMap ℝ F z.c.j -
     36*algebraMap ℝ F (z.c.higher 1 3)
 
@@ -111,12 +119,13 @@ set_option maxRecDepth 8192 in
 -- Substitute the full corrected M row, including its K term, in one identity.
 set_option maxHeartbeats 24000000 in
 theorem lower {z : Jet F} (h : Correct z) :
-    Lower z (12*z.M - z.G*z.r*(six z+five z) - four z - z.K*(pi z*z.X^3+two z z.X z.p 1)) := by
+    Lower z (12*z.M - z.G*z.r*(six z+five z) - four z - cross z -
+      z.K*(pi z*z.X^3+two z z.X z.p 1)) := by
   obtain ⟨hp,ht⟩ := component_rates h.toFlow h.spin
   obtain ⟨hp₂,ht₂⟩ := components₂ h.toFlow h.spin
   obtain ⟨hp₃,ht₃⟩ := components₃ h.toFlow h.spin
   simp only [Jet.M,Jet.M_0,Jet.M_1,Jet.M_2,Jet.M_3,Jet.M_4,Jet.M_5,Jet.M_6,Jet.M_7,Jet.M_8,
-    Jet.M_9,Jet.M_10,Jet.M_11,Jet.M_12,Jet.M_13,Jet.M_14,Jet.M_15,Jet.M_16,six,four,pi,two]
+    Jet.M_9,Jet.M_10,Jet.M_11,Jet.M_12,Jet.M_13,Jet.M_14,Jet.M_15,Jet.M_16,six,four,cross,shift,pi,two]
   rw [hp₃,ht₃,hp₂,ht₂,hp,ht]
   simp only [Jet.G,radial₂,angular₂,radial₃,angular₃,five,leading,radialError,principalA]
   ring_nf

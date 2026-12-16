@@ -134,3 +134,54 @@ theorem four_val (h : Path z) :
 end Signed
 end
 end QS.RankTransverse.V.Fast.Angle
+
+namespace QS.RankTransverse.V.Fast.Angle
+
+open Projective
+
+noncomputable section
+
+namespace M
+
+theorem shift_signed {F : Type} [Field F] {j : F} (hj : j^2 = -1)
+    (e x v a b f h : F) :
+    shift e x 1 (-(j*v)^2) (a-(-j*b)*(j*v)) ((j*v)*(-j*b-a*(j*v))) (f-(j*v)*(-j*h)) =
+    shift e x 1 (v^2) (a-v*b) (v*(b+v*a)) (f-v*h) := by
+  rw [mul_pow,hj,show -j*b*(j*v) = v*b by linear_combination -b*v*hj,
+      show (j*v)*(-j*h) = v*h by linear_combination -v*h*hj,
+      show (j*v)*(-j*b-a*(j*v)) = v*(b+v*a) by linear_combination -v*(b+v*a)*hj]
+  ring
+
+end M
+
+namespace Signed
+
+variable [CharZero LField] {z : Jet LField} (u : Signed z)
+
+def data (r : ℝ) : u.R := algebraMap ℂ u.R (r:ℂ)
+
+theorem data_val (r : ℝ) : (u.data r).val = algebraMap ℝ LField r :=
+  (QS.PressurePlace.mapR _).symm
+
+def offset (h : Path z) :=
+  M.shift (u.data z.c.e) u.chart.x 1 (-(u.chart.t^2)) u.chart.rate
+    (u.chart.t*(u.chart.b-u.chart.a*u.chart.t)) (u.chart.H (u.D h)-u.chart.t*u.chart.N)
+
+theorem offset_val (h : Path z) : (u.offset h).val = c z^4*M.cross z := by
+  change M.shift (u.data z.c.e).val (x z) 1 (-(u.t^2)) (a z-u.b*u.t)
+    (u.t*(u.b-a z*u.t)) ((u.chart.H (u.D h)).val-u.t*u.chart.N.val) = _
+  rw [u.data_val,u.Hval h,u.Nval,u.tc,u.bc,ac,xc,M.shift_signed u.square]
+  obtain ⟨hp,ht⟩ := component_rates h.toFlow h.spin
+  obtain ⟨hp₂,_⟩ := components₂ h.toFlow h.spin
+  rw [M.cross,hp₂,hp,ht,show c z^4*M.shift (algebraMap ℝ LField z.c.e) z.X z.p (z.T^2)
+      (z.p*Projective.radial z-z.T*angular z) (z.T*(z.p*angular z+z.T*Projective.radial z))
+      (z.p*radial₂ z-z.T*angular₂ z) =
+    M.shift (algebraMap ℝ LField z.c.e) (c z*z.X) (c z*z.p) ((c z*z.T)^2)
+      ((c z*z.p)*(c z*Projective.radial z)-(c z*z.T)*(c z*angular z))
+      (c z*z.T*(c z*z.p*(c z*angular z)+c z*z.T*(c z*Projective.radial z)))
+      (c z*z.p*(c z^2*radial₂ z)-c z*z.T*(c z^2*angular₂ z)) by unfold M.shift; ring,u.cp]
+  ring
+
+end Signed
+end
+end QS.RankTransverse.V.Fast.Angle

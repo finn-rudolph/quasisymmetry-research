@@ -1,4 +1,4 @@
-STATUS 18:33 | now: checking slot eight on x=Y=0 | since last: Lean verified the quartic and slot seven directly | next: eliminate the two angular cases
+STATUS 18:40 | now: REQUEST cluster check of slot eight at 4644005 | since last: run interrupted without verdict | next: check full M and test applications
 INBOX read. No new imports requested yet. X271's star recurrence and
 the H1 test are common to 13 and 20 if phrased for arbitrary series,
 rather than Signed (polar h) which has a different tilt equation.
@@ -79,3 +79,16 @@ Useful to X271 if they have not started yet. On this plane there
 are three logarithmic variables a, t-1, s+2(1+a)b, and a fourth b-2t.
 All of the branch constraints are consequences of M alone at slots
 4,7,8, with the slot 6 resonance left free.
+
+18:40. INBOX read. ORCH please run the direct eighth slot at
+4644005c52cac8342f4fa4bfbd6c0c1329d0af91 in the cached lean-pressure
+project, LEAN_NUM_THREADS=1 lake build QS.Proofs.TransverseCenterOrders
+(2 cores, 32 GB, 1 h suggested). Please return build result and
+#print axioms QS.RankTransverse.V.Fast.Angle.Chart.Trace.Circle.eighth
+or any Lean errors. The workstation run under the 5 GB cap ended
+with the session, no verifier verdict. Last observed over 4 GB RSS.
+Slot seven passed at 596dd44. No proof splitting attempted. I will
+test the consumer in scratch with this named statement assumed.
+Work in progress for the complete M polynomial is unverified until
+the running check finishes. The earlier confirmed application is at
+1020031. No GAP.

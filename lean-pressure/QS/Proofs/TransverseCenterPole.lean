@@ -26,35 +26,37 @@ theorem dpi (h : Path z) : δ z (M.pi z) = 0 := by
     h.der.const,h.der.const,h.der.const,h.der.ofNat,h.der.ofNat]
   ring
 
-theorem two_null :
-    u.Null (M.two z (x z) 1 (c z)-36) := by
-  let e := algebraMap ℝ LField z.c.e
-  have E := u.scalar z.c.e
-  have a : 9*e^2-15*e-36*algebraMap ℝ LField (z.c.higher 2 2)+12 ∈ u.R :=
-    add_mem (sub_mem (sub_mem (mul_mem (ofNat_mem _ _) (pow_mem E 2))
-      (mul_mem (ofNat_mem _ _) E)) (mul_mem (ofNat_mem _ _) (u.scalar _))) (ofNat_mem _ _)
-  have b : 18*e-24 ∈ u.R := sub_mem (mul_mem (ofNat_mem _ _) E) (ofNat_mem _ _)
-  have d : 72*algebraMap ℝ LField (z.c.higher 4 0) ∈ u.R := mul_mem (ofNat_mem _ _) (u.scalar _)
-  have X : u.Null (x z) := ⟨_,rfl,Chart.AxisIdeal.x u.chart⟩
-  have C : u.Null (c z) := ⟨u.chart.c,rfl,Chart.AxisIdeal.c u.chart⟩
-  have h := (((X.pow (by decide : 0 < 2)).mul a).add (X.mul b)).add
-    ((C.pow (by decide : 0 < 2)).mul d)
-  convert h using 1
-  unfold M.two e; ring
+def correction {A : Type} [CommRing A] [Algebra ℂ A] (w : Chart A) (D : Derivation ℂ A A)
+    (e k r : A) :=
+  let t := w.t
+  let f := M.shift e w.x 1 (-(t^2)) w.rate (t*(w.b-w.a*t)) (w.H D-t*w.N)
+  let v := w.x^2*(9*e^2-15*e-36*k+12)+w.x*(18*e-24)+72*r*w.c^2
+  f + v*(w.y*(1-t^2))
+
+theorem correction_axis {A : Type} [CommRing A] [Algebra ℂ A] (w : Chart A)
+    (D : Derivation ℂ A A) (e k r : A) : w.AxisIdeal (correction w D e k r) := by
+  apply Chart.axis_iff.mpr
+  simp [correction,M.shift,w.px,w.pc]
+
+def shift (h : Path z) := correction u.chart (u.D h)
+  (u.data z.c.e) (u.data (z.c.higher 2 2)) (u.data (z.c.higher 4 0))
 
 theorem kscale (h : Path z) : z.K*c z^2 = y z*(1-u.t^2) := by
   rw [u.norm h.toCorrect,l,← mul_assoc,← mul_assoc,
     mul_inv_cancel₀ (left_ne_zero_of_mul_eq_one h.unit),one_mul]
 
-theorem two_scaled (h : Path z) :
-    u.Null (z.K*c z^4*M.two z z.X z.p 1 - 36*y z*(1-u.t^2)) := by
+theorem shift_val (h : Path z) :
+    (u.shift h).val = c z^4*M.cross z +
+      (z.K*c z^4*M.two z z.X z.p 1 - 36*y z*(1-u.t^2)) := by
+  change (u.offset h).val + ((x z)^2*(9*(u.data z.c.e).val^2-15*(u.data z.c.e).val-
+    36*(u.data (z.c.higher 2 2)).val+12) + x z*(18*(u.data z.c.e).val-24)+
+    72*(u.data (z.c.higher 4 0)).val*c z^2)*(y z*(1-u.t^2)) = _
   have e : c z^2*M.two z z.X z.p 1 = M.two z (x z) 1 (c z) := by
     rw [xc,show c z^2*M.two z z.X z.p 1 = M.two z (c z*z.X) (c z*z.p) (c z) by
       unfold M.two; ring,u.cp]
-  rw [show z.K*c z^4*M.two z z.X z.p 1 = z.K*c z^2*(c z^2*M.two z z.X z.p 1) by ring,
-    e,u.kscale h]
-  have k := u.two_null.mul (show y z*(1-u.t^2) ∈ u.R from (u.chart.y*(1-u.chart.t^2)).2)
-  convert k using 1
+  rw [u.offset_val h,u.data_val,u.data_val,u.data_val,
+    show z.K*c z^4*M.two z z.X z.p 1 = z.K*c z^2*(c z^2*M.two z z.X z.p 1) by ring,
+    e,u.kscale h,M.two]
   ring
 
 theorem remainder (h : Path z) :
@@ -63,25 +65,23 @@ theorem remainder (h : Path z) :
   rw [Chart.remainder,Subalgebra.coe_add,Subalgebra.coe_mul,u.six_val h,u.four_val h]; rfl
 
 theorem bands (h : Path z) :
-    ∃ r, u.Null r ∧ u.Small (W z+(u.chart.remainder (u.D h)).val+r*y z) := by
+    u.Small (W z+(u.chart.remainder (u.D h)).val+(u.shift h).val*y z) := by
   have low := u.lower h (M.lower h.toCorrect)
-  have mid := u.two_scaled h
   have small := (M.five_low z).small u h.toCorrect (u.dalpha h)
   rw [pow_zero,mul_one] at small
   have cancel : z.G*z.r*y z = 1 := by
     rw [y,show z.G*z.r*(z.K/z.G) = z.K*z.r*(z.G/z.G) by ring,h.unit,div_self h.spin,one_mul]
   rw [h.M,mul_zero] at low
-  refine ⟨_,low.add mid,?_⟩
-  obtain ⟨a,b,hsmall⟩ := small
+  obtain ⟨a,b,hsmall⟩ := small.add (low.mul (show y z ∈ u.R from u.chart.y.2))
   refine ⟨-a,-b,?_⟩
-  rw [W,u.remainder h,xc]
+  rw [W,u.remainder h,u.shift_val h,xc]
   simp only [Subalgebra.coe_neg]
   linear_combination -(c z^4*(M.six z+M.five z))*cancel - hsmall
 
 theorem pole (h : Path z) : u.Null (W z + (u.chart.remainder (u.D h)).val) := by
-  obtain ⟨r,k,e⟩ := u.bands h
+  have k : u.Null (u.shift h).val := ⟨_,rfl,correction_axis _ _ _ _ _⟩
   simpa only [add_sub_cancel_right] using
-    (Null.small e).sub (k.mul (show y z ∈ u.R from u.chart.y.2))
+    (Null.small (u.bands h)).sub (k.mul (show y z ∈ u.R from u.chart.y.2))
 
 theorem dW (h : Path z) : δ z (W z) =
     (4-2*a z-4*u.L-x z)*W z +

@@ -23,14 +23,23 @@ def poleValue (h : Path z) : u.R :=
   ⟨W z,by simpa only [add_sub_cancel_right] using
     sub_mem (u.pole h).mem (u.chart.remainder (u.D h)).2⟩
 
+def full (h : Path z) := u.chart.remainder (u.D h) + u.shift h*u.chart.y
+
+theorem full_W (h : Path z) {B : Type} [CommRing B] [Algebra ℂ B]
+    (σ : u.R →ₐ[ℂ] B) (hc : σ u.chart.c = 0) (hl : σ u.chart.l = 0) :
+    σ (u.poleValue h) + σ (u.full h) = 0 := by
+  have e := (u.bands h).zero
+    (x := u.poleValue h+u.chart.remainder (u.D h)+u.shift h*u.chart.y) hc hl
+  rwa [← map_add,full,← add_assoc]
+
 theorem project_W (h : Path z) {B : Type} [CommRing B] [Algebra ℂ B]
     (σ : u.R →ₐ[ℂ] B) (hc : σ u.chart.c = 0) (hl : σ u.chart.l = 0)
     (hp : σ u.chart.x * σ u.chart.y = 0) :
     σ (u.poleValue h) + σ (u.chart.remainder (u.D h)) = 0 := by
-  obtain ⟨r,⟨a,rfl,k⟩,s⟩ := u.bands h
-  have e := s.zero (x := u.poleValue h+u.chart.remainder (u.D h)+a*u.chart.y) hc hl
+  have k : u.chart.AxisIdeal (u.shift h) := correction_axis _ _ _ _ _
+  have e := u.full_W h σ hc hl
   obtain ⟨i,j,l,ha⟩ := k
-  rw [map_add,map_add,map_mul,ha,map_add,map_add,map_mul,map_mul,map_mul,hc,hl] at e
+  rw [full,map_add,map_mul,ha,map_add,map_add,map_mul,map_mul,map_mul,hc,hl] at e
   linear_combination e-σ i*hp
 
 theorem log_W (h : Path z) {B : Type} [CommRing B] [Algebra ℂ B]
@@ -47,6 +56,18 @@ theorem log_W (h : Path z) {B : Type} [CommRing B] [Algebra ℂ B]
   rw [u.dW h]
   convert Small.left mem using 1
   ring
+
+theorem full_law (h : Path z) {B : Type} [CommRing B] [Algebra ℂ B]
+    (σ : u.R →ₐ[ℂ] B) (hc : σ u.chart.c = 0) (hl : σ u.chart.l = 0)
+    (stable : ∀ v, σ v = 0 → σ (u.D h v) = 0) :
+    σ (u.D h (u.full h)) = σ (u.chart.speedP-u.chart.x)*σ (u.full h) := by
+  have m := u.full_W h σ hc hl
+  rw [← map_add] at m
+  have e := stable _ m
+  rw [map_add,map_add,u.log_W h σ hc hl] at e
+  rw [map_add,add_eq_zero_iff_eq_neg] at m
+  rw [m] at e
+  linear_combination e
 
 theorem plane (h : Path z) {B : Type} [CommRing B] [Algebra ℂ B]
     (σ : u.R →ₐ[ℂ] B) (hc : σ u.chart.c = 0) (hl : σ u.chart.l = 0)

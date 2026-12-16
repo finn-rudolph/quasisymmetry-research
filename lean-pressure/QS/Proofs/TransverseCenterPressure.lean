@@ -3,6 +3,7 @@ module
 public import QS.Proofs.TransverseCenterPlane
 public import QS.Proofs.TransverseCenterCubic
 public import QS.Proofs.TransverseCenterExtra
+public import QS.Proofs.TransverseCenterAlternatives
 
 /-! The normalized section in the V chart, with the finite
 pressure tests as separate inputs. -/
@@ -86,8 +87,32 @@ theorem mixed_varying (g : u.chart.Star χ) (hv : p.slots.v ≠ 0)
 theorem mixed_products (g : u.chart.Star χ) : p.slots.Products :=
   ⟨mixed_fixed p g,fun hv hx hy => mixed_varying p g hv hx hy (mixed_zero p hx hy hv)⟩
 
-/-- The smaller systems on the two coordinate axes of the slot plane. -/
-theorem axis_products (g : u.chart.Star χ) : p.slots.Axes := sorry
+/-- The two remaining axes with a nonzero first slot. -/
+theorem tilt_slots (g : u.chart.Star χ) (hy : p.slots.y = 0) (hx : p.slots.x ≠ 0) :
+    16*p.slots.a+p.slots.x^2 = 0 ∧ p.slots.v = 0 ∧ p.slots.b = 0 := sorry
+
+theorem norm_slots (g : u.chart.Star χ) (hx : p.slots.x = 0) (hy : p.slots.y ≠ 0) :
+    (16*p.slots.a+p.slots.y^2)^4 = 0 ∧ p.slots.v*p.slots.discr = 0 ∧
+      (2*p.slots.b+p.slots.y)*p.slots.discr = 0 := sorry
+
+theorem axis_products (g : u.chart.Star χ) : p.slots.Axes := by
+  let _ := charZero_of_injective_algebraMap (algebraMap ℂ K).injective
+  have f := u.rules h
+  have circ (x : p.slots.x = 0) (y : p.slots.y = 0) : p.Circle :=
+    ⟨g,f,u.third h,p.moving_x f g x,p.atRate (n := 2) (p.dy f)
+      (by norm_num [map_ofNat,g.x,g.a]) y⟩
+  refine ⟨tilt_slots p g,norm_slots p g,?_,?_,?_⟩
+  · intro x y b
+    exact (circ x y).alternatives.resolve_right (fun k => b k.1)
+  · intro x y b v
+    rcases (circ x y).alternatives with ⟨_,e⟩|⟨_,e⟩
+    · rw [b] at e
+      exact (v (by linear_combination e/16)).elim
+    exact e
+  intro x y _ v
+  rcases (circ x y).alternatives with ⟨a,_⟩|⟨_,a⟩
+  · rw [a]; ring
+  rw [a,v]; ring
 
 /-- X153 L at H1, specialized to the corrected V rows. -/
 theorem quadratic (h : Path z) {ψ : u.R →ₐ[ℂ] ℂ}
@@ -123,7 +148,7 @@ theorem extra
   exact e.exclude f (u.auxiliary h) u.cn g (p.varying (z := u.chart.t) (by decide : 0 < 4) hv)
 
 theorem middle_series (g : u.chart.Side χ 2) (x : p.coeff 1 u.chart.x ≠ 0) :
-    ∃ d : K,
+    let d := algebraMap ℂ K (2-(z.c.e:ℂ))
       p.coeff 1 u.chart.x^3*(6784*d+5809) = 0 ∧
       p.coeff 1 u.chart.x^3*(197504*d+239499) = 0 := sorry
 
@@ -144,7 +169,7 @@ theorem pressure (u : Signed z) (h : Path z) : u.chart.Pressure (u.D h) where
   extra p := extra p
   middle p g := by
     have x := p.middle_moving (u.rules h) (u.third h) g
-    exact ⟨x,middle_series p g x⟩
+    exact ⟨x,algebraMap ℂ _ (2-(z.c.e:ℂ)),middle_series p g x⟩
   right p := right_coefficients p
 
 end Signed
