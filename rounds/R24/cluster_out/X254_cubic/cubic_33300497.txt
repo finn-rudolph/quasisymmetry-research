@@ -1,0 +1,49 @@
+cluster_out.py copy of job 33300497 (request X254/cubic), 12-16 14:46 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33300497|X254-cubic|mit_preemptable|COMPLETED|0:0|00:04:33|02:00:00|2026-12-16T14:38:06|2026-12-16T14:42:39|0|node1802|2|128G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X254/cubic/slurm-%j.out
+33300497.batch|batch||COMPLETED|0:0|00:04:33||2026-12-16T14:38:06|2026-12-16T14:42:39||node1802|2||14745684K||
+33300497.extern|extern||COMPLETED|0:0|00:04:33||2026-12-16T14:38:06|2026-12-16T14:42:39||node1802|2||||
+
+== Slurm log slurm-33300497.out (2144 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X254/cubic/slurm-33300497.out
+host node1802 job 33300497 restart 0 start 2026-12-16T14:38:08-05:00 checkout 526123d0c: swarm/ORCH/cluster/pressure_merged.sh X254 6e5a610b5ca15ea59bfc8c03b960ebcf41945503 targets cubic
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node1802: 1 CPUs are second threads of a core already in the allocation: workers beyond 1 share cores (sbatch --hint=nomultithread asks for whole cores)
+X254/cubic 6e5a610b5ca15ea59bfc8c03b960ebcf41945503, attempt run-33300497-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 2 threads, address limit (KiB) unlimited
+Building QS.Proofs.QuarticRigidityZero
+Build completed successfully (5721 jobs).
+wall 54.07 s, user 18.67 s, system 5.54 s, largest process RSS 1333252 KiB
+'_private._unknown.0.QS.Quartic.Trial.jc32_direct' depends on axioms: [propext]
+'_private._unknown.0.QS.Quartic.Trial.bq3_direct' depends on axioms: [propext]
+'_private._unknown.0.QS.Quartic.Trial.zq3_direct' depends on axioms: [propext]
+	Command being timed: "lake lean scratch/Cubic.lean"
+	User time (seconds): 144.06
+	System time (seconds): 9.43
+	Percent of CPU this job got: 90%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:49.07
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 10349476
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 13
+	Minor (reclaiming a frame) page faults: 3522804
+	Voluntary context switches: 122447
+	Involuntary context switches: 253
+	Swaps: 0
+	File system inputs: 2800
+	File system outputs: 2440
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+'_private._unknown.0.QS.Quartic.Trial.jc32_direct' depends on axioms: [propext]
+'_private._unknown.0.QS.Quartic.Trial.bq3_direct' depends on axioms: [propext]
+'_private._unknown.0.QS.Quartic.Trial.zq3_direct' depends on axioms: [propext]
+X254 cubic direct checks passed.
+rc=0 end 2026-12-16T14:42:39-05:00

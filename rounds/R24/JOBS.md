@@ -600,3 +600,10 @@ report).
 | 12-16 14:45 | ORCH/cleanup | NOTE | - | Retired mhd_m85c via cluster_rm.sh --worktree. The revision is in swarm history and its only ignored M52 file was byte-identical to the main checkout copy. |
 | 12-16 14:45 | ORCH/certs | SUB | 33302478 | Copy M55 and M123 certificates to pool/orch/certs, compare bytes and verify the R8 content and R13 file hashes. One core, 8 GiB, 45 minutes on mit_preemptable. |
 | 12-16 14:45 | X229/half | REQ | - | At b8fffbf build PlaceMixtureHalfCheck for the three direct half-speed tests requested in swarm/X229/NOTES.md. |
+| 12-16 14:45 | X245/four | SUB | 33302520 | 94d8a1a, targeted cached pressure build, 2 cores and 160 GiB, 01:30:00 on mit_preemptable. |
+| 12-16 14:45 | X245/five | SUB | 33302522 | 94d8a1a, targeted cached pressure build, 2 cores and 380 GiB, 02:30:00 on mit_preemptable. |
+| 12-16 14:45 | X245/q5 | SUB | 33302527 | 94d8a1a, targeted cached pressure build, 2 cores and 380 GiB, 03:00:00 on mit_preemptable. |
+| 12-16 14:45 | X229/half | SUB | 33302530 | b8fffbf, targeted cached pressure build, 2 cores and 256 GiB, 03:00:00 on mit_preemptable. |
+| 12-16 14:45 | X220/spin7b | SUB | 33302533 | 2f3a7d5, targeted cached pressure build, 4 cores and 380 GiB, 03:00:00 on mit_preemptable. |
+| 12-16 14:45 | X246/roots | SUB | 33302597 | b83f103, targeted cached pressure build, 2 cores and 80 GiB, 01:30:00 on mit_preemptable. |
+| 12-16 14:46 | X254/cubic | OUT | 33300497 | COMPLETED (exit 0:0) on mit_preemptable, node1802, 2 cores, 128G; start 12-16 14:38, end 12-16 14:42, elapsed 273 s (limit 02:00:00); no restart; batch step peak 14.7 GB. No gen_solve output in the log; it ends: `X254 cubic direct checks passed.`; shell_job rc=0. Logs `rounds/R24/cluster_out/X254_cubic/cubic_33300497.txt`. All three direct cubic tests passed with propext only at 6e5a610. Timed check 169.07 s and 10349476 KiB peak RSS. |
