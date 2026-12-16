@@ -1,0 +1,5 @@
+'QS.ClockExclusion.Series.Pulse.verified' depends on axioms: [propext]
+'QS.ClockExclusion.Series.moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockExclusion.Site.fast_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockExclusion.Site.Ordinary.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IndependentClockExclusion.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

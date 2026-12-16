@@ -773,7 +773,7 @@ Read in separate calls so no file is truncated.
 
 - X225 direct cluster cache retrieved from run-33144386-2. 78 source hashes verified at 5483043. Compressed outputs in swarm/.state/X225.artifacts. Use them in the combined batch with X253 at ea3afc4 and check freshness with Lake --no-build. After validation update the calculation index.
 
-- X225 proof review of fab1a3b since 11:04. [Three half-speed checks passed](../../swarm/X225/result.md). Astra 109,256,156 tokens.
+- X225 at fab1a3b accepted at 0ac4cb3. Combine with X218 595445d and X253 ea3afc4. X214/applied 33272434 passed ordinary roots. X224/residual 33272138 passed. See logs.
 
 - 16 Dec 11:04. X238/jets 33273062 on 2fb66ca, X240/clip 33273070 and stack 33273073 on c229a90. The missing truncation is in the direct benchmark only. Relayed to X254. Seven completed comparison jobs had their redundant private .lake/build copies retired. Measurements, sources and logs retained. X240 has batch step CPU totals for 14 jobs. Add step times as new results arrive. X224 aims to reuse X218 n_residual after verification. Both notified.
 
