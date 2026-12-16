@@ -47,7 +47,7 @@ Write `swarm/<ID>/REVIEW.md`:
   incomplete. Put it in your final message too.
 - **Next steps:** what is worth doing next (lane proposals), and your ideas.
 
-Your own scripts and logs go into `swarm/<ID>/review/` (nothing over 2 MB). Do not commit.
+Your own scripts and logs go into `swarm/<ID>/review/`. Do not commit.
 
 If you're asked to referee a brief writer's first test: Check that it reproduces and shows what `BRIEF_NOTES.md` says,
 with its exact scope (parameters, stage, hypotheses). Grade it as usual and write a short `swarm/<ID>/REVIEW.md`, omitting

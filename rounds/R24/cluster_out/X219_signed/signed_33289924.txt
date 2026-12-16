@@ -1,0 +1,40 @@
+cluster_out.py copy of job 33289924 (request X219/signed), 12-16 14:10 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33289924|X219-signed|mit_preemptable|COMPLETED|0:0|00:49:18|01:30:00|2026-12-16T13:16:19|2026-12-16T14:05:37|0|node1412|2|240G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X219/signed/slurm-%j.out
+33289924.batch|batch||COMPLETED|0:0|00:49:18||2026-12-16T13:16:19|2026-12-16T14:05:37||node1412|2||127926276K||
+33289924.extern|extern||COMPLETED|0:0|00:49:18||2026-12-16T13:16:19|2026-12-16T14:05:37||node1412|2||||
+
+== Slurm log slurm-33289924.out (2004 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X219/signed/slurm-33289924.out
+host node1412 job 33289924 restart 0 start 2026-12-16T13:16:23-05:00 checkout 4383a2aa1: swarm/ORCH/cluster/pressure_merged.sh X219 6a56203d96b99a2bb6b75aed3a4c2acfcde48ef3 targets
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X219/signed 6a56203d96b99a2bb6b75aed3a4c2acfcde48ef3, attempt run-33289924-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 2 threads, address limit (KiB) unlimited
+Building QS.Proofs.PlaceZeroSignedQuarticCheck
+Build completed successfully (7331 jobs).
+wall 2749.12 s, user 2015.16 s, system 96.06 s, largest process RSS 119106452 KiB
+⚠ [7057/7135] Replayed QS.Lib.PressureInputPilot
+warning: QS/Lib/PressureInputPilot.lean:147:20: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Lib/PressureInputPilot.lean:148:21: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7246/7332] Replayed QS.Lib.ParticularPlaceSpeedValue
+warning: QS/Lib/ParticularPlaceSpeedValue.lean:40:78: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Lib/ParticularPlaceSpeedValue.lean:40:90: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'QS.PressurePlace.SignedZero.Quartic.exceptional_check' depends on axioms: [propext]
+Target checks X219 6a56203d96b99a2bb6b75aed3a4c2acfcde48ef3 passed.
+rc=0 end 2026-12-16T14:05:37-05:00
