@@ -75,20 +75,17 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 ### Integration and handoffs
 
-- Last merged audit at `95ead6d` closed 29 proofs and 33 witnesses. The 11
-  remaining witnesses are 20–30. For controls see X178–X181 reviews.
-- X221 uses X220’s eight lift modules from `7f75351` at `fc88b08`.
-  X229 uses X220’s 27 lift modules from `773271e` at `52f3205` and X221’s
-  14 linear modules from `70e643a` at `bb97375`. X220 has X257’s C42 data
-  and proof through `045294c` at `46a258a` and `ebe3bf5`. Merge each file
-  and draft row once.
+- Last merged audit at `72bd4c6` closed 29 proofs and 33 witnesses.
+  The public proof has 63 named open dependencies. Witnesses 20–30 remain. For controls see X178–X181 reviews.
+- 21 shares C42 with X257. Keep the X257 data and proof through
+  `045294c` once. The combined X229 tree already resolves the X220/X221 overlaps.
 - See [X224’s handoff](../X224/result.md#what-remains-on-20) for X223’s remaining steps.
 - For 13 track X226’s remaining norm estimates. Use X227’s data move notes.
   For 25 use X211’s division of work and X241’s `certificates.md` with its
   referee’s qualification for A and shortcut for C. X257 owns the shared rows.
   For 28 use X214’s `slow.md` and first review.
-- X260 and X246 are combined in X246 at `72bd4c6` for the cached audit.
-  X246/roots includes the rational check caches from X246/windows.
+- X265 and X267 await the next batch. X269 includes X260 at `3863ca2`.
+  X267’s report gives additional suggestions for the moving conic in 13.
 - X238, X258, X259, X219, X221 and X228 are combined in X228. X238/joint
   passed with the section and cut together. The local audit at `e041098`
   reached its memory allocation in PlaceTiltLiftBothLast. Six heartbeat
@@ -97,15 +94,17 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   ParticularPlaceZero and PlaceTiltLift, then combine with the latest
   audited work. X220 now includes X228 at `9db3ddc`. Refresh X220’s spin checks
   using X228/tilt2 after it passes, since ParticularPlaceZero is upstream.
-  X228 has X238’s joint cache. X219 has X218 and X257 at
-  `7c82298`. Check shared files with X220 and X229. Two X229 checks
-  predate heartbeat comments, so recheck the final version.
-- X257 consolidated the fifth degree rows at `c684289`. Await 33314448
-  and updated weight checks at `e8579f3` (33313184). X245 has X257’s
+  X228 has X238’s joint cache. X229 includes X220 at `5c68d40`, using
+  X220’s more general fitAt with its original fit specialization. Recheck
+  the four applications after X220/joint. X220/joint 33315336 and
+  X229/joint 33315515 are queued with dependencies. If a parent fails,
+  rebind the downstream checks to a successful attempt.
+- X257 consolidated the fifth degree rows at `c684289`. Await 33314448.
+  The five weight checks at `e8579f3` passed in 33313184. X245 has X257’s
   earlier rows and proofs at `35d6fde`. X266 took only the shared
   quartic portion at `c7ff9ab`. Use the later documented X257 version
   for WeightFour and Five. Retain X245/five job 33302522 through the
-  weight checks and X266/jets (33313899), and X257/c42 through the X245 and X257 calculations.
+  X266/jets (33313899) and X257/c42 through the X245 and X257 calculations.
   X245/Q5 at `94d8a1a` awaits 33313838. For bounded integer tests use X266’s `3d433a6` and NOTES.
 - X262 finished at `3af5bb3` after 33300010 passed. The 25 draft rows
   replace 33. At integration add the index entry from [the report](../X262/result.md#grouping-and-reuse).

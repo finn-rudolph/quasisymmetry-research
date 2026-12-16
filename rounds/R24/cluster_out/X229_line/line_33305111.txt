@@ -1,0 +1,430 @@
+cluster_out.py copy of job 33305111 (request X229/line), 12-16 16:30 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33305111|X229-line|mit_preemptable|COMPLETED|0:0|01:08:10|03:00:00|2026-12-16T15:20:20|2026-12-16T16:28:30|0|node2436|2|256G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X229/line/slurm-%j.out
+33305111.batch|batch||COMPLETED|0:0|01:08:10||2026-12-16T15:20:20|2026-12-16T16:28:30||node2436|2||39998368K||
+33305111.extern|extern||COMPLETED|0:0|01:08:11||2026-12-16T15:20:20|2026-12-16T16:28:31||node2436|2||||
+
+== Slurm log slurm-33305111.out (24173 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X229/line/slurm-33305111.out
+host node2436 job 33305111 restart 0 start 2026-12-16T15:20:22-05:00 checkout bcb6440c7: swarm/ORCH/cluster/pressure_merged.sh X229 ea5c99e76c5c1a539314dfad7a1d68610417b5f5 targets line
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node2436: 2 CPUs are second threads of a core already in the allocation: workers beyond 2 share cores (sbatch --hint=nomultithread asks for whole cores)
+X229/line ea5c99e76c5c1a539314dfad7a1d68610417b5f5, attempt run-33305111-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 2 threads, address limit (KiB) unlimited
+Building QS.Proofs.PlaceMixtureLineCheck
+Build completed successfully (7827 jobs).
+wall 4014.95 s, user 2413.19 s, system 186.42 s, largest process RSS 36392452 KiB
+⚠ [7047/7129] Replayed QS.Lib.PressureInputPilot
+warning: QS/Lib/PressureInputPilot.lean:147:20: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Lib/PressureInputPilot.lean:148:21: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7259/7337] Replayed QS.Lib.ParticularPlaceSpeedValue
+warning: QS/Lib/ParticularPlaceSpeedValue.lean:40:78: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Lib/ParticularPlaceSpeedValue.lean:40:90: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [7403/7461] Replayed QS.Proofs.ParticularPlaceZero
+warning: QS/Proofs/ParticularPlaceZero.lean:50:8: declaration uses `sorry`
+warning: QS/Proofs/ParticularPlaceZero.lean:58:8: declaration uses `sorry`
+⚠ [7453/7461] Replayed QS.Lib.PressureQuarticKeyLemmas
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:121:36: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:123:69: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:128:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:128:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:130:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:130:21: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:135:22: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:135:24: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7479/7567] Replayed QS.Lib.PressureQuarticKeySound
+warning: QS/Lib/PressureQuarticKeySound.lean:80:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:103:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:115:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:126:86: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:227:42: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:296:46: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7563/7657] Replayed QS.Proofs.PlaceSpinLiftSpinHigh
+warning: QS/Proofs/PlaceSpinLiftSpinHigh.lean:58:15: This simp argument is unused:
+  map_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_one, map_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/PlaceSpinLiftSpinHigh.lean:58:23: This simp argument is unused:
+  map_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_neg, map_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [7579/7657] Replayed QS.Proofs.PlaceMixtureFastStep
+warning: QS/Proofs/PlaceMixtureFastStep.lean:76:4: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureFastStep.lean:76:8: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureFastStep.lean:76:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [7585/7657] Replayed QS.Proofs.PlaceMixtureFastUse
+warning: QS/Proofs/PlaceMixtureFastUse.lean:137:2: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureFastUse.lean:137:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [7629/7657] Replayed QS.Proofs.PlaceMixtureBoundRow
+warning: QS/Proofs/PlaceMixtureBoundRow.lean:92:2: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureBoundRow.lean:92:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [7635/7657] Replayed QS.Proofs.PlaceMixtureBoundData
+warning: QS/Proofs/PlaceMixtureBoundData.lean:35:8: This simp argument is unused:
+  Nat.mul_add_mod
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.mul_add_div (by decide : 0 < 4)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [7645/7763] Replayed QS.Proofs.PlaceMixtureBoundSeries
+warning: QS/Proofs/PlaceMixtureBoundSeries.lean:48:49: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Proofs/PlaceMixtureBoundSeries.lean:49:30: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [7695/7763] Replayed QS.Proofs.PlaceMixturePolar
+warning: QS/Proofs/PlaceMixturePolar.lean:46:2: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixturePolar.lean:46:6: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixturePolar.lean:46:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/PlaceMixturePolar.lean:103:4: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixturePolar.lean:107:12: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixturePolar.lean:108:20: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixturePolar.lean:103:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QS/Proofs/PlaceMixturePolar.lean:108:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QS/Proofs/PlaceMixturePolar.lean:118:15: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixturePolar.lean:118:19: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixturePolar.lean:121:23: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixturePolar.lean:122:2: Unused tactic linter: `all_goals` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixturePolar.lean:118:19: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/PlaceMixturePolar.lean:122:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QS/Proofs/PlaceMixturePolar.lean:134:15: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixturePolar.lean:134:19: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixturePolar.lean:137:23: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixturePolar.lean:138:20: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixturePolar.lean:134:19: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/PlaceMixturePolar.lean:137:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QS/Proofs/PlaceMixturePolar.lean:138:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [7742/7828] Replayed QS.Proofs.ParticularPlaceSpin
+warning: QS/Proofs/ParticularPlaceSpin.lean:28:8: declaration uses `sorry`
+⚠ [7744/7828] Replayed QS.Proofs.ParticularPlaceFast
+warning: QS/Proofs/ParticularPlaceFast.lean:26:8: declaration uses `sorry`
+⚠ [7752/7828] Replayed QS.Proofs.ParticularPlaceOptions
+warning: QS/Proofs/ParticularPlaceOptions.lean:26:8: declaration uses `sorry`
+warning: QS/Proofs/ParticularPlaceOptions.lean:33:8: declaration uses `sorry`
+⚠ [7766/7828] Replayed QS.Proofs.ParticularPlaceTilts
+warning: QS/Proofs/ParticularPlaceTilts.lean:47:8: declaration uses `sorry`
+warning: QS/Proofs/ParticularPlaceTilts.lean:64:8: declaration uses `sorry`
+⚠ [7770/7828] Replayed QS.Proofs.PlaceMixtureLift
+warning: QS/Proofs/PlaceMixtureLift.lean:35:2: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureLift.lean:35:6: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureLift.lean:35:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/PlaceMixtureLift.lean:41:2: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureLift.lean:41:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [7772/7828] Replayed QS.Proofs.PlaceMixtureThird
+warning: QS/Proofs/PlaceMixtureThird.lean:95:6: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureThird.lean:98:25: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureThird.lean:99:24: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureThird.lean:105:2: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureThird.lean:95:6: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QS/Proofs/PlaceMixtureThird.lean:98:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QS/Proofs/PlaceMixtureThird.lean:99:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QS/Proofs/PlaceMixtureThird.lean:105:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [7778/7828] Replayed QS.Proofs.PlaceMixtureCompare
+warning: QS/Proofs/PlaceMixtureCompare.lean:128:25: This simp argument is unused:
+  map_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_ofNat, neg_one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [7780/7828] Replayed QS.Proofs.PlaceMixtureUniform
+warning: QS/Proofs/PlaceMixtureUniform.lean:67:44: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureUniform.lean:67:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [7782/7828] Replayed QS.Proofs.PlaceMixtureDerivative
+warning: QS/Proofs/PlaceMixtureDerivative.lean:31:2: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureDerivative.lean:31:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QS/Proofs/PlaceMixtureDerivative.lean:44:2: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureDerivative.lean:44:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QS/Proofs/PlaceMixtureDerivative.lean:56:2: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureDerivative.lean:57:2: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureDerivative.lean:58:2: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureDerivative.lean:56:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QS/Proofs/PlaceMixtureDerivative.lean:57:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QS/Proofs/PlaceMixtureDerivative.lean:58:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [7784/7828] Replayed QS.Proofs.PlaceMixtureQuadratic
+warning: QS/Proofs/PlaceMixtureQuadratic.lean:29:2: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureQuadratic.lean:29:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [7786/7828] Replayed QS.Proofs.PlaceMixtureSlopes
+warning: QS/Proofs/PlaceMixtureSlopes.lean:44:2: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureSlopes.lean:44:6: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureSlopes.lean:44:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/PlaceMixtureSlopes.lean:65:2: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureSlopes.lean:65:6: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureSlopes.lean:65:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/PlaceMixtureSlopes.lean:90:4: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureSlopes.lean:90:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QS/Proofs/PlaceMixtureSlopes.lean:107:4: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureSlopes.lean:107:8: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureSlopes.lean:107:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [7788/7828] Replayed QS.Proofs.PlaceMixtureParity
+warning: QS/Proofs/PlaceMixtureParity.lean:56:15: This simp argument is unused:
+  Tilt.coe_const
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_mul, map_add, map_div₀, map_sub, map_inv₀, map_pow, map_ofNat, Tilt.conj_const, hk, hx, hn,
+    conjugate hj, map_neg, neg_mul, sub_neg_eq_add] at h₁ ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/PlaceMixtureParity.lean:57:62: This simp argument is unused:
+  neg_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Tilt.coe_const, map_mul, map_add, map_div₀, map_sub, map_inv₀, map_pow, map_ofNat, Tilt.conj_const,
+    hk, hx, hn, conjugate hj, map_neg, sub_neg_eq_add] at h₁ ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/PlaceMixtureParity.lean:57:70: This simp argument is unused:
+  sub_neg_eq_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Tilt.coe_const, map_mul, map_add, map_div₀, map_sub, map_inv₀, map_pow, map_ofNat, Tilt.conj_const,
+    hk, hx, hn, conjugate hj, map_neg, neg_mul] at h₁ ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [7790/7828] Replayed QS.Proofs.PlaceMixtureSinusoid
+warning: QS/Proofs/PlaceMixtureSinusoid.lean:66:4: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureSinusoid.lean:71:2: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureSinusoid.lean:66:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QS/Proofs/PlaceMixtureSinusoid.lean:71:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QS/Proofs/PlaceMixtureSinusoid.lean:81:2: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureSinusoid.lean:81:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [7796/7828] Replayed QS.Proofs.PlaceMixturePull
+warning: QS/Proofs/PlaceMixturePull.lean:130:2: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixturePull.lean:130:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [7804/7828] Replayed QS.Proofs.PlaceMixtureSubstFit
+warning: QS/Proofs/PlaceMixtureSubstFit.lean:122:54: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [D₀, val_subF, val, u, data, base, ← hD, mul_comm a, hp.na]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [7812/7828] Replayed QS.Proofs.PlaceMixtureHalfChart
+warning: QS/Proofs/PlaceMixtureHalfChart.lean:152:98: Unused tactic linter: there are no goals left for `done`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'QS.PressurePlace.LiftJet.Line.Mix.Slope.left_ok' depends on axioms: [propext]
+'QS.PressurePlace.LiftJet.Line.Mix.Slope.right_ok' depends on axioms: [propext]
+Target checks X229 ea5c99e76c5c1a539314dfad7a1d68610417b5f5 passed.
+rc=0 end 2026-12-16T16:28:30-05:00

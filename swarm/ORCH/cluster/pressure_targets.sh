@@ -307,6 +307,15 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ClockDivergentCheck)
     roots=(QS.ClockCurve.Curve.Divergent.tests) ;;
+  X220:9db3ddc)
+    targets=(QS.Proofs.PlaceSpinLiftSeven QS.Proofs.ParticularPlaceFast)
+    roots=(QS.PressurePlace.LiftJet.Spin.{Drop.checked,Data.exclude,no_seven}
+           QS.PressurePlace.Orbit.{fast_coeff,spin_fine,speed_pole,fast_lift,spin_pole}) ;;
+  X229:5c68d40)
+    targets=(QS.Proofs.ParticularPlacePole QS.Proofs.PlaceMixtureJEnd QS.Proofs.ParticularPlaces)
+    roots=(QS.PressurePlace.Orbit.{spin_lift,spin_test,half_residual,finite_mixture,finite_data}
+           QS.PressurePlace.LiftJet.Spin.{at_end,Pull.final_test}
+           QS.ParticularPlaces.proof) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)

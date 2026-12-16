@@ -2,6 +2,7 @@ module
 
 public import QS.Proofs.AlgFastBranchModel
 public import QS.Proofs.AlgFastBranchSecondary
+import QS.Proofs.AlgSignedLift
 
 /-! Select the desired invariant curve on the signed surface and
 produce the fast frame, starting from the principal directions. -/
@@ -19,7 +20,10 @@ variable {d : PressureData} {J : Set ℝ} {s : ℝ} {h : Chart d J s}
 
 /-- Signed monomial reduction for N/(Gp⁵) from X153 S. -/
 theorem signed_lift (u : Signed (polar h)) :
-    ∃ m F, u.Lifted (residual d s) m F := sorry
+    ∃ m F, u.Lifted (residual d s) m F := by
+  have f : u.Regular := ⟨u.horizon.algebraMap_mem (d.profiles.n : ℂ),
+    (accelerations u).1,(accelerations u).2⟩
+  exact ⟨0,_,NRow.lifted f⟩
 
 theorem path (f : u.Regular) (hs : OnSurface (polar h)) (hv : PoleBound (residual d s))
     (g : u.Site χ) :
