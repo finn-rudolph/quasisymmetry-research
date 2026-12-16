@@ -59,7 +59,7 @@ def digest():
 
 def archive(tmp):
     tar=tmp/'baseline.tar'
-    subprocess.run(['git','archive','--format=tar','-o',tar,BASE,'lean-pressure/QS/Proofs',
+    subprocess.run(['git','archive','--format=tar','-o',tar,BASE,'lean-pressure/QS/Proofs','qslib',
                     *['swarm/X'+n for n in ('87','151','153','157','204','226','227')]],check=True)
     with tarfile.open(tar) as f:
         f.extractall(tmp,filter='data')

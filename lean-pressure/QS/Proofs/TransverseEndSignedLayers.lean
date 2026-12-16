@@ -1,9 +1,9 @@
 module
 
 public import QS.Data.TransverseEndPartsSQ
-public import Mathlib.Tactic.Ring
-public import Mathlib.Tactic.LinearCombination
-public import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Linarith
 public import QS.Data.TransverseEndPartsSC
 public import QS.Data.TransverseEndPartsSM
 public import QS.Data.TransverseEndPartsShiftQ
@@ -13,8 +13,7 @@ public import QS.Data.TransverseEndPartsShiftC
 
 @[expose] public section
 
-/-! Companion 13. Apply the SQ identity.
-The identities use the corrected equations with weak leading coefficients. -/
+/-! Apply the signed homogeneous decompositions. -/
 
 namespace QS.RankTransverse.V
 
@@ -33,106 +32,17 @@ variable {k i b j c : ℚ} {X Y P T L : E} {I : F}
 theorem vanish_layerSQ (flow : Flow z) (im : I^2 = -1) (h : z.Q = 0) : layerSQ z I = 0 := by
   rw [layerSQ_eq flow im,h,mul_zero]
 
-
-end
-
-end QS.RankTransverse.V
-
-/-! Companion 13. Apply the SC identity.
-The identities use the corrected equations with weak leading coefficients. -/
-
-namespace QS.RankTransverse.V
-
-open QS.MomentField
-
-noncomputable section
-
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
-
-variable {F E : Type*} [Field F] [Field E] [Algebra ℝ F] [CharZero F] [CharZero E]
-variable {z : Jet F} {o : F → ℚ} {s : Scale o z.K E}
-variable {k i b j c : ℚ} {X Y P T L : E} {I : F}
-
 theorem vanish_layerSC (flow : Flow z) (im : I^2 = -1) (h : z.C = 0) : layerSC z I = 0 := by
   rw [layerSC_eq flow im,h,mul_zero]
-
-
-end
-
-end QS.RankTransverse.V
-
-/-! Companion 13. Apply the SM identity.
-The identities use the corrected equations with weak leading coefficients. -/
-
-namespace QS.RankTransverse.V
-
-open QS.MomentField
-
-noncomputable section
-
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
-
-variable {F E : Type*} [Field F] [Field E] [Algebra ℝ F] [CharZero F] [CharZero E]
-variable {z : Jet F} {o : F → ℚ} {s : Scale o z.K E}
-variable {k i b j c : ℚ} {X Y P T L : E} {I : F}
 
 theorem vanish_layerSM (flow : Flow z) (im : I^2 = -1) (h : z.M = 0) : layerSM z I = 0 := by
   rw [layerSM_eq flow im,h,mul_zero]
 
-
-end
-
-end QS.RankTransverse.V
-
-/-! Companion 13. Apply the ShiftQ identity.
-The identities use the corrected equations with weak leading coefficients. -/
-
-namespace QS.RankTransverse.V
-
-open QS.MomentField
-
-noncomputable section
-
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
-
-variable {F E : Type*} [Field F] [Field E] [Algebra ℝ F] [CharZero F] [CharZero E]
-variable {z : Jet F} {o : F → ℚ} {s : Scale o z.K E}
-variable {k i b j c : ℚ} {X Y P T L : E} {I : F}
-
 theorem vanish_layerShiftQ (flow : Flow z) (im : I^2 = -1) (h : z.Q = 0) : layerShiftQ z I = 0 := by
   rw [layerShiftQ_eq flow im,h,mul_zero]
 
-
-end
-
-end QS.RankTransverse.V
-
-/-! Companion 13. Apply the ShiftC identity.
-The identities use the corrected equations with weak leading coefficients. -/
-
-namespace QS.RankTransverse.V
-
-open QS.MomentField
-
-noncomputable section
-
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
-
-variable {F E : Type*} [Field F] [Field E] [Algebra ℝ F] [CharZero F] [CharZero E]
-variable {z : Jet F} {o : F → ℚ} {s : Scale o z.K E}
-variable {k i b j c : ℚ} {X Y P T L : E} {I : F}
-
 theorem vanish_layerShiftC (flow : Flow z) (im : I^2 = -1) (h : z.C = 0) : layerShiftC z I = 0 := by
   rw [layerShiftC_eq flow im,h,mul_zero]
-
 
 end
 

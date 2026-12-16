@@ -6,7 +6,7 @@ public import QS.Proofs.TransverseEndInteriorAlg
 public import QS.Data.TransverseEndMeeting
 public import QS.Data.TransverseEndMeetingRaw
 public import QS.Proofs.TransverseEndThirdAlg
-public import QS.Proofs.TransverseEndCornerAlg
+public import QS.Data.TransverseEndCornerAlg
 public import QS.Proofs.TransverseInvEnds
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination

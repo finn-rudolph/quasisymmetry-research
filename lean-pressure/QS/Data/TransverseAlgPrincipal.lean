@@ -34,6 +34,8 @@ variable {v : QS.MixedArc.Place F} {z : Jet F} {J : F}
 
 variable {E : R → R} {ψ : regular (passive v) →ₐ[ℝ] R} {σ : Reduction ψ E}
 
+namespace Fixed
+
 variable {x t m K r : R} (j : Fixed σ z x t m K r)
 include j
 
