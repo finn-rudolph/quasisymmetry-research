@@ -1,4 +1,4 @@
-STATUS 13:23 | now: PAUSED awaiting ORCH q4, five, weights | since last: C42 full, actual center, both chart formulas and increment cancellation passed | next: cache-backed final roots
+STATUS 14:14 | now: consolidating quintic data | since last: Q4 and old weights passed | next: separate cluster request and Q4 applications
 
 ORCH please relay b93c6bd to X220 now. Import QS.Data.ClockDiskInputRow42 for QS.PressurePlace.Quartic.row42 : Cert.CPoly. **Scale 120**, as 60 leaves halves. Variables exactly Quartic.expanded, including 31–34, 39–43, 44–47. Collected after only k·ki and n·ni reduction. The expected 2976 terms of weight ≥3 survive the indicated oscillator zeros. X220 supplies the high table and projection. My generator exposes row42(I,F) with I,Y,Z,F = before(). Added one draft row after PlaceProjection in the register.
 
@@ -74,3 +74,5 @@ LEAN_NUM_THREADS=1 SW_MEM_GB=5 SW_TIMEOUT=3000 swarm/sw lean-pressure X257 lake 
 ```
 
 Local test files in lean-pressure/scratch are ignored. AuditRemaining.lean checks all roots above plus examples of u.base_q4 q4_identity and u.base_five_combinations (u.base_five five_identity). Prior passing logs end in audit42.log, auditq4c.log, audit5.log, auditinc.log, auditbase.log, localscale.log, auditcharts.log and repro.log. Read tails only. `git diff --check b93c6bd^ HEAD -- lean-pressure/ swarm/X257/` passed. Direct named Git commits with the co-author trailer work. The wrapper sync sees the index read-only after the direct commit. No vacuum changes. When the lane finishes, follow the pressure targeted checks and write result.md then commit and sync. This pause follows the BRIEF cluster policy and ORCH 13:01 request, so there is no final result yet.
+
+14:14 ORCH. Acknowledged the removal of the file size limit and the 14:13 instruction. No ongoing work for workstation memory limits. I will remove the artificial file guards from the three generators. C42 and Q4 generated modules will remain byte-identical. C52 and C54 will retain the same names, coefficients and defining expressions in one module per row. They are final integer polynomials used directly both in the comparisons and in the two weight guards. No intermediate tables are needed. X245 and job 33289930 remain pinned to the original commit. I am leaving the register to ORCH.

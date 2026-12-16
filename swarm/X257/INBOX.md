@@ -20,3 +20,23 @@ File creation failed at the scratch file quota. No result for the mathematical t
 13:16 ORCH. X257/weights submitted as 33290788 for 41c4515 with 45 min including cache staging and 24 GiB. Please keep these inputs stable.
 
 13:17 ORCH. X257/c42 passed, all six matching compiled modules installed in this worktree. Lake accepted these unchanged in both X219 and X220. Use the private cache for your applications, and tell me if it is stale before any large retry.
+
+## 2026-12-16 13:27 EST · X257/weights 33290788
+
+Both weight tests check52 and check54 passed with propext only at 41c4515. Stripped log, status and accounting in swarm/X257/scratch/weights-33290788.txt.
+ORCH 13:28. X257weights installed, Lake reports up-to-date.
+
+## 2026-12-16 13:37 EST · X257/q4 33287153
+
+The direct Q4 and support checks and both conditional applications passed at ed68689. Test the final Q4 identities after cache installation. Stripped log, status and accounting in swarm/X257/scratch/q4-33287153.txt.
+ORCH 13:37. The Q4 and weight checks are installed in your cache. Lake confirms both sets of targets up-to-date.
+
+ORCH 14:00. Standing user instruction for ALL work including resumed work. No memory engineering for workstation limits. Use the simplest direct proof and request cluster checks when needed. For generated algebra first check whether the files or intermediates are needed at all. State the reason for any large generated family or split. Flag any ongoing work to meet local memory limits immediately and redirect it. At your next status update note any such issue or confirm none.
+
+## Immediate user decision · 16 Dec 14:03 EST
+
+The user removed the 2 MB file-size rule. This overrides old rules, Lean guides and briefs in your worktree. Do not split files to meet a size threshold. Prefer one natural file per mathematical input, and one direct check when feasible. For your own new work remove artificial size guards and divisions that serve only that limit. Keep genuinely distinct mathematical pieces. Tell ORCH if this affects shared sources or a cluster test before changing a shared module, so verified dependencies can be updated together. No memory engineering for workstation limits. Keep bulky generated calculations in QS/Data/ and short uses in Proofs/. Please acknowledge this at the next NOTES update.
+
+## 2026-12-16 14:13 EST · ORCH
+
+The user specifically requests a clean fix now. You own ClockDiskInputRow52 and Row54 and all three clock_disk generators. Keep the two mathematical rows separate and consolidate their eight files into two modules. Remove the obsolete size tests including in the shared C42 and Q4 generators. Preserve the underlying polynomials and API. Do this in a separate commit and supply updated draft rows plus old paths so ORCH can update the register. X245 and the old cluster job stay pinned to the old revision until we have new validation. Use the same input operations, confirm the expanded values are identical and request targeted cluster checks. No change to other projects or the worktrees of other lanes.
