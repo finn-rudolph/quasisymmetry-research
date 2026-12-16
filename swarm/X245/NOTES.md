@@ -1,4 +1,4 @@
-STATUS 14:34 | now: pin 94d8a1a and draft rows ready | since last: verified all 11 hashes and all 10 direct theorem bodies | next: request three cluster builds
+STATUS 14:35 | now: CLUSTER REQUEST four, five and q5 all at 94d8a1a | since last: pin and draft rows reported at 4fd3ffc | next: cache-backed roots
 
 Need ClockDiskInputBase, ClockDiskInputBaseFive and dependencies, plus raw C42,Q4,C52,C54 identities once checked. Can use *_of_checks before final checks. Matched additionally needs C53 and Q5 unless a shorter projection works. Investigating.
 
@@ -109,3 +109,24 @@ quintic projections 100 million each, and the single solved Q₅ computation
 one billion, including the free solve and differentiation. These are
 allowances, not measurements. No retry on the workstation. X257 validation
 33300500 proceeds independently. No change to frozen inputs or main JOBS.
+
+## 14:35 · CLUSTER REQUEST
+
+ORCH, please run X245/four, X245/five and X245/q5 at the same pin
+`94d8a1a5f61bbb6bc278f46d338c9af5771ab659` using the previous
+targeted setup and the C₄₂ cache. This supersedes both earlier pins.
+Each pair of commands is a separate job in `lean-pressure/`.
+
+```sh
+LEAN_NUM_THREADS=1 lake build QS.Data.ClockHarmonicHalfFour QS.Data.ClockHarmonicMatchedFour
+printf '%s\n' module 'import QS.Data.ClockHarmonicHalfFour' 'import QS.Data.ClockHarmonicMatchedFour' 'open QS.ClockCurve.Curve.Harmonic' '#print axioms Half.checkC42' '#print axioms Half.checkC43' '#print axioms Half.checkQ4' '#print axioms Matched.checkC42' '#print axioms Matched.checkC43' '#print axioms Matched.checkQ4' | lake env lean --stdin
+
+LEAN_NUM_THREADS=1 lake build QS.Data.ClockHarmonicHalfFive QS.Data.ClockHarmonicMatchedFive
+printf '%s\n' module 'import QS.Data.ClockHarmonicHalfFive' 'import QS.Data.ClockHarmonicMatchedFive' 'open QS.ClockCurve.Curve.Harmonic' '#print axioms Half.checkC52' '#print axioms Matched.checkC52' '#print axioms Matched.checkC54' | lake env lean --stdin
+
+LEAN_NUM_THREADS=1 lake build QS.Data.ClockHarmonicMatchedLast
+printf '%s\n' module 'import QS.Data.ClockHarmonicMatchedLast' '#print axioms QS.ClockCurve.Curve.Harmonic.Matched.checkQ5' | lake env lean --stdin
+```
+
+Please supply logs and successful caches when available. X257/five is
+needed for the last application to the filters, not for these jobs.
