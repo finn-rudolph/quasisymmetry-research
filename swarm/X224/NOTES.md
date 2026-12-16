@@ -1,4 +1,4 @@
-STATUS 13:13 | now: writing the final report | since last: 33276119 passed at 7dd09f0, traced all four sorryAx reports to X223 | next: record the 17 inherited lemmas and finish
+STATUS 13:15 | now: DONE, angular exclusion at 7dd09f0 | since last: verified the consumer log and all nine axiom reports, mapped the 17 inherited admissions in result.md | next: ORCH integration and review
 
 At d058df9 the only callers of fast_early and fast_pair are fast_tests → fast_of_transcendental_norm → regular_algebraic. X223's fast_branch stays. Frame.expansion.regular gives only negative coefficients of N, horizontal kills L on the constant. The new comparisons use z⁷N only through index 4. X250/fast.md at 23d91c1. Deadline 19:37 EST.
 
@@ -69,3 +69,5 @@ If compilation fails, inspect the failing module. The exact combined consumer wi
 ## Resumed 16 Dec 13:11
 
 The consumer build finished with exit 0. I checked the names in the delivered nine-line file against the request above and the four downstream lines against the combined log. All five direct roots were clean. Every one of the 17 warning locations for admitted proofs in consumers-33276119.txt corresponds to the same theorem in d058df9. Git confirms the AlgFastBranch modules and the body of fast_branch are unchanged. The axiom report for Fast.Branch.construct already had sorryAx. The four downstream reports all pass through this same construction. No Lean changes since 7dd09f0. Time limit 16:41 EST.
+
+Completed 16 Dec. The consumer log and nine axiom reports are byte-identical to the files at 4383a2a under rounds/R24/cluster_out/X224_consumers. All 17 inherited warning sites are accounted for in result.md. Local extracts and the internal replay are in verification.txt. No outstanding run. The two fast comparison obligations are superseded. The separate witness remains outside X224.
