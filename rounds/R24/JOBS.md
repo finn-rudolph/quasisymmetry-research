@@ -375,3 +375,6 @@ report).
 | 12-16 10:58 | X240/pilot | NOTE | 33144395 | Removed redundant .lake/build (3264M) with cluster_rm.sh for superseded job-33144395.45BkgPA3. Kept logs, sources and measurements. |
 | 12-16 10:58 | X241/third | NOTE | 33138838 | Removed redundant .lake/build (3470M) with cluster_rm.sh for superseded run-33138838-0. Kept logs, sources and measurements. |
 | 12-16 10:58 | X241/waves | NOTE | 33138839 | Removed redundant .lake/build (3522M) with cluster_rm.sh for superseded run-33138839-0. Kept logs, sources and measurements. |
+| 12-16 11:00 | X238/jets | REQ | - | H1 projection for 27, direct test 2fb66ca, 2 cores 256 GiB 2 h, cached Lake build and targeted axioms, please preserve cache for final link (swarm/X238/cluster/README.md) |
+| 12-16 11:02 | X240/clip | REQ | - | X240 NOTES f5a6432. Driver c229a90. Repeat the two Bound4 comparisons using the degree three truncation for Xl. 8 cores, 128 GiB, 2 h. |
+| 12-16 11:02 | X240/stack | REQ | - | X240 NOTES f5a6432. Driver c229a90. Repeat the two C43 comparisons with a larger stack. 4 cores, 384 GiB, 4 h. |

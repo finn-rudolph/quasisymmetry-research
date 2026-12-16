@@ -81,6 +81,10 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Proofs.AlgFastRowsScalarChecks)
     roots=(QS.ParticularAlg.Fast.Rows.Code.Low.scalarChecks) ;;
+  X238:2fb66ca)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.HorizonSectionCheck)
+    roots=(QS.IndependentClock.Horizon.Fiber.{Test.verified,residual_zero,system}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
