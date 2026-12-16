@@ -12,6 +12,7 @@ namespace QS.PressurePlace.DiskWeight
 
 open Quintic
 
+-- Kernel reduction checks the weight and parity of every term in the full rows.
 set_option maxHeartbeats 10000000
 set_option maxRecDepth 200000
 
