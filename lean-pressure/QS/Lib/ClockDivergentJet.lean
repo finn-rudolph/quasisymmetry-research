@@ -57,7 +57,7 @@ def power (p : Coeffs) : ℕ → Coeffs
 
 /-- D = P (−m H ∂/∂H) at H = 1/k^m. -/
 def deriv (m : ℕ) (speed p : Coeffs) : Coeffs :=
-  mul (fun i => times (const (-(m:ℤ)*i)) (p i)) speed
+  mul (fun i => if i = 0 then zeroP else times (const (-(m:ℤ)*i)) (p i)) speed
 
 /-- Move a known power outside the coefficient multiplication. -/
 def shift (r : ℕ) (p : Coeffs) : Coeffs :=
@@ -147,6 +147,8 @@ theorem deriv (hp : Fits J X p x) (he : x ∈ u.E) (hq : Fits J X q u.P) :
   rw [J.coeff_D hj hp.good he hq.good]
   refine conv_gives (a := fun i => -(m:ℂ)*i*J.coeff i x) (b := fun i => J.coeff i u.P)
     (fun i hi => ?_) (fun i hi => hq.get i (hi.trans hj))
+  split
+  · subst i; simp only [Nat.cast_zero,mul_zero,zero_mul]; exact nil_gives X
   simpa only [Int.cast_mul,Int.cast_neg,Int.cast_natCast] using
     (num X (-(m:ℤ)*i)).mul (hp.get i (hi.trans hj))
 

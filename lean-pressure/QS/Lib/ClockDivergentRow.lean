@@ -54,7 +54,7 @@ theorem term_fits (r : ℕ → ℕ) {a : ℤ × ℕ} (ha : a.2 < 256^b) :
 theorem row_fits (r : ℕ → ℕ) (hl : within b l = true) :
     Fits J X (row p r b l) (series J.H r y l) := by
   have ht (a : ℤ × ℕ) (ha : a ∈ l) := term_fits h r (a := a)
-    (Nat.le_of_ble_eq_true (List.all_eq_true.mp hl a ha))
+    (by simpa only [Nat.blt_eq] using List.all_eq_true.mp hl a ha)
   constructor
   · induction l with
     | nil =>
@@ -73,7 +73,7 @@ theorem row_fits (r : ℕ → ℕ) (hl : within b l = true) :
   | nil =>
     rw [series,List.map_nil,List.sum_nil,List.map_nil,List.sum_nil,J.high (Higher.zero _ _)]
   | cons a l ih =>
-    rw [series,List.map_cons,List.sum_cons,J.add,List.map_cons,List.sum_cons,Function.comp_apply,
+    rw [series,List.map_cons,List.sum_cons,List.map_cons,List.sum_cons,J.add,Function.comp_apply,
       (ht a List.mem_cons_self).get j hj (ok a List.mem_cons_self)]
     exact congrArg (_ + ·) (ih (Bool.and_eq_true_iff.mp hl).2
       (fun t h' => ht t (List.mem_cons_of_mem _ h')) (fun t h' => ok t (List.mem_cons_of_mem _ h')))
