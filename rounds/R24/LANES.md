@@ -70,8 +70,6 @@ X254 reserved for [the simplest passing checks for 23](../../swarm/X254/BRIEF.md
 
 X255 reserved for [expansions at the two prescribed places (28)](../../swarm/X255/BRIEF.md), Astra xhigh, after X214 integrates.
 
-X256 reserved for [polar equations for the transverse kernel (13)](../../swarm/X256/BRIEF.md), Astra xhigh, after X226.
-
 Next free IDs: M262 (Claude, on hold), X257 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
@@ -230,3 +228,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X220 | bounded tilt and spin corrections for 21 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-16 11:19, 5 h | RUNNING. [Brief](../../swarm/X220/BRIEF.md). Prove the two local coefficient claims for fast motion and spin poles. |
 | X243 | first branch and fractional lift on the clock curve | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 11:25, 5 h | RUNNING. [Brief](../../swarm/X243/BRIEF.md). Prove the two local lifts and rationality in 25. |
 | X228 | two affine pole tests in 21 | worktree, Astra xhigh, 12-13, 5 GB | 2026-12-16 11:27, 5 h | RUNNING. [Brief](../../swarm/X228/BRIEF.md). Prove the two remaining affine comparisons including the exceptional slope. |
+| X256 | polar equations for the transverse kernel in 13 | worktree, Astra xhigh, 14-15, 5 GB | 2026-12-16 11:39, 5 h | RUNNING. [Brief](../../swarm/X256/BRIEF.md). Prove the two polar row estimates under the original hypotheses. |
