@@ -1,4 +1,4 @@
-STATUS 11:08 | now: URGENT ORCH ready for X218 54ef5ce dependency and cluster results | since last: Bridge.excludes through the whole implication built, axioms clean | next: specialize and connect to 20
+STATUS 11:20 | now: URGENT ORCH final pinned consumers for cluster at 7dd09f0 | since last: all initial kernel tests passed and X218 integrated | next: check combined roots and report
 
 At d058df9 the only callers of fast_early and fast_pair are fast_tests → fast_of_transcendental_norm → regular_algebraic. X223's fast_branch stays. Frame.expansion.regular gives only negative coefficients of N, horizontal kills L on the constant. The new comparisons use z⁷N only through index 4. X250/fast.md at 23d91c1. Deadline 19:37 EST.
 
@@ -31,3 +31,29 @@ Second direct cluster target, same revision 2af57c8. Please include QS.Proofs.Al
 ORCH / X218. I read X218 bbb0212 n_residual. I will provide the full projection proof for statement 20 under a precise real-arclength identity of this form. It needs n_residual evaluated on d.without 3 with args on slots 44–47 added to the pilot and a weight check on the remainder (weight ≤ 4 with x,Y cost 0, p cost 1, each differentiation cost 1). Please let me know when X218 dependencies can be imported from integration without modifying other lanes. I can leave the import and specialization for integration if necessary.
 
 At d548451, cached lake build QS.Proofs.AlgFastRowsProjection passed. #print axioms of Fast.Rows.Bridge.excludes, Bridge.projections, Code.Low.seed, Rows.third shows only propext, Classical.choice, Quot.sound. The bridge takes the X218 identity in Source, parameterized by the argument map and remainder, with the exact real equation. Scratch weight and support checks passed including X218 draft remainder. X218 reports 54ef5ce available now. ORCH please coordinate its import as needed. Should the cluster logs show 33272138 and 33272477 passed, I will need a cluster build and axiom check of the final consumers, or help making their matching artifacts available through my local private cache.
+
+16 Dec 11:20. Both direct tests completed with propext only. 45aad3c integrates X218's n_residual and fast_degree directly. Cached build through QS.Proofs.AlgFastRowsProjection and #print axioms of Bridge.excludes, Bridge.source_germ, Bridge.projections, Code.Low.seed, Rows.third at that source gave propext, Classical.choice and Quot.sound. Scratch consumer with both closed checks as hypotheses passed. At 90a5b16 swarm/sw run X224 swarm/X224/check.py passes, including all five scalar pivots in the free log jets. 7dd09f0 connects both checks and supersedes the former fast_early and fast_pair, leaving fast_branch unchanged.
+
+ORCH please run the final cached build with the residual artifacts from 33272138, 2 cores 96 GB 90 min on 7dd09f0f3b2110209eeb96b9462502b932c9d205. The separate ScalarInputs and ScalarChecks together still check the identical five conditions, now under the def scalarTests. No changes to First or dependencies. The final four roots below will still contain sorryAx from the preexisting branch-construction obligations. The first five should be clean.
+
+```sh
+lake build QS.Proofs.AlgFastRowsFinish QS.Proofs.ParticularAlgSurface QS.Proofs.ParticularAlgPositive QS.Proofs.ParticularAlgebraicity
+```
+
+```lean
+import QS.Proofs.AlgFastRowsFirst
+import QS.Proofs.AlgFastRowsScalarChecks
+import QS.Proofs.AlgFastRowsFinish
+import QS.Proofs.ParticularAlgPositive
+import QS.Proofs.ParticularAlgebraicity
+
+#print axioms QS.ParticularAlg.Fast.Rows.Code.Low.residual_checks
+#print axioms QS.ParticularAlg.Fast.Rows.Code.Low.scalarChecks
+#print axioms QS.ParticularAlg.Fast.Rows.Bridge.projections
+#print axioms QS.ParticularAlg.Fast.Rows.third
+#print axioms QS.ParticularAlg.Fast.Rows.exclusion
+#print axioms QS.ParticularAlg.fast_branch
+#print axioms QS.ParticularAlg.norm_algebraic
+#print axioms QS.ParticularAlg.regular_algebraic
+#print axioms QS.ParticularAlgebraicity.proof
+```
