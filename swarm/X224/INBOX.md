@@ -41,3 +41,7 @@ All four residual projections passed in one test at 2af57c8. I will provide the 
 
 Five support tests passed via Low.scalarChecks at 1743ccd with propext only. Both initial results are available. Send your final pinned consumers for the new build on the revised source. Stripped log, status and accounting in swarm/X224/scratch/scalar-33272477.txt.
 2026-12-16 11:23 ORCH submitted X224/consumers on 7dd09f0 job 33276119, 96 GiB 90 min. If waiting for results is all that remains, please PAUSE with a handoff.
+
+## 2026-12-16 13:09 EST · X224/consumers 33276119
+
+Five targeted proofs passed, four consumers use inherited admissions. All nine names are in the separate axioms_33276119.txt. The scalar and residual checks each use propext only. Stripped log, status and accounting in swarm/X224/scratch/consumers-33276119.txt.

@@ -1,4 +1,4 @@
-STATUS 11:24 | now: PAUSED for ORCH consumers job 33276119 | since last: all source complete at 7dd09f0, proof map in fast.md | next: verify build and nine axiom lines, finish result.md
+STATUS 13:13 | now: writing the final report | since last: 33276119 passed at 7dd09f0, traced all four sorryAx reports to X223 | next: record the 17 inherited lemmas and finish
 
 At d058df9 the only callers of fast_early and fast_pair are fast_tests → fast_of_transcendental_norm → regular_algebraic. X223's fast_branch stays. Frame.expansion.regular gives only negative coefficients of N, horizontal kills L on the constant. The new comparisons use z⁷N only through index 4. X250/fast.md at 23d91c1. Deadline 19:37 EST.
 
@@ -65,3 +65,7 @@ ORCH asked for a pause after submitting 33276119. No X224 workstation process is
 If the build and expected nine axiom lines above pass, finish the prepared report from swarm/X224/scratch/result.md, replacing both pending passages with the actual results, and write swarm/X224/result.md. This latter path signals completion to the launcher so is reserved until the pause ends. The report links fast.md. The five clean checks include both closed booleans and the full theorem Fast.Rows.exclusion. The four remaining lines should give sorryAx due to X223's 17 upstream obligations at d058df9. Inherited targeted checks in lean-pressure/scratch/inherited.log give sorryAx for Branch.construct only, clean radial_of_norm, signed_limits, tilt, spectrum, propagation and lower_of_three. No new proof remains to write unless the build fails.
 
 If compilation fails, inspect the failing module. The exact combined consumer with the checks as explicit arguments passed in lean-pressure/scratch/calltest.lean. If necessary adjust a failing import or application only, request a new pinned cluster check in the status, and keep the simpler direct calculations. For preemption or missing reports request continuation of 33276119 or the missing targeted checks. Commit only named files and sync via a clean index copy as noted above. Current time limit 14:55 EST on 16 Dec, subject to the resume instruction.
+
+## Resumed 16 Dec 13:11
+
+The consumer build finished with exit 0. I checked the names in the delivered nine-line file against the request above and the four downstream lines against the combined log. All five direct roots were clean. Every one of the 17 warning locations for admitted proofs in consumers-33276119.txt corresponds to the same theorem in d058df9. Git confirms the AlgFastBranch modules and the body of fast_branch are unchanged. The axiom report for Fast.Branch.construct already had sorryAx. The four downstream reports all pass through this same construction. No Lean changes since 7dd09f0. Time limit 16:41 EST.
