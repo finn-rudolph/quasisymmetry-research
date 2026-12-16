@@ -90,7 +90,7 @@ theorem coordinates :
   have hk := l.motion.nk
   have hp := l.sine.pitch
   simp only [map_div₀,map_ofNat,map_mul] at hp
-  norm_num [X,P,quotient,args,subF,sqF,val]
+  norm_num [X,P,quotient,args,subF,sqF,val,map_ofNat]
   constructor
   · field_simp
     linear_combination -l.sine.tilt
@@ -102,26 +102,30 @@ theorem velocity (i : ℕ) :
     h.diff (u i) = (tangent i).val u := by
   obtain ⟨hx,hp⟩ := coordinates l
   dsimp only
-  unfold tangent
-  split
-  · subst i; rw [val,subF,val,val,val,hp,hx]; simp [val,args,l.motion.speed,sub_eq_add_neg]
-  · subst i
-    simp only [sc,val,subF,hp,hx]
+  match i with
+  | 0 =>
+    simp only [tangent,val,subF,hp,hx]
+    simp [args,l.motion.speed,sub_eq_add_neg]
+  | 1 =>
+    simp only [tangent,sc,val,subF,hp,hx]
     rw [show args e r V a k t z 1 = k⁻¹ from rfl,h.diff_inv _ l.motion.nk,l.motion.speed,
       mul_div_cancel_left₀ _ l.motion.nk]
     push_cast
     ring
-  · subst i; simp [val,args,l.sine.dt]
-  · subst i; norm_num [subF,sc,val,args,l.sine.dz]; ring
-  unfold args
-  split <;> first | omega | simp [val,h.diff_const]
+  | 4 => simp [tangent,val,args,l.sine.dt]
+  | 5 => norm_num [tangent,subF,sc,val,args,l.sine.dz,map_ofNat]; ring
+  | 2 | 3 | 6 | 7 | 8 | 9 =>
+    simp only [args,tangent,h.diff_const,val,Int.cast_zero]
+  | i + 10 =>
+    change h.diff (algebraMap ℂ F (e (i+10))) = ((0:ℤ):F)
+    rw [h.diff_const,Int.cast_zero]
 
 theorem spin : Yform.val (args e r V a k t z) = Y := by
   have hn : algebraMap ℂ F (e 2) ≠ 0 := (map_ne_zero _).mpr l.motion.nn
   have hi : e 3 = (e 2)⁻¹ := eq_inv_of_mul_eq_one_right l.inv
   have hk := l.motion.nk
   simp only [Yform,subF,sqF,val,val_power,chain (velocity l),(coordinates l).1,l.motion.tilt]
-  norm_num [args,hi]
+  norm_num [args,hi,map_ofNat]
   field_simp
   <;> ring
 
@@ -136,13 +140,28 @@ theorem specialize (i : ℕ) :
   have hx := (coordinates l).1
   have hp := (coordinates l).2
   have hy := spin l
-  unfold vector
-  split <;> try subst i
-  all_goals try first | exact hx | exact hp | exact hy
-  all_goals try simp only [it,chain (velocity l),hp,hy,jet,val,Int.cast_zero]
-  all_goals try rfl
-  all_goals unfold args
-  all_goals split <;> first | omega | rfl
+  have ip (j : ℕ) := (it P j).trans (congrArg (h.diff^[j]) hp)
+  have iy (j : ℕ) := (it Yform j).trans (congrArg (h.diff^[j]) hy)
+  match i with
+  | 0 | 1 | 2 | 3 => rfl
+  | 4 => exact hx
+  | 5 => exact ip 0
+  | 6 => exact ip 1
+  | 7 => exact ip 2
+  | 8 => exact ip 3
+  | 9 => exact ip 4
+  | 10 => exact ip 5
+  | 11 => exact ip 6
+  | 12 => exact iy 0
+  | 13 => exact iy 1
+  | 14 => exact iy 2
+  | 15 => exact iy 3
+  | 16 => exact iy 4
+  | 17 => exact iy 5
+  | 18 => exact iy 6
+  | 19 | 20 | 21 | 22 | 23 | 24 => simp only [vector,jet,val,Int.cast_zero]
+  | _ + 25 => rfl
 
 end
 end QS.PressurePlace.LiftJet.Spin.Pull
+

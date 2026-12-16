@@ -82,9 +82,17 @@ theorem test : LinearTest := by
   obtain ⟨A,r,t,rfl,l⟩ := at_orbit a hv hk hl
   refine ⟨(d.profiles.n:ℂ)*r,(limit_const v _).mul l.lim hv,?_⟩
   have ⟨hm,hn⟩ := l.special
+  have hc := line_c l
+  have he (i : ℕ) (hi : i < 39) : Lift.coefficients d s i = constants d s i := by
+    unfold Lift.coefficients Lift.args
+    rw [ite_eq_right (by omega)]
+    rfl
+  simp only [he 2 (by decide),he 27 (by decide),he 25 (by decide),he 32 (by decide),
+    he 35 (by decide),he 30 (by decide),he 36 (by decide)] at hc hm hn
   constructor <;> unfold delta <;> rw [Complex.ofReal_sub]
-  · exact line_c l
+  · exact hc
   · exact hm
   exact hn
 
 end QS.PressurePlace.LiftJet.Line.Mix
+
