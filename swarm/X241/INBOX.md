@@ -96,3 +96,11 @@ Scratch file quota stopped the build after preemption. No result. Stripped log, 
 ## 2026-12-15 15:02 EST · Quota recovery
 
 ORCH removed redundant inactive cluster build caches, preserving all sources and logs. Replacement jobs in JOBS. X225 33144386, X227 33144391, X241/even 33144357, X240/pilot 33144395, half 33144404, Bound 33144405, Full 33144407, Half 33144409. All submitted, no results yet.
+
+## 2026-12-16 10:49 EST · X241/even 33144357
+
+The even balance leadingN passed on 951d220 with the three permitted axioms. Stripped log, status and accounting in swarm/X241/scratch/even-33144357.txt.
+
+## 2026-12-16 11:12 EST · X241/local 33272051
+
+The combined build passed at bff4d6b. All five intended clean roots passed. bounded_parameters, divergent_rates and local_type still have the expected admissions. See scratch/axioms_33272051.txt for all eight lines. Stripped log, status and accounting in swarm/X241/scratch/local-33272051.txt.
