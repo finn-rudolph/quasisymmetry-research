@@ -1,0 +1,77 @@
+cluster_out.py copy of job 33289933 (request X220/spin7b), 12-16 14:13 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33289933|X220-spin7b|mit_preemptable|OUT_OF_MEMORY|0:125|00:53:45|01:30:00|2026-12-16T13:16:19|2026-12-16T14:10:04|0|node1401|4|128G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X220/spin7b/slurm-%j.out
+33289933.batch|batch||OUT_OF_MEMORY|0:125|00:53:45||2026-12-16T13:16:19|2026-12-16T14:10:04||node1401|4||134219028K||
+33289933.extern|extern||COMPLETED|0:0|00:53:45||2026-12-16T13:16:19|2026-12-16T14:10:04||node1401|4||||
+
+== Slurm log slurm-33289933.out (5380 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X220/spin7b/slurm-33289933.out
+host node1401 job 33289933 restart 0 start 2026-12-16T13:16:24-05:00 checkout 4383a2aa1: swarm/ORCH/cluster/pressure_merged.sh X220 2f3a7d5b4a2888caadf92b0a6467c8d621494882 targets
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X220/spin7b 2f3a7d5b4a2888caadf92b0a6467c8d621494882, attempt run-33289933-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33284822, 4 threads, address limit (KiB) unlimited
+Building QS.Proofs.PlaceSpinLiftSeven
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:115:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:126:86: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:227:42: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:296:46: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7564/7609] Replayed QS.Proofs.PlaceSpinLiftSpinHigh
+warning: QS/Proofs/PlaceSpinLiftSpinHigh.lean:58:15: This simp argument is unused:
+  map_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_one, map_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/PlaceSpinLiftSpinHigh.lean:58:23: This simp argument is unused:
+  map_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_neg, map_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [7572/7609] Built QS.Proofs.PlaceSpinLiftDropBase (23s)
+✔ [7574/7609] Built QS.Lib.ParticularPlaceSpinChart (29s)
+✔ [7575/7609] Built QS.Proofs.PlaceSpinLiftDropInterval (7.6s)
+✔ [7578/7609] Built QS.Proofs.PlaceSpinLiftSpinFit (57s)
+✔ [7579/7609] Built QS.Proofs.PlaceSpinLiftDropTransfer (9.7s)
+✔ [7582/7609] Built QS.Lib.ParticularPlaceSpinHigh (29s)
+✔ [7584/7609] Built QS.Lib.ParticularPlaceSpinValue (7.3s)
+✔ [7586/7609] Built QS.Lib.ParticularPlaceSpinTest (7.1s)
+✔ [7588/7609] Built QS.Lib.ParticularPlaceSpinEdge (10s)
+✔ [7590/7609] Built QS.Proofs.PlaceSpinLiftSevenCheck (106s)
+✔ [7592/7609] Built QS.Lib.ParticularPlaceSpinLow (24s)
+✔ [7594/7609] Built QS.Lib.ParticularPlaceSpinEval (8.0s)
+✔ [7596/7609] Built QS.Lib.ParticularPlaceSpinMix (58s)
+✔ [7598/7609] Built QS.Lib.ParticularPlaceSpinRoot (7.8s)
+✔ [7600/7609] Built QS.Lib.ParticularPlaceSpinReady (7.9s)
+✔ [7602/7609] Built QS.Proofs.PlaceSpinLiftDropOrder (7.4s)
+✔ [7604/7609] Built QS.Proofs.PlaceSpinLiftSevenData (6.4s)
+✖ [7606/7609] Building QS.Proofs.PlaceSpinLiftDropVerify (2654s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X220/spin7b/run-33289933-0/project/lean-pressure/QS/Proofs/PlaceSpinLiftDropVerify.lean -o ~/orcd/scratch/orch/out/X220/spin7b/run-33289933-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/PlaceSpinLiftDropVerify.olean -i ~/orcd/scratch/orch/out/X220/spin7b/run-33289933-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/PlaceSpinLiftDropVerify.ilean -c ~/orcd/scratch/orch/out/X220/spin7b/run-33289933-0/project/lean-pressure/.lake/build/ir/QS/Proofs/PlaceSpinLiftDropVerify.c --setup ~/orcd/scratch/orch/out/X220/spin7b/run-33289933-0/project/lean-pressure/.lake/build/ir/QS/Proofs/PlaceSpinLiftDropVerify.setup.json --json
+error: Lean exited with code 137
+Some required targets logged failures:
+- QS.Proofs.PlaceSpinLiftDropVerify
+error: build failed
+Command exited with non-zero status 1
+wall 2723.13 s, user 1734.83 s, system 402.09 s, largest process RSS 133684372 KiB
+rc=1 end 2026-12-16T14:10:04-05:00
+[2026-12-16T14:10:04.583] error: Detected 1 oom_kill event in StepId=33289933.batch. Some of the step tasks have been OOM Killed.
