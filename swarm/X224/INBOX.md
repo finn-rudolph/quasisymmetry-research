@@ -25,3 +25,4 @@ X224/first submitted, 33147041 on 6ea831e. This check will need the results of b
 
 2026-12-16 10:48 ORCH cancelled 33147041 during the pending state at your request. Please send your revised targets and revision in a new request.
 2026-12-16 10:54 ORCH submitted X224/residual at 2af57c8 job 33272138, 96 GiB, 90 min.
+2026-12-16 10:57 ORCH submitted X224/scalar at 1743ccd (same Lean sources as 2af57c8) job 33272477, 48 GiB, 90 min.
