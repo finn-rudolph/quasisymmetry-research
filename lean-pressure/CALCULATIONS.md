@@ -43,21 +43,21 @@ combines the [P5 pivots](gen/quartic_pivots.py) with the
 [final certificates](gen/quartic_rigidity.py). Full speed ($n=\omega$)
 uses $C_{52},C_{53},C_{54},Q_5$. Half speed ($n=2\omega$) needs only $C_{52}$.
 
-**Open checks at half speed.** [`raw_before_rep`](QS/Proofs/QuarticRigidityHalfDirect.lean)
+**Half-speed coefficients.** [`raw_before_rep`](QS/Proofs/QuarticRigidityHalfDirect.lean)
 represents the shape before the free fifth-degree term.
 [`jetC52_check`](QS/Proofs/QuarticRigidityHalfJetC52.lean#L3416) checks the curl
 $3((P_v)_{32}-(P_u)_{23})$ on the [generated entries](gen/quartic_last.py).
 For the actual shape [`rep_row5`](QS/Proofs/QuarticRigidityLast.lean)
 identifies this curl with $6C_{52}$, using
 [`before5_eq`](QS/Proofs/QuarticRigidityQuintic.lean) to omit the free term.
-Matching those entries to the shape still requires
-[`pu23_check`](QS/Proofs/QuarticRigidityHalfPU23.lean#L5751) and
-[`pv32_check`](QS/Proofs/QuarticRigidityHalfPV32.lean#L5683).
+The two entries match the actual shape by
+[`pu23_check`](QS/Proofs/QuarticRigidityHalfPU23.lean#L5752) and
+[`pv32_check`](QS/Proofs/QuarticRigidityHalfPV32.lean#L5684).
 
 The [encoding and carry checks](QS/Proofs/QuarticRigidityHalfQuotC52.lean#L3394)
 in [`transfer`](QS/Proofs/QuarticRigidityRecode.lean) hold.
 [`transferRemainder`](QS/Proofs/QuarticRigidityHalfBasisC52.lean)
-must still show that
+proves that
 `face * quotC52 + 48 * recode RawHalf.pC52 − k²⁰ * jetC52`
 reduces to zero, where `face` is $k^2+k^{-2}+z^2-2A$.
 With these checks, [`Half.last`](QS/Proofs/QuarticRigidityHalfLast.lean)
@@ -66,9 +66,14 @@ The [transport argument](QS/Proofs/QuarticRigidityTop.lean) removes the
 fourth harmonic. The coefficient of $K^{12}$ in $p$ then gives the
 last equation in [`RawHalf.finish`](QS/Proofs/QuarticRigidityHalfSummary.lean).
 
-The [Python replay](gen/quartic_verify_half.py) checks arithmetic only.
-[Companion 22](QS/Proofs/ParticularConics.lean)
-also depends on unfinished proofs of 20 and 21.
+The [split generator](gen/quartic_half_split.py) produces the checks used by
+the two entries and the transfer. Reproduce its 69 files in scratch with
+[the pinned replay](../swarm/X225/replay_split.sh). The three proof
+applications are separate. See [the review](../swarm/X225/REVIEW.md)
+for how Lean verifies the reassembly and scaling. The
+[Python replay](gen/quartic_verify_half.py) checks arithmetic only.
+The only remaining obligations in 23 come through
+[companion 22](QS/Proofs/ParticularConics.lean), which uses 20 and 21.
 
 ## 13. [Transverse kernel](statements/TransverseKernelRigidity.md)
 

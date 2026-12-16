@@ -4,6 +4,7 @@ public import QS.Proofs.ParticularPlaceZero
 public import QS.Lib.ParticularPlaceNFinite
 public import QS.Lib.ParticularPlaceLinear
 public import QS.Lib.ParticularPlaceNLimit
+import QS.Proofs.PlaceProjection
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
@@ -25,12 +26,12 @@ include a
 
 open Face Rows
 
-/-- The three high-degree coefficients of N come from C₄₃ and the
-X151 multipliers. The M190 polynomial assumes j₂ = j₄ = b₀₃ = 0, so the
-unrestricted transfer still needs the variation of the quartic row.
-The two explicit terms in nLeading keep precisely the required part. -/
+/-- Restore the unrestricted C₄₃ row and all changed lower multipliers.
+The two explicit groups in nLeading leave a common remainder satisfying
+the four bounds of NProjection. -/
 theorem n_projection : NProjection a.curve (constants d s)
-    (d.germX s) (d.coord s 2) (d.coord s 3) := sorry
+    (d.germX s) (d.coord s 2) (d.coord s 3) :=
+  Lift.projection a.reg a.mem a.part a.rows a.curve
 
 theorem n_identity : NIdentity a.curve (constants d s)
     (d.germX s) (d.coord s 2) (d.coord s 3) := a.n_projection.identity
