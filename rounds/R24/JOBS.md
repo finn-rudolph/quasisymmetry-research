@@ -428,3 +428,4 @@ report).
 | 12-16 12:50 | X257/q4 | SUB | 33287153 | ed68689, targeted cached pressure build, 2 cores and 360 GiB, 02:00:00 on mit_preemptable. |
 | 12-16 12:51 | X229/cross | REQ | - | Pressure 21 at aa240cb. Build PlaceMixtureCrossElim and check both fractional eliminations on the cluster. Local test interrupted. 4 cores, 64 GiB, 90 minutes. See swarm/X229/NOTES.md. |
 | 12-16 12:51 | X229/cross | SUB | 33287405 | aa240cb, targeted cached pressure build, 4 cores and 64 GiB, 01:30:00 on mit_preemptable. |
+| 12-16 12:57 | X219/signed | REQ | - | Use 6a56203 directly for the signed C42 check with the seventh derivatives and X257 input. 240 GiB, 90 minutes, one Lean thread. See swarm/X219/NOTES.md. |

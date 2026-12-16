@@ -134,6 +134,10 @@ case "$lane:${revision:0:7}" in
   X229:aa240cb)
     targets=(QS.Proofs.PlaceMixtureCrossElim)
     roots=(QS.PressurePlace.LiftJet.Cross.{fifth_zero,half_zero}) ;;
+  X219:6a56203)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.PlaceZeroSignedQuarticCheck)
+    roots=(QS.PressurePlace.SignedZero.Quartic.exceptional_check) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
