@@ -5,7 +5,9 @@ magnetic tori around a closed field line. Pressure may be constant. The
 [mathematical overview](../rounds/R24/Q1_proof_overview/Q1_proof_overview.tex)
 specifies the hypotheses and the [formalization plan](../rounds/R24/formalization/)
 tracks the main arguments. The [dependency diagram](DEPENDENCIES.md) groups
-the 44 companion statements. The [register](STATEMENTS.md) records the status
+the 44 companion statements. The [calculation index](CALCULATIONS.md)
+connects the large computations in 23, 13 and 14 to their uses and
+generators. The [register](STATEMENTS.md) records the status
 of each formal statement, definition and data file.
 
 ## Independence
@@ -27,13 +29,67 @@ Use the [Lean conventions](../lean/README.md) and [lane rules](../rules/lean/)
 with the following paths in pressure worktrees.
 
 - Write in `lean-pressure/` and the assigned lane directory. Leave `lean/` intact.
-- Run `swarm/sw lean-pressure <ID> lake build QS.Statements.X` for a module.
-  Use `swarm/sw lean-pressure <ID> check.sh` to check this package.
+- Run `swarm/sw lean-pressure <ID> lake build QS.Proofs.X` for a proof
+  or name several affected modules in the same command.
 - To prepare a careful review, run
   `swarm/sw lean-pressure <ID> check.sh blind QS/Statements/X.lean -o swarm/<ID>/review/blind`.
   File arguments are relative to this package. The output path starts at the checkout root.
 - A fresh checkout requires cached Mathlib modules. Use
   `swarm/sw lean-pressure <ID> lake exe cache get` once before the first build.
+
+## Large calculations
+
+The paper and companions explain the mathematics. A fresh agent should
+be able to trace a claim from a companion to its proof without reading
+tables of coefficients or old lane reports.
+
+- Before expanding a family of cases, check whether a common argument
+  can replace them. Flag concrete simplifications for implementation
+  and keep the same mathematical target.
+- Keep small calculations with their proof. For a large new family the
+  proof writer states the precise finite lemma and proves its application.
+  A separate certificate writer receives its inputs, guards, source,
+  intended use and first test. Reuse one result across branches.
+- In `QS/Proofs/`, give the mathematical identity a named lemma and
+  make its inputs and its use in the argument clear.
+- Keep bulky generated tables and closed checks in `QS/Data/`, with a
+  reproducible generator in `gen/` and the command and hashes in the
+  register. Point from the lemma to the check and generator. The proof
+  must connect the checked identity to the actual mathematical inputs.
+- Use the simplest representation that works on an academic cluster.
+  A few hundred GB per job is acceptable. Send large builds there. Local
+  memory limits govern scheduling. Report a large target with its
+  pinned revision and exact cached build command. Reuse the matching
+  build artifacts in a private cache and let Lake check freshness.
+- Start by checking each mathematical identity directly. If it exceeds
+  a workstation allocation, try that check on the cluster before
+  splitting it into smaller computations. A file size limit can require
+  separate data files while still allowing one kernel check.
+- Choose the simplest version that passes. Optimize only when an
+  actual obstacle to verification appears. In that case compare on
+  the same statement and inputs, including new dependencies. Record
+  elapsed time, CPU time and peak memory.
+
+## Proof checks
+
+For this package the following workflow supersedes the end checks in
+the generic proof writer and proof referee instructions.
+
+1. Writers use the standard cached Lake build for affected modules,
+   their dependencies and relevant tests. Check the affected roots with
+   `#print axioms` and report the targets, revision, results and any
+   remaining named obligations. Distinguish inherited obligations from
+   new ones.
+2. Refer new open lemmas, mathematical gaps, changes of meaning and
+   unfamiliar certificate methods to a fresh reviewer. Review the
+   evidence and repeat only the targeted checks needed to resolve doubts.
+3. The orchestrator batches compatible work and runs one incremental
+   `swarm/sw lean-pressure ORCH check.sh` on the combined revision
+   before merging. Check the frozen hashes, axiom audit and dependency
+   report. Investigate unexpected changes before accepting the batch.
+4. Reserve the full `--paranoid` comparator for the final revision on
+   the cluster. Cover all 44 proofs and 44 witnesses, including the public
+   theorem against its frozen statement.
 
 ## Review and completion
 
@@ -42,10 +98,10 @@ Write the mathematical statement in `statements/X.md` before encoding
 prose, with graph and source references. Include examples or witnesses where
 appropriate. Discuss Lean implementation choices in the lane report.
 
-Astra xhigh writes careful statements. An independent Fable 5.2 xhigh reviewer
-first reconstructs the mathematics from comment-free files, then compares it
-with the sources and English account. The orchestrator records a faithful
-review and freezes the reviewed files by SHA-256. Opus xhigh writes proofs.
+An independent reviewer first reconstructs the mathematics from comment-free
+files, then compares it with the sources and English account. The
+orchestrator records a faithful review and freezes the reviewed files by
+SHA-256. A separate writer proves them.
 
 During development, a passing check can still list named unfinished proofs.
 A theorem is complete only when its dependency closure passes the axiom audit

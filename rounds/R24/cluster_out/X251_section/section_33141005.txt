@@ -1,0 +1,37 @@
+cluster_out.py copy of job 33141005 (request X251/section), 12-15 15:03 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33141005|X251-section|mit_preemptable|COMPLETED|0:0|00:22:02|01:30:00|2026-12-15T14:40:25|2026-12-15T15:02:27|0|node2414|2|192G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X251/section/slurm-%j.out
+33141005.batch|batch||COMPLETED|0:0|00:22:02||2026-12-15T14:40:25|2026-12-15T15:02:27||node2414|2||79235128K||
+33141005.extern|extern||COMPLETED|0:0|00:22:02||2026-12-15T14:40:25|2026-12-15T15:02:27||node2414|2||||
+
+== Slurm log slurm-33141005.out (2017 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X251/section/slurm-33141005.out
+host node2414 job 33141005 restart 0 start 2026-12-15T14:40:29-05:00 checkout 7bf585012: swarm/ORCH/cluster/pressure_merged.sh X251 cddfb513481b02e80b557abcde4ad96ab7bf0a5a targets
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X251/section cddfb513481b02e80b557abcde4ad96ab7bf0a5a, attempt run-33141005-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 2 threads, address limit (KiB) unlimited
+Building QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck
+Build completed successfully (7205 jobs).
+wall 1247.50 s, user 873.13 s, system 47.11 s, largest process RSS 70619292 KiB
+⚠ [7015/7103] Replayed QS.Lib.PressureInputPilot
+warning: QS/Lib/PressureInputPilot.lean:147:20: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Lib/PressureInputPilot.lean:148:21: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'QS.IndependentClock.Shell.CutTest.sectionJet_gives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IndependentClock.Shell.CutTest.fullRank_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IndependentClock.Shell.CutTest.spans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IndependentClock.Shell.CutTest.verified' depends on axioms: [propext]
+'QS.IndependentClock.Shell.Direction.cut_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+Target checks X251 cddfb513481b02e80b557abcde4ad96ab7bf0a5a passed.
+rc=0 end 2026-12-15T15:02:27-05:00

@@ -1,0 +1,44 @@
+X247 targeted pressure checks on 94d3acef6d465c4d053546e9d310177747495f96
+Both commands exited 0. Selected output omits cached dependency warnings.
+
+SW_MEM_GB=5 swarm/sw lean-pressure X247 lake build QS.Proofs.TransverseKernelRigidity_witness QS.Tests.RankOneInterfaces
+✔ [6352/6357] Built QS.Proofs.TransverseKernelRigidityWitnessArc (9.5s)
+✔ [6354/6357] Built QS.Proofs.TransverseKernelRigidityWitnessRows (21s)
+✔ [6356/6357] Built QS.Proofs.TransverseKernelRigidity_witness (5.0s)
+Build completed successfully (6357 jobs).
+
+lean-pressure/scratch/X247Axioms.lean
+module
+
+import QS.Proofs.TransverseKernelRigidity_witness
+import QS.Proofs.TransverseKernelRigidityWitnessRows
+
+open QS.TransverseKernelRigidityWitness
+
+#print axioms QS.TransverseKernelRigidity_witness.proof
+#print axioms QS.TransverseKernelRigidityWitness.vertical
+#print axioms regular
+#print axioms riccati
+#print axioms zero_state
+#print axioms k_moving
+#print axioms row20
+#print axioms row32
+#print axioms row30
+#print axioms row30_pos
+
+example : QS.TransverseKernelRigidity_witness := QS.TransverseKernelRigidity_witness.proof
+example (l : ℝ) : 0 < arc.row 3 0 l := by
+  rw [row30]
+  exact div_pos zero_lt_two (K_pos l)
+
+SW_MEM_GB=5 swarm/sw lean-pressure X247 lake lean scratch/X247Axioms.lean
+'QS.TransverseKernelRigidity_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.TransverseKernelRigidityWitness.vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.TransverseKernelRigidityWitness.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.TransverseKernelRigidityWitness.riccati' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.TransverseKernelRigidityWitness.zero_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.TransverseKernelRigidityWitness.k_moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.TransverseKernelRigidityWitness.row20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.TransverseKernelRigidityWitness.row32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.TransverseKernelRigidityWitness.row30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.TransverseKernelRigidityWitness.row30_pos' depends on axioms: [propext, Classical.choice, Quot.sound]

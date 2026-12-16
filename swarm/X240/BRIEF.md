@@ -10,7 +10,7 @@ Run on the cluster after maintenance. Measure the cost of splitting
 generated proof work in the pressure build. Start with [X209](../X209/result.md)
 and its [manifest](../X209/generated.txt). Include X225's continuation if
 available. Inventory other generated modules in Proofs, Data and Lib,
-including X190, X201, X204 and the generators under `lean-pressure/gen/`.
+including X190, X201, X204, X226, X227 and the generators under `lean-pressure/gen/`.
 Compare each distinct workload that is split with the corresponding
 unsplit calculation. Identify any missing or infeasible comparisons
 explicitly. See the [earlier trials](../../rounds/R24/formalization/benchmarks.md).
@@ -29,13 +29,23 @@ incremental tests locally. Use private scratch copies. Keep the actual
 proofs, generators, checker, register, vacuum project and shared caches
 intact. Record reproducible commands, hashes and evidence in `swarm/X240/`.
 This is a measurement task. No redesign. Point out simple timing gains
-that add no complexity. Use judgment around 64 GB of peak memory.
-If a larger peak looks hard to reduce, tell ORCH right away with
-the measurements and options for the user. Leave substantial speed
-work for the complete proof profile.
+that add no complexity. A few hundred GB on a cluster node is fine.
+Leave substantial speed work for the complete proof profile.
 
 All small proofs within the assignment are allowed. Leave every frozen
 module and the work of other lanes untouched. State precisely what each
 remaining open lemma needs and how it is used. Report any mathematical
-issue promptly. Run `swarm/sw lean-pressure X240 check.sh`, commit named
-files and use `swarm/sw sync X240` for the lane files.
+issue promptly. Report the matched measurements in place of a generic
+package check. No comparator. Commit named files and use
+`swarm/sw sync X240` for the lane files.
+
+## Setup
+
+Astra xhigh, 6-7, 4 GB, worktree `~/Code/mhd_wt/X240`. Time limit
+5 hours from 2026-12-15 14:37 EST.
+
+Read swarm/X252/result.md for the inventory and regeneration traps.
+Use only private copies and request cluster measurements through JOBS.
+Do not change any actual sources or regenerate in place. Do not
+overwrite X225’s two proof tails. Prioritize 23. Use the pressure
+guide for the cost comparison. No package audit or comparator.
