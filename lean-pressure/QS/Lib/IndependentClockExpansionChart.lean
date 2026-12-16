@@ -22,6 +22,7 @@ structure Pair (M : Type) [Field M] where
   b : ℕ
   ep : 0 < e
   bp : 0 < b
+  aligned : e ∣ b
   j : p.L →+* M
   ψ : u.Res →+* LaurentSeries M
   φ : u.Loc →+* PowerSeries (LaurentSeries M)
@@ -46,8 +47,8 @@ theorem pair : ∃ (M : Type) (_ : Field M), Nonempty (p.Pair M) := by
   let := ((algebraMap u.Res L).comp (algebraMap ℝ u.Res)).toAlgebra
   let := charZero_of_injective_algebraMap (algebraMap u.Res L).injective
   let i : u.Res →ₐ[ℝ] L := ⟨algebraMap u.Res L,fun _ => rfl⟩
-  obtain ⟨M,mf,⟨s⟩⟩ := second ht i (RingHom.finite_algebraMap.mpr hf)
-  refine ⟨M,mf,⟨⟨e,s.b,ep,s.pos,s.j,s.φ.comp i.toRingHom,(PowerSeries.map s.φ).comp φ,
+  obtain ⟨M,mf,s,hb⟩ := second e ep ht i (RingHom.finite_algebraMap.mpr hf)
+  refine ⟨M,mf,⟨⟨e,s.b,ep,s.pos,hb,s.j,s.φ.comp i.toRingHom,(PowerSeries.map s.φ).comp φ,
     ?_,s.regular,fun x hx => s.fixed x ((QS.ClockExclusion.inv_mem_iff hd _).mpr hx),?_,?_,?_⟩⟩⟩
   · have hs := s.clock
     rw [inv_inv] at hs
