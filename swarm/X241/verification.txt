@@ -1,0 +1,47 @@
+Selected lines from the ORCH stripped job outputs for X241.
+Each group gives the requested revision, cached target, outcome and axiom lines.
+The last group uses the separate complete eight-line axioms_33272051.txt.
+
+X241/third2 dd89b11aec8ffcce22c94c3198b31d6a9feb7279, attempt run-33142566-0
+Building QS.Lib.ClockEndBalanceStationaryLarge
+Build completed successfully (7435 jobs).
+'QS.ClockCurve.Curve.Rates.Stationary.third_growth' depends on axioms: [propext]
+'QS.ClockCurve.Curve.Rates.Stationary.third_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+Target checks X241 dd89b11aec8ffcce22c94c3198b31d6a9feb7279 passed.
+rc=0 end 2026-12-15T14:49:16-05:00
+
+X241/waves e3730885434572758b2a888d525bc2af57283b5a, attempt run-33138839-0
+Building QS.Lib.ClockEndBalanceFullLarge QS.Lib.ClockEndBalanceCoupledLarge
+Build completed successfully (7479 jobs).
+'QS.ClockCurve.Curve.Full.leadingN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Coupled.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Target checks X241 e3730885434572758b2a888d525bc2af57283b5a passed.
+rc=0 end 2026-12-15T14:46:17-05:00
+
+X241/reverse 0ab2a7fab0966f0dd7a259c50db108235be3051a, attempt run-33141842-0
+Building QS.Lib.ClockEndBalanceReverseLarge
+Build completed successfully (7437 jobs).
+'QS.ClockCurve.Curve.Rates.Stationary.Reverse.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Target checks X241 0ab2a7fab0966f0dd7a259c50db108235be3051a passed.
+rc=0 end 2026-12-15T14:54:45-05:00
+
+X241/even 951d220b3bb401d1c5fa41e7270cad55d0b87c05, attempt run-33144357-1
+Building QS.Lib.ClockEndBalanceInnerLarge
+Build completed successfully (7479 jobs).
+'QS.ClockCurve.Curve.Rates.Band.leadingN' depends on axioms: [propext, Classical.choice, Quot.sound]
+Target checks X241 951d220b3bb401d1c5fa41e7270cad55d0b87c05 passed.
+rc=0 end 2026-12-15T15:36:38-05:00
+
+X241/local bff4d6b41b6e7dd86fd264829b4c44f36c1b7e03, attempt run-33272051-0
+Building QS.Proofs.ClockCurveExclusionLocal
+Build completed successfully (7849 jobs).
+'QS.ClockCurve.Curve.EndPlace.three_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.EndPlace.Y_over_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Coupled.Data.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Band.leadingN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.IntegerJet.Ready.riccati' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.EndPlace.bounded_parameters' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.EndPlace.divergent_rates' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.EndPlace.local_type' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Target checks X241 bff4d6b41b6e7dd86fd264829b4c44f36c1b7e03 passed.
+rc=0 end 2026-12-16T11:10:56-05:00
