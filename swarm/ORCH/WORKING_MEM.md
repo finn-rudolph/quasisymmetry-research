@@ -60,11 +60,15 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 ### Integration and handoffs
 
+- Before merging X214, combine the X241 name fix and X227 on top of
+  `86b4ea4` and repeat the incremental check. The first build stopped
+  at the duplicate `Slice.Triple` from X241 and X244.
+
 - Last merged audit at `08efcbf` closed 29 proofs and 33 witnesses. The 11
   remaining witnesses are 20–30. For controls see X178–X181 reviews.
 - Preserve X224’s dependency on the X218 files staged in `7725ac2`. Check
   the final consumers, since the scalar module changed after its first test.
-- For 13 track both X227's end tests and X226's remaining norm estimates.
+- For 13 track X226’s remaining norm estimates. Use X227’s data move notes.
   For 25 use X211’s division of work and X241’s `certificates.md` with its
   referee’s qualification for A and shortcut for C. Check X242 before
   assigning the shared rows. For 28 use X214’s `slow.md` and first review.
@@ -87,7 +91,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - Preserve the base cache `out/ORCH/checkX190/run-33126660-0/project/lean-pressure`
   and successful attempts needed for pending merges. Check file counts in
   `~/orcd/.quota`. Use [cluster rules](../../rules/CLUSTER.md) for cleanup.
-  Local `swarm/.state/<ID>.artifacts` holds matching outputs for X214 and
+  Local `swarm/.state/<ID>.artifacts` holds outputs for X214, X227 and
   X241. Check source hashes and let Lake verify freshness.
 - For the final sandbox see [the replay driver](cluster/pressure_replay.sh).
   Keep `~/lean/mathlib_base` and `~/lean/final_pressure_436` available.
