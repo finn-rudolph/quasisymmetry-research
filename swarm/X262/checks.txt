@@ -1,0 +1,131 @@
+X262 baseline 4adc7b5
+swarm/sw lean-pressure X262 lake lean cert/M220/Axioms.lean
+'QS.PressureQuartic.c43_of_keys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureQuartic.xlT_check' depends on axioms: [propext, Quot.sound]
+'QS.PressureQuartic.paL3_check' depends on axioms: [propext]
+'QS.PressureQuartic.mn2_check' depends on axioms: [propext, Quot.sound]
+'QS.PressureQuartic.bKey_checks' depends on axioms: [propext]
+'QS.PressureQuartic.wN_check' depends on axioms: [propext, Quot.sound]
+'QS.PressureQuartic.c43_identified_keys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureInput.c43_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureInput.inputIdentification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureInput.physical_reduced_identified' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+X262 pressure sources 7d02856
+swarm/sw run X262 lean-pressure/gen/pressure_quartic_tables.py --check
+pilot: jet_C43_0 = 72 ([u v3] Pv(F) - 4 [v4] Pu(F), full Pu, Pv of degree 4): True  scale 71: False
+pilot, stages modulo u (puStage), u^2 (pvStage): True  scale 71: False  entries equal to the full ones: True True
+pilot: jet_C43_0 = 360 C43 from terminal(shape d 4), with the mode rates: True  scale 359: False
+negative control, corrupted I2: identity holds = False
+negative control, corrupted a31: identity holds = False
+negative control, corrupted a33: identity holds = False
+negative control, corrupted B31: identity holds = False
+negative control, corrupted B22: identity holds = False
+negative control, corrupted B13: identity holds = False
+negative control, corrupted B04: identity holds = False
+negative control, corrupted c4: identity holds = False
+invariance, B40 doubled: identity holds = True (C43 does not depend on it)
+invariance, b31 doubled: identity holds = True (C43 does not depend on it)
+invariance, b33 doubled: identity holds = True (C43 does not depend on it)
+invariance, P7 doubled: identity holds = True (C43 does not depend on it)
+invariance, T7 doubled: identity holds = True (C43 does not depend on it)
+CHECK PASS
+
+swarm/sw run X262 lean-pressure/gen/pressure_quartic_keys.py --check
+xlY: every key (u <= 3, degree <= 4) of the three components agrees with XlL(Y): True
+a pieces (W(Y)_c Xl(Y)_c at (i, 4 - i), i <= 3): True
+a4 at (i, 4 - i), i <= 3, from the pieces: True
+a4L has no entry at the other keys (u <= 3, degree <= 5): True
+minors (u <= 2, degree <= 3): True
+b4 at (i, 4 - i), i <= 2, from the minors: True
+b4L has no entry at the other keys (u <= 2, degree <= 5): True
+control: Xl(Z) = xlY + (D a, tau a, -k a) agrees with xlY through degree 3: True
+W(F) modulo u^2, components N, L (keys u <= 1, degree <= 4) against M213's wvN, wvL: (True, True)
+wvN, wvL have no entry outside u <= 1, degree <= 4: True
+negative controls (a corrupted literal or scale is rejected): {'xlY': True, 'pa': True, 'mL': True, 'a scale': True, 'b scale': True}
+CHECK PASS
+
+Isolated regeneration in swarm/X262/replay.sh
+total correction terms 2292
+C43 terms (pilot, full, correction) 3576 3685 120
+30daaac94a3186bda3505809034aab74d5529807a2a552defacd459dcd28f0b8 QS/Data/PlaceProjection.lean
+a4 scale 144 terms 15722 keys [(0, 4), (1, 3), (2, 2), (3, 1), (4, 0)]
+b4 scale 288 terms 12317 keys [(0, 4), (1, 3), (2, 2), (3, 1)]
+mn0 scale 72 terms 3078 keys [(0, 1), (0, 2), (0, 3), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1)]
+mn1 scale 72 terms 2122 keys [(0, 1), (0, 2), (0, 3), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1)]
+mn2 scale 72 terms 7637 keys [(0, 0), (0, 2), (0, 3), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1)]
+pa00 scale 36 terms 756 keys [(0, 0)]
+pa01 scale 18 terms 1322 keys [(0, 0)]
+pa02 scale 6 terms 2154 keys [(0, 0)]
+pa03 scale 18 terms 3109 keys [(0, 0)]
+pa10 scale 36 terms 667 keys [(0, 0)]
+pa11 scale 18 terms 1341 keys [(0, 0)]
+pa12 scale 6 terms 2249 keys [(0, 0)]
+pa13 scale 18 terms 3119 keys [(0, 0)]
+pa20 scale 72 terms 882 keys [(0, 0)]
+pa21 scale 36 terms 1473 keys [(0, 0)]
+pa22 scale 24 terms 2550 keys [(0, 0)]
+pa23 scale 36 terms 3462 keys [(0, 0)]
+pu04 scale 288 terms 5188 keys [(0, 0)]
+puD scale 1 terms 0 keys []
+puL scale 288 terms 4999 keys [(0, 0)]
+puN scale 288 terms 4051 keys [(0, 0)]
+puT scale 4 terms 251 keys [(0, 0)]
+pv13 scale 72 terms 5317 keys [(0, 0)]
+pvD scale 2 terms 7 keys [(0, 0)]
+pvL scale 72 terms 5301 keys [(0, 0)]
+pvN scale 72 terms 3930 keys [(0, 0)]
+pvT scale 18 terms 423 keys [(0, 0)]
+wvL scale 288 terms 9150 keys [(0, 1), (0, 2), (0, 3), (0, 4), (1, 0), (1, 1), (1, 2), (1, 3)]
+wvN scale 288 terms 9336 keys [(0, 1), (0, 2), (0, 3), (0, 4), (1, 0), (1, 1), (1, 2), (1, 3)]
+xlYL scale 18 terms 3582 keys [(0, 1), (0, 2), (0, 3), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1), (3, 0)]
+xlYN scale 72 terms 7259 keys [(0, 1), (0, 2), (0, 3), (0, 4), (1, 0), (1, 1), (1, 2), (1, 3), (2, 0), (2, 1), (2, 2), (3, 0), (3, 1)]
+xlYT scale 72 terms 8887 keys [(0, 0), (0, 2), (0, 3), (0, 4), (1, 0), (1, 1), (1, 2), (1, 3), (2, 0), (2, 1), (2, 2), (3, 0), (3, 1)]
+Identical: 32 tables, 105 entries, 131641 terms in 8 files
+RowLift data and rates and PressureInputRow3 data agree up to source hashes.
+RowLiftB64Data identical declarations in order: 521
+RowLiftB64Chk identical declarations in order: 509
+RowLiftB64Fin identical declarations in order: 1
+RowLiftB256Data identical declarations in order: 212
+RowLiftB256Chk identical declarations in order: 145
+RowLiftB256Fin identical declarations in order: 1
+RowLiftB1024Data identical declarations in order: 220
+RowLiftB1024Chk identical declarations in order: 53
+RowLiftB1024Fin identical declarations in order: 1
+
+bash swarm/X262/replay.sh --lean-blocks
+Regenerated data and proof wrappers match byte for byte.
+✔ [1469/1483] Built QS.Data.RowLiftB64Data (31s)
+✔ [1478/1483] Built QS.Data.RowLiftB64Fin (13s)
+✔ [1482/1483] Built QS.Data.RowLiftB64Chk (78s)
+Length 64 passed, 510 theorems use only propext.
+✔ [1470/1483] Built QS.Data.RowLiftB256Data (30s)
+✔ [1480/1483] Built QS.Data.RowLiftB256Fin (12s)
+✔ [1482/1483] Built QS.Data.RowLiftB256Chk (25s)
+Length 256 passed, 146 theorems use only propext.
+✔ [1470/1483] Built QS.Data.RowLiftB1024Data (30s)
+✔ [1480/1483] Built QS.Data.RowLiftB1024Fin (11s)
+✔ [1482/1483] Built QS.Data.RowLiftB1024Chk (13s)
+Length 1024 passed, 54 theorems use only propext.
+
+Register checks and import closure comparison with 4adc7b5 (excluding the root)
+Verified 25 hashes. 6 new paths, 14 retired.
+Data with register patch: 39 -> 31 modules.
+QS/Lib/PressureInputIdentification.lean QS imports 115 -> 107
+QS/Proofs/PlaceProjectionQuartic.lean QS imports 127 -> 119
+QS/Lib/ClockCurveExclusionFourth.lean QS imports 149 -> 141
+QS/Lib/IndependentClockExclusionRows.lean QS imports 258 -> 250
+QS/Tests/PressureQuarticKeyControls.lean QS imports 92 -> 84
+QS/Tests/PressureQuarticControls.lean QS imports 84 -> 80
+cert/M213/Axioms.lean QS imports 116 -> 108
+cert/M213/Baseline.lean QS imports 83 -> 79
+cert/M213/ProbeDotN.lean QS imports 83 -> 79
+cert/M213/ProbeW.lean QS imports 83 -> 79
+cert/M213/ProbeWv.lean QS imports 83 -> 79
+cert/M213/StageA.lean QS imports 83 -> 79
+cert/M213/StageB.lean QS imports 83 -> 79
+cert/M213/StagePvWL.lean QS imports 83 -> 79
+cert/M213/StagePvWN.lean QS imports 83 -> 79
+cert/M220/Axioms.lean QS imports 116 -> 108
+cert/M220/RouteM213.lean QS imports 92 -> 88
+No superseded module imported. Only quartic data paths changed in these closures.
