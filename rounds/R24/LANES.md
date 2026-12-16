@@ -1,4 +1,4 @@
-Last updated 2026-12-16 14:47 by the orchestrator
+Last updated 2026-12-16 15:04 by the orchestrator
 
 # Round 24: lanes
 
@@ -48,6 +48,26 @@ on every branch at integration.
 - **After X260.** Extract the two columns and then the three remaining
   comparisons in [X214’s review](../../swarm/X214/REVIEW_1.md#five-local-admissions).
 
+### Remaining pressure proof work
+
+Launch only the work needed for the formalization. Check each group against
+the latest combined axiom audit and the active lanes before assigning it.
+
+- For 13 use [X226](../../swarm/X226/result.md) and [X256](../../swarm/X256/result.md).
+  Coordinate with X261 on moves of shared modules.
+- For 20 use the [list of local tests](../../swarm/X224/result.md#what-remains-on-20).
+  After X259 check the other stationary and vertical cases, tilt and
+  isolated direction. Alongside X265 prove the star and secondary tests.
+- For 21 use X219, X220, X221, X228 and X229, then check the remaining
+  poles and global applications. For 25 check the [integer tests](../../swarm/X241/certificates.md)
+  and the remaining local comparisons after the direct inputs are available.
+- For 20–30 group witnesses by the common example. Use the reviews of
+  [20–23](../../swarm/X178/REVIEW.md), [24–26](../../swarm/X179/REVIEW.md),
+  [27–28](../../swarm/X180/REVIEW.md) and [29–30](../../swarm/X181/REVIEW.md).
+  Reuse X264’s helix for 26 and 29. Share X164’s controls across 24, 25,
+  28 and 29, X158’s example across 20 and 26, and the conics across 21–23.
+  The definite physical example for 30 can proceed independently.
+
 ### Proposals for analytic fields
 
 - **Finiteness of QS tori.** Check [M180’s referee extension](../../swarm/M180/REVIEW.md#open-questions-and-next-steps)
@@ -78,9 +98,15 @@ From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The fo
 
 X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md), Astra xhigh, deferred until full-proof profiling.
 
+X264 reserved for [the witnesses for 23 and the common helix](../../swarm/X264/BRIEF.md).
+
+X265 reserved for [the signed residual in 20](../../swarm/X265/BRIEF.md).
+
+X266 reserved for [the divergent integer tests in 25](../../swarm/X266/BRIEF.md).
+
 X263 reserved for [the mixed calculations in 14](../../swarm/X263/BRIEF.md) after 13, Astra xhigh.
 
-Next free IDs: M264 (Claude, on hold), X264 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M267 (Claude, on hold), X267 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
