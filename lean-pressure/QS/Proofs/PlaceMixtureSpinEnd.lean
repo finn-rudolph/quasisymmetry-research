@@ -98,6 +98,7 @@ def FinalTest : Prop :=
     FullTail e r g a V ∨ SlowTail e r g a V → False
 
 theorem at_end {d : PressureData} {S : Set ℝ} {s : ℝ} (o : Orbit d S s)
+    (finite : FiniteData d.profiles.n (d.coord s 0) (d.germX s) (d.coord s 2) (d.coord s 3))
     (tests : Cross.Tests) (last : FinalTest) {l α μ β : ℂ}
     (hf : All (d.coord s 0) fun v =>
       Sp d.profiles v (d.coord s 0) (d.germX s) (d.coord s 2-d.germX s) (d.coord s 3) r g)
@@ -113,17 +114,17 @@ theorem at_end {d : PressureData} {S : Set ℝ} {s : ℝ} (o : Orbit d S s)
   let b := branch r
   let c := constants d s
   have h₀ := inputs o hw hk
-  have hR := slope_relation (e := c) o.motion o.finite_data R h₀.inv h₀.q hg nr b.x_ne
+  have hR := slope_relation (e := c) o.motion finite R h₀.inv h₀.q hg nr b.x_ne
     (by rw [taylor_k,taylor_eq,laurentConj_realToLaurent])
     (by rw [taylor_x,taylor_eq,laurentConj_realToLaurent])
     (by change starRingEnd ℂ (d.profiles.n:ℂ) = _; simp; rfl) all
-  obtain ⟨b₀,hb⟩ := quadratic o.finite_data o.motion hg b.x_ne all
+  obtain ⟨b₀,hb⟩ := quadratic finite o.motion hg b.x_ne all
   have ha : quadCoef (c 2) (T^2) b.x₁ ≠ 0 := by
     unfold quadCoef
     have hn : c 2 ≠ 0 := o.motion.nn
     simp [hn,hg,b.x_ne]
   obtain ⟨M,t,z,hz⟩ := sinusoid o.motion ha nr hb hR
-    (fun _ hv hu => derivative_reg (e := c) o.motion o.finite_data R h₀.inv h₀.q hg hv hu)
+    (fun _ hv hu => derivative_reg (e := c) o.motion finite R h₀.inv h₀.q hg hv hu)
   obtain ⟨hp,_⟩ := b.uniform he (T^2)
   have h₂ : c 2 = e 2 := he 2 (by decide)
   have hh : Sinusoid o.curve (d.germX s) (d.coord s 2) t z (e 2) b.speed

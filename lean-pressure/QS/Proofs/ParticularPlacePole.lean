@@ -40,7 +40,7 @@ theorem spin_test {r g l α μ β : ℂ} (hf : All (d.coord s 0) fun v =>
       -algebraMap ℂ (d.germField s) ((1 + r) * (d.profiles.n : ℂ) ^ 2) * (d.coord s 0) ^ 2 +
         algebraMap ℂ (d.germField s) α * Spin.param d.profiles.n (d.coord s 0) (d.germX s) +
         algebraMap ℂ (d.germField s) β) : False :=
-  LiftJet.Spin.at_end (l := l) (α := α) (μ := μ) (β := β) a
+  LiftJet.Spin.at_end (l := l) (α := α) (μ := μ) (β := β) a a.finite_data
     ⟨LiftJet.Cross.fifth_zero,LiftJet.Cross.half_zero⟩ LiftJet.Spin.Pull.final_test hf ⟨hg,he⟩
 
 theorem no_spin {r g : ℂ} (hf : All (d.coord s 0) fun v =>
