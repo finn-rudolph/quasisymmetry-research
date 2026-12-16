@@ -1,7 +1,6 @@
-STATUS 11:52 | now: DONE | since last: proved Path.polar_rows, builds and axiom checks passed | next: ORCH integration
+STATUS 11:59 | now: DONE | since last: isolated Path, 44 to 1 X227 end imports, four small builds passed | next: ORCH cluster targets at 54e6a2b
 
-Proof revision a568dbb. See [result.md](result.md) for the argument and
-[checks.txt](checks.txt) for the tests. Path.polar_rows and Path.compact
-are free of sorryAx. No new obligations. Ten inherited ones remain for 13.
-The sandbox prevents sync from locking the worktree index. Direct Git
-commits of the named files with the approved Git command work.
+See [integration handoff](result.md) and [original proof](result_1.md).
+No INBOX.md was present. The integration assignment was in the resume message.
+The worktree index is read-only for sync in this sandbox. Direct named Git
+commits work.
