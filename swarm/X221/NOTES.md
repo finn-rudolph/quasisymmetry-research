@@ -1,4 +1,4 @@
-STATUS 13:27 | now: waiting for ORCH 33291442 | since last: tested full K consumer with four explicit check hypotheses, exact search gcd 1 | next: cached build and axiom audit after BothThird and BothLast copied
+STATUS 13:31 | now: PAUSED at ORCH request for 33291442 | since last: all local work complete | next: cache, build ParticularPlaceOptions, print axioms per result.md
 
 No GAP known. All new Lean modules under lean-pressure/QS/Proofs/PlaceTiltLift*. Base gets Q,C,M,N on the same extended vector and the leading shifts. Chart, Steps implement three advances with the largest actual error or next integer power, using X220 at 7f75351 shared in fc88b08. Pencil excludes all rational exponents 0<r<3 in I via two irrational discriminants and two sign checks.
 
@@ -13,3 +13,5 @@ Order two solved in BothOrder from BothSeries, BothSecond and BothParams. BothHi
 ORCH cluster request at 70e643a7f3e95b33cbac29d6a91cee57fff5267c. From lean-pressure with cached dependencies run lake build QS.Proofs.PlaceTiltLiftBothLast (imports PlaceTiltLiftBothThird). Local SW_MEM_GB=5 swarm/sw lean-pressure X221 lake build QS.Proofs.ParticularPlaceOptions stopped in PlaceTiltLiftBothThird at 88 s, Lean exit 137. Monolithic decide +kernel per identity M3, N3, M4, M5. Try 64 GB. If passed please make the two oleans usable locally for the final consumer and audit, or run the final updated target there. All dependencies through BothHigh, BothOrder, BothInput built locally. The two large modules are pinned. The consumer BothConflict will be checked and updated separately in the meantime.
 
 ORCH submitted 33291442. No changes to the cluster targets or their dependencies since 70e643a. Scratch X221Consumer.lean with the exact four Rule.check identities as explicit hypotheses verifies the consumer and Orbit.tilt_both with standard axioms only. This is a conditional test, the unmodified statement still needs the two compiled modules and final audit. The scratch #eval attempt could not execute Rule.check because it is noncomputable. Exact derivation via swarm/sw run X221 swarm/X221/derive.py passed and its two quadratics had gcd 1.
+
+Resume from swarm/X221/result.md, including the repository restart instructions and full guides. ORCH owns 33291442. No local run remains. Actual source revision 2e23db4. Keep scratch/X221.lean for the targeted final audit.
