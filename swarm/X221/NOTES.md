@@ -1,3 +1,5 @@
-STATUS 12:04 | now: ORCH please approve reuse of X220's generic lifts at 7f75351 and advise how to bring them in | since last: read X200 and X151 I,K | next: derive bounded-spin pencil and test lower-row route for K
+STATUS 12:35 | now: I first compatibility and second corrections | since last: X220 modules shared by ORCH, Base Chart Steps Check Pencil built | next: finish I and test M4,M5 after M3,N3 for K
 
-Need X220's generic PlaceSpinLift{Expansion,Step,Symbol,Model,Check,Row,Input} only. No imports from X220 until coordinated. X218 supplies N. Working in lean-pressure/ only. If an unrestricted A42 or Q4 residual is underway, please advise on expected interface and status.
+No GAP known. All new Lean modules under lean-pressure/QS/Proofs/PlaceTiltLift*. Base gets Q,C,M,N on the same extended vector and the leading shifts. Chart, Steps implement three advances with the largest actual error or next integer power, using X220 at 7f75351 shared in fc88b08. Pencil excludes all rational exponents 0<r<3 in I via two irrational discriminants and two sign checks.
+
+For K, X151 uses Q4 at order 1 and C42 at order 3. M1,N1 suffice for the first elimination by taking real parts. Testing an alternative using M4,M5 after solving M2,N2,M3,N3 in the same normalization, avoiding both unavailable residuals. Off-worktree Git metadata needs approved direct git add/commit, followed by swarm/sw sync X221. Tool outage 12:13–12:31.
