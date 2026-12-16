@@ -1,4 +1,4 @@
-Last updated 2026-12-16 16:32 by the orchestrator
+Last updated 2026-12-16 16:38 by the orchestrator
 
 # Round 24: lanes
 
@@ -101,8 +101,6 @@ X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md
 X270 reserved for [the bounded integer comparisons in 25](../../swarm/X270/BRIEF.md).
 
 X271 reserved for [the two product tests in 20](../../swarm/X271/BRIEF.md).
-
-X272 reserved for [the normalized section through F in 13](../../swarm/X272/BRIEF.md).
 
 Next free IDs: M273 (Claude, on hold), X273 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
@@ -280,5 +278,6 @@ this table: the ID in the first column, the State in the last, starting with END
 | X266 | the divergent integer tests in 25 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 15:34, 5 h | PAUSED. 265 min left. [Three conditional applications](../../swarm/X266/result.md). Await 33313899 and preserve report as result_1.md. |
 | X263 | the mixed calculations in 14 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-16 16:00, 5 h | RUNNING. [Brief](../../swarm/X263/BRIEF.md). Review the 14 calculations, including their applications in 15, after the 13 migration draft. |
 | X267 | projective curves for 13 | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-16 16:05, 5 h | ENDED. Integration pending. [Projective alternatives, the compact list and path classification proved](../../swarm/X267/result.md). Astra 10,164,193 tokens. |
-| X268 | the two stationary tests in 20 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 16:13, 5 h | RUNNING. [Brief](../../swarm/X268/BRIEF.md). Specialize the actual residual and its derivative at both stationary points. |
+| X268 | the two stationary tests in 20 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 16:13, 5 h | ENDED. Integration pending. [Both stationary tests proved](../../swarm/X268/result.md). Astra 24,368,147 tokens. |
 | X269 | the two column tests in 28 | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-16 16:23, 5 h | RUNNING. [Brief](../../swarm/X269/BRIEF.md). Use X260 to extract both columns on the actual chart. |
+| X272 | the normalized section through F in 13 | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 16:38, 5 h | RUNNING. [Brief](../../swarm/X272/BRIEF.md). Construct the normalized section at both angular rates. |
