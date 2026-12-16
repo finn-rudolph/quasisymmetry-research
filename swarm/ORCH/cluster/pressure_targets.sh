@@ -285,6 +285,9 @@ case "$lane:${revision:0:7}" in
     bash ../swarm/X261/cluster/targets.sh "$out"
     echo "Target checks $lane $revision passed."
     exit 0 ;;
+  X264:8061b6d)
+    targets=(QS.Proofs.QuarticExampleRows)
+    roots=(QS.QuarticExample.{rows,inverse}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
