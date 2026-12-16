@@ -85,6 +85,39 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.HorizonSectionCheck)
     roots=(QS.IndependentClock.Horizon.Fiber.{Test.verified,residual_zero,system}) ;;
+  X224:7dd09f0)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.AlgFastRowsFirst QS.Proofs.AlgFastRowsScalarChecks
+             QS.Proofs.AlgFastRowsFinish QS.Proofs.ParticularAlgSurface
+             QS.Proofs.ParticularAlgPositive QS.Proofs.ParticularAlgebraicity)
+    roots=(QS.ParticularAlg.Fast.Rows.Code.Low.{residual_checks,scalarChecks}
+           QS.ParticularAlg.Fast.Rows.{Bridge.projections,third,exclusion}) ;;
+  X243:ead2967)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.ClockCurveBranchTest QS.Lib.ClockCurveBranchLate QS.Lib.ClockCurveBranchShort)
+    roots=(QS.ClockCurve.Curve.Branch.Check.{vq,vc,vm,vn,P,halfM,halfN,rQ,rC,midQ,midC,halfQ,halfC}) ;;
+  X227:9122517)
+    build_targets QS.Proofs.TransverseEndFastGlobal QS.Proofs.TransverseEndForceLast
+    targets=(QS.Proofs.TransverseInvTests)
+    roots=(QS.RankTransverse.V.Path.{zero_bounds,bounded_decay,fast_test,linear_test,lift_test}) ;;
+  X228:4ab8ae0)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.PlaceAffineChecks QS.Proofs.ParticularPlaceTilts
+             QS.Proofs.ParticularPlaces QS.Tests.ParticularInterfaces)
+    roots=(QS.PressurePlace.Affine.{Double,Linear}.exclude
+           QS.PressurePlace.Orbit.{double_test,linear_test}) ;;
+  X256:54e6a2b)
+    build_targets QS.Proofs.TransverseEndFastGlobal QS.Proofs.TransverseEndForceLast
+    targets=(QS.Proofs.TransverseInvTests QS.Proofs.TransverseInvPath)
+    roots=(QS.RankTransverse.V.Path.{zero_bounds,bounded_decay,fast_test,linear_test,lift_test,polar_rows}) ;;
+  X220:a5d969a)
+    targets=(QS.Proofs.PlaceSpinLiftSevenCheck QS.Proofs.PlaceSpinLiftDropVerify)
+    roots=(QS.PressurePlace.LiftJet.Spin.{clearX_ok,Legal.seven_ok,band_degree,seven_test}
+           QS.PressurePlace.LiftJet.Spin.Drop.{admissible,checked}) ;;
+  X257:045294c)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.ClockDiskInput)
+    roots=(QS.PressurePlace.Quartic.{c42_identity,before_full}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
@@ -124,5 +157,28 @@ if [[ "$lane:${revision:0:7}" == X214:686cd7b ]]; then
   lake lean scratch/AppliedOpen.lean | tee "$out/open.log"
   grep -Fq "'QS.IndependentClockExclusion.proof'" "$out/open.log"
   echo "The top-level proof still depends on open slow projections and statement 27."
+fi
+if [[ "$lane:${revision:0:7}" == X224:7dd09f0 ]]; then
+  partial=(QS.ParticularAlg.{fast_branch,norm_algebraic,regular_algebraic}
+           QS.ParticularAlgebraicity.proof)
+  {
+    echo module
+    printf 'import %s\n' "${targets[@]}"
+    printf '#print axioms %s\n' "${partial[@]}"
+  } >scratch/FastPartial.lean
+  lake lean scratch/FastPartial.lean | tee "$out/open.log"
+  for root in "${partial[@]}"; do grep -Fq "'$root'" "$out/open.log"; done
+  echo "Four downstream roots reported separately due to inherited dependencies."
+fi
+if [[ "$lane:${revision:0:7}" == X228:4ab8ae0 ]]; then
+  partial=(QS.PressurePlace.Orbit.no_linear QS.ParticularPlaces.proof)
+  {
+    echo module
+    printf 'import %s\n' QS.Proofs.{ParticularPlaceTilts,ParticularPlaces,PlaceAffineChecks}
+    printf '#print axioms %s\n' "${partial[@]}"
+  } >scratch/AffinePartial.lean
+  lake lean scratch/AffinePartial.lean | tee "$out/open.log"
+  for root in "${partial[@]}"; do grep -Fq "'$root'" "$out/open.log"; done
+  echo "Two downstream roots reported separately due to inherited dependencies."
 fi
 echo "Target checks $lane $revision passed."

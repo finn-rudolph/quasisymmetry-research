@@ -1,0 +1,33 @@
+cluster_out.py copy of job 33272477 (request X224/scalar), 12-16 11:19 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33272477|X224-scalar|mit_preemptable|COMPLETED|0:0|00:19:04|01:30:00|2026-12-16T10:59:39|2026-12-16T11:18:43|0|node1296|2|48G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X224/scalar/slurm-%j.out
+33272477.batch|batch||COMPLETED|0:0|00:19:04||2026-12-16T10:59:39|2026-12-16T11:18:43||node1296|2||12752304K||
+33272477.extern|extern||COMPLETED|0:0|00:19:04||2026-12-16T10:59:39|2026-12-16T11:18:43||node1296|2||||
+
+== Slurm log slurm-33272477.out (1580 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X224/scalar/slurm-33272477.out
+host node1296 job 33272477 restart 0 start 2026-12-16T10:59:42-05:00 checkout a2c029954: swarm/ORCH/cluster/pressure_merged.sh X224 1743ccd94d7388675b437ee87e6c029f8f9e4908 targets
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X224/scalar 1743ccd94d7388675b437ee87e6c029f8f9e4908, attempt run-33272477-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 2 threads, address limit (KiB) unlimited
+Building QS.Proofs.AlgFastRowsScalarChecks
+Build completed successfully (7249 jobs).
+wall 1046.83 s, user 479.36 s, system 39.22 s, largest process RSS 5604864 KiB
+⚠ [7049/7135] Replayed QS.Lib.PressureInputPilot
+warning: QS/Lib/PressureInputPilot.lean:147:20: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Lib/PressureInputPilot.lean:148:21: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'QS.ParticularAlg.Fast.Rows.Code.Low.scalarChecks' depends on axioms: [propext]
+Target checks X224 1743ccd94d7388675b437ee87e6c029f8f9e4908 passed.
+rc=0 end 2026-12-16T11:18:43-05:00

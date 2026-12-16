@@ -8,9 +8,9 @@ Every product checks the packed digit bounds. -/
 
 @[expose] public section
 
-namespace QS.ClockCurve.Curve.Slice
+namespace QS.ClockCurve.Curve.SpinJet
 
-open ActiveClock Packed Cert
+open ActiveClock Packed Cert Slice
 
 noncomputable section
 
@@ -144,7 +144,7 @@ theorem coeffs {m : ℕ} {p : ℕ → Triple} {y : ℕ → Ser}
       have he' : digit m n = 0 := by simpa only [Nat.beq_eq] using he
       rw [he',pow_zero,mul_one,Nat.cast_zero,zero_mul,add_zero]
       exact ih
-    · rw [product,scale_pow]
+    · rw [Slice.product,scale_pow]
       exact ih.mul hk ((h n hn).pow hk _)
 
 theorem at_row {p : ℕ → Triple} {y : ℕ → Ser} {d : ℤ} {l : CPoly}
@@ -180,4 +180,4 @@ end Triple
 
 end
 
-end QS.ClockCurve.Curve.Slice
+end QS.ClockCurve.Curve.SpinJet
