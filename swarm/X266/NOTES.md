@@ -1,4 +1,4 @@
-STATUS 15:51 | now: D1–D3 computation | since last: ORCH relay 3d433a6 for bounded jets, row_fits built | next: specialize the projected axial slots
+STATUS 15:53 | now: ORCH request cluster X266/jets at ff848ea per cluster/README.md | since last: all guards built | next: specialize jets while direct test runs
 
 At c7ff9ab imported only the shared quartic portion of X257 f5d2d3a, including its generator and two register rows. ORCH merge those only once, skip c7ff9ab if already present. The cached build of QS.Proofs.ClockDiskInputCharts and QS.Lib.ClockEndBalanceDivergent passed. Use the referee's combination of C42 and C43 to discard the returning third harmonic by regularity and (3,1) by growth. Planning a generic truncated evaluation of DiskWeight.series, reusable with both chart powers.
 
@@ -7,3 +7,5 @@ ORCH for bounded tests. Public drafts ClockDivergentJet and ClockDivergentRow co
 Exact exploratory substitution on the existing five raw tables, with x and H*Y projected by D = -PH ∂H, supports the referee’s short combination. C₄₂ - 3i C₄₃ cancels the growing (3,3) and ignores (3,1) for r > 1/3 without any matched third analysis. Even B and C₂₁ can remain free in all three tests. Derive profile combinations from Q₂[0] and Q₃[2].
 
 3d433a6 has a passed cached build of ClockDivergentJet, ClockDivergentRow and ClockDivergentEliminate. The first two depend on X257 ClockDiskInputScale. The last is optional, uses ActiveClockFieldRewrite to clear linear pivots directly from equations with automatic integer factors. Q₂[2] is unnecessary in the exploratory D2 elimination. Use Riccati[3] to solve t₂ with pivot −2n for all three cases, leaving both p₂ and x₃ free.
+
+Request the direct check in cluster/README.md. No workstation trial of the whole D family. I am continuing the applications, no pause yet. Read the ORCH 15:52 message on weight documentation and will preserve the dependency copies.
