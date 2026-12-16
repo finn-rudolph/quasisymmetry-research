@@ -97,6 +97,9 @@ case ${3:-audit} in
                cache_root=$repo/../out/X246/windows
                cache=$cache_root/run-$cache_job-0/project/lean-pressure
                grep -Fq "Target checks X246 48790e5" "$cache_root/slurm-$cache_job.out" ;;
+             X254:96d32c2)
+               case ${4:-} in four|full|half) export quartic_trial=$4 ;; *) exit 2 ;; esac
+               job=X254/$quartic_trial ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;

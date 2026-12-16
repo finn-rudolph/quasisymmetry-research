@@ -495,3 +495,6 @@ report).
 | 12-16 13:48 | X246/windows | OUT | 33291942 | COMPLETED (exit 0:0) on mit_preemptable, node1927, 2 cores, 128G; start 12-16 13:30, end 12-16 13:46, elapsed 916 s (limit 01:30:00); no restart; batch step peak 35.4 GB. No gen_solve output in the log; it ends: `Target checks X246 48790e56afa00fb81272091209bc59f5d2949057 passed.`; shell_job rc=0. Logs `rounds/R24/cluster_out/X246_windows/windows_33291942.txt`. All three projection windows Q, C and M passed with standard axioms only at 48790e5. |
 | 12-16 13:54 | X246/roots | REQ | - | Both rational obstructions, using the new Data path at b83f103 and cached build 33291942. See swarm/X246/NOTES.md. |
 | 12-16 13:58 | X246/roots | SUB | 33295924 | b83f103, targeted cached pressure build, 2 cores and 80 GiB, 01:30:00 on mit_preemptable. |
+| 12-16 14:00 | X254/four | REQ | - | Direct terminal test from the defining tables at 96d32c2. Two cores and 320 GiB for 4h. See swarm/X254/cluster.md. |
+| 12-16 14:00 | X254/full | REQ | - | Direct terminal test from the defining tables at 96d32c2. Two cores and 320 GiB for 4h. See swarm/X254/cluster.md. |
+| 12-16 14:00 | X254/half | REQ | - | Direct terminal test from the defining tables at 96d32c2. Two cores and 320 GiB for 4h. See swarm/X254/cluster.md. |

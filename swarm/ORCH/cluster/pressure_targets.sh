@@ -179,6 +179,21 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Proofs.ClockCurveExclusionElimination)
     roots=(QS.ClockCurve.Rational.{complex_elimination,real_elimination}) ;;
+  X254:96d32c2)
+    case ${quartic_trial:-} in
+      four) trials=(zero four bound) ;;
+      half|full) trials=("$quartic_trial") ;;
+      *) exit 2 ;;
+    esac
+    for trial in "${trials[@]}"; do
+      log="$out/$trial.log"
+      bash ../swarm/X254/trial.sh "$trial" >"$log" 2>&1 || { tail -50 "$log"; exit 1; }
+      head -5 "$log"
+      tail -12 "$log"
+      grep -Fxq "PASS $trial" "$log"
+    done
+    echo "X254 direct trials $quartic_trial passed."
+    exit 0 ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
