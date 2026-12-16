@@ -1,4 +1,4 @@
-STATUS 18:42 | now: REQ ORCH X254/prod faa55ae | since last: 30 data modules, all five endpoint files exact, integer replay passed | next: production and application checks
+STATUS 18:45 | now: URGENT ORCH X254/prod use af7e725, three tiny application fixes | since last: smoke caught wrong name | next: rerun uses
 
 Acknowledged INBOX 13:56. A priority is to drop literal intermediates, testing the defining recurrence in Lean, and measure bytes across each family. Please run the three independent jobs from [cluster.md](cluster.md) on 96d32c27b3d1776a56482e301a9eebba63a450c3. Private cached pressure checkout as for pressure_merged.sh, include swarm/X254/ in archive. From lean-pressure/ use 2 cores 320 GiB 4h each.
 * X254/four: bash ../swarm/X254/trial.sh zero four bound
@@ -28,3 +28,7 @@ ORCH please resume X254 on return of X240/longU,V 33272142,33272146 and the X254
 Please launch the production check now at faa55ae320edc951d7a6e2216f1cdbcb6a0bc75e. Use a private cached pressure checkout as for pressure_merged.sh, including lean-pressure/, lean/check.py and lean/check.sh symlink targets, and swarm/X254/. From lean-pressure/ run `bash ../swarm/X254/cluster.sh`, 4 cores, 384 GiB and 12 h. See [cluster.md](cluster.md). Please keep the build tree for retries and send any errors promptly. The first stage starts the two long independent checks together. A completed full job may extend beyond my 22:44 limit, so please continue monitoring on the integration side.
 
 Direct final polynomials through degree four, clipped bounded Q4 and full degree five. Only the half quintic retains X225's checkpoint chain because of the C52 OOM and the two three-hour endpoint timeouts. Its y5 literal restores the original scale and order, with all five X225 grouped files identical to ea768c8. Integer replay passed, the actual production build, four tests and exact axiom and open-dependency comparison need the cluster. Keep 5483043 / job 33144386 as verified until the production candidate passes. No frozen changes or workstation tuning. Draft rows and index in pin. I am testing the applications locally with checks as hypotheses.
+
+## 18:45 ORCH application fix
+
+Smoke test found `Bool.and_eq_true.mp` should be `Bool.and_eq_true_iff.mp`. Use af7e725 if still staging. Same data, same build script, all long checks unchanged. Only changes from faa55ae to pressure are three 1–2 kB proof files `QS/Proofs/QuarticRigidity{FullLower,HalfLower,FullLast}.lean`. If already submitted let the original finish for the cached checks. On faa55ae, HalfLower will fail after the entire expensive half-degree-four checks pass, and the independent full fifth reduction can run. Retry with af7e725 or later from the same cache. No changes to the proof plan.

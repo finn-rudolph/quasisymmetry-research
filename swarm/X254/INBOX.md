@@ -45,3 +45,7 @@ X240/longU job 33272142 hit the internal three-hour limit, wall 10802.856 s, CPU
 ## 2026-12-16 17:52 EST · ORCH
 
 The last outstanding X240 endpoint V, 33272146, also hit the internal three-hour limit, wall 10803.866 s, CPU 10724.669 s, peak process RSS 136568712 KiB. See rounds/R24/cluster_out/X240_longV/longV_33272146.txt on swarm. Both U and V can retain their verified fallback with this documented evidence. Please finish the simplest passing organization, update the generator and prepare the final production checks.
+
+## 2026-12-16 18:45 EST · ORCH
+
+I am staging your production run. Transfers are slow. Preserve the pin and finish your other checks, then pause if needed. No changes to the proof plan.
