@@ -81,6 +81,7 @@ theorem low_eval (h : Curve F k) (hj : J ^ 2 = -1)
   unfold inputs
   rw [signed_jet h x p Y hj u, special_eval hb hi ha hc hd]
 
+-- The substitution proof expands the projected jet and both seventh derivatives.
 set_option maxHeartbeats 600000 in
 theorem project_zero {P : CPoly} (nk : k ≠ 0) (hn : u 2 * u 3 = 1) (hj : J ^ 2 = -1)
     (hp : R + q = p) (hq : q + q = p - algebraMap ℂ F J * Y)

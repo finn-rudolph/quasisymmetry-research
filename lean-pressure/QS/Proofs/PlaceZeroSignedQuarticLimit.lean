@@ -56,6 +56,7 @@ theorem answer_ne {N : ℕ} (hN : N ≠ 0) (hn : u 2 * u 3 = 1) (hj : J ^ 2 = -1
   · norm_num [val, args]
     simpa only [neg_mul] using nz
 
+-- The chart proof specializes the scaled jet limits at every input through order seven.
 set_option maxHeartbeats 650000 in
 theorem candidate_chart (nk : k ≠ 0) (hv : IsPlace v) (hk : v k < 1)
     (hs : HasLimit v (k ^ 2 * (h.diff k / k)) (J * u 2))

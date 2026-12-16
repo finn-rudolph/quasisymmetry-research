@@ -11,8 +11,8 @@ public section
 
 namespace QS.PressurePlace.SignedZero.Quartic
 
--- The substitution uses all 7811 terms of the unrestricted row.
 set_option maxRecDepth 1000000 in
+-- The substitution uses all 7811 terms of the unrestricted row.
 set_option maxHeartbeats 8000000 in
 theorem exceptional_check : checkE QS.PressurePlace.Quartic.row42 = true := by decide +kernel
 
