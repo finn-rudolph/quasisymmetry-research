@@ -16,9 +16,9 @@ theorem last {d : PressureData} {J : Set ℝ} {A ω l₀ : ℝ}
     (hc : ConicInput d J 1 A ω l₀) : RawFull.Last d J A ω := by
   have h : ConicInput d J (↑(1 : ℕ)) A ω l₀ := by simpa using hc
   have ht := rep_terminal (fifth_ok h) ((five_ok h).mono (by decide)) le_rfl (by decide)
-  obtain ⟨h3,hc54⟩ := Bool.and_eq_true.mp checks5
-  obtain ⟨h2,hc53⟩ := Bool.and_eq_true.mp h3
-  obtain ⟨hq5,hc52⟩ := Bool.and_eq_true.mp h2
+  obtain ⟨h3,hc54⟩ := Bool.and_eq_true_iff.mp checks5
+  obtain ⟨h2,hc53⟩ := Bool.and_eq_true_iff.mp h3
+  obtain ⟨hq5,hc52⟩ := Bool.and_eq_true_iff.mp h2
   exact ⟨c_direct (i := 2) (L := 6) h (by decide) (by decide) ht hc52 transferC52,
     c_direct (i := 3) (L := 6) h (by decide) (by decide) ht hc53 transferC53,
     c_direct (i := 4) (L := 12) h (by decide) (by decide) ht hc54 transferC54,

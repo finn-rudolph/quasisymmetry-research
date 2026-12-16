@@ -21,9 +21,9 @@ theorem lower (hc : ConicInput d J 1 A ω l₀) : RawFull.Lower d J A ω := by
     ((three_ok h).mono (by decide)) le_rfl (by decide)
   have t4 := rep_terminal (input_ok h (n := 4) (by decide) (by decide))
     ((four_ok h).mono (by decide)) le_rfl (by decide)
-  obtain ⟨hq3,hc32⟩ := Bool.and_eq_true.mp checks3
-  obtain ⟨h4,hc43⟩ := Bool.and_eq_true.mp checks4
-  obtain ⟨hq4,hc42⟩ := Bool.and_eq_true.mp h4
+  obtain ⟨hq3,hc32⟩ := Bool.and_eq_true_iff.mp checks3
+  obtain ⟨h4,hc43⟩ := Bool.and_eq_true_iff.mp checks4
+  obtain ⟨hq4,hc42⟩ := Bool.and_eq_true_iff.mp h4
   exact ⟨q_direct (L := 1) h (by decide) (by decide) t2 checks2 transferQ2,
     c_direct (i := 2) (L := 1) h (by decide) (by decide) t3 hc32 transferC32,
     q_direct (L := 1) h (by decide) (by decide) t3 hq3 transferQ3,
