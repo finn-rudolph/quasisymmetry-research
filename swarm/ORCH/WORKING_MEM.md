@@ -60,12 +60,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 ### Integration and handoffs
 
-- Last merged audit at `831aeff` closed 29 proofs and 33 witnesses. The 11
+- Last merged audit at `08efcbf` closed 29 proofs and 33 witnesses. The 11
   remaining witnesses are 20–30. For controls see X178–X181 reviews.
-- Audit in X225 at `8796701` combines X253, X218 and X225. Check
-  `swarm/.state/X225.merged.txt*` and the worktree logs before merging.
-  The three half-speed checks passed review. Statement 23 still uses 22.
-  Update the calculation index after integration.
 - Preserve X224’s dependency on the X218 files staged in `7725ac2`. Check
   the final consumers, since the scalar module changed after its first test.
 - For 13 track both X227's end tests and X226's remaining norm estimates.
@@ -91,8 +87,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - Preserve the base cache `out/ORCH/checkX190/run-33126660-0/project/lean-pressure`
   and successful attempts needed for pending merges. Check file counts in
   `~/orcd/.quota`. Use [cluster rules](../../rules/CLUSTER.md) for cleanup.
-  Local `swarm/.state/<ID>.artifacts` holds matching outputs for X214, X225
-  (also X225more) and X241. Check source hashes and let Lake verify freshness.
+  Local `swarm/.state/<ID>.artifacts` holds matching outputs for X214 and
+  X241. Check source hashes and let Lake verify freshness.
 - For the final sandbox see [the replay driver](cluster/pressure_replay.sh).
   Keep `~/lean/mathlib_base` and `~/lean/final_pressure_436` available.
 - The [vacuum comparator diagnosis](../../rounds/R24/N_comparator.md) is separate.

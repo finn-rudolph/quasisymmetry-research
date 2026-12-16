@@ -1,4 +1,4 @@
-Last updated 2026-12-16 11:27 by the orchestrator
+Last updated 2026-12-16 11:33 by the orchestrator
 
 # Round 24: lanes
 
@@ -192,7 +192,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X211 | excluding curvature algebraic over the clock | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-15 03:42, 5 h | ENDED. [Reduction accepted](../../swarm/X211/REVIEW.md). 24 lemmas open in 25. Astra 192,155,729 tokens. Referee 6,982,110 tokens. |
 | X207 | the high mode bound for propagation across zero pairing | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-15 03:54, 5 h | ENDED. [High modes and proofs of 34–35](../../swarm/X207/result.md). Astra 65,494,170 tokens. |
 | X230 | audit costs of the pressure proof certificates | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 04:26, 5 h | ENDED. [Cache equivalence accepted](../../swarm/X230/REVIEW.md). Cycle limitation in stock summaries. Astra 12,174,253 tokens. Referee 11,366,634 tokens. |
-| X225 | the last three half-speed certificate proofs in 23 | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-15 05:43, 5 h | ENDED. Integration pending. [Three half-speed checks accepted](../../swarm/X225/REVIEW.md). Astra 109,256,156 tokens. Referee 4,522,599 tokens. |
+| X225 | the last three half-speed certificate proofs in 23 | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-15 05:43, 5 h | ENDED. [Three half-speed checks accepted](../../swarm/X225/REVIEW.md). Astra 109,256,156 tokens. Referee 4,522,599 tokens. |
 | X212 | the first cubic pair | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 06:05, 5 h | ENDED. [26 follows from 20 and 25](../../swarm/X212/result.md). Astra 13,999,145 tokens. |
 | X223 | the boundary curve for transcendental norm | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-15 06:12, 5 h | ENDED. [Boundary reduction accepted](../../swarm/X223/REVIEW.md). 17 open lemmas. Astra 184,582,854 tokens. Referee 4,541,712 tokens. |
 | X235 | full axiom dependencies of all pressure proofs | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 06:44, 5 h | ENDED. [All 88 classifications accepted](../../swarm/X235/REVIEW.md). Astra 11,036,948 tokens. Referee 5,570,352 tokens. |
@@ -219,9 +219,9 @@ this table: the ID in the first column, the State in the last, starting with END
 | X224 | the shorter fast point argument in 20 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 14:36, 5 h | PAUSED. 210 min left. [Fast-point argument](../../swarm/X224/fast.md) at 7dd09f0. Check nine roots from [33276119](JOBS.md). |
 | X240 | matched timings for the generated pressure checks | worktree, Astra xhigh, 12-13, 4 GB | 2026-12-15 14:37, 5 h | PAUSED. 241 min left. [98 pairs](../../swarm/X240/result.md) at ef98fab. Await longU, longV, clip and stack. Preserve report as result_2.md. |
 | X234 | pressure disk examples for 18 and 19 | worktree, Astra xhigh, 12-13, 5 GB | 2026-12-15 14:51, 5 h | ENDED. [Both disk witnesses proved](../../swarm/X234/result.md). Astra 6,145,177 tokens. |
-| X253 | the meridian via the joint atlas in 42 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-15 14:56, 5 h | ENDED. Integration pending. [Meridian transport via 01 proved](../../swarm/X253/result.md) in 42. Astra 10,285,588 tokens. |
+| X253 | the meridian via the joint atlas in 42 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-15 14:56, 5 h | ENDED. [Meridian transport via 01 proved](../../swarm/X253/result.md) in 42. Astra 10,285,588 tokens. |
 | X238 | the remaining ideal memberships in 27 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-15 15:15, 5 h | PAUSED. 260 min left. [Link](JOBS.md) at eb1cfa2 only after jets 33273062 passes. Resume from 4f8a633. |
-| X218 | the unrestricted pressure residual in 21 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 15:23, 5 h | ENDED. Integration pending. [Unrestricted N projection and shared residual proved](../../swarm/X218/result.md). Astra 20,543,947 tokens. |
+| X218 | the unrestricted pressure residual in 21 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 15:23, 5 h | ENDED. [Unrestricted N projection and shared residual proved](../../swarm/X218/result.md). Astra 20,543,947 tokens. |
 | X242 | mixed pole comparisons on the clock curve | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 11:13, 5 h | RUNNING. [Brief](../../swarm/X242/BRIEF.md). Prove the two mixed and first-order pole comparisons in each chart of 25. |
 | X220 | bounded tilt and spin corrections for 21 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-16 11:19, 5 h | RUNNING. [Brief](../../swarm/X220/BRIEF.md). Prove the two local coefficient claims for fast motion and spin poles. |
 | X243 | first branch and fractional lift on the clock curve | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 11:25, 5 h | RUNNING. [Brief](../../swarm/X243/BRIEF.md). Prove the two local lifts and rationality in 25. |
