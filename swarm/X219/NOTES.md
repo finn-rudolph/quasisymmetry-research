@@ -1,4 +1,5 @@
-STATUS 14:21 | now: checking actual root axioms | since last: 7559-job targeted ParticularPlaceZero build passed with both caches | next: record verdict in result.md
+STATUS 14:22 | now: SOLVED | since last: 18 axiom checks passed, both targets and Orbit.zero use only standard axioms | next: integration review
+See result.md and verification.txt. Checked 1b59018, Lean sources a808678. No outstanding runs or obligations. All earlier PAUSED entries and cluster requests below are historical.
 Read 14:13 INBOX. Signed check 33289924 and X257/c42 both installed and fresh. Resumed on cores 0–1 with a 5 GB scheduling cap. Using the targeted workflow at 6ce09a5. The 2 MB limit is removed. No workstation memory engineering, no X219 size guards or file splits and no large new intermediates. The one shared ClockDiskInputRow42 is used by both the signed check and the independent derivation of the same polynomial from the recurrence. X257 owns its generator. No shared source changes here.
 
 ## Previous handoff
