@@ -43,21 +43,21 @@ combines the [P5 pivots](gen/quartic_pivots.py) with the
 [final certificates](gen/quartic_rigidity.py). Full speed ($n=\omega$)
 uses $C_{52},C_{53},C_{54},Q_5$. Half speed ($n=2\omega$) needs only $C_{52}$.
 
-**Open checks at half speed.** [`raw_before_rep`](QS/Proofs/QuarticRigidityHalfDirect.lean)
+**Half-speed coefficients.** [`raw_before_rep`](QS/Proofs/QuarticRigidityHalfDirect.lean)
 represents the shape before the free fifth-degree term.
 [`jetC52_check`](QS/Proofs/QuarticRigidityHalfJetC52.lean#L3416) checks the curl
 $3((P_v)_{32}-(P_u)_{23})$ on the [generated entries](gen/quartic_last.py).
 For the actual shape [`rep_row5`](QS/Proofs/QuarticRigidityLast.lean)
 identifies this curl with $6C_{52}$, using
 [`before5_eq`](QS/Proofs/QuarticRigidityQuintic.lean) to omit the free term.
-Matching those entries to the shape still requires
-[`pu23_check`](QS/Proofs/QuarticRigidityHalfPU23.lean#L5751) and
-[`pv32_check`](QS/Proofs/QuarticRigidityHalfPV32.lean#L5683).
+The two entries match the actual shape by
+[`pu23_check`](QS/Proofs/QuarticRigidityHalfPU23.lean#L5752) and
+[`pv32_check`](QS/Proofs/QuarticRigidityHalfPV32.lean#L5684).
 
 The [encoding and carry checks](QS/Proofs/QuarticRigidityHalfQuotC52.lean#L3394)
 in [`transfer`](QS/Proofs/QuarticRigidityRecode.lean) hold.
 [`transferRemainder`](QS/Proofs/QuarticRigidityHalfBasisC52.lean)
-must still show that
+proves that
 `face * quotC52 + 48 * recode RawHalf.pC52 − k²⁰ * jetC52`
 reduces to zero, where `face` is $k^2+k^{-2}+z^2-2A$.
 With these checks, [`Half.last`](QS/Proofs/QuarticRigidityHalfLast.lean)
@@ -66,9 +66,14 @@ The [transport argument](QS/Proofs/QuarticRigidityTop.lean) removes the
 fourth harmonic. The coefficient of $K^{12}$ in $p$ then gives the
 last equation in [`RawHalf.finish`](QS/Proofs/QuarticRigidityHalfSummary.lean).
 
-The [Python replay](gen/quartic_verify_half.py) checks arithmetic only.
-[Companion 22](QS/Proofs/ParticularConics.lean)
-also depends on unfinished proofs of 20 and 21.
+The [split generator](gen/quartic_half_split.py) produces the checks used by
+the two entries and the transfer. Reproduce its 69 files in scratch with
+[the pinned replay](../swarm/X225/replay_split.sh). The three proof
+applications are separate. See [the review](../swarm/X225/REVIEW.md)
+for how Lean verifies the reassembly and scaling. The
+[Python replay](gen/quartic_verify_half.py) checks arithmetic only.
+The only remaining obligations in 23 come through
+[companion 22](QS/Proofs/ParticularConics.lean), which uses 20 and 21.
 
 ## 13. [Transverse kernel](statements/TransverseKernelRigidity.md)
 
@@ -100,15 +105,18 @@ combine the [higher equations](../swarm/X226/generate_high.py) and
 [elimination](../swarm/X226/late.py) to exclude a graded branch with
 the required angular coordinate.
 
-**Open steps.** [`Path.norm_algebraic`](QS/Proofs/TransverseInvPath.lean)
-still needs the polar equations, the
-[projective classification](QS/Proofs/TransverseAlgFamilies.lean),
-direction tests and the construction and grading of the fast branch.
-[`Path.conclusion`](QS/Proofs/TransverseInvMoving.lean) then uses
-[local tests](QS/Proofs/TransverseInvTests.lean) on the algebraic curve.
-For a place with finite nonzero curvature, `Path.unit_test` is proved.
-In `Path`, `zero_bounds`, `bounded_decay`, `fast_test`, `linear_test`
-and `lift_test` remain open.
+**Polar equations and local tests.** [The polar equations](QS/Proofs/TransverseInvPath.lean#L56)
+and [six local tests](QS/Proofs/TransverseInvTests.lean) are proved. The
+five additional endpoint arguments treat [zero curvature](QS/Proofs/TransverseEndSlowFinal.lean),
+[bounded decay](QS/Proofs/TransverseEndBounded.lean), the [fast](QS/Proofs/TransverseEndFastLocal.lean)
+and [linear](QS/Proofs/TransverseEndLinear.lean) cases, and the
+[lift](QS/Proofs/TransverseEndLift.lean). See the
+[generator map](../swarm/X227/result.md#pointers-for-a-later-data-move).
+
+The audit at `11c9f0d` leaves five obligations for
+[`Path.norm_algebraic`](QS/Proofs/TransverseInvPath.lean) and its use in 13.
+These are [`Projective.curves`](QS/Proofs/TransverseAlgFamilies.lean),
+`Path.no_other`, `Path.iso_limit`, `Path.fast_center` and `Path.fast_grading`.
 
 ## 14. [Binormal kernel with mixed cubic](statements/BinormalMixedRigidity.md)
 

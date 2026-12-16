@@ -1,0 +1,103 @@
+module
+
+public import QS.Lib.ClockEndBalanceIntegerLift
+public import QS.Lib.ClockEndBalanceMatch
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+
+/-! Integral precision for a growing mode at its matching rate.
+The opposite mode is kept as a separate term. -/
+
+public section
+
+namespace QS.ClockCurve.Curve.IntegerJet
+
+open ActiveClock IntermediateField LaurentSeries TaylorField MomentField
+
+variable {u : Curve} {w : EndPlace u} {m d : ℕ} {x : Ser} {a : ℂ}
+
+theorem same_order (hx : x ∈ u.E) (ha : w.small x) (hn : x ≠ 0) :
+    derivative ℂ x ≠ 0 ∧ w.o (derivative ℂ x) = w.o x := by
+  have hi : w.index x < 0 := div_neg_of_pos_of_neg (ha.resolve_left hn) w.pole
+  have hz : EndPlace.rate u (w.index x) ≠ 0 :=
+    mul_ne_zero (mul_ne_zero Complex.I_ne_zero u.nn) (Rat.cast_ne_zero.mpr hi.ne)
+  obtain ⟨hd,ho⟩ := Place.small.unit (w.log_near hx hn) hz
+  have hd' := (div_ne_zero_iff.mp hd).1
+  rw [w.law.div hd' hn] at ho
+  exact ⟨hd',sub_eq_zero.mp ho⟩
+
+variable (J : IntegerJet w m d)
+
+theorem speed_error (hp : J.Good u.P) :
+    ∃ b : ℂ, ∃ r : Ser, Higher w.o r J.cut ∧ u.P-c J.freq = c b*J.H+r := by
+  obtain ⟨a,b,r,hr,he⟩ := hp
+  have hv : AtValue w u.P a := by
+    rw [AtValue,he,add_assoc,add_sub_cancel_left]
+    have hh : w.small J.H := Or.inr (by rw [J.order]; exact J.positive)
+    rw [mul_comm]
+    exact (hh.mul (w.const b)).add (hr.mono (J.positive.le.trans J.bounds.1))
+  obtain rfl := hv.unique J.speed
+  exact ⟨b,r,hr,by rw [he]; ring⟩
+
+theorem first_order (hp : J.Good u.P) :
+    OrdGe w.o (u.P-c J.freq) J.ord := by
+  obtain ⟨b,r,hr,he⟩ := J.speed_error hp
+  rw [he]
+  apply w.law.ge_add _ (hr.ge.mono J.bounds.1)
+  simpa using w.law.ge_mul (w.mem.mp (w.const b)) (OrdGe.of_eq J.order)
+
+theorem mode_bound (hp : J.Good u.P) (hx : x ∈ u.E) (ha : AtValue w x a)
+    {q : ℂ} (hd : derivative ℂ x = c q*(u.P-c J.freq)*x) :
+    OrdGe w.o (x-c a) J.ord := by
+  by_cases hn : x-c a = 0
+  · exact Or.inl hn
+  obtain ⟨hd',ho⟩ := same_order (sub_mem hx (C_mem _ a)) ha hn
+  have hh := w.law.ge_mul (w.law.ge_mul (w.mem.mp (w.const q)) (J.first_order hp)) (w.mem.mp ha.regular)
+  rw [← hd,zero_add,add_zero] at hh
+  rw [map_sub,derivative_C,sub_zero] at hd' ho
+  exact Or.inr ((hh.resolve_left hd').trans_eq ho)
+
+theorem mode (hp : J.Good u.P) (hx : x ∈ u.E) (ha : AtValue w x a)
+    {q : ℂ} (hd : derivative ℂ x = c q*(u.P-c J.freq)*x) : J.Good x := by
+  obtain ⟨b,r,hr,he⟩ := J.speed_error hp
+  let y := -(q*b*a)/(m*J.freq)
+  have hy : y*m*J.freq = -(q*b*a) := by
+    have hm : (m:ℂ) ≠ 0 := by exact_mod_cast J.pos.ne'
+    have hf := J.nonzero
+    unfold y
+    field_simp
+  let z := x-(c a+c y*J.H)
+  refine ⟨a,y,z,?_,by unfold z; ring⟩
+  by_cases hn : z = 0
+  · exact Or.inl hn
+  have hz : w.small z := by
+    have hh : w.small J.H := Or.inr (by rw [J.order]; exact J.positive)
+    unfold z
+    rw [← sub_sub,mul_comm]
+    exact Place.small.sub ha (hh.mul (w.const _))
+  have halg : z ∈ u.E := sub_mem hx (add_mem (C_mem _ _) (mul_mem (C_mem _ _) J.alg))
+  obtain ⟨nd,ho⟩ := same_order halg hz hn
+  have hc (v : ℂ) {p : Ser} (h : Higher w.o p J.cut) : Higher w.o (c v*p) J.cut := by
+    rw [mul_comm]
+    exact J.error_mul h (w.const _)
+  have hs {p : Ser} (h : OrdGe w.o p J.ord) : Higher w.o (J.H*p) J.cut := by
+    apply Higher.of_ge (w.law.ge_mul (OrdGe.of_eq J.order) h)
+    rw [← two_mul]
+    exact J.bounds.2
+  have hh := ((hc q (J.error_mul hr ha.regular)).add w.law
+    (hc (q*b) (hs (J.mode_bound hp hx ha hd)))).add w.law (hc (y*m) (hs (J.first_order hp)))
+  have hd' : derivative ℂ z =
+      c q*(r*x)+c (q*b)*(J.H*(x-c a))+c (y*m)*(J.H*(u.P-c J.freq)) := by
+    have hyy := congrArg c hy
+    simp only [map_mul,map_neg] at hyy
+    unfold z
+    rw [map_sub,map_add,derivative_mul,derivative_C,derivative_C,zero_mul,zero_add,zero_add,
+      J.H_D,hd]
+    conv_lhs => rw [he]
+    simp only [map_mul,map_neg]
+    linear_combination J.H*hyy
+  rw [← hd'] at hh
+  exact Or.inr (by rw [← ho]; exact hh.resolve_left nd)
+
+end QS.ClockCurve.Curve.IntegerJet

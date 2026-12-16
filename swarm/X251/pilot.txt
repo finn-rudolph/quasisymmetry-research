@@ -1,0 +1,9 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+X153 field and doubled quartic match
+first jet chain rule, nontrivial correction 46 terms
+weight 6 block upper triangular, 11 diagonal entries 8
+jet supports [34, 62, 104, 161, 242, 350, 491, 670, 894, 1170]
+before deleting 8 columns: 2571 x 2160 352179 terms
+prime 65521 rank after deleting REST 2152
+prime 31 rank after deleting REST 2152

@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.TransverseInvCorrect
+public import QS.Proofs.TransverseInvPathBase
 public import QS.Proofs.TransverseInvPlaceData
 public import QS.Proofs.TransverseInvConic
 public import QS.Proofs.TransverseInvLift
@@ -14,6 +14,7 @@ import QS.Proofs.MomentFieldChain
 public import QS.Proofs.TransverseAlgFinite
 public import QS.Proofs.TransverseAlgRapid
 public import QS.Proofs.TransverseAlgEqualC
+import QS.Proofs.TransversePolarM
 
 /-! Companion 13. The moving state, retaining the real formal germ and
 the last two V equations. Nontrivial restrictions of ambient orders give
@@ -28,11 +29,6 @@ open QS.MomentField PowerSeries
 noncomputable section
 
 variable [CharZero LField] {z : Jet LField} {J : LField} {o : LField → ℚ}
-
-structure Path (z : Jet LField) : Prop extends Correct z where
-  origin : ∃ w : Jet ℝ⟦X⟧, Germ w ∧ z = complexJet w
-  changeK : z.D z.K ≠ 0
-  closed : IsDerivOn z.orbit z.D
 
 theorem Germ.path {w : Jet ℝ⟦X⟧} (hw : Germ w) (hk : w.D w.K ≠ 0) :
     Path (complexJet w) := by
@@ -62,7 +58,8 @@ theorem Path.polar_rows (h : Path z) :
     let b := Fast.Projective.angular z
     let s := Fast.Projective.second z
     Fast.Projective.Lower z 2 (2*z.D s-Fast.Projective.rate z.X z.p z.T a b s) ∧
-    Fast.Projective.Lower z 3 (Fast.Projective.quartic z.X z.p z.T a b s) := sorry
+    Fast.Projective.Lower z 3 (Fast.Projective.quartic z.X z.p z.T a b s) :=
+  ⟨Fast.Projective.angularLow h.toCorrect, Fast.Projective.quarticLow h.toCorrect⟩
 
 /-- Principal motion from constant-scale derivatives in the weighted
 chart, including the two leading jets for the N test. -/
