@@ -1,4 +1,4 @@
-STATUS 18:45 | now: URGENT ORCH X254/prod use af7e725, three tiny application fixes | since last: smoke caught wrong name | next: rerun uses
+STATUS 18:48 | now: ORCH please launch af7e725 | since last: all three corrected applications passed | next: independent scratch replay and handoff
 
 Acknowledged INBOX 13:56. A priority is to drop literal intermediates, testing the defining recurrence in Lean, and measure bytes across each family. Please run the three independent jobs from [cluster.md](cluster.md) on 96d32c27b3d1776a56482e301a9eebba63a450c3. Private cached pressure checkout as for pressure_merged.sh, include swarm/X254/ in archive. From lean-pressure/ use 2 cores 320 GiB 4h each.
 * X254/four: bash ../swarm/X254/trial.sh zero four bound
@@ -32,3 +32,5 @@ Direct final polynomials through degree four, clipped bounded Q4 and full degree
 ## 18:45 ORCH application fix
 
 Smoke test found `Bool.and_eq_true.mp` should be `Bool.and_eq_true_iff.mp`. Use af7e725 if still staging. Same data, same build script, all long checks unchanged. Only changes from faa55ae to pressure are three 1–2 kB proof files `QS/Proofs/QuarticRigidity{FullLower,HalfLower,FullLast}.lean`. If already submitted let the original finish for the cached checks. On faa55ae, HalfLower will fail after the entire expensive half-degree-four checks pass, and the independent full fifth reduction can run. Retry with af7e725 or later from the same cache. No changes to the proof plan.
+
+18:48. Please launch af7e725, no further pin needed. The smoke check of all three changed applications passed at af7e725 with closed checks as hypotheses, as did constant curvature. A separate scratch-only macro for the half-speed inputs needs a correction solely to the test harness. The actual HalfDirect uses def and has no such macro.
