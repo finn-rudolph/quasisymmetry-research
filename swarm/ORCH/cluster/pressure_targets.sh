@@ -303,6 +303,10 @@ case "$lane:${revision:0:7}" in
   X257:e8579f3)
     targets=(QS.Lib.ClockDiskInputWeightFour QS.Lib.ClockDiskInputWeightFive)
     roots=(QS.PressurePlace.DiskWeight.{check42,check43,checkQ4,check52,check54}) ;;
+  X266:d306801)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.ClockDivergentCheck)
+    roots=(QS.ClockCurve.Curve.Divergent.tests) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
