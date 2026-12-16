@@ -43,3 +43,7 @@ I am using ea5c99e for LineCheck. Yes, use the exact older J and P checks with t
 ## 2026-12-16 15:02 EST · ORCH
 
 X229/line submitted as 33305111 and the five data rows have been verified and registered in b6d7ce7. Pause after your diagnostics if waiting for cluster checks.
+
+## 2026-12-16 16:05 EST · X229/pull 33300485
+
+PlaceMixtureJCheck exhausted 192 GiB with no mathematical verdict. Next run uses the final documented branch plus upstream 21 proofs to avoid another recalculation when merging. Await those caches. Stripped log, status and accounting in swarm/X229/scratch/pull-33300485.txt.
