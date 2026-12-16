@@ -1,4 +1,4 @@
-STATUS 11:55 | now: MEMORY: requesting 32 GiB for PlaceAffineChecks after 5 GiB cap | since last: all source committed, three Bézout checks passed | next: verify row comparisons and roots on cluster
+STATUS 11:58 | now: PAUSED waiting for X228/affine at 4ab8ae0 after 5 GiB cap | since last: helper axiom checks passed, data reproduced | next: check cluster build and target axioms
 
 RESUME HERE after X228/affine. See cluster/README.md and Axioms.lean.
 Pressure code at 4ab8ae0 with no new admissions. Do not retry
@@ -16,6 +16,19 @@ of Double.three or Linear.four (ascending base-256 codes, sign chosen by
 the first term). Only consider an optimization for an actual cluster issue.
 The worktree index is read-only under sandboxing. Use the approved git
 commands to commit named files and run swarm/sw sync X228 for lane files.
+The cluster request is recorded in this worktree's rounds/R24/JOBS.md
+at 157577b. As of 11:58 there is no corresponding row in the main
+checkout. ORCH needs to pick up the request from branch X228.
+
+Local checks completed before pausing (internally checked only).
+`swarm/sw run X228 lean-pressure/gen/place_affine.py` reproduces the
+committed data byte for byte with sha256
+`1cf7dfa160edaf3a3325ac153f1057b42924c9aefc4ff922331684caac2691c2`.
+`swarm/sw lean-pressure X228 lake lean ../swarm/X228/Local.lean`
+(run with that file in scratch/X228Local.lean) showed only propext for
+the three Bézout certificates and only the three standard axioms for
+the remaining helpers listed there. This does not cover the three
+row comparisons or the target axioms.
 
 Map from lean-pressure/QS/Proofs/PlaceAffine*:
 - Poly, Replace, Clean implement checked substitution, elimination by
