@@ -1,6 +1,9 @@
 module
 
 public import QS.Proofs.AlgFastConicPrime
+public import QS.Proofs.AlgFastBranchFaces
+public import QS.Lib.IndependentClockExclusionSpecial
+public import QS.Lib.IndependentClockDimensionProjective
 import Mathlib.Tactic.Ring
 
 /-! Read rational expressions in a centred valuation. Represent
@@ -12,9 +15,9 @@ a unit of the original affine algebra. -/
 
 namespace QS.Conic20
 
-open ParticularAlg
-
 noncomputable section
+
+open ParticularAlg
 
 variable {A : Subalgebra ℂ Germ} {V : ValuationSubring Germ}
   {F : Type} [Field F] {φ : A.toSubring →+* F}
@@ -107,6 +110,95 @@ theorem small (h : Seen φ u a) (c : Centre V φ) : V.valuation u < 1 ↔ a = 0 
   exact hh
 
 end Seen
+end
+
+/-! Use the entire residue field of a rational order, with its
+induced embedding of complex constants. -/
+
+noncomputable section
+
+open ParticularAlg ParticularAlg.Fast.Branch ActiveClock MomentField IsLocalRing
+
+theorem residue_field {K : Type} [Field K] {o : K → ℚ} (ho : IsOrder o)
+    (i : ℂ →+* K) (hi : ∀ c, OrdGe o (i c) 0) :
+    ∃ (F : Type) (_ : Field F) (_ : Algebra ℂ F) (π : ho.valuationSubring.toSubring →+* F),
+      (∀ a, π a = 0 ↔ Higher o a.val 0) ∧
+      ∀ c, π ⟨i c,ho.mem_valuationSubring.mpr (hi c)⟩ = algebraMap ℂ F c := by
+  let V := ho.valuationSubring
+  let j : ℂ →+* V := i.codRestrict V.toSubring (fun c => ho.mem_valuationSubring.mpr (hi c))
+  let f := residue V
+  exact ⟨ResidueField V,inferInstance,(f.comp j).toAlgebra,f,
+    fun a => ClockExclusion.Special.small (v := ho) a,fun _ => rfl⟩
+
+theorem at_centre {k g : Germ} (v : Place k g)
+    {A : Subalgebra ℂ Germ} (ha : A.toSubring ≤ v.V.toSubring) :
+    ∃ (F : Type) (_ : Field F) (_ : Algebra ℂ F) (π : A.toSubring →+* F), Centre v.V π := by
+  obtain ⟨F,_,_,f,hf,hc⟩ := residue_field v.order (algebraMap ℂ Germ)
+    (fun c => v.bounded ((base k).algebraMap_mem c))
+  let j : A.toSubring →+* v.order.valuationSubring.toSubring := Subring.inclusion
+    (fun _ hx => v.order.mem_valuationSubring.mpr (ha hx))
+  exact ⟨F,inferInstance,inferInstance,f.comp j,ha,hc,fun a =>
+    v.small_iff.symm.trans (hf (j a)).symm⟩
+
+end
+
+/-! The image of a weighted affine chart, with a change of scale
+to any nonzero linear coordinate. The ambient Laurent field is fixed
+throughout this change. -/
+
+noncomputable section
+
+open ParticularAlg ParticularAlg.Fast.Branch ActiveClock Pressure IndependentClock
+
+variable {R : Subalgebra ℂ Germ} {F : Type} [Field F]
+  {φ : R.toSubring →+* F} {e : Germ} {y : ℕ → F} {w : Polar}
+
+structure View (φ : R.toSubring →+* F) (w : Polar) (e : Germ) (y : ℕ → F) : Prop where
+  zero : Seen φ e 0
+  x : Seen φ (e*w.X) (y 4)
+  p : Seen φ (e*w.p) (y 5)
+  t : Seen φ (e*w.T) (y 12)
+  a : Seen φ (e*w.α) (y 40)
+  b : Seen φ (e*w.β) (y 41)
+  s : Seen φ (e^2*LaurentSeries.derivative ℂ w.β) (y 42)
+
+namespace View
+
+theorem of_lift {d : PressureData} {J : Set ℝ} {s : ℝ} {h : ParticularAlg.Chart d J s}
+    {e : R.toSubring} {x : ℕ → R.toSubring}
+    (l : Shell.Lift e (state h) x quad) (hz : φ e = 0) :
+    View φ (polar h) e.val (φ ∘ x) := by
+  have hh (i : ℕ) (hi : i ∈ quad) : Seen φ (Shell.point e.val (state h) i) (φ (x i)) := by
+    rw [← l i hi]; exact Seen.exact_val _
+  have hu (i : ℕ) (hi : i ∈ quad) (ho : Shell.order i = 1) :
+      Seen φ (e.val * state h i) (φ (x i)) := by
+    simpa only [Shell.point,ho,pow_one] using hh i hi
+  exact ⟨hz ▸ Seen.exact_val (φ := φ) e,hu 4 (by decide) (by decide),
+    hu 5 (by decide) (by decide),hu 12 (by decide) (by decide),
+    hu 40 (by decide) (by decide),hu 41 (by decide) (by decide),hh 42 (by decide)⟩
+
+variable (q : View φ w e y) {z : Germ} {j : ℕ}
+include q
+
+theorem pivot (hz : Seen φ (e*z) (y j)) (hn : y j ≠ 0) :
+    z ≠ 0 ∧ View φ w z⁻¹ (Slice.chart y j) := by
+  have h := hz.inv hn
+  obtain ⟨he,hz'⟩ := mul_ne_zero_iff.mp (hz.nz hn)
+  have heq : (e*z)⁻¹*e = z⁻¹ := by rw [mul_inv_rev,mul_assoc,inv_mul_cancel₀ he,mul_one]
+  have hu {a : Germ} {i : ℕ} (hi : i ≠ 42) (ha : Seen φ (e*a) (y i)) :
+      Seen φ (z⁻¹*a) (Slice.chart y j i) := by
+    simpa only [Slice.chart,hi,↓reduceIte,pow_one,← mul_assoc,heq] using h.mul ha
+  refine ⟨hz',?_,hu (by decide) q.x,hu (by decide) q.p,hu (by decide) q.t,
+    hu (by decide) q.a,hu (by decide) q.b,?_⟩
+  · simpa only [heq,mul_zero] using h.mul q.zero
+  change Seen φ _ ((y j)⁻¹^2*y 42)
+  rw [← heq,mul_pow,mul_assoc]
+  exact (h.pow 2).mul q.s
+
+theorem finite_p (hp : y 5 ≠ 0) : w.p ≠ 0 ∧ View φ w w.c (Slice.chart y 5) :=
+  q.pivot q.p hp
+
+end View
 end
 
 end QS.Conic20
