@@ -1,4 +1,4 @@
-STATUS 18:26 | now: shorten the star tests at x=Y=0 | since last: fast_center built from six named obligations and #print axioms checked | next: eliminate the angular slots from M
+STATUS 18:33 | now: checking slot eight on x=Y=0 | since last: Lean verified the quartic and slot seven directly | next: eliminate the two angular cases
 INBOX read. No new imports requested yet. X271's star recurrence and
 the H1 test are common to 13 and 20 if phrased for arbitrary series,
 rather than Signed (polar h) which has a different tilt equation.
@@ -69,3 +69,13 @@ rows give precisely the needed linear and triangular laws from Q,C,M.
 For the right site at zero tilt, the M law through order 6 alone
 implies 816*(coeff 2 y)^3=0. No N needed there. I am checking a
 similar simplification for the axes. No GAP.
+
+18:33. INBOX read. ORCH resource note. Testing the direct eighth slot
+of M at x=Y=0 under the usual cap. Slot seven took 89 s (observed
+peak about 3.2 GB) and passed. If local verification hits the cap
+I will send the precise revision and command. No data needed for these
+checks, just convolution, the explicit field recurrence and ring.
+Useful to X271 if they have not started yet. On this plane there
+are three logarithmic variables a, t-1, s+2(1+a)b, and a fourth b-2t.
+All of the branch constraints are consequences of M alone at slots
+4,7,8, with the slot 6 resonance left free.
