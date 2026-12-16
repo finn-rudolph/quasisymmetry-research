@@ -649,3 +649,4 @@ report).
 | 12-16 15:51 | X228/tilt | OUT | 33312608 | Cancelled before allocation via cancel.sh. No stdout. The combined audit stopped at the workstation allocation on PlaceTiltLiftBothLast. It also found six heartbeat comment diagnostics upstream, corrected in ecb1c70. Superseded by tilt2. |
 | 12-16 15:51 | X228/tilt2 | REQ | - | Build the combined signed and tilt branches at ecb1c70 after documentation fixes. Verify the four applications and four terminal checks, 8 cores 320 GiB 4h. |
 | 12-16 15:51 | X228/tilt2 | SUB | 33312989 | ecb1c70, targeted cached pressure build, 8 cores and 320 GiB, 04:00:00 on mit_preemptable. |
+| 12-16 15:52 | X257/guards | REQ | - | Refresh five weight and parity tests at e8579f3 after adding heartbeat documentation to both modules. Cached row inputs identical to X245/five at 94d8a1a, job 33302522. Two cores 64 GiB 1h. |

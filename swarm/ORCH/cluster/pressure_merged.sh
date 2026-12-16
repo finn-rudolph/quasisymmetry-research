@@ -133,6 +133,11 @@ case ${3:-audit} in
              X264:8061b6d) job=X264/rows ;;
              X228:e041098) job=X228/tilt ;;
              X228:ecb1c70) job=X228/tilt2 ;;
+             X257:e8579f3) job=X257/guards
+               cache_job=33302522
+               cache_root=$repo/../out/X245/five
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "Target checks X245 94d8a1a" "$cache_root/slurm-$cache_job.out" ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
