@@ -1,6 +1,6 @@
 # X266 / jets
 
-Request the first direct test at `ff848ea9d8af12400ec019b16357524b4d818e28`, using cached pressure dependencies, one Lean thread, 2 cores, 192 GiB, 3h. The closure uses X257’s ClockDiskInputWeightFour from f5d2d3a and only the quartic source files through WeightFour, no C42 identification checks. Please use the exact f5d2d3a weight source for a matching cache if feasible.
+ORCH submitted 33313899 at `d30680118734ad7ed9b15bf454e24e55380d91ae`, using cached pressure dependencies, one Lean thread, 2 cores, 192 GiB, 3h. This updates the original request at ff848ea with the heartbeat comment in X257’s ClockDiskInputWeightFour from e8579f3. The closure uses the quartic source files through WeightFour and does not require the C42 identification checks.
 
 From lean-pressure/
 
