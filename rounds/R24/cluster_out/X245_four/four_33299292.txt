@@ -1,0 +1,35 @@
+cluster_out.py copy of job 33299292 (request X245/four), 12-16 14:30 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33299292|X245-four|mit_preemptable|FAILED|1:0|00:00:28|01:30:00|2026-12-16T14:27:37|2026-12-16T14:28:05|0|node2106|2|160G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X245/four/slurm-%j.out
+33299292.batch|batch||FAILED|1:0|00:00:28||2026-12-16T14:27:37|2026-12-16T14:28:05||node2106|2||3851408K||
+33299292.extern|extern||COMPLETED|0:0|00:00:28||2026-12-16T14:27:37|2026-12-16T14:28:05||node2106|2||||
+
+== Slurm log slurm-33299292.out (2493 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X245/four/slurm-33299292.out
+host node2106 job 33299292 restart 0 start 2026-12-16T14:27:41-05:00 checkout 7da808609: swarm/ORCH/cluster/pressure_merged.sh X245 e992fa0a1d03e3bd301c09f1db3d5923a36b23c1 targets four pool
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X245/four e992fa0a1d03e3bd301c09f1db3d5923a36b23c1, attempt run-33299292-0
+Private project in pool/out/X245/four/run-33299292-0
+cp: preserving permissions for ‘.lake/build/lib/lean/QS/Proofs/DiskRowsPivot.ir.hash’: Disk quota exceeded
+cp: cannot create regular file '.lake/build/lib/lean/QS/Proofs/DiskRowsPivot.trace': Disk quota exceeded
+cp: cannot create regular file '.lake/build/lib/lean/QS/Proofs/ClockDiskInput.olean': Disk quota exceeded
+cp: cannot create regular file '.lake/build/lib/lean/QS/Proofs/ClockDiskInput.olean.server': Disk quota exceeded
+cp: cannot create regular file '.lake/build/lib/lean/QS/Proofs/ClockDiskInput.olean.private': Disk quota exceeded
+cp: cannot create regular file '.lake/build/lib/lean/QS/Proofs/ClockDiskInput.ir.sig': Disk quota exceeded
+cp: cannot create regular file '.lake/build/lib/lean/QS/Proofs/ClockDiskInput.ir': Disk quota exceeded
+cp: cannot create regular file '.lake/build/lib/lean/QS/Proofs/ClockDiskInput.ilean': Disk quota exceeded
+cp: cannot create regular file '.lake/build/lib/lean/QS/Proofs/ClockDiskInput.olean.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/lib/lean/QS/Proofs/ClockDiskInput.olean.server.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/lib/lean/QS/Proofs/ClockDiskInput.olean.private.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/lib/lean/QS/Proofs/ClockDiskInput.ilean.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/lib/lean/QS/Proofs/ClockDiskInput.ir.sig.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/lib/lean/QS/Proofs/ClockDiskInput.ir.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/lib/lean/QS/Proofs/ClockDiskInput.trace': Disk quota exceeded
+cp: preserving times for '.lake/build/lib/lean/QS/Proofs': Disk quota exceeded
+cp: preserving times for '.lake/build/lib/lean/QS': Disk quota exceeded
+cp: preserving times for '.lake/build/lib/lean': Disk quota exceeded
+cp: preserving times for '.lake/build/lib': Disk quota exceeded
+cp: cannot create directory '.lake/build/ir': Disk quota exceeded
+cp: preserving times for '.lake/build': Disk quota exceeded
+rc=1 end 2026-12-16T14:28:05-05:00

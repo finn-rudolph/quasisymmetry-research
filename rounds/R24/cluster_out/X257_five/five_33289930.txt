@@ -1,0 +1,78 @@
+cluster_out.py copy of job 33289930 (request X257/five), 12-16 15:03 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33289930|X257-five|mit_preemptable|OUT_OF_MEMORY|0:125|01:45:47|03:00:00|2026-12-16T13:16:19|2026-12-16T15:02:06|0|node2436|2|380G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X257/five/slurm-%j.out
+33289930.batch|batch||OUT_OF_MEMORY|0:125|01:45:47||2026-12-16T13:16:19|2026-12-16T15:02:06||node2436|2||398459628K||
+33289930.extern|extern||COMPLETED|0:0|01:45:47||2026-12-16T13:16:19|2026-12-16T15:02:06||node2436|2||||
+
+== Slurm log slurm-33289930.out (4376 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X257/five/slurm-33289930.out
+host node2436 job 33289930 restart 0 start 2026-12-16T13:16:22-05:00 checkout 4383a2aa1: swarm/ORCH/cluster/pressure_merged.sh X257 9e8082f1d69d6ffeeeea530068860c94c99ac704 targets
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node2436: 2 CPUs are second threads of a core already in the allocation: workers beyond 2 share cores (sbatch --hint=nomultithread asks for whole cores)
+X257/five 9e8082f1d69d6ffeeeea530068860c94c99ac704, attempt run-33289930-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 2 threads, address limit (KiB) unlimited
+Building QS.Lib.ClockDiskInputFiveCompare QS.Lib.ClockDiskInputFiveCurve
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/MomentFieldDependenceChart.lean:428:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.neg64_ne_ord`:
+  hκ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hκ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/MomentFieldDependenceChart.lean:433:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.coef_neg64`:
+  hL
+  hκ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hL hκ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [7355/7391] Replayed QS.Proofs.MomentFieldDependenceEquations
+warning: QS/Proofs/MomentFieldDependenceEquations.lean:93:44: Variable name `hDI` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hDI
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [7377/7401] Built QS.Lib.ActiveClockFieldPlace (5.8s)
+✔ [7379/7401] Built QS.Lib.ActiveClockFieldTerminal (5.6s)
+✔ [7383/7417] Built QS.Lib.ActiveClockFieldFinite (6.4s)
+⚠ [7385/7421] Replayed QS.Proofs.MomentFieldDependence
+warning: QS/Proofs/MomentFieldDependence.lean:44:5: Variable name `hE` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hE
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [7387/7421] Built QS.Lib.ActiveClockFieldRecovery (6.1s)
+✔ [7389/7421] Built QS.Lib.ActiveClockFieldWeight (4.6s)
+✔ [7393/7421] Built QS.Lib.ActiveClockFieldTilt (6.3s)
+✔ [7395/7421] Built QS.Lib.ActiveClockFieldForms (5.0s)
+✔ [7397/7423] Built QS.Lib.ActiveClockFieldLeading (6.4s)
+✔ [7398/7423] Built QS.Lib.ParticularConicCurve (6.5s)
+✔ [7401/7423] Built QS.Lib.ActiveClockFieldDominant (4.8s)
+✔ [7403/7423] Built QS.Lib.ParticularPlaceCurve (6.8s)
+✔ [7406/7441] Built QS.Lib.ClockCurveExclusionPower (6.0s)
+✔ [7408/7441] Built QS.Lib.ActiveClockFieldBounds (6.1s)
+✔ [7410/7441] Built QS.Lib.ClockCurveExclusionDomain (5.9s)
+✔ [7414/7441] Built QS.Lib.ActiveClockFieldInfinity (6.3s)
+✔ [7416/7441] Built QS.Lib.ClockCurveExclusionUnitBounds (6.6s)
+✔ [7420/7441] Built QS.Lib.ClockCurveExclusionZero (6.1s)
+✔ [7424/7441] Built QS.Lib.ClockCurveExclusionExact (5.7s)
+✔ [7426/7441] Built QS.Lib.ParticularPlaceGerm (5.0s)
+✔ [7428/7441] Built QS.Lib.ClockCurveExclusionShiftPack (5.6s)
+✔ [7430/7441] Built QS.Lib.ParticularPlaceFormula (5.4s)
+✔ [7432/7441] Built QS.Lib.ClockCurveExclusionShiftEval (6.0s)
+✔ [7434/7441] Built QS.Lib.ParticularPlaceEval (6.2s)
+✔ [7436/7441] Built QS.Lib.ClockDiskInputCurve (7.1s)
+✔ [7438/7441] Built QS.Lib.ClockDiskInputQ4Curve (6.4s)
+✔ [7440/7441] Built QS.Lib.ClockDiskInputFiveCurve (6.0s)
+Some required targets logged failures:
+- QS.Lib.ClockDiskInputFiveCompare
+error: build failed
+Command exited with non-zero status 1
+wall 6298.86 s, user 2893.50 s, system 1292.42 s, largest process RSS 398770452 KiB
+rc=1 end 2026-12-16T15:02:05-05:00
+[2026-12-16T15:02:05.818] error: Detected 1 oom_kill event in StepId=33289930.batch. Some of the step tasks have been OOM Killed.

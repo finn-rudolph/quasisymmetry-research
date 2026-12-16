@@ -1,4 +1,4 @@
-Last updated 2026-12-16 14:20 by the orchestrator
+Last updated 2026-12-16 16:32 by the orchestrator
 
 # Round 24: lanes
 
@@ -45,8 +45,28 @@ on every branch at integration.
   the polynomial minors and the two specializations in
   [X242’s review](../../swarm/X242/REVIEW.md#one-projection-per-profile).
 
-- **After X260.** Extract the two columns and then the three remaining
+- **After X269.** Extract the three remaining
   comparisons in [X214’s review](../../swarm/X214/REVIEW_1.md#five-local-admissions).
+
+### Remaining pressure proof work
+
+Launch only the work needed for the formalization. Check each group against
+the latest combined axiom audit and the active lanes before assigning it.
+
+- For 13 use [X226](../../swarm/X226/result.md) and [X256](../../swarm/X256/result.md).
+  Coordinate with X261 on moves of shared modules.
+- For 20 use the [list of local tests](../../swarm/X224/result.md#what-remains-on-20).
+  After X259 check the other stationary and vertical cases, tilt and
+  isolated direction. Use [the signed lift](../../swarm/X265/result.md) for the star and secondary tests.
+- For 21 use X219, X220, X221, X228 and X229, then check the remaining
+  poles and global applications. For 25 check the [integer tests](../../swarm/X241/certificates.md)
+  and the remaining local comparisons after the direct inputs are available.
+- For 20–30 group witnesses by the common example. Use the reviews of
+  [20–23](../../swarm/X178/REVIEW.md), [24–26](../../swarm/X179/REVIEW.md),
+  [27–28](../../swarm/X180/REVIEW.md) and [29–30](../../swarm/X181/REVIEW.md).
+  Reuse X264’s helix for 26 and 29. Share X164’s controls across 24, 25,
+  28 and 29, X158’s example across 20 and 26, and the conics across 21–23.
+  The definite physical example for 30 can proceed independently.
 
 ### Proposals for analytic fields
 
@@ -78,13 +98,13 @@ From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The fo
 
 X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md), Astra xhigh, deferred until full-proof profiling.
 
-X260 reserved for [the support estimates in 28](../../swarm/X260/BRIEF.md), Astra xhigh, after X255 integrates.
+X270 reserved for [the bounded integer comparisons in 25](../../swarm/X270/BRIEF.md).
 
-X261 reserved for [moving the generated calculations for 13](../../swarm/X261/BRIEF.md) after 23, Astra xhigh.
+X271 reserved for [the two product tests in 20](../../swarm/X271/BRIEF.md).
 
-X263 reserved for [the mixed calculations in 14](../../swarm/X263/BRIEF.md) after 13, Astra xhigh.
+X272 reserved for [the normalized section through F in 13](../../swarm/X272/BRIEF.md).
 
-Next free IDs: M264 (Claude, on hold), X264 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M273 (Claude, on hold), X273 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -221,7 +241,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X214 | four equations with an independent clock | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 10:22, 5 h | ENDED. [Ordinary case accepted](../../swarm/X214/REVIEW_1.md), [source fix checked](../../swarm/X214/result.md). Five slow comparisons open. Astra 199,565,040 tokens. Referee 6,640,200 tokens. |
 | X237 | the compact velocity identities at the isotropic boundary | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 10:38, 5 h | ENDED. [Compact velocities proved](../../swarm/X237/result.md). Astra 10,875,346 tokens. |
 | X241 | logarithmic balances at curvature poles | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 10:56, 5 h | ENDED. [Three-fifths accepted](../../swarm/X241/REVIEW_1.md), [import fixed](../../swarm/X241/result.md). Nine tests open. Astra 169,246,150 tokens. Referee 11,141,424 tokens. |
-| X219 | signed limits at zero curvature | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 11:14, 5 h | RUNNING. Resumed 14:19 with 173 min left. [Signed checks passed](JOBS.md). Finish both roots. |
+| X219 | signed limits at zero curvature | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 11:14, 5 h | ENDED. Integration pending. [Both signed zero-curvature roots proved](../../swarm/X219/result.md). Astra 62,418,911 tokens. |
 | X232 | the mixed equilibrium at the quartic threshold | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 11:24, 5 h | ENDED. [Witness 14 proved](../../swarm/X232/result.md). Astra 28,471,750 tokens. |
 | X233 | both signs of the definite primitive | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 12:42, 5 h | ENDED. [Witness 17 proved](../../swarm/X233/result.md). Astra 8,195,455 tokens. |
 | X249 | reflected rank one examples and scaling | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 12:52, 5 h | ENDED. [Witness 16 and the signed disk controls proved](../../swarm/X249/result.md). Astra 12,310,719 tokens. |
@@ -236,20 +256,29 @@ this table: the ID in the first column, the State in the last, starting with END
 | X240 | matched timings for the generated pressure checks | worktree, Astra xhigh, 12-13, 4 GB | 2026-12-15 14:37, 5 h | PAUSED. 241 min left. [98 pairs](../../swarm/X240/result.md) at ef98fab. Await longU and longV. Preserve report as result_2.md. |
 | X234 | pressure disk examples for 18 and 19 | worktree, Astra xhigh, 12-13, 5 GB | 2026-12-15 14:51, 5 h | ENDED. [Both disk witnesses proved](../../swarm/X234/result.md). Astra 6,145,177 tokens. |
 | X253 | the meridian via the joint atlas in 42 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-15 14:56, 5 h | ENDED. [Meridian transport via 01 proved](../../swarm/X253/result.md) in 42. Astra 10,285,588 tokens. |
-| X238 | the remaining ideal memberships in 27 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 15:15, 5 h | ENDED. Integration pending. [Both ideal memberships and the fixed section proved](../../swarm/X238/result.md). Astra 32,128,377 tokens. |
+| X238 | the remaining ideal memberships in 27 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 15:15, 5 h | ENDED. Integration pending. [Both ideal memberships and the fixed section proved](../../swarm/X238/result.md). [Joint check closes 27](cluster_out/X238_joint/joint_33299413.txt). Astra 32,128,377 tokens. |
 | X218 | the unrestricted pressure residual in 21 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 15:23, 5 h | ENDED. [Unrestricted N projection and shared residual proved](../../swarm/X218/result.md). Astra 20,543,947 tokens. |
 | X242 | mixed pole comparisons on the clock curve | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 11:13, 5 h | ENDED. [Mixed comparisons accepted modulo four finite tests](../../swarm/X242/REVIEW.md). Astra 47,091,625 tokens. Referee 10,677,699 tokens. |
-| X220 | bounded tilt and spin corrections for 21 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-16 11:19, 5 h | PAUSED. 231 min left. [Revised spin7b](../../swarm/X220/cluster/README.md) at 2f3a7d5. C42 passed. 33289933 exceeded 128 GiB. Await retry 33297781. |
+| X220 | bounded tilt and spin corrections for 21 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-16 11:19, 5 h | ENDED. Integration pending. [Fast and spin corrections proved, all five roots checked](../../swarm/X220/result.md). Astra 62,389,245 tokens. |
 | X243 | first branch and fractional lift on the clock curve | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 11:25, 5 h | ENDED. [Three branch proofs and the shared expansion checked](../../swarm/X243/result.md). Astra 34,919,042 tokens. |
-| X228 | two affine pole tests in 21 | worktree, Astra xhigh, 12-13, 5 GB | 2026-12-16 11:27, 5 h | PAUSED. 270 min left. [Affine tests](JOBS.md) at 4ab8ae0. Four roots passed, two downstream roots have inherited dependencies. Remove the obsolete size assertion. |
+| X228 | two affine pole tests in 21 | worktree, Astra xhigh, 12-13, 5 GB | 2026-12-16 11:27, 5 h | ENDED. Integration awaits [tilt2](JOBS.md) 33312989. [Both affine exclusions proved and stale limit removed](../../swarm/X228/result.md). Astra 26,362,063 tokens. |
 | X256 | polar equations for the transverse kernel in 13 | worktree, Astra xhigh, 14-15, 5 GB | 2026-12-16 11:39, 5 h | ENDED. [Polar estimates proved](../../swarm/X256/result_1.md). [Only one end module still imports the norm proof](../../swarm/X256/result.md). All six checks passed in 33280268. Astra 12,114,625 tokens. |
-| X221 | linear tilt at poles in 21 | worktree, Astra xhigh, 12-13, 5 GB | 2026-12-16 12:01, 5 h | RUNNING. Resumed 14:19 with 210 min left. [Four tilt checks passed](JOBS.md). Finish the application. |
-| X229 | pole classes and mixtures in 21 | worktree, Astra xhigh, 14-15, 5 GB | 2026-12-16 12:05, 5 h | RUNNING. [Brief](../../swarm/X229/BRIEF.md). Link the local residue tests to the global comparisons. |
-| X257 | the shared unrestricted C42 row for 21 and 25 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 12:09, 5 h | RUNNING. Resumed 14:14 with 226 min left. [Shared rows](../../swarm/X257/NOTES.md). Eight files consolidated into two. Await 33298498. |
+| X221 | linear tilt at poles in 21 | worktree, Astra xhigh, 12-13, 5 GB | 2026-12-16 12:01, 5 h | ENDED. Integration pending. [Two linear tilt roots proved](../../swarm/X221/result.md). Astra 42,301,741 tokens. |
+| X229 | pole classes and mixtures in 21 | worktree, Astra xhigh, 14-15, 5 GB | 2026-12-16 12:05, 5 h | PAUSED. 122 min left. [Four conditional checks](../../swarm/X229/result.md). Linear pair passed. Await half and the combined recheck at 5c68d40 in 33315515. |
+| X257 | the shared unrestricted C42 row for 21 and 25 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 12:09, 5 h | PAUSED. 217 min left. [Eight files consolidated into two](../../swarm/X257/register.md). [Five weight checks passed](cluster_out/X257_guards/guards_33313184.txt). Await 33314448. |
 | X255 | expansions at the two prescribed places in 28 | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 12:37, 5 h | ENDED. [Joint import and expansion checked](../../swarm/X255/result.md). Five comparisons open. Astra 38,321,928 tokens. |
-| X246 | the rational function obstructions in 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 13:04, 5 h | PAUSED. 246 min left. [Both scalar exclusions checked](../../swarm/X246/NOTES.md). Await 33295924 after moving checks to Data. |
-| X245 | the two harmonic filters in 25 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-16 13:17, 5 h | PAUSED. 243 min left. [Two filters](../../swarm/X245/result.md). Await 33294626, 33294629, 33298002 and revised X257 inputs. |
+| X246 | the rational function obstructions in 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 13:04, 5 h | ENDED. [Both rational exclusions proved and all six outputs reproduced](../../swarm/X246/result.md). Astra 43,520,035 tokens. |
+| X245 | the two harmonic filters in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 13:17, 5 h | PAUSED. 239 min left. [Direct comparisons on the consolidated rows](../../swarm/X245/result.md). Four and five passed at 94d8a1a. Await Q5 and X257. |
 | X258 | the shared equations for four mixed pole tests in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 13:29, 5 h | ENDED. Integration pending. [Projection accepted with two exclusions open](../../swarm/X258/REVIEW.md). Astra 22,008,728 tokens. Referee 4,372,894 tokens. |
 | X259 | projective directions and the moving conic in 20 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 13:32, 5 h | ENDED. Integration pending. [Principal faces and the moving conic proved](../../swarm/X259/result.md). Astra 31,898,338 tokens. |
-| X254 | moving the large checks for 23 to Data | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 13:41, 5 h | RUNNING. [Brief](../../swarm/X254/BRIEF.md). Justify remaining large files, remove obsolete splits and repair the generator. Await X240 on both endpoints. |
-| X262 | grouping pressure inputs by mathematical identity | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 14:14, 5 h | RUNNING. [Brief](../../swarm/X262/BRIEF.md). Consolidate M213 tables, remove legacy size conditions and check the remaining pressure generators. |
+| X254 | moving the large checks for 23 to Data | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 13:41, 5 h | PAUSED. 255 min left. [41 data files](../../swarm/X254/result.md). Cubic passed. Half trial exceeded 320 GiB. Fourth-order and full trials passed Lean. Await X240. |
+| X262 | grouping pressure inputs by mathematical identity | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 14:14, 5 h | ENDED. Integration pending. [Regrouped inputs, 32 axiom reports and eleven replays passed](../../swarm/X262/result.md). Astra 21,658,599 tokens. |
+| X261 | grouping the transverse calculations for 13 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-16 14:26, 5 h | PAUSED. 251 min left. [Migration comparisons](../../swarm/X261/result.md) at 09b753f. Await 33301253 and then X261/targets at 47b25b0. |
+| X260 | support bounds in the slow branch of 28 | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-16 14:47, 5 h | ENDED. [Support bounds proved for both places in both dimensions](../../swarm/X260/result.md). Astra 37,559,535 tokens. |
+| X264 | quartic witnesses and the shared helix for 23, 26 and 29 | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-16 15:05, 5 h | PAUSED. 242 min left. [Shared helix checked](../../swarm/X264/result.md). Await six rows in 33308412. Preserve report as result_1.md. |
+| X265 | the signed residual in 20 | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 15:27, 5 h | ENDED. Integration pending. [Signed lift proved with exponent zero for both signs](../../swarm/X265/result.md). Astra 21,741,514 tokens. |
+| X266 | the divergent integer tests in 25 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 15:34, 5 h | PAUSED. 265 min left. [Three conditional applications](../../swarm/X266/result.md). Await 33313899 and preserve report as result_1.md. |
+| X263 | the mixed calculations in 14 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-16 16:00, 5 h | RUNNING. [Brief](../../swarm/X263/BRIEF.md). Review the 14 calculations, including their applications in 15, after the 13 migration draft. |
+| X267 | projective curves for 13 | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-16 16:05, 5 h | ENDED. Integration pending. [Projective alternatives, the compact list and path classification proved](../../swarm/X267/result.md). Astra 10,164,193 tokens. |
+| X268 | the two stationary tests in 20 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 16:13, 5 h | RUNNING. [Brief](../../swarm/X268/BRIEF.md). Specialize the actual residual and its derivative at both stationary points. |
+| X269 | the two column tests in 28 | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-16 16:23, 5 h | RUNNING. [Brief](../../swarm/X269/BRIEF.md). Use X260 to extract both columns on the actual chart. |

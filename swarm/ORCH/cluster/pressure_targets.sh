@@ -160,7 +160,7 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ClockRationalProjectionWindowChecks)
     roots=(QS.ClockCurve.Rational.Projection.{windowQ,windowC,windowM}) ;;
-  X245:e992fa0)
+  X245:e992fa0|X245:94d8a1a)
     export LEAN_NUM_THREADS=1
     case ${harmonic_check:-} in
       four)
@@ -229,6 +229,93 @@ case "$lane:${revision:0:7}" in
     for root in "${checks[@]}"; do grep -Fq "'$root'" "$out/weights.log"; done
     targets=(QS.Lib.ClockDiskInputFiveCompare)
     roots=(QS.PressurePlace.Quintic.checked_five) ;;
+  X238:0604631)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.HorizonSectionCheck QS.Lib.HorizonSectionApply
+             QS.Lib.IndependentClockDimensionLocus QS.Proofs.IndependentClockDimension)
+    roots=(QS.IndependentClock.Horizon.Fiber.{Test.verified,linear_section,quadratic_sections}
+           QS.IndependentClock.Horizon.{h1_section,exclude} QS.IndependentClockDimension.proof) ;;
+  X262:7d02856)
+    export LEAN_NUM_THREADS=8
+    targets=(QS.Lib.PressureInputIdentification QS.Proofs.PlaceProjectionQuartic
+             QS.Lib.ClockCurveExclusionFourth QS.Lib.IndependentClockExclusionRows
+             QS.Tests.PressureInputControls QS.Tests.PressureQuarticControls
+             QS.Tests.PressureQuarticKeyControls QS.Tests.PressureRowModelControls
+             QS.Tests.RowLiftControls QS.Tests.RowLiftLaurentControls)
+    roots=(QS.PressureQuartic.c43_of_keys QS.PressureQuartic.c43_identified_keys
+           QS.PressureInput.c43_input QS.PressureInput.inputIdentification
+           QS.PressureInput.physical_reduced_identified QS.PressurePlace.Quartic.c43_identity
+           QS.RowLift.row_C_model QS.RowLift.row_M_model QS.RowLift.row_N_model
+           QS.ClockCurve.Curve.four_rows QS.ClockExclusion.Data.four_rows)
+    mkdir -p scratch
+    build_targets "${targets[@]}"
+    {
+      echo module
+      printf 'import %s\n' "${targets[@]}"
+      printf '#print axioms %s\n' "${roots[@]}"
+    } > scratch/X262Axioms.lean
+    lake lean scratch/X262Axioms.lean | tee "$out/axioms.log"
+    for root in "${roots[@]}"; do grep -Fq "'$root'" "$out/axioms.log"; done
+    if grep -q sorryAx "$out/axioms.log"; then exit 1; fi
+    export LEAN_NUM_THREADS=1
+    for f in cert/M213/*.lean cert/M220/*.lean; do
+      echo "Replay $f"
+      /usr/bin/time -f 'wall %e s, user %U s, system %S s, largest process RSS %M KiB' lake env lean "$f"
+    done
+    echo "Target checks $lane $revision passed."
+    exit 0 ;;
+  X229:237de8c)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.PlaceMixtureJCheck)
+    roots=(QS.PressurePlace.LiftJet.Spin.Pull.Branch.{qSlow,qMain,qExc,detMain,detExc}) ;;
+  X261:2e3e3c4)
+    export LEAN_NUM_THREADS=8
+    targets=(QS.Data.TransverseInvN)
+    roots=(QS.RankTransverse.V.Flow.{val_R43,identity_N}) ;;
+  X229:b8fffbf)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.PlaceMixtureHalfCheck)
+    roots=(QS.PressurePlace.Pole.HalfSeries.Partner.{fast_ok,left_ok,right_ok}) ;;
+  X229:ea5c99e)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.PlaceMixtureLineCheck)
+    roots=(QS.PressurePlace.LiftJet.Line.Mix.Slope.{left_ok,right_ok}) ;;
+  X261:47b25b0)
+    export LEAN_NUM_THREADS=16
+    bash ../swarm/X261/cluster/targets.sh "$out"
+    echo "Target checks $lane $revision passed."
+    exit 0 ;;
+  X264:8061b6d)
+    targets=(QS.Proofs.QuarticExampleRows)
+    roots=(QS.QuarticExample.{rows,inverse}) ;;
+  X228:e041098)
+    cached="$HOME/orcd/scratch/orch/in/ORCH-$lane-$revision-tilt"
+    printf '%s  %s\n' 7c886b22578dff4e539c44c7d76615ba1f8be9f3b94b4eb04776bbf28dd0ba5b "$cached.hashes" 5dfc22b67e770f9750a8bfa4eed843b45e54894b2289a91da394d8ac772d3073 "$cached.tgz" | sha256sum -c --quiet -
+    sha256sum -c --quiet "$cached.hashes"
+    tar -xzf "$cached.tgz" -C .lake/build
+    targets=(QS.Proofs.PlaceTiltLiftBothLast)
+    roots=(QS.PressurePlace.LiftJet.Line.Both.{third_m,third_n,fourth_m,fifth_m}) ;;
+  X228:ecb1c70)
+    targets=(QS.Proofs.ParticularPlaceZero QS.Proofs.PlaceTiltLiftBothLast
+             QS.Proofs.ParticularPlaceOptions)
+    roots=(QS.PressurePlace.Orbit.{zero_slow,zero_one_sided,linear_coeff,tilt_both}
+           QS.PressurePlace.LiftJet.Line.Both.{third_m,third_n,fourth_m,fifth_m}) ;;
+  X257:e8579f3)
+    targets=(QS.Lib.ClockDiskInputWeightFour QS.Lib.ClockDiskInputWeightFive)
+    roots=(QS.PressurePlace.DiskWeight.{check42,check43,checkQ4,check52,check54}) ;;
+  X266:d306801)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.ClockDivergentCheck)
+    roots=(QS.ClockCurve.Curve.Divergent.tests) ;;
+  X220:9db3ddc)
+    targets=(QS.Proofs.PlaceSpinLiftSeven QS.Proofs.ParticularPlaceFast)
+    roots=(QS.PressurePlace.LiftJet.Spin.{Drop.checked,Data.exclude,no_seven}
+           QS.PressurePlace.Orbit.{fast_coeff,spin_fine,speed_pole,fast_lift,spin_pole}) ;;
+  X229:5c68d40)
+    targets=(QS.Proofs.ParticularPlacePole QS.Proofs.PlaceMixtureJEnd QS.Proofs.ParticularPlaces)
+    roots=(QS.PressurePlace.Orbit.{spin_lift,spin_test,half_residual,finite_mixture,finite_data}
+           QS.PressurePlace.LiftJet.Spin.{at_end,Pull.final_test}
+           QS.ParticularPlaces.proof) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)

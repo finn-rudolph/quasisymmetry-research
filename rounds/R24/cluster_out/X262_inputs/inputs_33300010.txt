@@ -1,0 +1,151 @@
+cluster_out.py copy of job 33300010 (request X262/inputs), 12-16 15:06 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33300010|X262-inputs|mit_preemptable|COMPLETED|0:0|00:33:14|02:00:00|2026-12-16T14:30:57|2026-12-16T15:04:11|0|node2025|8|128G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X262/inputs/slurm-%j.out
+33300010.batch|batch||COMPLETED|0:0|00:33:14||2026-12-16T14:30:57|2026-12-16T15:04:11||node2025|8||37161508K||
+33300010.extern|extern||COMPLETED|0:0|00:33:14||2026-12-16T14:30:57|2026-12-16T15:04:11||node2025|8||||
+
+== Slurm log slurm-33300010.out (9155 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X262/inputs/slurm-33300010.out
+host node2025 job 33300010 restart 0 start 2026-12-16T14:31:00-05:00 checkout 7f05ef879: swarm/ORCH/cluster/pressure_merged.sh X262 7d028565e76e58167e1f817fc90fe2a994ab2f05 targets inputs pool
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X262/inputs 7d028565e76e58167e1f817fc90fe2a994ab2f05, attempt run-33300010-0
+Private project in pool/out/X262/inputs/run-33300010-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 8 threads, address limit (KiB) unlimited
+Building QS.Lib.PressureInputIdentification QS.Proofs.PlaceProjectionQuartic QS.Lib.ClockCurveExclusionFourth QS.Lib.IndependentClockExclusionRows QS.Tests.PressureInputControls QS.Tests.PressureQuarticControls QS.Tests.PressureQuarticKeyControls QS.Tests.PressureRowModelControls QS.Tests.RowLiftControls QS.Tests.RowLiftLaurentControls
+Build completed successfully (7477 jobs).
+wall 957.85 s, user 1563.77 s, system 127.33 s, largest process RSS 4949360 KiB
+⚠ [5751/5941] Replayed QS.Lib.PressureInputPilot
+warning: QS/Lib/PressureInputPilot.lean:147:20: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Lib/PressureInputPilot.lean:148:21: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [5929/6067] Replayed QS.Lib.PressureQuarticKeyLemmas
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:121:36: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:123:69: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:128:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:128:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:130:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:130:21: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:135:22: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:135:24: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [5972/6089] Replayed QS.Lib.PressureQuarticKeySound
+warning: QS/Lib/PressureQuarticKeySound.lean:80:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:103:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:115:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:126:86: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:227:42: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:296:46: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'QS.PressureQuartic.c43_of_keys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureQuartic.c43_identified_keys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureInput.c43_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureInput.inputIdentification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureInput.physical_reduced_identified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.Quartic.c43_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RowLift.row_C_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RowLift.row_M_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RowLift.row_N_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.four_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockExclusion.Data.four_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replay cert/M213/Axioms.lean
+'QS.PressureQuartic.c43_of_checksS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureQuartic.five_C43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureQuartic.c43_final' depends on axioms: [propext]
+'QS.PressureQuartic.puN_check' depends on axioms: [propext]
+'QS.PressureQuartic.pvT_check' depends on axioms: [propext]
+'QS.PressureQuartic.pvSum_check' depends on axioms: [propext]
+'QS.PressureQuartic.c43_identified_keys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureInput.c43_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureInput.inputIdentification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureInput.physical_reduced_identified' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 64.76 s, user 1.44 s, system 2.43 s, largest process RSS 3187960 KiB
+Replay cert/M213/Baseline.lean
+wall 17.92 s, user 1.28 s, system 1.70 s, largest process RSS 3174556 KiB
+Replay cert/M213/ProbeDotN.lean
+wall 31.29 s, user 16.03 s, system 1.78 s, largest process RSS 5700016 KiB
+Replay cert/M213/ProbeW.lean
+wall 23.39 s, user 8.99 s, system 1.62 s, largest process RSS 4533928 KiB
+Replay cert/M213/ProbeWv.lean
+wall 32.42 s, user 17.11 s, system 1.71 s, largest process RSS 5847956 KiB
+Replay cert/M213/StageA.lean
+wall 127.12 s, user 110.17 s, system 3.71 s, largest process RSS 21057576 KiB
+Replay cert/M213/StageB.lean
+wall 187.07 s, user 166.65 s, system 5.29 s, largest process RSS 29233104 KiB
+Replay cert/M213/StagePvWL.lean
+wall 45.03 s, user 26.10 s, system 2.05 s, largest process RSS 7410608 KiB
+Replay cert/M213/StagePvWN.lean
+wall 41.83 s, user 26.82 s, system 2.09 s, largest process RSS 7348972 KiB
+Replay cert/M220/Axioms.lean
+'QS.PressureQuartic.c43_of_keys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureQuartic.xlT_check' depends on axioms: [propext, Quot.sound]
+'QS.PressureQuartic.paL3_check' depends on axioms: [propext]
+'QS.PressureQuartic.mn2_check' depends on axioms: [propext, Quot.sound]
+'QS.PressureQuartic.bKey_checks' depends on axioms: [propext]
+'QS.PressureQuartic.wN_check' depends on axioms: [propext, Quot.sound]
+'QS.PressureQuartic.c43_identified_keys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureInput.c43_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureInput.inputIdentification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureInput.physical_reduced_identified' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 18.52 s, user 1.25 s, system 1.71 s, largest process RSS 3221988 KiB
+Replay cert/M220/RouteM213.lean
+'QS.PressureQuartic.M213Replay.c43_identified' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 390.34 s, user 353.62 s, system 21.92 s, largest process RSS 29343740 KiB
+Target checks X262 7d028565e76e58167e1f817fc90fe2a994ab2f05 passed.
+rc=0 end 2026-12-16T15:04:10-05:00

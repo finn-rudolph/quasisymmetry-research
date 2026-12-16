@@ -1,0 +1,78 @@
+cluster_out.py copy of job 33300485 (request X229/pull), 12-16 16:05 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33300485|X229-pull|mit_preemptable|OUT_OF_MEMORY|0:125|01:25:44|02:00:00|2026-12-16T14:38:06|2026-12-16T16:03:50|0|node1802|2|192G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X229/pull/slurm-%j.out
+33300485.batch|batch||OUT_OF_MEMORY|0:125|01:25:44||2026-12-16T14:38:06|2026-12-16T16:03:50||node1802|2||201327260K||
+33300485.extern|extern||COMPLETED|0:0|01:25:44||2026-12-16T14:38:06|2026-12-16T16:03:50||node1802|2||||
+
+== Slurm log slurm-33300485.out (5855 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X229/pull/slurm-33300485.out
+host node1802 job 33300485 restart 0 start 2026-12-16T14:38:08-05:00 checkout 526123d0c: swarm/ORCH/cluster/pressure_merged.sh X229 237de8c5b4f28c77382ada0bdf90c4bf62bd418e targets
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node1802: 1 CPUs are second threads of a core already in the allocation: workers beyond 1 share cores (sbatch --hint=nomultithread asks for whole cores)
+X229/pull 237de8c5b4f28c77382ada0bdf90c4bf62bd418e, attempt run-33300485-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 2 threads, address limit (KiB) unlimited
+Building QS.Proofs.PlaceMixtureJCheck
+  [apply] simp only [Tilt.coe_const, map_mul, map_add, map_div₀, map_sub, map_inv₀, map_pow, map_ofNat, Tilt.conj_const,
+    hk, hx, hn, conjugate hj, map_neg, sub_neg_eq_add] at h₁ ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/PlaceMixtureParity.lean:57:70: This simp argument is unused:
+  sub_neg_eq_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Tilt.coe_const, map_mul, map_add, map_div₀, map_sub, map_inv₀, map_pow, map_ofNat, Tilt.conj_const,
+    hk, hx, hn, conjugate hj, map_neg, neg_mul] at h₁ ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [7722/7741] Built QS.Proofs.PlaceMixtureSinusoid (17s)
+warning: QS/Proofs/PlaceMixtureSinusoid.lean:66:4: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureSinusoid.lean:71:2: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureSinusoid.lean:66:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QS/Proofs/PlaceMixtureSinusoid.lean:71:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QS/Proofs/PlaceMixtureSinusoid.lean:81:2: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureSinusoid.lean:81:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [7724/7741] Built QS.Proofs.PlaceMixtureSpinM (22s)
+✔ [7726/7741] Built QS.Proofs.PlaceMixtureSpinEnd (6.8s)
+⚠ [7728/7741] Built QS.Proofs.PlaceMixturePull (10s)
+warning: QS/Proofs/PlaceMixturePull.lean:130:2: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixturePull.lean:130:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [7730/7741] Built QS.Proofs.PlaceMixtureSamples (6.0s)
+✔ [7732/7741] Built QS.Proofs.PlaceMixtureSubstitute (6.1s)
+⚠ [7734/7741] Built QS.Proofs.PlaceMixtureSubstFit (9.0s)
+warning: QS/Proofs/PlaceMixtureSubstFit.lean:122:54: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [D₀, val_subF, val, u, data, base, ← hD, mul_comm a, hp.na]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [7736/7741] Built QS.Proofs.PlaceMixtureCoeff (6.3s)
+✔ [7738/7741] Built QS.Proofs.PlaceMixtureSum (5.9s)
+✖ [7740/7741] Building QS.Proofs.PlaceMixtureJCheck (1526s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X229/pull/run-33300485-0/project/lean-pressure/QS/Proofs/PlaceMixtureJCheck.lean -o ~/orcd/scratch/orch/out/X229/pull/run-33300485-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/PlaceMixtureJCheck.olean -i ~/orcd/scratch/orch/out/X229/pull/run-33300485-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/PlaceMixtureJCheck.ilean -c ~/orcd/scratch/orch/out/X229/pull/run-33300485-0/project/lean-pressure/.lake/build/ir/QS/Proofs/PlaceMixtureJCheck.c --setup ~/orcd/scratch/orch/out/X229/pull/run-33300485-0/project/lean-pressure/.lake/build/ir/QS/Proofs/PlaceMixtureJCheck.setup.json --json
+error: Lean exited with code 137
+Some required targets logged failures:
+- QS.Proofs.PlaceMixtureJCheck
+error: build failed
+Command exited with non-zero status 1
+wall 5094.35 s, user 3336.51 s, system 509.74 s, largest process RSS 202185216 KiB
+rc=1 end 2026-12-16T16:03:50-05:00
+[2026-12-16T16:03:50.533] error: Detected 1 oom_kill event in StepId=33300485.batch. Some of the step tasks have been OOM Killed.

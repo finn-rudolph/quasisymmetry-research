@@ -1,0 +1,40 @@
+cluster_out.py copy of job 33296520 (request X254/full), 12-16 16:05 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33296520|X254-full|mit_preemptable|FAILED|1:0|01:36:30|04:00:00|2026-12-16T14:27:37|2026-12-16T16:04:07|1|node2114|2|320G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X254/full/slurm-%j.out
+33296520.batch|batch||FAILED|1:0|01:36:30||2026-12-16T14:27:37|2026-12-16T16:04:07||node2114|2||248203260K||
+33296520.extern|extern||COMPLETED|0:0|01:36:30||2026-12-16T14:27:37|2026-12-16T16:04:07||node2114|2||||
+
+== Slurm log slurm-33296520.out (2178 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X254/full/slurm-33296520.out
+host node2114 job 33296520 restart 1 start 2026-12-16T14:27:45-05:00 checkout 7da808609: swarm/ORCH/cluster/pressure_merged.sh X254 96d32c27b3d1776a56482e301a9eebba63a450c3 targets full
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X254/full 96d32c27b3d1776a56482e301a9eebba63a450c3, attempt run-33296520-1
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 2 threads, address limit (KiB) unlimited
+BEGIN full
+full QS/Data/QuarticRigidityFullJetQ5.lean fe1f1240aa39314590d47bca14758f9195053398295ef78e2e48447d5e14a277 scratch/X254_full.lean 381978 5d646e54b74368167e5b515aa9d8f3dbc57c12e84cadbde31787e554364c26c1
+✔ [5724/5773] Built QS.Lib.QuarticRigidityProject (12s)
+✔ [5738/5781] Built QS.Proofs.QuarticRigidityPhases (23s)
+✔ [5742/5781] Built QS.Lib.QuarticRigidityCheck (8.0s)
+✔ [5746/5781] Built QS.Proofs.QuarticRigidityConstancy (10s)
+✔ [5750/5781] Built QS.Proofs.QuarticRigidityCoefficients (7.5s)
+✔ [5752/5781] Built QS.Lib.QuarticRigidityParts (7.4s)
+✔ [5755/5781] Built QS.Lib.QuarticRigidityTerminal (7.1s)
+✔ [5758/5781] Built QS.Proofs.QuarticRigidityLower (7.5s)
+✔ [5760/5781] Built QS.Lib.QuarticRigidityTables (7.5s)
+✔ [5762/5781] Built QS.Lib.QuarticRigidityPlain (7.1s)
+✔ [5764/5781] Built QS.Proofs.QuarticRigidityTransport (30s)
+✔ [5766/5781] Built QS.Lib.QuarticRigiditySplit (73s)
+✔ [5768/5781] Built QS.Proofs.QuarticRigidityTop (63s)
+✔ [5770/5781] Built QS.Lib.QuarticRigidityJacobian (19s)
+✔ [5772/5781] Built QS.Proofs.QuarticRigidityTests (35s)
+✔ [5774/5781] Built QS.Proofs.QuarticRigidityRaw (22s)
+✔ [5776/5781] Built QS.Proofs.QuarticRigidityChart (8.1s)
+✔ [5778/5781] Built QS.Proofs.QuarticRigidityInputs (50s)
+✔ [5780/5781] Built QS.Proofs.QuarticRigidityFifth (49s)
+Build completed successfully (5781 jobs).
+wall 354.65 s, user 32.99 s, system 17.78 s, largest process RSS 1410140 KiB
+'_private.scratch.X254_full.0.QS.Quartic.Trial.check_full' depends on axioms: [propext]
+wall 5351.78 s, user 2037.70 s, system 2940.76 s, largest process RSS 247576564 KiB
+rc=1 end 2026-12-16T16:04:06-05:00

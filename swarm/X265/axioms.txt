@@ -1,0 +1,34 @@
+a762d6365d9be5655094f35101dcbae9e04b4865
+module
+
+import QS.Proofs.AlgFastBranchFinish
+import QS.Proofs.AlgSignedLiftSection
+
+open QS.ParticularAlg.Fast.Branch.Signed
+
+#print axioms NRow.bands
+#print axioms NRow.source
+#print axioms NRow.formula_eq
+#print axioms NRow.polynomial_val
+#print axioms NRow.lifted
+#print axioms signed_lift
+#print axioms Path.nSeries_eq
+#print axioms Path.n_equation
+#print axioms Path.n_before_star
+#print axioms path
+#print axioms select
+
+#print axioms QS.ParticularAlg.Fast.Branch.construct
+
+'QS.ParticularAlg.Fast.Branch.Signed.NRow.bands' depends on axioms: [propext]
+'QS.ParticularAlg.Fast.Branch.Signed.NRow.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.NRow.formula_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.NRow.polynomial_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.NRow.lifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.signed_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.nSeries_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.n_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.n_before_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.select' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.construct' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
