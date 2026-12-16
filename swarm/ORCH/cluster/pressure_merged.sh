@@ -19,6 +19,12 @@ case ${3:-audit} in
              X214:1b83231) job=X214/pulse ;;
              X224:4e7bd58) job=X224/model ;;
              X224:6ea831e) job=X224/first ;;
+             X241:bff4d6b)
+               job=X241/local
+               cache_job=33144357
+               cache_root=$repo/../out/X241/even
+               cache=$cache_root/run-$cache_job-1/project/lean-pressure
+               grep -Fq "Target checks X241 951d220" "$cache_root/slurm-$cache_job.out" ;;
              X241:98c73e7) job=X241/third ;;
              X241:dd89b11)
                job=X241/third2
@@ -34,6 +40,13 @@ case ${3:-audit} in
            esac ;;
   *) exit 2 ;;
 esac
+if [[ ${4:-} == retry-quartic ]]; then
+  [[ $1 == X219 && ${2:0:7} == 7013569 ]]
+  cache_job=33138849
+  cache_root=$repo/../out/$job
+  cache=$cache_root/run-$cache_job-1/project/lean-pressure
+  grep -Fq "$job $2, attempt run-$cache_job-1" "$cache_root/slurm-$cache_job.out"
+fi
 # Retry after the scratch file quota interrupted three builds. Reuse
 # completed dependencies in a private copy and let Lake check freshness.
 if [[ ${4:-} == retry-quota ]]; then
