@@ -1,0 +1,79 @@
+cluster_out.py copy of job 33331043 (request X273/direct), 12-16 18:58 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33331043|X273-direct|mit_preemptable|FAILED|1:0|00:39:07|02:00:00|2026-12-16T18:12:00|2026-12-16T18:51:07|0|node1297|2|256G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X273/direct/slurm-%j.out
+33331043.batch|batch||FAILED|1:0|00:39:07||2026-12-16T18:12:00|2026-12-16T18:51:07||node1297|2||47936568K||
+33331043.extern|extern||COMPLETED|0:0|00:39:07||2026-12-16T18:12:00|2026-12-16T18:51:07||node1297|2||||
+
+== Slurm log slurm-33331043.out (5313 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X273/direct/slurm-33331043.out
+host node1297 job 33331043 restart 0 start 2026-12-16T18:12:03-05:00 checkout f99eb4436: swarm/ORCH/cluster/pressure_merged.sh X273 1ab9c7a5230e8825dae8192da2507d3b0fe0b733 targets direct
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X273/direct 1ab9c7a5230e8825dae8192da2507d3b0fe0b733, attempt run-33331043-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 2 threads, address limit (KiB) unlimited
+Building QS.Lib.ClockProfileApplication
+Build completed successfully (7533 jobs).
+wall 1431.16 s, user 489.04 s, system 58.22 s, largest process RSS 4475360 KiB
+Building QS.Proofs.ClockProfileDirect
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7295/7377] Replayed QS.Lib.PressureQuarticKeySound
+warning: QS/Lib/PressureQuarticKeySound.lean:80:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:103:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:115:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:126:86: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:227:42: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:296:46: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7532/7535] Replayed QS.Lib.ClockProfileApplication
+warning: QS/Lib/ClockProfileApplication.lean:28:2: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✖ [7534/7535] Building QS.Proofs.ClockProfileDirect (813s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X273/direct/run-33331043-0/project/lean-pressure/QS/Proofs/ClockProfileDirect.lean -o ~/orcd/scratch/orch/out/X273/direct/run-33331043-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/ClockProfileDirect.olean -i ~/orcd/scratch/orch/out/X273/direct/run-33331043-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/ClockProfileDirect.ilean -c ~/orcd/scratch/orch/out/X273/direct/run-33331043-0/project/lean-pressure/.lake/build/ir/QS/Proofs/ClockProfileDirect.c --setup ~/orcd/scratch/orch/out/X273/direct/run-33331043-0/project/lean-pressure/.lake/build/ir/QS/Proofs/ClockProfileDirect.setup.json --json
+error: QS/Proofs/ClockProfileDirect.lean:26:52: Tactic `decide` failed to reduce
+  @decide (fast.verify = true) (instDecidableEqBool fast.verify true)
+to `true` or `false`.
+
+Reduction got stuck at
+  match (fast.shear.plug fast.R fast.Q3).sub (fast.rest.add ((P.con fast.pivotR).mul fast.R)) with
+  | [] => isTrue ⋯
+  | head :: tail => isFalse ⋯
+error: QS/Proofs/ClockProfileDirect.lean:30:56: Tactic `decide` failed to reduce
+  @decide (linear.verify = true) (instDecidableEqBool linear.verify true)
+to `true` or `false`.
+
+Reduction got stuck at
+  match (linear.shear.plug linear.R linear.Q3).sub (linear.rest.add ((P.con linear.pivotR).mul linear.R)) with
+  | [] => isTrue ⋯
+  | head :: tail => isFalse ⋯
+Some required targets logged failures:
+- QS.Proofs.ClockProfileDirect
+error: build failed
+Command exited with non-zero status 1
+wall 858.22 s, user 750.69 s, system 36.38 s, largest process RSS 38999852 KiB
+rc=1 end 2026-12-16T18:51:07-05:00
