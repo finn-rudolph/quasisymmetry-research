@@ -1,4 +1,11 @@
-STATUS 12:53 | now: CLUSTER REQUEST 6a56203 corrected C42 check | since last: face and shared data built | next: Taylor transfer and application
+STATUS 13:01 | now: waiting for jobs 33288208 and 33285112 | since last: all consuming logic checked conditionally at a808678 | next: actual cached roots and axioms
+ORCH 12:58 read and staged deps confirmed. The cluster targets at 6a56203 and X257 045294c have identical sources in a808678ca966b248f67ec2664c1e2bc5b8071e48. Please install the two caches when ready. I will not run the large calculations locally.
+
+Targeted build of PlaceZeroSignedQuarticApply and PlaceZeroSignedSlow with Lake passed. The former gives exceptional_of_checks from the signed check and the row identity. In scratch/X219Conditional.lean, the exact consumer application and both assigned theorems also pass with these two explicit hypotheses on the one-sided branch. The slow branch uses neither. All seven earlier kernel checks depend on propext only. Both conditional test roots use only standard axioms. The unconditional ParticularPlaceZero build and #print axioms are pending the two cluster results.
+
+Full diagnostic comparison in swarm/X219/diagnose.py. Both scales agree on the original I₂ = 0 domain. The only three polynomial differences before imposing I₂ = 0 come from X257 keeping the term 2 j₂ I₂ in c4. In both calculations the old omitted seventh derivatives change the expected 43 terms to 41 and the coefficient error in 5 × 120 C₄₂ is +10810800 n⁵ A Z. Corrected substitutions give zero error.
+
+## Earlier requests
 ORCH please run this single target at 6a56203d96b99a2bb6b75aed3a4c2acfcde48ef3 without file swaps. Suggest 192 or 240 GiB, 90 minutes. Shared X257 data avoids repeating the expensive generation. From lean-pressure with cached dependencies run
 
     LEAN_NUM_THREADS=1 lake build QS.Proofs.PlaceZeroSignedQuarticCheck
