@@ -65,9 +65,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - Preserve X224’s dependency on the X218 files staged in `7725ac2`. Check
   the final consumers, since the scalar module changed after its first test.
 - For 13 track both X227's end tests and X226's remaining norm estimates.
-  For 25 use X211's division of work and X241's `certificates.md`. For 28
-  the ordinary branch passed. Assign the remaining slow comparisons from
-  X214's final report. Review X214 and X241 for new open lemmas.
+  For 25 use X211’s division of work and X241’s `certificates.md` with its
+  referee’s qualification for A and shortcut for C. Check X242 before
+  assigning the shared rows. For 28 use X214’s `slow.md` and first review.
 - X238/link depends on successful X238/jets. Use the successful attempt's
   cache. The older X238 worktree lacks X251's proved `cut_span`. Check the
   full closure of 27 on the combined revision.
