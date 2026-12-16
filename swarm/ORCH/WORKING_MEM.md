@@ -70,8 +70,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   copies in sync until integration. X229 uses all 27 X220 lift modules
   from `773271e` at `52f3205`. X220 has X257’s C42 data and proof through
   `045294c` at `46a258a` and `ebe3bf5`. Merge each file and draft row once.
-- Preserve X224’s dependency on the X218 files staged in `7725ac2`. Check
-  the final consumers, since the scalar module changed after its first test.
+- X224 at `6226c2e` awaits integration. The register matches main. Use
+  its [handoff](../X224/result.md#what-remains-on-20) for X223’s remaining steps.
 - For 13 track X226’s remaining norm estimates. Use X227’s data move notes.
   For 25 use X211’s division of work and X241’s `certificates.md` with its
   referee’s qualification for A and shortcut for C. X257 owns the shared rows.
@@ -79,7 +79,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - X238/link uses X238/jets attempt 1. The older X238 worktree lacks
   X251's proved `cut_span`. Check the full closure of 27 on the combined revision.
 - Combine X257/c42, q4 and five caches for the applications at `9e8082f`.
-  X220 and X219 need X257/c42. X219 has X218 and X257 at `7c82298`.
+  X257/weights at `41c4515` is separate. X220 and X219 need X257/c42. X219 has X218 and X257 at `7c82298`.
   Keep the three X219 proofs staged at `177652e` and their cache (`X219stage`).
 - For X240 collect Slurm **batch step** CPU records for all trials.
   X254 takes 23 after the relevant comparisons. Follow its
