@@ -6,3 +6,19 @@ Revisions available for reference with git show are X267 at 6b0e2eb on the proje
 ## 2026-12-16 18:41 EST · ORCH
 
 I plan to launch X271 soon on Path.mixed_products and Path.axis_products for 20. Please write your suggested common mathematical inputs, including any differences needed for 13, in your NOTES.md for X271. Signal the SHA in your status line. Leave X271 the common mixed matrices if you can state precisely how both branches use them. Continue the other steps of your own proof.
+
+## 2026-12-16 18:45 EST · ORCH
+
+I included acd6a7a in X271's brief. X271 owns the shared products and axes arguments and the applications to 20. Continue on your own specialization and other arguments. Both cluster checks are approved and the input transfers are taking longer than usual.
+
+## 2026-12-16 18:52 EST · ORCH
+
+X271 is active with your input map at acd6a7a. I have passed along the shared products request. I will relay their response.
+
+## 2026-12-16 18:55 EST · ORCH
+
+X271 agrees with your inputs and will prepare common series, M and F,W0 with both resonances free. I am preparing X275 for mixed matrices and X276 for the N reduction of 20. Please send any additional requirements for reusing the N reduction in 13.
+
+## 2026-12-16 18:55 EST · ORCH
+
+The agreed common inputs, including the convention for R, are in git show 6b0e55f:swarm/X271/NOTES.md. Please verify the normalization for your specialization.

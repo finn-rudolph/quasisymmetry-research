@@ -66,10 +66,19 @@ variable [CharZero LField] {z : Jet LField} {u : Signed z} {h : Path z}
 
 theorem d_eq (u : Signed z) :
     algebraMap ℂ u.R (2-(z.c.e:ℂ)) = u.profile := by
-  rw [map_sub,map_ofNat]
   apply Subtype.ext
-  change 2-algebraMap ℂ LField (z.c.e:ℂ) = Tilt.d z
-  rw [Tilt.d,QS.PressurePlace.mapR]
+  change algebraMap ℂ LField (2-(z.c.e:ℂ)) = Tilt.d z
+  rw [map_sub,map_ofNat,Tilt.d,QS.PressurePlace.mapR]
+
+theorem spin_boundary (u : Signed z) (h : Path z) :
+    u.chart.Boundary (24*u.D h u.chart.s + sForm u.chart.x u.chart.t u.chart.a u.chart.b
+      u.chart.s u.chart.y u.profile (u.D h u.chart.a)) := by
+  apply u.boundary
+  have e := spin_image u.R.val u.chart.x u.chart.t u.chart.a u.chart.b u.chart.s
+    u.chart.y u.profile (u.D h u.chart.a) (u.D h u.chart.s)
+  simp only [Subalgebra.val_apply] at e
+  rw [e]
+  exact u.s_small h
 
 theorem section_rows :
     p.Section (z.c.e:ℂ) (z.c.higher 2 2:ℂ) (z.c.higher 4 0:ℂ) := by
@@ -80,12 +89,7 @@ theorem section_rows :
     rw [← u.q_eq h] at e
     exact e
   rw [u.d_eq]
-  apply u.boundary
-  have e := spin_image u.R.val u.chart.x u.chart.t u.chart.a u.chart.b u.chart.s
-    u.chart.y u.profile (u.D h u.chart.a) (u.D h u.chart.s)
-  simp only [Subalgebra.val_apply] at e
-  rw [e]
-  exact u.s_small h
+  exact u.spin_boundary h
 
 theorem no_pole (hπ : M.pi z = 0) :
     p.φ (u.chart.polynomial (u.D h) (z.c.e:ℂ) (z.c.higher 2 2:ℂ) (z.c.higher 4 0:ℂ)) = 0 := by

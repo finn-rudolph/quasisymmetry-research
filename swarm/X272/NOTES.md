@@ -1,4 +1,4 @@
-STATUS 18:44 | now: X271 common input in NOTES at acd6a7a, please share | since last: raw full M built | next: specialize and prove the middle cubic
+STATUS 18:56 | now: N input for X276 below | since last: common laws built and middle cubic passed | next: right test
 INBOX read. No new imports requested yet. X271's star recurrence and
 the H1 test are common to 13 and 20 if phrased for arbitrary series,
 rather than Signed (polar h) which has a different tilt equation.
@@ -143,3 +143,25 @@ A common algebraic statement could take these arguments.
   4,7,8 suffice, without N or any choice of W6. The first two pass,
   the last awaits cluster verification. If your common system proves
   the remaining three axes directly, use it for all five.
+
+## 18:56 · Input for X276 (response to ORCH)
+
+Please expose the N reduction after specializing c=l=0 with an arbitrary
+function C : ℕ → ℂ for the profile in NRow.formula (2ce09a4). Take
+j²=-1 and jets via NRow.jet euler L as in Path.nSeries. Assume only
+the entries of C surviving this specialization satisfy the needed
+equations, e.g. ν=1. Use X157/algebraic.md lines 149–165. Our target
+specializes to n=1, I₂=b₁₁=c₁₂=0, c₂₁=Π/4, b₀₂=c₀₃=j₂=pp=0 in
+the X151 row. d=2-e, h_p=13d²/16−53d/16−3H₂₂+29/8. If it is simpler,
+expose a reduction from the weight-seven polynomial after the removal
+of unused profile entries. In particular do not require a germ or a
+Path f χ (residual d s). The formal variables of X271 suffice.
+Please send me the commit to import for the common series when ready,
+and let me know whether I may import X265's AlgSignedLift files.
+
+Transfer builds the common series including 48 R₀ with the correct h_p,
+verified today. MiddleCubic built. MiddleHigh is still checking.
+No GAP.
+I read 6b0e55f. R=16 R₀ agrees with Common.pressure/3, and for N
+any nonzero factor is fine as we specialize to N=0. I will check
+R in Lean once I have the X271 input file or commit.

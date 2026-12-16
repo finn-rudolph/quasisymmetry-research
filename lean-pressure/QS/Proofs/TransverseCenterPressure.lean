@@ -4,6 +4,8 @@ public import QS.Proofs.TransverseCenterPlane
 public import QS.Proofs.TransverseCenterCubic
 public import QS.Proofs.TransverseCenterExtra
 public import QS.Proofs.TransverseCenterAlternatives
+public import QS.Proofs.TransverseCenterMiddleHigh
+public import QS.Proofs.TransverseCenterTransfer
 
 /-! The normalized section in the V chart, with the finite
 pressure tests as separate inputs. -/
@@ -30,12 +32,9 @@ theorem from_tests (h : Path z) (hj : J^2 = -1)
 theorem Chart.Trace.multiplier {A : Type} [CommRing A] [Algebra ℂ A]
     {w : Chart A} {D : Derivation ℂ A A} {χ : A →ₐ[ℂ] ℂ}
     {K : Type} [Field K] [Algebra ℂ K] (p : Chart.Trace w D χ K)
-    (hx : p.slots.x ≠ 0) (hy : p.slots.y ≠ 0) (hv : p.slots.v ≠ 0)
+    (mx : p.φ w.x ≠ 0) (my : p.φ w.y ≠ 0) (hv : p.slots.v ≠ 0)
     {d : ℂ} {v : A} (r : w.c*v = algebraMap ℂ A d * w.x^3 * w.y^2 * (1-w.t^2)) :
     d = 0 := by
-  have mx := p.varying (z := w.x) (by decide : 0 < 2) hx 0
-  have my := p.varying (z := w.y) (by decide : 0 < 2) hy 0
-  rw [map_zero,sub_zero] at mx my
   have t := p.varying (z := w.t) (by decide : 0 < 4) hv
   have mt : 1-p.φ w.t^2 ≠ 0 := by
     rw [sub_ne_zero]
@@ -60,7 +59,7 @@ variable {u : Signed z} {h : Path z}
 
 /-- Multiplication of W by c removes the pole. Thus a genuinely mixed
 moving angular branch forces the constant multiplier to vanish. -/
-theorem mixed_zero (hx : p.slots.x ≠ 0) (hy : p.slots.y ≠ 0) (hv : p.slots.v ≠ 0) :
+theorem pole_zero (hx : p.φ u.chart.x ≠ 0) (hy : p.φ u.chart.y ≠ 0) (hv : p.slots.v ≠ 0) :
     M.pi z = 0 := by
   have mem : W z ∈ u.R := by
     simpa only [add_sub_cancel_right] using
@@ -75,6 +74,13 @@ theorem mixed_zero (hx : p.slots.x ≠ 0) (hy : p.slots.y ≠ 0) (hv : p.slots.v
     rw [e,W]
     linear_combination M.pi z*x z^3*y z*u.kscale h
   rw [← e,p.multiplier hx hy hv r,map_zero]
+
+theorem mixed_zero (hx : p.slots.x ≠ 0) (hy : p.slots.y ≠ 0) (hv : p.slots.v ≠ 0) :
+    M.pi z = 0 := by
+  have mx := p.varying (z := u.chart.x) (by decide : 0 < 2) hx 0
+  have my := p.varying (z := u.chart.y) (by decide : 0 < 2) hy 0
+  rw [map_zero,sub_zero] at mx my
+  exact pole_zero p mx my hv
 
 /-- X158's two polynomial systems. -/
 theorem mixed_fixed (g : u.chart.Star χ) (hv : p.slots.v = 0) :
@@ -147,10 +153,19 @@ theorem extra
   have e : p.Isolated := ⟨x,y,a,b,s⟩
   exact e.exclude f (u.auxiliary h) u.cn g (p.varying (z := u.chart.t) (by decide : 0 < 4) hv)
 
-theorem middle_series (g : u.chart.Side χ 2) (x : p.coeff 1 u.chart.x ≠ 0) :
-    let d := algebraMap ℂ K (2-(z.c.e:ℂ))
-    p.coeff 1 u.chart.x^3*(6784*d+5809) = 0 ∧
-    p.coeff 1 u.chart.x^3*(197504*d+239499) = 0 := sorry
+/-- The first angular resonance forces the pole multiplier to vanish.
+The sixth and seventh slots of M then suffice without N. -/
+theorem middle_excluded (g : u.chart.Side χ 2) : False := by
+  have x := p.middle_moving (u.rules h) (u.third h) g
+  have f := section_rows p
+  have mx := p.varying (z := u.chart.x) (by decide : 0 < 1) x 0
+  rw [map_zero,sub_zero] at mx
+  have my : p.φ u.chart.y ≠ 0 := by
+    intro e
+    have a := p.eval e
+    rw [g.y] at a
+    norm_num at a
+  exact f.exclude_middle g x (no_pole p (pole_zero p mx my (f.moving g x)))
 
 theorem right_x (g : u.chart.Side χ 3) : p.coeff 2 u.chart.x = 0 := sorry
 
@@ -167,9 +182,7 @@ theorem pressure (u : Signed z) (h : Path z) : u.chart.Pressure (u.D h) where
   products p g := ⟨mixed_products p g,axis_products p g⟩
   tilt p := tilt p
   extra p := extra p
-  middle p g := by
-    have x := p.middle_moving (u.rules h) (u.third h) g
-    exact ⟨x,algebraMap ℂ _ (2-(z.c.e:ℂ)),middle_series p g x⟩
+  middle p g := (middle_excluded p g).elim
   right p := right_coefficients p
 
 end Signed

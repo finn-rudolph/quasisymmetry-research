@@ -67,7 +67,8 @@ theorem Small.pow {u : Signed z} {v : LField} (h : u.Small v) {j : ℕ} (hj : 0 
   exact h.mul (pow_mem h.mem _)
 
 theorem Small.neg {u : Signed z} {v : LField} (h : u.Small v) : u.Small (-v) := by
-  simpa only [neg_one_mul] using h.scale (neg_mem (one_mem u.R))
+  rw [show -v = (-1:LField)*v by ring]
+  exact h.scale (neg_mem (one_mem u.R))
 
 theorem mark (h : Path z) {v : LField} {n k : ℕ} (e : Mark z n k v) :
     c z^n*v ∈ u.R ∧ (0 < k → u.Small (c z^n*v)) := by
