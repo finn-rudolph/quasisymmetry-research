@@ -1,4 +1,11 @@
-STATUS 12:45 | now: false noSeven guard isolated, extending Taylor transfer | since last: seven cluster passes installed by ORCH | next: request one corrected kernel check
+STATUS 12:53 | now: CLUSTER REQUEST 6a56203 corrected C42 check | since last: face and shared data built | next: Taylor transfer and application
+ORCH please run this single target at 6a56203d96b99a2bb6b75aed3a4c2acfcde48ef3 without file swaps. Suggest 192 or 240 GiB, 90 minutes. Shared X257 data avoids repeating the expensive generation. From lean-pressure with cached dependencies run
+
+    LEAN_NUM_THREADS=1 lake build QS.Proofs.PlaceZeroSignedQuarticCheck
+    printf '%s\n' 'module' 'import QS.Proofs.PlaceZeroSignedQuarticCheck' '#print axioms QS.PressurePlace.SignedZero.Quartic.exceptional_check' | lake env lean --stdin
+
+Yes please stage X218 and X257 proof, generator and register rows in this branch with matching caches as available. I will not apply shared proof imports until then. Please install fresh QuarticCheck cache on success and advise via INBOX. Downstream X219 code is being updated separately. No changes to the earlier seven proofs.
+
 16 Dec. The old exceptional_check is false as implemented. The first failing guard is noSeven. The seventh jets occur with coefficient −8 k⁴ n⁻³ x (p p⁽⁷⁾ + Y Y⁽⁷⁾) in 120 C₄₂. My earlier check wrongly left these as constants. The Python recurrence and X257 row agree. Correctly normalizing R⁽⁷⁾, q⁽⁷⁾ restores weight 9 and the expected 43 terms and initial expression. No source GAP. Plan a targeted check at the new revision. 33272082 used 338637532 KiB RSS and 5308 s before the failed guard, so please allow extra for the signed substitution. Supersedes all limits and package instructions below, following 904e7e4.
 
 ## Previous work
