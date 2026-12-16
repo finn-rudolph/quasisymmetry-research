@@ -1,0 +1,55 @@
+cluster_out.py copy of job 33273070 (request X240/clip), 12-16 11:24 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33273070|X240-clip|mit_preemptable|COMPLETED|0:0|00:14:11|02:00:00|2026-12-16T11:06:41|2026-12-16T11:20:52|0|node1909|8|128G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X240/clip/slurm-%j.out
+33273070.batch|batch||COMPLETED|0:0|00:14:11||2026-12-16T11:06:41|2026-12-16T11:20:52||node1909|8||20207716K||
+33273070.extern|extern||COMPLETED|0:0|00:14:11||2026-12-16T11:06:41|2026-12-16T11:20:52||node1909|8||||
+
+== Slurm log slurm-33273070.out (10079 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X240/clip/slurm-33273070.out
+host node1909 job 33273070 restart 0 start 2026-12-16T11:06:44-05:00 checkout 3be69968a: set -eo pipefail; export X_GUARD_GIB=112; tar -xOf ../in/ORCH-X240-c229a902ca2a60f43a26f296ed059afdd2518e07.tar swarm/X240/cluster/run.sh | bash -s -- clip c229a902ca2a60f43a26f296ed059afdd2518e07
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+Inputs X240 c229a902ca2a60f43a26f296ed059afdd2518e07 driver c229a902ca2a60f43a26f296ed059afdd2518e07 cache 33126660 mode clip output job-33273070.J9x19FDq
+Prebuild -j8 QS.Lib.QuarticRigidityJacobian QS.Lib.QuarticRigidityMinor QS.Lib.QuarticRigidityParts QS.Proofs.QuarticRigidityBoundEuler
+prebuild wall=204.74 user=101.71 sys=18.87 rss=3876956
+✔ [5750/5751] Built QS.Proofs.QuarticRigidityBoundEuler (6.0s)
+Build completed successfully (5751 jobs).
+X240 {"event":"setup","group":"clip","threads":8,"guard":117440512,"cpu":"AMD EPYC 9654 96-Core Processor","allowed":[24,25,27,28,29,30,31,32],"cgroup":"cgroup","maxKiB":-1,"step":"33273070","tool":"Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)","host":"node1909"}
+X240 {"event":"module","case":"Bound-one-8-0","name":"Bench0","rc":0,"status":"ok","wall":161.575,"user":124.612,"sys":16.06,"rss":12096964,"charge":-1,"lifetime":-1,"sha":"f44dcc26c3b7b087d0df071bda040fffffec9fb37020c0f92f7c60c24febcdae","checks":2,"roots":1,"audit":"9c5cf5e5c9fc61b653dc000eb1a6fa6bdaf592068724838b7165fbfd987ac2b5"}
+X240 {"event":"sum","case":"Bound-one-8-0","j":8,"status":"ok","n":1,"total":1,"wall":161.591,"cpu":140.672,"monitor":0.182,"rss":12096964,"charge":-1,"lifetime":-1}
+X240 {"event":"module","case":"Bound-files-8-0","name":"Bench0","rc":0,"status":"ok","wall":9.424,"user":0.715,"sys":0.71,"rss":1420892,"charge":-1,"lifetime":-1,"sha":"f4e43c6218ba49c2aa970e558fdaf2e8ee1fd39d2b77677eea0743ccb9068f0f","checks":0,"roots":0}
+X240 {"event":"module","case":"Bound-files-8-0","name":"Bench1","rc":0,"status":"ok","wall":15.625,"user":9.191,"sys":0.791,"rss":2461228,"charge":-1,"lifetime":-1,"sha":"28edc8b8f63dc23c49eabcd6b3465f50c73258353ac1cef5daaca6d7aea3ad3f","checks":1,"roots":0}
+X240 {"event":"module","case":"Bound-files-8-0","name":"Bench2","rc":0,"status":"ok","wall":15.524,"user":9.207,"sys":0.728,"rss":2603840,"charge":-1,"lifetime":-1,"sha":"4a00568ab231091d453fe844ca676cb45d2df699673bac196ca993da0cc43e6d","checks":1,"roots":0}
+X240 {"event":"module","case":"Bound-files-8-0","name":"Bench3","rc":0,"status":"ok","wall":11.719,"user":4.371,"sys":0.709,"rss":1901860,"charge":-1,"lifetime":-1,"sha":"91683dcc8f2bdae273f1b536401359f49212579bd8d12f7dc57f2d9fad3cd4af","checks":1,"roots":0}
+X240 {"event":"module","case":"Bound-files-8-0","name":"Bench4","rc":0,"status":"ok","wall":12.219,"user":5.007,"sys":0.761,"rss":2017200,"charge":-1,"lifetime":-1,"sha":"f4c48f0fd1ae9902d1ee6c83677ac1528f47f4c2eed600b3055a9dcdb0263b16","checks":1,"roots":0}
+X240 {"event":"module","case":"Bound-files-8-0","name":"Bench5","rc":0,"status":"ok","wall":18.236,"user":12.019,"sys":0.909,"rss":2962432,"charge":-1,"lifetime":-1,"sha":"2b3075c46418882d3739409c7cf6e5704362cc5453b3ce9fed6346b4a20b09f4","checks":1,"roots":0}
+X240 {"event":"module","case":"Bound-files-8-0","name":"Bench6","rc":0,"status":"ok","wall":21.334,"user":15.171,"sys":0.834,"rss":3333408,"charge":-1,"lifetime":-1,"sha":"f5aa54fc5a093b381002ba97c8b70f48f8ee2b24af1c9a66fab0c5eb83120ac2","checks":1,"roots":0}
+X240 {"event":"module","case":"Bound-files-8-0","name":"Bench7","rc":0,"status":"ok","wall":8.413,"user":0.732,"sys":0.687,"rss":1429368,"charge":-1,"lifetime":-1,"sha":"b94640a1ba44265e286ba987f97614f0a71494361af1cd1f97411931b390e79c","checks":0,"roots":0}
+X240 {"event":"module","case":"Bound-files-8-0","name":"Bench8","rc":0,"status":"ok","wall":15.023,"user":9.091,"sys":0.774,"rss":2336220,"charge":-1,"lifetime":-1,"sha":"555ca1016c9488fb0b5aa3cac904f86309eba70b706d7866184f5df83fc0d436","checks":1,"roots":0}
+X240 {"event":"module","case":"Bound-files-8-0","name":"Bench9","rc":0,"status":"ok","wall":14.333,"user":6.257,"sys":0.789,"rss":2427628,"charge":-1,"lifetime":-1,"sha":"075b8e212a84d9d38019c765fdd8595c6e5a8d9242c19dc39e15bbff490b5581","checks":1,"roots":0}
+X240 {"event":"module","case":"Bound-files-8-0","name":"Bench10","rc":0,"status":"ok","wall":17.527,"user":9.51,"sys":0.786,"rss":2880944,"charge":-1,"lifetime":-1,"sha":"91a7ea0e19fac362bdc9c5af8d87ed4d751ca971181c000ef63f8c43c2696f3d","checks":1,"roots":0}
+X240 {"event":"module","case":"Bound-files-8-0","name":"Bench11","rc":0,"status":"ok","wall":17.927,"user":9.696,"sys":0.906,"rss":3011880,"charge":-1,"lifetime":-1,"sha":"e2e07281bba97eca41750828c7af7104910a5e6d92a882b52114206660665f97","checks":1,"roots":0}
+X240 {"event":"module","case":"Bound-files-8-0","name":"Bench12","rc":0,"status":"ok","wall":18.228,"user":10.07,"sys":0.842,"rss":3031832,"charge":-1,"lifetime":-1,"sha":"e55f0a47f8e1f465bbb2ddad7d90ff450721468b7a5b9482ec52747b4fa6fcb8","checks":1,"roots":0}
+X240 {"event":"module","case":"Bound-files-8-0","name":"Bench13","rc":0,"status":"ok","wall":12.734,"user":6.518,"sys":0.754,"rss":1808072,"charge":-1,"lifetime":-1,"sha":"1ca2971d590c16436d97a365f65f4392860da0ff3162ba82551c87f560c4f848","checks":1,"roots":0}
+X240 {"event":"module","case":"Bound-files-8-0","name":"Bench14","rc":0,"status":"ok","wall":10.116,"user":2.249,"sys":0.7,"rss":1777760,"charge":-1,"lifetime":-1,"sha":"f297eaa5f2b3299cee1fabd1d2a5c52bc9a852cb5930572dc63b50cf9f126f21","checks":1,"roots":0}
+X240 {"event":"module","case":"Bound-files-8-0","name":"Bench15","rc":0,"status":"ok","wall":9.815,"user":1.98,"sys":0.641,"rss":1704412,"charge":-1,"lifetime":-1,"sha":"526cb9b8406eafe7c0face677f2d924da0aa5fd37806f227bacf2d4c3761ae19","checks":1,"roots":0}
+X240 {"event":"module","case":"Bound-files-8-0","name":"Bench16","rc":0,"status":"ok","wall":16.827,"user":6.992,"sys":0.743,"rss":2486952,"charge":-1,"lifetime":-1,"sha":"176d8b915049eef328572e2b03a4967ee7afe7d97af5bbdd035dbbe29612209a","checks":1,"roots":0}
+X240 {"event":"module","case":"Bound-files-8-0","name":"Bench17","rc":0,"status":"ok","wall":13.521,"user":5.222,"sys":0.682,"rss":2056908,"charge":-1,"lifetime":-1,"sha":"a12c8fcf03ff94a638f8724d278d3b30c4b87ffa754aad1dcc07715af831f88e","checks":1,"roots":0}
+X240 {"event":"module","case":"Bound-files-8-0","name":"Bench18","rc":0,"status":"ok","wall":14.731,"user":5.401,"sys":0.744,"rss":2321712,"charge":-1,"lifetime":-1,"sha":"13b993f3635f8f22aaaa0cb9fbe192eb6fd6140299d5ad9f3a3ba1f1cacffca6","checks":1,"roots":0}
+X240 {"event":"module","case":"Bound-files-8-0","name":"Bench19","rc":0,"status":"ok","wall":12.62,"user":5.232,"sys":0.706,"rss":2056848,"charge":-1,"lifetime":-1,"sha":"c0e5dfcca5d1924bb086104ba13ed36d2cf4c161b4ed4ff53613dfbe56e812a0","checks":1,"roots":0}
+X240 {"event":"module","case":"Bound-files-8-0","name":"Bench20","rc":0,"status":"ok","wall":13.321,"user":5.363,"sys":0.723,"rss":2227472,"charge":-1,"lifetime":-1,"sha":"308d732fbb6db4a50471ce60fc5dae0f78f644f3345142ef09ec6ecbf71e39d3","checks":1,"roots":0}
+X240 {"event":"module","case":"Bound-files-8-0","name":"Bench21","rc":0,"status":"ok","wall":12.821,"user":6.702,"sys":0.654,"rss":2093636,"charge":-1,"lifetime":-1,"sha":"983ccd01b7bf489782f97c415a595eabee0f6e5c2dc9241b78adad4fdb52cfbc","checks":1,"roots":0}
+X240 {"event":"module","case":"Bound-files-8-0","name":"Bench22","rc":0,"status":"ok","wall":14.022,"user":6.448,"sys":0.589,"rss":2412224,"charge":-1,"lifetime":-1,"sha":"74e490b409d2703cb8499835765a9e6276a68e1357376e89fb95b719f11df17c","checks":1,"roots":0}
+X240 {"event":"module","case":"Bound-files-8-0","name":"Bench23","rc":0,"status":"ok","wall":16.336,"user":8.33,"sys":0.827,"rss":2744088,"charge":-1,"lifetime":-1,"sha":"5a77e66bb316b7320280527e7d63758a91d379745408c2fc49fa6e9c7886057a","checks":1,"roots":0}
+X240 {"event":"module","case":"Bound-files-8-0","name":"Bench24","rc":0,"status":"ok","wall":14.823,"user":6.793,"sys":0.737,"rss":2545120,"charge":-1,"lifetime":-1,"sha":"3d9b7fde2bc0d7179f1294778fe0880ca039844f01b456c8c4a42f43782cae7e","checks":1,"roots":0}
+X240 {"event":"module","case":"Bound-files-8-0","name":"Bench25","rc":0,"status":"ok","wall":8.413,"user":0.664,"sys":0.622,"rss":1434724,"charge":-1,"lifetime":-1,"sha":"96e44021877e9b8efb9adc83def4310d3d7a9ed6d1a42375fee734bb9a0f54b8","checks":0,"roots":0}
+X240 {"event":"module","case":"Bound-files-8-0","name":"Bench26","rc":0,"status":"ok","wall":12.821,"user":6.383,"sys":0.703,"rss":1990748,"charge":-1,"lifetime":-1,"sha":"f0cec7c062ac80ad483e9f81363ed7763d88ca37428645926a9a50989a061e3c","checks":1,"roots":0}
+X240 {"event":"module","case":"Bound-files-8-0","name":"Bench27","rc":0,"status":"ok","wall":12.42,"user":3.622,"sys":0.734,"rss":1922368,"charge":-1,"lifetime":-1,"sha":"f4c04f19b008f11c88b4987c3c81e8c5defb26c3ef7c3d3cb35ca1617c434352","checks":1,"roots":0}
+X240 {"event":"module","case":"Bound-files-8-0","name":"Bench28","rc":0,"status":"ok","wall":12.43,"user":3.995,"sys":0.686,"rss":2001364,"charge":-1,"lifetime":-1,"sha":"1b54f1cb930002d82e73c378087466c38cc3e8f37993f9b3c2e5e6278b82c083","checks":1,"roots":0}
+X240 {"event":"module","case":"Bound-files-8-0","name":"Bench29","rc":0,"status":"ok","wall":11.718,"user":3.819,"sys":0.631,"rss":2033412,"charge":-1,"lifetime":-1,"sha":"774b846b4293b759ef0600d965cd1e4b026e7c73a1ea1859596b1250373e2f57","checks":1,"roots":0}
+X240 {"event":"module","case":"Bound-files-8-0","name":"Bench30","rc":0,"status":"ok","wall":14.223,"user":7.575,"sys":0.793,"rss":2190216,"charge":-1,"lifetime":-1,"sha":"2e89bb6794feea14ac380bd97d57d866664d7458bc99bb59097e7b1b4af13093","checks":1,"roots":1,"audit":"9c5cf5e5c9fc61b653dc000eb1a6fa6bdaf592068724838b7165fbfd987ac2b5"}
+X240 {"event":"sum","case":"Bound-files-8-0","j":8,"status":"ok","n":31,"total":31,"wall":429.364,"cpu":217.22,"monitor":0.491,"rss":3333408,"charge":-1,"lifetime":-1}
+X240 {"event":"finish","incomplete":[]}
+experiment wall=596.06 user=319.68 sys=39.94 rss=12096964
+X240 done clip
+rc=0 end 2026-12-16T11:20:52-05:00

@@ -1,0 +1,99 @@
+X225 targeted verification, 2026-12-16. The job output is already committed by ORCH.
+Stripped output at 372bf0ca93ccfde01749eb054895d3e34782f085
+rounds/R24/cluster_out/ORCH_targetsX225/targetsX225_33144386.txt
+Log SHA-256 d471040004f56a36cc54f613b5e531242d968f466bbe5734a2e203625107a7d5
+Lean source commit 54830432b243ebbfb0060cfe10508890216a7c57
+lean-pressure Git tree 7fa1198328959cf5f6132f0733c4bd7f9a6dbb59
+The tree and the generator manifest agree with the X225 checkout at c58789e.
+
+Scheduler summary, selected columns
+JobID|State|ExitCode|Elapsed|Timelimit|Restarts|AllocCPUS|ReqMem|MaxRSS
+33144386|COMPLETED|0:0|04:03:44|05:00:00|2|2|32G|
+33144386.batch|COMPLETED|0:0|04:03:44|||2||21725644K
+
+Job output, lines 10, 12 through 20, and 10977 through 10981
+host node1387 job 33144386 restart 2 start 2026-12-15T17:19:05-05:00 checkout 6c34fa986: swarm/ORCH/cluster/pressure_merged.sh X225 54830432b243ebbfb0060cfe10508890216a7c57 targets retry-quota
+ORCH/targetsX225 54830432b243ebbfb0060cfe10508890216a7c57, attempt run-33144386-2
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33138882, 2 threads, address limit (KiB) unlimited
+Building QS.Proofs.QuarticRigidityHalfSplitOUTULData0
+Build completed successfully (6101 jobs).
+wall 3644.90 s, user 3266.88 s, system 148.85 s, largest process RSS 7069136 KiB
+Building QS.Proofs.QuarticRigidity
+Build completed successfully (9115 jobs).
+wall 10861.95 s, user 7518.43 s, system 553.67 s, largest process RSS 7615352 KiB
+'QS.Quartic.Ellipse.Half.pu23_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Quartic.Ellipse.Half.pv32_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Quartic.Ellipse.Half.transferRemainder' depends on axioms: [propext]
+Target checks X225 54830432b243ebbfb0060cfe10508890216a7c57 passed.
+rc=0 end 2026-12-15T21:22:45-05:00
+
+Local cached check of inherited inputs on the same pressure tree
+SW_MEM_GB=5 LEAN_NUM_THREADS=1 SW_TIMEOUT=600 swarm/sw lean-pressure X225 lake lean scratch/X225Inherited.lean
+module
+
+import QS.Proofs.PressureRows
+import QS.Proofs.ParticularAlgebraicity
+import QS.Proofs.ParticularPlaces
+import QS.Proofs.ParticularConics
+
+#print axioms QS.PressureRows.proof
+#print axioms QS.ParticularAlgebraicity.proof
+#print axioms QS.ParticularPlaces.proof
+#print axioms QS.ParticularConics.proof
+
+'QS.PressureRows.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlgebraicity.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ParticularPlaces.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ParticularConics.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+cpu 2.45+2.50 elapsed 10.40 maxrss 1514932 exit 0
+
+Replayed admission warnings shared by the cluster and local imports
+Source location and theorem name, independent of reachability from the parent
+QS/Proofs/ParticularAlgRadial.lean:91 signed_limits
+QS/Proofs/ParticularAlgSurface.lean:22 fast_branch
+QS/Proofs/ParticularAlgSurface.lean:43 fast_early
+QS/Proofs/ParticularAlgSurface.lean:48 fast_pair
+QS/Proofs/ParticularPlaceZero.lean:50 zero_slow
+QS/Proofs/ParticularPlaceZero.lean:58 zero_one_sided
+QS/Proofs/ParticularPlaceN.lean:32 n_projection
+QS/Proofs/ParticularPlaceSpin.lean:28 spin_fine
+QS/Proofs/ParticularPlaceFast.lean:26 fast_coeff
+QS/Proofs/ParticularPlaceOptions.lean:26 tilt_both
+QS/Proofs/ParticularPlaceOptions.lean:33 linear_coeff
+QS/Proofs/ParticularPlaceTilts.lean:47 double_test
+QS/Proofs/ParticularPlaceTilts.lean:64 linear_test
+QS/Proofs/ParticularPlacePole.lean:22 spin_lift
+QS/Proofs/ParticularPlacePole.lean:28 spin_test
+QS/Proofs/ParticularPlacePole.lean:45 half_residual
+QS/Proofs/ParticularPlacePole.lean:71 finite_mixture
+
+SHA-256 of the current proof files outside the X225 generation manifest
+6cdd62070716bd5099a34e3b59d000399834f7a4d402e01e341621b44ecd1e0a  swarm/X225/generated.txt
+c9c8c8cefc8115a3998922ce8eb80c6b70e5ce273a9aeeba73a0c1effbcd7b73  lean-pressure/QS/Proofs/QuarticRigidityHalfPU23.lean
+8aaca96faeae6863c076af17c3c77a81bdc1c84f4269b1e2bf411735f55b62b7  lean-pressure/QS/Proofs/QuarticRigidityHalfPV32.lean
+ae11857bfe95cc4f59c7a66e9b8fa1f077f6af348c591142458ee247d001b82f  lean-pressure/QS/Proofs/QuarticRigidityHalfBasisC52.lean
+dfc8f9d0ca4955ece27f7244b702b1d34a5002b26b669fa6506284a10cdc819d  lean-pressure/QS/Proofs/QuarticRigidityHalfSplit.lean
+1b02fc02cf2b30f422c074393be3dbbe9e6d8987eb39f62d119369822f1c6e88  lean-pressure/QS/Proofs/QuarticRigidityHalfSplitFold.lean
+0bbd9b0fff08ead7d489b6385b225b65982a52d2665c072a82614dbadf4fd33f  lean-pressure/QS/Proofs/QuarticRigidityHalfSplitGuards.lean
+2c173644da8c1a8b68e522624b3d457cb7f047060cfb9f4f6b3ffcb8e729fdb8  lean-pressure/QS/Proofs/QuarticRigidityHalfSplitScale.lean
+dc0c7e1acb0aad4b96fe64997cde977d3bb8e00f53eddc20c8539d252b779995  lean-pressure/QS/Proofs/QuarticRigidityHalfSplitTransfer.lean
+
+Fresh scratch replay of the pinned X225 generator
+# pu23 scale 2599934890711449600000000 raw 32755 target 5679
+# pv32 scale 2599934890711449600000000 raw 32903 target 5613
+All 69 generated split files match 54830432b243ebbfb0060cfe10508890216a7c57
+elapsed 10.89 cpu 10.13+0.45 maxrss 214948 exit 0
+
+Arithmetic replays on the final files, followed by the cuts in the ordered transfer
+transferRemainder PASS. Raw, quotient, jet terms 3125 3335 3357
+Before reciprocal reduction, terms, groups by slots ≥ 7, largest group 9144 346 460
+pu23_check PASS. Computed terms, target terms, target denominator 32755 5679 2764800
+pv32_check PASS. Computed terms, target terms, target denominator 32903 5613 2764800
+Largest byte in the bitwise OR of all table codes 31
+Conic terms 3125 quotient 3335 jet 3357 residual zero
+pu23 raw terms 32755 target terms 5679 residual zero
+pv32 raw terms 32903 target terms 5613 residual zero
+Both comparisons passed
+12618 merged terms, 321 individually empty blocks
+Grouped lengths [1533, 1885, 2318, 4338, 2544]

@@ -1,0 +1,77 @@
+cluster_out.py copy of job 33138838 (request X241/third), 12-15 14:40 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33138838|X241-third|mit_preemptable|FAILED|1:0|00:12:59|01:00:00|2026-12-15T14:25:15|2026-12-15T14:38:14|0|node2436|2|32G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X241/third/slurm-%j.out
+33138838.batch|batch||FAILED|1:0|00:12:59||2026-12-15T14:25:15|2026-12-15T14:38:14||node2436|2||10667636K||
+33138838.extern|extern||COMPLETED|0:0|00:12:59||2026-12-15T14:25:15|2026-12-15T14:38:14||node2436|2||||
+
+== Slurm log slurm-33138838.out (5869 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X241/third/slurm-33138838.out
+host node2436 job 33138838 restart 0 start 2026-12-15T14:25:18-05:00 checkout 7ee31c7bc: swarm/ORCH/cluster/pressure_merged.sh X241 98c73e7a56db906f9160d2b45db1374875f57b23 targets
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node2436: 2 CPUs are second threads of a core already in the allocation: workers beyond 2 share cores (sbatch --hint=nomultithread asks for whole cores)
+X241/third 98c73e7a56db906f9160d2b45db1374875f57b23, attempt run-33138838-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 2 threads, address limit (KiB) unlimited
+Building QS.Lib.ClockEndBalanceStationaryLarge
+✔ [7338/7403] Built QS.Lib.ActiveClockFieldBounds (13s)
+✔ [7341/7403] Built QS.Lib.ParticularConicBounds (14s)
+✔ [7343/7403] Built QS.Lib.ClockCurveExclusionExpansion (10s)
+✔ [7345/7405] Built QS.Lib.ClockCurveExclusionReal (13s)
+✔ [7347/7411] Built QS.Lib.ClockCurveExclusionUnitBounds (19s)
+✔ [7349/7411] Built QS.Lib.ParticularConicRates (19s)
+✔ [7350/7423] Built QS.Lib.ClockCurveExclusionZero (18s)
+✔ [7353/7423] Built QS.Lib.ActiveClockFieldInfinity (16s)
+✔ [7354/7423] Built QS.Lib.ClockCurveExclusionConic (14s)
+✔ [7355/7423] Built QS.Lib.ClockCurveExclusionExact (17s)
+✔ [7359/7427] Built QS.Lib.ClockCurveExclusionLiftCheck (38s)
+✔ [7362/7435] Built QS.Lib.ClockCurveExclusionLeadingCode (20s)
+✔ [7363/7435] Built QS.Lib.ClockCurveExclusionSinusoid (15s)
+✔ [7364/7435] Built QS.Lib.ClockCurveExclusionShiftPack (20s)
+✔ [7365/7435] Built QS.Lib.ClockCurveExclusionEuler (19s)
+✔ [7370/7435] Built QS.Lib.ClockCurveExclusionJet (16s)
+✔ [7372/7435] Built QS.Lib.ClockCurveExclusionCases (15s)
+✔ [7374/7435] Built QS.Lib.ClockCurveExclusionShiftEval (17s)
+✔ [7375/7435] Built QS.Lib.ClockCurveExclusionWindow (15s)
+✔ [7377/7435] Built QS.Lib.ClockCurveExclusionHarmonic (15s)
+✔ [7380/7435] Built QS.Lib.ClockCurveExclusionSpin (14s)
+✔ [7381/7435] Built QS.Lib.ClockCurveExclusionJetCode (13s)
+✔ [7384/7435] Built QS.Lib.ClockCurveExclusionPrincipal (13s)
+✔ [7385/7435] Built QS.Lib.ClockCurveExclusionSpinEnd (10s)
+✔ [7388/7435] Built QS.Lib.ClockCurveExclusionJetMono (12s)
+✔ [7390/7435] Built QS.Lib.ClockCurveExclusionWave (14s)
+✔ [7392/7435] Built QS.Lib.ClockCurveExclusionJetRow (12s)
+✔ [7394/7435] Built QS.Lib.ClockCurveExclusionTerms (9.9s)
+✔ [7396/7435] Built QS.Lib.ClockEndBalanceWeight (11s)
+✔ [7398/7435] Built QS.Lib.ClockCurveExclusionAffine (12s)
+✔ [7400/7435] Built QS.Lib.ClockCurveExclusionRefine (8.6s)
+✔ [7402/7435] Built QS.Lib.ClockEndBalanceEnvelope (15s)
+✔ [7404/7435] Built QS.Lib.ClockCurveExclusionTiltPole (10s)
+✔ [7406/7435] Built QS.Lib.ClockCurveExclusionFirstSpeed (9.6s)
+✔ [7408/7435] Built QS.Lib.ClockEndBalanceSteep (16s)
+✔ [7410/7435] Built QS.Lib.ClockCurveExclusionFirstTilt (9.3s)
+✔ [7412/7435] Built QS.Lib.ClockCurveExclusionJetSeeds (11s)
+✔ [7414/7435] Built QS.Lib.ClockCurveExclusionJetIter (7.8s)
+✔ [7416/7435] Built QS.Lib.ClockCurveExclusionJetModes (10s)
+✔ [7418/7435] Built QS.Lib.ClockCurveExclusionLiftData (10s)
+✔ [7420/7435] Built QS.Lib.ClockCurveExclusionLift (7.8s)
+✔ [7422/7435] Built QS.Lib.ClockCurveExclusionLeadingEnd (9.8s)
+✔ [7424/7435] Built QS.Lib.ClockEndBalancePlug (9.2s)
+✔ [7426/7435] Built QS.Lib.ClockEndBalanceCone (11s)
+✔ [7428/7435] Built QS.Lib.ClockEndBalanceBoundaryCode (19s)
+✔ [7430/7435] Built QS.Lib.ClockEndBalanceRatesCode (11s)
+✔ [7432/7435] Built QS.Lib.ClockEndBalanceStationaryCode (7.5s)
+✖ [7434/7435] Building QS.Lib.ClockEndBalanceStationaryLarge (44s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X241/third/run-33138838-0/project/lean-pressure/QS/Lib/ClockEndBalanceStationaryLarge.lean -o ~/orcd/scratch/orch/out/X241/third/run-33138838-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/ClockEndBalanceStationaryLarge.olean -i ~/orcd/scratch/orch/out/X241/third/run-33138838-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/ClockEndBalanceStationaryLarge.ilean -c ~/orcd/scratch/orch/out/X241/third/run-33138838-0/project/lean-pressure/.lake/build/ir/QS/Lib/ClockEndBalanceStationaryLarge.c --setup ~/orcd/scratch/orch/out/X241/third/run-33138838-0/project/lean-pressure/.lake/build/ir/QS/Lib/ClockEndBalanceStationaryLarge.setup.json --json
+error: QS/Lib/ClockEndBalanceStationaryLarge.lean:14:43: (kernel) application type mismatch
+  id (Eq.refl true)
+argument has type
+  true = true
+but function has type
+  decide (testN = true) = true → decide (testN = true) = true
+Some required targets logged failures:
+- QS.Lib.ClockEndBalanceStationaryLarge
+error: build failed
+Command exited with non-zero status 1
+wall 726.41 s, user 244.08 s, system 37.34 s, largest process RSS 6209532 KiB
+rc=1 end 2026-12-15T14:38:14-05:00

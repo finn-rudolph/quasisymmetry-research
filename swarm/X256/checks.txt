@@ -1,0 +1,67 @@
+a568dbb86ed3f516f1495b79076305aa3f56d2e0
+SW_MEM_GB=5 swarm/sw lean-pressure X256 lake build QS.Proofs.TransversePolarJets QS.Proofs.TransversePolarC QS.Proofs.TransversePolarRadial QS.Proofs.TransversePolarM QS.Proofs.TransverseInvPath QS.Proofs.TransverseInvTests QS.Proofs.TransverseKernelRigidity QS.Tests.RankOneInterfaces QS.Tests.RankSliceInterfaces QS.Tests.OneCircleWitness
+warning: QS/Proofs/TransverseAlgFamilies.lean:43:8: declaration uses `sorry`
+✔ [8538/8563] Built QS.Proofs.TransversePolarJets (6.0s)
+✔ [8540/8563] Built QS.Proofs.TransversePolarRadial (13s)
+✔ [8542/8563] Built QS.Proofs.TransversePolarC (20s)
+✔ [8544/8563] Built QS.Proofs.TransversePolarM (55s)
+⚠ [8546/8563] Built QS.Proofs.TransverseInvPath (4.8s)
+warning: QS/Proofs/TransverseInvPath.lean:83:8: declaration uses `sorry`
+warning: QS/Proofs/TransverseInvPath.lean:101:8: declaration uses `sorry`
+warning: QS/Proofs/TransverseInvPath.lean:118:8: declaration uses `sorry`
+warning: QS/Proofs/TransverseInvPath.lean:125:8: declaration uses `sorry`
+⚠ [8552/8563] Built QS.Proofs.TransverseInvTests (2.5s)
+warning: QS/Proofs/TransverseInvTests.lean:33:8: declaration uses `sorry`
+warning: QS/Proofs/TransverseInvTests.lean:45:8: declaration uses `sorry`
+warning: QS/Proofs/TransverseInvTests.lean:56:8: declaration uses `sorry`
+warning: QS/Proofs/TransverseInvTests.lean:62:8: declaration uses `sorry`
+warning: QS/Proofs/TransverseInvTests.lean:75:8: declaration uses `sorry`
+✔ [8558/8563] Built QS.Proofs.TransverseKernelRigidity (1.6s)
+Build completed successfully (8563 jobs).
+
+Input in lean-pressure/scratch/X256.lean
+module
+
+import QS.Proofs.TransversePolarM
+import QS.Proofs.TransverseInvTests
+import QS.Proofs.TransverseKernelRigidity
+
+open QS.RankTransverse.V
+#print axioms Fast.Projective.components₂
+#print axioms Fast.Projective.components₃
+#print axioms Fast.Projective.Lower.of_row
+#print axioms Fast.Projective.radialIdentity
+#print axioms Fast.Projective.radialError_diff
+#print axioms Fast.Projective.accelerationLow
+#print axioms Fast.Projective.angularLow
+#print axioms Fast.Projective.quarticLow
+#print axioms Path.polar_rows
+#print axioms Path.compact
+#print axioms Path.projective
+#print axioms Path.algebraic
+#print axioms Path.unit_test
+#print axioms Path.zero_test
+#print axioms Path.bounded_test
+#print axioms Path.unbounded_test
+#print axioms Path.common
+#print axioms QS.TransverseKernelRigidity.proof
+
+SW_MEM_GB=5 swarm/sw lean-pressure X256 lake lean scratch/X256.lean
+'QS.RankTransverse.V.Fast.Projective.components₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Projective.components₃' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Projective.Lower.of_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Projective.radialIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Projective.radialError_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Projective.accelerationLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Projective.angularLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Projective.quarticLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.polar_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.projective' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.algebraic' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.unit_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.zero_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.bounded_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.unbounded_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.common' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.TransverseKernelRigidity.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

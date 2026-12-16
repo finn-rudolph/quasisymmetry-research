@@ -1,0 +1,56 @@
+X232 internal verification. Lean sources at faa8853, checkout at 6b2ba6d.
+
+SW_MEM_GB=5 swarm/sw lean-pressure X232 lake build QS.Proofs.BinormalMixedRigidity_witness
+✔ [6031/6051] Built QS.Proofs.BinormalMixedRigidityWitnessScale (7.8s)
+✔ [6033/6139] Built QS.Proofs.BinormalMixedRigidityWitnessPositive (7.9s)
+✔ [6123/6139] Built QS.Proofs.BinormalMixedRigidityWitnessInverse (4.1s)
+✔ [6127/6139] Built QS.Proofs.BinormalMixedRigidityWitnessLevel (2.2s)
+✔ [6131/6143] Built QS.Proofs.BinormalMixedRigidityWitnessWeights (3.2s)
+✔ [6133/6149] Built QS.Proofs.BinormalMixedRigidityWitnessLeaf (2.0s)
+✔ [6140/6273] Built QS.Proofs.BinormalMixedRigidityWitnessGeometry (2.3s)
+✔ [6328/6331] Built QS.Proofs.BinormalMixedRigidityWitnessJets (58s)
+✔ [6330/6331] Built QS.Proofs.BinormalMixedRigidity_witness (2.8s)
+Build completed successfully (6331 jobs).
+
+lean-pressure/scratch/X232.lean
+module
+
+import QS.Proofs.BinormalMixedRigidity_witness
+import QS.Proofs.BinormalMixedRigidityWitnessGeometry
+import QS.Proofs.BinormalMixedRigidityWitnessJets
+
+open QS QS.BinormalMixedRigidityWitness
+#print axioms QS.BinormalMixedRigidityWitness.gs
+#print axioms QS.BinormalMixedRigidityWitness.region_exists
+#print axioms QS.BinormalMixedRigidityWitness.Region.meridian
+#print axioms QS.BinormalMixedRigidityWitness.Leaf.exists_rotChart
+#print axioms QS.BinormalMixedRigidityWitness.filling
+#print axioms QS.BinormalMixedRigidityWitness.gauge
+#print axioms QS.BinormalMixedRigidity_witness.proof
+
+SW_MEM_GB=5 SW_TIMEOUT=3600 swarm/sw lean-pressure X232 lake lean scratch/X232.lean
+'QS.BinormalMixedRigidityWitness.gs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.BinormalMixedRigidityWitness.region_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.BinormalMixedRigidityWitness.Region.meridian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.BinormalMixedRigidityWitness.Leaf.exists_rotChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.BinormalMixedRigidityWitness.filling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.BinormalMixedRigidityWitness.gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.BinormalMixedRigidity_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+
+Selected lines from SW_MEM_GB=5 SW_TIMEOUT=3600 swarm/sw lean-pressure X232 check.sh
+== lean/check.sh in X232/lean-pressure
+== 1. register and hashes
+  174 rows, 136 frozen; 2852 project files
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 75
+== 4. axioms (every declaration outside QS/Tests/)
+  80895 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+== status of the statements (X.proof)
+  QS.BinormalMixedRigidity.proof           frozen   proved
+  QS.BinormalMixedRigidity_witness.proof   frozen   proved
+== result
+  PASS
+Exit 0

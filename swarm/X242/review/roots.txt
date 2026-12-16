@@ -1,0 +1,34 @@
+[sw] no systemd user scope here (a sandbox): running inside run-p1338722-i9755272.scope, whose cap of 5120 MB is the share (SW_MEM_GB does not apply)
+'QS.ClockCurve.Curve.Mixed.Root.det_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Mixed.Root.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Mixed.Root.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Mixed.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Mixed.Transform.check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Mixed.certificate_fast_absent' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Mixed.certificate_linear_absent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'QS.ClockCurve.Curve.Mixed.certificate_fast_present' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Mixed.certificate_linear_present' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'QS.ClockCurve.Curve.Branch.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.FullAt.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.FullAt.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.FullAt.nonresonant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Common.mixed_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.fast_mixed' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.fast_first' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.linear_mixed' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.linear_first' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Full.regular' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurveExclusion.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+QS.ClockCurve.Curve.Common.mixed_test reaches 1 unfinished: #[QS.ClockCurve.Curve.ordinary_partner]
+QS.ClockCurve.Curve.fast_mixed reaches 2 unfinished: #[QS.ClockCurve.Curve.ordinary_partner, QS.ClockCurve.Curve.Mixed.certificate_fast_absent]
+QS.ClockCurve.Curve.linear_mixed reaches 2 unfinished: #[QS.ClockCurve.Curve.ordinary_partner, QS.ClockCurve.Curve.Mixed.certificate_linear_absent]
+QS.ClockCurve.Curve.fast_first reaches 2 unfinished: #[QS.ClockCurve.Curve.ordinary_partner, QS.ClockCurve.Curve.Mixed.certificate_fast_present]
+QS.ClockCurve.Curve.linear_first reaches 2 unfinished: #[QS.ClockCurve.Curve.ordinary_partner, QS.ClockCurve.Curve.Mixed.certificate_linear_present]
+QS.ClockCurve.Curve.Full.regular reaches 10 unfinished: #[QS.ClockCurve.Curve.ordinary_partner, QS.ClockCurve.Curve.Mixed.certificate_fast_absent, QS.ClockCurve.Curve.ordinary_table, QS.ClockCurve.Curve.first_unit, QS.ClockCurve.Curve.first_zero, QS.ClockCurve.Curve.finite_unit, QS.ClockCurve.Curve.finite_zero, QS.ClockCurve.Curve.Mixed.certificate_linear_absent, QS.ClockCurve.Curve.Mixed.certificate_linear_present, QS.ClockCurve.Curve.Mixed.certificate_fast_present]
+QS.ClockCurveExclusion.proof reaches 22 unfinished: #[QS.ClockCurve.Curve.ordinary_table, QS.ClockCurve.Curve.first_unit, QS.ClockCurve.Curve.first_zero, QS.ClockCurve.Curve.finite_unit, QS.ClockCurve.Curve.finite_zero, QS.ClockCurve.Curve.Common.residue, QS.ClockCurve.Curve.Common.rational_A, QS.ClockCurve.Curve.ordinary_partner, QS.ClockCurve.Curve.Mixed.certificate_fast_absent, QS.ClockCurve.Curve.Mixed.certificate_linear_absent, QS.ClockCurve.Curve.Mixed.certificate_linear_present, QS.ClockCurve.Curve.Mixed.certificate_fast_present, QS.ClockCurve.Curve.Common.multiple, QS.ClockCurve.Curve.Expansion.half_rows, QS.ClockCurve.Rational.real_elimination, QS.ClockCurve.Rational.complex_elimination, QS.ClockCurve.Curve.Full.resonant_poly, QS.ClockCurve.Curve.EndPlace.bounded_parameters, QS.ClockCurve.Curve.EndPlace.divergent_rates, QS.ClockCurve.Curve.EndPlace.three_fifths, QS.ClockCurve.Curve.Half.filter, QS.ClockCurve.Curve.Matched.filter]

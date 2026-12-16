@@ -3,9 +3,10 @@ module
 public import QS.Lib.IndependentClockDimensionShellProject
 public import QS.Lib.IndependentClockDimensionLie
 public import QS.Lib.IndependentClockDimensionProjective
+import QS.Lib.ShellDirectionClassify
 
-/-! The outstanding degree bound is stated on the integer jet
-polynomials before projective normalization of each family. -/
+/-! The projective classification uses ten integer Lie equations.
+The finite spanning calculation is isolated in `ShellDirectionCut`. -/
 
 public section
 
@@ -15,15 +16,15 @@ open Slice Pole.Formula
 
 variable {F S : Type*} [Field F] [CommRing S]
 
-/-- X153, directions §Which projective directions occur. Pull back
-the weight-two slot to a square. The homogeneous equations cut by
-2X+u+3v+5a+13b+7q have eventual Hilbert function at most sixteen.
-The three indicated cones exhaust that degree on the double cover.
-The remaining projective points are algebraic over the rationals. -/
+/-- X153, directions §Which projective directions occur, with X250's
+weighted section b = x + v. Its eight remainders in weight 15 suffice
+by division on the three parametrizations and the invariant subspace
+in weight 14. No change of field is required for the conclusion. -/
 theorem ten_jets [CharZero F] (y : ℕ → F) (h₁ : ∃ i ∈ weights, y i = 1)
     (hj : ∀ n : ℕ, n < 10 → value y (Lie.jet n) = 0) :
     (∀ i ∈ coords, IsAlgebraic ℚ (y i)) ∨
-      VerticalCone y ∨ AngularCone y ∨ IsotropicCone y := sorry
+      VerticalCone y ∨ AngularCone y ∨ IsotropicCone y :=
+  Direction.classify Direction.cut_span h₁ hj
 
 theorem quartic_curves (B : Type*) [Field B] [Algebra B F] [CharZero F]
     {δ : Derivation ℤ S S} {m : S} {y : ℕ → S} (h : System δ y m) (f : S →+* F)

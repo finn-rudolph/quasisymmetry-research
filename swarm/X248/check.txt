@@ -1,0 +1,50 @@
+X248 internal verification, Lean sources committed as 575acd0.
+Commands from the worktree root. Selected output, omitting replayed warnings from dependencies.
+
+$ SW_MEM_GB=5 swarm/sw lean-pressure X248 lake build QS.Proofs.BinormalSliceRigidity_witness QS.Tests.RankOneInterfaces QS.Tests.RankSliceInterfaces
+✔ [7810/7811] Built QS.Proofs.BinormalSliceRigidity_witness (1.3s)
+Build completed successfully (7811 jobs).
+Exit 0.
+
+$ sha256sum lean-pressure/QS/Statements/BinormalSliceRigidity_witness.lean
+cd93ea78d70cb3bc2fe234508bae24b393ab11dad040026be59ca1d9086257d9  lean-pressure/QS/Statements/BinormalSliceRigidity_witness.lean
+
+$ mkdir -p lean-pressure/scratch
+$ cat > lean-pressure/scratch/X248.lean <<'EOF'
+module
+import QS.Proofs.BinormalSliceRigidity_witness
+import QS.Proofs.BinormalSliceRigidityWitnessFlow
+import QS.Proofs.BinormalSliceRigidityWitnessFree
+import QS.Proofs.BinormalSliceRigidityWitnessLocal
+import QS.Proofs.BinormalSliceRigidityWitnessJets
+import QS.Proofs.BinormalSliceRigidityWitnessRadial
+
+example : QS.BinormalSliceRigidity_witness := QS.BinormalSliceRigidity_witness.proof
+
+open QS.BinormalSliceRigidityWitness
+
+#print axioms exists_wave
+#print axioms Wave.product
+#print axioms Wave.energy
+#print axioms initial_three_smooth
+#print axioms primitive
+#print axioms solve_three
+#print axioms wave_jets
+#print axioms Wave.laws
+#print axioms local_wave
+#print axioms radial
+#print axioms QS.BinormalSliceRigidity_witness.proof
+EOF
+$ SW_MEM_GB=5 swarm/sw lean-pressure X248 lake lean scratch/X248.lean
+'QS.BinormalSliceRigidityWitness.exists_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.BinormalSliceRigidityWitness.Wave.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.BinormalSliceRigidityWitness.Wave.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.BinormalSliceRigidityWitness.initial_three_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.BinormalSliceRigidityWitness.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.BinormalSliceRigidityWitness.solve_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.BinormalSliceRigidityWitness.wave_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.BinormalSliceRigidityWitness.Wave.laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.BinormalSliceRigidityWitness.local_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.BinormalSliceRigidityWitness.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.BinormalSliceRigidity_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0.

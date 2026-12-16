@@ -1,0 +1,44 @@
+cluster_out.py copy of job 33142747 (request X240/half), 12-15 14:59 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33142747|X240-half|mit_preemptable|FAILED|3:0|00:07:03|04:00:00|2026-12-15T14:50:16|2026-12-15T14:57:19|0|node1927|8|256G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X240/half/slurm-%j.out
+33142747.batch|batch||FAILED|3:0|00:07:03||2026-12-15T14:50:16|2026-12-15T14:57:19||node1927|8||11088972K||
+33142747.extern|extern||COMPLETED|0:0|00:07:03||2026-12-15T14:50:16|2026-12-15T14:57:19||node1927|8||||
+
+== Slurm log slurm-33142747.out (4194 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X240/half/slurm-33142747.out
+host node1927 job 33142747 restart 0 start 2026-12-15T14:50:18-05:00 checkout 14f843043: set -eo pipefail; export X_GUARD_GIB=225; tar -xOf ../in/ORCH-X240-027ce041351320299fd5a5c6b110d4365d4428cb.tar swarm/X240/cluster/run.sh | bash -s -- half 027ce041351320299fd5a5c6b110d4365d4428cb
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+Inputs X225 54830432b243ebbfb0060cfe10508890216a7c57 driver 027ce041351320299fd5a5c6b110d4365d4428cb cache 33126660 mode half output job-33142747.TDQglaBT
+Prebuild -j8 Mathlib.Data.List.Induction Mathlib.Tactic.Ring QS.Lib.CertSum QS.Lib.PressureInputEqv QS.Proofs.QuarticRigidityHalfDirect QS.Proofs.QuarticRigidityLast
+✔ [5876/5999] Built QS.Proofs.QuarticRigidityFifth (8.6s)
+✔ [5878/5999] Built QS.Proofs.QuarticRigidityColumns (8.7s)
+✔ [5880/5999] Built QS.Proofs.QuarticRigidityHalfSecond (11s)
+✔ [5882/5999] Built QS.Proofs.QuarticRigidityRecurrence (6.4s)
+✔ [5884/5999] Built QS.Proofs.QuarticRigidityQuintic (4.8s)
+✔ [5886/5999] Built QS.Proofs.QuarticRigidityDisplacement (5.8s)
+✔ [5888/5999] Built QS.Proofs.QuarticRigidityHalfBefore (16s)
+✔ [5890/5999] Built QS.Proofs.QuarticRigidityLast (6.7s)
+✔ [5892/5999] Built QS.Proofs.QuarticRigidityHalfThird (17s)
+✔ [5894/5999] Built QS.Proofs.QuarticRigidityHalfPu (15s)
+✔ [5896/5999] Built QS.Proofs.QuarticRigidityHalfPv (14s)
+✔ [5898/5999] Built QS.Proofs.QuarticRigidityHalfLongPart0 (13s)
+✔ [5900/5999] Built QS.Proofs.QuarticRigidityHalfLongPart1 (9.8s)
+✔ [5902/5999] Built QS.Proofs.QuarticRigidityHalfLongPart2 (13s)
+✔ [5904/5999] Built QS.Proofs.QuarticRigidityHalfLong (23s)
+✔ [5906/5999] Built QS.Proofs.QuarticRigidityHalfClip (9.3s)
+✔ [5908/5999] Built QS.Proofs.QuarticRigidityHalfJacResPart0 (24s)
+✔ [5910/5999] Built QS.Proofs.QuarticRigidityHalfJacResPart1 (21s)
+✔ [5912/5999] Built QS.Proofs.QuarticRigidityHalfJacRes (21s)
+✔ [5914/5999] Built QS.Proofs.QuarticRigidityHalfJac (8.2s)
+✔ [5916/5999] Built QS.Proofs.QuarticRigidityHalfWfN (21s)
+✔ [5918/5999] Built QS.Proofs.QuarticRigidityHalfWfL (19s)
+✖ [5920/5999] Building QS.Proofs.QuarticRigidityHalfWfT (12s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X240/half/job-33142747.TDQglaBT/lean-pressure/QS/Proofs/QuarticRigidityHalfWfT.lean -o ~/orcd/scratch/orch/out/X240/half/job-33142747.TDQglaBT/lean-pressure/.lake/build/lib/lean/QS/Proofs/QuarticRigidityHalfWfT.olean -i ~/orcd/scratch/orch/out/X240/half/job-33142747.TDQglaBT/lean-pressure/.lake/build/lib/lean/QS/Proofs/QuarticRigidityHalfWfT.ilean -c ~/orcd/scratch/orch/out/X240/half/job-33142747.TDQglaBT/lean-pressure/.lake/build/ir/QS/Proofs/QuarticRigidityHalfWfT.c --setup ~/orcd/scratch/orch/out/X240/half/job-33142747.TDQglaBT/lean-pressure/.lake/build/ir/QS/Proofs/QuarticRigidityHalfWfT.setup.json --json
+info: stderr:
+failed to write '~/orcd/scratch/orch/out/X240/half/job-33142747.TDQglaBT/lean-pressure/.lake/build/lib/lean/QS/Proofs/QuarticRigidityHalfWfT.olean': failed to create file
+error: Lean exited with code 1
+Some required targets logged failures:
+- QS.Proofs.QuarticRigidityHalfWfT
+error: build failed
+rc=3 end 2026-12-15T14:57:19-05:00
