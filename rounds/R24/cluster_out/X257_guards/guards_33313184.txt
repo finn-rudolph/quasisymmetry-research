@@ -1,0 +1,75 @@
+cluster_out.py copy of job 33313184 (request X257/guards), 12-16 16:13 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33313184|X257-guards|mit_preemptable|COMPLETED|0:0|00:04:22|01:00:00|2026-12-16T16:07:04|2026-12-16T16:11:26|0|node2010|2|64G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X257/guards/slurm-%j.out
+33313184.batch|batch||COMPLETED|0:0|00:04:22||2026-12-16T16:07:04|2026-12-16T16:11:26||node2010|2||19764824K||
+33313184.extern|extern||COMPLETED|0:0|00:04:22||2026-12-16T16:07:04|2026-12-16T16:11:26||node2010|2||||
+
+== Slurm log slurm-33313184.out (3958 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X257/guards/slurm-33313184.out
+host node2010 job 33313184 restart 0 start 2026-12-16T16:07:08-05:00 checkout 27814b68f: swarm/ORCH/cluster/pressure_merged.sh X257 e8579f3e65a0a2bf4840183db09c3cf63f3843b3 targets guards
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node2010: 1 of 2 CPUs are on NUMA nodes without memory (3): remote memory for workers there; consider excluding node2010
+X257/guards e8579f3e65a0a2bf4840183db09c3cf63f3843b3, attempt run-33313184-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33302522, 2 threads, address limit (KiB) unlimited
+Building QS.Lib.ClockDiskInputWeightFour QS.Lib.ClockDiskInputWeightFive
+Build completed successfully (5865 jobs).
+wall 173.55 s, user 154.02 s, system 7.65 s, largest process RSS 8631872 KiB
+⚠ [5731/5839] Replayed QS.Lib.PressureInputPilot
+warning: QS/Lib/PressureInputPilot.lean:147:20: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Lib/PressureInputPilot.lean:148:21: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [5849/5866] Replayed QS.Lib.PressureQuarticKeyLemmas
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:121:36: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:123:69: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:128:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:128:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:130:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:130:21: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:135:22: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:135:24: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'QS.PressurePlace.DiskWeight.check42' depends on axioms: [propext]
+'QS.PressurePlace.DiskWeight.check43' depends on axioms: [propext]
+'QS.PressurePlace.DiskWeight.checkQ4' depends on axioms: [propext]
+'QS.PressurePlace.DiskWeight.check52' depends on axioms: [propext]
+'QS.PressurePlace.DiskWeight.check54' depends on axioms: [propext]
+Target checks X257 e8579f3e65a0a2bf4840183db09c3cf63f3843b3 passed.
+rc=0 end 2026-12-16T16:11:26-05:00
