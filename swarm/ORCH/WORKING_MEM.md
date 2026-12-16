@@ -87,7 +87,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - [X269](../X269/result.md#for-the-three-window-proofs) covers the common input for the three remaining windows of 28. X264 proves witness 23 with projections to 22, 26 and 29. X267’s report gives additional suggestions for the moving conic in 13.
 - X229 includes X220 at `5c68d40`, using X220’s more general fitAt with its original specialization. The X229/half job timed out. X229/joint 33315515 has all four applications including that check, using the successful X220/joint cache 33315336.
 - X273/direct 33331043 at `1ab9c7a` tests the two mixed profiles. X274/direct 33334038 at `8fa270f` checks the modular determinants. Both Data rows registered. Share the verified X273 and X274 modules, check the two applications and review their certificate method together.
-- X263 verified full fourth degree and slice checks, 28 axiom checks. All 15 generated files registered at `4ab98c9`.
+- X263 verified full fourth degree and slice checks, 28 axiom checks. All 15 generated files registered at `4ab98c9`. X274’s Data row is at `8fa270f`.
+- X271 has the X272 handoff at `acd6a7a`. X271 owns the common mixed and axis products and their application to 20. X272 owns the specialization to 13. Relay their replies.
+- The two active transfers are X272/eighth at `4644005` (2 cores, 32 GiB, 1 h) and X254/prod at `af7e725` (4 cores, 384 GiB, 12 h). Only submit after SHA verification. Check JOBS for SUB before retrying. The previous unsent X254 pin is obsolete.
 - X257 consolidated the fifth degree rows at `c684289`. Await 33314448.
   The five weight checks at `e8579f3` passed in 33313184. X245 has X257’s
   earlier rows and proofs at `35d6fde`. X266 took only the shared
