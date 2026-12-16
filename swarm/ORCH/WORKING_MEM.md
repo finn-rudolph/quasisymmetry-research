@@ -88,7 +88,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X267’s report gives additional suggestions for the moving conic in 13.
 - X238, X258, X259, X219, X221 and X228 are combined in X228. X238/joint passed with the section and cut together. All eight X228/tilt2 checks (33312989) and eight X220/joint checks (33315336) passed. Their caches are already in X264. X229 includes X220 at `5c68d40`, using X220’s more general fitAt with its original specialization. Await X229/joint 33315515.
 - X273 has X258’s checked extraction. X274 should get the same import closure (`c6b07b5`). Its brief points to the X273 interface. Relay the reply.
-- X263’s full fourth degree check passed at `3aab0e3` in 33321193. Await its comparison and register. X273 reserved QS/Data/ClockProfileLeading.lean. Register when supplied.
+- X263’s full fourth degree check passed at `3aab0e3` in 33321193. Await its comparison and register. X273’s short hints are registered at `f79c18a`. Its `3862996` interface is in X274’s brief.
 - X257 consolidated the fifth degree rows at `c684289`. Await 33314448.
   The five weight checks at `e8579f3` passed in 33313184. X245 has X257’s
   earlier rows and proofs at `35d6fde`. X266 took only the shared

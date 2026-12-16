@@ -14,7 +14,9 @@ Before coding, read X273’s proposed interface via
 `git show 9471d21:swarm/X273/NOTES.md`. This includes the coefficient
 ring, maps, degree conventions and shared column signature. Send your
 precise statement and finite field requirements back via ORCH promptly.
-The updated note permits monic b and gives the scaling. X273 proved
+See also `git show 3862996:swarm/X273/interface.md` for the
+precise inputs and modular tests. The updated note permits monic b
+and gives the scaling. X273 proved
 `moveColumn` at `58c68e2` in `QS.Lib.ClockProfileColumn`.
 Start with reusable Lean proofs that make the degree bound, scaling,
 reduction and coprimality argument precise. Preserve the exceptional
