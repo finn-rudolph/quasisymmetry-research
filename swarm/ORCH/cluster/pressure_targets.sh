@@ -152,6 +152,10 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ClockDiskInputWeightFive)
     roots=(QS.PressurePlace.DiskWeight.{check52,check54}) ;;
+  X221:70e643a)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.PlaceTiltLiftBothLast)
+    roots=(QS.PressurePlace.LiftJet.Line.Both.{third_m,third_n,fourth_m,fifth_m}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
