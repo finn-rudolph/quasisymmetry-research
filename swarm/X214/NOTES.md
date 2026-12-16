@@ -1,4 +1,6 @@
-STATUS 15:21 | now: PAUSED waiting for X214/pulse 33144452, time limit near | since last: targeted build and axiom check passed at b3a0fce with six local admissions | next: check ORCH output, lift both places for five projections
+STATUS 10:55 | now: 28 five slow comparisons handoff | since last: restored verified at 686cd7b, sw ask index read-only, REQ X214/applied manually committed 2375ecb | next: ORCH please check applied root using cache 33144452
+
+Resumed 16 Dec. No mathematical GAP. 33144452 passed Pulse.verified with propext only. Applied verbatim at 686cd7b, no other Lean changes since b3a0fce. Request X214/applied for targeted application and main root audit, cluster/README.md. Main root expected to depend on five slow steps and 27. Keep main JOBS entries at integration. Previous pause instructions below superseded. Deadline 11:23.
 
 ## RESUME HERE
 
