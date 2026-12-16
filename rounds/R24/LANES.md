@@ -1,4 +1,4 @@
-Last updated 2026-12-16 13:06 by the orchestrator
+Last updated 2026-12-16 13:11 by the orchestrator
 
 # Round 24: lanes
 
@@ -216,8 +216,8 @@ this table: the ID in the first column, the State in the last, starting with END
 | X239 | the geometric classification of projective directions | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 13:29, 5 h | ENDED. [Geometry accepted modulo the finite span](../../swarm/X239/REVIEW.md). Astra 15,763,746 tokens. Referee 2,067,801 tokens. |
 | X251 | the weighted section for three projective arguments | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 13:37, 5 h | ENDED. [Direct weighted section accepted](../../swarm/X251/REVIEW.md). Astra 33,263,241 tokens. Referee 2,885,480 tokens. |
 | X252 | publication choices for generated algebra | repository, Astra xhigh, 6-7, 3 GB | 2026-12-15 14:25, 1 h | ENDED. [Review](../../swarm/X252/result.md) and [calculation index](../../lean-pressure/CALCULATIONS.md). Direct Astra follow-up on 2–3. |
-| X224 | the shorter fast point argument in 20 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 14:36, 5 h | PAUSED. 210 min left. [Fast-point argument](../../swarm/X224/fast.md) at 7dd09f0. Check nine roots from [33276119](JOBS.md). |
-| X240 | matched timings for the generated pressure checks | worktree, Astra xhigh, 12-13, 4 GB | 2026-12-15 14:37, 5 h | PAUSED. 241 min left. [98 pairs](../../swarm/X240/result.md) at ef98fab. Await longU, longV, clip and stack. Preserve report as result_2.md. |
+| X224 | the shorter fast point argument in 20 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-15 14:36, 5 h | RUNNING. Resumed 2026-12-16 13:11, 210 min left. [Nine axiom reports received](JOBS.md). Finish the handoff on 7dd09f0. |
+| X240 | matched timings for the generated pressure checks | worktree, Astra xhigh, 12-13, 4 GB | 2026-12-15 14:37, 5 h | PAUSED. 241 min left. [98 pairs](../../swarm/X240/result.md) at ef98fab. Await longU and longV. Preserve report as result_2.md. |
 | X234 | pressure disk examples for 18 and 19 | worktree, Astra xhigh, 12-13, 5 GB | 2026-12-15 14:51, 5 h | ENDED. [Both disk witnesses proved](../../swarm/X234/result.md). Astra 6,145,177 tokens. |
 | X253 | the meridian via the joint atlas in 42 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-15 14:56, 5 h | ENDED. [Meridian transport via 01 proved](../../swarm/X253/result.md) in 42. Astra 10,285,588 tokens. |
 | X238 | the remaining ideal memberships in 27 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-15 15:15, 5 h | PAUSED. 260 min left. [Three jet checks passed](JOBS.md). Await 33287018 on eb1cfa2, then resume from 4f8a633. |
