@@ -1,0 +1,2 @@
+
+ORCH 13:42. The user reiterated that all bulky generated tables and checks go in lean-pressure/QS/Data/ with generators under gen/, even if older brief wording suggests discretion. Keep short applications in Proofs/. Apply this to your own scope. If any earlier large generated additions of yours are still in Proofs/ or Lib/, identify them and correct that placement before integration. Keep shared dependencies intact.
