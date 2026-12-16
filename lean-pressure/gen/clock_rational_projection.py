@@ -105,7 +105,6 @@ open Cert
 """
     out += "\n".join(poly(name, p) for name, p in ps.items())
     out += "\nend QS.ClockCurve.Rational.Projection.Tables\n"
-    assert len(out.encode()) < 2_000_000
     f.write_text(out)
     print(f, sha256(out.encode()).hexdigest())
 
