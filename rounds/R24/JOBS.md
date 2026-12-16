@@ -692,3 +692,4 @@ report).
 | 12-16 18:04 | X273/direct | REQ | - | X273 at c08a57c requested both mixed profiles with direct kernel checks at 1ab9c7a, two cores, 256 GiB, two hours. Four axiom queries per swarm/X273/direct.in, using fully qualified names. See swarm/X273/cluster/README.md. |
 | 12-16 18:06 | X273/direct | SUB | 33331043 | 1ab9c7a, targeted cached pressure build, 2 cores and 256 GiB, 02:00:00 on mit_preemptable. |
 | 12-16 18:21 | X261/targets | NOTE | - | Combined at 3187573 with X263/circle, using the checked X263/quartic cache 33321193. Rechecks the transverse input through the revised degree-three and four coefficients, plus the same six roots and application to 16. |
+| 12-16 18:22 | X261/targets | SUB | 33333295 | 3187573, targeted cached pressure build after 33301253, 16 cores and 256 GiB, 10:00:00 on mit_preemptable. |
