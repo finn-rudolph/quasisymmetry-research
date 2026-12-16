@@ -277,6 +277,16 @@ def checks(matched):
               'Five':['C52']+(['C54'] if matched else [])}
     if matched:
         groups['Last'] = ['Q5']
+    # Scope the larger allowance to each full comparison. Low and End
+    # already check with the default. Q5 also computes the solved table.
+    budgets = {
+        'C42': (40_000_000, 'Substitute 48 slots and project the full 7811-term C₄₂ row.'),
+        'C43': (40_000_000, 'Project the pilot C₄₃ row and its quartic correction together.'),
+        'Q4': (40_000_000, 'Substitute 50 slots and project the full 17807-term Q₄ row.'),
+        'C52': (100_000_000, 'The 66-slot projection of all 84364 C₅₂ terms exceeds the default.'),
+        'C54': (100_000_000, 'Substitute 66 slots and project the full 33493-term C₅₄ row.'),
+        'Q5': (1_000_000_000, 'Solve degree five, differentiate the solved shape and project Q₅ in one reduction.'),
+    }
     for group,tests in groups.items():
         lines = ['module','', 'public import QS.Data.'+start]
         if group != 'End':
@@ -296,6 +306,9 @@ def checks(matched):
             else:
                 n,row,scale = tables[key]
                 check = f'comparePanel (packed {flag} {n} {row}) {scale} {key}'
+            if key in budgets:
+                beats, reason = budgets[key]
+                lines.extend(['-- '+reason, f'set_option maxHeartbeats {beats} in'])
             lines.extend([f'theorem check{key} : {check} = true := by',
                           '  decide +kernel',''])
         lines.extend(['end '+namespace,''])

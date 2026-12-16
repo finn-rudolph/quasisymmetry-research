@@ -14,9 +14,13 @@ open RowLift PressurePlace.Quartic PressurePlace.Quintic
 -- The kernel traverses long packed coefficient lists.
 set_option maxRecDepth 1000000
 
+-- The 66-slot projection of all 84364 C₅₂ terms exceeds the default.
+set_option maxHeartbeats 100000000 in
 theorem checkC52 : comparePanel (packed true 66 row52) 4320 C52 = true := by
   decide +kernel
 
+-- Substitute 66 slots and project the full 33493-term C₅₄ row.
+set_option maxHeartbeats 100000000 in
 theorem checkC54 : comparePanel (packed true 66 row54) 8640 C54 = true := by
   decide +kernel
 

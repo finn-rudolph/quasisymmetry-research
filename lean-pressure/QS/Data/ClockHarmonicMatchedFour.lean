@@ -14,12 +14,18 @@ open RowLift PressurePlace.Quartic PressurePlace.Quintic
 -- The kernel traverses long packed coefficient lists.
 set_option maxRecDepth 1000000
 
+-- Substitute 48 slots and project the full 7811-term C₄₂ row.
+set_option maxHeartbeats 40000000 in
 theorem checkC42 : comparePanel (packed true 48 row42) 120 C42 = true := by
   decide +kernel
 
+-- Project the pilot C₄₃ row and its quartic correction together.
+set_option maxHeartbeats 40000000 in
 theorem checkC43 : comparePanel (packed true 48 row) 360 C43 = true := by
   decide +kernel
 
+-- Substitute 50 slots and project the full 17807-term Q₄ row.
+set_option maxHeartbeats 40000000 in
 theorem checkQ4 : comparePanel (packed true 50 rowQ4) 60 Q4 = true := by
   decide +kernel
 

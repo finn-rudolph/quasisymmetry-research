@@ -14,6 +14,8 @@ open RowLift PressurePlace.Quartic PressurePlace.Quintic
 -- The kernel traverses long packed coefficient lists.
 set_option maxRecDepth 1000000
 
+-- Solve degree five, differentiate the solved shape and project Q₅ in one reduction.
+set_option maxHeartbeats 1000000000 in
 theorem checkQ5 : comparePanel (Fifth.value Fifth.tab) (Fifth.denom Fifth.tab) Q5 = true := by
   decide +kernel
 
