@@ -169,8 +169,8 @@ theorem vanish {P : CPoly} {D : ℤ}
   rw [he,mul_zero] at hC
   exact hc ▸ hC.last l.step
 
-theorem riccati :
-    d * atC a B.ric (m+1) + (ric T q).d.val b = 0 := by
+theorem ric_track :
+    Track v k⁻¹ f m a b 0 B.ric (ric T q) := by
   have hn := l.param_val 2 (by decide)
   have hz : Track v k⁻¹ f m a b k⁻¹ Z hom.Z := Track.param l.step
   have hq := (Track.mul l.step hn (hn.add (Track.mul l.step (Track.num l.step (-1))
@@ -186,8 +186,13 @@ theorem riccati :
     rw [l.motion.tilt,div_eq_mul_inv,← inv_pow,← inv_pow]
     push_cast; ring
   rw [hr] at he
-  exact he.last l.step
+  exact he
+
+theorem riccati :
+    d * atC a B.ric (m+1) + (ric T q).d.val b = 0 :=
+  l.ric_track.last l.step
 
 end Fit
 end
 end QS.PressurePlace.LiftJet.Line.Taylor.Bounded
+

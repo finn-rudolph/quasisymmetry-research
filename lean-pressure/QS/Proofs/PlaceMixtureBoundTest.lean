@@ -36,10 +36,10 @@ theorem m_bound : Spec.goodRow weightB 2 cleanM = true := by decide +kernel
 
 theorem r_ok : Rule.check mods (subF (sc 2 (ric triX param).d) (diag 4 10)) = true := by
   decide +kernel
-theorem q_ok : Rule.check mods (subF (sc 3 ((model triV param).row 2 rowQ))
+theorem q_ok : Rule.check mods (subF (sc 1 ((model triV param).row 2 rowQ))
     (diag 6 11)) = true := by decide +kernel
-theorem c_ok : Rule.check mods (subF (sc 16 ((model triU param).row 2 rowC))
-    lastDiag) = true := by decide +kernel
+theorem c_ok : Rule.check mods (subF (sc 2 ((model triU param).row 2 rowC))
+    (sc 3 lastDiag)) = true := by decide +kernel
 
 end
 end QS.PressurePlace.LiftJet.Line.Taylor.Bounded

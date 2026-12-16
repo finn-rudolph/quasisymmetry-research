@@ -70,7 +70,7 @@ theorem take (l : Last h x p Y t z e r g a V M)
   have h₀ := (ht.mul (ht.sub (limit_const v V)) hv).sub (limit_const v (V*M))
   rw [← l.sine.curvature] at h₀
   have h₁ := ((limit_const v a).inv hv l.sine.na).mul h₀ hv
-  rw [map_inv₀,inv_mul_cancel_left₀ ((map_ne_zero _).mpr l.sine.na)] at h₁
+  rw [inv_mul_cancel_left₀ ((map_ne_zero (algebraMap ℂ F)).mpr l.sine.na)] at h₁
   obtain ⟨K,hK⟩ := h.residue hv (regular_sq (h₁.reg hv))
   have hs := ((limit_const v a).mul (hK.pow hv 2) hv).unique h₀ hv
   have hk : K ≠ 0 := by intro hh; apply hT; rw [← hs,hh]; ring
@@ -80,7 +80,7 @@ theorem take (l : Last h x p Y t z e r g a V M)
   refine ⟨K,Z,hk,hs,(hZ.pow hv 2).unique h₂ hv,?_⟩
   have hl (i) : HasLimit v (args e r V a k t z i) (args e r V a K T Z i) := by
     unfold args
-    split <;> first | exact hK | exact hK.inv hv hk | exact ht | exact hZ | simp [limit_const]
+    split <;> first | exact hK | exact hK.inv hv hk | exact ht | exact hZ | simp only [Algebra.algebraMap_self_apply]; exact limit_const _ _
   have hw (i) : HasLimit v (jet h x p Y e i) (point e r V a K T Z i) := by
     rw [← specialize l]
     exact formula_limit hv hl (vector i)
