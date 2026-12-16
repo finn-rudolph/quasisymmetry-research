@@ -1,4 +1,4 @@
-STATUS 16:45 | now: pole comparisons | since last: R30 and W4_31 pass, MEMORY: full quartic expected above 5 GB | next: quartic cluster request, local projection
+STATUS 17:23 | now: one-circle test through shared inverse factor | since last: all pole, branch, arc and slice proofs built | next: regeneration and roots after quartic 33321193
 
 Private branch X263 based on 27814b6. All 55 Proofs and 9 Lib modules traced.
 No gap or frozen changes. Target builds only, 5 GB. Old source retained until
@@ -25,3 +25,17 @@ R30 passed after moving the additive rules ahead of prescribing derivatives.
 3aab0e3 adds the Df₃ substitution to W4_31, checked separately (146 s).
 Request quartic at that revision. Keep inputs in its import closure stable
 for the cluster run. See cluster/README.md. Continue arc changes in parallel.
+
+Full moving-arc proof passed, including 18 whole pole comparisons, the
+angular equation without its extra printed copy, all three residual and
+determinant checks, and the finish. Retired 37 old X201 files after
+verification. compare.py now also passes on all 18 conclusions.
+Statement 15 uses the same free identities from 12 as 14. Its root and
+RankSliceInterfaces pass. QS.Tests.OneCircleWitness brings in 13 as well
+as 14 and 15. It is rebuilding the transverse users of RankRowsSrc4.
+The X261 draft also imports RankRowsSrc4 and uses its inverse coefficients.
+No changes to the quartic import closure. Awaiting 33321193.
+Run bash swarm/X263/recheck.sh generate and roots. After quartic passes,
+back up remaining 19 replacements with bash lean-pressure/scratch/retire.sh rows,
+run targeted roots with matching cache and run swarm/sw run X263
+lean-pressure/scratch/verify.py. Never run the whole audit here.
