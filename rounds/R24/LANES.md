@@ -1,4 +1,4 @@
-Last updated 2026-12-16 11:33 by the orchestrator
+Last updated 2026-12-16 11:36 by the orchestrator
 
 # Round 24: lanes
 
@@ -202,7 +202,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X222 | signed limits on the pressure conic | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 08:34, 5 h | ENDED. [Signed limits proved](../../swarm/X222/result.md). Astra 62,804,741 tokens. |
 | X227 | end behavior for a moving transverse kernel | worktree, Astra xhigh, 12-13, 5 GB | 2026-12-15 08:35, 5 h | PAUSED. 71 min left. Corrected chart at 15b9395. Check five roots from [33272449](JOBS.md). Preserve report as result_2.md. |
 | X215 | level six rigidity and a definite axis | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 09:17, 5 h | ENDED. [29 and 30 follow from other companions](../../swarm/X215/result.md). Astra 13,969,209 tokens. |
-| X214 | four equations with an independent clock | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 10:22, 5 h | REVIEWING. [Ordinary branch proved, slow comparisons open](../../swarm/X214/result.md). Astra 371,326,313 tokens. Astra xhigh since 11:24. |
+| X214 | four equations with an independent clock | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 10:22, 5 h | RUNNING. 11:36 short follow-up, 20 min. [Review](../../swarm/X214/REVIEW_1.md) accepts ordinary case. Remove forbidden support instance. Referee 6,640,200 tokens. |
 | X237 | the compact velocity identities at the isotropic boundary | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 10:38, 5 h | ENDED. [Compact velocities proved](../../swarm/X237/result.md). Astra 10,875,346 tokens. |
 | X241 | logarithmic balances at curvature poles | worktree, Astra xhigh, 14-15, 5 GB | 2026-12-15 10:56, 5 h | REVIEWING. [One proof and nine disk tests](../../swarm/X241/result.md). Astra 166,288,095 tokens. Astra xhigh since 11:20. |
 | X219 | signed limits at zero curvature | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-15 11:14, 5 h | PAUSED. 195 min left. Await [33272082](JOBS.md) for all four modules on 7013569. Apply the checked sources before review. |
