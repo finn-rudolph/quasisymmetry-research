@@ -118,6 +118,7 @@ case ${3:-audit} in
                cache_root=$repo/../out/X238/link
                cache=$cache_root/run-$cache_job-0/project/lean-pressure
                grep -Fq "Target checks X238 eb1cfa2" "$cache_root/slurm-$cache_job.out" ;;
+             X262:7d02856) job=X262/inputs ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;

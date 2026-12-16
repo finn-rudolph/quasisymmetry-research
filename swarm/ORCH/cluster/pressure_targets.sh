@@ -235,6 +235,35 @@ case "$lane:${revision:0:7}" in
              QS.Lib.IndependentClockDimensionLocus QS.Proofs.IndependentClockDimension)
     roots=(QS.IndependentClock.Horizon.Fiber.{Test.verified,linear_section,quadratic_sections}
            QS.IndependentClock.Horizon.{h1_section,exclude} QS.IndependentClockDimension.proof) ;;
+  X262:7d02856)
+    export LEAN_NUM_THREADS=8
+    targets=(QS.Lib.PressureInputIdentification QS.Proofs.PlaceProjectionQuartic
+             QS.Lib.ClockCurveExclusionFourth QS.Lib.IndependentClockExclusionRows
+             QS.Tests.PressureInputControls QS.Tests.PressureQuarticControls
+             QS.Tests.PressureQuarticKeyControls QS.Tests.PressureRowModelControls
+             QS.Tests.RowLiftControls QS.Tests.RowLiftLaurentControls)
+    roots=(QS.PressureQuartic.c43_of_keys QS.PressureQuartic.c43_identified_keys
+           QS.PressureInput.c43_input QS.PressureInput.inputIdentification
+           QS.PressureInput.physical_reduced_identified QS.PressurePlace.Quartic.c43_identity
+           QS.RowLift.row_C_model QS.RowLift.row_M_model QS.RowLift.row_N_model
+           QS.ClockCurve.Curve.four_rows QS.ClockExclusion.Data.four_rows)
+    mkdir -p scratch
+    build_targets "${targets[@]}"
+    {
+      echo module
+      printf 'import %s\n' "${targets[@]}"
+      printf '#print axioms %s\n' "${roots[@]}"
+    } > scratch/X262Axioms.lean
+    lake lean scratch/X262Axioms.lean | tee "$out/axioms.log"
+    for root in "${roots[@]}"; do grep -Fq "'$root'" "$out/axioms.log"; done
+    if grep -q sorryAx "$out/axioms.log"; then exit 1; fi
+    export LEAN_NUM_THREADS=1
+    for f in cert/M213/*.lean cert/M220/*.lean; do
+      echo "Replay $f"
+      /usr/bin/time -f 'wall %e s, user %U s, system %S s, largest process RSS %M KiB' lake env lean "$f"
+    done
+    echo "Target checks $lane $revision passed."
+    exit 0 ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
