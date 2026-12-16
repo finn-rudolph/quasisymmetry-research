@@ -1,4 +1,4 @@
-STATUS 11:00 | now: REQ jets at 2fb66ca for ORCH | since last: jet soundness and order-zero kernel pilot passed, integer projection agrees | next: prove the quotient argument and apply the check to h1_section
+STATUS 11:10 | now: REQ link at eb1cfa2 after jets passes | since last: Lean proof of both orders complete given the Boolean, clean conditional axiom check | next: verify cluster check and final link
 
 The assignment is h1_section in lean-pressure/QS/Lib/IndependentClockDimensionLocus.lean.
 X237 already proves the regular chart velocities. X213 removes the moving
@@ -23,3 +23,12 @@ the four corrected deviations kill all normals by the first result.
 The phase is used only on the square of y. A single kernel calculation
 serves both evaluations. The cluster request covers only the numerical
 check. Continue with the implications independent of its outcome.
+
+Dec 16 11:10. All code committed. Local targeted Lake build through
+HorizonSectionApply passed. A private scratch copy of h1_section with
+an explicit Test.verify = true premise and both component lemmas
+checked with only the three allowed axioms. The direct computation
+job 33273062 from 2fb66ca is required for the unconditional theorem.
+The same cluster cache can build the final link at eb1cfa2.
+Both requests are recorded on the X238 branch. At integration preserve
+the main JOBS register with its submission and outcome rows.
