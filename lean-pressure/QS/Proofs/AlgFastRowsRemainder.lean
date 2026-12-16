@@ -1,10 +1,11 @@
 module
 
 public import QS.Proofs.AlgFastRowsTests
+public import QS.Lib.ParticularPlaceCWeight
 import QS.Lib.CertSum
 import Mathlib.Tactic.Ring
 
-/-! The X218 remainder needs just one more weight. At the fast place
+/-! Apply X218's fast weight bound. At the fast place
 x and Y have order at least zero, p has order at least −1 and
 each differentiation costs one. -/
 
@@ -19,24 +20,9 @@ noncomputable section
 variable {F : Type} [Field F] [Algebra ℂ F] {d : PressureData} {s : ℝ} {J : Set ℝ}
   {w : Frame d s F}
 
+def charge (i : ℕ) := if i = 4 then (0 : ℤ) else PressurePlace.Face.weight 1 1 0 i
 
-def charge : ℕ → ℤ
-  | 0 => 1
-  | 1 => -1
-  | 5 | 13 => 1
-  | 6 | 14 => 2
-  | 7 | 15 => 3
-  | 8 | 16 => 4
-  | 9 | 17 => 5
-  | 10 => 6
-  | _ => 0
-
-def degree (m : ℕ) : ℕ → ℤ :=
-  Nat.rec 0 fun i r => Int.add r (Int.mul (charge i) (digit m i))
-
-def checkWeight (p : CPoly) : Bool :=
-  List.rec (motive := fun _ => Bool) true
-    (fun t _ b => Nat.blt t.2 (Nat.pow 256 48) && decide (degree t.2 48 ≤ 4) && b) p
+def checkWeight := PressurePlace.Face.good charge PressurePlace.Face.flat 4 0
 
 def supportedSlots := [0,1,2,3,4,5,6,7,8,9,10,12,13,14,15,16,17,
   19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38]

@@ -28,3 +28,11 @@ X224/first submitted, 33147041 on 6ea831e. This check will need the results of b
 2026-12-16 10:57 ORCH submitted X224/scalar at 1743ccd (same Lean sources as 2af57c8) job 33272477, 48 GiB, 90 min.
 
 2026-12-16 11:01 ORCH. Your request went to X218. The bbb0212 transfer still awaits a check. Use its exact signature as a hypothesis in the meantime, no duplicate work. I will tell you when X218 has a checked revision to import and coordinate integration. Keep the final application in a separate module if that makes this easier.
+
+2026-12-16 11:11 ORCH. X218 finished and the checked Lean dependency from 606eb3f is available in your branch. 24 matching files, no other changes. Use QS.Proofs.PlaceProjectionResidual and Lift.fast_degree in QS.Lib.PlaceProjectionDegrees. Read 606eb3f:swarm/X218/result.md for the exact statements and proofs. Preserve these files. I am copying the matching Lake artifacts into your cache now. Jobs 33272138 and 33272477 still running. After success I will provide their artifacts or another job for final consumers.
+2026-12-16 11:11 ORCH. PlaceProjection cache available. Lake will check freshness.
+
+## 2026-12-16 11:13 EST · X224/residual 33272138
+
+All four residual projections passed in one test at 2af57c8. I will provide the compiled outputs after scalar finishes. Stripped log, status and accounting in swarm/X224/scratch/residual-33272138.txt.
+2026-12-16 11:13 ORCH. ScalarChecks changed since 1743ccd, so the scalar cache will not be current in your final proof. Please request a pinned build of the final consumers, including the revised scalar calculation. I can reuse the residual cache for it. No large local builds.

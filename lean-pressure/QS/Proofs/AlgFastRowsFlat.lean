@@ -113,28 +113,44 @@ theorem input (w : Frame d s F) (i : ℕ) :
     | 23 | 24 =>
       simp only [inputs,map_zero,mul_zero]
       simpa using Flat.int (w := w) 0
-    | 2 | 3 | 11 | 18 | 19 | 20 | 21 | 22 | _+25 => exact hc _
+    | 11 =>
+      rw [show inputs d s 11 = algebraMap ℂ _ (constants d s 11) from rfl, w.φ.commutes]
+      exact (Flat.monomial (show (0 : ℤ) ≤ 7 by decide)).mul (Flat.scalar _)
+    | 18 =>
+      rw [show inputs d s 18 = algebraMap ℂ _ (constants d s 18) from rfl, w.φ.commutes]
+      exact (Flat.monomial (show (0 : ℤ) ≤ 6 by decide)).mul (Flat.scalar _)
+    | 2 | 3 | 19 | 20 | 21 | 22 | _+25 => exact hc _
 
 theorem increase {n : ℤ} {f : F⸨X⸩} (hn : n ≤ 4) (h : Flat w (mon F n * f)) :
     Flat w (mon F 4 * f) := by
   have hb := (Flat.monomial (w := w) (sub_nonneg.mpr hn)).mul h
   rwa [← mul_assoc,← mon_add,sub_add_cancel] at hb
 
-theorem term (w : Frame d s F) (m : ℕ) {b : ℕ} (hm : m < 256^b) (hd : degree m b ≤ 4) :
+open PressurePlace.Face (deg degN good)
+
+theorem term (w : Frame d s F) (m : ℕ) (hd : deg charge m ≤ 4) :
     Flat w (mon F 4 * mono (fun i => w.φ (extended d s i)) m) := by
   let z := fun i => w.φ (extended d s i)
-  have he (n : ℕ) : Flat w (mon F (degree m n) *
+  have he (n : ℕ) : Flat w (mon F (degN charge m n) *
       ∏ i ∈ Finset.range n, z i ^ digit m i) := by
     induction n with
     | zero =>
       rw [Finset.range_zero,Finset.prod_empty,mul_one]
       exact Flat.monomial le_rfl
     | succ n ih =>
-      rw [show degree m (n+1) = degree m n + charge n * digit m n from rfl,mon_add,
-        mon_pow,Finset.prod_range_succ,mul_mul_mul_comm,← mul_pow]
+      rw [degN,mon_add,mon_pow,Finset.prod_range_succ,mul_mul_mul_comm,← mul_pow]
       exact ih.mul ((input w n).pow _)
-  rw [mono_eq_prod_lt _ hm]
-  exact increase hd (he b)
+  have hb (n : ℕ) (hn : 19 ≤ n) : degN charge m n ≤ 4 := by
+    induction n, hn using Nat.le_induction with
+    | base => exact hd
+    | succ n hn ih =>
+      have hz : charge n = 0 := by
+        obtain ⟨k,hk⟩ := Nat.exists_eq_add_of_le hn
+        rw [hk,add_comm 19]
+        rfl
+      rwa [degN,hz,zero_mul,add_zero]
+  rw [mono_eq_prod _ (le_max_left m 19)]
+  exact increase (hb _ (le_max_right m 19)) (he _)
 
 theorem polynomial (w : Frame d s F) {p : CPoly} (hp : checkWeight p = true) :
     Flat w (mon F 4 * w.φ (eval (extended d s) p)) := by
@@ -142,9 +158,10 @@ theorem polynomial (w : Frame d s F) {p : CPoly} (hp : checkWeight p = true) :
   induction p with
   | nil => rw [eval_nil,mul_zero]; simpa using Flat.int (w := w) 0
   | cons t p ih =>
-    simp only [checkWeight,Bool.and_eq_true,Nat.blt_eq,decide_eq_true_eq] at hp
+    have hh : (deg charge t.2 ≤ 4 ∧ deg PressurePlace.Face.flat t.2 ≤ 0) ∧
+        checkWeight p = true := by simpa [checkWeight,good] using hp
     rw [eval_cons,mul_add,mul_left_comm]
-    exact ((Flat.int _).mul (term w t.2 hp.1.1 hp.1.2)).add (ih hp.2)
+    exact ((Flat.int _).mul (term w t.2 hh.1.1)).add (ih hh.2)
 
 end
 

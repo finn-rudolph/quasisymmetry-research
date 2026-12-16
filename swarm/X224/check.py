@@ -149,6 +149,11 @@ def low(rows):
     assert coef(out['D'],2)==0
     assert not any(coef(out["D"],i).derivative("w") for i in (3,4))
     assert not any(coef(out["D"],3).derivative(j) for j in "t Z R H".split())
+    # The Lean route eliminates V3 from M4 with Q3. The projection of N
+    # at order 3 and the unrestricted residual constant are both unused.
+    assert coef(out['M'],4).derivative('Z') == 20*A
+    assert not any(coef(out['M'],4).derivative(j) for j in ('R','H'))
+    assert coef(U,3).derivative('w').derivative('t') == -2*P+3*A*A/2+n*n
     print("correction first affects N3, scalar after fixing A, L correction at 4 is zero")
     print('V1, P and log square PASS')
     def sub(f):
@@ -159,6 +164,9 @@ def low(rows):
     assert not sub(P)
     j3=sub(coef(out['N'],3))-32*n*S*Z/3
     j4=sub(coef(out['N'],4).derivative('w'))
+    assert not sub(coef(out['M'],4)).derivative('w')
+    assert not sub(coef(out['N'],4).derivative('w') -
+                   fmpq(64,5)*(t+3*v['I2']-ni*(2-4*v['b20']+2*v['b02']-d))*coef(U,3).derivative('w'))
     assert j4.derivative('t').derivative('t')==32*n*n/5
     for f in [j3,j4,sub(coef(U,3)).derivative('w'),sub(coef(U,4)).derivative('w')]:
         assert not any(f.derivative(j) for j in 'A B Z R H w'.split())

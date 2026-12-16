@@ -32,20 +32,20 @@ theorem pilot_eq (w : Frame d s F) :
   rw [pilot,norm_eval 7 fitsN (scaled_inputs w),map_eval]
   rfl
 
-theorem correction_eq (b : Source) (h : Chart d J s) (w : Frame d s F) :
+theorem correction_eq (h : Chart d J s) (w : Frame d s F) :
     ∃ f g : F⸨X⸩, Flat w f ∧ Flat w g ∧
       pilot w + mon F 3 * f - mon F 3 * g = mon F 7 * (360 * (w.expansion h).n) := by
-  refine ⟨_,_,leading_flat w,polynomial w b.weight,?_⟩
-  have hu := congrArg w.φ (sub_eq_iff_eq_add.mp (source_germ b h))
+  refine ⟨_,_,leading_flat w,polynomial w PressurePlace.Lift.fast_degree,?_⟩
+  have hu := congrArg w.φ (sub_eq_iff_eq_add.mp (source_germ h))
   rw [map_add,map_add,map_mul,map_ofNat] at hu
   have he := sub_eq_iff_eq_add.mpr hu
   rw [pilot_eq,← mul_assoc,← mon_add,← mul_assoc,← mon_add,show (3:ℤ)+4 = 7 by decide,
     ← mul_add,← mul_sub,he]
   rfl
 
-theorem projections (b : Source) (h : Chart d J s) (w : Frame d s F)
+theorem projections (h : Chart d J s) (w : Frame d s F)
     (hr : Regular (w.expansion h).n) : Projections w := by
-  obtain ⟨f,g,hf,hg,he⟩ := correction_eq b h w
+  obtain ⟨f,g,hf,hg,he⟩ := correction_eq h w
   have hn := (Flat.int (w := w) 360).regular.mul hr
   rw [Int.cast_ofNat] at hn
   have ht (i : ℤ) (hi : i < 7) :
@@ -61,11 +61,11 @@ theorem projections (b : Source) (h : Chart d J s) (w : Frame d s F)
   rwa [map_sub,map_add,map_zero,hf.fixed ⟨hu,hx⟩ _ (by decide),
     hg.fixed ⟨hu,hx⟩ _ (by decide),add_zero,sub_zero] at hv
 
-theorem excludes (b : Source) (h : Chart d J s) (w : Frame d s F)
+theorem excludes (h : Chart d J s) (w : Frame d s F)
     (hr : Regular (w.expansion h).n) {O : Subalgebra ℂ F⸨X⸩}
     (ho : Angular O (w.U.coeff 1) (w.V.coeff 2) (w.U.coeff 3))
     (hv : verified = true) (hs : scalarTests = true) : False := by
-  obtain ⟨ht,c,hc⟩ := scalar_third h (projections b h w hr) hv hs
+  obtain ⟨ht,c,hc⟩ := scalar_third h (projections h w hr) hv hs
   exact ho.excludes ht ⟨0,c,by rw [map_zero,zero_mul,zero_add,hc]⟩
 
 end
