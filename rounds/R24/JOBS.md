@@ -570,3 +570,4 @@ report).
 | 12-16 14:35 | ORCH/M120archive | SUB | 33300879 | Verify six certificates in pool against the logged hashes before user-requested scratch removal. Reuse the existing degree 21 copy. |
 | 12-16 14:32 | X261/direct | REQ | - | Cached lake build QS.Data.TransverseInvN at 2e3e3c4, direct R43 and N, 8 cores 192 GB 4h. Retain cache for the complete migration. (swarm/X261/cluster/README.md) |
 | 12-16 14:36 | ORCH/cleanup | NOTE | - | User requested removal of scratch worktree lean_X134f at b4dd6b8e7. Saved the sole staged diff locally and removed the worktree with cluster_rm.sh. Verified unregistered and absent. |
+| 12-16 14:37 | X261/direct | SUB | 33301253 | 2e3e3c4, targeted cached pressure build, 8 cores and 192 GiB, 04:00:00 on mit_preemptable. |
