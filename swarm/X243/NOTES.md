@@ -1,4 +1,4 @@
-STATUS 11:37 | now: MEMORY: please run direct P identity 67c51f8 on cluster | since last: packed model built, Test killed at 5 GB | next: independent consumers and Q
+STATUS 11:38 | now: MEMORY: ORCH use ead2967 replacing 67c51f8 | since last: corrected power substitution | next: actual scaled jets and descent
 
 Use h = -1/(r z), m either zero or a multiple of eta. Leading variables are
 U=nkh/t, V=nYh/g, X=x/(-in). The layer J keeps indices 0,1,3/2,s in h,m,e,
@@ -17,3 +17,11 @@ failed after 76 s with exit 137 at 5 GiB. One direct P identity
 QS.ClockCurve.Curve.Branch.Check.P and four guards vq, vc, vm, vn.
 Please report kernel results and any errors. No split. I am continuing
 on consumers, descent, and remaining identities independently.
+
+Revised request supersedes 67c51f8. Please run the three direct checks
+together at ead2967fc3d47a2b773671f38321bc185e3d1dad, same resources,
+lake build QS.Lib.ClockCurveBranchTest QS.Lib.ClockCurveBranchLate QS.Lib.ClockCurveBranchShort
+from cached lean-pressure. The earlier order-two substitution handled a
+single power of s, higher powers up to three are present in the input.
+All checks use decide +kernel on unsplit identities. I am testing Short
+locally. Looking for the result of Test and Late in particular.
