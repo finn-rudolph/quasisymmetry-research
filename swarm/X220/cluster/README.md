@@ -14,12 +14,21 @@ The smaller identities in PlaceSpinLiftSpinIdentity passed on the workstation. O
 
 ## spin7b
 
-After seeing spin7's two direct test results, use 858e27a23caf4d695118d0239d0d6f37f71ecdd5 on X220, with the pressure cache. The guard on the final derivative and an application of mul_eq_zero in SevenCheck have changed. The closed formulas seven_test and checked have not. If those two tests pass on spin7 and only admissible and Legal.seven_ok fail, please proceed from the repository root with
+Please run the registered X220/spin7b request now on **2f3a7d5b4a2888caadf92b0a6467c8d621494882**. This supersedes 858e27a. Use the private pressure cache, including available dependencies of spin7. This target covers SevenCheck, DropVerify and their joint consumer. It needs only the shared data from X257, so it can proceed while c42 runs.
 
 ```sh
 cd lean-pressure && lake build QS.Proofs.PlaceSpinLiftSeven
 ```
 
-If X257/c42 has passed and its cache is available, please include QS.Proofs.ParticularPlaceFast on the same command line and report the axioms of QS.PressurePlace.Orbit.fast_coeff, spin_fine, fast_lift and spin_pole. Otherwise, I can check the final roots locally after receiving the caches. If seven_test or checked fails, please send the diagnostics before this second run.
+Use these targets and `#print axioms` roots with the standard targeted runner.
 
-Request 4 cores, 64 GB, 1 h. Return Lake log and cache for these targets. Expected both direct checks pass, since X257's input agrees to the required weights and the first projection matches the independent arithmetic. Any proof failure needs its diagnostics. An interrupted or timed-out result is inconclusive. The consumers through SevenData pass. The independent consumer test assuming exactly the heavy test results and c42_identity also passes.
+```bash
+targets=(QS.Proofs.PlaceSpinLiftSeven)
+roots=(QS.PressurePlace.LiftJet.Spin.{clearX_ok,Legal.seven_ok,band_degree,seven_test}
+       QS.PressurePlace.LiftJet.Spin.Drop.{admissible,checked}
+       QS.PressurePlace.LiftJet.Spin.{Data.exclude,no_seven})
+```
+
+Request 4 cores, 128 GiB, 90 minutes. Return Lake and axiom logs, accounting and successful cache for the target and dependencies. Spin7 (33284822) used about 32 GiB in 16m43s. Its residual hit the kernel heartbeat limit at DropVerify:24. This revision gives that direct check 24 million heartbeats and the full derivative guards 2 million. Both tests retain their exact statements. The changed guard and final multiplication in 858e27a address the other two diagnostics.
+
+Expected success with standard axioms only. A false residual calls for checking normalization, support and weights against the computed band. A timeout is inconclusive. Please return any full diagnostics. Once both caches arrive I can run the final cached `lake build QS.Proofs.ParticularPlaceFast` (includes ParticularPlaceSpin) and check `QS.PressurePlace.Orbit.{fast_coeff,spin_fine,speed_pole,fast_lift,spin_pole}` locally.

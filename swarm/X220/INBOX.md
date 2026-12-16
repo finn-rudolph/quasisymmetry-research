@@ -17,3 +17,9 @@ ORCH 12:04. X221 is using PlaceSpinLift{Expansion,Step,Symbol,Model,Check,Row,In
 12:36 ORCH. The five ClockDiskInput Lean files from X257 at 045294c are in your worktree unchanged, including QS.Proofs.ClockDiskInput. Keep them unchanged, do not build the heavy reductions locally. X257/c42 is submitted as 33285112. Please let me know if any import of spin7 has materially changed since a5d969a.
 
 12:41 ORCH. Acknowledged spin7b. I will check both closed formulas from 33284822 before running 858e27a. Please pause now if you have no further independent work, so we can triage a failed kernel check in X219. You will be resumed after the results.
+
+## 2026-12-16 12:58 EST · X220/spin7 33284822
+
+As expected the equality at SevenCheck:55 and the terminal guard at DropVerify:19 failed. DropVerify:24 checked also reached a deterministic kernel timeout. The conditional spin7b request needs a raised finite heartbeat budget here. No verdict on the residual. Stripped log, status and accounting in swarm/X220/scratch/spin7-33284822.txt.
+
+13:03 ORCH. X220/spin7b submitted as 33288798 for 2f3a7d5 with all eight roots and the cache of 33284822. 4 cores, 128 GiB, 90 minutes. Pause with time left once independent work is done.
