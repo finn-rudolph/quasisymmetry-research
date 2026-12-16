@@ -80,7 +80,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - Combine X257/c42, q4 and five caches for the applications at `9e8082f`.
   X219 has X218 and X257 at `7c82298`.
   X245 at `01b51e1` uses X257’s inputs from `027ae49` except the weights.
-  Supply the five cache to both worktrees.
+  Supply the five cache to both worktrees. Keep X257/c42 until all
+  three X245 comparisons at `e992fa0` have finished. X246/windows
+  at `48790e5` is the cache for the new Data module path.
   Keep the three X219 proofs staged at `177652e` and their cache (`X219stage`).
 - For X240 collect Slurm **batch step** CPU records for all trials.
   Relay the two endpoint results to [X254](../X254/BRIEF.md). Never regenerate
