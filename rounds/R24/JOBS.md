@@ -472,3 +472,4 @@ report).
 | 12-16 13:12 | X220/spin7b | SUB | 33289933 | 2f3a7d5, targeted cached pressure build, 4 cores and 128 GiB, 01:30:00 on mit_preemptable. |
 | 12-16 13:12 | X228/affine | SUB | 33289940 | 4ab8ae0, targeted cached pressure build, 2 cores and 32 GiB, 01:30:00 on mit_preemptable. |
 | 12-16 13:12 | X229/cross | SUB | 33289951 | aa240cb, targeted cached pressure build, 4 cores and 64 GiB, 01:30:00 on mit_preemptable. |
+| 12-16 13:16 | X257/weights | REQ | - | Direct weight and parity tests at 41c4515 on both fifth-degree rows. One Lean thread, 24 GiB. Allow extra time for cache staging. See swarm/X257/NOTES.md. |

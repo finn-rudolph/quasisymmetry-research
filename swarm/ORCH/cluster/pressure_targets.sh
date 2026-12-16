@@ -148,6 +148,10 @@ case "$lane:${revision:0:7}" in
     roots=(QS.PressurePlace.LiftJet.Spin.{clearX_ok,Legal.seven_ok,band_degree,seven_test}
            QS.PressurePlace.LiftJet.Spin.Drop.{admissible,checked}
            QS.PressurePlace.LiftJet.Spin.{Data.exclude,no_seven}) ;;
+  X257:41c4515)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.ClockDiskInputWeightFive)
+    roots=(QS.PressurePlace.DiskWeight.{check52,check54}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
