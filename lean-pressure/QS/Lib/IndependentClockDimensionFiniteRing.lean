@@ -2,6 +2,8 @@ module
 
 public import QS.Lib.IndependentClockDimensionAtOne
 public import Mathlib.RingTheory.Adjoin.FG
+import QS.Lib.HorizonVelocityCoordinates
+import QS.Lib.HorizonVelocityNormal
 
 /-! Construct the Noetherian ring needed for transverse restriction
 from finitely many bounded generators. Only derivatives of the listed
@@ -100,7 +102,11 @@ theorem h1_velocities (z : ActiveClock.Polar.Orbit x D) (hx : x 4 ≠ 0)
     (hu : u x ≠ 0) (ha : 1+4*u x ≠ 0)
     (hc : ∀ a, D a = 0 → a ∈ R) (hm : ∀ a ∈ compactCoords x, a ∈ R) :
     (∀ a ∈ compactCoords x, c x*D a ∈ R) ∧ c x*D (c x*D (u x)) ∈ R ∧
-    (∀ a ∈ w x :: normals x, ∃ b : R, b ∈ normal R x ∧ b.val = c x*D a) := sorry
+    (∀ a ∈ w x :: normals x, ∃ b : R, b ∈ normal R x ∧ b.val = c x*D a) := by
+  -- The polynomial tangency identities only clear u.
+  have _ := ha
+  have h : Velocity.Chart D x R := ⟨z,hx,hc,hm⟩
+  exact ⟨h.velocities,h.second_u,h.normal_velocities hu⟩
 
 theorem h1_chart (p : Locus D x V) (l : Direction V x r) :
     ∃ (R : Subring K) (_ : IsNoetherianRing R) (δ : Derivation ℤ R R) (t : R),

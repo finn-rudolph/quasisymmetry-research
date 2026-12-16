@@ -38,7 +38,7 @@ export SW_CORES="$cores" SW_MEM_GB="$mem"
 echo "$$" >"$base.pid"
 trap 'log "launcher exits after referee turn (rc $?)"' EXIT
 log "starting fresh pressure proof referee $id at $sha (gpt-6.3-astra xhigh, cores $cores, ${mem}G)"
-prompt="You are the proof referee of $id at $sha. Read rules/lean/PROOF_REFEREE.md and lean-pressure/README.md. Use lean-pressure/ in place of lean/ for this check, via swarm/sw lean-pressure $id check.sh. Leave lean/ alone. No comparator requested. Write $lane/REVIEW.md and do not commit. Cores $cores, ${mem} GB, up to 4 hours. Running beside you: ${peers:-none}."
+prompt="You are the proof referee of $id at $sha. Read rules/lean/PROOF_REFEREE.md and lean-pressure/README.md. Leave lean/ alone. The user's pressure workflow supersedes the generic full check and status table. Review the affected proofs, reported obligations, gaps and any new certificate method against the writer's evidence. If needed, use targeted cached builds via swarm/sw lean-pressure $id lake build <modules> and inspect the affected axioms. List what you checked and what remains open. No package audit or comparator in this lane. ORCH checks the combined revision before merge. Write $lane/REVIEW.md and do not commit. Cores $cores, ${mem} GB, up to 4 hours. Running beside you: ${peers:-none}."
 if [[ -n ${PRESSURE_REVIEW_FOCUS:-} ]]; then
   prompt+=" $PRESSURE_REVIEW_FOCUS"
 fi

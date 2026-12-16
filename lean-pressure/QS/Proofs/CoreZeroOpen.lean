@@ -11,6 +11,7 @@ public import QS.Proofs.CoreZeroModal
 public import QS.Proofs.CoreZeroResponse
 import QS.Proofs.CoreZeroPropagate
 import QS.Proofs.CoreZeroGainPressure
+import QS.Proofs.CoreZeroElimMain
 
 /-! X196. Remaining analytic inputs to the zero-Hessian proof.
 Each statement is local to a specific step of X168. -/
@@ -61,7 +62,8 @@ pointwise bound from rigid covariance and the undifferentiated
 angular slot. The angular derivatives will be estimated separately.
 The working tube may be shrunk before support selection. -/
 theorem pressure_elimination (hw : b.Ready W) (hs : b.SmallFit W)
-    : ∃ V, V ⊆ W ∧ IsOpen V ∧ b.Γ ⊆ V ∧ ∃ w, b.Elimination V w := sorry
+    : ∃ V, V ⊆ W ∧ IsOpen V ∧ b.Γ ⊆ V ∧ ∃ w, b.Elimination V w :=
+  Elim.eliminate hw hs
 
 theorem exclude (ha : MagneticTimeAnalytic) (b : Background) (W : Set E3) (t : ℝ)
     (hw : b.Ready W) (hn : b.NoShell t) : False := by

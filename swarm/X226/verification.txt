@@ -1,0 +1,24 @@
+SW_MEM_GB=5 SW_TIMEOUT=3600 swarm/sw lean-pressure X226 check.sh
+Lean revision 8fc78a5
+== lean/check.sh in X226/lean-pressure
+== 1. register and hashes
+  174 rows, 136 frozen; 2556 project files
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 58
+== 4. axioms (every declaration outside QS/Tests/)
+  77109 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+== status of the statements (X.proof)
+  QS.TransverseKernelRigidity.proof        frozen   sorry: QS.RankTransverse.V.Fast.Projective.curves, QS.RankTransverse.V.Path.bounded_decay, QS.RankTransverse.V.Path.compact, QS.RankTransverse.V.Path.fast_center, QS.RankTransverse.V.Path.fast_grading, QS.RankTransverse.V.Path.fast_test, QS.RankTransverse.V.Path.iso_limit, QS.RankTransverse.V.Path.lift_test, QS.RankTransverse.V.Path.linear_test, QS.RankTransverse.V.Path.no_other, QS.RankTransverse.V.Path.zero_bounds
+== result
+  PASS
+
+Selected entries from lean-pressure/.lake/check/axioms.out
+AX	QS.Proofs.TransverseAlgBranch	QS.RankTransverse.V.Fast.exclude	propext,Classical.choice,Quot.sound
+AX	QS.Proofs.TransverseAlgDimension	QS.RankTransverse.V.Fast.surface	propext,Classical.choice,Quot.sound
+AX	QS.Proofs.TransverseAlgStationaryList	QS.RankTransverse.V.Fast.Projective.listed	propext,Classical.choice,Quot.sound
+AX	QS.Proofs.TransverseInvPath	QS.RankTransverse.V.Path.norm_algebraic	propext,sorryAx,Classical.choice,Quot.sound
+AX	QS.Proofs.TransverseInvPath	QS.RankTransverse.V.Path.tilt_algebraic	propext,Classical.choice,Quot.sound
+AX	QS.Proofs.TransverseInvPath	QS.RankTransverse.V.Path.conic_limit	propext,Classical.choice,Quot.sound
+AX	QS.Proofs.TransverseInvPath	QS.RankTransverse.V.Path.compact	propext,sorryAx,Classical.choice,Quot.sound
