@@ -118,6 +118,12 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Proofs.ClockDiskInput)
     roots=(QS.PressurePlace.Quartic.{c42_identity,before_full}) ;;
+  X238:eb1cfa2)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.HorizonSectionCheck QS.Lib.HorizonSectionApply
+             QS.Lib.IndependentClockDimensionLocus QS.Proofs.IndependentClockDimension)
+    roots=(QS.IndependentClock.Horizon.Fiber.{Test.verified,linear_section,quadratic_sections}
+           QS.IndependentClock.Horizon.{h1_section,exclude}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
@@ -180,5 +186,12 @@ if [[ "$lane:${revision:0:7}" == X228:4ab8ae0 ]]; then
   lake lean scratch/AffinePartial.lean | tee "$out/open.log"
   for root in "${partial[@]}"; do grep -Fq "'$root'" "$out/open.log"; done
   echo "Two downstream roots reported separately due to inherited dependencies."
+fi
+if [[ "$lane:${revision:0:7}" == X238:eb1cfa2 ]]; then
+  printf '%s\n' module 'import QS.Proofs.IndependentClockDimension' \
+    '#print axioms QS.IndependentClockDimension.proof' >scratch/LinkOpen.lean
+  lake lean scratch/LinkOpen.lean | tee "$out/open.log"
+  grep -Fq "'QS.IndependentClockDimension.proof'" "$out/open.log"
+  echo "The top-level proof uses an earlier version of cut_span on this branch."
 fi
 echo "Target checks $lane $revision passed."
