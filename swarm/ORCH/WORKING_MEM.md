@@ -60,14 +60,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 ### Integration and handoffs
 
-- Check the X256 batch at `81d5825` with X227, X243 and X242 before merge.
-  The six X256 targets passed in 33280268. Track the four new finite
-  obligations in [X242](../../rounds/R24/LANES.md#lean-proof-organization).
-- Last merged audit at `82cd0f9` closed 29 proofs and 33 witnesses. The 11
+- Last merged audit at `ce3ad34` closed 29 proofs and 33 witnesses. The 11
   remaining witnesses are 20–30. For controls see X178–X181 reviews.
-- X221 uses X220’s eight lift modules from `7f75351` at `fc88b08`. X242
-  has X243’s direct expansion from `4e5c76f` at `e992da2`. Keep identical
-  copies in sync until integration. X229 uses all 27 X220 lift modules
+- X221 uses X220’s eight lift modules from `7f75351` at `fc88b08`. X229 uses all 27 X220 lift modules
   from `773271e` at `52f3205`. X220 has X257’s C42 data and proof through
   `045294c` at `46a258a` and `ebe3bf5`. Merge each file and draft row once.
 - X224 at `6226c2e` awaits integration. The register matches main. Use
@@ -79,9 +74,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - X238/link uses X238/jets attempt 1. The older X238 worktree lacks
   X251's proved `cut_span`. Check the full closure of 27 on the combined revision.
 - Combine X257/c42, q4 and five caches for the applications at `9e8082f`.
-  X257/weights at `41c4515` is separate. X220 and X219 need X257/c42. X219 has X218 and X257 at `7c82298`.
-  X245 has X257’s inputs through `027ae49` except the weight modules at
-  `01b51e1`. Supply the q4 and five caches to both worktrees.
+  X219 has X218 and X257 at `7c82298`.
+  X245 at `01b51e1` uses X257’s inputs from `027ae49` except the weights. Supply the q4 and five caches to both worktrees.
   Keep the three X219 proofs staged at `177652e` and their cache (`X219stage`).
 - For X240 collect Slurm **batch step** CPU records for all trials.
   X254 takes 23 after the relevant comparisons. Follow its
@@ -99,8 +93,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - Preserve the base cache `out/ORCH/checkX190/run-33126660-0/project/lean-pressure`
   and successful attempts needed for pending merges. Check file counts in
   `~/orcd/.quota`. Use [cluster rules](../../rules/CLUSTER.md) for cleanup.
-  Local `swarm/.state/<ID>.artifacts` holds verified builds. X256 and X256lift
-  cover 13. X257c42 and X224end hold the latest tests of 21 and 20.
+  Local `swarm/.state/<ID>.artifacts` holds verified builds including
+  X257c42 and X257weights for the input checks and X224end for 20.
   Check source hashes and let Lake verify freshness. Reclaim redundant
   private builds promptly. The quota report may lag by half an hour.
 - For the final sandbox see [the replay driver](cluster/pressure_replay.sh).

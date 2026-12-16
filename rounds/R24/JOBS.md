@@ -477,3 +477,5 @@ report).
 | 12-16 13:22 | X221/tilt | REQ | - | Direct checks of M3, N3, M4 and M5 at 70e643a. Local M3 and N3 build hit the workstation allocation. See swarm/X221/NOTES.md. |
 | 12-16 13:23 | X221/tilt | SUB | 33291442 | 70e643a, targeted cached pressure build, 2 cores and 64 GiB, 01:00:00 on mit_preemptable. |
 | 12-16 13:27 | X246/windows | REQ | - | Direct window checks of Q, C and M at 48790e5. Initial bound exceeded local memory. See swarm/X246/NOTES.md. |
+| 12-16 13:27 | X257/weights | OUT | 33290788 | COMPLETED (exit 0:0) on mit_preemptable, node1407, 2 cores, 24G; start 12-16 13:19, end 12-16 13:26, elapsed 443 s (limit 00:45:00); no restart; batch step peak 15.9 GB. No gen_solve output in the log; it ends: `Target checks X257 41c45152064a3b50cfa6b42008e368e37e143bfd passed.`; shell_job rc=0. Logs `rounds/R24/cluster_out/X257_weights/weights_33290788.txt`. Both weight tests check52 and check54 passed with propext only at 41c4515. |
+| 12-16 13:27 | X246/windows | SUB | 33291942 | 48790e5, targeted cached pressure build, 2 cores and 128 GiB, 01:30:00 on mit_preemptable. |
