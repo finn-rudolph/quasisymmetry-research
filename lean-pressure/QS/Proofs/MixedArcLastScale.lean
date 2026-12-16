@@ -1,8 +1,7 @@
 module
 
 public import QS.Proofs.MixedArcLargeLow
-public import QS.Proofs.MixedArcLastFd2
-public import QS.Proofs.MixedArcLastR42
+public import QS.Data.MixedArcOrders
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring

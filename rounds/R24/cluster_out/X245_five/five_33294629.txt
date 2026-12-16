@@ -1,0 +1,77 @@
+cluster_out.py copy of job 33294629 (request X245/five), 12-16 14:27 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33294629|X245-five|mit_preemptable|FAILED|1:0|00:30:39|02:30:00|2026-12-16T13:55:32|2026-12-16T14:26:11|0|node1802|2|380G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X245/five/slurm-%j.out
+33294629.batch|batch||FAILED|1:0|00:30:39||2026-12-16T13:55:32|2026-12-16T14:26:11||node1802|2||28409860K||
+33294629.extern|extern||COMPLETED|0:0|00:30:39||2026-12-16T13:55:32|2026-12-16T14:26:11||node1802|2||||
+
+== Slurm log slurm-33294629.out (7391 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X245/five/slurm-33294629.out
+host node1802 job 33294629 restart 0 start 2026-12-16T13:55:34-05:00 checkout 9116d4bc8: swarm/ORCH/cluster/pressure_merged.sh X245 e992fa0a1d03e3bd301c09f1db3d5923a36b23c1 targets five
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node1802: 1 CPUs are second threads of a core already in the allocation: workers beyond 1 share cores (sbatch --hint=nomultithread asks for whole cores)
+X245/five e992fa0a1d03e3bd301c09f1db3d5923a36b23c1, attempt run-33294629-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33285112, 2 threads, address limit (KiB) unlimited
+Building QS.Data.ClockHarmonicHalfFive QS.Data.ClockHarmonicMatchedFive
+warning: QS/Lib/PressureQuarticKeySound.lean:227:42: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:296:46: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [7607/7631] Built QS.Lib.ParticularPlaceCurve (7.1s)
+✔ [7613/7631] Built QS.Lib.ClockDiskInputWide (9.3s)
+✔ [7617/7631] Built QS.Data.ClockDiskInputRowQ4 (18s)
+✔ [7619/7631] Built QS.Lib.ClockDiskInputQ4 (6.3s)
+✔ [7621/7631] Built QS.Lib.ParticularPlaceGerm (8.0s)
+✔ [7623/7643] Built QS.Lib.ParticularPlaceFormula (6.4s)
+✔ [7625/7643] Built QS.Lib.ParticularPlaceEval (6.6s)
+✔ [7627/7643] Built QS.Lib.PlaceProjectionXl (43s)
+✔ [7629/7643] Built QS.Lib.ClockDiskInputCurve (6.7s)
+✔ [7631/7657] Built QS.Lib.PlaceProjectionProducts (103s)
+✔ [7633/7657] Built QS.Lib.ClockDiskInputQ4Curve (5.3s)
+✔ [7635/7657] Built QS.Lib.PlaceProjectionLong (24s)
+✔ [7637/7661] Built QS.Lib.PlaceProjectionMinors (70s)
+✔ [7639/7661] Built QS.Lib.PlaceProjectionJac (28s)
+✔ [7641/7661] Built QS.Lib.ClockDiskInputJets (6.9s)
+✔ [7643/7661] Built QS.Lib.PlaceProjectionWN (38s)
+✔ [7644/7661] Built QS.Lib.PlaceProjectionBefore (13s)
+✔ [7647/7661] Built QS.Lib.ClockDiskInputSources (14s)
+✔ [7649/7661] Built QS.Lib.PlaceProjectionWL (36s)
+✔ [7651/7673] Built QS.Lib.PlaceProjectionPu (36s)
+✔ [7653/7685] Built QS.Data.ClockDiskInputRow52Part1 (23s)
+✔ [7655/7685] Built QS.Lib.PlaceProjectionPv (45s)
+✔ [7657/7685] Built QS.Data.ClockDiskInputRow52Part2 (18s)
+✔ [7659/7687] Built QS.Data.ClockDiskInputRow54Part1 (20s)
+✔ [7661/7689] Built QS.Lib.PlaceProjectionCompare (8.8s)
+✔ [7663/7689] Built QS.Data.ClockDiskInputRow52Part3 (16s)
+✔ [7666/7697] Built QS.Data.ClockDiskInputRow54 (16s)
+✔ [7670/7697] Built QS.Proofs.PlaceProjectionQuartic (4.0s)
+✔ [7675/7701] Built QS.Data.ClockDiskInputRow52Part4 (16s)
+✔ [7678/7701] Built QS.Lib.ClockDiskInputBase (5.9s)
+✔ [7681/7701] Built QS.Data.ClockHarmonicMatched (64s)
+✔ [7682/7701] Built QS.Data.ClockDiskInputRow52Part5 (15s)
+✔ [7686/7701] Built QS.Data.ClockDiskInputRow52 (3.8s)
+✔ [7688/7701] Built QS.Lib.ClockDiskInputFive (5.9s)
+✔ [7690/7701] Built QS.Lib.ClockDiskInputFiveCurve (5.5s)
+✔ [7692/7701] Built QS.Lib.ClockDiskInputBaseFive (5.9s)
+✔ [7694/7701] Built QS.Lib.ClockHarmonicInput (15s)
+✔ [7696/7701] Built QS.Lib.ClockHarmonicRows (4.7s)
+✖ [7698/7701] Building QS.Data.ClockHarmonicMatchedFive (275s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X245/five/run-33294629-0/project/lean-pressure/QS/Data/ClockHarmonicMatchedFive.lean -o ~/orcd/scratch/orch/out/X245/five/run-33294629-0/project/lean-pressure/.lake/build/lib/lean/QS/Data/ClockHarmonicMatchedFive.olean -i ~/orcd/scratch/orch/out/X245/five/run-33294629-0/project/lean-pressure/.lake/build/lib/lean/QS/Data/ClockHarmonicMatchedFive.ilean -c ~/orcd/scratch/orch/out/X245/five/run-33294629-0/project/lean-pressure/.lake/build/ir/QS/Data/ClockHarmonicMatchedFive.c --setup ~/orcd/scratch/orch/out/X245/five/run-33294629-0/project/lean-pressure/.lake/build/ir/QS/Data/ClockHarmonicMatchedFive.setup.json --json
+error: QS/Data/ClockHarmonicMatchedFive.lean:18:2: (kernel) deterministic timeout
+✖ [7699/7701] Building QS.Data.ClockHarmonicHalfFive (150s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X245/five/run-33294629-0/project/lean-pressure/QS/Data/ClockHarmonicHalfFive.lean -o ~/orcd/scratch/orch/out/X245/five/run-33294629-0/project/lean-pressure/.lake/build/lib/lean/QS/Data/ClockHarmonicHalfFive.olean -i ~/orcd/scratch/orch/out/X245/five/run-33294629-0/project/lean-pressure/.lake/build/lib/lean/QS/Data/ClockHarmonicHalfFive.ilean -c ~/orcd/scratch/orch/out/X245/five/run-33294629-0/project/lean-pressure/.lake/build/ir/QS/Data/ClockHarmonicHalfFive.c --setup ~/orcd/scratch/orch/out/X245/five/run-33294629-0/project/lean-pressure/.lake/build/ir/QS/Data/ClockHarmonicHalfFive.setup.json --json
+error: QS/Data/ClockHarmonicHalfFive.lean:18:2: (kernel) deterministic timeout
+Some required targets logged failures:
+- QS.Data.ClockHarmonicMatchedFive
+- QS.Data.ClockHarmonicHalfFive
+error: build failed
+Command exited with non-zero status 1
+wall 1788.02 s, user 1357.53 s, system 84.18 s, largest process RSS 22613296 KiB
+rc=1 end 2026-12-16T14:26:11-05:00

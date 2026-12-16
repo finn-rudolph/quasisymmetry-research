@@ -85,7 +85,7 @@ case ${3:-audit} in
              X257:41c4515) job=X257/weights ;;
              X221:70e643a) job=X221/tilt ;;
              X246:48790e5) job=X246/windows ;;
-             X245:e992fa0)
+             X245:e992fa0|X245:94d8a1a)
                case ${4:-} in four|five|q5) export harmonic_check=$4 ;; *) exit 2 ;; esac
                job=X245/$harmonic_check
                cache_job=33285112
@@ -118,6 +118,31 @@ case ${3:-audit} in
                cache_root=$repo/../out/X238/link
                cache=$cache_root/run-$cache_job-0/project/lean-pressure
                grep -Fq "Target checks X238 eb1cfa2" "$cache_root/slurm-$cache_job.out" ;;
+             X262:7d02856) job=X262/inputs ;;
+             X229:237de8c) job=X229/pull ;;
+             X261:2e3e3c4) job=X261/direct ;;
+             X229:b8fffbf) job=X229/half ;;
+             X229:ea5c99e) job=X229/line ;;
+             X261:47b25b0) job=X261/targets
+               cache_job=33301253
+               cache_root=$repo/../out/X261/direct
+               grep -Fq "Target checks X261 2e3e3c4" "$cache_root/slurm-$cache_job.out"
+               attempt=$(sed -n "s/^X261\/direct 2e3e3c4[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
+             X264:8061b6d) job=X264/rows ;;
+             X228:e041098) job=X228/tilt ;;
+             X228:ecb1c70) job=X228/tilt2 ;;
+             X257:e8579f3) job=X257/guards
+               cache_job=33302522
+               cache_root=$repo/../out/X245/five
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "Target checks X245 94d8a1a" "$cache_root/slurm-$cache_job.out" ;;
+             X266:d306801) job=X266/jets
+               cache_job=33302522
+               cache_root=$repo/../out/X245/five
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "Target checks X245 94d8a1a" "$cache_root/slurm-$cache_job.out" ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;

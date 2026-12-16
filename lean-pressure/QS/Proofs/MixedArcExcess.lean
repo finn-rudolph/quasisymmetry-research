@@ -1,7 +1,7 @@
 module
 
 public import QS.Proofs.MixedArcPure
-public import QS.Proofs.MixedArcWeightR43
+public import QS.Data.MixedArcWeights
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring

@@ -1,10 +1,7 @@
 module
 
 public import QS.Proofs.MixedArcRoots
-public import QS.Proofs.MixedArcJetRow
-public import QS.Proofs.MixedArcJetTurn
-public import QS.Proofs.MixedArcJetTorque
-public import QS.Proofs.MixedArcJetRho
+public import QS.Data.MixedArcAngularJets
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring

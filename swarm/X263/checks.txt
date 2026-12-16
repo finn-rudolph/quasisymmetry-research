@@ -1,0 +1,105 @@
+X263 selected output, 2026-12-16. Lean sources at 60e75b2, same tree under lean-pressure as ce8ec99.
+swarm/sw run X263 swarm/M232/xcheck_disk.py
+0 Df2 OK
+0 row (3, 1) OK
+0 row (3, 2) OK
+0 row (4, 2) OK
+0 row (4, 3) OK
+1 Df2 OK
+1 row (3, 1) OK
+1 row (3, 2) OK
+1 row (4, 2) OK
+1 row (4, 3) OK
+2 Df2 OK
+2 row (3, 1) OK
+2 row (3, 2) OK
+2 row (4, 2) OK
+2 row (4, 3) OK
+rows R31, R32, R42, R43 and Df2 of the Lean transcription agree with X157/disk.py: OK
+
+bash swarm/X263/recheck.sh generate
+12 recentered R21 identity: OK
+R21 = Q: OK
+R32 identity without the prescription of Df2: fails (52 terms): R32 contains Df2
+R32 identity after Df2 = prescription: OK
+ident(R32) = (w/6) D^2 R20 exactly on free jets: OK
+wrote lean-pressure/scratch/X263row.lean 3b752da1390b3df8a702ef3e68b24305e4f08f066283a7dba41138f0f392bc7a
+1a3bed65242fda4442af030e470ac2e24a157a9b2d5efd762226eb55e822d3c2 RankRowsSources.lean
+8e3431267a17f7f4c759dce817ddd3ad2f9580c4f0196492df1316b4db66b42b RankMixedCubic.lean
+4d0f1ecf05cae7b4e88b630012c378e13a2af31c6b029008566f8669a581434c RankMixedInitial.lean
+296fc1857eac7a89599f20bfbe8740cc6cebad3c819cebc9c3f80f9a43753344 RankMixedQuartic.lean
+5c70c9b4eb2109ed48818e7e10909775690edb016bb1ff2db2be27c1eae6ab67 MixedArcCurveRows.lean
+5ebb9ea19cb38ab217cba786a9c2ee4fff1700f721f73467fb98d6e2e727228e MixedArcWeights.lean
+53714c639e7d2840206968fc56e4c05a9d83d71179904c2934caf0547ebf5b47 MixedArcOrders.lean
+05d62df471c758da921d0c4a90863b253dd2f24fd7b8b51ad6440218cc73c7b9 MixedArcPullback.lean
+5856bf6c63f2d4ce3136858d38eed9ed1f9d72f1632fd4bac732126f3e83cde6 MixedArcCompatibility.lean
+dea15ba37cb384e77b7dc7a55edc338bd02cd0682734ce1af337806e94ea3b79 MixedArcAngularJets.lean
+06a6c629ed796a5e56adc3e6af3e99fa7404205bb7a8c0825287c4c5f79bec1e MixedArcObstruction0.lean
+db9ead212090906426464e3f1c23877dc6d5174c2759ce563bd068fe96f5f8ec MixedArcObstruction1.lean
+37a5bf306895514e02d220a96899a3ca2b6a74f9ab1ca3cda65b4ff1691969ce MixedArcObstruction2.lean
+4a40427450d00e420bedf4c4d384a6976102ccfc170c118d2fe1403fa992ed5f MixedArcFace.lean
+fd2 15 identical terms {'w': 0, 'iw': 2, 'm': 2, 'f': 0} max x,y orders 1 2
+r31 55 identical terms {'w': 1, 'iw': 1, 'm': 3, 'f': 1} max x,y orders 3 3
+r42 331 identical terms {'w': 1, 'iw': 2, 'm': 3, 'f': 1} max x,y orders 5 5
+r43 239 identical terms {'w': 2, 'iw': 1, 'm': 3, 'f': 1} max x,y orders 5 5
+X190 open-set solves modulo w*iw=1: W2_20 W2_11 W2_02 N2_20 N2_11 N2_02 L2_11 L2_02 W3_30 W3_21 W3_12 W3_03 N3_30 N3_21 N3_12 N3_03 L3_21 L3_12 L3_03 W4_31 W4_22 W4_13 W4_04 N4_31 N4_22 N4_13 N4_04 L4_22 L4_13 L4_04 I30
+Free R31 and R32 agree with M245 before derivative prescriptions
+Branch0 trial, three residuals, determinant and two differentiated constraints unchanged
+Branch1 trial, three residuals, determinant and two differentiated constraints unchanged
+Branch2 trial, three residuals, determinant and two differentiated constraints unchanged
+Taylor coefficients through degree three and deviations unchanged
+Face pseudo-division and exceptional factors unchanged
+Pulled, differentiated and homogenized rows unchanged
+CurveRows 5 conclusions unchanged
+Orders 9 conclusions unchanged
+Weights 4 conclusions unchanged
+
+Cluster job 33321193 at 3aab0e3 (QS.Data.RankMixedQuartic).
+wall 1490.15 s, user 3081.02 s, system 50.07 s, largest process RSS 16033108 KiB
+'QS.RankMixed.Four.eqR42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankMixed.Four.eqR43' depends on axioms: [propext, Classical.choice, Quot.sound]
+Target checks X263 3aab0e32bf03a90c39c5be8f838e52fa45aef0c1 passed.
+
+bash swarm/X263/recheck.sh roots
+All targets up-to-date (4571 jobs).
+✔ [7353/7369] Built QS.Proofs.RankMixedRows (13s)
+✔ [7355/7369] Built QS.Proofs.RankMixedMoving (4.2s)
+✔ [7356/7369] Built QS.Proofs.RankMixedMain (6.1s)
+✔ [7363/7417] Built QS.Proofs.BinormalMixedRigidity (3.2s)
+Build completed successfully (8077 jobs).
+'QS.RankRows.cf_invF_30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankRows.cf_invF_40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankRows.rep_eR31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankRows.rep_eR32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankMixed.row20_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankMixed.row32_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankMixed.row32_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankMixed.row31_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankMixed.Four.On.dg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankMixed.Four.eqR42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankMixed.Four.eqR43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankMixed.reduced_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankMixed.MixedArc.RegularJets.r43_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankMixed.MixedArc.SlowJets.r31_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankMixed.MixedArc.WeightedInputs.r42_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankMixed.MixedArc.LastInputs.r42_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankMixed.MixedArc.RiseInputs.spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankMixed.MixedArc.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankMixed.MixedArc.Angular.Point.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankMixed.formal_moving_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankMixed.moving_arc_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.BinormalMixedRigidity.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.BinormalMixedRigidity_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankSlice.row_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankSlice.row_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankSlice.moment_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.BinormalSliceRigidity.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.BinormalSliceRigidity_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Extra application in 16 with a full dependency on 13, QS.Tests.OneCircleWitness
+✔ [7831/7891] Built QS.Tests.RankSliceInterfaces (3.0s)
+✔ [7847/7891] Built QS.Proofs.TransverseInvSpeed (15s)
+✔ [7895/7915] Built QS.Proofs.TransverseInvThreeRows (38s)
+✔ [7913/7915] Built QS.Proofs.TransverseInvMd (178s)
+[sw] stopped after 3500s (SW_TIMEOUT=<seconds> for a longer limit). Unfinished, not a Lean error: exit 3
+ORCH is batching the remaining test with X261/targets on combined sources.

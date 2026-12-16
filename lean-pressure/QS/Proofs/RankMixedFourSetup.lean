@@ -31,17 +31,21 @@ theorem On.hb (H : On d J) : d.c.b = 0 := H.hL.2.1
 theorem On.hj (H : On d J) : d.c.j = 0 := H.hL.2.2.1
 theorem On.hd (H : On d J) : d.c.d₃ = 0 := H.hL.2.2.2.2 H.he
 
+
+theorem On.common (H : On d J) : LFrame d J := ⟨H.reg, H.ric, H.hL, H.hd⟩
+
+theorem On.prescribe (H : On d J) (n : ℕ) :
+    gF d H.reg.isOpen (n + 1) = (δ H.reg.isOpen)^[n] (efd2 d H.reg.isOpen) :=
+  gF_eq_iter H.reg H.ric H.hb H.hL H.he H.h20 n
+
 include H
 
 theorem On.unit (p : J) : d.K p * (d.K p)⁻¹ = 1 := mul_inv_cancel₀ (K_ne H.reg p)
 
-theorem On.tau (p : J) : d.τ p = ev p (gy d H.reg.isOpen 0) + d.c.I := by
-  rw [ev_gy0 H.reg p, sub_add_cancel]
+theorem On.tau (p : J) : d.τ p = ev p (gy d H.reg.isOpen 0) + d.c.I := H.common.tau p
 
 theorem On.tilt (p : J) :
-    deriv d.s p = -1 - 2 * ev p (gy d H.reg.isOpen 0) * (d.K p)⁻¹ := by
-  rw [H.ric p p.2, H.hh, H.hb, ev_gy0 H.reg p, div_eq_mul_inv]
-  ring
+    deriv d.s p = -1 - 2 * ev p (gy d H.reg.isOpen 0) * (d.K p)⁻¹ := H.common.tilt p
 
 theorem On.df (p : J) : deriv (d.f 2) p = ev p (efd2 d H.reg.isOpen) := by
   rw [← ev_gF1 H.reg H.hb p, gF_eq_iter H.reg H.ric H.hb H.hL H.he H.h20 0]

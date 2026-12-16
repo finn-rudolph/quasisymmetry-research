@@ -1,7 +1,7 @@
 module
 
 public import QS.Proofs.MixedArcHigher
-public import QS.Proofs.MixedArcSlowRows
+public import QS.Data.MixedArcCurveRows
 public import QS.Proofs.MixedArcSlowBalance
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination

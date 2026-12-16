@@ -1,0 +1,189 @@
+cluster_out.py copy of job 33299279 (request X245/q5), 12-16 14:30 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33299279|X245-q5|mit_preemptable|FAILED|1:0|00:00:28|03:00:00|2026-12-16T14:27:37|2026-12-16T14:28:05|0|node2318|2|380G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X245/q5/slurm-%j.out
+33299279.batch|batch||FAILED|1:0|00:00:28||2026-12-16T14:27:37|2026-12-16T14:28:05||node2318|2||3054104K||
+33299279.extern|extern||COMPLETED|0:0|00:00:28||2026-12-16T14:27:37|2026-12-16T14:28:05||node2318|2||||
+
+== Slurm log slurm-33299279.out (18945 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X245/q5/slurm-33299279.out
+host node2318 job 33299279 restart 0 start 2026-12-16T14:27:42-05:00 checkout 7da808609: swarm/ORCH/cluster/pressure_merged.sh X245 28346e74fae940a2b2c2906b78e6266688bdc2a4 targets q5 pool
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X245/q5 28346e74fae940a2b2c2906b78e6266688bdc2a4, attempt run-33299279-0
+Private project in pool/out/X245/q5/run-33299279-0
+cp: preserving permissions for ‘.lake/build/ir/QS/Proofs/CoreActionReturn.c’: Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/CoreActionReturn.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/CoreActionPeriod.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/CoreActionExtend.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/CoreActionExtension.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/PropagateFlat.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/CoreRotationBasics.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/PrimitiveRankProjection.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/PrimitiveRankProfile.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/PropagateFlat.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/PropagateFlat.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroCircleScale.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/CoreRotationBasics.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/CoreRotationBasics.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroMomentCurve.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroMomentPeriodic.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroMomentBracketCross.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroMomentFrenet.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/PropagateFlow.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/PrimitiveRankProjection.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/PrimitiveRankProjection.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/SingularDefectProjection.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/SingularDefectProjection.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroCircleCore.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroMomentExampleLabel.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroMomentExampleLabel.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroMomentJetTransport.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroMomentExampleCircle.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroMomentExampleCircle.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroMomentJets.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/OneCircleBranch.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroMomentMeans.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/PropagateCore.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/AngularAssemblyAxis.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/PrimitiveRankHessian.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/PrimitiveRankHessian.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroCircleCore.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroCircleCore.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroMomentJetTransport.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroMomentJetTransport.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroMomentJets.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/SingularDefectFlat.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroMomentExampleStar.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/JointBoozerAtlas_witness.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/RotationExampleCore.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/MomentFieldDependenceRoot.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/MomentFieldDependenceRoot.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/RotationExamplePoloidal.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/JointBoozerAtlas_witness.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/JointBoozerAtlas_witness.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/AxialStrength_witness.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/RotationExampleCore.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/RotationExampleCore.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/AngularDefect_witness.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/AxialStrength_witness.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/AxialStrength_witness.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ForceFreeExampleField.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/RotationExamplePoloidal.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/RotationExamplePoloidal.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/AngularDefect_witness.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/AngularDefect_witness.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/RegularAngularAction_witness.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/RegularActionSign.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ForceFreeExampleField.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ForceFreeExampleField.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ForceFreeExampleSolid.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/RegularAngularAction_witness.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/RegularAngularAction_witness.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/RegularActionSign.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/RegularActionSign.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/RegularActionMain.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ForceFreeExampleSolid.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ForceFreeExampleSolid.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ForceFreeExampleChart.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/RegularActionMain.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/RegularActionMain.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/RegularAngularAction.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ForceFreeExampleChart.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ForceFreeExampleChart.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ForceFreeExampleLeaf.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/RegularAngularAction.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/RegularAngularAction.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ForceFreeExampleLeaf.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ForceFreeExampleLeaf.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ForceFreeExampleFilling.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/MagneticTimeAnalytic_witness.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/CircleRotation_witness.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/CircleRotation_witness.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/PressureP6Rigidity.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/DefiniteCircle_witness.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/DefiniteCircle_witness.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/CoreExampleSquare.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/CoreExampleSquare.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/PressureP6Rigidity_witness.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/CoreTraceContinuation.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/CoreTraceContinuation.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/RankMixedTableSources.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ResonantAzimuthal_witness.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ResonantAzimuthal_witness.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ResonantAzimuthal.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/MagneticTimeBounds.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/MagneticTimeBounds.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/SingularDefectTransfer.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/SingularDefectNilpotent.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/PressureP6Rigidity.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroCircleFrenet.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroCircleFrenet.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/DefiniteCircle.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/CircleRotation.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/OneCircleSimilar.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/OneCircleSimilar.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/OneCircleAxis.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/PrimitiveRanks_witness.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/SingularDefectBounds_witness.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroMomentTraceCalculus.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroMomentBracketFlat.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/PrimitiveRanks_witness.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroMomentTraceCalculus.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroMomentTraceCurl.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroMomentTraceField.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/BinormalTraceRotation_witness.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/BinormalTraceRotation_witness.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/BinormalKernelRotation_witness.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/MomentFieldDependenceCore.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/BinormalKernelRotation_witness.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/MomentFieldDependenceCore.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/MomentFieldDependenceTransport.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroJoinLocal.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroJoinLocal.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/PrimitiveRankSignature.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroHessianCircle_witness.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroHessianCircle_witness.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroCircleAssembly.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroCircleAssembly.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/OneCircleMain.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/AngularAssembly.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/AngularAssembly.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/RankTransverseOpen.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/RankTransverseInvariant.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/PropagateRotation.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/RankMixedRows.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroPairingJoin_witness.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/CoreExampleRankOneFill.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/OneCircleMain.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/RankTransverseOpen.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/RankTransverseOpen.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/NonzeroPairingJoin_witness.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/RankTransverseInvariant.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/RankTransverseInvariant.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/MagneticTimeSteps.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/DefiniteChartSection.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/DefiniteChartSection.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/SingularDefectLift.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroMomentTransport.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroMomentTransport.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroPairingJoin_witness.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroMomentExampleQuartic.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroPairingJoin_witness.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroMomentExampleBalance.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/CoreExampleRankOneFill.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/CoreExampleRankOneFill.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/PrimitiveRankLabel.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/CoreActionExtension_witness.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/CoreActionExtension_witness.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/PrimitiveRankCubic.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/PropagateRotation_witness.c': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/PropagateRotation_witness.c.hash': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/ZeroHessianRotation_witness.setup.json': Disk quota exceeded
+cp: cannot create regular file '.lake/build/ir/QS/Proofs/NonzeroPairingJoin_witness.c': Disk quota exceeded
+cp: preserving times for '.lake/build/ir/QS/Proofs': Disk quota exceeded
+cp: cannot create directory '.lake/build/ir/QS/Data': Disk quota exceeded
+cp: cannot create directory '.lake/build/ir/QS/Lib': Disk quota exceeded
+cp: preserving times for '.lake/build/ir/QS': Disk quota exceeded
+cp: preserving times for '.lake/build/ir': Disk quota exceeded
+cp: preserving times for '.lake/build': Disk quota exceeded
+rc=1 end 2026-12-16T14:28:05-05:00
