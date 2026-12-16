@@ -1,4 +1,4 @@
-STATUS 17:39 | now: ORCH updated REGISTER.md hash and X274 interface.md | since last: both modular tests verified with scaled integral matrices in Python | next: Lean combined draft entered build slot
+STATUS 17:56 | now: core axioms and first kernel test, ORCH large direct check may need cluster | since last: all 16 modules through ClockProfileApplication built cb35808 | next: fast pivots and complete checks
 
 **Proposed interface for X274** in QS.Lib.ClockProfileColumn, namespace QS.ClockProfile
 ```lean
@@ -21,3 +21,5 @@ First pressure queue wait about seven minutes. The next batch combines files thr
 The generator moved to `lean-pressure/gen/clock_profile.py`. Use the command and hash in REGISTER.md. The new files ClockProfileDegree, ClockProfileReplace, ClockProfileBounds contain the proof draft. The combined scratch file now covers the entire draft, before testing the hints.
 
 Regenerated the leading data with the current Mathlib import path. The hash now starts cf5b55f5. See interface.md and modular.py for X274, with exact inputs and first test for the normalized matrices.
+
+`SW_MEM_GB=5 swarm/sw lean-pressure X273 lake build QS.Lib.ClockProfileApplication` passed through the generated data at cb35808 on the live worktree, before committing, with a letI style warning only. No change of hash. X274 may use this revision. ClockProfileApplication names `Kind.Projection` as the exact consumer I need. Its input from X273 is `Kind.Checked`, all finite arithmetic on the two profiles. All modules compile without any new admission. Checking the actual arithmetic in the kernel is the next test. Expect a possible cluster request for the direct check before any memory work.
