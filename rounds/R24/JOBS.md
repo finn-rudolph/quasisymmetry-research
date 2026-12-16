@@ -540,3 +540,12 @@ report).
 | 12-16 14:27 | X245/five | OUT | 33294629 | FAILED (exit 1:0) on mit_preemptable, node1802, 2 cores, 380G; start 12-16 13:55, end 12-16 14:26, elapsed 31 min (limit 02:30:00); no restart; batch step peak 28.4 GB. No gen_solve output in the log; it ends: `wall 1788.02 s, user 1357.53 s, system 84.18 s, largest process RSS 22613296 KiB`; shell_job rc=1. Logs `rounds/R24/cluster_out/X245_five/five_33294629.txt`. At e992fa0 both C52 checks hit the deterministic kernel timeout at line 18. No conclusion on C54. Give these direct checks an adequate finite heartbeat limit with a comment and regenerate. No new file splitting. |
 | 12-16 14:26 | X262/inputs | REQ | - | Cached affected pressure builds, tests, axioms and cert replays at 7d02856. 8 cores, 128 GiB, 2 h. Eleven Key sources byte-identical. See cluster/README.md. (swarm/X262/cluster/README.md) |
 | 12-16 14:27 | X262/inputs | SUB | 33300010 | 7d02856, private pressure build in pool, 8 cores and 128 GiB, 02:00:00 on mit_preemptable. |
+| 12-16 14:28 | X245/four | NOTE | 33294626 | Removed the redundant .lake/build of run-33294626-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 14:28 | X246/roots | NOTE | 33295924 | Removed the redundant .lake/build of run-33295924-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 14:28 | X254/four | NOTE | 33297467 | Removed the redundant .lake/build of run-33297467-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 14:28 | X254/cubic | NOTE | 33297472 | Removed the redundant .lake/build of run-33297472-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 14:28 | X220/spin7b | NOTE | 33297781 | Removed the redundant .lake/build of run-33297781-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 14:28 | X245/q5 | NOTE | 33298002 | Removed the redundant .lake/build of run-33298002-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 14:28 | X228/affine | NOTE | 33289940 | Removed the redundant .lake/build of run-33289940-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 14:28 | X238/jets | NOTE | 33273062 | Removed the redundant .lake/build of run-33273062-1 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 14:28 | X229/pull | REQ | - | Five joint J pullback tests on 237de8c from swarm/X229/NOTES.md. |

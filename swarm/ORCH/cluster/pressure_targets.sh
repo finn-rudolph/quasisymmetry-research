@@ -264,6 +264,10 @@ case "$lane:${revision:0:7}" in
     done
     echo "Target checks $lane $revision passed."
     exit 0 ;;
+  X229:237de8c)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.PlaceMixtureJCheck)
+    roots=(QS.PressurePlace.LiftJet.Spin.Pull.Branch.{qSlow,qMain,qExc,detMain,detExc}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
