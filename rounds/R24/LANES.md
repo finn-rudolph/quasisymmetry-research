@@ -1,4 +1,4 @@
-Last updated 2026-12-16 13:03 by the orchestrator
+Last updated 2026-12-16 13:04 by the orchestrator
 
 # Round 24: lanes
 
@@ -63,8 +63,6 @@ From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The fo
 X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md), Astra xhigh, deferred until full-proof profiling.
 
 X245 reserved for [The two final harmonic filters (25)](../../swarm/X245/BRIEF.md), Astra xhigh, after X211.
-
-X246 reserved for [Two rational-function obstructions on the clock curve (25)](../../swarm/X246/BRIEF.md), Astra xhigh, after X211.
 
 X254 reserved for [the simplest passing checks for 23](../../swarm/X254/BRIEF.md), Astra xhigh, after X225 and the corresponding X240 comparisons.
 
@@ -231,3 +229,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X229 | pole classes and mixtures in 21 | worktree, Astra xhigh, 14-15, 5 GB | 2026-12-16 12:05, 5 h | RUNNING. [Brief](../../swarm/X229/BRIEF.md). Link the local residue tests to the global comparisons. |
 | X257 | the shared unrestricted C42 row for 21 and 25 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 12:09, 5 h | RUNNING. [Brief](../../swarm/X257/BRIEF.md). Coordinate the general quartic input with X220 and the clock calculations. |
 | X255 | expansions at the two prescribed places in 28 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 12:37, 5 h | RUNNING. [Brief](../../swarm/X255/BRIEF.md). Supply the common expansion and check whether choosing the places first suffices. |
+| X246 | the rational function obstructions in 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 13:04, 5 h | RUNNING. [Brief](../../swarm/X246/BRIEF.md). Use the complex and real profiles with every exceptional parameter accounted for. |
