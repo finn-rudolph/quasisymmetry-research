@@ -1,4 +1,4 @@
-Last updated 2026-12-16 13:37 by the orchestrator
+Last updated 2026-12-16 13:41 by the orchestrator
 
 # Round 24: lanes
 
@@ -22,8 +22,7 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 - User approved the [staged cleanup](../../swarm/X252/result.md) at 14:40 on 15 Dec.
   [Calculation index](../../lean-pressure/CALCULATIONS.md). Keep named applications in Proofs.
   Finish X225. Defer X250’s shortcut for 23 unless a real obstacle appears.
-  1. Choose the simplest passing checks for 23 after X225 settles. Repair generation and
-     verify reproduction in scratch. Move bulk to Data. Leave X240's copies alone.
+  1. X254 handles 23. Keep the two endpoint decisions open until X240’s tests finish.
   2. Move 13's large checks together after X227 and dependent work settles.
      Coordinate X204, X226 and X227, including the scripts that read Lean files.
   3. Move 14's large checks after 13. Keep the index and generator links current.
@@ -64,8 +63,6 @@ The workstation was suspended 13:46–14:17 EST on 15 Dec. X214, X241, X244, X25
 From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The four unstarted proof briefs moved from M258–M261 to X187–X190.
 
 X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md), Astra xhigh, deferred until full-proof profiling.
-
-X254 reserved for [the simplest passing checks for 23](../../swarm/X254/BRIEF.md), Astra xhigh, after X225 and the corresponding X240 comparisons.
 
 X260 reserved for [the support estimates in 28](../../swarm/X260/BRIEF.md), Astra xhigh, after X255 integrates.
 
@@ -231,8 +228,9 @@ this table: the ID in the first column, the State in the last, starting with END
 | X221 | linear tilt at poles in 21 | worktree, Astra xhigh, 12-13, 5 GB | 2026-12-16 12:01, 5 h | PAUSED. 210 min left. [Conditional simultaneous elimination tested](../../swarm/X221/NOTES.md). Await 33291442 on 70e643a. |
 | X229 | pole classes and mixtures in 21 | worktree, Astra xhigh, 14-15, 5 GB | 2026-12-16 12:05, 5 h | RUNNING. [Brief](../../swarm/X229/BRIEF.md). Link the local residue tests to the global comparisons. |
 | X257 | the shared unrestricted C42 row for 21 and 25 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 12:09, 5 h | PAUSED. 226 min left. [C42, center and chart proofs checked](../../swarm/X257/NOTES.md). Q4 and weight checks passed. Await five. |
-| X255 | expansions at the two prescribed places in 28 | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 12:37, 5 h | RUNNING. Resumed 2026-12-16 13:36, 250 min left. [Common expansion proved](../../swarm/X255/result_1.md). Resolve duplicate riccati declaration in combined import. |
+| X255 | expansions at the two prescribed places in 28 | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 12:37, 5 h | ENDED. Integration pending. [Joint import and expansion checked](../../swarm/X255/result.md). Five comparisons open. Astra 38,321,928 tokens. |
 | X246 | the rational function obstructions in 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 13:04, 5 h | RUNNING. [Brief](../../swarm/X246/BRIEF.md). Use the complex and real profiles with every exceptional parameter accounted for. |
 | X245 | the two harmonic filters in 25 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-16 13:17, 5 h | RUNNING. [Brief](../../swarm/X245/BRIEF.md). Coordinate shared inputs with X257 and keep both phases in the forced harmonic equations. |
 | X258 | the shared equations for four mixed pole tests in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 13:29, 5 h | RUNNING. [Brief](../../swarm/X258/BRIEF.md). Use one projection for each profile and verify the link to the four applications. |
 | X259 | projective directions and the moving conic in 20 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 13:32, 5 h | RUNNING. [Brief](../../swarm/X259/BRIEF.md). Use a common argument for the angular chart and its overlap with the direction cover. |
+| X254 | moving the large checks for 23 to Data | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 13:41, 5 h | RUNNING. [Brief](../../swarm/X254/BRIEF.md). Repair the generator and move the verified calculations. Await X240 on both endpoints. |
