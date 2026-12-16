@@ -403,3 +403,4 @@ report).
 | 12-16 11:53 | X227/path | SUB | 33279444 | 9122517, targeted cached pressure build, 8 cores and 64 GiB, 04:00:00 on mit_preemptable. |
 | 12-16 11:54 | X227/path | OUT | 33279444 | Cancelled while pending. X256 proved both polar rows in TransverseInvPath before the job started. Check the combined revision instead. No check ran. |
 | 12-16 11:55 | X228/affine | REQ | - | Build and check 21 affine pole tests at 4ab8ae0, 2 cores 32 GiB 45 min with pressure cache. Local direct check reached 5 GiB. See cluster/README.md. (swarm/X228/cluster/README.md) |
+| 12-16 11:59 | X228/affine | SUB | 33280189 | 4ab8ae0, targeted cached pressure build, 2 cores and 32 GiB, 00:45:00 on mit_preemptable. |
