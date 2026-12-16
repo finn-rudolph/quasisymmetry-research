@@ -1,4 +1,4 @@
-Last updated 2026-12-15 15:27 by the orchestrator
+Last updated 2026-12-16 10:48 by the orchestrator
 
 # Round 24: lanes
 
@@ -50,6 +50,8 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
+The usage interruption from 15 Dec 15:30 to 16 Dec 10:48 left X224, X238, X218 and X241 with 246, 285, 293 and 57 min respectively. Preserve their worktrees and threads. Resume X224, X238 and X218 at 10:49. X241 awaits the combined check.
+
 The workstation was suspended 13:46–14:17 EST on 15 Dec. X214, X241, X244, X250, X239 and X251 retain the lost 31 minutes if needed.
 
 From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The four unstarted proof briefs moved from M258–M261 to X187–X190.
@@ -74,7 +76,7 @@ X246 reserved for [Two rational-function obstructions on the clock curve (25)](.
 
 X254 reserved for [the simplest passing checks for 23](../../swarm/X254/BRIEF.md), Astra xhigh, after X225 and the corresponding X240 comparisons.
 
-Next free IDs: M262 (Claude, on hold), X254 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M262 (Claude, on hold), X255 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -210,7 +212,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X215 | level six rigidity and a definite axis | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 09:17, 5 h | ENDED. [29 and 30 follow from other companions](../../swarm/X215/result.md). Astra 13,969,209 tokens. |
 | X214 | four equations with an independent clock | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 10:22, 5 h | PAUSED. [Pulse calculation](JOBS.md) pending. Five slow comparisons also open. Resume from 0d32a6c. |
 | X237 | the compact velocity identities at the isotropic boundary | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 10:38, 5 h | ENDED. [Compact velocities proved](../../swarm/X237/result.md). Astra 10,875,346 tokens. |
-| X241 | logarithmic balances at curvature poles | worktree, Astra xhigh, 14-15, 5 GB | 2026-12-15 10:56, 5 h | RUNNING. [Brief](../../swarm/X241/BRIEF.md). Prove three end estimates of 25, including the fractional resonance. |
+| X241 | logarithmic balances at curvature poles | worktree, Astra xhigh, 14-15, 5 GB | 2026-12-15 10:56, 5 h | PAUSED. [Brief](../../swarm/X241/BRIEF.md). Prove three end estimates of 25, including the fractional resonance. |
 | X219 | signed limits at zero curvature | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-15 11:14, 5 h | PAUSED. Eight certificate lemmas in four modules for cluster verification. See `X219:swarm/X219/result.md`. |
 | X232 | the mixed equilibrium at the quartic threshold | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 11:24, 5 h | ENDED. [Witness 14 proved](../../swarm/X232/result.md). Astra 28,471,750 tokens. |
 | X233 | both signs of the definite primitive | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 12:42, 5 h | ENDED. [Witness 17 proved](../../swarm/X233/result.md). Astra 8,195,455 tokens. |
@@ -220,11 +222,11 @@ this table: the ID in the first column, the State in the last, starting with END
 | X247 | the vertical control and moving transverse arc | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 13:23, 5 h | ENDED. [Witness 13 proved](../../swarm/X247/result.md). Astra 9,403,261 tokens. |
 | X250 | mathematical simplifications in the pressure proof | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-15 13:26, 5 h | ENDED. [Five local arguments accepted with scope conditions](../../swarm/X250/REVIEW.md). Astra 29,786,859 tokens. Referee 11,685,565 tokens. |
 | X239 | the geometric classification of projective directions | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 13:29, 5 h | ENDED. [Geometry accepted modulo the finite span](../../swarm/X239/REVIEW.md). Astra 15,763,746 tokens. Referee 2,067,801 tokens. |
-| X251 | the weighted section for three projective arguments | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 13:37, 5 h | ENDED. Integration pending. [Direct weighted section accepted](../../swarm/X251/REVIEW.md). Astra 33,263,241 tokens. Referee 2,885,480 tokens. |
+| X251 | the weighted section for three projective arguments | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 13:37, 5 h | ENDED. [Direct weighted section accepted](../../swarm/X251/REVIEW.md). Astra 33,263,241 tokens. Referee 2,885,480 tokens. |
 | X252 | publication choices for generated algebra | repository, Astra xhigh, 6-7, 3 GB | 2026-12-15 14:25, 1 h | ENDED. [Review](../../swarm/X252/result.md) and [calculation index](../../lean-pressure/CALCULATIONS.md). Direct Astra follow-up on 2–3. |
 | X224 | the shorter fast point argument in 20 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 14:36, 5 h | RUNNING. [Brief](../../swarm/X224/BRIEF.md). Implement X250’s direct contradiction at the fast point in 20. |
 | X240 | matched timings for the generated pressure checks | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-15 14:37, 5 h | PAUSED. Waiting for 10 [cluster comparisons](JOBS.md). Provisional report at 32a95e5. Resume after results. |
-| X234 | pressure disk examples for 18 and 19 | worktree, Astra xhigh, 12-13, 5 GB | 2026-12-15 14:51, 5 h | ENDED. Integration pending. [Both disk witnesses proved](../../swarm/X234/result.md). Astra 6,145,177 tokens. |
+| X234 | pressure disk examples for 18 and 19 | worktree, Astra xhigh, 12-13, 5 GB | 2026-12-15 14:51, 5 h | ENDED. [Both disk witnesses proved](../../swarm/X234/result.md). Astra 6,145,177 tokens. |
 | X253 | the meridian via the joint atlas in 42 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-15 14:56, 5 h | ENDED. Integration pending. [Meridian transport via 01 proved](../../swarm/X253/result.md) in 42. Astra 10,285,588 tokens. |
 | X238 | the remaining ideal memberships in 27 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-15 15:15, 5 h | RUNNING. [Brief](../../swarm/X238/BRIEF.md). Prove the remaining H1 section with the simplest passing checks. |
 | X218 | the unrestricted pressure residual in 21 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 15:23, 5 h | RUNNING. [Brief](../../swarm/X218/BRIEF.md). Prove the exact projection from the unrestricted row, with the original guards. |

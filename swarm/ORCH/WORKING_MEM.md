@@ -188,8 +188,8 @@ Read in separate calls so no file is truncated.
   X174/REVIEW distinguishes geometric winding in 05 and marking in 42.
   For extra links from 18 to 03 see X175/REVIEW. For the algebraic model
   and physical inputs see X175/result, Proof and certificate obligations.
-- Proved 01–12, 14–15, 17–19, 24, 31–40 and 42. Witnesses 01–17, 31–38, 39 (two), 40, 41 (two) and 43 proved.
-  Ordinary check PASS, 92,713 declarations on e9ca0be, merged c0a6f49. Six-kernel checks
+- Proved 01–12, 14–15, 17–19, 24, 31–40 and 42. Witnesses 01–19, 31–38, 39 (two), 40, 41 (two) and 43 proved.
+  Ordinary check PASS, 92,956 declarations on 727d7f0, merged 831aeff. Six-kernel checks
   passed 01–11, 17–19, 31–33, 36–38, 42 and the first twenty-five proved witnesses, excluding witness 12. See their evidence files.
 - Use swarm/ORCH/pressure_proof_review.sh with Astra xhigh for proof lanes
   reporting a GAP, a failed check, new open lemmas or unfamiliar
@@ -770,20 +770,20 @@ Read in separate calls so no file is truncated.
 
 - X251/section at cddfb51, 33141005, 192 GiB 90 min, two modules and five roots. Keep main JOBS at integration.
 
-- X251 accepted at e1c0814, no open lemma or GAP. H1 section still open in 27. Direct check PASSED on cddfb51, five roots. Preserve the private cache of 33141005. Local copy in swarm/.state/X251.artifacts, nine module hashes and output.tar.gz. Combined with X234 fda6a39 at 727d7f0, main JOBS and X251 version of ShellDirectionCut. Lake --no-build confirmed all 7205 jobs current. Incremental audit started 15:14.
+- X251 accepted at e1c0814, no open lemma or GAP. H1 section still open in 27. Direct check PASSED on cddfb51, five roots. Preserve the private cache of 33141005. Local copy in swarm/.state/X251.artifacts, nine module hashes and output.tar.gz. Combined with X234 fda6a39 at 727d7f0, main JOBS and X251 version of ShellDirectionCut. Lake --no-build confirmed all 7205 jobs current. Incremental audit passed 15:35. Integrated 831aeff.
 
 - X253 prepared for X250's atlas argument in 42 after review.
   X241/certificates.md on its branch identifies separate disk identities
   in 25 for dedicated certificate lanes. Check overlaps before assigning.
 
 - X224/model 33145283 cancelled while pending. Model proved locally.
-  First N coefficient X224/first 33147041 on 6ea831e submitted.
+  First N coefficient X224/first 33147041 on 6ea831e cancelled while pending at writer request.
 
 - X224 started 2026-12-15 14:36 EST. Astra xhigh, 0-1, 5 GB, 5 h, worktree. the shorter fast point argument in 20. Implement X250’s direct contradiction at the fast point in 20.
 
 - X240 paused 15:26, 32a95e5, 252 min remaining. Resume after comparisons. Include preview and stripped logs. Preserve main JOBS and check results at exactly matching workloads.
 
-- X234 proved witnesses 18 and 19 at badd9e5. No new admissions or GAP. Integrate with next batch.
+- X234 proved witnesses 18 and 19 at badd9e5. No new admissions or GAP. Integrated at 831aeff.
 
 - X253 at 1e187a0 proved 42 via 01 with no new admission or GAP. Integrate next batch.
 
@@ -872,6 +872,8 @@ Read in separate calls so no file is truncated.
   translation Boozer form -> (B, u) pair.
 - The recipes for Lean lanes (worktrees, merges, cluster-built builds, option (a) copies, name clashes): this file
   at 7373d11 (`git show 7373d11:swarm/ORCH/WORKING_MEM.md`) and `swarm/ORCH/HOWTO.md`.
+
+- Usage outage 15 Dec 15:30 until 16 Dec 10:48. X224 (246 min), X238 (285 min) and X218 (293 min) to resume on original cores at 10:49. X241 has 57 min after Local check on bff4d6b. Keep existing untracked drafts and use the same threads. Cluster login available again. Review watcher events and all 15 results.
 
 ## Cluster
 

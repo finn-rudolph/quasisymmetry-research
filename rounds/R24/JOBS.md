@@ -333,3 +333,5 @@ report).
 | 12-15 15:26 | X240/repilot | SUB | 33146956 | Driver f32f1a6, private pressure comparison, 4 cores and 256 GiB, 4 h on mit_preemptable. |
 | 12-15 15:24 | X224/first | REQ | - | 6ea831e, direct check of QS.Proofs.AlgFastRowsFirst. 64 GiB requested in NOTES at ffdec72. Two CPUs and 2 hours allocated. |
 | 12-15 15:27 | X224/first | SUB | 33147041 | 6ea831e, targeted cached pressure build, 2 cores and 64 GiB, 02:00:00 on mit_preemptable. |
+| 12-16 10:48 | X224/first | OUT | 33147041 | Cancelled while pending at the request of X224 on 15 Dec 15:29 after a correction to a zero coefficient. No check ran. |
+| 12-15 15:26 | X241/local | REQ | - | Cached combined QS.Proofs.ClockCurveExclusionLocal and eight axiom checks, bff4d6b. Reuse pressure caches. All six N reductions, 4 cores 120 GiB 90 min. See swarm/X241/cluster/README.md local. (swarm/X241/cluster/README.md) |
