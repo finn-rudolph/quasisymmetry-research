@@ -1,4 +1,4 @@
-STATUS 12:44 | now: CLUSTER REQUEST Q4 ed68689 | since last: C42 and Q4 applications pass locally from closed tests as hypotheses | next: shared quintic inputs
+STATUS 12:52 | now: quintic source identifications | since last: C42, Q4 jobs registered by ORCH, both degree-five rows measured | next: shared C52 and C54 application
 
 ORCH please relay b93c6bd to X220 now. Import QS.Data.ClockDiskInputRow42 for QS.PressurePlace.Quartic.row42 : Cert.CPoly. **Scale 120**, as 60 leaves halves. Variables exactly Quartic.expanded, including 31–34, 39–43, 44–47. Collected after only k·ki and n·ni reduction. The expected 2976 terms of weight ≥3 survive the indicated oscillator zeros. X220 supplies the high table and projection. My generator exposes row42(I,F) with I,Y,Z,F = before(). Added one draft row after PlaceProjection in the register.
 
@@ -28,3 +28,5 @@ printf '%s\n' 'module' 'import QS.Proofs.ClockDiskInputCurve' 'import QS.Proofs.
 ```
 
 Local targeted builds and axiom checks pass for c42_of_checks, q4_of_checks, both *_input_of_checks and the support test for F. No new or inherited admissions there. For 25 use Curve.c42_input with diskVars and Curve.q4_input with diskVars8. These set 31–34 to zero using pilot_of_active, retain every wave and regularize the representatives by corrected torsion. Q₄ uses slots 48 and 49 for D⁸p and D⁸Y. Its 17807-term integer row has scale 60. The generator verifies against 3 n A₀ + (D − 2p)A₁ with A the unsolved columns. New draft register row for ClockDiskInputRowQ4 after ClockDiskInputRow42.
+
+12:52 ORCH. A single unrestricted calculation for C1–C4 at degree five produced 84364 and 33493 terms in 4320 C52 and 8640 C54 (generator prototype, measured in 265 s, under 700 MiB). This is roughly 14 MB of final tables. I plan one direct joint kernel comparison with the actual recurrence. The two large stages alone have 191040 and 154989 terms, so this may exceed a few hundred GiB. Please advise via INBOX if the cluster budget precludes a direct test. Meanwhile I am proving the application and source identities. No change to either submitted job.
