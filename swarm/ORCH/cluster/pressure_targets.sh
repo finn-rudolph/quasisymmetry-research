@@ -330,6 +330,11 @@ case "$lane:${revision:0:7}" in
     bash ../swarm/X261/cluster/targets.sh "$out"
     echo "Target checks $lane $revision passed."
     exit 0 ;;
+  X274:8fa270f)
+    export LEAN_NUM_THREADS=1
+    build_targets QS.Lib.ClockSylvesterChecks
+    targets=(QS.Data.ClockSylvesterTests)
+    roots=(QS.ClockProfile.Witness.fastTests QS.ClockProfile.Witness.linearTests) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
