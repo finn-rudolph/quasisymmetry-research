@@ -426,3 +426,4 @@ report).
 | 12-16 12:49 | X238/link | SUB | 33287018 | eb1cfa2, targeted cached pressure build, 2 cores and 16 GiB, 00:30:00 on mit_preemptable. |
 | 12-16 12:50 | X257/q4 | REQ | - | Direct Q4 reduction at ed68689. 360 GiB, 2 h, one Lean thread. Link c42_input, q4_identity and q4_input from both caches after X257/c42. See swarm/X257/NOTES.md. |
 | 12-16 12:50 | X257/q4 | SUB | 33287153 | ed68689, targeted cached pressure build, 2 cores and 360 GiB, 02:00:00 on mit_preemptable. |
+| 12-16 12:51 | X229/cross | REQ | - | Pressure 21 at aa240cb. Build PlaceMixtureCrossElim and check both fractional eliminations on the cluster. Local test interrupted. 4 cores, 64 GiB, 90 minutes. See swarm/X229/NOTES.md. |

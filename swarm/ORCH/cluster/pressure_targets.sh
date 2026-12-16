@@ -131,6 +131,9 @@ case "$lane:${revision:0:7}" in
              QS.Lib.ClockDiskInputQ4Curve)
     roots=(QS.PressurePlace.Quartic.{checked_q4,checked_support,q4_of_checks}
            QS.ClockCurve.Curve.q4_input_of_checks) ;;
+  X229:aa240cb)
+    targets=(QS.Proofs.PlaceMixtureCrossElim)
+    roots=(QS.PressurePlace.LiftJet.Cross.{fifth_zero,half_zero}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
