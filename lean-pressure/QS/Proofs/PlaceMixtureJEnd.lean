@@ -12,15 +12,6 @@ namespace QS.PressurePlace.LiftJet.Spin.Pull
 
 open SpinEnd
 
-theorem guards {g V : ℂ} (hg : g*(4*V-1) = 2*V-1) (hn : g ≠ 0) :
-    4*V-1 ≠ 0 ∧ 2*V-1 ≠ 0 := by
-  have hd : 4*V-1 ≠ 0 := by
-    intro he
-    rw [he,mul_zero] at hg
-    have : (1:ℂ) = 0 := by linear_combination 2*hg+he
-    exact one_ne_zero this
-  exact ⟨hd,hg ▸ mul_ne_zero hn hd⟩
-
 theorem final_test : FinalTest := by
   intro F k x p Y t z h e r g a V M l hc
   have hp := parameters l

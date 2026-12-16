@@ -119,12 +119,12 @@ theorem moves_good (hp : Parameters e b.R g a V M) (h : b.tail e g a V)
   rcases hc with rfl|rfl|rfl|rfl|rfl|rfl <;> apply aux
   · norm_num [u,data,val]
   · norm_num [u,data]
-  · simpa [circle,val_subF,val,u,data,base] using hz
-  · simp [u,data,hn]
   · simp [D₀,val_subF,val,u,data,base,← hD,mul_comm a,mul_assoc,hp.na]
   · simp [u,data,hk]
   · simpa [val,u,data] using H.scale
   · exact hp.inv
+  · simpa [circle,val_subF,val,u,data,base] using hz
+  · simp [u,data,hn]
   · simpa [square,val,val_subF,u,data,base,sqF,pow_two,mul_assoc] using hp.square
   · simp [u,data,hp.na]
   · rw [pow_one]; exact H.link

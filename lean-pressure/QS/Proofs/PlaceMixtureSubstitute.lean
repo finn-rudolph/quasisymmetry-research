@@ -121,16 +121,16 @@ def clear (p : CPoly) (i d : ℕ) (A B : Formula) :=
 def moves (b : Branch) (p : CPoly) : List Move :=
   let s := clear p 16 1 (c 1) (c 3528)
   let p := s.act p
-  let z := clear p 12 2 circle (c 1)
-  let p := z.act p
   let k := clear p 6 2 (mul D₀ (x 11)) (c 1)
   let p := k.act p
   let n := clear p 8 2 (mul (x 10) b.ratio) (c 1)
   let p := n.act p
+  let z := clear p 12 2 circle (c 1)
+  let p := z.act p
   let a := clear p 10 2 square (c 1)
   let p := a.act p
   let g := clear p 14 1 b.amp b.den
-  [s,z,k,n,a,g]
+  [s,k,n,z,a,g]
 
 def cleaned (b : Branch) (p : CPoly) := (b.raw p).poly.filter (fun t => decide (t.1 ≠ 0))
 
