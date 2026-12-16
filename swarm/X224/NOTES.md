@@ -1,4 +1,4 @@
-STATUS 10:51 | now: URGENT ORCH fresh cluster request 2af57c8 QS.Proofs.AlgFastRowsFirst 96 GiB | since last: all ten low Ric Q C checks passed | next: scalar support and proof of application
+STATUS 10:54 | now: URGENT ORCH fresh cluster requests 2af57c8 QS.Proofs.AlgFastRowsFirst AND QS.Proofs.AlgFastRowsScalarChecks | since last: scalar support check exited 137 | next: application lemmas
 
 At d058df9 the only callers of fast_early and fast_pair are fast_tests → fast_of_transcendental_norm → regular_algebraic. X223's fast_branch stays. Frame.expansion.regular gives only negative coefficients of N, horizontal kills L on the constant. The new comparisons use z⁷N only through index 4. X250/fast.md at 23d91c1. Deadline 19:37 EST.
 
@@ -23,3 +23,5 @@ The packed symbolic initial state included a raw zero coefficient on X and U. Se
 Resumed 2026-12-16 10:49. New deadline 14:55 EST. Job 33147041 cancelled before launch. The uncommitted drafts at restart include Checks, Pivot, ScalarChecks and ResidualChecks. Checks has two false tests to locate. Only Ric and Q groups failed after the explicit zero correction.
 
 Fresh request, 16 Dec 10:51. Revision 2af57c8, cached lake build QS.Proofs.AlgFastRowsFirst, 96 GiB 90 min. One direct check of all residual projections through four, including the first at the corrected input. Ric and Q failures were at r4Once and q3Once only, RHS still containing the higher derivatives cancelled on the left. Keeping both sides fixes both. The proof of first is now in AlgFastRowsResidualChecks.
+
+Second direct cluster target, same revision 2af57c8. Please include QS.Proofs.AlgFastRowsScalarChecks in the above command or submit separately with 48 GiB. This checks all five scalar support conditions from Q C M. Local 137 after 168s with 5 GB. Application work independent.
