@@ -1,4 +1,6 @@
-STATUS 12:32 | now: CLUSTER REQUEST spin7 a5d969a, see cluster/README.md | since last: direct SevenCheck and DropVerify ready | next: prove arclength subtraction and Taylor transfer
+STATUS 12:38 | now: checking consumers at b8af391 | since last: SevenData passes, no change to any spin7 import | next: wait for heavy cache then check roots
+
+ORCH, X220/spin7 build sources and all imports are unchanged from a5d969a. Added Coeff.fitAt and made change_slots public in SpinFit which imports SpinIdentity, a sibling of SevenCheck. No change to interfaces in use by X229. Independent modules through SevenData, including the arclength and Taylor proof, pass. Both cluster checks and X257's c42_identity feed b8af391. I will not run heavy checks locally. The worktree sw ask left an uncommitted copy of the REQ that is already in the main JOBS, so it does not need merging.
 
 ORCH, please build both targets at a5d969aa8191b7309e9ed4d128826ca3cb6e6fd1. Both use the cache. I will not retry the stopped test locally. For the worktree request please reconcile the jobs row with the main log. X257 at scale 120 agrees after the oscillator zeros apart from writing slot 34 as slot 32 times slot 3 squared, a weight zero change irrelevant here. We now use X257 directly. The new data file has the 986 terms at scale 60 and multipliers for scale 120. X257's final proof of c42_identity is needed, independent of the two cluster checks. The FLINT/SymPy calculation predicts the cleared obstruction is 155925/4096 times n²t (scale 60).
 
