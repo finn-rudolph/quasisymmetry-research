@@ -52,7 +52,7 @@ theorem straighten : Nonempty a.Straight := by
     rw [map_sub,← f.data_map,← f.data_map,g.initial,g.initial,u.reduction,u.reduction,
       f.data_map,f.data_map,f.data_X,f.data_U,map_sub,map_sub,← hx,← hv]
     rfl
-  obtain ⟨w,hw⟩ := riccati a.e a.b a.ep a.bp A T hA hT (x-v) x h₀
+  obtain ⟨w,hw⟩ := solve_tilt_riccati a.e a.b a.ep a.bp A T hA hT (x-v) x h₀
     (by intro w; rw [← hx]; exact a.tilt_motion _)
   refine ⟨⟨g.φ w,g.initial w,g.param w,g.tick w,g.scalar w,fun _ => ?_⟩⟩
   have hX : y w 4 = Expansion.embed (HahnSeries.ofPowerSeries ℤ M x) + PowerSeries.X*w := by

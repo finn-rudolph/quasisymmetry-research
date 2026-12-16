@@ -46,7 +46,7 @@ theorem variable_varies : Varies (R := R) (fun v => X*v) := by
 
 variable {M : Type} [Field M] [CharZero M]
 
-theorem riccati (e b : ℕ) (he : 0 < e) (hb : 0 < b)
+theorem solve_tilt_riccati (e b : ℕ) (he : 0 < e) (hb : 0 < b)
     (A T : World M → World M) (hA : Varies A) (hT : Varies T)
     (a x : PowerSeries M)
     (h₀ : ∀ v, constantCoeff (A v) = Polynomial.C (HahnSeries.ofPowerSeries ℤ M a))
