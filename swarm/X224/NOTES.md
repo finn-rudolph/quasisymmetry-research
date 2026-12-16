@@ -1,4 +1,4 @@
-STATUS 15:28 | now: URGENT ORCH cancel 33147041 if still pending | since last: found a zero term in the constants | next: resubmit corrected direct N checks together
+STATUS 10:49 | now: resumed 16 Dec, diagnosing the draft low comparison identities | since last: verified preserved sources and outputs | next: send revised direct checks to ORCH
 
 At d058df9 the only callers of fast_early and fast_pair are fast_tests → fast_of_transcendental_norm → regular_algebraic. X223's fast_branch stays. Frame.expansion.regular gives only negative coefficients of N, horizontal kills L on the constant. The new comparisons use z⁷N only through index 4. X250/fast.md at 23d91c1. Deadline 19:37 EST.
 
@@ -19,3 +19,5 @@ Please run lake build QS.Proofs.AlgFastRowsFirst on 6ea831e, 64 GB. Direct kerne
 Small further simplification over X250. The known M₄ and Q₃ give 20 A Z plus a scalar once t is scalar. Hence N₃ is unneeded. For N₄ subtract (96 - 960 n I₂ - 192 b₀₂ - 96 pp) Q₄ in packed scales to remove V₄. The quadratic Z² coefficient is 9216 and the R coefficient is 4608 (t+3 I₂-ni pp). Differentiating twice gives P² and then once gives (t+3 I₂-ni pp) LR. C₃ - 18t Q₂ gives LR = n² t/4 plus scalar. This avoids a separate profile substitution and a general quadratic root argument.
 
 The packed symbolic initial state included a raw zero coefficient on X and U. Semantically fine but the sparse equality checks compare output lists free of zero terms. The other direct checks rejected this input. I am testing the corrected input and will send all direct N tests on this input shortly. A current result on First might help if already done.
+
+Resumed 2026-12-16 10:49. New deadline 14:55 EST. Job 33147041 cancelled before launch. The uncommitted drafts at restart include Checks, Pivot, ScalarChecks and ResidualChecks. Checks has two false tests to locate. Only Ric and Q groups failed after the explicit zero correction.
