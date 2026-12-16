@@ -5,6 +5,9 @@ import QS.Proofs.QuarticExampleHelix
 import QS.Proofs.QuarticExampleMoving
 import QS.Proofs.QuarticExampleRows
 import QS.Proofs.QuarticExampleLower
+import QS.Proofs.QuarticExampleRoot
+import QS.Proofs.QuarticExampleModes
+import QS.Proofs.QuarticExampleGeometry
 import QS.Statements.CubicFirstExclusion_witness
 import QS.Statements.PressureP6Rigidity_witness
 import QS.Statements.ParticularConics_witness
@@ -13,9 +16,22 @@ open QS
 #print axioms QuarticExample.helical
 #print axioms QuarticExample.rows
 #print axioms QuarticExample.inverse
+#print axioms QuarticExample.Scaled.check_ok
+#print axioms QuarticExample.root
+#print axioms QuarticExample.conic_Gc
+#print axioms QuarticExample.activate_P5
 #print axioms QuarticExample.Lower.lower
 #print axioms QuarticExample.fullSpeed
 #print axioms QuarticRigidity_witness.proof
+
+-- Controls. The inverse check fails if its constant term changes, an
+-- invalid substitution cannot certify zero, and byte overflow is rejected.
+section
+open QuarticExample
+example : zeroRow [(-2,0), (1,256^1 + 256^4)] = false := by decide +kernel
+example : Scaled.check (fun _ => Scaled.bad) 1 [] [(1,1)] = false := by decide +kernel
+example : (Scaled.mul ⟨1, [(1,255)]⟩ ⟨1, [(1,1)]⟩).den = 0 := by decide +kernel
+end
 
 -- The first clauses of companions 26, 29 and 22 respectively.
 example : ∃ d : PressureData, d.RegularOn Set.univ ∧ d.CompatibleOn Set.univ ∧
