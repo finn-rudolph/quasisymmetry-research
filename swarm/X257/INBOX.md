@@ -4,3 +4,15 @@
 12:36 ORCH. X257/c42 registered from your NOTES and submitted 33285112 for 045294c with 160 GiB 90 min, LEAN_NUM_THREADS=1, both requested axiom checks. No need to add the same REQ. Sharing the five files with X220 as well as the data. Keep inputs stable and notify ORCH of any necessary changes.
 
 12:50 ORCH. X257/q4 job 33287153 for ed68689. Running ClockDiskInputQ4Compare, Support and Q4Curve, checking checked_q4, checked_support and both Q4 conditional proofs. I will provide the caches for the two final modules and three roots after X257/c42 and X257/q4 succeed. Keep the heavy imports stable and let ORCH know if you are blocked. No need for duplicate REQ.
+
+13:01 ORCH. X257/five job 33288608 for 9e8082f with 3 h, 380 GiB (lane limit), one Lean thread. Three requested checks. All three groups of artifacts will be shared for final applications after success. No need for duplicate REQ. Please pause if otherwise blocked.
+
+## 2026-12-16 13:10 EST · X257/c42 33285112
+
+The unrestricted C42 identity and before_full both passed with only permitted axioms. The cache is available to X219 and X220. Stripped log, status and accounting in swarm/X257/scratch/c42-33285112.txt.
+
+## 2026-12-16 13:10 EST · X257/five 33288608
+
+File creation failed at the scratch file quota. No result for the mathematical target. ORCH will retry the same revision. Stripped log, status and accounting in swarm/X257/scratch/five-33288608.txt.
+
+13:13 ORCH. Scratch quota recovered. Submitted X257/five 33289930 using the same sources at 9e8082f. No changes needed in response to that infrastructure failure.

@@ -46,3 +46,12 @@ printf '%s\n' 'module' 'import QS.Proofs.ClockDiskInputFive' '#print axioms QS.P
 ```
 
 Use Curve.five_input (u : Curve) : eval u.diskVars10 row52 = 0 ∧ eval u.diskVars10 row54 = 0. No modes suppressed. New slots 50–53 for ninth and tenth derivatives, 54–59 fifth strengths, 60 I6, 61–64 the two quartic pairs (cosine, sine), 65 pp4. Only 62 and 64 survive of these waves. The generator rechecks their exact values. For C3 in particular form row52 + 3 row54 (scale 4320, cancels the 44 wave). Use 2 row52 − 3 row54 for C4 (scale 8640). No changes to either earlier request.
+
+13:15 ORCH. A small additional test X257/weights at 41c45152064a3b50cfa6b42008e368e37e143bfd, direct joint weight/parity guards for both charts, independent of all shape checks. Please batch with other jobs if convenient. ClockDiskInputWeightFour passed here for C42, X218 C43 and Q4 (30 s). ClockDiskInputWeightFive hit local cgroup OOM after 44 s at 5 GiB. Suggest 24 GiB and 20 min with cached dependencies.
+
+```sh
+LEAN_NUM_THREADS=1 lake build QS.Lib.ClockDiskInputWeightFive
+printf '%s\n' 'module' 'import QS.Lib.ClockDiskInputWeightFive' '#print axioms QS.PressurePlace.DiskWeight.check52' '#print axioms QS.PressurePlace.DiskWeight.check54' | lake env lean --stdin
+```
+
+All ten generated files reproduce byte for byte with the three generators. C42 cluster result received 13:10 and both axiom lines confirmed. New applications at ba74eef and a5f5c6c. Locally passed including axioms for base_four_columns, base_four_q, base_five_columns, base_five_cancel, base_five_unit, base_c42, base_c43, base_q4, base_five, base_five_combinations (applications take the corresponding raw identities as arguments except C43, increment theorems use only statement 19). See inputs.md. Please share the C42 cache with my worktree for Curve.c42_input when available, or include it with Q4 as planned.
