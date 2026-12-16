@@ -9,6 +9,9 @@ roots = ['QS.Quartic.Ellipse.Half.' + x for x in
          ('pu23_check', 'pv32_check', 'transferRemainder', 'pu23_rep', 'pv32_rep', 'transferC52')]
 roots += ['QS.QuarticRigidity_of', 'QS.PressureRows.proof', 'QS.ParticularConics.proof',
           'QS.QuarticRigidity.proof']
+extra = ['QS.Quartic.Ellipse.' + key for key in
+         ('Full.checks5', 'Half.y5_check', 'Full.lower', 'Full.last', 'Half.lower', 'Half.last')]
+extra += ['QS.Quartic.Tables.' + key for key in ('jc32_check', 'bq3_check', 'bq4_check')]
 modules = set()
 
 
@@ -27,7 +30,7 @@ source = (project / 'check.py').read_text()
 body = source.split('AXIOMS_LEAN = r"""')[1].split('#eval show CommandElabM')[0]
 probe.write_text('module\nimport Lean\n' +
     ''.join(f'import all {m}\n' for m in sorted(modules)) +
-    ''.join(f'#print axioms {n}\n' for n in roots) + body +
+    ''.join(f'#print axioms {n}\n' for n in roots + extra) + body +
     '#eval show CommandElabM Unit from do\n  let env ← getEnv\n' +
     '  for n in [' + ', '.join('``' + n for n in roots) + '] do\n' +
     '    let s := (qsCheckSorries env n).toList.map toString\n' +

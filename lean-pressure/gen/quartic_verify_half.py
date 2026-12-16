@@ -56,7 +56,7 @@ def compare(entry, value):
 def main():
     remainder()
     c = ReadOnly(2)
-    x,pu,pv = c.fourth(*c.small())
+    x,pu,pv = c.lower()
     I = fifth(2)
     e = b.hcO(5,b.addO(b.shiftUO(pu),b.shiftVO(pv)))
     y = (x[0],x[1],b.subO(x[2],b.mulO(b.B,b.cstO(5,b.const(1)),e)))

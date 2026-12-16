@@ -37,10 +37,13 @@ relation for $x,T$ and allows a pole argument for $x^2+T^2$.
 Alongside the [pole balances](gen/quartic_pole.py),
 the [bounded-$T$ calculation](gen/quartic_bound.py) isolates $-414720nx^{10}$.
 [`bsum_check` and the weight bounds](QS/Data/QuarticRigidityBoundSum.lean#L3956)
-use kernel reduction. [`FixedK.bounded_rows`](QS/Proofs/QuarticRigidityBounded.lean)
-applies them to the undivided cubic and quartic equations, including
-[the seventh and eighth derivatives of $T$](QS/Proofs/QuarticRigidityDeepInput.lean).
-For the [Jacobian correction](QS/Data/QuarticRigidityBoundQ4.lean#L9976),
+use kernel reduction. The [quadratic](QS/Data/QuarticRigidityJetQ2.lean#L59)
+and [cubic](QS/Data/QuarticRigidityJetC32.lean#L258) checks start from
+the defining shape. [`FixedK.bounded_rows`](QS/Proofs/QuarticRigidityBounded.lean)
+uses the undivided [cubic](QS/Data/QuarticRigidityBoundQ3.lean#L564)
+and [quartic](QS/Data/QuarticRigidityBoundQ4.lean#L3946) equations, including
+the seventh and eighth derivatives of $T$.
+For the [Jacobian correction](QS/Proofs/QuarticRigidityDeepInput.lean),
 $X_u,X_v$ differentiate the degree-four shape. Only $X_l$ takes its
 degree-three truncation, so it differentiates only supported jet variables.
 [`FixedK.exclude_zero_T`](QS/Proofs/QuarticRigidityLine.lean) specializes that
@@ -58,17 +61,22 @@ combines the [P5 pivots](gen/quartic_pivots.py) with the
 [final certificates](gen/quartic_rigidity.py). Full speed ($n=\omega$)
 uses $C_{52},C_{53},C_{54},Q_5$. Half speed ($n=2\omega$) needs only $C_{52}$.
 
-**Full-speed coefficients.** Both speeds use [`fourth`](QS/Proofs/QuarticRigidityRecurrence.lean)
-for the degree-four corrections. At full speed [`before_rep`](QS/Proofs/QuarticRigidityFullBefore5.lean)
-applies the same recurrence to the [normal](QS/Data/QuarticRigidityFullBefore5.lean#L8716)
-and [binormal](QS/Data/QuarticRigidityFullBefore5.lean#L16483) quintic corrections.
-[Two column lemmas](QS/Proofs/QuarticRigidityEntry.lean) read pressure
-coefficients from the shape and its wind. The first pair determines the
-[free displacement](QS/Proofs/QuarticRigidityFullFree5.lean).
-[`Full.last`](QS/Proofs/QuarticRigidityFullLast.lean) reads three pairs before
-this displacement and the $Q_5$ pair after the [wind update](QS/Proofs/QuarticRigidityFullReady5.lean).
+**Direct terminal coefficients.** [`step_ok`](QS/Proofs/QuarticRigidityRecurrence.lean)
+advances the shape with the free displacement for $n=a\omega$. In each
+degree the kernel checks all required columns of the same terminal
+polynomial together. [`Full.lower`](QS/Proofs/QuarticRigidityFullLower.lean)
+and [`Half.lower`](QS/Proofs/QuarticRigidityHalfLower.lean) apply the
+[full-speed](QS/Data/QuarticRigidityFullLowerJets.lean) and
+[half-speed](QS/Data/QuarticRigidityHalfLowerJets.lean) identities through
+degree four. At full speed [`checks5`](QS/Data/QuarticRigidityFullFifth.lean#L9579)
+computes all four P6 columns from the original inputs.
+[`Full.last`](QS/Proofs/QuarticRigidityFullLast.lean) applies `c_direct`
+and `q_direct` to those columns and their basis changes.
 
-**Half-speed coefficients.** [`raw_before_rep`](QS/Proofs/QuarticRigidityHalfDirect.lean)
+**Half-speed coefficients.** [`y5_check`](QS/Data/QuarticRigidityHalfY5.lean#L16069)
+computes the shape through the fifth Euler correction. The order and
+integer scales here fix the inputs to both endpoint calculations.
+[`raw_before_rep`](QS/Proofs/QuarticRigidityHalfDirect.lean)
 represents the shape before the free fifth-degree term.
 [`jetC52_check`](QS/Data/QuarticRigidityHalfC52.lean#L3416) checks the curl
 $3((P_v)_{32}-(P_u)_{23})$ on the [generated entries](gen/quartic_last.py).

@@ -170,13 +170,7 @@ def long_parts(g):
 
 def y_tables():
     """Shape prior to the longitudinal correction, read from the lower tables."""
-    n, l, t = (entry('Third','x3'+m) for m in 'NLT')
-    n = b.addO(n,entry('Fourth','a4'))
-    l = b.addO(b.subO(l,entry('Fourth','b4')),
-               b.mulO(b.B,entry('Fourth','f4'),b.powO(b.B,b.U,4)))
-    e = b.addO(b.shiftUO(entry('Third','pu3')), b.shiftVO(entry('Third','pv3')))
-    t4 = b.mulO(b.B,b.cstO(4,{0:1}),b.hcO(4,e))
-    return n, l, b.subO(b.subO(t,t4),entry('Euler5','t5'))
+    return tuple(entry('Y5','y5'+m) for m in 'NLT')
 
 
 def normal(g, I, y, parts):
@@ -399,7 +393,7 @@ def shape_keys():
     q = [(0,2),(2,0)]
     q2 = keys_product(keys_product(c,q),q)
     speed = norm(norm(c+keys_product(c,q))+keys_product(c,q2))
-    # Reconstruct the order of lon, jac, t4 instead of relying on the
+    # Reconstruct the order of lon and jac instead of relying on the
     # order of keys in the Python sparse dictionaries.
     ar,wi = [[list(entry('Y5', label+m)[1]) for m in 'NLT'] for label in ('ar','wi')]
     xp = [keys_product(a,b_) for a,b_ in zip(wi,ar)]
@@ -422,12 +416,8 @@ def shape_keys():
     long5 = norm(comb+keys_product(keys_product(speed,q),angle))
     lon = [k for k in norm(norm(norm(xp[0]+xp[1])+xp[2])+keys_product(rho,long5))
            if sum(k)==5]
-    n = norm(norm(list(entry('Third','x3N')[1]) + list(entry('Fourth','a4')[1])) + keys_product(c,lon))
-    pu = [(i+1,j) for i,j in entry('Third','pu3')[1]]
-    pv = [(i,j+1) for i,j in entry('Third','pv3')[1]]
-    t4 = keys_product(c,[k for k in norm(pu+pv) if sum(k)==4])
-    t = norm(norm(list(entry('Third','x3T')[1])+t4) + list(entry('Euler5','t5')[1]))
-    yl = norm(norm(list(entry('Third','x3L')[1])+list(entry('Fourth','b4')[1]))+[(4,0)])
+    yn,yl,t = [list(entry('Y5','y5'+m)[1]) for m in 'NLT']
+    n = norm(yn + keys_product(c,lon))
     return (n,yl,t), ar, rho, speed
 
 

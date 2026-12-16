@@ -1,8 +1,7 @@
 module
 
 public import QS.Proofs.QuarticRigidityQuintic
-public import QS.Lib.QuarticRigidityGrade
-public import QS.Lib.PressureFastKey
+public import QS.Lib.PressureQuarticKeyLemmas
 
 /-! Degree-five corrections. In the Jacobian the minors involve
 the updated normal displacement. Its degree is five, so the
@@ -44,6 +43,22 @@ theorem rep_Y (h4 : RepT x J B (Pressure.shape d 4) t)
       Pressure.degreePart (Pressure.euler d (Pressure.shape d 4)) 5) tt) :
     RepT x J B (Y d) ⟨t.N,t.L,subO t.T tt⟩ :=
   ⟨h4.1, h4.2.1, rep_sub h4.2.2 ht⟩
+
+/-- At the fifth step Euler uses the pressure through degree four. -/
+def start5 (x : TTab) : TTab :=
+  let u := PuO 4 (input 2 4) x
+  let v := PvO 4 (input 2 4) x
+  let e := addO (shiftUO u) (shiftVO v)
+  ⟨x.N, x.L, subO x.T (mulO B (cstO 5 [(1,0)]) (hcO 5 e))⟩
+
+theorem start5_ok {A w l₀ : ℝ} (h : ConicInput d J (↑(2 : ℕ)) A w l₀) :
+    RepT (vars d A w) J B (Y d) (start5 (four 2)) := by
+  have hi := input_ok h (n := 4) (by decide) le_rfl
+  have hx := (four_ok h).mono (m := 4+1) (by decide)
+  have he : Rep (vars d A w) J 5 (Pressure.euler d (Pressure.shape d 4))
+      (addO (shiftUO (PuO 4 (input 2 4) (four 2))) (shiftVO (PvO 4 (input 2 4) (four 2)))) :=
+    rep_add (rep_shiftU (rep_Pu hi hx)) (rep_shiftV (rep_Pv hi hx))
+  exact rep_Y (four_ok h) (rep_mul (rep_scalar_inv (by decide)) (rep_hc he le_rfl))
 
 theorem rep_Z (hy : RepT x J B (Y d) y) (hn : Rep x J B (normal d) c) :
     RepT x J B (Z d) ⟨addO y.N c,y.L,y.T⟩ :=

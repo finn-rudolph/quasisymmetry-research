@@ -43,7 +43,7 @@ public import QS.Data.QuarticRigidity{c.ns}Raw''')
 if __name__ == '__main__':
     for a in (1,2):
         c = Curve(a)
-        c.fourth(*c.small())
+        c.lower()
         r = Rows(a)
         r.prepare()
         basis(c,r,c.jets)

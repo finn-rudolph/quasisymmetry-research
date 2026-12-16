@@ -48,11 +48,17 @@ The 5 GB local run reached the memory cap on the same input.
 
 ## Production
 
-Revision ea768c87babb24ba334800be27fdbcf3d0a28d9d is the consolidated
-candidate with both original endpoint applications and all 41 data modules.
-Use it if directed by ORCH. A simpler passing trial can supersede part of
-this revision. Allow 4 cores, 320 GiB and 8 h for the cached production check.
-From the same directory run `bash ../swarm/X254/cluster.sh`. This builds 23
-and four tests, prints the axioms, and compares reachable open declarations
-against the pre-change baseline. The production script uses no historical
-trial sources or old generated files.
+Use the production revision in NOTES, with both X225 endpoint applications
+and all 30 data modules. Allow 4 cores, 384 GiB and 12 h for the cached
+production check. From `lean-pressure/` run `bash ../swarm/X254/cluster.sh`.
+
+1. Build the two long independent targets, the full fifth-degree reduction
+   and the whole half-speed chain through both endpoint applications.
+2. Build the full-speed application and the bounded constant-curvature checks.
+3. Build 23 and its four interface tests, print the axioms including those of
+   the new reductions, then compare the exact lists of reachable open
+   declarations against the pre-change baseline.
+
+Keep the private build tree available for a targeted retry if needed. No
+historical scripts, generated files from older pins, or package checks are
+used in this run.

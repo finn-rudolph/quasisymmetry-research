@@ -80,24 +80,10 @@ def tab(out, name, value):
     out.append(f'def {name} : OTab := some ({name}_N, {name}_T)\n')
 
 
-def checked(out, name, t, comp, *, correction=False):
+def checked(out, name, t, comp):
     tab(out, name, t)
-    options = """-- Reduce the complete longitudinal or Jacobian correction in one check.
-set_option maxHeartbeats 240000000 in
-set_option maxRecDepth 1000000 in
-""" if correction else ""
-    out.append(f'''{options}theorem {name}_check : eqvO
+    out.append(f'''theorem {name}_check : eqvO
     ({comp}) {name} = true := by
-  decide +kernel
-''')
-
-
-def triple(out, name, t, comp):
-    for k, value in zip('NLT', t):
-        tab(out, name+k, value)
-    out.append(f'''def {name} : TTab := ⟨{name}N, {name}L, {name}T⟩
-
-theorem {name}_check : eqvT ({comp}) {name} = true := by
   decide +kernel
 ''')
 
@@ -111,41 +97,12 @@ theorem jq2_check :
     finalCheck 64 64 jq2 3 (256 ^ 2) 1 0 (terminalO 2 (jetIns 2) (shapeO 2 (jetIns 2) 2) 2) = true := by
   decide +kernel''', 'public import QS.Lib.PressureInputEqv')
     I = inp(3)
-    x = b.shapeO(3, I, 2)
-    tt = b.mulO(b.B, b.cstO(3, b.const(1)), b.hcO(3, b.eulerO(3, I, x)))
-    y = (x[0], x[1], b.subO(x[2], tt))
-    a = b.mulR(b.B, I.k2i, b.hcO(3, b.longO(3, I, y)))
-    z = (b.addO(x[0], a), x[1], y[2])
-    bb = b.mulR(b.B, I.k, b.intVO(6, b.hcO(2, b.jacO(2, I, z))))
-    bf = (z[0], b.subO(z[1], bb), z[2])
-    c32 = row(b.terminalO(3, I, bf, 3), (0, 2), 24)
-    out = []
-    for name, t in zip(['jxN', 'jxL', 'jxT'], x):
-        tab(out, name, t)
-    out.append('''def jx : TTab := ⟨jxN, jxL, jxT⟩
+    c32 = row(b.terminalO(3,I,b.shapeO(3,I,3),3), (0,2), 24)
+    emit('JetC32', 'JetQ2', f'''def jc32 : CPoly := {poly(c32)}
 
-theorem jx_check : eqvT (shapeO 3 (jetIns 3) 2) jx = true := by decide +kernel
-''')
-    tab(out, 'jtt', tt)
-    out.append('''theorem jtt_check :
-    eqvO (mulO B (cstO 3 [(1, 0)]) (hcO 3 (eulerO 3 (jetIns 3) jx))) jtt = true := by
-  decide +kernel''')
-    tab(out, 'ja', a)
-    out.append('''theorem ja_check :
-    eqvO (mulR B (jetIns 3).k2i (hcO 3 (longO 3 (jetIns 3) ⟨jx.N, jx.L, subO jx.T jtt⟩))) ja = true := by
-  decide +kernel
-''')
-    tab(out, 'jb', bb)
-    out.append('''theorem jb_check :
-    eqvO (mulR B (jetIns 3).k (intVO (Nat.factorial 3)
-      (hcO (3 - 1) (jacO (3 - 1) (jetIns 3) ⟨addO jx.N ja, jx.L, subO jx.T jtt⟩)))) jb = true := by
-  decide +kernel
-
-def jbf : TTab := ⟨addO jx.N ja, subO jx.L jb, subO jx.T jtt⟩''')
-    emit('JetC32', 'JetQ2', '\n'.join(out) + '\n\n' + f'''def jc32 : CPoly := {poly(c32)}
-
+set_option maxRecDepth 65536 in
 theorem jc32_check :
-    finalCheck 64 64 jc32 24 0 0 2 (terminalO 3 (jetIns 3) jbf 3) = true := by
+    finalCheck 64 64 jc32 24 0 0 2 (terminalO 3 (jetIns 3) (shapeO 3 (jetIns 3) 3) 3) = true := by
   decide +kernel''')
     return q2, c32
 
