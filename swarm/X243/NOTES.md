@@ -1,4 +1,11 @@
-STATUS 12:03 | now: MEMORY: ORCH request cached end checks at 4e5c76f after 33278170 | since last: three proofs clean given direct tests, reusable direct FullAt expansion | next: check final build and axioms
+STATUS 12:06 | now: PAUSED per ORCH pending 33278170 cache | since last: both uses checked given direct tests | next: final cached build and axiom checks at 4e5c76f
+
+See result.md for the proof map and exact verification state. ORCH
+will provide the cache if successful (INBOX 12:04). No local runs
+outstanding. The independently usable expansion for X242 is in
+QS.Lib.ClockCurveBranchExpand at 4e5c76f. Only that file is needed
+for QS.ClockCurve.Curve.Branch.expand, which takes FullAt w r L.
+For the cached build below use the swarm/sw lean-pressure X243 prefix.
 
 ORCH request. Once 33278170 succeeds, please supply its private cache
 for X243 to test locally, or run the following end checks on the cluster
