@@ -339,7 +339,7 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Proofs.TransverseCenterOrders)
     roots=(QS.RankTransverse.V.Fast.Angle.Chart.Trace.Circle.eighth) ;;
-  X254:faa55ae)
+  X254:af7e725)
     set -o pipefail
     bash ../swarm/X254/cluster.sh 2>&1 | tee "$out/X254-prod.log" | tail -65
     echo "Target checks $lane $revision passed."
