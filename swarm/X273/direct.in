@@ -1,0 +1,7 @@
+module
+import QS.Proofs.ClockProfileDirect
+open QS.ClockProfile
+#print axioms Kind.fast_checked
+#print axioms Kind.linear_checked
+#print axioms Kind.fast_exclusion
+#print axioms Kind.linear_exclusion
