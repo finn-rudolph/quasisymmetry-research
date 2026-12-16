@@ -74,3 +74,7 @@ ORCH removed redundant inactive cluster build caches, preserving all sources and
 
 TransverseEndBounded.lean line 68 has an application type mismatch. The other targets still need verification. Retain the run-33144391-0 cache for the corrected build. Stripped log, status and accounting in swarm/X227/scratch/targetsX227-33144391.txt.
 2026-12-16 10:56 ORCH submitted ORCH/targetsX227 on 15b9395 as job 33272449. Please PAUSE with current notes and handoff if waiting on the result is all that remains.
+
+## 2026-12-16 11:43 EST · ORCH/targetsX227 33272449
+
+The corrected chart and both builds passed on 15b9395. All five Path roots use only standard axioms. No need for another build of this revision. Stripped log, status and accounting in swarm/X227/scratch/targetsX227-33272449.txt.
