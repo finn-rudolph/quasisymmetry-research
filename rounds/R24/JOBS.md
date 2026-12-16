@@ -696,3 +696,4 @@ report).
 | 12-16 18:26 | X274/direct | REQ | - | both modular determinant tests from the mixed profiles at 8fa270f. Two cores, 256 GiB, two hours, axiom checks per swarm/X274/direct.in. See swarm/X274/cluster/README.md. |
 | 12-16 18:27 | X274/direct | SUB | 33334038 | 8fa270f, targeted cached pressure build, 2 cores and 256 GiB, 02:00:00 on mit_preemptable. |
 | 12-16 18:41 | X272/eighth | REQ | - | 4644005. Direct eighth pressure coefficient for 13 with axiom report per X272 NOTES. Requested 2 cores, 32 GiB, 01:00:00. |
+| 12-16 18:43 | X254/prod | REQ | - | Production build of all 30 data modules for 23 at faa55ae, both endpoints, four interface tests and the axiom comparison per swarm/X254/cluster.md. Four cores, 384 GiB and twelve hours. |
