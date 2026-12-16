@@ -117,7 +117,11 @@ def relation (a b : ℂ) :=
 
 def Starts (p : Polynomial ℂ) (a b : ℂ) := p.coeff 0 = a ∧ p.coeff 1 = b
 
+def Short (m : ℕ) := j.x.natDegree ≤ m ∧ j.P.natDegree ≤ m ∧
+  j.y.natDegree ≤ m ∧ j.Z.natDegree ≤ m
+
 structure Test (s : Parameters) (j : JetData) (a b : ℂ) (m : ℕ) : Prop where
+  short : j.Short m
   x : Starts j.x (-Complex.I*s.n) ((-2*Complex.I*s.t)*s.base)
   p : Starts j.p 0 (Complex.I*s.t*(s.L-2)*s.base)
   y : Starts j.y s.t (s.t^2*(2-s.L)/s.n*s.base)

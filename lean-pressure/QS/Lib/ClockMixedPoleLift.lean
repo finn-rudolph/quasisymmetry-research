@@ -27,13 +27,15 @@ variable {u : Curve} {w : EndPlace u}
 theorem lift {x : Fin 4 → Ser} {a : Fin 4 → ℂ}
     (halg : ∀ i, x i ∈ u.E) (hc : ∀ i, w.small (x i - c (a i)))
     (hkill : ∀ (f : Gap w) (b : Fin 4 → ℂ), (∀ i, f.Has (x i) (a i) (b i)) → ∀ i, b i = 0)
-    (m : ℕ) : ∃ p : Fin 4 → Polynomial ℂ, ∀ i, Fits w m (x i) (p i) := by
+    (m : ℕ) : ∃ p : Fin 4 → Polynomial ℂ, (∀ i, Fits w m (x i) (p i)) ∧
+      ∀ i, (p i).natDegree ≤ m := by
   classical
   induction m with
   | zero =>
-    exact ⟨fun i => Polynomial.C (a i),fun i => by simpa [Fits,ev_C] using hc i⟩
+    exact ⟨fun i => Polynomial.C (a i),fun i => by simpa [Fits,ev_C] using hc i,
+      fun i => by simp⟩
   | succ m ih =>
-    obtain ⟨p,hp⟩ := ih
+    obtain ⟨p,hp,hnat⟩ := ih
     let y := fun i => x i-ev u (p i)
     have hy (i) : y i ∈ u.E := sub_mem (halg i) (ev_mem _)
     have hn := pow_ne_zero (m+1) (q_ne u)
@@ -67,7 +69,12 @@ theorem lift {x : Fin 4 → Ser} {a : Fin 4 → ℂ}
       exact one_ne_zero hj₀.const_zero
     choose b h using fun i => w.residue (u.mem_E.mp (div_mem (hy i) (pow_mem (q_mem _) _)))
       (he i) u.nz w.pole.ne
-    refine ⟨fun i => p i + Polynomial.C (b i)*Polynomial.X^(m+1),?_⟩
+    refine ⟨fun i => p i + Polynomial.C (b i)*Polynomial.X^(m+1),?_,?_⟩
+    case refine_2 =>
+      intro i
+      apply Polynomial.natDegree_add_le _ _ |>.trans
+      refine max_le (Nat.le_succ_of_le (hnat i)) ((Polynomial.natDegree_C_mul_le _ _).trans ?_)
+      rw [Polynomial.natDegree_X_pow]
     intro i
     unfold Fits
     convert h i using 1
@@ -91,7 +98,8 @@ variable {u : Curve} {w : EndPlace u} {r L t : ℂ}
 theorem Root.lift (hr : Root u.g) (h : Expansion w r L t) (ht : t ≠ 0) (hn : r ≠ 0)
     (m : ℕ) :
     ∃ x P y z, Fits w m u.x x ∧ Fits w m u.P P ∧ Fits w m (u.Y/u.k) y ∧
-      Fits w m (u.z/u.k) z := by
+      Fits w m (u.z/u.k) z ∧ x.natDegree ≤ m ∧ P.natDegree ≤ m ∧
+      y.natDegree ≤ m ∧ z.natDegree ≤ m := by
   let v : Fin 4 → Ser := ![u.x,u.P,u.Y/u.k,u.z/u.k]
   let a : Fin 4 → ℂ := ![-Complex.I*u.n,Complex.I*u.n,t,-u.n/(t*r)]
   have he (i) : v i ∈ u.E := by
@@ -113,8 +121,8 @@ theorem Root.lift (hr : Root u.g) (h : Expansion w r L t) (ht : t ≠ 0) (hn : r
     · exact ha
     · exact hy
     · exact hz
-  obtain ⟨p,hp⟩ := Mixed.lift he hc hh m
-  exact ⟨p 0,p 1,p 2,p 3,hp 0,hp 1,hp 2,hp 3⟩
+  obtain ⟨p,hp,hd⟩ := Mixed.lift he hc hh m
+  exact ⟨p 0,p 1,p 2,p 3,hp 0,hp 1,hp 2,hp 3,hd 0,hd 1,hd 2,hd 3⟩
 
 end QS.ClockCurve.Curve.Mixed
 
