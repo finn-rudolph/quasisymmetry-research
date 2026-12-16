@@ -316,6 +316,10 @@ case "$lane:${revision:0:7}" in
     roots=(QS.PressurePlace.Orbit.{spin_lift,spin_test,half_residual,finite_mixture,finite_data}
            QS.PressurePlace.LiftJet.Spin.{at_end,Pull.final_test}
            QS.ParticularPlaces.proof) ;;
+  X263:3aab0e3)
+    export LEAN_NUM_THREADS=4
+    targets=(QS.Data.RankMixedQuartic)
+    roots=(QS.RankMixed.Four.{eqR42,eqR43}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)

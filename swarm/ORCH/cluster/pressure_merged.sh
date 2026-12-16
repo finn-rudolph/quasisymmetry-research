@@ -157,6 +157,7 @@ case ${3:-audit} in
                attempt=$(sed -n "s/^X220\/joint 9db3ddc[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
                [[ $attempt =~ ^[0-9]+$ ]]
                cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
+             X263:3aab0e3) job=X263/quartic ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
