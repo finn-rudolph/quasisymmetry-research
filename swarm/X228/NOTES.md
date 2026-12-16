@@ -1,24 +1,18 @@
-STATUS 11:58 | now: PAUSED waiting for X228/affine at 4ab8ae0 after 5 GiB cap | since last: helper axiom checks passed, data reproduced | next: check cluster build and target axioms
+STATUS 14:26 | now: both affine tests proved | since last: 33289940 passed, size assertion removed, identical data | next: ORCH integration using main JOBS
 
-RESUME HERE after X228/affine. See cluster/README.md and Axioms.lean.
-Pressure code at 4ab8ae0 with no new admissions. Do not retry
-PlaceAffineChecks locally or split it before the cluster result.
-The direct build under the 5 GiB scope stopped during this target with
-launcher exit 137 at 11:53. The local log ended before a result. All
-dependencies built. The downstream proofs elaborated in scratch with the
-three comparisons temporarily stated as named hypotheses with sorry.
-The git version has decide +kernel for each. The two targets keep their
-exact statements, so the linter may report unused real and norm hypotheses.
+Read INBOX through 14:20 and the pressure guide at 6ce09a5. The size
+limit is removed. No affine work was split for size or local memory.
+No memory engineering in progress. One file carries all three direct
+Bézout identities. Lean computes the pullbacks and eliminations itself.
+The generator edit at b14dd9d removes the old size assertion. Regeneration
+and cmp against 4ab8ae0 passed, with no change to any Lean source.
 
-On success check the axiom log for both targets and write result.md.
-If a comparison fails, compare the affected branch's data and the outputs
-of Double.three or Linear.four (ascending base-256 codes, sign chosen by
-the first term). Only consider an optimization for an actual cluster issue.
-The worktree index is read-only under sandboxing. Use the approved git
-commands to commit named files and run swarm/sw sync X228 for lane files.
-The cluster request is recorded in this worktree's rounds/R24/JOBS.md
-at 157577b. As of 11:58 there is no corresponding row in the main
-checkout. ORCH needs to pick up the request from branch X228.
+The initial 5 GiB build was unfinished. The first cluster attempt failed
+on the scratch quota. Job 33289940 checked all three row comparisons,
+both exclusions and both orbit applications at 4ab8ae0. Standard axioms
+only for the four roots. Only the two downstream probes inherit sorryAx.
+Main has the full job history and the log at 4921c95. Removed the lane
+copy of the request so JOBS has no net diff. See result.md.
 
 Local checks completed before pausing (internally checked only).
 `swarm/sw run X228 lean-pressure/gen/place_affine.py` reproduces the
@@ -42,4 +36,4 @@ Map from lean-pressure/QS/Proofs/PlaceAffine*:
 - Bezout checks three integer identities from gen/place_affine.py.
   Checks connects them to the actual normalized rows. Register row draft
   X228 for QS/Data/PlaceAffine.lean added to lean-pressure/STATEMENTS.md.
-No mathematical GAP found. No INBOX at this update.
+No mathematical GAP found. No pending runs or requests.
