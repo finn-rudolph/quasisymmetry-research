@@ -1,4 +1,4 @@
-Last updated 2026-12-16 18:50 by the orchestrator
+Last updated 2026-12-16 18:55 by the orchestrator
 
 # Round 24: lanes
 
@@ -95,7 +95,11 @@ X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md
 
 X270 reserved for [the bounded integer comparisons in 25](../../swarm/X270/BRIEF.md).
 
-Next free IDs: M273 (Claude, on hold), X275 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X275 reserved for [the mixed matrices in 13 and 20](../../swarm/X275/BRIEF.md).
+
+X276 reserved for [the signed N row of 20](../../swarm/X276/BRIEF.md).
+
+Next free IDs: M273 (Claude, on hold), X277 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
