@@ -75,9 +75,13 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   For 25 use X211’s division of work and X241’s `certificates.md` with its
   referee’s qualification for A and shortcut for C. X257 owns the shared rows.
   For 28 use X214’s `slow.md` and first review.
-- X238/link depends on successful X238/jets. Use the successful attempt's
-  cache. The older X238 worktree lacks X251's proved `cut_span`. Check the
+- X238/link uses X238/jets attempt 1. The older X238 worktree lacks
+  X251's proved `cut_span`. Check the
   full closure of 27 on the combined revision.
+- X243 is prepared at `dca68dd`. Combine with X242 after review. Lake
+  accepted its three heavy checks. Rebuild the small branch application.
+- Combine X257/c42 and X257/q4 caches for the three consumers at `ed68689`.
+  X220 also needs C42. Check its first spin7 diagnostics before spin7b.
 - For X240 collect Slurm **batch step** CPU records for all trials.
   X254 takes 23 after the relevant comparisons. Follow its
   [brief](../X254/BRIEF.md). Never regenerate X209 endpoints in place before

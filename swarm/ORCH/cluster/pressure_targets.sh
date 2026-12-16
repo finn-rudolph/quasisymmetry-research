@@ -124,6 +124,13 @@ case "$lane:${revision:0:7}" in
              QS.Lib.IndependentClockDimensionLocus QS.Proofs.IndependentClockDimension)
     roots=(QS.IndependentClock.Horizon.Fiber.{Test.verified,linear_section,quadratic_sections}
            QS.IndependentClock.Horizon.{h1_section,exclude}) ;;
+  X257:ed68689)
+    # Reuse the C42 checks separately when linking both to the two applications.
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.ClockDiskInputQ4Compare QS.Lib.ClockDiskInputSupport
+             QS.Lib.ClockDiskInputQ4Curve)
+    roots=(QS.PressurePlace.Quartic.{checked_q4,checked_support,q4_of_checks}
+           QS.ClockCurve.Curve.q4_input_of_checks) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
