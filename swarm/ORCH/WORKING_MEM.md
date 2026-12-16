@@ -704,7 +704,7 @@ Read in separate calls so no file is truncated.
   incremental check passed in 3,697 s including the queue. Merged 6e19a28.
   39 and 40 proved. 29 and 30 depend on upstream lemmas.
 
-- X241 started 2026-12-15 10:56 EST. Astra xhigh, 14-15, 5 GB, 5 h, worktree. logarithmic balances at curvature poles. Prove three end estimates of 25, including the fractional resonance.
+- X241 started 2026-12-16 11:12 EST, resumed on 14-15 after usage pause, 57 min. Combined build passed at bff4d6b. Five roots closed and three depend on the nine disk tests. See axioms_33272051.txt. Keep main JOBS. X238/link at eb1cfa2 only after jets succeeds.
 
 - X219 paused at 3e8e1e5 at 13:00 after ~105 min. The ordinary
   pressure audit passed. Eight closed identities open in four modules.
@@ -755,7 +755,7 @@ Read in separate calls so no file is truncated.
 
 - X224 started 2026-12-15 14:36 EST. Astra xhigh, 0-1, 5 GB, 5 h, worktree. the shorter fast point argument in 20. Implement X250’s direct contradiction at the fast point in 20.
 
-- X240 started 2026-12-16 10:58 EST, resumed on 12-13 for 252 min. Review initial measurements. Send longU and longV when ready. Preserve main JOBS.
+- X240 paused at ef98fab at 11:09, 241 min left. 98 matched pairs. Resume after longU, longV, clip and stack with batch records. Preserve result.md as result_2.md and keep main JOBS.
 
 - X234 proved witnesses 18 and 19 at badd9e5. No new admissions or GAP. Integrated at 831aeff.
 
@@ -763,7 +763,7 @@ Read in separate calls so no file is truncated.
 
 - X238 started 2026-12-15 15:15 EST. Astra xhigh, 8-11, 5 GB, 5 h, worktree. the remaining ideal memberships in 27. Prove the remaining H1 section with the simplest passing checks.
 
-- X218 started 2026-12-15 15:23 EST. Astra xhigh, 2-3, 5 GB, 5 h, worktree. the unrestricted pressure residual in 21. Prove the exact projection from the unrestricted row, with the original guards.
+- X218 proved n_projection, n_residual and fast_degree at 606eb3f. 12 other steps remain for 21. Same certificate method as M220, no new open lemma. Integrate with X253 and X225. Staged an identical copy of 24 pressure files in X224 at 7725ac2. No need for duplicate proof.
 
 - Usage outage 15 Dec 15:30 until 16 Dec 10:48. X224 (246 min), X238 (285 min) and X218 (293 min) resumed on original cores at 10:49. X241 has 57 min after Local check on bff4d6b. Keep existing untracked drafts and use the same threads. Cluster login available again. 15 results registered. X253 combined at ea3afc4, ready to batch with X225.
 
