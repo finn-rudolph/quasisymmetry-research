@@ -1,4 +1,4 @@
-STATUS 17:32 | now: ORCH request Data register row ClockProfileLeading | since last: exact short degree and factor checks all six minors in Python | next: Lean weighted determinant lemma, waiting for pressure slot
+STATUS 17:36 | now: ORCH register row ready in REGISTER.md | since last: generated 218 KB short plans for all six minors and drafted proofs | next: batches to Lean, waiting 12+ minutes for current slot
 
 **Proposed interface for X274** in QS.Lib.ClockProfileColumn, namespace QS.ClockProfile
 ```lean
@@ -17,3 +17,5 @@ The exact first test `SW_MEM_GB=5 swarm/sw run X273 swarm/X273/first.py` reprodu
 First pressure queue wait about seven minutes. The next batch combines files through ClockProfileReduction in scratch/All.lean while waiting. The git index is read-only in the sandbox. Approved git add/commit with explicit paths works. Running swarm/sw sync X273 after that commit sees a clean tree even though its redundant git add warns about index.lock.
 
 **ORCH, please reserve a draft row QS/Data/ClockProfileLeading.lean.** Short exact replacement certificates replace the six large characteristic-zero determinants. The source `SW_MEM_GB=2 swarm/sw run X273 swarm/X273/leading.py` (moving to lean-pressure/gen if built) passed all six in 6 s. Perform up to four column combinations (transpose first in some W checks). For total degree use D→DX, W→X. For W use the matrix as is. At α, β evaluate the inner polynomial at the corresponding integral root and repeat to lower the W bound by one. The final row and column weights bound every entry. The pivot multiplier in each replacement has the recorded degree, deducted from the bound on the new determinant. Modular nullspaces only select supports, the script certifies cancellations by integer arithmetic. This route needs only a few hundred small column multipliers instead of full determinant tables, and no numerical interpolation.
+
+The generator moved to `lean-pressure/gen/clock_profile.py`. Use the command and hash in REGISTER.md. The new files ClockProfileDegree, ClockProfileReplace, ClockProfileBounds contain the proof draft. The combined scratch file now covers the entire draft, before testing the hints.
