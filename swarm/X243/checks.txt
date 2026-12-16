@@ -1,0 +1,163 @@
+X243 targeted checks, 2026-12-16
+Lean revision 4e5c76fe5df389ae7dd2721ccd837041b5f8b41a
+lean-pressure tree 1d8f7a2dd36c0adabc323b331b4bbaebd4349785
+
+ORCH job 33278170 at ead2967fc3d47a2b773671f38321bc185e3d1dad, selected output
+Building QS.Lib.ClockCurveBranchTest QS.Lib.ClockCurveBranchLate QS.Lib.ClockCurveBranchShort
+Build completed successfully (7471 jobs).
+'QS.ClockCurve.Curve.Branch.Check.vq' depends on axioms: [propext]
+'QS.ClockCurve.Curve.Branch.Check.vc' depends on axioms: [propext]
+'QS.ClockCurve.Curve.Branch.Check.vm' depends on axioms: [propext]
+'QS.ClockCurve.Curve.Branch.Check.vn' depends on axioms: [propext]
+'QS.ClockCurve.Curve.Branch.Check.P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Branch.Check.halfM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Branch.Check.halfN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Branch.Check.rQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Branch.Check.rC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Branch.Check.midQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Branch.Check.midC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Branch.Check.halfQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Branch.Check.halfC' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SW_MEM_GB=5 swarm/sw lean-pressure X243 lake build QS.Proofs.ClockCurveExclusionBranch QS.Proofs.ClockCurveExclusionSpin
+✔ [7944/7949] Built QS.Lib.ClockCurveBranchEnd (9.6s)
+⚠ [7946/7949] Built QS.Proofs.ClockCurveExclusionBranch (1.0s)
+warning: QS/Proofs/ClockCurveExclusionBranch.lean:37:28: Variable name `h` is not explicitly referenced.
+warning: QS/Proofs/ClockCurveExclusionBranch.lean:37:41: Variable name `ha` is not explicitly referenced.
+warning: QS/Proofs/ClockCurveExclusionBranch.lean:163:62: Variable name `hv` is not explicitly referenced.
+warning: QS/Proofs/ClockCurveExclusionBranch.lean:164:28: Variable name `ho` is not explicitly referenced.
+warning: QS/Proofs/ClockCurveExclusionBranch.lean:169:8: declaration uses `sorry`
+warning: QS/Proofs/ClockCurveExclusionBranch.lean:174:8: declaration uses `sorry`
+✔ [7948/7949] Built QS.Proofs.ClockCurveExclusionSpin (1.9s)
+Build completed successfully (7949 jobs).
+
+== lean-pressure/scratch/X243Final.lean ==
+module
+
+import QS.Lib.ClockCurveBranchTest
+import QS.Lib.ClockCurveBranchLate
+import QS.Lib.ClockCurveBranchShort
+import QS.Lib.ClockCurveBranchEnd
+import QS.Lib.ClockCurveBranchExpand
+import QS.Proofs.ClockCurveExclusionBranch
+import QS.Proofs.ClockCurveExclusionSpin
+
+#print axioms QS.ClockCurve.Curve.Full.resonant_poly
+#print axioms QS.ClockCurve.Curve.Expansion.half_rows
+#print axioms QS.ClockCurve.Curve.Common.rational_A
+#print axioms QS.ClockCurve.Curve.Branch.checks
+#print axioms QS.ClockCurve.Curve.Branch.expand
+#print axioms QS.ClockCurve.Curve.Full.two_values
+#print axioms QS.ClockCurve.Curve.Branch.resonant
+#print axioms QS.ClockCurve.Curve.Branch.half_result
+#print axioms QS.ClockCurve.Curve.Branch.rational_A
+#print axioms QS.ClockCurve.Curve.Branch.Second.unique
+#print axioms QS.ClockCurve.Curve.Branch.descend
+#print axioms QS.ClockCurve.Curve.Branch.lift_seed
+#print axioms QS.ClockCurve.Curve.Branch.Data.rational_A
+#print axioms QS.ClockCurve.Curve.Branch.Has.fifth
+#print axioms QS.ClockCurve.Curve.Branch.Has.riccati
+#print axioms QS.ClockCurve.Curve.Branch.Has.middle_zero
+#print axioms QS.ClockCurve.Curve.Branch.Has.late_rows
+#print axioms QS.ClockCurve.Curve.Branch.Has.sum
+#print axioms QS.ClockCurve.Curve.FullAt.half_test
+#print axioms QS.ClockCurve.Curve.FullAt.unforced_integral
+#print axioms QS.ClockCurve.Curve.Common.clean
+#print axioms QS.ClockCurve.Curve.FullAt.expand
+#print axioms QS.ClockCurve.Curve.Branch.Check.vq
+#print axioms QS.ClockCurve.Curve.Branch.Check.vc
+#print axioms QS.ClockCurve.Curve.Branch.Check.vm
+#print axioms QS.ClockCurve.Curve.Branch.Check.vn
+#print axioms QS.ClockCurve.Curve.Branch.Check.P
+#print axioms QS.ClockCurve.Curve.Branch.Check.halfM
+#print axioms QS.ClockCurve.Curve.Branch.Check.halfN
+#print axioms QS.ClockCurve.Curve.Branch.Check.rQ
+#print axioms QS.ClockCurve.Curve.Branch.Check.rC
+#print axioms QS.ClockCurve.Curve.Branch.Check.midQ
+#print axioms QS.ClockCurve.Curve.Branch.Check.midC
+#print axioms QS.ClockCurve.Curve.Branch.Check.halfQ
+#print axioms QS.ClockCurve.Curve.Branch.Check.halfC
+
+SW_MEM_GB=5 swarm/sw lean-pressure X243 lake lean scratch/X243Final.lean
+'QS.ClockCurve.Curve.Full.resonant_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Expansion.half_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Common.rational_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Branch.checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Branch.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Full.two_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Branch.resonant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Branch.half_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Branch.rational_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Branch.Second.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Branch.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Branch.lift_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Branch.Data.rational_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Branch.Has.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Branch.Has.riccati' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Branch.Has.middle_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Branch.Has.late_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Branch.Has.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.FullAt.half_test' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.FullAt.unforced_integral' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Common.clean' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.FullAt.expand' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Branch.Check.vq' depends on axioms: [propext]
+'QS.ClockCurve.Curve.Branch.Check.vc' depends on axioms: [propext]
+'QS.ClockCurve.Curve.Branch.Check.vm' depends on axioms: [propext]
+'QS.ClockCurve.Curve.Branch.Check.vn' depends on axioms: [propext]
+'QS.ClockCurve.Curve.Branch.Check.P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Branch.Check.halfM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Branch.Check.halfN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Branch.Check.rQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Branch.Check.rC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Branch.Check.midQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Branch.Check.midC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Branch.Check.halfQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Branch.Check.halfC' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== lean-pressure/scratch/X243Lift.lean ==
+module
+
+import QS.Lib.ClockCurveBranchExpand
+import QS.Proofs.ClockCurveExclusionSpin
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum
+
+namespace QS.ClockCurve.Curve.X243
+
+variable {u : Curve} {r L : ℂ} {p : EndPlace u}
+
+theorem lift (hc : FullAt p r L) (hg : u.g = -1/4) (hn : ¬ IntegralTop p r L) :
+    12*u.W+10*L-7*u.d₀-2 = 0 ∧ 108*u.W+6*L+33*u.d₀+80 = 0 ∧
+    (u.LaurentH (-1) 0 r L → 37*u.d₀-119 = 0) := by
+  obtain ⟨t,ht⟩ := Branch.expand hc
+  have ht' : t ≠ 0 := fun hz => hc.ng (by rw [← ht.spin,hz,zero_pow (by decide : 2 ≠ 0)])
+  obtain ⟨f,b,d,hs,hd,hy,hz,he⟩ := ht.half ht' hc.nr hn
+  obtain ⟨hm,hN,hH⟩ := ht.half_rows hc.toCoeff hg f b d hs hd hy hz he
+  refine ⟨hm,hN,fun hl => ?_⟩
+  linear_combination 20*hH hl + 3*hm
+
+theorem unforced (hc : FullAt p r L) (ha : u.NoEarly) (hn : u.g = -1/4) :
+    IntegralTop p r L := by
+  by_contra hi
+  obtain ⟨_,hd,hL,_⟩ := hc.toCoeff.half_profile ha hn
+  obtain ⟨hm,hN,_⟩ := lift hc hn hi
+  rw [hd,hL] at hm hN
+  have he : (200:ℂ) = 0 := by linear_combination hN - 9*hm
+  norm_num at he
+
+theorem exceptional {v : Place} (hc : FullAt p r L) (he : u.IrregularAt v)
+    (hg : u.g = -1/4) (hl : u.LaurentH (-1) 0 r L) : IntegralTop p r L := by
+  by_contra hi
+  exact he.guard ((lift hc hg hi).2.2 hl)
+
+#print axioms lift
+#print axioms unforced
+#print axioms exceptional
+
+end QS.ClockCurve.Curve.X243
+
+SW_MEM_GB=5 swarm/sw lean-pressure X243 lake lean scratch/X243Lift.lean
+'_private._unknown.0.QS.ClockCurve.Curve.X243.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.QS.ClockCurve.Curve.X243.unforced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.QS.ClockCurve.Curve.X243.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
