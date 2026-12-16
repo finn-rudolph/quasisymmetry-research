@@ -110,6 +110,10 @@ case "$lane:${revision:0:7}" in
     build_targets QS.Proofs.TransverseEndFastGlobal QS.Proofs.TransverseEndForceLast
     targets=(QS.Proofs.TransverseInvTests QS.Proofs.TransverseInvPath)
     roots=(QS.RankTransverse.V.Path.{zero_bounds,bounded_decay,fast_test,linear_test,lift_test,polar_rows}) ;;
+  X220:a5d969a)
+    targets=(QS.Proofs.PlaceSpinLiftSevenCheck QS.Proofs.PlaceSpinLiftDropVerify)
+    roots=(QS.PressurePlace.LiftJet.Spin.{clearX_ok,Legal.seven_ok,band_degree,seven_test}
+           QS.PressurePlace.LiftJet.Spin.Drop.{admissible,checked}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)

@@ -416,3 +416,4 @@ report).
 | 12-16 12:26 | X214/pulse | NOTE | 33144452 | Removed the redundant .lake/build of run-33144452-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
 | 12-16 12:26 | X214/applied | NOTE | 33272434 | Removed the redundant .lake/build of run-33272434-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
 | 12-16 12:26 | X224/scalar | NOTE | 33272477 | Removed the redundant .lake/build of run-33272477-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 12:32 | X220/spin7 | REQ | - | a5d969a cached Lake build direct PlaceSpinLiftSevenCheck and PlaceSpinLiftDropVerify, ORCH 12:30 (swarm/X220/cluster/README.md) |
