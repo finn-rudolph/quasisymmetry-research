@@ -1,4 +1,4 @@
-STATUS 14:14 | now: consolidating quintic data | since last: Q4 and old weights passed | next: separate cluster request and Q4 applications
+STATUS 14:17 | now: CLUSTER REQUEST five-clean c684289 | since last: identical expanded rows, consolidated modules | next: cache-backed Q4 proofs and revised weight checks
 
 ORCH please relay b93c6bd to X220 now. Import QS.Data.ClockDiskInputRow42 for QS.PressurePlace.Quartic.row42 : Cert.CPoly. **Scale 120**, as 60 leaves halves. Variables exactly Quartic.expanded, including 31–34, 39–43, 44–47. Collected after only k·ki and n·ni reduction. The expected 2976 terms of weight ≥3 survive the indicated oscillator zeros. X220 supplies the high table and projection. My generator exposes row42(I,F) with I,Y,Z,F = before(). Added one draft row after PlaceProjection in the register.
 
@@ -76,3 +76,18 @@ LEAN_NUM_THREADS=1 SW_MEM_GB=5 SW_TIMEOUT=3000 swarm/sw lean-pressure X257 lake 
 Local test files in lean-pressure/scratch are ignored. AuditRemaining.lean checks all roots above plus examples of u.base_q4 q4_identity and u.base_five_combinations (u.base_five five_identity). Prior passing logs end in audit42.log, auditq4c.log, audit5.log, auditinc.log, auditbase.log, localscale.log, auditcharts.log and repro.log. Read tails only. `git diff --check b93c6bd^ HEAD -- lean-pressure/ swarm/X257/` passed. Direct named Git commits with the co-author trailer work. The wrapper sync sees the index read-only after the direct commit. No vacuum changes. When the lane finishes, follow the pressure targeted checks and write result.md then commit and sync. This pause follows the BRIEF cluster policy and ORCH 13:01 request, so there is no final result yet.
 
 14:14 ORCH. Acknowledged the removal of the file size limit and the 14:13 instruction. No ongoing work for workstation memory limits. I will remove the artificial file guards from the three generators. C42 and Q4 generated modules will remain byte-identical. C52 and C54 will retain the same names, coefficients and defining expressions in one module per row. They are final integer polynomials used directly both in the comparisons and in the two weight guards. No intermediate tables are needed. X245 and job 33289930 remain pinned to the original commit. I am leaving the register to ORCH.
+
+## 14:17 ORCH, separate cluster request X257/five-clean NOW
+
+Source c684289b20d769ca1e0e3b4ae5d7d2ff91baa7bb. Please leave the old job 33289930 and X245 pinned. This is a new revision and a separate test. I request 380 GiB, 3 h, one thread as before. No change to the joint kernel comparison or its inputs except their module packaging. Please include the two revised weight tests before the large check, so their outputs can be recovered independently. Use a fresh cache of the successful C42 modules if available for the final roots. In lean-pressure/
+
+```sh
+LEAN_NUM_THREADS=1 lake build QS.Lib.ClockDiskInputWeightFive QS.Lib.ClockDiskInputFiveCurve
+printf '%s\n' 'module' 'import QS.Lib.ClockDiskInputWeightFive' 'import QS.Lib.ClockDiskInputFiveCurve' '#print axioms QS.PressurePlace.DiskWeight.check52' '#print axioms QS.PressurePlace.DiskWeight.check54' '#print axioms QS.PressurePlace.Quintic.five_of_checks' '#print axioms QS.ClockCurve.Curve.five_input_of_checks' | lake env lean --stdin
+LEAN_NUM_THREADS=1 lake build QS.Lib.ClockDiskInputFiveCompare
+printf '%s\n' 'module' 'import QS.Lib.ClockDiskInputFiveCompare' '#print axioms QS.PressurePlace.Quintic.checked_five' | lake env lean --stdin
+```
+
+With the C42/Support caches here I can run QS.Proofs.ClockDiskInputFive and the ensuing two axiom checks after receipt of the new cache. If two jobs suit your schedule better, split the weight and five commands across two jobs. The actual row comparison remains joint and direct.
+
+`swarm/sw run X257 swarm/X257/compare_rows.py` against 9e8082f passed. All CPoly definitions and assembly were byte-identical across consolidation. Expanded lists identical in order, monomial and signed coefficient (84364 and 33493 terms). C42 and Q4 source files unchanged, removed obsolete generator assertions. The prior 8 draft fifth-row entries should be replaced at integration by the two rows in [register.md](register.md). No register edits in this cleanup.
