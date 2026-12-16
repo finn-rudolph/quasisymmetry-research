@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 from functools import lru_cache
 from collections import defaultdict
+from math import factorial
 
 from flint import fmpq, fmpq_mpoly_ctx
 
@@ -77,6 +78,9 @@ def parts(f,weight):
     return {key:f for key,val in groups.items() if (f:=disk.ring.from_dict(dict(val)))}
 
 names = 'z w A B t Z R H S d nu ni'.split()+disk.profiles+['c03','j2','j4']
+jets = 'x2 x3 x4 v3 v4 P Lx4 Lv3 Lv4 LLv4 LR LH LLH LLLH'.split()
+jets += ['L'*j+'H' for j in range(4,8)]
+names += jets
 ctx=fmpq_mpoly_ctx.get(names)
 v=dict(zip(names,ctx.gens()))
 z,w,A,B,t,Z,R,H,S,d,n,ni=ctx.gens()[:12]
@@ -123,6 +127,39 @@ def inv(f,j):
         sol+=f/j
         f=-f.derivative('w')/j
     return red(sol)
+
+def pivots(rows):
+    # w is log z. Keep all jets remaining after Vanish s4 through
+    # five arclength derivatives and two coefficient differentiations.
+    x2,x3,x4,v3,v4,P,Lx4,Lv3,Lv4,LLv4,LR,LH,LLH,LLLH = (v[j] for j in jets[:14])
+    X = z*A + z**2*x2 + z**3*x3 + z**4*(x4+w*Lx4)
+    V = 1 + z**2*(Z+w*P) + z**3*(v3+w*Lv3) + z**4*(v4+w*Lv4+w*w*LLv4/2)
+    h4 = sum((v['L'*j+'H']*w**j/factorial(j) for j in range(8)),zero)
+    U = z*t + z**3*(R+w*LR) + z**4*h4
+    f = value(rows,X,V,U,4)
+    pp = 2-4*v['b20']+2*v['b02']-d
+    g2 = -832*n*v['I2']-1344*v['b20']+960*v['b02']-192*pp-4
+    g4 = 96-960*n*v['I2']-192*v['b02']-96*pp
+    def energy(a):
+        return red(a.compose(*[(-A*A-n*n if j=='x2' else v[j]) for j in names]))
+    def s5(a):
+        return a.subs(dict.fromkeys(['P','Lx4','Lv3','LLv4'],0))
+    assert not energy(coef(360*f['N']-3*g2*f['Q'],2)-2304*(P-2*A*A-n*n))
+    h = coef(360*f['N']-3*g4*f['Q'],4).derivative('w')
+    assert h.derivative('w').subs({'w':0})==18432*P*P
+    assert not red(s5(h.subs({'w':0}))-4608*(t+3*v['I2']-ni*pp)*LR)
+    def supported(a, allowed):
+        a = s5(a.subs({'w':0}))
+        bad = [j for j in jets+['t','Z','R','H'] if j not in allowed and a.derivative(j)]
+        assert not bad, bad
+    Q2,Q3 = (3*coef(f['Q'],i) for i in [2,3])
+    C3,C4 = (24*coef(f['C'],i) for i in [3,4])
+    supported(energy(C3-18*t*Q2)+48*LR-t*(72*A*A+48*n*n),[])
+    supported(coef(f['Ric'],3)+2*x3,['x2'])
+    supported(24*coef(f['M'],4)-3*Q3-480*A*Z,['t','x2','x3'])
+    supported(Q3-16*v3,['t','x2','x3','Z'])
+    supported(C4-24*(3*LH+4*LLH+LLLH),['t','x2','x3','Z','v3','LR'])
+    print('order-four residual pivots and all five scalar supports PASS')
 
 def low(rows):
     X,V,U=z*A,1+z*B,z*t
@@ -193,5 +230,6 @@ if __name__=='__main__':
     rows,packedN=compare()
     rows['D']=rows['N']-packedN
     rows=prepare(rows)
+    pivots(rows)
     low(rows)
     high(rows)
