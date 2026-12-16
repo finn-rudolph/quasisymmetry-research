@@ -659,3 +659,4 @@ report).
 | 12-16 15:59 | X266/jets | REQ | - | Check three divergent comparisons together at d306801, ff848ea with the documented WeightFour. One Lean thread, 2 cores 192 GiB 3h. See swarm/X266/cluster/README.md. |
 | 12-16 16:00 | X266/jets | SUB | 33313899 | d306801, targeted cached pressure build, 2 cores and 192 GiB, 03:00:00 on mit_preemptable. |
 | 12-16 16:45 | X263/quartic | REQ | - | Cached QS.Data.RankMixedQuartic at 3aab0e3, 4 cores 64 GiB 3h. Eleven direct solves and both full curls, larger than 5 GB expected. Return matching artifacts. Continuing arc checks locally. (swarm/X263/cluster/README.md) |
+| 12-16 17:39 | X263/circle | REQ | - | QS.Tests.OneCircleWitness at 60e75b2 triggers large 13 rebuild after shared inverse lemma. Prefer batching with X261/targets or combined run including X263. Separate primary checks for 14 and 15 local. (swarm/X263/cluster/README.md) |

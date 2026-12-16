@@ -34,3 +34,34 @@ The old files are still present for comparison but outside this import
 closure. I am testing the independent moving-arc changes locally.
 If a formula or a proof fails please return its Lean error and goal.
 Timeout, preemption or memory exhaustion would be inconclusive.
+
+## circle
+
+Additional downstream integration test for 16. Pin X263
+`60e75b2ca5cfcd5c435d75441525632205153051` in a private cached pressure
+copy, using the matching quartic artifact from 33321193. From the
+repository root, request 16 cores, 192 GiB, 6 hours on mit_preemptable.
+
+```sh
+set -eu
+cd lean-pressure
+export LEAN_NUM_THREADS=12
+/usr/bin/time -v lake build QS.Tests.OneCircleWitness
+```
+
+This one test uses the proof of 16, hence the proofs of 13, 14 and 15.
+The shared degree-three and degree-four inverse coefficients in
+`RankRowsSrc4` now have a common proof, with unchanged names and types.
+That import also enters 13 via `TransverseInvSource`. The resulting
+rebuild in 13 is large. The local test already reached 16 rebuilt
+transverse modules in 23 minutes and there are about 200 in the family.
+The separate tests directly against 14 and 15 are being checked locally.
+
+**Batching is fine.** If the X261 migration or combined check is about
+to run, please include this target with the new X263 inputs (especially
+`RankRowsSrc4`) there, to avoid a separate build of old transverse files.
+This is the same downstream target as X261/targets. Success validates
+compatibility with consumers through 16. On failure return the first
+Lean diagnostic with the failing module. Resource limits or preemption
+would leave the test inconclusive. Keep matching artifacts for integration
+and return the result and measurements under ../out/X263/circle/.

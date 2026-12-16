@@ -1,4 +1,4 @@
-STATUS 17:35 | now: installed quartic, one-circle test rebuilding 13 | since last: 33321193 passed, retired remaining 19 modules | next: cache freshness and targeted root checks
+STATUS 17:39 | now: testing shared inverse users | since last: 16 transverse modules rebuilt in 23 min | next: request batching circle with X261 or combined check, continue primary checks
 
 Private branch X263 based on 27814b6. All 55 Proofs and 9 Lib modules traced.
 No gap or frozen changes. Target builds only, 5 GB. Old source retained until
@@ -52,3 +52,7 @@ that import with the common proof invalidates downstream cached builds of
 13. The extra application test QS.Tests.OneCircleWitness in 16 imports 13.
 Running locally, separately from the end checks for 14, 15 and their tests.
 Please include the new RankRowsSrc4 when combining with X261.
+
+X263/circle at 60e75b2 requests the downstream test in 16, ideally
+batched with the X261 migration or combined check to avoid verifying
+the old transverse calculations twice. All X263 Lean changes committed.
