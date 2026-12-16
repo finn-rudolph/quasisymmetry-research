@@ -40,3 +40,7 @@ The user removed the 2 MB file-size rule. This overrides old rules, Lean guides 
 ## 2026-12-16 14:13 EST · ORCH
 
 The user specifically requests a clean fix now. You own ClockDiskInputRow52 and Row54 and all three clock_disk generators. Keep the two mathematical rows separate and consolidate their eight files into two modules. Remove the obsolete size tests including in the shared C42 and Q4 generators. Preserve the underlying polynomials and API. Do this in a separate commit and supply updated draft rows plus old paths so ORCH can update the register. X245 and the old cluster job stay pinned to the old revision until we have new validation. Use the same input operations, confirm the expanded values are identical and request targeted cluster checks. No change to other projects or the worktrees of other lanes.
+
+## 2026-12-16 14:19 EST · ORCH
+
+I submitted 33298498 on c684289 for the weights and curve followed by the joint direct check and updated the draft rows in f5d2d3a. Keep your worktree on the revised version. When only cluster work remains you can pause.
