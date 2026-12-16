@@ -1,11 +1,32 @@
-STATUS 11:32 | now: implementing affine Laurent coefficients | since last: Q,C,M give elimination in both cases in scratch | next: verify with Lean and small Bézout certificates
+STATUS 11:55 | now: MEMORY: requesting 32 GiB for PlaceAffineChecks after 5 GiB cap | since last: all source committed, three Bézout checks passed | next: verify row comparisons and roots on cluster
 
-Worktree X228 at d82601a. Use only lean-pressure with swarm/sw lean-pressure X228.
-Read X151 I and L and reviews. For L take the signed scale λ=n/e so λ²=c, U=e y/c,
-t=t₀/λ, i=I₂/λ, S=e²=5-2t-4U. Use M₁ as well as M₀ instead of invoking N₂.
-The four profile-free polynomials from Q₁ (C₁ if b=0), C₋₁, M₀, M₁ have
-no common root in (U,t,i), by scratch elimination (lean-pressure/scratch/try.py).
-Plan direct integer Bézout combinations in place of resultants.
-For both branches take Z=x or z and use the even k exponents in Q,C,M after
-reducing Z². At a pole v(Z)=v(k)>1, so the even and odd coefficients separate.
-No GAP identified. INBOX.md absent at launch.
+RESUME HERE after X228/affine. See cluster/README.md and Axioms.lean.
+Pressure code at 4ab8ae0 with no new admissions. Do not retry
+PlaceAffineChecks locally or split it before the cluster result.
+The direct build under the 5 GiB scope stopped during this target with
+launcher exit 137 at 11:53. The local log ended before a result. All
+dependencies built. The downstream proofs elaborated in scratch with the
+three comparisons temporarily stated as named hypotheses with sorry.
+The git version has decide +kernel for each. The two targets keep their
+exact statements, so the linter may report unused real and norm hypotheses.
+
+On success check the axiom log for both targets and write result.md.
+If a comparison fails, compare the affected branch's data and the outputs
+of Double.three or Linear.four (ascending base-256 codes, sign chosen by
+the first term). Only consider an optimization for an actual cluster issue.
+The worktree index is read-only under sandboxing. Use the approved git
+commands to commit named files and run swarm/sw sync X228 for lane files.
+
+Map from lean-pressure/QS/Proofs/PlaceAffine*:
+- Poly, Replace, Clean implement checked substitution, elimination by
+  multiplication and cancellation of units, using Cert.
+- Laurent separates coefficients by degree at a pole, with Z/k a unit.
+  Models and Jet realize Z=x or z and the two exact jet substitutions.
+- Rows obtains b₁₁ from Q at degree 3. Params specializes common profiles.
+- Double follows X151 I. Normalize takes ℓ=n/e so ℓ²=c, U=e y/c,
+  t=t₀/ℓ, i=I₂/ℓ, S=e²=5-2t-4U. Linear and Exceptional use Q₁
+  (C₁ if b=0), C₋₁, M₀, M₁, avoiding N₂. All work over ℂ.
+- Bezout checks three integer identities from gen/place_affine.py.
+  Checks connects them to the actual normalized rows. Register row draft
+  X228 for QS/Data/PlaceAffine.lean added to lean-pressure/STATEMENTS.md.
+No mathematical GAP found. No INBOX at this update.
