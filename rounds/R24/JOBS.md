@@ -378,3 +378,13 @@ report).
 | 12-16 11:00 | X238/jets | REQ | - | H1 projection for 27, direct test 2fb66ca, 2 cores 256 GiB 2 h, cached Lake build and targeted axioms, please preserve cache for final link (swarm/X238/cluster/README.md) |
 | 12-16 11:02 | X240/clip | REQ | - | X240 NOTES f5a6432. Driver c229a90. Repeat the two Bound4 comparisons using the degree three truncation for Xl. 8 cores, 128 GiB, 2 h. |
 | 12-16 11:02 | X240/stack | REQ | - | X240 NOTES f5a6432. Driver c229a90. Repeat the two C43 comparisons with a larger stack. 4 cores, 384 GiB, 4 h. |
+| 12-16 11:02 | X238/jets | SUB | 33273062 | 2fb66ca, targeted cached pressure build, 2 cores and 256 GiB, 02:00:00 on mit_preemptable. |
+| 12-16 11:02 | X240/clip | SUB | 33273070 | Driver c229a90, private pressure comparison, 8 cores and 128 GiB, 2 h on mit_preemptable. |
+| 12-16 11:02 | X240/stack | SUB | 33273073 | Driver c229a90, private pressure comparison, 4 cores and 384 GiB, 4 h on mit_preemptable. |
+| 12-16 11:04 | X240/Bound | NOTE | 33144405 | Removed redundant .lake/build (4098M) for completed timing run job-33144405.ywydOzkW via cluster_rm.sh. Kept inputs, sources, measure.txt and logs. |
+| 12-16 11:04 | X240/Full | NOTE | 33144407 | Removed redundant .lake/build (5295M) for completed timing run job-33144407.3KOEvl1U via cluster_rm.sh. Kept inputs, sources, measure.txt and logs. |
+| 12-16 11:04 | X240/Half | NOTE | 33144409 | Removed redundant .lake/build (4176M) for completed timing run job-33144409.nQXmp6WF via cluster_rm.sh. Kept inputs, sources, measure.txt and logs. |
+| 12-16 11:04 | X240/algebra | NOTE | 33143668 | Removed redundant .lake/build (5878M) for completed timing run job-33143668.m9WDOk0E via cluster_rm.sh. Kept inputs, sources, measure.txt and logs. |
+| 12-16 11:04 | X240/columns | NOTE | 33143664 | Removed redundant .lake/build (6410M) for completed timing run job-33143664.02jOCgt3 via cluster_rm.sh. Kept inputs, sources, measure.txt and logs. |
+| 12-16 11:04 | X240/slices | NOTE | 33143670 | Removed redundant .lake/build (6360M) for completed timing run job-33143670.xB8zcST1 via cluster_rm.sh. Kept inputs, sources, measure.txt and logs. |
+| 12-16 11:04 | X240/profiles | NOTE | 33145228 | Removed redundant .lake/build (6159M) for completed timing run job-33145228.uEcKtKkt via cluster_rm.sh. Kept inputs, sources, measure.txt and logs. |

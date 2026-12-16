@@ -771,7 +771,11 @@ Read in separate calls so no file is truncated.
 
 - X227 paused again 10:57 with 71 min left. Corrected speed substitution 15b9395 at 8df7f0a. Await 33272449. Preserve result.md as result_2.md before next resume.
 
+- X225 direct cluster cache retrieved from run-33144386-2. 78 source hashes verified at 5483043. Compressed outputs in swarm/.state/X225.artifacts. Use them in the combined batch with X253 at ea3afc4 and check freshness with Lake --no-build. After validation update the calculation index.
+
 - X225 proof review of fab1a3b since 11:04. [Three half-speed checks passed](../../swarm/X225/result.md). Astra 109,256,156 tokens.
+
+- 16 Dec 11:04. X238/jets 33273062 on 2fb66ca, X240/clip 33273070 and stack 33273073 on c229a90. The missing truncation is in the direct benchmark only. Relayed to X254. Seven completed comparison jobs had their redundant private .lake/build copies retired. Measurements, sources and logs retained. X240 has batch step CPU totals for 14 jobs. Add step times as new results arrive. X224 aims to reuse X218 n_residual after verification. Both notified.
 
 - 16 Dec. X241/even 33144357, X214/pulse 33144452 and X225 33144386 passed. X227 33144391 type mismatch. X219 33138849 quartic OOM. See JOBS. Retain the final caches of these jobs. Removed only six superseded copies of .lake/build. X241/local 33272051, X219 unchanged retry 33272082 at 384 GiB. X224 corrected residual 33272138. X240 ten results and CPU records delivered, longer U 33272142 and V 33272146 submitted. Investigate private Bound bb4, cubic harness and quartic recursion. No mathematical conclusion from incomplete jobs. Four more superseded .lake/build copies removed, keeping all measurements. X214/applied 33272434, X227 33272449, X224/scalar 33272477. All six writers resumed 10:49–10:52.
 
