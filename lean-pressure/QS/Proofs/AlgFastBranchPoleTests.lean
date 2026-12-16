@@ -1,0 +1,81 @@
+module
+
+public import QS.Proofs.AlgFastBranchVertical
+
+/-! Outstanding projective tests for X153 P, with precisely the
+two stationary leading terms changed as in X158 §2. All the
+exclusions except these leading terms use only the first three
+pressure identities. -/
+
+@[expose] public section
+
+namespace QS.ParticularAlg.Fast.Branch
+
+open Pressure
+
+noncomputable section
+
+variable {d : PressureData} {J : Set ℝ} {s : ℝ} {h : Chart d J s}
+  {v : Place (polar h).k (polar h).G}
+
+/-- The degree-sixteen projective calculation and stationary
+classification. The square-root cover of the weight-two coordinate
+is used only for the calculation. -/
+theorem principal_faces (h : Chart d J s) (v : Place (polar h).k (polar h).G) :
+    Face (polar h) v := sorry
+
+/-- Nonstationary A, with nonvanishing angular velocity. -/
+theorem Angle.moving (f : FiniteFace (polar h) v) (g : Angle (polar h) v)
+    (ht : ¬ v.Small (1+(polar h).v^2)) (hb : ¬ v.Small (polar h).B) : False := sorry
+
+/-- The two zero-velocity points of A with v²=1. -/
+theorem Angle.axis (f : FiniteFace (polar h) v) (g : Angle (polar h) v)
+    (ht : v.At ((polar h).v^2) 1) (hb : v.Small (polar h).B) : False := sorry
+
+/-- Isotropic direction with both p and X present. -/
+theorem Isotropic.tilt {u : Signed (polar h)} (f : FiniteFace (polar h) v)
+    (g : Isotropic v u) (hx : ¬ v.Small (polar h).x) : False := sorry
+
+/-- Two successive leading systems at the isolated T direction. -/
+theorem Isolated.exclude (g : Isolated (polar h) v) : False := sorry
+
+/-- The starting place in X153 L has unbounded norm at generic k. -/
+theorem LargeTilt.exclude (g : LargeTilt (polar h) v) : False := sorry
+
+/-- Rank-four test on the moving vertical line. -/
+theorem Vertical.line (g : Vertical (polar h) v (polar h).α) (j : ℂ) (hj : j^2 = -1)
+    (hs : v.At (LaurentSeries.derivative ℂ (polar h).β/(polar h).α^2) (2*j))
+    (hb : ¬ v.At ((polar h).β/(polar h).α) (-j)) : False := sorry
+
+/-- Isolate the vertical y-axis over the place and restrict the
+scaled derivation to its local ring. Here the other branches through
+the axis must already be excluded by the moving and isotropic tests. -/
+theorem Vertical.axis (g : Vertical (polar h) v (polar h).α) (j : ℂ) (hj : j^2 = -1)
+    (hs : v.At (LaurentSeries.derivative ℂ (polar h).β/(polar h).α^2) (2*j))
+    (hb : v.At ((polar h).β/(polar h).α) (-j)) :
+    ∃ (A : Subalgebra ℂ Germ) (_ : IsNoetherianRing A), Nonempty (VerticalAxis (polar h) v A) := sorry
+
+/-- The rates of 1/G and 1/α have opposite signs at the fixed point. -/
+theorem Vertical.fixed (g : Vertical (polar h) v (polar h).α) (j : ℂ) (hj : j^2 = -1)
+    (hs : v.At (LaurentSeries.derivative ℂ (polar h).β/(polar h).α^2) (2*j))
+    (hb : v.At ((polar h).β/(polar h).α) (-j)) : False := by
+  obtain ⟨A,hA,⟨a⟩⟩ := g.axis j hj hs hb
+  exact a.exclude g.nonzero
+
+/-- The cyclic leading equations at the pure beta direction. -/
+theorem Vertical.beta (g : Vertical (polar h) v (polar h).β)
+    (ha : v.Small ((polar h).α/(polar h).β)) : False := sorry
+
+/-- Weight-seven evaluations and the corresponding principal
+derivative, with λ=2/3. -/
+theorem Station.first (f : FiniteFace (polar h) v) (g : Station (polar h) v 0 (2/3) (-145/117)) :
+    Leading (polar h) v (residual d s) (2/3) (-4096*(1+ -145/117)/243) := sorry
+
+/-- Weight-seven evaluations and the corresponding principal
+derivative, with λ=1. -/
+theorem Station.second (f : FiniteFace (polar h) v) (g : Station (polar h) v 1 1 0) :
+    Leading (polar h) v (residual d s) 1 (-36*0^2-420*0-384) := sorry
+
+end
+
+end QS.ParticularAlg.Fast.Branch

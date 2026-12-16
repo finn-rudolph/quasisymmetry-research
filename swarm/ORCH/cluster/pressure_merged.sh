@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # From the cluster checkout, via shell_job.sbatch. Take a private git archive
 # of the indicated revision, including lean-pressure and both lean/check files.
+# For an individual lane, add "targets" and include its inputs in the archive.
 set -euo pipefail
+repo=$PWD
 [[ ${1:-} =~ ^(M|X)[0-9]+$ && ${2:-} =~ ^[0-9a-f]{7,40}$ ]]
 test -n "${SLURM_JOB_ID:-}"
 input=$PWD/../in/ORCH-$1-$2
@@ -10,9 +12,80 @@ cache_root=$PWD/../out/ORCH/checkX190
 cache=$cache_root/run-$cache_job-0/project/lean-pressure
 grep -Fqx "Integrated check X190 e24390a8445dc273042534fe5c982b09494e696e passed." "$cache_root/slurm-$cache_job.out"
 grep -qx '  PASS' "$cache/../../check.log"
-out=$PWD/../out/ORCH/check$1/run-$SLURM_JOB_ID-${SLURM_RESTART_COUNT:-0}
+case ${3:-audit} in
+  audit) job=ORCH/check$1 ;;
+  targets) job=ORCH/targets$1
+           case "$1:${2:0:7}" in
+             X214:1b83231) job=X214/pulse ;;
+             X224:4e7bd58) job=X224/model ;;
+             X224:6ea831e) job=X224/first ;;
+             X227:15b9395)
+               cache_job=33144391
+               cache_root=$repo/../out/ORCH/targetsX227
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "TransverseEndBounded.lean:68:38:" "$cache_root/slurm-$cache_job.out" ;;
+             X241:bff4d6b)
+               job=X241/local
+               cache_job=33144357
+               cache_root=$repo/../out/X241/even
+               cache=$cache_root/run-$cache_job-1/project/lean-pressure
+               grep -Fq "Target checks X241 951d220" "$cache_root/slurm-$cache_job.out" ;;
+             X241:98c73e7) job=X241/third ;;
+             X241:dd89b11)
+               job=X241/third2
+               # Reuse dependencies of the failed target. Lake checks the revised sources.
+               cache_job=33138838
+               cache_root=$repo/../out/X241/third
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "ClockEndBalanceStationaryLarge.lean:14:43:" "$cache_root/slurm-$cache_job.out" ;;
+             X241:e373088) job=X241/waves ;;
+             X241:951d220) job=X241/even ;;
+             X241:0ab2a7f) job=X241/reverse ;;
+             X224:2af57c8) job=X224/residual ;;
+             X214:686cd7b) job=X214/applied
+               cache_job=33144452
+               cache_root=$repo/../out/X214/pulse
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "Target checks X214 1b83231" "$cache_root/slurm-$cache_job.out" ;;
+             X224:1743ccd) job=X224/scalar ;;
+             X238:2fb66ca) job=X238/jets ;;
+             X224:7dd09f0) job=X224/consumers
+               cache_job=33272138
+               cache_root=$repo/../out/X224/residual
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "Target checks X224 2af57c8" "$cache_root/slurm-$cache_job.out" ;;
+             X251:cddfb51) job=X251/section ;;
+           esac ;;
+  *) exit 2 ;;
+esac
+if [[ ${4:-} == retry-quartic ]]; then
+  [[ $1 == X219 && ${2:0:7} == 7013569 ]]
+  cache_job=33138849
+  cache_root=$repo/../out/$job
+  cache=$cache_root/run-$cache_job-1/project/lean-pressure
+  grep -Fq "$job $2, attempt run-$cache_job-1" "$cache_root/slurm-$cache_job.out"
+fi
+# Retry after the scratch file quota interrupted three builds. Reuse
+# completed dependencies in a private copy and let Lake check freshness.
+if [[ ${4:-} == retry-quota ]]; then
+  case "$1:${2:0:7}" in
+    X225:5483043) cache_job=33138882 ;;
+    X227:be732a7) cache_job=33138840 ;;
+    X241:951d220) cache_job=33138839 ;;
+    *) exit 2 ;;
+  esac
+  cache_root=$repo/../out/$job
+  if [[ $1 == X241 ]]; then
+    cache_root=$repo/../out/X241/waves
+    grep -Fq "Target checks X241 e373088" "$cache_root/slurm-$cache_job.out"
+  else
+    grep -Fq "$job $2, attempt run-$cache_job-0" "$cache_root/slurm-$cache_job.out"
+  fi
+  cache=$cache_root/run-$cache_job-0/project/lean-pressure
+fi
+out=$repo/../out/$job/run-$SLURM_JOB_ID-${SLURM_RESTART_COUNT:-0}
 mkdir "$out"
-echo "Integrated check $1 $2, attempt $(basename "$out")"
+echo "$job $2, attempt $(basename "$out")"
 cd "$out"
 test "$(git get-tar-commit-id <"$input.tar")" = "$2"
 mkdir project
@@ -26,6 +99,9 @@ cp -a "$cache/.lake/build" .lake/
 export PATH="$HOME/.elan/bin:$PATH" LEAN_NUM_THREADS="${SLURM_CPUS_PER_TASK:-4}"
 lean --version
 echo "Project cache $cache_job, $LEAN_NUM_THREADS threads, address limit (KiB) $(ulimit -v)"
+if [[ ${3:-audit} == targets ]]; then
+  exec bash "$repo/swarm/ORCH/cluster/pressure_targets.sh" "$1" "$2" "$out"
+fi
 rc=0
 /usr/bin/time -f 'check wall %e s, user %U s, system %S s, largest process RSS %M KiB' ./check.sh >"$out/check.log" 2>&1 || rc=$?
 cat "$out/check.log"

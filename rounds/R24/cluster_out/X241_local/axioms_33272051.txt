@@ -1,0 +1,8 @@
+'QS.ClockCurve.Curve.EndPlace.three_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.EndPlace.Y_over_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Coupled.Data.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Band.leadingN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.IntegerJet.Ready.riccati' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.EndPlace.bounded_parameters' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.EndPlace.divergent_rates' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.EndPlace.local_type' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,34 @@
+cluster_out.py copy of job 33272138 (request X224/residual), 12-16 11:13 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33272138|X224-residual|mit_preemptable|COMPLETED|0:0|00:15:47|01:30:00|2026-12-16T10:56:48|2026-12-16T11:12:35|0|node1634|2|96G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X224/residual/slurm-%j.out
+33272138.batch|batch||COMPLETED|0:0|00:15:47||2026-12-16T10:56:48|2026-12-16T11:12:35||node1634|2||22486296K||
+33272138.extern|extern||COMPLETED|0:0|00:15:47||2026-12-16T10:56:48|2026-12-16T11:12:35||node1634|2||||
+
+== Slurm log slurm-33272138.out (1744 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X224/residual/slurm-33272138.out
+host node1634 job 33272138 restart 0 start 2026-12-16T10:56:51-05:00 checkout a2c029954: swarm/ORCH/cluster/pressure_merged.sh X224 2af57c812b492969009ca8a592202bf47e02d062 targets
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node1634: 2 CPUs are second threads of a core already in the allocation: workers beyond 2 share cores (sbatch --hint=nomultithread asks for whole cores)
+X224/residual 2af57c812b492969009ca8a592202bf47e02d062, attempt run-33272138-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 2 threads, address limit (KiB) unlimited
+Building QS.Proofs.AlgFastRowsFirst
+Build completed successfully (7251 jobs).
+wall 857.70 s, user 349.12 s, system 42.60 s, largest process RSS 13936884 KiB
+⚠ [7045/7113] Replayed QS.Lib.PressureInputPilot
+warning: QS/Lib/PressureInputPilot.lean:147:20: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Lib/PressureInputPilot.lean:148:21: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'QS.ParticularAlg.Fast.Rows.Code.Low.residual_checks' depends on axioms: [propext]
+Target checks X224 2af57c812b492969009ca8a592202bf47e02d062 passed.
+rc=0 end 2026-12-16T11:12:35-05:00

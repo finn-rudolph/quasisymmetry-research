@@ -1,0 +1,77 @@
+cluster_out.py copy of job 33138840 (request ORCH/targetsX227), 12-15 15:00 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33138840|ORCH-targetsX227|mit_preemptable|FAILED|1:0|00:32:06|04:00:00|2026-12-15T14:25:15|2026-12-15T14:57:21|0|node2436|8|64G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/ORCH/targetsX227/slurm-%j.out
+33138840.batch|batch||FAILED|1:0|00:32:06||2026-12-15T14:25:15|2026-12-15T14:57:21||node2436|8||11224860K||
+33138840.extern|extern||COMPLETED|0:0|00:32:06||2026-12-15T14:25:15|2026-12-15T14:57:21||node2436|8||||
+
+== Slurm log slurm-33138840.out (6313 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/ORCH/targetsX227/slurm-33138840.out
+host node2436 job 33138840 restart 0 start 2026-12-15T14:25:18-05:00 checkout 7ee31c7bc: swarm/ORCH/cluster/pressure_merged.sh X227 be732a73c6b9fa0e4a48f8b399a1a42fbe265faf targets
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node2436: 8 CPUs are second threads of a core already in the allocation: workers beyond 8 share cores (sbatch --hint=nomultithread asks for whole cores)
+ORCH/targetsX227 be732a73c6b9fa0e4a48f8b399a1a42fbe265faf, attempt run-33138840-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 8 threads, address limit (KiB) unlimited
+Building QS.Proofs.TransverseEndFastGlobal QS.Proofs.TransverseEndForceLast
+✔ [7172/7531] Built QS.Proofs.TransverseInvRawN31Part1Block3 (19s)
+✔ [7174/7531] Built QS.Proofs.TransverseInvRawN31Part1 (16s)
+✔ [7176/7531] Built QS.Proofs.TransverseInvRawN31Part2 (91s)
+✔ [7178/7531] Built QS.Proofs.TransverseInvRawN31Part3 (60s)
+✔ [7180/7531] Built QS.Proofs.TransverseInvRawN31 (14s)
+✔ [7182/7531] Built QS.Proofs.TransverseInvRawN22Part0 (56s)
+⚠ [7184/7531] Built QS.Proofs.TransverseInvRawN22Part1Block0 (35s)
+warning: QS/Proofs/TransverseInvRawN22Part1Block0.lean:232:0: automatically included section variable(s) unused in theorem `QS.RankTransverse.V.Jet.splitvL11g1N22`:
+  [CharZero F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/TransverseInvRawN22Part1Block0.lean:298:0: automatically included section variable(s) unused in theorem `QS.RankTransverse.V.Jet.splitvN02g1N22`:
+  [CharZero F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/TransverseInvRawN22Part1Block0.lean:329:0: automatically included section variable(s) unused in theorem `QS.RankTransverse.V.Jet.splitvN11g1N22`:
+  [CharZero F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/TransverseInvRawN22Part1Block0.lean:360:0: automatically included section variable(s) unused in theorem `QS.RankTransverse.V.Jet.splitvN20g1N22`:
+  [CharZero F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [7186/7531] Built QS.Proofs.TransverseInvRawN22Part1Block1 (38s)
+✔ [7188/7531] Built QS.Proofs.TransverseInvRawN22Part1Block2 (36s)
+✔ [7190/7531] Built QS.Proofs.TransverseInvRawN22Part1Block3 (12s)
+✔ [7192/7531] Built QS.Proofs.TransverseInvRawN22Part1 (13s)
+✔ [7194/7531] Built QS.Proofs.TransverseInvRawN22Part2 (54s)
+✔ [7196/7531] Built QS.Proofs.TransverseInvRawN22Part3 (36s)
+✔ [7198/7531] Built QS.Proofs.TransverseInvRawN22 (13s)
+✔ [7200/7531] Built QS.Proofs.TransverseInvRawN13Part0 (37s)
+✔ [7202/7531] Built QS.Proofs.TransverseInvRawN13Part1 (48s)
+✔ [7204/7531] Built QS.Proofs.TransverseInvRawN13Part2 (32s)
+✔ [7206/7531] Built QS.Proofs.TransverseInvRawN13Part3 (20s)
+✔ [7208/7531] Built QS.Proofs.TransverseInvRawN13 (10s)
+✔ [7210/7531] Built QS.Proofs.TransverseInvRawN04 (47s)
+✔ [7212/7531] Built QS.Proofs.TransverseInvRawL22Part0 (34s)
+✔ [7214/7531] Built QS.Proofs.TransverseInvRawL22Part1 (48s)
+✔ [7216/7531] Built QS.Proofs.TransverseInvRawL22Part2 (35s)
+✔ [7218/7531] Built QS.Proofs.TransverseInvRawL22Part3 (25s)
+✔ [7220/7531] Built QS.Proofs.TransverseInvRawL22 (6.0s)
+✔ [7222/7531] Built QS.Proofs.TransverseInvRawL13 (43s)
+✖ [7224/7531] Building QS.Proofs.TransverseInvRawL04 (25s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/ORCH/targetsX227/run-33138840-0/project/lean-pressure/QS/Proofs/TransverseInvRawL04.lean -o ~/orcd/scratch/orch/out/ORCH/targetsX227/run-33138840-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/TransverseInvRawL04.olean -i ~/orcd/scratch/orch/out/ORCH/targetsX227/run-33138840-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/TransverseInvRawL04.ilean -c ~/orcd/scratch/orch/out/ORCH/targetsX227/run-33138840-0/project/lean-pressure/.lake/build/ir/QS/Proofs/TransverseInvRawL04.c --setup ~/orcd/scratch/orch/out/ORCH/targetsX227/run-33138840-0/project/lean-pressure/.lake/build/ir/QS/Proofs/TransverseInvRawL04.setup.json --json
+info: stderr:
+failed to write '~/orcd/scratch/orch/out/ORCH/targetsX227/run-33138840-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/TransverseInvRawL04.olean': failed to create file
+error: Lean exited with code 1
+Some required targets logged failures:
+- QS.Proofs.TransverseInvRawL04
+error: build failed
+Command exited with non-zero status 1
+wall 1873.17 s, user 2032.41 s, system 61.45 s, largest process RSS 4343576 KiB
+rc=1 end 2026-12-15T14:57:21-05:00

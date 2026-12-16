@@ -1,0 +1,26 @@
+0080f243321271abb33eb3d3a8ba46172806547c
+SW_MEM_GB=5 swarm/sw lean-pressure X239 lake build QS.Lib.IndependentClockDimensionCurves QS.Proofs.IndependentClockDimension QS.Tests.IndependentClockInterfaces
+warning: QS/Lib/ShellDirectionCut.lean:45:8: declaration uses `sorry`
+warning: QS/Lib/IndependentClockDimensionLocus.lean:42:8: declaration uses `sorry`
+Build completed successfully (7551 jobs).
+Exit 0
+
+cp swarm/X239/axioms.lean lean-pressure/scratch/X239.lean
+SW_MEM_GB=5 swarm/sw lean-pressure X239 lake lean scratch/X239.lean
+'QS.IndependentClock.Shell.Direction.jets_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IndependentClock.Shell.Direction.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IndependentClock.Shell.Direction.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IndependentClock.Shell.Direction.divide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IndependentClock.Shell.Direction.algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IndependentClock.Shell.Direction.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IndependentClock.Shell.Direction.scale_jet' depends on axioms: [propext, Quot.sound]
+'QS.IndependentClock.Shell.Direction.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IndependentClock.Shell.Direction.cut_span' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.IndependentClock.Shell.ten_jets' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.IndependentClock.Shell.quartic_curves' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.IndependentClock.Slice.families' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.IndependentClock.Horizon.h1_velocities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IndependentClock.Horizon.h1_section' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.IndependentClock.norm_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.IndependentClockDimension.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Exit 0

@@ -1,0 +1,60 @@
+cluster_out.py copy of job 33138849 (request ORCH/targetsX219), 12-16 10:49 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33138849|ORCH-targetsX219|mit_preemptable|OUT_OF_MEMORY|0:125|00:57:17|06:00:00|2026-12-15T15:05:03|2026-12-15T16:02:20|1|node2609|2|128G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/ORCH/targetsX219/slurm-%j.out
+33138849.batch|batch||OUT_OF_MEMORY|0:125|00:57:17||2026-12-15T15:05:03|2026-12-15T16:02:20||node2609|2||134217128K||
+33138849.extern|extern||COMPLETED|0:0|00:57:17||2026-12-15T15:05:03|2026-12-15T16:02:20||node2609|2||||
+
+== Slurm log slurm-33138849.out (4826 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/ORCH/targetsX219/slurm-33138849.out
+host node2609 job 33138849 restart 1 start 2026-12-15T15:05:06-05:00 checkout a21afaf00: swarm/ORCH/cluster/pressure_merged.sh X219 7013569207d7cd77bc69388b9614cd1a9fbcbd1d targets
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+ORCH/targetsX219 7013569207d7cd77bc69388b9614cd1a9fbcbd1d, attempt run-33138849-1
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 2 threads, address limit (KiB) unlimited
+Building QS.Proofs.PlaceZeroSignedSlowH
+Build completed successfully (7331 jobs).
+wall 1622.75 s, user 794.39 s, system 80.38 s, largest process RSS 13827256 KiB
+Building QS.Proofs.PlaceZeroSignedHighplus
+Build completed successfully (7327 jobs).
+wall 150.30 s, user 93.34 s, system 10.21 s, largest process RSS 7711360 KiB
+Building QS.Proofs.PlaceZeroSignedHighminus
+Build completed successfully (7327 jobs).
+wall 117.77 s, user 74.71 s, system 6.66 s, largest process RSS 7208152 KiB
+Building QS.Proofs.PlaceZeroSignedQuarticCheck
+⚠ [7057/7099] Replayed QS.Lib.PressureInputPilot
+warning: QS/Lib/PressureInputPilot.lean:147:20: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Lib/PressureInputPilot.lean:148:21: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7260/7341] Replayed QS.Lib.ParticularPlaceSpeedValue
+warning: QS/Lib/ParticularPlaceSpeedValue.lean:40:78: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Lib/ParticularPlaceSpeedValue.lean:40:90: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [7275/7341] Built QS.Proofs.PlaceZeroSignedQuarticVars (7.3s)
+✔ [7281/7341] Built QS.Proofs.PlaceZeroSignedQuarticInputs (10s)
+✔ [7287/7341] Built QS.Proofs.PlaceZeroSignedQuarticRow (8.9s)
+✔ [7334/7341] Built QS.Proofs.PlaceZeroSignedQuarticGerm (9.8s)
+✔ [7336/7341] Built QS.Proofs.PlaceZeroSignedQuarticMove (9.5s)
+✔ [7338/7341] Built QS.Proofs.PlaceZeroSignedQuarticLimit (8.0s)
+✖ [7340/7341] Building QS.Proofs.PlaceZeroSignedQuarticCheck (1392s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/ORCH/targetsX219/run-33138849-1/project/lean-pressure/QS/Proofs/PlaceZeroSignedQuarticCheck.lean -o ~/orcd/scratch/orch/out/ORCH/targetsX219/run-33138849-1/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/PlaceZeroSignedQuarticCheck.olean -i ~/orcd/scratch/orch/out/ORCH/targetsX219/run-33138849-1/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/PlaceZeroSignedQuarticCheck.ilean -c ~/orcd/scratch/orch/out/ORCH/targetsX219/run-33138849-1/project/lean-pressure/.lake/build/ir/QS/Proofs/PlaceZeroSignedQuarticCheck.c --setup ~/orcd/scratch/orch/out/ORCH/targetsX219/run-33138849-1/project/lean-pressure/.lake/build/ir/QS/Proofs/PlaceZeroSignedQuarticCheck.setup.json --json
+error: Lean exited with code 137
+Some required targets logged failures:
+- QS.Proofs.PlaceZeroSignedQuarticCheck
+error: build failed
+Command exited with non-zero status 1
+wall 1487.98 s, user 940.70 s, system 218.58 s, largest process RSS 133810304 KiB
+rc=3 end 2026-12-15T16:02:19-05:00
+[2026-12-15T16:02:19.894] error: Detected 1 oom_kill event in StepId=33138849.batch. Some of the step tasks have been OOM Killed.

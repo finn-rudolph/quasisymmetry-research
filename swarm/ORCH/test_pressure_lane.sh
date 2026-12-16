@@ -84,6 +84,8 @@ cat >"$temp/bin/codex" <<'EOF'
 set -eu
 [[ $* == *"--model gpt-6.3-astra"* && $* == *'model_reasoning_effort="xhigh"'* ]]
 [[ $* == *'proof referee of X3'* ]]
+[[ $* == *'swarm/sw lean-pressure X3 lake build'* ]]
+[[ $* != *'check.sh'* && $* != *'--comparator'* ]]
 echo reviewed >swarm/X3/REVIEW.md
 echo '{"type":"turn.completed"}'
 EOF
