@@ -4,7 +4,7 @@
 
 ## Where the checked reductions meet
 
-Use `QS.ClockExclusion` below. [LossEnd](../../lean-pressure/QS/Lib/IndependentClockExclusionLossEnd.lean), [LogLift](../../lean-pressure/QS/Lib/IndependentClockExclusionLogLift.lean) and [SquareZero](../../lean-pressure/QS/Lib/IndependentClockExclusionSquareZero.lean) are self-contained additions at `9837356`. Import them in the future comparison proof. They have been tested alongside Projection and are outside the current main theorem's import closure.
+Use `QS.ClockExclusion` below. [LossEnd](../../lean-pressure/QS/Lib/IndependentClockExclusionLossEnd.lean), [LogLift](../../lean-pressure/QS/Lib/IndependentClockExclusionLogLift.lean), [EulerLift](../../lean-pressure/QS/Lib/IndependentClockExclusionEulerLift.lean) and [SquareZero](../../lean-pressure/QS/Lib/IndependentClockExclusionSquareZero.lean) are self-contained additions at `2aee34b`. Import them in the future comparison proof. They have been tested alongside Projection and are outside the current main theorem's import closure.
 
 1. Open `h.place` as in the two tested examples below. [StationEnd](../../lean-pressure/QS/Lib/IndependentClockExclusionStationEnd.lean) gives `p.Realizes e`. Rewrite the orientation using its first component. Its remaining components identify the composed order and the specializations of speed and spin at the second place. Retain `p.law` and `f.law`. The residue derivations are fixed.
 2. Start **before either reduction** with `f.local_system` in the first valuation ring `u.Loc`. For a homomorphism `φ : u.Loc →+* K` into any commutative ring, `f.all_rows φ` transfers all four rows. With `hD : ∀ a, D (φ a) = φ (f.act a)`, `f.system_of_map φ D hD` also transfers every needed jet rule. Use `f.data_inputs`, `f.data_map`, `f.data_profile` and `f.read_part` to connect normalized inputs, actual slots and selected contributions. For a finite truncation it suffices to realize those equations on the finite data.
@@ -47,6 +47,17 @@ There are no other cases or mixed families. [LossSource](../../lean-pressure/QS/
 ## Common missing construction
 
 **First test for the next proof.** Realize the two places of [Fibre](../../lean-pressure/QS/Lib/IndependentClockExclusionFibre.lean) and StationEnd on the finite data of `f.local_system` by iterated ramified expansions. Start with [X162 fields §2](../X162/fields.md) and [X165 projection §§2–4](../X165/projection.md). Preserve the specified residue maps, clock and scalar profiles. Establish a discrete lattice of H exponents, a Laurent lower bound and finite log degree at each H degree, with compatible denominators for each finite comparison. At H degree zero the second expansion is log-free and has limiting triple (1,1−R,T₀), with R = e.speed, T₀ = e.spin.
+
+### A route that retains the specified places
+
+**Proposed construction, only the product calculation is formalized here.** X162 §2 constructs an embedding. Its existence alone does not identify a previously specified place. The following alternative should let the proof keep both maps in `h.place`.
+
+1. Work with a finite extension over the rational parameter z, where z is H first and t second. The order of z is one. Elements with distinct order classes modulo ℤ are linearly independent over the rational base, by the unique least term. Hence the group is (1/e)ℤ for some positive e. Lifts of independent residues are likewise independent after dividing the base coefficients by their common least z power. This bounds the residue degree. At the second stage allow the finite extension by the root used below, extending the chosen valuation first. The bound is needed only for a common finite tuple.
+2. Let Δ be e times Euler differentiation in z fixing the coefficient field. In the first stage use the negative of k-Euler and the extension estimates underlying [Rates](../../lean-pressure/QS/Lib/IndependentClockExclusionRates.lean). In the second use the clock Euler law. For elements of order ≥ i/e, Δ−i raises the bound to (i+1)/e. Thus for integral x, Pᵢ x = binom(Δ,i)x has order ≥ i/e. Prove this by commuting Δ past its own polynomial and using the recurrence in [EulerLift](../../lean-pressure/QS/Lib/IndependentClockExclusionEulerLift.lean). The auxiliary variable there only counts i. `EulerLift.product` gives the exact convolution before any reduction.
+3. Choose π of order 1/e and γ with γᵉ = red(πᵉ/z). Take coefficient i to be γⁱ red(Pᵢ x / πⁱ). The convolution gives multiplication, the constant term is the prescribed residue, and z maps to the e-th power of the series variable. For x of exact order m/e the first surviving coefficient is at m since binom(m,m) = 1. Extend by fractions. This avoids a choice of compatible lifts of all residue elements.
+4. For a coefficient derivative ∂ fixing z, prove preservation of the order bound and commutation with Δ by separability. On residues extend ∂ to γ by ∂γ/γ = red(∂π/π), obtained by differentiating γᵉ. Then differentiation of γⁱ cancels the denominator derivative in step 3. At stage one take the coefficient variables t and, when independent, c. At stage two c is a residue constant for the clock derivative. Combine the two maps before the logarithmic change below.
+
+### Logarithms and support
 
 In dimension three the coordinate c = t⁻²(X−1)/(X+1) can move at positive H order. Straighten this motion as in X165 §3 before computing the columns. For each positive H degree a the equation has the following **proved scalar recursion**. At exponents q + m/b, let A(k) be a times the coefficient of X₀−U₀ at k/b for k > 0, where the subscript denotes H degree zero here. Use derivatives at ℓ = log t = 0 for log coefficients, meaning i! times the ordinary polynomial coefficient. Then `LogLift.lattice` solves
 
@@ -98,10 +109,11 @@ In both cases v = −2A. Dividing by 12 leaves 30A² and −20A² respectively. 
 
 ## Reproducible small test
 
-The following was checked as `lean-pressure/scratch/X214Slow.lean` at `9837356`. Build the three new entry modules and Projection with the cached targeted workflow. Run `SW_MEM_GB=5 swarm/sw lean-pressure X214 lake lean scratch/X214Slow.lean`. The two examples start directly from the hypotheses of the comparison lemmas.
+The following was checked as `lean-pressure/scratch/X214Slow.lean` at `2aee34b`. Build the four new entry modules and Projection with the cached targeted workflow. Run `SW_MEM_GB=5 swarm/sw lean-pressure X214 lake lean scratch/X214Slow.lean`. The two examples start directly from the hypotheses of the comparison lemmas.
 
 ```lean
 module
+import QS.Lib.IndependentClockExclusionEulerLift
 import QS.Lib.IndependentClockExclusionSquareZero
 import QS.Lib.IndependentClockExclusionLogLift
 import QS.Lib.IndependentClockExclusionLossEnd
@@ -144,6 +156,8 @@ open QS.ClockExclusion
 #print axioms Square.flat_spin
 #print axioms Square.Flat.before
 #print axioms Square.Flat.vanish
+#print axioms EulerLift.shift_series
+#print axioms EulerLift.product
 
 namespace QS.ClockExclusion.Site
 

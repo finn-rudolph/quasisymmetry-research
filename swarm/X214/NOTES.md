@@ -1,8 +1,16 @@
-STATUS 10:55 | now: 28 five slow comparisons handoff | since last: restored verified at 686cd7b, sw ask index read-only, REQ X214/applied manually committed 2375ecb | next: ORCH please check applied root using cache 33144452
+STATUS 11:21 | now: 28 handoff complete, theorem partial | since last: 33272434 OUT ordinary clean, 38 slow roots audited | next: review slow.md and construct compatible expansions
+
+## RESUME HERE · 16 Dec
+
+No mathematical GAP found. Time limit near. See result.md and slow.md. All runs have finished. Preserve the main JOBS register at integration. Both 33144452 and 33272434 passed. Pulse.verified uses propext and Site.Ordinary.impossible uses only the three permitted axioms. The main proof has sorryAx from five whole lemmas in Projection and inherited companion 27. No frozen changes or new assumptions. No package check or comparator per INBOX. Have a fresh reviewer check the reductions and open obligations.
+
+Start at the two checked ChartAt.place examples at the end of slow.md. Use LossEnd for the original jet equations, both polarizations, H powers and explicit second source. For each of the two places try the binomial in Euler differentiation described there. EulerLift.product gives its convolution, the prescribed-place construction still needs proof. Use LogLift.lattice for the positive H degree recursions in dimension three. Square.Flat.vanish handles the full-speed zero-rate induction once the three coefficient equations are extracted. These four entry modules compiled and passed targeted axiom checks at 2aee34b alongside Projection. They are separate from the main import closure. Only first_column, second_column, opposite_window, half_window and full_window remain open locally. See slow.md for normalizations and coefficient windows.
+
+## Archived checkpoints · superseded by the handoff above
 
 Resumed 16 Dec. No mathematical GAP. 33144452 passed Pulse.verified with propext only. Applied verbatim at 686cd7b, no other Lean changes since b3a0fce. Request X214/applied for targeted application and main root audit, cluster/README.md. Main root expected to depend on five slow steps and 27. Keep main JOBS entries at integration. Previous pause instructions below superseded. Deadline 11:23.
 
-## RESUME HERE
+### Earlier resumption point · 15 Dec
 
 No mathematical GAP found. Time limit near. See result.md for the status by branch, exact comparisons, dependencies and checked revisions. Local runs have ended. On the workstation at b3a0fce the cached root built and the axiom audit exited 0. The root still has sorryAx. No full check per the superseding INBOX.
 
