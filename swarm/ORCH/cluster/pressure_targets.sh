@@ -325,6 +325,11 @@ case "$lane:${revision:0:7}" in
     build_targets QS.Lib.ClockProfileApplication
     targets=(QS.Proofs.ClockProfileDirect)
     roots=(QS.ClockProfile.Kind.{fast_checked,linear_checked,fast_exclusion,linear_exclusion}) ;;
+  X261:3187573)
+    export LEAN_NUM_THREADS=16
+    bash ../swarm/X261/cluster/targets.sh "$out"
+    echo "Target checks $lane $revision passed."
+    exit 0 ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)

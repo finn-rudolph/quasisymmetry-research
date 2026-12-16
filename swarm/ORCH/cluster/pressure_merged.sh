@@ -159,6 +159,13 @@ case ${3:-audit} in
                cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
              X263:3aab0e3) job=X263/quartic ;;
              X273:1ab9c7a) job=X273/direct ;;
+             X261:3187573) job=X261/targets
+               cache_job=33321193
+               cache_root=$repo/../out/X263/quartic
+               grep -Fq "Target checks X263 3aab0e3" "$cache_root/slurm-$cache_job.out"
+               attempt=$(sed -n "s/^X263\/quartic 3aab0e3[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
