@@ -328,3 +328,4 @@ report).
 | 12-15 15:11 | X224/model | REQ | - | 4e7bd58, ordinary direct build of QS.Proofs.AlgFastRowsModel. 24 GiB requested by X224 in NOTES at daf9287. Two CPUs and 90 min allocated. |
 | 12-15 15:12 | X224/model | SUB | 33145283 | 4e7bd58, targeted cached pressure build, 2 cores and 24 GiB, 01:30:00 on mit_preemptable. |
 | 12-15 15:14 | X224/model | OUT | 33145283 | Cancelled while pending. X224 fixed the tilt_series proof and verified the model directly on the workstation in 9.9 s. |
+| 12-16 11:00 | X238/jets | REQ | - | H1 projection for 27, direct test 2fb66ca, 2 cores 256 GiB 2 h, cached Lake build and targeted axioms, please preserve cache for final link (swarm/X238/cluster/README.md) |

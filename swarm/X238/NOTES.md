@@ -1,4 +1,4 @@
-STATUS 10:49 | now: resumed Dec 16 after interruption, rechecking flow and quotient | since last: verified compact row scaling and subring lift | next: jet projection for both ideals
+STATUS 11:00 | now: REQ jets at 2fb66ca for ORCH | since last: jet soundness and order-zero kernel pilot passed, integer projection agrees | next: prove the quotient argument and apply the check to h1_section
 
 The assignment is h1_section in lean-pressure/QS/Lib/IndependentClockDimensionLocus.lean.
 X237 already proves the regular chart velocities. X213 removes the moving
@@ -13,3 +13,13 @@ at restart. Flow and Cut are drafts. Use z=25c to obtain integer coordinates,
 24^cost for the polar pivot equations and 14400δ to run the Lie recurrence.
 Plan to evaluate jets at the section directly with the Leibniz recurrence
 in two quotients, retaining phase and curvature in all linear coefficients.
+
+The Boolean is in HorizonSectionProjection, the large proof in
+HorizonSectionCheck. Each depth is the derivative scaled by 14400.
+The seed solves the four linear coordinates with y=3648s₇. On the first
+quotient by E+(t), all pairwise normal products vanish, as do c,w,
+ki*y and the first cosine times y. In the second quotient by EN+(t),
+the four corrected deviations kill all normals by the first result.
+The phase is used only on the square of y. A single kernel calculation
+serves both evaluations. The cluster request covers only the numerical
+check. Continue with the implications independent of its outcome.
