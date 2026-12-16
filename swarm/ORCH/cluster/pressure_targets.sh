@@ -175,6 +175,10 @@ case "$lane:${revision:0:7}" in
         roots=(QS.ClockCurve.Curve.Harmonic.Matched.checkQ5) ;;
       *) exit 2 ;;
     esac ;;
+  X246:b83f103)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.ClockCurveExclusionElimination)
+    roots=(QS.ClockCurve.Rational.{complex_elimination,real_elimination}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
