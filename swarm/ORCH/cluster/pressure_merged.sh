@@ -61,6 +61,11 @@ case ${3:-audit} in
                cache=$cache_root/run-$cache_job-0/project/lean-pressure
                grep -Fq "Target checks X227 15b9395" "$cache_root/slurm-$cache_job.out" ;;
              X228:4ab8ae0) job=X228/affine ;;
+             X256:54e6a2b) job=X256/path
+               cache_job=33272449
+               cache_root=$repo/../out/ORCH/targetsX227
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "Target checks X227 15b9395" "$cache_root/slurm-$cache_job.out" ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
