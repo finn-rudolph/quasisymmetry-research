@@ -29,8 +29,8 @@ theorem principal_faces (h : Chart d J s) (v : Place (polar h).k (polar h).G) :
 theorem Angle.moving (f : FiniteFace (polar h) v) (g : Angle (polar h) v)
     (ht : ¬ v.Small (1+(polar h).v^2)) (hb : ¬ v.Small (polar h).B) : False := by
   -- The finite-chart dichotomy holds even without the conic equations.
-  clear g
-  exact hb ((Conic20.finite_choice f).resolve_left ht)
+  let _ := g
+  exact (Conic20.finite_choice f).elim ht hb
 
 /-- The two zero-velocity points of A with v²=1. -/
 theorem Angle.axis (f : FiniteFace (polar h) v) (g : Angle (polar h) v)
