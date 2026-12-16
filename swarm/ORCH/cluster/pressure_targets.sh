@@ -138,6 +138,11 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Proofs.PlaceZeroSignedQuarticCheck)
     roots=(QS.PressurePlace.SignedZero.Quartic.exceptional_check) ;;
+  X257:9e8082f)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.ClockDiskInputFiveCompare QS.Lib.ClockDiskInputFiveCurve)
+    roots=(QS.PressurePlace.Quintic.{checked_five,five_of_checks}
+           QS.ClockCurve.Curve.five_input_of_checks) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)

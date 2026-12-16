@@ -76,6 +76,7 @@ case ${3:-audit} in
              X257:ed68689) job=X257/q4 ;;
              X229:aa240cb) job=X229/cross ;;
              X219:6a56203) job=X219/signed ;;
+             X257:9e8082f) job=X257/five ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
