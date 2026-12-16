@@ -1,0 +1,21 @@
+cluster_out.py copy of job 33290788 (request X257/weights), 12-16 13:27 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33290788|X257-weights|mit_preemptable|COMPLETED|0:0|00:07:23|00:45:00|2026-12-16T13:19:22|2026-12-16T13:26:45|0|node1407|2|24G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X257/weights/slurm-%j.out
+33290788.batch|batch||COMPLETED|0:0|00:07:23||2026-12-16T13:19:22|2026-12-16T13:26:45||node1407|2||15886504K||
+33290788.extern|extern||COMPLETED|0:0|00:07:23||2026-12-16T13:19:22|2026-12-16T13:26:45||node1407|2||||
+
+== Slurm log slurm-33290788.out (907 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X257/weights/slurm-33290788.out
+host node1407 job 33290788 restart 0 start 2026-12-16T13:19:32-05:00 checkout d4f41f155: swarm/ORCH/cluster/pressure_merged.sh X257 41c45152064a3b50cfa6b42008e368e37e143bfd targets
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X257/weights 41c45152064a3b50cfa6b42008e368e37e143bfd, attempt run-33290788-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 2 threads, address limit (KiB) unlimited
+Building QS.Lib.ClockDiskInputWeightFive
+Build completed successfully (1479 jobs).
+wall 349.51 s, user 353.61 s, system 10.83 s, largest process RSS 8634644 KiB
+'QS.PressurePlace.DiskWeight.check52' depends on axioms: [propext]
+'QS.PressurePlace.DiskWeight.check54' depends on axioms: [propext]
+Target checks X257 41c45152064a3b50cfa6b42008e368e37e143bfd passed.
+rc=0 end 2026-12-16T13:26:44-05:00

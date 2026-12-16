@@ -1,0 +1,49 @@
+checked Q2 48 terms, factor 3
+checked C 269 terms, factor 24
+checked M 881 terms, factor 12
+3 Q3 shifted R pivot -1451879/82583*g - 69863/165166 M3 RC -4583680/601799*g + 108304/601799
+3 entire F^3 column divisible by D-beta
+3 quadratic ring 3684 172 reduction 65519 30538
+D interpolation (20, 21) 0 of 84
+D interpolation (20, 21) 20 of 84
+D interpolation (20, 21) 40 of 84
+D interpolation (20, 21) 60 of 84
+D interpolation (20, 21) 80 of 84
+(20, 21) normalized total and W degrees 37 25 top divisible by (D-alpha)(D-beta)
+D interpolation (2, 6) 0 of 89
+D interpolation (2, 6) 20 of 89
+D interpolation (2, 6) 40 of 89
+D interpolation (2, 6) 60 of 89
+D interpolation (2, 6) 80 of 89
+(2, 6) normalized total and W degrees 38 25 top divisible by (D-alpha)(D-beta)
+D interpolation (18, 21) 0 of 85
+D interpolation (18, 21) 20 of 85
+D interpolation (18, 21) 40 of 85
+D interpolation (18, 21) 60 of 85
+D interpolation (18, 21) 80 of 85
+(18, 21) normalized total and W degrees 36 24 top divisible by (D-alpha)(D-beta)
+3 Sylvester degrees 1250 1186 gcd D^2 + 38885*D + 62773
+3 column-scaled degrees 1248 1184 gcd 1
+1 Q3 shifted R pivot -324330224776528/5359771453575*g - 19968393786105088/446392393919175 M3 RC -2168606553062866/132720873079917*g + 97091821135075088/77376269005591611
+1 entire F^3 column divisible by D-beta
+1 quadratic ring -48148811695600 -14984849 reduction 65449 28575
+D interpolation (20, 21) 0 of 84
+D interpolation (20, 21) 20 of 84
+D interpolation (20, 21) 40 of 84
+D interpolation (20, 21) 60 of 84
+D interpolation (20, 21) 80 of 84
+(20, 21) normalized total and W degrees 37 25 top divisible by (D-alpha)(D-beta)
+D interpolation (2, 6) 0 of 89
+D interpolation (2, 6) 20 of 89
+D interpolation (2, 6) 40 of 89
+D interpolation (2, 6) 60 of 89
+D interpolation (2, 6) 80 of 89
+(2, 6) normalized total and W degrees 38 25 top divisible by (D-alpha)(D-beta)
+D interpolation (18, 21) 0 of 85
+D interpolation (18, 21) 20 of 85
+D interpolation (18, 21) 40 of 85
+D interpolation (18, 21) 60 of 85
+D interpolation (18, 21) 80 of 85
+(18, 21) normalized total and W degrees 36 24 top divisible by (D-alpha)(D-beta)
+1 Sylvester degrees 1250 1186 gcd D^2 + 7671*D + 33106
+1 column-scaled degrees 1248 1184 gcd 1

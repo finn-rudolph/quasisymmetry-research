@@ -5,8 +5,8 @@ items. Record lane history and job accounting in the round registers.
 
 ## First action after every context compaction or fresh start
 
-Before making decisions or instructing agents, follow [AGENTS.md](../../AGENTS.md).
-Carry this restart instruction into every handoff.
+Read `AGENTS.md` (`git show HEAD:AGENTS.md` if missing locally). Complete these
+steps before making decisions. Carry this restart instruction into every handoff.
 
 1. Reread [ORCH](../../rules/ORCH.md), [COMMON](../../rules/COMMON.md),
    [CLUSTER](../../rules/CLUSTER.md), applicable role rules and user decisions below.
@@ -14,9 +14,9 @@ Carry this restart instruction into every handoff.
    For pressure work also read `rules/lean/*.md` and the full
    [pressure guide](../../lean-pressure/README.md). Avoid truncated reads.
 2. Run `git log --oneline -30` and `git status -sb`. Check `rounds/CURRENT`.
-   Read the round's [aim](../../rounds/R24/aim.md) and [LANES](../../rounds/R24/LANES.md),
-   then the tail of [JOBS](../../rounds/R24/JOBS.md). Check each active worktree's
-   status, `NOTES.md`, pending requests, launcher exit and referee log.
+   Read the current round’s `aim.md`, `LANES.md` and the tail of `JOBS.md`.
+   Check each active worktree’s status, `NOTES.md`, pending requests, launcher
+   exit and referee log.
 3. Run `swarm/sw status` and `swarm/ORCH/watch_round.sh status`. Start the service
    if inactive. Process pending events before acknowledging them. During monitoring
    block on watcher events. Check worktree requests too. See [HOWTO](HOWTO.md#watcher).
@@ -34,15 +34,26 @@ Carry this restart instruction into every handoff.
   Reopening a frozen careful statement requires the user's approval. Preserve
   `lean/` for (N). Keep the pressure package and its caches independent.
   The pressure target is smooth. Leave the C⁶ route aside.
-- Proof writers may take a shorter route to the same target. Look for a common
-  argument before expanding cases. Separate large certificates from the lemmas
-  that apply them. Keep bulky generated checks in `QS/Data/` with generators,
-  hashes and links from [the calculation index](../../lean-pressure/CALCULATIONS.md).
-- Make proofs easy for a fresh agent to trace. No line-count target.
-- Prefer the simplest check that passes on an academic cluster. Try a direct
-  check there before splitting. A few hundred GB is acceptable. Local caps are
-  for scheduling. Optimize only for a real obstacle and raise costly tradeoffs
-  with the user. During outages defer large checks and use slots for other work.
+- **Every pressure proof and handoff, including inherited work.** Before
+  generating, moving or merging a large calculation, ask whether the files
+  are needed at all. Prefer a shorter mathematical proof or compute directly
+  from the inputs in Lean. Remove unnecessary intermediate tables and splits.
+  Check whole families, including existing files on main and older branches.
+  Record why any large generated family must remain. Check this in every brief.
+- **No workstation memory target.** The old 4 GB and 64 GB thresholds are
+  obsolete. Local caps only schedule jobs. Try the simplest direct check on
+  the cluster first. A few hundred GB is fine. Split a calculation only for a
+  demonstrated obstacle. During outages defer large builds. Take simple speedups.
+  Larger optimization needs a measured benefit that justifies complexity.
+- **No project file size limit.** The user removed the 2 MB rule on 16 Dec.
+  Group by mathematical identity. Consolidate past size-only partitions in
+  the pressure proof, including pending branches and generators. The user
+  explicitly excludes (N) from this audit and cleanup.
+- Put all remaining bulky generated algebra and checks in `QS/Data/` with
+  generators in `gen/`, commands and hashes in the register and links in
+  [the calculation index](../../lean-pressure/CALCULATIONS.md). Keep short
+  applications in `QS/Proofs/`. This overrides old brief prefixes. Aim for
+  proofs a fresh agent can trace. No line-count target.
 - Trust incremental builds. No local clean build. Run one cached
   `swarm/sw lean-pressure ORCH check.sh` per combined revision before merging.
   Reserve the full six-kernel `--paranoid` comparison for the final cluster run
@@ -51,7 +62,7 @@ Carry this restart instruction into every handoff.
   Never push `pre-squash-swarm` or M197's private history. Do not issue new
   certificates via M152 or M155's Python checkers. Edit shared scripts atomically.
 
-## R24 on branch `swarm`
+## [R24](../../rounds/R24/aim.md) on branch `swarm`
 
 [LANES](../../rounds/R24/LANES.md) lists assignments, remaining time, proposals and
 next IDs. [JOBS](../../rounds/R24/JOBS.md) records submission IDs and results. Use the
@@ -60,28 +71,37 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 ### Integration and handoffs
 
-- Last merged audit at `831aeff` closed 29 proofs and 33 witnesses. The 11
+- Last merged audit at `95ead6d` closed 29 proofs and 33 witnesses. The 11
   remaining witnesses are 20–30. For controls see X178–X181 reviews.
-- Audit in X225 at `8796701` combines X253, X218 and X225. Check
-  `swarm/.state/X225.merged.txt*` and the worktree logs before merging.
-  The three half-speed checks passed review. Statement 23 still uses 22.
-  Update the calculation index after integration.
-- X224 uses the identical X218 pressure files staged in `7725ac2`. Preserve
-  that dependency. The scalar module changed after submission. Verify its
-  final consumers using the successful residual build cache.
-- For 13 track both X227's end tests and X226's remaining norm estimates.
-  For 25 use X211's division of work and X241's `certificates.md`. For 28
-  the ordinary branch passed. Assign the remaining slow comparisons from
-  X214's final report. Review X214 and X241 for new open lemmas.
-- X238/link depends on successful X238/jets. Use the successful attempt's
-  cache. The older X238 worktree lacks X251's proved `cut_span`. Check the
-  full closure of 27 on the combined revision.
-- For X240 collect the four remaining trials and Slurm **batch step** CPU
-  records. X254 takes 23 after X225 and the relevant comparisons. Follow its
-  [brief](../X254/BRIEF.md). Never regenerate X209 endpoints in place before
-  repairing the generator. It can replace two proofs with admissions.
-  Defer X250's projection shortcut unless blocked. Then migrate 13 together
-  across X204, X226 and X227, followed by 14. Defer X236 until full profiling.
+- X221 uses X220’s eight lift modules from `7f75351` at `fc88b08`.
+  X229 uses X220’s 27 lift modules from `773271e` at `52f3205` and X221’s
+  14 linear modules from `70e643a` at `bb97375`. X220 has X257’s C42 data
+  and proof through `045294c` at `46a258a` and `ebe3bf5`. Merge each file
+  and draft row once.
+- See [X224’s handoff](../X224/result.md#what-remains-on-20) for X223’s remaining steps.
+- For 13 track X226’s remaining norm estimates. Use X227’s data move notes.
+  For 25 use X211’s division of work and X241’s `certificates.md` with its
+  referee’s qualification for A and shortcut for C. X257 owns the shared rows.
+  For 28 use X214’s `slow.md` and first review.
+- X238/link uses X238/jets attempt 1. The older X238 worktree lacks
+  X251's proved `cut_span`. Check the full closure of 27 on the combined revision.
+- Combine X257/c42, q4 and five caches for the applications at `9e8082f`.
+  X219 has X218 and X257 at `7c82298`.
+  X245 at `01b51e1` uses X257’s inputs from `027ae49` except the weights.
+  The first five run uses the old 8 files. X257 merged them into two files
+  at `c684289`, pending 33298498. New draft rows at `f5d2d3a`.
+  Share its replacement with X245 when verified. Retain X257/c42 until
+  the X245 four and five checks and corrected Q5 at `28346e7` finish. X246/windows
+  at `48790e5` is the cache for the new Data module path.
+  Keep X219stage and X219signed. Lake confirmed the signed check at `6a56203`.
+- X238, X258 and X259 await integration. X238 and X228 have duplicate job rows.
+  Verify the requests before keeping the main register.
+- For X240 collect Slurm **batch step** CPU records for all trials.
+  Relay endpoint results to [X254](../X254/BRIEF.md). Do not regenerate X209
+  endpoints in place until the generator preserves both proofs.
+  Defer X250's projection shortcut unless blocked. See the [pressure inventory](../../rounds/R24/LANES.md#lean-proof-organization)
+  for X254, X257, X262 and the subsequent work on 13 and 14. Check affine
+  and rational generators on X228 and X246. Defer X236 until full profiling.
 
 ### Recovery
 
@@ -92,8 +112,10 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - Preserve the base cache `out/ORCH/checkX190/run-33126660-0/project/lean-pressure`
   and successful attempts needed for pending merges. Check file counts in
   `~/orcd/.quota`. Use [cluster rules](../../rules/CLUSTER.md) for cleanup.
-  Local `swarm/.state/<ID>.artifacts` holds matching outputs for X214, X225
-  (also X225more) and X241. Check source hashes and let Lake verify freshness.
+  Local `swarm/.state/<ID>.artifacts` holds verified builds including
+  X257c42, X257q4 and X257weights for the input checks and X224end for 20.
+  Check source hashes and let Lake verify freshness. Reclaim redundant
+  private builds promptly. The quota report may lag by half an hour.
 - For the final sandbox see [the replay driver](cluster/pressure_replay.sh).
   Keep `~/lean/mathlib_base` and `~/lean/final_pressure_436` available.
 - The [vacuum comparator diagnosis](../../rounds/R24/N_comparator.md) is separate.

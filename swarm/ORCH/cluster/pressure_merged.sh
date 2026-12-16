@@ -49,6 +49,70 @@ case ${3:-audit} in
                grep -Fq "Target checks X214 1b83231" "$cache_root/slurm-$cache_job.out" ;;
              X224:1743ccd) job=X224/scalar ;;
              X238:2fb66ca) job=X238/jets ;;
+             X224:7dd09f0) job=X224/consumers
+               cache_job=33272138
+               cache_root=$repo/../out/X224/residual
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "Target checks X224 2af57c8" "$cache_root/slurm-$cache_job.out" ;;
+             X243:ead2967) job=X243/branch ;;
+             X227:9122517) job=X227/path
+               cache_job=33272449
+               cache_root=$repo/../out/ORCH/targetsX227
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "Target checks X227 15b9395" "$cache_root/slurm-$cache_job.out" ;;
+             X228:4ab8ae0) job=X228/affine ;;
+             X256:54e6a2b) job=X256/path
+               cache_job=33272449
+               cache_root=$repo/../out/ORCH/targetsX227
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "Target checks X227 15b9395" "$cache_root/slurm-$cache_job.out" ;;
+             X220:a5d969a) job=X220/spin7 ;;
+             X257:045294c) job=X257/c42 ;;
+             X238:eb1cfa2) job=X238/link
+               cache_job=33273062
+               cache_root=$repo/../out/X238/jets
+               cache=$cache_root/run-$cache_job-1/project/lean-pressure
+               grep -Fq "Target checks X238 2fb66ca" "$cache_root/slurm-$cache_job.out" ;;
+             X257:ed68689) job=X257/q4 ;;
+             X229:aa240cb) job=X229/cross ;;
+             X219:6a56203) job=X219/signed ;;
+             X257:9e8082f) job=X257/five ;;
+             X220:2f3a7d5) job=X220/spin7b
+               cache_job=33284822
+               cache_root=$repo/../out/X220/spin7
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "PlaceSpinLiftDropVerify.lean:24:2:" "$cache_root/slurm-$cache_job.out" ;;
+             X257:41c4515) job=X257/weights ;;
+             X221:70e643a) job=X221/tilt ;;
+             X246:48790e5) job=X246/windows ;;
+             X245:e992fa0)
+               case ${4:-} in four|five|q5) export harmonic_check=$4 ;; *) exit 2 ;; esac
+               job=X245/$harmonic_check
+               cache_job=33285112
+               cache_root=$repo/../out/X257/c42
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "Target checks X257 045294c" "$cache_root/slurm-$cache_job.out" ;;
+             X246:b83f103) job=X246/roots
+               cache_job=33291942
+               cache_root=$repo/../out/X246/windows
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "Target checks X246 48790e5" "$cache_root/slurm-$cache_job.out" ;;
+             X254:96d32c2)
+               case ${4:-} in four|full|half) export quartic_trial=$4 ;; *) exit 2 ;; esac
+               job=X254/$quartic_trial ;;
+             X254:6e5a610)
+               case ${4:-} in four|cubic) export quartic_trial=$4 ;; *) exit 2 ;; esac
+               job=X254/$quartic_trial ;;
+             X245:28346e7) job=X245/q5
+               cache_job=33285112
+               cache_root=$repo/../out/X257/c42
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "Target checks X257 045294c" "$cache_root/slurm-$cache_job.out" ;;
+             X257:c684289) job=X257/fiveClean
+               cache_job=33285112
+               cache_root=$repo/../out/X257/c42
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "Target checks X257 045294c" "$cache_root/slurm-$cache_job.out" ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;

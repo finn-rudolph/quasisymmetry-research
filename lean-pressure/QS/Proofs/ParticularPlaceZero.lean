@@ -1,6 +1,8 @@
 module
 
 public import QS.Proofs.ParticularPlaceGrowth
+public import QS.Proofs.PlaceZeroSignedSlow
+public import QS.Proofs.PlaceZeroSignedComplete
 public import QS.Lib.ParticularPlacePairFinal
 public import QS.Lib.ParticularPlaceCZeroValue
 public import QS.Lib.ParticularPlaceInitial
@@ -51,7 +53,9 @@ theorem zero_slow (hv : IsPlace v) (hk : v (d.coord s 0) < 1) {j : ℂ}
     (hj : j ^ 2 = -1)
     (hz : ZeroData v d.profiles.n (d.coord s 0) (d.germX s) (d.coord s 2) (d.coord s 3) j j 1) :
     v (d.coord s 2 ^ 2 + d.coord s 3 ^ 2) ≤ 1 ∧
-    v (d.germX s - algebraMap ℂ (d.germField s) (j * d.profiles.n) / (d.coord s 0 ^ 2)) ≤ 1 := sorry
+    v (d.germX s - algebraMap ℂ (d.germField s) (j * d.profiles.n) / (d.coord s 0 ^ 2)) ≤ 1 :=
+  SignedZero.Slow.slow (u := Rows.constants d s) a.motion a.constants_inverse
+    (Face.raw_germ a.reg a.mem a.part a.rows.1 a.curve) hv hk hj hz (SignedZero.profile_real hj)
 
 /-- The last one-sided edge of X151 D §3. The larger signed
 component might still have a pole of exponent strictly below two. -/
@@ -60,7 +64,10 @@ theorem zero_one_sided (hv : IsPlace v) (hk : v (d.coord s 0) < 1)
     (hy : v (d.coord s 0 ^ 2 * d.coord s 3) < 1)
     (j : ℂ) (hj : j ^ 2 = -1)
     (hq : v (d.coord s 2 - algebraMap ℂ (d.germField s) j * d.coord s 3) ≤ v (d.coord s 0 ^ 2)) :
-    v (d.coord s 2 + algebraMap ℂ (d.germField s) j * d.coord s 3) ≤ 1 := sorry
+    v (d.coord s 2 + algebraMap ℂ (d.germField s) j * d.coord s 3) ≤ 1 :=
+  SignedZero.one_sided (u := Rows.constants d s) a.motion a.constants_inverse
+    (Face.raw_germ a.reg a.mem a.part a.rows.1 a.curve) hv hk hp hy hj hq (SignedZero.profile_real hj)
+    (fun _ _ _ he hf hx => SignedZero.exceptional a hv hk he hf hx)
 
 /-- D §3. Vanishing quadrupole residue. -/
 theorem zero_vanishing (hv : IsPlace v) (hk : v (d.coord s 0) < 1)
