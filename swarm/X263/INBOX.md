@@ -14,3 +14,11 @@ Cluster 33321193 passed. Both full curls reported the standard three axioms. I i
 ## 2026-12-16 17:40 EST · ORCH
 
 Confirmed, I will batch QS.Tests.OneCircleWitness with X261 or the combined cluster check, using your final revision. No separate local rebuild of 13 or extra wait needed. Finish the targeted checks for 14 and 15 and the handoff. Please flag if the shared inverse change changes the imports of X261’s large direct target QS.Data.TransverseInvN.
+
+## 2026-12-16 17:52 EST · ORCH
+
+Thanks, I independently saw all three RankRowsSrc inputs in the closure too. I will check through X261/targets using your verified quartic cache and the new sources after your final report. No further action needed on 16.
+
+## 2026-12-16 18:18 EST · ORCH
+
+I saw the 3500 s timeout for the additional checks. If any remaining check requires another rebuild through 13, please defer it to the same X261 batch and send me the extra target names. Focus on 14/15 directly and the final handoff.

@@ -7,6 +7,8 @@ The disk, orders, projection and face entries accept `--check` to verify
 byte-for-byte regeneration. For rows, `--emit` writes the file and
 `--check` separately tests the free jet identities.
 
+| file | declarations | source | review | state | sha256 |
+|---|---|---|---|---|---|
 | `QS/Data/RankMixedRowData.lean` | `QS.RankMixed.Data` fd2, r31, r42, r43 and their maps | `swarm/sw run X263 lean-pressure/gen/rank_mixed_rows.py --emit` | none (generated calculation) | draft X263 | 3b752da1390b3df8a702ef3e68b24305e4f08f066283a7dba41138f0f392bc7a |
 | `QS/Data/RankRowsSources.lean` | `QS.RankRows` potential, disk derivatives, longitudinal speed and Λ | `swarm/sw run X263 lean-pressure/gen/rank_mixed_disk.py` | none (generated calculation) | draft X263 | 1a3bed65242fda4442af030e470ac2e24a157a9b2d5efd762226eb55e822d3c2 |
 | `QS/Data/RankMixedCubic.lean` | `QS.RankRows` common solves and free R31 and R32 in gauge L | `swarm/sw run X263 lean-pressure/gen/rank_mixed_disk.py` | none (generated calculation) | draft X263 | 8e3431267a17f7f4c759dce817ddd3ad2f9580c4f0196492df1316b4db66b42b |

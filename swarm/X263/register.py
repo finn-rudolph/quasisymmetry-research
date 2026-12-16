@@ -64,6 +64,8 @@ The disk, orders, projection and face entries accept `--check` to verify
 byte-for-byte regeneration. For rows, `--emit` writes the file and
 `--check` separately tests the free jet identities.
 
+| file | declarations | source | review | state | sha256 |
+|---|---|---|---|---|---|
 """
     for group, mod, ns, desc in rows():
         cmd = f'swarm/sw run X263 lean-pressure/gen/rank_mixed_{group}.py'
