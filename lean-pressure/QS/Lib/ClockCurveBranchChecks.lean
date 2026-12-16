@@ -43,7 +43,7 @@ def rules (pre post : List Packed.Rule) :=
   common ++ common ++ common ++ common ++ timesN rinv 7 ++ post ++
   timesN rn 12 ++ timesN rj 10
 
-def at2 := [subst 46 (num 1), subst 47 (num 0), subst 45 (num 2)]
+def at2 := [subst 46 (num 1), subst 47 (num 0)] ++ timesN (subst 45 (num 2)) 8
 def resonant := timesN (subst 49 (num (-1))) 10 ++ timesN (subst 50 (num (-1))) 6 ++
   timesN (subst 53 (num 26) 3) 4
 def deg3 := timesN (subst 53 (num 3)) 3
