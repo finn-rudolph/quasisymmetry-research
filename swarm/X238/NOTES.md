@@ -1,4 +1,4 @@
-STATUS 11:10 | now: REQ link at eb1cfa2 after jets passes | since last: Lean proof of both orders complete given the Boolean, clean conditional axiom check | next: verify cluster check and final link
+STATUS 11:13 | now: PAUSED at ORCH request pending 33273062 | since last: repeated conditional axiom probe on eb1cfa2, no new obligations | next: ORCH checks jets then link, see result.md
 
 The assignment is h1_section in lean-pressure/QS/Lib/IndependentClockDimensionLocus.lean.
 X237 already proves the regular chart velocities. X213 removes the moving
@@ -32,3 +32,13 @@ job 33273062 from 2fb66ca is required for the unconditional theorem.
 The same cluster cache can build the final link at eb1cfa2.
 Both requests are recorded on the X238 branch. At integration preserve
 the main JOBS register with its submission and outcome rows.
+
+Dec 16 11:13. Read 11:11 INBOX. No local computation remains.
+ORCH owns the cluster runs. Check swarm's R24 JOBS and stripped logs
+before resuming. Both probes and the exact commands are under this
+lane, see cluster/README.md. If jets fails, distinguish a resource
+failure from a false Boolean. For the latter, isolate the first failed
+member of Test.verify at the same seed. The scratch check.py is a
+local diagnostic only. No generator is needed for either Lean check.
+If both pass, record the unconditional axiom results in result.md and
+check the last root with X251's cut_span at integration.
