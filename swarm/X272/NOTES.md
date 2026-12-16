@@ -1,4 +1,4 @@
-STATUS 17:24 | now: verify signed branch selection | since last: chart, complex axis point, two weights proved | next: specialize the pressure tests
+STATUS 17:53 | now: verify pressure and the positive branches | since last: C degree check, saddle setup proved | next: specialize the pressure row and close the secondary tests
 INBOX read. No new imports requested yet. X271's star recurrence and
 the H1 test are common to 13 and 20 if phrased for arbitrary series,
 rather than Signed (polar h) which has a different tilt equation.
@@ -35,3 +35,14 @@ scalar APIs apply, including the angular graph, forbidden spectrum and
 Slots.choose. The initial and secondary pressure tests are shared
 mathematically with 20, but the X223 lemmas specialize to polar h and
 Signed on that chart. I am separating the exact tests. No GAP.
+
+17:53. INBOX read. Core and Weight built. The previous row check timed
+out on concrete Laurent-series terms. Over a general field the same
+C polynomial identity with the K term subtracted checks in 32 s. The two
+weights are interpreted in the chart in Weight.bound. Core handles
+the common saddle for the five sites. Series arguments are under
+verification, with the angular coefficient specialized via the
+completed local ring as above. The middle tangent and the initial b
+resonance use the derivative of the pressure equation, with no division
+by the profile coefficient. In the mixed case c W = Π x³ Y² (1-t²)
+will remove Π on genuinely varying branches. No GAP.
