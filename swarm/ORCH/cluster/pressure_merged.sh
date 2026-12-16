@@ -67,6 +67,7 @@ case ${3:-audit} in
                cache=$cache_root/run-$cache_job-0/project/lean-pressure
                grep -Fq "Target checks X227 15b9395" "$cache_root/slurm-$cache_job.out" ;;
              X220:a5d969a) job=X220/spin7 ;;
+             X257:045294c) job=X257/c42 ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;

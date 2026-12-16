@@ -418,3 +418,4 @@ report).
 | 12-16 12:26 | X224/scalar | NOTE | 33272477 | Removed the redundant .lake/build of run-33272477-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
 | 12-16 12:32 | X220/spin7 | REQ | - | a5d969a cached Lake build direct PlaceSpinLiftSevenCheck and PlaceSpinLiftDropVerify, ORCH 12:30 (swarm/X220/cluster/README.md) |
 | 12-16 12:33 | X220/spin7 | SUB | 33284822 | a5d969a, targeted cached pressure build, 4 cores and 64 GiB, 01:00:00 on mit_preemptable. |
+| 12-16 12:35 | X257/c42 | REQ | - | Unrestricted quartic input at 045294c for 21 and 25. Cached build of ClockDiskInput and axiom checks of c42_identity and before_full, one Lean thread, 160 GiB, 90 minutes. See swarm/X257/NOTES.md at 3404e06. |

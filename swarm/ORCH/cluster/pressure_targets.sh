@@ -114,6 +114,10 @@ case "$lane:${revision:0:7}" in
     targets=(QS.Proofs.PlaceSpinLiftSevenCheck QS.Proofs.PlaceSpinLiftDropVerify)
     roots=(QS.PressurePlace.LiftJet.Spin.{clearX_ok,Legal.seven_ok,band_degree,seven_test}
            QS.PressurePlace.LiftJet.Spin.Drop.{admissible,checked}) ;;
+  X257:045294c)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.ClockDiskInput)
+    roots=(QS.PressurePlace.Quartic.{c42_identity,before_full}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
