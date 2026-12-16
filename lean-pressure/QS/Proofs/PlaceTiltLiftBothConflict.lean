@@ -5,23 +5,26 @@ public import QS.Proofs.PlaceTiltLiftBothOrder
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
-/-! The three remaining scalar conditions contradict one another.
-The first has the form W L(χ) = −c. Clear W without division to get
-two incompatible quadratics in χ. -/
+/-! In the simultaneous case the calibrated M and N rows suffice.
+After the second compatibility test, `BothHigh` verifies the proposed
+Taylor series. The identities in `BothThird` and `BothLast` read M and N
+on this series. The first remaining relation has the form W L(χ) = −c.
+Clear W without division to get two incompatible quadratics in χ.
+
+The optional calculation in `swarm/X221/derive.py` reproduces the search
+for these identities in X151's variable 1/(A k). -/
 
 public section
 
 namespace QS.PressurePlace.LiftJet.Line.Both
 
 open Formula Cert Face Rows Taylor
-open scoped LaurentSeries WithZero
+open scoped LaurentSeries WithZero ComplexConjugate
 
 noncomputable section
 
 variable {F : IntermediateField ℂ ℂ⸨X⸩} {v : Valuation F ℤᵐ⁰}
-  {k x p Y f : F} {h : Curve F k} {a e : ℕ → ℂ}
-  {A S d : ℂ} {m : ℕ} {r : ℚ} {t : Triple ℂ} {T : Plan}
-open scoped ComplexConjugate
+  {k x p Y : F} {h : Curve F k} {e : ℕ → ℂ} {A S : ℂ}
 
 theorem conflict (a : ℕ → ℂ) (h : relation.val a = 0)
     (h4 : eq₄.val a = 0) (h5 : eq₅.val a = 0) : False := by
@@ -65,8 +68,8 @@ theorem third_balance (g : Ratio A S) (l : Base h v x p Y e A (A*S))
   change S * _ + _ = 0 at hh
   unfold RealParams at hr
   have he := (g.separate (by
-    simp [relation,pivot,linχ,χ,W,n,ni,val_power,val_sqF,val,a,here,hr,map_ofNat])
-    (by simp [real₃,linχ,χ,W,n,ni,timesQ,frac,val_power,val_sqF,val_sc,val,a,here,hr,map_ofNat])
+    simp [relation,pivot,linχ,χ,W,n,ni,val_power,val_sqF,val,here,hr,map_ofNat])
+    (by simp [real₃,linχ,χ,W,n,ni,timesQ,frac,val_power,val_sqF,val_sc,val,here,hr,map_ofNat])
     hh).1
   refine ⟨hf,?_⟩
   have hab := (mul_eq_zero.mp he).resolve_left hu
