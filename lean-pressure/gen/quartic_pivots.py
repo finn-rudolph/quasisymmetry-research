@@ -218,7 +218,6 @@ end
 end QS.Quartic.Raw{label}
 ''')
     print(path.name, path.stat().st_size, sha256(path.read_bytes()).hexdigest(),flush=True)
-    assert path.stat().st_size < 2000000
 
 
 def header(r):

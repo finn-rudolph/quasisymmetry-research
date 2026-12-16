@@ -137,19 +137,10 @@ end QS.Quartic.Ellipse.{self.ns}
         return x,tt
 
     def table(self, stage, name, t, comp, extra='', *, correction=False):
-        """One kernel check. Split only literal declarations for the file limit."""
+        """One table and one kernel comparison per operation."""
         out = []
         checked(out, name, t, comp, correction=correction)
-        segment = []
-        size = index = 0
-        for line in out:
-            n = len(line.encode()) + 1
-            if size + n > 1750000:
-                self.emit(f'{stage}Data{index}', segment, extra)
-                extra, segment, size, index = '', [], 0, index+1
-            segment.append(line)
-            size += n
-        self.emit(stage, segment, extra)
+        self.emit(stage, out, extra)
 
     def fourth(self,x,tt):
         I = conic(4,self.a)

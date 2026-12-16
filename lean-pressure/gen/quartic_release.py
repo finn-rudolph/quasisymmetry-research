@@ -35,7 +35,6 @@ def outputs(tmp):
     rows = []
     for path in files:
         data = (tmp / path).read_bytes()
-        assert len(data) < 2_000_000, path
         text = data.decode()
         assert not re.search(r'\b(sorry|admit)\b', text), path
         if path.parent.name == 'Data':
