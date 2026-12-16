@@ -1,4 +1,4 @@
-STATUS 14:00 | now: aligning polynomial representatives with X242 | since last: packed Q,C changes and M2 pivot proved | next: complete order-six extraction and connect callers
+STATUS 14:04 | now: targeted end checks | since last: eight equations proved, callers connected and both profiles agree exactly with X242 | next: axiom report and handoff
 
 Work under lean-pressure/QS/Lib/ClockMixedJet*. Lean checks via
 SW_MEM_GB=5 swarm/sw lean-pressure X258 lake build QS.Lib.ClockMixedJetRows.
@@ -23,3 +23,10 @@ Explicit commits of named paths succeed via Git. The sandbox blocks
 swarm/sw sync X258 at index.lock, and escalation of sync failed.
 
 No local memory work, no cluster request needed. All changes are direct proofs on existing inputs.
+
+14:04. Repeated comparison after correcting the U² multiplier. All 16
+polynomials agree coefficient by coefficient, see compare.txt. Build
+through QS.Proofs.ClockCurveExclusion passed, now clearing the redundant
+ha argument explicitly and rechecking. Acknowledge the removal of the
+file-size limit. No file or check was split for size, no generated tables
+or local memory engineering, no change to shared generated sources.

@@ -112,7 +112,9 @@ theorem leading_quad (h : Moving e m r t) {J : ℂ} (hv : Agree (m+1) (r.quad e 
     rw [Polynomial.coeff_zero_eq_eval_zero,Polynomial.eval_pow,
       ← Polynomial.coeff_zero_eq_eval_zero,hu,one_pow]
   rw [mul_comm]
-  simpa only [sub_zero,Polynomial.coeff_zero,hu2,mul_one] using ht.lead (t.U^2)
+  have ha := ht.lead (t.U^2)
+  rw [sub_zero,Polynomial.coeff_zero,sub_zero,hu2,mul_one] at ha
+  exact ha
 
 include s in
 theorem rows (h : Moving e m r t) (hp : diff m r.P t.P = m*diff m r.z t.z)

@@ -37,6 +37,7 @@ variable {s : Scaled} {j : JetData}
 theorem certificate_fast_absent (he : fastEq s.g = 0)
     (hd : s.d₀ = 12*s.Δ+7) (ha : s.A = 0)
     (ht : Scaled.Check s j (-(1/2)) 1 6) : False := by
+  clear ha
   obtain ⟨_,h⟩ := Jet.fast_eight he hd ht
   exact Jet.exclude_fast he h
 
@@ -44,6 +45,7 @@ theorem certificate_fast_absent (he : fastEq s.g = 0)
 theorem certificate_linear_absent (he : linearEq s.g = 0)
     (hd : s.d₀ = 8+400/583) (ha : s.A = 0)
     (ht : Scaled.Check s j (20/583) 0 6) : False := by
+  clear ha
   obtain ⟨_,h⟩ := Jet.linear_eight he hd ht
   exact Jet.exclude_linear he h
 
@@ -51,6 +53,7 @@ theorem certificate_linear_absent (he : linearEq s.g = 0)
 theorem certificate_fast_present (he : fastEq s.g = 0)
     (hd : s.d₀ = 12*s.Δ+7) (ha : s.A ≠ 0)
     (ht : Scaled.Check s j (-(1/2)) 1 6) : False := by
+  clear ha
   obtain ⟨_,h⟩ := Jet.fast_eight he hd ht
   exact Jet.exclude_fast he h
 
@@ -58,6 +61,7 @@ theorem certificate_fast_present (he : fastEq s.g = 0)
 theorem certificate_linear_present (he : linearEq s.g = 0)
     (hd : s.d₀ = 8+400/583) (ha : s.A ≠ 0)
     (ht : Scaled.Check s j (20/583) 0 6) : False := by
+  clear ha
   obtain ⟨_,h⟩ := Jet.linear_eight he hd ht
   exact Jet.exclude_linear he h
 

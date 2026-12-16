@@ -70,6 +70,7 @@ theorem initial_match (st : Start e r) : Match 2 r (initial e) := by
       Agree 2 p (1+C a*X) := by
     refine agree_iff.mpr fun i hi => ?_
     have : i = 0 ∨ i = 1 := by omega
+    rw [Polynomial.coeff_add,Polynomial.coeff_one]
     rcases this with rfl|rfl <;> simp [ha.1,ha.2]
   exact ⟨aux st.x,aux st.P,aux st.y,aux st.z⟩
 
