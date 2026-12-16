@@ -8,6 +8,28 @@ are used. In particular there is no assumption of rationality of the
 ordinary place, count of the poles above it, shared local sign or
 unramifiedness. Neither quartic input is needed here.
 
+## Recovering the expansion
+
+X243’s [Branch.expand](../../lean-pressure/QS/Lib/ClockCurveBranchExpand.lean)
+uses the Laurent data in FullAt to recover the expansion
+without reclassifying the logarithmic pole. Put
+\(f=n^2F,v=n^2V,w=\bar v,K_*=(nk)^2\). The relation
+\(vw=f^2-n^4\) and the given leading terms make w regular
+(FullAt.partner). Then \(2K_*=v+w+2f\) yields
+\[
+ K_*=gr^2 z^2+2gLr z+o(z).
+\]
+Choose the sign of \(t^2=g\) so that \(nk/z+tr=o(1)\). This is
+possible by factoring the difference of two squares in the residue
+calculation. Now \(nk/z-tr\) is a unit. Multiplying
+\(nk+trz+tL\) by this unit gives
+\[
+ K_*/z-gr^2z-2gLr+tL(nk/z+tr)=o(1).
+\]
+Finally \(in k\,\mathrm{tilt}=-(w+f)\) and the leading term of f
+give regularity of \(k(\mathrm{tilt}+2it)\). These are the required
+Expansion entries, with the sign determined locally.
+
 ## The lift in Lean
 
 Fix one logarithmic end. Use \(q=1/z\), with \(Dq=-in q\) and
@@ -33,14 +55,13 @@ Variation, Rows, Root, Lift and LiftEnd. No infinite limiting operation
 is needed.
 
 Mixed.Root.test uses the same three reduced rows as X211, with the
-checked weights and all 39 slots. The common applications additionally
-use the earlier named ordinary and end classification results, whether
-or not those proofs have been filled in. The new lift itself takes an
+checked weights and all 39 slots. The common application uses
+the earlier ordinary_partner lemma for the leading ordinary comparison. The new lift itself takes an
 Expansion, Coeff and the displayed Laurent identity as hypotheses.
 
 ## Input dictionary for the finite check
 
-The exact interface is [ClockMixedPoleChart](../../lean-pressure/QS/Lib/ClockMixedPoleChart.lean).
+The initial interface is [ClockMixedPoleChart](../../lean-pressure/QS/Lib/ClockMixedPoleChart.lean).
 Use \(g=t^2\), \(r\) and \(L\) as in Lean, and denote X152's
 series variable by \(s=-q/r\). All of \(n,r,t\) are nonzero.
 Modulo \(s^7\), define units U,V and the tilt X by
@@ -84,8 +105,7 @@ conjugates of these constants times \(E^ms^{2m}\). Sines have multipliers
 without taking square roots of an amplitude. The separate \((3,1)\)
 oscillator is unrestricted. It does not enter the three reduced inputs.
 
-
-All of this through the division by \(Z\) can be kept polynomial. The
+The Lean reduction stops before inversion of the Z series. The
 new Lean [Scaled.Check](../../lean-pressure/QS/Lib/ClockMixedPoleOrder.lean)
 is in the s coordinate, with the last input now \(\zeta=-rZ=n/(tU)\),
 so \(1/k=s\zeta\). The other three inputs in Lean are still x, P and
@@ -108,6 +128,20 @@ Let
 The H constraint says that \(T_3=E T_1,\ T_4=E^2 T_0,\ T_5=T_6=0\).
 Indeed the normalized relation is multiplied by \(1/\zeta^2\) and its
 right side is Scaled.H, with unrestricted middle coefficient.
+
+[checkrows.py](checkrows.py) is a first test of the translation.
+It uses exact polynomial arithmetic with independent coefficients
+of U,V,X in orders two through six. It builds the 39 inputs as
+needed by the monomials, including the repeated operators D on p
+and \(D+P\) on y. The code checks the phase equation and compares
+the Riccati row, the first part of the H equation before subtracting
+the Laurent polynomial, and Q,C,M with Harm.evaluate. In that order
+the factors from Harm.evaluate to Scaled.Check are
+\(-n^2,\zeta^2,\zeta^2,\zeta^3/n,\zeta^2\), using the unmultiplied
+Q,C,M from X152. For the packed inputs include the additional
+3,24,12 respectively. The factors are units since \(n\ne0\)
+and \(\zeta(0)=n/t\ne0\). This checks all coefficients in one
+calculation before any triangular solve.
 
 The order-two Riccati equation is automatic, leaving R free. Solve Q,C
 at two for \(U_2,V_2\). At three solve Riccati, C, H for \(X_3,U_3,V_3\).
@@ -136,4 +170,106 @@ rows using two fixed seeds and interpolates each determinant exactly
 at one more than the sum of the row-degree bounds. The choice of rows
 does not require any genericity hypothesis. For each profile the two
 determinants have degrees 74 and 126 with constant gcd.
+
+
+## A nonzero first oscillator
+
+The following is the test in [determinants.py](determinants.py).
+The pivot for E in \(Q_3\) is \(2A/3\), nonzero. After solving,
+multiply each remaining row by this pivot to its degree in E.
+The coefficient d of RC in \(M_3\) is a nonzero constant multiple of
+that pivot. Keep \(M_3\). For any other row p write
+\(p=RCq+v\), where v keeps exactly the terms not divisible by RC.
+Replace p by \(dp-M_3 q\), twice for \(M_6,H_6\), once otherwise.
+This preserves vanishing, and the total degrees in R,C,F become
+\(2,2,2,2,2,3,3\) in the order \(M_3,M_4,H_4,M_5,H_5,M_6,H_6\).
+
+For each of the five quadratics take the multiples by \(1,F,C,R\),
+in that order. Append the two cubics. Their 22 coefficient vectors
+on all monomials of degree at most three in R,C,F kill a vector
+with first coordinate 1. Consequently every maximal minor vanishes.
+The entries are in \(K[D,W]\). The code uses \(G=cg\), where
+\(a+bg+cg^2\) is the relevant quadratic. Thus \(G^2=-ac-bG\) and
+after clearing denominators in each row the entries lie in
+\(\mathbb Z[G,D,W]\). The code computes determinants by
+Bareiss elimination, tracking signs of row and column interchanges.
+Each division is checked by multiplying by the conjugate and verifying
+both remainders modulo the norm are zero. For the bivariate minors,
+specialize D to all integers from zero through the sum of the maximal
+D degrees in each row. This sum bounds the D degree of the determinant
+by multilinearity. Recover each coefficient in W by exact interpolation
+and cross-check at D equal to minus one. The pivots are only used in
+the determinant calculation and give no restrictions on D,W.
+
+The first exceptional value \(\alpha\) of D is the root of \(A=0\),
+already excluded. The second value \(\beta\) is chosen to remove the
+\(F^3\) column, checked directly after substitution. Use the following
+values.
+
+| case | \(\beta\) | prime | image of g |
+|---|---|---|---|
+| 3 | \((98-70610g)/3597\) | 65519 | 30538 |
+| 1 | \((668749130-2433226290g)/2188184501\) | 65449 | 28575 |
+
+All reductions use the homomorphism specified by this table, with
+denominators prime to the indicated prime. A useful criterion is the
+following. Suppose P and Q over this coefficient ring reduce to
+coprime polynomials and **P keeps its degree**. Then they have no
+common complex zero, for either embedding of K. Indeed, writing m,n
+for the original degrees, the square Sylvester map
+\((u,v)\mapsto uP+vQ\) on degrees \(<n,<m\) stays injective after
+reduction. Its kernel would require the reduction of P to divide
+v, forcing \(v=0\) and then \(u=0\). Thus the original determinant
+is nonzero, which any common zero would contradict. This argument
+does not infer characteristic zero from a unit ideal over finite fields.
+
+### The value \(\beta\)
+
+Specialize the rows at \(D=\beta\) before forming the matrix. The
+\(F^3\) column vanishes, leaving 19 columns. Compute the two 19-row
+minors omitting rows \((19,20,21)\) and \((0,1,2)\) in zero-based
+numbering. The test checks W degrees 26 and 29 in characteristic
+zero and after reduction, and constant gcd after reduction.
+
+### All other values
+
+Use 20-row minors omitting, respectively,
+\((20,21),(0,1),(18,21)\). The script checks by synthetic division
+that each is divisible by
+\((D-\alpha)^{42}(D-\beta)\). Divide, and call the results f,h,k.
+At a putative solution all three vanish. Reduction commutes with
+this division because the divisor is monic in D. These quotient
+polynomials have total and W degrees
+
+| polynomial | total | W |
+|---|---:|---:|
+| f | 37 | 25 |
+| h | 45 | 27 |
+| k | 37 | 24 |
+
+For each \(v=h,k\), consider the Sylvester determinant in W of f,v.
+It vanishes at the given D. For total degrees \(t,u\) and W degrees
+\(w,z\), its degree in D is at most \(tz+uw-wz\). Each determinant
+product selects z coefficients of f and w of v whose W indices sum
+to \(wz\), by the shifts in the Sylvester matrix.
+
+Each of the two determinants is divisible by
+\((D-\alpha)^2(D-\beta)\). Here the exact checks on the W coefficients
+matter. The leading coefficients of both f and v vanish at \(\beta\),
+so the highest Sylvester column vanishes there. At \(\alpha\) the
+leading coefficient of f vanishes, the leading coefficient of v
+has a double zero, and the next coefficient of v vanishes. In a
+determinant product using the leading coefficient of f in the
+highest column, the second highest column can then only contribute
+another leading coefficient or the next coefficient of v. All such
+products therefore vanish to order at least two.
+
+The final test asks that the first reduced resultant attain its
+bound 1449, and that the gcd of the two reduced resultants be exactly
+the reduction of the displayed monic cubic. Dividing by that cubic,
+the first quotient retains its degree and the two reductions are
+coprime. The criterion above excludes the putative D.
+
+The degree check is essential. The pair f,k alone gives degree 1211,
+two below its bound, so it is used only as the second determinant.
 

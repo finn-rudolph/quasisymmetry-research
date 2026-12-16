@@ -1,7 +1,8 @@
 """Exact coefficient minors over Z[G] and modular rank witnesses."""
 from math import isqrt
-from flint import fmpz, fmpz_mpoly_ctx, nmod_mpoly_ctx, fmpq
+from flint import fmpz, fmpz_mpoly_ctx, nmod_mpoly_ctx, fmpq, fmpz_poly
 from coefficients import present, matrix
+from matfast import interpolate
 
 # G = cc*g and G^2 = c0 + c1*G.
 ring = fmpz_mpoly_ctx.get(("D", "W"))
@@ -81,15 +82,20 @@ def coeffs(a, eq):
     return [[v.get(col, zero) for col in cols] for v in data]
 
 
-def bareiss(mat):
-    """Fraction-free elimination, determinant up to sign."""
+def bareiss(mat, unit=one):
+    """Fraction-free elimination, tracking pivot permutation signs."""
     m = [line[:] for line in mat]
-    d = one
+    d = unit
     n = len(m)
+    parity = False
     assert all(len(line) == n for line in m)
     for i in range(n-1):
-        _, u, v = min((len(q), j, k) for j in range(i, n)
-                      for k, q in enumerate(m[j]) if i <= k and q)
+        pivot = min(((len(q), j, k) for j in range(i, n)
+                     for k, q in enumerate(m[j]) if i <= k and q), default=None)
+        if pivot is None:
+            return unit-unit
+        _, u, v = pivot
+        parity ^= (u != i) ^ (v != i)
         m[i], m[u] = m[u], m[i]
         for row in m:
             row[i], row[v] = row[v], row[i]
@@ -100,11 +106,47 @@ def bareiss(mat):
                 if m[j][k] or t and m[i][k]:
                     m[j][k] = (p*m[j][k] - t*m[i][k]).cut(d)
         d = p
-    return m[-1][-1]
+    return unit-unit-m[-1][-1] if parity else m[-1][-1]
 
 
 def minor(mat, omit):
     return bareiss([row for i, row in enumerate(mat) if i not in omit])
+
+
+def spec(p, value):
+    """D maps to value. Keep W as a dense polynomial."""
+    def univ(v):
+        coeff = [0]*(int(v.degrees()[1])+1)
+        for (i, j), c in v.to_dict().items():
+            coeff[j] += c*value**int(i)
+        return fmpz_poly(coeff)
+    return Quad(univ(p.a), univ(p.b))
+
+
+def dense(mat, omit):
+    """Recover a bivariate determinant by interpolation in D."""
+    square = [row for i, row in enumerate(mat) if i not in omit]
+    degree = sum(max(int(q.degrees()[0]) for p in row for q in (p.a, p.b))
+                 for row in square)
+    def evaluate(i):
+        return bareiss([[spec(v, i) for v in row] for row in square], spec(one, i))
+    values = []
+    for i in range(degree+1):
+        if i % 20 == 0:
+            print("D interpolation", omit, i, "of", degree, flush=True)
+        values.append(evaluate(i))
+    def recover(v):
+        terms = {}
+        for j in range(max(len(p) for p in v)):
+            u = interpolate([p[j] for p in v])
+            for i, z in enumerate(u.coeffs()):
+                if z:
+                    terms[i, j] = z
+        return ring.from_dict(terms)
+    p = Quad(recover([v.a for v in values]), recover([v.b for v in values]))
+    assert not (spec(p, -1) - evaluate(-1))
+    return p
+
 
 def coord(a, v):
     """u + w G, both rational and p-integral."""
@@ -158,18 +200,18 @@ def normalized(p, roots, first):
     return q
 
 
-def generic(a, eq, roots):
+def generic(a, eq, roots, determinant=minor):
     mat = coeffs(a, eq)
     assert len(mat[0]) == 20
     roots = [coord(a, v) for v in roots]
     reductions = [red_root(x) for x in roots]
     assert reductions[0] != reductions[1]
     print("D exceptions modulo p", reductions, flush=True)
-    f = normalized(minor(mat, (20, 21)), roots, True)
+    f = normalized(determinant(mat, (20, 21)), roots, True)
     t, w = f.total_degree(), f.degrees()[1]
     gcd = None
     for omit in [(0, 1), (18, 21)]:
-        h = normalized(minor(mat, omit), roots, False)
+        h = normalized(determinant(mat, omit), roots, False)
         u, z = h.total_degree(), h.degrees()[1]
         res = f.resultant(h, 1)
         if gcd is None:
@@ -201,8 +243,12 @@ def exceptional(a, eq, roots):
 
 
 if __name__ == "__main__":
-    for case in (3, 1):
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--case", type=int, choices=[3, 1])
+    args = parser.parse_args()
+    for case in ([args.case] if args.case else (3, 1)):
         problem = setup(case)
         exceptional(*problem)
-        generic(*problem)
+        generic(*problem, determinant=dense)
         print(case, "present, both tests passed", flush=True)
