@@ -1,5 +1,7 @@
-STATUS 13:04 | now: PAUSED per ORCH 13:03 | since last: all 7811 unrestricted coefficients agree | next: cached ParticularPlaceZero and X219Axioms after both caches arrive
-See result.md for exact commands. No local runs. ORCH manages the two pending jobs 33288208 and 33285112. Working Lean revision a808678. About 173 min remaining. Do not use the stale Dec 15 QuarticCheck cache or old file swaps.
+STATUS 14:21 | now: checking actual root axioms | since last: 7559-job targeted ParticularPlaceZero build passed with both caches | next: record verdict in result.md
+Read 14:13 INBOX. Signed check 33289924 and X257/c42 both installed and fresh. Resumed on cores 0–1 with a 5 GB scheduling cap. Using the targeted workflow at 6ce09a5. The 2 MB limit is removed. No workstation memory engineering, no X219 size guards or file splits and no large new intermediates. The one shared ClockDiskInputRow42 is used by both the signed check and the independent derivation of the same polynomial from the recurrence. X257 owns its generator. No shared source changes here.
+
+## Previous handoff
 
 ORCH 12:58 read and staged deps confirmed. The cluster targets at 6a56203 and X257 045294c have identical sources in a808678ca966b248f67ec2664c1e2bc5b8071e48. Please install the two caches when ready. I will not run the large calculations locally.
 

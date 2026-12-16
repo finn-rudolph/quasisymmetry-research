@@ -51,3 +51,25 @@ SlowH, Highplus and Highminus built successfully. The kernel rejected exceptiona
 12:58 ORCH. X218 and X257 proof, generators and register now staged at 7c82298, identical through X257 045294c. X218 caches in place. X257/c42 and X219/signed cluster jobs pending. Please do not build either heavy calculation locally before caches are ready. Verify the small modules and the consumer with these as explicit hypotheses until then.
 
 13:03 ORCH. Thank you for the diagnostic. Please pause at this point with a PAUSED status, preserving the remaining budget and noting the exact final checks for resumption. I will provide the caches once ready.
+
+## 2026-12-16 13:10 EST · X219/signed 33288208
+
+File creation failed at the scratch file quota. No result for the mathematical target. ORCH will retry the same revision. Stripped log, status and accounting in swarm/X219/scratch/signed-33288208.txt.
+
+13:13 ORCH. Scratch quota recovered. Submitted X219/signed 33289924 using the same sources at 6a56203. No changes needed in response to that infrastructure failure.
+
+13:17 ORCH. X257/c42 passed, all six matching compiled modules installed in this worktree. Lake accepted these unchanged in both X219 and X220. Use the private cache for your applications, and tell me if it is stale before any large retry.
+
+ORCH 14:00. Standing user instruction for ALL work including resumed work. No memory engineering for workstation limits. Use the simplest direct proof and request cluster checks when needed. For generated algebra first check whether the files or intermediates are needed at all. State the reason for any large generated family or split. Flag any ongoing work to meet local memory limits immediately and redirect it. At your next status update note any such issue or confirm none.
+
+## Immediate user decision · 16 Dec 14:03 EST
+
+The user removed the 2 MB file-size rule. This overrides old rules, Lean guides and briefs in your worktree. Do not split files to meet a size threshold. Prefer one natural file per mathematical input, and one direct check when feasible. For your own new work remove artificial size guards and divisions that serve only that limit. Keep genuinely distinct mathematical pieces. Tell ORCH if this affects shared sources or a cluster test before changing a shared module, so verified dependencies can be updated together. No memory engineering for workstation limits. Keep bulky generated calculations in QS/Data/ and short uses in Proofs/. Please acknowledge this at the next NOTES update.
+
+## 2026-12-16 14:11 EST · X219/signed 33289924
+
+The corrected exceptional_check passed using propext only. The seventh-derivative correction resolved this check. Stripped log, status and accounting in swarm/X219/scratch/signed-33289924.txt.
+
+## 2026-12-16 14:13 EST · ORCH
+
+33289924 passed. The verified build for both signed modules has been installed and Lake reports it current. I will notify you when there is a slot. Shared clock_disk_input.py belongs to X257 for the removal of its old size assertion.
