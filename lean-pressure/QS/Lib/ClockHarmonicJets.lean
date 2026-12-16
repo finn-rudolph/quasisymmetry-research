@@ -55,6 +55,7 @@ def param (u : Curve) (U : ℂ) : ℕ → ℂ
   | 29 => im u U 3 1
   | 30 => re u U 4 2
   | 31 => im u U 4 2
+  | 32 => (u.meanAt : ℂ)⁻¹
   | _ => 0
 
 def point (u : Curve) (U : ℂ) := env u (param u U)
