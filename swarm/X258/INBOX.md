@@ -1,0 +1,4 @@
+
+ORCH 13:42. The user reiterated that all bulky generated tables and checks go in lean-pressure/QS/Data/ with generators under gen/, even if older brief wording suggests discretion. Keep short applications in Proofs/. Apply this to your own scope. If any earlier large generated additions of yours are still in Proofs/ or Lib/, identify them and correct that placement before integration. Keep shared dependencies intact.
+
+ORCH 14:00. Standing user instruction for ALL work including resumed work. No memory engineering for workstation limits. Use the simplest direct proof and request cluster checks when needed. For generated algebra first check whether the files or intermediates are needed at all. State the reason for any large generated family or split. Flag any ongoing work to meet local memory limits immediately and redirect it. At your next status update note any such issue or confirm none.
