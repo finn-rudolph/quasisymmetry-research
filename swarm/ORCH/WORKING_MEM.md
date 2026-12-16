@@ -77,11 +77,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 - Last merged audit at `95ead6d` closed 29 proofs and 33 witnesses. The 11
   remaining witnesses are 20–30. For controls see X178–X181 reviews.
-- X221 uses X220’s eight lift modules from `7f75351` at `fc88b08`.
-  X229 uses X220’s 27 lift modules from `773271e` at `52f3205` and X221’s
-  14 linear modules from `70e643a` at `bb97375`. X220 has X257’s C42 data
-  and proof through `045294c` at `46a258a` and `ebe3bf5`. Merge each file
-  and draft row once.
+- 21 shares C42 with X257. Keep the X257 data and proof through
+  `045294c` once. The combined X229 tree already resolves the X220/X221 overlaps.
 - See [X224’s handoff](../X224/result.md#what-remains-on-20) for X223’s remaining steps.
 - For 13 track X226’s remaining norm estimates. Use X227’s data move notes.
   For 25 use X211’s division of work and X241’s `certificates.md` with its
@@ -97,9 +94,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   ParticularPlaceZero and PlaceTiltLift, then combine with the latest
   audited work. X220 now includes X228 at `9db3ddc`. Refresh X220’s spin checks
   using X228/tilt2 after it passes, since ParticularPlaceZero is upstream.
-  X228 has X238’s joint cache. X219 has X218 and X257 at
-  `7c82298`. Check shared files with X220 and X229. Two X229 checks
-  predate heartbeat comments, so recheck the final version.
+  X228 has X238’s joint cache. X229 includes X220 at `5c68d40`, using
+  X220’s more general fitAt with its original fit specialization. Recheck
+  the four applications after X220/joint. The first JCheck attempt exceeded 192 GiB.
 - X257 consolidated the fifth degree rows at `c684289`. Await 33314448
   and updated weight checks at `e8579f3` (33313184). X245 has X257’s
   earlier rows and proofs at `35d6fde`. X266 took only the shared

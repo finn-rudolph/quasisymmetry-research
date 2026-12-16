@@ -143,6 +143,13 @@ case ${3:-audit} in
                cache_root=$repo/../out/X245/five
                cache=$cache_root/run-$cache_job-0/project/lean-pressure
                grep -Fq "Target checks X245 94d8a1a" "$cache_root/slurm-$cache_job.out" ;;
+             X220:9db3ddc) job=X220/joint
+               cache_job=33312989
+               cache_root=$repo/../out/X228/tilt2
+               grep -Fq "Target checks X228 ecb1c70" "$cache_root/slurm-$cache_job.out"
+               attempt=$(sed -n "s/^X228\/tilt2 ecb1c70[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
