@@ -96,9 +96,11 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   using X228/tilt2 after it passes, since ParticularPlaceZero is upstream.
   X228 has X238’s joint cache. X229 includes X220 at `5c68d40`, using
   X220’s more general fitAt with its original fit specialization. Recheck
-  the four applications after X220/joint. The first JCheck attempt exceeded 192 GiB.
-- X257 consolidated the fifth degree rows at `c684289`. Await 33314448
-  and updated weight checks at `e8579f3` (33313184). X245 has X257’s
+  the four applications after X220/joint. X220/joint 33315336 and
+  X229/joint 33315515 are queued with dependencies. If a parent fails,
+  rebind the downstream checks to a successful attempt.
+- X257 consolidated the fifth degree rows at `c684289`. Await 33314448.
+  The five weight checks at `e8579f3` passed in 33313184. X245 has X257’s
   earlier rows and proofs at `35d6fde`. X266 took only the shared
   quartic portion at `c7ff9ab`. Use the later documented X257 version
   for WeightFour and Five. Retain X245/five job 33302522 through the
