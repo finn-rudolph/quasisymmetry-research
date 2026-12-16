@@ -1,0 +1,1 @@
+| `QS/Data/ClockSylvesterTests.lean` | `QS.ClockProfile.Witness` residue polynomials and direct checks for the two mixed profiles | `SW_MEM_GB=3 swarm/sw run X274 lean-pressure/gen/clock_sylvester.py` | `Kind.fast_projection`, `Kind.linear_projection` in `QS/Lib/ClockSylvesterApplication` | draft X274 | 04a7fd069cb4d0227ea6bde05ed1b6998fb1c9a913b1a2edc7d42fbf41b5c4ba |
