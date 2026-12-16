@@ -407,3 +407,12 @@ report).
 | 12-16 12:00 | X256/path | REQ | - | X256 at 54e6a2b with X227. Build FastGlobal, ForceLast and InvTests and check five end tests plus polar_rows. Use cache 33272449. 8 cores and 64 GiB, 4 h. |
 | 12-16 12:00 | X256/path | SUB | 33280268 | 54e6a2b, targeted cached pressure build, 8 cores and 64 GiB, 04:00:00 on mit_preemptable. |
 | 12-16 12:11 | X243/branch | OUT | 33278170 | COMPLETED (exit 0:0) on mit_preemptable, node1296, 2 cores, 96G; start 12-16 11:45, end 12-16 12:09, elapsed 23 min (limit 01:30:00); no restart; batch step peak 19.0 GB. No gen_solve output in the log; it ends: `Target checks X243 ead2967fc3d47a2b773671f38321bc185e3d1dad passed.`; shell_job rc=0. Logs `rounds/R24/cluster_out/X243_branch/branch_33278170.txt`. All 13 axiom checks passed in the three direct modules at ead2967. Final applications at 4e5c76f still need their own checks. |
+| 12-16 12:26 | X240/before | NOTE | 33144784 | Removed the redundant .lake/build of job-33144784.skefgSI0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 12:26 | X240/clip | NOTE | 33273070 | Removed the redundant .lake/build of job-33273070.J9x19FDq via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 12:26 | X240/half | NOTE | 33144404 | Removed the redundant .lake/build of job-33144404.AJSAhnoW via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 12:26 | X240/repilot | NOTE | 33146956 | Removed the redundant .lake/build of job-33146956.G9beBEGy via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 12:26 | ORCH/targetsX225 | NOTE | 33144386 | Removed the redundant .lake/build of run-33144386-2 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 12:26 | ORCH/targetsX227 | NOTE | 33144391 | Removed the redundant .lake/build of run-33144391-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 12:26 | X214/pulse | NOTE | 33144452 | Removed the redundant .lake/build of run-33144452-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 12:26 | X214/applied | NOTE | 33272434 | Removed the redundant .lake/build of run-33272434-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 12:26 | X224/scalar | NOTE | 33272477 | Removed the redundant .lake/build of run-33272477-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
