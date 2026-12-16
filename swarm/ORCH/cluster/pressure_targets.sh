@@ -212,6 +212,23 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Data.ClockHarmonicMatchedLast)
     roots=(QS.ClockCurve.Curve.Harmonic.Matched.checkQ5) ;;
+  X257:c684289)
+    export LEAN_NUM_THREADS=1
+    mkdir -p scratch
+    build_targets QS.Lib.ClockDiskInputWeightFive QS.Lib.ClockDiskInputFiveCurve
+    checks=(QS.PressurePlace.DiskWeight.{check52,check54}
+            QS.PressurePlace.Quintic.five_of_checks QS.ClockCurve.Curve.five_input_of_checks)
+    {
+      echo module
+      echo 'import QS.Lib.ClockDiskInputWeightFive'
+      echo 'import QS.Lib.ClockDiskInputFiveCurve'
+      printf '#print axioms %s\n' "${checks[@]}"
+    } > scratch/WeightAxioms.lean
+    lake lean scratch/WeightAxioms.lean | tee "$out/weights.log"
+    if grep -Fq 'sorryAx' "$out/weights.log"; then exit 1; fi
+    for root in "${checks[@]}"; do grep -Fq "'$root'" "$out/weights.log"; done
+    targets=(QS.Lib.ClockDiskInputFiveCompare)
+    roots=(QS.PressurePlace.Quintic.checked_five) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
