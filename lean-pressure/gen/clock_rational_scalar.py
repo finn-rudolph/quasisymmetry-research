@@ -36,6 +36,8 @@ def pivots(A):
 
 
 def macaulay(fs,ctx,d,goal):
+    """Choose rows and columns over F_p. Solve and verify the identity over Q."""
+    assert all(c.q == 1 for f in [*fs,goal] for c in f.to_dict().values())
     rows=[]
     for i,f in enumerate(fs):
         for t in monom(len(ctx.gens()),d-f.total_degree()):
@@ -109,7 +111,6 @@ class Chain:
 
 
 def complexproj(p):
-    p=p
     w=(-17*(g+t)-55+12*S+45*D+6*R)/36
     pp=(-17*g*t+2-6*S-9*D+36*w+6*R*(g+t))/18
     return sub(sub(p,W=w,O=pp),S=g*t*R)
@@ -125,7 +126,7 @@ def complex_chain():
     book=Chain()
     book.guards={'ge':(G,'guard','hg'),'un':(one,'(const 1)','(unit_one x)')}
     w=src.windows()
-    for side,i,j,a,b in [('p',0,1,g,t),('n',1,0,t,g)]:
+    for side,i,j in [('p',0,1),('n',1,0)]:
         for key in ['Q2','Q3','C2','C3']:
             p=w[key]
             assert p.total_degree()<=16
@@ -192,7 +193,7 @@ def complex_chain():
 
 
 def output(name, code):
-    path=Path(f"lean-pressure/QS/Lib/ClockRationalProjection{name}.lean")
+    path=Path(f"lean-pressure/QS/Data/ClockRationalProjection{name}.lean")
     path.write_text(code)
     print(path, len(code))
 

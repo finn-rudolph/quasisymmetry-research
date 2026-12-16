@@ -116,5 +116,43 @@ def windows():
             for i,p in enumerate(pull(s,k)) if i >= 2}
 
 
+def window_checks():
+    """Close each whole window in one computation."""
+    f = ROOT / "ClockRationalProjectionWindowChecks.lean"
+    out = """module
+
+public import QS.Lib.ClockRationalProjectionNormalize
+public import QS.Data.ClockRationalProjectionWindows
+
+/-! Direct identities from the packed inputs of Q,C,M. The expected
+numerators are emitted by gen/clock_rational_projection.py, windows().
+They already include the common profile substitutions. -/
+
+@[expose] public section
+
+namespace QS.ClockCurve.Rational.Projection
+
+open ActiveClock Packed
+
+noncomputable section
+
+"""
+    for name,row,k in [('Q','(Q 5)',5), ('C','C',4), ('M','M',5)]:
+        tests = [f"{row}.ok"] + [
+            f"check (norm [] (takePower {j} {row})) (raw Tables.{name}{j})"
+            for j in range(2,k)]
+        out += f"def {name.lower()}Test := " + " &&\n  ".join(tests) + "\n\n"
+    for name,beats,comment in [
+            ('Q',8000000,"Full integer jet substitutions and collection of every required coefficient."),
+            ('C',8000000,"The two C coefficients include all 269 source monomials."),
+            ('M',20000000,"The three M coefficients include all 881 source monomials.")]:
+        out += f"-- {comment}\nset_option maxHeartbeats {beats} in\n"
+        out += f"theorem window{name} : {name.lower()}Test = true := by decide +kernel\n\n"
+    out += "end\n\nend QS.ClockCurve.Rational.Projection\n"
+    f.write_text(out)
+    print(f, sha256(out.encode()).hexdigest())
+
+
 if __name__ == '__main__':
     write("Windows", windows())
+    window_checks()

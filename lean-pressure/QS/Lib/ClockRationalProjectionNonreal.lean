@@ -1,6 +1,6 @@
 module
 
-public import QS.Lib.ClockRationalProjectionComplexCheck
+public import QS.Data.ClockRationalProjectionComplexCheck
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
