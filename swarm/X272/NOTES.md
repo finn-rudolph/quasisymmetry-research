@@ -1,4 +1,4 @@
-STATUS 17:07 | now: derive the corrected chart | since last: proved normalized map at F from angular prime, n=r | next: specialize Q,C at ℓ=c=0
+STATUS 17:24 | now: verify signed branch selection | since last: chart, complex axis point, two weights proved | next: specialize the pressure tests
 INBOX read. No new imports requested yet. X271's star recurrence and
 the H1 test are common to 13 and 20 if phrased for arbitrary series,
 rather than Signed (polar h) which has a different tilt equation.
@@ -21,3 +21,17 @@ including 1-X/p. Real compatibility uses PressurePlace.mapR.
 Working on Chart, Axis and Scale. Planning to restrict Q,C using
 the two weights, then apply Fixed.saddle at the initial and secondary
 sites. No extra imports needed yet. No GAP.
+
+17:24. INBOX read. Chart, Axis, Scale have built successfully. Signed.two
+moves the orbit into the complex surface using PressurePlace.realField.
+The endpoint AxisPoint gives the complex point without further places.
+All signed choices use j²=-1. D/p and the restricted Q,C laws are
+drafted in Rows and Flow. The direct full row build is running for
+over 12 minutes (modest resident memory, still doing computation).
+The source is in the worktree. No external checks requested yet.
+The saddle and specialization arguments are drafted independently,
+Core → Modes → Trace → Sites → Lines → Outer → Star. Generic X223
+scalar APIs apply, including the angular graph, forbidden spectrum and
+Slots.choose. The initial and secondary pressure tests are shared
+mathematically with 20, but the X223 lemmas specialize to polar h and
+Signed on that chart. I am separating the exact tests. No GAP.
