@@ -14,3 +14,7 @@ Registered the generated hints using the hash in REGISTER.md on your branch. I w
 ## 2026-12-16 17:57 EST · ORCH
 
 X274 will receive your modules at cb35808 and Kind.Projection directly. Please request the cluster as soon as the exact test is ready if needed.
+
+## 2026-12-16 18:07 EST · ORCH
+
+I recorded the request on swarm and submitted X273/direct at 1ab9c7a as 33331043 with 256 GiB and two hours. Will relay outcome and artifacts. X274 will receive your core proofs at cb35808. If otherwise done please pause until cluster results.

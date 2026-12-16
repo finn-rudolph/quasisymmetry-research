@@ -1,4 +1,4 @@
-STATUS 18:03 | now: ORCH REQUEST CLUSTER direct at 1ab9c7a, see cluster/README.md | since last: all core axioms clean, order-three test alone past 3 GB | next: finish local probe and prepare consumer
+STATUS 18:10 | now: PAUSED at ORCH request awaiting cluster 33331043 and X274 | since last: fast order-three pilot OOM, direct predicate wrapper and 14 axiom queries passed | next: check cluster verdict and apply both projections
 
 **Proposed interface for X274** in QS.Lib.ClockProfileColumn, namespace QS.ClockProfile
 ```lean
@@ -25,3 +25,5 @@ Regenerated the leading data with the current Mathlib import path. The hash now 
 `SW_MEM_GB=5 swarm/sw lean-pressure X273 lake build QS.Lib.ClockProfileApplication` passed through the generated data at cb35808 on the live worktree, before committing, with a letI style warning only. No change of hash. X274 may use this revision. ClockProfileApplication names `Kind.Projection` as the exact consumer I need. Its input from X273 is `Kind.Checked`, all finite arithmetic on the two profiles. All modules compile without any new admission. Checking the actual arithmetic in the kernel is the next test. Expect a possible cluster request for the direct check before any memory work.
 
 **ORCH request direct now**, see cluster/README.md. The check source and exact commands are pinned. The symbolic build and 14 axiom queries (core.in, core.txt) are successful. In a separate scratch test I changed the decidability wrapper after an initial typeclass diagnostic. The small pilot on just the fast pivot and Rc quotient grew past 3 GB. The two order-six checks should go to the cluster.
+
+[Result and restart points](result.md). DirectShape.lean ran locally from scratch, exit 0. The predicate compiled at the exact cluster revision, and the proof with a hypothesis on the Boolean result checked. All local runs stopped. ORCH owns the full cluster run and relays the result. No edits to ClockMixedPoleProjection until both the profile result and the Sylvester theorem are available. No further register changes.
