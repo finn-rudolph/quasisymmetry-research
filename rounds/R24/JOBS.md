@@ -505,3 +505,4 @@ report).
 | 12-16 14:10 | X254/four | NOTE | 33296518 | Cancelled in queue to avoid skipping two tests after Lean prints a private name. Identical Lean inputs at 6e5a610. |
 | 12-16 14:10 | X254/four | SUB | 33297467 | 6e5a610, targeted cached pressure build, 2 cores and 320 GiB, 04:00:00 on mit_preemptable. |
 | 12-16 14:10 | X254/cubic | SUB | 33297472 | 6e5a610, targeted cached pressure build, 2 cores and 128 GiB, 02:00:00 on mit_preemptable. |
+| 12-16 14:10 | X219/signed | OUT | 33289924 | COMPLETED (exit 0:0) on mit_preemptable, node1412, 2 cores, 240G; start 12-16 13:16, end 12-16 14:05, elapsed 49 min (limit 01:30:00); no restart; batch step peak 128 GB. No gen_solve output in the log; it ends: `Target checks X219 6a56203d96b99a2bb6b75aed3a4c2acfcde48ef3 passed.`; shell_job rc=0. Logs `rounds/R24/cluster_out/X219_signed/signed_33289924.txt`. The corrected exceptional_check passed using propext only. The seventh-derivative correction resolved this check. |
