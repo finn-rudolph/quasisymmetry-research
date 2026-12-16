@@ -67,7 +67,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   14 linear modules from `70e643a` at `bb97375`. X220 has X257’s C42 data
   and proof through `045294c` at `46a258a` and `ebe3bf5`. Merge each file
   and draft row once.
-- Check X255 with X224 at `dd89df3` before merging. See
+- Recheck X255 and X224 after X255 fixes the duplicate `riccati` declaration
+  in the combined import at `dd89df3`. See
   [X224’s handoff](../X224/result.md#what-remains-on-20) for X223’s remaining steps.
 - For 13 track X226’s remaining norm estimates. Use X227’s data move notes.
   For 25 use X211’s division of work and X241’s `certificates.md` with its
