@@ -2,10 +2,12 @@ module
 
 public import QS.Lib.IndependentClockDimensionFiniteRing
 import QS.Lib.IndependentClockDimensionPartial
+import QS.Lib.HorizonSectionApply
+import QS.Lib.HorizonSectionCheck
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 
-/-! The two H1 calculations left are regularity in the tilt chart and
+/-! The two H1 calculations are regularity in the tilt chart and
 linear and quadratic ideal membership at the fixed section u=1.
 Section.cancel transfers these memberships to the actual moving
 specialization. The two constraints on the profile are coprime. -/
@@ -45,7 +47,10 @@ theorem h1_section (p : Locus D x V) {R : Subring K} {δ : Derivation ℤ R R} {
     let E := errors R x
     (∀ z ∈ [A x,B x,S x,G x], OnSection t N (E ⊔ ideal R [y x]) z) ∧
     OnSection t (N*N) (E*N) (P (Conic.d x)*y x^2) ∧
-    OnSection t (N*N) (E*N) (Q (Conic.d x)*y x^2) := sorry
+    OnSection t (N*N) (E*N) (Q (Conic.d x)*y x^2) := by
+  refine ⟨Fiber.linear_section p h Fiber.Test.verified,?_⟩
+  simpa only [P,Q,Fiber.poly,Int.cast_ofNat] using
+    Fiber.quadratic_sections p h Fiber.Test.verified
 
 omit [CharZero K] in
 private theorem coeff (p : Locus D x V) {a : K} (ha : D a = 0)

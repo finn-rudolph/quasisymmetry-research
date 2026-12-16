@@ -75,43 +75,33 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 ### Integration and handoffs
 
-- Last merged audit at `95ead6d` closed 29 proofs and 33 witnesses. The 11
-  remaining witnesses are 20–30. For controls see X178–X181 reviews.
-- X221 uses X220’s eight lift modules from `7f75351` at `fc88b08`.
-  X229 uses X220’s 27 lift modules from `773271e` at `52f3205` and X221’s
-  14 linear modules from `70e643a` at `bb97375`. X220 has X257’s C42 data
-  and proof through `045294c` at `46a258a` and `ebe3bf5`. Merge each file
-  and draft row once.
+- Last merged audit at `c4bd9be` closed 30 proofs and 34 witnesses.
+  The public proof has 44 named open dependencies. Witnesses 20–22 and 24–30 remain. For controls see X178–X181 reviews.
+- 21 shares C42 with X257. Keep the X257 data and proof through
+  `045294c` once. The combined X229 tree already resolves the X220/X221 overlaps.
 - See [X224’s handoff](../X224/result.md#what-remains-on-20) for X223’s remaining steps.
 - For 13 track X226’s remaining norm estimates. Use X227’s data move notes.
   For 25 use X211’s division of work and X241’s `certificates.md` with its
   referee’s qualification for A and shortcut for C. X257 owns the shared rows.
   For 28 use X214’s `slow.md` and first review.
-- X238/link uses X238/jets attempt 1. The older X238 worktree lacks
-  X251's proved `cut_span`. Keep link until 33299413 at `0604631` passes
-  with both checks together. Use the resulting section cache for integration.
-- X219 has X218 and X257 at `7c82298`.
-  X257 merged eight inputs into two at `c684289`, pending 33300500.
-  X245 has these files and the draft rows from `f5d2d3a` at `35d6fde`.
-  Retain X257/c42 through the X245 checks and the consolidated X257 job. X246/windows
-  at `48790e5` is the cache for the new Data module path.
-  Keep X219stage and X219signed. Lake confirmed the signed check at `6a56203`.
-- X238, X258, X259, X219, X221 and X228 are combined at `e041098`
-  in X228. Install the X238/joint modules there after 33299413 completes.
-  Run the cached combined check before merging. Integrate X220 and X229
-  later, checking shared files. X229 tests J and P predate adjacent
-  heartbeat comments. Rebuild the commented version for the joint audit.
+- [X269](../X269/result.md#for-the-three-window-proofs) covers the common input for the three remaining windows of 28. X264 proves witness 23 with projections to 22, 26 and 29. X267’s report gives additional suggestions for the moving conic in 13.
+- X229 includes X220 at `5c68d40`, using X220’s more general fitAt with its original specialization. The X229/half job timed out. X229/joint 33315515 has all four applications including that check, using the successful X220/joint cache 33315336.
+- X273/direct 33331043 at `1ab9c7a` tests the two mixed profiles. X274 has the exact interface and modules through `cb35808`. Relay replies and combine with X273 for the consumer.
+- X263 verified full fourth degree and slice checks, 28 axiom checks. All 15 generated files registered at `4ab98c9`. X273 registered at `f79c18a`, X274 reserved QS/Data/ClockSylvesterTests.lean.
+- X257 consolidated the fifth degree rows at `c684289`. Await 33314448.
+  The five weight checks at `e8579f3` passed in 33313184. X245 has X257’s
+  earlier rows and proofs at `35d6fde`. X266 took only the shared
+  quartic portion at `c7ff9ab`. Use the later documented X257 version
+  for WeightFour and Five. X266/jets 33313899 passed. Keep X257/c42 through the X245 and X257 calculations.
+  X245/Q5 at `94d8a1a` awaits 33313838. For bounded integer tests use X266’s `3d433a6` and NOTES.
 - X262 finished at `3af5bb3` after 33300010 passed. The 25 draft rows
   replace 33. At integration add the index entry from [the report](../X262/result.md#grouping-and-reuse).
-  Recheck with the downstream calculations on the cluster. X261/targets at `47b25b0` is staged with 93 verified
-  Data rows on the branch. Submit only if X261/direct passes.
-- For X240 collect Slurm **batch step** CPU records for all trials.
-  Relay endpoint results to [X254](../X254/BRIEF.md). Do not regenerate X209
+  Recheck with the downstream calculations on the cluster. X261 has 93 verified Data rows. The combined X261/targets job 33333295 at `3187573` depends on X261/direct 33301253. It uses the X263/quartic cache 33321193 and includes X263/circle through 16. The three inverse rows feed the direct target too.
+- Both direct X240 trials hit the three-hour limit. Batch CPU records in `batch16b.txt` supplied and X254 informed. Do not regenerate X209
   endpoints in place until the generator preserves both proofs.
   X254’s half-speed direct trial exceeded 320 GiB. Keep the checked fallback.
   Defer X250's projection shortcut unless blocked. See the [pressure inventory](../../rounds/R24/LANES.md#lean-proof-organization)
-  for X254, X257, X262 and the subsequent work on 13 and 14. Check affine
-  and rational generators on X228 and X246. Defer X236 until full profiling.
+  for X254, X257, X262 and the subsequent work on 13 and 14. Defer X236 until full profiling.
 
 ### Recovery
 

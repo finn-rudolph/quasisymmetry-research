@@ -288,6 +288,53 @@ case "$lane:${revision:0:7}" in
   X264:8061b6d)
     targets=(QS.Proofs.QuarticExampleRows)
     roots=(QS.QuarticExample.{rows,inverse}) ;;
+  X228:e041098)
+    cached="$HOME/orcd/scratch/orch/in/ORCH-$lane-$revision-tilt"
+    printf '%s  %s\n' 7c886b22578dff4e539c44c7d76615ba1f8be9f3b94b4eb04776bbf28dd0ba5b "$cached.hashes" 5dfc22b67e770f9750a8bfa4eed843b45e54894b2289a91da394d8ac772d3073 "$cached.tgz" | sha256sum -c --quiet -
+    sha256sum -c --quiet "$cached.hashes"
+    tar -xzf "$cached.tgz" -C .lake/build
+    targets=(QS.Proofs.PlaceTiltLiftBothLast)
+    roots=(QS.PressurePlace.LiftJet.Line.Both.{third_m,third_n,fourth_m,fifth_m}) ;;
+  X228:ecb1c70)
+    targets=(QS.Proofs.ParticularPlaceZero QS.Proofs.PlaceTiltLiftBothLast
+             QS.Proofs.ParticularPlaceOptions)
+    roots=(QS.PressurePlace.Orbit.{zero_slow,zero_one_sided,linear_coeff,tilt_both}
+           QS.PressurePlace.LiftJet.Line.Both.{third_m,third_n,fourth_m,fifth_m}) ;;
+  X257:e8579f3)
+    targets=(QS.Lib.ClockDiskInputWeightFour QS.Lib.ClockDiskInputWeightFive)
+    roots=(QS.PressurePlace.DiskWeight.{check42,check43,checkQ4,check52,check54}) ;;
+  X266:d306801)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.ClockDivergentCheck)
+    roots=(QS.ClockCurve.Curve.Divergent.tests) ;;
+  X220:9db3ddc)
+    targets=(QS.Proofs.PlaceSpinLiftSeven QS.Proofs.ParticularPlaceFast)
+    roots=(QS.PressurePlace.LiftJet.Spin.{Drop.checked,Data.exclude,no_seven}
+           QS.PressurePlace.Orbit.{fast_coeff,spin_fine,speed_pole,fast_lift,spin_pole}) ;;
+  X229:5c68d40)
+    targets=(QS.Proofs.ParticularPlacePole QS.Proofs.PlaceMixtureJEnd QS.Proofs.ParticularPlaces)
+    roots=(QS.PressurePlace.Orbit.{spin_lift,spin_test,half_residual,finite_mixture,finite_data}
+           QS.PressurePlace.LiftJet.Spin.{at_end,Pull.final_test}
+           QS.ParticularPlaces.proof) ;;
+  X263:3aab0e3)
+    export LEAN_NUM_THREADS=4
+    targets=(QS.Data.RankMixedQuartic)
+    roots=(QS.RankMixed.Four.{eqR42,eqR43}) ;;
+  X273:1ab9c7a)
+    export LEAN_NUM_THREADS=1
+    build_targets QS.Lib.ClockProfileApplication
+    targets=(QS.Proofs.ClockProfileDirect)
+    roots=(QS.ClockProfile.Kind.{fast_checked,linear_checked,fast_exclusion,linear_exclusion}) ;;
+  X261:3187573)
+    export LEAN_NUM_THREADS=16
+    bash ../swarm/X261/cluster/targets.sh "$out"
+    echo "Target checks $lane $revision passed."
+    exit 0 ;;
+  X274:8fa270f)
+    export LEAN_NUM_THREADS=1
+    build_targets QS.Lib.ClockSylvesterChecks
+    targets=(QS.Data.ClockSylvesterTests)
+    roots=(QS.ClockProfile.Witness.fastTests QS.ClockProfile.Witness.linearTests) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)

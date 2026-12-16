@@ -6,6 +6,7 @@ public import QS.Lib.IndependentClockExclusionReality
 public import QS.Lib.IndependentClockExclusionStationEnd
 public import QS.Lib.IndependentClockExclusionSquareEnd
 public import QS.Lib.IndependentClockExclusionResonanceRead
+import QS.Lib.ClockColumnApplication
 import Mathlib.Tactic.NormNum
 
 /-! The remaining two-stage comparison statements. All equations refer
@@ -46,13 +47,19 @@ variable {e : u.EndPoint} {A B : ℂ}
 for the first growing amplitude A, and also Zt for full speed and
 nonzero T. The latter source includes the tilt response at Zt. -/
 theorem first_column (h : ChartAt e) (p : u.Polar e.rev 1 A B) :
-    FirstTest e.speed e.spin (u.d₀-3*orientation e.rev*u.B₁₁) := sorry
+    FirstTest e.speed e.spin (u.d₀-3*orientation e.rev*u.B₁₁) := by
+  obtain ⟨_,_,_,_,_,_,_,_,g⟩ := Support.charts h.place h.speeds h.rank
+  exact Column.first_test g p
 
 /-- Second pair alone at Z³t. X165 second plus the fourth row at
 full speed. The original source in Q,C,M,N is (0,-1/2,-12T,12T/5)
 at full speed. Both cubic inputs start at Z degree at least four. -/
 theorem second_column (h : ChartAt e) (ha : ¬u.present 1 1) (p : u.Polar e.rev 2 A B) :
-    SecondTest e.speed e.spin := sorry
+    SecondTest e.speed e.spin := by
+  -- The first pair can contribute at Z²t only, even when present.
+  clear ha
+  obtain ⟨_,_,_,_,_,_,_,_,g⟩ := Support.charts h.place h.speeds h.rank
+  exact Column.second_test g p
 
 /-- X250 via X165 endpoint. At Z⁰t² and then Zt² the tilt coefficient
 is log-independent by Riccati. Only 1+1 could enter nonlinearly and

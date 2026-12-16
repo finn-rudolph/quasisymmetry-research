@@ -13,6 +13,17 @@ directly into the source tree. In endpoint mode the
 
 ## 23. [Quartic transport](statements/QuarticRigidity.md)
 
+**Witnesses.** [The helix](QS/Proofs/QuarticExampleHelix.lean) checks four
+whole terminal polynomials over rational scalars. For the moving example
+the [generator](gen/quartic_example.py) supplies only [profiles and a
+polynomial](QS/Data/QuarticExample.lean) in $t=-n$. To compare these inputs
+byte for byte run `swarm/sw run X264 lean-pressure/gen/quartic_example.py`.
+[The root bounds](QS/Proofs/QuarticExampleRoot.lean) give $A>1$ and nonzero
+shear. [Direct substitution](QS/Proofs/QuarticExampleRows.lean) leaves
+$K,\eta$ free in all six [P5 formulas](QS/Proofs/QuarticExampleLower.lean).
+[`fullSpeed`](QS/Proofs/QuarticExampleMoving.lean) cancels $2160K^{10}$.
+The [two unit oscillators](QS/Proofs/QuarticExampleModes.lean) preserve P5.
+
 [`QuarticRigidity_of`](QS/Proofs/QuarticRigidity.lean) applies 22 to the
 original P5 data. It removes the degree-four addition for the calculations
 and uses [19’s increments](QS/Proofs/QuarticRigidityTransport.lean) to

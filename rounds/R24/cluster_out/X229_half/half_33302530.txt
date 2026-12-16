@@ -1,0 +1,16 @@
+cluster_out.py copy of job 33302530 (request X229/half), 12-16 18:02 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33302530|X229-half|mit_preemptable|TIMEOUT|0:0|03:00:26|03:00:00|2026-12-16T14:58:35|2026-12-16T17:59:01|0|node2316|2|256G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X229/half/slurm-%j.out
+33302530.batch|batch||CANCELLED|0:15|03:00:58||2026-12-16T14:58:35|2026-12-16T17:59:33||node2316|2||12230880K||
+33302530.extern|extern||COMPLETED|0:0|03:00:56||2026-12-16T14:58:35|2026-12-16T17:59:31||node2316|2||||
+
+== Slurm log slurm-33302530.out (669 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X229/half/slurm-33302530.out
+host node2316 job 33302530 restart 0 start 2026-12-16T14:59:05-05:00 checkout 8ea7c0e08: swarm/ORCH/cluster/pressure_merged.sh X229 b8fffbfd4d42602b8cb8b8f317894089f442d3ab targets half
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X229/half b8fffbfd4d42602b8cb8b8f317894089f442d3ab, attempt run-33302530-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 2 threads, address limit (KiB) unlimited
+Building QS.Proofs.PlaceMixtureHalfCheck
+[2026-12-16T17:59:01.067] error: *** JOB 33302530 ON node2316 CANCELLED AT 2026-12-16T17:59:01 DUE TO TIME LIMIT ***

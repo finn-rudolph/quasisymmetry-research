@@ -1,0 +1,24 @@
+cluster_out.py copy of job 33272142 (request X240/longU), 12-16 16:36 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33272142|X240-longU|mit_preemptable|FAILED|3:0|03:17:14|04:00:00|2026-12-16T13:13:09|2026-12-16T16:30:23|1|node1621|8|320G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X240/longU/slurm-%j.out
+33272142.batch|batch||FAILED|3:0|03:17:14||2026-12-16T13:13:09|2026-12-16T16:30:23||node1621|8||144165352K||
+33272142.extern|extern||COMPLETED|0:0|03:17:14||2026-12-16T13:13:09|2026-12-16T16:30:23||node1621|8||||
+
+== Slurm log slurm-33272142.out (1940 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X240/longU/slurm-33272142.out
+host node1621 job 33272142 restart 1 start 2026-12-16T13:13:11-05:00 checkout 4383a2aa1: set -eo pipefail; export X_GUARD_GIB=300; tar -xOf ../in/ORCH-X240-00578b668854d38c0ae506834fd5acf5b64835a5.tar swarm/X240/cluster/run.sh | bash -s -- longU 00578b668854d38c0ae506834fd5acf5b64835a5
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node1621: 8 CPUs are second threads of a core already in the allocation: workers beyond 8 share cores (sbatch --hint=nomultithread asks for whole cores)
+Inputs X225 54830432b243ebbfb0060cfe10508890216a7c57 driver 00578b668854d38c0ae506834fd5acf5b64835a5 cache 33126660 mode longU output job-33272142.p6mEEWr4
+Prebuild -j8 QS.Proofs.QuarticRigidityHalfDirect QS.Proofs.QuarticRigidityLast
+prebuild wall=978.04 user=745.04 sys=60.72 rss=4784372
+✔ [5998/5999] Built QS.Proofs.QuarticRigidityHalfDirect (5.8s)
+Build completed successfully (5999 jobs).
+X240 {"event":"setup","group":"longU","threads":8,"guard":314572800,"cpu":"AMD EPYC 9654 96-Core Processor","allowed":[5,6,7,8,9,10,11,12,197,198,199,200,201,202,203,204],"cgroup":"cgroup","maxKiB":-1,"step":"33272142","tool":"Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)","host":"node1621"}
+X240 {"event":"module","case":"retry-U-8-0","name":"Bench0","rc":-9,"status":"wall-limit","wall":10802.844,"user":10643.354,"sys":81.883,"rss":135184192,"charge":-1,"lifetime":-1,"sha":"4a1cb3fe49bfdfa9aef405e4268a3b816b4c9f97b09cfd882229c8f02ecefa4a","checks":1,"roots":2,"detail":""}
+X240 {"event":"sum","case":"retry-U-8-0","j":8,"status":"wall-limit","n":1,"total":1,"wall":10802.856,"cpu":10725.237,"monitor":10.117,"rss":135184192,"charge":-1,"lifetime":-1}
+X240 {"event":"finish","incomplete":[["retry","U",8]]}
+Command exited with non-zero status 3
+experiment wall=10808.03 user=10650.57 sys=86.94 rss=135184192
+rc=3 end 2026-12-16T16:30:23-05:00

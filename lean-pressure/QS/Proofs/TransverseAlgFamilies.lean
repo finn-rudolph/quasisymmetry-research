@@ -2,6 +2,7 @@ module
 
 public import QS.Proofs.TransverseAlgMotion
 public import Mathlib.RingTheory.PowerSeries.Derivative
+import QS.Proofs.TransverseMotion
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
@@ -41,7 +42,16 @@ variable {x u t a b s m : R}
 /-- X153 P, degree bound for the homogeneous system. The three
 known families account for all nonstationary projective directions. -/
 theorem curves (d : Motion R) (e : Initial d x u t a b s) :
-    Family x u t a b s ∨ ∃ m, Equilibrium x u t a b s m := sorry
+    Family x u t a b s ∨ ∃ m, Equilibrium x u t a b s m := by
+  rcases d.classify e with (h | h | ⟨j, hj, ht, hb, hr, hs⟩) | h
+  · exact .inl (.inl h)
+  · exact .inl (.inr (.inl h))
+  · simp only [QS.IndependentClock.Shell.Direction.slots] at ht hb hr hs
+    refine .inl (.inr (.inr ⟨j, eq_neg_of_add_eq_zero_left hj, ?_, sub_eq_zero.mp hb, ?_, ?_⟩))
+    · linear_combination ht
+    · linear_combination hr
+    · linear_combination hs
+  exact .inr h
 
 variable {W : F}
 
