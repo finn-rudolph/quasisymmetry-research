@@ -4,6 +4,7 @@ public import QS.Proofs.ParticularPlaceFast
 public import QS.Lib.ParticularPlaceLinearApply
 public import QS.Lib.ParticularPlaceLinearProfile
 public import QS.Lib.ParticularPlaceSublineApply
+import QS.Proofs.PlaceTiltLiftBounded
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
@@ -35,7 +36,18 @@ theorem linear_coeff (y : ℂ) (hy : y = -1 / 9 ∨ y = 5 / 583) :
       HasLimit v (d.germX s / d.coord s 0) A →
       HasLimit v ((d.coord s 2 - d.germX s) / d.coord s 0) A → v (d.coord s 3) ≤ 1 →
       d.profiles.b 1 1 = 0 ∧ Tilt.Lift v y t u
-        (d.coord s 0) (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3) := sorry
+        (d.coord s 0) (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3) := by
+  let e := Lift.coefficients d s
+  let t := LiftJet.Line.Bounded.spin e y
+  refine ⟨t,LiftJet.Line.Bounded.diff e y t,?_⟩
+  intro v hv hk A ha hx hl hY
+  subst y
+  have hA : A ≠ 0 := by rintro rfl; norm_num at hy
+  have hs := limit_zero.mpr (small_of_reg_div_pole hY hk)
+  rw [div_eq_inv_mul] at hx hl hs
+  obtain ⟨hb,he⟩ := LiftJet.Line.Bounded.at_pole
+    (LiftJet.Line.base_of_orbit a hv hk hA hx hl hs) hy
+  exact ⟨Complex.ofReal_eq_zero.mp hb,he⟩
 
 theorem tilt_profile (hv : IsPlace v) (hk : 1 < v (d.coord s 0)) {A : ℂ}
     (ha : A ^ 2 = -1 / 9 ∨ A ^ 2 = 5 / 583)
