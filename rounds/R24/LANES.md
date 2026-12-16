@@ -1,4 +1,4 @@
-Last updated 2026-12-16 14:09 by the orchestrator
+Last updated 2026-12-16 14:11 by the orchestrator
 
 # Round 24: lanes
 
@@ -221,7 +221,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X240 | matched timings for the generated pressure checks | worktree, Astra xhigh, 12-13, 4 GB | 2026-12-15 14:37, 5 h | PAUSED. 241 min left. [98 pairs](../../swarm/X240/result.md) at ef98fab. Await longU and longV. Preserve report as result_2.md. |
 | X234 | pressure disk examples for 18 and 19 | worktree, Astra xhigh, 12-13, 5 GB | 2026-12-15 14:51, 5 h | ENDED. [Both disk witnesses proved](../../swarm/X234/result.md). Astra 6,145,177 tokens. |
 | X253 | the meridian via the joint atlas in 42 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-15 14:56, 5 h | ENDED. [Meridian transport via 01 proved](../../swarm/X253/result.md) in 42. Astra 10,285,588 tokens. |
-| X238 | the remaining ideal memberships in 27 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-15 15:15, 5 h | PAUSED. 260 min left. [Five targets passed](JOBS.md). Resume to finish report. Check 27 with X251 on integration. |
+| X238 | the remaining ideal memberships in 27 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 15:15, 5 h | RUNNING. Resumed 14:11 with 260 min left. [Five targets passed](JOBS.md). Finish report and check 27 with X251 on integration. |
 | X218 | the unrestricted pressure residual in 21 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 15:23, 5 h | ENDED. [Unrestricted N projection and shared residual proved](../../swarm/X218/result.md). Astra 20,543,947 tokens. |
 | X242 | mixed pole comparisons on the clock curve | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 11:13, 5 h | ENDED. [Mixed comparisons accepted modulo four finite tests](../../swarm/X242/REVIEW.md). Astra 47,091,625 tokens. Referee 10,677,699 tokens. |
 | X220 | bounded tilt and spin corrections for 21 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-16 11:19, 5 h | PAUSED. 231 min left. [Revised spin7b](../../swarm/X220/cluster/README.md) at 2f3a7d5. C42 passed. Await 33289933. |
