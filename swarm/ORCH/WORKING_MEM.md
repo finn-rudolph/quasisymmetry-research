@@ -84,16 +84,14 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   For 25 use X211’s division of work and X241’s `certificates.md` with its
   referee’s qualification for A and shortcut for C. X257 owns the shared rows.
   For 28 use X214’s `slow.md` and first review.
-- X265 and X267 are in audit at `a1613e2`. X268 includes X228 at `80319e4`. X269 includes X260 at `3863ca2`.
+- X265 and X267 are in audit at `a1613e2`. X268 includes X228 at `80319e4`. X269 has proved both columns. Its report gives the handoff for the three remaining windows of 28.
   X267’s report gives additional suggestions for the moving conic in 13.
 - X238, X258, X259, X219, X221 and X228 are combined in X228. X238/joint
   passed with the section and cut together. The local audit at `e041098`
   reached its memory allocation in PlaceTiltLiftBothLast. Six heartbeat
   comment fixes are in `ecb1c70` with no proof changes. All eight X228/tilt2 checks (33312989) passed. X228 has X238’s joint cache and the verified tilt cache. X220 includes X228 at `9db3ddc`. X229 includes X220 at `5c68d40`, using
   X220’s more general fitAt with its original fit specialization. Recheck
-  the four applications after X220/joint. X220/joint 33315336 and
-  X229/joint 33315515 run in that order. If a parent fails,
-  rebind the downstream checks to a successful attempt.
+  the four applications after X220/joint. X220/joint 33315336 passed all eight checks. Await X229/joint 33315515.
 - X257 consolidated the fifth degree rows at `c684289`. Await 33314448.
   The five weight checks at `e8579f3` passed in 33313184. X245 has X257’s
   earlier rows and proofs at `35d6fde`. X266 took only the shared
