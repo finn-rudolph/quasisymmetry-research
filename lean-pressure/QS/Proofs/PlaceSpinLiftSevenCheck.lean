@@ -51,7 +51,7 @@ theorem Legal.seven_ok {a : ℕ → ℂ} (l : Legal a (-32)) (hx : 25*a 8 = 32)
         eval_cons _ t p,mul_add,eval_cons,eval_nil,add_zero]
   simp only [checkX,Bool.and_eq_true] at he
   have h := hh (normal (-32) e.poly)
-  rw [isNil_eq_true he.2,eval_nil,normal_ok l,eval_poly a he.1] at h
+  rw [isNil_eq_true he.2,eval_nil,normal_ok l,eval_poly a he.1,← mul_assoc] at h
   exact (mul_eq_zero.mp h.symm).resolve_left (by norm_num)
 
 def seven := side Proj.first Case.seven.r (scale (x 8)) (scale (x 10)) (scale (x 11))

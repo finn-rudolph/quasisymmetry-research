@@ -30,15 +30,16 @@ theorem Data.exclude (l : Data h v x p Y e j t .seven)
   have hD : sevenD.val (args c j t X P U) = 0 :=
     Drop.projected l'.zero hf band_degree hb'
   have he := (l'.legal X P U).seven_ok m.seventh seven_test
-  simp only [val_subF,val_sc,val,hQ,hC,hM,hN,hZ,hD,mul_zero,zero_add,add_zero] at he
-  norm_num [val_sqF,val,args,l'.rows.motion.nn,l'.ht] at he
+  simp only [val_subF,val_sc,Formula.val,hQ,hC,hM,hN,hZ,hD,mul_zero,add_zero] at he
+  norm_num [val_sqF,Formula.val,args,l'.rows.motion.nn,l'.ht] at he
 
 theorem no_seven {d : PressureData} {S : Set ℝ} {s : ℝ} (a : Orbit d S s)
     {w : Valuation (d.germField s) ℤᵐ⁰}
     (hc : Drop.Vanishes (Quartic.expanded d) S Quartic.row42)
     (l : Data a.curve w (d.germX s) (d.coord s 2) (d.coord s 3) (constants d s) j t .seven) :
     False := by
-  have h := Bool.and_eq_true.mp Drop.checked
+  have h := Drop.checked
+  simp only [Bool.and_eq_true] at h
   exact l.exclude (Drop.band_bound a l h.2 (Drop.at_germ a h.1
     (Drop.lower_zero a.reg a.part a.rows.1 Drop.admissible) hc))
 

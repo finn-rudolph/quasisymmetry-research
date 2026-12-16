@@ -33,9 +33,11 @@ def linear : List CPoly → CPoly → CPoly
   | [], _ => []
   | a :: as, p => addP (mulP a p) (linear as (next p))
 
+/-- No derivative is taken after the last multiplier. Q⁽⁵⁾ includes
+T₇, and the shifted rates are specified only through D T₆. -/
 def ready : List CPoly → CPoly → Bool
   | [], _ => true
-  | a :: as, p => noCarry (orAll a) (orAll p) && canDiff p && ready as (next p)
+  | a :: as, p => noCarry (orAll a) (orAll p) && (as.isEmpty || canDiff p) && ready as (next p)
 
 def qs := [multQ0,multQ1,multQ2,multQ3,multQ4,multQ5]
 def cc := [multC0,multC1,multC2,multC3]

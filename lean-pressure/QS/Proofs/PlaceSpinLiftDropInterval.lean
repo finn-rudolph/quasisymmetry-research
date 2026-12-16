@@ -85,7 +85,13 @@ theorem linear_zero (E : Env x J rates4 cs) {a : List CPoly}
   | cons c a ih =>
     simp only [ready,Bool.and_eq_true] at hc
     intro l hl
-    rw [linear,val_addP,ih hc.2 (diff_zero E hc.1.2 hp) l hl,add_zero]
+    have ht : val x l (linear a (next p)) = 0 := by
+      cases a with
+      | nil => simp [linear,val]
+      | cons b a =>
+        apply ih hc.2 _ l hl
+        exact diff_zero E (by simpa using hc.1.2) hp
+    rw [linear,val_addP,ht,add_zero]
     unfold val
     rw [eval_mulP _ _ _ hc.1.1,show eval (fun i => x i l) p = 0 from hp l hl,mul_zero]
 
