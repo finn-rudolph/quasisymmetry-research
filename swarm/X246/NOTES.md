@@ -1,4 +1,4 @@
-STATUS 13:59 | now: PAUSED for X246/roots 33295924 | since last: all local checks complete, register current | next: inspect unconditional roots and finalize
+STATUS 15:26 | now: DONE | since last: both roots passed in 33302597, removed size assertion, six outputs reproduced | next: independent review and ORCH integration
 
 Assigned complex_elimination and real_elimination in lean-pressure/QS/Proofs/ClockCurveExclusionElimination.lean. See BRIEF. Worktree X246. The branch is X246 per worktree setup. No frozen changes.
 
@@ -32,36 +32,8 @@ In the real chart use w=(n I₂/g+4v+8vm)/(4m). The pivot after eliminating δ=(
 
 13:58. Local lake build QS.Lib.ClockRationalProjectionReal and QS.Lib.ClockRationalProjectionNonreal at b83f103 sources completed successfully (including both scalar checks). The final assembly in scratch/X246conditional.lean with windowQ, windowC and windowM as explicit premises also passed. All four scalar and projection lemmas Quad.excludes, Nonreal.excludes, real, nonreal have standard axioms only, as do both conditional roots. The original unconditional roots now await job 33295924. No further source changes planned.
 
-## RESUME HERE
+## Completion at 15:26
 
-Pausing per ORCH 13:58 INBOX. No lane-owned processes left running. The orchestrator owns the outstanding cluster request X246/roots (33295924, revision b83f103, exact command and names above). All proof code is committed and there are no new or inherited open Lean obligations in the two applications as far as the completed checks establish. The final unconditional build and axioms are the only outstanding verification. The register is current through ORCH b780d35.
+Read INBOX and the pressure guide at 6ce09a5. The user removed the project file-size limit. Commit 6cbb199 removes the sole file-size assertion in the three X246 generators. There was no file split to meet the old limit, and no work on memory optimization for the workstation. The common windows and two distinct scalar certificates each have a coefficient file and a file of checks. All named polynomials have consumers. Regeneration in a clean temporary directory from the three packed jet inputs produced six byte-identical files with the six registered SHA-256 values.
 
-1. Read INBOX.md, BRIEF.md and the stripped output under swarm/X246/scratch/ for 33295924. Look for build success, rc=0, both unconditional roots QS.ClockCurve.Rational.complex_elimination and QS.ClockCurve.Rational.real_elimination with only propext, Classical.choice and Quot.sound, and the revision b83f103. The local proof assembly experiment used explicit window hypotheses and cannot replace this check. Do not retry the whole build on the 5 GB workstation. It needs about 34 GiB as measured on 33291942.
-2. On success write swarm/X246/result.md with both targets, command, revision and axiom lists. No GAP, no changes to frozen statements proposed, no new or inherited unfinished lemmas if the two printouts pass. Include or copy the argument below. State this is internally checked, pending independent review. There is no package audit for this lane. Report the departure from X152 O explicitly. Check INBOX, update status, commit named files and use swarm/sw sync X246. In this sandbox git add/commit with approved git escalation succeeds where the sync helper alone can hit a read-only index. Verify a clean git status.
-3. On failure inspect the first diagnostic. If due to resource or preemption, have ORCH reuse the cached build with the same target at the revision above. If an elaboration issue, correct it in the affected file and request the same target at the revised commit reusing cache. The six Data modules are generated and registered. Update both generator and digest handoff for ORCH if any need changes. The tested scratch/X246conditional.lean is optional local evidence, outside git. It mirrors the assigned proof file with the exact Bool tests supplied as explicit hypotheses. It is not read by any Lean source.
-
-### Argument for the final report
-
-## From substituted jets to polynomial coefficients
-
-Start in `ClockRationalProjectionShape`. Use both ends of the angular chart for the nonreal argument. The local coordinates are y=1/X and y=X/H, the latter with g,t swapped and j=−i. On the orbit, `orbit_chart` gives the same data at the first end with t=g, S=g(1−2v), H=4m+1 and D replaced by D+3g. No additional reality property of the parameters enters either proof.
-
-The coefficients of interest are at the low powers of y after clearing the denominators. U is the polynomial y² n² K, with constant term g or t. Transcendence of y proves U nonzero. `End.ctx` therefore has all the nonzero factors y,U,n needed for integer powers. `Exact.advance_flow` differentiates an exact numerator using the Euler derivation. Only after differentiation do `Fits`, `Approx` and `pull_zero` multiply the scaled terms modulo y⁵ for Q,M and y⁴ for C. The scale of each monomial is checked to have nonnegative powers and n exponent divisible by four. `End.project` uses transcendence again to read off zero coefficients of the actual substituted input. The windows are coefficients 2,3 in Q and C, plus Q coefficient 4 and M coefficients 2,3,4 on the orbit. These suffice even though most harmonics are discarded.
-
-`Profiles` implements the shared profile relations. `ClockRationalProjectionWindowChecks` compares the actual normalized windows to the eight hints generated by `gen/clock_rational_projection.py` from the row data. `Change.Models.zero` transfers each vanishing to slots in a new chart after clearing a common denominator. Every later use of `derive` checks an integer polynomial identity with the earlier rows on one side, a nonzero constant, explicit units and the new row on the other. The generators choose square minors modulo a prime for the Macaulay solves, solve over the rationals, and emit the cleared integer products for kernel checking. Neither a modular rank nor a generator assertion is a premise in Lean.
-
-## Nonreal calculation
-
-`Nonreal.chart_model` clears the profile equations for nI₂ and pp by 36. The Q difference determines D with coefficient 81. After eliminating D, the second Q combination factors into
-
-    (2Rgt−g−t)(45RHgt−6Rgt+6R+g+t+8).
-
-In each branch eliminate g+t and take four symmetric combinations of the two ends, with the corrections removing the neighboring contribution from U. They are the C₅ difference, corrected Q₁ difference, Q₂ mean and corrected C₄ difference. The ideal contains 1 with degree-ten certificates in R,H,gt. The common cancellation is (gt)⁶(g−t). There is no division by R, no use of M and no pivot on c₁₂ or nI₄. See `Nonreal.excludes` and `gen/clock_rational_scalar.py`.
-
-## Quadratic calculation
-
-`Quad.chart_model` uses u=1/g, δ=u(1−2D), w=(u nI₂+4v+8vm)/(4m). The C rows eliminate c₁₂u² and nI₄u³ with constant pivots. A Q combination has coefficient v−1 on δ. Eliminating δ gives
-
-    v A + m B = 0,    A=4v²−5v+w²−2w+2,    B=4vA−w².
-
-This replaces the pivot 4vm+v−m in the original source. No value of that expression has been excluded. At w=0 the equation forces 4v²−5v+2=0 since v(4m+1) is a unit. The specialization and remaining Q,M equations have a degree-seven certificate for 1. On the complement, `Quad.patch` proves A and B nonzero from the pivot, v,m≠0 and w≠0. The remaining M cubics reduce modulo the Q quadratic in u with leading coefficient −(v−1)(24v−7). Eliminate m, simplify the linear rows, and include two products by u reduced modulo the quadratic. Seven minors of the resulting five linear equations in u generate w⁶(v−1)⁶v⁴B² in degree 29, a unit on this patch. See `Quad.projected`, `Quad.w_unit`, `Quad.excludes` and `gen/clock_rational_real.py`. The separate hypothesis a≠0 is unnecessary, as also follows from n,g≠0 and the defining formula for a.
+Both unconditional application proofs passed at b83f103 in job 33302597. The stripped log in scratch/roots-33302597.txt confirms only propext, Classical.choice and Quot.sound for both. No Lean source changed after that revision. The two earlier attempts stopped at storage quotas. All local runs have ended. Keep the main rounds/R24/JOBS.md at integration. The full argument, guards, exact command, generator inventory and scope of verification are in [result.md](result.md).
