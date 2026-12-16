@@ -1,4 +1,4 @@
-Last updated 2026-12-16 18:02 by the orchestrator
+Last updated 2026-12-16 18:11 by the orchestrator
 
 # Round 24: lanes
 
@@ -97,8 +97,6 @@ X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md
 X270 reserved for [the bounded integer comparisons in 25](../../swarm/X270/BRIEF.md).
 
 X271 reserved for [the two product tests in 20](../../swarm/X271/BRIEF.md).
-
-X274 reserved for [the Sylvester tests and specialization in 25](../../swarm/X274/BRIEF.md).
 
 Next free IDs: M273 (Claude, on hold), X275 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
@@ -279,4 +277,5 @@ this table: the ID in the first column, the State in the last, starting with END
 | X268 | the two stationary tests in 20 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 16:13, 5 h | ENDED. Integration pending. [Both stationary tests proved](../../swarm/X268/result.md). Astra 24,368,147 tokens. |
 | X269 | the two column tests in 28 | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-16 16:23, 5 h | ENDED. Integration pending. [Both column projections proved](../../swarm/X269/result.md). Astra 29,727,531 tokens. |
 | X272 | the normalized section through F in 13 | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 16:38, 5 h | RUNNING. [Brief](../../swarm/X272/BRIEF.md). Construct the normalized section at both angular rates. |
-| X273 | the two polynomial matrices in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 17:09, 5 h | RUNNING. [Brief](../../swarm/X273/BRIEF.md). Connect the mixed jet equations to the three polynomial minors. |
+| X273 | the two polynomial matrices in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 17:09, 5 h | PAUSED. 241 min left. [Projection interface ready](../../swarm/X273/result.md). Await 33331043 and X274. Preserve result_1.md. |
+| X274 | the two Sylvester tests in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 18:11, 5 h | RUNNING. [Brief](../../swarm/X274/BRIEF.md). Prove the reduction and degree lemmas and apply them to both mixed profiles. |
