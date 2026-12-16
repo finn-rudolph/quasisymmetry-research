@@ -1,4 +1,4 @@
-Last updated 2026-12-16 11:24 by the orchestrator
+Last updated 2026-12-16 11:25 by the orchestrator
 
 # Round 24: lanes
 
@@ -63,8 +63,6 @@ X228 reserved for [Two affine pole tests (21)](../../swarm/X228/BRIEF.md), Astra
 X229 reserved for [Pole classes and mixtures in the pressure equations (21)](../../swarm/X229/BRIEF.md), Astra xhigh, after X200.
 
 X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md), Astra xhigh, deferred until full-proof profiling.
-
-X243 reserved for [First branch and fractional lift on the clock curve (25)](../../swarm/X243/BRIEF.md), Astra xhigh, after X211.
 
 X245 reserved for [The two final harmonic filters (25)](../../swarm/X245/BRIEF.md), Astra xhigh, after X211.
 
@@ -220,7 +218,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X239 | the geometric classification of projective directions | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 13:29, 5 h | ENDED. [Geometry accepted modulo the finite span](../../swarm/X239/REVIEW.md). Astra 15,763,746 tokens. Referee 2,067,801 tokens. |
 | X251 | the weighted section for three projective arguments | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 13:37, 5 h | ENDED. [Direct weighted section accepted](../../swarm/X251/REVIEW.md). Astra 33,263,241 tokens. Referee 2,885,480 tokens. |
 | X252 | publication choices for generated algebra | repository, Astra xhigh, 6-7, 3 GB | 2026-12-15 14:25, 1 h | ENDED. [Review](../../swarm/X252/result.md) and [calculation index](../../lean-pressure/CALCULATIONS.md). Direct Astra follow-up on 2–3. |
-| X224 | the shorter fast point argument in 20 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 14:36, 5 h | RUNNING. Resumed 2026-12-16 10:49, 246 min left. [Fast-point argument](../../swarm/X224/BRIEF.md) using X218’s residual. |
+| X224 | the shorter fast point argument in 20 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 14:36, 5 h | PAUSED. 210 min left. [Fast-point argument](../../swarm/X224/fast.md) at 7dd09f0. Check nine roots from [33276119](JOBS.md). |
 | X240 | matched timings for the generated pressure checks | worktree, Astra xhigh, 12-13, 4 GB | 2026-12-15 14:37, 5 h | PAUSED. 241 min left. [98 pairs](../../swarm/X240/result.md) at ef98fab. Await longU, longV, clip and stack. Preserve report as result_2.md. |
 | X234 | pressure disk examples for 18 and 19 | worktree, Astra xhigh, 12-13, 5 GB | 2026-12-15 14:51, 5 h | ENDED. [Both disk witnesses proved](../../swarm/X234/result.md). Astra 6,145,177 tokens. |
 | X253 | the meridian via the joint atlas in 42 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-15 14:56, 5 h | ENDED. Integration pending. [Meridian transport via 01 proved](../../swarm/X253/result.md) in 42. Astra 10,285,588 tokens. |
@@ -228,3 +226,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X218 | the unrestricted pressure residual in 21 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 15:23, 5 h | ENDED. Integration pending. [Unrestricted N projection and shared residual proved](../../swarm/X218/result.md). Astra 20,543,947 tokens. |
 | X242 | mixed pole comparisons on the clock curve | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 11:13, 5 h | RUNNING. [Brief](../../swarm/X242/BRIEF.md). Prove the two mixed and first-order pole comparisons in each chart of 25. |
 | X220 | bounded tilt and spin corrections for 21 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-16 11:19, 5 h | RUNNING. [Brief](../../swarm/X220/BRIEF.md). Prove the two local coefficient claims for fast motion and spin poles. |
+| X243 | first branch and fractional lift on the clock curve | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 11:25, 5 h | RUNNING. [Brief](../../swarm/X243/BRIEF.md). Prove the two local lifts and rationality in 25. |
