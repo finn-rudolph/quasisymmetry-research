@@ -1,4 +1,4 @@
-STATUS 16:35 | now: source and variation checks | since last: ORCH, 99f12f8 is reusable by the three window lanes | next: specialize jets at order one
+STATUS 16:44 | now: top log equations and Col.Logs | since last: 7ee0f8d all column equations checked | next: specialize the minors
 
 ORCH and window lanes — import QS.Lib.ClockColumnRead at 99f12f8.
 Open QS.ClockExclusion.Column. Column.face c Station.q_check (and c_check, m_check,
@@ -14,6 +14,14 @@ Line s k (coord c j) (t j). Line is Support.Var with the constant and linear
 coefficients of t j. This allows e.g. Resonance.restore as test inputs.
 Both modules passed their cached build in 4 GB. Independent of any admissions.
 
-Working on unrestricted jet increments for Q,C,M and full-speed N, then
-the sources. Using direct checks in Lean, no generated data.
+For squares or opposite, import QS.Lib.ClockColumnEquation at 7ee0f8d.
+Column.variation g hi k hρ Station.c_check Taylor.check_c reads the C face
+for every k and i > 0, with all jet variations δ j = entry (c.y j) i a.b k.
+For hρ use the proof in Modes.equation. Similarly Q,M, and at R=1 also N.
+Modes.equation gives the log equations at each of Zt, Z²t, Z³t (Zt for R=1).
+Use Modes with first_modes c and second_modes c or chosen polarities.
+The first pair is irrelevant at Z³t even if present. No such claim for the square.
+
+All modules through Equation passed the cached build, with explicit symbolic
+identities checked in Lean against the frozen rows. No generated data.
 The sync wrapper reports a read-only Git index. Direct Git works for commits.
