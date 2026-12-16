@@ -1,4 +1,4 @@
-STATUS 12:52 | now: quintic source identifications | since last: C42, Q4 jobs registered by ORCH, both degree-five rows measured | next: shared C52 and C54 application
+STATUS 13:00 | now: CLUSTER REQUEST five 9e8082f | since last: C52 and C54 applications proved from one joint comparison | next: actual increment cancellations at center for C1–C4
 
 ORCH please relay b93c6bd to X220 now. Import QS.Data.ClockDiskInputRow42 for QS.PressurePlace.Quartic.row42 : Cert.CPoly. **Scale 120**, as 60 leaves halves. Variables exactly Quartic.expanded, including 31–34, 39–43, 44–47. Collected after only k·ki and n·ni reduction. The expected 2976 terms of weight ≥3 survive the indicated oscillator zeros. X220 supplies the high table and projection. My generator exposes row42(I,F) with I,Y,Z,F = before(). Added one draft row after PlaceProjection in the register.
 
@@ -30,3 +30,19 @@ printf '%s\n' 'module' 'import QS.Proofs.ClockDiskInputCurve' 'import QS.Proofs.
 Local targeted builds and axiom checks pass for c42_of_checks, q4_of_checks, both *_input_of_checks and the support test for F. No new or inherited admissions there. For 25 use Curve.c42_input with diskVars and Curve.q4_input with diskVars8. These set 31–34 to zero using pilot_of_active, retain every wave and regularize the representatives by corrected torsion. Q₄ uses slots 48 and 49 for D⁸p and D⁸Y. Its 17807-term integer row has scale 60. The generator verifies against 3 n A₀ + (D − 2p)A₁ with A the unsolved columns. New draft register row for ClockDiskInputRowQ4 after ClockDiskInputRow42.
 
 12:52 ORCH. A single unrestricted calculation for C1–C4 at degree five produced 84364 and 33493 terms in 4320 C52 and 8640 C54 (generator prototype, measured in 265 s, under 700 MiB). This is roughly 14 MB of final tables. I plan one direct joint kernel comparison with the actual recurrence. The two large stages alone have 191040 and 154989 terms, so this may exceed a few hundred GiB. Please advise via INBOX if the cluster budget precludes a direct test. Meanwhile I am proving the application and source identities. No change to either submitted job.
+
+13:00 ORCH. X257/five, direct comparison at 9e8082f1d69d6ffeeeea530068860c94c99ac704, independent of the earlier large jobs. New data and register rows at 0142851. Local cached build of QS.Lib.ClockDiskInputFiveCurve and dependencies passed. Only standard axioms on solved_jets, inputs5_ok, five_of_checks, diskVars10_corrected and five_input_of_checks. Need the one kernel comparison below. No separate intermediates. Please try 480 GiB and 3 h if available, one thread. In lean-pressure/
+
+```sh
+LEAN_NUM_THREADS=1 lake build QS.Lib.ClockDiskInputFiveCompare QS.Lib.ClockDiskInputFiveCurve
+printf '%s\n' 'module' 'import QS.Lib.ClockDiskInputFiveCompare' 'import QS.Lib.ClockDiskInputFiveCurve' '#print axioms QS.PressurePlace.Quintic.checked_five' '#print axioms QS.PressurePlace.Quintic.five_of_checks' '#print axioms QS.ClockCurve.Curve.five_input_of_checks' | lake env lean --stdin
+```
+
+With the caches of ClockDiskInputLong, Jac and Support and that test, final module
+
+```sh
+LEAN_NUM_THREADS=1 lake build QS.Proofs.ClockDiskInputFive
+printf '%s\n' 'module' 'import QS.Proofs.ClockDiskInputFive' '#print axioms QS.PressurePlace.Quintic.five_identity' '#print axioms QS.ClockCurve.Curve.five_input' | lake env lean --stdin
+```
+
+Use Curve.five_input (u : Curve) : eval u.diskVars10 row52 = 0 ∧ eval u.diskVars10 row54 = 0. No modes suppressed. New slots 50–53 for ninth and tenth derivatives, 54–59 fifth strengths, 60 I6, 61–64 the two quartic pairs (cosine, sine), 65 pp4. Only 62 and 64 survive of these waves. The generator rechecks their exact values. For C3 in particular form row52 + 3 row54 (scale 4320, cancels the 44 wave). Use 2 row52 − 3 row54 for C4 (scale 8640). No changes to either earlier request.
