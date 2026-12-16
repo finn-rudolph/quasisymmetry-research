@@ -38,3 +38,14 @@ remaining open lemma needs and how it is used. Report any mathematical
 issue promptly. Report the matched measurements in place of a generic
 package check. No comparator. Commit named files and use
 `swarm/sw sync X240` for the lane files.
+
+## Setup
+
+Astra xhigh, 6-7, 4 GB, worktree `~/Code/mhd_wt/X240`. Time limit
+5 hours from 2026-12-15 14:37 EST.
+
+Read swarm/X252/result.md for the inventory and regeneration traps.
+Use only private copies and request cluster measurements through JOBS.
+Do not change any actual sources or regenerate in place. Do not
+overwrite X225’s two proof tails. Prioritize 23. Use the pressure
+guide for the cost comparison. No package audit or comparator.

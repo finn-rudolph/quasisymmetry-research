@@ -1,0 +1,77 @@
+cluster_out.py copy of job 33144391 (request ORCH/targetsX227), 12-16 10:49 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33144391|ORCH-targetsX227|mit_preemptable|FAILED|1:0|00:38:14|04:00:00|2026-12-15T15:05:03|2026-12-15T15:43:17|0|node2523|8|64G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/ORCH/targetsX227/slurm-%j.out
+33144391.batch|batch||FAILED|1:0|00:38:14||2026-12-15T15:05:03|2026-12-15T15:43:17||node2523|8||20182256K||
+33144391.extern|extern||COMPLETED|0:0|00:38:14||2026-12-15T15:05:03|2026-12-15T15:43:17||node2523|8||||
+
+== Slurm log slurm-33144391.out (5996 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/ORCH/targetsX227/slurm-33144391.out
+host node2523 job 33144391 restart 0 start 2026-12-15T15:05:05-05:00 checkout a21afaf00: swarm/ORCH/cluster/pressure_merged.sh X227 be732a73c6b9fa0e4a48f8b399a1a42fbe265faf targets retry-quota
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node2523: 8 CPUs are second threads of a core already in the allocation: workers beyond 8 share cores (sbatch --hint=nomultithread asks for whole cores)
+ORCH/targetsX227 be732a73c6b9fa0e4a48f8b399a1a42fbe265faf, attempt run-33144391-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33138840, 8 threads, address limit (KiB) unlimited
+Building QS.Proofs.TransverseEndFastGlobal QS.Proofs.TransverseEndForceLast
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/TransverseEndSlicef4.lean:534:2: Unused tactic linter: there are no goals left for `all_goals ring`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/TransverseEndSlicef4.lean:534:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [7520/7531] Built QS.Proofs.TransverseEndSliceR40 (424s)
+warning: QS/Proofs/TransverseEndSliceR40.lean:483:4: Unused tactic linter: `all_goals` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/TransverseEndSliceR40.lean:487:4: Unused tactic linter: `all_goals` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/TransverseEndSliceR40.lean:489:2: Unused tactic linter: there are no goals left for `all_goals ring`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/TransverseEndSliceR40.lean:489:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [7522/7531] Built QS.Proofs.TransverseEndSliceR42 (194s)
+warning: QS/Proofs/TransverseEndSliceR42.lean:522:4: Unused tactic linter: `all_goals` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/TransverseEndSliceR42.lean:526:4: Unused tactic linter: `all_goals` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/TransverseEndSliceR42.lean:528:2: Unused tactic linter: there are no goals left for `all_goals ring`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/TransverseEndSliceR42.lean:528:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [7524/7531] Built QS.Proofs.TransverseEndMeetingR42 (26s)
+warning: QS/Proofs/TransverseEndMeetingR42.lean:704:81: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/TransverseEndMeetingR42.lean:704:178: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/TransverseEndMeetingR42.lean:704:276: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [7526/7531] Built QS.Proofs.TransverseEndMeetingR40 (41s)
+✖ [7528/7531] Building QS.Proofs.TransverseEndBounded (7.2s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/ORCH/targetsX227/run-33144391-0/project/lean-pressure/QS/Proofs/TransverseEndBounded.lean -o ~/orcd/scratch/orch/out/ORCH/targetsX227/run-33144391-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/TransverseEndBounded.olean -i ~/orcd/scratch/orch/out/ORCH/targetsX227/run-33144391-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/TransverseEndBounded.ilean -c ~/orcd/scratch/orch/out/ORCH/targetsX227/run-33144391-0/project/lean-pressure/.lake/build/ir/QS/Proofs/TransverseEndBounded.c --setup ~/orcd/scratch/orch/out/ORCH/targetsX227/run-33144391-0/project/lean-pressure/.lake/build/ir/QS/Proofs/TransverseEndBounded.setup.json --json
+error: QS/Proofs/TransverseEndBounded.lean:68:38: Application type mismatch: The argument
+  EndJet.jets w.data (Survey.wt0 m).mem t
+has type
+  ∀ (n : ℕ), s.Top (z.D^[n] z.adjust) (c + ↑n * b) (nominal b c Y T n)
+but is expected to have type
+  ∀ (n : ℕ), s.Top (z.D^[n] z.adjust) (c + ↑n * b) (nominal b c (X * U) T n)
+in the application
+  { K := p.K, r := p.r, tilt := p.tilt, fst := p.fst, snd := EndJet.jets w.data (Survey.wt0 m).mem t }
+Some required targets logged failures:
+- QS.Proofs.TransverseEndBounded
+error: build failed
+Command exited with non-zero status 1
+wall 2226.80 s, user 3346.63 s, system 110.36 s, largest process RSS 4496856 KiB
+rc=1 end 2026-12-15T15:43:17-05:00

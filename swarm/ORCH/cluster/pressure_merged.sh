@@ -16,13 +16,104 @@ case ${3:-audit} in
   audit) job=ORCH/check$1 ;;
   targets) job=ORCH/targets$1
            case "$1:${2:0:7}" in
+             X214:1b83231) job=X214/pulse ;;
+             X224:4e7bd58) job=X224/model ;;
+             X224:6ea831e) job=X224/first ;;
+             X227:15b9395)
+               cache_job=33144391
+               cache_root=$repo/../out/ORCH/targetsX227
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "TransverseEndBounded.lean:68:38:" "$cache_root/slurm-$cache_job.out" ;;
+             X241:bff4d6b)
+               job=X241/local
+               cache_job=33144357
+               cache_root=$repo/../out/X241/even
+               cache=$cache_root/run-$cache_job-1/project/lean-pressure
+               grep -Fq "Target checks X241 951d220" "$cache_root/slurm-$cache_job.out" ;;
              X241:98c73e7) job=X241/third ;;
+             X241:dd89b11)
+               job=X241/third2
+               # Reuse dependencies of the failed target. Lake checks the revised sources.
+               cache_job=33138838
+               cache_root=$repo/../out/X241/third
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "ClockEndBalanceStationaryLarge.lean:14:43:" "$cache_root/slurm-$cache_job.out" ;;
              X241:e373088) job=X241/waves ;;
              X241:951d220) job=X241/even ;;
+             X241:0ab2a7f) job=X241/reverse ;;
+             X224:2af57c8) job=X224/residual ;;
+             X214:686cd7b) job=X214/applied
+               cache_job=33144452
+               cache_root=$repo/../out/X214/pulse
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "Target checks X214 1b83231" "$cache_root/slurm-$cache_job.out" ;;
+             X224:1743ccd) job=X224/scalar ;;
+             X238:2fb66ca) job=X238/jets ;;
+             X224:7dd09f0) job=X224/consumers
+               cache_job=33272138
+               cache_root=$repo/../out/X224/residual
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "Target checks X224 2af57c8" "$cache_root/slurm-$cache_job.out" ;;
+             X243:ead2967) job=X243/branch ;;
+             X227:9122517) job=X227/path
+               cache_job=33272449
+               cache_root=$repo/../out/ORCH/targetsX227
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "Target checks X227 15b9395" "$cache_root/slurm-$cache_job.out" ;;
+             X228:4ab8ae0) job=X228/affine ;;
+             X256:54e6a2b) job=X256/path
+               cache_job=33272449
+               cache_root=$repo/../out/ORCH/targetsX227
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "Target checks X227 15b9395" "$cache_root/slurm-$cache_job.out" ;;
+             X220:a5d969a) job=X220/spin7 ;;
+             X257:045294c) job=X257/c42 ;;
+             X238:eb1cfa2) job=X238/link
+               cache_job=33273062
+               cache_root=$repo/../out/X238/jets
+               cache=$cache_root/run-$cache_job-1/project/lean-pressure
+               grep -Fq "Target checks X238 2fb66ca" "$cache_root/slurm-$cache_job.out" ;;
+             X257:ed68689) job=X257/q4 ;;
+             X229:aa240cb) job=X229/cross ;;
+             X219:6a56203) job=X219/signed ;;
+             X257:9e8082f) job=X257/five ;;
+             X220:2f3a7d5) job=X220/spin7b
+               cache_job=33284822
+               cache_root=$repo/../out/X220/spin7
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "PlaceSpinLiftDropVerify.lean:24:2:" "$cache_root/slurm-$cache_job.out" ;;
+             X257:41c4515) job=X257/weights ;;
+             X221:70e643a) job=X221/tilt ;;
+             X246:48790e5) job=X246/windows ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
 esac
+if [[ ${4:-} == retry-quartic ]]; then
+  [[ $1 == X219 && ${2:0:7} == 7013569 ]]
+  cache_job=33138849
+  cache_root=$repo/../out/$job
+  cache=$cache_root/run-$cache_job-1/project/lean-pressure
+  grep -Fq "$job $2, attempt run-$cache_job-1" "$cache_root/slurm-$cache_job.out"
+fi
+# Retry after the scratch file quota interrupted three builds. Reuse
+# completed dependencies in a private copy and let Lake check freshness.
+if [[ ${4:-} == retry-quota ]]; then
+  case "$1:${2:0:7}" in
+    X225:5483043) cache_job=33138882 ;;
+    X227:be732a7) cache_job=33138840 ;;
+    X241:951d220) cache_job=33138839 ;;
+    *) exit 2 ;;
+  esac
+  cache_root=$repo/../out/$job
+  if [[ $1 == X241 ]]; then
+    cache_root=$repo/../out/X241/waves
+    grep -Fq "Target checks X241 e373088" "$cache_root/slurm-$cache_job.out"
+  else
+    grep -Fq "$job $2, attempt run-$cache_job-0" "$cache_root/slurm-$cache_job.out"
+  fi
+  cache=$cache_root/run-$cache_job-0/project/lean-pressure
+fi
 out=$repo/../out/$job/run-$SLURM_JOB_ID-${SLURM_RESTART_COUNT:-0}
 mkdir "$out"
 echo "$job $2, attempt $(basename "$out")"

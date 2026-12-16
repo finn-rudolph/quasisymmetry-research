@@ -1,0 +1,51 @@
+54e6a2be5cfeb37aa89590e8a7b7d88b787af486
+SW_MEM_GB=5 swarm/sw lean-pressure X256 lake build QS.Proofs.TransverseInvPathBase QS.Proofs.TransverseInvRoot QS.Proofs.TransverseInvPath QS.Proofs.TransverseEndFastLead
+warning: QS/Proofs/TransverseAlgFamilies.lean:43:8: declaration uses `sorry`
+✔ [7764/7771] Built QS.Proofs.TransverseInvPathBase (14s)
+✔ [7766/7771] Built QS.Proofs.TransverseEndFastLead (14s)
+⚠ [7767/7771] Built QS.Proofs.TransverseInvRoot (5.8s)
+⚠ [7770/7771] Built QS.Proofs.TransverseInvPath (6.6s)
+warning: QS/Proofs/TransverseInvPath.lean:78:8: declaration uses `sorry`
+warning: QS/Proofs/TransverseInvPath.lean:96:8: declaration uses `sorry`
+warning: QS/Proofs/TransverseInvPath.lean:113:8: declaration uses `sorry`
+warning: QS/Proofs/TransverseInvPath.lean:120:8: declaration uses `sorry`
+Build completed successfully (7771 jobs).
+
+Input in lean-pressure/scratch/X256Integration.lean
+module
+
+import QS.Proofs.TransverseInvPathBase
+import QS.Proofs.TransverseInvRoot
+import QS.Proofs.TransverseEndFastLead
+import QS.Proofs.TransverseInvPath
+
+open QS.RankTransverse.V
+#print axioms QS.RankTransverse.V.Path
+#print axioms Path.root
+#print axioms Path.oriented
+#print axioms PlaceData.fast_lead
+#print axioms Germ.path
+#print axioms Path.polar_rows
+#print axioms Path.compact
+#print axioms Path.algebraic
+#print axioms Path.place
+#print axioms Path.at_end
+
+SW_MEM_GB=5 swarm/sw lean-pressure X256 lake lean scratch/X256Integration.lean
+'QS.RankTransverse.V.Path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.PlaceData.fast_lead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Germ.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.polar_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.algebraic' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.place' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.at_end' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+Source import comparison with e16f31a and static scan of cached .ilean project references
+X227 Path dependency 44 -> 1 ['QS.Proofs.TransverseEndFastGlobal']
+preserved original public QS closures for Path, Tests and FastGlobal
+other than imports and verbatim move of Path, source unchanged
+old references to moved names ['QS.RankTransverse.V.Path', 'QS.RankTransverse.V.Path.changeK', 'QS.RankTransverse.V.Path.closed', 'QS.RankTransverse.V.Path.toCorrect']
+old references to other lost project names 0 []
