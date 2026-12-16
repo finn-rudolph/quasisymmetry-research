@@ -45,7 +45,7 @@ on every branch at integration.
   the polynomial minors and the two specializations in
   [X242’s review](../../swarm/X242/REVIEW.md#one-projection-per-profile).
 
-- **After X260.** Extract the two columns and then the three remaining
+- **After X269.** Extract the three remaining
   comparisons in [X214’s review](../../swarm/X214/REVIEW_1.md#five-local-admissions).
 
 ### Remaining pressure proof work
@@ -104,7 +104,11 @@ X267 reserved for [the projective curve alternatives in 13](../../swarm/X267/BRI
 
 X268 reserved for [the two stationary tests in 20](../../swarm/X268/BRIEF.md).
 
-Next free IDs: M269 (Claude, on hold), X269 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X269 reserved for [the first two columns in 28](../../swarm/X269/BRIEF.md).
+
+X270 reserved for [the bounded integer comparisons in 25](../../swarm/X270/BRIEF.md).
+
+Next free IDs: M271 (Claude, on hold), X271 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
