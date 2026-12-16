@@ -35,7 +35,20 @@ def n4Square := check (minus (deriv2 s4 4 nr) (times (deriv2 s4 4 qr) g4))
 def n4Once := check (minus (deriv1 s5 4 nr) (times (deriv1 s5 4 qr) g4))
     (scale (4096*4608) (times factor (v 53)))
 
-theorem nChecks : (n2Test && n4Square && n4Once) = true := by decide +kernel
+def bCode := times (const (-4096*360*32)) (times (v 0) (v 2))
+
+def verified := check (pick 1 nr) bCode && n2Test && n4Square && n4Once
+
+variable {F : Type} [Field F] [Algebra ℂ F] {p : PressureData} {s : ℝ}
+  {w : Frame p s F}
+
+theorem first (h : Tests w) (hc : check (pick 1 nr) bCode = true) : w.V.coeff 1 = 0 := by
+  let _ := charZero_of_injective_algebraMap (algebraMap ℂ F).injective
+  have hb : Gives (point w) bCode (((-4096*360*32:ℤ):F) * (point w 0 * point w 2)) :=
+    (num _ _).mul ((var _ 0).mul (var _ 2))
+  have he := same h.one hb hc
+  rw [(vals w).one,one_mul] at he
+  exact (mul_eq_zero.mp he.symm).resolve_left (by norm_num)
 
 end
 

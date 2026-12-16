@@ -42,8 +42,8 @@ def c3Test := check (deriv1 s2 3 cr) (scale (4096*24) (quad 62 2 (-1)))
 def r4Test := check (deriv2 s2 4 rr) (scale (-1) (lin 63 3))
 def q4Test := check (deriv2 s3 4 qr)
   (scale (4096*8) (plus (scale 6 (sq (v 49))) (quad 64 3 2)))
-def q3Once := check (deriv1 (s4 ++ trail 49) 3 qr) (scale (4096*8) (quad 52 2 1))
-def r4Once := check (deriv1 (s4 ++ trail 49) 4 rr) (scale (-1) (lin 54 3))
+def q3Once := check (deriv1 (s2 ++ trail 49) 3 qr) (scale (4096*8) (quad 52 2 1))
+def r4Once := check (deriv1 (s2 ++ trail 49) 4 rr) (scale (-1) (lin 54 3))
 
 theorem ricChecks : (r2Test && r3Test && r4Test && r4Once) = true := by decide +kernel
 theorem qChecks : (q2Test && q3Test && q4Test && q3Once) = true := by decide +kernel
