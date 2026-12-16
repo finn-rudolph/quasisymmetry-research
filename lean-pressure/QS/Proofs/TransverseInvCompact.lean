@@ -1,7 +1,7 @@
 module
 
 public import QS.Proofs.TransverseInvBounds
-public import QS.Proofs.TransverseInvLow
+public import QS.Data.TransverseInvLow
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring

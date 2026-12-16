@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.TransverseAlgEarly
+public import QS.Data.TransverseAlgTaylor
 public import QS.Proofs.TransverseAlgCancel
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination

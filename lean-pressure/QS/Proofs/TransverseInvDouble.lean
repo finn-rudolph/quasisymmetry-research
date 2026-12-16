@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.TransverseInvWeightC2
+public import QS.Data.TransverseInvWeights
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -24,7 +24,7 @@ theorem Limit.double (h : Limit f θ 2) (d : Params L) (p : 0 < θ)
     (r : -(θ:L)*f.Z = f.Z^2+2*d.r*f.T 0)
     (q : weightQ2 d f = 0) (c : weightC2 d f = 0) : f.T 0 = 0 := by
   have e : 372*(θ:L)*f.Z*f.T 0^3 = 0 := by
-    norm_num [weightQ2,weightC2,weightC2_0,weightC2_1,weightC2_2,weightC2_3,weightC2_4,
+    norm_num [weightQ2,weightC2,
       h.E,h.P,h.T 1,h.T 2,falling] at q c
     linear_combination c - 12*f.T 0*q - 60*f.T 0^3*r
   have n := mul_ne_zero (mul_ne_zero (show (372:L) ≠ 0 by norm_num)

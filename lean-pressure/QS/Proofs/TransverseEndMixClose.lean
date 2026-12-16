@@ -1,8 +1,7 @@
 module
 
 public import QS.Proofs.TransverseEndMixIndicial
-public import QS.Proofs.TransverseEndMixM
-public import QS.Proofs.TransverseEndMixN
+public import QS.Data.TransverseEndMixHigher
 public import QS.Proofs.TransverseEndMixCoeff
 public import QS.Proofs.TransverseEndDefect
 import Mathlib.Tactic.Linarith

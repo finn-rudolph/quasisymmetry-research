@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.TransverseInvIsotropicN
+public import QS.Data.TransverseInvIsotropic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 

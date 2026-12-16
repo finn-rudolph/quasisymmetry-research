@@ -1,7 +1,6 @@
 module
 
-public import QS.Proofs.TransverseEndSeriesQ
-public import QS.Proofs.TransverseEndSeriesC
+public import QS.Data.TransverseEndSeries
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring

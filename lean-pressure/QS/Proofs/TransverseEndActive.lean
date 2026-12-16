@@ -2,9 +2,7 @@ module
 
 public import QS.Proofs.TransverseEndZero
 public import QS.Proofs.TransverseEndFaceAlg
-public import QS.Proofs.TransverseEndFaceQ
-public import QS.Proofs.TransverseEndFaceC
-public import QS.Proofs.TransverseEndFaceM
+public import QS.Data.TransverseEndFace
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring

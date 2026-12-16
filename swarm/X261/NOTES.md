@@ -1,5 +1,7 @@
-STATUS 14:32 | now: requested X261/direct for unsplit R43 and N | since last: LayersQ pilot and direct Low build passed, matched all corrected expressions | next: pole and endpoint checks
+STATUS 14:53 | now: MEMORY local TransverseInvMid near 5 GB, direct cluster job 33301253 includes it | since last: ported X204/X226/X227, preliminary 20 moments and 3075 end signatures matched | next: second render, compare, targets
 
 Branch X261. Keep the historical generators and verified modules at the base pin for comparison until the new package passes. Preserve X256 PathBase boundary. See BRIEF.md for scope and targets.
 
 Private scratch holds original Transverse modules at 995d776. Direct cluster pin 2e3e3c4 has both trees, target QS.Data.TransverseInvN only. New multipliers.json is the small differential input extracted from X204 correct.identities(). The new generator builds the corrected equations from Disk and these multipliers. X261/scratch/check.py verifies exact equality to all 13 needed rows and derivatives and all multipliers. Use named git commits, then sync using a temporary copy of the clean index as in X204.
+
+The next commands after local corr.log ends are swarm/sw run X261 lean-pressure/gen/transverse.py --out swarm/X261/scratch/second, restore the historical TransverseEndCornerAlg.lean proof from scratch/verified, swarm/sw run X261 swarm/X261/scratch/wire.py, swarm/sw run X261 swarm/X261/verify.py --write and swarm/sw run X261 swarm/X261/compare.py. The intermediate working sources from the first render are not a build pin. Keep the direct pin byte-identical. Commit all second outputs and request cached targets.sh. After the replacements pass, remove only superseded Proofs modules per scratch/obsolete. Do not edit the register.

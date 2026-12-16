@@ -1,7 +1,7 @@
 module
 
 public import QS.Proofs.TransverseEndGrowth
-public import QS.Proofs.TransverseEndSignedSpeed
+public import QS.Data.TransverseEndSignedSpeed
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring

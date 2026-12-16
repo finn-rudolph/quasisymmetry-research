@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.TransverseInvWeightC1
+public import QS.Data.TransverseInvWeights
 public import QS.Proofs.TransverseInvDrift
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
@@ -32,14 +32,14 @@ variable {F : Type*} [Field F] [CharZero F]
 set_option maxHeartbeats 3500000 in -- extract the linear part in K
 theorem separate_C (d : Params F) (f : Frame F) :
     weightC1 d f = weightC1 {d with K := 0} f + d.K*capC d f := by
-  simp only [capC,weightC1,weightC1_0,weightC1_1,weightC1_2,weightC1_3,weightC1_4]
+  simp only [capC,weightC1]
   ring
 
 set_option maxHeartbeats 2500000 in -- C evaluated at the decaying profile
 theorem capC_limit {d : Params F} {f : Frame F} (e : f.E = 1) (x : f.Z = 0)
     (p : ∀ i, f.P i = 0) (t : ∀ i, f.T (i+1) = 0) (a : capC d f = 0) :
     4*d.H22 = d.e := by
-  norm_num [capC,weightC1,weightC1_0,weightC1_1,weightC1_2,weightC1_3,weightC1_4,
+  norm_num [capC,weightC1,
     x,e,p,t 0,t 1,t 2] at a
   linear_combination a / 3
 

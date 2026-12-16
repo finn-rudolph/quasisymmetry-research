@@ -1,7 +1,7 @@
 module
 
 public import QS.Proofs.TransverseInvDouble
-public import QS.Proofs.TransverseInvWeightN1
+public import QS.Data.TransverseInvWeights
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -23,7 +23,7 @@ set_option maxHeartbeats 1800000 in -- weight-one C at p = X
 theorem Limit.ordinaryC (h : Limit f θ 1) (z : f.Z = -(θ:L))
     (d : Params L) (c : weightC1 d f = 0) (g : f.Z^2+f.T 0^2 ≠ 0) : f.T 0 = 0 := by
   have e : -216*f.Z^2*(f.Z^2+f.T 0^2)*f.T 0 = 0 := by
-    norm_num [weightC1,weightC1_0,weightC1_1,weightC1_2,weightC1_3,weightC1_4,
+    norm_num [weightC1,
       h.E,h.P,h.T 1,h.T 2,h.T 3,falling,z] at c
     rw [z]
     linear_combination c
@@ -36,12 +36,7 @@ theorem Limit.ordinaryN (h : Limit f θ 1) (z : f.Z = -(θ:L))
     (d : Params L) (n : weightN1 d f = 0) (t : f.T 0 = 0) : False := by
   have t' : ∀ i, f.T i = 0 := fun i => (h.T i).trans (by rw [t,mul_zero])
   have e : -69120*f.Z^7 = 0 := by
-    simp only [weightN1, weightNg0, weightNg0_0, weightNg0_1, weightNg0_2, weightNg0_3, weightNg0_4,
-      weightNg0_5, weightNg0_6, weightNg0_7, weightNg0_8, weightNg0_9, weightNg1, weightNg1_0,
-      weightNg1_1, weightNg1_2, weightNg1_3, weightNg1_4, weightNg1_5, weightNg1_6, weightNg1_7,
-      weightNg1_8, weightNg1_9, weightNg1_10, weightNg1_11, weightNg1_12, weightNg1_13, weightNg2,
-      weightNg2_0, weightNg2_1, weightNg2_2, weightNg2_3, weightNg2_4, weightNg2_5, weightNg2_6,
-      weightNg2_7, weightNg2_8, weightNg3, weightNg3_0, weightNg3_1, weightNg3_2, weightNg3_3,
+    simp only [weightN1,
       h.E,t',zero_pow (by decide : 2 ≠ 0),zero_pow (by decide : 3 ≠ 0),
       zero_pow (by decide : 4 ≠ 0),zero_pow (by decide : 5 ≠ 0),zero_pow (by decide : 6 ≠ 0),
       zero_pow (by decide : 7 ≠ 0),zero_mul,mul_zero,zero_add,add_zero] at n

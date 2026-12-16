@@ -81,37 +81,49 @@ The [periodic proof](QS/Proofs/TransverseKernelRigidity.lean) uses
 [invariants](QS/Proofs/RankTransverseOpen.lean) obtained from Taylor series
 at each center.
 
-**Corrected equations.** The [gauge V recurrence](../swarm/X204/gen.py)
-and [triangular solves](../swarm/X204/reduce.py) give
+The [generator](gen/transverse.py) builds all three families from
+[the disk, multipliers and chart inputs](gen/transverse/README.md).
+
+**Corrected equations.** The [gauge V recurrence](gen/transverse/gen.py)
+and [triangular solves](gen/transverse/reduce.py) give
 [six raw rows](QS/Proofs/TransverseInvSystem.lean).
 For $K=k^2$, $Kr=1$ and $G=p^2+T^2\ne0$,
 [`Flow.correct`](QS/Proofs/TransverseInvCorrect.lean) uses
-[polynomial identities](../swarm/X204/correct.py) to turn
+[the first three corrections](QS/Data/TransverseInvCorrections.lean)
+and [`Flow.identity_N`](QS/Data/TransverseInvN.lean) to turn
 $R_{20},R_{32},R_{30},R_{43}$ into $Q,C,M,N$.
-[`Flow.identity_N`](QS/Proofs/TransverseInvN.lean#L960) checks the
-[subtraction](../swarm/X204/nrow.py) involving derivatives of the first
-three equations using `ring` and `linear_combination`.
-The bounded case retains $R_{40},R_{42}$.
+The [differential subtraction](gen/transverse/correct.py) uses $Q$ through
+its third derivative and $C,M$ through their first. The bounded case
+retains $R_{40},R_{42}$.
 
 **Pole tests.** For constant $K$, [`Correct.constant`](QS/Proofs/TransverseInvConstant.lean)
-excludes a pole of $T$ using [scaled jets](../swarm/X204/fixed.py)
-and [leading forms](../swarm/X204/face.py). For moving $K$,
-[`Sample.laws`](QS/Proofs/TransverseAlgSignedRows.lean#L3462) checks the
-[signed leading forms](../swarm/X226/face.py) for each choice of square root of $-1$.
-At the fast point, [`Rows.moments`](QS/Proofs/TransverseAlgTableRows.lean#L2355)
-extracts [Laurent coefficients](../swarm/X226/table.py).
+excludes a pole of $T$ using [scaled jets](QS/Data/TransverseInvScaledJets.lean)
+and [leading forms](QS/Data/TransverseInvPole.lean). For moving $K$,
+[`Sample.laws`](QS/Proofs/TransverseAlgSignedRows.lean) uses
+[the signed leading coefficients](QS/Data/TransverseAlgSignedHeads.lean)
+for each choice of square root of $-1$. At the fast point,
+[`Rows.moments`](QS/Proofs/TransverseAlgTableRows.lean) extracts
+[twenty Laurent coefficients](QS/Data/TransverseAlgTaylorRows.lean).
 [`Fast.pair` and `Fast.exclude`](QS/Proofs/TransverseAlgBranch.lean)
-combine the [higher equations](../swarm/X226/generate_high.py) and
-[elimination](../swarm/X226/late.py) to exclude a graded branch with
-the required angular coordinate.
+combine the [higher equations](gen/transverse/curve/fast_higher.py) and
+[elimination](QS/Data/TransverseAlgEliminate.lean) to exclude a graded
+branch with the required angular coordinate.
 
-**Polar equations and local tests.** [The polar equations](QS/Proofs/TransverseInvPath.lean#L56)
-and [six local tests](QS/Proofs/TransverseInvTests.lean) are proved. The
-five additional endpoint arguments treat [zero curvature](QS/Proofs/TransverseEndSlowFinal.lean),
-[bounded decay](QS/Proofs/TransverseEndBounded.lean), the [fast](QS/Proofs/TransverseEndFastLocal.lean)
-and [linear](QS/Proofs/TransverseEndLinear.lean) cases, and the
-[lift](QS/Proofs/TransverseEndLift.lean). See the
-[generator map](../swarm/X227/result.md#pointers-for-a-later-data-move).
+**Polar equations and local tests.** [`Path.polar_rows`](QS/Proofs/TransverseInvPath.lean)
+uses [the highest derivatives](QS/Data/TransverseInvPolar.lean).
+The [six local tests](QS/Proofs/TransverseInvTests.lean) start with
+the [unit case](QS/Data/TransverseInvResonance.lean).
+For the other five, [the ordinary](QS/Proofs/TransverseEndLayers.lean)
+and [signed](QS/Proofs/TransverseEndSignedLayers.lean) decompositions
+apply the [weight calculations](gen/transverse/ends/rows.py).
+
+| Local lemma | Argument | Checked calculation |
+| --- | --- | --- |
+| `Path.zero_bounds` | [Zero curvature](QS/Proofs/TransverseEndSlowFinal.lean) | [Slow substitution](QS/Data/TransverseEndSlowRules.lean) |
+| `Path.bounded_decay` | [Bounded decay](QS/Proofs/TransverseEndBounded.lean) | [Fourth-degree slices](QS/Data/TransverseEndSliceFour.lean) |
+| `Path.fast_test` | [Fast pole](QS/Proofs/TransverseEndFastLocal.lean) | [Speed defects](QS/Data/TransverseEndForceElimination.lean) |
+| `Path.linear_test` | [Linear end](QS/Proofs/TransverseEndLinear.lean) | [Mixed profile](QS/Data/TransverseEndMixRemove.lean) |
+| `Path.lift_test` | [Lift](QS/Proofs/TransverseEndLift.lean) | [Second-order terms](QS/Data/TransverseEndSecond.lean) |
 
 The audit at `11c9f0d` leaves five obligations for
 [`Path.norm_algebraic`](QS/Proofs/TransverseInvPath.lean) and its use in 13.

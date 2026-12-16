@@ -1,7 +1,7 @@
 module
 
 public import QS.Proofs.TransverseInvSigned
-public import QS.Proofs.TransverseInvPoleC
+public import QS.Proofs.TransverseInvParams
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
