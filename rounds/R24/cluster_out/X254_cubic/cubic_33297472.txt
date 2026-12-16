@@ -1,0 +1,19 @@
+cluster_out.py copy of job 33297472 (request X254/cubic), 12-16 14:23 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33297472|X254-cubic|mit_preemptable|FAILED|1:0|00:01:18|02:00:00|2026-12-16T14:19:03|2026-12-16T14:20:21|0|node2105|2|128G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X254/cubic/slurm-%j.out
+33297472.batch|batch||FAILED|1:0|00:01:18||2026-12-16T14:19:03|2026-12-16T14:20:21||node2105|2||8342900K||
+33297472.extern|extern||COMPLETED|0:0|00:01:18||2026-12-16T14:19:03|2026-12-16T14:20:21||node2105|2||||
+
+== Slurm log slurm-33297472.out (863 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X254/cubic/slurm-33297472.out
+host node2105 job 33297472 restart 0 start 2026-12-16T14:19:06-05:00 checkout 6e261315e: swarm/ORCH/cluster/pressure_merged.sh X254 6e5a610b5ca15ea59bfc8c03b960ebcf41945503 targets cubic
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X254/cubic 6e5a610b5ca15ea59bfc8c03b960ebcf41945503, attempt run-33297472-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 2 threads, address limit (KiB) unlimited
+Building QS.Proofs.QuarticRigidityZero
+error: failed to write '~/orcd/scratch/orch/out/X254/cubic/run-33297472-0/project/lean-pressure/.lake/config/1/lakefile.olean': failed to create file
+Command exited with non-zero status 1
+wall 18.28 s, user 0.93 s, system 1.09 s, largest process RSS 850120 KiB
+rc=1 end 2026-12-16T14:20:21-05:00

@@ -1,0 +1,38 @@
+cluster_out.py copy of job 33299286 (request X254/four), 12-16 14:30 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33299286|X254-four|mit_preemptable|FAILED|1:0|00:00:39|04:00:00|2026-12-16T14:27:37|2026-12-16T14:28:16|0|node2640|2|320G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X254/four/slurm-%j.out
+33299286.batch|batch||FAILED|1:0|00:00:39||2026-12-16T14:27:37|2026-12-16T14:28:16||node2640|2||3962800K||
+33299286.extern|extern||COMPLETED|0:0|00:00:39||2026-12-16T14:27:37|2026-12-16T14:28:16||node2640|2||||
+
+== Slurm log slurm-33299286.out (1884 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X254/four/slurm-33299286.out
+host node2640 job 33299286 restart 0 start 2026-12-16T14:27:39-05:00 checkout 7da808609: swarm/ORCH/cluster/pressure_merged.sh X254 6e5a610b5ca15ea59bfc8c03b960ebcf41945503 targets four pool
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node2640: 2 CPUs are second threads of a core already in the allocation: workers beyond 2 share cores (sbatch --hint=nomultithread asks for whole cores)
+X254/four 6e5a610b5ca15ea59bfc8c03b960ebcf41945503, attempt run-33299286-0
+Private project in pool/out/X254/four/run-33299286-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 2 threads, address limit (KiB) unlimited
+BEGIN zero
+zero QS/Data/QuarticRigidityZeroQ4.lean 2bc407dae1c931e15b2b07167e2752e7412e1d8fcdaa46750360e5a467e74491 scratch/X254_zero.lean 100810 b8e3b1c87b3ab55be5fd00f65e6962835f1c1a234e0b15b5d22f0638f8c4e64e
+✖ [5708/5731] Building QS.Lib.QuarticRigidityTables (27ms)
+error: unknown system error -122 (error code: 122)
+✖ [5710/5731] Building QS.Proofs.QuarticRigidityLower (28ms)
+error: unknown system error -122 (error code: 122)
+✖ [5712/5731] Building QS.Proofs.QuarticRigidityConstancy (34ms)
+error: unknown system error -122 (error code: 122)
+✖ [5721/5731] Building QS.Lib.QuarticRigidityTerminal (30ms)
+error: unknown system error -122 (error code: 122)
+✖ [5725/5731] Building QS.Lib.QuarticRigidityParts (27ms)
+error: unknown system error -122 (error code: 122)
+Some required targets logged failures:
+- QS.Lib.QuarticRigidityTables
+- QS.Proofs.QuarticRigidityLower
+- QS.Proofs.QuarticRigidityConstancy
+- QS.Lib.QuarticRigidityTerminal
+- QS.Lib.QuarticRigidityParts
+error: build failed
+Command exited with non-zero status 1
+wall 17.45 s, user 2.16 s, system 1.81 s, largest process RSS 933648 KiB
+rc=1 end 2026-12-16T14:28:15-05:00

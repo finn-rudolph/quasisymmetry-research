@@ -237,6 +237,20 @@ Details and limits: `rules/CLUSTER.md`.
 6. Cancel or requeue: `swarm/ORCH/cancel.sh [--requeue | --nice <n>] <job IDs>`, then a row in `JOBS.md`. Delete on
    the cluster only with `swarm/ORCH/cluster_rm.sh`.
 
+### Archived certificates
+
+Use `~/orcd/pool/orch/certs/<lane>/<filename>` for M55, M83, M85,
+M120, M123 and X47. Keep the original filename when following old
+scratch links. For example, `../out/M120/ILINE6/D20/cert_D20_s_20.cert`
+is now `~/orcd/pool/orch/certs/M120/cert_D20_s_20.cert`.
+
+The [file hashes](../../rounds/R24/certificates.sha256) are relative to
+the archive root. Run `sha256sum -c SHA256SUMS` there on a compute node.
+The [M55 and M123 log](../../rounds/R24/cluster_out/ORCH_certs/certs_33302478.txt)
+also records M55's historical hashes of the mathematical content.
+See the [M120 log](../../rounds/R24/cluster_out/ORCH_M120archive/M120archive_33300879.txt)
+for the degree 18–21 certificates.
+
 ## Lean
 
 - Installed 8 Dec (the user's go): elan 4.5.0 in `~/.elan`, without changes to shell startup files, so commands need

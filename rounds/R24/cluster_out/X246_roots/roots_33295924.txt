@@ -1,0 +1,76 @@
+cluster_out.py copy of job 33295924 (request X246/roots), 12-16 14:23 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33295924|X246-roots|mit_preemptable|FAILED|1:0|00:14:53|01:30:00|2026-12-16T14:06:37|2026-12-16T14:21:30|0|node1403|2|80G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X246/roots/slurm-%j.out
+33295924.batch|batch||FAILED|1:0|00:14:53||2026-12-16T14:06:37|2026-12-16T14:21:30||node1403|2||33705748K||
+33295924.extern|extern||COMPLETED|0:0|00:14:53||2026-12-16T14:06:37|2026-12-16T14:21:30||node1403|2||||
+
+== Slurm log slurm-33295924.out (5944 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X246/roots/slurm-33295924.out
+host node1403 job 33295924 restart 0 start 2026-12-16T14:06:40-05:00 checkout 84c0b1c75: swarm/ORCH/cluster/pressure_merged.sh X246 b83f103926f85a10c10283251111225c26ecf6eb targets
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X246/roots b83f103926f85a10c10283251111225c26ecf6eb, attempt run-33295924-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33291942, 2 threads, address limit (KiB) unlimited
+Building QS.Proofs.ClockCurveExclusionElimination
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/MomentFieldDependenceChart.lean:428:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.neg64_ne_ord`:
+  hκ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hκ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/MomentFieldDependenceChart.lean:433:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.coef_neg64`:
+  hL
+  hκ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hL hκ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [7159/7175] Replayed QS.Proofs.MomentFieldDependenceEquations
+warning: QS/Proofs/MomentFieldDependenceEquations.lean:93:44: Variable name `hDI` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hDI
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7195/7235] Replayed QS.Proofs.MomentFieldDependence
+warning: QS/Proofs/MomentFieldDependence.lean:44:5: Variable name `hE` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hE
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [7282/7321] Built QS.Lib.ClockCurveExclusionWaveReal (9.5s)
+✔ [7286/7327] Built QS.Lib.ClockCurveExclusionGuards (9.8s)
+✔ [7292/7327] Built QS.Data.ClockRationalProjectionComplex (5.0s)
+✔ [7293/7331] Built QS.Lib.ClockCurveExclusionCircle (11s)
+✔ [7298/7337] Built QS.Lib.ClockRationalProjectionFlow (9.7s)
+✔ [7303/7341] Built QS.Lib.ClockRationalProjectionShape (11s)
+✔ [7307/7341] Built QS.Data.ClockRationalProjectionReal (17s)
+✔ [7309/7341] Built QS.Lib.ClockRationalProjectionRates (10s)
+✔ [7313/7341] Built QS.Lib.ClockRationalProjectionBridge (10s)
+✔ [7316/7341] Built QS.Data.ClockRationalProjectionWindowChecks (478s)
+✔ [7317/7341] Built QS.Lib.ClockRationalProjectionJets (12s)
+✔ [7320/7341] Built QS.Lib.ClockRationalProjectionProfiles (8.8s)
+✔ [7322/7341] Built QS.Lib.ClockRationalProjectionChange (7.8s)
+✔ [7324/7341] Built QS.Lib.ClockRationalProjectionCombination (7.7s)
+✔ [7326/7341] Built QS.Lib.ClockRationalProjectionQuad (7.8s)
+✔ [7327/7341] Built QS.Lib.ClockRationalProjectionComplex (9.3s)
+✖ [7330/7341] Building QS.Data.ClockRationalProjectionRealCheck (128s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X246/roots/run-33295924-0/project/lean-pressure/QS/Data/ClockRationalProjectionRealCheck.lean -o ~/orcd/scratch/orch/out/X246/roots/run-33295924-0/project/lean-pressure/.lake/build/lib/lean/QS/Data/ClockRationalProjectionRealCheck.olean -i ~/orcd/scratch/orch/out/X246/roots/run-33295924-0/project/lean-pressure/.lake/build/lib/lean/QS/Data/ClockRationalProjectionRealCheck.ilean -c ~/orcd/scratch/orch/out/X246/roots/run-33295924-0/project/lean-pressure/.lake/build/ir/QS/Data/ClockRationalProjectionRealCheck.c --setup ~/orcd/scratch/orch/out/X246/roots/run-33295924-0/project/lean-pressure/.lake/build/ir/QS/Data/ClockRationalProjectionRealCheck.setup.json --json
+info: stderr:
+failed to write '~/orcd/scratch/orch/out/X246/roots/run-33295924-0/project/lean-pressure/.lake/build/lib/lean/QS/Data/ClockRationalProjectionRealCheck.olean': failed to create file
+error: Lean exited with code 1
+✖ [7331/7341] Building QS.Lib.ClockRationalProjectionQuadModel (94ms)
+error: unknown system error -122 (error code: 122)
+✖ [7332/7341] Building QS.Data.ClockRationalProjectionComplexCheck (85ms)
+error: unknown system error -122 (error code: 122)
+Some required targets logged failures:
+- QS.Data.ClockRationalProjectionRealCheck
+- QS.Lib.ClockRationalProjectionQuadModel
+- QS.Data.ClockRationalProjectionComplexCheck
+error: build failed
+Command exited with non-zero status 1
+wall 808.19 s, user 643.68 s, system 30.95 s, largest process RSS 27117308 KiB
+rc=1 end 2026-12-16T14:21:29-05:00

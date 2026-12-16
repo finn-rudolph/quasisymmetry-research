@@ -25,7 +25,11 @@ steps before making decisions. Carry this restart instruction into every handoff
 
 ## Decisions of the user
 
-- Continue the pressure formalization autonomously. Use Astra xhigh for every
+- Continue launching and monitoring pressure lanes until the formalization
+  is complete. Launch only work needed to finish it. Once the combined
+  audit verifies all 44 proofs and 44 witnesses with no holes, stop launching
+  lanes and submit the full final comparator on the cluster. Report its result.
+- Use Astra xhigh for every
   role. Up to six concurrent agents including referees. Reserve cores 16–19 for
   ORCH and check lane slots on 0–15. Automatically referee research and tooling.
   ORCH writes Lean briefs. Follow the [pressure checks](../../lean-pressure/README.md#proof-checks)
@@ -71,37 +75,47 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 ### Integration and handoffs
 
-- Last merged audit at `95ead6d` closed 29 proofs and 33 witnesses. The 11
-  remaining witnesses are 20–30. For controls see X178–X181 reviews.
-- X221 uses X220’s eight lift modules from `7f75351` at `fc88b08`.
-  X229 uses X220’s 27 lift modules from `773271e` at `52f3205` and X221’s
-  14 linear modules from `70e643a` at `bb97375`. X220 has X257’s C42 data
-  and proof through `045294c` at `46a258a` and `ebe3bf5`. Merge each file
-  and draft row once.
+- Last merged audit at `72bd4c6` closed 29 proofs and 33 witnesses.
+  The public proof has 63 named open dependencies. Witnesses 20–30 remain. For controls see X178–X181 reviews.
+- 21 shares C42 with X257. Keep the X257 data and proof through
+  `045294c` once. The combined X229 tree already resolves the X220/X221 overlaps.
 - See [X224’s handoff](../X224/result.md#what-remains-on-20) for X223’s remaining steps.
 - For 13 track X226’s remaining norm estimates. Use X227’s data move notes.
   For 25 use X211’s division of work and X241’s `certificates.md` with its
   referee’s qualification for A and shortcut for C. X257 owns the shared rows.
   For 28 use X214’s `slow.md` and first review.
-- X238/link uses X238/jets attempt 1. The older X238 worktree lacks
-  X251's proved `cut_span`. Check the full closure of 27 on the combined revision.
-- Combine X257/c42, q4 and five caches for the applications at `9e8082f`.
-  X219 has X218 and X257 at `7c82298`.
-  X245 at `01b51e1` uses X257’s inputs from `027ae49` except the weights.
-  The first five run uses the old 8 files. X257 merged them into two files
-  at `c684289`, pending 33298498. New draft rows at `f5d2d3a`.
-  Share its replacement with X245 when verified. Retain X257/c42 until
-  the X245 four and five checks and corrected Q5 at `28346e7` finish. X246/windows
-  at `48790e5` is the cache for the new Data module path.
-  Keep X219stage and X219signed. Lake confirmed the signed check at `6a56203`.
-- X238, X258 and X259 await integration. X238 and X228 have duplicate job rows.
-  Verify the requests before keeping the main register.
+- X265 and X267 await the next batch. X269 includes X260 at `3863ca2`.
+  X267’s report gives additional suggestions for the moving conic in 13.
+- X238, X258, X259, X219, X221 and X228 are combined in X228. X238/joint
+  passed with the section and cut together. The local audit at `e041098`
+  reached its memory allocation in PlaceTiltLiftBothLast. Six heartbeat
+  comment fixes are in `ecb1c70` with no proof changes. Await X228/tilt2
+  (33312989). Bring back rebuilt dependencies for PlaceZeroSigned,
+  ParticularPlaceZero and PlaceTiltLift, then combine with the latest
+  audited work. X220 now includes X228 at `9db3ddc`. Refresh X220’s spin checks
+  using X228/tilt2 after it passes, since ParticularPlaceZero is upstream.
+  X228 has X238’s joint cache. X229 includes X220 at `5c68d40`, using
+  X220’s more general fitAt with its original fit specialization. Recheck
+  the four applications after X220/joint. X220/joint 33315336 and
+  X229/joint 33315515 are queued with dependencies. If a parent fails,
+  rebind the downstream checks to a successful attempt.
+- X257 consolidated the fifth degree rows at `c684289`. Await 33314448.
+  The five weight checks at `e8579f3` passed in 33313184. X245 has X257’s
+  earlier rows and proofs at `35d6fde`. X266 took only the shared
+  quartic portion at `c7ff9ab`. Use the later documented X257 version
+  for WeightFour and Five. Retain X245/five job 33302522 through the
+  X266/jets (33313899) and X257/c42 through the X245 and X257 calculations.
+  X245/Q5 at `94d8a1a` awaits 33313838. For bounded integer tests use X266’s `3d433a6` and NOTES.
+- X262 finished at `3af5bb3` after 33300010 passed. The 25 draft rows
+  replace 33. At integration add the index entry from [the report](../X262/result.md#grouping-and-reuse).
+  Recheck with the downstream calculations on the cluster. X261/targets at `47b25b0` is staged with 93 verified
+  Data rows on the branch. Submit only if X261/direct passes.
 - For X240 collect Slurm **batch step** CPU records for all trials.
   Relay endpoint results to [X254](../X254/BRIEF.md). Do not regenerate X209
   endpoints in place until the generator preserves both proofs.
+  X254’s half-speed direct trial exceeded 320 GiB. Keep the checked fallback.
   Defer X250's projection shortcut unless blocked. See the [pressure inventory](../../rounds/R24/LANES.md#lean-proof-organization)
-  for X254, X257, X262 and the subsequent work on 13 and 14. Check affine
-  and rational generators on X228 and X246. Defer X236 until full profiling.
+  for X254, X257, X262 and the subsequent work on 13 and 14. Defer X236 until full profiling.
 
 ### Recovery
 
@@ -116,6 +130,10 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X257c42, X257q4 and X257weights for the input checks and X224end for 20.
   Check source hashes and let Lake verify freshness. Reclaim redundant
   private builds promptly. The quota report may lag by half an hour.
+  Use small batches. Live counts via `du --inodes` beat the delayed quotas.
+  Pool refused file creation at 120k entries. Only use it for the two
+  submitted jobs X262/inputs and X238/joint. Their `project` links to
+  `pool/out/<id>/<tag>/run-<job>-<attempt>/project`. Logs stay on scratch.
 - For the final sandbox see [the replay driver](cluster/pressure_replay.sh).
   Keep `~/lean/mathlib_base` and `~/lean/final_pressure_436` available.
 - The [vacuum comparator diagnosis](../../rounds/R24/N_comparator.md) is separate.
@@ -124,6 +142,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 ### Before closing R24
 
+- Redirect the old scratch paths in `84837dc3` and `7be14893` to the
+  [pool archive](HOWTO.md#archived-certificates). Filenames and file hashes are unchanged.
 - Use X169 and X170 reviews for graph qualifications. Keep the general pair
   questions open. Use M187's corrected interior proof. Review M187's product
   extension and the M188 and M189 referee extensions before relying on them.

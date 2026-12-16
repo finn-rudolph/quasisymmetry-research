@@ -1,0 +1,41 @@
+cluster_out.py copy of job 33296523 (request X254/half), 12-16 14:56 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33296523|X254-half|mit_preemptable|OUT_OF_MEMORY|0:125|00:43:16|04:00:00|2026-12-16T14:11:23|2026-12-16T14:54:39|0|node1928|2|320G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X254/half/slurm-%j.out
+33296523.batch|batch||OUT_OF_MEMORY|0:125|00:43:16||2026-12-16T14:11:23|2026-12-16T14:54:39||node1928|2||335544776K||
+33296523.extern|extern||COMPLETED|0:0|00:43:16||2026-12-16T14:11:23|2026-12-16T14:54:39||node1928|2||||
+
+== Slurm log slurm-33296523.out (2269 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X254/half/slurm-33296523.out
+host node1928 job 33296523 restart 0 start 2026-12-16T14:11:29-05:00 checkout 1d55c774b: swarm/ORCH/cluster/pressure_merged.sh X254 96d32c27b3d1776a56482e301a9eebba63a450c3 targets half
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X254/half 96d32c27b3d1776a56482e301a9eebba63a450c3, attempt run-33296523-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 2 threads, address limit (KiB) unlimited
+BEGIN half
+half QS/Data/QuarticRigidityHalfJetC52.lean 5b46e496eefc00974f5a6390953840cf54514b87559405a04583ebd848d00e96 scratch/X254_half.lean 365349 90889fe2fcf4883f98d5534aeb48be98325273310a0dfca25fb49263a91fea8a
+✔ [5727/5773] Built QS.Proofs.QuarticRigidityPhases (10s)
+✔ [5731/5773] Built QS.Lib.QuarticRigidityProject (6.7s)
+✔ [5740/5781] Built QS.Proofs.QuarticRigidityCoefficients (7.4s)
+✔ [5741/5781] Built QS.Lib.QuarticRigidityCheck (8.4s)
+✔ [5750/5781] Built QS.Proofs.QuarticRigidityConstancy (9.8s)
+✔ [5751/5781] Built QS.Lib.QuarticRigidityParts (9.1s)
+✔ [5755/5781] Built QS.Lib.QuarticRigidityTerminal (7.0s)
+✔ [5758/5781] Built QS.Proofs.QuarticRigidityLower (8.7s)
+✔ [5760/5781] Built QS.Lib.QuarticRigidityTables (9.1s)
+✔ [5762/5781] Built QS.Lib.QuarticRigidityPlain (8.5s)
+✔ [5764/5781] Built QS.Proofs.QuarticRigidityTransport (8.5s)
+✔ [5766/5781] Built QS.Lib.QuarticRigiditySplit (7.7s)
+✔ [5768/5781] Built QS.Proofs.QuarticRigidityTop (7.3s)
+✔ [5770/5781] Built QS.Lib.QuarticRigidityJacobian (7.0s)
+✔ [5772/5781] Built QS.Proofs.QuarticRigidityTests (8.4s)
+✔ [5774/5781] Built QS.Proofs.QuarticRigidityRaw (7.8s)
+✔ [5776/5781] Built QS.Proofs.QuarticRigidityChart (8.1s)
+✔ [5778/5781] Built QS.Proofs.QuarticRigidityInputs (7.8s)
+✔ [5780/5781] Built QS.Proofs.QuarticRigidityFifth (28s)
+Build completed successfully (5781 jobs).
+wall 178.84 s, user 37.99 s, system 15.04 s, largest process RSS 1408876 KiB
+Command exited with non-zero status 137
+wall 2336.68 s, user 2132.46 s, system 107.12 s, largest process RSS 335922080 KiB
+rc=1 end 2026-12-16T14:54:39-05:00
+[2026-12-16T14:54:39.505] error: Detected 1 oom_kill event in StepId=33296523.batch. Some of the step tasks have been OOM Killed.

@@ -2,6 +2,8 @@ module
 
 public import QS.Proofs.AlgFastBranchVertical
 public import QS.Proofs.AlgFastConicFinish
+import QS.Proofs.AlgStation
+import Mathlib.Tactic.NormNum
 
 /-! Outstanding projective tests for X153 P, with precisely the
 two stationary leading terms changed as in X158 §2. All the
@@ -73,12 +75,22 @@ theorem Vertical.beta (g : Vertical (polar h) v (polar h).β)
 /-- Weight-seven evaluations and the corresponding principal
 derivative, with λ=2/3. -/
 theorem Station.first (f : FiniteFace (polar h) v) (g : Station (polar h) v 0 (2/3) (-145/117)) :
-    Leading (polar h) v (residual d s) (2/3) (-4096*(1+ -145/117)/243) := sorry
+    Leading (polar h) v (residual d s) (2/3) (-4096*(1+ -145/117)/243) := by
+  have he := Station.comparison 0 (2/3) (-145/117) (-4096*(1+ -145/117)/243) f
+    (by push_cast; exact g) (fun z _ => by constructor <;> norm_num) Station.checks.2.2.2.1
+  push_cast at he
+  exact he
 
 /-- Weight-seven evaluations and the corresponding principal
 derivative, with λ=1. -/
 theorem Station.second (f : FiniteFace (polar h) v) (g : Station (polar h) v 1 1 0) :
-    Leading (polar h) v (residual d s) 1 (-36*0^2-420*0-384) := sorry
+    Leading (polar h) v (residual d s) 1 (-36*0^2-420*0-384) := by
+  have he := Station.comparison 1 1 0 (-384) f (by push_cast; exact g) (fun z hz => by
+    rw [Rat.cast_zero] at hz
+    have hzero := sq_eq_zero_iff.mp hz
+    constructor <;> norm_num [hzero]) Station.checks.2.2.2.2
+  norm_num at he ⊢
+  exact he
 
 end
 

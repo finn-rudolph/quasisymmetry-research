@@ -85,7 +85,7 @@ case ${3:-audit} in
              X257:41c4515) job=X257/weights ;;
              X221:70e643a) job=X221/tilt ;;
              X246:48790e5) job=X246/windows ;;
-             X245:e992fa0)
+             X245:e992fa0|X245:94d8a1a)
                case ${4:-} in four|five|q5) export harmonic_check=$4 ;; *) exit 2 ;; esac
                job=X245/$harmonic_check
                cache_job=33285112
@@ -113,6 +113,50 @@ case ${3:-audit} in
                cache_root=$repo/../out/X257/c42
                cache=$cache_root/run-$cache_job-0/project/lean-pressure
                grep -Fq "Target checks X257 045294c" "$cache_root/slurm-$cache_job.out" ;;
+             X238:0604631) job=X238/joint
+               cache_job=33289911
+               cache_root=$repo/../out/X238/link
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "Target checks X238 eb1cfa2" "$cache_root/slurm-$cache_job.out" ;;
+             X262:7d02856) job=X262/inputs ;;
+             X229:237de8c) job=X229/pull ;;
+             X261:2e3e3c4) job=X261/direct ;;
+             X229:b8fffbf) job=X229/half ;;
+             X229:ea5c99e) job=X229/line ;;
+             X261:47b25b0) job=X261/targets
+               cache_job=33301253
+               cache_root=$repo/../out/X261/direct
+               grep -Fq "Target checks X261 2e3e3c4" "$cache_root/slurm-$cache_job.out"
+               attempt=$(sed -n "s/^X261\/direct 2e3e3c4[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
+             X264:8061b6d) job=X264/rows ;;
+             X228:e041098) job=X228/tilt ;;
+             X228:ecb1c70) job=X228/tilt2 ;;
+             X257:e8579f3) job=X257/guards
+               cache_job=33302522
+               cache_root=$repo/../out/X245/five
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "Target checks X245 94d8a1a" "$cache_root/slurm-$cache_job.out" ;;
+             X266:d306801) job=X266/jets
+               cache_job=33302522
+               cache_root=$repo/../out/X245/five
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "Target checks X245 94d8a1a" "$cache_root/slurm-$cache_job.out" ;;
+             X220:9db3ddc) job=X220/joint
+               cache_job=33312989
+               cache_root=$repo/../out/X228/tilt2
+               grep -Fq "Target checks X228 ecb1c70" "$cache_root/slurm-$cache_job.out"
+               attempt=$(sed -n "s/^X228\/tilt2 ecb1c70[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
+             X229:5c68d40) job=X229/joint
+               cache_job=33315336
+               cache_root=$repo/../out/X220/joint
+               grep -Fq "Target checks X220 9db3ddc" "$cache_root/slurm-$cache_job.out"
+               attempt=$(sed -n "s/^X220\/joint 9db3ddc[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
@@ -147,7 +191,19 @@ mkdir "$out"
 echo "$job $2, attempt $(basename "$out")"
 cd "$out"
 test "$(git get-tar-commit-id <"$input.tar")" = "$2"
-mkdir project
+# An optional second filesystem has its own file quota. Leave logs and
+# the per-attempt path where the existing collection scripts expect them.
+if [[ ${5:-} == pool ]]; then
+  parent=$HOME/orcd/pool/orch/out/$job
+  mkdir -p "$parent"
+  work=$parent/$(basename "$out")
+  mkdir "$work"
+  mkdir "$work/project"
+  ln -s "$work/project" project
+  echo "Private project in pool/out/$job/$(basename "$out")"
+else
+  mkdir project
+fi
 tar -xf "$input.tar" -C project
 cd project/lean-pressure
 for f in lean-toolchain lakefile.toml lake-manifest.json; do cmp "$cache/$f" "$f"; done
