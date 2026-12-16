@@ -1,4 +1,4 @@
-STATUS 14:35 | now: CLUSTER REQUEST four, five and q5 all at 94d8a1a | since last: pin and draft rows reported at 4fd3ffc | next: cache-backed roots
+STATUS 14:37 | now: PAUSED, CLUSTER REQUEST four, five and q5 at 94d8a1a | since last: draft hashes, data use and unchanged checks verified | next: cache-backed roots
 
 Need ClockDiskInputBase, ClockDiskInputBaseFive and dependencies, plus raw C42,Q4,C52,C54 identities once checked. Can use *_of_checks before final checks. Matched additionally needs C53 and Q5 unless a shorter projection works. Investigating.
 
@@ -130,3 +130,9 @@ printf '%s\n' module 'import QS.Data.ClockHarmonicMatchedLast' '#print axioms QS
 
 Please supply logs and successful caches when available. X257/five is
 needed for the last application to the filters, not for these jobs.
+
+14:37. PAUSED. The 14:35 request above is current for all three jobs.
+See [result.md](result.md) for what passed before consolidation, why
+the two generated certificates are retained, and what remains. No large
+Lean build was retried here. No local run remains. Preserve the main
+JOBS register at integration.
