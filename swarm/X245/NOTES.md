@@ -1,3 +1,7 @@
-STATUS 13:20 | now: ORCH please stage X257 inputs at 027ae49 | since last: checked X152 A and X211 review | next: specialize both phases and test shorter projections
+STATUS 13:33 | now: conic substitutions | since last: Lean reflection, odd removal, jets, coefficient extraction pass | next: actual disk comparisons, direct certificates
 
 Need ClockDiskInputBase, ClockDiskInputBaseFive and dependencies, plus raw C42,Q4,C52,C54 identities once checked. Can use *_of_checks before final checks. Matched additionally needs C53 and Q5 unless a shorter projection works. Investigating.
+
+X257 staged. --no-build confirmed C42 cache fresh. ORCH please reserve new draft rows at the end of STATEMENTS.md under ClockHarmonic for the two final elimination certificates. Found a simplification of A §4.2 replacing C53[2,1] with C54[2,0]. Will use the OTab operations on X257's solved4 directly for Q5. No C53 needed. Preliminary exact check gives identical gcds and both final ideals eliminate directly after setting b=A², x=n²/A, u=A I₂/n. This can avoid division by I₂.
+
+Lean modules ClockHarmonic{Reflection,Modes,Projection,Subst,Jets} compile. Link relates values of one rational function at two transcendental inputs. Reflection V↔V* fixes K and flips S. The other symmetry z↔−z kills both phases of (3,1) if the C43 row omitting that degree is a rational expression in K,S at matched speed. Slots [S,k,L] followed by param. read uses exponent 32+d/2. slope is b=1−R. No simultaneous real interval equations assumed. Worktree index is read-only to the wrapper. Using approved git directly and running swarm/sw sync X245 after each commit.
