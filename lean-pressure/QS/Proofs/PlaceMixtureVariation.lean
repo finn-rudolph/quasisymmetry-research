@@ -43,7 +43,7 @@ theorem Frame.action (l : Frame h v z u w f 0 0 r) {a : ℕ → ℂ}
     exact hu
   eul := by
     rintro _ _ ⟨b,c,hx⟩
-    simp only [val,hr]
+    simp only [hr]
     have h0 := hx.euler l
     exact ⟨b,2*c,h0⟩
   last := by

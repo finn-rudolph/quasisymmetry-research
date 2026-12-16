@@ -116,6 +116,49 @@ theorem input (A V Z : ℂ) :
   · refine ⟨5/6*(T^2*(e 2)⁻¹),0,?_⟩
     simpa [incoming,Spin.side,J.atC,J.val_prod,val,vals] using l.spin
 
+theorem projected : ∃ A V Z,
+    Model.Fit h x p Y (chart b) (vals e j T A V Z d s) e
+      (Test h v k⁻¹ u w f (expOut b)) := by
+  obtain ⟨a,ha⟩ := l.upper.exists_coeff h x
+  obtain ⟨c,hc⟩ := l.upper.exists_coeff h (p-x)
+  obtain ⟨z,hz⟩ := l.upper.exists_coeff h (k⁻¹*Y)
+  let A := a/(j*e 2)
+  let V := c/(j*e 2)+A
+  let Z := z/T
+  let q := vals e j T A V Z d s
+  have hn := l.base.nj
+  have ht := l.base.ht
+  have hi : e 3 = (e 2)⁻¹ := eq_inv_of_mul_eq_one_right l.base.rows.inv
+  refine ⟨A,V,Z,l.base.rows.motion,?_,l.upper.short l.z4 l.z4',l.pars A V Z,?_,?_,?_⟩
+  · have hs : Scales h v k⁻¹ u w f ((setup b).L.val q) ((setup b).R.val q)
+        ((setup b).M.val q) ((setup b).N.val q) := by
+      cases b <;> norm_num [setup,frac,val_sc,val,q,vals] <;> exact l.upper
+    have hr : (setup b).R.val q = expOut b := by
+      cases b <;> norm_num [setup,frac,val_sc,val,q,vals,expOut]
+    change Spec.Action h k⁻¹ (setup b) q (Test h v k⁻¹ u w f (expOut b))
+    rw [← hr]
+    apply Spec.action hs
+    have cut : Cut h v k⁻¹ f (expOut b) k⁻¹ :=
+      Cut.eigen l.upper.nf (a := 1) (by
+        rw [map_one,one_mul]
+        have hd := (h.euler l.upper.place l.upper.nz
+          ((ord_pos l.upper.nz).mpr l.upper.sz).ne' l.upper.nz).1
+        rw [E,div_div_eq_mul_div,mul_comm,mul_div_cancel_right₀ _ hd])
+        (by cases b <;> norm_num [expOut])
+    rw [hr]
+    have hu := l.z
+    cases b <;> simp [Test,setup,J.atC,J.const,val] at hu ⊢ <;> exact ⟨hu,cut⟩
+  · simp only [chart,pow_zero,one_mul,J.atC,Spin.jn]
+    norm_num [Test,val_sc,val,vals,A,mul_div_cancel₀ _ hn]
+    exact ⟨by simpa [Rep,vec,sub_sub] using l.tilt,ha⟩
+  · simp only [chart,pow_zero,one_mul,J.atC,Spin.jn]
+    norm_num [Test,frac,val_subF,val_sc,val,vals,V,mul_div_cancel₀ _ hn]
+    exact ⟨by have h₀ := l.speed; unfold Rep at h₀; convert h₀ using 2; simp [vec]; ring,hc⟩
+  · simp only [chart,J.atC]
+    norm_num [Test,frac,val_sqF,val_sc,val,vals,Z,mul_div_cancel₀ _ ht,hi]
+    exact ⟨by simpa [Rep,vec,sub_sub,add_assoc] using l.spin,hz⟩
+
+
 end Stage
 end
 end QS.PressurePlace.LiftJet.Cross
