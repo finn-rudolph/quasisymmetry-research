@@ -1,4 +1,4 @@
-STATUS 14:14 | now: CLUSTER REQUEST revised q5 at 28346e7 | since last: Q5 repair built and Python cross-check passed | next: cache-backed roots
+STATUS 14:16 | now: PAUSED awaiting ORCH caches | since last: corrected Q5 comparison submitted, conditional roots pass | next: cache freshness and final filter axiom checks
 
 Need ClockDiskInputBase, ClockDiskInputBaseFive and dependencies, plus raw C42,Q4,C52,C54 identities once checked. Can use *_of_checks before final checks. Matched additionally needs C53 and Q5 unless a shorter projection works. Investigating.
 
@@ -82,3 +82,12 @@ All eleven final register rows under swarm/X245/REGISTER.md. They update
 the descriptions of the draft rows in STATEMENTS.md on this worktree.
 No change to the checks or data hashes, only the definition and soundness
 of the Q5 source they reference.
+
+14:16. PAUSED. All local runs concluded. ORCH manages the outstanding
+cluster runs 33294626, 33294629, 33298002 and X257/five. See
+[result.md](result.md) for proof details and the exact six-module
+cache check, then final build and axioms. On resume read INBOX first.
+The comparison data and draft register hashes at e992fa0 are unchanged.
+All mathematical proof source at 28346e7. No open Lean proof outside
+the named finite comparisons and the final invocation check. ORCH
+handles X257 file consolidation. No memory engineering for local limits.
