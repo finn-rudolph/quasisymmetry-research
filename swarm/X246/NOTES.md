@@ -1,4 +1,4 @@
-STATUS 13:53 | now: cluster request X246/roots at b83f103 | since last: all data and checks in Data, direct checks passed, applications written | next: verify roots
+STATUS 13:58 | now: tracking X246/roots 33295924 | since last: all local builds and conditional checks passed | next: verify unconditional roots
 
 Assigned complex_elimination and real_elimination in lean-pressure/QS/Proofs/ClockCurveExclusionElimination.lean. See BRIEF. Worktree X246. The branch is X246 per worktree setup. No frozen changes.
 
@@ -29,3 +29,5 @@ Check #print axioms on both QS.ClockCurve.Rational.complex_elimination and QS.Cl
 13:53. All six generated data/check modules under Data. REGISTER.md now has four additional draft rows for ORCH. Regeneration of all six files matches all digests. Both scalar obstruction checks including real w=0 and the main degree-29 certificate passed locally. No math gap. Full application source included, the last local check of the real chart normalization and application is still in the workstation queue. Please retain the build cache in case of any small elaboration fix. I will continue until the roots pass.
 
 In the real chart use w=(n I₂/g+4v+8vm)/(4m). The pivot after eliminating δ=(1−2D)/g is v A+m B=0 with A=4v²−5v+w²−2w+2 and B=4vA−w². At w=0 use the degree-seven certificate with 4v²−5v+2=0 since v(4m+1) is a unit. Otherwise both A,B are units and seven minors yield the unit w⁶(v−1)⁶v⁴B². No split on the X152 pivot 4vm+v−m.
+
+13:58. Local lake build QS.Lib.ClockRationalProjectionReal and QS.Lib.ClockRationalProjectionNonreal at b83f103 sources completed successfully (including both scalar checks). The final assembly in scratch/X246conditional.lean with windowQ, windowC and windowM as explicit premises also passed. All four scalar and projection lemmas Quad.excludes, Nonreal.excludes, real, nonreal have standard axioms only, as do both conditional roots. The original unconditional roots now await job 33295924. No further source changes planned.
