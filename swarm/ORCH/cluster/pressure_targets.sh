@@ -160,6 +160,21 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ClockRationalProjectionWindowChecks)
     roots=(QS.ClockCurve.Rational.Projection.{windowQ,windowC,windowM}) ;;
+  X245:e992fa0)
+    export LEAN_NUM_THREADS=1
+    case ${harmonic_check:-} in
+      four)
+        targets=(QS.Data.ClockHarmonic{Half,Matched}Four)
+        roots=(QS.ClockCurve.Curve.Harmonic.{Half,Matched}.{checkC42,checkC43,checkQ4}) ;;
+      five)
+        targets=(QS.Data.ClockHarmonic{Half,Matched}Five)
+        roots=(QS.ClockCurve.Curve.Harmonic.Half.checkC52
+               QS.ClockCurve.Curve.Harmonic.Matched.{checkC52,checkC54}) ;;
+      q5)
+        targets=(QS.Data.ClockHarmonicMatchedLast)
+        roots=(QS.ClockCurve.Curve.Harmonic.Matched.checkQ5) ;;
+      *) exit 2 ;;
+    esac ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)

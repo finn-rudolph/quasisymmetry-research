@@ -486,3 +486,6 @@ report).
 | 12-16 13:45 | X229/cross | NOTE | 33289951 | Removed the redundant .lake/build of run-33289951-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
 | 12-16 13:45 | X257/weights | NOTE | 33290788 | Removed the redundant .lake/build of run-33290788-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
 | 12-16 13:45 | X257/q4 | NOTE | 33287153 | Removed the redundant .lake/build of run-33287153-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 13:46 | X245/four | REQ | - | Harmonic projection at e992fa0 on the shared C42 cache. Direct checks, one Lean thread. See swarm/X245/NOTES.md. |
+| 12-16 13:46 | X245/five | REQ | - | Harmonic projection at e992fa0 on the shared C42 cache. Direct checks, one Lean thread. See swarm/X245/NOTES.md. |
+| 12-16 13:46 | X245/q5 | REQ | - | Harmonic projection at e992fa0 on the shared C42 cache. Direct checks, one Lean thread. See swarm/X245/NOTES.md. |
