@@ -1,4 +1,4 @@
-Last updated 2026-12-16 14:39 by the orchestrator
+Last updated 2026-12-16 14:47 by the orchestrator
 
 # Round 24: lanes
 
@@ -77,8 +77,6 @@ The workstation was suspended 13:46–14:17 EST on 15 Dec. X214, X241, X244, X25
 From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The four unstarted proof briefs moved from M258–M261 to X187–X190.
 
 X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md), Astra xhigh, deferred until full-proof profiling.
-
-X260 reserved for [the support estimates in 28](../../swarm/X260/BRIEF.md), Astra xhigh, after X255 integrates.
 
 X263 reserved for [the mixed calculations in 14](../../swarm/X263/BRIEF.md) after 13, Astra xhigh.
 
@@ -252,3 +250,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X254 | moving the large checks for 23 to Data | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 13:41, 5 h | PAUSED. 255 min left. [41 data files](../../swarm/X254/result.md). Await X240 endpoints and jobs 33296520, 33296523, 33300489, 33300497. |
 | X262 | grouping pressure inputs by mathematical identity | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 14:14, 5 h | PAUSED. 278 min left. [All 32 tables compared](../../swarm/X262/NOTES.md). Await 33300010 and retire replaced files on success. |
 | X261 | grouping the transverse calculations for 13 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-16 14:26, 5 h | RUNNING. [Brief](../../swarm/X261/BRIEF.md). Inspect the previously merged X204, X226 and X227 families. Group by mathematical identity and remove arbitrary partitions. Integrate after 23. |
+| X260 | support bounds in the slow branch of 28 | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-16 14:47, 5 h | RUNNING. [Brief](../../swarm/X260/BRIEF.md). Use X255’s common expansion for the two prescribed places. |
