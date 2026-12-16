@@ -334,6 +334,25 @@ When a lane runs in a worktree, put its absolute checkout root on one line in
 `swarm/.state/<ID>.worktree` in the main checkout. Status and the watcher
 then read the lane's own notes.
 
+In every proof brief specify that any module prefix in Proofs or Lib
+applies to the argument and its short applications. Put bulky generated
+tables and checks in `lean-pressure/QS/Data/`, with their generators under
+`gen/`. Before combining a lane, inspect its added files against the
+current branch, including files from earlier worktrees. Check the
+generator outputs as a family, since even small files can together
+contain a large table. For example, from the main checkout with the
+lane branch in `$id`, run
+
+```sh
+git diff --numstat "HEAD...$id" -- lean-pressure/QS/{Proofs,Lib,Data} | sort -nr | head -30
+git diff "HEAD...$id" -- lean-pressure/gen
+```
+
+Check the actual contents of suspected files. A short proof that refers
+to a generated input can stay in Proofs. Return misplaced large outputs
+to the writer for separation before the combined build. Confirm the
+register, commands and index point to the files being merged.
+
 For a fresh lane put the brief in `swarm/<ID>/BRIEF.md`, add and commit the
 RUNNING row using `worktree, Astra xhigh, 0-3, 3 GB` (or the assigned cores,
 memory and model) and `YYYY-MM-DD HH:MM, 4 h`. Run

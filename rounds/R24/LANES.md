@@ -1,4 +1,4 @@
-Last updated 2026-12-16 13:41 by the orchestrator
+Last updated 2026-12-16 13:44 by the orchestrator
 
 # Round 24: lanes
 
@@ -23,8 +23,8 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
   [Calculation index](../../lean-pressure/CALCULATIONS.md). Keep named applications in Proofs.
   Finish X225. Defer X250’s shortcut for 23 unless a real obstacle appears.
   1. X254 handles 23. Keep the two endpoint decisions open until X240’s tests finish.
-  2. Move 13's large checks together after X227 and dependent work settles.
-     Coordinate X204, X226 and X227, including the scripts that read Lean files.
+  2. X261 moves 13's checks together, including the 142 X227 outputs and
+     the X204 and X226 scripts that read Lean files.
   3. Move 14's large checks after 13. Keep the index and generator links current.
 
 - **Mixed pole certificates for 25.** After X258’s shared equations, prove
@@ -66,7 +66,9 @@ X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md
 
 X260 reserved for [the support estimates in 28](../../swarm/X260/BRIEF.md), Astra xhigh, after X255 integrates.
 
-Next free IDs: M262 (Claude, on hold), X261 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X261 reserved for [moving the generated calculations for 13](../../swarm/X261/BRIEF.md) after 23, Astra xhigh.
+
+Next free IDs: M262 (Claude, on hold), X262 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -218,7 +220,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X240 | matched timings for the generated pressure checks | worktree, Astra xhigh, 12-13, 4 GB | 2026-12-15 14:37, 5 h | PAUSED. 241 min left. [98 pairs](../../swarm/X240/result.md) at ef98fab. Await longU and longV. Preserve report as result_2.md. |
 | X234 | pressure disk examples for 18 and 19 | worktree, Astra xhigh, 12-13, 5 GB | 2026-12-15 14:51, 5 h | ENDED. [Both disk witnesses proved](../../swarm/X234/result.md). Astra 6,145,177 tokens. |
 | X253 | the meridian via the joint atlas in 42 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-15 14:56, 5 h | ENDED. [Meridian transport via 01 proved](../../swarm/X253/result.md) in 42. Astra 10,285,588 tokens. |
-| X238 | the remaining ideal memberships in 27 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-15 15:15, 5 h | PAUSED. 260 min left. [Three jet checks passed](JOBS.md). Await 33289911 on eb1cfa2, then resume from 4f8a633. |
+| X238 | the remaining ideal memberships in 27 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-15 15:15, 5 h | PAUSED. 260 min left. [Five targets passed](JOBS.md). Resume to finish report. Check 27 with X251 on integration. |
 | X218 | the unrestricted pressure residual in 21 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 15:23, 5 h | ENDED. [Unrestricted N projection and shared residual proved](../../swarm/X218/result.md). Astra 20,543,947 tokens. |
 | X242 | mixed pole comparisons on the clock curve | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 11:13, 5 h | ENDED. [Mixed comparisons accepted modulo four finite tests](../../swarm/X242/REVIEW.md). Astra 47,091,625 tokens. Referee 10,677,699 tokens. |
 | X220 | bounded tilt and spin corrections for 21 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-16 11:19, 5 h | PAUSED. 231 min left. [Revised spin7b](../../swarm/X220/cluster/README.md) at 2f3a7d5. C42 passed. Await 33289933. |

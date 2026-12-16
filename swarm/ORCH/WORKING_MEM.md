@@ -38,6 +38,8 @@ steps before making decisions. Carry this restart instruction into every handoff
   argument before expanding cases. Separate large certificates from the lemmas
   that apply them. Keep bulky generated checks in `QS/Data/` with generators,
   hashes and links from [the calculation index](../../lean-pressure/CALCULATIONS.md).
+  Check placement before combining branches, including older worktrees.
+  A `Proofs/` prefix in a brief never applies to bulk generated material.
 - Make proofs easy for a fresh agent to trace. No line-count target.
 - Prefer the simplest check that passes on an academic cluster. Try a direct
   check there before splitting. A few hundred GB is acceptable. Local caps are
@@ -67,8 +69,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   14 linear modules from `70e643a` at `bb97375`. X220 has X257’s C42 data
   and proof through `045294c` at `46a258a` and `ebe3bf5`. Merge each file
   and draft row once.
-- Recheck X255 and X224 after X255 fixes the duplicate `riccati` declaration
-  in the combined import at `dd89df3`. See
+- Check X255 with X224 at `11c9f0d` after the joint import fix. See
   [X224’s handoff](../X224/result.md#what-remains-on-20) for X223’s remaining steps.
 - For 13 track X226’s remaining norm estimates. Use X227’s data move notes.
   For 25 use X211’s division of work and X241’s `certificates.md` with its
@@ -82,11 +83,10 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   Supply the five cache to both worktrees.
   Keep the three X219 proofs staged at `177652e` and their cache (`X219stage`).
 - For X240 collect Slurm **batch step** CPU records for all trials.
-  X254 takes 23 after the relevant comparisons. Follow its
-  [brief](../X254/BRIEF.md). Never regenerate X209 endpoints in place before
-  repairing the generator. It can replace two proofs with admissions.
-  Defer X250's projection shortcut unless blocked. Then migrate 13 together
-  across X204, X226 and X227, followed by 14. Defer X236 until full profiling.
+  Relay the two endpoint results to [X254](../X254/BRIEF.md). Never regenerate
+  X209 endpoints in place before repairing the generator. It can replace two proofs with admissions.
+  Defer X250's projection shortcut unless blocked. Then [X261](../X261/BRIEF.md)
+  moves the large checks for 13, followed by a separate move for 14. Defer X236 until full profiling.
 
 ### Recovery
 
