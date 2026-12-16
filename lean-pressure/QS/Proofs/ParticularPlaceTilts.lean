@@ -3,6 +3,7 @@ module
 public import QS.Proofs.ParticularPlaceOptions
 public import QS.Lib.ParticularPlaceShapeSelect
 public import QS.Lib.ParticularPlaceShapeDouble
+import QS.Proofs.PlaceAffineChecks
 
 /-! Compactness for the two types of poles with bounded spin. -/
 
@@ -57,7 +58,21 @@ theorem double_test {y t M : ℂ} (hf : All (d.coord s 0) fun v =>
       algebraMap ℂ (d.germField s) (d.profiles.n : ℂ) * algebraMap ℂ (d.germField s) t /
         (d.coord s 0) ^ 2 -
       algebraMap ℂ (d.germField s) (d.profiles.n : ℂ) ^ 2 / ((d.coord s 0) ^ 2) ^ 2) :
-    False := sorry
+    False := by
+  -- The integrated equation for x² already captures what we need
+  -- from the norm, and the final exclusion works over ℂ.
+  clear hg hr
+  obtain ⟨v, hv, hk⟩ := a.curve.pole a.curve.diff_k_ne
+  obtain ⟨hprof, _, A, ha, hX, _⟩ := hf v hv hk
+  have hy : y = -1 / 9 ∨ y = 5 / 583 := hprof.2.imp And.left And.left
+  have hA : A ≠ 0 := by rintro rfl; rw [← ha] at hy; norm_num at hy
+  have fit := Affine.double_fit (w := Rows.constants d s) a.motion ht hp hx
+  have rows := fit.rows a.motion hv hk (hX.unit hv hA)
+    (Face.raw_germ a.reg a.mem a.part a.rows.1 a.curve).1 a.c
+    (Rows.m_germ a.reg a.mem a.part a.rows.1 a.curve)
+  have scale : Affine.ScaleFit false (Rows.constants d s) t y d.profiles.n 0 0 0 0 0 :=
+    ⟨a.motion.nn, a.constants_inverse, hprof.1, rfl, rfl, rfl, rfl⟩
+  exact Affine.Double.exclude (scale.scaled rows 0) a.motion.nn rfl hy
 
 /-- X151 L after fixing the real L1 parameters. Here the numerator
 in the notation of L is y·e·z. -/
@@ -78,7 +93,21 @@ theorem linear_test {y t M b c e : ℂ} (hf : All (d.coord s 0) fun v =>
     (hn : e ^ 2 * c = (d.profiles.n : ℂ) ^ 2)
     (ha : c + (b - 4) * e * y = (d.profiles.n : ℂ) ^ 2)
     (hs : 2 * (d.profiles.n : ℂ) * t = 4 * e * c - b * e ^ 2 * y) :
-    False := sorry
+    False := by
+  -- With L1 supplied, no further reality, sign or slope guard is needed.
+  clear hg hb hbr htr her hcr hc
+  obtain ⟨v, hv, hpole⟩ := a.curve.pole a.curve.diff_k_ne
+  obtain ⟨hprof, _, A, hA, hX, _⟩ := hf v hv hpole
+  have na : A ≠ 0 := by rintro rfl; rw [hy] at hA; norm_num at hA
+  have hu := Affine.linear_unit hv hpole (hX.unit hv na) hx
+  have hz : z ≠ 0 := by rintro rfl; simp at hu
+  have fit := Affine.linear_fit (w := Rows.constants d s) a.motion hz ht hp hk hx
+  have rows := fit.rows a.motion hv hpole hu
+    (Face.raw_germ a.reg a.mem a.part a.rows.1 a.curve).1 a.c
+    (Rows.m_germ a.reg a.mem a.part a.rows.1 a.curve)
+  obtain ⟨ℓ, U', S, scale, normal⟩ := Affine.Linear.normalize (w := Rows.constants d s)
+    a.motion.nn a.constants_inverse hprof.1 hy hn ha hs
+  exact Affine.Linear.exclude (scale.scaled rows S) normal
 
 theorem no_linear {y : ℂ} (hf : All (d.coord s 0) fun v =>
     Lin d.profiles v (d.coord s 0) (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3) y) : False := by
