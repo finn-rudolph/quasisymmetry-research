@@ -85,6 +85,13 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.HorizonSectionCheck)
     roots=(QS.IndependentClock.Horizon.Fiber.{Test.verified,residual_zero,system}) ;;
+  X224:7dd09f0)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.AlgFastRowsFirst QS.Proofs.AlgFastRowsScalarChecks
+             QS.Proofs.AlgFastRowsFinish QS.Proofs.ParticularAlgSurface
+             QS.Proofs.ParticularAlgPositive QS.Proofs.ParticularAlgebraicity)
+    roots=(QS.ParticularAlg.Fast.Rows.Code.Low.{residual_checks,scalarChecks}
+           QS.ParticularAlg.Fast.Rows.{Bridge.projections,third,exclusion}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
@@ -124,5 +131,17 @@ if [[ "$lane:${revision:0:7}" == X214:686cd7b ]]; then
   lake lean scratch/AppliedOpen.lean | tee "$out/open.log"
   grep -Fq "'QS.IndependentClockExclusion.proof'" "$out/open.log"
   echo "The top-level proof still depends on open slow projections and statement 27."
+fi
+if [[ "$lane:${revision:0:7}" == X224:7dd09f0 ]]; then
+  partial=(QS.ParticularAlg.{fast_branch,norm_algebraic,regular_algebraic}
+           QS.ParticularAlgebraicity.proof)
+  {
+    echo module
+    printf 'import %s\n' "${targets[@]}"
+    printf '#print axioms %s\n' "${partial[@]}"
+  } >scratch/FastPartial.lean
+  lake lean scratch/FastPartial.lean | tee "$out/open.log"
+  for root in "${partial[@]}"; do grep -Fq "'$root'" "$out/open.log"; done
+  echo "Four downstream roots reported separately due to inherited dependencies."
 fi
 echo "Target checks $lane $revision passed."
