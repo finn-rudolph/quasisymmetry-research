@@ -65,6 +65,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   Include the X241 name fix. Preserve the cache of 33272449.
 - Last merged audit at `08efcbf` closed 29 proofs and 33 witnesses. The 11
   remaining witnesses are 20–30. For controls see X178–X181 reviews.
+- X221 uses X220’s eight lift modules from `7f75351` at `fc88b08`. X242
+  has X243’s direct expansion from `4e5c76f` at `e992da2`. Keep identical
+  copies in sync until integration.
 - Preserve X224’s dependency on the X218 files staged in `7725ac2`. Check
   the final consumers, since the scalar module changed after its first test.
 - For 13 track X226’s remaining norm estimates. Use X227’s data move notes.
