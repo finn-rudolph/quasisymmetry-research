@@ -1,9 +1,29 @@
-STATUS 16:08 | now: waiting for ORCH 33313899 d306801 | since last: all conditional proofs and applications passed at 7bf1c5c | next: verify exact targets with matching Check cache
+STATUS 16:12 | now: PAUSED for ORCH X266/jets 33313899 | since last: verified conditional proofs, inherited dependency and clean diff | next: check unconditional roots with matching Check cache
 
-X266/jets is one decide +kernel check on the existing tables. The precise build is in cluster/README.md. Shared X257 inputs from f5d2d3a and e8579f3 are committed in c7ff9ab and d306801. Merge those dependencies only once. The entire dependency closure of ClockDivergentCheck is unchanged since d306801.
+## RESUME HERE
 
-The three proofs and imports in ClockEndBalanceDivergent are ready. The cached build of ClockDivergentApply passed. Its three *_of_test lemmas, Frame.rows, cubic_drop, Case.read, Eliminate.conclude and Coeffs.row_fits use only standard axioms. The guards use only propext. A scratch copy of the root passing the exact conjunction as a hypothesis through the applications also checked. The three conditional roots have standard axioms only. The downstream classify and divergent_table inherit sorryAx. Build QS.Lib.ClockEndBalanceDivergent and check its axioms after the cluster check.
+Read INBOX.md and the report for the Lean sources at 7bf1c5c (result.md or result_1.md after resuming). The check was submitted at d306801. Its inputs are unchanged through 7bf1c5c. ORCH manages the run and returns the logs and matching artifacts. Shared X257 inputs from f5d2d3a and e8579f3 are in c7ff9ab and d306801. Merge those dependencies only once. The shared integer jet API for both spin charts was relayed at 3d433a6.
 
-For bounded tests use ClockDivergentJet and ClockDivergentRow at 3d433a6. IntegerJet.Fits and Coeffs.row_fits work for J with either chart power. For a scaled wave lacking Good use the bounded order estimate to replace it by a polynomial representative through the required order first. ClockDivergentEliminate formalizes clearing denominators from raw row equations with integer pivots.
+On success after ORCH installs the cached Check artifacts, run the commands below from the worktree root. Allow Lake to check freshness. Avoid running the large direct reduction locally. Check for propext only on Divergent.tests and only the three standard axioms on the three assigned statements. The last two targets inherit Rates.third_projection_raw in this checkout. See the report for the conditional checks.
 
-The common reduction discards the returning third harmonic by regularity in C₄₂ − 3i C₄₃, and (3,1) by growth. No third-mode match or reality argument is needed. The third Riccati equation solves for (HY)₂ with pivot −2n even at 3r = 2. Q₂[2] is unnecessary, leaving x₃ and P₂ free. See ClockDivergentCode.steps and ClockDivergentRead.
+```sh
+SW_MEM_GB=5 swarm/sw lean-pressure X266 lake build QS.Lib.ClockEndBalanceDivergent
+cat > lean-pressure/scratch/X266Final.lean <<'LEAN'
+module
+import QS.Lib.ClockEndBalanceDivergent
+import QS.Lib.ClockDivergentCheck
+import QS.Lib.ClockDivergentApply
+open QS.ClockCurve.Curve
+#print axioms Divergent.tests
+#print axioms Rates.Fast.third_raw
+#print axioms Rates.Fast.second_integer
+#print axioms Rates.Fast.seven_raw
+#print axioms Rates.Fast.classify
+#print axioms EndPlace.divergent_table
+LEAN
+SW_MEM_GB=5 swarm/sw lean-pressure X266 lake lean scratch/X266Final.lean
+```
+
+On preemption keep the sources unchanged for retry. On a resource failure check the recorded wall, CPU and peak RSS with ORCH before changing the direct calculation. On a failed equality check the five row normalizations, term guards, pass counts, and new rule pivots in ClockDivergentCode. The code checks the full reduction at once with no generated intermediate tables. The pole of z fixes the clock convention. All three applications assume s = 1 explicitly.
+
+For git, precommit each named file via the approved git prefix. In this sandbox the sync wrapper's redundant git add gets a read-only index.lock error. Run swarm/sw sync X266 after the explicit commits and verify clean git status.
