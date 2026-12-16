@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.PlaceMixtureBoundUse
+public import QS.Proofs.PlaceMixtureHalfCheck
 public import QS.Proofs.PlaceMixtureLineUse
 
 /-! The two finite elimination problems of X151 P, level5.md.
@@ -23,11 +23,18 @@ variable {p : PressureProfiles} {e : ℕ → ℂ} {j t y L : ℂ}
 /-- Fast partner. After M₁,M₂,M₃ and R₂, eliminate B and Z using
 Q₃, M₄ and M₅ as in X151/slow_res.py. -/
 theorem fast_end (h : Jet p e j t s)
-    (hf : FastCase (dCoef p) (Hcoef p) (Wcoef p) (starCoef p)) : False := sorry
+    (hf : FastCase (dCoef p) (Hcoef p) (Wcoef p) (starCoef p)) : False := by
+  have rows := (Partner.from_fast h hf).test_zero Partner.fast_ok
+  exact HalfUnit.Fast.reject rows.1 rows.2.1 rows.2.2.1
 
 /-- Linear partner. L is the linear spin times n, independent of t.
 M₁,R₂,Q₃,M₄ and the two partner equations suffice. -/
-theorem linear_end (h : Jet p e j t s) (hl : LinearCase p y L) : False := sorry
+theorem linear_end (h : Jet p e j t s) (hl : LinearCase p y L) : False := by
+  rcases Partner.from_linear h hl with l|l
+  · have rows := l.test_zero Partner.left_ok
+    exact HalfUnit.Left.reject rows.1 rows.2.1 rows.2.2.1 rows.2.2.2.1
+  have rows := l.test_zero Partner.right_ok
+  exact HalfUnit.Right.reject rows.1 rows.2.1 rows.2.2.1 rows.2.2.2.1
 
 end Pole.HalfSeries
 
