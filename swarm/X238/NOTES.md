@@ -1,4 +1,16 @@
-STATUS 11:13 | now: PAUSED at ORCH request pending 33273062 | since last: repeated conditional axiom probe on eb1cfa2, no new obligations | next: ORCH checks jets then link, see result.md
+STATUS 14:12 | now: DONE h1_section | since last: jets and all five link targets passed, no byte-limit splits or memory engineering | next: ORCH checks 27 with X251 at integration
+
+Dec 16 14:12. Read INBOX through 14:03 and pressure guide at 6ce09a5.
+Acknowledged removal of the file size limit and the instruction against
+workstation memory optimization. No affected splits, guards or generated
+files. One kernel check evaluates all eight jets. No further runs needed.
+Cluster jobs 33273062 and 33289911 passed. The intervening scratch quota
+failure 33287018 was resolved without changing sources. All three scratch
+logs match the copies in the main swarm branch. See result.md for the
+unconditional axiom prints and the inherited cut_span dependency.
+Retain the main JOBS register at integration.
+
+## Earlier work
 
 The assignment is h1_section in lean-pressure/QS/Lib/IndependentClockDimensionLocus.lean.
 X237 already proves the regular chart velocities. X213 removes the moving
