@@ -1,3 +1,7 @@
+STATUS 12:45 | now: false noSeven guard isolated, extending Taylor transfer | since last: seven cluster passes installed by ORCH | next: request one corrected kernel check
+16 Dec. The old exceptional_check is false as implemented. The first failing guard is noSeven. The seventh jets occur with coefficient −8 k⁴ n⁻³ x (p p⁽⁷⁾ + Y Y⁽⁷⁾) in 120 C₄₂. My earlier check wrongly left these as constants. The Python recurrence and X257 row agree. Correctly normalizing R⁽⁷⁾, q⁽⁷⁾ restores weight 9 and the expected 43 terms and initial expression. No source GAP. Plan a targeted check at the new revision. 33272082 used 338637532 KiB RSS and 5308 s before the failed guard, so please allow extra for the signed substitution. Supersedes all limits and package instructions below, following 904e7e4.
+
+## Previous work
 STATUS 13:00 | now: PAUSED for cluster per ORCH | since last: check.sh PASS with eight named X219 checks open | next: cluster at 7013569, see result.md
 Working on zero_slow and zero_one_sided in lean-pressure. Retain both half-signed components R=(p+JY)/2, q=(p-JY)/2 of ParticularPlacePair. Use k, R⁻¹, k⁴/q where 2 ≤ ord_k q < 4. Slow scale after bounding W=(p−JY)/k² is reciprocal shifted tilt, giving Dt → −1. The exceptional argument now uses C42. See result.md for the remaining closed check.
 At 11:45 workstation stopped responding for half an hour, missing 12:17 status. Build log empty, checking queue. Do not merge checkpoint.
