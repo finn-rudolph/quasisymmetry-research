@@ -80,6 +80,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X251's proved `cut_span`. Check the full closure of 27 on the combined revision.
 - Combine X257/c42, q4 and five caches for the applications at `9e8082f`.
   X257/weights at `41c4515` is separate. X220 and X219 need X257/c42. X219 has X218 and X257 at `7c82298`.
+  X245 has X257’s inputs through `027ae49` except the weight modules at
+  `01b51e1`. Supply the q4 and five caches to both worktrees.
   Keep the three X219 proofs staged at `177652e` and their cache (`X219stage`).
 - For X240 collect Slurm **batch step** CPU records for all trials.
   X254 takes 23 after the relevant comparisons. Follow its
