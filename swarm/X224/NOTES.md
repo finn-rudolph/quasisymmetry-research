@@ -1,4 +1,4 @@
-STATUS 10:49 | now: resumed 16 Dec, diagnosing the draft low comparison identities | since last: verified preserved sources and outputs | next: send revised direct checks to ORCH
+STATUS 10:51 | now: URGENT ORCH fresh cluster request 2af57c8 QS.Proofs.AlgFastRowsFirst 96 GiB | since last: all ten low Ric Q C checks passed | next: scalar support and proof of application
 
 At d058df9 the only callers of fast_early and fast_pair are fast_tests → fast_of_transcendental_norm → regular_algebraic. X223's fast_branch stays. Frame.expansion.regular gives only negative coefficients of N, horizontal kills L on the constant. The new comparisons use z⁷N only through index 4. X250/fast.md at 23d91c1. Deadline 19:37 EST.
 
@@ -21,3 +21,5 @@ Small further simplification over X250. The known M₄ and Q₃ give 20 A Z plus
 The packed symbolic initial state included a raw zero coefficient on X and U. Semantically fine but the sparse equality checks compare output lists free of zero terms. The other direct checks rejected this input. I am testing the corrected input and will send all direct N tests on this input shortly. A current result on First might help if already done.
 
 Resumed 2026-12-16 10:49. New deadline 14:55 EST. Job 33147041 cancelled before launch. The uncommitted drafts at restart include Checks, Pivot, ScalarChecks and ResidualChecks. Checks has two false tests to locate. Only Ric and Q groups failed after the explicit zero correction.
+
+Fresh request, 16 Dec 10:51. Revision 2af57c8, cached lake build QS.Proofs.AlgFastRowsFirst, 96 GiB 90 min. One direct check of all residual projections through four, including the first at the corrected input. Ric and Q failures were at r4Once and q3Once only, RHS still containing the higher derivatives cancelled on the left. Keeping both sides fixes both. The proof of first is now in AlgFastRowsResidualChecks.
