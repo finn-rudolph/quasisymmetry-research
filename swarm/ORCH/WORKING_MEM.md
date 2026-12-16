@@ -61,8 +61,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 ### Integration and handoffs
 
 - Check X214’s incremental audit at `bfc0f74` with X241 before merging.
-  The X227 and X256 work in X256’s tree still needs a cluster check with
-  the cache of 33272449. Include the X241 name fix at integration.
+  Integrate X227 and X256 together at X256 after the `X256/path` check.
+  Include the X241 name fix. Preserve the cache of 33272449.
 - Last merged audit at `08efcbf` closed 29 proofs and 33 witnesses. The 11
   remaining witnesses are 20–30. For controls see X178–X181 reviews.
 - Preserve X224’s dependency on the X218 files staged in `7725ac2`. Check

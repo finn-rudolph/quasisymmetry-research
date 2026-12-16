@@ -405,3 +405,4 @@ report).
 | 12-16 11:55 | X228/affine | REQ | - | Build and check 21 affine pole tests at 4ab8ae0, 2 cores 32 GiB 45 min with pressure cache. Local direct check reached 5 GiB. See cluster/README.md. (swarm/X228/cluster/README.md) |
 | 12-16 11:59 | X228/affine | SUB | 33280189 | 4ab8ae0, targeted cached pressure build, 2 cores and 32 GiB, 00:45:00 on mit_preemptable. |
 | 12-16 12:00 | X256/path | REQ | - | X256 at 54e6a2b with X227. Build FastGlobal, ForceLast and InvTests and check five end tests plus polar_rows. Use cache 33272449. 8 cores and 64 GiB, 4 h. |
+| 12-16 12:00 | X256/path | SUB | 33280268 | 54e6a2b, targeted cached pressure build, 8 cores and 64 GiB, 04:00:00 on mit_preemptable. |
