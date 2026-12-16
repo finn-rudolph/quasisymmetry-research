@@ -1,4 +1,4 @@
-STATUS 14:04 | now: targeted end checks | since last: eight equations proved, callers connected and both profiles agree exactly with X242 | next: axiom report and handoff
+STATUS 14:07 | now: DONE | since last: targeted build and axiom checks passed, 16 polynomial comparisons exact | next: review and two projection certificates
 
 Work under lean-pressure/QS/Lib/ClockMixedJet*. Lean checks via
 SW_MEM_GB=5 swarm/sw lean-pressure X258 lake build QS.Lib.ClockMixedJetRows.
@@ -30,3 +30,8 @@ through QS.Proofs.ClockCurveExclusion passed, now clearing the redundant
 ha argument explicitly and rechecking. Acknowledge the removal of the
 file-size limit. No file or check was split for size, no generated tables
 or local memory engineering, no change to shared generated sources.
+
+14:07. Final verified Lean revision 463dcff. See result.md, projection.md
+and checks.txt. Extraction has no sorry dependencies. Each of the four
+consumers needs only ordinary_partner and one of the two projections.
+No memory or file-size work. No shared generated changes.
