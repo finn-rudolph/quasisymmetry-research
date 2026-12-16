@@ -82,7 +82,6 @@ theorem Regular.leading₂ (h : Regular c w) (hx : Small w (c.y 4-1)) :
   rw [pow_mul]
   ring
 
-
 /-- Drop the unforced profile factor only after removing both leading terms. -/
 theorem Regular.face (h : Regular c w) (hx : Small w (c.y 4-1))
     {d l : ℤ} {q : CPoly} {F : Formula} (hl : 1 ≤ l) (hs : Harmonic.Support d l q)
@@ -101,14 +100,17 @@ theorem Regular.face (h : Regular c w) (hx : Small w (c.y 4-1))
   convert hy using 1
   ring
 
+theorem no_border {q : CPoly} {d : ℤ} (h : Harmonic.Support d 2 q) :
+    part first d 1 q = [] ∧ part second d 2 q = [] := by
+  constructor <;> apply List.filter_eq_nil_iff.mpr <;> intro v hv <;>
+    have hz := h v hv <;> unfold Harmonic.shape at hz <;>
+    simp only [Bool.and_eq_true,decide_eq_true_eq] <;> omega
+
 theorem Regular.unforced (h : Regular c w) (hx : Small w (c.y 4-1))
     {d : ℤ} {q : CPoly} {F : Formula} (hs : Harmonic.Support d 2 q)
     (hc : Core.matchesFace (Fibre.face d q) F = true)
     (he : row (c.t*PowerSeries.X^a.e) (inputs c.y) d q = 0) : Small w (F.val c.y) := by
-  have ht : part first d 1 q = [] ∧ part second d 2 q = [] := by
-    constructor <;> apply List.filter_eq_nil_iff.mpr <;> intro v hv <;>
-      have hv' := hs v hv <;> unfold Harmonic.shape at hv' <;>
-      simp only [Bool.and_eq_true,decide_eq_true_eq] <;> omega
+  have ht := no_border hs
   apply h.face hx (by decide : (1:ℤ) ≤ 2) hs hc he
   · rw [ht.1]; exact Small.zero
   rw [ht.2]; exact Small.zero

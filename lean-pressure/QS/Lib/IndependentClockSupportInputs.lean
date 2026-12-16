@@ -102,8 +102,6 @@ theorem Regular.usual (h : Regular c w) (i : ℕ) (hi : i < 19) (hn : i ≠ 1) :
   · rw [y3]; exact .const _
   exact h.x
 
--- Simultaneous verification of all 39 scaled inputs, including both polarizations.
-set_option maxHeartbeats 450000 in
 theorem Regular.raw (h : Regular c w) (i : ℕ) :
     Good w (cover c.t (Harmonic.inputs c.y) i) := by
   have hj := h.usual 0 (by decide) (by decide)

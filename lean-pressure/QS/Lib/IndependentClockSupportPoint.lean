@@ -74,23 +74,38 @@ theorem Given.pivot (g : Given c ep) (hn : order a.b n ≤ 1) :
   rw [hq,map_ratCast]
   exact_mod_cast (show q ≠ 2 by linarith)
 
-theorem Given.low (g : Given c ep) (h : Start c ep s)
+theorem Given.quiet (g : Given c ep) (h : Start c ep s)
     (rows : Rows c w) (miss : ¬w.J i n) (hx : Vanishes (c.y 4) i n)
-    (hn : order a.b n < 3/5)
-    (h₀ : ep.speed = 1 → ep.spin = 0 → order a.b n ≠ 0)
-    (h₁ : ep.speed = 1/2 → order a.b n ≤ 1/2 ∧ (order a.b n = 1/2 → i ≠ 0)) :
-    Quiet c i n := by
-  obtain ⟨q,hq,hl,hf,hh⟩ := g.rate i n
+    (hn : order a.b n < 1)
+    (exclude : ∀ q : ℚ, freq a (incl a ep.speed) i n = incl a (q:ℂ) →
+      q ≤ order a.b n →
+      ((ep.speed = 1 ∧ ep.spin = 0 ∧ q = 0) ∨ (ep.speed = 1/2 ∧ ep.spin = 0 ∧ q = 1/2) ∨
+       (ep.speed = 1 ∧ ep.spin ≠ 0 ∧ q = 3/5)) → False) : Quiet c i n := by
+  obtain ⟨q,hq,hl,_⟩ := g.rate i n
   refine ⟨hx,descend ?_⟩
   intro k hu hv hv'
   have he := Leading.kernel h rows miss hx g.chi k hu hv hv'
   rw [hq] at he
   by_contra ht
   have hor : entry (c.y 5) i n k ≠ 0 ∨ entry (c.y 12) i n k ≠ 0 := by tauto
-  rcases he.low g.speeds g.rank (hl.trans_lt hn) hor with ⟨hr,ht',hz⟩|⟨hr,hq'⟩
+  exact exclude q hq hl (he.below g.speeds g.rank (hl.trans_lt hn) hor)
+
+theorem Given.low (g : Given c ep) (h : Start c ep s)
+    (rows : Rows c w) (miss : ¬w.J i n) (hx : Vanishes (c.y 4) i n)
+    (hn : order a.b n < 3/5)
+    (h₀ : ep.speed = 1 → ep.spin = 0 → order a.b n ≠ 0)
+    (h₁ : ep.speed = 1/2 → order a.b n ≤ 1/2 ∧ (order a.b n = 1/2 → i ≠ 0)) :
+    Quiet c i n := by
+  apply g.quiet h rows miss hx (by linarith)
+  intro q hq hl ha
+  obtain ⟨q',hq',_,hf,hh⟩ := g.rate i n
+  have he : q' = q := by exact_mod_cast (incl a).injective (hq'.symm.trans hq)
+  subst q'
+  rcases ha with ⟨hr,ht',hz⟩|⟨hr,_,hq'⟩|⟨_,_,ht⟩
   · exact h₀ hr ht' ((hf hr).symm.trans hz)
-  have hq'' := le_antisymm (h₁ hr).1 (hq' ▸ hl : 1/2 ≤ order a.b n)
-  exact (h₁ hr).2 hq'' (hh hr (hq'.trans hq''.symm))
+  · have hq'' := le_antisymm (h₁ hr).1 (hq' ▸ hl : 1/2 ≤ order a.b n)
+    exact (h₁ hr).2 hq'' (hh hr (hq'.trans hq''.symm))
+  linarith
 
 end
 end QS.ClockExclusion.Support
