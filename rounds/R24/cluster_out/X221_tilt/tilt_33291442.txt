@@ -1,0 +1,111 @@
+cluster_out.py copy of job 33291442 (request X221/tilt), 12-16 14:17 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33291442|X221-tilt|mit_preemptable|COMPLETED|0:0|00:46:47|01:00:00|2026-12-16T13:27:53|2026-12-16T14:14:40|0|node1634|2|64G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X221/tilt/slurm-%j.out
+33291442.batch|batch||COMPLETED|0:0|00:46:47||2026-12-16T13:27:53|2026-12-16T14:14:40||node1634|2||11327032K||
+33291442.extern|extern||COMPLETED|0:0|00:46:47||2026-12-16T13:27:53|2026-12-16T14:14:40||node1634|2||||
+
+== Slurm log slurm-33291442.out (5939 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X221/tilt/slurm-33291442.out
+host node1634 job 33291442 restart 0 start 2026-12-16T13:27:55-05:00 checkout db7e9ef78: swarm/ORCH/cluster/pressure_merged.sh X221 70e643a7f3e95b33cbac29d6a91cee57fff5267c targets
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node1634: 2 CPUs are second threads of a core already in the allocation: workers beyond 2 share cores (sbatch --hint=nomultithread asks for whole cores)
+X221/tilt 70e643a7f3e95b33cbac29d6a91cee57fff5267c, attempt run-33291442-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 2 threads, address limit (KiB) unlimited
+Building QS.Proofs.PlaceTiltLiftBothLast
+Build completed successfully (7601 jobs).
+wall 2733.76 s, user 1627.43 s, system 120.75 s, largest process RSS 8092048 KiB
+⚠ [7047/7129] Replayed QS.Lib.PressureInputPilot
+warning: QS/Lib/PressureInputPilot.lean:147:20: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Lib/PressureInputPilot.lean:148:21: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7257/7329] Replayed QS.Lib.ParticularPlaceSpeedValue
+warning: QS/Lib/ParticularPlaceSpeedValue.lean:40:78: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Lib/ParticularPlaceSpeedValue.lean:40:90: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [7389/7443] Replayed QS.Proofs.ParticularPlaceZero
+warning: QS/Proofs/ParticularPlaceZero.lean:50:8: declaration uses `sorry`
+warning: QS/Proofs/ParticularPlaceZero.lean:58:8: declaration uses `sorry`
+⚠ [7436/7443] Replayed QS.Lib.PressureQuarticKeyLemmas
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:121:36: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:123:69: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:128:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:128:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:130:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:130:21: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:135:22: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:135:24: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7463/7545] Replayed QS.Lib.PressureQuarticKeySound
+warning: QS/Lib/PressureQuarticKeySound.lean:80:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:103:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:115:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:126:86: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:227:42: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:296:46: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'QS.PressurePlace.LiftJet.Line.Both.third_m' depends on axioms: [propext]
+'QS.PressurePlace.LiftJet.Line.Both.third_n' depends on axioms: [propext]
+'QS.PressurePlace.LiftJet.Line.Both.fourth_m' depends on axioms: [propext]
+'QS.PressurePlace.LiftJet.Line.Both.fifth_m' depends on axioms: [propext]
+Target checks X221 70e643a7f3e95b33cbac29d6a91cee57fff5267c passed.
+rc=0 end 2026-12-16T14:14:40-05:00
