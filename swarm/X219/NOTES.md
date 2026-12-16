@@ -1,4 +1,6 @@
-STATUS 13:01 | now: waiting for jobs 33288208 and 33285112 | since last: all consuming logic checked conditionally at a808678 | next: actual cached roots and axioms
+STATUS 13:04 | now: PAUSED per ORCH 13:03 | since last: all 7811 unrestricted coefficients agree | next: cached ParticularPlaceZero and X219Axioms after both caches arrive
+See result.md for exact commands. No local runs. ORCH manages the two pending jobs 33288208 and 33285112. Working Lean revision a808678. About 173 min remaining. Do not use the stale Dec 15 QuarticCheck cache or old file swaps.
+
 ORCH 12:58 read and staged deps confirmed. The cluster targets at 6a56203 and X257 045294c have identical sources in a808678ca966b248f67ec2664c1e2bc5b8071e48. Please install the two caches when ready. I will not run the large calculations locally.
 
 Targeted build of PlaceZeroSignedQuarticApply and PlaceZeroSignedSlow with Lake passed. The former gives exceptional_of_checks from the signed check and the row identity. In scratch/X219Conditional.lean, the exact consumer application and both assigned theorems also pass with these two explicit hypotheses on the one-sided branch. The slow branch uses neither. All seven earlier kernel checks depend on propext only. Both conditional test roots use only standard axioms. The unconditional ParticularPlaceZero build and #print axioms are pending the two cluster results.
