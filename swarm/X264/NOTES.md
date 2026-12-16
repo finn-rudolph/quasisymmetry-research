@@ -1,4 +1,4 @@
-STATUS 15:27 | now: X264/rows job 33308412 pending | since last: all other proofs pass, 23 and projection to 22(a) tested conditional on six-row check | next: cached build and axiom audit
+STATUS 15:35 | now: monitoring X264/rows job 33308412 | since last: all 58 exact remainders zero, nine tests and three rejection controls pass | next: cached build and axiom audit
 
 **REQ ORCH X264/rows**. Please run in the pressure cache at
 `8061b6d7f137797c96a182e6467f0152a123a5bf`, 2 cores 64 GiB 2 h.
@@ -41,3 +41,12 @@ root signs, P5 preservation and conditional witness each report only the
 standard axioms. The lower bridge reuses the full-speed P5 checks under
 weaker assumptions so it makes no use of P5 in deriving the six formulas.
 When the artifacts arrive I will finish the affected builds and [audit](audit.lean).
+
+15:35. At 3345f3b [replay](replay.py) checks every coefficient in K, η
+by ordinary univariate division, with [results](replay.txt). The controls
+in the audit reject the wrong inverse, zero scale and exponent overflow.
+For 22(b) import `QS.Proofs.QuarticExampleGeometry` for `conic_Gc` and
+`QS.Proofs.QuarticExampleLower` for `Lower.Given`, `input_ok`, both pivot
+lemmas and the four row readers. Common conic code can be shortened if
+X254's row lemmas eventually take those weaker hypotheses. Added the
+independent witness paragraph under the 23 heading in CALCULATIONS.md.
