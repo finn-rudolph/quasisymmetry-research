@@ -272,4 +272,3 @@ coprime. The criterion above excludes the putative D.
 
 The degree check is essential. The pair f,k alone gives degree 1211,
 two below its bound, so it is used only as the second determinant.
-
