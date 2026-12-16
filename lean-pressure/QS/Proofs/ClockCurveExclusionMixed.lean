@@ -5,6 +5,7 @@ public import QS.Lib.ClockCurveExclusionIndicial
 public import QS.Lib.ClockCurveExclusionIdentify
 public import QS.Lib.ClockCurveExclusionMinorRoot
 public import QS.Lib.ClockMixedPoleProjection
+import QS.Lib.ClockCurveBranchExpand
 import QS.Proofs.PressureRows
 
 /-! Principal parts and final tests for the two surviving ordinary rows.
@@ -17,17 +18,8 @@ namespace QS.ClockCurve.Curve
 variable {u : Curve} {r L : ℂ}
 
 theorem FullAt.expand {v : EndPlace u} (hc : FullAt v r L) :
-    ∃ t, Expansion v r L t := by
-  have hk := v.k_pole (PressureRows.proof.2 u.d u.J u.hr)
-  have hn : ¬u.SmallType := fun h => h.no_full hc.toCoeff
-  by_cases ht : u.T ∈ v.reg
-  · rcases v.bounded_pole hk ht with ⟨h,_⟩ | ⟨h,_⟩
-    · exact (hn (Or.inl h.1)).elim
-    · exact (hn (Or.inr (Or.inr h.1))).elim
-  rcases v.divergent_pole hk ht with h | ⟨t,s,M,hs,hM⟩
-  · exact (hn (Or.inr (Or.inl h.1))).elim
-  obtain ⟨rfl,rfl⟩ := hc.unique (hs.full hM)
-  exact ⟨t,hs⟩
+    ∃ t, Expansion v r L t :=
+  Branch.expand hc
 
 /-- Indicial step in L §2, N and P. It suffices to reach bounded error. -/
 theorem FullAt.integral {v : EndPlace u} (hc : FullAt v r L)
