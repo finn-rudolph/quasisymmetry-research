@@ -13,8 +13,14 @@ Use [X265’s recurrence](../X265/result.md#input-for-the-star-and-secondary-rec
 [X223’s review](../X223/REVIEW.md), [X158 §3](../X158/algebraicity.md#3-the-last-surface)
 and [its mixed calculation](../X158/check_mixed.py). Keep the resonant
 coefficient free. Check the actual germs, index conventions and all guards.
-Share a single derivation across both tests and report what can be used
-at the two secondary points. If a substantial new certificate family
+Read X272’s handoff for both branches with
+`git show acd6a7a:swarm/X272/NOTES.md`. Use a common series lemma
+for 13 and 20 wherever feasible, covering the mixed products and
+tilt and norm axes. X272 owns the specialization to the actual germs
+of 13. You own the common argument and all the applications to 20.
+Preserve both resonances. Coordinate with X272 through ORCH early,
+especially if you find the common hypotheses need adjustment.
+Report what can be used at the two secondary points. If a substantial new certificate family
 is needed, give ORCH the exact inputs and the precise missing identity
 early and keep working on its application.
 
