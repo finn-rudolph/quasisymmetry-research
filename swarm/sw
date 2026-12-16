@@ -83,7 +83,7 @@ retired() {   # read|post <ID>
 
 # do_commit <ID> <message> [more paths]: commit swarm/<ID>/ and the paths named, nothing else
 do_commit() {
-  local id=$1 msg=$2 dir="swarm/$1" big subj body=()
+  local id=$1 msg=$2 dir="swarm/$1" subj body=()
   shift 2
   [ -d "$dir" ] || die "no directory $dir"
   msg=$(printf '%s' "$msg" | tr '\n\t' '  ')
@@ -92,10 +92,6 @@ do_commit() {
   (
     flock 9
     git add -A -- "$dir" "$@" 2>&1 | grep -v '^warning: '
-    while IFS= read -r -d '' big; do
-      git reset -q -- "$big"
-      echo "[sw] NOT committed (larger than 2 MB): $big"
-    done < <(find "$dir" -type f -size +2M -print0)
     if git diff --cached --quiet -- "$dir" "$@"; then
       echo "[sw] nothing new to commit"
     elif git commit -q -m "$subj" "${body[@]}" -m "$(trailer "$id")" -- "$dir" "$@"; then

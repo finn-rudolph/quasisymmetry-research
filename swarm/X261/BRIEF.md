@@ -28,7 +28,7 @@ identify it in your report.
 
 Give the package reproducible generator entry points under `gen/`.
 Put production code there and reuse the mathematics of the existing
-generators. Keep generated outputs under 2 MB per file. Check regeneration
+generators. Keep each natural input together regardless of size. Check regeneration
 in scratch against the source expressions, including derivative orders,
 guards and factors. Avoid dependencies on deleted paths, private files or
 worktree caches. Supply draft Data rows with commands and hashes in

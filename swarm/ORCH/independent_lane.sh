@@ -14,8 +14,7 @@
 #   swarm/ORCH/independent_lane.sh --resume <ID> <file> <hours>   an ended lane: resume its session with the message
 #       (appended to INBOX.md), same agent, model, cores and memory, a new time limit counted from now
 #   swarm/ORCH/independent_lane.sh --collect <ID> [--force] copy the lane's directory into swarm/<ID>/lane/ with
-#       SHA256SUMS.txt; files over 2 MB are not copied but listed with their hashes in NOT_COPIED.txt. --force: copy
-#       although the lane is running, or replace an earlier copy.
+#       SHA256SUMS.txt. --force copies while running or replaces an earlier copy.
 #
 # Agents (both run inside the lane's directory, with web search, and without the user's agent configuration):
 #   codex:  `codex --search exec`, sandbox workspace-write (writes only in the lane's directory and /tmp), without
@@ -246,7 +245,7 @@ EOF
 
 # --- collect -------------------------------------------------------------------------------------------------------
 collect() {
-  local force=${1:-} dest f rel size big=0 n=0 ign
+  local force=${1:-} dest f rel n=0 ign
   DIR="$LR/$ID"; [ -f "$S/indep_$ID.meta" ] && load_meta
   [ -d "$DIR" ] || die "no $DIR"
   if alive "$ID" && [ "$force" != --force ]; then die "lane $ID is still running (--force copies anyway)"; fi
@@ -257,12 +256,6 @@ collect() {
   while IFS= read -r -d '' f; do
     rel=${f#"$DIR"/}
     if [ -L "$f" ] || [ ! -f "$f" ]; then echo "  skipped (not a regular file): $rel"; continue; fi
-    size=$(stat -c %s "$f")
-    if [ "$size" -gt 2097152 ]; then
-      [ "$big" = 0 ] && printf 'Files of %s not copied (over 2 MB): sha256, size in bytes, path (relative to it)\n\n' "${DIR/#$HOME/\~}" > "$dest/NOT_COPIED.txt"
-      printf '%s  %s  %s\n' "$(sha256sum < "$f" | cut -d' ' -f1)" "$size" "$rel" >> "$dest/NOT_COPIED.txt"
-      big=$((big + 1)); continue
-    fi
     mkdir -p "$dest/$(dirname "$rel")"
     cp -p "$f" "$dest/$rel"
     (cd "$dest" && sha256sum "$rel") >> "$dest/SHA256SUMS.txt.tmp"
@@ -271,7 +264,6 @@ collect() {
   mv "$dest/SHA256SUMS.txt.tmp" "$dest/SHA256SUMS.txt"
   (cd "$dest" && sha256sum --quiet -c SHA256SUMS.txt) || die "copy check failed"
   echo "copied $n files into $dest (checked against SHA256SUMS.txt)"
-  [ "$big" -gt 0 ] && echo "not copied (over 2 MB): $big files, listed with their hashes in $dest/NOT_COPIED.txt"
   ign=$(cd "$dest" && find . -type f -print0 | git check-ignore --stdin -z 2>/dev/null | tr '\0' '\n')
   [ -n "$ign" ] && { echo "git ignores these copies (evidence: git add -f, keeping the names the lane links to and SHA256SUMS.txt lists):"; echo "$ign" | sed 's/^/  /'; }
   echo "logs (not copied): swarm/.state/indep_$ID.{log,jsonl,err,last.md}"

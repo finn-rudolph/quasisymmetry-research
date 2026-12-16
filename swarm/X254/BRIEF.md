@@ -48,7 +48,7 @@ Put bulky generated algebra and checks in `QS/Data/`, with short
 applications in `QS/Proofs/`. Keep generators under `gen/`. Correct the
 endpoint regeneration hazard in X252. Keep handwritten proof links safe.
 Regenerate in scratch and verify that the final output is reproducible.
-Honor the file size rule separately from the size of each kernel check.
+Keep natural units together. The user removed the project file size limit.
 Update imports, draft data rows, hashes, commands and the index. Replace
 only the superseded material for 23, after verifying the same targets.
 Do not edit frozen files, historical reports or the vacuum project.

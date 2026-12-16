@@ -43,9 +43,10 @@ steps before making decisions. Carry this restart instruction into every handoff
 - **No workstation memory target.** The old 4 GB and 64 GB thresholds are
   obsolete. Local caps only schedule jobs. Try the simplest direct check on
   the cluster first. A few hundred GB is fine. Split a calculation only for a
-  demonstrated obstacle. A file size limit can require separate inputs while
-  retaining one check. During outages defer large builds. Take simple speedups.
+  demonstrated obstacle. During outages defer large builds. Take simple speedups.
   Larger optimization needs a measured benefit that justifies complexity.
+- **No project file size limit.** The user removed the 2 MB rule on 16 Dec.
+  Never split files just for size, including work begun under older briefs.
 - Put all remaining bulky generated algebra and checks in `QS/Data/` with
   generators in `gen/`, commands and hashes in the register and links in
   [the calculation index](../../lean-pressure/CALCULATIONS.md). Keep short

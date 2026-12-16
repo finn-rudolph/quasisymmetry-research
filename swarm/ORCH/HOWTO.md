@@ -340,6 +340,7 @@ can be omitted by using a simpler proof or checking a defining expression
 directly. Reassess inherited files on main as well as additions. The old
 workstation memory targets are obsolete. Use the cluster for direct tests.
 Record the concrete reason for any substantial generated family that remains.
+Keep related inputs together. The project has no file size threshold.
 
 In every proof brief specify that any module prefix in Proofs or Lib
 applies to the argument and its short applications. Put bulky generated
