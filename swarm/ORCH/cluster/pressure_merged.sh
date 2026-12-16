@@ -131,6 +131,32 @@ case ${3:-audit} in
                [[ $attempt =~ ^[0-9]+$ ]]
                cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
              X264:8061b6d) job=X264/rows ;;
+             X228:e041098) job=X228/tilt ;;
+             X228:ecb1c70) job=X228/tilt2 ;;
+             X257:e8579f3) job=X257/guards
+               cache_job=33302522
+               cache_root=$repo/../out/X245/five
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "Target checks X245 94d8a1a" "$cache_root/slurm-$cache_job.out" ;;
+             X266:d306801) job=X266/jets
+               cache_job=33302522
+               cache_root=$repo/../out/X245/five
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "Target checks X245 94d8a1a" "$cache_root/slurm-$cache_job.out" ;;
+             X220:9db3ddc) job=X220/joint
+               cache_job=33312989
+               cache_root=$repo/../out/X228/tilt2
+               grep -Fq "Target checks X228 ecb1c70" "$cache_root/slurm-$cache_job.out"
+               attempt=$(sed -n "s/^X228\/tilt2 ecb1c70[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
+             X229:5c68d40) job=X229/joint
+               cache_job=33315336
+               cache_root=$repo/../out/X220/joint
+               grep -Fq "Target checks X220 9db3ddc" "$cache_root/slurm-$cache_job.out"
+               attempt=$(sed -n "s/^X220\/joint 9db3ddc[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
