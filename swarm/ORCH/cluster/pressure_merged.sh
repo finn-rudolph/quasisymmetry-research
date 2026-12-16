@@ -150,6 +150,13 @@ case ${3:-audit} in
                attempt=$(sed -n "s/^X228\/tilt2 ecb1c70[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
                [[ $attempt =~ ^[0-9]+$ ]]
                cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
+             X229:5c68d40) job=X229/joint
+               cache_job=33315336
+               cache_root=$repo/../out/X220/joint
+               grep -Fq "Target checks X220 9db3ddc" "$cache_root/slurm-$cache_job.out"
+               attempt=$(sed -n "s/^X220\/joint 9db3ddc[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
