@@ -1,4 +1,4 @@
-STATUS 16:40 | now: testing R30 pivot | since last: whole-row and shared cubic Lean checks pass through 15's scaled rows | next: unsplit quartic and pole checks
+STATUS 16:45 | now: pole comparisons | since last: R30 and W4_31 pass, MEMORY: full quartic expected above 5 GB | next: quartic cluster request, local projection
 
 Private branch X263 based on 27814b6. All 55 Proofs and 9 Lib modules traced.
 No gap or frozen changes. Target builds only, 5 GB. Old source retained until
@@ -20,3 +20,8 @@ apply to the orchestrator after compaction.
 - Scratch logs in lean-pressure/scratch. Use bash lean-pressure/scratch/build.sh
   <name> <targets...> for capped tests. next.sh assembles the pole tests and
   final.sh builds targeted roots and runs the prints in axioms.lean.txt.
+
+R30 passed after moving the additive rules ahead of prescribing derivatives.
+3aab0e3 adds the Df₃ substitution to W4_31, checked separately (146 s).
+Request quartic at that revision. Keep inputs in its import closure stable
+for the cluster run. See cluster/README.md. Continue arc changes in parallel.
