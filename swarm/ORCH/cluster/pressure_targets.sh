@@ -320,6 +320,11 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=4
     targets=(QS.Data.RankMixedQuartic)
     roots=(QS.RankMixed.Four.{eqR42,eqR43}) ;;
+  X273:1ab9c7a)
+    export LEAN_NUM_THREADS=1
+    build_targets QS.Lib.ClockProfileApplication
+    targets=(QS.Proofs.ClockProfileDirect)
+    roots=(QS.ClockProfile.Kind.{fast_checked,linear_checked,fast_exclusion,linear_exclusion}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
