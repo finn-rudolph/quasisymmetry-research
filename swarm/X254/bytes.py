@@ -18,7 +18,7 @@ def classify(s):
         a, t = s[:4], s[4:]
         if t in ['Pivots','Tests','Raw','Summary','Cert']:
             return a+' raw and exclusion'
-        if t in ('Basis','Lower') or re.match(r'Second|Before$|Third|Fourth|Pu|Pv|Long(?!5)|Clip|Jac(?!5)|W[xf]|Entry(fu22|fv31|xu(04|13|31)|xv(13|22|40))$|Free$|Row[023]',t):
+        if t in ('Basis','Lower','LowerJets') or re.match(r'Second|Before$|Third|Fourth|Pu|Pv|Long(?!5)|Clip|Jac(?!5)|W[xf]|Entry(fu22|fv31|xu(04|13|31)|xv(13|22|40))$|Free$|Row[023]',t):
             # Four more degree-four entries are used only for the fifth Euler step.
             return a+' through degree four'
         return a+' fifth degree'
