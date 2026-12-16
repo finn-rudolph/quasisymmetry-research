@@ -15,7 +15,7 @@ namespace QS.PressurePlace.LiftJet.Line.Mix.Slope
 open HalfUnit
 
 set_option maxRecDepth 100000
-set_option maxHeartbeats 6000000
+set_option maxHeartbeats 6000000 -- Check all Taylor slots and pivots through order eight.
 
 theorem left_ok : left.test [LinearLeft.p0,LinearLeft.p1,LinearLeft.p2,LinearLeft.p3] = true :=
   by decide +kernel

@@ -16,7 +16,7 @@ namespace QS.PressurePlace.LiftJet.Spin.Pull.Branch
 open SpinEnd Face
 
 set_option maxRecDepth 100000
-set_option maxHeartbeats 6000000
+set_option maxHeartbeats 6000000 -- Pull back all three rows and check their leading coefficients.
 
 theorem qSlow : slow.slowCheck rowQ (3528^10) (3*3528^9)
     Case2.p0 Case2.p1 Case2.p2 Case2.p3 = true := by decide +kernel

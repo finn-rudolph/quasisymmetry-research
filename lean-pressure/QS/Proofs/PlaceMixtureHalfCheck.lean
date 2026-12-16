@@ -17,7 +17,7 @@ namespace QS.PressurePlace.Pole.HalfSeries.Partner
 open HalfUnit
 
 set_option maxRecDepth 100000
-set_option maxHeartbeats 6000000
+set_option maxHeartbeats 6000000 -- Check all Taylor slots and pivots through order ten.
 
 theorem fast_ok : fast.test [Fast.p0,Fast.p1,Fast.p2] = true := by decide +kernel
 
