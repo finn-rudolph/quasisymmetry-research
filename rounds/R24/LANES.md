@@ -95,8 +95,6 @@ X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md
 
 X270 reserved for [the bounded integer comparisons in 25](../../swarm/X270/BRIEF.md).
 
-X271 reserved for [the two product tests in 20](../../swarm/X271/BRIEF.md).
-
 Next free IDs: M273 (Claude, on hold), X275 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
@@ -278,3 +276,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X272 | the normalized section through F in 13 | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 16:38, 5 h | RUNNING. [Brief](../../swarm/X272/BRIEF.md). Construct the normalized section at both angular rates. |
 | X273 | the two polynomial matrices in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 17:09, 5 h | PAUSED. 241 min left. [Projection interface ready](../../swarm/X273/result.md). Await 33331043 and X274. Preserve result_1.md. |
 | X274 | the two Sylvester tests in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 18:11, 5 h | PAUSED. 285 min left. [Symbolic checks passed](../../swarm/X274/result.md). Await 33334038. Preserve result_1.md. |
+| X271 | the mixed and axial products for 20 and 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 18:50, 5 h | RUNNING. [Brief](../../swarm/X271/BRIEF.md). Share the two product tests across the signed charts and apply them to 20. |
