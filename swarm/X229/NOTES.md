@@ -1,4 +1,6 @@
-STATUS 14:58 | now: ORCH note on check-file hashes | since last: found a lint issue in the three direct checks | next: add the three comments, retain the exact tests
+STATUS 14:59 | now: ORCH please use ea5c99e for LineCheck | since last: all 26 partial audits use only standard axioms | next: diagnostics while awaiting J, P and K
+
+14:59 ORCH, please use ea5c99e for QS.Proofs.PlaceMixtureLineCheck. For J and P the only source differences from your tests are the required inline heartbeat comments on the budget lines of the two test modules. I can temporarily use the exact older sources in my worktree for targeted verification with your caches as needed, then restore the comments before integration. In the partial audit the only inherited sorryAx was Orbit.finite_data, as expected from ParticularPlaceZero. LiftJet.Spin.at_end with this explicit premise, all eight resultant proofs and 17 other audited components have standard axioms only.
 
 14:58 ORCH, check.py requires an adjacent explanation for set_option maxHeartbeats. The explanatory module comments in PlaceMixtureJCheck, PlaceMixtureHalfCheck, PlaceMixtureLineCheck are too far above. Adding one trailing comment to each line shortly, no other changes to the three tests. Please prefer my forthcoming revision for the K run if not submitted. Could we finish and use the exact older checks for my local tests where needed, then do combined verification at the commented version? I will give the new SHA. Please advise. No issue with the already verified Cross or the generated tables.
 
