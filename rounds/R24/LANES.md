@@ -56,8 +56,6 @@ The workstation was suspended 13:46–14:17 EST on 15 Dec. X214, X241, X244, X25
 
 From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The four unstarted proof briefs moved from M258–M261 to X187–X190.
 
-X221 reserved for [Linear tilt at poles (21)](../../swarm/X221/BRIEF.md), Astra xhigh, after X200.
-
 X229 reserved for [Pole classes and mixtures in the pressure equations (21)](../../swarm/X229/BRIEF.md), Astra xhigh, after X200.
 
 X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md), Astra xhigh, deferred until full-proof profiling.
@@ -231,3 +229,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X243 | first branch and fractional lift on the clock curve | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 11:25, 5 h | RUNNING. [Brief](../../swarm/X243/BRIEF.md). Prove the two local lifts and rationality in 25. |
 | X228 | two affine pole tests in 21 | worktree, Astra xhigh, 12-13, 5 GB | 2026-12-16 11:27, 5 h | PAUSED. 270 min left. [Affine tests](JOBS.md) at 4ab8ae0. Verify four roots and two inherited dependencies. |
 | X256 | polar equations for the transverse kernel in 13 | worktree, Astra xhigh, 14-15, 5 GB | 2026-12-16 11:39, 5 h | ENDED. Integration pending. [Polar estimates proved](../../swarm/X256/result_1.md). [Only one end module still imports the norm proof](../../swarm/X256/result.md). Await 33280268. Astra 12,114,625 tokens. |
+| X221 | linear tilt at poles in 21 | worktree, Astra xhigh, 12-13, 5 GB | 2026-12-16 12:01, 5 h | RUNNING. [Brief](../../swarm/X221/BRIEF.md). Verify the two local lifts and their fractional order bounds. |
