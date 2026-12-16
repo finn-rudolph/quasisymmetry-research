@@ -1,0 +1,9 @@
+2677 ba4_3_1_c1 16 309485009821626548046790657
+4119 ba4_4_0_c1 -16 309485009821908023040278529
+2 terms with nonzero base-256 digit 11
+'QS.Quartic.Tables.badInput' depends on axioms: [propext]
+'QS.Quartic.Tables.afterClip' depends on axioms: [propext]
+X240 {"event":"setup","group":"cliplink","threads":1,"guard":0,"cpu":"13th Gen Intel(R) Core(TM) i9-13900H","allowed":[12,13],"cgroup":"run-p949312-i9365751.scope","maxKiB":4194304,"step":"local","tool":"Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)","host":"fedora"}
+X240 {"event":"module","case":"Bound-one-1-0","name":"Bench0","rc":0,"status":"ok","wall":1.806,"user":1.101,"sys":0.525,"rss":1471248,"charge":2311248,"lifetime":2320208,"sha":"3f372261b67f0d61b20d35acd9cba6be62343014222c0210514054bd017d263c","checks":0,"roots":1,"audit":"9c5cf5e5c9fc61b653dc000eb1a6fa6bdaf592068724838b7165fbfd987ac2b5"}
+X240 {"event":"sum","case":"Bound-one-1-0","j":1,"status":"ok","n":1,"total":1,"wall":1.808,"cpu":1.626,"monitor":0.006,"rss":1471248,"charge":2311248,"lifetime":2320208}
+X240 {"event":"finish","incomplete":[]}

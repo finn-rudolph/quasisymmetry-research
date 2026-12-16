@@ -1,4 +1,4 @@
-Last updated 2026-12-16 18:40 by the orchestrator
+Last updated 2026-12-16 18:50 by the orchestrator
 
 # Round 24: lanes
 
@@ -246,7 +246,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X251 | the weighted section for three projective arguments | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 13:37, 5 h | ENDED. [Direct weighted section accepted](../../swarm/X251/REVIEW.md). Astra 33,263,241 tokens. Referee 2,885,480 tokens. |
 | X252 | publication choices for generated algebra | repository, Astra xhigh, 6-7, 3 GB | 2026-12-15 14:25, 1 h | ENDED. [Review](../../swarm/X252/result.md) and [calculation index](../../lean-pressure/CALCULATIONS.md). Direct Astra follow-up on 2–3. |
 | X224 | the shorter fast point argument in 20 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-15 14:36, 5 h | ENDED. [Angular exclusion proved](../../swarm/X224/result.md). Seventeen inherited lemmas in 20. Astra 74,580,318 tokens. |
-| X240 | matched timings for the generated pressure checks | worktree, Astra xhigh, 12-13, 4 GB | 2026-12-15 14:37, 5 h | REVIEWING. [100 matched cases](../../swarm/X240/result.md). Astra xhigh since 18:40. |
+| X240 | matched timings for the generated pressure checks | worktree, Astra xhigh, 12-13, 4 GB | 2026-12-15 14:37, 5 h | ENDED. [100 comparisons accepted](../../swarm/X240/REVIEW.md). Keep the endpoints, check the transfer directly. Astra 49,943,461 tokens. Referee 5,650,109 tokens. |
 | X234 | pressure disk examples for 18 and 19 | worktree, Astra xhigh, 12-13, 5 GB | 2026-12-15 14:51, 5 h | ENDED. [Both disk witnesses proved](../../swarm/X234/result.md). Astra 6,145,177 tokens. |
 | X253 | the meridian via the joint atlas in 42 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-15 14:56, 5 h | ENDED. [Meridian transport via 01 proved](../../swarm/X253/result.md) in 42. Astra 10,285,588 tokens. |
 | X238 | the remaining ideal memberships in 27 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 15:15, 5 h | ENDED. [Both ideal memberships and the fixed section proved](../../swarm/X238/result.md). [Joint check closes 27](cluster_out/X238_joint/joint_33299413.txt). Astra 32,128,377 tokens. |

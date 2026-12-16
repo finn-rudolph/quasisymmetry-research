@@ -1,0 +1,107 @@
+{
+ "MinorT": {
+  "rev": "f7ebdfd",
+  "orig": "9dbf79c700999d7c4e9ede4e09d17fe762f1db9eb1501074bec5135e9976fe6e",
+  "out": "a7a024d1593ae0ed9d38717b67314904a98cb170f84ed5ae627d9588b963d314",
+  "changes": [
+   [
+    951,
+    953,
+    [
+     "    (product_eq (n := 4) (congrArg duO zn_eq) (congrArg dvO (projL z_src)) minorTGuard0)\n",
+     "    (product_eq (n := 4) (congrArg duO (projL z_src)) (congrArg dvO zn_eq) minorTGuard1))) minorT_patch\n"
+    ]
+   ]
+  ]
+ },
+ "MinorTData0": {
+  "rev": "f7ebdfd",
+  "orig": "c1ba9b88aae3e0acf7ba4acb1190fe5c44201805d4c6ffdee947f682d6dd66c8",
+  "out": "d87c84937a304143cda20b539c89970c79d6426cbcca28f6e95ae565c99ca444",
+  "changes": [
+   [
+    2,
+    3,
+    [
+     "public import QS.Proofs.QuarticRigidityHalfSplitMinorL\n"
+    ]
+   ],
+   [
+    16,
+    16,
+    [
+     "theorem minorTGuard0 : carry (duO zn) (dvO y5.L) = true := by\n",
+     "  decide +kernel\n",
+     "\n",
+     "theorem minorTGuard1 : carry (duO y5.L) (dvO zn) = true := by\n",
+     "  decide +kernel\n",
+     "\n"
+    ]
+   ],
+   [
+    19,
+    20,
+    [
+     "def minorTSrc : OTab := subO (product 4 (duO zn) (dvO y5.L)) (product 4 (duO y5.L) (dvO zn))\n"
+    ]
+   ]
+  ]
+ },
+ "WindNRows": {
+  "rev": "42729be",
+  "orig": "9aa9f9e8a263b378460a6878b1778ba7506084b3d0170d1dd69ca46f59f00760",
+  "out": "6ab528d44508a8e12825c852a558714ac49fea734d778f9fc6ce8fafe531abd3",
+  "changes": [
+   [
+    2,
+    3,
+    [
+     "public import QS.Proofs.QuarticRigidityHalfSplitSupport\n"
+    ]
+   ],
+   [
+    20,
+    21,
+    [
+     "def windNSrc : OTab := addO (subO (addO (rate (fifth 2).rs bf.N) (product 5 (fifth 2).k bf.T)) (product 5 (fifth 2).τ bf.L))\n"
+    ]
+   ],
+   [
+    2404,
+    2405,
+    [
+     "    (congrArg₂ subO (congrArg₂ addO (rate_eq rfl rfl checkDN) (product_eq (n := 5) rfl rfl checkkt))\n",
+     "      (product_eq (n := 5) rfl rfl checktl))\n"
+    ]
+   ]
+  ]
+ },
+ "WindLRows": {
+  "rev": "42729be",
+  "orig": "814fed0b462983af3b0d862cee2a891d4df5d103a06ccf1560cba7ccc4f02766",
+  "out": "dc2db6a2f3128ac46600479b8a7d6dd1a9c078c8b97f8307e227a4f823a5f386",
+  "changes": [
+   [
+    2,
+    3,
+    [
+     "public import QS.Proofs.QuarticRigidityHalfSplitWindN\n"
+    ]
+   ],
+   [
+    20,
+    21,
+    [
+     "def windLSrc : OTab := addO (addO (rate (fifth 2).rs bf.L) (product 5 (fifth 2).τ bf.N))\n"
+    ]
+   ],
+   [
+    2275,
+    2276,
+    [
+     "    (congrArg₂ addO (rate_eq rfl rfl checkDL) (product_eq (n := 5) rfl rfl checktn))\n"
+    ]
+   ]
+  ]
+ }
+}

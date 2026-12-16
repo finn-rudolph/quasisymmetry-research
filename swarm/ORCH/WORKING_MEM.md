@@ -97,8 +97,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - X262 finished at `3af5bb3` after 33300010 passed. The 25 draft rows
   replace 33. At integration add the index entry from [the report](../X262/result.md#grouping-and-reuse).
   Recheck with the downstream calculations on the cluster. X261 has 93 verified Data rows. The combined X261/targets job 33333295 at `3187573` depends on X261/direct 33301253. It uses the X263/quartic cache 33321193 and includes X263/circle through 16. The three inverse rows feed the direct target too.
-- Both direct X240 trials hit the three-hour limit. Batch CPU records in `batch16b.txt` supplied and X254 informed. Do not regenerate X209
-  endpoints in place until the generator preserves both proofs.
+- [X240’s review](../X240/REVIEW.md) supports both endpoint constructions after the direct checks timed out. Use the direct transfer. X254/prod at `af7e725` fixes the application syntax in `faa55ae`. Keep 33144386 through successful production checks.
   X254’s half-speed direct trial exceeded 320 GiB. Keep the checked fallback.
   Defer X250's projection shortcut unless blocked. See the [pressure inventory](../../rounds/R24/LANES.md#lean-proof-organization)
   for X254, X257, X262 and the subsequent work on 13 and 14. Defer X236 until full profiling.
