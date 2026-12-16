@@ -101,10 +101,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   Run the cached combined check before merging. Integrate X220 and X229
   later, checking shared files. X229 tests J and P predate adjacent
   heartbeat comments. Rebuild the commented version for the joint audit.
-- X262 passed 33300010 at `7d02856`. Resume for retirement of the old
-  modules. Replace 33 draft rows with the 25 in its REGISTER.md once retired.
-  These common inputs affect many caches. Use an incremental cluster build
-  at integration. X261/targets at `47b25b0` is staged with 93 verified
+- X262 finished at `3af5bb3` after 33300010 passed. The 25 draft rows
+  replace 33. At integration add the index entry from [the report](../X262/result.md#grouping-and-reuse).
+  Recheck with the downstream calculations on the cluster. X261/targets at `47b25b0` is staged with 93 verified
   Data rows on the branch. Submit only if X261/direct passes.
 - For X240 collect Slurm **batch step** CPU records for all trials.
   Relay endpoint results to [X254](../X254/BRIEF.md). Do not regenerate X209
