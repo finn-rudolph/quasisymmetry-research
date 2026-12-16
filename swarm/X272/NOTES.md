@@ -1,4 +1,4 @@
-STATUS 17:53 | now: verify pressure and the positive branches | since last: C degree check, saddle setup proved | next: specialize the pressure row and close the secondary tests
+STATUS 18:09 | now: specialize the pressure row and the isolated normal test | since last: all chart recurrence modules and the M polynomial built | next: solve the corrected-row obligations
 INBOX read. No new imports requested yet. X271's star recurrence and
 the H1 test are common to 13 and 20 if phrased for arbitrary series,
 rather than Signed (polar h) which has a different tilt equation.
@@ -46,3 +46,15 @@ completed local ring as above. The middle tangent and the initial b
 resonance use the derivative of the pressure equation, with no division
 by the profile coefficient. In the mixed case c W = Π x³ Y² (1-t²)
 will remove Π on genuinely varying branches. No GAP.
+
+18:09. INBOX read. Targeted builds pass for Modes, Trace, Sites, Lines,
+Outer, Star, Third, Low, Close, Extra, Middle, HOne, Tilt, M, Rows, Ideal.
+No new sorries there. The raw M comparison built directly in 122 s.
+The recurrence at the middle site forces the first x coefficient to
+be nonzero using the linear pressure equation. The tilt solution
+reaches x=1 by specialization on (x-1)^2*(1+a). The auxiliary variable
+W keeps all of K X^3 in M and requires no division by its multiplier.
+Applying the rank test for the isolated curve at t=0 via the general
+normal equations from 20. The remaining large pressure families are
+the two mixed matrices, axis tests, H1 quadratic normal and the
+two secondary residual calculations. No GAP.
