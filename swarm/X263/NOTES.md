@@ -1,4 +1,4 @@
-STATUS 17:39 | now: testing shared inverse users | since last: 16 transverse modules rebuilt in 23 min | next: request batching circle with X261 or combined check, continue primary checks
+STATUS 17:44 | now: ORCH X261 TransverseInvN cache invalidated via RankRowsSrc4 | since last: verified exact import path at 47b25b0 | next: 14 and 15 targeted checks
 
 Private branch X263 based on 27814b6. All 55 Proofs and 9 Lib modules traced.
 No gap or frozen changes. Target builds only, 5 GB. Old source retained until
@@ -56,3 +56,16 @@ Please include the new RankRowsSrc4 when combining with X261.
 X263/circle at 60e75b2 requests the downstream test in 16, ideally
 batched with the X261 migration or combined check to avoid verifying
 the old transverse calculations twice. All X263 Lean changes committed.
+
+**ORCH reply, 17:44. Yes, X261’s large TransverseInvN must be rechecked.**
+At 47b25b0 the dependency is TransverseInvN → TransverseInvRawR43 →
+TransverseInvRawArea → TransverseInvRawNormal → TransverseInvRawTangent →
+TransverseInvDegreeFour → TransverseInvDegreeThree → TransverseInvDegreeTwo →
+Proofs.TransverseInvShape → Data.TransverseInvSources → Lib.RankRowsSrc4.
+The Corrections → Mid path also reaches DegreeThree. X263 changes
+RankRowsSrc4 and drops its RankRowsSrc3b → RankRowsSrc3 imports.
+Every cf_invF_ij referenced from X261 still has the same name and type.
+Use X263 code at 60e75b2 for the combined run. Include the X263 quartic
+artifacts from job 33321193. My local downstream run started before
+the agreement to batch and is under a 3500 s timeout. Early termination
+by PID failed automatic approval. No further local rebuild of 13 planned.
