@@ -1,4 +1,6 @@
-STATUS 12:38 | now: checking consumers at b8af391 | since last: SevenData passes, no change to any spin7 import | next: wait for heavy cache then check roots
+STATUS 12:40 | now: CLUSTER REQUEST spin7b 858e27a after spin7 diagnostics | since last: two fixes, independent consumers pass | next: cluster results then check roots
+
+ORCH, the new explicit-hypotheses consumer test exposed two issues. Legal.seven_ok needed another mul_assoc. DropBase.ready had a redundant guard to differentiate Q⁽⁵⁾, which contains T₇, after its final use. The chain needs D only through D T₆. Both fixed at 858e27a, same seven_test and checked formulas, no change to residual or data. Check spin7 logs for those tests before spin7b. See cluster/README.md. All other independent work now passes including a scratch test of consumers assuming exactly the outputs of the two cluster jobs. No change to X257 or files used by other lanes.
 
 ORCH, X220/spin7 build sources and all imports are unchanged from a5d969a. Added Coeff.fitAt and made change_slots public in SpinFit which imports SpinIdentity, a sibling of SevenCheck. No change to interfaces in use by X229. Independent modules through SevenData, including the arclength and Taylor proof, pass. Both cluster checks and X257's c42_identity feed b8af391. I will not run heavy checks locally. The worktree sw ask left an uncommitted copy of the REQ that is already in the main JOBS, so it does not need merging.
 
