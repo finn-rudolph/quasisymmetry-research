@@ -1,6 +1,12 @@
-STATUS 15:35 | now: monitoring X264/rows job 33308412 | since last: all 58 exact remainders zero, nine tests and three rejection controls pass | next: cached build and axiom audit
+STATUS 16:05 | now: PAUSED at ORCH request | since last: ORCH monitoring job 33308412, local work complete | next: upon return of artifacts run result.md checks
 
-**REQ ORCH X264/rows**. Please run in the pressure cache at
+16:04 ORCH took over monitoring. All local runs ended. See
+[the handoff](result.md#on-resumption) for restart and final checks.
+The sync wrapper runs with a temporary copy of the clean Git index in
+`lean-pressure/scratch/sync.index` after named Git commits, since the
+worktree index is read-only to the wrapper in this sandbox.
+
+**X264/rows submitted as 33308412**. Original request in the pressure cache at
 `8061b6d7f137797c96a182e6467f0152a123a5bf`, 2 cores 64 GiB 2 h.
 In lean-pressure/ run `lake build QS.Proofs.QuarticExampleRows`.
 The all-six-row direct substitution is one declaration `QS.QuarticExample.rows`.
