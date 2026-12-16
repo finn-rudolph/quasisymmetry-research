@@ -67,7 +67,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   remaining witnesses are 20–30. For controls see X178–X181 reviews.
 - X221 uses X220’s eight lift modules from `7f75351` at `fc88b08`. X242
   has X243’s direct expansion from `4e5c76f` at `e992da2`. Keep identical
-  copies in sync until integration.
+  copies in sync until integration. X229 uses all 27 X220 lift modules
+  from `773271e` at `52f3205`.
 - Preserve X224’s dependency on the X218 files staged in `7725ac2`. Check
   the final consumers, since the scalar module changed after its first test.
 - For 13 track X226’s remaining norm estimates. Use X227’s data move notes.
