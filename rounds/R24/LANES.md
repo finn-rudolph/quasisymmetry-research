@@ -1,4 +1,4 @@
-Last updated 2026-12-16 14:24 by the orchestrator
+Last updated 2026-12-16 14:26 by the orchestrator
 
 # Round 24: lanes
 
@@ -79,8 +79,6 @@ From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The fo
 X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md), Astra xhigh, deferred until full-proof profiling.
 
 X260 reserved for [the support estimates in 28](../../swarm/X260/BRIEF.md), Astra xhigh, after X255 integrates.
-
-X261 reserved for [moving the generated calculations for 13](../../swarm/X261/BRIEF.md) after 23, Astra xhigh.
 
 X263 reserved for [the mixed calculations in 14](../../swarm/X263/BRIEF.md) after 13, Astra xhigh.
 
@@ -253,3 +251,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X259 | projective directions and the moving conic in 20 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 13:32, 5 h | ENDED. Integration pending. [Principal faces and the moving conic proved](../../swarm/X259/result.md). Astra 31,898,338 tokens. |
 | X254 | moving the large checks for 23 to Data | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 13:41, 5 h | RUNNING. [Brief](../../swarm/X254/BRIEF.md). Justify remaining large files, remove obsolete splits and repair the generator. Await X240 on both endpoints. |
 | X262 | grouping pressure inputs by mathematical identity | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 14:14, 5 h | RUNNING. [Brief](../../swarm/X262/BRIEF.md). Consolidate M213 tables, remove legacy size conditions and check the remaining pressure generators. |
+| X261 | grouping the transverse calculations for 13 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-16 14:26, 5 h | RUNNING. [Brief](../../swarm/X261/BRIEF.md). Inspect the previously merged X204, X226 and X227 families. Group by mathematical identity and remove arbitrary partitions. Integrate after 23. |
