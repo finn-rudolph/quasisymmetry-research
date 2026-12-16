@@ -97,8 +97,10 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - Preserve the base cache `out/ORCH/checkX190/run-33126660-0/project/lean-pressure`
   and successful attempts needed for pending merges. Check file counts in
   `~/orcd/.quota`. Use [cluster rules](../../rules/CLUSTER.md) for cleanup.
-  Local `swarm/.state/<ID>.artifacts` holds outputs for X227 and X243.
-  Check source hashes and let Lake verify freshness.
+  Local `swarm/.state/<ID>.artifacts` holds verified builds. X256 and X256lift
+  cover 13. X257c42 and X224end hold the latest tests of 21 and 20.
+  Check source hashes and let Lake verify freshness. Reclaim redundant
+  private builds promptly. The quota report may lag by half an hour.
 - For the final sandbox see [the replay driver](cluster/pressure_replay.sh).
   Keep `~/lean/mathlib_base` and `~/lean/final_pressure_436` available.
 - The [vacuum comparator diagnosis](../../rounds/R24/N_comparator.md) is separate.
