@@ -268,6 +268,10 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Proofs.PlaceMixtureJCheck)
     roots=(QS.PressurePlace.LiftJet.Spin.Pull.Branch.{qSlow,qMain,qExc,detMain,detExc}) ;;
+  X261:2e3e3c4)
+    export LEAN_NUM_THREADS=8
+    targets=(QS.Data.TransverseInvN)
+    roots=(QS.RankTransverse.V.Flow.{val_R43,identity_N}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)

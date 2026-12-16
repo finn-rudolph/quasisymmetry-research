@@ -120,6 +120,7 @@ case ${3:-audit} in
                grep -Fq "Target checks X238 eb1cfa2" "$cache_root/slurm-$cache_job.out" ;;
              X262:7d02856) job=X262/inputs ;;
              X229:237de8c) job=X229/pull ;;
+             X261:2e3e3c4) job=X261/direct ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;

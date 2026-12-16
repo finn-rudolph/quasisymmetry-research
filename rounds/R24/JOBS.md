@@ -567,3 +567,6 @@ report).
 | 12-16 14:31 | X220/spin7b | NOTE | 33299280 | Removed the redundant .lake/build of run-33299280-0 in pool via cluster_rm.sh. Kept inputs, measurements and logs. |
 | 12-16 14:31 | X245/q5 | NOTE | 33299279 | Removed the redundant .lake/build of run-33299279-0 in pool via cluster_rm.sh. Kept inputs, measurements and logs. |
 | 12-16 14:31 | X257/fiveClean | NOTE | 33299277 | Removed the redundant .lake/build of run-33299277-0 in pool via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 14:35 | ORCH/M120archive | SUB | 33300879 | Verify six certificates in pool against the logged hashes before user-requested scratch removal. Reuse the existing degree 21 copy. |
+| 12-16 14:32 | X261/direct | REQ | - | Cached lake build QS.Data.TransverseInvN at 2e3e3c4, direct R43 and N, 8 cores 192 GB 4h. Retain cache for the complete migration. (swarm/X261/cluster/README.md) |
+| 12-16 14:36 | ORCH/cleanup | NOTE | - | User requested removal of scratch worktree lean_X134f at b4dd6b8e7. Saved the sole staged diff locally and removed the worktree with cluster_rm.sh. Verified unregistered and absent. |
