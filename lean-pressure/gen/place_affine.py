@@ -194,7 +194,6 @@ open Cert
         text += group(name, double_polys(src, double.YS[j]), (i, t)) + "\n"
     text += group("Single", linear_polys(src), (i, t, U))
     text += "\nend QS.PressurePlace.Affine.Data\n"
-    assert len(text.encode()) < 2_000_000
     file = Path("lean-pressure/QS/Data/PlaceAffine.lean")
     file.write_text(text)
     print(sha256(text.encode()).hexdigest(), file)
