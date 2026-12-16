@@ -92,6 +92,10 @@ case "$lane:${revision:0:7}" in
              QS.Proofs.ParticularAlgPositive QS.Proofs.ParticularAlgebraicity)
     roots=(QS.ParticularAlg.Fast.Rows.Code.Low.{residual_checks,scalarChecks}
            QS.ParticularAlg.Fast.Rows.{Bridge.projections,third,exclusion}) ;;
+  X243:ead2967)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.ClockCurveBranchTest QS.Lib.ClockCurveBranchLate QS.Lib.ClockCurveBranchShort)
+    roots=(QS.ClockCurve.Curve.Branch.Check.{vq,vc,vm,vn,P,halfM,halfN,rQ,rC,midQ,midC,halfQ,halfC}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
