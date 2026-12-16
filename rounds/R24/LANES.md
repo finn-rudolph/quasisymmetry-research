@@ -1,4 +1,4 @@
-Last updated 2026-12-16 13:44 by the orchestrator
+Last updated 2026-12-16 13:59 by the orchestrator
 
 # Round 24: lanes
 
@@ -22,7 +22,8 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 - User approved the [staged cleanup](../../swarm/X252/result.md) at 14:40 on 15 Dec.
   [Calculation index](../../lean-pressure/CALCULATIONS.md). Keep named applications in Proofs.
   Finish X225. Defer X250’s shortcut for 23 unless a real obstacle appears.
-  1. X254 handles 23. Keep the two endpoint decisions open until X240’s tests finish.
+  1. X254 checks whether the large generated files for 23 are needed at all.
+     Remove unnecessary intermediates. Use X240 for the two endpoint decisions.
   2. X261 moves 13's checks together, including the 142 X227 outputs and
      the X204 and X226 scripts that read Lean files.
   3. Move 14's large checks after 13. Keep the index and generator links current.
@@ -235,4 +236,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X245 | the two harmonic filters in 25 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-16 13:17, 5 h | RUNNING. [Brief](../../swarm/X245/BRIEF.md). Coordinate shared inputs with X257 and keep both phases in the forced harmonic equations. |
 | X258 | the shared equations for four mixed pole tests in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 13:29, 5 h | RUNNING. [Brief](../../swarm/X258/BRIEF.md). Use one projection for each profile and verify the link to the four applications. |
 | X259 | projective directions and the moving conic in 20 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 13:32, 5 h | RUNNING. [Brief](../../swarm/X259/BRIEF.md). Use a common argument for the angular chart and its overlap with the direction cover. |
-| X254 | moving the large checks for 23 to Data | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 13:41, 5 h | RUNNING. [Brief](../../swarm/X254/BRIEF.md). Repair the generator and move the verified calculations. Await X240 on both endpoints. |
+| X254 | moving the large checks for 23 to Data | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 13:41, 5 h | RUNNING. [Brief](../../swarm/X254/BRIEF.md). Justify remaining large files, remove obsolete splits and repair the generator. Await X240 on both endpoints. |

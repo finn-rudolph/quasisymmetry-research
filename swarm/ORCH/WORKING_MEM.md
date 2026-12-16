@@ -34,17 +34,23 @@ steps before making decisions. Carry this restart instruction into every handoff
   Reopening a frozen careful statement requires the user's approval. Preserve
   `lean/` for (N). Keep the pressure package and its caches independent.
   The pressure target is smooth. Leave the C⁶ route aside.
-- Proof writers may take a shorter route to the same target. Look for a common
-  argument before expanding cases. Separate large certificates from the lemmas
-  that apply them. Keep bulky generated checks in `QS/Data/` with generators,
-  hashes and links from [the calculation index](../../lean-pressure/CALCULATIONS.md).
-  Check placement before combining branches, including older worktrees.
-  A `Proofs/` prefix in a brief never applies to bulk generated material.
-- Make proofs easy for a fresh agent to trace. No line-count target.
-- Prefer the simplest check that passes on an academic cluster. Try a direct
-  check there before splitting. A few hundred GB is acceptable. Local caps are
-  for scheduling. Optimize only for a real obstacle and raise costly tradeoffs
-  with the user. During outages defer large checks and use slots for other work.
+- **Every pressure proof and handoff, including inherited work.** Before
+  generating, moving or merging a large calculation, ask whether the files
+  are needed at all. Prefer a shorter mathematical proof or compute directly
+  from the inputs in Lean. Remove unnecessary intermediate tables and splits.
+  Check whole families, including existing files on main and older branches.
+  Record why any large generated family must remain. Check this in every brief.
+- **No workstation memory target.** The old 4 GB and 64 GB thresholds are
+  obsolete. Local caps only schedule jobs. Try the simplest direct check on
+  the cluster first. A few hundred GB is fine. Split a calculation only for a
+  demonstrated obstacle. A file size limit can require separate inputs while
+  retaining one check. During outages defer large builds. Take simple speedups.
+  Larger optimization needs a measured benefit that justifies complexity.
+- Put all remaining bulky generated algebra and checks in `QS/Data/` with
+  generators in `gen/`, commands and hashes in the register and links in
+  [the calculation index](../../lean-pressure/CALCULATIONS.md). Keep short
+  applications in `QS/Proofs/`. This overrides old brief prefixes. Aim for
+  proofs a fresh agent can trace. No line-count target.
 - Trust incremental builds. No local clean build. Run one cached
   `swarm/sw lean-pressure ORCH check.sh` per combined revision before merging.
   Reserve the full six-kernel `--paranoid` comparison for the final cluster run
@@ -85,10 +91,10 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   at `48790e5` is the cache for the new Data module path.
   Keep the three X219 proofs staged at `177652e` and their cache (`X219stage`).
 - For X240 collect Slurm **batch step** CPU records for all trials.
-  Relay the two endpoint results to [X254](../X254/BRIEF.md). Never regenerate
-  X209 endpoints in place before repairing the generator. It can replace two proofs with admissions.
+  Relay endpoint results to [X254](../X254/BRIEF.md). Do not regenerate X209
+  endpoints in place until the generator preserves both proofs.
   Defer X250's projection shortcut unless blocked. Then [X261](../X261/BRIEF.md)
-  moves the large checks for 13, followed by a separate move for 14. Defer X236 until full profiling.
+  handles 13, followed by 14. Defer X236 until full profiling.
 
 ### Recovery
 

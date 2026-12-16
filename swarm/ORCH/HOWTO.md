@@ -334,6 +334,13 @@ When a lane runs in a worktree, put its absolute checkout root on one line in
 `swarm/.state/<ID>.worktree` in the main checkout. Status and the watcher
 then read the lane's own notes.
 
+Carry the [standing decisions](WORKING_MEM.md#decisions-of-the-user) into
+every handoff and brief. First ask which tables, subdivisions and certificates
+can be omitted by using a simpler proof or checking a defining expression
+directly. Reassess inherited files on main as well as additions. The old
+workstation memory targets are obsolete. Use the cluster for direct tests.
+Record the concrete reason for any substantial generated family that remains.
+
 In every proof brief specify that any module prefix in Proofs or Lib
 applies to the argument and its short applications. Put bulky generated
 tables and checks in `lean-pressure/QS/Data/`, with their generators under
