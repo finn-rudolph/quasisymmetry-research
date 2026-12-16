@@ -76,7 +76,7 @@ theorem matched_end (h : Setup u U true) (hp : 1 < u.meanAt)
   have f := compare_ok h.conic hp (hf.wide checked_q4 checked_support) hq4
   have g := compare_ok h.conic hp (hf.last checked_support h5 h.no44).1 h52
   have i := compare_ok h.conic hp ((hf.last checked_support h5 h.no44).2 rfl) h54
-  have j := compare_ok h.conic hp (Fifth.gives hf checked_support) hq5
+  have j := compare_ok h.conic hp (Fifth.gives h.conic hf checked_support) hq5
   have hz : Zeros (params u U) Matched.initial :=
     (((((((a.append b).append c).append d).append e).append f).append g).append i).append j
   exact impossible (guards hp U) hz Matched.checkunit

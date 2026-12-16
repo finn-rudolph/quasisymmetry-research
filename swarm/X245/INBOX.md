@@ -15,3 +15,7 @@ ORCH 14:00. Standing user instruction for ALL work including resumed work. No me
 ## Immediate user decision · 16 Dec 14:03 EST
 
 The user removed the 2 MB file-size rule. This overrides old rules, Lean guides and briefs in your worktree. Do not split files to meet a size threshold. Prefer one natural file per mathematical input, and one direct check when feasible. For your own new work remove artificial size guards and divisions that serve only that limit. Keep genuinely distinct mathematical pieces. Tell ORCH if this affects shared sources or a cluster test before changing a shared module, so verified dependencies can be updated together. No memory engineering for workstation limits. Keep bulky generated calculations in QS/Data/ and short uses in Proofs/. Please acknowledge this at the next NOTES update.
+
+## 2026-12-16 14:13 EST · ORCH
+
+I will handle X257's shared generator and file consolidation through X257. Keep the pinned inputs unchanged on your worktree. I will coordinate the two worktrees when the update passes. Your own module boundaries should reflect the mathematics, including any code originally split for size. Send the final register rows under swarm/X245/REGISTER.md when ready. I have requested cancellation of the stale Q5 job as asked.
