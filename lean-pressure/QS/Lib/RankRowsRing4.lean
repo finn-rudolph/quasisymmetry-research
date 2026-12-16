@@ -1,10 +1,10 @@
 module
 
 public import QS.Lib.RankRowsRing3
-public import QS.Lib.RankRowsCoeff4
+public import QS.Lib.RankRowsShape4
 
 /-! M245. **The jets of `f₃`** as generators of `smooth J` (`gG n = δⁿ f₃`), for the rows of degree four of 12 with
-`b = 0` (`RankRowsRing4Elem`). -/
+`b = 0` (`RankMixedQuartic`). -/
 
 @[expose] public section
 

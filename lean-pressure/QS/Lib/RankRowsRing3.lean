@@ -1,14 +1,14 @@
 module
 
 public import QS.Lib.RankRowsTwo
-public import QS.Lib.RankRowsCoeff3
+public import QS.Lib.RankRowsShape3
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
 /-! M245. **Differential generators** of M201's ring `smooth J` for the rows of 12 with `b = 0` under the tilt law:
 `w = k²`, `iw = 1/k²`, `xₙ = Dⁿ(Dk/k)`, `y₀ = τ - I`, `yₙ = Dⁿτ`, `s`, `fₙ = Dⁿf₂`, with
 `Dw = 2 w x₀`, `D iw = -2 iw x₀` (from `k · (1/k) = 1`) and `Ds = -h - 2 y₀ iw` (tilt law). Every coefficient of
-the recursion through degree three is a polynomial in these generators (`RankRowsRing3Elem`). -/
+the recursion through degree three is a polynomial in these generators (`RankMixedCubic`). -/
 
 @[expose] public section
 
@@ -98,6 +98,34 @@ theorem ev_gF1 (hb : d.c.b = 0) (x : J) : ev x (gF d hreg.isOpen 1) = deriv (d.f
   RankDisk.Rep.deriv hreg.isOpen (rep_f hreg hb) x
 
 end regular
+/-- Shared gauge for both binormal cases. Leave the mixed coefficient and all
+derivatives of the free quadratic term arbitrary. -/
+structure LFrame (d : Data) (J : Set ℝ) : Prop where
+  reg : d.RegularOn J
+  ric : d.RiccatiOn J
+  hL : d.c.InL
+  hd : d.c.d₃ = 0
+
+namespace LFrame
+
+variable (H : LFrame d J)
+
+theorem hh (H : LFrame d J) : d.c.h = 1 := H.hL.1
+theorem hb (H : LFrame d J) : d.c.b = 0 := H.hL.2.1
+theorem hj (H : LFrame d J) : d.c.j = 0 := H.hL.2.2.1
+
+include H
+
+theorem tau (p : J) : d.τ p = ev p (gy d H.reg.isOpen 0) + d.c.I := by
+  rw [ev_gy0 H.reg p, sub_add_cancel]
+
+theorem tilt (p : J) :
+    deriv d.s p = -1 - 2 * ev p (gy d H.reg.isOpen 0) * (d.K p)⁻¹ := by
+  rw [H.ric p p.2, H.hh, H.hb, ev_gy0 H.reg p, div_eq_mul_inv]
+  ring
+
+end LFrame
+
 
 end
 

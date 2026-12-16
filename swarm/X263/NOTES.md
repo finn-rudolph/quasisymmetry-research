@@ -1,4 +1,22 @@
-STATUS 16:04 | now: testing direct curl identities | since last: traced M245 and X190 inputs | next: shared cubic and unsplit R42, inventory X201
+STATUS 16:40 | now: testing R30 pivot | since last: whole-row and shared cubic Lean checks pass through 15's scaled rows | next: unsplit quartic and pole checks
 
-Base 27814b6 in private X263 worktree. No frozen changes. Target builds only, 5 GB.
-Test replacements in lean-pressure/scratch before removing existing calculations.
+Private branch X263 based on 27814b6. All 55 Proofs and 9 Lib modules traced.
+No gap or frozen changes. Target builds only, 5 GB. Old source retained until
+replacements pass. In particular do not merge this intermediate tree.
+Read BRIEF.md and the lane rules. The controller's restart rules in AGENTS.md
+apply to the orchestrator after compaction.
+
+- First trial on the old X190 inputs proved R42 by field_simp and ring directly,
+  without the high42 intermediate and its blocks. One such row took about 16 min.
+- The new generators are lean-pressure/gen/rank_mixed_{rows,disk,orders,projection,face}.py.
+  Lean builds the 4 whole row maps, 43 source coefficients, common cubic
+  representatives, R32, R31 and all three e=d3=0 slice comparisons. The
+  R30 check left derivatives inside sums. Retesting with map_add before
+  substituting Df₂, and planning to request the full unsplit quartic on cluster.
+- compare.py replays all 640 row terms, the X190 solves and the free M245 cubic
+  curls, the old projection, Taylor, face and 3 matrix checks. Extended to also
+  compare the 18 pole conclusions, rerun pending. REGISTER.md from register.py
+  lists provisional hashes and the exact 56 superseded files.
+- Scratch logs in lean-pressure/scratch. Use bash lean-pressure/scratch/build.sh
+  <name> <targets...> for capped tests. next.sh assembles the pole tests and
+  final.sh builds targeted roots and runs the prints in axioms.lean.txt.

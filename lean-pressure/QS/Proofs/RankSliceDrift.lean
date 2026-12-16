@@ -16,8 +16,8 @@ single travelling wave if `k` varies.
 
 The free identity `FreeIdentitiesOn` of 12 (second conjunct of `QS.RankOneDisk`) enters as a
 hypothesis `free`, only through its recentered `R₂₁`. The moment laws come from
-`RankSlice.moment_laws` (open, exact row computation) and the travelling wave from
-`IsDriftSystem.travelling_wave` (open only through `drift_arc_S_const`). -/
+`RankSlice.moment_laws` (the exact row computation in `RankSliceRows`) and the travelling wave from
+`IsDriftSystem.travelling_wave` (using `drift_arc_S_const`). -/
 
 namespace QS.RankSlice
 

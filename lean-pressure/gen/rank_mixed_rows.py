@@ -355,7 +355,7 @@ def compose(A, table):
     return red(A.compose(*gens))
 
 
-def pivots():
+def pivots(*, substitutions=None):
     """Prescriptions and pivots of X157/lproject (2) on the actual Lean rows, L with e != 0."""
     global DER
     R, _ = rows(4)
@@ -375,6 +375,7 @@ def pivots():
 
     A2, B2 = prescribe(R[(2, 0)], 2)
     print('pivot of Df2 in R20:', A2)
+    assert red(A2 - 2 * K) == 0
     fd2 = red(-B2 * iK * fmpq(1, 2))
     print('prescribed Df2 uses', fjets(fd2))
     # D f2_i -> derivatives of the prescription (fd2 has no f-jets)
@@ -392,9 +393,12 @@ def pivots():
         jets3.append(compose(Dc(jets3[-1]), table))
     for i in range(5):
         table[f'f3_{i + 1}'] = jets3[i]
+    if substitutions is not None:
+        substitutions.update(table)
     out = {}
     for key in [(3, 1), (3, 2), (4, 2), (4, 3)]:
         r = compose(R[key], table)
+        assert set(fjets(r)) <= {'f2_0'} and r.degrees()[idx['f2_0']] <= 1
         out[key] = r
         print('after prescriptions row', key, 'terms', len(r), 'uses', fjets(r),
               'deg in f2_0', r.degrees()[idx['f2_0']], 'deg in f3_0', r.degrees()[idx['f3_0']])
@@ -411,12 +415,16 @@ def pivots():
 SNAMES = ['w', 'iw', 'm', 'f'] + [f'x{i}' for i in range(N + 1)] + [f'y{i}' for i in range(N + 1)]
 SNAMES += ['e', 'I', 'P', 'P1', 'A1', 'a3'] + [f'H{i}{m_ - i}' for m_ in (4, 5) for i in range(m_ + 1)]
 SNAMES += ['k0', 'ik']
+# Unprescribed jets for the common cubic calculation and the value of f₃
+# in the degree-four solves. None survives in the final polynomials.
+EXTRA = ['f2_1', 'f2_2', 'f2_3', 'f3_0']
+SNAMES += EXTRA
 sctx = fmpq_mpoly_ctx.get(SNAMES)
 sg = dict(zip(SNAMES, sctx.gens()))
 sidx = {n: i for i, n in enumerate(SNAMES)}
 
 
-def to_state(A):
+def to_state(A, *, free=False):
     """Jets (k_i, ik, T_i, s, f2_0) -> (k0, ik, x_i, y_i, m, f); then k0^(2q) -> w^q, ik^(2q) -> iw^q."""
     # k_i = k0 P_i(x), P_1 = x0, P_{i+1} = D P_i + x0 P_i
     Ps = [sctx.constant(1)]
@@ -434,6 +442,8 @@ def to_state(A):
     table['ik'] = sg['ik']
     table['s'] = -sg['m']
     table['f2_0'] = sg['f']
+    if free:
+        table.update((n, sg[n]) for n in EXTRA)
     for n in ['e', 'I', 'P', 'P1', 'A1', 'a3'] + [f'H{i}{m_ - i}' for m_ in (4, 5) for i in range(m_ + 1)]:
         table[n] = sg[n]
     for n in names:
@@ -540,20 +550,16 @@ def lean_terms(B):
     return terms
 
 
+def balanced(items, combine):
+    """Use the same addition tree for a row and its order estimates."""
+    if len(items) == 1:
+        return items[0]
+    i = len(items) // 2
+    return combine(balanced(items[:i], combine), balanced(items[i:], combine))
+
+
 def lean_join(terms):
-    if not terms:
-        return '  0'
-    lines = []
-    cur = '  ' + terms[0]
-    for t in terms[1:]:
-        piece = ' + ' + t
-        if len(cur) + len(piece) > 110:
-            lines.append(cur)
-            cur = '    ' + t if False else '    + ' + t
-        else:
-            cur += piece
-    lines.append(cur)
-    return '\n'.join(lines)
+    return balanced(terms, lambda a, b: f'({a}\n    + {b})')
 
 
 def reduced():
@@ -578,9 +584,6 @@ DOC = {
     'r42': '`R₄₂` after `R₂₀ = R₃₀ = 0`: affine in `f = f₂`; `f₃` and `f₄` do not occur.',
     'r43': '`R₄₃` after `R₂₀ = R₃₀ = 0`: affine in `f = f₂`; `f₃` and `f₄` do not occur.',
 }
-
-
-CHUNK = 24
 
 
 def emit(conv, path):
@@ -609,7 +612,7 @@ namespace QS.RankMixed.Data
 
 noncomputable section
 
--- every row takes the same state arguments, not all of which occur in every chunk
+-- The prescription fd2 uses the common signature but is independent of f.
 set_option linter.unusedVariables false
 
 variable {{R S : Type*}} [CommRing R] [Algebra ℝ R] [CommRing S] [Algebra ℝ S]
@@ -622,22 +625,16 @@ variable {{R S : Type*}} [CommRing R] [Algebra ℝ R] [CommRing S] [Algebra ℝ 
     msig = '(φ : R →ₐ[ℝ] S) (c : QS.RankOne.Profile) (w iw m f : R) (x y : ℕ → R)'
     for name in ['fd2', 'r31', 'r42', 'r43']:
         terms = lean_terms(conv[name])
-        chunks = [terms[i:i + CHUNK] for i in range(0, len(terms), CHUNK)]
-        if len(chunks) <= 1:
-            body.append(f'/-- {DOC[name]} -/\ndef {name} {sig} :=\n' + lean_join(terms) + '\n')
-            body.append(f'theorem {name}_map {msig} :\n    φ ({name} {args}) = {name} {margs} := by\n'
-                        f'  simp only [{name}, map_add, map_mul, map_pow, AlgHom.commutes]\n')
-            continue
-        for i, ch in enumerate(chunks):
-            body.append(f'/-- Terms {i * CHUNK + 1}–{i * CHUNK + len(ch)} of `{name}`. -/\n'
-                        f'def {name}_{i} {sig} :=\n' + lean_join(ch) + '\n')
-            body.append(f'theorem {name}_{i}_map {msig} :\n    φ ({name}_{i} {args}) = {name}_{i} {margs} := by\n'
-                        f'  simp only [{name}_{i}, map_add, map_mul, map_pow, AlgHom.commutes]\n')
-        total = ' +\n    '.join(f'{name}_{i} {args}' for i in range(len(chunks)))
-        body.append(f'/-- {DOC[name]} ({len(terms)} terms) -/\ndef {name} {sig} :=\n  {total}\n')
-        maps = ', '.join(f'{name}_{i}_map' for i in range(len(chunks)))
+        large = name in ('r42', 'r43')
+        if large:
+            body.append('-- Elaborate the whole fourth-degree curl as a single polynomial.\n'
+                        'set_option maxHeartbeats 4000000 in')
+        body.append(f'/-- {DOC[name]} ({len(terms)} terms) -/\ndef {name} {sig} :=\n  {lean_join(terms)}\n')
+        if large:
+            body.append('-- Map the homomorphism through every monomial of this row.\n'
+                        'set_option maxHeartbeats 4000000 in')
         body.append(f'theorem {name}_map {msig} :\n    φ ({name} {args}) = {name} {margs} := by\n'
-                    f'  simp only [{name}, map_add, {maps}]\n')
+                    f'  simp only [{name}, map_add, map_mul, map_pow, AlgHom.commutes]\n')
     tail = '\nend\n\nend QS.RankMixed.Data\n'
     open(path, 'w').write(head + '\n'.join(body) + tail)
     print('wrote', path, hashlib.sha256(open(path, 'rb').read()).hexdigest())

@@ -1,6 +1,6 @@
 module
 
-public import QS.Lib.RankRowsSrc3b
+public import QS.Lib.RankRowsJet3
 public import QS.Lib.RankDiskRecenter
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
@@ -40,6 +40,30 @@ def Z₃ (d : Data) : Triple := ⟨(V₃ d).N + n₃ d, (V₃ d).L, (V₃ d).T�
 def l₃ (d : Data) : Poly := integralV (degreePart (d.areaResidual (Z₃ d)) (3 - 1))
 
 variable {d : Data}
+/-- `R₃₁` is the curl coefficient `(1,1)` of `before 3` (`b = 0`: the free change of the third column has no
+`uv` term). -/
+theorem row_three_one (hb : d.c.b = 0) (l : ℝ) :
+    d.row 3 1 l = 2 * coeff (d.E₂ (d.before 3)) 2 1 l - 2 * coeff (d.E₁ (d.before 3)) 1 2 l := by
+  have h := change_coeff (d := d) (m := 3) (by norm_num) (d.selectFree 3 (d.before 3)) (i := 1)
+    (by norm_num) l
+  have e1 : d.row 3 1 l = coeff (d.residual (Data.addFree 3 (d.before 3)
+      (d.selectFree 3 (d.before 3))) 3) (3 - 1 - 1) 1 l := rfl
+  have e2 : coeff (d.increment 3 (d.selectFree 3 (d.before 3))) (3 - 1 - 1) 1 = 0 := by
+    simp only [Data.increment, Nat.reduceSub, pow_one]
+    simp (config := { decide := true }) only [cf_sub, cf_mul_20, cf_mul_11, cf_mul_10, cf_mul_01, cf_pow_two,
+      cf_mul_00, cf_axial, cf_u, cf_v, ↓reduceIte, true_and, and_true, false_and, and_false, mul_zero,
+      zero_mul, add_zero, zero_add, mul_one, one_mul, zero_sub, sub_zero, sub_self]
+    funext x
+    simp [hb]
+  have e3 : d.initial 3 1 = coeff (du (d.E₂ (d.before 3))) 1 1 -
+      coeff (dv (d.E₁ (d.before 3))) 1 1 := by
+    simp only [Data.initial, Data.residual, Nat.reduceSub]
+    rw [cf_degreePart, ite_eq_left (by norm_num), cf_sub]
+  rw [e1, h, e2, e3, cf_du, cf_dv]
+  simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.zero_apply, Pi.one_apply,
+    Pi.natCast_apply, Pi.ofNat_apply, Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat]
+  ring
+
 
 theorem S₂_N (d : Data) : (S₂ d).N = u + n₂ d := rfl
 theorem S₂_L (d : Data) : (S₂ d).L = v - l₂ d + axial (d.f 2) * u ^ 2 := rfl

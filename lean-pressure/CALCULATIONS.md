@@ -120,31 +120,48 @@ These are [`Projective.curves`](QS/Proofs/TransverseAlgFamilies.lean),
 
 ## 14. [Binormal kernel with mixed cubic](statements/BinormalMixedRigidity.md)
 
-**Reduced rows.** In gauge L with $e\ne0$ and $w=k^2>0$,
-[`row32_identity` and `reduced_rows`](QS/Proofs/RankMixedRows.lean)
-connect the disk recurrence to [polynomials on jets](QS/Data/RankMixedRowData.lean)
-from [`rank_mixed_rows.py`](gen/rank_mixed_rows.py).
-[`row32_exact`](QS/Proofs/RankMixedLowThree.lean) uses a
-[polynomial cofactor](../swarm/M245/scripts/gen_ring3.py) of $w w^{-1}-1$
-in the [generated proof](../swarm/M245/scripts/gen_final3.py). It gives $Da=\varphi$
-when $R_{20}=R_{21}=R_{32}=0$ on the open arc.
-Solving $R_{20}=R_{30}=0$ with [pivots](QS/Proofs/RankMixedFourPivot.lean)
-$2w,3w$ throughout the arc permits differentiation of the formulas for
-$Df_2,Df_3$.
-The [cubic](../swarm/M245/scripts/gen_ring31.py) and
-[fourth-degree](../swarm/X190/emit.py) generators produce the comparisons
-[`row31_point`](QS/Proofs/RankMixedLowThreeOne.lean),
-[`eqR42`](QS/Proofs/RankMixedFourRow42.lean) and
-[`eqR43`](QS/Proofs/RankMixedFourRow43.lean).
+**From the disk to the rows.** Start at
+[`row32_identity` and `reduced_rows`](QS/Proofs/RankMixedRows.lean).
+The [disk generator](gen/rank_mixed_disk.py) supplies
+[coefficients of the sources](QS/Data/RankRowsSources.lean) and
+[smooth representatives of the triangular solves](QS/Data/RankMixedCubic.lean).
+Lean extracts each coefficient from the recurrence and uses `Rep.deriv`
+on earlier solves. The two cubic rows still have free derivatives of $f_2$.
+This also gives [the three scaled rows of 15](QS/Proofs/RankMixedLowSlice.lean)
+at $e=d_3=0$, with factors $w,3w,6w$ for $w=k^2$.
 
-**Moving arcs.** [`MixedArc.formal`](QS/Proofs/MixedArcFinish.lean) uses
-[pole comparisons](../swarm/X201/rows.py) and [weight bounds](../swarm/X201/weights.py).
-In the high projection case, the poles of $x^2$ and $y^2$ cancel at
-leading order in $G=x^2+y^2$. With $w/G$ and $G/m^2$ independent,
-the [leading equation](../swarm/X201/face.py) leaves three branches.
-[`Point.impossible`](QS/Proofs/MixedArcHigh.lean)
-excludes each by [generated Taylor comparisons](../swarm/X201/branches.py).
-For example, [branch zero](QS/Proofs/MixedArcBranch0.lean) uses
-[`nonzero_det` and `obstruction`](QS/Proofs/MixedArcBranch0Matrix.lean).
-These calculations have no open steps in the
-[proof of 14](QS/Proofs/BinormalMixedRigidity.lean).
+For $e\ne0$, [`row32_exact`](QS/Proofs/RankMixedLowThree.lean)
+keeps the correction $(w/6)D^2 R_{20}$ until $R_{20}=0$ is imposed
+on the arc. Together with $R_{21}=R_{32}=0$ it gives $Da=\varphi$,
+even at $G=x^2+y^2=0$. The pivots $2w,3w$ prescribe
+[$Df_2$](QS/Proofs/RankMixedLowThreeOne.lean) and
+[$Df_3$](QS/Proofs/RankMixedFourPivot.lean) on the open set.
+The latter uses [the initial curl](QS/Data/RankMixedInitial.lean).
+[`row31_point`](QS/Proofs/RankMixedLowThreeOne.lean) and
+[`eqR42`, `eqR43`](QS/Data/RankMixedQuartic.lean) identify the actual
+rows with [polynomials on jets](QS/Data/RankMixedRowData.lean) from
+[`rank_mixed_rows.py`](gen/rank_mixed_rows.py).
+
+**Moving arcs.** [`MixedArc.formal`](QS/Proofs/MixedArcFinish.lean)
+uses [curve expansions](QS/Data/MixedArcCurveRows.lean),
+[orders at poles](QS/Data/MixedArcOrders.lean) and
+[two simultaneous weights](QS/Data/MixedArcWeights.lean).
+[One generator](gen/rank_mixed_orders.py) checks each comparison
+against the complete row, using the pole hypotheses for its factors.
+
+**High projection.** The leading poles of $x^2$ and $y^2$ cancel in $G$.
+For independent $w/G,G/m^2$, the [pullback](QS/Data/MixedArcPullback.lean)
+and [differentiated equation](QS/Data/MixedArcCompatibility.lean)
+give the [angular equation](QS/Proofs/MixedArcFrame.lean).
+The [leading equations](QS/Data/MixedArcFace.lean)
+from [pseudo-division](gen/rank_mixed_face.py) leave
+[three roots](QS/Proofs/MixedArcRoots.lean).
+[`Point.impossible`](QS/Proofs/MixedArcHigh.lean) uses the common
+[Taylor comparison](QS/Data/MixedArcAngularJets.lean) and the obstructions
+at [root zero](QS/Data/MixedArcObstruction0.lean),
+[one](QS/Data/MixedArcObstruction1.lean) and
+[two](QS/Data/MixedArcObstruction2.lean). The
+[projection generator](gen/rank_mixed_projection.py) supplies the
+pullback, compatibility equation, Taylor coefficients and branch checks.
+For instance, [branch zero](QS/Proofs/MixedArcBranch0.lean) uses
+`row_eq`, `turn_eq`, `torque_eq` and `obstruction` at the first deviation.
