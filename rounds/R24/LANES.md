@@ -1,4 +1,4 @@
-Last updated 2026-12-16 18:29 by the orchestrator
+Last updated 2026-12-16 18:30 by the orchestrator
 
 # Round 24: lanes
 
@@ -246,7 +246,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X251 | the weighted section for three projective arguments | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 13:37, 5 h | ENDED. [Direct weighted section accepted](../../swarm/X251/REVIEW.md). Astra 33,263,241 tokens. Referee 2,885,480 tokens. |
 | X252 | publication choices for generated algebra | repository, Astra xhigh, 6-7, 3 GB | 2026-12-15 14:25, 1 h | ENDED. [Review](../../swarm/X252/result.md) and [calculation index](../../lean-pressure/CALCULATIONS.md). Direct Astra follow-up on 2–3. |
 | X224 | the shorter fast point argument in 20 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-15 14:36, 5 h | ENDED. [Angular exclusion proved](../../swarm/X224/result.md). Seventeen inherited lemmas in 20. Astra 74,580,318 tokens. |
-| X240 | matched timings for the generated pressure checks | worktree, Astra xhigh, 12-13, 4 GB | 2026-12-15 14:37, 5 h | PAUSED. 241 min left. [98 pairs](../../swarm/X240/result.md) at ef98fab. Both direct endpoints timed out. Batch CPU data supplied. Ready for report. Preserve report as result_2.md. |
+| X240 | matched timings for the generated pressure checks | worktree, Astra xhigh, 12-13, 4 GB | 2026-12-15 14:37, 5 h | RUNNING. Resumed 12-16 18:30 with 241 min left. [All endpoint measurements returned](JOBS.md). Finalize the minimal record for the calculation index. |
 | X234 | pressure disk examples for 18 and 19 | worktree, Astra xhigh, 12-13, 5 GB | 2026-12-15 14:51, 5 h | ENDED. [Both disk witnesses proved](../../swarm/X234/result.md). Astra 6,145,177 tokens. |
 | X253 | the meridian via the joint atlas in 42 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-15 14:56, 5 h | ENDED. [Meridian transport via 01 proved](../../swarm/X253/result.md) in 42. Astra 10,285,588 tokens. |
 | X238 | the remaining ideal memberships in 27 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 15:15, 5 h | ENDED. [Both ideal memberships and the fixed section proved](../../swarm/X238/result.md). [Joint check closes 27](cluster_out/X238_joint/joint_33299413.txt). Astra 32,128,377 tokens. |
@@ -277,4 +277,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X269 | the two column tests in 28 | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-16 16:23, 5 h | ENDED. [Both column projections proved](../../swarm/X269/result.md). Astra 29,727,531 tokens. |
 | X272 | the normalized section through F in 13 | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 16:38, 5 h | RUNNING. [Brief](../../swarm/X272/BRIEF.md). Construct the normalized section at both angular rates. |
 | X273 | the two polynomial matrices in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 17:09, 5 h | PAUSED. 241 min left. [Projection interface ready](../../swarm/X273/result.md). Await 33331043 and X274. Preserve result_1.md. |
-| X274 | the two Sylvester tests in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 18:11, 5 h | RUNNING. [Brief](../../swarm/X274/BRIEF.md). Prove the reduction and degree lemmas and apply them to both mixed profiles. |
+| X274 | the two Sylvester tests in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 18:11, 5 h | PAUSED. 285 min left. [Symbolic checks passed](../../swarm/X274/result.md). Await 33334038. Preserve result_1.md. |
