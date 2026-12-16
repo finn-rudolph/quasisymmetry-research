@@ -1,4 +1,4 @@
-Last updated 2026-12-16 11:39 by the orchestrator
+Last updated 2026-12-16 11:40 by the orchestrator
 
 # Round 24: lanes
 
@@ -194,7 +194,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X211 | excluding curvature algebraic over the clock | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-15 03:42, 5 h | ENDED. [Reduction accepted](../../swarm/X211/REVIEW.md). 24 lemmas open in 25. Astra 192,155,729 tokens. Referee 6,982,110 tokens. |
 | X207 | the high mode bound for propagation across zero pairing | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-15 03:54, 5 h | ENDED. [High modes and proofs of 34–35](../../swarm/X207/result.md). Astra 65,494,170 tokens. |
 | X230 | audit costs of the pressure proof certificates | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 04:26, 5 h | ENDED. [Cache equivalence accepted](../../swarm/X230/REVIEW.md). Cycle limitation in stock summaries. Astra 12,174,253 tokens. Referee 11,366,634 tokens. |
-| X225 | the last three half-speed certificate proofs in 23 | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-15 05:43, 5 h | ENDED. [Three half-speed checks accepted](../../swarm/X225/REVIEW.md). Astra 109,256,156 tokens. Referee 4,522,599 tokens. |
+| X225 | the last three half-speed certificate proofs in 23 | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-15 05:43, 5 h | ENDED. [Three half-speed checks accepted](../../swarm/X225/REVIEW.md). Astra 58,290,729 tokens. Referee 4,522,599 tokens. |
 | X212 | the first cubic pair | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 06:05, 5 h | ENDED. [26 follows from 20 and 25](../../swarm/X212/result.md). Astra 13,999,145 tokens. |
 | X223 | the boundary curve for transcendental norm | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-15 06:12, 5 h | ENDED. [Boundary reduction accepted](../../swarm/X223/REVIEW.md). 17 open lemmas. Astra 184,582,854 tokens. Referee 4,541,712 tokens. |
 | X235 | full axiom dependencies of all pressure proofs | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 06:44, 5 h | ENDED. [All 88 classifications accepted](../../swarm/X235/REVIEW.md). Astra 11,036,948 tokens. Referee 5,570,352 tokens. |
@@ -204,7 +204,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X222 | signed limits on the pressure conic | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 08:34, 5 h | ENDED. [Signed limits proved](../../swarm/X222/result.md). Astra 62,804,741 tokens. |
 | X227 | end behavior for a moving transverse kernel | worktree, Astra xhigh, 12-13, 5 GB | 2026-12-15 08:35, 5 h | PAUSED. 71 min left. Corrected chart at 15b9395. Check five roots from [33272449](JOBS.md). Preserve report as result_2.md. |
 | X215 | level six rigidity and a definite axis | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 09:17, 5 h | ENDED. [29 and 30 follow from other companions](../../swarm/X215/result.md). Astra 13,969,209 tokens. |
-| X214 | four equations with an independent clock | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 10:22, 5 h | RUNNING. 11:36 short follow-up, 20 min. [Review](../../swarm/X214/REVIEW_1.md) accepts ordinary case. Remove forbidden support instance. Referee 6,640,200 tokens. |
+| X214 | four equations with an independent clock | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 10:22, 5 h | ENDED. Integration pending. [Ordinary case accepted](../../swarm/X214/REVIEW_1.md), [source fix checked](../../swarm/X214/result.md). Five slow comparisons open. Astra 199,565,040 tokens. Referee 6,640,200 tokens. |
 | X237 | the compact velocity identities at the isotropic boundary | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 10:38, 5 h | ENDED. [Compact velocities proved](../../swarm/X237/result.md). Astra 10,875,346 tokens. |
 | X241 | logarithmic balances at curvature poles | worktree, Astra xhigh, 14-15, 5 GB | 2026-12-15 10:56, 5 h | ENDED. Integration pending. [Three-fifths proved](../../swarm/X241/REVIEW.md). Nine disk tests open. Astra 166,288,095 tokens. Referee 11,141,424 tokens. |
 | X219 | signed limits at zero curvature | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-15 11:14, 5 h | PAUSED. 195 min left. Await [33272082](JOBS.md) for all four modules on 7013569. Apply the checked sources before review. |
