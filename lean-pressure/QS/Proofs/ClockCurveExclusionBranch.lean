@@ -6,6 +6,8 @@ public import QS.Lib.ClockCurveExclusionSecondHalf
 public import QS.Lib.ClockCurveExclusionTwoLines
 public import QS.Lib.ClockCurveExclusionRamification
 public import QS.Lib.ClockCurveExclusionRates
+import QS.Lib.ClockCurveBranchEnd
+import QS.Lib.ClockCurveBranchExpand
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 
@@ -35,7 +37,13 @@ theorem Full.clean_free (h : u.Full) (hg : u.g = -1) (hn : ¬ u.present 2 2) :
 theorem Full.resonant_poly (h : u.Full) (ha : u.present 1 1)
     (hg : u.g = -1) (hn : ¬ u.present 2 2) :
     ∃ b : ℂ, ∀ (v : EndPlace u) (r L : ℂ), FullAt v r L →
-      62*L^2 + (44*u.W-164)*L + b = 0 := sorry
+      62*L^2 + (44*u.W-164)*L + b = 0 := by
+  refine ⟨Branch.offset u,fun v r L hc => ?_⟩
+  obtain ⟨t,he⟩ := Branch.expand hc
+  have ht : t ≠ 0 := fun hz => hc.ng (by rw [← he.spin,hz,zero_pow (by decide : 2 ≠ 0)])
+  have hi : NoFraction u.g := by rw [hg]; exact free_indicial
+  exact Branch.resonant Branch.checks hc.toCoeff (he.principal ht hc.nr hi) he hg
+    (hc.toCoeff.exceptional hg hn).2.2.2
 
 theorem Full.two_values (h : u.Full) (ha : u.present 1 1)
     (hg : u.g = -1) (hn : ¬ u.present 2 2) :
@@ -137,7 +145,8 @@ theorem Expansion.half_rows {p : EndPlace u} {t : ℂ} (h : Expansion p r L t)
     12*u.W+10*L-7*u.d₀-2 = 0 ∧ 108*u.W+6*L+33*u.d₀+80 = 0 ∧
     (u.LaurentH (-1) 0 r L →
       (24*u.W/5+12*L-12*u.d₀/5-164/15)/8 -
-      (24*u.W/5+5*L-32*u.d₀/5+317/30)/2 + 1 - L/2 = 0) := sorry
+      (24*u.W/5+5*L-32*u.d₀/5+317/30)/2 + 1 - L/2 = 0) :=
+  Branch.half_result Branch.checks h hc hg f b d hs hd hy hz he
 
 theorem FullAt.half_test {w : EndPlace u} (hc : FullAt w r L)
     (hg : u.g = -1/4) (hn : ¬ IntegralTop w r L) :
@@ -153,7 +162,8 @@ theorem FullAt.half_test {w : EndPlace u} (hc : FullAt w r L)
 /-- Q, order two in Q,C fixes X₂, then Riccati and G fix all higher terms. -/
 theorem Common.rational_A (h : u.Common r L) (hd : u.d₀ = 3) (hv : v.o u.z = 0)
     (he : u.IrregularAt v) (ho : u.F ∉ v.reg) (hl : u.LaurentKG r L) :
-    u.A ∈ adjoin ℂ {u.z} := sorry
+    u.A ∈ adjoin ℂ {u.z} :=
+  Branch.rational_A Branch.checks.toGuards h.coeff hd he.2.1 hl (fun w => Branch.expand (h w))
 
 /-- Q, one pair above the multiple zeros of K. -/
 theorem Common.multiple (h : u.Common r L) (hv : v.o u.z = 0)

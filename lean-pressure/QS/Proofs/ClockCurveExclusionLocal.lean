@@ -9,6 +9,14 @@ public import QS.Lib.ClockCurveExclusionOrdBounds
 public import QS.Lib.ClockCurveExclusionLift
 public import QS.Lib.ClockCurveExclusionBelow
 public import QS.Lib.ClockCurveExclusionLeadingEnd
+public import QS.Lib.ClockEndBalanceFifth
+public import QS.Lib.ClockEndBalanceBounded
+public import QS.Lib.ClockEndBalanceDivergent
+public import QS.Lib.ClockEndBalanceStationaryLarge
+public import QS.Lib.ClockEndBalanceReverseLarge
+public import QS.Lib.ClockEndBalanceFullLarge
+public import QS.Lib.ClockEndBalanceCoupledLarge
+public import QS.Lib.ClockEndBalanceInnerLarge
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
@@ -59,7 +67,9 @@ theorem k_pole (hi : HasIncrementsOn u.d u.J) : v.o u.k < 0 := by
 theorem bounded_parameters (hk : v.o u.k < 0) (ht : u.T ∈ v.reg)
     (hs : v.small (u.x-c (-Complex.I*u.n)) ∨ v.small (u.x-c (Complex.I*u.n))) :
     v.small (u.x-c (-Complex.I*u.n)) ∧
-      ((u.Half ∧ v.index u.k = 1/2) ∨ (u.Matched ∧ v.index u.k = 1)) := sorry
+      ((u.Half ∧ v.index u.k = 1/2) ∨ (u.Matched ∧ v.index u.k = 1)) :=
+  v.stationary_parameters Rates.Stationary.third_growth Rates.Stationary.third_leading
+    Rates.Stationary.Reverse.verified Full.leadingN hk ht
 
 theorem bounded_pole (hk : v.o u.k < 0) (ht : u.T ∈ v.reg) :
     (u.Half ∧ BoundedAt v (1/2)) ∨ (u.Matched ∧ BoundedAt v 0) := by
@@ -79,18 +89,20 @@ theorem bounded_pole (hk : v.o u.k < 0) (ht : u.T ∈ v.reg) :
 at full speed before the test for fractional corrections. -/
 theorem divergent_rates (hk : v.o u.k < 0) (ht : u.T ∉ v.reg) :
     u.Slow ∨ (v.o u.k = v.o u.z ∧ v.small (u.x-c (-Complex.I*u.n)) ∧
-      ∃ t : ℂ, t ≠ 0 ∧ v.small (u.Y/u.k-c t)) := sorry
+      ∃ t : ℂ, t ≠ 0 ∧ v.small (u.Y/u.k-c t)) :=
+  v.divergent_table Rates.Coupled.verified Rates.Band.leadingN hk ht
 
-/-- X151 J and X152 J §2. After removing the first fractional power,
-rule out any intermediate index below 6/5. At 6/5 the normalized
-Q,C solution has U = −585/4, 2U−5V = 255. M then gives 224. -/
+/-- X151 J and X152 J §2. Project directly at 6/5 using the clock
+derivative. The quadratic variation needs no profile from M at order
+zero and no explicit elimination of intermediate orders. -/
 theorem three_fifths (hk : v.o u.k = v.o u.z) (hx : v.small (u.x-c (-Complex.I*u.n)))
     (hg : u.g = -1) (hc : 6*(u.C₀-Complex.I*u.C₂₁) = 58*u.g^2+8*u.g+1)
     {t : ℂ} (ht : t^2 = u.g) (f : Fraction v) (a b : ℂ)
     (hf : f.order = 3/5) (hb : b ≠ 0)
     (hp : v.small ((u.P-c (Complex.I*u.n))/f.e-c a))
     (hy : v.small ((u.Y/u.k-c t)/f.e-c b))
-    (he : 5*Complex.I*a+6*u.n*b*t = 0) : (224:ℂ) = 0 := sorry
+    (he : 5*Complex.I*a+6*u.n*b*t = 0) : (224:ℂ) = 0 :=
+  f.fifth hk hx hg ht hf hb hp hy he
 
 /-- J §2. Leading Q,M, the indicial test below order one and the
 first ordinary coefficients in all four scaled rows Q,C,M,N. -/

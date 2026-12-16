@@ -1,0 +1,17 @@
+checked Q2 48 terms, factor 3
+checked C 269 terms, factor 24
+checked M 881 terms, factor 12
+3 inverse checked all coefficients
+3 link checked all coefficients
+3 ric checked all coefficients
+3 H checked all coefficients
+3 Q checked all coefficients
+3 C checked all coefficients
+3 M checked all coefficients
+1 inverse checked all coefficients
+1 link checked all coefficients
+1 ric checked all coefficients
+1 H checked all coefficients
+1 Q checked all coefficients
+1 C checked all coefficients
+1 M checked all coefficients

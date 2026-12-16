@@ -4,6 +4,8 @@ public import QS.Proofs.ClockCurveExclusionLocal
 public import QS.Lib.ClockCurveExclusionIndicial
 public import QS.Lib.ClockCurveExclusionIdentify
 public import QS.Lib.ClockCurveExclusionMinorRoot
+public import QS.Lib.ClockMixedPoleProjection
+import QS.Lib.ClockCurveBranchExpand
 import QS.Proofs.PressureRows
 
 /-! Principal parts and final tests for the two surviving ordinary rows.
@@ -16,17 +18,8 @@ namespace QS.ClockCurve.Curve
 variable {u : Curve} {r L : ℂ}
 
 theorem FullAt.expand {v : EndPlace u} (hc : FullAt v r L) :
-    ∃ t, Expansion v r L t := by
-  have hk := v.k_pole (PressureRows.proof.2 u.d u.J u.hr)
-  have hn : ¬u.SmallType := fun h => h.no_full hc.toCoeff
-  by_cases ht : u.T ∈ v.reg
-  · rcases v.bounded_pole hk ht with ⟨h,_⟩ | ⟨h,_⟩
-    · exact (hn (Or.inl h.1)).elim
-    · exact (hn (Or.inr (Or.inr h.1))).elim
-  rcases v.divergent_pole hk ht with h | ⟨t,s,M,hs,hM⟩
-  · exact (hn (Or.inr (Or.inl h.1))).elim
-  obtain ⟨rfl,rfl⟩ := hc.unique (hs.full hM)
-  exact ⟨t,hs⟩
+    ∃ t, Expansion v r L t :=
+  Branch.expand hc
 
 /-- Indicial step in L §2, N and P. It suffices to reach bounded error. -/
 theorem FullAt.integral {v : EndPlace u} (hc : FullAt v r L)
@@ -46,25 +39,64 @@ theorem FullAt.nonresonant {v : EndPlace u} (hc : FullAt v r L)
   obtain ⟨s,h₁,h₂,hq,hm⟩ := ht.obstructed hn hc.nr hi
   exact hg (minor_root h₁ h₂ hq hm).2
 
-/-- L §3, fast ordinary solve and orders 2 through 5 in the log chart. -/
+/-- Use only the leading ordinary comparison. One logarithmic end then
+supplies all higher coefficients. No ordinary sign or pole count is fixed. -/
+theorem Common.mixed_test (h : u.Common r L) (hb : u.present 2 2)
+    (v : Place) (hv : v.o u.z = 0) (hk : v.o u.k < 0)
+    (hr : Mixed.Root u.g) {a b : ℝ} (hl : u.LaurentH a b r L) :
+    ∃ t c j, (Mixed.params u r L t c).Valid ∧
+      Mixed.JetData.Test (Mixed.params u r L t c) j a b 6 ∧
+      (fastEq u.g = 0 → u.fast) ∧ (linearEq u.g = 0 → u.linear) := by
+  have hf : u.Full := fun w => ⟨r,L,h w⟩
+  obtain ⟨hB,hC,_,_,hp,_⟩ := u.ordinary_partner hf (Or.inr hb) v hv hk
+  obtain ⟨t,hx⟩ := (h (Classical.choice u.infinity)).expand
+  obtain ⟨c,hc,heq⟩ := hl
+  obtain ⟨j,hj⟩ := hr.test h.coeff hx heq 5
+  refine ⟨t,c,j,Mixed.valid hr h.coeff hB hx.spin hc hb,hj,?_,?_⟩
+  · intro he
+    rcases hp with h₁ | h₂
+    · exact h₁.1
+    exact (disjoint _ he (linear_eq h.coeff hB hC h₂.1)).elim
+  · intro he
+    rcases hp with h₁ | h₂
+    · exact (disjoint _ (fast_eq h.coeff hB hC h₁.1) he).elim
+    exact h₂.1
+
+/-- L §3, fast profile, first oscillator absent. -/
 theorem fast_mixed (h : u.Common r L) (ha : ¬ u.present 1 1)
     (hb : u.present 2 2) (v : Place) (hv : v.o u.z = 0) (hk : v.o u.k < 0)
-    (he : fastEq u.g = 0) (hl : u.LaurentH (-1/2) 1 r L) : False := sorry
+    (he : fastEq u.g = 0) (hl : u.LaurentH (-1/2) 1 r L) : False := by
+  obtain ⟨t,c,j,hs,hj,hf,_⟩ := h.mixed_test hb v hv hk (Or.inl he) hl
+  norm_num only [Complex.ofReal_neg, Complex.ofReal_div, Complex.ofReal_one,
+    Complex.ofReal_ofNat, Complex.ofReal_zero] at hj
+  exact Mixed.fast_absent hs he (hf he).1 (not_ne_iff.mp (fun h₁ => ha (u.amp11.mp h₁))) hj
 
-/-- L §3, linear ordinary lift, including both signs of the second sine. -/
+/-- L §3, linear profile, first oscillator absent. -/
 theorem linear_mixed (h : u.Common r L) (ha : ¬ u.present 1 1)
     (hb : u.present 2 2) (v : Place) (hv : v.o u.z = 0) (hk : v.o u.k < 0)
-    (he : linearEq u.g = 0) (hl : u.LaurentH (20/583) 0 r L) : False := sorry
+    (he : linearEq u.g = 0) (hl : u.LaurentH (20/583) 0 r L) : False := by
+  obtain ⟨t,c,j,hs,hj,_,hl₁⟩ := h.mixed_test hb v hv hk (Or.inr he) hl
+  norm_num only [Complex.ofReal_neg, Complex.ofReal_div, Complex.ofReal_one,
+    Complex.ofReal_ofNat, Complex.ofReal_zero] at hj
+  exact Mixed.linear_absent hs he (hl₁ he).1 (not_ne_iff.mp (fun h₁ => ha (u.amp11.mp h₁))) hj
 
-/-- N, fast ordinary lift with first phase and the two final quadratics. -/
+/-- N, fast profile, first oscillator present. -/
 theorem fast_first (h : u.Common r L) (ha : u.present 1 1)
     (hb : u.present 2 2) (v : Place) (hv : v.o u.z = 0) (hk : v.o u.k < 0)
-    (he : fastEq u.g = 0) (hl : u.LaurentH (-1/2) 1 r L) : False := sorry
+    (he : fastEq u.g = 0) (hl : u.LaurentH (-1/2) 1 r L) : False := by
+  obtain ⟨t,c,j,hs,hj,hf,_⟩ := h.mixed_test hb v hv hk (Or.inl he) hl
+  norm_num only [Complex.ofReal_neg, Complex.ofReal_div, Complex.ofReal_one,
+    Complex.ofReal_ofNat, Complex.ofReal_zero] at hj
+  exact Mixed.fast_present hs he (hf he).1 (u.amp11.mpr ha) hj
 
-/-- N, linear ordinary lift with first phase, both possible pole counts. -/
+/-- N, linear profile, first oscillator present. -/
 theorem linear_first (h : u.Common r L) (ha : u.present 1 1)
     (hb : u.present 2 2) (v : Place) (hv : v.o u.z = 0) (hk : v.o u.k < 0)
-    (he : linearEq u.g = 0) (hl : u.LaurentH (20/583) 0 r L) : False := sorry
+    (he : linearEq u.g = 0) (hl : u.LaurentH (20/583) 0 r L) : False := by
+  obtain ⟨t,c,j,hs,hj,_,hl₁⟩ := h.mixed_test hb v hv hk (Or.inr he) hl
+  norm_num only [Complex.ofReal_neg, Complex.ofReal_div, Complex.ofReal_one,
+    Complex.ofReal_ofNat, Complex.ofReal_zero] at hj
+  exact Mixed.linear_present hs he (hl₁ he).1 (u.amp11.mpr ha) hj
 
 theorem Full.regular (h : u.Full) : u.NoPole := by
   by_cases ha : u.present 1 1 ∨ u.present 2 2

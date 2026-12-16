@@ -63,8 +63,9 @@ tables of coefficients or old lane reports.
   build artifacts in a private cache and let Lake check freshness.
 - Start by checking each mathematical identity directly. If it exceeds
   a workstation allocation, try that check on the cluster before
-  splitting it into smaller computations. A file size limit can require
-  separate data files while still allowing one kernel check.
+  splitting it into smaller computations. Keep a mathematical input together.
+  There is no project file size limit. Avoid generating intermediate tables
+  when Lean can evaluate the defining expression directly.
 - Choose the simplest version that passes. Optimize only when an
   actual obstacle to verification appears. In that case compare on
   the same statement and inputs, including new dependencies. Record

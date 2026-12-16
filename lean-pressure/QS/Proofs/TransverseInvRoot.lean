@@ -1,6 +1,7 @@
 module
 
-public import QS.Proofs.TransverseInvPath
+public import QS.Proofs.TransverseInvPathBase
+public import QS.Proofs.TransverseInvLift
 public import QS.Proofs.TransverseInvFalling
 import Mathlib.RingTheory.AdicCompletion.Completeness
 import Mathlib.RingTheory.Henselian
