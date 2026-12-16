@@ -1,0 +1,29 @@
+[sw] no systemd user scope here (a sandbox): running inside run-p1338722-i9755272.scope, whose cap of 5120 MB is the share (SW_MEM_GB does not apply)
+⚠ [7671/7717] Replayed QS.Proofs.ClockCurveExclusionElimination
+warning: QS/Proofs/ClockCurveExclusionElimination.lean:20:8: declaration uses `sorry`
+warning: QS/Proofs/ClockCurveExclusionElimination.lean:37:8: declaration uses `sorry`
+⚠ [7913/8005] Replayed QS.Proofs.ClockCurveExclusionLocal
+warning: QS/Proofs/ClockCurveExclusionLocal.lean:59:8: declaration uses `sorry`
+warning: QS/Proofs/ClockCurveExclusionLocal.lean:80:8: declaration uses `sorry`
+warning: QS/Proofs/ClockCurveExclusionLocal.lean:87:8: declaration uses `sorry`
+warning: QS/Proofs/ClockCurveExclusionLocal.lean:124:8: declaration uses `sorry`
+warning: QS/Proofs/ClockCurveExclusionLocal.lean:129:8: declaration uses `sorry`
+warning: QS/Proofs/ClockCurveExclusionLocal.lean:139:8: declaration uses `sorry`
+warning: QS/Proofs/ClockCurveExclusionLocal.lean:143:8: declaration uses `sorry`
+warning: QS/Proofs/ClockCurveExclusionLocal.lean:156:8: declaration uses `sorry`
+warning: QS/Proofs/ClockCurveExclusionLocal.lean:173:8: declaration uses `sorry`
+⚠ [7998/8087] Replayed QS.Lib.ClockMixedPoleProjection
+warning: QS/Lib/ClockMixedPoleProjection.lean:24:8: declaration uses `sorry`
+warning: QS/Lib/ClockMixedPoleProjection.lean:29:8: declaration uses `sorry`
+warning: QS/Lib/ClockMixedPoleProjection.lean:34:8: declaration uses `sorry`
+warning: QS/Lib/ClockMixedPoleProjection.lean:39:8: declaration uses `sorry`
+⚠ [8002/8087] Replayed QS.Proofs.ClockCurveExclusionBranch
+warning: QS/Proofs/ClockCurveExclusionBranch.lean:35:8: declaration uses `sorry`
+warning: QS/Proofs/ClockCurveExclusionBranch.lean:131:8: declaration uses `sorry`
+warning: QS/Proofs/ClockCurveExclusionBranch.lean:154:8: declaration uses `sorry`
+warning: QS/Proofs/ClockCurveExclusionBranch.lean:159:8: declaration uses `sorry`
+warning: QS/Proofs/ClockCurveExclusionBranch.lean:164:8: declaration uses `sorry`
+⚠ [8084/8087] Replayed QS.Proofs.ClockCurveExclusionFilters
+warning: QS/Proofs/ClockCurveExclusionFilters.lean:20:8: declaration uses `sorry`
+warning: QS/Proofs/ClockCurveExclusionFilters.lean:26:8: declaration uses `sorry`
+Build completed successfully (8087 jobs).
