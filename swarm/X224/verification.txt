@@ -1,0 +1,73 @@
+X224 local checks before connecting the closed tests to statement 20
+
+Lean sources at 45aad3c
+The projected equation uses X218's n_residual and fast_degree.
+Bridge.excludes at this stage takes the two Boolean equalities as arguments.
+For each input below the output excerpt contains all #print axioms lines.
+
+SW_MEM_GB=5 LEAN_NUM_THREADS=1 swarm/sw lean-pressure X224 lake build QS.Proofs.AlgFastRowsProjection
+
+SW_MEM_GB=5 LEAN_NUM_THREADS=1 swarm/sw lean-pressure X224 lake lean scratch/pre2.lean
+module
+import QS.Proofs.AlgFastRowsProjection
+
+open QS.ParticularAlg.Fast.Rows
+
+#print axioms Bridge.excludes
+#print axioms Bridge.source_germ
+#print axioms Bridge.projections
+#print axioms Code.Low.seed
+#print axioms third
+#print axioms QS.PressurePlace.Lift.fast_degree
+#print axioms QS.PressurePlace.Lift.n_residual
+
+'QS.ParticularAlg.Fast.Rows.Bridge.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Rows.Bridge.source_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Rows.Bridge.projections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Rows.Code.Low.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Rows.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.Lift.fast_degree' depends on axioms: [propext]
+'QS.PressurePlace.Lift.n_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SW_MEM_GB=5 LEAN_NUM_THREADS=1 swarm/sw lean-pressure X224 lake lean scratch/inherited.lean
+module
+import QS.Proofs.AlgFastBranchFinish
+import QS.Proofs.ParticularAlgRadial
+import QS.Proofs.ParticularAlgResonance
+import QS.Proofs.ParticularAlgPositive
+open QS.ParticularAlg
+
+#print axioms Fast.Branch.construct
+#print axioms signed_limits
+#print axioms radial_of_norm
+#print axioms tilt_of_components
+#print axioms lower_of_three
+#print axioms zero_algebraic
+#print axioms propagate
+#print axioms spectrum_of_trig
+#print axioms Spectrum.poleBound
+
+'QS.ParticularAlg.Fast.Branch.construct' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ParticularAlg.signed_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.radial_of_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.tilt_of_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.lower_of_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.zero_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.spectrum_of_trig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Spectrum.poleBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Internal recurrence replay with check.py as committed in 90a5b16
+swarm/sw run X224 swarm/X224/check.py
+packed pilot agrees at scales 3,24,12,360
+packed Rows.Mrow, angularRow and Q2 agree after corrections and guard reductions
+order-four residual pivots and all five scalar supports PASS
+correction first affects N3, scalar after fixing A, L correction at 4 is zero
+V1, P and log square PASS
+N3, L N4, LR, LH PASS
+Ric top 0
+Q top 0
+C top 0
+M top -34*z^14*A*R^4 + 14*z^14*R^3*H - 24*z^11*t*R^3 - 24*z^11*R^3*d*ni - 96*z^11*R^3*ni*b20 + 48*z^11*R^3*ni*b02 + 48*z^11*R^3*ni - 72*z^11*R^3*I2 + 36*z^8*A*R^2 - 12*z^8*R*H + 12*z^5*t*R + 12*z^5*R*d*ni + 48*z^5*R*ni*b20 - 24*z^5*R*ni*b02 - 24*z^5*R*ni + 36*z^5*R*I2
+high parts PASS
+5eb502ccc8162d5303469780645530fd1e34165d9b39be1fb59f04e3609b6c9c  lean-pressure/scratch/verify.log

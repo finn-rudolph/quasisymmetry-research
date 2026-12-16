@@ -1,0 +1,16 @@
+cluster_out.py copy of job 33294631 (request X245/q5), 12-16 14:17 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33294631|X245-q5|mit_preemptable|CANCELLED by <uid>|0:0|00:17:14|03:00:00|2026-12-16T13:55:32|2026-12-16T14:12:46|0|node2318|2|380G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X245/q5/slurm-%j.out
+33294631.batch|batch||CANCELLED|0:15|00:17:22||2026-12-16T13:55:32|2026-12-16T14:12:54||node2318|2||14012044K||
+33294631.extern|extern||COMPLETED|0:0|00:17:23||2026-12-16T13:55:32|2026-12-16T14:12:55||node2318|2||||
+
+== Slurm log slurm-33294631.out (673 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X245/q5/slurm-33294631.out
+host node2318 job 33294631 restart 0 start 2026-12-16T13:55:35-05:00 checkout 9116d4bc8: swarm/ORCH/cluster/pressure_merged.sh X245 e992fa0a1d03e3bd301c09f1db3d5923a36b23c1 targets q5
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X245/q5 e992fa0a1d03e3bd301c09f1db3d5923a36b23c1, attempt run-33294631-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33285112, 2 threads, address limit (KiB) unlimited
+Building QS.Data.ClockHarmonicMatchedLast
+[2026-12-16T14:12:46.471] error: *** JOB 33294631 ON node2318 CANCELLED AT 2026-12-16T14:12:46 DUE to SIGNAL Terminated ***

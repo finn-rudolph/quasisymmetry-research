@@ -237,6 +237,20 @@ Details and limits: `rules/CLUSTER.md`.
 6. Cancel or requeue: `swarm/ORCH/cancel.sh [--requeue | --nice <n>] <job IDs>`, then a row in `JOBS.md`. Delete on
    the cluster only with `swarm/ORCH/cluster_rm.sh`.
 
+### Archived certificates
+
+Use `~/orcd/pool/orch/certs/<lane>/<filename>` for M55, M83, M85,
+M120, M123 and X47. Keep the original filename when following old
+scratch links. For example, `../out/M120/ILINE6/D20/cert_D20_s_20.cert`
+is now `~/orcd/pool/orch/certs/M120/cert_D20_s_20.cert`.
+
+The [file hashes](../../rounds/R24/certificates.sha256) are relative to
+the archive root. Run `sha256sum -c SHA256SUMS` there on a compute node.
+The [M55 and M123 log](../../rounds/R24/cluster_out/ORCH_certs/certs_33302478.txt)
+also records M55's historical hashes of the mathematical content.
+See the [M120 log](../../rounds/R24/cluster_out/ORCH_M120archive/M120archive_33300879.txt)
+for the degree 18–21 certificates.
+
 ## Lean
 
 - Installed 8 Dec (the user's go): elan 4.5.0 in `~/.elan`, without changes to shell startup files, so commands need
@@ -333,6 +347,33 @@ See [the package guide](../../lean-pressure/README.md). Populate only
 When a lane runs in a worktree, put its absolute checkout root on one line in
 `swarm/.state/<ID>.worktree` in the main checkout. Status and the watcher
 then read the lane's own notes.
+
+Carry the [standing decisions](WORKING_MEM.md#decisions-of-the-user) into
+every handoff and brief. First ask which tables, subdivisions and certificates
+can be omitted by using a simpler proof or checking a defining expression
+directly. Reassess inherited files on main as well as additions. The old
+workstation memory targets are obsolete. Use the cluster for direct tests.
+Record the concrete reason for any substantial generated family that remains.
+Keep related inputs together. The project has no file size threshold.
+
+In every proof brief specify that any module prefix in Proofs or Lib
+applies to the argument and its short applications. Put bulky generated
+tables and checks in `lean-pressure/QS/Data/`, with their generators under
+`gen/`. Before combining a lane, inspect its added files against the
+current branch, including files from earlier worktrees. Check the
+generator outputs as a family, since even small files can together
+contain a large table. For example, from the main checkout with the
+lane branch in `$id`, run
+
+```sh
+git diff --numstat "HEAD...$id" -- lean-pressure/QS/{Proofs,Lib,Data} | sort -nr | head -30
+git diff "HEAD...$id" -- lean-pressure/gen
+```
+
+Check the actual contents of suspected files. A short proof that refers
+to a generated input can stay in Proofs. Return misplaced large outputs
+to the writer for separation before the combined build. Confirm the
+register, commands and index point to the files being merged.
 
 For a fresh lane put the brief in `swarm/<ID>/BRIEF.md`, add and commit the
 RUNNING row using `worktree, Astra xhigh, 0-3, 3 GB` (or the assigned cores,

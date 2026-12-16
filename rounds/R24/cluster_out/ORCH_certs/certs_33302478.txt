@@ -1,0 +1,19 @@
+cluster_out.py copy of job 33302478 (request ORCH/certs), 12-16 14:50 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33302478|ORCH-certs|mit_preemptable|COMPLETED|0:0|00:01:53|00:45:00|2026-12-16T14:48:20|2026-12-16T14:50:13|0|node1293|1|8G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/ORCH/certs/slurm-%j.out
+33302478.batch|batch||COMPLETED|0:0|00:01:53||2026-12-16T14:48:20|2026-12-16T14:50:13||node1293|1||8387612K||
+33302478.extern|extern||COMPLETED|0:0|00:01:53||2026-12-16T14:48:20|2026-12-16T14:50:13||node1293|1||||
+
+== Slurm log slurm-33302478.out (2795 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/ORCH/certs/slurm-33302478.out
+host node1293 job 33302478 restart 0 start 2026-12-16T14:48:25-05:00 checkout 8ea7c0e08: set -euo pipefail; root="$HOME/orcd/pool/orch/certs"; mkdir -p "$root"/{M55,M123}; for item in M123/LINES/36s/36s_D46.cert:1723624480:0ec2a7a2802786dce00764db5123cfb540d4a24fddca159162674030b7260cd1 M123/LINES/3m12s/3m12s_D46.cert:2010105789:6f0b4c50c6407949318502ef5ce40619a5532b82d89f6128506ec0732aca81db M123/LINES/3m7s/3m7s_D46.cert:2299208479:c5ba1950aaa58ba3e6684237ac44dffabc76d657c2e3555d38185bf2f1b0c167 M123/LINES/1m2s/1m2s_D46.cert:1517487134:d50c7dcd44060d5109921a99f6bfd3304d490fa1c8afc3f0a0b92c8d682d0ab2 M55/L1CERT/L1.degasc.cert.json:3107546537:47e87056b560d3a8c8315b1ba94b8c8524e4e451d0c170d71e8849e847aa4436 M55/L1CERT/L1.rev.cert.json:4387273158:97e0d85eaadf9235c27a792f4deda9db0a7e3ea3e93a9acf3cca42201448c804; do IFS=: read -r f size expected <<< "$item"; dst="${f%%/*}/${f##*/}"; src="../out/$f"; test "$(stat -c%s "$src")" = "$size"; out="$root/$dst"; test ! -L "$out"; if [[ ! -e "$out" ]]; then temp="$out.part-$SLURM_JOB_ID-${SLURM_RESTART_COUNT:-0}"; cp -n -- "$src" "$temp"; cmp "$src" "$temp"; mv -n -- "$temp" "$out"; else cmp "$src" "$out"; fi; sha=$(sha256sum "$out" | cut -d" " -f1); case "$f" in M55/*) check=$(python -B -c "from swarm.M55.referee.ref_evalcert import Cert; import sys; print(Cert(sys.argv[1]).content_sha256())" "$out");; *) check=$sha;; esac; test "$check" = "$expected"; echo "verified $dst $size SHA256 $sha historic $check"; done; echo "verified all six additional certificates"
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+verified M123/36s_D46.cert 1723624480 SHA256 0ec2a7a2802786dce00764db5123cfb540d4a24fddca159162674030b7260cd1 historic 0ec2a7a2802786dce00764db5123cfb540d4a24fddca159162674030b7260cd1
+verified M123/3m12s_D46.cert 2010105789 SHA256 6f0b4c50c6407949318502ef5ce40619a5532b82d89f6128506ec0732aca81db historic 6f0b4c50c6407949318502ef5ce40619a5532b82d89f6128506ec0732aca81db
+verified M123/3m7s_D46.cert 2299208479 SHA256 c5ba1950aaa58ba3e6684237ac44dffabc76d657c2e3555d38185bf2f1b0c167 historic c5ba1950aaa58ba3e6684237ac44dffabc76d657c2e3555d38185bf2f1b0c167
+verified M123/1m2s_D46.cert 1517487134 SHA256 d50c7dcd44060d5109921a99f6bfd3304d490fa1c8afc3f0a0b92c8d682d0ab2 historic d50c7dcd44060d5109921a99f6bfd3304d490fa1c8afc3f0a0b92c8d682d0ab2
+verified M55/L1.degasc.cert.json 3107546537 SHA256 988bf73e4dec55f49b18e32446e5539f4281211724358a5906259d048139e09c historic 47e87056b560d3a8c8315b1ba94b8c8524e4e451d0c170d71e8849e847aa4436
+verified M55/L1.rev.cert.json 4387273158 SHA256 72467758702feb746c16f3793467606daf475cd6d15b26e3b62e2fd51ccf24d0 historic 97e0d85eaadf9235c27a792f4deda9db0a7e3ea3e93a9acf3cca42201448c804
+verified all six additional certificates
+rc=0 end 2026-12-16T14:50:12-05:00

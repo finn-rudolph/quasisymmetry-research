@@ -1,0 +1,67 @@
+cluster_out.py copy of job 33300489 (request X254/four), 12-16 15:17 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33300489|X254-four|mit_preemptable|COMPLETED|0:0|00:36:51|04:00:00|2026-12-16T14:38:06|2026-12-16T15:14:57|0|node2309|2|320G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X254/four/slurm-%j.out
+33300489.batch|batch||COMPLETED|0:0|00:36:51||2026-12-16T14:38:06|2026-12-16T15:14:57||node2309|2||145971340K||
+33300489.extern|extern||COMPLETED|0:0|00:36:51||2026-12-16T14:38:06|2026-12-16T15:14:57||node2309|2||||
+
+== Slurm log slurm-33300489.out (3983 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X254/four/slurm-33300489.out
+host node2309 job 33300489 restart 0 start 2026-12-16T14:38:08-05:00 checkout 526123d0c: swarm/ORCH/cluster/pressure_merged.sh X254 6e5a610b5ca15ea59bfc8c03b960ebcf41945503 targets four
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X254/four 6e5a610b5ca15ea59bfc8c03b960ebcf41945503, attempt run-33300489-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 2 threads, address limit (KiB) unlimited
+BEGIN zero
+zero QS/Data/QuarticRigidityZeroQ4.lean 2bc407dae1c931e15b2b07167e2752e7412e1d8fcdaa46750360e5a467e74491 scratch/X254_zero.lean 100810 b8e3b1c87b3ab55be5fd00f65e6962835f1c1a234e0b15b5d22f0638f8c4e64e
+✔ [5706/5731] Built QS.Lib.QuarticRigidityParts (21s)
+✔ [5707/5731] Built QS.Proofs.QuarticRigidityConstancy (26s)
+✔ [5711/5731] Built QS.Lib.QuarticRigidityTerminal (16s)
+✔ [5720/5731] Built QS.Proofs.QuarticRigidityTransport (12s)
+✔ [5722/5731] Built QS.Lib.QuarticRigiditySplit (6.8s)
+✔ [5724/5731] Built QS.Proofs.QuarticRigidityFixedK (6.7s)
+✔ [5726/5731] Built QS.Lib.QuarticRigidityJacobian (13s)
+✔ [5728/5731] Built QS.Proofs.QuarticRigidityJets (14s)
+✔ [5730/5731] Built QS.Proofs.QuarticRigidityZero (11s)
+Build completed successfully (5731 jobs).
+wall 145.91 s, user 19.80 s, system 11.43 s, largest process RSS 1335880 KiB
+'_private.scratch.X254_zero.0.QS.Quartic.Trial.check_zero' depends on axioms: [propext]
+wall 361.97 s, user 324.01 s, system 9.09 s, largest process RSS 55227952 KiB
+'_private.scratch.X254_zero.0.QS.Quartic.Trial.check_zero' depends on axioms: [propext]
+PASS zero
+BEGIN four
+four QS/Data/QuarticRigidityHalfRow0.lean 472a8c810ba0a331acb53abdbe56a676eb2a5d07669a54efaa4c05dbbaed8144 scratch/X254_four.lean 106683 cb3c24de3398eddc615b527ed098ed14a1b229ba3240234d600c8321ed0d2c8c
+✔ [5724/5773] Built QS.Proofs.QuarticRigidityPhases (7.7s)
+✔ [5729/5775] Built QS.Lib.QuarticRigidityProject (4.9s)
+✔ [5740/5781] Built QS.Proofs.QuarticRigidityCoefficients (6.5s)
+✔ [5770/5781] Built QS.Proofs.QuarticRigidityTop (7.0s)
+✔ [5772/5781] Built QS.Proofs.QuarticRigidityTests (6.4s)
+✔ [5774/5781] Built QS.Proofs.QuarticRigidityRaw (7.3s)
+✔ [5776/5781] Built QS.Proofs.QuarticRigidityChart (7.3s)
+✔ [5778/5781] Built QS.Proofs.QuarticRigidityInputs (6.9s)
+✔ [5780/5781] Built QS.Proofs.QuarticRigidityFifth (6.6s)
+Build completed successfully (5781 jobs).
+wall 75.42 s, user 13.78 s, system 8.12 s, largest process RSS 1412440 KiB
+'_private.scratch.X254_four.0.QS.Quartic.Trial.check_four' depends on axioms: [propext]
+wall 563.37 s, user 534.21 s, system 14.83 s, largest process RSS 92410236 KiB
+'_private.scratch.X254_four.0.QS.Quartic.Trial.check_four' depends on axioms: [propext]
+PASS four
+BEGIN bound
+bound QS/Data/QuarticRigidityBoundQ4.lean 8a576188907a8c4778328760e02c98aded5ca0daa017281be466209483e21cde scratch/X254_bound.lean 361778 9bbb4b5dafa25229d616a9636d14d55e5ae37f72423c51d1f60fa419fe1f3983
+✔ [5732/5743] Built QS.Data.QuarticRigidityJetQ2 (8.4s)
+✔ [5734/5743] Built QS.Data.QuarticRigidityJetEuler (18s)
+✔ [5736/5743] Built QS.Data.QuarticRigidityJetShape (13s)
+✔ [5732/5743] Built QS.Data.QuarticRigidityJetQ2 (8.4s)
+✔ [5734/5743] Built QS.Data.QuarticRigidityJetEuler (18s)
+✔ [5736/5743] Built QS.Data.QuarticRigidityJetShape (13s)
+✔ [5738/5743] Built QS.Data.QuarticRigidityJetC32 (19s)
+✔ [5740/5743] Built QS.Proofs.QuarticRigidityJetRows (6.5s)
+✔ [5742/5743] Built QS.Proofs.QuarticRigidityDeep (6.1s)
+Build completed successfully (5743 jobs).
+wall 89.88 s, user 36.93 s, system 6.46 s, largest process RSS 3624992 KiB
+'_private.scratch.X254_bound.0.QS.Quartic.Trial.check_bound' depends on axioms: [propext]
+wall 916.07 s, user 868.28 s, system 31.53 s, largest process RSS 137323040 KiB
+'_private.scratch.X254_bound.0.QS.Quartic.Trial.check_bound' depends on axioms: [propext]
+PASS bound
+X254 direct trials four passed.
+rc=0 end 2026-12-16T15:14:56-05:00
