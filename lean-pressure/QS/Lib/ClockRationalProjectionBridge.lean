@@ -84,7 +84,8 @@ theorem End.Z_eval : val e.pt Z = e.z := by
     e.U_eval,e.V_eval,e.P_eval]
   simp only [End.pt,point,End.vars,End.z]
   norm_num
-  <;> first | left; ring | ring
+  left
+  ring
 
 theorem End.nu : e.u ≠ 0 := by
   intro h

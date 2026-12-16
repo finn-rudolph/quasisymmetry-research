@@ -78,15 +78,16 @@ theorem End.columns (i : ℕ) : Exact e (data i) (inputs e.P e.speed e.J i) := b
   have hu := e.nu
   have hy := e.ny
   split <;> rename_i h
-  all_goals try subst i
   all_goals intro _
   all_goals
     simp (disch := decide +kernel) only [factor_formula,Piece.num,first,second,prod,Packed.sq,
       val_times,val_plus,val_neg,e.V_eval,fun j => var e.pt j rfl,fun j => num e.pt j rfl,
-      zpow_zero,zpow_neg,zpow_ofNat,e.a_eq,e.c_eq,e.x_eq hu]
+      zpow_neg,zpow_ofNat,e.a_eq,e.c_eq,e.x_eq hu]
   all_goals
     change RatFunc.C e.P.n ≠ 0 at hn
-    norm_num [End.pt,point,End.vars,End.J,jets,End.form,hn,hu,hy] <;> field_simp <;> ring
+    norm_num [End.pt,point,End.vars,End.J,jets,End.form,hn,hu,hy]
+  all_goals field_simp
+  all_goals ring
 
 theorem End.bias (k : ℕ) (a b c : ℤ) :
     Fits e.ctx k ⟨a,b,c,const 1⟩ (e.y^a*e.u^b*C₀ e.P.n^c) :=
