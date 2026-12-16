@@ -179,7 +179,21 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Proofs.ClockCurveExclusionElimination)
     roots=(QS.ClockCurve.Rational.{complex_elimination,real_elimination}) ;;
-  X254:96d32c2)
+  X254:96d32c2|X254:6e5a610)
+    if [[ ${quartic_trial:-} == cubic && ${revision:0:7} == 6e5a610 ]]; then
+      mkdir -p scratch
+      (cd .. && python3 swarm/X254/gen/cubic.py)
+      export LEAN_NUM_THREADS=2
+      build_targets QS.Proofs.QuarticRigidityZero
+      /usr/bin/time -v lake lean scratch/Cubic.lean >"$out/cubic.log" 2>&1 || { tail -50 "$out/cubic.log"; exit 1; }
+      tail -30 "$out/cubic.log"
+      for key in jc32 bq3 zq3; do
+        grep -F "QS.Quartic.Trial.${key}_direct' depends on axioms:" "$out/cubic.log"
+      done
+      if grep -Fq 'sorryAx' "$out/cubic.log"; then exit 1; fi
+      echo "X254 cubic direct checks passed."
+      exit 0
+    fi
     case ${quartic_trial:-} in
       four) trials=(zero four bound) ;;
       half|full) trials=("$quartic_trial") ;;

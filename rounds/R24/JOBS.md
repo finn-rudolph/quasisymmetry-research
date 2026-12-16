@@ -501,3 +501,5 @@ report).
 | 12-16 14:03 | X254/four | SUB | 33296518 | 96d32c2, targeted cached pressure build, 2 cores and 320 GiB, 04:00:00 on mit_preemptable. |
 | 12-16 14:03 | X254/full | SUB | 33296520 | 96d32c2, targeted cached pressure build, 2 cores and 320 GiB, 04:00:00 on mit_preemptable. |
 | 12-16 14:03 | X254/half | SUB | 33296523 | 96d32c2, targeted cached pressure build, 2 cores and 320 GiB, 04:00:00 on mit_preemptable. |
+| 12-16 14:10 | X254/cubic | REQ | - | Direct C32 and both Q3 tests at 6e5a610. See swarm/X254/cluster.md. |
+| 12-16 14:10 | X254/four | NOTE | 33296518 | Cancelled in queue to avoid skipping two tests after Lean prints a private name. Identical Lean inputs at 6e5a610. |
