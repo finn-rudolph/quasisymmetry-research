@@ -65,10 +65,24 @@ def compare(base):
     def split_body(p):
         body=p.read_text().split('set_option maxRecDepth 65536')[1].split('\nend\n')[0]
         return ''.join(body.split())
-    for k in [p for p in emitted if name(p).startswith('HalfSplit')]:
-        chunks = sorted(old.glob(k.stem+'Data*.lean'),
-                        key=lambda p: int(p.stem.split('Data')[-1]))
-        assert split_body(k)==''.join(map(split_body,chunks+[old/k.name])), k
+    # Concatenate in dependency order, independent of file and list sizes.
+    groups = {
+        'Normal': 'LongN LongL LongT Normal',
+        'Binormal': 'MinorN MinorL CrossNLBack CrossNL CrossLNBack CrossLN MinorT Jacobian Binormal',
+        'Wind': ('Checks Support TorsionL AlongN WindNRows WindN DerivativeL AlongL '
+                 'WindLRows WindL WindTRows WindT'),
+        'OUTU': 'Keys OUTUN OUTUL OUTUT OUTU',
+        'OUTV': 'OUTVN OUTVL OUTVT OUTV',
+    }
+    for group, members in groups.items():
+        parts = []
+        for member in members.split():
+            stem = prefix+'HalfSplit'+member
+            parts.extend(sorted(old.glob(stem+'Data*.lean'),
+                                key=lambda p: int(p.stem.split('Data')[-1])))
+            parts.append(old / (stem+'.lean'))
+        assert split_body(data / (prefix+'HalfSplit'+group+'.lean')) == ''.join(map(split_body,parts)), group
+    print('All endpoint checkpoint bodies match the original in dependency order')
     print('Data bytes',sum(p.stat().st_size for p in emitted), 'largest', max(p.stat().st_size for p in emitted))
     seen = set()
     def visit(path):

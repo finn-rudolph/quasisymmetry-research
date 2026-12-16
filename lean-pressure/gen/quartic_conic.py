@@ -5,8 +5,7 @@ from hashlib import sha256
 from math import factorial, gcd
 
 import pressure_quartic_tables as q4
-from quartic_fixed import mon, var, cO, Ins4, PIns, QIns, b, row
-from quartic_fixed import checked, triple
+from quartic_fixed import mon, var, cO, Ins4, PIns, QIns, b, row, checked, triple
 from quartic_circle import define
 
 
@@ -118,29 +117,16 @@ end QS.Quartic.Ellipse.{self.ns}
         checked(out,'b3',cb,f'''mulR B (input {a} 3).k (intVO (Nat.factorial 3)
       (hcO (3 - 1) (jacO (3 - 1) (input {a} 3) ⟨addO x2.N a3, x2.L, subO x2.T t3⟩)))''')
         out.append('def bf3 : TTab := ⟨addO x2.N a3, subO x2.L b3, subO x2.T t3⟩')
-        self.emit('Before',out)
         x = adv(a,3,bf,b.terminalO(3,I,bf,3))
-        out = []
         triple(out,'x3',x,f'addFree bf3 3 (pivot {a} 3 (terminalO 3 (input {a} 3) bf3 3))')
-        self.emit('Third',out)
         pu,pv = b.PuO(3,I,x),b.PvO(3,I,x)
-        out = []
         checked(out,'pu3',pu,f'PuO 3 (input {a} 3) x3')
-        self.emit('Pu',out)
-        out = []
         checked(out,'pv3',pv,f'PvO 3 (input {a} 3) x3')
         for j in (0,2):
             self.jet(out,b.termOf(3,pu,pv,3),3,j,'termOf 3 pu3 pv3 3')
-        out.append('def t4 : OTab := mulO B (cstO 4 [(1, 0)]) (hcO 4 (addO (shiftUO pu3) (shiftVO pv3)))')
-        self.emit('Pv',out)
+        self.emit('Third',out)
         tt = b.mulO(b.B,b.cstO(4,b.const(1)),b.hcO(4,b.addO(b.shiftUO(pu),b.shiftVO(pv))))
         return x,tt
-
-    def table(self, stage, name, t, comp, extra='', *, correction=False):
-        """One table and one kernel comparison per operation."""
-        out = []
-        checked(out, name, t, comp, correction=correction)
-        self.emit(stage, out, extra)
 
     def fourth(self,x,tt):
         I = conic(4,self.a)
@@ -150,23 +136,21 @@ end QS.Quartic.Ellipse.{self.ns}
         cb = b.mulR(b.B,I.k,b.intVO(factorial(4),b.hcO(3,b.jacO(3,I,z))))
         bf = (z[0],b.subO(z[1],cb),z[2])
         ins = f'(input {self.a} 4)'
-        self.table('Long','a4',ca,f'mulO B {ins}.k2i (hcO 4 (lonP 4 {ins} ⟨x3.N, x3.L, subO x3.T t4⟩))',
-                   'public import QS.Lib.QuarticRigidityPlain', correction=self.a == 2)
-        out = []
+        out = ['-- Thousands of terms in the quartic pressure entries.\nset_option maxRecDepth 32768\n',
+               'def t4 : OTab := mulO B (cstO 4 [(1, 0)]) (hcO 4 (addO (shiftUO pu3) (shiftVO pv3)))']
+        checked(out,'a4',ca,f'mulO B {ins}.k2i (hcO 4 (lonP 4 {ins} ⟨x3.N, x3.L, subO x3.T t4⟩))',
+                correction=self.a == 2)
         checked(out,'b4',cb,f"""mulO B {ins}.k (intVO (Nat.factorial 4)
       (hcO (4 - 1) (jacP (4 - 1) {ins} ⟨addO x3.N a4, x3.L, subO x3.T t4⟩)))""",
                 correction=self.a == 2)
         out.append('def bf4 : TTab := ⟨addO x3.N a4, subO x3.L b4, subO x3.T t4⟩')
-        self.emit('Jac',out)
         tm = b.terminalO(4,I,bf,4)
         x = adv(self.a,4,bf,tm)
         for pre,shape,Y in [('f','bf4',bf),('x','x4',x)]:
             w = b.WO(4,I,Y)
             for i,part in enumerate('NLT' if pre=='f' else 'NL'):
-                out = []
                 checked(out,pre+'w'+part,w[i],f'(wP 4 {ins} {shape}).{part}')
-                self.emit('W'+pre+part,out)
-            out = [f'def {pre}w : TTab := ⟨{pre}wN, {pre}wL, fwT⟩\n']
+            out.append(f'def {pre}w : TTab := ⟨{pre}wN, {pre}wL, fwT⟩\n')
             pu,pv = b.PuO(4,I,Y),b.PvO(4,I,Y)
             for j in ([1] if pre=='f' else [0,2,3]):
                 i = 3-j
@@ -174,20 +158,14 @@ end QS.Quartic.Ellipse.{self.ns}
                     h = i+k
                     label = f'{pre}{u}{h}{4-h}'
                     checked(out,label,b.coeffO(h,4-h,(pu,pv)[k]),f'coeffO {h} {4-h} (p{u}P 4 {ins} {pre}w {shape})')
-                    if self.a==2 and pre=='x':
-                        out.insert(0,'-- Up to two thousand terms in the checked entry.\nset_option maxRecDepth 32768\n')
-                    self.emit('Entry'+label,out)
-                    out = []
                 out.append(f'''def {pre}row{j} : OTab :=
   subO (mulO B (cstO 1 [({i+1}, 0)]) {pre}v{i+1}{j}) (mulO B (cstO 1 [({j+1}, 0)]) {pre}u{i}{j+1})\n''')
                 if pre == 'f':
                     checked(out,'f4',free(self.a,4,tm),f'mulO B (cstO {self.a*12} [(1, 256 ^ 1 + 256 ^ 3)]) frow1')
                     out.append('def x4 : TTab := addFree bf4 4 f4')
-                    self.emit('Free',out)
                 else:
                     self.jet(out,b.termOf(4,pu,pv,4),4,j,'xrow'+str(j),True)
-                    self.emit('Row'+str(j),out)
-                out = []
+        self.emit('Fourth',out,'public import QS.Lib.QuarticRigidityPlain')
         return x,pu,pv
 
 

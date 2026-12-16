@@ -4,7 +4,7 @@ public import QS.Lib.QuarticRigidityTerminal
 
 /-! Read a single pressure coefficient directly from the shape and its wind.
 FullFree5 and FullLast apply these lemmas to the ten checks generated
-by gen/quartic_last.py in QS/Data/QuarticRigidityFullP*. -/
+by gen/quartic_last.py in the full-speed quintic data. -/
 
 public section
 

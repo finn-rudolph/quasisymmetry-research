@@ -40,19 +40,21 @@ def check(app, theorem, inputs, namespace, variables='', stop=None):
     out.append('end\nend QS.Quartic.'+namespace+'\n')
 
 
-check('Bounded','bound_quartic',[('BoundLong','ba4_check'),('BoundJac','bb4_check')] +
-      [('Bound'+n.upper(),n+'_check') for n in ('bu22','bv31','bu31','bv40')],
+check('Bounded','bound_quartic',[('BoundQ4',n+'_check') for n in
+      ('ba4','bb4','bu22','bv31','bu31','bv40')],
       'Tables','variable {d : PressureData} {J : Set ℝ} {k : ℝ}', '\nopen Pole')
 # The original lastT is private.
 out[0]+='''
 private theorem lastT (t : TTab) (f : OTab) (I : Ins) :
     (wP 4 I (addFree t 4 f)).T = (wP 4 I t).T := rfl
 '''
-check('HalfLower','stage4',[('HalfLong','a4_check'),('HalfJac','b4_check')],
+check('HalfLower','stage4',[('HalfFourth','a4_check'),('HalfFourth','b4_check')],
       'Ellipse.Half','variable {d : PressureData} {J : Set ℝ} {A ω l₀ : ℝ}', '\ntheorem lower')
-check('FullBefore5','before_rep',[('FullNormal','a5_check'),('FullBinormal','b5_check')],
+check('FullBefore5','before_rep',[('FullBefore5','a5_check'),('FullBefore5','b5_check')],
       'Ellipse.Full')
 for p in ('FullFree5','FullLast'):
     for name in re.findall(r'^theorem (p\w\d\d)_rep ',src(p),re.M):
-        check(p,name+'_rep',[('Full'+name.upper(),name+'_check')],'Ellipse.Full',stop='\ntheorem ')
+        mod = {'pu32':'Free5', 'pv41':'Free5', 'pu23':'C52', 'pv32':'C52', 'pu14':'C53',
+               'pv23':'C53', 'pu05':'C54', 'pv14':'C54', 'pu41':'Q5', 'pv50':'Q5'}[name]
+        check(p,name+'_rep',[('Full'+mod,name+'_check')],'Ellipse.Full',stop='\ntheorem ')
 (project/'scratch/links.lean').write_text('\n'.join(out))

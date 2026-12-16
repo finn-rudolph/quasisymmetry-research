@@ -1,6 +1,6 @@
 module
 
-public import QS.Data.QuarticRigidityFullBeforeW
+public import QS.Data.QuarticRigidityFullBefore5
 public import QS.Proofs.QuarticRigidityFullBefore5
 
 /-! Represent the wind on the corrected shape.

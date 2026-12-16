@@ -27,8 +27,8 @@ def literal(module, name):
 
 def remainder():
     p = literal('Raw','pC52')
-    q = literal('QuotC52','quotC52')
-    jet = literal('JetC52','jetC52')
+    q = literal('C52','quotC52')
+    jet = literal('C52','jetC52')
     face = {2:1, mon(1,1):1, mon(5):-2, mon(6,6):1}
     shift = {code(m): 48*n for m,n in p.items()}
     assert len(shift) == len(p)

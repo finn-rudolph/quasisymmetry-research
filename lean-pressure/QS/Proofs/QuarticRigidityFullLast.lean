@@ -1,6 +1,6 @@
 module
 
-public import QS.Data.QuarticRigidityFullBasisQ5
+public import QS.Data.QuarticRigidityFullQ5
 public import QS.Proofs.QuarticRigidityFullReady5
 
 /-! Identify C₅₂, C₅₃ and C₅₄ before the free displacement and Q₅ after it.

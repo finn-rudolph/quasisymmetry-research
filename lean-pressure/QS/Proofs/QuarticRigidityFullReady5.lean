@@ -1,6 +1,6 @@
 module
 
-public import QS.Data.QuarticRigidityFullReady5
+public import QS.Data.QuarticRigidityFullFree5
 public import QS.Proofs.QuarticRigidityFullFree5
 
 /-! Update the wind after adding the free quintic displacement.

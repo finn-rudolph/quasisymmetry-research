@@ -1,6 +1,6 @@
 module
 
-public import QS.Data.QuarticRigidityFullRow3
+public import QS.Data.QuarticRigidityFullFourth
 public import QS.Proofs.QuarticRigidityRecode
 public import QS.Data.QuarticRigidityFullRaw
 

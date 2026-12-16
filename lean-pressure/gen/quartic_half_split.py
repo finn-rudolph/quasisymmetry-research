@@ -157,25 +157,24 @@ theorem zn_eq : rawZ5.N = zn := Eq.trans (projN z_src) zn_patch''')
 def long_parts(g):
     parts = []
     for m in 'NLT':
-        ar = entry('Arc'+m, 'ar'+m)
-        wi = entry('Wind'+m, 'wi'+m)
+        ar = entry('Y5', 'ar'+m)
+        wi = entry('Y5', 'wi'+m)
         prod = b.hcO(5, b.mulO(5,wi,ar))
         parts.append(prod)
         name = 'long'+m
         g.check(name+'Guard',f'carry wi.{m} ar.{m}')
         g.patch(name, f'product 5 wi.{m} ar.{m}', prod[1],
                 f'mulO 5 wi.{m} ar.{m}', f'product_eq (n := 5) rfl rfl {name}Guard')
-        g.emit('Long'+m,*([SPLIT] if m=='N' else []))
     return parts
 
 
 def y_tables():
     """Shape prior to the longitudinal correction, read from the lower tables."""
     n, l, t = (entry('Third','x3'+m) for m in 'NLT')
-    n = b.addO(n,entry('Long','a4'))
-    l = b.addO(b.subO(l,entry('Jac','b4')),
-               b.mulO(b.B,entry('Free','f4'),b.powO(b.B,b.U,4)))
-    e = b.addO(b.shiftUO(entry('Pu','pu3')), b.shiftVO(entry('Pv','pv3')))
+    n = b.addO(n,entry('Fourth','a4'))
+    l = b.addO(b.subO(l,entry('Fourth','b4')),
+               b.mulO(b.B,entry('Fourth','f4'),b.powO(b.B,b.U,4)))
+    e = b.addO(b.shiftUO(entry('Third','pu3')), b.shiftVO(entry('Third','pv3')))
     t4 = b.mulO(b.B,b.cstO(4,{0:1}),b.hcO(4,e))
     return n, l, b.subO(b.subO(t,t4),entry('Euler5','t5'))
 
@@ -203,7 +202,7 @@ theorem lon_eq : long5rOp = lon :=
     g.check('normalGuard','carry (fifth 2).k2i lon')
     g.patch('zn','addO y5.N (product B (fifth 2).k2i lon)',
             b.hcO(5,normal)[1], None, None)
-    g.emit('Normal')
+    g.emit('Normal',SPLIT)
     return normal, y[1], y[2]
 
 
@@ -238,14 +237,13 @@ def minors(g, z):
         g.put(f'theorem {name}Form (t : TTab) : (mTab t).{m} =\n    subO ' + ' '.join(shape) + ' := rfl')
         g.patch(name,'subO ' + ' '.join(terms), {k:p for k,p in val[1].items() if sum(k)>=3},
                 '(mTab rawZ5).'+m, f'Eq.trans ({name}Form rawZ5) (congrArg₂ subO\n    ' + '\n    '.join(proofs)+')')
-        g.emit('Minor'+m)
     return mi
 
 
 def binormal(g,I,z,mi):
     products, proofs = [], []
     for m,t in zip('NLT',mi):
-        a = entry('Arc'+m,'ar'+m)
+        a = entry('Y5','ar'+m)
         products.append(b.hcO(4,b.mulO(4,t,a)))
         g.check('jacGuard'+m, f'carry minor{m} (throughO 4 ar.{m})')
         proofs.append(f'(product_eq (n := 4) minor{m}_eq rfl jacGuard{m})')
@@ -266,7 +264,6 @@ theorem jac_eq :
     )
     (Eq.refl (fifth 2).density))''')
     g.patch('jac4','jac',jac[1],'jac','Eq.refl jac')
-    g.emit('Jacobian')
     l = b.subO(z[1], b.mulO(b.B,I.k,b.intVO(120,jac)))
     g.check('binormalGuard', 'carry (fifth 2).k (intVO (Nat.factorial 5) jac4)')
     g.patch('bl','subO y5.L (product B (fifth 2).k (intVO (Nat.factorial 5) jac4))',
@@ -286,7 +283,7 @@ def bf : TTab := ⟨zn, bl, y5.T⟩
 
 theorem bf_eq : rawBf5 = bf :=
   Eq.trans (rawForm (fifth 2) rawZ5 ar) (triple zn_eq bl_eq (projT z_src))''')
-    g.emit('Binormal')
+    g.emit('Binormal',SPLIT+'Fold')
     return z[0], l, z[2]
 
 
@@ -330,14 +327,11 @@ def wind(g, I, bf):
         g.check('checkR'+m, f'carry (fifth 2).speed (RO bf.{m})')
     for name,field,m in prods:
         g.check('check'+name, f'carry (fifth 2).{field} bf.{m}')
-    g.emit('Checks',SPLIT+'Scale')
     reduced_l = contract(g,'B','bf.L',l)
-    g.emit('Support')
     # Separate the two largest terms of xlP. The degree-five binormal
     # jet occurs in both the torsion product and the derivative.
     g.patch('torsionL','product 5 (fifth 2).τ bf.L',b.hcO(5,b.mulO(5,I.tau,l))[1],
             'mulO 5 (fifth 2).τ bf.L','product_eq (n := 5) rfl rfl checktl')
-    g.emit('TorsionL')
     xl = [b.subO(b.addO(b.DO(n),b.mulO(5,I.k,t)),b.mulO(5,I.tau,l)),
           b.addO(b.DO(l),b.mulO(5,I.tau,n)),
           b.subO(b.addO(b.ONE,b.DO(t)),b.mulO(5,I.k,n))]
@@ -349,7 +343,6 @@ def wind(g, I, bf):
         if m == 'L':
             g.patch('derivativeL',d,b.hcO(5,b.DO(l))[1],
                     'DO (fifth 2).rs (fifth 2).cs bf.L',dh)
-            g.emit('DerivativeL')
             d, dh = 'derivativeL', 'derivativeL_eq'
         cfg = {
           'N': (f'subO (addO {d} (product 5 (fifth 2).k bf.T)) torsionL',
@@ -369,7 +362,6 @@ def wind(g, I, bf):
         if m != 'T':
             g.patch('along'+m,ds,b.hcO(5,dx)[1],
                     raw.replace('I.', '(fifth 2).').replace('t.', 'bf.'),hp)
-            g.emit('Along'+m)
             ds,hp = 'along'+m, 'along'+m+'_eq'
         g.put(f'''theorem {name}Form (I : Ins) (t : TTab) : (wP 5 I t).{m} =
     addO ({raw})
@@ -379,14 +371,13 @@ def wind(g, I, bf):
         g.patch(name,f'addO ({ds})\n    (product 5 (fifth 2).speed (RO bf.{m}))',
                 polys,f'(wP 5 (fifth 2) bf).{m}',f'Eq.trans ({name}Form (fifth 2) bf)\n'
                 f'    (congrArg₂ addO\n    ({hp})\n    (product_eq (n := 5) rfl rfl checkR{m}))')
-        g.emit('Wind'+m+'Rows')
         if m == 'T':
             masks = {k:{reduce(or_,p,0):1} for k,p in w[1].items() if sum(k)==5}
             g.patch('mask'+m, 'mark '+name, masks, 'mark '+name, f'Eq.refl (mark {name})')
             result.append(w)
         else:
             result.append(contract(g,m,name,w))
-        g.emit('Wind'+m)
+    g.emit('Wind',SPLIT+'Scale')
     return result,(n,reduced_l,t)
 
 
@@ -410,8 +401,7 @@ def shape_keys():
     speed = norm(norm(c+keys_product(c,q))+keys_product(c,q2))
     # Reconstruct the order of lon, jac, t4 instead of relying on the
     # order of keys in the Python sparse dictionaries.
-    ar,wi = [[list(entry(st+m, label+m)[1])
-              for m in 'NLT'] for st,label in [('Arc','ar'),('Wind','wi')]]
+    ar,wi = [[list(entry('Y5', label+m)[1]) for m in 'NLT'] for label in ('ar','wi')]
     xp = [keys_product(a,b_) for a,b_ in zip(wi,ar)]
     # The density has all positions through degree five. The strength
     # has a linear u term but no v term, retaining the zero linear v key
@@ -432,12 +422,12 @@ def shape_keys():
     long5 = norm(comb+keys_product(keys_product(speed,q),angle))
     lon = [k for k in norm(norm(norm(xp[0]+xp[1])+xp[2])+keys_product(rho,long5))
            if sum(k)==5]
-    n = norm(norm(list(entry('Third','x3N')[1]) + list(entry('Long','a4')[1])) + keys_product(c,lon))
-    pu = [(i+1,j) for i,j in entry('Pu','pu3')[1]]
-    pv = [(i,j+1) for i,j in entry('Pv','pv3')[1]]
+    n = norm(norm(list(entry('Third','x3N')[1]) + list(entry('Fourth','a4')[1])) + keys_product(c,lon))
+    pu = [(i+1,j) for i,j in entry('Third','pu3')[1]]
+    pv = [(i,j+1) for i,j in entry('Third','pv3')[1]]
     t4 = keys_product(c,[k for k in norm(pu+pv) if sum(k)==4])
     t = norm(norm(list(entry('Third','x3T')[1])+t4) + list(entry('Euler5','t5')[1]))
-    yl = norm(norm(list(entry('Third','x3L')[1])+list(entry('Jac','b4')[1]))+[(4,0)])
+    yl = norm(norm(list(entry('Third','x3L')[1])+list(entry('Fourth','b4')[1]))+[(4,0)])
     return (n,yl,t), ar, rho, speed
 
 
@@ -460,11 +450,8 @@ def cross_entry(g,name,s,x,y,args,lhs,proof):
     polys = b.hcO(4,b.mulO(4,suffix,y))[1]
     g.patch(name+'Back',f'rest 4 {k} {args}',{ij:polys[ij] for ij in heavy},
             f'rest 4 {k} {args}',f'Eq.refl (rest 4 {k} {args})')
-    mod = name[0].upper()+name[1:]
-    g.emit(mod+'Back',SPLIT+'Fold')
     g.patch(name,f'block 4 0 {k} {args} {name}Back',b.hcO(4,b.mulO(4,x,y))[1],lhs,
             f'Eq.trans {proof}\n    (rest_zero (block_eq (i := 0) (len := {k}) {name}Back_eq))')
-    g.emit(mod)
 
 
 def order(bf,w):
@@ -547,7 +534,6 @@ def dot_entry(g, w, keys, dx, m, tag, axis, i, j):
 
 theorem {name}_eq : {lhs} = lift ({FACTOR}*{denom}) {name} :=
   {step} (rest_zero {eq})''')
-    g.emit(name.upper())
     return b.cstO(w[0]*dx[0],out)
 
 
@@ -557,7 +543,6 @@ def entries(g,I,bf,w):
   (x.getD (1,[])).2.map Prod.fst''')
     for m,k in zip('NLT',keys):
         g.put(f'theorem keys{m} : keys wind{m} = {k} := by\n  decide +kernel')
-    g.emit('Keys',SPLIT+'Fold')
     for axis,i,j,deriv in [('u',2,3,b.XuO), ('v',3,2,b.XvO)]:
         name = f'p{axis}{i}{j}'
         tag = 'out'+axis.upper()

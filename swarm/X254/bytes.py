@@ -18,8 +18,8 @@ def classify(s):
         a, t = s[:4], s[4:]
         if t in ['Pivots','Tests','Raw','Summary','Cert']:
             return a+' raw and exclusion'
-        if t in ('Basis','Lower') or re.match(r'Second|Before$|Third|Pu|Pv|Long(?!5)|Clip|Jac(?!5)|W[xf]|Entry[fx][uv](22|31|40|13|04)$|Free$|Row[023]',t):
-            # Some Euler coefficients have another degree-four entry in the same file.
+        if t in ('Basis','Lower') or re.match(r'Second|Before$|Third|Fourth|Pu|Pv|Long(?!5)|Clip|Jac(?!5)|W[xf]|Entry(fu22|fv31|xu(04|13|31)|xv(13|22|40))$|Free$|Row[023]',t):
+            # Four more degree-four entries are used only for the fifth Euler step.
             return a+' through degree four'
         return a+' fifth degree'
     return 'shared and other proofs'

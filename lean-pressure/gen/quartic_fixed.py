@@ -130,8 +130,6 @@ theorem jx_check : eqvT (shapeO 3 (jetIns 3) 2) jx = true := by decide +kernel
     out.append('''theorem jtt_check :
     eqvO (mulO B (cstO 3 [(1, 0)]) (hcO 3 (eulerO 3 (jetIns 3) jx))) jtt = true := by
   decide +kernel''')
-    emit('JetEuler', 'JetQ2', '\n'.join(out))
-    out = []
     tab(out, 'ja', a)
     out.append('''theorem ja_check :
     eqvO (mulR B (jetIns 3).k2i (hcO 3 (longO 3 (jetIns 3) ⟨jx.N, jx.L, subO jx.T jtt⟩))) ja = true := by
@@ -144,8 +142,7 @@ theorem jx_check : eqvT (shapeO 3 (jetIns 3) 2) jx = true := by decide +kernel
   decide +kernel
 
 def jbf : TTab := ⟨addO jx.N ja, subO jx.L jb, subO jx.T jtt⟩''')
-    emit('JetShape', 'JetEuler', '\n'.join(out))
-    emit('JetC32', 'JetShape', f'''def jc32 : CPoly := {poly(c32)}
+    emit('JetC32', 'JetQ2', '\n'.join(out) + '\n\n' + f'''def jc32 : CPoly := {poly(c32)}
 
 theorem jc32_check :
     finalCheck 64 64 jc32 24 0 0 2 (terminalO 3 (jetIns 3) jbf 3) = true := by

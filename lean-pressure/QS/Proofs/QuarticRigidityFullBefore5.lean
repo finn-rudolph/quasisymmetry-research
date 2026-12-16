@@ -1,6 +1,6 @@
 module
 
-public import QS.Data.QuarticRigidityFullBinormal
+public import QS.Data.QuarticRigidityFullBefore5
 public import QS.Proofs.QuarticRigidityFullTop5
 
 /-! The normal and binormal corrections determine the shape before the free term.

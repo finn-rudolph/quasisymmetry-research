@@ -36,11 +36,11 @@ $DT$ from the [flow equations](gen/quartic_flow.py) built from
 relation for $x,T$ and allows a pole argument for $x^2+T^2$.
 Alongside the [pole balances](gen/quartic_pole.py),
 the [bounded-$T$ calculation](gen/quartic_bound.py) isolates $-414720nx^{10}$.
-[`bsum_check` and the weight bounds](QS/Data/QuarticRigidityBoundSum.lean#L3949)
+[`bsum_check` and the weight bounds](QS/Data/QuarticRigidityBoundSum.lean#L3956)
 use kernel reduction. [`FixedK.bounded_rows`](QS/Proofs/QuarticRigidityBounded.lean)
 applies them to the undivided cubic and quartic equations, including
 [the seventh and eighth derivatives of $T$](QS/Proofs/QuarticRigidityDeepInput.lean).
-For the [Jacobian correction](QS/Data/QuarticRigidityBoundJac.lean),
+For the [Jacobian correction](QS/Data/QuarticRigidityBoundQ4.lean#L9976),
 $X_u,X_v$ differentiate the degree-four shape. Only $X_l$ takes its
 degree-three truncation, so it differentiates only supported jet variables.
 [`FixedK.exclude_zero_T`](QS/Proofs/QuarticRigidityLine.lean) specializes that
@@ -60,8 +60,8 @@ uses $C_{52},C_{53},C_{54},Q_5$. Half speed ($n=2\omega$) needs only $C_{52}$.
 
 **Full-speed coefficients.** Both speeds use [`fourth`](QS/Proofs/QuarticRigidityRecurrence.lean)
 for the degree-four corrections. At full speed [`before_rep`](QS/Proofs/QuarticRigidityFullBefore5.lean)
-applies the same recurrence to the [normal](QS/Data/QuarticRigidityFullNormal.lean)
-and [binormal](QS/Data/QuarticRigidityFullBinormal.lean) quintic corrections.
+applies the same recurrence to the [normal](QS/Data/QuarticRigidityFullBefore5.lean#L8716)
+and [binormal](QS/Data/QuarticRigidityFullBefore5.lean#L16483) quintic corrections.
 [Two column lemmas](QS/Proofs/QuarticRigidityEntry.lean) read pressure
 coefficients from the shape and its wind. The first pair determines the
 [free displacement](QS/Proofs/QuarticRigidityFullFree5.lean).
@@ -70,7 +70,7 @@ this displacement and the $Q_5$ pair after the [wind update](QS/Proofs/QuarticRi
 
 **Half-speed coefficients.** [`raw_before_rep`](QS/Proofs/QuarticRigidityHalfDirect.lean)
 represents the shape before the free fifth-degree term.
-[`jetC52_check`](QS/Data/QuarticRigidityHalfJetC52.lean#L3416) checks the curl
+[`jetC52_check`](QS/Data/QuarticRigidityHalfC52.lean#L3416) checks the curl
 $3((P_v)_{32}-(P_u)_{23})$ on the [generated entries](gen/quartic_last.py).
 For the actual shape [`rep_row5`](QS/Proofs/QuarticRigidityLast.lean)
 identifies this curl with $6C_{52}$, using
@@ -82,9 +82,9 @@ identifies this curl with $6C_{52}$, using
 to the same shape with input `fifth 2` and scale 2,764,800.
 
 [`transferC52`](QS/Proofs/QuarticRigidityHalfBasisC52.lean) combines the
-[encoding and carry checks](QS/Data/QuarticRigidityHalfQuotC52.lean#L3394)
+[encoding and carry checks](QS/Data/QuarticRigidityHalfC52.lean#L6795)
 in [`transfer`](QS/Proofs/QuarticRigidityRecode.lean) with
-[`transferRemainder`](QS/Data/QuarticRigidityHalfQuotC52.lean#L3400).
+[`transferRemainder`](QS/Data/QuarticRigidityHalfC52.lean#L6801).
 One kernel check proves that
 `face * quotC52 + 48 * recode RawHalf.pC52 − k²⁰ * jetC52`
 reduces to zero, where `face` is $k^2+k^{-2}+z^2-2A$.
@@ -95,8 +95,8 @@ fourth harmonic. The coefficient of $K^{12}$ in $p$ then gives the
 last equation in [`RawHalf.finish`](QS/Proofs/QuarticRigidityHalfSummary.lean).
 
 The [split generator](gen/quartic_half_split.py) supplies
-[`outU_compare`](QS/Data/QuarticRigidityHalfSplitOUTU.lean#L1575) and
-[`outV_compare`](QS/Data/QuarticRigidityHalfSplitOUTV.lean#L1580).
+[`outU_compare`](QS/Data/QuarticRigidityHalfSplitOUTU.lean#L25582) and
+[`outV_compare`](QS/Data/QuarticRigidityHalfSplitOUTV.lean#L20589).
 These preserve the original comparison against any target by checking
 [ordered replacements](QS/Proofs/QuarticRigidityHalfSplit.lean),
 [support](QS/Proofs/QuarticRigidityHalfSplitGuards.lean) and
