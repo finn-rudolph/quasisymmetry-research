@@ -123,6 +123,13 @@ case ${3:-audit} in
              X261:2e3e3c4) job=X261/direct ;;
              X229:b8fffbf) job=X229/half ;;
              X229:ea5c99e) job=X229/line ;;
+             X261:47b25b0) job=X261/targets
+               cache_job=33301253
+               cache_root=$repo/../out/X261/direct
+               grep -Fq "Target checks X261 2e3e3c4" "$cache_root/slurm-$cache_job.out"
+               attempt=$(sed -n "s/^X261\/direct 2e3e3c4[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
