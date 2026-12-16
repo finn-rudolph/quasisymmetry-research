@@ -41,10 +41,6 @@ The smaller X222, M212 and M233 groups showed no size-driven splits.
 Follow the [large calculation policy](../../lean-pressure/README.md#large-calculations)
 on every branch at integration.
 
-- **Mixed pole certificates for 25.** After X258’s shared equations, prove
-  the polynomial minors and the two specializations in
-  [X242’s review](../../swarm/X242/REVIEW.md#one-projection-per-profile).
-
 - **After X269.** Extract the three remaining
   comparisons in [X214’s review](../../swarm/X214/REVIEW_1.md#five-local-admissions).
 
@@ -102,7 +98,11 @@ X270 reserved for [the bounded integer comparisons in 25](../../swarm/X270/BRIEF
 
 X271 reserved for [the two product tests in 20](../../swarm/X271/BRIEF.md).
 
-Next free IDs: M273 (Claude, on hold), X273 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X273 reserved for [the mixed profile matrices in 25](../../swarm/X273/BRIEF.md).
+
+X274 reserved for [the Sylvester tests and specialization in 25](../../swarm/X274/BRIEF.md).
+
+Next free IDs: M273 (Claude, on hold), X275 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
