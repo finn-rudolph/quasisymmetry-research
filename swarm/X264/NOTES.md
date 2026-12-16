@@ -1,4 +1,4 @@
-STATUS 15:19 | now: MEMORY: ORCH please run X264/rows on cluster, 8061b6d, 64 GiB | since last: compatible P6 helix proved and audited, whole P5 check exited 137 locally at 4 GB | next: prove conic geometry and raw-row application
+STATUS 15:27 | now: X264/rows job 33308412 pending | since last: all other proofs pass, 23 and projection to 22(a) tested conditional on six-row check | next: cached build and axiom audit
 
 **REQ ORCH X264/rows**. Please run in the pressure cache at
 `8061b6d7f137797c96a182e6467f0152a123a5bf`, 2 cores 64 GiB 2 h.
@@ -32,3 +32,12 @@ sandbox, escalation request failed), so commit the lane files and Lean changes
 by named paths with approved Git access, then run the sync wrapper.
 No mathematical gap so far. The existing Quartic.ConicInput bundles P5 as an
 assumption, so use its row checks with weaker hypotheses for sufficiency.
+
+15:27. Acknowledged 15:23 submission 33308412. At 8a85068 the entire source
+for 23's two witness clauses is in place. All uses after the job's single
+six-row test pass locally with the check as an explicit hypothesis, including
+the projection of `QS.QuarticExample.fullSpeed` to 22(a). The lower bridge,
+root signs, P5 preservation and conditional witness each report only the
+standard axioms. The lower bridge reuses the full-speed P5 checks under
+weaker assumptions so it makes no use of P5 in deriving the six formulas.
+When the artifacts arrive I will finish the affected builds and [audit](audit.lean).
