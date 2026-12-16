@@ -1,0 +1,75 @@
+463dcff82e9b0346465591b17d1f7a30cc9597a3
+SW_MEM_GB=5 swarm/sw lean-pressure X258 lake build QS.Proofs.ClockCurveExclusion
+⚠ [8434/8445] Built QS.Lib.ClockMixedPoleProjection (4.9s)
+warning: QS/Lib/ClockMixedPoleProjection.lean:23:8: declaration uses `sorry`
+warning: QS/Lib/ClockMixedPoleProjection.lean:27:8: declaration uses `sorry`
+warning: QS/Lib/ClockMixedPoleProjection.lean:38:28: Variable name `ha` is not explicitly referenced.
+warning: QS/Lib/ClockMixedPoleProjection.lean:46:29: Variable name `ha` is not explicitly referenced.
+warning: QS/Lib/ClockMixedPoleProjection.lean:54:28: Variable name `ha` is not explicitly referenced.
+warning: QS/Lib/ClockMixedPoleProjection.lean:62:29: Variable name `ha` is not explicitly referenced.
+Build completed successfully (8445 jobs).
+
+SW_MEM_GB=5 swarm/sw lean-pressure X258 lake lean scratch/X258.lean
+module
+import QS.Proofs.ClockCurveExclusion
+import QS.Proofs.ClockCurveExclusionMixed
+import QS.Lib.ClockMixedPoleProjection
+open QS.ClockCurve.Curve
+#print axioms Mixed.Jet.Scales.system
+#print axioms Mixed.Jet.Current.second
+#print axioms Mixed.Jet.Moving.quad_change
+#print axioms Mixed.Jet.Moving.cub_change
+#print axioms Mixed.Jet.Regular.nonzero
+#print axioms Mixed.Jet.System.reconstruction
+#print axioms Mixed.Jet.System.eight
+#print axioms Mixed.Jet.fast_eight
+#print axioms Mixed.Jet.linear_eight
+#print axioms Mixed.Jet.exclude_fast
+#print axioms Mixed.Jet.exclude_linear
+#print axioms Mixed.certificate_fast_absent
+#print axioms Mixed.certificate_linear_absent
+#print axioms Mixed.certificate_fast_present
+#print axioms Mixed.certificate_linear_present
+#print axioms fast_mixed
+#print axioms linear_mixed
+#print axioms fast_first
+#print axioms linear_first
+#print axioms Full.regular
+#print axioms QS.ClockCurveExclusion.proof
+
+'QS.ClockCurve.Curve.Mixed.Jet.Scales.system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Mixed.Jet.Current.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Mixed.Jet.Moving.quad_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Mixed.Jet.Moving.cub_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Mixed.Jet.Regular.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Mixed.Jet.System.reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Mixed.Jet.System.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Mixed.Jet.fast_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Mixed.Jet.linear_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Mixed.Jet.exclude_fast' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Mixed.Jet.exclude_linear' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Mixed.certificate_fast_absent' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Mixed.certificate_linear_absent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'QS.ClockCurve.Curve.Mixed.certificate_fast_present' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Mixed.certificate_linear_present' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'QS.ClockCurve.Curve.fast_mixed' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.linear_mixed' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.fast_first' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.linear_first' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Full.regular' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurveExclusion.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+SW_MEM_GB=5 swarm/sw lean-pressure X258 lake env lean --stdin <swarm/X242/review/roots.in
+QS.ClockCurve.Curve.Common.mixed_test reaches 1 unfinished: #[QS.ClockCurve.Curve.ordinary_partner]
+QS.ClockCurve.Curve.fast_mixed reaches 2 unfinished: #[QS.ClockCurve.Curve.ordinary_partner, QS.ClockCurve.Curve.Mixed.Jet.exclude_fast]
+QS.ClockCurve.Curve.linear_mixed reaches 2 unfinished: #[QS.ClockCurve.Curve.ordinary_partner, QS.ClockCurve.Curve.Mixed.Jet.exclude_linear]
+QS.ClockCurve.Curve.fast_first reaches 2 unfinished: #[QS.ClockCurve.Curve.ordinary_partner, QS.ClockCurve.Curve.Mixed.Jet.exclude_fast]
+QS.ClockCurve.Curve.linear_first reaches 2 unfinished: #[QS.ClockCurve.Curve.ordinary_partner, QS.ClockCurve.Curve.Mixed.Jet.exclude_linear]
+QS.ClockCurve.Curve.Full.regular reaches 8 unfinished: #[QS.ClockCurve.Curve.ordinary_partner, QS.ClockCurve.Curve.Mixed.Jet.exclude_fast, QS.ClockCurve.Curve.ordinary_table, QS.ClockCurve.Curve.first_unit, QS.ClockCurve.Curve.first_zero, QS.ClockCurve.Curve.finite_unit, QS.ClockCurve.Curve.finite_zero, QS.ClockCurve.Curve.Mixed.Jet.exclude_linear]
+QS.ClockCurveExclusion.proof reaches 23 unfinished: #[QS.ClockCurve.Curve.ordinary_table, QS.ClockCurve.Curve.first_unit, QS.ClockCurve.Curve.first_zero, QS.ClockCurve.Curve.finite_unit, QS.ClockCurve.Curve.finite_zero, QS.ClockCurve.Curve.Common.residue, QS.ClockCurve.Curve.ordinary_partner, QS.ClockCurve.Curve.Mixed.Jet.exclude_fast, QS.ClockCurve.Curve.Mixed.Jet.exclude_linear, QS.ClockCurve.Curve.Common.multiple, QS.ClockCurve.Rational.real_elimination, QS.ClockCurve.Rational.complex_elimination, QS.ClockCurve.Curve.Rates.Stationary.negative_half_raw, QS.ClockCurve.Curve.Rates.third_projection_raw, QS.ClockCurve.Curve.Rates.Stationary.full_four_raw, QS.ClockCurve.Curve.Rates.Stationary.half_two_raw, QS.ClockCurve.Curve.Rates.Stationary.half_four_raw, QS.ClockCurve.Curve.Rates.Stationary.three_quarters_raw, QS.ClockCurve.Curve.Rates.Fast.second_integer, QS.ClockCurve.Curve.Rates.Fast.third_raw, QS.ClockCurve.Curve.Rates.Fast.seven_raw, QS.ClockCurve.Curve.Half.filter, QS.ClockCurve.Curve.Matched.filter]

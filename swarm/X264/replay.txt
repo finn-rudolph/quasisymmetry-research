@@ -1,0 +1,6 @@
+Q2 11 terms, 3 coefficients, all zero modulo H
+C32 60 terms, 5 coefficients, all zero modulo H
+Q3 87 terms, 9 coefficients, all zero modulo H
+C42 431 terms, 13 coefficients, all zero modulo H
+C43 216 terms, 11 coefficients, all zero modulo H
+Q4 651 terms, 17 coefficients, all zero modulo H
