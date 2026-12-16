@@ -1,0 +1,149 @@
+X253 targeted checks on a9e7e5348dcceb127b49dc2bcf24b54a956bedc8
+
+Frozen inputs checked against lean-pressure/STATEMENTS.md
+c902159f8f54b9491b9ce8c7a6f29deaf1e2905b135300b4b6edfa9bc5ed732f  lean-pressure/QS/Statements/PreferredHelicity.lean
+b73778ca89d5f6f6b854390cc51cf7f2e5933992200584f1cf55350d15d9bc0d  lean-pressure/QS/Defs/Marking.lean
+
+SW_MEM_GB=5 swarm/sw lean-pressure X253 lake build QS.Proofs.PreferredAtlas QS.Proofs.PreferredHelicity QS.Proofs.PlaneMeridian QS.Tests.PressureInterfaces QS.Tests.PropagationInterfaces QS.Tests.AngularInterfaces
+Build completed successfully (6243 jobs).
+
+lean-pressure/scratch/X253Roots.lean
+module
+
+import QS.Proofs.PreferredHelicity
+import QS.Proofs.PreferredAtlas
+import QS.Proofs.JointBoozerAtlas
+import QS.Proofs.PlaneMeridian
+
+example : QS.PreferredHelicity := QS.PreferredHelicity.proof
+
+#print axioms QS.PreferredHelicity.proof
+#print axioms QS.PreferredAtlas.move
+#print axioms QS.PreferredAtlas.square
+#print axioms QS.JointBoozerAtlas.proof
+#print axioms QS.PlaneMeridian_plane
+
+SW_MEM_GB=5 swarm/sw lean-pressure X253 lake lean scratch/X253Roots.lean
+'QS.PreferredHelicity.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PreferredAtlas.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PreferredAtlas.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.JointBoozerAtlas.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PlaneMeridian_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean-pressure/scratch/X253Deps.lean
+module
+
+import all QS.Proofs.PreferredHelicity
+import all QS.Proofs.PreferredAtlas
+
+#print axioms QS.PreferredHelicity.proof
+#print axioms QS.PreferredAtlas.square
+#print axioms QS.PreferredAtlas.move
+#print axioms QS.PreferredLeaf_meridian
+#print axioms QS.PreferredRep_main
+#print axioms QS.PreferredLeaf_exists
+#print axioms QS.PreferredRep_marked
+#print axioms QS.PreferredRep_windings
+#print axioms QS.PreferredAtlas.transport
+#print axioms QS.PreferredAtlas.family
+#print axioms QS.PreferredAtlas.paste
+#print axioms QS.PreferredWinding_transfer
+#print QS.PreferredHelicity.proof
+#print QS.PreferredRep_windings
+set_option pp.deepTerms true in
+#print QS.PreferredRep_main
+#print QS.PreferredLeaf_meridian
+#print QS.PreferredAtlas.move
+#print QS.PreferredAtlas.atlas
+#print QS.PreferredAtlas.family
+#print QS.PreferredAtlas.paste
+#print QS.PreferredChart_remark
+#print QS.PreferredInt_main
+
+SW_MEM_GB=5 swarm/sw lean-pressure X253 lake lean scratch/X253Deps.lean
+'QS.PreferredHelicity.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PreferredAtlas.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PreferredAtlas.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.QS.Proofs.PreferredHelicity.0.QS.PreferredLeaf_meridian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.QS.Proofs.PreferredHelicity.0.QS.PreferredRep_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.QS.Proofs.PreferredHelicity.0.QS.PreferredLeaf_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.QS.Proofs.PreferredHelicity.0.QS.PreferredRep_marked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.QS.Proofs.PreferredHelicity.0.QS.PreferredRep_windings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.QS.Proofs.PreferredAtlas.0.QS.PreferredAtlas.transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.QS.Proofs.PreferredAtlas.0.QS.PreferredAtlas.family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.QS.Proofs.PreferredAtlas.0.QS.PreferredAtlas.paste' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.QS.Proofs.PreferredHelicity.0.QS.PreferredWinding_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+theorem QS.PreferredHelicity.proof : QS.PreferredHelicity :=
+fun U Γ B p s I hF o e r hΓ hR t ht =>
+  ⟨QS.PreferredLeaf_exists hF hΓ hR ht, fun X M N b hrep =>
+    ⟨QS.PreferredRep_windings hF hΓ hR ht hrep, fun hpref => QS.PreferredRep_marked hF hΓ hR ht hrep hpref⟩⟩
+
+Selected lines from the remaining printed proof terms, with leading spaces removed
+Exists.casesOn (QS.PreferredRep_main hF hΓ hR ht hrep hd hde) fun k₁ h =>
+have hgZ0 := fun u => QS.PreferredLeaf_offAxis U Γ B p s I hF o e r hΓ hR t ht d hd hde (X u) (hXS u);
+Exists.casesOn (QS.PreferredLeaf_meridian hF hΓ ht) fun h h_1 =>
+Exists.casesOn (QS.PreferredMeridian_small hF hΓ) fun γ h =>
+Exists.casesOn (QS.PreferredAtlas.move hF ht hc hγ hp) fun H h =>
+QS.PreferredWinding_transfer (Continuous.comp (QS.PreferredCore_continuous o e r) hH)
+(QS.PreferredAtlas.transport
+(QS.PreferredAtlas.family (QS.PreferredAtlas.atlas h) hab
+(QS.JointBoozerAtlas.proof (U \ Γ) B p s I band charts).left
+QS.PreferredAtlas.paste h (sub (t n).property) (t n).property.left hle ih
+(QS.JointBoozer.isJointChart_changeAngles (y t ⟨le_of_not_ge htb, ht.right⟩) hL d)⟩
+have chart := QS.JointBoozer.isJointChart_changeAngles h.left hL 0;
+have phase := QS.JointBoozer.phase_change_pair h.right hL fun x => rfl;
+QS.JointBoozer.pair_of_parallel (IsCoprime.symm hpq) hMN
+QS.JointBoozer.pair_of_parallel (IsCoprime.neg_right (IsCoprime.symm hpq)) hk
+
+lean-pressure/scratch/X253Imports.py
+from pathlib import Path
+import sys
+root = Path("lean-pressure")
+sys.path.insert(0, str(root))
+from check import forbidden, import_graph
+
+def dependencies(name):
+    reached, pending = set(), ["QS.Proofs." + name]
+    while pending:
+        m = pending.pop()
+        if m in reached:
+            continue
+        reached.add(m)
+        path = m.replace(".", "/") + ".lean"
+        pending.extend(import_graph(root, [path])[m] - reached)
+    return reached
+
+changed = ["QS/Proofs/PreferredHelicity.lean", "QS/Proofs/PreferredAtlas.lean"]
+hits = forbidden(root, changed)
+print("Forbidden constructs in changed files", hits)
+assert not hits
+deps = dependencies("PreferredHelicity")
+atlas = dependencies("JointBoozerAtlas")
+print("Imports of 42 including itself", len(deps))
+print("Additional modules beyond 01", sorted(deps - atlas))
+assert atlas <= deps
+assert "QS.Proofs.PreferredAtlas" in deps
+plane = sorted(m for m in deps if "PlaneMeridian" in m)
+print("PlaneMeridian modules reached by 42", plane)
+assert not plane
+assert not any(m.endswith("_witness") for m in deps)
+
+swarm/sw run X253 lean-pressure/scratch/X253Imports.py
+Forbidden constructs in changed files []
+Imports of 42 including itself 27
+Additional modules beyond 01 ['QS.Defs.Rotation', 'QS.Lib.FrenetCross', 'QS.Proofs.PreferredAtlas', 'QS.Proofs.PreferredHelicity', 'QS.Statements.PreferredHelicity']
+PlaneMeridian modules reached by 42 []
