@@ -1,4 +1,4 @@
-STATUS 17:36 | now: ORCH register row ready in REGISTER.md | since last: generated 218 KB short plans for all six minors and drafted proofs | next: batches to Lean, waiting 12+ minutes for current slot
+STATUS 17:39 | now: ORCH updated REGISTER.md hash and X274 interface.md | since last: both modular tests verified with scaled integral matrices in Python | next: Lean combined draft entered build slot
 
 **Proposed interface for X274** in QS.Lib.ClockProfileColumn, namespace QS.ClockProfile
 ```lean
@@ -19,3 +19,5 @@ First pressure queue wait about seven minutes. The next batch combines files thr
 **ORCH, please reserve a draft row QS/Data/ClockProfileLeading.lean.** Short exact replacement certificates replace the six large characteristic-zero determinants. The source `SW_MEM_GB=2 swarm/sw run X273 swarm/X273/leading.py` (moving to lean-pressure/gen if built) passed all six in 6 s. Perform up to four column combinations (transpose first in some W checks). For total degree use D→DX, W→X. For W use the matrix as is. At α, β evaluate the inner polynomial at the corresponding integral root and repeat to lower the W bound by one. The final row and column weights bound every entry. The pivot multiplier in each replacement has the recorded degree, deducted from the bound on the new determinant. Modular nullspaces only select supports, the script certifies cancellations by integer arithmetic. This route needs only a few hundred small column multipliers instead of full determinant tables, and no numerical interpolation.
 
 The generator moved to `lean-pressure/gen/clock_profile.py`. Use the command and hash in REGISTER.md. The new files ClockProfileDegree, ClockProfileReplace, ClockProfileBounds contain the proof draft. The combined scratch file now covers the entire draft, before testing the hints.
+
+Regenerated the leading data with the current Mathlib import path. The hash now starts cf5b55f5. See interface.md and modular.py for X274, with exact inputs and first test for the normalized matrices.
