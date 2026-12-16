@@ -68,6 +68,23 @@ case ${3:-audit} in
                grep -Fq "Target checks X227 15b9395" "$cache_root/slurm-$cache_job.out" ;;
              X220:a5d969a) job=X220/spin7 ;;
              X257:045294c) job=X257/c42 ;;
+             X238:eb1cfa2) job=X238/link
+               cache_job=33273062
+               cache_root=$repo/../out/X238/jets
+               cache=$cache_root/run-$cache_job-1/project/lean-pressure
+               grep -Fq "Target checks X238 2fb66ca" "$cache_root/slurm-$cache_job.out" ;;
+             X257:ed68689) job=X257/q4 ;;
+             X229:aa240cb) job=X229/cross ;;
+             X219:6a56203) job=X219/signed ;;
+             X257:9e8082f) job=X257/five ;;
+             X220:2f3a7d5) job=X220/spin7b
+               cache_job=33284822
+               cache_root=$repo/../out/X220/spin7
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "PlaceSpinLiftDropVerify.lean:24:2:" "$cache_root/slurm-$cache_job.out" ;;
+             X257:41c4515) job=X257/weights ;;
+             X221:70e643a) job=X221/tilt ;;
+             X246:48790e5) job=X246/windows ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;

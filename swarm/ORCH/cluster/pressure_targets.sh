@@ -118,6 +118,48 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Proofs.ClockDiskInput)
     roots=(QS.PressurePlace.Quartic.{c42_identity,before_full}) ;;
+  X238:eb1cfa2)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.HorizonSectionCheck QS.Lib.HorizonSectionApply
+             QS.Lib.IndependentClockDimensionLocus QS.Proofs.IndependentClockDimension)
+    roots=(QS.IndependentClock.Horizon.Fiber.{Test.verified,linear_section,quadratic_sections}
+           QS.IndependentClock.Horizon.{h1_section,exclude}) ;;
+  X257:ed68689)
+    # Reuse the C42 checks separately when linking both to the two applications.
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.ClockDiskInputQ4Compare QS.Lib.ClockDiskInputSupport
+             QS.Lib.ClockDiskInputQ4Curve)
+    roots=(QS.PressurePlace.Quartic.{checked_q4,checked_support,q4_of_checks}
+           QS.ClockCurve.Curve.q4_input_of_checks) ;;
+  X229:aa240cb)
+    targets=(QS.Proofs.PlaceMixtureCrossElim)
+    roots=(QS.PressurePlace.LiftJet.Cross.{fifth_zero,half_zero}) ;;
+  X219:6a56203)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.PlaceZeroSignedQuarticCheck)
+    roots=(QS.PressurePlace.SignedZero.Quartic.exceptional_check) ;;
+  X257:9e8082f)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.ClockDiskInputFiveCompare QS.Lib.ClockDiskInputFiveCurve)
+    roots=(QS.PressurePlace.Quintic.{checked_five,five_of_checks}
+           QS.ClockCurve.Curve.five_input_of_checks) ;;
+  X220:2f3a7d5)
+    targets=(QS.Proofs.PlaceSpinLiftSeven)
+    roots=(QS.PressurePlace.LiftJet.Spin.{clearX_ok,Legal.seven_ok,band_degree,seven_test}
+           QS.PressurePlace.LiftJet.Spin.Drop.{admissible,checked}
+           QS.PressurePlace.LiftJet.Spin.{Data.exclude,no_seven}) ;;
+  X257:41c4515)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.ClockDiskInputWeightFive)
+    roots=(QS.PressurePlace.DiskWeight.{check52,check54}) ;;
+  X221:70e643a)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.PlaceTiltLiftBothLast)
+    roots=(QS.PressurePlace.LiftJet.Line.Both.{third_m,third_n,fourth_m,fifth_m}) ;;
+  X246:48790e5)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.ClockRationalProjectionWindowChecks)
+    roots=(QS.ClockCurve.Rational.Projection.{windowQ,windowC,windowM}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
@@ -180,5 +222,12 @@ if [[ "$lane:${revision:0:7}" == X228:4ab8ae0 ]]; then
   lake lean scratch/AffinePartial.lean | tee "$out/open.log"
   for root in "${partial[@]}"; do grep -Fq "'$root'" "$out/open.log"; done
   echo "Two downstream roots reported separately due to inherited dependencies."
+fi
+if [[ "$lane:${revision:0:7}" == X238:eb1cfa2 ]]; then
+  printf '%s\n' module 'import QS.Proofs.IndependentClockDimension' \
+    '#print axioms QS.IndependentClockDimension.proof' >scratch/LinkOpen.lean
+  lake lean scratch/LinkOpen.lean | tee "$out/open.log"
+  grep -Fq "'QS.IndependentClockDimension.proof'" "$out/open.log"
+  echo "The top-level proof uses an earlier version of cut_span on this branch."
 fi
 echo "Target checks $lane $revision passed."

@@ -1,0 +1,76 @@
+cluster_out.py copy of job 33287405 (request X229/cross), 12-16 13:10 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33287405|X229-cross|mit_preemptable|FAILED|1:0|00:11:55|01:30:00|2026-12-16T12:56:35|2026-12-16T13:08:30|0|node2025|4|64G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X229/cross/slurm-%j.out
+33287405.batch|batch||FAILED|1:0|00:11:55||2026-12-16T12:56:35|2026-12-16T13:08:30||node2025|4||10145784K||
+33287405.extern|extern||COMPLETED|0:0|00:11:55||2026-12-16T12:56:35|2026-12-16T13:08:30||node2025|4||||
+
+== Slurm log slurm-33287405.out (8988 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X229/cross/slurm-33287405.out
+host node2025 job 33287405 restart 0 start 2026-12-16T12:56:38-05:00 checkout 2b177d881: swarm/ORCH/cluster/pressure_merged.sh X229 aa240cbccfe8872c697933241b90aafdb70d24aa targets
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X229/cross aa240cbccfe8872c697933241b90aafdb70d24aa, attempt run-33287405-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 4 threads, address limit (KiB) unlimited
+Building QS.Proofs.PlaceMixtureCrossElim
+✔ [7411/7581] Built QS.Lib.ParticularPlaceLargeLimit (9.7s)
+✔ [7412/7581] Built QS.Lib.PlaceProjectionProducts (106s)
+✔ [7417/7581] Built QS.Lib.ParticularPlaceNError (8.1s)
+✔ [7420/7581] Built QS.Lib.ParticularPlaceSecondTest (7.3s)
+✔ [7421/7581] Built QS.Lib.ParticularPlaceSpeedFinal (6.2s)
+✔ [7422/7581] Built QS.Proofs.PlaceMixtureCross (10s)
+✔ [7424/7581] Built QS.Lib.ParticularPlaceLargeSpin (9.8s)
+✔ [7428/7581] Built QS.Lib.ParticularPlaceNFixed (28s)
+✔ [7429/7581] Built QS.Lib.ParticularPlaceSpeedSuper (8.5s)
+✔ [7430/7581] Built QS.Lib.ParticularPlaceFour (11s)
+✔ [7433/7581] Built QS.Lib.ParticularPlaceNSign (44s)
+✔ [7436/7581] Built QS.Proofs.PlaceMixtureTransfer (10s)
+✔ [7437/7581] Built QS.Lib.ParticularPlaceLargeBound (9.8s)
+✔ [7438/7581] Built QS.Lib.PlaceProjectionLong (30s)
+✔ [7441/7581] Built QS.Lib.ParticularPlaceSpeedAbove (10s)
+✔ [7444/7581] Built QS.Lib.ParticularPlaceBoundary (9.8s)
+✔ [7445/7581] Built QS.Lib.ParticularPlaceNLimit (14s)
+✔ [7446/7581] Built QS.Lib.ParticularPlaceLargeNorm (7.4s)
+✔ [7450/7581] Built QS.Lib.ParticularPlaceFastShift (6.5s)
+✔ [7452/7581] Built QS.Lib.ParticularPlaceNFinite (18s)
+✔ [7454/7581] Built QS.Lib.ParticularPlaceMove (10s)
+✔ [7456/7581] Built QS.Lib.ParticularPlaceCut (11s)
+✔ [7458/7581] Built QS.Lib.ParticularPlaceDrop (7.9s)
+✔ [7460/7581] Built QS.Lib.ParticularPlaceDropShift (8.1s)
+✔ [7462/7581] Built QS.Lib.ParticularPlaceDropChart (7.3s)
+✔ [7464/7581] Built QS.Lib.ParticularPlaceSix (12s)
+✔ [7466/7581] Built QS.Lib.ParticularPlaceDropC (20s)
+✔ [7468/7581] Built QS.Lib.ParticularPlaceDropValue (5.7s)
+✔ [7470/7581] Built QS.Lib.ParticularPlaceDropProof (7.1s)
+✔ [7472/7581] Built QS.Lib.ParticularPlaceSixH (29s)
+✔ [7474/7581] Built QS.Lib.ParticularPlaceDropFinal (5.7s)
+✔ [7476/7581] Built QS.Lib.ParticularPlaceSixTest (6.4s)
+✔ [7478/7581] Built QS.Lib.ParticularPlaceWeak (6.4s)
+✔ [7480/7581] Built QS.Lib.PlaceProjectionMinors (76s)
+✔ [7482/7581] Built QS.Lib.ParticularPlaceSecondRoot (7.7s)
+✔ [7484/7581] Built QS.Lib.ParticularPlacePair (7.8s)
+✔ [7486/7581] Built QS.Lib.ParticularPlaceHighSign (11s)
+✔ [7488/7581] Built QS.Lib.ParticularPlacePairChart (11s)
+✖ [7490/7581] Building QS.Lib.ParticularPlacePairTest (20s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X229/cross/run-33287405-0/project/lean-pressure/QS/Lib/ParticularPlacePairTest.lean -o ~/orcd/scratch/orch/out/X229/cross/run-33287405-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/ParticularPlacePairTest.olean -i ~/orcd/scratch/orch/out/X229/cross/run-33287405-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/ParticularPlacePairTest.ilean -c ~/orcd/scratch/orch/out/X229/cross/run-33287405-0/project/lean-pressure/.lake/build/ir/QS/Lib/ParticularPlacePairTest.c --setup ~/orcd/scratch/orch/out/X229/cross/run-33287405-0/project/lean-pressure/.lake/build/ir/QS/Lib/ParticularPlacePairTest.setup.json --json
+info: stderr:
+failed to write '~/orcd/scratch/orch/out/X229/cross/run-33287405-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/ParticularPlacePairTest.olean': failed to create file
+error: Lean exited with code 1
+✖ [7498/7581] Building QS.Lib.ParticularPlaceHighTest (23s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X229/cross/run-33287405-0/project/lean-pressure/QS/Lib/ParticularPlaceHighTest.lean -o ~/orcd/scratch/orch/out/X229/cross/run-33287405-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/ParticularPlaceHighTest.olean -i ~/orcd/scratch/orch/out/X229/cross/run-33287405-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/ParticularPlaceHighTest.ilean -c ~/orcd/scratch/orch/out/X229/cross/run-33287405-0/project/lean-pressure/.lake/build/ir/QS/Lib/ParticularPlaceHighTest.c --setup ~/orcd/scratch/orch/out/X229/cross/run-33287405-0/project/lean-pressure/.lake/build/ir/QS/Lib/ParticularPlaceHighTest.setup.json --json
+info: stderr:
+failed to write '~/orcd/scratch/orch/out/X229/cross/run-33287405-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/ParticularPlaceHighTest.olean': failed to create file
+error: Lean exited with code 1
+✖ [7538/7581] Building QS.Lib.PlaceProjectionJac (32s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X229/cross/run-33287405-0/project/lean-pressure/QS/Lib/PlaceProjectionJac.lean -o ~/orcd/scratch/orch/out/X229/cross/run-33287405-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/PlaceProjectionJac.olean -i ~/orcd/scratch/orch/out/X229/cross/run-33287405-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/PlaceProjectionJac.ilean -c ~/orcd/scratch/orch/out/X229/cross/run-33287405-0/project/lean-pressure/.lake/build/ir/QS/Lib/PlaceProjectionJac.c --setup ~/orcd/scratch/orch/out/X229/cross/run-33287405-0/project/lean-pressure/.lake/build/ir/QS/Lib/PlaceProjectionJac.setup.json --json
+info: stderr:
+failed to write '~/orcd/scratch/orch/out/X229/cross/run-33287405-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/PlaceProjectionJac.olean': failed to create file
+error: Lean exited with code 1
+Some required targets logged failures:
+- QS.Lib.ParticularPlacePairTest
+- QS.Lib.ParticularPlaceHighTest
+- QS.Lib.PlaceProjectionJac
+error: build failed
+Command exited with non-zero status 1
+wall 664.21 s, user 1219.15 s, system 133.37 s, largest process RSS 4944816 KiB
+rc=1 end 2026-12-16T13:08:30-05:00

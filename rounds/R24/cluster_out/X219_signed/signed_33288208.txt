@@ -1,0 +1,60 @@
+cluster_out.py copy of job 33288208 (request X219/signed), 12-16 13:10 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33288208|X219-signed|mit_preemptable|FAILED|1:0|00:03:53|01:30:00|2026-12-16T13:04:29|2026-12-16T13:08:22|0|node1633|2|240G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X219/signed/slurm-%j.out
+33288208.batch|batch||FAILED|1:0|00:03:53||2026-12-16T13:04:29|2026-12-16T13:08:22||node1633|2||9723244K||
+33288208.extern|extern||COMPLETED|0:0|00:03:53||2026-12-16T13:04:29|2026-12-16T13:08:22||node1633|2||||
+
+== Slurm log slurm-33288208.out (2980 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X219/signed/slurm-33288208.out
+host node1633 job 33288208 restart 0 start 2026-12-16T13:04:37-05:00 checkout ad98db2b7: swarm/ORCH/cluster/pressure_merged.sh X219 6a56203d96b99a2bb6b75aed3a4c2acfcde48ef3 targets
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node1633: 2 CPUs are second threads of a core already in the allocation: workers beyond 2 share cores (sbatch --hint=nomultithread asks for whole cores)
+X219/signed 6a56203d96b99a2bb6b75aed3a4c2acfcde48ef3, attempt run-33288208-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 2 threads, address limit (KiB) unlimited
+Building QS.Proofs.PlaceZeroSignedQuarticCheck
+✔ [5991/6003] Built QS.Lib.ParticularPlaceLimits (17s)
+✔ [5993/6003] Built QS.Lib.ParticularPlaceWeight (7.9s)
+✔ [5995/6003] Built QS.Lib.ParticularPlaceFace (6.3s)
+✔ [5997/6003] Built QS.Lib.ParticularPlaceInterval (7.3s)
+✔ [5998/6003] Built QS.Lib.ParticularPlaceExtra (6.0s)
+✔ [6001/6011] Built QS.Lib.ParticularPlaceThree (7.2s)
+✔ [6110/6125] Built QS.Lib.ParticularPlaceOrder (9.3s)
+✔ [6124/6143] Built QS.Lib.ParticularPlaceCurve (19s)
+✖ [6954/6967] Building QS.Lib.ParticularPlaceCompact (276ms)
+error: unknown system error -122 (error code: 122)
+✖ [6959/6975] Building QS.Lib.ParticularPlaceGerm (264ms)
+error: unknown system error -122 (error code: 122)
+⚠ [7057/7077] Replayed QS.Lib.PressureInputPilot
+warning: QS/Lib/PressureInputPilot.lean:147:20: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Lib/PressureInputPilot.lean:148:21: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✖ [7059/7117] Building QS.Lib.ParticularPlaceInputs (87ms)
+error: unknown system error -122 (error code: 122)
+✖ [7133/7145] Building QS.Lib.ParticularPlacePairFace (238ms)
+error: unknown system error -122 (error code: 122)
+✖ [7300/7331] Building QS.Lib.ParticularPlaceCubicRoot (82ms)
+error: unknown system error -122 (error code: 122)
+✖ [7328/7331] Building QS.Data.ClockDiskInputRow42 (51ms)
+error: unknown system error -122 (error code: 122)
+Some required targets logged failures:
+- QS.Lib.ParticularPlaceCompact
+- QS.Lib.ParticularPlaceGerm
+- QS.Lib.ParticularPlaceInputs
+- QS.Lib.ParticularPlacePairFace
+- QS.Lib.ParticularPlaceCubicRoot
+- QS.Data.ClockDiskInputRow42
+error: build failed
+Command exited with non-zero status 1
+wall 173.85 s, user 65.28 s, system 19.75 s, largest process RSS 1563780 KiB
+rc=1 end 2026-12-16T13:08:22-05:00

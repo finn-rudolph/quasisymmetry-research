@@ -1,0 +1,54 @@
+import QS.Proofs.ClockCurveExclusion
+import QS.Proofs.ClockCurveExclusionMixed
+import QS.Lib.ClockCurveBranchExpand
+
+open QS.ClockCurve.Curve
+#print axioms Mixed.Root.det_ne
+#print axioms Mixed.Root.lift
+#print axioms Mixed.Root.test
+#print axioms Mixed.valid
+#print axioms Mixed.Transform.check
+#print axioms Mixed.certificate_fast_absent
+#print axioms Mixed.certificate_linear_absent
+#print axioms Mixed.certificate_fast_present
+#print axioms Mixed.certificate_linear_present
+#print axioms Branch.expand
+#print axioms FullAt.expand
+#print axioms FullAt.integral
+#print axioms FullAt.nonresonant
+#print axioms Common.mixed_test
+#print axioms fast_mixed
+#print axioms fast_first
+#print axioms linear_mixed
+#print axioms linear_first
+#print axioms Full.regular
+#print axioms QS.ClockCurveExclusion.proof
+
+open Lean Elab Command
+
+/-- The project declarations that `root` reaches and whose own value uses `sorryAx`. -/
+partial def qsCheckSorries (env : Environment) (root : Name) : Array Name := Id.run do
+  let mut seen : NameSet := {}
+  let mut stack : Array Name := #[root]
+  let mut out : Array Name := #[]
+  while !stack.isEmpty do
+    let n := stack.back!
+    stack := stack.pop
+    if seen.contains n then continue
+    seen := seen.insert n
+    let inQS := match env.getModuleIdxFor? n with
+      | some idx => (`QS).isPrefixOf (env.header.moduleNames[idx.toNat]!)
+      | none => false
+    if !inQS then continue
+    let some ci := env.find? n | continue
+    let used := ci.getUsedConstantsAsSet
+    if used.contains ``sorryAx then out := out.push n
+    for m in used.toList do
+      stack := stack.push m
+  return out
+
+#eval show Lean.Elab.Command.CommandElabM Unit from do
+  let env ← Lean.getEnv
+  for root in [``Common.mixed_test,``fast_mixed,``linear_mixed,``fast_first,``linear_first,``Full.regular,``QS.ClockCurveExclusion.proof] do
+    let s := qsCheckSorries env root
+    IO.println s!"{root} reaches {s.size} unfinished: {s}"

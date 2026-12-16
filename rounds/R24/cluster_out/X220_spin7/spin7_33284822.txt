@@ -1,0 +1,77 @@
+cluster_out.py copy of job 33284822 (request X220/spin7), 12-16 12:58 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33284822|X220-spin7|mit_preemptable|FAILED|1:0|00:16:43|01:00:00|2026-12-16T12:38:46|2026-12-16T12:55:29|0|node2501|4|64G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X220/spin7/slurm-%j.out
+33284822.batch|batch||FAILED|1:0|00:16:43||2026-12-16T12:38:46|2026-12-16T12:55:29||node2501|4||33785836K||
+33284822.extern|extern||COMPLETED|0:0|00:16:43||2026-12-16T12:38:46|2026-12-16T12:55:29||node2501|4||||
+
+== Slurm log slurm-33284822.out (7137 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X220/spin7/slurm-33284822.out
+host node2501 job 33284822 restart 0 start 2026-12-16T12:38:48-05:00 checkout ed1677e79: swarm/ORCH/cluster/pressure_merged.sh X220 a5d969aa8191b7309e9ed4d128826ca3cb6e6fd1 targets
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node2501: 4 CPUs are second threads of a core already in the allocation: workers beyond 4 share cores (sbatch --hint=nomultithread asks for whole cores)
+X220/spin7 a5d969aa8191b7309e9ed4d128826ca3cb6e6fd1, attempt run-33284822-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 4 threads, address limit (KiB) unlimited
+Building QS.Proofs.PlaceSpinLiftSevenCheck QS.Proofs.PlaceSpinLiftDropVerify
+✔ [7532/7577] Built QS.Lib.PlaceProjectionPv (46s)
+✔ [7533/7577] Built QS.Proofs.PlaceSpinLiftSpinRoot (6.2s)
+✔ [7536/7577] Built QS.Proofs.PlaceSpinLiftFast (17s)
+✔ [7538/7577] Built QS.Lib.PlaceProjectionCompare (9.4s)
+✔ [7540/7577] Built QS.Proofs.PlaceProjectionQuartic (4.2s)
+✔ [7542/7577] Built QS.Lib.ParticularPlaceLinear (31s)
+✔ [7544/7577] Built QS.Lib.PlaceProjectionDegrees (7.7s)
+✔ [7546/7577] Built QS.Proofs.PlaceProjectionResidual (4.4s)
+✔ [7548/7577] Built QS.Proofs.PlaceProjection (4.7s)
+✔ [7550/7577] Built QS.Proofs.ParticularPlaceN (4.3s)
+✔ [7552/7577] Built QS.Proofs.ParticularPlaceLocal (4.6s)
+✔ [7554/7577] Built QS.Proofs.ParticularPlaceBound (4.9s)
+✔ [7556/7577] Built QS.Proofs.PlaceSpinLiftInput (5.7s)
+✔ [7558/7577] Built QS.Proofs.PlaceSpinLiftDropBase (4.3s)
+✔ [7560/7577] Built QS.Proofs.PlaceSpinLiftSpinMinor (73s)
+✔ [7562/7577] Built QS.Proofs.PlaceSpinLiftSpinRank (4.7s)
+✔ [7564/7577] Built QS.Proofs.PlaceSpinLiftSpinData (4.9s)
+⚠ [7566/7577] Built QS.Proofs.PlaceSpinLiftSpinHigh (7.4s)
+warning: QS/Proofs/PlaceSpinLiftSpinHigh.lean:58:15: This simp argument is unused:
+  map_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_one, map_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/PlaceSpinLiftSpinHigh.lean:58:23: This simp argument is unused:
+  map_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_neg, map_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [7568/7577] Built QS.Proofs.PlaceSpinLiftSpinRes (7.4s)
+✔ [7570/7577] Built QS.Proofs.PlaceSpinLiftSpinCoeff (5.5s)
+✔ [7572/7577] Built QS.Proofs.PlaceSpinLiftSpinIdentity (57s)
+✖ [7574/7577] Building QS.Proofs.PlaceSpinLiftSevenCheck (41s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X220/spin7/run-33284822-0/project/lean-pressure/QS/Proofs/PlaceSpinLiftSevenCheck.lean -o ~/orcd/scratch/orch/out/X220/spin7/run-33284822-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/PlaceSpinLiftSevenCheck.olean -i ~/orcd/scratch/orch/out/X220/spin7/run-33284822-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/PlaceSpinLiftSevenCheck.ilean -c ~/orcd/scratch/orch/out/X220/spin7/run-33284822-0/project/lean-pressure/.lake/build/ir/QS/Proofs/PlaceSpinLiftSevenCheck.c --setup ~/orcd/scratch/orch/out/X220/spin7/run-33284822-0/project/lean-pressure/.lake/build/ir/QS/Proofs/PlaceSpinLiftSevenCheck.setup.json --json
+error: QS/Proofs/PlaceSpinLiftSevenCheck.lean:55:2: Type mismatch
+  Or.resolve_left (mul_eq_zero.mp (Eq.symm h))
+    (Mathlib.Meta.NormNum.isNat_eq_false (Mathlib.Meta.NormNum.isNat_ofNat ℂ (Eq.refl 25))
+      (Mathlib.Meta.NormNum.isNat_ofNat ℂ Nat.cast_zero) (Eq.refl false))
+has type
+  (if -32 = 0 then 1 else ↑(-32) ^ 8) * 48 ^ 12 * Formula.val a e = 0
+but is expected to have type
+  Formula.val a e = 0
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Complex.mulAux ↦ 5
+✖ [7576/7577] Building QS.Proofs.PlaceSpinLiftDropVerify (158s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X220/spin7/run-33284822-0/project/lean-pressure/QS/Proofs/PlaceSpinLiftDropVerify.lean -o ~/orcd/scratch/orch/out/X220/spin7/run-33284822-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/PlaceSpinLiftDropVerify.olean -i ~/orcd/scratch/orch/out/X220/spin7/run-33284822-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/PlaceSpinLiftDropVerify.ilean -c ~/orcd/scratch/orch/out/X220/spin7/run-33284822-0/project/lean-pressure/.lake/build/ir/QS/Proofs/PlaceSpinLiftDropVerify.c --setup ~/orcd/scratch/orch/out/X220/spin7/run-33284822-0/project/lean-pressure/.lake/build/ir/QS/Proofs/PlaceSpinLiftDropVerify.setup.json --json
+error: QS/Proofs/PlaceSpinLiftDropVerify.lean:19:2: Tactic `decide` proved that the proposition
+  (ready qs (trim rowQ) && ready cc (trim rowC) && ready ms (trim cleanM)) = true
+is false
+error: QS/Proofs/PlaceSpinLiftDropVerify.lean:24:2: (kernel) deterministic timeout
+Some required targets logged failures:
+- QS.Proofs.PlaceSpinLiftSevenCheck
+- QS.Proofs.PlaceSpinLiftDropVerify
+error: build failed
+Command exited with non-zero status 1
+wall 962.42 s, user 1874.05 s, system 119.17 s, largest process RSS 23916544 KiB
+rc=1 end 2026-12-16T12:55:29-05:00
