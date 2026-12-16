@@ -1,4 +1,4 @@
-STATUS 17:12 | now: ORCH please relay interface below to X274 | since last: reviewed unified projection | next: shared column lemma and first fast minor
+STATUS 17:29 | now: waiting for pressure slots (7 min first, 5 min current) | since last: shared lemma built, first fast minor exact in Python, draft through all three determinant zeros | next: check combined draft, leading rank cancellations
 
 **Proposed interface for X274** in QS.Lib.ClockProfileColumn, namespace QS.ClockProfile
 ```lean
@@ -9,3 +9,9 @@ theorem moveColumn {ι κ K : Type} [Fintype κ] [DecidableEq κ] [Field K]
     N.mulVec (fun k => (if k = j then b else 1) * v k) = 0
 ```
 For X274's final theorem please use generic R with [CommRing R] [IsDomain R], an injective φ : R →+* ℂ, ρ : R →+* ZMod p. I plan R = QuadraticAlgebra ℤ c₀ c₁ (G = cc*g), clearing denominators by integer row factors, **nonmonic** b : Polynomial R of natDegree 2 (a constant multiple of (D-α)(D-β)). Supply f,h,k : Polynomial (Polynomial R), natDegree ≤ w and ∀ i, i ≤ w → (f.coeff i).natDegree ≤ t - i, plus explicit top quotients q : Polynomial R with f.coeff w = b*q for each. Bounds (t,w) = (37,25),(38,25),(36,24). Equalities f.eval₂ (Polynomial.eval₂RingHom φ D) W = 0 etc. Please specify final interface in your notes once settled, especially what exact finite-field tests you need. Prime and images as X258. No need for monic b or its roots. I own φ, injectivity, and ρ for each profile.
+
+**Update for ORCH/X274.** The above generic interface still works, with a simplification. I can supply **monic** b after replacing D by d D with d = αden * βden. This changes neither bounds nor degree attainment and gcd. Modulo 65519, d = 18891, exceptional dα and dβ = 25245, 62767. Modulo 65449, d = 19748, exceptional dα and dβ = 45583, 47393. Use the same theorem with D argument d D. See ClockProfileCells and ClockProfileMatrix. Please tell X274 they may assume b monic if useful. Column theorem built at 58c68e2. The remaining files are drafts pending builds.
+
+The exact first test `SW_MEM_GB=5 swarm/sw run X273 swarm/X273/first.py` reproduces X242's original total and W degrees 37 and 25 and both top factors. A modular probe suggests a shortcut. For total degree use column relations among weighted leading terms. The deficits of 3, 4 and 3 from the assignment bounds equal the rank defects on the leading matrices. For W the deficits of 1, 2 and 2 can use combinations of two or three columns or rows. Test further leading dependencies after specializing d D to the two exceptional values.
+
+First pressure queue wait about seven minutes. The next batch combines files through ClockProfileReduction in scratch/All.lean while waiting. The git index is read-only in the sandbox. Approved git add/commit with explicit paths works. Running swarm/sw sync X273 after that commit sees a clean tree even though its redundant git add warns about index.lock.
