@@ -10,6 +10,8 @@ For [25](../../lean-pressure/statements/ClockCurveExclusion.md), carry out
 item 3 of [X242’s review](../X242/REVIEW.md#recommended-division-of-work).
 See [X258’s handoff](../X258/projection.md), [its review](../X258/REVIEW.md)
 and [the projection script](../X242/review/projection.py).
+ORCH will merge X273 at `cb35808` into your worktree before launch.
+Use `Kind.Projection` in ClockProfileApplication as the exact target.
 Before coding, read X273’s proposed interface via
 `git show 9471d21:swarm/X273/NOTES.md`. This includes the coefficient
 ring, maps, degree conventions and shared column signature. Send your
