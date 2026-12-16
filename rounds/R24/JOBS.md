@@ -536,3 +536,4 @@ report).
 | 12-16 14:24 | X246/roots | SUB | 33299290 | b83f103, private pressure build in pool, 2 cores and 80 GiB, 01:30:00 on mit_preemptable. |
 | 12-16 14:24 | X245/four | SUB | 33299292 | e992fa0, private pressure build in pool, 2 cores and 160 GiB, 01:30:00 on mit_preemptable. |
 | 12-16 14:25 | X238/joint | REQ | - | X251 changed a dependency of HorizonSectionScale. Recheck both section tests together at 0604631 and inspect the six roots including statement 27. |
+| 12-16 14:25 | X238/joint | SUB | 33299413 | 0604631, private pressure build in pool, 2 cores and 256 GiB, 03:00:00 on mit_preemptable. |
