@@ -1,4 +1,4 @@
-Last updated 2026-12-16 14:00 by the orchestrator
+Last updated 2026-12-16 14:09 by the orchestrator
 
 # Round 24: lanes
 
@@ -234,6 +234,6 @@ this table: the ID in the first column, the State in the last, starting with END
 | X255 | expansions at the two prescribed places in 28 | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 12:37, 5 h | ENDED. Integration pending. [Joint import and expansion checked](../../swarm/X255/result.md). Five comparisons open. Astra 38,321,928 tokens. |
 | X246 | the rational function obstructions in 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 13:04, 5 h | PAUSED. 246 min left. [Both scalar exclusions checked](../../swarm/X246/NOTES.md). Await 33295924 after moving checks to Data. |
 | X245 | the two harmonic filters in 25 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-16 13:17, 5 h | RUNNING. [Brief](../../swarm/X245/BRIEF.md). Coordinate shared inputs with X257 and keep both phases in the forced harmonic equations. |
-| X258 | the shared equations for four mixed pole tests in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 13:29, 5 h | RUNNING. [Brief](../../swarm/X258/BRIEF.md). Use one projection for each profile and verify the link to the four applications. |
+| X258 | the shared equations for four mixed pole tests in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 13:29, 5 h | REVIEWING. [Projection equations and two open determinant tests](../../swarm/X258/result.md). Astra 22,008,728 tokens. Astra xhigh since 14:09. |
 | X259 | projective directions and the moving conic in 20 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 13:32, 5 h | RUNNING. [Brief](../../swarm/X259/BRIEF.md). Use a common argument for the angular chart and its overlap with the direction cover. |
 | X254 | moving the large checks for 23 to Data | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 13:41, 5 h | RUNNING. [Brief](../../swarm/X254/BRIEF.md). Justify remaining large files, remove obsolete splits and repair the generator. Await X240 on both endpoints. |
