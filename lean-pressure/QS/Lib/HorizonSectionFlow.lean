@@ -62,6 +62,7 @@ private theorem value_map {T U : Type*} [CommRing T] [CommRing U] (f : T →+* U
 
 include p h
 
+omit [CharZero K] in
 private theorem rate_eq : value (input x) Flow.rate = 25*D (c x) := by
   have H := chart p h
   simp only [Flow.rate,add,mul,Flow.X,Flow.C,value,input,RowLift.consts,List.mem_append,List.mem_cons,true_or,or_true,ite_true,Int.cast_neg,Int.cast_ofNat]
@@ -95,8 +96,10 @@ private theorem moving_eq (i : ℕ) (hi : i ∈ moving) :
       input,RowLift.consts,List.mem_append,List.mem_cons,true_or,or_true,ite_true,
       mul25,mul625,div24,H.du,H.dv,H.da,H.db,H.ds,H.dy,H.dw,H.dki,
       p.orbit.model.d_a,p.orbit.model.d_b,p.orbit.model.d_c,p.orbit.model.d_d]
-    ring
+  all_goals ring
 
+-- Split the compact coordinate list to identify all fixed slots.
+set_option maxHeartbeats 850000 in
 theorem system : System ((14400:R) • δ) (coords p h) := by
   refine ⟨compact_rows p h,?_,?_⟩
   · intro i hi
@@ -106,16 +109,22 @@ theorem system : System ((14400:R) • δ) (coords p h) := by
   intro i hp hf
   apply Subtype.ext
   rw [delta_eq,Subring.coe_zero]
-  simp only [primary] at hp
-  simp only [moving,List.mem_cons,List.not_mem_nil,or_false,not_or] at hf
   suffices D (input x i) = 0 by rw [this,mul_zero,mul_zero]
   unfold input
   split
-  all_goals first | omega | exact D.map_natCast 25 | exact D.map_one_eq_zero | skip
+  · exact D.map_one_eq_zero
+  · exact D.map_one_eq_zero
+  · exact D.map_one_eq_zero
+  · exact D.map_natCast 25
+  all_goals try exact (hf (by decide)).elim
+  · exact (hp.1 rfl).elim
+  · exact (hp.2.1 rfl).elim
+  · exact (hp.2.2 rfl).elim
   split
   next hi =>
     rcases List.mem_append.mp hi with hs|hs
-    · simp only [List.mem_cons,List.not_mem_nil,or_false] at hs; omega
+    · simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+      rcases hs with rfl|rfl|rfl|rfl <;> exact (hf (by decide)).elim
     exact p.orbit.model.consts_ok _ hs
   exact map_zero D
 
