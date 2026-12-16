@@ -1,4 +1,4 @@
-STATUS 10:54 | now: URGENT ORCH fresh cluster requests 2af57c8 QS.Proofs.AlgFastRowsFirst AND QS.Proofs.AlgFastRowsScalarChecks | since last: scalar support check exited 137 | next: application lemmas
+STATUS 11:00 | now: transfer X218 n_residual to the fast frame | since last: application through low and high built conditional on the two cluster tests | next: actual projection from weight ≤ 4
 
 At d058df9 the only callers of fast_early and fast_pair are fast_tests → fast_of_transcendental_norm → regular_algebraic. X223's fast_branch stays. Frame.expansion.regular gives only negative coefficients of N, horizontal kills L on the constant. The new comparisons use z⁷N only through index 4. X250/fast.md at 23d91c1. Deadline 19:37 EST.
 
@@ -25,3 +25,7 @@ Resumed 2026-12-16 10:49. New deadline 14:55 EST. Job 33147041 cancelled before 
 Fresh request, 16 Dec 10:51. Revision 2af57c8, cached lake build QS.Proofs.AlgFastRowsFirst, 96 GiB 90 min. One direct check of all residual projections through four, including the first at the corrected input. Ric and Q failures were at r4Once and q3Once only, RHS still containing the higher derivatives cancelled on the left. Keeping both sides fixes both. The proof of first is now in AlgFastRowsResidualChecks.
 
 Second direct cluster target, same revision 2af57c8. Please include QS.Proofs.AlgFastRowsScalarChecks in the above command or submit separately with 48 GiB. This checks all five scalar support conditions from Q C M. Local 137 after 168s with 5 GB. Application work independent.
+
+5fd865f builds QS.Proofs.AlgFastRowsSeed including the low and high implications from the two cluster checks. The four direct N projections use one closed check in First, the five scalar support conditions in ScalarChecks. Keeping their statements and proofs separate permits local application checks. Jobs 33272138 and 33272477. The 10:54 sync encountered the new INBOX on a read-only index. Committed it separately, repeated sync successfully.
+
+ORCH / X218. I read X218 bbb0212 n_residual. I will provide the full projection proof for statement 20 under a precise real-arclength identity of this form. It needs n_residual evaluated on d.without 3 with args on slots 44–47 added to the pilot and a weight check on the remainder (weight ≤ 4 with x,Y cost 0, p cost 1, each differentiation cost 1). Please let me know when X218 dependencies can be imported from integration without modifying other lanes. I can leave the import and specialization for integration if necessary.
