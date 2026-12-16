@@ -1,4 +1,33 @@
-STATUS 11:53 | now: rational descent after the two pivots | since last: all 5/2 and P consumers built given the direct tests, separability descent built | next: approximation induction and end checks
+STATUS 12:03 | now: MEMORY: ORCH request cached end checks at 4e5c76f after 33278170 | since last: three proofs clean given direct tests, reusable direct FullAt expansion | next: check final build and axioms
+
+ORCH request. Once 33278170 succeeds, please supply its private cache
+for X243 to test locally, or run the following end checks on the cluster
+using that cache at 4e5c76fe5df389ae7dd2721ccd837041b5f8b41a
+(same 2 cores, 96 GiB and 90 min). Test, Late, Short and every dependency
+are unchanged from ead2967. Cached lean-pressure command
+
+    lake build QS.Proofs.ClockCurveExclusionBranch QS.Proofs.ClockCurveExclusionSpin
+
+Please check these axioms if running on the cluster. Import
+QS.Lib.ClockCurveBranchEnd, QS.Lib.ClockCurveBranchExpand and
+QS.Proofs.ClockCurveExclusionSpin (includes the Branch proof).
+
+    QS.ClockCurve.Curve.Full.resonant_poly
+    QS.ClockCurve.Curve.Expansion.half_rows
+    QS.ClockCurve.Curve.Common.rational_A
+    QS.ClockCurve.Curve.Branch.checks
+    QS.ClockCurve.Curve.Branch.expand
+    QS.ClockCurve.Curve.FullAt.half_test
+    QS.ClockCurve.Curve.FullAt.unforced_integral
+    QS.ClockCurve.Curve.Common.clean
+
+Both helper trees build here. In a scratch module with Check.EndTests
+as an extra parameter all three proof bodies have just the three standard
+axioms. The last three callers above still use existing named obligations.
+The new Branch.expand proves exactly FullAt.expand using FullAt.partner
+and TopTwo, with no dependence on the remaining local classification.
+Please consider reusing it for the old FullAt.expand in Mixed at integration.
+I left that file and the two callers untouched per brief.
 
 Use h = -1/(r z), m either zero or a multiple of eta. Leading variables are
 U=nkh/t, V=nYh/g, X=x/(-in). The layer J keeps indices 0,1,3/2,s in h,m,e,
