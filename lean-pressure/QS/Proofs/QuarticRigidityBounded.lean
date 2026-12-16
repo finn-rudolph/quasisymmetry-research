@@ -1,13 +1,14 @@
 module
 
-public import QS.Proofs.QuarticRigidityBoundSum
+public import QS.Data.QuarticRigidityBoundSum
 public import QS.Proofs.QuarticRigidityLine
 public import QS.Proofs.QuarticRigidityDeepInput
 import Mathlib.Tactic.LinearCombination
 import QS.Lib.PressureQuarticChain
 
 /-! Bounded T over infinity, allowing arbitrary derivatives of T.
-The two top polynomials are combined before taking the residue. -/
+The two top polynomials are combined before taking the residue. The closed checks in
+QS/Data/QuarticRigidityBound* come from gen/quartic_bound.py. -/
 
 public section
 
@@ -49,16 +50,18 @@ theorem bound_quartic (h : FixedK d J k) :
     rep_mul (rep_scalar_inv (by decide)) (rep_hc (n' := B) he le_rfl)
   have ha : GoodA (coords d (jets d)) J d 4 by4 ba4 := by
     intro X hX
-    have hl : RepT (coords d (jets d)) J 4 (Pressure.Xl d X) bdl :=
-      repT_eqv hg (rep_xlP hi (hX.mono (by decide))) (triple_check bdlN_check bdlL_check bdlT_check)
-    have hw : RepT (coords d (jets d)) J 4 (Pressure.W d X) bdw :=
-      repT_eqv hg (rep_wP hi (hX.mono (by decide))) (triple_check bdwN_check bdwL_check bdwT_check)
-    have hr : Rep (coords d (jets d)) J 4 (Pressure.longResidual d X) (lonOf 4 (jetIns 4) bdw bdl) :=
-      rep_sub (rep_dotP hw hl) (rep_mul hi.density hi.longitudinal)
     exact rep_eqv hg (rep_mul (hi.k2i B)
-      (rep_eqv hg (rep_hc (n' := B) hr le_rfl) blr_check)) ba4_check
-  have hb : GoodB (coords d (jets d)) J d 4 bz4 bb4 :=
-    minorB hi bdl3_check (m := bm) (triple_check bmN_check bmL_check bmT_check) bjac_check bb4_check
+      (rep_hc (n' := B) (rep_lonP hi (hX.mono (by decide))) le_rfl)) ba4_check
+  have hb : GoodB (coords d (jets d)) J d 4 bz4 bb4 := by
+    intro X hX
+    have hk := hi.mono (k := 3) (by decide) (by decide)
+    -- Only Xl is clipped. Xu and Xv differentiate the full quartic shape.
+    have hd := rep_xlP hk (rep_clip (hX.mono (by decide)))
+    have hy := hX.mono (m := 3+1) (by decide)
+    have he : Rep (coords d (jets d)) J 3 (Pressure.jacResidual d X)
+        (jacOf 3 (jetIns 4) bz4 (xlP 3 (jetIns 4) (clip 3 bz4))) :=
+      rep_sub (rep_detP (rep_Xu hy) (rep_Xv hy) hd) hk.density
+    exact rep_eqv hg (rep_mul (hi.k B) (rep_intV (n := 63) (rep_hc he le_rfl))) bb4_check
   have hh : RepT (coords d (jets d)) J B (Pressure.beforeFree d 4 (Pressure.shape d 3)) bbf4 :=
     rep_beforeAB hx htt ha hb
   have hi' := deep_ok h
@@ -69,24 +72,12 @@ theorem bound_quartic (h : FixedK d J k) :
   have hw : RepT (deep d) J 4 (Pressure.W d (Pressure.beforeFree d 4 (Pressure.shape d 3))) bw :=
     repT_eqv hi'.env.guards (rep_wP hi' (hh'.mono (by decide))) (triple_check bwN_check bwL_check bwT_check)
   have hx4 : RepT (deep d) J B (Pressure.shape d 4) bx4 :=
-    addFree4 hh' (free4_entries hi'
-      (rep_eqv hi'.env.guards
-      (rep_at_u hi' (i := 2) (j := 2) (c := bu22prod) hw (hh'.mono (by decide))
-        (by decide) (triple_check bu22N_check bu22L_check bu22T_check)) bu22_check)
-      (rep_eqv hi'.env.guards
-      (rep_at_v hi' (i := 3) (j := 1) (c := bv31prod) hw (hh'.mono (by decide))
-        (by decide) (triple_check bv31N_check bv31L_check bv31T_check)) bv31_check) bfree_check)
+    addFree4 hh' (rep_free4 hi' hh' hw bu22_check bv31_check bfree_check)
   have ht : (wP 4 deepIns bx4).T = (wP 4 deepIns bbf4).T := lastT bbf4 bfree deepIns
   have hw' : RepT (deep d) J 4 (Pressure.W d (Pressure.shape d 4)) bwx :=
     repT_eqv hi'.env.guards (rep_wP hi' (hx4.mono (by decide))) (triple_check bwxN_check bwxL_check
       (by rw [ht]; exact bwT_check))
-  exact read_entries
-    (rep_eqv hi'.env.guards
-      (rep_at_u hi' (i := 3) (j := 1) (c := bu31prod) hw' (hx4.mono (by decide))
-        (by decide) (triple_check bu31N_check bu31L_check bu31T_check)) bu31_check)
-    (rep_eqv hi'.env.guards
-      (rep_at_v hi' (i := 4) (j := 0) (c := bv40prod) hw' (hx4.mono (by decide))
-        (by decide) (triple_check bv40N_check bv40L_check bv40T_check)) bv40_check)
+  exact read4 hi' hx4 hw' bu31_check bv40_check
 
 open Pole
 

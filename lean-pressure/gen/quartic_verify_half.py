@@ -16,7 +16,7 @@ class ReadOnly(Curve):
 
 
 def literal(module, name):
-    path = b.LP / f'QS/Proofs/QuarticRigidityHalf{module}.lean'
+    path = b.LP / f'QS/Data/QuarticRigidityHalf{module}.lean'
     text = path.read_text().split(f'def {name}_0 : CPoly :=')[1].split(f'def {name} : CPoly :=')[0]
     rows = re.findall(r'\(Int\.(ofNat|negSucc) \(nat_lit (\d+)\), nat_lit (\d+)\)', text)
     assert len(rows) == text.count('(Int.') > 0
@@ -38,7 +38,7 @@ def remainder():
 
 
 def compare(entry, value):
-    path = b.LP / f'QS/Proofs/QuarticRigidityHalf{entry.upper()}.lean'
+    path = b.LP / f'QS/Data/QuarticRigidityHalf{entry.upper()}.lean'
     src = path.read_text().split(f'theorem {entry}_check')[0]
     scale = int(re.search(rf'def {entry}_N : ℕ := nat_lit (\d+)', src)[1])
     assert scale > 0 and value[0] > 0

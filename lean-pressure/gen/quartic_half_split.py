@@ -13,7 +13,7 @@ from operator import or_
 from pathlib import Path
 from quartic_last import fifth, b
 
-OUT = Path(__file__).resolve().parents[1] / "QS/Proofs"
+OUT = Path(__file__).resolve().parents[1] / "QS/Data"
 PREFIX = 'QuarticRigidityHalf'
 SPLIT = PREFIX + 'Split'
 
@@ -95,7 +95,9 @@ class Modules:
             parts[-1] += piece
         for index, part in enumerate(parts):
             name = SPLIT + tag + ('Data' + str(index) if index+1 < len(parts) else '')
-            imports = ''.join('public import QS.Proofs.' + it + '\n' for it in [self.dep, *extra])
+            helpers = {PREFIX+'Direct', SPLIT, SPLIT+'Guards', SPLIT+'Scale', SPLIT+'Fold'}
+            imports = ''.join('public import QS.' + ('Proofs.' if it in helpers else 'Data.') +
+                              it + '\n' for it in [self.dep, *extra])
             body = f'''module
 
 {imports}
@@ -166,9 +168,8 @@ theorem zn_eq : rawZ5.N = zn := Eq.trans (projN z_src) zn_patch''')
 def long_parts(g):
     parts = []
     for m in 'NLT':
-        suffix = '' if m == 'L' else 'Part0'
-        ar = entry('Arc'+m+suffix, 'ar'+m)
-        wi = entry('Wind'+m+suffix, 'wi'+m)
+        ar = entry('Arc'+m, 'ar'+m)
+        wi = entry('Wind'+m, 'wi'+m)
         prod = b.hcO(5, b.mulO(5,wi,ar))
         parts.append(prod)
         name = 'long'+m
@@ -255,7 +256,7 @@ def minors(g, z):
 def binormal(g,I,z,mi):
     products, proofs = [], []
     for m,t in zip('NLT',mi):
-        a = entry('Arc'+m+('' if m=='L' else 'Part0'),'ar'+m)
+        a = entry('Arc'+m,'ar'+m)
         products.append(b.hcO(4,b.mulO(4,t,a)))
         g.check('jacGuard'+m, f'carry minor{m} (throughO 4 ar.{m})')
         proofs.append(f'(product_eq (n := 4) minor{m}_eq rfl jacGuard{m})')
@@ -420,7 +421,7 @@ def shape_keys():
     speed = norm(norm(c+keys_product(c,q))+keys_product(c,q2))
     # Reconstruct the order of lon, jac, t4 instead of relying on the
     # order of keys in the Python sparse dictionaries.
-    ar,wi = [[list(entry(st+m+('' if m=='L' else 'Part0'), label+m)[1])
+    ar,wi = [[list(entry(st+m, label+m)[1])
               for m in 'NLT'] for st,label in [('Arc','ar'),('Wind','wi')]]
     xp = [keys_product(a,b_) for a,b_ in zip(wi,ar)]
     # The density has all positions through degree five. The strength

@@ -6,10 +6,8 @@ coefficients and proof scripts. A calculation can be checked while its
 application still depends on open lemmas. See the
 [proof checks](README.md#proof-checks) for the dependency audit.
 
-For reproduction, run generators only in a disposable copy of the full
-repository and compare the output with the committed files. Some write
-directly into the source tree. In endpoint mode the
-[half-speed generator](gen/quartic_last.py) can write `sorry` in place of proofs.
+For 23 use the scratch replay below. For other calculations run generators
+in a disposable copy of the repository. Some write directly into the source tree.
 
 ## 23. [Quartic transport](statements/QuarticRigidity.md)
 
@@ -17,6 +15,16 @@ directly into the source tree. In endpoint mode the
 original P5 data. It removes the degree-four addition for the calculations
 and uses [19’s increments](QS/Proofs/QuarticRigidityTransport.lean) to
 recover the four affected P6 equations.
+
+**Replay.** From the repository root run
+`swarm/sw run X254 lean-pressure/gen/quartic_release.py --check`.
+The [driver](gen/quartic_release.py) regenerates the data, the elimination
+argument and both pivot summaries in an empty scratch tree. It compares
+the files byte for byte and checks the [register](STATEMENTS.md).
+Use `--emit` to install the generated files and update draft rows. The
+driver leaves the handwritten proof applications in place. The
+[integer replay](gen/quartic_verify_half.py) checks the two half-speed
+entries and the conic remainder separately from Lean.
 
 **Constant curvature.** With $k>0$, $n\ne0$, $x=-n\sigma$ and
 $T=\tau-I_2+n/k^2$, [`FixedK.rigidity`](QS/Proofs/QuarticRigidityConstant.lean)
@@ -28,10 +36,15 @@ $DT$ from the [flow equations](gen/quartic_flow.py) built from
 relation for $x,T$ and allows a pole argument for $x^2+T^2$.
 Alongside the [pole balances](gen/quartic_pole.py),
 the [bounded-$T$ calculation](gen/quartic_bound.py) isolates $-414720nx^{10}$.
-[`bsum_check` and the weight bounds](QS/Proofs/QuarticRigidityBoundSum.lean#L3949)
+[`bsum_check` and the weight bounds](QS/Data/QuarticRigidityBoundSum.lean#L3949)
 use kernel reduction. [`FixedK.bounded_rows`](QS/Proofs/QuarticRigidityBounded.lean)
 applies them to the undivided cubic and quartic equations, including
 [the seventh and eighth derivatives of $T$](QS/Proofs/QuarticRigidityDeepInput.lean).
+For the [Jacobian correction](QS/Data/QuarticRigidityBoundJac.lean),
+$X_u,X_v$ differentiate the degree-four shape. Only $X_l$ takes its
+degree-three truncation, so it differentiates only supported jet variables.
+The four pressure coefficients use the same [`rep_free4` and `read4`](QS/Proofs/QuarticRigidityLine.lean)
+as the zero-$T$ case.
 
 **Moving curvature.** On the [conic](QS/Proofs/QuarticRigidityChart.lean),
 $A>1$, $\omega\ne0$, $K=k^2$, $z=-Dk/\omega$ and $\eta=kz$.
@@ -43,21 +56,34 @@ combines the [P5 pivots](gen/quartic_pivots.py) with the
 [final certificates](gen/quartic_rigidity.py). Full speed ($n=\omega$)
 uses $C_{52},C_{53},C_{54},Q_5$. Half speed ($n=2\omega$) needs only $C_{52}$.
 
+**Full-speed coefficients.** Both speeds use [`fourth`](QS/Proofs/QuarticRigidityRecurrence.lean)
+for the degree-four corrections. At full speed [`before_rep`](QS/Proofs/QuarticRigidityFullBefore5.lean)
+applies the same recurrence to the [normal](QS/Data/QuarticRigidityFullNormal.lean)
+and [binormal](QS/Data/QuarticRigidityFullBinormal.lean) quintic corrections.
+[Two column lemmas](QS/Proofs/QuarticRigidityEntry.lean) read pressure
+coefficients from the shape and its wind. The first pair determines the
+[free displacement](QS/Proofs/QuarticRigidityFullFree5.lean).
+[`Full.last`](QS/Proofs/QuarticRigidityFullLast.lean) reads three pairs before
+this displacement and the $Q_5$ pair after the [wind update](QS/Proofs/QuarticRigidityFullReady5.lean).
+
 **Half-speed coefficients.** [`raw_before_rep`](QS/Proofs/QuarticRigidityHalfDirect.lean)
 represents the shape before the free fifth-degree term.
-[`jetC52_check`](QS/Proofs/QuarticRigidityHalfJetC52.lean#L3416) checks the curl
+[`jetC52_check`](QS/Data/QuarticRigidityHalfJetC52.lean#L3416) checks the curl
 $3((P_v)_{32}-(P_u)_{23})$ on the [generated entries](gen/quartic_last.py).
 For the actual shape [`rep_row5`](QS/Proofs/QuarticRigidityLast.lean)
 identifies this curl with $6C_{52}$, using
 [`before5_eq`](QS/Proofs/QuarticRigidityQuintic.lean) to omit the free term.
-The two entries match the actual shape by
-[`pu23_check`](QS/Proofs/QuarticRigidityHalfPU23.lean#L5752) and
-[`pv32_check`](QS/Proofs/QuarticRigidityHalfPV32.lean#L5684).
+[`pu23_rep`](QS/Proofs/QuarticRigidityHalfPU23.lean) and
+[`pv32_rep`](QS/Proofs/QuarticRigidityHalfPV32.lean) apply
+[`pu23_check`](QS/Data/QuarticRigidityHalfPU23.lean#L5751) and
+[`pv32_check`](QS/Data/QuarticRigidityHalfPV32.lean#L5683)
+to the same shape with input `fifth 2` and scale 2,764,800.
 
-The [encoding and carry checks](QS/Proofs/QuarticRigidityHalfQuotC52.lean#L3394)
-in [`transfer`](QS/Proofs/QuarticRigidityRecode.lean) hold.
-[`transferRemainder`](QS/Proofs/QuarticRigidityHalfBasisC52.lean)
-proves that
+[`transferC52`](QS/Proofs/QuarticRigidityHalfBasisC52.lean) combines the
+[encoding and carry checks](QS/Data/QuarticRigidityHalfQuotC52.lean#L3394)
+in [`transfer`](QS/Proofs/QuarticRigidityRecode.lean) with
+[`transferRemainder`](QS/Data/QuarticRigidityHalfQuotC52.lean#L3400).
+One kernel check proves that
 `face * quotC52 + 48 * recode RawHalf.pC52 − k²⁰ * jetC52`
 reduces to zero, where `face` is $k^2+k^{-2}+z^2-2A$.
 With these checks, [`Half.last`](QS/Proofs/QuarticRigidityHalfLast.lean)
@@ -66,12 +92,13 @@ The [transport argument](QS/Proofs/QuarticRigidityTop.lean) removes the
 fourth harmonic. The coefficient of $K^{12}$ in $p$ then gives the
 last equation in [`RawHalf.finish`](QS/Proofs/QuarticRigidityHalfSummary.lean).
 
-The [split generator](gen/quartic_half_split.py) produces the checks used by
-the two entries and the transfer. Reproduce its 69 files in scratch with
-[the pinned replay](../swarm/X225/replay_split.sh). The three proof
-applications are separate. See [the review](../swarm/X225/REVIEW.md)
-for how Lean verifies the reassembly and scaling. The
-[Python replay](gen/quartic_verify_half.py) checks arithmetic only.
+The [split generator](gen/quartic_half_split.py) supplies
+[`outU_compare`](QS/Data/QuarticRigidityHalfSplitOUTU.lean#L1575) and
+[`outV_compare`](QS/Data/QuarticRigidityHalfSplitOUTV.lean#L1580).
+These preserve the original comparison against any target by checking
+[ordered replacements](QS/Proofs/QuarticRigidityHalfSplit.lean),
+[support](QS/Proofs/QuarticRigidityHalfSplitGuards.lean) and
+[scale recovery](QS/Proofs/QuarticRigidityHalfSplitScale.lean).
 The only remaining obligations in 23 come through
 [companion 22](QS/Proofs/ParticularConics.lean), which uses 20 and 21.
 

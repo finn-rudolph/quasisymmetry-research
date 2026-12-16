@@ -1,5 +1,5 @@
 """Undivided cubic and quartic pressure columns on the constant-k chart.
-Run swarm/sw run X209 lean-pressure/gen/quartic_bound.py
+Run swarm/sw run X254 lean-pressure/gen/quartic_bound.py
 """
 from quartic_fixed import inp, b, emit, row, mon
 from quartic_circle import define
@@ -28,8 +28,8 @@ class Bound(Curve):
         self.emit('Advance',out,'public import QS.Lib.QuarticRigidityPlain')
         pu,pv = b.PuO(3,I,y),b.PvO(3,I,y)
         print('cubic',b.size(pu), b.size(pv))
-        self.parts('Pu','bpu',pu,'PuO 3 (jetIns 3) bx3',[])
-        self.parts('Pv','bpv',pv,'PvO 3 (jetIns 3) bx3',[])
+        self.table('Pu','bpu',pu,'PuO 3 (jetIns 3) bx3')
+        self.table('Pv','bpv',pv,'PvO 3 (jetIns 3) bx3')
         out = ['''def bt4 : OTab :=
   mulO B (cstO 4 [(1, 0)]) (hcO 4 (addO (shiftUO bpu) (shiftVO bpv)))''']
         self.emit('Euler',out)
@@ -44,26 +44,14 @@ class Bound(Curve):
         jp = b.hcO(3,b.jacO(3,I,z))
         bb = b.mulR(b.B,I.k,b.intVO(24,jp))
         bf = (z[0],b.subO(z[1],bb),z[2])
-        l,w = b.XlO(4,I,y),b.WO(4,I,y)
-        print('long',*[b.size(i) for i in l+w],b.size(a),'jac',b.size(jp),b.size(bb))
-        self.emit('Y',['def by4 : TTab := ⟨bx3.N,bx3.L,subO bx3.T bt4⟩'],
-            'public import QS.Lib.QuarticRigidityJacobian')
-        for i,k in enumerate('NLT'):
-            self.parts('L'+k,'bdl'+k,l[i],f'(xlP 4 (jetIns 4) by4).{k}',[])
-            self.parts('Wind'+k,'bdw'+k,w[i],f'(wP 4 (jetIns 4) by4).{k}',[])
-        self.emit('Derivs',['def bdl : TTab := ⟨bdlN,bdlL,bdlT⟩','def bdw : TTab := ⟨bdwN,bdwL,bdwT⟩'])
-        self.parts('LongRes','blr',b.hcO(4,b.longO(4,I,y)),'hcO 4 (lonOf 4 (jetIns 4) bdw bdl)',[1,2,3,4])
-        self.parts('Long','ba4',a,'mulO B (jetIns 4).k2i blr',[2,4])
-        self.emit('Clip',['''def bz4 : TTab := ⟨addO bx3.N ba4,bx3.L,subO bx3.T bt4⟩
-theorem bdl3_check : eqvT (xlP 3 (jetIns 4) (clip 3 bz4)) (clip 3 bdl) = true := by decide +kernel'''])
-        from quartic_last import minor
-        for i,k in enumerate('NLT'):
-            self.parts('Minor'+k, 'bm'+k, minor(3,z,i), f'(minor3 bz4).{k}',
-                [1,2,3] if k=='T' else [2], 'public import QS.Lib.QuarticRigidityMinor')
-        self.emit('Minors',['def bm : TTab := ⟨bmN,bmL,bmT⟩'])
-        self.parts('JacRes','bjac',jp,'hcO 3 (subO (dotP 3 bm (clip 3 bdl)) (jetIns 4).density)',[1,2,3])
-        out=[]
-        checked(out,'bb4',bb,'mulO B (jetIns 4).k (intVO (Nat.factorial 4) bjac)')
+        # Only Xl needs clipping. Xu and Xv must see the degree-four correction.
+        out = ['def by4 : TTab := ⟨bx3.N, bx3.L, subO bx3.T bt4⟩']
+        checked(out, 'ba4', a, 'mulO B (jetIns 4).k2i (hcO 4 (lonP 4 (jetIns 4) by4))', correction=True)
+        out.append('def bz4 : TTab := ⟨addO bx3.N ba4, bx3.L, subO bx3.T bt4⟩')
+        self.emit('Long', out, 'public import QS.Lib.QuarticRigidityJacobian')
+        out = []
+        checked(out, 'bb4', bb, """mulO B (jetIns 4).k (intVO (Nat.factorial 4)
+      (hcO 3 (jacOf 3 (jetIns 4) bz4 (xlP 3 (jetIns 4) (clip 3 bz4)))))""", correction=True)
         out.append('def bbf4 : TTab := ⟨addO bx3.N ba4, subO bx3.L bb4, subO bx3.T bt4⟩')
         self.emit('Jac',out)
         # The two last uses of W require derivatives seven and eight.
@@ -77,7 +65,7 @@ theorem bdl3_check : eqvT (xlP 3 (jetIns 4) (clip 3 bz4)) (clip 3 bdl) = true :=
             w = b.WO(4,I,Y)
             print(pre, *[b.size(k) for k in w])
             for l,k in enumerate('NLT' if i==2 else 'NL'):
-                self.parts(pre.upper()+k,pre+k,w[l],f'(wP 4 deepIns {shape}).{k}',[1,2,3,4] if k!='T' else [2])
+                self.table(pre.upper()+k,pre+k,w[l],f'(wP 4 deepIns {shape}).{k}')
             self.emit(pre.upper(),[f'def {pre} : TTab := ⟨{pre}N,{pre}L,bwT⟩'],
                       'public import QS.Lib.QuarticRigidityTerminal')
             for j,u in enumerate('uv'):
@@ -85,15 +73,8 @@ theorem bdl3_check : eqvT (xlP 3 (jetIns 4) (clip 3 bz4)) (clip 3 bdl) = true :=
                 entry = b.coeffO(r,4-r,(b.PuO if not j else b.PvO)(4,I,Y))
                 name = f'b{u}{r}{4-r}'
                 print(name,b.size(entry))
-                dx = (b.XuO if j==0 else b.XvO)(Y)
-                for z,k in enumerate('NLT'):
-                    prod = b.coeffO(r,4-r,b.mulR(4,w[z],dx[z]))
-                    self.parts(name.upper()+k,name+k,prod,
-                        f'(productAt {r} {4-r} {pre} (X{u}O {shape})).{k}',[],
-                        'public import QS.Lib.QuarticRigidityEntries' if z==0 else '')
-                out = [f'def {name}prod : TTab := ⟨{name}N,{name}L,{name}T⟩']
-                checked(out,name,entry,f'{u}At {r} {4-r} deepIns {name}prod')
-                self.emit(name.upper(),out)
+                self.table(name.upper(), name, entry,
+                           f'coeffO {r} {4-r} (p{u}P 4 deepIns {pre} {shape})')
             if i==2:
                 out = ['''def bfTab : OTab :=
   mulO B (cstO 12 deepIns.nk)

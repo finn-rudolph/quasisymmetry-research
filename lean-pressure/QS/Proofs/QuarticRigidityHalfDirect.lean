@@ -1,6 +1,7 @@
 module
 
-public import QS.Proofs.QuarticRigidityHalfLong5Part0
+public import QS.Data.QuarticRigidityHalfY5
+public import QS.Proofs.QuarticRigidityHalfTop5
 
 /-! A symbolic fifth-degree shape for the half-speed calculation.
 Leave the longitudinal and Jacobian operations unevaluated here. This

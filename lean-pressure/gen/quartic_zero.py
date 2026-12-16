@@ -1,5 +1,5 @@
 """Kernel proof producer for the T = 0 case of X85.
-Run swarm/sw run X209 lean-pressure/gen/quartic_zero.py.
+Run swarm/sw run X254 lean-pressure/gen/quartic_zero.py.
 """
 from quartic_fixed import inp, b, emit, row, mon, tab
 from quartic_circle import define
@@ -9,9 +9,13 @@ def emit_check(name, dep, body, extra=''):
     emit('Zero'+name, 'Zero'+dep, '\n'.join(body), extra)
 
 
-def checked(out, name, t, comp):
+def checked(out, name, t, comp, *, correction=False):
     tab(out, name, t)
-    out.append(f'''theorem {name}_check : eqvO
+    options = """-- Reduce the complete longitudinal or Jacobian correction in one check.
+set_option maxHeartbeats 240000000 in
+set_option maxRecDepth 1000000 in
+""" if correction else ""
+    out.append(f'''{options}theorem {name}_check : eqvO
     ({comp}) {name} = true := by
   decide +kernel
 ''')

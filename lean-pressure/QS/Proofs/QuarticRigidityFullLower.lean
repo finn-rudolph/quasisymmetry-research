@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.QuarticRigidityFullBasis
+public import QS.Data.QuarticRigidityFullBasis
 public import QS.Proofs.QuarticRigidityRecurrence
 
 /-! Assembly of the six unforced rows at full speed. -/

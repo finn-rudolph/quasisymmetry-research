@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.QuarticRigidityJetC32
+public import QS.Data.QuarticRigidityJetC32
 import QS.Lib.PressureQuarticU
 import QS.Lib.CertUnit
 import Mathlib.Tactic.Ring

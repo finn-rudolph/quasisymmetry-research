@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.QuarticRigidityZeroQ4
+public import QS.Data.QuarticRigidityZeroQ4
 public import QS.Proofs.QuarticRigidityCircle
 import QS.Lib.PressureQuarticChain
 import Mathlib.Algebra.Polynomial.Roots

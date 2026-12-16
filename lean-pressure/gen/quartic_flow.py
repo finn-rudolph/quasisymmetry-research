@@ -1,5 +1,5 @@
 """Eliminate higher T derivatives, then U, without divisions on the arc.
-Run swarm/sw run X209 lean-pressure/gen/quartic_flow.py
+Run swarm/sw run X254 lean-pressure/gen/quartic_flow.py
 This also regenerates the checkpoints from quartic_fixed.py. The weighted
 terms are obtained from the pressure tables, with no X85 polynomial input.
 """

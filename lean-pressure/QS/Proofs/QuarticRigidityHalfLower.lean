@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.QuarticRigidityHalfBasis
+public import QS.Data.QuarticRigidityHalfBasis
 public import QS.Proofs.QuarticRigidityRecurrence
 
 /-! Assembly of the six unforced rows at half speed. -/
@@ -24,20 +24,8 @@ theorem stage3 (h : ConicInput d J (↑(2 : ℕ)) A ω l₀) :
 theorem stage4 (h : ConicInput d J (↑(2 : ℕ)) A ω l₀) :
     Ready d J A ω 4 x4 xw := by
   have hi := input_ok h (n := 4) (by decide) (by decide)
-  have ht := stage3 h
-  have he : Rep (vars d A ω) J (3+1) (Pressure.euler d (Pressure.shape d 3))
-      (addO (shiftUO pu3) (shiftVO pv3)) := rep_add (rep_shiftU ht.pu) (rep_shiftV ht.pv)
-  have htt : Rep (vars d A ω) J B (Pressure.scalar (1 / ((4 : ℕ) : ℝ)) *
-      Pressure.degreePart (Pressure.euler d (Pressure.shape d 3)) 4) t4 :=
-    rep_mul (rep_scalar_inv (by decide)) (rep_hc (n' := B) he le_rfl)
-  have ha : GoodA (vars d A ω) J d 4 y4 a4 :=
-    goodA hi (by decide) (t := y4) (l := dl) (w := dw)
-      (triple_check dlN_check dlL_check dlT_check)
-      (triple_check dwN_check dwL_check dwT_check) a4_check
-  have hb : GoodB (vars d A ω) J d 4 z4 b4 :=
-    goodB hi (by decide) (by decide) dl3_check j4_check b4_check
   have hx : RepT (vars d A ω) J B (Pressure.beforeFree d 4 (Pressure.shape d 3)) bf4 :=
-    rep_beforeAB ht.shape htt ha hb
+    fourth h (stage3 h) a4_check b4_check
   exact ready h (y := fw) (u := fu22) (v := fv31) (f := f4) (n := xwN) (b := xwL)
     hi (by decide) (by decide) hx fwN_check fwL_check fwT_check fu22_check fv31_check f4_check
     xwN_check xwL_check rfl
