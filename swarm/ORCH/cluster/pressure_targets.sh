@@ -208,6 +208,10 @@ case "$lane:${revision:0:7}" in
     done
     echo "X254 direct trials $quartic_trial passed."
     exit 0 ;;
+  X245:28346e7)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Data.ClockHarmonicMatchedLast)
+    roots=(QS.ClockCurve.Curve.Harmonic.Matched.checkQ5) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
