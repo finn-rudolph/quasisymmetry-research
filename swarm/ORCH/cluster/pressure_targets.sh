@@ -288,6 +288,13 @@ case "$lane:${revision:0:7}" in
   X264:8061b6d)
     targets=(QS.Proofs.QuarticExampleRows)
     roots=(QS.QuarticExample.{rows,inverse}) ;;
+  X228:e041098)
+    cached="$HOME/orcd/scratch/orch/in/ORCH-$lane-$revision-tilt"
+    printf '%s  %s\n' 7c886b22578dff4e539c44c7d76615ba1f8be9f3b94b4eb04776bbf28dd0ba5b "$cached.hashes" 5dfc22b67e770f9750a8bfa4eed843b45e54894b2289a91da394d8ac772d3073 "$cached.tgz" | sha256sum -c --quiet -
+    sha256sum -c --quiet "$cached.hashes"
+    tar -xzf "$cached.tgz" -C .lake/build
+    targets=(QS.Proofs.PlaceTiltLiftBothLast)
+    roots=(QS.PressurePlace.LiftJet.Line.Both.{third_m,third_n,fourth_m,fifth_m}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
