@@ -71,15 +71,14 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 ### Integration and handoffs
 
-- Last merged audit at `ce3ad34` closed 29 proofs and 33 witnesses. The 11
+- Last merged audit at `95ead6d` closed 29 proofs and 33 witnesses. The 11
   remaining witnesses are 20–30. For controls see X178–X181 reviews.
 - X221 uses X220’s eight lift modules from `7f75351` at `fc88b08`.
   X229 uses X220’s 27 lift modules from `773271e` at `52f3205` and X221’s
   14 linear modules from `70e643a` at `bb97375`. X220 has X257’s C42 data
   and proof through `045294c` at `46a258a` and `ebe3bf5`. Merge each file
   and draft row once.
-- Check X255 with X224 at `11c9f0d` after the joint import fix. See
-  [X224’s handoff](../X224/result.md#what-remains-on-20) for X223’s remaining steps.
+- See [X224’s handoff](../X224/result.md#what-remains-on-20) for X223’s remaining steps.
 - For 13 track X226’s remaining norm estimates. Use X227’s data move notes.
   For 25 use X211’s division of work and X241’s `certificates.md` with its
   referee’s qualification for A and shortcut for C. X257 owns the shared rows.
@@ -89,12 +88,13 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - Combine X257/c42, q4 and five caches for the applications at `9e8082f`.
   X219 has X218 and X257 at `7c82298`.
   X245 at `01b51e1` uses X257’s inputs from `027ae49` except the weights.
-  The first five run uses the old 8 files. X257 owns their consolidation.
+  The first five run uses the old 8 files. X257 merged them into two files
+  at `c684289`, pending 33298498. New draft rows at `f5d2d3a`.
   Share its replacement with X245 when verified. Retain X257/c42 until
   the X245 four and five checks and corrected Q5 at `28346e7` finish. X246/windows
   at `48790e5` is the cache for the new Data module path.
   Keep X219stage and X219signed. Lake confirmed the signed check at `6a56203`.
-- X238 and X259 await integration. X238 and X228 have duplicate job rows.
+- X238, X258 and X259 await integration. X238 and X228 have duplicate job rows.
   Verify the requests before keeping the main register.
 - For X240 collect Slurm **batch step** CPU records for all trials.
   Relay endpoint results to [X254](../X254/BRIEF.md). Do not regenerate X209
