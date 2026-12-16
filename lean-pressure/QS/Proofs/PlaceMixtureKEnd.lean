@@ -1,11 +1,12 @@
 module
 
-public import QS.Proofs.PlaceMixtureK
+public import QS.Proofs.PlaceMixtureLineSelect
+public import QS.Proofs.PlaceMixtureLineCheck
 public import QS.Proofs.PlaceMixtureLineUse
 
-/-! Higher linear tests of X151 K. The hypotheses here start with
-the actual linear chart through order two. All uses of fast tilt
-have already been absorbed into Selected. -/
+/-! X151 K using the higher M equations instead of an auxiliary
+fourth-order Q residual. The spin limit t belongs to the linear
+pole. The fast pole supplies only shared profile constraints. -/
 
 public section
 
@@ -14,30 +15,20 @@ namespace QS.PressurePlace
 open Pole LiftJet
 open scoped LaurentSeries WithZero
 
-namespace Pole.K
+namespace LiftJet.Line.Mix.Slope
 
-variable {d : PressureData} {S : Set ℝ} {s : ℝ} {a : Orbit d S s}
-    {v : Valuation (d.germField s) ℤᵐ⁰} {A t : ℂ} {u : Line.Triple ℂ}
+theorem Given.reject {b : Slope} {e : ℕ → ℂ} {A : ℂ} {s : Taylor.Bounded.Series}
+    (h : b.Given e A s) : False := by
+  cases b with
+  | left =>
+    have rows := h.test_zero left_ok
+    exact HalfUnit.LinearLeft.reject rows.1 rows.2.1 rows.2.2.1 rows.2.2.2.1
+  | right =>
+    have rows := h.test_zero right_ok
+    exact HalfUnit.LinearRight.reject (h.unguard (by decide +kernel) rows.1)
+      (h.unguard (by decide +kernel) rows.2.1) (h.unguard (by decide +kernel) rows.2.2.1)
 
-/-- X151/lin_mix.py, B₄ after solving M₂ for I₄ and N₃ for e₁₃.
-This needs the reduction of the Q₄ residual or an equivalent test. -/
-theorem fourth
-    (l : Line.Mix.Data a.curve v (d.germX s) (d.coord s 2) (d.coord s 3)
-      (Lift.coefficients d s) A t u)
-    (rows : LinearRows d.profiles (A^2) (d.profiles.n*t))
-    (h : Selected d.profiles (A^2) (d.profiles.n*t)) : fourthQ d.profiles (A^2) := sorry
-
-/-- At the positive square, use the affine value of b₂₀ from B₄
-in the M₄ residual. No A₄₂ or comparison with N₄ is required. -/
-theorem fourth_m
-    (l : Line.Mix.Data a.curve v (d.germX s) (d.coord s 2) (d.coord s 3)
-      (Lift.coefficients d s) A t u)
-    (rows : LinearRows d.profiles (A^2) (d.profiles.n*t))
-    (h : Selected d.profiles (A^2) (d.profiles.n*t))
-    (hq : fourthQ d.profiles (A^2)) (hy : A^2 = 5/583) :
-    cubic (Wcoef d.profiles) = 0 := sorry
-
-end Pole.K
+end LiftJet.Line.Mix.Slope
 
 theorem Orbit.finite_cases {d : PressureData} {S : Set ℝ} {s : ℝ} (a : Orbit d S s)
     (hf : SomeAt (d.coord s 0) fun v =>
@@ -52,7 +43,7 @@ theorem Orbit.finite_cases {d : PressureData} {S : Set ℝ} {s : ℝ} (a : Orbit
   have he : Z = d.profiles.n*t := hZ.unique ((limit_const v _).mul l.lim hv) hv
   subst Z
   have h := K.select hf.1 hc hl.1 H
-  have hq := K.fourth (a := a) l H h
-  exact K.finish a.motion.nn h hq (K.fourth_m (a := a) l H h hq)
+  obtain ⟨_,_,hb⟩ := Line.Mix.select (a := a) l hf.1 h
+  exact hb.reject
 
 end QS.PressurePlace

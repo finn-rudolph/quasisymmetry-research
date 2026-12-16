@@ -1,7 +1,6 @@
 module
 
 public import QS.Proofs.PlaceMixtureLinear
-public import QS.Proofs.PlaceMixtureSign
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
@@ -94,26 +93,6 @@ theorem select {p : PressureProfiles}
   rcases ht.2 with ⟨rfl,_⟩|⟨rfl,_⟩
   · exact .inl ⟨rfl,left hf hc ht hl.c hl.n⟩
   exact .inr ⟨rfl,right hf hc ht hl.c hl.n⟩
-
-/-- Scalar consequences of the fourth-order Q₄ residual at the two
-linear squares, after the three lower lifts. -/
-def fourthQ (p : PressureProfiles) (y : ℂ) : Prop :=
-  (y = -1/9 → (97929216:ℂ)/(5*(333312*Wcoef p+8777)) = 0) ∧
-  (y = 5/583 → 128309279747958144*Wcoef p + 109269801340288512*(p.b 2 0:ℂ) +
-    1249287930886411445 = 0)
-
-theorem finish {p : PressureProfiles} (hn : (p.n:ℂ) ≠ 0)
-    (h : Selected p y Z) (hq : fourthQ p y)
-    (hm : y = 5/583 → cubic (Wcoef p) = 0) : False := by
-  rcases h with ⟨rfl,h⟩|⟨rfl,h⟩
-  · have hg := (div_eq_zero_iff.mp (hq.1 rfl)).resolve_left (by norm_num)
-    have he := (mul_eq_zero.mp hg).resolve_left (by norm_num)
-    have hf := h.size
-    rw [he,mul_zero] at hf
-    exact (mul_ne_zero (by norm_num) (pow_ne_zero 4 hn)) hf
-  apply exclude (n := p.n) (w := p.n*p.I₂) (by exact_mod_cast hn)
-  · rw [Complex.ofReal_mul]; exact h.size
-  rw [Complex.ofReal_mul]; exact hm rfl
 
 end
 end QS.PressurePlace.Pole.K
