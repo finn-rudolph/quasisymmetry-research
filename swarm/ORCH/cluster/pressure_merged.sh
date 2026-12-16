@@ -147,7 +147,19 @@ mkdir "$out"
 echo "$job $2, attempt $(basename "$out")"
 cd "$out"
 test "$(git get-tar-commit-id <"$input.tar")" = "$2"
-mkdir project
+# An optional second filesystem has its own file quota. Leave logs and
+# the per-attempt path where the existing collection scripts expect them.
+if [[ ${5:-} == pool ]]; then
+  parent=$HOME/orcd/pool/orch/out/$job
+  mkdir -p "$parent"
+  work=$parent/$(basename "$out")
+  mkdir "$work"
+  mkdir "$work/project"
+  ln -s "$work/project" project
+  echo "Private project in pool/out/$job/$(basename "$out")"
+else
+  mkdir project
+fi
 tar -xf "$input.tar" -C project
 cd project/lean-pressure
 for f in lean-toolchain lakefile.toml lake-manifest.json; do cmp "$cache/$f" "$f"; done
