@@ -1,0 +1,10 @@
+'_private.scratch.Ready.0.QS.Quartic.Ellipse.Full.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.scratch.Ready.0.QS.Quartic.Ellipse.Half.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.scratch.Ready.0.QS.Quartic.Ellipse.Full.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.scratch.Ready.0.QS.Quartic.Ellipse.Half.raw_before_rep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.scratch.Ready.0.QS.Quartic.Tables.jq2_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.scratch.Ready.0.QS.Quartic.Tables.jc32_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.scratch.Ready.0.QS.Quartic.Tables.bounded_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.scratch.Ready.0.QS.Quartic.Tables.bound_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]

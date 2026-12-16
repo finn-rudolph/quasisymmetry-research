@@ -90,9 +90,9 @@ identifies this curl with $6C_{52}$, using
 to the same shape with input `fifth 2` and scale 2,764,800.
 
 [`transferC52`](QS/Proofs/QuarticRigidityHalfBasisC52.lean) combines the
-[encoding and carry checks](QS/Data/QuarticRigidityHalfC52.lean#L6795)
+[encoding and carry checks](QS/Data/QuarticRigidityHalfC52.lean#L6794)
 in [`transfer`](QS/Proofs/QuarticRigidityRecode.lean) with
-[`transferRemainder`](QS/Data/QuarticRigidityHalfC52.lean#L6801).
+[`transferRemainder`](QS/Data/QuarticRigidityHalfC52.lean#L6800).
 One kernel check proves that
 `face * quotC52 + 48 * recode RawHalf.pC52 − k²⁰ * jetC52`
 reduces to zero, where `face` is $k^2+k^{-2}+z^2-2A$.
