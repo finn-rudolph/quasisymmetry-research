@@ -77,6 +77,10 @@ case "$lane:${revision:0:7}" in
              QS.Proofs.IndependentClockExclusionFastChecks QS.Proofs.IndependentClockExclusionPulse)
     roots=(QS.ClockExclusion.Series.{Pulse.verified,moving}
            QS.ClockExclusion.Site.{fast_jet,Ordinary.impossible}) ;;
+  X224:1743ccd)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.AlgFastRowsScalarChecks)
+    roots=(QS.ParticularAlg.Fast.Rows.Code.Low.scalarChecks) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
