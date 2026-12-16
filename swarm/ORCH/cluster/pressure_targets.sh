@@ -100,6 +100,12 @@ case "$lane:${revision:0:7}" in
     build_targets QS.Proofs.TransverseEndFastGlobal QS.Proofs.TransverseEndForceLast
     targets=(QS.Proofs.TransverseInvTests)
     roots=(QS.RankTransverse.V.Path.{zero_bounds,bounded_decay,fast_test,linear_test,lift_test}) ;;
+  X228:4ab8ae0)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.PlaceAffineChecks QS.Proofs.ParticularPlaceTilts
+             QS.Proofs.ParticularPlaces QS.Tests.ParticularInterfaces)
+    roots=(QS.PressurePlace.Affine.{Double,Linear}.exclude
+           QS.PressurePlace.Orbit.{double_test,linear_test}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
@@ -151,5 +157,16 @@ if [[ "$lane:${revision:0:7}" == X224:7dd09f0 ]]; then
   lake lean scratch/FastPartial.lean | tee "$out/open.log"
   for root in "${partial[@]}"; do grep -Fq "'$root'" "$out/open.log"; done
   echo "Four downstream roots reported separately due to inherited dependencies."
+fi
+if [[ "$lane:${revision:0:7}" == X228:4ab8ae0 ]]; then
+  partial=(QS.PressurePlace.Orbit.no_linear QS.ParticularPlaces.proof)
+  {
+    echo module
+    printf 'import %s\n' QS.Proofs.{ParticularPlaceTilts,ParticularPlaces,PlaceAffineChecks}
+    printf '#print axioms %s\n' "${partial[@]}"
+  } >scratch/AffinePartial.lean
+  lake lean scratch/AffinePartial.lean | tee "$out/open.log"
+  for root in "${partial[@]}"; do grep -Fq "'$root'" "$out/open.log"; done
+  echo "Two downstream roots reported separately due to inherited dependencies."
 fi
 echo "Target checks $lane $revision passed."
