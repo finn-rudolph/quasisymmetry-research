@@ -1,5 +1,6 @@
 module
 
+public import QS.Proofs.TransverseInvPath
 public import QS.Proofs.TransverseInvTiltLift
 public import QS.Proofs.TransverseInvBranches
 public import QS.Proofs.TransverseInvSmall

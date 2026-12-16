@@ -5,6 +5,7 @@ public import QS.Proofs.TransverseEndActive
 public import QS.Proofs.TransverseEndBounded
 public import QS.Proofs.TransverseEndQuadratic
 public import QS.Proofs.TransverseInvDecay
+public import QS.Proofs.TransverseInvPath
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring

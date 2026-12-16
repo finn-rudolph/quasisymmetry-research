@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.TransverseInvCorrect
+public import QS.Proofs.TransverseInvPathBase
 public import QS.Proofs.TransverseInvPlaceData
 public import QS.Proofs.TransverseInvConic
 public import QS.Proofs.TransverseInvLift
@@ -29,11 +29,6 @@ open QS.MomentField PowerSeries
 noncomputable section
 
 variable [CharZero LField] {z : Jet LField} {J : LField} {o : LField → ℚ}
-
-structure Path (z : Jet LField) : Prop extends Correct z where
-  origin : ∃ w : Jet ℝ⟦X⟧, Germ w ∧ z = complexJet w
-  changeK : z.D z.K ≠ 0
-  closed : IsDerivOn z.orbit z.D
 
 theorem Germ.path {w : Jet ℝ⟦X⟧} (hw : Germ w) (hk : w.D w.K ≠ 0) :
     Path (complexJet w) := by
