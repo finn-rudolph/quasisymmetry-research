@@ -62,11 +62,13 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 - Last merged audit at `ce3ad34` closed 29 proofs and 33 witnesses. The 11
   remaining witnesses are 20–30. For controls see X178–X181 reviews.
-- X221 uses X220’s eight lift modules from `7f75351` at `fc88b08`. X229 uses all 27 X220 lift modules
-  from `773271e` at `52f3205`. X220 has X257’s C42 data and proof through
-  `045294c` at `46a258a` and `ebe3bf5`. Merge each file and draft row once.
-- X224 at `6226c2e` awaits integration. The register matches main. Use
-  its [handoff](../X224/result.md#what-remains-on-20) for X223’s remaining steps.
+- X221 uses X220’s eight lift modules from `7f75351` at `fc88b08`.
+  X229 uses X220’s 27 lift modules from `773271e` at `52f3205` and X221’s
+  14 linear modules from `70e643a` at `bb97375`. X220 has X257’s C42 data
+  and proof through `045294c` at `46a258a` and `ebe3bf5`. Merge each file
+  and draft row once.
+- Check X255 with X224 at `dd89df3` before merging. See
+  [X224’s handoff](../X224/result.md#what-remains-on-20) for X223’s remaining steps.
 - For 13 track X226’s remaining norm estimates. Use X227’s data move notes.
   For 25 use X211’s division of work and X241’s `certificates.md` with its
   referee’s qualification for A and shortcut for C. X257 owns the shared rows.
@@ -75,7 +77,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X251's proved `cut_span`. Check the full closure of 27 on the combined revision.
 - Combine X257/c42, q4 and five caches for the applications at `9e8082f`.
   X219 has X218 and X257 at `7c82298`.
-  X245 at `01b51e1` uses X257’s inputs from `027ae49` except the weights. Supply the q4 and five caches to both worktrees.
+  X245 at `01b51e1` uses X257’s inputs from `027ae49` except the weights.
+  Supply the q4 and five caches to both worktrees.
   Keep the three X219 proofs staged at `177652e` and their cache (`X219stage`).
 - For X240 collect Slurm **batch step** CPU records for all trials.
   X254 takes 23 after the relevant comparisons. Follow its

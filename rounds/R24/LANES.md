@@ -1,4 +1,4 @@
-Last updated 2026-12-16 13:29 by the orchestrator
+Last updated 2026-12-16 13:32 by the orchestrator
 
 # Round 24: lanes
 
@@ -32,9 +32,8 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
   the polynomial minors and the two specializations in
   [X242’s review](../../swarm/X242/REVIEW.md#one-projection-per-profile).
 
-- **Coefficient bounds for 28.** Use [X255’s expansion](../../swarm/X255/result.md#consumer)
-  in [X214’s remaining comparisons](../../swarm/X214/REVIEW_1.md#what-the-follow-up-must-prove).
-  Establish support and handle zero spin before extracting the columns.
+- **After X260.** Extract the two columns and then the three remaining
+  comparisons in [X214’s review](../../swarm/X214/REVIEW_1.md#five-local-admissions).
 
 ### Proposals for analytic fields
 
@@ -70,7 +69,9 @@ X254 reserved for [the simplest passing checks for 23](../../swarm/X254/BRIEF.md
 
 X259 reserved for [projective directions and the moving conic in 20](../../swarm/X259/BRIEF.md), Astra xhigh.
 
-Next free IDs: M262 (Claude, on hold), X260 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X260 reserved for [the support estimates in 28](../../swarm/X260/BRIEF.md), Astra xhigh, after X255 integrates.
+
+Next free IDs: M262 (Claude, on hold), X261 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
