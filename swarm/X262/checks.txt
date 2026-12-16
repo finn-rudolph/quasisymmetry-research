@@ -129,3 +129,62 @@ cert/M213/StagePvWN.lean QS imports 83 -> 79
 cert/M220/Axioms.lean QS imports 116 -> 108
 cert/M220/RouteM213.lean QS imports 92 -> 88
 No superseded module imported. Only quartic data paths changed in these closures.
+
+Job 33300010 at 7d02856 (extract of rounds/R24/cluster_out/X262_inputs/inputs_33300010.txt at 85e37ff)
+Build completed successfully (7477 jobs).
+'QS.PressureQuartic.c43_of_keys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureQuartic.c43_identified_keys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureInput.c43_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureInput.inputIdentification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureInput.physical_reduced_identified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.Quartic.c43_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RowLift.row_C_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RowLift.row_M_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RowLift.row_N_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.four_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockExclusion.Data.four_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replay cert/M213/Axioms.lean
+'QS.PressureQuartic.c43_of_checksS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureQuartic.five_C43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureQuartic.c43_final' depends on axioms: [propext]
+'QS.PressureQuartic.puN_check' depends on axioms: [propext]
+'QS.PressureQuartic.pvT_check' depends on axioms: [propext]
+'QS.PressureQuartic.pvSum_check' depends on axioms: [propext]
+'QS.PressureQuartic.c43_identified_keys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureInput.c43_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureInput.inputIdentification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureInput.physical_reduced_identified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replay cert/M213/Baseline.lean
+Replay cert/M213/ProbeDotN.lean
+Replay cert/M213/ProbeW.lean
+Replay cert/M213/ProbeWv.lean
+Replay cert/M213/StageA.lean
+Replay cert/M213/StageB.lean
+Replay cert/M213/StagePvWL.lean
+Replay cert/M213/StagePvWN.lean
+Replay cert/M220/Axioms.lean
+'QS.PressureQuartic.c43_of_keys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureQuartic.xlT_check' depends on axioms: [propext, Quot.sound]
+'QS.PressureQuartic.paL3_check' depends on axioms: [propext]
+'QS.PressureQuartic.mn2_check' depends on axioms: [propext, Quot.sound]
+'QS.PressureQuartic.bKey_checks' depends on axioms: [propext]
+'QS.PressureQuartic.wN_check' depends on axioms: [propext, Quot.sound]
+'QS.PressureQuartic.c43_identified_keys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureInput.c43_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureInput.inputIdentification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureInput.physical_reduced_identified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replay cert/M220/RouteM213.lean
+'QS.PressureQuartic.M213Replay.c43_identified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Target checks X262 7d028565e76e58167e1f817fc90fe2a994ab2f05 passed.
+
+After retiring the fourteen superseded draft paths at 31eb6b4
+bash swarm/X262/replay.sh
+Identical: 32 tables, 105 entries, 131641 terms in 8 files
+RowLift data and rates and PressureInputRow3 data agree up to source hashes.
+Regenerated data and proof wrappers match byte for byte.
+Additional controls checked for imports. All earlier import counts and register results agree.
+QS/Tests/PressureInputControls.lean QS imports 52 -> 52
+QS/Tests/PressureRowModelControls.lean QS imports 47 -> 47
+QS/Tests/RowLiftControls.lean QS imports 9 -> 9
+QS/Tests/RowLiftLaurentControls.lean QS imports 29 -> 29
+No superseded module imported. Only quartic data paths changed in these closures.

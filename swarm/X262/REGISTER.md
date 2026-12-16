@@ -1,6 +1,9 @@
 # Pressure input register handoff
 
-For ORCH at the X262 test revision `7d02856`. Replace the 14 RowLift rows
+Job 33300010 passed on `7d02856`. The fourteen obsolete files were removed
+in `31eb6b4`, and all 25 hashes below were verified after removal.
+
+For ORCH at integration, replace the 14 RowLift rows
 and three PressureInputRow3Data rows in place. Only their hashes change.
 Replace all 16 PressureQuartic rows with the eight below. The DataE and
 KeyDataM paths remain in use. The optional block experiment runs only in
