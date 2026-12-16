@@ -1,4 +1,4 @@
-Last updated 2026-12-16 11:40 by the orchestrator
+Last updated 2026-12-16 11:43 by the orchestrator
 
 # Round 24: lanes
 
@@ -202,7 +202,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X217 | pressure elimination at a zero Hessian core | worktree, Astra xhigh, 14-15, 5 GB | 2026-12-15 08:14, 5 h | ENDED. [Pressure elimination, 39 and 40 proved](../../swarm/X217/result.md). Astra 88,020,216 tokens. |
 | X231 | the vertical and radial rank one examples | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 08:32, 5 h | ENDED. [Witness 12 proved](../../swarm/X231/result.md). Astra 22,590,008 tokens. |
 | X222 | signed limits on the pressure conic | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 08:34, 5 h | ENDED. [Signed limits proved](../../swarm/X222/result.md). Astra 62,804,741 tokens. |
-| X227 | end behavior for a moving transverse kernel | worktree, Astra xhigh, 12-13, 5 GB | 2026-12-15 08:35, 5 h | PAUSED. 71 min left. Corrected chart at 15b9395. Check five roots from [33272449](JOBS.md). Preserve report as result_2.md. |
+| X227 | end behavior for a moving transverse kernel | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 08:35, 5 h | RUNNING. Resumed 2026-12-16 11:43, 71 min left. [All five end tests](JOBS.md) passed on 15b9395. Verify the record and finish. |
 | X215 | level six rigidity and a definite axis | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 09:17, 5 h | ENDED. [29 and 30 follow from other companions](../../swarm/X215/result.md). Astra 13,969,209 tokens. |
 | X214 | four equations with an independent clock | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 10:22, 5 h | ENDED. Integration pending. [Ordinary case accepted](../../swarm/X214/REVIEW_1.md), [source fix checked](../../swarm/X214/result.md). Five slow comparisons open. Astra 199,565,040 tokens. Referee 6,640,200 tokens. |
 | X237 | the compact velocity identities at the isotropic boundary | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 10:38, 5 h | ENDED. [Compact velocities proved](../../swarm/X237/result.md). Astra 10,875,346 tokens. |
