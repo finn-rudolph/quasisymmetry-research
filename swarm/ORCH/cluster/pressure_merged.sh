@@ -19,6 +19,11 @@ case ${3:-audit} in
              X214:1b83231) job=X214/pulse ;;
              X224:4e7bd58) job=X224/model ;;
              X224:6ea831e) job=X224/first ;;
+             X227:15b9395)
+               cache_job=33144391
+               cache_root=$repo/../out/ORCH/targetsX227
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "TransverseEndBounded.lean:68:38:" "$cache_root/slurm-$cache_job.out" ;;
              X241:bff4d6b)
                job=X241/local
                cache_job=33144357
@@ -37,6 +42,11 @@ case ${3:-audit} in
              X241:951d220) job=X241/even ;;
              X241:0ab2a7f) job=X241/reverse ;;
              X224:2af57c8) job=X224/residual ;;
+             X214:686cd7b) job=X214/applied
+               cache_job=33144452
+               cache_root=$repo/../out/X214/pulse
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "Target checks X214 1b83231" "$cache_root/slurm-$cache_job.out" ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;

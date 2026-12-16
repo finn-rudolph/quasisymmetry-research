@@ -41,7 +41,7 @@ case "$lane:${revision:0:7}" in
     build_targets QS.Proofs.QuarticRigidityHalfSplitOUTULData0
     targets=(QS.Proofs.QuarticRigidity)
     roots=(QS.Quartic.Ellipse.Half.{pu23_check,pv32_check,transferRemainder}) ;;
-  X227:be732a7)
+  X227:be732a7|X227:15b9395)
     build_targets QS.Proofs.TransverseEndFastGlobal QS.Proofs.TransverseEndForceLast
     targets=(QS.Proofs.TransverseInvTests)
     roots=(QS.RankTransverse.V.Path.{zero_bounds,bounded_decay,fast_test,linear_test,lift_test}) ;;
@@ -72,6 +72,11 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Proofs.AlgFastRowsFirst)
     roots=(QS.ParticularAlg.Fast.Rows.Code.Low.residual_checks) ;;
+  X214:686cd7b)
+    targets=(QS.Proofs.IndependentClockExclusion QS.Proofs.IndependentClockExclusionGrowing
+             QS.Proofs.IndependentClockExclusionFastChecks QS.Proofs.IndependentClockExclusionPulse)
+    roots=(QS.ClockExclusion.Series.{Pulse.verified,moving}
+           QS.ClockExclusion.Site.{fast_jet,Ordinary.impossible}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
@@ -104,5 +109,12 @@ if [[ "$lane:${revision:0:7}" == X241:bff4d6b ]]; then
   lake lean scratch/LocalOpen.lean | tee "$out/open.log"
   for root in "${partial_roots[@]}"; do grep -Fq "'$root'" "$out/open.log"; done
   echo "Three additional roots reported separately, expected to depend on open disk tests."
+fi
+if [[ "$lane:${revision:0:7}" == X214:686cd7b ]]; then
+  printf '%s\n' module 'import QS.Proofs.IndependentClockExclusion' \
+    '#print axioms QS.IndependentClockExclusion.proof' >scratch/AppliedOpen.lean
+  lake lean scratch/AppliedOpen.lean | tee "$out/open.log"
+  grep -Fq "'QS.IndependentClockExclusion.proof'" "$out/open.log"
+  echo "The top-level proof still depends on open slow projections and statement 27."
 fi
 echo "Target checks $lane $revision passed."
