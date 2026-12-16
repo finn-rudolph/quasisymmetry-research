@@ -75,8 +75,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 ### Integration and handoffs
 
-- Last merged audit at `72bd4c6` closed 29 proofs and 33 witnesses.
-  The public proof has 63 named open dependencies. Witnesses 20–30 remain. For controls see X178–X181 reviews.
+- Last merged audit at `a1613e2` closed 29 proofs and 33 witnesses.
+  The public proof has 61 named open dependencies. Witnesses 20–30 remain. For controls see X178–X181 reviews.
 - 21 shares C42 with X257. Keep the X257 data and proof through
   `045294c` once. The combined X229 tree already resolves the X220/X221 overlaps.
 - See [X224’s handoff](../X224/result.md#what-remains-on-20) for X223’s remaining steps.
@@ -84,14 +84,11 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   For 25 use X211’s division of work and X241’s `certificates.md` with its
   referee’s qualification for A and shortcut for C. X257 owns the shared rows.
   For 28 use X214’s `slow.md` and first review.
-- X265 and X267 are in audit at `a1613e2`. X268 includes X228 at `80319e4`. X269 has proved both columns. Its report gives the handoff for the three remaining windows of 28.
+- The next combined audit is X264 at `c4bd9be`. This includes X268 and X269, X220 and the six X228 branches. X269’s report covers the three remaining windows of 28. X264 proves witness 23 with projections to 22, 26 and 29.
   X267’s report gives additional suggestions for the moving conic in 13.
-- X238, X258, X259, X219, X221 and X228 are combined in X228. X238/joint
-  passed with the section and cut together. The local audit at `e041098`
-  reached its memory allocation in PlaceTiltLiftBothLast. Six heartbeat
-  comment fixes are in `ecb1c70` with no proof changes. All eight X228/tilt2 checks (33312989) passed. X228 has X238’s joint cache and the verified tilt cache. X220 includes X228 at `9db3ddc`. X229 includes X220 at `5c68d40`, using
-  X220’s more general fitAt with its original fit specialization. Recheck
-  the four applications after X220/joint. X220/joint 33315336 passed all eight checks. Await X229/joint 33315515.
+- X238, X258, X259, X219, X221 and X228 are combined in X228. X238/joint passed with the section and cut together. All eight X228/tilt2 checks (33312989) and eight X220/joint checks (33315336) passed. Their caches are already in X264. X229 includes X220 at `5c68d40`, using X220’s more general fitAt with its original specialization. Await X229/joint 33315515.
+- X273 has X258’s checked extraction. X274 should get the same import closure (`c6b07b5`). Its brief points to the X273 interface. Relay the reply.
+- X263’s direct check of both fourth degree curls and eleven solves is 33321193 at `3aab0e3`. Return QS.Data.RankMixedQuartic.
 - X257 consolidated the fifth degree rows at `c684289`. Await 33314448.
   The five weight checks at `e8579f3` passed in 33313184. X245 has X257’s
   earlier rows and proofs at `35d6fde`. X266 took only the shared
