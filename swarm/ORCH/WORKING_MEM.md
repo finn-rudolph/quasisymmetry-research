@@ -86,14 +86,14 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   For 28 use X214’s `slow.md` and first review.
 - [X269](../X269/result.md#for-the-three-window-proofs) covers the common input for the three remaining windows of 28. X264 proves witness 23 with projections to 22, 26 and 29. X267’s report gives additional suggestions for the moving conic in 13.
 - X229 includes X220 at `5c68d40`, using X220’s more general fitAt with its original specialization. The X229/half job timed out. X229/joint 33315515 has all four applications including that check, using the successful X220/joint cache 33315336.
-- X273/direct 33331043 at `1ab9c7a` tests the two mixed profiles. X274 has the exact interface and modules through `cb35808`. Relay replies and combine with X273 for the consumer.
-- X263 verified full fourth degree and slice checks, 28 axiom checks. All 15 generated files registered at `4ab98c9`. X273 registered at `f79c18a`, X274 reserved QS/Data/ClockSylvesterTests.lean.
+- X273/direct 33331043 at `1ab9c7a` tests the two mixed profiles. X274/direct 33334038 at `8fa270f` checks the modular determinants. Both Data rows registered. Share the verified X273 and X274 modules, check the two applications and review their certificate method together.
+- X263 verified full fourth degree and slice checks, 28 axiom checks. All 15 generated files registered at `4ab98c9`.
 - X257 consolidated the fifth degree rows at `c684289`. Await 33314448.
   The five weight checks at `e8579f3` passed in 33313184. X245 has X257’s
   earlier rows and proofs at `35d6fde`. X266 took only the shared
   quartic portion at `c7ff9ab`. Use the later documented X257 version
-  for WeightFour and Five. X266/jets 33313899 passed. Keep X257/c42 through the X245 and X257 calculations.
-  X245/Q5 at `94d8a1a` awaits 33313838. For bounded integer tests use X266’s `3d433a6` and NOTES.
+  for WeightFour and Five. X266/jets 33313899 passed. Audit at `64f6974` uses X257’s current generator and its documented WeightFour. X266’s inputs.md supplies X270. Keep X257/c42 through the X245 and X257 calculations.
+  X245/Q5 at `94d8a1a` awaits 33313838. For bounded integer tests see X266’s `inputs.md` at `5833061`.
 - X262 finished at `3af5bb3` after 33300010 passed. The 25 draft rows
   replace 33. At integration add the index entry from [the report](../X262/result.md#grouping-and-reuse).
   Recheck with the downstream calculations on the cluster. X261 has 93 verified Data rows. The combined X261/targets job 33333295 at `3187573` depends on X261/direct 33301253. It uses the X263/quartic cache 33321193 and includes X263/circle through 16. The three inverse rows feed the direct target too.
