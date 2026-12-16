@@ -510,3 +510,4 @@ report).
 | 12-16 14:13 | X245/q5 | NOTE | 33294631 | Cancelled at the request of X245 after discovering two missing derivative slots. Four and five continue. |
 | 12-16 14:13 | X220/spin7b | SUB | 33297781 | 2f3a7d5, targeted cached pressure build, 4 cores and 380 GiB, 03:00:00 on mit_preemptable. |
 | 12-16 14:15 | X245/q5 | REQ | - | At 28346e7 include both eleventh derivatives in the last harmonic comparison. See swarm/X245/NOTES.md. |
+| 12-16 14:15 | X245/q5 | SUB | 33298002 | 28346e7, targeted cached pressure build, 2 cores and 380 GiB, 03:00:00 on mit_preemptable. |
