@@ -1,4 +1,4 @@
-Last updated 2026-12-16 13:04 by the orchestrator
+Last updated 2026-12-16 13:05 by the orchestrator
 
 # Round 24: lanes
 
@@ -203,7 +203,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X214 | four equations with an independent clock | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 10:22, 5 h | ENDED. [Ordinary case accepted](../../swarm/X214/REVIEW_1.md), [source fix checked](../../swarm/X214/result.md). Five slow comparisons open. Astra 199,565,040 tokens. Referee 6,640,200 tokens. |
 | X237 | the compact velocity identities at the isotropic boundary | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 10:38, 5 h | ENDED. [Compact velocities proved](../../swarm/X237/result.md). Astra 10,875,346 tokens. |
 | X241 | logarithmic balances at curvature poles | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-15 10:56, 5 h | ENDED. [Three-fifths accepted](../../swarm/X241/REVIEW_1.md), [import fixed](../../swarm/X241/result.md). Nine tests open. Astra 169,246,150 tokens. Referee 11,141,424 tokens. |
-| X219 | signed limits at zero curvature | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-15 11:14, 5 h | RUNNING. Resumed 2026-12-16 12:43, 195 min left. [Seven checks passed](JOBS.md). Diagnose the rejected QuarticCheck in 33272082. |
+| X219 | signed limits at zero curvature | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-15 11:14, 5 h | PAUSED. 173 min left. [Corrected seventh derivatives](../../swarm/X219/NOTES.md). Resume after 33288208 and X257/c42. |
 | X232 | the mixed equilibrium at the quartic threshold | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 11:24, 5 h | ENDED. [Witness 14 proved](../../swarm/X232/result.md). Astra 28,471,750 tokens. |
 | X233 | both signs of the definite primitive | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 12:42, 5 h | ENDED. [Witness 17 proved](../../swarm/X233/result.md). Astra 8,195,455 tokens. |
 | X249 | reflected rank one examples and scaling | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 12:52, 5 h | ENDED. [Witness 16 and the signed disk controls proved](../../swarm/X249/result.md). Astra 12,310,719 tokens. |
