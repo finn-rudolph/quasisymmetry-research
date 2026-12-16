@@ -651,3 +651,6 @@ report).
 | 12-16 15:51 | X228/tilt2 | SUB | 33312989 | ecb1c70, targeted cached pressure build, 8 cores and 320 GiB, 04:00:00 on mit_preemptable. |
 | 12-16 15:52 | X257/guards | REQ | - | Refresh five weight and parity tests at e8579f3 after adding heartbeat documentation to both modules. Cached row inputs identical to X245/five at 94d8a1a, job 33302522. Two cores 64 GiB 1h. |
 | 12-16 15:53 | X257/guards | SUB | 33313184 | e8579f3, targeted cached pressure build, 2 cores and 64 GiB, 01:00:00 on mit_preemptable. |
+| 12-16 15:54 | X254/four | NOTE | 33300489 | Removed the redundant .lake/build of run-33300489-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 15:54 | X245/four | NOTE | 33302520 | Removed the redundant .lake/build of run-33302520-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 15:54 | X246/windows | NOTE | 33291942 | Removed the redundant .lake/build of run-33291942-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
