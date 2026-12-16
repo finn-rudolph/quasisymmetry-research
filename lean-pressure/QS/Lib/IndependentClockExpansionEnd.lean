@@ -60,7 +60,7 @@ def t := c.φ f.tick
 
 theorem equations : Harmonic.System c.D (Expansion.embed (HahnSeries.single (a.b:ℤ) 1))
     (Expansion.embed (HahnSeries.single (a.b:ℤ) 1) * PowerSeries.X^a.e) c.y := by
-  rw [← c.tick,← c.param]
+  rw [← c.param,← c.tick]
   exact f.system_of_map c.φ c.D c.chain
 
 theorem inputs :
@@ -73,15 +73,14 @@ theorem inputs :
   exact ⟨rfl,rfl,rfl⟩
 
 theorem injective : Function.Injective c.φ := by
-  apply Expansion.injective u.restricted (Fibre.param u)
+  have hn : c.φ (Fibre.param u) ≠ 0 := by
+    rw [c.param,← c.tick]
+    exact mul_ne_zero (left_ne_zero_of_mul_eq_one
+      (show c.φ f.tick*c.φ f.back = 1 by rw [← map_mul,f.tick_back,map_one]))
+      (pow_ne_zero _ X_ne_zero)
+  exact Expansion.injective u.restricted (Fibre.param u)
     (fun e => inv_ne_zero u.kn (congrArg Subtype.val e))
-    (by change u.o (u.k⁻¹) = _; rw [u.ho.inv u.kn,u.ok,neg_neg])
-  rw [c.param]
-  have h := c.tick
-  rw [← h]
-  exact mul_ne_zero (left_ne_zero_of_mul_eq_one
-    (show c.φ f.tick*c.φ f.back = 1 by rw [← map_mul,f.tick_back,map_one]))
-    (pow_ne_zero _ X_ne_zero)
+    (by change u.o (u.k⁻¹) = _; rw [u.ho.inv u.kn,u.ok,neg_neg]) c.φ hn
 
 def Begins (x : World M) (z : M) :=
   ∃ r : PowerSeries M, constantCoeff x = Polynomial.C (HahnSeries.ofPowerSeries ℤ M r) ∧
