@@ -1,4 +1,4 @@
-Last updated 2026-12-16 11:13 by the orchestrator
+Last updated 2026-12-16 11:14 by the orchestrator
 
 # Round 24: lanes
 
@@ -65,8 +65,6 @@ X228 reserved for [Two affine pole tests (21)](../../swarm/X228/BRIEF.md), Astra
 X229 reserved for [Pole classes and mixtures in the pressure equations (21)](../../swarm/X229/BRIEF.md), Astra xhigh, after X200.
 
 X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md), Astra xhigh, deferred until full-proof profiling.
-
-X242 reserved for [Mixed ordinary pole comparisons (25)](../../swarm/X242/BRIEF.md), Astra xhigh, after X211.
 
 X243 reserved for [First branch and fractional lift on the clock curve (25)](../../swarm/X243/BRIEF.md), Astra xhigh, after X211.
 
@@ -230,3 +228,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X253 | the meridian via the joint atlas in 42 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-15 14:56, 5 h | ENDED. Integration pending. [Meridian transport via 01 proved](../../swarm/X253/result.md) in 42. Astra 10,285,588 tokens. |
 | X238 | the remaining ideal memberships in 27 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-15 15:15, 5 h | RUNNING. [Brief](../../swarm/X238/BRIEF.md). Prove the remaining H1 section with the simplest passing checks. |
 | X218 | the unrestricted pressure residual in 21 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 15:23, 5 h | ENDED. Integration pending. [Unrestricted N projection and shared residual proved](../../swarm/X218/result.md). Astra 20,543,947 tokens. |
+| X242 | mixed pole comparisons on the clock curve | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 11:13, 5 h | RUNNING. [Brief](../../swarm/X242/BRIEF.md). Prove the two mixed and first-order pole comparisons in each chart of 25. |

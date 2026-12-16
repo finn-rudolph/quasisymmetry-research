@@ -779,6 +779,8 @@ Read in separate calls so no file is truncated.
 
 - 16 Dec. X241/even 33144357, X214/pulse 33144452 and X225 33144386 passed. X227 33144391 type mismatch. X219 33138849 quartic OOM. See JOBS. Retain the final caches of these jobs. Removed only six superseded copies of .lake/build. X241/local 33272051, X219 unchanged retry 33272082 at 384 GiB. X224 corrected residual 33272138. X240 ten results and CPU records delivered, longer U 33272142 and V 33272146 submitted. Investigate private Bound bb4, cubic harness and quartic recursion. No mathematical conclusion from incomplete jobs. Four more superseded .lake/build copies removed, keeping all measurements. X214/applied 33272434, X227 33272449, X224/scalar 33272477. All six writers resumed 10:49–10:52.
 
+- X242 started 2026-12-16 11:13 EST. Astra xhigh, 2-3, 5 GB, 5 h, worktree. mixed pole comparisons on the clock curve. Prove the two mixed and first-order pole comparisons in each chart of 25.
+
 ## Round 23
 
 - All ten research or review lanes and their fresh referees finished. M185 was a
