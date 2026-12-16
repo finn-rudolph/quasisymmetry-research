@@ -2,6 +2,8 @@ module
 
 public import QS.Proofs.ParticularPlaceTilts
 public import QS.Proofs.ParticularPlaceHalf
+import QS.Proofs.PlaceMixtureLift
+import QS.Proofs.PlaceMixtureCrossElim
 
 /-! The global comparison, using the common shifts and compactness. -/
 
@@ -22,7 +24,8 @@ open Pole
 theorem spin_lift {r g : ℂ} (hf : All (d.coord s 0) fun v =>
     Sp d.profiles v (d.coord s 0) (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3) r g) :
     ∃ l α, All (d.coord s 0) fun v => Spin.Lift v d.profiles.n r g l α
-      (d.coord s 0) (d.germX s) (d.coord s 2) (d.coord s 3) := sorry
+      (d.coord s 0) (d.germX s) (d.coord s 2) (d.coord s 3) :=
+  a.spin_lift_of_tests ⟨LiftJet.Cross.fifth_zero,LiftJet.Cross.half_zero⟩ hf
 
 /-- X151 J from (J1) on. -/
 theorem spin_test {r g l α μ β : ℂ} (hf : All (d.coord s 0) fun v =>
