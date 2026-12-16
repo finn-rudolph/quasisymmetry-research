@@ -21,6 +21,11 @@ variable {d : PressureData} {J : Set ℝ} {X : Pressure.Triple}
 
 private theorem w_ready : (ready wn && ready wl) = true := by decide +kernel
 
+private theorem assemble {x : ℕ → ℝ → ℝ} {a b c : OTab}
+    (ha : RepU x J 4 1 (compP X 0) a) (hb : RepU x J 4 1 (compP X 1) b)
+    (hc : RepU x J 4 1 (compP X 2) c) : RepUT x J 4 1 X ⟨a, b, c⟩ :=
+  ⟨ha, hb, hc⟩
+
 theorem rep_w (hi : InsOk (expanded d) J d 4 inputs) (hf : RepUT (expanded d) J 5 2 X F) :
     RepUT (expanded d) J 4 1 (Pressure.W d X) wf := by
   have hx := repUT_XlL hi (repUT_uf (hf.mono (n' := 4) (a' := 1) (by decide) (by decide)))
@@ -30,7 +35,9 @@ theorem rep_w (hi : InsOk (expanded d) J d 4 inputs) (hf : RepUT (expanded d) J 
     exact repU_add (repU_comp hx c) (repU_mul (RepU.of_rep hi.speed) (repU_R (repU_comp hr c)))
   have hs := w_ready
   simp only [Bool.and_eq_true] at hs
-  exact ⟨replace_keys hi.env.guards (hw 0) hs.1 w_0, replace_keys hi.env.guards (hw 1) hs.2 w_1, hw 2⟩
+  unfold wf wt
+  exact assemble (replace_keys hi.env.guards (hw 0) hs.1 w_0)
+    (replace_keys hi.env.guards (hw 1) hs.2 w_1) (hw 2)
 
 theorem rep_pu (hi : InsOk (expanded d) J d 4 inputs) (hf : RepUT (expanded d) J 5 2 X F) :
     Rep (expanded d) J B (Pressure.axial (Pressure.coeff (Pressure.Pu d X) 0 4)) pu := by

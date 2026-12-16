@@ -33,6 +33,12 @@ theorem finite_degree : good finiteW flat 4 0 remainder = true := by decide +ker
 theorem speed_degrees : good (weight 1 0 0) (weight 1 0 1) 3 3 remainder = true := by decide +kernel
 theorem total_degree : good jumpW flat 6 0 remainder = true := by decide +kernel
 
+/-- The fast branch in companion 20 has bounded tilt and spin,
+linear speed, and each differentiation raises the weight by one. -/
+theorem fast_degree :
+    good (fun i => if i = 4 then 0 else weight 1 1 0 i) flat 4 0 remainder = true := by
+  decide +kernel
+
 end
 
 end QS.PressurePlace.Lift

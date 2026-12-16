@@ -26,8 +26,9 @@ the original auxiliaries and four additional constants. -/
 def args (d : PressureData) (i : ℕ) :=
   if 44 ≤ i then expanded d i else vars (auxData d) i
 
-theorem rem_value (d : PressureData) (l : ℝ) :
-    val (args d) l remainder = val (expanded d) l remainder := by
+theorem val_args (d : PressureData) (l : ℝ) {p : CPoly}
+    (hp : suppOk (List.range 39 ++ [44, 45, 46, 47]) 48 (orAll p) = true) :
+    val (args d) l p = val (expanded d) l p := by
   simp only [val, eval]
   congr 1
   refine List.map_congr_left fun t ht => ?_
@@ -36,7 +37,7 @@ theorem rem_value (d : PressureData) (l : ℝ) :
   refine Finset.prod_congr rfl fun i _ => ?_
   by_cases hi : digit t.2 i = 0
   · rw [hi, pow_zero, pow_zero]
-  have hs := suppOk_spec rem_support i (ne_of_gt (lt_of_lt_of_le (Nat.pos_of_ne_zero hi)
+  have hs := suppOk_spec hp i (ne_of_gt (lt_of_lt_of_le (Nat.pos_of_ne_zero hi)
     (digit_le_orAll ht i)))
   simp only [List.mem_append, List.mem_range, List.mem_cons, List.not_mem_nil, or_false] at hs
   dsimp only [args]
@@ -58,7 +59,7 @@ theorem n_residual (hr : d.RegularOn J) (h4 : Pressure.P4 d J) (hl : l ∈ J) :
   change val (vars (auxData d)) l jet_N_0 + val (vars (auxData d)) l changes =
     val (vars (auxData d)) l jet_C43_0 at he
   change val (vars (auxData d)) l rowN - _ = _
-  rw [rowN, val_append, rem_value, remainder, val_redP ((env hr hR).guards l hl),
+  rw [rowN, val_append, val_args d l rem_support, remainder, val_redP ((env hr hR).guards l hl),
     val_append, val_append, val_negP, val_negP, val_small d l changes_small,
     val_small d l leading_small]
   linear_combination he + hq

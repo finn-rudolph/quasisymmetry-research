@@ -69,9 +69,25 @@ theorem rep_long4 (h : d.RegularOn J) (hR : d.RatesOn J) :
       (hp 1 i (by decide) hi)) (hp 2 i (by decide) hi))
       (rep_coeff (rep_mul hI.density hI.longitudinal) (by omega)))
 
+-- Assemble the corrections with the tables as variables, so projecting
+-- an unchanged component never asks for reduction of a large entry.
+private theorem add_normal {x : ℕ → ℝ → ℝ} {y : Pressure.Triple} {p : Pressure.Poly}
+    {t : TTab} {a : OTab} (hy : RepT x J 5 y t) (ha : RepU x J 5 3 p a) :
+    RepUT x J 5 3 ⟨y.N + p, y.L, y.T⟩ ⟨addO t.N a, t.L, t.T⟩ :=
+  ⟨repU_add (RepU.of_rep hy.1) ha, RepU.of_rep hy.2.1, RepU.of_rep hy.2.2⟩
+
+private theorem sub_binormal {x : ℕ → ℝ → ℝ} {z : Pressure.Triple} {p : Pressure.Poly}
+    {t : TTab} {b : OTab} (hz : RepUT x J 5 2 z t) (hb : RepU x J 5 2 p b) :
+    RepUT x J 5 2 ⟨z.N, z.L - p, z.T⟩ ⟨t.N, subO t.L b, t.T⟩ :=
+  ⟨hz.1, repU_sub hz.2.1 hb, hz.2.2⟩
+
 theorem rep_Z4 (h : d.RegularOn J) (hR : d.RatesOn J) :
-    RepUT (expanded d) J 5 3 (Zp d) Z :=
-  repUT_Zmk (t := fullShape3) (tt := euler4) (by decide) (rep_Y4 h hR) (rep_long4 h hR)
+    RepUT (expanded d) J 5 3 (Zp d) Z := by
+  have hy := (rep_Y4 h hR).mono (show 5 ≤ B by decide)
+  have hz := add_normal hy (rep_long4 h hR)
+  have he : Y.N = fullShape3.N := by unfold Y; rfl
+  rw [he] at hz
+  exact hz
 
 private theorem minor_ready :
     (ready (minorTable 0) && ready (minorTable 1) && ready (minorTable 2)) = true := by decide +kernel
@@ -112,7 +128,7 @@ theorem rep_jac4 (h : d.RegularOn J) (hR : d.RatesOn J) :
 theorem rep_before (h : d.RegularOn J) (hR : d.RatesOn J) :
     RepUT (expanded d) J 5 2 (Pressure.beforeFree d 4 (Pressure.shape d 3)) F := by
   rw [beforeFree_eq]
-  exact repUT_Fmk (t := fullShape3) (tt := euler4) (al := long4)
-    ((rep_Z4 h hR).mono le_rfl (by decide)) (rep_jac4 h hR)
+  have hz := (rep_Z4 h hR).mono (n' := 5) (a' := 2) le_rfl (by decide)
+  exact sub_binormal hz (rep_jac4 h hR)
 
 end QS.PressurePlace.Quartic
