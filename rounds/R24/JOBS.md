@@ -435,3 +435,4 @@ report).
 | 12-16 13:01 | X257/five | REQ | - | One fifth-order comparison for two rows at 9e8082f. One thread, 3 h, 480 GiB suggested, first run at the 380 GiB lane limit. Link the final module with c42 and q4 caches. See swarm/X257/NOTES.md. |
 | 12-16 13:01 | X257/five | SUB | 33288608 | 9e8082f, targeted cached pressure build, 2 cores and 380 GiB, 03:00:00 on mit_preemptable. |
 | 12-16 13:02 | X220/spin7b | NOTE | - | Use revised 2f3a7d5 instead of 858e27a. Finite heartbeat increase after the timeout, same residual. Build Seven and check eight roots, 4 cores, 128 GiB, 90 minutes. |
+| 12-16 13:03 | X220/spin7b | SUB | 33288798 | 2f3a7d5, targeted cached pressure build, 4 cores and 128 GiB, 01:30:00 on mit_preemptable. |

@@ -60,8 +60,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 ### Integration and handoffs
 
-- Integrate X227 and X256 together at X256 after the `X256/path` check.
-  Job 33280268 passed. Keep X241's name fix from main.
+- Check the X256 batch at `81d5825` with X227, X243 and X242 before merge.
+  The six X256 targets passed in 33280268. Track the four new finite
+  obligations in [X242](../../rounds/R24/LANES.md#lean-proof-organization).
 - Last merged audit at `82cd0f9` closed 29 proofs and 33 witnesses. The 11
   remaining witnesses are 20–30. For controls see X178–X181 reviews.
 - X221 uses X220’s eight lift modules from `7f75351` at `fc88b08`. X242
@@ -77,9 +78,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   For 28 use X214’s `slow.md` and first review.
 - X238/link uses X238/jets attempt 1. The older X238 worktree lacks
   X251's proved `cut_span`. Check the full closure of 27 on the combined revision.
-- X243 is prepared at `dca68dd`. Combine with X242 after review. Lake
-  accepted its three heavy checks. Rebuild the small branch application.
-- Combine X257/c42 and X257/q4 caches for the three consumers at `ed68689`.
+- Combine X257/c42, q4 and five caches for the applications at `9e8082f`.
   X220 and X219 need X257/c42. X219 has X218 and X257 at `7c82298`.
   Keep the three X219 proofs staged at `177652e` and their cache (`X219stage`).
 - For X240 collect Slurm **batch step** CPU records for all trials.
