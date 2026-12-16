@@ -1,0 +1,13 @@
+checked Q2 48 terms, factor 3
+checked C 269 terms, factor 24
+checked M 881 terms, factor 12
+rank 22 86 seed 0
+deg 74 bits 8917
+rank 22 86 seed 1
+deg 126 bits 10814
+3 absent, determinant gcd constant
+rank 22 86 seed 0
+deg 74 bits 19742
+rank 22 86 seed 1
+deg 126 bits 24204
+1 absent, determinant gcd constant

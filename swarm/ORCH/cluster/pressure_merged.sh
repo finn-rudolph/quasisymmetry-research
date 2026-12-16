@@ -54,6 +54,20 @@ case ${3:-audit} in
                cache_root=$repo/../out/X224/residual
                cache=$cache_root/run-$cache_job-0/project/lean-pressure
                grep -Fq "Target checks X224 2af57c8" "$cache_root/slurm-$cache_job.out" ;;
+             X243:ead2967) job=X243/branch ;;
+             X227:9122517) job=X227/path
+               cache_job=33272449
+               cache_root=$repo/../out/ORCH/targetsX227
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "Target checks X227 15b9395" "$cache_root/slurm-$cache_job.out" ;;
+             X228:4ab8ae0) job=X228/affine ;;
+             X256:54e6a2b) job=X256/path
+               cache_job=33272449
+               cache_root=$repo/../out/ORCH/targetsX227
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               grep -Fq "Target checks X227 15b9395" "$cache_root/slurm-$cache_job.out" ;;
+             X220:a5d969a) job=X220/spin7 ;;
+             X257:045294c) job=X257/c42 ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
