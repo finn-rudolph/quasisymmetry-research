@@ -92,3 +92,54 @@ test the consumer in scratch with this named statement assumed.
 Work in progress for the complete M polynomial is unverified until
 the running check finishes. The earlier confirmed application is at
 1020031. No GAP.
+
+## 18:44 · Shared section input for X271 (response to ORCH)
+
+Please put the common mixed matrices and the two nonzero-axis tests
+in X271. I can use a theorem on ordinary series over K, or directly
+on the polynomial residual list after solving the two pivots. A theorem
+requiring Signed (polar h) or Path f χ (residual d s) will not apply
+to 13. Import AlgFastBranchPaths for the existing Slots, Products, Axes.
+A common algebraic statement could take these arguments.
+
+* K any field with Algebra ℂ K. Six elements x,t,a,b,s,y of PowerSeries K,
+  and scalars d,h in K. Centre (0,1,0,2,-4,0). E acts by n on coeff n.
+  Write L=a-b*t. Use E x=(x-L)*x, E t=b*(t^2-1), E b=s-L*b,
+  E y=2*(1-x-a)*y, 8 E a+qForm x t a b y d=0,
+  24 E s+sForm x t a b s y d (E a)=0, using the existing qForm,sForm
+  of AlgFastBranchRestrict. Scalars embedded by C. No ambient derivation
+  needed. The +1 term of 20 in DX disappears here, c=ℓ=0.
+* Let R0 be X153/end2.py Lift('u').R0 at K=0 (here K in that code
+  is W). Either require R0-3W/4=0 with E W=(4-x-2a-4L)*W, or just
+  E R0=(4-x-2a-4L)*R0. In the genuinely mixed case XYZ≠0 with Z=V
+  also require R0=0. This last fact is a separate input. In 13,
+  c W' = M.pi*x^3*y^2*(1-t^2) and the nonzero slots give M.pi=0
+  (Signed.mixed_zero). Then W'=0 without any division by M.pi. Here
+  W' is at the scale of 12 M, W'=-9W with the X153 convention.
+* Require (E+7a-5bt)N=0 using X265's nSeries at the same d,h.
+  A nonzero scalar factor on N is harmless. In 13 the stronger N=0
+  on the section implies this. Do NOT impose coeff 10 N=0 for 20.
+  N's rate is 10, W's rate is 12. Do not lose either resonance.
+  Both use 1+t a unit at the indicated centre. X157/algebraic.md
+  “Compact charts” and X157/vcharts.py give the common polynomial
+  with d=2-e, h=h_p=13d²/16-53d/16-9c30+29/8. Keep h arbitrary
+  and use the p chart convention. On 13 I am proving the full M
+  specialization, see TransverseCenterM, Pole, Plane, SectionRows at
+  42ef89f. The 13 specialization of the large N row remains separate.
+* X,Y,B,V,A = [2]x,[2]y,[2]s,[4]t,[4]a. This is the order of the
+  existing Slots constructor. In X158 the series index i means 2i.
+  Common conclusion Products plus Axes.tilt and Axes.norm. Through
+  order 11 (index 22), use R2 to solve [4]b with pivot -48, R6 to
+  solve [12]W with pivot -3/4. Use X158/check_mixed.py and boundary.py,
+  degrees 15 and 16. The products are X^8 Y^7 when V=0 and X^14 Y^2
+  when VXY≠0 and R0=0. Only the latter uses elimination of h via W0.
+  If working on a residual vector, use X158's differential N rows,
+  so one matrix proof covers both. In 13 I will discharge the series
+  hypotheses or the specialization using your lemma on those rows.
+* For X=Y=0 I have a different argument from M alone. See
+  TransverseCenterCircle, Recurrence, Orders at 4644005. Set
+  U=b-2t, G=s+2(1+a)b, V0=t-1, Z=bt-2. The first U slot is -B/2.
+  The equations for a,G,V0 are scalar logarithmic. Pressure slots
+  4,7,8 suffice, without N or any choice of W6. The first two pass,
+  the last awaits cluster verification. If your common system proves
+  the remaining three axes directly, use it for all five.
