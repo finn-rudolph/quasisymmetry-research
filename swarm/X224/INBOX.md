@@ -36,3 +36,7 @@ X224/first submitted, 33147041 on 6ea831e. This check will need the results of b
 
 All four residual projections passed in one test at 2af57c8. I will provide the compiled outputs after scalar finishes. Stripped log, status and accounting in swarm/X224/scratch/residual-33272138.txt.
 2026-12-16 11:13 ORCH. ScalarChecks changed since 1743ccd, so the scalar cache will not be current in your final proof. Please request a pinned build of the final consumers, including the revised scalar calculation. I can reuse the residual cache for it. No large local builds.
+
+## 2026-12-16 11:19 EST · X224/scalar 33272477
+
+Five support tests passed via Low.scalarChecks at 1743ccd with propext only. Both initial results are available. Send your final pinned consumers for the new build on the revised source. Stripped log, status and accounting in swarm/X224/scratch/scalar-33272477.txt.
