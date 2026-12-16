@@ -538,3 +538,4 @@ report).
 | 12-16 14:25 | X238/joint | REQ | - | X251 changed a dependency of HorizonSectionScale. Recheck both section tests together at 0604631 and inspect the six roots including statement 27. |
 | 12-16 14:25 | X238/joint | SUB | 33299413 | 0604631, private pressure build in pool, 2 cores and 256 GiB, 03:00:00 on mit_preemptable. |
 | 12-16 14:32 | X261/direct | REQ | - | Cached lake build QS.Data.TransverseInvN at 2e3e3c4, direct R43 and N, 8 cores 192 GB 4h. Retain cache for the complete migration. (swarm/X261/cluster/README.md) |
+| 12-16 15:06 | X261/targets | REQ | - | After direct passes, cached targeted checks at 47b25b0 with cache 33301253, 16 cores 256 GB 6h. Include swarm/X261/cluster/targets.sh in archive. Five ends, polar rows, top proof and tests. (swarm/X261/cluster/README.md) |
