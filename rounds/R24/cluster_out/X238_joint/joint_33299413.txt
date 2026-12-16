@@ -1,0 +1,39 @@
+cluster_out.py copy of job 33299413 (request X238/joint), 12-16 15:18 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33299413|X238-joint|mit_preemptable|COMPLETED|0:0|00:46:10|03:00:00|2026-12-16T14:30:57|2026-12-16T15:17:07|0|node2638|2|256G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X238/joint/slurm-%j.out
+33299413.batch|batch||COMPLETED|0:0|00:46:10||2026-12-16T14:30:57|2026-12-16T15:17:07||node2638|2||156119172K||
+33299413.extern|extern||COMPLETED|0:0|00:46:10||2026-12-16T14:30:57|2026-12-16T15:17:07||node2638|2||||
+
+== Slurm log slurm-33299413.out (2270 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X238/joint/slurm-33299413.out
+host node2638 job 33299413 restart 0 start 2026-12-16T14:31:00-05:00 checkout 7f05ef879: swarm/ORCH/cluster/pressure_merged.sh X238 0604631c2a38979965bf666d65d76d15e4eee8a7 targets joint pool
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X238/joint 0604631c2a38979965bf666d65d76d15e4eee8a7, attempt run-33299413-0
+Private project in pool/out/X238/joint/run-33299413-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33289911, 2 threads, address limit (KiB) unlimited
+Building QS.Lib.HorizonSectionCheck QS.Lib.HorizonSectionApply QS.Lib.IndependentClockDimensionLocus QS.Proofs.IndependentClockDimension
+Build completed successfully (7595 jobs).
+wall 2657.57 s, user 2154.25 s, system 111.78 s, largest process RSS 155314588 KiB
+⚠ [7019/7087] Replayed QS.Lib.PressureInputPilot
+warning: QS/Lib/PressureInputPilot.lean:147:20: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Lib/PressureInputPilot.lean:148:21: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'QS.IndependentClock.Horizon.Fiber.Test.verified' depends on axioms: [propext, Quot.sound]
+'QS.IndependentClock.Horizon.Fiber.linear_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IndependentClock.Horizon.Fiber.quadratic_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IndependentClock.Horizon.h1_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IndependentClock.Horizon.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IndependentClockDimension.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+Target checks X238 0604631c2a38979965bf666d65d76d15e4eee8a7 passed.
+rc=0 end 2026-12-16T15:17:07-05:00

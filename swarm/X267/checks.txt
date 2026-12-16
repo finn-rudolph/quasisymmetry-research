@@ -1,0 +1,20 @@
+d32787f2df10b6244cbcb6dc9f3bb35dc3fe4f43
+SW_MEM_GB=4 LEAN_NUM_THREADS=1 swarm/sw lean-pressure X267 lake build QS.Proofs.TransverseMotion QS.Proofs.TransverseAlgFamilies QS.Proofs.TransverseInvPath QS.Tests.RankOneInterfaces
+⚠ [7681/7735] Built QS.Proofs.TransverseAlgTerms (14s)
+⚠ [7691/7735] Built QS.Proofs.TransverseAlgWeights (8.1s)
+⚠ [7728/7773] Built QS.Proofs.TransverseAlgCompact (7.3s)
+✔ [7889/7915] Built QS.Proofs.TransversePolarJets (4.0s)
+✔ [7891/7915] Built QS.Proofs.TransversePolarC (27s)
+✔ [7894/7915] Built QS.Proofs.TransversePolarRadial (25s)
+✔ [7911/7937] Built QS.Proofs.TransversePolarM (101s)
+⚠ [7926/7991] Built QS.Proofs.TransverseInvPath (19s)
+Build completed successfully (7991 jobs).
+Exit 0
+SW_MEM_GB=4 LEAN_NUM_THREADS=1 swarm/sw lean-pressure X267 lake lean ../swarm/X267/Axioms.lean
+'QS.IndependentClock.Shell.ten_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Projective.Motion.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Projective.curves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Projective.Compact.list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Projective.Scale.motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
