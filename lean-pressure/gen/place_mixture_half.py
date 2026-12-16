@@ -1,0 +1,191 @@
+"""Last three scalar contradictions of X151 P (level5.md, Excluding mixtures).
+
+Run from repository root with swarm/sw run X229 lean-pressure/gen/place_mixture_half.py.
+Obtain the equations from X151's original exporter. Retain only the equations
+after the last pivot and the linear combinations needed to derive 1. The Lean
+consumer has to derive the initial equations independently from the actual jets.
+"""
+from pathlib import Path
+import hashlib
+import math
+import sys
+from flint import fmpz_mpoly_ctx, fmpq_poly
+
+root = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(root/"swarm"/"X151"), str(root)]
+from fifth_cert import equations, Elim, get
+from slow_elim import prim
+
+# Bézout coefficients can have more than 4300 decimal digits.
+sys.set_int_max_str_digits(0)
+ctx = fmpz_mpoly_ctx.get(("Z", "L", "B"))
+Z, L, B = ctx.gens()
+one = ctx.constant(1)
+zero = ctx.constant(0)
+
+
+def inputs(src, case):
+    fast = case == 3
+    a = Elim(*get(src, case, 5 if fast else 4, False, True))
+    a.easy()
+    if fast:
+        g = a.gs.copy()
+        g["b20"] = (g["b20"]-g["N"])/2
+        a.pol = {k: prim(h.compose(*g.values())) for k, h in a.pol.items()}
+        a.change("Ric2", "N")
+        names = ["Q3", "M4", "M5"]
+    else:
+        a.change("J1", "N")
+        names = ["M1", "Ric2", "Q3", "M4"]
+    assert set(a.pol) == set(names)
+    def convert(p):
+        terms = {}
+        for mon, c in p.to_dict().items():
+            arg = {k: int(v) for k, v in zip(a.names, mon) if v}
+            assert int(c.q) == 1
+            key = tuple(arg.pop(k, 0) for k in ("Z", "L", "b20"))
+            assert not arg
+            terms[key] = int(c.p)
+        return ctx.from_dict(terms)
+    return list(map(lambda k: convert(a.pol[k]), names))
+
+
+def exact(a, b):
+    q, r = divmod(a, b)
+    assert not r
+    return q
+
+
+def combination(p, q, i):
+    """Solve the Sylvester system with constant RHS by fraction-free elimination."""
+    x = ctx.gens()[i]
+    a, b = int(p.degrees()[i]), int(q.degrees()[i])
+    assert min(a, b) > 0
+    n = a+b
+    A = [[zero for _ in range(n+1)] for _ in range(n)]
+    A[0][-1] = one
+    for f, start, count in [(p, 0, b), (q, b, a)]:
+        k = 0
+        while f:
+            f, r = divmod(f, x)
+            for j in range(count):
+                A[j+k][start+j] = r
+            k += 1
+    d = one
+    for i0 in range(n-1):
+        m = next(j for j in range(i0, n) if A[j][i0])
+        A[i0], A[m] = A[m], A[i0]
+        u = A[i0][i0]
+        for j in range(i0+1, n):
+            for k in range(i0+1, n+1):
+                A[j][k] = exact(u*A[j][k] - A[j][i0]*A[i0][k], d)
+        d = u
+    h = A[-1][-2]
+    assert h
+    y = [zero]*n
+    for j in reversed(range(n)):
+        r = sum((A[j][k]*y[k] for k in range(j+1, n)), zero)
+        y[j] = exact(A[j][-1]*h-r, A[j][j])
+    def collect(group):
+        return sum((c*x**m for m, c in enumerate(group)), zero)
+    return collect(y[:b]), collect(y[b:]), h
+
+
+def uni(p):
+    z = [0]*(int(p.degrees()[0])+1)
+    for (i, j, k), c in p.to_dict().items():
+        assert not j and not k
+        z[int(i)] = int(c)
+    return fmpq_poly(z)
+
+
+def gcd_step(p, q):
+    h, u, v = uni(p).xgcd(uni(q))
+    d = math.lcm(*(int(f.denom()) for f in (u, v, h)))
+    def clear(f):
+        return ctx.from_dict({(i, 0, 0): int(c) for i, c in enumerate((f*d).numer()) if c})
+    return clear(u), clear(v), clear(h)
+
+
+def integer(k):
+    return f"Int.ofNat (nat_lit {k})" if k >= 0 else f"Int.negSucc (nat_lit {-1-k})"
+
+
+def table(p):
+    items = []
+    for m, c in p.to_dict().items():
+        assert max(m) < 256 and c
+        items.append((sum(int(n)*256**i for i, n in enumerate(m)), int(c)))
+    return "[" + ",\n   ".join(f"({integer(k)},nat_lit {m})" for m, k in sorted(items)) + "]"
+
+
+def output(src, case, title):
+    pol = inputs(src, case)
+    n = len(pol)
+    steps = {}
+    def derive(a, b, i=0):
+        p, q = pol[a], pol[b]
+        u, v, h = combination(p, q, i) if i else gcd_step(p, q)
+        assert h and u*p+v*q == h
+        d = math.gcd(int(u.content()), int(v.content()))
+        u, v, h = [exact(f, one*d) for f in (u, v, h)]
+        t = int(h.content()) * (1 if h.leading_coefficient() > 0 else -1)
+        k = len(pol)
+        steps[k] = (a, b, u, v, -t)
+        pol.append(exact(h, one*t))
+        print(title, k, len(pol[k]), pol[k].degrees(), flush=True)
+        return k
+    if case == 3:
+        last = derive(derive(0, 1, 2), derive(0, 2, 2))
+    else:
+        h = derive(0, 1, 2)
+        last = None
+        for f, t in [(0, 2), (0, 3), (1, 2), (1, 3)]:
+            v = derive(h, derive(f, t, 2), 1)
+            last = v if last is None else derive(last, v)
+            if pol[last] == one:
+                break
+    assert pol[last] == one
+    ns = "QS.PressurePlace.HalfUnit." + title
+    rows = "Q₃, M₄, M₅" if case == 3 else "M₁, Ric₂, Q₃, M₄"
+    lines = [f"""module
+
+public import QS.Lib.PlaceMixtureHalfUnit
+
+/-! Generated by gen/place_mixture_half.py from X151/fifth_cert.py.
+{title} partner, half-speed pole. Inputs {rows} after the unit pivots.
+Variables in slots 0,1,2 are Z,L,{'2 b₂₀ + n⁴' if case == 3 else 'b₂₀'}. -/
+
+@[expose] public section
+
+namespace {ns}
+
+open Cert
+
+noncomputable section
+"""]
+    proofs = []
+    for i, f in enumerate(pol):
+        lines.append(f"def p{i} : CPoly :=\n  {table(f)}\n")
+        if i >= n:
+            a,b,u,v,t = steps[i]
+            lines.append(f"""def u{i} : CPoly :=\n  {table(u)}\n
+def v{i} : CPoly :=\n  {table(v)}\n
+theorem ok{i} : combination p{a} p{b} u{i} v{i} p{i}
+    ({integer(t)}) = true := by decide +kernel
+""")
+            proofs.append(f"  have h{i} := step ok{i} h{a} h{b}")
+    args = "\n    ".join(f"(h{i} : eval x p{i} = 0)" for i in range(n))
+    lines.append(f"theorem reject {{x : ℕ → ℂ}}\n    {args} : False := by")
+    lines.extend(proofs)
+    lines.append(f"  exact impossible h{last}\n\nend\nend {ns}\n")
+    data = "\n".join(lines)
+    dest = root/f"lean-pressure/QS/Data/PlaceMixtureHalf{title}.lean"
+    dest.write_text(data)
+    print(hashlib.sha256(data.encode()).hexdigest(), dest.name, len(data.encode()), flush=True)
+
+
+if __name__ == "__main__":
+    src = equations()
+    for j, title in [(3, "Fast"), (0, "Left"), (1, "Right")]:
+        output(src, j, title)
