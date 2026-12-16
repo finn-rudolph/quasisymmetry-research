@@ -1,0 +1,7 @@
+module
+import QS.Lib.ClockSylvesterApplication
+open QS.ClockProfile
+#print axioms Kind.fast_projection
+#print axioms Kind.linear_projection
+#check Kind.fast_exclusion
+#check Kind.linear_exclusion
