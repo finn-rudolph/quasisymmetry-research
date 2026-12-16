@@ -25,7 +25,11 @@ steps before making decisions. Carry this restart instruction into every handoff
 
 ## Decisions of the user
 
-- Continue the pressure formalization autonomously. Use Astra xhigh for every
+- Continue launching and monitoring pressure lanes until the formalization
+  is complete. Launch only work needed to finish it. Once the combined
+  audit verifies all 44 proofs and 44 witnesses with no holes, stop launching
+  lanes and submit the full final comparator on the cluster. Report its result.
+- Use Astra xhigh for every
   role. Up to six concurrent agents including referees. Reserve cores 16–19 for
   ORCH and check lane slots on 0–15. Automatically referee research and tooling.
   ORCH writes Lean briefs. Follow the [pressure checks](../../lean-pressure/README.md#proof-checks)
@@ -130,7 +134,6 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 - Redirect the old scratch paths in `84837dc3` and `7be14893` to the
   [pool archive](HOWTO.md#archived-certificates). Filenames and file hashes are unchanged.
-
 - Use X169 and X170 reviews for graph qualifications. Keep the general pair
   questions open. Use M187's corrected interior proof. Review M187's product
   extension and the M188 and M189 referee extensions before relying on them.

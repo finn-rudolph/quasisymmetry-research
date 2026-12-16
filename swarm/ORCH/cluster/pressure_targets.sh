@@ -276,6 +276,10 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Proofs.PlaceMixtureHalfCheck)
     roots=(QS.PressurePlace.Pole.HalfSeries.Partner.{fast_ok,left_ok,right_ok}) ;;
+  X229:ea5c99e)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.PlaceMixtureLineCheck)
+    roots=(QS.PressurePlace.LiftJet.Line.Mix.Slope.{left_ok,right_ok}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
