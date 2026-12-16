@@ -1,4 +1,4 @@
-STATUS 13:26 | now: checking the integration example and axioms | since last: chart, chain, exact orders and entries build | next: record checks and handoff
+STATUS 13:27 | now: DONE | since last: application and Projection build, common example and 25 axiom checks passed | next: support and extraction, see result.md
 Import QS.Lib.IndependentClockExpansionApplication. Use Site.expansion
 on h.place, or p.charts for any fixed f and p. The same Chart gives the
 full Harmonic.System for the actual slots, both orders, prescribed limits,
