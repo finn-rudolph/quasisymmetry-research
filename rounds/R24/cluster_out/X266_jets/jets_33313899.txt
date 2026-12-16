@@ -1,0 +1,262 @@
+cluster_out.py copy of job 33313899 (request X266/jets), 12-16 18:02 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33313899|X266-jets|mit_preemptable|COMPLETED|0:0|01:49:46|03:00:00|2026-12-16T16:07:04|2026-12-16T17:56:50|0|node2106|2|192G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X266/jets/slurm-%j.out
+33313899.batch|batch||COMPLETED|0:0|01:49:46||2026-12-16T16:07:04|2026-12-16T17:56:50||node2106|2||52008700K||
+33313899.extern|extern||COMPLETED|0:0|01:49:46||2026-12-16T16:07:04|2026-12-16T17:56:50||node2106|2||||
+
+== Slurm log slurm-33313899.out (14441 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X266/jets/slurm-33313899.out
+host node2106 job 33313899 restart 0 start 2026-12-16T16:07:09-05:00 checkout 27814b68f: swarm/ORCH/cluster/pressure_merged.sh X266 d30680118734ad7ed9b15bf454e24e55380d91ae targets jets
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X266/jets d30680118734ad7ed9b15bf454e24e55380d91ae, attempt run-33313899-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33302522, 2 threads, address limit (KiB) unlimited
+Building QS.Lib.ClockDivergentCheck
+Build completed successfully (7495 jobs).
+wall 6400.26 s, user 5918.78 s, system 84.46 s, largest process RSS 41011312 KiB
+⚠ [6961/6973] Replayed QS.Lib.MomentFieldCoefSeries
+warning: QS/Lib/MomentFieldCoefSeries.lean:80:0: automatically included section variable(s) unused in theorem `QS.MomentField.CoefSeries.ord_zpow_t`:
+  [Algebra ℝ Ω]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℝ Ω] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Lib/MomentFieldCoefSeries.lean:277:0: automatically included section variable(s) unused in theorem `QS.MomentField.CoefSeries.exists_approx_aux`:
+  hC
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hC in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Lib/MomentFieldCoefSeries.lean:416:0: automatically included section variable(s) unused in theorem `QS.MomentField.CoefSeries.coefQ_zero`:
+  hCE
+  htE
+  hres
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hCE htE hres in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Lib/MomentFieldCoefSeries.lean:424:0: automatically included section variable(s) unused in theorem `QS.MomentField.CoefSeries.coefQ_eq_zero_of_lt`:
+  hCE
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hCE in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Lib/MomentFieldCoefSeries.lean:492:0: automatically included section variable(s) unused in theorem `QS.MomentField.CoefSeries.coefQ_const`:
+  hCE
+  htE
+  hres
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hCE htE hres in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Lib/MomentFieldCoefSeries.lean:499:0: automatically included section variable(s) unused in theorem `QS.MomentField.CoefSeries.coefQ_zpow`:
+  hCE
+  htE
+  hres
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hCE htE hres in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6979/6995] Replayed QS.Lib.MomentFieldCoefData
+warning: QS/Lib/MomentFieldCoefData.lean:175:0: automatically included section variable(s) unused in theorem `QS.MomentField.CoefSeries.isOrder_scale`:
+  [Algebra ℝ Ω]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℝ Ω] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [7001/7055] Replayed QS.Proofs.MomentFieldDependenceChart
+warning: QS/Proofs/MomentFieldDependenceChart.lean:147:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.ge_real`:
+  hL
+  hκ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hL hκ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/MomentFieldDependenceChart.lean:156:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.I_ne`:
+  hκ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hκ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/MomentFieldDependenceChart.lean:169:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.ge_r`:
+  hL
+  hκ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hL hκ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/MomentFieldDependenceChart.lean:171:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.ge_w`:
+  hL
+  hκ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hL hκ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/MomentFieldDependenceChart.lean:173:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.ge_Y`:
+  [Algebra ℝ L]
+  [Field κ]
+  [Algebra ℝ κ]
+  hL
+  hκ
+  hX
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℝ L] [Field κ] [Algebra ℝ κ] hL hκ hX in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/MomentFieldDependenceChart.lean:216:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.coef_w_ne`:
+  hL
+  hκ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hL hκ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/MomentFieldDependenceChart.lean:231:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.G_ne`:
+  hL
+  hκ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hL hκ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/MomentFieldDependenceChart.lean:271:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.coef_negI`:
+  hL
+  hκ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hL hκ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/MomentFieldDependenceChart.lean:301:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.ord_num`:
+  hL
+  hκ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hL hκ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/MomentFieldDependenceChart.lean:304:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.four_ord`:
+  hL
+  hκ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hL hκ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/MomentFieldDependenceChart.lean:391:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.neg_ord_Y`:
+  hL
+  hκ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hL hκ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/MomentFieldDependenceChart.lean:428:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.neg64_ne_ord`:
+  hκ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hκ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/MomentFieldDependenceChart.lean:433:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.coef_neg64`:
+  hL
+  hκ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hL hκ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [7011/7055] Replayed QS.Proofs.MomentFieldDependenceEquations
+warning: QS/Proofs/MomentFieldDependenceEquations.lean:93:44: Variable name `hDI` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hDI
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7035/7055] Replayed QS.Proofs.MomentFieldDependence
+warning: QS/Proofs/MomentFieldDependence.lean:44:5: Variable name `hE` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hE
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7157/7161] Replayed QS.Lib.PressureInputPilot
+warning: QS/Lib/PressureInputPilot.lean:147:20: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Lib/PressureInputPilot.lean:148:21: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7333/7341] Replayed QS.Lib.PressureQuarticKeyLemmas
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:121:36: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:123:69: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:128:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:128:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:130:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:130:21: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:135:22: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:135:24: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7351/7401] Replayed QS.Lib.PressureQuarticKeySound
+warning: QS/Lib/PressureQuarticKeySound.lean:80:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:103:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:115:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:126:86: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:227:42: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:296:46: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7429/7487] Replayed QS.Lib.ClockEndBalanceIntegerDomain
+warning: QS/Lib/ClockEndBalanceIntegerDomain.lean:56:4: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Lib/ClockEndBalanceIntegerDomain.lean:56:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'QS.ClockCurve.Curve.Divergent.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+Target checks X266 d30680118734ad7ed9b15bf454e24e55380d91ae passed.
+rc=0 end 2026-12-16T17:56:50-05:00

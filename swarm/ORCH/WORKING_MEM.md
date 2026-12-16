@@ -93,8 +93,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   The five weight checks at `e8579f3` passed in 33313184. X245 has X257’s
   earlier rows and proofs at `35d6fde`. X266 took only the shared
   quartic portion at `c7ff9ab`. Use the later documented X257 version
-  for WeightFour and Five. Retain X245/five job 33302522 through the
-  X266/jets (33313899) and X257/c42 through the X245 and X257 calculations.
+  for WeightFour and Five. X266/jets 33313899 passed. Keep X257/c42 through the X245 and X257 calculations.
   X245/Q5 at `94d8a1a` awaits 33313838. For bounded integer tests use X266’s `3d433a6` and NOTES.
 - X262 finished at `3af5bb3` after 33300010 passed. The 25 draft rows
   replace 33. At integration add the index entry from [the report](../X262/result.md#grouping-and-reuse).
