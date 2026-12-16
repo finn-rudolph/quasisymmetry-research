@@ -1,4 +1,4 @@
-Last updated 2026-12-16 11:18 by the orchestrator
+Last updated 2026-12-16 11:19 by the orchestrator
 
 # Round 24: lanes
 
@@ -55,8 +55,6 @@ The usage interruption from 15 Dec 15:30 to 16 Dec 10:48 left X224, X238, X218 a
 The workstation was suspended 13:46–14:17 EST on 15 Dec. X214, X241, X244, X250, X239 and X251 retain the lost 31 minutes if needed.
 
 From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The four unstarted proof briefs moved from M258–M261 to X187–X190.
-
-X220 reserved for [Bounded tilt and spin corrections (21)](../../swarm/X220/BRIEF.md), Astra xhigh, after X200.
 
 X221 reserved for [Linear tilt at poles (21)](../../swarm/X221/BRIEF.md), Astra xhigh, after X200.
 
@@ -229,3 +227,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X238 | the remaining ideal memberships in 27 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-15 15:15, 5 h | PAUSED. 260 min left. [Link](JOBS.md) at eb1cfa2 only after jets 33273062 passes. Resume from 4f8a633. |
 | X218 | the unrestricted pressure residual in 21 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 15:23, 5 h | ENDED. Integration pending. [Unrestricted N projection and shared residual proved](../../swarm/X218/result.md). Astra 20,543,947 tokens. |
 | X242 | mixed pole comparisons on the clock curve | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 11:13, 5 h | RUNNING. [Brief](../../swarm/X242/BRIEF.md). Prove the two mixed and first-order pole comparisons in each chart of 25. |
+| X220 | bounded tilt and spin corrections for 21 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-16 11:19, 5 h | RUNNING. [Brief](../../swarm/X220/BRIEF.md). Prove the two local coefficient claims for fast motion and spin poles. |
