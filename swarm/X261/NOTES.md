@@ -1,7 +1,9 @@
-STATUS 15:05 | now: MEMORY local InvMid stopped at 5 GB, pending direct cluster 33301253 | since last: 93 Data and 23 proof outputs replayed in isolation, import graph and forbidden scan passed | next: finish migration comparison and queue full cached targets
+STATUS 15:16 | now: PAUSED for X261/direct job 33301253 and X261/targets | since last: all 304 archived outputs, 116 isolated outputs, static checks and interface tests passed | next: ORCH returns cluster logs before historical cleanup
 
 Branch X261. The direct calculation at 2e3e3c4 is unchanged in the new target pin. Local InvLow and InvDegreeThree and a LayersQ mixed-file pilot passed. Duplicate InvMid exited 137 after 1418 s with a cgroup OOM kill. No local duplicate remains. The four degree-four comparisons use one remainder and cofactor per solve. No workstation tuning.
 
 The prior tree is at 995d776 and copied in scratch/verified. There are 290 superseded files still on disk, none in the target closures. Keep them until replacements pass. Use only the cluster targets in cluster/targets.sh. The 93 draft register rows go to ORCH. Once targeted checks pass, run swarm/sw run X261 swarm/X261/verify.py --obsolete and git rm --pathspec-from-file=swarm/X261/scratch/obsolete before final review. The script verifies historical bytes and scopes deletions to exactly 290 modules. Check git diff, replay the generator, rerun verify.py, update result.md and sync.
 
 Standalone reproduction is in lean-pressure/gen/transverse/README.md. The one-time migration test swarm/sw run X261 swarm/X261/compare.py archives the writers and inputs from 995d776. X256 PathBase boundary is unchanged. For the sandboxed Git index use named git commits, then sync with a temporary copy of the clean index as in X204.
+
+See result.md and checks.txt. ORCH verified and registered the X261 draft rows at 52ede33 and prepared the cluster archive and driver for 47b25b0. All Lean sources and production generator code are unchanged since that pin. No local runs remain. Use the private cached cluster artifacts on restart.

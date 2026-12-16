@@ -59,7 +59,10 @@ def digest():
 
 def archive(tmp):
     tar=tmp/'baseline.tar'
-    subprocess.run(['git','archive','--format=tar','-o',tar,BASE,'lean-pressure/QS/Proofs','qslib',
+    proofs='lean-pressure/QS/Proofs'
+    files=subprocess.check_output(['git','ls-tree','-r','--name-only',BASE,proofs],text=True)
+    subprocess.run(['git','archive','--format=tar','-o',tar,BASE,'qslib',
+                    *[p for p in files.splitlines() if p.startswith(proofs+'/Transverse')],
                     *['swarm/X'+n for n in ('87','151','153','157','204','226','227')]],check=True)
     with tarfile.open(tar) as f:
         f.extractall(tmp,filter='data')
@@ -137,13 +140,38 @@ def compare(tmp):
         marker='def layer'+n+' ('
         assert body(a.split(marker)[0].split('private theorem reduceSM0')[0].rsplit(
             'set_option maxHeartbeats 2000000 in -- one group',1)[0])==body(b.split(marker)[0]),n
-    # Check every public end signature, including guards on the projections
-    # and losses. Group-specific private helpers were replaced.
-    def signatures(d):
-        return {(n.replace('EndParts','EndLayers'),name):compact(sig)
-                for n,s in d.items() if n.startswith('End')
-                for name,sig in re.findall(r'^theorem (\S+)(.*?)(?: := by| :=\n)',s,re.M|re.S)}
-    a,b=signatures({n:base[n] for n in written}),signatures(raw)
+    # Allow regrouping, retaining all guards on the projections and losses.
+    # Use the fragment name too where several namespaces share the same name.
+    def signatures(d,prefix):
+        return {(n.replace('EndParts','EndLayers') if prefix!='Inv' else '',name):compact(sig)
+                for n,s in d.items() if n.startswith(prefix)
+                for name,sig in re.findall(r'^theorem (\S+)(.*?)(?: := by| := fun| :=\n)',s,re.M|re.S)}
+    original={n:base[n] for n in written}
+    for prefix in ('Inv','Alg'):
+        a,b=signatures(original,prefix),signatures(raw,prefix)
+        common=a.keys() & b.keys()
+        diff={key for key in common if a[key]!=b[key]}
+        if prefix=='Inv':
+            assert diff=={('',n) for n in ('AtPole.hom_M','AtPole.p5','AtPole.t5')},diff
+            for key in diff:
+                # The expressions inlined here were compared in the pole digest.
+                if key[1]=='AtPole.hom_M':
+                    assert b[key].startswith('(h:AtPolezEAB):') and b[key].endswith('=E^6*z.M')
+                else:
+                    assert a[key].split('=')[0]==b[key].split('=')[0]
+        else:
+            assert diff=={('AlgTableRows','row'+n) for n in ('Ric','Q','C','M','N')}|{('AlgRows','headM')},diff
+            key=('AlgRows','headM')
+            assert re.sub('[()]','',a[key])==re.sub('[()]','',b[key])
+            # Inline the new moment definitions to compare the original conclusions.
+            for name in ('Ric','Q','C','M','N'):
+                key=('AlgTableRows','row'+name)
+                text=b[key]
+                for m,f in pairs:
+                    text=text.replace('moment'+m+'wc',compact(f))
+                assert text==a[key],key
+        print(prefix,'matched public signatures including regrouped rows',len(common))
+    a,b=signatures(original,'End'),signatures(raw,'End')
     common=a.keys() & b.keys()
     diff=[k for k in common if a[k]!=b[k]]
     assert not diff,diff

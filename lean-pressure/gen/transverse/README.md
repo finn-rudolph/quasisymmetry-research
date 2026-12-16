@@ -36,8 +36,9 @@ equalities and bounds against the jet definitions.
   order three and $C,M$ once. Each row, derivative, and cofactor is checked
   against its predecessors. The argument using those checks is
   [Flow.correct](../../QS/Proofs/TransverseInvCorrect.lean).
-* [fixed.py](fixed.py), [face.py](face.py) and [polar.py](polar.py) calculate
-  the constant-curvature pole equations with $E=1/T$, $A=EX$, $B=E^2 DT$.
+* [fixed.py](fixed.py) and [face.py](face.py) calculate the constant-curvature
+  pole equations with $E=1/T$, $A=EX$, $B=E^2 DT$. [polar.py](polar.py)
+  separates the highest derivatives for the seven-generator orbit field.
   [signjets.py](signjets.py) uses the sign relation $L^2+1=0$ and retains
   the $E^2 V$ factor. [weighted.py](weighted.py) homogenizes the ordinary
   equations for spin weights one and two. The fifth derivatives are formed

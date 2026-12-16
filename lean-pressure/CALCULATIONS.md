@@ -109,8 +109,12 @@ combine the [higher equations](gen/transverse/curve/fast_higher.py) and
 [elimination](QS/Data/TransverseAlgEliminate.lean) to exclude a graded
 branch with the required angular coordinate.
 
-**Polar equations and local tests.** [`Path.polar_rows`](QS/Proofs/TransverseInvPath.lean)
-uses [the highest derivatives](QS/Data/TransverseInvPolar.lean).
+**Polar equations and local tests.** [The orbit field](QS/Proofs/TransverseInvOrbit.lean)
+uses [the highest derivatives of $Q,C$](QS/Data/TransverseInvPolar.lean).
+[`Path.polar_rows`](QS/Proofs/TransverseInvPath.lean) gets the
+[chart polynomials](QS/Data/TransverseAlgQuartic.lean) from
+[`angularLow`](QS/Proofs/TransversePolarC.lean) and
+[`quarticLow`](QS/Proofs/TransversePolarM.lean).
 The [six local tests](QS/Proofs/TransverseInvTests.lean) start with
 the [unit case](QS/Data/TransverseInvResonance.lean).
 For the other five, [the ordinary](QS/Proofs/TransverseEndLayers.lean)

@@ -90,6 +90,11 @@ def graph():
     report=draft(data)
     if '--write' in sys.argv:REGISTER.write_text(report)
     assert REGISTER.read_text()==report
+    registry=(ROOT/'STATEMENTS.md').read_text()
+    registered=[line for line in registry.splitlines() if '| draft X261 |' in line]
+    if registered:
+        assert registered==[line for line in report.splitlines() if '| draft X261 |' in line]
+        print('Register matches all',len(registered),'drafts')
     touched={Path(p) for p in subprocess.check_output(['git','diff','--name-only',BASE,'--',
             'lean-pressure/QS/Proofs/Transverse*.lean'],text=True).splitlines() if Path(p).exists()}
     affected=touched|set(produced.values())
