@@ -771,7 +771,7 @@ Read in separate calls so no file is truncated.
 
 - X227 paused again 10:57 with 71 min left. Corrected speed substitution 15b9395 at 8df7f0a. Await 33272449. Preserve result.md as result_2.md before next resume.
 
-- X225 started 2026-12-16 10:52 EST, resumed on 6-7 for 132 min, Astra xhigh, 5 GB. Verify that the successful output of 33144386 covers your final revision. Finish the report and handoff, including reproducibility hazards for X254. Leave the direct replacement and relocation to X254. Do not regenerate any X209 endpoints in place.
+- X225 proof review of fab1a3b since 11:04. [Three half-speed checks passed](../../swarm/X225/result.md). Astra 109,256,156 tokens.
 
 - 16 Dec. X241/even 33144357, X214/pulse 33144452 and X225 33144386 passed. X227 33144391 type mismatch. X219 33138849 quartic OOM. See JOBS. Retain the final caches of these jobs. Removed only six superseded copies of .lake/build. X241/local 33272051, X219 unchanged retry 33272082 at 384 GiB. X224 corrected residual 33272138. X240 ten results and CPU records delivered, longer U 33272142 and V 33272146 submitted. Investigate private Bound bb4, cubic harness and quartic recursion. No mathematical conclusion from incomplete jobs. Four more superseded .lake/build copies removed, keeping all measurements. X214/applied 33272434, X227 33272449, X224/scalar 33272477. All six writers resumed 10:49–10:52.
 

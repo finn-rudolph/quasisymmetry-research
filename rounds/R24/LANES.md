@@ -1,4 +1,4 @@
-Last updated 2026-12-16 10:58 by the orchestrator
+Last updated 2026-12-16 11:04 by the orchestrator
 
 # Round 24: lanes
 
@@ -200,7 +200,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X211 | excluding curvature algebraic over the clock | worktree, Astra xhigh, 8-11, 4 GB | 2026-12-15 03:42, 5 h | ENDED. [Reduction accepted](../../swarm/X211/REVIEW.md). 24 lemmas open in 25. Astra 192,155,729 tokens. Referee 6,982,110 tokens. |
 | X207 | the high mode bound for propagation across zero pairing | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-15 03:54, 5 h | ENDED. [High modes and proofs of 34–35](../../swarm/X207/result.md). Astra 65,494,170 tokens. |
 | X230 | audit costs of the pressure proof certificates | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 04:26, 5 h | ENDED. [Cache equivalence accepted](../../swarm/X230/REVIEW.md). Cycle limitation in stock summaries. Astra 12,174,253 tokens. Referee 11,366,634 tokens. |
-| X225 | the last three half-speed certificate proofs in 23 | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-15 05:43, 5 h | RUNNING. Resumed 2026-12-16 10:52, 132 min left. Verify that the successful output of 33144386 covers your final revision. |
+| X225 | the last three half-speed certificate proofs in 23 | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-15 05:43, 5 h | REVIEWING. [Three half-speed checks passed](../../swarm/X225/result.md). Astra 109,256,156 tokens. Astra xhigh since 11:04. |
 | X212 | the first cubic pair | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-15 06:05, 5 h | ENDED. [26 follows from 20 and 25](../../swarm/X212/result.md). Astra 13,999,145 tokens. |
 | X223 | the boundary curve for transcendental norm | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-15 06:12, 5 h | ENDED. [Boundary reduction accepted](../../swarm/X223/REVIEW.md). 17 open lemmas. Astra 184,582,854 tokens. Referee 4,541,712 tokens. |
 | X235 | full axiom dependencies of all pressure proofs | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-15 06:44, 5 h | ENDED. [All 88 classifications accepted](../../swarm/X235/REVIEW.md). Astra 11,036,948 tokens. Referee 5,570,352 tokens. |
