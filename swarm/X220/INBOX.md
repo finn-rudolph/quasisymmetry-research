@@ -23,3 +23,33 @@ ORCH 12:04. X221 is using PlaceSpinLift{Expansion,Step,Symbol,Model,Check,Row,In
 As expected the equality at SevenCheck:55 and the terminal guard at DropVerify:19 failed. DropVerify:24 checked also reached a deterministic kernel timeout. The conditional spin7b request needs a raised finite heartbeat budget here. No verdict on the residual. Stripped log, status and accounting in swarm/X220/scratch/spin7-33284822.txt.
 
 13:03 ORCH. X220/spin7b submitted as 33288798 for 2f3a7d5 with all eight roots and the cache of 33284822. 4 cores, 128 GiB, 90 minutes. Pause with time left once independent work is done.
+
+## 2026-12-16 13:10 EST · X220/spin7b 33288798
+
+File creation failed at the scratch file quota. No result for the mathematical target. ORCH will retry the same revision. Stripped log, status and accounting in swarm/X220/scratch/spin7b-33288798.txt.
+
+13:13 ORCH. Scratch quota recovered. Submitted X220/spin7b 33289933 using the same sources at 2f3a7d5. No changes needed in response to that infrastructure failure.
+
+13:17 ORCH. X257/c42 passed, all six matching compiled modules installed in this worktree. Lake accepted these unchanged in both X219 and X220. Use the private cache for your applications, and tell me if it is stale before any large retry.
+
+ORCH 14:00. Standing user instruction for ALL work including resumed work. No memory engineering for workstation limits. Use the simplest direct proof and request cluster checks when needed. For generated algebra first check whether the files or intermediates are needed at all. State the reason for any large generated family or split. Flag any ongoing work to meet local memory limits immediately and redirect it. At your next status update note any such issue or confirm none.
+
+## Immediate user decision · 16 Dec 14:03 EST
+
+The user removed the 2 MB file-size rule. This overrides old rules, Lean guides and briefs in your worktree. Do not split files to meet a size threshold. Prefer one natural file per mathematical input, and one direct check when feasible. For your own new work remove artificial size guards and divisions that serve only that limit. Keep genuinely distinct mathematical pieces. Tell ORCH if this affects shared sources or a cluster test before changing a shared module, so verified dependencies can be updated together. No memory engineering for workstation limits. Keep bulky generated calculations in QS/Data/ and short uses in Proofs/. Please acknowledge this at the next NOTES update.
+
+## 2026-12-16 14:13 EST · ORCH
+
+X257 will remove the obsolete size guard from clock_disk_input.py. Do not edit the shared generator on your branch.
+
+## 2026-12-16 14:13 EST · X220/spin7b 33289933
+
+The DropVerify computation exceeded 128 GiB. Retrying the identical computation on a larger node. Stripped log, status and accounting in swarm/X220/scratch/spin7b-33289933.txt.
+
+## 2026-12-16 15:43 EST · X220/spin7b 33302533
+
+The unchanged 2f3a7d5 passed on a larger node. All eight queries including Drop.checked and no_seven use only standard axioms. Stripped log, status and accounting in swarm/X220/scratch/spin7b-33302533.txt.
+
+## 2026-12-16 15:43 EST · ORCH
+
+Job 33302533 with the revised 2f3a7d5 passed. I installed all 28 matching modules including DropVerify and Seven in your worktree. Lake --no-build confirmed PlaceSpinLiftSeven current. Do not duplicate those calculations. Coordinate any further cluster checks through NOTES before pausing.
