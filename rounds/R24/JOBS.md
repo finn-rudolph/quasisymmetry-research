@@ -665,3 +665,4 @@ report).
 | 12-16 16:08 | X220/joint | REQ | - | After X228/tilt2 succeeds, refresh spin and both applications at 9db3ddc using that upstream cache. Four cores 320 GiB 4h. ParticularPlaceZero is upstream of the spin calculations. |
 | 12-16 16:08 | X220/joint | SUB | 33315336 | 9db3ddc, targeted cached pressure build after 33312989, 4 cores and 320 GiB, 04:00:00 on mit_preemptable. |
 | 12-16 16:10 | X229/joint | REQ | - | After X220/joint passes, check the four remaining applications on 5c68d40 and the full frozen proof of 21. Reuse the complete upstream cache. Four cores 1024 GiB 8h for parallel direct checks including the interrupted J pullback. |
+| 12-16 16:10 | X229/joint | SUB | 33315515 | 5c68d40, targeted cached pressure build after 33315336, 4 cores and 1024 GiB, 08:00:00 on mit_preemptable. |
