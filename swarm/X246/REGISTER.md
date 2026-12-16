@@ -1,0 +1,1 @@
+| `QS/Data/ClockRationalProjectionWindows.lean` | `QS.ClockCurve.Rational.Projection.Tables` Q2–4, C2–3, M2–4 | `swarm/sw run X246 lean-pressure/gen/clock_rational_projection.py` | none (common profile hints checked from packed inputs by ClockRationalProjectionWindowChecks) | draft X246 | fc201b762c22a6b8995b604a489c8c1e582b24037a92e56d8f89f6f83013ce96 |
