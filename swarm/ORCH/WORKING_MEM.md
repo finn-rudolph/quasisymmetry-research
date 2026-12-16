@@ -87,20 +87,24 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   For 25 use X211’s division of work and X241’s `certificates.md` with its
   referee’s qualification for A and shortcut for C. X257 owns the shared rows.
   For 28 use X214’s `slow.md` and first review.
-- X238/link uses X238/jets attempt 1. The older X238 worktree lacks
-  X251's proved `cut_span`. Keep link until 33299413 at `0604631` passes
-  with both checks together. Use the resulting section cache for integration.
-- X219 has X218 and X257 at `7c82298`.
-  X257 merged eight inputs into two at `c684289`, pending 33300500.
-  X245 has these files and the draft rows from `f5d2d3a` at `35d6fde`.
-  Retain X257/c42 through the X245 checks and the consolidated X257 job. X246/windows
-  at `48790e5` is the cache for the new Data module path.
-  Keep X219stage and X219signed. Lake confirmed the signed check at `6a56203`.
-- X238, X258, X259, X219, X221 and X228 are combined at `e041098`
-  in X228. Install the X238/joint modules there after 33299413 completes.
-  Run the cached combined check before merging. Integrate X220 and X229
-  later, checking shared files. X229 tests J and P predate adjacent
-  heartbeat comments. Rebuild the commented version for the joint audit.
+- X260 and X246 are combined in X246 at `72bd4c6` for the cached audit.
+  X246/roots includes the rational check caches from X246/windows.
+- X238, X258, X259, X219, X221 and X228 are combined in X228. X238/joint
+  passed with the section and cut together. The local audit at `e041098`
+  reached its memory allocation in PlaceTiltLiftBothLast. Six heartbeat
+  comment fixes are in `ecb1c70` with no proof changes. Await X228/tilt2
+  (33312989). Bring back rebuilt dependencies for PlaceZeroSigned,
+  ParticularPlaceZero and PlaceTiltLift, then combine with the latest
+  audited work. X228 has X238’s joint cache. X219 has X218 and X257 at
+  `7c82298`. Check shared files with X220 and X229. Two X229 checks
+  predate heartbeat comments, so recheck the final version.
+- X257 consolidated the fifth degree rows at `c684289`. Await 33300500
+  and updated weight checks at `e8579f3` (33313184). X245 has X257’s
+  earlier rows and proofs at `35d6fde`. X266 took only the shared
+  quartic portion at `c7ff9ab`. Use the later documented X257 version
+  for WeightFour and Five. Retain X245/five job 33302522 through the
+  weight checks and X257/c42 through the X245 and X257 calculations.
+  For bounded integer tests use X266’s `3d433a6` and NOTES.
 - X262 finished at `3af5bb3` after 33300010 passed. The 25 draft rows
   replace 33. At integration add the index entry from [the report](../X262/result.md#grouping-and-reuse).
   Recheck with the downstream calculations on the cluster. X261/targets at `47b25b0` is staged with 93 verified
@@ -110,8 +114,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   endpoints in place until the generator preserves both proofs.
   X254’s half-speed direct trial exceeded 320 GiB. Keep the checked fallback.
   Defer X250's projection shortcut unless blocked. See the [pressure inventory](../../rounds/R24/LANES.md#lean-proof-organization)
-  for X254, X257, X262 and the subsequent work on 13 and 14. Check affine
-  and rational generators on X228 and X246. Defer X236 until full profiling.
+  for X254, X257, X262 and the subsequent work on 13 and 14. Defer X236 until full profiling.
 
 ### Recovery
 

@@ -650,3 +650,4 @@ report).
 | 12-16 15:51 | X228/tilt2 | REQ | - | Build the combined signed and tilt branches at ecb1c70 after documentation fixes. Verify the four applications and four terminal checks, 8 cores 320 GiB 4h. |
 | 12-16 15:51 | X228/tilt2 | SUB | 33312989 | ecb1c70, targeted cached pressure build, 8 cores and 320 GiB, 04:00:00 on mit_preemptable. |
 | 12-16 15:52 | X257/guards | REQ | - | Refresh five weight and parity tests at e8579f3 after adding heartbeat documentation to both modules. Cached row inputs identical to X245/five at 94d8a1a, job 33302522. Two cores 64 GiB 1h. |
+| 12-16 15:53 | X257/guards | SUB | 33313184 | e8579f3, targeted cached pressure build, 2 cores and 64 GiB, 01:00:00 on mit_preemptable. |
