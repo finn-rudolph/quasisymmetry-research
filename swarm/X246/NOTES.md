@@ -1,4 +1,4 @@
-STATUS 13:26 | now: MEMORY CLUSTER REQUEST X246/windows at 48790e5, see below | since last: committed direct checks | next: independent scalar eliminations
+STATUS 13:34 | now: real chart | since last: complex projection proved from the pending windowQ and windowC, new REGISTER row | next: solve real from eight windows
 
 Assigned complex_elimination and real_elimination in lean-pressure/QS/Proofs/ClockCurveExclusionElimination.lean. See BRIEF. Worktree X246. The branch is X246 per worktree setup. No frozen changes.
 
@@ -15,3 +15,5 @@ Please run at 48790e56afa00fb81272091209bc59f5d2949057 with cached pressure depe
 Check `#print axioms QS.ClockCurve.Rational.Projection.windowQ`, likewise windowC and windowM. No other modules needed. Preserve cache if successful for both projection roots. This includes the same direct calculation as c728256 (memory cap exceeded on bounds check), with actual final comparisons to polynomial hints. I am continuing the applications locally in separate modules. No mathematical issue identified.
 
 Register row for ORCH in REGISTER.md.
+
+13:34. New Complex data register row ready. Local Nonreal target built. Theorems Projection.nonreal (conditional FirstChecks), Projection.Nonreal.excludes, Projection.End.project all show only the standard axioms. Both sides of the factorization above admit degree-ten certificates in R,H,gt, using C5 difference, corrected Q1 difference, Q2 mean and corrected C4 difference. Multipliers inferred by modular pivot choice, solved exactly over Q and verified in Lean. No division by R, no c12 or I4 pivot. Window cluster job submitted per INBOX. Will attach window checks to both roots after testing both conditional applications.
