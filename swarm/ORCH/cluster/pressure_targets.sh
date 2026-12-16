@@ -96,6 +96,10 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ClockCurveBranchTest QS.Lib.ClockCurveBranchLate QS.Lib.ClockCurveBranchShort)
     roots=(QS.ClockCurve.Curve.Branch.Check.{vq,vc,vm,vn,P,halfM,halfN,rQ,rC,midQ,midC,halfQ,halfC}) ;;
+  X227:9122517)
+    build_targets QS.Proofs.TransverseEndFastGlobal QS.Proofs.TransverseEndForceLast
+    targets=(QS.Proofs.TransverseInvTests)
+    roots=(QS.RankTransverse.V.Path.{zero_bounds,bounded_decay,fast_test,linear_test,lift_test}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
