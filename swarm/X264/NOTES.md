@@ -1,7 +1,10 @@
-STATUS 16:05 | now: PAUSED at ORCH request | since last: ORCH monitoring job 33308412, local work complete | next: upon return of artifacts run result.md checks
+STATUS 17:05 | now: verifying axioms and projections | since last: job 33308412 passed, cached witness and nine test targets built | next: record checks and final report
+
+17:04 resumed on 1dc7c1a. ORCH returned the two checks with propext only.
+The installed cache was accepted without rebuilding the six-row calculation.
 
 16:04 ORCH took over monitoring. All local runs ended. See
-[the handoff](result.md#on-resumption) for restart and final checks.
+[the handoff](result_1.md#on-resumption) for restart and final checks.
 The sync wrapper runs with a temporary copy of the clean Git index in
 `lean-pressure/scratch/sync.index` after named Git commits, since the
 worktree index is read-only to the wrapper in this sandbox.
