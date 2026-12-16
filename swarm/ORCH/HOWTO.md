@@ -343,7 +343,9 @@ toolchain. The wrapper uses the latter when the sandbox hides `~/.elan`.
 New worktrees share empty lock files in `swarm/.state/` by hard link.
 `swarm/sw lean-pressure` admits three commands at a time on the workstation.
 One waiter scans for a free slot while the others wait on the queue lock.
-Full audits also take `pressure-check.lock` so that only one loads the
+Full audits queue on `pressure-slot-audit.lock` before requesting a slot.
+This keeps waiting audits from occupying all the slots. They still take
+`pressure-check.lock` inside the slot so that only one loads the
 whole project. The command timeout starts after both waits. The six writers
 can still work concurrently. Cluster jobs use their own private builds.
 When the local `swarm/.state/claude-python` environment is present the
@@ -366,19 +368,38 @@ only faithful statements and rerun the package check before merging. The
 launch scripts never freeze or merge. The integration test
 `swarm/ORCH/test_pressure_lane.sh` uses fake CLIs in a disposable checkout.
 
-After the package check passes, test selected complete proofs in an idle,
-clean worktree. For instance, from the main checkout run
-`swarm/ORCH/pressure_replay.sh M195 ClosedFrenetCircle ClosedFrenetCircle_witness`.
-This builds the challenge from the frozen statement modules. It checks
-their definition hashes, imports the corresponding proofs in a separate
-module and requires all six replays with only the three standard axioms.
-The disposable modules, hashes, revision and log go to the named directory
-under `swarm/.state/`. Inspect the log on any failure. An interruption
-may leave the two modules under `QS/Tests/` in the worktree. Preserve them
-with that run's log. Only the named proofs are tested. The final comparator
-for the entire theorem is a separate step.
+For pressure proofs the user's [check workflow](../../lean-pressure/README.md#proof-checks)
+supersedes the generic end checks. Use it in every brief and resume message,
+including older worktrees. Keep [large calculations](../../lean-pressure/README.md#large-calculations)
+behind named lemmas. Trust standard cached builds unless there is evidence
+of a problem. For each batch, combine compatible changes in a private worktree.
+Run `swarm/sw lean-pressure ORCH check.sh` once on the combined revision
+before merging. Record the revision, changes in open dependencies and result.
+Keep comparator runs for the final revision on the cluster. The older
+`pressure_replay.sh` tests named proofs only.
 
-For a completed Opus proof lane requiring a referee under rules/ORCH.md,
+For the pressure builds deferred during maintenance, archive the
+full revision specified below with `git archive <rev> lean-pressure` plus
+any named inputs. Stage it as `../in/ORCH-<ID>-<rev>.tar` and create
+the job output directory. Submit the shell job from the cluster checkout
+with `swarm/ORCH/cluster/pressure_merged.sh <ID> <rev> targets`.
+Each job gets a private copy of the last verified pressure build.
+[The target commands](cluster/pressure_targets.sh) report per-build
+times, peak RSS and the affected axioms. Inspect each job's log and
+record the outcome in JOBS. Save the matching compiled modules, including
+their Lake traces, for the next combined check. Reuse only with matching
+sources and pinned dependencies. Let Lake check freshness.
+
+| Lane | Revision prefix | Additional files to archive | Output under `../out/` |
+|---|---|---|---|
+| X219 | 7013569 | `swarm/X219/cluster` | ORCH/targetsX219 |
+| X225 | 5483043 | `swarm/X225/generated.txt` | ORCH/targetsX225 |
+| X227 | be732a7 | none | ORCH/targetsX227 |
+| X241 | 98c73e7 | none | X241/third |
+| X241 | e373088 | none | X241/waves |
+| X241 | 951d220 | none | X241/even |
+
+For a completed proof lane requiring a referee,
 keep the lane's slot, mark it REVIEWING and run from the main checkout
 `setsid nohup swarm/ORCH/pressure_proof_review.sh M196 </dev/null >swarm/.state/M196.review.launcher.log 2>&1 &`
 with the appropriate ID. The fresh Astra xhigh referee works on the

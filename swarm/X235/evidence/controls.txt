@@ -1,0 +1,57 @@
+SCC and ordering passed on all digraphs through 4 vertices
+as expected: unresolved dependency exit 1
+fixture/Other.lean:2:15: warning: declaration uses `sorry`
+fixture/QS/Lib/Origin.lean:3:16: warning: declaration uses `sorry`
+order ['QS.Lib.Origin', 'QS.Proofs.Use']
+408179328 ms import 3 explicit modules, 8 roots
+408181448 ms imported 2422 modules
+408181698 ms inventory, 123 duplicate names
+408182031 ms finished 336 names
+Fixture.Loop AX ['sorryAx'] PROOF - fresh ['sorryAx'] ['_private.QS.Lib.Origin.0.Fixture.hidden'] 330
+Fixture.Loop.bare AX [] PROOF - fresh ['sorryAx'] ['_private.QS.Lib.Origin.0.Fixture.hidden'] 330
+Fixture.Loop.tagged AX ['sorryAx'] PROOF - fresh ['sorryAx'] ['_private.QS.Lib.Origin.0.Fixture.hidden'] 330
+QS.A.proof AX ['sorryAx'] PROOF ['_private.QS.Lib.Origin.0.Fixture.hidden'] fresh ['sorryAx'] ['_private.QS.Lib.Origin.0.Fixture.hidden'] 331
+QS.B.proof AX ['sorryAx'] PROOF ['_private.QS.Lib.Origin.0.Fixture.hidden'] fresh ['sorryAx'] ['_private.QS.Lib.Origin.0.Fixture.hidden'] 331
+QS.C.proof AX ['sorryAx'] PROOF ['_private.QS.Lib.Origin.0.Fixture.hidden'] fresh ['sorryAx'] ['_private.QS.Lib.Origin.0.Fixture.hidden'] 328
+QS.D.proof AX ['sorryAx'] PROOF [] fresh ['sorryAx'] ['QS.outside'] 327
+QS.E.proof AX [] PROOF [] fresh [] [] 3
+Fixture.Loop.bare -> Fixture.Loop -> Fixture.Loop.tagged -> Fixture.exposed -> _private.QS.Lib.Origin.0.Fixture.hidden -> sorryAx
+QS.D.proof -> QS.outside -> sorryAx
+order ['QS.Proofs.Use', 'QS.Lib.Origin']
+408183383 ms import 3 explicit modules, 8 roots
+408184345 ms imported 2422 modules
+408184510 ms inventory, 123 duplicate names
+408184599 ms finished 336 names
+Fixture.Loop AX ['sorryAx'] PROOF - fresh ['sorryAx'] ['_private.QS.Lib.Origin.0.Fixture.hidden'] 330
+Fixture.Loop.bare AX [] PROOF - fresh ['sorryAx'] ['_private.QS.Lib.Origin.0.Fixture.hidden'] 330
+Fixture.Loop.tagged AX ['sorryAx'] PROOF - fresh ['sorryAx'] ['_private.QS.Lib.Origin.0.Fixture.hidden'] 330
+QS.A.proof AX ['sorryAx'] PROOF ['_private.QS.Lib.Origin.0.Fixture.hidden'] fresh ['sorryAx'] ['_private.QS.Lib.Origin.0.Fixture.hidden'] 331
+QS.B.proof AX ['sorryAx'] PROOF ['_private.QS.Lib.Origin.0.Fixture.hidden'] fresh ['sorryAx'] ['_private.QS.Lib.Origin.0.Fixture.hidden'] 331
+QS.C.proof AX ['sorryAx'] PROOF ['_private.QS.Lib.Origin.0.Fixture.hidden'] fresh ['sorryAx'] ['_private.QS.Lib.Origin.0.Fixture.hidden'] 328
+QS.D.proof AX ['sorryAx'] PROOF [] fresh ['sorryAx'] ['QS.outside'] 327
+QS.E.proof AX [] PROOF [] fresh [] [] 3
+Fixture.Loop.bare -> Fixture.Loop -> Fixture.Loop.tagged -> Fixture.exposed -> _private.QS.Lib.Origin.0.Fixture.hidden -> sorryAx
+QS.D.proof -> QS.outside -> sorryAx
+order ['QS.Lib.Good', 'QS.Lib.Bad', 'QS.Lib.More']
+408186559 ms import 4 explicit modules, 5 roots
+408187474 ms imported 2423 modules
+408187642 ms inventory, 124 duplicate names
+408187734 ms finished 339 names
+Fixture.dual AX [] PROOF - fresh ['sorryAx'] ['_private.QS.Lib.Origin.0.Fixture.hidden'] 328
+Fixture.viaOpaque AX ['sorryAx'] PROOF - fresh ['sorryAx'] ['_private.QS.Lib.Origin.0.Fixture.hidden'] 329
+Fixture.First AX [] PROOF - fresh [] [] 2
+Fixture.Second AX [] PROOF - fresh ['sorryAx'] ['_private.QS.Lib.Origin.0.Fixture.hidden'] 329
+Fixture.even AX [] PROOF - fresh [] [] 25
+selected QS.Lib.Bad all occurrences ['sorryAx'] expanded First ['sorryAx'] even.all ['Fixture.even', 'Fixture.odd']
+order ['QS.Lib.Bad', 'QS.Lib.Good', 'QS.Lib.More']
+408189188 ms import 4 explicit modules, 5 roots
+408191329 ms imported 2423 modules
+408191520 ms inventory, 124 duplicate names
+408191636 ms finished 339 names
+Fixture.dual AX ['sorryAx'] PROOF - fresh [] [] 3
+Fixture.viaOpaque AX ['sorryAx'] PROOF - fresh ['sorryAx'] ['_private.QS.Lib.Origin.0.Fixture.hidden'] 329
+Fixture.First AX [] PROOF - fresh [] [] 2
+Fixture.Second AX [] PROOF - fresh ['sorryAx'] ['_private.QS.Lib.Origin.0.Fixture.hidden'] 329
+Fixture.even AX [] PROOF - fresh [] [] 25
+selected QS.Lib.Good all occurrences ['sorryAx'] expanded First ['sorryAx'] even.all ['Fixture.even', 'Fixture.odd']
+controls passed

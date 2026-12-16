@@ -84,6 +84,8 @@ cat >"$temp/bin/codex" <<'EOF'
 set -eu
 [[ $* == *"--model gpt-6.3-astra"* && $* == *'model_reasoning_effort="xhigh"'* ]]
 [[ $* == *'proof referee of X3'* ]]
+[[ $* == *'swarm/sw lean-pressure X3 lake build'* ]]
+[[ $* != *'check.sh'* && $* != *'--comparator'* ]]
 echo reviewed >swarm/X3/REVIEW.md
 echo '{"type":"turn.completed"}'
 EOF
@@ -126,6 +128,9 @@ swarm/ORCH/check_lane_slot.sh M6 10-11
 if swarm/ORCH/check_lane_slot.sh M7 12-13; then echo 'missed seventh agent'; exit 1; fi
 if swarm/ORCH/check_lane_slot.sh M6 8-11; then echo 'missed partial overlap'; exit 1; fi
 if swarm/ORCH/check_lane_slot.sh M6 16-19; then echo 'missed ORCH cores'; exit 1; fi
+# A writer waiting on the cluster has exited and releases its slot.
+sed -i '/^| M6 /s/RUNNING[.]/PAUSED./' rounds/R24/LANES.md
+swarm/ORCH/check_lane_slot.sh M7 10-11
 cp "$temp/original" rounds/R24/LANES.md
 echo 0-3 >swarm/.state/M2.cores
 if swarm/ORCH/pressure_lane.sh X1 >/dev/null 2>&1; then echo 'missed core collision'; exit 1; fi
@@ -149,7 +154,7 @@ grep -q proof swarm/.state/claude_M2.log
 (
   root=$PWD
   wt=$HOME/Code/mhd_wt/M2
-  for lock in pressure-check.lock pressure-slot-{queue,1,2,3}.lock; do
+  for lock in pressure-check.lock pressure-slot-{audit,queue,1,2,3}.lock; do
     test "$root/swarm/.state/$lock" -ef "$wt/swarm/.state/$lock"
     test "$root/swarm/.state/$lock" -ef "$HOME/Code/mhd_wt/X1/swarm/.state/$lock"
   done
@@ -168,6 +173,29 @@ grep -q proof swarm/.state/claude_M2.log
   wait "$waiter"
   flock -n swarm/.state/pressure-slot-2.lock true
   flock -n swarm/.state/pressure-slot-queue.lock true
+)
+# A second audit must wait without holding a slot. Short commands can
+# still run. The fake launcher is confined to this temporary worktree.
+(
+  wt=$HOME/Code/mhd_wt/M2
+  cd "$wt"
+  cp /usr/bin/true lean-pressure/check.sh.mock
+  mv -T lean-pressure/check.sh.mock lean-pressure/check.sh
+  exec 6<swarm/.state/pressure-slot-audit.lock
+  flock -n 6
+  HOME="$wt" SW_CORES=4-7 timeout 15 swarm/sw lean-pressure M2 check.sh 6<&- >audit.log &
+  waiter=$!
+  for i in {1..50}; do
+    grep -q 'waiting for admission' audit.log 2>/dev/null && break
+    sleep 0.1
+  done
+  grep -q 'waiting for admission' audit.log
+  for slot in 1 2 3; do flock -n "swarm/.state/pressure-slot-$slot.lock" true; done
+  HOME="$wt" SW_CORES=4-7 timeout 5 swarm/sw lean-pressure M2 lake --version 6<&-
+  kill -0 "$waiter"
+  exec 6<&-
+  wait "$waiter"
+  flock -n swarm/.state/pressure-slot-audit.lock true
 )
 # An Astra proof writer must never start the Fable statement review.
 mkdir -p swarm/X3

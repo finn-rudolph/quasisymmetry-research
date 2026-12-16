@@ -1,0 +1,295 @@
+stock raw bytes 6435962 sha256 44952de24b636cd82b50385451d9d6881a5ae3b15fbed16a88c3e8b65a37b66a
+profile raw bytes 6435962 sha256 44952de24b636cd82b50385451d9d6881a5ae3b15fbed16a88c3e8b65a37b66a
+check.py sha256 d08e19bd2418154ba428a6d87f2e54b544df46505a018351faf06c0b63df4bc5
+import list sha256 d1f5b43ea4ede6e004df8b654f6df74c866d685c22afa266ccdf3602ccac9f4f
+AXIOMS_LEAN sha256 e094e81efe609ca14ee4689ccce2f610771d1482e777007cc0b647886e5c3a33
+module inputs 2177
+AX 67574 distinct printed names 67178 distinct modules with declarations 2176 containing sorryAx 127
+names occurring in multiple modules 239
+PROOF 88 proved 48 raw named links 147 distinct raw dependencies 58
+contains 'witness' False proved 23 of 44
+contains 'witness' True proved 25 of 44
+status text sha256 e4e6a461963f97042163e353b14b066d17a4d98a2c4fa02e76bc1233aa9ba3e7
+PASS all rows, order, names, status text and axiom sets
+PASS graph replays every ordered PROOF dependency list
+getUsedConstantsAsSet calls in proof walks 243157 distinct 53710
+
+All raw PROOF names from axioms.out
+
+{
+  "QS.ActiveClockField.proof": [],
+  "QS.ActiveClockField_witness.proof": [
+    "QS.ActiveClockField_witness.proof"
+  ],
+  "QS.AngularDefect.proof": [],
+  "QS.AngularDefect_witness.proof": [],
+  "QS.AngularRigidity.proof": [
+    "QS.zeroJoin_high_modes",
+    "QS.DefiniteCircle.proof",
+    "QS.CoreZero.Background.critical_gain",
+    "QS.CoreZero.Background.pressure_elimination",
+    "QS.RankMixed.formal_moving_arc",
+    "QS.RankTransverse.V.Path.zero_bounds",
+    "QS.RankTransverse.V.Path.norm_algebraic",
+    "QS.RankTransverse.V.Path.tilt_algebraic",
+    "QS.RankTransverse.V.Path.fast_test",
+    "QS.RankTransverse.V.Path.linear_test",
+    "QS.RankTransverse.V.Path.lift_test",
+    "QS.RankTransverse.V.Path.bounded_decay",
+    "QS.RankSlice.slice_vanishes",
+    "QS.RankSlice.drift_arc_S_const"
+  ],
+  "QS.AngularRigidity_witness_resonant.proof": [],
+  "QS.AngularRigidity_witness_varying.proof": [],
+  "QS.AxialStrength.proof": [],
+  "QS.AxialStrength_witness.proof": [],
+  "QS.BinormalKernelRotation.proof": [],
+  "QS.BinormalKernelRotation_witness.proof": [],
+  "QS.BinormalMixedRigidity.proof": [
+    "QS.RankMixed.formal_moving_arc"
+  ],
+  "QS.BinormalMixedRigidity_witness.proof": [
+    "QS.BinormalMixedRigidity_witness.proof"
+  ],
+  "QS.BinormalSliceRigidity.proof": [
+    "QS.RankSlice.slice_vanishes",
+    "QS.RankSlice.drift_arc_S_const"
+  ],
+  "QS.BinormalSliceRigidity_witness.proof": [
+    "QS.BinormalSliceRigidity_witness.proof"
+  ],
+  "QS.BinormalTraceRotation.proof": [],
+  "QS.BinormalTraceRotation_witness.proof": [],
+  "QS.CircleRotation.proof": [
+    "QS.CoreZero.Background.critical_gain",
+    "QS.CoreZero.Background.pressure_elimination"
+  ],
+  "QS.CircleRotation_witness.proof": [],
+  "QS.ClockCurveExclusion.proof": [
+    "QS.ClockCurveExclusion.proof"
+  ],
+  "QS.ClockCurveExclusion_witness.proof": [
+    "QS.ClockCurveExclusion_witness.proof"
+  ],
+  "QS.ClosedFrenetCircle.proof": [],
+  "QS.ClosedFrenetCircle_witness.proof": [],
+  "QS.CoreActionExtension.proof": [],
+  "QS.CoreActionExtension_witness.proof": [],
+  "QS.CubicFirstExclusion.proof": [
+    "QS.CubicFirstExclusion.proof"
+  ],
+  "QS.CubicFirstExclusion_witness.proof": [
+    "QS.CubicFirstExclusion_witness.proof"
+  ],
+  "QS.DefiniteBoozerDisk.proof": [],
+  "QS.DefiniteBoozerDisk_witness.proof": [
+    "QS.DefiniteBoozerDisk_witness.proof"
+  ],
+  "QS.DefiniteCircle.proof": [
+    "QS.DefiniteCircle.proof"
+  ],
+  "QS.DefiniteCircle_witness.proof": [
+    "QS.DefiniteCircle_witness.proof"
+  ],
+  "QS.ForceFreeProfile.proof": [
+    "QS.zeroJoin_high_modes",
+    "QS.DefiniteCircle.proof",
+    "QS.CoreZero.Background.critical_gain",
+    "QS.CoreZero.Background.pressure_elimination",
+    "QS.RankMixed.formal_moving_arc",
+    "QS.RankTransverse.V.Path.zero_bounds",
+    "QS.RankTransverse.V.Path.norm_algebraic",
+    "QS.RankTransverse.V.Path.tilt_algebraic",
+    "QS.RankTransverse.V.Path.fast_test",
+    "QS.RankTransverse.V.Path.linear_test",
+    "QS.RankTransverse.V.Path.lift_test",
+    "QS.RankTransverse.V.Path.bounded_decay",
+    "QS.RankSlice.slice_vanishes",
+    "QS.RankSlice.drift_arc_S_const"
+  ],
+  "QS.ForceFreeProfile_witness.proof": [],
+  "QS.FormalRotation.proof": [],
+  "QS.FormalRotation_witness.proof": [],
+  "QS.IndependentClockDimension.proof": [
+    "QS.IndependentClockDimension.proof"
+  ],
+  "QS.IndependentClockDimension_witness.proof": [
+    "QS.IndependentClockDimension_witness.proof"
+  ],
+  "QS.IndependentClockExclusion.proof": [
+    "QS.IndependentClockExclusion.proof"
+  ],
+  "QS.IndependentClockExclusion_witness.proof": [
+    "QS.IndependentClockExclusion_witness.proof"
+  ],
+  "QS.JointBoozerAtlas.proof": [],
+  "QS.JointBoozerAtlas_witness.proof": [],
+  "QS.MagneticTimeAnalytic.proof": [],
+  "QS.MagneticTimeAnalytic_witness.proof": [],
+  "QS.NonzeroPairingJoin.proof": [],
+  "QS.NonzeroPairingJoin_witness.proof": [],
+  "QS.ParticularAlgebraicity.proof": [
+    "QS.ParticularAlg.fast_pair",
+    "QS.ParticularAlg.fast_early",
+    "QS.ParticularAlg.fast_branch",
+    "QS.ParticularAlg.signed_limits"
+  ],
+  "QS.ParticularAlgebraicity_witness.proof": [
+    "QS.ParticularAlgebraicity_witness.proof"
+  ],
+  "QS.ParticularConics.proof": [
+    "QS.PressurePlace.Orbit.zero_slow",
+    "QS.PressurePlace.Orbit.zero_one_sided",
+    "QS.PressurePlace.Orbit.n_projection",
+    "QS.PressurePlace.Orbit.finite_mixture",
+    "QS.PressurePlace.Orbit.spin_fine",
+    "QS.PressurePlace.Orbit.linear_coeff",
+    "QS.PressurePlace.Orbit.tilt_both",
+    "QS.PressurePlace.Orbit.fast_coeff",
+    "QS.PressurePlace.Orbit.linear_test",
+    "QS.PressurePlace.Orbit.double_test",
+    "QS.PressurePlace.Orbit.spin_lift",
+    "QS.PressurePlace.Orbit.spin_test",
+    "QS.PressurePlace.Orbit.half_residual",
+    "QS.ParticularAlg.fast_pair",
+    "QS.ParticularAlg.fast_early",
+    "QS.ParticularAlg.fast_branch",
+    "QS.ParticularAlg.signed_limits"
+  ],
+  "QS.ParticularConics_witness.proof": [
+    "QS.ParticularConics_witness.proof"
+  ],
+  "QS.ParticularPlaces.proof": [
+    "QS.PressurePlace.Orbit.zero_slow",
+    "QS.PressurePlace.Orbit.zero_one_sided",
+    "QS.PressurePlace.Orbit.n_projection",
+    "QS.PressurePlace.Orbit.finite_mixture",
+    "QS.PressurePlace.Orbit.spin_fine",
+    "QS.PressurePlace.Orbit.linear_coeff",
+    "QS.PressurePlace.Orbit.tilt_both",
+    "QS.PressurePlace.Orbit.fast_coeff",
+    "QS.PressurePlace.Orbit.linear_test",
+    "QS.PressurePlace.Orbit.double_test",
+    "QS.PressurePlace.Orbit.spin_lift",
+    "QS.PressurePlace.Orbit.spin_test",
+    "QS.PressurePlace.Orbit.half_residual"
+  ],
+  "QS.ParticularPlaces_witness.proof": [
+    "QS.ParticularPlaces_witness.proof"
+  ],
+  "QS.PeriodicMomentRigidity.proof": [],
+  "QS.PeriodicMomentRigidity_witness.proof": [],
+  "QS.PreferredHelicity.proof": [],
+  "QS.PressureP6Rigidity.proof": [
+    "QS.PressureP6Rigidity.proof"
+  ],
+  "QS.PressureP6Rigidity_witness.proof": [
+    "QS.PressureP6Rigidity_witness.proof"
+  ],
+  "QS.PressureRigidity.proof": [
+    "QS.zeroJoin_high_modes",
+    "QS.DefiniteCircle.proof",
+    "QS.CoreZero.Background.critical_gain",
+    "QS.CoreZero.Background.pressure_elimination",
+    "QS.RankMixed.formal_moving_arc",
+    "QS.RankTransverse.V.Path.zero_bounds",
+    "QS.RankTransverse.V.Path.norm_algebraic",
+    "QS.RankTransverse.V.Path.tilt_algebraic",
+    "QS.RankTransverse.V.Path.fast_test",
+    "QS.RankTransverse.V.Path.linear_test",
+    "QS.RankTransverse.V.Path.lift_test",
+    "QS.RankTransverse.V.Path.bounded_decay",
+    "QS.RankSlice.slice_vanishes",
+    "QS.RankSlice.drift_arc_S_const"
+  ],
+  "QS.PressureRows.proof": [],
+  "QS.PressureRows_witness.proof": [
+    "QS.PressureRows_witness.proof"
+  ],
+  "QS.PrimitiveRanks.proof": [],
+  "QS.PrimitiveRanks_witness.proof": [],
+  "QS.PropagateRotation.proof": [
+    "QS.zeroJoin_high_modes"
+  ],
+  "QS.PropagateRotation_witness.proof": [],
+  "QS.QuarticRigidity.proof": [
+    "QS.PressurePlace.Orbit.zero_slow",
+    "QS.PressurePlace.Orbit.zero_one_sided",
+    "QS.PressurePlace.Orbit.n_projection",
+    "QS.PressurePlace.Orbit.finite_mixture",
+    "QS.PressurePlace.Orbit.spin_fine",
+    "QS.PressurePlace.Orbit.linear_coeff",
+    "QS.PressurePlace.Orbit.tilt_both",
+    "QS.PressurePlace.Orbit.fast_coeff",
+    "QS.PressurePlace.Orbit.linear_test",
+    "QS.PressurePlace.Orbit.double_test",
+    "QS.PressurePlace.Orbit.spin_lift",
+    "QS.PressurePlace.Orbit.spin_test",
+    "QS.PressurePlace.Orbit.half_residual",
+    "QS.ParticularAlg.fast_pair",
+    "QS.ParticularAlg.fast_early",
+    "QS.ParticularAlg.fast_branch",
+    "QS.ParticularAlg.signed_limits",
+    "QS.Quartic.Ellipse.Half.pv32_check",
+    "QS.Quartic.Ellipse.Half.pu23_check",
+    "QS.Quartic.Ellipse.Half.transferRemainder"
+  ],
+  "QS.QuarticRigidity_witness.proof": [
+    "QS.QuarticRigidity_witness.proof"
+  ],
+  "QS.RadialTransport.proof": [],
+  "QS.RadialTransport_witness.proof": [
+    "QS.RadialTransport_witness.proof"
+  ],
+  "QS.RankOneCircle.proof": [
+    "QS.RankMixed.formal_moving_arc",
+    "QS.RankTransverse.V.Path.zero_bounds",
+    "QS.RankTransverse.V.Path.norm_algebraic",
+    "QS.RankTransverse.V.Path.tilt_algebraic",
+    "QS.RankTransverse.V.Path.fast_test",
+    "QS.RankTransverse.V.Path.linear_test",
+    "QS.RankTransverse.V.Path.lift_test",
+    "QS.RankTransverse.V.Path.bounded_decay",
+    "QS.RankSlice.slice_vanishes",
+    "QS.RankSlice.drift_arc_S_const"
+  ],
+  "QS.RankOneCircle_witness.proof": [
+    "QS.RankOneCircle_witness.proof"
+  ],
+  "QS.RankOneDisk.proof": [],
+  "QS.RankOneDisk_witness.proof": [
+    "QS.RankOneDisk_witness.proof"
+  ],
+  "QS.RegularAngularAction.proof": [],
+  "QS.RegularAngularAction_witness.proof": [],
+  "QS.ResonantAzimuthal.proof": [],
+  "QS.ResonantAzimuthal_witness.proof": [],
+  "QS.SingularDefectBounds.proof": [],
+  "QS.SingularDefectBounds_witness.proof": [],
+  "QS.TransverseKernelRigidity.proof": [
+    "QS.RankTransverse.V.Path.zero_bounds",
+    "QS.RankTransverse.V.Path.norm_algebraic",
+    "QS.RankTransverse.V.Path.tilt_algebraic",
+    "QS.RankTransverse.V.Path.fast_test",
+    "QS.RankTransverse.V.Path.linear_test",
+    "QS.RankTransverse.V.Path.lift_test",
+    "QS.RankTransverse.V.Path.bounded_decay"
+  ],
+  "QS.TransverseKernelRigidity_witness.proof": [
+    "QS.TransverseKernelRigidity_witness.proof"
+  ],
+  "QS.ZeroHessianCircle.proof": [],
+  "QS.ZeroHessianCircle_witness.proof": [],
+  "QS.ZeroHessianMoments.proof": [],
+  "QS.ZeroHessianMoments_witness.proof": [],
+  "QS.ZeroHessianRotation.proof": [
+    "QS.CoreZero.Background.critical_gain",
+    "QS.CoreZero.Background.pressure_elimination"
+  ],
+  "QS.ZeroHessianRotation_witness.proof": [],
+  "QS.ZeroHessianRotation_witness_quartic.proof": [],
+  "QS.ZeroPairingJoin.proof": [
+    "QS.zeroJoin_high_modes"
+  ],
+  "QS.ZeroPairingJoin_witness.proof": []
+}

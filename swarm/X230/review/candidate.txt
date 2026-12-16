@@ -1,0 +1,5 @@
+[sw] no systemd user scope here (a sandbox): running inside run-p2842602-i7067786.scope, whose cap of 5120 MB is the share (SW_MEM_GB does not apply)
+Verified stock template and candidate diff (one stripped context space in evidence).
+Lean wall=575.96 user=169.88 sys=184.80 maxrssKiB=4238048 majflt=287902 inputs=97387576 exit=0
+launch, output, return epochs 1797332846.1021836 1797333421.555437 1797333422.0736854
+all three byte-identical 6435962 44952de24b636cd82b50385451d9d6881a5ae3b15fbed16a88c3e8b65a37b66a

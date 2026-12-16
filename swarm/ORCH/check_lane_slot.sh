@@ -14,7 +14,7 @@ check_range "$cores"
 overlaps() {
   (( ${1%-*} <= ${cores#*-} && ${cores%-*} <= ${1#*-} ))
 }
-active=$(swarm/sw status --tsv | awk -v id="$id" '$1!=id && $3!="ended" {print $1}')
+active=$(swarm/sw status --tsv | awk -v id="$id" '$1!=id && $3!="ended" && $3!="paused" {print $1}')
 n=0
 for peer in $active; do
   n=$((n+1))
