@@ -1,0 +1,59 @@
+cluster_out.py copy of job 33272082 (request ORCH/targetsX219), 12-16 12:41 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33272082|ORCH-targetsX219|mit_preemptable|FAILED|3:0|01:43:05|06:00:00|2026-12-16T10:56:48|2026-12-16T12:39:53|0|node1928|2|384G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/ORCH/targetsX219/slurm-%j.out
+33272082.batch|batch||FAILED|3:0|01:43:05||2026-12-16T10:56:48|2026-12-16T12:39:53||node1928|2||341445264K||
+33272082.extern|extern||COMPLETED|0:0|01:43:05||2026-12-16T10:56:48|2026-12-16T12:39:53||node1928|2||||
+
+== Slurm log slurm-33272082.out (4580 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/ORCH/targetsX219/slurm-33272082.out
+host node1928 job 33272082 restart 0 start 2026-12-16T10:57:08-05:00 checkout a2c029954: swarm/ORCH/cluster/pressure_merged.sh X219 7013569207d7cd77bc69388b9614cd1a9fbcbd1d targets retry-quartic
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+ORCH/targetsX219 7013569207d7cd77bc69388b9614cd1a9fbcbd1d, attempt run-33272082-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33138849, 2 threads, address limit (KiB) unlimited
+Building QS.Proofs.PlaceZeroSignedSlowH
+Build completed successfully (7331 jobs).
+wall 121.55 s, user 3.60 s, system 4.81 s, largest process RSS 906700 KiB
+Building QS.Proofs.PlaceZeroSignedHighplus
+Build completed successfully (7327 jobs).
+wall 112.04 s, user 2.11 s, system 4.17 s, largest process RSS 889988 KiB
+Building QS.Proofs.PlaceZeroSignedHighminus
+Build completed successfully (7327 jobs).
+wall 306.63 s, user 2.66 s, system 4.70 s, largest process RSS 885028 KiB
+Building QS.Proofs.PlaceZeroSignedQuarticCheck
+⚠ [7057/7077] Replayed QS.Lib.PressureInputPilot
+warning: QS/Lib/PressureInputPilot.lean:147:20: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Lib/PressureInputPilot.lean:148:21: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7251/7325] Replayed QS.Lib.ParticularPlaceSpeedValue
+warning: QS/Lib/ParticularPlaceSpeedValue.lean:40:78: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Lib/ParticularPlaceSpeedValue.lean:40:90: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✖ [7340/7341] Building QS.Proofs.PlaceZeroSignedQuarticCheck (5226s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/ORCH/targetsX219/run-33272082-0/project/lean-pressure/QS/Proofs/PlaceZeroSignedQuarticCheck.lean -o ~/orcd/scratch/orch/out/ORCH/targetsX219/run-33272082-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/PlaceZeroSignedQuarticCheck.olean -i ~/orcd/scratch/orch/out/ORCH/targetsX219/run-33272082-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/PlaceZeroSignedQuarticCheck.ilean -c ~/orcd/scratch/orch/out/ORCH/targetsX219/run-33272082-0/project/lean-pressure/.lake/build/ir/QS/Proofs/PlaceZeroSignedQuarticCheck.c --setup ~/orcd/scratch/orch/out/ORCH/targetsX219/run-33272082-0/project/lean-pressure/.lake/build/ir/QS/Proofs/PlaceZeroSignedQuarticCheck.setup.json --json
+error: QS/Proofs/PlaceZeroSignedQuarticCheck.lean:29:85: (kernel) application type mismatch
+  id (Eq.refl true)
+argument has type
+  true = true
+but function has type
+  decide (checkE (denom terminalE) (column terminalE) = true) = true →
+    decide (checkE (denom terminalE) (column terminalE) = true) = true
+Some required targets logged failures:
+- QS.Proofs.PlaceZeroSignedQuarticCheck
+error: build failed
+Command exited with non-zero status 1
+wall 5308.25 s, user 4229.74 s, system 877.17 s, largest process RSS 338637532 KiB
+rc=3 end 2026-12-16T12:39:52-05:00

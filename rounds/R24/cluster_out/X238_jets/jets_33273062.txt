@@ -1,0 +1,37 @@
+cluster_out.py copy of job 33273062 (request X238/jets), 12-16 12:47 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33273062|X238-jets|mit_preemptable|COMPLETED|0:0|01:23:03|02:00:00|2026-12-16T11:22:28|2026-12-16T12:45:31|1|node2310|2|256G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X238/jets/slurm-%j.out
+33273062.batch|batch||COMPLETED|0:0|01:23:03||2026-12-16T11:22:28|2026-12-16T12:45:31||node2310|2||161438712K||
+33273062.extern|extern||COMPLETED|0:0|01:23:03||2026-12-16T11:22:28|2026-12-16T12:45:31||node2310|2||||
+
+== Slurm log slurm-33273062.out (1917 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X238/jets/slurm-33273062.out
+host node2310 job 33273062 restart 1 start 2026-12-16T11:22:30-05:00 checkout 3be69968a: swarm/ORCH/cluster/pressure_merged.sh X238 2fb66caed9b649fbe25bb639cc5c2a3553a050dd targets
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X238/jets 2fb66caed9b649fbe25bb639cc5c2a3553a050dd, attempt run-33273062-1
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 2 threads, address limit (KiB) unlimited
+Building QS.Lib.HorizonSectionCheck
+Build completed successfully (7301 jobs).
+wall 4868.57 s, user 1740.38 s, system 261.34 s, largest process RSS 155362120 KiB
+⚠ [7019/7023] Replayed QS.Lib.PressureInputPilot
+warning: QS/Lib/PressureInputPilot.lean:147:20: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Lib/PressureInputPilot.lean:148:21: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7189/7263] Replayed QS.Lib.ShellDirectionCut
+warning: QS/Lib/ShellDirectionCut.lean:45:8: declaration uses `sorry`
+'QS.IndependentClock.Horizon.Fiber.Test.verified' depends on axioms: [propext, Quot.sound]
+'QS.IndependentClock.Horizon.Fiber.residual_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IndependentClock.Horizon.Fiber.system' depends on axioms: [propext, Classical.choice, Quot.sound]
+Target checks X238 2fb66caed9b649fbe25bb639cc5c2a3553a050dd passed.
+rc=0 end 2026-12-16T12:45:31-05:00

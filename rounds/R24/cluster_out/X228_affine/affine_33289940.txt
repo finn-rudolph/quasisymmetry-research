@@ -1,0 +1,210 @@
+cluster_out.py copy of job 33289940 (request X228/affine), 12-16 14:20 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33289940|X228-affine|mit_preemptable|COMPLETED|0:0|01:01:54|01:30:00|2026-12-16T13:16:19|2026-12-16T14:18:13|0|node1399|2|32G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X228/affine/slurm-%j.out
+33289940.batch|batch||COMPLETED|0:0|01:01:54||2026-12-16T13:16:19|2026-12-16T14:18:13||node1399|2||14047648K||
+33289940.extern|extern||COMPLETED|0:0|01:01:54||2026-12-16T13:16:19|2026-12-16T14:18:13||node1399|2||||
+
+== Slurm log slurm-33289940.out (12404 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X228/affine/slurm-33289940.out
+host node1399 job 33289940 restart 0 start 2026-12-16T13:16:23-05:00 checkout 4383a2aa1: swarm/ORCH/cluster/pressure_merged.sh X228 4ab8ae01eba41745629139ce6e314423059ebc2a targets
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X228/affine 4ab8ae01eba41745629139ce6e314423059ebc2a, attempt run-33289940-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 2 threads, address limit (KiB) unlimited
+Building QS.Proofs.PlaceAffineChecks QS.Proofs.ParticularPlaceTilts QS.Proofs.ParticularPlaces QS.Tests.ParticularInterfaces
+Build completed successfully (7575 jobs).
+wall 3563.61 s, user 2206.33 s, system 140.29 s, largest process RSS 9160928 KiB
+⚠ [6817/6857] Replayed QS.Lib.PressureInputPilot
+warning: QS/Lib/PressureInputPilot.lean:147:20: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Lib/PressureInputPilot.lean:148:21: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7285/7313] Replayed QS.Lib.ParticularPlaceSpeedValue
+warning: QS/Lib/ParticularPlaceSpeedValue.lean:40:78: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Lib/ParticularPlaceSpeedValue.lean:40:90: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [7395/7449] Replayed QS.Proofs.ParticularPlaceZero
+warning: QS/Proofs/ParticularPlaceZero.lean:50:8: declaration uses `sorry`
+warning: QS/Proofs/ParticularPlaceZero.lean:58:8: declaration uses `sorry`
+⚠ [7421/7449] Replayed QS.Proofs.ParticularPlaceN
+warning: QS/Proofs/ParticularPlaceN.lean:32:8: declaration uses `sorry`
+⚠ [7487/7531] Replayed QS.Proofs.ParticularPlaceSpin
+warning: QS/Proofs/ParticularPlaceSpin.lean:28:8: declaration uses `sorry`
+⚠ [7516/7576] Replayed QS.Proofs.ParticularPlaceFast
+warning: QS/Proofs/ParticularPlaceFast.lean:26:8: declaration uses `sorry`
+⚠ [7530/7576] Replayed QS.Proofs.ParticularPlaceOptions
+warning: QS/Proofs/ParticularPlaceOptions.lean:26:8: declaration uses `sorry`
+warning: QS/Proofs/ParticularPlaceOptions.lean:33:8: declaration uses `sorry`
+⚠ [7546/7576] Replayed QS.Proofs.ParticularPlaceTilts
+warning: QS/Proofs/ParticularPlaceTilts.lean:52:5: Variable name `hg` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hg
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Proofs/ParticularPlaceTilts.lean:55:5: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Proofs/ParticularPlaceTilts.lean:83:5: Variable name `hg` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hg
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Proofs/ParticularPlaceTilts.lean:85:5: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Proofs/ParticularPlaceTilts.lean:91:24: Variable name `hbr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hbr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Proofs/ParticularPlaceTilts.lean:91:47: Variable name `htr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _htr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Proofs/ParticularPlaceTilts.lean:92:5: Variable name `her` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _her
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Proofs/ParticularPlaceTilts.lean:92:28: Variable name `hcr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hcr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Proofs/ParticularPlaceTilts.lean:92:51: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7554/7576] Replayed QS.Proofs.ParticularPlacePole
+warning: QS/Proofs/ParticularPlacePole.lean:22:8: declaration uses `sorry`
+warning: QS/Proofs/ParticularPlacePole.lean:28:8: declaration uses `sorry`
+warning: QS/Proofs/ParticularPlacePole.lean:45:8: declaration uses `sorry`
+warning: QS/Proofs/ParticularPlacePole.lean:71:8: declaration uses `sorry`
+'QS.PressurePlace.Affine.Double.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.Affine.Linear.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.Orbit.double_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.Orbit.linear_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7047/7101] Replayed QS.Lib.PressureInputPilot
+warning: QS/Lib/PressureInputPilot.lean:147:20: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Lib/PressureInputPilot.lean:148:21: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7255/7297] Replayed QS.Lib.ParticularPlaceSpeedValue
+warning: QS/Lib/ParticularPlaceSpeedValue.lean:40:78: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Lib/ParticularPlaceSpeedValue.lean:40:90: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [7375/7479] Replayed QS.Proofs.ParticularPlaceZero
+warning: QS/Proofs/ParticularPlaceZero.lean:50:8: declaration uses `sorry`
+warning: QS/Proofs/ParticularPlaceZero.lean:58:8: declaration uses `sorry`
+⚠ [7391/7479] Replayed QS.Proofs.ParticularPlaceN
+warning: QS/Proofs/ParticularPlaceN.lean:32:8: declaration uses `sorry`
+⚠ [7463/7549] Replayed QS.Proofs.ParticularPlaceSpin
+warning: QS/Proofs/ParticularPlaceSpin.lean:28:8: declaration uses `sorry`
+⚠ [7465/7549] Replayed QS.Proofs.ParticularPlaceFast
+warning: QS/Proofs/ParticularPlaceFast.lean:26:8: declaration uses `sorry`
+⚠ [7499/7549] Replayed QS.Proofs.ParticularPlaceOptions
+warning: QS/Proofs/ParticularPlaceOptions.lean:26:8: declaration uses `sorry`
+warning: QS/Proofs/ParticularPlaceOptions.lean:33:8: declaration uses `sorry`
+⚠ [7546/7558] Replayed QS.Proofs.ParticularPlaceTilts
+warning: QS/Proofs/ParticularPlaceTilts.lean:52:5: Variable name `hg` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hg
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Proofs/ParticularPlaceTilts.lean:55:5: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Proofs/ParticularPlaceTilts.lean:83:5: Variable name `hg` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hg
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Proofs/ParticularPlaceTilts.lean:85:5: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Proofs/ParticularPlaceTilts.lean:91:24: Variable name `hbr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hbr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Proofs/ParticularPlaceTilts.lean:91:47: Variable name `htr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _htr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Proofs/ParticularPlaceTilts.lean:92:5: Variable name `her` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _her
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Proofs/ParticularPlaceTilts.lean:92:28: Variable name `hcr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hcr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Proofs/ParticularPlaceTilts.lean:92:51: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7554/7558] Replayed QS.Proofs.ParticularPlacePole
+warning: QS/Proofs/ParticularPlacePole.lean:22:8: declaration uses `sorry`
+warning: QS/Proofs/ParticularPlacePole.lean:28:8: declaration uses `sorry`
+warning: QS/Proofs/ParticularPlacePole.lean:45:8: declaration uses `sorry`
+warning: QS/Proofs/ParticularPlacePole.lean:71:8: declaration uses `sorry`
+'QS.PressurePlace.Orbit.no_linear' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ParticularPlaces.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Two downstream roots reported separately due to inherited dependencies.
+Target checks X228 4ab8ae01eba41745629139ce6e314423059ebc2a passed.
+rc=0 end 2026-12-16T14:18:12-05:00

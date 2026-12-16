@@ -1,0 +1,69 @@
+checked Q2 48 terms, factor 3
+checked C 269 terms, factor 24
+checked M 881 terms, factor 12
+3 quadratic ring 3684 172 reduction 65519 30538
+exceptional, omit (19, 20, 21) W degree 26 gcd degree 26
+exceptional, omit (0, 1, 2) W degree 29 gcd degree 0
+D exceptions modulo p [50038, 42115]
+D interpolation (20, 21) 0 of 136
+D interpolation (20, 21) 20 of 136
+D interpolation (20, 21) 40 of 136
+D interpolation (20, 21) 60 of 136
+D interpolation (20, 21) 80 of 136
+D interpolation (20, 21) 100 of 136
+D interpolation (20, 21) 120 of 136
+normalized minor, total and W degrees 37 25
+D interpolation (0, 1) 0 of 148
+D interpolation (0, 1) 20 of 148
+D interpolation (0, 1) 40 of 148
+D interpolation (0, 1) 60 of 148
+D interpolation (0, 1) 80 of 148
+D interpolation (0, 1) 100 of 148
+D interpolation (0, 1) 120 of 148
+D interpolation (0, 1) 140 of 148
+normalized minor, total and W degrees 45 27
+resultant degree 1449
+D interpolation (18, 21) 0 of 138
+D interpolation (18, 21) 20 of 138
+D interpolation (18, 21) 40 of 138
+D interpolation (18, 21) 60 of 138
+D interpolation (18, 21) 80 of 138
+D interpolation (18, 21) 100 of 138
+D interpolation (18, 21) 120 of 138
+normalized minor, total and W degrees 37 24
+resultant degree 1211
+generic, resultant gcd (1, [(D + 23404, 1), (D + 15481, 2)])
+3 present, both tests passed
+1 quadratic ring -48148811695600 -14984849 reduction 65449 28575
+exceptional, omit (19, 20, 21) W degree 26 gcd degree 26
+exceptional, omit (0, 1, 2) W degree 29 gcd degree 0
+D exceptions modulo p [40492, 17286]
+D interpolation (20, 21) 0 of 136
+D interpolation (20, 21) 20 of 136
+D interpolation (20, 21) 40 of 136
+D interpolation (20, 21) 60 of 136
+D interpolation (20, 21) 80 of 136
+D interpolation (20, 21) 100 of 136
+D interpolation (20, 21) 120 of 136
+normalized minor, total and W degrees 37 25
+D interpolation (0, 1) 0 of 148
+D interpolation (0, 1) 20 of 148
+D interpolation (0, 1) 40 of 148
+D interpolation (0, 1) 60 of 148
+D interpolation (0, 1) 80 of 148
+D interpolation (0, 1) 100 of 148
+D interpolation (0, 1) 120 of 148
+D interpolation (0, 1) 140 of 148
+normalized minor, total and W degrees 45 27
+resultant degree 1449
+D interpolation (18, 21) 0 of 138
+D interpolation (18, 21) 20 of 138
+D interpolation (18, 21) 40 of 138
+D interpolation (18, 21) 60 of 138
+D interpolation (18, 21) 80 of 138
+D interpolation (18, 21) 100 of 138
+D interpolation (18, 21) 120 of 138
+normalized minor, total and W degrees 37 24
+resultant degree 1211
+generic, resultant gcd (1, [(D + 48163, 1), (D + 24957, 2)])
+1 present, both tests passed

@@ -1,0 +1,76 @@
+cluster_out.py copy of job 33287018 (request X238/link), 12-16 13:10 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33287018|X238-link|mit_preemptable|FAILED|1:0|00:15:34|00:30:00|2026-12-16T12:52:53|2026-12-16T13:08:27|0|node1321|2|16G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X238/link/slurm-%j.out
+33287018.batch|batch||FAILED|1:0|00:15:34||2026-12-16T12:52:53|2026-12-16T13:08:27||node1321|2||12461492K||
+33287018.extern|extern||COMPLETED|0:0|00:15:34||2026-12-16T12:52:53|2026-12-16T13:08:27||node1321|2||||
+
+== Slurm log slurm-33287018.out (3824 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X238/link/slurm-33287018.out
+host node1321 job 33287018 restart 0 start 2026-12-16T12:53:00-05:00 checkout 2b177d881: swarm/ORCH/cluster/pressure_merged.sh X238 eb1cfa2d4a32a36eccb0183f7395d895ea6fab2b targets
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X238/link eb1cfa2d4a32a36eccb0183f7395d895ea6fab2b, attempt run-33287018-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33273062, 2 threads, address limit (KiB) unlimited
+Building QS.Lib.HorizonSectionCheck QS.Lib.HorizonSectionApply QS.Lib.IndependentClockDimensionLocus QS.Proofs.IndependentClockDimension
+info: stderr:
+failed to write '~/orcd/scratch/orch/out/X238/link/run-33287018-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/ActiveClockFieldTranslated.olean': failed to create file
+error: Lean exited with code 1
+✖ [7393/7433] Building QS.Lib.HorizonSectionNormals (57ms)
+error: unknown system error -122 (error code: 122)
+✖ [7431/7465] Building QS.Lib.ActiveClockFieldAngular (57ms)
+error: unknown system error -122 (error code: 122)
+✖ [7433/7465] Building QS.Lib.ActiveClockFieldRadial (59ms)
+error: unknown system error -122 (error code: 122)
+✖ [7443/7465] Building QS.Lib.ActiveClockFieldEuler (26ms)
+error: unknown system error -122 (error code: 122)
+✖ [7465/7497] Building QS.Lib.ActiveClockFieldPlace (51ms)
+error: unknown system error -122 (error code: 122)
+✖ [7469/7497] Building QS.Lib.ActiveClockFieldWeight (36ms)
+error: unknown system error -122 (error code: 122)
+✖ [7482/7503] Building QS.Proofs.IndependentClockDimensionModes (60ms)
+error: unknown system error -122 (error code: 122)
+✖ [7499/7523] Building QS.Lib.IndependentClockDimensionOffset (55ms)
+error: unknown system error -122 (error code: 122)
+✖ [7503/7523] Building QS.Lib.IndependentClockDimensionFourier (56ms)
+error: unknown system error -122 (error code: 122)
+✖ [7511/7537] Building QS.Lib.IndependentClockDimensionRefine (56ms)
+error: unknown system error -122 (error code: 122)
+✖ [7523/7537] Building QS.Lib.IndependentClockDimensionLevels (56ms)
+error: unknown system error -122 (error code: 122)
+✖ [7527/7543] Building QS.Lib.IndependentClockDimensionVerticalMatrix (56ms)
+error: unknown system error -122 (error code: 122)
+✖ [7537/7559] Building QS.Lib.IndependentClockDimensionPole (55ms)
+error: unknown system error -122 (error code: 122)
+✖ [7543/7559] Building QS.Lib.IndependentClockDimensionLogBase (43ms)
+error: unknown system error -122 (error code: 122)
+✖ [7550/7573] Building QS.Lib.IndependentClockDimensionCoordinates (56ms)
+error: unknown system error -122 (error code: 122)
+✖ [7554/7573] Building QS.Lib.IndependentClockDimensionScale (35ms)
+error: unknown system error -122 (error code: 122)
+✖ [7566/7573] Building QS.Lib.ParticularPlaceCurve (50ms)
+error: unknown system error -122 (error code: 122)
+Some required targets logged failures:
+- QS.Lib.ActiveClockFieldSurfaceTail
+- QS.Lib.ActiveClockFieldTranslated
+- QS.Lib.HorizonSectionNormals
+- QS.Lib.ActiveClockFieldAngular
+- QS.Lib.ActiveClockFieldRadial
+- QS.Lib.ActiveClockFieldEuler
+- QS.Lib.ActiveClockFieldPlace
+- QS.Lib.ActiveClockFieldWeight
+- QS.Proofs.IndependentClockDimensionModes
+- QS.Lib.IndependentClockDimensionOffset
+- QS.Lib.IndependentClockDimensionFourier
+- QS.Lib.IndependentClockDimensionRefine
+- QS.Lib.IndependentClockDimensionLevels
+- QS.Lib.IndependentClockDimensionVerticalMatrix
+- QS.Lib.IndependentClockDimensionPole
+- QS.Lib.IndependentClockDimensionLogBase
+- QS.Lib.IndependentClockDimensionCoordinates
+- QS.Lib.IndependentClockDimensionScale
+- QS.Lib.ParticularPlaceCurve
+error: build failed
+Command exited with non-zero status 1
+wall 719.65 s, user 159.37 s, system 18.94 s, largest process RSS 3452160 KiB
+rc=1 end 2026-12-16T13:08:26-05:00
