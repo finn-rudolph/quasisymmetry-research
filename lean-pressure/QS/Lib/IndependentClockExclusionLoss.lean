@@ -23,16 +23,13 @@ def loss (d : ℤ) (m : ℕ) := d - deg Edge.base.w m
 
 /-- Each case specifies a row's permitted oscillator counts and explicit
 power h of H. The unforced part has nonnegative powers throughout. -/
-def shape (cap one : ℤ) (h : ℤ) (a b c : ℕ) : Prop :=
+abbrev shape (cap one : ℤ) (h : ℤ) (a b c : ℕ) : Prop :=
   (a = 0 ∧ b = 0 ∧ c = 0 ∧ 0 ≤ h) ∨
   (a = 1 ∧ b = 0 ∧ c = 0 ∧ one ≤ h) ∨
   (a = 2 ∧ b = 0 ∧ c = 0 ∧ one = 1 ∧ h = 4) ∨
   (a = 0 ∧ b = 1 ∧ c = 0 ∧ (one = 1 ∧ 2 ≤ h ∨ cap = 3 ∧ h = 3)) ∨
   (a = 0 ∧ b = 0 ∧ c = 1 ∧ cap = 4 ∧ h = 4)
 
-instance (d e h : ℤ) (a b c : ℕ) : Decidable (shape d e h a b c) := by
-  unfold shape
-  infer_instance
 
 def Support (cap one : ℤ) (p : CPoly) : Prop :=
   ∀ v ∈ p, shape cap one (loss cap v.2) (first v.2) (second v.2) (third v.2)
