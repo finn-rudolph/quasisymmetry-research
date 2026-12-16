@@ -229,6 +229,12 @@ case "$lane:${revision:0:7}" in
     for root in "${checks[@]}"; do grep -Fq "'$root'" "$out/weights.log"; done
     targets=(QS.Lib.ClockDiskInputFiveCompare)
     roots=(QS.PressurePlace.Quintic.checked_five) ;;
+  X238:0604631)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.HorizonSectionCheck QS.Lib.HorizonSectionApply
+             QS.Lib.IndependentClockDimensionLocus QS.Proofs.IndependentClockDimension)
+    roots=(QS.IndependentClock.Horizon.Fiber.{Test.verified,linear_section,quadratic_sections}
+           QS.IndependentClock.Horizon.{h1_section,exclude} QS.IndependentClockDimension.proof) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
