@@ -369,3 +369,9 @@ report).
 | 12-16 10:56 | ORCH/targetsX227 | REQ | - | X227 NOTES d3cbd49. Retry at 15b9395 with the preceding cache and the same two-stage build and five roots. |
 | 12-16 10:56 | X214/applied | SUB | 33272434 | 686cd7b, targeted cached pressure build, 4 cores and 64 GiB, 01:00:00 on mit_preemptable. |
 | 12-16 10:56 | X224/scalar | REQ | - | X224 NOTES 1743ccd, pressure tree identical to 2af57c8. Direct build of QS.Proofs.AlgFastRowsScalarChecks and scalarChecks axiom check, 48 GiB and 90 min. |
+| 12-16 10:56 | ORCH/targetsX227 | SUB | 33272449 | 15b9395, targeted cached pressure build, 8 cores and 64 GiB, 04:00:00 on mit_preemptable. |
+| 12-16 10:57 | X224/scalar | SUB | 33272477 | 1743ccd, targeted cached pressure build, 2 cores and 48 GiB, 01:30:00 on mit_preemptable. |
+| 12-16 10:58 | X240/columns | NOTE | 33143664 | Removed redundant .lake/build (3671M) with cluster_rm.sh for superseded job-33143664.1wpTLnKL. Kept logs, sources and measurements. |
+| 12-16 10:58 | X240/pilot | NOTE | 33144395 | Removed redundant .lake/build (3264M) with cluster_rm.sh for superseded job-33144395.45BkgPA3. Kept logs, sources and measurements. |
+| 12-16 10:58 | X241/third | NOTE | 33138838 | Removed redundant .lake/build (3470M) with cluster_rm.sh for superseded run-33138838-0. Kept logs, sources and measurements. |
+| 12-16 10:58 | X241/waves | NOTE | 33138839 | Removed redundant .lake/build (3522M) with cluster_rm.sh for superseded run-33138839-0. Kept logs, sources and measurements. |

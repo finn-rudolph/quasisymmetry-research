@@ -781,7 +781,7 @@ Read in separate calls so no file is truncated.
 
 - X224 started 2026-12-15 14:36 EST. Astra xhigh, 0-1, 5 GB, 5 h, worktree. the shorter fast point argument in 20. Implement X250’s direct contradiction at the fast point in 20.
 
-- X240 paused 15:26, 32a95e5, 252 min remaining. Resume after comparisons. Include preview and stripped logs. Preserve main JOBS and check results at exactly matching workloads.
+- X240 started 2026-12-16 10:58 EST, resumed on 12-13 for 252 min. Review initial measurements. Send longU and longV when ready. Preserve main JOBS.
 
 - X234 proved witnesses 18 and 19 at badd9e5. No new admissions or GAP. Integrated at 831aeff.
 
@@ -877,11 +877,11 @@ Read in separate calls so no file is truncated.
 
 - X214 started 2026-12-16 10:52 EST, resumed on 4-5 for 31 min, Astra xhigh, 5 GB. Apply Pulse.verified from 33144452 and finish the handoff for the five slow comparisons in 28. No new assumptions.
 
-- X227 started 2026-12-16 10:52 EST, resumed on 12-13 for 76 min, Astra xhigh, 5 GB. Fix the type mismatch in TransverseEndBounded.lean on 33144391. Provide a pinned revision for the same cluster build after fixing it. Avoid time spent waiting for cluster results.
+- X227 paused again 10:57 with 71 min left. Corrected speed substitution 15b9395 at 8df7f0a. Await 33272449. Preserve result.md as result_2.md before next resume.
 
 - X225 started 2026-12-16 10:52 EST, resumed on 6-7 for 132 min, Astra xhigh, 5 GB. Verify that the successful output of 33144386 covers your final revision. Finish the report and handoff, including reproducibility hazards for X254. Leave the direct replacement and relocation to X254. Do not regenerate any X209 endpoints in place.
 
-- 16 Dec. X241/even 33144357, X214/pulse 33144452 and X225 33144386 passed. X227 33144391 type mismatch. X219 33138849 quartic OOM. See JOBS. Retain the final caches of these jobs. Removed only six superseded copies of .lake/build. X241/local 33272051, X219 unchanged retry 33272082 at 384 GiB. X224 corrected residual 33272138. X240 ten results and CPU records delivered, longer U 33272142 and V 33272146 submitted. Investigate private Bound bb4, cubic harness and quartic recursion. No mathematical conclusion from incomplete jobs. All six writers resumed 10:49–10:52.
+- 16 Dec. X241/even 33144357, X214/pulse 33144452 and X225 33144386 passed. X227 33144391 type mismatch. X219 33138849 quartic OOM. See JOBS. Retain the final caches of these jobs. Removed only six superseded copies of .lake/build. X241/local 33272051, X219 unchanged retry 33272082 at 384 GiB. X224 corrected residual 33272138. X240 ten results and CPU records delivered, longer U 33272142 and V 33272146 submitted. Investigate private Bound bb4, cubic harness and quartic recursion. No mathematical conclusion from incomplete jobs. Four more superseded .lake/build copies removed, keeping all measurements. X214/applied 33272434, X227 33272449, X224/scalar 33272477. All six writers resumed 10:49–10:52.
 
 ## Cluster
 
