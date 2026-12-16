@@ -1,4 +1,4 @@
-STATUS 11:05 | now: ORCH and X224 import 54ef5ce | since last: n_projection, n_residual and fast_degree proved and axioms clean | next: parent build and report
+STATUS 11:08 | now: DONE, see result.md | since last: parent build passed, 12 inherited obligations, data and X151 replay verified | next: ORCH integration, X224 can use 54ef5ce
 
 16 Dec, stop by 15:42 EST. No INBOX yet. Read X224 through a806e5c.
 For X224 make the unrestricted real-arclength identity available before
