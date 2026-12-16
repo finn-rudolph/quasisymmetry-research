@@ -1,4 +1,4 @@
-Last updated 2026-12-16 15:23 by the orchestrator
+Last updated 2026-12-16 15:25 by the orchestrator
 
 # Round 24: lanes
 
@@ -104,7 +104,11 @@ X266 reserved for [the divergent integer tests in 25](../../swarm/X266/BRIEF.md)
 
 X263 reserved for [the mixed calculations in 14](../../swarm/X263/BRIEF.md) after 13, Astra xhigh.
 
-Next free IDs: M267 (Claude, on hold), X267 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X267 reserved for [the projective curve alternatives in 13](../../swarm/X267/BRIEF.md).
+
+X268 reserved for [the two stationary tests in 20](../../swarm/X268/BRIEF.md).
+
+Next free IDs: M269 (Claude, on hold), X269 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
