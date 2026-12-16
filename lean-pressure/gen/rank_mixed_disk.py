@@ -288,7 +288,7 @@ def represent(key, earlier, val):
                     ["Function.iterate_succ_apply'", 'Function.iterate_zero_apply', 'efd2', 'Data.fd2',
                      'δ_ofNat', 'Derivation.map_one_eq_zero', 'δ_alg'] + differentiate, optional=True)
         defs += ['AlgHom.commutes', 'Algebra.algebraMap_self_apply', 'ev_gG0 H.reg H.hb p']
-        if key.startswith(('N4', 'L4', 'R4')):
+        if key != 'I30':
             defs += ['ev_gG1 H.reg H.hb p', 'H.dg p', 'I30']
     else:
         defs += earlier + SIMP_DELTA

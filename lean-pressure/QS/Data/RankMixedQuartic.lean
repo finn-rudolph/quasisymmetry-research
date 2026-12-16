@@ -182,10 +182,11 @@ theorem rep_W4_31 (H : On d J) : RankDisk.Rep (W4_31 d H.reg.isOpen)
     nsmul_eq_mul, δ_cst, δ_gw H.reg, δ_gv H.reg, δ_gs₀ H.reg H.ric H.hb, δ_gx, δ_gy, δ_gF,
     Nat.cast_ofNat, Nat.cast_one, Nat.reduceSub, Nat.reduceAdd, map_add, map_sub, map_neg, map_zero,
     δ_gG]
-  simp only [W4_31, AlgHom.commutes, Algebra.algebraMap_self_apply, ev_gG0 H.reg H.hb p, map_zero,
-    map_one, map_add, map_sub, map_mul, map_neg, map_pow, map_ofNat, ev_cst, ev_gw H.reg p, ev_gv
-    H.reg p, ev_gx0 H.reg p, ev_gs H.reg p, ev_gF0 H.reg H.hb p, H.hh, H.hj, H.hd, pow_one, pow_zero,
-    mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub, mul_one, one_mul, neg_zero, neg_neg]
+  simp only [W4_31, AlgHom.commutes, Algebra.algebraMap_self_apply, ev_gG0 H.reg H.hb p, ev_gG1 H.reg
+    H.hb p, H.dg p, I30, map_zero, map_one, map_add, map_sub, map_mul, map_neg, map_pow, map_ofNat,
+    ev_cst, ev_gw H.reg p, ev_gv H.reg p, ev_gx0 H.reg p, ev_gs H.reg p, ev_gF0 H.reg H.hb p, H.hh,
+    H.hj, H.hd, pow_one, pow_zero, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    mul_one, one_mul, neg_zero, neg_neg]
   field_simp
   ring
 
@@ -348,10 +349,11 @@ theorem rep_W4_22 (H : On d J) : RankDisk.Rep (W4_22 d H.reg.isOpen)
     nsmul_eq_mul, δ_cst, δ_gw H.reg, δ_gv H.reg, δ_gs₀ H.reg H.ric H.hb, δ_gx, δ_gy, δ_gF,
     Nat.cast_ofNat, Nat.cast_one, Nat.reduceSub, Nat.reduceAdd, map_add, map_sub, map_neg, map_zero,
     δ_gG]
-  simp only [W4_22, AlgHom.commutes, Algebra.algebraMap_self_apply, ev_gG0 H.reg H.hb p, map_zero,
-    map_one, map_add, map_sub, map_mul, map_neg, map_pow, map_ofNat, ev_cst, ev_gw H.reg p, ev_gv
-    H.reg p, ev_gx0 H.reg p, ev_gs H.reg p, ev_gF0 H.reg H.hb p, H.hh, H.hj, H.hd, pow_one, pow_zero,
-    mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub, mul_one, one_mul, neg_zero, neg_neg]
+  simp only [W4_22, AlgHom.commutes, Algebra.algebraMap_self_apply, ev_gG0 H.reg H.hb p, ev_gG1 H.reg
+    H.hb p, H.dg p, I30, map_zero, map_one, map_add, map_sub, map_mul, map_neg, map_pow, map_ofNat,
+    ev_cst, ev_gw H.reg p, ev_gv H.reg p, ev_gx0 H.reg p, ev_gs H.reg p, ev_gF0 H.reg H.hb p, H.hh,
+    H.hj, H.hd, pow_one, pow_zero, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    mul_one, one_mul, neg_zero, neg_neg]
   field_simp
   ring
 
@@ -504,10 +506,11 @@ theorem rep_W4_13 (H : On d J) : RankDisk.Rep (W4_13 d H.reg.isOpen)
     nsmul_eq_mul, δ_cst, δ_gw H.reg, δ_gv H.reg, δ_gs₀ H.reg H.ric H.hb, δ_gx, δ_gy, δ_gF,
     Nat.cast_ofNat, Nat.cast_one, Nat.reduceSub, Nat.reduceAdd, map_add, map_sub, map_neg, map_zero,
     δ_gG]
-  simp only [W4_13, AlgHom.commutes, Algebra.algebraMap_self_apply, ev_gG0 H.reg H.hb p, map_zero,
-    map_one, map_add, map_sub, map_mul, map_neg, map_pow, map_ofNat, ev_cst, ev_gw H.reg p, ev_gv
-    H.reg p, ev_gx0 H.reg p, ev_gs H.reg p, ev_gF0 H.reg H.hb p, H.hh, H.hj, H.hd, pow_one, pow_zero,
-    mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub, mul_one, one_mul, neg_zero, neg_neg]
+  simp only [W4_13, AlgHom.commutes, Algebra.algebraMap_self_apply, ev_gG0 H.reg H.hb p, ev_gG1 H.reg
+    H.hb p, H.dg p, I30, map_zero, map_one, map_add, map_sub, map_mul, map_neg, map_pow, map_ofNat,
+    ev_cst, ev_gw H.reg p, ev_gv H.reg p, ev_gx0 H.reg p, ev_gs H.reg p, ev_gF0 H.reg H.hb p, H.hh,
+    H.hj, H.hd, pow_one, pow_zero, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    mul_one, one_mul, neg_zero, neg_neg]
   field_simp
   ring
 
@@ -630,10 +633,11 @@ theorem rep_W4_04 (H : On d J) : RankDisk.Rep (W4_04 d H.reg.isOpen)
     nsmul_eq_mul, δ_cst, δ_gw H.reg, δ_gv H.reg, δ_gs₀ H.reg H.ric H.hb, δ_gx, δ_gy, δ_gF,
     Nat.cast_ofNat, Nat.cast_one, Nat.reduceSub, Nat.reduceAdd, map_add, map_sub, map_neg, map_zero,
     δ_gG]
-  simp only [W4_04, AlgHom.commutes, Algebra.algebraMap_self_apply, ev_gG0 H.reg H.hb p, map_zero,
-    map_one, map_add, map_sub, map_mul, map_neg, map_pow, map_ofNat, ev_cst, ev_gw H.reg p, ev_gv
-    H.reg p, ev_gx0 H.reg p, ev_gs H.reg p, ev_gF0 H.reg H.hb p, H.hh, H.hj, H.hd, pow_one, pow_zero,
-    mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub, mul_one, one_mul, neg_zero, neg_neg]
+  simp only [W4_04, AlgHom.commutes, Algebra.algebraMap_self_apply, ev_gG0 H.reg H.hb p, ev_gG1 H.reg
+    H.hb p, H.dg p, I30, map_zero, map_one, map_add, map_sub, map_mul, map_neg, map_pow, map_ofNat,
+    ev_cst, ev_gw H.reg p, ev_gv H.reg p, ev_gx0 H.reg p, ev_gs H.reg p, ev_gF0 H.reg H.hb p, H.hh,
+    H.hj, H.hd, pow_one, pow_zero, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    mul_one, one_mul, neg_zero, neg_neg]
   field_simp
   ring
 
