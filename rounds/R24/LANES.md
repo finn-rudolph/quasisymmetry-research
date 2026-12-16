@@ -69,7 +69,7 @@ X260 reserved for [the support estimates in 28](../../swarm/X260/BRIEF.md), Astr
 
 X261 reserved for [moving the generated calculations for 13](../../swarm/X261/BRIEF.md) after 23, Astra xhigh.
 
-Next free IDs: M262 (Claude, on hold), X262 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M263 (Claude, on hold), X263 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -237,3 +237,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X258 | the shared equations for four mixed pole tests in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 13:29, 5 h | REVIEWING. [Projection equations and two open determinant tests](../../swarm/X258/result.md). Astra 22,008,728 tokens. Astra xhigh since 14:09. |
 | X259 | projective directions and the moving conic in 20 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 13:32, 5 h | ENDED. Integration pending. [Principal faces and the moving conic proved](../../swarm/X259/result.md). Astra 31,898,338 tokens. |
 | X254 | moving the large checks for 23 to Data | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 13:41, 5 h | RUNNING. [Brief](../../swarm/X254/BRIEF.md). Justify remaining large files, remove obsolete splits and repair the generator. Await X240 on both endpoints. |
+| X262 | grouping pressure inputs by mathematical identity | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 14:14, 5 h | RUNNING. [Brief](../../swarm/X262/BRIEF.md). Consolidate M213 tables, remove legacy size conditions and check the remaining pressure generators. |
