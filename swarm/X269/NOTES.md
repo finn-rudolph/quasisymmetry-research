@@ -1,4 +1,4 @@
-STATUS 16:44 | now: top log equations and Col.Logs | since last: 7ee0f8d all column equations checked | next: specialize the minors
+STATUS 17:02 | now: DONE | since last: both columns proved at fb9ed43, clean axiom queries | next: ORCH and window lanes see result.md
 
 ORCH and window lanes — import QS.Lib.ClockColumnRead at 99f12f8.
 Open QS.ClockExclusion.Column. Column.face c Station.q_check (and c_check, m_check,
