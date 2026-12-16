@@ -560,3 +560,10 @@ report).
 | 12-16 14:31 | X254/four | SUB | 33300489 | 6e5a610, targeted cached pressure build, 2 cores and 320 GiB, 04:00:00 on mit_preemptable. |
 | 12-16 14:31 | X254/cubic | SUB | 33300497 | 6e5a610, targeted cached pressure build, 2 cores and 128 GiB, 02:00:00 on mit_preemptable. |
 | 12-16 14:31 | X257/fiveClean | SUB | 33300500 | c684289, targeted cached pressure build, 2 cores and 380 GiB, 03:00:00 on mit_preemptable. |
+| 12-16 14:31 | X245/four | NOTE | 33299292 | Removed the redundant .lake/build of run-33299292-0 in pool via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 14:31 | X246/roots | NOTE | 33299290 | Removed the redundant .lake/build of run-33299290-0 in pool via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 14:31 | X254/four | NOTE | 33299286 | Removed the redundant .lake/build of run-33299286-0 in pool via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 14:31 | X254/cubic | NOTE | 33299285 | Removed the redundant .lake/build of run-33299285-0 in pool via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 14:31 | X220/spin7b | NOTE | 33299280 | Removed the redundant .lake/build of run-33299280-0 in pool via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 14:31 | X245/q5 | NOTE | 33299279 | Removed the redundant .lake/build of run-33299279-0 in pool via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 14:31 | X257/fiveClean | NOTE | 33299277 | Removed the redundant .lake/build of run-33299277-0 in pool via cluster_rm.sh. Kept inputs, measurements and logs. |

@@ -84,14 +84,13 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   referee’s qualification for A and shortcut for C. X257 owns the shared rows.
   For 28 use X214’s `slow.md` and first review.
 - X238/link uses X238/jets attempt 1. The older X238 worktree lacks
-  X251's proved `cut_span`. Check the full closure of 27 on the combined revision.
+  X251's proved `cut_span`. Keep link until 33299413 at `0604631` passes
+  with both checks together. Use the resulting section cache for integration.
 - Combine X257/c42, q4 and five caches for the applications at `9e8082f`.
   X219 has X218 and X257 at `7c82298`.
-  X245 at `01b51e1` uses X257’s inputs from `027ae49` except the weights.
-  The first five run uses the old 8 files. X257 merged them into two files
-  at `c684289`, pending 33299277. New draft rows at `f5d2d3a`.
-  Share its replacement with X245 when verified. Retain X257/c42 until
-  the X245 four and five checks and corrected Q5 at `28346e7` finish. X246/windows
+  X257 merged eight inputs into two at `c684289`, pending 33300500.
+  X245 has these files and the draft rows from `f5d2d3a` at `35d6fde`.
+  Retain X257/c42 through the X245 checks and the consolidated X257 job. X246/windows
   at `48790e5` is the cache for the new Data module path.
   Keep X219stage and X219signed. Lake confirmed the signed check at `6a56203`.
 - X238, X258 and X259 await integration. For 21 integrate X219, X220,
@@ -117,9 +116,10 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X257c42, X257q4 and X257weights for the input checks and X224end for 20.
   Check source hashes and let Lake verify freshness. Reclaim redundant
   private builds promptly. The quota report may lag by half an hour.
-  Give pressure_merged.sh a fifth argument `pool` for new jobs. For these
-  jobs `project` links to `pool/out/<id>/<tag>/run-<job>-<attempt>/project`.
-  Remove redundant caches at that location. Keep logs on scratch.
+  Use small batches. Live counts via `du --inodes` beat the delayed quotas.
+  Pool refused file creation at 120k entries. Only use it for the two
+  submitted jobs X262/inputs and X238/joint. Their `project` links to
+  `pool/out/<id>/<tag>/run-<job>-<attempt>/project`. Logs stay on scratch.
 - For the final sandbox see [the replay driver](cluster/pressure_replay.sh).
   Keep `~/lean/mathlib_base` and `~/lean/final_pressure_436` available.
 - The [vacuum comparator diagnosis](../../rounds/R24/N_comparator.md) is separate.
