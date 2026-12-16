@@ -1,4 +1,4 @@
-Last updated 2026-12-16 15:27 by the orchestrator
+Last updated 2026-12-16 15:34 by the orchestrator
 
 # Round 24: lanes
 
@@ -97,8 +97,6 @@ The workstation was suspended 13:46–14:17 EST on 15 Dec. X214, X241, X244, X25
 From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The four unstarted proof briefs moved from M258–M261 to X187–X190.
 
 X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md), Astra xhigh, deferred until full-proof profiling.
-
-X266 reserved for [the divergent integer tests in 25](../../swarm/X266/BRIEF.md).
 
 X263 reserved for [the mixed calculations in 14](../../swarm/X263/BRIEF.md) after 13, Astra xhigh.
 
@@ -276,6 +274,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X254 | moving the large checks for 23 to Data | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 13:41, 5 h | PAUSED. 255 min left. [41 data files](../../swarm/X254/result.md). Cubic passed. Half trial exceeded 320 GiB. Fourth-order trials passed. Await X240 and 33296520. |
 | X262 | grouping pressure inputs by mathematical identity | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 14:14, 5 h | ENDED. Integration pending. [Regrouped inputs, 32 axiom reports and eleven replays passed](../../swarm/X262/result.md). Astra 21,658,599 tokens. |
 | X261 | grouping the transverse calculations for 13 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-16 14:26, 5 h | PAUSED. 251 min left. [Migration comparisons](../../swarm/X261/result.md) at 09b753f. Await 33301253 and then X261/targets at 47b25b0. |
-| X260 | support bounds in the slow branch of 28 | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-16 14:47, 5 h | RUNNING. [Brief](../../swarm/X260/BRIEF.md). Use X255’s common expansion for the two prescribed places. |
+| X260 | support bounds in the slow branch of 28 | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-16 14:47, 5 h | ENDED. Integration pending. [Support bounds proved for both places in both dimensions](../../swarm/X260/result.md). Astra 37,559,535 tokens. |
 | X264 | quartic witnesses and the shared helix for 23, 26 and 29 | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-16 15:05, 5 h | RUNNING. [Brief](../../swarm/X264/BRIEF.md). Prove the two witnesses of 23. Share one helix across the three statements. |
 | X265 | the signed residual in 20 | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 15:27, 5 h | RUNNING. [Brief](../../swarm/X265/BRIEF.md). Prove the signed lift on the boundary and share the regularized identity. |
+| X266 | the divergent integer tests in 25 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 15:34, 5 h | RUNNING. [Brief](../../swarm/X266/BRIEF.md). Prove the three divergent rate tests on the integer jets. |
