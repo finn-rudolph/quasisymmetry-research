@@ -1,0 +1,21 @@
+✔ [7556/7559] Built QS.Proofs.PlaceZeroSignedComplete (35s)
+✔ [7558/7559] Built QS.Proofs.ParticularPlaceZero (29s)
+Build completed successfully (7559 jobs).
+'QS.PressurePlace.SignedZero.Slow.check_raw_h' depends on axioms: [propext]
+'QS.PressurePlace.SignedZero.Slow.carry_h' depends on axioms: [propext]
+'QS.PressurePlace.SignedZero.Slow.h_small' depends on axioms: [propext]
+'QS.PressurePlace.SignedZero.ok_plus_h' depends on axioms: [propext]
+'QS.PressurePlace.SignedZero.plus_h' depends on axioms: [propext]
+'QS.PressurePlace.SignedZero.ok_minus_h' depends on axioms: [propext]
+'QS.PressurePlace.SignedZero.minus_h' depends on axioms: [propext]
+'QS.PressurePlace.Quartic.c42_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.SignedZero.Quartic.exceptional_check' depends on axioms: [propext]
+'QS.PressurePlace.SignedZero.Quartic.jetE_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.SignedZero.Quartic.project_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.SignedZero.Quartic.candidate_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.SignedZero.exceptional_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.SignedZero.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.Orbit.zero_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.Orbit.zero_one_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.Orbit.zero_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.Orbit.zero' depends on axioms: [propext, Classical.choice, Quot.sound]

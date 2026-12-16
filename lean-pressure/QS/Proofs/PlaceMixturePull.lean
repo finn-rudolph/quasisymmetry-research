@@ -164,4 +164,3 @@ theorem specialize (i : ℕ) :
 
 end
 end QS.PressurePlace.LiftJet.Spin.Pull
-

@@ -105,15 +105,18 @@ combine the [higher equations](../swarm/X226/generate_high.py) and
 [elimination](../swarm/X226/late.py) to exclude a graded branch with
 the required angular coordinate.
 
-**Open steps.** [`Path.norm_algebraic`](QS/Proofs/TransverseInvPath.lean)
-still needs the polar equations, the
-[projective classification](QS/Proofs/TransverseAlgFamilies.lean),
-direction tests and the construction and grading of the fast branch.
-[`Path.conclusion`](QS/Proofs/TransverseInvMoving.lean) then uses
-[local tests](QS/Proofs/TransverseInvTests.lean) on the algebraic curve.
-For a place with finite nonzero curvature, `Path.unit_test` is proved.
-In `Path`, `zero_bounds`, `bounded_decay`, `fast_test`, `linear_test`
-and `lift_test` remain open.
+**Polar equations and local tests.** [The polar equations](QS/Proofs/TransverseInvPath.lean#L56)
+and [six local tests](QS/Proofs/TransverseInvTests.lean) are proved. The
+five additional endpoint arguments treat [zero curvature](QS/Proofs/TransverseEndSlowFinal.lean),
+[bounded decay](QS/Proofs/TransverseEndBounded.lean), the [fast](QS/Proofs/TransverseEndFastLocal.lean)
+and [linear](QS/Proofs/TransverseEndLinear.lean) cases, and the
+[lift](QS/Proofs/TransverseEndLift.lean). See the
+[generator map](../swarm/X227/result.md#pointers-for-a-later-data-move).
+
+The audit at `11c9f0d` leaves five obligations for
+[`Path.norm_algebraic`](QS/Proofs/TransverseInvPath.lean) and its use in 13.
+These are [`Projective.curves`](QS/Proofs/TransverseAlgFamilies.lean),
+`Path.no_other`, `Path.iso_limit`, `Path.fast_center` and `Path.fast_grading`.
 
 ## 14. [Binormal kernel with mixed cubic](statements/BinormalMixedRigidity.md)
 

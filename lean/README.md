@@ -109,7 +109,7 @@ A statement missing a hypothesis still compiles and silently means something els
 ## Data
 
 - Data comes from a committed generator in `gen/`, run with `swarm/sw run`; nobody types it. Its register row gives
-  the command and the sha256 of the output. Files stay under 2 MB.
+  the command and the sha256 of the output. Keep related inputs together. Do not split files to meet a size threshold.
 - `MvPolynomial` cannot be evaluated by `#eval`. The generator writes a list of terms, the `MvPolynomial` is built
   from it, and a file in `QS/Tests/` evaluates the list at random rational points and compares with Python's values.
 - **Kernel reduction on large `Nat`s** (`decide +kernel`, a checker): the kernel's caches hash a `Nat` literal by

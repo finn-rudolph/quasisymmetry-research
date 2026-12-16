@@ -1,6 +1,7 @@
 module
 
 public import QS.Proofs.AlgFastBranchVertical
+public import QS.Proofs.AlgFastConicFinish
 
 /-! Outstanding projective tests for X153 P, with precisely the
 two stationary leading terms changed as in X158 §2. All the
@@ -22,11 +23,14 @@ variable {d : PressureData} {J : Set ℝ} {s : ℝ} {h : Chart d J s}
 classification. The square-root cover of the weight-two coordinate
 is used only for the calculation. -/
 theorem principal_faces (h : Chart d J s) (v : Place (polar h).k (polar h).G) :
-    Face (polar h) v := sorry
+    Face (polar h) v := Conic20.faces h v
 
 /-- Nonstationary A, with nonvanishing angular velocity. -/
 theorem Angle.moving (f : FiniteFace (polar h) v) (g : Angle (polar h) v)
-    (ht : ¬ v.Small (1+(polar h).v^2)) (hb : ¬ v.Small (polar h).B) : False := sorry
+    (ht : ¬ v.Small (1+(polar h).v^2)) (hb : ¬ v.Small (polar h).B) : False := by
+  -- The finite-chart dichotomy holds even without the conic equations.
+  let _ := g
+  exact (Conic20.finite_choice f).elim ht hb
 
 /-- The two zero-velocity points of A with v²=1. -/
 theorem Angle.axis (f : FiniteFace (polar h) v) (g : Angle (polar h) v)

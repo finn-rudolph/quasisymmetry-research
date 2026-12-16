@@ -195,4 +195,3 @@ theorem riccati :
 end Fit
 end
 end QS.PressurePlace.LiftJet.Line.Taylor.Bounded
-

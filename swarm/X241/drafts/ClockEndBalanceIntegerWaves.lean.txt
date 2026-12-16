@@ -1,0 +1,114 @@
+module
+
+public import QS.Lib.ClockEndBalanceIntegerPhase
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
+
+/-!
+# Normalized oscillators in the two integer projections
+
+Keep the two frequencies separate. All matched growing frequencies
+inherit the required precision from the speed, with the exact
+derivative identity for computing their projected coefficients.
+-/
+
+@[expose] public section
+
+namespace QS.ClockCurve.Curve.IntegerJet
+
+open ActiveClock IntermediateField LaurentSeries TaylorField MomentField
+open scoped ComplexConjugate
+
+noncomputable section
+
+def forward (u : Curve) (j i l : ℕ) := c (u.amp j i)*u.z^i/u.k^l
+def backward (u : Curve) (j i l : ℕ) := c (conj (u.amp j i))*u.z⁻¹^i/u.k^l
+
+variable {u : Curve} {w : EndPlace u} {m d j i l : ℕ}
+
+theorem split_cos (hj : j ≤ 4) (hm : TransportPairs.slot j i) :
+    u.cosMode j i/u.k^l = forward u j i l + backward u j i l := by
+  have hh := u.plus hj hm
+  have hr := u.minus hj hm
+  rw [map_mul,map_ofNat] at hh hr
+  unfold forward backward
+  linear_combination (u.k^l)⁻¹*(hh+hr)/2
+
+theorem split_sin (hj : j ≤ 4) (hm : TransportPairs.slot j i) :
+    u.sinMode j i/u.k^l = c (-Complex.I)*forward u j i l + c Complex.I*backward u j i l := by
+  have hh := u.plus hj hm
+  have hr := u.minus hj hm
+  rw [map_mul,map_ofNat] at hh hr
+  unfold forward backward
+  rw [map_neg]
+  linear_combination (u.k^l)⁻¹*(-c Complex.I*(hh-hr)/2+u.sinMode j i*ci_sq)
+
+theorem forward_alg : forward u j i l ∈ u.E :=
+  div_mem (mul_mem (C_mem _ _) (pow_mem u.E_z i)) (pow_mem u.state.1 l)
+
+theorem forward_D :
+    derivative ℂ (forward u j i l) =
+      (c (Complex.I*(i*u.n))-c (l:ℂ)*u.P)*forward u j i l := by
+  have he : derivative ℂ (u.k^l) = c (l:ℂ)*u.P*u.k^l := by
+    cases l with
+    | zero => rw [pow_zero,derivative_one,Nat.cast_zero,map_zero,zero_mul,zero_mul]
+    | succ l =>
+      rw [derivative_pow,map_natCast,Nat.cast_succ,P,pow_succ]
+      have hk := u.nk
+      field_simp
+  unfold forward
+  rw [div_eq_mul_inv,derivative_mul,derivative_mul,derivative_C,u.Dzpow,
+    derivative_inv (pow_ne_zero _ u.nk),he]
+  have hk := pow_ne_zero l u.nk
+  field_simp
+  <;> ring
+
+theorem forward_bound (w : EndPlace u) :
+    OrdGe w.o (forward u j i l) (i*w.o u.z-l*w.o u.k) := by
+  have he := w.law.ge_div (w.law.ge_mul (w.mem.mp (w.const (u.amp j i)))
+    (OrdGe.of_eq (w.law.pow u.nz i))) (pow_ne_zero l u.nk)
+  rwa [zero_add,w.law.pow u.nk] at he
+
+theorem backward_bound (w : EndPlace u) :
+    OrdGe w.o (backward u j i l) (i*(-w.o u.z)-l*w.o u.k) := by
+  have he := w.law.ge_div (w.law.ge_mul (w.mem.mp (w.const (conj (u.amp j i))))
+    (OrdGe.of_eq (w.law.pow (inv_ne_zero u.nz) i))) (pow_ne_zero l u.nk)
+  rwa [zero_add,w.law.pow u.nk,w.law.inv u.nz] at he
+
+variable (J : IntegerJet w m d)
+
+theorem backward_good (hm : TransportPairs.slot j i) (hh : J.cut ≤ -(l:ℚ)*w.o u.k) :
+    J.Good (backward u j i l) := by
+  have hi : 0 < (i:ℚ) := by exact_mod_cast hm.1
+  exact ⟨0,0,_,Higher.of_ge (backward_bound w) (by
+    linarith [mul_pos hi (neg_pos.mpr w.pole)]),by simp⟩
+
+theorem forward_good (hp : J.Good u.P) (he : l*w.index u.k = i) :
+    J.Good (forward u j i l) := by
+  have h₀ : forward u j i l ∈ w.reg := by
+    rw [w.mem]
+    apply (forward_bound w).mono
+    rw [EndPlace.index,← mul_div_assoc,div_eq_iff w.pole.ne] at he
+    rw [he,sub_self]
+  obtain ⟨v,hv⟩ := w.regular_value forward_alg h₀
+  apply J.mode hp forward_alg hv (q := -(l:ℂ))
+  have hf : Complex.I*((i:ℂ)*u.n) = (l:ℂ)*J.freq := by
+    have he' : (l:ℂ)*(w.index u.k:ℂ) = i := by exact_mod_cast he
+    rw [← he',freq,EndPlace.rate]
+    ring
+  rw [forward_D,hf,map_mul,map_neg]
+  ring
+
+theorem matched (hp : J.Good u.P) (hj : j ≤ 4) (hm : TransportPairs.slot j i)
+    (he : l*w.index u.k = i) (hh : J.cut ≤ -(l:ℚ)*w.o u.k) :
+    J.Good (u.cosMode j i/u.k^l) ∧ J.Good (u.sinMode j i/u.k^l) := by
+  have hg := J.forward_good (j := j) hp he
+  have hb := J.backward_good hm hh
+  rw [split_cos hj hm,split_sin hj hm]
+  exact ⟨hg.add hb,((J.fixed _).mul hg).add ((J.fixed _).mul hb)⟩
+
+end
+
+end QS.ClockCurve.Curve.IntegerJet

@@ -73,4 +73,3 @@ theorem Legal.ok {a : ℕ → ℂ} {g : ℤ} (l : Legal a g) {e : Formula}
 
 end
 end QS.PressurePlace.LiftJet.Cross
-
