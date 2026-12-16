@@ -32,9 +32,9 @@ namespace Pivot
 variable {s : Kind} (p : Pivot s)
 
 def det := p.a*p.d-p.b*p.c
-def dz (u v : P s) :=
+def dz (u v : QS.ClockProfile.P s) :=
   P.mul (P.sub (P.mul (P.con p.b) v) (P.mul (P.con p.d) u)) (P.con (s.recip p.det))
-def dy (u v : P s) :=
+def dy (u v : QS.ClockProfile.P s) :=
   P.mul (P.sub (P.mul (P.con p.c) u) (P.mul (P.con p.a) v)) (P.con (s.recip p.det))
 
 /-- The order bounds concern only the solve, never an input variable. -/
@@ -49,14 +49,15 @@ theorem maps (m : ℕ) :
     hz.rat (s.pivot m).a = M.a ∧ hz.rat (s.pivot m).b = M.b ∧
     hz.rat (s.pivot m).c = M.c ∧ hz.rat (s.pivot m).d = M.d := by
   by_cases e : m = 3 <;> simp [Jet.pivot,Jet.qp,Jet.qy,Jet.cp,Jet.cy,Kind.pivot,
-    Kind.Root.input, e]
+    Kind.Root.input, e, map_ofNat]
 
-theorem solve (hm : 2 ≤ m) (hu : m ≤ 6) (u v : P s) :
+theorem solve (hm : 2 ≤ m) (hu : m ≤ 6) (u v : QS.ClockProfile.P s) :
     let M := Jet.pivot (hz.input x) m
     P.val hz x ((s.pivot m).dz u v) = M.dz (P.val hz x u) (P.val hz x v) ∧
     P.val hz x ((s.pivot m).dy u v) = M.dy (P.val hz x u) (P.val hz x v) := by
   obtain ⟨ha,hb,hc,hd⟩ := maps hz x m
-  simp only [dz,dy,P.val_mul,P.val_sub,P.val_con,hz.inverse (units s hm hu),det,
+  simp only [dz,dy,P.val_mul,P.val_sub,P.val_con,hz.inverse (units s hm hu)]
+  simp only [det,
     map_sub,map_mul,ha,hb,hc,hd,Jet.Matrix2.dz,Jet.Matrix2.dy,
     Jet.Matrix2.determinant,div_eq_mul_inv,and_self]
 
@@ -84,20 +85,21 @@ def tilt (t : State s) (m : ℕ) : State s :=
 def phase (t : State s) (m : ℕ) : State s :=
   {t with P := J.bump m t.P (P.neg (t.link m))}
 
-def complete (t : State s) (m : ℕ) (u v : P s) : State s :=
-  {t with P := J.bump m t.P (P.mul (P.num ↑m) u),
+def complete (t : State s) (m : ℕ) (u v : QS.ClockProfile.P s) : State s :=
+  {t with
+    P := J.bump m t.P (P.mul (P.num ↑m) u),
     y := J.bump m t.y v, z := J.bump m t.z u}
 
-def first (t : State s) (m : ℕ) (I : P s) : P s :=
+def first (t : State s) (m : ℕ) (I : QS.ClockProfile.P s) : QS.ClockProfile.P s :=
   if m = 3 then P.sub (t.H 3) (P.mul s.next s.E)
   else J.mul (J.pow t.U 2) (t.quad I) m
 
-def finish (t : State s) (m : ℕ) (I : P s) : State s :=
+def finish (t : State s) (m : ℕ) (I : QS.ClockProfile.P s) : State s :=
   let u := t.first m I
   let v := t.cub I m
   t.complete m ((s.pivot m).dz u v) ((s.pivot m).dy u v)
 
-def step (t : State s) (m : ℕ) (I : P s) :=
+def step (t : State s) (m : ℕ) (I : QS.ClockProfile.P s) :=
   ((t.tilt m).phase m).finish m I
 
 end State
@@ -130,13 +132,13 @@ theorem phase (m : ℕ) : Tracks hz x (r.phase m) (Jet.phase m t) := by
   refine ⟨h.x₁,h.P.bump m ?_,h.y,h.z₁⟩
   rw [P.val_neg,h.link m]
 
-theorem complete (m : ℕ) {u v : P s} {a b : ℂ} (ha : P.val hz x u = a)
+theorem complete (m : ℕ) {u v : QS.ClockProfile.P s} {a b : ℂ} (ha : P.val hz x u = a)
     (hb : P.val hz x v = b) :
     Tracks hz x (r.complete m u v) (Jet.complete m t a b) := by
   refine ⟨h.x₁,h.P.bump m ?_,h.y.bump m hb,h.z₁.bump m ha⟩
   rw [P.val_mul,P.val_num,Int.cast_natCast,ha]
 
-variable {I : P s} {a : ℂ} (hi : P.val hz x I = a)
+variable {I : QS.ClockProfile.P s} {a : ℂ} (hi : P.val hz x I = a)
 include hi
 
 theorem first (m : ℕ) :

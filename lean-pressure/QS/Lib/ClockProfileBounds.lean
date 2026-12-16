@@ -28,7 +28,7 @@ variable {s : Kind}
 
 theorem total_monomial (a : s.O) (i j : ℕ) :
     s.totalMap (C (C a * X^i) * X^j) = C (C a * X^i) * X^(i+j) := by
-  simp [totalMap,mul_pow,pow_add,mul_assoc]
+  simp [totalMap,Polynomial.eval₂_pow,mul_pow,pow_add,mul_assoc]
 
 theorem root_monomial (a b : s.O) (i j : ℕ) :
     s.rootMap b (C (C a * X^i) * X^j) = C (C (a*b^i)) * X^j := by
@@ -48,13 +48,14 @@ theorem total_coeff (p : s.Biv) (i j : ℕ) :
       by_cases h : i = k
       · subst i
         simp
-      · split <;> split <;> simp [Polynomial.coeff_C_mul_X_pow,h]
+      · split <;> split <;> simp [h]
 
 theorem total_bound {p : s.Biv} {t : ℕ} (ht : (s.totalMap p).natDegree ≤ t) (j : ℕ) :
     (p.coeff j).natDegree ≤ t - j := by
   apply Polynomial.natDegree_le_iff_coeff_eq_zero.mpr
   intro i hi
-  rw [← total_coeff,Polynomial.coeff_eq_zero_of_natDegree_lt (by omega),Polynomial.coeff_zero]
+  have he : (s.totalMap p).natDegree < i + j := by omega
+  rw [← total_coeff,Polynomial.coeff_eq_zero_of_natDegree_lt he,Polynomial.coeff_zero]
 
 theorem vanish {a : s.O} {p : s.Biv} {w : ℕ} (hw : (s.rootMap a p).natDegree < w) :
     (p.coeff w).eval a = 0 := by
@@ -108,13 +109,18 @@ theorem poly_shift (u : Mode s) (p : Cell s) :
 def table (u : Mode s) (m : Minor) : Square s :=
   Matrix.of fun i j => u.shift (P.cell (s.row (m.row i)) j)
 
+private theorem det_map {R : Type} [CommRing R] (f : R →+* R)
+    (A : Matrix (Fin 20) (Fin 20) R) : f A.det = (A.map f).det :=
+  RingHom.map_det f A
+
 theorem bound [IsDomain s.O] {u : Mode s} {m : Minor} {n : ℕ} {p : Plan s}
     (hv : p.valid n (u.table m) = true) : (u.hom (s.minor m)).natDegree ≤ n := by
-  rw [Kind.minor,RingHom.map_det]
+  have hd : u.hom (s.minor m) = ((s.mat.submatrix m.row id).map u.hom).det :=
+    det_map (R := s.Biv) u.hom (s.mat.submatrix m.row id)
   have he : (s.mat.submatrix m.row id).map u.hom = (u.table m).map Cell.poly := by
     ext i j : 1
     exact (poly_shift u _).symm
-  rw [he]
+  rw [hd,he]
   exact Plan.sound hv
 
 end Mode
@@ -139,11 +145,17 @@ theorem sound [IsDomain s.O] {v : Trials s} {m : Minor} (h : v.valid m = true) :
     (s.minor m).natDegree ≤ m.height ∧
     (∀ i, ((s.minor m).coeff i).natDegree ≤ m.total - i) ∧
     s.factor ∣ (s.minor m).coeff m.height := by
-  simp only [valid,Bool.and_eq_true] at h
-  have hp : 0 < m.height := by cases m <;> decide
-  exact ⟨Mode.bound h.1.1.2, Kind.total_bound (Mode.bound h.1.1.1),
-    Kind.top_factor ((Mode.bound h.1.2).trans_lt (by omega))
-      ((Mode.bound h.2).trans_lt (by omega))⟩
+  unfold valid at h
+  obtain ⟨h,hb⟩ := Bool.and_eq_true_iff.mp h
+  obtain ⟨h,ha⟩ := Bool.and_eq_true_iff.mp h
+  obtain ⟨ht,hw⟩ := Bool.and_eq_true_iff.mp h
+  have hp : m.height-1 < m.height := by cases m <;> decide
+  have e₁ := Mode.bound (u := Mode.total) (m := m) ht
+  have e₂ := Mode.bound (u := Mode.height) (m := m) hw
+  have e₃ := Mode.bound (u := Mode.root s.aRoot) (m := m) ha
+  have e₄ := Mode.bound (u := Mode.root s.bRoot) (m := m) hb
+  exact ⟨e₂, Kind.total_bound (p := s.minor m) e₁,
+    Kind.top_factor (p := s.minor m) (e₃.trans_lt hp) (e₄.trans_lt hp)⟩
 
 end Trials
 end QS.ClockProfile

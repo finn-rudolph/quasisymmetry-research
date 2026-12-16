@@ -101,8 +101,8 @@ theorem val {z : ℂ} (hz : s.Root z) (x : Point) (l : Cell s) :
     rcases t with ⟨i,j,a⟩
     rw [sparse,P.val_push,ih,poly,map_add,hz.lift_eq]
     congr 1
-    simp [Mon.val,Kind.Root.eval,mul_pow]
-    <;> ring
+    simp [Mon.val,Kind.Root.eval,Polynomial.eval₂_pow,mul_pow]
+    ring
 
 end Cell
 
@@ -172,7 +172,7 @@ theorem annihilate {z : ℂ} {hz : s.Root z} {x : Point} {p : P s}
   have h := eq_of_sub (hz := hz) (x := x) ht
   rw [val_sum,List.map_ofFn,List.sum_ofFn,val_mul,hp,mul_zero] at h
   refine Eq.trans (Finset.sum_congr rfl fun j _ => ?_) h
-  simp [Function.comp_def,recombine,Cell.val,apply_ite (val hz x)]
+  simp [recombine,Cell.val,apply_ite (val hz x)]
 
 end P
 end QS.ClockProfile

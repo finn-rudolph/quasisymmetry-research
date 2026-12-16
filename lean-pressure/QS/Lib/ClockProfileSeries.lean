@@ -63,7 +63,7 @@ theorem one : Rep hz x (J.scalar (P.con 1)) 1 := by
 theorem indet : Rep hz x J.indet X := by
   intro i
   simp only [J.indet,Polynomial.coeff_X]
-  split <;> simp_all
+  split <;> simp_all [eq_comm]
 
 theorem add (h : Rep hz x f p) (e : Rep hz x g q) :
     Rep hz x (J.add f g) (p+q) := by
@@ -86,6 +86,7 @@ theorem mul (h : Rep hz x f p) (e : Rep hz x g q) :
     Finset.Nat.sum_antidiagonal_eq_sum_range_succ (fun j k => p.coeff j * q.coeff k),
     ← List.sum_toFinset _ (show (List.range (i+1)).Nodup from List.nodup_range),
     List.toFinset_range]
+  unfold Rep at h e
   simp only [Function.comp_def,P.val_mul,h,e]
 
 theorem pow (h : Rep hz x f p) (n : ℕ) : Rep hz x (J.pow f n) (p^n) := by

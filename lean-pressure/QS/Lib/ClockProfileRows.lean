@@ -49,13 +49,13 @@ def geom : ℕ → J s
 def U := r.geom 7
 def H := mul (pow r.U 2) r.body
 
-def cos (m : ℕ) (u : P s) := mul (mul (scalar u) (pow r.z m))
+def cos (m : ℕ) (u : QS.ClockProfile.P s) := mul (mul (scalar u) (pow r.z m))
   (sub (scalar (P.con 1)) (mul (scalar (P.pow s.E m)) (pow indet (2*m))))
 
-def sin (m : ℕ) (u : P s) := mul (mul (scalar u) (pow r.z m))
+def sin (m : ℕ) (u : QS.ClockProfile.P s) := mul (mul (scalar u) (pow r.z m))
   (add (scalar (P.con 1)) (mul (scalar (P.pow s.E m)) (pow indet (2*m))))
 
-def slot (I : P s) (i : ℕ) : J s :=
+def slot (I : QS.ClockProfile.P s) (i : ℕ) : J s :=
   if i < 4 then scalar (P.con 1) else if i = 4 then neg r.x else
   if i < 12 then D^[i-5] r.p else if i < 19 then r.dy^[i-12] r.y else
   if i = 19 then r.cos 1 s.A else if i = 20 then r.sin 1 s.A else
@@ -67,9 +67,9 @@ def slot (I : P s) (i : ℕ) : J s :=
   scalar (if i = 25 then s.b₂₀ else if i = 27 then s.b₀₂ else
     if i = 28 then s.c₃₀ else if i = 30 then s.amp else if i = 37 then s.pp else [])
 
-def quad (I : P s) := read (r.slot I) (Jet.codes 2 jet_Q2_0)
-def cub (I : P s) := read (r.slot I) (Jet.codes 3 jet_C_0)
-def mix (I : P s) := read (r.slot I) (Jet.codes 2 jet_M_0)
+def quad (I : QS.ClockProfile.P s) := read (r.slot I) (Jet.codes 2 jet_Q2_0)
+def cub (I : QS.ClockProfile.P s) := read (r.slot I) (Jet.codes 3 jet_C_0)
+def mix (I : QS.ClockProfile.P s) := read (r.slot I) (Jet.codes 2 jet_M_0)
 
 end State
 
@@ -84,6 +84,14 @@ structure Tracks (hz : s.Root z) (x : Point) (r : State s) (t : Jet.State) : Pro
 theorem J.Rep.two : J.Rep hz x (J.scalar (P.num 2)) 2 := by
   rw [← map_ofNat (C : ℂ →+* Polynomial ℂ)]
   apply J.Rep.scalar; simp
+
+theorem J.Rep.branch {e : Prop} [Decidable e] {u v : J s} {p q : Polynomial ℂ}
+    (yes : J.Rep hz x u p) (no : ¬e → J.Rep hz x v q) :
+    J.Rep hz x (if e then u else v) (if e then p else q) := by
+  by_cases he : e
+  · rw [ite_eq_left he,ite_eq_left he]; exact yes
+  rw [ite_eq_right he,ite_eq_right he]
+  exact no he
 
 namespace Tracks
 open J
@@ -106,7 +114,7 @@ theorem body : Rep hz x r.body (t.body (hz.input x)) := by
     ((Rep.scalar ?_).mul (h.y.pow 2))).sub (Rep.scalar ?_)).sub
     ((Rep.scalar ?_).mul ((Rep.one.sub (h.x₁.pow 2)).add
       ((Rep.scalar ?_).mul (h.hvar.pow 4)))))
-  all_goals simp [Kind.Root.input] <;> ring
+  all_goals simp [Kind.Root.input,div_eq_mul_inv]
 
 theorem geom (n : ℕ) :
     Rep hz x (r.geom n) (∑ i ∈ Finset.range n, (1-t.z)^i) := by
@@ -122,13 +130,13 @@ theorem U : Rep hz x r.U t.U := h.geom 7
 
 theorem H : Rep hz x r.H (t.H (hz.input x)) := (h.U.pow 2).mul h.body
 
-theorem cos (m : ℕ) {u : P s} {a : ℂ} (ha : P.val hz x u = a) :
+theorem cos (m : ℕ) {u : QS.ClockProfile.P s} {a : ℂ} (ha : P.val hz x u = a) :
     Rep hz x (r.cos m u) (t.cos (hz.input x) m a) := by
   refine ((Rep.scalar ha).mul (h.z₁.pow m)).mul
     (Rep.one.sub ((Rep.scalar ?_).mul (Rep.indet.pow (2*m))))
   simp [Kind.Root.input]
 
-theorem sin (m : ℕ) {u : P s} {a : ℂ} (ha : P.val hz x u = a) :
+theorem sin (m : ℕ) {u : QS.ClockProfile.P s} {a : ℂ} (ha : P.val hz x u = a) :
     Rep hz x (r.sin m u) (t.sin (hz.input x) m a) := by
   refine ((Rep.scalar ha).mul (h.z₁.pow m)).mul
     (Rep.one.add ((Rep.scalar ?_).mul (Rep.indet.pow (2*m))))
@@ -146,41 +154,26 @@ theorem dy (i : ℕ) : Rep hz x (r.dy^[i] r.y) (t.dy^[i] t.y) := by
     rw [Function.iterate_succ_apply',Function.iterate_succ_apply']
     exact ih.D.add (h.P.mul ih)
 
-variable {I : P s} {a : ℂ} (hi : P.val hz x I = a)
+variable {I : QS.ClockProfile.P s} {a : ℂ} (hi : P.val hz x I = a)
 include hi
 
 theorem slot (i : ℕ) : Rep hz x (r.slot I i) (t.slot (hz.input x) a i) := by
   unfold State.slot Jet.State.slot
-  split
-  · exact Rep.one
-  split
-  · exact h.x₁.neg
-  split
-  · exact h.flow _
-  split
-  · exact h.dy _
-  split
-  · exact h.cos 1 (hz.A x)
-  split
-  · exact h.sin 1 (hz.A x)
-  split
-  · exact h.cos 2 ((P.val_con _ _ _).trans (hz.B x))
-  split
-  · exact h.sin 2 ((P.val_con _ _ _).trans (hz.B x))
-  split
-  · exact h.cos 3 ((P.val_con _ _ _).trans (hz.G x))
-  split
-  · exact Rep.scalar (hz.W x)
-  split
-  · exact Rep.scalar hi
-  split
-  · exact h.hvar
-  split
-  · exact Rep.scalar (hz.F x)
-  split
-  · exact Rep.scalar (P.val_con _ _ _)
-  split
-  · exact Rep.scalar ((P.val_con _ _ _).trans hz.ig)
+  refine Rep.branch Rep.one fun _ => ?_
+  refine Rep.branch h.x₁.neg fun _ => ?_
+  refine Rep.branch (h.flow _) fun _ => ?_
+  refine Rep.branch (h.dy _) fun _ => ?_
+  refine Rep.branch (h.cos 1 (hz.A x)) fun _ => ?_
+  refine Rep.branch (h.sin 1 (hz.A x)) fun _ => ?_
+  refine Rep.branch (h.cos 2 ((P.val_con _ _ _).trans (hz.B x))) fun _ => ?_
+  refine Rep.branch (h.sin 2 ((P.val_con _ _ _).trans (hz.B x))) fun _ => ?_
+  refine Rep.branch (h.cos 3 ((P.val_con _ _ _).trans (hz.G x))) fun _ => ?_
+  refine Rep.branch (Rep.scalar (hz.W x)) fun h35 => ?_
+  refine Rep.branch (Rep.scalar hi) fun h36 => ?_
+  refine Rep.branch h.hvar fun _ => ?_
+  refine Rep.branch (Rep.scalar (hz.F x)) fun _ => ?_
+  refine Rep.branch (Rep.scalar (P.val_con _ _ _)) fun _ => ?_
+  refine Rep.branch (Rep.scalar ((P.val_con _ _ _).trans hz.ig)) fun _ => ?_
   apply Rep.scalar
   unfold Scaled.profile
   split
@@ -191,7 +184,6 @@ theorem slot (i : ℕ) : Rep hz x (r.slot I i) (t.slot (hz.input x) a i) := by
   · exact hz.c₃₀ x
   split
   · exact hz.amp x
-  simp_all only [ite_false]
   split
   · exact hz.pp x
   · rfl

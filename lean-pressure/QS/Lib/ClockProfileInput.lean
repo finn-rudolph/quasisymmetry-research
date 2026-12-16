@@ -87,31 +87,32 @@ theorem inverse {u : s.K} (h : u * s.recip u = 1) :
 @[simp] theorem amp : val hz x s.amp = x.c := by simp [Kind.amp,Mon.val]
 
 theorem Δ : hz.rat s.Δ = (hz.input x).params.Δ := by
-  simp [Kind.Δ,Scaled.Δ,Jet.Input.params,input]
-  <;> ring
+  simp [map_ofNat,Kind.Δ,Scaled.Δ,Jet.Input.params,input]
+  ring
 
 theorem D₀ : hz.rat s.D₀ = (hz.input x).params.D₀ := by
   rw [Kind.D₀,map_sub,map_add,map_mul,hz.Δ x,map_ofNat,map_ofNat]
   rfl
 
 theorem B : hz.rat s.B = (hz.input x).params.B := by
-  simp [Kind.B,hz.D₀ x,Scaled.B,Jet.Input.params,input]
-  <;> ring
+  simp [map_ofNat,Kind.B,hz.D₀ x,Scaled.B,Jet.Input.params,input]
+  ring
 
 theorem G : hz.rat s.G = (hz.input x).params.G := by
-  simp [Kind.G,hz.B x,Scaled.G,Jet.Input.params,input]
-  <;> ring
+  simp [map_ofNat,Kind.G,hz.B x,Scaled.G,Jet.Input.params,input]
+  ring
 
 theorem top : hz.rat s.top = (hz.input x).params.top (hz.input x).a := by
   simp [Kind.top,Scaled.top,input,Jet.Input.params]
 
 theorem A : val hz x s.A = (hz.input x).params.A := by
-  simp [Kind.A,hz.D₀ x,Scaled.A,Jet.Input.params,input]
-  <;> ring
+  simp [map_ofNat,Kind.A,hz.D₀ x,Scaled.A,Jet.Input.params,input]
+  left
+  ring
 
 theorem pp : val hz x s.pp = (hz.input x).params.pp := by
-  simp [Kind.pp,hz.D₀ x,Scaled.pp,Jet.Input.params,input]
-  <;> ring
+  simp [map_ofNat,Kind.pp,hz.D₀ x,Scaled.pp,Jet.Input.params,input]
+  ring
 
 theorem b₀₂ : val hz x s.b₀₂ = (hz.input x).params.b₀₂ := by
   rw [Kind.b₀₂,val_mul,val_sub,val_con,val_con,hz.pp,hz.D₀ x,scalar,Scaled.b₀₂]
@@ -122,12 +123,12 @@ theorem b₂₀ : val hz x s.b₂₀ = (hz.input x).params.b₂₀ := by
   rw [Kind.b₂₀,val_sub,val_con,hz.b₀₂,hz.Δ x,Scaled.b₂₀]
 
 theorem c₃₀ : val hz x s.c₃₀ = (hz.input x).params.c₃₀ := by
-  simp [Kind.c₃₀,Scaled.c₃₀,Jet.Input.params,input]
-  <;> ring
+  simp [map_ofNat,Kind.c₃₀,Scaled.c₃₀,Jet.Input.params,input]
+  ring
 
 theorem next : val hz x s.next =
     (hz.input x).params.next (hz.input x).a (hz.input x).b := by
-  simp [Kind.next,Scaled.next,Jet.Input.params,input]
+  simp [map_ofNat,Kind.next,Scaled.next,Jet.Input.params,input]
 
 end Root
 
@@ -146,17 +147,17 @@ theorem fast_input {g : ℂ} (hz : fast.Root (1228*g)) (x : Point) :
   have h : hz.rat fast.g = g := by
     change ((0 : ℚ) : ℂ) + ((1 / (fast.c : ℚ) : ℚ) : ℂ)*(1228*g) = g
     norm_num [c]
-    <;> ring
-  simp [Root.input, Jet.fast, d₀, h, a₀, b₀]
-  <;> ring
+    ring
+  simp [map_ofNat,Root.input, Jet.fast, d₀, h, a₀, b₀]
+  ring
 
 theorem linear_input {g : ℂ} (hz : linear.Root (8497225*g)) (x : Point) :
     hz.input x = Jet.linear g x.D x.W x.E x.F x.c := by
   have h : hz.rat linear.g = g := by
     change ((0 : ℚ) : ℂ) + ((1 / (linear.c : ℚ) : ℚ) : ℂ)*(8497225*g) = g
     norm_num [c]
-    <;> ring
-  simp [Root.input, Jet.linear, d₀, h, a₀, b₀]
+    ring
+  simp [map_ofNat,Root.input, Jet.linear, d₀, h, a₀, b₀]
 
 end Kind
 end QS.ClockProfile

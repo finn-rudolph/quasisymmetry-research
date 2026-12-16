@@ -22,8 +22,8 @@ namespace Minor
 
 def row : Minor → Fin 20 → Fin 22
   | f, i => ⟨i.val,by omega⟩
-  | h, i => ⟨if i.val < 2 then i.val else if i.val < 5 then i.val+1 else i.val+2,by omega⟩
-  | k, i => ⟨if i.val < 18 then i.val else i.val+1,by omega⟩
+  | h, i => ⟨if i.val < 2 then i.val else if i.val < 5 then i.val+1 else i.val+2,by split_ifs <;> omega⟩
+  | k, i => ⟨if i.val < 18 then i.val else i.val+1,by split_ifs <;> omega⟩
 
 def total : Minor → ℕ
   | f => 37
@@ -47,7 +47,7 @@ def degreeTest : Prop :=
     decide (t.1.R = 0 ∧ t.1.E+t.1.c+t.1.F ≤ 3)) = true
 
 def select (i : Fin 22) : Fin s.rows.length :=
-  ⟨if i.val < 20 then i.val / 4 else i.val - 15,by change _ < 7; omega⟩
+  ⟨if i.val < 20 then i.val / 4 else i.val - 15,by change _ < 7; split <;> omega⟩
 
 def multiplier (i : Fin 22) : Mon :=
   if i.val < 20 then
@@ -90,7 +90,7 @@ theorem minor_zero (ht : s.pivotTest) (hc : s.cellTest) (h : Jet.Eight (hz.input
   have hw : w 0 = 1 := by
     change (if (0 : Fin 20) = 3 then b else 1) * Mon.val x.shift {} = 1
     simp
-  rw [minor,RingHom.map_det]
+  rw [minor,(hz.eval x).map_det (s.mat.submatrix m.row id)]
   by_contra hd
   have hz' : ((s.mat.submatrix m.row id).map (hz.eval x)).mulVec w = 0 := by
     funext i

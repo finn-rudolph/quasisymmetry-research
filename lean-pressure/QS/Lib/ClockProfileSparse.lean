@@ -123,10 +123,10 @@ theorem val_merge (i : ℕ) (p q : P s) :
     | (m,a)::l,(n,b)::r =>
       rw [merge]
       split
-      · rw [val_cons,ih,val_cons,add_assoc]
+      · simp only [val_cons,ih,add_assoc]
       split
       · next h => subst n; rw [val_push,map_add,ih,val_cons,val_cons]; ring
-      · rw [val_cons,ih,val_cons]; ring
+      · simp only [val_cons,ih]; ring
 
 @[simp] theorem val_add (p q : P s) :
     val hz x (add p q) = val hz x p + val hz x q := val_merge hz x _ p q
@@ -161,7 +161,8 @@ theorem val_mulAux (q p : P s) : val hz x (mulAux q p) = val hz x p * val hz x q
 @[simp] theorem val_mul (p q : P s) :
     val hz x (mul p q) = val hz x p * val hz x q := by
   unfold mul
-  split <;> rw [val_mulAux] <;> exact mul_comm _ _
+  split <;> rw [val_mulAux]
+  exact mul_comm _ _
 
 @[simp] theorem val_con (a : s.K) : val hz x (con a) = hz.rat a := by
   simp [con,val_push]

@@ -27,8 +27,11 @@ theorem get_eq (i j : ℕ) (l : Cell s) :
   | nil => simp [get,poly]
   | cons t l ih =>
     rcases t with ⟨u,v,a⟩
-    by_cases h : j = v <;> by_cases k : i = u <;>
-      simp [poly,get,Polynomial.coeff_C_mul_X_pow,ih,h,k]
+    rw [get,ih,poly,Polynomial.coeff_add,Polynomial.coeff_C_mul_X_pow,Polynomial.coeff_add]
+    by_cases h : j = v
+    · rw [ite_eq_left h,Polynomial.coeff_C_mul_X_pow]
+      by_cases k : i = u <;> simp [h,k]
+    · simp [h]
 
 theorem get_mem {i j : ℕ} (l : Cell s) (h : get i j l ≠ 0) : ∃ a, (i,j,a) ∈ l := by
   induction l with

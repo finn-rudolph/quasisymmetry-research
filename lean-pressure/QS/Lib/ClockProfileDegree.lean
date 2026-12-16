@@ -24,7 +24,7 @@ theorem weighted (A : Matrix ι ι (Polynomial R)) (r c : ι → ℕ) {n : ℕ}
   refine (natDegree_smul_le _ _).trans ?_
   by_cases h : ∃ i, A (σ i) i = 0
   · obtain ⟨i,hi⟩ := h
-    rw [Finset.prod_eq_zero (Finset.mem_univ i) hi,natDegree_zero]
+    rw [Finset.prod_eq_zero (f := fun j => A (σ j) j) (Finset.mem_univ i) hi,natDegree_zero]
     exact Nat.zero_le _
   push Not at h
   refine (natDegree_prod_le Finset.univ (fun i => A (σ i) i)).trans ?_

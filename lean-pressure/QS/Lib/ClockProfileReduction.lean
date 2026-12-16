@@ -57,7 +57,7 @@ end P
 
 namespace Point
 
-def shift (x : Point) : Point := {x with E := x.E-x.R/2}
+noncomputable def shift (x : Point) : Point := {x with E := x.E-x.R/2}
 
 end Point
 
@@ -130,14 +130,12 @@ theorem rows_zero (ht : s.pivotTest) (h : Jet.Eight (hz.input x) x.R) :
     reduce_zero _ hm e
   intro p hp
   simp only [rows,List.mem_cons,List.not_mem_nil,or_false] at hp
-  rcases hp with rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> rw [project_eval ht hq]
-  · exact hm
-  · exact low hm₄
-  · exact low hh₄
-  · exact low hm₅
-  · exact low hh₅
-  · exact low (low hm₆)
-  · exact low (low hh₆)
+  have done {q : P s} (e : val hz x q = 0) (he : p = s.project q) :
+      val hz x.shift p = 0 :=
+    (congrArg (val hz x.shift) he).trans ((project_eval ht hq q).trans e)
+  exact hp.elim (done hm) fun h₁ => h₁.elim (done (low hm₄)) fun h₂ =>
+    h₂.elim (done (low hh₄)) fun h₃ => h₃.elim (done (low hm₅)) fun h₄ =>
+    h₄.elim (done (low hh₅)) fun h₅ => h₅.elim (done (low (low hm₆))) (done (low (low hh₆)))
 
 end Kind
 end QS.ClockProfile
