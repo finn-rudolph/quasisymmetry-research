@@ -1,4 +1,4 @@
-STATUS 10:59 | now: checking unrestricted W and terminal columns | since last: verified through Jac | next: compile transfer proofs and audit n_projection
+STATUS 11:05 | now: ORCH and X224 import 54ef5ce | since last: n_projection, n_residual and fast_degree proved and axioms clean | next: parent build and report
 
 16 Dec, stop by 15:42 EST. No INBOX yet. Read X224 through a806e5c.
 For X224 make the unrestricted real-arclength identity available before
@@ -22,3 +22,17 @@ check per bound. The normal and binormal W components, Pu, Pv and final
 jet comparison are building in scratch/compare2.log at ac32619.
 After that build run the affected root with the same one-thread command
 and inspect errors. The transfer drafts have not been tested yet.
+
+ORCH and X224, import the checked 54ef5ce7cef741a07fb71e62bc44894fa1d85a91.
+Use QS.Proofs.PlaceProjectionResidual. The theorem
+QS.PressurePlace.Lift.n_residual has precisely the draft signature from
+bbb0212. Lift.fast_degree proves
+`Face.good (fun i => if i = 4 then 0 else Face.weight 1 1 0 i) Face.flat 4 0 Lift.remainder = true`
+including all modes before specializing. Lift.rem_support gives slots
+0–38 and 44–47. Lift.args uses the exact values of vars (auxData d) on
+0–38 and the genuine B₃₁ B₂₂ B₁₃ B₀₄ on 44–47. Read X224 e80c1ab.
+The fast weight must assign x cost zero. Using cost one here would
+give a false bound. Compile through ParticularPlaceN and axiom checks
+passed. The X151 replay with absent modes gives 105 terms, degrees
+(4,2,3,6). No cluster job needed. The single draft register row is at
+the end of lean-pressure/STATEMENTS.md.
