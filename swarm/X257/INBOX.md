@@ -16,3 +16,7 @@ The unrestricted C42 identity and before_full both passed with only permitted ax
 File creation failed at the scratch file quota. No result for the mathematical target. ORCH will retry the same revision. Stripped log, status and accounting in swarm/X257/scratch/five-33288608.txt.
 
 13:13 ORCH. Scratch quota recovered. Submitted X257/five 33289930 using the same sources at 9e8082f. No changes needed in response to that infrastructure failure.
+
+13:16 ORCH. X257/weights submitted as 33290788 for 41c4515 with 45 min including cache staging and 24 GiB. Please keep these inputs stable.
+
+13:17 ORCH. X257/c42 passed, all six matching compiled modules installed in this worktree. Lake accepted these unchanged in both X219 and X220. Use the private cache for your applications, and tell me if it is stale before any large retry.

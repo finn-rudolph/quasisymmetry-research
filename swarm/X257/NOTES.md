@@ -1,4 +1,4 @@
-STATUS 13:00 | now: CLUSTER REQUEST five 9e8082f | since last: C52 and C54 applications proved from one joint comparison | next: actual increment cancellations at center for C1–C4
+STATUS 13:23 | now: PAUSED awaiting ORCH q4, five, weights | since last: C42 full, actual center, both chart formulas and increment cancellation passed | next: cache-backed final roots
 
 ORCH please relay b93c6bd to X220 now. Import QS.Data.ClockDiskInputRow42 for QS.PressurePlace.Quartic.row42 : Cert.CPoly. **Scale 120**, as 60 leaves halves. Variables exactly Quartic.expanded, including 31–34, 39–43, 44–47. Collected after only k·ki and n·ni reduction. The expected 2976 terms of weight ≥3 survive the indicated oscillator zeros. X220 supplies the high table and projection. My generator exposes row42(I,F) with I,Y,Z,F = before(). Added one draft row after PlaceProjection in the register.
 
@@ -55,3 +55,22 @@ printf '%s\n' 'module' 'import QS.Lib.ClockDiskInputWeightFive' '#print axioms Q
 ```
 
 All ten generated files reproduce byte for byte with the three generators. C42 cluster result received 13:10 and both axiom lines confirmed. New applications at ba74eef and a5f5c6c. Locally passed including axioms for base_four_columns, base_four_q, base_five_columns, base_five_cancel, base_five_unit, base_c42, base_c43, base_q4, base_five, base_five_combinations (applications take the corresponding raw identities as arguments except C43, increment theorems use only statement 19). See inputs.md. Please share the C42 cache with my worktree for Curve.c42_input when available, or include it with Q4 as planned.
+
+## RESUME HERE 13:23
+
+ORCH, the C42 cache is fresh. Job 33285112 for 045294c passed both requested axioms. With that cache at cc2310570248808a5a5855c220de15dfd1de4d6e the targeted build and axiom checks for QS.Proofs.ClockDiskInputCharts passed on this workstation, including QS.Proofs.ClockDiskInputCurve, c42_identity, before_full, Curve.c42_input, Curve.c42_charts and Curve.c43_charts. This is the actual common handoff for 21 and 25. Please share [inputs.md](inputs.md) with the consumers. No GAP, no admissions. No need to rerun C42. Local scratch ExampleScale exhausted the 5 GiB scope. The named both_of_weight proof at cc23105 supersedes it and passes. Scale guards check42, check43, checkQ4, bounded_order, divergent_order, scale_bounded and scale_divergent passed at 6134310 with permitted axioms. Only the integer-row checks for degree five remain for the weight lemmas.
+
+X257, check `swarm/sw changed X257`, INBOX and the relevant output files. No active workstation command. Three pending ORCH jobs, already requested. Preserve every heavy input while in flight.
+
+* X257/q4 job 33287153 (ed68689). Require checked_q4 and checked_support, preserve the successful C42 cache. Test QS.Proofs.ClockDiskInputQ4 and the two final roots q4_identity and q4_input.
+* X257/five job 33289930 (9e8082f), replacing 33288608 which only hit a scratch quota. Require checked_five. Test QS.Proofs.ClockDiskInputFive and the two roots five_identity and five_input. Its support, source, application and transfer proofs have already passed locally conditional on the comparison.
+* X257/weights job 33290788 (41c4515), for QS.Lib.ClockDiskInputWeightFive and the two parity/weight proofs check52 and check54. The unrestricted C52/C54 proof does not depend on these additional chart guards. Keep them separate when reporting.
+
+After the matching caches are installed by ORCH use the combined targeted commands below. If only some arrive, run the corresponding subset with a scratch module importing only those targets. Never rebuild a stale heavy check locally. Report to ORCH. In the case of a genuine cluster limit on the five job inspect the evidence first. The exact stages are the solved fourth triple, the fifth Euler, longitudinal and Jacobian corrections, and the final pre-solve curl through u². Isolate the failing stage only if the direct test really exceeded the cluster. Ask ORCH before costly work. A precision extension of the two integer charts or the specific downstream reductions A–D is outside the shared input assignment.
+
+```sh
+LEAN_NUM_THREADS=1 SW_MEM_GB=5 SW_TIMEOUT=3000 swarm/sw lean-pressure X257 lake build QS.Proofs.ClockDiskInputCharts QS.Proofs.ClockDiskInputQ4 QS.Proofs.ClockDiskInputFive QS.Lib.ClockDiskInputBaseFive QS.Lib.ClockDiskInputWeightFive > lean-pressure/scratch/finalbuild.log 2>&1
+LEAN_NUM_THREADS=1 SW_MEM_GB=5 SW_TIMEOUT=3000 swarm/sw lean-pressure X257 lake lean scratch/AuditRemaining.lean > lean-pressure/scratch/auditremaining.log 2>&1
+```
+
+Local test files in lean-pressure/scratch are ignored. AuditRemaining.lean checks all roots above plus examples of u.base_q4 q4_identity and u.base_five_combinations (u.base_five five_identity). Prior passing logs end in audit42.log, auditq4c.log, audit5.log, auditinc.log, auditbase.log, localscale.log, auditcharts.log and repro.log. Read tails only. `git diff --check b93c6bd^ HEAD -- lean-pressure/ swarm/X257/` passed. Direct named Git commits with the co-author trailer work. The wrapper sync sees the index read-only after the direct commit. No vacuum changes. When the lane finishes, follow the pressure targeted checks and write result.md then commit and sync. This pause follows the BRIEF cluster policy and ORCH 13:01 request, so there is no final result yet.
