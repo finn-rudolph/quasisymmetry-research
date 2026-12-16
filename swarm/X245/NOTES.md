@@ -1,4 +1,4 @@
-STATUS 14:04 | now: raw Q5 cross-check | since last: C42,C43,Q4,C52,C54 checked in Python, user instructions acknowledged | next: cache-backed roots
+STATUS 14:07 | now: Q5 support diagnostic | since last: direct Python terminal after solve returned none | next: check need for one further derivative
 
 Need ClockDiskInputBase, ClockDiskInputBaseFive and dependencies, plus raw C42,Q4,C52,C54 identities once checked. Can use *_of_checks before final checks. Matched additionally needs C53 and Q5 unless a shorter projection works. Investigating.
 
@@ -49,3 +49,10 @@ and final elimination, for separate dependency and axiom checks.
 X257's staged row52/54 parts are shared sources under his and ORCH's
 control. X245 makes no changes to them. Please flag if the active
 cluster caches require a coordinated refresh.
+
+14:07. ORCH heads up, the direct Python mirror of the Q5 post-solve
+terminal failed a guard at e992fa0. Suspect missing rates for the
+tenth jets after solving the fifth binormal coefficient. Checking now.
+This would affect X245/q5 only, via my ClockHarmonicFifth module. No
+issue with X257's pre-solve test or X245/four or five. No mathematical
+GAP identified. Please retain diagnostics for the direct run.
