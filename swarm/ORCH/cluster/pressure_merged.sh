@@ -85,7 +85,7 @@ case ${3:-audit} in
              X257:41c4515) job=X257/weights ;;
              X221:70e643a) job=X221/tilt ;;
              X246:48790e5) job=X246/windows ;;
-             X245:e992fa0)
+             X245:e992fa0|X245:94d8a1a)
                case ${4:-} in four|five|q5) export harmonic_check=$4 ;; *) exit 2 ;; esac
                job=X245/$harmonic_check
                cache_job=33285112

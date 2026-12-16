@@ -160,7 +160,7 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ClockRationalProjectionWindowChecks)
     roots=(QS.ClockCurve.Rational.Projection.{windowQ,windowC,windowM}) ;;
-  X245:e992fa0)
+  X245:e992fa0|X245:94d8a1a)
     export LEAN_NUM_THREADS=1
     case ${harmonic_check:-} in
       four)

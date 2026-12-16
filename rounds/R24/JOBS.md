@@ -571,3 +571,26 @@ report).
 | 12-16 14:32 | X261/direct | REQ | - | Cached lake build QS.Data.TransverseInvN at 2e3e3c4, direct R43 and N, 8 cores 192 GB 4h. Retain cache for the complete migration. (swarm/X261/cluster/README.md) |
 | 12-16 14:36 | ORCH/cleanup | NOTE | - | User requested removal of scratch worktree lean_X134f at b4dd6b8e7. Saved the sole staged diff locally and removed the worktree with cluster_rm.sh. Verified unregistered and absent. |
 | 12-16 14:37 | X261/direct | SUB | 33301253 | 2e3e3c4, targeted cached pressure build, 8 cores and 192 GiB, 04:00:00 on mit_preemptable. |
+| 12-16 14:38 | ORCH/cleanup | NOTE | - | Deleted the user-named scratch root K1 with a one-use, exact-directory check in cluster_rm.sh. Verified absent. Standard script restored. |
+| 12-16 14:38 | X240/Bound | NOTE | 33142749 | Removed the private lean-pressure and swarm copies in job-33142749.kughsC29 with cluster_rm.sh. Retained the benchmark logs, measurements and reproduction sources. |
+| 12-16 14:38 | X240/Bound | NOTE | 33144405 | Removed the private lean-pressure and swarm copies in job-33144405.ywydOzkW with cluster_rm.sh. Retained the benchmark logs, measurements and reproduction sources. |
+| 12-16 14:38 | X240/Full | NOTE | 33142751 | Removed the private lean-pressure and swarm copies in job-33142751.g8a8MasM with cluster_rm.sh. Retained the benchmark logs, measurements and reproduction sources. |
+| 12-16 14:38 | X240/Full | NOTE | 33144407 | Removed the private lean-pressure and swarm copies in job-33144407.3KOEvl1U with cluster_rm.sh. Retained the benchmark logs, measurements and reproduction sources. |
+| 12-16 14:38 | X240/Half | NOTE | 33142753 | Removed the private lean-pressure and swarm copies in job-33142753.hbcqI1RZ with cluster_rm.sh. Retained the benchmark logs, measurements and reproduction sources. |
+| 12-16 14:38 | X240/Half | NOTE | 33144409 | Removed the private lean-pressure and swarm copies in job-33144409.nQXmp6WF with cluster_rm.sh. Retained the benchmark logs, measurements and reproduction sources. |
+| 12-16 14:38 | X240/algebra | NOTE | 33143668 | Removed the private lean-pressure and swarm copies in job-33143668.m9WDOk0E with cluster_rm.sh. Retained the benchmark logs, measurements and reproduction sources. |
+| 12-16 14:38 | X240/before | NOTE | 33144784 | Removed the private lean-pressure and swarm copies in job-33144784.skefgSI0 with cluster_rm.sh. Retained the benchmark logs, measurements and reproduction sources. |
+| 12-16 14:38 | X240/clip | NOTE | 33273070 | Removed the private lean-pressure and swarm copies in job-33273070.J9x19FDq with cluster_rm.sh. Retained the benchmark logs, measurements and reproduction sources. |
+| 12-16 14:38 | X240/columns | NOTE | 33143664 | Removed the private lean-pressure and swarm copies in job-33143664.02jOCgt3 with cluster_rm.sh. Retained the benchmark logs, measurements and reproduction sources. |
+| 12-16 14:38 | X240/columns | NOTE | 33143664 | Removed the private lean-pressure and swarm copies in job-33143664.1wpTLnKL with cluster_rm.sh. Retained the benchmark logs, measurements and reproduction sources. |
+| 12-16 14:38 | X240/half | NOTE | 33142747 | Removed the private lean-pressure and swarm copies in job-33142747.TDQglaBT with cluster_rm.sh. Retained the benchmark logs, measurements and reproduction sources. |
+| 12-16 14:38 | X240/half | NOTE | 33144404 | Removed the private lean-pressure and swarm copies in job-33144404.AJSAhnoW with cluster_rm.sh. Retained the benchmark logs, measurements and reproduction sources. |
+| 12-16 14:38 | X240/pilot | NOTE | 33144395 | Removed the private lean-pressure and swarm copies in job-33144395.45BkgPA3 with cluster_rm.sh. Retained the benchmark logs, measurements and reproduction sources. |
+| 12-16 14:38 | X240/profiles | NOTE | 33145228 | Removed the private lean-pressure and swarm copies in job-33145228.uEcKtKkt with cluster_rm.sh. Retained the benchmark logs, measurements and reproduction sources. |
+| 12-16 14:38 | X240/repilot | NOTE | 33146956 | Removed the private lean-pressure and swarm copies in job-33146956.G9beBEGy with cluster_rm.sh. Retained the benchmark logs, measurements and reproduction sources. |
+| 12-16 14:38 | X240/slices | NOTE | 33143670 | Removed the private lean-pressure and swarm copies in job-33143670.xB8zcST1 with cluster_rm.sh. Retained the benchmark logs, measurements and reproduction sources. |
+| 12-16 14:38 | X240/stack | NOTE | 33273073 | Removed the private lean-pressure and swarm copies in job-33273073.8lAgkVZe with cluster_rm.sh. Retained the benchmark logs, measurements and reproduction sources. |
+| 12-16 14:38 | X240/stack | NOTE | 33273073 | Removed the private lean-pressure and swarm copies in job-33273073.n4jWj0hK with cluster_rm.sh. Retained the benchmark logs, measurements and reproduction sources. |
+| 12-16 14:39 | X245/four | REQ | - | At 94d8a1a direct tests of the consolidated inputs with scoped finite heartbeat limits, per swarm/X245/NOTES.md. |
+| 12-16 14:39 | X245/five | REQ | - | At 94d8a1a direct tests of the consolidated inputs with scoped finite heartbeat limits, per swarm/X245/NOTES.md. |
+| 12-16 14:39 | X245/q5 | REQ | - | At 94d8a1a direct tests of the consolidated inputs with scoped finite heartbeat limits, per swarm/X245/NOTES.md. |
