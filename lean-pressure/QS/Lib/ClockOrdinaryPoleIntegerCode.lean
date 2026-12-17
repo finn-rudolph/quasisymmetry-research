@@ -75,8 +75,8 @@ theorem vanishes {z : ℕ → ℂ} {rules : List Packed.Rule} {lhs rhs : Form}
   have ht := (ha.add ha).checked (hb.add hb) hc
   rw [← two_mul,← two_mul] at ht
   have hh := mul_left_cancel₀ two_ne_zero ht
-  rw [Form.val,Form.val,he,mul_zero] at hh
-  exact (mul_eq_zero.mp hh.symm).resolve_left (by norm_num [Form.val])
+  change ((65536:ℤ):ℂ)*lhs.val z = ((65536:ℤ):ℂ)*rhs.val z at hh
+  exact (mul_left_cancel₀ (by norm_num : ((65536:ℤ):ℂ) ≠ 0) hh).symm.trans he
 
 def n₁ := rowAt false jet_N_0 7 1
 def n₂ := rowAt false jet_N_0 7 2

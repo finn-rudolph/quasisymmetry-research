@@ -1,6 +1,9 @@
 module
 
-public import QS.Lib.ClockOrdinaryPoleCancel
+public import QS.Lib.ClockOrdinaryPoleIndicialRoots
+public import QS.Lib.ClockOrdinaryPoleIndicialCheck
+public import QS.Lib.ClockOrdinaryPoleIntegerRows
+public import QS.Lib.ClockOrdinaryPoleIntegerCheck
 public import QS.Lib.ClockOrdinaryPoleTable
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
@@ -8,7 +11,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! Finite comparisons still needed after the leading balances.
+/-! Finite comparisons after the leading balances.
 All local residues may be complex. The profile parameters are real. -/
 
 @[expose] public section
@@ -21,25 +24,52 @@ noncomputable section
 
 variable {u : Curve} {v : Place} {r y a : ℂ}
 
+open Series
+
+theorem near_tilt {x : ℂ} (h : Middle u v x r y) : Near v (u.x/u.k) (x*r) := by
+  have hh := Near.mul (Chart.X h) (Chart.R h)
+  rw [div_mul_div_cancel₀ (nP u)] at hh
+  exact hh
+
+theorem fast_approx (h : Middle u v 0 r 0) (hr : r^2 = -1/4) :
+    Nonempty (Approx (Chart.toOrdinaryPole h) 0 r 3) := by
+  have hn : r ≠ 0 := by intro hz; norm_num [hz] at hr
+  have hx := near_tilt h
+  rw [zero_mul] at hx
+  exact approximate _ hx (Chart.R h) (Chart.Y h) hn (Indicial.fast hr Indicial.fast_verified)
+
 /-- X151 I and X152 M. N at orders one and two, Q at two,
 and Riccati at two. The first equation is read after the N₂ test.
 In 1/k the quadratic coefficient of x/k is 2 r n². -/
 theorem fast_second (h : Middle u v 0 r 0) (hr : r^2 = -1/4) :
     ∃ a : ℂ, FastTerms u v r a ∧
-      (12*u.Δ+7-u.d₀)*u.n = 12*a*u.B := sorry
+      (12*u.Δ+7-u.d₀)*u.n = 12*a*u.B := by
+  obtain ⟨w⟩ := fast_approx h hr
+  obtain ⟨hs,he⟩ := Integral.second w hr Integral.fast_verified
+  refine ⟨_,w.fast (Integral.first w hr Integral.fast_verified) rfl hs ?_,he⟩
+  rw [w.fast_tilt hr,hs]
+  ring
 
 /-- X151 I at M₃ with the odd profile entries zero. -/
-theorem fast_third (h : Middle u v 0 r 0) (hr : r^2 = -1/4) (g : FastTerms u v r a)
+theorem fast_third (h : Middle u v 0 r 0) (hr : r^2 = -1/4)
     (hb : u.B = 0) (hc : u.C₂₁ = 0) (hd : u.d₀ = 12*u.Δ+7) :
-    u.C₀ = -u.d₀^2/120 - u.d₀/10 + 13/40 := sorry
+    u.C₀ = -u.d₀^2/120 - u.d₀/10 + 13/40 := by
+  obtain ⟨w⟩ := fast_approx h hr
+  exact Integral.third w hr Integral.fast_verified hb hc hd
 
-/-- X152 M part 3, the order-one reduced B test at bounded spin
-after the first lift of Q, C and Riccati. -/
+/-- Eliminate both first oscillators directly between M and N.
+This uses no information from infinity. -/
 theorem linear_first (h : LinearTilt u v r 0) (hs : slope u v = 1)
-    (hr : r^2 = 5/583) (hd : u.d₀ = 8+20*(0:ℂ)^2+80*r^2)
-    (hn : Near v (u.cosMode 1 1) a) (hm : Linear.profile u 1 r 0 a = 0)
-    (hf : u.Full) (ha : u.present 1 1 ∨ u.present 2 2) :
-    u.B = 0 ∧ LinearTerms u v r := sorry
+    (hr : r^2 = 5/583) (hd : u.d₀ = 8+20*(0:ℂ)^2+80*r^2) :
+    u.B = 0 ∧ LinearTerms u v r := by
+  have hn : r ≠ 0 := by intro hz; norm_num [hz] at hr
+  have hx := near_tilt h
+  rw [hs,Rat.cast_one,one_mul] at hx
+  have hd' : u.d₀ = 8+80*r^2 := by rw [hd]; ring
+  have hd'' : u.d₀ = 8+400/583 := by rw [hd',hr]; norm_num
+  obtain ⟨w⟩ := approximate (Chart.toOrdinaryPole h) hx (Chart.R h) (Chart.Y h) hn
+    (Indicial.linear hr hd'' Indicial.linear_verified)
+  exact Integral.bounded w hr hd' h.pi Integral.linear_verified
 
 /-- X152 M part 3. The four reduced divergent-spin conditions,
 using the logarithmic profile, B through order four and A₄₂ at three. -/

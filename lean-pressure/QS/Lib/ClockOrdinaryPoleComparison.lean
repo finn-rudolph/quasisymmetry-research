@@ -40,7 +40,7 @@ theorem table (h : OrdinaryPole u v)
   rcases h.split_pole with ⟨r,g,hr⟩|⟨r,y,g⟩
   · obtain ⟨a,ht,he⟩ := fast_second g hr
     have hh := (fast_real ht he).2
-    exact ⟨hb,hc,Or.inl ⟨hh,fast_third g hr ht hb hc hh⟩⟩
+    exact ⟨hb,hc,Or.inl ⟨hh,fast_third g hr hb hc hh⟩⟩
   exact Linear.table g Linear.verified ha hb hc
 
 theorem partner (h : OrdinaryPole u v)
@@ -52,11 +52,11 @@ theorem partner (h : OrdinaryPole u v)
   · obtain ⟨a,hj,he⟩ := fast_second g hr
     obtain ⟨hb,hh⟩ := fast_real hj he
     have hm := hc.real_C (u.real_g.mpr hb)
-    exact ⟨hb,hm,-1/2,1,Or.inl ⟨⟨hh,fast_third g hr hj hb hm hh⟩,rfl,rfl⟩,hj.cancel h hr⟩
+    exact ⟨hb,hm,-1/2,1,Or.inl ⟨⟨hh,fast_third g hr hb hm hh⟩,rfl,rfl⟩,hj.cancel h hr⟩
   obtain ⟨hs,ho,he,a,hn,hm⟩ := Linear.obtain_rows g Linear.verified
   rcases ho with ⟨hr,rfl⟩|⟨hr,rfl⟩|⟨hr,hy⟩
   · exact (Linear.negative_false hc hr hm).elim
-  · obtain ⟨hb,hj⟩ := linear_first g hs hr he hn hm hf ha
+  · obtain ⟨hb,hj⟩ := linear_first g hs hr he
     exact ⟨hb,hc.real_C (u.real_g.mpr hb),20/583,0,
       Or.inr ⟨Linear.positive hb hr hm he,rfl,rfl⟩,hj.cancel h hr⟩
   exact (divergent_false g hs hr hy (by rw [he,hy]; ring) hn hm hf ha).elim
