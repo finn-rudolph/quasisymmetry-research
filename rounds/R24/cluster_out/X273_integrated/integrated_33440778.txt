@@ -1,0 +1,69 @@
+cluster_out.py copy of job 33440778 (request X273/integrated), 12-17 15:35 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33440778|X273-integrated|mit_preemptable|COMPLETED|0:0|03:03:22|09:00:00|2026-12-17T12:29:56|2026-12-17T15:33:18|0|node2628|2|480G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X273/integrated/slurm-%j.out
+33440778.batch|batch||COMPLETED|0:0|03:03:22||2026-12-17T12:29:56|2026-12-17T15:33:18||node2628|2||405926444K||
+33440778.extern|extern||COMPLETED|0:0|03:03:23||2026-12-17T12:29:56|2026-12-17T15:33:19||node2628|2||||
+
+== Slurm log slurm-33440778.out (4738 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X273/integrated/slurm-33440778.out
+host node2628 job 33440778 restart 0 start 2026-12-17T12:29:59-05:00 checkout d346022d9: swarm/ORCH/cluster/pressure_merged.sh X273 400897fed4732c90c70ca84456092cc384086ec4 targets integrated
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X273/integrated 400897fed4732c90c70ca84456092cc384086ec4, attempt run-33440778-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33424951, 2 threads, address limit (KiB) unlimited
+Building QS.Lib.ClockProfileStages
+Build completed successfully (7525 jobs).
+wall 44.67 s, user 2.64 s, system 3.16 s, largest process RSS 922724 KiB
+Building QS.Data.ClockProfileSteps
+Build completed successfully (7527 jobs).
+wall 36.21 s, user 1.87 s, system 3.09 s, largest process RSS 891024 KiB
+Building QS.Proofs.ClockProfileSteps
+Build completed successfully (7529 jobs).
+wall 38.33 s, user 1.92 s, system 3.10 s, largest process RSS 895884 KiB
+Building QS.Proofs.ClockProfileIdentity
+Build completed successfully (7531 jobs).
+wall 10620.99 s, user 6909.51 s, system 1911.04 s, largest process RSS 398488912 KiB
+Building QS.Proofs.ClockProfileCached
+Build completed successfully (7525 jobs).
+wall 41.27 s, user 2.84 s, system 4.41 s, largest process RSS 890792 KiB
+Building QS.Proofs.ClockProfileDirect
+Build completed successfully (7535 jobs).
+wall 35.62 s, user 4.30 s, system 4.04 s, largest process RSS 1584724 KiB
+Building QS.Lib.ClockSylvesterApplication
+Build completed successfully (7549 jobs).
+wall 30.72 s, user 3.11 s, system 3.80 s, largest process RSS 891372 KiB
+Building QS.Lib.ClockMixedPoleProjection
+Build completed successfully (7577 jobs).
+wall 73.30 s, user 19.06 s, system 7.69 s, largest process RSS 1666180 KiB
+'QS.ClockProfile.J.packed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockProfile.Steps.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockProfile.Steps.Valid.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockProfile.Steps.Valid.quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockProfile.Steps.Valid.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockProfile.Kind.fast_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockProfile.Kind.linear_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockProfile.Kind.fast_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockProfile.Kind.linear_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockProfile.Kind.fast_cached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockProfile.Kind.linear_cached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockProfile.Kind.fast_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockProfile.Kind.linear_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockProfile.Witness.fastTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockProfile.Witness.linearTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockProfile.Kind.fast_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockProfile.Kind.linear_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockProfile.Kind.fast_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockProfile.Kind.linear_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Mixed.Jet.exclude_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Mixed.Jet.exclude_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Mixed.certificate_fast_absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Mixed.certificate_fast_present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Mixed.certificate_linear_absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Mixed.certificate_linear_present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Mixed.fast_absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Mixed.fast_present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Mixed.linear_absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Mixed.linear_present' depends on axioms: [propext, Classical.choice, Quot.sound]
+Target checks X273 400897fed4732c90c70ca84456092cc384086ec4 passed.
+rc=0 end 2026-12-17T15:33:18-05:00

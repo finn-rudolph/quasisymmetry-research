@@ -176,9 +176,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   a 401794724 KiB process peak. X273/parameter 33424951 exhausted
   240 GiB on the optional extra table. Keep the simpler version. Its
   Steps inputs match the passing modules from attempt 1. X273/integrated
-  33440778 at `400897f` reuses them to refresh Identity on X262 before
-  the combined audit. Keep X273symbolic on the workstation, 33358756
-  and the 33358497 archive.
+  33440778 at `400897f` passed on X262. All 29 axiom reports match.
+  Retain attempt 0 for the final 25 check.
 - X257/fiveSteps 33394723 at `36ff150` passed all twelve roots including
   five_identity and five_input. The two terminal rows use the same four
   shared shape corrections, after 33352105 exhausted 1 TiB. The largest
@@ -201,8 +200,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   applications on the joint cache, then resume X245 with 222 minutes
   and preserve result_4.md. Request a referee for X245’s use of X257.
 - For both filters and the full 25 check on `95f28bb`, wait for
-  X270/joint 33458156, X273/integrated 33440778, X291/ordinary
-  33458989 and X245/harmonic 33459018. Reuse those four builds and
+  X270/joint 33458156, X291/ordinary
+  33458989 and X245/harmonic 33459018. Reuse those three builds and
+  X273/integrated 33440778. Then
   check 14 roots including the six local and both filter proofs.
 
 #### Integration of large calculations and witnesses
