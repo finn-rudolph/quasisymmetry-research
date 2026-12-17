@@ -204,3 +204,27 @@ lists the generation commands and hashes.
   give `PlaceMixtureLinearLeft` and `LinearRight`. Their [two checks](QS/Proofs/PlaceMixtureLineCheck.lean)
   enter the [mixture argument](QS/Proofs/PlaceMixtureKEnd.lean).
   Both partner calculations use [the same identity checker](QS/Lib/PlaceMixtureHalfUnit.lean).
+
+## Examples for the companion statements
+
+**21(a) and 22(b).** The [half-speed conic](QS/Proofs/HalfSpeedExample.lean)
+uses the three integer polynomials in the
+[half-speed tests](QS/Proofs/QuarticRigidityHalfTests.lean).
+A [contraction on a rational box](QS/Proofs/HalfSpeedExampleRoot.lean)
+proves that they have a common real zero. The
+[Newton estimate](QS/Lib/HalfSpeedExampleNewton.lean) bounds the
+nonlinear terms by coefficient sums. [Direct substitution](QS/Proofs/HalfSpeedExampleRows.lean)
+checks all six P5 equations. The [four places](QS/Proofs/HalfSpeedExamplePlaces.lean)
+belong to the same field of Taylor germs.
+
+**25, 28(b) and 29(b).** The [quadratic example](QS/Proofs/ClockQuadraticExample.lean)
+uses a positive root between $689/1000$ and $690/1000$.
+The [generator](gen/clock_quadratic_example.py) supplies only
+[the defining polynomial and profiles](QS/Data/ClockQuadraticExample.lean).
+The [recurrence](QS/Lib/ClockQuadraticExample.lean) reconstructs the
+displacements through degree four, retaining the free column at each step.
+[One kernel calculation](QS/Proofs/ClockQuadraticExampleChecks.lean) checks
+the terminal columns. The [soundness proof](QS/Proofs/ClockQuadraticExampleSound.lean)
+justifies reduction by the conic equation, and the
+[input proof](QS/Proofs/ClockQuadraticExampleInputs.lean) identifies
+the resulting equations with P5.
