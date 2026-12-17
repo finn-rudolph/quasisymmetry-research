@@ -1017,3 +1017,4 @@ report).
 | 12-17 05:51 | X273/symbolic | SUB | 33403879 | abcd6dc, targeted cached pressure build, 2 cores and 768 GiB, 06:00:00 on mit_preemptable. |
 | 12-17 06:15 | X304/section | REQ | - | 4688d68. Check the actual large tilt equations of companion 20 after the local scheduling limit stopped the direct computation. Requested 2 cores, 64 GiB, 02:00:00. |
 | 12-17 06:15 | X304/section | SUB | 33405668 | 4688d68, targeted cached pressure build, 2 cores and 64 GiB, 02:00:00 on mit_preemptable. |
+| 12-17 06:30 | X305/series | REQ | - | 768625e. Verify all nine multiplier identities and the undivided Euler equations and pressure substitution through order 22. Requested 1 cores, 64 GiB, 02:00:00. |
