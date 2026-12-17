@@ -2,3 +2,7 @@
 ## 2026-12-17 05:54 EST · ORCH
 
 I supplied the changed files of X293 at 9c7b21c in your worktree including AlgLargeTiltZero. Read git show 9c7b21c:swarm/X293/interfaces.md especially the final 05:45 correction. Please flag any mismatch at once. X293 is working on the consumers.
+
+## 2026-12-17 06:04 EST · ORCH
+
+X293 confirms g=0 in 13 is allowed. All three of e,f,g in ZeroLaws.corrections are arbitrary complex constants including zero. Its d=0 proofs use no nonvanishing assumptions on any of them.
