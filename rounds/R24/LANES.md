@@ -92,8 +92,6 @@ From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The fo
 
 X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md), Astra xhigh, deferred until full-proof profiling.
 
-X297 reserved for [the two linear examples for 27 and 28](../../swarm/X297/BRIEF.md).
-
 X307 reserved for [assembling the exceptional directions in 13](../../swarm/X307/BRIEF.md) once X292 and X293 supply the inputs.
 
 Next free IDs: M273 (Claude, on hold), X308 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
@@ -310,3 +308,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X302 | the quadratic turning example for 24 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 07:05, 5 h | ENDED. Integration pending. [Witness 24 proved by specializing the three P4 jets, with nine axiom checks](../../swarm/X302/result.md). Astra 6,878,027 tokens. |
 | X303 | the independent exponential example for 27 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 07:15, 5 h | ENDED. Integration pending. [Second example of 27 proved including both transcendence assertions](../../swarm/X303/result.md). Astra 4,694,819 tokens. |
 | X301 | the constant transverse component example for 21 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 07:17, 5 h | RUNNING. [Brief](../../swarm/X301/BRIEF.md). Verify the second example for 21, then combine with X300. |
+| X297 | the two linear examples for 27 and 28 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 07:25, 5 h | RUNNING. [Brief](../../swarm/X297/BRIEF.md). Use X303 and X296 to finish both witnesses. |
