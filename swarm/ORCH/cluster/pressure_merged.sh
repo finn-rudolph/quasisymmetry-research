@@ -201,6 +201,13 @@ case ${3:-audit} in
                attempt=$(sed -n "s/^X245\/q5 94d8a1a[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
                [[ $attempt =~ ^[0-9]+$ ]]
                cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
+             X282:b5cfcce) job=X282/direct
+               cache_job=33285112
+               cache_root=$repo/../out/X257/c42
+               grep -Fq "Target checks X257 045294c" "$cache_root/slurm-$cache_job.out"
+               attempt=$(sed -n "s/^X257\/c42 045294c[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
