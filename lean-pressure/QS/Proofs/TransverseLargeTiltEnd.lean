@@ -2,6 +2,7 @@ module
 
 public import QS.Proofs.TransverseLargeTilt
 public import QS.Proofs.AlgLargeTiltInputs
+import QS.Proofs.TransverseLargeTiltRows
 
 /-! The third exceptional alternative of Fast.Other in 13. -/
 
@@ -13,9 +14,9 @@ open Fast
 
 variable [CharZero LField] {z : Jet LField} {J W : LField} {v : QS.MixedArc.Place LField}
 
-/-- X304. Use h.largeTiltReady hx. -/
+/-- The corrected V equations supply the large tilt chart. -/
 theorem PureX.prepared (h : Path z) (hx : z.X ≠ 0) :
-    QS.LargeTilt.Prepared (PureX.raw z) := sorry
+    QS.LargeTilt.Prepared (PureX.raw z) := h.largeTiltReady hx
 
 /-- Pure X. No boundedness, orbit algebraicity or surface assumption is needed. -/
 theorem Path.pure_x (h : Path z) (hj : J^2 = -1) (q : Generic z J v)

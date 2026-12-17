@@ -2,22 +2,24 @@ module
 
 public import QS.Lib.AlgLargeTiltEdge
 public import QS.Proofs.AlgIsotropicArc
+import QS.Proofs.AlgIsotropicRead
+import QS.Proofs.LargeTiltSeries
+import QS.Proofs.LargeTiltEndpoint
 
-/-! Independent inputs for both applications. The two conditional
-proofs do not import this file. During integration replace the three
-declarations below by the indicated proof terms. -/
+/-! The three series results shared by the large tilt tests in 13 and 20. -/
 
 public section
 
 namespace QS.LargeTilt.Inputs
 
-/-- X292. Use Isotropic.Check.rigid Isotropic.Check.direct. -/
-theorem signed : QS.Isotropic.Rigid := sorry
+/-- Rigidity at the tilted equilibrium in the signed chart. -/
+theorem signed : QS.Isotropic.Rigid :=
+  QS.Isotropic.Check.rigid QS.Isotropic.Check.direct
 
-/-- X305. Use QS.LargeTilt.classification. -/
-theorem origin : Classification := sorry
+/-- The two families of Euler arcs at the origin. -/
+theorem origin : Classification := QS.LargeTilt.classification
 
-/-- X306. Use QS.LargeTilt.edgeClassification. -/
-theorem endpoint : EdgeClassification := sorry
+/-- The angular family at the second equilibrium, where dy = −12. -/
+theorem endpoint : EdgeClassification := QS.LargeTilt.edgeClassification
 
 end QS.LargeTilt.Inputs
