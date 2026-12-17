@@ -124,7 +124,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   Include its index entry. Review the certificate method of X304–X306.
   X306 handles the second endpoint using X293’s guard reductions at
   `e4e1ba6`. X306/endpoint 33407398 at `cd78af9` passed.
-  Both compiled modules installed. Await the final application.
+  The unconditional endpoint classification passed at `769e0a9`.
   Both use the common frame at `9c7b21c` and share the X305
   Rows, Unique and Jet modules from `acffd05`. X293’s review at `318428f` accepts
   the reduction conditional on five inputs. X307 will connect them
