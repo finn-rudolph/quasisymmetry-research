@@ -482,6 +482,12 @@ case ${3:-audit} in
                grep -Fq 'X291/divergent 0f788ea' "$cache_root/slurm-$cache_job.out"
                cache=$cache_root/run-$cache_job-0/project/lean-pressure
                test -s "$cache/.lake/build/lib/lean/QS/Lib/ClockOrdinaryPoleDivergentPlan.olean" ;;
+             X289:d5be35b) job=X289/subs
+               cache_job=33403686
+               cache_root=$repo/../out/X289/conclusion
+               grep -Fq 'X289/conclusion b332986' "$cache_root/slurm-$cache_job.out"
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               test -s "$cache/.lake/build/lib/lean/QS/Lib/ClockZeroPlaceSigned.olean" ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;

@@ -1031,3 +1031,4 @@ report).
 | 12-17 06:49 | X304/prepared | SUB | 33408596 | 1188c4f, targeted cached pressure build, 2 cores and 64 GiB, 02:00:00 on mit_preemptable. |
 | 12-17 06:54 | X291/fourRows | REQ | - | 1f4912d. Repeat the two direct divergent tests with a scoped budget on the four-row identity. Requested 2 cores, 256 GiB, 08:00:00. |
 | 12-17 06:55 | X291/fourRows | SUB | 33408938 | 1f4912d, targeted cached pressure build, 2 cores and 256 GiB, 08:00:00 on mit_preemptable. |
+| 12-17 07:01 | X289/subs | REQ | - | d5be35b. Recheck the two substitutions and the conclusion with the verified signed identity. Requested 4 cores, 256 GiB, 06:00:00. |
