@@ -1,4 +1,4 @@
-Last updated 2026-12-17 08:33 by the orchestrator
+Last updated 2026-12-17 08:43 by the orchestrator
 
 # Round 24: lanes
 
@@ -307,4 +307,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X303 | the independent exponential example for 27 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 07:15, 5 h | ENDED. Integration pending. [Second example of 27 proved including both transcendence assertions](../../swarm/X303/result.md). Astra 4,694,819 tokens. |
 | X301 | the constant transverse component example for 21 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 07:17, 5 h | ENDED. Integration pending. [Witness 21 proved with both examples using the verified contraction lemma](../../swarm/X301/result.md). Astra 16,380,761 tokens. |
 | X297 | the two linear examples for 27 and 28 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 07:25, 5 h | ENDED. Integration pending. [Both witnesses 27 and 28 proved, eleven axiom checks passed](../../swarm/X297/result.md). Astra 8,730,282 tokens. |
-| X307 | the exceptional directions in 13 and 20 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 08:33, 5 h | RUNNING. [Brief](../../swarm/X307/BRIEF.md). Connect five verified inputs and prove Path.no_other. |
+| X307 | the exceptional directions in 13 and 20 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 08:33, 5 h | ENDED. Integration pending. [All four exceptional directions excluded and both large tilt applications proved, 19 axiom checks passed](../../swarm/X307/result.md). Astra 4,961,210 tokens. |

@@ -86,19 +86,19 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   declarations passed. The X257 C42 calculation through `045294c` is
   already integrated here. Keep only one copy.
 - Witnesses 21, 22, 24, 25 and 27–30 passed their targeted checks.
-  The X296 worktree at `17ac020` stages X296 (`83d58ba`), X295, X298,
-  X300, X302, X303, X297 and X301. The new data row, calculation
-  index and matching artifacts are included. X300's contraction proof
-  was reviewed at `9dc93fa`. X301 used it with the corrected denominator
-  at `8219824`. No merge into swarm yet.
+  X296 at `940dcbf` stages X289, X290, X292–X298 and X300–X307,
+  including all matching caches, data rows and calculation index entries.
+  X300’s contraction proof was accepted at `9dc93fa` and X301 used the
+  corrected denominator at `8219824`. No combined audit or merge yet.
+  Add X299 and X291 after their checks and reviews. Check that the
+  three sets of applications in ClockCurveExclusionLocal survive the merge.
 - Only witnesses 20 and 26 remain. X299 at `c6f7f64` registered the
   profiles in `727a795` and checked both applications conditional on the
   six rows at `40597a5`. Await 33409625. Review the polynomial check.
   Combine with X296, preserve one copy of X299's geometry at `17c4cc3`
   and formulas at `440e801`, and add X299's calculation index entry.
   The four completed example caches are archived as described below.
-- After recent disk contention the three active agents were given one
-  workstation build at a time for small targeted checks. Use
+- Use one workstation build at a time for small targeted checks. Use
   `LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure ID lake build ...`.
   Use this only for targeted Lake commands, since check.sh takes the lock
   itself. Check all worktrees share that lock before resuming.
@@ -106,27 +106,13 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 #### Statements 13 and 20
 
-- See [X224’s remaining steps](../X224/result.md#what-remains-on-20)
-  and X226’s norm estimates. X307 has all seven branches at `c6d28e1` and 175 matching
-  compiled modules. X307 assembles `Path.no_other` after closing
-  the five inputs of X293. Add X305’s index entry at integration. Include X278, X284, X285 and X295 at `ee7a72f`
-  with the verified small moving conic. Keep the main JOBS register.
-  X294 at `0f4507a` proved both fixed vertical exclusions given X292 rigidity.
-  Its result explains the two applications and the shared tilt premise.
-  X293 and X294 received 73 and 76 modules from X292 at `298b5e3`.
-  X304 verified both charts. Test 33408596 at `1188c4f` passed after
-  zero coefficients were removed. X304 completed at `ea09133`.
-  Both applications and all five axiom checks passed.
-  X305/series 33411289 passed at `768625e`. X305 at `94cad0c` proved
-  the unconditional classification. Use its calculation index entry and
-  the one Data/LargeTiltSeries.lean row at `e4fdb47`. X305’s referee
-  accepted all four X304–X306 inputs at `1edfdf9`.
-  X306 handles the second endpoint using X293’s guard reductions at
-  `e4e1ba6`. X306/endpoint 33407398 at `cd78af9` passed.
-  The unconditional endpoint classification passed at `769e0a9`.
-  Both use the common frame at `9c7b21c` and share the X305
-  Rows, Unique and Jet modules from `acffd05`. X293’s review at `318428f` accepts
-  the reduction conditional on five inputs. X307 connects them.
+- X307 at `78a5d06` proved all four exceptional cases and both
+  large tilt applications. All 19 axiom checks passed. It includes the
+  seven branches joined at `c6d28e1`, X292’s signed rigidity accepted at
+  `3d14f22` and X304–X306’s four inputs accepted at `1edfdf9`. See X307’s
+  [handoff](../X307/result.md#inherited-obligations-and-handoff) for
+  adjacent obligations. Preserve the existing TiltCurve.quadratic when
+  adding X271. Retain the X292/tilt 33402889 cache.
 - X271/direct2 33392623 at `1db30a1` uses 33341256 after the direct
   eleventh-order test exhausted 768 GiB. X271 at `96383e8` applied X275’s mixed
   products and X276’s four N modules. 33392623 began paging at
@@ -145,10 +131,6 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   applications and all 13 axiom queries passed locally with the matching
   caches. X286 completed at `ecbb009`. Its two unproved lemmas are
   imported unchanged from X272 at `9f19ad1`. Integrate with X272.
-  X292 includes X281’s 60 shared modules and six X271 modules through `7163269`.
-  X292/tilt 33402889 passed at `a05f818` using 33341256. Keep the
-  verified build for the joint audit. X292’s two applications and
-  all twelve axiom checks passed, accepted at `3d14f22`.
 
 #### Statement 25
 
@@ -194,8 +176,14 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 #### Integration of large calculations and witnesses
 
-- Combine the changes for 13, 14 and 23 with X262 in a cached cluster
-  audit. X262 at `3af5bb3` replaces 33 draft rows with 25. Include the
+- The X254stage branch at `0607579` is a trial combination of X254
+  and X262 on the X307 inputs. Do not merge it directly. X262/impact
+  33417896 checks the effect of regrouping on the shared signed imports
+  and probes the X292 result with Lake --no-build. Keep 33300010 and
+  33402889. If stale, schedule those costly checks individually with the
+  regrouped inputs before the combined cluster audit. Use the source and
+  toolchain checks in [pressure_cache.py](cluster/pressure_cache.py).
+  X262 at `3af5bb3` replaces 33 draft rows with 25. Include the
   [quartic input index entry](../X262/result.md#grouping-and-reuse).
 - X254 at `97d5d8b` and its X254pair branch at `6a1dd4d` passed the
   production and witness checks. Use X254pair’s QuarticExampleLower.lean
