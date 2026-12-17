@@ -829,6 +829,31 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Proofs.AlgIsotropicCheck)
     roots=(QS.Isotropic.Check.direct) ;;
+  X273:d94bb28)
+    export LEAN_NUM_THREADS=1
+    rebuilt="$out/../../../X262/impact"
+    grep -Fq 'Lake freshness probe exit 3' "$rebuilt/slurm-33417896.out"
+    python3 "$out/../../../../mhd/swarm/ORCH/cluster/pressure_cache.py" \
+      "$rebuilt/run-33417896-0/project/lean-pressure" \
+      '*/PressureQuartic*' '*/RowLift*' '*/PressureInput*' '*/PlaceProjection*' '*/PressureRowModel*'
+    grid="$out/../../../X274/shared/run-33358497-0/project/lean-pressure"
+    printf '%s  %s\n' ed4f6f22462f5085cfed5ef1b59efb8c66929a7e1c89786e51c3659344de9331 \
+      "$grid/.lake/cached-build.tar" | sha256sum --check --quiet
+    for f in QS/Lib/ClockSylvester*.lean QS/Data/ClockSylvesterTests.lean; do cmp "$grid/$f" "$f"; done
+    tar -xf "$grid/.lake/cached-build.tar" -C .lake --wildcards \
+      'build/lib/lean/QS/Lib/ClockSylvester*' 'build/lib/lean/QS/Data/ClockSylvesterTests.*' \
+      'build/ir/QS/Lib/ClockSylvester*' 'build/ir/QS/Data/ClockSylvesterTests.*'
+    for m in QS.Lib.ClockProfileStages QS.Data.ClockProfileSteps QS.Proofs.ClockProfileSteps \
+        QS.Lib.ClockProfileTail QS.Data.ClockProfileTail QS.Proofs.ClockProfileTail \
+        QS.Proofs.ClockProfileIdentity QS.Proofs.ClockProfileCached QS.Proofs.ClockProfileDirect \
+        QS.Lib.ClockSylvesterApplication QS.Lib.ClockMixedPoleProjection; do
+      build_targets "$m"
+    done
+    lake env lean --stdin < ../swarm/X273/stages.in | tee "$out/axioms.log"
+    test "$(grep -c 'depends on axioms:' "$out/axioms.log")" = 29
+    if grep -Fq 'sorryAx' "$out/axioms.log"; then exit 1; fi
+    echo "Target checks $lane $revision passed."
+    exit 0 ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)

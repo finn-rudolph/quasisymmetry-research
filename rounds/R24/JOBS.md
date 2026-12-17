@@ -1137,3 +1137,4 @@ report).
 | 12-17 09:37 | X292/tilt | NOTE | 33402889 | Preserved the entire cache as out/X292/tilt/run-33402889-0/project/lean-pressure/.lake/cached-build.tar before removing the redundant unpacked build with cluster_rm.sh. Verified by tar comparison and SHA-256 de7dc394156e90c02b17f82e02a93641b008063c547efee89a7a0702262036de. |
 | 12-17 09:38 | X309/reads | REQ | - | 2a6e901. Share coefficient reads in the X292 isotropic solver and readout on the same regrouped inputs. Requested 2 cores, 240 GiB, 08:00:00. |
 | 12-17 09:38 | X309/reads | SUB | 33424912 | 2a6e901, targeted cached pressure build, 2 cores and 240 GiB, 08:00:00 on mit_preemptable. |
+| 12-17 09:38 | X273/parameter | REQ | - | d94bb28. Check the separate parameter terms at d513403 with X262 and verify the same 29 roots. Requested 2 cores, 240 GiB, 10:00:00. |

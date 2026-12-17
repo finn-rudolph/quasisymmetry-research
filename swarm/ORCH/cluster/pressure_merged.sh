@@ -584,6 +584,12 @@ case ${3:-audit} in
                cache=$cache_root/run-$cache_job-0/project/lean-pressure
                test -s "$cache/.lake/build/lib/lean/QS/Proofs/AlgStarField.olean"
                grep -Fq 'Lake freshness probe exit 3' "$cache_root/slurm-$cache_job.out" ;;
+             X273:d94bb28) job=X273/parameter
+               cache_job=33358756
+               cache_root=$repo/../out/X273/shared
+               grep -Fq 'X273/shared 47f5d04' "$cache_root/slurm-$cache_job.out"
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               test -s "$cache/.lake/build/lib/lean/QS/Proofs/ClockProfileCached.olean" ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
