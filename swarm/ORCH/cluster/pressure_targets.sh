@@ -515,6 +515,29 @@ case "$lane:${revision:0:7}" in
     targets=(QS.Proofs.{AlgFastBranchSecondary,AlgFastBranchSelection,AlgSecondaryEliminate,AlgSecondaryDirect,TransverseCenterRightDirect})
     roots=(QS.ParticularAlg.Fast.Branch.Signed.Path.{angular_section,side_pole,middle_impossible,middle_series,right_cubic,right_transport,right_of_checks,right_coefficients,second}
            QS.RankTransverse.V.Fast.Angle.Right.Compute.{relations,Relations.impossible,direct,extra_checked}) ;;
+  X291:e9f2289)
+    export LEAN_NUM_THREADS=2
+    # Keep both the steep and linear comparisons. Lake checks freshness.
+    early="$repo/../out/X291/linear"
+    grep -Fq 'Target checks X291 ec40c7a' "$early/slurm-33370357.out"
+    early="$early/run-33370357-0/project/lean-pressure"
+    file=QS/Lib/ClockOrdinaryPoleLinearCheck
+    cmp "$early/$file.lean" "$file.lean"
+    for folder in lib/lean ir; do
+      cp -a "$early/.lake/build/$folder/$file".* ".lake/build/$folder/QS/Lib/"
+    done
+    mkdir -p scratch
+    build_targets QS.Lib.ClockOrdinaryPoleIndicialRoots QS.Lib.ClockOrdinaryPoleIndicialCheck \
+      QS.Lib.ClockOrdinaryPoleTerms QS.Proofs.ClockCurveExclusionLocal
+    # Both application roots still depend on four finite estimates in this draft.
+    {
+      echo module
+      echo 'import QS.Proofs.ClockCurveExclusionLocal'
+      printf '#print axioms %s\n' QS.ClockCurve.Curve.{ordinary_table,ordinary_partner}
+    } >scratch/Open.lean
+    lake lean scratch/Open.lean | tee "$out/open.log"
+    targets=(QS.Lib.ClockOrdinaryPoleIndicialCheck)
+    roots=(QS.ClockCurve.Curve.OrdinaryPole.Series.Indicial.{fast_verified,linear_verified}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
