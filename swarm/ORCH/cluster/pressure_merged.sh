@@ -438,7 +438,7 @@ case ${3:-audit} in
              X289:cde1051) job=X289/direct
                cache_job=33399723
                cache_root=$repo/../out/X289/allRows
-               grep -Fq 'X289/residue f9ddde5' "$cache_root/slurm-$cache_job.out"
+               grep -Fq 'X289/allRows f9ddde5' "$cache_root/slurm-$cache_job.out"
                cache=$cache_root/run-$cache_job-0/project/lean-pressure
                test -s "$cache/.lake/build/lib/lean/QS/Lib/ClockPhaseSlots.olean" ;;
              X251:cddfb51) job=X251/section ;;

@@ -1,0 +1,12 @@
+cluster_out.py copy of job 33401622 (request X289/direct), 12-17 05:35 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33401622|X289-direct|mit_preemptable|FAILED|1:0|00:00:04|06:00:00|2026-12-17T05:31:01|2026-12-17T05:31:05|0|node2312|4|256G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X289/direct/slurm-%j.out
+33401622.batch|batch||FAILED|1:0|00:00:04||2026-12-17T05:31:01|2026-12-17T05:31:05||node2312|4||179972K||
+33401622.extern|extern||COMPLETED|0:0|00:00:04||2026-12-17T05:31:01|2026-12-17T05:31:05||node2312|4||||
+
+== Slurm log slurm-33401622.out (302 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X289/direct/slurm-33401622.out
+host node2312 job 33401622 restart 0 start 2026-12-17T05:31:04-05:00 checkout fac7c9034: swarm/ORCH/cluster/pressure_merged.sh X289 cde1051f8312a0f504e5dcd3d198fd8db2810d50 targets direct
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+rc=1 end 2026-12-17T05:31:05-05:00
