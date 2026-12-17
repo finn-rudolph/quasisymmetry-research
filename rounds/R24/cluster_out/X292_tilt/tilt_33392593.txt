@@ -1,0 +1,77 @@
+cluster_out.py copy of job 33392593 (request X292/tilt), 12-17 05:40 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33392593|X292-tilt|mit_preemptable|OUT_OF_MEMORY|0:125|01:54:17|10:00:00|2026-12-17T03:45:41|2026-12-17T05:39:58|0|node2603|2|512G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X292/tilt/slurm-%j.out
+33392593.batch|batch||OUT_OF_MEMORY|0:125|01:54:17||2026-12-17T03:45:41|2026-12-17T05:39:58||node2603|2||536871468K||
+33392593.extern|extern||COMPLETED|0:0|01:54:18||2026-12-17T03:45:41|2026-12-17T05:39:59||node2603|2||||
+
+== Slurm log slurm-33392593.out (5228 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X292/tilt/slurm-33392593.out
+host node2603 job 33392593 restart 0 start 2026-12-17T03:45:44-05:00 checkout 26d367413: swarm/ORCH/cluster/pressure_merged.sh X292 a05f818dcd56c17e7b82e2fad270e07cafecadff targets tilt
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X292/tilt a05f818dcd56c17e7b82e2fad270e07cafecadff, attempt run-33392593-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33341256, 2 threads, address limit (KiB) unlimited
+Building QS.Proofs.AlgIsotropicCheck
+⚠ [7779/7811] Replayed QS.Proofs.AlgFastBranchConormal
+warning: QS/Proofs/AlgFastBranchConormal.lean:84:29: This simp argument is unused:
+  map_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [a, map_ofNat, map_add, map_mul, map_sub, hH, u.val.i, u.val.rate, u.val.y]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/AlgFastBranchConormal.lean:88:29: This simp argument is unused:
+  map_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [b, map_ofNat, map_add, map_mul, map_pow, u.val.i, u.val.y]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [7781/7811] Replayed QS.Proofs.AlgFastBranchLinear
+warning: QS/Proofs/AlgFastBranchLinear.lean:65:15: This simp argument is unused:
+  map_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_add, map_mul, map_ofNat, map_neg] at he
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [7814/7867] Replayed QS.Proofs.AlgFastBranchSaddle
+warning: QS/Proofs/AlgFastBranchSaddle.lean:298:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [7818/7867] Replayed QS.Proofs.AlgFastBranchSites
+warning: QS/Proofs/AlgFastBranchSites.lean:67:4: Unused tactic linter: `all_goals` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/AlgFastBranchSites.lean:78:70: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/AlgFastBranchSites.lean:78:70: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [7838/7867] Replayed QS.Proofs.AlgFastBranchPaths
+warning: QS/Proofs/AlgFastBranchPaths.lean:66:64: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [7858/7867] Replayed QS.Proofs.AlgFastBranchMSpecial
+warning: QS/Proofs/AlgFastBranchMSpecial.lean:136:49: This simp argument is unused:
+  smul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_add, f.δ.leibniz, f.δ.map_natCast, add_zero, smul_eq_mul, hd, map_mul, map_natCast, hc,
+    map_zero, zero_mul] at h₀
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✖ [7866/7867] Building QS.Proofs.AlgIsotropicCheck (6703s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X292/tilt/run-33392593-0/project/lean-pressure/QS/Proofs/AlgIsotropicCheck.lean -o ~/orcd/scratch/orch/out/X292/tilt/run-33392593-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/AlgIsotropicCheck.olean -i ~/orcd/scratch/orch/out/X292/tilt/run-33392593-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/AlgIsotropicCheck.ilean -c ~/orcd/scratch/orch/out/X292/tilt/run-33392593-0/project/lean-pressure/.lake/build/ir/QS/Proofs/AlgIsotropicCheck.c --setup ~/orcd/scratch/orch/out/X292/tilt/run-33392593-0/project/lean-pressure/.lake/build/ir/QS/Proofs/AlgIsotropicCheck.setup.json --json
+error: Lean exited with code 137
+Some required targets logged failures:
+- QS.Proofs.AlgIsotropicCheck
+error: build failed
+Command exited with non-zero status 1
+wall 6789.98 s, user 3268.24 s, system 1207.75 s, largest process RSS 535672964 KiB
+rc=1 end 2026-12-17T05:39:58-05:00
+[2026-12-17T05:39:58.956] error: Detected 1 oom_kill event in StepId=33392593.batch. Some of the step tasks have been OOM Killed.
