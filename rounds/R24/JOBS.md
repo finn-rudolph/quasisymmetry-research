@@ -724,3 +724,4 @@ report).
 | 12-16 19:49 | X275/mixed | REQ | - | 3cda252. Both signed products via one direct degree 15 and one direct degree 16 test with all four axiom roots per X275 NOTES. Requested 2 cores, 128 GiB, 02:00:00. |
 | 12-16 19:53 | X275/mixed | SUB | 33343829 | 3cda252, targeted cached pressure build, 2 cores and 128 GiB, 02:00:00 on mit_preemptable. |
 | 12-16 20:13 | X281/direct | REQ | - | b498ae9. Direct H1 projection through six formal derivatives and both projected quadratics, including the axiom check. Requested 2 cores, 64 GiB, 01:00:00. |
+| 12-16 20:14 | X281/direct | SUB | 33345990 | b498ae9, targeted cached pressure build, 2 cores and 64 GiB, 01:00:00 on mit_preemptable. |
