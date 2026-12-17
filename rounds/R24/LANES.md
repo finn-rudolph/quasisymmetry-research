@@ -1,4 +1,4 @@
-Last updated 2026-12-17 03:34 by the orchestrator
+Last updated 2026-12-17 03:35 by the orchestrator
 
 # Round 24: lanes
 
@@ -314,5 +314,5 @@ this table: the ID in the first column, the State in the last, starting with END
 | X287 | the positive grading and projection in 13 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 22:36, 5 h | ENDED. Integration pending. [Positive grading and embedding proved given the center](../../swarm/X287/result.md). Astra 31,859,478 tokens. |
 | X288 | the zero-velocity angular axis in 20 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 23:00, 5 h | ENDED. Integration pending. [Both zero-velocity angular cases proved in one second-order comparison](../../swarm/X288/result.md). Astra 29,370,644 tokens. |
 | X292 | the finite isotropic directions in 20 and 13 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 23:25, 5 h | PAUSED. 244 min left. [Both conditional arguments verified](../../swarm/X292/result.md). The direct test ran out of time in 33367166. |
-| X290 | ordinary units of curvature in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 23:28, 5 h | PAUSED. 246 min left. [Conditional arguments](../../swarm/X290/result.md). Faces passed. Diagnose the two lift equalities from 33370583. |
+| X290 | ordinary units of curvature in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 23:28, 5 h | RUNNING. Resumed 12-17 03:35 with 246 min left. [Faces verified](cluster_out/X290_faces/faces_33370356.txt). Diagnose both lift identities and finish the ordinary unit proof. |
 | X291 | ordinary poles of curvature in 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 23:30, 5 h | RUNNING. [Brief](../../swarm/X291/BRIEF.md). Prove the two pole comparisons with the cancellations required for the partner argument. |
