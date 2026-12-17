@@ -103,6 +103,9 @@ def mixed (i : ℕ) : P s :=
     (J.packed ((w.state 6).slot w.current) (Jet.codes 2 jet_M_0)) i)
     (P.con (⟨1/12,0⟩ : s.K))
 
+-- Matching the congruence with State.step unfolds State.finish and the
+-- two row expressions in the pivot solve, exceeding the default budget.
+set_option maxHeartbeats 4000000 in
 theorem advance (n : ℕ) (h : w.solve (n+2) = w.pair (n+2)) :
     (w.state (n+1)).step (n+2) (w.input (n+2)) = w.state (n+2) := by
   unfold solve at h
