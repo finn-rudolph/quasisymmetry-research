@@ -620,6 +620,19 @@ case "$lane:${revision:0:7}" in
     targets=(QS.Data.TransverseInvRawNormal QS.Data.TransverseInvRawArea
              QS.Data.TransverseInvRawR43 QS.Data.TransverseInvN)
     roots=(QS.RankTransverse.V.Flow.{val_N31,val_N22,val_N13,val_N04,val_L22,val_R43,identity_N}) ;;
+  X289:6f9e7e7)
+    export LEAN_NUM_THREADS=1
+    row="$out/../../../X257/c42/run-33285112-0/project/lean-pressure"
+    cmp "$row/QS/Data/ClockDiskInputRow42.lean" QS/Data/ClockDiskInputRow42.lean
+    for part in lib/lean ir; do
+      d="$row/.lake/build/$part/QS/Data"
+      if compgen -G "$d/ClockDiskInputRow42.*" >/dev/null; then
+        mkdir -p ".lake/build/$part/QS/Data"
+        cp -a "$d"/ClockDiskInputRow42.* ".lake/build/$part/QS/Data/"
+      fi
+    done
+    targets=(QS.Lib.ClockZeroPlaceSmallChecks)
+    roots=(QS.ClockCurve.Curve.ZeroPlace.Code.Small.{verified,quartic}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
