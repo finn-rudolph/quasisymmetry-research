@@ -569,6 +569,13 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Proofs.TransverseSmallConicRank)
     roots=(QS.RankTransverse.V.Fast.Projective.SmallConic.System.{chart,free,vanish}) ;;
+  X291:4570e53)
+    export LEAN_NUM_THREADS=2
+    targets=(QS.Lib.ClockOrdinaryPoleIntegerRows QS.Lib.ClockOrdinaryPoleIntegerCheck
+             QS.Lib.ClockOrdinaryPoleIndicialRoots QS.Lib.ClockOrdinaryPoleDivergentRoots
+             QS.Lib.ClockOrdinaryPoleEliminate QS.Proofs.ClockCurveExclusionLocal)
+    roots=(QS.ClockCurve.Curve.OrdinaryPole.Series.Integral.{fast_verified,linear_verified}
+           QS.ClockCurve.Curve.OrdinaryPole.{fast_second,fast_third,linear_first}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)

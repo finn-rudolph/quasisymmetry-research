@@ -923,3 +923,4 @@ report).
 | 12-17 04:30 | X289/initial | SUB | 33397048 | 8b4437e, targeted cached pressure build, 2 cores and 256 GiB, 06:00:00 on mit_preemptable. |
 | 12-17 04:30 | X295/rows | REQ | - | 1a8f0bc, cached lake build QS.Proofs.TransverseSmallConicRank during the local hold. If the hold is lifted notify me instead. (swarm/X295/cluster/README.md) |
 | 12-17 04:35 | X295/rows | SUB | 33397480 | 1a8f0bc, targeted cached pressure build, 1 cores and 8 GiB, 00:15:00 on mit_preemptable. |
+| 12-17 04:36 | X291/integer | REQ | - | 4570e53. Use the State module after 33396372. Check both direct bounded-spin identities, three applications, indicial corrections and the start of divergent elimination. Requested 2 cores, 256 GiB, 05:00:00. |
