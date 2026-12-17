@@ -1,0 +1,16 @@
+cluster_out.py copy of job 33409625 (request X299/rows), 12-17 11:12 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33409625|X299-rows|mit_preemptable|TIMEOUT|0:0|04:00:12|04:00:00|2026-12-17T07:09:55|2026-12-17T11:10:07|0|node1928|2|128G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X299/rows/slurm-%j.out
+33409625.batch|batch||CANCELLED|0:15|04:00:27||2026-12-17T07:09:55|2026-12-17T11:10:22||node1928|2||48553040K||
+33409625.extern|extern||COMPLETED|0:0|04:00:33||2026-12-17T07:09:55|2026-12-17T11:10:28||node1928|2||||
+
+== Slurm log slurm-33409625.out (664 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X299/rows/slurm-33409625.out
+host node1928 job 33409625 restart 0 start 2026-12-17T07:09:58-05:00 checkout 60c5f5d3a: swarm/ORCH/cluster/pressure_merged.sh X299 40597a57040f9356e6ad60a5cf811901cd8257ad targets rows
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X299/rows 40597a57040f9356e6ad60a5cf811901cd8257ad, attempt run-33409625-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 2 threads, address limit (KiB) unlimited
+Building QS.Proofs.CubicExampleRows
+[2026-12-17T11:10:07.264] error: *** JOB 33409625 ON node1928 CANCELLED AT 2026-12-17T11:10:07 DUE TO TIME LIMIT ***
