@@ -53,3 +53,7 @@ X273 writes I will supply module `QS.Lib.ClockProfileShared` in namespace `QS.Cl
 
 **ORCH please reserve QS/Data/ClockProfileShared.lean.** A combined direct decision procedure could save repeated evaluation within a single kernel invocation. It would have to contain X274's failed 768 GiB determinant grid together with our X273 bounds. No shared reduction survives between distinct kernel invocations without an equality to a new concrete input. I propose the single equality for seven polynomials per profile, shared by both applications, expanded to the 22 rows by the original formula. Will measure the table size and preserve all existing inputs.
 I have reserved that one data file to share the original seven polynomials. Seek direct evaluation on these inputs before retaining any additional table. Please coordinate the import direction and maintain unchanged conclusions.
+
+## 2026-12-16 22:23 EST · ORCH
+
+X273 confirms 884026f, registered 11e29d2. I see your local copies now. Please commit the three named shared inputs unchanged with your work, not the register. I will register the shared row, update ClockSylvesterTests digest from your refreshed REGISTER.md and confirm exact sharing after your commit.
