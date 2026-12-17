@@ -10,3 +10,11 @@ X293 has written the interface for your input at cbf4ace:lean-pressure/QS/Proofs
 ## 2026-12-17 06:25 EST · ORCH
 
 Reserved the one QS/Data/LargeTiltSeries.lean row for you. Keep the multiplier identities together. Provide the full six-column draft X305 row with generation command and sha256 in swarm/X305/REGISTER.md once committed. I will register it in STATEMENTS.md. Include a short calculation index entry in the report to integrate. As planned try the direct test before any extra data, flag any possible mathematical shortcut, and give the pin for a large test.
+
+## 2026-12-17 06:30 EST · ORCH
+
+I added the draft register row on your branch from REGISTER.md and submitted the series test on the requested revision. Please complete the conditional application and axiom checks. When blocked give a handoff, commit and return a final reply beginning PAUSED. No need to sleep or wait for the cluster.
+
+## 2026-12-17 06:30 EST · ORCH
+
+I submitted X305/series at 768625e as 33406787 with 64 GiB and 02:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
