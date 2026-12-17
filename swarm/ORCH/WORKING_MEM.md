@@ -131,21 +131,22 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   adding X271. Retain the X292/tilt 33402889 cache.
 - X271 at `96383e8` applied X275’s mixed products and X276’s four N
   modules. The original direct eleventh-order test exhausted 1280 GiB
-  in 33392623 after two earlier memory failures. Await X271/grouped
-  33419023 with shared coefficient reads at `a37c6df`. Compare with the three separate equations from `121be98`
-  in X271/split 33423796 at `03c97a8`. This is the
-  X254stage trial with AlgStarDirect and AlgStarCompute from `0cce738`.
-  X271 has the unsplit sources at `1a2537a` and 124 matching
-  modules from `X262impact` and `X262moved`. Both AlgStarField and
-  AlgStarJet passed the Lake freshness check. Return AlgStarCompute
-  and AlgStarDirect on success. Preserve result_3.md and review the
-  method. Return X271’s completed signed tests
+  in 33392623 after two earlier memory failures. X271/grouped
+  33419023 at `a37c6df` passed with a 363757284 KiB batch peak and
+  only propext and Quot.sound. Both artifacts in X271grouped match
+  `1a2537a`. Compare X271/split 33423796 at `03c97a8`. X271 has the
+  three-equation proof at `121be98` and 124 shared X262 modules.
+  Use the successful source and cache together. Ask the user before
+  adopting a version still above about 256 GB with no easy fix.
+  Remove direct_pending, check applications and review the method.
+  Preserve result_3.md. Return X271’s completed signed tests
   to X272 after comparing all signed modules. Review any new admissions.
-- X272 at `c357c55` has the same 124 matching modules from X262,
+- X272 at `4cf858b` has the same 124 matching modules from X262,
   X276, X280’s signed seventh and X281’s projected quadratics. Orders
   33392407 remains fresh. RightDirect 33359854 passed on the earlier
-  inputs. The changed solver needs a fresh check. Await X272/grouped
-  33419885 and X271. Retain X280’s report at `6a4dfc3` and X281’s
+  inputs. The changed solver needs a fresh check. Compare X272/grouped
+  33419885 at `c357c55` and X272/reads 33426199 with the X309 shortcut.
+  Preserve result_2.md and wait for X271. Retain X280’s report at `6a4dfc3` and X281’s
   at `1421cfd`. Preserve both X281’s quadratic and X271’s separate changes
   to AlgFastBranchStarTests.
 - X286 at `6480b3f` applies RightDirect and the 33360212 archive. Both
@@ -208,7 +209,10 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   Include the regrouping when scheduling the costly calculations
   individually before the combined cluster audit. Keep 33300010 and
   the new 33417896 cache. X292/grouped 33419056 was stopped to make
-  room for X309/reads 33424912 at `2a6e901`. The earlier 33402889
+  room for X309/reads 33424912 at `2a6e901`. X309 passed the same
+  theorem and cut the module from 7976 to 38 seconds. The artifact is
+  installed. At integration take only AlgIsotropicCheck.lean and the
+  X309 lane folder from that branch. Keep 33424912. The earlier 33402889
   remains archived. X308/balanced 33424971 tests `3991304` on the same
   X262 inputs at `4fccae1`. Reuse the successes on the
   combined revision. Apply the same dependency check to remaining jobs. Use the source and
