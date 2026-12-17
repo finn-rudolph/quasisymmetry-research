@@ -5,8 +5,8 @@ items. Record lane history and job accounting in the round registers.
 
 ## First action after every context compaction or fresh start
 
-Read `AGENTS.md` (`git show HEAD:AGENTS.md` if missing locally). Complete these
-steps before making decisions. Carry this restart instruction into every handoff.
+Complete these steps before making decisions. Carry the restart instructions
+and current user decisions into every handoff.
 
 1. Reread [ORCH](../../rules/ORCH.md), [COMMON](../../rules/COMMON.md),
    [CLUSTER](../../rules/CLUSTER.md), applicable role rules and user decisions below.
@@ -114,6 +114,10 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   the expected modules, no admissions anywhere in the axiom audit and an
   explicit Lean application at each registered type. Verify the final
   success message. Reserve the comparator for the same pin afterwards.
+  For the combined build take the X270/clock cache, then matching modules
+  from X261/combined, X308/balanced, X254/endpoints, X299/witnesses and
+  the archived X271/grouped, X272/reads and X309/reads checks. Verify each
+  archive digest in JOBS. Let Lake check freshness of the overlays.
   Allow multiple days and a possible timeout. Plan 48 h and 1536 GiB for
   the first comparator attempt. This is a reservation, not a measured peak.
 - Only witnesses 20 and 26 still need targeted checks. X299/rows hit its
