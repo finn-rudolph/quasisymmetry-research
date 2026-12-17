@@ -1,4 +1,4 @@
-Last updated 2026-12-17 06:03 by the orchestrator
+Last updated 2026-12-17 06:19 by the orchestrator
 
 # Round 24: lanes
 
@@ -314,7 +314,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X291 | ordinary poles of curvature in 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 23:30, 5 h | PAUSED. 181 min left. [Modulo 31 and prerequisites checked](../../swarm/X291/result.md). Await 33403263. Preserve result_3.md and review elimination. |
 | X289 | ordinary zeros of curvature in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 04:14, 5 h | PAUSED. 207 min left. [Corrected signed reduction](../../swarm/X289/NOTES.md). Await 33402585 and 33403686. No provisional report. |
 | X295 | the moving conic with small p in 13 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 04:21, 5 h | ENDED. Integration pending. [Moving conic with small p proved in 13, four axiom tests passed](../../swarm/X295/result.md). Astra 20,470,057 tokens. |
-| X293 | large tilt in 20 and 13 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 04:51, 5 h | RUNNING. [Brief](../../swarm/X293/BRIEF.md). Prove the two exclusions and look for a common argument. |
+| X293 | large tilt in 20 and 13 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 04:51, 5 h | REVIEWING. [Both conditional large tilt proofs, five inputs](../../swarm/X293/result.md). Astra xhigh since 06:19. |
 | X294 | the fixed vertical direction in 20 and 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-17 04:53, 5 h | ENDED. Integration pending. [Both fixed vertical exclusions checked given the common X292 rigidity test](../../swarm/X294/result.md). Astra 21,858,054 tokens. |
 | X304 | the two large tilt charts in 13 and 20 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-17 05:53, 5 h | RUNNING. [Brief](../../swarm/X304/BRIEF.md). Establish both Prepared conclusions with the revised vanishing factors. |
 | X305 | the formal series classification for the large tilt charts in 13 and 20 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 06:02, 5 h | RUNNING. [Brief](../../swarm/X305/BRIEF.md). Prove the common classification including the constant solution. |
