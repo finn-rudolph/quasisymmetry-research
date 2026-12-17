@@ -1187,3 +1187,5 @@ report).
 | 12-17 14:07 | X291/ordinary | REQ | - | c3f6d54. Refresh the ordinary zero, unit and pole arguments of X289, X290 and X291 after changing common imports. Verify the four-row elimination and its applications together. Requested 2 cores, 256 GiB, 14:00:00. |
 | 12-17 14:08 | X291/ordinary | SUB | 33458989 | c3f6d54, targeted cached pressure build, 2 cores and 256 GiB, 14:00:00 on mit_preemptable. |
 | 12-17 14:08 | X245/harmonic | REQ | - | 95f28bb. Refresh the matched and half-speed checks sequentially on the accepted common fifth-order input. Measure each high order comparison separately. Requested 2 cores, 768 GiB, 12:00:00. |
+| 12-17 14:08 | X245/trim | NOTE | 33343084 | Preserved the entire cache as out/X245/trim/run-33343084-0/project/lean-pressure/.lake/cached-build.tar before removing the redundant unpacked build with cluster_rm.sh. Verified by tar comparison and SHA-256 c2c6884c392f7b70222fc3160c70de905e71d8b20235ea6f7f100ae8ca46913c. |
+| 12-17 14:08 | X245/harmonic | SUB | 33459018 | 95f28bb, targeted cached pressure build, 2 cores and 768 GiB, 12:00:00 on mit_preemptable. |
