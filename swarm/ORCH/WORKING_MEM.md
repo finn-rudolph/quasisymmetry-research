@@ -96,15 +96,16 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 #### Statements 13 and 20
 
 - See [X224’s remaining steps](../X224/result.md#what-remains-on-20)
-  and X226’s norm estimates. Assemble `Path.no_other` from X278, X284, X285
-  and remaining directions. X295 is repairing the small moving conic.
+  and X226’s norm estimates. Use X307 for `Path.no_other` once X292 and
+  X293 supply the inputs. Include X278, X284, X285 and X295 at `ee7a72f`
+  with the verified small moving conic. Keep the main JOBS register.
   X294
   at `0f4507a` proved both fixed vertical exclusions given X292 rigidity.
   Its result explains the two applications and the shared tilt premise.
   X293 and X294 received 73 and 76 modules from X292 at `298b5e3`.
-  X304 handles the two Prepared charts. Launch X305 and X306 for X293’s
-  remaining inputs. Supply both with AlgLargeTiltFrame, X305 with
-  AlgLargeTiltChart, and X306 with AlgLargeTiltEdge. See X293’s interfaces.md at `9c7b21c` and check for
+  X304 handles the two Prepared charts and X305 the common series
+  classification. Launch X306 for the second endpoint. Supply it with
+  AlgLargeTiltFrame and AlgLargeTiltEdge. See X293’s interfaces.md at `9c7b21c` and check for
   updates. The frame, chart, logarithmic jets and component lemma built.
 - X271/direct2 33392623 at `1db30a1` uses 33341256 after the direct
   eleventh-order test exhausted 768 GiB. X271 already has X275’s mixed

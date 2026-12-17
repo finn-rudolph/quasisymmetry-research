@@ -1,4 +1,4 @@
-Last updated 2026-12-17 06:02 by the orchestrator
+Last updated 2026-12-17 06:03 by the orchestrator
 
 # Round 24: lanes
 
@@ -110,7 +110,9 @@ X303 reserved for [the independent exponential example for 27](../../swarm/X303/
 
 X306 reserved for [the second large tilt equilibrium](../../swarm/X306/BRIEF.md).
 
-Next free IDs: M273 (Claude, on hold), X307 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X307 reserved for [assembling the exceptional directions in 13](../../swarm/X307/BRIEF.md) once X292 and X293 supply the inputs.
+
+Next free IDs: M273 (Claude, on hold), X308 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
