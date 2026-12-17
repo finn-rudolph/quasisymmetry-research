@@ -800,3 +800,4 @@ report).
 | 12-16 23:45 | X292/tilt | SUB | 33367166 | a05f818, targeted cached pressure build, 2 cores and 128 GiB, 02:00:00 on mit_preemptable. |
 | 12-16 23:50 | X290/faces | REQ | - | 21ace4b. All 15 ordinary face comparisons for 25 on the four reduced rows after the 5 GB local cap, with their joint axiom check. Requested 2 cores, 128 GiB, 03:00:00. |
 | 12-16 23:50 | X290/faces | SUB | 33367521 | 21ace4b, targeted cached pressure build, 2 cores and 128 GiB, 03:00:00 on mit_preemptable. |
+| 12-16 23:55 | X291/linear | REQ | - | ec40c7a. Joint M,N comparison for all slopes at an ordinary curvature pole in 25, including input guards, after local exit 137. Requested 2 cores, 128 GiB, 03:00:00. |
