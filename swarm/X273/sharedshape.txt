@@ -1,0 +1,3 @@
+'QS.ClockProfile.Kind.row_eq_cached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockProfile.Kind.Agrees.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockProfile.Kind.Agrees.apply_both' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,14 @@
+checked Q2 48 terms, factor 3
+checked C 269 terms, factor 24
+checked M 881 terms, factor 12
+3 Q3 shifted R pivot -1451879/82583*g - 69863/165166 M3 RC -4583680/601799*g + 108304/601799
+3 entire F^3 column divisible by D-beta
+3 quadratic ring 3684 172 reduction 65519 30538
+exceptions [[-319/260, 59/1560], [98/3597, -115/7194]]
+D interpolation (20, 21) 0 of 84
+D interpolation (20, 21) 20 of 84
+D interpolation (20, 21) 40 of 84
+D interpolation (20, 21) 60 of 84
+D interpolation (20, 21) 80 of 84
+(20, 21) normalized total and W degrees 37 25 top divisible by (D-alpha)(D-beta)
+first fast minor residue terms 661

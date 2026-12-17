@@ -262,7 +262,31 @@ lists the generation commands and hashes.
   enter the [mixture argument](QS/Proofs/PlaceMixtureKEnd.lean).
   Both partner calculations use [the same identity checker](QS/Lib/PlaceMixtureHalfUnit.lean).
 
+## 25. Mixed poles
+
+Starting with the [order-six equations](QS/Lib/ClockMixedJetEight.lean),
+[Steps](QS/Proofs/ClockProfileSteps.lean) checks the
+[current and five pairs of increments](gen/clock_profile_steps.py)
+for each profile. [Identity](QS/Proofs/ClockProfileIdentity.lean)
+checks both pivots and identifies the [seven projected polynomials](gen/clock_profile_shared.py)
+used by both applications. [Column replacements](gen/clock_profile.py)
+certify the [three minor bounds and exceptional factors](QS/Lib/ClockProfileBounds.lean).
+The [modular tests](QS/Data/ClockSylvesterTests.lean)
+check [Sylvester witnesses](gen/clock_sylvester.py)
+and [exclude a common zero](QS/Lib/ClockSylvesterApplication.lean),
+giving both [mixed exclusions](QS/Lib/ClockMixedPoleProjection.lean).
+
 ## Examples for the companion statements
+
+**20 and 26, witnesses.** The [generator](gen/cubic_example.py)
+supplies only [the defining polynomial and profiles](QS/Data/CubicExample.lean)
+of the half-speed example with an active cubic. To compare the 84,940 input
+bytes run `swarm/sw run X299 lean-pressure/gen/cubic_example.py`. The
+[root bounds](QS/Proofs/CubicExampleRoot.lean) give positive
+frequency, pressure slope and amplitude. [Direct substitution](QS/Proofs/CubicExampleRows.lean)
+combines all six [unforced formulas](QS/Proofs/CubicExampleLower.lean)
+with [19's cubic increments](QS/Proofs/CubicExampleTransport.lean).
+The calculation stores no intermediate coefficient tables.
 
 **21(a) and 22(b).** The [half-speed conic](QS/Proofs/HalfSpeedExample.lean)
 uses the three integer polynomials in the

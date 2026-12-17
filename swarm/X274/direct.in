@@ -1,0 +1,4 @@
+module
+import QS.Data.ClockSylvesterTests
+#print axioms QS.ClockProfile.Witness.fastTests
+#print axioms QS.ClockProfile.Witness.linearTests
