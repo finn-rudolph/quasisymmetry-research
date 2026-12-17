@@ -80,3 +80,43 @@ ClockProfileDirect has no equality to the common rows. If running
 two high-memory jobs is a concern, the first two targets can run
 on their own pending a decision on the third. The old direct test
 remains in place while verification is pending.
+
+## stages
+
+Pin X273 at `a49849e040c885da7b90c800b0d0c4403dea04af`. Use the
+private cache from 33358756 for ClockProfileReuse and ClockProfileCached,
+plus the matching X274 tests and application from 33358497 if available.
+Their sources match 47f5d04 and afd6075 respectively. Let Lake check
+freshness. Within `lean-pressure/`
+
+```sh
+export LEAN_NUM_THREADS=1
+lake build QS.Lib.ClockProfileStages &&
+lake build QS.Data.ClockProfileSteps &&
+lake build QS.Proofs.ClockProfileSteps &&
+lake build QS.Proofs.ClockProfileIdentity &&
+lake build QS.Proofs.ClockProfileCached &&
+lake build QS.Proofs.ClockProfileDirect &&
+lake build QS.Lib.ClockSylvesterApplication &&
+lake build QS.Lib.ClockMixedPoleProjection &&
+lake env lean --stdin < ../swarm/X273/stages.in
+```
+
+Request two cores, 768 GiB and six hours preemptible as in the
+failed direct comparison. Record wall time, CPU time, peak RSS,
+status and diagnostic for each command. Preserve matching artifacts.
+The first two targets check the state argument and input. Please
+relay early failures as neither could be built locally during the
+audit. The third checks individual orders and the fourth the eight
+residuals and both pivots against the original seven polynomials.
+The remaining targets include the unchanged bounds and both modular
+tests, their application and the two original mixed-pole exclusions.
+The last command checks the axioms of these and the eight callers.
+
+No local Lean process is running. The arithmetic comparison needed
+by both applications exhausted 768 GiB in 33358756 at 47f5d04.
+That run spent 4947.38 s wall, 4702.61 s user and 132.13 s system
+in the Identity build, with peak process RSS 804923832 KiB. In the
+new comparison include Stages, Steps and the generated data. The
+new input is registered at e9cbdc6. No extra modular or degree
+witnesses are needed.
