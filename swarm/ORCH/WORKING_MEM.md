@@ -95,9 +95,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   half-speed formulas at `440e801` and geometry at `17c4cc3`.
   X300’s 22 and 21(a) accepted at `9dc93fa` with contraction proof.
   X301 assembles 21
-  with X300’s ten modules at `dc9c7cb`. X301/rows 33411049 failed
-  at `b72b442` on the combined Boolean check. Return diagnosis to
-  X301 and retain 33411049 for the corrected pin.
+  with X300’s ten modules at `dc9c7cb`. A residual inverse of t
+  remained after clearing denominators in X301/rows 33411049.
+  Await 33412149 at `8219824` using 33411049.
   X302 at `565513a` proved witness 24 using X299’s geometry.
   X303 proved 27(b) at `f668fd2`. X297 assembles 27 and 28 with
   X303 and the example from X296 at `3bb6666`.
