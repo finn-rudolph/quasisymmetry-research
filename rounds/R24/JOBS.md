@@ -725,3 +725,8 @@ report).
 | 12-16 19:53 | X275/mixed | SUB | 33343829 | 3cda252, targeted cached pressure build, 2 cores and 128 GiB, 02:00:00 on mit_preemptable. |
 | 12-16 20:13 | X281/direct | REQ | - | b498ae9. Direct H1 projection through six formal derivatives and both projected quadratics, including the axiom check. Requested 2 cores, 64 GiB, 01:00:00. |
 | 12-16 20:14 | X281/direct | SUB | 33345990 | b498ae9, targeted cached pressure build, 2 cores and 64 GiB, 01:00:00 on mit_preemptable. |
+| 12-16 20:15 | X220/joint | NOTE | 33315336 | Removed the redundant .lake/build of run-33315336-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 20:15 | X266/jets | NOTE | 33313899 | Removed the redundant .lake/build of run-33313899-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 20:15 | X274/direct | NOTE | 33334038 | Removed the redundant .lake/build of run-33334038-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 20:15 | ORCH/replayM215 | NOTE | 33070847 | Removed the redundant .lake/build of run-33070847-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 20:15 | ORCH/replayM215 | NOTE | 33071369 | Removed the redundant .lake/build of run-33071369-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
