@@ -510,6 +510,12 @@ case ${3:-audit} in
                grep -Fq 'X301/rows b72b442' "$cache_root/slurm-$cache_job.out"
                cache=$cache_root/run-$cache_job-0/project/lean-pressure
                test -s "$cache/.lake/build/lib/lean/QS/Lib/ConstantTiltExampleLaurent.olean" ;;
+             X289:477267b) job=X289/disk
+               cache_job=33409367
+               cache_root=$repo/../out/X289/subs
+               grep -Fq 'X289/subs d5be35b' "$cache_root/slurm-$cache_job.out"
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               test -s "$cache/.lake/build/lib/lean/QS/Lib/ClockZeroPlaceSlowInput.olean" ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
