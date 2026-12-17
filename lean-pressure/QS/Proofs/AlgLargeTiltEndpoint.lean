@@ -11,7 +11,7 @@ pressure variable removes both free directions c and ℓ to first order. -/
 
 namespace QS.LargeTilt
 
-open Normal
+open QS.LargeTilt.Normal
 
 noncomputable section
 
@@ -103,7 +103,8 @@ theorem exclude [Algebra.FiniteType ℂ A] (e : System p D d h w) (gen : Generat
     · exact congrArg π sb.symm
     intro x
     change (2:ℂ) • diff I D stable (proj I x) = 2*proj I (D x)
-    rw [diff_proj,Algebra.smul_def,map_ofNat]
+    exact (congrArg (fun z : A ⧸ Normal.second I => (2:ℂ) • z) (Normal.diff_proj I D stable x)).trans
+      (by rw [Algebra.smul_def,map_ofNat])
   apply Normal.proper I (c := p.c) q.c cn
   intro x hx
   have r := v.collapse gen x
