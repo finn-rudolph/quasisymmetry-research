@@ -1,0 +1,76 @@
+cluster_out.py copy of job 33368854 (request X290/lift), 12-17 00:11 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33368854|X290-lift|mit_preemptable|FAILED|1:0|00:04:11|03:00:00|2026-12-17T00:06:09|2026-12-17T00:10:20|0|node2309|2|128G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X290/lift/slurm-%j.out
+33368854.batch|batch||FAILED|1:0|00:04:11||2026-12-17T00:06:09|2026-12-17T00:10:20||node2309|2||6219900K||
+33368854.extern|extern||COMPLETED|0:0|00:04:11||2026-12-17T00:06:09|2026-12-17T00:10:20||node2309|2||||
+
+== Slurm log slurm-33368854.out (3571 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X290/lift/slurm-33368854.out
+host node2309 job 33368854 restart 0 start 2026-12-17T00:06:12-05:00 checkout 56a971cc8: swarm/ORCH/cluster/pressure_merged.sh X290 326bbddd49e4be96f951b68c0fd2ee8e9788798e targets lift
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X290/lift 326bbddd49e4be96f951b68c0fd2ee8e9788798e, attempt run-33368854-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33285112, 2 threads, address limit (KiB) unlimited
+Building QS.Lib.ClockUnitPlaceLiftChecks
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:130:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:130:21: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:135:22: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:135:24: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7335/7359] Replayed QS.Lib.PressureQuarticKeySound
+warning: QS/Lib/PressureQuarticKeySound.lean:80:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:103:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:115:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:126:86: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:227:42: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:296:46: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Some required targets logged failures:
+- QS.Lib.ParticularConicCurve
+- QS.Lib.ParticularConicBounds
+- QS.Lib.ActiveClockFieldPlace
+- QS.Lib.ActiveClockFieldDisk
+- QS.Lib.ActiveClockFieldDifferentials
+- QS.Lib.ActiveClockFieldFinite
+- QS.Lib.ActiveClockFieldWeight
+- QS.Lib.ActiveClockFieldPacked
+error: build failed
+Command exited with non-zero status 1
+wall 200.04 s, user 53.25 s, system 14.93 s, largest process RSS 1671752 KiB
+rc=1 end 2026-12-17T00:10:19-05:00

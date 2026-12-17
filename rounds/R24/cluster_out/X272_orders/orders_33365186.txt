@@ -1,0 +1,76 @@
+cluster_out.py copy of job 33365186 (request X272/orders), 12-17 00:11 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33365186|X272-orders|mit_preemptable|FAILED|1:0|00:11:15|06:00:00|2026-12-16T23:59:11|2026-12-17T00:10:26|0|node2105|2|48G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X272/orders/slurm-%j.out
+33365186.batch|batch||FAILED|1:0|00:11:15||2026-12-16T23:59:11|2026-12-17T00:10:26||node2105|2||24309328K||
+33365186.extern|extern||COMPLETED|0:0|00:11:15||2026-12-16T23:59:11|2026-12-17T00:10:26||node2105|2||||
+
+== Slurm log slurm-33365186.out (5686 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X272/orders/slurm-33365186.out
+host node2105 job 33365186 restart 0 start 2026-12-16T23:59:19-05:00 checkout 6820db63a: swarm/ORCH/cluster/pressure_merged.sh X272 2d499bb3b0b37d403151c506ca4c84478737791e targets orders
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X272/orders 2d499bb3b0b37d403151c506ca4c84478737791e, attempt run-33365186-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33348417, 2 threads, address limit (KiB) unlimited
+Building QS.Proofs.TransverseCenterOrders
+⚠ [7716/7731] Replayed QS.Proofs.TransverseCenterMiddle
+warning: QS/Proofs/TransverseCenterMiddle.lean:61:0: automatically included section variable(s) unused in theorem `QS.RankTransverse.V.Fast.Angle.Chart.Trace.mid_linear`:
+  [Algebra ℂ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℂ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [7720/7731] Built QS.Proofs.TransverseCenterOdd (37s)
+✔ [7722/7731] Built QS.Proofs.TransverseCenterCubic (21s)
+✔ [7724/7731] Built QS.Proofs.TransverseCenterConvolution (11s)
+⚠ [7726/7731] Built QS.Proofs.TransverseCenterCircle (10s)
+warning: QS/Proofs/TransverseCenterCircle.lean:60:0: automatically included section variable(s) unused in theorem `QS.RankTransverse.V.Fast.Angle.Chart.Trace.Circle.z`:
+  [Field K]
+  [Algebra ℂ K]
+  q
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Field K] [Algebra ℂ K] q in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [7728/7731] Built QS.Proofs.TransverseCenterRecurrence (10s)
+warning: QS/Proofs/TransverseCenterRecurrence.lean:21:0: automatically included section variable(s) unused in theorem `QS.RankTransverse.V.Fast.Angle.Chart.Trace.cross_next`:
+  [Algebra ℂ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℂ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/TransverseCenterRecurrence.lean:94:35: This simp argument is unused:
+  g
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := decide) only [a, t, v, j, m, q.z_slot, cross, cross_next, Finset.sum_range_zero, Nat.reduceSub,
+    Nat.reduceAdd, Nat.cast_ofNat] at e
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/TransverseCenterRecurrence.lean:94:37: This simp argument is unused:
+  v
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := decide) only [a, t, g, j, m, q.z_slot, cross, cross_next, Finset.sum_range_zero, Nat.reduceSub,
+    Nat.reduceAdd, Nat.cast_ofNat] at e
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✖ [7730/7731] Building QS.Proofs.TransverseCenterOrders (190s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X272/orders/run-33365186-0/project/lean-pressure/QS/Proofs/TransverseCenterOrders.lean -o ~/orcd/scratch/orch/out/X272/orders/run-33365186-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/TransverseCenterOrders.olean -i ~/orcd/scratch/orch/out/X272/orders/run-33365186-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/TransverseCenterOrders.ilean -c ~/orcd/scratch/orch/out/X272/orders/run-33365186-0/project/lean-pressure/.lake/build/ir/QS/Proofs/TransverseCenterOrders.c --setup ~/orcd/scratch/orch/out/X272/orders/run-33365186-0/project/lean-pressure/.lake/build/ir/QS/Proofs/TransverseCenterOrders.setup.json --json
+warning: QS/Proofs/TransverseCenterOrders.lean:35:69: This simp argument is unused:
+  Nat.cast_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := decide) only [q.start, q.z_slot, q.u_slot, q.step, cross, cross_next, Finset.sum_range_zero,
+    Nat.reduceSub, Nat.reduceAdd, Nat.cast_ofNat, mul_zero, zero_mul, add_zero, zero_add, sub_zero] at e
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: stderr:
+failed to write '~/orcd/scratch/orch/out/X272/orders/run-33365186-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/TransverseCenterOrders.olean': failed to create file
+error: Lean exited with code 1
+Some required targets logged failures:
+- QS.Proofs.TransverseCenterOrders
+error: build failed
+Command exited with non-zero status 1
+wall 382.39 s, user 243.46 s, system 11.87 s, largest process RSS 9863664 KiB
+rc=1 end 2026-12-17T00:10:26-05:00
