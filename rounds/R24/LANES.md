@@ -1,4 +1,4 @@
-Last updated 2026-12-17 07:17 by the orchestrator
+Last updated 2026-12-17 07:19 by the orchestrator
 
 # Round 24: lanes
 
@@ -306,7 +306,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X296 | the quadratic example for 25, 28 and 29 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 06:33, 5 h | PAUSED. 283 min left. [Conditional checks passed for all three examples](../../swarm/X296/result.md). Await 33407643. Preserve result_1.md. |
 | X298 | the definite physical example for 30 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-17 06:35, 5 h | ENDED. Integration pending. [Witness 30 proved for both orientations and all constant pressures](../../swarm/X298/result.md). Astra 11,238,195 tokens. |
 | X299 | the particular and cubic examples for 20 and 26 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 06:52, 5 h | PAUSED. 278 min left. [Both applications verified given the six rows](../../swarm/X299/result.md). Await 33409625. Preserve result_1.md. |
-| X300 | the half-speed example for 21 and 22 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-17 06:55, 5 h | RUNNING. [Brief](../../swarm/X300/BRIEF.md). Verify the witness for 22 and give the first example for 21. |
+| X300 | the half-speed example for 21 and 22 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-17 06:55, 5 h | REVIEWING. [22 and 21(a) checked](../../swarm/X300/result.md). Astra xhigh since 07:19. |
 | X302 | the quadratic turning example for 24 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 07:05, 5 h | ENDED. Integration pending. [Witness 24 proved by specializing the three P4 jets, with nine axiom checks](../../swarm/X302/result.md). Astra 6,878,027 tokens. |
 | X303 | the independent exponential example for 27 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 07:15, 5 h | RUNNING. [Brief](../../swarm/X303/BRIEF.md). Prove the second existential for 27 and pass it to X297. |
 | X301 | the constant transverse component example for 21 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 07:17, 5 h | RUNNING. [Brief](../../swarm/X301/BRIEF.md). Verify the second example for 21, then combine with X300. |
