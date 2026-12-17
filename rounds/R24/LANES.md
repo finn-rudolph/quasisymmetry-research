@@ -1,4 +1,4 @@
-Last updated 2026-12-17 07:53 by the orchestrator
+Last updated 2026-12-17 07:54 by the orchestrator
 
 # Round 24: lanes
 
@@ -307,5 +307,5 @@ this table: the ID in the first column, the State in the last, starting with END
 | X300 | the half-speed example for 21 and 22 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-17 06:55, 5 h | ENDED. Integration pending. [22 and 21(a) accepted including the contraction argument](../../swarm/X300/REVIEW.md). Astra 22,082,060 tokens. Referee 1,439,674 tokens. |
 | X302 | the quadratic turning example for 24 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 07:05, 5 h | ENDED. Integration pending. [Witness 24 proved by specializing the three P4 jets, with nine axiom checks](../../swarm/X302/result.md). Astra 6,878,027 tokens. |
 | X303 | the independent exponential example for 27 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 07:15, 5 h | ENDED. Integration pending. [Second example of 27 proved including both transcendence assertions](../../swarm/X303/result.md). Astra 4,694,819 tokens. |
-| X301 | the constant transverse component example for 21 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 07:17, 5 h | RUNNING. [Brief](../../swarm/X301/BRIEF.md). Verify the second example for 21, then combine with X300. |
+| X301 | the constant transverse component example for 21 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 07:17, 5 h | ENDED. Integration pending. [Witness 21 proved with both examples using the verified contraction lemma](../../swarm/X301/result.md). Astra 16,380,761 tokens. |
 | X297 | the two linear examples for 27 and 28 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 07:25, 5 h | ENDED. Integration pending. [Both witnesses 27 and 28 proved, eleven axiom checks passed](../../swarm/X297/result.md). Astra 8,730,282 tokens. |

@@ -85,25 +85,18 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   open dependencies. All 136 frozen hashes and the audit of 146,645
   declarations passed. The X257 C42 calculation through `045294c` is
   already integrated here. Keep only one copy.
-- Witnesses 20–22 and 24–30 remain. See X178–X181 reviews.
-  X296 at `83d58ba` proved 25, 29 and the second example for 28.
-  Include the registered row and calculation index entry. Retain
-  33407643 at `72ba49a` for the large combined check.
-  X298 at `4ab370e` verified witness 30. X299 handles 20 and 26.
-  X299’s profile is registered at `727a795`. Await 33409625
-  on `40597a5` for the six-row comparison. Keep one copy of X299’s
-  half-speed formulas at `440e801` and geometry at `17c4cc3`.
-  X300’s 22 and 21(a) accepted at `9dc93fa` with contraction proof.
-  X301 assembles 21
-  with X300’s ten modules at `dc9c7cb`. The corrected X301 check
-  33412149 at `8219824` passed. Three matching modules installed.
-  X302 at `565513a` proved witness 24 using X299’s geometry.
-  X303 proved 27(b) at `f668fd2`. X297 at `e044ffe` finished
-  27 and 28 with X303 and X296. Both direct checks passed at `df4893c`.
-  X296 at `91f5efe` stages its original `83d58ba` with X295, X298,
-  X300, X302, X303 and X297. All matching artifacts and both index entries
-  installed. Include X299 with its index text and X301 before
-  a combined audit. No merge into swarm yet.
+- Witnesses 21, 22, 24, 25 and 27–30 passed their targeted checks.
+  The X296 worktree at `17ac020` stages X296 (`83d58ba`), X295, X298,
+  X300, X302, X303, X297 and X301. The new data row, calculation
+  index and matching artifacts are included. X300's contraction proof
+  was reviewed at `9dc93fa`. X301 used it with the corrected denominator
+  at `8219824`. No merge into swarm yet.
+- Only witnesses 20 and 26 remain. X299 at `c6f7f64` registered the
+  profiles in `727a795` and checked both applications conditional on the
+  six rows at `40597a5`. Await 33409625. Review the polynomial check.
+  Combine with X296, preserve one copy of X299's geometry at `17c4cc3`
+  and formulas at `440e801`, and add X299's calculation index entry.
+  Retain 33407643, 33409601, 33411350 and 33412149 for cache reuse.
 - After recent disk contention the three active agents were given one
   workstation build at a time for small targeted checks. Use
   `LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure ID lake build ...`.
