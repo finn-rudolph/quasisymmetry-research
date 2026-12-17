@@ -2,7 +2,9 @@ module
 
 public import QS.Proofs.AlgFastBranchVertical
 public import QS.Proofs.AlgFastConicFinish
+import QS.Proofs.AlgVerticalLine
 import QS.Proofs.AlgStation
+import QS.Proofs.AlgIsolatedParticular
 import Mathlib.Tactic.NormNum
 
 /-! Outstanding projective tests for X153 P, with precisely the
@@ -43,7 +45,7 @@ theorem Isotropic.tilt {u : Signed (polar h)} (f : FiniteFace (polar h) v)
     (g : Isotropic v u) (hx : ¬ v.Small (polar h).x) : False := sorry
 
 /-- Two successive leading systems at the isolated T direction. -/
-theorem Isolated.exclude (g : Isolated (polar h) v) : False := sorry
+theorem Isolated.exclude (g : Isolated (polar h) v) : False := Conic20.isolated g
 
 /-- The starting place in X153 L has unbounded norm at generic k. -/
 theorem LargeTilt.exclude (g : LargeTilt (polar h) v) : False := sorry
@@ -51,7 +53,9 @@ theorem LargeTilt.exclude (g : LargeTilt (polar h) v) : False := sorry
 /-- Rank-four test on the moving vertical line. -/
 theorem Vertical.line (g : Vertical (polar h) v (polar h).α) (j : ℂ) (hj : j^2 = -1)
     (hs : v.At (LaurentSeries.derivative ℂ (polar h).β/(polar h).α^2) (2*j))
-    (hb : ¬ v.At ((polar h).β/(polar h).α) (-j)) : False := sorry
+    (hb : ¬ v.At ((polar h).β/(polar h).α) (-j)) : False := by
+  let _ := hj
+  exact Conic20.moving_vertical g (Conic20.nonfixed hs hb)
 
 /-- Isolate the vertical y-axis over the place and restrict the
 scaled derivation to its local ring. Here the other branches through
