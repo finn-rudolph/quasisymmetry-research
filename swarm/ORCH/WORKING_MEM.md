@@ -100,9 +100,11 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X302 at `565513a` proved witness 24 using X299’s geometry.
   X303 proved 27(b) at `f668fd2`. X297 assembles 27 and 28 with
   X303 and the example from X296 at `3bb6666`.
-  X296 at `abc887e` stages its original `83d58ba` with X295, X298,
-  X300, X302 and X303. All matching artifacts installed. Include
-  X299, X297, X301 and the index before a combined audit. No merge yet.
+  Await X297/rows 33411350 at `df4893c` using 33407643.
+  X296 at `63b9eb4` stages its original `83d58ba` with X295, X298,
+  X300, X302 and X303. All matching artifacts and both index entries
+  installed. Include X299 with its index text, X297 and X301 before
+  a combined audit. No merge into swarm yet.
 - After recent disk contention the three active agents were given one
   workstation build at a time for small targeted checks. Use
   `LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure ID lake build ...`.
