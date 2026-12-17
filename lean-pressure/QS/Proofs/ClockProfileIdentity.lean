@@ -1,11 +1,10 @@
 module
 
 public import QS.Proofs.ClockProfileSteps
-public import QS.Proofs.ClockProfileTail
 
 /-! Identify the seven witnesses from gen/clock_profile_shared.py with
 the original recurrence and check the Q₃ and M₃ pivots. After rewriting
-via the verified steps the mixed row resumes from the verified suffix. Both
+via the verified steps only the residuals and projection remain. Both
 applications share this comparison. -/
 
 public section
@@ -17,7 +16,7 @@ set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 1000000000 in
 theorem fast_agrees : fast.Agrees := by
   simp only [Agrees,pivotTest,rcTest,rows,project,lower,energy,solution,rest,
-    pivotR,pivotRc,H4,fast_steps.quad,fast_steps.splitMixed fast_tail,fast_steps.full]
+    pivotR,pivotRc,H4,fast_steps.quad,fast_steps.mixed,fast_steps.full]
   decide +kernel
 
 -- The linear case has the same nested reads.
@@ -26,7 +25,7 @@ set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 1000000000 in
 theorem linear_agrees : linear.Agrees := by
   simp only [Agrees,pivotTest,rcTest,rows,project,lower,energy,solution,rest,
-    pivotR,pivotRc,H4,linear_steps.quad,linear_steps.splitMixed linear_tail,linear_steps.full]
+    pivotR,pivotRc,H4,linear_steps.quad,linear_steps.mixed,linear_steps.full]
   decide +kernel
 
 end QS.ClockProfile.Kind
