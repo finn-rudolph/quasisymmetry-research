@@ -446,6 +446,10 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Proofs.AlgIsotropicCheck)
     roots=(QS.Isotropic.Check.direct) ;;
+  X290:21ace4b)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.ClockUnitPlaceChecks)
+    roots=(QS.ClockCurve.Curve.UnitPlace.Face.checks) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
