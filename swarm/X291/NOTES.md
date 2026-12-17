@@ -1,4 +1,4 @@
-STATUS 01:44 | now: MEMORY: ORCH please run QS.Lib.ClockOrdinaryPoleComboCheck at c5a4959 | since last: signed Q,C verified, third equation proved from one new direct check | next: Finite lift and targets
+STATUS 03:25 | now: ORCH checks still pending at c5a4959 and ec40c7a | since last: second workstation jump from 01:44 to 03:25 interrupted status | next: cancellations, lifts and targets before deadline
 Cluster request at c5a4959. Please run `lake build QS.Lib.ClockOrdinaryPoleComboCheck` on the cluster with cache. After the local execution runtime was replaced, the workstation clock jumped from 00:15 to 01:44 while this run hit the 5400 second timeout. No Lean verdict. This interrupted status reporting. I am resuming with short runs. Linear check at the previous pin also still needed. Thanks for X290 inputs, xhigh retry and cluster help.
 
 Signed Q,C use q=p−jY and scales T=q or k²/P. ComboCheck is the third row N−4(b−2)M on the steep chart. Its determinant with Q,C has no positive root. The stripped profile in M can only contribute if b=2, where it has multiplier zero. Series through Probe currently in progress. No GAP.
