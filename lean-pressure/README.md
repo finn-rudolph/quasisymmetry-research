@@ -57,7 +57,7 @@ tables of coefficients or old lane reports.
   register. Point from the lemma to the check and generator. The proof
   must connect the checked identity to the actual mathematical inputs.
 - Use the simplest representation that works on an academic cluster.
-  A few hundred GB per job is acceptable. Send large builds there. Local
+  Send large builds there. Local
   memory limits govern scheduling. Report a large target with its
   pinned revision and exact cached build command. Reuse the matching
   build artifacts in a private cache and let Lake check freshness.
@@ -66,6 +66,12 @@ tables of coefficients or old lane reports.
   splitting it into smaller computations. Keep a mathematical input together.
   There is no project file size limit. Avoid generating intermediate tables
   when Lean can evaluate the defining expression directly.
+- For calculations likely to use more than about 256 GB on the cluster,
+  quickly assess whether a natural split or simplification can reduce peak
+  memory. Implement easy fixes and check the same mathematical target.
+  Otherwise report the measurement and alternatives to the orchestrator
+  for a user decision before further work. Distinguish a job reservation
+  from memory actually used and a parallel build from an individual check.
 - Choose the simplest version that passes. Optimize only when an
   actual obstacle to verification appears. In that case compare on
   the same statement and inputs, including new dependencies. Record

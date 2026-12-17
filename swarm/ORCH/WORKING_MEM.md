@@ -51,9 +51,15 @@ steps before making decisions. Carry this restart instruction into every handoff
   Send expensive checks to the cluster as before.
 - **No workstation memory target for proof design.** The old 4 GB and 64 GB thresholds are
   obsolete. Local caps only schedule jobs. Try the simplest direct check on
-  the cluster first. A few hundred GB is fine. Split a calculation only for a
-  demonstrated obstacle. During outages defer large builds. Take simple speedups.
-  Larger optimization needs a measured benefit that justifies complexity.
+  the cluster first. During outages defer large builds. Take simple speedups.
+- **Cluster memory review, 17 Dec.** When a pressure calculation needs or
+  likely needs more than roughly 256 GB, have an agent assess quickly
+  whether a simple split or mathematical simplification can lower the peak.
+  Implement easy fixes directly, verify the same target and record the
+  measurements. Otherwise ask the user before further work on that case.
+  Include earlier checks that still enter the proof. Distinguish reservations
+  from observed peaks, and concurrent builds from the cost of one identity.
+  Keep following this after compaction and include it in every handoff.
 - **No project file size limit.** The user removed the 2 MB rule on 16 Dec.
   Group by mathematical identity. Consolidate past size-only partitions in
   the pressure proof, including pending branches and generators. The user
