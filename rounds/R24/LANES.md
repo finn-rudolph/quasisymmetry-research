@@ -1,4 +1,4 @@
-Last updated 2026-12-16 20:43 by the orchestrator
+Last updated 2026-12-16 20:46 by the orchestrator
 
 # Round 24: lanes
 
@@ -92,8 +92,6 @@ The workstation was suspended 13:46–14:17 EST on 15 Dec. X214, X241, X244, X25
 From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The four unstarted proof briefs moved from M258–M261 to X187–X190.
 
 X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md), Astra xhigh, deferred until full-proof profiling.
-
-X282 reserved for [the leading comparisons in 25](../../swarm/X282/BRIEF.md).
 
 X283 reserved for [the exceptional phases in 25](../../swarm/X283/BRIEF.md).
 
@@ -289,5 +287,6 @@ this table: the ID in the first column, the State in the last, starting with END
 | X281 | the common H1 projection for 13 and 20 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 19:49, 5 h | RUNNING. [Brief](../../swarm/X281/BRIEF.md). Establish the four linear and two quadratic ideal memberships in the shared normal calculation. |
 | X270 | the four bounded integer comparisons for 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 19:54, 5 h | PAUSED. 269 min left. [All four applications checked conditionally](../../swarm/X270/result.md). Await 33346558 and 33314448. |
 | X278 | the moving vertical exclusion in 20 and 13 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 20:17, 5 h | ENDED. Integration pending. [Both moving vertical tests proved and their ten axiom reports passed](../../swarm/X278/result.md). Astra 20,561,582 tokens. |
-| X277 | the opposite-polarization comparison in 28 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 20:28, 5 h | RUNNING. [Brief](../../swarm/X277/BRIEF.md). Extract the opposite response from the two actual series. |
+| X277 | the opposite-polarization comparison in 28 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 20:28, 5 h | ENDED. Integration pending. [Opposite polarization and the first pair proved](../../swarm/X277/result.md). Astra 10,597,653 tokens. |
 | X279 | the two second-pair windows of 28 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 20:43, 5 h | RUNNING. [Brief](../../swarm/X279/BRIEF.md). Use the actual series and test the order-two support shortcut from X277. |
+| X282 | the two leading comparisons in 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 20:46, 5 h | RUNNING. [Brief](../../swarm/X282/BRIEF.md). Prove the two remaining leading identities with the bounded and divergent cases of the third match. |

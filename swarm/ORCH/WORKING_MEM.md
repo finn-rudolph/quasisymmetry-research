@@ -76,7 +76,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 ### Integration and handoffs
 
 - Last merged audit at `64f6974` closed 30 proofs and 34 witnesses.
-  The public proof has 41 named open dependencies. Witnesses 20–22 and 24–30 remain. For controls see X178–X181 reviews.
+  The public proof has 41 named open dependencies. The audit of X276 with X278 is running at `4e937c8`. Witnesses 20–22 and 24–30 remain. For controls see X178–X181 reviews.
 - 21 shares C42 with X257. Keep the X257 data and proof through
   `045294c` once. The combined X229 tree already resolves the X220/X221 overlaps.
 - See [X224’s handoff](../X224/result.md#what-remains-on-20) for X223’s remaining steps.
@@ -84,7 +84,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   For 25 use X211’s division of work and X241’s `certificates.md` with its
   referee’s qualification for A and shortcut for C. X257 owns the shared rows.
   For 28 use X214’s `slow.md` and first review.
-- [X269](../X269/result.md#for-the-three-window-proofs) covers the common input for the three remaining windows of 28. X264 proves witness 23 with projections to 22, 26 and 29. X267’s report gives additional suggestions for the moving conic in 13. X278 at `759aa5d` proves both moving vertical tests. Assemble the one in 13 into no_other after the other directions.
+- [X269](../X269/result.md#for-the-three-window-proofs) covers the common input for the three remaining windows of 28. X277 proved the opposite polarization. Its branch is in X279 at `cd13ad2`. X264 proves witness 23 with projections to 22, 26 and 29. X267’s report gives additional suggestions for the moving conic in 13. X278 at `759aa5d` proves both moving vertical tests. Assemble the one in 13 into no_other after the other directions.
 - X229 includes X220 at `5c68d40`, using X220’s more general fitAt with its original specialization. X229/joint 33315515 built half and line. detMain and detExc timed out at six million heartbeats. X229/det 33342476 at `fbab67f` reuses that cache for the same roots with a higher limit.
 - X273/direct 33331043 at `1ab9c7a` failed to reduce both comparisons at shear.plug. Retry 33341965 at `ab47aa8` reached 256 GiB. Await 33346602 at 768 GiB with the same higher recursion limit and the 33331043 cache. X273 paused per report at `556b741`. X274/direct 33334038 at `8fa270f` reached 256 GiB. Await 33342434 on the same modular determinants with 768 GiB. Both Data rows registered. Share the verified X273 and X274 modules, check the two applications and review their certificate method together.
 - X263 verified full fourth degree and slice checks, 28 axiom checks. All 15 generated files registered at `4ab98c9`. X274’s Data row is at `8fa270f`.
