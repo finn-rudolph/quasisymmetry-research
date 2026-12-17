@@ -647,6 +647,10 @@ case "$lane:${revision:0:7}" in
     targets=(QS.Lib.ClockZeroPlace{InitialChecks,SteepChecks,SmallChecks,SlowChecks,Band,Residue,SmallOrder})
     roots=(QS.ClockCurve.Curve.ZeroPlace.Code.{initial,losses,Fast.checks,Fast.second,Small.verified,Small.quartic,Slow.verified}
            QS.ClockCurve.Curve.ZeroPlace.{Local.normal,first_ordinary,second_cut,second_bound,second_impossible}) ;;
+  X293:40ec621)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.AlgLargeTiltChart)
+    roots=(QS.LargeTilt.{chart,Ready,Classification}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)

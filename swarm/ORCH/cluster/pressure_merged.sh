@@ -426,6 +426,7 @@ case ${3:-audit} in
                grep -Fq 'X289/residue bf36b04' "$cache_root/slurm-$cache_job.out"
                cache=$cache_root/run-$cache_job-0/project/lean-pressure
                test -s "$cache/.lake/build/lib/lean/QS/Lib/ClockPhaseSlots.olean" ;;
+             X293:40ec621) job=X293/frame ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
