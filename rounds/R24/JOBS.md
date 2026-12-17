@@ -830,3 +830,4 @@ report).
 | 12-17 03:28 | X254/pair | NOTE | 33352580 | Preserved the entire cache as out/X254/pair/run-33352580-0/project/lean-pressure/.lake/cached-build.tar before removing the redundant unpacked build. Verified by tar comparison and SHA-256 975eac0b3e9d41225be13dd071b081602e590f87b25eaae9ce07284c24d0d523. |
 | 12-17 03:32 | X291/combo | REQ | - | c5a4959. Joint N and M comparison for the steep ordinary curvature poles in 25, after the interrupted local run. Requested 2 cores, 128 GiB, 03:00:00. |
 | 12-17 03:33 | X291/combo | SUB | 33392397 | c5a4959, targeted cached pressure build, 2 cores and 128 GiB, 03:00:00 on mit_preemptable. |
+| 12-17 03:33 | X272/orders | SUB | 33392407 | 2d499bb, targeted cached pressure build, 2 cores and 48 GiB, 06:00:00 on mit_preemptable. |
