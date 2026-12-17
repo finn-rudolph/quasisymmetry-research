@@ -435,6 +435,12 @@ case ${3:-audit} in
                attempt=$(sed -n "s/^X272\/right2 9f19ad1[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
                [[ $attempt =~ ^[0-9]+$ ]]
                cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
+             X289:cde1051) job=X289/direct
+               cache_job=33399723
+               cache_root=$repo/../out/X289/allRows
+               grep -Fq 'X289/residue f9ddde5' "$cache_root/slurm-$cache_job.out"
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               test -s "$cache/.lake/build/lib/lean/QS/Lib/ClockPhaseSlots.olean" ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
