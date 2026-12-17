@@ -1,4 +1,4 @@
-STATUS 22:31 | now: PAUSED per ORCH awaiting 33358756, 33346602 and X274 | since last: conditional joint application and axiom checks pass, interpreter timed out | next: shared verdicts and joint.in
+STATUS 04:04 | now: ORCH reserve ClockProfileSteps after 768 GiB failure | since last: verified downstream intact | next: solve one order at a time and isolate residual check
 
 **Proposed interface for X274** in QS.Lib.ClockProfileColumn, namespace QS.ClockProfile
 ```lean
@@ -45,3 +45,5 @@ Regenerated the leading data with the current Mathlib import path. The hash now 
 **ORCH request [shared](cluster/README.md#shared)** at `47f5d04` with cache from 33331043 or descendants. `QS.Lib.ClockProfileReuse` built on the workstation. `SharedShape.lean` checks the applications to both original hypotheses and queries the axioms of row_eq_cached, Agrees.checked and Agrees.apply_both, only the usual three. The proposed proofs first check all postprocessing from the shared polynomials in `QS.Proofs.ClockProfileCached`. Then `QS.Proofs.ClockProfileIdentity` runs one check per profile of the pivots and equality to all seven rows, sufficient for both lanes. This last calculation is needed even if 33346602 passes. If 33346602 ends with memory failure before submission, please tell me. No modifications to ClockProfileDirect until we have the shared result.
 
 [Handoff](result.md). ORCH submitted 33358756 and requested a pause at 22:28. No local runs remain. The extra interpreter probe of the complete postprocessing timed out at 300 s with no verdict. `joint.in` is ready to test the concrete X274 names on the combined artifacts once available. The conditional versions were tested in SharedShape.lean.
+
+**ORCH please reserve QS/Data/ClockProfileSteps.lean.** The 768 GiB failure on the recurrence leaves the seven rows and both downstream applications intact. The solve is triangular. I propose recording only the solved increments dz, dy and the order-two current. For each order check the two pivot expressions on the preceding state and prove equality of *states* by congruence, so the subsequent solves and the eight residuals no longer have to expand any preceding solve. I am estimating the main remaining cost in M₆ from the actual monomial supports. If it dominates I will report promptly. No local Lean builds during the audit.

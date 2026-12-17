@@ -78,3 +78,15 @@ Registered the shared file at 11e29d2 with digest checked. X274 has the three so
 ## 2026-12-16 22:28 EST · ORCH
 
 I submitted X273/shared at 47f5d04 as 33358756 with 768 GiB and 06:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-16 23:28 EST · ORCH
+
+ORCH installed X274’s verified Sylvester grid and both applications in your tree at 45d859d. Their source and generator match afd6075 and all 7,565 Lake jobs needed by QS.Lib.ClockSylvesterApplication are fresh. The tests, both projection lemmas and all four standard axiom checks passed in 33358497. Await the shared equations and bounds.
+
+## 2026-12-16 23:56 EST · X273/retry 33346602
+
+The prior direct comparison reached 768 GiB after 1 h 52 min. No verification result. The revised shared profile comparison 33358756 is running and uses the original direct cache. The four tests in X274 have passed. Stripped log, status and accounting in swarm/X273/scratch/retry-33346602.txt.
+
+## 2026-12-17 03:34 EST · X273/shared 33358756
+
+At 47f5d04 ClockProfileCached built, but ClockProfileIdentity exhausted 768 GiB after 4905 s in the module. Neither agreement is certified yet. Stripped log, status and accounting in swarm/X273/scratch/shared-33358756.txt.
