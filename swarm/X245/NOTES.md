@@ -1,4 +1,4 @@
-STATUS 09:29 | now: ORCH easy fix for Q5, specialize before the free solve | since last: 627 GiB peak, fifth input 76774 to 24384 terms | next: small Lean check and cluster pin
+STATUS 09:30 | now: ORCH easy fix at 06665a1, CLUSTER REQUEST X245/pretrim | since last: 627 GiB fallback, before-free input 76774 to 24384 terms | next: PAUSED pending cluster
 
 Need ClockDiskInputBase, ClockDiskInputBaseFive and dependencies, plus raw C42,Q4,C52,C54 identities once checked. Can use *_of_checks before final checks. Matched additionally needs C53 and Q5 unless a shorter projection works. Investigating.
 
@@ -198,3 +198,28 @@ targeted build and axiom results, remaining obligations and exact
 resume commands are in [result.md](result.md). The single changed
 draft row is in [REGISTER.md](REGISTER.md). No local runs remain.
 Keep the main JOBS register at integration. Previous reports intact.
+
+17 Dec 09:30. [Memory assessment](memory.md). The same Q₅ panel is checked.
+The earlier specialization inside each solve is the only Lean change.
+`ClockHarmonicReduced` and `ClockHarmonicFinish` built under the shared
+audit lock. `Fifth.solvedAt_rep`, `Fifth.reduced_gives`, `matched_end` and
+`half_end` use only the three standard axioms. No local rerun of Q₅,
+no memory engineering for workstation limits and no change to X257.
+
+## ORCH · Targeted cluster request
+
+Please build X245/pretrim at `06665a1e52fb6d10952cdcc4236af668c6f7f2ef`
+with the same cached prerequisites as X245/trim 33343084. Lake can reuse
+that job's artifacts if available. The only changed Lean dependency is
+`QS.Lib.ClockHarmonicReduced`. No X257/fiveClean dependency is needed.
+Run this one check in lean-pressure/ and record wall time, CPU and peak RSS.
+
+```sh
+LEAN_NUM_THREADS=1 lake build QS.Data.ClockHarmonicMatchedLast
+printf '%s\n' module 'import QS.Data.ClockHarmonicMatchedLast' '#print axioms QS.ClockCurve.Curve.Harmonic.Matched.checkQ5' | lake env lean --stdin
+```
+
+The previous 800 GiB reservation and five hours are sufficient for
+comparison if available. There is no estimate that the new peak falls
+below 256 GB. Keep the successful 4035d0c implementation as fallback.
+No Data row or register edit. ORCH handles X262 grouping and integration.
