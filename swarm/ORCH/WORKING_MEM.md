@@ -190,7 +190,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   and all four bounded comparisons and both callers. X257 at `a5b56be`
   delivered the direct proof with just two new comments at `a31068e`.
   Preserve the WeightFour and Five guards at `e8579f3` and 33285112.
-  X270/joint 33458156 at `0b6cd0c` refreshes these on X262 and checks
+  X270/joint 33458156 at `0b6cd0c` (requeued after attempt 0)
+  refreshes these on X262 and checks
   classify and stationary_parameters on integration with X282.
   Keep X257fiveSteps and 33346558 for X266’s earlier inputs.
 - Use X245 at `3c364b4` with X257’s direct input, as in `95f28bb`.
