@@ -879,3 +879,4 @@ report).
 | 12-17 03:54 | X238/link | NOTE | 33287018 | Removed the duplicate QS source directory for run-33287018-0 via cluster_rm.sh after matching the filenames and contents against the retained input archive at eb1cfa2. Logs and results retained. |
 | 12-17 03:54 | X238/link | NOTE | 33289911 | Removed the duplicate QS source directory for run-33289911-0 via cluster_rm.sh after matching the filenames and contents against the retained input archive at eb1cfa2. Logs and results retained. |
 | 12-17 03:59 | X261/pole | REQ | - | 0e78989. Two complete pole polynomials in 13 and their coefficient maps after the deterministic heartbeat limits in job 33362312. Reuse the X263 base until the old joint attempt ends. Requested 4 cores, 128 GiB, 16:00:00. |
+| 12-17 03:59 | X261/pole | SUB | 33394430 | 0e78989, targeted cached pressure build, 4 cores and 128 GiB, 16:00:00 on mit_preemptable. |
