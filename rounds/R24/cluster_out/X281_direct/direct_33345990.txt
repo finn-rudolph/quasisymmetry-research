@@ -1,0 +1,61 @@
+cluster_out.py copy of job 33345990 (request X281/direct), 12-16 20:27 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33345990|X281-direct|mit_preemptable|COMPLETED|0:0|00:06:51|01:00:00|2026-12-16T20:19:50|2026-12-16T20:26:41|0|node1633|2|64G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X281/direct/slurm-%j.out
+33345990.batch|batch||COMPLETED|0:0|00:06:51||2026-12-16T20:19:50|2026-12-16T20:26:41||node1633|2||37973012K||
+33345990.extern|extern||COMPLETED|0:0|00:06:51||2026-12-16T20:19:50|2026-12-16T20:26:41||node1633|2||||
+
+== Slurm log slurm-33345990.out (2749 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X281/direct/slurm-33345990.out
+host node1633 job 33345990 restart 0 start 2026-12-16T20:19:52-05:00 checkout 1654a09a7: swarm/ORCH/cluster/pressure_merged.sh X281 b498ae99a6b6a39520b18734d22b08b2b68396ed targets direct
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node1633: 2 CPUs are second threads of a core already in the allocation: workers beyond 2 share cores (sbatch --hint=nomultithread asks for whole cores)
+X281/direct b498ae99a6b6a39520b18734d22b08b2b68396ed, attempt run-33345990-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 2 threads, address limit (KiB) unlimited
+Building QS.Proofs.AngularHOneCheck
+Build completed successfully (3911 jobs).
+wall 342.23 s, user 277.25 s, system 25.94 s, largest process RSS 34843652 KiB
+⚠ [3904/3912] Replayed QS.Lib.AngularHOneDiff
+warning: QS/Lib/AngularHOneDiff.lean:59:27: This simp argument is unused:
+  hw
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [val, init, map_add, map_mul, scalar_map, Jet.val_c, Jet.val_add, Jet.val_sc, Jet.val_mul, *]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Lib/AngularHOneDiff.lean:65:60: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [val, diff, D.leibniz, smul_eq_mul, hc, map_zero, map_add, map_mul, zero_mul, mul_zero, add_zero,
+    zero_add, *]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Lib/AngularHOneDiff.lean:65:62: This simp argument is unused:
+  hc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [val, diff, D.leibniz, smul_eq_mul, h, map_zero, map_add, map_mul, zero_mul, mul_zero, add_zero,
+    zero_add, *]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Lib/AngularHOneDiff.lean:66:12: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [val, diff, D.leibniz, smul_eq_mul, h, hc, map_zero, map_add, map_mul, mul_zero, add_zero, zero_add,
+    *]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Lib/AngularHOneDiff.lean:66:39: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [val, diff, D.leibniz, smul_eq_mul, h, hc, map_zero, map_add, map_mul, zero_mul, mul_zero, add_zero,
+    *]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'QS.AngularHOne.System.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Target checks X281 b498ae99a6b6a39520b18734d22b08b2b68396ed passed.
+rc=0 end 2026-12-16T20:26:40-05:00
