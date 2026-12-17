@@ -1,4 +1,4 @@
-STATUS 22:12 | now: X282/corrected requested at d894257 | since last: identified two incomplete reductions, no shared changes | next: diagnostic record, cached applications and axiom checks
+STATUS 22:16 | now: PAUSED for X282/corrected 33357121 | since last: exact replay passed both charts and two pilot tests | next: cached applications and axiom checks
 
 ## Correction
 
@@ -10,13 +10,19 @@ after s²=1. In fast spin rewriting only the left leaves 414720n³a
 from the target. In d894257, first reduce s² in bounded spin and
 apply the chart rules to both sides. Both replay residuals vanish.
 The source identity, guards, inputs and theorem statements are intact.
-The cached ClockLeadingMatchApply build passed at d894257.
+The cached ClockLeadingMatchApply build passed at d894257. Both
+applications with the joint result supplied as a hypothesis passed
+again in scratch/conditional.lean with the three standard axioms only.
+See replay.txt for exact residuals, guards, pilot values and commands.
 ORCH should keep the main JOBS register at integration.
+
+## RESUME HERE
 
 Read INBOX.md, BRIEF.md and the lane rules. On restart or compaction
 follow AGENTS.md as appropriate to the role, including the Lean and
 pressure guides and current decisions in swarm/ORCH/WORKING_MEM.md.
-ORCH owns the cluster run and will send results and matching caches.
+All local runs completed. ORCH submitted d894257 as job 33357121
+using cache 33350317 and will send results and matching caches.
 The actual roots still require LeadingMatch.verified.
 
 On success and return of the matching check artifacts, run in order
@@ -40,9 +46,10 @@ at the leading weight. M and N in this line include the jet table factors
 12 and 360. Use reverse_eq at negative half to restore the individual
 C42 coefficient. At signed −3/4 retain both first inputs through
 subtraction. Fast spin uses 2t² = 4−9rs from Balance.fast_unmatched.
-The positive quarter test gave M/n² = 12C−11/4 and the adjusted C42
-coefficient divided by n³ was −3C/2+l/5+19/160, hence (8l−9)/40
-after M=0 with m=0. The guarded joint argument avoids dividing by
+Writing A = 120 C42adj, the positive quarter test at a=m=0 gives
+(4A + 5nM)/n³ = 96l−108, hence (8l−9)/40 for C42adj/n³ after M=0.
+At negative half with l=m=0 the same check gives
+(A + 8nM)/n³ = 84a−432. The guarded joint argument avoids dividing by
 a spin pivot. No new tables. Git's shared worktree index is read-only in the shell
 sandbox. Use the approved direct git commands for named commits and
 invoke swarm/sw sync X282 after them.
