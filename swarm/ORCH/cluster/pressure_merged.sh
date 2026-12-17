@@ -215,6 +215,13 @@ case ${3:-audit} in
                attempt=$(sed -n "s/^X254\/prod af7e725[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
                [[ $attempt =~ ^[0-9]+$ ]]
                cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
+             X272:9f19ad1) job=X272/right2
+               cache_job=33341383
+               cache_root=$repo/../out/X272/right
+               grep -Fq "DUE TO TIME LIMIT" "$cache_root/slurm-$cache_job.out"
+               attempt=$(sed -n "s/^X272\/right ffdba08[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
