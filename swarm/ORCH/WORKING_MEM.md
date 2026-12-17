@@ -87,9 +87,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 ### Memory reviews pending
 
-- Compare the pending calculations of X291, X257, X245, X308 and X273
+- Compare the pending calculations of X291, X257, X245 and X308
   with the earlier checks below. Favor the simplest passing versions.
-  Compare time and memory. No more tuning for X271, X272 or X309.
+  Compare time and memory. No more tuning for X271, X272, X273 or X309.
 
 ### Integration and handoffs
 
@@ -172,12 +172,11 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - [X274’s joint review](../X274/REVIEW.md) at `cb75ed9` accepted both
   mixed exclusions and their callers. X273 at `e1e225b` matches `abcd6dc`
   exactly. 33403879 verified all 29 roots. Identity took 7672 s with
-  a 401794724 KiB process peak. X273/parameter 33424951 tests the
-  optional split at `d94bb28` with X262. Compare the sum of Tail and
-  Identity times. Keep the simpler version unless the gain justifies
-  an extra table. Use the Steps and Sylvester modules from the latter
-  run if available. Only Identity differs in the import closure. Keep
-  X273symbolic on the workstation, 33358756 and the 33358497 archive.
+  a 401794724 KiB process peak. X273/parameter 33424951 exhausted
+  240 GiB on the optional extra table. Keep the simpler version. Its
+  Steps inputs match the passing modules from attempt 1, needed for
+  the combined proof. Keep X273symbolic on the workstation, 33358756
+  and the 33358497 archive.
 - X257/fiveSteps 33394723 at `36ff150` checks four shared corrections of
   the pre-solve shape once, then both original terminal coefficients.
   Direct 33352105 exhausted 1 TiB. Shape registered at `11ab002`.

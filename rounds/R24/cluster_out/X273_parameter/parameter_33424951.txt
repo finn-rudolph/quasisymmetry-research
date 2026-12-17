@@ -1,0 +1,94 @@
+cluster_out.py copy of job 33424951 (request X273/parameter), 12-17 11:46 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33424951|X273-parameter|mit_preemptable|OUT_OF_MEMORY|0:125|01:42:16|10:00:00|2026-12-17T09:58:54|2026-12-17T11:41:10|1|node2437|2|240G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X273/parameter/slurm-%j.out
+33424951.batch|batch||OUT_OF_MEMORY|0:125|01:42:16||2026-12-17T09:58:54|2026-12-17T11:41:10||node2437|2||251657248K||
+33424951.extern|extern||COMPLETED|0:0|01:42:16||2026-12-17T09:58:54|2026-12-17T11:41:10||node2437|2||||
+
+== Slurm log slurm-33424951.out (6410 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X273/parameter/slurm-33424951.out
+host node2437 job 33424951 restart 1 start 2026-12-17T09:59:01-05:00 checkout 978884145: swarm/ORCH/cluster/pressure_merged.sh X273 d94bb284dbeebe44f1dde66876ce2d96fc5d03ce targets parameter
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node2437: 2 CPUs are second threads of a core already in the allocation: workers beyond 2 share cores (sbatch --hint=nomultithread asks for whole cores)
+X273/parameter d94bb284dbeebe44f1dde66876ce2d96fc5d03ce, attempt run-33424951-1
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33358756, 2 threads, address limit (KiB) unlimited
+Copied 116 modules with matching sources for Lake to check.
+Building QS.Lib.ClockProfileStages
+Build completed successfully (7525 jobs).
+wall 42.45 s, user 6.12 s, system 4.20 s, largest process RSS 1647276 KiB
+Building QS.Data.ClockProfileSteps
+Build completed successfully (7527 jobs).
+wall 32.08 s, user 6.89 s, system 3.66 s, largest process RSS 1748312 KiB
+Building QS.Proofs.ClockProfileSteps
+Build completed successfully (7529 jobs).
+wall 4438.71 s, user 3723.42 s, system 661.70 s, largest process RSS 135724636 KiB
+Building QS.Lib.ClockProfileTail
+Build completed successfully (7527 jobs).
+wall 41.22 s, user 2.55 s, system 4.23 s, largest process RSS 1627128 KiB
+Building QS.Data.ClockProfileTail
+Build completed successfully (7529 jobs).
+wall 30.08 s, user 4.29 s, system 3.01 s, largest process RSS 1706552 KiB
+Building QS.Proofs.ClockProfileTail
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:130:21: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:135:22: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:135:24: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7275/7329] Replayed QS.Lib.PressureQuarticKeySound
+warning: QS/Lib/PressureQuarticKeySound.lean:80:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:103:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:115:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:126:86: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:227:42: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:296:46: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7516/7533] Replayed QS.Lib.ClockProfileApplication
+warning: QS/Lib/ClockProfileApplication.lean:28:2: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✖ [7532/7533] Building QS.Proofs.ClockProfileTail (1448s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X273/parameter/run-33424951-1/project/lean-pressure/QS/Proofs/ClockProfileTail.lean -o ~/orcd/scratch/orch/out/X273/parameter/run-33424951-1/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/ClockProfileTail.olean -i ~/orcd/scratch/orch/out/X273/parameter/run-33424951-1/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/ClockProfileTail.ilean -c ~/orcd/scratch/orch/out/X273/parameter/run-33424951-1/project/lean-pressure/.lake/build/ir/QS/Proofs/ClockProfileTail.c --setup ~/orcd/scratch/orch/out/X273/parameter/run-33424951-1/project/lean-pressure/.lake/build/ir/QS/Proofs/ClockProfileTail.setup.json --json
+error: Lean exited with code 137
+Some required targets logged failures:
+- QS.Proofs.ClockProfileTail
+error: build failed
+Command exited with non-zero status 1
+wall 1474.29 s, user 1389.45 s, system 51.19 s, largest process RSS 252295508 KiB
+rc=1 end 2026-12-17T11:41:10-05:00
+[2026-12-17T11:41:10.257] error: Detected 1 oom_kill event in StepId=33424951.batch. Some of the step tasks have been OOM Killed.
