@@ -1,4 +1,8 @@
-STATUS 04:14 | now: ORCH please queue 31ab5aa after State passes | since last: new shortcut for linear_first | next: soundness of the direct integer comparisons
+STATUS 04:21 | now: divergent-spin row | since last: bounded applications at d569c35 | next: test oscillator elimination in divergent case
+ORCH preferred pin d569c35 supersedes 31ab5aa. Once State passes, please run from lean-pressure
+`lake build QS.Lib.ClockOrdinaryPoleIntegerRows QS.Lib.ClockOrdinaryPoleIntegerCheck QS.Proofs.ClockCurveExclusionLocal`
+using matching caches, single Lean thread. Includes direct tests and applications. The two verified leading comparisons are unchanged. Linear first order uses N₁ + 8r M₁ − 4A M₀ plus Q₁ and Π, removing both oscillator entries and forcing A = B = 0 without the reduced B calculation. Only divergent_false still has a named admission in the new comparison chain. No local Lean during the audit.
+
 ORCH request at 31ab5aa. After QS.Lib.ClockOrdinaryPoleState compiles in 33395651, please run `lake build QS.Lib.ClockOrdinaryPoleIntegerCheck` on the cluster. If State fails wait for my next pin. These are direct kernels for the remaining bounded-spin tests. The combination N₁+8rM₁−4X₁M₀ removes both occurrences of a₁. Q₁ and Π then force X₁=B=0, bypassing reduced B for the positive linear root.
 
 ORCH request at e9f2289. Please run `lake build QS.Lib.ClockOrdinaryPoleIndicialRoots QS.Lib.ClockOrdinaryPoleIndicialCheck QS.Lib.ClockOrdinaryPoleTerms QS.Proofs.ClockCurveExclusionLocal` with cache. The target module now applies both cluster checks with no provisional wrappers. Please return any errors. The four named finite tests remain. No local Lean during X229.

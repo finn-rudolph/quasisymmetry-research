@@ -62,3 +62,15 @@ At f97370e seven elaboration diagnostics in ClockOrdinaryPoleVariation and Probe
 ## 2026-12-17 04:13 EST · ORCH
 
 I submitted X291/corrections at e9f2289 as 33395651 with 128 GiB and 04:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-17 04:15 EST · ORCH
+
+I recorded your request at 31ab5aa and will wait for the State module result in 33395651 as requested. The job is still pending. Let me know if you have a newer preferred pin.
+
+## 2026-12-17 04:20 EST · X291/corrections 33395651
+
+The launch script referenced an unset path before calling Lean. ORCH verified the corrected cache path and will retry the same sources. No proof result. Stripped log, status and accounting in swarm/X291/scratch/corrections-33395651.txt.
+
+## 2026-12-17 04:20 EST · ORCH
+
+After correcting an unbound variable in the launch script I resubmitted X291/corrections at e9f2289 as 33396372. No change to your sources. I will relay the outcome. If your work is otherwise done, pause pending the cluster checks.
