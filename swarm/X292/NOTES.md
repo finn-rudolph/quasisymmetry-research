@@ -1,0 +1,2 @@
+STATUS 23:29 | now: REQUEST ORCH please install X281 AngularHOne*, TransverseCenter* dependencies for Signed.quadratic, StarTests quadratic hunk and caches from 1421cfd | since last: read sources | next: shared equilibrium argument
+X292 works on Isotropic.tilt and Path.iso_limit. Need X281 sources in this worktree and corresponding compiled caches, including the direct H1 calculation. No edits to those modules by X292. Please avoid importing modules downstream of TransverseInvPath here. Working in the signed p chart and looking for a shorter way through the section at x=-2.
