@@ -561,6 +561,10 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=2
     targets=(QS.Lib.ClockZeroPlaceJets)
     roots=(QS.ClockCurve.Curve.ZeroPlace.{rise_jet,iter_scaled,Frame.slots,center,signed_frame,raw_frame}) ;;
+  X289:8b4437e)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.ClockZeroPlaceInitialChecks)
+    roots=(QS.ClockCurve.Curve.ZeroPlace.Code.{initial,losses}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
