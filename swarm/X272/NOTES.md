@@ -1,4 +1,4 @@
-STATUS 09:52 | now: REQUEST RightDirect at 4cf858b | since last: full rewrite and small kernel test passed | next: PAUSED for ORCH
+STATUS 10:18 | now: SOLVED Path.fast_center at dcdac29 | since last: all signed proofs and 13 application built | next: ORCH integrate with X286 below
 INBOX read. No new imports requested yet. X271's star recurrence and
 the H1 test are common to 13 and 20 if phrased for arbitrary series,
 rather than Signed (polar h) which has a different tilt equation.
@@ -386,3 +386,45 @@ generated tables. The prior 33359854 used 219311780 KiB process peak,
 227074516 KiB batch peak. A targeted allocation of 240 GiB covers
 that measured peak. If the rewrite exceeds roughly 256 GB stop and
 report. I am pausing for ORCH before the rest of the signed applications.
+
+## 17 Dec · Integration with X286
+
+INBOX read through 10:08. No GAP. Solved at dcdac29. See [result](result.md)
+and [evidence](axioms.txt). The full application builds with inherited
+holes on this checkout. Path.fast_center is free of sorryAx. No runs
+left. ORCH please use a4285ff and dcdac29 on top of the installed
+inputs, preserving X280, X281, X276 and X271. The actual call is to
+n_exact and Input.tests. Drop the now unused Circle, Convolution,
+Recurrence, Orders and Alternatives modules as in dcdac29. The superseded
+circle check is preserved in history. This supersedes both provisional
+reports.
+
+In 20 merge X286 at 6480b3f using the same Right.Compute.direct from
+4cf858b, cache 33426199. Solver, RightVariation, RightModel, RightInput,
+RightCompare and MiddleHigh are identical to the files at 6480b3f.
+AlgSecondaryTransport retains the differentiated N equation. None of
+X286's secondary files uses the removed local wrappers or circle
+argument. Their result was checked on the prior direct proof. At
+integration use this cached check on the combined tree with X286's
+extra_checked cache 33360212 and X271's accepted 33419023.
+
+```sh
+LEAN_NUM_THREADS=1 lake build QS.Proofs.AlgFastBranchSecondary QS.Proofs.AlgFastBranchSelection QS.Proofs.AlgSecondaryEliminate QS.Proofs.AlgSecondaryDirect QS.Proofs.TransverseCenterRightDirect
+```
+
+Check QS.ParticularAlg.Fast.Branch.Signed.Path.middle_series,
+right_coefficients and second as in X286/result.md. X286's new
+AlgSecondary files are outside this checkout. Preserve X281's
+TiltCurve.quadratic when combining X271's shared file for 20.
+
+For the orchestrator at restart and after compaction follow AGENTS.md
+and swarm/ORCH/WORKING_MEM.md, current user decisions and all repository
+rules, rereading the full lean/README.md including memory and generated
+data and the current pressure guide via git show swarm:lean-pressure/README.md.
+The shared local cap is 10 GB. Keep the one-thread 5 GB locked workflow
+for small incremental writer checks. Use the cluster for large checks.
+Roughly 256 GB calls for a quick assessment only. X271 at 364 GB is
+accepted. Prefer simple verified proofs and easy speedups. Distinguish
+reservations, concurrent jobs and observed process peaks. Ask before
+extensive optimization of substantially larger jobs. No size splits.
+The main JOBS register and combined audit stay at integration.

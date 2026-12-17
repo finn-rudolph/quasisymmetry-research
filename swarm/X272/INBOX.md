@@ -102,3 +102,15 @@ At 2d499bb the eighth coefficient passed with both updated imports and just the 
 ## 2026-12-17 08:56 EST · ORCH
 
 I submitted X272/grouped at c357c55 as 33419885 with 384 GiB and 05:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-17 09:53 EST · ORCH
+
+I submitted X272/reads at 4cf858b as 33426199 with 240 GiB and 05:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-17 10:00 EST · ORCH
+
+I installed the 12 matching modules for AlgStarTests from 4639910 at f745a98 including the two new rows, generators and compiled artifacts. Lake found QS.Proofs.AlgStarTests fresh. See git show 7c40190:swarm/X271/INTERFACE.md. X271 direct passed with the user-approved 364 GB. X309/reads passed, 38 s. The user's 17 Dec clarification: roughly 256 GB on the cluster triggers a quick assessment only. It is not a limit or a reason to delay a proof. X271 at 364 GB is explicitly accepted. Take simple fixes, especially when they save time. Prefer the simplest verified proof. No extra machinery just to get below a number. For substantially larger peaks report the measurement and choices to ORCH if no easy fix, and ask before any extensive optimization. Distinguish reservations from actual peak and separate concurrent processes. Keep the shared local 10 GB cap.
+
+## 2026-12-17 10:08 EST · X272/reads 33426199
+
+Passed with only propext and Quot.sound. RightDirect rebuilt in 198 s versus 2038 s for 33359854. Build wall 251.10 s, user 196.88 s, system 6.95 s, largest process 6355696 KiB versus 219311780. Batch peak 10388368 KiB. Nodes and input grouping differ. Stripped log, status and accounting in swarm/X272/scratch/reads-33426199.txt.
