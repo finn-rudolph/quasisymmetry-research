@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 # Execute from lean-pressure/ in the ORCH private cached checkout.
 set -euo pipefail
-export LEAN_NUM_THREADS=2
+export LEAN_NUM_THREADS=1
 mkdir -p scratch
 (cd .. && python3 swarm/X254/audit.py)
 measure() {
   /usr/bin/time -f 'wall %e s, user %U s, system %S s, largest process RSS %M KiB' "$@"
 }
-# Start the two independent long calculations together. HalfY5 follows HalfBasis.
-measure lake build QS.Data.QuarticRigidityFullFifth QS.Proofs.QuarticRigidityHalfLast
+# Time the two long calculations separately. See the X308 memory assessment.
+measure lake build QS.Data.QuarticRigidityFullFifth
+measure lake build QS.Proofs.QuarticRigidityHalfLast
 measure lake build QS.Proofs.QuarticRigidityFullLast QS.Proofs.QuarticRigidityBounded
 measure lake build QS.Proofs.QuarticRigidity QS.Tests.IndependentClockInterfaces \
   QS.Tests.PressureP6Interfaces QS.Tests.ParticularInterfaces QS.Tests.ClockInterfaces
