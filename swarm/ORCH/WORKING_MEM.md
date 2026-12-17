@@ -95,16 +95,14 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   half-speed formulas at `440e801` and geometry at `17c4cc3`.
   X300’s 22 and 21(a) accepted at `9dc93fa` with contraction proof.
   X301 assembles 21
-  with X300’s ten modules at `dc9c7cb`. A residual inverse of t
-  remained after clearing denominators in X301/rows 33411049.
-  Await 33412149 at `8219824` using 33411049.
+  with X300’s ten modules at `dc9c7cb`. The corrected X301 check
+  33412149 at `8219824` passed. Three matching modules installed.
   X302 at `565513a` proved witness 24 using X299’s geometry.
-  X303 proved 27(b) at `f668fd2`. X297 assembles 27 and 28 with
-  X303 and the example from X296 at `3bb6666`.
-  X297/rows 33411350 passed at `df4893c`. Both direct checks installed.
-  X296 at `63b9eb4` stages its original `83d58ba` with X295, X298,
-  X300, X302 and X303. All matching artifacts and both index entries
-  installed. Include X299 with its index text, X297 and X301 before
+  X303 proved 27(b) at `f668fd2`. X297 at `e044ffe` finished
+  27 and 28 with X303 and X296. Both direct checks passed at `df4893c`.
+  X296 at `91f5efe` stages its original `83d58ba` with X295, X298,
+  X300, X302, X303 and X297. All matching artifacts and both index entries
+  installed. Include X299 with its index text and X301 before
   a combined audit. No merge into swarm yet.
 - After recent disk contention the three active agents were given one
   workstation build at a time for small targeted checks. Use
