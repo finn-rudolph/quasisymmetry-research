@@ -1009,3 +1009,4 @@ report).
 | 12-17 05:43 | X286/secondary | NOTE | 33396375 | Removed the redundant .lake/build of run-33396375-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
 | 12-17 05:43 | X292/tilt | NOTE | 33392593 | Removed the redundant .lake/build of run-33392593-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
 | 12-17 05:43 | X290/unit | NOTE | 33395462 | Removed the redundant .lake/build of run-33395462-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-17 05:44 | X291/divergent | REQ | - | 0f788ea. Check the fractional test and the divergent four-row elimination before applying both results locally. Requested 2 cores, 256 GiB, 08:00:00. |

@@ -664,6 +664,10 @@ case "$lane:${revision:0:7}" in
     targets=(QS.Lib.ClockZeroPlace{InitialChecks,SteepChecks,SmallChecks,SlowChecks,Signed})
     roots=(QS.ClockCurve.Curve.ZeroPlace.Code.{initial,losses,Fast.checks,Fast.second,Small.verified,Small.quartic,Slow.verified}
            QS.ClockCurve.Curve.ZeroPlace.all_rows) ;;
+  X291:0f788ea)
+    export LEAN_NUM_THREADS=2
+    targets=(QS.Lib.ClockOrdinaryPoleDivergentCheck)
+    roots=(QS.ClockCurve.Curve.OrdinaryPole.Series.Divergent.{frac_verified,verified}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)

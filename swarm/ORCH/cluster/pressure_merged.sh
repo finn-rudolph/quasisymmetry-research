@@ -441,6 +441,13 @@ case ${3:-audit} in
                grep -Fq 'X289/allRows f9ddde5' "$cache_root/slurm-$cache_job.out"
                cache=$cache_root/run-$cache_job-0/project/lean-pressure
                test -s "$cache/.lake/build/lib/lean/QS/Lib/ClockPhaseSlots.olean" ;;
+             X291:0f788ea) job=X291/divergent
+               cache_job=33397525
+               cache_root=$repo/../out/X291/integer
+               attempt=$(sed -n "s/^X291\/integer 4570e53[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure
+               test -s "$cache/.lake/build/lib/lean/QS/Lib/ClockOrdinaryPoleIntegerCheck.olean" ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
