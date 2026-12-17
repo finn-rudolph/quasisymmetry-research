@@ -1,0 +1,76 @@
+cluster_out.py copy of job 33398609 (request X273/stages2), 12-17 05:09 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33398609|X273-stages2|mit_preemptable|FAILED|1:0|00:06:48|06:00:00|2026-12-17T04:59:11|2026-12-17T05:05:59|0|node2602|2|768G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X273/stages2/slurm-%j.out
+33398609.batch|batch||FAILED|1:0|00:06:48||2026-12-17T04:59:11|2026-12-17T05:05:59||node2602|2||4724372K||
+33398609.extern|extern||COMPLETED|0:0|00:06:48||2026-12-17T04:59:11|2026-12-17T05:05:59||node2602|2||||
+
+== Slurm log slurm-33398609.out (5330 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X273/stages2/slurm-33398609.out
+host node2602 job 33398609 restart 0 start 2026-12-17T04:59:13-05:00 checkout fa1f9f7c6: swarm/ORCH/cluster/pressure_merged.sh X273 8aa214f24011023ac5c0a98217eb8a8ec48d9d40 targets stages2
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X273/stages2 8aa214f24011023ac5c0a98217eb8a8ec48d9d40, attempt run-33398609-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33358756, 2 threads, address limit (KiB) unlimited
+Building QS.Lib.ClockProfileStages
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:135:22: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:135:24: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7295/7345] Replayed QS.Lib.PressureQuarticKeySound
+warning: QS/Lib/PressureQuarticKeySound.lean:80:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:103:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:115:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:126:86: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:227:42: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:296:46: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7532/7541] Replayed QS.Lib.ClockProfileApplication
+warning: QS/Lib/ClockProfileApplication.lean:28:2: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✖ [7540/7541] Building QS.Lib.ClockProfileStages (307s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X273/stages2/run-33398609-0/project/lean-pressure/QS/Lib/ClockProfileStages.lean -o ~/orcd/scratch/orch/out/X273/stages2/run-33398609-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/ClockProfileStages.olean -i ~/orcd/scratch/orch/out/X273/stages2/run-33398609-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/ClockProfileStages.ilean -c ~/orcd/scratch/orch/out/X273/stages2/run-33398609-0/project/lean-pressure/.lake/build/ir/QS/Lib/ClockProfileStages.c --setup ~/orcd/scratch/orch/out/X273/stages2/run-33398609-0/project/lean-pressure/.lake/build/ir/QS/Lib/ClockProfileStages.setup.json --json
+error: QS/Lib/ClockProfileStages.lean:115:8: (deterministic) timeout at `whnf`, maximum number of heartbeats (4000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Some required targets logged failures:
+- QS.Lib.ClockProfileStages
+error: build failed
+Command exited with non-zero status 1
+wall 353.77 s, user 302.48 s, system 5.69 s, largest process RSS 1596500 KiB
+rc=1 end 2026-12-17T05:05:59-05:00

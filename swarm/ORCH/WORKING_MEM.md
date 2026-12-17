@@ -132,8 +132,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   log. Fix Eliminate and the false claim in both source and report.
   Supersede `775864c` before running the final four-row elimination
   and both applications. Review the shortcut.
-- Await X273/stages2 33398609 at `8aa214f`. This raises only the budget
-  of Steps.advance. The triangular recurrence uses the solved increments
+- X273/stages2 33398609 at `8aa214f` hit 4 million heartbeats
+  in Steps.advance. Resume to simplify it and check just this module
+  before the joint job. The triangular recurrence uses the solved increments
   at `e9cbdc6` after two 768 GiB failures. Keep 33358756 and the 33358497
   archive. X273 paused with all ten X274 modules. Preserve result_5.md. X274’s
   shared determinant tests and two conditional applications passed at
