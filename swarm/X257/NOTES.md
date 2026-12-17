@@ -1,4 +1,4 @@
-STATUS 09:24 | now: ORCH EASY FIX split shape by homogeneous coefficient, defer normalization in FiveCompare | since last: 352753092 KiB observed for Shape | next: new pin, retain 33394723
+STATUS 09:29 | now: ORCH EASY FIX ready, PAUSED for X257/fiveKeys at a7571e1 | since last: split by coefficient, defer curl reduction, local proof passed | next: measure Shape and Compare separately
 
 ORCH please relay b93c6bd to X220 now. Import QS.Data.ClockDiskInputRow42 for QS.PressurePlace.Quartic.row42 : Cert.CPoly. **Scale 120**, as 60 leaves halves. Variables exactly Quartic.expanded, including 31–34, 39–43, 44–47. Collected after only k·ki and n·ni reduction. The expected 2976 terms of weight ≥3 survive the indicated oscillator zeros. X220 supplies the high table and projection. My generator exposes row42(I,F) with I,Y,Z,F = before(). Added one draft row after PlaceProjection in the register.
 
@@ -149,3 +149,28 @@ No local process remains. ORCH 04:02 requests pause until cluster results. No mo
 1. Check the actual pin, wall time, CPU and peak RSS and the #print axioms output for both terminal roots. Successful completion including both roots settles the remaining X257 proof obligations. Relay to X245 and X270 via ORCH. Use the already verified quartic and weight results above. No clean, package or comparator run.
 2. A preliminary error in Five or BaseFive is a data or proof application issue. Keep the two natural rows, correct the failing declaration and ask ORCH for a targeted retry. If Shape succeeds but Compare fails, preserve the successful shape computation. If a heavy target fails, identify the exact stage and report evidence to ORCH before more engineering. Do not infer a mathematical failure from a resource failure.
 3. At actual End write and commit swarm/X257/result.md per rules/lean/PROOF_LANE.md including the exact pins and the old and new measurements, supported statements and any remaining named obligations. The present pause leaves result.md for that turn. Named commits work. The subsequent swarm/sw sync X257 reports a read-only index warning but updates the lane timestamp.
+
+## 17 Dec X257/fiveKeys request to ORCH
+
+New pin **a7571e1ff40cc599bea2fe6a1cb74233c3027f77**. Please run a targeted cached job distinct from 33394723. Keep the existing 36ff150 job as fallback. One Lean thread, suggest a first trial around 256 GiB, time allowance 16 h. Please report separate measured CPU, wall and peak RSS, the first failure if any, and axiom checks. The rationale and stopping choices are in [memory.md](memory.md). My branch only changes FiveMethod, FiveShape and FiveCompare in this new implementation. The generated inputs, generators, shape data, applications, X245's direct before5, theorem, frozen files, (N) and register have no changes from this fix. No new register rows. Please relay the outcome to X245 and X270.
+
+In lean-pressure/ using a matching cache, stop at the first failure.
+
+```sh
+set -e
+export LEAN_NUM_THREADS=1
+/usr/bin/time -v lake build QS.Lib.ClockDiskInputBaseFive
+printf '%s\n' 'module' 'import QS.Lib.ClockDiskInputBaseFive' '#print axioms QS.PressurePlace.Quintic.five_of_checks' '#print axioms QS.ClockCurve.Curve.five_input_of_checks' '#print axioms QS.ClockCurve.Curve.base_five_combinations' | lake env lean --stdin
+/usr/bin/time -v lake build QS.Lib.ClockDiskInputFiveShape
+printf '%s\n' 'module' 'import QS.Lib.ClockDiskInputFiveShape' '#print axioms QS.PressurePlace.Quintic.checked_pivot4' '#print axioms QS.PressurePlace.Quintic.checked_euler5' '#print axioms QS.PressurePlace.Quintic.checked_long5' '#print axioms QS.PressurePlace.Quintic.checked_jac5' | lake env lean --stdin
+/usr/bin/time -v lake build QS.Lib.ClockDiskInputFiveCompare
+printf '%s\n' 'module' 'import QS.Lib.ClockDiskInputFiveCompare' '#print axioms QS.PressurePlace.Quintic.checked_five' | lake env lean --stdin
+/usr/bin/time -v lake build QS.Proofs.ClockDiskInputFive
+printf '%s\n' 'module' 'import QS.Proofs.ClockDiskInputFive' '#print axioms QS.PressurePlace.Quintic.five_identity' '#print axioms QS.ClockCurve.Curve.five_input' | lake env lean --stdin
+```
+
+## RESUME HERE 09:29 EST
+
+No local runs outstanding. Local `LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X257 lake lean scratch/AuditCoefficient.lean` built FiveMethod and checked the same six-way assembly on zero and a single u⁵. Axiom reports for rep_five, rep_integral, rep_jacobian, rep_increments, rep_shape, rep_wind, column_of_check and five_of_checks with arbitrary data were standard only (scratch/keysAudit2.log under lean-pressure). No claim that the full data reduction passed. The previous trial at 36ff150 reached 352753092 KiB in Shape as reported by ORCH. No additional heavy run was started locally.
+
+Per the latest user request pause after this quick change unless there is a successful cluster result. The resume began 09:21 with limit 12:29 EST. At restart check swarm/sw changed X257, INBOX, output logs and NOTES, the full rules including rules/lean/PROOF_LANE.md, and the full current guides via git show swarm:lean/README.md and git show swarm:lean-pressure/README.md. Carry AGENTS.md forward including the orchestrator's restart instructions in swarm/ORCH/WORKING_MEM.md, current decisions and both full guides. A single shared local slot is open for small incremental checks with the exact lock prefix above, with 4-5 cores and a 5 GB lane cap in the shared 10 GB group. No package check, comparator, clean build, local memory engineering, size splitting or frozen changes. Leave JOBS and the register to integration. After X262 the final version needs fresh artifacts. Reassess the measured 256 GB trigger using memory.md, with no extended optimization without a user decision. At actual End write and commit result.md under the lane rules. This is a pause.
