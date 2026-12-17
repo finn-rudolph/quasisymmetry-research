@@ -1,4 +1,4 @@
-Last updated 2026-12-16 23:36 by the orchestrator
+Last updated 2026-12-16 23:39 by the orchestrator
 
 # Round 24: lanes
 
@@ -98,7 +98,13 @@ X294 reserved for [the fixed vertical direction in 20 and 13](../../swarm/X294/B
 
 X295 reserved for [the moving conic with small p in 13](../../swarm/X295/BRIEF.md).
 
-Next free IDs: M273 (Claude, on hold), X296 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X296 reserved for [the quadratic example for 25, 28 and 29](../../swarm/X296/BRIEF.md).
+
+X297 reserved for [the two linear examples for 27 and 28](../../swarm/X297/BRIEF.md).
+
+X298 reserved for [the definite physical example for 30](../../swarm/X298/BRIEF.md).
+
+Next free IDs: M273 (Claude, on hold), X299 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
