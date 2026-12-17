@@ -137,19 +137,21 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   in the calculation index. Preserve X276 and both signed imports.
   X272 received all twelve common modules from `4639910` at `f745a98`.
   Both draft rows match and Lake found AlgStarTests fresh.
-- X272 at `4cf858b` has the same 124 matching modules from X262,
-  X276, X280’s signed seventh and X281’s projected quadratics. Orders
-  33392407 remains fresh. RightDirect 33359854 passed on the earlier
-  inputs. X272/reads 33426199 passed with X309’s shortcut in 198 s.
-  Both artifacts and AlgStarTests are installed and fresh. X272 is
-  finishing the center case. Record X272/grouped 33419885 separately.
-  Retain X280’s report at `6a4dfc3` and X281’s
-  at `1421cfd`. Preserve both X281’s quadratic and X271’s separate changes
-  to AlgFastBranchStarTests.
-- X286 at `6480b3f` applies RightDirect and the 33360212 archive. Both
-  applications and all 13 axiom queries passed locally with the matching
-  caches. X286 completed at `ecbb009`. Its two unproved lemmas are
-  imported unchanged from X272 at `9f19ad1`. Integrate with X272.
+- [X272’s referee](../X272/REVIEW.md) at `0320f2c` accepted the center
+  of 13 and X286’s two secondary cases in 20. Use X272’s center files,
+  including RightDirect at `4cf858b` (33426199, 198 s versus 1851 s on
+  the same grouped inputs). Retain X286’s six AlgSecondary files and
+  consumer at `ecbb009`. Its 33360212 cache predates X262. Rebuild any
+  stale modules on the cluster. Keep 33392407 and both signed products.
+- Trial X254stage2 at `3381ca0` applies X254 and X262 to the X296 batch.
+  X272stage at `3906c0c` adds the accepted signed proofs, X309, X280
+  and X281 reports and index. No missing imports. Only statement 25
+  and witnesses 20 and 26 still contain admissions on that trial.
+  No combined build yet. Repeat after X299, including the moved import
+  of QuarticRigidityHalfRaw in CubicExampleSubstitution. Use the same
+  X272 resolution for the three obsolete X286 copies of center files.
+  Preserve the distinct resonances in 20. See the referee’s integration
+  advice. Use the combined cluster audit with X261 for both 13 and 20.
 
 #### Statement 25
 
