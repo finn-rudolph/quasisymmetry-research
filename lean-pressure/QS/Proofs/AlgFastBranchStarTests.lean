@@ -40,11 +40,11 @@ variable (p : Path f χ (residual d s) K)
 /-- X158 mixed systems through order eleven, including the condition
 on W from the squared pressure relation. -/
 theorem mixed_products (g : u.Star χ) : p.slots.Products :=
-  (p.star_constraints g StarSeries.Compute.direct_pending).products
+  (p.star_constraints g StarSeries.Compute.direct).products
 
 /-- The smaller homogeneous systems with X or Y zero. -/
 theorem axis_products (g : u.Star χ) : p.slots.Axes :=
-  p.star_axes g StarSeries.Compute.direct_pending
+  p.star_axes g StarSeries.Compute.direct
 
 /-- The b-resonance from R₂ at vanishing tilt. This is the only
 extra slot needed for all the angular and linear matches. -/
