@@ -1130,3 +1130,4 @@ report).
 | 12-17 09:33 | X257/fiveKeys | REQ | - | 36d025c. Six homogeneous coefficients and deferred curl reduction at a7571e1 with regrouped X262 inputs. Measure each module separately. Requested 2 cores, 240 GiB, 16:00:00. |
 | 12-17 09:34 | X257/fiveKeys | SUB | 33424527 | 36d025c, targeted cached pressure build, 2 cores and 240 GiB, 16:00:00 on mit_preemptable. |
 | 12-17 09:34 | X245/pretrim | REQ | - | 36d025c. Matched Q5 from 06665a1 specialized before the free solve with the regrouped X262 inputs and the same before5 as X257. Trial at the new memory threshold. Requested 2 cores, 240 GiB, 05:00:00. |
+| 12-17 09:35 | X245/pretrim | SUB | 33424579 | 36d025c, targeted cached pressure build, 2 cores and 240 GiB, 05:00:00 on mit_preemptable. |
