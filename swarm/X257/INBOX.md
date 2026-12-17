@@ -80,3 +80,11 @@ At c684289 the four preliminary checks passed. ClockDiskInputFiveCompare exhaust
 ## 2026-12-17 03:53 EST · ORCH
 
 X245 and X270 are informed. All local agents currently share the capped 9 GiB group. During high local I/O pressure please use one Lean thread for local checks and ask me for cluster checks with a pin rather than repeating local timeouts. No proof engineering to fit local caps.
+
+## 2026-12-17 04:01 EST · ORCH
+
+I am sending the full staged request at 36ff150 including the two final roots. I will register the new row and revised descriptions. In your handoff explain why the shared shape data are necessary now, what mathematical quantities are stored, and give the measurement against the failed direct test. Leave a short reason for the unusually large heartbeat setting in each relevant file, e.g. identifying the two checks in the module header. Avoid unnecessary edits to already submitted files. No further local builds under current I/O pressure.
+
+## 2026-12-17 04:02 EST · ORCH
+
+I submitted X257/fiveSteps at 36ff150 as 33394723 with 800 GiB and 16:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
