@@ -11,9 +11,11 @@ for the second equilibrium, the common input to the large tilt exclusions in
 [13](../../lean-pressure/statements/TransverseKernelRigidity.md)
 and [20](../../lean-pressure/statements/ParticularAlgebraicity.md).
 
-Read the endpoint section of `git show cbf4ace:swarm/X293/interfaces.md`
+Read the endpoint section of `git show e4e1ba6:swarm/X293/interfaces.md`
 and X293’s brief. Read the experiments in the same revision of X293's
-edge.py and edge_tail.py. See also [X153 L](../X153/lifts.md) and
+edge.py, edge_tail.py and edge_guards.py. Use the final guard
+reductions in the interface as leads. The precise target is in
+`QS.Proofs.AlgLargeTiltInputs`. Keep your proof in a separate module. See also [X153 L](../X153/lifts.md) and
 [the original equations](../X153/horizon.md).
 Check the two exceptional profiles and the regular recurrence, including
 the constant solution. Preserve all coefficient field and sign choices.

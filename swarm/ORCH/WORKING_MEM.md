@@ -107,7 +107,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   Await X304/section 33405668 at `4688d68` for AlgLargeTiltRowsCheck.
   X305 handles the common series classification. Send X306 the frame
   and edge modules from X293 at `9c7b21c` and its updated interfaces.md
-  at `cbf4ace`. X307 will connect the five inputs in the shared proof.
+  and edge_guards.py at `e4e1ba6`. X307 will connect the five inputs in the shared proof.
 - X271/direct2 33392623 at `1db30a1` uses 33341256 after the direct
   eleventh-order test exhausted 768 GiB. X271 already has X275’s mixed
   products and X276’s four N modules. Return X271’s completed signed tests
