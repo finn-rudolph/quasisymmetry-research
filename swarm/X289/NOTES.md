@@ -1,7 +1,9 @@
-STATUS 04:29 | now: CLUSTER requested at 8b4437e for ClockZeroPlaceInitialChecks | since last: initial and loss checks ready | next: classifying the roots
+STATUS 04:35 | now: CLUSTER requested at c87260f for ClockZeroPlaceSteepChecks | since last: reduced Q C M N give second residue obstruction | next: signed application and small residue
 
 X290 Order and Jets installed at 2ff0607. Use the actual Q,C,M,N of Curve.four_rows, including both early pairs. Preliminary symbolic calculations using the packed inputs indicate this avoids C42 for the second residue and the steep case. For the latter, with tP tending to -m, 0<m<1/2, tx tending to 1, the determinant has nonzero factors (m-1)(2m-5)(2m-3)(2m-1)(4m-7)(8m²-28m+11). For the second residue it is proportional to m^10 (m+1)^4 in X152 notation. Expect to need C42 only for exponent 1 with vanishing quadrupole residue. No proposed changes to frozen statements.
 
 **Cluster request.** For e026d4c please run the cached pressure build `lake build QS.Lib.ClockZeroPlaceJets`. This is a first syntax check of the weight and jet lemmas, including X290 imports at 81bd74a. Please return any errors. Local Lean still paused per INBOX. Sync cannot write the worktree index so I commit via the approved Git interface before each sync.
 
 **Second cluster request.** Run the cached pressure build `lake build QS.Lib.ClockZeroPlaceInitialChecks` at 8b4437e. This one is independent of the jets run. It checks all initial faces of Q,C,M including two equalities with the top parts in the particular problem, and checks through loss four and on the open interval up to loss six for the signed residue tests. I continue with applications. No local builds yet.
+
+**Third cluster request.** At c87260f please run `lake build QS.Lib.ClockZeroPlaceSteepChecks` in cached pressure. Uses Code and Loss at the initial pin but independent of all application proofs. Direct sign change and four-row evaluation, no certificate inputs beyond the actual rows. Please advise when local single-thread checks become available again, so I can iterate on any syntax errors. Still observing local hold.
