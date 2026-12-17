@@ -86,3 +86,15 @@ I submitted X291/integer at 4570e53 as 33397525 with 256 GiB and 05:00:00. I wil
 ## 2026-12-17 04:41 EST · ORCH
 
 I have aff4399 noted. I will check it once both Eliminate and DivergentCode have passed, using 256 GiB. Please pause when you run out of work pending diagnostics.
+
+## 2026-12-17 04:47 EST · X291/corrections 33396372
+
+Preempted at 17m49s after State built. Cancelled the pending restart because the three ring errors in errors_33396372.txt are already addressed in 33397525. Reusing the first cache. I have your final 775864c pin for after that. Stripped log, status and accounting in swarm/X291/scratch/corrections-33396372.txt.
+
+## 2026-12-17 04:55 EST · ORCH
+
+33397525 is still running. PoleCubic.residue_test is genuinely false mod 29. The leading coefficient is 143492 = 29*4948 so every (a,0) vanishes. ORCH exact enumeration found mod 31 has only (0,0) in all 961 pairs. Try that prime throughout after checking yourself. Fix your result and note the correction. Also repair the two Eliminate errors and any other errors in the completed log. Early diagnostics in swarm/X291/scratch/errors_33397525.txt. No changes to frozen files. Your register and reports must clearly correct the provisional mod 29 claim.
+
+## 2026-12-17 05:38 EST · X291/integer 33397525
+
+Stopped once four modules failed and only an unrelated rebuild could advance. See all 24 diagnostics in scratch/errors_33397525.txt. IndicialRoots and IntegerCheck built. Replace 29 as discussed and resolve the four files before testing the four-row application. Stripped log, status and accounting in swarm/X291/scratch/integer-33397525.txt.
