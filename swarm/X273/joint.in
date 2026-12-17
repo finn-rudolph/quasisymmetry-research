@@ -1,0 +1,22 @@
+module
+import QS.Proofs.ClockProfileCached
+import QS.Proofs.ClockProfileIdentity
+import QS.Lib.ClockSylvesterApplication
+
+open QS.ClockProfile.Kind
+namespace QS.ClockCurve.Curve.Mixed.Jet
+
+theorem joint_fast {g D W E F R c : ℂ} (hg : fastEq g = 0)
+    (h : Eight (fast g D W E F c) R) : False :=
+  fast_exclusion (fast_agrees.checked fast_cached)
+    (fast_projection (row_eq_cached fast_agrees.2.2)) hg h
+
+theorem joint_linear {g D W E F R c : ℂ} (hg : linearEq g = 0)
+    (h : Eight (linear g D W E F c) R) : False :=
+  linear_exclusion (linear_agrees.checked linear_cached)
+    (linear_projection (row_eq_cached linear_agrees.2.2)) hg h
+
+#print axioms joint_fast
+#print axioms joint_linear
+
+end QS.ClockCurve.Curve.Mixed.Jet
