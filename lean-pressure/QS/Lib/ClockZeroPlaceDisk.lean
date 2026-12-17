@@ -75,24 +75,25 @@ private theorem kept {i : ℕ} (hx : i ≠ 4) (hi : i < 20 ∨ 25 ≤ i) :
 
 /-- Every unshifted signed jet reads only unchanged slots, including
 the modes that moved from 19–24 to 39–44. -/
-private theorem signed_kept (u : Curve) (j : ℂ) {i : ℕ} (hx : i ≠ 4) :
-    (ClockPhase.signed i).val (data u j) = (ClockPhase.signed i).val (PhaseTest.data u j) := by
+private theorem signed_kept {F : Type*} [CommRing F] {z w : ℕ → F}
+    (agree : ∀ i, i ≠ 4 → i < 20 ∨ 25 ≤ i → z i = w i) {i : ℕ} (hx : i ≠ 4) :
+    (ClockPhase.signed i).val z = (ClockPhase.signed i).val w := by
   by_cases ho : 19 ≤ i ∧ i < 25
   · rw [ClockPhase.signed,ite_eq_left ho,Formula.val,Formula.val]
-    exact kept (by omega) (by omega)
+    exact agree _ (by omega) (by omega)
   rw [ClockPhase.signed,ite_eq_right ho]
   by_cases hl : i < 39
   · rw [ite_eq_left hl,signedVar]
-    have h : data u j i = PhaseTest.data u j i := kept hx (by omega)
+    have h := agree i hx (by omega)
     by_cases h₁ : i < 12
     · rw [ite_eq_left h₁,Formula.val,Formula.val,h]
     rw [ite_eq_right h₁]
     by_cases h₂ : i < 19
-    · simp only [ite_eq_left h₂,Formula.val,h,kept (i := 19) (by decide) (by decide),
-        kept (i := i-7) (by omega) (by omega)]
+    · simp only [ite_eq_left h₂,Formula.val,h,agree 19 (by decide) (by decide),
+        agree (i-7) (by omega) (by omega)]
     rw [ite_eq_right h₂,ite_eq_right (by omega),Formula.val,Formula.val,h]
   rw [ite_eq_right hl,Formula.val,Formula.val]
-  exact kept (by omega) (by omega)
+  exact agree _ (by omega) (by omega)
 
 private theorem common (u : Curve) (hj : j^2 = -1) {i : ℕ} (hx : i ≠ 4)
     (hi : i < 31 ∨ 35 ≤ i ∧ i < 39 ∨ 48 ≤ i) :
@@ -105,23 +106,27 @@ private theorem common (u : Curve) (hj : j^2 = -1) {i : ℕ} (hx : i ≠ 4)
     rw [ite_eq_right (by omega),ite_eq_right (by omega),ite_eq_right (by omega),
       ite_eq_right (by omega),ite_eq_right (by omega),ite_eq_right (by omega),
       ite_eq_right (by omega),ClockPhase.signed,ite_eq_right (by omega),ite_eq_right (by omega)]
-  rw [hp,signed_kept u j hx,PhaseTest.signed_val u hj]
+  rw [hp]
+  refine (signed_kept (w := PhaseTest.data u j) (fun _ => kept) hx).trans ?_
+  rw [PhaseTest.signed_val u hj]
   unfold diskVars
   split <;> first | omega | rfl
 
-private theorem tilt (u : Curve) (j : ℂ) :
-    (project 4).val (data u j) = u.diskVars 4 := by
-  change (translate (-1) 4).val (data u j) = u.x
-  have h1 : data u j 1 = u.k⁻¹ := jet_k_inv u.hr u.hs
-  have h2 : data u j 2 = c u.n := jet_n _ _
-  have h4 : data u j 4 = u.shift ((-1:ℤ)*j) := rfl
-  have h19 : data u j 19 = c j := rfl
-  simp only [translate,ite_true,Formula.val,prod,List.foldr,num,power,Code.sq,Code.X,Code.J,
-    Code.n,h19,h4,h2,h1,Int.cast_one]
-  rw [shift,map_mul,map_mul,map_intCast,K]
-  have hn := u.nk
+private theorem undo_shift {F : Type*} [Field F] {z : ℕ → F} {k x n j : F}
+    (hk : k ≠ 0) (h1 : z 1 = k⁻¹) (h2 : z 2 = n)
+    (h4 : z 4 = x - (-1*j*n)/k^2) (h19 : z 19 = j) :
+    (project 4).val z = x := by
+  simp only [project,translate,ite_true,Formula.val,prod,List.foldr,num,power,Code.sq,
+    Code.X,Code.J,Code.n,h19,h4,h2,h1,Int.cast_neg,Int.cast_one]
   field_simp
   ring
+
+private theorem tilt (u : Curve) (j : ℂ) :
+    (project 4).val (data u j) = u.diskVars 4 := by
+  refine undo_shift (z := data u j) (x := u.x) (n := c u.n) (j := c j)
+    u.nk (jet_k_inv u.hr u.hs) (jet_n _ _) ?_ rfl
+  change u.shift ((-1:ℤ)*j) = _
+  rw [shift,map_mul,map_mul,map_intCast,Int.cast_neg,Int.cast_one,K]
 
 private theorem seventh_p (u : Curve) (j : ℂ) :
     (project 42).val (data u j) = u.diskVars 42 := by
@@ -132,21 +137,26 @@ private theorem seventh_p (u : Curve) (j : ℂ) :
   change (u.k⁻¹)^15 * p7 u = _
   rw [p7,inv_pow,mul_left_comm,inv_mul_cancel₀ (pow_ne_zero _ u.nk),mul_one]
 
+/-- The two seventh jets use the same p term, with opposite signs. -/
+private theorem seventh_diff {F : Type*} [CommRing F] (z : ℕ → F) :
+    (project 43).val z = z 19 * (z 1 ^ 10 * z 21 - (project 42).val z) := by
+  change (Formula.mul Code.J (Formula.add (Formula.mul (power (Formula.x 1) 10) (Formula.x 21))
+    (Code.neg (project 42)))).val z = _
+  simp only [Formula.val,Code.neg,num,Code.J,val_power,Int.cast_neg,Int.cast_one,
+    neg_one_mul,sub_eq_add_neg]
+
 private theorem seventh_Y (u : Curve) (hj : j^2 = -1) :
     (project 43).val (data u j) = u.diskVars 43 := by
+  have hj' : c j^2 = -1 := by rw [← map_pow,hj,map_neg,map_one]
   have h1 : data u j 1 = u.k⁻¹ := jet_k_inv u.hr u.hs
   have h19 : data u j 19 = c j := rfl
-  have h20 : data u j 20 = p7 u := rfl
-  have h21 : data u j 21 = q7 u j := rfl
-  have hj' : c j^2 = -1 := by rw [← map_pow,hj,map_neg,map_one]
-  norm_num only [project,show ¬43<31 by decide,show ¬43<35 by decide,
-    show ¬43<39 by decide,show ¬43<42 by decide,show 43≠4 by decide,
-    show 43≠42 by decide,ite_false,ite_true,Formula.val,Code.neg,num,Code.J,h1,h19,h20,h21,
-    val_power,Int.cast_neg,Int.cast_one,p7,q7,PhaseTest.q_jet,inv_pow]
-  change _ = (derivative ℂ)^[7] u.Y
-  rw [mul_left_comm (u.k^10)⁻¹,inv_mul_cancel₀ (pow_ne_zero _ u.nk),mul_one,
-    mul_left_comm (u.k^15)⁻¹,inv_mul_cancel₀ (pow_ne_zero _ u.nk),mul_one]
-  linear_combination -((derivative ℂ)^[7] u.Y)*hj'
+  have h21 : data u j 1 ^ 10 * data u j 21 = (derivative ℂ)^[7] (PhaseTest.q u j) := by
+    rw [h1]
+    change (u.k⁻¹)^10 * q7 u j = _
+    rw [q7,inv_pow,mul_left_comm,inv_mul_cancel₀ (pow_ne_zero _ u.nk),mul_one]
+  rw [seventh_diff,h19,h21,PhaseTest.q_jet,seventh_p]
+  have recover (p y : Ser) : c j * (p - c j*y - p) = y := by linear_combination -y*hj'
+  exact recover ((derivative ℂ)^[7] u.p) ((derivative ℂ)^[7] u.Y)
 
 -- The kernel must compare the exceptional slots of both environments,
 -- including the four displaced coefficients, beyond the default budget.
