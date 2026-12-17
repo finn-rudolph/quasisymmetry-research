@@ -6,7 +6,8 @@ import Mathlib.Tactic.Ring
 
 /-! Specialization of the signed equations of 20. The profile
 parameter in both acceleration equations is the same constant.
-All assertions before the last two apply at the secondary sites too. -/
+The jets, field and M law apply at the secondary sites too. The
+N law also applies when the displayed unit and reduction hold. -/
 
 @[expose] public section
 
