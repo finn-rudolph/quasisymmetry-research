@@ -1023,3 +1023,4 @@ report).
 | 12-17 06:38 | X306/endpoint | REQ | - | cd78af9. Check the two Euler and pressure substitutions through orders 10 and 18, using no generated coefficient tables. Requested 2 cores, 256 GiB, 06:00:00. |
 | 12-17 06:39 | X306/endpoint | SUB | 33407398 | cd78af9, targeted cached pressure build, 2 cores and 256 GiB, 06:00:00 on mit_preemptable. |
 | 12-17 06:41 | X296/rows | REQ | - | 72ba49a. Verify the quadratic control directly through degree four and check both axiom reports. Requested 2 cores, 128 GiB, 06:00:00. |
+| 12-17 06:41 | X296/rows | SUB | 33407643 | 72ba49a, targeted cached pressure build, 2 cores and 128 GiB, 06:00:00 on mit_preemptable. |
