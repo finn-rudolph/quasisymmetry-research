@@ -1,4 +1,4 @@
-STATUS 23:21 | now: PAUSED for ORCH jobs 33359854 and 33360212 | since last: both applications committed, conditional build and axioms passed | next: use matching caches for final build and axioms
+STATUS 05:52 | now: DONE | since last: both kernel checks, targeted build and 13 axiom checks passed at 6480b3f | next: ORCH integration
 
 No INBOX yet. From 9f19ad1 please share QS.Proofs.TransverseCenterMiddleHigh,
 TransverseCenterBridge, TransverseCenterRightModel and dependencies,
@@ -54,3 +54,8 @@ module passed with only standard axioms for both targets and second.
 The first scratch attempt needed public imports for the hypotheses,
 fixed in the test. See result.md and axioms.txt for inputs, output
 and exact restart commands. No local runs left. No GAP.
+
+05:52 EST Dec 17. INBOX read through 05:39. ORCH verified both inputs
+and the unconditional proof at 6480b3f. The lane log matches the main
+round copy. No rerun needed. Both assigned lemmas are closed, no GAP.
+See result.md for the final evidence and the six-slot argument.
