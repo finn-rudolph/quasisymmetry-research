@@ -101,7 +101,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   declarations passed. The X257 C42 calculation through `045294c` is
   already integrated here. Keep only one copy.
 - Witnesses 21, 22, 24, 25 and 27–30 passed their targeted checks.
-  X296 at `940dcbf` stages X289, X290, X292–X298 and X300–X307,
+  X296 at `bef42a7` stages X289, X290, X292–X298 and X300–X307,
   including all matching caches, data rows and calculation index entries.
   X300’s contraction proof was accepted at `9dc93fa` and X301 used the
   corrected denominator at `8219824`. No combined audit or merge yet.
@@ -137,7 +137,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X271 has the unsplit sources at `1a2537a` and 124 matching
   modules from `X262impact` and `X262moved`. Both AlgStarField and
   AlgStarJet passed the Lake freshness check. Return AlgStarCompute
-  and AlgStarDirect on success. Preserve result_2.md and review the
+  and AlgStarDirect on success. Preserve result_3.md and review the
   method. Return X271’s completed signed tests
   to X272 after comparing all signed modules. Review any new admissions.
 - X272 at `c357c55` has the same 124 matching modules from X262,
@@ -175,7 +175,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   at `246fd2a`. Run the two final applications on the local warm cache.
   Review the new four-row elimination.
 - X273 proved Steps.advance symbolically at the default budget.
-  Await X273/symbolic 33403879 at `abcd6dc`. Preserve result_6.md.
+  Await X273/symbolic 33403879 at `abcd6dc`. Compare with X273/parameter
+  33424951 at `d94bb28` with X262. This stages `d513403` and its fourth
+  draft row from X273/REGISTER.md. Preserve result_7.md.
   The triangular recurrence uses the solved increments
   at `e9cbdc6` after two 768 GiB failures. Keep 33358756 and the 33358497
   archive. X273 has all ten X274 modules. X274’s
@@ -193,7 +195,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X270. X245 has X257’s earlier rows through `35d6fde` and its own matched
   Q5 check at `4035d0c`. Compare `06665a1` with X262. Keep 33343084 as fallback. X257/fiveKeys 33424527 and X245/pretrim
   33424579 test the new versions at `36d025c` with X262.
-  X245’s Taylor simplification requires specialized p and Y. Refer X245
+  Preserve result_4.md for X245. X245’s Taylor simplification requires specialized p and Y. Refer X245
   and X257 together after both applications pass.
 
 #### Integration of large calculations and witnesses
@@ -204,8 +206,10 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   Lake confirmed the signed check requires recompilation with X262.
   Include the regrouping when scheduling the costly calculations
   individually before the combined cluster audit. Keep 33300010 and
-  the new 33417896 cache. X292/grouped 33419056 at `0607579`
-  and X271/grouped use that cache. Reuse the successes on the
+  the new 33417896 cache. X292/grouped 33419056 was stopped to make
+  room for X309/reads 33424912 at `2a6e901`. The earlier 33402889
+  remains archived. X308/balanced 33424971 tests `3991304` on the same
+  X262 inputs at `4fccae1`. Reuse the successes on the
   combined revision. Apply the same dependency check to remaining jobs. Use the source and
   toolchain checks in [pressure_cache.py](cluster/pressure_cache.py).
   X262 at `3af5bb3` replaces 33 draft rows with 25. Include the
