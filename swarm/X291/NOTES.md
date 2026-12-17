@@ -1,4 +1,5 @@
-STATUS 06:55 | now: PAUSED awaiting ORCH job 33408938 at 1f4912d | since last: scoped the heartbeat budget to verified | next: cached application build and root axiom queries once the direct checks pass
+STATUS 09:23 | now: ORCH easy simplification, use balanced row sums and scalar coefficients before higher memory | since last: 33408938 paging at 256 GiB | next: test the row lemma and send new pin
+Preserve 1f4912d as fallback. The new implementation reuses Packed.collect and avoids the constant-series convolutions. No new certificates or changes to the mathematics. See memory.md.
 ORCH submitted X291/fourRows as 33408938 at 1f4912d3bbba0e0fe65259103fe21701583145fb. Commands from lean-pressure with cache 33403263
 
 ```sh
