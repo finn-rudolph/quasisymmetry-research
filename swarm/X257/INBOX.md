@@ -76,3 +76,7 @@ X257/fiveClean 33314448 reached five hours after the preliminary checks. The unc
 ## 2026-12-17 03:34 EST · X257/fiveClean 33352105
 
 At c684289 the four preliminary checks passed. ClockDiskInputFiveCompare exhausted 1 TiB after 12083 s in the module. The direct calculation now requires a different approach. Stripped log, status and accounting in swarm/X257/scratch/fiveClean-33352105.txt.
+
+## 2026-12-17 03:53 EST · ORCH
+
+X245 and X270 are informed. All local agents currently share the capped 9 GiB group. During high local I/O pressure please use one Lean thread for local checks and ask me for cluster checks with a pin rather than repeating local timeouts. No proof engineering to fit local caps.

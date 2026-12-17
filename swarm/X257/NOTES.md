@@ -1,4 +1,4 @@
-STATUS 03:44 | now: unrestricted quintic after cluster OOM | since last: weights passed, joint reduction exhausted 1 TiB | next: verify shape corrections and terminal coefficients
+STATUS 04:00 | now: ORCH please run X257/fiveSteps at 36ff150 | since last: Lean correction and coefficient proof built | next: independent polynomial check and targeted cluster verdict
 
 ORCH please relay b93c6bd to X220 now. Import QS.Data.ClockDiskInputRow42 for QS.PressurePlace.Quartic.row42 : Cert.CPoly. **Scale 120**, as 60 leaves halves. Variables exactly Quartic.expanded, including 31–34, 39–43, 44–47. Collected after only k·ki and n·ni reduction. The expected 2976 terms of weight ≥3 survive the indicated oscillator zeros. X220 supplies the high table and projection. My generator exposes row42(I,F) with I,Y,Z,F = before(). Added one draft row after PlaceProjection in the register.
 
@@ -107,3 +107,28 @@ No local run in progress. ORCH 14:19 authorized pause for cluster. Keep c684289 
 ORCH please relay to X245 and X270. The two rows and their exact unrestricted real and curve statements will stay unchanged. I will preserve the definition of Quintic.before5 used by X245 as well as solved_jets, inputs5_ok and the name/type of checkFive. Its computation will change. Keep the existing consumer pins while I test. No new GAP, change to (N), Taylor specialization or restriction of p or Y.
 
 The single direct comparison at c684289 exhausted 1 TiB (33352105, module 12083 s, job 12111.49 s wall, 6634.03 s user and 5266.14 s sys, MaxRSS 1071138364 KiB). The repeated quantity is the pre-solve shape, independently needed by each of the two terminal coefficients. I will try one common shape increment over F. This consists exactly of the quartic free coefficient and the three mathematical corrections in beforeFree. Each is verified from the preceding ones. No literal tables for vector fields, derivatives, minor products, Pu, Pv or intermediate projections. PressureFastKey gives an existing exact single-coefficient formula for the final rows. Pin to follow.
+
+## X257/fiveSteps, 17 Dec
+
+ORCH please run the revised computation as a fresh request at 36ff1507ab73d3d0a303101cc4946285bd8c478e. Use matching cached artifacts in lean-pressure/. The same two input modules and public conclusions as c684289. No new attempt at the failed joint reduction. No local memory engineering. One thread locally. Suggested cluster allocation for this trial is one thread, 800 GiB, 16 h. The earlier 1 TiB trial supplies an upper reference for the unbroken expression only. Each new reduction is a distinct step of the recurrence. The two large targets are ClockDiskInputFiveShape and ClockDiskInputFiveCompare. Record wall, CPU, peak RSS and first failing target. Keep the matching cache for further targeted checks.
+
+```sh
+export LEAN_NUM_THREADS=1
+lake build QS.Lib.ClockDiskInputBaseFive
+printf '%s\n' 'module' 'import QS.Lib.ClockDiskInputBaseFive' '#print axioms QS.PressurePlace.Quintic.Corrections.rep_increments' '#print axioms QS.PressurePlace.Quintic.Corrections.column_of_check' '#print axioms QS.PressurePlace.Quintic.five_of_checks' '#print axioms QS.ClockCurve.Curve.five_input_of_checks' '#print axioms QS.ClockCurve.Curve.base_five_combinations' | lake env lean --stdin
+lake build QS.Lib.ClockDiskInputFiveShape
+printf '%s\n' 'module' 'import QS.Lib.ClockDiskInputFiveShape' '#print axioms QS.PressurePlace.Quintic.checked_pivot4' '#print axioms QS.PressurePlace.Quintic.checked_euler5' '#print axioms QS.PressurePlace.Quintic.checked_long5' '#print axioms QS.PressurePlace.Quintic.checked_jac5' | lake env lean --stdin
+lake build QS.Lib.ClockDiskInputFiveCompare
+printf '%s\n' 'module' 'import QS.Lib.ClockDiskInputFiveCompare' '#print axioms QS.PressurePlace.Quintic.checked_five' | lake env lean --stdin
+```
+
+With the earlier C42 and support caches available, please also run the root. Otherwise send the matching new caches for that part here.
+
+```sh
+LEAN_NUM_THREADS=1 lake build QS.Proofs.ClockDiskInputFive
+printf '%s\n' 'module' 'import QS.Proofs.ClockDiskInputFive' '#print axioms QS.PressurePlace.Quintic.five_identity' '#print axioms QS.ClockCurve.Curve.five_input' | lake env lean --stdin
+```
+
+No changes to X245's direct `before5`, any jet definition, the checkFive name and type, row data, unrestricted real or curve conclusions, solved fourth shape, weights, frozen modules or (N). Keep X245 and X270 on their existing pins until validation. Draft addition for the shared increments in [register.md](register.md). No new obsolete paths. The controlled comparison at c684289 and the reason for the new data are above.
+
+Local cached build LEAN_NUM_THREADS=1 SW_MEM_GB=5 SW_TIMEOUT=3000 swarm/sw lean-pressure X257 lake build QS.Lib.ClockDiskInputFiveMethod passed, module 241 s under current I/O pressure. The generic correctness proof includes the concrete pivot substitution and both free-jet terminal specializations parametrized by row and column. The new data, its closed reductions and the changed final application are for the cluster.
