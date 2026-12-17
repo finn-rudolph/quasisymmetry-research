@@ -580,6 +580,16 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ClockZeroPlaceSteepChecks)
     roots=(QS.ClockCurve.Curve.ZeroPlace.Code.Fast.{checks,second}) ;;
+  X295:c17546c)
+    export LEAN_NUM_THREADS=1
+    build_targets QS.Proofs.TransverseSmallConic
+    lake lean ../swarm/X295/Axioms.lean | tee "$out/axioms.log"
+    if grep -q 'sorryAx' "$out/axioms.log"; then exit 1; fi
+    for root in QS.RankTransverse.V.{Fast.Projective.SmallConic.pressure_row,Fast.Projective.SmallConic.System.vanish,Correct.small_conic,Path.small_conic}; do
+      grep -Fq "'$root'" "$out/axioms.log"
+    done
+    echo "Target checks $lane $revision passed."
+    exit 0 ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
