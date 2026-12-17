@@ -4,6 +4,7 @@ public import QS.Lib.ClockUnitPlaceJets
 public import QS.Lib.ClockZeroPlaceCode
 public import QS.Lib.ClockPhaseLimits
 import QS.Lib.CertSum
+import QS.Lib.MomentFieldPowerCore
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 
