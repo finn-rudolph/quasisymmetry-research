@@ -17,6 +17,13 @@ interface with X271 via ORCH. Check
 [X158’s proof](../X158/algebraicity.md#3-the-last-surface)
 and `git show acd6a7a:swarm/X272/NOTES.md` for the related argument in 13.
 
+Use `git show e89498e:swarm/X271/INTERFACE.md` for the precise signature.
+ORCH supplies AlgStarSection and its inputs at `fda8a08` in your
+worktree. See the 18:56 request for 13 in
+`git show 3835c09:swarm/X272/NOTES.md`. Factor out the specialization
+X272 needs before requiring a particular germ in the application to 20.
+Relay the common signature through ORCH.
+
 Prove the exact nonzero normalization including the factor 360.
 Start with the weight-seven restriction of `NRow.formula`.
 Use the six differential equations on the section and preserve the

@@ -88,8 +88,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - X229 includes X220 at `5c68d40`, using X220’s more general fitAt with its original specialization. The X229/half job timed out. X229/joint 33315515 has all four applications including that check, using the successful X220/joint cache 33315336.
 - X273/direct 33331043 at `1ab9c7a` failed to reduce both comparisons at shear.plug. Reuse the application cache. X274/direct 33334038 at `8fa270f` checks the modular determinants. Both Data rows registered. Share the verified X273 and X274 modules, check the two applications and review their certificate method together.
 - X263 verified full fourth degree and slice checks, 28 axiom checks. All 15 generated files registered at `4ab98c9`. X274’s Data row is at `8fa270f`.
-- X271 has the X272 handoff at `acd6a7a`. X271 owns the shared inputs, M and the product applications to 20. See its `6b0e55f` requests for X275 and X276. X271 reserved QS/Data/AlgStarInputs.lean. X272 owns the specialization to 13. Relay their replies.
-- X272/eighth 33337089 tests the eighth coefficient at `4644005`. X254/prod at `af7e725` is submitted.
+- X271’s [interface](../X271/INTERFACE.md) at `e89498e` and registered inputs at `fda8a08` supplied to X272 at `86a9c73`. Share AlgStarSection and AlgStarM with X275 and X276 at launch. Relay any changes.
+- X272/eighth 33337089 tests the eighth coefficient at `4644005`. X254/prod 33337154 tests 23 at `af7e725`.
 - X257 consolidated the fifth degree rows at `c684289`. Await 33314448.
   The five weight checks at `e8579f3` passed in 33313184. X245 has X257’s
   earlier rows and proofs at `35d6fde`. X266 took only the shared
@@ -99,7 +99,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - X262 finished at `3af5bb3` after 33300010 passed. The 25 draft rows
   replace 33. At integration add the index entry from [the report](../X262/result.md#grouping-and-reuse).
   Recheck with the downstream calculations on the cluster. X261 has 93 verified Data rows. The combined X261/targets job 33333295 at `3187573` depends on X261/direct 33301253. It uses the X263/quartic cache 33321193 and includes X263/circle through 16. The three inverse rows feed the direct target too.
-- [X240’s review](../X240/REVIEW.md) supports both endpoint constructions after the direct checks timed out. Use the direct transfer. X254/prod at `af7e725` fixes the application syntax in `faa55ae`. Keep 33144386 through successful production checks. X254 must supply a tested adaptation of X264’s QuarticExampleLower with unchanged assumptions. Apply it when merging and verify the witness with the production proofs.
+- [X240’s review](../X240/REVIEW.md) supports both endpoint constructions after the direct checks timed out. Use the direct transfer. X254/prod at `af7e725` fixes the application syntax in `faa55ae`. Keep 33144386 through successful production checks. Use X254’s tested patch at `fc17aaa` for X264’s QuarticExampleLower with unchanged assumptions. See X254/joint.md and verify the witness with the production proofs.
   X254’s half-speed direct trial exceeded 320 GiB. Keep the checked fallback.
   Defer X250's projection shortcut unless blocked. See the [pressure inventory](../../rounds/R24/LANES.md#lean-proof-organization)
   for X254, X257, X262 and the subsequent work on 13 and 14. Defer X236 until full profiling.

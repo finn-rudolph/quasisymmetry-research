@@ -12,7 +12,7 @@ prove `half_four_raw`, `half_two_raw`, `three_quarters_raw` and
 [ClockEndBalanceBounded](../../lean-pressure/QS/Lib/ClockEndBalanceBounded.lean).
 Use [X241’s handoff](../X241/certificates.md), [the shorter shared calculation
 in the review](../X241/REVIEW_1.md), [X152](../X152/poles.md) and X266’s
-integer jet helpers at `3d433a6` or newer. Preserve the free amplitudes,
+[integer jet helpers and four bounded inputs](../X266/inputs.md). Preserve the free amplitudes,
 guard each pivot and check that all higher order terms are harmless
 in the genuine series. Reuse the checked input rows from X257.
 

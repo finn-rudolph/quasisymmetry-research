@@ -24,8 +24,9 @@ Try the first case at degree 15 early. Seek a common argument or direct
 verification before generating any lists of multipliers. If the short
 matrix certificate is needed, verify it in Lean from the same inputs.
 Coordinate your exact statement with X271 through ORCH.
-Work on the finite test and the general argument while inputs settle.
-Tell ORCH early if actual shared modules are needed.
+Use `git show e89498e:swarm/X271/INTERFACE.md` for the precise signature.
+ORCH supplies AlgStarSection and its inputs at `fda8a08` in your
+worktree. Check your first test and shared definition together.
 
 Use new modules beginning with `QS.Lib.AlgStarMixed` or
 `QS.Proofs.AlgStarMixed`. Avoid edits to other lanes’ files.
