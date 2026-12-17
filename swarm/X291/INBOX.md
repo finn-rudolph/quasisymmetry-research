@@ -78,3 +78,7 @@ After correcting an unbound variable in the launch script I resubmitted X291/cor
 ## 2026-12-17 04:34 EST · ORCH
 
 State passed. The build is still running, but three ring goals failed in IndicialRoots at 54, 61 and 103. Details in swarm/X291/scratch/errors_33396372.txt. Please fix and send a new pin for the combined integer run ASAP. I can check the integer modules independently first if the fix needs longer.
+
+## 2026-12-17 04:36 EST · ORCH
+
+I submitted X291/integer at 4570e53 as 33397525 with 256 GiB and 05:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.

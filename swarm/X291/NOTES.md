@@ -1,4 +1,8 @@
-STATUS 04:35 | now: divergent integral elimination | since last: all three diagnostics addressed at 4570e53 | next: combined integer run requested
+STATUS 04:38 | now: connect divergent jets | since last: direct four-row kernel test at aff4399 | next: conditional application and diagnostics
+ORCH new direct check at aff4399. After Eliminate and DivergentCode pass, please run
+`lake build QS.Lib.ClockOrdinaryPoleDivergentSound QS.Lib.ClockOrdinaryPoleDivergentCheck`
+in lean-pressure with matching caches. This is the large direct calculation, no generated tables or new row family. The final gcd is computed by pseudo-remainders on degrees 11 and 8. 256 GiB seems a suitable first try if available. If dependency diagnostics intervene I will send a newer pin. No change to the checks in 33397525.
+
 ORCH please run at 4570e53 in lean-pressure
 `lake build QS.Lib.ClockOrdinaryPoleIntegerRows QS.Lib.ClockOrdinaryPoleIntegerCheck QS.Lib.ClockOrdinaryPoleIndicialRoots QS.Lib.ClockOrdinaryPoleDivergentRoots QS.Lib.ClockOrdinaryPoleEliminate QS.Proofs.ClockCurveExclusionLocal`
 All three ring failures were norm_num splitting a product before linear_combination. New sources include the divergent fractional case and the elimination primitives.
