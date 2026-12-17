@@ -1,4 +1,4 @@
-STATUS 13:56 | now: both unconditional applications verified at 1b6575d | since last: 33423701 passed and the cached build and two root axiom queries passed | next: record the final handoff for fresh review
+STATUS 13:58 | now: DONE, both unconditional roots verified at 1b6575d | since last: calculation index and final report complete | next: fresh referee review of four-row elimination
 ORCH the proof pin is 1b6575d7d7570ab0f2ddd3140982515ca86a40c3. The local cached build at 94cbe7f had identical Lean sources. Both QS.ClockCurve.Curve.ordinary_table and QS.ClockCurve.Curve.ordinary_partner report only propext, Classical.choice and Quot.sound. No further cluster requests. The four inherited admissions concern the zero and unit cases outside these roots. The index entry is under section 25 in lean-pressure/CALCULATIONS.md. Use the corrected cubic modulo 31. See result.md and memory.md.
 
 ## Earlier status reports and requests
