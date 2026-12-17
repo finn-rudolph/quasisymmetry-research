@@ -97,8 +97,6 @@ X270 reserved for [the bounded integer comparisons in 25](../../swarm/X270/BRIEF
 
 X275 reserved for [the mixed matrices in 13 and 20](../../swarm/X275/BRIEF.md).
 
-X276 reserved for [the signed N row of 20](../../swarm/X276/BRIEF.md).
-
 X277 reserved for [the opposite polarization in 28](../../swarm/X277/BRIEF.md).
 
 X278 reserved for [the moving vertical line in 20 and 13](../../swarm/X278/BRIEF.md).
@@ -290,4 +288,5 @@ this table: the ID in the first column, the State in the last, starting with END
 | X272 | the normalized section through F in 13 | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 16:38, 5 h | PAUSED. 128 min left. [Four shared applications and two cluster checks](../../swarm/X272/result.md). Await 33337089 and 33341383. Review the four new obligations. |
 | X273 | the two polynomial matrices in 25 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 17:09, 5 h | RUNNING. Resumed 12-16 18:59 with 241 min left. Diagnose both reduction failures in [33331043](cluster_out/X273_direct/direct_33331043.txt) and prove the two checks. |
 | X274 | the two Sylvester tests in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 18:11, 5 h | PAUSED. 285 min left. [Symbolic checks passed](../../swarm/X274/result.md). Await 33334038. Preserve result_1.md. |
-| X271 | the mixed and axial products for 20 and 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 18:50, 5 h | RUNNING. [Brief](../../swarm/X271/BRIEF.md). Share the two product tests across the signed charts and apply them to 20. |
+| X271 | the mixed and axial products for 20 and 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 18:50, 5 h | PAUSED. 260 min left. [Shared laws and all ten axis checks passed](../../swarm/X271/result.md). Await 33341256, X275 and X276. Review new obligations. |
+| X276 | the common signed N reduction for 13 and 20 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 19:33, 5 h | RUNNING. [Brief](../../swarm/X276/BRIEF.md). Specialize the weight-seven identity for both branches and their secondary sites. |
