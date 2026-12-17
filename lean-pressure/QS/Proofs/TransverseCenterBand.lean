@@ -1,6 +1,7 @@
 module
 
 public import QS.Proofs.TransverseCenterBridge
+import QS.Proofs.TransverseSeventh
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
@@ -54,7 +55,13 @@ theorem seventh (hk : z.K*z.r = 1) (hn : z.N = 0)
       (1-u.t)*(T i).val) :
     u.chart.Boundary (NRow.formula 0 0 u.chart.y u.chart.x u.chart.t
       (algebraMap ℂ _ u.j) (algebraMap ℂ _ (2:ℂ)⁻¹)
-      (fun i => algebraMap ℂ _ (choices z i)) P T) := sorry
+      (fun i => algebraMap ℂ _ (choices z i)) P T) := by
+  refine Seventh.boundary u hk hn hc P T ⟨hp,ht⟩ (choices z) ?_
+  funext i
+  match i with
+  | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+    16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | _+30 =>
+    simp [choices,Seventh.restrict,Seventh.params,QS.PressurePlace.mapR,map_ofNat]
 
 end Signed
 end
