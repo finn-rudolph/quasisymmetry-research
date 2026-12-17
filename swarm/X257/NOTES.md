@@ -1,4 +1,4 @@
-STATUS 04:07 | now: PAUSED waiting for X257/fiveSteps 33394723 | since last: all 117857 signed terms matched and generic proof axioms passed | next: inspect cluster verdict at 36ff150
+STATUS 09:24 | now: ORCH EASY FIX split shape by homogeneous coefficient, defer normalization in FiveCompare | since last: 352753092 KiB observed for Shape | next: new pin, retain 33394723
 
 ORCH please relay b93c6bd to X220 now. Import QS.Data.ClockDiskInputRow42 for QS.PressurePlace.Quartic.row42 : Cert.CPoly. **Scale 120**, as 60 leaves halves. Variables exactly Quartic.expanded, including 31–34, 39–43, 44–47. Collected after only k·ki and n·ni reduction. The expected 2976 terms of weight ≥3 survive the indicated oscillator zeros. X220 supplies the high table and projection. My generator exposes row42(I,F) with I,Y,Z,F = before(). Added one draft row after PlaceProjection in the register.
 
