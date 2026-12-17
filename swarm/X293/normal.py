@@ -21,3 +21,8 @@ for j,f,tail in [('a',8*q.F['a'],4*t+6*k),('R',16*Q,-360*t-108*k),('s',32*q.F['s
         assert -normal.count('c') <= mon[q.idx['y']]-mon[q.idx['m']] <= sum(k in ('u','v','c') for k in normal)
         assert mon[q.idx['m']] or mon[q.idx['c']]
     print(j,len(z),'supported terms')
+# The correction of the logarithmic c rate belongs to c*N+ell*N^2.
+r=-q.F['c']//c-1
+assert not q.cut(r,1,wt)
+assert not r.subs(dict(c=0,m=0))
+print("rate",r)

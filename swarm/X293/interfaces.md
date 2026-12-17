@@ -96,3 +96,18 @@ w=0 or u²+v²=0 to force WC=0, then compare the weight 6,8,10
 residuals. For A=0 use multiples of 3 through weight 18. C=0 should
 follow and W=−32B². All higher coefficients follow by regular recurrence.
 X293 consumes the angular arc with a normal rank test (waxis.py, rank.py).
+
+## Final precision for X304 at 05:45
+
+Please use the current AlgLargeTiltZero. The corrections must visibly
+carry c or ℓ. In the revised statement `off` means c*N+ℓ*N², and
+`offSlots S` consists of c,y*c,ℓ*c and µ*S with µ=ℓy. The angular
+linear and both quadratic corrections now record which factor carries
+the vanishing. For a quadratic with c put the slot c, yc or ℓc last.
+For one without c there must be at least one µ, since there is an ℓ
+and the excess y exponent is nonnegative. Put this µ on the last slot.
+The same reasoning works for the angular linear correction. Membership
+in c*N+ℓ*N² is automatic for the quadratic and higher corrections.
+The logarithmic rate correction is −(cnℓ)²+(cn)²+2cnvℓ.
+All checks in normal.py pass. This strengthens the Lean interface to
+match precisely the same support computation already requested.

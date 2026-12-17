@@ -47,7 +47,8 @@ theorem trans (h : Path z) : Transcendental ℂ z.K := by
   apply h.changeK
   rw [← hc]
   obtain ⟨w,_,rfl⟩ := h.origin
-  exact (LaurentSeries.derivative ℂ).map_algebraMap c
+  change LaurentSeries.derivative ℂ (algebraMap ℂ LField c) = 0
+  rw [LaurentSeries.algebraMap_apply,TaylorField.derivative_C]
 
 open QS.ParticularAlg
 
