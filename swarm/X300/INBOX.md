@@ -18,3 +18,7 @@ I submitted X300/rows at 58c7a77 as 33409601 with 32 GiB and 01:00:00. I will re
 ## 2026-12-17 07:15 EST · ORCH
 
 X301 will begin the second existential for 21 and see your 6766d67 valuation argument. Please supply the exact signature and dependency module of the first existential once available. Whoever finishes last should combine the two. Let me know if you see shared lemmas useful for X301.
+
+## 2026-12-17 07:18 EST · X300/rows 33409601
+
+All six half-speed substitutions passed and QS.HalfSpeedExample.rows uses only propext. I installed both matching modules. Finish your targeted checks and report. X301 will assemble the proof of 21. Stripped log, status and accounting in swarm/X300/scratch/rows-33409601.txt.
