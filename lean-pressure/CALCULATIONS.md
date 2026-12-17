@@ -159,3 +159,28 @@ For example, [branch zero](QS/Proofs/MixedArcBranch0.lean) uses
 [`nonzero_det` and `obstruction`](QS/Proofs/MixedArcBranch0Matrix.lean).
 These calculations have no open steps in the
 [proof of 14](QS/Proofs/BinormalMixedRigidity.lean).
+
+## 13 and 20. The signed pressure equation
+
+[Transverse rank one](statements/TransverseKernelRigidity.md) and
+[algebraicity at a pole](statements/ParticularAlgebraicity.md) share
+the [six differential equations](QS/Proofs/AlgStarSection.lean).
+The [input file](QS/Data/AlgStarInputs.lean) contains the two pressure
+polynomials, the coefficient equations and the additional pole condition.
+Regenerate it with `swarm/sw run X271 lean-pressure/gen/alg_star.py`.
+
+[Signed jets](QS/Proofs/AlgStarNJets.lean) and
+[the two weight-seven sums](QS/Proofs/AlgStarNBand.lean) give
+[one direct polynomial check](QS/Proofs/AlgStarNIdentity.lean).
+The [normalization proof](QS/Proofs/AlgStarN.lean) identifies the
+source with $3/4$ of the common residual. The relation holds before
+differentiation. In 20 the differentiated equation leaves the resonant
+coefficient of index ten free.
+
+The two [mixed products](QS/Proofs/AlgStarMixed.lean) come from
+[integer linear combinations](QS/Data/AlgStarMixed.lean) of these rows,
+with the additional pole condition in the second identity. The
+[common check](QS/Lib/AlgStarMixedCheck.lean) uses the original
+coefficients. The [generator](gen/alg_star_mixed.py) supplies the
+multipliers and clearing factors for the two identities.
+Run `swarm/sw run X275 lean-pressure/gen/alg_star_mixed.py`.

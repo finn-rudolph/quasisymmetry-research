@@ -382,6 +382,34 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ClockLeadingMatchCheck)
     roots=(QS.ClockCurve.Curve.LeadingMatch.verified) ;;
+  X254:6a1dd4d)
+    export LEAN_NUM_THREADS=2
+    mkdir -p scratch
+    cp ../swarm/X264/audit.lean scratch/X264.lean
+    build_targets QS.Proofs.QuarticExampleLower
+    build_targets QS.Proofs.QuarticRigidity_witness QS.Proofs.QuarticRigidity \
+      QS.Tests.ParticularInterfaces QS.Tests.ClockInterfaces QS.Tests.IndependentClockInterfaces \
+      QS.Tests.PressureP6Interfaces QS.Tests.PressureInterfaces QS.Tests.PressureInputControls \
+      QS.Tests.PressureQuarticControls QS.Tests.PressureQuarticKeyControls QS.Tests.PressureRowModelControls
+    lake lean scratch/X264.lean | tee "$out/axioms.log"
+    if grep -Fq sorryAx "$out/axioms.log"; then exit 1; fi
+    for root in QS.QuarticExample.{helical,rows,inverse,Scaled.check_ok,root,conic_Gc,activate_P5,Lower.lower,fullSpeed} QS.QuarticRigidity_witness.proof; do
+      grep -Fq "'$root' depends on axioms:" "$out/axioms.log" || exit 1
+    done
+    echo "Target checks $lane $revision passed."
+    exit 0 ;;
+  X272:9f19ad1)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.TransverseCenterRightDirect)
+    roots=(QS.RankTransverse.V.Fast.Angle.Right.Compute.direct) ;;
+  X271:1db30a1)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.AlgStarDirect)
+    roots=(QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Compute.direct) ;;
+  X282:d894257)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.ClockLeadingMatchCheck)
+    roots=(QS.ClockCurve.Curve.LeadingMatch.verified) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
