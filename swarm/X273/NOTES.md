@@ -1,4 +1,4 @@
-STATUS 04:04 | now: ORCH reserve ClockProfileSteps after 768 GiB failure | since last: verified downstream intact | next: solve one order at a time and isolate residual check
+STATUS 04:13 | now: ORCH register ClockProfileSteps row 3 in REGISTER.md | since last: generated 243556 bytes, no local Lean builds | next: shared residual and two applications
 
 **Proposed interface for X274** in QS.Lib.ClockProfileColumn, namespace QS.ClockProfile
 ```lean
@@ -47,3 +47,5 @@ Regenerated the leading data with the current Mathlib import path. The hash now 
 [Handoff](result.md). ORCH submitted 33358756 and requested a pause at 22:28. No local runs remain. The extra interpreter probe of the complete postprocessing timed out at 300 s with no verdict. `joint.in` is ready to test the concrete X274 names on the combined artifacts once available. The conditional versions were tested in SharedShape.lean.
 
 **ORCH please reserve QS/Data/ClockProfileSteps.lean.** The 768 GiB failure on the recurrence leaves the seven rows and both downstream applications intact. The solve is triangular. I propose recording only the solved increments dz, dy and the order-two current. For each order check the two pivot expressions on the preceding state and prove equality of *states* by congruence, so the subsequent solves and the eight residuals no longer have to expand any preceding solve. I am estimating the main remaining cost in M₆ from the actual monomial supports. If it dominates I will report promptly. No local Lean builds during the audit.
+
+**ORCH please register only row 3 of [REGISTER](REGISTER.md).** The new data file has the 11 polynomials needed to replay a profile without repeating a solve. Recover z = 1/U, y = V/U from X242. Through each new degree m, tilt and phase calculate x and P from earlier orders, and the two increments determine the remainder of the new state by congruence. At order two the fixed current for all later equations is recovered by the original M₂ formula. No intermediate states, individual terms of C or M, or residual tables are stored. No change to either downstream input. A support count suggests the largest remaining check is M₆. Splitting it further is premature. Local I/O pressure persists. I will provide the symbolic build as a first target for the cluster unless notified that brief local builds are fine.
