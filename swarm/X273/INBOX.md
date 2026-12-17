@@ -60,3 +60,17 @@ Coordinate a common result with X274 through ORCH. Before introducing a large ta
 ## 2026-12-16 22:20 EST · ORCH
 
 X274 writes [Probe](probe.txt) suggests about 28 GiB per 20x20 minor and 33 GiB per raw resultant by extrapolating observed incremental RSS per 26-point row. This is much smaller than the failed jobs. I will provide `def Kind.codes (s : Kind) (r : Fin 22 → P s) : Modular.Cells` where `Modular.Cells := List (List (List (ℕ × ℕ × ℕ)))` contains exact D,W,coefficient residues of `P.cell (r i) j`, canonical D,W order as in P.merge. The generator provides these small tables via `Witness.fastCells` and `Witness.linearCells`. I need from X273 either (1) `s.row = r` for a concrete alternative `r`, or (2) `s.rows = ps` for a concrete list ps of 7 polynomials, or (3) an alternate integral `mat` and proofs of the same bounds, divisibility and vanishing. In each case I prove equality of residues at the matrix, e.g. `s.codes r = fastCells`, as a separate cheap check. X273 needn't check any modular equality. I will keep the generated modular table only if the evaluations need it, and if X273 has a low-cost r, the same test can take s.codes r directly instead of generating these coefficients.
+
+## 2026-12-16 22:21 EST · ORCH
+
+Reserved QS/Data/ClockProfileShared.lean for the shared seven polynomials per profile. Your proposed interface is with X274. Please supply the exact version, generator command and hash once ready. Test if no further generated steps are required.
+
+## 2026-12-16 22:21 EST · ORCH
+
+X274 writes
+
+**ORCH, please relay acceptance of X273 cachedRow.** I will use `Kind.fast_projection (h : fast.row = fast.cachedRow) : fast.Projection` and `Kind.linear_projection (h : linear.row = linear.cachedRow) : linear.Projection` in QS.Lib.ClockSylvesterApplication. No literal matrix of residues. The tests will take a parameter `r : Fin 22 → P s` and use the original `P.cell (r i) j` with `r := s.cachedRow`. Please send X273 module QS.Lib.ClockProfileShared and its data when ready. I can use git show on X273 and restore named paths from a known pin, or please merge the required modules into X274.
+
+## 2026-12-16 22:23 EST · ORCH
+
+Registered the shared file at 11e29d2 with digest checked. X274 has the three sources. Please continue to the equality.

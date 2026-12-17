@@ -49,3 +49,34 @@ Please preserve the log with timing and peak memory even on failure.
 If both proofs pass, the four reported roots should have only the
 standard axioms. Keep the application and proof artifacts for the
 joint build with X274.
+
+## shared
+
+Pin X273 at `47f5d04f00c82e63f7d9a5b77f70fcc666364c36`. Use the
+application cache from 33331043 or its descendants and let Lake
+check freshness. X274's modular checks may proceed independently
+with the same seven polynomials from 884026f. Within lean-pressure/
+
+```sh
+export LEAN_NUM_THREADS=1
+lake build QS.Lib.ClockProfileReuse &&
+lake build QS.Proofs.ClockProfileCached &&
+lake build QS.Proofs.ClockProfileIdentity &&
+lake env lean --stdin < ../swarm/X273/shared.in
+```
+
+Request two cores, 768 GiB and six hours preemptible, same as the
+second direct test. Record wall time, CPU time, peak RSS, exit status
+and diagnostics per target, even on failure. Preserve the artifacts
+of all passing targets for the joint build. The first target has
+already passed locally. The second runs the existing 22 recombinations
+and 12 degree plans on the cached inputs per profile. The third is
+the shared identity and pivots, one kernel check per profile. Only
+this third target evaluates the eight residuals. The final queries
+verify both applications conditional on X274's modular theorems.
+
+This fresh run is necessary even if 33346602 passes. Its target
+ClockProfileDirect has no equality to the common rows. If running
+two high-memory jobs is a concern, the first two targets can run
+on their own pending a decision on the third. The old direct test
+remains in place while verification is pending.
