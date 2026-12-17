@@ -1039,3 +1039,4 @@ report).
 | 12-17 07:02 | X289/allRows | NOTE | 33399723 | Removed the redundant .lake/build of run-33399723-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
 | 12-17 07:02 | X304/section | NOTE | 33405668 | Removed the redundant .lake/build of run-33405668-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
 | 12-17 07:04 | X300/rows | REQ | - | 58c7a77. Verify all six half-speed substitutions using the P5 pivot rows and check the resulting theorem. Requested 1 cores, 32 GiB, 01:00:00. |
+| 12-17 07:05 | X300/rows | SUB | 33409601 | 58c7a77, targeted cached pressure build, 1 cores and 32 GiB, 01:00:00 on mit_preemptable. |
