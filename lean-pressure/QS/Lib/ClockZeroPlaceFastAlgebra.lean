@@ -95,4 +95,27 @@ theorem quadratic (hm : 0 < m) (hh : m < 1/2) : 8*m^2-28*m+11 ≠ 0 := by
   have he : (k:ℚ)^2 - 28*k + 88 = 0 := by rw [← hk]; linear_combination 8*h
   interval_cases k <;> norm_num at he
 
+
+-- The four normalized equations have three unknowns, with coefficients
+-- of degree at most six. Verify the determinant identity after expansion.
+set_option maxHeartbeats 1600000 in
+theorem no_high_end (hj : j^2 = -1) (hm : 0 < m) (hh : m < 1/2)
+    (eq : q4.val (params y j 0 m q 0 0 0) = 0)
+    (ec : c4.val (params y j 0 m q 0 0 0) = 0)
+    (em : m4.val (params y j 0 m q 0 0 0) = 0)
+    (en : n4.val (params y j 0 m q 0 0 0) = 0) : False := by
+  have hn : (m:ℂ) + -1 ≠ 0 := by exact_mod_cast (show m + -1 ≠ 0 by linarith)
+  have hn' := sign_ne hj
+  norm_num [q4,c4,m4,n4,Code.prod,Code.sum,List.foldr,num,P,Q,B,J,Code.poly,
+    zeroF,Formula.val,params,hn,hn'] at eq ec em en
+  have he : -27*(2*(m:ℂ)-5)*(2*m-3)*(4*m-7)*(8*m^2-28*m+11) = 0 := by
+    linear_combination
+      (32*m^5+2832*m^4-8532*m^3-6770*m^2+36960*m-25719)*eq +
+      (-384*m^5+192*m^4+1344*m^3-3180*m^2+7152*m-5853)*ec +
+      (-32*m^4+32*m^3+72*m^2-40*m-32)*em + (4*m^2-2*m-8)*en
+  have he' : -27*(2*m-5)*(2*m-3)*(4*m-7)*(8*m^2-28*m+11) = 0 := by exact_mod_cast he
+  simp only [mul_eq_zero] at he'
+  rcases he' with (((h|h)|h)|h)|h
+  all_goals first | exact quadratic hm hh h | linarith
+
 end QS.ClockCurve.Curve.ZeroPlace.Code.Fast
