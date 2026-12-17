@@ -1,0 +1,77 @@
+cluster_out.py copy of job 33424579 (request X245/pretrim), 12-17 11:56 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33424579|X245-pretrim|mit_preemptable|OUT_OF_MEMORY|0:125|01:05:49|05:00:00|2026-12-17T10:48:55|2026-12-17T11:54:44|1|node2514|2|240G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X245/pretrim/slurm-%j.out
+33424579.batch|batch||OUT_OF_MEMORY|0:125|01:05:49||2026-12-17T10:48:55|2026-12-17T11:54:44||node2514|2||251658740K||
+33424579.extern|extern||COMPLETED|0:0|01:05:49||2026-12-17T10:48:55|2026-12-17T11:54:44||node2514|2||||
+
+== Slurm log slurm-33424579.out (5498 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X245/pretrim/slurm-33424579.out
+host node2514 job 33424579 restart 1 start 2026-12-17T10:48:58-05:00 checkout 978884145: swarm/ORCH/cluster/pressure_merged.sh X245 36d025cab48a400ece669d8791fa2e5874d62fb0 targets pretrim
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X245/pretrim 36d025cab48a400ece669d8791fa2e5874d62fb0, attempt run-33424579-1
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33417896, 2 threads, address limit (KiB) unlimited
+Building QS.Data.ClockHarmonicMatchedLast
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:103:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:115:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:126:86: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:227:42: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:296:46: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [7578/7609] Built QS.Data.ClockDiskInputRow42 (8.3s)
+✔ [7601/7627] Built QS.Data.ClockDiskInputRowQ4 (15s)
+✔ [7603/7627] Built QS.Lib.ClockDiskInput (6.5s)
+✔ [7609/7627] Built QS.Lib.ClockDiskInputWide (10s)
+✔ [7611/7641] Built QS.Lib.ClockDiskInputCurve (7.5s)
+✔ [7615/7641] Built QS.Lib.ClockDiskInputQ4 (6.1s)
+✔ [7619/7647] Built QS.Lib.ClockDiskInputQ4Curve (7.1s)
+✔ [7627/7651] Built QS.Lib.ClockDiskInputJets (7.0s)
+✔ [7631/7661] Built QS.Data.ClockDiskInputShape (339s)
+✔ [7633/7661] Built QS.Lib.ClockDiskInputSources (16s)
+✔ [7636/7661] Built QS.Data.ClockDiskInputRow52 (69s)
+✔ [7639/7663] Built QS.Data.ClockDiskInputRow54 (28s)
+✔ [7641/7665] Built QS.Lib.ClockDiskInputFiveMethod (7.8s)
+✔ [7646/7681] Built QS.Lib.ClockDiskInputLong (112s)
+✔ [7648/7681] Built QS.Lib.ClockDiskInputFive (7.5s)
+✔ [7651/7681] Built QS.Lib.ClockDiskInputJac (167s)
+✔ [7654/7681] Built QS.Lib.ClockDiskInputCompare (222s)
+✔ [7657/7681] Built QS.Lib.ClockDiskInputFiveCurve (8.2s)
+✔ [7662/7681] Built QS.Proofs.ClockDiskInput (6.4s)
+✔ [7664/7681] Built QS.Lib.ClockDiskInputBase (7.5s)
+✔ [7666/7681] Built QS.Lib.ClockDiskInputBaseFive (7.2s)
+✔ [7668/7681] Built QS.Lib.ClockHarmonicInput (16s)
+✔ [7670/7681] Built QS.Lib.ClockHarmonicRows (7.0s)
+✔ [7672/7681] Built QS.Lib.ClockHarmonicEleven (16s)
+✔ [7674/7681] Built QS.Lib.ClockHarmonicFifth (6.5s)
+✔ [7676/7681] Built QS.Lib.ClockHarmonicTrim (7.3s)
+✔ [7678/7681] Built QS.Lib.ClockHarmonicReduced (7.5s)
+✖ [7680/7681] Building QS.Data.ClockHarmonicMatchedLast (2096s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X245/pretrim/run-33424579-1/project/lean-pressure/QS/Data/ClockHarmonicMatchedLast.lean -o ~/orcd/scratch/orch/out/X245/pretrim/run-33424579-1/project/lean-pressure/.lake/build/lib/lean/QS/Data/ClockHarmonicMatchedLast.olean -i ~/orcd/scratch/orch/out/X245/pretrim/run-33424579-1/project/lean-pressure/.lake/build/lib/lean/QS/Data/ClockHarmonicMatchedLast.ilean -c ~/orcd/scratch/orch/out/X245/pretrim/run-33424579-1/project/lean-pressure/.lake/build/ir/QS/Data/ClockHarmonicMatchedLast.c --setup ~/orcd/scratch/orch/out/X245/pretrim/run-33424579-1/project/lean-pressure/.lake/build/ir/QS/Data/ClockHarmonicMatchedLast.setup.json --json
+error: Lean exited with code 137
+Some required targets logged failures:
+- QS.Data.ClockHarmonicMatchedLast
+error: build failed
+Command exited with non-zero status 1
+wall 3890.33 s, user 2625.48 s, system 552.99 s, largest process RSS 250881948 KiB
+rc=1 end 2026-12-17T11:54:44-05:00
+[2026-12-17T11:54:44.734] error: Detected 1 oom_kill event in StepId=33424579.batch. Some of the step tasks have been OOM Killed.

@@ -1,4 +1,4 @@
-Last updated 2026-12-17 11:40 by the orchestrator
+Last updated 2026-12-17 11:57 by the orchestrator
 
 # Round 24: lanes
 
@@ -256,7 +256,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X257 | the shared unrestricted C42 row for 21 and 25 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 12:09, 5 h | PAUSED. 180 min left. [Check the six coefficients separately](../../swarm/X257/memory.md) in 33424527. Await the shared rows. |
 | X255 | expansions at the two prescribed places in 28 | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 12:37, 5 h | ENDED. [Joint import and expansion checked](../../swarm/X255/result.md). Five comparisons open. Astra 38,321,928 tokens. |
 | X246 | the rational function obstructions in 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 13:04, 5 h | ENDED. [Both rational exclusions proved and all six outputs reproduced](../../swarm/X246/result.md). Astra 43,520,035 tokens. |
-| X245 | the two harmonic filters in 25 | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 13:17, 5 h | PAUSED. 222 min left. [Specialize before the free solve](../../swarm/X245/memory.md) in 33424579. Await X257. Preserve result_4.md. |
+| X245 | the two harmonic filters in 25 | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 13:17, 5 h | PAUSED. 222 min left. [Specialize before the free solve](../../swarm/X245/memory.md) in 33441961. Await X257. Preserve result_4.md. |
 | X258 | the shared equations for four mixed pole tests in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 13:29, 5 h | ENDED. [Projection accepted with two exclusions open](../../swarm/X258/REVIEW.md). Astra 22,008,728 tokens. Referee 4,372,894 tokens. |
 | X259 | projective directions and the moving conic in 20 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 13:32, 5 h | ENDED. [Principal faces and the moving conic proved](../../swarm/X259/result.md). Astra 31,898,338 tokens. |
 | X254 | moving the large checks for 23 to Data | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 13:41, 5 h | ENDED. Integration pending. [Production and adapted witness verified for 23. Use X254pair at 6a1dd4d](../../swarm/X254/result.md). Astra 63,932,617 tokens. |

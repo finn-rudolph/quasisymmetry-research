@@ -189,7 +189,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   has both, plus the 33346558 comparisons. X266’s `inputs.md` supplies
   X270. X245 has X257’s earlier rows through `35d6fde` and its own matched
   Q5 check at `4035d0c`. Compare `06665a1` with X262. Keep 33343084 as fallback. X257/fiveKeys 33424527 and X245/pretrim
-  33424579 test the new versions at `36d025c` with X262.
+  33441961 test the new versions at `36d025c` with X262. X245 reached
+  its initial 240 GiB reservation. The retry changes resources only.
   Preserve result_4.md for X245. X245’s Taylor simplification requires specialized p and Y. Refer X245
   and X257 together after both applications pass.
 
