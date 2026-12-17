@@ -75,8 +75,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 ### Integration and handoffs
 
-- Last merged audit at `c4bd9be` closed 30 proofs and 34 witnesses.
-  The public proof has 44 named open dependencies. Witnesses 20–22 and 24–30 remain. For controls see X178–X181 reviews.
+- Last merged audit at `64f6974` closed 30 proofs and 34 witnesses.
+  The public proof has 41 named open dependencies. Witnesses 20–22 and 24–30 remain. For controls see X178–X181 reviews.
 - 21 shares C42 with X257. Keep the X257 data and proof through
   `045294c` once. The combined X229 tree already resolves the X220/X221 overlaps.
 - See [X224’s handoff](../X224/result.md#what-remains-on-20) for X223’s remaining steps.
@@ -86,7 +86,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   For 28 use X214’s `slow.md` and first review.
 - [X269](../X269/result.md#for-the-three-window-proofs) covers the common input for the three remaining windows of 28. X264 proves witness 23 with projections to 22, 26 and 29. X267’s report gives additional suggestions for the moving conic in 13.
 - X229 includes X220 at `5c68d40`, using X220’s more general fitAt with its original specialization. The X229/half job timed out. X229/joint 33315515 has all four applications including that check, using the successful X220/joint cache 33315336.
-- X273/direct 33331043 at `1ab9c7a` failed to reduce both comparisons at shear.plug. Reuse the application cache. X274/direct 33334038 at `8fa270f` checks the modular determinants. Both Data rows registered. Share the verified X273 and X274 modules, check the two applications and review their certificate method together.
+- X273/direct 33331043 at `1ab9c7a` failed to reduce both comparisons at shear.plug. Reuse its application cache with the higher recursion limit at `ab47aa8`. X274/direct 33334038 at `8fa270f` checks the modular determinants. Both Data rows registered. Share the verified X273 and X274 modules, check the two applications and review their certificate method together.
 - X263 verified full fourth degree and slice checks, 28 axiom checks. All 15 generated files registered at `4ab98c9`. X274’s Data row is at `8fa270f`.
 - X271’s [interface](../X271/INTERFACE.md) at `e89498e` and registered inputs at `fda8a08` supplied to X272 at `86a9c73`. Share AlgStarSection and AlgStarM with X275 and X276 at launch. Relay any changes.
 - X272/eighth 33337089 tests the eighth coefficient at `4644005`. X254/prod 33337154 tests 23 at `af7e725`.
@@ -94,7 +94,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   The five weight checks at `e8579f3` passed in 33313184. X245 has X257’s
   earlier rows and proofs at `35d6fde`. X266 took only the shared
   quartic portion at `c7ff9ab`. Use the later documented X257 version
-  for WeightFour and Five. X266/jets 33313899 passed. Audit at `64f6974` uses X257’s current generator and its documented WeightFour. X266’s inputs.md supplies X270. Keep X257/c42 through the X245 and X257 calculations.
+  for WeightFour and Five. X266/jets 33313899 passed. Merged the three divergent integer tests with X257’s current generator and its documented WeightFour. X266’s inputs.md supplies X270. Keep X257/c42 through the X245 and X257 calculations.
   X245/Q5 at `94d8a1a` awaits 33313838. For bounded integer tests see X266’s `inputs.md` at `5833061`.
 - X262 finished at `3af5bb3` after 33300010 passed. The 25 draft rows
   replace 33. At integration add the index entry from [the report](../X262/result.md#grouping-and-reuse).
