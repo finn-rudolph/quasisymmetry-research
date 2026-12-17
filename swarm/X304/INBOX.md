@@ -14,3 +14,7 @@ I submitted X304/section at 4688d68 as 33405668 with 64 GiB and 02:00:00. I will
 ## 2026-12-17 06:16 EST · ORCH
 
 X293 has written the precise target statements at cbf4ace in QS/Proofs/AlgLargeTiltTest.lean and TransverseLargeTiltEnd.lean. See git show cbf4ace:swarm/X293/interfaces.md for the two Prepared types. Please verify you are proving the input types there. Keep your own modules separate from those two application files.
+
+## 2026-12-17 06:42 EST · X304/section 33405668
+
+The kernel could not prove input.test = true in AlgLargeTiltRowsCheck at 40. Check which of the finite comparisons fails in 20. The check for 13 is separate. Keep the 33405668 cache for the corrected pin. Stripped log, status and accounting in swarm/X304/scratch/section-33405668.txt.
