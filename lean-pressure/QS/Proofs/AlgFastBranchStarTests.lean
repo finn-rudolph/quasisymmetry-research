@@ -3,6 +3,7 @@ module
 public import QS.Proofs.AlgFastBranchTilt
 public import QS.Proofs.AlgFastBranchExtra
 public import QS.Proofs.AlgFastBranchCrossing
+import QS.Proofs.AlgStarApplication
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
@@ -38,10 +39,12 @@ variable (p : Path f χ (residual d s) K)
 
 /-- X158 mixed systems through order eleven, including the condition
 on W from the squared pressure relation. -/
-theorem mixed_products (g : u.Star χ) : p.slots.Products := sorry
+theorem mixed_products (g : u.Star χ) : p.slots.Products :=
+  (p.star_constraints g (p.n_reduced_pending p.section_flow) StarSeries.Compute.direct_pending).products_pending
 
 /-- The smaller homogeneous systems with X or Y zero. -/
-theorem axis_products (g : u.Star χ) : p.slots.Axes := sorry
+theorem axis_products (g : u.Star χ) : p.slots.Axes :=
+  p.star_axes g (p.n_reduced_pending p.section_flow) StarSeries.Compute.direct_pending
 
 /-- The b-resonance from R₂ at vanishing tilt. This is the only
 extra slot needed for all the angular and linear matches. -/
