@@ -1,4 +1,4 @@
-STATUS 03:25 | now: REQUEST ORCH update on 33367166 | since last: both closure arguments and both place limits built at fab002e, second clock jump 01:44–03:24 | next: conditional axiom audit and PAUSED for cache
+STATUS 03:32 | now: PAUSED for ORCH 33367166 | since last: both conditional proofs and all eleven axiom checks pass, sources fab002e | next: cache AlgIsotropicCheck, build two roots, audit
 
 Please run cached lean-pressure at a05f818, LEAN_NUM_THREADS=1 lake build QS.Proofs.AlgIsotropicCheck. Expected build succeeds, #print axioms QS.Isotropic.Check.direct gives standard axioms only. Need compiled artifacts. Workstation exit 137 after 77s for this module. The only post-attempt edit was removing potential zero coefficients in times. The declarations up to the kernel test pass syntax check. No large generated files or new dependencies. All requested X271/X281 sources received, all cached build targets passed.
 
@@ -13,3 +13,5 @@ At each positive integer n the x,a,b,s block has determinant (n+2)(n³−6n²−
 Tool reset during the local build of TransverseIsotropicLimit, which is still running after recovery. No updates in INBOX since 23:45. Please check 33367166 and send the outcome/cache when available. Cluster-dependent imports are in both consumers, so build the independent targets AlgIsotropicLimit and TransverseIsotropicLimit first while waiting. The scratch check for their conditional combination is lake lean scratch/X292conditional.lean. Run lake build QS.Proofs.AlgFastBranchPoleTests QS.Proofs.TransverseInvPath and lake lean scratch/X292axioms.lean after receiving cached AlgIsotropicCheck. All through the pressure wrapper.
 
 Both finite place interpretations now pass at fab002e, including the signed argument using TransverseIsotropicLimit.chart_limit. Job 33367166 still unreported after the workstation time jumped again. The only modified file left by ORCH is INBOX.md. The cluster source at a05f818 has not changed.
+
+03:32. The 03:27 ORCH note confirms a cluster login interruption and requests PAUSED. No local runs remain. All eleven conditional checks have only standard axioms. See result.md, audit-inputs.sh and axioms.txt. No changes to the Lean sources since fab002e.
