@@ -123,9 +123,12 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   at `8b4437e` and X289/steep 33397868 at `c87260f`. Keep 33392957.
 - X291’s linear and steep checks passed and are installed. X291/corrections
   33396372 at `e9f2289` built State and reported three errors in IndicialRoots.
-  X291/integer 33397525 at `4570e53` uses that preempted cache. When
-  Eliminate and DivergentCode pass, check X291’s four-row elimination and
-  both unconditional applications at `775864c`. Review the shortcut.
+  X291/integer 33397525 at `4570e53` fixed IndicialRoots but Lean refuted
+  the draft residue test modulo 29. Every (a,0) vanishes there. ORCH
+  enumeration modulo 31 had only (0,0). Resume X291 after the complete
+  log. Fix Eliminate and the false claim in both source and report.
+  Supersede `775864c` before running the final four-row elimination
+  and both applications. Review the shortcut.
 - Await X273/stages2 33398609 at `8aa214f`. This raises only the budget
   of Steps.advance. The triangular recurrence uses the solved increments
   at `e9cbdc6` after two 768 GiB failures. Keep 33358756 and the 33358497

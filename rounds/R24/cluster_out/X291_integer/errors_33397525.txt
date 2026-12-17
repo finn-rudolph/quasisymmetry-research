@@ -1,0 +1,19 @@
+error: QS/Lib/ClockOrdinaryPoleEliminate.lean:55:40: Application type mismatch: The argument
+  g
+has type
+  ℤ
+but is expected to have type
+  ℕ
+in the application
+  Nat.gcd g
+error: QS/Lib/ClockOrdinaryPoleEliminate.lean:87:4: Type mismatch
+  Bool.false_ne_true ho
+has type
+  False
+but is expected to have type
+  val z { c := 1, ids := ids, rhs := { terms := [], ok := false } }.rhs =
+    ↑{ c := 1, ids := ids, rhs := { terms := [], ok := false } }.c *
+      (List.map z { c := 1, ids := ids, rhs := { terms := [], ok := false } }.ids).prod
+error: QS/Lib/ClockOrdinaryPoleCubic.lean:17:27: Tactic `decide` proved that the proposition
+  ∀ (a b : Fin 29), 143492 * a ^ 3 - 2805516 * a ^ 2 * b + 16999595 * a * b ^ 2 - 32205205 * b ^ 3 = 0 → a = 0 ∧ b = 0
+is false
