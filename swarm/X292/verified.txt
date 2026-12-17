@@ -1,0 +1,30 @@
+X292 targeted verification at 27345515cbe372de6c13b610ca8c04a5aaeb2afb
+
+Cluster job 33402889
+X292/tilt a05f818dcd56c17e7b82e2fad270e07cafecadff, attempt run-33402889-0
+Building QS.Proofs.AlgIsotropicCheck
+Build completed successfully (7867 jobs).
+wall 8014.54 s, user 5710.98 s, system 2185.50 s, largest process RSS 726188160 KiB
+'QS.Isotropic.Check.direct' depends on axioms: [propext]
+Target checks X292 a05f818dcd56c17e7b82e2fad270e07cafecadff passed.
+rc=0 end 2026-12-17T08:00:42-05:00
+
+Cached local build, exit 0
+✔ [7893/7901] Built QS.Proofs.AlgIsotropicRead (8.2s)
+⚠ [8501/8561] Built QS.Proofs.AlgFastBranchPoleTests (2.4s)
+⚠ [9228/9229] Built QS.Proofs.TransverseInvPath (5.5s)
+Build completed successfully (9229 jobs).
+
+Unconditional axiom audit, exit 0
+'QS.ParticularAlg.Fast.Branch.Fixed.multiplicative_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Isotropic.approach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Isotropic.System.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Isotropic.finite_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.tilted_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Signed.tilted_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Isotropic.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Isotropic.Check.direct' depends on axioms: [propext]
+'QS.Isotropic.Check.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Isotropic.tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.iso_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -3,6 +3,7 @@ module
 public import QS.Proofs.AlgFastBranchTilt
 public import QS.Proofs.AlgFastBranchExtra
 public import QS.Proofs.AlgFastBranchCrossing
+import QS.Proofs.AngularHOneBranch
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
@@ -230,7 +231,10 @@ theorem quadratic (f : u.Regular) (χ : u.horizon →ₐ[ℂ] ℂ)
     let C := Ideal.span {u.c₀}
     let Y := Ideal.span {u.y₀}
     let m := RingHom.ker χ
-    J ≤ X ⊔ ((C ⊔ Y) ⊔ m*J) ∧ Y*Y ≤ X ⊔ (J*C ⊔ m*(J*J)) := sorry
+    J ≤ X ⊔ ((C ⊔ Y) ⊔ m*J) ∧ Y*Y ≤ X ⊔ (J*C ⊔ m*(J*J)) := by
+  obtain ⟨W,laws⟩ := f.laws
+  have t : u.frame.Point χ := ⟨hx,ht,ha,hb,hs,hy,hc,hl⟩
+  exact (AngularHOne.project t laws).conclusion
 
 theorem square (u : Signed w) (χ : u.horizon →ₐ[ℂ] ℂ) (hl : χ u.ℓ = 0) :
     Ideal.span {u.c₀} * Ideal.span {u.c₀} ≤ RingHom.ker χ * (normals u * normals u) := by
