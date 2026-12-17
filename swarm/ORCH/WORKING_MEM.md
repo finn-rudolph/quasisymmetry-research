@@ -88,9 +88,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 ### Memory reviews pending
 
-- Compare the pending calculations of X291, X257, X245 and X308
+- Compare the pending calculations of X257 and X308
   with the earlier checks below. Favor the simplest passing versions.
-  Compare time and memory. No more tuning for X271, X272, X273 or X309.
+  Compare time and memory. No more tuning for X245, X271, X272, X273, X291 or X309.
 
 ### Integration and handoffs
 
@@ -102,13 +102,14 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - Use **X270stage at `0b6cd0c`** for the next combined base. It includes
   X273stage at `400897f`, X296 (X289, X290, X292–X298 and X300–X307),
   X299, X254, X262, the signed proofs for 13 and 20, X309, X273 and
-  X274, the data rows, calculation index, X257 and X270. Four admissions
-  remain in 25 at this stage. Trial `c091a3d` with X291 and X245 on
-  top has **zero source admissions** and matching hashes for 136 frozen
-  and 104 draft files. No combined Lean check yet. Include the X291
-  review, add the chosen X245 version, X261 with X263 and any accepted
-  X308 change. Preserve the three pairs of applications in
-  ClockCurveExclusionLocal. Merge current administration and pressure guide
+  X274, the data rows, calculation index, X257 and X270. Next use
+  **X245stage at `95f28bb`** with the reviewed X291stage `c3f6d54` and
+  X245. Source scan of the identical package `c091a3d` passed. Zero
+  source admissions, no static violations, all 136 frozen and 104
+  draft hashes match. No combined Lean check yet. Add X245’s final
+  report and index, X261 with X263 and any accepted X308 change.
+  Keep all six local applications and X299’s witness import moves.
+  Merge current administration and pressure guide
   before the joint cluster audit. Never merge unchecked stages into swarm.
 - Only witnesses 20 and 26 still need targeted checks. X299/rows hit its
   four-hour limit without Lean errors. Await X299/witnesses 33436240 at
@@ -167,9 +168,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   Its draft homogeneous cubic claim was false modulo 29. X291 corrected
   it to 31 and Lean accepted that test. Preserve the correction.
   X291/balanced 33423701 at `1b6575d` passed both checks. The four
-  compiled modules in X291balanced are installed and fresh. Verify
-  ordinary_table and ordinary_partner on the warm cache, then review
-  the new four-row elimination. Retain the completed run and 33403263.
+  compiled modules in X291balanced are installed and fresh. Both roots
+  passed. [X291’s referee](../X291/REVIEW.md) accepted the new elimination
+  and both applications at `d071958`. Retain 33423701.
 - [X274’s joint review](../X274/REVIEW.md) at `cb75ed9` accepted both
   mixed exclusions and their callers. X273 at `e1e225b` matches `abcd6dc`
   exactly. 33403879 verified all 29 roots. Identity took 7672 s with
@@ -193,13 +194,12 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X270/joint 33458156 at `0b6cd0c` refreshes these on X262 and checks
   classify and stationary_parameters on integration with X282.
   Keep X257fiveSteps and 33346558 for X266’s earlier inputs.
-- X245 has X257’s earlier rows through `35d6fde` and its own matched
-  Q5 check at `4035d0c`. Keep 33343084 as fallback. X257/fiveKeys
-  33424527 and X245/pretrim 33441961 test the new versions at `36d025c`
-  with X262. X245 reached its initial 240 GiB reservation. The retry
-  changes resources only.
-  Preserve result_4.md for X245. X245’s Taylor simplification requires specialized p and Y. Refer X245
-  and X257 together after both applications pass.
+- Use X245 at `3c364b4` with X257’s direct input, as in `95f28bb`.
+  Earlier substitution of the matched Taylor data passed in 33441961
+  with 567440056 KiB peak process RSS in 5690.67 s. It needs both
+  specialized p and Y. Keep 33343084 as fallback. Verify both
+  applications on the joint cache, then resume X245 with 222 minutes
+  and preserve result_4.md. Request a referee for X245’s use of X257.
 
 #### Integration of large calculations and witnesses
 
