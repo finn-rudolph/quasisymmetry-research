@@ -1,4 +1,4 @@
-STATUS 09:31 | now: ORCH easy split at M parameter terms, keep 33403879 running | since last: 253003324 KiB and rising | next: one short tail witness, reserve QS/Data/ClockProfileTail.lean
+STATUS 09:34 | now: ORCH REQUEST one split at M parameter terms d513403, keep 33403879 | since last: symbolic proof and data passed | next: measure both modules and same 29 roots, PAUSED
 
 **Proposed interface for X274** in QS.Lib.ClockProfileColumn, namespace QS.ClockProfile
 ```lean
@@ -59,3 +59,7 @@ Regenerated the leading data with the current Mathlib import path. The hash now 
 **ORCH request [symbolic advance](cluster/README.md#symbolic-advance) at abcd6dce0841e585876e689885d0251d58354c8c.** Please rerun the same eight builds and 29 roots as 33398609. Only the proof of Steps.advance and its comment changed. First replace the recorded pair by the solve in the state recursion, then expose the two matching row definitions. The proof leaves the field elements and row reads symbolic. Removed the heartbeat override. The targeted build of QS.Lib.ClockProfileStages passed under the shared slot, 7.4 s module, 12.04 s elapsed, 3.79 s user, 3.04 s system and peak RSS 1582256 KiB. No local arithmetic runs. No change to the shared polynomials or X274.
 
 [Report](result.md) and [local build output](advance.txt). No local processes remain. Awaiting the joint cluster check.
+
+**ORCH request [parameter terms](cluster/README.md#parameter-terms) at d513403794f3783616405996199c1f7da696ef7f.** See [assessment](memory.md). Register only the fourth [draft row](REGISTER.md) for QS/Data/ClockProfileTail.lean. Preserve abcd6dc and the running job 33403879. Reuse its completed Steps module. The new input and symbolic proof passed local checks. The closed suffix test moves part of the dominant M calculation into its own kernel decision without changing the order of summation. No measured improvement claimed until the two module peaks are known. Further work above roughly 256 GB waits for a user decision.
+
+Carry [AGENTS.md](../../AGENTS.md) into every handoff. On restart or compaction ORCH follows [working memory](../ORCH/WORKING_MEM.md) in full including all current user decisions. Read the applicable rules and full [Lean guide](../../lean/README.md) including memory and generated data, and the full current pressure guide via `git show swarm:lean-pressure/README.md`. This applies in older worktrees too.

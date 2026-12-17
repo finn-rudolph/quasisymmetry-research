@@ -143,3 +143,32 @@ and [all 29 queries](../stages.in). Preserve successful artifacts.
 ClockProfileStages now builds at the default heartbeat limit (7.4 s
 locally). Only the proof of Steps.advance and its comment changed.
 The staged arithmetic still needs its first completed run.
+
+## parameter terms
+
+Pin **`d513403794f3783616405996199c1f7da696ef7f`**. Keep the original
+33403879 running on abcd6dc. Seed a private cache with its completed
+ClockProfileSteps, ClockProfileCached and X274 artifacts, letting Lake
+check freshness. As in the previous job, 33358756 and 33358497 can
+supply the bounds and grid cache. From `lean-pressure/`
+
+```sh
+export LEAN_NUM_THREADS=1
+lake build QS.Proofs.ClockProfileSteps &&
+lake build QS.Lib.ClockProfileTail QS.Data.ClockProfileTail &&
+lake build QS.Proofs.ClockProfileTail &&
+lake build QS.Proofs.ClockProfileIdentity &&
+lake build QS.Proofs.ClockProfileCached &&
+lake build QS.Proofs.ClockProfileDirect &&
+lake build QS.Lib.ClockSylvesterApplication &&
+lake build QS.Lib.ClockMixedPoleProjection &&
+lake env lean --stdin < ../swarm/X273/stages.in
+```
+
+Use a single sequential run with two cores and the same six-hour
+window. Record wall time, CPU time and peak RSS separately for
+Tail and Identity including any failed target. The unchanged 29
+queries include the two agreements that depend on the new checks.
+Compare the larger of the two measured peaks to the original, and
+include the extra module in elapsed cost. See [memory](../memory.md).
+No change to the original cache or global register in this lane.
