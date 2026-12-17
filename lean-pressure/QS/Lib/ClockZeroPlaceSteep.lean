@@ -111,7 +111,7 @@ theorem Local.steep_signed (w : Local u v) (ch : Initial) (ho : v.o u.K < w.θ) 
   have eq := direct_ok ch.tiedQ u.four_rows.1.q (w.steep_cone w.nt ho') H
     (by rw [h2,h3,mul_inv_cancel₀ u.nn])
   have hg : ((x-w.m)^2+y^2)*(-6+4*(x-w.m)+x+(x-w.m)*x) = 0 := by
-    norm_num only [normQ,prod,sum,List.foldr,Code.sq,Face.power,num,Code.μ,Code.X,Code.P,Q,
+    norm_num only [normQ,Code.neg,Code.A,Code.B,prod,sum,List.foldr,Code.sq,Face.power,num,Code.μ,Code.X,Code.P,Q,
       Code.B,Formula.val,Face.zeroF,params] at eq
     linear_combination -eq/4
   have hm := w.mpos

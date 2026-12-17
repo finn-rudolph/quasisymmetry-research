@@ -101,8 +101,11 @@ def spinC :=
     prod [num 16,P,B],mul (num 5) (sq X),prod [num 17,X,B],mul (num (-16)) (sq B)]]
 
 def normQ (r q : Formula) :=
-  prod [num (-4),add (sq P) (sq Q),sum [mul (num (-6)) (sq μ),prod [num 4,μ,P],
-    mul μ X,mul (num (-2)) (sq r),prod [num 3,r,q],mul P X]]
+  let R (a : Formula) := prod [a,sum [mul (num (-4)) a,mul (num (-2)) μ,
+    mul (num 4) P,X]]
+  prod [num (-4),sum [mul (sq P) (R A),mul (sq Q) (R B),
+    prod [r,P,Q,add B (neg A)],mul (add (sq P) (sq Q))
+      (sum [mul (num (-2)) (sq r),prod [num 3,r,q],mul P X])]]
 
 def direct (W : ℕ → Vec) (rs : List Vec) (a : Vec) (p : CPoly) (f : Formula) :=
   bound W rs a p && raw (face W a p) f
