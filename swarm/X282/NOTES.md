@@ -1,15 +1,22 @@
-STATUS 21:12 | now: PAUSED for X282/direct 33350317 | since last: all applications checked conditional on the joint test | next: cached StationaryEnd build and axiom checks
+STATUS 22:12 | now: X282/corrected requested at d894257 | since last: identified two incomplete reductions, no shared changes | next: diagnostic record, cached applications and axiom checks
 
-## RESUME HERE
+## Correction
+
+The original b5cfcce comparison failed on 33350317. Replaying all
+7811 terms and both jet families with the original Lean multipliers,
+slots and rules gives all guards true. In bounded spin the profile
+produces terms up to s⁷a. Five sa reductions leave factors of (1+s)a
+after s²=1. In fast spin rewriting only the left leaves 414720n³a
+from the target. In d894257, first reduce s² in bounded spin and
+apply the chart rules to both sides. Both replay residuals vanish.
+The source identity, guards, inputs and theorem statements are intact.
+The cached ClockLeadingMatchApply build passed at d894257.
+ORCH should keep the main JOBS register at integration.
 
 Read INBOX.md, BRIEF.md and the lane rules. On restart or compaction
 follow AGENTS.md as appropriate to the role, including the Lean and
 pressure guides and current decisions in swarm/ORCH/WORKING_MEM.md.
 ORCH owns the cluster run and will send results and matching caches.
-All local runs completed. Joint test at b5cfcce, applications at 6f4c1e6.
-The targeted build of QS.Lib.ClockLeadingMatchApply passed. A scratch
-copy of both applications with the joint test as an explicit hypothesis
-also passed, with only the three standard axioms (scratch/conditional.lean).
 The actual roots still require LeadingMatch.verified.
 
 On success and return of the matching check artifacts, run in order
