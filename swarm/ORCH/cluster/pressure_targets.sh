@@ -895,6 +895,51 @@ case "$lane:${revision:0:7}" in
     if grep -Fq 'sorryAx' "$out/axioms.log"; then exit 1; fi
     echo "Target checks $lane $revision passed."
     exit 0 ;;
+  X270:0b6cd0c)
+    export LEAN_NUM_THREADS=1
+    mkdir -p scratch
+    check_step() {
+      local target=$1
+      shift
+      build_targets "$target"
+      {
+        echo module
+        echo "import $target"
+        printf '#print axioms %s\n' "$@"
+      } >scratch/Step.lean
+      lake lean scratch/Step.lean | tee "$out/$target.axioms.log"
+      if grep -Fq 'sorryAx' "$out/$target.axioms.log"; then return 1; fi
+      for root in "$@"; do grep -Fq "'$root'" "$out/$target.axioms.log"; done
+    }
+    check_step QS.Lib.ClockDiskInputBaseFive \
+      QS.PressurePlace.Quintic.Corrections.{rep_increments,column_of_check} \
+      QS.PressurePlace.Quintic.five_of_checks QS.ClockCurve.Curve.{five_input_of_checks,base_five_combinations}
+    check_step QS.Lib.ClockDiskInputFiveShape \
+      QS.PressurePlace.Quintic.{checked_pivot4,checked_euler5,checked_long5,checked_jac5}
+    check_step QS.Lib.ClockDiskInputFiveCompare QS.PressurePlace.Quintic.checked_five
+    check_step QS.Proofs.ClockDiskInputFive QS.PressurePlace.Quintic.five_identity QS.ClockCurve.Curve.five_input
+    build_targets QS.Lib.ClockBoundedCheck
+    targets=(QS.Lib.ClockEndBalanceBounded QS.Lib.ClockBoundedApply QS.Lib.ClockBoundedCheck QS.Proofs.ClockDiskInputFive)
+    roots=(QS.PressurePlace.Quintic.five_identity
+           QS.ClockCurve.Curve.Bounded.width
+           QS.ClockCurve.Curve.Bounded.tests
+           QS.ClockCurve.Curve.Bounded.Frame.rows
+           QS.ClockCurve.Curve.Bounded.Frame.valid
+           QS.ClockCurve.Curve.Bounded.half_four
+           QS.ClockCurve.Curve.Bounded.half_two
+           QS.ClockCurve.Curve.Bounded.three_quarters
+           QS.ClockCurve.Curve.Bounded.full_four
+           QS.ClockCurve.Curve.Rates.Stationary.half_four_raw
+           QS.ClockCurve.Curve.Rates.Stationary.half_two_raw
+           QS.ClockCurve.Curve.Rates.Stationary.three_quarters_raw
+           QS.ClockCurve.Curve.Rates.Stationary.full_four_raw
+           QS.ClockCurve.Curve.Rates.Stationary.half_quartics
+           QS.ClockCurve.Curve.Rates.Stationary.full_quartic
+           QS.ClockCurve.Curve.Rates.third_projection_raw
+           QS.ClockCurve.Curve.Rates.Stationary.negative_half_raw
+           QS.ClockCurve.Curve.Rates.Stationary.speeds
+           QS.ClockCurve.Curve.Rates.Stationary.classify
+           QS.ClockCurve.Curve.EndPlace.stationary_parameters) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
