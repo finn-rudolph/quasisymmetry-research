@@ -951,6 +951,16 @@ case "$lane:${revision:0:7}" in
            QS.ClockCurve.Curve.UnitPlace.{Face.checks,Lift.checks,alternatives,bounds}
            QS.ClockCurve.Curve.OrdinaryPole.Series.Divergent.{frac_verified,verified}
            QS.ClockCurve.Curve.OrdinaryPole.{split_pole,table,partner}) ;;
+  X245:95f28bb)
+    export LEAN_NUM_THREADS=1
+    build_targets QS.Lib.ClockHarmonicFinish
+    for target in QS.Data.ClockHarmonic{HalfFour,MatchedFour,HalfFive,MatchedFive,MatchedLast}; do
+      build_targets "$target"
+    done
+    targets=(QS.Lib.ClockHarmonicFinish QS.Data.ClockHarmonic{HalfFour,MatchedFour,HalfFive,MatchedFive,MatchedLast})
+    roots=(QS.ClockCurve.Curve.Harmonic.{Half,Matched}.{checkQ2,checkC32,checkQ3,checkC42,checkC43,checkQ4,checkC52,checkunit}
+           QS.ClockCurve.Curve.Harmonic.Matched.{checkC54,checkQ5}
+           QS.ClockCurve.Curve.Harmonic.{half_end,matched_end}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
