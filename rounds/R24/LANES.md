@@ -1,4 +1,4 @@
-Last updated 2026-12-17 04:43 by the orchestrator
+Last updated 2026-12-17 04:47 by the orchestrator
 
 # Round 24: lanes
 
@@ -291,7 +291,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X268 | the two stationary tests in 20 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 16:13, 5 h | ENDED. [Both stationary tests proved](../../swarm/X268/result.md). Astra 24,368,147 tokens. |
 | X269 | the two column tests in 28 | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-16 16:23, 5 h | ENDED. [Both column projections proved](../../swarm/X269/result.md). Astra 29,727,531 tokens. |
 | X272 | the normalized section through F in 13 | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 16:38, 5 h | PAUSED. 128 min left. [Four shared applications and two cluster checks](../../swarm/X272/result.md). [Eighth passed](cluster_out/X272_eighth/eighth_33348417.txt). [Right passed](cluster_out/X272_right2/right2_33359854.txt). [Both revised imports passed](cluster_out/X272_orders/orders_33392407.txt). Await X271. Review any new obligations. |
-| X273 | the two polynomial matrices in 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 17:09, 5 h | PAUSED. 177 min left. [All 22 polynomials matched](../../swarm/X273/result.md). [Step lemma hit the default heartbeat limit](cluster_out/X273_stages/stages_33396370.txt). Resume to correct it. Preserve result_4.md. |
+| X273 | the two polynomial matrices in 25 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 17:09, 5 h | RUNNING. Resumed 12-17 04:47 with 177 min left. [All rows match](../../swarm/X273/result_4.md). Correct the proof of Steps.advance. |
 | X274 | the two Sylvester tests in 25 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 18:11, 5 h | PAUSED. 274 min left. [Shared rows and pilots](../../swarm/X274/result.md). [Both grids and applications passed](cluster_out/X274_profile/shared_33358497.txt). Await X273. Preserve result_2.md. |
 | X271 | the mixed and axial products for 20 and 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 18:50, 5 h | PAUSED. 260 min left. [Shared laws and all ten axis checks passed](../../swarm/X271/result.md). X275 and X276 passed. The direct test reached 768 GiB. Await 33392623. Review new obligations. |
 | X276 | the common signed N reduction for 13 and 20 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 19:33, 5 h | ENDED. [The common N comparison proved with factor 3/4 and both applications checked](../../swarm/X276/result.md). Astra 14,240,361 tokens. |
@@ -311,6 +311,6 @@ this table: the ID in the first column, the State in the last, starting with END
 | X288 | the zero-velocity angular axis in 20 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 23:00, 5 h | ENDED. Integration pending. [Both zero-velocity angular cases proved in one second-order comparison](../../swarm/X288/result.md). Astra 29,370,644 tokens. |
 | X292 | the finite isotropic directions in 20 and 13 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 23:25, 5 h | PAUSED. 244 min left. [Both conditional arguments verified](../../swarm/X292/result.md). The direct test timed out. Await 33392593. |
 | X290 | ordinary units of curvature in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 23:28, 5 h | PAUSED. 207 min left. [All twenty direct checks passed](../../swarm/X290/result.md). Await 33395462 for both unconditional roots. Preserve result_2.md. |
-| X291 | ordinary poles of curvature in 25 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 23:30, 5 h | RUNNING. Resumed 12-17 04:10 with 226 min left. [Both direct comparisons passed](cluster_out/X291_combo/combo_33392397.txt). Repair the indicial proof and finish both applications. |
+| X291 | ordinary poles of curvature in 25 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 23:30, 5 h | PAUSED. 190 min left. [Complete source for the ordinary poles](../../swarm/X291/result.md). Await 33397525, then check 775864c. Preserve result_2.md and review elimination. |
 | X289 | ordinary zeros of curvature in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 04:14, 5 h | RUNNING. [Brief](../../swarm/X289/BRIEF.md). Establish both zero-place estimates with and without the first pair. |
 | X295 | the moving conic with small p in 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-17 04:21, 5 h | PAUSED. 282 min left. [Four modules and the actual Other test](../../swarm/X295/NOTES.md). Await 33397932. No provisional report. |
