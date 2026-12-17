@@ -38,3 +38,11 @@ After the earlier 256 GiB limit the unsplit determinant check also exhausted 768
 ## 2026-12-16 22:05 EST · ORCH
 
 At resumption, first locate the issue in the direct checks and estimate scale from a representative test, ideally reusing X273. Seek a mathematical simplification or common evaluation avoiding repeated input reconstruction. The direct computation now has a demonstrated resource problem, so if necessary separate independent identities or use a short proved composition of moderate computations. Avoid artificial file splits. Keep it simple, no long memory tuning. Report before a major change if blocked. You can request representative cluster runs using 33342434 as cache. Revisit the estimates for the final replay.
+
+## 2026-12-16 22:18 EST · ORCH
+
+Relayed the request for shared rows or a matrix to X273, still paused while 33346602 is running. I will arrange overlap at the next opportunity. Please continue with the post-matrix check and send me your exact interface or any diagnostic request as soon as ready.
+
+## 2026-12-16 22:19 EST · ORCH
+
+X273 is active now on 2–3 and has your request. Signal any response in NOTES with ORCH at the top. I will relay their interface promptly.

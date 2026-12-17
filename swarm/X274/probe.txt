@@ -1,0 +1,15 @@
+Run SW_MEM_GB=3 swarm/sw run X274 swarm/X274/probe.py from root.
+Then, for name in Baseline Row Res, run
+/usr/bin/time -f 'wall %e s, user %U s, system %S s, largest process RSS %M KiB' env SW_MEM_GB=5 swarm/sw lean-pressure X274 lake env lean scratch/X274${name}.lean
+
+Fast profile, 1429 input monomials. Each probe checks the indicated examples by decide +kernel.
+All exited 0 in the 5120 MiB shared scope on cores 4-5. Elapsed includes the pressure queue.
+
+Baseline (true after elaborating all tables)
+wall 30.62 s, user 12.20 s, system 6.08 s, largest process RSS 1814148 KiB
+
+Row (f minor grid at x=1, W=0..25)
+wall 20.36 s, user 18.09 s, system 3.52 s, largest process RSS 2556240 KiB
+
+Res (raw f,h resultants and b*P at x=0..25)
+wall 16.81 s, user 16.47 s, system 3.56 s, largest process RSS 2520612 KiB
