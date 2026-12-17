@@ -1,4 +1,4 @@
-Last updated 2026-12-17 05:43 by the orchestrator
+Last updated 2026-12-17 05:49 by the orchestrator
 
 # Round 24: lanes
 
@@ -293,7 +293,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X268 | the two stationary tests in 20 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 16:13, 5 h | ENDED. [Both stationary tests proved](../../swarm/X268/result.md). Astra 24,368,147 tokens. |
 | X269 | the two column tests in 28 | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-16 16:23, 5 h | ENDED. [Both column projections proved](../../swarm/X269/result.md). Astra 29,727,531 tokens. |
 | X272 | the normalized section through F in 13 | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 16:38, 5 h | PAUSED. 128 min left. [Four shared applications and two cluster checks](../../swarm/X272/result.md). [Eighth passed](cluster_out/X272_eighth/eighth_33348417.txt). [Right passed](cluster_out/X272_right2/right2_33359854.txt). [Both revised imports passed](cluster_out/X272_orders/orders_33392407.txt). Await X271. Review any new obligations. |
-| X273 | the two polynomial matrices in 25 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 17:09, 5 h | PAUSED. 174 min left. [Four million heartbeats exhausted in the step lemma](cluster_out/X273_stages2/stages2_33398609.txt). Repair the equality. Preserve result_5.md. |
+| X273 | the two polynomial matrices in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 17:09, 5 h | RUNNING. Resumed 12-17 05:49 with 174 min left. [Isolate the step equality after the heartbeat failure](cluster_out/X273_stages2/stages2_33398609.txt). |
 | X274 | the two Sylvester tests in 25 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 18:11, 5 h | PAUSED. 274 min left. [Shared rows and pilots](../../swarm/X274/result.md). [Both grids and applications passed](cluster_out/X274_profile/shared_33358497.txt). Await X273. Preserve result_2.md. |
 | X271 | the mixed and axial products for 20 and 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 18:50, 5 h | PAUSED. 260 min left. [Shared laws and all ten axis checks passed](../../swarm/X271/result.md). X275 and X276 passed. The direct test reached 768 GiB. Await 33392623. Review new obligations. |
 | X276 | the common signed N reduction for 13 and 20 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 19:33, 5 h | ENDED. [The common N comparison proved with factor 3/4 and both applications checked](../../swarm/X276/result.md). Astra 14,240,361 tokens. |
@@ -314,7 +314,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X292 | the finite isotropic directions in 20 and 13 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 23:25, 5 h | PAUSED. 244 min left. [Both conditional arguments verified](../../swarm/X292/result.md). The direct test exceeded 512 GiB. Await 33402889. |
 | X290 | ordinary units of curvature in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 23:28, 5 h | PAUSED. 207 min left. [All twenty direct checks passed](../../swarm/X290/result.md). [Both unconditional roots passed](cluster_out/X290_unit/local_2af08d3.txt). Finalize. Preserve result_2.md. |
 | X291 | ordinary poles of curvature in 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 23:30, 5 h | RUNNING. Resumed 12-17 05:38 with 190 min left. [The cubic claim requires a different prime](cluster_out/X291_integer/errors_33397525.txt). Correct four files and check both applications. |
-| X289 | ordinary zeros of curvature in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 04:14, 5 h | RUNNING. [Brief](../../swarm/X289/BRIEF.md). Establish both zero-place estimates with and without the first pair. |
+| X289 | ordinary zeros of curvature in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 04:14, 5 h | PAUSED. 207 min left. [Corrected signed reduction](../../swarm/X289/NOTES.md). Await 33402585 and 33403686. No provisional report. |
 | X295 | the moving conic with small p in 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-17 04:21, 5 h | PAUSED. 282 min left. [Four modules and the actual Other test](../../swarm/X295/NOTES.md). Local build failed at the Grade binder. Resume for repairs. No provisional report. |
 | X293 | large tilt in 20 and 13 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 04:51, 5 h | RUNNING. [Brief](../../swarm/X293/BRIEF.md). Prove the two exclusions and look for a common argument. |
 | X294 | the fixed vertical direction in 20 and 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-17 04:53, 5 h | ENDED. Integration pending. [Both fixed vertical exclusions checked given the common X292 rigidity test](../../swarm/X294/result.md). Astra 21,858,054 tokens. |
