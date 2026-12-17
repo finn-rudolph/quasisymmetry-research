@@ -30,8 +30,8 @@ variable {u : Curve} {v : Place} {z : ℕ → Ser} {y : ℕ → ℂ}
   {l : Scales} {W : ℕ → Vec} {rs : List Vec} {a : Vec}
   {j : ℂ} {m : Code.Model} {p : CPoly} {f : Formula}
 
-/-- Version of ParticularPlaceReduce for the Laurent field. -/
-theorem cancel_ser (y : ℕ → Ser) {i j : ℕ} (hij : i ≠ j) (hy : y i * y j = 1) (m : ℕ) :
+/-- Version of ParticularPlaceReduce over any field, applied below to Laurent series. -/
+theorem cancel_ser {F : Type*} [Field F] (y : ℕ → F) {i j : ℕ} (hij : i ≠ j) (hy : y i * y j = 1) (m : ℕ) :
     mono y (cancelCode i j m) = mono y m := by
   have hc : cancelCode i j m = m - minD i j m * 256 ^ j - minD i j m * 256 ^ i := rfl
   rw [hc,minD_eq]
@@ -41,7 +41,7 @@ theorem cancel_ser (y : ℕ → Ser) {i j : ℕ} (hij : i ≠ j) (hy : y i * y j
     (by rw [h2 i hij]; exact min_le_left _ _)
   rw [h1,h3,mul_assoc,← mul_pow,hy,one_pow,mul_one]
 
-theorem reduce_ser (y : ℕ → Ser) (hk : y 0 * y 1 = 1) (hn : y 2 * y 3 = 1)
+theorem reduce_ser {F : Type*} [Field F] (y : ℕ → F) (hk : y 0 * y 1 = 1) (hn : y 2 * y 3 = 1)
     (hj : y 19 ^ 2 = -1) (p : CPoly) :
     eval y (PressurePlace.Face.reduce p) = eval y p := by
   rw [PressurePlace.Face.reduce,eval_sumAll]
@@ -49,7 +49,7 @@ theorem reduce_ser (y : ℕ → Ser) (hk : y 0 * y 1 = 1) (hn : y 2 * y 3 = 1)
   | nil => simp
   | cons t p ih =>
     rw [List.map_cons,sumEval_cons,lower_eval y hj,ih]
-    simp [redCode,cancel_ser y (by decide) hn,cancel_ser y (by decide) hk]
+    simp only [eval_cons,eval_nil,add_zero,redCode,cancel_ser y (by decide) hn,cancel_ser y (by decide) hk]
 
 theorem kill_real (hj : j^2 = -1)
     (he : (u.d.profiles.I₂:ℂ)^2 - 3*j*u.B = 0) : u.B = 0 ∧ u.d.profiles.I₂ = 0 := by
