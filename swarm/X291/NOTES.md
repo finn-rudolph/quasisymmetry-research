@@ -1,4 +1,10 @@
-STATUS 04:38 | now: connect divergent jets | since last: direct four-row kernel test at aff4399 | next: conditional application and diagnostics
+STATUS 04:41 | now: checking four-row calculation | since last: all source applications at 775864c | next: independent exact arithmetic and cluster diagnostics
+ORCH preferred pin 775864c for the divergent test and final applications. Includes the unchanged check from aff4399. In lean-pressure please run
+`lake build QS.Lib.ClockOrdinaryPoleDivergent QS.Lib.ClockOrdinaryPoleDivergentCheck QS.Proofs.ClockCurveExclusionLocal`
+then
+`printf '%s\n' 'import QS.Proofs.ClockCurveExclusionLocal' '#print axioms QS.ClockCurve.Curve.ordinary_table' '#print axioms QS.ClockCurve.Curve.ordinary_partner' | lake env lean -j1 --stdin`
+If earlier dependencies fail I will send fixes. There are now zero named admissions in ClockOrdinaryPole sources. In fact ordinary_partner does not use either amplitude hypothesis, only Full. The only fresh technique is fraction-free elimination of the computed M and N coefficients with a small support check before projecting real and imaginary parts. Please flag this shortcut for fresh proof review.
+
 ORCH new direct check at aff4399. After Eliminate and DivergentCode pass, please run
 `lake build QS.Lib.ClockOrdinaryPoleDivergentSound QS.Lib.ClockOrdinaryPoleDivergentCheck`
 in lean-pressure with matching caches. This is the large direct calculation, no generated tables or new row family. The final gcd is computed by pseudo-remainders on degrees 11 and 8. 256 GiB seems a suitable first try if available. If dependency diagnostics intervene I will send a newer pin. No change to the checks in 33397525.
