@@ -169,6 +169,7 @@ case ${3:-audit} in
              X274:8fa270f) job=X274/direct ;;
              X272:4644005) job=X272/eighth ;;
              X254:af7e725) job=X254/prod ;;
+             X271:d5f10ec) job=X271/direct ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;

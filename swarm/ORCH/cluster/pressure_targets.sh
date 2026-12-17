@@ -344,6 +344,10 @@ case "$lane:${revision:0:7}" in
     bash ../swarm/X254/cluster.sh 2>&1 | tee "$out/X254-prod.log" | tail -65
     echo "Target checks $lane $revision passed."
     exit 0 ;;
+  X271:d5f10ec)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.AlgStarDirect)
+    roots=(QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Compute.direct) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
