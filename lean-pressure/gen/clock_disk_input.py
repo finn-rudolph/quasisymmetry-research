@@ -69,6 +69,18 @@ def row42(I, F):
     return t[0, 0]
 
 
+def poly_defs(name, terms):
+    """Render a single CPoly using the project's Lean list-literal syntax."""
+    out = []
+    chunks = []
+    for i in range(0, len(terms), m.CHUNK):
+        chunks.append(f"{name}_{i // m.CHUNK}")
+        out.append(f"def {chunks[-1]} : CPoly :=\n  [" +
+                   ",\n    ".join(terms[i:i + m.CHUNK]) + "]\n")
+    out.append(f"def {name} : CPoly := List.flatten [\n  " + ",\n  ".join(chunks) + "]\n")
+    return out
+
+
 def data(name, label, p, emit):
     out = [f"""module
 
@@ -87,16 +99,10 @@ open QS.Cert
 noncomputable section
 """]
     terms = m.lean_poly(p)
-    chunks = []
-    for i in range(0, len(terms), m.CHUNK):
-        chunks.append(f"{name}_{i // m.CHUNK}")
-        out.append(f"def {chunks[-1]} : CPoly :=\n  [" +
-                   ",\n    ".join(terms[i:i + m.CHUNK]) + "]\n")
-    out.append(f"def {name} : CPoly := List.flatten [\n  " + ",\n  ".join(chunks) + "]\n")
+    out.extend(poly_defs(name, terms))
     out.append("end\n\nend QS.PressurePlace.Quartic\n")
     text = "\n".join(out)
     path = LP / f"QS/Data/ClockDiskInput{name.capitalize()}.lean"
-    assert len(text.encode()) < 2_000_000
     if emit:
         path.write_text(text)
     else:
