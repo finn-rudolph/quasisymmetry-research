@@ -101,7 +101,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X302 at `565513a` proved witness 24 using X299’s geometry.
   X303 proved 27(b) at `f668fd2`. X297 assembles 27 and 28 with
   X303 and the example from X296 at `3bb6666`.
-  Await X297/rows 33411350 at `df4893c` using 33407643.
+  X297/rows 33411350 passed at `df4893c`. Both direct checks installed.
   X296 at `63b9eb4` stages its original `83d58ba` with X295, X298,
   X300, X302 and X303. All matching artifacts and both index entries
   installed. Include X299 with its index text, X297 and X301 before
@@ -212,7 +212,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - X261/targets 33362312 at `3187573` combines X261’s 93 rows with
   X263’s 15 rows verified through 15. It also checks X263’s witness 16.
   Only TransverseInvPole and TransverseInvRawNormal failed on heartbeat
-  limits. Await X261/pole 33394430 at `0e78989`, registered `7ee87dc`.
+  limits. X261/pole 33394430 passed at `0e78989`, registered `7ee87dc`.
   Await X261/normal 33398643 at `fbed7e3`. All six revised hashes are
   registered at `fc8f27f`. Rerun the eight inputs together on that pin
   with both caches. Include all 12 roots, the driver and five inherited
