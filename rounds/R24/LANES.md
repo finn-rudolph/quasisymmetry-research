@@ -1,4 +1,4 @@
-Last updated 2026-12-17 03:28 by the orchestrator
+Last updated 2026-12-17 03:34 by the orchestrator
 
 # Round 24: lanes
 
@@ -283,7 +283,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X245 | the two harmonic filters in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 13:17, 5 h | PAUSED. 225 min left. [Matched Q₅ passed at 627 GiB](cluster_out/X245_trim/trim_33343084.txt). Four and five passed. Await 33352105. Preserve result_3.md. |
 | X258 | the shared equations for four mixed pole tests in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 13:29, 5 h | ENDED. [Projection accepted with two exclusions open](../../swarm/X258/REVIEW.md). Astra 22,008,728 tokens. Referee 4,372,894 tokens. |
 | X259 | projective directions and the moving conic in 20 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 13:32, 5 h | ENDED. [Principal faces and the moving conic proved](../../swarm/X259/result.md). Astra 31,898,338 tokens. |
-| X254 | moving the large checks for 23 to Data | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 13:41, 5 h | PAUSED. 226 min left. [Production and tested X264 adaptation](../../swarm/X254/result.md). [Production passed with unchanged dependencies](cluster_out/X254_prod/prod_33337154.txt). [Joint witness passed](cluster_out/X254_pair/pair_33352580.txt). Preserve result_2.md. |
+| X254 | moving the large checks for 23 to Data | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 13:41, 5 h | RUNNING. Resumed 12-17 03:34 with 226 min left. [Both production proofs and paired witness passed](cluster_out/X254_pair/pair_33352580.txt). Finalize. |
 | X262 | grouping pressure inputs by mathematical identity | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 14:14, 5 h | ENDED. Integration pending. [Regrouped inputs, 32 axiom reports and eleven replays passed](../../swarm/X262/result.md). Astra 21,658,599 tokens. |
 | X261 | grouping the transverse calculations for 13 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-16 14:26, 5 h | PAUSED. 251 min left. [Migration comparisons](../../swarm/X261/result.md) at 09b753f. [Direct timed out](cluster_out/X261_direct/direct_33301253.txt). Await combined check with X263 at 3187573 in 33362312. |
 | X260 | support bounds in the slow branch of 28 | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-16 14:47, 5 h | ENDED. [Support bounds proved for both places in both dimensions](../../swarm/X260/result.md). Astra 37,559,535 tokens. |
@@ -313,6 +313,6 @@ this table: the ID in the first column, the State in the last, starting with END
 | X286 | the secondary equilibria in 20 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 22:34, 5 h | PAUSED. 254 min left. [Middle proved, right conditional on the two comparisons](../../swarm/X286/result.md). [Extra rates passed](cluster_out/X286_extra/extra_33360212.txt). Await 33359854. |
 | X287 | the positive grading and projection in 13 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 22:36, 5 h | ENDED. Integration pending. [Positive grading and embedding proved given the center](../../swarm/X287/result.md). Astra 31,859,478 tokens. |
 | X288 | the zero-velocity angular axis in 20 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 23:00, 5 h | ENDED. Integration pending. [Both zero-velocity angular cases proved in one second-order comparison](../../swarm/X288/result.md). Astra 29,370,644 tokens. |
-| X292 | the finite isotropic directions in 20 and 13 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 23:25, 5 h | RUNNING. [Brief](../../swarm/X292/BRIEF.md). Exclude nonzero tilt on the finite isotropic directions, including the equilibrium and exceptional profiles. |
-| X290 | ordinary units of curvature in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 23:28, 5 h | RUNNING. [Brief](../../swarm/X290/BRIEF.md). Prove both ordinary unit estimates including the ramified branches. |
+| X292 | the finite isotropic directions in 20 and 13 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 23:25, 5 h | PAUSED. 244 min left. [Both conditional arguments verified](../../swarm/X292/result.md). The direct test ran out of time in 33367166. |
+| X290 | ordinary units of curvature in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 23:28, 5 h | PAUSED. 246 min left. [Conditional arguments](../../swarm/X290/result.md). Faces passed. Diagnose the two lift equalities from 33370583. |
 | X291 | ordinary poles of curvature in 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 23:30, 5 h | RUNNING. [Brief](../../swarm/X291/BRIEF.md). Prove the two pole comparisons with the cancellations required for the partner argument. |
