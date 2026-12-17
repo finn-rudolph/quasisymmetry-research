@@ -15,6 +15,11 @@ import QS.Proofs.MomentFieldChain
 public import QS.Proofs.TransverseAlgFinite
 public import QS.Proofs.TransverseAlgRapid
 public import QS.Proofs.TransverseAlgEqualC
+import QS.Proofs.TransverseSmallConic
+import QS.Proofs.TransverseVerticalBeta
+import QS.Proofs.TransverseFixedVertical
+import QS.Proofs.TransverseLargeTiltEnd
+import QS.Proofs.TransverseIsolated
 import QS.Proofs.TransverseIsotropicLimit
 import QS.Proofs.AlgIsotropicRead
 import QS.Proofs.TransversePolarM
@@ -76,11 +81,22 @@ on stationary directions. Here v is used only to measure orders. -/
 theorem Path.projective (h : Path z) (hj : J^2 = -1) (q : Fast.Generic z J v) :
     Fast.Listed z J v := (h.compact q).list h.toCorrect q hj
 
-/-- Exclude the smaller p directions of P. They require the vertical
-and isolated point tests, the pure tilt lifts, and the conic at u=0. -/
+/-- Exclude the smaller p directions of P at the given generic pole.
+All four tests precede the dimension bound obtained from `Fast.limits`. -/
 theorem Path.no_other (h : Path z) (hj : J^2 = -1)
     (hg : Transcendental (z.base J) z.G) (q : Fast.Generic z J v) :
-    ¬ Fast.Other z v := sorry
+    ¬ Fast.Other z v := by
+  -- Once the generic pole is given, transcendence is no longer needed.
+  clear hg
+  rintro ⟨W,hw,nw,pole,hd,hu,exc⟩
+  rcases exc with conic | ⟨hx,ht,hs⟩ | ⟨ht,ha,hb,hs⟩ | ⟨hx,ha,hb,hs⟩
+  · exact h.small_conic q hw nw pole hd hu conic
+  · by_cases ha : v.Small (Fast.chart z W).a 0
+    · exact Fast.vertical_beta h.toCorrect q hw nw pole hx hu ht ha hs
+    -- The radial chart uses the moving line test to isolate the fixed point.
+    exact Fast.vertical_fixed h hj (QS.Isotropic.Check.rigid QS.Isotropic.Check.direct) q nw hd ha
+  · exact h.pure_x hj q hw nw pole hu ht ha hb hs
+  exact h.isolated q hw nw pole hu hx ha hb hs
 
 open QS.RankMixed.MixedArc
 
