@@ -2,6 +2,7 @@ module
 
 public import QS.Proofs.AlgLargeTiltBoundary
 public import QS.Proofs.AlgLargeTiltAxis
+public import QS.Proofs.AlgLargeTiltExclusion
 public import QS.Proofs.AlgLargeTiltOverlap
 public import QS.Proofs.AlgIsotropicBranch
 
@@ -50,6 +51,11 @@ theorem first (h : Chart d J s) (hx : (polar h).X ≠ 0) (r : QS.Isotropic.Rigid
     · rw [div_eq_mul_inv,← inv_pow]; rfl
     rw [← inv_pow]; rfl
   exact cg.reject φ hj hc e (u.tilted_prime r)
+
+theorem conditional (g : LargeTilt (polar h) v)
+    (ready : QS.LargeTilt.Prepared (raw (polar h))) (rigid : QS.Isotropic.Rigid)
+    (origin : QS.LargeTilt.Classification) (edge : QS.LargeTilt.EdgeClassification) : False :=
+  QS.LargeTilt.exclude g.axis (inv_ne_zero g.hX) ready (first h g.hX rigid) origin edge
 
 end LargeTilt
 

@@ -1,32 +1,35 @@
 # Independent inputs for X293
 
-[The Lean interface](../../lean-pressure/QS/Lib/AlgLargeTiltFrame.lean)
-and [raw chart](../../lean-pressure/QS/Lib/AlgLargeTiltChart.lean) are self-contained,
-pending a first Lean check. I verified the three expanded polynomials against
+[The Lean interface](../../lean-pressure/QS/Lib/AlgLargeTiltFrame.lean),
+[raw chart](../../lean-pressure/QS/Lib/AlgLargeTiltChart.lean),
+[zero profile](../../lean-pressure/QS/Lib/AlgLargeTiltZero.lean) and
+[second endpoint](../../lean-pressure/QS/Lib/AlgLargeTiltEdge.lean)
+have all built. Use the versions at `9c7b21c`. I compared the three expanded polynomials against
 X153 H by running `swarm/sw run X293 swarm/X293/frame.py`. The output gives
 zero differences for the 8, 26, 101 terms. Use the unsigned chart, and
 `w = Π c K² / (n G)` with the H normalization. Lowercase `l` is ℓ=1/K.
 Only the reduced pressure equation and polar accelerations on c=l=0
-are needed for the origin. Any extra normal information for H2 will be kept
-separate. I will provide those requirements once the endpoint test is complete.
+are needed for the origin. The extra normal information for H2 at d=0
+is contained in `ZeroLaws`.
 
 ## X304
 
 For 20 in namespace QS.ParticularAlg.Fast.Branch, same variables and imports
-as AlgFastBranchPoleTests plus QS.Lib.AlgLargeTiltChart. For 13 in namespace
+as AlgFastBranchPoleTests plus QS.Lib.AlgLargeTiltChart and QS.Lib.AlgLargeTiltZero.
+Avoid importing the application in the pole tests. For 13 in namespace
 QS.RankTransverse.V, same variables as TransverseInvPath, import its PathBase
 and Projective rather than the file itself. Supply these two theorems.
 
 ```lean
 theorem largeTiltReady (h : Chart d J s) (hx : (polar h).X ≠ 0) :
     let w := polar h
-    QS.LargeTilt.Ready (QS.LargeTilt.chart w.X w.p w.T w.α w.β
+    QS.LargeTilt.Prepared (QS.LargeTilt.chart w.X w.p w.T w.α w.β
       (LaurentSeries.derivative ℂ w.β) (w.k^2) w.G)
 
 theorem Path.largeTiltReady (h : Path z) (hx : z.X ≠ 0) :
     let a := z.D z.G/(2*z.G)
     let b := (z.p*z.D z.T-z.T*z.D z.p)/z.G
-    QS.LargeTilt.Ready (QS.LargeTilt.chart z.X z.p z.T a b (z.D b) z.K z.G)
+    QS.LargeTilt.Prepared (QS.LargeTilt.chart z.X z.p z.T a b (z.D b) z.K z.G)
 ```
 
 X293 supplies nonzero c, generation, ℓ axis and both signed H1 exclusions.
@@ -49,16 +52,14 @@ X293 supplies the existence of a nonconstant Euler arc.
 
 ## Addition for X304 at 05:09
 
-Please target **Prepared** instead of Ready in both statements, import
-QS.Lib.AlgLargeTiltZero too. Only d=0 needs the extra precision. The
+Only d=0 needs the extra precision in **Prepared**. The
 first target remains Ready if splitting the work. The exact extra test
 is `ZeroLaws`. See `swarm/sw run X293 swarm/X293/normal.py`. I checked the
 angular linear support and both pairs of linear coefficients with the
 support bound on 16+75 quadratic correction terms, all against X153.
-Use e=I₂², f=3b₁₁, g=n b₁₁ in 20. Under X157 these become e=I², f=j,
-g=j/3 in 13. The added 6D₄ term vanishes to sufficient order. The
-three slots are existential complex constants. Please flag if the
-particular K/G chart equations have a different normalization.
+Use e=I₂², f=3b₁₁, g=n b₁₁ in 20. In 13 X304 reports
+e=I², f=j, **g=0** because the K X term is absent in Jet.Q.
+The three slots are arbitrary complex constants, including zero.
 
 For each monomial of the quadratic correction, let C be the exponent of
 c and U the sum of exponents of u,v,c. The support rule is exactly
@@ -76,7 +77,7 @@ cut*N on the residual. This is what normal.py checks, and ensures the
 full linear part depends only on the indicated seven slots. Here N is
 p.normal w. The statement in AlgLargeTiltZero now makes this explicit.
 
-## Endpoint arc recurrence, independent of X305
+## X306 endpoint arc recurrence, independent of X305
 
 The second equilibrium dy=−12 gives a short, uniform alternative to lifting
 the nonzero d branches in X153 L. The finite target is
@@ -95,7 +96,9 @@ Set Y=−12/d. At weight 4 either A=0 or Y=16,−3/2. For the latter use
 w=0 or u²+v²=0 to force WC=0, then compare the weight 6,8,10
 residuals. For A=0 use multiples of 3 through weight 18. C=0 should
 follow and W=−32B². All higher coefficients follow by regular recurrence.
-X293 consumes the angular arc with a normal rank test (waxis.py, rank.py).
+These experiments suggest the tests and do not prove the classification.
+X293 consumes the angular arc with a normal rank test. The final
+elimination in AlgLargeTiltRank uses the leading coefficients from linear.py.
 
 ## Final precision for X304 at 05:45
 

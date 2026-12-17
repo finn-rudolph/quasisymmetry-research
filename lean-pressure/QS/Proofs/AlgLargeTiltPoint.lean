@@ -69,7 +69,7 @@ theorem exists_point [Algebra.FiniteType ℂ A] [IsDomain A]
 
 variable (q : Point f χ)
 
-theorem one_mul {x y : A} (hx : x ∈ p.normal w) (hy : y ∈ p.normal w) :
+theorem first_prod {x y : A} (hx : x ∈ p.normal w) (hy : y ∈ p.normal w) :
     q.q 2 (x*y) = q.q 1 x*q.q 1 y :=
   q.mul (i := 1) (j := 1) (by rwa [pow_one]) (by rwa [pow_one])
 
@@ -77,7 +77,7 @@ theorem c : q.q 1 p.c = 0 := by
   have hg := add_mem (mul2 (p.nu w) (p.nu w)) (mul2 (p.nv w) (p.nv w))
   rw [← pow_two,← pow_two] at hg
   apply sq_eq_zero_iff.mp
-  rw [pow_two,← q.one_mul (p.nc w) (p.nc w),← pow_two,f.norm,
+  rw [pow_two,← q.first_prod (p.nc w) (p.nc w),← pow_two,f.norm,
     q.scalar hg,map_mul,q.l,zero_mul,zero_mul]
 
 theorem side (hx : x ∈ p.side w) : q.q 1 x = 0 := by
