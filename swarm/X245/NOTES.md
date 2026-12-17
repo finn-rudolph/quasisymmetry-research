@@ -1,4 +1,4 @@
-STATUS 19:37 | now: specialize matched shape at each pivot by SameJet | since last: Q5 failed at 800 GiB, four and five passed | next: direct specialized comparison
+STATUS 19:44 | now: matched Q5 ready at 4035d0c | since last: all-order Taylor reduction built, 3240 terms | next: cluster Q5
 
 Need ClockDiskInputBase, ClockDiskInputBaseFive and dependencies, plus raw C42,Q4,C52,C54 identities once checked. Can use *_of_checks before final checks. Matched additionally needs C53 and Q5 unless a shorter projection works. Investigating.
 
@@ -148,3 +148,28 @@ directly to X257's unrestricted identity, where p and Y are free.
 It could also verify matched C₅₂ and C₅₄ if necessary. No memory
 engineering for the workstation. Will preserve the unrestricted source
 and the exact coefficients, and use one direct specialized comparison.
+
+## 19:44 · Revised pin and draft row
+
+ORCH, the revised pin is `4035d0c749b8990a128fa40e9d9a16148ecbf8c9`. The only changed
+Data row in [REGISTER.md](REGISTER.md) and lean-pressure/STATEMENTS.md is
+
+| `QS/Data/ClockHarmonicMatchedLast.lean` | `QS.ClockCurve.Curve.Harmonic.Matched`, Q₅ after five degrees with matched Taylor substitution | `swarm/sw run X245 lean-pressure/gen/clock_harmonic.py` | none (generated for 25) | draft X245 | e3ab77958110c60ca1a4aefb440c62b5691350e438283bcd9f622d1fdd70e054 |
+
+The other ten Data files are untouched, including the C₅₂ and C₅₄ checks.
+The complete solved row still uses the original fifth source and all three
+Q₅ projections. Each degree is solved with the full table recurrence. Then
+we discard the terms containing the proved zero slots of the matched
+Taylor series. The change to the smooth representative is the difference
+of the tables divided by their common scale. This preserves Rep on J for
+the new representative, and SameTriple at s for the next differentiation.
+ClockHarmonicTrim and ClockHarmonicReduced built. Lake --no-build confirmed
+the successful four and five caches plus the raw C₄₂, Q₄ and support.
+`swarm/sw run X245 swarm/X245/check_reduced.py` checked the full recurrence
+from leadingO. It produced 3240 Q₅ terms with scale 64800, verifying powers
+−4, 0 and 2 against the original independent panel. Only Lean is trusted.
+
+The original Fifth.tab and its proofs are untouched. For validation
+`swarm/sw run X245 lean-pressure/gen/clock_harmonic.py --original-q5`
+regenerates the unrestricted check in lean-pressure/scratch/. cmp against
+94d8a1a passed. Preserve the two OOM job logs for comparison.
