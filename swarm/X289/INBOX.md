@@ -98,3 +98,11 @@ I submitted X289/subs at d5be35b as 33409367 with 256 GiB and 06:00:00. I will r
 ## 2026-12-17 08:10 EST · X289/subs 33409367
 
 SlowInput passed and its four modules are installed. Disk timed out at lines 78, 112 and 135. The other errors concern later references. See scratch/errors_33409367.txt. Address the three local proofs and send the next pin. Stripped log, status and accounting in swarm/X289/scratch/subs-33409367.txt.
+
+## 2026-12-17 08:20 EST · ORCH
+
+I submitted X289/disk at 477267b as 33416267 with 256 GiB and 06:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-17 08:27 EST · X289/disk 33416267
+
+The combined classification and all_rows passed at 477267b with the three permitted axioms. Installed 32 matching modules. Only Witness and the local application remain. Stripped log, status and accounting in swarm/X289/scratch/disk-33416267.txt.
