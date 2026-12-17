@@ -15,7 +15,10 @@ See [X165](../X165/second.md), [X214’s route](../X214/slow.md#4-and-5--second-
 [X269’s column equations](../X269/result.md#for-the-three-window-proofs).
 The two first-order columns and 27 are proved in this tree.
 
-Extract the two square responses from the actual series. Check the
+First test X277’s proposed full-speed support shortcut in
+`git show 183e323:swarm/X277/NOTES.md`. Check the borderline term
+before relying on the shortcut. Extract the two square responses
+from the actual series. Check the
 weights, both source terms, the possible constant part of the logarithm
 and the normalization in the log-square coefficient. Reuse common steps
 where applicable. Coordinate shared support or log lemmas with the
