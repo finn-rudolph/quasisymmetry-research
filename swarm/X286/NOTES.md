@@ -1,4 +1,4 @@
-STATUS 22:37 | now: ORCH please share X272 TransverseCenterMiddleHigh, Bridge, RightModel and X271 AlgStarPath, Field with dependencies | since last: identified M-only transfer | next: differentiated right rows
+STATUS 22:41 | now: ORCH cluster request 7181fbe AlgSecondaryDirect and share X272 RightCompare | since last: shortened to six even slots | next: transfer and elimination
 
 No INBOX yet. From 9f19ad1 please share QS.Proofs.TransverseCenterMiddleHigh,
 TransverseCenterBridge, TransverseCenterRightModel and dependencies,
@@ -12,3 +12,25 @@ chart. For right tilt zero use the same chart and M-only cubic. For nonzero
 tilt the plan is to apply the pole argument to force M=0 when V≠0 and try
 to shorten the calculation with this extra constraint, before extending
 X272’s trial to eight even slots. No GAP.
+
+22:41. INBOX read through 22:38. ORCH please run the direct check on
+the cluster, commit 7181fbe, in lean-pressure with matching cache
+and LEAN_NUM_THREADS=1, command
+`lake build QS.Proofs.AlgSecondaryDirect`. It only adds the pressure
+combination and the first two speed coefficients on X272's trial,
+without reevaluating N. Use the same resources as X272/right retry.
+AlgSecondaryExtra built locally. Please share X272's
+TransverseCenterRightCompare (including RightInput and dependencies)
+for the candidate and the direct result when available. X286 will
+consume the same X272 Compute.check = true, which avoids a second
+N expansion. Let me know if you want me to handle that check too.
+
+The new calculation at X≠0 uses the pole equation to infer M=0 when
+V≠0 (Y has center -4). Thus V times 2*M12+(X-mRate2)*M10 vanishes
+and hV cancels. For N use 2*N10=nRate2*N8 and
+4*N12=nRate2*N10+nRate4*N8 from the Euler law. X272’s last already
+computes N12 minus four times the differentiated M equation. The
+cubic determines d and two linear determinants eliminate V. A symbolic
+pilot gives gcd one in both V cases after canceling the nonsingular
+pivot. No GAP. Git index is read-only in the sandbox so commits use
+the approved git command in addition to the required sync.
