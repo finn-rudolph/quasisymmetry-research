@@ -88,9 +88,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 ### Memory reviews pending
 
-- Compare the pending calculations of X257 and X308
-  with the earlier checks below. Favor the simplest passing versions.
-  Compare time and memory. No more tuning for X245, X271, X272, X273, X291 or X309.
+- Compare the pending X257 variant with the accepted direct proof.
+  Keep the simplest passing method. No new tuning efforts.
 
 ### Integration and handoffs
 
@@ -105,7 +104,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X274, the data rows, calculation index, X257 and X270 at `0b6cd0c`,
   the reviewed X291stage `c3f6d54` and X245. Source scan passed. No
   combined Lean check yet. Add X245’s final report and index, X261
-  with X263 and any accepted X308 change. Preserve all six local
+  with X263 and X308’s two revised files. Preserve all six local
   applications and X299’s witness import moves. Merge current administration
   and pressure guide before the joint cluster audit. Never merge unchecked
   stages into swarm.
@@ -219,10 +218,12 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   installed. At integration take only AlgIsotropicCheck.lean and the
   X309 lane folder from `1670f69`. All seven axiom checks passed, one
   application tested in isolation. Keep 33424912. The earlier 33402889
-  remains archived. X308/balanced 33424971 tests `3991304` on the same
-  X262 inputs at `4fccae1`. Reuse the successes on the
-  combined revision. Apply the same dependency check to remaining jobs. Use the source and
-  toolchain checks in [pressure_cache.py](cluster/pressure_cache.py).
+  remains archived. X308/balanced 33424971 at `4fccae1` passed all
+  16 queries including 21. Keep the two `PlaceMixtureSubst` files
+  at `3991304`. Its target process used 160424496 KiB vs 313614272 KiB.
+  Job 33424971 attempt 1 matches all 583 modules in the closure of
+  ParticularPlaces after this change. Preserve it for integration.
+  Check source and toolchain with [pressure_cache.py](cluster/pressure_cache.py).
   X262 at `3af5bb3` replaces 33 draft rows with 25. Include the
   [quartic input index entry](../X262/result.md#grouping-and-reuse).
 - X254 at `97d5d8b` and its X254pair branch at `6a1dd4d` passed the
