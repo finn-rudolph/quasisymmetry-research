@@ -164,13 +164,11 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   All three change distinct proofs in ClockCurveExclusionLocal. Keep 33392957.
 - X291’s linear, steep and integer checks passed and are installed.
   Its draft homogeneous cubic claim was false modulo 29. X291 corrected
-  it to 31 and Lean accepted that test. Preserve the correction to the
-  report. Plan passed. X291/divergent 33403263 at `0f788ea` hit the
-  default heartbeat limit on the combined check at line 11. X291/fourRows
-  33408938 was cancelled at 256 GiB during paging. Await X291/balanced
-  33423701 at `1b6575d` after preemption. Preserve result_5.md. Keep 33403263. X291's application prerequisites passed
-  at `246fd2a`. Run the two final applications on the local warm cache.
-  Review the new four-row elimination.
+  it to 31 and Lean accepted that test. Preserve the correction.
+  X291/balanced 33423701 at `1b6575d` passed both checks. The four
+  compiled modules in X291balanced are installed and fresh. Verify
+  ordinary_table and ordinary_partner on the warm cache, then review
+  the new four-row elimination. Retain the completed run and 33403263.
 - [X274’s joint review](../X274/REVIEW.md) at `cb75ed9` accepted both
   mixed exclusions and their callers. X273 at `e1e225b` matches `abcd6dc`
   exactly. 33403879 verified all 29 roots. Identity took 7672 s with
