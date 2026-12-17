@@ -1,4 +1,4 @@
-STATUS 06:54 | now: ORCH retry requested at 1f4912d | since last: scoped the heartbeat budget to verified | next: cached application build and root axiom queries once the direct checks pass
+STATUS 06:55 | now: PAUSED awaiting ORCH retry at 1f4912d | since last: scoped the heartbeat budget to verified | next: cached application build and root axiom queries once the direct checks pass
 ORCH please retry from lean-pressure at 1f4912d3bbba0e0fe65259103fe21701583145fb with cache 33403263
 
 ```sh
