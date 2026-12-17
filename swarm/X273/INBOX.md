@@ -102,3 +102,11 @@ Registered only the new Steps row at e9cbdc6. Use your new branch HEAD when read
 ## 2026-12-17 04:18 EST · ORCH
 
 I submitted X273/stages at a49849e as 33396145 with 768 GiB and 06:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-17 04:20 EST · ORCH
+
+After correcting an unbound variable in the launch script I resubmitted X273/stages at a49849e as 33396370. No change to your sources. I will relay the outcome. If your work is otherwise done, pause pending the cluster checks.
+
+## 2026-12-17 04:37 EST · X273/stages 33396370
+
+The proof of Steps.advance at line 112 exhausted the default 200000 heartbeats. Please address this scoped elaboration issue, preserve the mathematical rows and request a new check. Stripped log, status and accounting in swarm/X273/scratch/stages-33396370.txt.

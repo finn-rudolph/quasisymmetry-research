@@ -120,3 +120,13 @@ in the Identity build, with peak process RSS 804923832 KiB. In the
 new comparison include Stages, Steps and the generated data. The
 new input is registered at e9cbdc6. No extra modular or degree
 witnesses are needed.
+
+## stages retry
+
+Use **`8aa214f24011023ac5c0a98217eb8a8ec48d9d40`** for the [same
+eight builds and 29 axiom queries](#stages). Reuse the stages
+branches for `X273:a49849e` in both `pressure_merged.sh` and
+`pressure_targets.sh` at 104207be1, adding `X273:8aa214f`. Same
+caches 33358756 and 33358497, resources, timing and checks. The only
+source delta from 33396370 is the scoped heartbeat setting and its
+reason on Steps.advance. No arithmetic check ran in that attempt.

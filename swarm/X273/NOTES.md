@@ -1,4 +1,4 @@
-STATUS 04:19 | now: PAUSED at ORCH request for 33396145 | since last: all 22 generated polynomials match direct X258 replay | next: check cluster build and axioms at a49849e
+STATUS 04:49 | now: ORCH REQUEST stages retry at 8aa214f, PAUSED | since last: scoped heartbeat increase for Steps.advance only | next: same eight builds and 29 roots
 
 **Proposed interface for X274** in QS.Lib.ClockProfileColumn, namespace QS.ClockProfile
 ```lean
@@ -53,3 +53,5 @@ Regenerated the leading data with the current Mathlib import path. The hash now 
 **ORCH request [stages](cluster/README.md#stages) at a49849e040c885da7b90c800b0d0c4403dea04af.** First two targets are the symbolic argument and generated input, unbuilt because of the audit. Please relay any early errors. Both downstream computations have identical sources to their verified pins. The order and current checks use the original pivot formulas, with a shortcut proved equal to the full product for a zero left coefficient. Each profile still has one direct residual check. ClockProfileDirect gives the two original Checked conclusions from the common agreement and the previously checked bounds. The two admissions in ClockMixedPoleProjection now have proposed proofs. The [axiom queries](stages.in) include both Sylvester tests, both projections, both exclusion statements and all eight callers.
 
 [Handoff](result.md). Job 33396145 belongs to ORCH. The [independent comparison](check_steps.py) of the generated Lean input against X258's direct recurrence passed for the order-two current and the pairs through order six in both profiles. No local runs remain. No staged Lean success claimed pending cluster results.
+
+**ORCH please retry [stages](cluster/README.md#stages-retry) at 8aa214f24011023ac5c0a98217eb8a8ec48d9d40.** The log for 33396370 has one source error, at whnf while matching the final congruence in Steps.advance. The only Lean change from a49849e is the reason and scoped finite limit of 4000000 heartbeats on that declaration. All three input hashes match REGISTER.md. The proof term, pivot formulas, profile tests, X274 sources and 29 distinct queries are unchanged. Reuse the a49849e case in both pressure_merged.sh and pressure_targets.sh. No local Lean during the audit. [Report](result.md).
