@@ -116,8 +116,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - X271/direct2 33392623 at `1db30a1` uses 33341256 after the direct
   eleventh-order test exhausted 768 GiB. X271 at `96383e8` applied X275’s mixed
   products and X276’s four N modules. 33392623 began paging at
-  1280 GiB at 08:05. X271/index 33416685 at `0cce738` tests the same
-  direct comparison with shared coefficient reads. If this succeeds
+  1280 GiB at 08:05. The queued test was replaced by
+  X271/grouped 33419023 at `a37c6df` with X262 and the two modules
+  from `0cce738` for direct comparison with shared coefficient reads. If this succeeds
   instead, supply AlgStarDirect.lean from that pin and its matching cache.
   Preserve result_2.md and review the new method.
   Return X271’s completed signed tests
@@ -182,7 +183,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   Lake confirmed the signed check requires recompilation with X262.
   Include the regrouping when scheduling the costly calculations
   individually before the combined cluster audit. Keep 33300010 and
-  the new 33417896 cache. Use the source and
+  the new 33417896 cache. X292/grouped 33419056 at `0607579`
+  and X271/grouped use that cache. Reuse the successes on the
+  combined revision. Apply the same dependency check to remaining jobs. Use the source and
   toolchain checks in [pressure_cache.py](cluster/pressure_cache.py).
   X262 at `3af5bb3` replaces 33 draft rows with 25. Include the
   [quartic input index entry](../X262/result.md#grouping-and-reuse).

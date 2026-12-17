@@ -1117,3 +1117,4 @@ report).
 | 12-17 08:48 | X271/grouped | SUB | 33419023 | a37c6df, targeted cached pressure build, 2 cores and 768 GiB, 08:00:00 on mit_preemptable. |
 | 12-17 08:48 | X292/grouped | REQ | - | 0607579. Refresh the isotropic proof after the Lake dependency check in 33417896. Requested 2 cores, 1024 GiB, 10:00:00. |
 | 12-17 08:48 | X292/grouped | SUB | 33419056 | 0607579, targeted cached pressure build, 2 cores and 1024 GiB, 10:00:00 on mit_preemptable. |
+| 12-17 08:49 | X271/index | OUT | 33416685 | Cancelled with cancel.sh while pending at 0 s, confirmed by sacct. No Slurm log was created. Replaced with 33419023 on the regrouped quartic inputs. The two X271 modules match exactly. |
