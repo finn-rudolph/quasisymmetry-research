@@ -38,14 +38,14 @@ include r
 theorem two (v z : A) :
     p.coeff 2 (v*z) = p.coeff 0 v*p.coeff 2 z+p.coeff 2 v*p.coeff 0 z := by
   have j : PowerSeries.coeff 1 (p.φ v) = 0 :=
-    p.right_odd r.side r.laws r.x 1 (by decide) _
+    p.right_odd r.side r.laws 1 (by decide) _
   have f : Finset.HasAntidiagonal.antidiagonal (2:ℕ) = {(0,2),(1,1),(2,0)} := rfl
   simp [coeff,map_mul,PowerSeries.coeff_mul,f,Finset.sum_insert,j]
 
 theorem four (v z : A) :
     p.coeff 4 (v*z) = p.coeff 0 v*p.coeff 4 z+p.coeff 2 v*p.coeff 2 z+p.coeff 4 v*p.coeff 0 z := by
   have j (v : A) : PowerSeries.coeff 1 (p.φ v) = 0 :=
-    p.right_odd r.side r.laws r.x 1 (by decide) _
+    p.right_odd r.side r.laws 1 (by decide) _
   have f : Finset.HasAntidiagonal.antidiagonal (4:ℕ) = {(0,4),(1,3),(2,2),(3,1),(4,0)} := rfl
   simp [coeff,map_mul,PowerSeries.coeff_mul,f,Finset.sum_insert,j,add_assoc]
 
@@ -53,9 +53,9 @@ theorem six (v z : A) :
     p.coeff 6 (v*z) = p.coeff 0 v*p.coeff 6 z+p.coeff 2 v*p.coeff 4 z+
       p.coeff 4 v*p.coeff 2 z+p.coeff 6 v*p.coeff 0 z := by
   have j (v : A) : PowerSeries.coeff 1 (p.φ v) = 0 :=
-    p.right_odd r.side r.laws r.x 1 (by decide) _
+    p.right_odd r.side r.laws 1 (by decide) _
   have m : PowerSeries.coeff 3 (p.φ v) = 0 :=
-    p.right_odd r.side r.laws r.x 3 (by decide) _
+    p.right_odd r.side r.laws 3 (by decide) _
   have f : Finset.HasAntidiagonal.antidiagonal (6:ℕ) =
       {(0,6),(1,5),(2,4),(3,3),(4,2),(5,1),(6,0)} := rfl
   simp [coeff,map_mul,PowerSeries.coeff_mul,f,Finset.sum_insert,j,m,add_assoc]

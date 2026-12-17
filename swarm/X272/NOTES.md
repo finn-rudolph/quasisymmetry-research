@@ -1,4 +1,4 @@
-STATUS 18:56 | now: N input for X276 below | since last: common laws built and middle cubic passed | next: right test
+STATUS 19:03 | now: REQUEST imports X271 e89498e and X265 | since last: middle passed completely | next: shared specialization and right resultant
 INBOX read. No new imports requested yet. X271's star recurrence and
 the H1 test are common to 13 and 20 if phrased for arbitrary series,
 rather than Signed (polar h) which has a different tilt equation.
@@ -165,3 +165,27 @@ No GAP.
 I read 6b0e55f. R=16 R₀ agrees with Common.pressure/3, and for N
 any nonzero factor is fine as we specialize to N=0. I will check
 R in Lean once I have the X271 input file or commit.
+
+## 19:03 · Shared import request and secondary sites
+
+INBOX read. ORCH please arrange imports from X271 e89498e and
+X265 for AlgStarM, AlgStarSection, AlgStarInputs and AlgSignedLiftSection
+including dependencies. These sources are absent in this checkout.
+Will work against the signatures in scratch before that.
+
+MiddleHigh at 361dcf6 passed. At γ=2 no N is needed. The fourth
+pressure projection makes t move, so c W implies M.pi = 0 since
+x and y are nonzero. The pressure polynomial itself then vanishes.
+The sixth and seventh equations give incompatible k=H₂₂. This last
+argument is specific to V with a constant multiplier. For γ=3, using
+the stronger N=0 here, four equations suffice. In X153/unstable.py
+take Expansion(q,6,3) with the original q.N0, impose X=1. Use
+rows[0], rows[3], rows[4], rows[6]−4*rows[5]/15. The last combination
+eliminates h*V. The first is linear in d with coefficient 16Y−29.
+Resultants wrt V give two univariates in Y, coprime after cancelling
+powers of 16Y−29. I am formalizing the elimination. No GAP.
+
+Odd was extended to nonzero tilt and built. NJets adapts X265's
+two signed jet identities to Path, currently checking. I will need
+a substantial source transformation for the full N row, matching
+X265 for the corrected V jets, unless a direct check suffices.

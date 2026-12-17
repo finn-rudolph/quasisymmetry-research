@@ -52,7 +52,7 @@ theorem odd_product {n : ℕ} (hn : Odd n)
   rw [sub_mul,mul_sub,mul_comm x (algebraMap ℂ A (χ y)),p.sub,p.sub,u,u,p.sub,scalar] at e
   linear_combination e
 
-theorem right_odd (g : w.Side χ 3) (f : w.Rules D) (hx : p.φ w.x = 0)
+theorem right_odd (g : w.Side χ 3) (f : w.Rules D)
     (n : ℕ) (hn : Odd n) : ∀ z, p.coeff n z = 0 := by
   let _ := charZero_of_injective_algebraMap (algebraMap ℂ K).injective
   let _ := charZero_of_injective_algebraMap (algebraMap ℂ (PowerSeries K)).injective
@@ -71,25 +71,31 @@ theorem right_odd (g : w.Side χ 3) (f : w.Rules D) (hx : p.φ w.x = 0)
     have scalar (k : ℂ) : p.coeff n (algebraMap ℂ A k) = 0 := by
       rw [coeff,p.φ.commutes,PowerSeries.algebraMap_apply,PowerSeries.coeff_C,ite_eq_right hn.pos.ne']
     have one : p.coeff n 1 = 0 := by simpa using scalar 1
-    have x : p.coeff n w.x = 0 := by rw [coeff,hx,map_zero]
+    have d (v : A) : (n:K)*p.coeff n v = p.coeff n (D v) := (p.deriv _ _).symm
+    have x : p.coeff n w.x = 0 := by
+      have ex := congrArg (PowerSeries.coeff n) (p.dx f)
+      rw [← map_mul] at ex
+      change p.coeff n (D w.x) = p.coeff n ((w.x-w.rate)*w.x) at ex
+      rw [← d,prod] at ex
+      simp only [rate,map_sub,map_mul,g.x,g.a,g.b,g.t,map_one,map_ofNat,map_zero] at ex
+      exact (mul_eq_zero.mp (show ((n:K)-2)*p.coeff n w.x = 0 by
+        linear_combination ex)).resolve_left n₂
     have c : p.coeff n w.c = 0 := by rw [coeff,p.c,map_zero]
     have l : p.coeff n w.l = 0 := by rw [coeff,p.l,map_zero]
-    have d (v : A) : (n:K)*p.coeff n v = p.coeff n (D v) := (p.deriv _ _).symm
     have ht := d w.t
     have hy := d w.y
     have hb := d w.b
     rw [f.dt] at ht
     rw [f.dy] at hy
     rw [f.db] at hb
-    have ha := p.axis hx f.core.1
-    have hs := p.axis hx f.core.2
-    rw [map_mul,map_ofNat,map_sub] at ha hs
-    have a := congrArg (PowerSeries.coeff n)
-      (sub_eq_zero.mp ((mul_eq_zero.mp ha).resolve_left (by norm_num)))
-    have s := congrArg (PowerSeries.coeff n)
-      (sub_eq_zero.mp ((mul_eq_zero.mp hs).resolve_left (by norm_num)))
-    change p.coeff n (D w.errA) = p.coeff n (w.speedA*w.errA) at a
-    change p.coeff n (D w.errS) = p.coeff n (w.speedS*w.errS+w.link*w.errA) at s
+    have axis {z : A} (hz : w.AxisIdeal z) : p.coeff n z = 0 := by
+      obtain ⟨i,j,k,rfl⟩ := hz
+      simp only [p.add,prod,x,c,l,g.x,g.c,g.l,map_zero,mul_zero,zero_mul,add_zero]
+    have ha := axis f.core.1
+    have hs := axis f.core.2
+    rw [prod,num,map_ofNat,mul_zero,add_zero,p.sub] at ha hs
+    have a := sub_eq_zero.mp ((mul_eq_zero.mp ha).resolve_left (by norm_num))
+    have s := sub_eq_zero.mp ((mul_eq_zero.mp hs).resolve_left (by norm_num))
     have A₀ : χ w.errA = 0 := by norm_num [errA,map_ofNat,g.a,g.y]
     have S₀ : χ w.errS = 0 := by norm_num [errS,map_ofNat,g.s,g.b,g.t,g.y]
     have L₀ : χ w.link = 0 := by norm_num [link,map_ofNat,g.a,g.s,g.b,g.t,g.y]
