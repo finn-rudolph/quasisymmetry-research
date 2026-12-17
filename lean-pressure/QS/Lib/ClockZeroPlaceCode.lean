@@ -44,15 +44,15 @@ def neg (a : Formula) := mul (num (-1)) a
 def sq (a : Formula) := power a 2
 def cube (a : Formula) := power a 3
 
-def n := x 2
-def ni := x 3
-def X := x 4
-def P := x 5
-def Q := x 6
-def μ := x 7
-def A := x 8
-def B := x 9
-def J := x 19
+def n := Formula.x 2
+def ni := Formula.x 3
+def X := Formula.x 4
+def P := Formula.x 5
+def Q := Formula.x 6
+def μ := Formula.x 7
+def A := Formula.x 8
+def B := Formula.x 9
+def J := Formula.x 19
 
 structure Model where
   x : Formula

@@ -21,8 +21,8 @@ open PressurePlace PressurePlace.Face ClockPhase Formula Cert RowLift
 noncomputable section
 
 def halves (i : ℕ) :=
-  if i < 5 then x i else if i < 12 then add (x i) (x (i+7)) else
-  if i < 19 then mul (num 2) (x i) else x i
+  if i < 5 then Formula.x i else if i < 12 then add (Formula.x i) (Formula.x (i+7)) else
+  if i < 19 then mul (num 2) (Formula.x i) else Formula.x i
 
 def halved (p : CPoly) := PressurePlace.Face.reduce (substitute halves 45 p).poly
 def halfOk (p : CPoly) := guards p && (substitute halves 45 p).safe
@@ -83,7 +83,7 @@ def lastThree : List Term :=
    ⟨opp signedN,(6,1,0),mul (num (-574)) J⟩]
 
 def obstruction :=
-  sum [prod [num 1491,J,x 39,power n 4],prod [num (-4074),D,power n 5],
+  sum [prod [num 1491,J,Formula.x 39,power n 4],prod [num (-4074),D,power n 5],
     prod [num 1635984,power n 7,Q],mul (num 10836) (power n 5)]
 
 def result := prod [num 4,add (mul (num 7185024) (power n 5)) (mul (num (-13)) obstruction)]
@@ -113,17 +113,17 @@ namespace Disk
 def project (i : ℕ) :=
   if i = 4 then translate (-1) 4 else
   if i < 31 then signed i else if i < 35 then zeroF else
-  if i < 39 then signed i else if i < 42 then x (i-17) else
-  if i = 42 then mul (power (x 1) 15) (x 20) else
-  if i = 43 then mul J (add (mul (power (x 1) 10) (x 21))
-    (neg (mul (power (x 1) 15) (x 20)))) else x (i-13)
+  if i < 39 then signed i else if i < 42 then Formula.x (i-17) else
+  if i = 42 then mul (power (Formula.x 1) 15) (Formula.x 20) else
+  if i = 43 then mul J (add (mul (power (Formula.x 1) 10) (Formula.x 21))
+    (neg (mul (power (Formula.x 1) 15) (Formula.x 20)))) else Formula.x (i-13)
 
 def row := cut Quartic.row42
 def valid := row.all (fun e => decide (e.2 < 256^48)) && (substitute project 48 row).safe
 def shifted := PressurePlace.Face.reduce (substitute project 48 row).poly
 def answer :=
-  prod [num 2,ni,sum [prod [num (-4),x 20,Q],mul (num (-4)) (x 21),
-    prod [num 1491,J,x 39,power n 5],prod [num (-4074),D,power n 6],
+  prod [num 2,ni,sum [prod [num (-4),Formula.x 20,Q],mul (num (-4)) (Formula.x 21),
+    prod [num 1491,J,Formula.x 39,power n 5],prod [num (-4074),D,power n 6],
     prod [num 1095444,power n 8,Q],mul (num 10836) (power n 6)]]
 
 def weight := weights (1,0,0) (1,0,0) (-4,0,0) kt

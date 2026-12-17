@@ -30,7 +30,7 @@ def coords := [(0,times (v 0) Tilt.P),(1,neg (times (v 1) Tilt.P)),
   (52,v 53),(53,v 54),(54,v 55),(55,v 56),(56,v 57)]
 
 def step (p : Packed) := p.diff coords [2,3,39]
-def spin := times Tilt.J (plus (times (sq (v 0)) PhaseSlow.Z) (neg Tilt.p₀))
+def spin := times Tilt.J (plus (times (Packed.sq (v 0)) PhaseSlow.Z) (neg Tilt.p₀))
 
 def subs := [(4,Tilt.x₀)] ++ ((List.range 6).map fun i => (5+i,step^[i] Tilt.p₀)) ++
   ((List.range 6).map fun i => (12+i,step^[i] spin))
@@ -39,10 +39,10 @@ def Q₂ := Packed.raw jet_Q2_0
 def R := plus (plus (Packed.raw jet_C32_0) (neg (times Tilt.mult Q₂)))
   (Packed.prod [const (-16),Tilt.J,Packed.raw jet_Q2_1])
 
-def coef := plus (times (const 40) (sq (v 2))) (plus (Packed.prod [const 48,v 2,PhaseSlow.Z,Tilt.J])
-  (times (const 12) (sq Tilt.S)))
+def coef := plus (times (const 40) (Packed.sq (v 2))) (plus (Packed.prod [const 48,v 2,PhaseSlow.Z,Tilt.J])
+  (times (const 12) (Packed.sq Tilt.S)))
 
-def E := plus (Packed.raw jet_Q3_0) (times (sq (v 1)) (plus (times (const 20) (Packed.raw jet_Q2_2))
+def E := plus (Packed.raw jet_Q3_0) (times (Packed.sq (v 1)) (plus (times (const 20) (Packed.raw jet_Q2_2))
   (plus (Packed.prod [const (-56),Tilt.S,Packed.raw jet_Q2_1]) (neg (times coef Q₂)))))
 
 def positions := [0,1,2,3,39,40] ++ (List.range 20).map (19+·) ++ (List.range 12).map (46+·)
@@ -82,7 +82,7 @@ def lowR : Model := ⟨num 3,P,num 1,num 3,num 3,num 1⟩
 def highR : Model := ⟨num 6,P,prod [num 15,J,ni],num 1,num 1,num 2⟩
 
 def normal (b : Formula) : Model := ⟨num 1,neg P,Q,num 1,num 1,b⟩
-def obstruction := sum [mul (num 3) (x 26),mul J (sq (x 35)),prod [num (-2),n,Q]]
+def obstruction := sum [mul (num 3) (Formula.x 26),mul J (sq (Formula.x 35)),prod [num (-2),n,Q]]
 def q0 := prod [num 4,n,obstruction]
 def r0 := mul (num 4) (add (mul (poly P [3,26,-8]) obstruction) (prod [num (-168),n,Q]))
 

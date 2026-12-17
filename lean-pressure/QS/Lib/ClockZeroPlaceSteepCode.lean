@@ -23,12 +23,12 @@ def poly (t : Formula) : List ℤ → Formula
   | [] => zeroF
   | a :: l => add (num a) (mul t (poly t l))
 
-def H := add (sq (x 35)) (prod [num (-3),J,x 26])
-def D := sum [mul (num (-4)) (x 25),mul (num 2) (x 27),neg (x 37)]
-def osc := neg (prod [J,x 39,ni])
+def H := add (sq (Formula.x 35)) (prod [num (-3),J,Formula.x 26])
+def D := sum [mul (num (-4)) (Formula.x 25),mul (num 2) (Formula.x 27),neg (Formula.x 37)]
+def osc := neg (prod [J,Formula.x 39,ni])
 
 def translate (e : ℤ) (i : ℕ) :=
-  if i = 4 then add X (prod [num e,J,n,sq (x 1)]) else x i
+  if i = 4 then add X (prod [num e,J,n,sq (Formula.x 1)]) else Formula.x i
 def moved (e : ℤ) (p : CPoly) := PressurePlace.Face.reduce (substitute (translate e) 45 p).poly
 def moveOk (e : ℤ) (p : CPoly) := guards p && (substitute (translate e) 45 p).safe
 
@@ -47,7 +47,7 @@ def last (e : Vec) := weights e dt (-2,-1,0) dt
 def low := weights 0 dt rt dt
 
 def input (x b : Formula) : Model :=
-  ⟨x,add x (neg P),Q,num 1,num 1,b⟩
+  ⟨x,add Formula.x (neg P),Q,num 1,num 1,b⟩
 def drop (x b : Formula) : Model := ⟨x,neg P,Q,num 1,num 1,b⟩
 def top := input (num 1) B
 def sub := drop (num 0) B
