@@ -1,0 +1,26 @@
+cluster_out.py copy of job 33358497 (request X274/shared), 12-16 23:23 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33358497|X274-shared|mit_preemptable|COMPLETED|0:0|00:43:52|03:00:00|2026-12-16T22:35:42|2026-12-16T23:19:34|0|node2414|2|256G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X274/shared/slurm-%j.out
+33358497.batch|batch||COMPLETED|0:0|00:43:52||2026-12-16T22:35:42|2026-12-16T23:19:34||node2414|2||46501940K||
+33358497.extern|extern||COMPLETED|0:0|00:43:52||2026-12-16T22:35:42|2026-12-16T23:19:34||node2414|2||||
+
+== Slurm log slurm-33358497.out (1354 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X274/shared/slurm-33358497.out
+host node2414 job 33358497 restart 0 start 2026-12-16T22:35:44-05:00 checkout c8698469e: swarm/ORCH/cluster/pressure_merged.sh X274 afd60759f8316aa698febf222eb9555fa48caf7e targets shared
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X274/shared afd60759f8316aa698febf222eb9555fa48caf7e, attempt run-33358497-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33342434, 2 threads, address limit (KiB) unlimited
+Building QS.Lib.ClockProfileShared QS.Lib.ClockSylvesterSound
+Build completed successfully (7561 jobs).
+wall 117.80 s, user 26.26 s, system 5.93 s, largest process RSS 1747532 KiB
+Building QS.Lib.ClockSylvesterApplication
+Build completed successfully (7565 jobs).
+wall 2435.18 s, user 2232.02 s, system 162.45 s, largest process RSS 39513388 KiB
+'QS.ClockProfile.Witness.fastTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockProfile.Witness.linearTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockProfile.Kind.fast_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockProfile.Kind.linear_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Target checks X274 afd60759f8316aa698febf222eb9555fa48caf7e passed.
+rc=0 end 2026-12-16T23:19:34-05:00

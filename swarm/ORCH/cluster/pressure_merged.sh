@@ -250,6 +250,20 @@ case ${3:-audit} in
                attempt=$(sed -n "s/^X273\/direct 1ab9c7a[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
                [[ $attempt =~ ^[0-9]+$ ]]
                cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
+             X286:7181fbe) job=X286/extra
+               cache_job=33353090
+               cache_root=$repo/../out/X272/right2
+               grep -Fq "oom_kill event" "$cache_root/slurm-$cache_job.out"
+               attempt=$(sed -n "s/^X272\/right2 9f19ad1[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
+             X272:2d499bb) job=X272/orders
+               cache_job=33348417
+               cache_root=$repo/../out/X272/eighth
+               grep -Fq "Target checks X272 4644005" "$cache_root/slurm-$cache_job.out"
+               attempt=$(sed -n "s/^X272\/eighth 4644005[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
