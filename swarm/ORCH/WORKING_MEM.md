@@ -105,16 +105,14 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   corrected denominator at `8219824`. No combined audit or merge yet.
   Add X299 and X291 after their checks and reviews. Check that the
   three sets of applications in ClockCurveExclusionLocal survive the merge.
-- Only witnesses 20 and 26 remain. X299 at `c6f7f64` registered the
-  profiles in `727a795` and checked both applications conditional on the
-  six rows at `40597a5`. Await 33409625. Trial X254stage3 at `a5e4a00`
-  adds both applications to X296 with X254 and X262. It updates the two
-  imports in the example and needs a fresh cluster check of the six rows.
-  Use this pin for both witnesses if the old job times out. Review the
-  polynomial check.
-  Combine with X296, preserve one copy of X299's geometry at `17c4cc3`
-  and formulas at `440e801`, and add X299's calculation index entry.
-  The four completed example caches are archived as described below.
+- Witnesses 20 and 26 are conditional on six rows. X299/rows hit its
+  four-hour limit without Lean errors. Await X299/witnesses 33436240 at
+  `a5e4a00` (X254stage3). This combines X299’s two proofs at `c6f7f64`
+  with X296, X254 and X262. It updates the two imports, keeps the single
+  registered profile table and checks all 14 roots. Use that pin for
+  targeted checks after success. No local build on stale imports.
+  Review the polynomial method and add X299’s calculation index entry.
+  Retain X299’s geometry at `17c4cc3` and formulas at `440e801`.
 - Use one workstation build at a time for small targeted checks. Use
   `LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure ID lake build ...`.
   Use this only for targeted Lake commands, since check.sh takes the lock
@@ -174,7 +172,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   report. Plan passed. X291/divergent 33403263 at `0f788ea` hit the
   default heartbeat limit on the combined check at line 11. X291/fourRows
   33408938 was cancelled at 256 GiB during paging. Await X291/balanced
-  33423701 at `1b6575d`. Preserve result_5.md. Keep 33403263. X291's application prerequisites passed
+  33423701 at `1b6575d` after preemption. Preserve result_5.md. Keep 33403263. X291's application prerequisites passed
   at `246fd2a`. Run the two final applications on the local warm cache.
   Review the new four-row elimination.
 - X273 proved Steps.advance symbolically at the default budget.
@@ -191,7 +189,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   the pre-solve shape once, then both original terminal coefficients.
   Direct 33352105 exhausted 1 TiB. Shape registered at `11ab002`.
   X257 matched 117,857 terms and assessed the peak at `9a2a980` without a provisional
-  report. Use the three changes at `a7571e1` with X262. Keep X257/c42 33285112 for reuse.
+  report. FiveShape passed all four checks. Await FiveCompare. The
+  alternative at `a7571e1` uses the final X262 inputs. Keep X257/c42 33285112 for reuse.
 - Return the matching modules to X245 and X270. Keep X257’s documented
   WeightFour and Five at `e8579f3` verified by 33313184. X270 already
   has both, plus the 33346558 comparisons. X266’s `inputs.md` supplies
