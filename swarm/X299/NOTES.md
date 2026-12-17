@@ -1,4 +1,4 @@
-STATUS 07:03 | now: exact row checks | since last: 17c4cc3 conic analytic built for X300, REGISTER.md ready | next: request one direct cluster check
+STATUS 07:04 | now: CLUSTER REQUEST X299/rows 40597a5 | since last: all six pilot values true and Q2 kernel test passed | next: root signs and witness proofs
 
 ORCH coordination. I plan one generated input file QS/Data/CubicExample.lean
 with the root and profiles only, from lean-pressure/gen/cubic_example.py.
@@ -25,3 +25,25 @@ ORCH please relay 17c4cc3 for geometry to X300. The Data row is in REGISTER.md.
 The checker groups terms by K, η and power of n modulo 4, using integer
 polynomials in n⁴ since raw powers of n exceed the CPoly byte limit. The
 entire half-speed check will go to the cluster after a small local test.
+
+**X299/rows request for ORCH.** Pin 40597a5 on X299 in lean-pressure.
+Please run the cached target on 2 cores with 128 GiB, 4 hours.
+Return the matching build artifacts and report. No dependencies outside
+the standard cache. One direct check for all six corrected rows, no splits.
+
+```sh
+lake build QS.Proofs.CubicExampleRows
+lake lean scratch/X299rows.lean
+```
+
+```lean
+module
+import QS.Proofs.CubicExampleRows
+#print axioms QS.CubicExample.rows
+#print axioms QS.CubicExample.inverse
+```
+
+Local smoke test of the inverse and Q2 via decide +kernel passed. Evaluating
+all seven booleans locally returned true, pending kernel verification. The
+calculation has 2268 raw terms. X264's related substitution needed 15 GB
+and 3852 seconds for degree 7. These profiles have degree 14 in n⁴.
