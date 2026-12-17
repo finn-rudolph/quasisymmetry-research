@@ -721,3 +721,4 @@ report).
 | 12-16 19:40 | X229/det | SUB | 33342476 | fbab67f, targeted cached pressure build, 4 cores and 1024 GiB, 12:00:00 on mit_preemptable. |
 | 12-16 19:45 | X245/trim | REQ | - | 4035d0c. Q5 on the matched Taylor representatives and the identical three projections with the 33313838 prerequisites and the same allocation. Requested 2 cores, 800 GiB, 05:00:00. |
 | 12-16 19:45 | X245/trim | SUB | 33343084 | 4035d0c, targeted cached pressure build, 2 cores and 800 GiB, 05:00:00 on mit_preemptable. |
+| 12-16 19:49 | X275/mixed | REQ | - | 3cda252. Both signed products via one direct degree 15 and one direct degree 16 test with all four axiom roots per X275 NOTES. Requested 2 cores, 128 GiB, 02:00:00. |

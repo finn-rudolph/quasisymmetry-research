@@ -366,6 +366,10 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Data.ClockHarmonicMatchedLast)
     roots=(QS.ClockCurve.Curve.Harmonic.Matched.checkQ5) ;;
+  X275:3cda252)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.AlgStarMixed QS.Data.AlgStarMixed)
+    roots=(QS.ParticularAlg.Fast.Branch.Signed.StarSeries.{Mixed.zeroV_check,Mixed.withPole_check,Mixed.gives,Constraints.products}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
