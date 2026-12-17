@@ -8,7 +8,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
 /-! Shifted Riccati at a pole of F. The large signed component of p,Y
-determines the sign. At a zero of K we first prove that Kp is a unit.
+determines the sign. At a zero of K we first rule out Kp tending to zero.
 Thus bounded G gives (p-jY)/K regular even before estimating the shift. -/
 
 @[expose] public section
@@ -159,10 +159,16 @@ theorem unit_signed (hb : Bad u v) (hu : v.o u.K = 0) : ∃ j : ℂ, Signed u v 
   refine ⟨j,hj,hp,v.div_mem ?_ hu.le⟩
   simpa only [mul_inv_cancel_right₀ hn] using v.reg.mul_mem hq hh'.regular
 
-theorem Kp_unit (hb : Bad u v) (hz : v.small u.K) (ha : u.A ∈ v.reg) :
+theorem Kp_not_small (hb : Bad u v) (hz : v.small u.K) :
     ¬ v.small (u.K*u.p) := by
   intro hp
   obtain ⟨a,hs⟩ := h.point hb
+  have ha : u.A ∈ v.reg := by
+    have hh := v.reg.sub_mem (v.reg.mul_mem (ofNat_mem _ 2) hp.regular)
+      (hs.Dreg h.K hz.regular)
+    rw [u.speed_form,← mul_assoc,sub_sub_cancel] at hh
+    simpa only [map_mul,map_ofNat,mul_div_cancel_left₀ _
+      (mul_ne_zero two_ne u.cn)] using v.div_const hh (2*u.n)
   obtain ⟨b,hb'⟩ := hs.residue h.angle ha
   have hn := u.cn
   have hk := u.nK
@@ -197,9 +203,9 @@ theorem Kp_unit (hb : Bad u v) (hz : v.small u.K) (ha : u.A ∈ v.reg) :
   exact v.reg.mul_mem (v.const _) (hs.divide h.K hz hd
     (sub_mem h.angle (C_mem _ _)) hb')
 
-theorem zero_signed (hb : Bad u v) (hz : v.small u.K) (ha : u.A ∈ v.reg) :
+theorem zero_signed (hb : Bad u v) (hz : v.small u.K) :
     ∃ j : ℂ, Signed u v j := by
-  have hkp := h.Kp_unit hb hz ha
+  have hkp := h.Kp_not_small hb hz
   have hp : u.p ∉ v.reg := fun he => hkp (hz.mul he)
   have hg := (h.ordinary hb.1).2
   obtain ⟨j,hj,ht⟩ := ratio_sign u hp hg

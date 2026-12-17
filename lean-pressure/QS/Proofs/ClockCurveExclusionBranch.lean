@@ -170,6 +170,8 @@ theorem Common.rational_A (h : u.Common r L) (hd : u.d₀ = 3) (hv : v.o u.z = 0
 theorem Common.multiple (h : u.Common r L) (hv : v.o u.z = 0)
     (he : u.IrregularAt v) (ho : u.F ∉ v.reg) (hl : u.LaurentKG r L)
     (ht : u.LaurentA r L) (hd : u.d₀ = 33/16) : False := by
+  -- The Laurent hypothesis alone places every F pole over a zero of K.
+  clear hd
   have H : PhaseTest.Frame u r L := ⟨h,u.real_g.mpr he.2.1,hl,ht.rational⟩
   exact H.multiple ⟨hv,ho⟩ ht
 
@@ -178,16 +180,7 @@ theorem Common.residue (h : u.Common r L) (hv : v.o u.z = 0)
     (he : u.IrregularAt v) (ho : u.F ∉ v.reg) (hl : u.LaurentKG r L)
     (hA : u.A ∈ adjoin ℂ {u.z}) (hd : u.d₀ = 3) : False := by
   have H : PhaseTest.Frame u r L := ⟨h,u.real_g.mpr he.2.1,hl,hA⟩
-  apply H.residue ⟨hv,ho⟩ hd
-  intro w hw
-  have hk := (w.mem.mp (H.ordinary hw.1).1).resolve_left u.nK
-  refine hk.eq_or_lt.elim Eq.symm fun hz => ?_
-  rw [K,w.law.pow u.nk] at hz
-  have hz' : 0 < w.o u.k := pos_of_mul_pos_right hz (by norm_num)
-  have hi := (u.first_zero he.1 w hw.1 hz').2.2.2.resolve_left hw.2
-  rcases hi.2.2 with ⟨_,he',_⟩ | ⟨he',_⟩
-  · norm_num [hd] at he'
-  exact (hz'.ne' he').elim
+  exact H.residue ⟨hv,ho⟩ hd
 
 theorem Common.clean (h : u.Common r L) : u.Clean := by
   have hf : u.Full := fun w => ⟨r,L,h w⟩

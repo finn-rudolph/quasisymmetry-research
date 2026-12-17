@@ -3,6 +3,7 @@ module
 public import QS.Lib.ClockPhaseGlobal
 public import QS.Lib.ClockPhaseZero
 public import QS.Lib.ClockPhaseUnit
+public import QS.Lib.ClockPhaseSlowResult
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
@@ -10,7 +11,8 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
 /-! Two uses of the same pole count. In the Laurent case poles must
-be over K=0. In the other case all poles have the same unit value. -/
+be over K=0. In the other case all poles have the value 4I₂², since a pole over
+K=0 forces I₂=0. -/
 
 @[expose] public section
 
@@ -54,23 +56,35 @@ theorem Frame.multiple (h : Frame u r L) (hp : Bad u v) (ht : u.LaurentA r L) : 
   intro w hw
   have ha := laurent_regular ht hw.1
   have hz := bad_zero h hw ha
-  obtain ⟨j,hj⟩ := h.zero_signed hw hz ha
+  obtain ⟨j,hj⟩ := h.zero_signed hw hz
   refine ⟨j,hj,?_⟩
   by_cases hd : w.small (derivative ℂ u.K)
   · exact Or.inl ⟨hd,hz⟩
-  obtain ⟨hg,hq,_⟩ := zero_test h hw hj ⟨hz,hd⟩ ha (u.real_g.mp h.real)
+  obtain ⟨hg,hq,_⟩ := zero_test h hw hj ⟨hz,hd⟩ (u.real_g.mp h.real)
   exact Or.inr ⟨hg,hq⟩
 
-theorem Frame.residue (h : Frame u r L) (hp : Bad u v) (hd : u.d₀ = 3)
-    (hu : ∀ w, Bad u w → w.o u.K = 0) : False := by
+theorem Frame.at_residue (h : Frame u r L) (hp : Bad u v) (hd : u.d₀ = 3) :
+    Near v u.K (4*(u.d.profiles.I₂:ℂ)^2) ∧ ∃ j, Signed u v j ∧
+      ((v.small (derivative ℂ u.K) ∧ v.small u.K) ∨ (v.small u.G ∧ v.small (PhaseTest.q u j/u.K))) := by
+  have hb := u.real_g.mp h.real
+  rcases ((v.mem.mp (h.ordinary hp.1).1).resolve_left u.nK).eq_or_lt with hu|hz
+  · obtain ⟨j,hj⟩ := h.unit_signed hp hu.symm
+    obtain ⟨hk,he⟩ := unit_test h hp hu.symm hj hb hd
+    exact ⟨hk,j,hj,Or.inr he⟩
+  have hz' : v.small u.K := Or.inr hz
+  obtain ⟨j,hj⟩ := h.zero_signed hp hz'
+  have hv (hi : (u.d.profiles.I₂:ℂ) = 0) : Near v u.K (4*(u.d.profiles.I₂:ℂ)^2) := by
+    simpa only [hi,zero_pow (by decide : 2 ≠ 0),mul_zero,Near.zero] using hz'
+  by_cases hm : v.small (derivative ℂ u.K)
+  · have hi := (PhaseSlow.slow_test h hp hj hz' hm).2
+    exact ⟨hv hi,j,hj,Or.inl ⟨hm,hz'⟩⟩
+  obtain ⟨hg,hq,hi⟩ := zero_test h hp hj ⟨hz',hm⟩ hb
+  exact ⟨hv hi,j,hj,Or.inr ⟨hg,hq⟩⟩
+
+theorem Frame.residue (h : Frame u r L) (hp : Bad u v) (hd : u.d₀ = 3) : False := by
   apply exclude h hp (k := 4*(u.d.profiles.I₂:ℂ)^2)
-  refine ⟨by rw [map_mul,map_ofNat,map_pow,Complex.conj_ofReal],?_,?_⟩
-  · intro w hw
-    obtain ⟨j,hj⟩ := h.unit_signed hw (hu w hw)
-    exact (unit_test h hw (hu w hw) hj (u.real_g.mp h.real) hd).1
-  intro w hw
-  obtain ⟨j,hj⟩ := h.unit_signed hw (hu w hw)
-  exact ⟨j,hj,Or.inr (unit_test h hw (hu w hw) hj (u.real_g.mp h.real) hd).2⟩
+  exact ⟨by rw [map_mul,map_ofNat,map_pow,Complex.conj_ofReal],
+    fun _ hw => (h.at_residue hw hd).1,fun _ hw => (h.at_residue hw hd).2⟩
 
 end
 end QS.ClockCurve.Curve.PhaseTest

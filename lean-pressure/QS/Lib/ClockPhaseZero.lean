@@ -24,7 +24,7 @@ variable {u : Curve} {v w : Place} {a b d j r L : ℂ} {f g t : Ser}
 open PressurePlace.Face
 
 theorem simple_speed (h : Frame u r L) (hp : Bad u v) (hs : Signed u v j)
-    (hz : Simple v u.K) (ha : u.A ∈ v.reg) :
+    (hz : Simple v u.K) :
     ∃ m : ℂ, m ≠ 0 ∧ m+1 ≠ 0 ∧ Near v (derivative ℂ u.K) (-(2*m*(j*u.n))) ∧
       Near v (u.K*u.x) ((m+1+m)*(j*u.n)) ∧ Near v (u.K*u.p) ((m+1)*(j*u.n)) := by
   obtain ⟨a,hw⟩ := h.point hp
@@ -42,7 +42,7 @@ theorem simple_speed (h : Frame u r L) (hp : Bad u v) (hs : Signed u v j)
     convert hx using 1
     · rw [canceled,shift]
       field_simp [u.nK]
-      <;> ring
+      ring
     · ring
   have hy : Near v (u.K*u.p) ((m+1)*(j*u.n)) := by
     have hh := hx'.add (hd.mul (Near.const v (2:ℂ)⁻¹))
@@ -54,13 +54,13 @@ theorem simple_speed (h : Frame u r L) (hp : Bad u v) (hs : Signed u v j)
   refine ⟨m,div_ne_zero (neg_ne_zero.mpr hn) nh,?_,hd,hx',hy⟩
   intro he
   rw [he,zero_mul] at hy
-  exact h.Kp_unit hp hz.1 ha (Near.zero.mp hy)
+  exact h.Kp_not_small hp hz.1 (Near.zero.mp hy)
 
 theorem zero_test (h : Frame u r L) (hp : Bad u v) (hs : Signed u v j)
-    (hz : Simple v u.K) (ha : u.A ∈ v.reg) (hb : u.B = 0) :
+    (hz : Simple v u.K) (hb : u.B = 0) :
     v.small u.G ∧ v.small (q u j/u.K) ∧ (u.d.profiles.I₂:ℂ) = 0 := by
   obtain ⟨a,hw⟩ := h.point hp
-  obtain ⟨m,hm,hm',hd,hx,hp'⟩ := simple_speed h hp hs hz ha
+  obtain ⟨m,hm,hm',hd,hx,hp'⟩ := simple_speed h hp hs hz
   obtain ⟨b,hq⟩ := hw.residue (div_mem (h.q j) h.K) hs.bound
   have hj : j ≠ 0 := by intro e; have hh := hs.sq; simp [e] at hh
   let Z := b/(j*u.n)
