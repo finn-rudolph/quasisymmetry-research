@@ -1,0 +1,76 @@
+cluster_out.py copy of job 33396655 (request X289/jets), 12-17 04:44 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33396655|X289-jets|mit_preemptable|FAILED|1:0|00:12:24|02:00:00|2026-12-17T04:31:41|2026-12-17T04:44:05|0|node1319|4|48G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X289/jets/slurm-%j.out
+33396655.batch|batch||FAILED|1:0|00:12:24||2026-12-17T04:31:41|2026-12-17T04:44:05||node1319|4||13718476K||
+33396655.extern|extern||COMPLETED|0:0|00:12:24||2026-12-17T04:31:41|2026-12-17T04:44:05||node1319|4||||
+
+== Slurm log slurm-33396655.out (5545 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X289/jets/slurm-33396655.out
+host node1319 job 33396655 restart 0 start 2026-12-17T04:31:44-05:00 checkout 6c93c54c1: swarm/ORCH/cluster/pressure_merged.sh X289 e026d4ccd26077c0985aa8c72d83badec49b5e7d targets jets
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X289/jets e026d4ccd26077c0985aa8c72d83badec49b5e7d, attempt run-33396655-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33392957, 4 threads, address limit (KiB) unlimited
+Building QS.Lib.ClockZeroPlaceJets
+✔ [7604/7697] Built QS.Lib.ParticularPlaceOpenBounds (12s)
+✔ [7606/7697] Built QS.Lib.ClockCurveExclusionFractionEnd (6.5s)
+✔ [7608/7697] Built QS.Lib.ParticularPlaceReduce (5.5s)
+✔ [7610/7697] Built QS.Lib.ParticularPlaceSignedEval (21s)
+✔ [7612/7697] Built QS.Lib.ClockCurveExclusionHalfTop (7.5s)
+✔ [7614/7697] Built QS.Lib.ParticularPlaceNominal (8.3s)
+✔ [7616/7697] Built QS.Lib.ClockCurveExclusionOrder (8.5s)
+✔ [7618/7697] Built QS.Lib.ClockCurveExclusionSecondHalf (8.8s)
+✔ [7619/7697] Built QS.Lib.ParticularPlaceLoss (8.1s)
+✔ [7622/7697] Built QS.Lib.ClockCurveBranchLayer (6.5s)
+✔ [7624/7697] Built QS.Lib.ParticularPlaceFirst (13s)
+✔ [7626/7697] Built QS.Lib.ClockCurveBranchArithmetic (7.5s)
+✔ [7628/7697] Built QS.Lib.ParticularPlaceFirstTest (9.6s)
+✔ [7630/7697] Built QS.Lib.ClockCurveBranchCode (8.3s)
+✔ [7632/7697] Built QS.Lib.ClockCurveBranchRow (6.7s)
+✔ [7634/7697] Built QS.Lib.ClockCurveBranchModel (5.5s)
+✔ [7636/7697] Built QS.Lib.ParticularPlaceSecond (18s)
+✔ [7638/7697] Built QS.Lib.ClockCurveBranchJets (7.2s)
+✔ [7640/7697] Built QS.Lib.ClockCurveBranchChecks (7.5s)
+✔ [7641/7697] Built QS.Lib.ParticularPlaceSecondTest (7.2s)
+✔ [7644/7697] Built QS.Lib.ClockCurveBranchModes (7.6s)
+✔ [7645/7697] Built QS.Lib.ClockCurveBranchGoals (7.5s)
+✔ [7648/7697] Built QS.Lib.ClockCurveBranchInput (7.9s)
+✔ [7649/7697] Built QS.Lib.ParticularPlaceFour (15s)
+✔ [7651/7697] Built QS.Lib.ClockCurveBranchRules (9.6s)
+✔ [7654/7697] Built QS.Lib.ClockPhaseChecks (28s)
+✔ [7656/7697] Built QS.Lib.ClockCurveBranchShort (45s)
+✔ [7658/7697] Built QS.Lib.ClockCurveBranchApply (8.9s)
+✔ [7660/7697] Built QS.Lib.ClockCurveBranchUse (10s)
+✔ [7662/7697] Built QS.Lib.ClockCurveBranchFrame (8.3s)
+✔ [7664/7697] Built QS.Lib.ClockCurveBranchIntegral (7.1s)
+✔ [7666/7697] Built QS.Lib.ClockCurveBranchApprox (9.0s)
+✔ [7668/7697] Built QS.Lib.ClockCurveBranchMiddle (7.9s)
+✔ [7670/7697] Built QS.Lib.ClockCurveBranchInduct (9.8s)
+✔ [7672/7697] Built QS.Lib.ClockCurveBranchHalfSeed (9.7s)
+✔ [7674/7697] Built QS.Lib.ClockCurveBranchLaurent (8.5s)
+✔ [7676/7697] Built QS.Lib.ClockCurveBranchCompare (10s)
+✔ [7678/7697] Built QS.Lib.ClockCurveBranchRational (7.6s)
+✔ [7680/7697] Built QS.Lib.ClockPhaseLocal (8.3s)
+✔ [7682/7697] Built QS.Lib.ClockPhaseShift (8.6s)
+✔ [7684/7697] Built QS.Lib.ClockPhaseLimits (6.5s)
+✔ [7686/7697] Built QS.Lib.ClockPhaseSubstitution (10s)
+✔ [7688/7697] Built QS.Lib.ClockPhaseJets (8.3s)
+✖ [7690/7697] Building QS.Lib.ClockZeroPlaceWeights (7.9s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X289/jets/run-33396655-0/project/lean-pressure/QS/Lib/ClockZeroPlaceWeights.lean -o ~/orcd/scratch/orch/out/X289/jets/run-33396655-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/ClockZeroPlaceWeights.olean -i ~/orcd/scratch/orch/out/X289/jets/run-33396655-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/ClockZeroPlaceWeights.ilean -c ~/orcd/scratch/orch/out/X289/jets/run-33396655-0/project/lean-pressure/.lake/build/ir/QS/Lib/ClockZeroPlaceWeights.c --setup ~/orcd/scratch/orch/out/X289/jets/run-33396655-0/project/lean-pressure/.lake/build/ir/QS/Lib/ClockZeroPlaceWeights.setup.json --json
+error: QS/Lib/ClockZeroPlaceWeights.lean:55:10: Invalid field `zpow`: The environment does not contain `QS.MomentField.IsOrder.zpow`, so it is not possible to project the field `zpow` from an expression
+  v.law
+of type `MomentField.IsOrder v.o`
+error: QS/Lib/ClockZeroPlaceWeights.lean:52:87: unsolved goals
+l : Scales
+v : Place
+a : Vec
+⊢ v.o (l.k ^ a.1) + v.o (l.t ^ a.2.1) + v.o (l.r ^ a.2.2) = l.order v a
+✔ [7692/7697] Built QS.Lib.ClockPhaseProfiles (8.5s)
+✔ [7694/7697] Built QS.Lib.ClockPhaseSlots (8.6s)
+Some required targets logged failures:
+- QS.Lib.ClockZeroPlaceWeights
+error: build failed
+Command exited with non-zero status 1
+wall 679.84 s, user 584.47 s, system 52.96 s, largest process RSS 3162788 KiB
+rc=1 end 2026-12-17T04:44:04-05:00
