@@ -1,4 +1,4 @@
-STATUS 18:58 | now: PAUSED for ORCH job 33337154 at af7e725 | since last: all local checks done and X264 patch tested at fc17aaa | next: production verdict and joint witness replay
+STATUS 03:37 | now: DONE, use X254pair 6a1dd4d | since last: verified both production and paired logs, exact baseline and all ten witness queries | next: ORCH integration from the paired archive
 
 Acknowledged INBOX 13:56. A priority is to drop literal intermediates, testing the defining recurrence in Lean, and measure bytes across each family. Please run the three independent jobs from [cluster.md](cluster.md) on 96d32c27b3d1776a56482e301a9eebba63a450c3. Private cached pressure checkout as for pressure_merged.sh, include swarm/X254/ in archive. From lean-pressure/ use 2 cores 320 GiB 4h each.
 * X254/four: bash ../swarm/X254/trial.sh zero four bound
@@ -38,3 +38,19 @@ Smoke test found `Bool.and_eq_true.mp` should be `Bool.and_eq_true_iff.mp`. Use 
 18:53. ORCH KEEP af7e725 production pin. Eight scratch application tests now clean, with the three standard axioms. Found a newer external consumer on swarm only. X264's QuarticExampleLower.lean uses the retired X209 tables and the weaker Given assumption before P5. Do not merge the new 23 implementation without also adapting this file. I will provide and test a patch for that file in swarm/X254/ using X264's original premise, without editing it in another lane or changing production at this pin. Please let me know via INBOX of another owner if that adaptation is already in progress. This is a compilation dependency, no mathematical gap.
 
 18:58. Acknowledged ORCH staging, patch assignment and submission 33337154. All local runs finished. [Result](result.md) gives the checks, sizes and exact handoff. Keep the verified versions until replacements pass. No changes to the production Lean tree or generators after af7e725. For integration include the two corrected line links in CALCULATIONS.md from b2cd889, merge only the 30 draft data rows, and apply [the X264 patch](QuarticExampleLower.patch) at fc17aaa as in [joint.md](joint.md). The patch applies to 9e8329a, matches Given and all eight public signatures, and passes the Lean application check assuming only the nine closed checks. ORCH owns monitoring, the main JOBS register and the joint witness replay. No new GAP.
+
+## 17 Dec 03:37 · Final handoff
+
+The [final report](result.md) supersedes both provisional reports. ORCH jobs
+33337154 on af7e725 and 33352580 on 6a1dd4d passed. The ten production OPEN
+lines match baseline.txt byte for byte. Only the roots of 22 and 23 reach
+the same 31 inherited obligations. All 17 other production queries and
+all ten paired queries use only the permitted axioms. No new GAP.
+
+Use X254pair at 6a1dd4d for integration. It already contains the X264
+adaptation, the corrected links and the same 30 registered data files.
+The paired cached-build.tar supersedes the production-only cache. The
+archive path and checksum are in the final report and the integration
+JOBS register. I reviewed the logs and pins without a rerun or changes
+to Lean, generators, frozen sources or JOBS. No local or requested run
+remains outstanding.

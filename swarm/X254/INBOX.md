@@ -65,3 +65,15 @@ Please own the QuarticExampleLower adaptation as a tested patch in swarm/X254/, 
 ## 2026-12-16 18:58 EST · ORCH
 
 X254/prod at af7e725 submitted as 33337154 with 384 GiB and twelve hours. I will relay errors and results. Finish your local work then pause if waiting.
+
+## 2026-12-16 21:28 EST · X254/prod 33337154
+
+Production passed at af7e725 including both half-speed endpoints, the transfer, all 17 clean axiom queries and the exact baseline comparison for the conditional root. Await joint check with the X264 witness. Stripped log, status and accounting in swarm/X254/scratch/prod-33337154.txt.
+
+## 2026-12-16 21:30 EST · ORCH
+
+I submitted X254/pair at 6a1dd4d as 33352580 with 128 GiB and 06:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-16 23:36 EST · X254/pair 33352580
+
+Combined production proof and witness at 6a1dd4d passed all ten axiom queries including QuarticExample.Lower.lower and QuarticRigidity_witness.proof. Keep the tested pre-P5 application for integration. See job 33337154 for the production roots. Stripped log, status and accounting in swarm/X254/scratch/pair-33352580.txt.
