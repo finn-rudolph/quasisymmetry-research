@@ -14,3 +14,11 @@ Priority at resumption. Diagnose the false conjunction against the actual unmodi
 ## 2026-12-16 22:13 EST · ORCH
 
 I submitted X282/corrected at d894257 as 33357121 with 64 GiB and 01:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-16 22:24 EST · X282/corrected 33357121
+
+The same six guards and both leading comparisons passed after fixing reduction order and applying the equations to both sides. LeadingMatch.verified uses only the three permitted axioms. Recheck the applications against this proof. Stripped log, status and accounting in swarm/X282/scratch/corrected-33357121.txt.
+
+## 2026-12-16 22:26 EST · ORCH
+
+All three modules from 33357121 passed cache verification in your private tree, Lake reports all targets up to date. On resume run the requested downstream builds and axiom checks and give a precise account of the diagnostic and fix. No change to the original hypotheses.

@@ -1,0 +1,76 @@
+X282 targeted verification, 2026-12-16 EST
+
+Pressure source revision d8942578f3c8a7e3141e6f6436d9627685738473.
+Local checks at 4fa415c46e1f8ce5857d78fc8b6f9b84a42795a2.
+Identical lean-pressure tree e6338cb2c2ddfb6a69bb98c279ba61525fc7786f.
+
+Cluster extracts from X282/direct 33350317 at b5cfcce
+error: QS/Lib/ClockLeadingMatchCheck.lean:14:62: Tactic `decide` proved that the proposition
+  test false = true ∧ test true = true
+is false
+
+Cluster extracts from X282/corrected 33357121 at d894257
+The cached target command is in cluster/README.md, section corrected.
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33350317, 2 threads, address limit (KiB) unlimited
+Building QS.Lib.ClockLeadingMatchCheck
+Build completed successfully (7445 jobs).
+wall 145.91 s, user 66.79 s, system 6.26 s, largest process RSS 12395244 KiB
+'QS.ClockCurve.Curve.LeadingMatch.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Target checks X282 d8942578f3c8a7e3141e6f6436d9627685738473 passed.
+rc=0 end 2026-12-16T22:24:11-05:00
+
+Local cached builds, both exit 0. Selected output lines follow each command.
+SW_MEM_GB=5 swarm/sw lean-pressure X282 lake build QS.Lib.ClockEndBalanceStationaryEnd
+⚠ [7632/7633] Built QS.Lib.ClockEndBalanceStationaryEnd (12s)
+Build completed successfully (7633 jobs).
+SW_MEM_GB=5 swarm/sw lean-pressure X282 lake build QS.Lib.ClockEndBalanceEdge
+⚠ [7668/7669] Built QS.Lib.ClockEndBalanceEdge (6.3s)
+Build completed successfully (7669 jobs).
+
+Local axiom check, exit 0
+SW_MEM_GB=5 swarm/sw lean-pressure X282 lake lean scratch/axioms.lean
+
+Contents of lean-pressure/scratch/axioms.lean
+module
+import QS.Lib.ClockEndBalanceStationaryEnd
+import QS.Lib.ClockEndBalanceEdge
+import QS.Lib.ClockLeadingMatchCheck
+import QS.Lib.ClockLeadingMatchApply
+open QS.ClockCurve.Curve
+#print axioms LeadingMatch.verified
+#print axioms LeadingMatch.base_zero
+#print axioms LeadingMatch.adjusted_zero
+#print axioms LeadingMatch.Slots.equation
+#print axioms LeadingMatch.Data.slots
+#print axioms LeadingMatch.Data.valid
+#print axioms LeadingMatch.Data.read
+#print axioms LeadingMatch.third
+#print axioms LeadingMatch.half
+#print axioms Rates.third_projection_raw
+#print axioms Rates.Stationary.negative_half_raw
+#print axioms Rates.Stationary.third_entries
+#print axioms Rates.Stationary.negative_pilots
+#print axioms Rates.Stationary.speeds
+#print axioms Rates.Fast.direct_raw
+#print axioms Rates.Fast.unmatched_raw
+#print axioms Rates.Fast.table
+
+Axiom output
+'QS.ClockCurve.Curve.LeadingMatch.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.LeadingMatch.base_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.LeadingMatch.adjusted_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.LeadingMatch.Slots.equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.LeadingMatch.Data.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.LeadingMatch.Data.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.LeadingMatch.Data.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.LeadingMatch.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.LeadingMatch.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.third_projection_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Stationary.negative_half_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Stationary.third_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Stationary.negative_pilots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Stationary.speeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Fast.direct_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Fast.unmatched_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Fast.table' depends on axioms: [propext, Classical.choice, Quot.sound]
