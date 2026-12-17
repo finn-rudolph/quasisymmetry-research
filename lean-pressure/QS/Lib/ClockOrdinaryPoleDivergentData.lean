@@ -70,12 +70,39 @@ theorem root_of {z : ℕ → ℂ} {f : Form} (hh : f.val z = 0) : Root z (asPack
   intro ho
   exact (embed z f ho).trans hh
 
+theorem scalar_val (z : ℕ → ℂ) (a : ℤ) (s : Seq) (j : ℕ) :
+    (Seq.mul (Seq.cn (.num a)) s j).val z = (Form.times (.num a) (s j)).val z := by
+  rw [Seq.mul, Seq.sum_val, Finset.sum_eq_single 0]
+  · simp [Seq.cn, Form.val]
+  · intro i _ hi
+    simp [Seq.cn, hi, Form.val]
+  · simp
+
+theorem collect_row (z : ℕ → ℂ) (d j : ℕ) (p : CPoly) :
+    Packed.Gives z (Packed.collect (p.map (contribution d j)))
+      ((row true d whole.slot p j).val z) := by
+  intro ho
+  refine (Packed.collect_val (x := z) (ps := p.map (contribution d j)) ho).trans ?_
+  change (p.map (contribution d j)).all Packed.ok = true at ho
+  induction p with
+  | nil => simp [row, Seq.cn, Form.val]
+  | cons a p ih =>
+    obtain ⟨ha,hp⟩ := Bool.and_eq_true_iff.mp ho
+    rw [List.map_cons, List.map_cons, List.sum_cons, ih hp, row, Seq.add, Form.val]
+    congr 1
+    unfold contribution
+    rw [embed _ _ ha]
+    simp only [Seq.shift]
+    split_ifs <;> first | rfl | exact (scalar_val _ _ _ _).symm
+
 theorem row_root (w : Approx h r r s 6) {p : CPoly} {d : ℕ} (hg : p.all (guard d) = true)
     (he : Cert.eval (jetVars u.d u.s) p = 0) (j : ℕ) (hj : j ≤ 6) :
-    Root (coordinates w) (asPacked (row true d whole.slot p j)) := by
+    Root (coordinates w) (packedRow d p j) := by
   have hh := (integer w).input.eval hg
   rw [he,zero_div] at hh
-  exact root_of (hh.zero j hj)
+  have hr : Root (coordinates w) (Packed.collect (p.map (contribution d j))) :=
+    fun ho => (collect_row _ d j p ho).trans (hh.zero j hj)
+  exact hr.add hr
 
 theorem ric_root (w : Approx h r r s 6) (j : ℕ) (hj : j ≤ 6) :
     Root (coordinates w) (asPacked (ric j)) := by

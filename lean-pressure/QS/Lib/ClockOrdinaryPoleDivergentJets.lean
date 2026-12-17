@@ -43,10 +43,21 @@ def osc (i k : ℕ) (m : ℤ) : Seq :=
   Seq.add (Seq.mul (jet 1) (Seq.diff (num 1) (oscillator i)))
     (Seq.shift true 1 (Seq.mul (Seq.cn (times (num m) (v 2))) (oscillator k)))
 
-def Q (j : ℕ) := asPacked (row true 4 whole.slot jet_Q2_0 j)
-def C (j : ℕ) := asPacked (row true 5 whole.slot jet_C_0 j)
-def M (j : ℕ) := asPacked (row true 4 whole.slot Code.lowM j)
-def N (j : ℕ) := asPacked (row true 7 whole.slot jet_N_0 j)
+/-- A constant coefficient scales just the requested order of its monomial. -/
+def contribution (d j : ℕ) (a : ℤ × ℕ) : Packed :=
+  let k := ((d:ℤ) - height (weight a.2 39)).toNat
+  asPacked (Seq.shift true k (fun i => times (num a.1) (mon whole.slot a.2 39 i)) j)
+
+/-- Sum by balanced merges. Adding the result to itself drops zero
+coefficients before the successive variable eliminations. -/
+def packedRow (d : ℕ) (p : CPoly) (j : ℕ) : Packed :=
+  let t := Packed.collect (p.map (contribution d j))
+  t.plus t
+
+def Q (j : ℕ) := packedRow 4 jet_Q2_0 j
+def C (j : ℕ) := packedRow 5 jet_C_0 j
+def M (j : ℕ) := packedRow 4 Code.lowM j
+def N (j : ℕ) := packedRow 7 jet_N_0 j
 
 def guards := jet_Q2_0.all (guard 4) && jet_C_0.all (guard 5) &&
   Code.lowM.all (guard 4) && jet_N_0.all (guard 7)
