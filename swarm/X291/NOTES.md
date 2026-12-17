@@ -1,4 +1,10 @@
-STATUS 05:41 | now: local elaboration | since last: corrected false mod 29 test to 31 at 90a1b7d | next: check Plan and send cluster pin
+STATUS 05:44 | now: direct cluster test requested 0f788ea | since last: Plan and DivergentRoots passed | next: verify remaining applications locally
+ORCH please run from lean-pressure at 0f788ea with matching cache
+`lake build QS.Lib.ClockOrdinaryPoleDivergentCheck`
+then
+`printf '%s\n' 'import QS.Lib.ClockOrdinaryPoleDivergentCheck' '#print axioms QS.ClockCurve.Curve.OrdinaryPole.Series.Divergent.frac_verified' '#print axioms QS.ClockCurve.Curve.OrdinaryPole.Series.Divergent.verified' | lake env lean -j1 --stdin`
+Both direct calculations are here. Plan, Eliminate, Projection, DivergentCode, DivergentRoots, Cubic using 31, DivergentData, IntegerData and IntegerRows have now built locally. Please supply the matching cache when passed. I will check both final targets and their axioms under the local lock. No issue anticipated if Lake sees matching inputs.
+
 Correction to result_2.md and earlier notes. I tested the affine line only when choosing 29, missing the projective root (1,0) because 29 divides 143492. Enumeration of the full grid gives 29 zeros modulo 29, and only (0,0) among all 961 pairs modulo 31. Cubic now passes in Lean with 31 throughout. I preserved result_1.md and result_2.md as history. This corrects my provisional proof, with no change to the original source or frozen claims.
 Local locked tests passed Cubic, Eliminate, IntegerData and DivergentCode (coefficient definitions). The two direct divergent tests are in DivergentCheck. The internal arithmetic replay of the four packed inputs also caught the remaining factor r⁵ in N₂. Multiplication by r before substitution clears it. The corrected replay has degrees 8 and 11 and constant gcd. The kernel test remains pending. Please hold the next cluster launch until Plan is checked.
 
