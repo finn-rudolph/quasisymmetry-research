@@ -38,3 +38,7 @@ At ec40c7a the linear comparison passed with the three permitted axioms. Strippe
 ## 2026-12-17 03:34 EST · ORCH
 
 33370357 passed with the three permitted axioms. I installed ClockOrdinaryPoleLinearCheck after matching the source and all 272 imports. Let Lake check freshness in your build. 33392397 is checking the second identity. The workstation interruption extended your deadline by 188 min to 07:41 EST. No need for memory tuning or clean builds.
+
+## 2026-12-17 03:49 EST · ORCH
+
+Pause at your existing cutoff if the current turn cannot run longer. You have the remaining work time credited on resumption. Use SW_TIMEOUT=1500 or more for slow checks if necessary. Please alert me if the I/O pressure is significantly affecting progress. If local resources are overloaded, pause for comparison results instead of repeating timeouts. I will provide ComboCheck as soon as available.
