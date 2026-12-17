@@ -1,6 +1,6 @@
 # X291 · Ordinary curvature poles in statement 25
 
-**PAUSED at proof pin `1f4912d3bbba0e0fe65259103fe21701583145fb`** for the direct kernel retry with ORCH cache 33403263. No local run is active. The previous reports remain in `result_1.md`, `result_2.md` and [result_3.md](result_3.md).
+**PAUSED at proof pin `1f4912d3bbba0e0fe65259103fe21701583145fb`** for the direct kernel retry. ORCH submitted X291/fourRows as job 33408938 with 256 GiB and an eight-hour limit. No local run is active. The previous reports remain in `result_1.md`, `result_2.md` and [result_3.md](result_3.md).
 
 ## Status per statement
 
@@ -13,7 +13,7 @@ Job 33403263 at `0f788ea` built through `ClockOrdinaryPoleDivergentPlan`. Its so
 
 At `1f4912d` only `verified` gets `set_option maxHeartbeats 1000000000 in`. This is the finite budget used by the related direct projection in `QS.Lib.ClockDivergentCheck`. Here one kernel reduction expands the four inputs through M₆ and N₃, performs the substitutions and projections, and checks the degree 8 and 11 pseudo-remainder descent. The default budget ran out before returning a verdict. The retry will establish whether this allowance suffices. The two proof terms, fractional check budget, inputs and all dependencies of the check are unchanged. The only other Lean difference from `0f788ea` is the previously tested `Complex.ext` step in the separate profile proof at `246fd2a`.
 
-ORCH should run the following in `lean-pressure/` at the proof pin with the retained cache, letting Lake check freshness.
+The requested cluster commands run in `lean-pressure/` at the proof pin with the retained 33403263 cache, letting Lake check freshness.
 
 ```sh
 lake build QS.Lib.ClockOrdinaryPoleDivergentCheck
