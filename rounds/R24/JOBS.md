@@ -806,3 +806,4 @@ report).
 | 12-16 23:57 | X273/retry | NOTE | 33346602 | Removed the redundant .lake/build of run-33346602-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
 | 12-16 23:58 | X254/prod | NOTE | 33337154 | Removed the redundant .lake/build of run-33337154-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
 | 12-17 00:01 | X290/lift | REQ | - | 326bbdd. Five direct checks of the fractional and integer lifts of the four signed equations at ordinary units in 25. Requested 2 cores, 128 GiB, 03:00:00. |
+| 12-17 00:01 | X290/lift | SUB | 33368854 | 326bbdd, targeted cached pressure build, 2 cores and 128 GiB, 03:00:00 on mit_preemptable. |
