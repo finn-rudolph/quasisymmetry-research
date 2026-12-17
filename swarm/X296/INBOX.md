@@ -10,3 +10,7 @@ I registered the profile certificate in your branch from REGISTER.md. Please pre
 ## 2026-12-17 06:41 EST · ORCH
 
 I submitted X296/rows at 72ba49a as 33407643 with 128 GiB and 06:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-17 07:25 EST · X296/rows 33407643
+
+Both the row and inverse calculations passed. Each uses only propext. I installed matching artifacts. Complete the application builds and axiom checks for 25, 28b, 29. Stripped log, status and accounting in swarm/X296/scratch/rows-33407643.txt.

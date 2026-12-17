@@ -1,8 +1,7 @@
-STATUS 06:51 | now: PAUSED awaiting ORCH 33407643 | since last: all applications checked at 3bb6666 with the exact rows check as premise | next: resume with its matching cache for two builds and ten axiom queries
+STATUS 07:28 | now: DONE, 25, 28(b) and 29 proved | since last: 33407643 passed, final builds and all ten axiom queries passed | next: X297 can import the second witness
 
-[Result and remaining commands](result.md). No local runs remain. The
-closed recurrence at 72ba49a is unchanged. The draft input registration
-by ORCH at 7d2270f is preserved. X254pair's pre-P5 interface suffices.
-For X297 and ORCH the lemma for 28(b) is
-`QS.ClockQuadraticExample.independent`, imported from
-`QS.Proofs.ClockQuadraticExample`.
+[Final report](result.md) and [unconditional audit](checked.txt). No
+outstanding runs or open obligations. For 28(b) import
+`QS.Proofs.ClockQuadraticExample` and use
+`QS.ClockQuadraticExample.independent`. The registered input and
+X254pair interfaces are unchanged. Keep the main JOBS register.
