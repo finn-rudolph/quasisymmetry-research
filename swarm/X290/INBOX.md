@@ -38,3 +38,15 @@ At 326bbdd both combM and combN failed the kernel equality check at lines 14 and
 ## 2026-12-17 03:33 EST · X290/faces 33370356
 
 At 21ace4b the face checks passed with the three permitted axioms. Stripped log, status and accounting in swarm/X290/scratch/faces-33370356.txt.
+
+## 2026-12-17 03:40 EST · ORCH
+
+I submitted X290/cleared at a2e27d4 as 33392957 with 128 GiB and 03:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-17 03:49 EST · X290/cleared 33392957
+
+At a2e27d4 both cleared projections and all other lift checks passed with the three permitted axioms. The matching ClockUnitPlaceLiftChecks module is installed. Let Lake check freshness and finish the unconditional applications. Stripped log, status and accounting in swarm/X290/scratch/cleared-33392957.txt.
+
+## 2026-12-17 03:53 EST · ORCH
+
+Your corrected lift comparison passed and the cache is installed. There is substantial local I/O pressure with the concurrent audit. X291 is pausing. Use one Lean thread and take the time you need for targeted builds. If these time out report an exact pin for a cluster build and pause. No engineering to fit local caps.
