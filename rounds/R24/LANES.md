@@ -1,4 +1,4 @@
-Last updated 2026-12-17 11:21 by the orchestrator
+Last updated 2026-12-17 11:25 by the orchestrator
 
 # Round 24: lanes
 
@@ -272,7 +272,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X269 | the two column tests in 28 | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-16 16:23, 5 h | ENDED. [Both column projections proved](../../swarm/X269/result.md). Astra 29,727,531 tokens. |
 | X272 | the normalized section through F in 13 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 16:38, 5 h | ENDED. Integration pending. [Center of 13 and the two secondary sites in 20 accepted](../../swarm/X272/REVIEW.md). Astra 151,010,423 tokens. Referee 6,816,631 tokens. |
 | X273 | the two polynomial matrices in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 17:09, 5 h | PAUSED. 167 min left. [One split at the parameter terms](../../swarm/X273/memory.md) in 33424951. Keep 33403879. Preserve result_7.md. |
-| X274 | the two Sylvester tests in 25 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 18:11, 5 h | RUNNING. Resumed 12-17 11:21 with 274 min left. [Both projections](cluster_out/X274_profile/shared_33358497.txt) and [both unconditional exclusions](cluster_out/X273_symbolic/symbolic_33403879.txt) passed. Finish the report. |
+| X274 | the two Sylvester tests in 25 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 18:11, 5 h | REVIEWING. [Both profiles and their applications passed](../../swarm/X274/result.md). Joint review with X273. Astra xhigh since 11:25. |
 | X271 | the mixed and axial products for 20 and 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 18:50, 5 h | ENDED. Integration pending. [Both products and reuse in X309 accepted](../../swarm/X271/REVIEW.md). Astra 51,715,961 tokens. Referee 4,092,681 tokens. |
 | X276 | the common signed N reduction for 13 and 20 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 19:33, 5 h | ENDED. [The common N comparison proved with factor 3/4 and both applications checked](../../swarm/X276/result.md). Astra 14,240,361 tokens. |
 | X275 | the shared mixed matrices for 20 and 13 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 19:36, 5 h | ENDED. [Both mixed products proved and all four axiom checks passed](../../swarm/X275/result.md). Astra 10,294,768 tokens. |
