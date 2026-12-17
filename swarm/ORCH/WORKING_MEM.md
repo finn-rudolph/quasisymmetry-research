@@ -98,21 +98,20 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   open dependencies. All 136 frozen hashes and the audit of 146,645
   declarations passed. The X257 C42 calculation through `045294c` is
   already integrated here. Keep only one copy.
-- Witnesses 21, 22, 24, 25 and 27–30 passed their targeted checks.
-  X296 at `bef42a7` stages X289, X290, X292–X298 and X300–X307,
-  including all matching caches, data rows and calculation index entries.
-  X300’s contraction proof was accepted at `9dc93fa` and X301 used the
-  corrected denominator at `8219824`. No combined audit or merge yet.
-  Add X299 and X291 after their checks and reviews. Check that the
-  three sets of applications in ClockCurveExclusionLocal survive the merge.
-- Witnesses 20 and 26 are conditional on six rows. X299/rows hit its
+- Use **X273stage at `400897f`** as the next combined base. It includes
+  X296 at `bef42a7` (X289, X290, X292–X298 and X300–X307), X299,
+  X254, X262, the signed proofs for 13 and 20, X309, X273 and X274,
+  the data rows and calculation index. All imports resolve. The eight
+  remaining admissions are in 25, four X270, two X245 and two X291.
+  No combined check yet. Add those lanes with X257, X261 and X263, and
+  any accepted X308 change. Preserve the three applications in
+  ClockCurveExclusionLocal. Merge current administration and pressure guide
+  before the joint cluster audit. Never merge unchecked stages into swarm.
+- Only witnesses 20 and 26 still need targeted checks. X299/rows hit its
   four-hour limit without Lean errors. Await X299/witnesses 33436240 at
-  `a5e4a00` (X254stage3). This combines X299’s two proofs at `c6f7f64`
-  with X296, X254 and X262. It updates the two imports, keeps the single
-  registered profile table and checks all 14 roots. Use that pin for
-  targeted checks after success. No local build on stale imports.
-  Review the polynomial method and add X299’s calculation index entry.
-  Retain X299’s geometry at `17c4cc3` and formulas at `440e801`.
+  `a5e4a00` (X254stage3). Both witnesses and all imports match X273stage.
+  Keep both import moves. Review the polynomial method and resume X299
+  after the result. Preserve the witness paths and the lane’s final report.
 - Use one workstation build at a time for small targeted checks. Use
   `LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure ID lake build ...`.
   Use this only for targeted Lake commands, since check.sh takes the lock
@@ -143,15 +142,10 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   the same grouped inputs). Retain X286’s six AlgSecondary files and
   consumer at `ecbb009`. Its 33360212 cache predates X262. Rebuild any
   stale modules on the cluster. Keep 33392407 and both signed products.
-- Trial X254stage2 at `3381ca0` applies X254 and X262 to the X296 batch.
-  X272stage at `3906c0c` adds the accepted signed proofs, X309, X280
-  and X281 reports and index. No missing imports. Only statement 25
-  and witnesses 20 and 26 still contain admissions on that trial.
-  No combined build yet. Repeat after X299, including the moved import
-  of QuarticRigidityHalfRaw in CubicExampleSubstitution. Use the same
-  X272 resolution for the three obsolete X286 copies of center files.
-  Preserve the distinct resonances in 20. See the referee’s integration
-  advice. Use the combined cluster audit with X261 for both 13 and 20.
+- X272stage2 at `18aaf17` is part of X273stage. It preserves X281’s
+  quadratic, X271's products, the distinct resonances in 20, X272’s
+  three replacements of old X286 files, X309’s single Lean change and
+  the reports at X280 `6a4dfc3`, X281 `1421cfd` and X309 `1670f69`.
 
 #### Statement 25
 
@@ -175,23 +169,15 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   33423701 at `1b6575d` after preemption. Preserve result_5.md. Keep 33403263. X291's application prerequisites passed
   at `246fd2a`. Run the two final applications on the local warm cache.
   Review the new four-row elimination.
-- X273 proved Steps.advance symbolically at the default budget.
-  X273/symbolic 33403879 at `abcd6dc` passed eight targets and all 29
-  axiom checks including the four callers. Identity took 7672 s with a
-  401794724 KiB process peak. Retain the simpler proof unless the new
-  version has a worthwhile advantage. Compare with X273/parameter
-  33424951 at `d94bb28` with X262. This stages `d513403` and its fourth
-  draft row from X273/REGISTER.md. Preserve result_7.md.
-  The triangular recurrence uses the solved increments
-  at `e9cbdc6` after two 768 GiB failures. Keep 33358756 and the 33358497
-  archive. X273 has all ten X274 modules. X274’s
-  shared determinant tests and two conditional applications passed at
-  `afd6075` using X273’s seven polynomials per profile. The [joint
-  review](../X274/REVIEW.md) at `cb75ed9` accepted both exclusions at
-  `abcd6dc`. The optional split is sound on inspection only. Compare the
-  sum of Tail and Identity times. Use X273symbolic for the eight modules
-  on the original X273 pin. Include X274’s folder from `cb75ed9` and all
-  ten determinant modules in the integrated proof.
+- [X274’s joint review](../X274/REVIEW.md) at `cb75ed9` accepted both
+  mixed exclusions and their callers. X273 at `e1e225b` matches `abcd6dc`
+  exactly. 33403879 verified all 29 roots. Identity took 7672 s with
+  a 401794724 KiB process peak. X273/parameter 33424951 tests the
+  optional split at `d94bb28` with X262. Compare the sum of Tail and
+  Identity times. Keep the simpler version unless the gain justifies
+  an extra table. Use the Steps and Sylvester modules from the latter
+  run if available. Only Identity differs in the import closure. Keep
+  X273symbolic on the workstation, 33358756 and the 33358497 archive.
 - X257/fiveSteps 33394723 at `36ff150` checks four shared corrections of
   the pre-solve shape once, then both original terminal coefficients.
   Direct 33352105 exhausted 1 TiB. Shape registered at `11ab002`.
