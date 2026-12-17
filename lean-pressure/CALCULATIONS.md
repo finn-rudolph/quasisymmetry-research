@@ -200,7 +200,7 @@ Regenerate it with `swarm/sw run X271 lean-pressure/gen/alg_star.py`.
 [one direct polynomial check](QS/Proofs/AlgStarNIdentity.lean).
 The [normalization proof](QS/Proofs/AlgStarN.lean) identifies the
 source with $3/4$ of the common residual. The relation holds before
-differentiation. In 20 the differentiated equation leaves the resonant
+differentiation. At the star in 20 that equation leaves the resonant
 coefficient of index ten free.
 
 The two [mixed products](QS/Proofs/AlgStarMixed.lean) come from
@@ -210,6 +210,23 @@ with the additional pole condition in the second identity. The
 coefficients. The [generator](gen/alg_star_mixed.py) supplies the
 multipliers and clearing factors for the two identities.
 Run `swarm/sw run X275 lean-pressure/gen/alg_star_mixed.py`.
+
+The [direct check](QS/Proofs/AlgStarDirect.lean) substitutes the six
+[recursively computed series](QS/Proofs/AlgStarCompute.lean) in the field
+and pressure equations through degree 22 and checks the pole condition
+at degree 12. The [axis argument](QS/Proofs/AlgStarAxes.lean) uses
+[integer multipliers](QS/Data/AlgStarAxes.lean) from
+[the generator](gen/alg_star_axes.py). The [common tests](QS/Proofs/AlgStarTests.lean)
+supply [the products in 13](QS/Proofs/TransverseCenterProducts.lean)
+and [the two signed tests in 20](QS/Proofs/AlgFastBranchStarTests.lean).
+
+At the right site, [the solver](QS/Proofs/TransverseCenterSolver.lean)
+supplies six even coefficients for [the direct comparison](QS/Proofs/TransverseCenterRightDirect.lean).
+In 13 the residual N vanishes. In 20 [the transport equations](QS/Proofs/AlgSecondaryTransport.lean)
+leave the coefficient of N at order eight free, so the proof also checks
+[three additional relations](QS/Proofs/AlgSecondaryExtra.lean).
+The [isotropic check](QS/Proofs/AlgIsotropicCheck.lean) uses a separate
+series through degree 18.
 
 ## 13 and 20. Large tilt at the origin
 

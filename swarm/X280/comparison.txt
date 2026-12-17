@@ -1,0 +1,6 @@
+V terms 1136 top terms 191
+Top by exponent of K [(0, 113), (1, 62), (2, 16)]
+Top profiles ['H22', 'e']
+Sign -1 paired V terms 355 top terms 159
+Sign 1 paired V terms 355 top terms 159
+PASS

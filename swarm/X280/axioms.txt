@@ -1,0 +1,39 @@
+Lean revision e3edb4c373f1650fca31c910dafcff83da14f51b
+
+SW_MEM_GB=5 LEAN_NUM_THREADS=1 swarm/sw lean-pressure X280 lake build QS.Proofs.TransverseSeventh QS.Proofs.TransverseCenterBand
+Build completed successfully (8547 jobs).
+
+git show 3d0219a:lean-pressure/QS/Proofs/TransverseCenterResidual.lean > lean-pressure/scratch/X280.lean
+
+sed -i '4iimport QS.Proofs.TransverseSeventh' lean-pressure/scratch/X280.lean
+
+cat >> lean-pressure/scratch/X280.lean <<'LEAN'
+#print axioms QS.RankTransverse.V.Fast.Angle.Signed.seventh
+#print axioms QS.RankTransverse.V.Fast.Angle.Signed.source_zero
+#print axioms QS.RankTransverse.V.Fast.Angle.Signed.residual_zero
+#print axioms QS.RankTransverse.V.Fast.Angle.Signed.residual_law
+#print axioms QS.RankTransverse.V.Fast.Angle.Seventh.support
+#print axioms QS.RankTransverse.V.Fast.Angle.Seventh.signed_eval
+#print axioms QS.RankTransverse.V.Fast.Angle.Seventh.Read.corrected
+#print axioms QS.RankTransverse.V.Fast.Angle.Seventh.Jets.project_sum
+#print axioms QS.RankTransverse.V.Fast.Angle.Seventh.Jets.lower
+#print axioms QS.RankTransverse.V.Fast.Angle.Seventh.boundary
+#print axioms QS.RankTransverse.V.Flow.identity_N
+LEAN
+
+SW_MEM_GB=5 LEAN_NUM_THREADS=1 swarm/sw lean-pressure X280 lake lean scratch/X280.lean
+
+'QS.RankTransverse.V.Fast.Angle.Signed.seventh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Signed.source_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Signed.residual_zero' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Signed.residual_law' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Seventh.support' depends on axioms: [propext]
+'QS.RankTransverse.V.Fast.Angle.Seventh.signed_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Seventh.Read.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Seventh.Jets.project_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Seventh.Jets.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Seventh.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Flow.identity_N' depends on axioms: [propext, Classical.choice, Quot.sound]
