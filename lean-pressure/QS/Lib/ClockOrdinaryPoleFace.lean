@@ -108,7 +108,10 @@ def top (t : Test) : CPoly → Form
       .plus (Form.prod [.num z.1, f.term t.K t.R t.E, Cap.mon t.slot z.2 39]) (t.top l)
 
 def check (t : Test) (l : CPoly) (result : Form) :=
-  l.all t.guard && Packed.check (asPacked (t.top l)) (asPacked result)
+  let a := asPacked (t.top l)
+  let b := asPacked result
+  -- Doubling collects singleton zero terms introduced by zero slots.
+  l.all t.guard && Packed.check (a.plus a) (b.plus b)
 
 structure Fits (t : Test) (v : Place) (s : Frame) (x : ℕ → Ser) (X : ℕ → ℂ) : Prop where
   tied : t.tied = true → s.T = s.k
@@ -169,7 +172,11 @@ theorem Fits.face (hg : l.all t.guard = true) :
 theorem Fits.checked (hc : t.check l f = true) (he : eval x l = 0) : f.val X = 0 := by
   obtain ⟨hg,hc⟩ := Bool.and_eq_true_iff.mp hc
   have h₁ := h.face hg
-  rw [he,zero_div,(embed X _).checked (embed X _) hc] at h₁
+  have ht := ((embed X _).add (embed X _)).checked ((embed X _).add (embed X _)) hc
+  have heq : (t.top l).val X = f.val X := by
+    rw [← two_mul,← two_mul] at ht
+    exact mul_left_cancel₀ two_ne_zero ht
+  rw [he,zero_div,heq] at h₁
   exact h₁.eq (Near.zero.mpr (Or.inl rfl))
 
 end Test

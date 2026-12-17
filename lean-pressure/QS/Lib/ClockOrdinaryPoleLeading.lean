@@ -89,8 +89,8 @@ open Form Code
 include h
 
 theorem Q_eq : w.Q u.d₀ u.n = 0 := by
-  obtain ⟨Z,hz,_,he⟩ := h.checked (by decide) Q_ok u.four_rows.1.q
-  have hd := Values.d_val (w := w) hz
+  obtain ⟨Z,hz,_,he⟩ := h.checked (by simp) Q_ok u.four_rows.1.q
+  have hd := Values.d_val (w := w) Z hz
   simp only [Code.Q,Form.sum,Form.prod,Form.sq,Form.cube,Form.val,hd] at he
   rw [← he]
   simp only [Values.Q,Code.X,Code.Y,Code.K,Code.R,Code.P,Code.E,Code.a,Code.b,Form.val,Values.env]
@@ -98,8 +98,8 @@ theorem Q_eq : w.Q u.d₀ u.n = 0 := by
   ring
 
 theorem C_eq : w.C u.d₀ u.n = 0 := by
-  obtain ⟨Z,hz,_,he⟩ := h.checked (by decide) C_ok u.four_rows.1.c
-  have hd := Values.d_val (w := w) hz
+  obtain ⟨Z,hz,_,he⟩ := h.checked (by simp) C_ok u.four_rows.1.c
+  have hd := Values.d_val (w := w) Z hz
   simp only [Code.C,Form.sum,Form.prod,Form.sq,Form.cube,Form.val,hd] at he
   rw [← he]
   simp only [Values.C,Code.X,Code.Y,Code.K,Code.R,Code.P,Code.E,Code.a,Code.b,Form.val,Values.env]
