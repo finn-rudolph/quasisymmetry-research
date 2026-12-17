@@ -53,9 +53,9 @@ theorem exclude (g : OrdinaryPole u v)
     (hx : Near v (u.x/u.k) r) (hv : Near v (u.P/u.k) r) (hy : Near v (u.Y/u.k) s)
     (hr : r^2 = -3711/57904) (hs : s^2 = 119795/57904)
     (hd : u.d₀ = 177/4) (hp : piProfile u = 0) (hf : u.Coeff t L)
-    (hc : checkAll = true) : False := by
+    (hfrac : fracTests = true) (hc : checkAll = true) : False := by
   have hn : r ≠ 0 := by intro hz; norm_num [hz] at hr
-  obtain ⟨w⟩ := approximate g hx hv hy hn (no_variation hr hs hd)
+  obtain ⟨w⟩ := approximate g hx hv hy hn (no_variation hr hs hd hfrac)
   obtain ⟨hg,he⟩ := Bool.and_eq_true_iff.mp hc
   exact incompatible (inputs w hr hs hd hp hf hg) he
 

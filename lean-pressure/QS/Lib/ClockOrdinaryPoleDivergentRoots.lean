@@ -97,7 +97,7 @@ theorem data (f : Gap u v) (z : ℕ → ℂ)
   exact f.const _
 
 theorem no_variation (hr : r^2 = -3711/57904) (hs : s^2 = 119795/57904)
-    (hd : u.d₀ = 177/4) : NoVariation u v r r s 6 := by
+    (hd : u.d₀ = 177/4) (hg : fracTests = true) : NoVariation u v r r s 6 := by
   intro f _ a b y z hx hp hy hm
   have hn : r ≠ 0 := by intro hz; norm_num [hz] at hr
   have hb : b = (1+(f.order:ℂ))*a := by
@@ -116,7 +116,6 @@ theorem no_variation (hr : r^2 = -3711/57904) (hs : s^2 = 119795/57904)
     · exact r_ok hr
     · exact u_ok hs
     exact u_ok hs
-  have hg := frac_verified
   simp only [fracTests,Bool.and_eq_true_iff] at hg
   obtain ⟨⟨⟨hq,hc⟩,he⟩,ht⟩ := hg
   have hq' := hh.eval hq
@@ -130,16 +129,18 @@ theorem no_variation (hr : r^2 = -3711/57904) (hs : s^2 = 119795/57904)
   have ht' : 0 < f.order := lt_of_le_of_lt (by positivity) f.bounds.1
   have h₃ : a = 0 ∧ y = 0 := by
     apply solve ht' hn hs
-    · simp only [qTarget,quad,line,Form.sum,Form.prod,Form.sq,Indicial.R,Indicial.A,
-        Indicial.T,Indicial.Y,U,Form.val,Z,env,Indicial.env] at h₁
-      norm_num at h₁
+    · rw [← h₁]
+      simp only [qTarget,quad,line,Form.sum,Form.prod,Form.sq,Indicial.R,Indicial.A,
+        Indicial.T,Indicial.Y,U,Form.val,Z,env,Indicial.env]
       unfold qa qy
-      linear_combination h₁
+      norm_num
+      ring
+    rw [← h₂]
     simp only [cTarget,fourth,third,Form.sum,Form.prod,Form.sq,Form.cube,Indicial.R,Indicial.A,
-      Indicial.T,Indicial.Y,U,Form.val,Z,env,Indicial.env] at h₂
-    norm_num at h₂
+      Indicial.T,Indicial.Y,U,Form.val,Z,env,Indicial.env]
     unfold ca cy
-    linear_combination h₂
+    norm_num
+    ring
   exact ⟨h₃.1,by rw [h₃.1,mul_zero],h₃.2⟩
 
 end Series.Divergent

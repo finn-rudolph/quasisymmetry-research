@@ -56,9 +56,9 @@ def start : Steps :=
 
 def allSteps := nextOrder (nextOrder (nextOrder start 4) 5) 6
 
-/-- Express W²/n⁴ through Δ by N₂. N₃ is taken in the imaginary
+/-- Express W²/n⁴ through Δ by r N₂. The multiplier r clears the odd power r⁵ in the q chart. N₃ is taken in the imaginary
 component once M₃ has removed the second cosine. -/
-def n₂ := clean (applyRules (reduce start (invN.sq.times (N 2))) finalRules)
+def n₂ := clean (applyRules (reduce start ((r.times invN.sq).times (N 2))) finalRules)
 def n₃ := clean (applyRules ((s.times invN).times (project true (reduce start (N 3))))
   (basic ++ finalRules))
 def removeH (p : Packed) := clean (applyRule (solve [5,5,6] n₂) p 5)

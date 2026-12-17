@@ -1,7 +1,7 @@
 module
 
 public import QS.Lib.ActiveClockFieldRewrite
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
@@ -52,7 +52,7 @@ theorem Root.compress (hp : Root z p) : Root z (compress p) := by
   obtain ⟨hd,hs⟩ := not_or.mp h
   intro ho
   have hh := partition_sound
-    ⟨(p.terms.foldl (fun g t => Nat.gcd g t.1.natAbs) (0:ℕ) : ℤ),[],raw []⟩ z p.terms
+    ⟨(p.terms.foldl (fun g t => Nat.gcd g t.1.natAbs) (0:ℕ) : ℕ),[],raw []⟩ z p.terms
   have hz : eval z p.terms = 0 := hp ho
   rw [not_not.mp hs,eval_nil,zero_add,hz] at hh
   exact (mul_eq_zero.mp hh).resolve_left (by
@@ -84,7 +84,7 @@ theorem Root.solve (hp : Root z p) (ids : List ℕ) : (solve ids p).Holds z := b
     rw [eval_negP]
     linear_combination -hh
   · intro ho
-    exact Bool.false_ne_true ho
+    exact (Bool.false_ne_true ho).elim
 
 /-- Scale by the pivot before each replacement. A bound on the
 number of passes only affects the completeness of the check. -/

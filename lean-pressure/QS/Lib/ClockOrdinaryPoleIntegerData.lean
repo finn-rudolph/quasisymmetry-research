@@ -64,6 +64,7 @@ theorem ric (w : Approx h a r 0 3) :
   norm_num at h₁ h₂
   constructor
   · linear_combination h₁
+  rw [← map_pow,Polynomial.coeff_C_zero] at h₂
   linear_combination h₂
 
 theorem linear_speed (w : Approx h r r 0 3) (hr : r ≠ 0) : w.p.coeff 1 = 2*w.x.coeff 1 := by

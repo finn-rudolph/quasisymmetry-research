@@ -55,7 +55,7 @@ theorem steps_ok : Valid z allSteps :=
   next_ok h (next_ok h (next_ok h (start_ok h) 4 (by decide)) 5 (by decide)) 6 le_rfl
 
 theorem n₂_ok : Root z n₂ :=
-  ((reducing h (start_ok h) ((h.n 2 (by decide)).mul invN.sq)).applyRules h.last).clean
+  ((reducing h (start_ok h) ((h.n 2 (by decide)).mul (r.times invN.sq))).applyRules h.last).clean
 
 theorem remove_ok (hp : Root z p) : Root z (removeH p) :=
   (hp.applyRule ((n₂_ok h).solve [5,5,6]) 5).clean

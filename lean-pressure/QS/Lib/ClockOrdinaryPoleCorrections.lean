@@ -82,7 +82,7 @@ theorem divergent_false {t L : ℂ} (h : LinearTilt u v r y) (hs : slope u v = 1
   rw [hs,Rat.cast_one,one_mul] at hx
   have hy' : y^2 = 119795/57904 := by rw [hy,hr]; norm_num
   exact Divergent.exclude (Chart.toOrdinaryPole h) hx (Chart.R h) (Chart.Y h)
-    hr hy' hd h.pi hf Divergent.verified
+    hr hy' hd h.pi hf Divergent.frac_verified Divergent.verified
 
 theorem fast_real (g : FastTerms u v r a)
     (he : (12*u.Δ+7-u.d₀)*u.n = 12*a*u.B) : u.B = 0 ∧ u.d₀ = 12*u.Δ+7 := by
