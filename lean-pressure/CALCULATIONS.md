@@ -185,6 +185,20 @@ coefficients. The [generator](gen/alg_star_mixed.py) supplies the
 multipliers and clearing factors for the two identities.
 Run `swarm/sw run X275 lean-pressure/gen/alg_star_mixed.py`.
 
+## 13 and 20. Large tilt at the origin
+
+[The Euler arc classification](QS/Proofs/LargeTiltSeries.lean) uses
+[the undivided flow and pressure checks](QS/Lib/LargeTiltSeriesFinite.lean)
+through index 22 in half-units. [The generator](gen/large_tilt_series.py)
+supplies the pressure coefficients and integer multipliers for
+[nine identities](QS/Data/LargeTiltSeries.lean). For example, when
+the index-seven coefficient of b and the index-ten coefficient of w
+vanish, the index-two coefficients A and B of u and v satisfy
+$(A^2+B^2)^8=0$. [The branch argument](QS/Lib/LargeTiltSeriesClassify.lean)
+determines the free coefficients of H1 or H2, and
+[uniqueness](QS/Lib/LargeTiltSeriesUnique.lean) fixes the whole arc.
+Run `swarm/sw run X305 lean-pressure/gen/large_tilt_series.py`.
+
 ## 21. [Poles of an algebraic solution](statements/ParticularPlaces.md)
 
 The [pole classification](QS/Proofs/ParticularPlacePole.lean) uses
