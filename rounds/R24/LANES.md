@@ -1,4 +1,4 @@
-Last updated 2026-12-17 13:42 by the orchestrator
+Last updated 2026-12-17 13:49 by the orchestrator
 
 # Round 24: lanes
 
@@ -278,7 +278,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X275 | the shared mixed matrices for 20 and 13 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 19:36, 5 h | ENDED. [Both mixed products proved and all four axiom checks passed](../../swarm/X275/result.md). Astra 10,294,768 tokens. |
 | X280 | the signed weight-seven comparison in 13 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 19:47, 5 h | ENDED. Integration pending. [The signed seventh weight proved for both signs from the corrected V inputs](../../swarm/X280/result.md). Astra 23,161,730 tokens. |
 | X281 | the common H1 projection for 13 and 20 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 19:49, 5 h | ENDED. Integration pending. [Both H1 projections and all seven axiom checks passed](../../swarm/X281/result.md). Astra 63,886,119 tokens. |
-| X270 | the four bounded integer comparisons for 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 19:54, 5 h | REVIEWING. [Four bounded lemmas and both quartic applications passed](../../swarm/X270/result.md). Joint review with X257. Astra xhigh since 13:42. |
+| X270 | the four bounded integer comparisons for 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 19:54, 5 h | ENDED. Integration pending. [Four bounded comparisons, both callers and the X257 recurrence accepted](../../swarm/X270/REVIEW.md). Astra 27,809,330 tokens. Referee 3,362,229 tokens. |
 | X278 | the moving vertical exclusion in 20 and 13 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 20:17, 5 h | ENDED. [Both moving vertical tests proved and their ten axiom reports passed](../../swarm/X278/result.md). Astra 20,561,582 tokens. |
 | X277 | the opposite-polarization comparison in 28 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 20:28, 5 h | ENDED. [Opposite polarization and the first pair proved](../../swarm/X277/result.md). Astra 10,597,653 tokens. |
 | X279 | the two second-pair windows of 28 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 20:43, 5 h | ENDED. [Both square windows and statement 28 pass with X277](../../swarm/X279/result.md). Astra 18,406,741 tokens. |

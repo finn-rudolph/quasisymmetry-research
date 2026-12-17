@@ -53,7 +53,8 @@ steps before making decisions. Carry this restart instruction into every handoff
   obsolete. Local caps only schedule jobs. Try the simplest direct check on
   the cluster first. During outages defer large builds. Take simple speedups.
 - **Cluster memory guidance, clarified 17 Dec.** Roughly 256 GB prompts
-  a quick assessment. The user expressly accepts X271 at 364 GB. Keep
+  a quick assessment. The user expressly accepts X271 at 364 GB and
+  X257 at 706120692 KiB (673 GiB) if the simple alternative is unhelpful. Keep
   moving with the simplest verified proof at this scale. Take easy
   simplifications or natural splits, especially if they also save time.
   Do not complicate a proof, block applications or launch tuning efforts
@@ -102,7 +103,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X296 at `bef42a7` (X289, X290, X292–X298 and X300–X307), X299,
   X254, X262, the signed proofs for 13 and 20, X309, X273 and X274,
   the data rows and calculation index. All imports resolve. The eight
-  remaining admissions are in 25, four X270, two X245 and two X291.
+  admissions there are in 25. X270 has since closed four. Two X245
+  and two X291 applications await checks.
   No combined check yet. Add those lanes with X257, X261 and X263, and
   any accepted X308 change. Preserve the three applications in
   ClockCurveExclusionLocal. Merge current administration and pressure guide
@@ -181,15 +183,17 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - X257/fiveSteps 33394723 at `36ff150` passed all twelve roots including
   five_identity and five_input. The two terminal rows use the same four
   shared shape corrections, after 33352105 exhausted 1 TiB. The largest
-  process used 706120692 KiB. The user was asked about this peak should
+  process used 706120692 KiB. The user accepts this peak should
   33424527 fail to improve it. Continue applications on the verified
   version. The alternative `a7571e1` tests individual coefficients and
   delays curl normalization. X257 at `9a2a980` has 180 min left with no
   provisional report. Use `11ab002` for the register and the successful
   package. Preserve the WeightFour and Five guards at `e8579f3` and 33285112.
-- X270 received the verified sources at `6e3150d` and X257fiveSteps
-  artifacts. Both ClockBoundedCheck (33346558) and ClockDiskInputFive
-  are fresh. X266’s `inputs.md` supplies X270. Finish the four applications.
+- [X270's referee](../X270/REVIEW.md) at `227ae60` accepted X257
+  and all four bounded comparisons and both callers. Restore X257’s
+  direct sources with the two heartbeat reasons from `a7571e1`. Recheck
+  classify and stationary_parameters on integration with X282. X266’s
+  `inputs.md` supplies X270. Reuse 33346558 and X257fiveSteps.
 - X245 has X257’s earlier rows through `35d6fde` and its own matched
   Q5 check at `4035d0c`. Keep 33343084 as fallback. X257/fiveKeys
   33424527 and X245/pretrim 33441961 test the new versions at `36d025c`
