@@ -934,3 +934,4 @@ report).
 | 12-17 04:39 | X289/steep | SUB | 33397868 | c87260f, targeted cached pressure build, 2 cores and 256 GiB, 06:00:00 on mit_preemptable. |
 | 12-17 04:40 | X295/rows | OUT | 33397480 | CANCELLED while pending, zero runtime confirmed by sacct. No Slurm log was created. Replaced with the four-module check at c17546c. |
 | 12-17 04:40 | X295/application | REQ | - | c17546c. Check all four moving conic modules and the actual Other application in Axioms.lean. Allow extra time for the two uncached imports. Requested 1 cores, 8 GiB, 02:00:00. |
+| 12-17 04:41 | X295/application | SUB | 33397932 | c17546c, targeted cached pressure build, 1 cores and 8 GiB, 02:00:00 on mit_preemptable. |
