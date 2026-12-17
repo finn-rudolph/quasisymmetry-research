@@ -1,5 +1,6 @@
 module
 
+public import QS.Lib.ClockZeroPlaceSigned
 public import QS.Lib.ClockZeroPlaceSpeed
 import QS.Lib.ParticularPlaceFirstTest
 import QS.Lib.ParticularPlaceSecondTest

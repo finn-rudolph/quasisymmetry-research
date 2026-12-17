@@ -32,7 +32,9 @@ theorem incompatible {s a : ℚ} (ha : a < 2) (hs : a ≠ 0 ∨ -2 < s)
     linarith
   have h0 : s = -2 := by linarith
   rw [h0] at hh
-  rcases hs with h'|h' <;> linarith
+  rcases hs with h'|h'
+  · exact h' (by linarith)
+  linarith
 
 theorem bad_pair (hn : y 2 ≠ 0) (hm : m < 2) (hs : -2 < m+z)
     (eq : q0.val (params y j 0 m 0 0 0 z) = 0)

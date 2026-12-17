@@ -1,5 +1,6 @@
 module
 
+public import QS.Lib.ClockZeroPlaceSteepCode
 public import QS.Lib.ClockZeroPlaceSteep
 public import QS.Lib.ClockZeroPlaceSpeed
 import QS.Lib.ParticularPlaceCubicRoot

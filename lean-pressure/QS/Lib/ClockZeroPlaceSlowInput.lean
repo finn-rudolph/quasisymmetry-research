@@ -1,5 +1,6 @@
 module
 
+public import QS.Lib.ClockZeroPlaceSigned
 public import QS.Lib.ClockZeroPlaceSlowCode
 public import QS.Lib.ClockZeroPlaceSpeed
 import QS.Lib.CertSum
@@ -114,7 +115,7 @@ theorem encode_ok (u : Curve) (j : ℂ) (i : ℕ) (hi : i ∈ positions) :
   have he : i < 4 ∨ 19 ≤ i ∧ i ≤ 40 ∨ 46 ≤ i ∧ i < 58 := by
     simp only [positions,List.mem_append,List.mem_cons,List.not_mem_nil,List.mem_map,List.mem_range]
       at hi
-    omega
+    rcases hi with (h|⟨a,ha,rfl⟩)|⟨a,ha,rfl⟩ <;> omega
   rcases he with hi|⟨hi,hh⟩|⟨hi,hh⟩ <;> interval_cases i <;> rfl
 
 theorem row_zero (hh : valid p = true) (hj : j^2 = -1) (he : Gives (env u j) p 0) :

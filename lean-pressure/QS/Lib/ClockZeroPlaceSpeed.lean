@@ -1,7 +1,6 @@
 module
 
 public import QS.Lib.ClockZeroPlaceRoots
-public import QS.Lib.ClockZeroPlaceSigned
 public import QS.Lib.ClockCurveExclusionOrdinary
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
@@ -71,7 +70,7 @@ theorem Local.exact_speed (w : Local u v) (ho : w.θ ≤ v.o u.K)
       apply mul_right_cancel₀ w.pos.ne'
       rw [w.mθ]
       linarith
-    exact_mod_cast hm'
+    rw [hm']; norm_num
   rw [hm] at he
   rwa [show -2*b = d by linear_combination 2*he]
 

@@ -133,8 +133,8 @@ theorem Local.steep_signed (w : Local u v) (ch : Initial) (ho : v.o u.K < w.θ) 
     rw [div_pow,eq_neg_of_add_eq_zero_left h,neg_div,div_self (pow_ne_zero 2 hy')]
   have hq : v.small (PhaseTest.q u j*w.t) := by
     have hu := (w.p_at hx).sub ((At.fixed v j).mul hy)
-    rw [← mul_assoc,← sub_mul,show j*y=x-w.m from div_mul_cancel₀ _ hy',sub_self,At.zero] at hu
-    exact hu
+    rw [← mul_assoc,← sub_mul,show j*y=x-w.m from div_mul_cancel₀ _ hy',sub_self] at hu
+    exact At.zero.mp hu
   refine ⟨j,?_⟩
   rcases hx' with rfl|rfl
   · exact Or.inl ⟨hj,ho,hx,hq⟩

@@ -1,5 +1,6 @@
 module
 
+public import QS.Lib.ClockZeroPlaceSigned
 public import QS.Lib.ClockZeroPlaceFastAlgebra
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith

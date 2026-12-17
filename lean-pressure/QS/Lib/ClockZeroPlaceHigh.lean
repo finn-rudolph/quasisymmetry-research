@@ -39,6 +39,7 @@ theorem scaled_Y (w : Local u v) (hs : s ≠ 0) (ht : At v (s/w.t) μ)
   · rw [u.Dx]
     have hn := u.cn
     have hk := u.nK
+    have h₂ := two_ne
     field_simp
     ring
   ring

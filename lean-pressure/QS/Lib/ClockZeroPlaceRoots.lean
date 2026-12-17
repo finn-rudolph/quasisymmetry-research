@@ -49,9 +49,9 @@ private theorem weak_values (ch : Initial) (w : Local u v)
     f.slots w.toChart rfl hl (w.base_rate hl) (w.base_rate hl)
       (X := kt) (by rwa [hd]) (by rwa [hd]) (by rwa [hd])
   have eq := direct_ok ch.weakQ u.four_rows.1.q w.axis_cone H h23
-  norm_num only [normQ,Code.neg,Code.A,Code.B,prod,sum,List.foldr,Code.sq,Face.power,num,Code.n,Code.μ,Code.X,Code.P,Code.Q,
+  norm_num [normQ,Code.neg,Code.A,Code.B,prod,sum,List.foldr,Code.sq,Face.power,num,Code.n,Code.μ,Code.X,Code.P,Code.Q,
     Formula.val,Face.zeroF,params,h2,d] at eq
-  have hq := zero_Q_factor (n := u.n) u.nn he (by linear_combination eq)
+  have hq := zero_Q_factor (n := u.n) u.nn he (by linear_combination -4 * eq)
   apply zero_alternatives he
   by_cases hn : (x^2+1)*((x+2*(p-x))^2+1)=0
   · exact Or.inl hn
@@ -93,7 +93,9 @@ theorem Local.roots (w : Local u v) (ch : Initial) (ho : w.θ ≤ v.o u.K) :
     have hs := w.scale hd u.nK hz
     rw [ord_K] at hs
     have hm : (w.m:ℂ) = 1/2 := by
-      exact_mod_cast (show w.m = 1/2 from (div_eq_iff w.pos.ne').mpr (by linarith))
+      have hm' : w.m = 1/2 := (div_eq_iff w.pos.ne').mpr (by linarith)
+      rw [hm']
+      norm_num
     rw [hm] at hh
     linear_combination -2*hh
   rw [ht] at hd
