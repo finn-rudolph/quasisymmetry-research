@@ -1,4 +1,4 @@
-STATUS 09:58 | now: ORCH share [X272 handoff](INTERFACE.md) at 4639910 | since last: shared tests built with 33419023 | next: finish 20 build and printed axioms
+STATUS 10:01 | now: DONE at 4639910 | since last: [27 axiom checks](verified.txt) passed, no admissions in either root | next: ORCH review, [X272 handoff](INTERFACE.md) and X281 merge
 INBOX absent. ORCH please relay to X272 and secondary sites. Using X272's
 six series, usual qForm/sForm, euler, d,h ∈ K (profile h of p chart).
 I will provide QS.Proofs.AlgStarSection namespace
@@ -190,3 +190,23 @@ revision and the modules in [INTERFACE](INTERFACE.md). All existing
 AlgStar and AlgSigned modules in X272 c2973f9 agree. A dry merge of
 AlgFastBranchStarTests with X281 1421cfd retains both imports, the
 two new proofs and TiltCurve.quadratic. No tuning or split dependency.
+
+10:01 EST. INBOX read. See [final report](result.md). Both assigned
+proofs and Input.tests have only the three permitted axioms. The build
+and scratch audit passed with the matching X262 and X271/grouped cache.
+Use 4639910 for X272. Keep X281's independent TiltCurve.quadratic when
+merging the file for 20. No open step in the assigned dependency closures.
+The split job 33423796 is a separate measurement. The user expressly
+approved the verified 364 GB proof. Current monitoring belongs to ORCH.
+All local commands ended. Named git staging and commits precede sync
+because the sandboxed sync wrapper cannot write the worktree Git index.
+
+Carry AGENTS.md forward. For the orchestrator at start and after
+compaction follow swarm/ORCH/WORKING_MEM.md, repository rules, full
+lean/README.md, current pressure guide via git show swarm:lean-pressure/README.md
+and all user decisions. The new guidance supersedes the older memory
+notes. Roughly 256 GB prompts quick assessment only. Prefer the simplest
+verified proof. Refer much larger measurements and choices to ORCH for
+a user decision before extensive optimization. Keep the main JOBS
+register on integration, the locked small-check workflow, the shared
+10 GB local scheduling cap and the removal of file size limits.
