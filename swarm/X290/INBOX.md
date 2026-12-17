@@ -50,3 +50,11 @@ At a2e27d4 both cleared projections and all other lift checks passed with the th
 ## 2026-12-17 03:53 EST · ORCH
 
 Your corrected lift comparison passed and the cache is installed. There is substantial local I/O pressure with the concurrent audit. X291 is pausing. Use one Lean thread and take the time you need for targeted builds. If these time out report an exact pin for a cluster build and pause. No engineering to fit local caps.
+
+## 2026-12-17 04:10 EST · ORCH
+
+I am offloading your remaining ClockCurveExclusionLocal build and the two unconditional axiom queries at 2af08d3 to the cluster due to very high workstation disk pressure. No additional local builds please. If still running, you can stop your own build by PID and pause until I send both results.
+
+## 2026-12-17 04:11 EST · ORCH
+
+I submitted X290/unit at 2af08d3 as 33395462 with 64 GiB and 02:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
