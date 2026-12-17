@@ -174,8 +174,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   exactly. 33403879 verified all 29 roots. Identity took 7672 s with
   a 401794724 KiB process peak. X273/parameter 33424951 exhausted
   240 GiB on the optional extra table. Keep the simpler version. Its
-  Steps inputs match the passing modules from attempt 1, needed for
-  the combined proof. Keep X273symbolic on the workstation, 33358756
+  Steps inputs match the passing modules from attempt 1. X273/integrated
+  33440778 at `400897f` reuses them to refresh Identity on X262 before
+  the combined audit. Keep X273symbolic on the workstation, 33358756
   and the 33358497 archive.
 - X257/fiveSteps 33394723 at `36ff150` checks four shared corrections of
   the pre-solve shape once, then both original terminal coefficients.
@@ -227,7 +228,11 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   registered at `fc8f27f`. Rerun the eight inputs together on that pin
   with both caches. Include all 12 roots, the driver and five inherited
   obligations per X261 NOTES. Keep 33362312, 33321193 and all 290 originals
-  until the checks pass.
+  until the checks pass. The trial merge of X273stage with X261 at
+  `fc8f27f` has no imports of the 290 originals. Excluding them leaves
+  284,842 lines in Proofs, with no files over 947 lines. Recheck for
+  leftover bulk at integration. The live swarm checkout still has the
+  original 1,263,493 lines pending the combined audit.
 - Group witnesses by shared example as in LANES. X264 proves witness 23
   with projections to 22, 26 and 29. Defer X236 until full profiling.
 
