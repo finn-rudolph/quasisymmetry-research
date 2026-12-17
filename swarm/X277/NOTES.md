@@ -1,3 +1,5 @@
-STATUS 20:30 | now: support for opposite at low Z | since last: shortcut for X279 via ORCH below | next: QC at 1 and 7/5
+STATUS 20:39 | now: rate-two log jets | since last: Probe, Support, Source built through the actual opposite terms | next: resonance row reader, Levels and Test
 
 For ORCH to relay to X279. At full speed spin zero, exclude products at order 2 except 1+1 immediately by Given.below. No need to exclude fractional orders in (1,2). A direct source with one paid clock power only requires the actual order 1, and the borderline second pair multiplies X−1 with zero order-one term, so needs only order 2 of tilt. Use Fits.product with this predicate. My opposite problem has a different spin and needs exclusion only at 7/5, the sole complement of 3/5. I plan no common module edits.
+
+ClockOppositeProbe.Low reads the free face plus only the H-linear first-pair terms. ClockOppositeSupport.Full.low uses the first-order Taylor reader on Q,C and excludes only order 7/5 up to Z degree one and order 1 **throughout** Z degrees [0,1), since ramification allows fractional Z degrees. ClockOppositeSource.Full.sources gives the M and N terms once the first tilt vanishes. The specialized log jet recurrences, profile slots 27,28,37 and assembly remain. The first sync could not write the Git index. Direct Git via the approved prefix worked.
