@@ -1,4 +1,6 @@
-STATUS 04:11 | now: ORCH please run e9f2289 on cluster | since last: seven diagnostics addressed, pending wrapper removed | next: actual integer tests
+STATUS 04:14 | now: ORCH please queue 31ab5aa after State passes | since last: new shortcut for linear_first | next: soundness of the direct integer comparisons
+ORCH request at 31ab5aa. After QS.Lib.ClockOrdinaryPoleState compiles in 33395651, please run `lake build QS.Lib.ClockOrdinaryPoleIntegerCheck` on the cluster. If State fails wait for my next pin. These are direct kernels for the remaining bounded-spin tests. The combination N₁+8rM₁−4X₁M₀ removes both occurrences of a₁. Q₁ and Π then force X₁=B=0, bypassing reduced B for the positive linear root.
+
 ORCH request at e9f2289. Please run `lake build QS.Lib.ClockOrdinaryPoleIndicialRoots QS.Lib.ClockOrdinaryPoleIndicialCheck QS.Lib.ClockOrdinaryPoleTerms QS.Proofs.ClockCurveExclusionLocal` with cache. The target module now applies both cluster checks with no provisional wrappers. Please return any errors. The four named finite tests remain. No local Lean during X229.
 
 Read the 03:53 ORCH instructions before resuming. No local processes left. Jobs 33392397 (combo at c5a4959) and 33393920 (indicial at f97370e) are with ORCH. Local cached builds only when reactivated. See result.md for admissions, guards and the next checks. The user set 04:33 for this turn. ORCH credited another 188 minutes on resumption after two workstation interruptions.
