@@ -178,6 +178,36 @@ case ${3:-audit} in
                [[ $attempt =~ ^[0-9]+$ ]]
                cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
              X272:ffdba08) job=X272/right ;;
+             X229:fbab67f) job=X229/det
+               cache_job=33315515
+               cache_root=$repo/../out/X229/joint
+
+               attempt=$(sed -n "s/^X229\/joint 5c68d40[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
+             X245:4035d0c) job=X245/trim
+               cache_job=33313838
+               cache_root=$repo/../out/X245/q5
+
+               attempt=$(sed -n "s/^X245\/q5 94d8a1a[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
+             X275:3cda252) job=X275/mixed ;;
+             X281:b498ae9) job=X281/direct ;;
+             X270:dd02ce8) job=X270/bounded
+               cache_job=33313838
+               cache_root=$repo/../out/X245/q5
+
+               attempt=$(sed -n "s/^X245\/q5 94d8a1a[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
+             X282:b5cfcce) job=X282/direct
+               cache_job=33285112
+               cache_root=$repo/../out/X257/c42
+               grep -Fq "Target checks X257 045294c" "$cache_root/slurm-$cache_job.out"
+               attempt=$(sed -n "s/^X257\/c42 045294c[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;

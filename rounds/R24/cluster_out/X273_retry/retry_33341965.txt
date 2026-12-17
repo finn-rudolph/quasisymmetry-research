@@ -1,0 +1,80 @@
+cluster_out.py copy of job 33341965 (request X273/retry), 12-16 20:22 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33341965|X273-retry|mit_preemptable|OUT_OF_MEMORY|0:125|00:37:23|02:00:00|2026-12-16T19:41:56|2026-12-16T20:19:19|0|node1928|2|256G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X273/retry/slurm-%j.out
+33341965.batch|batch||OUT_OF_MEMORY|0:125|00:37:23||2026-12-16T19:41:56|2026-12-16T20:19:19||node1928|2||268435808K||
+33341965.extern|extern||COMPLETED|0:0|00:37:24||2026-12-16T19:41:56|2026-12-16T20:19:20||node1928|2||||
+
+== Slurm log slurm-33341965.out (5558 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X273/retry/slurm-33341965.out
+host node1928 job 33341965 restart 0 start 2026-12-16T19:42:01-05:00 checkout 3b7ffba61: swarm/ORCH/cluster/pressure_merged.sh X273 ab47aa8d6ddc4448f7dc17642009351cb48ebc81 targets retry
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X273/retry ab47aa8d6ddc4448f7dc17642009351cb48ebc81, attempt run-33341965-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33331043, 2 threads, address limit (KiB) unlimited
+Building QS.Lib.ClockProfileApplication
+Build completed successfully (7533 jobs).
+wall 52.21 s, user 3.63 s, system 4.46 s, largest process RSS 929912 KiB
+Building QS.Proofs.ClockProfileDirect
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:130:21: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:135:22: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:135:24: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7291/7325] Replayed QS.Lib.PressureQuarticKeySound
+warning: QS/Lib/PressureQuarticKeySound.lean:80:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:103:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:115:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:126:86: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:227:42: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:296:46: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7532/7535] Replayed QS.Lib.ClockProfileApplication
+warning: QS/Lib/ClockProfileApplication.lean:28:2: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✖ [7534/7535] Building QS.Proofs.ClockProfileDirect (2060s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X273/retry/run-33341965-0/project/lean-pressure/QS/Proofs/ClockProfileDirect.lean -o ~/orcd/scratch/orch/out/X273/retry/run-33341965-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/ClockProfileDirect.olean -i ~/orcd/scratch/orch/out/X273/retry/run-33341965-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/ClockProfileDirect.ilean -c ~/orcd/scratch/orch/out/X273/retry/run-33341965-0/project/lean-pressure/.lake/build/ir/QS/Proofs/ClockProfileDirect.c --setup ~/orcd/scratch/orch/out/X273/retry/run-33341965-0/project/lean-pressure/.lake/build/ir/QS/Proofs/ClockProfileDirect.setup.json --json
+error: Lean exited with code 137
+Some required targets logged failures:
+- QS.Proofs.ClockProfileDirect
+error: build failed
+Command exited with non-zero status 1
+wall 2106.22 s, user 1887.75 s, system 137.23 s, largest process RSS 268894872 KiB
+rc=1 end 2026-12-16T20:19:19-05:00
+[2026-12-16T20:19:19.488] error: Detected 1 oom_kill event in StepId=33341965.batch. Some of the step tasks have been OOM Killed.
