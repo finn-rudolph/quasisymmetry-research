@@ -876,6 +876,13 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Proofs.TransverseCenterRightDirect)
     roots=(QS.RankTransverse.V.Fast.Angle.Right.Compute.direct) ;;
+  X299:a5e4a00)
+    export LEAN_NUM_THREADS=2
+    build_targets QS.Proofs.CubicExampleRows
+    targets=(QS.Proofs.CubicExample QS.Proofs.CubicExampleRoot QS.Proofs.CubicExampleRows
+             QS.Proofs.ParticularAlgebraicity_witness QS.Proofs.CubicFirstExclusion_witness)
+    roots=(QS.QuarticExample.Lower.half QS.CubicExample.{analytic,root,Arithmetic.check_ok,Arithmetic.subst_ok,inverse,rows,target,force_P5,lower_P4,late_P4,halfSpeed}
+           QS.ParticularAlgebraicity_witness.proof QS.CubicFirstExclusion_witness.proof) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
