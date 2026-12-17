@@ -735,3 +735,4 @@ report).
 | 12-16 20:21 | X261/direct | NOTE | 33301253 | Removed the redundant .lake/build of run-33301253-1 via cluster_rm.sh. Kept inputs, measurements and logs. |
 | 12-16 20:21 | X261/direct | NOTE | 33301253 | Removed the redundant .lake/build of run-33301253-2 via cluster_rm.sh. Kept inputs, measurements and logs. |
 | 12-16 20:21 | X272/eighth | NOTE | 33337089 | Removed the redundant .lake/build of run-33337089-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 20:21 | X270/bounded | SUB | 33346558 | dd02ce8, targeted cached pressure build, 2 cores and 512 GiB, 16:00:00 on mit_preemptable. |
