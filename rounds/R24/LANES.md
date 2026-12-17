@@ -1,4 +1,4 @@
-Last updated 2026-12-17 10:01 by the orchestrator
+Last updated 2026-12-17 10:02 by the orchestrator
 
 # Round 24: lanes
 
@@ -273,7 +273,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X272 | the normalized section through F in 13 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 16:38, 5 h | PAUSED. 126 min left. [Right section with shared reads](../../swarm/X272/result.md) at `4cf858b`. Await X271 and both right checks. Preserve result_2.md. |
 | X273 | the two polynomial matrices in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 17:09, 5 h | PAUSED. 167 min left. [One split at the parameter terms](../../swarm/X273/memory.md) in 33424951. Keep 33403879. Preserve result_7.md. |
 | X274 | the two Sylvester tests in 25 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 18:11, 5 h | PAUSED. 274 min left. [Shared rows and pilots](../../swarm/X274/result.md). [Both grids and applications passed](cluster_out/X274_profile/shared_33358497.txt). Await X273. Preserve result_2.md. |
-| X271 | the mixed and axial products for 20 and 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 18:50, 5 h | RUNNING. Resumed 12-17 09:56 with 243 min left. Use the verified shared coefficient check for the signed applications. |
+| X271 | the mixed and axial products for 20 and 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 18:50, 5 h | REVIEWING. [Both products proved and 27 axiom checks passed](../../swarm/X271/result.md). Astra xhigh since 10:02. |
 | X276 | the common signed N reduction for 13 and 20 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 19:33, 5 h | ENDED. [The common N comparison proved with factor 3/4 and both applications checked](../../swarm/X276/result.md). Astra 14,240,361 tokens. |
 | X275 | the shared mixed matrices for 20 and 13 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 19:36, 5 h | ENDED. [Both mixed products proved and all four axiom checks passed](../../swarm/X275/result.md). Astra 10,294,768 tokens. |
 | X280 | the signed weight-seven comparison in 13 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 19:47, 5 h | ENDED. Integration pending. [The signed seventh weight proved for both signs from the corrected V inputs](../../swarm/X280/result.md). Astra 23,161,730 tokens. |
