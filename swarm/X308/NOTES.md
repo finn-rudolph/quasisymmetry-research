@@ -1,4 +1,17 @@
-STATUS 09:31 | now: testing a balanced sum for 21 | since last: 23 can be scheduled serially | next: pin an exact 21 cluster check
+STATUS 09:35 | now: PAUSED for X308/balanced at 3991304 | since last: 21 soundness and small tests passed | next: ORCH measure JCheck then check all consumers
+
+**ORCH, please run X308/balanced** at `399130455373cb2666e8015cf44eeb96f60c6a75`
+with the 33342476 archive. [Cluster request and exact roots](result.md#cluster-request-for-orch).
+One thread, 2 cores, suggested 336 GiB and 8 h for measurement. In lean-pressure run
+`lake build QS.Proofs.PlaceMixtureSum`, then `lake build QS.Proofs.PlaceMixtureJCheck`
+separately, then X229/det's original three targets and the listed axiom checks.
+The small build and four axiom checks passed, as did both small comparisons.
+No heavy local check. The sync wrapper reported a read-only index. Named commits succeeded.
+
+**RESUME HERE.** Compare process and batch peaks, CPU and wall, confirm the
+direct applications and 21 use only the permitted axioms. Keep the prior verified
+cache until successful. If still above roughly 256 GB, report options to the
+user before further work. Keep 23 unchanged and use the serial commands below.
 
 **ORCH, first assessment.** See [process timings](timings.txt) and the [job register](../../rounds/R24/JOBS.md).
 For 23, 33337154 peaked at 340018532 K (batch). The first two-target
@@ -24,7 +37,7 @@ The log does not separate detMain and detExc. The raw sinusoid substitution
 adds expanded monomials down one long sum before clearing powers. A simple
 change is to sum these expansions in pairs with the existing Cert.sumAll
 and its soundness proof. This keeps the actual inputs, all guards, determinant
-tests and Bézout applications. No extra table. I will check the small proof
+tests and Bézout applications. No extra table. Plan at first assessment was to check the small proof
 locally and request a cached, one-thread cluster check of the exact roots.
 Keep fbab67f / 33342476 as the verified version pending that comparison.
 
