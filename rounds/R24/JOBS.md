@@ -1138,3 +1138,4 @@ report).
 | 12-17 09:38 | X309/reads | REQ | - | 2a6e901. Share coefficient reads in the X292 isotropic solver and readout on the same regrouped inputs. Requested 2 cores, 240 GiB, 08:00:00. |
 | 12-17 09:38 | X309/reads | SUB | 33424912 | 2a6e901, targeted cached pressure build, 2 cores and 240 GiB, 08:00:00 on mit_preemptable. |
 | 12-17 09:38 | X273/parameter | REQ | - | d94bb28. Check the separate parameter terms at d513403 with X262 and verify the same 29 roots. Requested 2 cores, 240 GiB, 10:00:00. |
+| 12-17 09:38 | X273/parameter | SUB | 33424951 | d94bb28, targeted cached pressure build, 2 cores and 240 GiB, 10:00:00 on mit_preemptable. |
