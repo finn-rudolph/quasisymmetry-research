@@ -80,7 +80,7 @@ theorem Has.eq (hx : t.Has z x p) (e : ∀ i ≤ t.depth, (p i).val z = (s i).va
     t.Has z x s := by
   cases t with
   | gap f =>
-    rw [Has,← e 0 (by decide),← e 1 (by simp [depth])]
+    rw [Has,← e 0 (by simp [depth]),← e 1 (by simp [depth])]
     exact hx
   | int h m =>
     obtain ⟨r,hr,hc⟩ := hx
@@ -97,7 +97,7 @@ theorem Has.zero (hx : t.Has z 0 p) (i : ℕ) (hi : i ≤ t.depth) : (p i).val z
   | int h m =>
     obtain ⟨r,hr,hc⟩ := hx
     rw [← hc i hi]
-    exact Polynomial.X_pow_dvd_iff.mp hr.vanishes i hi
+    exact Polynomial.X_pow_dvd_iff.mp hr.vanishes i (Nat.lt_succ_of_le hi)
 
 theorem cn (t : Probe u v) (z : ℕ → ℂ) {a : ℂ} {b : Form} (ha : b.val z = a) :
     t.Has z (c a) (Seq.cn b) := by
@@ -114,7 +114,7 @@ theorem cn (t : Probe u v) (z : ℕ → ℂ) {a : ℂ} {b : Form} (ha : b.val z 
 theorem num (t : Probe u v) (z : ℕ → ℂ) (a : ℤ) :
     t.Has z (a:Ser) (Seq.cn (.num a)) := by
   rw [← map_intCast c]
-  exact t.cn z (Form.val.eq_1 _ _)
+  exact t.cn z (b := .num a) rfl
 
 theorem one (t : Probe u v) (z : ℕ → ℂ) :
     t.Has z 1 (Seq.cn (.num 1)) := by simpa using t.num z 1

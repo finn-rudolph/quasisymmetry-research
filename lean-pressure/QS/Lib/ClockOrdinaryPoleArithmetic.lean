@@ -74,7 +74,6 @@ theorem D (h : Fits g₀ m x p) (hx : x ∈ u.E) : Fits g₀ m (derivative ℂ x
   rw [map_sub,ev_D]
   have hn := nP u
   field_simp
-  ring
 
 theorem vanishes (h : Fits g₀ m 0 p) : X^(m+1) ∣ p := by
   apply order_dvd g₀
@@ -110,6 +109,8 @@ theorem remainder (h : Fits g₀ (m+1) x p) {a : ℂ} (ha : p.coeff 0 = a) :
     rw [← ha,Polynomial.divX_mul_X_add]
   convert h using 1
   conv_rhs => rw [he,map_add,map_mul,ev_C,ev_X,pow_succ]
+  have hn := q_ne u
+  field_simp
   ring
 
 end

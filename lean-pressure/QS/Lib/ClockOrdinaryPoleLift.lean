@@ -22,12 +22,12 @@ noncomputable section
 def Fits {u : Curve} {w : Place} (_h : OrdinaryPole u w) (m : ℕ) (x : Ser) (p : Polynomial ℂ) :=
   w.small ((x-ev u p) / q u^m)
 
-variable {u : Curve} {w : Place} (g : OrdinaryPole u w) {n : ℕ}
+variable {u : Curve} {w : Place} (g : OrdinaryPole u w) {ι : Type} [Fintype ι]
 
-theorem lift {x : Fin n → Ser} {a : Fin n → ℂ}
+theorem lift {x : ι → Ser} {a : ι → ℂ}
     (halg : ∀ i, x i ∈ u.E) (hc : ∀ i, w.small (x i - c (a i)))
-    (hkill : ∀ (f : Gap u w) (b : Fin n → ℂ), (∀ i, f.Has (x i) (a i) (b i)) → ∀ i, b i = 0)
-    (m : ℕ) : ∃ p : Fin n → Polynomial ℂ, (∀ i, Fits g m (x i) (p i)) ∧
+    (hkill : ∀ (f : Gap u w), f.m < 3 → ∀ (b : ι → ℂ), (∀ i, f.Has (x i) (a i) (b i)) → ∀ i, b i = 0)
+    (m : ℕ) (hm : m ≤ 3) : ∃ p : ι → Polynomial ℂ, (∀ i, Fits g m (x i) (p i)) ∧
       ∀ i, (p i).natDegree ≤ m := by
   classical
   induction m with
@@ -35,7 +35,7 @@ theorem lift {x : Fin n → Ser} {a : Fin n → ℂ}
     exact ⟨fun i => Polynomial.C (a i),fun i => by simpa [Fits,ev_C] using hc i,
       fun i => by simp⟩
   | succ m ih =>
-    obtain ⟨p,hp,hnat⟩ := ih
+    obtain ⟨p,hp,hnat⟩ := ih (by omega)
     let y := fun i => x i-ev u (p i)
     have hy (i) : y i ∈ u.E := sub_mem (halg i) (ev_mem _)
     have hn := pow_ne_zero (m+1) (q_ne u)
@@ -62,7 +62,7 @@ theorem lift {x : Fin n → Ser} {a : Fin n → ℂ}
         rw [w.law.div hk hj']
         exact sub_nonneg.mpr (hmin k (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hk⟩))
       choose b h using fun k => g.value (div_mem (hy k) (hy j)) (hh k)
-      have hz := hkill f b (fun k => ⟨hc k,p k,h k⟩) j
+      have hz := hkill f hm b (fun k => ⟨hc k,p k,h k⟩) j
       have hj₀ := h j
       rw [Ramification.Near,hz,map_zero,sub_zero,div_self hj',← map_one c] at hj₀
       exact one_ne_zero hj₀.const_zero
