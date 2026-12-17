@@ -931,3 +931,4 @@ report).
 | 12-17 04:38 | X273/direct | NOTE | 33331043 | Removed the redundant .lake/build of run-33331043-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
 | 12-17 04:38 | X272/orders | NOTE | 33392407 | Removed the redundant .lake/build of run-33392407-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
 | 12-17 04:39 | X289/steep | REQ | - | c87260f. Verify the direct steep zero and second residue comparisons on Q C M N. Requested 2 cores, 256 GiB, 06:00:00. |
+| 12-17 04:39 | X289/steep | SUB | 33397868 | c87260f, targeted cached pressure build, 2 cores and 256 GiB, 06:00:00 on mit_preemptable. |
