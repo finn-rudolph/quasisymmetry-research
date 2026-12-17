@@ -1,4 +1,4 @@
-Last updated 2026-12-16 20:23 by the orchestrator
+Last updated 2026-12-16 20:28 by the orchestrator
 
 # Round 24: lanes
 
@@ -92,8 +92,6 @@ The workstation was suspended 13:46–14:17 EST on 15 Dec. X214, X241, X244, X25
 From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The four unstarted proof briefs moved from M258–M261 to X187–X190.
 
 X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md), Astra xhigh, deferred until full-proof profiling.
-
-X277 reserved for [the opposite polarization in 28](../../swarm/X277/BRIEF.md).
 
 X279 reserved for [the two second-pair comparisons in 28](../../swarm/X279/BRIEF.md).
 
@@ -283,5 +281,6 @@ this table: the ID in the first column, the State in the last, starting with END
 | X275 | the shared mixed matrices for 20 and 13 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 19:36, 5 h | PAUSED. 288 min left. [Mixed products and coefficient readback checked conditionally](../../swarm/X275/result.md). Await 33343829 at 3cda252. |
 | X280 | the signed weight-seven comparison in 13 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 19:47, 5 h | ENDED. Integration pending. [The signed seventh weight proved for both signs from the corrected V inputs](../../swarm/X280/result.md). Astra 23,161,730 tokens. |
 | X281 | the common H1 projection for 13 and 20 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 19:49, 5 h | RUNNING. [Brief](../../swarm/X281/BRIEF.md). Establish the four linear and two quadratic ideal memberships in the shared normal calculation. |
-| X270 | the four bounded integer comparisons for 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 19:54, 5 h | RUNNING. [Brief](../../swarm/X270/BRIEF.md). Use the checked integer jet equations and prove all four comparisons on the actual series. |
+| X270 | the four bounded integer comparisons for 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 19:54, 5 h | PAUSED. 269 min left. [All four applications checked conditionally](../../swarm/X270/result.md). Await 33346558 and 33314448. |
 | X278 | the moving vertical exclusion in 20 and 13 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 20:17, 5 h | RUNNING. [Brief](../../swarm/X278/BRIEF.md). Prove Vertical.line and extract the moving vertical test for the transverse case. |
+| X277 | the opposite-polarization comparison in 28 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 20:28, 5 h | RUNNING. [Brief](../../swarm/X277/BRIEF.md). Extract the opposite response from the two actual series. |
