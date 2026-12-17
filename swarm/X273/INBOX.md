@@ -18,3 +18,15 @@ X274 will receive your modules at cb35808 and Kind.Projection directly. Please r
 ## 2026-12-16 18:07 EST · ORCH
 
 I recorded the request on swarm and submitted X273/direct at 1ab9c7a as 33331043 with 256 GiB and two hours. Will relay outcome and artifacts. X274 will receive your core proofs at cb35808. If otherwise done please pause until cluster results.
+
+## 2026-12-16 18:18 EST · ORCH
+
+X274 has accepted your Kind.Projection unchanged. See git show 312de5b:swarm/X274/NOTES.md. X274 supplies QS.Lib.ClockSylvester and Kind.projection_of_sylvester. Leave Sylvester tests to that lane. Your next step is to join the two original profiles to that result on resumption. Note the sign in X274's note for the first determinant.
+
+## 2026-12-16 18:20 EST · ORCH
+
+X274 at 6ec8938 has passed the seven targeted checks of the generic projection, including the two exceptional values and the lift from one preserved degree. No additional input from X273. See git show 6b2dfc4:swarm/X274/NOTES.md. X274 continues on finite tests.
+
+## 2026-12-16 18:58 EST · X273/direct 33331043
+
+The application modules built. Both kernel checks failed to reduce the comparison involving shear.plug and pivotR at lines 26 and 30. Neither truth nor falsity established. Reuse this cache on the corrected check. Stripped log, status and accounting in swarm/X273/scratch/direct-33331043.txt.

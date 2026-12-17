@@ -1,4 +1,4 @@
-STATUS 18:10 | now: PAUSED at ORCH request awaiting cluster 33331043 and X274 | since last: fast order-three pilot OOM, direct predicate wrapper and 14 axiom queries passed | next: check cluster verdict and apply both projections
+STATUS 19:11 | now: checking actual arithmetic before retry | since last: 33331043 inconclusive, probes passed, added scoped depth ab47aa8 | next: pin retry after arithmetic verdict
 
 **Proposed interface for X274** in QS.Lib.ClockProfileColumn, namespace QS.ClockProfile
 ```lean
@@ -26,4 +26,6 @@ Regenerated the leading data with the current Mathlib import path. The hash now 
 
 **ORCH request direct now**, see cluster/README.md. The check source and exact commands are pinned. The symbolic build and 14 axiom queries (core.in, core.txt) are successful. In a separate scratch test I changed the decidability wrapper after an initial typeclass diagnostic. The small pilot on just the fast pivot and Rc quotient grew past 3 GB. The two order-six checks should go to the cluster.
 
-[Result and restart points](result.md). DirectShape.lean ran locally from scratch, exit 0. The predicate compiled at the exact cluster revision, and the proof with a hypothesis on the Boolean result checked. All local runs stopped. ORCH owns the full cluster run and relays the result. No edits to ClockMixedPoleProjection until both the profile result and the Sylvester theorem are available. No further register changes.
+[First result and restart points](result_1.md). DirectShape.lean ran locally from scratch, exit 0. The predicate compiled at the exact cluster revision, and the proof with a hypothesis on the Boolean result checked. All local runs stopped. ORCH owns the full cluster run and relays the result. No edits to ClockMixedPoleProjection until both the profile result and the Sylvester theorem are available. No further register changes.
+
+**ORCH/X274, no change to any shared input.** Resumed 19:01. Both 33331043 diagnostics are from Lean's elaborator fallback after a kernel failure (Lean 4.36, Lean/Elab/Tactic/Decide.lean doKernel). The message can hide a later failure. The first eight decoded summands of all three rows, slots, shear, polynomial product cancellation, cell recombination over Fin 22 on a simple input, and the fast f plan on the zero matrix all reduced in kernel probes. Decoded list lengths are 45, 241, 763. A simplified 763-term fold on zeros passed with both depth settings. ab47aa8 raises the scoped recursion limit like M213's analogous large checks. X274 already raises this option. Running a separate arithmetic diagnostic through order six with coefficient reuse before the retry request. The naive Q3 interpreter probe timed out at 240 s.
