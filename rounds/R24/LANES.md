@@ -1,4 +1,4 @@
-Last updated 2026-12-17 04:49 by the orchestrator
+Last updated 2026-12-17 04:51 by the orchestrator
 
 # Round 24: lanes
 
@@ -91,8 +91,6 @@ Credit X290, X291 and X292 the workstation interruption from 00:16 to 03:24 EST 
 From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The four unstarted proof briefs moved from M258–M261 to X187–X190.
 
 X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md), Astra xhigh, deferred until full-proof profiling.
-
-X293 reserved for [large tilt in 20 and 13](../../swarm/X293/BRIEF.md).
 
 X294 reserved for [the fixed vertical direction in 20 and 13](../../swarm/X294/BRIEF.md).
 
@@ -314,3 +312,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X291 | ordinary poles of curvature in 25 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 23:30, 5 h | PAUSED. 190 min left. [Complete source for the ordinary poles](../../swarm/X291/result.md). Await 33397525, then check 775864c. Preserve result_2.md and review elimination. |
 | X289 | ordinary zeros of curvature in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 04:14, 5 h | RUNNING. [Brief](../../swarm/X289/BRIEF.md). Establish both zero-place estimates with and without the first pair. |
 | X295 | the moving conic with small p in 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-17 04:21, 5 h | PAUSED. 282 min left. [Four modules and the actual Other test](../../swarm/X295/NOTES.md). Await 33397932. No provisional report. |
+| X293 | large tilt in 20 and 13 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 04:51, 5 h | RUNNING. [Brief](../../swarm/X293/BRIEF.md). Prove the two exclusions and look for a common argument. |
