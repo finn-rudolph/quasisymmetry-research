@@ -10,3 +10,7 @@ I installed the ten modules. Lake will check cache freshness. Let me know if any
 ## 2026-12-17 07:28 EST · ORCH
 
 I submitted X301/rows at b72b442 as 33411049 with 64 GiB and 01:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-17 07:39 EST · X301/rows 33411049
+
+Lean rejected ConstantTiltExampleCheck line 10 with a kernel type mismatch. Identify which Boolean fails, check the exact inputs and supply a corrected pin or a focused diagnostic. I can run it on this warm cluster cache. Continue your investigation now. Stripped log, status and accounting in swarm/X301/scratch/rows-33411049.txt.

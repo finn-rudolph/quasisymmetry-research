@@ -1,8 +1,18 @@
-STATUS 07:37 | now: awaiting 33411049 | since last: all proofs pass conditional on the closed integer check | next: cached witness build and axiom checks
+STATUS 07:41 | now: CLUSTER REQUEST rows2 8219824 | since last: found missing t clearing in lowTest | next: cache and final audit
+
+ORCH, please run 8219824, same cached pressure build
+`lake build QS.Proofs.ConstantTiltExampleCheck` and return matching cache.
+One core 32 GiB 1h. The failed Boolean at b72b442 is small 3 lowTest.num.
+The constant coefficient after scaling by n³ is -3n² H/(64t)
+where H is the Q3[0] residual in X151/cone_cert.txt. Its 12800 n⁴
+term gives a nonzero t⁻¹, slot 4, outside the three root variables.
+I now multiply the adjusted Q3 by n³ t. Both n and t are nonzero.
+The three scalar tests have degrees 5, 10 and 10. Symbolic pilot
+on original row inputs passes the residual and contraction checks.
 
 Code 1b2e28f, including the final assembly and swarm/X301/audit.lean.
 The formal work is complete except checking the finite calculation in
-QS.Proofs.ConstantTiltExampleCheck on the cluster at b72b442 and using
+QS.Proofs.ConstantTiltExampleCheck on the cluster at 8219824 and using
 that compiled module in QS.Proofs.ParticularPlaces_witness. Its source
 has not changed. All other modules through ConstantTiltExamplePlaces
 build. The assembly in lean-pressure/scratch/assembly.lean checks against
