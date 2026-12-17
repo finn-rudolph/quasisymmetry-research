@@ -719,6 +719,10 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Proofs.AlgLargeTiltRows)
     roots=(QS.ParticularAlg.Fast.Branch.{TiltRows.verified,largeTiltReady}) ;;
+  X291:1f4912d)
+    export LEAN_NUM_THREADS=2
+    targets=(QS.Lib.ClockOrdinaryPoleDivergentCheck)
+    roots=(QS.ClockCurve.Curve.OrdinaryPole.Series.Divergent.{frac_verified,verified}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
