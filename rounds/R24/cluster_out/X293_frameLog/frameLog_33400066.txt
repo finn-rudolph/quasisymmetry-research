@@ -1,0 +1,76 @@
+cluster_out.py copy of job 33400066 (request X293/frameLog), 12-17 05:14 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33400066|X293-frameLog|mit_preemptable|FAILED|1:0|00:03:12|00:15:00|2026-12-17T05:09:39|2026-12-17T05:12:51|0|node1298|1|8G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X293/frameLog/slurm-%j.out
+33400066.batch|batch||FAILED|1:0|00:03:12||2026-12-17T05:09:39|2026-12-17T05:12:51||node1298|1||8389332K||
+33400066.extern|extern||COMPLETED|0:0|00:03:12||2026-12-17T05:09:39|2026-12-17T05:12:51||node1298|1||||
+
+== Slurm log slurm-33400066.out (2935 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X293/frameLog/slurm-33400066.out
+host node1298 job 33400066 restart 0 start 2026-12-17T05:09:42-05:00 checkout 3268c9b1e: swarm/ORCH/cluster/pressure_merged.sh X293 392405732dd71cbeb1d9555f97c0a36ca1deb969 targets frameLog
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X293/frameLog 392405732dd71cbeb1d9555f97c0a36ca1deb969, attempt run-33400066-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33359854, 1 threads, address limit (KiB) unlimited
+Building QS.Lib.AlgLargeTiltChart QS.Lib.AlgLargeTiltLog
+inst✝ : CharZero K
+g : p.Image K
+n k : ℕ
+x : A
+⊢ (↑k.factorial)⁻¹ * (g.term n) ((lower p.D ↑n ^ k) x) = (g.term n) ((⇑(lower p.D ↑n))^[k] x) / ↑k.factorial
+error: QS/Lib/AlgLargeTiltLog.lean:75:48: Application type mismatch: The argument
+  n
+has type
+  ℕ
+of sort `Type` but is expected to have type
+  Set.IsPWO ?m.35
+of sort `Prop` in the application
+  Finset.antidiagonal n
+error: QS/Lib/AlgLargeTiltLog.lean:75:58: Invalid projection: Type of
+  ij
+is not known; cannot resolve projection `1`
+error: QS/Lib/AlgLargeTiltLog.lean:75:74: Invalid projection: Type of
+  ij
+is not known; cannot resolve projection `2`
+error: QS/Lib/AlgLargeTiltLog.lean:79:9: unsolved goals
+case zero
+A K : Type
+inst✝⁴ : CommRing A
+inst✝³ : Algebra ℂ A
+p : Fixed A
+inst✝² : Field K
+inst✝¹ : Algebra ℂ K
+inst✝ : CharZero K
+g : p.Image K
+h : p.IntegralRates
+n : ℕ
+x y : A
+⊢ ∑ p_1 ∈ Finset.HasAntidiagonal.antidiagonal n,
+      (PowerSeries.coeff p_1.1) ((g.ps h) x) * (PowerSeries.coeff p_1.2) ((g.ps h) y) =
+    ∑ x_1 ∈ sorry, (PowerSeries.coeff sorry) ((g.ps h) x) * (PowerSeries.coeff sorry) ((g.ps h) y)
+error: QS/Lib/AlgLargeTiltLog.lean:104:2: 'change' tactic failed, pattern
+  g.coeff (p.D y) 0 / ?m.162 = 0
+is not definitionally equal to target
+  (g.term 0) (p.D ((⇑(lower p.D 0))^[k] x)) / ↑(k + 1).factorial = 0
+warning: QS/Lib/AlgLargeTiltLog.lean:124:38: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/AlgLargeTiltLog.lean:124:79: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/AlgLargeTiltLog.lean:125:44: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/AlgLargeTiltLog.lean:127:71: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Some required targets logged failures:
+- QS.Lib.AlgLargeTiltLog
+error: build failed
+Command exited with non-zero status 1
+wall 112.36 s, user 22.91 s, system 5.05 s, largest process RSS 1681192 KiB
+rc=1 end 2026-12-17T05:12:50-05:00

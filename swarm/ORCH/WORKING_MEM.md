@@ -105,7 +105,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   with AlgLargeTiltFrame and AlgLargeTiltChart. X304 also needs
   AlgLargeTiltZero and both Prepared conclusions per X293 at `eeaeee9`.
   Check for a newer pin and read X293’s interfaces.md before handoff.
-  X293/frameLog 33400066 covers the initial chart and logarithmic jets.
+  X293/frameLog 33400066 built Frame and Chart. X293 received the Log errors.
   X294/order 33400019 returned one unsolved goal to X294.
 - X271/direct2 33392623 at `1db30a1` uses 33341256 after the direct
   eleventh-order test exhausted 768 GiB. X271 already has X275’s mixed
@@ -126,9 +126,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - Use X211’s division of work and X241’s `certificates.md` with its
   referee’s qualification for A and shortcut for C. X289 has X290’s
   ramification modules at `81bd74a`. See X283’s reuse notes.
-  Check X289/allRows 33399723 at `f9ddde5`. It uses 33398366 and
-  33285112 for C42 and supersedes the five requests that depended
-  on a name collision. X290 cleared an inverse square before substitution
+  X289/allRows 33399723 at `f9ddde5` failed four Q2 checks and jet
+  elaboration. X289 received the diagnostics. Keep 33399723 and 33285112.
+  X290 cleared an inverse square before substitution
   in both lift identities. All twenty direct checks passed. Await
   X290/unit 33395462 at `2af08d3`. Keep 33392957.
 - X291’s linear and steep checks passed and are installed. X291/corrections

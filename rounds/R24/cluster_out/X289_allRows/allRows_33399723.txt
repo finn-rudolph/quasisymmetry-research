@@ -1,0 +1,77 @@
+cluster_out.py copy of job 33399723 (request X289/allRows), 12-17 05:14 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33399723|X289-allRows|mit_preemptable|FAILED|1:0|00:02:27|06:00:00|2026-12-17T05:09:39|2026-12-17T05:12:06|0|node2501|4|256G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X289/allRows/slurm-%j.out
+33399723.batch|batch||FAILED|1:0|00:02:27||2026-12-17T05:09:39|2026-12-17T05:12:06||node2501|4||13843124K||
+33399723.extern|extern||COMPLETED|0:0|00:02:27||2026-12-17T05:09:39|2026-12-17T05:12:06||node2501|4||||
+
+== Slurm log slurm-33399723.out (8788 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X289/allRows/slurm-33399723.out
+host node2501 job 33399723 restart 0 start 2026-12-17T05:09:41-05:00 checkout 3268c9b1e: swarm/ORCH/cluster/pressure_merged.sh X289 f9ddde592a9085e7294ca17ed31949b8f75f2c56 targets allRows
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node2501: 4 CPUs are second threads of a core already in the allocation: workers beyond 4 share cores (sbatch --hint=nomultithread asks for whole cores)
+X289/allRows f9ddde592a9085e7294ca17ed31949b8f75f2c56, attempt run-33399723-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33398366, 4 threads, address limit (KiB) unlimited
+Building QS.Lib.ClockZeroPlaceInitialChecks QS.Lib.ClockZeroPlaceSteepChecks QS.Lib.ClockZeroPlaceSmallChecks QS.Lib.ClockZeroPlaceSlowChecks QS.Lib.ClockZeroPlaceBand QS.Lib.ClockZeroPlaceResidue QS.Lib.ClockZeroPlaceSmallOrder
+✔ [7714/7765] Built QS.Lib.ClockCurveExclusionShiftEquation (10s)
+✔ [7716/7765] Built QS.Lib.ClockZeroPlaceLoss (7.7s)
+✔ [7718/7765] Built QS.Lib.ClockZeroPlaceWeights (10s)
+✖ [7720/7765] Building QS.Lib.ClockZeroPlaceSteepCode (9.2s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X289/allRows/run-33399723-0/project/lean-pressure/QS/Lib/ClockZeroPlaceSteepCode.lean -o ~/orcd/scratch/orch/out/X289/allRows/run-33399723-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/ClockZeroPlaceSteepCode.olean -i ~/orcd/scratch/orch/out/X289/allRows/run-33399723-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/ClockZeroPlaceSteepCode.ilean -c ~/orcd/scratch/orch/out/X289/allRows/run-33399723-0/project/lean-pressure/.lake/build/ir/QS/Lib/ClockZeroPlaceSteepCode.c --setup ~/orcd/scratch/orch/out/X289/allRows/run-33399723-0/project/lean-pressure/.lake/build/ir/QS/Lib/ClockZeroPlaceSteepCode.setup.json --json
+error: QS/Lib/ClockZeroPlaceSteepCode.lean:50:9: Application type mismatch: The argument
+  Formula.x
+has type
+  ℕ → Formula
+but is expected to have type
+  Formula
+in the application
+  add Formula.x
+✖ [7730/7765] Building QS.Lib.ClockZeroPlaceJets (7.9s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X289/allRows/run-33399723-0/project/lean-pressure/QS/Lib/ClockZeroPlaceJets.lean -o ~/orcd/scratch/orch/out/X289/allRows/run-33399723-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/ClockZeroPlaceJets.olean -i ~/orcd/scratch/orch/out/X289/allRows/run-33399723-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/ClockZeroPlaceJets.ilean -c ~/orcd/scratch/orch/out/X289/allRows/run-33399723-0/project/lean-pressure/.lake/build/ir/QS/Lib/ClockZeroPlaceJets.c --setup ~/orcd/scratch/orch/out/X289/allRows/run-33399723-0/project/lean-pressure/.lake/build/ir/QS/Lib/ClockZeroPlaceJets.setup.json --json
+error: QS/Lib/ClockZeroPlaceJets.lean:110:10: Unknown identifier `Pressure.taylor_const`
+error: QS/Lib/ClockZeroPlaceJets.lean:133:10: Unknown identifier `Pressure.taylor_const`
+error: QS/Lib/ClockZeroPlaceJets.lean:149:42: Unknown identifier `Pressure.taylor_const`
+error: QS/Lib/ClockZeroPlaceJets.lean:148:46: unsolved goals
+u : Curve
+v : Place
+w : UnitPlace.Chart u v
+y : ℕ → ℂ
+hy : ∀ (i : ℕ), 25 ≤ i → Ramification.Near v (PhaseTest.data u 0 i) (PhaseTest.profile u y i)
+z : ℕ → ℂ := fun i => if 19 ≤ i ∧ i < 25 then y (i + 20) else if i < 39 then PhaseTest.profile u y i else 0
+n : ℕ
+hi : 19 ≤ 39 + n
+hi' : ¬39 + n < 25
+hl : ¬39 + n < 39
+⊢ Pressure.taylorAt (fun x => 0) u.s = 0
+✔ [7756/7765] Built QS.Lib.ClockPhaseSlowChecks (31s)
+✔ [7758/7765] Built QS.Lib.ClockPhaseSlowEval (4.6s)
+✖ [7764/7765] Building QS.Lib.ClockZeroPlaceInitialChecks (51s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X289/allRows/run-33399723-0/project/lean-pressure/QS/Lib/ClockZeroPlaceInitialChecks.lean -o ~/orcd/scratch/orch/out/X289/allRows/run-33399723-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/ClockZeroPlaceInitialChecks.olean -i ~/orcd/scratch/orch/out/X289/allRows/run-33399723-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/ClockZeroPlaceInitialChecks.ilean -c ~/orcd/scratch/orch/out/X289/allRows/run-33399723-0/project/lean-pressure/.lake/build/ir/QS/Lib/ClockZeroPlaceInitialChecks.c --setup ~/orcd/scratch/orch/out/X289/allRows/run-33399723-0/project/lean-pressure/.lake/build/ir/QS/Lib/ClockZeroPlaceInitialChecks.setup.json --json
+error: QS/Lib/ClockZeroPlaceInitialChecks.lean:12:18: Tactic `decide` proved that the proposition
+  direct high steep (-4, 6, 0) RowLift.jet_Q2_0 (spinQ Q) = true
+is false
+error: QS/Lib/ClockZeroPlaceInitialChecks.lean:12:18: (kernel) application type mismatch
+  id (Eq.refl true)
+argument has type
+  true = true
+but function has type
+  decide (direct high steep (-6, 8, 0) RowLift.jet_C_0 spinC = true) = true →
+    decide (direct high steep (-6, 8, 0) RowLift.jet_C_0 spinC = true) = true
+error: QS/Lib/ClockZeroPlaceInitialChecks.lean:12:18: Tactic `decide` proved that the proposition
+  direct middle between (0, 2, 2) RowLift.jet_Q2_0 (spinQ PressurePlace.Face.zeroF) = true
+is false
+error: QS/Lib/ClockZeroPlaceInitialChecks.lean:12:18: Tactic `decide` proved that the proposition
+  direct tied steep (0, 4, 0) RowLift.jet_Q2_0 (normQ PressurePlace.Face.zeroF PressurePlace.Face.zeroF) = true
+is false
+error: QS/Lib/ClockZeroPlaceInitialChecks.lean:12:18: Tactic `decide` proved that the proposition
+  direct weak axis (8, 0, 0) RowLift.jet_Q2_0 (normQ n Q) = true
+is false
+Some required targets logged failures:
+- QS.Lib.ClockZeroPlaceSteepCode
+- QS.Lib.ClockZeroPlaceJets
+- QS.Lib.ClockZeroPlaceInitialChecks
+error: build failed
+Command exited with non-zero status 1
+wall 85.85 s, user 77.90 s, system 9.93 s, largest process RSS 5229200 KiB
+rc=1 end 2026-12-17T05:12:05-05:00

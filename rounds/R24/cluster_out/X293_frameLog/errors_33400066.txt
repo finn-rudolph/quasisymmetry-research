@@ -1,0 +1,47 @@
+error: QS/Lib/AlgLargeTiltLog.lean:49:4: Unknown constant `Module.End.pow_apply_eq_iterate`
+error: QS/Lib/AlgLargeTiltLog.lean:47:93: unsolved goals
+A K : Type
+inst✝⁴ : CommRing A
+inst✝³ : Algebra ℂ A
+p : Fixed A
+inst✝² : Field K
+inst✝¹ : Algebra ℂ K
+inst✝ : CharZero K
+g : p.Image K
+n k : ℕ
+x : A
+⊢ (↑k.factorial)⁻¹ * (g.term n) ((lower p.D ↑n ^ k) x) = (g.term n) ((⇑(lower p.D ↑n))^[k] x) / ↑k.factorial
+error: QS/Lib/AlgLargeTiltLog.lean:75:48: Application type mismatch: The argument
+  n
+has type
+  ℕ
+of sort `Type` but is expected to have type
+  Set.IsPWO ?m.35
+of sort `Prop` in the application
+  Finset.antidiagonal n
+error: QS/Lib/AlgLargeTiltLog.lean:75:58: Invalid projection: Type of
+  ij
+is not known; cannot resolve projection `1`
+error: QS/Lib/AlgLargeTiltLog.lean:75:74: Invalid projection: Type of
+  ij
+is not known; cannot resolve projection `2`
+error: QS/Lib/AlgLargeTiltLog.lean:79:9: unsolved goals
+case zero
+A K : Type
+inst✝⁴ : CommRing A
+inst✝³ : Algebra ℂ A
+p : Fixed A
+inst✝² : Field K
+inst✝¹ : Algebra ℂ K
+inst✝ : CharZero K
+g : p.Image K
+h : p.IntegralRates
+n : ℕ
+x y : A
+⊢ ∑ p_1 ∈ Finset.HasAntidiagonal.antidiagonal n,
+      (PowerSeries.coeff p_1.1) ((g.ps h) x) * (PowerSeries.coeff p_1.2) ((g.ps h) y) =
+    ∑ x_1 ∈ sorry, (PowerSeries.coeff sorry) ((g.ps h) x) * (PowerSeries.coeff sorry) ((g.ps h) y)
+error: QS/Lib/AlgLargeTiltLog.lean:104:2: 'change' tactic failed, pattern
+  g.coeff (p.D y) 0 / ?m.162 = 0
+is not definitionally equal to target
+  (g.term 0) (p.D ((⇑(lower p.D 0))^[k] x)) / ↑(k + 1).factorial = 0

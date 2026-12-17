@@ -1,0 +1,42 @@
+error: QS/Lib/ClockZeroPlaceSteepCode.lean:50:9: Application type mismatch: The argument
+  Formula.x
+has type
+  ℕ → Formula
+but is expected to have type
+  Formula
+in the application
+  add Formula.x
+error: QS/Lib/ClockZeroPlaceJets.lean:110:10: Unknown identifier `Pressure.taylor_const`
+error: QS/Lib/ClockZeroPlaceJets.lean:133:10: Unknown identifier `Pressure.taylor_const`
+error: QS/Lib/ClockZeroPlaceJets.lean:149:42: Unknown identifier `Pressure.taylor_const`
+error: QS/Lib/ClockZeroPlaceJets.lean:148:46: unsolved goals
+u : Curve
+v : Place
+w : UnitPlace.Chart u v
+y : ℕ → ℂ
+hy : ∀ (i : ℕ), 25 ≤ i → Ramification.Near v (PhaseTest.data u 0 i) (PhaseTest.profile u y i)
+z : ℕ → ℂ := fun i => if 19 ≤ i ∧ i < 25 then y (i + 20) else if i < 39 then PhaseTest.profile u y i else 0
+n : ℕ
+hi : 19 ≤ 39 + n
+hi' : ¬39 + n < 25
+hl : ¬39 + n < 39
+⊢ Pressure.taylorAt (fun x => 0) u.s = 0
+error: QS/Lib/ClockZeroPlaceInitialChecks.lean:12:18: Tactic `decide` proved that the proposition
+  direct high steep (-4, 6, 0) RowLift.jet_Q2_0 (spinQ Q) = true
+is false
+error: QS/Lib/ClockZeroPlaceInitialChecks.lean:12:18: (kernel) application type mismatch
+  id (Eq.refl true)
+argument has type
+  true = true
+but function has type
+  decide (direct high steep (-6, 8, 0) RowLift.jet_C_0 spinC = true) = true →
+    decide (direct high steep (-6, 8, 0) RowLift.jet_C_0 spinC = true) = true
+error: QS/Lib/ClockZeroPlaceInitialChecks.lean:12:18: Tactic `decide` proved that the proposition
+  direct middle between (0, 2, 2) RowLift.jet_Q2_0 (spinQ PressurePlace.Face.zeroF) = true
+is false
+error: QS/Lib/ClockZeroPlaceInitialChecks.lean:12:18: Tactic `decide` proved that the proposition
+  direct tied steep (0, 4, 0) RowLift.jet_Q2_0 (normQ PressurePlace.Face.zeroF PressurePlace.Face.zeroF) = true
+is false
+error: QS/Lib/ClockZeroPlaceInitialChecks.lean:12:18: Tactic `decide` proved that the proposition
+  direct weak axis (8, 0, 0) RowLift.jet_Q2_0 (normQ n Q) = true
+is false
