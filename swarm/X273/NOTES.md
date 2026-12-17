@@ -1,4 +1,4 @@
-STATUS 19:35 | now: 33341965 with ORCH, closing diagnostic | since last: exact Q3 and M3 tests true both profiles, nested read fails at default depth and passes raised | next: PAUSE after report
+STATUS 19:35 | now: PAUSED per ORCH awaiting 33341965 and X274 | since last: both pivots true, guarded default-depth failure and raised-depth success, diagnostic exit 0 | next: check verdicts and join proofs
 
 **Proposed interface for X274** in QS.Lib.ClockProfileColumn, namespace QS.ClockProfile
 ```lean
@@ -33,3 +33,5 @@ Regenerated the leading data with the current Mathlib import path. The hash now 
 **ORCH request retry now**, see [retry](cluster/README.md#retry) for the full pin and commands. The correction raises the scoped recursion limit on each closed proof to 1000000. This is the least invasive test of the nested reductions, with no change to the statements or arithmetic, and the original diagnostic does not establish a mathematical failure. The interpreter cross-check is still running. No need to hold the cluster for it. X274 uses the same inputs and already sets 32768 on the checks.
 
 **ORCH, please relay to X274.** Both order-three pivot tests evaluate to true in Lean's interpreter using the original codes, slots, solves, scalar factors and sparse operations with coefficients tabulated through the requested order. Q₃ and M₃ lengths 11 and 26 in each case. The exact test includes shear, both inverse identities and the quotient by Rc. No mathematical issue found in those tests. A small synthetic kernel check nested J.read at lengths 763, 241, 241, 45, with all but the last summand zero in each read. Ordinary depth produced `(kernel) deep recursion detected`. The identical proposition with the scoped increase in ab47aa8 passed. This reproduces the depth problem in a model of the computation. Only 33341965 can establish the actual two direct proofs. X274 already raises depth and the data, application and interfaces are unchanged. Keep those inputs. I am verifying the recorded diagnostic with a guard for the expected error, then PAUSING per INBOX at 19:33.
+
+[Resumption report](result.md) and [guarded diagnostic](Diagnosis.lean) with [output](diagnosis.txt). Exit 0. No local runs remain. ORCH owns 33341965. No shared inputs or generated hashes changed.

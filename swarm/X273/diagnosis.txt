@@ -1,0 +1,33 @@
+Job 33331043 at 1ab9c7a, selected lines from the stripped ORCH log
+Building QS.Lib.ClockProfileApplication
+Build completed successfully (7533 jobs).
+wall 1431.16 s, user 489.04 s, system 58.22 s, largest process RSS 4475360 KiB
+Building QS.Proofs.ClockProfileDirect
+error: QS/Proofs/ClockProfileDirect.lean:26:52: Tactic `decide` failed to reduce
+  @decide (fast.verify = true) (instDecidableEqBool fast.verify true)
+to `true` or `false`.
+
+Reduction got stuck at
+  match (fast.shear.plug fast.R fast.Q3).sub (fast.rest.add ((P.con fast.pivotR).mul fast.R)) with
+  | [] => isTrue ⋯
+  | head :: tail => isFalse ⋯
+error: QS/Proofs/ClockProfileDirect.lean:30:56: Tactic `decide` failed to reduce
+  @decide (linear.verify = true) (instDecidableEqBool linear.verify true)
+to `true` or `false`.
+
+Reduction got stuck at
+  match (linear.shear.plug linear.R linear.Q3).sub (linear.rest.add ((P.con linear.pivotR).mul linear.R)) with
+  | [] => isTrue ⋯
+  | head :: tail => isFalse ⋯
+Some required targets logged failures:
+wall 858.22 s, user 750.69 s, system 36.38 s, largest process RSS 38999852 KiB
+
+SW_MEM_GB=5 SW_TIMEOUT=500 swarm/sw lean-pressure X273 lake lean ../swarm/X273/Diagnosis.lean
+
+Exit 0. Output after dependency warnings. The expected kernel depth failure is guarded in the source.
+45
+241
+763
+(true, (-69863 / 165166, -1451879 / 101411924), (108304 / 601799, -1145920 / 184752293), 11, 26)
+(true, (-19968393786105088 / 446392393919175, -324330224776528 / 45543183989603829375),
+  (97091821135075088 / 77376269005591611, -2168606553062866 / 1127759120756497730325), 11, 26)
