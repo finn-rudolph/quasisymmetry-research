@@ -88,9 +88,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 - X271 split the signed equations. X291 introduced balanced sums.
   X257 separated six coefficients and X245 specialized before solving.
-  Check all four on the cluster. Run X309 on X271’s suggested
-  simplification for X292. X308 assesses 21 and 23. X273 reviews the
-  peak for ClockProfileIdentity. Return cases that still need more
+  Test all four on the cluster. X309 implements X271’s suggested
+  simplification for X292. X308 balanced the sum in 21. X273 separates
+  the parameter terms of M in ClockProfileIdentity. All keep the same targets. Return cases that still need more
   than about 256 GB with no easy fix to the user.
 
 ### Integration and handoffs
@@ -191,7 +191,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   WeightFour and Five at `e8579f3` verified by 33313184. X270 already
   has both, plus the 33346558 comparisons. X266’s `inputs.md` supplies
   X270. X245 has X257’s earlier rows through `35d6fde` and its own matched
-  Q5 check at `4035d0c`. Compare `06665a1` with X262. Keep 33343084 for the combined cluster build.
+  Q5 check at `4035d0c`. Compare `06665a1` with X262. Keep 33343084 as fallback. X257/fiveKeys 33424527 and X245/pretrim
+  33424579 test the new versions at `36d025c` with X262.
   X245’s Taylor simplification requires specialized p and Y. Refer X245
   and X257 together after both applications pass.
 
@@ -210,7 +211,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X262 at `3af5bb3` replaces 33 draft rows with 25. Include the
   [quartic input index entry](../X262/result.md#grouping-and-reuse).
 - X254 at `97d5d8b` and its X254pair branch at `6a1dd4d` passed the
-  production and witness checks. Use X254pair’s QuarticExampleLower.lean
+  production and witness checks. The branch now includes `89d96ea`
+  which runs the first two builds for 23 sequentially per X308. Use
+  separate invocations with one Lean thread when rebuilding those targets. Use X254pair’s QuarticExampleLower.lean
   with the pre-P5 premise and X254’s calculation index section. Retain
   the cache archive. [X240](../X240/REVIEW.md) supports both endpoints
   and direct transfer. Defer X250’s shortcut unless blocked.
@@ -242,7 +245,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   Check source hashes and let Lake verify freshness. Reclaim redundant
   private builds promptly. After file quota failures on 17 Dec, the
   X229/det, X254/pair, X274/shared, X286/extra, X297/rows, X301/rows2,
-  X300/rows, X296/rows, X304/prepared, X305/series and X306/endpoint
+  X300/rows, X296/rows, X304/prepared, X305/series, X306/endpoint,
+  X289/disk, X290/cleared and X292/tilt
   caches are in
   `.lake/cached-build.tar` beside the old build paths with hashes in JOBS.
   Extract only as needed. Allow for the project files plus the build per job. The quota report may lag by half an hour.
