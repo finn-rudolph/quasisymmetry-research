@@ -651,6 +651,10 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.AlgLargeTiltChart)
     roots=(QS.LargeTilt.{chart,Ready,Classification}) ;;
+  X294:1de1056)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.AlgFixedVerticalOrder)
+    roots=(QS.FixedVertical.component_order) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)

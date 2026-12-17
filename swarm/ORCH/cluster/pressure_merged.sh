@@ -427,6 +427,7 @@ case ${3:-audit} in
                cache=$cache_root/run-$cache_job-0/project/lean-pressure
                test -s "$cache/.lake/build/lib/lean/QS/Lib/ClockPhaseSlots.olean" ;;
              X293:40ec621) job=X293/frame ;;
+             X294:1de1056) job=X294/order ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;

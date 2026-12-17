@@ -982,3 +982,4 @@ report).
 | 12-17 05:00 | X289/jets | NOTE | 33396655 | Removed the redundant .lake/build of run-33396655-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
 | 12-17 04:59 | X293/frame | REQ | - | Shared X304 and X305 interfaces at 40ec621 ready, see interfaces.md. Build QS.Lib.AlgLargeTiltChart with cached pressure dependencies. (swarm/X293/cluster/README.md) |
 | 12-17 05:01 | X293/frame | SUB | 33399954 | 40ec621, targeted cached pressure build, 1 cores and 8 GiB, 00:15:00 on mit_preemptable. |
+| 12-17 05:01 | X294/order | REQ | - | 1de1056. Test the shared proof for orders at components of the fixed vertical section. Requested 1 cores, 8 GiB, 00:15:00. |
