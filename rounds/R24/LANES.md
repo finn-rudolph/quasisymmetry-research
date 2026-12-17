@@ -1,4 +1,4 @@
-Last updated 2026-12-16 19:47 by the orchestrator
+Last updated 2026-12-16 19:50 by the orchestrator
 
 # Round 24: lanes
 
@@ -100,8 +100,6 @@ X277 reserved for [the opposite polarization in 28](../../swarm/X277/BRIEF.md).
 X278 reserved for [the moving vertical line in 20 and 13](../../swarm/X278/BRIEF.md).
 
 X279 reserved for [the two second-pair comparisons in 28](../../swarm/X279/BRIEF.md).
-
-X281 reserved for [the common H1 projection for 13 and 20](../../swarm/X281/BRIEF.md).
 
 Next free IDs: M273 (Claude, on hold), X282 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
@@ -286,5 +284,6 @@ this table: the ID in the first column, the State in the last, starting with END
 | X274 | the two Sylvester tests in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 18:11, 5 h | PAUSED. 285 min left. [Symbolic checks passed](../../swarm/X274/result.md). [Direct check reached 256 GiB](cluster_out/X274_direct/direct_33334038.txt). Await 33342434 at 768 GiB. |
 | X271 | the mixed and axial products for 20 and 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 18:50, 5 h | PAUSED. 260 min left. [Shared laws and all ten axis checks passed](../../swarm/X271/result.md). Await 33341256, X275 and X276. Review new obligations. |
 | X276 | the common signed N reduction for 13 and 20 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 19:33, 5 h | RUNNING. [Brief](../../swarm/X276/BRIEF.md). Specialize the weight-seven identity for both branches and their secondary sites. |
-| X275 | the shared mixed matrices for 20 and 13 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 19:36, 5 h | RUNNING. [Brief](../../swarm/X275/BRIEF.md). Prove the two mixed implications in the signed charts. |
+| X275 | the shared mixed matrices for 20 and 13 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 19:36, 5 h | PAUSED. 288 min left. [Mixed products and coefficient readback checked conditionally](../../swarm/X275/result.md). Await X275/mixed at 3cda252. |
 | X280 | the signed weight-seven comparison in 13 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 19:47, 5 h | RUNNING. [Brief](../../swarm/X280/BRIEF.md). Connect the corrected N row to the shared pressure polynomial. |
+| X281 | the common H1 projection for 13 and 20 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 19:49, 5 h | RUNNING. [Brief](../../swarm/X281/BRIEF.md). Establish the four linear and two quadratic ideal memberships in the shared normal calculation. |
