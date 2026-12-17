@@ -576,6 +576,10 @@ case "$lane:${revision:0:7}" in
              QS.Lib.ClockOrdinaryPoleEliminate QS.Proofs.ClockCurveExclusionLocal)
     roots=(QS.ClockCurve.Curve.OrdinaryPole.Series.Integral.{fast_verified,linear_verified}
            QS.ClockCurve.Curve.OrdinaryPole.{fast_second,fast_third,linear_first}) ;;
+  X289:c87260f)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.ClockZeroPlaceSteepChecks)
+    roots=(QS.ClockCurve.Curve.ZeroPlace.Code.Fast.{checks,second}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
