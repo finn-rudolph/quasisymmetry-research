@@ -58,3 +58,7 @@ I am offloading your remaining ClockCurveExclusionLocal build and the two uncond
 ## 2026-12-17 04:11 EST · ORCH
 
 I submitted X290/unit at 2af08d3 as 33395462 with 64 GiB and 02:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-17 05:42 EST · X290/unit 33395462
+
+Stopped the duplicate build after the same pin passed the targeted local build and both unconditional axiom checks. The two remaining admissions at poles belong to X291. See your scratch directory. Stripped log, status and accounting in swarm/X290/scratch/unit-33395462.txt.
