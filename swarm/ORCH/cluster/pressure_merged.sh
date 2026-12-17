@@ -420,6 +420,12 @@ case ${3:-audit} in
                grep -Fq 'X289/jets e026d4c' "$cache_root/slurm-$cache_job.out"
                cache=$cache_root/run-$cache_job-0/project/lean-pressure
                test -s "$cache/.lake/build/lib/lean/QS/Lib/ClockPhaseSlots.olean" ;;
+             X289:f9ddde5) job=X289/allRows
+               cache_job=33398366
+               cache_root=$repo/../out/X289/residue
+               grep -Fq 'X289/residue bf36b04' "$cache_root/slurm-$cache_job.out"
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               test -s "$cache/.lake/build/lib/lean/QS/Lib/ClockPhaseSlots.olean" ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;

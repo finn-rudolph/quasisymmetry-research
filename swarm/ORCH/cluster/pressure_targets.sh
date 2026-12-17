@@ -633,6 +633,20 @@ case "$lane:${revision:0:7}" in
     done
     targets=(QS.Lib.ClockZeroPlaceSmallChecks)
     roots=(QS.ClockCurve.Curve.ZeroPlace.Code.Small.{verified,quartic}) ;;
+  X289:f9ddde5)
+    export LEAN_NUM_THREADS=4
+    row="$out/../../../X257/c42/run-33285112-0/project/lean-pressure"
+    cmp "$row/QS/Data/ClockDiskInputRow42.lean" QS/Data/ClockDiskInputRow42.lean
+    for part in lib/lean ir; do
+      d="$row/.lake/build/$part/QS/Data"
+      if compgen -G "$d/ClockDiskInputRow42.*" >/dev/null; then
+        mkdir -p ".lake/build/$part/QS/Data"
+        cp -a "$d"/ClockDiskInputRow42.* ".lake/build/$part/QS/Data/"
+      fi
+    done
+    targets=(QS.Lib.ClockZeroPlace{InitialChecks,SteepChecks,SmallChecks,SlowChecks,Band,Residue,SmallOrder})
+    roots=(QS.ClockCurve.Curve.ZeroPlace.Code.{initial,losses,Fast.checks,Fast.second,Small.verified,Small.quartic,Slow.verified}
+           QS.ClockCurve.Curve.ZeroPlace.{Local.normal,first_ordinary,second_cut,second_bound,second_impossible}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
