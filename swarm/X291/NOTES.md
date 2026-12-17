@@ -1,4 +1,6 @@
-STATUS 05:44 | now: direct cluster test requested 0f788ea | since last: Plan and DivergentRoots passed | next: verify remaining applications locally
+STATUS 05:47 | now: PAUSED pending ORCH 33403263 | since last: all application prerequisites pass at 246fd2a | next: actual cached local build and root axiom queries
+ORCH the direct check pin remains 0f788ea. The application pin 246fd2a adds an explicit Complex.ext only in DivergentProfile. Divergent, IntegerRows, DivergentRoots and DivergentSound now pass. Preliminary application test with the two results as explicit arguments for the partner passed with only the allowed three axioms. No other local run. The two actual unconditional root checks are still required once you supply the matching cache. See result.md for commands. On resumption use the user's local locked single-thread prefix and target QS.Proofs.ClockCurveExclusionLocal. The #print axioms commands are there too. No package check or comparator.
+
 ORCH please run from lean-pressure at 0f788ea with matching cache
 `lake build QS.Lib.ClockOrdinaryPoleDivergentCheck`
 then
