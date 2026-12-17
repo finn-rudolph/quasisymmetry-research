@@ -207,7 +207,7 @@ theorem repU_a (h : d.RegularOn J) (hR : d.RatesOn J) (hP : PilotRegime d)
     (hpa : ∀ c i, c ≤ 2 → i ≤ 3 → eqvO (paExpr c i) (paL c i) = true)
     (haK : ∀ i, i ≤ 3 → eqvO (aKey i) (coeffO i (4 - i) a4L) = true)
     (hE : (keysU 3 5).all (fun k => Nat.beq (k.1 + k.2) 4 ||
-      isNil (lookT (QS.PressureQuartic.Data.a4p1_T ++ QS.PressureQuartic.Data.a4p2_T) k.1 k.2)) = true) :
+      isNil (lookT QS.PressureQuartic.Data.a4_T k.1 k.2)) = true) :
     RepU (vars4 d) J 5 3 (aP d) a4L := by
   have hI := quarticIns_ok h hR hP
   have G := hI.env.guards
@@ -222,7 +222,7 @@ theorem repU_a (h : d.RegularOn J) (hR : d.RatesOn J) (hP : PilotRegime d)
         (hpiece 1 i (by omega) hi)) (hpiece 2 i (by omega) hi))
         (rep_coeff (rep_mul hI.density hI.longitudinal) (by omega)))
   show RepU (vars4 d) J 5 3 (aP d)
-    (some (QS.PressureQuartic.Data.a4p1_N, QS.PressureQuartic.Data.a4p1_T ++ QS.PressureQuartic.Data.a4p2_T))
+    (some (QS.PressureQuartic.Data.a4_N, QS.PressureQuartic.Data.a4_T))
   refine repU_of_hom (m := 4) (by decide) (fun i j hij => ?_) hE (fun i hi _ l hl => ?_)
   · rw [coeff_aP, key_apply0, key_apply1, if_neg hij]
   · exact val_of_rep_coeffO (rep_eqv G (hkey i hi) (haK i hi)) l hl
@@ -257,7 +257,7 @@ theorem repU_b (h : d.RegularOn J) (hR : d.RatesOn J) (hP : PilotRegime d)
     (hm : ∀ c, c ≤ 2 → keyChk (minorK c) (mnL c) (keysU 2 3) = true)
     (hbK : ∀ i, i ≤ 2 → eqvO (bKey i) (coeffO i (4 - i) b4L) = true)
     (hE : (keysU 2 5).all (fun k => Nat.beq (k.1 + k.2) 4 ||
-      isNil (lookT (QS.PressureQuartic.Data.b4p1_T ++ QS.PressureQuartic.Data.b4p2_T) k.1 k.2)) = true) :
+      isNil (lookT QS.PressureQuartic.Data.b4_T k.1 k.2)) = true) :
     RepU (vars4 d) J 5 2 (bP d) b4L := by
   have hI := quarticIns_ok h hR hP
   have G := hI.env.guards
@@ -279,7 +279,7 @@ theorem repU_b (h : d.RegularOn J) (hR : d.RatesOn J) (hP : PilotRegime d)
     rw [coeff_bP d i (by omega)]
     exact Rep.congr this (by rw [Pressure.axial, Pressure.axial, Pressure.axial, ← C_mul]; rfl)
   show RepU (vars4 d) J 5 2 (bP d)
-    (some (QS.PressureQuartic.Data.b4p1_N, QS.PressureQuartic.Data.b4p1_T ++ QS.PressureQuartic.Data.b4p2_T))
+    (some (QS.PressureQuartic.Data.b4_N, QS.PressureQuartic.Data.b4_T))
   refine repU_of_hom (m := 4) (by decide) (fun i j hij => bP_hom d i j hij) hE (fun i hi _ l hl => ?_)
   exact val_of_rep_coeffO (rep_eqv G (hkey i hi) (hbK i hi)) l hl
 
@@ -370,11 +370,11 @@ theorem c43_of_keys (h : d.RegularOn J) (hR : d.RatesOn J) (hP : PilotRegime d)
     (hpa : ∀ c i, c ≤ 2 → i ≤ 3 → eqvO (paExpr c i) (paL c i) = true)
     (haK : ∀ i, i ≤ 3 → eqvO (aKey i) (coeffO i (4 - i) a4L) = true)
     (haE : (keysU 3 5).all (fun k => Nat.beq (k.1 + k.2) 4 ||
-      isNil (lookT (QS.PressureQuartic.Data.a4p1_T ++ QS.PressureQuartic.Data.a4p2_T) k.1 k.2)) = true)
+      isNil (lookT QS.PressureQuartic.Data.a4_T k.1 k.2)) = true)
     (hm : ∀ c, c ≤ 2 → keyChk (minorK c) (mnL c) (keysU 2 3) = true)
     (hbK : ∀ i, i ≤ 2 → eqvO (bKey i) (coeffO i (4 - i) b4L) = true)
     (hbE : (keysU 2 5).all (fun k => Nat.beq (k.1 + k.2) 4 ||
-      isNil (lookT (QS.PressureQuartic.Data.b4p1_T ++ QS.PressureQuartic.Data.b4p2_T) k.1 k.2)) = true)
+      isNil (lookT QS.PressureQuartic.Data.b4_T k.1 k.2)) = true)
     (hwN : keyChk (wFK 0) wvNL (keysU 1 4) = true) (hwL : keyChk (wFK 1) wvLL (keysU 1 4) = true)
     {pn pl pt pd pu vn vl vt vd pv : OTab}
     (hpn : eqvO (puPiece a4L b4L 0) pn = true) (hpl : eqvO (puPiece a4L b4L 1) pl = true)

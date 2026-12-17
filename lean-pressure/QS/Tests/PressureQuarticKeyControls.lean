@@ -9,6 +9,13 @@ generator `gen/pressure_quartic_keys.py --check` runs the same kind of controls 
 
 open QS.Cert QS.PressureInput QS.PressureQuartic
 
+-- KeyA and KeyB see the same ordered entries as the whole-table replay.
+open QS.PressureQuartic.Data in
+example : a4p1_T ++ a4p2_T = a4_T := rfl
+
+open QS.PressureQuartic.Data in
+example : b4p1_T ++ b4p2_T = b4_T := rfl
+
 -- The evaluations recurse deeper than the default `maxRecDepth` (512): "(kernel) deep recursion detected".
 set_option maxRecDepth 1000000
 
@@ -27,7 +34,7 @@ example : eqvO (aKey 0) (scaleO 2 (coeffO 0 (4 - 0) a4L)) = false := by decide +
 
 /-- The emptiness check of `a4L` detects entries: with degree 3 in place of 4 it fails. -/
 example : (keysU 3 5).all (fun k => Nat.beq (k.1 + k.2) 3 ||
-    isNil (lookT (QS.PressureQuartic.Data.a4p1_T ++ QS.PressureQuartic.Data.a4p2_T) k.1 k.2)) = false := by
+    isNil (lookT QS.PressureQuartic.Data.a4_T k.1 k.2)) = false := by
   decide +kernel
 
 /-- A minor: the literal of minor `1` in place of minor `0` is rejected. -/
