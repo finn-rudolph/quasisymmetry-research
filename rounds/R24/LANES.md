@@ -1,4 +1,4 @@
-Last updated 2026-12-17 07:19 by the orchestrator
+Last updated 2026-12-17 07:25 by the orchestrator
 
 # Round 24: lanes
 
@@ -303,10 +303,10 @@ this table: the ID in the first column, the State in the last, starting with END
 | X304 | the two large tilt charts in 13 and 20 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 05:53, 5 h | ENDED. Integration pending. [Both charts for 13 and 20 proved and all five axiom checks passed](../../swarm/X304/result.md). Astra 46,522,281 tokens. Review with X305 and X306. |
 | X305 | the formal series classification for the large tilt charts in 13 and 20 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 06:02, 5 h | PAUSED. 272 min left. [Conditional classification and nine identities verified](../../swarm/X305/result.md). Await 33406787. Preserve result_1.md. |
 | X306 | the second large tilt equilibrium in 13 and 20 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 06:25, 5 h | PAUSED. 283 min left. [Conditional endpoint proof verified](../../swarm/X306/result.md). Await 33407398. Preserve result_1.md. |
-| X296 | the quadratic example for 25, 28 and 29 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 06:33, 5 h | PAUSED. 283 min left. [Conditional checks passed for all three examples](../../swarm/X296/result.md). Await 33407643. Preserve result_1.md. |
+| X296 | the quadratic example for 25, 28 and 29 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-17 06:33, 5 h | RUNNING. Resumed 12-17 07:25 with 283 min left. [Both checks passed](cluster_out/X296_rows/rows_33407643.txt). Verify the three applications. |
 | X298 | the definite physical example for 30 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-17 06:35, 5 h | ENDED. Integration pending. [Witness 30 proved for both orientations and all constant pressures](../../swarm/X298/result.md). Astra 11,238,195 tokens. |
 | X299 | the particular and cubic examples for 20 and 26 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 06:52, 5 h | PAUSED. 278 min left. [Both applications verified given the six rows](../../swarm/X299/result.md). Await 33409625. Preserve result_1.md. |
-| X300 | the half-speed example for 21 and 22 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-17 06:55, 5 h | REVIEWING. [22 and 21(a) checked](../../swarm/X300/result.md). Astra xhigh since 07:19. |
+| X300 | the half-speed example for 21 and 22 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-17 06:55, 5 h | ENDED. Integration pending. [22 and 21(a) accepted including the contraction argument](../../swarm/X300/REVIEW.md). Astra 22,082,060 tokens. Referee 1,439,674 tokens. |
 | X302 | the quadratic turning example for 24 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 07:05, 5 h | ENDED. Integration pending. [Witness 24 proved by specializing the three P4 jets, with nine axiom checks](../../swarm/X302/result.md). Astra 6,878,027 tokens. |
-| X303 | the independent exponential example for 27 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 07:15, 5 h | RUNNING. [Brief](../../swarm/X303/BRIEF.md). Prove the second existential for 27 and pass it to X297. |
+| X303 | the independent exponential example for 27 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 07:15, 5 h | ENDED. Integration pending. [Second example of 27 proved including both transcendence assertions](../../swarm/X303/result.md). Astra 4,694,819 tokens. |
 | X301 | the constant transverse component example for 21 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 07:17, 5 h | RUNNING. [Brief](../../swarm/X301/BRIEF.md). Verify the second example for 21, then combine with X300. |
