@@ -1,0 +1,6 @@
+A nonzero, Y = 16 keeping C 18255872/143
+A nonzero, Y = 16 keeping W -5760
+A nonzero, Y = -3/2 keeping C 34471519047/292864
+A nonzero, Y = -3/2 keeping W -27896841/11264
+A zero, BC nonzero 1735614031372/698991795
+A = B = 0, C nonzero, coprime -Y**2 - 137*Y + 8 -71*Y**3 + 43788*Y**2 - 53232*Y - 1151360

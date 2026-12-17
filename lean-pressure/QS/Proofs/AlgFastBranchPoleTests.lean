@@ -5,6 +5,7 @@ public import QS.Proofs.AlgFastConicFinish
 import QS.Proofs.AlgAngleAxis
 import QS.Proofs.AlgIsotropicLimit
 import QS.Proofs.AlgIsotropicRead
+import QS.Proofs.AlgLargeTiltTest
 import QS.Proofs.AlgVerticalLine
 import QS.Proofs.AlgVerticalBeta
 import QS.Proofs.AlgStation
@@ -54,7 +55,9 @@ theorem Isotropic.tilt {u : Signed (polar h)} (f : FiniteFace (polar h) v)
 theorem Isolated.exclude (g : Isolated (polar h) v) : False := Conic20.isolated g
 
 /-- The starting place in X153 L has unbounded norm at generic k. -/
-theorem LargeTilt.exclude (g : LargeTilt (polar h) v) : False := sorry
+theorem LargeTilt.exclude (g : LargeTilt (polar h) v) : False :=
+  g.conditional (LargeTilt.prepared h g.hX) QS.LargeTilt.Inputs.signed
+    QS.LargeTilt.Inputs.origin QS.LargeTilt.Inputs.endpoint
 
 /-- Rank-four test on the moving vertical line. -/
 theorem Vertical.line (g : Vertical (polar h) v (polar h).α) (j : ℂ) (hj : j^2 = -1)
