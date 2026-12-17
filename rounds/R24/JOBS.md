@@ -738,3 +738,8 @@ report).
 | 12-16 20:21 | X270/bounded | SUB | 33346558 | dd02ce8, targeted cached pressure build, 2 cores and 512 GiB, 16:00:00 on mit_preemptable. |
 | 12-16 20:22 | X273/retry | OUT | 33341965 | OUT_OF_MEMORY (exit 0:125) on mit_preemptable, node1928, 2 cores, 256G; start 12-16 19:41, end 12-16 20:19, elapsed 37 min (limit 02:00:00); no restart; batch step peak 268 GB. No gen_solve output in the log; it ends: `[2026-12-16T20:19:19.488] error: Detected 1 oom_kill event in StepId=33341965.batch. Some of the step tasks have been OOM Killed.`; shell_job rc=1. Logs `rounds/R24/cluster_out/X273_retry/retry_33341965.txt`. The two direct profile projections now exhausted 256 GiB during ClockProfileDirect, with no arithmetic verdict. Retry the same pin with more memory. |
 | 12-16 20:22 | X273/retry | SUB | 33346602 | ab47aa8, targeted cached pressure build, 2 cores and 768 GiB, 06:00:00 on mit_preemptable. |
+| 12-16 20:22 | X240/longU | NOTE | 33272142 | Removed the redundant .lake/build of job-33272142.p6mEEWr4 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 20:22 | X240/longU | NOTE | 33272142 | Removed the redundant .lake/build of job-33272142.qZ2Z1TY2 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 20:22 | X240/longV | NOTE | 33272146 | Removed the redundant .lake/build of job-33272146.7bI0XkCq via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 20:22 | X240/longV | NOTE | 33272146 | Removed the redundant .lake/build of job-33272146.lrR73qfi via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 20:22 | X240/longV | NOTE | 33272146 | Removed the redundant .lake/build of job-33272146.ur1An3Z4 via cluster_rm.sh. Kept inputs, measurements and logs. |
