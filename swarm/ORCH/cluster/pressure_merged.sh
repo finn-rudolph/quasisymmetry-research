@@ -490,6 +490,13 @@ case ${3:-audit} in
                test -s "$cache/.lake/build/lib/lean/QS/Lib/ClockZeroPlaceSigned.olean" ;;
              X300:58c7a77) job=X300/rows ;;
              X299:40597a5) job=X299/rows ;;
+             X301:b72b442) job=X301/rows
+               cache_job=33408596
+               cache_root=$repo/../out/X304/prepared
+               grep -Fq "Target checks X304 1188c4f" "$cache_root/slurm-$cache_job.out"
+               attempt=$(sed -n "s/^X304\/prepared 1188c4f[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;

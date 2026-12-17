@@ -735,6 +735,10 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=2
     targets=(QS.Proofs.CubicExampleRows)
     roots=(QS.CubicExample.{rows,inverse}) ;;
+  X301:b72b442)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.ConstantTiltExampleCheck)
+    roots=(QS.ConstantTiltExample.rows) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
