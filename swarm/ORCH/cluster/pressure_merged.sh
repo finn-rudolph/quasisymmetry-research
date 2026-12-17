@@ -408,6 +408,12 @@ case ${3:-audit} in
                grep -Fq 'X273/shared 47f5d04' "$cache_root/slurm-$cache_job.out"
                cache=$cache_root/run-$cache_job-0/project/lean-pressure
                test -s "$cache/.lake/build/lib/lean/QS/Proofs/ClockProfileCached.olean" ;;
+             X261:fbed7e3) job=X261/normal
+               cache_job=33362312
+               cache_root=$repo/../out/X261/targets
+               grep -Fq 'X261/targets 3187573' "$cache_root/slurm-$cache_job.out"
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               test -s "$cache/.lake/build/lib/lean/QS/Data/TransverseInvRawTangent.olean" ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
