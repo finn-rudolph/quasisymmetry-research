@@ -207,9 +207,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   applications on the joint cache, then resume X245 with 222 minutes
   and preserve result_4.md. Request a referee for X245’s use of X257.
 - For both filters and the full 25 check on `95f28bb`, wait for
-  X270/joint 33458156, X291/ordinary
-  33458989 and X245/harmonic 33459018. Reuse those three builds and
-  X273/integrated 33440778. Then
+  X270/joint 33458156 and X245/harmonic 33459018. Reuse those two
+  builds and the passing X291/ordinary 33458989 (all 11 queries)
+  and X273/integrated 33440778 (all 29). Then
   check 14 roots including the six local and both filter proofs.
 
 #### Integration of large calculations and witnesses
