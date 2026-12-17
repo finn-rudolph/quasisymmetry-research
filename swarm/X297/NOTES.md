@@ -1,4 +1,4 @@
-STATUS 07:39 | now: Awaiting X297/rows job 33411350 | since last: all source proofs at b860c7b, conditional assembly passed | next: cached build and axiom checks with cluster results
+STATUS 07:40 | now: PAUSED at ORCH request for job 33411350 | since last: provisional result and commands recorded | next: resume with matching cache and verify both roots
 
 ## Waiting for the direct checks
 
