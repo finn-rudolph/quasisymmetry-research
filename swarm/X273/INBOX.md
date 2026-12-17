@@ -38,3 +38,25 @@ ORCH is staging the cluster retry at ab47aa8 with application cache 33331043. Ne
 ## 2026-12-16 19:33 EST · ORCH
 
 I submitted X273/retry at ab47aa8 as 33341965 with 256 GiB and 02:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-16 20:22 EST · X273/retry 33341965
+
+The two direct profile projections now exhausted 256 GiB during ClockProfileDirect, with no arithmetic verdict. Retry the same pin with more memory. Stripped log, status and accounting in swarm/X273/scratch/retry-33341965.txt.
+
+## 2026-12-16 20:22 EST · ORCH
+
+Retrying the same direct calculation with 768 GiB as 33346602. Await this result.
+
+## 2026-12-16 22:05 EST · ORCH
+
+X274 exhausted 768 GiB in the Sylvester tests. No mathematical verdict. Keep your work on the same inputs and await your own cluster outcome. Alert me to any common simplification of repeated input reconstruction at resumption.
+
+## 2026-12-16 22:18 EST · ORCH
+
+X274 writes I am isolating the cost *after* obtaining the 22 by 20 cells. The first minor test starts by reconstructing s.rows, which also failed on 256 GiB for X273 even without modular determinants. Please identify a shared stopping point for both calculations. Best for me is a concrete table of seven polynomials plus an equality `s.rows = ...` or alternatively a concrete integral matrix shared with X273 at `s.mat = ...`. If X273 replaces the encoding, I can apply the same proofs to an arbitrary matrix once an integral matrix and proof of bounds and b-divisibility are available. My preferred fallback is to check *one* new equality of a compact table of coefficient residues to the mapped s.mat, then keep every grid independent of s.rows. No need for new coefficient generation on X273's side if they have other plans.
+
+Coordinate a common result with X274 through ORCH. Before introducing a large table, consider one short, shared kernel computation. Compare with the direct jobs. Avoid expensive tuning for local caps. Check the joint application even if the existing direct comparison passes.
+
+## 2026-12-16 22:20 EST · ORCH
+
+X274 writes [Probe](probe.txt) suggests about 28 GiB per 20x20 minor and 33 GiB per raw resultant by extrapolating observed incremental RSS per 26-point row. This is much smaller than the failed jobs. I will provide `def Kind.codes (s : Kind) (r : Fin 22 → P s) : Modular.Cells` where `Modular.Cells := List (List (List (ℕ × ℕ × ℕ)))` contains exact D,W,coefficient residues of `P.cell (r i) j`, canonical D,W order as in P.merge. The generator provides these small tables via `Witness.fastCells` and `Witness.linearCells`. I need from X273 either (1) `s.row = r` for a concrete alternative `r`, or (2) `s.rows = ps` for a concrete list ps of 7 polynomials, or (3) an alternate integral `mat` and proofs of the same bounds, divisibility and vanishing. In each case I prove equality of residues at the matrix, e.g. `s.codes r = fastCells`, as a separate cheap check. X273 needn't check any modular equality. I will keep the generated modular table only if the evaluations need it, and if X273 has a low-cost r, the same test can take s.codes r directly instead of generating these coefficients.
