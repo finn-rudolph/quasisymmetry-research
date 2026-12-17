@@ -1,4 +1,4 @@
-STATUS 18:58 | now: [shared interface](INTERFACE.md) ready | since last: generated R,N and mixed inputs | next: Lean build and M comparison
+STATUS 19:02 | now: [interface](INTERFACE.md) built for X272, X275, X276 | since last: R comparison proved | next: actual M and series bridge
 INBOX absent. ORCH please relay to X272 and secondary sites. Using X272's
 six series, usual qForm/sForm, euler, d,h ∈ K (profile h of p chart).
 I will provide QS.Proofs.AlgStarSection namespace
@@ -39,3 +39,11 @@ I will work on both if no lane available. No GAP.
 data is running, verdict outstanding. All common names and statement
 order specified. Git index access needs the approved git command in
 this worktree. Staging and committing explicitly, then running sync.
+
+19:02. INBOX read. ORCH relay current revision, superseding db9fa69.
+Lean build passed for QS.Proofs.AlgStarM with AlgStarSection and
+the input data. The generator now writes Int.ofNat/negSucc and nat_lit
+as in RowLift, since plain integers timed out elaborating four lists.
+Data built in 18 s. Use [corrected hash](REGISTER.md). The common
+pressure_identity and transverse_identity passed directly over arbitrary
+commutative rings.

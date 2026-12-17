@@ -50,8 +50,11 @@ def horner(data):
 
 def packed(data):
     out = sorted((sum(k*256**i for i,k in enumerate(m)),v) for m,v in data.items())
-    cells = [f'({v},{m})' for m,v in out]
-    return '['+',\n    '.join(', '.join(cells[i:i+4]) for i in range(0,len(cells),4))+']'
+    def literal(v):
+        ctor,k = ("ofNat",v) if v >= 0 else ("negSucc",-v-1)
+        return f'Int.{ctor} (nat_lit {k})'
+    cells = [f'({literal(v)}, nat_lit {m})' for m,v in out]
+    return '['+',\n    '.join(cells)+']'
 
 
 def blocks(text, width=100):
@@ -82,6 +85,8 @@ The R input omits the term −3W/4. The N residuals are differentiated. -/
 namespace QS.ParticularAlg.Fast.Branch.Signed.StarSeries
 
 open Cert PressurePlace PressurePlace.Formula
+
+noncomputable section
 ''']
     for name,p,sc in [('rForm',q.R0.subs({'K':0}),16),('nForm',q.N0,480)]:
         data,_=integer(p,q.names,'x v a b s y d H'.split(),sc)
@@ -103,7 +108,7 @@ open Cert PressurePlace PressurePlace.Formula
                 f'  | {i} => {scales[i]}\n' for i in active)+'  | _ => 1\n')
         else:
             out.append(f'def wDenominator : ℕ := {scales[0]}\n')
-    out.append('end QS.ParticularAlg.Fast.Branch.Signed.StarSeries\n')
+    out.append('end\n\nend QS.ParticularAlg.Fast.Branch.Signed.StarSeries\n')
     file=root/'lean-pressure/QS/Data/AlgStarInputs.lean'
     file.write_text('\n'.join(out))
     print(file.name, file.stat().st_size, hashlib.sha256(file.read_bytes()).hexdigest())

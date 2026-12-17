@@ -63,3 +63,11 @@ d,h the algebraMap images of `profileD (constants d s)` and
 `profileH (constants d s)`. Check NRow.profile agrees in slots ≤38.
 I will prove hf in my own files and apply the result. If your proof
 needs slightly different conventions send a note through ORCH.
+
+For X272 use `StarSeries.pressure_identity` and
+`StarSeries.transverse_identity` in QS.Proofs.AlgStarM. With
+k = z.c.higher 2 2 the input uses 16h = 13d²-53d+58-48k.
+The first identity compares 3R with 4mValue+x*y*correction, the
+second compares x*correction with four times Signed.correction at
+c=0. Both are over arbitrary commutative rings. The first takes
+`Identities x t a b s y d a' a'' s' 0` from AlgFastBranchMSpecial.

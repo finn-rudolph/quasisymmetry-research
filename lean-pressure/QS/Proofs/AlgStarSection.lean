@@ -62,8 +62,8 @@ variable (p : Input K)
 
 def slots : Slots K := ⟨coeff 2 p.x, coeff 2 p.y, coeff 2 p.s, coeff 4 p.t, coeff 4 p.a⟩
 def L := p.a-p.b*p.t
-def M := R p.x p.t p.a p.b p.s p.y (C p.d) (C p.h)
-def residual := N p.x p.t p.a p.b p.s p.y (C p.d) (C p.h)
+def M := R p.x p.t p.a p.b p.s p.y (PowerSeries.C p.d) (PowerSeries.C p.h)
+def residual := N p.x p.t p.a p.b p.s p.y (PowerSeries.C p.d) (PowerSeries.C p.h)
 
 structure Center : Prop where
   x : coeff 0 p.x = 0
@@ -76,9 +76,9 @@ structure Center : Prop where
 structure Flow : Prop where
   x : euler p.x = (p.x-p.L)*p.x
   t : euler p.t = p.b*(p.t^2-1)
-  a : 8*euler p.a + qForm p.x p.t p.a p.b p.y (C p.d) = 0
+  a : 8*euler p.a + qForm p.x p.t p.a p.b p.y (PowerSeries.C p.d) = 0
   b : euler p.b = p.s-p.L*p.b
-  s : 24*euler p.s + sForm p.x p.t p.a p.b p.s p.y (C p.d) (euler p.a) = 0
+  s : 24*euler p.s + sForm p.x p.t p.a p.b p.s p.y (PowerSeries.C p.d) (euler p.a) = 0
   y : euler p.y = 2*(1-p.x-p.a)*p.y
 
 structure Laws : Prop where
