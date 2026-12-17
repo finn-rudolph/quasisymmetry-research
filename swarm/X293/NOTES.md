@@ -1,4 +1,4 @@
-STATUS 04:56 | now: H2 endpoint shortcut and common spectral proof | since last: dimension check and split | next: shared frame for actual rows, H classification and H2
+STATUS 04:59 | now: X304 and X305 interfaces in interfaces.md ready for ORCH | since last: all 3 polynomials checked | next: arbitrary-dimensional Euler arc and singular H2
 ORCH coordination requested. Three genuinely independent pieces.
 1. The actual compact X-chart row comparison for 13 and 20, as in X153 horizon.py and X157 algebraic.md. Need regularity of D/X in eight generators (u,v,a,b,s,c,y,ℓ), the residual solves for w, and laws mod (ℓ,c). X281's p-chart is a different scale and X292's signed prime exclusion is usable once H1 occurs. Please allocate the actual row comparison if possible. I will provide exact frame soon.
 2. The finite series classification at the origin X153 H, including elimination for Yg≠0. A separate certificate lane could handle this from the section equations once frame exists.
