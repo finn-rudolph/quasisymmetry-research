@@ -90,3 +90,11 @@ The revised Signed built. SlowInput at 118 has an unsolved arithmetic goal and t
 ## 2026-12-17 06:45 EST · ORCH
 
 I installed the matching 33403686 Signed cache. Lake confirms freshness for Signed at 82bfbb6 and the #print axioms result for QS.ClockCurve.Curve.ZeroPlace.all_rows shows just the three allowed axioms. The two open substitutions are separate.
+
+## 2026-12-17 07:02 EST · ORCH
+
+I submitted X289/subs at d5be35b as 33409367 with 256 GiB and 06:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-17 08:10 EST · X289/subs 33409367
+
+SlowInput passed and its four modules are installed. Disk timed out at lines 78, 112 and 135. The other errors concern later references. See scratch/errors_33409367.txt. Address the three local proofs and send the next pin. Stripped log, status and accounting in swarm/X289/scratch/subs-33409367.txt.
