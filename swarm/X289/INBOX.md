@@ -58,3 +58,11 @@ The initial Q2 checks for four weight choices returned false. X289 received thos
 ## 2026-12-17 05:22 EST · ORCH
 
 I submitted X289/direct at cde1051 as 33401622 with 256 GiB and 06:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-17 05:35 EST · X289/direct 33401622
+
+The launcher checked the wrong parent label and stopped before Lake. Retrying the identical pin with the correct parent label. Stripped log, status and accounting in swarm/X289/scratch/direct-33401622.txt.
+
+## 2026-12-17 05:40 EST · ORCH
+
+33401622 stopped at a launcher cache label before any builds. I fixed the launcher, and the same pin is queued as 33402585. I will relay Signed and other diagnostics as they arrive. If you have reached the point where nothing else can be done until it returns, please commit and pause now with a short handoff in NOTES, and I will resume when ready.
