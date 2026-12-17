@@ -1,0 +1,17 @@
+cluster_out.py copy of job 33367166 (request X292/tilt), 12-17 03:34 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33367166|X292-tilt|mit_preemptable|TIMEOUT|0:0|02:00:14|02:00:00|2026-12-16T23:59:11|2026-12-17T01:59:25|0|node2435|2|128G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X292/tilt/slurm-%j.out
+33367166.batch|batch||CANCELLED|0:15|02:00:29||2026-12-16T23:59:11|2026-12-17T01:59:40||node2435|2||105609796K||
+33367166.extern|extern||COMPLETED|0:0|02:00:36||2026-12-16T23:59:11|2026-12-17T01:59:47||node2435|2||||
+
+== Slurm log slurm-33367166.out (831 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X292/tilt/slurm-33367166.out
+host node2435 job 33367166 restart 0 start 2026-12-16T23:59:17-05:00 checkout 6820db63a: swarm/ORCH/cluster/pressure_merged.sh X292 a05f818dcd56c17e7b82e2fad270e07cafecadff targets tilt
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node2435: 2 CPUs are second threads of a core already in the allocation: workers beyond 2 share cores (sbatch --hint=nomultithread asks for whole cores)
+X292/tilt a05f818dcd56c17e7b82e2fad270e07cafecadff, attempt run-33367166-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33341256, 2 threads, address limit (KiB) unlimited
+Building QS.Proofs.AlgIsotropicCheck
+[2026-12-17T01:59:25.124] error: *** JOB 33367166 ON node2435 CANCELLED AT 2026-12-17T01:59:25 DUE TO TIME LIMIT ***

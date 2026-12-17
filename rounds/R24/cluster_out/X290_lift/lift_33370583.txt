@@ -1,0 +1,76 @@
+cluster_out.py copy of job 33370583 (request X290/lift), 12-17 03:33 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33370583|X290-lift|mit_preemptable|FAILED|1:0|01:05:02|03:00:00|2026-12-17T00:19:48|2026-12-17T01:24:50|0|node2027|2|128G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X290/lift/slurm-%j.out
+33370583.batch|batch||FAILED|1:0|01:05:02||2026-12-17T00:19:48|2026-12-17T01:24:50||node2027|2||18429764K||
+33370583.extern|extern||COMPLETED|0:0|01:05:04||2026-12-17T00:19:48|2026-12-17T01:24:52||node2027|2||||
+
+== Slurm log slurm-33370583.out (5408 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X290/lift/slurm-33370583.out
+host node2027 job 33370583 restart 0 start 2026-12-17T00:19:57-05:00 checkout d99888225: swarm/ORCH/cluster/pressure_merged.sh X290 326bbddd49e4be96f951b68c0fd2ee8e9788798e targets lift
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X290/lift 326bbddd49e4be96f951b68c0fd2ee8e9788798e, attempt run-33370583-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33285112, 2 threads, address limit (KiB) unlimited
+Building QS.Lib.ClockUnitPlaceLiftChecks
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:126:86: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:227:42: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:296:46: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [7381/7389] Built QS.Lib.ClockCurveExclusionJetMono (23s)
+✔ [7383/7389] Built QS.Lib.ClockCurveExclusionJetRow (51s)
+✔ [7385/7389] Built QS.Lib.ClockCurveExclusionFourth (32s)
+✔ [7387/7391] Built QS.Lib.ClockCurveExclusionLiftCode (60s)
+✔ [7389/7407] Built QS.Lib.ClockCurveExclusionEuler (69s)
+✔ [7391/7409] Built QS.Lib.ClockCurveExclusionAffine (48s)
+✔ [7393/7417] Built QS.Lib.ClockCurveExclusionRefine (50s)
+✔ [7395/7419] Built QS.Lib.ClockCurveExclusionShiftPack (99s)
+✔ [7397/7419] Built QS.Lib.ClockCurveExclusionTiltPole (107s)
+✔ [7399/7419] Built QS.Lib.ActiveClockFieldInfinity (104s)
+✔ [7401/7419] Built QS.Lib.ClockCurveExclusionFirstSpeed (110s)
+✔ [7404/7431] Built QS.Lib.ClockCurveExclusionShiftEval (104s)
+✔ [7406/7431] Built QS.Lib.ClockCurveExclusionFirstTilt (104s)
+✔ [7407/7431] Built QS.Lib.ClockCurveExclusionLiftCheck (127s)
+✔ [7409/7431] Built QS.Lib.ClockCurveExclusionShiftRules (106s)
+✔ [7412/7431] Built QS.Lib.ClockCurveExclusionJetSeeds (104s)
+✔ [7414/7431] Built QS.Lib.ClockCurveExclusionJetIter (104s)
+✔ [7416/7431] Built QS.Lib.ClockCurveExclusionJetModes (103s)
+✔ [7418/7431] Built QS.Lib.ClockCurveExclusionLiftData (104s)
+✔ [7420/7431] Built QS.Lib.ClockCurveExclusionLift (101s)
+✔ [7421/7431] Built QS.Lib.ClockUnitPlaceWeight (102s)
+✔ [7424/7431] Built QS.Lib.ClockUnitPlaceSigned (105s)
+✔ [7426/7431] Built QS.Lib.ClockUnitPlaceFaces (104s)
+✔ [7428/7431] Built QS.Lib.ClockUnitPlaceLiftCode (103s)
+✖ [7430/7431] Building QS.Lib.ClockUnitPlaceLiftChecks (192s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X290/lift/run-33370583-0/project/lean-pressure/QS/Lib/ClockUnitPlaceLiftChecks.lean -o ~/orcd/scratch/orch/out/X290/lift/run-33370583-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/ClockUnitPlaceLiftChecks.olean -i ~/orcd/scratch/orch/out/X290/lift/run-33370583-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/ClockUnitPlaceLiftChecks.ilean -c ~/orcd/scratch/orch/out/X290/lift/run-33370583-0/project/lean-pressure/.lake/build/ir/QS/Lib/ClockUnitPlaceLiftChecks.c --setup ~/orcd/scratch/orch/out/X290/lift/run-33370583-0/project/lean-pressure/.lake/build/ir/QS/Lib/ClockUnitPlaceLiftChecks.setup.json --json
+error: QS/Lib/ClockUnitPlaceLiftChecks.lean:14:59: (kernel) application type mismatch
+  id (Eq.refl true)
+argument has type
+  true = true
+but function has type
+  decide (eqn combM (projected detM) = true) = true → decide (eqn combM (projected detM) = true) = true
+error: QS/Lib/ClockUnitPlaceLiftChecks.lean:15:59: (kernel) application type mismatch
+  id (Eq.refl true)
+argument has type
+  true = true
+but function has type
+  decide (eqn combN (projected detN) = true) = true → decide (eqn combN (projected detN) = true) = true
+Some required targets logged failures:
+- QS.Lib.ClockUnitPlaceLiftChecks
+error: build failed
+Command exited with non-zero status 1
+wall 3752.97 s, user 336.52 s, system 55.51 s, largest process RSS 9372800 KiB
+rc=1 end 2026-12-17T01:24:49-05:00
