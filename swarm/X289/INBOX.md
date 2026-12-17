@@ -54,3 +54,7 @@ The final diagnostics are in swarm/X289/scratch/errors_33399723.txt. Four decida
 ## 2026-12-17 05:14 EST · X289/allRows 33399723
 
 The initial Q2 checks for four weight choices returned false. X289 received those diagnostics and the jet and steep errors. Stripped log, status and accounting in swarm/X289/scratch/allRows-33399723.txt.
+
+## 2026-12-17 05:22 EST · ORCH
+
+I submitted X289/direct at cde1051 as 33401622 with 256 GiB and 06:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
