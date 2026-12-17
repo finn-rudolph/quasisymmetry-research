@@ -2,6 +2,7 @@ module
 
 public import QS.Proofs.TransverseCenterHOne
 public import QS.Proofs.TransverseCenterSectionRows
+import QS.Proofs.AngularHOneVProof
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
@@ -94,7 +95,15 @@ variable [CharZero LField] {z : Jet LField} {u : Signed z} {ψ : u.R →ₐ[ℂ]
 /-- X153/verify_lifts.py, h1, with the corrected V normal rows.
 The projection of the linear part must hold for every ℓ. -/
 theorem projection (h : Path z) (g : u.chart.HOne ψ) :
-    Chart.HOne.Projection u.chart ψ (2-(z.c.e:ℂ)) := sorry
+    Chart.HOne.Projection u.chart ψ (2-(z.c.e:ℂ)) := by
+  have t : u.frame.Point ψ := ⟨g.x,g.t,g.a,g.b,g.s,g.y,g.c,g.l⟩
+  have q := AngularHOne.project t (u.laws h)
+  have specialize {A : Type} [CommRing A] [Algebra ℂ A] (w : Chart A) (χ : A →ₐ[ℂ] ℂ)
+      (d : ℂ) (v : AngularHOne.Frame.Projection ⟨w.x,w.t,w.a,w.b,w.s,w.y,w.c,w.l⟩ χ d) :
+      Chart.HOne.Projection w χ d :=
+    ⟨v.a,v.b,v.s,v.t,(Chart.HOne.second w χ).mul_mem_left _ v.yy,
+      (Chart.HOne.second w χ).mul_mem_left _ v.yy⟩
+  exact specialize u.chart ψ u.params.d q
 
 theorem quadratic (h : Path z) (g : u.chart.HOne ψ) : u.chart.Quadratic ψ :=
   (projection h g).conclusion
