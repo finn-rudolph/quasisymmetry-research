@@ -4,7 +4,7 @@ public import QS.Lib.ClockDiskInputFiveShape
 
 /-! Check the corrections from the quartic to the quintic pre-solve
 shape, then compare the two unrestricted rows on that same shape.
-Each reduction is one identity of the pressure recurrence. -/
+Each row cancels the two derivatives before the common guard reduction. -/
 
 public section
 
