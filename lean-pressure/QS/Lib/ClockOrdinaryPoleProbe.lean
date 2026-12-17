@@ -157,7 +157,7 @@ theorem Has.shift (hx : t.Has z x p) (n : ℕ) :
   cases t with
   | gap f =>
     cases n with
-    | zero => simpa [Seq.shift] using hx
+    | zero => rw [pow_zero,one_mul]; exact hx
     | succ i =>
       change f.Has _ _ _ at hx
       have hh : f.Has (q u^(i+1)) 0 0 := by
@@ -187,9 +187,8 @@ theorem Has.diff (hx : t.Has z x p) (hm : x ∈ u.E) {a : Form} (ha : a.val z = 
     t.Has z (derivative ℂ x/u.P) (Seq.diff a p) := by
   cases t with
   | gap f =>
-    simp only [Has,Seq.diff,Form.val,ha,factor,Int.cast_neg,Int.cast_natCast,Nat.cast_zero,
-      Nat.cast_one,neg_zero,zero_mul,neg_one_mul] at *
-    exact hx.D hm
+    change f.Has _ _ _ at hx
+    simpa [Has,Seq.diff,Form.val,ha,factor,Gap.speed] using hx.D hm
   | int h m =>
     obtain ⟨r,hr,hc⟩ := hx
     refine ⟨_,hr.D hm,?_⟩

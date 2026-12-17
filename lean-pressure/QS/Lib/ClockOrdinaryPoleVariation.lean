@@ -1,6 +1,7 @@
 module
 
 public import QS.Lib.ClockOrdinaryPoleModes
+public import QS.Lib.ClockOrdinaryPoleArithmetic
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FieldSimp
@@ -40,6 +41,8 @@ theorem Gap.ric (f : Gap u v) (hx : f.Has (u.x/u.k) X a) (hp : f.Has (u.P/u.k) r
     ring
   rw [ee] at hh
   simp only [add_zero,mul_zero,zero_mul,zero_add] at hh he'
+  have hbase : r*X = X*X := Near.eq hh.1 he'.1
+  rw [hbase] at hh
   have hu := hh.unique he'
   rw [Gap.speed] at hu
   linear_combination hu
