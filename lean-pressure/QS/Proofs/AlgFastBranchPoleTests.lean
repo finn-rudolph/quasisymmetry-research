@@ -8,6 +8,7 @@ import QS.Proofs.AlgIsotropicRead
 import QS.Proofs.AlgLargeTiltTest
 import QS.Proofs.AlgVerticalLine
 import QS.Proofs.AlgVerticalBeta
+import QS.Proofs.AlgFixedVertical
 import QS.Proofs.AlgStation
 import QS.Proofs.AlgIsolatedParticular
 import Mathlib.Tactic.NormNum
@@ -72,7 +73,16 @@ the axis must already be excluded by the moving and isotropic tests. -/
 theorem Vertical.axis (g : Vertical (polar h) v (polar h).α) (j : ℂ) (hj : j^2 = -1)
     (hs : v.At (LaurentSeries.derivative ℂ (polar h).β/(polar h).α^2) (2*j))
     (hb : v.At ((polar h).β/(polar h).α) (-j)) :
-    ∃ (A : Subalgebra ℂ Germ) (_ : IsNoetherianRing A), Nonempty (VerticalAxis (polar h) v A) := sorry
+    ∃ (A : Subalgebra ℂ Germ) (_ : IsNoetherianRing A), Nonempty (VerticalAxis (polar h) v A) := by
+  let _ := hs
+  apply Conic20.Fixed.axis g
+  · intro h₀
+    have e := neg_eq_zero.mp (hb.zero h₀)
+    rw [e] at hj
+    norm_num at hj
+  intro w u f i
+  by_contra hx
+  exact i.tilt f hx
 
 /-- The rates of 1/G and 1/α have opposite signs at the fixed point. -/
 theorem Vertical.fixed (g : Vertical (polar h) v (polar h).α) (j : ℂ) (hj : j^2 = -1)
