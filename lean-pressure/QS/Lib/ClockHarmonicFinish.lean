@@ -4,7 +4,7 @@ public import QS.Data.ClockHarmonicHalfLow
 public import QS.Data.ClockHarmonicHalfEnd
 public import QS.Data.ClockHarmonicMatchedLow
 public import QS.Data.ClockHarmonicMatchedEnd
-public import QS.Lib.ClockHarmonicFifth
+public import QS.Lib.ClockHarmonicReduced
 import QS.Lib.ClockDiskInputQ4Compare
 import QS.Lib.ClockDiskInputSupport
 
@@ -65,7 +65,7 @@ theorem matched_end (h : Setup u U true) (hp : 1 < u.meanAt)
     (hq4 : comparePanel (packed true 50 rowQ4) 60 Matched.Q4 = true)
     (h52 : comparePanel (packed true 66 row52) 4320 Matched.C52 = true)
     (h54 : comparePanel (packed true 66 row54) 8640 Matched.C54 = true)
-    (hq5 : comparePanel (Fifth.value Fifth.tab) (Fifth.denom Fifth.tab) Matched.Q5 = true) :
+    (hq5 : comparePanel (Fifth.value Fifth.reduced) (Fifth.denom Fifth.reduced) Matched.Q5 = true) :
     False := by
   have hf : Fits u U true := h.complete (readable h43)
   have a := compare_ok h.conic hp hf.low.1 Matched.checkQ2
@@ -76,7 +76,7 @@ theorem matched_end (h : Setup u U true) (hp : 1 < u.meanAt)
   have f := compare_ok h.conic hp (hf.wide checked_q4 checked_support) hq4
   have g := compare_ok h.conic hp (hf.last checked_support h5 h.no44).1 h52
   have i := compare_ok h.conic hp ((hf.last checked_support h5 h.no44).2 rfl) h54
-  have j := compare_ok h.conic hp (Fifth.gives h.conic hf checked_support) hq5
+  have j := compare_ok h.conic hp (Fifth.reduced_gives h.conic hf) hq5
   have hz : Zeros (params u U) Matched.initial :=
     (((((((a.append b).append c).append d).append e).append f).append g).append i).append j
   exact impossible (guards hp U) hz Matched.checkunit
