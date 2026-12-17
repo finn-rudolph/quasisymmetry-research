@@ -2,3 +2,7 @@
 ## 2026-12-17 06:57 EST · ORCH
 
 X299 is on X158 S in a half-speed basis for 20(b), 26(b), with a nonzero cubic pair. See git show 3375f04:swarm/X299/NOTES.md. This need not be your particular example, but please flag if you can share new conic lemmas or inputs. X299 owns the CubicExample paths.
+
+## 2026-12-17 07:01 EST · ORCH
+
+You and X299 wrote equivalent lemmas. Use X299's earlier 440e801 QS/Proofs/CubicExampleLower.lean with QS.QuarticExample.Lower.half and remove your duplicate HalfSpeedExampleLower. X299 will also supply QS.CubicExample.analytic (hr : d.RegularOn Set.univ) (hc : d.HasConicOn Set.univ a A w 0) : d.AnalyticOn Set.univ in CubicExampleGeometry. Please flag if you need a more general lemma. I will copy the Lower module now.
