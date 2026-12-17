@@ -98,13 +98,14 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   open dependencies. All 136 frozen hashes and the audit of 146,645
   declarations passed. The X257 C42 calculation through `045294c` is
   already integrated here. Keep only one copy.
-- Use **X245stage at `95f28bb`** for the next combined base. It includes
+- Use **X308stage at `38846df`** for the next combined base. It includes
+  X308 at `579373d` over X245stage at `95f28bb`. The latter contains
   X273stage at `400897f`, X296 (X289, X290, X292–X298 and X300–X307),
   X299, X254, X262, the signed proofs for 13 and 20, X309, X273,
   X274, the data rows, calculation index, X257 and X270 at `0b6cd0c`,
   the reviewed X291stage `c3f6d54` and X245. Source scan passed. No
   combined Lean check yet. Add X245’s final report and index, X261
-  with X263 and X308’s two revised files. Preserve all six local
+  with X263. Preserve all six local
   applications and X299’s witness import moves. Merge current administration
   and pressure guide before the joint cluster audit. Never merge unchecked
   stages into swarm.
@@ -247,7 +248,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   hashes match. No source admissions, static rule violations or broken
   calculation index links. Proofs has 284,902 lines, largest file 947.
   These numbers describe the trial. The live swarm checkout still has
-  the original 1,263,493 lines pending the combined audit.
+  the original 1,263,493 lines pending the combined audit. The follow-up
+  trial `b00fb11` includes the two X308 changes. No other package difference.
 - Group witnesses by shared example as in LANES. X264 proves witness 23
   with projections to 22, 26 and 29. Defer X236 until full profiling.
 
