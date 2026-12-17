@@ -35,7 +35,7 @@ private theorem atPoint_cell (x y : ℕ) (l : Cell s) :
 
 private theorem atPoint_minor (m : Minor) (x y : ℕ) :
     ((s.residue m).map (evalRingHom (x : ZMod s.prime))).eval (y : ZMod s.prime) =
-      (denseMat s.prime 20 (s.numeric m x y)).det := by
+      (denseMat s.prime 20 (s.numeric s.row m x y)).det := by
   change atPoint s x y (s.mat.submatrix m.row id).det = _
   rw [(atPoint s x y).map_det (s.mat.submatrix m.row id)]
   congr 1
@@ -47,7 +47,7 @@ private theorem atPoint_minor (m : Minor) (x y : ℕ) :
   simp only [denseMat, Matrix.of_apply, numeric, get]
 
 private theorem minorPoint_sound (m : Minor) (A : Table) (x y : ℕ)
-    (h : s.minorPoint m A x y = true) :
+    (h : s.minorPoint s.row m A x y = true) :
     ((s.residue m).map (evalRingHom (x : ZMod s.prime))).eval (y : ZMod s.prime) =
       ((biv s.prime A).map (evalRingHom (x : ZMod s.prime))).eval (y : ZMod s.prime) := by
   rw [atPoint_minor, ← specialize_eq, ← value_eq]
@@ -67,7 +67,7 @@ private theorem minorPoint_sound (m : Minor) (A : Table) (x y : ℕ)
 theorem minorTest_sound (m : Minor) (A : Table)
     (hd : (s.minor m).natDegree ≤ m.height)
     (ht : ∀ i, ((s.minor m).coeff i).natDegree ≤ m.total-i)
-    (h : s.minorTest m A = true) :
+    (h : s.minorTest s.row m A = true) :
     A.length = m.height+1 ∧ s.residue m = biv s.prime A := by
   simp only [minorTest,Bool.and_eq_true,Nat.beq_eq,List.all_eq_true,Nat.ble_eq] at h
   obtain ⟨⟨ha,hb⟩,hc⟩ := h
@@ -171,7 +171,7 @@ private theorem reduced_degree (m n : Minor) (N : ℕ)
 /-- Only use the height and total degree data already supplied by
 the projection hypotheses. The two grids independently verify the
 full polynomials, including all coefficients at exceptional values. -/
-theorem tests.sylvester {c : Candidates} (h : s.tests c)
+theorem tests.sylvester {c : Candidates} (h : s.tests s.row c)
     (hf : s.factor.natDegree = 2)
     (bounds : ∀ m : Minor, (s.minor m).natDegree ≤ m.height ∧
       (∀ i, ((s.minor m).coeff i).natDegree ≤ m.total-i) ∧
@@ -192,7 +192,9 @@ theorem tests.sylvester {c : Candidates} (h : s.tests c)
     exact resultTest_sound (N := 1186) c.f c.k c.Q lf lk (by decide) hq hf cq
 
 omit [Fact s.prime.Prime] in
-theorem tests.projection {c : Candidates} (h : s.tests c) : s.Projection := by
+theorem tests.projection {c : Candidates} {r : Fin 22 → P s}
+    (h : s.tests r c) (rows : s.row = r) : s.Projection := by
+  rw [← rows] at h
   let : Fact s.prime.Prime := ⟨s.prime_valid⟩
   intro _ φ hφ monic deg bounds D W zero
   exact projection_of_sylvester (h.sylvester deg bounds) φ hφ monic deg bounds D W zero

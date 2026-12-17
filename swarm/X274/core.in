@@ -18,7 +18,9 @@ open QS.ClockProfile
 #print axioms Kind.tests.projection
 
 -- The two wrappers, conditional on the closed data checks.
-example (c : Candidates) (hc : Kind.fast.tests c) : Kind.fast.Projection :=
-  Kind.tests.projection hc
-example (c : Candidates) (hc : Kind.linear.tests c) : Kind.linear.Projection :=
-  Kind.tests.projection hc
+example (c : Candidates) (r : Fin 22 → P Kind.fast) (hc : Kind.fast.tests r c)
+    (h : Kind.fast.row = r) : Kind.fast.Projection :=
+  Kind.tests.projection hc h
+example (c : Candidates) (r : Fin 22 → P Kind.linear) (hc : Kind.linear.tests r c)
+    (h : Kind.linear.row = r) : Kind.linear.Projection :=
+  Kind.tests.projection hc h

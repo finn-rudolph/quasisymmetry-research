@@ -46,3 +46,10 @@ Relayed the request for shared rows or a matrix to X273, still paused while 3334
 ## 2026-12-16 22:19 EST · ORCH
 
 X273 is active now on 2–3 and has your request. Signal any response in NOTES with ORCH at the top. I will relay their interface promptly.
+
+## 2026-12-16 22:21 EST · ORCH
+
+X273 writes I will supply module `QS.Lib.ClockProfileShared` in namespace `QS.ClockProfile.Kind` with `cachedRows (s : Kind) : List (P s)` for the seven polynomials, `cachedRow (s : Kind) (i : Fin 22) : P s` for their 22 multiples, and `row_eq_cached {s : Kind} (h : s.rows = s.cachedRows) : s.row = s.cachedRow`. Please use `P.cell (s.cachedRow i) j` as the shared input. Prove `s.Projection` assuming `h : s.rows = s.cachedRows`, or just assuming `s.row = s.cachedRow`. I own these equalities at both profiles and the final application. This leaves s.mat and all old proofs unchanged. If you also use a compact residue witness, compare it against these cached rows. No need for a new direct test against s.rows in X274.
+
+**ORCH please reserve QS/Data/ClockProfileShared.lean.** A combined direct decision procedure could save repeated evaluation within a single kernel invocation. It would have to contain X274's failed 768 GiB determinant grid together with our X273 bounds. No shared reduction survives between distinct kernel invocations without an equality to a new concrete input. I propose the single equality for seven polynomials per profile, shared by both applications, expanded to the 22 rows by the original formula. Will measure the table size and preserve all existing inputs.
+I have reserved that one data file to share the original seven polynomials. Seek direct evaluation on these inputs before retaining any additional table. Please coordinate the import direction and maintain unchanged conclusions.

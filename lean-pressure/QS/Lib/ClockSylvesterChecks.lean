@@ -7,7 +7,8 @@ public import QS.Lib.ClockSylvesterResultant
 /-! The finite calculations for the mixed profile. The only witnesses
 are polynomial coefficients, in descending order in each variable.
 In particular no matrix entries, pivots or evaluation values are
-supplied. All determinant checks use the corresponding input rows. -/
+supplied. All determinant checks take the same row function. The application
+rewrites it once by equality to the original input rows. -/
 
 @[expose] public section
 noncomputable section
@@ -63,18 +64,18 @@ variable (s : Kind)
 def cellValue (x y : ℕ) (l : Cell s) : ℕ :=
   (l.foldr (fun t a => (s.reduce t.2.2).val * x^t.1 * y^t.2.1 + a) 0) % s.prime
 
-def numeric (m : Minor) (x y : ℕ) : Table :=
+def numeric (r : Fin 22 → P s) (m : Minor) (x y : ℕ) : Table :=
   List.ofFn fun i : Fin 20 => List.ofFn fun j : Fin 20 =>
-    s.cellValue x y (P.cell (s.row (m.row i)) j)
+    s.cellValue x y (P.cell (r (m.row i)) j)
 
-def minorPoint (m : Minor) (A : Table) (x y : ℕ) : Bool :=
+def minorPoint (r : Fin 22 → P s) (m : Minor) (A : Table) (x y : ℕ) : Bool :=
   confirms s.prime (value s.prime y (Modular.specialize s.prime x A))
-    (detLoop s.prime 20 1 1 (s.numeric m x y))
+    (detLoop s.prime 20 1 1 (s.numeric r m x y))
 
-def minorTest (m : Minor) (A : Table) : Bool :=
+def minorTest (r : Fin 22 → P s) (m : Minor) (A : Table) : Bool :=
   Nat.beq A.length (m.height+1) &&
     A.all (fun row => Nat.ble row.length (m.total+1)) &&
-    allThrough m.total fun x => allThrough m.height (s.minorPoint m A x)
+    allThrough m.total fun x => allThrough m.height (s.minorPoint r m A x)
 
 def factorValue (x : ℕ) : ℕ :=
   (x + s.prime - (s.reduce s.aRoot).val) * (x + s.prime - (s.reduce s.bRoot).val)
@@ -93,8 +94,8 @@ def lastTest (P Q : List ℕ) : Bool :=
   Nat.beq P.length 1249 && !(Nat.beq (headN P % s.prime) 0) &&
     Nat.blt 0 Q.length && coprime s.prime P Q
 
-def tests (c : Candidates) : Prop :=
-  s.minorTest .f c.f = true ∧ s.minorTest .h c.h = true ∧ s.minorTest .k c.k = true ∧
+def tests (r : Fin 22 → P s) (c : Candidates) : Prop :=
+  s.minorTest r .f c.f = true ∧ s.minorTest r .h c.h = true ∧ s.minorTest r .k c.k = true ∧
   s.resultTest 25 25 1248 c.f c.h c.P = true ∧ s.resultTest 25 24 1186 c.f c.k c.Q = true ∧
   s.lastTest c.P c.Q = true
 
