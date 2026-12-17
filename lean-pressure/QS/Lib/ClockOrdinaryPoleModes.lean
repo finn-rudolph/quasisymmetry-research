@@ -50,10 +50,10 @@ theorem vec_mem (u : Curve) (j : Ix) : vec u j ∈ u.E := by
 
 variable {u : Curve} {v : Place} {r X : ℂ}
 
-theorem initial_values (h : OrdinaryPole u v) (hx : Near v (u.x/u.k) X) (hp : Near v (u.P/u.k) r)
-    (hy : Near v (u.Y/u.k) 0) :
+theorem initial_values {U : ℂ} (h : OrdinaryPole u v) (hx : Near v (u.x/u.k) X) (hp : Near v (u.P/u.k) r)
+    (hy : Near v (u.Y/u.k) U) :
     ∃ a : Ix → ℂ, (∀ i, Near v (vec u i) (a i)) ∧ a (.inl 0) = X ∧
-      a (.inl 1) = r ∧ a (.inl 2) = 0 := by
+      a (.inl 1) = r ∧ a (.inl 2) = U := by
   have hv (i : Fin 4 × Bool) : vec u (.inr i) ∈ v.reg := by
     obtain ⟨i,b⟩ := i
     have hh := h.mode _ _ (ok i).1 (ok i).2
@@ -61,7 +61,7 @@ theorem initial_values (h : OrdinaryPole u v) (hx : Near v (u.x/u.k) X) (hp : Ne
     · exact hh.1
     exact hh.2
   choose z hz using fun i => h.value (vec_mem u (.inr i)) (hv i)
-  refine ⟨Sum.elim ![X,r,0] z,?_,rfl,rfl,rfl⟩
+  refine ⟨Sum.elim ![X,r,U] z,?_,rfl,rfl,rfl⟩
   rintro (i|i)
   · fin_cases i
     · exact hx

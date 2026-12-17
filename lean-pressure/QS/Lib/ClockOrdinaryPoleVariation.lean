@@ -22,8 +22,8 @@ namespace Series
 
 variable {u : Curve} {v : Place} {r X a b y : ℂ}
 
-theorem Gap.ric (f : Gap u v) (hx : f.Has (u.x/u.k) X a) (hp : f.Has (u.P/u.k) r b)
-    (hy : f.Has (u.Y/u.k) 0 y) :
+theorem Gap.ric {U : ℂ} (f : Gap u v) (hx : f.Has (u.x/u.k) X a) (hp : f.Has (u.P/u.k) r b)
+    (hy : f.Has (u.Y/u.k) U y) :
     r*(1-(f.order:ℂ))*a + b*X = 2*X*a := by
   have hn := u.nk
   have hd := nP u
@@ -47,13 +47,13 @@ theorem Gap.ric (f : Gap u v) (hx : f.Has (u.x/u.k) X a) (hp : f.Has (u.P/u.k) r
   rw [Gap.speed] at hu
   linear_combination hu
 
-def NoVariation (u : Curve) (v : Place) (X r : ℂ) :=
-  ∀ (f : Gap u v) (_ : f.m < 3) (a b y : ℂ) (z : ℕ → ℂ),
-    f.Has (u.x/u.k) X a → f.Has (u.P/u.k) r b → f.Has (u.Y/u.k) 0 y →
+def NoVariation (u : Curve) (v : Place) (X r U : ℂ) (d : ℕ) :=
+  ∀ (f : Gap u v) (_ : f.m < d) (a b y : ℂ) (z : ℕ → ℂ),
+    f.Has (u.x/u.k) X a → f.Has (u.P/u.k) r b → f.Has (u.Y/u.k) U y →
     (∀ i, 19 ≤ i → i < 25 → f.Has (jetVars u.d u.s i) (z i) 0) →
     a = 0 ∧ b = 0 ∧ y = 0
 
-structure Approx (h : OrdinaryPole u v) (X r : ℂ) (m : ℕ) where
+structure Approx (h : OrdinaryPole u v) (X r U : ℂ) (m : ℕ) where
   x : Polynomial ℂ
   p : Polynomial ℂ
   y : Polynomial ℂ
@@ -64,13 +64,13 @@ structure Approx (h : OrdinaryPole u v) (X r : ℂ) (m : ℕ) where
   hm : ∀ i, 19 ≤ i → i < 25 → Fits h m (jetVars u.d u.s i) (modes i)
   x₀ : x.coeff 0 = X
   p₀ : p.coeff 0 = r
-  y₀ : y.coeff 0 = 0
+  y₀ : y.coeff 0 = U
 
-theorem approximate (h : OrdinaryPole u v) (hx : Near v (u.x/u.k) X)
-    (hp : Near v (u.P/u.k) r) (hy : Near v (u.Y/u.k) 0) (hr : r ≠ 0)
-    (hk : NoVariation u v X r) : Nonempty (Approx h X r 3) := by
+theorem approximate {U : ℂ} {d : ℕ} (h : OrdinaryPole u v) (hx : Near v (u.x/u.k) X)
+    (hp : Near v (u.P/u.k) r) (hy : Near v (u.Y/u.k) U) (hr : r ≠ 0)
+    (hk : NoVariation u v X r U d) : Nonempty (Approx h X r U d) := by
   obtain ⟨a,ha,ha₀,ha₁,ha₂⟩ := initial_values h hx hp hy
-  have kill (f : Gap u v) (hf : f.m < 3) (b : Ix → ℂ) (hh : ∀ i, f.Has (vec u i) (a i) (b i)) :
+  have kill (f : Gap u v) (hf : f.m < d) (b : Ix → ℂ) (hh : ∀ i, f.Has (vec u i) (a i) (b i)) :
       ∀ i, b i = 0 := by
     have hh₀ := hh (.inl 0)
     have hh₁ := hh (.inl 1)
@@ -92,7 +92,7 @@ theorem approximate (h : OrdinaryPole u v) (hx : Near v (u.x/u.k) X)
       · exact h₂
       exact h₃
     exact hm i j
-  obtain ⟨p,hp',_⟩ := lift h (vec_mem u) ha kill 3 (by decide)
+  obtain ⟨p,hp',_⟩ := lift h (vec_mem u) ha kill d le_rfl
   refine ⟨⟨_,_,_,fun i => p (pick i),hp' (.inl 0),hp' (.inl 1),hp' (.inl 2),?_,
     (hp' (.inl 0)).lead hx,(hp' (.inl 1)).lead hp,(hp' (.inl 2)).lead hy⟩⟩
   intro i hi hj

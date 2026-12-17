@@ -28,7 +28,7 @@ theorem off (f : Gap u v) (i : ℕ) : (f.order:ℂ)-i ≠ 0 :=
   sub_ne_zero.mpr (by exact_mod_cast f.off i)
 
 theorem fast (hr : r^2 = -1/4) (hc : tests false = true) :
-    NoVariation u v 0 r := by
+    NoVariation u v 0 r 0 3 := by
   intro f _ a b y z hx hp hy hm
   have hh := (data f false z hx hp hy hm).input
   obtain ⟨hq,he⟩ := Bool.and_eq_true_iff.mp hc
@@ -61,7 +61,7 @@ theorem fast (hr : r^2 = -1/4) (hc : tests false = true) :
     linear_combination 2*ec/3
 
 theorem linear (hr : r^2 = 5/583) (hd : u.d₀ = 8+400/583) (hc : tests true = true) :
-    NoVariation u v r r := by
+    NoVariation u v r r 0 3 := by
   intro f hf a b y z hx hp hy hm
   have hh := (data f true z hx hp hy hm).input
   obtain ⟨hq,he⟩ := Bool.and_eq_true_iff.mp hc

@@ -33,14 +33,14 @@ theorem Fits.second (hp : Fits h (m+1+1) (f/u.k) p) (ha : p.coeff 0 = a)
   rw [map_zero,sub_zero,q,div_inv_eq_mul] at ht
   exact ht
 
-theorem Approx.spin (w : Approx h X r 3) : u.Y ∈ v.reg := by
+theorem Approx.spin (w : Approx h X r 0 3) : u.Y ∈ v.reg := by
   simpa only [map_zero,zero_mul,sub_zero] using (w.hy.first w.y₀).regular
 
-theorem Approx.linear (w : Approx h r r 3) (hp : w.p.coeff 1 = 0) (hx : w.x.coeff 1 = 0) :
+theorem Approx.linear (w : Approx h r r 0 3) (hp : w.p.coeff 1 = 0) (hx : w.x.coeff 1 = 0) :
     LinearTerms u v r :=
   ⟨w.hp.second w.p₀ hp,w.hx.second w.x₀ hx,w.spin⟩
 
-theorem Approx.fast (w : Approx h 0 r 3) (hp : w.p.coeff 1 = 0) (ha : w.x.coeff 1 = a)
+theorem Approx.fast (w : Approx h 0 r 0 3) (hp : w.p.coeff 1 = 0) (ha : w.x.coeff 1 = a)
     (hs : a^2 = -u.n^2/2) (hx : w.x.coeff 2 = 2*r*u.n^2) :
     FastTerms u v r a := by
   refine ⟨hs,w.hp.second w.p₀ hp,?_,w.spin⟩

@@ -32,7 +32,7 @@ theorem near_tilt {x : ℂ} (h : Middle u v x r y) : Near v (u.x/u.k) (x*r) := b
   exact hh
 
 theorem fast_approx (h : Middle u v 0 r 0) (hr : r^2 = -1/4) :
-    Nonempty (Approx (Chart.toOrdinaryPole h) 0 r 3) := by
+    Nonempty (Approx (Chart.toOrdinaryPole h) 0 r 0 3) := by
   have hn : r ≠ 0 := by intro hz; norm_num [hz] at hr
   have hx := near_tilt h
   rw [zero_mul] at hx

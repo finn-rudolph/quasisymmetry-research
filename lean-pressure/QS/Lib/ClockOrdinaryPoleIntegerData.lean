@@ -38,7 +38,7 @@ private theorem mul₂ (p s : Polynomial ℂ) :
 
 namespace Approx
 
-theorem ric (w : Approx h a r 3) :
+theorem ric (w : Approx h a r 0 3) :
     w.p.coeff 1 * a = 2*a*w.x.coeff 1 ∧
     w.p.coeff 2 * a - r*w.x.coeff 2 = 2*a*w.x.coeff 2 + (w.x.coeff 1)^2 + u.n^2 := by
   have hn := u.nk
@@ -66,11 +66,11 @@ theorem ric (w : Approx h a r 3) :
   · linear_combination h₁
   linear_combination h₂
 
-theorem linear_speed (w : Approx h r r 3) (hr : r ≠ 0) : w.p.coeff 1 = 2*w.x.coeff 1 := by
+theorem linear_speed (w : Approx h r r 0 3) (hr : r ≠ 0) : w.p.coeff 1 = 2*w.x.coeff 1 := by
   apply mul_right_cancel₀ hr
   linear_combination w.ric.1
 
-theorem fast_tilt (w : Approx h 0 r 3) (hr : r^2 = -1/4) :
+theorem fast_tilt (w : Approx h 0 r 0 3) (hr : r^2 = -1/4) :
     w.x.coeff 2 = 4*r*((w.x.coeff 1)^2 + u.n^2) := by
   linear_combination 4*r*w.ric.2 + 4*w.x.coeff 2*hr
 
@@ -78,14 +78,14 @@ end Approx
 
 namespace Integral
 
-def env (w : Approx h a r 3) (i : ℕ) : ℂ :=
+def env (w : Approx h a r 0 3) (i : ℕ) : ℂ :=
   if i = 2 then u.n else if i = 3 then u.n⁻¹ else if i < 25 then (w.modes i).coeff 0 else
   if i < 39 then (PressureRowModel.vars u.d i u.s : ℂ) else
   if i = 39 then r else if i < 43 then w.x.coeff (i-39) else
   if i < 46 then w.p.coeff (i-42) else if i < 49 then w.y.coeff (i-45) else
   (w.modes (i%30)).coeff (i/30)
 
-theorem data {l : Bool} (w : Approx h (if l then r else 0) r 3) :
+theorem data {l : Bool} (w : Approx h (if l then r else 0) r 0 3) :
     (state l).Data (.int h 3) (env w) := by
   refine ⟨?_,⟨w.x,w.hx,?_⟩,⟨w.p,w.hp,?_⟩,⟨w.y,w.hy,?_⟩,rfl,rfl,?_⟩
   · exact Int.cast_one
@@ -117,29 +117,29 @@ theorem data {l : Bool} (w : Approx h (if l then r else 0) r 3) :
   rw [Form.val,env,ite_eq_right (by omega : i ≠ 2),ite_eq_right (by omega : i ≠ 3),
     ite_eq_right ht,ite_eq_left hj]
 
-theorem row_zero {l : Bool} (w : Approx h (if l then r else 0) r 3)
+theorem row_zero {l : Bool} (w : Approx h (if l then r else 0) r 0 3)
     {p : CPoly} {d i : ℕ} (hg : p.all (guard d) = true) (hi : i ≤ 3)
     (he : Cert.eval (jetVars u.d u.s) p = 0) : (rowAt l p d i).val (env w) = 0 := by
   have hh := (data (l := l) w).input.eval hg
   rw [he,zero_div] at hh
   exact hh.zero i hi
 
-theorem d_val (w : Approx h a r 3) : Code.d.val (env w) = u.d₀ := by
+theorem d_val (w : Approx h a r 0 3) : Code.d.val (env w) = u.d₀ := by
   simp only [Code.d,Form.sum,Form.val,env,PressureRowModel.vars,d₀]
   norm_num
   ring
 
-theorem delta_val (w : Approx h a r 3) : Linear.Δ.val (env w) = u.Δ := by
+theorem delta_val (w : Approx h a r 0 3) : Linear.Δ.val (env w) = u.Δ := by
   change (u.d.profiles.b 0 2 : ℂ) + ((-1:ℤ):ℂ)*u.d.profiles.b 2 0 = _
   rw [Int.cast_neg,Int.cast_one,neg_one_mul]
   exact (sub_eq_add_neg _ _).symm
 
-theorem c_val (w : Approx h a r 3) : Linear.C₀.val (env w) = u.C₀ := by
+theorem c_val (w : Approx h a r 0 3) : Linear.C₀.val (env w) = u.C₀ := by
   change (u.d.profiles.b 3 0 : ℂ) + ((-1:ℤ):ℂ)*u.d.profiles.b 1 2 = _
   rw [Int.cast_neg,Int.cast_one,neg_one_mul]
   exact (sub_eq_add_neg _ _).symm
 
-theorem pi_val (w : Approx h a r 3) : Code.pi.val (env w) = piProfile u := by
+theorem pi_val (w : Approx h a r 0 3) : Code.pi.val (env w) = piProfile u := by
   simp only [Code.pi,Form.sum,Form.prod,Form.val,env,PressureRowModel.vars,piProfile,Curve.B,
     Curve.C₂₁]
   norm_num

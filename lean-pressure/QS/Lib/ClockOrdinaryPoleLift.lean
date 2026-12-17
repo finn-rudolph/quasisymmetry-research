@@ -24,10 +24,10 @@ def Fits {u : Curve} {w : Place} (_h : OrdinaryPole u w) (m : ℕ) (x : Ser) (p 
 
 variable {u : Curve} {w : Place} (g : OrdinaryPole u w) {ι : Type} [Fintype ι]
 
-theorem lift {x : ι → Ser} {a : ι → ℂ}
+theorem lift {d : ℕ} {x : ι → Ser} {a : ι → ℂ}
     (halg : ∀ i, x i ∈ u.E) (hc : ∀ i, w.small (x i - c (a i)))
-    (hkill : ∀ (f : Gap u w), f.m < 3 → ∀ (b : ι → ℂ), (∀ i, f.Has (x i) (a i) (b i)) → ∀ i, b i = 0)
-    (m : ℕ) (hm : m ≤ 3) : ∃ p : ι → Polynomial ℂ, (∀ i, Fits g m (x i) (p i)) ∧
+    (hkill : ∀ (f : Gap u w), f.m < d → ∀ (b : ι → ℂ), (∀ i, f.Has (x i) (a i) (b i)) → ∀ i, b i = 0)
+    (m : ℕ) (hm : m ≤ d) : ∃ p : ι → Polynomial ℂ, (∀ i, Fits g m (x i) (p i)) ∧
       ∀ i, (p i).natDegree ≤ m := by
   classical
   induction m with

@@ -22,7 +22,7 @@ namespace Series.Integral
 
 variable {u : Curve} {v : Place} {h : OrdinaryPole u v} {r : ℂ}
 
-theorem first (w : Approx h 0 r 3) (hr : r^2 = -1/4) (hc : fastTests = true) :
+theorem first (w : Approx h 0 r 0 3) (hr : r^2 = -1/4) (hc : fastTests = true) :
     w.p.coeff 1 = 0 := by
   simp only [fastTests,Bool.and_eq_true_iff] at hc
   obtain ⟨⟨⟨⟨⟨⟨_,hn⟩,_⟩,he⟩,_⟩,_⟩,_⟩ := hc
@@ -32,7 +32,7 @@ theorem first (w : Approx h 0 r 3) (hr : r^2 = -1/4) (hc : fastTests = true) :
   change ((180:ℤ):ℂ)*w.p.coeff 1 = 0 at hf
   exact (mul_eq_zero.mp hf).resolve_left (by norm_num)
 
-theorem second (w : Approx h 0 r 3) (hr : r^2 = -1/4) (hc : fastTests = true) :
+theorem second (w : Approx h 0 r 0 3) (hr : r^2 = -1/4) (hc : fastTests = true) :
     (w.x.coeff 1)^2 = -u.n^2/2 ∧
     (12*u.Δ+7-u.d₀)*u.n = 12*w.x.coeff 1*u.B := by
   have hp := first w hr hc
@@ -60,7 +60,7 @@ theorem second (w : Approx h 0 r 3) (hr : r^2 = -1/4) (hc : fastTests = true) :
   push_cast at hh
   linear_combination -hh + 2*(u.d₀+4)*hx
 
-theorem third (w : Approx h 0 r 3) (hr : r^2 = -1/4) (checks : fastTests = true)
+theorem third (w : Approx h 0 r 0 3) (hr : r^2 = -1/4) (checks : fastTests = true)
     (hb : u.B = 0) (hc : u.C₂₁ = 0) (hd : u.d₀ = 12*u.Δ+7) :
     u.C₀ = -u.d₀^2/120 - u.d₀/10 + 13/40 := by
   have hrules := third_ok w hr (first w hr checks) (second w hr checks).1 hb hc hd
@@ -77,7 +77,7 @@ theorem third (w : Approx h 0 r 3) (hr : r^2 = -1/4) (checks : fastTests = true)
   push_cast at ht
   linear_combination ht/120
 
-theorem bounded (w : Approx h r r 3) (hr : r^2 = 5/583) (hd : u.d₀ = 8+80*r^2)
+theorem bounded (w : Approx h r r 0 3) (hr : r^2 = 5/583) (hd : u.d₀ = 8+80*r^2)
     (hp : piProfile u = 0) (hc : linearTests = true) : u.B = 0 ∧ LinearTerms u v r := by
   have hne : r ≠ 0 := by intro hz; norm_num [hz] at hr
   have hrules := linear_ok w hne hd

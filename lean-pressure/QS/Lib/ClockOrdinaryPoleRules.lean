@@ -28,18 +28,18 @@ theorem right {z : ℕ → ℂ} {n : ℤ} {s : List ℕ} {p : Form}
   rw [Packed.Rule.Holds]
   exact fun ho => (embed z p ho).trans he
 
-theorem common_ok (w : Approx h a r 3) : ni.Holds (env w) := by
+theorem common_ok (w : Approx h a r 0 3) : ni.Holds (env w) := by
   apply right
   change ((1:ℤ):ℂ) = ((1:ℤ):ℂ)*(u.n*(u.n⁻¹*1))
   rw [mul_one,mul_inv_cancel₀ u.nn,mul_one]
 
-theorem rs_ok (w : Approx h a r 3) (hr : r^2 = -1/4) : rs.Holds (env w) := by
+theorem rs_ok (w : Approx h a r 0 3) (hr : r^2 = -1/4) : rs.Holds (env w) := by
   apply right
   change ((-1:ℤ):ℂ) = ((4:ℤ):ℂ)*(r*(r*1))
   rw [mul_one,← pow_two,hr]
   norm_num
 
-theorem pp_ok (w : Approx h a r 3) {p : Form} (hp : p.val (env w) = u.d₀) :
+theorem pp_ok (w : Approx h a r 0 3) {p : Form} (hp : p.val (env w) = u.d₀) :
     (pp p).Holds (env w) := by
   apply right
   simp only [Form.sum,Form.val,hp]
@@ -50,7 +50,7 @@ theorem pp_ok (w : Approx h a r 3) {p : Form} (hp : p.val (env w) = u.d₀) :
   push_cast
   ring
 
-theorem tilt_ok (w : Approx h 0 r 3) (hr : r^2 = -1/4) : tilt.Holds (env w) := by
+theorem tilt_ok (w : Approx h 0 r 0 3) (hr : r^2 = -1/4) : tilt.Holds (env w) := by
   apply right
   simp only [Form.prod,Form.sq,Form.val,A,N,R]
   change ((4:ℤ):ℂ)*(r*(w.x.coeff 1*w.x.coeff 1 + u.n*u.n)) =
@@ -59,19 +59,19 @@ theorem tilt_ok (w : Approx h 0 r 3) (hr : r^2 = -1/4) : tilt.Holds (env w) := b
   push_cast
   ring
 
-theorem speed_ok (w : Approx h a r 3) {p : Form} (hp : p.val (env w) = w.p.coeff 1) :
+theorem speed_ok (w : Approx h a r 0 3) {p : Form} (hp : p.val (env w) = w.p.coeff 1) :
     (speed p).Holds (env w) := by
   apply right
   change p.val (env w) = ((1:ℤ):ℂ)*(w.p.coeff 1 * 1)
   rw [hp,mul_one,Int.cast_one,one_mul]
 
-theorem vanish_ok (w : Approx h a r 3) {i : ℕ} (hi : env w i = 0) :
+theorem vanish_ok (w : Approx h a r 0 3) {i : ℕ} (hi : env w i = 0) :
     (vanish i).Holds (env w) := by
   apply right
   change ((0:ℤ):ℂ) = ((1:ℤ):ℂ)*(env w i * 1)
   rw [hi,zero_mul,mul_zero,Int.cast_zero]
 
-theorem fast_ok (w : Approx h 0 r 3) (hr : r^2 = -1/4) :
+theorem fast_ok (w : Approx h 0 r 0 3) (hr : r^2 = -1/4) :
     ∀ z ∈ fastRules, Packed.Rule.Holds z (env w) := by
   intro z hz
   have he : z = ni ∨ z = rs := by simpa [fastRules,common,List.mem_replicate] using hz
@@ -79,7 +79,7 @@ theorem fast_ok (w : Approx h 0 r 3) (hr : r^2 = -1/4) :
   · exact common_ok w
   exact rs_ok w hr
 
-theorem second_ok (w : Approx h 0 r 3) (hr : r^2 = -1/4) (hp : w.p.coeff 1 = 0) :
+theorem second_ok (w : Approx h 0 r 0 3) (hr : r^2 = -1/4) (hp : w.p.coeff 1 = 0) :
     ∀ z ∈ secondRules, Packed.Rule.Holds z (env w) := by
   intro z hz
   have he : z = speed (.num 0) ∨ z = tilt ∨ z ∈ fastRules := by simpa [secondRules] using hz
@@ -88,11 +88,11 @@ theorem second_ok (w : Approx h 0 r 3) (hr : r^2 = -1/4) (hp : w.p.coeff 1 = 0) 
   · exact tilt_ok w hr
   exact fast_ok w hr z hh
 
-theorem fastD_val (w : Approx h a r 3) : fastD.val (env w) = 12*u.Δ+7 := by
+theorem fastD_val (w : Approx h a r 0 3) : fastD.val (env w) = 12*u.Δ+7 := by
   simp only [fastD,Form.val,delta_val]
   norm_num
 
-theorem third_ok (w : Approx h 0 r 3) (hr : r^2 = -1/4) (hp : w.p.coeff 1 = 0)
+theorem third_ok (w : Approx h 0 r 0 3) (hr : r^2 = -1/4) (hp : w.p.coeff 1 = 0)
     (hx : (w.x.coeff 1)^2 = -u.n^2/2) (hb : u.B = 0) (hc : u.C₂₁ = 0)
     (hd : u.d₀ = 12*u.Δ+7) :
     ∀ z ∈ thirdRules, Packed.Rule.Holds z (env w) := by
@@ -113,7 +113,7 @@ theorem third_ok (w : Approx h 0 r 3) (hr : r^2 = -1/4) (hp : w.p.coeff 1 = 0)
     ring
   exact fast_ok w hr z hh
 
-theorem linear_ok (w : Approx h r r 3) (hr : r ≠ 0) (hd : u.d₀ = 8+80*r^2) :
+theorem linear_ok (w : Approx h r r 0 3) (hr : r ≠ 0) (hd : u.d₀ = 8+80*r^2) :
     ∀ z ∈ linearRules, Packed.Rule.Holds z (env w) := by
   intro z hz
   have he : z = speed (.times (.num 2) A) ∨ z = pp linearD ∨ z = ni := by
