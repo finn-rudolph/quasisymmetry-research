@@ -36,45 +36,13 @@ private theorem applyForm_eq (u : ℕ → Jet) : applyForm u = SeriesJet.subst u
   funext e
   induction e <;> simp only [applyForm,conv_eq,SeriesJet.subst, *]
 
-/-- Collect the three equations coefficient by coefficient. -/
-private theorem assemble (n : ℕ) (hf : all fields n = true)
-    (hp : all pressure n = true) (ht : all transport n = true) : check n = true := by
-  induction n with
-  | zero => rfl
-  | succ n ih =>
-    change (all fields n && fields n) = true at hf
-    change (all pressure n && pressure n) = true at hp
-    change (all transport n && transport n) = true at ht
-    change (check n && (fields n && pressure n && transport n)) = true
-    rw [Bool.and_eq_true] at hf hp ht
-    rw [ih hf.1 hp.1 ht.1,hf.2,hp.2,ht.2]
-    rfl
-
--- Check the six components of the signed vector field through order 22.
+-- Substitute six jets into the complete vector field, the transported
+-- pressure rows through rate-one order 22, and the pole pivot at order 12.
 set_option maxHeartbeats 200000000 in
-private theorem field_eqs : all fields 23 = true := by
-  unfold fields state expand extend solve
-  simp only [← applyForm_eq]
-  decide +kernel
-
--- The logarithmic law and the pressure pivot share the same R series.
-set_option maxHeartbeats 200000000 in
-private theorem pressure_eqs : (all pressure 23 && pole) = true := by
-  unfold pole pressure modelW modelM state expand extend solve
-  simp only [← applyForm_eq,← conv_eq]
-  decide +kernel
-
--- Check the differentiated N equation through order 22, including its resonance.
-set_option maxHeartbeats 200000000 in
-private theorem transport_eqs : all transport 23 = true := by
-  unfold transport modelN state expand extend solve
-  simp only [← applyForm_eq,← conv_eq]
-  decide +kernel
-
 public theorem direct : (check 23 && pole) = true := by
-  have hp := pressure_eqs
-  rw [Bool.and_eq_true] at hp ⊢
-  exact ⟨assemble 23 field_eqs hp.1 transport_eqs,hp.2⟩
+  unfold check pole fields pressure transport modelW modelM modelN state expand extend solve
+  simp only [← applyForm_eq,← conv_eq]
+  decide +kernel
 
 end
 
