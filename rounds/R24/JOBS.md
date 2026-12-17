@@ -887,3 +887,4 @@ report).
 | 12-17 04:10 | X290/unit | REQ | - | 2af08d3. Verify both ordinary unit applications after the corrected determinant checks using the existing lift cache. Local checks have severe disk contention. Requested 4 cores, 64 GiB, 02:00:00. |
 | 12-17 04:10 | X290/unit | SUB | 33395462 | 2af08d3, targeted cached pressure build, 4 cores and 64 GiB, 02:00:00 on mit_preemptable. |
 | 12-17 04:11 | X286/secondary | REQ | - | 6480b3f. Check both unconditional secondary applications and all thirteen roots with the two verified comparisons while workstation I/O is saturated. Requested 4 cores, 128 GiB, 05:00:00. |
+| 12-17 04:12 | X286/secondary | SUB | 33395580 | 6480b3f, targeted cached pressure build, 4 cores and 128 GiB, 05:00:00 on mit_preemptable. |
