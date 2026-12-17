@@ -374,6 +374,10 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Proofs.AngularHOneCheck)
     roots=(QS.AngularHOne.System.direct) ;;
+  X270:dd02ce8)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.ClockBoundedCheck)
+    roots=(QS.ClockCurve.Curve.Bounded.{width,tests}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
