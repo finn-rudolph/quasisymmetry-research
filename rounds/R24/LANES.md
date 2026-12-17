@@ -1,4 +1,4 @@
-Last updated 2026-12-17 09:56 by the orchestrator
+Last updated 2026-12-17 10:01 by the orchestrator
 
 # Round 24: lanes
 
@@ -309,4 +309,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X297 | the two linear examples for 27 and 28 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 07:25, 5 h | ENDED. Integration pending. [Both witnesses 27 and 28 proved, eleven axiom checks passed](../../swarm/X297/result.md). Astra 8,730,282 tokens. |
 | X307 | the exceptional directions in 13 and 20 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 08:33, 5 h | ENDED. Integration pending. [All four exceptional directions excluded and both large tilt applications proved, 19 axiom checks passed](../../swarm/X307/result.md). Astra 4,961,210 tokens. |
 | X308 | memory assessment of the pole and quartic checks for 21 and 23 | worktree, Astra xhigh, 8-9, 5 GB | 2026-12-17 09:28, 5 h | PAUSED. 294 min left. [Balanced determinant check](../../swarm/X308/result.md) in 33424971. Schedule the two quartic checks sequentially. Preserve result_1.md. |
-| X309 | reducing the memory of the isotropic check in 13 and 20 | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-17 09:31, 5 h | RUNNING. Resumed 12-17 09:50 with 294 min left. Verified the full order-18 calculation. Check the two applications. |
+| X309 | reducing the memory of the isotropic check in 13 and 20 | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-17 09:31, 5 h | ENDED. Integration pending. [Same isotropic test proved in 38 s, seven checks passed including a separate application for 20](../../swarm/X309/result.md). Astra 10,422,426 tokens. |

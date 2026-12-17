@@ -139,8 +139,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X271/split 33423796 at `03c97a8` tests `121be98` in parallel.
   Only consider it if the measured gain justifies the extra code.
   Remove direct_pending, check applications and review the method.
-  Return X271’s completed signed tests
-  to X272 after comparing all signed modules. Review any new admissions.
+  X272 received all twelve common modules from `4639910` at `f745a98`.
+  The two draft rows match and Lake found AlgStarTests fresh. See
+  [X271’s interface](../X271/INTERFACE.md). Review any new admissions.
 - X272 at `4cf858b` has the same 124 matching modules from X262,
   X276, X280’s signed seventh and X281’s projected quadratics. Orders
   33392407 remains fresh. RightDirect 33359854 passed on the earlier
@@ -212,7 +213,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   room for X309/reads 33424912 at `2a6e901`. X309 passed the same
   theorem and cut the module from 7976 to 38 seconds. The artifact is
   installed. At integration take only AlgIsotropicCheck.lean and the
-  X309 lane folder from that branch. Keep 33424912. The earlier 33402889
+  X309 lane folder from `1670f69`. All seven axiom checks passed, one
+  application tested in isolation. Keep 33424912. The earlier 33402889
   remains archived. X308/balanced 33424971 tests `3991304` on the same
   X262 inputs at `4fccae1`. Reuse the successes on the
   combined revision. Apply the same dependency check to remaining jobs. Use the source and
@@ -256,7 +258,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X229/det, X254/pair, X274/shared, X286/extra, X297/rows, X301/rows2,
   X300/rows, X296/rows, X304/prepared, X305/series, X306/endpoint,
   X289/disk, X290/cleared, X292/tilt, X289/direct (33402585),
-  X271/direct and X272/right2 (33359854)
+  X271/direct, X272/right2 (33359854), X309/reads and X271/grouped
   caches are in
   `.lake/cached-build.tar` beside the old build paths with hashes in JOBS.
   Extract only as needed. Allow for the project files plus the build per job. The quota report may lag by half an hour.
