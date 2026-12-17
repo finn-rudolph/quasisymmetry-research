@@ -1,6 +1,7 @@
 module
 
 public import QS.Lib.ClockProfileApplication
+public import QS.Lib.ClockProfileShared
 import QS.Lib.ClockSylvesterSound
 import QS.Data.ClockSylvesterTests
 
@@ -12,8 +13,10 @@ six checks to the matrix and the asserted exclusion. -/
 public section
 namespace QS.ClockProfile.Kind
 
-theorem fast_projection : fast.Projection := tests.projection Witness.fastTests
+theorem fast_projection (h : fast.row = fast.cachedRow) : fast.Projection :=
+  tests.projection Witness.fastTests h
 
-theorem linear_projection : linear.Projection := tests.projection Witness.linearTests
+theorem linear_projection (h : linear.row = linear.cachedRow) : linear.Projection :=
+  tests.projection Witness.linearTests h
 
 end QS.ClockProfile.Kind
