@@ -703,6 +703,18 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Proofs.LargeTiltEndpointCheck)
     roots=(QS.LargeTilt.Endpoint.Rows.{first_checked,last_checked}) ;;
+  X296:72ba49a)
+    export LEAN_NUM_THREADS=1
+    build_targets QS.Proofs.ClockQuadraticExampleChecks
+    mkdir -p scratch
+    cp ../swarm/X296/checks.lean scratch/X296checks.lean
+    lake lean scratch/X296checks.lean | tee "$out/axioms.log"
+    if grep -Fq 'sorryAx' "$out/axioms.log"; then exit 1; fi
+    for root in QS.ClockQuadraticExample.{rows,inverse}; do
+      grep -Fq "'$root' depends on axioms:" "$out/axioms.log"
+    done
+    echo "Target checks $lane $revision passed."
+    exit 0 ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)

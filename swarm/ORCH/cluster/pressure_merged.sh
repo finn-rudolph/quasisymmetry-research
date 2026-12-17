@@ -469,6 +469,7 @@ case ${3:-audit} in
                cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
              X305:768625e) job=X305/series ;;
              X306:cd78af9) job=X306/endpoint ;;
+             X296:72ba49a) job=X296/rows ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
