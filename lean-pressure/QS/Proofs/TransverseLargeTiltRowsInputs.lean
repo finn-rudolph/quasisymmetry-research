@@ -19,6 +19,7 @@ noncomputable section
 def inp {F : Type} [Field F] [Algebra ℝ F] (z : Jet F) : ℕ → F
   | 0 => z.K
   | 1 => z.r
+  | 2 | 3 => 1
   | 4 => z.X
   | 5 => z.p
   | 12 => z.T
@@ -75,8 +76,8 @@ def rowQd : {p : Packed // ∀ {F : Type} [Field F] [CharZero F] [Algebra ℝ F]
     | apply Gives.add | apply sub | apply Gives.mul | apply power | apply Gives.neg | apply nat
     | exact var (inp z) 5 | exact var (inp z) 12 | exact var (inp z) 4 | exact var (inp z) 1
     | exact var (inp z) 40 | exact var (inp z) 41 | exact var (inp z) 44 | exact var (inp z) 35
-    | exact var (inp z) 0 | exact var (inp z) 25 | exact var (inp z) 26 | exact var (inp z) 37
-    | exact var (inp z) 42 | exact var (inp z) 45 | exact var (inp z) 46
+    | exact var (inp z) 0 | exact var (inp z) 25 | exact var (inp z) 26
+    | exact var (inp z) 42 | exact var (inp z) 46
 
 -- Normalize the corrected C row with its polar jets and infer the packed expression.
 set_option maxHeartbeats 16000000 in
@@ -95,9 +96,9 @@ def rowC : {p : Packed // ∀ {F : Type} [Field F] [CharZero F] [Algebra ℝ F] 
     | exact var (inp z) 5 | exact var (inp z) 12 | exact var (inp z) 4 | exact var (inp z) 1
     | exact var (inp z) 40 | exact var (inp z) 41 | exact var (inp z) 44 | exact var (inp z) 35
     | exact var (inp z) 0 | exact var (inp z) 25 | exact var (inp z) 26 | exact var (inp z) 37
-    | exact var (inp z) 42 | exact var (inp z) 45 | exact var (inp z) 46
-    | exact var (inp z) 28 | exact var (inp z) 29 | exact var (inp z) 30 | exact var (inp z) 31
-    | exact var (inp z) 32 | exact var (inp z) 33 | exact one
+    | exact var (inp z) 42 | exact var (inp z) 45
+    | exact var (inp z) 28 | exact var (inp z) 29 | exact var (inp z) 30
+    | exact var (inp z) 32 | exact var (inp z) 33
 
 -- Normalize the corrected M row with its polar jets and infer the packed expression.
 set_option maxHeartbeats 48000000 in
@@ -113,13 +114,13 @@ def rowM : {p : Packed // ∀ {F : Type} [Field F] [CharZero F] [Algebra ℝ F] 
   rw [hp₃,ht₃,hp₂,ht₂,hp,ht,radial₂,angular₂,radial₃,angular₃]
   ring_nf
   repeat' first
-    | apply Gives.add | apply sub | apply Gives.mul | apply power | apply Gives.neg | apply nat
+    | apply Gives.add | apply sub | apply Gives.mul | apply power | apply nat
     | exact var (inp z) 5 | exact var (inp z) 12 | exact var (inp z) 4 | exact var (inp z) 1
     | exact var (inp z) 40 | exact var (inp z) 41 | exact var (inp z) 44 | exact var (inp z) 35
     | exact var (inp z) 0 | exact var (inp z) 25 | exact var (inp z) 26 | exact var (inp z) 37
     | exact var (inp z) 42 | exact var (inp z) 45 | exact var (inp z) 46
     | exact var (inp z) 28 | exact var (inp z) 29 | exact var (inp z) 30 | exact var (inp z) 31
-    | exact var (inp z) 32 | exact var (inp z) 33 | exact one
+    | exact var (inp z) 32 | exact var (inp z) 33
 
 end
 end QS.RankTransverse.V.TiltRows

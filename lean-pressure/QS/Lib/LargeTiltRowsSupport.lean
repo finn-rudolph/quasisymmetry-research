@@ -40,6 +40,9 @@ theorem Good.scale (h : Good p w b z) (c : ℂ) : Good p w b (algebraMap ℂ A c
   obtain ⟨q,hq,e⟩ := h
   exact ⟨_,hq.scale c,by rw [← mul_sub]; exact Ideal.mul_mem_left _ _ e⟩
 
+section
+omit [Algebra ℂ A]
+
 private theorem slot_mem (h : z ∈ p.slots) : z ∈ p.normal w := by
   have hu : p.u ∈ p.normal w := Ideal.subset_span (by simp)
   have hv : p.v ∈ p.normal w := Ideal.subset_span (by simp)
@@ -66,6 +69,8 @@ private theorem off_cut {S : Set A} (hz : z ∈ p.offSlots S) : z ∈ p.cut := b
   · exact Ideal.mul_mem_right _ _ (c_cut p)
   · exact Ideal.mul_mem_right _ _ (Ideal.mul_mem_right _ _ (l_cut p))
 
+end
+
 private theorem span_mem {S : Set A} {I : Ideal A} (hs : S ⊆ I) (h : p.Span S z) : z ∈ I := by
   induction h with
   | of hz => exact hs hz
@@ -73,10 +78,12 @@ private theorem span_mem {S : Set A} {I : Ideal A} (hs : S ⊆ I) (h : p.Span S 
   | mul _ ih | scale _ _ ih => exact I.mul_mem_left _ ih
   | add _ _ h₁ h₂ => exact I.add_mem h₁ h₂
 
+omit [Algebra ℂ A] in
 theorem off_le_cut (p : Frame A) (w : A) : p.off w ≤ p.cut :=
   sup_le (Ideal.mul_le_left.trans (Ideal.span_le.mpr (Set.singleton_subset_iff.mpr (c_cut p))))
     (Ideal.mul_le_left.trans (Ideal.span_le.mpr (Set.singleton_subset_iff.mpr (l_cut p))))
 
+omit [Algebra ℂ A] in
 private theorem tail_le : tail p w b ≤ p.off w := by
   cases b
   · apply sup_le_sup
@@ -121,6 +128,7 @@ theorem Fixed.mono_mem (hx : Fixed x) (h : ∀ i, digit m i ≠ 0 → i ∈ fixe
     exact one_mem _
   exact pow_mem (hx _ (h i hi)) _
 
+omit [Algebra ℂ A] in
 private theorem high_mem (h : high m r = true) : mono x m ∈ (point x).normal w ^ r := by
   induction r generalizing m with
   | zero => rw [pow_zero,Ideal.one_eq_top]; trivial
@@ -148,6 +156,9 @@ private theorem fit_eq (hx : Fixed x) {l : List ℕ} (h : fits m l = true) :
     obtain ⟨c,hc⟩ := ih h.2
     exact ⟨c,by rw [mono_sub_unit x (Nat.blt_eq.mp h.1).ne',hc,List.map_cons,List.prod_cons]; ring⟩
 
+section
+omit [Algebra ℂ A]
+
 private theorem basic_mem {l : List ℕ} (h : l ∈ basic) : (l.map x).prod ∈ (point x).basic := by
   simp only [basic,List.mem_cons,List.mem_nil_iff,or_false] at h
   rcases h with rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> simp [point,Frame.basic]
@@ -166,6 +177,8 @@ private theorem last_mem {S : List (List ℕ)} {T : Set A}
     rcases h with rfl|rfl|rfl <;> simp [point,Frame.offSlots]
   obtain ⟨t,ht,rfl⟩ := List.mem_map.mp h
   exact Or.inr ⟨_,hs ht,by simp [point,mul_assoc]⟩
+
+end
 
 private theorem allowed_good (hx : Fixed x) (h : allowed b m = true) :
     Good (point x) w b (mono x m) := by
