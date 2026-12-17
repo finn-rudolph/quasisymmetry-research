@@ -470,6 +470,10 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=2
     targets=(QS.Lib.ClockOrdinaryPoleIndicialRoots QS.Lib.ClockOrdinaryPoleIndicialCheck QS.Lib.ClockOrdinaryPoleTerms)
     roots=(QS.ClockCurve.Curve.OrdinaryPole.Series.Indicial.{fast_verified,linear_verified}) ;;
+  X261:0e78989)
+    export LEAN_NUM_THREADS=2
+    targets=(QS.Data.TransverseInvPole)
+    roots=(QS.RankTransverse.V.{map_poleMd,map_poleN}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
