@@ -34,7 +34,7 @@ theorem r_imaginary (hr : r^2 = -3711/57904) : conj r = -r := by
   have h₁ : r.re * r.im = 0 := by linear_combination hi/2
   have h₂ : r.im ≠ 0 := by intro he; rw [he] at hh; nlinarith [sq_nonneg r.re]
   have h₃ := (mul_eq_zero.mp h₁).resolve_right h₂
-  ext <;> simp [h₃]
+  apply Complex.ext <;> simp [h₃]
 
 theorem s_real (hs : s^2 = 119795/57904) : conj s = s := by
   have hs' : s^2 = ((119795/57904:ℝ):ℂ) := by push_cast; exact hs
@@ -44,7 +44,7 @@ theorem s_real (hs : s^2 = 119795/57904) : conj s = s := by
   have h₁ : s.re * s.im = 0 := by linear_combination hi/2
   have h₂ : s.re ≠ 0 := by intro he; rw [he] at hh; nlinarith [sq_nonneg s.im]
   have h₃ := (mul_eq_zero.mp h₁).resolve_left h₂
-  ext <;> simp [h₃]
+  apply Complex.ext <;> simp [h₃]
 
 theorem reality (w : Approx h r r s 6) (hr : r^2 = -3711/57904) (hs : s^2 = 119795/57904) :
     Reality (coordinates w) := by
