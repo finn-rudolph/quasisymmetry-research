@@ -27,7 +27,6 @@ def second := Ideal.span {w.x-1} ⊔ (w.normals*Ideal.span {w.c} ⊔
 
 def fifth (d : ℂ) := 168096940864*d^2+480201974100*d+235197037281
 def sixth (d : ℂ) := 227240713397184*d^2+649687482039196*d+318167615745387
-def seventh (d : ℂ) := 3357882101758656*d^2+9604797011321228*d+4703348087179767
 
 /-- X153 L, with x=1 rather than u=1. Modulo x−1 these are exactly
 the same normal coordinates. -/
@@ -38,21 +37,16 @@ structure Projection (d : ℂ) : Prop where
   t : w.t-1-algebraMap ℂ A (25*d/304+225/1216)*w.y ∈ first w χ
   f : algebraMap ℂ A (fifth d)*(w.y*w.y) ∈ second w χ
   g : algebraMap ℂ A (sixth d)*(w.y*w.y) ∈ second w χ
-  h : algebraMap ℂ A (seventh d)*(w.y*w.y) ∈ second w χ
 
-theorem distinct (d : ℂ) (f : fifth d = 0) (g : sixth d = 0) (h : seventh d = 0) : False := by
+theorem distinct (d : ℂ) (f : fifth d = 0) (g : sixth d = 0) : False := by
   unfold fifth at f
   unfold sixth at g
-  unfold seventh at h
-  have det :
-      (227240713397184*9604797011321228-3357882101758656*649687482039196:ℂ)*235197037281+
-      (3357882101758656*480201974100-168096940864*9604797011321228)*318167615745387+
-      (168096940864*649687482039196-227240713397184*480201974100)*4703348087179767 = 0 := by
-    linear_combination
-      (227240713397184*9604797011321228-3357882101758656*649687482039196)*f+
-      (3357882101758656*480201974100-168096940864*9604797011321228)*g+
-      (168096940864*649687482039196-227240713397184*480201974100)*h
-  norm_num at det
+  have l : d = (227240713397184*235197037281-168096940864*318167615745387)/
+      (168096940864*649687482039196-227240713397184*480201974100) := by
+    apply (eq_div_iff (by norm_num)).mpr
+    linear_combination 168096940864*g-227240713397184*f
+  rw [l] at f
+  norm_num at f
 
 variable {w χ}
 
@@ -89,7 +83,7 @@ theorem Projection.conclusion {d : ℂ} (p : Projection w χ d) : w.Quadratic χ
     apply hn
     have hh := (second w χ).mul_mem_left (algebraMap ℂ A a⁻¹) ha
     rwa [← mul_assoc,← map_mul,inv_mul_cancel₀ e,map_one,one_mul] at hh
-  exact distinct d (eq p.f) (eq p.g) (eq p.h)
+  exact distinct d (eq p.f) (eq p.g)
 
 end Chart.HOne
 

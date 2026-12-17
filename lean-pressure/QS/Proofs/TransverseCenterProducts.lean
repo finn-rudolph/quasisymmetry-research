@@ -66,10 +66,11 @@ theorem pole_zero (hx : p.φ u.chart.x ≠ 0) (hy : p.φ u.chart.y ≠ 0) (hv : 
 
 theorem mixed_zero (hx : p.slots.x ≠ 0) (hy : p.slots.y ≠ 0) (hv : p.slots.v ≠ 0) :
     M.pi z = 0 := by
-  have mx := p.varying (z := u.chart.x) (by decide : 0 < 2) hx 0
-  have my := p.varying (z := u.chart.y) (by decide : 0 < 2) hy 0
-  rw [map_zero,sub_zero] at mx my
-  exact pole_zero p mx my hv
+  refine pole_zero p ?_ ?_ hv
+  · intro e; apply hx; change p.coeff 2 u.chart.x = 0
+    rw [Chart.Trace.coeff,e,map_zero]
+  intro e; apply hy; change p.coeff 2 u.chart.y = 0
+  rw [Chart.Trace.coeff,e,map_zero]
 
 theorem shared_laws : (shared p).Laws := by
   refine ⟨(section_rows p).star_law,residual_law p,?_⟩

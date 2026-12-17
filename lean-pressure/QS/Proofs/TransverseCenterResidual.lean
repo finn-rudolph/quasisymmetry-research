@@ -85,7 +85,8 @@ theorem source_zero : source (shared p) u.j (choices z) = 0 := by
   have t := p.boundary (u.seventh h.unit h.N (u.kscale h) (u.plus h) (u.minus h)
     (fun n _ => u.plus_jet h n) (fun n _ => u.minus_jet h n))
   rw [NRow.map_formula,map_zero,p.φ.commutes,p.φ.commutes] at t
-  simp only [plus,minus,p.φ.commutes,p.jet_image,map_sub,map_add] at t
+  have sub : p.φ (u.chart.a-u.chart.b) = p.φ u.chart.a-p.φ u.chart.b := map_sub p.φ _ _
+  simp only [plus,minus,p.φ.commutes,p.jet_image,sub,map_add] at t
   exact t
 
 theorem residual_zero : (shared p).residual = 0 := by

@@ -78,7 +78,6 @@ theorem project {i : QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Input K}
   have f : (16*y-29)*d = -(204*y^3-1100*y^2+1984*y-1191)/4 := by linear_combination m/4
   have g := congrArg (fun z : K => z^2) f
   have h := congrArg (fun z : K => z^3) f
-  dsimp only at g h
   refine ⟨m,?_,?_,?_⟩
   · unfold slope4
     linear_combination ((16*y-29)^2*n-(16*y-29)*(1360*y^2-6756*y+7576)*f+128*g)/2

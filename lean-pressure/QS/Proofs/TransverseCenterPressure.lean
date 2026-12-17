@@ -90,8 +90,8 @@ The sixth and seventh slots of M then suffice without N. -/
 theorem middle_excluded (g : u.chart.Side χ 2) : False := by
   have x := p.middle_moving (u.rules h) (u.third h) g
   have f := section_rows p
-  have mx := p.varying (z := u.chart.x) (by decide : 0 < 1) x 0
-  rw [map_zero,sub_zero] at mx
+  have mx : p.φ u.chart.x ≠ 0 := by
+    intro e; apply x; rw [Chart.Trace.coeff,e,map_zero]
   have my : p.φ u.chart.y ≠ 0 := by
     intro e
     have a := p.eval e

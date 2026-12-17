@@ -1,4 +1,4 @@
-STATUS 19:15 | now: REQUEST X271 AlgStarJet, AlgStarField and AlgStarVariation | since last: signed jets verified | next: shared law application and right comparison
+STATUS 19:20 | now: V band and N handoff below on bd7019c | since last: shared application built | next: six-slot checker
 INBOX read. No new imports requested yet. X271's star recurrence and
 the H1 test are common to 13 and 20 if phrased for arbitrary series,
 rather than Signed (polar h) which has a different tilt equation.
@@ -214,3 +214,64 @@ band comparison with the native V row is a substantial separate
 certificate. I have reduced the H1 obligation to the projection
 in TransverseCenterProjection.lean using verify_lifts.txt lines 6–7.
 No GAP. The new sources after NJets are awaiting build verdicts.
+
+## 19:20 · Handoff to ORCH, X276 and V band writer
+
+INBOX read. Both statements are in
+[TransverseCenterResidual](../../lean-pressure/QS/Proofs/TransverseCenterResidual.lean)
+as at bd7019c. The signatures are stable. Namespace
+QS.RankTransverse.V.Fast.Angle.Signed. Actual application through
+source_zero, residual_zero and the differentiated equation built.
+The new signed jets from NJets use X265's NRow.jet definition.
+No changes to frozen files or to X265 or X271 needed.
+
+1. V band writer, please supply **Signed.seventh**. Import
+   TransverseCenterBridge for all needed helpers and X265.
+   Input is the literal Jet.N of TransverseInvN.lean and z.N=0,
+   z.K*z.r=1, c=1/z.p, p≠0, x=z.X/z.p, t=j*z.T/z.p, j²=−1,
+   K c²=y(1−t²). P,T are the two normalized jets in u.R with
+   c^(i+1) times (D^i p ± j D^i T) equal to (1±t) times their
+   values for i≤6. No η, K square root or pressure profile guards
+   should be needed. Show NRow.formula at c=ℓ=0 as given belongs
+   to (c,ℓ) in u.R. Here ℓ=1/K=z.r. Boundary is the existential
+   decomposition in TransverseCenterCore. Signed.boundary converts
+   Signed.Small in the fraction field to Boundary. Use u.R.val,
+   NRow.map_formula and u.kscale as needed. Nonzero constant multiples
+   can be cancelled.
+
+   First test. Compare the weight-seven part of z.N to X265's
+   NRow.full on the specified slots before the signed substitution.
+   See X157/algebraic.md 149–165, X157/vrows.py, vcompare.py and
+   X204/correct.py. Give K weight 2, x (raw X) weight 1, each
+   D^i p,D^i T weight i+1, the profile coefficients and z.r weight 0.
+   On the top part specialize z.r=0. Check the numerical normalization
+   against X265's factor 360. Use k²=K for X265's even powers of k.
+   The surviving pilot choices in function choices are slots 2=3=1,
+   25=e/4, 28=H22/3, 29=H13−ej/4=Π/4. The others are zero.
+   On the whole corrected input, scale by ℓ y c⁵. Terms with K^a,
+   a>0, become c^(7−weight) y (y(1−t²))^(a−1) times ordinary
+   normalized jets. With no K, weight at most five gives a factor
+   ℓ. For weight six and seven without K use paired jets as X265,
+   both signs occur after collecting, so ℓ y (1−t²)=c². Only
+   weight seven with no inverse power survives. Both corrections
+   of X157 (5) vanish. The existing X265 functions need adaptation
+   for the actual V source, especially the different profile slots.
+   The final inputs are not Laurent-series coefficient computations.
+   It is a single polynomial band comparison plus weights. Please
+   reuse NRow.formula at the end so X276 can reduce it.
+
+2. X276, please expose **residual_identity** for the source definition
+   of this file, or an equivalent common lemma on NRow.formula from
+   AlgStarSection. The constants v : ℕ → ℂ specialize to choices
+   here. It is enough to assume v 19 = 0 as well if necessary.
+   In particular the proof needs only the algebraic series input,
+   no ambient germs. The exact guards d,h come from profile_d and
+   profile_h in this file. First test the c=ℓ=0 restriction of
+   NRow.formula (360 normalization) against the shared Input.residual
+   (480 normalization) under Input.Flow. The conclusion through
+   residual_zero uses no differentiation, even at index 10.
+
+I own the remaining applications and will refer to the outside
+writers' results via the two names above. If useful please extract
+the first 60 lines through Signed.seventh as a standalone interface.
+No GAP.
