@@ -30,7 +30,7 @@ theorem fractional {m : ℚ} {Y V : ℂ} (lo : 0 < m) (hi : m < 1)
     have hv : V = 0 := by linear_combination (M-15*C/2)/378
     exact ⟨by linear_combination (-2*C+1404*hv)/27,hv⟩
   have hn : (m:ℂ)+2 ≠ 0 := by exact_mod_cast (show m+2 ≠ 0 by linarith)
-  have he : 2*(m:ℂ)-1 ≠ 0 := by exact_mod_cast (show 2*m-1 ≠ 0 by contrapose! hm; linarith)
+  have he : 2*(m:ℂ)-1 ≠ 0 := by exact_mod_cast (show 2*m-1 ≠ 0 by intro hz; apply hm; linarith)
   have hy := (mul_eq_zero.mp Q).resolve_left (mul_ne_zero hn he)
   have hz : 24*((m:ℂ)-2)*(m+3)*(2*m-7)*V = 0 := by
     linear_combination C + 3*(2*(m:ℂ)^3+9*m^2-12*m+8)*hy

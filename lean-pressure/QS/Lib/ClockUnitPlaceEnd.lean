@@ -47,7 +47,7 @@ theorem F_reg (hk : v.o u.k = 0) (hx : u.x ∈ v.reg) : u.F ∈ v.reg := by
   have hx' : u.x^2 / (c u.n)^2 ∈ v.reg := by
     rw [← map_pow]
     exact v.div_const (v.reg.pow_mem hx _) _
-  simpa only [map_ofNat] using v.div_const (v.reg.add_mem
+  simpa only [F,map_ofNat] using! v.div_const (v.reg.add_mem
     (v.reg.mul_mem hk' (v.reg.add_mem v.reg.one_mem hx')) hi) 2
 
 theorem bounds (hc : Face.Checks) (hl : Lift.Checks) (hz : v.o u.z = 0) (hk : v.o u.k = 0) :

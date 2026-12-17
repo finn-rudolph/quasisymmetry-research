@@ -67,7 +67,7 @@ theorem C_zero (hb : u.B = 0) (hp : Lift.detM.val (point w j U V 1 z) = 0) : u.C
       (-1008+ -2160*(j*(u.C₂₁*w.k^2))))))) = 0 at hp
   have hk : conj (w.k^2) = w.k^2 := by
     rw [e.k,hb]
-    simp
+    simp [map_ofNat]
   have hc := congrArg (starRingEnd ℂ) hp
   have hC : conj u.C₂₁ = u.C₂₁ := Complex.conj_ofReal _
   simp only [map_add,map_mul,map_neg,map_one,map_ofNat,map_zero,hk,hC,u.n_conj,e.cj,
