@@ -556,6 +556,13 @@ case ${3:-audit} in
                grep -Fq 'X291/divergent 0f788ea' "$cache_root/slurm-$cache_job.out"
                cache=$cache_root/run-$cache_job-0/project/lean-pressure
                test -s "$cache/.lake/build/lib/lean/QS/Lib/ClockOrdinaryPoleDivergentPlan.olean" ;;
+             X271:03c97a8) job=X271/split
+               cache_job=33417896
+               cache_root=$repo/../out/X262/impact
+               grep -Fq 'X262/impact 0607579' "$cache_root/slurm-$cache_job.out"
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               test -s "$cache/.lake/build/lib/lean/QS/Proofs/AlgStarField.olean"
+               grep -Fq 'Lake freshness probe exit 3' "$cache_root/slurm-$cache_job.out" ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;

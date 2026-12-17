@@ -1124,3 +1124,4 @@ report).
 | 12-17 08:56 | X272/grouped | SUB | 33419885 | c357c55, targeted cached pressure build, 2 cores and 384 GiB, 05:00:00 on mit_preemptable. |
 | 12-17 09:28 | X291/balanced | REQ | - | 1b6575d. Use balanced polynomial sums and scalar shifts for the same divergent tests. Requested 2 cores, 256 GiB, 08:00:00. |
 | 12-17 09:28 | X291/balanced | SUB | 33423701 | 1b6575d, targeted cached pressure build, 2 cores and 256 GiB, 08:00:00 on mit_preemptable. |
+| 12-17 09:28 | X271/split | REQ | - | 03c97a8. Check the separate equations of 121be98 with the regrouped inputs. Requested 2 cores, 240 GiB, 08:00:00. |
