@@ -1,4 +1,4 @@
-Last updated 2026-12-17 06:25 by the orchestrator
+Last updated 2026-12-17 06:33 by the orchestrator
 
 # Round 24: lanes
 
@@ -91,8 +91,6 @@ Credit X290, X291 and X292 the workstation interruption from 00:16 to 03:24 EST 
 From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The four unstarted proof briefs moved from M258–M261 to X187–X190.
 
 X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md), Astra xhigh, deferred until full-proof profiling.
-
-X296 reserved for [the quadratic example for 25, 28 and 29](../../swarm/X296/BRIEF.md).
 
 X297 reserved for [the two linear examples for 27 and 28](../../swarm/X297/BRIEF.md).
 
@@ -315,5 +313,6 @@ this table: the ID in the first column, the State in the last, starting with END
 | X293 | large tilt in 20 and 13 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 04:51, 5 h | ENDED. Integration pending. [Both conditional large tilt proofs accepted with five inputs](../../swarm/X293/REVIEW.md). Astra 55,292,025 tokens. Referee 3,485,869 tokens. |
 | X294 | the fixed vertical direction in 20 and 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-17 04:53, 5 h | ENDED. Integration pending. [Both fixed vertical exclusions checked given the common X292 rigidity test](../../swarm/X294/result.md). Astra 21,858,054 tokens. |
 | X304 | the two large tilt charts in 13 and 20 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-17 05:53, 5 h | RUNNING. [Brief](../../swarm/X304/BRIEF.md). Establish both Prepared conclusions with the revised vanishing factors. |
-| X305 | the formal series classification for the large tilt charts in 13 and 20 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 06:02, 5 h | RUNNING. [Brief](../../swarm/X305/BRIEF.md). Prove the common classification including the constant solution. |
+| X305 | the formal series classification for the large tilt charts in 13 and 20 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 06:02, 5 h | PAUSED. 272 min left. [Conditional classification and nine identities verified](../../swarm/X305/result.md). Await 33406787. Preserve result_1.md. |
 | X306 | the second large tilt equilibrium in 13 and 20 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 06:25, 5 h | RUNNING. [Brief](../../swarm/X306/BRIEF.md). Classify the endpoint series including the two exceptional profiles. |
+| X296 | the quadratic example for 25, 28 and 29 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 06:33, 5 h | RUNNING. [Brief](../../swarm/X296/BRIEF.md). Prove the two witnesses and supply the quadratic example to 28. |
