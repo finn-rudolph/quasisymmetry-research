@@ -153,7 +153,8 @@ def multiplier : Scaled :=
 
 def cTest := normalize ((specialize chosen column).mul (sq (X 5)))
 
-def adjusted := normalize ((power (X 1) 3).mul
+/-- Clear n⁻³ in the k⁴ coefficient and (nt)⁻¹ in the constant term. -/
+def adjusted := normalize (((power (X 1) 3).mul (X 2)).mul
   ((specialize chosen third).add (neg (multiplier.mul (specialize chosen column)))))
 
 def highTest := coeff 4 adjusted

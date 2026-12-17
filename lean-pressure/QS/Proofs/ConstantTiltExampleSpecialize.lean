@@ -110,11 +110,11 @@ private theorem column_zero (hu : Units (args w k p)) (hk : k ≠ 0)
 private theorem adjusted_ok {x : ℕ → ℝ} {a : ℝ} (hu : Units x)
     (hc : (specialize chosen column).Represents x 0)
     (hq : (specialize chosen third).Represents x a) :
-    adjusted.Represents x (x 1 ^ 3 * a) := by
+    adjusted.Represents x (x 1 ^ 3 * x 2 * a) := by
   have hm := value_ok (p := multiplier) (x := x) (by decide +kernel)
   have he := add_ok hq (neg_ok (mul_ok hm hc))
   rw [mul_zero, neg_zero, add_zero] at he
-  exact normalize_ok hu (mul_ok (power_ok (X_ok _ 1) 3) he)
+  exact normalize_ok hu (mul_ok (mul_ok (power_ok (X_ok _ 1) 3) (X_ok _ 2)) he)
 
 /-- The three original row numerators vanish on the entire cone for
 the same physical constants, including the shear correction. -/
@@ -144,7 +144,7 @@ theorem parameters (h : checked) :
   rw [zero_mul, add_zero] at he
   have hw := vanish_ok h3 (normalize_ok hu (add_ok ha (neg_ok he)))
   rw [neg_zero, add_zero] at hw
-  exact (mul_eq_zero.mp hw).resolve_left (pow_ne_zero _ hn.ne')
+  exact (mul_eq_zero.mp hw).resolve_left (mul_ne_zero (pow_ne_zero _ hn.ne') ht.ne)
 
 end
 end QS.ConstantTiltExample
