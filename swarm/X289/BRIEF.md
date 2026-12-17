@@ -12,6 +12,7 @@ prove `finite_zero` and `first_zero` in
 Read [X211’s handoff](../X211/result.md), [its review, items 4 and 6](../X211/REVIEW.md),
 [X151 D](../X151/zero_places.md), [X152 J §1](../X152/global.md)
 and [X152 M part 1](../X152/firstplaces.md).
+Read [X283’s handoff](../X283/result.md#reuse-for-x289) for the signed identities and the derivative issue at ramified zeros.
 Retain the disjunction of strong and weak bounds in the first
 case and the bound on Kp and profile restrictions in the second.
 Check both actual systems, keeping the first oscillator as a
