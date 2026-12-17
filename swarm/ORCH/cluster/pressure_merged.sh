@@ -470,6 +470,12 @@ case ${3:-audit} in
              X305:768625e) job=X305/series ;;
              X306:cd78af9) job=X306/endpoint ;;
              X296:72ba49a) job=X296/rows ;;
+             X304:1188c4f) job=X304/prepared
+               cache_job=33405668
+               cache_root=$repo/../out/X304/section
+               grep -Fq 'X304/section 4688d68' "$cache_root/slurm-$cache_job.out"
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               test -s "$cache/.lake/build/lib/lean/QS/Proofs/AlgFastConicChart.olean" ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;

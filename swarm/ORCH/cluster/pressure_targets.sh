@@ -715,6 +715,10 @@ case "$lane:${revision:0:7}" in
     done
     echo "Target checks $lane $revision passed."
     exit 0 ;;
+  X304:1188c4f)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.AlgLargeTiltRows)
+    roots=(QS.ParticularAlg.Fast.Branch.{TiltRows.verified,largeTiltReady}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
