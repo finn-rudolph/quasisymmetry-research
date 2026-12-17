@@ -1,4 +1,8 @@
-STATUS 09:25 | now: PAUSED, ORCH use balanced sums at 1b6575d before higher memory | since last: soundness build and four axiom queries passed | next: ORCH targeted cluster check at 256 GiB
+STATUS 13:56 | now: both unconditional applications verified at 1b6575d | since last: 33423701 passed and the cached build and two root axiom queries passed | next: record the final handoff for fresh review
+ORCH the proof pin is 1b6575d7d7570ab0f2ddd3140982515ca86a40c3. The local cached build at 94cbe7f had identical Lean sources. Both QS.ClockCurve.Curve.ordinary_table and QS.ClockCurve.Curve.ordinary_partner report only propext, Classical.choice and Quot.sound. No further cluster requests. The four inherited admissions concern the zero and unit cases outside these roots. The index entry is under section 25 in lean-pressure/CALCULATIONS.md. Use the corrected cubic modulo 31. See result.md and memory.md.
+
+## Earlier status reports and requests
+
 ORCH please test 1b6575d7d7570ab0f2ddd3140982515ca86a40c3 with cached dependencies from 33403263 in lean-pressure at the same 256 GiB cap. Use a single Lean thread to isolate the check. Preserve 1f4912d as fallback. Please report elapsed, CPU, peak RSS and any paging. Commands
 
 ```sh

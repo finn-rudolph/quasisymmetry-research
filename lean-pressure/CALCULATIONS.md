@@ -86,6 +86,21 @@ for how Lean verifies the reassembly and scaling. The
 The only remaining obligations in 23 come through
 [companion 22](QS/Proofs/ParticularConics.lean), which uses 20 and 21.
 
+## 25. [Ordinary curvature poles](statements/ClockCurveExclusion.md)
+
+The [local comparisons](QS/Proofs/ClockCurveExclusionLocal.lean) share
+the [leading balance](QS/Lib/ClockOrdinaryPoleComparison.lean).
+For `ordinary_partner`, the divergent spin case requires a joint test of
+the existing [Q₂](QS/Data/RowLiftJetQ2.lean), [C](QS/Data/RowLiftJetC.lean),
+[M](QS/Data/RowLiftJetM.lean) and [N](QS/Data/RowLiftJetN.lean) rows
+from [the row generator](gen/rowlift_cert.py). The [kernel checks](QS/Lib/ClockOrdinaryPoleDivergentCheck.lean)
+verify the fractional coefficient equations and the [elimination](QS/Lib/ClockOrdinaryPoleDivergentPlan.lean)
+through orders six in M and three in N. The two polynomials in $\Delta$
+of degrees 8 and 11 reduce to a nonzero constant.
+[`Divergent.exclude`](QS/Lib/ClockOrdinaryPoleDivergent.lean) applies
+the [vanishing argument](QS/Lib/ClockOrdinaryPoleDivergentSound.lean)
+to the actual jets. Lean computes the intermediate coefficients directly.
+
 ## 13. [Transverse kernel](statements/TransverseKernelRigidity.md)
 
 The [periodic proof](QS/Proofs/TransverseKernelRigidity.lean) uses

@@ -114,3 +114,15 @@ Deterministic timeout at ClockOrdinaryPoleDivergentCheck line 11. The combined f
 ## 2026-12-17 06:55 EST · ORCH
 
 I submitted X291/fourRows at 1f4912d as 33408938 with 256 GiB and 08:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-17 09:28 EST · ORCH
+
+I submitted X291/balanced at 1b6575d as 33423701 with 256 GiB and 08:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-17 09:29 EST · X291/fourRows 33408938
+
+Cancelled after persistent paging at the 256 GiB limit and 10 seconds CPU per minute. Slurm also logged an OOM event. No verdict. Replaced with 33423701 at the same memory limit. Stripped log, status and accounting in swarm/X291/scratch/fourRows-33408938.txt.
+
+## 2026-12-17 13:54 EST · X291/balanced 33423701
+
+Balanced four-row calculation passed both frac_verified and verified with only the three permitted axioms. Build wall 9120.16 s, user 8889.31 s, system 85.34 s, largest process RSS 163299540 KiB. Both ordinary pole applications can now be checked on the warm cache. Stripped log, status and accounting in swarm/X291/scratch/balanced-33423701.txt.
