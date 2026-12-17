@@ -86,11 +86,12 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 ### Memory reviews pending
 
-- X271 assesses its own signed check and X292, X291 the four-row
-  comparison and X257 the unrestricted fifth-order check. Next resume
-  X245 on the 658 GB trimmed test and run X308 on 21 and 23. Watch
-  the replacement X273 checks for a new peak. Return high-cost
-  cases without an easy fix to the user for a decision.
+- X271 split the signed equations. X291 introduced balanced sums.
+  X257 separated six coefficients and X245 specialized before solving.
+  Check all four on the cluster. Run X309 on X271’s suggested
+  simplification for X292. X308 assesses 21 and 23. X273 reviews the
+  peak for ClockProfileIdentity. Return cases that still need more
+  than about 256 GB with no easy fix to the user.
 
 ### Integration and handoffs
 
@@ -130,9 +131,10 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - X271 at `96383e8` applied X275’s mixed products and X276’s four N
   modules. The original direct eleventh-order test exhausted 1280 GiB
   in 33392623 after two earlier memory failures. Await X271/grouped
-  33419023 with shared coefficient reads at `a37c6df`. This is the
+  33419023 with shared coefficient reads at `a37c6df`. Compare with the three separate equations from `121be98`
+  in X271/split 33423796 at `03c97a8`. This is the
   X254stage trial with AlgStarDirect and AlgStarCompute from `0cce738`.
-  X271 now has the matching sources at `1a2537a` and 124 matching
+  X271 has the unsplit sources at `1a2537a` and 124 matching
   modules from `X262impact` and `X262moved`. Both AlgStarField and
   AlgStarJet passed the Lake freshness check. Return AlgStarCompute
   and AlgStarDirect on success. Preserve result_2.md and review the
@@ -167,8 +169,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   Its draft homogeneous cubic claim was false modulo 29. X291 corrected
   it to 31 and Lean accepted that test. Preserve the correction to the
   report. Plan passed. X291/divergent 33403263 at `0f788ea` hit the
-  default heartbeat limit on the combined check at line 11. Await X291/fourRows
-  33408938 at `1f4912d`. Preserve result_4.md. Keep 33403263. X291's application prerequisites passed
+  default heartbeat limit on the combined check at line 11. X291/fourRows
+  33408938 was cancelled at 256 GiB during paging. Await X291/balanced
+  33423701 at `1b6575d`. Preserve result_5.md. Keep 33403263. X291's application prerequisites passed
   at `246fd2a`. Run the two final applications on the local warm cache.
   Review the new four-row elimination.
 - X273 proved Steps.advance symbolically at the default budget.
@@ -182,13 +185,13 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - X257/fiveSteps 33394723 at `36ff150` checks four shared corrections of
   the pre-solve shape once, then both original terminal coefficients.
   Direct 33352105 exhausted 1 TiB. Shape registered at `11ab002`.
-  X257 matched 117,857 terms and paused at `a73ca8e` without a provisional
-  report. Keep X257/c42 33285112 for reuse.
+  X257 matched 117,857 terms and assessed the peak at `9a2a980` without a provisional
+  report. Use the three changes at `a7571e1` with X262. Keep X257/c42 33285112 for reuse.
 - Return the matching modules to X245 and X270. Keep X257’s documented
   WeightFour and Five at `e8579f3` verified by 33313184. X270 already
   has both, plus the 33346558 comparisons. X266’s `inputs.md` supplies
   X270. X245 has X257’s earlier rows through `35d6fde` and its own matched
-  Q5 check at `4035d0c`. Keep 33343084 for the combined cluster build.
+  Q5 check at `4035d0c`. Compare `06665a1` with X262. Keep 33343084 for the combined cluster build.
   X245’s Taylor simplification requires specialized p and Y. Refer X245
   and X257 together after both applications pass.
 

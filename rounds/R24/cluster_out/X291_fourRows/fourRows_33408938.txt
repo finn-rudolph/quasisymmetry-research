@@ -1,0 +1,17 @@
+cluster_out.py copy of job 33408938 (request X291/fourRows), 12-17 09:29 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33408938|X291-fourRows|mit_preemptable|CANCELLED by <uid>|0:0|01:31:47|08:00:00|2026-12-17T07:57:00|2026-12-17T09:28:47|0|node2308|2|256G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X291/fourRows/slurm-%j.out
+33408938.batch|batch||OUT_OF_MEMORY|0:125|01:32:03||2026-12-17T07:57:00|2026-12-17T09:29:03||node2308|2||268435788K||
+33408938.extern|extern||COMPLETED|0:0|01:32:10||2026-12-17T07:57:00|2026-12-17T09:29:10||node2308|2||||
+
+== Slurm log slurm-33408938.out (821 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X291/fourRows/slurm-33408938.out
+host node2308 job 33408938 restart 0 start 2026-12-17T07:57:05-05:00 checkout 3ffdcc075: swarm/ORCH/cluster/pressure_merged.sh X291 1f4912d3bbba0e0fe65259103fe21701583145fb targets fourRows
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X291/fourRows 1f4912d3bbba0e0fe65259103fe21701583145fb, attempt run-33408938-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33403263, 2 threads, address limit (KiB) unlimited
+Building QS.Lib.ClockOrdinaryPoleDivergentCheck
+[2026-12-17T09:28:48.528] error: *** JOB 33408938 ON node2308 CANCELLED AT 2026-12-17T09:28:48 DUE to SIGNAL Terminated ***
+[2026-12-17T09:28:48.530] error: Detected 1 oom_kill event in StepId=33408938.batch. Some of the step tasks have been OOM Killed.
