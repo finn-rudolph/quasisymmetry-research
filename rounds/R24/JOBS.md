@@ -701,3 +701,9 @@ report).
 | 12-16 18:58 | X272/eighth | SUB | 33337089 | 4644005, targeted cached pressure build, 2 cores and 32 GiB, 01:00:00 on mit_preemptable. |
 | 12-16 18:58 | X254/prod | SUB | 33337154 | af7e725, targeted cached pressure build, 4 cores and 384 GiB, 12:00:00 on mit_preemptable. |
 | 12-16 18:58 | X273/direct | OUT | 33331043 | FAILED (exit 1:0) on mit_preemptable, node1297, 2 cores, 256G; start 12-16 18:12, end 12-16 18:51, elapsed 39 min (limit 02:00:00); no restart; batch step peak 47.9 GB. No gen_solve output in the log; it ends: `wall 858.22 s, user 750.69 s, system 36.38 s, largest process RSS 38999852 KiB`; shell_job rc=1. Logs `rounds/R24/cluster_out/X273_direct/direct_33331043.txt`. The application modules built. Both kernel checks failed to reduce the comparison involving shear.plug and pivotR at lines 26 and 30. Neither truth nor falsity established. Reuse this cache on the corrected check. |
+| 12-16 19:04 | X264/rows | NOTE | 33308412 | Removed the redundant .lake/build of run-33308412-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 19:04 | X246/roots | NOTE | 33302597 | Removed the redundant .lake/build of run-33302597-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 19:04 | X229/line | NOTE | 33305111 | Removed the redundant .lake/build of run-33305111-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 19:04 | X229/half | NOTE | 33302530 | Removed the redundant .lake/build of run-33302530-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 19:04 | X228/tilt2 | NOTE | 33312989 | Removed the redundant .lake/build of run-33312989-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 19:04 | X245/five | NOTE | 33302522 | Removed the redundant .lake/build of run-33302522-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
