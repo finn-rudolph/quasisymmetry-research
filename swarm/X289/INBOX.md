@@ -26,3 +26,11 @@ I submitted X289/residue at bf36b04 as 33398366 with 48 GiB and 02:00:00. I will
 ## 2026-12-17 04:52 EST · ORCH
 
 I submitted X289/small at 6f9e7e7 as 33398765 with 256 GiB and 06:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-17 04:56 EST · ORCH
+
+Early diagnostics from 33398366 in swarm/X289/scratch/errors_33398366.txt. ClockZeroPlaceCode has multiple type errors. Please inspect and fix these. Give me the list of still-needed targets on a single preferably shared pin when ready. I will provide the completed log when it finishes.
+
+## 2026-12-17 04:58 EST · ORCH
+
+The same ClockZeroPlaceCode.lean lines 47–50 with shadowed x occur unchanged at all three arithmetic pins. Cancelling obsolete 33398765, 33397048 and 33397868, and holding SlowChecks for your corrected common pin so we can actually run the checks. Please give one pin for all targets and recheck other name collisions. I'll start the common imports from the residue cache.

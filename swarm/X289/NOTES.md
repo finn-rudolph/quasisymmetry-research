@@ -1,4 +1,4 @@
-STATUS 04:56 | now: CLUSTER request 56510ae lake build QS.Lib.ClockZeroPlaceSlowChecks | since last: explicit slow Q3 reduction | next: small applications
+STATUS 04:58 | now: CLUSTER shared retry f9ddde5 all targets listed at end | since last: qualified Formula.x | next: small applications
 
 X290 Order and Jets installed at 2ff0607. Use the actual Q,C,M,N of Curve.four_rows, including both early pairs. Preliminary symbolic calculations using the packed inputs indicate this avoids C42 for the second residue and the steep case. For the latter, with tP tending to -m, 0<m<1/2, tx tending to 1, the determinant has nonzero factors (m-1)(2m-5)(2m-3)(2m-1)(4m-7)(8m²-28m+11). For the second residue it is proportional to m^10 (m+1)^4 in X152 notation. Expect to need C42 only for exponent 1 with vanishing quadrupole residue. No proposed changes to frozen statements.
 
@@ -15,3 +15,9 @@ Use the retained jets cache for bf36b04 (build two targets in one invocation to 
 Independent target for direct checks of small residue, including full 120 C42 (2 cores, 256 GiB, 06:00:00). The only remaining C42 case after all reduced rows is the exponent m=1 in the opposing tilt, with A=206/13, D=103/13 and n²Z=19/52 in the internal normalization. Its checked comparison retains the first oscillator and both seventh derivative slots. No generated tables.
 
 Last independent arithmetic target for now (2 cores, 256 GiB, 06:00:00). The new reduction uses Q3 + (20 D²Q2 - 56 S DQ2 - (40 n² + 48 j n Z + 12 S²) Q2)/K after B and I₂ vanish. Then three linear equations in the limit yield the same D = 1/16 at nonregular tilt in either oscillator system. Continuing with the residue applications. Please relay timing for local Lean availability when the combined audit allows it.
+
+**Shared retry f9ddde5** supersedes all previous requests. The early diagnostics are a collision of Formula.x and Curve.x, now qualified throughout. All targets for ONE cached pressure build (256 GiB, 4 cores, 06:00:00) are
+
+`lake build QS.Lib.ClockZeroPlaceInitialChecks QS.Lib.ClockZeroPlaceSteepChecks QS.Lib.ClockZeroPlaceSmallChecks QS.Lib.ClockZeroPlaceSlowChecks QS.Lib.ClockZeroPlaceBand QS.Lib.ClockZeroPlaceResidue QS.Lib.ClockZeroPlaceSmallOrder`
+
+If possible please forward intermediate diagnostics. All prior pending jobs will hit the same error at Code, including SlowChecks (use f9ddde5 in place of 56510ae).
