@@ -176,15 +176,18 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   at `246fd2a`. Run the two final applications on the local warm cache.
   Review the new four-row elimination.
 - X273 proved Steps.advance symbolically at the default budget.
-  Await X273/symbolic 33403879 at `abcd6dc`. Compare with X273/parameter
+  X273/symbolic 33403879 at `abcd6dc` passed eight targets and all 29
+  axiom checks including the four callers. Identity took 7672 s with a
+  401794724 KiB process peak. Retain the simpler proof unless the new
+  version has a worthwhile advantage. Compare with X273/parameter
   33424951 at `d94bb28` with X262. This stages `d513403` and its fourth
   draft row from X273/REGISTER.md. Preserve result_7.md.
   The triangular recurrence uses the solved increments
   at `e9cbdc6` after two 768 GiB failures. Keep 33358756 and the 33358497
   archive. X273 has all ten X274 modules. X274’s
   shared determinant tests and two conditional applications passed at
-  `afd6075` using X273’s seven polynomials per profile. Resume X274 after
-  the joint check. Review the certificate method together.
+  `afd6075` using X273’s seven polynomials per profile. X274 can finish
+  the report on that evidence. Review the certificate method together.
 - X257/fiveSteps 33394723 at `36ff150` checks four shared corrections of
   the pre-solve shape once, then both original terminal coefficients.
   Direct 33352105 exhausted 1 TiB. Shape registered at `11ab002`.
