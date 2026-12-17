@@ -1,4 +1,4 @@
-Last updated 2026-12-16 22:33 by the orchestrator
+Last updated 2026-12-16 22:34 by the orchestrator
 
 # Round 24: lanes
 
@@ -89,8 +89,6 @@ The workstation was suspended 13:46–14:17 EST on 15 Dec. X214, X241, X244, X25
 From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The four unstarted proof briefs moved from M258–M261 to X187–X190.
 
 X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md), Astra xhigh, deferred until full-proof profiling.
-
-X286 reserved for [the secondary equilibria in 20](../../swarm/X286/BRIEF.md).
 
 X287 reserved for [the positive grading and projection in 13](../../swarm/X287/BRIEF.md).
 
@@ -292,5 +290,6 @@ this table: the ID in the first column, the State in the last, starting with END
 | X279 | the two second-pair windows of 28 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 20:43, 5 h | ENDED. [Both square windows and statement 28 pass with X277](../../swarm/X279/result.md). Astra 18,406,741 tokens. |
 | X282 | the two leading comparisons in 25 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 20:46, 5 h | REVIEWING. [Two leading tests passed](../../swarm/X282/result.md). Astra xhigh since 22:33. |
 | X283 | the exceptional phases in 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 21:14, 5 h | ENDED. Integration pending. [Both exceptional cases proved without first_zero and eight axiom checks passed](../../swarm/X283/result.md). Astra 40,525,634 tokens. |
-| X284 | the isolated spin direction in 20 and 13 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 21:16, 5 h | RUNNING. [Brief](../../swarm/X284/BRIEF.md). Prove both isolated direction exclusions, including the small tilt case. |
+| X284 | the isolated spin direction in 20 and 13 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 21:16, 5 h | ENDED. Integration pending. [Both isolated spin tests proved and the application in 13 checked](../../swarm/X284/result.md). Astra 37,721,596 tokens. |
 | X285 | the pure beta direction in 20 and 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 22:32, 5 h | RUNNING. [Brief](../../swarm/X285/BRIEF.md). Establish the cyclic leading equations and exclude the pure beta direction in both systems. |
+| X286 | the secondary equilibria in 20 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 22:34, 5 h | RUNNING. [Brief](../../swarm/X286/BRIEF.md). Prove the two secondary comparisons, testing reuse of the normalized section for 13. |
