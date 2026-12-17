@@ -231,7 +231,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   production and witness checks. The branch now includes `89d96ea`
   which runs the first two builds for 23 sequentially per X308. Use
   separate invocations with one Lean thread. X254/endpoints 33459110
-  checks those on `95f28bb` after X262. Use X254pair’s QuarticExampleLower.lean
+  passed all 16 axiom checks on `95f28bb` after X262. Reuse attempt 0.
+  Use X254pair’s QuarticExampleLower.lean
   with the pre-P5 premise and X254’s calculation index section. Retain
   the cache archive. [X240](../X240/REVIEW.md) supports both endpoints
   and direct transfer. Defer X250’s shortcut unless blocked.

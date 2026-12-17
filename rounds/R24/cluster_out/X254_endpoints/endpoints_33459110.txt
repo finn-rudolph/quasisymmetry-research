@@ -1,0 +1,103 @@
+cluster_out.py copy of job 33459110 (request X254/endpoints), 12-17 16:51 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33459110|X254-endpoints|mit_preemptable|COMPLETED|0:0|02:28:39|12:00:00|2026-12-17T14:17:34|2026-12-17T16:46:13|0|node4211|2|384G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X254/endpoints/slurm-%j.out
+33459110.batch|batch||COMPLETED|0:0|02:28:39||2026-12-17T14:17:34|2026-12-17T16:46:13||node4211|2||260581068K||
+33459110.extern|extern||COMPLETED|0:0|02:28:39||2026-12-17T14:17:34|2026-12-17T16:46:13||node4211|2||||
+
+== Slurm log slurm-33459110.out (6427 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X254/endpoints/slurm-33459110.out
+host node4211 job 33459110 restart 0 start 2026-12-17T14:17:36-05:00 checkout c27c5e5d3: swarm/ORCH/cluster/pressure_merged.sh X254 95f28bbe45155cf6085d81273fcf40ec9ae2cc7c targets endpoints
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node4211: 2 CPUs are second threads of a core already in the allocation: workers beyond 2 share cores (sbatch --hint=nomultithread asks for whole cores)
+X254/endpoints 95f28bbe45155cf6085d81273fcf40ec9ae2cc7c, attempt run-33459110-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33417896, 2 threads, address limit (KiB) unlimited
+Building QS.Data.QuarticRigidityFullFifth
+Build completed successfully (5785 jobs).
+wall 2601.58 s, user 2177.28 s, system 290.45 s, largest process RSS 250121152 KiB
+Building QS.Proofs.QuarticRigidityHalfLast
+Build completed successfully (5919 jobs).
+wall 4836.78 s, user 4678.05 s, system 179.35 s, largest process RSS 96204616 KiB
+Building QS.Proofs.QuarticRigidityFullLast QS.Proofs.QuarticRigidityBounded QS.Proofs.QuarticRigidityHalfLast QS.Proofs.QuarticRigidityHalfLower QS.Proofs.QuarticRigidityFullLower QS.Proofs.QuarticRigidityHalfBasisC52 QS.Proofs.QuarticRigidityHalfPU23 QS.Proofs.QuarticRigidityHalfPV32 QS.Data.QuarticRigidityFullFifth QS.Data.QuarticRigidityHalfC52 QS.Data.QuarticRigidityHalfPU23 QS.Data.QuarticRigidityHalfPV32 QS.Data.QuarticRigidityHalfY5 QS.Data.QuarticRigidityJetC32 QS.Data.QuarticRigidityBoundQ3 QS.Data.QuarticRigidityBoundQ4 QS.Data.QuarticRigidityBoundSum
+Build completed successfully (7237 jobs).
+wall 1374.85 s, user 1155.16 s, system 47.59 s, largest process RSS 137513976 KiB
+⚠ [7105/7179] Replayed QS.Proofs.QuarticRigidityArc
+warning: QS/Proofs/QuarticRigidityArc.lean:111:8: The instance assumption `[CharZero FieldAt]` does not contain free variables.
+Instead of assuming it locally, please add a global instance with
+`instance : CharZero FieldAt := ...`
+
+Note: This linter can be disabled with `set_option linter.concreteInstances false`
+warning: QS/Proofs/QuarticRigidityArc.lean:143:8: The instance assumption `[CharZero FieldAt]` does not contain free variables.
+Instead of assuming it locally, please add a global instance with
+`instance : CharZero FieldAt := ...`
+
+Note: This linter can be disabled with `set_option linter.concreteInstances false`
+⚠ [7141/7179] Replayed QS.Lib.PressureInputPilot
+warning: QS/Lib/PressureInputPilot.lean:147:20: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Lib/PressureInputPilot.lean:148:21: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7199/7238] Replayed QS.Lib.PressureQuarticKeyLemmas
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:121:36: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:123:69: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:128:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:128:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:130:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:130:21: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:135:22: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:135:24: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'QS.Quartic.Ellipse.Half.pu23_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Quartic.Ellipse.Half.pv32_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Quartic.Ellipse.Half.transferRemainder' depends on axioms: [propext]
+'QS.Quartic.Ellipse.Half.pu23_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Quartic.Ellipse.Half.pv32_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Quartic.Ellipse.Half.transferC52' depends on axioms: [propext]
+'QS.Quartic.Ellipse.Half.y5_check' depends on axioms: [propext]
+'QS.Quartic.Ellipse.Half.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Quartic.Ellipse.Half.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Quartic.Ellipse.Full.checks5' depends on axioms: [propext]
+'QS.Quartic.Ellipse.Full.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Quartic.Ellipse.Full.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Quartic.Tables.jc32_check' depends on axioms: [propext]
+'QS.Quartic.Tables.bq3_check' depends on axioms: [propext]
+'QS.Quartic.Tables.bq4_check' depends on axioms: [propext]
+'QS.Quartic.Tables.bsum_check' depends on axioms: [propext]
+Target checks X254 95f28bbe45155cf6085d81273fcf40ec9ae2cc7c passed.
+rc=0 end 2026-12-17T16:46:12-05:00
