@@ -171,7 +171,7 @@ theorem normalized (ch : Slow.Checks) (hp : u.shift j ∉ v.reg) : SlowScale w j
     exact hp (w.shift_reg h.sign hsmall (v.reg.mul_mem w.st.regular (h.regular ch)))
   have hx1 : x = 1 := by apply mul_left_cancel₀ hx; linear_combination -he'
   refine ⟨h.sign,w.nt,w.ot.symm ▸ w.pos,by rw [w.ot]; exact h.slow,w.tt,?_,Or.inl rfl⟩
-  have ht := hs.tilt.div hs.ratio (by rw [hm]; exact one_ne_zero)
+  have ht := At.div hs.tilt hs.ratio (by rw [hm]; exact one_ne_zero)
   rw [hm,hx1,div_one] at ht
   convert ht using 1
   have hna := hs.na

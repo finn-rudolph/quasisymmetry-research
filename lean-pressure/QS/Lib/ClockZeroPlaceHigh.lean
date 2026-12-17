@@ -32,8 +32,8 @@ theorem scaled_Y (w : Local u v) (hs : s ≠ 0) (ht : At v (s/w.t) μ)
     At v (u.Y * (s^2/u.K)) ((x*μ-x^2+u.n^2*b^2)/(2*u.n)) := by
   have hs' : At v s 0 := by
     simpa only [div_mul_cancel₀ _ w.nt,mul_zero] using ht.mul (At.zero.mpr w.st)
-  have he := (((scaled_D w hs ht hx).sub hx.sq).sub
-    ((At.fixed v u.n).sq.mul (hs'.sq.sub h.sq))).div
+  have he := At.div (((scaled_D w hs ht hx).sub hx.sq).sub
+    ((At.fixed v u.n).sq.mul (hs'.sq.sub h.sq)))
       ((scalar2 v).mul (At.fixed v u.n)) (mul_ne_zero two_ne_zero u.nn)
   convert he using 1
   · rw [u.Dx]

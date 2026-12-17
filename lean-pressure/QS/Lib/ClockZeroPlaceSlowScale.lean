@@ -99,7 +99,7 @@ theorem z_at : At v (Slow.Z u j*a^2) ((x*μ-x^2)/(2*j*u.n)) := by
         neg_div,neg_neg,div_self w.pos.ne',Rat.cast_one])
   have ha : At v a 0 := At.zero.mpr (Or.inr h.pos)
   have hn := mul_ne_zero (mul_ne_zero (by norm_num : (2:ℂ) ≠ 0) (sign_ne h.sign)) u.nn
-  have he := ((hh.sub h.tilt.sq).sub ((At.fixed v u.n).sq.mul ha.sq)).div
+  have he := At.div ((hh.sub h.tilt.sq).sub ((At.fixed v u.n).sq.mul ha.sq))
     (((scalar2 v).mul (At.fixed v j)).mul (At.fixed v u.n)) hn
   convert he using 1
   · rw [u.shifted_rate h.sign]
