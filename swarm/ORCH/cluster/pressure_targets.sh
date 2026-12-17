@@ -357,6 +357,27 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Proofs.TransverseCenterRightDirect)
     roots=(QS.RankTransverse.V.Fast.Angle.Right.Compute.direct) ;;
+  X229:fbab67f)
+    targets=(QS.Proofs.ParticularPlacePole QS.Proofs.PlaceMixtureJEnd QS.Proofs.ParticularPlaces)
+    roots=(QS.PressurePlace.Orbit.{spin_lift,spin_test,half_residual,finite_mixture,finite_data}
+           QS.PressurePlace.LiftJet.Spin.{at_end,Pull.final_test}
+           QS.ParticularPlaces.proof) ;;
+  X245:4035d0c)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Data.ClockHarmonicMatchedLast)
+    roots=(QS.ClockCurve.Curve.Harmonic.Matched.checkQ5) ;;
+  X275:3cda252)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.AlgStarMixed QS.Data.AlgStarMixed)
+    roots=(QS.ParticularAlg.Fast.Branch.Signed.StarSeries.{Mixed.zeroV_check,Mixed.withPole_check,Mixed.gives,Constraints.products}) ;;
+  X281:b498ae9)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.AngularHOneCheck)
+    roots=(QS.AngularHOne.System.direct) ;;
+  X270:dd02ce8)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.ClockBoundedCheck)
+    roots=(QS.ClockCurve.Curve.Bounded.{width,tests}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
