@@ -1,17 +1,24 @@
 module
 
-public import QS.Lib.ClockDiskInputFive
+public import QS.Lib.ClockDiskInputFiveShape
 
-/-! Direct comparison of C₅₂ and C₅₄ with the same degree-five curl.
-The two rows are generated in gen/clock_disk_five.py. -/
+/-! Check the corrections from the quartic to the quintic pre-solve
+shape, then compare the two unrestricted rows on that same shape.
+Each reduction is one identity of the pressure recurrence. -/
 
 public section
 
 namespace QS.PressurePlace.Quintic
 
--- One joint reduction from the fourth pivot through the entire fifth correction.
-set_option maxHeartbeats 1000000000 in
-set_option maxRecDepth 2000000 in
-theorem checked_five : checkFive = true := by decide +kernel
+set_option maxHeartbeats 1000000000
+set_option maxRecDepth 2000000
+
+theorem checked_52 : steps.checkColumn 2 4320 row52 = true := by decide +kernel
+
+theorem checked_54 : steps.checkColumn 4 8640 row54 = true := by decide +kernel
+
+theorem checked_five : checkFive = true := by
+  simp only [checkFive, Bool.and_eq_true]
+  exact ⟨⟨⟨⟨⟨checked_pivot4, checked_euler5⟩, checked_long5⟩, checked_jac5⟩, checked_52⟩, checked_54⟩
 
 end QS.PressurePlace.Quintic

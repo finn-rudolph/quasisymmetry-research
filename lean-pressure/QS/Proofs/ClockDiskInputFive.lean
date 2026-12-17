@@ -7,7 +7,8 @@ import QS.Lib.ClockDiskInputSupport
 import QS.Lib.ClockDiskInputFiveCompare
 
 /-! The two shared degree-five rows of statement 25.
-The direct comparison in ClockDiskInputFiveCompare checks both tables
+The checks in ClockDiskInputFiveCompare use the shared corrections from
+gen/clock_disk_shape.py and both terminal coefficients
 from gen/clock_disk_five.py. Neither spin, sign nor amplitude is fixed. -/
 
 public section
