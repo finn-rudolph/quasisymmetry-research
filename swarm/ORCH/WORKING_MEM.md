@@ -87,7 +87,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   already integrated here. Keep only one copy.
 - Witnesses 20–22 and 24–30 remain. See X178–X181 reviews.
   X296 supplies witnesses 25, 29 and the second example for 28.
-  Coordinate with X297 on witness 28.
+  X298 handles 30. Launch X297 for 27 and 28 after X296 hands over its example.
 - After recent disk contention the three active agents were given one
   workstation build at a time for small targeted checks. Use
   `LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure ID lake build ...`.
@@ -105,11 +105,12 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   at `0f4507a` proved both fixed vertical exclusions given X292 rigidity.
   Its result explains the two applications and the shared tilt premise.
   X293 and X294 received 73 and 76 modules from X292 at `298b5e3`.
-  X304 handles the two Prepared charts. Its test for 13 passed.
+  X304 verified the actual 13 chart. Its 20 application remains conditional.
   Await X304/section 33405668 at `4688d68` for AlgLargeTiltRowsCheck.
   X305 handles the origin. One Data/LargeTiltSeries.lean row
   registered at `e4fdb47`. Await X305/series 33406787 at `768625e`.
-  Include its index entry and check the nine multiplier identities.
+  Nine multiplier identities and the conditional application passed.
+  Include its index entry. Review the certificate method of X304–X306.
   X306 handles the second endpoint using X293’s guard reductions at
   `e4e1ba6`. Both use the common frame at `9c7b21c` and share the X305
   Rows, Unique and Jet modules from `acffd05`. X293’s review at `318428f` accepts
