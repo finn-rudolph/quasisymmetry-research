@@ -16,7 +16,6 @@ namespace QS.RankTransverse.V.Fast.Projective.SmallConic
 noncomputable section
 
 variable {F : Type} [Field F] [Algebra ℝ F] {z : Jet F}
-  {n m i j : ℕ} {f g : F}
 
 def ell (z : Jet F) := second z + 2*z.p*angular z
 def defect (z : Jet F) := (angular z+2*z.T)^2 - 2*(z.p^2+z.T^2)
@@ -56,6 +55,8 @@ inductive Grade (z : Jet F) : ℕ → ℕ → F → Prop
   | mono {n i j f} : Grade z n i f → j ≤ i → Grade z n j f
   | guard {n i f} : Grade z (n+2) i f → Grade z n i (z.G⁻¹*f)
 
+variable {n m i j : ℕ} {f g : F}
+
 namespace Grade
 
 theorem num (k : ℕ) [k.AtLeastTwo] : Grade z 0 0 (OfNat.ofNat k) := by
@@ -64,11 +65,12 @@ theorem num (k : ℕ) [k.AtLeastTwo] : Grade z 0 0 (OfNat.ofNat k) := by
 theorem one : Grade z 0 0 1 := by simpa using real (z := z) 1
 
 theorem minus (h : Grade z n i f) : Grade z n i (-f) := by
-  simpa only [map_neg,map_one,mul_neg,mul_one] using h.mul (real (-1))
+  simpa only [Nat.add_zero,map_neg,map_one,mul_neg,mul_one] using h.mul (real (-1))
 
 theorem frac (h : Grade z n i f) (k : ℕ) [k.AtLeastTwo] :
     Grade z n i (f/OfNat.ofNat k) := by
-  simpa only [map_inv₀,map_ofNat,div_eq_mul_inv] using h.mul (real (OfNat.ofNat k : ℝ)⁻¹)
+  simpa only [Nat.add_zero,map_inv₀,map_ofNat,div_eq_mul_inv] using
+    h.mul (real (OfNat.ofNat k : ℝ)⁻¹)
 
 theorem pow (h : Grade z n i f) (k : ℕ) : Grade z (n*k) (i*k) (f^k) := by
   induction k with
@@ -82,11 +84,6 @@ theorem raise (h : Grade z n i f) (u : n ≤ m) (v : j+n ≤ i+m) : Grade z m j 
     | succ _ ih => exact ih.up
   rw [Nat.add_sub_of_le u] at e
   exact e.mono (by omega)
-
-variable [CharZero F]
-
-theorem half (h : Grade z n i (2*f)) : Grade z n i f := by
-  simpa only [mul_div_cancel_left₀ _ (two_ne_zero : (2:F) ≠ 0)] using h.frac 2
 
 theorem divide (ng : z.G ≠ 0) (hg : g = 0)
     (h : Grade z (n+2) i (g-z.G*f)) : Grade z n i f := by
@@ -127,12 +124,14 @@ private theorem angular_eq (h : Correct z) :
     z.D (second z) = (errL z+linearL z)/2 -
       2*(z.p*radial z-z.T*angular z)*angular z - 2*z.p*second z := by
   simp only [errL,ell,h.der.add,h.der.mul,h.der.ofNat,(component_rates h.toFlow h.spin).1,
-    ← second]
+    second]
   ring
 
+omit [Algebra ℝ F] in
 private theorem radial_eq (z : Jet F) :
     z.D (radial z) = (errA z+linearA z)/2 := by rw [errA]; ring
 
+omit [Algebra ℝ F] [CharZero F] in
 private theorem second_eq (z : Jet F) : second z = ell z - 2*z.p*angular z := by
   rw [ell,add_sub_cancel_right]
 
@@ -213,27 +212,27 @@ theorem Grade.diff (h : Correct z) (d : Grade z n i f) : Grade z (n+1) i (z.D f)
   | real c =>
     rw [h.der.const]
     simpa using (Grade.real (z := z) 0).up.mono (by decide : 0 ≤ 1)
-  | add _ _ e l => rw [h.der.add]; exact e.add l
-  | sub _ _ e l => rw [h.der.sub]; exact e.sub l
-  | @mul n i m j f g e l de dl =>
+  | add _ _ e q => rw [h.der.add]; exact e.add q
+  | sub _ _ e q => rw [h.der.sub]; exact e.sub q
+  | @mul n i m j f g e q de dq =>
     rw [h.der.mul]
-    exact (by simpa only [Nat.add_right_comm n 1 m] using de.mul l :
-      Grade z (n+m+1) (i+j) (z.D f*g)).add (e.mul dl)
+    exact (by simpa only [Nat.add_right_comm n 1 m] using de.mul q :
+      Grade z (n+m+1) (i+j) (z.D f*g)).add (e.mul dq)
   | up _ e => exact e.up
   | mono _ m e => exact e.mono m
   | @guard n i f d e =>
     rw [h.der.mul,dm h.toFlow h.spin,
       show -2*radial z*z.G⁻¹*f + z.G⁻¹*z.D f =
         z.G⁻¹*(z.D f-f*(2*radial z)) by ring]
-    have t := e.sub (d.mul (((Grade.num 2).mul .a).mono (by decide : 0 ≤ 1)))
-    rw [Nat.add_right_comm] at t
-    exact t.guard
+    have q := e.sub (d.mul (((Grade.num 2).mul .a).mono (by decide : 0 ≤ 1)))
+    rw [Nat.add_right_comm] at q
+    exact q.guard
 
 set_option maxRecDepth 8192 in
 -- Compare the full M row with the homogeneous rank constraint after Q and C.
 set_option maxHeartbeats 32000000 in
 theorem pressure_row (h : Correct z) : Grade z 4 2 (linearM z) := by
-  have a : Grade z 4 2 (z.r * linearM z) := by
+  have scaled : Grade z 4 2 (z.r * linearM z) := by
     apply Grade.divide h.spin h.M
     obtain ⟨hp,ht⟩ := component_rates h.toFlow h.spin
     obtain ⟨hp₂,ht₂⟩ := components₂ h.toFlow h.spin
@@ -258,7 +257,7 @@ theorem pressure_row (h : Correct z) : Grade z 4 2 (linearM z) := by
       | exact Grade.x | exact Grade.p | exact Grade.t | exact Grade.a | exact Grade.b
       | exact Grade.r | exact Grade.k | exact Grade.l | exact Grade.one
       | exact ha | exact hl | exact hd | decide
-  simpa only [← mul_assoc,h.unit,one_mul] using Grade.k.mul a
+  simpa only [← mul_assoc,h.unit,one_mul] using Grade.k.mul scaled
 
 end
 end QS.RankTransverse.V.Fast.Projective.SmallConic

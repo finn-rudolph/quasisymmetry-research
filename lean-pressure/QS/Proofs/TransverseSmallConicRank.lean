@@ -15,8 +15,6 @@ The common rank theorem for 20 applies to the resulting normal system. -/
 
 namespace QS.RankTransverse.V.Fast.Projective.SmallConic
 
-
-
 noncomputable section
 
 variable {R K : Type} [Field R] [Field K] [Algebra R K]
@@ -89,13 +87,6 @@ theorem chart [CharZero K] (hu : u ≠ 0) :
 
 theorem free [CharZero R] (hb : b ≠ 0) (ht : t*b-2*u^2 ≠ 0) :
     u ≠ 0 ∧ Transcendental R (b/u) := by
-  have hn : D (b/u) ≠ 0 ∨ u = 0 := by
-    by_cases h : u = 0
-    · exact .inr h
-    left
-    simp only [D.leibniz_div,smul_eq_mul,s.db,s.du]
-    rw [show u * -(2*u*b) - b * -(t*b) = b * (t*b-2*u^2) by ring]
-    exact mul_ne_zero (pow_ne_zero _ (inv_ne_zero h)) (mul_ne_zero hb ht)
   have hu : u ≠ 0 := by
     intro he
     have e := s.du
@@ -103,12 +94,16 @@ theorem free [CharZero R] (hb : b ≠ 0) (ht : t*b-2*u^2 ≠ 0) :
     apply ht
     rw [he,zero_pow (by decide),mul_zero,sub_zero]
     exact neg_eq_zero.mp e.symm
+  have hn : D (b/u) ≠ 0 := by
+    simp only [D.leibniz_div,smul_eq_mul,s.db,s.du]
+    rw [show u * -(2*u*b) - b * -(t*b) = b * (t*b-2*u^2) by ring]
+    exact mul_ne_zero (pow_ne_zero _ (inv_ne_zero hu)) (mul_ne_zero hb ht)
   refine ⟨hu,?_⟩
   intro halg
   have sep := PerfectField.separable_of_irreducible (minpoly.irreducible halg.isIntegral)
   have e := D.map_aeval (minpoly R (b/u)) (b/u)
   rw [minpoly.aeval,map_zero,smul_eq_mul] at e
-  exact (hn.resolve_right hu) ((mul_eq_zero.mp e.symm).resolve_left
+  exact hn ((mul_eq_zero.mp e.symm).resolve_left
     (sep.aeval_derivative_ne_zero (minpoly.aeval R (b/u))))
 
 theorem vanish [CharZero R] [CharZero K] (hb : b ≠ 0) (ht : t*b-2*u^2 ≠ 0)
