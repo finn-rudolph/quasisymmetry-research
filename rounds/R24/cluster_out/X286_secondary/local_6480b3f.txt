@@ -1,0 +1,21 @@
+ORCH targeted incremental check at 6480b3f
+lake build QS.Proofs.AlgFastBranchSecondary QS.Proofs.AlgFastBranchSelection QS.Proofs.AlgSecondaryEliminate QS.Proofs.AlgSecondaryDirect QS.Proofs.TransverseCenterRightDirect
+Build completed successfully (8615 jobs).
+
+lake lean scratch/ORCH_X2866480b3f.lean
+
+'QS.ParticularAlg.Fast.Branch.Signed.Path.angular_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.side_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.middle_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.middle_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.right_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.right_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.right_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.right_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Right.Compute.relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Right.Compute.Relations.impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Right.Compute.direct' depends on axioms: [propext]
+'QS.RankTransverse.V.Fast.Angle.Right.Compute.extra_checked' depends on axioms: [propext]

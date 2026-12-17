@@ -1,0 +1,16 @@
+cluster_out.py copy of job 33396375 (request X286/secondary), 12-17 05:39 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33396375|X286-secondary|mit_preemptable|CANCELLED by <uid>|0:0|01:11:19|05:00:00|2026-12-17T04:28:01|2026-12-17T05:39:20|0|node2116|4|128G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X286/secondary/slurm-%j.out
+33396375.batch|batch||CANCELLED|0:0|01:11:19||2026-12-17T04:28:01|2026-12-17T05:39:20||node2116|4||||
+33396375.extern|extern||CANCELLED|0:0|01:11:19||2026-12-17T04:28:01|2026-12-17T05:39:20||node2116|4||||
+
+== Slurm log slurm-33396375.out (819 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X286/secondary/slurm-33396375.out
+host node2116 job 33396375 restart 0 start 2026-12-17T04:28:04-05:00 checkout 104207be1: swarm/ORCH/cluster/pressure_merged.sh X286 6480b3f8f4265df0a9fdba8410a621bb4bd79ba6 targets secondary
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X286/secondary 6480b3f8f4265df0a9fdba8410a621bb4bd79ba6, attempt run-33396375-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33359854, 4 threads, address limit (KiB) unlimited
+Building QS.Proofs.AlgFastBranchSecondary QS.Proofs.AlgFastBranchSelection QS.Proofs.AlgSecondaryEliminate QS.Proofs.AlgSecondaryDirect QS.Proofs.TransverseCenterRightDirect
+[2026-12-17T05:39:20.574] error: *** JOB 33396375 ON node2116 CANCELLED AT 2026-12-17T05:39:20 DUE to SIGNAL Terminated ***
