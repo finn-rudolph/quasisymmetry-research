@@ -21,20 +21,25 @@ variable {F : Type} [Field F] [Algebra ℝ F]
 
 abbrev Chart.L (w : Chart F) := LaurentSeries w.Res
 
-def Chart.δ (w : Chart F) : Derivation w.Res w.L w.L where
-  toFun x := LaurentSeries.derivative w.Res x
-  map_add' x y := map_add _ _ _
-  map_smul' c x := by
-    let := charZero_of_injective_algebraMap (algebraMap ℝ F).injective
-    let := w.v.char
-    rw [Algebra.smul_def, RingHom.id_apply, LaurentSeries.algebraMap_apply,
-      TaylorField.derivative_mul, TaylorField.derivative_C, zero_mul, zero_add]
-    exact HahnSeries.single_zero_mul_eq_smul
-  map_one_eq_zero' := TaylorField.derivative_one
+-- Fix the scalar action determined by the field algebra on Laurent series.
+abbrev FieldDeriv (R K : Type) [Field R] [Field K] [Algebra R K] := Derivation R K K
+
+def FieldDeriv.make {R K : Type} [Field R] [Field K] [Algebra R K] (D : K → K)
+    (a : ∀ x y, D (x+y) = D x+D y) (m : ∀ x y, D (x*y) = D x*y+x*D y)
+    (c : ∀ x, D (algebraMap R K x) = 0) : FieldDeriv R K where
+  toFun := D
+  map_add' := a
+  map_smul' x y := by rw [Algebra.smul_def,RingHom.id_apply,Algebra.smul_def,m,c,zero_mul,zero_add]
+  map_one_eq_zero' := by simpa using c 1
   leibniz' x y := by
-    change LaurentSeries.derivative w.Res (x*y) =
-      x * LaurentSeries.derivative w.Res y + y * LaurentSeries.derivative w.Res x
-    rw [TaylorField.derivative_mul]; ring
+    change D (x*y) = x*D y+y*D x
+    rw [m]; ring
+
+def Chart.δ (w : Chart F) : FieldDeriv w.Res w.L := by
+  let := charZero_of_injective_algebraMap (algebraMap ℝ F).injective
+  let := w.v.char
+  exact FieldDeriv.make (LaurentSeries.derivative w.Res) (map_add _)
+    TaylorField.derivative_mul (fun c => by rw [LaurentSeries.algebraMap_apply]; exact TaylorField.derivative_C _)
 
 def lift (w : Chart F) := HahnSeries.ofPowerSeries ℤ w.Res
 

@@ -13,7 +13,7 @@ The remaining terms are controlled by their ordinary weight. -/
 namespace QS.Spin.Particular
 
 open ActiveClock IndependentClock IndependentClock.Shell
-  IndependentClock.Pole.Formula Cert Packed
+  IndependentClock.Pole.Formula Cert Packed ActiveClock.Polar RowLift
 
 noncomputable section
 
@@ -29,6 +29,7 @@ private theorem monomial {p : ℕ → ℕ} (v : ∀ i, Form w (p i) (y i)) (s : 
     exact ((v j).pow _).mul ih
 
 private theorem mono0 (v : ∀ i, Form w 0 (y i)) (m : ℕ) : Form w 0 (mono y m) := by
+  rw [mono_eq_prod y (le_refl m)]
   simpa only [zero_mul,Finset.sum_const_zero] using
     monomial (m := m) (p := fun _ => 0) v (Finset.range m)
 
@@ -41,6 +42,7 @@ theorem val0 (v : ∀ i, Form w 0 (y i)) (q : Packed) : Form w 0 (val y q) := by
   | nil => rw [eval_nil]; exact .zero
   | cons s l ih => rw [eval_cons]; exact ((coeff _ _).mul (mono0 v _)).add ih
 
+omit [Algebra ℝ F] in
 private theorem scaled (h : ∀ j ∈ is, y j = point e x j)
     (u : uses q is = true) {s} (hs : s ∈ q.terms) :
     e^(wt s.2)*mono x s.2 = mono y s.2 := by
@@ -71,7 +73,7 @@ private theorem term (s : ℤ × ℕ) (h : wt s.2 ≤ d+1)
       + e^2*t := by
   have ee : e^(d+1)*((s.1:F)*mono x s.2) =
       (s.1:F)*e^(d+1-wt s.2)*mono y s.2 := by
-    rw [← r,mul_assoc,mul_assoc,← mul_assoc (e^_),← pow_add,Nat.sub_add_cancel h,mul_left_comm]
+    rw [← r,mul_assoc,← mul_assoc (e^_) (e^_),← pow_add,Nat.sub_add_cancel h,mul_left_comm]
   rw [ee]
   by_cases hz : digit s.2 43 = 0
   · simp only [hz,Nat.beq_refl,Bool.and_true,Nat.beq_eq]
@@ -80,13 +82,13 @@ private theorem term (s : ℤ × ℕ) (h : wt s.2 ≤ d+1)
     rcases (Nat.le_of_lt_succ hl).eq_or_lt with ht|ht
     · exact ⟨0,.zero,by simp [ht]; ring⟩
     refine ⟨(s.1:F)*e^(d+1-wt s.2-2)*mono y s.2,
-      ((coeff _ _).mul (b.ec.pow _)).mul (mono0 b.mem _),?_⟩
-    rw [if_neg hl.ne,if_neg ht.ne,show d+1-wt s.2 = 2+(d+1-wt s.2-2) by omega,pow_add]
+      (((coeff _ _).mul (b.ec.pow _)).mul (mono0 b.mem _)).mono (Nat.zero_le _),?_⟩
+    rw [ite_eq_right hl.ne,ite_eq_right ht.ne,show d+1-wt s.2 = 2+(d+1-wt s.2-2) by omega,pow_add,show 2+(d+1-wt s.2-2)-2 = d+1-wt s.2-2 by omega]
     ring
   simp only [Bool.and_eq_true,Nat.beq_eq,hz,and_false,↓reduceIte]
   obtain ⟨u,hu,gu⟩ := b.guard
   refine ⟨(s.1:F)*e^(d+1-wt s.2)*u*mono y (s.2-256^43),
-    (((coeff _ _).mul (b.ec.pow _)).mul hu).mul (mono0 b.mem _),?_⟩
+    ((((coeff _ _).mul (b.ec.pow _)).mul hu).mul (mono0 b.mem _)).mono (Nat.zero_le _),?_⟩
   rw [mono_sub_unit y hz,gu]; ring
 
 theorem layers (h : ∀ j ∈ is, y j = point e x j)
@@ -112,6 +114,7 @@ theorem layers (h : ∀ j ∈ is, y j = point e x j)
 
 end Regular
 
+omit [Algebra ℝ F] in
 theorem top (a : Verified q k d is f) (y : ℕ → F) :
     val y (leading (lower q k) d) = value y f :=
   (check_eq y a.check).trans (sound y f (Bool.and_eq_true_iff.mp
@@ -139,7 +142,7 @@ theorem keep (v : ∀ j, Form w (degree i j) (y j)) (ht : y 12 = 1)
   rw [← e]
   unfold cut raw val
   induction q.terms with
-  | nil => simp only [eval_nil,sub_self]; exact .zero
+  | nil => simp only [List.filter_nil,eval_nil,sub_self]; exact Form.zero
   | cons s l ih =>
     rw [eval_cons,List.filter_cons]
     split

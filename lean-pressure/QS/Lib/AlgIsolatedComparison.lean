@@ -125,17 +125,27 @@ theorem pressure : 16*h.b = 42*h.x^2+40*h.x*h.u+52*h.x*h.a-
     h.q.rows.b₂ (h.q.rows.s₂ h.q.point) (h.q.rows.z₂ h.q.point)))
     ((g.add (((num 112).mul h.U).mul h.A)).sub ((num 128).mul h.A.sq))
 
--- Normalize the first two homogeneous constraints over the Laurent field.
-set_option maxHeartbeats 600000 in
-theorem vanish : h.x = 0 ∧ h.z = 0 := by
-  let := w.v.char
+omit h in
+private theorem rearrange {K : Type} [Field K] (x u a b d : K) (e : d = -b)
+    (g : 16*b = 42*x^2+40*x*u+52*x*a-64*u^2+112*u*a-128*a^2) :
+    16*d = -42*x^2-40*x*u-52*x*a+64*u^2-112*u*a+128*a^2 := by
+  rw [e,mul_neg,g]; ring
+
+theorem relation : 5*h.x^2+13*(h.x*h.a)+10*h.z = 0 := by
   obtain ⟨k,hk,e⟩ := h.q.constraint
   have he := (((num 5).mul h.X.sq).add ((num 13).mul (h.X.mul h.A))).add ((num 10).mul h.Z)
-  have hg := he.eq (h.q.skip ((h.q.high.add (hk.mul (h.q.rows.z₂ h.q.point))).mono
+  exact he.eq (h.q.skip ((h.q.high.add (hk.mul (h.q.rows.z₂ h.q.point))).mono
     (show 2+1 ≤ 4 by decide))) e
-  refine first_test (D := w.δ) (u := h.u) h.dx ?_ h.da h.dz ?_
-  · rw [h.du,mul_neg,h.pressure]; ring
-  rw [mul_assoc 13]; exact hg
+
+theorem vanish : h.x = 0 ∧ h.z = 0 := by
+  let := w.v.char
+  let := charZero_of_injective_algebraMap (algebraMap w.Res w.L).injective
+  apply first_test (R := w.Res) (D := w.δ) (x := h.x) (a := h.a) (z := h.z) (u := h.u)
+  · exact h.dx
+  · exact rearrange h.x h.u h.a h.b (w.δ h.u) h.du h.pressure
+  · exact h.da
+  · exact h.dz
+  rw [mul_assoc 13]; exact h.relation
 
 end First
 end

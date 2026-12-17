@@ -27,6 +27,7 @@ include h
 theorem velocity :
     w.δ h.u = 4*h.u^2-7*h.u*h.a+8*h.a^2 ∧ w.δ h.a = 2*h.u*h.a-3*h.a^2 := by
   let := w.v.char
+  let := charZero_of_injective_algebraMap (algebraMap w.Res w.L).injective
   have p := h.pressure
   have e := h.da
   rw [h.vanish.1] at p e
@@ -45,6 +46,7 @@ theorem nonzero (q : r = w.x ∨ r = w.u ∨ r = w.a) : h.u ≠ 0 ∨ h.a ≠ 0 
 /-- Read the weight-four term directly on the first motion. -/
 theorem quartic : Motion w r 1 4 (error w) (2*fourth h.u h.a) := by
   let := w.v.char
+  let := charZero_of_injective_algebraMap (algebraMap w.Res w.L).injective
   have e := (((num 5).neg.mul h.B).mul h.X.sq).sub ((((num 9).mul h.B).mul h.U).mul h.X)
   have f := (e.sub ((((num 12).mul h.A).mul h.B).mul h.X)).sub (((num 5).mul h.S).mul h.X)
   have g := (f.sub ((((num 20).mul h.A).mul h.B).mul h.U)).sub (((num 4).mul h.S).mul h.U)
@@ -53,8 +55,9 @@ theorem quartic : Motion w r 1 4 (error w) (2*fourth h.u h.a) := by
     (h.q.rows.s₃ h.q.point)).mono (by decide))
   have a := (j.sub k).sub ((num 2).mul h.S.diff)
   rw [h.vanish.1] at a
-  rw [← defect h.velocity.1 h.velocity.2 h.du h.db]
+  rw [← defect (R := w.Res) (D := w.δ) h.velocity.1 h.velocity.2 h.du h.db]
   convert a using 1
+  · rfl
   ring
 
 variable (q : Finer w r t)
@@ -101,6 +104,7 @@ theorem constraint {c : w.Res} (e : Value w (r^4/t) c) :
 
 theorem exclude (d : r = w.x ∨ r = w.u ∨ r = w.a) : False := by
   let := w.v.char
+  let := charZero_of_injective_algebraMap (algebraMap w.Res w.L).injective
   obtain ⟨t,q,choice⟩ := h.q.finer
   obtain ⟨l,hl⟩ := q.get .l
   obtain ⟨p,hp⟩ := q.get .p
@@ -111,7 +115,7 @@ theorem exclude (d : r = w.x ∨ r = w.u ∨ r = w.a) : False := by
   have e : Value w (r^4/t) c := ⟨hm,rfl⟩
   have dc : w.δ (lift w (C c)) = 0 := by rw [lift_deriv,derivative_C,map_zero]
   obtain ⟨dl,dp,dz⟩ := h.linear hl hp hz
-  obtain ⟨el,ep,ez,em⟩ := second_test (h.nonzero d) h.velocity.1 h.velocity.2 dl dp dz dc
+  obtain ⟨el,ep,ez,em⟩ := second_test (R := w.Res) (D := w.δ) (h.nonzero d) h.velocity.1 h.velocity.2 dl dp dz dc
     (h.product hl hp) (h.constraint q hl hp hz e)
   have ht : t*r^0 ≠ 0 := by simpa using q.nt
   rcases choice with he|he|he|he
