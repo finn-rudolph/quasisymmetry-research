@@ -1014,3 +1014,4 @@ report).
 | 12-17 05:49 | X289/conclusion | REQ | - | b332986. Check the actual three substitutions with the generic signed comparison and the conditional classification. Requested 4 cores, 256 GiB, 06:00:00. |
 | 12-17 05:49 | X289/conclusion | SUB | 33403686 | b332986, targeted cached pressure build, 4 cores and 256 GiB, 06:00:00 on mit_preemptable. |
 | 12-17 05:51 | X273/symbolic | REQ | - | abcd6dc. Check the eight profile targets and 29 axiom queries after proving the step equality symbolically under the default budget. Requested 2 cores, 768 GiB, 06:00:00. |
+| 12-17 05:51 | X273/symbolic | SUB | 33403879 | abcd6dc, targeted cached pressure build, 2 cores and 768 GiB, 06:00:00 on mit_preemptable. |
