@@ -1,4 +1,23 @@
-STATUS 09:34 | now: ORCH REQUEST one split at M parameter terms d513403, keep 33403879 | since last: symbolic proof and data passed | next: measure both modules and same 29 roots, PAUSED
+STATUS 11:38 | now: DONE both mixed exclusions accepted at abcd6dc | since last: 33403879 passed eight targets and all 29 queries, package restored at cd41bd6 | next: ORCH integration
+
+**Final decision for ORCH.** Use the [accepted direct proof](result.md)
+at `abcd6dce0841e585876e689885d0251d58354c8c`. The joint review at
+`cb75ed9:swarm/X274/REVIEW.md` covers both original targets, the four
+certificates and their four callers. The restored package has the same
+Git tree as the passing job. Use the [three X273 register rows](REGISTER.md)
+and X274's SylvesterTests row. All four hashes match. The [calculation
+index entry](result.md#calculation-index-entry-for-orch) is ready.
+
+The [optional parameter comparison](memory.md#optional-comparison)
+remains in Git at `d513403` and `d94bb28`. ORCH owns 33424951.
+No Tail registration or further lane check is requested. Roughly 256 GB
+prompts a quick review of cluster calculations. The measured peak here
+is accepted. Keep the shared local cap of 10 GB.
+
+## History
+
+The dated reports and previous requests below describe earlier attempts.
+The final decision above supersedes all requests.
 
 **Proposed interface for X274** in QS.Lib.ClockProfileColumn, namespace QS.ClockProfile
 ```lean
@@ -60,6 +79,8 @@ Regenerated the leading data with the current Mathlib import path. The hash now 
 
 [Report](result.md) and [local build output](advance.txt). No local processes remain. Awaiting the joint cluster check.
 
-**ORCH request [parameter terms](cluster/README.md#parameter-terms) at d513403794f3783616405996199c1f7da696ef7f.** See [assessment](memory.md). Register only the fourth [draft row](REGISTER.md) for QS/Data/ClockProfileTail.lean. Preserve abcd6dc and the running job 33403879. Reuse its completed Steps module. The new input and symbolic proof passed local checks. The closed suffix test moves part of the dominant M calculation into its own kernel decision without changing the order of summation. No measured improvement claimed until the two module peaks are known. Further work above roughly 256 GB waits for a user decision.
+The [experimental parameter split](cluster/README.md#parameter-terms)
+was proposed during the run. The accepted direct job completed with no
+such split. Its results are in [the final report](result.md).
 
 Carry [AGENTS.md](../../AGENTS.md) into every handoff. On restart or compaction ORCH follows [working memory](../ORCH/WORKING_MEM.md) in full including all current user decisions. Read the applicable rules and full [Lean guide](../../lean/README.md) including memory and generated data, and the full current pressure guide via `git show swarm:lean-pressure/README.md`. This applies in older worktrees too.

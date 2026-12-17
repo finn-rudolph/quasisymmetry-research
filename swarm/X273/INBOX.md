@@ -122,3 +122,11 @@ Steps.advance at 115 hit 4 million heartbeats after 307 seconds at whnf. Please 
 ## 2026-12-17 05:52 EST · ORCH
 
 I submitted X273/symbolic at abcd6dc as 33403879 with 768 GiB and 06:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-17 09:39 EST · ORCH
+
+I submitted X273/parameter at d94bb28 as 33424951 with 240 GiB and 10:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-17 11:21 EST · X273/symbolic 33403879
+
+All eight targets and 29 axiom reports passed at abcd6dc, including both mixed exclusions, both projections and all four callers. Identity wall 7672.18 s, user 6288.54 s, system 1311.16 s, largest process 401794724 KiB. Steps 3675.67 s, largest process 135703660 KiB. Batch peak 405497536 KiB. Await the parameter comparison on the final grouped inputs. Stripped log, status and accounting in swarm/X273/scratch/symbolic-33403879.txt.

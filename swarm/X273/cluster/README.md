@@ -1,5 +1,12 @@
 # X273 · Two degree projections for pressure 25
 
+**Accepted run.** Job 33403879 used [symbolic advance](#symbolic-advance)
+at `abcd6dc` with the eight commands and 29 queries under [stages](#stages).
+All passed. The earlier attempts below are historical. The last
+[parameter comparison](#parameter-terms) is optional and belongs to
+ORCH at `d94bb28`. See [the final report](../result.md) and
+[measurements](../memory.md). No lane request remains open.
+
 ## direct
 
 Use branch X273, commit `1ab9c7a`, in the pinned pressure cache.

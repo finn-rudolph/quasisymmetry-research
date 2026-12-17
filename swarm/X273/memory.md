@@ -1,57 +1,43 @@
-# X273 · Memory assessment for ORCH
+# X273 · Accepted cluster calculation
 
-At abcd6dc, ORCH reported 253003324 KiB and rising for ClockProfileIdentity
-in 33403879 (259.1 GB, 241.3 GiB). The preceding ClockProfileSteps
-completed at 135703660 KiB (139.0 GB, 129.4 GiB). These are separate
-module measurements in a sequential build with one Lean thread.
-768 GiB is the reservation. Neither the final peak nor an arithmetic
-verdict was available. Leave that job running.
+Keep the direct comparison in `abcd6dc`. Job **33403879** passed all
+eight targets and all 29 axiom queries. The batch ran for 3 h 15 min
+21 s and peaked at **405,497,536 KiB**, with 768 GiB reserved. The
+stages ran sequentially with one Lean thread. The largest process for
+each stage and the batch peak measure different things and do not add.
 
-**One simple split.** The likely driver is M through order six. Its
-packed row has 763 decoded terms, compared with 241 for the cubic
-row and 45 for the quadratic. U² times that series at order six
-already needs orders zero through six. Checking the seven projected
-rows one at a time would repeat lower mixed orders while retaining
-the largest calculation. Instead separate the terms involving slots
-25 and above from the earlier terms, retaining the original right fold.
-One auxiliary input for the seven coefficients of that suffix per
-profile allows two successive exact kernel decisions. No need to
-recheck the triangular solves or either downstream computation from
-scratch. Preserve the running pin as fallback.
+| Stage | Wall s | User s | System s | Largest process RSS in KiB |
+|---|---:|---:|---:|---:|
+| ClockProfileSteps proof | 3675.67 | 3175.38 | 450.91 | 135,703,660 |
+| ClockProfileIdentity | 7672.18 | 6288.54 | 1311.16 | 401,794,724 |
 
-## Scope and evidence
+See `ed0ec16:rounds/R24/cluster_out/X273_symbolic/symbolic_33403879.txt`
+and `cb75ed9:swarm/X274/REVIEW.md`. The latter also covers the separate
+job 33358497 for the modular checks. Its verified artifacts were reused.
 
-The generator checks the split index on the actual sorted 881-term
-input. The 211 terms before the split use only slots 0 through 24.
-The remaining 670 involve a parameter slot, including terms that
-decode to zero. The two sets have different costs. This split avoids
-holding both sets of products in a single kernel decision. The reduction
-in peak is unmeasured.
+The likely driver of Identity is the mixed row M through order six.
+It has 763 decoded terms, compared with 241 for the cubic row and 45
+for the quadratic. The coefficient of order six in U² times the mixed
+series already uses orders zero through six. Checking the projected
+rows separately would repeat much of the same work.
 
-The one additional file holds 414 monomials per profile over seven
-coefficients of the suffix, 161660 bytes together. The generator uses
-the existing X242 arithmetic on the suffix and divides the series by
-U². Lean compares the result directly with J.packed on the dropped
-input at every order through six, once per profile. J.packed_append
-resumes the right fold without an associativity assumption on lists.
-The old formula is used beyond order six. Steps.Valid.splitMixed proves
-equality to the original M as a function at *all* orders. Neither the
-solves nor the seven projected rows nor the downstream checks change.
+## Optional comparison
 
-If this still exceeds roughly 256 GB, stop here. The simplest choices
-are to retain the cheaper verified version at its measured peak or
-ask the user whether to pursue another split of the same fold. If
-33403879 passes first, keep that working pin and its artifacts until
-the full comparison is available. Drop the extra generated input if
-the split does not justify its cost. No second optimization proposed.
+The quick review produced one alternative at `d513403`. The first
+211 of 881 packed terms use only slots 0 through 24. The experiment
+checks seven coefficients of the remaining sum separately, then
+resumes the original right fold. That requires an extra generated
+input and an additional proof. The accepted version verifies the full
+mixed row directly from the solved state. It needs only the three
+X273 inputs in [REGISTER.md](REGISTER.md) and X274's Sylvester tests.
 
-## Verification
+ORCH owns comparison job **33424951** at the grouped pin `d94bb28`.
+Its outcome is optional. For historical commands see
+[parameter terms](cluster/README.md#parameter-terms) and for the
+experimental register row see `d513403:swarm/X273/REGISTER.md`.
+The [symbolic test](TailShape.lean) and [output](tail.txt) belong to
+that experiment. Use the experimental pin to reproduce them.
 
-[Pin d513403 and cached commands](cluster/README.md#parameter-terms).
-The generator completed. The [fourth register row](REGISTER.md) is a
-draft for ORCH. A shared-slot build passed for QS.Lib.ClockProfileTail
-and QS.Data.ClockProfileTail after qualifying Steps.mixed in the proof.
-The [symbolic test](TailShape.lean) typechecked the decidable goals
-without computing them. [Four axiom queries](tail.txt) reported only
-propext, Classical.choice and Quot.sound. The two closed Tail checks
-and both complete agreements remain pending.
+The 17 December clarification uses roughly 256 GB to prompt a quick
+review. A direct proof at this measured peak is acceptable. No extra
+optimization or further job is requested by this lane.
