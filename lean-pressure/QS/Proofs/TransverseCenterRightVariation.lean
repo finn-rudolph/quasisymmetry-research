@@ -97,5 +97,49 @@ theorem field_variation (d h : K) (n : ℕ) (x t a b s y : K)
     by linear_combination -S/32,by linear_combination -Y/32⟩
 
 
+variable {d h X Y V : K} {u w : ℕ → PowerSeries K}
+
+theorem Model.agree (p : Model d h X Y V u) (q : Model d h X Y V w)
+    (n : ℕ) (hn : n ≤ 12) : ∀ i, coeff n (u i) = coeff n (w i) := by
+  induction n using Nat.strong_induction_on with
+  | ind n ih =>
+    rcases n.eq_zero_or_pos with rfl|pos
+    · intro i; rw [p.center,q.center]
+    let a (i : ℕ) := coeff n (u i)-coeff n (w i)
+    let v := args (a 0) (a 1) (a 2) (a 3) (a 4) (a 5) 0 0
+    have low (j : ℕ) : Same n (u j) (w j) :=
+      fun i hi => ih i hi (by omega) j
+    have diff (i : ℕ) : coeff n (u i)-coeff n (w i) = v i := by
+      match i with
+      | 0 | 1 | 2 | 3 | 4 | 5 => rfl
+      | 6 | _+7 => rw [p.scalar _ (by omega) n pos hn,q.scalar _ (by omega) n pos hn,sub_self]; rfl
+    have shift := val_variation p.center q.center low diff
+    have he (i : ℕ) (hi : i < 6) : variation (origin d h) v (velocity i) = 32*n*v i := by
+      rw [← shift,p.field i hi _ hn,q.field i hi _ hn,← diff,mul_sub]
+    obtain ⟨x,t,f,b,s,y⟩ := field_variation d h n (a 0) (a 1) (a 2) (a 3) (a 4) (a 5) he
+    have zero := homogeneous n _ _ _ _ _ _ x t f b s y (by
+      intro two
+      have m := shift rForm
+      unfold v at m
+      rw [pressure_variation,two,p.pressure,q.pressure,sub_self] at m
+      refine ⟨?_,?_,?_⟩
+      · unfold a; rw [two,p.tangent.1,q.tangent.1,sub_self]
+      · unfold a; rw [two,p.tangent.2.1,q.tangent.2.1,sub_self]
+      unfold a at *
+      simpa only [two] using m.symm) (by
+      intro six; unfold a; rw [six,p.tangent.2.2,q.tangent.2.2,sub_self])
+    intro i
+    apply sub_eq_zero.mp
+    rw [diff]
+    obtain ⟨A,B,C,D,E,F⟩ := zero
+    simp only [v,A,B,C,D,E,F]
+    match i with
+    | 0 | 1 | 2 | 3 | 4 | 5 | 6 | _+7 => rfl
+
+theorem Model.equal (p : Model d h X Y V u) (q : Model d h X Y V w) (a : Formula)
+    (n : ℕ) (hn : n ≤ 12) : coeff n (a.val u) = coeff n (a.val w) :=
+  Same.val (n := 13) (a := u) (b := w) (fun j i hi => p.agree q i (by omega) j)
+    a n (by omega)
+
 end
 end QS.RankTransverse.V.Fast.Angle.Right

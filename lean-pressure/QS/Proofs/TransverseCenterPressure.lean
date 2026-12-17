@@ -85,6 +85,7 @@ theorem extra
   have e : p.Isolated := ⟨x,y,a,b,s⟩
   exact e.exclude f (u.auxiliary h) u.cn g (p.varying (z := u.chart.t) (by decide : 0 < 4) hv)
 
+include p in
 /-- The first angular resonance forces the pole multiplier to vanish.
 The sixth and seventh slots of M then suffice without N. -/
 theorem middle_excluded (g : u.chart.Side χ 2) : False := by

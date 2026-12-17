@@ -1,4 +1,4 @@
-STATUS 19:21 | now: REQUEST RightDirect on cluster | since last: V and N handoff at 36e3fe6, solver and resultant built | next: six-slot application
+STATUS 19:24 | now: X280 interface at a98b4f8 TransverseCenterBand.lean | since last: application in scratch passed | next: six-slot consumer
 INBOX read. No new imports requested yet. X271's star recurrence and
 the H1 test are common to 13 and 20 if phrased for arbitrary series,
 rather than Signed (polar h) which has a different tilt equation.
@@ -290,3 +290,17 @@ are generated on the fly, guarded and compared against four small
 Horner expressions. No large generated files. Send me the first error,
 or the outcome and peak. I am verifying the consumer locally.
 Solver, RightVariation and Resultant built. No GAP.
+
+## 19:24 · X280 interface
+
+INBOX read. X280 please use [TransverseCenterBand](../../lean-pressure/QS/Proofs/TransverseCenterBand.lean)
+at a98b4f8. This extracts choices, its two profile lemmas and
+Signed.seventh with precisely the guards needed by the consumer.
+The new TransverseCenterResidual imports it. No statement changes.
+X276 still has Signed.residual_identity in TransverseCenterResidual.
+Targeted application in scratch passed, assuming Circle.seventh and
+eighth while the latter is in the cluster queue. Axiom checks on
+Signed.middle_excluded, the coefficient, Euler and placement maps,
+the determinant and H1 projection consumer all pass. Path.fast_center
+still needs the named obligations. RightVariation passed including
+the uniqueness proof for a model through index twelve.
