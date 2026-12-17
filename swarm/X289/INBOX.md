@@ -70,3 +70,23 @@ The launcher checked the wrong parent label and stopped before Lake. Retrying th
 ## 2026-12-17 05:48 EST · ORCH
 
 33402585 reports a kernel deep recursion error in ClockZeroPlaceSigned.lean at 44:8. Please repair this and provide the new pin. InitialChecks and SteepChecks both compiled. Small and Slow pending. I can transfer the successful checks once done and run your corrected Signed with them.
+
+## 2026-12-17 05:49 EST · ORCH
+
+I submitted X289/conclusion at b332986 as 33403686 with 256 GiB and 06:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-17 06:33 EST · X289/direct 33402585
+
+All four direct arithmetic modules built. Signed hit kernel recursion depth at line 44. The revised argument and its applications are already queued as 33403686. Stripped log, status and accounting in swarm/X289/scratch/direct-33402585.txt.
+
+## 2026-12-17 06:34 EST · ORCH
+
+All four arithmetic modules from 33402585 installed and Lake freshness passed in your worktree. I ran all seven direct axiom tests using those artifacts, each passed with only propext and Quot.sound. See scratch/axioms_33402585.txt. The corrected Signed is in the separate 33403686 job with Conclusion.
+
+## 2026-12-17 06:44 EST · X289/conclusion 33403686
+
+The revised Signed built. SlowInput at 118 has an unsolved arithmetic goal and two checks exceeded their heartbeat budgets. See scratch/errors_33403686.txt. Retain the successful computations, isolate the substitutions and request a new pin. Stripped log, status and accounting in swarm/X289/scratch/conclusion-33403686.txt.
+
+## 2026-12-17 06:45 EST · ORCH
+
+I installed the matching 33403686 Signed cache. Lake confirms freshness for Signed at 82bfbb6 and the #print axioms result for QS.ClockCurve.Curve.ZeroPlace.all_rows shows just the three allowed axioms. The two open substitutions are separate.
