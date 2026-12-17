@@ -29,11 +29,11 @@ variable {d : PressureData} {J : Set ℝ} {a : ℝ} {h : ParticularAlg.Chart d J
 private theorem bounds {p : ParticularAlg.Fast.Branch.Polar} {w : Place p.k p.G}
     (g : ParticularAlg.Fast.Branch.Vertical p w p.α) : (radial p).Bounds w := by
   refine ⟨?_,?_,?_,?_,?_⟩
-  · simpa only [div_eq_inv_mul] using g.x.bounded
-  · simpa only [div_eq_inv_mul] using g.p.bounded
-  · simpa only [div_eq_inv_mul] using g.t.bounded
-  · simpa only [div_eq_inv_mul] using g.b
-  simpa only [div_eq_inv_mul,← inv_pow] using g.s
+  · simpa only [div_eq_inv_mul] using! g.x.bounded
+  · simpa only [div_eq_inv_mul] using! g.p.bounded
+  · simpa only [div_eq_inv_mul] using! g.t.bounded
+  · simpa only [div_eq_inv_mul] using! g.b
+  simpa only [div_eq_inv_mul,← inv_pow] using! g.s
 
 private theorem patch (g : ParticularAlg.Fast.Branch.Vertical (polar h) v (polar h).α) :
     Patch h v (polar h).α⁻¹ := by
@@ -97,8 +97,8 @@ private theorem regular (g : ParticularAlg.Fast.Branch.Vertical (polar h) v (pol
       ring
     change f.D p.k ∈ f.R ∧ v.Small (f.D p.k)
     rw [eq]
-    have su : v.Small f.u := by simpa only [div_eq_inv_mul] using g.p
-    have sx : v.Small f.x := by simpa only [div_eq_inv_mul] using g.x
+    have su : v.Small f.u := by simpa only [div_eq_inv_mul] using! g.p
+    have sx : v.Small f.x := by simpa only [div_eq_inv_mul] using! g.x
     exact ⟨mul_mem (f.base_mem k) (sub_mem f.mu f.mx),(su.sub sx).times _ k⟩
   have step {x} (hx : x ∈ A) : f.D x ∈ f.R := by
     rw [he]
@@ -143,7 +143,7 @@ private theorem test (ha : (polar h).α ≠ 0)
   · have s : v.Small p.B := g.elim (fun h => h.b) (fun h => h.b)
     have h' := s.scale q.u
     change v.Small (p.α⁻¹*p.p*(p.β*p.p⁻¹)) at h'
-    rw [show p.α⁻¹*p.p*(p.β*p.p⁻¹) = p.α⁻¹*p.β by field_simp [f.hp]] at h'
+    rw [show p.α⁻¹*p.p*(p.β*p.p⁻¹) = p.α⁻¹*p.β by field_simp [show p.p ≠ 0 from f.hp]] at h'
     exact (hb h').elim
   · exact (reciprocal ha g.hT q.t g.a).elim
   · exact (reciprocal ha g.hX q.x g.a).elim
@@ -153,11 +153,11 @@ private theorem test (ha : (polar h).α ≠ 0)
     have row := g.eq
     rw [div_self ha,one_pow,mul_one] at row
     refine ⟨?_,?_,?_,?_,?_⟩
-    · simpa only [div_eq_inv_mul] using g.x
-    · simpa only [div_eq_inv_mul] using g.p
-    · simpa only [div_eq_inv_mul] using g.t
-    · simpa only [div_eq_inv_mul,← inv_pow] using move
-    simpa only [div_eq_inv_mul,← inv_pow] using row
+    · simpa only [div_eq_inv_mul] using! g.x
+    · simpa only [div_eq_inv_mul] using! g.p
+    · simpa only [div_eq_inv_mul] using! g.t
+    · simpa only [div_eq_inv_mul,← inv_pow] using! move
+    simpa only [div_eq_inv_mul,← inv_pow] using! row
   exact (reciprocal ha g.nonzero q.b s).elim
 
 theorem axis (g : ParticularAlg.Fast.Branch.Vertical (polar h) v (polar h).α)
