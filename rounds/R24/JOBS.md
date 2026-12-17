@@ -984,3 +984,5 @@ report).
 | 12-17 05:01 | X293/frame | SUB | 33399954 | 40ec621, targeted cached pressure build, 1 cores and 8 GiB, 00:15:00 on mit_preemptable. |
 | 12-17 05:01 | X294/order | REQ | - | 1de1056. Test the shared proof for orders at components of the fixed vertical section. Requested 1 cores, 8 GiB, 00:15:00. |
 | 12-17 05:02 | X294/order | SUB | 33400019 | 1de1056, targeted cached pressure build, 1 cores and 8 GiB, 00:15:00 on mit_preemptable. |
+| 12-17 05:03 | X293/frame | OUT | 33399954 | CANCELLED pending before any computation. No Slurm log created. X293 requested the same build with one more target at 3924057. |
+| 12-17 05:03 | X293/frameLog | REQ | - | 3924057. Combined interface and logarithmic Euler jet test, with the Spectrum cache. Requested 1 cores, 8 GiB, 00:15:00. |
