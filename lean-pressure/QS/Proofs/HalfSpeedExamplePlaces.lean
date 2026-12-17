@@ -3,6 +3,7 @@ module
 public import QS.Lib.ParticularPlaceCompact
 public import QS.Lib.ParticularPlaceGerm
 import QS.Proofs.QuarticRigidityPhases
+import QS.Proofs.ParticularAlgState
 import QS.Lib.PressureRowModelVars
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Tactic.FunProp
@@ -76,11 +77,12 @@ theorem signedZero (h : Curve F k) (ha : a^2 ≠ 1) (hb : b ≠ 0)
 
 variable {d : PressureData} {J : Set ℝ} {a' A w l₀ s : ℝ}
 
-/-- The conic equation for the marked germs, including at a real turn. -/
-theorem germEquation (hr : d.RegularOn J) (hc : d.HasConicOn J a' A w l₀) (hs : s ∈ J) :
-    let k := d.coord s 0
-    let x := d.germX s
-    let C := algebraMap ℂ (d.germField s)
+open Pressure
+
+private theorem taylorEquation (hr : d.RegularOn J) (hc : d.HasConicOn J a' A w l₀) (hs : s ∈ J) :
+    let k := taylorAt d.k s
+    let x := taylorAt d.x s
+    let C := algebraMap ℂ ℂ⸨X⸩
     (k^2*x)^2 = (C (d.profiles.n : ℂ))^2 * (2*C (A : ℂ)*k^2 - (k^2)^2 - 1) := by
   have he (l) (hl : l ∈ J) :
       (d.k l ^ 2 * d.x l)^2 =
@@ -98,6 +100,15 @@ theorem germEquation (hr : d.RegularOn J) (hc : d.HasConicOn J a' A w l₀) (hs 
     (g := fun l => d.profiles.n^2 * (2*A*d.k l^2 - (d.k l^2)^2 - 1))
     (Filter.eventually_of_mem (hr.isOpen.mem_nhds hs) he)
   simp (disch := fun_prop) only [taylor_pow, taylor_sub, taylor_mul, taylor_const] at ht
+  simpa only [Complex.ofReal_one, Complex.ofReal_ofNat, Complex.ofReal_mul,
+    Complex.ofReal_pow, map_one, map_ofNat, map_mul, map_pow] using ht
+
+/-- The conic equation for the marked germs, including at a real turn. -/
+theorem germEquation (hr : d.RegularOn J) (hc : d.HasConicOn J a' A w l₀) (hs : s ∈ J) :
+    let k := d.coord s 0
+    let x := d.germX s
+    let C := algebraMap ℂ (d.germField s)
+    (k^2*x)^2 = (C (d.profiles.n : ℂ))^2 * (2*C (A : ℂ)*k^2 - (k^2)^2 - 1) := by
   dsimp only
   have hi : Function.Injective (d.germField s).val := (d.germField s).val.injective
   apply hi
@@ -105,8 +116,56 @@ theorem germEquation (hr : d.RegularOn J) (hc : d.HasConicOn J a' A w l₀) (hs 
   have hk' : (d.germField s).val (d.coord s 0) = Pressure.taylorAt d.k s := taylor_k _ _
   have hx' : (d.germField s).val (d.germX s) = Pressure.taylorAt d.x s := taylor_x _ _
   rw [hk', hx']
-  simpa only [Complex.ofReal_one, Complex.ofReal_ofNat, Complex.ofReal_mul,
-    Complex.ofReal_pow, map_one, map_ofNat, map_mul, map_pow] using ht
+  exact taylorEquation hr hc hs
+
+/-- On either conic x is algebraic by the conic equation, pD is a
+constant multiple of x, and Yc is rational in k. The differentiation
+step of 20 then gives the full lower state, even at a turn. -/
+theorem conicAlgebraic (hr : d.RegularOn J) (hc : d.HasConicOn J a' A w l₀) (hs : s ∈ J) :
+    d.LowerAlgebraicAt s := by
+  let k := taylorAt d.k s
+  let L := ParticularAlg.alg k
+  have hJ := hr.isOpen.mem_nhds hs
+  have hk := hr.curvature.contDiffAt hJ
+  have hk0 := (hr.positive s hs).ne'
+  have hn := hr.transverse
+  have hw := hc.2.2.1
+  have hK : k^2 ∈ L := pow_mem (ParticularAlg.self_mem k) 2
+  have hcst (c : ℝ) : taylorAt (fun _ => c) s ∈ L := by
+    rw [taylor_const]
+    exact ParticularAlg.const_mem k _
+  have hx : taylorAt d.x s ∈ L := by
+    have h : (k^2*taylorAt d.x s)^2 ∈ L := by
+      unfold k
+      rw [taylorEquation hr hc hs]
+      exact mul_mem (pow_mem (ParticularAlg.const_mem k _) 2)
+        (sub_mem (sub_mem (mul_mem (mul_mem (ofNat_mem L 2) (ParticularAlg.const_mem k _)) hK)
+          (pow_mem hK 2)) (one_mem _))
+    have ht := div_mem (ParticularAlg.sq_mem h) hK
+    rwa [mul_div_cancel_left₀ _ (pow_ne_zero 2 (ParticularAlg.taylor_ne_zero hk0))] at ht
+  have hp : taylorAt d.pD s ∈ L := by
+    have he : taylorAt d.pD s = taylorAt (fun l => (1 - w / d.profiles.n) * d.x l) s := by
+      apply taylor_congr
+      filter_upwards [hJ] with l hl
+      rw [PressureData.pD, PressureData.x, (hc.2.2.2.2 l hl).2.1]
+      field_simp
+      ring
+    rw [he, taylor_mul contDiffAt_const ((PressureRowModel.contDiffOn_x hr).contDiffAt hJ)]
+    exact mul_mem (hcst _) hx
+  have hy : taylorAt d.Yc s ∈ L := by
+    have he : taylorAt d.Yc s =
+        taylorAt (fun l => (1-a')*A*w + (d.profiles.n-w) / d.k l^2) s := by
+      apply taylor_congr
+      filter_upwards [hJ] with l hl
+      rw [PressureData.Yc, (hc.2.2.2.2 l hl).2.2, PressureData.kSq, sub_div]
+      ring
+    rw [he, taylor_add (g := fun l => (d.profiles.n-w) / d.k l^2) contDiffAt_const
+        (contDiffAt_const.div (hk.pow 2) (pow_ne_zero _ hk0)),
+      taylor_div contDiffAt_const (hk.pow 2) (pow_ne_zero _ hk0), taylor_pow hk]
+    exact add_mem (hcst _) (div_mem (hcst _) hK)
+  refine ParticularAlg.lower_of_three hr hs ?_ hp hx
+  rw [ParticularAlg.taylor_Gc hr hs]
+  exact add_mem (pow_mem hp 2) (pow_mem hy 2)
 
 /-- All four places of the first witness of 21. The construction works
 for any conic whose lower state is algebraic, at either signed speed. -/
