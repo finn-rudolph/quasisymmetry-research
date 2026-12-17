@@ -422,6 +422,18 @@ case "$lane:${revision:0:7}" in
     done
     echo "Target checks $lane $revision passed."
     exit 0 ;;
+  X273:47f5d04)
+    export LEAN_NUM_THREADS=1
+    build_targets QS.Lib.ClockProfileReuse
+    build_targets QS.Proofs.ClockProfileCached
+    build_targets QS.Proofs.ClockProfileIdentity
+    lake env lean --stdin < ../swarm/X273/shared.in | tee "$out/axioms.log"
+    if grep -Fq sorryAx "$out/axioms.log"; then exit 1; fi
+    for root in QS.ClockProfile.Kind.{fast_agrees,linear_agrees,fast_cached,linear_cached} fast_join linear_join; do
+      grep -Fq "'$root' depends on axioms:" "$out/axioms.log" || exit 1
+    done
+    echo "Target checks $lane $revision passed."
+    exit 0 ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)

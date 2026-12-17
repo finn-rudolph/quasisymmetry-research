@@ -775,3 +775,4 @@ report).
 | 12-16 22:26 | X274/shared | SUB | 33358497 | afd6075, targeted cached pressure build, 2 cores and 256 GiB, 03:00:00 on mit_preemptable. |
 | 12-16 22:27 | X282/direct | NOTE | 33350317 | Removed the redundant .lake/build of run-33350317-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
 | 12-16 22:27 | X270/bounded | NOTE | 33346558 | Removed the redundant .lake/build of run-33346558-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 22:27 | X273/shared | REQ | - | 47f5d04. Both seven-row identities and both applications to the bounds for 25 with X274 joint interface and 33331043 cache. Requested 2 cores, 768 GiB, 06:00:00. |
