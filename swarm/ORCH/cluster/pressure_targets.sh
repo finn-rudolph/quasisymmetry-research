@@ -872,6 +872,10 @@ case "$lane:${revision:0:7}" in
            QS.PressurePlace.Orbit.{spin_lift,spin_test,half_residual,finite_mixture,finite_data}
            QS.PressurePlace.LiftJet.Spin.{at_end,Pull.final_test}
            QS.ParticularPlaces.proof) ;;
+  X272:4cf858b)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.TransverseCenterRightDirect)
+    roots=(QS.RankTransverse.V.Fast.Angle.Right.Compute.direct) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
