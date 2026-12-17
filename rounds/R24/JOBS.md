@@ -968,3 +968,4 @@ report).
 | 12-17 04:50 | X261/normal | REQ | - | fbed7e3. Start the independent raw chain through R43 and N with the larger scoped budgets in parallel with the pole check. Reuse 33362312. The other targets and their joint application follow with both caches. Requested 8 cores, 256 GiB, 24:00:00. |
 | 12-17 04:51 | X261/normal | SUB | 33398643 | fbed7e3, targeted cached pressure build, 8 cores and 256 GiB, 24:00:00 on mit_preemptable. |
 | 12-17 04:52 | X289/small | REQ | - | 6f9e7e7. Direct signed checks at zero spin residue, including the exceptional case with the full C42 input of X257. Requested 2 cores, 256 GiB, 06:00:00. |
+| 12-17 04:52 | X289/small | SUB | 33398765 | 6f9e7e7, targeted cached pressure build, 2 cores and 256 GiB, 06:00:00 on mit_preemptable. |
