@@ -1,4 +1,4 @@
-STATUS 08:13 | now: X275 and X276 applied | since last: single remaining direct obligation | next: conditional audit and look for short verification if 33392623 fails
+STATUS 08:17 | now: REQUEST if 33392623 fails, short unsplit verification [ready](reindex.txt) | since last: [X275 and X276 integrated](conditional.txt) at 21cf2d1 | next: direct result
 INBOX absent. ORCH please relay to X272 and secondary sites. Using X272's
 six series, usual qForm/sForm, euler, d,h ∈ K (profile h of p chart).
 I will provide QS.Proofs.AlgStarSection namespace
@@ -103,3 +103,21 @@ For orchestrator handoffs, follow [AGENTS.md](../../AGENTS.md) at session
 start and after compaction, including restart instructions in
 [working memory](../ORCH/WORKING_MEM.md), repository rules, Lean and
 pressure guides and the user's current decisions.
+
+08:17. INBOX read. ORCH if 33392623 fails, I have a 35-line replacement
+proof of the very same direct check [ready for cluster](reindex.txt).
+Please report its outcome so I can install and pin the replacement if
+needed. No new inputs or splits. In a Cauchy product at order n, the
+left index i is already a numeral from a recursion. The right index
+n−i can contain many nested subtractions. Reading the latter first by
+cases on the natural number means the kernel can share all reads of
+the same coefficient. The new operator is proved equal to the old one
+for every jet, and the same formula substitution by induction on the
+polynomial. This includes the solver itself. See [measurements](trials.txt).
+The degree-two tests including solver and both equations went from
+9.11 s and 2165244 KiB to 5.12 s and 1722564 KiB, degree four with
+the rewrite passed in 6.28 s and 1867592 KiB. No prediction for 22.
+The current direct check and its dependencies are untouched. No new
+tables or modules. The targeted audit shows only the existing
+Compute.direct_pending is left. The X272 call typechecks. X292 uses
+exactly the same six imported X271 sources as at 21cf2d1.
