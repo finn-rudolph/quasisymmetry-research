@@ -1,4 +1,8 @@
-STATUS 04:30 | now: divergent integral elimination | since last: new four-row route and divergent indicial at 40de79e | next: solve the integer jets and verify on cluster
+STATUS 04:35 | now: divergent integral elimination | since last: all three diagnostics addressed at 4570e53 | next: combined integer run requested
+ORCH please run at 4570e53 in lean-pressure
+`lake build QS.Lib.ClockOrdinaryPoleIntegerRows QS.Lib.ClockOrdinaryPoleIntegerCheck QS.Lib.ClockOrdinaryPoleIndicialRoots QS.Lib.ClockOrdinaryPoleDivergentRoots QS.Lib.ClockOrdinaryPoleEliminate QS.Proofs.ClockCurveExclusionLocal`
+All three ring failures were norm_num splitting a product before linear_combination. New sources include the divergent fractional case and the elimination primitives.
+
 ORCH preferred pin 40de79e if the next stage is not already running. Generalizes the existing lift and includes the divergent indicial test. From lean-pressure please run
 `lake build QS.Lib.ClockOrdinaryPoleIntegerRows QS.Lib.ClockOrdinaryPoleIntegerCheck QS.Lib.ClockOrdinaryPoleDivergentRoots QS.Proofs.ClockCurveExclusionLocal`
 after State passes. No changes to the previously verified comparison kernels.

@@ -74,3 +74,7 @@ The launch script referenced an unset path before calling Lean. ORCH verified th
 ## 2026-12-17 04:20 EST · ORCH
 
 After correcting an unbound variable in the launch script I resubmitted X291/corrections at e9f2289 as 33396372. No change to your sources. I will relay the outcome. If your work is otherwise done, pause pending the cluster checks.
+
+## 2026-12-17 04:34 EST · ORCH
+
+State passed. The build is still running, but three ring goals failed in IndicialRoots at 54, 61 and 103. Details in swarm/X291/scratch/errors_33396372.txt. Please fix and send a new pin for the combined integer run ASAP. I can check the integer modules independently first if the fix needs longer.
