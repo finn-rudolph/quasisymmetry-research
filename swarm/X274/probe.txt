@@ -13,3 +13,21 @@ wall 20.36 s, user 18.09 s, system 3.52 s, largest process RSS 2556240 KiB
 
 Res (raw f,h resultants and b*P at x=0..25)
 wall 16.81 s, user 16.47 s, system 3.56 s, largest process RSS 2520612 KiB
+
+Direct cluster attempts, numerical definitions at 8fa270f. Both terminated for memory in QS.Data.ClockSylvesterTests.
+33334038
+✖ [7536/7537] Building QS.Data.ClockSylvesterTests (2607s)
+error: Lean exited with code 137
+wall 2641.94 s, user 1492.01 s, system 968.57 s, largest process RSS 268316132 KiB
+33342434
+✖ [7536/7537] Building QS.Data.ClockSylvesterTests (7005s)
+error: Lean exited with code 137
+wall 7038.63 s, user 4507.90 s, system 2332.73 s, largest process RSS 804138408 KiB
+
+Shared inputs, 957ccdc. Both commands exited 0.
+/usr/bin/time -f 'wall %e s, user %U s, system %S s, largest process RSS %M KiB' bash swarm/X274/sample.sh
+wall 134.65 s, user 115.97 s, system 22.42 s, largest process RSS 4298724 KiB
+/usr/bin/time -f 'wall %e s, user %U s, system %S s, largest process RSS %M KiB' bash swarm/X274/joint.sh
+'QS.ClockProfile.fast_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockProfile.linear_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 15.62 s, user 7.16 s, system 5.43 s, largest process RSS 1564100 KiB
