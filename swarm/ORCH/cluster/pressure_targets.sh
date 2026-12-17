@@ -961,6 +961,19 @@ case "$lane:${revision:0:7}" in
     roots=(QS.ClockCurve.Curve.Harmonic.{Half,Matched}.{checkQ2,checkC32,checkQ3,checkC42,checkC43,checkQ4,checkC52,checkunit}
            QS.ClockCurve.Curve.Harmonic.Matched.{checkC54,checkQ5}
            QS.ClockCurve.Curve.Harmonic.{half_end,matched_end}) ;;
+  X254:95f28bb)
+    # Rebuild the two expensive checks separately on the final common inputs.
+    export LEAN_NUM_THREADS=1
+    build_targets QS.Data.QuarticRigidityFullFifth
+    build_targets QS.Proofs.QuarticRigidityHalfLast
+    targets=(QS.Proofs.QuarticRigidityFullLast QS.Proofs.QuarticRigidityBounded
+             QS.Proofs.QuarticRigidityHalfLast QS.Proofs.QuarticRigidityHalfLower
+             QS.Proofs.QuarticRigidityFullLower QS.Proofs.QuarticRigidityHalfBasisC52
+             QS.Proofs.QuarticRigidityHalf{PU23,PV32}
+             QS.Data.QuarticRigidity{FullFifth,HalfC52,HalfPU23,HalfPV32,HalfY5,JetC32,BoundQ3,BoundQ4,BoundSum})
+    roots=(QS.Quartic.Ellipse.Half.{pu23_check,pv32_check,transferRemainder,pu23_rep,pv32_rep,transferC52,y5_check,lower,last}
+           QS.Quartic.Ellipse.Full.{checks5,lower,last}
+           QS.Quartic.Tables.{jc32_check,bq3_check,bq4_check,bsum_check}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
