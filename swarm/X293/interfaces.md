@@ -46,3 +46,25 @@ constant solution in H2. For H1 the s equation follows from (1+4u)a+u=0.
 The X153 H proof via a formal coordinate change is unnecessary once this
 Euler arc is available. The recurrence and finite classification in H apply.
 X293 supplies the existence of a nonconstant Euler arc.
+
+## Addition for X304 at 05:09
+
+Please target **Prepared** instead of Ready in both statements, import
+QS.Lib.AlgLargeTiltZero too. Only d=0 needs the extra precision. The
+first target remains Ready if splitting the work. The exact extra test
+is `ZeroLaws`. See `swarm/sw run X293 swarm/X293/normal.py`. I checked the
+angular linear support and both pairs of linear coefficients with the
+support bound on 16+75 quadratic correction terms, all against X153.
+Use e=I₂², f=3b₁₁, g=n b₁₁ in 20. Under X157 these become e=I², f=j,
+g=j/3 in 13. The added 6D₄ term vanishes to sufficient order. The
+three slots are existential complex constants. Please flag if the
+particular K/G chart equations have a different normalization.
+
+For each monomial of the quadratic correction, let C be the exponent of
+c and U the sum of exponents of u,v,c. The support rule is exactly
+−C ≤ deg_y−deg_ℓ ≤ U. For the linear angular correction additionally
+require U=1. Extra equal powers of ℓ and y are allowed by Span.mul.
+All higher corrections contain ℓ or c. The slots have logarithmic weights
+at most 7/2 modulo quadratic terms, so their products have weights ≤7.
+We need the unobstructed cubic term of weight 9. This avoids computing
+the projected quadratic identities in all profiles.
