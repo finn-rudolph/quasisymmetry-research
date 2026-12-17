@@ -92,8 +92,6 @@ From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The fo
 
 X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md), Astra xhigh, deferred until full-proof profiling.
 
-X289 reserved for [ordinary zeros of curvature in 25](../../swarm/X289/BRIEF.md).
-
 X293 reserved for [large tilt in 20 and 13](../../swarm/X293/BRIEF.md).
 
 X294 reserved for [the fixed vertical direction in 20 and 13](../../swarm/X294/BRIEF.md).
@@ -314,5 +312,6 @@ this table: the ID in the first column, the State in the last, starting with END
 | X287 | the positive grading and projection in 13 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 22:36, 5 h | ENDED. Integration pending. [Positive grading and embedding proved given the center](../../swarm/X287/result.md). Astra 31,859,478 tokens. |
 | X288 | the zero-velocity angular axis in 20 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 23:00, 5 h | ENDED. Integration pending. [Both zero-velocity angular cases proved in one second-order comparison](../../swarm/X288/result.md). Astra 29,370,644 tokens. |
 | X292 | the finite isotropic directions in 20 and 13 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 23:25, 5 h | PAUSED. 244 min left. [Both conditional arguments verified](../../swarm/X292/result.md). The direct test timed out. Await 33392593. |
-| X290 | ordinary units of curvature in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 23:28, 5 h | RUNNING. Resumed 12-17 03:35 with 246 min left. [Faces](cluster_out/X290_faces/faces_33370356.txt) and [both cleared lifts](cluster_out/X290_cleared/cleared_33392957.txt) passed. Finish both applications. |
+| X290 | ordinary units of curvature in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 23:28, 5 h | PAUSED. 207 min left. [All twenty direct checks passed](../../swarm/X290/result.md). Await 33395462 for both unconditional roots. Preserve result_2.md. |
 | X291 | ordinary poles of curvature in 25 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 23:30, 5 h | RUNNING. Resumed 12-17 04:10 with 226 min left. [Both direct comparisons passed](cluster_out/X291_combo/combo_33392397.txt). Repair the indicial proof and finish both applications. |
+| X289 | ordinary zeros of curvature in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 04:14, 5 h | RUNNING. [Brief](../../swarm/X289/BRIEF.md). Establish both zero-place estimates with and without the first pair. |
