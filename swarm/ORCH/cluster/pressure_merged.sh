@@ -529,6 +529,13 @@ case ${3:-audit} in
                attempt=$(sed -n "s/^X292\/tilt a05f818[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
                [[ $attempt =~ ^[0-9]+$ ]]
                cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
+             X271:a37c6df) job=X271/grouped
+               cache_job=33417896
+               cache_root=$repo/../out/X262/impact
+               grep -Fq 'X262/impact 0607579' "$cache_root/slurm-$cache_job.out"
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               test -s "$cache/.lake/build/lib/lean/QS/Proofs/AlgStarField.olean"
+               grep -Fq 'Lake freshness probe exit 3' "$cache_root/slurm-$cache_job.out" ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
