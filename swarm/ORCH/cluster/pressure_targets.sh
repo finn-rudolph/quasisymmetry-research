@@ -940,6 +940,17 @@ case "$lane:${revision:0:7}" in
            QS.ClockCurve.Curve.Rates.Stationary.speeds
            QS.ClockCurve.Curve.Rates.Stationary.classify
            QS.ClockCurve.Curve.EndPlace.stationary_parameters) ;;
+  X291:c3f6d54)
+    export LEAN_NUM_THREADS=1
+    build_targets QS.Lib.ClockUnitPlaceEnd QS.Lib.ClockUnitPlaceChecks QS.Lib.ClockUnitPlaceLiftChecks
+    build_targets QS.Lib.ClockZeroPlaceConclusion
+    build_targets QS.Lib.ClockOrdinaryPoleDivergentCheck
+    targets=(QS.Lib.ClockZeroPlaceConclusion QS.Lib.ClockUnitPlaceEnd QS.Lib.ClockUnitPlaceChecks
+             QS.Lib.ClockUnitPlaceLiftChecks QS.Lib.ClockOrdinaryPoleComparison)
+    roots=(QS.ClockCurve.Curve.ZeroPlace.{all_rows,classify}
+           QS.ClockCurve.Curve.UnitPlace.{Face.checks,Lift.checks,alternatives,bounds}
+           QS.ClockCurve.Curve.OrdinaryPole.Series.Divergent.{frac_verified,verified}
+           QS.ClockCurve.Curve.OrdinaryPole.{split_pole,table,partner}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
