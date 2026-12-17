@@ -47,3 +47,23 @@ X229/line submitted as 33305111 and the five data rows have been verified and re
 ## 2026-12-16 16:05 EST · X229/pull 33300485
 
 PlaceMixtureJCheck exhausted 192 GiB with no mathematical verdict. Next run uses the final documented branch plus upstream 21 proofs to avoid another recalculation when merging. Await those caches. Stripped log, status and accounting in swarm/X229/scratch/pull-33300485.txt.
+
+## 2026-12-16 16:30 EST · X229/line 33305111
+
+The two direct linear mixture checks at ea5c99e both passed with propext only. Job 33315515 will check the applications using the joint upstream tree. Stripped log, status and accounting in swarm/X229/scratch/line-33305111.txt.
+
+## 2026-12-16 18:02 EST · X229/half 33302530
+
+The separate half-speed calculation hit its three-hour time limit. No verdict. The combined job 33315515 already includes this calculation on the current revision with eight hours. Stripped log, status and accounting in swarm/X229/scratch/half-33302530.txt.
+
+## 2026-12-16 19:39 EST · X229/joint 33315515
+
+The half-speed and linear checks built, including PEnd and KEnd. The two determinant proofs in PlaceMixtureJCheck reached the configured heartbeat limit. Reuse this build for the same comparisons with more heartbeats. Stripped log, status and accounting in swarm/X229/scratch/joint-33315515.txt.
+
+## 2026-12-16 19:40 EST · ORCH
+
+I submitted X229/det at fbab67f as 33342476 with 1024 GiB and 12:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-16 23:22 EST · X229/det 33342476
+
+All eight axiom checks passed, including ParticularPlaces.proof and the four local exclusions of statement 21, at fbab67f. Both determinants succeeded with the higher heartbeat allowance. Stripped log, status and accounting in swarm/X229/scratch/det-33342476.txt.
