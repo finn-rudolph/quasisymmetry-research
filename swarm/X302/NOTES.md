@@ -1,6 +1,5 @@
-STATUS 07:08 | now: ORCH please copy QS.Proofs.CubicExampleGeometry at 17c4cc3 only | since last: found P4 shortcut via M205 | next: specialize existing jets with pD and Yc identically zero
+STATUS 07:15 | now: final verification | since last: witness 24 proved at dc0d5aa, nine axiom queries and the controls passed | next: record the targeted build and hand off to ORCH
 
-Use X264 conic and Scaled.subst, X299 analytic and full_zero, and the
-orbit and modes_mem approach of X296 at 3bb6666. Its proof statements
-fix the positive root, so no X296 sources needed. X179's profile solution
-has I₄ = −n/72. No generated inputs or tables planned.
+ORCH copied X299 geometry at 89cff81. Use X264's conic and recover k²
+from b₂₂ at every center as in X296. M205 and Packed.rewriteAll give a
+small direct P4 check. No pending calculations or generated data.
