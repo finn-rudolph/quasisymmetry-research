@@ -1,0 +1,77 @@
+cluster_out.py copy of job 33423796 (request X271/split), 12-17 11:00 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33423796|X271-split|mit_preemptable|OUT_OF_MEMORY|0:125|01:14:03|08:00:00|2026-12-17T09:42:02|2026-12-17T10:56:05|0|node2630|2|240G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X271/split/slurm-%j.out
+33423796.batch|batch||OUT_OF_MEMORY|0:125|01:14:03||2026-12-17T09:42:02|2026-12-17T10:56:05||node2630|2||251658680K||
+33423796.extern|extern||COMPLETED|0:0|01:14:04||2026-12-17T09:42:02|2026-12-17T10:56:06||node2630|2||||
+
+== Slurm log slurm-33423796.out (5199 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X271/split/slurm-33423796.out
+host node2630 job 33423796 restart 0 start 2026-12-17T09:42:13-05:00 checkout e517e0986: swarm/ORCH/cluster/pressure_merged.sh X271 03c97a82356f87f6951d8a7ee34fed3787003ff6 targets split
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X271/split 03c97a82356f87f6951d8a7ee34fed3787003ff6, attempt run-33423796-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33417896, 2 threads, address limit (KiB) unlimited
+Building QS.Proofs.AlgStarDirect
+warning: QS/Proofs/AlgFastBranchConormal.lean:84:29: This simp argument is unused:
+  map_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [a, map_ofNat, map_add, map_mul, map_sub, hH, u.val.i, u.val.rate, u.val.y]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/AlgFastBranchConormal.lean:88:29: This simp argument is unused:
+  map_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [b, map_ofNat, map_add, map_mul, map_pow, u.val.i, u.val.y]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [7765/7795] Replayed QS.Proofs.AlgFastBranchLinear
+warning: QS/Proofs/AlgFastBranchLinear.lean:65:15: This simp argument is unused:
+  map_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_add, map_mul, map_ofNat, map_neg] at he
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [7798/7853] Replayed QS.Proofs.AlgFastBranchSaddle
+warning: QS/Proofs/AlgFastBranchSaddle.lean:298:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [7802/7853] Replayed QS.Proofs.AlgFastBranchSites
+warning: QS/Proofs/AlgFastBranchSites.lean:67:4: Unused tactic linter: `all_goals` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/AlgFastBranchSites.lean:78:70: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/AlgFastBranchSites.lean:78:70: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [7820/7853] Replayed QS.Proofs.AlgFastBranchPaths
+warning: QS/Proofs/AlgFastBranchPaths.lean:66:64: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [7844/7853] Replayed QS.Proofs.AlgFastBranchMSpecial
+warning: QS/Proofs/AlgFastBranchMSpecial.lean:136:49: This simp argument is unused:
+  smul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_add, f.δ.leibniz, f.δ.map_natCast, add_zero, smul_eq_mul, hd, map_mul, map_natCast, hc,
+    map_zero, zero_mul] at h₀
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [7850/7853] Built QS.Proofs.AlgStarCompute (23s)
+✖ [7852/7853] Building QS.Proofs.AlgStarDirect (4201s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X271/split/run-33423796-0/project/lean-pressure/QS/Proofs/AlgStarDirect.lean -o ~/orcd/scratch/orch/out/X271/split/run-33423796-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/AlgStarDirect.olean -i ~/orcd/scratch/orch/out/X271/split/run-33423796-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/AlgStarDirect.ilean -c ~/orcd/scratch/orch/out/X271/split/run-33423796-0/project/lean-pressure/.lake/build/ir/QS/Proofs/AlgStarDirect.c --setup ~/orcd/scratch/orch/out/X271/split/run-33423796-0/project/lean-pressure/.lake/build/ir/QS/Proofs/AlgStarDirect.setup.json --json
+error: Lean exited with code 137
+Some required targets logged failures:
+- QS.Proofs.AlgStarDirect
+error: build failed
+Command exited with non-zero status 1
+wall 4334.14 s, user 3386.48 s, system 744.21 s, largest process RSS 251963964 KiB
+rc=1 end 2026-12-17T10:56:04-05:00
+[2026-12-17T10:56:04.206] error: Detected 1 oom_kill event in StepId=33423796.batch. Some of the step tasks have been OOM Killed.

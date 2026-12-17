@@ -87,12 +87,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 ### Memory reviews pending
 
-- X271 split the signed equations. X291 introduced balanced sums.
-  X257 separated six coefficients and X245 specialized before solving.
-  Test all four on the cluster. X309 implements X271’s suggested
-  simplification for X292. X308 balanced the sum in 21. X273 separates
-  the parameter terms of M in ClockProfileIdentity. All keep the same targets.
-  Favor the simplest passing versions. Compare measured time as well as memory.
+- Compare the pending calculations of X291, X257, X245, X308 and X273
+  with the earlier checks below. Favor the simplest passing versions.
+  Compare time and memory. No more tuning for X271, X272 or X309.
 
 ### Integration and handoffs
 
@@ -136,7 +133,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - [X271’s referee](../X271/REVIEW.md) at `783d0ee` accepted both signed
   products of 20, the common test for 13 and 20 and the reuse in X309.
   The user approves the direct proof at `fb229e0` even with the 364 GB
-  peak in 33419023. X271/split 33423796 is a measurement only.
+  peak in 33419023. The optional split 33423796 failed in 240 GiB
+  after more time than the successful combined proof. Keep the latter.
   Include AlgStarDirect, AlgStarAxes, X275’s mixed test and generators
   in the calculation index. Preserve X276 and both signed imports.
   X272 received all twelve common modules from `4639910` at `f745a98`.
