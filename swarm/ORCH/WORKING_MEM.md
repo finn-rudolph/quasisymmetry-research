@@ -105,9 +105,12 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X293 and X294 received 73 and 76 modules from X292 at `298b5e3`.
   X304 handles the two Prepared charts. Its test for 13 passed.
   Await X304/section 33405668 at `4688d68` for AlgLargeTiltRowsCheck.
-  X305 handles the common series classification. Send X306 the frame
-  and edge modules from X293 at `9c7b21c` and its updated interfaces.md
-  and edge_guards.py at `e4e1ba6`. X307 will connect the five inputs in the shared proof.
+  X305 handles the origin. Reserve one QS/Data/LargeTiltSeries.lean
+  row from X305/REGISTER.md once committed. X306 handles the second
+  endpoint using X293’s guard reductions at `e4e1ba6`. Both use
+  the common frame at `9c7b21c`. X293’s review at `318428f` accepts
+  the reduction conditional on five inputs. X307 will connect them
+  once X292 and X304–X306 have supplied their lemmas.
 - X271/direct2 33392623 at `1db30a1` uses 33341256 after the direct
   eleventh-order test exhausted 768 GiB. X271 already has X275’s mixed
   products and X276’s four N modules. Return X271’s completed signed tests
