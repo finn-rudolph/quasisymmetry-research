@@ -60,21 +60,30 @@ theorem table (h : LinearTilt u v r y) (hc : checks = true) (ha : ¬u.present 1 
   subst a
   exact Or.inr (Or.inr ⟨by rw [hd,hy]; ring,divergent hb hr hy he⟩)
 
-theorem negative_false {t L : ℂ} (ht : u.Coeff t L) (hb : u.B = 0)
+/-- The negative root cannot occur under the logarithmic comparison.
+The real part gives a positive quadratic even before proving B = 0. -/
+theorem negative_false {t L : ℂ} (ht : u.Coeff t L)
     (hr : r^2 = -1/9) (he : profile u 1 r 0 a = 0) : False := by
+  have hc : u.C₀ = (324*u.Δ^2 + 234*u.Δ + 79)/162 - u.B^2 := by
+    rw [profile,show r^4 = (r^2)^2 by ring,hr] at he
+    linear_combination -he/6
   have hf := ht.profile
-  have hg := u.real_g.mpr hb
-  rw [ht.real_C hg,mul_zero,sub_zero,negative hb hr he,u.Δ_eq,hb,mul_zero,sub_zero] at hf
-  have hn : 50*u.g^2+2*u.g+16/27 = 0 := by linear_combination hf
-  have hgr : (u.g.re : ℂ) = u.g := by
-    rw [Complex.re_eq_add_conj,hg]
-    ring
-  rw [← hgr] at hn
-  have hq : 50*u.g.re^2+2*u.g.re+16/27 = 0 := by
+  rw [hc,g] at hf
+  have hs := congrArg (starRingEnd ℂ) hf
+  have hb : conj u.B = u.B := Complex.conj_ofReal _
+  have hx : conj u.Δ = u.Δ := by rw [Curve.Δ,map_sub,Complex.conj_ofReal,Complex.conj_ofReal]
+  have hl : conj u.C₂₁ = u.C₂₁ := Complex.conj_ofReal _
+  simp only [map_sub,map_mul,map_add,map_pow,map_one,map_ofNat,map_div₀,map_neg,
+    Complex.conj_I,hb,hx,hl] at hs
+  have hh : 50*(-(u.Δ+1/2)/3)^2 + 2*(-(u.Δ+1/2)/3) + 16/27 + 4/9*u.B^2 = 0 := by
+    linear_combination (hf+hs)/2 + 58/9*u.B^2*Complex.I_sq
+  let z : ℝ := -((u.d.profiles.b 0 2-u.d.profiles.b 2 0)+1/2)/3
+  have hq : 50*z^2+2*z+16/27+4/9*(u.d.profiles.b 1 1)^2 = 0 := by
     apply Complex.ofReal_injective
+    unfold z
     push_cast
-    exact hn
-  nlinarith [sq_nonneg (50*u.g.re+1)]
+    exact hh
+  nlinarith [sq_nonneg (50*z+1),sq_nonneg (u.d.profiles.b 1 1)]
 
 end Linear
 

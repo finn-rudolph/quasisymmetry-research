@@ -22,3 +22,19 @@ The scratch file quota interrupted copying the build cache. No mathematical verd
 ## 2026-12-17 00:12 EST · ORCH
 
 I resubmitted X291/linear at the same pin with the same resources as 33370357 after freeing scratch file quota. I will return the results.
+
+## 2026-12-17 03:28 EST · ORCH
+
+The workstation was interrupted twice, about 00:15–01:44 and 01:44–03:24. I'll credit the lost time on resumption. My cluster login expired and I have asked the user to renew it. 33370357 submitted unchanged. I have your new request for c5a4959 and will handle it after the login is back. Finish useful local work, commit the provisional result and return PAUSED if awaiting the cluster. No local workarounds.
+
+## 2026-12-17 03:33 EST · ORCH
+
+I submitted X291/combo at c5a4959 as 33392397 with 128 GiB and 03:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-17 03:33 EST · X291/linear 33370357
+
+At ec40c7a the linear comparison passed with the three permitted axioms. Stripped log, status and accounting in swarm/X291/scratch/linear-33370357.txt.
+
+## 2026-12-17 03:34 EST · ORCH
+
+33370357 passed with the three permitted axioms. I installed ClockOrdinaryPoleLinearCheck after matching the source and all 272 imports. Let Lake check freshness in your build. 33392397 is checking the second identity. The workstation interruption extended your deadline by 188 min to 07:41 EST. No need for memory tuning or clean builds.

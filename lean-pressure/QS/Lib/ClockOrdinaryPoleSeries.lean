@@ -33,7 +33,7 @@ theorem ev_C (u : Curve) (a : ℂ) : ev u (C a) = c a := eval₂_C _ _
 
 theorem ev_mem (p : Polynomial ℂ) : ev u p ∈ u.E := by
   induction p using Polynomial.induction_on with
-  | C a => rw [ev_C]; exact memC _ _
+  | C a => rw [ev_C]; exact C_mem _ _
   | add p r hp hr => rw [map_add]; exact add_mem hp hr
   | monomial n a h =>
     rw [pow_succ,← mul_assoc,map_mul,ev_X]
@@ -44,9 +44,9 @@ theorem ev_reg (p : Polynomial ℂ) : ev u p ∈ w.reg := by
   induction p using Polynomial.induction_on with
   | C a => rw [ev_C]; exact w.const _
   | add p r hp hr => rw [map_add]; exact w.reg.add_mem hp hr
-  | monomial n a h =>
+  | monomial n a ih =>
     rw [pow_succ,← mul_assoc,map_mul,ev_X]
-    exact w.reg.mul_mem h (q_small h).regular
+    exact w.reg.mul_mem ih (q_small h).regular
 
 theorem q_D (u : Curve) : LaurentSeries.derivative ℂ (q u) = -u.P*q u := by
   rw [q,TaylorField.derivative_inv u.nk,k_D]

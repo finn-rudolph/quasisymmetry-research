@@ -17,6 +17,7 @@ public import QS.Lib.ClockEndBalanceReverseLarge
 public import QS.Lib.ClockEndBalanceFullLarge
 public import QS.Lib.ClockEndBalanceCoupledLarge
 public import QS.Lib.ClockEndBalanceInnerLarge
+public import QS.Lib.ClockOrdinaryPolePending
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
@@ -166,7 +167,8 @@ theorem finite_bounds : u.FiniteBounds := by
 
 /-- J §1, including the three linear rows before the mixed test. -/
 theorem ordinary_table (ha : ¬ u.present 1 1) (hb : u.B = 0) (hc : u.C₂₁ = 0)
-    (v : Place) (hv : v.o u.z = 0) (hk : v.o u.k < 0) : u.OrdinaryTable := sorry
+    (v : Place) (hv : v.o u.z = 0) (hk : v.o u.k < 0) : u.OrdinaryTable :=
+  OrdinaryPole.table ⟨hv,hk⟩ OrdinaryPole.steep_check OrdinaryPole.Linear.verified ha hb hc
 
 theorem small_regular (h : u.SmallType) (ha : ¬ u.present 1 1) : u.NoPole := by
   intro v hv
@@ -184,6 +186,7 @@ theorem no_second_regular (h : u.Full) (ha : ¬ u.present 1 1)
 /-- L §1 and M part 3. Includes cancellation of the first two polar terms. -/
 theorem ordinary_partner (h : u.Full) (ha : u.present 1 1 ∨ u.present 2 2)
     (v : Place) (hv : v.o u.z = 0)
-    (hk : v.o u.k < 0) : u.AtPole v := sorry
+    (hk : v.o u.k < 0) : u.AtPole v :=
+  OrdinaryPole.partner ⟨hv,hk⟩ OrdinaryPole.steep_check OrdinaryPole.Linear.verified h ha
 
 end QS.ClockCurve.Curve
