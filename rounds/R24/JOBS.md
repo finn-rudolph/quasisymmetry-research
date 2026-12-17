@@ -994,3 +994,8 @@ report).
 | 12-17 05:22 | X289/direct | REQ | - | cde1051. Verify all four direct checks after removing zero coefficients, plus the signed application interrupted at the local scheduling limit. Requested 4 cores, 256 GiB, 06:00:00. |
 | 12-17 05:22 | X289/direct | SUB | 33401622 | cde1051, targeted cached pressure build, 4 cores and 256 GiB, 06:00:00 on mit_preemptable. |
 | 12-17 05:35 | X289/direct | OUT | 33401622 | FAILED (exit 1:0) on mit_preemptable, node2312, 4 cores, 256G; start 12-17 05:31, end 12-17 05:31, elapsed 4 s (limit 06:00:00); no restart; batch step peak 0.18 GB. No gen_solve output in the log; it ends: `msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)`; shell_job rc=1. Logs `rounds/R24/cluster_out/X289_direct/direct_33401622.txt`. The launcher checked the wrong parent label and stopped before Lake. Retrying the identical pin with the correct parent label. |
+| 12-17 05:35 | X289/direct | SUB | 33402585 | cde1051, targeted cached pressure build, 4 cores and 256 GiB, 06:00:00 on mit_preemptable. |
+| 12-17 05:36 | X294/order | NOTE | 33400019 | Removed the redundant .lake/build of run-33400019-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-17 05:36 | X293/frameLog | NOTE | 33400066 | Removed the redundant .lake/build of run-33400066-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-17 05:36 | X273/stages2 | NOTE | 33398609 | Removed the redundant .lake/build of run-33398609-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-17 05:36 | X289/residue | NOTE | 33398366 | Removed the redundant .lake/build of run-33398366-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
