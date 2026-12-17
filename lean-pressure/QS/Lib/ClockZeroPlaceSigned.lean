@@ -163,8 +163,8 @@ theorem checks_ok {ts : List Term} (hh : checks W rs m ts f = true)
   have hk : Y 0*Y 1 = 1 := one_mul 1
   have hn' : Y 2*Y 3 = 1 := hn
   have hj' : Y 19^2 = -1 := hj
-  rw [← Formula.eval_poly Y hh.1.2,← reduce_eval Y hk hn' hj',← hh.2,
-    reduce_eval Y hk hn' hj',Formula.eval_poly _ hh.1.1.2]
+  rw [← Formula.eval_poly Y hh.1.2,← compact_val Y hk hn' hj',← hh.2,
+    compact_val Y hk hn' hj',Formula.eval_poly _ hh.1.1.2]
   exact combine_zero hi h19 hl hh.1.1.1 hz
 
 end Code

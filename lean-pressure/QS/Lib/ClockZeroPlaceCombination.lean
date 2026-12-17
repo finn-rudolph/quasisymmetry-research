@@ -31,7 +31,7 @@ def combine (W : ℕ → Vec) (m : Model) (ts : List Term) :=
 def checks (W : ℕ → Vec) (rs : List Vec) (m : Model) (ts : List Term) (f : Formula) :=
   let g := combine W m ts
   ts.all (Term.ok W rs) && g.safe && f.safe &&
-    decide (PressurePlace.Face.reduce g.poly = PressurePlace.Face.reduce f.poly)
+    decide (compact g.poly = compact f.poly)
 
 namespace Second
 

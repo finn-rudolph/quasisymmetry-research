@@ -40,6 +40,16 @@ theorem src_val (m : Model) (y : ℕ → ℂ) :
 variable {m : Model} {p : CPoly} {f : Formula} {u : Curve} {v : Place}
   {l : Scales} {W : ℕ → Vec} {rs : List Vec} {a : Vec} {z : ℕ → Ser} {y : ℕ → ℂ}
 
+theorem compact_val (y : ℕ → ℂ) (hk : y 0 * y 1 = 1) (hn : y 2 * y 3 = 1)
+    (hj : y 19 ^ 2 = -1) (p : CPoly) : eval y (compact p) = eval y p := by
+  have hf (l : CPoly) :
+      eval y (l.filter fun t => decide (t.1 ≠ 0)) = eval y l := by
+    induction l with
+    | nil => rfl
+    | cons t l ih =>
+      by_cases he : t.1 = 0 <;> simp [List.filter_cons,he,eval_cons,ih]
+  rw [compact,hf,reduce_eval y hk hn hj]
+
 theorem reads_ok (hh : reads m p f = true) (y : ℕ → ℂ)
     (hk : y 0 * y 1 = 1) (hn : y 2 * y 3 = 1) (hj : y 19 ^ 2 = -1) :
     eval (vals y (m.x.val y) (m.p.val y) (m.q.val y)
@@ -47,7 +57,7 @@ theorem reads_ok (hh : reads m p f = true) (y : ℕ → ℂ)
   simp only [reads,Bool.and_eq_true,decide_eq_true_eq] at hh
   rw [← src_val,← val_substitute y (src m) hh.1.1.1,
     ← Formula.eval_poly _ hh.1.1.2,← Formula.eval_poly _ hh.1.2,
-    ← reduce_eval y hk hn hj,hh.2,reduce_eval y hk hn hj]
+    ← compact_val y hk hn hj,hh.2,compact_val y hk hn hj]
 
 theorem vals_params {j : ℂ} (hj : y 19 = j) (r s t d a b R S T D U V : ℂ) :
     vals (params y j r s t d a b) R S T D U V = vals y R S T D U V := by

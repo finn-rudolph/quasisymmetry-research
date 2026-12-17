@@ -73,9 +73,13 @@ def Plug (m : Model) (p : CPoly) := substitute (src m) 45 p
 
 def guards (p : CPoly) : Bool := p.all fun e => decide (e.2 < 256^45)
 
+/-- The j=0 factor of the rising jet produces literal zero coefficients.
+Merge drops cancelling pairs but can keep an isolated zero. -/
+def compact (p : CPoly) := (PressurePlace.Face.reduce p).filter fun e => decide (e.1 ≠ 0)
+
 def reads (m : Model) (p : CPoly) (f : Formula) : Bool :=
   guards p && (Plug m p).safe && f.safe &&
-    decide (PressurePlace.Face.reduce (Plug m p).poly = PressurePlace.Face.reduce f.poly)
+    decide (compact (Plug m p).poly = compact f.poly)
 
 def raw (p : CPoly) (f : Formula) : Bool :=
   p.all (fun e => decide (e.2 < 256^19)) && reads model p f
