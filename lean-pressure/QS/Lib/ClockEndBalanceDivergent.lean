@@ -6,6 +6,8 @@ public import QS.Lib.ClockEndBalanceInner
 public import QS.Lib.ClockEndBalanceOpposite
 public import QS.Lib.ClockEndBalanceMiddleRows
 public import QS.Lib.ClockEndBalanceSlowLast
+import QS.Lib.ClockDivergentApply
+import QS.Lib.ClockDivergentCheck
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -30,19 +32,22 @@ include h
 /-- X152 I §3, H³ in H⁶ C₄₂, third match. -/
 theorem third_raw (hs : s = 1) (hr : w.index u.k = 3/4) (ht : t^2 = -11/8)
     (J : IntegerJet w 1 3) (hjet : J.Ready (u.Y/u.k)) (hm : ¬u.present 1 1 ∧ ¬u.present 2 2) :
-    93*t*u.n^2/320 = 0 := sorry
+    93*t*u.n^2/320 = 0 :=
+  Divergent.third_of_test Divergent.tests.1 h hs hr ht hjet hm
 
 /-- X152 I §3, H³ in H⁶ C₄₂, second match. -/
 theorem second_integer (hs : s = 1) (hr : w.index u.k = 2/3) (ht : t^2 = -1/6)
     (hb : b ≠ 0) (he : 3*b = t*(t^2+1))
     (J : IntegerJet w 1 3) (hjet : J.Ready (u.Y/u.k)) (hm : ¬u.present 1 1)
     (h₂ : J.Good (u.cosMode 2 2/(u.K*u.k))) :
-    31*t*u.n^2/162 = 0 := sorry
+    31*t*u.n^2/162 = 0 :=
+  Divergent.second_of_test Divergent.tests.2.1 h hs hr ht he hjet hm h₂
 
 /-- X152 I §3, H³ in H⁶ C₄₂, exceptional unmatched rate. -/
 theorem seven_raw (hs : s = 1) (hr : w.index u.k = 7/16) (ht : t^2 = 1/32)
     (J : IntegerJet w 1 3) (hjet : J.Ready (u.Y/u.k)) (hm : ¬u.present 1 1 ∧ ¬u.present 2 2) :
-    10395*t*u.n^2/16384 = 0 := sorry
+    10395*t*u.n^2/16384 = 0 :=
+  Divergent.seven_of_test Divergent.tests.2.2 h hs hr ht hjet hm
 
 theorem exclude {l d : ℂ} (hl : l ≠ 0) (hd : d ≠ 0) : l*t*u.n^2/d ≠ 0 :=
   div_ne_zero (mul_ne_zero (mul_ne_zero hl h.nt) (pow_ne_zero 2 u.nn)) hd

@@ -1,0 +1,76 @@
+cluster_out.py copy of job 33298002 (request X245/q5), 12-16 14:23 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33298002|X245-q5|mit_preemptable|FAILED|1:0|00:02:49|03:00:00|2026-12-16T14:19:03|2026-12-16T14:21:52|0|node2318|2|380G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X245/q5/slurm-%j.out
+33298002.batch|batch||FAILED|1:0|00:02:49||2026-12-16T14:19:03|2026-12-16T14:21:52||node2318|2||4334824K||
+33298002.extern|extern||COMPLETED|0:0|00:02:49||2026-12-16T14:19:03|2026-12-16T14:21:52||node2318|2||||
+
+== Slurm log slurm-33298002.out (3397 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X245/q5/slurm-33298002.out
+host node2318 job 33298002 restart 0 start 2026-12-16T14:19:05-05:00 checkout 6e261315e: swarm/ORCH/cluster/pressure_merged.sh X245 28346e74fae940a2b2c2906b78e6266688bdc2a4 targets
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X245/q5 28346e74fae940a2b2c2906b78e6266688bdc2a4, attempt run-33298002-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33285112, 2 threads, address limit (KiB) unlimited
+Building QS.Data.ClockHarmonicMatchedLast
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7599/7623] Replayed QS.Lib.PressureQuarticKeySound
+warning: QS/Lib/PressureQuarticKeySound.lean:80:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:103:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:115:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:126:86: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:227:42: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:296:46: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✖ [7603/7623] Building QS.Lib.ParticularPlaceCurve (49ms)
+error: unknown system error -122 (error code: 122)
+✖ [7623/7643] Building QS.Lib.ClockDiskInputWide (48ms)
+error: unknown system error -122 (error code: 122)
+✖ [7625/7643] Building QS.Data.ClockDiskInputRowQ4 (12ms)
+error: unknown system error -122 (error code: 122)
+✖ [7631/7661] Building QS.Lib.PlaceProjectionXl (50ms)
+error: unknown system error -122 (error code: 122)
+✖ [7662/7701] Building QS.Data.ClockDiskInputRow52Part1 (14ms)
+error: unknown system error -122 (error code: 122)
+✖ [7674/7701] Building QS.Data.ClockDiskInputRow54Part1 (12ms)
+error: unknown system error -122 (error code: 122)
+Some required targets logged failures:
+- QS.Lib.ActiveClockFieldDeriv
+- QS.Lib.ActiveClockFieldOrder
+- QS.Lib.ParticularConicBounds
+- QS.Lib.ParticularConicCurve
+- QS.Lib.ActiveClockFieldPacked
+- QS.Lib.ActiveClockFieldDifferentials
+- QS.Proofs.DiskRowsStep
+- QS.Proofs.DiskRowsDirect
+- QS.Proofs.DiskRowsRegular
+- QS.Proofs.DiskRowsSmooth
+- QS.Lib.ParticularPlaceCurve
+- QS.Lib.ClockDiskInputWide
+- QS.Data.ClockDiskInputRowQ4
+- QS.Lib.PlaceProjectionXl
+- QS.Data.ClockDiskInputRow52Part1
+- QS.Data.ClockDiskInputRow54Part1
+error: build failed
+Command exited with non-zero status 1
+wall 119.12 s, user 5.29 s, system 5.49 s, largest process RSS 1183608 KiB
+rc=1 end 2026-12-16T14:21:51-05:00

@@ -1,0 +1,43 @@
+Revision 6137aeb6eafa1934c83321b320aa2ac5e2dd2da3
+SW_MEM_GB=5 LEAN_NUM_THREADS=1 swarm/sw lean-pressure X287 lake build QS.Proofs.TransverseInvPath
+Build completed successfully (8143 jobs).
+
+The file lean-pressure/scratch/X287Axioms.lean contained
+
+import QS.Proofs.TransverseInvPath
+
+open QS.RankTransverse.V
+open QS.RankTransverse.V.Fast.Grading
+
+#print axioms radial_row
+#print axioms angular_row
+#print axioms Site.positive
+#print axioms Site.two
+#print axioms chart
+#print axioms Section.component
+#print axioms Section.faithful
+#print axioms Section.projection
+#print axioms embedding
+#print axioms Curve.visit
+#print axioms QS.RankTransverse.V.Path.fast_grading
+#print axioms QS.RankTransverse.V.Path.norm_algebraic
+#print axioms QS.RankTransverse.V.Path.no_other
+#print axioms QS.RankTransverse.V.Path.iso_limit
+#print axioms QS.RankTransverse.V.Path.fast_center
+
+SW_MEM_GB=5 LEAN_NUM_THREADS=1 swarm/sw lean-pressure X287 lake lean scratch/X287Axioms.lean
+'QS.RankTransverse.V.Fast.Grading.radial_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Grading.angular_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Grading.Site.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Grading.Site.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Grading.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Grading.Section.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Grading.Section.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Grading.Section.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Grading.embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Grading.Curve.visit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.fast_grading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.norm_algebraic' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.no_other' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.iso_limit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.fast_center' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

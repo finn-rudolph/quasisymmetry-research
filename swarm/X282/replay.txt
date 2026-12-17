@@ -1,0 +1,33 @@
+X282, internal diagnostic on d894257 with the original order of rules
+in b5cfcce and its correction. No proof imports the diagnostic.
+The failed joint kernel check is preserved at b5cfcce.
+To reproduce from the repository root, use the cached dependencies.
+
+cp swarm/X282/replay.lean lean-pressure/scratch/replay.lean
+SW_MEM_GB=5 swarm/sw lean-pressure X282 lake lean scratch/replay.lean >lean-pressure/scratch/replay.log 2>&1
+swarm/sw run X282 swarm/X282/replay.py lean-pressure/scratch/replay.log
+
+The coefficients below use A = 120 adjusted C42, N = 360 reduced C43
+and M = 12 reduced Q3. The residual is left minus right after the
+factor of 1152, with slots for the sign s, imaginary unit i, profile
+b11 and strength I2. The old bounded residual vanishes by sa = -a
+and the old fast residual by a = 0. Both identities hold on the
+actual data, but the old polynomials did not match term by term.
+
+C42 terms 7811 active 7693
+Derivatives, support and carries passed. Adjusted terms 6384
+Bounded
+A safe, max weight 4 leading terms 601
+N safe, max weight 4 leading terms 172
+M safe, max weight 2 leading terms 72
+Positive quarter, (4A + 5nM)/n^3 = 96l - 108
+Negative half, (A + 8nM)/n^3 = 84a - 432
+Largest sign power with a after profile 7
+Original residual 1024 n^3 a (1+s) (-600-480 n I2-2181 i b11+200 a)
+Corrected residual 0
+Fast
+A safe, max weight 4 leading terms 883
+N safe, max weight 4 leading terms 202
+M safe, max weight 2 leading terms 67
+Original residual 414720 n^3 a
+Corrected residual 0

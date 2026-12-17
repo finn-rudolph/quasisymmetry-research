@@ -1,0 +1,85 @@
+X275 targeted internal checks at 3cda252. Excerpts omit dependency warnings.
+
+Cached Lake builds, QS.Proofs.AlgStarSection and QS.Lib.AlgStarMixedCheck
+Build completed successfully (7861 jobs).
+✔ [6158/6159] Built QS.Lib.AlgStarMixedCheck (1.0s)
+Build completed successfully (6159 jobs).
+
+Generation, including exact multiplication after the two changes of variable
+case 1 scale bits 5158 terms 835 distinct low words 835 products 71697
+case 2 scale bits 20463 terms 3668 distinct low words 3668 products 554185
+AlgStarMixed.lean 24138185 54128eb2de78953ce4690c393293fa47341ab6a1a41b32d3d7618cccc33982fc
+	Command being timed: "swarm/sw run X275 lean-pressure/gen/alg_star_mixed.py"
+	User time (seconds): 66.64
+	System time (seconds): 0.70
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:08.05
+	Maximum resident set size (kbytes): 358528
+	Exit status: 0
+
+Conditional scratch test with all data and both check hypotheses
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Constraints.products' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+	User time (seconds): 63.15
+	System time (seconds): 7.12
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:07.89
+	Maximum resident set size (kbytes): 1755380
+	Exit status: 0
+
+Final first-case scratch test with AlgStarSection, zeroV_check, pure_product.
+This version of Constraints.products has the second check as an explicit hypothesis.
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Mixed.zeroV_check' depends on axioms: [propext]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Mixed.gives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.QS.ParticularAlg.Fast.Branch.Signed.StarSeries.pure_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Constraints.products' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+	User time (seconds): 42.01
+	System time (seconds): 9.48
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:55.33
+	Maximum resident set size (kbytes): 4168380
+	Exit status: 0
+
+swarm/sw run X275 swarm/X275/readback.py
+zeroV 8 rows 71697 term products 882 coefficients all zero
+withPole 11 rows 554185 term products 3811 coefficients all zero
+
+Final targeted cluster verification at 3cda252, job 33343829
+Source  ea5eb9e:rounds/R24/cluster_out/X275_mixed/mixed_33343829.txt
+SHA-256  f71303a9f6d65213bcc8e3ef9b6c8633811b9a421b3f13fe97363aec2a2e08f2
+JobID|State|ExitCode|Elapsed|Restarts|AllocCPUS|ReqMem|MaxRSS
+33343829|COMPLETED|0:0|01:00:49|0|2|128G|
+33343829.batch|COMPLETED|0:0|01:00:49||2||34167580K
+X275/mixed 3cda2520339b83f8f307127579caa5e7704b00cf, attempt run-33343829-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Building QS.Proofs.AlgStarMixed QS.Data.AlgStarMixed
+Build completed successfully (7867 jobs).
+wall 3563.89 s, user 2073.30 s, system 174.47 s, largest process RSS 26719672 KiB
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Mixed.zeroV_check' depends on axioms: [propext]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Mixed.withPole_check' depends on axioms: [propext]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Mixed.gives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Constraints.products' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Target checks X275 3cda2520339b83f8f307127579caa5e7704b00cf passed.
+rc=0 end 2026-12-16T20:59:56-05:00
+
+Cached check on the installed artifacts at 555ede4, unchanged Lean sources
+LEAN_NUM_THREADS=1 swarm/sw lean-pressure X275 lake --no-build build QS.Lib.AlgStarMixedCheck QS.Data.AlgStarMixed QS.Proofs.AlgStarMixed
+All targets up-to-date (7867 jobs).
+LEAN_NUM_THREADS=1 swarm/sw lean-pressure X275 lake lean scratch/X275TargetAxioms.lean
+module
+import QS.Proofs.AlgStarMixed
+import QS.Data.AlgStarMixed
+#print axioms QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Mixed.zeroV_check
+#print axioms QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Mixed.withPole_check
+#print axioms QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Mixed.gives
+#print axioms QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Constraints.products
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Mixed.zeroV_check' depends on axioms: [propext]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Mixed.withPole_check' depends on axioms: [propext]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Mixed.gives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Constraints.products' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

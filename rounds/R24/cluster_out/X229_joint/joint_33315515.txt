@@ -1,0 +1,77 @@
+cluster_out.py copy of job 33315515 (request X229/joint), 12-16 19:39 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33315515|X229-joint|mit_preemptable|FAILED|1:0|02:31:33|08:00:00|2026-12-16T17:05:31|2026-12-16T19:37:04|0|node4301|4|1T||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X229/joint/slurm-%j.out
+33315515.batch|batch||FAILED|1:0|02:31:33||2026-12-16T17:05:31|2026-12-16T19:37:04||node4301|4||285044M||
+33315515.extern|extern||COMPLETED|0:0|02:31:33||2026-12-16T17:05:31|2026-12-16T19:37:04||node4301|4||||
+
+== Slurm log slurm-33315515.out (5922 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X229/joint/slurm-33315515.out
+host node4301 job 33315515 restart 0 start 2026-12-16T17:05:34-05:00 checkout fc329af89: swarm/ORCH/cluster/pressure_merged.sh X229 5c68d403f678d92d3d8cec04446f9c9a5d9081a0 targets joint
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node4301: 4 CPUs are second threads of a core already in the allocation: workers beyond 4 share cores (sbatch --hint=nomultithread asks for whole cores)
+X229/joint 5c68d403f678d92d3d8cec04446f9c9a5d9081a0, attempt run-33315515-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33315336, 4 threads, address limit (KiB) unlimited
+Building QS.Proofs.ParticularPlacePole QS.Proofs.PlaceMixtureJEnd QS.Proofs.ParticularPlaces
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureSinusoid.lean:71:2: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureSinusoid.lean:66:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QS/Proofs/PlaceMixtureSinusoid.lean:71:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QS/Proofs/PlaceMixtureSinusoid.lean:81:2: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixtureSinusoid.lean:81:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [8038/8085] Built QS.Proofs.PlaceMixtureSpinM (19s)
+✔ [8040/8085] Built QS.Proofs.PlaceMixtureSpinEnd (6.7s)
+⚠ [8042/8085] Built QS.Proofs.PlaceMixturePull (8.3s)
+warning: QS/Proofs/PlaceMixturePull.lean:130:2: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/PlaceMixturePull.lean:130:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [8044/8085] Built QS.Proofs.PlaceMixtureSamples (6.9s)
+✔ [8046/8085] Built QS.Proofs.PlaceMixtureSubstitute (6.0s)
+⚠ [8048/8085] Built QS.Proofs.PlaceMixtureSubstFit (8.2s)
+warning: QS/Proofs/PlaceMixtureSubstFit.lean:122:54: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [D₀, val_subF, val, u, data, base, ← hD, mul_comm a, hp.na]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [8050/8085] Built QS.Proofs.PlaceMixtureCoeff (6.4s)
+✔ [8052/8085] Built QS.Proofs.PlaceMixtureSum (5.6s)
+✔ [8054/8085] Built QS.Proofs.PlaceMixturePivot (7.9s)
+✔ [8056/8085] Built QS.Proofs.PlaceMixtureSequence (4.8s)
+⚠ [8058/8085] Built QS.Proofs.PlaceMixtureHalfChart (4.0s)
+warning: QS/Proofs/PlaceMixtureHalfChart.lean:152:98: Unused tactic linter: there are no goals left for `done`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [8060/8085] Built QS.Proofs.PlaceMixturePartner (5.3s)
+✔ [8062/8085] Built QS.Proofs.PlaceMixtureHalfLower (4.7s)
+✔ [8064/8085] Built QS.Proofs.PlaceMixtureHalfSchedule (6.2s)
+✔ [8066/8085] Built QS.Proofs.PlaceMixtureLineLower (6.4s)
+✔ [8068/8085] Built QS.Proofs.PlaceMixtureLineCheck (506s)
+✔ [8070/8085] Built QS.Proofs.PlaceMixtureKEnd (6.4s)
+✔ [8072/8085] Built QS.Proofs.PlaceMixtureHalfCheck (916s)
+✔ [8074/8085] Built QS.Proofs.PlaceMixturePEnd (5.4s)
+✖ [8076/8085] Building QS.Proofs.PlaceMixtureJCheck (8607s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X229/joint/run-33315515-0/project/lean-pressure/QS/Proofs/PlaceMixtureJCheck.lean -o ~/orcd/scratch/orch/out/X229/joint/run-33315515-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/PlaceMixtureJCheck.olean -i ~/orcd/scratch/orch/out/X229/joint/run-33315515-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/PlaceMixtureJCheck.ilean -c ~/orcd/scratch/orch/out/X229/joint/run-33315515-0/project/lean-pressure/.lake/build/ir/QS/Proofs/PlaceMixtureJCheck.c --setup ~/orcd/scratch/orch/out/X229/joint/run-33315515-0/project/lean-pressure/.lake/build/ir/QS/Proofs/PlaceMixtureJCheck.setup.json --json
+error: QS/Proofs/PlaceMixtureJCheck.lean:31:2: (kernel) deterministic timeout
+error: QS/Proofs/PlaceMixtureJCheck.lean:34:2: (kernel) deterministic timeout
+Some required targets logged failures:
+- QS.Proofs.PlaceMixtureJCheck
+error: build failed
+Command exited with non-zero status 1
+wall 9023.68 s, user 10035.07 s, system 1119.14 s, largest process RSS 282368712 KiB
+rc=1 end 2026-12-16T19:37:04-05:00

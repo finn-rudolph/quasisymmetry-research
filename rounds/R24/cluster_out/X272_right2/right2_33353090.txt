@@ -1,0 +1,78 @@
+cluster_out.py copy of job 33353090 (request X272/right2), 12-16 22:38 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33353090|X272-right2|mit_preemptable|OUT_OF_MEMORY|0:125|00:56:30|08:00:00|2026-12-16T21:40:32|2026-12-16T22:37:02|0|node1620|2|128G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X272/right2/slurm-%j.out
+33353090.batch|batch||OUT_OF_MEMORY|0:125|00:56:30||2026-12-16T21:40:32|2026-12-16T22:37:02||node1620|2||134216824K||
+33353090.extern|extern||COMPLETED|0:0|00:56:31||2026-12-16T21:40:32|2026-12-16T22:37:03||node1620|2||||
+
+== Slurm log slurm-33353090.out (5820 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X272/right2/slurm-33353090.out
+host node1620 job 33353090 restart 0 start 2026-12-16T21:40:34-05:00 checkout a9347576d: swarm/ORCH/cluster/pressure_merged.sh X272 9f19ad1fd355b34272129f472038d2caa953713c targets right2
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node1620: 2 CPUs are second threads of a core already in the allocation: workers beyond 2 share cores (sbatch --hint=nomultithread asks for whole cores)
+X272/right2 9f19ad1fd355b34272129f472038d2caa953713c, attempt run-33353090-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33341383, 2 threads, address limit (KiB) unlimited
+Building QS.Proofs.TransverseCenterRightDirect
+⚠ [7813/7843] Built QS.Proofs.AlgFastBranchSaddle (15s)
+warning: QS/Proofs/AlgFastBranchSaddle.lean:298:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [7815/7843] Built QS.Proofs.AlgFastBranchModel (15s)
+✔ [7817/7843] Built QS.Proofs.AlgFastBranchSpectrum (8.4s)
+⚠ [7819/7843] Built QS.Proofs.AlgFastBranchSites (12s)
+warning: QS/Proofs/AlgFastBranchSites.lean:67:4: Unused tactic linter: `all_goals` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/AlgFastBranchSites.lean:78:70: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/AlgFastBranchSites.lean:78:70: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [7821/7843] Built QS.Proofs.AlgFastBranchHorizon (12s)
+✔ [7823/7843] Built QS.Proofs.AlgFastBranchModes (10s)
+✔ [7824/7863] Built QS.Proofs.AlgFastBranchLowRow (7.9s)
+✔ [7826/7869] Built QS.Proofs.AlgSignedLiftJets (8.0s)
+⚠ [7830/7869] Built QS.Proofs.AlgFastBranchPaths (11s)
+warning: QS/Proofs/AlgFastBranchPaths.lean:66:64: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+✔ [7831/7869] Built QS.Proofs.AlgFastBranchHigh (7.8s)
+✔ [7834/7869] Built QS.Lib.AlgStarJet (7.1s)
+✔ [7836/7869] Built QS.Proofs.AlgFastBranchNormalize (9.0s)
+✔ [7838/7869] Built QS.Proofs.AlgFastBranchRestrict (15s)
+✔ [7840/7869] Built QS.Proofs.AlgFastBranchBoundary (14s)
+✔ [7841/7869] Built QS.Proofs.AlgSignedLift (7.9s)
+✔ [7844/7869] Built QS.Proofs.AlgFastBranchM (7.4s)
+✔ [7846/7869] Built QS.Proofs.AlgSignedLiftSection (10s)
+✔ [7848/7869] Built QS.Proofs.AlgFastBranchMTests (16s)
+✔ [7850/7869] Built QS.Proofs.AlgFastBranchMBands (9.4s)
+✔ [7852/7869] Built QS.Proofs.AlgFastBranchMScale (10s)
+✔ [7854/7869] Built QS.Proofs.AlgFastBranchMSign (12s)
+✔ [7856/7869] Built QS.Proofs.AlgFastBranchMExtract (17s)
+✔ [7858/7869] Built QS.Proofs.AlgFastBranchMPole (7.7s)
+⚠ [7860/7869] Built QS.Proofs.AlgFastBranchMSpecial (12s)
+warning: QS/Proofs/AlgFastBranchMSpecial.lean:136:49: This simp argument is unused:
+  smul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_add, f.δ.leibniz, f.δ.map_natCast, add_zero, smul_eq_mul, hd, map_mul, map_natCast, hc,
+    map_zero, zero_mul] at h₀
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [7862/7869] Built QS.Proofs.AlgStarSection (8.1s)
+✔ [7864/7869] Built QS.Proofs.AlgStarField (7.0s)
+✔ [7866/7869] Built QS.Proofs.TransverseCenterSolver (7.6s)
+✖ [7868/7869] Building QS.Proofs.TransverseCenterRightDirect (2426s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X272/right2/run-33353090-0/project/lean-pressure/QS/Proofs/TransverseCenterRightDirect.lean -o ~/orcd/scratch/orch/out/X272/right2/run-33353090-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/TransverseCenterRightDirect.olean -i ~/orcd/scratch/orch/out/X272/right2/run-33353090-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/TransverseCenterRightDirect.ilean -c ~/orcd/scratch/orch/out/X272/right2/run-33353090-0/project/lean-pressure/.lake/build/ir/QS/Proofs/TransverseCenterRightDirect.c --setup ~/orcd/scratch/orch/out/X272/right2/run-33353090-0/project/lean-pressure/.lake/build/ir/QS/Proofs/TransverseCenterRightDirect.setup.json --json
+error: Lean exited with code 137
+Some required targets logged failures:
+- QS.Proofs.TransverseCenterRightDirect
+error: build failed
+Command exited with non-zero status 1
+wall 3329.62 s, user 1328.18 s, system 1988.48 s, largest process RSS 133666424 KiB
+rc=1 end 2026-12-16T22:37:01-05:00
+[2026-12-16T22:37:01.838] error: Detected 1 oom_kill event in StepId=33353090.batch. Some of the step tasks have been OOM Killed.

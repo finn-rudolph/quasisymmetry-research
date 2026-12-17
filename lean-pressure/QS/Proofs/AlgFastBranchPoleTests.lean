@@ -2,6 +2,12 @@ module
 
 public import QS.Proofs.AlgFastBranchVertical
 public import QS.Proofs.AlgFastConicFinish
+import QS.Proofs.AlgAngleAxis
+import QS.Proofs.AlgVerticalLine
+import QS.Proofs.AlgVerticalBeta
+import QS.Proofs.AlgStation
+import QS.Proofs.AlgIsolatedParticular
+import Mathlib.Tactic.NormNum
 
 /-! Outstanding projective tests for X153 P, with precisely the
 two stationary leading terms changed as in X158 §2. All the
@@ -34,14 +40,15 @@ theorem Angle.moving (f : FiniteFace (polar h) v) (g : Angle (polar h) v)
 
 /-- The two zero-velocity points of A with v²=1. -/
 theorem Angle.axis (f : FiniteFace (polar h) v) (g : Angle (polar h) v)
-    (ht : v.At ((polar h).v^2) 1) (hb : v.Small (polar h).B) : False := sorry
+    (ht : v.At ((polar h).v^2) 1) (hb : v.Small (polar h).B) : False :=
+  Conic20.Axis.exclude f g ht hb
 
 /-- Isotropic direction with both p and X present. -/
 theorem Isotropic.tilt {u : Signed (polar h)} (f : FiniteFace (polar h) v)
     (g : Isotropic v u) (hx : ¬ v.Small (polar h).x) : False := sorry
 
 /-- Two successive leading systems at the isolated T direction. -/
-theorem Isolated.exclude (g : Isolated (polar h) v) : False := sorry
+theorem Isolated.exclude (g : Isolated (polar h) v) : False := Conic20.isolated g
 
 /-- The starting place in X153 L has unbounded norm at generic k. -/
 theorem LargeTilt.exclude (g : LargeTilt (polar h) v) : False := sorry
@@ -49,7 +56,9 @@ theorem LargeTilt.exclude (g : LargeTilt (polar h) v) : False := sorry
 /-- Rank-four test on the moving vertical line. -/
 theorem Vertical.line (g : Vertical (polar h) v (polar h).α) (j : ℂ) (hj : j^2 = -1)
     (hs : v.At (LaurentSeries.derivative ℂ (polar h).β/(polar h).α^2) (2*j))
-    (hb : ¬ v.At ((polar h).β/(polar h).α) (-j)) : False := sorry
+    (hb : ¬ v.At ((polar h).β/(polar h).α) (-j)) : False := by
+  let _ := hj
+  exact Conic20.moving_vertical g (Conic20.nonfixed hs hb)
 
 /-- Isolate the vertical y-axis over the place and restrict the
 scaled derivation to its local ring. Here the other branches through
@@ -68,17 +77,27 @@ theorem Vertical.fixed (g : Vertical (polar h) v (polar h).α) (j : ℂ) (hj : j
 
 /-- The cyclic leading equations at the pure beta direction. -/
 theorem Vertical.beta (g : Vertical (polar h) v (polar h).β)
-    (ha : v.Small ((polar h).α/(polar h).β)) : False := sorry
+    (ha : v.Small ((polar h).α/(polar h).β)) : False := Conic20.BetaChart.exclude g ha
 
 /-- Weight-seven evaluations and the corresponding principal
 derivative, with λ=2/3. -/
 theorem Station.first (f : FiniteFace (polar h) v) (g : Station (polar h) v 0 (2/3) (-145/117)) :
-    Leading (polar h) v (residual d s) (2/3) (-4096*(1+ -145/117)/243) := sorry
+    Leading (polar h) v (residual d s) (2/3) (-4096*(1+ -145/117)/243) := by
+  have he := Station.comparison 0 (2/3) (-145/117) (-4096*(1+ -145/117)/243) f
+    (by push_cast; exact g) (fun z _ => by constructor <;> norm_num) Station.checks.2.2.2.1
+  push_cast at he
+  exact he
 
 /-- Weight-seven evaluations and the corresponding principal
 derivative, with λ=1. -/
 theorem Station.second (f : FiniteFace (polar h) v) (g : Station (polar h) v 1 1 0) :
-    Leading (polar h) v (residual d s) 1 (-36*0^2-420*0-384) := sorry
+    Leading (polar h) v (residual d s) 1 (-36*0^2-420*0-384) := by
+  have he := Station.comparison 1 1 0 (-384) f (by push_cast; exact g) (fun z hz => by
+    rw [Rat.cast_zero] at hz
+    have hzero := sq_eq_zero_iff.mp hz
+    constructor <;> norm_num [hzero]) Station.checks.2.2.2.2
+  norm_num at he ⊢
+  exact he
 
 end
 

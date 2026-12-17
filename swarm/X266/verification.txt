@@ -1,0 +1,58 @@
+Selected output from ORCH job 33313899
+
+X266/jets d30680118734ad7ed9b15bf454e24e55380d91ae, attempt run-33313899-0
+Building QS.Lib.ClockDivergentCheck
+Build completed successfully (7495 jobs).
+wall 6400.26 s, user 5918.78 s, system 84.46 s, largest process RSS 41011312 KiB
+'QS.ClockCurve.Curve.Divergent.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+Target checks X266 d30680118734ad7ed9b15bf454e24e55380d91ae passed.
+
+Local application at 14abd9c, Lean tree 79b095c9ab2682a8a48bf0702ce847c2f7c97adf
+
+SW_MEM_GB=5 swarm/sw lean-pressure X266 lake build QS.Lib.ClockEndBalanceDivergent
+⚠ [8052/8053] Built QS.Lib.ClockEndBalanceDivergent (11s)
+warning: QS/Lib/ClockEndBalanceDivergent.lean:40:5: Variable name `hb` is not explicitly referenced.
+Build completed successfully (8053 jobs).
+
+Contents of lean-pressure/scratch/X266Final.lean
+module
+import QS.Lib.ClockEndBalanceDivergent
+import QS.Lib.ClockDivergentCheck
+import QS.Lib.ClockDivergentApply
+import QS.Lib.ClockEndBalanceEdge
+import QS.Lib.ClockEndBalanceStationaryEnd
+open QS.ClockCurve.Curve
+#print axioms Divergent.tests
+#print axioms Rates.Fast.third_raw
+#print axioms Rates.Fast.second_integer
+#print axioms Rates.Fast.seven_raw
+#print axioms Rates.Fast.classify
+#print axioms EndPlace.divergent_table
+#print axioms Rates.third_projection_raw
+#print axioms Rates.Fast.direct_raw
+#print axioms Rates.Fast.unmatched_raw
+#print axioms Rates.Fast.table
+
+SW_MEM_GB=5 swarm/sw lean-pressure X266 lake lean scratch/X266Final.lean
+'QS.ClockCurve.Curve.Divergent.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Fast.third_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Fast.second_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Fast.seven_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Fast.classify' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.EndPlace.divergent_table' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.third_projection_raw' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Fast.direct_raw' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Fast.unmatched_raw' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Fast.table' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+X270 example in inputs.md, same Lean tree
+
+SW_MEM_GB=5 swarm/sw lean-pressure X266 lake lean scratch/X266Inputs.lean
+'_private._unknown.0.QS.ClockCurve.Curve.BoundedInput.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.QS.ClockCurve.Curve.BoundedInput.wave_good' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private._unknown.0.QS.ClockCurve.Curve.BoundedInput.projected_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private._unknown.0.QS.ClockCurve.Curve.BoundedInput.c43' depends on axioms: [propext, Classical.choice, Quot.sound]

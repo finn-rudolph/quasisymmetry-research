@@ -1,0 +1,81 @@
+cluster_out.py copy of job 33342434 (request X274/direct), 12-16 22:05 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33342434|X274-direct|mit_preemptable|OUT_OF_MEMORY|0:125|02:14:40|06:00:00|2026-12-16T19:45:08|2026-12-16T21:59:48|0|node3619|2|768G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X274/direct/slurm-%j.out
+33342434.batch|batch||OUT_OF_MEMORY|0:125|02:14:40||2026-12-16T19:45:08|2026-12-16T21:59:48||node3619|2||805305196K||
+33342434.extern|extern||COMPLETED|0:0|02:14:40||2026-12-16T19:45:08|2026-12-16T21:59:48||node3619|2||||
+
+== Slurm log slurm-33342434.out (5778 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X274/direct/slurm-33342434.out
+host node3619 job 33342434 restart 0 start 2026-12-16T19:45:10-05:00 checkout 3b7ffba61: swarm/ORCH/cluster/pressure_merged.sh X274 8fa270f72595dba9ac4dfa77bc28f21ce19a4482 targets direct
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node3619: 2 CPUs are second threads of a core already in the allocation: workers beyond 2 share cores (sbatch --hint=nomultithread asks for whole cores)
+X274/direct 8fa270f72595dba9ac4dfa77bc28f21ce19a4482, attempt run-33342434-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 2 threads, address limit (KiB) unlimited
+Building QS.Lib.ClockSylvesterChecks
+Build completed successfully (7535 jobs).
+wall 1000.95 s, user 345.17 s, system 64.03 s, largest process RSS 4491976 KiB
+Building QS.Data.ClockSylvesterTests
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:128:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:130:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:130:21: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:135:22: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:135:24: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7291/7379] Replayed QS.Lib.PressureQuarticKeySound
+warning: QS/Lib/PressureQuarticKeySound.lean:80:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:103:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:115:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:126:86: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:227:42: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:296:46: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✖ [7536/7537] Building QS.Data.ClockSylvesterTests (7005s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X274/direct/run-33342434-0/project/lean-pressure/QS/Data/ClockSylvesterTests.lean -o ~/orcd/scratch/orch/out/X274/direct/run-33342434-0/project/lean-pressure/.lake/build/lib/lean/QS/Data/ClockSylvesterTests.olean -i ~/orcd/scratch/orch/out/X274/direct/run-33342434-0/project/lean-pressure/.lake/build/lib/lean/QS/Data/ClockSylvesterTests.ilean -c ~/orcd/scratch/orch/out/X274/direct/run-33342434-0/project/lean-pressure/.lake/build/ir/QS/Data/ClockSylvesterTests.c --setup ~/orcd/scratch/orch/out/X274/direct/run-33342434-0/project/lean-pressure/.lake/build/ir/QS/Data/ClockSylvesterTests.setup.json --json
+error: Lean exited with code 137
+Some required targets logged failures:
+- QS.Data.ClockSylvesterTests
+error: build failed
+Command exited with non-zero status 1
+wall 7038.63 s, user 4507.90 s, system 2332.73 s, largest process RSS 804138408 KiB
+rc=1 end 2026-12-16T21:59:47-05:00
+[2026-12-16T21:59:47.922] error: Detected 1 oom_kill event in StepId=33342434.batch. Some of the step tasks have been OOM Killed.
