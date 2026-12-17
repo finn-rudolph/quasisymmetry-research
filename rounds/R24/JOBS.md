@@ -781,3 +781,4 @@ report).
 | 12-16 22:39 | X272/right2 | SUB | 33359854 | 9f19ad1, targeted cached pressure build, 2 cores and 512 GiB, 08:00:00 on mit_preemptable. |
 | 12-16 22:42 | X286/extra | REQ | - | 7181fbe. Additional pressure comparison on the six-slot trial and its two rate coefficients at the right site in 20, using the solver cache from 33353090. Requested 2 cores, 512 GiB, 08:00:00. |
 | 12-16 22:43 | X286/extra | SUB | 33360212 | 7181fbe, targeted cached pressure build, 2 cores and 512 GiB, 08:00:00 on mit_preemptable. |
+| 12-16 23:01 | X282/corrected | NOTE | 33357121 | Removed the redundant .lake/build of run-33357121-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
