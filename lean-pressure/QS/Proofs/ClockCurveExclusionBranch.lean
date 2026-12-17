@@ -8,6 +8,7 @@ public import QS.Lib.ClockCurveExclusionRamification
 public import QS.Lib.ClockCurveExclusionRates
 import QS.Lib.ClockCurveBranchEnd
 import QS.Lib.ClockCurveBranchExpand
+import QS.Lib.ClockPhaseBranches
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 
@@ -168,12 +169,18 @@ theorem Common.rational_A (h : u.Common r L) (hd : u.d₀ = 3) (hv : v.o u.z = 0
 /-- Q, one pair above the multiple zeros of K. -/
 theorem Common.multiple (h : u.Common r L) (hv : v.o u.z = 0)
     (he : u.IrregularAt v) (ho : u.F ∉ v.reg) (hl : u.LaurentKG r L)
-    (ht : u.LaurentA r L) (hd : u.d₀ = 33/16) : False := sorry
+    (ht : u.LaurentA r L) (hd : u.d₀ = 33/16) : False := by
+  -- The Laurent hypothesis alone places every F pole over a zero of K.
+  clear hd
+  have H : PhaseTest.Frame u r L := ⟨h,u.real_g.mpr he.2.1,hl,ht.rational⟩
+  exact H.multiple ⟨hv,ho⟩ ht
 
 /-- Q, one or two pairs above K = 4 I₂². -/
 theorem Common.residue (h : u.Common r L) (hv : v.o u.z = 0)
     (he : u.IrregularAt v) (ho : u.F ∉ v.reg) (hl : u.LaurentKG r L)
-    (hA : u.A ∈ adjoin ℂ {u.z}) (hd : u.d₀ = 3) : False := sorry
+    (hA : u.A ∈ adjoin ℂ {u.z}) (hd : u.d₀ = 3) : False := by
+  have H : PhaseTest.Frame u r L := ⟨h,u.real_g.mpr he.2.1,hl,hA⟩
+  exact H.residue ⟨hv,ho⟩ hd
 
 theorem Common.clean (h : u.Common r L) : u.Clean := by
   have hf : u.Full := fun w => ⟨r,L,h w⟩

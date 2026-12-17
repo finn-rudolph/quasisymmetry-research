@@ -4,6 +4,7 @@ public import QS.Proofs.AlgFastBranchVertical
 public import QS.Proofs.AlgFastConicFinish
 import QS.Proofs.AlgVerticalLine
 import QS.Proofs.AlgStation
+import QS.Proofs.AlgIsolatedParticular
 import Mathlib.Tactic.NormNum
 
 /-! Outstanding projective tests for X153 P, with precisely the
@@ -44,7 +45,7 @@ theorem Isotropic.tilt {u : Signed (polar h)} (f : FiniteFace (polar h) v)
     (g : Isotropic v u) (hx : ¬ v.Small (polar h).x) : False := sorry
 
 /-- Two successive leading systems at the isolated T direction. -/
-theorem Isolated.exclude (g : Isolated (polar h) v) : False := sorry
+theorem Isolated.exclude (g : Isolated (polar h) v) : False := Conic20.isolated g
 
 /-- The starting place in X153 L has unbounded norm at generic k. -/
 theorem LargeTilt.exclude (g : LargeTilt (polar h) v) : False := sorry
