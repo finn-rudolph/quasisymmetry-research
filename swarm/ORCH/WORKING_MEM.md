@@ -99,18 +99,16 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   open dependencies. All 136 frozen hashes and the audit of 146,645
   declarations passed. The X257 C42 calculation through `045294c` is
   already integrated here. Keep only one copy.
-- Use **X270stage at `0b6cd0c`** for the next combined base. It includes
+- Use **X245stage at `95f28bb`** for the next combined base. It includes
   X273stage at `400897f`, X296 (X289, X290, X292–X298 and X300–X307),
-  X299, X254, X262, the signed proofs for 13 and 20, X309, X273 and
-  X274, the data rows, calculation index, X257 and X270. Next use
-  **X245stage at `95f28bb`** with the reviewed X291stage `c3f6d54` and
-  X245. Source scan of the identical package `c091a3d` passed. Zero
-  source admissions, no static violations, all 136 frozen and 104
-  draft hashes match. No combined Lean check yet. Add X245’s final
-  report and index, X261 with X263 and any accepted X308 change.
-  Keep all six local applications and X299’s witness import moves.
-  Merge current administration and pressure guide
-  before the joint cluster audit. Never merge unchecked stages into swarm.
+  X299, X254, X262, the signed proofs for 13 and 20, X309, X273,
+  X274, the data rows, calculation index, X257 and X270 at `0b6cd0c`,
+  the reviewed X291stage `c3f6d54` and X245. Source scan passed. No
+  combined Lean check yet. Add X245’s final report and index, X261
+  with X263 and any accepted X308 change. Preserve all six local
+  applications and X299’s witness import moves. Merge current administration
+  and pressure guide before the joint cluster audit. Never merge unchecked
+  stages into swarm.
 - Only witnesses 20 and 26 still need targeted checks. X299/rows hit its
   four-hour limit without Lean errors. Await X299/witnesses 33436240 at
   `a5e4a00` (X254stage3). Both witnesses and all imports match X273stage.
@@ -200,6 +198,10 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   specialized p and Y. Keep 33343084 as fallback. Verify both
   applications on the joint cache, then resume X245 with 222 minutes
   and preserve result_4.md. Request a referee for X245’s use of X257.
+- For both filters and the full 25 check on `95f28bb`, wait for
+  X270/joint 33458156, X273/integrated 33440778, X291/ordinary
+  33458989 and X245/harmonic 33459018. Reuse those four builds and
+  check 14 roots including the six local and both filter proofs.
 
 #### Integration of large calculations and witnesses
 
@@ -224,7 +226,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - X254 at `97d5d8b` and its X254pair branch at `6a1dd4d` passed the
   production and witness checks. The branch now includes `89d96ea`
   which runs the first two builds for 23 sequentially per X308. Use
-  separate invocations with one Lean thread when rebuilding those targets. Use X254pair’s QuarticExampleLower.lean
+  separate invocations with one Lean thread. X254/endpoints 33459110
+  checks those on `95f28bb` after X262. Use X254pair’s QuarticExampleLower.lean
   with the pre-P5 premise and X254’s calculation index section. Retain
   the cache archive. [X240](../X240/REVIEW.md) supports both endpoints
   and direct transfer. Defer X250’s shortcut unless blocked.
@@ -232,15 +235,16 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X263’s 15 rows verified through 15. It also checks X263’s witness 16.
   Only TransverseInvPole and TransverseInvRawNormal failed on heartbeat
   limits. X261/pole 33394430 passed at `0e78989`, registered `7ee87dc`.
-  Await X261/normal 33398643 at `fbed7e3`. All six revised hashes are
+  Await X261/normal 33398643 at `fbed7e3` (attempt 3). The six hashes are
   registered at `fc8f27f`. Rerun the eight inputs together on that pin
   with both caches. Include all 12 roots, the driver and five inherited
   obligations per X261 NOTES. Keep 33362312, 33321193 and all 290 originals
-  until the checks pass. The trial merge of X273stage with X261 at
-  `fc8f27f` has no imports of the 290 originals. Excluding them leaves
-  284,842 lines in Proofs, with no files over 947 lines. Recheck for
-  leftover bulk at integration. The live swarm checkout still has the
-  original 1,263,493 lines pending the combined audit.
+  until the checks pass. Trial `c0994ed` joins X245stage with X261 at
+  `fc8f27f` and omits the 290 originals. All 136 frozen and 211 draft
+  hashes match. No source admissions, static rule violations or broken
+  calculation index links. Proofs has 284,902 lines, largest file 947.
+  These numbers describe the trial. The live swarm checkout still has
+  the original 1,263,493 lines pending the combined audit.
 - Group witnesses by shared example as in LANES. X264 proves witness 23
   with projections to 22, 26 and 29. Defer X236 until full profiling.
 
@@ -258,16 +262,11 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   Local `swarm/.state/<ID>.artifacts` holds verified builds including
   X257c42, X257q4 and X257weights for the input checks and X224end for 20.
   Check source hashes and let Lake verify freshness. Reclaim redundant
-  private builds promptly. After file quota failures on 17 Dec, the
-  X229/det, X254/pair, X274/shared, X286/extra, X297/rows, X301/rows2,
-  X300/rows, X296/rows, X304/prepared, X305/series, X306/endpoint,
-  X289/disk, X290/cleared, X292/tilt, X289/direct (33402585),
-  X271/direct, X272/right2 (33359854), X309/reads, X271/grouped,
-  X263/quartic, X272/reads and X273/symbolic
-  caches are in
-  `.lake/cached-build.tar` beside the old build paths with hashes in JOBS.
-  Extract only as needed. Allow for the project files plus the build per job. The quota report may lag by half an hour.
-  Avoid duplicating old builds. Use small batches. Live counts via `du --inodes` beat the delayed quotas.
+  private builds promptly. After file quota failures on 17 Dec, completed
+  caches are often in `.lake/cached-build.tar` beside their old build
+  paths. Search JOBS for the request, attempt, archive path and hash.
+  Extract only as needed. Allow for project files plus build per job.
+  The quota report may lag by half an hour. Use `du --inodes` for live counts.
   Pool refused file creation at 120k entries. Only use it for the two
   submitted jobs X262/inputs and X238/joint. Their `project` links to
   `pool/out/<id>/<tag>/run-<job>-<attempt>/project`. Logs stay on scratch.
