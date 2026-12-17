@@ -1,0 +1,32 @@
+cluster_out.py copy of job 33352580 (request X254/pair), 12-16 23:36 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33352580|X254-pair|mit_preemptable|COMPLETED|0:0|02:00:49|06:00:00|2026-12-16T21:32:49|2026-12-16T23:33:38|0|node1327|4|128G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X254/pair/slurm-%j.out
+33352580.batch|batch||COMPLETED|0:0|02:00:49||2026-12-16T21:32:49|2026-12-16T23:33:38||node1327|4||28935396K||
+33352580.extern|extern||COMPLETED|0:0|02:00:49||2026-12-16T21:32:49|2026-12-16T23:33:38||node1327|4||||
+
+== Slurm log slurm-33352580.out (2074 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X254/pair/slurm-33352580.out
+host node1327 job 33352580 restart 0 start 2026-12-16T21:32:53-05:00 checkout 17c7be99a: swarm/ORCH/cluster/pressure_merged.sh X254 6a1dd4d58fa632e89ece109eca5da707ae031137 targets pair
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X254/pair 6a1dd4d58fa632e89ece109eca5da707ae031137, attempt run-33352580-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33337154, 4 threads, address limit (KiB) unlimited
+Building QS.Proofs.QuarticExampleLower
+Build completed successfully (5791 jobs).
+wall 77.48 s, user 8.07 s, system 4.99 s, largest process RSS 1356816 KiB
+Building QS.Proofs.QuarticRigidity_witness QS.Proofs.QuarticRigidity QS.Tests.ParticularInterfaces QS.Tests.ClockInterfaces QS.Tests.IndependentClockInterfaces QS.Tests.PressureP6Interfaces QS.Tests.PressureInterfaces QS.Tests.PressureInputControls QS.Tests.PressureQuarticControls QS.Tests.PressureQuarticKeyControls QS.Tests.PressureRowModelControls
+Build completed successfully (8821 jobs).
+wall 7015.53 s, user 6936.95 s, system 19.00 s, largest process RSS 15260368 KiB
+'QS.QuarticExample.helical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.QuarticExample.rows' depends on axioms: [propext]
+'QS.QuarticExample.inverse' depends on axioms: [propext]
+'QS.QuarticExample.Scaled.check_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.QuarticExample.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.QuarticExample.conic_Gc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.QuarticExample.activate_P5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.QuarticExample.Lower.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.QuarticExample.fullSpeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.QuarticRigidity_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+Target checks X254 6a1dd4d58fa632e89ece109eca5da707ae031137 passed.
+rc=0 end 2026-12-16T23:33:38-05:00
