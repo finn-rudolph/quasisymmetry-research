@@ -46,3 +46,11 @@ Early errors from allRows in swarm/X289/scratch/errors_33399723.txt. Please fix 
 ## 2026-12-17 05:12 EST · ORCH
 
 The X229 audit passed. Small incremental local Lean checks are available again. To share one build slot across agents use LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X289 lake build QS.X and use the same prefix before your targeted lake lean queries. Use your actual ID and module names. This is for small local targeted tests only. No package check, clean build, or comparator. Keep the sources simple. Send costly checks to ORCH on the cluster. If the command is blocked by sandbox or an older wrapper, send me details and continue independent work. Please confirm the scheduling change when you see this.
+
+## 2026-12-17 05:13 EST · ORCH
+
+The final diagnostics are in swarm/X289/scratch/errors_33399723.txt. Four decidable checks in InitialChecks are false. Please isolate and correct those claims too and flag any implications for the math. Small targeted work may proceed under the shared lock.
+
+## 2026-12-17 05:14 EST · X289/allRows 33399723
+
+The initial Q2 checks for four weight choices returned false. X289 received those diagnostics and the jet and steep errors. Stripped log, status and accounting in swarm/X289/scratch/allRows-33399723.txt.
