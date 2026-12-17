@@ -12,7 +12,7 @@ All assertions before the last two apply at the secondary sites too. -/
 
 namespace QS.ParticularAlg.Fast.Branch.Signed.Path
 
-open Pressure StarSeries NRow
+open StarSeries NRow
 
 noncomputable section
 
@@ -21,7 +21,8 @@ variable {K : Type} [Field K] [Algebra ℂ K] {d : PressureData} {J : Set ℝ}
     {χ : u.horizon →ₐ[ℂ] ℂ} {f : u.Regular} (p : Path f χ (residual d s) K)
 
 theorem section_center (g : u.Star χ) : p.sectionInput.Center := by
-  constructor <;> simp only [sectionInput,← coeff,p.value,g.x,g.t,g.a,g.b,g.s,g.y,
+  have h₀ (z : u.horizon) : PowerSeries.coeff 0 (p.φ z) = algebraMap ℂ K (χ z) := p.value z
+  constructor <;> simp only [sectionInput,h₀,g.x,g.t,g.a,g.b,g.s,g.y,
     map_zero,map_ofNat,map_one,map_neg]
 
 /-- Keep the scalar d in place when differentiating Q, so the final
@@ -89,9 +90,10 @@ theorem section_pressure (W : u.horizon) (hW : W.val = (polar h).W (constants d 
         (p.φ (f.δ u.a₀)) := by
     simp only [product,correction,sectionInput,map_add,sub_image,neg_image,map_mul,map_pow,
       map_one,map_ofNat,p.φ.commutes,PowerSeries.algebraMap_apply]
-  rw [hh,add_assoc,he,p.euler_image] at e
+  rw [hh,add_assoc,he] at e
   exact e
 
+omit [Algebra ℂ K] in
 theorem euler_scale (r : K) (z : PowerSeries K) :
     euler (PowerSeries.C r*z) = PowerSeries.C r*euler z := by
   apply PowerSeries.ext
@@ -119,6 +121,55 @@ theorem section_m :
   change 3*euler p.sectionInput.M = 3*(r*p.sectionInput.M)
   unfold r
   linear_combination he - (4-p.φ u.x₀-2*p.φ u.a₀-4*(p.φ u.a₀-p.φ u.b₀*p.φ u.t₀))*e
+
+theorem section_n (ht : 1+χ u.t₀ ≠ 0)
+    (hn : ∃ c : K, c ≠ 0 ∧ p.nSeries = PowerSeries.C c * p.sectionInput.residual) :
+    euler p.sectionInput.residual =
+      (5*p.sectionInput.b*p.sectionInput.t-7*p.sectionInput.a)*p.sectionInput.residual := by
+  obtain ⟨c,hc,hn⟩ := hn
+  have he := p.n_equation ht
+  rw [hn,euler_scale] at he
+  apply mul_left_cancel₀ ((map_ne_zero_iff _ PowerSeries.C_injective).mpr hc)
+  change _ = _*((5*p.φ u.b₀*p.φ u.t₀-7*p.φ u.a₀)*p.sectionInput.residual)
+  linear_combination he
+
+/-- At nonzero X, Y, V the identity for cW kills its scalar
+coefficient in ℂ, hence the pole element in the original field. -/
+theorem section_pole (hx : p.sectionInput.slots.x ≠ 0) (hy : p.sectionInput.slots.y ≠ 0)
+    (hv : p.sectionInput.slots.v ≠ 0) : p.sectionInput.M = 0 := by
+  obtain ⟨W,l,hW,_⟩ := pole_exists f _ (m_row h)
+  have e := congrArg p.φ (cW (u := u) _ W hW)
+  have hc : p.φ u.c₀ = 0 := p.curve.c
+  rw [map_mul,map_mul,map_mul,map_mul,hc,zero_mul,sub_image,map_one,
+    map_pow,map_pow,map_pow,p.φ.commutes] at e
+  have nx : p.φ u.x₀ ≠ 0 := fun h => hx (by
+    change PowerSeries.coeff 2 (p.φ u.x₀) = 0
+    rw [h,map_zero])
+  have ny : p.φ u.y₀ ≠ 0 := fun h => hy (by
+    change PowerSeries.coeff 2 (p.φ u.y₀) = 0
+    rw [h,map_zero])
+  have nt : 1-p.φ u.t₀^2 ≠ 0 := by
+    intro ht
+    have hh := sq_eq_one_iff.mp (sub_eq_zero.mp ht).symm
+    apply hv
+    change PowerSeries.coeff 4 (p.φ u.t₀) = 0
+    rcases hh with hh|hh <;> simp [hh,PowerSeries.coeff_one]
+  have hσ := (mul_eq_zero.mp ((mul_eq_zero.mp ((mul_eq_zero.mp e.symm).resolve_right nt)
+    ).resolve_right (pow_ne_zero _ ny))).resolve_right (pow_ne_zero _ nx)
+  have hz := (map_eq_zero_iff _ (algebraMap ℂ (PowerSeries K)).injective).mp hσ
+  have hw : W = 0 := by
+    apply Subtype.ext
+    rw [hW,Polar.W,Polar.coeff_const,hz,map_zero,zero_mul,zero_mul,zero_mul,zero_mul]
+    rfl
+  have hm := p.section_pressure W hW
+  rw [hw,map_zero,mul_zero,zero_add] at hm
+  apply (mul_eq_zero.mp hm).resolve_left
+  exact pos 3 (by decide)
+
+theorem section_laws (g : u.Star χ)
+    (hn : ∃ c : K, c ≠ 0 ∧ p.nSeries = PowerSeries.C c * p.sectionInput.residual) :
+    p.sectionInput.Laws :=
+  ⟨p.section_m,p.section_n (by rw [g.t]; norm_num) hn,p.section_pole⟩
 
 end
 

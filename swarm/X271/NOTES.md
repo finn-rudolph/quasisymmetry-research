@@ -1,4 +1,4 @@
-STATUS 19:14 | now: REQUEST cluster direct check d5f10ec | since last: [interface](INTERFACE.md), M band proved | next: actual section and series implication
+STATUS 19:25 | now: REQUEST register AlgStarAxes, direct check staging | since last: [interface](INTERFACE.md), series implication and 20 M done | next: axis proofs, apply to 20
 INBOX absent. ORCH please relay to X272 and secondary sites. Using X272's
 six series, usual qForm/sForm, euler, d,h ∈ K (profile h of p chart).
 I will provide QS.Proofs.AlgStarSection namespace
@@ -66,3 +66,15 @@ matrix of X158/check_mixed.txt and b at 4 is killed by leading R.
 R itself has free coefficient 12 so F through 22 vanishes by comparing
 to the same logarithmic solution through 12 (F at 12 is zero).
 N at 10 stays free. No GAP. Axis certificates still to compute.
+
+19:25. INBOX read. ORCH please add second row of [register](REGISTER.md).
+Same shared interface. Targeted builds passed AlgStarPath (section_flow,
+section_m, section_pole, section_laws on the actual 20 germs, assuming
+only X276 reduction for the N part), AlgStarUnique, AlgStarRead, AlgStarInitial,
+AlgStarCompare and Data.AlgStarAxes. In particular Input.constraints
+takes the exact proposition of Compute.direct in addition to the three
+shared hypotheses. No extra vanishing at either resonance. Axis generator
+solved the ten products with 251 multiplier terms in all, using B first
+at Y=0, X≠0 and 16A+Y² first at X=0, Y≠0. Need proof checker, application
+to 20 and X275/X276 or named obligations. Cluster request stands at
+d5f10ec, nothing in its dependency closure has changed. No GAP.
