@@ -2,13 +2,13 @@ module
 
 public import QS.Proofs.QuarticRigidityLine
 public import QS.Proofs.QuarticRigidityPole
-public import QS.Proofs.QuarticRigidityBounded
+public import QS.Proofs.QuarticRigidityCircle
 import QS.Lib.PressureRowModelVars
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 /-! Constant curvature at P5. The zero-T and constant-norm exclusions
-use the undivided rows checked in Line and Circle. -/
+use the undivided rows of Bounded and Circle. -/
 
 public section
 

@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.QuarticRigidityCircleCert
+public import QS.Data.QuarticRigidityCircleCert
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

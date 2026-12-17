@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.QuarticRigidityHalfTests
+public import QS.Data.QuarticRigidityHalfTests
 import QS.Lib.HalfSpeedExampleSubstitution
 import QS.Lib.HalfSpeedExampleNewton
 import Mathlib.Tactic.Linarith

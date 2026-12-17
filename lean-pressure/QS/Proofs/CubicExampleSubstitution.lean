@@ -1,7 +1,7 @@
 module
 
 public import QS.Data.CubicExample
-public import QS.Proofs.QuarticRigidityHalfRaw
+public import QS.Data.QuarticRigidityHalfRaw
 
 /-! Specialize the six checked half-speed formulas at the profiles of
 gen/cubic_example.py. Slots 5 and 6 remain free. The last three rows

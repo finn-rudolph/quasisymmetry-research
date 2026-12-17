@@ -1,11 +1,11 @@
 """M220 (input row C43 of companion 19). Literal tables for the keyed checks of degree 4, a cost model and controls.
 
-A producer only, as M205's `pressure_input_tables.py` and M213's `pressure_quartic_tables.py` (both imported here,
-unchanged): Lean recomputes every literal coefficient by coefficient from the frozen recursion and compares it
+This producer imports M205's `pressure_input_tables.py` and M213's `pressure_quartic_tables.py`.
+Lean recomputes every literal coefficient by coefficient from the frozen recursion and compares it
 (`eqvO` of one key, `decide +kernel`, `QS/Lib/PressureQuarticKey*.lean`); nothing here is trusted.
 
 M213's route checks `a4` and `b4` (the corrections of `F = beforeFree d 4 (shape d 3)`) and two components of `W d F`
-modulo `u^2` in four kernel evaluations of 21-29 GB each. The keyed route computes the same tables modulo the
+modulo `u^2` in four kernel evaluations. The keyed route computes the same tables modulo the
 powers of `u` that `C43` reads (`a4` modulo `u^4`, `b4` modulo `u^3`, `F` modulo `u^3`), one coefficient
 `u^i v^j` per kernel check, with three kinds of literal checkpoints:
 
@@ -298,15 +298,11 @@ def emit_file(fname, doc, tabs):
 
 def emit(r):
     xlY, pa, mL = r["xlY"], r["pa"], r["mL"]
-    emit_file("PressureQuarticKeyDataXN", "Literal `xlY_N`: the component `N` of `Xl d Y` modulo `u^4`\n"
-              "(`Y = (X3.N, X3.L, X3.T - tt4)`).", [("xlYN", xlY[0])])
-    emit_file("PressureQuarticKeyDataXL", "Literal `xlY_L`: the component `L` of `Xl d Y` modulo `u^4`.",
-              [("xlYL", xlY[1])])
-    emit_file("PressureQuarticKeyDataXT", "Literal `xlY_T`: the component `T` of `Xl d Y` modulo `u^4`.",
-              [("xlYT", xlY[2])])
-    for c, nm in enumerate("NLT"):
-        emit_file(f"PressureQuarticKeyDataP{nm}", f"Literal pieces `pa{c}i = [u^i v^(4-i)] W(Y)_{nm} Xl(Y)_{nm}`\n"
-                  "(i <= 3), each with the single key (0, 0).", [(f"pa{c}{i}", pa[(c, i)]) for i in range(4)])
+    emit_file("PressureQuarticKeyDataX", "The three components of `Xl d Y` modulo `u^4`\n"
+              "for `Y = (X3.N, X3.L, X3.T - tt4)`.", [(f"xlY{nm}", xlY[c]) for c, nm in enumerate("NLT")])
+    emit_file("PressureQuarticKeyDataP", "Terms `pa{c}{i} = [u^i v^(4-i)] W(Y)_c Xl(Y)_c` of the\n"
+              "longitudinal dot product (c = 0, 1, 2 for N, L, T and i <= 3).",
+              [(f"pa{c}{i}", pa[c, i]) for c in range(3) for i in range(4)])
     emit_file("PressureQuarticKeyDataM", "Literal minors `m_c` of `(Zu, Zv)` modulo `u^3` through degree 3\n"
               "(c = 0: L T - T L, 1: T N - N T, 2: N L - L N).", [(f"mn{c}", mL[c]) for c in range(3)])
 

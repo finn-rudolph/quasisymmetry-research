@@ -13,7 +13,7 @@ import Mathlib.Tactic.Ring
 `Quartic.ConicInput`, which already includes P5. Here we need the formulas
 *before* imposing P5. Reuse the pre-obstruction checks and their table
 semantics. The links below specialize QuarticRigidity{Chart, Inputs,
-Columns, Recode, Recurrence, FullLower} at de5c5a2 to the smaller premise.
+Columns, Recode, Recurrence, FullLower} to the smaller premise.
 There is no new coefficient data and no degree-five calculation. -/
 
 public section
@@ -320,14 +320,14 @@ theorem rep_free_column {m : ℕ} {X : Pressure.Triple} {r : OTab} (h : Given d 
 
 variable {p q j : CPoly} {m i : ℕ} {t : OTab}
 
-/- At m = 2,3 read the entire terminal. At m = 4 the checks give
-individual curl entries with the factor m+1 still present. -/
+/- Read any terminal column with the same scale in its jet and transfer.
+Degree four uses scale five, while the two smaller degrees use one. -/
 
-theorem qsmall (h : Given d J a A w l₀) (hm : 2 ≤ m)
+private theorem q_row {L : ℕ} (h : Given d J a A w l₀) (hm : 2 ≤ m) (hL : L ≠ 0)
     (ht : Rep (vars d A w) J m (Pressure.terminal d (Pressure.shape d m) m) t)
-    (hj : finalCheck 64 64 j (↑(2160*a*(m-1) : ℕ)) (256^2) (m-1) 0 t = true)
-    (hp : transfer p j q 1 = true) : Raw.Formula d J A w 2160 p (Pressure.Q d m) := by
-  apply transfer_sound h hp (by decide)
+    (hj : finalCheck 64 64 j (↑(2160*L*a*(m-1) : ℕ)) (256^2) (m-1) 0 t = true)
+    (hp : transfer p j q L = true) : Raw.Formula d J A w 2160 p (Pressure.Q d m) := by
+  apply transfer_sound h hp hL
   intro l hl
   have hg := (env h).guards l hl
   have hv := finalCheck_sound ht hj (by omega) hl hg.1 hg.2
@@ -337,11 +337,11 @@ theorem qsmall (h : Given d J a A w l₀) (hm : 2 ≤ m)
   push_cast [Nat.cast_sub (show 1 ≤ m by omega)]
   ring
 
-theorem csmall (h : Given d J a A w l₀) (hi : i < m)
+private theorem c_row {L : ℕ} (h : Given d J a A w l₀) (hi : i < m) (hL : L ≠ 0)
     (ht : Rep (vars d A w) J m (Pressure.terminal d (Pressure.shape d m) m) t)
-    (hj : finalCheck 64 64 j 2160 0 (m-1-i) i t = true)
-    (hp : transfer p j q 1 = true) : Raw.Formula d J A w 2160 p (Pressure.C d m i) := by
-  apply transfer_sound h hp (by decide)
+    (hj : finalCheck 64 64 j (↑(2160*L : ℕ)) 0 (m-1-i) i t = true)
+    (hp : transfer p j q L = true) : Raw.Formula d J A w 2160 p (Pressure.C d m i) := by
+  apply transfer_sound h hp hL
   intro l hl
   have hg := (env h).guards l hl
   have hv := finalCheck_sound ht hj (by omega) hl hg.1 hg.2
@@ -350,6 +350,18 @@ theorem csmall (h : Given d J a A w l₀) (hi : i < m)
   rw [hv]
   push_cast
   ring
+
+theorem qsmall (h : Given d J a A w l₀) (hm : 2 ≤ m)
+    (ht : Rep (vars d A w) J m (Pressure.terminal d (Pressure.shape d m) m) t)
+    (hj : finalCheck 64 64 j (↑(2160*a*(m-1) : ℕ)) (256^2) (m-1) 0 t = true)
+    (hp : transfer p j q 1 = true) : Raw.Formula d J A w 2160 p (Pressure.Q d m) :=
+  q_row (L := 1) h hm (by decide) ht hj hp
+
+theorem csmall (h : Given d J a A w l₀) (hi : i < m)
+    (ht : Rep (vars d A w) J m (Pressure.terminal d (Pressure.shape d m) m) t)
+    (hj : finalCheck 64 64 j 2160 0 (m-1-i) i t = true)
+    (hp : transfer p j q 1 = true) : Raw.Formula d J A w 2160 p (Pressure.C d m i) :=
+  c_row (L := 1) h hi (by decide) ht hj hp
 
 theorem qlarge (h : Given d J a A w l₀) (hm : 2 ≤ m)
     (ht : Rep (vars d A w) J B (Pressure.axial fun l => ((m : ℝ)+1) *
@@ -381,62 +393,39 @@ theorem clarge (h : Given d J a A w l₀)
 
 open QS.Quartic.Ellipse.Full
 
-private theorem shape2 (h : Given d J (↑(1 : ℕ)) A w l₀) :
-    RepT (vars d A w) J B (Pressure.shape d 2) x2 := by
-  have hi := input_ok h (n := 2) (by decide) (by decide)
-  have hb := rep_bf hi (rep_leading hi) le_rfl (by decide) (by decide)
-  have hf := rep_pivot h (rep_terminal hi (hb.mono (by decide)) le_rfl (by decide)) (by decide) (by decide)
-  exact repT_eqv hi.env.guards (rep_advance hb hf) x2_check
-
-private theorem shape3 (h : Given d J (↑(1 : ℕ)) A w l₀) :
-    Three d J A w x3 pu3 pv3 := by
-  have hi := input_ok h (n := 3) (by decide) (by decide)
-  have hg := hi.env.guards
-  have hf := rep_bf_split hi (shape2 h) le_rfl (by decide) (by decide) t3_check a3_check b3_check
-  have hp := rep_pivot h (rep_terminal hi (hf.mono (by decide)) le_rfl (by decide)) (by decide) (by decide)
-  have h3 : RepT (vars d A w) J B (Pressure.shape d 3) x3 :=
-    repT_eqv hg (rep_advance hf hp) x3_check
-  exact ⟨h3, rep_eqv hg (rep_Pu hi (h3.mono (by decide))) pu3_check,
-    rep_eqv hg (rep_Pv hi (h3.mono (by decide))) pv3_check⟩
-
-private theorem shape4 (h : Given d J (↑(1 : ℕ)) A w l₀) (h3 : Three d J A w x3 pu3 pv3) :
-    Ready d J A w 4 x4 xw := by
-  have hi := input_ok h (n := 4) (by decide) (by decide)
-  have he : Rep (vars d A w) J 4 (Pressure.euler d (Pressure.shape d 3))
-      (addO (shiftUO pu3) (shiftVO pv3)) := rep_add (rep_shiftU h3.pu) (rep_shiftV h3.pv)
-  have hx : RepT (vars d A w) J B (Pressure.beforeFree d 4 (Pressure.shape d 3)) bf4 :=
-    rep_beforeP hi h3.shape (by decide) (by decide)
-      (rep_mul (rep_scalar_inv (by decide)) (rep_hc (n' := B) he le_rfl)) a4_check b4_check
-  have hg := hi.env.guards
-  have hw := rep_wP hi (hx.mono (by decide))
-  have hw' : RepT (vars d A w) J 4 (Pressure.W d (Pressure.beforeFree d 4 (Pressure.shape d 3))) fw :=
-    ⟨rep_eqv hg hw.1 fwN_check, rep_eqv hg hw.2.1 fwL_check, rep_eqv hg hw.2.2 fwT_check⟩
-  have hrow := rep_curl (i := 2) (j := 1) hi (hx.mono (by decide)) hw' (by decide)
-    fu22_check fv31_check
-  have hr : RepT (vars d A w) J B (Pressure.shape d 4) x4 :=
-    rep_advance hx (rep_free_column h hrow f4_check (by decide))
-  have hy := rep_wP hi (hr.mono (by decide))
-  exact ⟨hr, rep_eqv hg hy.1 xwN_check, rep_eqv hg hy.2.1 xwL_check,
-    rep_eqv hg hy.2.2 (by rw [x4, wt_eq]; exact fwT_check)⟩
+private theorem advance_given (h : Given d J a A w l₀)
+    {X : Pressure.Triple} {z : TTab} (hm : 2 ≤ m) (hm4 : m ≤ 4)
+    (ht : RepT (vars d A w) J B X z) :
+    RepT (vars d A w) J B (Pressure.advance d m X) (step a m (input a m) z) := by
+  have hi := input_ok h (n := m) (by omega) hm4
+  have hn : m+2 ≤ B := by unfold B; omega
+  have hb := rep_bf hi ht le_rfl (by omega) hn
+  have hp := rep_terminal hi (hb.mono (by omega)) le_rfl (by omega)
+  exact rep_advance hb (rep_pivot h hp (by omega) hm)
 
 /-- All six full-speed formulas without any prior row vanishing. -/
 theorem lower (hc : Given d J 1 A w l₀) : RawFull.Lower d J A w := by
   have h : Given d J (↑(1 : ℕ)) A w l₀ := by simpa using hc
-  have h2 := input_ok h (n := 2) (by decide) (by decide)
-  have ht2 := rep_terminal h2 ((shape2 h).mono (by decide)) le_rfl (by decide)
-  have h3 := shape3 h
-  have ht3 := rep_termOf (m := 3) h3.pu h3.pv (by decide)
-  have hi := input_ok h (n := 4) (by decide) (by decide)
-  have h4 := shape4 h h3
-  have hx := h4.shape.mono (m := 4+1) (by decide)
-  have r0 := rep_curl (i := 3) (j := 0) hi hx h4.W (by decide) xu31_check xv40_check
-  have r2 := rep_curl (i := 1) (j := 2) hi hx h4.W (by decide) xu13_check xv22_check
-  have r3 := rep_curl (i := 0) (j := 3) hi hx h4.W (by decide) xu04_check xv13_check
-  exact ⟨qsmall h (by decide) ht2 jetQ2_check transferQ2,
-    csmall h (i := 2) (by decide) ht3 jetC32_check transferC32,
-    qsmall h (by decide) ht3 jetQ3_check transferQ3,
-    clarge h (i := 2) (m := 4) r2 jetC42_check transferC42,
-    clarge h (i := 3) (m := 4) r3 jetC43_check transferC43,
-    qlarge h (m := 4) (by decide) r0 jetQ4_check transferQ4⟩
+  have i2 := input_ok h (n := 2) (by decide) (by decide)
+  have i3 := input_ok h (n := 3) (by decide) (by decide)
+  have i4 := input_ok h (n := 4) (by decide) (by decide)
+  have s2 : RepT (vars d A w) J B (Pressure.shape d 2) (two 1) :=
+    advance_given (m := 2) h (by decide) (by decide) (rep_leading i2)
+  have s3 : RepT (vars d A w) J B (Pressure.shape d 3) (three 1) :=
+    advance_given (m := 3) h (by decide) (by decide) s2
+  have s4 : RepT (vars d A w) J B (Pressure.shape d 4) (four 1) :=
+    advance_given (m := 4) h (by decide) (by decide) s3
+  have t2 := rep_terminal i2 (s2.mono (by decide)) le_rfl (by decide)
+  have t3 := rep_terminal i3 (s3.mono (by decide)) le_rfl (by decide)
+  have t4 := rep_terminal i4 (s4.mono (by decide)) le_rfl (by decide)
+  obtain ⟨hq3,hc32⟩ := Bool.and_eq_true_iff.mp checks3
+  obtain ⟨h4,hc43⟩ := Bool.and_eq_true_iff.mp checks4
+  obtain ⟨hq4,hc42⟩ := Bool.and_eq_true_iff.mp h4
+  exact ⟨qsmall h (by decide) t2 checks2 transferQ2,
+    csmall h (i := 2) (by decide) t3 hc32 transferC32,
+    qsmall h (by decide) t3 hq3 transferQ3,
+    c_row (i := 2) (L := 5) h (by decide) (by decide) t4 hc42 transferC42,
+    c_row (i := 3) (L := 5) h (by decide) (by decide) t4 hc43 transferC43,
+    q_row (L := 5) h (by decide) (by decide) t4 hq4 transferQ4⟩
 
 end QS.QuarticExample.Lower

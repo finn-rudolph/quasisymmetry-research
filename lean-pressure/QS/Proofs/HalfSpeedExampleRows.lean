@@ -1,7 +1,7 @@
 module
 
 public import QS.Lib.HalfSpeedExampleSubstitution
-public import QS.Proofs.QuarticRigidityHalfTests
+public import QS.Data.QuarticRigidityHalfTests
 
 /-! Particular P5 on the half-speed conic. Read the existing triangular
 equations backwards to *choose* profiles, setting the free c03 to zero.

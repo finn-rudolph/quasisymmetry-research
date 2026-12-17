@@ -1,10 +1,9 @@
 module
 
-public import QS.Lib.QuarticRigiditySplit
+public import QS.Lib.QuarticRigidityPlain
 
-/-! The lower arclength jet suffices for the Jacobian. A separate
-checkpoint for the homogeneous residual avoids differentiating any
-displacement term of degree m. -/
+/-! Shape corrections. Computing the Jacobian through degree n-1 needs the
+full degree n shape for Xu and Xv, and only its lower arclength jet for Xl. -/
 
 @[expose] public section
 
@@ -15,7 +14,19 @@ open QS.Cert PressureInput
 noncomputable section
 
 variable {x : ℕ → ℝ → ℝ} {J : Set ℝ} {d : PressureData}
-  {n : ℕ} {I : Ins} {X : Pressure.Triple} {t : TTab}
+  {n : ℕ} {X : Pressure.Triple} {t : TTab}
+
+def GoodA (x : ℕ → ℝ → ℝ) (J : Set ℝ) (d : PressureData) (n : ℕ) (t : TTab) (a : OTab) : Prop :=
+  ∀ {X : Pressure.Triple}, RepT x J B X t →
+    Rep x J B (Pressure.axial (fun l => 1 / (2 * d.k l)) *
+      Pressure.degreePart (Pressure.longResidual d X) n) a
+
+def lonOf (n : ℕ) (I : Ins) (w l : TTab) : OTab :=
+  subO (dotP n w l) (mulO n I.density I.longitudinal)
+
+theorem triple_check {s t : TTab} (hn : eqvO s.N t.N = true) (hl : eqvO s.L t.L = true)
+    (ht : eqvO s.T t.T = true) : eqvT s t = true := by
+  rw [eqvT, hn, hl, ht]; rfl
 
 def clip (n : ℕ) (t : TTab) : TTab :=
   ⟨throughO n t.N, throughO n t.L, throughO n t.T⟩
@@ -40,22 +51,6 @@ theorem truncate {f : Pressure.Poly} {s : OTab} (h : Rep x J n f s) :
 
 theorem rep_clip (h : RepT x J n X t) : RepT x J n X (clip n t) :=
   ⟨truncate h.1, truncate h.2.1, truncate h.2.2⟩
-
-theorem goodB (hi : InsOk x J d n I) (hn : n ≤ B) (h₂ : 2 ≤ n)
-    {l : TTab} {r b : OTab}
-    (hl : eqvT (xlP (n-1) I (clip (n-1) t)) l = true)
-    (hr : eqvO (hcO (n-1) (jacOf (n-1) I t l)) r = true)
-    (hb : eqvO (mulO B I.k (intVO (Nat.factorial n) r)) b = true) :
-    GoodB x J d n t b := by
-  intro X hx
-  have g := hi.env.guards
-  have hk := hi.mono (k := n-1) (by omega) (by omega)
-  have hd := repT_eqv g (rep_xlP hk (rep_clip (hx.mono (by omega)))) hl
-  have hy := hx.mono (m := n-1+1) (by omega)
-  have he : Rep x J (n-1) (Pressure.jacResidual d X) (jacOf (n-1) I t l) :=
-    rep_sub (rep_detP (rep_Xu hy) (rep_Xv hy) hd) hk.density
-  exact rep_eqv g (rep_mul (hi.k B) (rep_intV (n := 63)
-    (rep_eqv g (rep_hc he le_rfl) hr))) hb
 
 theorem rep_beforeAB (h : RepT x J B X t)
     {tt a b : OTab}

@@ -1,7 +1,7 @@
 module
 
 public import QS.Proofs.QuarticExampleLower
-public import QS.Proofs.QuarticRigidityHalfBasis
+public import QS.Data.QuarticRigidityHalfBasis
 
 /-! The half-speed analogue of QuarticExample.Lower.lower. Assemble the
 existing half-speed checks on the weaker hypotheses of the examples,
