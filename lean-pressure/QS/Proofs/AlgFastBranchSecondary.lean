@@ -1,6 +1,7 @@
 module
 
 public import QS.Proofs.AlgFastBranchStar
+import QS.Proofs.AlgSecondarySection
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
@@ -220,7 +221,8 @@ theorem rim_series (g : u.Rim χ) : u.Landing f.δ p.P := by
 theorem middle_series (g : u.Side χ 2) :
     p.coeff 1 u.x₀ ≠ 0 ∧ ∃ D : K,
       p.coeff 1 u.x₀^3*(6784*D+5809) = 0 ∧
-      p.coeff 1 u.x₀^4*(25346048*D^2+67412224*D+44820351) = 0 := sorry
+      p.coeff 1 u.x₀^4*(25346048*D^2+67412224*D+44820351) = 0 :=
+  (p.middle_impossible g).elim
 
 theorem right_coefficients (g : u.Side χ 3) :
     p.coeff 2 u.x₀ = 0 ∧ 51*p.coeff 2 u.y₀^3 = 0 := sorry
