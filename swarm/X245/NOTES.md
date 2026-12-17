@@ -1,4 +1,4 @@
-STATUS 19:44 | now: matched Q5 ready at 4035d0c | since last: all-order Taylor reduction built, 3240 terms | next: cluster Q5
+STATUS 19:44 | now: CLUSTER REQUEST X245/q5 at 4035d0c | since last: ClockHarmonicFinish passed | next: matched Q5 and X257/fiveClean
 
 Need ClockDiskInputBase, ClockDiskInputBaseFive and dependencies, plus raw C42,Q4,C52,C54 identities once checked. Can use *_of_checks before final checks. Matched additionally needs C53 and Q5 unless a shorter projection works. Investigating.
 
@@ -173,3 +173,21 @@ The original Fifth.tab and its proofs are untouched. For validation
 `swarm/sw run X245 lean-pressure/gen/clock_harmonic.py --original-q5`
 regenerates the unrestricted check in lean-pressure/scratch/. cmp against
 94d8a1a passed. Preserve the two OOM job logs for comparison.
+
+## 19:44 · CLUSTER REQUEST
+
+ORCH, please run only X245/q5 at
+`4035d0c749b8990a128fa40e9d9a16148ecbf8c9`, using the targeted cached
+setup from 33313838, including the C₄₂ and matched panel caches. Keep
+the same 800 GiB allocation if available to compare with the measured
+failure. The new comparison is one kernel check of the same panel.
+No X257/fiveClean dependency for this job. In lean-pressure/
+
+```sh
+LEAN_NUM_THREADS=1 lake build QS.Data.ClockHarmonicMatchedLast
+printf '%s\n' module 'import QS.Data.ClockHarmonicMatchedLast' '#print axioms QS.ClockCurve.Curve.Harmonic.Matched.checkQ5' | lake env lean --stdin
+```
+
+Please preserve status, wall and CPU times and peak RSS and return the
+cache on success. ClockHarmonicFinish and both Low checks built here.
+No workstation attempt at Q₅. The other pending input is X257/fiveClean.
