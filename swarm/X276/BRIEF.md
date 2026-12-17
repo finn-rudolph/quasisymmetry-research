@@ -19,8 +19,10 @@ and `git show acd6a7a:swarm/X272/NOTES.md` for the related argument in 13.
 
 Use `git show e89498e:swarm/X271/INTERFACE.md` for the precise signature.
 ORCH supplies AlgStarSection and its inputs at `fda8a08` in your
-worktree. See the 18:56 request for 13 in
-`git show 3835c09:swarm/X272/NOTES.md`. Factor out the specialization
+worktree. For 13 see request 2 at the end of
+`git show 36e3fe6:swarm/X272/NOTES.md` and `Signed.residual_identity`
+in `git show 36e3fe6:lean-pressure/QS/Proofs/TransverseCenterResidual.lean`.
+X280 handles the preceding weight-seven comparison. Factor out the specialization
 X272 needs before requiring a particular germ in the application to 20.
 Relay the common signature through ORCH.
 

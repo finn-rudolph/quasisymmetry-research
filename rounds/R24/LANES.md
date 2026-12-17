@@ -1,4 +1,4 @@
-Last updated 2026-12-16 19:18 by the orchestrator
+Last updated 2026-12-16 19:24 by the orchestrator
 
 # Round 24: lanes
 
@@ -105,7 +105,9 @@ X278 reserved for [the moving vertical line in 20 and 13](../../swarm/X278/BRIEF
 
 X279 reserved for [the two second-pair comparisons in 28](../../swarm/X279/BRIEF.md).
 
-Next free IDs: M273 (Claude, on hold), X280 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X280 reserved for [the signed weight-seven comparison in 13](../../swarm/X280/BRIEF.md).
+
+Next free IDs: M273 (Claude, on hold), X281 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.

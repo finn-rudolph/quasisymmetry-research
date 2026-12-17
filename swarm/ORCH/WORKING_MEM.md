@@ -88,7 +88,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - X229 includes X220 at `5c68d40`, using X220’s more general fitAt with its original specialization. The X229/half job timed out. X229/joint 33315515 has all four applications including that check, using the successful X220/joint cache 33315336.
 - X273/direct 33331043 at `1ab9c7a` failed to reduce both comparisons at shear.plug. Reuse its application cache with the higher recursion limit at `ab47aa8`. X274/direct 33334038 at `8fa270f` checks the modular determinants. Both Data rows registered. Share the verified X273 and X274 modules, check the two applications and review their certificate method together.
 - X263 verified full fourth degree and slice checks, 28 axiom checks. All 15 generated files registered at `4ab98c9`. X274’s Data row is at `8fa270f`.
-- X271’s [interface](../X271/INTERFACE.md) at `e89498e` and registered inputs at `fda8a08` supplied to X272 at `86a9c73`. Share AlgStarSection and AlgStarM with X275 and X276 at launch. Relay any changes.
+- X271’s [interface](../X271/INTERFACE.md) at `e89498e` and registered inputs at `fda8a08` supplied to X272 at `86a9c73`. Share AlgStarSection and AlgStarM with X275 and X276 at launch. X272 also has AlgStarJet, AlgStarField and AlgStarVariation at `7f435af`. Use the V and N handoff at `36e3fe6` for X280 and X276. X272 is extracting a shared interface.
 - X272/eighth 33337089 tests the eighth coefficient at `4644005`. X254/prod 33337154 tests 23 at `af7e725`.
 - X257 consolidated the fifth degree rows at `c684289`. Await 33314448.
   The five weight checks at `e8579f3` passed in 33313184. X245 has X257’s
