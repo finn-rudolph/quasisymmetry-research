@@ -1,4 +1,4 @@
-STATUS 09:24 | now: ORCH use balanced sums at 1b6575d before higher memory | since last: Jets and Data passed locally | next: ORCH targeted cluster check at 256 GiB
+STATUS 09:25 | now: PAUSED, ORCH use balanced sums at 1b6575d before higher memory | since last: soundness build and four axiom queries passed | next: ORCH targeted cluster check at 256 GiB
 ORCH please test 1b6575d7d7570ab0f2ddd3140982515ca86a40c3 with cached dependencies from 33403263 in lean-pressure at the same 256 GiB cap. Use a single Lean thread to isolate the check. Preserve 1f4912d as fallback. Please report elapsed, CPU, peak RSS and any paging. Commands
 
 ```sh
