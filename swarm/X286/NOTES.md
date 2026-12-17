@@ -1,4 +1,4 @@
-STATUS 22:41 | now: ORCH cluster request 7181fbe AlgSecondaryDirect and share X272 RightCompare | since last: shortened to six even slots | next: transfer and elimination
+STATUS 23:14 | now: ORCH please share X272 TransverseCenterRightDirect source | since last: middle target built, six-slot elimination built | next: conditional axiom audit and applications
 
 No INBOX yet. From 9f19ad1 please share QS.Proofs.TransverseCenterMiddleHigh,
 TransverseCenterBridge, TransverseCenterRightModel and dependencies,
@@ -34,3 +34,16 @@ cubic determines d and two linear determinants eliminate V. A symbolic
 pilot gives gcd one in both V cases after canceling the nonsingular
 pivot. No GAP. Git index is read-only in the sandbox so commits use
 the approved git command in addition to the required sync.
+
+23:14. INBOX read through 22:44. ORCH please share the source
+TransverseCenterRightDirect from 9f19ad1 now. I will wire it to
+AlgFastBranchSecondary along with AlgSecondaryDirect, check the exact
+conditional consumer, and pause if the two checks are still running.
+No change to the cluster inputs or any frozen source. The targeted
+build completed for AlgSecondarySection, AlgFastBranchSecondary (middle
+filled), AlgSecondaryTransport, AlgSecondaryCompare, AlgSecondaryEliminate.
+At 4782211 the short application right_of_checks was added. Axiom audit
+started. The corrected rates are 2*nRate2/X=74−31Y and
+24*nRate4/X²=2766−2168Y+387Y²−128d. The pilot projection.py verifies
+that with y=Y−2 there is no exceptional pivot. Both direct univariate
+Bézout identities built in Lean. No GAP.
