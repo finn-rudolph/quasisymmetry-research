@@ -920,3 +920,4 @@ report).
 | 12-17 04:26 | X264/rows | NOTE | 33308412 | Removed the duplicate QS source directory for run-33308412-0 via cluster_rm.sh after matching the filenames and contents against the retained input archive at 8061b6d. Logs and results retained. |
 | 12-17 04:26 | X266/jets | NOTE | 33313899 | Removed the duplicate QS source directory for run-33313899-0 via cluster_rm.sh after matching the filenames and contents against the retained input archive at d306801. Logs and results retained. |
 | 12-17 04:30 | X289/initial | REQ | - | 8b4437e. Direct initial Q C and M faces and the signed residue through fourth loss and up to sixth loss on the open interval. Requested 2 cores, 256 GiB, 06:00:00. |
+| 12-17 04:30 | X289/initial | SUB | 33397048 | 8b4437e, targeted cached pressure build, 2 cores and 256 GiB, 06:00:00 on mit_preemptable. |
