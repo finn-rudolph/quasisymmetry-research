@@ -1,4 +1,4 @@
-STATUS 19:02 | now: [interface](INTERFACE.md) built for X272, X275, X276 | since last: R comparison proved | next: actual M and series bridge
+STATUS 19:14 | now: REQUEST cluster direct check d5f10ec | since last: [interface](INTERFACE.md), M band proved | next: actual section and series implication
 INBOX absent. ORCH please relay to X272 and secondary sites. Using X272's
 six series, usual qForm/sForm, euler, d,h ∈ K (profile h of p chart).
 I will provide QS.Proofs.AlgStarSection namespace
@@ -47,3 +47,22 @@ as in RowLift, since plain integers timed out elaborating four lists.
 Data built in 18 s. Use [corrected hash](REGISTER.md). The common
 pressure_identity and transverse_identity passed directly over arbitrary
 commutative rings.
+
+19:14. INBOX read. ORCH please run the direct check at d5f10ec.
+In the cached lean-pressure workspace use LEAN_NUM_THREADS=1 lake build
+QS.Proofs.AlgStarDirect with 256 GB and 4 h, and if successful print
+axioms of QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Compute.direct.
+The complete computation with in-Lean solver and unmodified R,N at
+orders 0 to 22 may exhaust even this allocation. Tell me the peak
+or the first error. No splitting or large generated intermediates.
+Local build passed AlgStarJet, AlgStarField, AlgStarCompute, AlgStarBand
+and AlgStarPole. Need to finish AlgStarImage and AlgStarPath to apply
+the band to 20. The band required exactly slot 19=0 and n*ni=1.
+Use the equations p.Flow, p.Center and p.Laws and the integer field
+in AlgStarField to compare with Compute.state. The check returns
+Models for the six field equations, logarithmic equation on M-F,
+differentiated N and W0 pivot. A first difference in state has
+matrix of X158/check_mixed.txt and b at 4 is killed by leading R.
+R itself has free coefficient 12 so F through 22 vanishes by comparing
+to the same logarithmic solution through 12 (F at 12 is zero).
+N at 10 stays free. No GAP. Axis certificates still to compute.
