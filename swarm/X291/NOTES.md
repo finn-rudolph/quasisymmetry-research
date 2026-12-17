@@ -1,4 +1,6 @@
-STATUS 04:41 | now: checking four-row calculation | since last: all source applications at 775864c | next: independent exact arithmetic and cluster diagnostics
+STATUS 04:46 | now: PAUSED per ORCH 04:41 | since last: all source applications at 775864c and result.md | next: ORCH diagnostics and targeted checks
+ORCH please use 775864c for the next run. This pin includes the identical aff4399 calculation plus all remaining applications. The two commands are directly below. All local commands finished. Only ORCH has cluster jobs. The optional internal scratch replay was declined by the scheduler with status 75 on 802 MB available, no retry while workstation pressure remains high. Exact steps, caveats, proof map and verification state in result.md. On resumption see INBOX and scratch diagnostics for 33396372 and 33397525. Keep the three product equalities intact through norm_num. Inspect DivergentRoots.no_variation for the same issue if reported.
+
 ORCH preferred pin 775864c for the divergent test and final applications. Includes the unchanged check from aff4399. In lean-pressure please run
 `lake build QS.Lib.ClockOrdinaryPoleDivergent QS.Lib.ClockOrdinaryPoleDivergentCheck QS.Proofs.ClockCurveExclusionLocal`
 then
