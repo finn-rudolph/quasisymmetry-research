@@ -101,12 +101,11 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   conic at `c17546c`. Resume without moving a report. X293 and
   X294 are handling the large tilt and fixed vertical directions. They
   received 73 and 76 modules respectively from X292 at `298b5e3`.
-  Launch X304 and X305 for X293’s two inputs. At launch supply each
-  with AlgLargeTiltFrame and AlgLargeTiltChart. X304 also needs
-  AlgLargeTiltZero and both Prepared conclusions per X293 at `eeaeee9`.
-  Check for a newer pin and read X293’s interfaces.md before handoff.
-  X293/frameLog 33400066 built Frame and Chart. X293 received the Log errors.
-  X294/order 33400019 returned one unsolved goal to X294.
+  Launch X304–X306 for X293’s three inputs. Supply each with
+  AlgLargeTiltFrame. Supply X304 and X305 with AlgLargeTiltChart, X304
+  also with AlgLargeTiltZero for the revised Prepared conclusions, and X306
+  with AlgLargeTiltEdge. See X293’s interfaces.md at `0e4b646` and check for
+  updates. The frame, chart, logarithmic jets and component lemma built.
 - X271/direct2 33392623 at `1db30a1` uses 33341256 after the direct
   eleventh-order test exhausted 768 GiB. X271 already has X275’s mixed
   products and X276’s four N modules. Return X271’s completed signed tests
@@ -126,8 +125,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - Use X211’s division of work and X241’s `certificates.md` with its
   referee’s qualification for A and shortcut for C. X289 has X290’s
   ramification modules at `81bd74a`. See X283’s reuse notes.
-  X289/allRows 33399723 at `f9ddde5` failed four Q2 checks and jet
-  elaboration. X289 received the diagnostics. Keep 33399723 and 33285112.
+  X289 removed zero coefficients from exact comparisons and verified the
+  initial checks. Await X289/direct 33401622 at `cde1051` for Signed and
+  the remaining tests. Keep 33399723 and 33285112 for reuse.
   X290 cleared an inverse square before substitution
   in both lift identities. All twenty direct checks passed. Await
   X290/unit 33395462 at `2af08d3`. Keep 33392957.
