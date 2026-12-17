@@ -1,0 +1,26 @@
+041f431fcba8cdd3795782fbcd5bb625230a6ba0
+SW_MEM_GB=5 LEAN_NUM_THREADS=1 swarm/sw lean-pressure X278 lake build QS.Lib.AlgVerticalLine QS.Proofs.AlgVerticalLine QS.Proofs.AlgFastBranchPoleTests QS.Proofs.AlgFastBranchPrincipal QS.Proofs.TransverseVerticalLineRows QS.Proofs.TransverseVerticalLine QS.Proofs.TransverseInvPath QS.Tests.ParticularInterfaces QS.Tests.RankOneInterfaces QS.Tests.RankSliceInterfaces
+warning: QS/Proofs/AlgFastBranchPoleTests.lean:39:8: declaration uses `sorry`
+warning: QS/Proofs/AlgFastBranchPoleTests.lean:43:8: declaration uses `sorry`
+warning: QS/Proofs/AlgFastBranchPoleTests.lean:47:8: declaration uses `sorry`
+warning: QS/Proofs/AlgFastBranchPoleTests.lean:50:8: declaration uses `sorry`
+warning: QS/Proofs/AlgFastBranchPoleTests.lean:62:8: declaration uses `sorry`
+warning: QS/Proofs/AlgFastBranchPoleTests.lean:75:8: declaration uses `sorry`
+warning: QS/Proofs/TransverseInvPath.lean:78:8: declaration uses `sorry`
+warning: QS/Proofs/TransverseInvPath.lean:96:8: declaration uses `sorry`
+warning: QS/Proofs/TransverseInvPath.lean:113:8: declaration uses `sorry`
+warning: QS/Proofs/TransverseInvPath.lean:120:8: declaration uses `sorry`
+Build completed successfully (9447 jobs).
+Exit 0
+SW_MEM_GB=5 LEAN_NUM_THREADS=1 swarm/sw lean-pressure X278 lake lean ../swarm/X278/Axioms.lean
+'QS.IndependentClock.Vertical.Linear.moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IndependentClock.Vertical.first_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IndependentClock.Vertical.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Conic20.moving_vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Vertical.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Projective.Vertical.radial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Projective.Vertical.angular_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Projective.Vertical.quartic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.vertical_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.vertical_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
