@@ -87,13 +87,14 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - X229 at `1210782` includes X285, X288, X287 and eight new draft rows.
   X229/det 33342476 verified 21. The combined audit should remove seven
   public dependencies. Let it finish before further workstation Lean builds.
-  X289, X291 and X295 are using the cluster while disk pressure stays high.
+  Use only the cluster for lane builds while disk pressure stays high.
 
 #### Statements 13 and 20
 
 - See [X224’s remaining steps](../X224/result.md#what-remains-on-20)
   and X226’s norm estimates. Assemble `Path.no_other` from X278, X284, X285
-  and remaining directions. X295 is handling the moving conic. X293 and
+  and remaining directions. Await X295/application 33397932 on the moving
+  conic at `c17546c`. Resume without moving a report. X293 and
   X294 have briefs for the large tilt and fixed vertical directions.
 - X271/direct2 33392623 at `1db30a1` uses 33341256 after the direct
   eleventh-order test exhausted 768 GiB. X271 already has X275’s mixed
@@ -116,12 +117,15 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   ramification modules at `81bd74a`. See X283’s reuse notes.
   Await X289/jets 33396655 at `e026d4c`. X290 cleared an inverse square
   before substitution in both lift identities. All twenty direct checks
-  passed. Await X290/unit 33395462 at `2af08d3`. Both jobs use 33392957.
+  passed. Await X290/unit 33395462 at `2af08d3`, X289/initial 33397048
+  at `8b4437e` and X289/steep 33397868 at `c87260f`. Keep 33392957.
 - X291’s linear and steep checks passed and are installed. X291/corrections
-  33396372 at `e9f2289` uses 33370357 and 33392397. If State passes, check
-  the integer comparisons and three applications at `d569c35`. Recheck
-  NOTES.md for newer pins. The divergent case is separate.
-- X273/stages 33396370 at `a49849e` builds the triangular recurrence
+  33396372 at `e9f2289` built State and reported three errors in IndicialRoots.
+  X291/integer 33397525 at `4570e53` uses that cache after completion. When
+  Eliminate and DivergentCode pass, check X291’s four-row elimination and
+  both unconditional applications at `775864c`. Review the shortcut.
+- X273/stages 33396370 at `a49849e` hit the default heartbeat limit
+  in Steps.advance. Resume X273. Check the triangular recurrence
   from the solved increments at `e9cbdc6` after two 768 GiB failures.
   Keep 33358756 and the 33358497 archive. X273 paused at `7123f22`
   with all ten X274 modules. Preserve result_4.md on resume. X274’s
@@ -153,11 +157,11 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   and direct transfer. Defer X250’s shortcut unless blocked.
 - X261/targets 33362312 at `3187573` combines X261’s 93 rows with
   X263’s 15 rows verified through 15. It also checks X263’s witness 16.
-  Two definitions in TransverseInvPole hit deterministic heartbeat limits.
-  X261 fixed the generator and settings at `0e78989`, registered `7ee87dc`.
-  Await X261/pole 33394430. Both use 33321193. Reuse 33362312 after
-  it stops, plus the new pole module. Check Flow.val_R43 and Flow.identity_N
-  too. Keep all 290 originals until the new checks pass, then resume X261.
+  Only TransverseInvPole and TransverseInvRawNormal failed on heartbeat
+  limits. Await X261/pole 33394430 at `0e78989`, registered `7ee87dc`.
+  X261 resumed to correct RawNormal. Check it with 33362312, then rerun
+  the combined targets with both new caches including Flow.val_R43 and
+  Flow.identity_N. Keep 33321193 and all 290 originals until the checks pass.
 - Group witnesses by shared example as in LANES. X264 proves witness 23
   with projections to 22, 26 and 29. Defer X236 until full profiling.
 
