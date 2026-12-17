@@ -50,11 +50,13 @@ theorem fast (hr : r^2 = -1/4) (hc : tests false = true) :
   refine ⟨rfl,?_,?_⟩
   · simp only [qFast,Form.sum,Form.prod,Form.sq,Form.cube,A,B',R,T,Form.val,env] at eq
     norm_num at eq
+    rw [← mul_eq_zero] at eq
     apply mul_left_cancel₀ (mul_ne_zero (mul_ne_zero hn h₁) h₂)
     linear_combination -eq/2 +
       4*r*b*((f.order:ℂ)^2-4*(f.order:ℂ)+4)*hr
   · simp only [cFast,R4,Form.sum,Form.prod,Form.sq,Form.cube,R,T,Y,Form.val,env] at ec
     norm_num at ec
+    rw [← mul_eq_zero] at ec
     apply mul_left_cancel₀ (mul_ne_zero (mul_ne_zero h₁ h₃) h₄)
     ring_nf at ec
     rw [show r^4 = (r^2)^2 by ring,hr] at ec
@@ -97,6 +99,7 @@ theorem linear (hr : r^2 = 5/583) (hd : u.d₀ = 8+400/583) (hc : tests true = t
   simp only [cLinear,R4,Form.sum,Form.prod,Form.sq,Form.cube,Form.val,d_val,hd] at ec
   simp only [R,T,Y,Form.val,env] at ec
   norm_num at ec
+  rw [← mul_eq_zero] at ec
   apply mul_left_cancel₀ (mul_ne_zero ht' hg')
   ring_nf at ec
   rw [show r^4 = (r^2)^2 by ring,hr] at ec

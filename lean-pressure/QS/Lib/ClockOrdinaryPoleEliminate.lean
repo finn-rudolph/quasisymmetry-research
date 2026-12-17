@@ -1,6 +1,7 @@
 module
 
 public import QS.Lib.ActiveClockFieldRewrite
+public import Mathlib.Data.Complex.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
