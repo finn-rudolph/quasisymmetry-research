@@ -504,6 +504,12 @@ case ${3:-audit} in
                attempt=$(sed -n "s/^X296\/rows 72ba49a[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
                [[ $attempt =~ ^[0-9]+$ ]]
                cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
+             X301:8219824) job=X301/rows2
+               cache_job=33411049
+               cache_root=$repo/../out/X301/rows
+               grep -Fq 'X301/rows b72b442' "$cache_root/slurm-$cache_job.out"
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               test -s "$cache/.lake/build/lib/lean/QS/Lib/ConstantTiltExampleLaurent.olean" ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
