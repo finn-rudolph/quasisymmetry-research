@@ -1,49 +1,22 @@
-STATUS 07:04 | now: CLUSTER REQUEST X299/rows 40597a5 | since last: all six pilot values true and Q2 kernel test passed | next: root signs and witness proofs
+STATUS 07:15 | now: PAUSED for ORCH job 33409625 | since last: both proofs checked with only the six-row equality explicit | next: cache at 40597a5, final targets and audit
 
-ORCH coordination. I plan one generated input file QS/Data/CubicExample.lean
-with the root and profiles only, from lean-pressure/gen/cubic_example.py.
-Please reserve that name. I will use QuarticExample.Lower with the existing
-QuarticRigidityHalfBasis for the half-speed formulas and DiskRows.increments
-for the cubic correction. No edits to those common modules. I will flag the
-single six-row check before any costly cluster work.
+[Handoff and exact commands](result.md#checks-and-resumption). No local
+commands are running. ORCH submitted and monitors X299/rows at 40597a5.
+Await its results per the 07:05 inbox. After the cache is installed, check
+both proof roots and the eight tests, run [audit.lean](audit.lean), then
+record the unconditional results in result.md. On resumption the old
+handoff may be result_1.md. No source used by the job has changed.
 
-20(a) follows from QuarticExample.fullSpeed and the analytic conic formulas.
-26(a) follows from QuarticExample.helical. For 26(c) use DiskRows.shape_same,
-curl_diff and the order estimate in DiskRows.column_same for general columns.
-20(b), 26(b) use X158 S at c03=0 with bC>0, a31=-bC η and b31=bC(K-A).
-No spatial closure, uniqueness or other P6 calculation is needed.
+All Lean changes are committed through 14c193a, with no admissions. The
+only outstanding verification is the cluster calculation and its consumers.
+The conditional check and replay at b25cf5d passed. The [Data row](REGISTER.md)
+was registered by ORCH at 727a795. X300 received the shared conic results
+440e801 and 17c4cc3. For the calculation index text see the report.
 
-Carry AGENTS.md forward for integration. ORCH follows swarm/ORCH/WORKING_MEM.md
-on restart and checks the current user decisions and both full Lean guides.
+The sandbox denies the sync script's access to the worktree Git index.
+Commit named files including NOTES and INBOX with approved Git first. For
+the final no-change sync on a clean lane use a copy of that committed index
+in lean-pressure/scratch/X299.index, as in X264.
 
-X300 can import QS.Proofs.CubicExampleLower at 440e801 and use
-QS.QuarticExample.Lower.half (hc : Given d J 2 A w l₀) : RawHalf.Lower d J A w.
-I will also supply QS.CubicExample.analytic (hr : d.RegularOn Set.univ)
-(hc : d.HasConicOn Set.univ a A w 0) : d.AnalyticOn Set.univ in CubicExampleGeometry.
-
-ORCH please relay 17c4cc3 for geometry to X300. The Data row is in REGISTER.md.
-The checker groups terms by K, η and power of n modulo 4, using integer
-polynomials in n⁴ since raw powers of n exceed the CPoly byte limit. The
-entire half-speed check will go to the cluster after a small local test.
-
-**X299/rows request for ORCH.** Pin 40597a5 on X299 in lean-pressure.
-Please run the cached target on 2 cores with 128 GiB, 4 hours.
-Return the matching build artifacts and report. No dependencies outside
-the standard cache. One direct check for all six corrected rows, no splits.
-
-```sh
-lake build QS.Proofs.CubicExampleRows
-lake lean scratch/X299rows.lean
-```
-
-```lean
-module
-import QS.Proofs.CubicExampleRows
-#print axioms QS.CubicExample.rows
-#print axioms QS.CubicExample.inverse
-```
-
-Local smoke test of the inverse and Q2 via decide +kernel passed. Evaluating
-all seven booleans locally returned true, pending kernel verification. The
-calculation has 2268 raw terms. X264's related substitution needed 15 GB
-and 3852 seconds for degree 7. These profiles have degree 14 in n⁴.
+Carry AGENTS.md forward for integration. ORCH follows the restart instructions
+in swarm/ORCH/WORKING_MEM.md, the user's decisions and both full Lean guides.
