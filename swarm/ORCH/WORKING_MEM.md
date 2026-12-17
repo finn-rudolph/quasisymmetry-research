@@ -186,8 +186,12 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   at `e9cbdc6` after two 768 GiB failures. Keep 33358756 and the 33358497
   archive. X273 has all ten X274 modules. X274’s
   shared determinant tests and two conditional applications passed at
-  `afd6075` using X273’s seven polynomials per profile. X274 can finish
-  the report on that evidence. Review the certificate method together.
+  `afd6075` using X273’s seven polynomials per profile. The [joint
+  review](../X274/REVIEW.md) at `cb75ed9` accepted both exclusions at
+  `abcd6dc`. The optional split is sound on inspection only. Compare the
+  sum of Tail and Identity times. Use X273symbolic for the eight modules
+  on the original X273 pin. Include X274’s folder from `cb75ed9` and all
+  ten determinant modules in the integrated proof.
 - X257/fiveSteps 33394723 at `36ff150` checks four shared corrections of
   the pre-solve shape once, then both original terminal coefficients.
   Direct 33352105 exhausted 1 TiB. Shape registered at `11ab002`.
