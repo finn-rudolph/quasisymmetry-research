@@ -1,0 +1,3 @@
+✔ [7540/7541] Built QS.Lib.ClockProfileStages (7.4s)
+Build completed successfully (7541 jobs).
+elapsed=12.04 user=3.79 sys=3.04 rss=1582256 KiB
