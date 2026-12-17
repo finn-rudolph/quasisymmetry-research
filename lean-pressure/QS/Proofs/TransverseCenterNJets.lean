@@ -1,6 +1,7 @@
 module
 
 public import QS.Proofs.TransverseCenterTransfer
+public import QS.Proofs.AlgSignedLiftJets
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
@@ -14,25 +15,23 @@ namespace QS.RankTransverse.V.Fast.Angle
 
 noncomputable section
 
-def Common.jet {A : Type} [CommRing A] (E : A → A) (L r : A) : ℕ → A
-  | 0 => 1
-  | i+1 => E (jet E L r i) + (r+i*L)*jet E L r i
+open QS.ParticularAlg.Fast.Branch.Signed
 
 theorem Chart.Trace.jet_image {A : Type} [CommRing A] [Algebra ℂ A]
     {w : Chart A} {D : Derivation ℂ A A} {χ : A →ₐ[ℂ] ℂ}
     {K : Type} [Field K] [Algebra ℂ K] (p : Trace w D χ K)
     (r : A) (i : ℕ) :
-    p.φ (Common.jet D w.rate r i) =
-      Common.jet Common.euler (p.φ w.a-p.φ w.b*p.φ w.t) (p.φ r) i := by
+    p.φ (NRow.jet D w.rate r i) =
+      NRow.jet Common.euler (p.φ w.a-p.φ w.b*p.φ w.t) (p.φ r) i := by
   induction i with
-  | zero => rw [Common.jet,Common.jet,map_one]
+  | zero => rw [NRow.jet,NRow.jet,map_one]
   | succ i ih =>
-    rw [Common.jet,map_add,← p.euler_image,map_mul,map_add,map_mul,map_natCast,ih,
-      show p.φ w.rate = p.φ w.a-p.φ w.b*p.φ w.t by rw [rate,map_sub,map_mul],Common.jet]
+    rw [NRow.jet,map_add,← p.euler_image,map_mul,map_add,map_mul,map_natCast,ih,
+      show p.φ w.rate = p.φ w.a-p.φ w.b*p.φ w.t by rw [rate,map_sub,map_mul],NRow.jet]
 
 namespace Signed
 
-open Common
+open NRow
 
 variable [CharZero LField] {z : Jet LField} (u : Signed z) (h : Path z)
 
@@ -90,9 +89,8 @@ theorem minus_jet (n : ℕ) :
       smul_zero,add_zero,smul_eq_mul,Function.iterate_succ_apply',Function.iterate_succ_apply',
       act h,act h,c,div_eq_inv_mul,div_eq_inv_mul]
     ring
-  have he : u.D h (1-u.chart.t) + u.D h u.chart.t = 0 := by
-    rw [← map_add,sub_add_cancel,(u.D h).map_one_eq_zero]
-  rw [add_eq_zero_iff_eq_neg.mp he,(u.rules h).dt,Chart.rate]
+  have he : u.D h (1-u.chart.t) = u.D h 1 - u.D h u.chart.t := map_sub (u.D h) 1 u.chart.t
+  rw [he,(u.D h).map_one_eq_zero,(u.rules h).dt,Chart.rate]
   ring
 
 end Signed

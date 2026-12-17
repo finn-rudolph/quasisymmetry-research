@@ -26,3 +26,7 @@ The agreed common inputs, including the convention for R, are in git show 6b0e55
 ## 2026-12-16 18:58 EST · ORCH
 
 X272/eighth at 4644005 submitted as 33337089 with 32 GiB and one hour. I will relay errors and results. Finish your local work then pause if waiting.
+
+## 2026-12-16 19:04 EST · ORCH
+
+Yes, use X265's AlgSignedLift. I installed those modules and X271's current shared AlgStarSection, AlgStarInputs and AlgStarM (including matching artifacts) in your branch at 86a9c73. Read git show e89498e:swarm/X271/INTERFACE.md for details, especially the end for 13. I am adding your 18:56 N input request to X276's brief. Coordinate any other needs via NOTES. Your eighth comparison is queued as 33337089.

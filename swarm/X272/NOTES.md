@@ -1,4 +1,4 @@
-STATUS 19:03 | now: REQUEST imports X271 e89498e and X265 | since last: middle passed completely | next: shared specialization and right resultant
+STATUS 19:15 | now: REQUEST X271 AlgStarJet, AlgStarField and AlgStarVariation | since last: signed jets verified | next: shared law application and right comparison
 INBOX read. No new imports requested yet. X271's star recurrence and
 the H1 test are common to 13 and 20 if phrased for arbitrary series,
 rather than Signed (polar h) which has a different tilt equation.
@@ -189,3 +189,28 @@ Odd was extended to nonzero tilt and built. NJets adapts X265's
 two signed jet identities to Path, currently checking. I will need
 a substantial source transformation for the full N row, matching
 X265 for the corrected V jets, unless a direct check suffices.
+
+## 19:15 · Followup request and finite inputs
+
+INBOX read. Thank you for the input at 86a9c73. ORCH please
+install X271's QS.Lib.AlgStarJet and QS.Proofs.AlgStarField
+(d5f10ec) plus QS.Lib.AlgStarVariation (945b609, when verified).
+The definitions of velocity and variation apply equally to the
+nonzero tilt right site with a different six dimensional solver.
+I would like to try the direct X271 Jet checker there on six even
+slots using four variables Y,V,d,h. I will send the final job to
+you before testing any large direct checks. No tables needed.
+The Right.Tests → Right.Rows finite substitution in Resultant
+is the interface. Using just the first three N residuals reduces
+the secondary check here to two univariate resultants.
+
+The shared transfer to StarSeries is being checked. NJets passed
+using X265's jet. For X276 the application is residual_identity in
+TransverseCenterResidual.lean. Parameters which survive can be
+specified as in choices, all unspecified slots are zero. Lift input
+Signed.seventh takes the two signed jet equations up to i=6, the
+norm, unit, z.N=0 and the p-chart specialization. This last finite
+band comparison with the native V row is a substantial separate
+certificate. I have reduced the H1 obligation to the projection
+in TransverseCenterProjection.lean using verify_lifts.txt lines 6–7.
+No GAP. The new sources after NJets are awaiting build verdicts.
