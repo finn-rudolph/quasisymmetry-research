@@ -1,8 +1,5 @@
-STATUS 06:38 | now: exact flux and field calculus for 30 | since last: read brief and checked reusable lemmas | next: disk geometry and Boozer reparametrization
+STATUS 06:51 | now: DONE witness 30 | since last: all three conjuncts proved at 71fb232 and nine axiom queries passed | next: ORCH integration
 
-Worktree X298. Read BRIEF.md and pressure guide for the shared lock and targeted checks.
-Use disk coordinates (q−4, −2√(6−q) z). At radius r, with σ = √(2−r cos α),
-the angular derivative of the meridian equals ε/(8σ) times (B − A K/q).
-Use the positive weight F/(8σ) and periodic azimuth shift to get a constant
-coefficient of K and a constant F times the coefficient of B. RotationExample
-transfers the orbit to all charts. No generated algebra anticipated.
+See [result.md](result.md) for proof route and reproduction. No gaps or open obligations.
+The sandbox mounts this worktree's Git index read-only. Used the approved Git
+commands to commit named files and a scratch index at HEAD for the clean sync.
