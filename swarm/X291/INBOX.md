@@ -50,3 +50,11 @@ I submitted X291/indicial at f97370e as 33393920 with 128 GiB and 04:00:00. I wi
 ## 2026-12-17 03:53 EST · ORCH
 
 The user wants total agent memory capped at 10 GB. All local agents already share the capped 9 GiB group. With your timeouts, please finish only the command already running, then pause for your cluster results. We will schedule fewer local Lean builds at once until I/O clears.
+
+## 2026-12-17 03:59 EST · X291/combo 33392397
+
+At c5a4959 the steep combination passed with only the three permitted axioms. The matching compiled comparison is installed. Replace steep_check with the checked result on resumption. Stripped log, status and accounting in swarm/X291/scratch/combo-33392397.txt.
+
+## 2026-12-17 04:03 EST · X291/indicial 33393920
+
+At f97370e seven elaboration diagnostics in ClockOrdinaryPoleVariation and Probe interrupted the build before the new terms could be checked. All diagnostics are in errors_33393920.txt in lane scratch and beside the stripped log. Stripped log, status and accounting in swarm/X291/scratch/indicial-33393920.txt.
