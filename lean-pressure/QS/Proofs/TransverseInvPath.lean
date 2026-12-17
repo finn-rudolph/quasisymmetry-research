@@ -14,6 +14,8 @@ import QS.Proofs.MomentFieldChain
 public import QS.Proofs.TransverseAlgFinite
 public import QS.Proofs.TransverseAlgRapid
 public import QS.Proofs.TransverseAlgEqualC
+import QS.Proofs.TransverseIsotropicLimit
+import QS.Proofs.AlgIsotropicRead
 import QS.Proofs.TransversePolarM
 
 /-! Companion 13. The moving state, retaining the real formal germ and
@@ -91,13 +93,14 @@ theorem Path.conic_limit (h : Path z) (hj : J^2 = -1)
     ⟨h.toCorrect,h.closed,h.changeK,hs,dv,p,a,rate,ne⟩
   exact d.excludes q hj
 
-/-- X153 P on the isotropic family with p dominant. The exclusion
-of nonzero x uses H1 in Lemma L. -/
+/-- X153 P on the isotropic family with p dominant. A positive arc at
+the tilted equilibrium already excludes nonzero x. -/
 theorem Path.iso_limit (h : Path z) (hj : J^2 = -1)
     (hg : Transcendental (z.base J) z.G) (hs : z.orbit ≤ closure (pairBase J z.K z.G))
     (q : Fast.Generic z J v) (dv : v.D = z.euler)
     (p : Fast.Dominant z v) {j : LField} (e : j = J ∨ j = -J)
-    (a : (Fast.chart z z.p).iso v j) : v.Small (z.X/z.p) 0 := sorry
+    (a : (Fast.chart z z.p).iso v j) : v.Small (z.X/z.p) 0 :=
+  Fast.Angle.limit h hj q p e a (QS.Isotropic.Check.rigid QS.Isotropic.Check.direct)
 
 theorem Path.principal_direction (h : Path z) (hj : J^2 = -1)
     (hg : Transcendental (z.base J) z.G) (hs : z.orbit ≤ closure (pairBase J z.K z.G)) :

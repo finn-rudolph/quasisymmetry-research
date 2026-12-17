@@ -2,6 +2,8 @@ module
 
 public import QS.Proofs.AlgFastBranchVertical
 public import QS.Proofs.AlgFastConicFinish
+import QS.Proofs.AlgIsotropicLimit
+import QS.Proofs.AlgIsotropicRead
 import QS.Proofs.AlgVerticalLine
 import QS.Proofs.AlgStation
 import Mathlib.Tactic.NormNum
@@ -41,7 +43,8 @@ theorem Angle.axis (f : FiniteFace (polar h) v) (g : Angle (polar h) v)
 
 /-- Isotropic direction with both p and X present. -/
 theorem Isotropic.tilt {u : Signed (polar h)} (f : FiniteFace (polar h) v)
-    (g : Isotropic v u) (hx : ¬ v.Small (polar h).x) : False := sorry
+    (g : Isotropic v u) (hx : ¬ v.Small (polar h).x) : False :=
+  hx (g.limit f (QS.Isotropic.Check.rigid QS.Isotropic.Check.direct))
 
 /-- Two successive leading systems at the isolated T direction. -/
 theorem Isolated.exclude (g : Isolated (polar h) v) : False := sorry

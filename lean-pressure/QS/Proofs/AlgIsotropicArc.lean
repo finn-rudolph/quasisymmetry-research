@@ -118,8 +118,8 @@ theorem Arc.impossible (b : q.Arc K) (hm : q.m = RingHom.ker χ)
     intro n
     rw [PowerSeries.algebraMap_apply,coeff_C]
     by_cases hn : n = 0
-    · rw [if_pos hn,hn,Arc.value b hm]
-    rw [if_neg hn]
+    · rw [ite_eq_left hn,hn,Arc.value b hm]
+    rw [ite_eq_right hn]
     have h' := sol.constant hu hv i n (Nat.pos_of_ne_zero hn)
     rw [Arc.state] at h'
     exact h'
@@ -132,7 +132,7 @@ theorem Arc.impossible (b : q.Arc K) (hm : q.m = RingHom.ker χ)
     rw [hl,g.l,map_zero]
   obtain ⟨x,n,hn,hne⟩ := b.moves
   apply hne
-  rw [all,PowerSeries.algebraMap_apply,coeff_C,if_neg hn.ne']
+  rw [all,PowerSeries.algebraMap_apply,coeff_C,ite_eq_right hn.ne']
 
 /-- Exclusion in the signed image closure. Neither a surface bound nor
 nonconstant curvature of the tilted locus is required. -/
