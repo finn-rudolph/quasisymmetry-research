@@ -95,7 +95,11 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   and X226’s norm estimates. Assemble `Path.no_other` from X278, X284, X285
   and remaining directions. Await X295/application 33397932 on the moving
   conic at `c17546c`. Resume without moving a report. X293 and
-  X294 are handling the large tilt and fixed vertical directions.
+  X294 are handling the large tilt and fixed vertical directions. They
+  received 73 and 76 modules respectively from X292 at `298b5e3`.
+  Launch X304 and X305 for X293’s two inputs. At launch supply each
+  with AlgLargeTiltFrame and AlgLargeTiltChart from X293 at `40ec621`
+  or a later checked revision. Read X293’s interfaces.md before handoff.
 - X271/direct2 33392623 at `1db30a1` uses 33341256 after the direct
   eleventh-order test exhausted 768 GiB. X271 already has X275’s mixed
   products and X276’s four N modules. Return X271’s completed signed tests
@@ -115,12 +119,11 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - Use X211’s division of work and X241’s `certificates.md` with its
   referee’s qualification for A and shortcut for C. X289 has X290’s
   ramification modules at `81bd74a`. See X283’s reuse notes.
-  X289/residue 33398366 at `bf36b04` corrects the missing import in
-  33396655. X289/small 33398765 at `6f9e7e7` uses that cache and C42 at
-  33285112. X290 cleared an inverse square
-  before substitution in both lift identities. All twenty direct checks
-  passed. Await X290/unit 33395462 at `2af08d3`, X289/initial 33397048
-  at `8b4437e` and X289/steep 33397868 at `c87260f`. Keep 33392957.
+  Check X289/allRows 33399723 at `f9ddde5`. It uses 33398366 and
+  33285112 for C42 and supersedes the five requests that depended
+  on a name collision. X290 cleared an inverse square before substitution
+  in both lift identities. All twenty direct checks passed. Await
+  X290/unit 33395462 at `2af08d3`. Keep 33392957.
 - X291’s linear and steep checks passed and are installed. X291/corrections
   33396372 at `e9f2289` built State and reported three errors in IndicialRoots.
   X291/integer 33397525 at `4570e53` fixed IndicialRoots but Lean refuted
