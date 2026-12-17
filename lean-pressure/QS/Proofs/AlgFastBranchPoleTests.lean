@@ -2,8 +2,11 @@ module
 
 public import QS.Proofs.AlgFastBranchVertical
 public import QS.Proofs.AlgFastConicFinish
+import QS.Proofs.AlgAngleAxis
 import QS.Proofs.AlgVerticalLine
+import QS.Proofs.AlgVerticalBeta
 import QS.Proofs.AlgStation
+import QS.Proofs.AlgIsolatedParticular
 import Mathlib.Tactic.NormNum
 
 /-! Outstanding projective tests for X153 P, with precisely the
@@ -37,14 +40,15 @@ theorem Angle.moving (f : FiniteFace (polar h) v) (g : Angle (polar h) v)
 
 /-- The two zero-velocity points of A with v²=1. -/
 theorem Angle.axis (f : FiniteFace (polar h) v) (g : Angle (polar h) v)
-    (ht : v.At ((polar h).v^2) 1) (hb : v.Small (polar h).B) : False := sorry
+    (ht : v.At ((polar h).v^2) 1) (hb : v.Small (polar h).B) : False :=
+  Conic20.Axis.exclude f g ht hb
 
 /-- Isotropic direction with both p and X present. -/
 theorem Isotropic.tilt {u : Signed (polar h)} (f : FiniteFace (polar h) v)
     (g : Isotropic v u) (hx : ¬ v.Small (polar h).x) : False := sorry
 
 /-- Two successive leading systems at the isolated T direction. -/
-theorem Isolated.exclude (g : Isolated (polar h) v) : False := sorry
+theorem Isolated.exclude (g : Isolated (polar h) v) : False := Conic20.isolated g
 
 /-- The starting place in X153 L has unbounded norm at generic k. -/
 theorem LargeTilt.exclude (g : LargeTilt (polar h) v) : False := sorry
@@ -73,7 +77,7 @@ theorem Vertical.fixed (g : Vertical (polar h) v (polar h).α) (j : ℂ) (hj : j
 
 /-- The cyclic leading equations at the pure beta direction. -/
 theorem Vertical.beta (g : Vertical (polar h) v (polar h).β)
-    (ha : v.Small ((polar h).α/(polar h).β)) : False := sorry
+    (ha : v.Small ((polar h).α/(polar h).β)) : False := Conic20.BetaChart.exclude g ha
 
 /-- Weight-seven evaluations and the corresponding principal
 derivative, with λ=2/3. -/

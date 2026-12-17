@@ -5,6 +5,8 @@ public import QS.Lib.ClockEndBalanceStationaryElim
 public import QS.Lib.ClockEndBalanceStationaryTest
 public import QS.Lib.ClockEndBalanceSignature
 public import QS.Lib.ClockCurveExclusionCases
+import QS.Lib.ClockLeadingMatchApply
+import QS.Lib.ClockLeadingMatchCheck
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
@@ -62,7 +64,8 @@ theorem Rates.third_projection_raw (h : Signed w s)
     (ha : AtValue w (u.cosMode 1 1/u.K) 0) (hb : ¬u.present 2 2)
     (hl : AtValue w (u.cosMode 3 1/u.k^4) (Complex.I*(u.n^3*l)))
     (hm : AtValue w (u.cosMode 3 3/u.k^4) (Complex.I*(u.n^3*m))) :
-    (1-3*(s:ℂ))*l + 9*(s-1)*m = 0 := sorry
+    (1-3*(s:ℂ))*l + 9*(s-1)*m = 0 :=
+  LeadingMatch.third LeadingMatch.verified h hr hy ha hb hl hm
 
 namespace Rates.Stationary
 
@@ -71,7 +74,12 @@ include f
 
 /-- The one C₄₂ coefficient needed at negative half speed.
 The N and M combination already gives 37a = 36. -/
-theorem negative_half_raw (hs : s = -1) (hr : w.index u.k = 1/2) : 7*a-36 = 0 := sorry
+theorem negative_half_raw (hs : s = -1) (hr : w.index u.k = 1/2) : 7*a-36 = 0 := by
+  have hg := f.pair.hb.regular
+  rw [mul_one] at hg
+  exact LeadingMatch.half LeadingMatch.verified.1 f hs hr
+    (w.forbidden f.fit.signed.hk (d := 2) (by decide : 2 ≤ 4)
+      (by unfold TransportPairs.slot; decide : TransportPairs.slot 2 2) hg (by norm_num [hr]))
 
 /-- X152 fourier, stationary C₄₂ at third-harmonic matches. -/
 theorem third_entries : ThirdTests (w.index u.k) s l m := by

@@ -1,0 +1,24 @@
+3219a0e23dfa1d39cd66346b4321123f4affd3b2
+SW_MEM_GB=5 LEAN_NUM_THREADS=1 swarm/sw lean-pressure X285 lake build QS.Lib.AlgVerticalBeta QS.Proofs.AlgVerticalBeta QS.Proofs.AlgFastBranchPoleTests QS.Proofs.AlgFastBranchPrincipal QS.Proofs.TransverseVerticalBeta QS.Proofs.TransverseInvPath QS.Tests.ParticularInterfaces QS.Tests.RankOneInterfaces QS.Tests.RankSliceInterfaces
+warning: QS/Proofs/AlgFastBranchPoleTests.lean:40:8: declaration uses `sorry`
+warning: QS/Proofs/AlgFastBranchPoleTests.lean:44:8: declaration uses `sorry`
+warning: QS/Proofs/AlgFastBranchPoleTests.lean:48:8: declaration uses `sorry`
+warning: QS/Proofs/AlgFastBranchPoleTests.lean:51:8: declaration uses `sorry`
+warning: QS/Proofs/AlgFastBranchPoleTests.lean:63:8: declaration uses `sorry`
+warning: QS/Proofs/TransverseInvPath.lean:78:8: declaration uses `sorry`
+warning: QS/Proofs/TransverseInvPath.lean:96:8: declaration uses `sorry`
+warning: QS/Proofs/TransverseInvPath.lean:113:8: declaration uses `sorry`
+warning: QS/Proofs/TransverseInvPath.lean:120:8: declaration uses `sorry`
+Build completed successfully (9451 jobs).
+Exit 0
+SW_MEM_GB=5 LEAN_NUM_THREADS=1 swarm/sw lean-pressure X285 lake lean ../swarm/X285/Axioms.lean
+'QS.IndependentClock.Beta.Point.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IndependentClock.Beta.Point.Law.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IndependentClock.Beta.Point.Law.raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IndependentClock.Beta.Point.Law.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IndependentClock.Beta.Point.Small.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IndependentClock.Beta.Point.Law.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Conic20.BetaChart.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Vertical.beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.vertical_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
