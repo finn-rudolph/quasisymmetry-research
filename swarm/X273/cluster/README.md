@@ -27,3 +27,25 @@ all 22 row expansions and 12 short column certificates per profile.
 The latter prove degree bounds and top factors for all three minors.
 No Sylvester test is part of this job. Expected successful roots
 `Kind.fast_checked` and `Kind.linear_checked` have no sorryAx.
+
+## retry
+
+Use branch X273, commit `ab47aa8d6ddc4448f7dc17642009351cb48ebc81`.
+Seed from the successful application build in 33331043. All sources
+up to and including `ClockProfileApplication` are unchanged. Only the
+scoped reduction limits on the two proofs in Direct have changed.
+From `lean-pressure/`, reusing the cached inputs with Lake freshness
+checks, run
+
+```sh
+export LEAN_NUM_THREADS=1
+lake build QS.Lib.ClockProfileApplication &&
+lake build QS.Proofs.ClockProfileDirect &&
+lake env lean --stdin < ../swarm/X273/direct.in
+```
+
+As for direct, use two cores, 256 GiB and two hours preemptible.
+Please preserve the log with timing and peak memory even on failure.
+If both proofs pass, the four reported roots should have only the
+standard axioms. Keep the application and proof artifacts for the
+joint build with X274.
