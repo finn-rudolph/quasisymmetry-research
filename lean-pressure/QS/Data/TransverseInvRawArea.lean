@@ -31,6 +31,7 @@ open QS.MomentField
 
 variable {F : Type*} [Field F] [CharZero F] [Algebra ℝ F] {z : Jet F}
 
+set_option maxHeartbeats 350000000 in -- resolve numerals and powers in the complete fourth-order expansion
 def Jet.vL22 (z : Jet F) : F :=
     ((((((((((2/3) * z.K * z.X ^ 5 * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) + (-4/3) * z.K * z.X ^ 5 * algebraMap ℝ F (z.c.P) + (-1/2) * z.K * z.X ^ 4 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * z.p
       + (5/2) * z.K * z.X ^ 4 * algebraMap ℝ F (z.c.I) * z.p + (-1) * z.K * z.X ^ 4 * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) * z.p + (77/8) * z.K * z.X ^ 4 * algebraMap ℝ F (z.c.P) * z.p)

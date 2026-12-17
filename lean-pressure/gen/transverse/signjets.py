@@ -21,6 +21,9 @@ def pdef(n,f,mp=True):
     pieces=[]
     args='(d : Params R) (f : Frame R)'
     t=''
+    # These rows have as many powers over a generic ring as the large pole rows.
+    if n in ('signedBaseN','signedCoN','weightN1'):
+        t+=f'set_option maxHeartbeats 350000000 in -- resolve numerals and powers in the complete {n} polynomial\n'
     t+=f'def {n} {args} : R :=\n    '
     t+=(balanced([p+' d f' for p in pieces]) if pieces else poly(s,f,symbol))+'\n\n'
 

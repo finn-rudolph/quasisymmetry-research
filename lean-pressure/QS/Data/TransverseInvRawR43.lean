@@ -31,6 +31,7 @@ open QS.MomentField
 
 variable {F : Type*} [Field F] [CharZero F] [Algebra ℝ F] {z : Jet F}
 
+set_option maxHeartbeats 350000000 in -- resolve numerals and powers in the complete fourth-order expansion
 def Jet.vR43 (z : Jet F) : F :=
     ((((((((((-1/3) * z.K ^ 2 * z.X ^ 5 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) + (2/3) * z.K ^ 2 * z.X ^ 5 * algebraMap ℝ F (z.c.I) + (-1/6) * z.K ^ 2 * z.X ^ 5 * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e)
       + (1/3) * z.K ^ 2 * z.X ^ 5 * algebraMap ℝ F (z.c.P) + (-4/3) * z.K ^ 2 * z.X ^ 5 * algebraMap ℝ F (z.c.e) * z.T + (8/3) * z.K ^ 2 * z.X ^ 5 * z.T)
@@ -545,6 +546,7 @@ def Jet.vR43 (z : Jet F) : F :=
       + ((-9328/9) * z.T ^ 2 * z.D (z.T) * z.D (z.D (z.T)) + (3437/6) * z.T ^ 2 * z.D (z.T) + (-5056/9) * z.T * z.D (z.T) ^ 3
       + (-2/9) * z.T * z.D (z.D (z.D (z.D (z.D (z.T))))) + (8/9) * z.D (z.T) * z.D (z.D (z.D (z.D (z.T)))) + (34/9) * z.D (z.D (z.T)) * z.D (z.D (z.D (z.T))) + 11 * z.D (z.D (z.D (z.T))))))))))))
 
+set_option maxHeartbeats 350000000 in -- resolve numerals and powers in the complete fourth-order expansion
 def Jet.coR43 (z : Jet F) : F :=
     ((((((((((-6) * z.K ^ 2 * z.r ^ 3 * algebraMap ℝ F (z.c.I) * z.p * z.T + (-6) * z.K ^ 2 * z.r ^ 3 * z.p * z.T ^ 2 + 18 * z.K ^ 2 * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * z.p * z.T
       + (-6) * z.K ^ 2 * z.r ^ 2 * algebraMap ℝ F (z.c.I) * z.p * z.D (z.p) + 36 * z.K ^ 2 * z.r ^ 2 * algebraMap ℝ F (z.c.I) * z.p * z.T ^ 2 + (-6) * z.K ^ 2 * z.r ^ 2 * z.p * z.D (z.p) * z.T + 18 * z.K ^ 2 * z.r ^ 2 * z.p * z.T ^ 3)

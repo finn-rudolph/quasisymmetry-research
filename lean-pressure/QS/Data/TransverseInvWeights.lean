@@ -291,6 +291,7 @@ set_option linter.unusedVariables false
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
+set_option maxHeartbeats 350000000 in -- resolve numerals and powers in the complete weightN1 polynomial
 def weightN1 (d : Params R) (f : Frame R) : R :=
     ((((((((6 * f.E ^ 7 * d.K * d.e * d.j + (-24) * f.E ^ 7 * d.K * d.j * d.H22 + 18 * f.E ^ 7 * d.K * d.j + (-108) * f.E ^ 7 * d.K * d.H13
       + 72 * f.E ^ 7 * d.K * d.H23 + (-395) * f.E ^ 7 * d.r ^ 2 * d.e * d.j + 688 * f.E ^ 7 * d.r ^ 2 * d.j + 1026 * f.E ^ 7 * d.r ^ 2 * d.H13)

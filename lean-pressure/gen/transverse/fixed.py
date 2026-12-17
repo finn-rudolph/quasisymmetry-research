@@ -77,8 +77,9 @@ def pdata():
 
 def pdef(n,f,variables='E A B',mapping=True):
     args='(d : Params R) ('+variables+' : R)'
-    # These two whole rows exhausted 30M heartbeats in pending metavariable synthesis.
-    budget=350000000 if n in ('poleMd','poleN') else None
+    # The pole rows exhausted 30M in synthesis. Their isotropic remainders
+    # retain nearly all the same terms over the same generic ring.
+    budget=350000000 if n in ('poleMd','poleN','gammaMd','gammaN') else None
     t=''
     if budget:
         t+=f'set_option maxHeartbeats {budget} in -- resolve numerals and powers in the complete {n} polynomial\n'

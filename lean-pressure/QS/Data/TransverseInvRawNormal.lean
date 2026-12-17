@@ -31,6 +31,7 @@ open QS.MomentField
 
 variable {F : Type*} [Field F] [CharZero F] [Algebra ℝ F] {z : Jet F}
 
+set_option maxHeartbeats 350000000 in -- resolve numerals and powers in the complete fourth-order expansion
 def Jet.vN31 (z : Jet F) : F :=
     ((((((((((1/2) * z.K * z.X ^ 5 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P) ^ 2 + z.K * z.X ^ 5 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) ^ 2 * z.T + (-1/2) * z.K * z.X ^ 5 * algebraMap ℝ F (z.c.P) ^ 2 * z.p ^ 2
       + (-1/2) * z.K * z.X ^ 5 * algebraMap ℝ F (z.c.P) ^ 2 * z.D (z.p) + (1/2) * z.K * z.X ^ 5 * algebraMap ℝ F (z.c.P) ^ 2 * z.T ^ 2 + (1/2) * z.K * z.X ^ 5 * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) + (-1) * z.K * z.X ^ 5 * algebraMap ℝ F (z.c.P))
@@ -545,6 +546,7 @@ def Jet.vN31 (z : Jet F) : F :=
       + ((4/3) * z.T ^ 2 * z.D (z.D (z.D (z.D (z.D (z.T))))) + (32/3) * z.T * z.D (z.T) * z.D (z.D (z.D (z.D (z.T)))) + (56/3) * z.T * z.D (z.D (z.T)) * z.D (z.D (z.D (z.T))) + (-7) * z.T * z.D (z.D (z.D (z.T)))
       + (52/3) * z.D (z.T) ^ 2 * z.D (z.D (z.D (z.T))) + 24 * z.D (z.T) * z.D (z.D (z.T)) ^ 2 + (-21) * z.D (z.T) * z.D (z.D (z.T)) + (19/6) * z.D (z.T))))))))))
 
+set_option maxHeartbeats 350000000 in -- resolve numerals and powers in the complete fourth-order expansion
 def Jet.coN31 (z : Jet F) : F :=
     ((((((((((-4) * z.K * z.r ^ 8 * z.p + 8 * z.K * z.r ^ 7 * z.X * z.T + (40/3) * z.K * z.r ^ 7 * algebraMap ℝ F (z.c.I) * z.p + (1/3) * z.K * z.r ^ 7 * algebraMap ℝ F (z.c.j)
       + ((40/3) * z.K * z.r ^ 7 * z.p * z.T + (11/3) * z.K * z.r ^ 7 * z.D (z.T)
@@ -1758,6 +1760,7 @@ def Jet.vN22 (z : Jet F) : F :=
       + ((-10) * z.T * z.D (z.D (z.T)) ^ 2 + (33/2) * z.T * z.D (z.D (z.T))
       + (-23/3) * z.T + (-28) * z.D (z.T) ^ 2 * z.D (z.D (z.T)) + (41/2) * z.D (z.T) ^ 2)))))))))
 
+set_option maxHeartbeats 350000000 in -- resolve numerals and powers in the complete fourth-order expansion
 def Jet.coN22 (z : Jet F) : F :=
     ((((((((((1/2) * z.K ^ 2 * z.r ^ 4 * z.p ^ 2 + (-1) * z.K ^ 2 * z.r ^ 3 * algebraMap ℝ F (z.c.I) * z.p ^ 2 + (-1/4) * z.K ^ 2 * z.r ^ 3 * algebraMap ℝ F (z.c.j) * z.p
       + (-1) * z.K ^ 2 * z.r ^ 3 * z.p ^ 2 * z.T + (-1/4) * z.K ^ 2 * z.r ^ 3 * z.p * z.D (z.T) + (1/2) * z.K ^ 2 * z.r ^ 2 * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.p)

@@ -760,6 +760,7 @@ def signedTopN (d : Params R) (f : Frame R) : R :=
       + ((-760) * f.U * (f.P 3) * (f.T 0) * (f.T 1) + 96 * f.U * (f.P 4) * (f.T 0) ^ 2 + (-52) * (f.P 0) * (f.P 5) + 28 * (f.P 1) * (f.P 4)
       + 344 * (f.P 2) * (f.P 3) + (-52) * (f.T 0) * (f.T 5) + 28 * (f.T 1) * (f.T 4) + 344 * (f.T 2) * (f.T 3)))))))
 
+set_option maxHeartbeats 350000000 in -- resolve numerals and powers in the complete signedBaseN polynomial
 def signedBaseN (d : Params R) (f : Frame R) : R :=
     ((((((((6 * f.E ^ 5 * f.U ^ 4 * d.K * d.e * d.j + (-24) * f.E ^ 5 * f.U ^ 4 * d.K * d.j * d.H22 + 18 * f.E ^ 5 * f.U ^ 4 * d.K * d.j
       + (-108) * f.E ^ 5 * f.U ^ 4 * d.K * d.H13 + 72 * f.E ^ 5 * f.U ^ 4 * d.K * d.H23 + (-395) * f.E ^ 5 * f.U ^ 4 * d.r ^ 2 * d.e * d.j)
@@ -1160,6 +1161,7 @@ theorem map_signedFrontN (φ : R →+* S) (d : Params R) (f : Frame R) :
   simp only [signedFrontN, Frame.map, Params.map, map_add, map_sub, map_mul, map_div₀, map_neg,
     map_pow, map_ofNat, map_one, map_zero]
 
+set_option maxHeartbeats 350000000 in -- resolve numerals and powers in the complete signedCoN polynomial
 def signedCoN (d : Params R) (f : Frame R) : R :=
     ((((((((-31200) * f.I ^ 3 * f.E ^ 11 * f.U ^ 5 * f.Z * f.V ^ 5 * d.r * (f.B 0) ^ 5 + 33664 * f.I ^ 3 * f.E ^ 11 * f.U ^ 5 * f.V ^ 5 * d.r * (f.P 0) * (f.B 0) ^ 5 + (-32720) * f.I ^ 3 * f.E ^ 11 * f.U ^ 4 * f.V ^ 5 * d.r * (f.B 0) ^ 4 * (f.B 1) + 156000 * f.I ^ 3 * f.E ^ 9 * f.U ^ 5 * f.Z * f.V ^ 4 * d.r * (f.P 0) * (f.B 0) ^ 4
       + ((-168320) * f.I ^ 3 * f.E ^ 9 * f.U ^ 5 * f.V ^ 4 * d.r * (f.P 0) ^ 2 * (f.B 0) ^ 4 + 130880 * f.I ^ 3 * f.E ^ 9 * f.U ^ 4 * f.V ^ 4 * d.r * (f.P 0) * (f.B 0) ^ 3 * (f.B 1)

@@ -51,7 +51,12 @@ def unfold(k):
     return ['Jet.' + k]
 
 def defin(k,r,f,fn=jet):
-    return f'def Jet.{k} (z : Jet F) : F :=\n    '+poly(r,f,fn)+'\n\n'
+    # Pending metavariable synthesis exhausted 30M on vN31, coN31 and coN22.
+    # The downstream L22 and R43 expansions have comparable monomial counts.
+    opt=''
+    if k in ('vN31','coN31','coN22','vL22','vR43','coR43'):
+        opt='set_option maxHeartbeats 350000000 in -- resolve numerals and powers in the complete fourth-order expansion\n'
+    return opt+f'def Jet.{k} (z : Jet F) : F :=\n    '+poly(r,f,fn)+'\n\n'
 
 def proof(k,r,rows,value,cof):
     deps=sorted({n.removeprefix('D') for n,e in zip(r.names,rows[k].degrees())

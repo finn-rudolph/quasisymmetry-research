@@ -587,6 +587,7 @@ theorem map_betaMd (φ : R →+* S) (d : Params R) (E A B : R) :
   simp only [betaMd, Params.map, map_add, map_sub, map_mul, map_div₀, map_neg, map_pow, map_ofNat,
     map_one, map_zero]
 
+set_option maxHeartbeats 350000000 in -- resolve numerals and powers in the complete gammaMd polynomial
 def gammaMd (d : Params R) (E A B : R) : R :=
     (((((((((-576) * E ^ 7 * A * d.r ^ 9 + 144 * E ^ 7 * A * d.r ^ 6 * d.e + (-576) * E ^ 7 * A * d.r ^ 5 * d.I
       + 288 * E ^ 7 * A * d.r ^ 5 * d.P + (-9) * E ^ 7 * A * d.r ^ 3 * d.e ^ 2 + 72 * E ^ 7 * A * d.r ^ 2 * d.I * d.e + (-36) * E ^ 7 * A * d.r ^ 2 * d.P * d.e)
@@ -845,7 +846,7 @@ def gammaMd (d : Params R) (E A B : R) : R :=
       + (105504 * A * d.r ^ 2 + (-17856) * A * d.r * d.I + (-768) * B ^ 3 * d.K + (-28288) * B ^ 3 * d.r ^ 2
       + 8192 * B ^ 3 * d.r * d.I + 3840 * B ^ 2 * d.j + (-24576) * B * d.r ^ 2 + 1536 * B * d.r * d.I))))))))
 
-set_option maxHeartbeats 3500000 in -- map every monomial of the cleared polynomial
+set_option maxHeartbeats 350000000 in -- map every monomial of the cleared polynomial
 theorem map_gammaMd (φ : R →+* S) (d : Params R) (E A B : R) :
     φ (gammaMd d E A B) = gammaMd (d.map φ) (φ E) (φ A) (φ B) := by
   simp only [gammaMd, Params.map, map_add, map_sub, map_mul, map_div₀, map_neg, map_pow, map_ofNat,
@@ -931,6 +932,7 @@ theorem map_betaN (φ : R →+* S) (d : Params R) (E A B : R) :
   simp only [betaN, Params.map, map_add, map_sub, map_mul, map_div₀, map_neg, map_pow, map_ofNat,
     map_one, map_zero]
 
+set_option maxHeartbeats 350000000 in -- resolve numerals and powers in the complete gammaN polynomial
 def gammaN (d : Params R) (E A B : R) : R :=
     (((((((((-192) * E ^ 7 * A * d.r ^ 9 + (-3072) * E ^ 7 * A * d.r ^ 8 * d.I + 48 * E ^ 7 * A * d.r ^ 6 * d.e
       + 768 * E ^ 7 * A * d.r ^ 5 * d.I * d.e + (-192) * E ^ 7 * A * d.r ^ 5 * d.I + 96 * E ^ 7 * A * d.r ^ 5 * d.P)
@@ -1189,7 +1191,7 @@ def gammaN (d : Params R) (E A B : R) : R :=
       + ((-30464) * A * d.r * d.I + (-2176) * B ^ 3 * d.K + (-112384) * B ^ 3 * d.r ^ 2
       + 38912 * B ^ 3 * d.r * d.I + (-3072) * B ^ 2 * d.j + 58560 * B * d.r ^ 2 + (-52224) * B * d.r * d.I))))))))
 
-set_option maxHeartbeats 3500000 in -- map every monomial of the cleared polynomial
+set_option maxHeartbeats 350000000 in -- map every monomial of the cleared polynomial
 theorem map_gammaN (φ : R →+* S) (d : Params R) (E A B : R) :
     φ (gammaN d E A B) = gammaN (d.map φ) (φ E) (φ A) (φ B) := by
   simp only [gammaN, Params.map, map_add, map_sub, map_mul, map_div₀, map_neg, map_pow, map_ofNat,
