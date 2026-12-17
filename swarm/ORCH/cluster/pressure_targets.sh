@@ -821,6 +821,10 @@ case "$lane:${revision:0:7}" in
     check_step QS.Lib.ClockDiskInputFiveCompare QS.PressurePlace.Quintic.checked_five
     targets=(QS.Proofs.ClockDiskInputFive)
     roots=(QS.PressurePlace.Quintic.five_identity QS.ClockCurve.Curve.five_input) ;;
+  X245:36d025c)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Data.ClockHarmonicMatchedLast)
+    roots=(QS.ClockCurve.Curve.Harmonic.Matched.checkQ5) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
