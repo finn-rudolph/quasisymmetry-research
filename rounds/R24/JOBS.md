@@ -894,3 +894,4 @@ report).
 | 12-17 04:13 | X290/faces | NOTE | 33370356 | Removed the redundant .lake/build of run-33370356-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
 | 12-17 04:13 | X291/indicial | NOTE | 33393920 | Removed the redundant .lake/build of run-33393920-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
 | 12-17 04:18 | X273/stages | REQ | - | a49849e. Verify triangular solves and the eight residuals from the shared profiles. Reuse the two modular tests, then check both exclusions and the eight callers. Requested 2 cores, 768 GiB, 06:00:00. |
+| 12-17 04:18 | X273/stages | SUB | 33396145 | a49849e, targeted cached pressure build, 2 cores and 768 GiB, 06:00:00 on mit_preemptable. |
