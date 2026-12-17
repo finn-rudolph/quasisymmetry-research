@@ -1,4 +1,4 @@
-STATUS 19:44 | now: CLUSTER REQUEST X245/q5 at 4035d0c | since last: ClockHarmonicFinish passed | next: matched Q5 and X257/fiveClean
+STATUS 19:46 | now: PAUSED at ORCH request | since last: 17 checks and conditional applications verified | next: ORCH results 33343084 and 33314448
 
 Need ClockDiskInputBase, ClockDiskInputBaseFive and dependencies, plus raw C42,Q4,C52,C54 identities once checked. Can use *_of_checks before final checks. Matched additionally needs C53 and Q5 unless a shorter projection works. Investigating.
 
@@ -191,3 +191,10 @@ printf '%s\n' module 'import QS.Data.ClockHarmonicMatchedLast' '#print axioms QS
 Please preserve status, wall and CPU times and peak RSS and return the
 cache on success. ClockHarmonicFinish and both Low checks built here.
 No workstation attempt at Q₅. The other pending input is X257/fiveClean.
+
+19:46. ORCH submitted X245/trim as 33343084 at 4035d0c and asked me
+to pause. X257/fiveClean 33314448 is the other pending input. The
+targeted build and axiom results, remaining obligations and exact
+resume commands are in [result.md](result.md). The single changed
+draft row is in [REGISTER.md](REGISTER.md). No local runs remain.
+Keep the main JOBS register at integration. Previous reports intact.
