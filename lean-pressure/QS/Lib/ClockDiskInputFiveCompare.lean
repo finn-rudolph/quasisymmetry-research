@@ -10,6 +10,7 @@ public section
 
 namespace QS.PressurePlace.Quintic
 
+-- Each kernel check expands both scalar products and compares the full 84364- or 33493-term row.
 set_option maxHeartbeats 1000000000
 set_option maxRecDepth 2000000
 

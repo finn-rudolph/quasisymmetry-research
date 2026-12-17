@@ -9,6 +9,7 @@ public section
 
 namespace QS.PressurePlace.Quintic
 
+-- Kernel reduction checks the quartic pivot and all 425796 terms of the three quintic corrections.
 set_option maxHeartbeats 1000000000
 set_option maxRecDepth 2000000
 
