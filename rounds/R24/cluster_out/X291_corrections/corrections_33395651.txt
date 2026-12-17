@@ -1,0 +1,16 @@
+cluster_out.py copy of job 33395651 (request X291/corrections), 12-17 04:19 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33395651|X291-corrections|mit_preemptable|FAILED|1:0|00:01:22|04:00:00|2026-12-17T04:16:40|2026-12-17T04:18:02|0|node1402|4|128G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X291/corrections/slurm-%j.out
+33395651.batch|batch||FAILED|1:0|00:01:22||2026-12-17T04:16:40|2026-12-17T04:18:02||node1402|4||8235536K||
+33395651.extern|extern||COMPLETED|0:0|00:01:22||2026-12-17T04:16:40|2026-12-17T04:18:02||node1402|4||||
+
+== Slurm log slurm-33395651.out (668 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X291/corrections/slurm-33395651.out
+host node1402 job 33395651 restart 0 start 2026-12-17T04:16:43-05:00 checkout 95d776117: swarm/ORCH/cluster/pressure_merged.sh X291 e9f22892b8f976ba8ef8ff8fb3c77bd636168615 targets corrections
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X291/corrections e9f22892b8f976ba8ef8ff8fb3c77bd636168615, attempt run-33395651-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33392397, 4 threads, address limit (KiB) unlimited
+~ line 521: repo: unbound variable
+rc=1 end 2026-12-17T04:18:02-05:00

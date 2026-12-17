@@ -1,0 +1,16 @@
+cluster_out.py copy of job 33395580 (request X286/secondary), 12-17 04:19 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33395580|X286-secondary|mit_preemptable|FAILED|1:0|00:01:40|05:00:00|2026-12-17T04:16:40|2026-12-17T04:18:20|0|node1327|4|128G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X286/secondary/slurm-%j.out
+33395580.batch|batch||FAILED|1:0|00:01:40||2026-12-17T04:16:40|2026-12-17T04:18:20||node1327|4||8994912K||
+33395580.extern|extern||COMPLETED|0:0|00:01:40||2026-12-17T04:16:40|2026-12-17T04:18:20||node1327|4||||
+
+== Slurm log slurm-33395580.out (664 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X286/secondary/slurm-33395580.out
+host node1327 job 33395580 restart 0 start 2026-12-17T04:16:43-05:00 checkout 95d776117: swarm/ORCH/cluster/pressure_merged.sh X286 6480b3f8f4265df0a9fdba8410a621bb4bd79ba6 targets secondary
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X286/secondary 6480b3f8f4265df0a9fdba8410a621bb4bd79ba6, attempt run-33395580-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33359854, 4 threads, address limit (KiB) unlimited
+~ line 508: repo: unbound variable
+rc=1 end 2026-12-17T04:18:19-05:00

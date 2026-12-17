@@ -505,7 +505,7 @@ case "$lane:${revision:0:7}" in
   X286:6480b3f)
     export LEAN_NUM_THREADS=2
     # Reuse the two proofs from the matching secondary and transverse calculations.
-    extra="$repo/../out/X286/extra/run-33360212-0/project/lean-pressure"
+    extra="$out/../../../X286/extra/run-33360212-0/project/lean-pressure"
     printf '%s  %s\n' 7901313887ba787790df085aaeabffe05d4e6be1f72bc63ae2d9b850a51aba8a \
       "$extra/.lake/cached-build.tar" | sha256sum --check --quiet
     for f in QS/Proofs/AlgSecondary{Extra,Direct}.lean; do cmp "$extra/$f" "$f"; done
@@ -518,7 +518,7 @@ case "$lane:${revision:0:7}" in
   X291:e9f2289)
     export LEAN_NUM_THREADS=2
     # Keep both the steep and linear comparisons. Lake checks freshness.
-    early="$repo/../out/X291/linear"
+    early="$out/../../../X291/linear"
     grep -Fq 'Target checks X291 ec40c7a' "$early/slurm-33370357.out"
     early="$early/run-33370357-0/project/lean-pressure"
     file=QS/Lib/ClockOrdinaryPoleLinearCheck
@@ -540,7 +540,7 @@ case "$lane:${revision:0:7}" in
     roots=(QS.ClockCurve.Curve.OrdinaryPole.Series.Indicial.{fast_verified,linear_verified}) ;;
   X273:a49849e)
     export LEAN_NUM_THREADS=1
-    grid="$repo/../out/X274/shared/run-33358497-0/project/lean-pressure"
+    grid="$out/../../../X274/shared/run-33358497-0/project/lean-pressure"
     printf '%s  %s\n' ed4f6f22462f5085cfed5ef1b59efb8c66929a7e1c89786e51c3659344de9331 \
       "$grid/.lake/cached-build.tar" | sha256sum --check --quiet
     for f in QS/Lib/ClockSylvester*.lean QS/Data/ClockSylvesterTests.lean; do cmp "$grid/$f" "$f"; done
