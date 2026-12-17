@@ -1,0 +1,82 @@
+error: QS/Lib/ClockOrdinaryPoleVariation.lean:43:23: Application type mismatch: The argument
+  he'
+has type
+  f.Has
+    (u.x / u.k * (u.x / u.k) + c (u.n ^ 2) * (q u * q u) + c (-u.n ^ 2) * (q u * q u * (q u * q u)) * (q u * q u) +
+      c (2 * u.n) * (u.Y / u.k) * (q u * q u * q u))
+    (X * X) (X * a + a * X)
+but is expected to have type
+  f.Has
+    (u.x / u.k * (u.x / u.k) + c (u.n ^ 2) * (q u * q u) + c (-u.n ^ 2) * (q u * q u * (q u * q u)) * (q u * q u) +
+      c (2 * u.n) * (u.Y / u.k) * (q u * q u * q u))
+    (r * X) ?m.492
+in the application
+  Has.unique hh he'
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Complex.mulAux ↦ 240
+  Real.instAdd ↦ 10
+  Real.instNeg ↦ 2
+error: QS/Lib/ClockOrdinaryPoleVariation.lean:26:41: unsolved goals
+u : Curve
+v : Place
+r X a b y : ℂ
+f : Gap u v
+hx : f.Has (u.x / u.k) X a
+hp : f.Has (u.P / u.k) r b
+hy : f.Has (u.Y / u.k) 0 y
+hn : u.k ≠ 0
+hd : u.P ≠ 0
+hs : f.Has (q u * q u) (0 * 0) (0 * 0 + 0 * 0)
+he :
+  f.Has (u.x / u.k * (u.x / u.k) + c (u.n ^ 2) * (q u * q u) + c (-u.n ^ 2) * (q u * q u * (q u * q u)) * (q u * q u))
+    (X * X + u.n ^ 2 * (0 * 0) + -u.n ^ 2 * (0 * 0 * (0 * 0)) * (0 * 0))
+    (X * a + a * X + (u.n ^ 2 * (0 * 0 + 0 * 0) + 0 * (0 * 0)) +
+      (-u.n ^ 2 * (0 * 0 * (0 * 0)) * (0 * 0 + 0 * 0) +
+        (-u.n ^ 2 * (0 * 0 * (0 * 0 + 0 * 0) + (0 * 0 + 0 * 0) * (0 * 0)) + 0 * (0 * 0 * (0 * 0))) * (0 * 0)))
+ee :
+  u.P / u.k * (u.x / u.k + (derivative ℂ) (u.x / u.k) / u.P) =
+    u.x / u.k * (u.x / u.k) + c (u.n ^ 2) * (q u * q u) + c (-u.n ^ 2) * (q u * q u * (q u * q u)) * (q u * q u) +
+      c (2 * u.n) * (u.Y / u.k) * (q u * q u * q u)
+hh :
+  f.Has
+    (u.x / u.k * (u.x / u.k) + c (u.n ^ 2) * (q u * q u) + c (-u.n ^ 2) * (q u * q u * (q u * q u)) * (q u * q u) +
+      c (2 * u.n) * (u.Y / u.k) * (q u * q u * q u))
+    (r * X) (r * (a + f.speed * a) + b * X)
+he' :
+  f.Has
+    (u.x / u.k * (u.x / u.k) + c (u.n ^ 2) * (q u * q u) + c (-u.n ^ 2) * (q u * q u * (q u * q u)) * (q u * q u) +
+      c (2 * u.n) * (u.Y / u.k) * (q u * q u * q u))
+    (X * X) (X * a + a * X)
+⊢ r * (1 - ↑f.order) * a + b * X = 2 * X * a
+error: QS/Lib/ClockOrdinaryPoleVariation.lean:94:19: Invalid field `lead`: The environment does not contain `Or.lead`, so it is not possible to project the field `lead` from an expression
+  hp' (Sum.inl 0)
+of type
+  (vec u (Sum.inl 0) - (ev u) (p (Sum.inl 0))) / q u ^ 3 = 0 ∨
+    0 < v.o ((vec u (Sum.inl 0) - (ev u) (p (Sum.inl 0))) / q u ^ 3)
+error: QS/Lib/ClockOrdinaryPoleVariation.lean:94:42: Invalid field `lead`: The environment does not contain `Or.lead`, so it is not possible to project the field `lead` from an expression
+  hp' (Sum.inl 1)
+of type
+  (vec u (Sum.inl 1) - (ev u) (p (Sum.inl 1))) / q u ^ 3 = 0 ∨
+    0 < v.o ((vec u (Sum.inl 1) - (ev u) (p (Sum.inl 1))) / q u ^ 3)
+error: QS/Lib/ClockOrdinaryPoleVariation.lean:94:65: Invalid field `lead`: The environment does not contain `Or.lead`, so it is not possible to project the field `lead` from an expression
+  hp' (Sum.inl 2)
+of type
+  (vec u (Sum.inl 2) - (ev u) (p (Sum.inl 2))) / q u ^ 3 = 0 ∨
+    0 < v.o ((vec u (Sum.inl 2) - (ev u) (p (Sum.inl 2))) / q u ^ 3)
+error: QS/Lib/ClockOrdinaryPoleProbe.lean:160:14: Type mismatch: After simplification, term
+  hx
+ has type
+  @Has u v (gap f) z x p
+but is expected to have type
+  @Has u v (gap f) z x (Seq.shift (gap f).keep 0 p)
+error: QS/Lib/ClockOrdinaryPoleProbe.lean:192:4: Type mismatch
+  Gap.Has.D hx hm
+has type
+  f.Has ((derivative ℂ) x / u.P) 0 (f.speed * Form.val z (p 1))
+but is expected to have type
+  f.Has ((derivative ℂ) x / u.P) (↑0 * ↑f.order * Form.val z (p 0)) (-↑1 * ↑f.order * Form.val z (p 1))
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Complex.mulAux ↦ 60
+  Real.instAdd ↦ 3

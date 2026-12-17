@@ -1,0 +1,76 @@
+cluster_out.py copy of job 33393920 (request X291/indicial), 12-17 04:03 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33393920|X291-indicial|mit_preemptable|FAILED|1:0|00:02:51|04:00:00|2026-12-17T03:59:51|2026-12-17T04:02:42|0|node1328|4|128G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X291/indicial/slurm-%j.out
+33393920.batch|batch||FAILED|1:0|00:02:51||2026-12-17T03:59:51|2026-12-17T04:02:42||node1328|4||11238040K||
+33393920.extern|extern||COMPLETED|0:0|00:02:51||2026-12-17T03:59:51|2026-12-17T04:02:42||node1328|4||||
+
+== Slurm log slurm-33393920.out (5258 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X291/indicial/slurm-33393920.out
+host node1328 job 33393920 restart 0 start 2026-12-17T03:59:54-05:00 checkout 7d4ac88b9: swarm/ORCH/cluster/pressure_merged.sh X291 f97370e9cdb16b806bf90d2aa2d9ffbdc0ab7350 targets indicial
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X291/indicial f97370e9cdb16b806bf90d2aa2d9ffbdc0ab7350, attempt run-33393920-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33370357, 4 threads, address limit (KiB) unlimited
+Building QS.Lib.ClockOrdinaryPoleIndicialRoots QS.Lib.ClockOrdinaryPoleIndicialCheck QS.Lib.ClockOrdinaryPoleTerms
+  (vec u (Sum.inl 0) - (ev u) (p (Sum.inl 0))) / q u ^ 3 = 0 ∨
+    0 < v.o ((vec u (Sum.inl 0) - (ev u) (p (Sum.inl 0))) / q u ^ 3)
+error: QS/Lib/ClockOrdinaryPoleVariation.lean:94:42: Invalid field `lead`: The environment does not contain `Or.lead`, so it is not possible to project the field `lead` from an expression
+  hp' (Sum.inl 1)
+of type
+  (vec u (Sum.inl 1) - (ev u) (p (Sum.inl 1))) / q u ^ 3 = 0 ∨
+    0 < v.o ((vec u (Sum.inl 1) - (ev u) (p (Sum.inl 1))) / q u ^ 3)
+error: QS/Lib/ClockOrdinaryPoleVariation.lean:94:65: Invalid field `lead`: The environment does not contain `Or.lead`, so it is not possible to project the field `lead` from an expression
+  hp' (Sum.inl 2)
+of type
+  (vec u (Sum.inl 2) - (ev u) (p (Sum.inl 2))) / q u ^ 3 = 0 ∨
+    0 < v.o ((vec u (Sum.inl 2) - (ev u) (p (Sum.inl 2))) / q u ^ 3)
+✖ [7454/7465] Building QS.Lib.ClockOrdinaryPoleProbe (8.5s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X291/indicial/run-33393920-0/project/lean-pressure/QS/Lib/ClockOrdinaryPoleProbe.lean -o ~/orcd/scratch/orch/out/X291/indicial/run-33393920-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/ClockOrdinaryPoleProbe.olean -i ~/orcd/scratch/orch/out/X291/indicial/run-33393920-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/ClockOrdinaryPoleProbe.ilean -c ~/orcd/scratch/orch/out/X291/indicial/run-33393920-0/project/lean-pressure/.lake/build/ir/QS/Lib/ClockOrdinaryPoleProbe.c --setup ~/orcd/scratch/orch/out/X291/indicial/run-33393920-0/project/lean-pressure/.lake/build/ir/QS/Lib/ClockOrdinaryPoleProbe.setup.json --json
+error: QS/Lib/ClockOrdinaryPoleProbe.lean:160:14: Type mismatch: After simplification, term
+  hx
+ has type
+  @Has u v (gap f) z x p
+but is expected to have type
+  @Has u v (gap f) z x (Seq.shift (gap f).keep 0 p)
+error: QS/Lib/ClockOrdinaryPoleProbe.lean:192:4: Type mismatch
+  Gap.Has.D hx hm
+has type
+  f.Has ((derivative ℂ) x / u.P) 0 (f.speed * Form.val z (p 1))
+but is expected to have type
+  f.Has ((derivative ℂ) x / u.P) (↑0 * ↑f.order * Form.val z (p 0)) (-↑1 * ↑f.order * Form.val z (p 1))
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Complex.mulAux ↦ 60
+  Real.instAdd ↦ 3
+warning: QS/Lib/ClockOrdinaryPoleProbe.lean:190:60: This simp argument is unused:
+  Int.cast_natCast
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Has, Seq.diff, Form.val, ha, factor, Int.cast_neg, Nat.cast_zero, Nat.cast_one, neg_zero, zero_mul,
+    neg_one_mul] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Lib/ClockOrdinaryPoleProbe.lean:191:28: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Has, Seq.diff, Form.val, ha, factor, Int.cast_neg, Int.cast_natCast, Nat.cast_zero, Nat.cast_one,
+    neg_zero, neg_one_mul] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Lib/ClockOrdinaryPoleProbe.lean:191:37: This simp argument is unused:
+  neg_one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Has, Seq.diff, Form.val, ha, factor, Int.cast_neg, Int.cast_natCast, Nat.cast_zero, Nat.cast_one,
+    neg_zero, zero_mul] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Some required targets logged failures:
+- QS.Lib.ClockOrdinaryPoleVariation
+- QS.Lib.ClockOrdinaryPoleProbe
+error: build failed
+Command exited with non-zero status 1
+wall 109.99 s, user 31.64 s, system 8.76 s, largest process RSS 1671488 KiB
+rc=1 end 2026-12-17T04:02:41-05:00

@@ -1,4 +1,4 @@
-Last updated 2026-12-17 04:00 by the orchestrator
+Last updated 2026-12-17 04:04 by the orchestrator
 
 # Round 24: lanes
 
@@ -315,4 +315,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X288 | the zero-velocity angular axis in 20 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 23:00, 5 h | ENDED. Integration pending. [Both zero-velocity angular cases proved in one second-order comparison](../../swarm/X288/result.md). Astra 29,370,644 tokens. |
 | X292 | the finite isotropic directions in 20 and 13 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 23:25, 5 h | PAUSED. 244 min left. [Both conditional arguments verified](../../swarm/X292/result.md). The direct test timed out. Await 33392593. |
 | X290 | ordinary units of curvature in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 23:28, 5 h | RUNNING. Resumed 12-17 03:35 with 246 min left. [Faces](cluster_out/X290_faces/faces_33370356.txt) and [both cleared lifts](cluster_out/X290_cleared/cleared_33392957.txt) passed. Finish both applications. |
-| X291 | ordinary poles of curvature in 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 23:30, 5 h | PAUSED. 226 min left. [Both conditional derivations](../../swarm/X291/result.md). Linear and [steep comparisons](cluster_out/X291_combo/combo_33392397.txt) passed. Await 33393920. Four local comparisons remain. |
+| X291 | ordinary poles of curvature in 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 23:30, 5 h | PAUSED. 226 min left. [Both conditional derivations](../../swarm/X291/result.md). Linear and [steep comparisons](cluster_out/X291_combo/combo_33392397.txt) passed. [Two intermediate modules need fixes](cluster_out/X291_indicial/errors_33393920.txt). Four local comparisons remain. |
