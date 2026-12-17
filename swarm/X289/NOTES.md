@@ -1,3 +1,5 @@
-STATUS 04:20 | now: developing a common scaled jet argument for both ordinary zero cases | since last: read sources and checked reduced determinants | next: weight checks and proof of the common residue split
+STATUS 04:24 | now: CLUSTER requested at e026d4c for ClockZeroPlaceJets | since last: wrote jet and cone lemmas | next: shared initial faces
 
 X290 Order and Jets installed at 2ff0607. Use the actual Q,C,M,N of Curve.four_rows, including both early pairs. Preliminary symbolic calculations using the packed inputs indicate this avoids C42 for the second residue and the steep case. For the latter, with tP tending to -m, 0<m<1/2, tx tending to 1, the determinant has nonzero factors (m-1)(2m-5)(2m-3)(2m-1)(4m-7)(8m²-28m+11). For the second residue it is proportional to m^10 (m+1)^4 in X152 notation. Expect to need C42 only for exponent 1 with vanishing quadrupole residue. No proposed changes to frozen statements.
+
+**Cluster request.** For e026d4c please run the cached pressure build `lake build QS.Lib.ClockZeroPlaceJets`. This is a first syntax check of the weight and jet lemmas, including X290 imports at 81bd74a. Please return any errors. Local Lean still paused per INBOX. Sync cannot write the worktree index so I commit via the approved Git interface before each sync.
