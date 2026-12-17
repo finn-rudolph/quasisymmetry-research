@@ -370,6 +370,10 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Proofs.AlgStarMixed QS.Data.AlgStarMixed)
     roots=(QS.ParticularAlg.Fast.Branch.Signed.StarSeries.{Mixed.zeroV_check,Mixed.withPole_check,Mixed.gives,Constraints.products}) ;;
+  X281:b498ae9)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.AngularHOneCheck)
+    roots=(QS.AngularHOne.System.direct) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
