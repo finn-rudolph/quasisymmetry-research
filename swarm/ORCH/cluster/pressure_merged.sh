@@ -488,6 +488,7 @@ case ${3:-audit} in
                grep -Fq 'X289/conclusion b332986' "$cache_root/slurm-$cache_job.out"
                cache=$cache_root/run-$cache_job-0/project/lean-pressure
                test -s "$cache/.lake/build/lib/lean/QS/Lib/ClockZeroPlaceSigned.olean" ;;
+             X300:58c7a77) job=X300/rows ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
