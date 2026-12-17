@@ -797,6 +797,30 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Proofs.AlgStarDirect)
     roots=(QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Compute.direct) ;;
+  X257:36d025c)
+    export LEAN_NUM_THREADS=1
+    mkdir -p scratch
+    check_step() {
+      local target=$1
+      shift
+      build_targets "$target"
+      {
+        echo module
+        echo "import $target"
+        printf '#print axioms %s\n' "$@"
+      } >scratch/Step.lean
+      lake lean scratch/Step.lean | tee "$out/$target.axioms.log"
+      if grep -Fq 'sorryAx' "$out/$target.axioms.log"; then return 1; fi
+      for root in "$@"; do grep -Fq "'$root'" "$out/$target.axioms.log"; done
+    }
+    check_step QS.Lib.ClockDiskInputBaseFive \
+      QS.PressurePlace.Quintic.Corrections.{rep_increments,column_of_check} \
+      QS.PressurePlace.Quintic.five_of_checks QS.ClockCurve.Curve.{five_input_of_checks,base_five_combinations}
+    check_step QS.Lib.ClockDiskInputFiveShape \
+      QS.PressurePlace.Quintic.{checked_pivot4,checked_euler5,checked_long5,checked_jac5}
+    check_step QS.Lib.ClockDiskInputFiveCompare QS.PressurePlace.Quintic.checked_five
+    targets=(QS.Proofs.ClockDiskInputFive)
+    roots=(QS.PressurePlace.Quintic.five_identity QS.ClockCurve.Curve.five_input) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
