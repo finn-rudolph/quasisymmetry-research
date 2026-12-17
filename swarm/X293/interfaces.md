@@ -100,6 +100,29 @@ These experiments suggest the tests and do not prove the classification.
 X293 consumes the angular arc with a normal rank test. The final
 elimination in AlgLargeTiltRank uses the leading coefficients from linear.py.
 
+### Exceptional guards checked at 06:17
+
+Run `swarm/sw run X293 swarm/X293/edge_guards.py` from the repository root.
+It recomputes both series and checks the following finite eliminations
+over the rationals. The [output](edge_guards.txt) uses the coefficients
+of X153's R. Multiplying the row by 16 scales the determinants by 256.
+
+* If A is nonzero, R₄ forces Y=16 or −3/2 and R₅ gives B=0.
+  The coefficient of the norm at weight 8 is 2AC. Hence WC=0.
+  The combination R₁₀/A²+(Y+14)R₈/(5A) cancels the profile h.
+  This and R₆ form a nonsingular linear system in A³ and whichever
+  of C,W was retained, for both Y values.
+* If A=0, use R₆ to put W=−32B²−(28Y−176)C/9 throughout.
+  For BC nonzero, R₉ gives Y=2332/173. Then R₁₂/C and R₁₅/(BC)
+  have nonsingular coefficient matrix in B²,C.
+* For A=B=0 and C nonzero, R₁₂/C² and R₁₈/C³ force the two
+  coprime polynomials Y²+137Y−8 and
+  71Y³−43788Y²+53232Y+1151360 to vanish. Thus C=0 in all cases
+  with A=0. Only W=−32B² remains.
+
+The script is a pilot for X306. Connecting this recurrence to
+`Equations` and proving the regular tail in Lean remain X306's tasks.
+
 ## Final precision for X304 at 05:45
 
 Please use the current AlgLargeTiltZero. The corrections must visibly

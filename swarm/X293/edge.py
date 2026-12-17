@@ -3,7 +3,7 @@ import sys
 sys.path.insert(0,"swarm/X153")
 from hnormal import *
 q=Normal()
-q.prepare(2,8,False if 0 else False)
+q.prepare(2,8,False)
 V='a b s u v y K'.split()
 Z=sp.symbols(' '.join(V))
 Y,H=sp.symbols('Y H')
@@ -17,7 +17,10 @@ print('ev',M.eigenvals())
 for e,m,W in M.eigenvects():
  for w in W: print(e,w,sp.factor((J[-1:,:]*w)[0]))
 A,B,C,W=sp.symbols('A B C W')
+if globals().get("zero_A",False):
+    A=sp.S.Zero
 vals=[sp.Poly(p,*Z) for p in F]
+responses={}
 history=[[0] for z in Z]
 from functools import lru_cache
 @lru_cache(None)
@@ -36,6 +39,7 @@ for i in range(1,1+int(sys.argv[1])):
     ind=T.T.rref()[1]
     result=(T[ind,:].inv()*sp.Matrix([data[j] for j in ind])).applyfunc(sp.expand)
     for k,j in enumerate(history): j.append(result[k])
-    assert not (T*result-sp.Matrix(data)).applyfunc(sp.expand).is_zero_matrix==False
+    assert all(sp.expand(x)==0 for x in T*result-sp.Matrix(data))
     obs=sp.factor((J[-1:,:]*result)[0]+rhs(vals[-1],i))
+    responses[i]=obs
     if obs:print('R',i,obs,flush=True)
