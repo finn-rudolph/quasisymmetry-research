@@ -30,20 +30,20 @@ def coords := [(0,times (v 0) Tilt.P),(1,neg (times (v 1) Tilt.P)),
   (52,v 53),(53,v 54),(54,v 55),(55,v 56),(56,v 57)]
 
 def step (p : Packed) := p.diff coords [2,3,39]
-def spin := times Tilt.J (plus (times (Packed.sq (v 0)) PhaseSlow.Z) (neg Tilt.p₀))
+def spin := times Tilt.J (plus (times (Packed.sq (v 0)) PhaseSlow.Z) (Packed.neg Tilt.p₀))
 
 def subs := [(4,Tilt.x₀)] ++ ((List.range 6).map fun i => (5+i,step^[i] Tilt.p₀)) ++
   ((List.range 6).map fun i => (12+i,step^[i] spin))
 
 def Q₂ := Packed.raw jet_Q2_0
-def R := plus (plus (Packed.raw jet_C32_0) (neg (times Tilt.mult Q₂)))
+def R := plus (plus (Packed.raw jet_C32_0) (Packed.neg (times Tilt.mult Q₂)))
   (Packed.prod [const (-16),Tilt.J,Packed.raw jet_Q2_1])
 
 def coef := plus (times (const 40) (Packed.sq (v 2))) (plus (Packed.prod [const 48,v 2,PhaseSlow.Z,Tilt.J])
   (times (const 12) (Packed.sq Tilt.S)))
 
 def E := plus (Packed.raw jet_Q3_0) (times (Packed.sq (v 1)) (plus (times (const 20) (Packed.raw jet_Q2_2))
-  (plus (Packed.prod [const (-56),Tilt.S,Packed.raw jet_Q2_1]) (neg (times coef Q₂)))))
+  (plus (Packed.prod [const (-56),Tilt.S,Packed.raw jet_Q2_1]) (Packed.neg (times coef Q₂)))))
 
 def positions := [0,1,2,3,39,40] ++ (List.range 20).map (19+·) ++ (List.range 12).map (46+·)
 
@@ -67,6 +67,7 @@ def first := Input.row Input.Q₂
 def second := Input.row Input.R
 def third := Input.row Input.E
 
+def rangeS : List Vec := [(1,0,0),(1,2,0),(0,0,1)]
 def pole : List Vec := [(1,0,0),(1,2,0),(1,2,4)]
 def small : List Vec := [(1,0,0),(1,2,0),(1,2,-2)]
 def cap := weights dt dt (0,2,0) dt
@@ -98,15 +99,15 @@ structure Checks : Prop where
   r : Input.valid Input.R = true
   e : Input.valid Input.E = true
   qa : test middle pole (2,1,1) first start openQ = true
-  qb : test cap steep (2,3,0) first edge edgeQ = true
+  qb : test cap rangeS (2,3,0) first edge edgeQ = true
   ra : test middle pole (0,3,1) second lowR (mul (num (-19872)) n) = true
-  rb : test cap steep (0,5,0) second highR (mul (num (-375840)) J) = true
-  qc : test reg steep (2,1,0) first (normal (num 0)) q0 = true
-  rc : test reg steep (0,3,0) second (normal (num 0)) r0 = true
+  rb : test cap rangeS (0,5,0) second highR (mul (num (-375840)) J) = true
+  qc : test reg rangeS (2,1,0) first (normal (num 0)) q0 = true
+  rc : test reg rangeS (0,3,0) second (normal (num 0)) r0 = true
   qd : test middle small (2,1,1) (cut first) start openQ = true
-  qe : test endW steep (2,0,0) (cut first) (normal (num (-1))) q1 = true
-  re : test endW steep (0,2,0) (cut second) (normal (num (-1))) r1 = true
-  ee : test endW steep (2,3,0) (cut third) (normal (num (-1))) e1 = true
+  qe : test endW rangeS (2,0,0) (cut first) (normal (num (-1))) q1 = true
+  re : test endW rangeS (0,2,0) (cut second) (normal (num (-1))) r1 = true
+  ee : test endW rangeS (2,3,0) (cut third) (normal (num (-1))) e1 = true
 
 end
 

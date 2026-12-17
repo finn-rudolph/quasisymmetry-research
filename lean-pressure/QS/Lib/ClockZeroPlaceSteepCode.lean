@@ -47,7 +47,7 @@ def last (e : Vec) := weights e dt (-2,-1,0) dt
 def low := weights 0 dt rt dt
 
 def input (x b : Formula) : Model :=
-  ⟨x,add Formula.x (neg P),Q,num 1,num 1,b⟩
+  ⟨x,add x (neg P),Q,num 1,num 1,b⟩
 def drop (x b : Formula) : Model := ⟨x,neg P,Q,num 1,num 1,b⟩
 def top := input (num 1) B
 def sub := drop (num 0) B

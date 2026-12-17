@@ -72,7 +72,7 @@ theorem high_rows (ch : Initial) (w : Local u v)
       (X := dt) (by rwa [hd]) (by rwa [hd]) (by rwa [hq])
   have eq := direct_ok ch.highQ u.four_rows.1.q (w.steep_cone hs ho) H h23
   have ec := direct_ok ch.highC u.four_rows.1.c (w.steep_cone hs ho) H h23
-  norm_num [spinQ,spinC,prod,sum,List.foldr,Code.sq,cube,Face.power,num,n,Code.μ,X,P,Q,B,
+  norm_num [spinQ,spinC,prod,sum,List.foldr,Code.sq,cube,Face.power,num,Code.n,Code.μ,Code.X,Code.P,Code.Q,Code.B,
     Formula.val,Face.zeroF,params,h2,hn] at eq ec
   exact ⟨by linear_combination eq,by linear_combination ec⟩
 

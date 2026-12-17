@@ -66,10 +66,10 @@ theorem cut_row (hb : u.B = 0) (hi : u.d.profiles.I₂ = 0)
     (h : eval (PhaseTest.data u j) p = 0) : eval (PhaseTest.data u j) (cut p) = 0 := by
   have h26 : PhaseTest.data u j 26 = 0 := by
     change Pressure.taylorAt (fun _ => u.d.profiles.b 1 1) u.s = _
-    rw [Pressure.taylor_const,show (u.d.profiles.b 1 1:ℂ) = 0 from hb,map_zero]
+    rw [ActiveClock.taylor_const,show (u.d.profiles.b 1 1:ℂ) = 0 from hb,map_zero]
   have h35 : PhaseTest.data u j 35 = 0 := by
     change Pressure.taylorAt (fun _ => u.d.profiles.I₂) u.s = _
-    rw [Pressure.taylor_const,hi,Complex.ofReal_zero,map_zero]
+    rw [ActiveClock.taylor_const,hi,Complex.ofReal_zero,map_zero]
   rwa [eval_cut h26 h35]
 
 theorem all_rows (u : Curve) (ch : Fast.Checks) (hj : j^2 = -1) :
@@ -96,7 +96,7 @@ theorem shifted_slots (u : Curve) (j : ℂ) (e : ℤ) :
     shifted u j e 19 = c j := by
   refine ⟨rfl,jet_k_inv u.hr u.hs,jet_n _ _,?_,rfl⟩
   change Pressure.taylorAt (fun _ => u.d.profiles.n⁻¹) u.s = _
-  rw [Pressure.taylor_const, Complex.ofReal_inv,map_inv₀]; rfl
+  rw [ActiveClock.taylor_const, Complex.ofReal_inv,map_inv₀]; rfl
 
 theorem shifted_row {e : ℤ} (hm : moveOk e p = true) (hj : j^2 = -1)
     (h : eval (PhaseTest.data u j) p = 0) : eval (shifted u j e) (moved e p) = 0 := by

@@ -107,7 +107,7 @@ theorem signed_frame (w : UnitPlace.Chart u v) (j : ℂ) :
     · rw [PhaseTest.data,ite_eq_left (by decide : 2 < 12),jet_n]
       exact At.fixed _ _
     · change At v (Pressure.taylorAt (fun _ => u.d.profiles.n⁻¹) u.s) _
-      rw [Pressure.taylor_const]
+      rw [ActiveClock.taylor_const]
       exact At.fixed _ _
     by_cases hi' : i < 25
     · interval_cases i
@@ -130,7 +130,7 @@ theorem raw_frame (w : UnitPlace.Chart u v) :
   · rintro i (rfl|rfl|hi)
     · rw [jet_n]; exact At.fixed _ _
     · change At v (Pressure.taylorAt (fun _ => u.d.profiles.n⁻¹) u.s) _
-      rw [Pressure.taylor_const]
+      rw [ActiveClock.taylor_const]
       exact At.fixed _ _
     by_cases hi' : i < 25
     · have h := hy (i+20) (by omega)
@@ -146,7 +146,7 @@ theorem raw_frame (w : UnitPlace.Chart u v) :
     obtain ⟨n,rfl⟩ := Nat.exists_eq_add_of_le (show 39 ≤ i by omega)
     rw [Nat.add_comm]
     have hz : jetVars u.d u.s (n+39) = c 0 := by
-      simp [jetVars,PressureRowModel.vars,Pressure.taylor_const]
+      simp [jetVars,PressureRowModel.vars,ActiveClock.taylor_const]
     rw [hz]; exact At.fixed v 0
   · intro i hi; rw [jet_p _ _ i hi,← Tilt.taylor_iter]; rfl
   intro i hi; rw [jet_Y _ _ i hi,← Tilt.taylor_iter]; rfl

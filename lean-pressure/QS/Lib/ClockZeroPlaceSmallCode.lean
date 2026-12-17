@@ -116,18 +116,22 @@ def project (i : ℕ) :=
   if i < 39 then signed i else if i < 42 then Formula.x (i-17) else
   if i = 42 then mul (power (Formula.x 1) 15) (Formula.x 20) else
   if i = 43 then mul J (add (mul (power (Formula.x 1) 10) (Formula.x 21))
-    (neg (mul (power (Formula.x 1) 15) (Formula.x 20)))) else Formula.x (i-13)
+    (neg (mul (power (Formula.x 1) 15) (Formula.x 20)))) else if i < 48 then Formula.x (i-13) else Formula.x (i+6)
 
 def row := cut Quartic.row42
 def valid := row.all (fun e => decide (e.2 < 256^48)) && (substitute project 48 row).safe
 def shifted := PressurePlace.Face.reduce (substitute project 48 row).poly
+def atK : Model :=
+  ⟨prod [num 4,X,jn],mul X jn,mul jn Q,neg two,neg jn,mul (num 4) jn⟩
+
 def answer :=
-  prod [num 2,ni,sum [prod [num (-4),Formula.x 20,Q],mul (num (-4)) (Formula.x 21),
-    prod [num 1491,J,Formula.x 39,power n 5],prod [num (-4074),D,power n 6],
-    prod [num 1095444,power n 8,Q],mul (num 10836) (power n 6)]]
+  prod [num 2,ni,add (prod [num (-4),Formula.x 20,Q]) (mul X (sum [
+    mul (num (-4)) (Formula.x 21),prod [num 1491,J,Formula.x 39,power n 5],
+    prod [num (-4074),D,power n 6],prod [num 1095444,power n 8,Q],
+    mul (num 10836) (power n 6)]))]
 
 def weight := weights (1,0,0) (1,0,0) (-4,0,0) kt
-def check := valid && test weight axis (9,0,0) shifted special answer
+def check := valid && test weight axis (9,0,0) shifted atK answer
 
 end Disk
 
