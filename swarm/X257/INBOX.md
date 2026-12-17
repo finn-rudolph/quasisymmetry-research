@@ -44,3 +44,35 @@ The user specifically requests a clean fix now. You own ClockDiskInputRow52 and 
 ## 2026-12-16 14:19 EST · ORCH
 
 I submitted 33298498 on c684289 for the weights and curve followed by the joint direct check and updated the draft rows in f5d2d3a. Keep your worktree on the revised version. When only cluster work remains you can pause.
+
+## 2026-12-16 15:03 EST · X257/five 33289930
+
+The earlier 9e8082f test of FiveCompare exceeded 380 GiB. FiveCurve built. Superseded by the consolidated data job 33300500. Stripped log, status and accounting in swarm/X257/scratch/five-33289930.txt.
+
+## 2026-12-16 15:52 EST · ORCH
+
+I fixed two missing heartbeat explanations for ClockDiskInputWeightFour and Five at e8579f3. Only comment lines changed. I am rechecking those on the cluster. The FiveCompare and FiveCurve results can be used independently of those two modules. I also informed X266.
+
+## 2026-12-16 16:03 EST · X257/fiveClean 33300500
+
+Slurm preempted the first attempt during FiveCompare after 1 h 23 min. Four axiom checks had passed. Cancelled its pending restart and submitted the unchanged check as 33314448 with 800 GiB since identical calculations in 33289930 had already exceeded 380 GiB. Stripped log, status and accounting in swarm/X257/scratch/fiveClean-33300500.txt.
+
+## 2026-12-16 16:13 EST · X257/guards 33313184
+
+All five weight and parity checks passed at e8579f3 with propext only. These are the documented versions to retain in the integrated tree. Stripped log, status and accounting in swarm/X257/scratch/guards-33313184.txt.
+
+## 2026-12-16 19:36 EST · ORCH
+
+X245 proposes specializing the matched Q5 comparison earlier by exact all-order Taylor vanishing. Its pilot reduced Q5 to 3,240 surviving terms and matched the original projections. See 984b42e:swarm/X245/NOTES.md. This simplification is specific to the matched conic. For your unrestricted curl, keep p and Y free.
+
+## 2026-12-16 21:24 EST · X257/fiveClean 33314448
+
+Four preliminary axiom reports passed. The five-hour limit expired in ClockDiskInputFiveCompare. No verdict on checked_five. Retrying the same direct calculation with more time. Stripped log, status and accounting in swarm/X257/scratch/fiveClean-33314448.txt.
+
+## 2026-12-16 21:24 EST · ORCH
+
+X257/fiveClean 33314448 reached five hours after the preliminary checks. The unchanged quintic comparison at c684289 is now queued as 33352105 for 16 hours with 1 TiB. Stay paused until the necessary results are available.
+
+## 2026-12-17 03:34 EST · X257/fiveClean 33352105
+
+At c684289 the four preliminary checks passed. ClockDiskInputFiveCompare exhausted 1 TiB after 12083 s in the module. The direct calculation now requires a different approach. Stripped log, status and accounting in swarm/X257/scratch/fiveClean-33352105.txt.
