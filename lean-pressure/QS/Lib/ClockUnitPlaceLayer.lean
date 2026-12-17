@@ -82,20 +82,25 @@ theorem read (e : Tuned w j) {f : Form} (hp : Gives (point w j A D d z) p 0)
   have hr := rules_hold e A D d z
   exact ((hp.rewriteAll hr).checked ((Slice.Lift.embed _ f).rewriteAll hr) hc).symm
 
+/-- Keep the signed substitution symbolic while reasoning about the check. -/
+def lower (k : Bool) (a : Grade → Bool) (P : ℕ → Slice.Pair) (R : Weights)
+    (b : Grade) (ok : Bool) (L : Cert.CPoly) : Packed :=
+  let row := readRow k P R b L
+  ⟨row.lo.terms,ok && L.all (test a R b) && row.ok⟩
+
 theorem lower_ok {s : Window} {P : ℕ → Slice.Pair} {R : Weights} (b : Grade)
-    (hi : Input s X P R (values u j (component u j))) (hj : j^2 = -1)
-    {l : Cert.CPoly} (he : Cert.eval (jetVars u.d u.s) l = 0) :
-    let L := (useRow true l).terms
-    let row := readRow s.keep P R b L
-    Gives X ⟨row.lo.terms,goodRow true l && L.all (test s.allow R b) && row.ok⟩ 0 := by
-  intro L row ho
+    {Y : ℕ → Ser} (hi : Input s X P R Y) (ok : Bool) (L : Cert.CPoly)
+    (he : ok = true → Cert.eval Y L = 0) : Gives X (lower s.keep s.allow P R b ok L) 0 := by
+  intro ho
   obtain ⟨hg,hr⟩ := Bool.and_eq_true_iff.mp ho
   obtain ⟨hs,ht⟩ := Bool.and_eq_true_iff.mp hg
   have hv := hi.row (d := b) (l := L) ht hr
-  have hz : Cert.eval (values u j (component u j)) L = 0 :=
-    valid (j := j) (u := u) (sign := true) (fun _ => hj) hs he
-  rw [hz,zero_mul] at hv
+  rw [he hs,zero_mul] at hv
   exact (s.unique hv).2
+
+theorem layer_def (keep : Bool) (n : ℤ) (l : Cert.CPoly) :
+    layer keep n l = lower keep pureG (data keep) Face.edge.R (.plain n)
+      (goodRow true l) (useRow true l).terms := rfl
 
 variable (h : Variation w j r d keep)
   (hi : Input h.step.window X (data keep) Face.edge.R (values u j (component u j)))
@@ -103,7 +108,10 @@ variable (h : Variation w j r d keep)
 include hi
 
 theorem layer_ok (n : ℤ) {l : Cert.CPoly} (he : Cert.eval (jetVars u.d u.s) l = 0) :
-    Gives X (layer keep n l) 0 := lower_ok (.plain n) hi h.js he
+    Gives X (layer keep n l) 0 := by
+  rw [layer_def]
+  exact lower_ok (.plain n) hi (goodRow true l) (useRow true l).terms
+    (fun hs => valid (u := u) (j := j) (sign := true) (fun _ => h.js) hs he)
 
 theorem Q : Gives X (q keep) 0 := layer_ok h hi 2 u.four_rows.1.q
 

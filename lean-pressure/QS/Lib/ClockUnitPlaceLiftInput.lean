@@ -31,18 +31,16 @@ namespace Variation
 variable {j U V : ℂ} {m : ℚ} {w : Sample u v} {keep : Bool} (h : Variation w j r m keep)
     (z : ℕ → ℂ)
 
-local notation "X" => point w j U V m z
-
 include h
 
-theorem speed_eq : (Lift.speed keep).val X = m := by
+theorem speed_eq : (Lift.speed keep).val (point w j U V m z) = m := by
   cases keep
   · rfl
   · rw [h.select rfl]
     change ((1:ℤ):ℂ) = ((1:ℚ):ℂ)
     simp
 
-theorem spin_eq (i : ℕ) : (Lift.spin keep i).val X = jet 1 (-1-m) V i := by
+theorem spin_eq (i : ℕ) : (Lift.spin keep i).val (point w j U V m z) = jet 1 (-1-m) V i := by
   induction i with
   | zero => rfl
   | succ i ih =>
@@ -56,7 +54,7 @@ theorem spin_eq (i : ℕ) : (Lift.spin keep i).val X = jet 1 (-1-m) V i := by
 
 theorem pjet (hk : First v r u.k w.k (w.k*U)) (i : ℕ) :
     First v r ((derivative ℂ)^[i] u.p * (S u)^(i+1)) (i.factorial:ℂ)
-      ((Lift.tilt keep i).val X) := by
+      ((Lift.tilt keep i).val (point w j U V m z)) := by
   induction i with
   | zero =>
     simp only [Lift.tilt,prod,Form.val,h.speed_eq z,Function.iterate_zero_apply,
@@ -68,7 +66,7 @@ theorem pjet (hk : First v r u.k w.k (w.k*U)) (i : ℕ) :
     rw [Function.iterate_succ_apply']
     convert h.succ (iter_mem u.state.2.2.2.2.1 i) i ih using 1
     · simp [Nat.factorial_succ]
-    · have he : Lift.slope.val X = 2*j*u.n*(w.k⁻¹)^2 := by
+    · have he : Lift.slope.val (point w j U V m z) = 2*j*u.n*(w.k⁻¹)^2 := by
         simp only [Lift.slope,prod,Form.sq,Form.val]
         push_cast
         change 2*(j*(u.n*(w.k⁻¹*w.k⁻¹))) = _

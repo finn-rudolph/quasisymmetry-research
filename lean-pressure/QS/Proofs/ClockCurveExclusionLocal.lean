@@ -17,6 +17,9 @@ public import QS.Lib.ClockEndBalanceReverseLarge
 public import QS.Lib.ClockEndBalanceFullLarge
 public import QS.Lib.ClockEndBalanceCoupledLarge
 public import QS.Lib.ClockEndBalanceInnerLarge
+import QS.Lib.ClockUnitPlaceEnd
+import QS.Lib.ClockUnitPlaceChecks
+import QS.Lib.ClockUnitPlaceLiftChecks
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
@@ -139,7 +142,8 @@ theorem finite_zero (ha : ¬u.present 1 1) (v : Place) (hv : v.o u.z = 0)
 /-- J §1 at finite nonzero curvature. X151 C and E with the
 bounded forced additions. Trivial restrictions are allowed. -/
 theorem finite_unit (ha : ¬u.present 1 1) (v : Place) (hv : v.o u.z = 0)
-    (hk : v.o u.k = 0) : u.x ∈ v.reg ∧ u.p ∈ v.reg ∧ u.Y ∈ v.reg := sorry
+    (hk : v.o u.k = 0) : u.x ∈ v.reg ∧ u.p ∈ v.reg ∧ u.Y ∈ v.reg :=
+  UnitPlace.absent UnitPlace.Face.checks hv hk ha
 
 theorem finite_ord (ha : ¬u.present 1 1) : u.FiniteOrd := by
   intro v hv hk
@@ -154,7 +158,8 @@ theorem first_zero (ha : u.present 1 1) (v : Place) (hv : v.o u.z = 0) (hk : 0 <
 /-- M part 2, including the exceptional shift 3 and regularity of p,Y in P. -/
 theorem first_unit (ha : u.present 1 1) (v : Place) (hv : v.o u.z = 0) (hk : v.o u.k = 0) :
     (u.d₀ = 26/3 → u.p ∈ v.reg ∧ u.Y ∈ v.reg) ∧
-      u.G ∈ v.reg ∧ (u.F ∈ v.reg ∨ u.IrregularAt v) := sorry
+      u.G ∈ v.reg ∧ (u.F ∈ v.reg ∨ u.IrregularAt v) :=
+  UnitPlace.bounds UnitPlace.Face.checks UnitPlace.Lift.checks hv hk
 
 theorem finite_bounds : u.FiniteBounds := by
   by_cases ha : u.present 1 1
