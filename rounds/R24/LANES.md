@@ -92,8 +92,6 @@ From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The fo
 
 X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md), Astra xhigh, deferred until full-proof profiling.
 
-X309 reserved for the [isotropic check](../../swarm/X309/BRIEF.md).
-
 Next free IDs: M273 (Claude, on hold), X310 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
@@ -311,3 +309,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X297 | the two linear examples for 27 and 28 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 07:25, 5 h | ENDED. Integration pending. [Both witnesses 27 and 28 proved, eleven axiom checks passed](../../swarm/X297/result.md). Astra 8,730,282 tokens. |
 | X307 | the exceptional directions in 13 and 20 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 08:33, 5 h | ENDED. Integration pending. [All four exceptional directions excluded and both large tilt applications proved, 19 axiom checks passed](../../swarm/X307/result.md). Astra 4,961,210 tokens. |
 | X308 | memory assessment of the pole and quartic checks for 21 and 23 | worktree, Astra xhigh, 8-9, 5 GB | 2026-12-17 09:28, 5 h | RUNNING. [Brief](../../swarm/X308/BRIEF.md). Assess the peak in 21 and 23, implement easy fixes for 21. |
+| X309 | reducing the memory of the isotropic check in 13 and 20 | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-17 09:31, 5 h | RUNNING. [Brief](../../swarm/X309/BRIEF.md). Use X271’s shared coefficient reads. |
