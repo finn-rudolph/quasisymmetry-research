@@ -58,16 +58,21 @@ def negA : Packed.Rule := ⟨1,[41,42],asPacked (neg Cap.Boundary.A)⟩
 def zeroA : Packed.Rule := ⟨1,[42],Packed.raw []⟩
 def spin : Packed.Rule := ⟨2,[44,44],asPacked (sum [num 4,prod [num (-9),R,Cap.Boundary.S]])⟩
 
+/-- On the bounded chart reduce S² first. Even a term with S⁷ A
+then needs at most one use of S A = −A. On the fast chart the
+spin relation can produce S, so reduce S² after that relation. -/
 def rules (fast : Bool) :=
   List.replicate 2 (prof (if fast then u₁ else u₀)) ++
-  (if fast then List.replicate 3 zeroA ++ List.replicate 3 spin
-   else List.replicate 5 negA ++ List.replicate 5 Stationary.halfA) ++
-  List.replicate 8 Rates.sign ++ elementary ++ elementary
+  (if fast then List.replicate 3 zeroA ++ List.replicate 3 spin ++ List.replicate 8 Rates.sign
+   else List.replicate 8 Rates.sign ++ [negA] ++ List.replicate 5 Stationary.halfA) ++
+  elementary ++ elementary
 
+/-- Apply the same valid relations to both sides. In particular A
+vanishes on the fast chart, including in the target term −15A. -/
 def test (fast : Bool) :=
   safe fast 4 adjusted && safe fast 4 (Packed.raw jet_N_0) && safe fast 2 (Packed.raw jet_M_0) &&
   Packed.check ((Packed.times (Packed.const 1152) (asPacked (combine fast))).rewriteAll (rules fast))
-    (asPacked (times (num 1152) target))
+    ((asPacked (times (num 1152) target)).rewriteAll (rules fast))
 
 end
 

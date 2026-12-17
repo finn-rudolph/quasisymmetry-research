@@ -102,7 +102,7 @@ theorem read (ht : test fast = true) :
   have hz : (combine fast).val X = 0 := by
     simp only [combine,Form.sum,Form.prod,Form.val,X,ha,hn,hm,mul_zero,zero_add]
   have hh := ((num X 1152).mul (embed X (combine fast))).rewriteAll f.valid
-  have he := hh.checked (embed X (.times (.num 1152) target)) hc
+  have he := hh.checked ((embed X (.times (.num 1152) target)).rewriteAll f.valid) hc
   rw [hz,mul_zero,Form.val,Form.val] at he
   have hv : target.val X = 0 := (mul_eq_zero.mp he.symm).resolve_left (by norm_num)
   simp only [target,Form.prod,Form.sum,Form.cube,Form.sq,Form.val,
