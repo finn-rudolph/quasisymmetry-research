@@ -502,6 +502,19 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=2
     targets=(QS.Proofs.ClockCurveExclusionLocal)
     roots=(QS.ClockCurve.Curve.{finite_unit,first_unit}) ;;
+  X286:6480b3f)
+    export LEAN_NUM_THREADS=2
+    # Reuse the two proofs from the matching secondary and transverse calculations.
+    extra="$repo/../out/X286/extra/run-33360212-0/project/lean-pressure"
+    printf '%s  %s\n' 7901313887ba787790df085aaeabffe05d4e6be1f72bc63ae2d9b850a51aba8a \
+      "$extra/.lake/cached-build.tar" | sha256sum --check --quiet
+    for f in QS/Proofs/AlgSecondary{Extra,Direct}.lean; do cmp "$extra/$f" "$f"; done
+    tar -xf "$extra/.lake/cached-build.tar" -C .lake --wildcards \
+      'build/lib/lean/QS/Proofs/AlgSecondaryExtra.*' 'build/lib/lean/QS/Proofs/AlgSecondaryDirect.*' \
+      'build/ir/QS/Proofs/AlgSecondaryExtra.*' 'build/ir/QS/Proofs/AlgSecondaryDirect.*'
+    targets=(QS.Proofs.{AlgFastBranchSecondary,AlgFastBranchSelection,AlgSecondaryEliminate,AlgSecondaryDirect,TransverseCenterRightDirect})
+    roots=(QS.ParticularAlg.Fast.Branch.Signed.Path.{angular_section,side_pole,middle_impossible,middle_series,right_cubic,right_transport,right_of_checks,right_coefficients,second}
+           QS.RankTransverse.V.Fast.Angle.Right.Compute.{relations,Relations.impossible,direct,extra_checked}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
