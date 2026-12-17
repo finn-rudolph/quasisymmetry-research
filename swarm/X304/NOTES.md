@@ -1,0 +1,6 @@
+STATUS 07:04 | now: DONE both largeTiltReady theorems proved | since last: 33408596 passed, both roots built and all five axiom prints clean | next: ORCH integration
+See [result.md](result.md) for the two imports, proof structure, normalizations, exact commands and handoff. The final Lean pin is 1188c4f. Both conclusions match X293's raw charts at cbf4ace by definition. ORCH installed the matching 20 artifacts. The combined cached build and scratch/X304.lean passed, with no new or inherited admissions. Earlier provisional reports are superseded.
+
+The failed 33405668 comparison came from literal zero coefficients in the support. [diagnose.py](diagnose.py) reproduces the 14 rejected terms. The fix substitutes raw [] for the four vanishing modes. All nonzero coefficients match, and the full equations agree with X153 modulo the norm. No generated table enters the proof.
+
+Keep the main JOBS register at integration. Carry [AGENTS.md](../../AGENTS.md) forward in every handoff. At session start and after compaction the orchestrator follows [WORKING_MEM.md](../ORCH/WORKING_MEM.md), rereads the repository rules and full Lean guide including memory and generated data, and for pressure also reads the pressure guide and current user decisions in working memory.

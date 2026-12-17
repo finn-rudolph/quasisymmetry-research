@@ -1,0 +1,1 @@
+| `QS/Data/LargeTiltSeries.lean` | `LargeTilt.Series.Data.rows`, `tests`, `flow`, `pressure`, `verified` | `swarm/sw run X305 lean-pressure/gen/large_tilt_series.py` from root, X153 H | 13 and 20, Euler arcs at the large tilt origin | draft X305 | 1b5ce6fa2cb6bd142d82cc139c991bcc6a5b0d76711669e9fbf69ad94cdff760 |
