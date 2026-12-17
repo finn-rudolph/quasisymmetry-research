@@ -1,7 +1,9 @@
 module
 
 public import QS.Proofs.AlgFastBranchStar
-import QS.Proofs.AlgSecondarySection
+import QS.Proofs.AlgSecondaryEliminate
+import QS.Proofs.AlgSecondaryDirect
+import QS.Proofs.TransverseCenterRightDirect
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
@@ -225,7 +227,9 @@ theorem middle_series (g : u.Side χ 2) :
   (p.middle_impossible g).elim
 
 theorem right_coefficients (g : u.Side χ 3) :
-    p.coeff 2 u.x₀ = 0 ∧ 51*p.coeff 2 u.y₀^3 = 0 := sorry
+    p.coeff 2 u.x₀ = 0 ∧ 51*p.coeff 2 u.y₀^3 = 0 :=
+  p.right_of_checks g QS.RankTransverse.V.Fast.Angle.Right.Compute.direct
+    QS.RankTransverse.V.Fast.Angle.Right.Compute.extra_checked
 
 theorem right_series (g : u.Side χ 3) (hx : p.coeff 2 u.x₀ = 0)
     (hy : p.coeff 2 u.y₀ = 0) : u.Landing f.δ p.P := by
