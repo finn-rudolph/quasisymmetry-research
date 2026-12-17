@@ -1,4 +1,4 @@
-Last updated 2026-12-17 05:52 by the orchestrator
+Last updated 2026-12-17 05:53 by the orchestrator
 
 # Round 24: lanes
 
@@ -107,8 +107,6 @@ X301 reserved for [the constant transverse component example for 21](../../swarm
 X302 reserved for [the quadratic turning example for 24](../../swarm/X302/BRIEF.md).
 
 X303 reserved for [the independent exponential example for 27](../../swarm/X303/BRIEF.md).
-
-X304 reserved for [the two large tilt charts](../../swarm/X304/BRIEF.md).
 
 X305 reserved for [the large tilt series classification](../../swarm/X305/BRIEF.md).
 
@@ -308,7 +306,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X283 | the exceptional phases in 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 21:14, 5 h | ENDED. [Both exceptional cases proved without first_zero and eight axiom checks passed](../../swarm/X283/result.md). Astra 40,525,634 tokens. |
 | X284 | the isolated spin direction in 20 and 13 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 21:16, 5 h | ENDED. [Both isolated spin tests proved and the application in 13 checked](../../swarm/X284/result.md). Astra 37,721,596 tokens. |
 | X285 | the pure beta direction in 20 and 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 22:32, 5 h | ENDED. [Both pure beta cases and the application in 13 verified](../../swarm/X285/result.md). Astra 23,131,570 tokens. |
-| X286 | the secondary equilibria in 20 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 22:34, 5 h | RUNNING. Resumed 12-17 05:52 with 254 min left. [Both applications and all 13 axiom tests passed](cluster_out/X286_secondary/local_6480b3f.txt). Finalize. |
+| X286 | the secondary equilibria in 20 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 22:34, 5 h | ENDED. Integration pending. [Both secondary proofs and 13 axiom checks passed, with X272 inputs](../../swarm/X286/result.md). Astra 29,892,019 tokens. |
 | X287 | the positive grading and projection in 13 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 22:36, 5 h | ENDED. [Positive grading and embedding proved given the center](../../swarm/X287/result.md). Astra 31,859,478 tokens. |
 | X288 | the zero-velocity angular axis in 20 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 23:00, 5 h | ENDED. [Both zero-velocity angular cases proved in one second-order comparison](../../swarm/X288/result.md). Astra 29,370,644 tokens. |
 | X292 | the finite isotropic directions in 20 and 13 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 23:25, 5 h | PAUSED. 244 min left. [Both conditional arguments verified](../../swarm/X292/result.md). The direct test exceeded 512 GiB. Await 33402889. |
@@ -318,3 +316,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X295 | the moving conic with small p in 13 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 04:21, 5 h | RUNNING. Resumed 12-17 05:52 with 282 min left. [Fix the Grade binder](../../swarm/X295/NOTES.md) and check the moving conic. |
 | X293 | large tilt in 20 and 13 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 04:51, 5 h | RUNNING. [Brief](../../swarm/X293/BRIEF.md). Prove the two exclusions and look for a common argument. |
 | X294 | the fixed vertical direction in 20 and 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-17 04:53, 5 h | ENDED. Integration pending. [Both fixed vertical exclusions checked given the common X292 rigidity test](../../swarm/X294/result.md). Astra 21,858,054 tokens. |
+| X304 | the two large tilt charts in 13 and 20 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-17 05:53, 5 h | RUNNING. [Brief](../../swarm/X304/BRIEF.md). Establish both Prepared conclusions with the revised vanishing factors. |
