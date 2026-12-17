@@ -35,6 +35,8 @@ def postsolve():
     for k in range(2, 6):
         F = m.bfO(k, I, k, X)
         print(k, 'before', [sum(map(len, t.values())) for _, t in F], flush=True)
+        F = tuple(map(trim, F))
+        print(k, 'specialized', [sum(map(len, t.values())) for _, t in F], flush=True)
         X = tuple(map(trim, m.advTab(k, I, k, F)))
         print(k, 'solved', [sum(map(len, t.values())) for _, t in X], flush=True)
     den, tab = trim(m.terminalO(5, I, X, 5))

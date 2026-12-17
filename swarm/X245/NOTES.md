@@ -1,4 +1,4 @@
-STATUS 19:46 | now: PAUSED at ORCH request | since last: 17 checks and conditional applications verified | next: ORCH results 33343084 and 33314448
+STATUS 09:29 | now: ORCH easy fix for Q5, specialize before the free solve | since last: 627 GiB peak, fifth input 76774 to 24384 terms | next: small Lean check and cluster pin
 
 Need ClockDiskInputBase, ClockDiskInputBaseFive and dependencies, plus raw C42,Q4,C52,C54 identities once checked. Can use *_of_checks before final checks. Matched additionally needs C53 and Q5 unless a shorter projection works. Investigating.
 

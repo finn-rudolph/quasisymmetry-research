@@ -5,9 +5,9 @@ import QS.Lib.ParticularPlaceEval
 import Mathlib.Tactic.Ring
 
 /-! The matched Q₅ row. Use the same pressure recurrence and free
-coefficient at each degree. After each solve we can discard multiples
-of slots with zero series. The new representative agrees to all orders
-at the center, so the subsequent arclength derivatives are valid. -/
+coefficient at each degree. Discard multiples of slots with zero series
+before differentiating for the free coefficient and again after solving
+it. Each representative agrees to all orders at the center. -/
 
 @[expose] public section
 
@@ -21,7 +21,9 @@ noncomputable section
 def solvedAt : ℕ → TTab
   | 0 => ⟨zeroO,zeroO,zeroO⟩
   | 1 => leadingO full
-  | m + 2 => trimT (advO (m + 2) full (m + 2) (solvedAt (m + 1)))
+  | m + 2 =>
+    let b := trimT (bfO (m + 2) full (m + 2) (solvedAt (m + 1)))
+    trimT (advT (m + 2) full (m + 2) b)
 
 def reduced : OTab := trim (terminalO 5 full (solvedAt 5) 5)
 
@@ -33,9 +35,19 @@ theorem solvedAt_rep {x : ℕ → ℝ → ℝ} {d : PressureData} {J : Set ℝ} 
   | 1, _ => ⟨_,h.shape_eq 1,rep_leading hi⟩
   | m + 2, hm => by
     obtain ⟨Y,hy,hr⟩ := solvedAt_rep h hi hx hz (m + 1) (by omega)
+    have hi' := hi.mono (by omega) hm
+    have hb : m + 2 + 2 ≤ PressureInput.B := by unfold PressureInput.B; omega
+    obtain ⟨Z,hz',hr'⟩ := trim_triple hx hz (h.before_eq hy (m + 2))
+      (rep_bf hi' hr le_rfl (by omega) hb)
+    let W := {Z with L := Z.L + axial (free (replaceTau d τ) (m + 2) Z) * Pressure.u ^ (m + 2)}
+    have hw : SameTriple s (advance d (m + 2) (shape d (m + 1))) W :=
+      ⟨hz'.N, hz'.L.add ((SamePoly.axial_eq (h.free_eq hz' (by omega))).mul
+        (SamePoly.of_smooth (pow_mem disk_u (m + 2)))), hz'.T⟩
+    have ht := rep_terminal hi' (hr'.mono (by omega)) le_rfl (by omega)
     rw [shape,solvedAt]
-    exact trim_triple hx hz (h.advance_eq hy (by omega))
-      (rep_adv (hi.mono (by omega) hm) hr le_rfl (by omega) (by unfold PressureInput.B; omega))
+    apply trim_triple hx hz hw
+    exact ⟨hr'.1, rep_add hr'.2.1 (rep_mul (rep_free hi' ht (by omega) (by omega))
+      (rep_pow rep_u (m + 2))), hr'.2.2⟩
 
 variable {u : Curve} {U : ℂ}
 
