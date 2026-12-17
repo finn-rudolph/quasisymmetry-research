@@ -86,16 +86,17 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   declarations passed. The X257 C42 calculation through `045294c` is
   already integrated here. Keep only one copy.
 - Witnesses 20–22 and 24–30 remain. See X178–X181 reviews.
-  X296 supplies witnesses 25, 29 and the second example for 28.
-  X296 registered QS/Data/ClockQuadraticExample.lean at `7d2270f`.
-  X296/rows 33407643 passed at `72ba49a`. X296 is checking the
-  final applications. Retain the matching cache.
+  X296 at `83d58ba` proved 25, 29 and the second example for 28.
+  Include the registered row and calculation index entry. Retain
+  33407643 at `72ba49a` for the large combined check.
   X298 at `4ab370e` verified witness 30. X299 handles 20 and 26.
   X299’s profile is registered at `727a795`. Await 33409625
   on `40597a5` for the six-row comparison. Keep one copy of X299’s
   half-speed formulas at `440e801` and geometry at `17c4cc3`.
   X300’s 22 and 21(a) accepted at `9dc93fa` with contraction proof.
-  X301 assembles 21 with X300’s ten modules at `dc9c7cb`.
+  X301 assembles 21
+  with X300’s ten modules at `dc9c7cb`. Await X301/rows 33411049
+  at `b72b442` using X304/prepared 33408596.
   X302 at `565513a` proved witness 24 using X299’s geometry.
   X303 proved 27(b) at `f668fd2`. X297 assembles 27 and 28 with
   X303 and the example from X296 at `3bb6666`.
