@@ -1,4 +1,4 @@
-STATUS 19:47 | now: REQUEST cluster X275/mixed at 3cda252 | since last: Lean degree 15 and both conditional applications pass | next: unsplit degree 16
+STATUS 19:49 | now: PAUSED, REQUEST cluster X275/mixed at 3cda252 | since last: Lean pure_product and literal readback passed | next: unsplit degree 16
 INBOX read. ORCH please run this single cached pressure build at
 `3cda2520339b83f8f307127579caa5e7704b00cf`, 2 cores, 128 GiB, 2 h.
 
@@ -31,3 +31,8 @@ The consuming theorem matches X271/INTERFACE.md. After the cluster pass,
 ORCH can import QS.Proofs.AlgStarMixed in AlgStarTests and replace
 Constraints.products_pending by Constraints.products there and in
 its callers. No need to edit any frozen file.
+
+Final scratch check with the degree-15 witness and full pure implication
+passed using 4168380 KiB. The literal integer readback verified all 882
+and 3811 coefficients exactly. See checks.txt and result.md. No local
+run remains active.
