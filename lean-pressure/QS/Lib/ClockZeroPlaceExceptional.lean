@@ -94,9 +94,10 @@ theorem impossible_exception (ho : w.θ ≤ v.o u.K) (ch : Small.Checks) (cc : F
       change l.atW (15,0,0) = _
       simp [l,Local.scales,Scales.atW]
     rw [hn'] at hh
+    unfold Small.Disk.p7
     convert hh using 1
     have hj : j^8 = 1 := by rw [show 8 = 2*4 from rfl,pow_mul,h.sign]; norm_num
-    norm_num [rise]
+    simp only [rise]
     linear_combination 135135*x*u.n^8*hj
   have g7 : At v (Small.Disk.q7 u j) 0 := by
     have hh := iter_scaled w.toChart hD hq (mem_q u j) hz 7
@@ -104,19 +105,20 @@ theorem impossible_exception (ho : w.θ ≤ v.o u.K) (ch : Small.Checks) (cc : F
       change l.atW (10,0,0) = _
       simp [l,Local.scales,Scales.atW]
     rw [hn'] at hh
+    unfold Small.Disk.q7
     convert hh using 1
-    norm_num [rise]
+    simp only [rise]
     ring
   obtain ⟨a,b,c,g⟩ := Small.Disk.frame w f h7 g7
   let V := Small.Disk.extra Y (-135135*x*u.n^8) 0 a b c
   have h19 : V 19 = j := rfl
-  have h2 : V 2 = u.n := rfl
+  have h2 : Y 2 = u.n := rfl
   have hv : V 2*V 3 = 1 := hn
   have H : Slots l v Small.Disk.weight (Small.Disk.data u j)
       (points V Small.Disk.atK (params V j x 0 q 0 0 0)) := by
     have H' := g.slots w.toChart rfl hD hp hz hS hr hq
     simpa [points,Small.Disk.atK,Small.jn,Small.two,Code.num,Code.n,Code.J,Code.Q,Code.X,Code.neg,
-      Code.prod,List.foldr,Formula.val,params,h2] using! H'
+      Code.prod,List.foldr,Formula.val,params,h2,V,Small.Disk.extra] using! H'
   obtain ⟨hv',hc⟩ := Bool.and_eq_true_iff.mp cd
   have hd' := test_ok hc (Small.Disk.equation hv' h.sign e.cut.1 e.cut.2 h42)
     w.axis_cone hv h19 h.sign H

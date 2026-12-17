@@ -45,7 +45,7 @@ theorem pair_bounds (h : Quiet u v j) (w : Local u v) (ho : w.θ ≤ v.o u.K) (c
   have rb := ord_add nb u.nK hs
   rw [ord_K] at ra rb
   apply Pair.impossible h w ho ch na nb
-  all_goals simp only [v.law.inv na,v.law.inv nb] <;> linarith
+  all_goals simp only [v.law.inv na,v.law.inv nb]; linarith
 
 theorem weak (h : Quiet u v j) (w : Local u v) (ho : w.θ ≤ v.o u.K)
     (hr : Pair.R u j ∈ v.reg) (hs : Pair.S u j ∈ v.reg) (hg : Pair.R u j*Pair.S u j/u.K ∈ v.reg) :

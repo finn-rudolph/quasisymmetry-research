@@ -61,7 +61,8 @@ theorem identities (u : Curve) (j : ℂ) :
     PhaseTest.q u j = 2*S u j ∧ PhaseTest.q u (-j) = 2*R u j := by
   simp only [PhaseTest.q,R,S,map_neg,map_div₀,map_one,map_ofNat]
   have h2 := two_ne
-  constructor <;> field_simp <;> ring
+  constructor <;> field_simp
+  ring
 
 def data (u : Curve) (j : ℂ) (i : ℕ) :=
   if i < 5 then PhaseTest.data u j i else
@@ -89,7 +90,7 @@ theorem jets (u : Curve) (j : ℂ) (i : ℕ) :
   induction i with
   | zero => exact ⟨sub_add_cancel _ _,(identities u j).1.symm⟩
   | succ i ih =>
-    simp only [Function.iterate_succ_apply',← ih.1,← ih.2,map_add,← two_mul,
+    simp only [Function.iterate_succ_apply',← ih.1,← ih.2,map_add,
       show ∀ a : Ser, derivative ℂ (2*a) = 2*derivative ℂ a by
         intro a; rw [two_mul,map_add,two_mul],and_self]
 

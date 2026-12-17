@@ -229,7 +229,7 @@ theorem second_impossible (w : Local u v) (ch : Loss) (cc : Fast.Checks)
     norm_num [points,Second.data,Second.rate,Second.jn,Code.poly,Code.prod,List.foldr,
       Face.zeroF,Code.J,Code.P,Code.Q,Code.n,Code.num,Formula.val,params,hn]
     have hsx : 1+m*2 = m+1-(-1:ℤ)*m := by push_cast; ring
-    rw [hsx,add_comm 1 m,← mul_assoc (2:ℂ) m,neg_mul]
+    rw [hsx,add_comm 1 m,← mul_assoc (2:ℂ) m,← neg_mul]
     exact f.slots w.toChart rfl ht' (w.base_rate ht') hb (X := kt)
       (by rw [hk]; exact h.tilt) (by rw [hk]; exact h.rate) hq
   have hz' : ∀ t ∈ Second.rows, eval (PhaseTest.data u j) t.row = 0 := by
@@ -246,6 +246,6 @@ theorem second_impossible (w : Local u v) (ch : Loss) (cc : Fast.Checks)
   have h1 := h.next
   have h2 := sign_ne h.sign
   have h3 := u.nn
-  exact (by simpa [h0,h1,h2,h3] using eq : False)
+  simp [h0,h1,h2,h3] at eq
 
 end QS.ClockCurve.Curve.ZeroPlace
