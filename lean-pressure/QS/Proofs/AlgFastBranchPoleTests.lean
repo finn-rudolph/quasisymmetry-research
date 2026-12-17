@@ -2,6 +2,7 @@ module
 
 public import QS.Proofs.AlgFastBranchVertical
 public import QS.Proofs.AlgFastConicFinish
+import QS.Proofs.AlgAngleAxis
 import QS.Proofs.AlgVerticalLine
 import QS.Proofs.AlgStation
 import Mathlib.Tactic.NormNum
@@ -37,7 +38,8 @@ theorem Angle.moving (f : FiniteFace (polar h) v) (g : Angle (polar h) v)
 
 /-- The two zero-velocity points of A with v²=1. -/
 theorem Angle.axis (f : FiniteFace (polar h) v) (g : Angle (polar h) v)
-    (ht : v.At ((polar h).v^2) 1) (hb : v.Small (polar h).B) : False := sorry
+    (ht : v.At ((polar h).v^2) 1) (hb : v.Small (polar h).B) : False :=
+  Conic20.Axis.exclude f g ht hb
 
 /-- Isotropic direction with both p and X present. -/
 theorem Isotropic.tilt {u : Signed (polar h)} (f : FiniteFace (polar h) v)
