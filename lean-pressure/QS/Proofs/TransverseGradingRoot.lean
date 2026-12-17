@@ -38,7 +38,7 @@ private theorem unit_aux (b : PowerSeries ℂ) (hb : PowerSeries.constantCoeff b
   have m : P.eval a ∈ I := by
     rw [Ideal.mem_span_singleton, PowerSeries.X_dvd_iff]
     simp [P,a,hb,mul_pow,Complex.I_sq]
-    <;> norm_num
+    norm_num
   have e : IsUnit (P.derivative.eval a) := by
     rw [PowerSeries.isUnit_iff_constantCoeff]
     simp [P,a,Complex.I_ne_zero]

@@ -16,7 +16,7 @@ open Projective
 
 noncomputable section
 
-variable {F : Type} [Field F] [CharZero F] [Algebra ℝ F] {z : Jet F}
+variable {F : Type} [Field F] [Algebra ℝ F] {z : Jet F}
 
 def a₀ (z : Jet F) := radial z - z.p
 def k₀ (z : Jet F) := z.K + 4*z.p^2
@@ -59,6 +59,8 @@ def firstQ (z : Jet F) :=
 def firstC (z : Jet F) :=
   z.D (second z)+12*z.p^2*z.T+12*z.p^2*angular z+5*z.p*second z
 
+variable [CharZero F]
+
 -- Collect the weighted radial equation after substituting its two jets.
 set_option maxHeartbeats 2000000 in
 theorem radial_row (h : Correct z) :
@@ -74,7 +76,7 @@ theorem radial_row (h : Correct z) :
   all_goals apply Remainder.term
   all_goals
     repeat' first
-    | apply Factor.mul | apply Factor.pow | apply Factor.frac | apply Factor.minus
+    | apply Factor.mul | apply Factor.pow | apply Factor.minus
     | apply Factor.num | apply Factor.real
     | exact Factor.x | exact Factor.p | exact Factor.t | exact Factor.a | exact Factor.b
     | exact Factor.k | exact Factor.r | decide

@@ -5,6 +5,7 @@ public import QS.Proofs.TransverseInvPlaceData
 public import QS.Proofs.TransverseInvConic
 public import QS.Proofs.TransverseInvLift
 public import QS.Proofs.TransverseAlgBranch
+public import QS.Proofs.TransverseGrading
 public import QS.Proofs.TransverseAlgCompact
 public import QS.Proofs.TransverseAlgAngular
 public import QS.Proofs.TransverseAlgCancelRate
@@ -120,7 +121,8 @@ angular coordinate after restriction to z=0, as in X153 Lemma F. -/
 theorem Path.fast_grading (h : Path z) (hj : J^2 = -1)
     (hg : Transcendental (z.base J) z.G) (hs : z.orbit ≤ closure (pairBase J z.K z.G))
     (hf : Fast.Center z J) :
-    Fast.Visit h.toCorrect h.closed := sorry
+    Fast.Visit h.toCorrect h.closed :=
+  Fast.Grading.visit h hj hs hf
 
 /-- X157/algebraic, transcendental norm exclusion at generic curvature. -/
 theorem Path.norm_algebraic (h : Path z) (hj : J^2 = -1) :

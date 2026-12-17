@@ -33,6 +33,7 @@ namespace Slots
 variable (q : Slots z m) (h : Correct z)
 include q
 
+omit [CharZero F] in
 theorem rem {extra : Prop} {n : ℕ} {u : F} (l : Remainder z extra n u)
     (e : extra → Van m 1 (e₀ z/z.p^2)) : Van m 2 (u/z.p^n) := by
   induction l with
@@ -58,7 +59,7 @@ theorem E : Van m 1 (e₀ z/z.p^2) := by
   apply (u.frac 4).congr
   rw [firstQ]
   field_simp [q.pn]
-  <;> ring
+  ring
 
 theorem C : Van m 2 (firstC z/z.p^3) := by
   have r := q.rem (angular_row h) (fun _ => q.E h)
@@ -69,9 +70,9 @@ theorem C : Van m 2 (firstC z/z.p^3) := by
 theorem rate_eq : rho z = z.D z.p / z.p^2 := by
   rw [rho,a,a₀,b,t,(component_rates h.toFlow h.spin).1]
   field_simp [q.pn]
-  <;> ring
+  ring
 
-omit h in
+omit h [CharZero F] in
 theorem rate_low : Van m 1 (rho z-1) := by
   rw [rho,show 1+a z-t z*b z-1 = a z-t z*b z by ring]
   exact q.va.sub (q.vt.times q.vb.mem)
@@ -82,13 +83,13 @@ theorem dx : Van m 2 (δ z (x z)+x z) := by
     (r.times r.mem)).sub (q.rate_low.mul q.vx)).congr
   rw [δ,x,h.der.div q.pn,h.dX,q.rate_eq h]
   field_simp [q.pn]
-  <;> ring
+  ring
 
 theorem dt : Van m 2 (δ z (t z)-b z) := by
   apply ((q.vt.mul q.vt).times q.vb.mem).congr
   rw [δ,t,b,h.der.div q.pn,(component_rates h.toFlow h.spin).2,(component_rates h.toFlow h.spin).1]
   field_simp [q.pn]
-  <;> ring
+  ring
 
 theorem da : Van m 2 (4*δ z (a z)+(8*x z+12*a z+y z)) := by
   have ht := q.vt.mul q.vt
@@ -100,32 +101,32 @@ theorem da : Van m 2 (4*δ z (a z)+(8*x z+12*a z+y z)) := by
     apply (ht.scale r).neg.congr
     rw [y,k₀]
     field_simp [q.pn,h.spin]
-    <;> rw [Jet.G]
-    <;> ring
+    rw [Jet.G]
+    ring
   apply (((q.Q h).add k).add ((((q.vt.mul q.vb).sub (q.rate_low.mul q.va))).scale
     (ofNat_mem _ 4))).congr
   rw [δ,a,x,h.der.div q.pn,a₀,h.der.sub,q.rate_eq h,firstQ,e₀,a₀,
     (component_rates h.toFlow h.spin).1]
   field_simp [q.pn]
-  <;> ring
+  ring
 
 theorem db : Van m 2 (δ z (b z)-(s z-b z)) := by
   apply (q.rate_low.mul q.vb).neg.congr
   rw [δ,b,s,second,h.der.div q.pn,q.rate_eq h]
   field_simp [q.pn]
-  <;> ring
+  ring
 
 theorem ds : Van m 2 (δ z (s z)+(12*t z+12*b z+7*s z)) := by
   apply ((q.C h).sub ((q.rate_low.mul q.vs).scale (ofNat_mem _ 2))).congr
   rw [δ,s,b,t,h.der.div (pow_ne_zero _ q.pn),h.der.sq,q.rate_eq h,firstC]
   field_simp [q.pn]
-  <;> ring
+  ring
 
 theorem dy (hy : Van m 1 (y z)) : Van m 2 (δ z (y z)-(8*x z+8*a z)) := by
   apply (((q.vx.add q.va).mul hy).scale (ofNat_mem _ 2)).neg.congr
   rw [δ,y,x,a,a₀,h.der.add,h.der.ofNat,h.der.div h.spin,h.dK,normRate h.spin]
   field_simp [q.pn,h.spin]
-  <;> ring
+  ring
 
 theorem dc : Van m 2 (δ z (c z)+c z) := by
   apply (q.rate_low.mul q.vc).neg.congr

@@ -8,7 +8,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 /-! The complex affine chart at F. The extra coordinate u satisfies
-u² Y (1+t²)(1-x)² = 1. Thus it supplies both the time change and
+u² (Y-4) (1+t²)(1-x)² = 1. Thus it supplies both the time change and
 a constant multiple of the unit z/c. -/
 
 @[expose] public section
@@ -19,11 +19,12 @@ open QS.ParticularAlg.Fast.Branch QS.MomentField
 
 noncomputable section
 
-variable {F : Type} [Field F] [CharZero F] [Algebra ℝ F] [Algebra ℂ F]
+variable {F : Type} [Field F] [Algebra ℝ F] [Algebra ℂ F]
   {B : Subalgebra ℂ F} {z : Jet F}
 
 def Δ (z : Jet F) (v : F) := -z.D v/(z.p-z.X)
 
+omit [Algebra ℂ F] in
 theorem deriv (h : Correct z) : IsRealDeriv (Δ z) := by
   constructor
   · intro l r; simp only [Δ,h.der.add]; ring
@@ -119,8 +120,7 @@ include w in
 theorem K : z.K/z.p^2 = (y z-4)*(1+t z^2) := by
   rw [y,add_sub_cancel_right,t]
   field_simp [w.pn,h.spin]
-  <;> rw [Jet.G]
-  <;> ring
+  rw [Jet.G]
 
 theorem r_square : z.K*w.r.val^2 = z.p^2 := by
   have e := w.r_norm
@@ -143,7 +143,7 @@ theorem slots : Slots z w.m := by
     rw [eq]
     exact mul_mem (sub_mem w.vy.mem (ofNat_mem _ 4)) (pow_mem w.r.2 2)
 
-include w in
+omit h in
 theorem time (v : F) : Δ z v = -(w.j.val*δ z v) := by
   have e := w.inv
   rw [x,one_sub_div w.pn,← mul_div_assoc,div_eq_iff w.pn,one_mul] at e
@@ -152,10 +152,11 @@ theorem time (v : F) : Δ z v = -(w.j.val*δ z v) := by
   rw [Δ,δ,neg_div,neg_inj,← mul_div_assoc,div_eq_div_iff hn pn]
   linear_combination -z.D v*e
 
+omit h in
 theorem linear {v L : F} (l : Van w.m 1 L) (e : Van w.m 2 (δ z v + L)) :
     Van w.m 2 (Δ z v-L) := by
   apply ((w.j_low.mul l).sub (e.scale w.j.2)).congr
-  rw [w.time h]
+  rw [w.time]
   ring
 
 end Site

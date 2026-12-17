@@ -85,7 +85,7 @@ theorem congr (h : Van m i x) (e : x = y) : Van m i y := e ▸ h
 
 end Van
 
-variable [CharZero F] [Algebra ℝ F] {z : Jet F}
+variable [Algebra ℝ F] {z : Jet F}
 
 structure Slots (z : Jet F) {B : Subalgebra ℂ F} (m : Ideal B) : Prop where
   scalar : ∀ a : ℝ, algebraMap ℝ F a ∈ B
