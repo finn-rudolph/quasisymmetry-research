@@ -113,15 +113,14 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   [handoff](../X307/result.md#inherited-obligations-and-handoff) for
   adjacent obligations. Preserve the existing TiltCurve.quadratic when
   adding X271. Retain the X292/tilt 33402889 cache.
-- X271/direct2 33392623 at `1db30a1` uses 33341256 after the direct
-  eleventh-order test exhausted 768 GiB. X271 at `96383e8` applied X275’s mixed
-  products and X276’s four N modules. 33392623 began paging at
-  1280 GiB at 08:05. The queued test was replaced by
-  X271/grouped 33419023 at `a37c6df` with X262 and the two modules
-  from `0cce738` for direct comparison with shared coefficient reads. If this succeeds
-  instead, supply AlgStarDirect.lean from that pin and its matching cache.
-  Preserve result_2.md and review the new method.
-  Return X271’s completed signed tests
+- X271 at `96383e8` applied X275’s mixed products and X276’s four N
+  modules. The original direct eleventh-order test exhausted 1280 GiB
+  in 33392623 after two earlier memory failures. Await X271/grouped
+  33419023 with shared coefficient reads at `a37c6df`. This is the
+  X254stage trial with AlgStarDirect and AlgStarCompute from `0cce738`.
+  Preserve result_2.md. If the test succeeds, supply AlgStarDirect
+  from that pin and the new X262 sources and matching compiled inputs.
+  Review the method. Return X271’s completed signed tests
   to X272 after comparing all signed modules. Review any new admissions.
 - X272 at `2d499bb` already has X276, X280’s signed seventh and X281’s
   projected quadratics. Orders 33392407 and RightDirect 33359854 passed,
