@@ -448,6 +448,12 @@ case ${3:-audit} in
                [[ $attempt =~ ^[0-9]+$ ]]
                cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure
                test -s "$cache/.lake/build/lib/lean/QS/Lib/ClockOrdinaryPoleIntegerCheck.olean" ;;
+             X289:b332986) job=X289/conclusion
+               cache_job=33399723
+               cache_root=$repo/../out/X289/allRows
+               grep -Fq 'X289/allRows f9ddde5' "$cache_root/slurm-$cache_job.out"
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               test -s "$cache/.lake/build/lib/lean/QS/Lib/ClockPhaseSlots.olean" ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
