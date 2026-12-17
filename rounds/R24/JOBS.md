@@ -967,3 +967,4 @@ report).
 | 12-17 04:50 | X273/stages2 | SUB | 33398609 | 8aa214f, targeted cached pressure build, 2 cores and 768 GiB, 06:00:00 on mit_preemptable. |
 | 12-17 04:50 | X261/normal | REQ | - | fbed7e3. Start the independent raw chain through R43 and N with the larger scoped budgets in parallel with the pole check. Reuse 33362312. The other targets and their joint application follow with both caches. Requested 8 cores, 256 GiB, 24:00:00. |
 | 12-17 04:51 | X261/normal | SUB | 33398643 | fbed7e3, targeted cached pressure build, 8 cores and 256 GiB, 24:00:00 on mit_preemptable. |
+| 12-17 04:59 | X293/frame | REQ | - | Shared X304 and X305 interfaces at 40ec621 ready, see interfaces.md. Build QS.Lib.AlgLargeTiltChart with cached pressure dependencies. (swarm/X293/cluster/README.md) |
