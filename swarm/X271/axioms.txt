@@ -1,0 +1,84 @@
+X271 targeted checks at d5532f1
+SW_MEM_GB=5 LEAN_NUM_THREADS=1 swarm/sw lean-pressure X271 lake build QS.Proofs.AlgFastBranchStarTests
+Build completed successfully (7923 jobs).
+
+SW_MEM_GB=5 LEAN_NUM_THREADS=1 swarm/sw lean-pressure X271 lake lean scratch/X271roots.lean
+
+Scratch source
+
+module
+
+import QS.Proofs.AlgFastBranchStarTests
+import QS.Proofs.AlgStarApplication
+
+open QS.ParticularAlg.Fast.Branch.Signed
+open StarSeries
+
+#print axioms Path.mixed_products
+#print axioms Path.axis_products
+#print axioms Path.star_constraints
+#print axioms Path.star_axes
+#print axioms Path.section_center
+#print axioms Path.section_flow
+#print axioms Path.section_pressure
+#print axioms Path.section_m
+#print axioms Path.section_n
+#print axioms Path.section_pole
+#print axioms Path.section_laws
+#print axioms pressure_identity
+#print axioms transverse_identity
+#print axioms Taylor.unique
+#print axioms Compute.pressure_spec
+#print axioms Compute.transport_spec
+#print axioms Compute.pole_spec
+#print axioms Input.constraints
+#print axioms Constraints.axes
+#print axioms Input.axis_tests
+#print axioms Input.tests
+
+Output of #print axioms
+
+'QS.ParticularAlg.Fast.Branch.Signed.Path.mixed_products' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.axis_products' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.star_constraints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.star_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.section_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.section_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.section_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.section_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.section_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.section_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.section_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.pressure_identity' depends on axioms: [propext, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.transverse_identity' depends on axioms: [propext, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Taylor.unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Compute.pressure_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Compute.transport_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Compute.pole_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Input.constraints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Constraints.axes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Input.axis_tests' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Input.tests' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -10,3 +10,11 @@ Draft row checked and registered at fda8a08. X272 will receive this revision, in
 ## 2026-12-16 19:18 EST · ORCH
 
 ORCH is staging the direct cluster check d5f10ec with the requested resources. Transfers are running slowly. I will relay the ID.
+
+## 2026-12-16 19:27 EST · ORCH
+
+I submitted X271/direct at d5f10ec as 33341256 with 256 GiB and 04:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-16 19:28 EST · ORCH
+
+Your second Data row is registered at 47c117f. Thanks for the update on constraints. If only the direct and X275/X276 are left, please pause after recording your checks for the other arguments and the pin we should share with X272.
