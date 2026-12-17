@@ -1,4 +1,4 @@
-Last updated 2026-12-17 08:52 by the orchestrator
+Last updated 2026-12-17 08:57 by the orchestrator
 
 # Round 24: lanes
 
@@ -270,7 +270,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X267 | projective curves for 13 | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-16 16:05, 5 h | ENDED. [Projective alternatives, the compact list and path classification proved](../../swarm/X267/result.md). Astra 10,164,193 tokens. |
 | X268 | the two stationary tests in 20 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 16:13, 5 h | ENDED. [Both stationary tests proved](../../swarm/X268/result.md). Astra 24,368,147 tokens. |
 | X269 | the two column tests in 28 | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-16 16:23, 5 h | ENDED. [Both column projections proved](../../swarm/X269/result.md). Astra 29,727,531 tokens. |
-| X272 | the normalized section through F in 13 | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 16:38, 5 h | PAUSED. 128 min left. [Four shared applications and two cluster checks](../../swarm/X272/result.md). [Eighth passed](cluster_out/X272_eighth/eighth_33348417.txt). [Right passed](cluster_out/X272_right2/right2_33359854.txt). [Both revised imports passed](cluster_out/X272_orders/orders_33392407.txt). Await X271. Review any new obligations. |
+| X272 | the normalized section through F in 13 | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 16:38, 5 h | PAUSED. 128 min left. [X276, X280 and X281 installed](../../swarm/X272/INBOX.md). Orders fresh. Await X271 and refreshed Right 33419885 with X262. |
 | X273 | the two polynomial matrices in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 17:09, 5 h | PAUSED. 172 min left. [Symbolic step proof passed locally at default heartbeats](../../swarm/X273/result.md). Await 33403879. Preserve result_6.md. |
 | X274 | the two Sylvester tests in 25 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 18:11, 5 h | PAUSED. 274 min left. [Shared rows and pilots](../../swarm/X274/result.md). [Both grids and applications passed](cluster_out/X274_profile/shared_33358497.txt). Await X273. Preserve result_2.md. |
 | X271 | the mixed and axial products for 20 and 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 18:50, 5 h | PAUSED. 246 min left. [X275 and X276 integrated](../../swarm/X271/result.md). 33392623 exhausted 1280 GiB. Await 33419023 at a37c6df with X262. Preserve result_2.md. |

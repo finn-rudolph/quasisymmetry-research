@@ -118,13 +118,17 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   in 33392623 after two earlier memory failures. Await X271/grouped
   33419023 with shared coefficient reads at `a37c6df`. This is the
   X254stage trial with AlgStarDirect and AlgStarCompute from `0cce738`.
-  Preserve result_2.md. If the test succeeds, supply AlgStarDirect
-  from that pin and the new X262 sources and matching compiled inputs.
-  Review the method. Return X271’s completed signed tests
+  X271 now has the matching sources at `1a2537a` and 124 matching
+  modules from `X262impact` and `X262moved`. Both AlgStarField and
+  AlgStarJet passed the Lake freshness check. Return AlgStarCompute
+  and AlgStarDirect on success. Preserve result_2.md and review the
+  method. Return X271’s completed signed tests
   to X272 after comparing all signed modules. Review any new admissions.
-- X272 at `2d499bb` already has X276, X280’s signed seventh and X281’s
-  projected quadratics. Orders 33392407 and RightDirect 33359854 passed,
-  both installed. Await X271. Retain X280’s report at `6a4dfc3` and X281’s
+- X272 at `c357c55` has the same 124 matching modules from X262,
+  X276, X280’s signed seventh and X281’s projected quadratics. Orders
+  33392407 remains fresh. RightDirect 33359854 passed on the earlier
+  inputs. The changed solver needs a fresh check. Await X272/grouped
+  33419885 and X271. Retain X280’s report at `6a4dfc3` and X281’s
   at `1421cfd`. Preserve both X281’s quadratic and X271’s separate changes
   to AlgFastBranchStarTests.
 - X286 at `6480b3f` applies RightDirect and the 33360212 archive. Both
