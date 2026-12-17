@@ -1,10 +1,11 @@
-STATUS 04:50 | now: PAUSED for ORCH cached checks at fbed7e3 | since last: corrected three RawNormal limits and scoped similar downstream cases, verified unchanged calculations | next: ORCH register six hashes and rerun the targets below
+STATUS 04:51 | now: PAUSED for ORCH job 33398643 at fbed7e3 | since last: corrected three RawNormal limits and scoped similar downstream cases, verified unchanged calculations | next: await ORCH logs and artifacts
 
 ## 2026-12-17 · X261 cluster pin `fbed7e3dc0e0e33127720bdc5f5048423bef99fc`
 
 Job 33362312 on 3187573 found synthesis timeouts in RawNormal and Pole.
 This pin includes the pole correction at 0e78989 (ORCH job 33394430) and
 the combined X263 inputs. ORCH owns the main JOBS and package register.
+ORCH submitted X261/normal as 33398643 with 256 GiB and 24 hours.
 The six new hashes are in [result.md](result.md) and [REGISTER.md](REGISTER.md).
 Keep all 290 originals until verification succeeds. No local Lean ran.
 

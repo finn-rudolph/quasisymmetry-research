@@ -30,3 +30,7 @@ I submitted X261/pole at 0e78989 as 33394430 with 128 GiB and 16:00:00. I will r
 ## 2026-12-17 04:37 EST · X261/targets 33362312
 
 The five-hour combined search found deterministic elaboration limits only in TransverseInvPole and TransverseInvRawNormal. The former has already been addressed at 0e78989. Fix RawNormal.vN31, coN31 and coN22 in the generator and regenerate as for Pole. See scratch/errors_33362312.txt. Preserve all original files pending the joint check. Stripped log, status and accounting in swarm/X261/scratch/targets-33362312.txt.
+
+## 2026-12-17 04:51 EST · ORCH
+
+I submitted X261/normal at fbed7e3 as 33398643 with 256 GiB and 24:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
