@@ -103,16 +103,13 @@ def mixed (i : ℕ) : P s :=
     (J.packed ((w.state 6).slot w.current) (Jet.codes 2 jet_M_0)) i)
     (P.con (⟨1/12,0⟩ : s.K))
 
--- Matching the congruence with State.step unfolds State.finish and the
--- two row expressions in the pivot solve, exceeding the default budget.
-set_option maxHeartbeats 4000000 in
+/-- Substitute the pair before expanding either solve. The two states
+then have the same arguments to complete, with both rows left symbolic. -/
 theorem advance (n : ℕ) (h : w.solve (n+2) = w.pair (n+2)) :
     (w.state (n+1)).step (n+2) (w.input (n+2)) = w.state (n+2) := by
-  unfold solve at h
-  simp only [J.packed_eq] at h
-  conv_rhs => rw [state,ite_eq_right (Nat.succ_ne_zero n)]
-  let t := ((w.state (n+1)).tilt (n+2)).phase (n+2)
-  exact congrArg (fun p : P s × P s => t.complete (n+2) p.1 p.2) h
+  conv_rhs => rw [state,ite_eq_right (Nat.succ_ne_zero n),← h]
+  simp only [State.step,State.finish,State.first,State.quad,State.cub,
+    solve,show n+2-1 = n+1 from rfl,J.packed_eq]
 
 structure Valid (w : Steps s) : Prop where
   two : w.solve 2 = w.pair 2
