@@ -1,0 +1,8 @@
+ORCH targeted incremental check at 2af08d3
+lake build QS.Proofs.ClockCurveExclusionLocal
+Build completed successfully (8207 jobs).
+
+lake lean scratch/ORCH_X2902af08d3.lean
+
+'QS.ClockCurve.Curve.finite_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.first_unit' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,16 @@
+cluster_out.py copy of job 33395462 (request X290/unit), 12-17 05:42 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33395462|X290-unit|mit_preemptable|CANCELLED by <uid>|0:0|01:25:41|02:00:00|2026-12-17T04:16:40|2026-12-17T05:42:21|0|node1296|4|64G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X290/unit/slurm-%j.out
+33395462.batch|batch||CANCELLED|0:0|01:25:41||2026-12-17T04:16:40|2026-12-17T05:42:21||node1296|4||||
+33395462.extern|extern||CANCELLED|0:0|01:25:41||2026-12-17T04:16:40|2026-12-17T05:42:21||node1296|4||||
+
+== Slurm log slurm-33395462.out (679 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X290/unit/slurm-33395462.out
+host node1296 job 33395462 restart 0 start 2026-12-17T04:16:43-05:00 checkout 95d776117: swarm/ORCH/cluster/pressure_merged.sh X290 2af08d3427fc86a03f8e526cfa16c4402d7bd25d targets unit
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X290/unit 2af08d3427fc86a03f8e526cfa16c4402d7bd25d, attempt run-33395462-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33392957, 4 threads, address limit (KiB) unlimited
+Building QS.Proofs.ClockCurveExclusionLocal
+[2026-12-17T05:42:21.540] error: *** JOB 33395462 ON node1296 CANCELLED AT 2026-12-17T05:42:21 DUE to SIGNAL Terminated ***
