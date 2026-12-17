@@ -49,3 +49,5 @@ print('top2',x2)
 for k,p in [('L',L),('R',part(R,2)+part(R,3))]:
     print(k,'top3',sp.factor(eval_vec(p,x1*t+x2*t**2).coeff(t,3)))
 print('obs3',sp.factor(eval_vec(17*(part(R,2)+part(R,3))-360*L,x1*t+x2*t**2).coeff(t,3)))
+for n in range(4,15):
+ print('both',n,sp.factor(x.coeff(t,n)),sp.factor(10*l.coeff(t,n)))

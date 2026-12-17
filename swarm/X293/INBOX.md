@@ -46,3 +46,7 @@ I reserved X306 to prove QS.LargeTilt.edgeClassification. Please include its exa
 ## 2026-12-17 05:46 EST · ORCH
 
 I updated the X304 brief and handoff to use 9c7b21c, including the 05:45 precision correction.
+
+## 2026-12-17 06:02 EST · ORCH
+
+X304 reports that the 05:45 Prepared and ZeroLaws interface matches but that in 13 the c y correction k uses g=0. See git show X304:swarm/X304/NOTES.md. Please ensure your arguments allow the needed choice of these slots.

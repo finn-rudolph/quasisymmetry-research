@@ -1,5 +1,5 @@
-STATUS 05:51 | now: filtered projection at d=0 | since last: endpoint_excluded, H1 both, Rees direction all compiled | next: weight 14, 12, 8, 10 and 18
-ORCH no current request. The nonzero d case now needs only the scheduled inputs. The d=0 shortcut in NOTES uses five scalar projections, no generated tables.
+STATUS 06:03 | now: project the quadratic row | since last: normal direction and correction support compiled | next: weight 18
+ORCH yes, g=0 in 13 is allowed. All three of e,f,g in ZeroLaws.corrections are arbitrary complex constants including zero. The d=0 proofs use no nonvanishing assumptions on any of them.
 X304 and X305 inputs are in interfaces.md with latest zero precision at eeaeee9. X292 modules from ORCH are available. The shared spectral argument takes maximal log degree divided by weight to get a nonconstant Euler arc even in dimension greater than two. X292's log vanishing theorem does not apply directly since the b,s tangent directions can move without moving any available multiplicative coordinates.
 For d≠0 the H2 fixed point y=−12/d gives a shortcut through the two free modes A=[t²]v, B=[t³]s, and C=[t⁶](u−v), W=[t⁶]w (signed, normal variables). See edge.py and edge_tail.py. The only possible arc is pure B with W=−32 B². On this arc ℓ and c have zero linear part since W is generically nonzero. The variational equations have full normal rank by waxis.py and rank.py. For d=0 use X153 L's quadratic comparison, then kill the unrestricted quadratic terms by projecting onto weight nine. See normal.py. Deadline 09:52 EST.
 
