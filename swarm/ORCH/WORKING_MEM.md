@@ -52,14 +52,15 @@ steps before making decisions. Carry this restart instruction into every handoff
 - **No workstation memory target for proof design.** The old 4 GB and 64 GB thresholds are
   obsolete. Local caps only schedule jobs. Try the simplest direct check on
   the cluster first. During outages defer large builds. Take simple speedups.
-- **Cluster memory review, 17 Dec.** When a pressure calculation needs or
-  likely needs more than roughly 256 GB, have an agent assess quickly
-  whether a simple split or mathematical simplification can lower the peak.
-  Implement easy fixes directly, verify the same target and record the
-  measurements. Otherwise ask the user before further work on that case.
-  Include earlier checks that still enter the proof. Distinguish reservations
-  from observed peaks, and concurrent builds from the cost of one identity.
-  Keep following this after compaction and include it in every handoff.
+- **Cluster memory guidance, clarified 17 Dec.** Roughly 256 GB prompts
+  a quick assessment. The user expressly accepts X271 at 364 GB. Keep
+  moving with the simplest verified proof at this scale. Take easy
+  simplifications or natural splits, especially if they also save time.
+  Do not complicate a proof, block applications or launch tuning efforts
+  just to get below a number. For substantially larger peaks with no easy
+  fix, ask the user with measurements and alternatives. Distinguish requests
+  from observed peaks and simultaneous jobs from individual checks.
+  Include this guidance in handoffs. The local 10 GB ceiling remains firm.
 - **No project file size limit.** The user removed the 2 MB rule on 16 Dec.
   Group by mathematical identity. Consolidate past size-only partitions in
   the pressure proof, including pending branches and generators. The user
@@ -91,8 +92,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   Test all four on the cluster. X309 implements X271’s suggested
   simplification for X292. X308 balanced the sum in 21. X273 separates
   the parameter terms of M in ClockProfileIdentity. All keep the same targets.
-  Ask the user about cases that still need more than about 256 GB when
-  no easy fix remains.
+  Favor the simplest passing versions. Compare measured time as well as memory.
 
 ### Integration and handoffs
 
@@ -134,12 +134,12 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   in 33392623 after two earlier memory failures. X271/grouped
   33419023 at `a37c6df` passed with a 363757284 KiB batch peak and
   only propext and Quot.sound. Both artifacts in X271grouped match
-  `1a2537a`. Compare X271/split 33423796 at `03c97a8`. X271 has the
-  three-equation proof at `121be98` and 124 shared X262 modules.
-  Use the successful source and cache together. Ask the user before
-  adopting a version still above about 256 GB with no easy fix.
+  `1a2537a`. The user accepts the 364 GB check. The verified unsplit
+  proof is restored for applications with all 124 shared X262 modules.
+  X271/split 33423796 at `03c97a8` tests `121be98` in parallel.
+  Only consider it if the measured gain justifies the extra code.
   Remove direct_pending, check applications and review the method.
-  Preserve result_3.md. Return X271’s completed signed tests
+  Return X271’s completed signed tests
   to X272 after comparing all signed modules. Review any new admissions.
 - X272 at `4cf858b` has the same 124 matching modules from X262,
   X276, X280’s signed seventh and X281’s projected quadratics. Orders

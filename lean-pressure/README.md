@@ -66,16 +66,17 @@ tables of coefficients or old lane reports.
   splitting it into smaller computations. Keep a mathematical input together.
   There is no project file size limit. Avoid generating intermediate tables
   when Lean can evaluate the defining expression directly.
-- For calculations likely to use more than about 256 GB on the cluster,
-  quickly assess whether a natural split or simplification can reduce peak
-  memory. Implement easy fixes and check the same mathematical target.
-  Otherwise report the measurement and alternatives to the orchestrator
-  for a user decision before further work. Distinguish a job reservation
-  from memory actually used and a parallel build from an individual check.
-- Choose the simplest version that passes. Optimize only when an
-  actual obstacle to verification appears. In that case compare on
-  the same statement and inputs, including new dependencies. Record
-  elapsed time, CPU time and peak memory.
+- Use roughly 256 GB as a guide for a quick review of cluster calculations.
+  A straightforward check using a few hundred GB is acceptable. For example,
+  the user approved X271 at 364 GB. Keep the simplest verified proof and
+  continue its applications. Look for an easy simplification or natural split,
+  especially one that also saves time. Do not complicate a proof or delay it
+  to meet a memory number.
+- Compare changes on the same target. Record inputs, elapsed and CPU times
+  and peak memory. Distinguish reservations from actual use and overlapping
+  jobs from individual checks. For substantially larger peaks without a simple
+  fix, report the measurements and choices to the orchestrator for a user
+  decision. Leave substantial optimization until a measured bottleneck warrants it.
 
 ## Proof checks
 
