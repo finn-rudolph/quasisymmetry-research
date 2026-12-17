@@ -170,6 +170,13 @@ case ${3:-audit} in
              X272:4644005) job=X272/eighth ;;
              X254:af7e725) job=X254/prod ;;
              X271:d5f10ec) job=X271/direct ;;
+             X273:ab47aa8) job=X273/retry
+               cache_job=33331043
+               cache_root=$repo/../out/X273/direct
+
+               attempt=$(sed -n "s/^X273\/direct 1ab9c7a[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;

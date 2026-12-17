@@ -708,3 +708,4 @@ report).
 | 12-16 19:04 | X228/tilt2 | NOTE | 33312989 | Removed the redundant .lake/build of run-33312989-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
 | 12-16 19:04 | X245/five | NOTE | 33302522 | Removed the redundant .lake/build of run-33302522-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
 | 12-16 19:14 | X271/direct | REQ | - | d5f10ec. Direct order-eleven verification of both signed products with the pole pivot per X271 NOTES, including axiom dependency check. Requested 2 cores, 256 GiB, 04:00:00. |
+| 12-16 19:18 | X273/retry | REQ | - | ab47aa8. Both mixed profile projections at increased recursion depth with the verified application from 33331043. Requested 2 cores, 256 GiB, 02:00:00. |
