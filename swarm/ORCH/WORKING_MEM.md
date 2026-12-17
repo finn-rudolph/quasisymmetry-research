@@ -84,6 +84,14 @@ next IDs. [JOBS](../../rounds/R24/JOBS.md) records submission IDs and results. U
 [proof plan](../../rounds/R24/formalization/README.md), [dependencies](../../lean-pressure/DEPENDENCIES.md)
 and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier rounds are frozen.
 
+### Memory reviews pending
+
+- X271 assesses its own signed check and X292, X291 the four-row
+  comparison and X257 the unrestricted fifth-order check. Next resume
+  X245 on the 658 GB trimmed test and run X308 on 21 and 23. Watch
+  the replacement X273 checks for a new peak. Return high-cost
+  cases without an easy fix to the user for a decision.
+
 ### Integration and handoffs
 
 - Last merged audit at `1210782` (merge `f2f4386`) verified 32 proofs

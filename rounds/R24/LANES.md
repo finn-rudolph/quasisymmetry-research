@@ -1,4 +1,4 @@
-Last updated 2026-12-17 09:21 by the orchestrator
+Last updated 2026-12-17 09:23 by the orchestrator
 
 # Round 24: lanes
 
@@ -92,7 +92,9 @@ From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The fo
 
 X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md), Astra xhigh, deferred until full-proof profiling.
 
-Next free IDs: M273 (Claude, on hold), X308 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X308 reserved for the [memory review of 21 and 23](../../swarm/X308/BRIEF.md).
+
+Next free IDs: M273 (Claude, on hold), X309 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
