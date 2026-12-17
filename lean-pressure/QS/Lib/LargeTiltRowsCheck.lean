@@ -57,9 +57,12 @@ Use 1 for both frequency slots in V. -/
 def contract (p : Packed) : Packed :=
   ⟨sumAll (p.terms.map fun t => [(t.1,PressureInput.redCode t.2)]),p.ok⟩
 
+/-- Particularity kills the four mode slots. Use the empty polynomial
+for zero so that substitution removes the monomials containing a mode.
+The singleton `const 0` would leave zero coefficients in the support. -/
 def clearSlots : List (ℕ × Packed) :=
   [(0,const 1),(1,const 1),(4,const 1),(43,const 1),
-    (19,const 0),(20,const 0),(21,const 0),(22,const 0)]
+    (19,raw []),(20,raw []),(21,raw []),(22,raw [])]
 
 /-- Use five norm reductions and allow four powers of 1/(24G).
 The common multiplier on the resulting row is 24⁹. -/

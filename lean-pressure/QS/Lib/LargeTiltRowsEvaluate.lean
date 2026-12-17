@@ -79,7 +79,7 @@ private theorem clear : ∀ t ∈ clearSlots, Gives y t.2 (y t.1) := by
   rintro _ (rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl)
   all_goals first
     | rw [h.ones _ (by decide)]; exact one
-    | rw [h.modes _ (by decide)]; simpa only [Int.cast_zero] using num y 0
+    | rw [h.modes _ (by decide)]; exact nil
 
 theorem scaled_val (hp : Gives x p a) (d : ℕ) :
     Gives y (scaled n d p) (24^9*y 7^d*a) :=
