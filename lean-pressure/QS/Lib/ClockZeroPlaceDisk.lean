@@ -68,59 +68,109 @@ theorem frame (w : Local u v)
   · intro i hi; have hp := f.pf i hi; interval_cases i <;> exact hp
   intro i hi; have hq := f.qf i hi; interval_cases i <;> exact hq
 
+private theorem kept {i : ℕ} (hx : i ≠ 4) (hi : i < 20 ∨ 25 ≤ i) :
+    data u j i = PhaseTest.data u j i := by
+  rw [data,extra,ite_eq_right (by omega),ite_eq_right (by omega),ite_eq_right (by omega),
+    ite_eq_right (by omega),ite_eq_right (by omega),ZeroPlace.shifted,ite_eq_right hx]
+
+/-- Every unshifted signed jet reads only unchanged slots, including
+the modes that moved from 19–24 to 39–44. -/
+private theorem signed_kept (u : Curve) (j : ℂ) {i : ℕ} (hx : i ≠ 4) :
+    (ClockPhase.signed i).val (data u j) = (ClockPhase.signed i).val (PhaseTest.data u j) := by
+  by_cases ho : 19 ≤ i ∧ i < 25
+  · rw [ClockPhase.signed,ite_eq_left ho,Formula.val,Formula.val]
+    exact kept (by omega) (by omega)
+  rw [ClockPhase.signed,ite_eq_right ho]
+  by_cases hl : i < 39
+  · rw [ite_eq_left hl,signedVar]
+    have h : data u j i = PhaseTest.data u j i := kept hx (by omega)
+    by_cases h₁ : i < 12
+    · rw [ite_eq_left h₁,Formula.val,Formula.val,h]
+    rw [ite_eq_right h₁]
+    by_cases h₂ : i < 19
+    · simp only [ite_eq_left h₂,Formula.val,h,kept (i := 19) (by decide) (by decide),
+        kept (i := i-7) (by omega) (by omega)]
+    rw [ite_eq_right h₂,ite_eq_right (by omega),Formula.val,Formula.val,h]
+  rw [ite_eq_right hl,Formula.val,Formula.val]
+  exact kept (by omega) (by omega)
+
+private theorem common (u : Curve) (hj : j^2 = -1) {i : ℕ} (hx : i ≠ 4)
+    (hi : i < 31 ∨ 35 ≤ i ∧ i < 39 ∨ 48 ≤ i) :
+    (project i).val (data u j) = u.diskVars i := by
+  have hp : project i = ClockPhase.signed i := by
+    rw [project,ite_eq_right hx]
+    rcases hi with h|⟨hl,hu⟩|h
+    · rw [ite_eq_left h]
+    · rw [ite_eq_right (by omega),ite_eq_right (by omega),ite_eq_left hu]
+    rw [ite_eq_right (by omega),ite_eq_right (by omega),ite_eq_right (by omega),
+      ite_eq_right (by omega),ite_eq_right (by omega),ite_eq_right (by omega),
+      ite_eq_right (by omega),ClockPhase.signed,ite_eq_right (by omega),ite_eq_right (by omega)]
+  rw [hp,signed_kept u j hx,PhaseTest.signed_val u hj]
+  unfold diskVars
+  split <;> first | omega | rfl
+
+private theorem tilt (u : Curve) (j : ℂ) :
+    (project 4).val (data u j) = u.diskVars 4 := by
+  change (translate (-1) 4).val (data u j) = u.x
+  have h1 : data u j 1 = u.k⁻¹ := jet_k_inv u.hr u.hs
+  have h2 : data u j 2 = c u.n := jet_n _ _
+  have h4 : data u j 4 = u.shift ((-1:ℤ)*j) := rfl
+  have h19 : data u j 19 = c j := rfl
+  simp only [translate,ite_true,Formula.val,prod,List.foldr,num,power,Code.sq,Code.X,Code.J,
+    Code.n,h19,h4,h2,h1,Int.cast_one]
+  rw [shift,map_mul,map_mul,map_intCast,K]
+  have hn := u.nk
+  field_simp
+  ring
+
+private theorem seventh_p (u : Curve) (j : ℂ) :
+    (project 42).val (data u j) = u.diskVars 42 := by
+  have h1 : data u j 1 = u.k⁻¹ := jet_k_inv u.hr u.hs
+  change (Formula.mul (power (Formula.x 1) 15) (Formula.x 20)).val (data u j) =
+    (derivative ℂ)^[7] u.p
+  rw [Formula.val,Formula.val,val_power,Formula.val,h1]
+  change (u.k⁻¹)^15 * p7 u = _
+  rw [p7,inv_pow,mul_left_comm,inv_mul_cancel₀ (pow_ne_zero _ u.nk),mul_one]
+
+private theorem seventh_Y (u : Curve) (hj : j^2 = -1) :
+    (project 43).val (data u j) = u.diskVars 43 := by
+  have h1 : data u j 1 = u.k⁻¹ := jet_k_inv u.hr u.hs
+  have h19 : data u j 19 = c j := rfl
+  have h20 : data u j 20 = p7 u := rfl
+  have h21 : data u j 21 = q7 u j := rfl
+  have hj' : c j^2 = -1 := by rw [← map_pow,hj,map_neg,map_one]
+  norm_num only [project,show ¬43<31 by decide,show ¬43<35 by decide,
+    show ¬43<39 by decide,show ¬43<42 by decide,show 43≠4 by decide,
+    show 43≠42 by decide,ite_false,ite_true,Formula.val,Code.neg,num,Code.J,h1,h19,h20,h21,
+    val_power,Int.cast_neg,Int.cast_one,p7,q7,PhaseTest.q_jet,inv_pow]
+  change _ = (derivative ℂ)^[7] u.Y
+  rw [mul_left_comm (u.k^10)⁻¹,inv_mul_cancel₀ (pow_ne_zero _ u.nk),mul_one,
+    mul_left_comm (u.k^15)⁻¹,inv_mul_cancel₀ (pow_ne_zero _ u.nk),mul_one]
+  linear_combination -((derivative ℂ)^[7] u.Y)*hj'
+
+-- The kernel must compare the exceptional slots of both environments,
+-- including the four displaced coefficients, beyond the default budget.
+set_option maxHeartbeats 1600000 in
 theorem project_val (u : Curve) (hj : j^2 = -1) (i : ℕ) :
     (project i).val (data u j) = u.diskVars i := by
   by_cases hx : i = 4
-  · subst i
-    change (translate (-1) 4).val (data u j) = u.x
-    have h1 : data u j 1 = u.k⁻¹ := jet_k_inv u.hr u.hs
-    have h2 : data u j 2 = c u.n := jet_n _ _
-    have h4 : data u j 4 = u.shift ((-1:ℤ)*j) := rfl
-    have h19 : data u j 19 = c j := rfl
-    simp only [translate,ite_true,Formula.val,prod,List.foldr,num,power,Code.sq,Code.X,Code.J,
-      Code.n,h19,h4,h2,h1,Int.cast_one]
-    rw [shift,map_mul,map_mul,map_intCast,K]
-    have hn := u.nk
-    field_simp
-    ring
-  by_cases hl : i < 31
-  · have hh := PhaseTest.signed_val u hj i
-    interval_cases i <;> first | contradiction | exact hh
-  by_cases hp : i = 42
-  · subst i
-    have h1 : data u j 1 = u.k⁻¹ := jet_k_inv u.hr u.hs
-    change (Formula.mul (power (Formula.x 1) 15) (Formula.x 20)).val (data u j) =
-      (derivative ℂ)^[7] u.p
-    rw [Formula.val,Formula.val,val_power,Formula.val,h1]
-    change (u.k⁻¹)^15 * p7 u = _
-    rw [p7,inv_pow,mul_left_comm,inv_mul_cancel₀ (pow_ne_zero _ u.nk),mul_one]
-  by_cases hq : i = 43
-  · subst i
-    have h1 : data u j 1 = u.k⁻¹ := jet_k_inv u.hr u.hs
-    have h19 : data u j 19 = c j := rfl
-    have h20 : data u j 20 = p7 u := rfl
-    have h21 : data u j 21 = q7 u j := rfl
-    have hj' : c j^2 = -1 := by rw [← map_pow,hj,map_neg,map_one]
-    norm_num only [project,show ¬43<31 by decide,show ¬43<35 by decide,
-      show ¬43<39 by decide,show ¬43<42 by decide,show 43≠4 by decide,
-      show 43≠42 by decide,ite_false,ite_true,Formula.val,Code.neg,num,Code.J,h1,h19,h20,h21,
-      val_power,Int.cast_neg,Int.cast_one,p7,q7,PhaseTest.q_jet,inv_pow]
-    change _ = (derivative ℂ)^[7] u.Y
-    rw [mul_left_comm (u.k^10)⁻¹,inv_mul_cancel₀ (pow_ne_zero _ u.nk),mul_one,
-      mul_left_comm (u.k^15)⁻¹,inv_mul_cancel₀ (pow_ne_zero _ u.nk),mul_one]
-    linear_combination -((derivative ℂ)^[7] u.Y)*hj'
-  by_cases hi : i < 48
-  · have h : 31 ≤ i := by omega
-    interval_cases i <;> first | contradiction | rfl | simp [project,zeroF,Formula.val,diskVars]
-  have hi' : 48 ≤ i := by omega
-  obtain ⟨n,rfl⟩ := Nat.exists_eq_add_of_le hi'
-  rw [Nat.add_comm 48]
-  simp only [project,ite_eq_right (by omega : n+48 ≠ 4),ite_eq_right (by omega : ¬n+48<31),
-    ite_eq_right (by omega : ¬n+48<35),ite_eq_right (by omega : ¬n+48<39),
-    ite_eq_right (by omega : ¬n+48<42),ite_eq_right (by omega : n+48 ≠ 42),
-    ite_eq_right (by omega : n+48 ≠ 43),ite_eq_right (by omega : ¬n+48<48),Formula.val]
-  change jetVars u.d u.s (n+48+6-6) = jetVars u.d u.s (n+48)
-  rw [Nat.add_sub_cancel]
+  · subst i; exact tilt u j
+  by_cases hi : i < 31 ∨ 35 ≤ i ∧ i < 39 ∨ 48 ≤ i
+  · exact common u hj hx hi
+  by_cases hz : i < 35
+  · have hl : 31 ≤ i := by omega
+    have he : u.diskVars i = 0 := by interval_cases i <;> rfl
+    rw [he,project,ite_eq_right hx,ite_eq_right (by omega),ite_eq_left hz]
+    simp [zeroF,Formula.val]
+  have hl : 39 ≤ i := by omega
+  have hu : i < 48 := by omega
+  interval_cases i
+  · rfl
+  · rfl
+  · rfl
+  · exact seventh_p u j
+  · exact seventh_Y u hj
+  all_goals rfl
 
 theorem equation (hh : valid = true) (hj : j^2 = -1)
     (hB : u.B = 0) (hI : u.d.profiles.I₂ = 0) (hz : eval u.diskVars Quartic.row42 = 0) :

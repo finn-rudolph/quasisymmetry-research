@@ -10,7 +10,6 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.IntervalCases
 
 /-! Exact transfer from the pilot equations to the three slow rows. -/
 
@@ -110,13 +109,51 @@ theorem subs_ok (u : Curve) (hj : j^2 = -1) :
     jet_Y _ _ _ (by omega),← Tilt.taylor_iter]
   exact step_ok hj hy i
 
+private theorem retained (i : ℕ) (hi : i ∈ positions) :
+    i < 4 ∨ 19 ≤ i ∧ i ≤ 40 ∨ 46 ≤ i ∧ i < 58 := by
+  rcases List.mem_append.mp hi with h|h
+  · rcases List.mem_append.mp h with h|h
+    · simp only [List.mem_cons,List.not_mem_nil,or_false] at h
+      rcases h with rfl|rfl|rfl|rfl|rfl|rfl <;> decide
+    obtain ⟨k,hk,rfl⟩ := List.mem_map.mp h
+    have := List.mem_range.mp hk
+    omega
+  obtain ⟨k,hk,rfl⟩ := List.mem_map.mp h
+  have := List.mem_range.mp hk
+  omega
+
+-- Kernel normalization across the two jet ranges and the displaced
+-- modes in the Laurent field exceeded the default budget.
+set_option maxHeartbeats 1600000 in
+/-- The two successive blocks of six jets become the derivatives of
+P and Z. Among the profile variables only the modes change position. -/
 theorem encode_ok (u : Curve) (j : ℂ) (i : ℕ) (hi : i ∈ positions) :
     (encode i).val (data u j) = env u j i := by
-  have he : i < 4 ∨ 19 ≤ i ∧ i ≤ 40 ∨ 46 ≤ i ∧ i < 58 := by
-    simp only [positions,List.mem_append,List.mem_cons,List.not_mem_nil,List.mem_map,List.mem_range]
-      at hi
-    rcases hi with (h|⟨a,ha,rfl⟩)|⟨a,ha,rfl⟩ <;> omega
-  rcases he with hi|⟨hi,hh⟩|⟨hi,hh⟩ <;> interval_cases i <;> rfl
+  rcases retained i hi with h|⟨hl,hu⟩|⟨hl,hu⟩
+  · rw [encode,ite_eq_left (by omega),Formula.val,data,ite_eq_right (by omega),
+      ite_eq_left (by omega),PhaseTest.data,ite_eq_left (by omega),
+      env,ite_eq_left (by omega),Tilt.env,ite_eq_left (by omega)]
+  · by_cases hm : i < 39
+    · rw [env,ite_eq_left (by omega),Tilt.env,ite_eq_left hm,encode,ite_eq_right (by omega)]
+      by_cases ho : i < 25
+      · rw [ite_eq_left ho,Formula.val,data,ite_eq_right (by omega),ite_eq_right (by omega),
+          ite_eq_right (by omega),ite_eq_right (by omega),PhaseTest.data,
+          ite_eq_right (by omega),ite_eq_right (by omega),ite_eq_right (by omega),
+          ite_eq_right (by omega),ite_eq_right (by omega),ite_eq_left (by omega),
+          Nat.add_sub_cancel]
+      rw [ite_eq_right ho,ite_eq_left hm,Formula.val,data,ite_eq_right (by omega),
+        ite_eq_right (by omega),ite_eq_right (by omega),ite_eq_right (by omega),
+        PhaseTest.data,ite_eq_right (by omega),ite_eq_right (by omega),ite_eq_right (by omega),
+        ite_eq_right ho,ite_eq_left hm]
+    rcases (show i = 39 ∨ i = 40 by omega) with rfl|rfl <;> rfl
+  rw [encode,ite_eq_right (by omega),ite_eq_right (by omega),ite_eq_right (by omega),
+    ite_eq_right (by omega),ite_eq_right (by omega)]
+  by_cases hp : i < 52
+  · rw [ite_eq_left hp,Formula.val,data,ite_eq_right (by omega),ite_eq_right (by omega),
+      ite_eq_left (by omega),env,ite_eq_left hp,Tilt.env,ite_eq_right (by omega),
+      ite_eq_right (by omega),ite_eq_right (by omega),Nat.sub_sub]
+  rw [ite_eq_right hp,Formula.val,data,ite_eq_right (by omega),ite_eq_right (by omega),
+    ite_eq_right (by omega),ite_eq_left (by omega),env,ite_eq_right hp,Nat.sub_sub,Z]
 
 theorem row_zero (hh : valid p = true) (hj : j^2 = -1) (he : Gives (env u j) p 0) :
     eval (data u j) (row p) = 0 := by
