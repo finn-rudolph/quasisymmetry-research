@@ -109,6 +109,13 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   applications and X299’s witness import moves. Merge current administration
   and pressure guide before the joint cluster audit. Never merge unchecked
   stages into swarm.
+- Pass `final` as argument 3 of `pressure_merged.sh` for the combined
+  cluster audit. After the ordinary check this requires all 88 roots in
+  the expected modules, no admissions anywhere in the axiom audit and an
+  explicit Lean application at each registered type. Verify the final
+  success message. Reserve the comparator for the same pin afterwards.
+  Allow multiple days and a possible timeout. Plan 48 h and 1536 GiB for
+  the first comparator attempt. This is a reservation, not a measured peak.
 - Only witnesses 20 and 26 still need targeted checks. X299/rows hit its
   four-hour limit without Lean errors. Await X299/witnesses 33436240 at
   `a5e4a00` (X254stage3), requeued after preemption in attempt 0.

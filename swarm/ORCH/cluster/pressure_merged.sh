@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # From the cluster checkout, via shell_job.sbatch. Take a private git archive
 # of the indicated revision, including lean-pressure and both lean/check files.
+# For the full release audit, pass "final" to require all 88 frozen proof types.
 # For an individual lane, add "targets" and include its inputs in the archive.
 set -euo pipefail
 repo=$PWD
@@ -13,7 +14,7 @@ cache=$cache_root/run-$cache_job-0/project/lean-pressure
 grep -Fqx "Integrated check X190 e24390a8445dc273042534fe5c982b09494e696e passed." "$cache_root/slurm-$cache_job.out"
 grep -qx '  PASS' "$cache/../../check.log"
 case ${3:-audit} in
-  audit) job=ORCH/check$1 ;;
+  audit|final) job=ORCH/check$1 ;;
   targets) job=ORCH/targets$1
            case "$1:${2:0:7}" in
              X214:1b83231) job=X214/pulse ;;
@@ -715,4 +716,9 @@ if (( rc != 0 )); then
   exit "$rc"
 fi
 grep -qx '  PASS' "$out/check.log"
+if [[ ${3:-audit} == final ]]; then
+  python3 "$repo/swarm/ORCH/pressure_final.py" >"$out/FinalTypes.lean"
+  lake env lean -DautoImplicit=false --stdin <"$out/FinalTypes.lean"
+  echo "Verified all 44 statements and 44 witnesses at their frozen types without admissions."
+fi
 echo "Integrated check $1 $2 passed."
