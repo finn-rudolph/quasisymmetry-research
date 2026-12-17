@@ -1,0 +1,38 @@
+X306 targeted verification at 01df8d2 (lean-pressure unchanged since f6aedd6)
+LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X306 lake build QS.Proofs.LargeTiltEndpoint
+✔ [6180/6181] Built QS.Proofs.LargeTiltEndpoint (6.0s)
+Build completed successfully (6181 jobs).
+
+lean-pressure/scratch/X306.lean
+module
+
+import QS.Proofs.LargeTiltEndpoint
+import QS.Proofs.LargeTiltEndpointCheck
+import QS.Lib.LargeTiltEndpointGuards
+import QS.Lib.LargeTiltEndpointAngular
+
+open QS.LargeTilt
+
+example : EdgeClassification := edgeClassification
+#check QS.LargeTilt.edgeClassification
+#print axioms Endpoint.of_tests
+#print axioms Endpoint.Arc.vanish
+#print axioms edgeClassification
+#print axioms Endpoint.Rows.first_checked
+#print axioms Endpoint.Rows.last_checked
+#print axioms Endpoint.Rows.classify
+#print axioms Endpoint.finish
+#print axioms Endpoint.unique
+#print axioms Endpoint.pole
+
+LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X306 lake lean scratch/X306.lean
+QS.LargeTilt.edgeClassification : EdgeClassification
+'QS.LargeTilt.Endpoint.of_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.LargeTilt.Endpoint.Arc.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.LargeTilt.edgeClassification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.LargeTilt.Endpoint.Rows.first_checked' depends on axioms: [propext]
+'QS.LargeTilt.Endpoint.Rows.last_checked' depends on axioms: [propext]
+'QS.LargeTilt.Endpoint.Rows.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.LargeTilt.Endpoint.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.LargeTilt.Endpoint.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.LargeTilt.Endpoint.pole' depends on axioms: [propext, Classical.choice, Quot.sound]

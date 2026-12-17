@@ -1,0 +1,8 @@
+QS.LargeTilt.Endpoint.of_tests (h₁ : Endpoint.Rows.firstTest = true) (h₂ : Endpoint.Rows.lastTest = true) :
+  EdgeClassification
+'QS.LargeTilt.Endpoint.of_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.LargeTilt.Endpoint.Rows.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.LargeTilt.Endpoint.Arc.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.LargeTilt.Endpoint.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.LargeTilt.Endpoint.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.LargeTilt.Endpoint.pole' depends on axioms: [propext, Classical.choice, Quot.sound]
