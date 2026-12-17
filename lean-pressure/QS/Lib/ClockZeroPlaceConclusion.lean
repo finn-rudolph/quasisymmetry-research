@@ -49,11 +49,11 @@ theorem Root.slow (h : Root u v j j 1) (w : Local u v) (ho : w.θ ≤ v.o u.K) :
   refine ⟨h.sign,ho.lt_of_ne ?_,shift_small h.tilt⟩
   intro he
   have hp := h.rate.sub h.tilt
-  rw [u.pn,add_mul,add_sub_cancel_right,mul_one,sub_self,At.zero] at hp
+  rw [u.pn,add_mul,add_sub_cancel_right,mul_one,sub_self] at hp
   have hm : -(w.m:ℂ) ≠ 0 := neg_ne_zero.mpr (by exact_mod_cast w.mpos.ne')
   obtain ⟨hn,hh⟩ := unit_scaled w.tP hm
   rw [w.ot] at hh
-  linarith [ord_add hn u.nK hp]
+  linarith [ord_add hn u.nK (At.zero.mp hp)]
 
 theorem slow_case (h : Root u v j j 1) (w : Local u v) (ho : w.θ ≤ v.o u.K)
     (ch : Code.Slow.Checks) : Outcome u v := by
